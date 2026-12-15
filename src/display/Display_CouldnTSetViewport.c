@@ -46,16 +46,16 @@ void Display_CouldnTSetViewport(int32_t *parameter1)
   if (integerValue3 == 0) {
     localValue_4a0 = 0;
     localValue_49c = 0;
-    integerValue3 = Display_GetActiveMode();
+    integerValue3 = Display_GetMode();
     localValue_498 = *(uint32_t *)(integerValue3 + 4);
-    integerValue3 = Display_GetActiveMode();
+    integerValue3 = Display_GetMode();
     localValue_494 = *(uint32_t *)(integerValue3 + 8);
     localValue_48c = globalData_00bcacf0;
     localValue_490 = globalData_00bcabf0;
     integerValue3 = (**(CodePointer **)(*globalData_005ca114 + 0x34))(globalData_005ca114,&localValue_4a0);
     if (integerValue3 != 0) {
       Game_DataSymbolLoad(stackArray_408,string_Couldn_t_set_viewport_00543794);
-      unsignedValue4 = DDERR_GENERIC(integerValue3);
+      unsignedValue4 = DDraw_GetErrorString(integerValue3);
       Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_408,unsignedValue4);
       do {
                     // WARNING: Do nothing block with infinite loop
@@ -67,16 +67,16 @@ void Display_CouldnTSetViewport(int32_t *parameter1)
   else if (integerValue3 == 1) {
     localValue_4a0 = 0;
     localValue_49c = 0;
-    integerValue3 = Display_GetActiveMode();
+    integerValue3 = Display_GetMode();
     localValue_498 = *(uint32_t *)(integerValue3 + 4);
-    integerValue3 = Display_GetActiveMode();
+    integerValue3 = Display_GetMode();
     localValue_494 = *(uint32_t *)(integerValue3 + 8);
     localValue_48c = globalData_00bcad8c;
     localValue_490 = globalData_00bcadb4;
     integerValue3 = (**(CodePointer **)(*globalData_005ca114 + 0x34))(globalData_005ca114,&localValue_4a0);
     if (integerValue3 != 0) {
       Game_DataSymbolLoad(stackArray_408,string_Couldn_t_set_viewport_00543794);
-      unsignedValue4 = DDERR_GENERIC(integerValue3);
+      unsignedValue4 = DDraw_GetErrorString(integerValue3);
       Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_408,unsignedValue4);
       do {
                     // WARNING: Do nothing block with infinite loop
@@ -94,16 +94,16 @@ void Display_CouldnTSetViewport(int32_t *parameter1)
     }
     localValue_4a0 = 0;
     localValue_49c = 0;
-    integerValue3 = Display_GetActiveMode();
+    integerValue3 = Display_GetMode();
     localValue_498 = *(uint32_t *)(integerValue3 + 4);
-    integerValue3 = Display_GetActiveMode();
+    integerValue3 = Display_GetMode();
     localValue_494 = *(uint32_t *)(integerValue3 + 8);
     localValue_48c = globalData_00bcad9c;
     localValue_490 = globalData_00bcade4;
     integerValue3 = (**(CodePointer **)(*globalData_005ca114 + 0x34))(globalData_005ca114,&localValue_4a0);
     if (integerValue3 != 0) {
       Game_DataSymbolLoad(stackArray_408,string_Couldn_t_set_viewport_00543794);
-      unsignedValue4 = DDERR_GENERIC(integerValue3);
+      unsignedValue4 = DDraw_GetErrorString(integerValue3);
       Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_408,unsignedValue4);
       do {
                     // WARNING: Do nothing block with infinite loop
@@ -132,7 +132,7 @@ void Display_CouldnTSetViewport(int32_t *parameter1)
   integerValue3 = (**(CodePointer **)(*globalData_005ca114 + 0x2c))(globalData_005ca114,3,localValue_488);
   if (integerValue3 != 0) {
     Game_DataSymbolLoad(stackArray_414,string_Couldn_t_set_projection_matrix_00543ae0);
-    unsignedValue4 = DDERR_GENERIC(integerValue3);
+    unsignedValue4 = DDraw_GetErrorString(integerValue3);
     Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_414,unsignedValue4);
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -144,7 +144,7 @@ void Display_CouldnTSetViewport(int32_t *parameter1)
     return;
   }
   Game_DataSymbolLoad(stackArray_420,string_Couldn_t_set_view_matrix_00543ac4);
-  unsignedValue4 = DDERR_GENERIC(integerValue3);
+  unsignedValue4 = DDraw_GetErrorString(integerValue3);
   Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_420,unsignedValue4);
   do {
                     // WARNING: Do nothing block with infinite loop

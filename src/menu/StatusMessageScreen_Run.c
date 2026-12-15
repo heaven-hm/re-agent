@@ -27,7 +27,7 @@ void StatusMessageScreen_Run(int32_t parameter1)
     codePointer3 = (char *)(parameter1 + 0x40);
     do {
       if (*codePointer3 != '\0') {
-        StatusMessageScreen_OnEvent(parameter1,integerValue2);
+        StatusMessageScreen_UpdateLine(parameter1,integerValue2);
       }
       integerValue2 = integerValue2 + 1;
       codePointer3 = codePointer3 + 0x102c;

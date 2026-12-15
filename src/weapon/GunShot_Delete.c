@@ -20,11 +20,11 @@ void GunShot_Delete(int32_t parameter1)
   uint32_t unsignedValue1;
 
   if (*(int32_t *)(parameter1 + 0x6c) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x6c));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x6c));
     *(uint32_t *)(parameter1 + 0x6c) = 0;
   }
   if (*(int32_t *)(parameter1 + 0x70) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x70));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x70));
     *(uint32_t *)(parameter1 + 0x70) = 0;
   }
   unsignedValue1 = Game_GetWorld(parameter1,0);

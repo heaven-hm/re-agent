@@ -49,7 +49,7 @@ void GunShot_Run(int32_t parameter1)
       } while (integerValue7 < *pointerValue3);
     }
   }
-  Gun_CastRound(parameter1);
+  GunShot_MoveBullets(parameter1);
   GunShot_UpdateTrails(parameter1);
   if (((*(int32_t *)(parameter1 + 0x94) == 0) && (*(int32_t *)(parameter1 + 0x68) != 0)) &&
      (*(int32_t *)(parameter1 + 0x9c) == 0)) {

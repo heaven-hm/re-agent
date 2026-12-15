@@ -29,9 +29,9 @@ void Gun_DrawAmmoCount(int32_t parameter1,int32_t parameter2)
   unsignedValue6 = 0;
   parameter1 = 0;
   unsignedPointer1 = *(uint32_t **)(integerValue5 + 300);
-  integerValue2 = Display_GetActiveMode();
+  integerValue2 = Display_GetMode();
   integerValue2 = *(int32_t *)(integerValue2 + 4);
-  integerValue3 = Display_GetActiveMode();
+  integerValue3 = Display_GetMode();
   integerValue3 = *(int32_t *)(integerValue3 + 8);
   integerValue5 = *(int32_t *)(integerValue5 + 0x14);
   unsignedValue4 = AmmoList_GetEvent();

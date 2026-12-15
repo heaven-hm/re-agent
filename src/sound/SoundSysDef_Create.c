@@ -47,15 +47,15 @@ void SoundSysDef_Create(int32_t parameter1,char *parameter2)
     codePointer5 = codePointer5 + 1;
     codePointer6 = codePointer6 + 1;
   }
-  DynObj_QtasklistIsFull(globalData_00a5e610,parameter1);
+  QTaskList_Add(globalData_00a5e610,parameter1);
   Script_SetSymbolContext(string_DefineGroup_00548858,parameter1);
   Script_SetSymbolContext(string_DefineSound_0054884c,parameter1);
   Script_SetSymbolContext(string_DefineGraph_00548840,parameter1);
   Script_SetSymbolContext(string_DefineTriggerOnce_0054882c,parameter1);
-  integerValue2 = Qvm_Load(parameter2);
+  integerValue2 = Script_Load(parameter2);
   if (integerValue2 != 0) {
-    Qvm_Execute(integerValue2);
-    Qvm_Cleanup(integerValue2);
+    Script_Run(integerValue2);
+    Script_Free(integerValue2);
   }
   return;
 }

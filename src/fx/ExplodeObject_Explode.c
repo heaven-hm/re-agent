@@ -28,7 +28,7 @@ void ExplodeObject_Explode(int32_t parameter1)
   double stackDoubleValue_10;
   double stackDoubleValue_8;
 
-  integerValue2 = DynObj_Missing(parameter1 + 0x180);
+  integerValue2 = VirModel_Find(parameter1 + 0x180);
   doublePointer5 = (double *)(parameter1 + 0x20);
   doublePointer7 = &localValue_18;
   for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
@@ -60,11 +60,11 @@ void ExplodeObject_Explode(int32_t parameter1)
       } while (unsignedPointer6 != (uint32_t *)0x0);
     }
   }
-  WeaponType_UpdateAnim(&localValue_18,parameter1,0);
+  Model_GetPoint(&localValue_18,parameter1,0);
   localValue_18 = localValue_18 + *(double *)(parameter1 + 0x20);
   stackDoubleValue_10 = stackDoubleValue_10 + *(double *)(parameter1 + 0x28);
   stackDoubleValue_8 = stackDoubleValue_8 + *(double *)(parameter1 + 0x30);
-  FX_SmokeEmit(&localValue_18,1,0,*(uint32_t *)(parameter1 + 0x200),*(float *)(parameter1 + 0x1f8) * 4096.0,
+  Explosion_Spawn(&localValue_18,1,0,*(uint32_t *)(parameter1 + 0x200),*(float *)(parameter1 + 0x1f8) * 4096.0,
                *(float *)(parameter1 + 0x1fc) * 4096.0,0x45c00000,*(uint32_t *)(parameter1 + 0x20c),
                *(uint32_t *)(parameter1 + 0x210),0,string_1009_01_1_0053bc88,parameter1 + 0x214,0x15,2,
                0x47c80000,0);

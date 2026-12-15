@@ -22,7 +22,7 @@ void Mine_ParamChangedHandler(int32_t parameter1,uint32_t parameter2)
   uint32_t stackUnsignedValue_8;
 
   unsignedValue1 = Param_GetChangedEvent();
-  unsignedValue2 = FX_TrailUpdate();
+  unsignedValue2 = ExplodeObject_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue1 & 0xff) * 0x180 + (unsignedValue2 & 0xffff)])(parameter1,parameter2);
   stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x240) * 30.0);
   *(uint32_t *)(parameter1 + 0x23c) = stackUnsignedValue_8;

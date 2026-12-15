@@ -26,11 +26,11 @@ void HumanAI_Init(void)
 
   Unresolved_004A54A0();
   Task_GetRootType();
-  globalData_0053c920 = TaskType_Register();
+  globalData_0053c920 = TaskType_New();
   QTask_RemoveEventCallback();
   QTask_TriggerEvent();
   QTask_TriggerEvent();
-  AI_CheckHearing();
+  HumanAI_GetEventSlot();
   QTask_RemoveEventCallback();
   Param_GetTableEvent();
   QTask_RemoveEventCallback();
@@ -43,13 +43,13 @@ void HumanAI_Init(void)
   QTask_RemoveEventCallback();
   globalData_0058a9d4 = ParamTable_New();
   Param_String32();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_Int32();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_ScriptFile();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   HumanAI_RegisterFunctions();
-  AIEVENT_CREATE();
+  HumanAI_RegisterConstants();
   globalData_0058a9d8 = &globalData_0058a9dc;
   _globalData_0058a9e0 = &globalData_0058a9d8;
   _globalData_0058a9dc = 0;
@@ -70,7 +70,7 @@ void HumanAI_Init(void)
   } while ((int32_t)unsignedPointer3 < 0x58a9c8);
   integerValue4 = 0;
   do {
-    unsignedValue2 = Qvm_Load();
+    unsignedValue2 = Script_Load();
     *(uint32_t *)((int32_t)&globalData_0058a9f4 + integerValue4) = unsignedValue2;
     integerValue4 = integerValue4 + 4;
   } while (integerValue4 < 0x24);

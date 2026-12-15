@@ -42,9 +42,9 @@ void ControlsMenu_DrawFrame(int32_t parameter1,uint32_t parameter2)
   float localValue_44;
   float localValue_24 [9];
 
-  integerValue5 = Display_GetActiveMode();
+  integerValue5 = Display_GetMode();
   integerValue5 = (*(int32_t *)(integerValue5 + 4) >> 1) + -0x140 + *(int32_t *)(parameter1 + 0x20);
-  integerValue6 = Display_GetActiveMode();
+  integerValue6 = Display_GetMode();
   integerValue1 = *(int32_t *)(parameter1 + 0x2c);
   integerValue2 = *(int32_t *)(parameter1 + 0x28);
   integerValue8 = 4;

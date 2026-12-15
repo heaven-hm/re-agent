@@ -24,7 +24,7 @@ void AIFunction_GetScriptRealValue(uint32_t *parameter1,uint32_t parameter2,uint
   uint64_t stackUnsignedValue_10;
   uint8_t *stackUnsignedPointer_8;
 
-  integerValue1 = Script_GetArg(parameter3,0);
+  integerValue1 = Script_GetArgInt(parameter3,0);
   stackUnsignedPointer_8 = &globalData_00567c74;
   stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(*(double *)(globalData_005bda58 + 0x3ae8 + integerValue1 * 8));
   stackArray_18[0] = stackUnsignedValue_20;

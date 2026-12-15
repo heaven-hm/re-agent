@@ -27,9 +27,9 @@ void ComputerLog_Create(int32_t parameter1)
   uint32_t unsignedValue8;
 
   integerValue3 = ComputerRes_Get();
-  integerValue4 = Display_GetActiveMode();
+  integerValue4 = Display_GetMode();
   integerValue4 = *(int32_t *)(integerValue4 + 4);
-  integerValue5 = Display_GetActiveMode();
+  integerValue5 = Display_GetMode();
   integerValue5 = *(int32_t *)(integerValue5 + 8);
   globalData_005bdd68 = parameter1;
   unsignedValue6 = MenuItemTask_New(parameter1);
@@ -37,13 +37,13 @@ void ComputerLog_Create(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x20) = 0;
   integerValue7 = Computer_IsMapEnabled();
   if (integerValue7 != 0) {
-    unsignedValue8 = Resource_Load(&globalData_0053f6fc,0,1,PickupTrigger_Invoke28);
+    unsignedValue8 = Resource_Load(&globalData_0053f6fc,0,1,ComputerLog_OnTab);
     unsignedValue8 = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font3_fnt_0053b55c,unsignedValue8);
     ComputerTextItem_New(unsignedValue6,1,0,0,0,0,0,(float)integerValue4 * 0.1,(float)integerValue5 * 0.80833334,unsignedValue8);
   }
   floatValue1 = (float)integerValue5;
   floatValue2 = (float)integerValue4;
-  unsignedValue8 = Resource_Load(string_OBJECTIVES_0053f6f0,0,1,PickupTrigger_Invoke28);
+  unsignedValue8 = Resource_Load(string_OBJECTIVES_0053f6f0,0,1,ComputerLog_OnTab);
   unsignedValue8 = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font3_fnt_0053b55c,unsignedValue8);
   ComputerTextItem_New(unsignedValue6,2,0,0,0,0,0,floatValue2 * 0.1,floatValue1 * 0.775,unsignedValue8);
   floatValue2 = floatValue2 * 0.090625;

@@ -40,8 +40,8 @@ void RigidDynCubeObj_MoveHandler(int32_t parameter1,int32_t parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue5 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
-  WorldObject_CommitTransform(globalData_00a44344,parameter1,parameter2,(float)(floatValue5 * (long double)floatValue1));
+  floatValue5 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  DynCube_Move(globalData_00a44344,parameter1,parameter2,(float)(floatValue5 * (long double)floatValue1));
   unsignedPointer3 = (uint32_t *)(parameter2 + 0x18);
   unsignedPointer4 = (uint32_t *)(parameter1 + 0x70);
   for (integerValue2 = 10; integerValue2 != 0; integerValue2 = integerValue2 + -1) {

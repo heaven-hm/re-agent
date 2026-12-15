@@ -34,7 +34,7 @@ void Mine_ProximityHandler(int32_t parameter1,int32_t parameter2)
     stackDoubleValue_30 = *(double *)(parameter2 + 8) - *(double *)(parameter1 + 0x20);
     stackDoubleValue_28 = *(double *)(parameter2 + 0x10) - *(double *)(parameter1 + 0x28);
     stackDoubleValue_20 = *(double *)(parameter2 + 0x18) - *(double *)(parameter1 + 0x30);
-    floatValue6 = (long double)Vec3_Length(&stackDoubleValue_30);
+    floatValue6 = (long double)Vec3d_Length(&stackDoubleValue_30);
     if (floatValue6 - (long double)*(float *)(parameter2 + 0x20) <
         (long double)*(float *)(parameter1 + 0x244) * (long double)4096.0) {
       stackDoubleValue_18 = (double)(*(float *)(parameter1 + 0x70) * (float)stackDoubleValue_30 +
@@ -56,7 +56,7 @@ void Mine_ProximityHandler(int32_t parameter1,int32_t parameter2)
       }
       if (((0.0 < floatValue1) && (*(int32_t *)(parameter1 + 0x238) == 0)) &&
          (*(char *)(parameter1 + 0x248) == '\0')) {
-        unsignedValue2 = Script_FormatString(string_proxy_arm_00540648);
+        unsignedValue2 = Level_GetDynamic(string_proxy_arm_00540648);
         integerValue3 = Sound_Play(unsignedValue2);
         if (integerValue3 != 0) {
           Sound_SetPos(integerValue3,(double *)(parameter1 + 0x20));

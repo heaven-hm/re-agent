@@ -89,7 +89,7 @@ void World_Free(int32_t *parameter1)
   unsignedPointer7 = &globalData_00b81b28;
   do {
     if (*(int32_t *)(unsignedPointer7 + -4) != 0) {
-      Struct_Clear36(unsignedPointer7);
+      Texture_Free(unsignedPointer7);
     }
     unsignedPointer7 = unsignedPointer7 + 0x2c;
   } while ((int32_t)unsignedPointer7 < 0xb97b28);
@@ -97,7 +97,7 @@ void World_Free(int32_t *parameter1)
   localValue_4 = 6;
   do {
     if (*(int32_t *)(*parameter1 + 0x3c) != 0) {
-      DynCubeObj_Action(*(int32_t *)(*parameter1 + 0x3c));
+      CellMask_Free(*(int32_t *)(*parameter1 + 0x3c));
     }
     integerValue5 = *(int32_t *)(*(int32_t *)(integerValue3 + 0xd14) + *parameter1);
     integerValue6 = *(int32_t *)(integerValue3 + 0xd08) + -1;

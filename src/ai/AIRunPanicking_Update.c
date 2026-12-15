@@ -21,9 +21,9 @@ void AIRunPanicking_Update(int32_t parameter1,int32_t parameter2)
   char characterValue2;
 
   integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  AnimSound_LoadParameters(parameter1,0xffffffff,string_Run_panicking_00541b94);
+  Debug_Log(parameter1,0xffffffff,string_Run_panicking_00541b94);
   if (*(int32_t *)(integerValue1 + 0x28) != -1) {
-    AI_WriteChannel(parameter1,5,0x3f800000);
+    HumanAI_SetChannel(parameter1,5,0x3f800000);
     characterValue2 = HumanAI_RunTo(parameter1,*(uint32_t *)(integerValue1 + 0x28),parameter1 + 0x3eb0,0);
     if (characterValue2 == '\0') {
       return;

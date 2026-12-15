@@ -22,11 +22,11 @@ void AIPatrol_Start(int32_t parameter1,int32_t parameter2)
 
   integerValue1 = *(int32_t *)(parameter2 + 0x28);
   HumanAI_SetWalk(parameter1);
-  *(CodePointer **)(parameter2 + 0x18) = Patrol_Tick;
+  *(CodePointer **)(parameter2 + 0x18) = AIPatrol_Update;
   *(uint32_t *)(parameter2 + 0x20) = 0x48eb30;
   integerValue2 = *(int32_t *)(parameter1 + 0x1514);
   *(int32_t *)(parameter1 + 0x1514) = integerValue2 + 1;
-  PatrolCursor_Start(parameter1 + 0x1518 + integerValue2 * 0x1c,*(uint32_t *)(integerValue1 + 8),
+  PatrolRoute_Init(parameter1 + 0x1518 + integerValue2 * 0x1c,*(uint32_t *)(integerValue1 + 8),
                      *(uint32_t *)(integerValue1 + 0xc));
   return;
 }

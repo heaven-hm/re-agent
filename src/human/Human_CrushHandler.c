@@ -88,8 +88,8 @@ void Human_CrushHandler(int32_t parameter1,int32_t *parameter2)
     else {
       floatValue1 = *(float *)(integerValue2 + 0x98);
     }
-    floatValue9 = (long double)Render_ComputeNormals(*(uint32_t *)(integerValue2 + 0x6c));
-    floatValue10 = (long double)Vec3_Length(&stackDoubleValue_88);
+    floatValue9 = (long double)VirModel_GetRadius(*(uint32_t *)(integerValue2 + 0x6c));
+    floatValue10 = (long double)Vec3d_Length(&stackDoubleValue_88);
     if (floatValue10 <= (long double)(double)(floatValue9 * (long double)floatValue1)) {
       stackDoublePointer_dc = &stackDoubleValue_a0;
       stackDoublePointer_d8 = &stackDoubleValue_b8;
@@ -112,8 +112,8 @@ void Human_CrushHandler(int32_t parameter1,int32_t *parameter2)
           stackFloatValue_e4 = 10000.0;
         }
         *(uint32_t *)(parameter1 + 0x2e8) = 0xd;
-        characterValue4 = Human_IsActivePlayer(parameter1);
-        if ((characterValue4 != '\0') && (characterValue4 = Human_HitDamage(), characterValue4 != '\0')) {
+        characterValue4 = Human_IsPlayer(parameter1);
+        if ((characterValue4 != '\0') && (characterValue4 = PlayerXPHit(), characterValue4 != '\0')) {
           return;
         }
         if ((*(int32_t *)(parameter1 + 0x800) == 0) ||

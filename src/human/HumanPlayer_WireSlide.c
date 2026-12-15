@@ -79,7 +79,7 @@ void HumanPlayer_WireSlide(int32_t parameter1)
     HumanView_UnlockPitch(*(uint32_t *)(parameter1 + 0x4ec));
     Human_EnableCollision(parameter1);
     Human_ClearExactMotion(parameter1);
-    Human_ViewCam(parameter1,1);
+    HumanViewCam(parameter1,1);
     HumanPlayer_ClearFlagD44(parameter1);
     if (*(int32_t *)(parameter1 + 0xdb4) != 0) {
       Sound_Stop(*(int32_t *)(parameter1 + 0xdb4));
@@ -137,8 +137,8 @@ void HumanPlayer_WireSlide(int32_t parameter1)
     localValue_30 = localValue_30 + *(double *)(localValue_9c + 0x30);
     Human_SetPosition(parameter1,&localValue_40);
     Mat33_ToEulerAngles(&localValue_98,localValue_28,localValue_24,&localValue_a0);
-    WeaponType_UpdateAnim(&localValue_70,integerValue4,0);
-    WeaponType_UpdateAnim(&localValue_20,integerValue4,1);
+    Model_GetPoint(&localValue_70,integerValue4,0);
+    Model_GetPoint(&localValue_20,integerValue4,1);
     localValue_b8 = localValue_20 - localValue_70;
     localValue_b0 = localValue_18 - localValue_68;
     localValue_a8 = localValue_10 - localValue_60;
@@ -148,7 +148,7 @@ void HumanPlayer_WireSlide(int32_t parameter1)
       localValue_a8 = -localValue_a8;
       localValue_a0 = localValue_a0 + 3.1415927;
     }
-    Vec3_Normalize(&localValue_b8);
+    Vec3d_Normalize(&localValue_b8);
     *(uint32_t *)(parameter1 + 0xdb0) = 0;
     *(float *)(parameter1 + 0xda4) = (float)localValue_b8;
     *(float *)(parameter1 + 0xda8) = (float)localValue_b0;
@@ -163,7 +163,7 @@ void HumanPlayer_WireSlide(int32_t parameter1)
     Human_DisableCollision(parameter1);
     Human_SetExactMotion(parameter1);
     Human_LeaveGround(parameter1);
-    Human_ViewCam(parameter1,3);
+    HumanViewCam(parameter1,3);
     HumanPlayer_SetFlagD44(parameter1);
     unsignedValue5 = Sound_Play(parameter1,string_wire_slide_1_00538dc4);
     *(uint32_t *)(parameter1 + 0xdb4) = unsignedValue5;

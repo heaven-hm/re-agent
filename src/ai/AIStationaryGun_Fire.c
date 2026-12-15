@@ -30,7 +30,7 @@ void AIStationaryGun_Fire(int32_t parameter1,uint8_t parameter2)
   uint32_t localValue_8;
   uint32_t localValue_4;
 
-  integerValue1 = Table_GetAt(parameter1 + 0x1c4,0);
+  integerValue1 = WeaponSlots_Get(parameter1 + 0x1c4,0);
   if (integerValue1 != 0) {
     localValue_2f = 0;
     localValue_30 = parameter2;

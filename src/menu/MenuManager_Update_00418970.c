@@ -24,13 +24,13 @@ void MenuManager_Update_00418970(int32_t parameter1)
     Scene_Select(parameter1 + 0x266c,1);
     if (*(int32_t *)(parameter1 + 0x28) == 2) {
       integerValue1 = *(int32_t *)(parameter1 + 0x27c8);
-      integerValue2 = StatusScreen_GetEvent_004E7530();
+      integerValue2 = Screen_GetDrawEvent();
       (*(CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])(integerValue1);
     }
     if (*(int32_t *)(parameter1 + 0x34) != 0) {
       integerValue1 = *(int32_t *)(parameter1 + 0x34);
       *(uint32_t *)(parameter1 + 0xd0) = *(uint32_t *)(parameter1 + 0xcc);
-      integerValue2 = StatusScreen_GetEvent_004E7530();
+      integerValue2 = Screen_GetDrawEvent();
       (*(CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])(integerValue1);
     }
     if (*(int32_t *)(parameter1 + 0x30) != 0) {
@@ -42,10 +42,10 @@ void MenuManager_Update_00418970(int32_t parameter1)
         *(uint32_t *)(parameter1 + 0xd0) = *(uint32_t *)(parameter1 + 0xcc);
       }
       integerValue1 = *(int32_t *)(parameter1 + 0x30);
-      integerValue2 = StatusScreen_GetEvent_004E7530();
+      integerValue2 = Screen_GetDrawEvent();
       (*(CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])(integerValue1);
     }
-    AnimSound_LoadParameters();
+    Debug_Log();
   }
   *(uint32_t *)(parameter1 + 200) = *(uint32_t *)(parameter1 + 0xc4);
   *(uint32_t *)(parameter1 + 0xc4) = *(uint32_t *)(parameter1 + 0xcc);

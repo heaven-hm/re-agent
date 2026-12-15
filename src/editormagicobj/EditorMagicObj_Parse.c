@@ -24,11 +24,11 @@ void EditorMagicObj_Parse(uint32_t parameter1,uint32_t *parameter2)
 
   integerValue1 = parameter2[2];
   floatPointer2 = (float *)*parameter2;
-  floatValue4 = (long double)Profile_ValueSet(parameter2[1],integerValue1);
+  floatValue4 = (long double)Script_GetArgReal(parameter2[1],integerValue1);
   *floatPointer2 = (float)floatValue4;
-  floatValue3 = (float)Script_GetArg(parameter2[1],integerValue1 + 1);
+  floatValue3 = (float)Script_GetArgInt(parameter2[1],integerValue1 + 1);
   floatPointer2[1] = floatValue3;
-  floatValue3 = (float)Script_GetArg(parameter2[1],integerValue1 + 2);
+  floatValue3 = (float)Script_GetArgInt(parameter2[1],integerValue1 + 2);
   floatPointer2[2] = floatValue3;
   return;
 }

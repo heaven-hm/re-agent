@@ -24,8 +24,8 @@ void EditorMagicObj_Create(int32_t parameter1,uint32_t *parameter2)
   uint32_t *unsignedPointer5;
   long double floatValue6;
 
-  unsignedValue2 = DynObj_Missing(*parameter2);
-  RigidDynCubeObj_Init_004C5710(parameter2[1],parameter1,unsignedValue2);
+  unsignedValue2 = VirModel_Find(*parameter2);
+  RigidDynCubeObj_Init(parameter2[1],parameter1,unsignedValue2);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
   }
@@ -43,7 +43,7 @@ void EditorMagicObj_Create(int32_t parameter1,uint32_t *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue6 = (long double)Render_ComputeNormals
+  floatValue6 = (long double)VirModel_GetRadius
                              (*(uint32_t *)(parameter1 + 0x6c),*(uint32_t *)(parameter1 + 0xd4));
   DynCube_Add(parameter2[1],parameter1,parameter2 + 2,(float)(floatValue6 * (long double)floatValue1));
   unsignedPointer4 = parameter2 + 0xe;
@@ -63,6 +63,6 @@ void EditorMagicObj_Create(int32_t parameter1,uint32_t *parameter2)
   *(uint32_t *)(parameter1 + 0x138) = parameter2[0x23];
   unsignedValue2 = parameter2[0x22];
   *(uint32_t *)(parameter1 + 0x130) = unsignedValue2;
-  Car_GunCreate(parameter1,parameter1,unsignedValue2);
+  RigidDynCubeObj_CreateMagicObjs(parameter1,parameter1,unsignedValue2);
   return;
 }

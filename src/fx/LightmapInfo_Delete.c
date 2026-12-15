@@ -62,10 +62,10 @@ void LightmapInfo_Delete(int32_t parameter1)
     *(int32_t *)(globalData_00a83a14 + integerValue4) = integerValue6;
   }
   if (globalData_00a83a08 == 0) {
-    unsignedValue5 = Light_LightmapsRes();
+    unsignedValue5 = Lightmap_GetResPath();
     integerValue6 = Resource_Find(unsignedValue5);
     if (integerValue6 != 0) {
-      unsignedValue5 = Light_LightmapsRes();
+      unsignedValue5 = Lightmap_GetResPath();
       Resource_Unload(unsignedValue5);
     }
   }

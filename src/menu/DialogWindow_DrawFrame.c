@@ -66,9 +66,9 @@ void DialogWindow_DrawFrame(int32_t parameter1,float parameter2)
   uint32_t stackUnsignedValue_28;
   float localValue_24 [9];
 
-  integerValue7 = Display_GetActiveMode();
+  integerValue7 = Display_GetMode();
   floatValue1 = (float)((*(int32_t *)(integerValue7 + 4) >> 1) + -0x140) + (float)*(int32_t *)(parameter1 + 0x20);
-  integerValue7 = Display_GetActiveMode();
+  integerValue7 = Display_GetMode();
   unsignedPointer8 = &localValue_98;
   integerValue9 = 4;
   floatValue5 = (float)((*(int32_t *)(integerValue7 + 8) >> 1) + -0xf0) + (float)*(int32_t *)(parameter1 + 0x24);

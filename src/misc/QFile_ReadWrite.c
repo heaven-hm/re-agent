@@ -29,7 +29,7 @@ int32_t * QFile_ReadWrite(char *parameter1,uint32_t parameter2)
   char *codePointer10;
   int32_t *pointerValue11;
 
-  unsignedValue2 = QFile_DeviceHandlerLookup(parameter2);
+  unsignedValue2 = File_ParseMode(parameter2);
   integerValue3 = QFile_AliasResolve(&globalData_009435b0,parameter1,0);
   integerValue4 = QFile_DeviceIndex(&globalData_009435b0);
   while( true ) {

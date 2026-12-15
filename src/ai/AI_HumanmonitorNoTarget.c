@@ -42,10 +42,10 @@ int32_t * AI_HumanmonitorNoTarget(int32_t *parameter1,int32_t *parameter2)
     for (unsignedPointer4 = (uint32_t *)**(uint32_t **)((int32_t)parameter2 + 0xc); unsignedPointer4 != (uint32_t *)0x0;
         unsignedPointer4 = (uint32_t *)*unsignedPointer4) {
       if (unsignedPointer3[4] == integerValue7) {
-        integerValue7 = Frames_GetUpdateCounter();
+        integerValue7 = Flow_GetFrames();
         if (unsignedPointer3[3] != integerValue7) {
           parameter1 = (int32_t *)0x0;
-          unsignedValue10 = Frames_GetUpdateCounter();
+          unsignedValue10 = Flow_GetFrames();
           unsignedPointer3[3] = unsignedValue10;
           HumanAI_GetTargetPos(localValue_18,unsignedValue5);
           AIGraph_FindNearest(&parameter1,*(uint32_t *)(integerValue6 + 8),localValue_18);
@@ -72,7 +72,7 @@ int32_t * AI_HumanmonitorNoTarget(int32_t *parameter1,int32_t *parameter2)
         List_Remove(pointerValue9);
         List_AddTail(integerValue1,pointerValue9);
         pointerValue9[4] = integerValue7;
-        integerValue8 = Frames_GetUpdateCounter();
+        integerValue8 = Flow_GetFrames();
         pointerValue9[3] = integerValue8;
         HumanAI_GetTargetPos(localValue_18,parameter1);
         AIGraph_FindNearest(&parameter2,*(uint32_t *)(integerValue6 + 8),localValue_18);

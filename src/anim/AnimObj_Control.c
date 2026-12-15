@@ -94,8 +94,8 @@ void AnimObj_Control(int32_t parameter1,int32_t *parameter2)
     else {
       floatValue1 = *(float *)(parameter1 + 0x98);
     }
-    floatValue17 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
-    WorldObject_CommitTransform
+    floatValue17 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+    DynCube_Move
               (*(uint32_t *)(parameter1 + 0x68),parameter1,parameter1 + 0xf0,
                (float)(floatValue17 * (long double)floatValue1));
   }
@@ -137,7 +137,7 @@ void AnimObj_Control(int32_t parameter1,int32_t *parameter2)
   integerValue8 = parameter2[1];
   *(float *)(integerValue8 + 0x44) = *(float *)(integerValue8 + 0x50) + *(float *)(integerValue8 + 0x44);
   integerValue8 = parameter2[1];
-  Mat33_FromEulerAngles
+  Matrix_SetEuler
             (&stackFloatValue_80,*(float *)(integerValue8 + 0x3c) * 0.0009765625 * 3.1415927 * 0.00024414062,
              *(float *)(integerValue8 + 0x40) * 0.0009765625 * 3.1415927 * 0.00024414062,
              *(float *)(integerValue8 + 0x44) * 0.0009765625 * 3.1415927 * 0.00024414062);
@@ -183,7 +183,7 @@ void AnimObj_Control(int32_t parameter1,int32_t *parameter2)
   }
   else {
     unsignedValue6 = RigidDynCubeObj_GetType();
-    characterValue5 = TaskType_IsDerivedFrom(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(integerValue8 + 0x1c)) & 0xFFFFULL))),unsignedValue6);
+    characterValue5 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(integerValue8 + 0x1c)) & 0xFFFFULL))),unsignedValue6);
     if (characterValue5 == '\0') {
       floatPointer7 = (float *)(integerValue8 + 0x78);
     }
@@ -292,8 +292,8 @@ void AnimObj_Control(int32_t parameter1,int32_t *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue17 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
-  WorldObject_CommitTransform
+  floatValue17 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  DynCube_Move
             (*(uint32_t *)(parameter1 + 0x68),parameter1,&stackDoubleValue_18,(float)(floatValue17 * (long double)floatValue1));
   return;
 }

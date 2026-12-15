@@ -19,6 +19,6 @@ uint32_t Profile_GetLanguage(void)
 {
   int32_t integerValue1;
 
-  integerValue1 = Config_GetActivePlayerProfileRecord();
+  integerValue1 = Profile_GetActive();
   return *(uint32_t *)(integerValue1 + 4);
 }

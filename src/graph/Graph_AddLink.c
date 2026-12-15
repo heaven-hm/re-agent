@@ -20,9 +20,9 @@ uint32_t * Graph_AddLink(int32_t parameter1,uint32_t parameter2,uint32_t paramet
   uint32_t *unsignedPointer1;
   uint32_t unsignedValue2;
 
-  Qhash_Init(1);
+  Mem_PushMode(1);
   unsignedPointer1 = (uint32_t *)Mem_Alloc(0x18,4);
-  Qhash_Reset();
+  Mem_PopMode();
   unsignedPointer1[2] = parameter2;
   unsignedPointer1[3] = parameter3;
   unsignedPointer1[4] = parameter4;
@@ -31,9 +31,9 @@ uint32_t * Graph_AddLink(int32_t parameter1,uint32_t parameter2,uint32_t paramet
   *unsignedPointer1 = 0;
   List_AddTail(parameter1 + 0x70,unsignedPointer1);
   unsignedValue2 = Graph_GetNode(parameter1,unsignedPointer1[2],unsignedPointer1);
-  Script_GraphnodeLinklimitRe(unsignedValue2);
+  GraphNode_AddLink(unsignedValue2);
   unsignedValue2 = Graph_GetNode(parameter1,unsignedPointer1[3],unsignedPointer1);
-  Script_GraphnodeLinklimitRe(unsignedValue2);
+  GraphNode_AddLink(unsignedValue2);
   *(int32_t *)(parameter1 + 0x60) = *(int32_t *)(parameter1 + 0x60) + 1;
   return unsignedPointer1;
 }

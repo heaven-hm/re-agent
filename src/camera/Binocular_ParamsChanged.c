@@ -25,7 +25,7 @@ void Binocular_ParamsChanged(int32_t parameter1,uint32_t parameter2)
   unsignedValue2 = Gun_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue1 & 0xff) * 0x180 + (unsignedValue2 & 0xffff)])(parameter1,parameter2);
   if (**(int32_t **)(parameter1 + 0x1c0) == 0) {
-    Qtask_UpdateList(*(int32_t **)(parameter1 + 0x1c0));
+    TaskRef_Remove(*(int32_t **)(parameter1 + 0x1c0));
     unsignedValue3 = BinocularOverlay_New(parameter1);
     unsignedValue3 = TaskRef_Add(unsignedValue3);
     *(uint32_t *)(parameter1 + 0x1c0) = unsignedValue3;

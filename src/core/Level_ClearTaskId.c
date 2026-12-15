@@ -17,7 +17,7 @@
 
 void Level_ClearTaskId(int32_t parameter1)
 {
-  Qtask_UpdateList((&globalData_00a71890)[parameter1]);
+  TaskRef_Remove((&globalData_00a71890)[parameter1]);
   (&globalData_00a71890)[parameter1] = 0;
   return;
 }

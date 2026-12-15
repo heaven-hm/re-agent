@@ -25,14 +25,14 @@ void Human_HitHandler(int32_t parameter1,uint32_t *parameter2)
 
   floatPointer1 = (float *)(parameter1 + 0x254);
   Human_Bleed(parameter1,parameter2 + 2,*parameter2);
-  characterValue3 = Human_IsActivePlayer(parameter1);
-  if ((characterValue3 != '\0') && (characterValue3 = Human_HitDamage(), characterValue3 != '\0')) {
+  characterValue3 = Human_IsPlayer(parameter1);
+  if ((characterValue3 != '\0') && (characterValue3 = PlayerXPHit(), characterValue3 != '\0')) {
     return;
   }
   if (*(char *)(parameter1 + 0xcf6) != '\0') {
-    integerValue4 = Human_ResolveHitZone(parameter1,parameter2);
+    integerValue4 = Human_GetHitZone(parameter1,parameter2);
     *(int32_t *)(parameter1 + 0x2e8) = integerValue4;
-    Human_GetLimbDamageRecord(floatPointer1,integerValue4);
+    HumanDamage_GetZone(floatPointer1,integerValue4);
     floatValue2 = *(float *)(parameter1 + 0x264 + integerValue4 * 8) * (float)parameter2[1];
     *(float *)(parameter1 + 0x260 + integerValue4 * 8) = floatValue2 + *(float *)(parameter1 + 0x260 + integerValue4 * 8);
     floatValue2 = floatValue2 + *floatPointer1;

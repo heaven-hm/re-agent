@@ -30,7 +30,7 @@ void AISetCombat_Update(int32_t parameter1,int32_t parameter2)
 
   integerValue1 = *(int32_t *)(parameter2 + 0x28);
   unsignedValue2 = *(uint32_t *)(parameter1 + 0x14);
-  AnimSound_LoadParameters(parameter1,0xffffffff,string_Set_Combat_00541bac);
+  Debug_Log(parameter1,0xffffffff,string_Set_Combat_00541bac);
   stackUnsignedValue_1c = 7;
   stackUnsignedValue_18 = Human_GetTeam(unsignedValue2);
   stackUnsignedValue_14 = 0;
@@ -44,7 +44,7 @@ void AISetCombat_Update(int32_t parameter1,int32_t parameter2)
     stackIntegerValue_8 = integerValue3;
   }
   stackIntegerValue_c = integerValue1 + 8;
-  AI_TakeCover(parameter1,&stackUnsignedValue_1c);
+  HumanAI_Send(parameter1,&stackUnsignedValue_1c);
   HumanAI_EndAction(parameter1,parameter2);
   return;
 }

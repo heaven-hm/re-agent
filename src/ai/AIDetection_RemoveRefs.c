@@ -23,13 +23,13 @@ void AIDetection_RemoveRefs(int32_t parameter1)
   unsignedPointer1 = *(uint32_t **)(parameter1 + 0x18);
   for (unsignedPointer2 = (uint32_t *)**(uint32_t **)(parameter1 + 0x18); unsignedPointer2 != (uint32_t *)0x0;
       unsignedPointer2 = (uint32_t *)*unsignedPointer2) {
-    Qtask_UpdateList(unsignedPointer1[2]);
+    TaskRef_Remove(unsignedPointer1[2]);
     unsignedPointer1 = unsignedPointer2;
   }
   unsignedPointer1 = *(uint32_t **)(parameter1 + 0x24);
   for (unsignedPointer2 = (uint32_t *)**(uint32_t **)(parameter1 + 0x24); unsignedPointer2 != (uint32_t *)0x0;
       unsignedPointer2 = (uint32_t *)*unsignedPointer2) {
-    Qtask_UpdateList(unsignedPointer1[2]);
+    TaskRef_Remove(unsignedPointer1[2]);
     unsignedPointer1 = unsignedPointer2;
   }
   return;

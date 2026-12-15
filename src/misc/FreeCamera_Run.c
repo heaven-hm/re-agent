@@ -21,7 +21,7 @@ void FreeCamera_Run(int32_t parameter1)
 
   if (*(char *)(parameter1 + 0x84) != '\0') {
     unsignedValue1 = Screen_GetFrame(0,0,0);
-    Camera_SubmitFrame(*(uint32_t *)(parameter1 + 0x88),parameter1 + 0x48,parameter1 + 0x20,
+    Camera_Set(*(uint32_t *)(parameter1 + 0x88),parameter1 + 0x48,parameter1 + 0x20,
                        *(uint32_t *)(parameter1 + 0x60),0x3f800000,0x42c80000,unsignedValue1);
   }
   return;

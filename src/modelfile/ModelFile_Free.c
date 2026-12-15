@@ -53,7 +53,7 @@ void ModelFile_Free(int32_t parameter1)
   if (-1 < integerValue2 + -1) {
     integerValue1 = (integerValue2 + -1) * 0x24;
     do {
-      Struct_Clear36(integerValue1 + *(int32_t *)(parameter1 + 0x34));
+      Texture_Free(integerValue1 + *(int32_t *)(parameter1 + 0x34));
       integerValue1 = integerValue1 + -0x24;
       integerValue2 = integerValue2 + -1;
     } while (integerValue2 != 0);

@@ -19,7 +19,7 @@ void Mine_RunHandler(int32_t parameter1)
 {
   uint32_t unsignedValue1;
 
-  unsignedValue1 = FX_TrailUpdate();
+  unsignedValue1 = ExplodeObject_GetType();
   (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue1 & 0xffff) * 4))(parameter1);
   if (*(int32_t *)(parameter1 + 0x238) != 0) {
     *(int32_t *)(parameter1 + 0x238) = *(int32_t *)(parameter1 + 0x238) + -1;

@@ -38,11 +38,11 @@ void MoveRigidObj_Create(int32_t parameter1)
   localValue_10 = 0;
   localValue_c = 0;
   *(uint32_t *)(parameter1 + 0x1ac) = 0xbff00000;
-  unsignedValue2 = CarGun_Create(0,parameter1);
+  unsignedValue2 = MagicObjContainer_New(0,parameter1);
   *(uint32_t *)(parameter1 + 0xe8) = unsignedValue2;
   *(uint8_t *)(parameter1 + 0x180) = 0;
   VarString_Init(parameter1 + 0x1b4);
-  RigidDynCubeObj_Init_004C5710(globalData_00a44344,parameter1,0);
+  RigidDynCubeObj_Init(globalData_00a44344,parameter1,0);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
   }
@@ -60,7 +60,7 @@ void MoveRigidObj_Create(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue6 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),2);
+  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
   DynCube_Add(globalData_00a44344,parameter1,&localValue_20,(float)(floatValue6 * (long double)floatValue1));
   unsignedPointer4 = (uint32_t *)(parameter1 + 0x158);
   unsignedPointer3 = (uint32_t *)(parameter1 + 0xf8);

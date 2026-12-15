@@ -37,7 +37,7 @@ void CockpitShield_SetMatrix(int32_t parameter1,float *parameter2)
   float localValue_c;
   float localValue_8;
 
-  Mat33_RotateX(localValue_50,*(uint32_t *)(parameter1 + 0x13c));
+  Matrix_SetRotX(localValue_50,*(uint32_t *)(parameter1 + 0x13c));
   floatValue1 = localValue_50[0] * *(float *)(parameter1 + 0x108) +
           localValue_50[3] * *(float *)(parameter1 + 0x10c) + localValue_38 * *(float *)(parameter1 + 0x110);
   localValue_24 = localValue_50[1] * *(float *)(parameter1 + 0x108) +

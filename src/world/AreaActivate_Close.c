@@ -20,7 +20,7 @@ void AreaActivate_Close(void)
   uint16_t extraOutputRegister;
 
   QTaskList_Free(globalData_00a7a7b4);
-  QTask_InitContext(globalData_0054e69e);
+  TaskEvent_Free(globalData_0054e69e);
   globalData_0054e69e = 0xff;
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e69c) & 0xFFFFULL))));
   globalData_0054e69c = 0x181;

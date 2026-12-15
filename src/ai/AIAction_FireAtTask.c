@@ -26,18 +26,18 @@ void AIAction_FireAtTask(uint32_t *parameter1,uint32_t parameter2,uint32_t param
   uint8_t *stackArrayOfPointers_18 [6];
 
   integerValue2 = HumanAI_AllocParam(globalData_005bda58);
-  unsignedValue3 = Script_GetArg(parameter3,0);
+  unsignedValue3 = Script_GetArgInt(parameter3,0);
   *(uint32_t *)(integerValue2 + 8) = unsignedValue3;
-  floatValue5 = (long double)Profile_ValueSet(parameter3,1);
+  floatValue5 = (long double)Script_GetArgReal(parameter3,1);
   stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(floatValue5 * (long double)30.0);
   *(uint32_t *)(integerValue2 + 0xc) = stackUnsignedValue_20;
-  floatValue5 = (long double)Profile_ValueSet(parameter3,2);
+  floatValue5 = (long double)Script_GetArgReal(parameter3,2);
   stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(floatValue5 * (long double)30.0);
   *(uint32_t *)(integerValue2 + 0x10) = stackUnsignedValue_20;
-  unsignedValue1 = Script_GetArg(parameter3,3);
+  unsignedValue1 = Script_GetArgInt(parameter3,3);
   *(uint8_t *)(integerValue2 + 0x18) = unsignedValue1;
-  unsignedValue3 = Script_GetArg(parameter3,4);
-  AI_SelectTarget(AI_FireAtTask,integerValue2,unsignedValue3);
+  unsignedValue3 = Script_GetArgInt(parameter3,4);
+  HumanAI_PushAction(AIFireAtTask_Start,integerValue2,unsignedValue3);
   stackArrayOfPointers_18[0] = (uint8_t *)0x5;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;
   stackArrayOfPointers_18[3] = (uint8_t *)0x40140000;

@@ -40,7 +40,7 @@ int32_t * Graph_AddNode (int32_t parameter1,int32_t parameter2,int32_t *paramete
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  integerValue3 = Script_UndefinedGraphnodeda(parameter1);
+  integerValue3 = Graph_GetNodeSize(parameter1);
   integerValue2 = *(int32_t *)(parameter1 + 0x6c);
   *(float *)(integerValue3 * parameter2 + 0x28 + integerValue2) = parameter5 + parameter5;
   pointerValue6 = (int32_t *)(integerValue3 * parameter2 + integerValue2);

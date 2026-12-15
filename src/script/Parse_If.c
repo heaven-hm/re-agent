@@ -22,7 +22,7 @@ uint32_t Parse_If(int32_t parameter1,uint32_t *parameter2)
   uint32_t *unsignedPointer3;
   int32_t integerValue4;
 
-  Sys_While(parameter1);
+  Parse_Keyword(parameter1);
   unsignedPointer1 = (uint32_t *)Mem_Alloc(0x24,4);
   unsignedPointer3 = unsignedPointer1;
   for (integerValue4 = 9; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
@@ -43,13 +43,13 @@ uint32_t Parse_If(int32_t parameter1,uint32_t *parameter2)
        (integerValue2 = Expr_Parse(parameter1,unsignedPointer1 + 3,0), integerValue2 == 0)) goto label_004bf7ef;
     integerValue2 = Lexer_Next(parameter1,integerValue4);
     if (integerValue2 != 0) {
-      integerValue2 = Sys_UnexpectedEndOfFile(parameter1,unsignedPointer1 + 4);
+      integerValue2 = Parse_Block(parameter1,unsignedPointer1 + 4);
       if (integerValue2 == 0) goto label_004bf7ef;
       integerValue2 = Lexer_Next(parameter1,integerValue4);
       if (integerValue2 == 0) {
         return 1;
       }
-      integerValue2 = Sys_While(parameter1);
+      integerValue2 = Parse_Keyword(parameter1);
       if (integerValue2 != 4) {
 label_004bf83d:
         Lexer_Unget(integerValue4,integerValue4);
@@ -60,10 +60,10 @@ label_004bf83d:
         Script_Error(string_Unexpected_end_of_file_00547db8);
         return 1;
       }
-      integerValue2 = Sys_While(parameter1);
+      integerValue2 = Parse_Keyword(parameter1);
       if (integerValue2 != 3) {
 label_004bf80b:
-        integerValue4 = Sys_UnexpectedEndOfFile(parameter1,unsignedPointer1 + 8);
+        integerValue4 = Parse_Block(parameter1,unsignedPointer1 + 8);
         if (integerValue4 != 0) {
           return 1;
         }
@@ -86,17 +86,17 @@ label_004bf80b:
         if (integerValue2 == 0) goto label_004bf7ef;
         integerValue2 = Lexer_Next(parameter1,integerValue4);
         if (integerValue2 == 0) break;
-        integerValue2 = Sys_UnexpectedEndOfFile(parameter1,unsignedPointer3 + 4);
+        integerValue2 = Parse_Block(parameter1,unsignedPointer3 + 4);
         if (integerValue2 == 0) goto label_004bf7ef;
         integerValue2 = Lexer_Next(parameter1,integerValue4);
         if (integerValue2 == 0) {
           return 1;
         }
-        integerValue2 = Sys_While(parameter1);
+        integerValue2 = Parse_Keyword(parameter1);
         if (integerValue2 != 4) goto label_004bf83d;
         integerValue2 = Lexer_Next(parameter1);
         if (integerValue2 == 0) break;
-        integerValue2 = Sys_While(parameter1);
+        integerValue2 = Parse_Keyword(parameter1);
         if (integerValue2 != 3) goto label_004bf80b;
         integerValue2 = Lexer_Next(parameter1,integerValue4);
       }

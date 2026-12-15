@@ -136,7 +136,7 @@ label_004050f5:
         unsignedPointer11 = unsignedPointer11 + 1;
         unsignedPointer13 = unsignedPointer13 + 1;
       }
-      unsignedValue7 = Script_GetArg(parameter3,1);
+      unsignedValue7 = Script_GetArgInt(parameter3,1);
       *(uint32_t *)(&globalData_00bc2388 + integerValue9) = unsignedValue7;
       globalData_00bc2384 = globalData_00bc2380;
       globalData_00bc2380 = globalData_00bc2380 + 1;
@@ -146,9 +146,9 @@ label_004050f5:
       goto label_0040528c;
     }
   }
-  Config_SaveGraphicOptions();
+  Config_ResetProfiles();
   Script_GetArgString(parameter3,0,&globalData_00bc28c8,0x20);
-  _globalData_00bc2388 = Script_GetArg(parameter3,1);
+  _globalData_00bc2388 = Script_GetArgInt(parameter3,1);
 label_0040528c:
   acStack_20[0] = '\x01';
   acStack_20[1] = '\0';

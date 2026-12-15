@@ -24,7 +24,7 @@ void Sound_LoadResource(uint32_t parameter1)
   integerValue1 = Resource_Exists(parameter1);
   if (integerValue1 != 0) {
     Resource_Load(parameter1,0);
-    Resource_ForEach(localValue_80,Sound_InvokeSoundFileSNotValidFo,0);
+    Resource_ForEach(localValue_80,Sound_LoadResourceEntry,0);
     Resource_Unload(parameter1);
   }
   return;

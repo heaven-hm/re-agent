@@ -62,8 +62,8 @@ switchTable_004b9d2a_caseD_0:
       if (codePointer3 == (char *)0x0) {
         integerValue6 = Lexer_Next(pointerValue2,pointerValue2 + 2);
         if (integerValue6 == 0) {
-          unsignedValue7 = DynObj_CreateMagicObject(pointerValue2);
-          unsignedValue7 = DynObj_LookupHashItem(pointerValue2,unsignedValue7);
+          unsignedValue7 = Lexer_LineText(pointerValue2);
+          unsignedValue7 = Lexer_TextLine(pointerValue2,unsignedValue7);
           Script_Error(string_Unexpected_end_of_file_in_line_005475b0,unsignedValue7);
           integerValue6 = 1;
           codePointer3 = localValue_10;
@@ -74,14 +74,14 @@ switchTable_004b9d2a_caseD_0:
         if (pointerValue2[6] != 0x16) {
           Expr_Free(localValue_10);
           localValue_10 = (char *)0x0;
-          unsignedValue7 = DynObj_CreateMagicObject(pointerValue2);
-          unsignedValue7 = DynObj_LookupHashItem(pointerValue2,unsignedValue7);
+          unsignedValue7 = Lexer_LineText(pointerValue2);
+          unsignedValue7 = Lexer_TextLine(pointerValue2,unsignedValue7);
           Script_Error(string_Expected_in_line_d_s_0054751c,unsignedValue7);
           integerValue6 = 1;
           codePointer3 = localValue_10;
           goto label_004ba2a1;
         }
-        localValue_10 = (char *)Sys_ScriptInternalErrorI(6,localValue_10,*(uint32_t *)(*pointerValue2 + 0xc),0);
+        localValue_10 = (char *)Expr_New(6,localValue_10,*(uint32_t *)(*pointerValue2 + 0xc),0);
         codePointer3 = localValue_10;
       }
       else {
@@ -103,13 +103,13 @@ label_004ba295:
           parameter1 = (int32_t *)((parameter1 != (int32_t *)0x1) + 3);
         }
         else if (unsignedValue8 == 1) {
-          unsignedValue7 = DynObj_CreateMagicObject(pointerValue2);
-          unsignedValue7 = DynObj_LookupHashItem(pointerValue2,unsignedValue7);
+          unsignedValue7 = Lexer_LineText(pointerValue2);
+          unsignedValue7 = Lexer_TextLine(pointerValue2,unsignedValue7);
           Script_Error(string_Syntax_error_in_line_d_s_B_005474dc,unsignedValue7);
           goto label_004ba295;
         }
       }
-      codePointer10 = (char *)Sys_ScriptInternalErrorI(8,&parameter1,*(uint32_t *)(*pointerValue2 + 0xc),0);
+      codePointer10 = (char *)Expr_New(8,&parameter1,*(uint32_t *)(*pointerValue2 + 0xc),0);
       if (localValue_10 != (char *)0x0) {
         codePointer9 = *(char **)(localValue_10 + 0x20);
         localValue_c = codePointer9;
@@ -129,8 +129,8 @@ label_004ba295:
       }
       else {
         integerValue6 = Expr_IsLeftAssoc((int32_t)codePointer10[1]);
-        integerValue4 = Sys_ScriptInternalErrorU((int32_t)localValue_c[1]);
-        integerValue5 = Sys_ScriptInternalErrorU((int32_t)codePointer10[1]);
+        integerValue4 = Expr_Precedence((int32_t)localValue_c[1]);
+        integerValue5 = Expr_Precedence((int32_t)codePointer10[1]);
         if (integerValue4 < (int32_t)(integerValue5 + (uint32_t)(integerValue6 != 0))) {
           do {
             codePointer3 = *(char **)(localValue_c + 0x20);
@@ -141,8 +141,8 @@ label_004ba295:
               goto label_004ba0f6;
             }
             localValue_c = codePointer3;
-            integerValue4 = Sys_ScriptInternalErrorU((int32_t)codePointer3[1]);
-            integerValue5 = Sys_ScriptInternalErrorU((int32_t)codePointer10[1]);
+            integerValue4 = Expr_Precedence((int32_t)codePointer3[1]);
+            integerValue5 = Expr_Precedence((int32_t)codePointer10[1]);
           } while (integerValue4 < (int32_t)(integerValue5 + (uint32_t)(integerValue6 != 0)));
         }
         codePointer3 = localValue_c;
@@ -169,8 +169,8 @@ label_004ba0f6:
     break;
   case 3:
     if (codePointer3 == (char *)0x0) {
-      unsignedValue7 = DynObj_CreateMagicObject(pointerValue2);
-      unsignedValue7 = DynObj_LookupHashItem(pointerValue2,unsignedValue7);
+      unsignedValue7 = Lexer_LineText(pointerValue2);
+      unsignedValue7 = Lexer_TextLine(pointerValue2,unsignedValue7);
       Script_Error(string_Syntax_error_in_line_d_s_E_0054755c,unsignedValue7);
       integerValue6 = 1;
       codePointer3 = localValue_10;
@@ -178,8 +178,8 @@ label_004ba0f6:
     }
     if (parameter1 != (int32_t *)0x1d) {
       if (globalData_00a43e80 != 0) goto switchTable_004b9d2a_caseD_0;
-      unsignedValue7 = DynObj_CreateMagicObject(pointerValue2);
-      unsignedValue7 = DynObj_LookupHashItem(pointerValue2,unsignedValue7);
+      unsignedValue7 = Lexer_LineText(pointerValue2);
+      unsignedValue7 = Lexer_TextLine(pointerValue2,unsignedValue7);
       Script_Error(string_Syntax_error_in_line_d_s_00547590,unsignedValue7);
       integerValue6 = 1;
       codePointer3 = localValue_10;
@@ -189,7 +189,7 @@ label_004ba0f6:
     integerValue6 = *(int32_t *)(codePointer3 + 0x20);
     while (integerValue6 != 0) {
       codePointer3 = *(char **)(codePointer3 + 0x20);
-      integerValue6 = Sys_ScriptInternalErrorU(0x1d);
+      integerValue6 = Expr_Precedence(0x1d);
       if (integerValue6 < codePointer3[2]) {
         codePointer3 = localValue_10;
         break;
@@ -197,7 +197,7 @@ label_004ba0f6:
       localValue_10 = codePointer3;
       integerValue6 = *(int32_t *)(codePointer3 + 0x20);
     }
-    codePointer3 = (char *)Sys_ScriptInternalErrorI(7,codePointer3,*(uint32_t *)(*pointerValue2 + 0xc),0);
+    codePointer3 = (char *)Expr_New(7,codePointer3,*(uint32_t *)(*pointerValue2 + 0xc),0);
     integerValue6 = *(int32_t *)(localValue_10 + 0x20);
     if (integerValue6 != 0) {
       if (*(char **)(integerValue6 + 0x18) == localValue_10) {
@@ -214,8 +214,8 @@ label_004ba0f6:
     integerValue6 = Lexer_Next(pointerValue2,pointerValue2 + 2);
     if (integerValue6 == 0) {
 label_004ba14d:
-      unsignedValue7 = DynObj_CreateMagicObject(pointerValue2);
-      unsignedValue7 = DynObj_LookupHashItem(pointerValue2,unsignedValue7);
+      unsignedValue7 = Lexer_LineText(pointerValue2);
+      unsignedValue7 = Lexer_TextLine(pointerValue2,unsignedValue7);
       codePointer3 = string_Unexpected_end_of_file_in_line_005475b0;
 label_004ba166:
       Script_Error(codePointer3,unsignedValue7);
@@ -230,8 +230,8 @@ label_004ba16e:
     integerValue4 = Expr_ParseTokens(pointerValue2,codePointer3 + 0x18,integerValue6,0);
     if (integerValue4 == 0) goto label_004ba16e;
     if (pointerValue2[6] != 0x1e) {
-      unsignedValue7 = DynObj_CreateMagicObject(pointerValue2);
-      unsignedValue7 = DynObj_LookupHashItem(pointerValue2,unsignedValue7);
+      unsignedValue7 = Lexer_LineText(pointerValue2);
+      unsignedValue7 = Lexer_TextLine(pointerValue2,unsignedValue7);
       codePointer3 = string_Expected_in_line_d_s_005475d8;
       goto label_004ba166;
     }
@@ -246,12 +246,12 @@ label_004ba16e:
     goto label_004b9cfa;
   case 4:
     if (codePointer3 == (char *)0x0) {
-      localValue_10 = (char *)Sys_ScriptInternalErrorI(2,pointerValue2[7],*(uint32_t *)(*pointerValue2 + 0xc),0);
+      localValue_10 = (char *)Expr_New(2,pointerValue2[7],*(uint32_t *)(*pointerValue2 + 0xc),0);
       codePointer3 = localValue_10;
     }
     else {
       if (*codePointer3 != '\x02') goto label_004ba1e4;
-      localValue_10 = (char *)Sys_ScriptInternalErrorI(2,pointerValue2[7],*(uint32_t *)(*pointerValue2 + 0xc),codePointer3)
+      localValue_10 = (char *)Expr_New(2,pointerValue2[7],*(uint32_t *)(*pointerValue2 + 0xc),codePointer3)
       ;
       codePointer3 = localValue_10;
     }
@@ -259,24 +259,24 @@ label_004ba16e:
   case 5:
     if (codePointer3 != (char *)0x0) {
 label_004ba1e4:
-      unsignedValue7 = DynObj_CreateMagicObject(pointerValue2);
-      unsignedValue7 = DynObj_LookupHashItem(pointerValue2,unsignedValue7);
+      unsignedValue7 = Lexer_LineText(pointerValue2);
+      unsignedValue7 = Lexer_TextLine(pointerValue2,unsignedValue7);
       Script_Error(string_Syntax_error_in_line_d_s_0054753c,unsignedValue7);
       integerValue6 = 1;
       codePointer3 = localValue_10;
       goto label_004ba2a1;
     }
-    localValue_10 = (char *)Sys_ScriptInternalErrorI(5,pointerValue2[7],*(uint32_t *)(*pointerValue2 + 0xc),0);
+    localValue_10 = (char *)Expr_New(5,pointerValue2[7],*(uint32_t *)(*pointerValue2 + 0xc),0);
     codePointer3 = localValue_10;
     break;
   case 6:
     if (codePointer3 != (char *)0x0) goto label_004ba1e4;
-    localValue_10 = (char *)Sys_ScriptInternalErrorI(3,pointerValue2 + 8,*(uint32_t *)(*pointerValue2 + 0xc),0);
+    localValue_10 = (char *)Expr_New(3,pointerValue2 + 8,*(uint32_t *)(*pointerValue2 + 0xc),0);
     codePointer3 = localValue_10;
     break;
   case 7:
     if (codePointer3 != (char *)0x0) goto label_004ba1e4;
-    localValue_10 = (char *)Sys_ScriptInternalErrorI(1,pointerValue2 + 10,*(uint32_t *)(*pointerValue2 + 0xc),0);
+    localValue_10 = (char *)Expr_New(1,pointerValue2 + 10,*(uint32_t *)(*pointerValue2 + 0xc),0);
     codePointer3 = localValue_10;
   }
 label_004ba0fc:

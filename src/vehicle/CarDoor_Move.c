@@ -102,18 +102,18 @@ void CarDoor_Move(int32_t parameter1,uint32_t *parameter2)
   else {
     stackFloatValue_6c = *(float *)(parameter1 + 0x98);
   }
-  floatValue16 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue16 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue7 = Game_GetWorld(parameter1,&stackDoubleValue_40,(float)(floatValue16 * (long double)stackFloatValue_6c));
-  WorldObject_CommitTransform(unsignedValue7);
+  DynCube_Move(unsignedValue7);
   integerValue8 = **(int32_t **)(parameter1 + 0x138);
   if (integerValue8 == 0) {
-    Mat33_RotateX(afStack_68,*(uint32_t *)(parameter1 + 0x13c));
+    Matrix_SetRotX(afStack_68,*(uint32_t *)(parameter1 + 0x13c));
   }
   else if (integerValue8 == 1) {
-    Mat33_RotateY(afStack_68,*(uint32_t *)(parameter1 + 0x13c));
+    Matrix_SetRotY(afStack_68,*(uint32_t *)(parameter1 + 0x13c));
   }
   else if (integerValue8 == 2) {
-    Mat33_RotateZ(afStack_68,*(uint32_t *)(parameter1 + 0x13c));
+    Matrix_SetRotZ(afStack_68,*(uint32_t *)(parameter1 + 0x13c));
   }
   floatValue1 = afStack_68[3] * *(float *)(parameter1 + 0x10c) +
           afStack_68[0] * *(float *)(parameter1 + 0x108) + stackFloatValue_50 * *(float *)(parameter1 + 0x110);

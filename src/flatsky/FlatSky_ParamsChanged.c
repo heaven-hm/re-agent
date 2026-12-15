@@ -26,7 +26,7 @@ void FlatSky_ParamsChanged(int32_t parameter1)
   stackUnsignedValue_8 = (uint8_t)(int64_t)ROUND(*(float *)(parameter1 + 0x7c) * 255.0);
   unsignedValue2 = stackUnsignedValue_8;
   stackUnsignedValue_8 = (uint8_t)(int64_t)ROUND(*(float *)(parameter1 + 0x78) * 255.0);
-  Display_SetBackgroundColourFn(stackUnsignedValue_8,unsignedValue2,unsignedValue1);
+  Display_SetClearColor(stackUnsignedValue_8,unsignedValue2,unsignedValue1);
   if (*(char *)(parameter1 + 200) != '\0') {
     *(uint32_t *)(parameter1 + 0xb0) = *(uint32_t *)(parameter1 + 0xbc);
     *(uint32_t *)(parameter1 + 0xb4) = *(uint32_t *)(parameter1 + 0xc0);

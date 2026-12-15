@@ -67,13 +67,13 @@ label_0043173a:
     else {
       floatValue1 = *(float *)(parameter1 + 0x98);
     }
-    floatValue12 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+    floatValue12 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
     integerValue4 = *(int32_t *)(*(int32_t *)(parameter1 + 0x1b4) + 0x2d4);
     integerValue8 = *(int32_t *)(integerValue4 + 0x150);
     floatValue1 = (float)(floatValue12 * (long double)floatValue1);
     if (*(int32_t *)(parameter1 + 0x754) == -1) {
       if (integerValue8 == 0) {
-        FX_SmokeEmit(parameter1 + 0x20,1,0,0x3f800000,floatValue1 * 0.25,floatValue1 * 0.05,floatValue1 * 0.005,3,1,0,
+        Explosion_Spawn(parameter1 + 0x20,1,0,0x3f800000,floatValue1 * 0.25,floatValue1 * 0.05,floatValue1 * 0.005,3,1,0,
                      string_1009_01_1_0053bc88,string_explo_03_l_0053bc94,0xffffffff,0,0x47c80000,0);
       }
       else {
@@ -83,11 +83,11 @@ label_0043173a:
           do {
             unsignedValue5 = Game_GetRandom(0x1e);
             unsignedValue5 = Random_Int(unsignedValue5);
-            WeaponType_UpdateAnim(&stackDoubleValue_28,parameter1,*unsignedPointer9);
+            Model_GetPoint(&stackDoubleValue_28,parameter1,*unsignedPointer9);
             stackDoubleValue_28 = stackDoubleValue_28 + *(double *)(parameter1 + 0x20);
             stackDoubleValue_20 = stackDoubleValue_20 + *(double *)(parameter1 + 0x28);
             stackDoubleValue_18 = stackDoubleValue_18 + *(double *)(parameter1 + 0x30);
-            FX_SmokeEmit(&stackDoubleValue_28,1,unsignedValue5,0x3f800000,0x46400000,0x45400000,0x45400000,3,2,0,
+            Explosion_Spawn(&stackDoubleValue_28,1,unsignedValue5,0x3f800000,0x46400000,0x45400000,0x45400000,3,2,0,
                          string_1009_01_1_0053bc88,string_explo_03_l_0053bc94,0xffffffff,0,0x47c80000,0);
             unsignedPointer9 = unsignedPointer9 + 1;
             integerValue8 = integerValue8 + -1;
@@ -128,7 +128,7 @@ label_0043173a:
         unsignedPointer9 = unsignedPointer9 + 1;
         doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
       }
-      Mat33_PostRotateX(&stackDoubleValue_28,&stackDoubleValue_28,0xbfc90fdb);
+      Matrix_RotateX(&stackDoubleValue_28,&stackDoubleValue_28,0xbfc90fdb);
       unsignedPointer9 = (uint32_t *)(parameter1 + 0x20);
       unsignedPointer11 = (uint32_t *)(parameter1 + 0x848);
       for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
@@ -144,7 +144,7 @@ label_0043173a:
         unsignedPointer9 = unsignedPointer9 + 1;
       }
       *(uint8_t *)(parameter1 + 0x8b8) = 0;
-      Car_DetectionSweep(parameter1 + 0x8c0,(uint32_t *)(parameter1 + 0x848),parameter1,1);
+      AIDetector_Update(parameter1 + 0x8c0,(uint32_t *)(parameter1 + 0x848),parameter1,1);
     }
     if ((*(char *)(parameter1 + 0x751) == '\0') && (characterValue3 != '\0')) {
       AIDetection_RemoveRefs(parameter1 + 0x8c0);

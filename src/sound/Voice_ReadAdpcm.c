@@ -31,7 +31,7 @@ void Voice_ReadAdpcm(uint32_t parameter1,int32_t parameter2,uint32_t parameter3)
   integerValue3 = integerValue3 + 1;
 label_00496d1c:
   if (0 < integerValue3) {
-    Resource_Unpack(*(uint32_t *)(parameter2 + 0x18),&globalData_005ca674,integerValue3);
+    File_Read(*(uint32_t *)(parameter2 + 0x18),&globalData_005ca674,integerValue3);
     File_Flush(*(uint32_t *)(parameter2 + 0x18));
     if (byteValue2) {
       File_Seek(*(uint32_t *)(parameter2 + 0x18),0xffffffff,1);

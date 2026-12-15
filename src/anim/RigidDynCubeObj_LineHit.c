@@ -137,7 +137,7 @@ void RigidDynCubeObj_LineHit(int32_t parameter1,uint32_t *parameter2)
             floatValue1 = *(float *)(parameter1 + 0x98);
           }
           apfStack_198[0] = floatPointer38;
-          floatValue45 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+          floatValue45 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
           floatValue2 = (float)(floatValue45 * (long double)floatValue1);
           floatValue45 = (long double)*(double *)(parameter1 + 0x20) - floatValue45 * (long double)floatValue1;
           if (((((floatValue45 <= (long double)*localValue_240) || (floatValue45 <= (long double)*localValue_260)) &&

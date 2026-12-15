@@ -17,6 +17,6 @@
 
 void AIWalkToNode_Start(uint32_t parameter1,int32_t parameter2)
 {
-  *(CodePointer **)(parameter2 + 0x18) = FX_WalkToNodeD;
+  *(CodePointer **)(parameter2 + 0x18) = AIWalkToNode_Update;
   return;
 }

@@ -26,7 +26,7 @@ void WeaponGunPickup(int32_t parameter1,int32_t *parameter2)
     if (*pointerValue1 != 0) {
       while (pointerValue1 != (int32_t *)0x0) {
         unsignedValue3 = Gun_GetType();
-        characterValue2 = TaskType_IsDerivedFrom((int16_t)pointerValue1[7],unsignedValue3);
+        characterValue2 = TaskType_IsA((int16_t)pointerValue1[7],unsignedValue3);
         if (((characterValue2 != '\0') && ((int32_t *)pointerValue1[0x4a] != (int32_t *)0x0)) &&
            (*(int32_t *)pointerValue1[0x4a] == *parameter2)) {
           if ((uint32_t *)pointerValue1[0x4b] != (uint32_t *)0x0) {
@@ -38,9 +38,9 @@ void WeaponGunPickup(int32_t parameter1,int32_t *parameter2)
         if ((pointerValue1 == (int32_t *)0x0) || (*pointerValue1 == 0)) break;
       }
     }
-    Weapon_EntityCreate(parameter1,0,*parameter2,parameter2[1],1);
+    Gun_New(parameter1,0,*parameter2,parameter2[1],1);
 label_00460053:
-    Sound_EventTrigger(string_weaponpickup_1_0053f410,0,0);
+    Sound_PlayDefined(string_weaponpickup_1_0053f410,0,0);
   }
   return;
 }

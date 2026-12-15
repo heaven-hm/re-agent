@@ -43,6 +43,6 @@ void AnimTask_ParamsChanged(int32_t parameter1,char *parameter2)
     } while (unsignedPointer3 != (uint32_t *)0x0);
   }
   AnimTask_Seek(parameter1,0);
-  Script_Isexists(parameter1 + 0x200f8,parameter1);
+  VarString_Bind(parameter1 + 0x200f8,parameter1);
   return;
 }

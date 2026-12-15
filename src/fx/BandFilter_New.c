@@ -21,7 +21,7 @@ int32_t BandFilter_New (uint32_t parameter1,uint32_t parameter2,float parameter3
   int32_t integerValue2;
   uint32_t unsignedValue3;
 
-  integerValue2 = Object_Create(parameter1,globalData_00543d50,0);
+  integerValue2 = Task_New(parameter1,globalData_00543d50,0);
   *(uint32_t *)(integerValue2 + 0x20) = parameter2;
   *(uint32_t *)(integerValue2 + 0x24) = 0;
   *(uint32_t *)(integerValue2 + 0x28) = parameter8;
@@ -58,9 +58,9 @@ int32_t BandFilter_New (uint32_t parameter1,uint32_t parameter2,float parameter3
   *(float *)(integerValue2 + 100) = parameter3;
   *(float *)(integerValue2 + 0x68) = parameter4;
   *(uint32_t *)(integerValue2 + 0x60) = globalData_00543d54;
-  characterValue1 = QHash_ValueGet();
+  characterValue1 = Mem_GetMode();
   if (characterValue1 == '\0') {
-    QHash_ValueSet();
+    Mem_SetDefaultMode();
   }
   *(uint32_t *)(integerValue2 + 0x70) = 0;
   unsignedValue3 = Sprite_New(globalData_00935c04);

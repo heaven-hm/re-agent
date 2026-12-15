@@ -51,10 +51,10 @@ void CutScene_ParamChangedHandler(int32_t parameter1,char *parameter2)
       unsignedPointer3 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
     } while (unsignedPointer3 != (uint32_t *)0x0);
   }
-  Script_Isexists(parameter1 + 0x7c,parameter1);
-  Script_Isexists(parameter1 + 0xcc,parameter1);
-  Script_Isexists(parameter1 + 0x11c,parameter1);
-  Script_Isexists(parameter1 + 0x16c,parameter1);
-  Script_Isexists(parameter1 + 0x1bc,parameter1);
+  VarString_Bind(parameter1 + 0x7c,parameter1);
+  VarString_Bind(parameter1 + 0xcc,parameter1);
+  VarString_Bind(parameter1 + 0x11c,parameter1);
+  VarString_Bind(parameter1 + 0x16c,parameter1);
+  VarString_Bind(parameter1 + 0x1bc,parameter1);
   return;
 }

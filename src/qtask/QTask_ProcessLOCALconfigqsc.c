@@ -23,29 +23,29 @@ void QTask_ProcessLOCALconfigqsc(int32_t parameter1)
 
   globalData_00567c8c = parameter1;
   unsignedValue1 = Task_GetRootType(0);
-  unsignedValue1 = Object_Create(0,unsignedValue1);
+  unsignedValue1 = Task_New(0,unsignedValue1);
   *(uint32_t *)(globalData_00567c8c + 0x48) = unsignedValue1;
   Task_SetUnusedRoot(*(uint32_t *)(globalData_00567c8c + 0x48));
-  Frames_Set(0x1e);
+  FramesSet(0x1e);
   *(uint32_t *)(globalData_00567c8c + 0x40) = 0;
   *(uint32_t *)(globalData_00567c8c + 0x4c) = 0;
   *(uint32_t *)(globalData_00567c8c + 0x50) = 0;
   Config_Read(string_LOCAL_config_qsc_005362f4);
-  Weapon_TypeOpen();
+  WeaponType_LoadAll();
   HumanPlayer_LoadParameters();
   GameMaterial_LoadParameters();
-  Magic_ObjLoad(string_LOCAL_magicobj_005362e4);
-  Anim_TriggerLoad(string_LOCAL_animtrigger_005362d0);
-  Physics_ObjLoad(string_LOCAL_physicsobj_005362bc);
-  Weapon_ConfigRead(parameter1,string_LOCAL_weapons_weaponconfig_qsc_0053629c);
+  MagicObjLoad(string_LOCAL_magicobj_005362e4);
+  AnimTriggerLoad(string_LOCAL_animtrigger_005362d0);
+  PhysicsObjLoad(string_LOCAL_physicsobj_005362bc);
+  WeaponConfig_Read(parameter1,string_LOCAL_weapons_weaponconfig_qsc_0053629c);
   unsignedValue1 = ModelLODSettingsContainer_GetType(0);
-  Object_Create(parameter1,unsignedValue1);
+  Task_New(parameter1,unsignedValue1);
   AIConfig_UnableToCreateHumana(parameter1);
   *(uint32_t *)(globalData_00567c8c + 0x28) = 0;
   *(uint32_t *)(globalData_00567c8c + 0x2c) = 0;
   unsignedValue1 = Screen_New(globalData_00567c8c);
   *(uint32_t *)(globalData_00567c8c + 0x20) = unsignedValue1;
-  unsignedValue1 = InputPort_Process(globalData_00567c8c);
+  unsignedValue1 = InputPort_New(globalData_00567c8c);
   *(uint32_t *)(globalData_00567c8c + 0x24) = unsignedValue1;
   SoundSys_NewController(globalData_00567c8c);
   if (globalData_00c28c61 != '\0') {
@@ -53,13 +53,13 @@ void QTask_ProcessLOCALconfigqsc(int32_t parameter1)
     if (globalData_00c28f80 != '\0') {
       unsignedValue1 = 3;
     }
-    unsignedValue1 = Config_SetGamma(unsignedValue1,0x3cf5c28f,0x3a83126f,0x3a83126f,0x3cf5c28f,0x3a83126f,0x3a83126f,
+    unsignedValue1 = Profile_GetKeys(unsignedValue1,0x3cf5c28f,0x3a83126f,0x3a83126f,0x3cf5c28f,0x3a83126f,0x3a83126f,
                             0x3cf5c28f,0x3a83126f,0x3a83126f,0x3cf5c28f,0x3a83126f,0x3a83126f);
-    unsignedValue1 = Config_SetResolution(unsignedValue1);
-    InputPort_Action(0,unsignedValue1);
+    unsignedValue1 = Profile_GetKeyCount(unsignedValue1);
+    InputPort_Setup(0,unsignedValue1);
     globalData_00bc20a0 = 1;
   }
-  AppContext_SetActiveCallback(QTask_InvokeRestoreDevice,0);
+  AppContext_SetActiveCallback(Flow_FocusChanged,0);
   integerValue2 = File_Open(string_anys_afp_00536340,&globalData_00536298);
   if (integerValue2 != 0) {
     Unresolved_004A52A4(integerValue2,0,0);

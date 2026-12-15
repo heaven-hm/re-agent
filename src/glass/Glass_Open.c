@@ -25,24 +25,24 @@ void Glass_Open(void)
   uint16_t extraOutputRegister;
   uint16_t extraOutputRegister;
 
-  unsignedValue1 = MagicObj_GetTypeId(0,0);
-  unsignedValue1 = TaskType_Register(string_Glass_0053c878,0x148,unsignedValue1);
+  unsignedValue1 = MagicObj_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_Glass_0053c878,0x148,unsignedValue1);
   _globalData_0057c220 = ((uint32_t)(((uint64_t)(globalData_0057c220_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
   QTask_RemoveEventCallback(unsignedValue1,0,Glass_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),1,Glass_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),2,ExplodeMagicObj_Setup);
-  unsignedValue1 = RigidDynCubeObj_GetEvent0(AIGraph_LoadParameters);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),1,Glass_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),2,Glass_Delete);
+  unsignedValue1 = RigidDynCubeObj_GetEvent0(Task_Nothing);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = RigidDynCubeObj_GetEvent1(VehiclePhysics_Invoke2);
+  unsignedValue1 = RigidDynCubeObj_GetEvent1(RocketPod_GetArgSize);
   QTask_RemoveEventCallback(_globalData_0057c220 & 0xffff,unsignedValue1);
-  unsignedValue1 = Game_GetEvent9(DoorCabinet_Invoke333333333);
+  unsignedValue1 = Game_GetEvent9(Glass_Hit);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Game_GetEvent11(Glass_Update);
+  unsignedValue1 = Game_GetEvent11(Glass_Blast);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = PhysicsObj_GetHitEvent(DoorCabinet_Invoke333333333Glassshatte);
+  unsignedValue1 = PhysicsObj_GetHitEvent(Glass_Touch);
   QTask_RemoveEventCallback(_globalData_0057c220 & 0xffff,unsignedValue1);
   unsignedValue1 = AIDetection_GetEvent0(Task_FalseHandler);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),unsignedValue1);
-  TaskType_Set(string_TASKTYPE_GLASS_0053c868,_globalData_0057c220 & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_GLASS_0053c868,_globalData_0057c220 & 0xffff);
   return;
 }

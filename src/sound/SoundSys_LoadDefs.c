@@ -23,7 +23,7 @@ uint32_t SoundSys_LoadDefs(uint32_t parameter1,char *parameter2)
   char *codePointer4;
   uint8_t localValue_400 [1024];
 
-  unsignedValue2 = Object_Create(parameter1,globalData_0054880e,parameter2);
+  unsignedValue2 = Task_New(parameter1,globalData_0054880e,parameter2);
   unsignedValue3 = 0xffffffff;
   codePointer4 = parameter2;
   do {

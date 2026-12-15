@@ -37,7 +37,7 @@ void Car_ParseDef(uint32_t parameter1,int32_t *parameter2)
   (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (unsignedValue6 & 0xffff)])(parameter1,parameter2);
   integerValue7 = parameter2[2];
   parameter2[2] = integerValue7 + 1;
-  integerValue7 = Script_GetArg(integerValue2,integerValue7);
+  integerValue7 = Script_GetArgInt(integerValue2,integerValue7);
   *(int32_t *)(integerValue1 + 0x118) = integerValue7;
   parameter2 = (int32_t *)0x0;
   if (0 < integerValue7) {
@@ -45,27 +45,27 @@ void Car_ParseDef(uint32_t parameter1,int32_t *parameter2)
     do {
       integerValue7 = pointerValue3[2];
       pointerValue3[2] = integerValue7 + 1;
-      unsignedValue4 = Script_GetArg(integerValue2,integerValue7);
+      unsignedValue4 = Script_GetArgInt(integerValue2,integerValue7);
       unsignedPointer9[-1] = unsignedValue4;
       integerValue7 = pointerValue3[2];
       pointerValue3[2] = integerValue7 + 1;
-      unsignedValue4 = Script_GetArg(integerValue2,integerValue7);
+      unsignedValue4 = Script_GetArgInt(integerValue2,integerValue7);
       *unsignedPointer9 = unsignedValue4;
       integerValue7 = pointerValue3[2];
       pointerValue3[2] = integerValue7 + 1;
-      floatValue11 = (long double)Profile_ValueSet(integerValue2,integerValue7);
+      floatValue11 = (long double)Script_GetArgReal(integerValue2,integerValue7);
       *(float *)(unsignedPointer9 + 3) = (float)floatValue11;
       integerValue7 = pointerValue3[2];
       pointerValue3[2] = integerValue7 + 1;
-      unsignedValue8 = Script_GetArg(integerValue2,integerValue7);
+      unsignedValue8 = Script_GetArgInt(integerValue2,integerValue7);
       *(uint32_t *)(unsignedPointer9 + 7) = unsignedValue8;
       integerValue7 = pointerValue3[2];
       pointerValue3[2] = integerValue7 + 1;
-      floatValue11 = (long double)Profile_ValueSet(integerValue2,integerValue7);
+      floatValue11 = (long double)Script_GetArgReal(integerValue2,integerValue7);
       *(float *)(unsignedPointer9 + 0xb) = (float)(floatValue11 * (long double)4096.0);
       integerValue7 = pointerValue3[2];
       pointerValue3[2] = integerValue7 + 1;
-      floatValue11 = (long double)Profile_ValueSet(integerValue2,integerValue7);
+      floatValue11 = (long double)Script_GetArgReal(integerValue2,integerValue7);
       *(float *)(unsignedPointer9 + 0xf) = (float)floatValue11;
       parameter2 = (int32_t *)((int32_t)parameter2 + 1);
       unsignedPointer9 = unsignedPointer9 + 0x14;
@@ -73,22 +73,22 @@ void Car_ParseDef(uint32_t parameter1,int32_t *parameter2)
   }
   integerValue7 = pointerValue3[2];
   pointerValue3[2] = integerValue7 + 1;
-  floatValue11 = (long double)Profile_ValueSet(integerValue2,integerValue7);
+  floatValue11 = (long double)Script_GetArgReal(integerValue2,integerValue7);
   *(float *)(integerValue1 + 0x25c) = (float)(floatValue11 * (long double)4096.0);
   integerValue7 = pointerValue3[2];
   pointerValue3[2] = integerValue7 + 1;
-  unsignedValue4 = Script_GetArg(integerValue2,integerValue7);
+  unsignedValue4 = Script_GetArgInt(integerValue2,integerValue7);
   *(uint8_t *)(integerValue1 + 0x260) = unsignedValue4;
   integerValue7 = pointerValue3[2];
   pointerValue3[2] = integerValue7 + 1;
-  unsignedValue4 = Script_GetArg(integerValue2,integerValue7);
+  unsignedValue4 = Script_GetArgInt(integerValue2,integerValue7);
   *(uint8_t *)(integerValue1 + 0x261) = unsignedValue4;
   integerValue7 = pointerValue3[2];
   pointerValue3[2] = integerValue7 + 1;
   Script_GetArgString(integerValue2,integerValue7,integerValue1 + 0x262,0x20);
   integerValue7 = pointerValue3[2];
   pointerValue3[2] = integerValue7 + 1;
-  integerValue7 = Script_GetArg(integerValue2,integerValue7);
+  integerValue7 = Script_GetArgInt(integerValue2,integerValue7);
   integerValue10 = 0;
   *(int32_t *)(integerValue1 + 0x2ac) = integerValue7;
   if (0 < integerValue7) {
@@ -96,7 +96,7 @@ void Car_ParseDef(uint32_t parameter1,int32_t *parameter2)
     do {
       integerValue7 = pointerValue3[2];
       pointerValue3[2] = integerValue7 + 1;
-      unsignedValue8 = Script_GetArg(integerValue2,integerValue7);
+      unsignedValue8 = Script_GetArgInt(integerValue2,integerValue7);
       integerValue10 = integerValue10 + 1;
       *parameter2 = unsignedValue8;
       parameter2 = parameter2 + 1;

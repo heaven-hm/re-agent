@@ -159,7 +159,7 @@ label_004fd792:
         }
         floatValue11 = (long double)Particle2D_GetRadius(parameter1);
         Particle2D_GetCenter(&localValue_78,parameter1);
-        WorldObject_CommitTransform(*(uint32_t *)(parameter1 + 0xb8),parameter1,&localValue_78,(float)floatValue11)
+        DynCube_Move(*(uint32_t *)(parameter1 + 0xb8),parameter1,&localValue_78,(float)floatValue11)
         ;
       }
     }

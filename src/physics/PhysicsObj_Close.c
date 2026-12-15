@@ -19,9 +19,9 @@ void PhysicsObj_Close(void)
 {
   uint16_t extraOutputRegister;
 
-  QTask_InitContext(globalData_0054e4cc);
-  QTask_InitContext(globalData_0054e4cd);
-  QTask_InitContext(globalData_0054e4ce);
+  TaskEvent_Free(globalData_0054e4cc);
+  TaskEvent_Free(globalData_0054e4cd);
+  TaskEvent_Free(globalData_0054e4ce);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a774b0) & 0xFFFFULL))));
   return;
 }

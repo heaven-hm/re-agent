@@ -25,7 +25,7 @@ void Human_CollFilterHandler(int32_t parameter1,uint8_t *parameter2)
 
   if (((parameter1 != *(int32_t *)(parameter2 + 4)) && (parameter1 != *(int32_t *)(parameter2 + 8))) &&
      (parameter1 != *(int32_t *)(parameter2 + 0xc))) {
-    characterValue1 = Human_IsActivePlayer(parameter1);
+    characterValue1 = Human_IsPlayer(parameter1);
     if (characterValue1 == '\0') {
       if (*(int32_t *)(parameter2 + 0xc) != 0) {
         integerValue3 = Human_GetTeam(*(int32_t *)(parameter2 + 0xc));

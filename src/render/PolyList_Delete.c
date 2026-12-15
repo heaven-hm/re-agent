@@ -21,7 +21,7 @@ void PolyList_Delete(int32_t parameter1)
     DynCube_ListRemove(*(uint32_t *)(parameter1 + 0x68),parameter1,0);
   }
   if (*(int32_t *)(parameter1 + 0xb4) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0xb4));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0xb4));
   }
   return;
 }

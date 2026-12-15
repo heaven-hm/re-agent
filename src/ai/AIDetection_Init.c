@@ -23,7 +23,7 @@ void AIDetection_Init(void)
   _globalData_005c8b0c = 0;
   _globalData_005c8b10 = 0;
   _globalData_005c8b14 = 0;
-  globalData_005c8ac0 = Mem_Alloc8(0xc0);
+  globalData_005c8ac0 = QTaskList_New(0xc0);
   unsignedPointer2 = (uint32_t *)&globalData_005c8ac4;
   for (integerValue1 = 0x10; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
     *unsignedPointer2 = 0x1810181;

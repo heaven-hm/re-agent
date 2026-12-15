@@ -33,7 +33,7 @@ void MenuUI_Invokemusic(int32_t parameter1)
   integerValue3 = parameter1;
   bytePointer2 = (uint8_t *)(parameter1 + 0x27cc);
   if ((*(char *)(parameter1 + 0x282c) != '\0') && (*(char *)(parameter1 + 0x26bf) != '\0')) {
-    menu_music(parameter1);
+    MenuManager_PlayMusic(parameter1);
   }
   integerValue8 = *(int32_t *)(integerValue3 + 0x27e0);
   if (integerValue8 != 0) {
@@ -59,7 +59,7 @@ void MenuUI_Invokemusic(int32_t parameter1)
        (*(int32_t *)(integerValue3 + 0x27e8) == 0)) {
       if (0xe10 < globalData_0057bae8) {
         MenuManager_Free(integerValue3);
-        Flow_SetState(8);
+        Flow_SetRequest(8);
         globalData_0057bae8 = 0;
         return;
       }
@@ -95,9 +95,9 @@ void MenuUI_Invokemusic(int32_t parameter1)
     *bytePointer2 = (uint8_t)parameter1;
     *(uint8_t *)(integerValue3 + 0x27cd) = parameter1 != stackIntegerValue_4 & (uint8_t)parameter1;
     *(bool *)(integerValue3 + 0x27ce) = parameter1 == 0 && parameter1 != stackIntegerValue_4;
-    integerValue8 = Display_GetActiveMode();
+    integerValue8 = Display_GetMode();
     *pointerValue1 = *pointerValue1 + (0x140 - (*(int32_t *)(integerValue8 + 4) >> 1));
-    integerValue8 = Display_GetActiveMode();
+    integerValue8 = Display_GetMode();
     *pointerValue10 = *pointerValue10 + (0xf0 - (*(int32_t *)(integerValue8 + 8) >> 1));
   default:
 switchTable_004181b9_default:
@@ -117,7 +117,7 @@ switchTable_004181b9_default:
     *bytePointer2 = 0;
     goto switchTable_004181b9_default;
   case 4:
-    Menu_FormatScreen(integerValue3,0);
+    MenuManager_Refresh(integerValue3,0);
 label_0041831a:
     *(uint32_t *)(integerValue3 + 0xcc) = 0;
     *(uint32_t *)(integerValue3 + 0xc4) = 0;
@@ -205,19 +205,19 @@ label_0041831a:
     break;
   case 10:
     MenuManager_Free(integerValue3);
-    Flow_SetState(1);
+    Flow_SetRequest(1);
     return;
   case 0xb:
-    Flow_SetState(6);
+    Flow_SetRequest(6);
     *(uint32_t *)(integerValue3 + 0x28) = 9;
     return;
   case 0xc:
-    Flow_SetState(5);
+    Flow_SetRequest(5);
     *(uint32_t *)(integerValue3 + 0x28) = 9;
     return;
   case 0xd:
     MenuManager_Free(integerValue3);
-    Flow_SetState(4);
+    Flow_SetRequest(4);
     return;
   case 0xe:
     MenuManager_OpenPopup(integerValue3);

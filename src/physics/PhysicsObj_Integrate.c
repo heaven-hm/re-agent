@@ -34,8 +34,8 @@ uint32_t PhysicsObj_Integrate(int32_t parameter1,float parameter2,float paramete
   localValue_18 = localValue_10 * *(float *)(parameter1 + 0x88);
   localValue_14 = localValue_10 * *(float *)(parameter1 + 0x8c);
   localValue_10 = localValue_10 * *(float *)(parameter1 + 0x90);
-  ForceAccumulator_Add(integerValue1,&localValue_18);
-  unsignedValue2 = ForceAccumulator_Integrate(integerValue1,parameter1 + 0x70);
+  Body_AddForce(integerValue1,&localValue_18);
+  unsignedValue2 = Body_Integrate(integerValue1,parameter1 + 0x70);
   *(float *)(parameter1 + 0x120) = *(float *)(parameter1 + 0x120) * parameter4;
   *(float *)(parameter1 + 0x124) = *(float *)(parameter1 + 0x124) * parameter4;
   *(float *)(parameter1 + 0x128) = *(float *)(parameter1 + 0x128) * parameter4;

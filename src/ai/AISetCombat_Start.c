@@ -17,7 +17,7 @@
 
 void AISetCombat_Start(uint32_t parameter1,int32_t parameter2)
 {
-  *(CodePointer **)(parameter2 + 0x18) = SetCombat_Run;
-  *(CodePointer **)(parameter2 + 0x20) = AI_ValidateCombatTask;
+  *(CodePointer **)(parameter2 + 0x18) = AISetCombat_Update;
+  *(CodePointer **)(parameter2 + 0x20) = AISetCombat_End;
   return;
 }

@@ -74,13 +74,13 @@ void Keyboard_Open(void)
   if (integerValue1 == 0) {
     globalData_005c8e30 = 1;
   }
-  Display_SyncVSync();
-  Display_SwapBuffers(0);
+  Keyboard_SetPresent();
+  Keyboard_SetBlocked(0);
   unsignedPointer3 = &globalData_00c28e80;
   for (integerValue1 = 0x40; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
     *unsignedPointer3 = 0;
     unsignedPointer3 = unsignedPointer3 + 1;
   }
-  FX_FailedToRegisterWinp(DisplayRender_InvokeOpenDevice);
+  AppMain_AddWinProcCallback(Keyboard_WinProcCB);
   return;
 }

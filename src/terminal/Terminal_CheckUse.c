@@ -26,7 +26,7 @@ void Terminal_CheckUse(int32_t parameter1,int32_t parameter2)
   double stackDoubleValue_8;
 
   if (*(char *)(parameter1 + 0x240) != '\0') {
-    WeaponType_UpdateAnim(&stackDoubleValue_30,parameter1,1);
+    Model_GetPoint(&stackDoubleValue_30,parameter1,1);
     stackDoubleValue_30 = stackDoubleValue_30 + *(double *)(parameter1 + 0x20);
     stackDoubleValue_28 = stackDoubleValue_28 + *(double *)(parameter1 + 0x28);
     stackDoubleValue_20 = stackDoubleValue_20 + *(double *)(parameter1 + 0x30);

@@ -41,7 +41,7 @@ void DynCube_AddBox(int32_t parameter1,int32_t parameter2,double *parameter3,dou
   int16_t *shortPointer22;
   int32_t localValue_2c;
 
-  integerValue17 = DynObj_InvalidCategory(parameter6,*(uint16_t *)(parameter2 + 0x1c));
+  integerValue17 = DynCube_GetTree(parameter6,*(uint16_t *)(parameter2 + 0x1c));
   unsignedValue18 = DynCube_GetRoot(parameter1,integerValue17);
   localValue_2c = (int32_t)(int64_t)ROUND(*parameter3);
   integerValue9 = localValue_2c;

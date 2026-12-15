@@ -25,7 +25,7 @@ uint32_t * AIDetector_AddSlot(int32_t parameter1,uint32_t parameter2,uint32_t pa
   unsignedPointer2[2] = unsignedValue1;
   unsignedPointer2[4] = 0;
   unsignedPointer2[5] = 0;
-  unsignedValue1 = Frames_GetUpdateCounter();
+  unsignedValue1 = Flow_GetFrames();
   unsignedPointer2[8] = 0;
   unsignedPointer2[6] = unsignedValue1;
   unsignedPointer2[9] = 0;

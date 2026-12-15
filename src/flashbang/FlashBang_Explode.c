@@ -31,8 +31,8 @@ int32_t FlashBang_Explode(int32_t *parameter1,int32_t *parameter2,uint32_t param
   int32_t stackIntegerValue_8;
   uint32_t stackUnsignedValue_4;
 
-  unsignedValue3 = Script_FormatString(globalData_005c1144,0);
-  integerValue4 = Object_Create(unsignedValue3);
+  unsignedValue3 = Level_GetDynamic(globalData_005c1144,0);
+  integerValue4 = Task_New(unsignedValue3);
   localValue_10 = parameter1;
   *(uint32_t *)(integerValue4 + 0x40) = parameter3;
   *(uint32_t *)(integerValue4 + 0x3c) = parameter4;

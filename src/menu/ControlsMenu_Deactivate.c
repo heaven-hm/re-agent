@@ -23,9 +23,9 @@ void ControlsMenu_Deactivate(int32_t parameter1)
   if (*(char *)(parameter1 + 0x358) != '\0') {
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_nOffset_0053b900,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     Game_DataSymbolLoad(stackArray_80,string_s_isReset_0053b8f4,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     *(uint8_t *)(parameter1 + 0x358) = 0;
   }
   return;

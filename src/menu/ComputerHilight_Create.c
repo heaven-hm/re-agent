@@ -28,6 +28,6 @@ void ComputerHilight_Create(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x2d8) = 0xffffffff;
   *(uint8_t *)(parameter1 + 0x2dc) = 0;
   *(uint8_t *)(parameter1 + 0x3dc) = 0;
-  DynObj_QtasklistIsFull(globalData_005bdc80,parameter1);
+  QTaskList_Add(globalData_005bdc80,parameter1);
   return;
 }

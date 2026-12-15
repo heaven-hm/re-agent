@@ -50,7 +50,7 @@ void Gun_ShootHandler(int32_t parameter1,int32_t parameter2)
       stackUnsignedValue_18 = Human_GetTeam(*(int32_t *)(parameter2 + 0x2c));
       stackUnsignedValue_4 = *(uint32_t *)(parameter2 + 0x2c);
     }
-    AI_EventBroadcast(&stackUnsignedValue_1c);
+    HumanAI_Broadcast(&stackUnsignedValue_1c);
     do {
       unsignedValue6 = Game_GetRandom();
       floatValue7 = (long double)Random_Float(unsignedValue6);

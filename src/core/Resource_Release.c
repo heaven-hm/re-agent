@@ -19,7 +19,7 @@ void Resource_Release(uint32_t parameter1)
 {
   int32_t integerValue1;
 
-  integerValue1 = Is_ResourceLoaded(parameter1,&parameter1);
+  integerValue1 = Resource_IsLoaded(parameter1,&parameter1);
   if (integerValue1 != 0) {
     Resource_Free(parameter1);
   }

@@ -47,7 +47,7 @@ void Display_CouldnTCreateDynamic(void)
     Game_DataSymbolLoad();
     piStack_43c = (int32_t *)0x49389a;
     stackPointerPointer_438 = (uint32_t **)integerValue1;
-    piStack_43c = (int32_t *)DDERR_GENERIC();
+    piStack_43c = (int32_t *)DDraw_GetErrorString();
     Error_Show(string_s_DirectX_error_message_s_005422a4,localValue_410);
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -63,7 +63,7 @@ void Display_CouldnTCreateDynamic(void)
   integerValue1 = (**(CodePointer **)(*globalData_005ca110 + 0x14))();
   if (integerValue1 != 0) {
     Game_DataSymbolLoad(&stackIntegerValue_420,string_Couldn_t_create_dynamic_vertex_b_005436b0);
-    unsignedValue2 = DDERR_GENERIC(integerValue1);
+    unsignedValue2 = DDraw_GetErrorString(integerValue1);
     Error_Show(string_s_DirectX_error_message_s_005422a4,&stackIntegerValue_420,unsignedValue2);
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -86,7 +86,7 @@ void Display_CouldnTCreateDynamic(void)
     return;
   }
   Game_DataSymbolLoad(&stackCodePointer_430,string_Couldn_t_create_dynamic_vertex_b_005436b0);
-  unsignedValue2 = DDERR_GENERIC(integerValue1);
+  unsignedValue2 = DDraw_GetErrorString(integerValue1);
   Error_Show(string_s_DirectX_error_message_s_005422a4,&stackCodePointer_430,unsignedValue2);
   do {
                     // WARNING: Do nothing block with infinite loop

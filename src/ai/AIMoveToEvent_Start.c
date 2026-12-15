@@ -20,7 +20,7 @@ void AIMoveToEvent_Start(int32_t parameter1,uint32_t *parameter2)
   int32_t integerValue1;
 
   integerValue1 = parameter2[10];
-  parameter2[6] = FX_MoveToEventD;
+  parameter2[6] = AIMoveToEvent_Update;
   AIGraph_FindNearest(&parameter2,*(uint32_t *)(parameter1 + 0x3b6c),integerValue1 + 8);
   *(uint32_t *)(integerValue1 + 0x20) = *parameter2;
   return;

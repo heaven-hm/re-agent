@@ -20,12 +20,12 @@ void ComputerObjective_Changed(int32_t parameter1)
   int32_t integerValue1;
   int32_t integerValue2;
 
-  Script_Isexists(parameter1 + 0x20,parameter1);
+  VarString_Bind(parameter1 + 0x20,parameter1);
   integerValue2 = parameter1 + 0xe4;
   integerValue1 = 6;
   do {
-    Script_Isexists(integerValue2 + -0x50,parameter1);
-    Script_Isexists(integerValue2,parameter1);
+    VarString_Bind(integerValue2 + -0x50,parameter1);
+    VarString_Bind(integerValue2,parameter1);
     integerValue2 = integerValue2 + 0xcc;
     integerValue1 = integerValue1 + -1;
   } while (integerValue1 != 0);

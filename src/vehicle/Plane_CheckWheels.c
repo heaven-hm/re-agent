@@ -68,7 +68,7 @@ void Plane_CheckWheels(int32_t parameter1)
     do {
       if (0x5f < localValue_31c) break;
       doublePointer11 = (double *)((int32_t)localValue_2d8 + localValue_31c);
-      WeaponType_UpdateAnim(doublePointer11,integerValue9,0);
+      Model_GetPoint(doublePointer11,integerValue9,0);
       *localValue_324 = (float)*doublePointer11;
       localValue_324[1] = (float)*(double *)((int32_t)localValue_2d8 + localValue_31c + 8);
       floatValue6 = (float)*(double *)((int32_t)localValue_2d8 + localValue_31c + 0x10);
@@ -151,7 +151,7 @@ void Plane_CheckWheels(int32_t parameter1)
               }
               localValue_2f8 = *(float *)localValue_328;
               localValue_2f4 = *(double *)((int32_t)localValue_328 + 4);
-              ForceAccumulator_Add(parameter1 + 0xf0,localValue_304);
+              Body_AddForce(parameter1 + 0xf0,localValue_304);
               *(float *)(parameter1 + 0x108) =
                    *(float *)(parameter1 + 0x108) * *(float *)(parameter1 + 0x720) * 0.8;
               *(float *)(parameter1 + 0x10c) =
@@ -192,9 +192,9 @@ void Plane_CheckWheels(int32_t parameter1)
           else {
             floatValue1 = *(float *)(parameter1 + 0x98);
           }
-          floatValue15 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+          floatValue15 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
           unsignedValue8 = Game_GetWorld(parameter1,localValue_304,(float)(floatValue15 * (long double)floatValue1));
-          WorldObject_CommitTransform(unsignedValue8);
+          DynCube_Move(unsignedValue8);
         }
       }
     }

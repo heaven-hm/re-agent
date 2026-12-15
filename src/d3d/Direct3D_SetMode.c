@@ -57,7 +57,7 @@ void Direct3D_SetMode(uint32_t *parameter1)
   integerValue2 = AppContext_IsFullscreen();
   aiStack_ebc[0] = 0;
   piStack_ed8 = (int32_t *)0x493d6e;
-  unsignedPointer3 = (uint32_t *)Display_GetActiveMode();
+  unsignedPointer3 = (uint32_t *)Display_GetMode();
   unsignedPointer13 = parameter1;
   for (integerValue10 = 0x47; integerValue10 != 0; integerValue10 = integerValue10 + -1) {
     *unsignedPointer3 = *unsignedPointer13;
@@ -83,7 +83,7 @@ void Direct3D_SetMode(uint32_t *parameter1)
     stackCodePointer_ee8 = acStack_a94;
     piStack_ed8 = (int32_t *)0x0;
     piStack_eec = (int32_t *)0x493ddd;
-    Display_08X04X04X02X02X02X02();
+    Guid_ToString();
     stackCodePointer_a10 = acStack_a94;
   }
   codePointer14 = stackCodePointer_a10;
@@ -91,7 +91,7 @@ void Direct3D_SetMode(uint32_t *parameter1)
     codePointer14 = &globalData_00567c74;
   }
   piStack_ed8 = (int32_t *)0x493dfe;
-  integerValue10 = Display_GetActiveMode();
+  integerValue10 = Display_GetMode();
   unsignedValue11 = 0xffffffff;
   do {
     codePointer15 = codePointer14;
@@ -143,7 +143,7 @@ void Direct3D_SetMode(uint32_t *parameter1)
       Game_DataSymbolLoad();
       stackCodePointer_ee4 = (char *)0x493e96;
       piStack_ee0 = pointerValue4;
-      stackCodePointer_ee4 = (char *)DDERR_GENERIC();
+      stackCodePointer_ee4 = (char *)DDraw_GetErrorString();
       stackCodePointer_ee8 = stackArray_e94;
       piStack_eec = (int32_t *)string_s_DirectX_error_message_s_005422a4;
       tStack_f08.pt.y = 0x493ea6;
@@ -174,7 +174,7 @@ void Direct3D_SetMode(uint32_t *parameter1)
     Game_DataSymbolLoad();
     tStack_f08.pt.y = 0x493efb;
     piStack_eec = pointerValue4;
-    tStack_f08.pt.y = DDERR_GENERIC();
+    tStack_f08.pt.y = DDraw_GetErrorString();
     tStack_f08.pt.x = (LONG)stackArray_ea0;
     tStack_f08.time = (DWORD)string_s_DirectX_error_message_s_005422a4;
     tStack_f08.lParam = 0x493f0b;
@@ -195,7 +195,7 @@ void Direct3D_SetMode(uint32_t *parameter1)
     Game_DataSymbolLoad();
     tStack_f08.lParam = 0x493f3f;
     tStack_f08.time = DVar5;
-    tStack_f08.lParam = DDERR_GENERIC();
+    tStack_f08.lParam = DDraw_GetErrorString();
     tStack_f08.wParam = (WPARAM)stackArray_eac;
     tStack_f08.message = (UINT)string_s_DirectX_error_message_s_005422a4;
     tStack_f08.hwnd = (HWND)0x493f4f;
@@ -246,10 +246,10 @@ void Direct3D_SetMode(uint32_t *parameter1)
       tStack_f08.pt.y = (LONG)unsignedPointer13;
       DVar5 = Display_Display();
       tStack_f08.pt.y = 0x493fcc;
-      integerValue2 = Display_GetActiveMode();
+      integerValue2 = Display_GetMode();
       *(uint32_t *)(integerValue2 + 4) = 0x280;
       tStack_f08.pt.y = 0x493fd8;
-      integerValue2 = Display_GetActiveMode();
+      integerValue2 = Display_GetMode();
       *(uint32_t *)(integerValue2 + 8) = 0x1e0;
       if (DVar5 != 0) {
         tStack_f08.pt.x = (LONG)stackArray_eac;
@@ -258,7 +258,7 @@ void Direct3D_SetMode(uint32_t *parameter1)
         Game_DataSymbolLoad();
         tStack_f08.lParam = 0x493ff8;
         tStack_f08.time = DVar5;
-        tStack_f08.lParam = DDERR_GENERIC();
+        tStack_f08.lParam = DDraw_GetErrorString();
         tStack_f08.wParam = (WPARAM)stackArray_eac;
         tStack_f08.message = (UINT)string_s_DirectX_error_message_s_005422a4;
         tStack_f08.hwnd = (HWND)0x494008;
@@ -281,7 +281,7 @@ label_0049400d:
     Game_DataSymbolLoad();
     tStack_f08.message = 0x494038;
     tStack_f08.wParam = WVar6;
-    tStack_f08.message = DDERR_GENERIC();
+    tStack_f08.message = DDraw_GetErrorString();
     tStack_f08.hwnd = aHStack_eb4;
     Error_Show(string_s_DirectX_error_message_s_005422a4);
     do {
@@ -299,7 +299,7 @@ label_0049400d:
     tStack_f08.hwnd = (HWND)0x4940a1;
     Game_DataSymbolLoad();
     tStack_f08.hwnd = pHVar7;
-    unsignedValue8 = DDERR_GENERIC();
+    unsignedValue8 = DDraw_GetErrorString();
     Error_Show(string_s_DirectX_error_message_s_005422a4,aiStack_ebc,unsignedValue8);
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -311,7 +311,7 @@ label_0049400d:
   integerValue2 = (**(CodePointer **)(*globalData_005ca10c + 0x10))(globalData_005ca10c);
   if (integerValue2 != 0) {
     Game_DataSymbolLoad(stackArray_ec2 + -10,string_Couldn_t_create_clipper_0054377c);
-    unsignedValue8 = DDERR_GENERIC(integerValue2);
+    unsignedValue8 = DDraw_GetErrorString(integerValue2);
     Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_ec2 + -10,unsignedValue8);
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -322,7 +322,7 @@ label_0049400d:
   integerValue2 = (**(CodePointer **)(integerValue2 + 0x20))(tStack_f08.lParam,0);
   if (integerValue2 != 0) {
     Game_DataSymbolLoad(&piStack_ed8,string_Couldn_t_set_clipper_s_hWnd_00543760);
-    unsignedValue8 = DDERR_GENERIC(integerValue2);
+    unsignedValue8 = DDraw_GetErrorString(integerValue2);
     Error_Show(string_s_DirectX_error_message_s_005422a4,&piStack_ed8,unsignedValue8);
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -331,7 +331,7 @@ label_0049400d:
   integerValue2 = (**(CodePointer **)(*globalData_005ca0fc + 0x70))(globalData_005ca0fc,tStack_f08.hwnd);
   if (integerValue2 != 0) {
     Game_DataSymbolLoad(&piStack_ee0,string_Couldn_t_set_clipper_00543748);
-    unsignedValue8 = DDERR_GENERIC(integerValue2);
+    unsignedValue8 = DDraw_GetErrorString(integerValue2);
     Error_Show(string_s_DirectX_error_message_s_005422a4,&piStack_ee0,unsignedValue8);
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -341,7 +341,7 @@ label_0049400d:
   if ((globalData_005ca114 != (int32_t *)0x0) &&
      (integerValue2 = (**(CodePointer **)(*globalData_005ca114 + 0x14))(globalData_005ca114), integerValue2 != 0)) {
     Game_DataSymbolLoad(&stackCodePointer_ee4,string_BeginScene_failed_00543734);
-    unsignedValue8 = DDERR_GENERIC(integerValue2);
+    unsignedValue8 = DDraw_GetErrorString(integerValue2);
     Error_Show(string_s_DirectX_error_message_s_005422a4,&stackCodePointer_ee4,unsignedValue8);
     do {
                     // WARNING: Do nothing block with infinite loop

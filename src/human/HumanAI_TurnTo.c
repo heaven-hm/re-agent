@@ -67,7 +67,7 @@ uint32_t HumanAI_TurnTo(int32_t parameter1,uint32_t *parameter2,float parameter3
     doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
     codePointerPointer11 = codePointerPointer11 + 1;
   }
-  floatValue12 = (long double)WeaponType_GetConfig();
+  floatValue12 = (long double)Vec3d_YawAngle();
   floatValue12 = -floatValue12;
   floatValue1 = (float)floatValue12;
   floatValue2 = (float)floatValue12;
@@ -82,7 +82,7 @@ uint32_t HumanAI_TurnTo(int32_t parameter1,uint32_t *parameter2,float parameter3
       doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
       codePointerPointer11 = codePointerPointer11 + 1;
     }
-    floatValue12 = (long double)WeaponType_InitType();
+    floatValue12 = (long double)Vec3d_PitchAngle();
 label_00452453:
     localValue_30 = (float)floatValue12;
   }
@@ -97,7 +97,7 @@ label_00452453:
       doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
       codePointerPointer11 = codePointerPointer11 + 1;
     }
-    floatValue12 = (long double)WeaponType_InitType();
+    floatValue12 = (long double)Vec3d_PitchAngle();
     localValue_30 = (float)-floatValue12;
     floatValue3 = localValue_30;
     if (-floatValue12 < (long double)0.0) {
@@ -129,12 +129,12 @@ label_00452491:
   localValue_50 = (double)localValue_30;
   apcStack_58[1] = string_CA_f_CG_f_0053debc;
   apcStack_58[0] = (char *)0xffffffff;
-  AnimSound_LoadParameters(parameter1);
+  Debug_Log(parameter1);
   localValue_48 = (double)floatValue2;
   localValue_50 = (double)floatValue7;
   apcStack_58[1] = string_A_f_G_f_0053dfa0;
   apcStack_58[0] = (char *)0xffffffff;
-  AnimSound_LoadParameters(parameter1);
+  Debug_Log(parameter1);
   *(float *)(parameter1 + 0x3c74) = localValue_2c * 0.31830987;
   *(float *)(parameter1 + 0x3c78) = localValue_30 * 0.31830987;
   if (floatValue7 < 0.0) {

@@ -24,7 +24,7 @@ void MoveRigidObj_Activate(int32_t parameter1)
     *(uint8_t *)(parameter1 + 0x204) = 1;
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_vValue_0053b6e4,stackArray_c0);
-    SymbolRegister_Real32(stackArray_80,parameter1 + 0x1a0);
+    Script_RegisterReal(stackArray_80,parameter1 + 0x1a0);
   }
   return;
 }

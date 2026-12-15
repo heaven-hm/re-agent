@@ -22,10 +22,10 @@ void SoundSysMicrophone_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  globalData_0054db68 = TaskType_Register(string_SoundSysMicrophone_0054db6c,0x68,unsignedValue1);
+  globalData_0054db68 = TaskType_New(string_SoundSysMicrophone_0054db6c,0x68,unsignedValue1);
   globalData_0054db6a = QTask_UnableToAllocateEven(0);
-  QTask_RemoveEventCallback(globalData_0054db68,0,AIGraph_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054db68) & 0xFFFFULL))),1,SoundSysMicrophone_Setup);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054db68) & 0xFFFFULL))),2,AIGraph_LoadParameters);
+  QTask_RemoveEventCallback(globalData_0054db68,0,Task_Nothing);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054db68) & 0xFFFFULL))),1,SoundSysMicrophone_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054db68) & 0xFFFFULL))),2,Task_Nothing);
   return;
 }

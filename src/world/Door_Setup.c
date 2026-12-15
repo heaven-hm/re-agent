@@ -21,7 +21,7 @@ void Door_Setup(int32_t parameter1)
   int32_t integerValue2;
 
   unsignedValue1 = Game_GetTaskList0(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
+  QTaskList_Remove(unsignedValue1);
   if (*(int32_t *)(parameter1 + 0xe8) != 0) {
     QTask_FindType(*(int32_t *)(parameter1 + 0xe8));
   }

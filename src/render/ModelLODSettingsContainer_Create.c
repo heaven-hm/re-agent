@@ -21,11 +21,11 @@ void ModelLODSettingsContainer_Create(uint32_t parameter1)
 
   globalData_00a5efd4 = parameter1;
   Script_SetSymbolContext(string_Task_New_00539abc,parameter1);
-  integerValue1 = Qvm_Load(string_LOCAL_lod_qsc_0054dc20);
+  integerValue1 = Script_Load(string_LOCAL_lod_qsc_0054dc20);
   if (integerValue1 != 0) {
-    Script_Init(string_LOCAL_lod_qsc_0054dc20,1,0,0);
-    Qvm_Execute(integerValue1);
-    Qvm_Cleanup(integerValue1);
+    ScriptInit(string_LOCAL_lod_qsc_0054dc20,1,0,0);
+    Script_Run(integerValue1);
+    Script_Free(integerValue1);
   }
   return;
 }

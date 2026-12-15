@@ -34,7 +34,7 @@ void SoundManager_LoadParameters(uint8_t *parameter1,char *parameter2)
   if (parameter1[0x20] == 0) {
     if ((pointerValue2 != (int32_t *)0x0) && (*pointerValue2 != 0)) {
       Sound_Stop(*pointerValue2);
-      Qtask_UpdateList(pointerValue2);
+      TaskRef_Remove(pointerValue2);
       bytePointer4[0x40] = 0;
       bytePointer4[0x41] = 0;
       bytePointer4[0x42] = 0;
@@ -101,7 +101,7 @@ label_0051c237:
       }
       if (*pointerValue2 != 0) {
         Sound_Stop(*pointerValue2);
-        Qtask_UpdateList(pointerValue2);
+        TaskRef_Remove(pointerValue2);
         bytePointer4[0x40] = 0;
         bytePointer4[0x41] = 0;
         bytePointer4[0x42] = 0;

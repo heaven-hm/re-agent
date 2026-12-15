@@ -19,8 +19,8 @@ void ParamBool8_Parse(uint8_t *parameter1,int32_t *parameter2)
 {
   uint8_t unsignedValue1;
 
-  Script_TooFewParametersInLi(parameter2,1);
-  unsignedValue1 = Script_GetArg(parameter2[1],*parameter2);
+  ParamCursor_Need(parameter2,1);
+  unsignedValue1 = Script_GetArgInt(parameter2[1],*parameter2);
   *parameter1 = unsignedValue1;
   *parameter2 = *parameter2 + 1;
   return;

@@ -19,13 +19,13 @@ void LightmapInfo_Shutdown(void)
 {
   uint16_t extraOutputRegister;
 
-  Light_SetLightColor();
+  Lightmap_FreeBuffers();
   Mem_Free(globalData_00a83b28);
   globalData_00a83b28 = 0;
   Scene_Free(&globalData_00a83980);
-  QTask_InitContext(globalData_00a83b44);
-  QTask_InitContext(globalData_00a8397c);
-  QTask_InitContext(globalData_00a83a18);
+  TaskEvent_Free(globalData_00a83b44);
+  TaskEvent_Free(globalData_00a8397c);
+  TaskEvent_Free(globalData_00a83a18);
   Pool_Free(&globalData_00a83cf8);
   Pool_Free(&globalData_00a83a00);
   QTaskList_Free(globalData_00a83b3c);

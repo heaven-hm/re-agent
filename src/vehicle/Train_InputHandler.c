@@ -28,7 +28,7 @@ void Train_InputHandler(int32_t parameter1,int32_t *parameter2)
     PhysicsObj_SetPhysType(parameter1,0);
     Vehicle_ResetControls(parameter1);
     Vehicle_DeleteParts(parameter1);
-    CarGun_ConstructPath(parameter1);
+    Vehicle_NewParts(parameter1);
     Train_Place(parameter1,1);
     floatValue1 = *(float *)(parameter1 + 0x754) * *(float *)(parameter1 + 0x758) * 37.925926;
     *(float *)(parameter1 + 0x764) = floatValue1;
@@ -65,7 +65,7 @@ void Train_InputHandler(int32_t parameter1,int32_t *parameter2)
     floatValue1 = -floatValue1;
   }
   *(float *)(parameter1 + 0x768) = floatValue1 + *(float *)(parameter1 + 0x768);
-  VehicleChild_Dispatch(parameter1);
+  Vehicle_RunParts(parameter1);
   Train_Place(parameter1,0);
   return;
 }

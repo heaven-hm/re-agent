@@ -23,18 +23,18 @@ void Gunx2_Init(void)
   uint16_t extraOutputRegister;
   uint16_t extraOutputRegister;
 
-  unsignedValue1 = MagicObj_GetTypeId(0,0);
-  unsignedValue1 = TaskType_Register(string_Gunx2_0053fe7c,0x138,unsignedValue1);
+  unsignedValue1 = MagicObj_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_Gunx2_0053fe7c,0x138,unsignedValue1);
   _globalData_0053fe68 = ((uint32_t)(((uint64_t)(globalData_0053fe68_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(unsignedValue1,0,KnifeStab_Open);
+  QTask_RemoveEventCallback(unsignedValue1,0,Gunx2_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053fe68) & 0xFFFFULL))),1,Gunx2_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053fe68) & 0xFFFFULL))),2,KnifeStab_Setup);
-  unsignedValue1 = Param_GetChangedEvent(AIGraph_LoadParameters);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053fe68) & 0xFFFFULL))),2,Gunx2_Destroy);
+  unsignedValue1 = Param_GetChangedEvent(Task_Nothing);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053fe68) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = RigidDynCubeObj_GetEvent2(GunCABarrel_Update);
+  unsignedValue1 = RigidDynCubeObj_GetEvent2(GunCABarrel_Follow);
   QTask_RemoveEventCallback(_globalData_0053fe68 & 0xffff,unsignedValue1);
-  unsignedValue1 = Game_GetEvent7(Human_Create);
+  unsignedValue1 = Game_GetEvent7(Human_ClearResult);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053fe68) & 0xFFFFULL))),unsignedValue1);
-  TaskType_Set(string_TASKTYPE_GUNX2_0053fe6c,_globalData_0053fe68 & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_GUNX2_0053fe6c,_globalData_0053fe68 & 0xffff);
   return;
 }

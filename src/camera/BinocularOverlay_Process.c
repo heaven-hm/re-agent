@@ -18,8 +18,8 @@
 void BinocularOverlay_Process(int32_t parameter1)
 {
   TransContext_Create(parameter1 + 0x88,parameter1 + 0x38,parameter1 + 0x60,*(uint32_t *)(parameter1 + 0x78));
-  Transcontext_SetActiveTransContext(parameter1 + 0x88);
-  Weapon_WeaponsStringsBinocu(parameter1);
+  TransContext_Select(parameter1 + 0x88);
+  BinocularOverlay_Draw(parameter1);
   TransContext_Invalidate();
   return;
 }

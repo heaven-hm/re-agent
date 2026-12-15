@@ -19,12 +19,12 @@ void QCube_Shutdown(void)
 {
   TaskEvent_UnmapSlot(0xf);
   TaskEvent_UnmapSlot(0x10);
-  QTask_InitContext(0xf);
-  QTask_InitContext(0x10);
-  QTask_InitContext(0x11);
-  QTask_InitContext(0x12);
-  QTask_InitContext(globalData_00548441);
-  QTask_InitContext(globalData_00548440);
+  TaskEvent_Free(0xf);
+  TaskEvent_Free(0x10);
+  TaskEvent_Free(0x11);
+  TaskEvent_Free(0x12);
+  TaskEvent_Free(globalData_00548441);
+  TaskEvent_Free(globalData_00548440);
   Mem_Free(globalData_00b16c98);
   globalData_00b16c98 = 0;
   return;

@@ -23,12 +23,12 @@ void GameScreen_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_GameScreen_00540a80,0x28,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_GameScreen_00540a80,0x28,unsignedValue1);
   globalData_005c8a28 = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,0,GameScreen_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c8a28) & 0xFFFFULL))),1,SubLevel_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c8a28) & 0xFFFFULL))),2,AIGraph_LoadParameters);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(MenuUI_InvokeOnEvent);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c8a28) & 0xFFFFULL))),2,Task_Nothing);
+  unsignedValue1 = Screen_GetDrawEvent(MenuWindow_Draw);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c8a28) & 0xFFFFULL))),unsignedValue1);
   return;
 }

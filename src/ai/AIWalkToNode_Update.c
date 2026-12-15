@@ -22,7 +22,7 @@ void AIWalkToNode_Update(int32_t parameter1,int32_t parameter2)
   char characterValue3;
 
   integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  AnimSound_LoadParameters
+  Debug_Log
             (parameter1,0xffffffff,string_Walk_To_Node_d_00541c8c,*(uint32_t *)(integerValue1 + 8));
   HumanAI_SetWalk(parameter1);
   unsignedValue2 = *(uint32_t *)(integerValue1 + 8);

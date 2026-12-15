@@ -20,7 +20,7 @@ uint32_t Resource_Exists(uint32_t parameter1)
   int32_t integerValue1;
   uint32_t unsignedValue2;
 
-  integerValue1 = Is_ResourceLoaded(parameter1,0);
+  integerValue1 = Resource_IsLoaded(parameter1,0);
   if (integerValue1 == 0) {
     unsignedValue2 = File_Exists(parameter1);
     return unsignedValue2;

@@ -22,7 +22,7 @@ void AICombat_Reposition(int32_t parameter1,int32_t parameter2)
   uint32_t unsignedValue3;
 
   integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  AnimSound_LoadParameters(parameter1,0xffffffff,string_Combat_RePosition_0054189c);
+  Debug_Log(parameter1,0xffffffff,string_Combat_RePosition_0054189c);
   *(uint32_t *)(parameter1 + 0x3cdc) = 0x3f800000;
   AICombat_Update(parameter1,integerValue1 + 8);
   if (*(int32_t *)(parameter1 + 0x3de4) == 0) {
@@ -38,7 +38,7 @@ void AICombat_Reposition(int32_t parameter1,int32_t parameter2)
                           *(uint32_t *)(*(int32_t *)(parameter1 + 0x3ea0) + 0xc));
     characterValue2 = Graph_IsInNode(parameter1 + 0x3eb0,unsignedValue3,0x33333333,0x3fd33333,0);
     if (characterValue2 == '\0') {
-      AnimSound_LoadParameters
+      Debug_Log
                 (parameter1,0xffffffff,string_Position_not_on_node_d_00541880,
                  *(uint32_t *)(*(int32_t *)(parameter1 + 0x3ea0) + 0xc));
     }

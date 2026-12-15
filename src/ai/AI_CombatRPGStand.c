@@ -28,10 +28,10 @@ void AI_CombatRPGStand(int32_t parameter1,int32_t parameter2)
   integerValue1 = *(int32_t *)(parameter2 + 0x28);
   characterValue4 = Human_IsCrouching(*(uint32_t *)(parameter1 + 0x14));
   if (characterValue4 == '\0') {
-    *(CodePointer **)(parameter2 + 0x18) = RPG_CombatStand;
+    *(CodePointer **)(parameter2 + 0x18) = AICombatRPG_Stand;
   }
   else {
-    *(CodePointer **)(parameter2 + 0x18) = RPG_CombatKneel;
+    *(CodePointer **)(parameter2 + 0x18) = AICombatRPG_Kneel;
   }
   *(CodePointer **)(parameter2 + 0x20) = AICombat_End;
   *(uint32_t *)(parameter1 + 0x3dd4) = *(uint32_t *)(parameter1 + 0x3d44);

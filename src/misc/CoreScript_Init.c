@@ -18,6 +18,6 @@
 void CoreScript_Init(void)
 {
   Core_Init();
-  Sys_False();
+  Script_Init();
   return;
 }

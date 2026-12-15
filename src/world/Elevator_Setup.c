@@ -41,15 +41,15 @@ void Elevator_Setup(int32_t parameter1)
   int32_t stackIntegerValue_8;
 
   integerValue7 = parameter1;
-  integerValue9 = Physics_CheckHullCollision(*(uint32_t *)(parameter1 + 0x180));
+  integerValue9 = SplineObj_GetWaypointCount(*(uint32_t *)(parameter1 + 0x180));
   floatValue3 = *(float *)(parameter1 + 0x184);
   stackIntegerValue_18 = 0;
   stackIntegerValue_20 = 0;
   parameter1 = 1;
   stackFloatValue_14 = 0.0;
-  integerValue10 = Frames_GetUpdateCounter();
+  integerValue10 = Flow_GetFrames();
   if (*(int32_t *)(integerValue7 + 0x644) != integerValue10) {
-    unsignedValue11 = Frames_GetUpdateCounter();
+    unsignedValue11 = Flow_GetFrames();
     unsignedPointer13 = *(uint32_t **)(integerValue7 + 8);
     *(uint32_t *)(integerValue7 + 0x644) = unsignedValue11;
     if ((*unsignedPointer13 != 0) && (unsignedPointer13 != (uint32_t *)0x0)) {
@@ -70,7 +70,7 @@ void Elevator_Setup(int32_t parameter1)
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
       } while (unsignedPointer13 != (uint32_t *)0x0);
     }
-    floatValue17 = (long double)Physics_ApplyImpulse
+    floatValue17 = (long double)SplineObj_GetLengthTo
                                 (*(uint32_t *)(integerValue7 + 0x180),*(uint32_t *)(integerValue7 + 0x19c));
     integerValue14 = 0;
     integerValue10 = integerValue7 + 0x1c4;
@@ -148,7 +148,7 @@ void Elevator_Setup(int32_t parameter1)
     *(uint32_t *)(integerValue7 + 0x1ac) = unsignedValue5;
     if (1 < integerValue9) {
       do {
-        floatValue18 = (long double)Physics_ApplyImpulse(*(uint32_t *)(integerValue7 + 0x180),integerValue10);
+        floatValue18 = (long double)SplineObj_GetLengthTo(*(uint32_t *)(integerValue7 + 0x180),integerValue10);
         if ((long double)*(float *)(integerValue7 + 0x184) < floatValue18) {
           *(double *)(integerValue7 + 0x1a0) =
                (double)((long double)integerValue10 -
@@ -163,7 +163,7 @@ void Elevator_Setup(int32_t parameter1)
     if (integerValue10 == integerValue9) {
       *(double *)(integerValue7 + 0x1a0) = (double)(integerValue9 + -1);
     }
-    floatValue18 = (long double)Physics_ApplyImpulse
+    floatValue18 = (long double)SplineObj_GetLengthTo
                                 (*(uint32_t *)(integerValue7 + 0x180),*(uint32_t *)(integerValue7 + 0x19c));
     floatValue2 = (float)floatValue18;
     byteValue6 = *(float *)(integerValue7 + 0x184) != floatValue2;
@@ -171,7 +171,7 @@ void Elevator_Setup(int32_t parameter1)
     integerValue9 = *(int32_t *)(integerValue7 + 0x63c);
     if (byteValue6) {
       if (integerValue9 == 0) {
-        unsignedValue11 = Script_FormatString(integerValue7 + 0x619);
+        unsignedValue11 = Level_GetDynamic(integerValue7 + 0x619);
         integerValue9 = Sound_Play(unsignedValue11);
         *(int32_t *)(integerValue7 + 0x63c) = integerValue9;
         if (integerValue9 != 0) {
@@ -185,7 +185,7 @@ void Elevator_Setup(int32_t parameter1)
     }
     *(uint8_t *)(integerValue7 + 0x5d7) = 0;
     if ((floatValue3 == (float)floatValue17) && (floatValue3 != *(float *)(integerValue7 + 0x184))) {
-      unsignedValue11 = Script_FormatString(integerValue7 + 0x5d9);
+      unsignedValue11 = Level_GetDynamic(integerValue7 + 0x5d9);
       integerValue9 = Sound_Play(unsignedValue11);
       *(uint8_t *)(integerValue7 + 0x5d7) = 1;
       if (integerValue9 != 0) {
@@ -194,7 +194,7 @@ void Elevator_Setup(int32_t parameter1)
     }
     *(uint8_t *)(integerValue7 + 0x5d8) = 0;
     if ((*(float *)(integerValue7 + 0x184) == floatValue2) && (floatValue3 != *(float *)(integerValue7 + 0x184))) {
-      unsignedValue11 = Script_FormatString(integerValue7 + 0x5f9);
+      unsignedValue11 = Level_GetDynamic(integerValue7 + 0x5f9);
       integerValue9 = Sound_Play(unsignedValue11);
       *(uint8_t *)(integerValue7 + 0x5d8) = 1;
       if (integerValue9 != 0) {

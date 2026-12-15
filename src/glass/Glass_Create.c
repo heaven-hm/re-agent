@@ -26,8 +26,8 @@ void Glass_Create(int32_t parameter1,uint32_t *parameter2)
   long double floatValue7;
 
   unsignedValue2 = Game_GetTaskList3(parameter1);
-  DynObj_QtasklistIsFull(unsignedValue2);
-  integerValue3 = DynObj_Missing(*parameter2);
+  QTaskList_Add(unsignedValue2);
+  integerValue3 = VirModel_Find(*parameter2);
   if (integerValue3 == 0) {
     Error_Show(string_VirModel_s_not_available_0053badc,*parameter2);
     do {
@@ -48,7 +48,7 @@ void Glass_Create(int32_t parameter1,uint32_t *parameter2)
     unsignedPointer5 = unsignedPointer5 + 1;
     unsignedPointer6 = unsignedPointer6 + 1;
   }
-  RigidDynCubeObj_Init_004C5710(parameter2[1],parameter1,integerValue3);
+  RigidDynCubeObj_Init(parameter2[1],parameter1,integerValue3);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
   }
@@ -66,7 +66,7 @@ void Glass_Create(int32_t parameter1,uint32_t *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue7 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),2);
+  floatValue7 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
   DynCube_Add(parameter2[1],parameter1,parameter2 + 2,(float)(floatValue7 * (long double)floatValue1));
   unsignedPointer5 = parameter2 + 0xe;
   unsignedPointer6 = (uint32_t *)(parameter1 + 0x70);
@@ -85,6 +85,6 @@ void Glass_Create(int32_t parameter1,uint32_t *parameter2)
   *(uint32_t *)(parameter1 + 0x138) = parameter2[0x23];
   unsignedValue2 = parameter2[0x22];
   *(uint32_t *)(parameter1 + 0x130) = unsignedValue2;
-  Car_GunCreate(parameter1,parameter1,unsignedValue2);
+  RigidDynCubeObj_CreateMagicObjs(parameter1,parameter1,unsignedValue2);
   return;
 }

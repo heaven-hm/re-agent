@@ -30,9 +30,9 @@ void HumanAI_ProcessEvents(int32_t *parameter1)
   localValue_4 = 0x18;
   localValue_5 = '\0';
   if (*(int32_t *)((int32_t)parameter1 + 0x3c70) != 0) {
-    integerValue5 = AI_AlertAllies(parameter1);
+    integerValue5 = HumanAI_GetTopAction(parameter1);
     if (integerValue5 != 0) {
-      integerValue5 = AI_AlertAllies(parameter1);
+      integerValue5 = HumanAI_GetTopAction(parameter1);
       localValue_4 = *(int32_t *)(integerValue5 + 8);
     }
     integerValue5 = 0;
@@ -42,7 +42,7 @@ void HumanAI_ProcessEvents(int32_t *parameter1)
         integerValue1 = *parameter1;
         if (((integerValue5 < localValue_4) && (integerValue6 = List_Count(integerValue4 + (integerValue1 * 3 + 0x1bc) * 4), integerValue6 != 0))
            && (localValue_5 == '\0')) {
-          localValue_5 = HumanAI_EventDispatch(integerValue4,integerValue1,integerValue5);
+          localValue_5 = HumanAI_RunScript(integerValue4,integerValue1,integerValue5);
         }
         *(uint32_t *)(integerValue4 + 0x87c + integerValue1 * 4) = 0;
         unsignedPointer2 = *(uint32_t **)(integerValue4 + (integerValue1 * 3 + 0x1bc) * 4);

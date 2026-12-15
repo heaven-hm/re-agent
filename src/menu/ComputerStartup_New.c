@@ -26,7 +26,7 @@ int32_t ComputerStartup_New(int32_t parameter1,int32_t parameter2,int32_t parame
   uint32_t stackUnsignedValue_8;
   uint32_t stackUnsignedValue_4;
 
-  integerValue2 = Object_Create(parameter1,globalData_0053f520,0);
+  integerValue2 = Task_New(parameter1,globalData_0053f520,0);
   *(uint32_t *)(integerValue2 + 0x58) = parameter7;
   *(uint32_t *)(integerValue2 + 0x20) = 0;
   *(int32_t *)(integerValue2 + 0x24) = parameter2;
@@ -58,9 +58,9 @@ int32_t ComputerStartup_New(int32_t parameter1,int32_t parameter2,int32_t parame
   stackUnsignedValue_4 = 0x32;
   *(uint32_t *)(integerValue2 + 0x88) = 0;
   (**(CodePointer **)(*globalData_005ca110 + 0x14))(globalData_005ca110,&stackUnsignedValue_10,(uint32_t *)(integerValue2 + 0x88),0);
-  characterValue1 = QHash_ValueGet();
+  characterValue1 = Mem_GetMode();
   if (characterValue1 == '\0') {
-    QHash_ValueSet();
+    Mem_SetDefaultMode();
   }
   *(uint32_t *)(integerValue2 + 0x8c) = 0;
   unsignedValue3 = Sprite_New(string_LOCAL_computer_font3_fnt_0053f524);

@@ -30,7 +30,7 @@ void HumanState_Enter07(int32_t parameter1,int32_t parameter2)
     unsignedValue1 = *(uint32_t *)(parameter1 + 0x10);
     unsignedValue2 = 0x3e4ccccd;
   }
-  Human_StateAnimation(parameter2,unsignedValue1,unsignedValue2);
+  Human_PlayAnimSlot(parameter2,unsignedValue1,unsignedValue2);
   HumanPlayer_RequestWeaponAnim(parameter2,3);
   *(CodePointer **)(parameter1 + 0x14) = HumanState_Update07;
   return;

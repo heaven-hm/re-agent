@@ -168,7 +168,7 @@ void Car_UpdateWheels(int32_t parameter1)
       }
       localValue_a70 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(parameter1 + 0x1c8 + integerValue9 * 0x38)) << 32) | ((uint64_t)(floatValue3) & 0xFFFFFFFFULL)));
       localValue_a68 = *(double *)(parameter1 + integerValue9 * 0x38 + 0x1cc);
-      ForceAccumulator_Add(parameter1 + 0xf0,&localValue_a78);
+      Body_AddForce(parameter1 + 0xf0,&localValue_a78);
     }
 label_0042f2c9:
     floatValue3 = *(float *)(parameter1 + 0x1f0 + integerValue9 * 0x38) - localValue_a98;
@@ -203,7 +203,7 @@ label_0042f2c9:
       *(uint32_t *)(integerValue10 + 0x774) = *(uint32_t *)(integerValue9 + 0x1d0);
       *(float *)(integerValue10 + 0x774) = *(float *)(integerValue10 + 0x774) + 1638.4;
       *(uint32_t *)(parameter1 + 0x1b8) = 1;
-      Car_WheelDrive(parameter1,integerValue14,localValue_a58);
+      Car_UpdateWheel(parameter1,integerValue14,localValue_a58);
     }
     localValue_a94 = localValue_a94 + 1;
     localValue_a9c = localValue_a9c + 0xe;
@@ -235,9 +235,9 @@ label_0042f2c9:
         else {
           floatValue3 = *(float *)(parameter1 + 0x98);
         }
-        floatValue17 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+        floatValue17 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
         unsignedValue8 = Game_GetWorld(parameter1,&localValue_a78,(float)(floatValue17 * (long double)floatValue3));
-        WorldObject_CommitTransform(unsignedValue8);
+        DynCube_Move(unsignedValue8);
         return;
       }
       return;

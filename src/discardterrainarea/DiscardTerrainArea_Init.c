@@ -28,23 +28,23 @@ void DiscardTerrainArea_Init(void)
   uint8_t localValue_8 [8];
 
   unsignedValue1 = RigidDynCubeObj_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_DiscardTerrainArea_0054f6c0,0x78,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_DiscardTerrainArea_0054f6c0,0x78,unsignedValue1);
   globalData_00a84540 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,DiscardTerrainArea_Create_0052B7F0);
+  QTask_RemoveEventCallback(unsignedValue1,0,DiscardTerrainArea_Create);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a84540) & 0xFFFFULL))),7,DiscardTerrainArea_GetInfo);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a84540) & 0xFFFFULL))),2,AIGraph_LoadParameters);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a84540) & 0xFFFFULL))),2,Task_Nothing);
   unsignedValue1 = Param_GetTableEvent(DiscardTerrainArea_GetParams);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a84540) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(DiscardTerrainArea_Setup);
+  unsignedValue1 = Param_GetChangedEvent(DiscardTerrainArea_Changed);
   QTask_RemoveEventCallback(globalData_00a84540,unsignedValue1);
   globalData_00a84544 = ParamTable_New(4);
   unsignedValue1 = Param_ObjectPos(7,0);
-  Script_UndefinedParameterTy(globalData_00a84544,localValue_78,localValue_58,unsignedValue1);
+  ParamTable_Add(globalData_00a84544,localValue_78,localValue_58,unsignedValue1);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_00a84544,localValue_78,localValue_10,unsignedValue1);
+  ParamTable_Add(globalData_00a84544,localValue_78,localValue_10,unsignedValue1);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_00a84544,localValue_78,localValue_c,unsignedValue1);
+  ParamTable_Add(globalData_00a84544,localValue_78,localValue_c,unsignedValue1);
   unsignedValue1 = Param_Bool8(7,0);
-  Script_UndefinedParameterTy(globalData_00a84544,localValue_78,localValue_8,unsignedValue1);
+  ParamTable_Add(globalData_00a84544,localValue_78,localValue_8,unsignedValue1);
   return;
 }

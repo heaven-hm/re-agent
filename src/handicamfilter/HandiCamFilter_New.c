@@ -21,22 +21,22 @@ int32_t HandiCamFilter_New(uint32_t parameter1,uint32_t parameter2,uint32_t para
   int32_t integerValue2;
   uint32_t unsignedValue3;
 
-  characterValue1 = QHash_ValueGet();
+  characterValue1 = Mem_GetMode();
   if (characterValue1 == '\0') {
-    QHash_ValueSet();
+    Mem_SetDefaultMode();
   }
-  integerValue2 = Object_Create(parameter1,globalData_00543d58,0);
+  integerValue2 = Task_New(parameter1,globalData_00543d58,0);
   *(uint32_t *)(integerValue2 + 0x20) = parameter2;
   *(uint32_t *)(integerValue2 + 0x24) = parameter3;
   *(uint32_t *)(integerValue2 + 0x28) = parameter4;
   *(uint32_t *)(integerValue2 + 0x2c) = parameter5;
   *(uint32_t *)(integerValue2 + 0x4c) = 0;
-  unsignedValue3 = Timer_Now();
+  unsignedValue3 = Timer_GetMs();
   *(uint32_t *)(integerValue2 + 0x50) = unsignedValue3;
   *(uint32_t *)(integerValue2 + 0x30) = 0;
   unsignedValue3 = Sprite_New(globalData_00936024);
   *(uint32_t *)(integerValue2 + 0x30) = unsignedValue3;
-  Sys_IlfFileCorruptS(integerValue2 + 0x34,globalData_00936020);
+  Sprite_Load(integerValue2 + 0x34,globalData_00936020);
   if (characterValue1 == '\0') {
     Mem_ClearMode();
   }

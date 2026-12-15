@@ -23,7 +23,7 @@ void MenuManager_OpenScreen(int32_t parameter1,uint32_t parameter2,int32_t param
   integerValue1 = Task_FindById(parameter2);
   *(int32_t *)(parameter1 + 0x30) = integerValue1;
   if (integerValue1 != 0) {
-    Menu_PlayMusic(parameter1,integerValue1);
+    MenuManager_ArrangeWindow(parameter1,integerValue1);
     if (parameter3 != 0) {
       MenuManager_CheckLanguage(parameter1);
     }

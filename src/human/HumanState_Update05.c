@@ -20,7 +20,7 @@ void HumanState_Update05(int32_t parameter1,int32_t parameter2)
   uint32_t unsignedValue1;
   CodePointer *codePointer2;
 
-  AnimSound_LoadParameters(parameter2);
+  Debug_Log(parameter2);
   unsignedValue1 = *(uint32_t *)(parameter1 + 8);
   if ((unsignedValue1 & 4) == 0) {
     *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);

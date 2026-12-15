@@ -24,9 +24,9 @@ void SlideBar_Activate(int32_t parameter1)
     *(uint8_t *)(parameter1 + 0xb5) = 1;
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_vValue_0053b6e4,stackArray_c0);
-    SymbolRegister_Real32(stackArray_80,parameter1 + 0xa0);
+    Script_RegisterReal(stackArray_80,parameter1 + 0xa0);
     Game_DataSymbolLoad(stackArray_80,string_s_nValue_0053b6d8,stackArray_c0);
-    SymbolRegister_Int32(stackArray_80,parameter1 + 0xb0);
+    Script_RegisterInt2(stackArray_80,parameter1 + 0xb0);
   }
   return;
 }

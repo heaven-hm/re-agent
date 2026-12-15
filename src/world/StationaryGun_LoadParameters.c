@@ -25,9 +25,9 @@ void StationaryGun_LoadParameters(int32_t parameter1)
   uint32_t unsignedValue6;
   uint32_t *unsignedPointer7;
 
-  integerValue4 = Frames_GetUpdateCounter();
+  integerValue4 = Flow_GetFrames();
   if (*(int32_t *)(parameter1 + 0x218) != integerValue4) {
-    unsignedValue5 = Frames_GetUpdateCounter();
+    unsignedValue5 = Flow_GetFrames();
     integerValue4 = *(int32_t *)(parameter1 + 0x208);
     *(uint32_t *)(parameter1 + 0x218) = unsignedValue5;
     if (integerValue4 == 0) {
@@ -46,7 +46,7 @@ void StationaryGun_LoadParameters(int32_t parameter1)
           *(float *)(parameter1 + 0x1f8) = floatValue1;
         }
       }
-      Gun_SpawnRound(parameter1,0);
+      StationaryGun_Fire(parameter1,0);
     }
     else {
       *(float *)(parameter1 + 0x1f8) =
@@ -59,7 +59,7 @@ void StationaryGun_LoadParameters(int32_t parameter1)
       *(float *)(parameter1 + 0x204) = *(float *)(parameter1 + 0x1fc) + *(float *)(parameter1 + 500);
       *(float *)(parameter1 + 0x1f0) = *(float *)(parameter1 + 0x1f0) * 0.9;
       *(float *)(parameter1 + 500) = *(float *)(parameter1 + 500) * 0.9;
-      Gun_SpawnRound(parameter1,floatValue1 != 0.0);
+      StationaryGun_Fire(parameter1,floatValue1 != 0.0);
     }
     StationaryGun_Aim(parameter1,parameter1 + 0x70);
     unsignedPointer7 = *(uint32_t **)(parameter1 + 8);

@@ -28,7 +28,7 @@ void QCube_DrawObjects(uint32_t parameter1)
   float localValue_4;
 
   byteValue2 = true;
-  Terrain_RenderWaterSurface(parameter1);
+  TerrainMesh_SetUnusedTextures(parameter1);
   Coll_SendEventAll(parameter1,0x11,0,&globalData_00bcab08,0x20000000);
   if (globalData_00a538d0 == 0) {
     integerValue4 = 0;
@@ -49,7 +49,7 @@ void QCube_DrawObjects(uint32_t parameter1)
     if (0 < globalData_00b12c20) {
       do {
         if ((*(int16_t *)(*(int32_t *)(bytePointer3 + 4) + 0x1c) == globalData_00c30064) ||
-           (floatValue5 = (long double)Vec3_DistanceSq(&globalData_00b16c80,*(int32_t *)(bytePointer3 + 4) + 0x20),
+           (floatValue5 = (long double)Vec3d_DistanceSq(&globalData_00b16c80,*(int32_t *)(bytePointer3 + 4) + 0x20),
            (long double)_globalData_00b04264 * (long double)_globalData_00b04264 < floatValue5)) {
           if (globalData_0054843c != 0) {
             if (byteValue2) {

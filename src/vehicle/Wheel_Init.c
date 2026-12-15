@@ -24,22 +24,22 @@ void Wheel_Init(void)
   uint16_t extraOutputRegister;
   uint16_t extraOutputRegister;
 
-  unsignedValue1 = MagicObj_GetTypeId(0,0);
-  unsignedValue1 = TaskType_Register(string_Wheel_0053be4c,0x158,unsignedValue1);
+  unsignedValue1 = MagicObj_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_Wheel_0053be4c,0x158,unsignedValue1);
   _globalData_0057bd30 = ((uint32_t)(((uint64_t)(globalData_0057bd30_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(unsignedValue1,0,Wheel_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),1,Wheel_Tick);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),2,Wheel_Process);
-  unsignedValue1 = MagicObj_GetEventId(Wheel_Update);
+  QTask_RemoveEventCallback(unsignedValue1,0,Wheel_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),1,Wheel_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),2,Wheel_Delete);
+  unsignedValue1 = MagicObj_GetMoveEvent(Wheel_Move);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Game_GetEvent9(AIGraph_LoadParameters);
+  unsignedValue1 = Game_GetEvent9(Task_Nothing);
   QTask_RemoveEventCallback(_globalData_0057bd30 & 0xffff,unsignedValue1);
-  unsignedValue1 = Game_GetEvent11(AIGraph_LoadParameters);
+  unsignedValue1 = Game_GetEvent11(Task_Nothing);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = PhysicsObjType_GetFreeEvent(PhysicsObj_Setup);
+  unsignedValue1 = PhysicsObjType_GetFreeEvent(Rotor_FreeDef);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = AIDetection_GetEvent0(VehiclePhysics_ProcessHeliWheel);
+  unsignedValue1 = AIDetection_GetEvent0(VehiclePart_CollFilter);
   QTask_RemoveEventCallback(_globalData_0057bd30 & 0xffff,unsignedValue1);
-  TaskType_Set(string_TASKTYPE_WHEEL_0053be3c,_globalData_0057bd30 & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_WHEEL_0053be3c,_globalData_0057bd30 & 0xffff);
   return;
 }

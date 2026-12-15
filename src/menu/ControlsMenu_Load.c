@@ -29,8 +29,8 @@ void ControlsMenu_Load(int32_t parameter1)
   int32_t integerValue10;
   uint32_t *unsignedPointer11;
 
-  integerValue2 = Config_SetGamma();
-  integerValue3 = Config_ValidatePassword();
+  integerValue2 = Profile_GetKeys();
+  integerValue3 = Config_GetActionCount();
   integerValue8 = parameter1;
   integerValue10 = 0;
   if (0 < integerValue3) {
@@ -40,8 +40,8 @@ void ControlsMenu_Load(int32_t parameter1)
       unsignedValue5 = ControlsMenu_FindKey
                         (*(uint32_t *)(integerValue2 + integerValue4 * 0xc + 4),
                          *(uint32_t *)(integerValue2 + 8 + integerValue4 * 0xc));
-      Config_Moveleft(integerValue10,0,&parameter1);
-      unsignedValue6 = Menu_LocalSS(*(uint32_t *)(integerValue8 + 0x44),parameter1);
+      Config_GetAction(integerValue10,0,&parameter1);
+      unsignedValue6 = MenuManager_GetString(*(uint32_t *)(integerValue8 + 0x44),parameter1);
       Text_SetString(*unsignedPointer9,unsignedValue6);
       ControlsMenu_SetBinding(integerValue8,integerValue10,unsignedValue5);
       integerValue10 = integerValue10 + 1;

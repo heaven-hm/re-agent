@@ -37,7 +37,7 @@ int32_t Menu_Manager(uint32_t parameter1,char *parameter2,char parameter3,char p
   char localValue_80 [128];
 
   if (parameter3 != '\0') {
-    integerValue2 = Config_GetActivePlayerProfileRecord();
+    integerValue2 = Profile_GetActive();
     unsignedPointer10 = localValue_11c;
     for (integerValue7 = 0x47; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
       *unsignedPointer10 = 0;
@@ -104,20 +104,20 @@ int32_t Menu_Manager(uint32_t parameter1,char *parameter2,char parameter3,char p
       codePointer3 = codePointer3 + 1;
       codePointer11 = codePointer11 + 1;
     }
-    Screen_Process(localValue_11c,0);
+    Screen_RequestMode(localValue_11c,0);
     Display_SetMode(localValue_11c);
   }
-  integerValue2 = Qvm_Load(parameter2);
+  integerValue2 = Script_Load(parameter2);
   if (integerValue2 == 0) {
     Error_Show(string_Failed_to_load_menumanager_s_00539a7c,parameter2);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  Script_Init(parameter2,1,0,0);
+  ScriptInit(parameter2,1,0,0);
   Script_SetSymbolContext(string_Task_New_00539abc,parameter1);
-  Qvm_Execute(integerValue2);
-  Qvm_Cleanup(integerValue2);
+  Script_Run(integerValue2);
+  Script_Free(integerValue2);
   unsignedValue5 = MenuManager_GetType();
   integerValue2 = Task_FindChild(parameter1,unsignedValue5);
   unsignedValue8 = 0xffffffff;
@@ -158,9 +158,9 @@ int32_t Menu_Manager(uint32_t parameter1,char *parameter2,char parameter3,char p
   else {
     unsignedValue5 = BackgroundFX_New(integerValue2);
     *(uint32_t *)(integerValue2 + 0x27e0) = unsignedValue5;
-    unsignedValue5 = Frames_Get();
+    unsignedValue5 = Flow_GetFps();
     *(uint32_t *)(integerValue2 + 0x26b8) = unsignedValue5;
-    Frames_Set(0x3c);
+    FramesSet(0x3c);
     *(uint8_t *)(integerValue2 + 0x282c) = 1;
   }
   *(uint32_t *)(integerValue2 + 0x2838) = 0;

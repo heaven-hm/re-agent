@@ -27,7 +27,7 @@ void Flow_RunHandler(int32_t parameter1)
   uint32_t unsignedValue8;
   int32_t stackIntegerValue_8;
 
-  integerValue4 = Timer_Now();
+  integerValue4 = Timer_GetMs();
   if (((globalData_005c8e00 == '\0') && (characterValue3 = ScreenGrab_IsActive(), characterValue3 == '\0')) &&
      (characterValue3 = Movie_IsPlaying(), characterValue3 == '\0')) {
     integerValue1 = *(int32_t *)(globalData_00567c8c + 0x34);
@@ -42,7 +42,7 @@ void Flow_RunHandler(int32_t parameter1)
       DebugText_Clear();
       DebugText_SetCursor(0,0);
       if (integerValue1 < 2) {
-        Game_TimingBegin();
+        Flow_PauseBegin();
       }
       Sound_SetSilent(integerValue1 < 2);
       unsignedPointer6 = *(uint32_t **)(parameter1 + 8);
@@ -85,7 +85,7 @@ void Flow_RunHandler(int32_t parameter1)
         }
       }
       if (integerValue1 < 2) {
-        Game_TimingEnd();
+        Flow_PauseEnd();
       }
       *(int32_t *)(globalData_00567c8c + 0x34) = *(int32_t *)(globalData_00567c8c + 0x34) + 1;
       *(uint8_t *)(globalData_00567c8c + 0x44) = 0;
@@ -93,7 +93,7 @@ void Flow_RunHandler(int32_t parameter1)
     }
     else if (*(char *)(globalData_00567c8c + 0x44) == '\0') {
       if (*(int32_t *)(globalData_00567c8c + 0x38) < 2) {
-        Game_TimingBegin();
+        Flow_PauseBegin();
       }
       unsignedPointer6 = *(uint32_t **)(parameter1 + 8);
       if ((*unsignedPointer6 != 0) && (unsignedPointer6 != (uint32_t *)0x0)) {
@@ -107,7 +107,7 @@ void Flow_RunHandler(int32_t parameter1)
           }
           (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue5;
           globalData_00afa7e0 = globalData_00afa7e0 + 1;
-          integerValue4 = StatusScreen_GetEvent_004E7530();
+          integerValue4 = Screen_GetDrawEvent();
           if ((CodePointer *)(&globalData_00a96ae0)[integerValue4 * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]] != (CodePointer *)0x0) {
             (*(CodePointer *)(&globalData_00a96ae0)[integerValue4 * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]])(unsignedPointer6);
           }
@@ -116,7 +116,7 @@ void Flow_RunHandler(int32_t parameter1)
         } while (unsignedPointer6 != (uint32_t *)0x0);
       }
       if (*(int32_t *)(globalData_00567c8c + 0x38) < 2) {
-        Game_TimingEnd();
+        Flow_PauseEnd();
       }
       *(int32_t *)(globalData_00567c8c + 0x38) = *(int32_t *)(globalData_00567c8c + 0x38) + 1;
       *(uint8_t *)(globalData_00567c8c + 0x44) = 1;
@@ -177,7 +177,7 @@ void Flow_RunHandler(int32_t parameter1)
         }
         (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue5;
         globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        integerValue4 = StatusScreen_GetEvent_004E7530();
+        integerValue4 = Screen_GetDrawEvent();
         if ((CodePointer *)(&globalData_00a96ae0)[integerValue4 * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]] != (CodePointer *)0x0) {
           (*(CodePointer *)(&globalData_00a96ae0)[integerValue4 * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]])(unsignedPointer6);
         }
@@ -203,11 +203,11 @@ void Flow_RunHandler(int32_t parameter1)
     goto label_004026d6;
   case 4:
     Game_New(parameter1);
-    Frames_Set(0x1e);
+    FramesSet(0x1e);
     break;
   case 5:
-    Game_Restart();
-    Frames_Set(0x1e);
+    LevelRestart();
+    FramesSet(0x1e);
     *(uint32_t *)(globalData_00567c8c + 0x28) = 4;
     break;
   case 6:
@@ -215,7 +215,7 @@ void Flow_RunHandler(int32_t parameter1)
     QTask_FindType(unsignedValue7);
     *(uint32_t *)(globalData_00567c8c + 0x28) = 3;
   case 3:
-    unsignedValue7 = Game_GetScriptContext(string_LOCAL_menusystem_mainmenu_qsc_00536308,1,1,1);
+    unsignedValue7 = Flow_GetScreen(string_LOCAL_menusystem_mainmenu_qsc_00536308,1,1,1);
     Menu_Manager(unsignedValue7);
     break;
   case 7:
@@ -226,15 +226,15 @@ void Flow_RunHandler(int32_t parameter1)
     unsignedValue8 = 1;
     unsignedValue7 = 0;
 label_004026d6:
-    unsignedValue7 = Game_GetScriptContext(unsignedValue7,unsignedValue8);
-    WeaponType_InvalidIntroscreenMo(unsignedValue7);
+    unsignedValue7 = Flow_GetScreen(unsignedValue7,unsignedValue8);
+    IntroScreen_New(unsignedValue7);
   }
 switchTable_00402651_default:
   globalData_00c28c5c = *(uint32_t *)(globalData_00567c8c + 0x34);
   *(int32_t *)(globalData_00567c8c + 0x30) = *(int32_t *)(globalData_00567c8c + 0x30) + *(int32_t *)(globalData_00567c8c + 0x4c);
-  integerValue4 = DEBUG_KEYSENABLEINVALID(0x43);
+  integerValue4 = Game_CheatKeyPressed(0x43);
   if (integerValue4 != 0) {
-    integerValue4 = Config_GetActivePlayerProfileRecord();
+    integerValue4 = Profile_GetActive();
     *(uint32_t *)(integerValue4 + 0x560) = 0xe;
   }
   return;

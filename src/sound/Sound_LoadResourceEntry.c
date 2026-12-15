@@ -17,6 +17,6 @@
 
 void Sound_LoadResourceEntry(uint32_t *parameter1)
 {
-  Display_SoundFileSNotValidFo(*parameter1,parameter1[1]);
+  Sound_Load(*parameter1,parameter1[1]);
   return;
 }

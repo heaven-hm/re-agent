@@ -26,7 +26,7 @@ void DynCube_Add(int32_t parameter1,int32_t parameter2,double *parameter3,float 
   int32_t integerValue7;
   int32_t localValue_14;
 
-  integerValue1 = DynObj_InvalidCategory(parameter5,*(uint16_t *)(parameter2 + 0x1c));
+  integerValue1 = DynCube_GetTree(parameter5,*(uint16_t *)(parameter2 + 0x1c));
   unsignedValue2 = DynCube_GetRoot(parameter1,integerValue1);
   localValue_14 = (int32_t)(int64_t)ROUND(*parameter3);
   integerValue7 = localValue_14 + *(int32_t *)(parameter1 + 0xde0);

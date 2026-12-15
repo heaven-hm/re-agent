@@ -17,24 +17,24 @@
 
 void ViewModules_Init(void)
 {
-  SpriteParticleSystemDynCubeObj_OnEvent();
-  SoundSysController_Init();
+  EngineModules_Init();
+  SoundSys_Init();
   SoundSysMicrophone_Init();
   SoundDefGroup_Init();
   SoundDefSound_Init();
   SoundDefGraph_Init();
   SoundDefTriggerOnce_Init();
   Screen_Init();
-  ViewportQTask_Init();
-  TerraDrawTask_Init();
-  CameraControlTask_Init();
+  Viewport_Init();
+  TerraDraw_Init();
+  CameraControl_Init();
   FreeCamera_Init();
   DebugText_Init();
-  FadeOutEnd_Init();
+  FadeOut_Init();
   GlowTask_Init();
-  ParticleSystemDynCubeObj_Init();
-  SpriteParticleSystemDynCubeObj_Init();
+  ParticleSystem_Init();
+  SpriteParticleSystem_Init();
   FlashTask_Init();
-  BandFilter_Init();
+  CameraFilter_Init();
   return;
 }

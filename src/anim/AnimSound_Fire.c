@@ -22,7 +22,7 @@ void AnimSound_Fire(uint32_t parameter1,uint32_t *parameter2)
 
   integerValue2 = parameter2[1];
   if (*(char *)(integerValue2 + 0x20) == '\0') {
-    unsignedValue1 = Script_FormatString();
+    unsignedValue1 = Level_GetDynamic();
     integerValue2 = Sound_Play(unsignedValue1,integerValue2);
     if (integerValue2 != 0) {
       Sound_SetPos(integerValue2,parameter2[2]);

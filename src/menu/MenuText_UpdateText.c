@@ -26,7 +26,7 @@ void MenuText_UpdateText(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x28) = 0;
   *(uint32_t *)(parameter1 + 0x2c) = 0;
   if ((*(int32_t *)(parameter1 + 0x44) != 0) && (*(int32_t *)(parameter1 + 0x114) != 0)) {
-    unsignedValue2 = Menu_LocalSS(*(int32_t *)(parameter1 + 0x44),parameter1 + 0x54);
+    unsignedValue2 = MenuManager_GetString(*(int32_t *)(parameter1 + 0x44),parameter1 + 0x54);
     Text_SetString(*(uint32_t *)(parameter1 + 0x114),unsignedValue2);
     unsignedValue2 = Text_GetWidth(*(uint32_t *)(parameter1 + 0x114));
     *(uint32_t *)(parameter1 + 0x28) = unsignedValue2;

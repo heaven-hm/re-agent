@@ -34,9 +34,9 @@ void SoldierRPG_HitHandler(int32_t parameter1,uint32_t *parameter2)
   integerValue4 = *(int32_t *)(parameter1 + 0x800);
   floatPointer1 = (float *)(parameter1 + 0x254);
   if ((integerValue4 == 0) || (characterValue3 = *(char *)(integerValue4 + 0x3abd), *(char *)(integerValue4 + 0x3abc) == '\0')) {
-    integerValue4 = Human_ResolveHitZone(parameter1,parameter2);
+    integerValue4 = Human_GetHitZone(parameter1,parameter2);
     *(int32_t *)(parameter1 + 0x2e8) = integerValue4;
-    Human_GetLimbDamageRecord(floatPointer1,integerValue4);
+    HumanDamage_GetZone(floatPointer1,integerValue4);
     if (((integerValue4 == 0xf) || (integerValue4 == 0x10)) && (characterValue3 != '\0')) {
       floatValue2 = (float)parameter2[1];
     }
@@ -71,6 +71,6 @@ void SoldierRPG_HitHandler(int32_t parameter1,uint32_t *parameter2)
   stackUnsignedValue_18 = 1;
   stackUnsignedValue_14 = 0;
   stackUnsignedValue_4 = stackUnsignedValue_8;
-  AI_TakeCover(*(uint32_t *)(parameter1 + 0x800),&stackUnsignedValue_1c);
+  HumanAI_Send(*(uint32_t *)(parameter1 + 0x800),&stackUnsignedValue_1c);
   return;
 }

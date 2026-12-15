@@ -135,6 +135,6 @@ void SoundDefGraph_Create(int32_t parameter1,int32_t *parameter2)
   if (*(char *)(parameter1 + 0xd4) == '\0') {
     Sound_AddTask(parameter1);
   }
-  SoundDefGraph_Update_004EAEB0(parameter1);
+  SoundDefGraph_Update(parameter1);
   return;
 }

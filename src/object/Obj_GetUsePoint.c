@@ -26,7 +26,7 @@ void Obj_GetUsePoint(int32_t parameter1,double *parameter2,uint32_t *parameter3)
     unsignedPointer2 = unsignedPointer2 + 1;
     parameter3 = parameter3 + 1;
   }
-  WeaponType_UpdateAnim(parameter2,parameter1,0);
+  Model_GetPoint(parameter2,parameter1,0);
   *parameter2 = *(double *)(parameter1 + 0x20) + *parameter2;
   parameter2[1] = *(double *)(parameter1 + 0x28) + parameter2[1];
   parameter2[2] = *(double *)(parameter1 + 0x30) + parameter2[2];

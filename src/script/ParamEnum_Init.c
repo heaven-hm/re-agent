@@ -17,6 +17,6 @@
 
 void ParamEnum_Init(uint32_t parameter1)
 {
-  ParamEnum_Setup(parameter1,PhysicsTerrain_Invoke25);
+  ParamEnum_Setup(parameter1,ParamEnum_ForEachConstant);
   return;
 }

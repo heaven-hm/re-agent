@@ -23,6 +23,6 @@ void Glow_ReadBufferHandler(int32_t parameter1)
   stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x10) - 16.0);
   unsignedValue1 = stackUnsignedValue_8;
   stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(*(float *)(parameter1 + 0xc) - 16.0);
-  AIGraph_LoadParameters(*(uint32_t *)(parameter1 + 0x14),stackUnsignedValue_8,unsignedValue1,0x20,0x20);
+  Task_Nothing(*(uint32_t *)(parameter1 + 0x14),stackUnsignedValue_8,unsignedValue1,0x20,0x20);
   return;
 }

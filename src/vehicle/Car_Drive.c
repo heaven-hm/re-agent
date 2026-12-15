@@ -48,7 +48,7 @@ void Car_Drive(uint32_t parameter1)
       *(uint32_t *)(parameter1 + 0x720) = 0;
     }
   }
-  Car_WheelSweep(parameter1);
+  Car_UpdateWheels(parameter1);
   integerValue4 = PhysicsObj_IsResting(parameter1);
   if (integerValue4 == 0) {
     localValue_10 = parameter1;
@@ -89,7 +89,7 @@ void Car_Drive(uint32_t parameter1)
         }
         (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue6;
         globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        unsignedValue6 = MagicObj_GetEventId();
+        unsignedValue6 = MagicObj_GetMoveEvent();
         if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue6 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer7[7]] != (CodePointer *)0x0
            ) {
           (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue6 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer7[7]])

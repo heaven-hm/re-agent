@@ -28,6 +28,6 @@ void PatrolPathCommand_SetName(int32_t parameter1)
     Game_DataSymbolLoad(localValue_400,(&globalPointer_string_Plays_predefined_animation_d_0053dfdc)[integerValue1 * 2],
                         *(uint32_t *)(parameter1 + 0x24));
   }
-  AnimSound_LoadParameters(parameter1,localValue_400);
+  Debug_Log(parameter1,localValue_400);
   return;
 }

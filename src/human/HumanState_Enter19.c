@@ -18,7 +18,7 @@
 void HumanState_Enter19(int32_t parameter1,int32_t parameter2)
 {
   *(uint8_t *)(parameter2 + 0x33d) = 1;
-  Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0x3e4ccccd);
+  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0x3e4ccccd);
   HumanPlayer_RequestWeaponAnim(parameter2,4);
   *(CodePointer **)(parameter1 + 0x14) = HumanState_Update19;
   return;

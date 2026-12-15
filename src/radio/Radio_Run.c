@@ -28,7 +28,7 @@ void Radio_Run(int32_t parameter1)
   uint8_t stackUnsignedValue_8;
 
   characterValue1 = *(char *)(parameter1 + 0x240);
-  unsignedValue4 = FX_TrailUpdate();
+  unsignedValue4 = ExplodeObject_GetType();
   (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue4 & 0xffff) * 4))(parameter1);
   if (*(char *)(parameter1 + 400) == '\0') {
     characterValue3 = VarString_HasExpr(parameter1 + 0x244);
@@ -47,7 +47,7 @@ void Radio_Run(int32_t parameter1)
       if (*pointerValue2 != 0) {
         Sound_Stop(*pointerValue2);
       }
-      Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x238));
+      TaskRef_Remove(*(uint32_t *)(parameter1 + 0x238));
       *(uint32_t *)(parameter1 + 0x238) = 0;
     }
     if ((characterValue1 != '\0') && (integerValue6 = Sound_Play(parameter1,parameter1 + 0x2d4), integerValue6 != 0)) {
@@ -60,7 +60,7 @@ void Radio_Run(int32_t parameter1)
         return;
       }
       if (pointerValue2 != (int32_t *)0x0) {
-        Qtask_UpdateList(pointerValue2);
+        TaskRef_Remove(pointerValue2);
         *(uint32_t *)(parameter1 + 0x238) = 0;
       }
     }

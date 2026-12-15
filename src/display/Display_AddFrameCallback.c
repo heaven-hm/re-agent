@@ -17,6 +17,6 @@
 
 void Display_AddFrameCallback(uint32_t parameter1)
 {
-  Display_NoMoreDisplayCallbac(parameter1,&globalData_00bcae00);
+  Display_AddCallback(parameter1,&globalData_00bcae00);
   return;
 }

@@ -38,7 +38,7 @@ uint32_t ExplosionSmoke_Emit(int32_t parameter1,uint32_t parameter2,uint32_t par
   localValue_1c = 0x414b3333;
   unsignedValue1 = Game_GetWorld(globalData_005c1160 + 0x18,&localValue_18,&localValue_24,parameter3,0x49480000,parameter2,0,parameter4
                         ,0,1,0);
-  unsignedValue1 = Script_FormatString(unsignedValue1);
+  unsignedValue1 = Level_GetDynamic(unsignedValue1);
   unsignedValue1 = Particle2D_New(unsignedValue1);
   Particle2D_SetAutoDelete(unsignedValue1,1);
   localValue_c = 0;

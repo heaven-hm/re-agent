@@ -79,7 +79,7 @@ void HumanPlayer_Use31Enter(int32_t parameter1,float parameter2)
   *(uint32_t *)((int32_t)floatValue6 + 0xd64) = 0;
   stackUnsignedValue_58 = (int64_t)ROUND(floatValue8 * (long double)30.0);
   *(uint32_t *)((int32_t)floatValue6 + 0xd60) = (uint32_t)stackUnsignedValue_58;
-  Human_ViewCam(floatValue6,3);
+  HumanViewCam(floatValue6,3);
   HumanPlayer_SetFlagD68(floatValue6);
   Human_SetExactMotion(floatValue6);
   HumanView_ClearAngles(*(uint32_t *)((int32_t)floatValue6 + 0x4ec));

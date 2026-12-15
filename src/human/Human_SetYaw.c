@@ -19,7 +19,7 @@ void Human_SetYaw(int32_t parameter1,uint32_t parameter2)
 {
   *(uint32_t *)(parameter1 + 0x50c) = parameter2;
   *(uint32_t *)(parameter1 + 0x508) = parameter2;
-  Mat33_RotateZ(parameter1 + 0x78,parameter2);
+  Matrix_SetRotZ(parameter1 + 0x78,parameter2);
   BoneObj_Update(parameter1 + 0x78,parameter1 + 0x68);
   return;
 }

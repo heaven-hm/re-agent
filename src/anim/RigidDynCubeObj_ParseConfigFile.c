@@ -21,15 +21,15 @@ void RigidDynCubeObj_ParseConfigFile(uint32_t parameter1)
 
   integerValue1 = Unresolved_004A5BB0(parameter1,string_vssver_00547fb8);
   if (integerValue1 == 0) {
-    integerValue1 = Qvm_Load(parameter1);
+    integerValue1 = Script_Load(parameter1);
     if (integerValue1 == 0) {
       Error_Show(string_RigidDynCubeObj_ParseConfigFile_00547f7c,parameter1);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    Qvm_Execute(integerValue1);
-    Qvm_Cleanup(integerValue1);
+    Script_Run(integerValue1);
+    Script_Free(integerValue1);
   }
   return;
 }

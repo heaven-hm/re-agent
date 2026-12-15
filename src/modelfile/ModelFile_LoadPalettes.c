@@ -41,7 +41,7 @@ void ModelFile_LoadPalettes(int32_t parameter1)
       parameter1 = integerValue1;
       do {
         Game_DataSymbolLoad(&globalData_00a4ec6c,string_spalettes_s_pal_00548338,&globalData_00a4ed6c,pointerValue3);
-        Sys_SIsNotAValidPaletteF(*(int32_t *)(integerValue2 + 0x3c) + integerValue6,&globalData_00a4ec6c);
+        Palette_Load(*(int32_t *)(integerValue2 + 0x3c) + integerValue6,&globalData_00a4ec6c);
         unsignedValue5 = 0xffffffff;
         pointerValue7 = pointerValue3;
         do {

@@ -20,13 +20,13 @@ void Grenade_DeleteHandler(int32_t parameter1)
   uint32_t unsignedValue1;
 
   if (*(int32_t *)(parameter1 + 0x72c) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x72c));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x72c));
     *(uint32_t *)(parameter1 + 0x72c) = 0;
   }
   PhysicsObj_Free(parameter1);
   unsignedValue1 = Game_GetWorld(parameter1);
   DynCube_Remove(unsignedValue1);
   unsignedValue1 = Game_GetCutsceneList(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
+  QTaskList_Remove(unsignedValue1);
   return;
 }

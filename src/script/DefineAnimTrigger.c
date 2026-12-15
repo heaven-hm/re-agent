@@ -27,11 +27,11 @@ void DefineAnimTrigger(uint32_t *parameter1,uint32_t parameter2,uint32_t paramet
   uint8_t *stackArrayOfPointers_18 [6];
 
   unsignedValue1 = parameter3;
-  unsignedValue3 = Script_GetArg(parameter3,0);
+  unsignedValue3 = Script_GetArgInt(parameter3,0);
   integerValue5 = globalData_00a5ef84;
   integerValue6 = globalData_00a5ef84 * 0xc;
   (&globalData_00a5ec80)[globalData_00a5ef84 * 3] = unsignedValue3;
-  unsignedValue2 = Script_GetArg(unsignedValue1,1);
+  unsignedValue2 = Script_GetArgInt(unsignedValue1,1);
   *(uint16_t *)(&globalData_00a5ec84 + integerValue6) = unsignedValue2;
   unsignedValue4 = (uint32_t)globalData_0054db81;
   (&globalData_00a5ec88)[integerValue5 * 3] = 0;

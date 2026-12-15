@@ -64,7 +64,7 @@ uint32_t TaskType_New(uint32_t parameter1,uint32_t parameter2,uint16_t parameter
       unsignedPointer4 = unsignedPointer4 + 0x180;
       integerValue6 = integerValue6 + -1;
     } while (integerValue6 != 0);
-    QTask_DeleteTask();
+    TaskType_UpdateMasks();
     return ((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((int16_t)integerValue5) & 0xFFFFULL)));
   }
   unsignedPointer4 = &globalData_00a96ae0 + integerValue5;
@@ -77,6 +77,6 @@ uint32_t TaskType_New(uint32_t parameter1,uint32_t parameter2,uint16_t parameter
     unsignedPointer4 = unsignedPointer4 + 0x180;
     integerValue6 = integerValue6 + -1;
   } while (integerValue6 != 0);
-  QTask_DeleteTask();
+  TaskType_UpdateMasks();
   return ((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((int16_t)integerValue5) & 0xFFFFULL)));
 }

@@ -47,7 +47,7 @@ void Movie_BlitFrame(void)
   if (integerValue2 != 0) {
     stackCodePointer_4a4 = string_Couldn_t_read_pixel_format_005422c4;
     Game_DataSymbolLoad(stackArray_408);
-    unsignedValue1 = DDERR_GENERIC(integerValue2);
+    unsignedValue1 = DDraw_GetErrorString(integerValue2);
     Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_408,unsignedValue1);
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -76,7 +76,7 @@ void Movie_BlitFrame(void)
     return;
   }
   Game_DataSymbolLoad(stackArray_418,string_Couldn_t_create_texture_surface_005422f0);
-  unsignedValue1 = DDERR_GENERIC(integerValue2);
+  unsignedValue1 = DDraw_GetErrorString(integerValue2);
   Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_418,unsignedValue1);
   do {
                     // WARNING: Do nothing block with infinite loop

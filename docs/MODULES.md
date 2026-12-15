@@ -1,7 +1,7 @@
 # Module map
 
 Every recovered function is filed under the game module it belongs to, derived from the
-resolved function name (`HumanPlayer_PicklockUpdate` -> `human`, `QVM_Load` -> `qtask`).
+resolved function name (`HumanPlayer_PicklockEnter` -> `human`, `Qvm_Load` -> `qtask`).
 Functions whose name is still unknown are filed under `unknown`.
 
 102 modules, 5,722 source files, 305,332 lines of reconstructed C.

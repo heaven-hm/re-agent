@@ -23,9 +23,9 @@ void Human_UnregisterVarsHandler(int32_t parameter1)
   if (*(char *)(parameter1 + 0xcf4) != '\0') {
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isDead_0053f438,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     Game_DataSymbolLoad(stackArray_80,string_s_eTeam_0053f42c,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     *(uint8_t *)(parameter1 + 0xcf4) = 0;
   }
   return;

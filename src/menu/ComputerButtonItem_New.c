@@ -25,7 +25,7 @@ int32_t ComputerButtonItem_New (uint32_t parameter1,uint32_t parameter2,uint32_t
   int32_t integerValue6;
   char *codePointer7;
 
-  integerValue3 = Object_Create(parameter1,globalData_005be2b4,0);
+  integerValue3 = Task_New(parameter1,globalData_005be2b4,0);
   MenuItem_Setup(integerValue3,parameter2,parameter3,parameter4,parameter5,parameter6,(int32_t)parameter7,parameter16);
   *(uint8_t *)(integerValue3 + 0x80) = parameter10;
   *(uint32_t *)(integerValue3 + 0x88) = parameter13;

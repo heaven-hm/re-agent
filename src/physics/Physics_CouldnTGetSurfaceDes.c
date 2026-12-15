@@ -37,7 +37,7 @@ int32_t Physics_CouldnTGetSurfaceDes(int32_t *parameter1)
     integerValue1 = (**(CodePointer **)(*parameter1 + 0x58))(parameter1,&localValue_47c);
     if (integerValue1 != 0) {
       Game_DataSymbolLoad(stackArray_408,string_Couldn_t_get_surface_description_0054ea08);
-      unsignedValue2 = DDERR_GENERIC(integerValue1);
+      unsignedValue2 = DDraw_GetErrorString(integerValue1);
       Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_408,unsignedValue2);
       do {
                     // WARNING: Do nothing block with infinite loop
@@ -50,7 +50,7 @@ int32_t Physics_CouldnTGetSurfaceDes(int32_t *parameter1)
     }
   } while (integerValue1 == 0);
   Game_DataSymbolLoad(stackArray_400,string_Couldn_t_get_attached_surface_0054e9e8);
-  unsignedValue2 = DDERR_GENERIC(integerValue1);
+  unsignedValue2 = DDraw_GetErrorString(integerValue1);
   Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_400,unsignedValue2);
   do {
                     // WARNING: Do nothing block with infinite loop

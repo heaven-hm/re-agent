@@ -38,10 +38,10 @@ void ScrollListBox_Changed(int32_t parameter1,uint32_t parameter2)
   *(uint32_t *)(*(int32_t *)(parameter1 + 0x13f8) + 0x2c) = *(uint32_t *)(parameter1 + 0x2c);
   *(uint32_t *)(*(int32_t *)(parameter1 + 0x13f8) + 0x20) = *(uint32_t *)(parameter1 + 0x20);
   *(uint32_t *)(*(int32_t *)(parameter1 + 0x13f8) + 0x24) = *(uint32_t *)(parameter1 + 0x24);
-  Script_Isexists(parameter1 + 0x12b0,parameter1);
-  Script_Isexists(parameter1 + 0x1300,parameter1);
-  Script_Isexists(parameter1 + 0x1350,parameter1);
-  Script_Isexists(parameter1 + 0x13a0,parameter1);
+  VarString_Bind(parameter1 + 0x12b0,parameter1);
+  VarString_Bind(parameter1 + 0x1300,parameter1);
+  VarString_Bind(parameter1 + 0x1350,parameter1);
+  VarString_Bind(parameter1 + 0x13a0,parameter1);
   integerValue1 = *(int32_t *)(parameter1 + 0x13f4);
   unsignedValue2 = Param_GetChangedEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])

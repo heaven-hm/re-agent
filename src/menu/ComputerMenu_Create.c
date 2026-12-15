@@ -20,9 +20,9 @@ void ComputerMenu_Create(int32_t parameter1)
   int32_t integerValue1;
   int32_t integerValue2;
 
-  integerValue1 = Display_GetActiveMode();
+  integerValue1 = Display_GetMode();
   integerValue1 = *(int32_t *)(integerValue1 + 4);
-  integerValue2 = Display_GetActiveMode();
+  integerValue2 = Display_GetMode();
   integerValue2 = *(int32_t *)(integerValue2 + 8);
   globalData_005be2b0 = parameter1;
   *(uint32_t *)(parameter1 + 0x20) = 0;

@@ -23,12 +23,12 @@ void ComputerLog_Open(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_ComputerLog_0053f6e4,0x24,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_ComputerLog_0053f6e4,0x24,unsignedValue1);
   globalData_005bdc98 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,ComputerLog_LoadParameters);
+  QTask_RemoveEventCallback(unsignedValue1,0,ComputerLog_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc98) & 0xFFFFULL))),1,SubLevel_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc98) & 0xFFFFULL))),2,PickupTrigger_InvokeGetActiveMode);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(ComputerLog_Setup);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc98) & 0xFFFFULL))),2,ComputerLog_Delete);
+  unsignedValue1 = Screen_GetDrawEvent(ComputerLog_Draw);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc98) & 0xFFFFULL))),unsignedValue1);
   return;
 }

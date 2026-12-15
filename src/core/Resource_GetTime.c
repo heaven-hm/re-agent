@@ -22,7 +22,7 @@ uint32_t Resource_GetTime(uint32_t *parameter1,int32_t parameter2)
   uint32_t unsignedValue3;
 
   integerValue1 = parameter2;
-  integerValue2 = Is_ResourceLoaded(parameter2,&parameter2);
+  integerValue2 = Resource_IsLoaded(parameter2,&parameter2);
   if (integerValue2 == 0) {
     unsignedValue3 = File_GetTime(parameter1,integerValue1);
     return unsignedValue3;

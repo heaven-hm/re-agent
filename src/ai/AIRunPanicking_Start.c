@@ -22,10 +22,10 @@ void AIRunPanicking_Start(int32_t parameter1,int32_t parameter2)
   long double floatValue3;
 
   integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  *(CodePointer **)(parameter2 + 0x18) = FX_RunPanicking;
+  *(CodePointer **)(parameter2 + 0x18) = AIRunPanicking_Update;
   integerValue2 = integerValue1 + 8;
   *(uint32_t *)(integerValue1 + 0x28) = 0xffffffff;
-  floatValue3 = (long double)Vec3_Distance(integerValue2,parameter1 + 0x20);
+  floatValue3 = (long double)Vec3d_Distance(integerValue2,parameter1 + 0x20);
   if (floatValue3 <= (long double)*(double *)(integerValue1 + 0x20) * (long double)4096.0) {
     if (0x3ff < *(int32_t *)(*(int32_t *)(parameter1 + 0x3b6c) + 0x5c)) {
       Warning_Show(string_RunPanicking_stack_not_large_eno_00541b70);

@@ -20,7 +20,7 @@ void Task_MoveAfter(int32_t parameter1,int32_t parameter2)
   uint32_t unsignedValue1;
 
   unsignedValue1 = *(uint32_t *)(parameter2 + 0x14);
-  QTask_AllocateEvent(parameter1);
+  Task_Unlink(parameter1);
   List_InsertBefore(parameter2,parameter1);
   *(uint32_t *)(parameter1 + 0x14) = unsignedValue1;
   return;

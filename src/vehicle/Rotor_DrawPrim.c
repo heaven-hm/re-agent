@@ -137,8 +137,8 @@ void Rotor_DrawPrim(int32_t parameter1)
     if (0 < *(int32_t *)(stackIntegerValue_160 + 0xc)) {
       integerValue4 = stackIntegerValue_5c + 1;
       do {
-        Mat33_RotateZ(&stackFloatValue_158,stackFloatValue_21c);
-        Mat33_RotateX(afStack_80,stackFloatValue_238);
+        Matrix_SetRotZ(&stackFloatValue_158,stackFloatValue_21c);
+        Matrix_SetRotX(afStack_80,stackFloatValue_238);
         afStack_200[0] =
              afStack_80[0] * afStack_130[0] +
              afStack_80[3] * afStack_130[1] + stackFloatValue_68 * afStack_130[2];

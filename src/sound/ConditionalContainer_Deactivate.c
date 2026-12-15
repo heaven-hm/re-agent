@@ -24,7 +24,7 @@ void ConditionalContainer_Deactivate(int32_t parameter1)
     Task_GetName(stackArray_c0,parameter1);
     *(uint8_t *)(parameter1 + 0x111) = 0;
     Game_DataSymbolLoad(stackArray_80,string_s_isRun_0053ba44,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     *(uint8_t *)(parameter1 + 0x111) = 0;
   }
   return;

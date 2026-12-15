@@ -36,7 +36,7 @@ uint32_t Parse_Block(int32_t parameter1,uint32_t *parameter2)
   *unsignedPointer1 = unsignedPointer3 + 4;
   unsignedPointer3[5] = unsignedPointer1;
   unsignedPointer3[4] = 0;
-  integerValue4 = Sys_While(parameter1);
+  integerValue4 = Parse_Keyword(parameter1);
   if (integerValue4 == 1) {
     integerValue4 = Lexer_Next(parameter1,parameter1 + 8);
     if (integerValue4 == 0) {
@@ -50,7 +50,7 @@ uint32_t Parse_Block(int32_t parameter1,uint32_t *parameter2)
     byteValue2 = true;
   }
   do {
-    integerValue4 = Sys_While(parameter1);
+    integerValue4 = Parse_Keyword(parameter1);
     if (integerValue4 == 0) {
       integerValue4 = Expr_ParseTokens(parameter1,&localValue_4,0,0);
       if (integerValue4 == 0) {
@@ -76,7 +76,7 @@ uint32_t Parse_Block(int32_t parameter1,uint32_t *parameter2)
         *parameter2 = unsignedPointer3;
         return 1;
       }
-      integerValue4 = Sys_SyntaxErrorInLineD(parameter1,&localValue_8);
+      integerValue4 = Parse_Statement(parameter1,&localValue_8);
       if (integerValue4 == 0) goto label_004bf376;
       List_AddTail(unsignedPointer1,localValue_8);
     }

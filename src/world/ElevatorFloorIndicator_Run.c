@@ -67,10 +67,10 @@ void ElevatorFloorIndicator_Run(int32_t parameter1)
   if (integerValue6 == 0) {
     integerValue4 = parameter1 + 0x180;
   }
-  unsignedValue5 = DynObj_Missing(integerValue4);
+  unsignedValue5 = VirModel_Find(integerValue4);
   RigidDynCubeObj_SetModel(parameter1,unsignedValue5);
   if (stackIntegerValue_8 != 0) {
-    unsignedValue5 = Script_FormatString(parameter1 + 400);
+    unsignedValue5 = Level_GetDynamic(parameter1 + 400);
     integerValue6 = Sound_Play(unsignedValue5);
     if (integerValue6 != 0) {
       Sound_SetPos(integerValue6,parameter1 + 0x20);

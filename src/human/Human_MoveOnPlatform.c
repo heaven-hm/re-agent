@@ -70,6 +70,6 @@ void Human_MoveOnPlatform(int32_t parameter1)
   localValue_28 = localValue_28 + *(double *)(integerValue4 + 0x28);
   localValue_20 = localValue_20 + *(double *)(integerValue4 + 0x30);
   unsignedValue7 = Game_GetWorld(parameter1,&localValue_30,*(uint32_t *)(parameter1 + 0xa0));
-  WorldObject_CommitTransform(unsignedValue7);
+  DynCube_Move(unsignedValue7);
   return;
 }

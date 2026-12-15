@@ -22,7 +22,7 @@ void DefineMission(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
   uint8_t **unsignedPointerPointer3;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  unsignedValue1 = Script_GetArg(parameter3,0);
+  unsignedValue1 = Script_GetArgInt(parameter3,0);
   (&globalData_005c1590)[globalData_005c89fc * 0x12a] = unsignedValue1;
   integerValue2 = Mission_Find(unsignedValue1);
   if (integerValue2 != 0) {
@@ -35,7 +35,7 @@ void DefineMission(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
   Script_GetArgString(parameter3,2,&globalData_005c15b4 + globalData_005c89fc * 0x4a8,0x100);
   Script_GetArgString(parameter3,3,&globalData_005c16b4 + globalData_005c89fc * 0x4a8,0x20);
   integerValue2 = globalData_005c89fc * 0x4a8;
-  unsignedValue1 = Script_GetArg(parameter3,4);
+  unsignedValue1 = Script_GetArgInt(parameter3,4);
   *(uint32_t *)(&globalData_005c1a34 + integerValue2) = unsignedValue1;
   Script_GetArgString(parameter3,5,&globalData_005c16d4 + integerValue2,0x100);
   Script_GetArgString(parameter3,6,&globalData_005c17d4 + globalData_005c89fc * 0x4a8,0x100);

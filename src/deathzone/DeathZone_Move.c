@@ -44,7 +44,7 @@ void DeathZone_Move(int32_t parameter1,uint32_t *parameter2)
   int32_t stackIntegerValue_4;
 
   unsignedValue5 = Vehicle_GetType();
-  characterValue4 = TaskType_IsDerivedFrom
+  characterValue4 = TaskType_IsA
                     (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(parameter1 + 0x130) + 0x1c)) & 0xFFFFULL))),unsignedValue5)
   ;
   if (characterValue4 != '\0') {
@@ -92,9 +92,9 @@ void DeathZone_Move(int32_t parameter1,uint32_t *parameter2)
     else {
       floatValue1 = *(float *)(parameter1 + 0x98);
     }
-    floatValue11 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+    floatValue11 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
     unsignedValue5 = Game_GetWorld(parameter1,&stackDoubleValue_40,(float)(floatValue11 * (long double)floatValue1));
-    WorldObject_CommitTransform(unsignedValue5);
+    DynCube_Move(unsignedValue5);
     floatPointer3 = (float *)parameter2[1];
     stackUnsignedValue_28 = (double)((uint64_t)(((uint64_t)(floatPointer3[2] * *(float *)(parameter1 + 0x124) +
                                  *(float *)(parameter1 + 0x118) * floatPointer3[1] +

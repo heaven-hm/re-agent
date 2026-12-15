@@ -25,25 +25,25 @@ void Elevator_Deactivate(int32_t parameter1)
     Task_GetName(stackArray_c0,parameter1);
     *(uint8_t *)(parameter1 + 0x1c0) = 0;
     Game_DataSymbolLoad(stackArray_80,string_s_vFloor_0053c460,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     Game_DataSymbolLoad(stackArray_80,string_s_vLastFloor_0053c450,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     integerValue1 = 0;
     do {
       Game_DataSymbolLoad(stackArray_80,string_s_isWantedFloor_d_0053c43c,stackArray_c0,integerValue1);
-      Game_DataSymbolRemoveThunk(stackArray_80);
+      Script_RemoveSymbol(stackArray_80);
       integerValue1 = integerValue1 + 1;
     } while (integerValue1 < 10);
     Game_DataSymbolLoad(stackArray_80,string_s_nInactive_0053c42c,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     Game_DataSymbolLoad(stackArray_80,string_s_nWantedFloor_0053c41c,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     Game_DataSymbolLoad(stackArray_80,string_s_isMoving_0053c410,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     Game_DataSymbolLoad(stackArray_80,string_s_isStart_0053c404,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     Game_DataSymbolLoad(stackArray_80,string_s_isStop_0053c3f8,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     *(uint8_t *)(parameter1 + 0x1c0) = 0;
   }
   return;

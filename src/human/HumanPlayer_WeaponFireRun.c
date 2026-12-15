@@ -24,7 +24,7 @@ void HumanPlayer_WeaponFireRun(int32_t parameter1,int32_t parameter2)
   int32_t stackIntegerValue_8;
   int32_t stackIntegerValue_4;
 
-  unsignedValue3 = Table_GetAt(parameter2 + 0x4c4,0);
+  unsignedValue3 = WeaponSlots_Get(parameter2 + 0x4c4,0);
   integerValue4 = Weapon_GetType(unsignedValue3);
   Weapon_GetAmmo(unsignedValue3,&stackIntegerValue_8);
   unsignedValue1 = *(uint32_t *)(parameter1 + 8);
@@ -39,7 +39,7 @@ void HumanPlayer_WeaponFireRun(int32_t parameter1,int32_t parameter2)
   if (*(float *)(parameter2 + 0x1c8) == 0.0) {
     if ((((*(float *)(parameter2 + 0x1d0) != 0.0) || (stackIntegerValue_8 == 0)) && (stackIntegerValue_4 != 0)) &&
        (stackIntegerValue_8 < *(int32_t *)(integerValue4 + 0x648))) {
-      Human_TaskViewReset(*(uint32_t *)(parameter2 + 0x4ec));
+      HumanTaskViewReset(*(uint32_t *)(parameter2 + 0x4ec));
       *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
       *(uint32_t *)(parameter1 + 0x10) = 3;
       codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0xc);

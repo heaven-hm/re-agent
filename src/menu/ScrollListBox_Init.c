@@ -19,9 +19,9 @@ void ScrollListBox_Init(void)
 {
   Unresolved_004A54A0();
   MenuWindow_GetType();
-  globalData_0053b59c = TaskType_Register();
+  globalData_0053b59c = TaskType_New();
   QTask_TriggerEvent();
-  StatusScreen_GetEvent_004E7530();
+  Screen_GetDrawEvent();
   QTask_TriggerEvent();
   QTask_TriggerEvent();
   QTask_RemoveEventCallback();
@@ -39,18 +39,18 @@ void ScrollListBox_Init(void)
   QTask_TriggerEvent();
   globalData_0057bbb4 = ParamTable_New();
   Param_String32();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_VarString();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_VarString();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_VarString();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_Int32();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_Int32();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_VarString();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   return;
 }

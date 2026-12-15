@@ -23,9 +23,9 @@ void StatusScreen_DrawActionIcon(int32_t parameter1,int32_t parameter2)
   int32_t integerValue4;
   int32_t integerValue5;
 
-  integerValue2 = Display_GetActiveMode();
+  integerValue2 = Display_GetMode();
   integerValue2 = *(int32_t *)(integerValue2 + 4);
-  integerValue3 = Display_GetActiveMode();
+  integerValue3 = Display_GetMode();
   integerValue3 = *(int32_t *)(integerValue3 + 8);
   if (parameter2 != 0) {
     integerValue4 = Sprite_Width(parameter2);

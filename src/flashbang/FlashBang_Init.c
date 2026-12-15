@@ -23,11 +23,11 @@ void FlashBang_Init(void)
 
   globalData_00540914 = QTask_UnableToAllocateEven(0);
   unsignedValue1 = Task_GetRootType(4,0);
-  unsignedValue1 = TaskType_Register(string_FlashBang_00540924,0x48,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_FlashBang_00540924,0x48,unsignedValue1);
   globalData_005c1144 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,FlashBang_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c1144) & 0xFFFFULL))),1,FlashBang_Setup);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c1144) & 0xFFFFULL))),2,AIGraph_LoadParameters);
+  QTask_RemoveEventCallback(unsignedValue1,0,FlashBang_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c1144) & 0xFFFFULL))),1,FlashBang_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c1144) & 0xFFFFULL))),2,Task_Nothing);
   globalData_005c1148 = Game_AddTexture(string_burn1_tex_00540918);
   globalData_005c114c = Game_AddSprite(string_smoke1_spr_0053c13c);
   return;

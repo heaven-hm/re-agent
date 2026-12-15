@@ -25,7 +25,7 @@ void Config_DeletePlayerProfile(uint32_t *parameter1,uint32_t parameter2,uint32_
   uint32_t *unsignedPointer6;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  integerValue1 = Script_GetArg(parameter3,0);
+  integerValue1 = Script_GetArgInt(parameter3,0);
   if (globalData_00bc2380 <= integerValue1) {
     stackArrayOfPointers_18[0] = (uint8_t *)0x0;
     stackArrayOfPointers_18[2] = (uint8_t *)0x0;

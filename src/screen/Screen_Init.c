@@ -25,11 +25,11 @@ void Screen_Init(void)
 
   globalData_005488c8 = TaskEvent_Alloc2(0);
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_Screen_005488d0,0x20,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_Screen_005488d0,0x20,unsignedValue1);
   globalData_00a5e618 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,AIGraph_LoadParameters);
+  QTask_RemoveEventCallback(unsignedValue1,0,Task_Nothing);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e618) & 0xFFFFULL))),1,SubLevel_Run);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(Sound_InvokeSetMode);
+  unsignedValue1 = Screen_GetDrawEvent(Sound_InvokeSetMode);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e618) & 0xFFFFULL))),unsignedValue1);
   unsignedPointer3 = &globalData_00a5e940;
   for (integerValue2 = 0x47; integerValue2 != 0; integerValue2 = integerValue2 + -1) {

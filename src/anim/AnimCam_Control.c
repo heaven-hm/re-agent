@@ -26,12 +26,12 @@ void AnimCam_Control(int32_t parameter1,int32_t *parameter2)
   stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(*(float *)parameter2[1]);
   switch(stackUnsignedValue_8) {
   case 0:
-    *(CodePointer **)(parameter1 + 0x100) = AIGraph_LoadParameters;
+    *(CodePointer **)(parameter1 + 0x100) = Task_Nothing;
     *(uint32_t *)(parameter1 + 0x1a8) = globalData_0054f444;
     *(uint16_t *)(parameter1 + 0x1ac) = globalData_0054f448;
     break;
   case 1:
-    *(CodePointer **)(parameter1 + 0x100) = AIGraph_LoadParameters;
+    *(CodePointer **)(parameter1 + 0x100) = Task_Nothing;
     *(uint32_t *)(parameter1 + 0x1a8) = igi_subpiece32((const void *)&(string_Circle_0054f42c), 0);
     *(uint16_t *)(parameter1 + 0x1ac) = igi_subpiece16((const void *)&(string_Circle_0054f42c), 4);
     *(char *)(parameter1 + 0x1ae) = string_Circle_0054f42c[6];

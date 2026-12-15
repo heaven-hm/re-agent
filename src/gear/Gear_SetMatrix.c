@@ -43,7 +43,7 @@ void Gear_SetMatrix(int32_t parameter1,float *parameter2)
      (*(char *)(*(int32_t *)(parameter1 + 0x130) + 0x82d) != '\0')) {
     localValue_54 = *(float *)(*(int32_t *)(parameter1 + 0x130) + 0x72c) * 0.7853982;
   }
-  Mat33_FromEulerAngles(localValue_50,*(uint32_t *)(parameter1 + 0x13c),0,localValue_54);
+  Matrix_SetEuler(localValue_50,*(uint32_t *)(parameter1 + 0x13c),0,localValue_54);
   floatValue1 = localValue_50[3] * *(float *)(parameter1 + 0x10c) +
           localValue_38 * *(float *)(parameter1 + 0x110) + localValue_50[0] * *(float *)(parameter1 + 0x108);
   localValue_24 = localValue_40 * *(float *)(parameter1 + 0x10c) +

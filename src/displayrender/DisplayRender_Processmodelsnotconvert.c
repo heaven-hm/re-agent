@@ -77,7 +77,7 @@ void DisplayRender_Processmodelsnotconvert(int32_t *parameter1)
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  integerValue6 = Render_DrawSplineMesh(integerValue1,stackArray_208);
+  integerValue6 = Mesh3D_ExcludeRigid(integerValue1,stackArray_208);
   if (integerValue6 != 0) {
     return;
   }
@@ -116,7 +116,7 @@ void DisplayRender_Processmodelsnotconvert(int32_t *parameter1)
     floatValue15 = (long double)Display_GetAspect();
     stackUnsignedValue_130 = 0;
     stackFloatValue_144 = (float)(floatValue15 * (long double)stackFloatValue_148);
-    Transcontext_SetActiveTransContext(stackArray_190);
+    TransContext_Select(stackArray_190);
   }
   stackFloatValue_204 = globalData_00bcabec * (float)((long double)*(double *)(integerValue1 + 0x20) - (long double)_globalData_00bcab08);
   stackFloatValue_200 = globalData_00bcabec * (float)((long double)*(double *)(integerValue1 + 0x28) - (long double)_globalData_00bcab10);
@@ -454,7 +454,7 @@ void DisplayRender_Processmodelsnotconvert(int32_t *parameter1)
   }
 label_0049eb17:
   if (*(int32_t *)(integerValue1 + 0xec) == 0) {
-    Transcontext_SetActiveTransContext(stackArray_b4);
+    TransContext_Select(stackArray_b4);
   }
   ModelLod_RestoreTexAnims(unaffectedRegister);
   return;

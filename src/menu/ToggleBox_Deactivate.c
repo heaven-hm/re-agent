@@ -23,7 +23,7 @@ void ToggleBox_Deactivate(int32_t parameter1)
   if (*(char *)(parameter1 + 0xa8) != '\0') {
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isOn_0053b68c,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     *(uint8_t *)(parameter1 + 0xa8) = 0;
   }
   return;

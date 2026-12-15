@@ -33,12 +33,12 @@ void Origo_Init(void)
   uint8_t localValue_38 [56];
 
   unsignedValue1 = RigidDynCubeObj_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_Origo_0054f010,0x130,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_Origo_0054f010,0x130,unsignedValue1);
   globalData_00a83854 = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,0,Origo_Create);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),4,AnimSound_LoadParameters);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),4,Debug_Log);
   QTask_RemoveEventCallback
-            (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),7,WeatherWaterSky_InvokeComputeNormals);
+            (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),7,Origo_GetBounds);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),2,Origo_Delete);
   unsignedValue1 = Param_GetTableEvent(Origo_GetParams);
   QTask_RemoveEventCallback(globalData_00a83854,unsignedValue1);
@@ -51,10 +51,10 @@ void Origo_Init(void)
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),9,0);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),8,0);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),0xc,0);
-  unsignedValue1 = DynCubeObj_GetMaskVisibleEvent(DiscardTerrain_Prepare);
+  unsignedValue1 = DynCubeObj_GetMaskVisibleEvent(DiscardTerrain_MaskVisible);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),unsignedValue1);
   globalData_00a83850 = ParamTable_New(1);
   unsignedValue1 = Param_ObjectPos(7,0);
-  Script_UndefinedParameterTy(globalData_00a83850,localValue_130,localValue_38,unsignedValue1);
+  ParamTable_Add(globalData_00a83850,localValue_130,localValue_38,unsignedValue1);
   return;
 }

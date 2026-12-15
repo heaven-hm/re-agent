@@ -24,23 +24,23 @@ void LevelFlow_Activate(int32_t parameter1)
     *(uint8_t *)(parameter1 + 0x78) = 1;
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isComplete_0054126c,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x60);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x60);
     Game_DataSymbolLoad(stackArray_80,string_s_isFailed_00541260,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x61);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x61);
     Game_DataSymbolLoad(stackArray_80,string_s_nTick_00541254,stackArray_c0);
-    SymbolRegister_Int16(stackArray_80,parameter1 + 0x68);
+    Script_RegisterInt(stackArray_80,parameter1 + 0x68);
     Game_DataSymbolLoad(stackArray_80,string_s_eDifficulty_00541244,stackArray_c0);
-    SymbolRegister_Int16(stackArray_80,parameter1 + 100);
-    SymbolRegister_Bool8(string_Key0_isPressed_00541234,&globalData_005c8aa8);
-    SymbolRegister_Bool8(string_Key1_isPressed_00541224,&globalData_005c8aa9);
-    SymbolRegister_Bool8(string_Key2_isPressed_00541214,&globalData_005c8aaa);
-    SymbolRegister_Bool8(string_Key3_isPressed_00541204,&globalData_005c8aab);
-    SymbolRegister_Bool8(string_Key4_isPressed_005411f4,&globalData_005c8aac);
-    SymbolRegister_Bool8(string_Key5_isPressed_005411e4,&globalData_005c8aad);
-    SymbolRegister_Bool8(string_Key6_isPressed_005411d4,&globalData_005c8aae);
-    SymbolRegister_Bool8(string_Key7_isPressed_005411c4,&globalData_005c8aaf);
-    SymbolRegister_Bool8(string_Key8_isPressed_005411b4,&globalData_005c8ab0);
-    SymbolRegister_Bool8(string_Key9_isPressed_005411a4,&globalData_005c8ab1);
+    Script_RegisterInt(stackArray_80,parameter1 + 100);
+    Script_RegisterBool8(string_Key0_isPressed_00541234,&globalData_005c8aa8);
+    Script_RegisterBool8(string_Key1_isPressed_00541224,&globalData_005c8aa9);
+    Script_RegisterBool8(string_Key2_isPressed_00541214,&globalData_005c8aaa);
+    Script_RegisterBool8(string_Key3_isPressed_00541204,&globalData_005c8aab);
+    Script_RegisterBool8(string_Key4_isPressed_005411f4,&globalData_005c8aac);
+    Script_RegisterBool8(string_Key5_isPressed_005411e4,&globalData_005c8aad);
+    Script_RegisterBool8(string_Key6_isPressed_005411d4,&globalData_005c8aae);
+    Script_RegisterBool8(string_Key7_isPressed_005411c4,&globalData_005c8aaf);
+    Script_RegisterBool8(string_Key8_isPressed_005411b4,&globalData_005c8ab0);
+    Script_RegisterBool8(string_Key9_isPressed_005411a4,&globalData_005c8ab1);
   }
   return;
 }

@@ -25,10 +25,10 @@ void AIAction_PlaySound(uint32_t *parameter1,uint32_t parameter2,uint32_t parame
 
   integerValue2 = HumanAI_AllocParam(globalData_005bda58);
   Script_GetArgString(parameter3,0,integerValue2 + 8,0x20);
-  unsignedValue1 = Script_GetArg(parameter3,1);
+  unsignedValue1 = Script_GetArgInt(parameter3,1);
   *(uint8_t *)(integerValue2 + 0x28) = unsignedValue1;
-  unsignedValue3 = Script_GetArg(parameter3,2);
-  AI_SelectTarget(AIPlaySound_Start,integerValue2,unsignedValue3);
+  unsignedValue3 = Script_GetArgInt(parameter3,2);
+  HumanAI_PushAction(AIPlaySound_Start,integerValue2,unsignedValue3);
   stackArrayOfPointers_18[0] = (uint8_t *)0x3;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;
   stackArrayOfPointers_18[3] = (uint8_t *)0x40080000;

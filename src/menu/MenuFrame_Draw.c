@@ -25,14 +25,14 @@ void MenuFrame_Draw(int32_t parameter1)
   int32_t integerValue6;
   int32_t integerValue7;
 
-  integerValue3 = Display_GetActiveMode();
+  integerValue3 = Display_GetMode();
   integerValue3 = (*(int32_t *)(integerValue3 + 4) >> 1) + -0x140 + *(int32_t *)(parameter1 + 0x20);
-  integerValue4 = Display_GetActiveMode();
+  integerValue4 = Display_GetMode();
   integerValue1 = *(int32_t *)(parameter1 + 0x28);
   integerValue4 = (*(int32_t *)(integerValue4 + 8) >> 1) + -0xf0 + *(int32_t *)(parameter1 + 0x24);
   integerValue7 = *(int32_t *)(parameter1 + 0x2c);
   unsignedValue2 = MenuWindow_GetType();
-  integerValue5 = StatusScreen_GetEvent_004E7530();
+  integerValue5 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue2 + integerValue5 * 0x180])(parameter1);
   integerValue5 = MenuFrame_DrawRow(parameter1,integerValue3,integerValue4,integerValue1,0,1,2,0);
   integerValue6 = MenuFrame_DrawRow(parameter1,integerValue3,integerValue4 + integerValue7,integerValue1,6,5,4,1);

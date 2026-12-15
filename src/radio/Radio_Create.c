@@ -21,7 +21,7 @@ void Radio_Create(int32_t parameter1,uint32_t parameter2)
   uint8_t *unsignedPointer2;
   int32_t integerValue3;
 
-  unsignedValue1 = FX_TrailUpdate();
+  unsignedValue1 = ExplodeObject_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue1 & 0xffff])(parameter1,parameter2);
   *(uint32_t *)(parameter1 + 0x238) = 0;
   *(uint32_t *)(parameter1 + 0x23c) = 0;

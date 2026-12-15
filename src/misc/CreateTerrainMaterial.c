@@ -26,25 +26,25 @@ void CreateTerrainMaterial(uint32_t *parameter1,uint32_t parameter2,uint32_t par
   long double floatValue7;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  integerValue1 = Script_GetArg(parameter3,0);
-  unsignedValue2 = Script_GetArg(parameter3,1);
+  integerValue1 = Script_GetArgInt(parameter3,0);
+  unsignedValue2 = Script_GetArgInt(parameter3,1);
   *(uint32_t *)(&globalData_00c28fe0 + integerValue1 * 900) = unsignedValue2;
   integerValue4 = 3;
   floatPointer6 = (float *)(&globalData_00c28fe8 + integerValue1 * 900);
   do {
-    floatValue3 = (float)Script_GetArg(parameter3,integerValue4 + -1);
+    floatValue3 = (float)Script_GetArgInt(parameter3,integerValue4 + -1);
     floatPointer6[-1] = floatValue3;
-    floatValue7 = (long double)Profile_ValueSet(parameter3,integerValue4);
+    floatValue7 = (long double)Script_GetArgReal(parameter3,integerValue4);
     *floatPointer6 = (float)floatValue7;
-    floatValue7 = (long double)Profile_ValueSet(parameter3,integerValue4 + 1);
+    floatValue7 = (long double)Script_GetArgReal(parameter3,integerValue4 + 1);
     floatPointer6[1] = (float)floatValue7;
-    floatValue7 = (long double)Profile_ValueSet(parameter3,integerValue4 + 2);
+    floatValue7 = (long double)Script_GetArgReal(parameter3,integerValue4 + 2);
     floatPointer6[2] = (float)(floatValue7 * (long double)0.5);
-    floatValue3 = (float)Script_GetArg(parameter3,integerValue4 + 3);
+    floatValue3 = (float)Script_GetArgInt(parameter3,integerValue4 + 3);
     floatPointer6[3] = floatValue3;
-    floatValue7 = (long double)Profile_ValueSet(parameter3,integerValue4 + 4);
+    floatValue7 = (long double)Script_GetArgReal(parameter3,integerValue4 + 4);
     floatPointer6[4] = (float)(floatValue7 * (long double)0.5);
-    floatValue3 = (float)Script_GetArg(parameter3,integerValue4 + 5);
+    floatValue3 = (float)Script_GetArgInt(parameter3,integerValue4 + 5);
     floatPointer6[5] = floatValue3;
     integerValue4 = integerValue4 + 7;
     floatPointer6 = floatPointer6 + 7;

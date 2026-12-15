@@ -21,11 +21,11 @@ void DebugText_Draw(void)
     Scene_Select(&globalData_00a5eb80,1);
   }
   if (globalData_00a5ea75 != '\0') {
-    DebugText_Update();
+    DebugText_DrawText();
   }
   if (globalData_005488d8 == '\0') {
     return;
   }
-  AnimSound_LoadParameters();
+  Debug_Log();
   return;
 }

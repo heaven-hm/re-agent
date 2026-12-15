@@ -38,8 +38,8 @@ void DiscardTerrain_Create(int32_t parameter1)
   *(uint32_t *)(parameter1 + 300) = 0;
   *(uint32_t *)(parameter1 + 0x134) = 0;
   *(uint32_t *)(parameter1 + 0x150) = 10;
-  unsignedValue1 = DynObj_Missing(string_johan_0053c918);
-  RigidDynCubeObj_Init_004C5710(globalData_00a44344,parameter1,unsignedValue1);
+  unsignedValue1 = VirModel_Find(string_johan_0053c918);
+  RigidDynCubeObj_Init(globalData_00a44344,parameter1,unsignedValue1);
   DynCube_Add(*(uint32_t *)(parameter1 + 0x68),parameter1,(uint32_t *)(parameter1 + 0xf0),0x45800000,4);
   return;
 }

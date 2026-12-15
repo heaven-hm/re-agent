@@ -21,9 +21,9 @@ void SplinePathGuide_Close(void)
 
   QTaskList_Free(globalData_00a83760);
   QTaskList_Free(globalData_00a83754);
-  QTask_InitContext(globalData_0054ed52);
+  TaskEvent_Free(globalData_0054ed52);
   globalData_0054ed52 = 0xff;
-  QTask_InitContext(globalData_0054ed53);
+  TaskEvent_Free(globalData_0054ed53);
   globalData_0054ed53 = 0xff;
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ed50) & 0xFFFFULL))));
   globalData_0054ed50 = 0x181;

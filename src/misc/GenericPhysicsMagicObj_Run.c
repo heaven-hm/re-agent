@@ -21,7 +21,7 @@ void GenericPhysicsMagicObj_Run(int32_t parameter1)
   uint32_t unsignedValue2;
   uint32_t *unsignedPointer3;
 
-  GenericPhysicsMagicObj_OnEvent(parameter1);
+  GenericPhysicsMagicObj_Collide(parameter1);
   unsignedPointer3 = *(uint32_t **)(parameter1 + 8);
   if ((*unsignedPointer3 != 0) && (unsignedPointer3 != (uint32_t *)0x0)) {
     do {

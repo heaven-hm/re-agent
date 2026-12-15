@@ -54,7 +54,7 @@ void ModelViewBox_Create(int32_t parameter1,uint32_t parameter2)
   unsignedValue3 = World_New(0x1000);
   integerValue1 = parameter1 + 0x60;
   *(uint32_t *)(parameter1 + 0x58) = unsignedValue3;
-  Camera_ResetFrameCounters(integerValue1);
+  Camera_Init(integerValue1);
   stackUnsignedValue_28 = 0x3f800000;
   stackUnsignedValue_24 = 0;
   stackUnsignedValue_20 = 0;
@@ -67,11 +67,11 @@ void ModelViewBox_Create(int32_t parameter1,uint32_t parameter2)
   stackUnsignedValue_4 = 0;
   unsignedValue3 = Screen_GetFrame(parameter1,0,0);
   floatValue4 = (long double)fptan((long double)0.7853981852531433);
-  Camera_SubmitFrame(integerValue1,&stackUnsignedValue_40,&stackUnsignedValue_28,(float)floatValue4,0x3f800000,0x43960000,unsignedValue3);
+  Camera_Set(integerValue1,&stackUnsignedValue_40,&stackUnsignedValue_28,(float)floatValue4,0x3f800000,0x43960000,unsignedValue3);
   unsignedValue3 = Viewport_New(*(uint32_t *)(*(int32_t *)(parameter1 + 0x44) + 0x14),0,0,0x3f800000,0x3f800000,
                        *(uint32_t *)(parameter1 + 0x58),integerValue1,0,0,0,0,0x3f800000);
   *(uint32_t *)(parameter1 + 0x5c) = unsignedValue3;
-  TerraDrawTask_OnEvent(unsignedValue3,*(uint32_t *)(parameter1 + 0x58));
+  TerraDrawTask_New(unsignedValue3,*(uint32_t *)(parameter1 + 0x58));
   Viewport_SetDrawWorld(*(uint32_t *)(parameter1 + 0x5c),0);
   return;
 }

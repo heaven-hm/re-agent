@@ -22,16 +22,16 @@ void Flow_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(&globalData_00536274,0x54,unsignedValue1);
+  unsignedValue1 = TaskType_New(&globalData_00536274,0x54,unsignedValue1);
   globalData_00567c7c = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,0,QTask_ProcessLOCALconfigqsc);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00567c7c) & 0xFFFFULL))),1,Flow_LoadParameters);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00567c7c) & 0xFFFFULL))),1,Flow_RunHandler);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00567c7c) & 0xFFFFULL))),2,Flow_DeleteHandler);
-  TaskType_Set(string_FLOW_EVENT_QUIT_00536264,1);
-  TaskType_Set(string_FLOW_EVENT_INTRO_00536250,2);
-  TaskType_Set(string_FLOW_EVENT_MAINMENU_0053623c,3);
-  TaskType_Set(string_FLOW_EVENT_GAME_0053622c,4);
-  TaskType_Set(string_FLOW_EVENT_RESTART_GAME_00536214,5);
-  Game_DefineOptions(string_Flow_RequestEvent_00536200,Flow_RequestEvent,0,1);
+  Script_RegisterConstant(string_FLOW_EVENT_QUIT_00536264,1);
+  Script_RegisterConstant(string_FLOW_EVENT_INTRO_00536250,2);
+  Script_RegisterConstant(string_FLOW_EVENT_MAINMENU_0053623c,3);
+  Script_RegisterConstant(string_FLOW_EVENT_GAME_0053622c,4);
+  Script_RegisterConstant(string_FLOW_EVENT_RESTART_GAME_00536214,5);
+  Script_RegisterFunction(string_Flow_RequestEvent_00536200,Flow_RequestEvent,0,1);
   return;
 }

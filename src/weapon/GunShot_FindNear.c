@@ -58,7 +58,7 @@ void GunShot_FindNear(double *parameter1,int32_t parameter2,int32_t parameter3,d
         localValue_20 = (double)(floatValue6 + (float)*(double *)(pointerValue5 + 2));
         localValue_18 = (double)(floatValue7 + (float)*(double *)(pointerValue5 + 4));
         localValue_10 = (double)(floatValue8 + (float)*(double *)(pointerValue5 + 6));
-        floatValue12 = (long double)Vec3_DistanceSq(parameter4,&localValue_20);
+        floatValue12 = (long double)Vec3d_DistanceSq(parameter4,&localValue_20);
         if (floatValue12 < (long double)floatValue8 * (long double)floatValue8 +
                      (long double)floatValue7 * (long double)floatValue7 + (long double)floatValue6 * (long double)floatValue6 +
                      (long double)268435456.0) {
@@ -77,7 +77,7 @@ void GunShot_FindNear(double *parameter1,int32_t parameter2,int32_t parameter3,d
             *parameter1 = localValue_38 + doubleValue4 * doubleValue1;
             parameter1[1] = localValue_30 + doubleValue4 * doubleValue2;
             parameter1[2] = localValue_28 + doubleValue4 * doubleValue3;
-            floatValue12 = (long double)Vec3_Distance(parameter1,parameter4);
+            floatValue12 = (long double)Vec3d_Distance(parameter1,parameter4);
             if (floatValue12 < (long double)16384.0) {
               parameter1 = parameter1 + 3;
               localValue_84 = localValue_84 + 1;

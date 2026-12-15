@@ -121,7 +121,7 @@ void Camera_ApplyBandFilter(int32_t parameter1,int32_t parameter2)
     stackFloatValue_34 = stackFloatValue_88;
     stackUnsignedPointer_30 = stackUnsignedPointer_84;
     stackUnsignedPointer_2c = stackUnsignedPointer_80;
-    integerValue5 = Render_DrawBoneMesh();
+    integerValue5 = Mesh3D_Exclude();
     if ((integerValue5 == 0) &&
        (floatValue1 = (float)stackUnsignedPointer_2c - (float)stackFloatPointer_9c, floatValue1 <= *(float *)(parameter2 + 8))) {
       if (*(int32_t *)(integerValue7 + 0x20) == 0) {

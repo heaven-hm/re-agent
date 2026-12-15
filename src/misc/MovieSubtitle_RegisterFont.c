@@ -23,7 +23,7 @@ void MovieSubtitle_RegisterFont(uint32_t *parameter1,uint32_t parameter2,uint32_
   uint8_t *stackArrayOfPointers_418 [6];
   uint8_t stackArray_400 [1024];
 
-  unsignedValue1 = Script_GetArg(parameter3,0);
+  unsignedValue1 = Script_GetArgInt(parameter3,0);
   Script_GetArgString(parameter3,1,stackArray_400,0x400);
   Movie_SetFont(parameter2,unsignedValue1,stackArray_400);
   stackArrayOfPointers_418[0] = (uint8_t *)0x2;

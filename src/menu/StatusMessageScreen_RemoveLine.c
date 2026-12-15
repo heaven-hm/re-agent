@@ -32,7 +32,7 @@ void StatusMessageScreen_RemoveLine(int32_t parameter1,int32_t parameter2)
     *(uint32_t *)(integerValue1 + 0x1d0) = 0;
   }
   integerValue1 = parameter1 + parameter2 * 0x102c;
-  Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x20 + parameter2 * 0x102c));
+  TaskRef_Remove(*(uint32_t *)(parameter1 + 0x20 + parameter2 * 0x102c));
   *(uint32_t *)(integerValue1 + 0x20) = 0;
   *(uint8_t *)(integerValue1 + 0x40) = 0;
   unsignedPointer2 = (uint32_t *)(integerValue1 + 0x30);

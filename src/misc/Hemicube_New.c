@@ -29,7 +29,7 @@ int32_t * Hemicube_New(int32_t parameter1)
   int32_t localValue_8;
   int32_t localValue_4;
 
-  Qhash_Init(1);
+  Mem_PushMode(1);
   pointerValue5 = (int32_t *)Mem_Alloc(0xec,4);
   integerValue8 = parameter1 * parameter1 * 4;
   *pointerValue5 = parameter1;
@@ -107,6 +107,6 @@ int32_t * Hemicube_New(int32_t parameter1)
       localValue_4 = localValue_4 + 1;
     } while (localValue_4 < parameter1 / 2);
   }
-  Qhash_Reset();
+  Mem_PopMode();
   return pointerValue5;
 }

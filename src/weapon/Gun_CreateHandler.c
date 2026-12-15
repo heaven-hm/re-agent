@@ -19,10 +19,10 @@ void Gun_CreateHandler(int32_t parameter1)
 {
   uint32_t unsignedValue1;
 
-  unsignedValue1 = Qtask_GetList(parameter1);
-  DynObj_QtasklistIsFull(unsignedValue1);
+  unsignedValue1 = Camera_GetListeners(parameter1);
+  QTaskList_Add(unsignedValue1);
   unsignedValue1 = Game_GetWorld(parameter1,0);
-  RigidDynCubeObj_Init_004C5710(unsignedValue1);
+  RigidDynCubeObj_Init(unsignedValue1);
   *(uint8_t *)(parameter1 + 0xf1) = 1;
   *(uint32_t *)(parameter1 + 0x100) = 0;
   *(uint16_t *)(parameter1 + 0x124) = 0;
@@ -35,11 +35,11 @@ void Gun_CreateHandler(int32_t parameter1)
   *(uint32_t *)(parameter1 + 400) = 0;
   *(uint32_t *)(parameter1 + 0x128) = 0;
   *(uint32_t *)(parameter1 + 300) = 0;
-  unsignedValue1 = Script_FormatString(parameter1,*(uint32_t *)(parameter1 + 0x14));
+  unsignedValue1 = Level_GetDynamic(parameter1,*(uint32_t *)(parameter1 + 0x14));
   unsignedValue1 = GunShot_New(unsignedValue1);
   unsignedValue1 = TaskRef_Add(unsignedValue1);
   *(uint32_t *)(parameter1 + 0x130) = unsignedValue1;
-  unsignedValue1 = CarGun_Create(0,parameter1);
+  unsignedValue1 = MagicObjContainer_New(0,parameter1);
   *(uint32_t *)(parameter1 + 0xe8) = unsignedValue1;
   return;
 }

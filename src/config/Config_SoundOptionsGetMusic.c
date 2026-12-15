@@ -23,9 +23,9 @@ void Config_SoundOptionsGetMusic(int32_t *parameter1)
   double stackDoubleValue_10;
   uint8_t *stackUnsignedPointer_8;
 
-  integerValue1 = Config_SaveGameOptions();
+  integerValue1 = Config_GetSoundOptions();
   aiStack_18[0] = (int32_t)*(char *)(integerValue1 + 0xd);
-  integerValue1 = Config_SaveGameOptions();
+  integerValue1 = Config_GetSoundOptions();
   stackUnsignedPointer_8 = &globalData_00567c74;
   stackDoubleValue_10 = (double)(int32_t)*(char *)(integerValue1 + 0xd);
   pointerValue2 = aiStack_18;

@@ -24,7 +24,7 @@ uint32_t Graph_GetNode(int32_t parameter1,int32_t parameter2)
      || (parameter2 == -1)) {
     return 0;
   }
-  integerValue1 = Script_UndefinedGraphnodeda(parameter1);
+  integerValue1 = Graph_GetNodeSize(parameter1);
   pointerValue2 = (int32_t *)(integerValue1 * parameter2 + *(int32_t *)(parameter1 + 0x6c));
   return -(uint32_t)(*pointerValue2 != -1) & (uint32_t)pointerValue2;
 }

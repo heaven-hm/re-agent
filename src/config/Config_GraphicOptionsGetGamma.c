@@ -24,10 +24,10 @@ void Config_GraphicOptionsGetGamma(uint32_t *parameter1)
   double stackDoubleValue_10;
   uint8_t *stackUnsignedPointer_8;
 
-  integerValue1 = Config_GetActiveGraphicOptions();
+  integerValue1 = Config_GetGraphicOptions();
   stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(*(float *)(integerValue1 + 0x214));
   stackArray_18[0] = stackUnsignedValue_20;
-  integerValue1 = Config_GetActiveGraphicOptions();
+  integerValue1 = Config_GetGraphicOptions();
   stackUnsignedPointer_8 = &globalData_00567c74;
   stackDoubleValue_10 = (double)*(float *)(integerValue1 + 0x214);
   unsignedPointer2 = stackArray_18;

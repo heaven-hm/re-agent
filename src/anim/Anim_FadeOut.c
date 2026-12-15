@@ -29,12 +29,12 @@ void Anim_FadeOut(int32_t parameter1,int32_t parameter2,float parameter3)
   integerValue1 = *(int32_t *)(parameter1 + 8) + parameter2 * 0x84;
   if (1.0 <= floatValue3) {
     if (pointerValue2 != (int32_t *)0x0) {
-      AIGraph_LoadParameters(pointerValue2);
+      Task_Nothing(pointerValue2);
       integerValue4 = BoneObj_AllocFade();
       BoneObj_InitFade(integerValue4,floatValue3,2);
       *(uint32_t *)(integerValue1 + 4) = *(uint32_t *)(integerValue1 + 4) | 0x10000;
       integerValue5 = BoneObj_AllocBlendSource();
-      BoneObj_SetBlendSource(integerValue5,0,PhysicsRigid_Invoke8,0,0,integerValue1);
+      BoneObj_SetBlendSource(integerValue5,0,BoneObj_ParentOrientationCB,0,0,integerValue1);
       pointerValue6 = pointerValue2;
       if (pointerValue2[9] != -1) {
         pointerValue6 = (int32_t *)BoneObj_AllocBlendNode();
@@ -46,7 +46,7 @@ void Anim_FadeOut(int32_t parameter1,int32_t parameter2,float parameter3)
       pointerValue6[9] = 1;
       pointerValue6[3] = (int32_t)BoneObj_FadeWeightCB;
       pointerValue6[4] = (int32_t)BoneObj_FadeFreeCB;
-      pointerValue6[5] = (int32_t)PhysicsRigid_Invoke10;
+      pointerValue6[5] = (int32_t)BoneObj_FadeSelectCB;
       pointerValue6[6] = integerValue4;
       *(int32_t **)(integerValue1 + 0x80) = pointerValue6;
     }

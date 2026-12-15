@@ -23,14 +23,14 @@ void M203_Open(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = RigidDynCubeObj_GetType(0,0);
-  unsignedValue1 = TaskType_Register(&globalData_00540664,0x128,unsignedValue1);
+  unsignedValue1 = TaskType_New(&globalData_00540664,0x128,unsignedValue1);
   _globalData_005be3b0 = ((uint32_t)(((uint64_t)(globalData_005be3b0_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(unsignedValue1,0,M203_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3b0) & 0xFFFFULL))),1,M203_Setup);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3b0) & 0xFFFFULL))),2,M203_Process);
-  unsignedValue1 = Game_GetEvent7(LevelMission_Invoke11);
+  QTask_RemoveEventCallback(unsignedValue1,0,M203_CreateHandler);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3b0) & 0xFFFFULL))),1,M203_RunHandler);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3b0) & 0xFFFFULL))),2,M203_DeleteHandler);
+  unsignedValue1 = Game_GetEvent7(Game_CollFilterSkip3);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3b0) & 0xFFFFULL))),unsignedValue1);
-  TaskType_Set(string_TASKTYPE_M203_00540654,_globalData_005be3b0 & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_M203_00540654,_globalData_005be3b0 & 0xffff);
   globalData_005be3ac = Game_AddSprite(string_smoke1_spr_0053c13c);
   return;
 }

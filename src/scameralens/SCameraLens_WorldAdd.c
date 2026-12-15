@@ -29,7 +29,7 @@ void SCameraLens_WorldAdd(int32_t parameter1,int32_t parameter2)
   double stackDoubleValue_8;
 
   integerValue2 = *(int32_t *)(parameter1 + 0x25d0);
-  WeaponType_UpdateAnim(&stackDoubleValue_18,integerValue2,0);
+  Model_GetPoint(&stackDoubleValue_18,integerValue2,0);
   stackDoubleValue_18 = stackDoubleValue_18 + *(double *)(integerValue2 + 0x20);
   stackDoubleValue_10 = stackDoubleValue_10 + *(double *)(integerValue2 + 0x28);
   stackDoubleValue_8 = stackDoubleValue_8 + *(double *)(integerValue2 + 0x30);
@@ -50,7 +50,7 @@ void SCameraLens_WorldAdd(int32_t parameter1,int32_t parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue7 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),1);
+  floatValue7 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),1);
   DynCube_Add(*(uint32_t *)(parameter2 + 4),parameter1,&stackDoubleValue_18,(float)(floatValue7 * (long double)floatValue1));
   unsignedValue4 = DynCubeObj_GetPosition(parameter1);
   Sector_AddObject(*(uint32_t *)(parameter1 + 0x68),parameter1,unsignedValue4);

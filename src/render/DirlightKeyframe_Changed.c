@@ -39,7 +39,7 @@ void DirlightKeyframe_Changed(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x28) = 0x3f800000;
   *(uint32_t *)(parameter1 + 0x2c) = 0;
   *(uint32_t *)(parameter1 + 0x30) = 0;
-  Mat33_FromEulerAngles
+  Matrix_SetEuler
             (&stackFloatValue_28,0,6.2831855 - *(float *)(parameter1 + 0x20),
              6.2831855 - *(float *)(parameter1 + 0x24));
   floatValue1 = *(float *)(parameter1 + 0x28);
@@ -61,7 +61,7 @@ void DirlightKeyframe_Changed(int32_t parameter1)
     (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue4 + 0x1c)])
               (integerValue4,parameter1);
   }
-  unsignedValue6 = Light_CalculateAttenuation(0);
+  unsignedValue6 = Lensflare_GetType(0);
   unsignedValue6 = Param_GetChangedEvent(unsignedValue6);
   unsignedValue6 = Level_Get(unsignedValue6);
   Task_BroadcastType(unsignedValue6);

@@ -17,6 +17,6 @@
 
 void Sound_AddTask(uint32_t parameter1)
 {
-  DynObj_QtasklistIsFull(globalData_00a5e60c,parameter1);
+  QTaskList_Add(globalData_00a5e60c,parameter1);
   return;
 }

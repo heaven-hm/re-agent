@@ -17,6 +17,6 @@
 
 void Human_GetWeaponHandler(int32_t parameter1)
 {
-  Table_GetAt(parameter1 + 0x4c4,0);
+  WeaponSlots_Get(parameter1 + 0x4c4,0);
   return;
 }

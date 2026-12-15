@@ -17,7 +17,7 @@
 
 void AIDetector_RemoveSlot(int32_t parameter1)
 {
-  Qtask_UpdateList(*(uint32_t *)(parameter1 + 8));
+  TaskRef_Remove(*(uint32_t *)(parameter1 + 8));
   *(uint8_t *)(parameter1 + 0x2a) = 0;
   List_Remove(parameter1);
   return;

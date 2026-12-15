@@ -19,11 +19,11 @@ void Wheel_RegisterDefHandlers(void)
 {
   uint32_t unsignedValue1;
 
-  unsignedValue1 = PhysicsObjType_GetParseEvent(VehiclePhysics_Invoke23);
-  unsignedValue1 = Vehicle_CheckFlightDynamics(unsignedValue1);
+  unsignedValue1 = PhysicsObjType_GetParseEvent(Wheel_ParseDef);
+  unsignedValue1 = Wheel_GetType(unsignedValue1);
   QTask_RemoveEventCallback(unsignedValue1);
-  unsignedValue1 = PhysicsObjType_GetSizeEvent(VehiclePhysics_ProcessWheel);
-  unsignedValue1 = Vehicle_CheckFlightDynamics(unsignedValue1);
+  unsignedValue1 = PhysicsObjType_GetSizeEvent(Wheel_GetDefSize);
+  unsignedValue1 = Wheel_GetType(unsignedValue1);
   QTask_RemoveEventCallback(unsignedValue1);
   return;
 }

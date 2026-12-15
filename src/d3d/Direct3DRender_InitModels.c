@@ -24,7 +24,7 @@ void Direct3DRender_InitModels(void)
   pointerValue1 = &globalData_00721564;
   do {
     if (*pointerValue1 != 0) {
-      Display_MeshFormatNotSupport(integerValue2);
+      MeshBatch_Flush(integerValue2);
     }
     pointerValue1 = pointerValue1 + 0x3ea;
     integerValue2 = integerValue2 + 1;

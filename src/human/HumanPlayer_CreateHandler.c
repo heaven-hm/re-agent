@@ -37,7 +37,7 @@ void HumanPlayer_CreateHandler(int32_t parameter1,uint32_t parameter2)
   stackUnsignedValue_4 = 0;
   unsignedValue1 = Human_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue1 & 0xffff])(parameter1,parameter2);
-  DynObj_QtasklistIsFull(globalData_0056e210,parameter1);
+  QTaskList_Add(globalData_0056e210,parameter1);
   *(uint8_t *)(parameter1 + 0x695) = 1;
   *(uint8_t *)(parameter1 + 0x696) = 1;
   *(uint8_t *)(parameter1 + 0x697) = 1;

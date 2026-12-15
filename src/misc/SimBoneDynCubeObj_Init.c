@@ -20,6 +20,6 @@ void SimBoneDynCubeObj_Init(void)
   uint32_t unsignedValue1;
 
   unsignedValue1 = BoneDynCubeObj_GetType(0,0);
-  globalData_0054f700 = TaskType_Register(string_SimBoneDynCubeObj_0054f704,0x140,unsignedValue1);
+  globalData_0054f700 = TaskType_New(string_SimBoneDynCubeObj_0054f704,0x140,unsignedValue1);
   return;
 }

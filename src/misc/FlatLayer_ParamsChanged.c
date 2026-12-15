@@ -90,10 +90,10 @@ void FlatLayer_ParamsChanged(int32_t parameter1)
       integerValue4 = Resource_Exists(stackArray_200);
       if (integerValue4 != 0) {
         if (*(int32_t *)(parameter1 + 0x44) != 0) {
-          Struct_Clear36(parameter1 + 0x20);
+          Texture_Free(parameter1 + 0x20);
           *(uint32_t *)(parameter1 + 0x44) = 0;
         }
-        Sys_SIsNotAValidTextureF(parameter1 + 0x20,0,stackArray_200);
+        Texture_LoadFile(parameter1 + 0x20,0,stackArray_200);
         *(uint32_t *)(parameter1 + 0x44) = 1;
         goto label_0051dd80;
       }

@@ -24,17 +24,17 @@ void Switch_RemoveSymbols(int32_t parameter1)
     Task_GetName(stackArray_c0,parameter1);
     *(uint8_t *)(parameter1 + 0x1cc) = 0;
     Game_DataSymbolLoad(stackArray_80,string_s_isOn_0053b68c,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     Game_DataSymbolLoad(stackArray_80,string_s_isDestroyed_0053c2c0,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     Game_DataSymbolLoad(stackArray_80,string_s_isPressed_0053c724,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     Game_DataSymbolLoad(stackArray_80,string_s_isLastOn_0053c734,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     Game_DataSymbolLoad(stackArray_80,string_s_isLastDestroyed_0053c6fc,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     Game_DataSymbolLoad(stackArray_80,string_s_isLastPressed_0053c710,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     *(uint8_t *)(parameter1 + 0x1cc) = 0;
   }
   return;

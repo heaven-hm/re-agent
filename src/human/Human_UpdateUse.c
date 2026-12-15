@@ -57,7 +57,7 @@ void Human_UpdateUse(int32_t parameter1)
         unsignedPointer10 = unsignedPointer10 + 1;
         unsignedPointer11 = unsignedPointer11 + 1;
       }
-      characterValue4 = Human_IsActivePlayer(parameter1);
+      characterValue4 = Human_IsPlayer(parameter1);
       if (characterValue4 == '\0') {
         localValue_68 = 0x40490fdb;
       }

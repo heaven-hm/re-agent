@@ -62,10 +62,10 @@ void TextureModifier_Changed(int32_t parameter1)
   localValue_a0 = 0;
   localValue_9c = 0xc1c00000;
   if (*(char *)(parameter1 + 0xd4) == '\0') {
-    characterValue5 = QHash_ValueGet();
+    characterValue5 = Mem_GetMode();
     localValue_f4 = (int32_t)characterValue5;
     if (localValue_f4 == 0) {
-      QHash_ValueSet();
+      Mem_SetDefaultMode();
     }
     if (*(int32_t *)(parameter1 + 0xe8) != 0) {
       QTask_FindType(*(int32_t *)(parameter1 + 0xe8));
@@ -348,7 +348,7 @@ label_00506420:
       while (localValue_c0 = localValue_c0 - doubleValue2, localValue_100 < localValue_c0) {
         if (!byteValue4) {
           unsignedValue9 = Task_GetRootType(0);
-          unsignedValue9 = Object_Create(parameter1,unsignedValue9);
+          unsignedValue9 = Task_New(parameter1,unsignedValue9);
           *(uint32_t *)(parameter1 + 0xe8) = unsignedValue9;
           byteValue4 = true;
         }
@@ -365,7 +365,7 @@ label_00506420:
       while (localValue_c0 = doubleValue2 + localValue_88, localValue_c0 < localValue_f0) {
         if (!byteValue4) {
           unsignedValue9 = Task_GetRootType(0);
-          unsignedValue9 = Object_Create(parameter1,unsignedValue9);
+          unsignedValue9 = Task_New(parameter1,unsignedValue9);
           *(uint32_t *)(parameter1 + 0xe8) = unsignedValue9;
           byteValue4 = true;
         }

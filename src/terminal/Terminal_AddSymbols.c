@@ -24,20 +24,20 @@ void Terminal_AddSymbols(int32_t parameter1)
 
   if (*(char *)(parameter1 + 0x248) == '\0') {
     *(uint8_t *)(parameter1 + 0x248) = 1;
-    unsignedValue1 = FX_TrailUpdate();
+    unsignedValue1 = ExplodeObject_GetType();
     integerValue2 = Level_GetActivateEvent();
     (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + integerValue2 * 0x180])(parameter1);
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isInUse_0053c4f4,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x238);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x238);
     Game_DataSymbolLoad(stackArray_80,string_s_isLastInUse_0053c4e4,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x239);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x239);
     Game_DataSymbolLoad(stackArray_80,string_s_isOn_0053b68c,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x240);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x240);
     Game_DataSymbolLoad(stackArray_80,string_s_isHacked_0053c6b0,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x241);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x241);
     Game_DataSymbolLoad(stackArray_80,string_s_isHackedThisTick_0053c69c,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x242);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x242);
   }
   return;
 }

@@ -68,7 +68,7 @@ void SCameraLens_Run(int32_t parameter1)
         *(uint32_t *)(parameter1 + 0xf0) = *(uint32_t *)(integerValue1 + 0x120);
       }
     }
-    WeaponType_UpdateAnim(&stackDoubleValue_18,parameter1,1);
+    Model_GetPoint(&stackDoubleValue_18,parameter1,1);
     stackDoubleValue_18 = stackDoubleValue_18 + *(double *)(parameter1 + 0x20);
     stackDoubleValue_10 = stackDoubleValue_10 + *(double *)(parameter1 + 0x28);
     stackDoubleValue_8 = stackDoubleValue_8 + *(double *)(parameter1 + 0x30);
@@ -87,9 +87,9 @@ void SCameraLens_Run(int32_t parameter1)
       unsignedPointer11 = unsignedPointer11 + 1;
     }
     *(uint8_t *)(parameter1 + 0x180) = 0;
-    Car_DetectionSweep(parameter1 + 0x188,parameter1 + 0x110,*(uint32_t *)(parameter1 + 0x25d0),1);
-    camera_move(parameter1);
-    Env_CameraBeepS(parameter1);
+    AIDetector_Update(parameter1 + 0x188,parameter1 + 0x110,*(uint32_t *)(parameter1 + 0x25d0),1);
+    SCameraLens_Track(parameter1);
+    SCameraLens_UpdateSounds(parameter1);
     goto label_004419dd;
   }
   if (-1.3089969 <= *(float *)(parameter1 + 0xf0)) {
@@ -115,7 +115,7 @@ label_0044186e:
     if (integerValue7 != 0) {
       Sound_Stop(integerValue7);
     }
-    Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x25c4));
+    TaskRef_Remove(*(uint32_t *)(parameter1 + 0x25c4));
     *(uint32_t *)(parameter1 + 0x25c4) = 0;
   }
   if (*(int32_t *)(parameter1 + 0x25c8) != 0) {
@@ -126,13 +126,13 @@ label_004419dd:
   if (*(char *)(parameter1 + 0x25cc) != '\0') {
     *(uint8_t *)(parameter1 + 0x25cc) = 0;
     *(uint8_t *)(integerValue1 + 0x170) = 1;
-    unsignedValue4 = DynObj_Missing(integerValue1 + 0x138);
+    unsignedValue4 = VirModel_Find(integerValue1 + 0x138);
     RigidDynCubeObj_SetModel(parameter1,unsignedValue4);
     *(uint32_t *)(parameter1 + 0xdc) = 0;
-    FX_SmokeEmit(parameter1 + 0x20,1,0,0x3e800000,0x45000000,0,0,7,3,0,string_1009_01_1_0053bc88,
+    Explosion_Spawn(parameter1 + 0x20,1,0,0x3e800000,0x45000000,0,0,7,3,0,string_1009_01_1_0053bc88,
                  string_explo_camera_0053c5e8,0x15,2,0x47c80000,0);
   }
-  Mat33_FromEulerAngles
+  Matrix_SetEuler
             (parameter1 + 0x70,*(uint32_t *)(parameter1 + 0xf0),0,
              *(float *)(parameter1 + 0xf4) + *(float *)(integerValue1 + 0x108) + *(float *)(integerValue1 + 0x124));
   unsignedPointer8 = *(uint32_t **)(parameter1 + 8);

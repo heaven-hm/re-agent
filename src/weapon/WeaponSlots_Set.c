@@ -22,7 +22,7 @@ void WeaponSlots_Set(int32_t parameter1,uint8_t *parameter2,int32_t parameter3)
   int32_t integerValue3;
 
   unsignedPointer1 = parameter2;
-  integerValue2 = Table_GetAt(parameter1,parameter2);
+  integerValue2 = WeaponSlots_Get(parameter1,parameter2);
   if (integerValue2 != 0) {
     (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00a76c03 * 0x180 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c)])
               (integerValue2,&parameter2);

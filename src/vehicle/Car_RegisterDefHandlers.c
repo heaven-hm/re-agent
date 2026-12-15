@@ -22,7 +22,7 @@ void Car_RegisterDefHandlers(void)
   unsignedValue1 = PhysicsObjType_GetParseEvent(Car_ParseDef);
   unsignedValue1 = Car_GetType(unsignedValue1);
   QTask_RemoveEventCallback(unsignedValue1);
-  unsignedValue1 = PhysicsObjType_GetSizeEvent(VehiclePhysics_Invoke5);
+  unsignedValue1 = PhysicsObjType_GetSizeEvent(Car_GetDefSize);
   unsignedValue1 = Car_GetType(unsignedValue1);
   QTask_RemoveEventCallback(unsignedValue1);
   return;

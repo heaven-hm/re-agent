@@ -25,7 +25,7 @@ void DynObj_LinkDynamicCube(int32_t *parameter1,CodePointer *parameter2,uint32_t
 
   integerValue4 = 0;
   if (globalData_00a44314 == (CodePointer *)0x0) {
-    DynObj_UpdateDynTree(parameter1,parameter2,parameter3);
+    SymbolTable_ForEach(parameter1,parameter2,parameter3);
   }
   else {
     localValue_4 = 0;

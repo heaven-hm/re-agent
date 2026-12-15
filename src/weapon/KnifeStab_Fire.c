@@ -24,7 +24,7 @@ void KnifeStab_Fire(uint32_t parameter1,uint32_t parameter2)
   stackFloatValue_4 = -0.2617994;
   integerValue2 = 0;
   do {
-    integerValue1 = KnifeStab_Update(parameter2,stackFloatValue_4);
+    integerValue1 = KnifeStab_Try(parameter2,stackFloatValue_4);
     if (integerValue1 != 0) {
       return;
     }

@@ -17,7 +17,7 @@
 
 void EditVariable_Changed(int32_t parameter1)
 {
-  Script_Isexists(parameter1 + 0x38,parameter1);
-  Script_Isexists(parameter1 + 0x88,parameter1);
+  VarString_Bind(parameter1 + 0x38,parameter1);
+  VarString_Bind(parameter1 + 0x88,parameter1);
   return;
 }

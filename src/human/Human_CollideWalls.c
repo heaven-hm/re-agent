@@ -89,7 +89,7 @@ void Human_CollideWalls(int32_t parameter1,double *parameter2,double *parameter3
   float localValue_38;
   int32_t localValue_20;
 
-  integerValue9 = Human_TransformBoneToWorld(&localValue_25c,parameter1,0);
+  integerValue9 = Human_GetBonePos(&localValue_25c,parameter1,0);
   localValue_28c = 0;
   floatValue2 = *(float *)(integerValue9 + 8);
   *parameter5 = *parameter5 & 0xfffffff7;
@@ -98,11 +98,11 @@ void Human_CollideWalls(int32_t parameter1,double *parameter2,double *parameter3
     localValue_250 = *parameter3 - *parameter2;
     localValue_248 = parameter3[1] - parameter2[1];
     localValue_240 = parameter3[2] - parameter2[2];
-    characterValue8 = Vec3_IsZero(&localValue_250);
+    characterValue8 = Vec3d_IsZero(&localValue_250);
     if (characterValue8 != '\0') break;
-    floatValue16 = (long double)Vec3_Length(&localValue_250);
+    floatValue16 = (long double)Vec3d_Length(&localValue_250);
     doubleValue1 = (double)(floatValue16 + (long double)10.24);
-    Vec3_Normalize(&localValue_250);
+    Vec3d_Normalize(&localValue_250);
     localValue_1a0[0] = doubleValue1 * localValue_250;
     doublePointer15 = &localValue_250;
     unsignedPointer14 = localValue_22c;
@@ -174,7 +174,7 @@ void Human_CollideWalls(int32_t parameter1,double *parameter2,double *parameter3
     }
     unsignedValue11 = Game_GetEvent8(localValue_1a8,0xffffffff,1);
     unsignedValue11 = Game_GetWorld(localValue_158,&localValue_214,localValue_1a0,3,unsignedValue11);
-    World_TraceBatch(unsignedValue11);
+    Coll_LinesEx(unsignedValue11);
     doubleValue1 = doubleValue1 - 10.24;
     floatPointer13 = (float *)0x0;
     if ((*parameter5 & 4) == 0) {
@@ -284,7 +284,7 @@ label_004621ec:
         localValue_274 = (double)floatPointer13[0xe];
         localValue_26c = (double)floatPointer13[0xf];
         localValue_264 = (double)floatPointer13[0x10];
-        Vec3_Normalize(&localValue_274);
+        Vec3d_Normalize(&localValue_274);
         doublePointer15 = &localValue_250;
         unsignedPointer14 = localValue_1c0;
         for (integerValue9 = 6; integerValue9 != 0; integerValue9 = integerValue9 + -1) {
@@ -299,7 +299,7 @@ label_004621ec:
           localValue_1cc = (float)((long double)*parameter3 - (long double)*(double *)(floatPointer13 + 2));
           localValue_1c8 = (float)((long double)parameter3[1] - (long double)*(double *)(floatPointer13 + 4));
           localValue_1c4 = (float)((long double)parameter3[2] - (long double)*(double *)(floatPointer13 + 6));
-          Vec3_ProjectRayPlane(&localValue_25c,&localValue_1cc,floatPointer13 + 0xe,floatPointer13 + 0xe);
+          Vec3_RayPlane(&localValue_25c,&localValue_1cc,floatPointer13 + 0xe,floatPointer13 + 0xe);
           *parameter3 = (double)(localValue_25c + (float)*(double *)(floatPointer13 + 2));
           parameter3[1] = (double)(localValue_258 + (float)*(double *)(floatPointer13 + 4));
           parameter3[2] = (double)(localValue_254 + (float)*(double *)(floatPointer13 + 6));
@@ -323,6 +323,6 @@ label_004621ec:
   *parameter4 = (float)((long double)*parameter3 - (long double)*parameter2);
   parameter4[1] = (float)((long double)parameter3[1] - (long double)parameter2[1]);
   parameter4[2] = (float)((long double)parameter3[2] - (long double)parameter2[2]);
-  Human_DebugLog(parameter1,string_Checks_d_0053f4c4,localValue_28c);
+  Human_printf(parameter1,string_Checks_d_0053f4c4,localValue_28c);
   return;
 }

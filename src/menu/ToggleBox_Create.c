@@ -23,10 +23,10 @@ void ToggleBox_Create(int32_t parameter1,uint32_t parameter2)
   unsignedValue1 = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue1 & 0xffff])(parameter1,parameter2);
   unsignedValue2 = MenuWindow_GetType(0);
-  unsignedValue2 = Object_Create(0,unsignedValue2);
+  unsignedValue2 = Task_New(0,unsignedValue2);
   *(uint32_t *)(parameter1 + 0x94) = unsignedValue2;
   unsignedValue2 = MenuWindow_GetType(0);
-  unsignedValue2 = Object_Create(0,unsignedValue2);
+  unsignedValue2 = Task_New(0,unsignedValue2);
   *(uint32_t *)(parameter1 + 0x98) = unsignedValue2;
   *(uint32_t *)(*(int32_t *)(parameter1 + 0x94) + 0x44) = *(uint32_t *)(parameter1 + 0x44);
   *(uint32_t *)(*(int32_t *)(parameter1 + 0x98) + 0x44) = *(uint32_t *)(parameter1 + 0x44);

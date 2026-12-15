@@ -28,7 +28,7 @@ void AIAction_KickGrenade(uint32_t *parameter1,uint32_t parameter2,uint32_t para
   uint8_t *stackArrayOfPointers_18 [6];
 
   integerValue1 = AIEvent_GetCurrent();
-  unsignedValue2 = Script_GetArg(parameter3,0);
+  unsignedValue2 = Script_GetArgInt(parameter3,0);
   if (**(int32_t **)(integerValue1 + 0x28) != 0) {
     integerValue3 = HumanAI_AllocParam(globalData_005bda58);
     unsignedPointer6 = (uint32_t *)(integerValue1 + 0x10);
@@ -40,7 +40,7 @@ void AIAction_KickGrenade(uint32_t *parameter1,uint32_t parameter2,uint32_t para
     }
     unsignedValue4 = TaskRef_Add(**(uint32_t **)(integerValue1 + 0x28));
     *(uint32_t *)(integerValue3 + 0x28) = unsignedValue4;
-    AI_SelectTarget(AIKickGrenade_Start,integerValue3,unsignedValue2);
+    HumanAI_PushAction(AIKickGrenade_Start,integerValue3,unsignedValue2);
   }
   stackArrayOfPointers_18[0] = (uint8_t *)0x1;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;

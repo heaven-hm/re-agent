@@ -69,7 +69,7 @@ void Body_AddAeroForces(int32_t parameter1,int32_t parameter2,float parameter3,u
           localValue_18 = localValue_30;
           localValue_14 = localValue_2c;
           localValue_10 = localValue_28;
-          ForceAccumulator_Add(parameter4,&localValue_18);
+          Body_AddForce(parameter4,&localValue_18);
         }
         floatPointer2 = floatPointer2 + 7;
         parameter2 = parameter2 + -1;

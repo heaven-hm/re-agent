@@ -24,6 +24,6 @@ uint32_t MenuItem_FindFirst(uint32_t parameter1)
   localValue_c = 0;
   localValue_8 = 0;
   localValue_4 = 0;
-  MenuItem_ForEach(parameter1,MenuItem_MoveDown,&localValue_c);
+  MenuItem_ForEach(parameter1,MenuItem_MatchFirst,&localValue_c);
   return localValue_8;
 }

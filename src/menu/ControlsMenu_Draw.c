@@ -28,7 +28,7 @@ void ControlsMenu_Draw(float parameter1)
     parameter1 = 0.0;
   }
   unsignedValue2 = MenuWindow_GetType();
-  integerValue3 = StatusScreen_GetEvent_004E7530();
+  integerValue3 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue2 + integerValue3 * 0x180])(integerValue1);
   ControlsMenu_DrawFrame(integerValue1,parameter1);
   ControlsMenu_DrawList(integerValue1,parameter1);

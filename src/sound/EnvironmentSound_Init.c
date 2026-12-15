@@ -29,25 +29,25 @@ void EnvironmentSound_Init(void)
   uint8_t localValue_38 [56];
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_EnvironmentSound_0053c0a4,0x5c,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_EnvironmentSound_0053c0a4,0x5c,unsignedValue1);
   globalData_0057bdb0 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,WeatherEnv_Processrain2);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),1,EnvironmentSound_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),2,AIGraph_LoadParameters);
-  unsignedValue1 = Param_GetTableEvent(WeatherEnv_InvokeUpdate);
+  QTask_RemoveEventCallback(unsignedValue1,0,EnvironmentSound_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),1,EnvironmentSound_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),2,Task_Nothing);
+  unsignedValue1 = Param_GetTableEvent(EnvironmentSound_GetParams);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Param_GetChangedEvent(EnvironmentSound_Changed);
   QTask_RemoveEventCallback(globalData_0057bdb0,unsignedValue1);
   globalData_0057bda8 = ParamTable_New(5);
   unsignedValue1 = Param_Bool8(7,0);
-  Script_UndefinedParameterTy(globalData_0057bda8,localValue_5c,&localValue_3c,unsignedValue1);
+  ParamTable_Add(globalData_0057bda8,localValue_5c,&localValue_3c,unsignedValue1);
   unsignedValue1 = Param_Bool8(7,0);
-  Script_UndefinedParameterTy(globalData_0057bda8,localValue_5c,&localValue_3b,unsignedValue1);
+  ParamTable_Add(globalData_0057bda8,localValue_5c,&localValue_3b,unsignedValue1);
   unsignedValue1 = Param_Bool8(7,0);
-  Script_UndefinedParameterTy(globalData_0057bda8,localValue_5c,&localValue_3a,unsignedValue1);
+  ParamTable_Add(globalData_0057bda8,localValue_5c,&localValue_3a,unsignedValue1);
   unsignedValue1 = Param_Bool8(7,0);
-  Script_UndefinedParameterTy(globalData_0057bda8,localValue_5c,&localValue_39,unsignedValue1);
+  ParamTable_Add(globalData_0057bda8,localValue_5c,&localValue_39,unsignedValue1);
   unsignedValue1 = Param_String16(7,0);
-  Script_UndefinedParameterTy(globalData_0057bda8,localValue_5c,localValue_38,unsignedValue1);
+  ParamTable_Add(globalData_0057bda8,localValue_5c,localValue_38,unsignedValue1);
   return;
 }

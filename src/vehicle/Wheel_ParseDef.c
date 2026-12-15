@@ -29,11 +29,11 @@ void Wheel_ParseDef(uint32_t parameter1,int32_t *parameter2)
   Script_GetArgString(integerValue3,integerValue2,integerValue1 + 0x2d8,0x10);
   integerValue2 = parameter2[2];
   parameter2[2] = integerValue2 + 1;
-  floatValue4 = (long double)Profile_ValueSet(integerValue3,integerValue2);
+  floatValue4 = (long double)Script_GetArgReal(integerValue3,integerValue2);
   *(float *)(integerValue1 + 0x2e8) = (float)(floatValue4 * (long double)4096.0);
   integerValue2 = parameter2[2];
   parameter2[2] = integerValue2 + 1;
-  floatValue4 = (long double)Profile_ValueSet(integerValue3,integerValue2);
+  floatValue4 = (long double)Script_GetArgReal(integerValue3,integerValue2);
   *(float *)(integerValue1 + 0x2ec) = (float)(floatValue4 * (long double)4096.0);
   return;
 }

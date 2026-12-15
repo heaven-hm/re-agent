@@ -27,7 +27,7 @@ void MenuManager_OpenPopup(int32_t parameter1)
     if ((CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)] != (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])(integerValue1);
     }
-    Menu_PlayMusic(parameter1,*(uint32_t *)(parameter1 + 0x34));
+    MenuManager_ArrangeWindow(parameter1,*(uint32_t *)(parameter1 + 0x34));
     MenuManager_CollectItems(parameter1,*(uint32_t *)(parameter1 + 0x34));
     *(uint8_t *)(parameter1 + 0x27cd) = 0;
     *(uint8_t *)(parameter1 + 0x27ce) = 0;

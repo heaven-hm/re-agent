@@ -31,7 +31,7 @@ void GOGameLang(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
     *(uint32_t *)(&globalData_00bc1e28 + globalData_00bc2380 * 0x564) = 5;
   }
   else {
-    unsignedValue2 = Script_GetArg(parameter3,0);
+    unsignedValue2 = Script_GetArgInt(parameter3,0);
     *(uint32_t *)(&globalData_00bc1e28 + globalData_00bc2380 * 0x564) = unsignedValue2;
     if (*(int32_t *)(&globalData_00bc1e28 + globalData_00bc2380 * 0x564) == 5) {
       *(uint32_t *)(&globalData_00bc1e28 + globalData_00bc2380 * 0x564) = 0;

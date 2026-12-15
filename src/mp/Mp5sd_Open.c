@@ -25,20 +25,20 @@ void Mp5sd_Open(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Gun_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_GunMP5SD_00540500,0x1b8,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_GunMP5SD_00540500,0x1b8,unsignedValue1);
   _globalData_005be374 = ((uint32_t)(((uint64_t)(globalData_005be374_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
   QTask_RemoveEventCallback(unsignedValue1,0,Mp5sd_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be374) & 0xFFFFULL))),2,Gun_Delete);
-  unsignedValue1 = Human_GetEvent0(GunMP5SD_LoadParameters);
+  unsignedValue1 = Human_GetEvent0(Mp5sd_Use);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be374) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = WeaponType_GetInitEvent2(Gun_ReadZoomArg);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be374) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = WeaponType_GetSizeEvent2(VehiclePhysics_Invoke2);
+  unsignedValue1 = WeaponType_GetSizeEvent2(RocketPod_GetArgSize);
   QTask_RemoveEventCallback(_globalData_005be374 & 0xffff,unsignedValue1);
-  unsignedValue1 = AIConfig_LoadSettings(GunMP5SD_Setup);
+  unsignedValue1 = WeaponConfig_GetEvent(Mp5sd_Config);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be374) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Weapon_GetDeselectEvent(GunMP5SD_Process);
+  unsignedValue1 = Weapon_GetDeselectEvent(Mp5sd_Unzoom);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be374) & 0xFFFFULL))),unsignedValue1);
-  TaskType_Set(string_TASKTYPE_GUNMP5SD_005404ec,_globalData_005be374 & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_GUNMP5SD_005404ec,_globalData_005be374 & 0xffff);
   return;
 }

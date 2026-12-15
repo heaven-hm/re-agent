@@ -29,15 +29,15 @@ void SoundDefGraph_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0x200,0);
-  unsignedValue1 = TaskType_Register(string_SoundDefGraph_0054dadc,0x188,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_SoundDefGraph_0054dadc,0x188,unsignedValue1);
   globalData_0054dad8 = (uint16_t)unsignedValue1;
   globalData_0054dada = globalData_0054dad8;
-  QTask_RemoveEventCallback(unsignedValue1,0,SoundDefGraph_LoadParameters);
+  QTask_RemoveEventCallback(unsignedValue1,0,SoundDefGraph_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),1,SoundDefGraph_Run);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),2,SoundDefGraph_Delete);
-  unsignedValue1 = SoundSysMicrophone_Process(SoundDefGraph_Setup);
+  unsignedValue1 = SoundSysMicrophone_GetPlayEvent(SoundDefGraph_Play);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Sound_GetListEvent(SoundDefGraph_Process);
+  unsignedValue1 = Sound_GetListEvent(SoundDefGraph_Write);
   QTask_RemoveEventCallback(globalData_0054dad8,unsignedValue1);
   unsignedValue1 = Sound_GetFindEvent(SoundDefGraph_Find);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),unsignedValue1);
@@ -51,9 +51,9 @@ void SoundDefGraph_Init(void)
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Sound_GetSetGlobalEvent(SoundDef_SetGlobal);
   QTask_RemoveEventCallback(globalData_0054dad8,unsignedValue1);
-  unsignedValue1 = Sound_GetRangeEvent(SoundDefGraph_Update);
+  unsignedValue1 = Sound_GetRangeEvent(SoundDefGraph_GetRange);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Sound_GetDurationEvent(SoundDefGraph_OnEvent);
+  unsignedValue1 = Sound_GetDurationEvent(SoundDefGraph_GetDuration);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054dad8) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Sound_GetStopEvent(SoundDefGraph_Stop);
   QTask_TriggerEvent(globalData_0054dad8,unsignedValue1);

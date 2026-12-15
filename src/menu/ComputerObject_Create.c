@@ -17,6 +17,6 @@
 
 void ComputerObject_Create(void)
 {
-  Render_NoMoreQcubeCallbacks(ComputerObject_Notify);
+  QCube_AddCallback(ComputerObject_Notify);
   return;
 }

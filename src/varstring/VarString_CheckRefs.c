@@ -37,7 +37,7 @@ void VarString_CheckRefs(int32_t parameter1)
     if (!byteValue1) {
       integerValue2 = 0;
       do {
-        Qtask_UpdateList(*unsignedPointer4);
+        TaskRef_Remove(*unsignedPointer4);
         integerValue2 = integerValue2 + 1;
         unsignedPointer4 = unsignedPointer4 + 1;
       } while (integerValue2 < *(int32_t *)(parameter1 + 0x4c));

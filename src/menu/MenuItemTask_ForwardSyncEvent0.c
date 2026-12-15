@@ -33,7 +33,7 @@ void MenuItemTask_ForwardSyncEvent0(int32_t parameter1,uint32_t parameter2)
       }
       (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue2;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      unsignedValue2 = Sync_Process();
+      unsignedValue2 = Sync_GetEvent0();
       if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer3[7]] != (CodePointer *)0x0)
       {
         (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer3[7]])(unsignedPointer3,parameter2)

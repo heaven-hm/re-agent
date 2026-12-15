@@ -92,7 +92,7 @@ uint32_t QvmAsm_Assemble(uint32_t parameter1,uint32_t parameter2)
   uint8_t localValue_188 [392];
 
   integerValue11 = 0;
-  integerValue5 = Sys_PushStack(0,0,string_text_00547970,parameter1,0);
+  integerValue5 = Regex_Match(0,0,string_text_00547970,parameter1,0);
   if (integerValue5 == 0) {
     localValue_554[0] = string_LOCAL_qvmbin_tmp_0054794c[0];
     localValue_554[1] = string_LOCAL_qvmbin_tmp_0054794c[1];
@@ -168,7 +168,7 @@ uint32_t QvmAsm_Assemble(uint32_t parameter1,uint32_t parameter2)
   localValue_5f0 = 0;
   localValue_5d8 = 0;
   localValue_620[4] = integerValue5;
-  localValue_604 = DynObj_RemoveSymbol(0x12ccb);
+  localValue_604 = SymbolTable_Create(0x12ccb);
   bytePointer12 = localValue_188;
   do {
     Qvm_CallHandler(integerValue11,1,localValue_628,0);
@@ -212,7 +212,7 @@ uint32_t QvmAsm_Assemble(uint32_t parameter1,uint32_t parameter2)
     while ((integerValue5 != 0 && (localValue_620[1] == 0))) {
       localValue_448[0] = byteValue4;
       if (localValue_18c == 10) {
-        integerValue5 = Sys_DuplicateLabelS(localValue_620,localValue_448);
+        integerValue5 = Asm_DefineLabel(localValue_620,localValue_448);
         if (integerValue5 != 0) {
           *(uint32_t *)(integerValue5 + 0x14) = 1;
           *(int32_t *)(integerValue5 + 0x18) = localValue_638;
@@ -272,7 +272,7 @@ label_004bb6c4:
     }
     File_Close(localValue_640);
     if (localValue_620[1] == 0) {
-      integerValue5 = Resource_PackUnpack(localValue_554,&localValue_5cc);
+      integerValue5 = File_Load(localValue_554,&localValue_5cc);
       localValue_63c = integerValue5;
       if (integerValue5 != 0) {
         if (localValue_5cc != localValue_638) {
@@ -306,7 +306,7 @@ label_004bb6c4:
               unsignedPointer3 = unsignedPointer17;
               pointerValue15 = localValue_640;
             }
-            Symbol_Remove(localValue_604,pointerValue16 + 7);
+            SymbolTable_Remove(localValue_604,pointerValue16 + 7);
             List_Remove(pointerValue16);
             Mem_Free(pointerValue16);
             localValue_640 = (int32_t *)*pointerValue15;
@@ -504,7 +504,7 @@ label_004bbaa2:
       Mem_Free(unsignedPointer3);
       unsignedPointer3 = unsignedPointer17;
     }
-    Symbol_Remove(localValue_604,pointerValue16 + 7);
+    SymbolTable_Remove(localValue_604,pointerValue16 + 7);
     List_Remove(pointerValue16);
     Mem_Free(pointerValue16);
     pointerValue16 = localValue_640;

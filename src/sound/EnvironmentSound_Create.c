@@ -28,6 +28,6 @@ void EnvironmentSound_Create(int32_t parameter1)
   characterValue1 = string_rain_2_0053c0b8[6];
   *(uint32_t *)(parameter1 + 0x38) = 0;
   *(char *)(parameter1 + 0x2a) = characterValue1;
-  EnvironmentSound_Update(parameter1);
+  EnvironmentSound_Reset(parameter1);
   return;
 }

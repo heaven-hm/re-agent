@@ -32,8 +32,8 @@ void M16A2_Render(int32_t parameter1,int32_t *parameter2)
   unsignedValue7 = 0;
   stackUnsignedValue_18 = 0;
   integerValue1 = *parameter2;
-  Display_GetActiveMode();
-  Display_GetActiveMode();
+  Display_GetMode();
+  Display_GetMode();
   unsignedValue3 = StatusScreen_GetEvent();
   unsignedValue4 = Gun_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (unsignedValue4 & 0xffff)])(parameter1,pointerValue2);

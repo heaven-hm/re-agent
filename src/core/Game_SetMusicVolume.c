@@ -22,7 +22,7 @@ void Game_SetMusicVolume(uint32_t *parameter1,uint32_t parameter2,uint32_t param
   long double floatValue3;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  floatValue3 = (long double)Profile_ValueSet(parameter3,0);
+  floatValue3 = (long double)Script_GetArgReal(parameter3,0);
   Music_SetVolume((float)floatValue3,(float)floatValue3);
   stackArrayOfPointers_18[0] = (uint8_t *)0x1;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;

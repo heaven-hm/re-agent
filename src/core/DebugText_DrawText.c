@@ -26,16 +26,16 @@ void DebugText_DrawText(void)
   float localValue_c;
 
   if (globalData_00a5ea74 != '\0') {
-    characterValue1 = QHash_ValueGet();
+    characterValue1 = Mem_GetMode();
     if (characterValue1 == '\0') {
-      QHash_ValueSet();
+      Mem_SetDefaultMode();
     }
     if (globalData_005488d8 != '\0') {
       localValue_18 = 0;
       localValue_14 = 0;
-      integerValue2 = Display_GetActiveMode();
+      integerValue2 = Display_GetMode();
       localValue_10 = (float)*(int32_t *)(integerValue2 + 4);
-      integerValue2 = Display_GetActiveMode();
+      integerValue2 = Display_GetMode();
       localValue_c = (float)*(int32_t *)(integerValue2 + 8);
       Scene_SetRect(&globalData_00a5eb80,&localValue_18);
     }

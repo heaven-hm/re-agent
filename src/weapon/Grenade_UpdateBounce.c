@@ -21,20 +21,20 @@ void Grenade_UpdateBounce(int32_t parameter1)
   int32_t integerValue2;
 
   if (*(int32_t *)(parameter1 + 0x1b8) == 0) {
-    integerValue2 = Frames_GetUpdateCounter();
+    integerValue2 = Flow_GetFrames();
     if (10 < integerValue2 - *(int32_t *)(parameter1 + 0x724)) {
       *(uint8_t *)(parameter1 + 0x728) = 0;
     }
   }
   else if (*(char *)(parameter1 + 0x728) == '\0') {
-    unsignedValue1 = Script_FormatString(string_grenade_bnc_1_0054073c);
+    unsignedValue1 = Level_GetDynamic(string_grenade_bnc_1_0054073c);
     integerValue2 = Sound_Play(unsignedValue1);
     if (integerValue2 != 0) {
       Sound_SetPos(integerValue2,parameter1 + 0x20);
     }
     Grenade_MakeNoise(parameter1,0x12,2,0x46a00000);
     *(uint8_t *)(parameter1 + 0x728) = 1;
-    unsignedValue1 = Frames_GetUpdateCounter();
+    unsignedValue1 = Flow_GetFrames();
     *(uint32_t *)(parameter1 + 0x724) = unsignedValue1;
     return;
   }

@@ -22,13 +22,13 @@ void GunShot_PlayRicochet(uint32_t parameter1)
   uint32_t unsignedValue3;
 
   if (globalData_00540834 != -1) {
-    integerValue1 = Frames_GetUpdateCounter();
+    integerValue1 = Flow_GetFrames();
     if (integerValue1 - globalData_00540834 < 0) {
-      integerValue1 = Frames_GetUpdateCounter();
+      integerValue1 = Flow_GetFrames();
       integerValue2 = globalData_00540834;
     }
     else {
-      integerValue2 = Frames_GetUpdateCounter();
+      integerValue2 = Flow_GetFrames();
       integerValue1 = globalData_00540834;
     }
     if (integerValue2 - integerValue1 <= globalData_005be3d4) {
@@ -37,12 +37,12 @@ void GunShot_PlayRicochet(uint32_t parameter1)
   }
   unsignedValue3 = Game_GetRandom(4);
   integerValue1 = Random_Int(unsignedValue3);
-  unsignedValue3 = Script_FormatString((&globalPointer_string_riccochet_1_0054083c)[integerValue1]);
+  unsignedValue3 = Level_GetDynamic((&globalPointer_string_riccochet_1_0054083c)[integerValue1]);
   integerValue1 = Sound_Play(unsignedValue3);
   if (integerValue1 != 0) {
     Sound_SetPos(integerValue1,parameter1);
   }
-  globalData_00540834 = Frames_GetUpdateCounter();
+  globalData_00540834 = Flow_GetFrames();
   unsignedValue3 = Game_GetRandom(6);
   integerValue1 = Random_Int(unsignedValue3);
   globalData_005be3d4 = integerValue1 + 6;

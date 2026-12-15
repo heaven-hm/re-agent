@@ -25,34 +25,34 @@ void SoundSys_Shutdown(void)
   Mem_Free(globalData_00a5e600);
   globalData_00a5e600 = 0;
   if (globalData_00548812 != -1) {
-    QTask_InitContext(globalData_00548812);
+    TaskEvent_Free(globalData_00548812);
   }
   if (globalData_00548813 != -1) {
-    QTask_InitContext(globalData_00548813);
+    TaskEvent_Free(globalData_00548813);
   }
   if (globalData_00548814 != -1) {
-    QTask_InitContext(globalData_00548814);
+    TaskEvent_Free(globalData_00548814);
   }
   if (globalData_00548815 != -1) {
-    QTask_InitContext(globalData_00548815);
+    TaskEvent_Free(globalData_00548815);
   }
   if (globalData_00548816 != -1) {
-    QTask_InitContext(globalData_00548816);
+    TaskEvent_Free(globalData_00548816);
   }
   if (globalData_00548817 != -1) {
-    QTask_InitContext(globalData_00548817);
+    TaskEvent_Free(globalData_00548817);
   }
   if (globalData_00548818 != -1) {
-    QTask_InitContext(globalData_00548818);
+    TaskEvent_Free(globalData_00548818);
   }
   if (globalData_0054881b != -1) {
-    QTask_InitContext(globalData_0054881b);
+    TaskEvent_Free(globalData_0054881b);
   }
   if (globalData_00548819 != -1) {
-    QTask_InitContext(globalData_00548819);
+    TaskEvent_Free(globalData_00548819);
   }
   if (globalData_0054881a != -1) {
-    QTask_InitContext(globalData_0054881a);
+    TaskEvent_Free(globalData_0054881a);
   }
   if (globalData_0054881c != 0xff) {
     TaskEvent_Free2(globalData_0054881c);

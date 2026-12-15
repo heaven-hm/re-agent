@@ -156,9 +156,9 @@ void Train_PlaceWagons(uint32_t parameter1,double *parameter2,int32_t parameter3
       else {
         floatValue1 = *(float *)(integerValue4 + 0x98);
       }
-      floatValue15 = (long double)Render_ComputeNormals(*(uint32_t *)(integerValue4 + 0x6c));
+      floatValue15 = (long double)VirModel_GetRadius(*(uint32_t *)(integerValue4 + 0x6c));
       unsignedValue5 = Game_GetWorld(integerValue4,&localValue_48,(float)(floatValue15 * (long double)floatValue1));
-      WorldObject_CommitTransform(unsignedValue5);
+      DynCube_Move(unsignedValue5);
       if (parameter3 == 0) {
         unsignedPointer11 = *(uint32_t **)(integerValue4 + 8);
         localValue_80 = integerValue4 + 0x20;
@@ -201,7 +201,7 @@ void Train_PlaceWagons(uint32_t parameter1,double *parameter2,int32_t parameter3
             }
             (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue7;
             globalData_00afa7e0 = globalData_00afa7e0 + 1;
-            unsignedValue7 = MagicObj_GetEventId();
+            unsignedValue7 = MagicObj_GetMoveEvent();
             if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer11[7]] !=
                 (CodePointer *)0x0) {
               (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer11[7]])

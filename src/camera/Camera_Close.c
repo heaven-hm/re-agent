@@ -17,7 +17,7 @@
 
 void Camera_Close(void)
 {
-  QTask_InitContext(globalData_00548644);
+  TaskEvent_Free(globalData_00548644);
   QTaskList_Free(globalData_00a54690);
   return;
 }

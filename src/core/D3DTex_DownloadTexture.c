@@ -195,7 +195,7 @@ switchTable_0050ae48_caseD_6:
   integerValue6 = (**(CodePointer **)(*globalData_005ca10c + 0x18))(globalData_005ca10c,aiStack_58c,*parameter1 + 0x20);
   if (integerValue6 != 0) {
     Game_DataSymbolLoad(stackArray_428,string_Couldn_t_create_texture_surface_005422f0);
-    unsignedValue4 = DDERR_GENERIC(integerValue6);
+    unsignedValue4 = DDraw_GetErrorString(integerValue6);
     Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_428,unsignedValue4);
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -205,7 +205,7 @@ switchTable_0050ae48_caseD_6:
   integerValue6 = (**(CodePointer **)(**(int32_t **)(*parameter1 + 0x20) + 0x58))(*(int32_t **)(*parameter1 + 0x20),stackArray_4a4);
   if (integerValue6 != 0) {
     Game_DataSymbolLoad(stackArray_430,string_Couldn_t_get_surface_description_0054ea08);
-    unsignedValue4 = DDERR_GENERIC(integerValue6);
+    unsignedValue4 = DDraw_GetErrorString(integerValue6);
     Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_430,unsignedValue4);
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -217,7 +217,7 @@ switchTable_0050ae48_caseD_6:
     if ((*(uint8_t *)(parameter1 + 8) & 0x40) != 0) {
       piStack_5c4 = *(int32_t **)(*parameter1 + 0x20);
       piStack_5b4 = (int32_t *)0x0;
-      stackCodePointer_5b8 = QTask_CreateTask;
+      stackCodePointer_5b8 = Game_Start;
       stackIntegerValue_5b0 = 0;
       stackCodePointer_5ac = (char *)0x0;
       piStack_5bc = unaffectedRegister;
@@ -230,7 +230,7 @@ switchTable_0050ae48_caseD_6:
             (integerValue3 = (**(CodePointer **)(*piStack_5c4 + 0x30))(piStack_5c4,&stackCodePointer_5b8,&piStack_5c4),
             integerValue3 != 0)))) {
           Game_DataSymbolLoad(stackArray_430,string_Couldn_t_get_mipmap_0054ea48);
-          unsignedValue4 = DDERR_GENERIC(integerValue3);
+          unsignedValue4 = DDraw_GetErrorString(integerValue3);
           Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_430,unsignedValue4);
           do {
                     // WARNING: Do nothing block with infinite loop
@@ -248,13 +248,13 @@ switchTable_0050ae48_caseD_6:
       piStack_5bc = *(int32_t **)(*parameter1 + 0x20);
       piStack_5b4 = (int32_t *)0x0;
       stackIntegerValue_5b0 = 0;
-      stackCodePointer_5b8 = QTask_CreateTask;
+      stackCodePointer_5b8 = Game_Start;
       stackCodePointer_5ac = (char *)0x0;
       stackUnsignedValue_528 = 0x7c;
       integerValue8 = (**(CodePointer **)(*piStack_5bc + 0x58))(piStack_5bc,&stackUnsignedValue_528);
       if (integerValue8 != 0) {
         Game_DataSymbolLoad(stackArray_430,string_Couldn_t_get_surface_description_0054ea08);
-        unsignedValue4 = DDERR_GENERIC(integerValue8);
+        unsignedValue4 = DDraw_GetErrorString(integerValue8);
         Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_430,unsignedValue4);
         do {
                     // WARNING: Do nothing block with infinite loop
@@ -270,7 +270,7 @@ switchTable_0050ae48_caseD_6:
              (integerValue8 = (**(CodePointer **)(*piStack_5bc + 0x30))(piStack_5bc,&stackCodePointer_5b8,&piStack_5bc),
              integerValue8 != 0)) {
             Game_DataSymbolLoad(stackArray_430,string_Couldn_t_get_mipmap_0054ea48);
-            unsignedValue4 = DDERR_GENERIC(integerValue8);
+            unsignedValue4 = DDraw_GetErrorString(integerValue8);
             Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_430,unsignedValue4);
             do {
                     // WARNING: Do nothing block with infinite loop

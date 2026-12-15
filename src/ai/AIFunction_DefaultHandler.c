@@ -21,7 +21,7 @@ void AIFunction_DefaultHandler(uint32_t *parameter1)
   uint8_t **unsignedPointerPointer2;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  Qvm_Execute((&globalData_0058a9f4)[*(int32_t *)(&globalData_0053c94c + *(int32_t *)(globalData_005bda58 + 0x3d38) * 4)]);
+  Script_Run((&globalData_0058a9f4)[*(int32_t *)(&globalData_0053c94c + *(int32_t *)(globalData_005bda58 + 0x3d38) * 4)]);
   stackArrayOfPointers_18[0] = (uint8_t *)0x1;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;
   stackArrayOfPointers_18[3] = (uint8_t *)0x3ff00000;

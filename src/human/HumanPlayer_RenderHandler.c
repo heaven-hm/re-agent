@@ -68,9 +68,9 @@ void HumanPlayer_RenderHandler(int32_t parameter1,uint32_t parameter2)
 
   integerValue6 = Game_Get();
   integerValue6 = *(int32_t *)(integerValue6 + 0x5c);
-  integerValue7 = Display_GetActiveMode();
+  integerValue7 = Display_GetMode();
   integerValue7 = *(int32_t *)(integerValue7 + 4);
-  integerValue8 = Display_GetActiveMode();
+  integerValue8 = Display_GetMode();
   integerValue8 = *(int32_t *)(integerValue8 + 8);
   if (*(int32_t *)(parameter1 + 0xde4) == 0) {
     unsignedValue9 = StatusScreen_GetEvent();
@@ -147,14 +147,14 @@ void HumanPlayer_RenderHandler(int32_t parameter1,uint32_t parameter2)
         Game_DataSymbolLoad(stackArray_20,string_RANGE_0_2fM_00539140,stackDoubleValue_48 * 0.000244140625);
         if (stackFloatValue_a8 != 0.0) {
           unsignedValue11 = RigidDynCubeObj_GetType();
-          characterValue5 = TaskType_IsDerivedFrom
+          characterValue5 = TaskType_IsA
                             (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)((int32_t)stackFloatValue_a8 + 0x1c)) & 0xFFFFULL))),unsignedValue11);
           if (characterValue5 != '\0') {
-            Human_DebugLog(parameter1,string_Model_s_00539134,*(int32_t *)((int32_t)stackFloatValue_a8 + 0x6c) + 0x14);
+            Human_printf(parameter1,string_Model_s_00539134,*(int32_t *)((int32_t)stackFloatValue_a8 + 0x6c) + 0x14);
           }
         }
       }
-      Human_DebugLog(parameter1,stackArray_20);
+      Human_printf(parameter1,stackArray_20);
     }
     if (*(int32_t *)(integerValue6 + 0xe8) == 1) {
       stackFloatValue_e0 = *(float *)(parameter1 + 0xdcc);
@@ -181,7 +181,7 @@ void HumanPlayer_RenderHandler(int32_t parameter1,uint32_t parameter2)
     }
   }
   else {
-    integerValue6 = Table_GetAt();
+    integerValue6 = WeaponSlots_Get();
     if (integerValue6 != 0) {
       unsignedValue9 = StatusScreen_GetEvent();
       (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue9 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue6 + 0x1c)])();

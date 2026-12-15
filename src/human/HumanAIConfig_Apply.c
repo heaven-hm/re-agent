@@ -30,7 +30,7 @@ void HumanAIConfig_Apply(int32_t parameter1)
     Warning_Show(string_No_HumanAIConfig_task_found_005384a4);
     return;
   }
-  pointerValue4 = (int32_t *)Config_GetActivePlayerProfileRecord();
+  pointerValue4 = (int32_t *)Profile_GetActive();
   if (pointerValue4 == (int32_t *)0x0) {
     Warning_Show(string_No_active_playerprofile_found_00538484);
     return;

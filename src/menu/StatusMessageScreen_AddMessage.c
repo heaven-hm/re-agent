@@ -90,8 +90,8 @@ label_00486713:
         parameter1 = parameter1 + 1;
       } while (integerValue12 < 4);
     }
-    Qhash_Init(1);
-    unsignedValue5 = FX_Font4Fnt(integerValue3,integerValue15);
+    Mem_PushMode(1);
+    unsignedValue5 = StatusMessageScreen_GetFont(integerValue3,integerValue15);
     unsignedPointer17 = (uint32_t *)(integerValue3 + 0x30 + integerValue13);
     parameter1 = (uint32_t *)0x3;
     do {
@@ -100,12 +100,12 @@ label_00486713:
       unsignedPointer17 = unsignedPointer17 + 1;
       parameter1 = (uint32_t *)((int32_t)parameter1 + -1);
     } while (parameter1 != (uint32_t *)0x0);
-    Qhash_Reset();
+    Mem_PopMode();
     if (*(char *)(parameter2 + 0x1b4) != '\0') {
       localValue_20 = 0x3f800000;
       localValue_1c = 0x3f800000;
       localValue_18 = 0;
-      Sound_EventTrigger(parameter2 + 0x1b4,1,&localValue_20);
+      Sound_PlayDefined(parameter2 + 0x1b4,1,&localValue_20);
     }
     unsignedValue10 = 0xffffffff;
     codePointer4 = *(char **)(parameter2 + 0xb0);

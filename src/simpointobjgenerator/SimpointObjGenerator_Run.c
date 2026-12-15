@@ -34,7 +34,7 @@ void SimpointObjGenerator_Run(int32_t parameter1)
     stackFloatValue_8 = *(float *)(parameter1 + 0x140) * 4096.0;
     stackFloatValue_4 = *(float *)(parameter1 + 0x144) * 4096.0;
     unsignedValue1 = SimpointObj_GetType(parameter1 + 0x20,parameter1 + 0x70,&stackFloatValue_c);
-    Physics_VirmodelIsNull(*(uint32_t *)(parameter1 + 0x138),unsignedValue1);
+    SimpointObjContainer_Add(*(uint32_t *)(parameter1 + 0x138),unsignedValue1);
     *(int32_t *)(parameter1 + 0xf0) = *(int32_t *)(parameter1 + 0x128) * 0x1e;
   }
   *(int32_t *)(parameter1 + 0xf0) = *(int32_t *)(parameter1 + 0xf0) + -1;

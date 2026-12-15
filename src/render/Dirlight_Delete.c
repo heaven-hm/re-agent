@@ -35,6 +35,6 @@ void Dirlight_Delete(int32_t parameter1)
     *(uint32_t *)(globalData_00ba1e04 + integerValue3 * 4) = unsignedValue2;
     *(int32_t *)(globalData_00ba1e14 + integerValue4) = integerValue1;
   }
-  Light_LightsourceNotFound(parameter1);
+  LightSource_Remove(parameter1);
   return;
 }

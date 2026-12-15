@@ -52,19 +52,19 @@ void Camera_Set(uint32_t *parameter1,uint32_t *parameter2,uint32_t *parameter3, 
     parameter1[0x12] = parameter6;
     parameter6 = (float)parameter10;
     integerValue6 = 0;
-    pointerValue3 = (int32_t *)Qtask_GetList();
+    pointerValue3 = (int32_t *)Camera_GetListeners();
     if (0 < *pointerValue3) {
       integerValue7 = 8;
       do {
-        integerValue4 = Qtask_GetList();
+        integerValue4 = Camera_GetListeners();
         unsignedValue1 = *(uint16_t *)(*(int32_t *)(integerValue4 + integerValue7) + 0x1c);
-        unsignedValue5 = Qtask_GetEventId();
+        unsignedValue5 = Camera_GetChangedEvent();
         codePointer2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + (unsignedValue5 & 0xff) * 0x180];
-        integerValue4 = Qtask_GetList(&parameter6);
+        integerValue4 = Camera_GetListeners(&parameter6);
         (*codePointer2)(*(uint32_t *)(integerValue4 + integerValue7));
         integerValue6 = integerValue6 + 1;
         integerValue7 = integerValue7 + 4;
-        pointerValue3 = (int32_t *)Qtask_GetList();
+        pointerValue3 = (int32_t *)Camera_GetListeners();
       } while (integerValue6 < *pointerValue3);
     }
   }

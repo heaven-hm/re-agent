@@ -22,13 +22,13 @@ void AmmoPickup_Changed(int32_t parameter1)
   int32_t integerValue3;
   long double floatValue4;
 
-  Qhash_Init(1);
+  Mem_PushMode(1);
   unsignedValue2 = Script_EvalExpr(parameter1 + 0x110);
   *(uint32_t *)(parameter1 + 0x10c) = unsignedValue2;
-  Qhash_Reset();
+  Mem_PopMode();
   integerValue3 = AmmoType_Find(*(uint32_t *)(parameter1 + 0x10c));
   if (integerValue3 != 0) {
-    integerValue3 = DynObj_Missing(integerValue3 + 0x148);
+    integerValue3 = VirModel_Find(integerValue3 + 0x148);
     if (integerValue3 != 0) {
       RigidDynCubeObj_SetModel(parameter1,integerValue3);
     }
@@ -49,9 +49,9 @@ void AmmoPickup_Changed(int32_t parameter1)
     else {
       floatValue1 = *(float *)(parameter1 + 0x98);
     }
-    floatValue4 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+    floatValue4 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
     unsignedValue2 = Game_GetWorld(parameter1,parameter1 + 0xf0,(float)(floatValue4 * (long double)floatValue1));
-    WorldObject_CommitTransform(unsignedValue2);
+    DynCube_Move(unsignedValue2);
     unsignedValue2 = DynCubeObj_GetPosition(parameter1);
     Sector_MoveObject(*(uint32_t *)(parameter1 + 0x68),parameter1,unsignedValue2);
   }

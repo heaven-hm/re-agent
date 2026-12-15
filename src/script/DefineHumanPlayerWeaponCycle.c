@@ -28,7 +28,7 @@ void DefineHumanPlayerWeaponCycle(uint32_t *parameter1,uint32_t parameter2,int32
   if (0 < *parameter3) {
     do {
       integerValue3 = integerValue2 + 1;
-      unsignedValue1 = Script_GetArg(parameter3,integerValue2);
+      unsignedValue1 = Script_GetArgInt(parameter3,integerValue2);
       (&globalData_0056df1c)[globalData_0056df18] = unsignedValue1;
       globalData_0056df18 = globalData_0056df18 + 1;
       integerValue2 = integerValue3;

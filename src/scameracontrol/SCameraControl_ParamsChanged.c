@@ -23,6 +23,6 @@ void SCameraControl_ParamsChanged(int32_t parameter1,uint32_t parameter2)
   unsignedValue1 = Param_GetChangedEvent();
   unsignedValue2 = Terminal_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue1 & 0xff) * 0x180 + (unsignedValue2 & 0xffff)])(parameter1,parameter2);
-  Script_Isexists(parameter1 + 0x2a4,parameter1);
+  VarString_Bind(parameter1 + 0x2a4,parameter1);
   return;
 }

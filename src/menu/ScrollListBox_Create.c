@@ -35,7 +35,7 @@ void ScrollListBox_Create(int32_t parameter1,uint32_t parameter2)
   *(uint32_t *)(parameter1 + 0x28) = 100;
   *(uint32_t *)(parameter1 + 0x2c) = 100;
   *(uint32_t *)(parameter1 + 0x12ac) = 0;
-  unsignedValue2 = Menu_Slidevert(0,*(uint32_t *)(parameter1 + 0x44));
+  unsignedValue2 = SlideBar_NewVertical(0,*(uint32_t *)(parameter1 + 0x44));
   *(uint32_t *)(parameter1 + 0x13f4) = unsignedValue2;
   unsignedValue2 = MenuWindow_New(0,*(uint32_t *)(parameter1 + 0x44));
   *(uint32_t *)(parameter1 + 0x13f8) = unsignedValue2;

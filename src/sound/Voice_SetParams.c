@@ -72,7 +72,7 @@ void Voice_SetParams(int32_t parameter1,float *parameter2)
   localValue_50 = *(double *)(parameter2 + 8) - _globalData_005ca138;
   localValue_48 = *(double *)(parameter2 + 10) - _globalData_005ca140;
   localValue_40 = *(double *)(parameter2 + 0xc) - _globalData_005ca148;
-  floatValue11 = (long double)Vec3_Length();
+  floatValue11 = (long double)Vec3d_Length();
   if ((long double)localValue_8 < floatValue11) {
 label_00496f74:
     localValue_20[0] = 0.0;

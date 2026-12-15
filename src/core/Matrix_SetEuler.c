@@ -38,8 +38,8 @@ void Matrix_SetEuler(float *parameter1,uint32_t parameter2,uint32_t parameter3,u
   float localValue_8;
   int32_t localValue_4;
 
-  Mat33_RotateZ(parameter1,parameter4);
-  Mat33_RotateY(&localValue_50,parameter3);
+  Matrix_SetRotZ(parameter1,parameter4);
+  Matrix_SetRotY(&localValue_50,parameter3);
   localValue_28[0] = localValue_44 * parameter1[1] + localValue_38 * parameter1[2] + localValue_50 * *parameter1;
   localValue_28[1] = localValue_40 * parameter1[1] + localValue_34 * parameter1[2] + localValue_4c * *parameter1;
   localValue_28[2] = localValue_3c * parameter1[1] + localValue_30 * parameter1[2] + localValue_48 * *parameter1;
@@ -57,7 +57,7 @@ void Matrix_SetEuler(float *parameter1,uint32_t parameter2,uint32_t parameter3,u
     floatPointer2 = floatPointer2 + 1;
     floatPointer3 = floatPointer3 + 1;
   }
-  Mat33_RotateX(&localValue_50,parameter2);
+  Matrix_SetRotX(&localValue_50,parameter2);
   localValue_28[0] = localValue_44 * parameter1[1] + localValue_38 * parameter1[2] + localValue_50 * *parameter1;
   localValue_28[1] = localValue_40 * parameter1[1] + localValue_34 * parameter1[2] + localValue_4c * *parameter1;
   localValue_28[2] = localValue_3c * parameter1[1] + localValue_30 * parameter1[2] + localValue_48 * *parameter1;

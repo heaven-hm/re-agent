@@ -34,7 +34,7 @@ void FireBall_Create(int32_t parameter1)
   stackUnsignedValue_8 = 0;
   stackUnsignedValue_4 = 0;
   unsignedValue2 = Game_GetWorld(parameter1,0);
-  RigidDynCubeObj_Init_004C5710(unsignedValue2);
+  RigidDynCubeObj_Init(unsignedValue2);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
   }
@@ -52,7 +52,7 @@ void FireBall_Create(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue3 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),2);
+  floatValue3 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
   unsignedValue2 = Game_GetWorld(parameter1,&stackUnsignedValue_18,(float)(floatValue3 * (long double)floatValue1));
   DynCube_Add(unsignedValue2);
   *(uint32_t *)(parameter1 + 0x110) = 0;

@@ -29,29 +29,29 @@ void ToggleBox_Init(void)
   uint8_t localValue_50 [80];
 
   unsignedValue1 = MenuWindow_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_ToggleBox_0053b678,0x14c,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_ToggleBox_0053b678,0x14c,unsignedValue1);
   globalData_0053b674 = (uint16_t)unsignedValue1;
   QTask_TriggerEvent(unsignedValue1,1,ToggleBox_LoadParameters);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(ToggleBox_Setup);
+  unsignedValue1 = Screen_GetDrawEvent(ToggleBox_Draw);
   QTask_TriggerEvent(globalData_0053b674,unsignedValue1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b674) & 0xFFFFULL))),2,ToggleBox_Process);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b674) & 0xFFFFULL))),2,ToggleBox_Delete);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b674) & 0xFFFFULL))),0,ToggleBox_Create);
   unsignedValue1 = Param_GetTableEvent(ToggleBox_GetParams);
   QTask_RemoveEventCallback(globalData_0053b674,unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(MenuUI_Processfont4fnt);
+  unsignedValue1 = Param_GetChangedEvent(ToggleBox_Changed);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b674) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = MenuWindow_GetLoadEvent(ToggleBox_Layout);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b674) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = MenuWindow_GetSaveEvent(ToggleBox_Update);
   QTask_TriggerEvent(globalData_0053b674,unsignedValue1);
-  unsignedValue1 = Level_GetActivateEvent(ToggleBox_OnEvent);
+  unsignedValue1 = Level_GetActivateEvent(ToggleBox_Activate);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b674) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Level_GetDeactivateEvent(ToggleBox_Action);
+  unsignedValue1 = Level_GetDeactivateEvent(ToggleBox_Deactivate);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b674) & 0xFFFFULL))),unsignedValue1);
   globalData_0057bbd0 = ParamTable_New(2);
   unsignedValue1 = Param_VarString(7,0);
-  Script_UndefinedParameterTy(globalData_0057bbd0,localValue_14c,localValue_a0,unsignedValue1);
+  ParamTable_Add(globalData_0057bbd0,localValue_14c,localValue_a0,unsignedValue1);
   unsignedValue1 = Param_VarString(7,0);
-  Script_UndefinedParameterTy(globalData_0057bbd0,localValue_14c,localValue_50,unsignedValue1);
+  ParamTable_Add(globalData_0057bbd0,localValue_14c,localValue_50,unsignedValue1);
   return;
 }

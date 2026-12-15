@@ -21,9 +21,9 @@ void MenuManager_PopScreen(uint32_t *parameter1,int32_t parameter2,uint32_t para
   uint8_t **unsignedPointerPointer2;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  integerValue1 = Script_GetArg(parameter3,0);
+  integerValue1 = Script_GetArgInt(parameter3,0);
   if (integerValue1 != 0) {
-    Menu_UpdateLanguage(parameter2);
+    MenuManager_ApplyLanguage(parameter2);
   }
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;
   integerValue1 = *(int32_t *)(parameter2 + 0x27e8) + -1;

@@ -23,18 +23,18 @@ void CockpitShield_Init(void)
   uint16_t extraOutputRegister;
   uint16_t extraOutputRegister;
 
-  unsignedValue1 = MagicObj_GetTypeId(0,0);
-  unsignedValue1 = TaskType_Register(string_CockpitShield_0053bfec,0x140,unsignedValue1);
+  unsignedValue1 = MagicObj_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_CockpitShield_0053bfec,0x140,unsignedValue1);
   _globalData_0057bd5c = ((uint32_t)(((uint64_t)(globalData_0057bd5c_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
   QTask_RemoveEventCallback(unsignedValue1,0,VehiclePhysics_ProcessVirModelsnotavai);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd5c) & 0xFFFFULL))),1,CockpitShield_Run);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd5c) & 0xFFFFULL))),2,EditorMagicObj_Delete);
-  unsignedValue1 = MagicObj_GetEventId(CockpitShield_LoadParameters);
+  unsignedValue1 = MagicObj_GetMoveEvent(CockpitShield_LoadParameters);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd5c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = RigidDynCubeObj_GetEvent0(WeatherEnv_InvokeValueSet);
+  unsignedValue1 = RigidDynCubeObj_GetEvent0(Hatch_ParseDef);
   QTask_RemoveEventCallback(_globalData_0057bd5c & 0xffff,unsignedValue1);
-  unsignedValue1 = RigidDynCubeObj_GetEvent1(VehiclePhysics_Invoke2);
+  unsignedValue1 = RigidDynCubeObj_GetEvent1(RocketPod_GetArgSize);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd5c) & 0xFFFFULL))),unsignedValue1);
-  TaskType_Set(string_TASKTYPE_COCKPITSHIELD_0053bfd4,_globalData_0057bd5c & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_COCKPITSHIELD_0053bfd4,_globalData_0057bd5c & 0xffff);
   return;
 }

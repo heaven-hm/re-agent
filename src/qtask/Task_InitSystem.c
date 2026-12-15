@@ -28,8 +28,8 @@ void Task_InitSystem(void)
   }
   globalData_00afa7e0 = 0;
   _globalData_0054f92c = 0;
-  QTask_OnEvent();
-  QTask_Update();
+  TaskEvent_ResetAll();
+  TaskType_ResetAll();
   _globalData_0054ff24 = 0xffffffff;
   _globalData_0054ff28 = 0xffffffff;
   _globalData_0054ff2c = 0xffffffff;
@@ -40,21 +40,21 @@ void Task_InitSystem(void)
     unsignedPointer3 = unsignedPointer3 + 1;
   }
   *(uint16_t *)unsignedPointer3 = 0xffff;
-  globalData_0054f928 = TaskType_Register(string_QTask_00536164,0x20,0x181,0,0);
+  globalData_0054f928 = TaskType_New(string_QTask_00536164,0x20,0x181,0,0);
   unsignedValue1 = Task_GetRootType(0);
-  QTask_CleanupEvents(unsignedValue1);
+  TaskEvent_Set(unsignedValue1);
   unsignedValue1 = Task_GetRootType(1);
-  QTask_ProcessQueue(unsignedValue1);
+  TaskEvent_Set2(unsignedValue1);
   unsignedValue1 = Task_GetRootType(2);
-  QTask_ProcessQueue(unsignedValue1);
+  TaskEvent_Set2(unsignedValue1);
   unsignedValue1 = Task_GetRootType(3);
-  QTask_ProcessQueue(unsignedValue1);
+  TaskEvent_Set2(unsignedValue1);
   unsignedPointer3 = &globalData_00a96ae0;
   for (integerValue2 = 0x17d00; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
     *unsignedPointer3 = 0;
     unsignedPointer3 = unsignedPointer3 + 1;
   }
   Pool_Init(&globalData_00567c38,4,0x17b0,0);
-  TaskType_Set(string_QTASK_TYPE_UNDEFINED_0053614c,0x181);
+  Script_RegisterConstant(string_QTASK_TYPE_UNDEFINED_0053614c,0x181);
   return;
 }

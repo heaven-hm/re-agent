@@ -55,9 +55,9 @@ void Heli_Control(float parameter1,int32_t *parameter2)
     else {
       floatValue2 = *(float *)((int32_t)parameter1 + 0x98);
     }
-    floatValue10 = (long double)Render_ComputeNormals(*(uint32_t *)((int32_t)parameter1 + 0x6c));
+    floatValue10 = (long double)VirModel_GetRadius(*(uint32_t *)((int32_t)parameter1 + 0x6c));
     unsignedValue4 = Game_GetWorld(parameter1,(int32_t)parameter1 + 0x168,(float)(floatValue10 * (long double)floatValue2));
-    WorldObject_CommitTransform(unsignedValue4);
+    DynCube_Move(unsignedValue4);
     *(uint32_t *)(parameter2[1] + 0xc) = 0xbf800000;
     *(uint32_t *)(parameter2[1] + 0x10) = 0xc0000000;
     *(uint32_t *)parameter2[1] = 0;
@@ -82,7 +82,7 @@ void Heli_Control(float parameter1,int32_t *parameter2)
     *(uint32_t *)((int32_t)parameter1 + 0x738) = 0;
     *(uint32_t *)((int32_t)parameter1 + 0x73c) = 0;
     Vehicle_DeleteParts(parameter1);
-    CarGun_ConstructPath(parameter1);
+    Vehicle_NewParts(parameter1);
     stackFloatValue_c = *(float *)((int32_t)parameter1 + 0x180) * *floatPointer1 +
                *(float *)((int32_t)parameter1 + 0x74) * *(float *)((int32_t)parameter1 + 0x184) +
                *(float *)((int32_t)parameter1 + 0x78) * *(float *)((int32_t)parameter1 + 0x188);
@@ -112,7 +112,7 @@ void Heli_Control(float parameter1,int32_t *parameter2)
           }
           (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue5;
           globalData_00afa7e0 = globalData_00afa7e0 + 1;
-          unsignedValue5 = MagicObj_GetEventId();
+          unsignedValue5 = MagicObj_GetMoveEvent();
           if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer8[7]] !=
               (CodePointer *)0x0) {
             (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer8[7]])
@@ -125,7 +125,7 @@ void Heli_Control(float parameter1,int32_t *parameter2)
     }
   }
   if (0 < *parameter2) {
-    VehicleChild_Dispatch(parameter1);
+    Vehicle_RunParts(parameter1);
     Heli_Move(parameter1);
   }
   return;

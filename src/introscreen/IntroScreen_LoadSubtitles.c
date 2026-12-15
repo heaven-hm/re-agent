@@ -19,12 +19,12 @@ uint32_t IntroScreen_LoadSubtitles(uint32_t parameter1,uint32_t parameter2)
 {
   int32_t integerValue1;
 
-  Game_DefineOptions(string_MovieSubtitle_RegisterFont_00539508,MovieSubtitle_RegisterFont,parameter1,0);
-  Game_DefineOptions(string_MovieSubtitle_RegisterText_005394ec,MovieSubtitle_RegisterText,parameter1,0);
-  integerValue1 = Qvm_Load(parameter2);
+  Script_RegisterFunction(string_MovieSubtitle_RegisterFont_00539508,MovieSubtitle_RegisterFont,parameter1,0);
+  Script_RegisterFunction(string_MovieSubtitle_RegisterText_005394ec,MovieSubtitle_RegisterText,parameter1,0);
+  integerValue1 = Script_Load(parameter2);
   if (integerValue1 != 0) {
-    Qvm_Execute(integerValue1);
-    Qvm_Cleanup(integerValue1);
+    Script_Run(integerValue1);
+    Script_Free(integerValue1);
   }
   Script_UnregisterSymbol(string_MovieSubtitle_RegisterFont_00539508);
   Script_UnregisterSymbol(string_MovieSubtitle_RegisterText_005394ec);

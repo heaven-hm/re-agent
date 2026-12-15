@@ -26,9 +26,9 @@ int32_t SplineObjSegment_New (uint32_t parameter1,uint32_t parameter2,double *pa
   double localValue_10;
   double localValue_8;
 
-  integerValue1 = Object_Create(parameter1,globalData_00a5e3f4,0);
-  unsignedValue2 = DynObj_Missing(parameter11);
-  RigidDynCubeObj_Init_004C5710(parameter2,integerValue1,unsignedValue2);
+  integerValue1 = Task_New(parameter1,globalData_00a5e3f4,0);
+  unsignedValue2 = VirModel_Find(parameter11);
+  RigidDynCubeObj_Init(parameter2,integerValue1,unsignedValue2);
   *(uint32_t *)(integerValue1 + 0x70) = 0x3f800000;
   *(uint32_t *)(integerValue1 + 0x80) = 0x3f800000;
   *(uint32_t *)(integerValue1 + 0x90) = 0x3f800000;
@@ -58,13 +58,13 @@ int32_t SplineObjSegment_New (uint32_t parameter1,uint32_t parameter2,double *pa
   localValue_18 = (*parameter3 + *parameter4) * 0.5;
   localValue_10 = (parameter3[1] + parameter4[1]) * 0.5;
   localValue_8 = (parameter3[2] + parameter4[2]) * 0.5;
-  floatValue5 = (long double)Vec3_Distance(parameter3,parameter4);
+  floatValue5 = (long double)Vec3d_Distance(parameter3,parameter4);
   DynCube_Add(parameter2,integerValue1,&localValue_18,(float)floatValue5,1);
   if ((*(int32_t *)parameter3 == 0) && (*(int32_t *)((int32_t)parameter3 + 4) == -0x3eec0d22)) {
     *(uint32_t *)parameter3 = 0;
     *(uint32_t *)((int32_t)parameter3 + 4) = 0xc113f2de;
   }
-  SplineObjSegment_Setup_004E4530
+  SplineObjSegment_Setup
             (integerValue1,parameter3,parameter4,parameter5,parameter6,parameter7,parameter8,parameter9,parameter10,parameter11);
   return integerValue1;
 }

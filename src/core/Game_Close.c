@@ -19,21 +19,21 @@ void Game_Close(void)
 {
   uint16_t extraOutputRegister;
 
-  QTask_InitContext(globalData_0053954d);
-  QTask_InitContext(globalData_00539547);
-  QTask_InitContext(globalData_00539548);
-  QTask_InitContext(globalData_00539549);
-  QTask_InitContext(globalData_0053954a);
-  QTask_InitContext(globalData_0053954b);
-  QTask_InitContext(globalData_0053954c);
-  QTask_InitContext(globalData_00539546);
-  QTask_InitContext(globalData_00539545);
-  QTask_InitContext(globalData_00539544);
-  QTask_InitContext(globalData_00539543);
-  QTask_InitContext(globalData_00539542);
-  QTask_InitContext(globalData_00539541);
-  QTask_InitContext(globalData_00539540);
-  QTask_InitContext(globalData_0053954e);
+  TaskEvent_Free(globalData_0053954d);
+  TaskEvent_Free(globalData_00539547);
+  TaskEvent_Free(globalData_00539548);
+  TaskEvent_Free(globalData_00539549);
+  TaskEvent_Free(globalData_0053954a);
+  TaskEvent_Free(globalData_0053954b);
+  TaskEvent_Free(globalData_0053954c);
+  TaskEvent_Free(globalData_00539546);
+  TaskEvent_Free(globalData_00539545);
+  TaskEvent_Free(globalData_00539544);
+  TaskEvent_Free(globalData_00539543);
+  TaskEvent_Free(globalData_00539542);
+  TaskEvent_Free(globalData_00539541);
+  TaskEvent_Free(globalData_00539540);
+  TaskEvent_Free(globalData_0053954e);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057b1a2) & 0xFFFFULL))));
   QTaskList_Free(globalData_0057ba9c);
   QTaskList_Free(globalData_0057baa0);

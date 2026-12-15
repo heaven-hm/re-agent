@@ -47,7 +47,7 @@ void SplineObjWaypoint_Delete(int32_t parameter1)
       unsignedValue6 = 1;
     }
     unsignedValue2 = *(uint32_t *)(integerValue1 + 0x20);
-    SplineObjSegment_Setup_004E4530
+    SplineObjSegment_Setup
               (*(uint32_t *)(integerValue3 + 0xf0),integerValue4 + 0xf8,integerValue3 + 0xf8,integerValue4 + 0x110,integerValue3 + 0x110,
                unsignedValue6,((uint32_t)(((uint64_t)((int3)((uint32_t)unsignedValue2 >> 8)) << 8) | ((uint64_t)(*(uint8_t *)(integerValue3 + 0x1a4)) & 0xFFULL))),
                *(uint32_t *)(integerValue3 + 0x198),unsignedValue2,integerValue3 + 0x188);

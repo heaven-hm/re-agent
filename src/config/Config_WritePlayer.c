@@ -26,9 +26,9 @@ void Config_WritePlayer(uint32_t parameter1,int32_t parameter2)
   unsignedValue1 = Game_DataSymbolLoad(localValue_100,string_s_d_00538358,"GOActiveMission",
                               *(uint32_t *)(&globalData_00bc28e8 + parameter2 * 0x564));
   File_Write(parameter1,localValue_100,unsignedValue1);
-  KEY_A(parameter1,parameter2);
-  Config_Gogfxdisp(parameter1,parameter2);
-  Config_English(parameter1,parameter2);
-  Config_Gosoundspeech(parameter1,parameter2);
+  Config_WriteInput(parameter1,parameter2);
+  Config_WriteGfx(parameter1,parameter2);
+  Config_WriteGame(parameter1,parameter2);
+  Config_WriteSound(parameter1,parameter2);
   return;
 }

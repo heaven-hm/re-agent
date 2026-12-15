@@ -67,10 +67,10 @@ void MenuScreen_DrawFrame(int32_t parameter1)
   float localValue_24 [9];
 
   integerValue7 = *(int32_t *)(parameter1 + 0x9c);
-  integerValue5 = Display_GetActiveMode();
+  integerValue5 = Display_GetMode();
   floatValue1 = (float)((*(int32_t *)(integerValue5 + 8) >> 1) + -0xf0) + (float)*(int32_t *)(parameter1 + 0xa4) + 1.0;
   integerValue5 = *(int32_t *)(parameter1 + 0xa0);
-  integerValue6 = Display_GetActiveMode();
+  integerValue6 = Display_GetMode();
   floatValue2 = (float)((*(int32_t *)(integerValue6 + 8) >> 1) + -0xf0) + (float)*(int32_t *)(parameter1 + 0xa8) + 1.0;
   integerValue6 = MenuManager_GetFade(*(uint32_t *)(parameter1 + 0x44));
   if (1.0 <= (float)integerValue6 * 0.125) {
@@ -80,10 +80,10 @@ void MenuScreen_DrawFrame(int32_t parameter1)
     integerValue6 = MenuManager_GetFade(*(uint32_t *)(parameter1 + 0x44));
     localValue_e4 = (float)integerValue6 * 0.125;
   }
-  integerValue6 = Display_GetActiveMode();
+  integerValue6 = Display_GetMode();
   floatValue3 = (((float)integerValue7 + 1.0) - 320.0) * localValue_e4 + (float)((*(int32_t *)(integerValue6 + 4) >> 1) + -0x140) +
           320.0;
-  integerValue7 = Display_GetActiveMode();
+  integerValue7 = Display_GetMode();
   unsignedPointer8 = &localValue_98;
   globalData_00a84a50 = 0;
   globalData_00a84a58 = 0;

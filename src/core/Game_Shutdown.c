@@ -22,9 +22,9 @@ void Game_Shutdown(void)
 
   integerValue1 = Task_GetCount();
   if (integerValue1 != 0) {
-    unsignedValue2 = Game_GetContext();
+    unsignedValue2 = Flow_Get();
     QTask_FindType(unsignedValue2);
   }
-  Flow_DeleteHandler_00402C40();
+  Modules_Close();
   return;
 }

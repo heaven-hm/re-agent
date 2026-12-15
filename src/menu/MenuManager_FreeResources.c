@@ -51,9 +51,9 @@ void MenuManager_FreeResources(int32_t parameter1)
   integerValue3 = *(int32_t *)(parameter1 + 0x260);
   while (integerValue3 != 0) {
     integerValue1 = *(int32_t *)(integerValue3 + 0x84);
-    Qhash_Init(1);
+    Mem_PushMode(1);
     Mem_Free(integerValue3);
-    Qhash_Reset();
+    Mem_PopMode();
     integerValue3 = integerValue1;
   }
   *(uint16_t *)(parameter1 + 0x2664) = 0;
@@ -61,10 +61,10 @@ void MenuManager_FreeResources(int32_t parameter1)
   *(uint16_t *)(parameter1 + 0x2666) = 0;
   *(uint32_t *)(parameter1 + 0x260) = 0;
   if (*(char *)(parameter1 + 0x26bf) != '\0') {
-    Qhash_Init(1);
+    Mem_PushMode(1);
     Sound_FreeResource(string_LOCAL_menusystem_sound_sounds_re_005399c8);
     *(uint8_t *)(parameter1 + 0x26bf) = 0;
-    Qhash_Reset();
+    Mem_PopMode();
   }
   if (*(int32_t *)(parameter1 + 0x1d4) != 0) {
     Resource_Flush(*(int32_t *)(parameter1 + 0x1d4));

@@ -21,23 +21,23 @@ void Gun_Setup(int32_t parameter1)
   int32_t integerValue2;
   uint32_t unsignedValue3;
 
-  unsignedValue3 = Qtask_GetList(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue3);
+  unsignedValue3 = Camera_GetListeners(parameter1);
+  QTaskList_Remove(unsignedValue3);
   Gun_RemoveFromWorld(parameter1);
   if (**(int32_t **)(parameter1 + 0x130) != 0) {
     GunShot_Release(**(int32_t **)(parameter1 + 0x130),1);
   }
-  Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x130));
+  TaskRef_Remove(*(uint32_t *)(parameter1 + 0x130));
   pointerValue1 = *(int32_t **)(parameter1 + 0x194);
   if (pointerValue1 != (int32_t *)0x0) {
     integerValue2 = *pointerValue1;
-    Qtask_UpdateList(pointerValue1);
+    TaskRef_Remove(pointerValue1);
     if (integerValue2 != 0) {
       QTask_FindType(integerValue2);
     }
   }
   if (*(int32_t *)(parameter1 + 400) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 400));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 400));
   }
   QTask_FindType(*(uint32_t *)(parameter1 + 0xe8));
   return;

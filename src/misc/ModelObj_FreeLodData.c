@@ -20,9 +20,9 @@ void ModelObj_FreeLodData(int32_t *parameter1)
   char characterValue1;
   int32_t integerValue2;
 
-  characterValue1 = QHash_ValueGet();
+  characterValue1 = Mem_GetMode();
   if (characterValue1 == '\0') {
-    QHash_ValueSet();
+    Mem_SetDefaultMode();
   }
   integerValue2 = 5;
   do {

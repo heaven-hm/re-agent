@@ -23,12 +23,12 @@ void QCube_RunTaskList(int32_t parameter1)
   for (; parameter1 != 0; parameter1 = *(int32_t *)(parameter1 + 0x58)) {
     codePointer1 = *(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c) * 4);
     if (codePointer1 != (CodePointer *)0x0) {
-      unsignedValue2 = Qtask_GetCallbackData(parameter1);
+      unsignedValue2 = QObj_GetRenderData(parameter1);
       (*codePointer1)(parameter1,unsignedValue2);
     }
     codePointer1 = *(CodePointer **)(&globalData_00a988e0 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c) * 4);
     if (codePointer1 != (CodePointer *)0x0) {
-      unsignedValue2 = Qtask_GetCallbackData(parameter1);
+      unsignedValue2 = QObj_GetRenderData(parameter1);
       (*codePointer1)(parameter1,unsignedValue2);
     }
   }

@@ -46,7 +46,7 @@ int32_t Lzss_AddString(int32_t parameter1,int32_t parameter2,uint32_t parameter3
       unsignedValue6 = unsignedValue6 + 1;
     } while (integerValue8 < 0x82);
     if ((stackIntegerValue_8 <= integerValue8) && (*parameter4 = shortValue1, stackIntegerValue_8 = integerValue8, 0x81 < integerValue8)) {
-      Particle_FadeParticles(parameter1,shortValue1,parameter3);
+      Lzss_ReplaceNode(parameter1,shortValue1,parameter3);
       return integerValue8;
     }
     if ((int32_t)(unsignedValue2 - unsignedValue7) < 0) {

@@ -19,7 +19,7 @@ void ModelLODSettings_Delete(int32_t parameter1)
 {
   int32_t integerValue1;
 
-  integerValue1 = DynObj_Missing(parameter1 + 0x20);
+  integerValue1 = VirModel_Find(parameter1 + 0x20);
   if (integerValue1 != 0) {
     *(uint32_t *)(integerValue1 + 0x24) = 0;
   }

@@ -22,7 +22,7 @@ uint32_t * Asm_AddLabelRef(uint32_t parameter1,uint32_t parameter2)
 
   integerValue1 = Asm_FindLabel(parameter1,parameter2);
   if (integerValue1 == 0) {
-    integerValue1 = Sys_DuplicateLabelS(parameter1,parameter2);
+    integerValue1 = Asm_DefineLabel(parameter1,parameter2);
   }
   unsignedPointer2 = (uint32_t *)Mem_Alloc(0x10,4);
   unsignedPointer2[1] = 0;

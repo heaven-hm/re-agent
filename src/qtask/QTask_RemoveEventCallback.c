@@ -39,7 +39,7 @@ void QTask_RemoveEventCallback(uint16_t parameter1,uint32_t parameter2,uint32_t 
     unsignedPointer3 = unsignedPointer3 + 0x18;
     integerValue1 = integerValue1 + 1;
   } while ((int32_t)unsignedPointer3 < 0xafa6e8);
-  QTask_DeleteTask();
+  TaskType_UpdateMasks();
   globalData_00567c6c = globalData_00567c6c + -1;
   return;
 }

@@ -17,6 +17,6 @@
 
 void AIDetection_Add(uint32_t parameter1)
 {
-  DynObj_QtasklistIsFull(globalData_005c8ac0,parameter1);
+  QTaskList_Add(globalData_005c8ac0,parameter1);
   return;
 }

@@ -19,7 +19,7 @@ void RotatingObject_Delete(int32_t parameter1)
 {
   DynCube_Remove(*(uint32_t *)(parameter1 + 0x68),parameter1);
   if (*(int32_t *)(parameter1 + 0x1a0) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x1a0));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x1a0));
   }
   if (*(int32_t *)(parameter1 + 0x1a4) != 0) {
     QTaskList_Free(*(int32_t *)(parameter1 + 0x1a4));

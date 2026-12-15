@@ -22,7 +22,7 @@ void MenuManager_AddItems(int32_t parameter1,int32_t parameter2)
   int32_t *pointerValue3;
 
   unsignedValue2 = MenuWindow_GetType();
-  characterValue1 = TaskType_IsDerivedFrom(*(uint16_t *)(parameter2 + 0x1c),unsignedValue2);
+  characterValue1 = TaskType_IsA(*(uint16_t *)(parameter2 + 0x1c),unsignedValue2);
   if ((characterValue1 != '\0') && (*(char *)(parameter2 + 0x4c) != '\0')) {
     *(int32_t *)(parameter1 + 0x3c + *(int32_t *)(parameter1 + 0xbc) * 4) = parameter2;
     *(int32_t *)(parameter1 + 0xbc) = *(int32_t *)(parameter1 + 0xbc) + 1;

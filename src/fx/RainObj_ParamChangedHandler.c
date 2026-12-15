@@ -58,7 +58,7 @@ label_004f7fde:
   DynCube_ListAdd(globalData_00a44344,parameter1,0);
   *(uint32_t *)(parameter1 + 0x2cb0) = 1;
   globalData_00a76c9c = globalData_00a76c9c + 0x4290;
-  Script_Isexists(parameter1 + 0x2cb8,parameter1);
+  VarString_Bind(parameter1 + 0x2cb8,parameter1);
   RainObj_PlaceCells(parameter1);
   *(uint32_t *)(parameter1 + 0x2d08) = 0;
   return;

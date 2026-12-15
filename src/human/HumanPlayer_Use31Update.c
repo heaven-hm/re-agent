@@ -60,7 +60,7 @@ label_0040c5fa:
   Human_UnfreezeView(parameter2);
   Human_EndUse(parameter2);
   Human_SetClimbObject(parameter2,0);
-  Human_ViewCam(parameter2,1);
+  HumanViewCam(parameter2,1);
   HumanPlayer_ClearFlagD68(parameter2);
   Human_ClearExactMotion(parameter2);
   *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);

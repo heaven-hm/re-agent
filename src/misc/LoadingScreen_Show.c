@@ -36,7 +36,7 @@ uint32_t * LoadingScreen_Show(uint32_t parameter1)
   uint32_t localValue_4;
 
   unsignedPointer1 = (uint32_t *)Mem_Alloc(0x1c,4);
-  integerValue2 = Display_GetActiveMode();
+  integerValue2 = Display_GetMode();
   unsignedPointer1[1] = 0;
   *unsignedPointer1 = parameter1;
   unsignedPointer1[2] = (*(int32_t *)(integerValue2 + 4) + -0x280) / 2 + 0x28;

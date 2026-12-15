@@ -40,7 +40,7 @@ void Lzss_Compress(uint32_t parameter1,int32_t parameter2,uint32_t *parameter3,u
     stackUnsignedPointer_10 = stackUnsignedPointer_10 + 1;
     parameter3 = (uint32_t *)((int32_t)parameter3 + 1);
   } while ((int32_t)parameter3 < 0x82);
-  Particle_Render3DSprites(unsignedValue3,1);
+  Lzss_InitTree(unsignedValue3,1);
   integerValue5 = 0;
   stackUnsignedValue_8 = 0;
   integerValue2 = stackIntegerValue_4;

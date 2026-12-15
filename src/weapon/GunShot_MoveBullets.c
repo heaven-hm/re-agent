@@ -229,25 +229,25 @@ void GunShot_MoveBullets(int32_t parameter1)
 label_0047ba93:
                 unsignedValue3 = Game_GetRandom(6);
                 integerValue7 = Random_Int(unsignedValue3);
-                unsignedValue3 = Script_FormatString(integerValue7 * 0x20 + 0x154 + integerValue6);
+                unsignedValue3 = Level_GetDynamic(integerValue7 * 0x20 + 0x154 + integerValue6);
                 integerValue7 = Sound_Play(unsignedValue3);
                 if (integerValue7 != 0) {
                   Sound_SetPos(integerValue7,&stackDoubleValue_64c);
                 }
                 GunShot_PlayRicochet(&stackDoubleValue_64c);
-                globalData_00540838 = Frames_GetUpdateCounter();
+                globalData_00540838 = Flow_GetFrames();
                 unsignedValue3 = Game_GetRandom(6);
                 integerValue7 = Random_Int(unsignedValue3);
                 globalData_005be3d8 = integerValue7 + 6;
               }
               else {
-                integerValue7 = Frames_GetUpdateCounter();
+                integerValue7 = Flow_GetFrames();
                 if (integerValue7 - globalData_00540838 < 0) {
-                  integerValue7 = Frames_GetUpdateCounter();
+                  integerValue7 = Flow_GetFrames();
                   integerValue5 = globalData_00540838;
                 }
                 else {
-                  integerValue5 = Frames_GetUpdateCounter();
+                  integerValue5 = Flow_GetFrames();
                   integerValue7 = globalData_00540838;
                 }
                 if (globalData_005be3d8 < integerValue5 - integerValue7) goto label_0047ba93;
@@ -421,7 +421,7 @@ label_0047bddc:
 label_0047c2a2:
             unsignedValue3 = 0;
           }
-          HumanPlayer_HandleInput
+          GameMaterial_Impact
                     (((uint32_t)(((uint64_t)((int16_t)((uint32_t)(floatPointer11 + 0xc) >> 0x10)) << 16) | ((uint64_t)(*(uint16_t *)(floatPointer11 + -0x12)) & 0xFFFFULL))),floatPointer11[-0x11],floatPointer11 + -0x10,unsignedValue3
                      ,floatPointer11 + 0xc);
           integerValue6 = integerValue6 + 1;

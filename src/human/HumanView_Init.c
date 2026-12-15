@@ -28,15 +28,15 @@ void HumanView_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = BoneDynCubeObj_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_HumanView_0053f4d8,0x328,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_HumanView_0053f4d8,0x328,unsignedValue1);
   globalData_005bdc40 = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,0,HumanView_CreateHandler);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),1,SubLevel_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),2,HumanView_LoadParameters);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),2,HumanView_DeleteHandler);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),4,HumanView_Setup);
-  unsignedValue1 = World_GetEvent1(HumanView_Process);
+  unsignedValue1 = World_GetEvent1(HumanView_LeaveWorldHandler);
   QTask_RemoveEventCallback(globalData_005bdc40,unsignedValue1);
-  unsignedValue1 = World_GetEvent0(HumanAI_Invoke005011);
+  unsignedValue1 = World_GetEvent0(HumanView_JoinWorldHandler);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),unsignedValue1);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),7,0);
   unsignedValue1 = Game_GetEvent7(Task_FalseHandler);
@@ -45,7 +45,7 @@ void HumanView_Init(void)
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Game_GetEvent13(Task_FalseHandler);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = AIDetection_GetEvent0(PickupTrigger_ProcessDeathZone);
+  unsignedValue1 = AIDetection_GetEvent0(HumanAttach_Detect);
   QTask_RemoveEventCallback(globalData_005bdc40,unsignedValue1);
   unsignedValue1 = Sound_GetInfoEvent(HumanView_SoundInfoHandler);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),unsignedValue1);

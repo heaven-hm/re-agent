@@ -26,7 +26,7 @@ uint32_t HumanCamera_HasKiller(int32_t parameter1)
   if (*(int32_t **)(parameter1 + 0x68) != (int32_t *)0x0) {
     integerValue1 = **(int32_t **)(parameter1 + 0x68);
     unsignedValue4 = HumanPlayer_GetType();
-    characterValue3 = TaskType_IsDerivedFrom(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(integerValue1 + 0x1c)) & 0xFFFFULL))),unsignedValue4);
+    characterValue3 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(integerValue1 + 0x1c)) & 0xFFFFULL))),unsignedValue4);
     if (((characterValue3 != '\0') && (pointerValue2 = *(int32_t **)(integerValue1 + 0xde8), pointerValue2 != (int32_t *)0x0)) &&
        (*pointerValue2 != 0)) {
       return 1;

@@ -19,7 +19,7 @@ void SoundSysMicrophone_Shutdown(void)
 {
   uint16_t extraOutputRegister;
 
-  QTask_InitContext(globalData_0054db6a);
+  TaskEvent_Free(globalData_0054db6a);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054db68) & 0xFFFFULL))));
   return;
 }

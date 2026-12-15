@@ -24,7 +24,7 @@ void Gun_DropHandler(int32_t parameter1,uint32_t *parameter2)
   integerValue1 = Game_GetTaskList2();
   pointerValue2 = (int32_t *)Game_GetTaskList2();
   if (*pointerValue2 < *(int32_t *)(integerValue1 + 4)) {
-    unsignedValue3 = Script_FormatString(parameter1 + 0x20,parameter1 + 0x70,*(uint32_t *)(parameter1 + 0x100),
+    unsignedValue3 = Level_GetDynamic(parameter1 + 0x20,parameter1 + 0x70,*(uint32_t *)(parameter1 + 0x100),
                                 *(uint32_t *)(parameter1 + 0x144));
     unsignedValue3 = GunPickup_New(unsignedValue3);
     *parameter2 = unsignedValue3;

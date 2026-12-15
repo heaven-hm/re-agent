@@ -20,6 +20,6 @@ void AnimTrigger_Init(void)
   globalData_0054db80 = QTask_UnableToAllocateEven(0);
   globalData_0054db81 = QTask_UnableToAllocateEven(0);
   globalData_0054db82 = QTask_UnableToAllocateEven(0);
-  Game_DefineOptions(string_DefineAnimTrigger_0054db84,DefineAnimTrigger,0,0xffffffff);
+  Script_RegisterFunction(string_DefineAnimTrigger_0054db84,DefineAnimTrigger,0,0xffffffff);
   return;
 }

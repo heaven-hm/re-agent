@@ -25,7 +25,7 @@ void AlarmLight_Create(int32_t parameter1)
   uint32_t *unsignedPointer6;
   long double floatValue7;
 
-  RigidDynCubeObj_Init_004C5710(globalData_00a44344,parameter1,0);
+  RigidDynCubeObj_Init(globalData_00a44344,parameter1,0);
   *(uint32_t *)(parameter1 + 0xf8) = 0;
   *(uint32_t *)(parameter1 + 0x100) = 0;
   *(uint32_t *)(parameter1 + 0xf0) = 0;
@@ -49,7 +49,7 @@ void AlarmLight_Create(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue7 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),1);
+  floatValue7 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),1);
   DynCube_Add(globalData_00a44344,parameter1,(uint32_t *)(parameter1 + 0xf0),(float)(floatValue7 * (long double)floatValue1));
   unsignedValue2 = DynCubeObj_GetPosition(parameter1);
   Sector_AddObject(*(uint32_t *)(parameter1 + 0x68),parameter1,unsignedValue2);
@@ -90,6 +90,6 @@ void AlarmLight_Create(int32_t parameter1)
   VarString_Init(parameter1 + 0x1a4);
   *(uint32_t *)(parameter1 + 500) = 0;
   unsignedValue2 = Game_GetTaskList3(parameter1);
-  DynObj_QtasklistIsFull(unsignedValue2);
+  QTaskList_Add(unsignedValue2);
   return;
 }

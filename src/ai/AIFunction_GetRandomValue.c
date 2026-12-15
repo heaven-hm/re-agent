@@ -27,7 +27,7 @@ void AIFunction_GetRandomValue(uint32_t *parameter1,uint32_t parameter2,uint32_t
   double stackDoubleValue_10;
   uint8_t *stackUnsignedPointer_8;
 
-  floatValue4 = (long double)Profile_ValueSet(parameter3,0);
+  floatValue4 = (long double)Script_GetArgReal(parameter3,0);
   unsignedValue1 = Game_GetRandom();
   floatValue5 = (long double)Random_Float(unsignedValue1);
   stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(floatValue5 * (long double)(float)floatValue4);

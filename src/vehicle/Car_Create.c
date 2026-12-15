@@ -21,6 +21,6 @@ void Car_Create(uint32_t parameter1)
 
   Car_Reset(parameter1);
   unsignedValue1 = Game_GetTaskList3(parameter1);
-  DynObj_QtasklistIsFull(unsignedValue1);
+  QTaskList_Add(unsignedValue1);
   return;
 }

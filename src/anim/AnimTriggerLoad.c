@@ -17,6 +17,6 @@
 
 void AnimTriggerLoad(uint32_t parameter1)
 {
-  Sys_IllegalDeviceNameInP(parameter1,SoundSysMicrophone_OnTick,0);
+  File_ScanDir(parameter1,SoundSysMicrophone_OnTick,0);
   return;
 }

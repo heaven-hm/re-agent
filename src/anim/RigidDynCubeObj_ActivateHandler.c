@@ -41,7 +41,7 @@ void RigidDynCubeObj_ActivateHandler(int32_t parameter1,int32_t *parameter2)
     else {
       floatValue1 = *(float *)(parameter1 + 0x98);
     }
-    floatValue5 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),parameter2[2]);
+    floatValue5 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),parameter2[2]);
     DynCube_Add(parameter2[1],parameter1,parameter1 + 0x20,(float)(floatValue5 * (long double)floatValue1));
   }
   unsignedPointer4 = *(uint32_t **)(parameter1 + 8);

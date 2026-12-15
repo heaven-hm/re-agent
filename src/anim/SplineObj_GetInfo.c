@@ -57,7 +57,7 @@ void SplineObj_GetInfo(uint32_t parameter1,uint32_t *parameter2)
     else {
       floatValue1 = *(float *)(integerValue2 + 0x98);
     }
-    floatValue6 = (long double)Render_ComputeNormals(*(uint32_t *)(integerValue2 + 0x6c));
+    floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(integerValue2 + 0x6c));
     parameter2[0x13] = (float)(floatValue6 * (long double)floatValue1);
   }
   parameter2[6] = 0;

@@ -23,16 +23,16 @@ void Particle_TriggerMuzzleFlash(int32_t parameter1,uint32_t parameter2)
   integerValue1 = parameter1 + (int16_t)parameter2 * 6;
   if (*(int16_t *)(parameter1 + (int16_t)parameter2 * 6) != 0) {
     if (*(int16_t *)(integerValue1 + 4) == 0) {
-      Particle_RenderTrails(parameter1,parameter2,*(uint16_t *)(integerValue1 + 2));
+      Lzss_ContractNode(parameter1,parameter2,*(uint16_t *)(integerValue1 + 2));
       return;
     }
     if (*(int16_t *)(integerValue1 + 2) == 0) {
-      Particle_RenderTrails(parameter1,parameter2,*(int16_t *)(integerValue1 + 4));
+      Lzss_ContractNode(parameter1,parameter2,*(int16_t *)(integerValue1 + 4));
       return;
     }
-    unsignedValue2 = Particle_ResetEmitters(parameter1,parameter2);
+    unsignedValue2 = Lzss_FindNextNode(parameter1,parameter2);
     Particle_TriggerMuzzleFlash(parameter1,unsignedValue2);
-    Particle_FadeParticles(parameter1,parameter2,unsignedValue2);
+    Lzss_ReplaceNode(parameter1,parameter2,unsignedValue2);
   }
   return;
 }

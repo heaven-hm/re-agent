@@ -28,7 +28,7 @@ void GunHolder_Changed(int32_t parameter1)
   uint32_t *unsignedPointer9;
   long double floatValue10;
 
-  unsignedValue4 = DynObj_Missing(parameter1 + 0x25d8);
+  unsignedValue4 = VirModel_Find(parameter1 + 0x25d8);
   RigidDynCubeObj_SetModel(parameter1,unsignedValue4);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
@@ -47,9 +47,9 @@ void GunHolder_Changed(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue10 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue10 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue4 = Game_GetWorld(parameter1,parameter1 + 0x2598,(float)(floatValue10 * (long double)floatValue1));
-  WorldObject_CommitTransform(unsignedValue4);
+  DynCube_Move(unsignedValue4);
   integerValue2 = *(int32_t *)(parameter1 + 0xe8);
   unsignedPointer7 = (uint32_t *)(parameter1 + 0x25b0);
   unsignedPointer9 = (uint32_t *)(parameter1 + 0x70);
@@ -61,9 +61,9 @@ void GunHolder_Changed(int32_t parameter1)
   if (integerValue2 != 0) {
     QTask_FindType(integerValue2);
   }
-  unsignedValue4 = CarGun_Create(0,parameter1);
+  unsignedValue4 = MagicObjContainer_New(0,parameter1);
   *(uint32_t *)(parameter1 + 0xe8) = unsignedValue4;
-  Car_GunCreate(unsignedValue4,parameter1,parameter1);
+  RigidDynCubeObj_CreateMagicObjs(unsignedValue4,parameter1,parameter1);
   unsignedPointer8 = *(uint32_t **)(*(int32_t *)(parameter1 + 0xe8) + 8);
   if ((*unsignedPointer8 != 0) && (unsignedPointer8 != (uint32_t *)0x0)) {
     do {
@@ -85,8 +85,8 @@ void GunHolder_Changed(int32_t parameter1)
       unsignedPointer8 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
     } while (unsignedPointer8 != (uint32_t *)0x0);
   }
-  Script_Isexists(parameter1 + 0x25f4,parameter1);
-  Script_Isexists(parameter1 + 0x2644,parameter1);
+  VarString_Bind(parameter1 + 0x25f4,parameter1);
+  VarString_Bind(parameter1 + 0x2644,parameter1);
   *(double *)(parameter1 + 0x130) = (double)(*(float *)(parameter1 + 0x25e8) * 0.017453292);
   *(double *)(parameter1 + 0x138) = (double)(*(float *)(parameter1 + 0x25ec) * 0.017453292);
   *(double *)(parameter1 + 0x140) = (double)(*(float *)(parameter1 + 0x25f0) * 4096.0);

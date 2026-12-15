@@ -43,7 +43,7 @@ void Human_GunshotHandler(int32_t parameter1,uint32_t *parameter2)
     }
     if (integerValue3 != 0) {
       unsignedValue2 = Human_GetType();
-      characterValue1 = TaskType_IsDerivedFrom(*(uint16_t *)(integerValue3 + 0x1c),unsignedValue2);
+      characterValue1 = TaskType_IsA(*(uint16_t *)(integerValue3 + 0x1c),unsignedValue2);
       if (characterValue1 != '\0') {
         integerValue6 = *(int32_t *)(integerValue3 + 0xfc);
       }
@@ -64,7 +64,7 @@ void Human_GunshotHandler(int32_t parameter1,uint32_t *parameter2)
   if (0 < stackIntegerValue_338) {
     unsignedPointer5 = stackArray_300;
     do {
-      characterValue1 = Human_IsActivePlayer(parameter1);
+      characterValue1 = Human_IsPlayer(parameter1);
       if (characterValue1 == '\0') {
         stackUnsignedValue_320 = *parameter2;
         stackUnsignedValue_334 = 0x14;
@@ -81,16 +81,16 @@ void Human_GunshotHandler(int32_t parameter1,uint32_t *parameter2)
             stackUnsignedValue_330 = Human_GetTeam(stackIntegerValue_31c);
           }
         }
-        AI_EventBroadcast(&stackUnsignedValue_334);
+        HumanAI_Broadcast(&stackUnsignedValue_334);
       }
       else {
-        integerValue3 = Frames_GetUpdateCounter();
+        integerValue3 = Flow_GetFrames();
         if (*(int32_t *)(parameter1 + 0x848) < integerValue3) {
           integerValue3 = Sound_Play(parameter1,string_gunshotmiss_0053f420);
           if (integerValue3 != 0) {
             Sound_SetPos(integerValue3,unsignedPointer5);
           }
-          integerValue3 = Frames_GetUpdateCounter();
+          integerValue3 = Flow_GetFrames();
           *(int32_t *)(parameter1 + 0x848) = integerValue3 + 5;
         }
       }

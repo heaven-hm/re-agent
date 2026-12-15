@@ -26,18 +26,18 @@ void ComputerLimit_Open(void)
   uint8_t localValue_8 [8];
 
   unsignedValue1 = RigidDynCubeObj_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_DefineComputerLimit_0053f550,0x40,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_DefineComputerLimit_0053f550,0x40,unsignedValue1);
   globalData_005bdc60 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,ComputerObjective_Define);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc60) & 0xFFFFULL))),2,ComputerObjective_Init);
-  unsignedValue1 = Param_GetTableEvent(ComputerObjective_SetState);
+  QTask_RemoveEventCallback(unsignedValue1,0,ComputerLimit_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc60) & 0xFFFFULL))),2,ComputerLimit_Delete);
+  unsignedValue1 = Param_GetTableEvent(ComputerLimit_GetParams);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc60) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(AIGraph_LoadParameters);
+  unsignedValue1 = Param_GetChangedEvent(Task_Nothing);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc60) & 0xFFFFULL))),unsignedValue1);
   globalData_005bdc5c = ParamTable_New(2);
   unsignedValue1 = Param_ObjectPos(7,0);
-  Script_UndefinedParameterTy(globalData_005bdc5c,localValue_40,localValue_20,unsignedValue1);
+  ParamTable_Add(globalData_005bdc5c,localValue_40,localValue_20,unsignedValue1);
   unsignedValue1 = Param_Real32(7,0);
-  Script_UndefinedParameterTy(globalData_005bdc5c,localValue_40,localValue_8,unsignedValue1);
+  ParamTable_Add(globalData_005bdc5c,localValue_40,localValue_8,unsignedValue1);
   return;
 }

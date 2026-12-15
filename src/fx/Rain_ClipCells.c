@@ -51,9 +51,9 @@ void Rain_ClipCells(int32_t parameter1,double parameter2)
   doublePointer8 = (double *)
            ((*(int32_t *)(parameter1 + 0x5644) + 0x8b + *(int32_t *)(parameter1 + 0x5640) * 0x18) * 0x20 + parameter1
            );
-  integerValue1 = Display_GetActiveMode();
+  integerValue1 = Display_GetMode();
   integerValue1 = *(int32_t *)(integerValue1 + 4);
-  integerValue2 = Display_GetActiveMode();
+  integerValue2 = Display_GetMode();
   integerValue2 = *(int32_t *)(integerValue2 + 8);
   localValue_5c = 10;
   do {

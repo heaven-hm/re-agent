@@ -201,10 +201,10 @@ void Terrain_Draw(uint32_t parameter1,float parameter2)
   _globalData_00a7f860 = 0;
   _globalData_00a7f864 = 0;
   stackFloatPointer_14 = (float *)0x512cf6;
-  integerValue7 = Display_GetActiveMode();
+  integerValue7 = Display_GetMode();
   _globalData_00a7f868 = *(uint32_t *)(integerValue7 + 4);
   stackFloatPointer_14 = (float *)0x512d03;
-  integerValue7 = Display_GetActiveMode();
+  integerValue7 = Display_GetMode();
   _globalData_00a7f86c = *(uint32_t *)(integerValue7 + 8);
   iStack00000070 = (int32_t)(int64_t)ROUND(_globalData_00a7da30 * -255.0);
   _globalData_00a7f870 = globalData_00bcadb4;
@@ -791,13 +791,13 @@ label_0051308b:
                 if (aiStack_168[0] == 0) {
                   ppfStack_1a4 = (float **)0x0;
                   stackUnsignedValue_1ac = 0x513c84;
-                  stackBytePointer_188 = (uint8_t *)Terrain_OutOfTerrainRenderch();
+                  stackBytePointer_188 = (uint8_t *)TerrChunk_Get();
                   aiStack_168[0] = 1;
                 }
                 else {
                   ppfStack_1a4 = (float **)0x1;
                   stackUnsignedValue_1ac = 0x513ca3;
-                  stackBytePointer_188 = (uint8_t *)Terrain_OutOfTerrainRenderch();
+                  stackBytePointer_188 = (uint8_t *)TerrChunk_Get();
                 }
                 stackFloatPointer_170 = &fStack000000a0;
                 floatPointer25 = (float *)((int32_t)stackFloatPointer_16c * 0x10001);
@@ -968,7 +968,7 @@ label_0051308b:
             }
             ppfStack_1a4 = (float **)0x2;
             stackUnsignedValue_1ac = 0x5140bd;
-            stackBytePointer_188 = (uint8_t *)Terrain_OutOfTerrainRenderch();
+            stackBytePointer_188 = (uint8_t *)TerrChunk_Get();
             stackFloatPointer_114 = globalData_00a7f89c;
             floatPointer25 = (float *)((int32_t)stackFloatPointer_158 * 0x10001);
             floatPointer19 = (float *)(stackBytePointer_188 + *(int32_t *)(stackBytePointer_188 + 0x2ee8) * 6 + 8);

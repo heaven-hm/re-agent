@@ -20,7 +20,7 @@ void InputPort_LoadParameters(uint32_t parameter1)
   uint8_t *unsignedPointer1;
   int32_t integerValue2;
 
-  Display_CloseDevice();
+  Keyboard_Update();
   FX_FailedGetMouseStateS();
   Joystick_Poll();
   integerValue2 = 0;

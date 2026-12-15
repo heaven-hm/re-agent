@@ -18,7 +18,7 @@
 void MenuManager_RefreshScreen(int32_t parameter1)
 {
   if (*(int32_t *)(parameter1 + 0x30) != 0) {
-    Menu_PlayMusic(parameter1,*(int32_t *)(parameter1 + 0x30));
+    MenuManager_ArrangeWindow(parameter1,*(int32_t *)(parameter1 + 0x30));
   }
   return;
 }

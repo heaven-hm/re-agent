@@ -58,9 +58,9 @@ void BinocularOverlay_Draw(int32_t parameter1)
   double localValue_90;
   uint8_t localValue_80 [128];
 
-  integerValue8 = Display_GetActiveMode();
+  integerValue8 = Display_GetMode();
   integerValue8 = *(int32_t *)(integerValue8 + 4);
-  integerValue9 = Display_GetActiveMode();
+  integerValue9 = Display_GetMode();
   integerValue9 = *(int32_t *)(integerValue9 + 8);
   localValue_11c = parameter1;
   localValue_118 = *(int32_t *)(parameter1 + 0x14);
@@ -158,7 +158,7 @@ void BinocularOverlay_Draw(int32_t parameter1)
     integerValue21 = parameter1 + 0x138;
     integerValue18 = integerValue12;
     Weapon_CycleFireMode();
-    Weapon_CheckAmmo(integerValue12,localValue_164,floatValue3 * 0.7625,floatValue4 - floatValue1 * 0.009375,floatValue3 * 0.125,0,0,
+    VUMeter_Draw(integerValue12,localValue_164,floatValue3 * 0.7625,floatValue4 - floatValue1 * 0.009375,floatValue3 * 0.125,0,0,
                      integerValue18,integerValue21);
     localValue_164 = floatValue4 + localValue_164;
     integerValue12 = integerValue12 + 0x14;

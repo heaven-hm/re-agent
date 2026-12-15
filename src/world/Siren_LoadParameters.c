@@ -22,7 +22,7 @@ void Siren_LoadParameters(int32_t parameter1)
   long double floatValue3;
   char stackCharacterValue_8;
 
-  unsignedValue1 = FX_TrailUpdate();
+  unsignedValue1 = ExplodeObject_GetType();
   (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue1 & 0xffff) * 4))(parameter1);
   *(uint8_t *)(parameter1 + 0x2d1) = *(uint8_t *)(parameter1 + 0x2d0);
   floatValue3 = (long double)VarString_EvalReal(parameter1 + 0x278,parameter1);

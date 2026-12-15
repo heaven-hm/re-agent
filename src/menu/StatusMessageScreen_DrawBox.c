@@ -64,8 +64,8 @@ void StatusMessageScreen_DrawBox (int32_t parameter1,int32_t parameter2,float pa
   uint32_t localValue_28;
   float afStack_24 [9];
 
-  Display_GetActiveMode();
-  Display_GetActiveMode();
+  Display_GetMode();
+  Display_GetMode();
   floatValue1 = *(float *)(parameter1 + 0x44 + parameter2 * 0x102c);
   parameter1 = parameter1 + parameter2 * 0x102c;
   floatValue2 = *(float *)(parameter1 + 0x48);

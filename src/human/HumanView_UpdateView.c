@@ -41,7 +41,7 @@ void HumanView_UpdateView(int32_t parameter1,float parameter2)
   if (*(char *)(parameter1 + 0x138) == '\0') {
     stackUnsignedPointer_14 = (uint32_t *)(parameter1 + 0x180);
     stackUnsignedValue_18 = 0x464863;
-    characterValue3 = Vec3_IsZero();
+    characterValue3 = Vec3d_IsZero();
     if (characterValue3 != '\0') goto label_00464872;
   }
   parameter2 = 0.0;
@@ -84,7 +84,7 @@ label_00464872:
   unsignedPointer6 = (uint32_t *)(parameter1 + 0x180);
   stackUnsignedValue_18 = 0x4649c2;
   stackUnsignedPointer_14 = unsignedPointer6;
-  characterValue3 = Vec3_IsZero();
+  characterValue3 = Vec3d_IsZero();
   if (characterValue3 == '\0') {
     unsignedPointer5 = unsignedPointer6;
     unsignedPointer7 = stackArray_28;
@@ -93,7 +93,7 @@ label_00464872:
       unsignedPointer5 = unsignedPointer5 + 1;
       unsignedPointer7 = unsignedPointer7 + 1;
     }
-    floatValue8 = (long double)WeaponType_InitType();
+    floatValue8 = (long double)Vec3d_PitchAngle();
     parameter2 = (float)floatValue8;
     unsignedPointer5 = stackArray_28;
     for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
@@ -101,7 +101,7 @@ label_00464872:
       unsignedPointer6 = unsignedPointer6 + 1;
       unsignedPointer5 = unsignedPointer5 + 1;
     }
-    floatValue8 = (long double)WeaponType_GetConfig();
+    floatValue8 = (long double)Vec3d_YawAngle();
     if (-1.5707964 <= parameter2) {
       if (1.5707964 < parameter2) {
         parameter2 = 1.5707964;

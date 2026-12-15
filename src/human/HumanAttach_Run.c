@@ -18,7 +18,7 @@
 void HumanAttach_Run(int32_t parameter1)
 {
   if (*(char *)(parameter1 + 0x138) == '\0') {
-    AnimSound_LoadParameters(parameter1);
+    Debug_Log(parameter1);
     return;
   }
   QTask_FindType();

@@ -21,7 +21,7 @@ void Glass_Touch(int32_t parameter1,int32_t *parameter2)
   if (*(char *)(parameter1 + 0x144) == '\0') {
     *(uint32_t *)(parameter1 + 0x13c) = *(uint32_t *)(parameter1 + 0x140);
     *(uint8_t *)(parameter1 + 0x144) = 1;
-    Env_333333333Glassshatte
+    GlassShatter_SpawnFrom
               (*(uint32_t *)(parameter1 + 0x6c),parameter1 + 0x70,parameter1 + 0x20,*parameter2 + 0x20,
                0x46400000,0x434ccccd);
   }

@@ -30,11 +30,11 @@ void Train_Run(float parameter1)
   int32_t stackIntegerValue_8;
 
   integerValue2 = (int32_t)parameter1;
-  integerValue5 = Frames_GetUpdateCounter();
+  integerValue5 = Flow_GetFrames();
   if (*(int32_t *)((int32_t)parameter1 + 0x888) == integerValue5) {
     return;
   }
-  unsignedValue6 = Frames_GetUpdateCounter();
+  unsignedValue6 = Flow_GetFrames();
   *(uint32_t *)((int32_t)parameter1 + 0x888) = unsignedValue6;
   characterValue4 = VarString_HasExpr((int32_t)parameter1 + 0x890);
   if (characterValue4 != '\0') {

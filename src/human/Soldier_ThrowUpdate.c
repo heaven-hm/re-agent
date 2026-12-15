@@ -80,8 +80,8 @@ void Soldier_ThrowUpdate(int32_t parameter1,int32_t parameter2)
       AI_AimThrow(stackArray_28,stackArray_4c,integerValue4,&stackDoubleValue_40,
                   (float)(floatValue8 * (long double)floatValue1 + (long double)floatValue2));
       unsignedValue7 = WeaponType_Find(*(uint32_t *)(integerValue4 + 0x3e04),stackUnsignedValue_54);
-      unsignedValue7 = Script_FormatString(parameter2,&stackDoubleValue_40,stackArray_28,stackArray_4c,unsignedValue7);
-      Throwable_Create(unsignedValue7);
+      unsignedValue7 = Level_GetDynamic(parameter2,&stackDoubleValue_40,stackArray_28,stackArray_4c,unsignedValue7);
+      Grenade_Throw(unsignedValue7);
       *(uint8_t *)(parameter2 + 0xd18) = 1;
     }
   }

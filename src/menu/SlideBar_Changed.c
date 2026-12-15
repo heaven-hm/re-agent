@@ -35,12 +35,12 @@ void SlideBar_Changed(int32_t parameter1,uint32_t parameter2)
   integerValue4 = parameter1;
   integerValue2 = *(int32_t *)(parameter1 + 0x9c);
   integerValue3 = *(int32_t *)(parameter1 + 0x98);
-  Script_Isexists(parameter1 + 0xb8,parameter1);
-  Script_Isexists(parameter1 + 0x108,parameter1);
-  Script_Isexists(parameter1 + 0x158,parameter1);
+  VarString_Bind(parameter1 + 0xb8,parameter1);
+  VarString_Bind(parameter1 + 0x108,parameter1);
+  VarString_Bind(parameter1 + 0x158,parameter1);
   integerValue11 = parameter1 + 0x1a8;
-  Script_Isexists(integerValue11,parameter1);
-  Script_Isexists(parameter1 + 0x1f8,parameter1);
+  VarString_Bind(integerValue11,parameter1);
+  VarString_Bind(parameter1 + 0x1f8,parameter1);
   characterValue5 = VarString_HasExpr(integerValue11);
   if (characterValue5 == '\0') {
     *(uint32_t *)(parameter1 + 0xa8) = 0x3d4ccccd;

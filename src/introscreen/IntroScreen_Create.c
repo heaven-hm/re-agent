@@ -29,7 +29,7 @@ void IntroScreen_Create(int32_t parameter1,uint32_t *parameter2)
     unsignedValue3 = Resource_Load(string_LANGUAGE_movies_res_005394d8,0);
     *(uint32_t *)(parameter1 + 0x30) = unsignedValue3;
   }
-  integerValue2 = Config_GetActivePlayerProfileRecord();
+  integerValue2 = Profile_GetActive();
   if (integerValue2 != 0) {
     Display_SetPreferredDevice(integerValue2 + 0x11f,integerValue2 + 0x1f);
   }
@@ -40,7 +40,7 @@ void IntroScreen_Create(int32_t parameter1,uint32_t *parameter2)
   *(uint32_t **)(parameter1 + 0x28) = unsignedPointer1;
   unsignedValue3 = *unsignedPointer1;
   *(uint32_t *)(parameter1 + 0x24) = 1;
-  unsignedValue3 = Movie_Open(unsignedValue3,IntroScreen_Update,0);
+  unsignedValue3 = Movie_Open(unsignedValue3,IntroScreen_LoadSubtitles,0);
   *(uint32_t *)(parameter1 + 0x2c) = unsignedValue3;
   return;
 }

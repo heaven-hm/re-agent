@@ -22,10 +22,10 @@ void HumanAI_InvokeQtasklistIsFull(int32_t parameter1)
   uint8_t *unsignedPointer3;
   int32_t integerValue4;
 
-  DynObj_QtasklistIsFull(globalData_005bdc24,parameter1);
+  QTaskList_Add(globalData_005bdc24,parameter1);
   AIDetection_Add(parameter1);
   unsignedValue1 = Game_GetTaskList3(parameter1);
-  DynObj_QtasklistIsFull(unsignedValue1);
+  QTaskList_Add(unsignedValue1);
   HumanCamera_AddHuman(parameter1);
   Human_Reset(parameter1);
   *(uint32_t *)(parameter1 + 0xe0) = 0;
@@ -45,7 +45,7 @@ void HumanAI_InvokeQtasklistIsFull(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x4d4) = 0x3f800000;
   unsignedValue1 = HumanView_New(parameter1);
   *(uint32_t *)(parameter1 + 0x4ec) = unsignedValue1;
-  unsignedValue1 = SoundSys_SetFrequency
+  unsignedValue1 = Shadow_New
                     (parameter1,parameter1 + 2000,parameter1 + 0x7e8,(uint32_t *)(parameter1 + 0x7ec),
                      parameter1 + 0x7f0,parameter1 + 0x7f4,0x4a7a0000,0x44e66666,globalData_005bdb0c + 0x18);
   *(uint32_t *)(parameter1 + 0x808) = 0;

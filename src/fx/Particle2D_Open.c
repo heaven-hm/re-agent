@@ -24,15 +24,15 @@ void Particle2D_Open(void)
   uint16_t extraOutputRegister;
   uint16_t extraOutputRegister;
 
-  globalData_0054e568 = TaskType_Register(string_Particle2DDynCubeObjTask_0054e56c,0x100,globalData_0054875c,0x19,0);
+  globalData_0054e568 = TaskType_New(string_Particle2DDynCubeObjTask_0054e56c,0x100,globalData_0054875c,0x19,0);
   globalData_0054e56a = QTask_UnableToAllocateEven(0);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),0,Particle2D_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),1,
-                     Particle2DDynCubeObjTask_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),2,Particle2DDynCubeObjTask_Setup);
+                     Particle2D_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),2,Particle2D_Delete);
   QTask_RemoveEventCallback
-            (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),4,Particle2DDynCubeObjTask_Process);
-  unsignedValue1 = World_GetEvent0(Particle2DDynCubeObjTask_Update);
+            (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),4,Particle2D_Draw);
+  unsignedValue1 = World_GetEvent0(Particle2D_AddToWorld);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),unsignedValue1);
   Random_Init(&globalData_00a7a4c0);
   Random_Seed(&globalData_00a7a4c0,0x12332153);

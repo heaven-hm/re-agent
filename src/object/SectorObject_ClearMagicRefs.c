@@ -24,8 +24,8 @@ void SectorObject_ClearMagicRefs(int32_t *parameter1)
     if (parameter1 == (int32_t *)0x0) {
       return;
     }
-    unsignedValue2 = MagicObj_GetTypeId();
-    characterValue1 = TaskType_IsDerivedFrom((int16_t)parameter1[7],unsignedValue2);
+    unsignedValue2 = MagicObj_GetType();
+    characterValue1 = TaskType_IsA((int16_t)parameter1[7],unsignedValue2);
     if (characterValue1 != '\0') {
       parameter1[0x37] = 0;
       SectorObject_ClearMagicRefs(-(uint32_t)(*(int32_t *)parameter1[2] != 0) & (uint32_t)parameter1[2]);

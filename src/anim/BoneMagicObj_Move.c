@@ -58,7 +58,7 @@ void BoneMagicObj_Move(int32_t parameter1,uint32_t *parameter2)
   stackDoubleValue_18 = (double)*(float *)(parameter1 + 0x120) + stackUnsignedValue_40 + *doublePointer2;
   stackDoubleValue_10 = (double)(*(float *)(parameter1 + 0x124) + (float)(stackDoubleValue_10 + doublePointer2[1]));
   stackDoubleValue_8 = (double)*(float *)(parameter1 + 0x128) + stackDoubleValue_8 + doublePointer2[2];
-  WorldObject_CommitTransform(globalData_00a44344,parameter1,&stackDoubleValue_18,*(uint32_t *)(parameter1 + 0xa0));
+  DynCube_Move(globalData_00a44344,parameter1,&stackDoubleValue_18,*(uint32_t *)(parameter1 + 0xa0));
   floatPointer1 = (float *)parameter2[1];
   stackUnsignedValue_40 = (double)((uint64_t)(((uint64_t)(*(float *)(parameter1 + 0x100) * floatPointer1[1] +
                                *(float *)(parameter1 + 0xf4) * *floatPointer1 +
@@ -103,7 +103,7 @@ void BoneMagicObj_Move(int32_t parameter1,uint32_t *parameter2)
       }
       (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue4;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      unsignedValue4 = MagicObj_GetEventId();
+      unsignedValue4 = MagicObj_GetMoveEvent();
       if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer7[7]] != (CodePointer *)0x0)
       {
         (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer7[7]])

@@ -24,13 +24,13 @@ void SCamera_AddSymbols(int32_t parameter1)
     *(uint8_t *)(parameter1 + 0x171) = 1;
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isDetection_0053c590,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x169);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x169);
     Game_DataSymbolLoad(stackArray_80,string_s_isLastDetection_0053c66c,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x16a);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x16a);
     Game_DataSymbolLoad(stackArray_80,string_s_nDetectionTime_0053c658,stackArray_c0);
-    SymbolRegister_Int32(stackArray_80,parameter1 + 0x16c);
+    Script_RegisterInt2(stackArray_80,parameter1 + 0x16c);
     Game_DataSymbolLoad(stackArray_80,string_s_isExploded_0053be2c,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x170);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x170);
   }
   return;
 }

@@ -28,11 +28,11 @@ void PatrolPath_Open(void)
   _globalData_005bda78 = &globalData_005bda70;
   _globalData_005bda74 = 0;
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_PatrolPath_0053e3d0,0x34,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_PatrolPath_0053e3d0,0x34,unsignedValue1);
   globalData_0053e29c = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,PatrolPath_Create_00453630);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053e29c) & 0xFFFFULL))),2,HumanAI_Invoke33);
-  unsignedValue1 = Param_GetTableEvent(HumanAI_Invoke4);
+  QTask_RemoveEventCallback(unsignedValue1,0,PatrolPath_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053e29c) & 0xFFFFULL))),2,PatrolPath_Delete);
+  unsignedValue1 = Param_GetTableEvent(PatrolPath_GetParams);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053e29c) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Param_GetChangedEvent(PatrolPath_Changed);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053e29c) & 0xFFFFULL))),unsignedValue1);
@@ -40,7 +40,7 @@ void PatrolPath_Open(void)
   integerValue3 = 0;
   unsignedPointerPointer2 = &globalPointer_string_PATROLPATHCOMMAND_NONE_0053e2a0;
   do {
-    TaskType_Set(*unsignedPointerPointer2,integerValue3 + -1);
+    Script_RegisterConstant(*unsignedPointerPointer2,integerValue3 + -1);
     unsignedPointerPointer2 = unsignedPointerPointer2 + 1;
     integerValue3 = integerValue3 + 1;
   } while ((int32_t)unsignedPointerPointer2 < 0x53e2c8);

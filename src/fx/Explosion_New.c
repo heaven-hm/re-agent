@@ -41,8 +41,8 @@ int32_t Explosion_New(uint32_t *parameter1,uint32_t parameter2,uint32_t paramete
   int32_t stackIntegerValue_8;
   uint32_t stackUnsignedValue_4;
 
-  unsignedValue4 = Script_FormatString(globalData_005c1154,0);
-  integerValue5 = Object_Create(unsignedValue4);
+  unsignedValue4 = Level_GetDynamic(globalData_005c1154,0);
+  integerValue5 = Task_New(unsignedValue4);
   unsignedPointer9 = parameter1;
   unsignedPointer11 = (uint32_t *)(integerValue5 + 0x20);
   for (integerValue7 = 6; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
@@ -132,7 +132,7 @@ int32_t Explosion_New(uint32_t *parameter1,uint32_t parameter2,uint32_t paramete
   localValue_10 = parameter15;
   stackUnsignedValue_4 = 0;
   stackIntegerValue_8 = integerValue5;
-  AI_EventBroadcast(&localValue_1c);
+  HumanAI_Broadcast(&localValue_1c);
   *(uint32_t *)(integerValue5 + 0x84) = parameter20;
   return integerValue5;
 }

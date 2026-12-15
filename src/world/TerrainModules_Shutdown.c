@@ -18,13 +18,13 @@
 void TerrainModules_Shutdown(void)
 {
   TransparencyList_Shutdown();
-  Hazinglayers_Update();
-  Particle_UpdateParticlePhysics();
+  HazeLayer_Close();
+  WaterMesh_Close();
   Unresolved_004B0B90();
-  AnimSound_LoadParameters();
-  AnimSound_LoadParameters();
+  Debug_Log();
+  Debug_Log();
   QCube_Shutdown();
-  AnimSound_LoadParameters();
+  Debug_Log();
   QCube_FreeTables();
   WorldModules_Shutdown();
   return;

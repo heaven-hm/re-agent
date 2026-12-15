@@ -25,7 +25,7 @@ void SoldierPistol_State3Enter(int32_t parameter1,int32_t parameter2)
   *(uint8_t *)(parameter2 + 0x33d) = 0;
   *(uint8_t *)(parameter2 + 0x696) = 0;
   floatValue2 = (long double)Anim_GetPhase(integerValue1,0);
-  Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
+  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
   if ((0 < *(int32_t *)(parameter1 + 0xc)) && (*(int32_t *)(parameter1 + 0xc) < 3)) {
     floatValue3 = (long double)Anim_GetLength(integerValue1,0);
     Anim_SetTime(integerValue1,0,(float)(floatValue3 * (long double)(float)floatValue2));

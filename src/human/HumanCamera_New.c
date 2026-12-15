@@ -19,7 +19,7 @@ void HumanCamera_New(uint32_t parameter1,uint32_t parameter2)
 {
   int32_t integerValue1;
 
-  integerValue1 = Object_Create(parameter1,globalData_00540990,0);
+  integerValue1 = Task_New(parameter1,globalData_00540990,0);
   *(uint32_t *)(integerValue1 + 100) = parameter2;
   return;
 }

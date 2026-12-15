@@ -24,7 +24,7 @@ void Smoke_Activate(int32_t parameter1)
     *(uint8_t *)(parameter1 + 0x20) = 1;
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_vGenerateFactor_0053c180,stackArray_c0);
-    SymbolRegister_Real32(stackArray_80,parameter1 + 0x98);
+    Script_RegisterReal(stackArray_80,parameter1 + 0x98);
   }
   return;
 }

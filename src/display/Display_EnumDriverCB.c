@@ -53,7 +53,7 @@ uint32_t Display_EnumDriverCB(int32_t *parameter1)
     stackUnsignedPointer_434 = (uint8_t *)((int32_t)register0x00000010 + -0x410);
     piStack_430 = (int32_t *)string_Couldn_t_create_DirectDraw_objec_005424c8;
     Game_DataSymbolLoad();
-    unsignedValue4 = DDERR_GENERIC(integerValue3);
+    unsignedValue4 = DDraw_GetErrorString(integerValue3);
     Error_Show(string_s_DirectX_error_message_s_005422a4,(int32_t)register0x00000010 + -0x410,unsignedValue4);
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -65,7 +65,7 @@ uint32_t Display_EnumDriverCB(int32_t *parameter1)
   if (integerValue3 != 0) {
     Game_DataSymbolLoad((int32_t)register0x00000010 + -0x41c,string_Couldn_t_get_the_Direct3D_interf_005424a4
                        );
-    unsignedValue4 = DDERR_GENERIC(integerValue3);
+    unsignedValue4 = DDraw_GetErrorString(integerValue3);
     Error_Show(string_s_DirectX_error_message_s_005422a4,(int32_t)register0x00000010 + -0x41c,unsignedValue4);
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -85,7 +85,7 @@ uint32_t Display_EnumDriverCB(int32_t *parameter1)
     piStack_c[0x4d] = parameter1[3];
   }
   bytePointer9 = (uint8_t *)(piStack_c + 9);
-  Display_08X04X04X02X02X02X02(bytePointer9,*pointerValue14,piStack_c[0x4b],piStack_c[0x4c],piStack_c[0x4d]);
+  Guid_ToString(bytePointer9,*pointerValue14,piStack_c[0x4b],piStack_c[0x4c],piStack_c[0x4d]);
   pointerValue14 = piStack_c + 0xad;
   piStack_c[0x4e] = 0x17c;
   *pointerValue14 = 0x17c;
@@ -93,7 +93,7 @@ uint32_t Display_EnumDriverCB(int32_t *parameter1)
   integerValue3 = (**(CodePointer **)(*piStack_428 + 0x2c))(piStack_428,piStack_c + 0x4e);
   if (integerValue3 != 0) {
     Game_DataSymbolLoad(&piStack_428,string_Couldn_t_get_driver_caps_00542488);
-    unsignedValue4 = DDERR_GENERIC(integerValue3);
+    unsignedValue4 = DDraw_GetErrorString(integerValue3);
     Error_Show(string_s_DirectX_error_message_s_005422a4,&piStack_428,unsignedValue4);
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -105,7 +105,7 @@ uint32_t Display_EnumDriverCB(int32_t *parameter1)
     integerValue3 = (**(CodePointer **)(*piStack_430 + 0xc))(piStack_430,Direct3D_FindDeviceCB,piStack_c + 0x10c);
     if (integerValue3 != 0) {
       Game_DataSymbolLoad(&stackUnsignedPointer_434,string_Couldn_t_enumerate_Direct3D_devi_00542464);
-      unsignedValue4 = DDERR_GENERIC(integerValue3);
+      unsignedValue4 = DDraw_GetErrorString(integerValue3);
       Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUnsignedPointer_434,unsignedValue4);
       do {
                     // WARNING: Do nothing block with infinite loop
@@ -205,7 +205,7 @@ label_004920f5:
     integerValue3 = (**(CodePointer **)(*piStack_430 + 0xc))(piStack_430,Direct3D_ListDeviceCB,piStack_c);
     if (integerValue3 != 0) {
       Game_DataSymbolLoad(&stackUnsignedPointer_434,string_Couldn_t_enumerate_Direct3D_devi_00542464);
-      unsignedValue4 = DDERR_GENERIC(integerValue3);
+      unsignedValue4 = DDraw_GetErrorString(integerValue3);
       Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUnsignedPointer_434,unsignedValue4);
       do {
                     // WARNING: Do nothing block with infinite loop

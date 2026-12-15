@@ -22,14 +22,14 @@ void Model_GetPoint(uint32_t *parameter1,int32_t parameter2,int32_t parameter3)
   int32_t integerValue3;
 
   unsignedValue2 = RigidDynCubeObj_GetType();
-  characterValue1 = TaskType_IsDerivedFrom(*(uint16_t *)(parameter2 + 0x1c),unsignedValue2);
+  characterValue1 = TaskType_IsA(*(uint16_t *)(parameter2 + 0x1c),unsignedValue2);
   if (characterValue1 == '\0') {
     unsignedValue2 = BoneDynCubeObj_GetType();
-    characterValue1 = TaskType_IsDerivedFrom(*(uint16_t *)(parameter2 + 0x1c),unsignedValue2);
+    characterValue1 = TaskType_IsA(*(uint16_t *)(parameter2 + 0x1c),unsignedValue2);
     if ((characterValue1 != '\0') && (*(uint32_t **)(parameter2 + 0x74) != (uint32_t *)0x0)) {
       integerValue3 = ModelLod_GetVertexCount(**(uint32_t **)(parameter2 + 0x74));
       if (parameter3 < integerValue3) {
-        Render_TransformVertices(parameter1,parameter2,parameter3);
+        Mesh3D_GetBoneWorldVertex(parameter1,parameter2,parameter3);
         return;
       }
     }
@@ -37,7 +37,7 @@ void Model_GetPoint(uint32_t *parameter1,int32_t parameter2,int32_t parameter3)
   else if (*(uint32_t **)(parameter2 + 0x6c) != (uint32_t *)0x0) {
     integerValue3 = ModelLod_GetVertexCount(**(uint32_t **)(parameter2 + 0x6c));
     if (parameter3 < integerValue3) {
-      Render_ClipMesh(parameter1,parameter2,parameter3);
+      Mesh3D_GetWorldVertex(parameter1,parameter2,parameter3);
       return;
     }
   }

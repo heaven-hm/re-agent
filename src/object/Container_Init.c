@@ -22,16 +22,16 @@ void Container_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_Container_0054e76c,0x20,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_Container_0054e76c,0x20,unsignedValue1);
   globalData_00a7a7bc = (uint16_t)unsignedValue1;
   QTask_TriggerEvent(unsignedValue1,1,SubLevel_Run);
-  unsignedValue1 = RigidDynCubeObj_GetEvent2(Sound_ProcessShadow);
+  unsignedValue1 = RigidDynCubeObj_GetEvent2(MagicObjContainer_Event);
   QTask_RemoveEventCallback(globalData_00a7a7bc,unsignedValue1);
-  unsignedValue1 = RigidDynCubeObj_GetEvent4(CombatState_Invoke6);
+  unsignedValue1 = RigidDynCubeObj_GetEvent4(ConditionalContainer_ForwardEvent4);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a7bc) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = World_GetEvent1(GuardGenerator_WorldRemove);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a7bc) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = World_GetEvent0(CombatState_Invoke12);
+  unsignedValue1 = World_GetEvent0(GuardGenerator_WorldAdd);
   QTask_RemoveEventCallback(globalData_00a7a7bc,unsignedValue1);
   return;
 }

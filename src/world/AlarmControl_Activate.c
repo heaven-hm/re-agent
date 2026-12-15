@@ -29,11 +29,11 @@ void AlarmControl_Activate(int32_t parameter1)
     (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + integerValue2 * 0x180])(parameter1);
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isTrigger_0053c570,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x2a0);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x2a0);
     Game_DataSymbolLoad(stackArray_80,string_s_isAlarm_0053c564,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x2a1);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x2a1);
     Game_DataSymbolLoad(stackArray_80,string_s_nTriggerLastTick_0053c550,stackArray_c0);
-    SymbolRegister_Int16(stackArray_80,parameter1 + 0x2a4);
+    Script_RegisterInt(stackArray_80,parameter1 + 0x2a4);
   }
   return;
 }

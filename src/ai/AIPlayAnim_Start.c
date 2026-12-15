@@ -17,7 +17,7 @@
 
 void AIPlayAnim_Start(uint32_t parameter1,int32_t parameter2)
 {
-  *(CodePointer **)(parameter2 + 0x18) = CombatPlayAnimation;
+  *(CodePointer **)(parameter2 + 0x18) = AIPlayAnim_Update;
   *(uint8_t *)(*(int32_t *)(parameter2 + 0x28) + 0xc) = 0;
   return;
 }

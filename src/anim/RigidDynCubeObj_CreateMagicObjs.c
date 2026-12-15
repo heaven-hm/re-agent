@@ -326,7 +326,7 @@ label_004c55ef:
         localValue_134 = *(uint32_t *)(parameter2 + 0x68);
         localValue_b0 = parameter3;
         localValue_138 = bytePointer6 + 0x10;
-        integerValue8 = Object_Create(parameter1,((uint32_t)(((uint64_t)((int16_t)((uint32_t)localValue_134 >> 0x10)) << 16) | ((uint64_t)(*(uint16_t *)(bytePointer6 + 0x20)) & 0xFFFFULL))),&localValue_138);
+        integerValue8 = Task_New(parameter1,((uint32_t)(((uint64_t)((int16_t)((uint32_t)localValue_134 >> 0x10)) << 16) | ((uint64_t)(*(uint16_t *)(bytePointer6 + 0x20)) & 0xFFFFULL))),&localValue_138);
         localValue_4 = *(uint32_t *)(bytePointer6 + 0x24);
         localValue_8c = *(uint32_t *)(parameter2 + 0x68);
         localValue_8 = parameter3;

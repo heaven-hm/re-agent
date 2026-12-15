@@ -24,9 +24,9 @@ void AlarmLight_Activate(int32_t parameter1)
     *(uint8_t *)(parameter1 + 0x1a2) = 1;
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isOn_0053b68c,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x1a0);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x1a0);
     Game_DataSymbolLoad(stackArray_80,string_s_isDestroyed_0053c2c0,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x1a1);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x1a1);
   }
   return;
 }

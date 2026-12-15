@@ -57,7 +57,7 @@ void Vehicle_GetInfo(int32_t parameter1,uint32_t *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue5 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue5 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   parameter2[0x14] = 0;
   parameter2[0x13] = (float)(floatValue5 * (long double)floatValue1);
   return;

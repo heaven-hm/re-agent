@@ -26,8 +26,8 @@ void ControlsMenu_ConvertOffsetFromFloat(uint32_t *parameter1,uint32_t parameter
   double stackDoubleValue_10;
   uint8_t *stackUnsignedPointer_8;
 
-  floatValue4 = (long double)Profile_ValueSet(parameter3,0);
-  integerValue2 = Config_ValidatePassword();
+  floatValue4 = (long double)Script_GetArgReal(parameter3,0);
+  integerValue2 = Config_GetActionCount();
   stackUnsignedPointer_8 = &globalData_00567c74;
   floatValue1 = (float)(integerValue2 + -10) * (float)floatValue4 + 0.5;
   stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(floatValue1);

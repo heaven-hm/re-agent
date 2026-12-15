@@ -21,7 +21,7 @@ uint32_t GraphStream_PeekByte(uint32_t parameter1)
 
   unsignedValue1 = parameter1;
   File_Flush(*(uint32_t *)(parameter1 + 4));
-  Resource_Unpack(*(uint32_t *)(unsignedValue1 + 4),&parameter1,1);
+  File_Read(*(uint32_t *)(unsignedValue1 + 4),&parameter1,1);
   File_Flush(*(uint32_t *)(unsignedValue1 + 4));
   File_Seek(*(uint32_t *)(unsignedValue1 + 4),0xffffffff,1);
   return parameter1 & 0xff;

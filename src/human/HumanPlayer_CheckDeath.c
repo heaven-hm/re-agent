@@ -20,7 +20,7 @@ void HumanPlayer_CheckDeath(int32_t parameter1)
   char characterValue1;
 
   if (*(float *)(parameter1 + 600) <= *(float *)(parameter1 + 0x254)) {
-    characterValue1 = Human_HitDamage();
+    characterValue1 = PlayerXPHit();
     if (characterValue1 == '\0') {
       *(uint8_t *)(parameter1 + 0xcf5) = 1;
       *(uint32_t *)(parameter1 + 0x2f4) = *(uint32_t *)(parameter1 + 0x2f4) | 0x20000;

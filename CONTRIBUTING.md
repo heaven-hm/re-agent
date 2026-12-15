@@ -16,14 +16,14 @@ A function name must follow `Module_Action`:
 
 | Good | Bad |
 | --- | --- |
-| `HumanPlayer_PicklockUpdate` | `update_picklock2` |
+| `HumanPlayer_PicklockEnter` | `update_picklock2` |
 | `SCameraLens_Track` | `cameraStuff` |
 | `Config_IsGermany` | `cfg_de` |
-| `QVM_Load` | `qvm_load_fn` |
+| `Qvm_Load` | `qvm_load_fn` |
 
 Rules:
 
-1. The first token is the game module (`HumanPlayer`, `QVM`, `Config`, `SCameraLens`).
+1. The first token is the game module (`HumanPlayer`, `Qvm`, `Config`, `SCameraLens`).
 2. The second token is a verb or a state (`Update`, `Load`, `IsGermany`, `Enter`).
 3. No abbreviations that only make sense to the author.
 4. No address suffixes unless the name genuinely collides.

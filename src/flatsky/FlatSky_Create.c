@@ -28,7 +28,7 @@ void FlatSky_Create(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x7c) = 0;
   *(uint32_t *)(parameter1 + 0x80) = 0;
   DynCube_ListAdd(unsignedValue1,parameter1,0xffffffff);
-  unsignedValue1 = PushButton_Process();
+  unsignedValue1 = SkyDome_New();
   *(uint32_t *)(parameter1 + 0x84) = unsignedValue1;
   *(uint32_t *)(parameter1 + 0x88) = 0x41700000;
   *(uint8_t *)(parameter1 + 200) = 0;

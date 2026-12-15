@@ -20,7 +20,7 @@ void Render_BindTexture(float *parameter1,int32_t parameter2,int32_t parameter3,
   int32_t *pointerValue1;
   float *floatPointer2;
 
-  pointerValue1 = (int32_t *)DynObj_Missing(parameter4);
+  pointerValue1 = (int32_t *)VirModel_Find(parameter4);
   if ((pointerValue1 != (int32_t *)0x0) && (*pointerValue1 != 0)) {
     floatPointer2 = (float *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(*pointerValue1 + 0xc) + 0xc) + 0x88) + parameter3 * 0x10);
     *parameter1 = *floatPointer2;

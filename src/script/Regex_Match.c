@@ -24,6 +24,6 @@ uint32_t Regex_Match(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3
   if (integerValue1 == 0) {
     return 0;
   }
-  unsignedValue2 = Sys_AllocateMemory(parameter1,parameter2,parameter4,&globalData_0093aae0,&globalData_00936280,parameter5);
+  unsignedValue2 = Regex_Run(parameter1,parameter2,parameter4,&globalData_0093aae0,&globalData_00936280,parameter5);
   return unsignedValue2;
 }

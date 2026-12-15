@@ -34,7 +34,7 @@ uint8_t HumanAI_RunScript(int32_t parameter1,int32_t parameter2,uint32_t paramet
   globalData_005bda58 = parameter1;
   unsignedValue3 = 0;
   localValue_8 = 0;
-  Qvm_Execute(*(uint32_t *)(parameter1 + 0x3c70));
+  Script_Run(*(uint32_t *)(parameter1 + 0x3c70));
   integerValue2 = List_Count(&localValue_c);
   if (1 < integerValue2) {
     HumanAI_StartActions(globalData_005bda58,&localValue_c);

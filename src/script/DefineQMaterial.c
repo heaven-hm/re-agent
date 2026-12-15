@@ -22,17 +22,17 @@ void DefineQMaterial(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter
   long double floatValue3;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  floatValue3 = (long double)Profile_ValueSet(parameter3,0);
+  floatValue3 = (long double)Script_GetArgReal(parameter3,0);
   *(float *)(&globalData_00569210 + globalData_0053851c * 0x268) = (float)floatValue3;
-  floatValue3 = (long double)Profile_ValueSet(parameter3,1);
+  floatValue3 = (long double)Script_GetArgReal(parameter3,1);
   *(float *)(globalData_0053851c * 0x268 + 0x56921c) = (float)floatValue3;
-  floatValue3 = (long double)Profile_ValueSet(parameter3,2);
+  floatValue3 = (long double)Script_GetArgReal(parameter3,2);
   *(float *)(globalData_0053851c * 0x268 + 0x569218) = (float)floatValue3;
-  integerValue1 = Script_GetArg(parameter3,3);
+  integerValue1 = Script_GetArgInt(parameter3,3);
   *(float *)(globalData_0053851c * 0x268 + 0x569224) = (float)integerValue1 * 9.536743e-07;
-  integerValue1 = Script_GetArg(parameter3,4);
+  integerValue1 = Script_GetArgInt(parameter3,4);
   *(float *)(globalData_0053851c * 0x268 + 0x569228) = (float)integerValue1 * 9.536743e-07;
-  integerValue1 = Script_GetArg(parameter3,5);
+  integerValue1 = Script_GetArgInt(parameter3,5);
   stackArrayOfPointers_18[0] = (uint8_t *)0x1;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;
   stackArrayOfPointers_18[3] = (uint8_t *)0x3ff00000;

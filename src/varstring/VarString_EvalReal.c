@@ -23,7 +23,7 @@ long double VarString_EvalReal(int32_t parameter1,uint32_t parameter2)
     VarString_CheckRefs(parameter1);
     if (*(int32_t *)(parameter1 + 4) != 0) goto label_004f171d;
   }
-  Script_Isexists(parameter1,parameter2);
+  VarString_Bind(parameter1,parameter2);
 label_004f171d:
   if (*(int32_t *)(parameter1 + 8) == 0) {
     return (long double)0.0;

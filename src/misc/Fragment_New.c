@@ -29,8 +29,8 @@ int32_t Fragment_New(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,
   floatValue4 = (long double)Random_Float(unsignedValue2);
   unsignedValue2 = Game_GetRandom((float)(floatValue4 * (long double)0.03141593));
   floatValue4 = (long double)Random_Float(unsignedValue2);
-  Mat33_FromEulerAngles(localValue_28,(float)(floatValue4 * (long double)0.03141593));
-  integerValue3 = Physics_VirmodelIsNull
+  Matrix_SetEuler(localValue_28,(float)(floatValue4 * (long double)0.03141593));
+  integerValue3 = SimpointObjContainer_Add
                     (*(uint32_t *)(parameter1 + 0x80),globalData_005c1156,parameter2,localValue_28,parameter3);
   floatValue1 = parameter5 * 0.00048828125;
   unsignedValue2 = *(uint32_t *)(*(int32_t *)(parameter1 + 0x80) + 0x20);

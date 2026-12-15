@@ -23,9 +23,9 @@ void GunClip_LoadParameters(int32_t parameter1,uint32_t *parameter2)
   uint32_t *unsignedPointer4;
   uint32_t *unsignedPointer5;
 
-  unsignedValue1 = Qtask_GetList(parameter1);
-  DynObj_QtasklistIsFull(unsignedValue1);
-  integerValue2 = DynObj_Missing(*parameter2);
+  unsignedValue1 = Camera_GetListeners(parameter1);
+  QTaskList_Add(unsignedValue1);
+  integerValue2 = VirModel_Find(*parameter2);
   if (integerValue2 == 0) {
     Error_Show(string_VirModel_s_not_available_0053badc,*parameter2);
     do {
@@ -46,7 +46,7 @@ void GunClip_LoadParameters(int32_t parameter1,uint32_t *parameter2)
     unsignedPointer4 = unsignedPointer4 + 1;
     unsignedPointer5 = unsignedPointer5 + 1;
   }
-  RigidDynCubeObj_Init_004C5710(parameter2[1],parameter1,integerValue2);
+  RigidDynCubeObj_Init(parameter2[1],parameter1,integerValue2);
   unsignedPointer4 = parameter2 + 0xe;
   unsignedPointer5 = (uint32_t *)(parameter1 + 0x70);
   for (integerValue2 = 10; integerValue2 != 0; integerValue2 = integerValue2 + -1) {

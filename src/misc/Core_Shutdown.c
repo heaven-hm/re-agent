@@ -17,29 +17,29 @@
 
 void Core_Shutdown(void)
 {
-  Display_SetGammaRamp();
+  Movie_Shutdown();
   SortRender_Shutdown();
-  AnimSound_LoadParameters();
-  Display_ClearSurfaces();
+  Debug_Log();
+  Timer_Open();
   TransContext_Shutdown();
-  AnimSound_LoadParameters();
+  Debug_Log();
   Joystick_Shutdown();
   Mouse_Close();
-  Display_SetDisplayMode();
+  Keyboard_Close();
   QVertex_Shutdown();
   Sound_Shutdown();
   Texture_Shutdown();
   Palette_Unregister();
   Resource_Shutdown();
   Display_Close();
-  AnimSound_LoadParameters();
+  Debug_Log();
   File_Shutdown();
   Unresolved_004B0B90();
-  Mem_DeallocAll();
-  AnimSound_LoadParameters();
-  AnimSound_LoadParameters();
+  Mem_Shutdown();
+  Debug_Log();
+  Debug_Log();
   AppContext_Close();
   Unresolved_004B0B90();
-  AnimSound_LoadParameters();
+  Debug_Log();
   return;
 }

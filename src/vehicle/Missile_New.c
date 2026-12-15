@@ -34,16 +34,16 @@ int32_t Missile_New (uint32_t parameter1,int32_t parameter2,int32_t parameter3,d
   double *doublePointer15;
   long double floatValue16;
 
-  characterValue5 = QHash_ValueGet();
+  characterValue5 = Mem_GetMode();
   if (characterValue5 == '\0') {
-    QHash_ValueSet();
+    Mem_SetDefaultMode();
     unsignedValue6 = Missile_GetType(0);
-    integerValue7 = Object_Create(parameter1,unsignedValue6);
+    integerValue7 = Task_New(parameter1,unsignedValue6);
     Mem_ClearMode();
   }
   else {
     unsignedValue6 = Missile_GetType(0);
-    integerValue7 = Object_Create(parameter1,unsignedValue6);
+    integerValue7 = Task_New(parameter1,unsignedValue6);
   }
   unsignedPointer11 = parameter5;
   unsignedPointer13 = (uint32_t *)(integerValue7 + 0x70);
@@ -52,7 +52,7 @@ int32_t Missile_New (uint32_t parameter1,int32_t parameter2,int32_t parameter3,d
     unsignedPointer11 = unsignedPointer11 + 1;
     unsignedPointer13 = unsignedPointer13 + 1;
   }
-  integerValue8 = DynObj_Missing(parameter9);
+  integerValue8 = VirModel_Find(parameter9);
   if (integerValue8 == 0) {
     Error_Show(string_VirModel_s_not_available_0053badc,parameter9);
     do {
@@ -77,9 +77,9 @@ int32_t Missile_New (uint32_t parameter1,int32_t parameter2,int32_t parameter3,d
   else {
     floatValue2 = *(float *)(integerValue7 + 0x98);
   }
-  floatValue16 = (long double)Render_ComputeNormals(*(uint32_t *)(integerValue7 + 0x6c));
+  floatValue16 = (long double)VirModel_GetRadius(*(uint32_t *)(integerValue7 + 0x6c));
   unsignedValue6 = Game_GetWorld(integerValue7,parameter4,(float)(floatValue16 * (long double)floatValue2));
-  WorldObject_CommitTransform(unsignedValue6);
+  DynCube_Move(unsignedValue6);
   integerValue8 = PhysicsObjType_Find(parameter9);
   PhysicsObj_SetPhysType(integerValue7,integerValue8);
   *(uint32_t *)(integerValue7 + 0x864) = *(uint32_t *)(*(int32_t *)(integerValue8 + 0x2d4) + 0x120);
@@ -109,7 +109,7 @@ int32_t Missile_New (uint32_t parameter1,int32_t parameter2,int32_t parameter3,d
   *(uint32_t *)(integerValue7 + 0x730) = 0x3f800000;
   *(uint32_t *)(integerValue7 + 0x720) = 0x3f800000;
   Vehicle_DeleteParts(integerValue7);
-  CarGun_ConstructPath(integerValue7);
+  Vehicle_NewParts(integerValue7);
   Missile_InitSmoke(integerValue7);
   Missile_StartSound(integerValue7);
   integerValue8 = *(int32_t *)(*(int32_t *)(integerValue7 + 0x1b4) + 0x2d4);

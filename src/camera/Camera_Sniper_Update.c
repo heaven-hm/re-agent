@@ -21,7 +21,7 @@ void Camera_Sniper_Update(int32_t parameter1)
   int32_t integerValue2;
   int32_t integerValue3;
 
-  integerValue2 = Config_GetActivePlayerProfileRecord();
+  integerValue2 = Profile_GetActive();
   if (*(float *)(parameter1 + 0x114) <= *(float *)(parameter1 + 0x110)) {
     if ((*(float *)(parameter1 + 0x114) < *(float *)(parameter1 + 0x110)) &&
        (floatValue1 = *(float *)(parameter1 + 0x110) - 341.33334, *(float *)(parameter1 + 0x110) = floatValue1,

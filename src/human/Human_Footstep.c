@@ -43,7 +43,7 @@ void Human_Footstep(int32_t parameter1)
         unsignedValue4 = Game_GetRandom();
         floatValue7 = (long double)Random_Float(unsignedValue4);
         floatValue1 = (float)((floatValue7 * (long double)0.5 + (long double)1.0) - (long double)0.2);
-        unsignedValue4 = Script_FormatString(integerValue6 * 0x20 + 0x54 + integerValue3);
+        unsignedValue4 = Level_GetDynamic(integerValue6 * 0x20 + 0x54 + integerValue3);
         integerValue5 = Sound_Play(unsignedValue4);
         if (integerValue5 != 0) {
           characterValue2 = Human_IsCrouching(parameter1);
@@ -56,7 +56,7 @@ void Human_Footstep(int32_t parameter1)
         integerValue5 = Game_IsRaining();
         if (integerValue5 != 0) {
           Game_DataSymbolLoad(localValue_80,string_walk_rain_1d_0053e618,integerValue6 + 1);
-          unsignedValue4 = Script_FormatString(localValue_80);
+          unsignedValue4 = Level_GetDynamic(localValue_80);
           integerValue6 = Sound_Play(unsignedValue4);
           if (integerValue6 != 0) {
             Sound_SetPos(integerValue6,parameter1 + 0x6a8);
@@ -72,7 +72,7 @@ void Human_Footstep(int32_t parameter1)
           localValue_94 = 0x46;
           localValue_88 = parameter1;
           localValue_84 = parameter1;
-          AI_EventBroadcast(&localValue_9c);
+          HumanAI_Broadcast(&localValue_9c);
         }
       }
     }

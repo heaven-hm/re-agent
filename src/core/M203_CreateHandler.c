@@ -42,9 +42,9 @@ void M203_CreateHandler(int32_t parameter1)
   stackUnsignedValue_8 = 0;
   stackUnsignedValue_4 = 0;
   unsignedValue2 = Game_GetCutsceneList(parameter1);
-  DynObj_QtasklistIsFull(unsignedValue2);
+  QTaskList_Add(unsignedValue2);
   unsignedValue2 = Game_GetWorld(parameter1,0);
-  RigidDynCubeObj_Init_004C5710(unsignedValue2);
+  RigidDynCubeObj_Init(unsignedValue2);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
   }
@@ -62,7 +62,7 @@ void M203_CreateHandler(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue3 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),2);
+  floatValue3 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
   unsignedValue2 = Game_GetWorld(parameter1,&stackUnsignedValue_18,(float)(floatValue3 * (long double)floatValue1));
   DynCube_Add(unsignedValue2);
   *(uint32_t *)(parameter1 + 0x114) = 0;
@@ -77,7 +77,7 @@ void M203_CreateHandler(int32_t parameter1)
   stackUnsignedValue_34 = 0x4419999a;
   unsignedValue2 = Game_GetWorld(globalData_005be3ac + 0x18,&stackUnsignedValue_24,&stackUnsignedValue_30,&stackUnsignedValue_38,0x49480000,0x1000008,0,
                         0x3dcccccd,0,0x14,0);
-  unsignedValue2 = Script_FormatString(unsignedValue2);
+  unsignedValue2 = Level_GetDynamic(unsignedValue2);
   unsignedValue2 = Particle2D_New(unsignedValue2);
   *(uint32_t *)(parameter1 + 0x11c) = unsignedValue2;
   return;

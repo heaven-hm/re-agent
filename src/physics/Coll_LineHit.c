@@ -369,7 +369,7 @@ label_004cd129:
           unsignedValue7 = *(uint32_t *)(parameter16 + 0xd3c + parameter30 * 4);
         }
         *(uint32_t *)((int32_t)parameter1 + 0x50) = unsignedValue7;
-        floatValue20 = (long double)Vec3_Distance();
+        floatValue20 = (long double)Vec3d_Distance();
         *(double *)((int32_t)parameter1 + 0x60) = (double)floatValue20;
         Coll_RestoreMods();
         return 1;

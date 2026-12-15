@@ -40,7 +40,7 @@ void ScrollListBox_Layout(int32_t parameter1)
   if (0 < *(int32_t *)(parameter1 + 0x1254)) {
     unsignedPointer8 = (uint32_t *)(parameter1 + 0x98);
     do {
-      unsignedValue2 = Menu_LocalSS(*(uint32_t *)(parameter1 + 0x44),unsignedPointer8 + -0x10);
+      unsignedValue2 = MenuManager_GetString(*(uint32_t *)(parameter1 + 0x44),unsignedPointer8 + -0x10);
       *unsignedPointer8 = unsignedValue2;
       integerValue6 = integerValue6 + 1;
       unsignedPointer8 = unsignedPointer8 + 0x12;

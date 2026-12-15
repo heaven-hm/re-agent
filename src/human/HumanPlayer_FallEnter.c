@@ -18,7 +18,7 @@
 void HumanPlayer_FallEnter(int32_t parameter1,int32_t parameter2)
 {
   *(uint8_t *)(parameter2 + 0x33d) = 0;
-  Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
+  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
   *(float *)(parameter2 + 0x664) = *(float *)(parameter2 + 0x520) + *(float *)(parameter2 + 0x728);
   *(float *)(parameter2 + 0x668) = *(float *)(parameter2 + 0x524) + *(float *)(parameter2 + 0x72c);
   *(uint32_t *)(parameter2 + 0x66c) = *(uint32_t *)(parameter2 + 0x730);

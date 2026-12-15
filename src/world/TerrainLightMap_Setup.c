@@ -70,9 +70,9 @@ void TerrainLightMap_Setup(int32_t parameter1)
     characterValue1 = *(char *)(parameter1 + 199);
     *(uint8_t *)(parameter1 + 0xcd) = 1;
     if (*(char *)(parameter1 + 0xca) == '\0') {
-      localValue_381 = QHash_ValueGet();
+      localValue_381 = Mem_GetMode();
       if (localValue_381 == '\0') {
-        QHash_ValueSet();
+        Mem_SetDefaultMode();
       }
       if (*(int32_t *)(parameter1 + 0x10c) != 0) {
         QTask_FindType(*(int32_t *)(parameter1 + 0x10c));
@@ -285,7 +285,7 @@ label_004f8a43:
       while (localValue_340 = localValue_340 - doubleValue2, localValue_370 < localValue_340) {
         if (!byteValue4) {
           unsignedValue9 = Task_GetRootType(0);
-          unsignedValue9 = Object_Create(parameter1,unsignedValue9);
+          unsignedValue9 = Task_New(parameter1,unsignedValue9);
           *(uint32_t *)(parameter1 + 0x10c) = unsignedValue9;
           byteValue4 = true;
         }
@@ -302,7 +302,7 @@ label_004f8a43:
       while (localValue_340 = doubleValue2 + localValue_308, localValue_340 < localValue_380) {
         if (!byteValue4) {
           unsignedValue9 = Task_GetRootType(0);
-          unsignedValue9 = Object_Create(parameter1,unsignedValue9);
+          unsignedValue9 = Task_New(parameter1,unsignedValue9);
           *(uint32_t *)(parameter1 + 0x10c) = unsignedValue9;
           byteValue4 = true;
         }

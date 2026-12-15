@@ -17,6 +17,6 @@
 
 void Sound_RemoveTask(uint32_t parameter1)
 {
-  DynObj_TryingToRemoveUnrigi(globalData_00a5e60c,parameter1);
+  QTaskList_Remove(globalData_00a5e60c,parameter1);
   return;
 }

@@ -34,7 +34,7 @@ void Heli_Reset(int32_t parameter1)
   localValue_8 = 0;
   localValue_4 = 0;
   unsignedValue2 = Game_GetWorld(parameter1,0);
-  RigidDynCubeObj_Init_004C5710(unsignedValue2);
+  RigidDynCubeObj_Init(unsignedValue2);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
   }
@@ -52,14 +52,14 @@ void Heli_Reset(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue3 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),2);
+  floatValue3 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
   unsignedValue2 = Game_GetWorld(parameter1,&localValue_18,(float)(floatValue3 * (long double)floatValue1));
   DynCube_Add(unsignedValue2);
   unsignedValue2 = SoundParams_New(2);
   *(uint32_t *)(parameter1 + 0x748) = unsignedValue2;
   *(uint32_t *)(parameter1 + 0x74c) = 0;
   *(uint8_t *)(parameter1 + 0x154) = 0;
-  Vehicle_Init_004F4680(parameter1);
+  Vehicle_Init(parameter1);
   *(uint32_t *)(parameter1 + 0x740) = 0x3f800000;
   *(uint8_t *)(parameter1 + 0x750) = 0;
   *(uint32_t *)(parameter1 + 0x754) = 0xffffffff;
@@ -68,7 +68,7 @@ void Heli_Reset(int32_t parameter1)
   VarString_Init(parameter1 + 0x7f8);
   *(uint8_t *)(parameter1 + 0x751) = 0;
   unsignedValue2 = Game_GetTaskList4(parameter1);
-  DynObj_QtasklistIsFull(unsignedValue2);
+  QTaskList_Add(unsignedValue2);
   *(uint32_t *)(parameter1 + 0x2cf0) = 0x43340000;
   *(uint32_t *)(parameter1 + 0x2cf4) = 0x43b40000;
   *(uint32_t *)(parameter1 + 0x2cf8) = 0x42700000;

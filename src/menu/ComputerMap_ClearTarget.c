@@ -18,7 +18,7 @@
 void ComputerMap_ClearTarget(int32_t parameter1)
 {
   if (*(int32_t *)(parameter1 + 0x90) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x90));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x90));
     *(uint32_t *)(parameter1 + 0x90) = 0;
   }
   return;

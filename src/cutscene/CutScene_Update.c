@@ -91,7 +91,7 @@ void CutScene_Update(int32_t parameter1)
       if (*(char *)(*localValue_330 + 0x94) == '\0') {
         localValue_32c = localValue_330;
       }
-      CutScene_ApplyFrame(parameter1,&localValue_338,(double)localValue_340,(double)localValue_344,localValue_33c);
+      CutScene_Interpolate(parameter1,&localValue_338,(double)localValue_340,(double)localValue_344,localValue_33c);
     }
   }
   return;

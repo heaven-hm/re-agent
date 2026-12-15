@@ -28,14 +28,14 @@ int32_t GenericPhysicsObj_New (uint32_t parameter1,uint32_t *parameter2,uint32_t
   uint32_t *unsignedPointer7;
   char *codePointer8;
 
-  characterValue1 = QHash_ValueGet();
+  characterValue1 = Mem_GetMode();
   if (characterValue1 == '\0') {
-    QHash_ValueSet();
-    integerValue2 = Object_Create(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c4a8) & 0xFFFFULL))),0);
+    Mem_SetDefaultMode();
+    integerValue2 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c4a8) & 0xFFFFULL))),0);
     Mem_ClearMode();
   }
   else {
-    integerValue2 = Object_Create(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c4a8) & 0xFFFFULL))),0);
+    integerValue2 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c4a8) & 0xFFFFULL))),0);
   }
   unsignedPointer7 = (uint32_t *)(integerValue2 + 0x168);
   for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {

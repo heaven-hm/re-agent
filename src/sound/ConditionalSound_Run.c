@@ -37,7 +37,7 @@ void ConditionalSound_Run(int32_t parameter1)
       ConditionalSound_Stop(parameter1);
     }
     else if (*(char *)(parameter1 + 0xb1) == '\0') {
-      ConditionalSound_Start(parameter1);
+      ConditionalSound_Play(parameter1);
     }
     unsignedPointer4 = *(uint32_t **)(parameter1 + 8);
     if ((*unsignedPointer4 != 0) && (unsignedPointer4 != (uint32_t *)0x0)) {

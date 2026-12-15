@@ -17,7 +17,7 @@
 
 void Script_InitSymbols(void)
 {
-  globalData_00a43e88 = DynObj_RemoveSymbol(4999);
+  globalData_00a43e88 = SymbolTable_Create(4999);
   globalData_00a43eac = 0;
   globalData_00a43e8c = 0;
   globalData_00a43ea0 = &globalData_00a43ea4;

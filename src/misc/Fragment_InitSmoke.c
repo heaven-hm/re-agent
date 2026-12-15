@@ -46,7 +46,7 @@ void Fragment_InitSmoke(int32_t parameter1,float parameter2)
     Particle2D_SetAutoDelete(unsignedValue2,0);
     unsignedValue2 = Game_GetWorld(globalData_005c1160 + 0x18,&localValue_c,&localValue_18,&localValue_20,0x49480000,0x10,0,floatValue1,0
                           ,200,0);
-    unsignedValue2 = Script_FormatString(unsignedValue2);
+    unsignedValue2 = Level_GetDynamic(unsignedValue2);
     unsignedValue2 = Particle2D_New(unsignedValue2);
     *(uint32_t *)(parameter1 + 0x10c) = unsignedValue2;
     Particle2D_SetAutoDelete(unsignedValue2,0);
@@ -55,7 +55,7 @@ void Fragment_InitSmoke(int32_t parameter1,float parameter2)
   if (*(int32_t *)(parameter1 + 0x104) == 1) {
     unsignedValue2 = Game_GetWorld(globalData_005c1160 + 0x18,&localValue_c,&localValue_18,&localValue_20,0x49480000,8,0,
                           1.0 / floatValue1,0,200,0);
-    unsignedValue2 = Script_FormatString(unsignedValue2);
+    unsignedValue2 = Level_GetDynamic(unsignedValue2);
     unsignedValue2 = Particle2D_New(unsignedValue2);
     *(uint32_t *)(parameter1 + 0x10c) = unsignedValue2;
     Particle2D_SetAutoDelete(unsignedValue2,0);

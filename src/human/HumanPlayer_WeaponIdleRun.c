@@ -34,10 +34,10 @@ void HumanPlayer_WeaponIdleRun(int32_t parameter1,int32_t parameter2)
     HumanPlayer_SetWeaponAnim(parameter2,*(int32_t *)(parameter2 + 0xd5c));
   }
   integerValue6 = integerValue3 + 0x4c4;
-  stackIntegerValue_8 = Table_GetAt(integerValue6,0);
+  stackIntegerValue_8 = WeaponSlots_Get(integerValue6,0);
   unsignedValue9 = *(uint32_t *)(parameter1 + 8);
   if (*(char *)(integerValue3 + 0xd44) != '\0') {
-    Human_TaskViewReset(*(uint32_t *)(integerValue3 + 0x4ec));
+    HumanTaskViewReset(*(uint32_t *)(integerValue3 + 0x4ec));
     *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
     *(uint32_t *)(parameter1 + 0x10) = 0;
     codePointer2 = (CodePointer *)**(uint32_t **)(parameter1 + 4);
@@ -46,7 +46,7 @@ void HumanPlayer_WeaponIdleRun(int32_t parameter1,int32_t parameter2)
     return;
   }
   if ((*(float *)(integerValue3 + 0x238) != 0.0) && (*(float *)(integerValue3 + 0x198) == 0.0)) {
-    parameter2 = Table_GetAt(integerValue6,0);
+    parameter2 = WeaponSlots_Get(integerValue6,0);
     unsignedValue4 = Script_EvalConst(string_WEAPON_ID_BINOCULARS_00538e40);
     integerValue5 = Task_FindWeapon(integerValue3,unsignedValue4);
     if (integerValue5 != 0) {
@@ -162,7 +162,7 @@ label_0040ecbe:
       }
       if (((((unsignedValue9 & 0x800) != 0) || (stackIntegerValue_8 == 0)) &&
           ((stackIntegerValue_4 != 0 || (globalData_0056e214 != '\0')))) && (stackIntegerValue_8 < pointerValue8[0x192])) {
-        Human_TaskViewReset(*(uint32_t *)(integerValue3 + 0x4ec));
+        HumanTaskViewReset(*(uint32_t *)(integerValue3 + 0x4ec));
         *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
         *(uint32_t *)(parameter1 + 0x10) = 3;
         codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0xc);
@@ -171,7 +171,7 @@ label_0040ecbe:
         return;
       }
       if ((*(float *)(integerValue3 + 0x1e0) != 0.0) && ((*(uint8_t *)(integerValue3 + 0x2f4) & 4) != 0)) {
-        Human_TaskViewReset(*(uint32_t *)(integerValue3 + 0x4ec));
+        HumanTaskViewReset(*(uint32_t *)(integerValue3 + 0x4ec));
         *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
         *(uint32_t *)(parameter1 + 0x10) = 5;
         codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0x14);
@@ -181,7 +181,7 @@ label_0040ecbe:
       }
     }
     if (*(int32_t *)(integerValue3 + 0xd4c) != -1) {
-      Human_TaskViewReset(*(uint32_t *)(integerValue3 + 0x4ec));
+      HumanTaskViewReset(*(uint32_t *)(integerValue3 + 0x4ec));
       *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
       *(uint32_t *)(parameter1 + 0x10) = 4;
       codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0x10);
@@ -202,13 +202,13 @@ label_0040ecbe:
       codePointer2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + (unsignedValue9 & 0xff) * 0x180];
       unsignedValue4 = Human_GetAttached(integerValue3,&parameter2);
       (*codePointer2)(unsignedValue4);
-      Human_TaskViewReset(*(uint32_t *)(integerValue3 + 0x4ec));
+      HumanTaskViewReset(*(uint32_t *)(integerValue3 + 0x4ec));
       HumanPlayer_StartAction(integerValue3,parameter2);
       return;
     }
     if (((*(float *)(integerValue3 + 0x230) != 0.0) && (*(float *)(integerValue3 + 400) == 0.0)) &&
        ((*(uint8_t *)(integerValue3 + 0x2f4) & 4) != 0)) {
-      Human_TaskViewReset(*(uint32_t *)(integerValue3 + 0x4ec));
+      HumanTaskViewReset(*(uint32_t *)(integerValue3 + 0x4ec));
       *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
       *(uint32_t *)(parameter1 + 0x10) = 0xb;
       codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0x2c);

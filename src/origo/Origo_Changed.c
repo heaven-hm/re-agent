@@ -69,6 +69,6 @@ void Origo_Changed(int32_t parameter1)
   stackDoubleValue_18 = stackDoubleValue_18 - (double)integerValue2;
   stackDoubleValue_10 = stackDoubleValue_10 - (double)*(int32_t *)(parameter1 + 0x120);
   stackDoubleValue_8 = stackDoubleValue_8 - (double)*(int32_t *)(parameter1 + 0x124);
-  WorldObject_CommitTransform(unsignedValue3,parameter1,&stackDoubleValue_18,0x45800000);
+  DynCube_Move(unsignedValue3,parameter1,&stackDoubleValue_18,0x45800000);
   return;
 }

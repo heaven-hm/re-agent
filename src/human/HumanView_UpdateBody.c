@@ -100,7 +100,7 @@ void HumanView_UpdateBody(int32_t parameter1,float parameter2)
                         * ((floatValue17 - (long double)0.5) + (floatValue17 - (long double)0.5)) + (long double)localValue_10c);
   }
   floatPointer1 = (float *)(parameter1 + 0xf8);
-  Mat33_FromEulerAngles(floatPointer1,(float)localValue_fc,localValue_130,localValue_10c);
+  Matrix_SetEuler(floatPointer1,(float)localValue_fc,localValue_130,localValue_10c);
   Human_GetEyePos(&localValue_124,parameter2);
   localValue_128 = *(float *)(parameter1 + 0x1a4);
   floatValue17 = (long double)localValue_128;
@@ -157,7 +157,7 @@ label_00464dd8:
     localValue_a0 = (double)(floatValue17 + (long double)localValue_114);
     unsignedValue9 = Game_GetEvent8(&localValue_130,0xffffffff,1);
     unsignedValue9 = Game_GetWorld(localValue_70,&localValue_88,&localValue_b0,1,unsignedValue9);
-    World_TraceBatch(unsignedValue9);
+    Coll_LinesEx(unsignedValue9);
     if (localValue_18 == 0) {
       unsignedPointer11 = &localValue_b0;
       doublePointer12 = &localValue_124;
@@ -171,9 +171,9 @@ label_00464dd8:
       localValue_c8 = localValue_68 - localValue_88;
       localValue_c0 = localValue_60 - localValue_80;
       localValue_b8 = localValue_58 - localValue_78;
-      floatValue17 = (long double)Vec3_Length(&localValue_c8);
+      floatValue17 = (long double)Vec3d_Length(&localValue_c8);
       localValue_fc = (double)floatValue17;
-      Vec3_Normalize(&localValue_c8);
+      Vec3d_Normalize(&localValue_c8);
       doubleValue7 = localValue_fc - 204.8;
       if (doubleValue7 < 0.0) {
         doubleValue7 = 0.0;
@@ -286,10 +286,10 @@ label_00465240:
     }
   }
   if (*(char *)(parameter1 + 0xd9) != '\0') {
-    Mat33_FromEulerAngles
+    Matrix_SetEuler
               (&localValue_f0,*(uint32_t *)(parameter1 + 0x1cc),0,*(uint32_t *)(parameter1 + 0x1d8));
     if (*(int32_t *)(parameter1 + 0x1ec) != 0) {
-      Mat33_RotateX(&localValue_f0,0xbfc90fdb);
+      Matrix_SetRotX(&localValue_f0,0xbfc90fdb);
     }
     localValue_b0 = (double)((uint64_t)(((uint64_t)(localValue_d4 * *(float *)(parameter1 + 0x100) +
                                 localValue_ec * *floatPointer1 + localValue_e0 * *(float *)(parameter1 + 0xfc)) << 32) | ((uint64_t)(localValue_d8 * *(float *)(parameter1 + 0x100) +
@@ -353,7 +353,7 @@ label_00465240:
     localValue_11c = (double)(localValue_104 + localValue_12c + (float)localValue_11c);
     localValue_114 = (double)(localValue_100 + localValue_128 + (float)localValue_114);
     unsignedValue9 = Game_GetWorld(parameter1,&localValue_124,*(uint32_t *)(parameter1 + 0xa0));
-    WorldObject_CommitTransform(unsignedValue9);
+    DynCube_Move(unsignedValue9);
   }
   return;
 }

@@ -24,7 +24,7 @@ void Graph_ParamsChanged(int32_t parameter1)
 
   unsignedValue1 = *(uint16_t *)(*(int32_t *)(parameter1 + 0x14) + 0x1c);
   unsignedValue3 = RigidDynCubeObj_GetType();
-  characterValue2 = TaskType_IsDerivedFrom(unsignedValue1,unsignedValue3);
+  characterValue2 = TaskType_IsA(unsignedValue1,unsignedValue3);
   if (characterValue2 == '\0') {
     if (*(char *)(parameter1 + 100) == '\0') goto label_004f91e1;
     Graph_GetWorldPos(localValue_18,parameter1);

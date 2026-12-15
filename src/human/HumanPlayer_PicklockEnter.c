@@ -69,7 +69,7 @@ void HumanPlayer_PicklockEnter(int32_t parameter1,float parameter2)
     doubleValue6 = -409.6;
   }
   else {
-    Mat33_PostRotateZ(&stackFloatValue_28,&stackFloatValue_28,0x40490fdb);
+    Matrix_RotateZ(&stackFloatValue_28,&stackFloatValue_28,0x40490fdb);
     doubleValue6 = 409.6;
   }
   stackUnsignedValue_58 = (double)stackFloatValue_24 * 2949.12 + (double)stackFloatValue_28 * doubleValue6;
@@ -86,7 +86,7 @@ void HumanPlayer_PicklockEnter(int32_t parameter1,float parameter2)
   *(uint32_t *)((int32_t)floatValue7 + 0xd64) = 0;
   stackUnsignedValue_58 = (double)(int64_t)ROUND(floatValue9 * (long double)30.0);
   *(uint32_t *)((int32_t)floatValue7 + 0xd60) = (uint32_t)stackUnsignedValue_58;
-  Human_ViewCam(floatValue7,3);
+  HumanViewCam(floatValue7,3);
   HumanPlayer_SetFlagD68(floatValue7);
   Human_SetExactMotion(floatValue7);
   HumanView_ClearAngles(*(uint32_t *)((int32_t)floatValue7 + 0x4ec));

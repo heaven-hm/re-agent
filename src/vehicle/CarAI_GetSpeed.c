@@ -46,10 +46,10 @@ long double CarAI_GetSpeed(double *parameter1)
   doublePointer1 = (double *)CarAI_GetCarPos();
   apdStack_a8[3] = (double *)0x4255c2;
   apdStack_a8[4] = parameter1 + 6;
-  unsignedValue2 = PatrolPath_Action();
+  unsignedValue2 = PatrolRoute_Current();
   apdStack_a8[2] = (double *)0x4255ca;
   apdStack_a8[3] = (double *)unsignedValue2;
-  PatrolPathCommand_Process();
+  PatrolPathCommand_GetType();
   apdStack_a8[2] = *(double **)(parameter1 + 0xd);
   apdStack_a8[1] = &localValue_60;
   apdStack_a8[0] = (double *)0x4255d8;
@@ -63,7 +63,7 @@ long double CarAI_GetSpeed(double *parameter1)
   if (floatValue8 <= (long double)1677721600.0) {
     apdStack_a8[4] = (double *)0x4256f9;
     apdStack_a8[5] = (double *)unsignedValue2;
-    apdStack_a8[4] = (double *)GameScreen_Process();
+    apdStack_a8[4] = (double *)GameScreen_GetView();
     apdStack_a8[3] = *(double **)((int32_t)parameter1 + 0x2c);
     apdStack_a8[2] = (double *)0x425703;
     integerValue5 = Graph_GetNode();
@@ -74,11 +74,11 @@ long double CarAI_GetSpeed(double *parameter1)
     if (integerValue5 == *(int32_t *)(parameter1 + 0xd)) {
       apdStack_a8[4] = (double *)0x4257e8;
       apdStack_a8[5] = parameter1 + 6;
-      integerValue5 = PatrolPath_OnTick();
+      integerValue5 = PatrolRoute_Next();
       if (integerValue5 == 0) goto label_004257d4;
       apdStack_a8[4] = (double *)0x4257f7;
       apdStack_a8[5] = (double *)integerValue5;
-      unsignedValue2 = PatrolPathCommand_Process();
+      unsignedValue2 = PatrolPathCommand_GetType();
       apdStack_a8[3] = (double *)0x4257ff;
       apdStack_a8[4] = (double *)unsignedValue2;
       integerValue4 = CarAI_IsMoveCmd();
@@ -94,7 +94,7 @@ long double CarAI_GetSpeed(double *parameter1)
       }
       apdStack_a8[4] = (double *)0x425810;
       apdStack_a8[5] = (double *)integerValue5;
-      apdStack_a8[4] = (double *)GameScreen_Process();
+      apdStack_a8[4] = (double *)GameScreen_GetView();
       apdStack_a8[3] = *(double **)((int32_t)parameter1 + 0x2c);
       apdStack_a8[2] = (double *)0x42581a;
       unsignedPointer3 = (uint32_t *)Graph_GetNode();
@@ -103,7 +103,7 @@ long double CarAI_GetSpeed(double *parameter1)
       apdStack_a8[2] = (double *)unsignedPointer3;
       Graph_GetNodePos();
       apdStack_a8[0] = parameter1;
-      Menu_CaraiErrorInGraphDNo(&localValue_30,*(uint32_t *)((int32_t)parameter1 + 0x2c),&localValue_30,*unsignedPointer3);
+      CarAI_GetPathPos(&localValue_30,*(uint32_t *)((int32_t)parameter1 + 0x2c),&localValue_30,*unsignedPointer3);
       localValue_48 = localValue_30 - localValue_60;
       localValue_40 = localValue_28 - localValue_58;
       localValue_38 = localValue_20 - localValue_50;
@@ -126,7 +126,7 @@ long double CarAI_GetSpeed(double *parameter1)
       apdStack_a8[0] = &localValue_30;
       apdStack_a8[1] = (double *)unsignedPointer3;
       Graph_GetNodePos();
-      Menu_CaraiErrorInGraphDNo
+      CarAI_GetPathPos
                 (&localValue_30,*(uint32_t *)((int32_t)parameter1 + 0x2c),&localValue_30,*unsignedPointer3,parameter1);
       localValue_48 = localValue_30 - localValue_60;
       localValue_40 = localValue_28 - localValue_58;
@@ -166,7 +166,7 @@ label_004257d4:
       doublePointer1 = (double *)((int32_t)doublePointer1 + 4);
       doublePointerPointer7 = doublePointerPointer7 + 1;
     }
-    floatValue8 = (long double)WeaponType_GetConfig();
+    floatValue8 = (long double)Vec3d_YawAngle();
     if (floatValue8 < (long double)0.0) {
       floatValue8 = -floatValue8;
     }

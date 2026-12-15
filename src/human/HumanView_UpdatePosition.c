@@ -40,7 +40,7 @@ void HumanView_UpdatePosition(int32_t parameter1)
                        floatValue2 * *(float *)(parameter1 + 0x94) + floatValue3 * *(float *)(parameter1 + 0x98) +
                       (float)localValue_8);
     unsignedValue4 = Game_GetWorld(parameter1,&localValue_18,*(uint32_t *)(parameter1 + 0xa0));
-    WorldObject_CommitTransform(unsignedValue4);
+    DynCube_Move(unsignedValue4);
   }
   return;
 }

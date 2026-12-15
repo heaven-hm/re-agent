@@ -33,7 +33,7 @@ void HumanView_AddToWorld(int32_t parameter1)
   localValue_4 = 0;
   *(uint8_t *)(parameter1 + 0xd8) = 1;
   *(uint8_t *)(parameter1 + 0xd9) = 1;
-  unsignedValue1 = DynObj_Missing(string_005_01_1_0053f4e4);
+  unsignedValue1 = VirModel_Find(string_005_01_1_0053f4e4);
   unsignedValue1 = Game_GetWorld(parameter1,5,unsignedValue1);
   BoneDynCubeObj_Init_004D9620(unsignedValue1);
   unsignedValue1 = Game_GetWorld(parameter1,&localValue_18,*(uint32_t *)(parameter1 + 0xa0),2);

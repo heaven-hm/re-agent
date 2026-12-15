@@ -24,13 +24,13 @@ void World_Shutdown(void)
   TaskEvent_UnmapSlot(10);
   TaskEvent_UnmapSlot(0xb);
   TaskEvent_UnmapSlot(0xd);
-  QTask_InitContext(8);
-  QTask_InitContext(9);
-  QTask_InitContext(10);
-  QTask_InitContext(0xb);
-  QTask_InitContext(0xc);
-  QTask_InitContext(0xd);
-  QTask_InitContext(globalData_00548176);
-  QTask_InitContext(globalData_00548177);
+  TaskEvent_Free(8);
+  TaskEvent_Free(9);
+  TaskEvent_Free(10);
+  TaskEvent_Free(0xb);
+  TaskEvent_Free(0xc);
+  TaskEvent_Free(0xd);
+  TaskEvent_Free(globalData_00548176);
+  TaskEvent_Free(globalData_00548177);
   return;
 }

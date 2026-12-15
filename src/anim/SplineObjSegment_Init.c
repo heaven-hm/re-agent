@@ -27,15 +27,15 @@ void SplineObjSegment_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = RigidDynCubeObj_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_SplineObjSegment_00548748,0x5b8,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_SplineObjSegment_00548748,0x5b8,unsignedValue1);
   globalData_00a5e3f4 = (uint16_t)unsignedValue1;
-  QTask_TriggerEvent(unsignedValue1,2,SplineObjSegment_LoadParameters);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL))),4,SplineObjSegment_Setup);
+  QTask_TriggerEvent(unsignedValue1,2,SplineObjSegment_Delete);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL))),4,SplineObjSegment_Render);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL))),10,SplineObjSegment_Process);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL))),0xb,AIGraph_LoadParameters);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL))),0xb,Task_Nothing);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL))),9,SplineObjSegment_Process);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL))),0xc,Sound_Invoke13);
-  unsignedValue1 = CellMask_GetDrawEvent(SplineObjSegment_Action);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL))),0xc,Task_YesHandler);
+  unsignedValue1 = CellMask_GetDrawEvent(SplineObjSegment_DrawMask);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL))),unsignedValue1);
   Task_SetGlobalFlags(0x10000000);
   TaskType_SetFlags(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL))),0x10000000);

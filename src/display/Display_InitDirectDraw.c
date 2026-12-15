@@ -95,7 +95,7 @@ void Display_InitDirectDraw(void)
       integerValue3 = Unresolved_004AF752();
       if (integerValue3 != 0) {
         Game_DataSymbolLoad();
-        DDERR_GENERIC();
+        DDraw_GetErrorString();
         Error_Show();
         do {
                     // WARNING: Do nothing block with infinite loop
@@ -104,7 +104,7 @@ void Display_InitDirectDraw(void)
       integerValue3 = (**(CodePointer **)(*unaffectedRegister + 0x20))();
       if (integerValue3 != 0) {
         Game_DataSymbolLoad();
-        DDERR_GENERIC();
+        DDraw_GetErrorString();
         Error_Show();
         do {
                     // WARNING: Do nothing block with infinite loop

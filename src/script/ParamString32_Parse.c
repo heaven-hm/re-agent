@@ -17,7 +17,7 @@
 
 void ParamString32_Parse(uint32_t parameter1,int32_t *parameter2)
 {
-  Script_TooFewParametersInLi(parameter2,1);
+  ParamCursor_Need(parameter2,1);
   Script_GetArgString(parameter2[1],*parameter2,parameter1,0x20);
   *parameter2 = *parameter2 + 1;
   return;

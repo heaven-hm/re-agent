@@ -41,7 +41,7 @@ void StatusMessageScreen_WrapText(void)
   float inputRegister;
 
   Unresolved_004A54A0();
-  unsignedValue5 = FX_Font4Fnt(inputRegister,inputRegister);
+  unsignedValue5 = StatusMessageScreen_GetFont(inputRegister,inputRegister);
   codePointer11 = (char *)0x0;
   pcStack0000000c = (char *)0x3;
   iStack00000004 = 0;

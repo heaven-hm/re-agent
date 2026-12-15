@@ -17,6 +17,6 @@
 
 void SoundSys_NewController(uint32_t parameter1)
 {
-  Object_Create(parameter1,globalData_00548808,0);
+  Task_New(parameter1,globalData_00548808,0);
   return;
 }

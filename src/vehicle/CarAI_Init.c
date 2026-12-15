@@ -27,21 +27,21 @@ void CarAI_Init(void)
   uint8_t localValue_5c [92];
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_CarAI_0053ba90,0x84,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_CarAI_0053ba90,0x84,unsignedValue1);
   globalData_0053ba50 = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,0,CarAI_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053ba50) & 0xFFFFULL))),1,CarAI_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053ba50) & 0xFFFFULL))),2,AIGraph_LoadParameters);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053ba50) & 0xFFFFULL))),2,Task_Nothing);
   unsignedValue1 = Param_GetTableEvent(CarAI_GetParams);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053ba50) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(CarAI_Process);
+  unsignedValue1 = Param_GetChangedEvent(CarAI_Changed);
   QTask_RemoveEventCallback(globalData_0053ba50,unsignedValue1);
   globalData_0057bc74 = ParamTable_New(3);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_0057bc74,localValue_84,localValue_5c,unsignedValue1);
+  ParamTable_Add(globalData_0057bc74,localValue_84,localValue_5c,unsignedValue1);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_0057bc74,localValue_84,localValue_64,unsignedValue1);
+  ParamTable_Add(globalData_0057bc74,localValue_84,localValue_64,unsignedValue1);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_0057bc74,localValue_84,localValue_60,unsignedValue1);
+  ParamTable_Add(globalData_0057bc74,localValue_84,localValue_60,unsignedValue1);
   return;
 }

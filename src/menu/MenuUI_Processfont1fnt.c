@@ -53,7 +53,7 @@ void MenuUI_Processfont1fnt(int32_t parameter1)
         *(uint32_t *)(integerValue6 + 0x20) = *(uint32_t *)(integerValue6 + 0x1c);
       }
       else {
-        unsignedValue4 = Menu_LocalSS(*(uint32_t *)(parameter1 + 0x44),*(uint32_t *)(integerValue6 + 0x1c));
+        unsignedValue4 = MenuManager_GetString(*(uint32_t *)(parameter1 + 0x44),*(uint32_t *)(integerValue6 + 0x1c));
         *(uint32_t *)(integerValue6 + 0x20) = unsignedValue4;
       }
       integerValue3 = integerValue3 + 1;

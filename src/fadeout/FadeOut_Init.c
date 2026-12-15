@@ -22,13 +22,13 @@ void FadeOut_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  globalData_00a5ec70 = TaskType_Register(string_FadeOutStart_0054da40,0x7c,unsignedValue1);
+  globalData_00a5ec70 = TaskType_New(string_FadeOutStart_0054da40,0x7c,unsignedValue1);
   unsignedValue1 = Task_GetRootType(0,0);
-  globalData_00a5ec78 = TaskType_Register(string_FadeOutEnd_0054da34,0x7c,unsignedValue1);
-  QTask_TriggerEvent(globalData_00a5ec70,2,GlowTask_Reset);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(GlowTask_Create);
+  globalData_00a5ec78 = TaskType_New(string_FadeOutEnd_0054da34,0x7c,unsignedValue1);
+  QTask_TriggerEvent(globalData_00a5ec70,2,FadeOutStart_Delete);
+  unsignedValue1 = Screen_GetDrawEvent(FadeOutStart_Draw);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5ec70) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(FadeOutEnd_Draw);
+  unsignedValue1 = Screen_GetDrawEvent(FadeOutEnd_Draw);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5ec78) & 0xFFFFULL))),unsignedValue1);
   globalData_00a5ec74 = 0;
   return;

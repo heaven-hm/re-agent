@@ -43,7 +43,7 @@ void FX_FailedGetMouseStateS(void)
     }
     integerValue1 = (**(CodePointer **)(*globalData_005c8e1c + 0x24))(globalData_005c8e1c,0x14,&piStack_24);
     if (integerValue1 != 0) {
-      unsignedValue2 = DIERR_GENERIC(integerValue1);
+      unsignedValue2 = DInput_GetErrorString(integerValue1);
       Error_Show(string_Failed_get_mouse_state_s_00542134,unsignedValue2);
       do {
                     // WARNING: Do nothing block with infinite loop

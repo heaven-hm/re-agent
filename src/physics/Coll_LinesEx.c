@@ -243,9 +243,9 @@ void Coll_LinesEx(int32_t parameter1,uint32_t *parameter2,double *parameter3,dou
                                ((int32_t)parameter4 - (int32_t)parameter3) + (int32_t)_parameter6);
           if (integerValue2 != 0) {
             if (*pointerValue6 != 0) {
-              floatValue11 = (long double)Vec3_DistanceSq(_parameter6,localValue_fc);
+              floatValue11 = (long double)Vec3d_DistanceSq(_parameter6,localValue_fc);
               localValue_c = (double)floatValue11;
-              floatValue11 = (long double)Vec3_DistanceSq(_parameter6,pointerValue6 + -0x14);
+              floatValue11 = (long double)Vec3d_DistanceSq(_parameter6,pointerValue6 + -0x14);
               if (floatValue11 <= (long double)localValue_c) goto label_004ce072;
             }
             localValue_194 = 0;

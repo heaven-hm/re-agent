@@ -50,12 +50,12 @@ void TerrainLightMap_Init(void)
 
   Random_Init(&globalData_00a76cd0);
   Random_Seed(&globalData_00a76cd0,0x19111911);
-  unsignedValue1 = TaskType_Register(string_TerrainLightMap_0054e304,0x110,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054875c) & 0xFFFFULL))),0,0
+  unsignedValue1 = TaskType_New(string_TerrainLightMap_0054e304,0x110,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054875c) & 0xFFFFULL))),0,0
                            );
   globalData_00a76cdc = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,0,TerrainLightMap_Create);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a76cdc) & 0xFFFFULL))),0x10,TerrainLightMap_Render);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a76cdc) & 0xFFFFULL))),2,TerrainLightMap_LoadParameters);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a76cdc) & 0xFFFFULL))),0x10,TerrainLightMap_Hide);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a76cdc) & 0xFFFFULL))),2,TerrainLightMap_Delete);
   unsignedValue1 = Param_GetTableEvent(TerrainLightMap_GetParams);
   QTask_RemoveEventCallback(globalData_00a76cdc,unsignedValue1);
   unsignedValue1 = Param_GetChangedEvent(TerrainLightMap_Setup);
@@ -72,35 +72,35 @@ void TerrainLightMap_Init(void)
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a76cdc) & 0xFFFFULL))),0xf,TerrainLightMap_Show);
   globalData_00a76d04 = ParamTable_New(0xf);
   unsignedValue1 = Param_ObjectPos(7,0);
-  Script_UndefinedParameterTy(globalData_00a76d04,localValue_110,localValue_a0,unsignedValue1);
+  ParamTable_Add(globalData_00a76d04,localValue_110,localValue_a0,unsignedValue1);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_00a76d04,localValue_110,localValue_58,unsignedValue1);
+  ParamTable_Add(globalData_00a76d04,localValue_110,localValue_58,unsignedValue1);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_00a76d04,localValue_110,localValue_3c,unsignedValue1);
+  ParamTable_Add(globalData_00a76d04,localValue_110,localValue_3c,unsignedValue1);
   unsignedValue1 = Param_PushButton(6,0);
-  Script_UndefinedParameterTy(globalData_00a76d04,localValue_110,&localValue_4b,unsignedValue1);
+  ParamTable_Add(globalData_00a76d04,localValue_110,&localValue_4b,unsignedValue1);
   unsignedValue1 = Param_Bool8(6,0);
-  Script_UndefinedParameterTy(globalData_00a76d04,localValue_110,&localValue_4c,unsignedValue1);
+  ParamTable_Add(globalData_00a76d04,localValue_110,&localValue_4c,unsignedValue1);
   unsignedValue1 = Param_Bool8(6,0);
-  Script_UndefinedParameterTy(globalData_00a76d04,localValue_110,localValue_4a,unsignedValue1);
+  ParamTable_Add(globalData_00a76d04,localValue_110,localValue_4a,unsignedValue1);
   unsignedValue1 = Param_Bool8(6,0);
-  Script_UndefinedParameterTy(globalData_00a76d04,localValue_110,&localValue_4d,unsignedValue1);
+  ParamTable_Add(globalData_00a76d04,localValue_110,&localValue_4d,unsignedValue1);
   unsignedValue1 = Param_PushButton(6,0);
-  Script_UndefinedParameterTy(globalData_00a76d04,localValue_110,&localValue_50,unsignedValue1);
+  ParamTable_Add(globalData_00a76d04,localValue_110,&localValue_50,unsignedValue1);
   unsignedValue1 = Param_PushButton(6,0);
-  Script_UndefinedParameterTy(globalData_00a76d04,localValue_110,&localValue_4e,unsignedValue1);
+  ParamTable_Add(globalData_00a76d04,localValue_110,&localValue_4e,unsignedValue1);
   unsignedValue1 = Param_PushButton(6,0);
-  Script_UndefinedParameterTy(globalData_00a76d04,localValue_110,&localValue_4f,unsignedValue1);
+  ParamTable_Add(globalData_00a76d04,localValue_110,&localValue_4f,unsignedValue1);
   unsignedValue1 = Param_Int32(1,0);
-  Script_UndefinedParameterTy(globalData_00a76d04,localValue_110,localValue_34,unsignedValue1);
+  ParamTable_Add(globalData_00a76d04,localValue_110,localValue_34,unsignedValue1);
   unsignedValue1 = Param_Bool8(1,0);
-  Script_UndefinedParameterTy(globalData_00a76d04,localValue_110,&localValue_48,unsignedValue1);
+  ParamTable_Add(globalData_00a76d04,localValue_110,&localValue_48,unsignedValue1);
   unsignedValue1 = Param_PushButton(6,0);
-  Script_UndefinedParameterTy(globalData_00a76d04,localValue_110,localValue_47,unsignedValue1);
+  ParamTable_Add(globalData_00a76d04,localValue_110,localValue_47,unsignedValue1);
   unsignedValue1 = Param_Bool8(6,0);
-  Script_UndefinedParameterTy(globalData_00a76d04,localValue_110,&localValue_45,unsignedValue1);
+  ParamTable_Add(globalData_00a76d04,localValue_110,&localValue_45,unsignedValue1);
   unsignedValue1 = Param_Bool8(6,0);
-  Script_UndefinedParameterTy(globalData_00a76d04,localValue_110,localValue_44,unsignedValue1);
+  ParamTable_Add(globalData_00a76d04,localValue_110,localValue_44,unsignedValue1);
   globalData_00b97d24 = 0;
   return;
 }

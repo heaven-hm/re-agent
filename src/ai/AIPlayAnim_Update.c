@@ -19,25 +19,25 @@ void AIPlayAnim_Update(uint32_t parameter1,int32_t parameter2)
 {
   char characterValue1;
 
-  AnimSound_LoadParameters
+  Debug_Log
             (parameter1,0xffffffff,string_Playing_animation_d_00541b18,
              *(uint32_t *)(*(int32_t *)(parameter2 + 0x28) + 8));
-  characterValue1 = Locomotion_GetState(parameter1,3);
+  characterValue1 = HumanAI_InPose(parameter1,3);
   if (characterValue1 != '\0') {
-    AnimSound_LoadParameters(parameter1,0xffffffff,string_In_progress_00541b0c);
+    Debug_Log(parameter1,0xffffffff,string_In_progress_00541b0c);
     return;
   }
   if (*(char *)(*(int32_t *)(parameter2 + 0x28) + 0xc) != '\0') {
     HumanAI_EndAction(parameter1,parameter2);
     return;
   }
-  characterValue1 = Locomotion_GetState(parameter1,0);
+  characterValue1 = HumanAI_InPose(parameter1,0);
   if (characterValue1 == '\0') {
-    AnimSound_LoadParameters(parameter1,0xffffffff,string_Waiting_for_standstate_00541af4);
+    Debug_Log(parameter1,0xffffffff,string_Waiting_for_standstate_00541af4);
     return;
   }
-  AnimSound_LoadParameters(parameter1,0xffffffff,string_Requesting_action_00541ae0);
-  AI_WriteChannel(parameter1,3,(float)*(int32_t *)(*(int32_t *)(parameter2 + 0x28) + 8));
+  Debug_Log(parameter1,0xffffffff,string_Requesting_action_00541ae0);
+  HumanAI_SetChannel(parameter1,3,(float)*(int32_t *)(*(int32_t *)(parameter2 + 0x28) + 8));
   *(uint8_t *)(*(int32_t *)(parameter2 + 0x28) + 0xc) = 1;
   return;
 }

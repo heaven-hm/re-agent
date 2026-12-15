@@ -95,7 +95,7 @@ label_0044c50f:
           if (integerValue10 != 0) {
             Sound_Stop(integerValue10);
           }
-          Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x1b8));
+          TaskRef_Remove(*(uint32_t *)(parameter1 + 0x1b8));
           *(uint32_t *)(parameter1 + 0x1b8) = 0;
         }
         if ((*(int32_t *)(parameter1 + 0x90) == 0) &&
@@ -129,7 +129,7 @@ label_0044c50f:
     if (integerValue9 != 0) {
       Sound_Stop(integerValue9);
     }
-    Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x1b8));
+    TaskRef_Remove(*(uint32_t *)(parameter1 + 0x1b8));
     *(uint32_t *)(parameter1 + 0x1b8) = 0;
   }
 label_0044c685:

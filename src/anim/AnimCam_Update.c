@@ -22,7 +22,7 @@ void AnimCam_Update(int32_t parameter1)
   (**(CodePointer **)(parameter1 + 0x100))(parameter1);
   *(uint32_t *)(parameter1 + 0x104) = *(uint32_t *)(parameter1 + 0x100);
   unsignedValue1 = Screen_GetFrame(0,0,0);
-  Camera_SubmitFrame(*(uint32_t *)(parameter1 + 0x88),parameter1 + 0xb8,parameter1 + 0x8c,
+  Camera_Set(*(uint32_t *)(parameter1 + 0x88),parameter1 + 0xb8,parameter1 + 0x8c,
                      *(uint32_t *)(parameter1 + 0xd0),0x3f800000,0,unsignedValue1);
   return;
 }

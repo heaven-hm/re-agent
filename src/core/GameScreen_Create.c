@@ -41,11 +41,11 @@ void GameScreen_Create(int32_t parameter1)
   unsignedValue2 = Game_GetWorld(integerValue1 + 0x60);
   unsignedValue2 = Viewport_New(parameter1,stackUnsignedValue_4,stackUnsignedValue_8,stackUnsignedValue_c,stackUnsignedValue_10,unsignedValue2);
   *(uint32_t *)(parameter1 + 0x24) = unsignedValue2;
-  FadeOutEnd_OnEvent(unsignedValue2);
+  FadeOutStart_New(unsignedValue2);
   unsignedValue3 = Game_GetWorld();
-  TerraDrawTask_OnEvent(unsignedValue2,unsignedValue3);
-  GlowTask_OnEvent(unsignedValue2);
-  FadeOutEnd_Process(unsignedValue2);
+  TerraDrawTask_New(unsignedValue2,unsignedValue3);
+  GlowTask_New(unsignedValue2);
+  FadeOutEnd_New(unsignedValue2);
   _globalData_005c8a20 = StatusScreen_New(parameter1);
   DebugText_New(parameter1,1);
   return;

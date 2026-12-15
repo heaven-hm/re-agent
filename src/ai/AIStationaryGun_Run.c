@@ -55,7 +55,7 @@ void AIStationaryGun_Run(int32_t parameter1)
   stackFloatValue_68 = 0.0;
   characterValue7 = '\0';
   aiStack_90[3] = 0x46f3bb;
-  Table_GetAt();
+  WeaponSlots_Get();
   integerValue6 = *(int32_t *)(parameter1 + 0x130);
   stackIntegerValue_60 = 0;
   stackUnsignedPointer_7c = (uint32_t *)0x46f3d1;
@@ -115,7 +115,7 @@ label_0046f427:
       doublePointer5 = (double *)((int32_t)doublePointer5 + 4);
       pointerValue11 = pointerValue11 + 1;
     }
-    floatValue13 = (long double)WeaponType_GetConfig();
+    floatValue13 = (long double)Vec3d_YawAngle();
     stackFloatValue_68 = (float)floatValue13;
     floatValue13 = (long double)Vec3d_LengthSq(&stackDoubleValue_58);
     stackFloatValue_5c = (float)floatValue13;
@@ -127,8 +127,8 @@ label_0046f427:
       doublePointer12 = (double *)((int32_t)doublePointer12 + 4);
     }
     stackDoubleValue_30 = 0.0;
-    Vec3_Normalize(&stackDoubleValue_40);
-    Vec3_Normalize(&stackDoubleValue_58);
+    Vec3d_Normalize(&stackDoubleValue_40);
+    Vec3d_Normalize(&stackDoubleValue_58);
     floatValue13 = (long double)Math_ACosF((float)((long double)stackDoubleValue_40 * (long double)stackDoubleValue_58 +
                                         (long double)stackDoubleValue_38 * (long double)stackDoubleValue_50 +
                                         (long double)stackDoubleValue_30 * (long double)stackDoubleValue_48));

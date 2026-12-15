@@ -43,7 +43,7 @@ void Glass_Blast(int32_t parameter1,int32_t parameter2)
   *(float *)(parameter1 + 0x13c) = (float)(floatValue2 + (long double)*(float *)(parameter1 + 0x13c));
   if ((floatValue2 != (long double)0.0) && (*(char *)(parameter1 + 0x144) == '\0')) {
     *(uint8_t *)(parameter1 + 0x144) = 1;
-    Env_333333333Glassshatte
+    GlassShatter_SpawnFrom
               (*(uint32_t *)(parameter1 + 0x6c),(float *)(parameter1 + 0x70),(double *)(parameter1 + 0x20),
                *(uint32_t *)(parameter2 + 4),*(uint32_t *)(parameter2 + 0x10),0x43cccccd);
   }

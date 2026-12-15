@@ -33,7 +33,7 @@ uint32_t Qvm_GetArg(int32_t *parameter1,int32_t parameter2,int32_t parameter3,in
   unsignedValue1 = *(uint32_t *)(integerValue4 + 0x14);
   integerValue2 = *(int32_t *)(integerValue4 + 0x1c);
   *(uint32_t *)(integerValue4 + 0x14) = *(uint32_t *)(*(int32_t *)(parameter3 + 0x10) + parameter4 * 4);
-  Qvm_Execute_004BCFD0(*(uint32_t *)(parameter3 + 0xc));
+  Qvm_Execute(*(uint32_t *)(parameter3 + 0xc));
   integerValue4 = *(int32_t *)(integerValue3 + 0xc);
   if ((*(int32_t *)(integerValue4 + 0x1c) < integerValue2) && (*(int32_t *)(integerValue4 + 0x20) == 0)) {
     if (parameter5 == 1) {

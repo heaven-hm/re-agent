@@ -25,7 +25,7 @@ uint32_t AIRunPanicking_Check(uint32_t parameter1,uint32_t *parameter2,int32_t p
   uint8_t stackArray_18 [24];
 
   Graph_GetNodePos(stackArray_18,parameter2);
-  floatValue3 = (long double)Vec3_Distance(parameter3,stackArray_18);
+  floatValue3 = (long double)Vec3d_Distance(parameter3,stackArray_18);
   floatValue4 = (long double)*(double *)(parameter3 + 0x18) * (long double)4096.0;
   unsignedValue2 = ((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((uint16_t)(floatValue4 < floatValue3) << 8 | (uint16_t)(NAN(floatValue4) || NAN(floatValue3)) << 10 |
                    (uint16_t)(floatValue4 == floatValue3) << 0xe) & 0xFFFFULL)));

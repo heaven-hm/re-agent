@@ -137,7 +137,7 @@ void Heli_UpdateWheels(int32_t parameter1)
               }
               localValue_300[3] = *(float *)localValue_320;
               localValue_2f0 = *(double *)((int32_t)localValue_320 + 4);
-              ForceAccumulator_Add(parameter1 + 0xf0,localValue_300);
+              Body_AddForce(parameter1 + 0xf0,localValue_300);
               *(int32_t *)(parameter1 + 0x1b8) = *(int32_t *)(parameter1 + 0x1b8) + 1;
               *(float *)(parameter1 + 0x108) = *(float *)(parameter1 + 0x108) * 0.95;
               *(float *)(parameter1 + 0x10c) = *(float *)(parameter1 + 0x10c) * 0.95;
@@ -178,9 +178,9 @@ void Heli_UpdateWheels(int32_t parameter1)
           else {
             floatValue1 = *(float *)(parameter1 + 0x98);
           }
-          floatValue14 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+          floatValue14 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
           unsignedValue5 = Game_GetWorld(parameter1,localValue_300,(float)(floatValue14 * (long double)floatValue1));
-          WorldObject_CommitTransform(unsignedValue5);
+          DynCube_Move(unsignedValue5);
         }
       }
     }

@@ -114,7 +114,7 @@ void TypeWriterBox_LoadParameters(int32_t parameter1)
     } while (stackIntegerValue_120 % integerValue5 != *(int32_t *)(parameter1 + 0x60));
   }
   unsignedValue4 = MenuWindow_GetType();
-  integerValue5 = StatusScreen_GetEvent_004E7530();
+  integerValue5 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue4 + integerValue5 * 0x180])(parameter1);
   MenuWindow_DrawEnd(parameter1,0x3f000000,stackFloatValue_128,0);
   return;

@@ -91,7 +91,7 @@ void HumanCamera_ThirdPersonUpdate(int32_t parameter1)
     }
   }
   else {
-    Mat33_FromEulerAngles
+    Matrix_SetEuler
               (&localValue_c4,*(uint32_t *)(parameter1 + 0x108),0,*(uint32_t *)(parameter1 + 0x10c));
     floatValue4 = -*(float *)(parameter1 + 0x110);
     floatValue5 = localValue_c0 * floatValue4;
@@ -139,7 +139,7 @@ void HumanCamera_ThirdPersonUpdate(int32_t parameter1)
     floatValue14 = (long double)fptan((long double)0.7853981852531433);
     localValue_74 = (float)floatValue14;
   }
-  Mat33_RotateX(&localValue_c4,0xbfc90fdb);
+  Matrix_SetRotX(&localValue_c4,0xbfc90fdb);
   localValue_40 = (double)((uint64_t)(((uint64_t)(localValue_9c[0] * localValue_c0 +
                               localValue_9c[1] * localValue_b4 + localValue_9c[2] * localValue_a8) << 32) | ((uint64_t)(localValue_9c[0] * localValue_c4 +
                               localValue_9c[1] * localValue_b8 + localValue_9c[2] * localValue_ac) & 0xFFFFFFFFULL)));

@@ -49,11 +49,11 @@ void Mouse_Open(void)
   unsignedValue1 = AppContext_GethWnd(6);
   integerValue2 = (**(CodePointer **)(integerValue2 + 0x34))(globalData_005c8e1c,unsignedValue1);
   if (integerValue2 == 0) {
-    FX_CouldNotGetMouseCaps();
+    Mouse_GetCaps();
     globalData_005c8e10 = 0;
     globalData_005c8e0c = 0;
     globalData_005c8e08 = 0;
-    FX_FailedToRegisterWinp(Input_InitKeyboard);
+    AppMain_AddWinProcCallback(Mouse_WinProcCB);
     return;
   }
   Error_Show(string_Could_not_set_cooperative_level_f_0054216c);

@@ -31,21 +31,21 @@ void EditCamera_Delete(int32_t parameter1)
     if (integerValue1 != 0) {
       QTask_FindType(integerValue1);
     }
-    Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x9c));
+    TaskRef_Remove(*(uint32_t *)(parameter1 + 0x9c));
   }
   if (*(int32_t **)(parameter1 + 0xa0) != (int32_t *)0x0) {
     integerValue1 = **(int32_t **)(parameter1 + 0xa0);
     if (integerValue1 != 0) {
       QTask_FindType(integerValue1);
     }
-    Qtask_UpdateList(*(uint32_t *)(parameter1 + 0xa0));
+    TaskRef_Remove(*(uint32_t *)(parameter1 + 0xa0));
   }
   if (*(int32_t **)(parameter1 + 0xa4) != (int32_t *)0x0) {
     integerValue1 = **(int32_t **)(parameter1 + 0xa4);
     if (integerValue1 != 0) {
       QTask_FindType(integerValue1);
     }
-    Qtask_UpdateList(*(uint32_t *)(parameter1 + 0xa4));
+    TaskRef_Remove(*(uint32_t *)(parameter1 + 0xa4));
   }
   return;
 }

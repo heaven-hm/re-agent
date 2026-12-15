@@ -21,7 +21,7 @@ void TerrDraw_Init(void)
   uint32_t *unsignedPointer2;
 
   Direct3D_AddSetModeCallback(TerrDraw_SetMode);
-  Direct3D_AddUnsetModeCallback(AnimSpline_Invoke2);
+  Direct3D_AddUnsetModeCallback(TerrDraw_UnsetMode);
   Direct3D_AddRestoreCallback(TerrDraw_Restore);
   unsignedPointer2 = &globalData_00a7e080;
   do {

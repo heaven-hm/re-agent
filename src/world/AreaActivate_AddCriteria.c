@@ -28,7 +28,7 @@ int32_t AreaActivate_AddCriteria(uint32_t parameter1,uint32_t parameter2)
       (&globalData_00a7a644)[integerValue2 * 3] = parameter1;
       (&globalData_00a7a648)[integerValue2 * 3] = parameter2;
       integerValue2 = 1 << ((uint8_t)integerValue2 & 0x1f);
-      TaskType_Set(parameter1,integerValue2);
+      Script_RegisterConstant(parameter1,integerValue2);
       return integerValue2;
     }
     codePointer1 = codePointer1 + 0xc;

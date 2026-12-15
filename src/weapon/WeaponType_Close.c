@@ -40,13 +40,13 @@ void WeaponType_Close(void)
       pointerValue1 = pointerValue1 + 0x1ba;
     } while (integerValue2 < globalData_0057b18c);
   }
-  QTask_InitContext((uint8_t)globalData_005391ac);
-  QTask_InitContext(igi_subpiece8((const void *)&(globalData_005391ac), 1));
-  QTask_InitContext(igi_subpiece8((const void *)&(globalData_005391ac), 2));
-  QTask_InitContext(igi_subpiece8((const void *)&(globalData_005391ac), 3));
-  QTask_InitContext((uint8_t)globalData_005391b0);
-  QTask_InitContext(igi_subpiece8((const void *)&(globalData_005391b0), 1));
-  QTask_InitContext(igi_subpiece8((const void *)&(globalData_005391b0), 2));
+  TaskEvent_Free((uint8_t)globalData_005391ac);
+  TaskEvent_Free(igi_subpiece8((const void *)&(globalData_005391ac), 1));
+  TaskEvent_Free(igi_subpiece8((const void *)&(globalData_005391ac), 2));
+  TaskEvent_Free(igi_subpiece8((const void *)&(globalData_005391ac), 3));
+  TaskEvent_Free((uint8_t)globalData_005391b0);
+  TaskEvent_Free(igi_subpiece8((const void *)&(globalData_005391b0), 1));
+  TaskEvent_Free(igi_subpiece8((const void *)&(globalData_005391b0), 2));
   globalData_0057b18c = 0;
   return;
 }

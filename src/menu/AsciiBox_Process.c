@@ -25,10 +25,10 @@ void AsciiBox_Process(int32_t parameter1)
     *(uint32_t *)(parameter1 + 0xd8) = 0;
   }
   if (*(int32_t *)(parameter1 + 0xdc) != 0) {
-    Qhash_Init(1);
+    Mem_PushMode(1);
     Mem_Free(*(uint32_t *)(parameter1 + 0xdc));
     *(uint32_t *)(parameter1 + 0xdc) = 0;
-    Qhash_Reset();
+    Mem_PopMode();
     *(uint32_t *)(parameter1 + 0xdc) = 0;
   }
   integerValue1 = Level_GetDeactivateEvent();

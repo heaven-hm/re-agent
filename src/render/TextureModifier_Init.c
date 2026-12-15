@@ -46,24 +46,24 @@ void TextureModifier_Init(void)
 
   Random_Init(&globalData_00a7acf8);
   Random_Seed(&globalData_00a7acf8,0x19111911);
-  unsignedValue1 = TaskType_Register(string_TextureModifier_0054e7a4,0xf0,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054875c) & 0xFFFFULL))),0,0)
+  unsignedValue1 = TaskType_New(string_TextureModifier_0054e7a4,0xf0,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054875c) & 0xFFFFULL))),0,0)
   ;
   globalData_00a7a8f0 = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,0xd,TextureModifier_Collect);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),0,TextureModifier_Create);
   QTask_RemoveEventCallback
-            (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),0x10,TextureModifier_Create_00505ED0);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),2,WeatherLightmap_Invoke9);
+            (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),0x10,TextureModifier_Leave);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),2,TextureModifier_Delete);
   unsignedValue1 = Param_GetTableEvent(TextureModifier_GetParams);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(TextureModifier_LoadParameters);
+  unsignedValue1 = Param_GetChangedEvent(TextureModifier_Changed);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),unsignedValue1);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),10,0);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),0xb,0);
   unsignedValue1 = QCube_GetNearClipEvent(0);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),unsignedValue1);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),0xc,0);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),0xf,TextureModifier_Push);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),0xf,TextureModifier_Enter);
   unsignedValue1 = DynCubeObj_GetMaskVisibleEvent(Task_ReturnZero);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),unsignedValue1);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),8,0);
@@ -71,23 +71,23 @@ void TextureModifier_Init(void)
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),5,0);
   globalData_00a7a8ec = ParamTable_New(9);
   unsignedValue1 = Param_ObjectPos(7,0);
-  Script_UndefinedParameterTy(globalData_00a7a8ec,localValue_f0,localValue_80,unsignedValue1);
+  ParamTable_Add(globalData_00a7a8ec,localValue_f0,localValue_80,unsignedValue1);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_00a7a8ec,localValue_f0,localValue_38,unsignedValue1);
+  ParamTable_Add(globalData_00a7a8ec,localValue_f0,localValue_38,unsignedValue1);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_00a7a8ec,localValue_f0,localValue_2c,unsignedValue1);
+  ParamTable_Add(globalData_00a7a8ec,localValue_f0,localValue_2c,unsignedValue1);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_00a7a8ec,localValue_f0,localValue_34,unsignedValue1);
+  ParamTable_Add(globalData_00a7a8ec,localValue_f0,localValue_34,unsignedValue1);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_00a7a8ec,localValue_f0,localValue_18,unsignedValue1);
+  ParamTable_Add(globalData_00a7a8ec,localValue_f0,localValue_18,unsignedValue1);
   unsignedValue1 = Param_Bool8(7,0);
-  Script_UndefinedParameterTy(globalData_00a7a8ec,localValue_f0,&localValue_20,unsignedValue1);
+  ParamTable_Add(globalData_00a7a8ec,localValue_f0,&localValue_20,unsignedValue1);
   unsignedValue1 = Param_PushButton(6,0);
-  Script_UndefinedParameterTy(globalData_00a7a8ec,localValue_f0,localValue_1f,unsignedValue1);
+  ParamTable_Add(globalData_00a7a8ec,localValue_f0,localValue_1f,unsignedValue1);
   unsignedValue1 = Param_PushButton(6,0);
-  Script_UndefinedParameterTy(globalData_00a7a8ec,localValue_f0,localValue_10,unsignedValue1);
+  ParamTable_Add(globalData_00a7a8ec,localValue_f0,localValue_10,unsignedValue1);
   unsignedValue1 = Param_Bool8(6,0);
-  Script_UndefinedParameterTy(globalData_00a7a8ec,localValue_f0,localValue_1b,unsignedValue1);
+  ParamTable_Add(globalData_00a7a8ec,localValue_f0,localValue_1b,unsignedValue1);
   globalData_00b97df8 = 0;
   return;
 }

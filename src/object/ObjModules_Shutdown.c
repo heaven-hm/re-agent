@@ -19,8 +19,8 @@ void ObjModules_Shutdown(void)
 {
   Light_Close();
   BoneObj_Shutdown();
-  DynCubeObj_Update();
-  Qtask_Shutdown();
-  QObj_Update();
+  DynCubeObj_Shutdown();
+  Camera_Close();
+  QObj_Close();
   return;
 }

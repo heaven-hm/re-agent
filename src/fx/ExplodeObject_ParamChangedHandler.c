@@ -34,8 +34,8 @@ void ExplodeObject_ParamChangedHandler(int32_t parameter1)
   uint8_t stackArray_80 [128];
 
   codePointer9 = (char *)(parameter1 + 0x170);
-  integerValue3 = DynObj_Missing(codePointer9);
-  integerValue4 = DynObj_Missing(parameter1 + 0x180);
+  integerValue3 = VirModel_Find(codePointer9);
+  integerValue4 = VirModel_Find(parameter1 + 0x180);
   if (((integerValue3 == 0) && (*codePointer9 != '\0')) && (*(char *)(parameter1 + 0x171) != '*')) {
     Game_DataSymbolLoad(stackArray_80,string_Model_s_not_available_0053bcac,codePointer9);
     unsignedValue6 = 0xffffffff;
@@ -109,8 +109,8 @@ void ExplodeObject_ParamChangedHandler(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue13 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
-  WorldObject_CommitTransform
+  floatValue13 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  DynCube_Move
             (*(uint32_t *)(parameter1 + 0x68),parameter1,parameter1 + 0xf0,(float)(floatValue13 * (long double)floatValue1)
             );
   unsignedValue5 = DynCubeObj_GetPosition(parameter1);
@@ -129,7 +129,7 @@ void ExplodeObject_ParamChangedHandler(int32_t parameter1)
   *(uint32_t *)(parameter1 + 500) = 0xffffffff;
   *(uint32_t *)(parameter1 + 0x1ec) = *(uint32_t *)(parameter1 + 0x1f0);
   *(uint32_t *)(parameter1 + 0x200) = unsignedValue5;
-  Script_Isexists(parameter1 + 0x194,parameter1);
+  VarString_Bind(parameter1 + 0x194,parameter1);
   Switch_UpdateLocal(parameter1);
   return;
 }

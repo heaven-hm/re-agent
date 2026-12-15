@@ -17,7 +17,7 @@
 
 void QCube_FreeTables(void)
 {
-  QTask_InitContext(globalData_00b015c8);
+  TaskEvent_Free(globalData_00b015c8);
   globalData_00b015c8 = 0xff;
   return;
 }

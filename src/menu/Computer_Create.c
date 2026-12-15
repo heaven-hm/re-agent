@@ -49,15 +49,15 @@ void Computer_Create(int32_t parameter1)
     unsignedValue2 = 0;
   }
   else {
-    unsignedValue2 = DynObj_Missing(string_mapcomputer_0053fdac);
+    unsignedValue2 = VirModel_Find(string_mapcomputer_0053fdac);
   }
   unsignedValue2 = Game_GetWorld(parameter1,unsignedValue2);
-  RigidDynCubeObj_Init_004C5710(unsignedValue2);
+  RigidDynCubeObj_Init(unsignedValue2);
   unsignedValue2 = Game_GetWorld(parameter1,1);
   DynCube_ListAdd(unsignedValue2);
   integerValue1 = parameter1 + 0x138;
   *(uint32_t *)(parameter1 + 0x130) = 0;
-  Camera_ResetFrameCounters(integerValue1);
+  Camera_Init(integerValue1);
   stackUnsignedValue_28 = 0x3f800000;
   stackUnsignedValue_24 = 0;
   stackUnsignedValue_20 = 0;
@@ -71,16 +71,16 @@ void Computer_Create(int32_t parameter1)
   floatValue3 = (long double)LevelFlow_GetHour(0);
   unsignedValue2 = Screen_GetFrame(parameter1,(float)floatValue3);
   floatValue3 = (long double)fptan((long double)0.7853981852531433);
-  Camera_SubmitFrame(integerValue1,&stackUnsignedValue_40,&stackUnsignedValue_28,(float)floatValue3,0x3f800000,0x43960000,unsignedValue2);
+  Camera_Set(integerValue1,&stackUnsignedValue_40,&stackUnsignedValue_28,(float)floatValue3,0x3f800000,0x43960000,unsignedValue2);
   unsignedValue2 = Game_GetWorld(integerValue1,0,0,0,0,0x3f800000);
   integerValue1 = Game_Get(0,0,0x3f800000,0x3f800000,unsignedValue2);
   unsignedValue2 = Viewport_New(*(uint32_t *)(integerValue1 + 0x44));
   *(uint32_t *)(parameter1 + 0x130) = unsignedValue2;
   integerValue1 = Game_Get();
-  unsignedValue2 = GameScreen_Process(*(uint32_t *)(integerValue1 + 0x44));
+  unsignedValue2 = GameScreen_GetView(*(uint32_t *)(integerValue1 + 0x44));
   Task_MoveAfter(*(uint32_t *)(parameter1 + 0x130),unsignedValue2);
   unsignedValue2 = Game_GetWorld();
-  TerraDrawTask_OnEvent(*(uint32_t *)(parameter1 + 0x130),unsignedValue2);
+  TerraDrawTask_New(*(uint32_t *)(parameter1 + 0x130),unsignedValue2);
   Viewport_SetList(*(uint32_t *)(parameter1 + 0x130),1,0);
   Viewport_SetDrawWorld(*(uint32_t *)(parameter1 + 0x130),0);
   Viewport_SetList(*(uint32_t *)(parameter1 + 0x130),0,0);
@@ -88,7 +88,7 @@ void Computer_Create(int32_t parameter1)
   globalData_0053fd9c = Rain_IsEnabled();
   Rain_Enable(0);
   integerValue1 = Game_Get();
-  unsignedValue2 = GameScreen_Process(*(uint32_t *)(integerValue1 + 0x44));
+  unsignedValue2 = GameScreen_GetView(*(uint32_t *)(integerValue1 + 0x44));
   Viewport_SetDrawWorld(unsignedValue2,0);
   Viewport_SetList(unsignedValue2,0xffffffff,0);
   Viewport_SetList(unsignedValue2,0,0);
@@ -97,9 +97,9 @@ void Computer_Create(int32_t parameter1)
   ComputerMap_SetStartTask(*(uint32_t *)(integerValue1 + 0x14));
   integerValue1 = Computer_IsMapEnabled();
   if (integerValue1 == 0) {
-    AI_NoNewFunctionForMenu(2);
+    ComputerMenu_OpenScreen(2);
     return;
   }
-  AI_NoNewFunctionForMenu(1);
+  ComputerMenu_OpenScreen(1);
   return;
 }

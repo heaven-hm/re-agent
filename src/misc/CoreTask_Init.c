@@ -18,7 +18,7 @@
 void CoreTask_Init(void)
 {
   CoreScript_Init();
-  QTask_Init();
-  AnimSound_LoadParameters();
+  Task_InitSystem();
+  Debug_Log();
   return;
 }

@@ -17,6 +17,6 @@
 
 void AnimTriggerEvent_Shutdown(void)
 {
-  QTask_InitContext(globalData_00a5ef88);
+  TaskEvent_Free(globalData_00a5ef88);
   return;
 }

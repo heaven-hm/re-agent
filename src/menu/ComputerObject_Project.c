@@ -22,13 +22,13 @@ void ComputerObject_Project(float *parameter1,float *parameter2,int32_t paramete
   int32_t integerValue3;
   long double floatValue4;
 
-  integerValue3 = Display_GetActiveMode();
+  integerValue3 = Display_GetMode();
   floatValue2 = ((float)*(int32_t *)(integerValue3 + 4) * 0.5) / (parameter2[2] * *(float *)(parameter3 + 8));
-  integerValue3 = Display_GetActiveMode();
+  integerValue3 = Display_GetMode();
   *parameter1 = floatValue2 * *parameter2 + (float)*(int32_t *)(integerValue3 + 4) * 0.5;
   floatValue4 = (long double)Display_GetAspect();
   floatValue1 = parameter2[1];
-  integerValue3 = Display_GetActiveMode();
+  integerValue3 = Display_GetMode();
   parameter1[1] = (float)*(int32_t *)(integerValue3 + 8) * 0.5 + (float)(floatValue4 * (long double)floatValue1 * (long double)floatValue2);
   return;
 }

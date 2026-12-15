@@ -29,22 +29,22 @@ void GunCABarrel_Event(int32_t parameter1,int32_t parameter2)
   if (*(int32_t *)(parameter2 + 8) == 5) {
     integerValue2 = 0;
     do {
-      WeaponType_UpdateAnim(&localValue_20,parameter1,integerValue2);
+      Model_GetPoint(&localValue_20,parameter1,integerValue2);
       localValue_20 = localValue_20 + *(double *)(parameter1 + 0x20);
       localValue_18 = localValue_18 + *(double *)(parameter1 + 0x28);
       localValue_10 = localValue_10 + *(double *)(parameter1 + 0x30);
       localValue_2c = -*(float *)(parameter1 + 0x74) * 113.0;
       localValue_28 = -*(float *)(parameter1 + 0x80) * 113.0;
       localValue_24 = -*(float *)(parameter1 + 0x8c) * 113.0;
-      unsignedValue1 = Script_FormatString(&localValue_20,&localValue_2c,parameter1 + 0x70,string_113_01_1_00540368);
-      Gun_SpawnCasing(unsignedValue1);
+      unsignedValue1 = Level_GetDynamic(&localValue_20,&localValue_2c,parameter1 + 0x70,string_113_01_1_00540368);
+      GunCasing_New(unsignedValue1);
       integerValue2 = integerValue2 + 1;
     } while (integerValue2 < 6);
-    unsignedValue1 = DynObj_Missing(string_101_02_1_0054035c);
+    unsignedValue1 = VirModel_Find(string_101_02_1_0054035c);
     RigidDynCubeObj_SetModel(parameter1,unsignedValue1);
   }
   if (*(int32_t *)(parameter2 + 8) == 6) {
-    integerValue2 = DynObj_Missing(string_101_05_1_00540350);
+    integerValue2 = VirModel_Find(string_101_05_1_00540350);
     if (integerValue2 == 0) {
       Error_Show(string_VirModel_is_null_0054033c);
       do {

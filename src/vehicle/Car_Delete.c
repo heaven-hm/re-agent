@@ -26,7 +26,7 @@ void Car_Delete(int32_t parameter1)
     DynCube_Remove(unsignedValue1);
   }
   unsignedValue1 = Game_GetTaskList3(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
+  QTaskList_Remove(unsignedValue1);
   if (*(int32_t *)(parameter1 + 0x74c) != 0) {
     QTaskList_Free(*(int32_t *)(parameter1 + 0x74c));
   }
@@ -41,7 +41,7 @@ void Car_Delete(int32_t parameter1)
   VarString_Free(parameter1 + 0x978);
   VarString_Free(parameter1 + 0x9c8);
   unsignedValue1 = Game_GetTaskList4(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
+  QTaskList_Remove(unsignedValue1);
   AIDetection_RemoveRefs(parameter1 + 0xa90);
   return;
 }

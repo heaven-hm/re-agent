@@ -94,7 +94,7 @@ void SplinePath_GetMatrix(int32_t parameter1,float *parameter2,int32_t parameter
                     (floatValue8 * (long double)localValue_3c[0] + floatValue8 * (long double)localValue_3c[0]));
   localValue_8 = (1.0 - (localValue_3c[0] * localValue_3c[0] + localValue_3c[0] * localValue_3c[0])) -
             (localValue_3c[1] * localValue_3c[1] + localValue_3c[1] * localValue_3c[1]);
-  floatPointer5 = (float *)SplinePathDynCubeObj_Process(localValue_3c,parameter1,parameter3,parameter4);
+  floatPointer5 = (float *)SplinePath_GetTangent(localValue_3c,parameter1,parameter3,parameter4);
   floatValue1 = *floatPointer5;
   localValue_64 = floatPointer5[1];
   localValue_60 = floatPointer5[2];

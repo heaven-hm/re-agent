@@ -48,7 +48,7 @@ void Car_UpdateDetector(int32_t parameter1)
         unsignedPointer5 = unsignedPointer5 + 1;
       }
       *(uint8_t *)(parameter1 + 0xa88) = 0;
-      Car_DetectionSweep(parameter1 + 0xa90,(uint32_t *)(parameter1 + 0xa18),parameter1,1);
+      AIDetector_Update(parameter1 + 0xa90,(uint32_t *)(parameter1 + 0xa18),parameter1,1);
     }
     if ((*(char *)(parameter1 + 0x91d) == '\0') && (characterValue1 != '\0')) {
       AIDetection_RemoveRefs(parameter1 + 0xa90);

@@ -22,7 +22,7 @@ void AIFunction_SetSecondaryViewLength(uint32_t *parameter1,uint32_t parameter2,
   long double floatValue3;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  floatValue3 = (long double)Profile_ValueSet(parameter3,0);
+  floatValue3 = (long double)Script_GetArgReal(parameter3,0);
   *(double *)(globalData_005bda58 + 0xd0) = (double)(floatValue3 * (long double)4096.0);
   integerValue1 = globalData_005bda58;
   if (*(double *)(globalData_005bda58 + 0xd8) < *(double *)(globalData_005bda58 + 0xd0)) {

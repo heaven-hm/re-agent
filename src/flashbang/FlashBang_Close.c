@@ -19,7 +19,7 @@ void FlashBang_Close(void)
 {
   uint16_t extraOutputRegister;
 
-  QTask_InitContext(globalData_00540914);
+  TaskEvent_Free(globalData_00540914);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c1144) & 0xFFFFULL))));
   return;
 }

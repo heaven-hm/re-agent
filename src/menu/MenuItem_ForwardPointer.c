@@ -33,7 +33,7 @@ void MenuItem_ForwardPointer(int32_t parameter1,uint32_t parameter2)
       }
       (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue2;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      unsignedValue2 = EditRigidObjAttachedToBone_OnTick();
+      unsignedValue2 = MenuItemTask_GetPointerEvent();
       if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer3[7]] != (CodePointer *)0x0)
       {
         (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer3[7]])(unsignedPointer3,parameter2)

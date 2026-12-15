@@ -87,7 +87,7 @@ long double CarAI_GetChaseSpeed(int32_t parameter1)
       doublePointer1 = (double *)((int32_t)doublePointer1 + 4);
       pointerpointerpointerUnsigned6 = pointerpointerpointerUnsigned6 + 1;
     }
-    floatValue7 = (long double)WeaponType_GetConfig();
+    floatValue7 = (long double)Vec3d_YawAngle();
     if (floatValue7 < (long double)0.0) {
       floatValue7 = -floatValue7;
     }

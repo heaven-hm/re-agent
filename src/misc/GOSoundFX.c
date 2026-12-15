@@ -23,9 +23,9 @@ void GOSoundFX(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
   long double floatValue4;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  unsignedValue1 = Script_GetArg(parameter3,0);
+  unsignedValue1 = Script_GetArgInt(parameter3,0);
   (&globalData_00bc2054)[globalData_00bc2380 * 0x564] = unsignedValue1;
-  floatValue4 = (long double)Profile_ValueSet(parameter3,1);
+  floatValue4 = (long double)Script_GetArgReal(parameter3,1);
   stackArrayOfPointers_18[0] = (uint8_t *)0x0;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;
   stackArrayOfPointers_18[3] = (uint8_t *)0x0;

@@ -27,8 +27,8 @@ void Material_Init(void)
   globalData_00538518 = QTask_UnableToAllocateEven(0);
   globalData_00538519 = QTask_UnableToAllocateEven(0);
   globalData_0053851a = QTask_UnableToAllocateEven(0);
-  Game_DefineOptions(string_SetActiveMaterial_00538544,SetActiveMaterial,0,0xffffffff);
-  Game_DefineOptions(string_DefineQMaterial_00538534,DefineQMaterial,0,0xffffffff);
-  Game_DefineOptions(string_DefineGameMaterial_00538520,DefineGameMaterial,0,0xffffffff);
+  Script_RegisterFunction(string_SetActiveMaterial_00538544,GameMaterial_SetActive,0,0xffffffff);
+  Script_RegisterFunction(string_DefineQMaterial_00538534,DefineQMaterial,0,0xffffffff);
+  Script_RegisterFunction(string_DefineGameMaterial_00538520,DefineGameMaterial,0,0xffffffff);
   return;
 }

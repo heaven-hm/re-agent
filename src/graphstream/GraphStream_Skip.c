@@ -37,7 +37,7 @@ void GraphStream_Skip(uint32_t parameter1,uint32_t parameter2)
       return;
     }
     File_Flush(*(uint32_t *)(unsignedValue1 + 4));
-    Resource_Unpack(*(uint32_t *)(unsignedValue1 + 4),&parameter2,1);
+    File_Read(*(uint32_t *)(unsignedValue1 + 4),&parameter2,1);
     switch(parameter2 & 0xff) {
     case 0:
     case 1:
@@ -60,12 +60,12 @@ void GraphStream_Skip(uint32_t parameter1,uint32_t parameter2)
       break;
     case 9:
       File_Flush(*(uint32_t *)(unsignedValue1 + 4));
-      Resource_Unpack(*(uint32_t *)(unsignedValue1 + 4),&parameter1,1);
+      File_Read(*(uint32_t *)(unsignedValue1 + 4),&parameter1,1);
       unsignedValue4 = parameter1 & 0xff;
       goto label_004fa47b;
     case 10:
       File_Flush(*(uint32_t *)(unsignedValue1 + 4));
-      Resource_Unpack(*(uint32_t *)(unsignedValue1 + 4),&localValue_4,4);
+      File_Read(*(uint32_t *)(unsignedValue1 + 4),&localValue_4,4);
       unsignedValue4 = localValue_4;
 label_004fa47b:
       if (unsignedValue4 != 0) break;

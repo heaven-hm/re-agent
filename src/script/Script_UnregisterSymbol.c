@@ -17,6 +17,6 @@
 
 void Script_UnregisterSymbol(uint32_t parameter1)
 {
-  Sys_UndefinedSymbolS(parameter1);
+  Script_DeleteSymbol(parameter1);
   return;
 }

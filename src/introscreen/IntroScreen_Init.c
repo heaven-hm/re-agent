@@ -22,12 +22,12 @@ void IntroScreen_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_IntroScreen_005394cc,0x38,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_IntroScreen_005394cc,0x38,unsignedValue1);
   globalData_0057b198 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,MovieSubtitle_RegisterMedia);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),1,IntroScreen_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),2,IntroScreen_Setup);
-  Script_RegisterNamespace(string_INTROSCREEN_005394a4,string_LOCAL_screens_intro_005394b4);
-  Sound_Load(string_LOCAL_screens_intro_005394b4);
+  QTask_RemoveEventCallback(unsignedValue1,0,IntroScreen_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),1,IntroScreen_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),2,IntroScreen_Delete);
+  Alias_Set(string_INTROSCREEN_005394a4,string_LOCAL_screens_intro_005394b4);
+  SoundLoad(string_LOCAL_screens_intro_005394b4);
   return;
 }

@@ -34,7 +34,7 @@ void Human_NearClipHandler(int32_t parameter1,uint32_t parameter2)
     unsignedValue3 = QCube_GetNearClipEvent();
     unsignedValue4 = BoneDynCubeObj_GetType();
     (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (unsignedValue4 & 0xffff)])(parameter1,parameter2);
-    integerValue1 = Table_GetAt(parameter1 + 0x4c4,0);
+    integerValue1 = WeaponSlots_Get(parameter1 + 0x4c4,0);
     if (integerValue1 != 0) {
       stackArray_48[0] = 0;
       unsignedValue3 = Gun_GetEvent2();

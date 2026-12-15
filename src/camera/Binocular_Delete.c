@@ -19,8 +19,8 @@ void Binocular_Delete(int32_t parameter1)
 {
   uint32_t unsignedValue1;
 
-  Binocular_Process(parameter1);
-  Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x1c0));
+  Binocular_StopSound(parameter1);
+  TaskRef_Remove(*(uint32_t *)(parameter1 + 0x1c0));
   unsignedValue1 = Gun_GetType();
   (**(CodePointer **)(&globalData_00a976e0 + (unsignedValue1 & 0xffff) * 4))(parameter1);
   return;

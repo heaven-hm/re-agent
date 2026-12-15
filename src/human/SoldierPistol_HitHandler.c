@@ -37,9 +37,9 @@ void SoldierPistol_HitHandler(float parameter1,uint32_t *parameter2)
   integerValue6 = *(int32_t *)((int32_t)parameter1 + 0x800);
   floatPointer1 = (float *)((int32_t)parameter1 + 0x254);
   if ((integerValue6 == 0) || (characterValue2 = *(char *)(integerValue6 + 0x3abd), *(char *)(integerValue6 + 0x3abc) == '\0')) {
-    integerValue6 = Human_ResolveHitZone(parameter1,parameter2);
+    integerValue6 = Human_GetHitZone(parameter1,parameter2);
     *(int32_t *)((int32_t)parameter1 + 0x2e8) = integerValue6;
-    Human_GetLimbDamageRecord(floatPointer1,integerValue6);
+    HumanDamage_GetZone(floatPointer1,integerValue6);
     if (((integerValue6 == 0xf) || (integerValue6 == 0x10)) && (characterValue2 != '\0')) {
       parameter1 = (float)parameter2[1];
     }
@@ -81,6 +81,6 @@ void SoldierPistol_HitHandler(float parameter1,uint32_t *parameter2)
   stackUnsignedValue_18 = 1;
   stackUnsignedValue_14 = 0;
   stackUnsignedValue_4 = stackUnsignedValue_8;
-  AI_TakeCover(*(uint32_t *)(integerValue4 + 0x800),&stackUnsignedValue_1c);
+  HumanAI_Send(*(uint32_t *)(integerValue4 + 0x800),&stackUnsignedValue_1c);
   return;
 }

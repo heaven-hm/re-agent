@@ -20,7 +20,7 @@ void HumanPlayer_LadderSlideEnter(int32_t parameter1,int32_t parameter2)
   uint32_t unsignedValue1;
 
   *(uint8_t *)(parameter2 + 0x33d) = 0;
-  Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
+  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
   HumanPlayer_SetWeaponAnim(parameter2,0);
   Human_EnableCollision(parameter2);
   unsignedValue1 = Sound_Play(parameter2,string_wire_slide_1_00538dc4);

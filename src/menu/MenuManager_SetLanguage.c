@@ -24,7 +24,7 @@ void MenuManager_SetLanguage(uint32_t *parameter1,int32_t parameter2,uint32_t pa
 
   *(uint32_t *)(parameter2 + 0x28) = 6;
   *(uint32_t *)(parameter2 + 0x2c) = 4;
-  unsignedValue1 = Script_GetArg(parameter3,0);
+  unsignedValue1 = Script_GetArgInt(parameter3,0);
   *(uint32_t *)(parameter2 + 0x27e4) = unsignedValue1;
   stackArrayOfPointers_18[0] = (uint8_t *)0x1;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;

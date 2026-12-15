@@ -21,7 +21,7 @@ void Soldier_CrouchReloadRun(int32_t parameter1,int32_t parameter2)
   CodePointer *codePointer2;
   uint32_t unsignedValue3;
 
-  unsignedValue3 = Table_GetAt(parameter2 + 0x4c4,0);
+  unsignedValue3 = WeaponSlots_Get(parameter2 + 0x4c4,0);
   unsignedValue1 = *(uint32_t *)(parameter1 + 8);
   if ((unsignedValue1 & 4) == 0) {
     *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);

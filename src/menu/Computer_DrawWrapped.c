@@ -37,9 +37,9 @@ int32_t Computer_DrawWrapped (int32_t parameter1,int32_t parameter2,uint32_t par
   localValue_210 = parameter1;
   localValue_20c = parameter2;
   localValue_100[0] = '\0';
-  Qhash_Init(1);
+  Mem_PushMode(1);
   integerValue3 = Text_New(parameter7,0,0,&globalData_00567c74);
-  Qhash_Reset();
+  Mem_PopMode();
   *(uint32_t *)(integerValue3 + 0x24) = *(uint32_t *)(integerValue3 + 0x24) | 0x40000;
   parameter8 = parameter8 * 0xc;
   *(uint32_t *)(integerValue3 + 0xc) = parameter3;

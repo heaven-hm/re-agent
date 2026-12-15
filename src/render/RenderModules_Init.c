@@ -18,22 +18,22 @@
 void RenderModules_Init(void)
 {
   TerrainModules_Init();
-  DynObj_Initmodels();
-  PointlightDynCubeObj_Init();
+  Model_Init();
+  LightObj_Init();
   Sky_Init();
   LensFlare_Init();
   Sprite3D_Init();
-  Camera_ApplyLineFilter();
-  MagicObj_Initialize();
-  Terrain_BuildMipMaps();
-  PolyListDynCubeObj_Init();
-  AnimSound_LoadParameters();
+  RigidDynCubeObj_OpenD3D();
+  MagicObj_Open();
+  BoneDynCubeObj_OpenD3D();
+  PolyList_Init();
+  Debug_Log();
   SplineObjSegment_Init();
-  Shadow_Init();
-  Render_Genericuvfromrenderm();
+  Shadow_Open();
+  Mesh3D_Init();
   BoneMagicObj_Init();
-  Sector_Init();
-  MagicObjContainer_Init();
+  Sector_Open();
+  MagicObjContainer_Open();
   Rain_Init();
   SkyDome_Init();
   Direct3DRender_Init();

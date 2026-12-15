@@ -17,6 +17,6 @@
 
 void Flow_New(uint32_t parameter1)
 {
-  Object_Create(parameter1,globalData_00567c7c,0);
+  Task_New(parameter1,globalData_00567c7c,0);
   return;
 }

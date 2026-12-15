@@ -86,7 +86,7 @@ void SplinePathGuide_Run(int32_t parameter1)
       *(uint32_t *)(parameter1 + 0x38) = unsignedValue5;
       SplinePath_GetMatrix(integerValue9,integerValue10 + 0x70,*(uint32_t *)(parameter1 + 0x28),unsignedValue5);
       unsignedPointer12 = (uint32_t *)
-                SplinePathDynCubeObj_OnEvent
+                SplinePath_GetPos
                           (stackArray_18,integerValue9,*(uint32_t *)(parameter1 + 0x28),
                            *(uint32_t *)(parameter1 + 0x38));
       doublePointer13 = &stackDoubleValue_30;
@@ -98,7 +98,7 @@ void SplinePathGuide_Run(int32_t parameter1)
       stackFloatValue_3c = (float)((long double)stackDoubleValue_30 - (long double)*(double *)(integerValue10 + 0x20));
       stackFloatValue_38 = (float)((long double)stackDoubleValue_28 - (long double)*(double *)(integerValue10 + 0x28));
       stackFloatValue_34 = (float)((long double)stackDoubleValue_20 - (long double)*(double *)(integerValue10 + 0x30));
-      WorldObject_CommitTransform(globalData_00a44344,integerValue10,&stackDoubleValue_30,*(uint32_t *)(integerValue10 + 0x44));
+      DynCube_Move(globalData_00a44344,integerValue10,&stackDoubleValue_30,*(uint32_t *)(integerValue10 + 0x44));
       if ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054ed52 * 0x180 + (uint32_t)*(uint16_t *)(integerValue10 + 0x1c)] !=
           (CodePointer *)0x0) {
         (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054ed52 * 0x180 + (uint32_t)*(uint16_t *)(integerValue10 + 0x1c)])

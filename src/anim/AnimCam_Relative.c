@@ -99,7 +99,7 @@ void AnimCam_Relative(int32_t parameter1)
           floatPointer6 = floatPointer6 + 1;
           floatPointer8 = floatPointer8 + 1;
         }
-        Mat33_RotateX(&stackFloatValue_f0,0xbfc90fdb);
+        Matrix_SetRotX(&stackFloatValue_f0,0xbfc90fdb);
         afStack_88[0] =
              stackFloatValue_f0 * localValue_118[0] + igi_subpiece32((const void *)&(stackUnsignedValue_e8), 4) * localValue_118[1] + stackFloatValue_d8 * localValue_118[2];
         afStack_88[1] =

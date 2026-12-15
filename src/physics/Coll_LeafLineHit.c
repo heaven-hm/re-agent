@@ -217,7 +217,7 @@ uint32_t Coll_LeafLineHit(int16_t *parameter1,double *parameter2,double *paramet
     localValue_648 = localValue_608[unsignedValue14 * 3 + 1] - *doublePointer21;
     localValue_640 = localValue_608[unsignedValue14 * 3 + 2] - *doublePointer1;
     Vec3d_Cross(&localValue_6b0,&localValue_668,&localValue_650);
-    Vec3_Normalize(&localValue_6b0);
+    Vec3d_Normalize(&localValue_6b0);
     localValue_680 = (float)localValue_668;
     localValue_67c = (float)localValue_660;
     localValue_678 = (float)localValue_658;
@@ -229,7 +229,7 @@ uint32_t Coll_LeafLineHit(int16_t *parameter1,double *parameter2,double *paramet
     localValue_68c = (float)((long double)localValue_638 - (long double)*doublePointer18);
     localValue_688 = (float)((long double)localValue_630 - (long double)*doublePointer21);
     localValue_684 = (float)((long double)localValue_628 - (long double)*doublePointer1);
-    integerValue13 = Vec3_ProjectRayPlane(&localValue_6bc,&localValue_68c,&localValue_698,&localValue_728);
+    integerValue13 = Vec3_RayPlane(&localValue_6bc,&localValue_68c,&localValue_698,&localValue_728);
     if (integerValue13 != 0) {
       characterValue12 = Vec3_TriangleCoords(0,0,&localValue_6bc,&localValue_680,&localValue_674,&localValue_728);
       if (characterValue12 != '\0') {
@@ -278,9 +278,9 @@ uint32_t Coll_LeafLineHit(int16_t *parameter1,double *parameter2,double *paramet
             }
             if ((doubleValue2 <= localValue_6cc) && (localValue_6cc <= (double)((uint64_t)(((uint64_t)(stackUnsignedValue_6fc) << 32) | ((uint64_t)(localValue_700) & 0xFFFFFFFFULL))))) {
 label_004cd9df:
-              floatValue22 = (long double)Vec3_DistanceSq(parameter3,&localValue_6d4);
+              floatValue22 = (long double)Vec3d_DistanceSq(parameter3,&localValue_6d4);
               localValue_6e0 = (double)floatValue22;
-              floatValue22 = (long double)Vec3_DistanceSq(parameter3,localValue_620);
+              floatValue22 = (long double)Vec3d_DistanceSq(parameter3,localValue_620);
               if ((long double)localValue_6e0 < floatValue22) {
                 byteValue10 = true;
                 doublePointer18 = &localValue_6d4;

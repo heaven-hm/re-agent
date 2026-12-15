@@ -27,17 +27,17 @@ void Level_Load(uint32_t parameter1,int32_t parameter2)
   stackUnsignedValue_4 = inputRegister;
   do {
     if (*pointerValue3 != 0) {
-      Qtask_UpdateList(*pointerValue3);
+      TaskRef_Remove(*pointerValue3);
       *pointerValue3 = 0;
     }
     pointerValue3 = pointerValue3 + 1;
   } while ((int32_t)pointerValue3 < 0xa75890);
   Script_SetSymbolContext(string_Task_New_00539abc,globalData_00a758a4);
-  integerValue1 = Qvm_Load(parameter1);
+  integerValue1 = Script_Load(parameter1);
   if (integerValue1 != 0) {
-    Script_Init(parameter1,1,0,0);
-    Qvm_Execute(integerValue1);
-    Qvm_Cleanup(integerValue1);
+    ScriptInit(parameter1,1,0,0);
+    Script_Run(integerValue1);
+    Script_Free(integerValue1);
     stackUnsignedValue_4 = ((uint32_t)(((uint64_t)(1) << 24) | ((uint64_t)((uint32_t)stackUnsignedValue_4) & 0xFFFFFFULL)));
     unsignedValue2 = Param_GetChangedEvent((int32_t)&stackUnsignedValue_4 + 3);
     Task_Broadcast(globalData_00a758a4,unsignedValue2);

@@ -36,8 +36,8 @@ void Switch_LoadParameters(int32_t parameter1)
   stackUnsignedValue_8 = 0;
   stackUnsignedValue_4 = 0;
   unsignedValue2 = Game_GetTaskList0(parameter1);
-  DynObj_QtasklistIsFull(unsignedValue2);
-  RigidDynCubeObj_Init_004C5710(globalData_00a44344,parameter1,0);
+  QTaskList_Add(unsignedValue2);
+  RigidDynCubeObj_Init(globalData_00a44344,parameter1,0);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
   }
@@ -55,7 +55,7 @@ void Switch_LoadParameters(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue5 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),1);
+  floatValue5 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),1);
   DynCube_Add(globalData_00a44344,parameter1,&stackUnsignedValue_18,(float)(floatValue5 * (long double)floatValue1));
   unsignedValue2 = DynCubeObj_GetPosition(parameter1);
   Sector_AddObject(*(uint32_t *)(parameter1 + 0x68),parameter1,unsignedValue2);

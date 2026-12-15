@@ -32,7 +32,7 @@ void ModelFile_LoadAnims(int32_t parameter1)
       if (0 < integerValue4) {
         do {
           Game_DataSymbolLoad(localValue_40,string_sanims_s_iff_0054834c,&globalData_00a4ed6c,pointerValue2);
-          Render_FileSIsNotIffFile(localValue_40);
+          BoneObj_Load(localValue_40);
           unsignedValue3 = 0xffffffff;
           pointerValue5 = pointerValue2;
           do {
@@ -52,7 +52,7 @@ void ModelFile_LoadAnims(int32_t parameter1)
     else if (0 < integerValue4) {
       do {
         Game_DataSymbolLoad(localValue_40,string_sanims_s_iff_0054834c,&globalData_00a4edf8,pointerValue2);
-        Render_FileSIsNotIffFile(localValue_40);
+        BoneObj_Load(localValue_40);
         unsignedValue3 = 0xffffffff;
         pointerValue5 = pointerValue2;
         do {

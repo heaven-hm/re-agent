@@ -20,6 +20,6 @@ void GraphNode_ParamsChanged(int32_t parameter1)
   uint32_t unsignedValue1;
 
   unsignedValue1 = Graph_GetNode(*(uint32_t *)(parameter1 + 0x14),*(uint32_t *)(parameter1 + 0x38));
-  AIGraph_LoadParameters(parameter1,unsignedValue1);
+  Task_Nothing(parameter1,unsignedValue1);
   return;
 }

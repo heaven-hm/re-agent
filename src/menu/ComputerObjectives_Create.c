@@ -28,9 +28,9 @@ void ComputerObjectives_Create(int32_t parameter1)
   uint32_t *unsignedPointer9;
 
   integerValue3 = ComputerRes_Get();
-  integerValue4 = Display_GetActiveMode();
+  integerValue4 = Display_GetMode();
   integerValue4 = *(int32_t *)(integerValue4 + 4);
-  integerValue5 = Display_GetActiveMode();
+  integerValue5 = Display_GetMode();
   integerValue5 = *(int32_t *)(integerValue5 + 8);
   unsignedValue6 = MenuItemTask_New(parameter1);
   ComputerMenu_SetPanel(unsignedValue6);

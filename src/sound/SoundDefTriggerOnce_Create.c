@@ -124,6 +124,6 @@ void SoundDefTriggerOnce_Create(int32_t parameter1,int32_t *parameter2)
   if (*(char *)(parameter1 + 0xe2) == '\0') {
     Sound_AddTask(parameter1);
   }
-  SoundDefTriggerOnce_Update_004EA040(parameter1);
+  SoundDefTriggerOnce_Update(parameter1);
   return;
 }

@@ -31,28 +31,28 @@ void SplinePathNode_Open(void)
   uint8_t localValue_4 [4];
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_SplinePathNodeQTask_0054ed54,200,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_SplinePathNodeQTask_0054ed54,200,unsignedValue1);
   globalData_0054ed4c = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,SplinePathNodeQTask_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ed4c) & 0xFFFFULL))),2,WeatherWaterSky_Invoke10);
-  unsignedValue1 = Param_GetChangedEvent(SplinePathNodeQTask_Setup);
+  QTask_RemoveEventCallback(unsignedValue1,0,SplinePathNode_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ed4c) & 0xFFFFULL))),2,SplinePathNode_Delete);
+  unsignedValue1 = Param_GetChangedEvent(SplinePathNode_ParamsChanged);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ed4c) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Param_GetTableEvent(SplinePathNode_GetParamTable);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ed4c) & 0xFFFFULL))),unsignedValue1);
   QTask_RemoveEventCallback
-            (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ed4c) & 0xFFFFULL))),7,WeatherWaterSky_ProcessSplinePathNode);
+            (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ed4c) & 0xFFFFULL))),7,SplinePathNode_GetInfo);
   globalData_00a8374c = ParamTable_New(6);
   unsignedValue1 = Param_ObjectPos(7,0);
-  Script_UndefinedParameterTy(globalData_00a8374c,localValue_c8,localValue_a8,unsignedValue1);
+  ParamTable_Add(globalData_00a8374c,localValue_c8,localValue_a8,unsignedValue1);
   unsignedValue1 = Param_Real32x9(7,0);
-  Script_UndefinedParameterTy(globalData_00a8374c,localValue_c8,localValue_90,unsignedValue1);
+  ParamTable_Add(globalData_00a8374c,localValue_c8,localValue_90,unsignedValue1);
   unsignedValue1 = Param_Real32(7,0);
-  Script_UndefinedParameterTy(globalData_00a8374c,localValue_c8,localValue_38,unsignedValue1);
+  ParamTable_Add(globalData_00a8374c,localValue_c8,localValue_38,unsignedValue1);
   unsignedValue1 = Param_Real32(7,0);
-  Script_UndefinedParameterTy(globalData_00a8374c,localValue_c8,localValue_34,unsignedValue1);
+  ParamTable_Add(globalData_00a8374c,localValue_c8,localValue_34,unsignedValue1);
   unsignedValue1 = Param_ObjectPos(7,0);
-  Script_UndefinedParameterTy(globalData_00a8374c,localValue_c8,localValue_50,unsignedValue1);
+  ParamTable_Add(globalData_00a8374c,localValue_c8,localValue_50,unsignedValue1);
   unsignedValue1 = Param_Bool8(7,0);
-  Script_UndefinedParameterTy(globalData_00a8374c,localValue_c8,localValue_4,unsignedValue1);
+  ParamTable_Add(globalData_00a8374c,localValue_c8,localValue_4,unsignedValue1);
   return;
 }

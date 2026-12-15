@@ -32,17 +32,17 @@ void ToggleBox_Changed(int32_t parameter1,uint32_t parameter2)
     Text_Free(*(int32_t *)(parameter1 + 0xa0));
   }
   if (integerValue1 != 0) {
-    unsignedValue2 = Menu_LocalSS(unsignedValue3,&globalPointer_globalData_0053b688);
+    unsignedValue2 = MenuManager_GetString(unsignedValue3,&globalPointer_globalData_0053b688);
     unsignedValue2 = Text_New(integerValue1,0,0,unsignedValue2);
     *(uint32_t *)(parameter1 + 0x9c) = unsignedValue2;
-    unsignedValue3 = Menu_LocalSS(unsignedValue3,&globalData_0053b684);
+    unsignedValue3 = MenuManager_GetString(unsignedValue3,&globalData_0053b684);
     unsignedValue3 = Text_New(integerValue1,0,0,unsignedValue3);
     *(uint32_t *)(parameter1 + 0xa0) = unsignedValue3;
     *(uint32_t *)(*(int32_t *)(parameter1 + 0x9c) + 0x20) = 0;
     *(uint32_t *)(*(int32_t *)(parameter1 + 0xa0) + 0x20) = 0;
   }
-  Script_Isexists(parameter1 + 0xac,parameter1);
-  Script_Isexists(parameter1 + 0xfc,parameter1);
+  VarString_Bind(parameter1 + 0xac,parameter1);
+  VarString_Bind(parameter1 + 0xfc,parameter1);
   unsignedValue4 = Param_GetChangedEvent();
   unsignedValue5 = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (unsignedValue5 & 0xffff)])(parameter1,parameter2);

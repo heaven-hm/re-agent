@@ -19,7 +19,7 @@ void Vec3d_Normalize(double *parameter1)
 {
   long double floatValue1;
 
-  floatValue1 = (long double)Vec3_Length(parameter1);
+  floatValue1 = (long double)Vec3d_Length(parameter1);
   floatValue1 = (long double)1.0 / floatValue1;
   *parameter1 = (double)(floatValue1 * (long double)*parameter1);
   parameter1[1] = (double)(floatValue1 * (long double)parameter1[1]);

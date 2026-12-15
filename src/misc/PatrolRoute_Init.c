@@ -29,9 +29,9 @@ void PatrolRoute_Init(uint32_t *parameter1,uint32_t parameter2,uint32_t paramete
   parameter1[6] = 0xffffffff;
   unsignedValue1 = PatrolRoute_Seek(parameter1,parameter3);
   parameter1[1] = unsignedValue1;
-  integerValue2 = PatrolPathCommand_Process(unsignedValue1);
+  integerValue2 = PatrolPathCommand_GetType(unsignedValue1);
   if (integerValue2 == 6) {
-    unsignedValue1 = PatrolPath_OnTick(parameter1);
+    unsignedValue1 = PatrolRoute_Next(parameter1);
     parameter1[1] = unsignedValue1;
   }
   return;

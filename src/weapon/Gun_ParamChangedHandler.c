@@ -22,10 +22,10 @@ void Gun_ParamChangedHandler(int32_t parameter1)
 
   *(uint8_t *)(parameter1 + 0xf4) = 0;
   *(int32_t *)(parameter1 + 0xf8) = (int32_t)*(int16_t *)(parameter1 + 0x124);
-  Qhash_Init(1);
+  Mem_PushMode(1);
   unsignedValue1 = Script_EvalExpr(parameter1 + 0x104);
   *(uint32_t *)(parameter1 + 0x100) = unsignedValue1;
-  Qhash_Reset();
+  Mem_PopMode();
   integerValue2 = WeaponType_Find(*(uint32_t *)(parameter1 + 0x100));
   *(int32_t *)(parameter1 + 0x128) = integerValue2;
   if (integerValue2 == 0) {
@@ -34,13 +34,13 @@ void Gun_ParamChangedHandler(int32_t parameter1)
   }
   unsignedValue1 = AmmoType_FindByCaliber(*(uint32_t *)(integerValue2 + 0x63c));
   *(uint32_t *)(parameter1 + 300) = unsignedValue1;
-  integerValue2 = DynObj_Missing(integerValue2 + 0x61c);
+  integerValue2 = VirModel_Find(integerValue2 + 0x61c);
   if (integerValue2 != 0) {
     RigidDynCubeObj_SetModel(parameter1,integerValue2);
   }
   if (*(int32_t *)(parameter1 + 0xe8) != 0) {
-    QTask_CleanupTypes(*(int32_t *)(parameter1 + 0xe8));
+    Task_DeleteChildren(*(int32_t *)(parameter1 + 0xe8));
   }
-  Car_GunCreate(*(uint32_t *)(parameter1 + 0xe8),parameter1,parameter1);
+  RigidDynCubeObj_CreateMagicObjs(*(uint32_t *)(parameter1 + 0xe8),parameter1,parameter1);
   return;
 }

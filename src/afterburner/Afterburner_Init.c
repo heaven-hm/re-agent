@@ -25,21 +25,21 @@ void Afterburner_Init(void)
   uint16_t extraOutputRegister;
   uint16_t extraOutputRegister;
 
-  unsignedValue2 = MagicObj_GetTypeId(0,0);
-  unsignedValue1 = TaskType_Register(string_Afterburner_0053bd74,0x140,unsignedValue2);
+  unsignedValue2 = MagicObj_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_Afterburner_0053bd74,0x140,unsignedValue2);
   _globalData_0057bcf8 = ((uint32_t)(((uint64_t)(globalData_0057bcf8_2) << 16) | ((uint64_t)(unsignedValue1) & 0xFFFFULL)));
   globalData_00bc2364 = Primitive_Register(string_AfterburnerPrimitive_0053bd5c);
   Primitive_SetHandler(globalData_00bc2364,Afterburner_DrawPrim);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),0,Afterburner_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),1,Afterburner_Setup);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),0,Afterburner_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),1,Afterburner_Run);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),2,EditorMagicObj_Delete);
-  unsignedValue2 = MagicObj_GetEventId(Afterburner_Process);
+  unsignedValue2 = MagicObj_GetMoveEvent(Afterburner_Move);
   QTask_RemoveEventCallback(_globalData_0057bcf8 & 0xffff,unsignedValue2);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),4,Afterburner_Update);
-  unsignedValue2 = StatusScreen_GetEvent_004E7530(0);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),4,Afterburner_Draw);
+  unsignedValue2 = Screen_GetDrawEvent(0);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),unsignedValue2);
   unsignedValue2 = RigidDynCubeObj_GetEvent2(0);
   QTask_RemoveEventCallback(_globalData_0057bcf8 & 0xffff,unsignedValue2);
-  TaskType_Set(string_TASKTYPE_AFTERBURNER_0053bd44,_globalData_0057bcf8 & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_AFTERBURNER_0053bd44,_globalData_0057bcf8 & 0xffff);
   return;
 }

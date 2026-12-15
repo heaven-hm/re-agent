@@ -21,10 +21,10 @@ void Radio_Changed(int32_t parameter1,uint32_t parameter2)
   uint32_t unsignedValue2;
 
   unsignedValue1 = Param_GetChangedEvent();
-  unsignedValue2 = FX_TrailUpdate();
+  unsignedValue2 = ExplodeObject_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue1 & 0xff) * 0x180 + (unsignedValue2 & 0xffff)])(parameter1,parameter2);
   *(uint8_t *)(parameter1 + 0x240) = 0;
   *(uint32_t *)(parameter1 + 0x23c) = 0;
-  Script_Isexists(parameter1 + 0x244,parameter1);
+  VarString_Bind(parameter1 + 0x244,parameter1);
   return;
 }

@@ -27,13 +27,13 @@ void ComputerLog_Draw(int32_t parameter1)
   int32_t stackIntegerValue_10;
   int32_t stackIntegerValue_8;
 
-  integerValue2 = Display_GetActiveMode();
+  integerValue2 = Display_GetMode();
   integerValue2 = *(int32_t *)(integerValue2 + 4);
-  integerValue3 = Display_GetActiveMode();
+  integerValue3 = Display_GetMode();
   integerValue3 = *(int32_t *)(integerValue3 + 8);
   Draw_RectZ(0,0,(float)integerValue2,(float)integerValue3,0,0,0,0x40040000,0xffffffff,0x44079eb8);
   ComputerRes_Get();
-  Qhash_Init(1);
+  Mem_PushMode(1);
   integerValue6 = 0;
   stackIntegerValue_10 = (int32_t)(int64_t)ROUND((double)integerValue2 * 0.15);
   stackIntegerValue_8 = (int32_t)(int64_t)ROUND((double)integerValue3 * 0.1);
@@ -53,7 +53,7 @@ void ComputerLog_Draw(int32_t parameter1)
       integerValue6 = integerValue6 + 1;
     } while (integerValue6 < globalData_005bdd6c);
   }
-  Qhash_Reset();
+  Mem_PopMode();
   unsignedPointer7 = *(uint32_t **)(parameter1 + 8);
   if ((*unsignedPointer7 != 0) && (unsignedPointer7 != (uint32_t *)0x0)) {
     do {
@@ -66,7 +66,7 @@ void ComputerLog_Draw(int32_t parameter1)
       }
       (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue5;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      integerValue2 = StatusScreen_GetEvent_004E7530();
+      integerValue2 = Screen_GetDrawEvent();
       if ((CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)(uint16_t)unsignedPointer7[7]] != (CodePointer *)0x0) {
         (*(CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)(uint16_t)unsignedPointer7[7]])(unsignedPointer7);
       }

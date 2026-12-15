@@ -25,8 +25,8 @@ int32_t StatusMessageShow(uint32_t parameter1,char *parameter2,char *parameter3,
   uint32_t unsignedValue5;
   char *codePointer6;
 
-  Qhash_Init(1);
-  integerValue2 = Object_Create(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00540a8c) & 0xFFFFULL))),0);
+  Mem_PushMode(1);
+  integerValue2 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00540a8c) & 0xFFFFULL))),0);
   unsignedValue4 = 0xffffffff;
   codePointer3 = parameter2;
   do {
@@ -104,7 +104,7 @@ int32_t StatusMessageShow(uint32_t parameter1,char *parameter2,char *parameter3,
   }
   *(uint8_t *)(integerValue2 + 0x1c4) = 1;
   *(uint8_t *)(integerValue2 + 0x1c5) = 1;
-  Qhash_Reset();
-  StatusMessage_Enqueue(integerValue2,0);
+  Mem_PopMode();
+  StatusMessage_Changed(integerValue2,0);
   return integerValue2;
 }

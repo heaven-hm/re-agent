@@ -21,8 +21,8 @@ void TextBox_Changed(int32_t parameter1,uint32_t parameter2)
   uint32_t unsignedValue2;
   uint32_t unsignedValue3;
 
-  Script_Isexists(parameter1 + 0x21a4,parameter1);
-  Script_Isexists(parameter1 + 0x21f4,parameter1);
+  VarString_Bind(parameter1 + 0x21a4,parameter1);
+  VarString_Bind(parameter1 + 0x21f4,parameter1);
   if (*(int32_t *)(parameter1 + 0x94) != 0) {
     Text_Free(*(int32_t *)(parameter1 + 0x94));
     *(uint32_t *)(parameter1 + 0x94) = 0;

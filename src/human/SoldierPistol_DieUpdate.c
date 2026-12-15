@@ -21,7 +21,7 @@ void SoldierPistol_DieUpdate(int32_t parameter1,int32_t parameter2)
   *(double *)(parameter2 + 0x28) = *(double *)(parameter2 + 0xd40) + *(double *)(parameter2 + 0x28);
   *(double *)(parameter2 + 0x30) = *(double *)(parameter2 + 0xd48) + *(double *)(parameter2 + 0x30);
   if ((*(uint8_t *)(parameter1 + 8) & 1) != 0) {
-    *(CodePointer **)(parameter1 + 0x14) = HumanAI_CompleteAnimation;
+    *(CodePointer **)(parameter1 + 0x14) = Human_DeadRun;
   }
   return;
 }

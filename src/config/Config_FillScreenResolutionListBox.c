@@ -24,7 +24,7 @@ void Config_FillScreenResolutionListBox(uint32_t *parameter1,uint32_t parameter2
   uint8_t *stackArrayOfPointers_118 [6];
   uint8_t stackArray_100 [256];
 
-  integerValue1 = Script_GetArg(parameter3,0);
+  integerValue1 = Script_GetArgInt(parameter3,0);
   integerValue2 = 0;
   unsignedPointer3 = (uint32_t *)(&globalData_00567d98 + integerValue1 * 0x404);
   if (0 < (int32_t)(&globalData_00568098)[integerValue1 * 0x101]) {

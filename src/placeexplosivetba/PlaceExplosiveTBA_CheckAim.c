@@ -42,7 +42,7 @@ void PlaceExplosiveTBA_CheckAim(int32_t parameter1,int32_t parameter2)
     apdStack_70[3] = &stackDoubleValue_30;
     stackIntegerValue_60 = parameter1;
     apdStack_70[2] = (double *)0x438a06;
-    WeaponType_UpdateAnim();
+    Model_GetPoint();
     stackDoubleValue_30 = stackDoubleValue_30 + *(double *)(parameter1 + 0x20);
     apdStack_70[2] = &stackDoubleValue_48;
     stackDoubleValue_28 = stackDoubleValue_28 + *(double *)(parameter1 + 0x28);
@@ -51,7 +51,7 @@ void PlaceExplosiveTBA_CheckAim(int32_t parameter1,int32_t parameter2)
     stackDoubleValue_40 = stackDoubleValue_28 - *(double *)(parameter2 + 0x10);
     stackDoubleValue_38 = stackDoubleValue_20 - *(double *)(parameter2 + 0x18);
     apdStack_70[1] = (double *)0x438a56;
-    floatValue6 = (long double)Vec3_Length();
+    floatValue6 = (long double)Vec3d_Length();
     if ((floatValue6 < (long double)*(float *)(parameter1 + 0x2a8) * (long double)4096.0) &&
        (*(int32_t *)(parameter2 + 0x80) == 0)) {
       stackDoubleValue_18 = (double)(*(float *)(parameter2 + 0x20) * (float)stackDoubleValue_48 +
@@ -79,7 +79,7 @@ void PlaceExplosiveTBA_CheckAim(int32_t parameter1,int32_t parameter2)
           doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
           doublePointerPointer5 = doublePointerPointer5 + 1;
         }
-        floatValue6 = (long double)WeaponType_InitType();
+        floatValue6 = (long double)Vec3d_PitchAngle();
         if ((long double)0.0 <= floatValue6) {
           doublePointer3 = &stackDoubleValue_48;
           doublePointerPointer5 = apdStack_70;
@@ -88,7 +88,7 @@ void PlaceExplosiveTBA_CheckAim(int32_t parameter1,int32_t parameter2)
             doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
             doublePointerPointer5 = doublePointerPointer5 + 1;
           }
-          floatValue6 = (long double)WeaponType_InitType();
+          floatValue6 = (long double)Vec3d_PitchAngle();
         }
         else {
           doublePointer3 = &stackDoubleValue_48;
@@ -98,7 +98,7 @@ void PlaceExplosiveTBA_CheckAim(int32_t parameter1,int32_t parameter2)
             doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
             doublePointerPointer5 = doublePointerPointer5 + 1;
           }
-          floatValue6 = (long double)WeaponType_InitType();
+          floatValue6 = (long double)Vec3d_PitchAngle();
           floatValue6 = -floatValue6;
         }
         doublePointer3 = &stackDoubleValue_48;
@@ -108,7 +108,7 @@ void PlaceExplosiveTBA_CheckAim(int32_t parameter1,int32_t parameter2)
           doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
           doublePointerPointer5 = doublePointerPointer5 + 1;
         }
-        floatValue7 = (long double)WeaponType_GetConfig();
+        floatValue7 = (long double)Vec3d_YawAngle();
         if ((long double)0.0 <= floatValue7) {
           doublePointer3 = &stackDoubleValue_48;
           doublePointerPointer5 = apdStack_70;
@@ -117,7 +117,7 @@ void PlaceExplosiveTBA_CheckAim(int32_t parameter1,int32_t parameter2)
             doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
             doublePointerPointer5 = doublePointerPointer5 + 1;
           }
-          floatValue7 = (long double)WeaponType_GetConfig();
+          floatValue7 = (long double)Vec3d_YawAngle();
         }
         else {
           doublePointer3 = &stackDoubleValue_48;
@@ -127,7 +127,7 @@ void PlaceExplosiveTBA_CheckAim(int32_t parameter1,int32_t parameter2)
             doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
             doublePointerPointer5 = doublePointerPointer5 + 1;
           }
-          floatValue7 = (long double)WeaponType_GetConfig();
+          floatValue7 = (long double)Vec3d_YawAngle();
           floatValue7 = -floatValue7;
         }
         if (((float)floatValue6 < *(float *)(parameter2 + 0x70)) &&

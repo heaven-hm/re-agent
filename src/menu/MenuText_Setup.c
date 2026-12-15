@@ -39,7 +39,7 @@ void MenuText_Setup(float parameter1)
     parameter1 = 0.0;
   }
   unsignedValue7 = MenuWindow_GetType();
-  integerValue9 = StatusScreen_GetEvent_004E7530();
+  integerValue9 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue7 + integerValue9 * 0x180])(integerValue6);
   if (integerValue11 != 0) {
     if ((integerValue8 != 0x10) || (byteValue5 = true, *(char *)(integerValue6 + 0x4d) == '\0')) {
@@ -68,19 +68,19 @@ void MenuText_Setup(float parameter1)
     }
     *(float *)(integerValue11 + 0x10) = parameter1;
     *(uint32_t *)(integerValue11 + 0x24) = *(uint32_t *)(integerValue11 + 0x24) | 0x80000;
-    integerValue11 = Display_GetActiveMode();
+    integerValue11 = Display_GetMode();
     *(float *)(*(int32_t *)(integerValue6 + 0x114) + 4) =
          ((float)*(int32_t *)(integerValue6 + 0x20) - 320.0) + (float)(*(int32_t *)(integerValue11 + 4) >> 1);
-    integerValue11 = Display_GetActiveMode();
+    integerValue11 = Display_GetMode();
     *(float *)(*(int32_t *)(integerValue6 + 0x114) + 8) =
          ((float)*(int32_t *)(integerValue6 + 0x24) - 240.0) + (float)(*(int32_t *)(integerValue11 + 8) >> 1);
     Text_DrawAlt(*(uint32_t *)(integerValue6 + 0x114));
     if (byteValue5) {
-      integerValue11 = Display_GetActiveMode();
+      integerValue11 = Display_GetMode();
       floatValue1 = (float)((*(int32_t *)(integerValue11 + 4) >> 1) + -0x140 + *(int32_t *)(integerValue6 + 0x20)) -
               (float)*(int32_t *)(integerValue6 + 0x28) * 0.4;
       integerValue11 = *(int32_t *)(integerValue6 + 0x2c);
-      integerValue8 = Display_GetActiveMode();
+      integerValue8 = Display_GetMode();
       floatValue2 = (float)((*(int32_t *)(integerValue8 + 8) >> 1) + -0xf0 + *(int32_t *)(integerValue6 + 0x24)) -
               (float)integerValue11 * 0.2;
       floatValue3 = (float)*(int32_t *)(integerValue6 + 0x28) * 1.8 + floatValue1;

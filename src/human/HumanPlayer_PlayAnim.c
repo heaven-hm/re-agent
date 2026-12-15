@@ -17,6 +17,6 @@
 
 void HumanPlayer_PlayAnim(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
 {
-  Bones_PlayAnimation(*(int32_t *)(parameter1 + 0x4ec) + 0x68,0,parameter2,parameter3,parameter4);
+  Anim_Play(*(int32_t *)(parameter1 + 0x4ec) + 0x68,0,parameter2,parameter3,parameter4);
   return;
 }

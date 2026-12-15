@@ -25,6 +25,6 @@ void HumanPlayer_WeaponComputerEnter(int32_t parameter1,int32_t parameter2)
   *(CodePointer **)(parameter2 + 0x300) = codePointer1;
   (*codePointer1)(parameter2 + 0x2ec,parameter2);
   *(uint8_t *)(parameter2 + 0x4d0) = 0;
-  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_SetTeam;
+  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_WeaponComputerRun;
   return;
 }

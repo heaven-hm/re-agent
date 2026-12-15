@@ -20,7 +20,7 @@ void Car_SaveState(int32_t parameter1,int32_t *parameter2)
   int32_t integerValue1;
 
   integerValue1 = *parameter2;
-  Vehicle_LoadParameters(parameter1,parameter2);
+  Vehicle_SaveState(parameter1,parameter2);
   *(uint32_t *)(integerValue1 + 0x70) = 0;
   *(uint8_t *)(integerValue1 + 0x74) = *(uint8_t *)(parameter1 + 0x744);
   *(uint8_t *)(integerValue1 + 0x75) = 0;

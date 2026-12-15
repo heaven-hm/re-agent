@@ -21,7 +21,7 @@ void AICombat_LookForTarget(int32_t parameter1,int32_t parameter2)
   uint8_t stackArray_18 [24];
 
   integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  AnimSound_LoadParameters(parameter1,0xffffffff,string_Combat_LookForTarget_005418dc);
+  Debug_Log(parameter1,0xffffffff,string_Combat_LookForTarget_005418dc);
   *(uint32_t *)(parameter1 + 0x3cdc) = 0x3f800000;
   AICombat_Update(parameter1,integerValue1 + 8);
   if (*(int32_t *)(parameter1 + 0x3de4) == 0) {

@@ -23,7 +23,7 @@ void EditVariable_Deactivate(int32_t parameter1)
   if (*(char *)(parameter1 + 0xdc) != '\0') {
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_nValue_0053b6d8,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     *(uint8_t *)(parameter1 + 0xdc) = 0;
   }
   return;

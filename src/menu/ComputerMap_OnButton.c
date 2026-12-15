@@ -78,7 +78,7 @@ label_00469eb9:
       goto label_00469eb9;
     }
 label_00469ed6:
-    Sound_EventTrigger(string_mapcomp_01_0053f7ac,1,&stackUnsignedValue_20);
+    Sound_PlayDefined(string_mapcomp_01_0053f7ac,1,&stackUnsignedValue_20);
   }
 label_00469eea:
   floatValue6 = (long double)fptan((long double)*(float *)(&globalData_0053f750 + (int16_t)globalData_005bdda0 * 4));
@@ -89,7 +89,7 @@ label_00469eea:
       *(uint8_t *)(integerValue4 + 0x2c) = 0;
     }
     else {
-      integerValue5 = Config_GetActivePlayerProfileRecord();
+      integerValue5 = Profile_GetActive();
       stackFloatValue_28 = *(float *)(integerValue3 + 0x1b4);
       if (*(int32_t *)(integerValue5 + 0x538) == 0) {
         stackFloatValue_28 = -stackFloatValue_28;

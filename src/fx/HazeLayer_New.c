@@ -22,7 +22,7 @@ int32_t HazeLayer_New(double *parameter1,double *parameter2,uint32_t *parameter3
   double localValue_18;
   double localValue_10;
 
-  integerValue1 = Object_Create(0,globalData_00a5e304,0);
+  integerValue1 = Task_New(0,globalData_00a5e304,0);
   *(uint32_t *)(integerValue1 + 0x6c) = parameter4;
   if (parameter3 == (uint32_t *)0x0) {
     *(uint32_t *)(integerValue1 + 0x80) = 0;

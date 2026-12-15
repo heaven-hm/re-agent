@@ -17,8 +17,8 @@
 
 void ConditionalContainer_Changed(int32_t parameter1)
 {
-  Script_Isexists(parameter1 + 0x20,parameter1);
-  Script_Isexists(parameter1 + 0x70,parameter1);
-  Script_Isexists(parameter1 + 0xc0,parameter1);
+  VarString_Bind(parameter1 + 0x20,parameter1);
+  VarString_Bind(parameter1 + 0x70,parameter1);
+  VarString_Bind(parameter1 + 0xc0,parameter1);
   return;
 }

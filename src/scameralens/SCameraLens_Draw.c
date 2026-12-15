@@ -39,7 +39,7 @@ void SCameraLens_Draw(float parameter1)
   floatValue2 = parameter1;
   integerValue1 = *(int32_t *)((int32_t)parameter1 + 0x25d0);
   if (*(char *)(integerValue1 + 0x168) != '\0') {
-    WeaponType_UpdateAnim(&stackDoubleValue_18,parameter1,0);
+    Model_GetPoint(&stackDoubleValue_18,parameter1,0);
     stackDoubleValue_18 = stackDoubleValue_18 + *(double *)((int32_t)floatValue2 + 0x20);
     stackDoubleValue_10 = stackDoubleValue_10 + *(double *)((int32_t)floatValue2 + 0x28);
     stackDoubleValue_8 = stackDoubleValue_8 + *(double *)((int32_t)floatValue2 + 0x30);
@@ -78,7 +78,7 @@ void SCameraLens_Draw(float parameter1)
       stackFloatValue_2c = stackFloatValue_34 + stackFloatValue_3c;
       stackFloatValue_20 = stackFloatValue_30;
       stackFloatValue_1c = stackFloatValue_24;
-      Qsprite_Register4Az(globalData_0057c17c + 0x18,stackFloatValue_30,stackFloatValue_24,stackFloatValue_28,stackFloatValue_24,stackFloatValue_30,
+      QVertex_DrawQuadEx(globalData_0057c17c + 0x18,stackFloatValue_30,stackFloatValue_24,stackFloatValue_28,stackFloatValue_24,stackFloatValue_30,
                           stackFloatValue_2c,stackFloatValue_28,stackFloatValue_2c,stackUnsignedValue_4c,stackUnsignedValue_50,0,parameter1,0x3f000000,0,
                           0x1040008,0);
     }

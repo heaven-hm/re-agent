@@ -21,7 +21,7 @@ void RocketPod_ParseArgs(uint32_t parameter1,uint32_t *parameter2)
   int32_t integerValue2;
 
   pointerValue1 = (int32_t *)*parameter2;
-  integerValue2 = Script_GetArg(parameter2[1],parameter2[2]);
+  integerValue2 = Script_GetArgInt(parameter2[1],parameter2[2]);
   *pointerValue1 = integerValue2 * 0x1e;
   return;
 }

@@ -24,7 +24,7 @@ void AmmoPickup_Process(int32_t parameter1)
     *(uint8_t *)(parameter1 + 0x108) = 1;
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isPickedUp_0053fdd0,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x109);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x109);
   }
   return;
 }

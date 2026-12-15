@@ -21,7 +21,7 @@ int32_t Viewport_New(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3
   int32_t integerValue2;
 
   unsignedValue1 = Viewport_GetType(0);
-  integerValue2 = Object_Create(parameter1,unsignedValue1);
+  integerValue2 = Task_New(parameter1,unsignedValue1);
   *(uint32_t *)(integerValue2 + 0xc0) = 1;
   *(uint32_t *)(integerValue2 + 0xbc) = 1;
   *(uint32_t *)(integerValue2 + 0xb0) = 0x1010101;
@@ -29,7 +29,7 @@ int32_t Viewport_New(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3
   *(uint8_t *)(integerValue2 + 0xb8) = 1;
   ViewSlot_Alloc(integerValue2 + 0xac);
   if (globalData_00a5ec60 == 0) {
-    AnimSound_LoadParameters();
+    Debug_Log();
   }
   globalData_00a5ec60 = globalData_00a5ec60 + 1;
   *(uint32_t *)(integerValue2 + 0x24) = parameter3;

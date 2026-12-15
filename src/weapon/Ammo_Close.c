@@ -18,6 +18,6 @@
 void Ammo_Close(void)
 {
   ParamEnum_Free(&globalData_005c10f0);
-  QTask_InitContext(globalData_005c10e8);
+  TaskEvent_Free(globalData_005c10e8);
   return;
 }

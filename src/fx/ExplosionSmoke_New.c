@@ -22,8 +22,8 @@ void ExplosionSmoke_New(uint32_t *parameter1,uint32_t parameter2,uint32_t parame
   int32_t integerValue3;
   uint32_t *unsignedPointer4;
 
-  unsignedValue1 = Script_FormatString(globalData_005c115c,0);
-  integerValue2 = Object_Create(unsignedValue1);
+  unsignedValue1 = Level_GetDynamic(globalData_005c115c,0);
+  integerValue2 = Task_New(unsignedValue1);
   unsignedPointer4 = (uint32_t *)(integerValue2 + 0x28);
   for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
     *unsignedPointer4 = *parameter1;

@@ -23,9 +23,9 @@ void Config_GameOptionsInputGetInvertMouse(uint32_t *parameter1)
   double stackDoubleValue_10;
   uint8_t *stackUnsignedPointer_8;
 
-  integerValue1 = Config_GetActivePlayerProfileRecord();
+  integerValue1 = Profile_GetActive();
   stackArray_18[0] = (uint32_t)(*(int32_t *)(integerValue1 + 0x538) == 0);
-  integerValue1 = Config_GetActivePlayerProfileRecord();
+  integerValue1 = Profile_GetActive();
   stackUnsignedPointer_8 = &globalData_00567c74;
   stackDoubleValue_10 = (double)(*(int32_t *)(integerValue1 + 0x538) == 0);
   unsignedPointer2 = stackArray_18;

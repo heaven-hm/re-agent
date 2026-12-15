@@ -18,7 +18,7 @@
 void HumanState_Enter18(int32_t parameter1,int32_t parameter2)
 {
   *(uint8_t *)(parameter2 + 0x33d) = 0;
-  Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0x3e4ccccd);
+  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0x3e4ccccd);
   *(CodePointer **)(parameter1 + 0x14) = HumanState_Update18;
   return;
 }

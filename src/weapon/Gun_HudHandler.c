@@ -56,9 +56,9 @@ void Gun_HudHandler(int32_t parameter1,int32_t *parameter2)
 
   integerValue10 = *parameter2;
   unsignedPointer1 = *(uint32_t **)(parameter1 + 0x128);
-  integerValue3 = Display_GetActiveMode();
+  integerValue3 = Display_GetMode();
   integerValue3 = *(int32_t *)(integerValue3 + 4);
-  integerValue4 = Display_GetActiveMode();
+  integerValue4 = Display_GetMode();
   integerValue4 = *(int32_t *)(integerValue4 + 8);
   stackFloatValue_180 = 0.0;
   floatValue2 = 0.0;
@@ -193,9 +193,9 @@ switchTable_00479ea4_caseD_2:
     (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&stackUnsignedValue_160);
   }
   if (unsignedPointer1[0x185] == 1) {
-    integerValue3 = Display_GetActiveMode();
+    integerValue3 = Display_GetMode();
     integerValue3 = *(int32_t *)(integerValue3 + 4);
-    integerValue4 = Display_GetActiveMode();
+    integerValue4 = Display_GetMode();
     integerValue4 = *(int32_t *)(integerValue4 + 8);
     integerValue10 = integerValue10 + 0x74;
     integerValue5 = Sprite_Width(integerValue10);

@@ -24,13 +24,13 @@ void Human_Close(void)
   QTaskList_Free(globalData_005bdc24);
   QTaskList_Free(globalData_005bdc18);
   if (globalData_0053f314 != -1) {
-    QTask_InitContext(globalData_0053f314);
+    TaskEvent_Free(globalData_0053f314);
   }
   if (globalData_0053f315 != -1) {
-    QTask_InitContext(globalData_0053f315);
+    TaskEvent_Free(globalData_0053f315);
   }
-  QTask_InitContext(globalData_0053f316);
-  QTask_InitContext(globalData_0053f317);
+  TaskEvent_Free(globalData_0053f316);
+  TaskEvent_Free(globalData_0053f317);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))));
   AreaActivate_RemoveCriteria(globalData_005bdb00);
   unsignedPointer1 = &globalData_005bdad8;

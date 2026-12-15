@@ -54,9 +54,9 @@ void Hatch_LoadParameters(int32_t parameter1,uint32_t *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue5 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue5 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue4 = Game_GetWorld(parameter1,&stackDoubleValue_18,(float)(floatValue5 * (long double)floatValue1));
-  WorldObject_CommitTransform(unsignedValue4);
+  DynCube_Move(unsignedValue4);
   CockpitShield_SetMatrix(parameter1,parameter2[1]);
   return;
 }

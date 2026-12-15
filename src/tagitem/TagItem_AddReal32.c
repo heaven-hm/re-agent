@@ -24,7 +24,7 @@ int32_t TagItem_AddReal32(uint32_t parameter1,char *parameter2,uint32_t paramete
   char *codePointer5;
   char *codePointer6;
 
-  integerValue2 = Object_Create(parameter1,globalData_00a7a4e0,0);
+  integerValue2 = Task_New(parameter1,globalData_00a7a4e0,0);
   unsignedValue3 = 0xffffffff;
   codePointer5 = parameter2;
   do {
@@ -49,6 +49,6 @@ int32_t TagItem_AddReal32(uint32_t parameter1,char *parameter2,uint32_t paramete
     codePointer6 = codePointer6 + 1;
   }
   *(uint32_t *)(integerValue2 + 0x124) = parameter3;
-  AnimSound_LoadParameters(integerValue2,parameter2);
+  Debug_Log(integerValue2,parameter2);
   return integerValue2;
 }

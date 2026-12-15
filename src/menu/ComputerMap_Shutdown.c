@@ -18,6 +18,6 @@
 void ComputerMap_Shutdown(void)
 {
   TaskType_Free(globalData_005bdd90);
-  QTask_InitContext(globalData_0053f760);
+  TaskEvent_Free(globalData_0053f760);
   return;
 }

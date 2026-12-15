@@ -24,13 +24,13 @@ void Binocular_ParseArg(uint32_t parameter1,uint32_t *parameter2)
 
   integerValue1 = parameter2[2];
   floatPointer2 = (float *)*parameter2;
-  integerValue3 = Script_GetArg(parameter2[1],integerValue1);
+  integerValue3 = Script_GetArgInt(parameter2[1],integerValue1);
   floatValue4 = (long double)fptan((long double)(integerValue3 / 2) * (long double)0.017453292);
   floatPointer2[1] = (float)floatValue4;
-  integerValue3 = Script_GetArg(parameter2[1],integerValue1 + 1);
+  integerValue3 = Script_GetArgInt(parameter2[1],integerValue1 + 1);
   floatValue4 = (long double)fptan((long double)(integerValue3 / 2) * (long double)0.017453292);
   floatPointer2[2] = (float)floatValue4;
-  integerValue3 = Script_GetArg(parameter2[1],integerValue1 + 2);
+  integerValue3 = Script_GetArgInt(parameter2[1],integerValue1 + 2);
   floatValue4 = (long double)fptan((long double)(integerValue3 / 2) * (long double)0.017453292);
   *floatPointer2 = (float)floatValue4;
   parameter2[2] = integerValue1 + 3;

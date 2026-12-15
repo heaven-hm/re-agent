@@ -22,8 +22,8 @@ void AIAction_Idle(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
   uint8_t **unsignedPointerPointer3;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  unsignedValue1 = Script_GetArg(parameter3,0);
-  AI_SelectTarget(AI_ActivateCombat,0,unsignedValue1);
+  unsignedValue1 = Script_GetArgInt(parameter3,0);
+  HumanAI_PushAction(AIIdle_Start,0,unsignedValue1);
   stackArrayOfPointers_18[0] = (uint8_t *)0x1;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;
   stackArrayOfPointers_18[3] = (uint8_t *)0x3ff00000;

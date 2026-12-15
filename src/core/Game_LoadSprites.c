@@ -81,7 +81,7 @@ void Game_LoadSprites(void)
         codePointer7 = codePointer7 + 1;
         codePointer10 = codePointer10 + 1;
       }
-      Sys_IlfFileCorruptS(codePointer5 + 0x18,localValue_100);
+      Sprite_Load(codePointer5 + 0x18,localValue_100);
       integerValue6 = integerValue6 + 1;
       codePointer5 = codePointer5 + 0x30;
     } while (integerValue6 < globalData_0057bab8);

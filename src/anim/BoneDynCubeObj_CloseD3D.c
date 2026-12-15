@@ -19,7 +19,7 @@ void BoneDynCubeObj_CloseD3D(void)
 {
   TaskType_Free(globalData_00548618);
   globalData_00548618 = 0x181;
-  QTask_InitContext(globalData_0054861a);
+  TaskEvent_Free(globalData_0054861a);
   globalData_0054861a = 0xff;
   return;
 }

@@ -23,8 +23,8 @@ void ControlsMenu_LoadDefaults(uint32_t parameter1)
   uint32_t unsignedValue4;
   int32_t integerValue5;
 
-  integerValue1 = Config_SavePlayerProfile();
-  integerValue2 = Config_ValidatePassword();
+  integerValue1 = Config_GetDefaultKeys();
+  integerValue2 = Config_GetActionCount();
   integerValue5 = 0;
   if (0 < integerValue2) {
     do {

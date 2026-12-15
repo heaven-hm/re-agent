@@ -21,7 +21,7 @@ int32_t * WeaponType_Find(int32_t parameter1)
   int32_t *pointerValue2;
   int32_t integerValue3;
 
-  integerValue1 = Weapons_CountGet();
+  integerValue1 = WeaponType_GetCount();
   integerValue3 = 0;
   if (0 < integerValue1) {
     do {

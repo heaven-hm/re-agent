@@ -23,7 +23,7 @@ uint32_t WeaponSlots_SelectNext(int32_t parameter1,uint32_t parameter2,int32_t p
   int32_t *pointerValue4;
 
   integerValue2 = parameter3;
-  pointerValue3 = (int32_t *)Table_GetAt(parameter2,parameter3);
+  pointerValue3 = (int32_t *)WeaponSlots_Get(parameter2,parameter3);
   integerValue1 = parameter1;
   if (pointerValue3 == (int32_t *)0x0) {
     pointerValue3 = *(int32_t **)(parameter1 + 8);

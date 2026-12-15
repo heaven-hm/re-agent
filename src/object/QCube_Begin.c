@@ -49,6 +49,6 @@ void QCube_Begin(int32_t parameter1)
   if (globalData_00b16c6c < 0x46) {
     globalData_00b16c6c = 0x46;
   }
-  Terrain_GenerateOctree(parameter1);
+  QCube_Walk(parameter1);
   return;
 }

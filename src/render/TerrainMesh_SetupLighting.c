@@ -61,15 +61,15 @@ void TerrainMesh_SetupLighting(int32_t parameter1)
       unsignedPointer10 = unsignedPointer10 + 1;
     } while (integerValue12 != 0);
     if (*(int32_t *)(parameter1 + 0xdf4) != 0) {
-      Qhash_Init(1);
+      Mem_PushMode(1);
       Palette_Free(*(uint32_t *)(parameter1 + 0xdf4));
       Palette_Create(*(uint32_t *)(parameter1 + 0xdf4),localValue_400,1);
-      Qhash_Reset();
+      Mem_PopMode();
     }
-    Qhash_Init(1);
+    Mem_PushMode(1);
     Terrain_LoadLightmaps(parameter1);
-    Qhash_Reset();
-    Render_IllegalAllocInfo();
+    Mem_PopMode();
+    QCube_FlushCache();
     byteValue11 = 0;
     floatPointer9 = &globalData_00c310a0;
     integerValue12 = 0x19;

@@ -24,11 +24,11 @@ void GuardGenerator_Activate(int32_t parameter1)
     *(uint8_t *)(parameter1 + 0x71) = 1;
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isOn_0053b68c,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x70);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x70);
     Game_DataSymbolLoad(stackArray_80,string_s_isSpawned_005410b4,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x72);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x72);
     Game_DataSymbolLoad(stackArray_80,string_s_nSpawns_005410a8,stackArray_c0);
-    SymbolRegister_Int32(stackArray_80,parameter1 + 0x74);
+    Script_RegisterInt2(stackArray_80,parameter1 + 0x74);
   }
   return;
 }

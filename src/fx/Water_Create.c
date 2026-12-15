@@ -44,8 +44,8 @@ void Water_Create(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x4c3c) = 0xffffffff;
   *(uint32_t *)(parameter1 + 0x4c40) = 0xffffffff;
   *(uint32_t *)(parameter1 + 0x4c44) = 0xffffffff;
-  unsignedValue1 = DynObj_Missing(string_johan_0053c918);
-  RigidDynCubeObj_Init_004C5710(*(uint32_t *)(parameter1 + 0xf0),parameter1,unsignedValue1);
+  unsignedValue1 = VirModel_Find(string_johan_0053c918);
+  RigidDynCubeObj_Init(*(uint32_t *)(parameter1 + 0xf0),parameter1,unsignedValue1);
   DynCube_Add(*(uint32_t *)(parameter1 + 0xf0),parameter1,parameter1 + 0x4bd0,0x45800000,2);
   globalData_00a81020 = 0;
   (&globalData_00a80200)[globalData_00a8101c] = parameter1;

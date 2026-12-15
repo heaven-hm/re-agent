@@ -19,8 +19,8 @@ void Vehicle_NewParts(int32_t parameter1)
 {
   uint32_t unsignedValue1;
 
-  unsignedValue1 = CarGun_Create(0,parameter1);
+  unsignedValue1 = MagicObjContainer_New(0,parameter1);
   *(uint32_t *)(parameter1 + 0xe8) = unsignedValue1;
-  Car_GunCreate(unsignedValue1,parameter1,parameter1);
+  RigidDynCubeObj_CreateMagicObjs(unsignedValue1,parameter1,parameter1);
   return;
 }

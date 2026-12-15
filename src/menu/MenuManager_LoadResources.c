@@ -52,7 +52,7 @@ void MenuManager_LoadResources(int32_t parameter1)
   if (codePointer2 != (char *)0x0) {
     *codePointer2 = '\0';
   }
-  Menu_LocalMenusystemSound(parameter1);
+  MenuManager_FreeResources(parameter1);
   Sound_LoadResource(string_LOCAL_menusystem_sound_sounds_re_005399c8);
   *(uint8_t *)(parameter1 + 0x26bf) = 1;
   unsignedValue3 = Resource_Load((char *)(parameter1 + 0xd4),0);
@@ -61,7 +61,7 @@ void MenuManager_LoadResources(int32_t parameter1)
   unsignedValue3 = Resource_Load(string_LOCAL_menusystem_missionsprites_00539a18,0);
   *(uint32_t *)(parameter1 + 0x1d8) = unsignedValue3;
   Resource_ForEach(localValue_100,LevelMission_Invoke6,parameter1);
-  Menu_LocalLanguageSS(parameter1,string_menusystem_res_00539a08);
-  Menu_LocalLanguageSS(parameter1,string_missions_res_005399f8);
+  MenuManager_LoadLanguageRes(parameter1,string_menusystem_res_00539a08);
+  MenuManager_LoadLanguageRes(parameter1,string_missions_res_005399f8);
   return;
 }

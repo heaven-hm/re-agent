@@ -20,12 +20,12 @@ uint32_t Task_RunScript(uint32_t parameter1,uint32_t parameter2,uint32_t paramet
   int32_t integerValue1;
 
   Script_SetSymbolContext(string_Task_New_00539abc,parameter1);
-  integerValue1 = Qvm_Load(parameter2);
+  integerValue1 = Script_Load(parameter2);
   if (integerValue1 == 0) {
     return 0;
   }
-  Script_Init(parameter2,1,0,parameter3);
-  Qvm_Execute(integerValue1);
-  Qvm_Cleanup(integerValue1);
+  ScriptInit(parameter2,1,0,parameter3);
+  Script_Run(integerValue1);
+  Script_Free(integerValue1);
   return globalData_00a758a8;
 }

@@ -43,8 +43,8 @@ void ComputerObject_DrawLine(int32_t parameter1)
         stackUnsignedValue_38 = 0x3f000000;
         stackUnsignedValue_34 = 0x3f000000;
       }
-      Render_ClipMesh(&stackDoubleValue_18,parameter1,10);
-      Render_ClipMesh(&stackDoubleValue_30,parameter1,0xb);
+      Mesh3D_GetWorldVertex(&stackDoubleValue_18,parameter1,10);
+      Mesh3D_GetWorldVertex(&stackDoubleValue_30,parameter1,0xb);
       stackDoubleValue_18 = stackDoubleValue_18 + *(double *)(parameter1 + 0x20);
       stackDoubleValue_10 = stackDoubleValue_10 + *(double *)(parameter1 + 0x28);
       stackDoubleValue_8 = stackDoubleValue_8 + *(double *)(parameter1 + 0x30);

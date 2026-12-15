@@ -20,7 +20,7 @@ void Human_SetClimbObject(int32_t parameter1,int32_t parameter2)
   uint32_t unsignedValue1;
 
   if (*(int32_t *)(parameter1 + 0x7b4) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x7b4));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x7b4));
     *(uint32_t *)(parameter1 + 0x7b4) = 0;
   }
   if (parameter2 != 0) {

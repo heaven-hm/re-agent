@@ -28,17 +28,17 @@ void QvmDis_RegisterOps(void)
   Qvm_SetHandler(3,3,Qvm_InvokeDataSymbolLoad);
   Qvm_SetHandler(4,3,QvmDis_OpPushW);
   Qvm_SetHandler(5,3,QvmDis_OpPushF);
-  Qvm_SetHandler(8,3,Qvm_ProcessOpcodenotimpleme);
-  Qvm_SetHandler(9,3,Qvm_ProcessOpcodenotimpleme);
-  Qvm_SetHandler(10,3,Qvm_ProcessOpcodenotimpleme);
-  Qvm_SetHandler(0xb,3,Qvm_ProcessOpcodenotimpleme);
-  Qvm_SetHandler(0xc,3,Qvm_ProcessOpcodenotimpleme);
-  Qvm_SetHandler(0xd,3,Qvm_ProcessOpcodenotimpleme);
-  Qvm_SetHandler(0xe,3,Qvm_ProcessOpcodenotimpleme);
+  Qvm_SetHandler(8,3,QvmDis_OpPushIndexed);
+  Qvm_SetHandler(9,3,QvmDis_OpPushIndexed);
+  Qvm_SetHandler(10,3,QvmDis_OpPushIndexed);
+  Qvm_SetHandler(0xb,3,QvmDis_OpPushIndexed);
+  Qvm_SetHandler(0xc,3,QvmDis_OpPushIndexed);
+  Qvm_SetHandler(0xd,3,QvmDis_OpPushIndexed);
+  Qvm_SetHandler(0xe,3,QvmDis_OpPushIndexed);
   Qvm_SetHandler(0x14,3,QvmDis_OpBranch);
   Qvm_SetHandler(0x15,3,QvmDis_OpBranch);
   Qvm_SetHandler(0x16,3,QvmDis_OpBranch);
   Qvm_SetHandler(0x18,3,QvmDis_OpCall);
-  Qvm_SetHandler(7,3,Qvm_ProcessInstructionnotim);
+  Qvm_SetHandler(7,3,Qvm_OpNotImplemented);
   return;
 }

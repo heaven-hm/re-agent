@@ -49,7 +49,7 @@ int32_t WeaponConfig_Read(uint32_t parameter1,char *parameter2)
     codePointer6 = codePointer6 + 1;
     codePointer8 = codePointer8 + 1;
   }
-  integerValue3 = Config_Compile(parameter1,parameter2,0);
+  integerValue3 = Task_RunScript(parameter1,parameter2,0);
   if (((integerValue3 != 0) && (unsignedPointer7 = *(uint32_t **)(integerValue3 + 8), *unsignedPointer7 != 0)) && (unsignedPointer7 != (uint32_t *)0x0)) {
     do {
       pointerValue2 = (int32_t *)*unsignedPointer7;

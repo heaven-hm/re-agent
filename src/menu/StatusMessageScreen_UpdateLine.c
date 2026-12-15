@@ -69,7 +69,7 @@ void StatusMessageScreen_UpdateLine(int32_t parameter1,int32_t parameter2)
   else {
     integerValue4 = parameter1 + parameter2 * 0x102c;
     if (*(int32_t *)(parameter1 + 0x28 + parameter2 * 0x102c) == 0) {
-      integerValue3 = Display_GetActiveMode();
+      integerValue3 = Display_GetMode();
       StatusMessageScreen_WrapText(parameter1,parameter2,(float)*(int32_t *)(integerValue3 + 4) * 0.96875);
     }
     localValue_8 = (int32_t)(int64_t)ROUND(*(float *)(integerValue1 + 0x1d8) * 30.0);

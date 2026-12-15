@@ -53,7 +53,7 @@ uint32_t FX_Igimutex(HINSTANCE parameter1,uint32_t parameter2,uint32_t parameter
     CoInitialize((LPVOID)0x0);
     localValue_458 = GetForegroundWindow();
     localValue_44c.style = 3;
-    localValue_44c.lpfnWndProc = Input_GetDIErrStr;
+    localValue_44c.lpfnWndProc = AppMain_WinProc;
     localValue_44c.cbClsExtra = 0;
     localValue_44c.cbWndExtra = 0;
     localValue_44c.hInstance = parameter1;
@@ -69,11 +69,11 @@ uint32_t FX_Igimutex(HINSTANCE parameter1,uint32_t parameter2,uint32_t parameter
     AppContext_SetName(string_Innerloop_0053b534);
     AppContext_SetActive(1);
     AppContext_SetFullscreen(1);
-    App_ContextSetDebugged(0);
+    AppContext_SetDebugged(0);
     AppContext_SetCompileScripts(1);
-    App_ContextSetDebugtextState(0);
-    App_ContextSetLightmapsUsed(1);
-    App_ContextSetTerrainLightmapsUsed(1);
+    AppContext_SetDebugText(0);
+    AppContext_SetLightmapsUsed(1);
+    AppContext_SetTerrainLightmapsUsed(1);
     AppContext_SetWinInput(0);
     AppContext_SetUnused4C(0);
     AppContext_SetUnused50(0);
@@ -89,11 +89,11 @@ uint32_t FX_Igimutex(HINSTANCE parameter1,uint32_t parameter2,uint32_t parameter
     globalData_005c8df0 = &globalData_005c8df4;
     _globalData_005c8df8 = &globalData_005c8df0;
     _globalData_005c8df4 = 0;
-    AppMain_ParseCmdLineArgs(string_Window_00541eb8,CombatState_Invoke23);
-    AppMain_ParseCmdLineArgs(string_WinInput_00541eac,CombatState_ProcessGermany);
+    AppMain_ParseCmdLineArgs(string_Window_00541eb8,Main_ParseWindowCB);
+    AppMain_ParseCmdLineArgs(string_WinInput_00541eac,Main_ParseWinInputCB);
     AppMain_ParseCmdLineArgs(string_Germany_00541d60,Main_ParseGermanyCB);
-    AppMain_ParseCmdLineArgs(&globalPointer_005382c8,Input_CheckDIErrCode);
-    Display_DinputDll(&localValue_464,&localValue_45c);
+    AppMain_ParseCmdLineArgs(&globalPointer_005382c8,Main_ParseUSACB);
+    DirectX_GetVersion(&localValue_464,&localValue_45c);
     lpParam = (LPVOID)0x0;
     if (localValue_464 < 0x700) {
       Game_DataSymbolLoad(localValue_400,string_This_application_requires_Direct_00541e68,7);
@@ -121,8 +121,8 @@ uint32_t FX_Igimutex(HINSTANCE parameter1,uint32_t parameter2,uint32_t parameter
       ShowWindow(pHVar6,10);
       AppContext_SethWnd(pHVar6);
       FPU_SetTruncate();
-      globalData_005c8de8 = QTask_CreateTask();
-      AppMain_ParseCmdLineArgs(string_HardcoreGerman_00541e38,Input_FormatDIErrString);
+      globalData_005c8de8 = Game_Start();
+      AppMain_ParseCmdLineArgs(string_HardcoreGerman_00541e38,Main_ParseHardcoreGermanCB);
       if (globalData_005c8de8 == '\0') {
         SetForegroundWindow(localValue_458);
         UnregisterClassA(globalPointer_string_Innerloop_00541d68,parameter1);

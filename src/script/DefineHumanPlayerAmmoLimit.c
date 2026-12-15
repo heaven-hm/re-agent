@@ -32,10 +32,10 @@ void DefineHumanPlayerAmmoLimit(uint32_t *parameter1,uint32_t parameter2,int32_t
       integerValue2 = globalData_0056df98;
       integerValue1 = globalData_0056df98 * 2;
       integerValue5 = integerValue4 + 1;
-      unsignedValue3 = Script_GetArg(parameter3,integerValue4);
+      unsignedValue3 = Script_GetArgInt(parameter3,integerValue4);
       (&globalData_0056df9c)[integerValue1] = unsignedValue3;
       integerValue4 = integerValue4 + 2;
-      unsignedValue3 = Script_GetArg(parameter3,integerValue5);
+      unsignedValue3 = Script_GetArgInt(parameter3,integerValue5);
       (&globalData_0056dfa0)[integerValue2 * 2] = unsignedValue3;
       globalData_0056df98 = globalData_0056df98 + 1;
     } while (integerValue4 < *parameter3);

@@ -22,14 +22,14 @@ void BackgroundFX_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_BackgroundFX_00539c18,0x24,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_BackgroundFX_00539c18,0x24,unsignedValue1);
   globalData_00539af0 = (uint16_t)unsignedValue1;
   QTask_TriggerEvent(unsignedValue1,1,BackgroundFX_Run);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(BackgroundFX_LoadParameters);
+  unsignedValue1 = Screen_GetDrawEvent(BackgroundFX_Draw);
   QTask_TriggerEvent(globalData_00539af0,unsignedValue1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539af0) & 0xFFFFULL))),2,AIGraph_LoadParameters);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539af0) & 0xFFFFULL))),2,Task_Nothing);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539af0) & 0xFFFFULL))),0,BackgroundFX_Create);
-  unsignedValue1 = Param_GetChangedEvent(AIGraph_LoadParameters);
+  unsignedValue1 = Param_GetChangedEvent(Task_Nothing);
   QTask_RemoveEventCallback(globalData_00539af0,unsignedValue1);
   return;
 }

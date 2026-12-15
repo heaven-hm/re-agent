@@ -22,7 +22,7 @@ void GlassShatter_PlaySound(uint32_t parameter1)
 
   unsignedValue1 = Game_GetRandom(3);
   integerValue2 = Random_Int(unsignedValue1);
-  unsignedValue1 = Script_FormatString(string_glass_crush_1_0053c880 + integerValue2 * 0x20);
+  unsignedValue1 = Level_GetDynamic(string_glass_crush_1_0053c880 + integerValue2 * 0x20);
   integerValue2 = Sound_Play(unsignedValue1);
   if (integerValue2 != 0) {
     Sound_SetPos(integerValue2,parameter1);

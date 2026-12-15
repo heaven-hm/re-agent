@@ -22,8 +22,8 @@ void Config_GameOptionsInputSetMouseSensitivity (uint32_t *parameter1,uint32_t p
   long double floatValue3;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  floatValue3 = (long double)Profile_ValueSet(parameter3,0);
-  integerValue1 = Config_GetActivePlayerProfileRecord();
+  floatValue3 = (long double)Script_GetArgReal(parameter3,0);
+  integerValue1 = Profile_GetActive();
   *(float *)(integerValue1 + 0x53c) = (float)floatValue3;
   stackArrayOfPointers_18[0] = (uint8_t *)0x0;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;

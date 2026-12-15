@@ -200,7 +200,7 @@ uint32_t Coll_LeafPointInside (int16_t *parameter1,double *parameter2,double *pa
       localValue_628 = localValue_608[unsignedValue13 * 3 + 2] - *doublePointer1;
       Vec3d_Cross(&localValue_668,&localValue_650,&localValue_638);
       if (((localValue_668 != 0.0) || (localValue_660 != 0.0)) || (localValue_658 != 0.0)) {
-        Vec3_Normalize(&localValue_668);
+        Vec3d_Normalize(&localValue_668);
         localValue_718 = (double)((uint64_t)(((uint64_t)((float)localValue_648) << 32) | ((uint64_t)((float)localValue_650) & 0xFFFFFFFFULL)));
         localValue_710 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localValue_710), 4)) << 32) | ((uint64_t)((float)localValue_640) & 0xFFFFFFFFULL)));
         localValue_68c = (float)localValue_638;
@@ -215,7 +215,7 @@ uint32_t Coll_LeafPointInside (int16_t *parameter1,double *parameter2,double *pa
         localValue_674 = (float)((long double)localValue_6a4 - (long double)*parameter3);
         localValue_670 = (float)((long double)localValue_69c - (long double)parameter3[1]);
         localValue_66c = (float)((long double)localValue_694 - (long double)parameter3[2]);
-        integerValue12 = Vec3_ProjectRayPlane(&localValue_728,&localValue_680,&localValue_674,&localValue_700);
+        integerValue12 = Vec3_RayPlane(&localValue_728,&localValue_680,&localValue_674,&localValue_700);
         localValue_700 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localValue_700), 4)) << 32) | ((uint64_t)((float)localValue_700) & 0xFFFFFFFFULL)));
         if (integerValue12 != 0) {
           characterValue11 = Vec3_TriangleCoords(0,0,&localValue_728,&localValue_718,&localValue_68c,&localValue_700);

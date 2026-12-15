@@ -29,7 +29,7 @@ void Graph_ReadMaxNodes(int32_t parameter1)
     *(uint32_t *)(integerValue1 + 0x6c) = 0;
   }
   GraphStream_ReadValue(integerValue2,&parameter1,0);
-  integerValue2 = Script_UndefinedGraphnodeda(integerValue1);
+  integerValue2 = Graph_GetNodeSize(integerValue1);
   unsignedValue3 = Mem_Alloc(integerValue2 * parameter1,4);
   *(uint32_t *)(integerValue1 + 0x6c) = unsignedValue3;
   Graph_ClearNodes(integerValue1,parameter1);

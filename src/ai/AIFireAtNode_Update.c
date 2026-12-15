@@ -25,8 +25,8 @@ void AIFireAtNode_Update(int32_t parameter1,int32_t parameter2)
   int32_t aiStack_8 [2];
 
   integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  integerValue4 = Table_GetAt(*(int32_t *)(parameter1 + 0x14) + 0x4c4,0);
-  AnimSound_LoadParameters
+  integerValue4 = WeaponSlots_Get(*(int32_t *)(parameter1 + 0x14) + 0x4c4,0);
+  Debug_Log
             (parameter1,0xffffffff,string_Fire_At_Node_d_d_00541cb4,*(uint32_t *)(integerValue1 + 8),
              *(uint32_t *)(integerValue1 + 0xc));
   integerValue2 = *(int32_t *)(integerValue1 + 0xc);
@@ -47,7 +47,7 @@ void AIFireAtNode_Update(int32_t parameter1,int32_t parameter2)
     unsignedValue5 = Graph_GetNode(*(uint32_t *)(parameter1 + 0x3b6c),*(uint32_t *)(integerValue1 + 8));
     Graph_GetNodePos(parameter1 + 0x3e88,unsignedValue5);
     if (*(char *)(integerValue1 + 0x19) == '\0') {
-      Combat_BeginBurst(parameter1,0);
+      AICombat_StartBurst(parameter1,0);
       *(uint8_t *)(integerValue1 + 0x19) = 1;
       if (*(char *)(integerValue1 + 0x19) == '\0') {
         return;
@@ -57,7 +57,7 @@ void AIFireAtNode_Update(int32_t parameter1,int32_t parameter2)
       *(int32_t *)(integerValue1 + 0x14) = *(int32_t *)(integerValue1 + 0x14) + -1;
       return;
     }
-    characterValue3 = Combat_RunFire(parameter1);
+    characterValue3 = AICombat_Fire(parameter1);
     if (characterValue3 != '\0') {
       *(uint8_t *)(integerValue1 + 0x19) = 0;
       *(uint32_t *)(integerValue1 + 0x14) = *(uint32_t *)(integerValue1 + 0x10);

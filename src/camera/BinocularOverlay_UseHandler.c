@@ -51,7 +51,7 @@ void BinocularOverlay_UseHandler(int32_t parameter1,int32_t parameter2)
     floatPointer3 = floatPointer3 + 1;
     floatPointer5 = floatPointer5 + 1;
   }
-  Mat33_FromEulerAngles(&stackFloatValue_50,0x4096cbe4,0,0);
+  Matrix_SetEuler(&stackFloatValue_50,0x4096cbe4,0,0);
   afStack_28[0] =
        stackFloatValue_44 * *(float *)(parameter1 + 0x3c) +
        stackFloatValue_50 * *floatPointer6 + stackFloatValue_38 * *(float *)(parameter1 + 0x40);

@@ -39,10 +39,10 @@ void Building_ParamsChanged(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue3 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue3 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue2 = Game_GetWorld(parameter1,parameter1 + 0x1d8,(float)(floatValue3 * (long double)floatValue1));
-  WorldObject_CommitTransform(unsignedValue2);
-  SoundSys_PlaySoundSample(parameter1,parameter1 + 0x1a0);
+  DynCube_Move(unsignedValue2);
+  SectorObject_SetMatrix(parameter1,parameter1 + 0x1a0);
   SectorObject_Update(parameter1);
   return;
 }

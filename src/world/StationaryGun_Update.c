@@ -110,8 +110,8 @@ void StationaryGun_Update(int32_t parameter1,int32_t *parameter2)
   else {
     floatValue2 = *(float *)(parameter1 + 0x98);
   }
-  floatValue13 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
-  WorldObject_CommitTransform
+  floatValue13 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  DynCube_Move
             (*(uint32_t *)(parameter1 + 0x68),parameter1,parameter1 + 0xf0,(float)(floatValue13 * (long double)floatValue2)
             );
   unsignedPointer9 = (uint32_t *)(parameter1 + 0x108);

@@ -17,7 +17,7 @@
 
 void EngineEvents_Shutdown(void)
 {
-  QTask_InitContext(globalData_00a845e0);
-  QTask_InitContext(globalData_00a845e1);
+  TaskEvent_Free(globalData_00a845e0);
+  TaskEvent_Free(globalData_00a845e1);
   return;
 }

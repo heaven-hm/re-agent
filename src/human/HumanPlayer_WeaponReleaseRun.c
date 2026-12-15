@@ -24,7 +24,7 @@ void HumanPlayer_WeaponReleaseRun(int32_t parameter1,int32_t parameter2)
   int32_t stackIntegerValue_4;
 
   integerValue1 = *(int32_t *)(parameter2 + 0x4ec);
-  unsignedValue2 = Table_GetAt(parameter2 + 0x4c4,0);
+  unsignedValue2 = WeaponSlots_Get(parameter2 + 0x4c4,0);
   integerValue3 = Weapon_GetType(unsignedValue2);
   *(int32_t *)(parameter2 + 0x4e0) = *(int32_t *)(parameter2 + 0x4e0) + 1;
   if (*(int32_t *)(integerValue1 + 0x20c) == 3) {
@@ -35,7 +35,7 @@ void HumanPlayer_WeaponReleaseRun(int32_t parameter1,int32_t parameter2)
     }
   }
   if ((*(uint8_t *)(parameter1 + 8) & 1) != 0) {
-    Bones_PlayAnimation(integerValue1 + 0x68,0,*(uint32_t *)(integerValue3 + 0x67c),0,0);
+    Anim_Play(integerValue1 + 0x68,0,*(uint32_t *)(integerValue3 + 0x67c),0,0);
     HumanView_SetWeaponAngles(*(uint32_t *)(parameter2 + 0x4ec),0xbf1c61aa,0xbeb2b8c3);
     HumanView_SetWeaponTarget(*(uint32_t *)(parameter2 + 0x4ec),0,0,0x3d6e4bae,0x3d082b3f);
     Weapon_GetAmmo(unsignedValue2,stackArray_8);

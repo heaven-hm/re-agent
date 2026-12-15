@@ -42,7 +42,7 @@ void SoldierFemale_FallUpdate(int32_t parameter1,int32_t parameter2)
   }
   if ((unsignedValue1 & 4) != 0) {
     if (*(int32_t *)(parameter2 + 0x6ec) != 0) {
-      unsignedValue3 = Script_FormatString(*(int32_t *)(parameter2 + 0x6ec) + 0x114);
+      unsignedValue3 = Level_GetDynamic(*(int32_t *)(parameter2 + 0x6ec) + 0x114);
       integerValue4 = Sound_Play(unsignedValue3);
       if (integerValue4 != 0) {
         Sound_SetPos(integerValue4,parameter2 + 0x6a8);

@@ -47,7 +47,7 @@ void AICombatGunner_Stand(uint32_t parameter1,int32_t parameter2)
   byteValue5 = false;
   igi_subpiece32((const void *)&(localValue_70), 0) = 0x48d378;
   igi_subpiece32((const void *)&(localValue_70), 4) = parameter1;
-  AnimSound_LoadParameters();
+  Debug_Log();
   localValue_70 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localValue_70), 4)) << 32) | ((uint64_t)(integerValue3 + 8) & 0xFFFFFFFFULL)));
   localValue_78 = (double)((uint64_t)(((uint64_t)(parameter1) << 32) | ((uint64_t)(0x48d37f) & 0xFFFFFFFFULL)));
   AICombat_Update();
@@ -101,7 +101,7 @@ void AICombatGunner_Stand(uint32_t parameter1,int32_t parameter2)
         doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
         unsignedPointer12 = (uint64_t *)((int32_t)unsignedPointer12 + 4);
       }
-      floatValue13 = (long double)WeaponType_InitType();
+      floatValue13 = (long double)Vec3d_PitchAngle();
       floatValue1 = (float)floatValue13;
       doublePointer10 = &localValue_38;
       unsignedPointer12 = &localValue_78;
@@ -110,17 +110,17 @@ void AICombatGunner_Stand(uint32_t parameter1,int32_t parameter2)
         doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
         unsignedPointer12 = (uint64_t *)((int32_t)unsignedPointer12 + 4);
       }
-      floatValue13 = (long double)WeaponType_GetConfig();
+      floatValue13 = (long double)Vec3d_YawAngle();
       floatValue2 = (float)floatValue13;
       localValue_68 = (double)floatValue13;
       localValue_70 = (double)floatValue1;
       localValue_78 = 4.472423580029639e-307;
-      AnimSound_LoadParameters(parameter1);
-      AnimSound_LoadParameters(parameter1,0xffffffff,string_Gun_params_00541994);
+      Debug_Log(parameter1);
+      Debug_Log(parameter1,0xffffffff,string_Gun_params_00541994);
       localValue_68 = (double)(*(float *)(integerValue7 + 0x1e0) * 0.017453292);
       localValue_70 = (double)(*(float *)(integerValue7 + 0x1e4) * 0.017453292);
       localValue_78 = (double)(*(float *)(integerValue7 + 0x1e8) * 0.017453292);
-      AnimSound_LoadParameters(parameter1,0xffffffff,string_MG_1_3f_A_1_3f_A_1_3f_00541974);
+      Debug_Log(parameter1,0xffffffff,string_MG_1_3f_A_1_3f_A_1_3f_00541974);
       if (floatValue2 < 0.0) {
         floatValue2 = -floatValue2;
       }
@@ -129,7 +129,7 @@ void AICombatGunner_Stand(uint32_t parameter1,int32_t parameter2)
          (floatValue1 < *(float *)(integerValue7 + 0x1e0) * 0.017453292)) {
         localValue_68 = 4.472192706887582e-307;
         localValue_70 = (double)((uint64_t)(((uint64_t)(parameter1) << 32) | ((uint64_t)(0x48d5d0) & 0xFFFFFFFFULL)));
-        AnimSound_LoadParameters();
+        Debug_Log();
         byteValue5 = true;
       }
     }
@@ -137,13 +137,13 @@ void AICombatGunner_Stand(uint32_t parameter1,int32_t parameter2)
 label_0048d5e2:
   localValue_68 = (double)((uint64_t)(((uint64_t)(4) << 32) | ((uint64_t)(parameter1) & 0xFFFFFFFFULL)));
   localValue_70 = (double)((uint64_t)(((uint64_t)(0x48d5ea) << 32) | ((uint64_t)((uint32_t)localValue_70) & 0xFFFFFFFFULL)));
-  characterValue6 = Locomotion_GetState();
+  characterValue6 = HumanAI_InPose();
   if (characterValue6 == '\0') {
     if (byteValue5) {
       if (*(int32_t *)(integerValue3 + 0x1c) == 0) {
         localValue_68 = (double)((uint64_t)(((uint64_t)((float)*(int32_t *)(parameter1 + 0x3ac8)) << 32) | ((uint64_t)(4) & 0xFFFFFFFFULL)));
         localValue_70 = (double)((uint64_t)(((uint64_t)(parameter1) << 32) | ((uint64_t)(0x48d77d) & 0xFFFFFFFFULL)));
-        AI_WriteChannel();
+        HumanAI_SetChannel();
         return;
       }
       *(int32_t *)(integerValue3 + 0x1c) = *(int32_t *)(integerValue3 + 0x1c) + -1;
@@ -154,12 +154,12 @@ label_0048d5e2:
     if (*(int32_t *)(parameter1 + 0x3e00) == -1) {
       localValue_68 = 4.472124803022271e-307;
       localValue_70 = (double)((uint64_t)(((uint64_t)(parameter1) << 32) | ((uint64_t)(0x48d7aa) & 0xFFFFFFFFULL)));
-      AnimSound_LoadParameters();
+      Debug_Log();
       return;
     }
     localValue_68 = (double)((uint64_t)(((uint64_t)(parameter2) << 32) | ((uint64_t)(parameter1) & 0xFFFFFFFFULL)));
     localValue_70 = (double)((uint64_t)(((uint64_t)(0x48d7bb) << 32) | ((uint64_t)((uint32_t)localValue_70) & 0xFFFFFFFFULL)));
-    Guard_CombatStand();
+    AICombatGuard_Stand();
     return;
   }
   integerValue7 = *(int32_t *)(integerValue3 + 0x20);
@@ -172,10 +172,10 @@ label_0048d5e2:
       localValue_68 = 0.007812500000000007;
       igi_subpiece32((const void *)&(localValue_70), 0) = 0x48d61f;
       igi_subpiece32((const void *)&(localValue_70), 4) = parameter1;
-      AI_WriteChannel();
+      HumanAI_SetChannel();
       localValue_70 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localValue_70), 4)) << 32) | ((uint64_t)(0xffffffff) & 0xFFFFFFFFULL)));
       localValue_78 = (double)((uint64_t)(((uint64_t)(parameter1) << 32) | ((uint64_t)(*(uint32_t *)(parameter1 + 0x3aa8)) & 0xFFFFFFFFULL)));
-      Combat_SetAimMode();
+      AITarget_SetState();
       return;
     }
     *(int32_t *)(integerValue3 + 0x1c) = *(int32_t *)(integerValue3 + 0x1c) + -1;
@@ -186,7 +186,7 @@ label_0048d5e2:
   if (*(char *)(integerValue4 + 0x29) == '\0') {
     localValue_68 = (double)((uint64_t)(((uint64_t)(0xffffffff) << 32) | ((uint64_t)(parameter1) & 0xFFFFFFFFULL)));
     localValue_70 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(parameter1 + 0x3aa8)) << 32) | ((uint64_t)(0x48d67c) & 0xFFFFFFFFULL)));
-    Combat_SetAimMode();
+    AITarget_SetState();
     integerValue7 = integerValue7 + 1;
     *(int32_t *)(integerValue3 + 0x20) = integerValue7;
     if (*(int32_t *)(parameter1 + 0x3d50) < integerValue7) {
@@ -218,19 +218,19 @@ label_0048d5e2:
     igi_subpiece32((const void *)&(localValue_70), 4) = *(uint32_t *)(parameter1 + 0x3aa8);
     localValue_68 = (double)(uint64_t)parameter1;
     igi_subpiece32((const void *)&(localValue_70), 0) = 0x48d711;
-    Combat_SetAimMode();
+    AITarget_SetState();
     igi_subpiece32((const void *)&(localValue_78), 4) = parameter1 + 0x3e88;
     localValue_70 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localValue_70), 4)) << 32) | ((uint64_t)(parameter1) & 0xFFFFFFFFULL)));
     igi_subpiece32((const void *)&(localValue_78), 0) = 0x48d71e;
     HumanAI_GetTargetPos();
     localValue_78 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localValue_78), 4)) << 32) | ((uint64_t)(((uint32_t)(((uint64_t)((int3)((uint32_t)extraOutputRegister >> 8)) << 8) | ((uint64_t)(*(uint8_t *)(*(int32_t *)(parameter2 + 0x28) + 0x28)) & 0xFFULL)))) & 0xFFFFFFFFULL)));
-    Combat_BeginBurst(parameter1);
+    AICombat_StartBurst(parameter1);
     *(uint8_t *)(*(int32_t *)(parameter2 + 0x28) + 0x28) = 0;
-    *(CodePointer **)(parameter2 + 0x24) = StandFire;
+    *(CodePointer **)(parameter2 + 0x24) = AICombat_StandFire;
     return;
   }
   localValue_68 = (double)((uint64_t)(((uint64_t)(2) << 32) | ((uint64_t)(parameter1) & 0xFFFFFFFFULL)));
   localValue_70 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(parameter1 + 0x3aa8)) << 32) | ((uint64_t)(0x48d752) & 0xFFFFFFFFULL)));
-  Combat_SetAimMode();
+  AITarget_SetState();
   return;
 }

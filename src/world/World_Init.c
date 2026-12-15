@@ -19,12 +19,12 @@ void World_Init(void)
 {
   uint32_t unsignedValue1;
 
-  QTask_CleanupEvents(0,8);
-  QTask_CleanupEvents(0,9);
-  QTask_CleanupEvents(0,10);
-  QTask_CleanupEvents(0,0xb);
-  QTask_CleanupEvents(0,0xc);
-  QTask_CleanupEvents(0,0xd);
+  TaskEvent_Set(0,8);
+  TaskEvent_Set(0,9);
+  TaskEvent_Set(0,10);
+  TaskEvent_Set(0,0xb);
+  TaskEvent_Set(0,0xc);
+  TaskEvent_Set(0,0xd);
   TaskEvent_MapSlot(4,0);
   TaskEvent_MapSlot(5,1);
   TaskEvent_MapSlot(8,3);

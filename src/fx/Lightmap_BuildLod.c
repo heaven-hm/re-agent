@@ -145,7 +145,7 @@ uint32_t * Lightmap_BuildLod(int32_t parameter1,int32_t parameter2,uint32_t para
     if ((*(int32_t *)(integerValue21 + 8) != 0) && (integerValue21 != 0)) {
       *(uint32_t *)(integerValue21 + 0x28) = 0;
       localValue_488 = integerValue21;
-      unsignedValue14 = Light_Lightmaps(parameter4,parameter5);
+      unsignedValue14 = Lightmap_GetDir(parameter4,parameter5);
       Game_DataSymbolLoad(localValue_200,string_s_s_05d_olm_0054f09c,unsignedValue14);
       integerValue15 = Resource_Exists(localValue_200);
       if (integerValue15 != 0) {

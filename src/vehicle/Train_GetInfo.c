@@ -60,7 +60,7 @@ void Train_GetInfo(int32_t parameter1,uint32_t *parameter2)
     unsignedPointer4 = unsignedPointer4 + 1;
     unsignedPointer6 = unsignedPointer6 + 1;
   }
-  Mat33_RotateZ(&stackFloatValue_50,0xbfc90fdb);
+  Matrix_SetRotZ(&stackFloatValue_50,0xbfc90fdb);
   floatPointer7 = (float *)(parameter2 + 9);
   afStack_28[0] =
        stackFloatValue_50 * *floatPointer7 + stackFloatValue_38 * (float)parameter2[0xb] + stackFloatValue_44 * (float)parameter2[10];
@@ -105,7 +105,7 @@ void Train_GetInfo(int32_t parameter1,uint32_t *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue8 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue8 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   parameter2[0x13] = (float)(floatValue8 * (long double)floatValue1);
   codePointer2 = (char *)parameter2[0x14];
   if (codePointer2 != (char *)0x0) {

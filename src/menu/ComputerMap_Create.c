@@ -53,13 +53,13 @@ void ComputerMap_Create(int32_t parameter1)
 
   integerValue4 = ComputerRes_Get();
   unsignedValue5 = Computer_GetCamera();
-  integerValue6 = Display_GetActiveMode();
+  integerValue6 = Display_GetMode();
   integerValue6 = *(int32_t *)(integerValue6 + 4);
-  integerValue7 = Display_GetActiveMode();
+  integerValue7 = Display_GetMode();
   floatValue1 = (float)*(int32_t *)(integerValue7 + 8);
   globalData_005bdd98 = parameter1;
-  Mat33_RotateX(parameter1 + 0x48,0xbfc90fdb);
-  Mat33_PostRotateX(parameter1 + 0x20,parameter1 + 0x48,0xbfc90fdb);
+  Matrix_SetRotX(parameter1 + 0x48,0xbfc90fdb);
+  Matrix_RotateX(parameter1 + 0x20,parameter1 + 0x48,0xbfc90fdb);
   if (_globalData_005bdd9c != 0) {
     ComputerMap_LookAtTask(parameter1,_globalData_005bdd9c);
     ComputerMap_SetStartTask(0);
@@ -68,7 +68,7 @@ void ComputerMap_Create(int32_t parameter1)
   *(float *)(parameter1 + 0x70) = (float)floatValue9;
   floatValue9 = (long double)LevelFlow_GetHour(0);
   unsignedValue8 = Screen_GetFrame(parameter1,(float)floatValue9);
-  Camera_SubmitFrame(unsignedValue5,&globalData_005bdd78,parameter1 + 0x20,*(uint32_t *)(parameter1 + 0x70),0x3f800000,
+  Camera_Set(unsignedValue5,&globalData_005bdd78,parameter1 + 0x20,*(uint32_t *)(parameter1 + 0x70),0x3f800000,
                      0x43960000,unsignedValue8);
   unsignedValue5 = Computer_GetView(1);
   Viewport_SetDrawWorld(unsignedValue5);
@@ -78,7 +78,7 @@ void ComputerMap_Create(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x84) = 0;
   unsignedValue5 = ComputerObject_New(parameter1);
   *(uint32_t *)(parameter1 + 0xa0) = unsignedValue5;
-  unsignedValue5 = Camera_ApplyWideScreen(parameter1,0,0,0,0x440a1eb8,0);
+  unsignedValue5 = LineFilter_New(parameter1,0,0,0,0x440a1eb8,0);
   *(uint32_t *)(parameter1 + 0x74) = unsignedValue5;
   *(uint32_t *)(parameter1 + 0x78) = 0x3f800000;
   *(uint32_t *)(parameter1 + 0x7c) = 0x3c;

@@ -33,7 +33,7 @@ void Game_SetDisplayMode(void)
   char localValue_100 [128];
   char localValue_80 [128];
 
-  integerValue2 = Config_GetActivePlayerProfileRecord();
+  integerValue2 = Profile_GetActive();
   unsignedPointer8 = localValue_11c;
   for (integerValue5 = 0x47; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
     *unsignedPointer8 = 0;
@@ -101,6 +101,6 @@ void Game_SetDisplayMode(void)
     codePointer9 = codePointer9 + 1;
   }
   Display_SetMode(localValue_11c);
-  Display_SetBackgroundColourFn(0xaa,0x84,0x84);
+  Display_SetClearColor(0xaa,0x84,0x84);
   return;
 }

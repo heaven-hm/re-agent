@@ -48,8 +48,8 @@ void ScrollListBox_Run(int32_t parameter1)
   if (*(char *)(integerValue4 + 0x4b) != '\0') {
     integerValue4 = (stackIntegerValue_18 - *(int32_t *)(integerValue4 + 0x24)) / *(int32_t *)(parameter1 + 0x13f0) + integerValue3;
     if ((integerValue4 == *(int32_t *)(parameter1 + 0x129c)) || (*(int32_t *)(parameter1 + 0x1254) <= integerValue4)) {
-      integerValue4 = Frames_GetUpdateCounter();
-      integerValue6 = Frames_Get();
+      integerValue4 = Flow_GetFrames();
+      integerValue6 = Flow_GetFps();
       lStack_14 = (int64_t)ROUND((double)integerValue6 * 0.5);
       if ((*(int32_t *)(parameter1 + 0x12a4) != -1) &&
          (integerValue4 - *(int32_t *)(parameter1 + 0x12a4) < (int32_t)lStack_14)) {
@@ -62,7 +62,7 @@ void ScrollListBox_Run(int32_t parameter1)
     }
     else {
       *(int32_t *)(parameter1 + 0x129c) = integerValue4;
-      unsignedValue5 = Frames_GetUpdateCounter();
+      unsignedValue5 = Flow_GetFrames();
       *(uint32_t *)(parameter1 + 0x12a4) = unsignedValue5;
       Sound_PlayName(string_menu_sel2_0053b5d8,0,0);
     }

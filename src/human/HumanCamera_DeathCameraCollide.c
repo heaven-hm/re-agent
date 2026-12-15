@@ -123,7 +123,7 @@ void HumanCamera_DeathCameraCollide(int32_t parameter1,float parameter2,float pa
   localValue_3b4 = 0;
   localValue_3a0 = 0;
   localValue_39c = 0;
-  Mat33_FromEulerAngles
+  Matrix_SetEuler
             (&localValue_45c,*(uint32_t *)(parameter1 + 0x108),0,*(uint32_t *)(parameter1 + 0x10c));
   integerValue9 = 0;
   do {
@@ -150,7 +150,7 @@ void HumanCamera_DeathCameraCollide(int32_t parameter1,float parameter2,float pa
          (double)((float)localValue_420 + floatValue3 * floatValue4 + floatValue2 * floatValue6 + floatValue1 * floatValue5);
     integerValue9 = integerValue7;
   } while (integerValue7 < 0x78);
-  Mat33_FromEulerAngles
+  Matrix_SetEuler
             (&localValue_45c,parameter2 + *(float *)(parameter1 + 0x108),0,
              parameter3 + *(float *)(parameter1 + 0x10c));
   integerValue9 = 0;

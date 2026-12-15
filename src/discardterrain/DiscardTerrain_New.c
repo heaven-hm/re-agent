@@ -25,14 +25,14 @@ int32_t DiscardTerrain_New(uint32_t parameter1,uint32_t *parameter2,uint32_t par
   uint16_t extraOutputRegister;
   uint32_t *unsignedPointer5;
 
-  characterValue1 = QHash_ValueGet();
+  characterValue1 = Mem_GetMode();
   if (characterValue1 == '\0') {
-    QHash_ValueSet();
-    integerValue2 = Object_Create(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),0);
+    Mem_SetDefaultMode();
+    integerValue2 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),0);
     Mem_ClearMode();
   }
   else {
-    integerValue2 = Object_Create(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),0);
+    integerValue2 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),0);
   }
   *(uint32_t *)(integerValue2 + 0x150) = parameter3;
   unsignedPointer5 = (uint32_t *)(integerValue2 + 0xf0);

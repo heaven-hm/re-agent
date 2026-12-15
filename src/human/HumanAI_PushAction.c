@@ -20,7 +20,7 @@ void HumanAI_PushAction(uint32_t parameter1,uint32_t parameter2,uint32_t paramet
   uint32_t unsignedValue1;
   uint32_t *unsignedPointer2;
 
-  unsignedPointer2 = (uint32_t *)AI_ActionstackFull(globalData_005bda58);
+  unsignedPointer2 = (uint32_t *)HumanAI_FindFreeAction(globalData_005bda58);
   unsignedPointer2[1] = 0;
   *unsignedPointer2 = 0;
   unsignedValue1 = globalData_005bda64;

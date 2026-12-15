@@ -21,7 +21,7 @@ void HumanPlayer_BodyDeathRun(int32_t parameter1,int32_t parameter2)
   CodePointer *codePointer2;
   int32_t integerValue3;
 
-  FallLanding(parameter2);
+  HumanPlayer_UpdateFall(parameter2);
   unsignedValue1 = *(uint32_t *)(parameter1 + 8);
   if ((unsignedValue1 & 4) != 0) {
     *(uint32_t *)(parameter2 + 0x664) = 0;
@@ -31,7 +31,7 @@ void HumanPlayer_BodyDeathRun(int32_t parameter1,int32_t parameter2)
     *(uint32_t *)(parameter2 + 0x674) = 0;
     *(uint32_t *)(parameter2 + 0x678) = 0;
     if ((unsignedValue1 & 1) != 0) {
-      integerValue3 = Table_GetAt(parameter2 + 0x4c4,0);
+      integerValue3 = WeaponSlots_Get(parameter2 + 0x4c4,0);
       if (integerValue3 != 0) {
         Weapon_Drop(integerValue3);
         WeaponSlots_Set(parameter2 + 0x4c4,0,0);
@@ -42,7 +42,7 @@ void HumanPlayer_BodyDeathRun(int32_t parameter1,int32_t parameter2)
         (*codePointer2)(parameter2 + 0xcf8,parameter2);
       }
       Weapon_DeleteAll(parameter2);
-      *(CodePointer **)(parameter1 + 0x14) = HumanAI_CompleteAnimation;
+      *(CodePointer **)(parameter1 + 0x14) = Human_DeadRun;
     }
   }
   return;

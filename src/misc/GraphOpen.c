@@ -35,7 +35,7 @@ void GraphOpen(uint32_t parameter1,int32_t parameter2)
     return;
   }
   localValue_14 = localValue_1c;
-  Resource_Unpack(localValue_18,&parameter2,4);
+  File_Read(localValue_18,&parameter2,4);
   unsignedValue1 = parameter1;
   if (parameter2 == -0x112234) {
     localValue_10 = parameter1;
@@ -55,7 +55,7 @@ void GraphOpen(uint32_t parameter1,int32_t parameter2)
       }
       integerValue2 = File_Eof(localValue_18);
     }
-    AnimSound_LoadParameters(unsignedValue1,0);
+    Debug_Log(unsignedValue1,0);
   }
   else {
     File_Flush(localValue_18);

@@ -77,7 +77,7 @@ void SplineObj_Changed(int32_t parameter1,char *parameter2)
   if (localValue_90 != *(float *)(parameter1 + 0x48)) {
     integerValue11 = Task_FindChild(parameter1,globalData_00a7a620);
     if (integerValue11 != 0) {
-      Mat33_RotateZ(&localValue_64,*(float *)(parameter1 + 0x44) - *(float *)(parameter1 + 0x48));
+      Matrix_SetRotZ(&localValue_64,*(float *)(parameter1 + 0x44) - *(float *)(parameter1 + 0x48));
       integerValue13 = integerValue11;
       do {
         floatValue20 = (long double)*(double *)(integerValue13 + 0xf8) - (long double)*(double *)(integerValue11 + 0xf8);
@@ -174,7 +174,7 @@ void SplineObj_Changed(int32_t parameter1,char *parameter2)
     floatValue2 = *(float *)(parameter1 + 0x2c) - *(float *)(parameter1 + 0x38);
     floatValue3 = *(float *)(parameter1 + 0x30) - *(float *)(parameter1 + 0x3c);
     floatValue4 = *(float *)(parameter1 + 0x34) - *(float *)(parameter1 + 0x40);
-    Mat33_RotateZ(localValue_8c,localValue_90);
+    Matrix_SetRotZ(localValue_8c,localValue_90);
     floatValue5 = localValue_8c[2] * floatValue4;
     floatValue7 = localValue_8c[1] * floatValue3;
     floatValue6 = localValue_8c[0] * floatValue2;

@@ -19,7 +19,7 @@ void Vehicle_Close(void)
 {
   TaskType_Free(globalData_0054e200);
   AreaActivate_RemoveCriteria(globalData_00a76c48);
-  QTask_InitContext(globalData_0054e202);
-  QTask_InitContext(globalData_0054e203);
+  TaskEvent_Free(globalData_0054e202);
+  TaskEvent_Free(globalData_0054e203);
   return;
 }

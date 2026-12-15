@@ -166,15 +166,15 @@ void QCube_Init(void)
     } while ((int32_t)localValue_14 < 3);
     localValue_18 = localValue_18 + 1;
   } while ((int32_t)localValue_18 < 3);
-  QTask_CleanupEvents(0,0xf);
-  QTask_CleanupEvents(0,0x10);
-  QTask_CleanupEvents(0,0x11);
-  QTask_CleanupEvents(0,0x12);
+  TaskEvent_Set(0,0xf);
+  TaskEvent_Set(0,0x10);
+  TaskEvent_Set(0,0x11);
+  TaskEvent_Set(0,0x12);
   TaskEvent_MapSlot(0xf,7);
   TaskEvent_MapSlot(0x10,8);
   globalData_00548441 = QTask_UnableToAllocateEven(0x181);
   globalData_00548440 = QTask_UnableToAllocateEven(0x181);
-  Render_NoMoreQcubeCallbacks(1);
-  Render_CallbackNotFound(1);
+  QCube_AddCallback(1);
+  QCube_RemoveCallback(1);
   return;
 }

@@ -19,7 +19,7 @@ void Door_FindNearest(int32_t parameter1,int32_t parameter2)
 {
   long double floatValue1;
 
-  floatValue1 = (long double)Vec3_DistanceSq(parameter2,parameter1 + 0x20);
+  floatValue1 = (long double)Vec3d_DistanceSq(parameter2,parameter1 + 0x20);
   if ((0.0 <= *(double *)(parameter2 + 0x18)) && ((long double)*(double *)(parameter2 + 0x18) <= floatValue1)) {
     return;
   }

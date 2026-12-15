@@ -17,7 +17,7 @@
 
 void AITarget_Free(int32_t parameter1)
 {
-  Qtask_UpdateList(*(uint32_t *)(parameter1 + 0xc));
+  TaskRef_Remove(*(uint32_t *)(parameter1 + 0xc));
   *(uint8_t *)(parameter1 + 8) = 0;
   List_Remove(parameter1);
   return;

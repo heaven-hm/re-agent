@@ -141,14 +141,14 @@ uint32_t Game_Start(void)
 
   AppContext_SetName(&globalPointer_00536144);
   AppContext_SetQvmOnly(1);
-  Flow_RunHandler();
-  Flow_CreateHandler(0);
+  Modules_Open();
+  Flow_New(0);
   integerValue1 = AppContext_GetPlayIntro();
   if (integerValue1 == 0) {
-    Flow_SetState(4);
+    Flow_SetRequest(4);
     return 1;
   }
-  Flow_SetState(2);
+  Flow_SetRequest(2);
   return 1;
 }
 ```

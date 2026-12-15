@@ -53,9 +53,9 @@ void Car_Control(int32_t parameter1,int32_t *parameter2)
     else {
       floatValue1 = *(float *)(parameter1 + 0x98);
     }
-    floatValue9 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+    floatValue9 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
     unsignedValue3 = Game_GetWorld(parameter1,parameter1 + 0x168,(float)(floatValue9 * (long double)floatValue1));
-    WorldObject_CommitTransform(unsignedValue3);
+    DynCube_Move(unsignedValue3);
     unsignedPointer6 = (uint32_t *)(parameter1 + 0x18c);
     unsignedPointer8 = (uint32_t *)(parameter1 + 0x70);
     for (integerValue5 = 10; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
@@ -90,7 +90,7 @@ void Car_Control(int32_t parameter1,int32_t *parameter2)
           }
           (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue4;
           globalData_00afa7e0 = globalData_00afa7e0 + 1;
-          unsignedValue4 = MagicObj_GetEventId();
+          unsignedValue4 = MagicObj_GetMoveEvent();
           if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer7[7]] !=
               (CodePointer *)0x0) {
             (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer7[7]])
@@ -104,9 +104,9 @@ void Car_Control(int32_t parameter1,int32_t *parameter2)
     }
   }
   else {
-    VehicleChild_Dispatch(parameter1);
+    Vehicle_RunParts(parameter1);
     *(uint8_t *)(parameter1 + 0x2ecc) = 1;
-    Car_Tick(parameter1);
+    Car_Drive(parameter1);
   }
   return;
 }

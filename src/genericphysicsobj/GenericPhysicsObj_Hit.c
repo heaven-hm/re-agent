@@ -39,6 +39,6 @@ void GenericPhysicsObj_Hit(int32_t parameter1,int32_t parameter2)
               floatValue2 * *(float *)(parameter1 + 0x80) + floatValue3 * *(float *)(parameter1 + 0x8c)) * 0.2;
   stackFloatValue_10 = (floatValue1 * *(float *)(parameter1 + 0x78) +
               floatValue2 * *(float *)(parameter1 + 0x84) + floatValue3 * *(float *)(parameter1 + 0x90)) * 0.2;
-  ForceAccumulator_Add(parameter1 + 0xf0,&stackFloatValue_18);
+  Body_AddForce(parameter1 + 0xf0,&stackFloatValue_18);
   return;
 }

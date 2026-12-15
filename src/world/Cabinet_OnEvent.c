@@ -25,7 +25,7 @@ void Cabinet_OnEvent(int32_t parameter1,int32_t parameter2)
   double stackDoubleValue_10;
   double stackDoubleValue_8;
 
-  WeaponType_UpdateAnim(&stackDoubleValue_30,parameter1,0);
+  Model_GetPoint(&stackDoubleValue_30,parameter1,0);
   stackDoubleValue_30 = stackDoubleValue_30 + *(double *)(parameter1 + 0x20);
   stackDoubleValue_28 = stackDoubleValue_28 + *(double *)(parameter1 + 0x28);
   stackDoubleValue_20 = stackDoubleValue_20 + *(double *)(parameter1 + 0x30);

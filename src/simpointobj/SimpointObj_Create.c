@@ -17,7 +17,7 @@
 
 void SimpointObj_Create(uint32_t parameter1)
 {
-  RigidDynCubeObj_Init_004C5710(globalData_00a44344,parameter1,0);
+  RigidDynCubeObj_Init(globalData_00a44344,parameter1,0);
   DynCube_ListAdd(globalData_00a44344,parameter1,0);
   return;
 }

@@ -28,10 +28,10 @@ void EditRigidObjAttachedToBone_Changed(int32_t parameter1)
 
   codePointer1 = (char *)(parameter1 + 0x128);
   if ((*(char *)(parameter1 + 0x128) != '*') && (*(char *)(parameter1 + 0x128) != '\0')) {
-    integerValue3 = DynObj_Missing(codePointer1);
+    integerValue3 = VirModel_Find(codePointer1);
     if (integerValue3 != 0) {
       *(int32_t *)(parameter1 + 0x6c) = integerValue3;
-      AnimSound_LoadParameters(parameter1);
+      Debug_Log(parameter1);
       return;
     }
     unsignedValue4 = 0xffffffff;
@@ -59,6 +59,6 @@ void EditRigidObjAttachedToBone_Changed(int32_t parameter1)
     }
     Game_DataSymbolLoad(codePointer1,&globalPointer_globalData_0054e5d8,acStack_10);
   }
-  AnimSound_LoadParameters(parameter1);
+  Debug_Log(parameter1);
   return;
 }

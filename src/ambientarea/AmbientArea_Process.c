@@ -56,6 +56,6 @@ void AmbientArea_Process(int32_t parameter1)
              ROUND((floatValue5 * (long double)*(double *)(parameter1 + 0x88) +
                    (long double)*(double *)(parameter1 + 0x80)) * (long double)30.0);
   *(uint32_t *)(parameter1 + 0x90) = stackUnsignedValue_8;
-  Script_Isexists(parameter1 + 0x1bc,parameter1);
+  VarString_Bind(parameter1 + 0x1bc,parameter1);
   return;
 }

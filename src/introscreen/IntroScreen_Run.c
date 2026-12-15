@@ -47,7 +47,7 @@ void IntroScreen_Run(int32_t parameter1)
         unsignedValue3 = **(uint32_t **)(parameter1 + 0x28);
         *(uint32_t *)(parameter1 + 0x24) = 1;
       }
-      unsignedValue3 = Movie_Open(unsignedValue3,IntroScreen_Update,0);
+      unsignedValue3 = Movie_Open(unsignedValue3,IntroScreen_LoadSubtitles,0);
       *(uint32_t *)(parameter1 + 0x2c) = unsignedValue3;
     }
   }
@@ -57,7 +57,7 @@ void IntroScreen_Run(int32_t parameter1)
   }
 label_00415431:
   if (*(int32_t *)(parameter1 + 0x2c) == 0) {
-    Flow_SetState(3);
+    Flow_SetRequest(3);
     QTask_FindType(parameter1);
   }
   return;

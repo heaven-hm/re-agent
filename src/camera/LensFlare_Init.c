@@ -19,6 +19,6 @@ void LensFlare_Init(void)
 {
   Pool_Init(&globalData_00b015a0,0x1000,10,0);
   Pool_Init(&globalData_00a800d0,0x24,10,4);
-  Terrain_Glowreadbufferprimit();
+  Glow_Init();
   return;
 }

@@ -21,7 +21,7 @@ void AI_UpdateSensors(int32_t parameter1,uint32_t *parameter2)
   long double floatValue2;
   uint32_t localValue_8;
 
-  AI_CheckSector(parameter1);
+  HumanAI_PopActions(parameter1);
   parameter2[1] = 0;
   *parameter2 = 0;
   List_AddHead(parameter1 + 0x8fc,parameter2);

@@ -21,7 +21,7 @@ void AIFunction_SetEventPriority(uint32_t *parameter1,uint32_t parameter2,uint32
   uint8_t **unsignedPointerPointer2;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  integerValue1 = Script_GetArg(parameter3,0);
+  integerValue1 = Script_GetArgInt(parameter3,0);
   if (*(char *)(globalData_005bda58 + 0x8e4 + integerValue1) == '\0') {
     *(uint8_t *)(globalData_005bda58 + 0x8e4 + integerValue1) = 1;
     *(int32_t *)(globalData_005bda58 + 0x81c + *(int32_t *)(globalData_005bda58 + 0x8dc) * 4) = integerValue1;

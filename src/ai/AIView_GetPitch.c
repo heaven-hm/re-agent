@@ -46,9 +46,9 @@ long double AIView_GetPitch(int32_t parameter1)
     doublePointer7 = (double *)((int32_t)doublePointer7 + 4);
   }
   localValue_18 = 0.0;
-  characterValue4 = Vec3_IsZero(&localValue_18);
+  characterValue4 = Vec3d_IsZero(&localValue_18);
   if (characterValue4 == '\0') {
-    Vec3_Normalize(&localValue_18);
+    Vec3d_Normalize(&localValue_18);
   }
   floatValue8 = (long double)Math_ACos((uint32_t)localValue_10,igi_subpiece32((const void *)&(localValue_10), 4));
   if (localValue_8 < 0.0) {

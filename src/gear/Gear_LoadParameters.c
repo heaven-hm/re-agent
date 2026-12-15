@@ -72,9 +72,9 @@ void Gear_LoadParameters(int32_t parameter1,uint32_t *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue9 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue9 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue5 = Game_GetWorld(parameter1,&stackDoubleValue_30,(float)(floatValue9 * (long double)floatValue1));
-  WorldObject_CommitTransform(unsignedValue5);
+  DynCube_Move(unsignedValue5);
   Gear_SetMatrix(parameter1,parameter2[1]);
   return;
 }

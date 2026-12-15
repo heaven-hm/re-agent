@@ -27,10 +27,10 @@ void SectorObject_CountRigidLods(int32_t *parameter1,int32_t *parameter2)
       return;
     }
     unsignedValue3 = SectorObject_GetType();
-    characterValue2 = TaskType_IsDerivedFrom((int16_t)parameter2[7],unsignedValue3);
+    characterValue2 = TaskType_IsA((int16_t)parameter2[7],unsignedValue3);
     if (characterValue2 == '\0') {
       unsignedValue3 = RigidDynCubeObj_GetType();
-      characterValue2 = TaskType_IsDerivedFrom(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((int16_t)parameter2[7]) & 0xFFFFULL))),unsignedValue3);
+      characterValue2 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((int16_t)parameter2[7]) & 0xFFFFULL))),unsignedValue3);
       if (characterValue2 != '\0') {
         pointerValue1 = (int32_t *)parameter2[0x1b];
         if ((pointerValue1 != (int32_t *)0x0) &&

@@ -27,7 +27,7 @@ void HumanPlayer_Use34Update(int32_t parameter1,int32_t parameter2)
     Human_UnfreezeView(parameter2);
     Human_EndUse(parameter2);
     Human_SetClimbObject(parameter2,0);
-    Human_ViewCam(parameter2,1);
+    HumanViewCam(parameter2,1);
     Human_SnapToGround(parameter2);
     unsignedValue1 = Car_GetMountedGun(unsignedValue1);
     Human_SetAttached(parameter2,unsignedValue1);

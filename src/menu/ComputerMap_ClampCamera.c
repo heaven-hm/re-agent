@@ -23,7 +23,7 @@ void ComputerMap_ClampCamera(void)
   double *doublePointer4;
   double localValue_18;
 
-  doublePointer4 = (double *)DefineComputerLimit_OnEvent();
+  doublePointer4 = (double *)ComputerLimit_Get();
   if (doublePointer4 != (double *)0x0) {
     doubleValue1 = (double)(*(float *)(doublePointer4 + 3) * 0.5 * 4096.0);
     doubleValue3 = -doubleValue1;

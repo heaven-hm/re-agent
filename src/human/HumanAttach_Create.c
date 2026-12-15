@@ -18,6 +18,6 @@
 void HumanAttach_Create(int32_t parameter1,uint32_t parameter2)
 {
   *(uint8_t *)(parameter1 + 0x138) = 0;
-  EditRigidObjAttachedToBone_LoadParameters(parameter1,parameter2);
+  EditRigidObjAttachedToBone_Create(parameter1,parameter2);
   return;
 }

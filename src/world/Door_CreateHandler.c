@@ -26,9 +26,9 @@ void Door_CreateHandler(int32_t parameter1)
   long double floatValue7;
 
   unsignedValue2 = Game_GetTaskList0(parameter1);
-  DynObj_QtasklistIsFull(unsignedValue2);
+  QTaskList_Add(unsignedValue2);
   unsignedValue2 = Game_GetWorld(parameter1,0);
-  RigidDynCubeObj_Init_004C5710(unsignedValue2);
+  RigidDynCubeObj_Init(unsignedValue2);
   *(uint32_t *)(parameter1 + 0xf8) = 0;
   *(uint32_t *)(parameter1 + 0x100) = 0;
   *(uint32_t *)(parameter1 + 0xf0) = 0;
@@ -52,7 +52,7 @@ void Door_CreateHandler(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue7 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),2);
+  floatValue7 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
   unsignedValue2 = Game_GetWorld(parameter1,(uint32_t *)(parameter1 + 0xf0),(float)(floatValue7 * (long double)floatValue1));
   DynCube_Add(unsignedValue2);
   *(uint32_t *)(parameter1 + 0x74) = 0;

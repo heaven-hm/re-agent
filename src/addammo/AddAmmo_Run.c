@@ -24,7 +24,7 @@ void AddAmmo_Run(int32_t parameter1)
 
   integerValue1 = *(int32_t *)(parameter1 + 0x14);
   unsignedValue3 = Human_GetType();
-  characterValue2 = TaskType_IsDerivedFrom(*(uint16_t *)(integerValue1 + 0x1c),unsignedValue3);
+  characterValue2 = TaskType_IsA(*(uint16_t *)(integerValue1 + 0x1c),unsignedValue3);
   if (characterValue2 != '\0') {
     integerValue4 = AmmoType_Find(*(uint32_t *)(parameter1 + 0x20));
     if (integerValue4 != 0) {

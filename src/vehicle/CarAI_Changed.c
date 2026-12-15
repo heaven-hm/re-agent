@@ -37,7 +37,7 @@ void CarAI_Changed(int32_t parameter1)
     }
   }
   if (*(int32_t *)(parameter1 + 0x4c) != 0) {
-    CarAI_UpdateCar(parameter1,0,0,0,0);
+    CarAI_SendControl(parameter1,0,0,0,0);
   }
   return;
 }

@@ -21,7 +21,7 @@ void Hatch_ParseDef(uint32_t parameter1,uint32_t *parameter2)
   long double floatValue2;
 
   floatPointer1 = (float *)*parameter2;
-  floatValue2 = (long double)Profile_ValueSet(parameter2[1],parameter2[2]);
+  floatValue2 = (long double)Script_GetArgReal(parameter2[1],parameter2[2]);
   *floatPointer1 = (float)floatValue2;
   return;
 }

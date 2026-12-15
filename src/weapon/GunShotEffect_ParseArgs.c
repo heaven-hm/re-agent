@@ -30,14 +30,14 @@ void GunShotEffect_ParseArgs(uint32_t parameter1,int32_t *parameter2)
   integerValue2 = parameter2[2];
   unsignedPointer3 = (uint8_t *)*parameter2;
   integerValue6 = parameter2[1];
-  unsignedValue4 = Script_GetArg(integerValue6,integerValue2);
+  unsignedValue4 = Script_GetArgInt(integerValue6,integerValue2);
   *unsignedPointer3 = unsignedValue4;
-  unsignedValue4 = Script_GetArg(integerValue6,integerValue2 + 1);
+  unsignedValue4 = Script_GetArgInt(integerValue6,integerValue2 + 1);
   unsignedPointer3[1] = unsignedValue4;
   codePointer8 = unsignedPointer3 + 2;
   Script_GetArgString(integerValue6,integerValue2 + 2,codePointer8,0x18);
   Script_GetArgString(integerValue6,integerValue2 + 3,unsignedPointer3 + 0x1a,0x18);
-  floatValue9 = (long double)Profile_ValueSet(integerValue6,integerValue2 + 4);
+  floatValue9 = (long double)Script_GetArgReal(integerValue6,integerValue2 + 4);
   *(float *)(unsignedPointer3 + 0x54) = (float)(floatValue9 * (long double)4096.0);
   Script_GetArgString(integerValue6,integerValue2 + 5,unsignedPointer3 + 0x32,0x20);
   integerValue6 = -1;

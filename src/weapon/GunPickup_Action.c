@@ -46,7 +46,7 @@ void GunPickup_Action(int32_t parameter1,int32_t *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue4 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue4 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   localValue_130 = (double)(floatValue4 * (long double)floatValue1);
   if (floatValue4 * (long double)floatValue1 < (long double)2867.2) {
     localValue_130 = 2867.2;
@@ -59,7 +59,7 @@ void GunPickup_Action(int32_t parameter1,int32_t *parameter2)
   }
   localValue_110 = 0;
   localValue_10c = 0;
-  floatValue4 = (long double)Vec3_Length(&localValue_120);
+  floatValue4 = (long double)Vec3d_Length(&localValue_120);
   if ((floatValue4 < (long double)localValue_130) && (localValue_128 < 4096.0)) {
     localValue_128 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(parameter1 + 0x150)) << 32) | ((uint64_t)(*(uint32_t *)(parameter1 + 300)) & 0xFFFFFFFFULL)));
     if ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(*parameter2 + 0x1c) + (_globalData_0053fde0 & 0xff) * 0x180]
@@ -70,8 +70,8 @@ void GunPickup_Action(int32_t parameter1,int32_t *parameter2)
     *(uint8_t *)(parameter1 + 0x129) = 1;
     integerValue2 = WeaponType_Find(*(uint32_t *)(parameter1 + 300));
     Game_DataSymbolLoad(stackArray_108,string_PICKEDUPWEAPON_s_0053fe14,integerValue2 + 0x110);
-    unsignedValue3 = Script_FormatString(stackArray_108,&globalData_00567c74,&globalData_00567c74);
-    StatusMessage_ShowFull(unsignedValue3);
+    unsignedValue3 = Level_GetDynamic(stackArray_108,&globalData_00567c74,&globalData_00567c74);
+    StatusMessageShow(unsignedValue3);
   }
   return;
 }

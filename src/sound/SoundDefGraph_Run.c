@@ -18,7 +18,7 @@
 void SoundDefGraph_Run(int32_t parameter1)
 {
   if (*(char *)(parameter1 + 0xd5) == '\0') {
-    SoundDefGraph_Update_004EAEB0(parameter1);
+    SoundDefGraph_Update(parameter1);
     return;
   }
   QTask_FindType();

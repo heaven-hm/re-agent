@@ -39,7 +39,7 @@ uint32_t BinocularOverlay_AddTarget (int32_t parameter1,int32_t parameter2,float
   do {
     if (*pointerValue3 == 0) {
       pointerValue4 = (int32_t *)(parameter1 + 0x2c44 + unsignedValue1 * 0x2c);
-      integerValue2 = Timer_Now();
+      integerValue2 = Timer_GetMs();
       pointerValue4[8] = integerValue2;
       if (pointerValue4 != (int32_t *)0x0) goto label_00471ffd;
       break;
@@ -57,7 +57,7 @@ uint32_t BinocularOverlay_AddTarget (int32_t parameter1,int32_t parameter2,float
     }
   }
   pointerValue4 = (int32_t *)(parameter1 + 0x2c44 + unsignedValue1 * 0x2c);
-  integerValue2 = Timer_Now();
+  integerValue2 = Timer_GetMs();
   pointerValue4[8] = integerValue2;
   if (pointerValue4 == (int32_t *)0x0) {
     return 0;
@@ -68,7 +68,7 @@ label_00471ffd:
   pointerValue4[4] = 1;
   pointerValue4[5] = parameter4;
   pointerValue4[3] = parameter6;
-  integerValue2 = Timer_Now();
+  integerValue2 = Timer_GetMs();
   pointerValue4[7] = integerValue2;
   pointerValue4[2] = parameter7;
   pointerValue4[1] = parameter8;

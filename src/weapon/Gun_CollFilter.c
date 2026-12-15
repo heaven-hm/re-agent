@@ -30,8 +30,8 @@ label_0047a935:
     return;
   }
   if (integerValue1 != 0) {
-    unsignedValue3 = MagicObj_GetTypeId();
-    characterValue2 = TaskType_IsDerivedFrom
+    unsignedValue3 = MagicObj_GetType();
+    characterValue2 = TaskType_IsA
                       (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(parameter1 + 0x14) + 0x1c)) & 0xFFFFULL))),unsignedValue3
                       );
     if ((characterValue2 != '\0') && (*(int32_t *)(parameter2 + 8) == *(int32_t *)(*(int32_t *)(parameter1 + 0x14) + 0x130)))

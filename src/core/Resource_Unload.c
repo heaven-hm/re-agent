@@ -21,7 +21,7 @@ void Resource_Unload(int32_t parameter1)
   int32_t integerValue2;
 
   integerValue1 = parameter1;
-  integerValue2 = Is_ResourceLoaded(parameter1,&parameter1);
+  integerValue2 = Resource_IsLoaded(parameter1,&parameter1);
   if (integerValue2 == 0) {
     Error_Show(string_Resource_Unload_Resource_s_0054711c,integerValue1);
     do {

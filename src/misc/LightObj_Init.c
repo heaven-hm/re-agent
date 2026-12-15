@@ -25,15 +25,15 @@ void LightObj_Init(void)
   uint16_t extraOutputRegister;
   uint16_t extraOutputRegister;
 
-  globalData_0054f800 = TaskType_Register(string_PointlightDynCubeObj_0054f818,0x80,globalData_0054875c,0,0);
-  globalData_0054f802 = TaskType_Register(string_SpotlightDynCubeObj_0054f804,0x90,
+  globalData_0054f800 = TaskType_New(string_PointlightDynCubeObj_0054f818,0x80,globalData_0054875c,0,0);
+  globalData_0054f802 = TaskType_New(string_SpotlightDynCubeObj_0054f804,0x90,
                                    ((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054875c) & 0xFFFFULL))),0,0);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f800) & 0xFFFFULL))),4,RenderLight_Invoke13);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f800) & 0xFFFFULL))),4,PointLightObj_Push);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f800) & 0xFFFFULL))),5,LightObj_Pop);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f800) & 0xFFFFULL))),7,RenderLight_ProcessPointlight);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f800) & 0xFFFFULL))),7,PointLightObj_GetInfo);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f802) & 0xFFFFULL))),4,SpotLightObj_Push);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f802) & 0xFFFFULL))),5,LightObj_Pop);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f802) & 0xFFFFULL))),7,RenderLight_ProcessSpotlight);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f802) & 0xFFFFULL))),7,SpotLightObj_GetInfo);
   Pool_Init(&globalData_00afa800,4,10,4);
   Pool_Init(&globalData_00afa820,4,10,4);
   return;

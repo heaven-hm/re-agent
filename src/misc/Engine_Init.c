@@ -20,8 +20,8 @@ void Engine_Init(void)
   ViewModules_Init();
   EngineEvents_Init();
   AnimTriggerEvent_Init();
-  SoundSys_Defineanimtrigger();
-  AnimSound_LoadParameters();
+  AnimTrigger_Init();
+  Debug_Log();
   Lzss_Register();
   InputPort_ResetUnused();
   return;

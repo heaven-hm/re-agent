@@ -21,13 +21,13 @@ void Missile_DeleteHandler(int32_t parameter1)
 
   Vehicle_Free(parameter1);
   if (*(int32_t *)(parameter1 + 0x858) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x858));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x858));
   }
   if (*(int32_t *)(parameter1 + 0x85c) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x85c));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x85c));
   }
   if (*(int32_t *)(parameter1 + 0x860) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x860));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x860));
   }
   unsignedValue1 = Game_GetWorld(parameter1);
   DynCube_Remove(unsignedValue1);

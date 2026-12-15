@@ -34,7 +34,7 @@ void Water_Open(void)
     unsignedPointer1 = unsignedPointer1 + 0xc;
   } while ((int32_t)unsignedPointer1 < 0xa81030);
   RigidDynCubeObj_GetType();
-  globalData_00a81014 = TaskType_Register();
+  globalData_00a81014 = TaskType_New();
   QTask_RemoveEventCallback();
   QTask_RemoveEventCallback();
   QTask_RemoveEventCallback();
@@ -59,19 +59,19 @@ void Water_Open(void)
   TaskType_SetFlags();
   globalData_00a80304 = ParamTable_New();
   Param_Real32();
-  globalData_00a80300 = Script_UnableToAllocatePara();
+  globalData_00a80300 = ParamType_New();
   Param_ObjectPos();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_Int32();
-  Script_UndefinedParameterTy();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
+  ParamTable_Add();
   Param_Int32();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_Int32();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_Int32();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_Int32();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   return;
 }

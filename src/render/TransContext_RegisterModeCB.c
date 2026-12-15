@@ -17,6 +17,6 @@
 
 void TransContext_RegisterModeCB(uint32_t *parameter1)
 {
-  RenderMode_SetMethod(*parameter1,globalData_00543a68,DisplayRender_ProcessTransContextPrim);
+  RenderMode_SetMethod(*parameter1,globalData_00543a68,TransContext_DrawPrim);
   return;
 }

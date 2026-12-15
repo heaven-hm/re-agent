@@ -74,7 +74,7 @@ void PhysicsObjLoad_Visit(uint32_t *parameter1)
     }
   }
   else {
-    Physics_ObjLoad(*parameter1);
+    PhysicsObjLoad(*parameter1);
   }
   return;
 }

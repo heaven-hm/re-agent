@@ -32,11 +32,11 @@ void AnimTrigger_Shutdown(void)
       pointerValue1 = pointerValue1 + 3;
     } while (integerValue2 < globalData_00a5ef84);
   }
-  QTask_InitContext(((uint32_t)(((uint64_t)((int3)((uint32_t)globalData_00a5ef84 >> 8)) << 8) | ((uint64_t)(globalData_0054db80) & 0xFFULL))));
+  TaskEvent_Free(((uint32_t)(((uint64_t)((int3)((uint32_t)globalData_00a5ef84 >> 8)) << 8) | ((uint64_t)(globalData_0054db80) & 0xFFULL))));
   globalData_0054db80 = 0xff;
-  QTask_InitContext(globalData_0054db81);
+  TaskEvent_Free(globalData_0054db81);
   globalData_0054db81 = 0xff;
-  QTask_InitContext(globalData_0054db82);
+  TaskEvent_Free(globalData_0054db82);
   globalData_0054db82 = 0xff;
   return;
 }

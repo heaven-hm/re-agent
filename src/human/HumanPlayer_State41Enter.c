@@ -21,9 +21,9 @@ void HumanPlayer_State41Enter(int32_t parameter1,int32_t parameter2)
   uint32_t stackUnsignedValue_8;
 
   *(uint8_t *)(parameter2 + 0x33d) = 0;
-  Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
+  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
   HumanPlayer_SetWeaponAnim(parameter2,0);
-  floatValue1 = (long double)Env_UpdateCameraLens();
+  floatValue1 = (long double)Fence_GetClimbTime();
   *(uint32_t *)(parameter2 + 0xd64) = 0;
   stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(floatValue1 * (long double)30.0);
   *(uint32_t *)(parameter2 + 0xd60) = stackUnsignedValue_8;

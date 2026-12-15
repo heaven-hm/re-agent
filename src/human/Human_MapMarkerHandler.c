@@ -62,7 +62,7 @@ void Human_MapMarkerHandler(float parameter1,uint32_t *parameter2)
         stackFloatValue_10 = stackFloatValue_1c;
         stackFloatValue_c = stackFloatValue_18;
         stackFloatValue_8 = stackFloatValue_14;
-        parameter1 = (float)Render_DrawBoneMesh(&stackFloatValue_1c,parameter2[5],0);
+        parameter1 = (float)Mesh3D_Exclude(&stackFloatValue_1c,parameter2[5],0);
         if (parameter1 == 0.0) {
           stackFloatValue_c = parameter1;
           stackFloatValue_8 = parameter1;

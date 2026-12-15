@@ -19,7 +19,7 @@ void CameraControl_New(uint32_t parameter1,uint32_t parameter2)
 {
   int32_t integerValue1;
 
-  integerValue1 = Object_Create(parameter1,globalData_0054d974,0);
+  integerValue1 = Task_New(parameter1,globalData_0054d974,0);
   *(uint32_t *)(integerValue1 + 0x20) = parameter2;
   *(uint32_t *)(integerValue1 + 0x24) = 0;
   *(uint32_t *)(integerValue1 + 0x28) = 0;

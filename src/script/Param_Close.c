@@ -29,8 +29,8 @@ void Param_Close(void)
   globalData_0054e0e8 = 0xff;
   globalData_0054e0e9 = 0xff;
   globalData_0054e0e6 = 0xff;
-  QTask_InitContext(globalData_0054e0e4);
-  QTask_InitContext(globalData_0054e0e5);
+  TaskEvent_Free(globalData_0054e0e4);
+  TaskEvent_Free(globalData_0054e0e5);
   globalData_0054e0e4 = 0xff;
   globalData_0054e0e5 = 0xff;
   return;

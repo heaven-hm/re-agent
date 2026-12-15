@@ -19,8 +19,8 @@ uint32_t Script_EvalConst(uint32_t parameter1)
 {
   uint32_t unsignedValue1;
 
-  Qhash_Init(1);
+  Mem_PushMode(1);
   unsignedValue1 = Script_EvalExpr(parameter1);
-  Qhash_Reset();
+  Mem_PopMode();
   return unsignedValue1;
 }

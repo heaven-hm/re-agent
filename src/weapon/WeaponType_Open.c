@@ -22,15 +22,15 @@ void WeaponType_Open(uint32_t *parameter1)
 
   if (*(char *)(parameter1 + 2) != '\0') {
     Game_DataSymbolLoad(stackArray_100,string_s_s_005391e4,*parameter1,string_weapon_qsc_005391ec);
-    integerValue1 = Qvm_Load(stackArray_100);
+    integerValue1 = Script_Load(stackArray_100);
     if (integerValue1 == 0) {
       Error_Show(string_WeaponType_Open_Couldn_t_load_005391b8,string_weapon_qsc_005391ec);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    Qvm_Execute(integerValue1);
-    Qvm_Cleanup(integerValue1);
+    Script_Run(integerValue1);
+    Script_Free(integerValue1);
   }
   return;
 }

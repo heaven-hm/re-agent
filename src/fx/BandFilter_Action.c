@@ -28,14 +28,14 @@ void BandFilter_Action(float parameter1)
   uint8_t stackArray_34 [52];
 
   integerValue5 = (int32_t)parameter1;
-  integerValue7 = SortRender_Add(DisplayRender_Invoke19,0x10,*(uint32_t *)((int32_t)parameter1 + 0x20));
+  integerValue7 = SortRender_Add(BandFilter_DrawPrim,0x10,*(uint32_t *)((int32_t)parameter1 + 0x20));
   unsignedValue4 = globalData_00935c0c;
   *(float *)(integerValue7 + 0xc) = parameter1;
   *(uint32_t *)(integerValue7 + 4) = unsignedValue4;
   if (*(float *)((int32_t)parameter1 + 0x28) != 0.0) {
-    characterValue6 = QHash_ValueGet();
+    characterValue6 = Mem_GetMode();
     if (characterValue6 == '\0') {
-      QHash_ValueSet();
+      Mem_SetDefaultMode();
     }
     Game_DataSymbolLoad(stackArray_34,string_CAMERA_d_00543e50,*(uint32_t *)((int32_t)parameter1 + 0x60));
     integerValue7 = Text_New(*(uint32_t *)((int32_t)parameter1 + 0x70),

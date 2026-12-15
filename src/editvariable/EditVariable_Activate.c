@@ -24,7 +24,7 @@ void EditVariable_Activate(int32_t parameter1)
     *(uint8_t *)(parameter1 + 0xdc) = 1;
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_nValue_0053b6d8,stackArray_c0);
-    SymbolRegister_Int32(stackArray_80,parameter1 + 0xd8);
+    Script_RegisterInt2(stackArray_80,parameter1 + 0xd8);
   }
   return;
 }

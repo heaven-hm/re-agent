@@ -19,11 +19,11 @@ uint8_t AICombat_StandThrowGrenade(uint32_t parameter1)
 {
   char characterValue1;
 
-  AnimSound_LoadParameters(parameter1,0xffffffff,string_Stand_Throwing_grenade_00541a58);
-  characterValue1 = Locomotion_GetState(parameter1,0);
+  Debug_Log(parameter1,0xffffffff,string_Stand_Throwing_grenade_00541a58);
+  characterValue1 = HumanAI_InPose(parameter1,0);
   if (characterValue1 == '\0') {
     return 1;
   }
-  AI_WriteChannel(parameter1,8,0x3f800000);
+  HumanAI_SetChannel(parameter1,8,0x3f800000);
   return 0;
 }

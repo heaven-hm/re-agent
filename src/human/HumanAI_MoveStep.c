@@ -71,7 +71,7 @@ uint32_t HumanAI_MoveStep(int32_t parameter1)
           integerValue11 = Game_GetTaskList0();
           unsignedValue3 = *(uint16_t *)(*(int32_t *)(integerValue11 + integerValue14) + 0x1c);
           stackUnsignedValue_50 = (double)((uint64_t)(((uint64_t)(0x4515e3) << 32) | ((uint64_t)((uint32_t)stackUnsignedValue_50) & 0xFFFFFFFFULL)));
-          unsignedValue12 = AI_FireWeapon();
+          unsignedValue12 = HumanAI_GetDoorSlot();
           codePointer5 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue3 + (unsignedValue12 & 0xff) * 0x180];
           if (codePointer5 != (CodePointer *)0x0) {
             igi_subpiece32((const void *)&(stackUnsignedValue_50), 4) = &localValue_30;
@@ -89,7 +89,7 @@ uint32_t HumanAI_MoveStep(int32_t parameter1)
       }
       if (*(int32_t *)(parameter1 + 0x3e4c) != 0) {
         stackUnsignedValue_50 = (double)((uint64_t)(((uint64_t)(*(int32_t *)(parameter1 + 0x3e4c)) << 32) | ((uint64_t)(0x451639) & 0xFFFFFFFFULL)));
-        Qtask_UpdateList();
+        TaskRef_Remove();
         *(uint32_t *)(parameter1 + 0x3e4c) = 0;
       }
       if (localValue_10 != 0) {
@@ -108,7 +108,7 @@ uint32_t HumanAI_MoveStep(int32_t parameter1)
           stackUnsignedValue_50 = 4.4213462925427885e-307;
           igi_subpiece32((const void *)&(stackUnsignedValue_58), 0) = 0x4516b5;
           igi_subpiece32((const void *)&(stackUnsignedValue_58), 4) = parameter1;
-          AnimSound_LoadParameters();
+          Debug_Log();
           stackUnsignedValue_58 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackUnsignedValue_58), 4)) << 32) | ((uint64_t)(1) & 0xFFFFFFFFULL)));
           piStack_60 = pointerValue4 + 2;
           stackCodePointer_5c = (char *)0x3d0efa35;
@@ -148,7 +148,7 @@ label_004516d5:
     doublePointer13 = (double *)((int32_t)doublePointer13 + 4);
     pointerpointerValue15 = pointerpointerValue15 + 1;
   }
-  floatValue16 = (long double)WeaponType_GetConfig();
+  floatValue16 = (long double)Vec3d_YawAngle();
   floatValue1 = (float)-floatValue16;
   floatValue16 = (long double)AIView_GetPitch(parameter1 + 0x20);
   floatValue2 = (float)floatValue16;
@@ -156,7 +156,7 @@ label_004516d5:
   stackUnsignedValue_58 = (double)floatValue2;
   stackCodePointer_5c = string_A_f_G_f_0053decc;
   piStack_60 = (int32_t *)0xffffffff;
-  AnimSound_LoadParameters(parameter1);
+  Debug_Log(parameter1);
   localValue_38 = -*(float *)(parameter1 + 0x3ec8);
   if ((localValue_38 <= floatValue2) && (localValue_38 = floatValue2, *(float *)(parameter1 + 0x3ec8) < floatValue2)) {
     localValue_38 = *(float *)(parameter1 + 0x3ec8);
@@ -169,7 +169,7 @@ label_004516d5:
   stackUnsignedValue_58 = (double)localValue_38;
   stackCodePointer_5c = string_CA_f_CG_f_0053debc;
   piStack_60 = (int32_t *)0xffffffff;
-  AnimSound_LoadParameters(parameter1);
+  Debug_Log(parameter1);
   doubleValue6 = localValue_30;
   if (localValue_30 < 0.0) {
     doubleValue6 = -localValue_30;
@@ -192,7 +192,7 @@ label_004516d5:
       if (*(char *)(parameter1 + 0x3e4a) != '\0') {
         if (*(int32_t *)(parameter1 + 0x3e4c) != 0) {
           stackUnsignedValue_50 = (double)((uint64_t)(((uint64_t)(*(int32_t *)(parameter1 + 0x3e4c)) << 32) | ((uint64_t)(0x451888) & 0xFFFFFFFFULL)));
-          Qtask_UpdateList();
+          TaskRef_Remove();
           *(uint32_t *)(parameter1 + 0x3e4c) = 0;
         }
         *(uint8_t *)(parameter1 + 0x3e4a) = 0;

@@ -29,7 +29,7 @@ uint32_t * TaskNote_Find(int32_t parameter1)
       return (uint32_t *)0x0;
     }
     if (*(int32_t *)unsignedPointer1[2] == 0) {
-      Script_ParseEnumReal32(unsignedPointer1);
+      TaskNote_Free(unsignedPointer1);
     }
     else if (*(int32_t *)unsignedPointer1[2] == parameter1) {
       return unsignedPointer1;

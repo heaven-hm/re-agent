@@ -17,6 +17,6 @@
 
 void AICombat_EnterLookForTarget(uint32_t parameter1,int32_t parameter2)
 {
-  *(CodePointer **)(parameter2 + 0x18) = LookForTarget;
+  *(CodePointer **)(parameter2 + 0x18) = AICombat_LookForTarget;
   return;
 }

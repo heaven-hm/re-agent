@@ -17,7 +17,7 @@
 
 void Keys_Uninstall(void)
 {
-  FX_UnableToRemoveWinpro(CombatState_Invoke16);
+  AppMain_RemoveWinProcCallback(Keys_WndProc);
   globalData_005c8ba8 = 0;
   return;
 }

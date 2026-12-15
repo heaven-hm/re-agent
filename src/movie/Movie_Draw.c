@@ -75,9 +75,9 @@ uint32_t Movie_Draw(int32_t *parameter1)
         }
       }
       Scene_DrawAll();
-      AnimSound_LoadParameters();
+      Debug_Log();
     }
-    Display_SwapBuffers_00491CC0();
+    Display_SwapBuffers();
     pointerValue3[8] = pointerValue3[7];
   }
   return 1;

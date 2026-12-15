@@ -30,14 +30,14 @@ void DefineHumanPlayerWeaponCategory(uint32_t *parameter1,uint32_t parameter2,ui
   integerValue1 = 0;
   do {
     integerValue3 = integerValue1 + 1;
-    integerValue1 = Script_GetArg(parameter3,integerValue1);
+    integerValue1 = Script_GetArgInt(parameter3,integerValue1);
     stackUnsignedPointer_1c[-1] = integerValue1;
     if (0 < integerValue1) {
       integerValue4 = integerValue3;
       unsignedPointer6 = stackUnsignedPointer_1c;
       do {
         integerValue3 = integerValue4 + 1;
-        unsignedValue2 = Script_GetArg(parameter3,integerValue4);
+        unsignedValue2 = Script_GetArgInt(parameter3,integerValue4);
         *unsignedPointer6 = unsignedValue2;
         unsignedPointer6 = unsignedPointer6 + 1;
         integerValue1 = integerValue1 + -1;

@@ -36,10 +36,10 @@ void SCameraLens_Create(int32_t parameter1)
   stackUnsignedValue_8 = 0;
   stackUnsignedValue_4 = 0;
   unsignedValue2 = Game_GetTaskList3(parameter1);
-  DynObj_QtasklistIsFull(unsignedValue2);
-  DynObj_QtasklistIsFull(globalData_0057c18c,parameter1);
+  QTaskList_Add(unsignedValue2);
+  QTaskList_Add(globalData_0057c18c,parameter1);
   unsignedValue2 = Game_GetWorld(parameter1,0);
-  RigidDynCubeObj_Init_004C5710(unsignedValue2);
+  RigidDynCubeObj_Init(unsignedValue2);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
   }
@@ -57,7 +57,7 @@ void SCameraLens_Create(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue5 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),1);
+  floatValue5 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),1);
   unsignedValue2 = Game_GetWorld(parameter1,&stackUnsignedValue_18,(float)(floatValue5 * (long double)floatValue1));
   DynCube_Add(unsignedValue2);
   unsignedValue2 = DynCubeObj_GetPosition(parameter1);

@@ -21,10 +21,10 @@ void HumanPlayer_FallUpdate(int32_t parameter1,int32_t parameter2)
   uint32_t unsignedValue2;
   int32_t integerValue3;
 
-  FallLanding(parameter2);
+  HumanPlayer_UpdateFall(parameter2);
   if ((*(uint8_t *)(parameter1 + 8) & 4) != 0) {
     if (*(int32_t *)(parameter2 + 0x6ec) != 0) {
-      unsignedValue2 = Script_FormatString(*(int32_t *)(parameter2 + 0x6ec) + 0x114);
+      unsignedValue2 = Level_GetDynamic(*(int32_t *)(parameter2 + 0x6ec) + 0x114);
       integerValue3 = Sound_Play(unsignedValue2);
       if (integerValue3 != 0) {
         Sound_SetPos(integerValue3,parameter2 + 0x6a8);

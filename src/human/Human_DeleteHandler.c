@@ -22,8 +22,8 @@ void Human_DeleteHandler(int32_t parameter1)
   int32_t *pointerValue3;
 
   unsignedValue1 = Game_GetTaskList3(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
-  DynObj_TryingToRemoveUnrigi(globalData_005bdc24,parameter1);
+  QTaskList_Remove(unsignedValue1);
+  QTaskList_Remove(globalData_005bdc24,parameter1);
   AIDetection_Remove(parameter1);
   HumanCamera_RemoveHuman(parameter1);
   Human_RemoveRefs(parameter1);

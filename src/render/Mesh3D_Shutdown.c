@@ -25,10 +25,10 @@ void Mesh3D_Shutdown(void)
   RenderMode_DeleteMethod(globalData_00b818dc);
   RenderMode_DeleteMethod(globalData_00a4ee78);
   TaskEvent_Free2(globalData_0054836c);
-  QTask_InitContext(globalData_00548367);
-  QTask_InitContext(globalData_00548366);
-  QTask_InitContext(globalData_00548365);
-  QTask_InitContext(globalData_00548364);
-  QTask_InitContext(globalData_00548368);
+  TaskEvent_Free(globalData_00548367);
+  TaskEvent_Free(globalData_00548366);
+  TaskEvent_Free(globalData_00548365);
+  TaskEvent_Free(globalData_00548364);
+  TaskEvent_Free(globalData_00548368);
   return;
 }

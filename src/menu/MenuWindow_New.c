@@ -20,6 +20,6 @@ void MenuWindow_New(uint32_t parameter1,uint32_t parameter2)
   uint32_t unsignedValue1;
 
   unsignedValue1 = MenuWindow_GetType(parameter2);
-  Object_Create(parameter1,unsignedValue1);
+  Task_New(parameter1,unsignedValue1);
   return;
 }

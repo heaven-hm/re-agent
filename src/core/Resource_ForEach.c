@@ -29,9 +29,9 @@ void Resource_ForEach(uint32_t parameter1,CodePointer *parameter2,uint32_t param
   uint8_t localValue_204;
   char localValue_200 [512];
 
-  integerValue1 = Is_ResourceLoaded(parameter1,&localValue_210);
+  integerValue1 = Resource_IsLoaded(parameter1,&localValue_210);
   if ((integerValue1 == 0) || (*(int32_t *)(localValue_210 + 0x24) != 4)) {
-    Sys_IllegalDeviceNameInP(parameter1,parameter2,parameter3);
+    File_ScanDir(parameter1,parameter2,parameter3);
   }
   else {
     codePointer4 = *(char **)(localValue_210 + 0x34);
@@ -57,7 +57,7 @@ void Resource_ForEach(uint32_t parameter1,CodePointer *parameter2,uint32_t param
           } while (characterValue3 != '\0');
         }
         localValue_200[integerValue5] = '\0';
-        integerValue5 = Is_ResourceLoaded(localValue_200,&localValue_214);
+        integerValue5 = Resource_IsLoaded(localValue_200,&localValue_214);
         if (integerValue5 != 0) {
           localValue_208 = *(uint32_t *)(localValue_214 + 0x28);
           (*parameter2)(&localValue_20c,parameter3);

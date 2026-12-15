@@ -37,7 +37,7 @@ void Matrix_RotateEuler(float *parameter1,float *parameter2,uint32_t parameter3,
   float localValue_8;
   int32_t localValue_4;
 
-  Mat33_FromEulerAngles(&localValue_50,parameter3,parameter4,parameter5);
+  Matrix_SetEuler(&localValue_50,parameter3,parameter4,parameter5);
   localValue_28[0] = localValue_4c * parameter2[3] + localValue_48 * parameter2[6] + localValue_50 * *parameter2;
   localValue_28[1] = localValue_4c * parameter2[4] + localValue_48 * parameter2[7] + localValue_50 * parameter2[1];
   localValue_28[2] = localValue_4c * parameter2[5] + localValue_48 * parameter2[8] + localValue_50 * parameter2[2];

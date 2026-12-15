@@ -26,28 +26,28 @@ void MipMapControl_Open(void)
   uint8_t localValue_4 [4];
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_MipMapControl_0054ef28,0x30,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_MipMapControl_0054ef28,0x30,unsignedValue1);
   globalData_0054eee0 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,SmoothQTask_Create);
-  unsignedValue1 = Param_GetChangedEvent(MipMapControl_LoadParameters);
+  QTask_RemoveEventCallback(unsignedValue1,0,MipMapControl_Create);
+  unsignedValue1 = Param_GetChangedEvent(MipMapControl_ParamsChanged);
   QTask_RemoveEventCallback(globalData_0054eee0,unsignedValue1);
   unsignedValue1 = Param_GetTableEvent(MipMapControl_GetParams);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054eee0) & 0xFFFFULL))),unsignedValue1);
   globalData_00a83790 = ParamTable_New(4);
   unsignedValue1 = Param_Bool8(7,0);
-  Script_UndefinedParameterTy(globalData_00a83790,localValue_30,localValue_4,unsignedValue1);
+  ParamTable_Add(globalData_00a83790,localValue_30,localValue_4,unsignedValue1);
   _globalData_00a8378c = 2;
   _globalData_00a83788 = 0;
-  TaskType_Set(string_GR_MIPMAP_DISABLE_0054ef14,0);
-  TaskType_Set(string_GR_MIPMAP_NEAREST_0054ef00,1);
-  TaskType_Set(string_GR_MIPMAP_NEAREST_DITHER_0054eee4,2);
+  Script_RegisterConstant(string_GR_MIPMAP_DISABLE_0054ef14,0);
+  Script_RegisterConstant(string_GR_MIPMAP_NEAREST_0054ef00,1);
+  Script_RegisterConstant(string_GR_MIPMAP_NEAREST_DITHER_0054eee4,2);
   unsignedValue1 = Param_Int32(7,&globalData_00a83788);
-  Script_UndefinedParameterTy(globalData_00a83790,localValue_30,localValue_8,unsignedValue1);
+  ParamTable_Add(globalData_00a83790,localValue_30,localValue_8,unsignedValue1);
   _globalData_00a8379c = 0x40f80000;
   _globalData_00a83798 = 0xc1000000;
   unsignedValue1 = Param_Real32(7,&globalData_00a83798);
-  Script_UndefinedParameterTy(globalData_00a83790,localValue_30,localValue_10,unsignedValue1);
+  ParamTable_Add(globalData_00a83790,localValue_30,localValue_10,unsignedValue1);
   unsignedValue1 = Param_Real32(7,&globalData_00a83798);
-  Script_UndefinedParameterTy(globalData_00a83790,localValue_30,localValue_c,unsignedValue1);
+  ParamTable_Add(globalData_00a83790,localValue_30,localValue_c,unsignedValue1);
   return;
 }

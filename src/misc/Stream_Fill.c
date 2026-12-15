@@ -34,14 +34,14 @@ bool Stream_Fill(int32_t *parameter1,uint32_t parameter2,int32_t parameter3)
   }
   byteValue4 = (uint32_t)(globalData_005ca1a0 + integerValue2) <= globalData_005ca19c;
   if (byteValue4) {
-    Resource_Unpack(globalData_005ca194,unsignedPointer5,integerValue2);
+    File_Read(globalData_005ca194,unsignedPointer5,integerValue2);
     globalData_005ca1a0 = globalData_005ca1a0 + integerValue2;
   }
   else {
     integerValue3 = globalData_005ca19c - globalData_005ca1a0;
-    Resource_Unpack(globalData_005ca194,unsignedPointer5,integerValue3);
+    File_Read(globalData_005ca194,unsignedPointer5,integerValue3);
     File_Seek(globalData_005ca194,0x2c,0);
-    Resource_Unpack(globalData_005ca194,integerValue3 + (int32_t)unsignedPointer5,integerValue2 - integerValue3);
+    File_Read(globalData_005ca194,integerValue3 + (int32_t)unsignedPointer5,integerValue2 - integerValue3);
     globalData_005ca1a0 = integerValue2 - integerValue3;
   }
   (**(CodePointer **)(*pointerValue1 + 0x4c))(pointerValue1,unsignedPointer5,unsignedValue6,0,0);

@@ -23,13 +23,13 @@ void ComputerMenu_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_ComputerMenu_0053fa08,0x3c,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_ComputerMenu_0053fa08,0x3c,unsignedValue1);
   globalData_005bdda8 = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,0,ComputerMenu_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),1,ComputerMenu_LoadParameters);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),1,ComputerMenu_Run);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),2,ComputerMenu_Delete);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(ComputerMenu_Setup);
+  unsignedValue1 = Screen_GetDrawEvent(ComputerMenu_Draw);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),unsignedValue1);
-  Script_RegisterNamespace(string_COMPUTER_0053f9ec,string_LOCAL_computer_0053f9f8);
+  Alias_Set(string_COMPUTER_0053f9ec,string_LOCAL_computer_0053f9f8);
   return;
 }

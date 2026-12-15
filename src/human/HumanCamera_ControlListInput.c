@@ -19,18 +19,18 @@ void HumanCamera_ControlListInput(int32_t parameter1)
 {
   int32_t integerValue1;
 
-  integerValue1 = DEBUG_KEYSENABLEINVALID(0x10);
+  integerValue1 = Game_CheatKeyPressed(0x10);
   if (integerValue1 != 0) {
     HumanCamera_NextHuman(parameter1);
     return;
   }
-  integerValue1 = DEBUG_KEYSENABLEINVALID(0x1e);
+  integerValue1 = Game_CheatKeyPressed(0x1e);
   if (integerValue1 != 0) {
     *(uint32_t *)(parameter1 + 0x68) = *(uint32_t *)(parameter1 + 0x120);
     *(uint32_t *)(parameter1 + 0x118) = *(uint32_t *)(parameter1 + 0x11c);
     return;
   }
-  integerValue1 = DEBUG_KEYSENABLEINVALID(0x12);
+  integerValue1 = Game_CheatKeyPressed(0x12);
   if (integerValue1 != 0) {
     HumanCamera_PrevHuman(parameter1);
   }

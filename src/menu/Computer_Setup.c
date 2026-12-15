@@ -51,7 +51,7 @@ void Computer_Setup(int32_t parameter1)
   *(double *)(parameter1 + 0x30) =
        (double)((*(float *)(parameter1 + 0x124) * 532.48 - *(float *)(parameter1 + 0x128) * 40.96) +
                (float)*(double *)(parameter1 + 0x100));
-  Mat33_RotateX(&stackFloatValue_50,0x3fc90fdb);
+  Matrix_SetRotX(&stackFloatValue_50,0x3fc90fdb);
   afStack_28[0] =
        stackFloatValue_38 * *(float *)(parameter1 + 0x110) +
        stackFloatValue_50 * *floatPointer2 + stackFloatValue_44 * *(float *)(parameter1 + 0x10c);

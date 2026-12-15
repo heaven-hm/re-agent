@@ -22,11 +22,11 @@ long double Vec3d_PitchAngle(uint8_t parameter1,uint32_t parameter2,uint32_t par
 
   _parameter1 = 0;
   parameter2 = 0;
-  characterValue1 = Vec3_IsZero(&parameter1);
+  characterValue1 = Vec3d_IsZero(&parameter1);
   if (characterValue1 != '\0') {
     return (long double)0.0;
   }
-  Vec3_Normalize(&parameter1);
+  Vec3d_Normalize(&parameter1);
   floatValue2 = (long double)Math_ACos(parameter3,parameter4);
   if (parameter5 < 0.0) {
     floatValue2 = -floatValue2;

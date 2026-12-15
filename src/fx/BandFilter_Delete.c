@@ -17,7 +17,7 @@
 
 void BandFilter_Delete(int32_t parameter1)
 {
-  Heap_FreeEntry(*(uint32_t *)(parameter1 + 0x70));
-  Struct_Clear36(parameter1 + 0x2c);
+  Sprite_Delete(*(uint32_t *)(parameter1 + 0x70));
+  Texture_Free(parameter1 + 0x2c);
   return;
 }

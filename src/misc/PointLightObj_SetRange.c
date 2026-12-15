@@ -18,6 +18,6 @@
 void PointLightObj_SetRange (uint32_t parameter1,int32_t parameter2,uint32_t parameter3,uint32_t parameter4)
 {
   *(uint32_t *)(parameter2 + 0x74) = parameter4;
-  WorldObject_CommitTransform(parameter1,parameter2,parameter3,parameter4);
+  DynCube_Move(parameter1,parameter2,parameter3,parameter4);
   return;
 }

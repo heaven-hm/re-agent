@@ -22,9 +22,9 @@ void HumanPlayer_WeaponMedipackEnter(int32_t parameter1,int32_t parameter2)
   int32_t integerValue3;
 
   integerValue1 = *(int32_t *)(parameter2 + 0x4ec);
-  unsignedValue2 = Table_GetAt(parameter2 + 0x4c4,0);
+  unsignedValue2 = WeaponSlots_Get(parameter2 + 0x4c4,0);
   integerValue3 = Weapon_GetType(unsignedValue2);
-  Bones_PlayAnimation(integerValue1 + 0x68,0,*(uint32_t *)(integerValue3 + 0x684),0,0);
+  Anim_Play(integerValue1 + 0x68,0,*(uint32_t *)(integerValue3 + 0x684),0,0);
   *(uint32_t *)(parameter2 + 0xd6c) = 0;
   *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_WeaponMedipackStartRun;
   return;

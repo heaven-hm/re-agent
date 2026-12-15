@@ -28,8 +28,8 @@ void AIFireAtTask_Update(int32_t parameter1,int32_t parameter2)
 
   integerValue1 = *(int32_t *)(parameter2 + 0x28);
   unsignedPointer5 = (uint32_t *)(integerValue1 + 8);
-  integerValue3 = Table_GetAt(*(int32_t *)(parameter1 + 0x14) + 0x4c4,0);
-  AnimSound_LoadParameters
+  integerValue3 = WeaponSlots_Get(*(int32_t *)(parameter1 + 0x14) + 0x4c4,0);
+  Debug_Log
             (parameter1,0xffffffff,string_Fire_At_Task_d_d_00541d2c,*unsignedPointer5,
              *(uint32_t *)(integerValue1 + 0xc));
   integerValue4 = *(int32_t *)(integerValue1 + 0xc);
@@ -53,7 +53,7 @@ void AIFireAtTask_Update(int32_t parameter1,int32_t parameter2)
       HumanAI_EndAction(parameter1,parameter2);
       return;
     }
-    characterValue2 = TaskType_IsDerivedFrom
+    characterValue2 = TaskType_IsA
                       (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(integerValue4 + 0x1c)) & 0xFFFFULL))),globalData_00548638);
     if (characterValue2 == '\0') {
       Warning_Show(string_FireAtTask_target_not_based_on_q_00541ccc);
@@ -68,7 +68,7 @@ void AIFireAtTask_Update(int32_t parameter1,int32_t parameter2)
       unsignedPointer6 = unsignedPointer6 + 1;
     }
     if (*(char *)(integerValue1 + 0x19) == '\0') {
-      Combat_BeginBurst(parameter1,0);
+      AICombat_StartBurst(parameter1,0);
       *(uint8_t *)(integerValue1 + 0x19) = 1;
       if (*(char *)(integerValue1 + 0x19) == '\0') {
         return;
@@ -78,7 +78,7 @@ void AIFireAtTask_Update(int32_t parameter1,int32_t parameter2)
       *(int32_t *)(integerValue1 + 0x14) = *(int32_t *)(integerValue1 + 0x14) + -1;
       return;
     }
-    characterValue2 = Combat_RunFire(parameter1);
+    characterValue2 = AICombat_Fire(parameter1);
     if (characterValue2 != '\0') {
       *(uint8_t *)(integerValue1 + 0x19) = 0;
       *(uint32_t *)(integerValue1 + 0x14) = *(uint32_t *)(integerValue1 + 0x10);

@@ -17,6 +17,6 @@
 
 void AIKickGrenade_Update(uint32_t parameter1)
 {
-  AnimSound_LoadParameters(parameter1,0xffffffff,string_Kick_grenade_00541b60);
+  Debug_Log(parameter1,0xffffffff,string_Kick_grenade_00541b60);
   return;
 }

@@ -18,6 +18,6 @@
 void Console_VPrint(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
 {
   String_VFormat(&globalData_00a5ea78,parameter2,parameter3);
-  Console_AppendText(parameter1,&globalData_00a5ea78);
+  TextWin_Print(parameter1,&globalData_00a5ea78);
   return;
 }

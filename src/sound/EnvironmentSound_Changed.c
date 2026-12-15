@@ -17,6 +17,6 @@
 
 void EnvironmentSound_Changed(uint32_t parameter1)
 {
-  EnvironmentSound_Update(parameter1);
+  EnvironmentSound_Reset(parameter1);
   return;
 }

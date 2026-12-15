@@ -25,20 +25,20 @@ void ProxMine_Open(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Gun_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_ProximityMine_00540554,0x1b0,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_ProximityMine_00540554,0x1b0,unsignedValue1);
   _globalData_005be394 = ((uint32_t)(((uint64_t)(globalData_005be394_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
   QTask_RemoveEventCallback(unsignedValue1,0,ProxMine_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be394) & 0xFFFFULL))),2,Gun_Delete);
   unsignedValue1 = Weapon_GetMoveEvent(ProxMine_Move);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be394) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Human_GetEvent0(ProximityMine_Setup);
+  unsignedValue1 = Human_GetEvent0(ProxMine_Use);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be394) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = WeaponType_GetInitEvent2(ProximityMine_Process);
+  unsignedValue1 = WeaponType_GetInitEvent2(ProxMine_ReadArgs);
   QTask_RemoveEventCallback(_globalData_005be394 & 0xffff,unsignedValue1);
   unsignedValue1 = WeaponType_GetSizeEvent2(Missile_GetModelSize);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be394) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = AIConfig_LoadSettings(ProximityMine_Update);
+  unsignedValue1 = WeaponConfig_GetEvent(ProxMine_Config);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be394) & 0xFFFFULL))),unsignedValue1);
-  TaskType_Set(string_TASKTYPE_PROXIMITYMINE_0054053c,_globalData_005be394 & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_PROXIMITYMINE_0054053c,_globalData_005be394 & 0xffff);
   return;
 }

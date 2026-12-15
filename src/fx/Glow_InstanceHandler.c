@@ -56,7 +56,7 @@ void Glow_InstanceHandler(int32_t parameter1)
     stackUnsignedValue_14 = (uint32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x14) - 16.0);
     unsignedValue2 = stackUnsignedValue_14;
     stackUnsignedValue_14 = (uint32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x10) - 16.0);
-    AIGraph_LoadParameters(integerValue5,stackUnsignedValue_14,unsignedValue2,0x20,0x20);
+    Task_Nothing(integerValue5,stackUnsignedValue_14,unsignedValue2,0x20,0x20);
     parameter1 = -0x10;
     stackFloatValue_4 = stackFloatValue_20;
     do {

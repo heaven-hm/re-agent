@@ -227,7 +227,7 @@ void Direct3DRender_DrawSortedFaceGroup_Lightmap(double *parameter1)
     floatValue12 = (long double)Display_GetAspect();
     stackUnsignedValue_188 = 0;
     stackUnsignedValue_1a0 = (double)((uint64_t)(((uint64_t)((float)(floatValue12 * (long double)(float)stackUnsignedValue_1a0)) << 32) | ((uint64_t)((float)stackUnsignedValue_1a0) & 0xFFFFFFFFULL)));
-    Transcontext_SetActiveTransContext(afStack_1e8);
+    TransContext_Select(afStack_1e8);
   }
   if (*(uint16_t *)(integerValue4 + 0x10) != 0xffff) {
     (**(CodePointer **)(*globalData_005ca114 + 0x8c))
@@ -247,7 +247,7 @@ void Direct3DRender_DrawSortedFaceGroup_Lightmap(double *parameter1)
                *(uint16_t *)(integerValue4 + 0x16),integerValue4 + 0x20,*(uint16_t *)(integerValue4 + 0xc),0);
   }
   if (*(int32_t *)((int32_t)parameter1 + 0x5c) == 0) {
-    Transcontext_SetActiveTransContext(afStack_100);
+    TransContext_Select(afStack_100);
   }
   return;
 }

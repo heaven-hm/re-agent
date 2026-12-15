@@ -21,7 +21,7 @@ void AIKickGrenade_End(uint32_t parameter1,int32_t parameter2)
 
   integerValue1 = *(int32_t *)(*(int32_t *)(parameter2 + 0x28) + 0x28);
   if (integerValue1 != 0) {
-    Qtask_UpdateList(integerValue1);
+    TaskRef_Remove(integerValue1);
   }
   return;
 }

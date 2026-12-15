@@ -43,9 +43,9 @@ void Human_DrawHandler(int32_t parameter1,uint32_t parameter2)
   integerValue3 = Viewport_GetCurrentCamera();
   afStack_80[1] = 0.0;
   if (*(int32_t *)(parameter1 + 0x74) != 0) {
-    integerValue4 = Render_DrawLightmapMesh(parameter1,afStack_80 + 1);
+    integerValue4 = Mesh3D_ExcludeBone(parameter1,afStack_80 + 1);
     if (integerValue4 == 0) {
-      unsignedValue5 = Frames_GetTaskCounter();
+      unsignedValue5 = Flow_GetRenders();
       *(uint32_t *)(parameter1 + 0x7c4) = unsignedValue5;
     }
   }
@@ -54,7 +54,7 @@ void Human_DrawHandler(int32_t parameter1,uint32_t parameter2)
     Human_WakeIfVisible(parameter1);
     unsignedValue6 = BoneDynCubeObj_GetType();
     (**(CodePointer **)(&globalData_00a982e0 + (unsignedValue6 & 0xffff) * 4))(parameter1,parameter2);
-    integerValue2 = Table_GetAt(parameter1 + 0x4c4,0);
+    integerValue2 = WeaponSlots_Get(parameter1 + 0x4c4,0);
     if (integerValue2 != 0) {
       stackArray_48[0] = 0;
       unsignedValue6 = Gun_GetEvent2();
@@ -91,9 +91,9 @@ void Human_DrawHandler(int32_t parameter1,uint32_t parameter2)
         if (*pointerValue8 == 0) {
           integerValue3 = DebugText_GetFont();
           if (integerValue3 != 0) {
-            characterValue1 = QHash_ValueGet();
+            characterValue1 = Mem_GetMode();
             if (characterValue1 == '\0') {
-              QHash_ValueSet();
+              Mem_SetDefaultMode();
             }
             unsignedValue5 = DebugText_GetFont(0,0,&globalData_00567c74);
             integerValue3 = Text_New(unsignedValue5);

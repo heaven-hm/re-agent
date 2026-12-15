@@ -22,13 +22,13 @@ uint32_t HumanView_New(uint32_t parameter1)
   uint32_t unsignedValue2;
   uint16_t extraOutputRegister;
 
-  characterValue1 = QHash_ValueGet();
+  characterValue1 = Mem_GetMode();
   if (characterValue1 == '\0') {
-    QHash_ValueSet();
-    unsignedValue2 = Object_Create(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),0);
+    Mem_SetDefaultMode();
+    unsignedValue2 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),0);
     Mem_ClearMode();
     return unsignedValue2;
   }
-  unsignedValue2 = Object_Create(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),0);
+  unsignedValue2 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),0);
   return unsignedValue2;
 }

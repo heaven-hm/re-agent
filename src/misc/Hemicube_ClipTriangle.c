@@ -47,7 +47,7 @@ void Hemicube_ClipTriangle (uint32_t parameter1,uint32_t parameter2,uint32_t par
   float localValue_c;
 
   if (((0.0 <= parameter15[2]) && (0.0 <= (float)parameter16[2])) && (0.0 <= (float)parameter17[2])) {
-    Light_SampleLightmap
+    Hemicube_DrawTriangle
               (parameter1,parameter2,parameter3,parameter4,parameter5,parameter6,parameter7,parameter8,parameter9,parameter10,
                parameter15,parameter16,parameter17,parameter18,parameter19,parameter20,parameter21);
     return;
@@ -122,7 +122,7 @@ label_00521ac5:
         floatPointer7 = floatPointer7 + 3;
         floatPointer6 = floatPointer6 + 2;
       } while (integerValue12 != 0);
-      Light_SampleLightmap
+      Hemicube_DrawTriangle
                 (parameter1,parameter2,parameter3,parameter4,parameter5,parameter6,parameter7,parameter8,parameter9,parameter10,
                  localValue_38,localValue_38 + 3,&localValue_20,localValue_58,localValue_58 + 2,localValue_58 + 4,parameter21);
       return;
@@ -185,10 +185,10 @@ label_00521c0f:
       floatPointer9 = floatPointer9 + 3;
       floatPointer10 = floatPointer10 + 2;
     } while (integerValue12 != 0);
-    Light_SampleLightmap
+    Hemicube_DrawTriangle
               (parameter1,parameter2,parameter3,parameter4,parameter5,parameter6,parameter7,parameter8,parameter9,parameter10,
                localValue_38,localValue_38 + 3,&localValue_20,localValue_58,localValue_58 + 2,localValue_58 + 4,parameter21);
-    Light_SampleLightmap
+    Hemicube_DrawTriangle
               (parameter1,parameter2,parameter3,parameter4,parameter5,parameter6,parameter7,parameter8,parameter9,parameter10,
                floatPointer2,floatPointer6,&localValue_14,floatPointer1,floatPointer7,&localValue_40,parameter21);
   }

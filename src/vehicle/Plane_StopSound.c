@@ -24,7 +24,7 @@ void Plane_StopSound(int32_t parameter1)
     if (integerValue1 != 0) {
       Sound_Stop(integerValue1);
     }
-    Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x834));
+    TaskRef_Remove(*(uint32_t *)(parameter1 + 0x834));
   }
   return;
 }

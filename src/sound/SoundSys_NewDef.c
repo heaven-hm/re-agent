@@ -17,6 +17,6 @@
 
 void SoundSys_NewDef(uint32_t parameter1,uint32_t parameter2)
 {
-  Object_Create(parameter1,globalData_0054880c,parameter2);
+  Task_New(parameter1,globalData_0054880c,parameter2);
   return;
 }

@@ -26,8 +26,8 @@ void ControlsMenu_Save(int32_t parameter1)
   uint32_t *unsignedPointer7;
   int32_t integerValue8;
 
-  integerValue2 = Config_SetGamma();
-  integerValue3 = Config_ValidatePassword();
+  integerValue2 = Profile_GetKeys();
+  integerValue3 = Config_GetActionCount();
   integerValue8 = 0;
   if (0 < integerValue3) {
     unsignedPointer6 = (uint32_t *)(parameter1 + 0x254);

@@ -24,7 +24,7 @@ void VarString_Free(int32_t *parameter1)
   if (0 < parameter1[0x13]) {
     pointerValue1 = parameter1 + 3;
     do {
-      Qtask_UpdateList(*pointerValue1);
+      TaskRef_Remove(*pointerValue1);
       integerValue2 = integerValue2 + 1;
       pointerValue1 = pointerValue1 + 1;
     } while (integerValue2 < parameter1[0x13]);

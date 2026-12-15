@@ -22,7 +22,7 @@ void StatusMessageScreen_ClearMessages(uint32_t *parameter1)
   uint8_t *stackArrayOfPointers_18 [6];
 
   integerValue1 = StatusScreen_Get();
-  StatusList_Clear(*(uint32_t *)(integerValue1 + 0x4e4));
+  StatusMessageScreen_Clear(*(uint32_t *)(integerValue1 + 0x4e4));
   stackArrayOfPointers_18[0] = (uint8_t *)0x1;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;
   stackArrayOfPointers_18[3] = (uint8_t *)0x3ff00000;

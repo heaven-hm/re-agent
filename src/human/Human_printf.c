@@ -20,18 +20,18 @@ void Human_printf(uint32_t parameter1,uint32_t parameter2,uint8_t parameter3)
   char characterValue1;
   int32_t integerValue2;
 
-  characterValue1 = Human_IsActivePlayer(parameter1);
+  characterValue1 = Human_IsPlayer(parameter1);
   if (characterValue1 != '\0') {
-    integerValue2 = DEBUG_KEYSENABLEINVALID(0x44);
+    integerValue2 = Game_CheatKeyPressed(0x44);
     if (integerValue2 != 0) {
-      integerValue2 = Frames_GetTaskCounter();
+      integerValue2 = Flow_GetRenders();
       if (globalData_005bdafc != integerValue2) {
         globalData_005bdc1c = globalData_005bdc1c ^ 1;
-        globalData_005bdafc = Frames_GetTaskCounter();
+        globalData_005bdafc = Flow_GetRenders();
       }
     }
     if (globalData_005bdc1c != 0) {
-      Console_Print(parameter2,&parameter3);
+      DebugText_VPrintf(parameter2,&parameter3);
     }
   }
   return;

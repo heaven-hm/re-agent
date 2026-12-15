@@ -24,7 +24,7 @@ void AnimSound_Parse(uint32_t parameter1,int32_t *parameter2)
   integerValue1 = *parameter2;
   integerValue2 = parameter2[2];
   Script_GetArgString(parameter2[1],integerValue2,integerValue1,0x20);
-  unsignedValue3 = Script_GetArg(parameter2[1],integerValue2 + 1);
+  unsignedValue3 = Script_GetArgInt(parameter2[1],integerValue2 + 1);
   *(uint8_t *)(integerValue1 + 0x20) = unsignedValue3;
   return;
 }

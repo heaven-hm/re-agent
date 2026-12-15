@@ -141,7 +141,7 @@ label_00491b53:
   integerValue5 = Display_GetSetModeMethod();
   (*(CodePointer *)(&globalData_00a94e84)[integerValue5])(parameter1);
   globalData_005ca02d = 1;
-  integerValue5 = Display_GetActiveMode();
+  integerValue5 = Display_GetMode();
   unsignedValue6 = 0xffffffff;
   codePointer10 = (char *)(integerValue5 + 0x1c);
   do {

@@ -34,7 +34,7 @@ void Game_UpdateCheats(void)
 
   unsignedValue3 = Flow_GetType();
   Task_ClearPair(&localValue_10,localValue_c,unsignedValue3);
-  StatusScreen_GetEvent_004E7530();
+  Screen_GetDrawEvent();
   unsignedValue3 = Screen_GetType();
   Task_ClearPair(&localValue_8,localValue_c,unsignedValue3);
   if (localValue_10 != 0) {
@@ -44,7 +44,7 @@ void Game_UpdateCheats(void)
   integerValue4 = Game_CheatKeyDown();
   if ((integerValue4 != 0) && (integerValue4 = Game_GetPlayer(), integerValue4 != 0)) {
     integerValue7 = 0;
-    integerValue4 = Weapons_CountGet();
+    integerValue4 = WeaponType_GetCount();
     if (0 < integerValue4) {
       unsignedValue8 = ((uint64_t)(((uint64_t)(unaffectedRegister) << 32) | ((uint64_t)(unaffectedRegister) & 0xFFFFFFFFULL)));
       do {
@@ -60,18 +60,18 @@ void Game_UpdateCheats(void)
           (*codePointer2)(unsignedValue3);
         }
         integerValue7 = integerValue7 + 1;
-        integerValue4 = Weapons_CountGet();
+        integerValue4 = WeaponType_GetCount();
       } while (integerValue7 < integerValue4);
     }
     unsignedValue3 = Script_EvalConst(string_AMMO_ID_M203_00538e0c,10);
     integerValue4 = Game_GetPlayer(0,unsignedValue3);
     AmmoList_Add(integerValue4 + 0x340);
   }
-  integerValue4 = DEBUG_KEYSENABLEINVALID();
+  integerValue4 = Game_CheatKeyPressed();
   if (integerValue4 != 0) {
-    Flow_SetState();
+    Flow_SetRequest();
   }
-  integerValue4 = DEBUG_KEYSENABLEINVALID();
+  integerValue4 = Game_CheatKeyPressed();
   if (integerValue4 != 0) {
     *(uint8_t *)(globalData_0057babc + 0xe1) = *(uint8_t *)(globalData_0057babc + 0xe1) ^ 1;
   }

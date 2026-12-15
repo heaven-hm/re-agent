@@ -26,9 +26,9 @@ void AIPatrol_Update(int32_t parameter1,uint32_t parameter2)
   uint8_t stackArray_18 [24];
 
   integerValue1 = parameter1 + 0x14fc + *(int32_t *)(parameter1 + 0x1514) * 0x1c;
-  integerValue3 = PatrolPath_Action(integerValue1);
+  integerValue3 = PatrolRoute_Current(integerValue1);
   if (*(char *)(integerValue1 + 0x14) != '\0') {
-    AI_WriteChannel(parameter1,1,0x3f800000);
+    HumanAI_SetChannel(parameter1,1,0x3f800000);
   }
   if (*(char *)(integerValue1 + 0x15) == '\0') {
     HumanAI_SetRun(parameter1);
@@ -39,27 +39,27 @@ void AIPatrol_Update(int32_t parameter1,uint32_t parameter2)
   if (integerValue3 == 0) {
     return;
   }
-  integerValue4 = PatrolPathCommand_Process(integerValue3);
-  integerValue3 = GameScreen_Process(integerValue3);
+  integerValue4 = PatrolPathCommand_GetType(integerValue3);
+  integerValue3 = GameScreen_GetView(integerValue3);
   switch(integerValue4) {
   case 0:
-    AnimSound_LoadParameters(parameter1,0xffffffff,string_Patrolling_Standaction_d_00541c44,integerValue3);
+    Debug_Log(parameter1,0xffffffff,string_Patrolling_Standaction_d_00541c44,integerValue3);
     if (*(int32_t *)(integerValue1 + 0x18) == -1) {
       *(uint32_t *)(integerValue1 + 0x18) = 0;
-      AI_WriteChannel(parameter1,3,(float)integerValue3);
+      HumanAI_SetChannel(parameter1,3,(float)integerValue3);
       return;
     }
-    characterValue2 = Locomotion_GetState(parameter1,*(char *)(integerValue1 + 0x14) != '\0');
+    characterValue2 = HumanAI_InPose(parameter1,*(char *)(integerValue1 + 0x14) != '\0');
     break;
   case 1:
     if (*(int32_t *)(integerValue1 + 0x18) == -1) {
-      integerValue4 = Frames_GetUpdateCounter();
+      integerValue4 = Flow_GetFrames();
       *(int32_t *)(integerValue1 + 0x18) = integerValue4 + integerValue3;
     }
-    integerValue3 = Frames_GetUpdateCounter();
-    AnimSound_LoadParameters
+    integerValue3 = Flow_GetFrames();
+    Debug_Log
               (parameter1,0xffffffff,string_Patrolling_Delay_d_00541c64,*(int32_t *)(integerValue1 + 0x18) - integerValue3);
-    integerValue3 = Frames_GetUpdateCounter();
+    integerValue3 = Flow_GetFrames();
     if (integerValue3 <= *(int32_t *)(integerValue1 + 0x18)) {
       return;
     }
@@ -72,7 +72,7 @@ void AIPatrol_Update(int32_t parameter1,uint32_t parameter2)
       unsignedValue5 = *(uint32_t *)(parameter1 + 0x3e2c);
       codePointer6 = string_Patrolling_Walkto_d_Cur_d_00541be8;
 label_0048ead6:
-      AnimSound_LoadParameters(parameter1,0xffffffff,codePointer6,integerValue3,unsignedValue5);
+      Debug_Log(parameter1,0xffffffff,codePointer6,integerValue3,unsignedValue5);
     }
     else if (integerValue4 == 3) {
       *(uint8_t *)(integerValue1 + 0x14) = 0;
@@ -87,7 +87,7 @@ label_0048ead6:
     *(uint8_t *)(integerValue1 + 0x14) = 1;
     goto label_0048eaf3;
   case 5:
-    AnimSound_LoadParameters(parameter1,0xffffffff,string_Patrolling_LookAtNode_d_00541c28,integerValue3);
+    Debug_Log(parameter1,0xffffffff,string_Patrolling_LookAtNode_d_00541c28,integerValue3);
     unsignedValue5 = Graph_GetNode(*(uint32_t *)(parameter1 + 0x3b6c),integerValue3);
     Graph_GetNodePos(stackArray_18,unsignedValue5);
     characterValue2 = HumanAI_AimAt(parameter1,stackArray_18,0x3d567750,0);
@@ -100,7 +100,7 @@ label_0048ead6:
   }
   if (characterValue2 != '\0') {
 label_0048eaf3:
-    PatrolCursor_Advance(integerValue1);
+    PatrolRoute_Advance(integerValue1);
     *(uint32_t *)(integerValue1 + 0x18) = 0xffffffff;
   }
 switchTable_0048e9a2_caseD_6:

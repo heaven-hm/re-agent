@@ -18,9 +18,9 @@
 void HumanPlayer_WireDragEnter(int32_t parameter1,int32_t parameter2)
 {
   *(uint8_t *)(parameter2 + 0x33d) = 0;
-  Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
+  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
   HumanPlayer_SetWeaponAnim(parameter2,0);
   *(uint32_t *)(parameter2 + 0xd98) = 0xbf800000;
-  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_Processwiredragd;
+  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_WireDragUpdate;
   return;
 }

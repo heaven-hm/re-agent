@@ -17,6 +17,6 @@
 
 void AIPlaySound_Start(uint32_t parameter1,int32_t parameter2)
 {
-  *(CodePointer **)(parameter2 + 0x18) = AIAction_PlaySound_Run;
+  *(CodePointer **)(parameter2 + 0x18) = AIPlaySound_Update;
   return;
 }

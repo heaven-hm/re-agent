@@ -21,9 +21,9 @@ void GlowTask_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  globalData_0054da50 = TaskType_Register(string_GlowTask_0054da54,0x20,unsignedValue1);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(Sound_Invoke2);
+  globalData_0054da50 = TaskType_New(string_GlowTask_0054da54,0x20,unsignedValue1);
+  unsignedValue1 = Screen_GetDrawEvent(GlowTask_Draw);
   QTask_TriggerEvent(globalData_0054da50,unsignedValue1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054da50) & 0xFFFFULL))),2,AIGraph_LoadParameters);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054da50) & 0xFFFFULL))),2,Task_Nothing);
   return;
 }

@@ -28,17 +28,17 @@ void ModelViewBox_Changed(int32_t parameter1,uint32_t parameter2)
   unsignedValue1 = Param_GetChangedEvent();
   unsignedValue2 = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue1 & 0xff) * 0x180 + (unsignedValue2 & 0xffff)])(parameter1,parameter2);
-  unsignedValue3 = DynObj_Missing(string_minefield_0053b868);
+  unsignedValue3 = VirModel_Find(string_minefield_0053b868);
   *(uint32_t *)(parameter1 + 0xc0) = unsignedValue3;
   unsignedValue3 = RigidDynCubeObj_GetType(0);
-  integerValue4 = Object_Create(parameter1,unsignedValue3);
+  integerValue4 = Task_New(parameter1,unsignedValue3);
   *(uint32_t *)(integerValue4 + 0x20) = 0;
   *(uint32_t *)(integerValue4 + 0x28) = 0;
   *(uint32_t *)(integerValue4 + 0x30) = 0;
   *(uint32_t *)(integerValue4 + 0x24) = 0;
   *(uint32_t *)(integerValue4 + 0x2c) = 0;
   *(uint32_t *)(integerValue4 + 0x34) = 0;
-  RigidDynCubeObj_Init_004C5710
+  RigidDynCubeObj_Init
             (*(uint32_t *)(parameter1 + 0x58),integerValue4,*(uint32_t *)(parameter1 + 0xc0));
   DynCube_ListAdd(*(uint32_t *)(parameter1 + 0x58),integerValue4,1);
   *(int32_t *)(parameter1 + 0xc4) = integerValue4;

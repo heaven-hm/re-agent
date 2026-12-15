@@ -36,14 +36,14 @@ void Human_RenderHandler(int32_t parameter1,int32_t *parameter2)
   integerValue2 = *parameter2;
   integerValue9 = Game_Get();
   integerValue9 = *(int32_t *)(integerValue9 + 0x5c);
-  integerValue10 = Display_GetActiveMode();
+  integerValue10 = Display_GetMode();
   integerValue10 = *(int32_t *)(integerValue10 + 4);
-  integerValue11 = Display_GetActiveMode();
+  integerValue11 = Display_GetMode();
   integerValue11 = *(int32_t *)(integerValue11 + 8);
   if (*(int32_t *)(integerValue9 + 0xe8) != 1) {
     return;
   }
-  integerValue9 = Table_GetAt(parameter1 + 0x4c4,0);
+  integerValue9 = WeaponSlots_Get(parameter1 + 0x4c4,0);
   if (integerValue9 != 0) {
     unsignedValue12 = StatusScreen_GetEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue12 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue9 + 0x1c)] !=

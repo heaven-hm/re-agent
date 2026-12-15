@@ -44,7 +44,7 @@ void Display_CouldnTSetClippingWi(int32_t parameter1)
     return;
   }
   Game_DataSymbolLoad(&localValue_408,string_Couldn_t_set_clipping_window_00543714);
-  unsignedValue1 = DDERR_GENERIC(integerValue2);
+  unsignedValue1 = DDraw_GetErrorString(integerValue2);
   Error_Show(string_s_DirectX_error_message_s_005422a4,&localValue_408,unsignedValue1);
   do {
                     // WARNING: Do nothing block with infinite loop

@@ -17,8 +17,8 @@
 
 void CoreTask_Shutdown(void)
 {
-  AnimSound_LoadParameters();
-  QTask_Process();
+  Debug_Log();
+  Task_ShutdownSystem();
   CoreScript_Shutdown();
   return;
 }

@@ -33,7 +33,7 @@ void Mesh3D_ExcludeBone(int32_t parameter1,uint32_t parameter2)
                    (long double)_globalData_00bcaaf0 * floatValue2 + (long double)_globalData_00bcaaf4 * floatValue3);
   localValue_4 = (float)((long double)globalData_00bcaaf8 * floatValue1 +
                    (long double)globalData_00bcaafc * floatValue2 + (long double)globalData_00bcab00 * floatValue3);
-  Render_DrawBoneMesh(&localValue_c,*(float *)(*(int32_t *)(*(int32_t *)(**(int32_t **)(parameter1 + 0x74) + 0xc) + 0xc)
+  Mesh3D_Exclude(&localValue_c,*(float *)(*(int32_t *)(*(int32_t *)(**(int32_t **)(parameter1 + 0x74) + 0xc) + 0xc)
                                          + 0x3c) * 1.41,parameter2);
   return;
 }

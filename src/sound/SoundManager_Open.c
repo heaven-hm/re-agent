@@ -26,9 +26,9 @@ void SoundManager_Open(void)
   uint8_t localValue_24 [36];
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_SoundManager_0054ee40,0x44,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_SoundManager_0054ee40,0x44,unsignedValue1);
   globalData_0054ee3c = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,WeatherWaterSky_InvokeUpdateList);
+  QTask_RemoveEventCallback(unsignedValue1,0,SoundManager_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ee3c) & 0xFFFFULL))),1,SubLevel_Run);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ee3c) & 0xFFFFULL))),2,SoundManager_Delete);
   unsignedValue1 = Sound_GetInfoEvent(SoundManager_GetInfo);
@@ -39,6 +39,6 @@ void SoundManager_Open(void)
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ee3c) & 0xFFFFULL))),unsignedValue1);
   globalData_00a83780 = ParamTable_New(1);
   unsignedValue1 = Param_String32(7,0);
-  Script_UndefinedParameterTy(globalData_00a83780,localValue_44,localValue_24,unsignedValue1);
+  ParamTable_Add(globalData_00a83780,localValue_44,localValue_24,unsignedValue1);
   return;
 }

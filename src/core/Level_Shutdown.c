@@ -32,7 +32,7 @@ void Level_Shutdown(void)
     unsignedPointer1 = (uint32_t *)*unsignedPointer4;
     for (unsignedPointer2 = *(uint32_t **)*unsignedPointer4; unsignedPointer2 != (uint32_t *)0x0;
         unsignedPointer2 = (uint32_t *)*unsignedPointer2) {
-      Script_ParseEnumReal32(unsignedPointer1);
+      TaskNote_Free(unsignedPointer1);
       unsignedPointer1 = unsignedPointer2;
     }
     unsignedPointer4 = unsignedPointer4 + 3;
@@ -63,8 +63,8 @@ void Level_Shutdown(void)
   ParamType_Free(globalData_00a7188c);
   ParamType_Free(globalData_00a75894);
   ParamType_Free(globalData_00a70c90);
-  QTask_InitContext(globalData_0054dda4);
-  QTask_InitContext(globalData_0054dda5);
+  TaskEvent_Free(globalData_0054dda4);
+  TaskEvent_Free(globalData_0054dda5);
   TaskEvent_Free2(globalData_0054dda8);
   TaskEvent_Free2(globalData_0054ddac);
   TaskEvent_Free2(globalData_0054ddb0);
@@ -81,7 +81,7 @@ void Level_Shutdown(void)
   pointerValue3 = &globalData_00a71890;
   do {
     if (*pointerValue3 != 0) {
-      Qtask_UpdateList(*pointerValue3);
+      TaskRef_Remove(*pointerValue3);
       *pointerValue3 = 0;
     }
     pointerValue3 = pointerValue3 + 1;

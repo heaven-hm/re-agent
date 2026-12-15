@@ -22,7 +22,7 @@ void BackgroundFX_Draw(int32_t parameter1)
   floatValue1 = *(float *)(parameter1 + 0x20);
   globalData_00a84a50 = 0;
   globalData_00a84a58 = 0;
-  BackgroundFX_OnEvent(parameter1,floatValue1);
-  BackgroundFX_OnEvent(parameter1,floatValue1 + 1.0);
+  BackgroundFX_DrawLayers(parameter1,floatValue1);
+  BackgroundFX_DrawLayers(parameter1,floatValue1 + 1.0);
   return;
 }

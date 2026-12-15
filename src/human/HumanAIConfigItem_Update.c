@@ -23,6 +23,6 @@ void HumanAIConfigItem_Update(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x24) = unsignedValue1;
   unsignedValue1 = Script_EvalExpr(parameter1 + 0x28);
   *(uint32_t *)(parameter1 + 0x20) = unsignedValue1;
-  AIConfig_RegisterConfig(parameter1);
+  HumanAIConfigItem_UpdateName(parameter1);
   return;
 }

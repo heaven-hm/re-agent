@@ -17,6 +17,6 @@
 
 void Anim_PlayNow(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
 {
-  Bones_PlayAnimation(parameter1,parameter2,parameter3,parameter4,0);
+  Anim_Play(parameter1,parameter2,parameter3,parameter4,0);
   return;
 }

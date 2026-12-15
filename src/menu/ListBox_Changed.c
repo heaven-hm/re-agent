@@ -40,10 +40,10 @@ void ListBox_Changed(int32_t parameter1,uint32_t parameter2)
     *(int32_t *)(parameter1 + 0xbf4) = integerValue4;
     *(uint32_t *)(integerValue4 + 0x20) = 0;
   }
-  Script_Isexists(parameter1 + 0xbf8,parameter1);
-  Script_Isexists(parameter1 + 0xc48,parameter1);
-  Script_Isexists(parameter1 + 0xc98,parameter1);
-  Script_Isexists(parameter1 + 0xce8,parameter1);
+  VarString_Bind(parameter1 + 0xbf8,parameter1);
+  VarString_Bind(parameter1 + 0xc48,parameter1);
+  VarString_Bind(parameter1 + 0xc98,parameter1);
+  VarString_Bind(parameter1 + 0xce8,parameter1);
   if (*(int32_t *)(parameter1 + 0x44) != 0) {
     Game_DataSymbolLoad(acStack_40,string_s_1_spr_0053b6ac,parameter1 + 0x54);
     unsignedValue6 = 0xffffffff;

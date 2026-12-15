@@ -21,8 +21,8 @@ void Soldier_HitEnter(int32_t parameter1,int32_t parameter2)
 
   *(uint8_t *)(parameter2 + 0x33d) = 0;
   *(uint8_t *)(parameter2 + 0x696) = 1;
-  integerValue1 = Human_GetLimbDamageRecord(parameter2 + 0x254,*(uint32_t *)(parameter2 + 0x2e8));
-  Bones_PlayAnimation(parameter2 + 0x68,0,*(uint32_t *)(integerValue1 + 4),0,0);
+  integerValue1 = HumanDamage_GetZone(parameter2 + 0x254,*(uint32_t *)(parameter2 + 0x2e8));
+  Anim_Play(parameter2 + 0x68,0,*(uint32_t *)(integerValue1 + 4),0,0);
   Human_DisableLook(parameter2);
   *(CodePointer **)(parameter1 + 0x14) = SoldierPistol_HitUpdate;
   return;

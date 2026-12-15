@@ -26,7 +26,7 @@ void EditorRigidObj_Open(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_EditorRigidObj_0054e638,0x20,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_EditorRigidObj_0054e638,0x20,unsignedValue1);
   globalData_0054e634 = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,4,0);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e634) & 0xFFFFULL))),9,0);

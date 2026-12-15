@@ -50,7 +50,7 @@ void ToggleBox_Draw(float parameter1)
     parameter1 = 0.0;
   }
   unsignedValue9 = MenuWindow_GetType();
-  integerValue10 = StatusScreen_GetEvent_004E7530();
+  integerValue10 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue9 + integerValue10 * 0x180])(integerValue7);
   if ((*(int32_t *)(integerValue7 + 0x9c) != 0) && (*(int32_t *)(integerValue7 + 0xa0) != 0)) {
     integerValue11 = Text_GetHeight(*(int32_t *)(integerValue7 + 0x9c));
@@ -62,11 +62,11 @@ void ToggleBox_Draw(float parameter1)
     integerValue13 = Text_GetWidth(*(uint32_t *)(integerValue7 + 0xa0));
     integerValue5 = *(int32_t *)(integerValue7 + 0x28) * 3;
     integerValue4 = *(int32_t *)(integerValue7 + 0x20);
-    integerValue14 = Display_GetActiveMode();
+    integerValue14 = Display_GetMode();
     integerValue14 = *(int32_t *)(integerValue14 + 4);
-    integerValue15 = Display_GetActiveMode();
+    integerValue15 = Display_GetMode();
     integerValue15 = *(int32_t *)(integerValue15 + 4);
-    integerValue16 = Display_GetActiveMode();
+    integerValue16 = Display_GetMode();
     integerValue16 = *(int32_t *)(integerValue16 + 8);
     *(uint32_t *)(*(int32_t *)(integerValue7 + 0x9c) + 0x14) = 0;
     *(uint32_t *)(*(int32_t *)(integerValue7 + 0x9c) + 0x18) = 0;
@@ -98,10 +98,10 @@ void ToggleBox_Draw(float parameter1)
   if (*(char *)(integerValue7 + 0x4d) == '\0') {
     stackUnsignedValue_c = 0;
   }
-  integerValue10 = Display_GetActiveMode
+  integerValue10 = Display_GetMode
                      ((float)*(int32_t *)(integerValue8 + 0x28),(float)*(int32_t *)(integerValue8 + 0x2c),stackUnsignedValue_c,
                       0x43000000,stackIntegerValue_10,parameter1,0x3f800000,0x80000,0);
-  integerValue10 = Display_GetActiveMode
+  integerValue10 = Display_GetMode
                      ((float)((*(int32_t *)(integerValue10 + 8) >> 1) + -0xf0 + *(int32_t *)(integerValue8 + 0x24)));
   Draw_RectAZ((float)((*(int32_t *)(integerValue10 + 4) >> 1) + -0x140 + *(int32_t *)(integerValue8 + 0x20)));
   MenuWindow_DrawEnd(integerValue7,0x3f000000,parameter1,(int32_t)*(char *)(integerValue7 + 0x4d));

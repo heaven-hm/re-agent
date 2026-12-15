@@ -95,7 +95,7 @@ void MenuItemTask_Run(int32_t parameter1)
       }
       (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue3;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      unsignedValue3 = EditRigidObjAttachedToBone_Action();
+      unsignedValue3 = MenuItemTask_GetListEvent();
       if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]] != (CodePointer *)0x0)
       {
         (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]])

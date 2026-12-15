@@ -32,7 +32,7 @@ void AsciiBox_Create(int32_t parameter1,uint32_t parameter2)
   *(uint32_t *)(parameter1 + 0xdc) = 0;
   *(uint8_t *)(parameter1 + 0x54) = 0;
   *(uint8_t *)(parameter1 + 0x94) = 0;
-  unsignedValue2 = Menu_Slidevert(0,*(uint32_t *)(parameter1 + 0x44));
+  unsignedValue2 = SlideBar_NewVertical(0,*(uint32_t *)(parameter1 + 0x44));
   *(uint32_t *)(parameter1 + 0xf4) = unsignedValue2;
   return;
 }

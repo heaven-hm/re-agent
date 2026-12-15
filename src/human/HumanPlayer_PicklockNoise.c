@@ -32,6 +32,6 @@ void HumanPlayer_PicklockNoise(uint32_t parameter1,int32_t parameter2)
   localValue_c = DynCubeObj_GetPosition(parameter2);
   localValue_8 = parameter1;
   localValue_4 = parameter2;
-  AI_EventBroadcast(&localValue_1c);
+  HumanAI_Broadcast(&localValue_1c);
   return;
 }

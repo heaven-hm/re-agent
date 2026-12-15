@@ -68,7 +68,7 @@ void TypeWriterBox_Changed(int32_t parameter1,uint32_t parameter2)
           *(uint32_t *)(integerValue1 + 0x20) = *(uint32_t *)(integerValue1 + 0x1c);
         }
         else {
-          unsignedValue2 = Menu_LocalSS(*(uint32_t *)(parameter1 + 0x44),*(uint32_t *)(integerValue1 + 0x1c));
+          unsignedValue2 = MenuManager_GetString(*(uint32_t *)(parameter1 + 0x44),*(uint32_t *)(integerValue1 + 0x1c));
           *(uint32_t *)(integerValue1 + 0x20) = unsignedValue2;
         }
         integerValue8 = integerValue8 + 1;

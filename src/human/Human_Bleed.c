@@ -58,7 +58,7 @@ void Human_Bleed(int32_t parameter1,float *parameter2,int32_t parameter3)
   int32_t localValue_20;
   int32_t localValue_18;
 
-  integerValue3 = Config_GetActivePlayerProfileRecord();
+  integerValue3 = Profile_GetActive();
   if (*(char *)(integerValue3 + 8) != '\0') {
     localValue_f4 = *parameter2;
     localValue_f0 = parameter2[1];
@@ -123,10 +123,10 @@ void Human_Bleed(int32_t parameter1,float *parameter2,int32_t parameter3)
       unsignedValue4 = Game_GetWorld(globalData_005bdad4 + 0x18,&localValue_e8,&localValue_d0,&localValue_dc,0x48c80000,0x1080000,
                             (int32_t)(0xf / (int64_t)(int32_t)*(int16_t *)(*(int32_t *)(globalData_005bdad4 + 0x24) + 4)
                                  ),0,0,2,0);
-      unsignedValue4 = Script_FormatString(unsignedValue4);
+      unsignedValue4 = Level_GetDynamic(unsignedValue4);
       integerValue3 = Particle2D_New(unsignedValue4);
       if (*(int32_t *)(parameter1 + 0x838) != 0) {
-        Qtask_UpdateList(*(int32_t *)(parameter1 + 0x838));
+        TaskRef_Remove(*(int32_t *)(parameter1 + 0x838));
       }
       unsignedValue4 = TaskRef_Add(integerValue3);
       *(uint32_t *)(parameter1 + 0x838) = unsignedValue4;
@@ -154,10 +154,10 @@ void Human_Bleed(int32_t parameter1,float *parameter2,int32_t parameter3)
        (integerValue3 = **(int32_t **)(parameter1 + 0x83c), integerValue3 == 0)) {
       unsignedValue4 = Game_GetWorld(globalData_005bdad0 + 0x18,&localValue_e8,&localValue_d0,&localValue_dc,0x48c80000,0x80000,0,0
                             ,0,10,Human_BloodDrop);
-      unsignedValue4 = Script_FormatString(unsignedValue4);
+      unsignedValue4 = Level_GetDynamic(unsignedValue4);
       integerValue3 = Particle2D_New(unsignedValue4);
       if (*(int32_t *)(parameter1 + 0x83c) != 0) {
-        Qtask_UpdateList(*(int32_t *)(parameter1 + 0x83c));
+        TaskRef_Remove(*(int32_t *)(parameter1 + 0x83c));
       }
       unsignedValue4 = TaskRef_Add(integerValue3);
       *(uint32_t *)(parameter1 + 0x83c) = unsignedValue4;

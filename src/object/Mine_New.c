@@ -27,8 +27,8 @@ int32_t Mine_New (uint32_t parameter1,uint32_t *parameter2,uint32_t *parameter3,
   uint32_t *unsignedPointer7;
   char *codePointer8;
 
-  Qhash_Init(1);
-  integerValue2 = Object_Create(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3a0) & 0xFFFFULL))),0);
+  Mem_PushMode(1);
+  integerValue2 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3a0) & 0xFFFFULL))),0);
   unsignedPointer7 = (uint32_t *)(integerValue2 + 0xf0);
   for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
     *unsignedPointer7 = *parameter2;
@@ -69,6 +69,6 @@ int32_t Mine_New (uint32_t parameter1,uint32_t *parameter2,uint32_t *parameter3,
   *(uint8_t *)(integerValue2 + 0x249) = parameter9;
   ExplodeObject_Setup(integerValue2,0x3f800000,parameter8,0,0x3f800000,0,5,1,string_explo_proxy_0054063c);
   Mine_ParamChangedHandler(integerValue2,0);
-  Qhash_Reset();
+  Mem_PopMode();
   return integerValue2;
 }

@@ -186,7 +186,7 @@ label_004e5839:
         igi_subpiece32((const void *)&(localValue_24), 0) = (int32_t)(int64_t)ROUND(localValue_c);
         for (; integerValue4 <= (int32_t)localValue_24; integerValue4 = integerValue4 + 1) {
           if ((-1 < integerValue4) && (integerValue4 < *(int32_t *)(parameter1 + 8))) {
-            DynCubeObj_OnTick(parameter1,integerValue4,unsignedValue5);
+            CellMask_Set(parameter1,integerValue4,unsignedValue5);
           }
         }
       }

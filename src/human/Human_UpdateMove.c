@@ -142,7 +142,7 @@ label_0046177e:
   localValue_28 = (double)(localValue_54 + floatValue4);
   if (*(char *)(parameter1 + 0x694) == '\0') {
     if (*(char *)(parameter1 + 0x696) != '\0') {
-      Human_WallSweep(parameter1,&localValue_20,&localValue_38,&localValue_5c,&localValue_68);
+      Human_CollideWalls(parameter1,&localValue_20,&localValue_38,&localValue_5c,&localValue_68);
     }
     if (*(char *)(parameter1 + 0x695) != '\0') {
       localValue_64 = 0.0;
@@ -152,23 +152,23 @@ label_0046177e:
       if (byteValue6) {
         localValue_64 = 8192.0;
       }
-      Human_GroundQuery(parameter1,&localValue_20,&localValue_38,&localValue_5c,&localValue_68,localValue_64);
+      Human_ProbeGround(parameter1,&localValue_20,&localValue_38,&localValue_5c,&localValue_68,localValue_64);
     }
     if (*(char *)(parameter1 + 0x698) != '\0') {
-      Human_Separation(parameter1,&localValue_20,&localValue_38,&localValue_5c);
+      Human_AvoidHumans(parameter1,&localValue_20,&localValue_38,&localValue_5c);
     }
   }
   if ((localValue_68 & 0x10) != 0) {
-    Human_DebugLog(parameter1,string_Roof_0053f4bc);
-    Human_DebugLog(parameter1,string_Distance_to_roof_from_feet_2f_0053f498,
+    Human_printf(parameter1,string_Roof_0053f4bc);
+    Human_printf(parameter1,string_Distance_to_roof_from_feet_2f_0053f498,
                    *(double *)(parameter1 + 0x720) * 0.000244140625);
   }
   *(uint32_t *)(parameter1 + 0x2f4) = localValue_68;
   unsignedValue7 = Game_GetWorld(parameter1,&localValue_38,*(uint32_t *)(parameter1 + 0xa0));
-  WorldObject_CommitTransform(unsignedValue7);
-  Human_DebugLog(parameter1,string_PosX_2f_0053f48c,(uint32_t)localValue_38,igi_subpiece32((const void *)&(localValue_38), 4));
-  Human_DebugLog(parameter1,string_PosY_2f_0053f480,(uint32_t)localValue_30,igi_subpiece32((const void *)&(localValue_30), 4));
-  Human_DebugLog(parameter1,string_PosZ_2f_0053f474,(uint32_t)localValue_28,igi_subpiece32((const void *)&(localValue_28), 4));
+  DynCube_Move(unsignedValue7);
+  Human_printf(parameter1,string_PosX_2f_0053f48c,(uint32_t)localValue_38,igi_subpiece32((const void *)&(localValue_38), 4));
+  Human_printf(parameter1,string_PosY_2f_0053f480,(uint32_t)localValue_30,igi_subpiece32((const void *)&(localValue_30), 4));
+  Human_printf(parameter1,string_PosZ_2f_0053f474,(uint32_t)localValue_28,igi_subpiece32((const void *)&(localValue_28), 4));
   floatPointer1 = (float *)(parameter1 + 0x688);
   *floatPointer1 = localValue_5c;
   *(float *)(parameter1 + 0x68c) = localValue_58;
@@ -176,8 +176,8 @@ label_0046177e:
   *floatPointer1 = *(float *)(parameter1 + 0x728) + *floatPointer1;
   *(float *)(parameter1 + 0x68c) = *(float *)(parameter1 + 0x72c) + *(float *)(parameter1 + 0x68c);
   *(float *)(parameter1 + 0x690) = *(float *)(parameter1 + 0x730) + *(float *)(parameter1 + 0x690);
-  Human_DebugLog(parameter1,string_SpeedX_2f_0053f464,(double)localValue_5c);
-  Human_DebugLog(parameter1,string_SpeedY_2f_0053f454,(double)localValue_58);
-  Human_DebugLog(parameter1,string_SpeedZ_2f_0053f444,(double)localValue_54);
+  Human_printf(parameter1,string_SpeedX_2f_0053f464,(double)localValue_5c);
+  Human_printf(parameter1,string_SpeedY_2f_0053f454,(double)localValue_58);
+  Human_printf(parameter1,string_SpeedZ_2f_0053f444,(double)localValue_54);
   return;
 }

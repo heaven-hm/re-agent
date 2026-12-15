@@ -160,7 +160,7 @@ void LightmapInfo_Changed(int32_t parameter1)
           integerValue11 = integerValue11 + 0x24;
         } while (integerValue10 < *pointerValue7);
       }
-      AIGraph_LoadParameters(*(uint32_t *)(parameter1 + 0x88));
+      Task_Nothing(*(uint32_t *)(parameter1 + 0x88));
     }
   }
   *(uint32_t *)(parameter1 + 0x98) = *(uint32_t *)(parameter1 + 0x8c);
@@ -194,7 +194,7 @@ void LightmapInfo_Changed(int32_t parameter1)
       *(uint32_t *)(parameter1 + 0xbc) = 0;
     }
     if (*(char *)(parameter1 + 0x71) != '\0') {
-      AIGraph_LoadParameters(parameter1,*(uint32_t *)(parameter1 + 0xb4));
+      Task_Nothing(parameter1,*(uint32_t *)(parameter1 + 0xb4));
     }
   }
   return;

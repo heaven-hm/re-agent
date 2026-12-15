@@ -24,7 +24,7 @@ void MenuScreen_Activate(int32_t parameter1)
     *(uint32_t *)(parameter1 + 0x1a0) = 1;
     Task_GetName(stackArray_100,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_nUserData_0053b828,stackArray_100);
-    SymbolRegister_Int32(stackArray_80,parameter1 + 0x19c);
+    Script_RegisterInt2(stackArray_80,parameter1 + 0x19c);
   }
   return;
 }

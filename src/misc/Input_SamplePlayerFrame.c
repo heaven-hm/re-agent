@@ -23,7 +23,7 @@ void Input_SamplePlayerFrame(float *parameter1)
   int32_t integerValue4;
   float *floatPointer5;
 
-  integerValue3 = Config_GetActivePlayerProfileRecord();
+  integerValue3 = Profile_GetActive();
   floatPointer5 = parameter1;
   for (integerValue4 = 0x28; unsignedValue2 = globalData_00bc210c, integerValue4 != 0; integerValue4 = integerValue4 + -1) {
     *floatPointer5 = 0.0;
@@ -78,11 +78,11 @@ void Input_SamplePlayerFrame(float *parameter1)
   parameter1[0x10] = (float)integerValue3;
   integerValue3 = Game_CheatKeyDown(0x4a);
   parameter1[0x11] = (float)integerValue3;
-  integerValue3 = DEBUG_KEYSENABLEINVALID(0x9c);
+  integerValue3 = Game_CheatKeyPressed(0x9c);
   parameter1[0x12] = (float)integerValue3;
-  integerValue3 = DEBUG_KEYSENABLEINVALID(0x37);
+  integerValue3 = Game_CheatKeyPressed(0x37);
   parameter1[0x13] = (float)integerValue3;
-  integerValue3 = DEBUG_KEYSENABLEINVALID(0x21);
+  integerValue3 = Game_CheatKeyPressed(0x21);
   parameter1[0x21] = (float)integerValue3;
   return;
 }

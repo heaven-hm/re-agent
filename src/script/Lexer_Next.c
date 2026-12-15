@@ -271,8 +271,8 @@ label_004bfeee:
       parameter2 = (int32_t *)((int32_t)parameter2 + -1);
     } while (parameter2 != (int32_t *)0x0);
   }
-  if ((pointerValue4[3] == 5) && (integerValue9 = DynObj_FindSymbol(pointerValue4), integerValue9 != 0)) {
-    integerValue9 = DynObj_InsertHashItem(pointerValue4);
+  if ((pointerValue4[3] == 5) && (integerValue9 = Lexer_IsNumber(pointerValue4), integerValue9 != 0)) {
+    integerValue9 = Lexer_IsInteger(pointerValue4);
     if (integerValue9 != 0) {
       integerValue9 = Str_ToInt(pointerValue4[5]);
       pointerValue4[3] = 7;

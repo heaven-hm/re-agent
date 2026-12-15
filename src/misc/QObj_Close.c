@@ -19,10 +19,10 @@ void QObj_Close(void)
 {
   TaskType_Free(globalData_00548638);
   globalData_00548638 = 0x181;
-  QTask_InitContext(7);
-  QTask_InitContext(4);
-  QTask_InitContext(5);
-  QTask_InitContext(6);
-  QTask_InitContext(globalData_0054863a);
+  TaskEvent_Free(7);
+  TaskEvent_Free(4);
+  TaskEvent_Free(5);
+  TaskEvent_Free(6);
+  TaskEvent_Free(globalData_0054863a);
   return;
 }

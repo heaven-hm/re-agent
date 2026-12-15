@@ -38,7 +38,7 @@ void HumanPlayer_Use33Enter(int32_t parameter1,float parameter2)
       (double)stackFloatValue_18 * (*(double *)((int32_t)floatValue1 + 0x28) - stackDoubleValue_50) +
       (double)stackFloatValue_c * (*(double *)((int32_t)floatValue1 + 0x30) - (double)((uint64_t)(((uint64_t)(stackUnsignedValue_44) << 32) | ((uint64_t)(stackUnsignedValue_48) & 0xFFFFFFFFULL)))) <
       0.0) {
-    Mat33_PostRotateZ(stackArray_28,stackArray_28,0x40490fdb);
+    Matrix_RotateZ(stackArray_28,stackArray_28,0x40490fdb);
   }
   stackUnsignedValue_48 = *(uint32_t *)((int32_t)floatValue1 + 0x30);
   stackUnsignedValue_44 = *(uint32_t *)((int32_t)floatValue1 + 0x34);
@@ -55,9 +55,9 @@ void HumanPlayer_Use33Enter(int32_t parameter1,float parameter2)
   HumanView_ClearAngles(*(uint32_t *)((int32_t)floatValue1 + 0x4ec));
   HumanView_LockPitch(*(uint32_t *)((int32_t)floatValue1 + 0x4ec));
   Human_FreezeView(floatValue1);
-  Human_SetParent(floatValue1,unsignedValue2);
+  Human_SetPlatform(floatValue1,unsignedValue2);
   Human_SetExactMotion(floatValue1);
   *(uint8_t *)((int32_t)floatValue1 + 0x4d0) = 0;
-  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_Invoke21;
+  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_Use33Update;
   return;
 }

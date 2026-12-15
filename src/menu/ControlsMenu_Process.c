@@ -21,7 +21,7 @@ void ControlsMenu_Process(int32_t parameter1,uint32_t parameter2)
   uint32_t unsignedValue2;
   uint32_t *unsignedPointer3;
 
-  integerValue1 = Config_ValidatePassword();
+  integerValue1 = Config_GetActionCount();
   unsignedValue2 = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue2 & 0xffff])(parameter1,parameter2);
   *(uint32_t *)(parameter1 + 0x20) = 300;

@@ -19,8 +19,8 @@ bool AICombat_StandCloseCombat(uint32_t parameter1)
 {
   char characterValue1;
 
-  AnimSound_LoadParameters(parameter1,0xffffffff,string_Stand_CloseCombat_Trigger_00541a3c);
-  AI_WriteChannel(parameter1,9,0x3f800000);
-  characterValue1 = Locomotion_GetState(parameter1,0);
+  Debug_Log(parameter1,0xffffffff,string_Stand_CloseCombat_Trigger_00541a3c);
+  HumanAI_SetChannel(parameter1,9,0x3f800000);
+  characterValue1 = HumanAI_InPose(parameter1,0);
   return characterValue1 == '\0';
 }

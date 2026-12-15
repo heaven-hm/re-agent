@@ -25,7 +25,7 @@ void Guard_CombatStart(int32_t parameter1,int32_t parameter2)
   int32_t *pointerValue6;
 
   integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  *(CodePointer **)(parameter2 + 0x18) = Guard_CombatStand;
+  *(CodePointer **)(parameter2 + 0x18) = AICombatGuard_Stand;
   *(CodePointer **)(parameter2 + 0x20) = AICombat_End;
   *(uint32_t *)(parameter1 + 0x3dd0) = 0xffffffff;
   *(uint32_t *)(parameter1 + 0x3dd4) = *(uint32_t *)(parameter1 + 0x3d44);

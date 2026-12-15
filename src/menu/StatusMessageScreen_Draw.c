@@ -26,9 +26,9 @@ void StatusMessageScreen_Draw(int32_t parameter1)
 
   Game_Get();
   Game_Get();
-  integerValue2 = Display_GetActiveMode();
+  integerValue2 = Display_GetMode();
   integerValue2 = *(int32_t *)(integerValue2 + 4);
-  integerValue3 = Display_GetActiveMode();
+  integerValue3 = Display_GetMode();
   integerValue3 = *(int32_t *)(integerValue3 + 8);
   integerValue5 = 0;
   floatValue1 = (float)integerValue2 * 0.015625;

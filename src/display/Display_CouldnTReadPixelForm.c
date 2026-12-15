@@ -139,7 +139,7 @@ uint32_t Display_CouldnTReadPixelForm(int32_t parameter1)
       integerValue7 = (**(CodePointer **)(*globalData_005ca100 + 0x54))(globalData_005ca100,localValue_53c);
       if (integerValue7 != 0) {
         Game_DataSymbolLoad(stackArray_408,string_Couldn_t_read_pixel_format_005422c4);
-        unsignedValue4 = DDERR_GENERIC(integerValue7);
+        unsignedValue4 = DDraw_GetErrorString(integerValue7);
         Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_408,unsignedValue4);
         do {
                     // WARNING: Do nothing block with infinite loop

@@ -57,13 +57,13 @@ void GunShotEffect_Impact(uint32_t parameter1,int32_t *parameter2)
   }
   else {
     unsignedValue5 = BoneDynCubeObj_GetType();
-    characterValue4 = TaskType_IsDerivedFrom(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(*pointerValue2 + 0x1c)) & 0xFFFFULL))),unsignedValue5);
+    characterValue4 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(*pointerValue2 + 0x1c)) & 0xFFFFULL))),unsignedValue5);
     integerValue9 = (int32_t)characterValue4;
   }
   if ((codePointer3[1] != '\0') && (integerValue9 == 0)) {
     unsignedValue5 = Game_GetRandom(3);
     integerValue6 = Random_Int(unsignedValue5);
-    FX_DebrisSpawn(*parameter2 + 8,1,0,0,0x45000000,0,0,integerValue6 + 2,0,0,codePointer3 + 0x32,&globalData_00567c74,
+    Explosion_New(*parameter2 + 8,1,0,0,0x45000000,0,0,integerValue6 + 2,0,0,codePointer3 + 0x32,&globalData_00567c74,
                    0xffffffff,2,0x46a00000,parameter2 + 2,0x3f060a92,0x43aa0000,0x442a0000,0);
   }
   if ((*pointerValue2 != 0) &&
@@ -95,12 +95,12 @@ void GunShotEffect_Impact(uint32_t parameter1,int32_t *parameter2)
       stackIntegerValue_44 = integerValue9;
       unsignedValue5 = Game_GetWorld(globalData_0057be7c + 0x18,&stackIntegerValue_4c,&stackUnsignedValue_58,afStack_6c,0x48c80000,
                             0x1080000,0,0x3db60b61,0,2,0);
-      unsignedValue5 = Script_FormatString(unsignedValue5);
+      unsignedValue5 = Level_GetDynamic(unsignedValue5);
       unsignedValue5 = Particle2D_New(unsignedValue5);
       stackDoubleValue_30 = (double)(float)pointerValue2[0xe];
       stackDoubleValue_28 = (double)(float)pointerValue2[0xf];
       stackDoubleValue_20 = (double)(float)pointerValue2[0x10];
-      Vec3_Normalize(&stackDoubleValue_30);
+      Vec3d_Normalize(&stackDoubleValue_30);
       floatValue1 = afStack_6c[0] * 3.0;
       stackDoubleValue_30 = (double)(floatValue1 * (float)stackDoubleValue_30) + *(double *)(pointerValue2 + 2);
       stackDoubleValue_28 = (double)(floatValue1 * (float)stackDoubleValue_28) + *(double *)(pointerValue2 + 4);

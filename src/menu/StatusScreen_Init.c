@@ -25,14 +25,14 @@ void StatusScreen_Init(void)
   uint32_t *unsignedPointer4;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  globalData_005c8a74 = TaskType_Register(string_StatusScreen_00540d30,0x4f0,unsignedValue1);
+  globalData_005c8a74 = TaskType_New(string_StatusScreen_00540d30,0x4f0,unsignedValue1);
   globalData_00540b5c = QTask_UnableToAllocateEven(0x181);
-  QTask_RemoveEventCallback(globalData_005c8a74,0,StatusScreen_OnLoad);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c8a74) & 0xFFFFULL))),1,StatusScreen_OnEvent1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c8a74) & 0xFFFFULL))),2,StatusScreen_OnEvent2);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(StatusScreen_OnEvent3);
+  QTask_RemoveEventCallback(globalData_005c8a74,0,StatusScreen_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c8a74) & 0xFFFFULL))),1,StatusScreen_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c8a74) & 0xFFFFULL))),2,StatusScreen_Delete);
+  unsignedValue1 = Screen_GetDrawEvent(StatusScreen_Draw);
   QTask_TriggerEvent(globalData_005c8a74,unsignedValue1);
-  Script_RegisterNamespace(string_STATUSSCREEN_00540d04,string_LOCAL_screens_game_status_00540d14);
+  Alias_Set(string_STATUSSCREEN_00540d04,string_LOCAL_screens_game_status_00540d14);
   unsignedPointerPointer3 = &globalPointer_string_STATUSSCREEN_action_searchcab_sp_00540b70;
   unsignedPointer4 = &globalData_005c8a4c;
   for (integerValue2 = 10; integerValue2 != 0; integerValue2 = integerValue2 + -1) {

@@ -33,7 +33,7 @@ void Train_ParamsChanged(int32_t parameter1,char *parameter2)
     unsignedValue4 = 1;
   }
   *(uint32_t *)(parameter1 + 0x768) = *(uint32_t *)(parameter1 + 0x76c);
-  unsignedValue2 = DynObj_Missing(parameter1 + 0x780);
+  unsignedValue2 = VirModel_Find(parameter1 + 0x780);
   RigidDynCubeObj_SetModel(parameter1,unsignedValue2);
   Model_GetLocalPoint(afStack_18,parameter1,0);
   Model_GetLocalPoint(afStack_c,parameter1,1);
@@ -49,7 +49,7 @@ void Train_ParamsChanged(int32_t parameter1,char *parameter2)
   PhysicsObj_SetPhysType(parameter1,0);
   Vehicle_ResetControls(parameter1);
   Vehicle_DeleteParts(parameter1);
-  CarGun_ConstructPath(parameter1);
+  Vehicle_NewParts(parameter1);
   integerValue6 = *(int32_t *)(parameter1 + 0x14);
   if (*(int16_t *)(integerValue6 + 0x1c) != globalData_0057bcb8) {
     integerValue6 = parameter1;
@@ -77,6 +77,6 @@ void Train_ParamsChanged(int32_t parameter1,char *parameter2)
       unsignedPointer5 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
     } while (unsignedPointer5 != (uint32_t *)0x0);
   }
-  Script_Isexists(parameter1 + 0x890,parameter1);
+  VarString_Bind(parameter1 + 0x890,parameter1);
   return;
 }

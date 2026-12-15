@@ -91,7 +91,7 @@ void CarAI_Chase(int32_t parameter1)
     doublePointer5 = (double *)((int32_t)doublePointer5 + 4);
     doublePointerPointer9 = doublePointerPointer9 + 1;
   }
-  floatValue10 = (long double)WeaponType_GetConfig();
+  floatValue10 = (long double)Vec3d_YawAngle();
   floatValue2 = (float)floatValue10;
   if (floatValue10 <= (long double)0.17453294) {
     if (-0.17453294 <= floatValue2) {

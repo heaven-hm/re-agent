@@ -29,7 +29,7 @@ void MagicObj_Open(void)
   uint16_t extraOutputRegister;
 
   unsignedValue4 = RigidDynCubeObj_GetType(0,0);
-  unsignedValue3 = TaskType_Register(string_MagicObj_00548660,0x138,unsignedValue4);
+  unsignedValue3 = TaskType_New(string_MagicObj_00548660,0x138,unsignedValue4);
   _globalData_00548648 = ((uint32_t)(((uint64_t)(_globalData_0054864a) << 16) | ((uint64_t)(unsignedValue3) & 0xFFFFULL)));
   unsignedValue2 = QTask_UnableToAllocateEven(0);
   _globalData_00548648 = ((uint32_t)(((uint64_t)(unsignedValue2) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL)));
@@ -37,17 +37,17 @@ void MagicObj_Open(void)
   unsignedValue1 = _globalData_00548648;
   _globalData_00548648 = ((uint32_t)(((uint64_t)(unsignedValue2) << 24) | ((uint64_t)(_globalData_00548648) & 0xFFFFFFULL)));
   QTask_RemoveEventCallback(unsignedValue1 & 0xffff,4,0);
-  unsignedValue4 = RigidDynCubeObj_GetEvent2(MagicObj_ValidateVirModel);
+  unsignedValue4 = RigidDynCubeObj_GetEvent2(MagicObj_EnterHandler);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),unsignedValue4);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),1,MagicObj_Init);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),1,MagicObj_RunHandler);
   QTask_RemoveEventCallback
-            (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),0,PhysicsRigid_ProcessVirModelsnotavai);
-  unsignedValue4 = MagicObj_GetEventId(MagicObj_ParentTransform);
+            (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),0,MagicObj_CreateHandler);
+  unsignedValue4 = MagicObj_GetMoveEvent(MagicObj_MoveHandler);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),unsignedValue4);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),0xc,PhysicsMagicObj_Slot12);
-  unsignedValue4 = RigidDynCubeObj_GetEvent3(AIGraph_LoadParameters);
+  unsignedValue4 = RigidDynCubeObj_GetEvent3(Task_Nothing);
   QTask_RemoveEventCallback(_globalData_00548648 & 0xffff,unsignedValue4);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),2,VehiclePhysics_Invoke9);
-  TaskType_Set(string_TASKTYPE_MAGICOBJ_0054864c,_globalData_00548648 & 0xffff);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),2,VehiclePart_Delete);
+  Script_RegisterConstant(string_TASKTYPE_MAGICOBJ_0054864c,_globalData_00548648 & 0xffff);
   return;
 }

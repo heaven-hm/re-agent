@@ -20,12 +20,12 @@ void Qtask_Update(void)
   int32_t *pointerValue1;
 
   if (globalData_00a758a4 != 0) {
-    QTask_CleanupTypes(globalData_00a758a4);
+    Task_DeleteChildren(globalData_00a758a4);
   }
   pointerValue1 = &globalData_00a71890;
   do {
     if (*pointerValue1 != 0) {
-      Qtask_UpdateList(*pointerValue1);
+      TaskRef_Remove(*pointerValue1);
       *pointerValue1 = 0;
     }
     pointerValue1 = pointerValue1 + 1;

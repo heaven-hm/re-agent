@@ -19,10 +19,10 @@ void HumanPlayer_LoadParameters(void)
 {
   int32_t integerValue1;
 
-  integerValue1 = Qvm_Load(string_LOCAL_humanplayer_humanplayer_qs_00539188);
+  integerValue1 = Script_Load(string_LOCAL_humanplayer_humanplayer_qs_00539188);
   if (integerValue1 != 0) {
-    Qvm_Execute(integerValue1);
-    Qvm_Cleanup(integerValue1);
+    Script_Run(integerValue1);
+    Script_Free(integerValue1);
     return;
   }
   Error_Show(string_HumanPlayer_LoadParameters_Coul_00539150,string_LOCAL_humanplayer_humanplayer_qs_00539188

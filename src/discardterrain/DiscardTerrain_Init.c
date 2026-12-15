@@ -34,24 +34,24 @@ void DiscardTerrain_Init(void)
   uint8_t localValue_68 [96];
   uint8_t localValue_8 [8];
 
-  unsignedValue1 = EditorRigidObj_OnEvent(0,0);
-  unsignedValue1 = TaskType_Register(string_DiscardTerrain_0054f6d4,0x158,unsignedValue1);
+  unsignedValue1 = EditorRigidObj_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_DiscardTerrain_0054f6d4,0x158,unsignedValue1);
   globalData_00a8454c = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,DiscardTerrain_LoadParameters);
+  QTask_RemoveEventCallback(unsignedValue1,0,DiscardTerrain_Create);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),4,DiscardTerrain_Draw);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),0xf,DiscardTerrain_Visit);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),7,DiscardTerrain_GetInfo);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),2,VehiclePhysics_Invoke9);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),2,VehiclePart_Delete);
   unsignedValue1 = Param_GetTableEvent(DiscardTerrain_GetParams);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(DiscardTerrain_Setup);
+  unsignedValue1 = Param_GetChangedEvent(DiscardTerrain_Changed);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = DynCubeObj_GetMaskVisibleEvent(DiscardTerrain_Prepare);
+  unsignedValue1 = DynCubeObj_GetMaskVisibleEvent(DiscardTerrain_MaskVisible);
   QTask_RemoveEventCallback(globalData_00a8454c,unsignedValue1);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),0xb,DiscardTerrain_CollQuery);
   unsignedValue1 = World_GetEvent1(DiscardTerrain_WorldRemove);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = World_GetEvent0(DiscardTerrain_Process);
+  unsignedValue1 = World_GetEvent0(DiscardTerrain_WorldAdd);
   QTask_RemoveEventCallback(globalData_00a8454c,unsignedValue1);
   unsignedValue1 = QCube_GetNearClipEvent(0);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),unsignedValue1);
@@ -60,8 +60,8 @@ void DiscardTerrain_Init(void)
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8454c) & 0xFFFFULL))),10,0);
   globalData_00a84550 = ParamTable_New(2);
   unsignedValue1 = Param_ObjectPos(7,0);
-  Script_UndefinedParameterTy(globalData_00a84550,localValue_158,localValue_68,unsignedValue1);
+  ParamTable_Add(globalData_00a84550,localValue_158,localValue_68,unsignedValue1);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_00a84550,localValue_158,localValue_8,unsignedValue1);
+  ParamTable_Add(globalData_00a84550,localValue_158,localValue_8,unsignedValue1);
   return;
 }

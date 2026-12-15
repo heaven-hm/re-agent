@@ -17,7 +17,7 @@
 
 void LevelFlow_Changed(int32_t parameter1)
 {
-  Script_Isexists(parameter1 + 0x7c,parameter1);
-  Script_Isexists(parameter1 + 0xcc,parameter1);
+  VarString_Bind(parameter1 + 0x7c,parameter1);
+  VarString_Bind(parameter1 + 0xcc,parameter1);
   return;
 }

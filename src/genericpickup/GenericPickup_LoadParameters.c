@@ -20,7 +20,7 @@ void GenericPickup_LoadParameters(int32_t parameter1)
   uint32_t unsignedValue1;
 
   if ((*(char *)(parameter1 + 0x119) != '\0') && (*(char *)(parameter1 + 0x11a) != '\0')) {
-    Sound_EventTrigger(string_pickup_0053fdc8,0,0);
+    Sound_PlayDefined(string_pickup_0053fdc8,0,0);
     Sector_RemoveObject(parameter1);
     unsignedValue1 = Game_GetWorld(parameter1);
     DynCube_Remove(unsignedValue1);

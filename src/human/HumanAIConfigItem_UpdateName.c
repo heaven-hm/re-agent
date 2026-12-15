@@ -24,6 +24,6 @@ void HumanAIConfigItem_UpdateName(int32_t parameter1)
   unsignedValue1 = AIType_GetName(*(uint32_t *)(parameter1 + 0x24));
   unsignedValue2 = Config_GetDifficultyName(*(uint32_t *)(parameter1 + 0x20));
   Game_DataSymbolLoad(localValue_100,string_s_s_00538400,unsignedValue1,unsignedValue2);
-  AnimSound_LoadParameters(parameter1,localValue_100);
+  Debug_Log(parameter1,localValue_100);
   return;
 }

@@ -42,10 +42,10 @@ void HumanPlayer_SetWeaponAnim(int32_t parameter1,int32_t parameter2)
   *(int32_t *)(parameter1 + 0xd58) = parameter2;
   if (parameter2 == 0) {
     *(uint32_t *)(parameter1 + 0xd5c) = 0;
-    Collision_Reset(parameter1,0);
+    Human_StopWeaponAnim(parameter1,0);
     return;
   }
-  integerValue3 = Table_GetAt(parameter1 + 0x4c4,0);
+  integerValue3 = WeaponSlots_Get(parameter1 + 0x4c4,0);
   if (integerValue3 == 0) {
     return;
   }

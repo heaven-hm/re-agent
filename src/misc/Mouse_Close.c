@@ -26,6 +26,6 @@ void Mouse_Close(void)
     (**(CodePointer **)(*globalData_005c8e14 + 8))(globalData_005c8e14);
     globalData_005c8e14 = (int32_t *)0x0;
   }
-  FX_UnableToRemoveWinpro(Input_InitKeyboard);
+  AppMain_RemoveWinProcCallback(Mouse_WinProcCB);
   return;
 }

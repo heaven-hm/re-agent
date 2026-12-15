@@ -31,7 +31,7 @@ void HumanPlayer_WeaponReloadRun(int32_t parameter1,int32_t parameter2)
   uint8_t stackUnsignedValue_3;
 
   integerValue1 = *(int32_t *)(parameter2 + 0x4ec);
-  integerValue4 = Table_GetAt(parameter2 + 0x4c4,0);
+  integerValue4 = WeaponSlots_Get(parameter2 + 0x4c4,0);
   *(uint8_t *)(parameter2 + 0x4d0) = 0;
   stackIntegerValue_24 = parameter2;
   unsignedPointer7 = (uint32_t *)(integerValue1 + 0x208);

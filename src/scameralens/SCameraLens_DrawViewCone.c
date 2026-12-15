@@ -99,7 +99,7 @@ void SCameraLens_DrawViewCone(int32_t parameter1,uint32_t parameter2)
   if (*(char *)(localValue_29c + 0x170) != '\0') {
     return;
   }
-  WeaponType_UpdateAnim(&localValue_264,parameter1,1);
+  Model_GetPoint(&localValue_264,parameter1,1);
   localValue_264 = localValue_264 + *(double *)(parameter1 + 0x20);
   floatPointer6 = (float *)(parameter1 + 0x70);
   floatPointer9 = localValue_24c;
@@ -130,7 +130,7 @@ void SCameraLens_DrawViewCone(int32_t parameter1,uint32_t parameter2)
     localValue_2b8 = 0.0;
     localValue_2a8 = 0.0;
     localValue_2b0 = (double)(*(float *)(localValue_29c + 0x158) * 4096.0);
-    Mat33_FromEulerAngles(localValue_24c,localValue_2a0,localValue_298,localValue_2c4);
+    Matrix_SetEuler(localValue_24c,localValue_2a0,localValue_298,localValue_2c4);
     floatValue1 = localValue_24c[0] * (float)localValue_2b8 +
             localValue_24c[1] * (float)localValue_2b0 + localValue_24c[2] * (float)localValue_2a8;
     localValue_1b0 = (double)floatValue1;
@@ -158,7 +158,7 @@ void SCameraLens_DrawViewCone(int32_t parameter1,uint32_t parameter2)
       localValue_294 = localValue_190 - localValue_27c;
       localValue_28c = localValue_188 - localValue_274;
       localValue_284 = localValue_180 - localValue_26c;
-      Vec3_Normalize(&localValue_294);
+      Vec3d_Normalize(&localValue_294);
       localValue_28c = localValue_28c * 20.48;
       localValue_284 = localValue_284 * 20.48;
       localValue_27c = localValue_294 * 20.48 + localValue_190;

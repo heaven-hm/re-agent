@@ -27,10 +27,10 @@ void SectorObject_ClearRigidRefs(int32_t *parameter1)
       return;
     }
     unsignedValue3 = SectorObject_GetType();
-    characterValue2 = TaskType_IsDerivedFrom((int16_t)parameter1[7],unsignedValue3);
+    characterValue2 = TaskType_IsA((int16_t)parameter1[7],unsignedValue3);
     if (characterValue2 == '\0') {
       unsignedValue3 = RigidDynCubeObj_GetType();
-      characterValue2 = TaskType_IsDerivedFrom(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((int16_t)parameter1[7]) & 0xFFFFULL))),unsignedValue3);
+      characterValue2 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((int16_t)parameter1[7]) & 0xFFFFULL))),unsignedValue3);
       if (characterValue2 != '\0') {
         parameter1[0x37] = 0;
         if (parameter1[0x3a] != 0) {

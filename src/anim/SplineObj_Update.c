@@ -271,7 +271,7 @@ label_00501472:
       else {
         floatValue2 = *(float *)(parameter1 + 0x98);
       }
-      floatValue28 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),1);
+      floatValue28 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),1);
       DynCube_Add(globalData_00a44344,parameter1,parameter1 + 0xf8,(float)(floatValue28 * (long double)floatValue2));
       *(uint8_t *)(parameter1 + 0x1a0) = 1;
     }
@@ -291,7 +291,7 @@ label_00501472:
   }
   unsignedValue15 = 0;
   if ((characterValue4 != '*') && (characterValue4 != '\0')) {
-    integerValue11 = DynObj_Missing(codePointer1);
+    integerValue11 = VirModel_Find(codePointer1);
     if (integerValue11 == 0) {
       unsignedValue12 = 0xffffffff;
       codePointer26 = codePointer1;
@@ -325,8 +325,8 @@ label_00501472:
     }
   }
   if (*(char *)(parameter1 + 0x1a0) != '\0') {
-    floatValue28 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
-    WorldObject_CommitTransform
+    floatValue28 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+    DynCube_Move
               (*(uint32_t *)(parameter1 + 0x19c),parameter1,parameter1 + 0xf8,(float)floatValue28);
     unsignedValue15 = extraOutputRegister;
   }
@@ -359,7 +359,7 @@ label_00501472:
     else {
       unsignedValue14 = 1;
     }
-    SplineObjSegment_Setup_004E4530
+    SplineObjSegment_Setup
               (*(int32_t *)(parameter1 + 0xf0),integerValue8 + 0xf8,parameter1 + 0xf8,integerValue8 + 0x110,parameter1 + 0x110,
                unsignedValue14,((uint32_t)(((uint64_t)((int3)((uint32_t)*(uint32_t *)(parameter1 + 0x198) >> 8)) << 8) | ((uint64_t)(*(uint8_t *)(parameter1 + 0x1a4)) & 0xFFULL))),*(uint32_t *)(parameter1 + 0x198),
                *(uint32_t *)(integerValue5 + 0x20),parameter1 + 0x188);
@@ -374,7 +374,7 @@ label_00501472:
       else {
         unsignedValue14 = 1;
       }
-      SplineObjSegment_Setup_004E4530
+      SplineObjSegment_Setup
                 (*(int32_t *)(stackIntegerValue_64 + 0xf0),parameter1 + 0xf8,stackIntegerValue_64 + 0xf8,parameter1 + 0x110,
                  stackIntegerValue_64 + 0x110,unsignedValue14,
                  ((uint32_t)(((uint64_t)((int3)((uint32_t)*(uint32_t *)(stackIntegerValue_64 + 0x198) >> 8)) << 8) | ((uint64_t)(*(uint8_t *)(stackIntegerValue_64 + 0x1a4)) & 0xFFULL))),*(uint32_t *)(stackIntegerValue_64 + 0x198),
@@ -436,7 +436,7 @@ label_00501472:
            (float)((long double)*(double *)(stackIntegerValue_68 + 0x108) - (long double)*(double *)(stackIntegerValue_64 + 0x108)
                   );
       Vec3_ToAngles(afStack_38,&stackUnsignedValue_54,&stackUnsignedValue_58);
-      Mat33_FromEulerAngles(afStack_28,0,stackUnsignedValue_54,stackUnsignedValue_58);
+      Matrix_SetEuler(afStack_28,0,stackUnsignedValue_54,stackUnsignedValue_58);
       doublePointer21 = (double *)(stackIntegerValue_64 + 0xf8);
       unsignedPointer22 = &stackUnsignedValue_50;
       for (integerValue11 = 6; integerValue11 != 0; integerValue11 = integerValue11 + -1) {
@@ -467,7 +467,7 @@ label_00501472:
         else {
           unsignedValue14 = 1;
         }
-        SplineObjSegment_Setup_004E4530
+        SplineObjSegment_Setup
                   (*(uint32_t *)(stackIntegerValue_64 + 0xf0),integerValue11 + 0xf8,stackIntegerValue_64 + 0xf8,integerValue11 + 0x110,
                    stackIntegerValue_64 + 0x110,unsignedValue14,
                    ((uint32_t)(((uint64_t)((int3)((uint32_t)*(uint32_t *)(integerValue5 + 0x20) >> 8)) << 8) | ((uint64_t)(*(uint8_t *)(stackIntegerValue_64 + 0x1a4)) & 0xFFULL))),*(uint32_t *)(stackIntegerValue_64 + 0x198),
@@ -502,8 +502,8 @@ label_00501472:
         }
         unsignedValue15 = 0;
         if (characterValue4 != '\0') {
-          floatValue28 = (long double)Render_ComputeNormals(*(uint32_t *)(integerValue8 + 0x6c));
-          WorldObject_CommitTransform
+          floatValue28 = (long double)VirModel_GetRadius(*(uint32_t *)(integerValue8 + 0x6c));
+          DynCube_Move
                     (*(uint32_t *)(integerValue8 + 0x19c),integerValue8,integerValue8 + 0xf8,(float)floatValue28);
           unsignedValue15 = extraOutputRegister;
         }
@@ -515,7 +515,7 @@ label_00501472:
           else {
             unsignedValue14 = 1;
           }
-          SplineObjSegment_Setup_004E4530
+          SplineObjSegment_Setup
                     (*(uint32_t *)(integerValue8 + 0xf0),integerValue11 + 0xf8,integerValue8 + 0xf8,integerValue11 + 0x110,
                      integerValue8 + 0x110,unsignedValue14,
                      ((uint32_t)(((uint64_t)((int3)((uint32_t)*(uint32_t *)(integerValue5 + 0x20) >> 8)) << 8) | ((uint64_t)(*(uint8_t *)(integerValue8 + 0x1a4)) & 0xFFULL))),*(uint32_t *)(integerValue8 + 0x198),
@@ -550,7 +550,7 @@ label_00501472:
         else {
           unsignedValue14 = 1;
         }
-        SplineObjSegment_Setup_004E4530
+        SplineObjSegment_Setup
                   (*(uint32_t *)(stackIntegerValue_68 + 0xf0),integerValue8 + 0xf8,stackIntegerValue_68 + 0xf8,integerValue8 + 0x110,
                    floatPointer16,unsignedValue14,
                    ((uint32_t)(((uint64_t)((int3)((uint32_t)*(uint32_t *)(integerValue5 + 0x20) >> 8)) << 8) | ((uint64_t)(*(uint8_t *)(stackIntegerValue_68 + 0x1a4)) & 0xFFULL))),*(uint32_t *)(stackIntegerValue_68 + 0x198),
@@ -566,7 +566,7 @@ label_00501472:
         else {
           unsignedValue14 = 1;
         }
-        SplineObjSegment_Setup_004E4530
+        SplineObjSegment_Setup
                   (*(int32_t *)(integerValue8 + 0xf0),stackIntegerValue_68 + 0xf8,integerValue8 + 0xf8,floatPointer16,integerValue8 + 0x110,unsignedValue14
                    ,((uint32_t)(((uint64_t)((int3)((uint32_t)*(uint32_t *)(integerValue8 + 0x198) >> 8)) << 8) | ((uint64_t)(*(uint8_t *)(integerValue8 + 0x1a4)) & 0xFFULL))),*(uint32_t *)(integerValue8 + 0x198),
                    *(uint32_t *)(integerValue5 + 0x20),integerValue8 + 0x188);
@@ -595,6 +595,6 @@ label_00501472:
     *(uint32_t *)(integerValue8 + 0xb8) = *(uint32_t *)(integerValue5 + 0x60);
     *(uint32_t *)(integerValue8 + 0xbc) = *(uint32_t *)(integerValue5 + 100);
   }
-  Physics_EvaluateAreaCriteria(parameter1);
+  SplineObjWaypoint_UpdateAttach(parameter1);
   return;
 }

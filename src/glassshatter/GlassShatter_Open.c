@@ -32,7 +32,7 @@ void GlassShatter_Open(void)
     floatValue3 = (long double)Random_Float(&globalData_0057c230);
     floatValue4 = (long double)Random_Float(&globalData_0057c230);
     floatValue5 = (long double)Random_Float(&globalData_0057c230);
-    Mat33_FromEulerAngles
+    Matrix_SetEuler
               (unsignedPointer2,(float)localValue_10 * (float)(floatValue3 * (long double)40.0 - (long double)20.0) *
                       0.0011111111,
                (float)localValue_10 * (float)(floatValue4 * (long double)40.0 - (long double)20.0) * 0.0011111111,
@@ -42,9 +42,9 @@ void GlassShatter_Open(void)
     localValue_10 = localValue_10 + 1;
   } while ((int32_t)unsignedPointer2 < 0x57c730);
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_333_333_333_GlassShatter_0053c8f0 + 0xc,0x2b048,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_333_333_333_GlassShatter_0053c8f0 + 0xc,0x2b048,unsignedValue1);
   globalData_0057c240 = (uint16_t)unsignedValue1;
-  QTask_TriggerEvent(unsignedValue1,1,GlassShatter_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c240) & 0xFFFFULL))),2,DoorCabinet_InvokeFindType);
+  QTask_TriggerEvent(unsignedValue1,1,GlassShatter_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c240) & 0xFFFFULL))),2,GlassShatter_Delete);
   return;
 }

@@ -24,7 +24,7 @@ void Graph_EdgePoint(double *parameter1,int32_t parameter2,double *parameter3,do
   int32_t integerValue5;
 
   doubleValue1 = (double)(*(float *)(parameter2 + 0x24) * 4096.0);
-  characterValue4 = Vec3_IsZero(parameter4);
+  characterValue4 = Vec3d_IsZero(parameter4);
   if (characterValue4 == '\0') {
     if ((doubleValue1 < *parameter4) || (*parameter4 < -doubleValue1)) {
       doubleValue2 = doubleValue1 / *parameter4;

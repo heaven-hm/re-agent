@@ -67,7 +67,7 @@ void Missile_Run(int32_t parameter1)
   }
   Missile_Move(parameter1);
   Missile_UpdateSound(parameter1);
-  VehicleChild_Dispatch(parameter1);
+  Vehicle_RunParts(parameter1);
   unsignedPointer7 = *(uint32_t **)(parameter1 + 8);
   if ((*unsignedPointer7 != 0) && (unsignedPointer7 != (uint32_t *)0x0)) {
     do {
@@ -126,7 +126,7 @@ void Missile_Run(int32_t parameter1)
   stackUnsignedValue_94 = 0xc0c80000;
   unsignedValue5 = Game_GetWorld(stackArray_70,stackArray_88,1,&stackUnsignedValue_98,0xc,stackArray_90,0xffffffff);
   Coll_DropPoints(unsignedValue5);
-  FX_SmokeEmit(stackArray_88,1,1,0x40a00000,0x46200000,0x45e00000,0x45c00000,10,5,stackArray_70,
+  Explosion_Spawn(stackArray_88,1,1,0x40a00000,0x46200000,0x45e00000,0x45c00000,10,5,stackArray_70,
                string_1009_01_1_0053bc88,string_explo_03_l_0053bc94,0x15,2,0x47c80000,
                *(uint32_t *)(parameter1 + 0x894));
   QTask_FindType(parameter1);

@@ -20,15 +20,15 @@ void M203_DeleteHandler(int32_t parameter1)
   uint32_t unsignedValue1;
 
   unsignedValue1 = Game_GetCutsceneList(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
+  QTaskList_Remove(unsignedValue1);
   unsignedValue1 = Game_GetWorld(parameter1);
   DynCube_Remove(unsignedValue1);
   if (*(int32_t *)(parameter1 + 0x114) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x114));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x114));
     *(uint32_t *)(parameter1 + 0x114) = 0;
   }
   if (*(int32_t *)(parameter1 + 0x118) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x118));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x118));
     *(uint32_t *)(parameter1 + 0x118) = 0;
   }
   return;

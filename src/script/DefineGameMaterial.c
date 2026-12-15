@@ -34,15 +34,15 @@ void DefineGameMaterial(int32_t *parameter1,uint32_t parameter2,uint32_t paramet
   integerValue4 = globalData_0053851c * 0x268;
   (&globalData_00569474)[integerValue4] = 1;
   Script_GetArgString(parameter3,0,integerValue4 + 0x569230,0x20);
-  floatValue10 = (long double)Profile_ValueSet(unsignedValue1,1);
+  floatValue10 = (long double)Script_GetArgReal(unsignedValue1,1);
   *(float *)(globalData_0053851c * 0x268 + 0x569250) = (float)floatValue10;
-  floatValue10 = (long double)Profile_ValueSet(unsignedValue1,2);
+  floatValue10 = (long double)Script_GetArgReal(unsignedValue1,2);
   *(float *)(globalData_0053851c * 0x268 + 0x569254) = (float)floatValue10;
-  floatValue10 = (long double)Profile_ValueSet(unsignedValue1,3);
+  floatValue10 = (long double)Script_GetArgReal(unsignedValue1,3);
   *(float *)(globalData_0053851c * 0x268 + 0x569258) = (float)floatValue10;
-  unsignedValue2 = Script_GetArg(unsignedValue1,4);
+  unsignedValue2 = Script_GetArgInt(unsignedValue1,4);
   *(uint8_t *)(globalData_0053851c * 0x268 + 0x56925c) = unsignedValue2;
-  floatValue10 = (long double)Profile_ValueSet(unsignedValue1,5);
+  floatValue10 = (long double)Script_GetArgReal(unsignedValue1,5);
   integerValue4 = globalData_0053851c;
   integerValue6 = 0;
   *(float *)(globalData_0053851c * 0x268 + 0x569260) = (float)floatValue10;
@@ -74,7 +74,7 @@ void DefineGameMaterial(int32_t *parameter1,uint32_t parameter2,uint32_t paramet
   } while (integerValue4 < 0x40);
   integerValue7 = integerValue8 + 2;
   integerValue4 = globalData_0053851c * 0x268;
-  unsignedValue3 = Script_GetArg(unsignedValue1,integerValue8 + 1);
+  unsignedValue3 = Script_GetArgInt(unsignedValue1,integerValue8 + 1);
   *(uint16_t *)(integerValue4 + 0x569464) = unsignedValue3;
   unsignedValue5 = _globalData_00538518 & 0xff;
   (&globalData_00569468)[integerValue6 * 0x9a] = 0;
@@ -92,7 +92,7 @@ void DefineGameMaterial(int32_t *parameter1,uint32_t parameter2,uint32_t paramet
   }
   integerValue4 = globalData_0053851c;
   integerValue6 = globalData_0053851c * 0x268;
-  unsignedValue3 = Script_GetArg(unsignedValue1,integerValue7);
+  unsignedValue3 = Script_GetArgInt(unsignedValue1,integerValue7);
   *(uint16_t *)(integerValue6 + 0x56946c) = unsignedValue3;
   unsignedValue5 = _globalData_00538518 & 0xff;
   (&globalData_00569470)[integerValue4 * 0x9a] = 0;

@@ -45,7 +45,7 @@ void ListBox_Draw(int32_t parameter1)
     stackFloatValue_8c = 0.0;
   }
   unsignedValue3 = MenuWindow_GetType();
-  integerValue4 = StatusScreen_GetEvent_004E7530();
+  integerValue4 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue3 + integerValue4 * 0x180])(parameter1);
   integerValue4 = *(int32_t *)(integerValue7 + 0x28);
   integerValue5 = *(int32_t *)(parameter1 + 0x20) + 2;
@@ -56,10 +56,10 @@ void ListBox_Draw(int32_t parameter1)
   *(int32_t *)(integerValue6 + 0x24) = integerValue12;
   *(int32_t *)(integerValue6 + 0x20) = integerValue4 + integerValue5 + 2 + integerValue7;
   integerValue7 = *(int32_t *)(parameter1 + 0xd4);
-  integerValue6 = StatusScreen_GetEvent_004E7530();
+  integerValue6 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[integerValue6 * 0x180 + (uint32_t)*(uint16_t *)(integerValue7 + 0x1c)])(integerValue7);
   integerValue7 = *(int32_t *)(parameter1 + 0xd8);
-  integerValue6 = StatusScreen_GetEvent_004E7530();
+  integerValue6 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[integerValue6 * 0x180 + (uint32_t)*(uint16_t *)(integerValue7 + 0x1c)])(integerValue7);
   if ((*(int32_t *)(parameter1 + 0xbe0) != 0) &&
      (pointerValue2 = *(int32_t **)(parameter1 + 0xbf4), pointerValue2 != (int32_t *)0x0)) {
@@ -149,9 +149,9 @@ void ListBox_Draw(int32_t parameter1)
     integerValue10 = Text_GetWidth(pointerValue2);
     integerValue4 = *(int32_t *)(parameter1 + 0x28);
     integerValue5 = *(int32_t *)(parameter1 + 0x20);
-    integerValue12 = Display_GetActiveMode();
+    integerValue12 = Display_GetMode();
     integerValue12 = *(int32_t *)(integerValue12 + 4);
-    integerValue11 = Display_GetActiveMode();
+    integerValue11 = Display_GetMode();
     integerValue11 = *(int32_t *)(integerValue11 + 8);
     pointerValue2[5] = 0;
     pointerValue2[7] = 0;

@@ -20,7 +20,7 @@ void HumanCamera_Close(void)
   char *codePointer1;
   uint16_t extraOutputRegister;
 
-  QTask_InitContext(globalData_00540992);
+  TaskEvent_Free(globalData_00540992);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00540990) & 0xFFFFULL))));
   codePointer1 = &globalData_005c118d;
   do {

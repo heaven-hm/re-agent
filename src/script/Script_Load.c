@@ -69,7 +69,7 @@ char * Script_Load(char *parameter1)
       if (integerValue2 == 0) {
         return (char *)0x0;
       }
-      localValue_11c = Qvm_Load_004BD220(localValue_100,0,0);
+      localValue_11c = Script_Load(localValue_100,0,0);
       if (localValue_11c == 0) {
         return (char *)0x0;
       }
@@ -80,7 +80,7 @@ char * Script_Load(char *parameter1)
       Resource_GetTime(localValue_108,localValue_100);
       Resource_GetTime(localValue_110,parameter1);
       integerValue2 = Resource_CompareTime(localValue_108,localValue_110);
-      if ((-1 < integerValue2) && (localValue_11c = Qvm_Load_004BD220(localValue_100,0,0), localValue_11c != 0))
+      if ((-1 < integerValue2) && (localValue_11c = Script_Load(localValue_100,0,0), localValue_11c != 0))
       goto label_004b81e9;
     }
   }
@@ -165,19 +165,19 @@ label_004b81e9:
     *(uint8_t *)(unsignedPointer3 + 1) = globalData_0054728c;
     QScript_Cleanup(localValue_100);
     QScript_Cleanup(localValue_80);
-    integerValue2 = QScript_ParseAndAssemble(localValue_80,codePointer4);
+    integerValue2 = QscGen_Compile(localValue_80,codePointer4);
     if (integerValue2 != 0) {
-      Qvm_Cleanup(codePointer4);
+      Script_Free(codePointer4);
       Script_Error(string_An_error_occured_when_compiling_f_00547240,parameter1);
       return (char *)0x0;
     }
-    integerValue2 = QScript_Assemble(localValue_100,localValue_80);
+    integerValue2 = QvmAsm_Assemble(localValue_100,localValue_80);
     if (integerValue2 != 0) {
       Script_Error(string_An_error_occured_when_compiling_f_00547240,parameter1);
       return codePointer4;
     }
     QScript_Cleanup(localValue_80);
-    Qvm_Cleanup(codePointer4);
+    Script_Free(codePointer4);
     codePointer4 = (char *)Mem_Alloc(0x94,4);
     codePointer7 = codePointer4;
     for (integerValue2 = 0x25; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
@@ -187,7 +187,7 @@ label_004b81e9:
       codePointer7[3] = '\0';
       codePointer7 = codePointer7 + 4;
     }
-    localValue_11c = Qvm_Load_004BD220(localValue_100,0,0);
+    localValue_11c = Script_Load(localValue_100,0,0);
     if (localValue_11c == 0) {
       Script_Error(string_Failed_to_load_QVM_file_s_0054726c,localValue_100);
       Mem_Free(codePointer4);

@@ -84,7 +84,7 @@ void DynCube_Ascend(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,i
     if ((*(char *)(integerValue8 + 0x30) == '\0') && (integerValue3 == 0)) {
       integerValue3 = *(int32_t *)(*(int32_t *)(integerValue4 + 0xc + integerValue2 * 4) + 0x3c);
       if (integerValue3 != 0) {
-        DynCubeObj_Action(integerValue3);
+        CellMask_Free(integerValue3);
       }
       integerValue3 = *(int32_t *)(*(int32_t *)(integerValue7 + 0xd14) + *(int32_t *)(integerValue4 + 0xc + integerValue2 * 4));
       integerValue8 = *(int32_t *)(integerValue7 + 0xd08) + -1;

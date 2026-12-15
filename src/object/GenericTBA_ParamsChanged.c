@@ -30,7 +30,7 @@ void GenericTBA_ParamsChanged(int32_t parameter1,uint32_t parameter2)
 
   integerValue2 = StatusScreen_Get();
   unsignedValue3 = Param_GetChangedEvent();
-  unsignedValue4 = FX_TrailUpdate();
+  unsignedValue4 = ExplodeObject_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (unsignedValue4 & 0xffff)])(parameter1,parameter2);
   integerValue9 = 0;
   *(uint32_t *)(parameter1 + 0x254) = 0;
@@ -64,6 +64,6 @@ label_0044828b:
       unsignedPointer5 = unsignedPointer5 + 1;
     } while (integerValue9 < 10);
   }
-  Script_Isexists(parameter1 + 600,parameter1);
+  VarString_Bind(parameter1 + 600,parameter1);
   return;
 }

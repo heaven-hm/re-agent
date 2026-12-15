@@ -48,7 +48,7 @@ LRESULT AppMain_WinProc(HWND parameter1,uint32_t parameter2,WPARAM parameter3,LP
       if (parameter2 == 2) {
         globalData_005c8de8 = 0;
         ShowCursor(1);
-        QTask_DispatchEvent();
+        Game_Shutdown();
         PostQuitMessage(0);
         return 0;
       }

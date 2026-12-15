@@ -20,7 +20,7 @@ void Viewport_Delete(int32_t parameter1)
   QTaskList_Free(*(uint32_t *)(parameter1 + 0xc4));
   globalData_00a5ec60 = globalData_00a5ec60 + -1;
   if (globalData_00a5ec60 == 0) {
-    AnimSound_LoadParameters();
+    Debug_Log();
   }
   Scene_Free(parameter1 + 0x54);
   ViewSlot_Free(*(uint32_t *)(parameter1 + 0xac));

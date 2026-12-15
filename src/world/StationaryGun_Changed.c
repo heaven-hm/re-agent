@@ -24,7 +24,7 @@ void StationaryGun_Changed(int32_t parameter1)
   uint32_t *unsignedPointer5;
   long double floatValue6;
 
-  unsignedValue2 = DynObj_Missing(parameter1 + 0x1b0);
+  unsignedValue2 = VirModel_Find(parameter1 + 0x1b0);
   RigidDynCubeObj_SetModel(parameter1,unsignedValue2);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
@@ -43,9 +43,9 @@ void StationaryGun_Changed(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue6 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue2 = Game_GetWorld(parameter1,parameter1 + 0xf0,(float)(floatValue6 * (long double)floatValue1));
-  WorldObject_CommitTransform(unsignedValue2);
+  DynCube_Move(unsignedValue2);
   unsignedPointer4 = (uint32_t *)(parameter1 + 0x108);
   unsignedPointer5 = (uint32_t *)(parameter1 + 0x70);
   for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
@@ -64,12 +64,12 @@ void StationaryGun_Changed(int32_t parameter1)
   *(uint8_t *)(parameter1 + 0x21c) = 0;
   WeaponSlots_Init(parameter1 + 0x20c);
   Weapon_DeleteAll(parameter1);
-  Qhash_Init(1);
+  Mem_PushMode(1);
   unsignedValue2 = Script_EvalExpr(parameter1 + 0x1c0);
-  Qhash_Reset();
+  Mem_PopMode();
   integerValue3 = WeaponType_Find(unsignedValue2);
   if (integerValue3 != 0) {
-    Weapon_EntityCreate(parameter1,0,unsignedValue2,*(uint32_t *)(parameter1 + 0x1ec),0);
+    Gun_New(parameter1,0,unsignedValue2,*(uint32_t *)(parameter1 + 0x1ec),0);
     WeaponSlots_SelectNext(parameter1,parameter1 + 0x20c,0);
     StationaryGun_Aim(parameter1,parameter1 + 0x70);
   }

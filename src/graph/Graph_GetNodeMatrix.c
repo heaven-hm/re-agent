@@ -40,7 +40,7 @@ void Graph_GetNodeMatrix(float *parameter1,int32_t parameter2,char parameter3)
     parameter1[9] = 0.0;
   }
   else {
-    Mat33_RotateZ(parameter1,*(uint32_t *)(parameter2 + 0x20));
+    Matrix_SetRotZ(parameter1,*(uint32_t *)(parameter2 + 0x20));
   }
   if (*(char *)(*(int32_t *)(parameter2 + 0x134) + 100) != '\0') {
     integerValue1 = *(int32_t *)(*(int32_t *)(parameter2 + 0x134) + 0x14);

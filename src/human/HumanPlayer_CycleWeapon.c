@@ -26,7 +26,7 @@ void HumanPlayer_CycleWeapon(int32_t parameter1,int32_t parameter2)
 
   integerValue1 = parameter1;
   integerValue4 = 0;
-  integerValue2 = Table_GetAt(parameter1 + 0x4c4,0);
+  integerValue2 = WeaponSlots_Get(parameter1 + 0x4c4,0);
   if (integerValue2 == 0) {
     parameter1 = -1;
   }
@@ -61,7 +61,7 @@ label_0040f805:
         }
         localValue_8 = (&globalData_0056df1c)[*(int32_t *)(integerValue1 + 0xd48)];
         integerValue5 = Task_FindWeapon(integerValue1,localValue_8);
-      } while ((integerValue5 == 0) || (integerValue5 = HumanPlayer_PlayFootstep(integerValue5), integerValue5 == 0));
+      } while ((integerValue5 == 0) || (integerValue5 = Weapon_HasAmmo(integerValue5), integerValue5 == 0));
     }
     else {
       pointerValue3 = (int32_t *)Weapon_GetType(*(int32_t *)(integerValue1 + 0xde4));
@@ -74,7 +74,7 @@ label_0040f82d:
   localValue_8 = (int32_t)(int64_t)ROUND(*(float *)(integerValue1 + 0x1e4));
   integerValue2 = Task_FindWeapon(integerValue1,localValue_8);
   if (integerValue2 != 0) {
-    integerValue2 = HumanPlayer_PlayFootstep(integerValue2);
+    integerValue2 = Weapon_HasAmmo(integerValue2);
     if (integerValue2 == 0) {
       localValue_8 = -1;
     }

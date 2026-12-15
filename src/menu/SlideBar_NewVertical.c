@@ -20,7 +20,7 @@ void SlideBar_NewVertical(uint32_t parameter1,uint32_t parameter2)
   uint16_t unsignedValue1;
   int32_t integerValue2;
 
-  integerValue2 = Object_Create(parameter1,globalData_0053b6bc,parameter2);
+  integerValue2 = Task_New(parameter1,globalData_0053b6bc,parameter2);
   *(uint32_t *)(integerValue2 + 0x54) = igi_subpiece32((const void *)&(string_slidevert_0053b6f0), 0);
   *(uint32_t *)(integerValue2 + 0x58) = igi_subpiece32((const void *)&(string_slidevert_0053b6f0), 4);
   unsignedValue1 = igi_subpiece16((const void *)&(string_slidevert_0053b6f0), 8);

@@ -20,12 +20,12 @@ void Task_ShutdownSystem(void)
   uint16_t extraOutputRegister;
 
   Pool_Free(&globalData_00567c38);
-  QTask_InitContext(0);
-  QTask_InitContext(1);
-  QTask_InitContext(2);
-  QTask_InitContext(3);
+  TaskEvent_Free(0);
+  TaskEvent_Free(1);
+  TaskEvent_Free(2);
+  TaskEvent_Free(3);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f928) & 0xFFFFULL))));
-  QTask_Action();
-  QTask_OnTick();
+  TaskType_WarnLeaks();
+  TaskEvent_WarnLeaks();
   return;
 }

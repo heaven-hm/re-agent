@@ -484,7 +484,7 @@ label_00521ea0:
                         parameter2 = *(double **)(integerValue15 + 0x24);
                       }
                     }
-                    Light_SampleLightmap();
+                    Hemicube_DrawTriangle();
                   }
                 }
 label_00523080:

@@ -20,6 +20,6 @@ void PatrolPathCommand_Changed(int32_t parameter1)
   if ((*(int32_t *)(parameter1 + 0x20) < -1) || (8 < *(int32_t *)(parameter1 + 0x20))) {
     *(uint32_t *)(parameter1 + 0x20) = 0xffffffff;
   }
-  PatrolPathCommand_Update(parameter1);
+  PatrolPathCommand_SetName(parameter1);
   return;
 }

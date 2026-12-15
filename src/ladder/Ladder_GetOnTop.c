@@ -37,7 +37,7 @@ void Ladder_GetOnTop(int32_t parameter1,int32_t parameter2)
     integerValue4 = *(int32_t *)(&globalData_00538c18 + *(int32_t *)(parameter2 + 0xd8c) * 4);
     *(uint32_t *)(parameter2 + 0xd8c) = (*(int32_t *)(parameter2 + 0xd8c) + 1U) % 0xc;
     Game_DataSymbolLoad(stackArray_20,string_walk_ladder_d_00538db4,integerValue4 + 1);
-    unsignedValue3 = Script_FormatString(stackArray_20);
+    unsignedValue3 = Level_GetDynamic(stackArray_20);
     integerValue4 = Sound_Play(unsignedValue3);
     if (integerValue4 != 0) {
       Sound_SetPos(integerValue4,parameter2 + 0x20);
@@ -49,7 +49,7 @@ void Ladder_GetOnTop(int32_t parameter1,int32_t parameter2)
     stackUnsignedValue_2c = DynCubeObj_GetPosition(parameter2);
     stackIntegerValue_28 = parameter2;
     stackIntegerValue_24 = parameter2;
-    AI_EventBroadcast(&stackUnsignedValue_3c);
+    HumanAI_Broadcast(&stackUnsignedValue_3c);
   }
   if ((unsignedValue1 & 1) != 0) {
     *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);

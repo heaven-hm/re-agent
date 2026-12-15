@@ -108,9 +108,9 @@ void Wheel_Move(int32_t parameter1,uint32_t *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue11 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue11 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue4 = Game_GetWorld(parameter1,&stackDoubleValue_18,(float)(floatValue11 * (long double)floatValue1));
-  WorldObject_CommitTransform(unsignedValue4);
+  DynCube_Move(unsignedValue4);
   Matrix_RotateEuler(&stackFloatValue_80,parameter1 + 0x108,*(uint32_t *)(parameter1 + 0x140),0,
                      *(uint32_t *)(parameter1 + 0x144));
   floatPointer2 = (float *)parameter2[1];

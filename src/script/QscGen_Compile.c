@@ -70,7 +70,7 @@ int32_t QscGen_Compile(uint32_t parameter1,int32_t parameter2)
     integerValue7 = integerValue7 + 1;
   } while ((int32_t)unsignedPointer6 < 0xa442b4);
   globalData_00a965a8 = 0;
-  Script_BufInit(localValue_830,localValue_850,localValue_800,0x800);
+  Lexer_Init(localValue_830,localValue_850,localValue_800,0x800);
   Reader_InitMem(localValue_850,*(uint32_t *)(parameter2 + 0x80),*(uint32_t *)(parameter2 + 0x84));
   integerValue7 = QFile_ReadWrite(parameter1,&globalData_00538354);
   if (integerValue7 == 0) {
@@ -82,7 +82,7 @@ int32_t QscGen_Compile(uint32_t parameter1,int32_t parameter2)
       localValue_864 = 0;
       integerValue3 = Lexer_Next(localValue_830,localValue_828);
       if (integerValue3 == 0) break;
-      integerValue3 = Sys_UnexpectedEndOfFile(localValue_830,&localValue_864);
+      integerValue3 = Parse_Block(localValue_830,&localValue_864);
       if (integerValue3 == 0) {
         globalData_00a442c8 = globalData_00a442c8 + 1;
         break;

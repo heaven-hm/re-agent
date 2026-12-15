@@ -31,9 +31,9 @@ void ToggleBox_Layout(int32_t parameter1)
     integerValue3 = MenuExpr_Eval(parameter1 + 0xac,parameter1);
     *(uint32_t *)(parameter1 + 0xa4) = (uint32_t)(integerValue3 != 0);
   }
-  unsignedValue4 = Menu_LocalSS(unsignedValue5,&globalPointer_globalData_0053b688);
+  unsignedValue4 = MenuManager_GetString(unsignedValue5,&globalPointer_globalData_0053b688);
   Text_SetString(*(uint32_t *)(parameter1 + 0x9c),unsignedValue4);
-  unsignedValue5 = Menu_LocalSS(unsignedValue5,&globalData_0053b684);
+  unsignedValue5 = MenuManager_GetString(unsignedValue5,&globalData_0053b684);
   Text_SetString(*(uint32_t *)(parameter1 + 0xa0),unsignedValue5);
   unsignedPointer7 = *(uint32_t **)(parameter1 + 8);
   if ((*unsignedPointer7 != 0) && (unsignedPointer7 != (uint32_t *)0x0)) {

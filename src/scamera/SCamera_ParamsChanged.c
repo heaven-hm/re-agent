@@ -24,7 +24,7 @@ void SCamera_ParamsChanged(int32_t parameter1,char *parameter2)
   uint32_t *unsignedPointer5;
   long double floatValue6;
 
-  unsignedValue3 = DynObj_Missing(parameter1 + 0x10c);
+  unsignedValue3 = VirModel_Find(parameter1 + 0x10c);
   RigidDynCubeObj_SetModel(parameter1,unsignedValue3);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
@@ -43,14 +43,14 @@ void SCamera_ParamsChanged(int32_t parameter1,char *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue6 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
-  WorldObject_CommitTransform
+  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  DynCube_Move
             (*(uint32_t *)(parameter1 + 0x68),parameter1,parameter1 + 0xf0,(float)(floatValue6 * (long double)floatValue1))
   ;
   unsignedValue3 = DynCubeObj_GetPosition(parameter1);
   Sector_MoveObject(*(uint32_t *)(parameter1 + 0x68),parameter1,unsignedValue3);
-  Mat33_RotateZ(parameter1 + 0x70,*(uint32_t *)(parameter1 + 0x108));
-  Script_Isexists(parameter1 + 0x174,parameter1);
+  Matrix_SetRotZ(parameter1 + 0x70,*(uint32_t *)(parameter1 + 0x108));
+  VarString_Bind(parameter1 + 0x174,parameter1);
   if ((((parameter2 == (char *)0x0) || (*parameter2 == '\0')) &&
       (unsignedPointer5 = *(uint32_t **)(parameter1 + 8), *unsignedPointer5 != 0)) && (unsignedPointer5 != (uint32_t *)0x0)) {
     do {

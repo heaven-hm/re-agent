@@ -21,7 +21,7 @@ void OffscreenBuffer_InitQVertex(void)
 
   unsignedValue1 = Offscreen_GetMode(globalData_00a84a54,OffscreenBuffer_QVertexStrip);
   RenderMode_SetMethod(unsignedValue1);
-  unsignedValue1 = Offscreen_GetMode(globalData_0054e890,AnimSpline_InvokeOffscreenbuffersprit);
+  unsignedValue1 = Offscreen_GetMode(globalData_0054e890,OffscreenBufferSprite_Draw);
   RenderMode_SetMethod(unsignedValue1);
   return;
 }

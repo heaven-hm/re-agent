@@ -29,16 +29,16 @@ void TypeWriterBox_Init(void)
   uint8_t localValue_5c [92];
 
   unsignedValue1 = MenuWindow_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_TypeWriterBox_0053b540,0x88,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_TypeWriterBox_0053b540,0x88,unsignedValue1);
   globalData_00539c40 = (uint16_t)unsignedValue1;
   QTask_TriggerEvent(unsignedValue1,1,TypeWriterBox_Run);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(TypeWriterBox_LoadParameters);
+  unsignedValue1 = Screen_GetDrawEvent(TypeWriterBox_LoadParameters);
   QTask_TriggerEvent(globalData_00539c40,unsignedValue1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539c40) & 0xFFFFULL))),2,TypeWriterBox_Setup);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539c40) & 0xFFFFULL))),2,TypeWriterBox_Delete);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539c40) & 0xFFFFULL))),0,TypeWriterBox_Create);
   unsignedValue1 = Param_GetTableEvent(TypeWriterBox_GetParams);
   QTask_RemoveEventCallback(globalData_00539c40,unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(TypeWriterBox_Process);
+  unsignedValue1 = Param_GetChangedEvent(TypeWriterBox_Changed);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539c40) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = MenuWindow_GetLoadEvent(TypeWriterBox_Update);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539c40) & 0xFFFFULL))),unsignedValue1);
@@ -46,14 +46,14 @@ void TypeWriterBox_Init(void)
   QTask_TriggerEvent(globalData_00539c40,unsignedValue1);
   unsignedValue1 = Level_GetActivateEvent(TypeWriterBox_Activate);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539c40) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Level_GetDeactivateEvent(MenuUI_ProcessTextBox);
+  unsignedValue1 = Level_GetDeactivateEvent(TypeWriterBox_Deactivate);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539c40) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = MenuWindow_GetUpdateTextEvent(MenuUI_Processfont1fnt);
   QTask_TriggerEvent(globalData_00539c40,unsignedValue1);
   globalData_0057bb90 = ParamTable_New(2);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_0057bb90,localValue_88,localValue_60,unsignedValue1);
+  ParamTable_Add(globalData_0057bb90,localValue_88,localValue_60,unsignedValue1);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_0057bb90,localValue_88,localValue_5c,unsignedValue1);
+  ParamTable_Add(globalData_0057bb90,localValue_88,localValue_5c,unsignedValue1);
   return;
 }

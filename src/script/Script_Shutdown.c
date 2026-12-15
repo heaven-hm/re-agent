@@ -17,10 +17,10 @@
 
 void Script_Shutdown(void)
 {
-  AnimSound_LoadParameters();
-  AnimSound_LoadParameters();
-  AnimSound_LoadParameters();
-  AnimSound_LoadParameters();
+  Debug_Log();
+  Debug_Log();
+  Debug_Log();
+  Debug_Log();
   Script_FreeSymbols();
   return;
 }

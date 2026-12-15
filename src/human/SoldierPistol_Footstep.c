@@ -35,7 +35,7 @@ void SoldierPistol_Footstep(int32_t parameter1)
         unsignedValue5 = Game_GetRandom();
         floatValue6 = (long double)Random_Float(unsignedValue5);
         floatValue1 = (float)((floatValue6 * (long double)0.5 + (long double)1.0) - (long double)0.2);
-        unsignedValue5 = Script_FormatString(integerValue2 * 0x20 + 0x54 + integerValue4);
+        unsignedValue5 = Level_GetDynamic(integerValue2 * 0x20 + 0x54 + integerValue4);
         integerValue4 = Sound_Play(unsignedValue5);
         if (integerValue4 != 0) {
           characterValue3 = Human_IsCrouching(parameter1);
@@ -48,7 +48,7 @@ void SoldierPistol_Footstep(int32_t parameter1)
         integerValue4 = Game_IsRaining();
         if (integerValue4 != 0) {
           Game_DataSymbolLoad(localValue_80,string_walk_rain_1d_0053e618,integerValue2 + 1);
-          unsignedValue5 = Script_FormatString(localValue_80);
+          unsignedValue5 = Level_GetDynamic(localValue_80);
           integerValue4 = Sound_Play(unsignedValue5);
           if (integerValue4 != 0) {
             Sound_SetPos(integerValue4,parameter1 + 0x6a8);

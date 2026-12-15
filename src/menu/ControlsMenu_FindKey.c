@@ -22,11 +22,11 @@ int32_t ControlsMenu_FindKey(uint32_t parameter1,uint32_t parameter2)
   uint32_t unsignedValue3;
 
   unsignedValue3 = parameter1 << 0x1e | parameter2;
-  integerValue1 = Config_SetDifficulty();
+  integerValue1 = Config_GetKeyCount();
   integerValue2 = 0;
   if (0 < integerValue1) {
     do {
-      KEY_ANGLE(integerValue2,&parameter1,0);
+      Config_GetKey(integerValue2,&parameter1,0);
       if (parameter1 == unsignedValue3) break;
       integerValue2 = integerValue2 + 1;
     } while (integerValue2 < integerValue1);

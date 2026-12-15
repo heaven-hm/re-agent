@@ -42,7 +42,7 @@ void Body_ApplyImpulse(int32_t parameter1,float *parameter2,float *parameter3,fl
   float localValue_8;
 
   floatValue10 = *(float *)(parameter1 + 4);
-  Mat33_Scale(&localValue_28,*(uint32_t *)(parameter1 + 0xc),*(uint32_t *)(parameter1 + 0x10),
+  Matrix_SetScale(&localValue_28,*(uint32_t *)(parameter1 + 0xc),*(uint32_t *)(parameter1 + 0x10),
               *(uint32_t *)(parameter1 + 0x14));
   floatValue2 = parameter4[1] * parameter3[2] - parameter3[1] * parameter4[2];
   floatValue5 = -(*parameter4 * parameter3[2] - *parameter3 * parameter4[2]);

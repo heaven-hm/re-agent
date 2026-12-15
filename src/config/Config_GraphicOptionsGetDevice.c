@@ -33,7 +33,7 @@ void Config_GraphicOptionsGetDevice(int32_t *parameter1)
   if (0 < globalData_00567c90) {
     bytePointer7 = &globalData_00567c98;
     do {
-      integerValue2 = Config_GetActiveGraphicOptions();
+      integerValue2 = Config_GetGraphicOptions();
       bytePointer3 = (uint8_t *)(integerValue2 + 0x13);
       bytePointer5 = bytePointer7;
       do {

@@ -76,7 +76,7 @@ void RainObj_SpawnDrop(int32_t parameter1,uint32_t parameter2,float *parameter3,
     floatValue3 = (long double)Random_Float(&globalData_00a76c90);
     localValue_54 = (float)(floatValue3 * (long double)parameter4);
     floatValue3 = (long double)Random_Float(&globalData_00a76c90);
-    Mat33_FromEulerAngles
+    Matrix_SetEuler
               (localValue_28,parameter4 * 0.5 - localValue_54,0,
                (float)((long double)3.1415927 - floatValue3 * (long double)6.2831855));
     localValue_2c = localValue_4 + 2;

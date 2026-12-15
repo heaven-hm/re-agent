@@ -25,7 +25,7 @@ void MenuManager_PushScreen(uint32_t *parameter1,int32_t parameter2,uint32_t par
   *(uint32_t *)(parameter2 + 0x27ec + *(int32_t *)(parameter2 + 0x27e8) * 4) =
        *(uint32_t *)(parameter2 + 0x20);
   *(int32_t *)(parameter2 + 0x27e8) = *(int32_t *)(parameter2 + 0x27e8) + 1;
-  unsignedValue1 = Script_GetArg(parameter3,0);
+  unsignedValue1 = Script_GetArgInt(parameter3,0);
   *(uint32_t *)(parameter2 + 0x20) = unsignedValue1;
   *(uint32_t *)(parameter2 + 0x2c) = 0;
   *(uint32_t *)(parameter2 + 0x28) = 6;

@@ -19,7 +19,7 @@ void WideScreenFilter_New (uint32_t parameter1,uint32_t parameter2,uint32_t para
 {
   int32_t integerValue1;
 
-  integerValue1 = Object_Create(parameter1,globalData_00543d4e,0);
+  integerValue1 = Task_New(parameter1,globalData_00543d4e,0);
   *(uint32_t *)(integerValue1 + 0x20) = parameter2;
   *(uint32_t *)(integerValue1 + 0x24) = parameter3;
   *(uint32_t *)(integerValue1 + 0x28) = parameter4;

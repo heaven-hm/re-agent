@@ -19,10 +19,10 @@ uint32_t Parse_Statement(uint32_t parameter1,uint32_t parameter2)
 {
   uint32_t unsignedValue1;
 
-  unsignedValue1 = Sys_While(parameter1);
+  unsignedValue1 = Parse_Keyword(parameter1);
   switch(unsignedValue1) {
   case 1:
-    unsignedValue1 = Sys_UnexpectedEndOfFile(parameter1,parameter2);
+    unsignedValue1 = Parse_Block(parameter1,parameter2);
     return unsignedValue1;
   default:
     unsignedValue1 = Lexer_Line(parameter1);

@@ -25,7 +25,7 @@ void TaskType_UpdateMasks(void)
   unsignedPointer2 = &globalData_00af5f08;
   do {
     if (*(char *)((int32_t)unsignedPointer2 + -3) != '\0') {
-      unsignedValue1 = QTask_ChangeParent(integerValue3);
+      unsignedValue1 = TaskType_GetMask(integerValue3);
       *unsignedPointer2 = unsignedValue1;
     }
     unsignedPointer2 = unsignedPointer2 + 0x18;

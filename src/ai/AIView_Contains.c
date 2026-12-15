@@ -63,7 +63,7 @@ uint32_t AIView_Contains(double *parameter1,double *parameter2)
     doublePointer11 = (double *)((int32_t)doublePointer11 + 4);
   }
   stackUnsignedValue_58 = 0x4899f2;
-  floatValue13 = (long double)Vec3_Length();
+  floatValue13 = (long double)Vec3d_Length();
   doubleValue2 = (double)floatValue13;
   doublePointer10 = &localValue_38;
   unsignedPointer12 = stackArray_68;
@@ -72,7 +72,7 @@ uint32_t AIView_Contains(double *parameter1,double *parameter2)
     doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
     unsignedPointer12 = unsignedPointer12 + 1;
   }
-  floatValue13 = (long double)WeaponType_InitType();
+  floatValue13 = (long double)Vec3d_PitchAngle();
   if ((long double)0.0 <= floatValue13) {
     doublePointer10 = &localValue_38;
     unsignedPointer12 = stackArray_68;
@@ -81,7 +81,7 @@ uint32_t AIView_Contains(double *parameter1,double *parameter2)
       doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
       unsignedPointer12 = unsignedPointer12 + 1;
     }
-    floatValue13 = (long double)WeaponType_InitType();
+    floatValue13 = (long double)Vec3d_PitchAngle();
   }
   else {
     doublePointer10 = &localValue_38;
@@ -91,7 +91,7 @@ uint32_t AIView_Contains(double *parameter1,double *parameter2)
       doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
       unsignedPointer12 = unsignedPointer12 + 1;
     }
-    floatValue13 = (long double)WeaponType_InitType();
+    floatValue13 = (long double)Vec3d_PitchAngle();
     floatValue13 = -floatValue13;
   }
   floatValue1 = (float)floatValue13;
@@ -102,7 +102,7 @@ uint32_t AIView_Contains(double *parameter1,double *parameter2)
     doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
     unsignedPointer12 = unsignedPointer12 + 1;
   }
-  floatValue13 = (long double)WeaponType_GetConfig();
+  floatValue13 = (long double)Vec3d_YawAngle();
   if ((long double)0.0 <= floatValue13) {
     doublePointer10 = &localValue_38;
     unsignedPointer12 = stackArray_68;
@@ -111,7 +111,7 @@ uint32_t AIView_Contains(double *parameter1,double *parameter2)
       doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
       unsignedPointer12 = unsignedPointer12 + 1;
     }
-    floatValue13 = (long double)WeaponType_GetConfig();
+    floatValue13 = (long double)Vec3d_YawAngle();
     unsignedValue8 = extraOutputRegister;
   }
   else {
@@ -122,7 +122,7 @@ uint32_t AIView_Contains(double *parameter1,double *parameter2)
       doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
       unsignedPointer12 = unsignedPointer12 + 1;
     }
-    floatValue13 = (long double)WeaponType_GetConfig();
+    floatValue13 = (long double)Vec3d_YawAngle();
     floatValue13 = -floatValue13;
     unsignedValue8 = extraOutputRegister;
   }

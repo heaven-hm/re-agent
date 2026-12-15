@@ -56,6 +56,6 @@ void Mesh3D_ExcludeSpline(float parameter1,uint32_t parameter2)
   localValue_18 = localValue_c;
   localValue_14 = localValue_8;
   localValue_10 = localValue_4;
-  Render_DrawBoneMesh(&localValue_18,parameter1,parameter2);
+  Mesh3D_Exclude(&localValue_18,parameter1,parameter2);
   return;
 }

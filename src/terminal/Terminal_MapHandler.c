@@ -39,7 +39,7 @@ void Terminal_MapHandler(int32_t parameter1,int32_t parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue2 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue2 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   *(float *)(parameter2 + 0x14) = (float)(floatValue2 * (long double)floatValue1);
   ComputerObject_DrawSprite(parameter2);
   ComputerObject_DrawMarker(parameter2);

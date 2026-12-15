@@ -119,7 +119,7 @@ void Explosion_Burst(int32_t parameter1)
       if (1 < integerValue7) {
         localValue_1a4 = (float)(floatValue18 * (long double)0.75);
       }
-      localValue_50 = FX_VirmodelIsNull(localValue_20,string_1006_01_1_0054093c,localValue_1a4,0x4b,0,0x3c,0,0x4b,0,0);
+      localValue_50 = FireBall_New(localValue_20,string_1006_01_1_0054093c,localValue_1a4,0x4b,0,0x3c,0,0x4b,0,0);
       floatValue18 = (long double)localValue_110;
     }
     if (0 < *(int32_t *)(parameter1 + 0x6c) + -1) {
@@ -164,7 +164,7 @@ void Explosion_Burst(int32_t parameter1)
         localValue_198 = localValue_198 + localValue_168;
         localValue_190 = localValue_190 + localValue_178;
         localValue_178 = (double)(int64_t)ROUND((float)integerValue11 * 0.9);
-        FX_VirmodelIsNull(&localValue_1a0,string_1006_01_1_0054093c,localValue_4c,integerValue11,0,(uint32_t)localValue_178,
+        FireBall_New(&localValue_1a0,string_1006_01_1_0054093c,localValue_4c,integerValue11,0,(uint32_t)localValue_178,
                           integerValue7,integerValue11,0,0);
         integerValue7 = (int32_t)localValue_ac;
       } while ((int32_t)localValue_ac < *(int32_t *)(parameter1 + 0x6c) + -1);
@@ -214,7 +214,7 @@ void Explosion_Burst(int32_t parameter1)
           }
           unsignedValue6 = Game_GetRandom();
           floatValue18 = (long double)Random_Float(unsignedValue6);
-          Mat33_RotateZ(&localValue_158,(float)(floatValue18 * (long double)3.1415927));
+          Matrix_SetRotZ(&localValue_158,(float)(floatValue18 * (long double)3.1415927));
           localValue_d4[0] = localValue_158 * (float)localValue_1a0 +
                         localValue_14c * igi_subpiece32((const void *)&(localValue_1a0), 4) + localValue_140 * (float)localValue_198;
           localValue_d4[1] = localValue_154 * (float)localValue_1a0 +
@@ -284,7 +284,7 @@ void Explosion_Burst(int32_t parameter1)
           }
           unsignedValue6 = Game_GetRandom();
           floatValue18 = (long double)Random_Float(unsignedValue6);
-          Mat33_RotateX(&localValue_158,(float)(floatValue18 * (long double)*(float *)(parameter1 + 0x5c)));
+          Matrix_SetRotX(&localValue_158,(float)(floatValue18 * (long double)*(float *)(parameter1 + 0x5c)));
           localValue_fc[0] = localValue_158 * (float)localValue_1a0 +
                         localValue_14c * igi_subpiece32((const void *)&(localValue_1a0), 4) + localValue_140 * (float)localValue_198;
           localValue_fc[1] = localValue_154 * (float)localValue_1a0 +
@@ -362,7 +362,7 @@ void Explosion_Burst(int32_t parameter1)
       }
       SimpointObjContainer_SetAutoDelete(*(uint32_t *)(parameter1 + 0x80),1);
     }
-    unsignedValue6 = Script_FormatString(parameter1 + 0x70);
+    unsignedValue6 = Level_GetDynamic(parameter1 + 0x70);
     integerValue7 = Sound_Play(unsignedValue6);
     if (integerValue7 != 0) {
       Sound_SetPos(integerValue7,localValue_20);

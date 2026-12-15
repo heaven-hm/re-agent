@@ -22,16 +22,16 @@ void AIFallFlat_Update(uint32_t parameter1,int32_t parameter2)
   int32_t stackIntegerValue_8;
 
   integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  integerValue2 = Frames_GetUpdateCounter();
-  AnimSound_LoadParameters
+  integerValue2 = Flow_GetFrames();
+  Debug_Log
             (parameter1,0xffffffff,string_Fall_flat_d_00541c7c,*(int32_t *)(integerValue1 + 0xc) - integerValue2);
-  AI_WriteChannel(parameter1,2,0x3f800000);
+  HumanAI_SetChannel(parameter1,2,0x3f800000);
   if (*(int32_t *)(integerValue1 + 0xc) < 0) {
-    integerValue2 = Frames_GetUpdateCounter();
+    integerValue2 = Flow_GetFrames();
     stackIntegerValue_8 = (int32_t)(int64_t)ROUND(*(float *)(integerValue1 + 8) * -30.0);
     *(int32_t *)(integerValue1 + 0xc) = integerValue2 - stackIntegerValue_8;
   }
-  integerValue2 = Frames_GetUpdateCounter();
+  integerValue2 = Flow_GetFrames();
   if (*(int32_t *)(integerValue1 + 0xc) < integerValue2) {
     HumanAI_EndAction(parameter1,parameter2);
   }

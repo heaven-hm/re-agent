@@ -35,7 +35,7 @@ void SCamera_Create(int32_t parameter1)
   localValue_10 = 0;
   localValue_c = 0;
   AIDetection_Add(parameter1);
-  RigidDynCubeObj_Init_004C5710(globalData_00a44344,parameter1,0);
+  RigidDynCubeObj_Init(globalData_00a44344,parameter1,0);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
   }
@@ -53,7 +53,7 @@ void SCamera_Create(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue4 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),1);
+  floatValue4 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),1);
   DynCube_Add(globalData_00a44344,parameter1,&localValue_20,(float)(floatValue4 * (long double)floatValue1));
   unsignedValue3 = DynCubeObj_GetPosition(parameter1);
   Sector_AddObject(*(uint32_t *)(parameter1 + 0x68),parameter1,unsignedValue3);
@@ -84,7 +84,7 @@ void SCamera_Create(int32_t parameter1)
   *(uint16_t *)(parameter1 + 0x14c) = 0x2d;
   *(uint16_t *)(parameter1 + 0x154) = 0x5a;
   *(uint16_t *)(parameter1 + 0x156) = 0x5a;
-  unsignedValue3 = Object_Create(parameter1,((uint32_t)(((uint64_t)((int16_t)((uint32_t)unsignedValue3 >> 0x10)) << 16) | ((uint64_t)(globalData_0057c190) & 0xFFFFULL))),0);
+  unsignedValue3 = Task_New(parameter1,((uint32_t)(((uint64_t)((int16_t)((uint32_t)unsignedValue3 >> 0x10)) << 16) | ((uint64_t)(globalData_0057c190) & 0xFFFFULL))),0);
   *(uint32_t *)(parameter1 + 0x15c) = unsignedValue3;
   *(uint32_t *)(parameter1 + 0x164) = 0;
   *(uint8_t *)(parameter1 + 0x168) = 0;

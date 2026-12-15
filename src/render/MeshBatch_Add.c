@@ -20,14 +20,14 @@ void MeshBatch_Add(int32_t parameter1,uint32_t parameter2,int32_t parameter3)
   int32_t integerValue1;
 
   if (0xffff < (&globalData_00721560)[parameter1 * 0x3ea] + parameter3) {
-    Display_MeshFormatNotSupport(parameter1);
+    MeshBatch_Flush(parameter1);
   }
   *(uint32_t *)(&globalData_007205c0 + (&globalData_00721564)[parameter1 * 0x3ea] * 4 + parameter1 * 0xfa8) = parameter2;
   integerValue1 = (&globalData_00721564)[parameter1 * 0x3ea];
   (&globalData_00721564)[parameter1 * 0x3ea] = integerValue1 + 1;
   (&globalData_00721560)[parameter1 * 0x3ea] = (&globalData_00721560)[parameter1 * 0x3ea] + parameter3;
   if (integerValue1 + 1 == 1000) {
-    Display_MeshFormatNotSupport(parameter1);
+    MeshBatch_Flush(parameter1);
   }
   return;
 }

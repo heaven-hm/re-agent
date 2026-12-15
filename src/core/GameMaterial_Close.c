@@ -34,8 +34,8 @@ void GameMaterial_Close(void)
     }
     pointerValue1 = pointerValue1 + 0x9a;
   } while ((int32_t)pointerValue1 < 0x56e170);
-  QTask_InitContext(globalData_00538518);
-  QTask_InitContext(globalData_00538519);
-  QTask_InitContext(globalData_0053851a);
+  TaskEvent_Free(globalData_00538518);
+  TaskEvent_Free(globalData_00538519);
+  TaskEvent_Free(globalData_0053851a);
   return;
 }

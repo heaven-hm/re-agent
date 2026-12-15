@@ -17,6 +17,6 @@
 
 void ParamQTaskNote_Paste(uint32_t parameter1,uint32_t *parameter2)
 {
-  AnimSound_LoadParameters(parameter1,*parameter2);
+  Debug_Log(parameter1,*parameter2);
   return;
 }

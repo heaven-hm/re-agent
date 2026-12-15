@@ -22,7 +22,7 @@ void HumanPlayer_WeaponMeleeRun(int32_t parameter1,int32_t parameter2)
   uint32_t unsignedValue3;
   uint8_t stackArray_8 [8];
 
-  unsignedValue3 = Table_GetAt(parameter2 + 0x4c4,0);
+  unsignedValue3 = WeaponSlots_Get(parameter2 + 0x4c4,0);
   Weapon_GetType(unsignedValue3);
   Weapon_GetAmmo(unsignedValue3,stackArray_8);
   if ((*(float *)(parameter2 + 0x1c8) != 0.0) && (*(int32_t *)(parameter2 + 0x4e8) < 3)) {

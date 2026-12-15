@@ -44,7 +44,7 @@ void FlashTask_LoadParameters(int32_t parameter1)
     *(uint32_t *)(integerValue2 + 0x68) = *(uint32_t *)(parameter1 + 0x54);
     *(uint32_t *)(integerValue2 + 0x6c) = *(uint32_t *)(parameter1 + 0x58);
     *(uint32_t *)(integerValue2 + 0x70) = *(uint32_t *)(parameter1 + 0x5c);
-    SpriteParticleSystemDynCubeObj_OnTick
+    PointLightObj_SetRange
               (*(uint32_t *)(parameter1 + 0x24),*(uint32_t *)(parameter1 + 0x20),parameter1 + 0x28,
                *(uint32_t *)(parameter1 + 0x7c));
     return;
@@ -70,7 +70,7 @@ void FlashTask_LoadParameters(int32_t parameter1)
     *(uint32_t *)(integerValue2 + 0x68) = *(uint32_t *)(parameter1 + 0x54);
     *(uint32_t *)(integerValue2 + 0x6c) = *(uint32_t *)(parameter1 + 0x58);
     *(uint32_t *)(integerValue2 + 0x70) = *(uint32_t *)(parameter1 + 0x5c);
-    SpriteParticleSystemDynCubeObj_OnTick
+    PointLightObj_SetRange
               (*(uint32_t *)(parameter1 + 0x24),*(uint32_t *)(parameter1 + 0x20),parameter1 + 0x28,
                *(uint32_t *)(parameter1 + 0x7c));
     return;

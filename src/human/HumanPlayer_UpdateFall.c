@@ -78,9 +78,9 @@ void HumanPlayer_UpdateFall(int32_t parameter1)
   localValue_30 = 0x46a00000;
   if (0.0 < floatValue2) {
     *(uint32_t *)(parameter1 + 0x2e8) = 0xd;
-    Human_GetLimbDamageRecord(floatPointer1,0xd);
+    HumanDamage_GetZone(floatPointer1,0xd);
     floatValue2 = floatValue2 * 0.07692308 * *(float *)(parameter1 + 600);
-    characterValue4 = Human_HitDamage();
+    characterValue4 = PlayerXPHit();
     if (characterValue4 == '\0') {
       *(float *)(parameter1 + 0x2c8) = floatValue2 + *(float *)(parameter1 + 0x2c8);
       *floatPointer1 = floatValue2 + *floatPointer1;
@@ -108,6 +108,6 @@ void HumanPlayer_UpdateFall(int32_t parameter1)
   localValue_2c = DynCubeObj_GetPosition(parameter1);
   localValue_28 = parameter1;
   localValue_24 = parameter1;
-  AI_EventBroadcast(&localValue_3c);
+  HumanAI_Broadcast(&localValue_3c);
   return;
 }

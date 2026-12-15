@@ -26,7 +26,7 @@ void SoundDefSound_Run(int32_t parameter1)
     return;
   }
   if (*(char *)(parameter1 + 0xdc) != '\0') {
-    SoundDefSound_Update_004E8DC0(parameter1);
+    SoundDefSound_Update(parameter1);
     return;
   }
   floatValue3 = (long double)Sound_GetDuration(*(uint32_t *)(parameter1 + 0x128),*(uint32_t *)(parameter1 + 300)
@@ -38,7 +38,7 @@ void SoundDefSound_Run(int32_t parameter1)
       return;
     }
   }
-  SoundDefSound_Update_004E8DC0(parameter1);
+  SoundDefSound_Update(parameter1);
   integerValue2 = Sound_GetRate();
   *(float *)(parameter1 + 0x120) = 1.0 / (float)integerValue2 + *(float *)(parameter1 + 0x120);
   return;

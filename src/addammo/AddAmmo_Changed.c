@@ -19,9 +19,9 @@ void AddAmmo_Changed(int32_t parameter1)
 {
   uint32_t unsignedValue1;
 
-  Qhash_Init(1);
+  Mem_PushMode(1);
   unsignedValue1 = Script_EvalExpr(parameter1 + 0x24);
   *(uint32_t *)(parameter1 + 0x20) = unsignedValue1;
-  Qhash_Reset();
+  Mem_PopMode();
   return;
 }

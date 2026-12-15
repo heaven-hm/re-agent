@@ -37,7 +37,7 @@ void Matrix_RotateZ(float *parameter1,float *parameter2,uint32_t parameter3)
   float localValue_8;
   int32_t localValue_4;
 
-  Mat33_RotateZ(&localValue_50,parameter3);
+  Matrix_SetRotZ(&localValue_50,parameter3);
   localValue_28[0] = localValue_44 * parameter2[1] + localValue_38 * parameter2[2] + localValue_50 * *parameter2;
   localValue_28[1] = localValue_40 * parameter2[1] + localValue_34 * parameter2[2] + localValue_4c * *parameter2;
   localValue_28[2] = localValue_3c * parameter2[1] + localValue_30 * parameter2[2] + localValue_48 * *parameter2;

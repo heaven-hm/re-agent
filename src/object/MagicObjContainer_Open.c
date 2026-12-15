@@ -20,10 +20,10 @@ void MagicObjContainer_Open(void)
   uint32_t unsignedValue1;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_MagicObjContainer_005486f0,0x24,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_MagicObjContainer_005486f0,0x24,unsignedValue1);
   globalData_00a5e364 = (uint16_t)unsignedValue1;
   QTask_TriggerEvent(unsignedValue1,1,SubLevel_Run);
-  unsignedValue1 = RigidDynCubeObj_GetEvent2(Sound_ProcessShadow);
+  unsignedValue1 = RigidDynCubeObj_GetEvent2(MagicObjContainer_Event);
   QTask_RemoveEventCallback(globalData_00a5e364,unsignedValue1);
   return;
 }

@@ -27,7 +27,7 @@ void AIFunction_SendResponse(uint32_t *parameter1)
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  AI_UpdateOrders(*(uint32_t *)((int32_t *)*globalData_005bda60)[10],6,0x24);
+  HumanAI_SendSimple(*(uint32_t *)((int32_t *)*globalData_005bda60)[10],6,0x24);
   stackArrayOfPointers_18[0] = (uint8_t *)0x0;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;
   stackArrayOfPointers_18[3] = (uint8_t *)0x0;

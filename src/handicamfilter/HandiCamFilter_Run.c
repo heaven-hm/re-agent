@@ -20,7 +20,7 @@ void HandiCamFilter_Run(int32_t parameter1)
   float floatValue1;
   int32_t integerValue2;
 
-  integerValue2 = Timer_Now();
+  integerValue2 = Timer_GetMs();
   _globalData_00936038 = (float)(integerValue2 - *(int32_t *)(parameter1 + 0x50)) * 0.024 + _globalData_00936038;
   floatValue1 = (float)(integerValue2 - *(int32_t *)(parameter1 + 0x50)) * 0.001 + *(float *)(parameter1 + 0x4c);
   *(float *)(parameter1 + 0x4c) = floatValue1;

@@ -32,7 +32,7 @@ uint32_t Soldier_TurnToHit(int32_t parameter1,uint32_t *parameter2)
 
   stackDoublePointer_2c = (double *)parameter2;
   stackUnsignedValue_30 = 0x45dab3;
-  characterValue1 = Vec3_IsZero();
+  characterValue1 = Vec3d_IsZero();
   if (characterValue1 != '\0') {
     return 1;
   }
@@ -44,7 +44,7 @@ uint32_t Soldier_TurnToHit(int32_t parameter1,uint32_t *parameter2)
     doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
   }
   stackUnsignedValue_30 = 0x45dad9;
-  Vec3_Normalize();
+  Vec3d_Normalize();
   if (0.0 < (float)localValue_18 * *(float *)(parameter1 + 0x7c) +
             (float)localValue_10 * *(float *)(parameter1 + 0x88) +
             (float)localValue_8 * *(float *)(parameter1 + 0x94)) {
@@ -55,7 +55,7 @@ uint32_t Soldier_TurnToHit(int32_t parameter1,uint32_t *parameter2)
       doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
       unsignedPointer4 = unsignedPointer4 + 1;
     }
-    WeaponType_GetConfig();
+    Vec3d_YawAngle();
     *(float *)(parameter1 + 0x50c) = (float)extraOutputRegister;
     return 0;
   }
@@ -66,7 +66,7 @@ uint32_t Soldier_TurnToHit(int32_t parameter1,uint32_t *parameter2)
     doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
     unsignedPointer4 = unsignedPointer4 + 1;
   }
-  WeaponType_GetConfig();
+  Vec3d_YawAngle();
   *(float *)(parameter1 + 0x50c) = (float)(extraOutputRegister + (long double)3.1415927);
   return 1;
 }

@@ -93,7 +93,7 @@ void RainObj_RenderHandler(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x2c48) = stackUnsignedValue_10;
   *(uint32_t *)(parameter1 + 0x2c4c) = stackUnsignedValue_c;
   *(uint32_t *)(parameter1 + 0x2c50) = stackUnsignedValue_8;
-  Script_VisibleCubesD(parameter1);
+  RainObj_UpdateCells(parameter1);
   if (*(int32_t *)(parameter1 + 0x2cac) != 0) {
     RainObj_QueueDraw(parameter1);
   }

@@ -29,7 +29,7 @@ void ModelViewBox_LoadParameters(float parameter1)
   }
   MenuWindow_DrawEnd(integerValue1,0,parameter1,0);
   unsignedValue2 = MenuWindow_GetType();
-  integerValue3 = StatusScreen_GetEvent_004E7530();
+  integerValue3 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue2 + integerValue3 * 0x180])(integerValue1);
   return;
 }

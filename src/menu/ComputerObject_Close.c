@@ -19,9 +19,9 @@ void ComputerObject_Close(void)
 {
   uint16_t extraOutputRegister;
 
-  QTask_InitContext(globalData_0053f582);
-  QTask_InitContext(globalData_0053f583);
-  QTask_InitContext(globalData_0053f584);
+  TaskEvent_Free(globalData_0053f582);
+  TaskEvent_Free(globalData_0053f583);
+  TaskEvent_Free(globalData_0053f584);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053f580) & 0xFFFFULL))));
   return;
 }

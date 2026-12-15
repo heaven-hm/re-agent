@@ -125,7 +125,7 @@ label_004390df:
     floatValue4 = *(float *)(parameter1 + 0x15c) - 360.0;
     *(float *)(parameter1 + 0x15c) = floatValue4;
   }
-  Mat33_FromEulerAngles
+  Matrix_SetEuler
             (&stackFloatValue_50,*(float *)(parameter1 + 0x154) * 0.017453292,
              *(float *)(parameter1 + 0x158) * 0.017453292,*(float *)(parameter1 + 0x15c) * 0.017453292);
   afStack_28[0] =

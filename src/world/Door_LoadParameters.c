@@ -149,7 +149,7 @@ void Door_LoadParameters(float parameter1)
         *(uint32_t *)((int32_t)parameter1 + 0x18c) = *(uint32_t *)((int32_t)parameter1 + 0x188);
       }
     }
-    Mat33_PostRotateZ((int32_t)parameter1 + 0x70,(int32_t)parameter1 + 0x110,
+    Matrix_RotateZ((int32_t)parameter1 + 0x70,(int32_t)parameter1 + 0x110,
                       *(float *)((int32_t)parameter1 + 0x18c) * 0.017453292);
     stackIntegerValue_ac = 1;
   }
@@ -257,7 +257,7 @@ void Door_LoadParameters(float parameter1)
           }
           (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue7;
           globalData_00afa7e0 = globalData_00afa7e0 + 1;
-          unsignedValue7 = MagicObj_GetEventId();
+          unsignedValue7 = MagicObj_GetMoveEvent();
           if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer9[7]] !=
               (CodePointer *)0x0) {
             (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer9[7]])

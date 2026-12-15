@@ -32,10 +32,10 @@ void AIFunction_GetEventDistance(uint32_t *parameter1)
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  floatValue3 = (long double)Vec3_Distance(integerValue1 + 0x10,globalData_005bda58 + 0x38);
+  floatValue3 = (long double)Vec3d_Distance(integerValue1 + 0x10,globalData_005bda58 + 0x38);
   stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(floatValue3);
   stackArray_18[0] = stackUnsignedValue_20;
-  floatValue3 = (long double)Vec3_Distance(integerValue1 + 0x10,globalData_005bda58 + 0x38);
+  floatValue3 = (long double)Vec3d_Distance(integerValue1 + 0x10,globalData_005bda58 + 0x38);
   stackDoubleValue_10 = (double)floatValue3;
   stackUnsignedPointer_8 = &globalData_00567c74;
   unsignedPointer2 = stackArray_18;

@@ -26,9 +26,9 @@ void ComputerMenu_Draw(int32_t parameter1)
   uint32_t *unsignedPointer7;
 
   Computer_Get();
-  integerValue4 = Display_GetActiveMode();
+  integerValue4 = Display_GetMode();
   integerValue4 = *(int32_t *)(integerValue4 + 4);
-  integerValue5 = Display_GetActiveMode();
+  integerValue5 = Display_GetMode();
   Draw_RectZ(0,0,(float)integerValue4,(float)*(int32_t *)(integerValue5 + 8),0,0x42fe0000,0,0xc0040000,0xffffffff,
              0x44079eb8);
   unsignedPointer7 = *(uint32_t **)(parameter1 + 8);
@@ -43,7 +43,7 @@ void ComputerMenu_Draw(int32_t parameter1)
       }
       (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue6;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      integerValue4 = StatusScreen_GetEvent_004E7530();
+      integerValue4 = Screen_GetDrawEvent();
       if ((CodePointer *)(&globalData_00a96ae0)[integerValue4 * 0x180 + (uint32_t)(uint16_t)unsignedPointer7[7]] != (CodePointer *)0x0) {
         (*(CodePointer *)(&globalData_00a96ae0)[integerValue4 * 0x180 + (uint32_t)(uint16_t)unsignedPointer7[7]])(unsignedPointer7);
       }

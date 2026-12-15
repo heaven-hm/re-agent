@@ -22,10 +22,10 @@ void Shadow_Open(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  globalData_00a5e36c = TaskType_Register(string_Shadow_00548740,0x124,unsignedValue1);
+  globalData_00a5e36c = TaskType_New(string_Shadow_00548740,0x124,unsignedValue1);
   unsignedValue1 = RigidDynCubeObj_GetEvent2(Shadow_LoadParameters);
   QTask_RemoveEventCallback(globalData_00a5e36c,unsignedValue1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e36c) & 0xFFFFULL))),1,AIGraph_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e36c) & 0xFFFFULL))),2,Sound_InvokeFindType);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e36c) & 0xFFFFULL))),1,Task_Nothing);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e36c) & 0xFFFFULL))),2,Shadow_Delete);
   return;
 }

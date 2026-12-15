@@ -23,13 +23,13 @@ void PhysicsMagicObj_Open(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = PhysicsObj_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_PhysicsMagicObj_0054e68c,0x768,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_PhysicsMagicObj_0054e68c,0x768,unsignedValue1);
   _globalData_0054e66c = ((uint32_t)(((uint64_t)(globalData_0054e66c_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
-  QTask_TriggerEvent(unsignedValue1,1,MagicObj_Init);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e66c) & 0xFFFFULL))),0,PhysicsMagicObj_LoadParameters);
-  unsignedValue1 = MagicObj_GetEventId(PhysicsMagicObj_Setup);
+  QTask_TriggerEvent(unsignedValue1,1,MagicObj_RunHandler);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e66c) & 0xFFFFULL))),0,PhysicsMagicObj_Create);
+  unsignedValue1 = MagicObj_GetMoveEvent(PhysicsMagicObj_Move);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e66c) & 0xFFFFULL))),unsignedValue1);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e66c) & 0xFFFFULL))),0xc,PhysicsMagicObj_Slot12);
-  TaskType_Set(string_TASKTYPE_PHYSICSMAGICOBJ_0054e670,_globalData_0054e66c & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_PHYSICSMAGICOBJ_0054e670,_globalData_0054e66c & 0xffff);
   return;
 }
