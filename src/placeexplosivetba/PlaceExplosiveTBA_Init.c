@@ -17,27 +17,28 @@
 
 void PlaceExplosiveTBA_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  uint8_t localValue_2b0 [680];
-  uint8_t localValue_8 [4];
-  uint8_t localValue_4 [4];
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint8_t local_2b0 [680];
+  uint8_t local_8 [4];
+  uint8_t local_4 [4];
 
-  unsignedValue1 = GenericTBA_GetType(0,0);
-  unsignedValue1 = TaskType_New(string_PlaceExplosiveTBA_0053c1e0,0x2b0,unsignedValue1);
-  globalData_0053c1dc = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,PlaceExplosiveTBA_Create);
-  unsignedValue1 = Param_GetTableEvent(PlaceExplosiveTBA_GetParams);
-  QTask_RemoveEventCallback(globalData_0053c1dc,unsignedValue1);
-  unsignedValue1 = Game_GetEvent2(PlaceExplosiveTBA_CheckAim);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c1dc) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Game_GetEvent3(PlaceExplosiveTBA_GetKind);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c1dc) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = GenericTBA_GetParams(2);
-  globalData_0057be8c = ParamTable_Extend(unsignedValue1);
-  unsignedValue1 = Param_Real32(7,0);
-  ParamTable_Add(globalData_0057be8c,localValue_2b0,localValue_8,unsignedValue1);
-  unsignedValue1 = Param_Int32(7,0);
-  ParamTable_Add(globalData_0057be8c,localValue_2b0,localValue_4,unsignedValue1);
+  uVal1 = GenericTBA_GetType(0,0);
+  uVal1 = TaskType_New(string_PlaceExplosiveTBA_0053c1e0,0x2b0,uVal1);
+  globalData_0053c1dc = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,0,PlaceExplosiveTBA_Create);
+  uVal1 = Param_GetTableEvent(PlaceExplosiveTBA_GetParams);
+  QTask_RemoveEventCallback(globalData_0053c1dc,uVal1);
+  uVal1 = Game_GetEvent2(PlaceExplosiveTBA_CheckAim);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053c1dc) & 0xFFFFULL))),uVal1);
+  uVal1 = Game_GetEvent3(PlaceExplosiveTBA_GetKind);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053c1dc) & 0xFFFFULL))),uVal1);
+  uVal1 = GenericTBA_GetParams(2);
+  globalData_0057be8c = ParamTable_Extend(uVal1);
+  uVal1 = Param_Real32(7,0);
+  ParamTable_Add(globalData_0057be8c,local_2b0,local_8,uVal1);
+  uVal1 = Param_Int32(7,0);
+  ParamTable_Add(globalData_0057be8c,local_2b0,local_4,uVal1);
   return;
 }

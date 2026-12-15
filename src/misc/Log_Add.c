@@ -3,7 +3,7 @@
  *
  * Name      : Log_Add
  * Module    : misc
- * Signature : void Log_Add(uint32_t parameter1,uint8_t parameter2)
+ * Signature : void Log_Add(uint32_t arg1,uint8_t arg2)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "misc.h"
 
-void Log_Add(uint32_t parameter1,uint8_t parameter2)
+void Log_Add(uint32_t arg1,uint8_t arg2)
 {
-  uint8_t localValue_400 [1024];
+  uint8_t local_400 [1024];
 
   if (globalData_00a43ed4 != (CodePointer *)0x0) {
-    String_VFormat(localValue_400,parameter1,&parameter2);
-    (*globalData_00a43ed4)(localValue_400,globalData_00a43ec8);
+    String_VFormat(local_400,arg1,&arg2);
+    (*globalData_00a43ed4)(local_400,globalData_00a43ec8);
   }
   return;
 }

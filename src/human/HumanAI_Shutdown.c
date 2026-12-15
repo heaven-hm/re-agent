@@ -17,12 +17,12 @@
 
 void HumanAI_Shutdown(void)
 {
-  uint16_t extraOutputRegister;
-  uint32_t *unsignedPointer1;
-  int32_t *pointerValue2;
+  uint16_t extraOutVar;
+  uint32_t *uPtr1;
+  int32_t *ptrVal2;
 
   QTaskList_Free(globalData_0058a9d4);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c920) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053c920) & 0xFFFFULL))));
   if (globalData_0053c922 != -1) {
     TaskEvent_Free(globalData_0053c922);
   }
@@ -32,21 +32,21 @@ void HumanAI_Shutdown(void)
   if (globalData_0053c924 != -1) {
     TaskEvent_Free(globalData_0053c924);
   }
-  unsignedPointer1 = &globalData_0057d844;
+  uPtr1 = &globalData_0057d844;
   do {
-    if (*(char *)(unsignedPointer1 + -1) != '\0') {
-      TaskRef_Remove(*unsignedPointer1);
+    if (*(char *)(uPtr1 + -1) != '\0') {
+      TaskRef_Remove(*uPtr1);
     }
-    unsignedPointer1 = unsignedPointer1 + 0x4c;
-  } while ((int32_t)unsignedPointer1 < 0x57e1c4);
+    uPtr1 = uPtr1 + 0x4c;
+  } while ((int32_t)uPtr1 < 0x57e1c4);
   HumanAI_UnregisterConstants();
   HumanAI_UnregisterFunctions();
-  pointerValue2 = &globalData_0058a9f4;
+  ptrVal2 = &globalData_0058a9f4;
   do {
-    if (*pointerValue2 != 0) {
-      Script_Free(*pointerValue2);
+    if (*ptrVal2 != 0) {
+      Script_Free(*ptrVal2);
     }
-    pointerValue2 = pointerValue2 + 1;
-  } while ((int32_t)pointerValue2 < 0x58aa18);
+    ptrVal2 = ptrVal2 + 1;
+  } while ((int32_t)ptrVal2 < 0x58aa18);
   return;
 }

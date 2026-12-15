@@ -3,7 +3,7 @@
  *
  * Name      : SoundLoad
  * Module    : sound
- * Signature : void SoundLoad(uint32_t parameter1)
+ * Signature : void SoundLoad(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "sound.h"
 
-void SoundLoad(uint32_t parameter1)
+void SoundLoad(uint32_t arg1)
 {
-  File_ScanDir(parameter1,SoundLoad_File,0);
+  File_ScanDir(arg1,SoundLoad_File,0);
   return;
 }

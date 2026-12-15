@@ -3,7 +3,7 @@
  *
  * Name      : Pixel_Copy32
  * Module    : misc
- * Signature : void Pixel_Copy32(uint32_t *parameter1,int32_t parameter2,int32_t parameter3,int32_t parameter4,int32_t parameter5,int32_t parameter6, int32_t *parameter7)
+ * Signature : void Pixel_Copy32(uint32_t *arg1,int32_t arg2,int32_t arg3,int32_t arg4,int32_t arg5,int32_t arg6, int32_t *arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,57 +15,57 @@
  */
 #include "misc.h"
 
-void Pixel_Copy32(uint32_t *parameter1,int32_t parameter2,int32_t parameter3,int32_t parameter4,int32_t parameter5,int32_t parameter6, int32_t *parameter7)
+void Pixel_Copy32(uint32_t *arg1,int32_t arg2,int32_t arg3,int32_t arg4,int32_t arg5,int32_t arg6, int32_t *arg7)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  int32_t iVal6;
 
-  integerValue1 = parameter5;
-  if (parameter7 == (int32_t *)0x0) {
-    integerValue5 = 0;
-    integerValue2 = 0;
+  iVal1 = arg5;
+  if (arg7 == (int32_t *)0x0) {
+    iVal5 = 0;
+    iVal2 = 0;
   }
   else {
-    integerValue5 = *parameter7;
-    integerValue2 = parameter7[1];
-    integerValue6 = parameter5 - integerValue5;
-    parameter5 = parameter7[2];
-    if (integerValue6 <= parameter7[2]) {
-      parameter5 = integerValue6;
+    iVal5 = *arg7;
+    iVal2 = arg7[1];
+    iVal6 = arg5 - iVal5;
+    arg5 = arg7[2];
+    if (iVal6 <= arg7[2]) {
+      arg5 = iVal6;
     }
-    integerValue6 = parameter6 - integerValue2;
-    parameter6 = parameter7[3];
-    if (integerValue6 <= parameter7[3]) {
-      parameter6 = integerValue6;
+    iVal6 = arg6 - iVal2;
+    arg6 = arg7[3];
+    if (iVal6 <= arg7[3]) {
+      arg6 = iVal6;
     }
   }
-  integerValue6 = 0;
-  parameter7 = (int32_t *)((integerValue2 * integerValue1 + integerValue5) * 0x10 + parameter4);
-  if (0 < parameter3) {
+  iVal6 = 0;
+  arg7 = (int32_t *)((iVal2 * iVal1 + iVal5) * 0x10 + arg4);
+  if (0 < arg3) {
     do {
-      integerValue5 = 0;
-      if (0 < parameter2) {
-        unsignedPointer3 = parameter1;
+      iVal5 = 0;
+      if (0 < arg2) {
+        uPtr3 = arg1;
         do {
-          if ((integerValue5 < parameter5) && (integerValue6 < parameter6)) {
-            unsignedValue4 = *(uint32_t *)(((int32_t)parameter7 - (int32_t)parameter1) + (int32_t)unsignedPointer3);
+          if ((iVal5 < arg5) && (iVal6 < arg6)) {
+            uVal4 = *(uint32_t *)(((int32_t)arg7 - (int32_t)arg1) + (int32_t)uPtr3);
           }
           else {
-            unsignedValue4 = 0;
+            uVal4 = 0;
           }
-          *unsignedPointer3 = unsignedValue4;
-          integerValue5 = integerValue5 + 1;
-          unsignedPointer3 = unsignedPointer3 + 1;
-        } while (integerValue5 < parameter2);
+          *uPtr3 = uVal4;
+          iVal5 = iVal5 + 1;
+          uPtr3 = uPtr3 + 1;
+        } while (iVal5 < arg2);
       }
-      integerValue6 = integerValue6 + 1;
-      parameter1 = parameter1 + parameter2;
-      parameter7 = (int32_t *)((int32_t)parameter7 + integerValue1 * 4);
-    } while (integerValue6 < parameter3);
+      iVal6 = iVal6 + 1;
+      arg1 = arg1 + arg2;
+      arg7 = (int32_t *)((int32_t)arg7 + iVal1 * 4);
+    } while (iVal6 < arg3);
   }
   return;
 }

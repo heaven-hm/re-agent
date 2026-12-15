@@ -3,7 +3,7 @@
  *
  * Name      : Display_SetMode
  * Module    : display
- * Signature : void Display_SetMode(int32_t parameter1)
+ * Signature : void Display_SetMode(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,155 +15,155 @@
  */
 #include "display.h"
 
-void Display_SetMode(int32_t parameter1)
+void Display_SetMode(int32_t arg1)
 {
-  uint8_t byteValue1;
-  char characterValue2;
-  uint8_t *bytePointer3;
+  uint8_t bVal1;
+  char cVal2;
+  uint8_t *bPtr3;
   HWND pHVar4;
   DWORD dwStyle;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  uint32_t unsignedValue7;
-  int32_t integerValue8;
-  uint8_t *bytePointer9;
-  char *codePointer10;
-  uint8_t *bytePointer11;
-  char *codePointer12;
-  bool byteValue13;
+  int32_t iVal5;
+  uint32_t uVal6;
+  uint32_t uVal7;
+  int32_t iVal8;
+  uint8_t *bPtr9;
+  char *cPtr10;
+  uint8_t *bPtr11;
+  char *cPtr12;
+  bool bVal13;
   HWND hWndInsertAfter;
   LONG X;
   LONG Y;
   BOOL bMenu;
   UINT uFlags;
-  tagRECT localValue_10;
+  tagRECT local_10;
 
   if (globalData_005ca02d != '\0') {
-    bytePointer3 = (uint8_t *)(parameter1 + 0x1c);
-    integerValue5 = -1;
-    bytePointer9 = bytePointer3;
+    bPtr3 = (uint8_t *)(arg1 + 0x1c);
+    iVal5 = -1;
+    bPtr9 = bPtr3;
     do {
-      if (integerValue5 == 0) break;
-      integerValue5 = integerValue5 + -1;
-      byteValue1 = *bytePointer9;
-      bytePointer9 = bytePointer9 + 1;
-    } while (byteValue1 != 0);
-    if (integerValue5 == -2) {
-      unsignedValue6 = 0xffffffff;
-      codePointer10 = (char *)&globalData_005c9fa8;
+      if (iVal5 == 0) break;
+      iVal5 = iVal5 + -1;
+      bVal1 = *bPtr9;
+      bPtr9 = bPtr9 + 1;
+    } while (bVal1 != 0);
+    if (iVal5 == -2) {
+      uVal6 = 0xffffffff;
+      cPtr10 = (char *)&globalData_005c9fa8;
       do {
-        codePointer12 = codePointer10;
-        if (unsignedValue6 == 0) break;
-        unsignedValue6 = unsignedValue6 - 1;
-        codePointer12 = codePointer10 + 1;
-        characterValue2 = *codePointer10;
-        codePointer10 = codePointer12;
-      } while (characterValue2 != '\0');
-      unsignedValue6 = ~unsignedValue6;
-      bytePointer9 = (uint8_t *)(codePointer12 + -unsignedValue6);
-      bytePointer11 = bytePointer3;
-      for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-        *(uint32_t *)bytePointer11 = *(uint32_t *)bytePointer9;
-        bytePointer9 = bytePointer9 + 4;
-        bytePointer11 = bytePointer11 + 4;
+        cPtr12 = cPtr10;
+        if (uVal6 == 0) break;
+        uVal6 = uVal6 - 1;
+        cPtr12 = cPtr10 + 1;
+        cVal2 = *cPtr10;
+        cPtr10 = cPtr12;
+      } while (cVal2 != '\0');
+      uVal6 = ~uVal6;
+      bPtr9 = (uint8_t *)(cPtr12 + -uVal6);
+      bPtr11 = bPtr3;
+      for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+        *(uint32_t *)bPtr11 = *(uint32_t *)bPtr9;
+        bPtr9 = bPtr9 + 4;
+        bPtr11 = bPtr11 + 4;
       }
-      for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-        *bytePointer11 = *bytePointer9;
-        bytePointer9 = bytePointer9 + 1;
-        bytePointer11 = bytePointer11 + 1;
+      for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+        *bPtr11 = *bPtr9;
+        bPtr9 = bPtr9 + 1;
+        bPtr11 = bPtr11 + 1;
       }
     }
-    if ((((*(int32_t *)(parameter1 + 4) == globalData_00c28b44) && (*(int32_t *)(parameter1 + 8) == globalData_00c28b48)) &&
-        (*(int32_t *)(parameter1 + 0x10) == globalData_00c28b50)) &&
-       ((*(int32_t *)(parameter1 + 0x18) == globalData_00c28b58 && (*(char *)(parameter1 + 0x16) == globalData_00c28b56))))
+    if ((((*(int32_t *)(arg1 + 4) == globalData_00c28b44) && (*(int32_t *)(arg1 + 8) == globalData_00c28b48)) &&
+        (*(int32_t *)(arg1 + 0x10) == globalData_00c28b50)) &&
+       ((*(int32_t *)(arg1 + 0x18) == globalData_00c28b58 && (*(char *)(arg1 + 0x16) == globalData_00c28b56))))
     {
-      bytePointer9 = &globalData_00c28b5c;
+      bPtr9 = &globalData_00c28b5c;
       do {
-        byteValue1 = *bytePointer3;
-        byteValue13 = byteValue1 < *bytePointer9;
-        if (byteValue1 != *bytePointer9) {
+        bVal1 = *bPtr3;
+        bVal13 = bVal1 < *bPtr9;
+        if (bVal1 != *bPtr9) {
 label_00491b4e:
-          integerValue5 = (1 - (uint32_t)byteValue13) - (uint32_t)(byteValue13 != 0);
+          iVal5 = (1 - (uint32_t)bVal13) - (uint32_t)(bVal13 != 0);
           goto label_00491b53;
         }
-        if (byteValue1 == 0) break;
-        byteValue1 = bytePointer3[1];
-        byteValue13 = byteValue1 < bytePointer9[1];
-        if (byteValue1 != bytePointer9[1]) goto label_00491b4e;
-        bytePointer3 = bytePointer3 + 2;
-        bytePointer9 = bytePointer9 + 2;
-      } while (byteValue1 != 0);
-      integerValue5 = 0;
+        if (bVal1 == 0) break;
+        bVal1 = bPtr3[1];
+        bVal13 = bVal1 < bPtr9[1];
+        if (bVal1 != bPtr9[1]) goto label_00491b4e;
+        bPtr3 = bPtr3 + 2;
+        bPtr9 = bPtr9 + 2;
+      } while (bVal1 != 0);
+      iVal5 = 0;
 label_00491b53:
-      if (integerValue5 == 0) {
+      if (iVal5 == 0) {
         return;
       }
     }
   }
   Display_RunCallbacks(globalData_00bcadec);
   if (globalData_005ca02d != '\0') {
-    Display_UnsetMode(parameter1);
+    Display_UnsetMode(arg1);
   }
-  integerValue5 = AppContext_IsFullscreen();
-  if (integerValue5 == 0) {
-    integerValue8 = GetSystemMetrics(0);
-    integerValue5 = *(int32_t *)(parameter1 + 8);
-    localValue_10.left = (integerValue8 - *(int32_t *)(parameter1 + 4)) / 2;
-    integerValue8 = GetSystemMetrics(1);
-    localValue_10.top = (integerValue8 - integerValue5) / 2;
-    localValue_10.right = localValue_10.left + *(int32_t *)(parameter1 + 4);
-    localValue_10.bottom = integerValue5 + localValue_10.top;
+  iVal5 = AppContext_IsFullscreen();
+  if (iVal5 == 0) {
+    iVal8 = GetSystemMetrics(0);
+    iVal5 = *(int32_t *)(arg1 + 8);
+    local_10.left = (iVal8 - *(int32_t *)(arg1 + 4)) / 2;
+    iVal8 = GetSystemMetrics(1);
+    local_10.top = (iVal8 - iVal5) / 2;
+    local_10.right = local_10.left + *(int32_t *)(arg1 + 4);
+    local_10.bottom = iVal5 + local_10.top;
   }
   else {
-    localValue_10.left = 0;
-    localValue_10.top = 0;
-    localValue_10.right = GetSystemMetrics(0);
-    localValue_10.bottom = GetSystemMetrics(1);
+    local_10.left = 0;
+    local_10.top = 0;
+    local_10.right = GetSystemMetrics(0);
+    local_10.bottom = GetSystemMetrics(1);
   }
   bMenu = 0;
-  integerValue5 = -0x10;
+  iVal5 = -0x10;
   pHVar4 = (HWND)AppContext_GethWnd();
-  dwStyle = GetWindowLongA(pHVar4,integerValue5);
-  AdjustWindowRect(&localValue_10,dwStyle,bMenu);
-  integerValue5 = localValue_10.bottom - localValue_10.top;
+  dwStyle = GetWindowLongA(pHVar4,iVal5);
+  AdjustWindowRect(&local_10,dwStyle,bMenu);
+  iVal5 = local_10.bottom - local_10.top;
   uFlags = 0x44;
-  integerValue8 = localValue_10.right - localValue_10.left;
+  iVal8 = local_10.right - local_10.left;
   hWndInsertAfter = (HWND)0x0;
-  X = localValue_10.left;
-  Y = localValue_10.top;
+  X = local_10.left;
+  Y = local_10.top;
   pHVar4 = (HWND)AppContext_GethWnd();
-  SetWindowPos(pHVar4,hWndInsertAfter,X,Y,integerValue8,integerValue5,uFlags);
+  SetWindowPos(pHVar4,hWndInsertAfter,X,Y,iVal8,iVal5,uFlags);
   pHVar4 = (HWND)AppContext_GethWnd();
   UpdateWindow(pHVar4);
   pHVar4 = (HWND)AppContext_GethWnd();
   SetFocus(pHVar4);
-  RenderMode_Select(*(uint32_t *)(parameter1 + 0x18));
-  integerValue5 = Display_GetSetModeMethod();
-  (*(CodePointer *)(&globalData_00a94e84)[integerValue5])(parameter1);
+  RenderMode_Select(*(uint32_t *)(arg1 + 0x18));
+  iVal5 = Display_GetSetModeMethod();
+  (*(CodePointer *)(&globalData_00a94e84)[iVal5])(arg1);
   globalData_005ca02d = 1;
-  integerValue5 = Display_GetMode();
-  unsignedValue6 = 0xffffffff;
-  codePointer10 = (char *)(integerValue5 + 0x1c);
+  iVal5 = Display_GetMode();
+  uVal6 = 0xffffffff;
+  cPtr10 = (char *)(iVal5 + 0x1c);
   do {
-    codePointer12 = codePointer10;
-    if (unsignedValue6 == 0) break;
-    unsignedValue6 = unsignedValue6 - 1;
-    codePointer12 = codePointer10 + 1;
-    characterValue2 = *codePointer10;
-    codePointer10 = codePointer12;
-  } while (characterValue2 != '\0');
-  unsignedValue6 = ~unsignedValue6;
-  codePointer10 = codePointer12 + -unsignedValue6;
-  codePointer12 = (char *)&globalData_005c9fa8;
-  for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-    *(uint32_t *)codePointer12 = *(uint32_t *)codePointer10;
-    codePointer10 = codePointer10 + 4;
-    codePointer12 = codePointer12 + 4;
+    cPtr12 = cPtr10;
+    if (uVal6 == 0) break;
+    uVal6 = uVal6 - 1;
+    cPtr12 = cPtr10 + 1;
+    cVal2 = *cPtr10;
+    cPtr10 = cPtr12;
+  } while (cVal2 != '\0');
+  uVal6 = ~uVal6;
+  cPtr10 = cPtr12 + -uVal6;
+  cPtr12 = (char *)&globalData_005c9fa8;
+  for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+    *(uint32_t *)cPtr12 = *(uint32_t *)cPtr10;
+    cPtr10 = cPtr10 + 4;
+    cPtr12 = cPtr12 + 4;
   }
-  for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-    *codePointer12 = *codePointer10;
-    codePointer10 = codePointer10 + 1;
-    codePointer12 = codePointer12 + 1;
+  for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+    *cPtr12 = *cPtr10;
+    cPtr10 = cPtr10 + 1;
+    cPtr12 = cPtr12 + 1;
   }
   return;
 }

@@ -17,73 +17,73 @@
 
 void SplineObjSegment_GrowRadius(void)
 {
-  int32_t integerValue1;
-  float floatValue2;
-  uint16_t unsignedValue3;
-  int32_t integerValue4;
-  float *floatPointer5;
-  float *floatPointer6;
-  int32_t *pointerValue7;
-  int32_t integerValue8;
-  uint32_t *unsignedPointer9;
-  uint32_t unsignedValue10;
-  int32_t integerValue11;
-  int32_t integerValue12;
-  int32_t localValue_c [3];
+  int32_t iVal1;
+  float fVal2;
+  uint16_t uVal3;
+  int32_t iVal4;
+  float *fPtr5;
+  float *fPtr6;
+  int32_t *ptrVal7;
+  int32_t iVal8;
+  uint32_t *uPtr9;
+  uint32_t uVal10;
+  int32_t iVal11;
+  int32_t iVal12;
+  int32_t local_c [3];
 
-  integerValue4 = (&globalData_00a5e374)[globalData_00a5e400];
-  *(uint32_t *)(integerValue4 + 0xc) = 0;
+  iVal4 = (&globalData_00a5e374)[globalData_00a5e400];
+  *(uint32_t *)(iVal4 + 0xc) = 0;
   globalData_00a5e400 = globalData_00a5e400 + 1;
-  if (*(uint16_t *)(integerValue4 + 0x14) != 0) {
-    integerValue11 = *globalData_00a5e3f0 + (uint32_t)*(uint16_t *)(integerValue4 + 0x14) * 0x18;
-    (&globalData_00a5e374)[globalData_00a5e400] = integerValue11;
+  if (*(uint16_t *)(iVal4 + 0x14) != 0) {
+    iVal11 = *globalData_00a5e3f0 + (uint32_t)*(uint16_t *)(iVal4 + 0x14) * 0x18;
+    (&globalData_00a5e374)[globalData_00a5e400] = iVal11;
     SplineObjSegment_GrowRadius();
-    unsignedValue3 = *(uint16_t *)(integerValue11 + 0x16);
-    while (unsignedValue3 != 0) {
-      integerValue11 = *globalData_00a5e3f0 + (uint32_t)unsignedValue3 * 0x18;
-      (&globalData_00a5e374)[globalData_00a5e400] = integerValue11;
+    uVal3 = *(uint16_t *)(iVal11 + 0x16);
+    while (uVal3 != 0) {
+      iVal11 = *globalData_00a5e3f0 + (uint32_t)uVal3 * 0x18;
+      (&globalData_00a5e374)[globalData_00a5e400] = iVal11;
       SplineObjSegment_GrowRadius();
-      unsignedValue3 = *(uint16_t *)(integerValue11 + 0x16);
+      uVal3 = *(uint16_t *)(iVal11 + 0x16);
     }
   }
-  integerValue11 = globalData_00a5e400;
-  if ((*(uint16_t *)(integerValue4 + 0x12) != 0) &&
-     (unsignedValue10 = (uint32_t)*(uint16_t *)(integerValue4 + 0x10), unsignedValue10 < *(uint16_t *)(integerValue4 + 0x12) + unsignedValue10)) {
-    integerValue8 = globalData_00a5e3ec;
+  iVal11 = globalData_00a5e400;
+  if ((*(uint16_t *)(iVal4 + 0x12) != 0) &&
+     (uVal10 = (uint32_t)*(uint16_t *)(iVal4 + 0x10), uVal10 < *(uint16_t *)(iVal4 + 0x12) + uVal10)) {
+    iVal8 = globalData_00a5e3ec;
     do {
-      integerValue12 = 0;
-      integerValue1 = *(int32_t *)(globalData_00a5e3f8 + 0x10) + unsignedValue10 * 8;
-      localValue_c[0] = integerValue8 + (uint32_t)*(uint16_t *)(*(int32_t *)(globalData_00a5e3f8 + 0x10) + unsignedValue10 * 8) * 0xc;
-      localValue_c[1] = integerValue8 + (uint32_t)*(uint16_t *)(integerValue1 + 2) * 0xc;
-      localValue_c[2] = integerValue8 + (uint32_t)*(uint16_t *)(integerValue1 + 4) * 0xc;
-      if (0 < integerValue11) {
-        unsignedPointer9 = &globalData_00a5e374;
+      iVal12 = 0;
+      iVal1 = *(int32_t *)(globalData_00a5e3f8 + 0x10) + uVal10 * 8;
+      local_c[0] = iVal8 + (uint32_t)*(uint16_t *)(*(int32_t *)(globalData_00a5e3f8 + 0x10) + uVal10 * 8) * 0xc;
+      local_c[1] = iVal8 + (uint32_t)*(uint16_t *)(iVal1 + 2) * 0xc;
+      local_c[2] = iVal8 + (uint32_t)*(uint16_t *)(iVal1 + 4) * 0xc;
+      if (0 < iVal11) {
+        uPtr9 = &globalData_00a5e374;
         do {
-          floatPointer5 = (float *)*unsignedPointer9;
-          pointerValue7 = localValue_c;
-          integerValue11 = 3;
+          fPtr5 = (float *)*uPtr9;
+          ptrVal7 = local_c;
+          iVal11 = 3;
           do {
-            floatPointer6 = (float *)*pointerValue7;
-            floatValue2 = SQRT((floatPointer6[2] - floatPointer5[2]) * (floatPointer6[2] - floatPointer5[2]) +
-                         (floatPointer6[1] - floatPointer5[1]) * (floatPointer6[1] - floatPointer5[1]) +
-                         (*floatPointer6 - *floatPointer5) * (*floatPointer6 - *floatPointer5));
-            if (floatValue2 < floatPointer5[3]) {
-              floatValue2 = floatPointer5[3];
+            fPtr6 = (float *)*ptrVal7;
+            fVal2 = SQRT((fPtr6[2] - fPtr5[2]) * (fPtr6[2] - fPtr5[2]) +
+                         (fPtr6[1] - fPtr5[1]) * (fPtr6[1] - fPtr5[1]) +
+                         (*fPtr6 - *fPtr5) * (*fPtr6 - *fPtr5));
+            if (fVal2 < fPtr5[3]) {
+              fVal2 = fPtr5[3];
             }
-            floatPointer5[3] = floatValue2;
-            pointerValue7 = pointerValue7 + 1;
-            integerValue11 = integerValue11 + -1;
-          } while (integerValue11 != 0);
-          integerValue12 = integerValue12 + 1;
-          unsignedPointer9 = unsignedPointer9 + 1;
-        } while (integerValue12 < globalData_00a5e400);
-        integerValue8 = globalData_00a5e3ec;
-        integerValue11 = globalData_00a5e400;
+            fPtr5[3] = fVal2;
+            ptrVal7 = ptrVal7 + 1;
+            iVal11 = iVal11 + -1;
+          } while (iVal11 != 0);
+          iVal12 = iVal12 + 1;
+          uPtr9 = uPtr9 + 1;
+        } while (iVal12 < globalData_00a5e400);
+        iVal8 = globalData_00a5e3ec;
+        iVal11 = globalData_00a5e400;
       }
-      unsignedValue10 = unsignedValue10 + 1;
-    } while ((int32_t)unsignedValue10 < (int32_t)((uint32_t)*(uint16_t *)(integerValue4 + 0x12) + (uint32_t)*(uint16_t *)(integerValue4 + 0x10)))
+      uVal10 = uVal10 + 1;
+    } while ((int32_t)uVal10 < (int32_t)((uint32_t)*(uint16_t *)(iVal4 + 0x12) + (uint32_t)*(uint16_t *)(iVal4 + 0x10)))
     ;
   }
-  globalData_00a5e400 = integerValue11 + -1;
+  globalData_00a5e400 = iVal11 + -1;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Create
  * Module    : core
- * Signature : uint32_t * Resource_Create(uint32_t parameter1,uint32_t parameter2,uint32_t *parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t *parameter6)
+ * Signature : uint32_t * Resource_Create(uint32_t arg1,uint32_t arg2,uint32_t *arg3,uint32_t arg4, uint32_t arg5,uint32_t *arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,59 +15,59 @@
  */
 #include "core.h"
 
-uint32_t * Resource_Create(uint32_t parameter1,uint32_t parameter2,uint32_t *parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t *parameter6)
+uint32_t * Resource_Create(uint32_t arg1,uint32_t arg2,uint32_t *arg3,uint32_t arg4, uint32_t arg5,uint32_t *arg6)
 {
-  char *codePointer1;
-  char *codePointer2;
-  uint32_t unsignedValue3;
-  char characterValue4;
-  char characterValue5;
-  uint32_t *unsignedPointer6;
+  char *cPtr1;
+  char *cPtr2;
+  uint32_t uVal3;
+  char cVal4;
+  char cVal5;
+  uint32_t *uPtr6;
 
-  unsignedPointer6 = (uint32_t *)(*(int32_t *)(globalData_00943e24 + globalData_00943e28 * 4) * globalData_00943e30 + globalData_00943e20);
-  *(int32_t *)(globalData_00943e34 + (int32_t)unsignedPointer6) = globalData_00943e28;
+  uPtr6 = (uint32_t *)(*(int32_t *)(globalData_00943e24 + globalData_00943e28 * 4) * globalData_00943e30 + globalData_00943e20);
+  *(int32_t *)(globalData_00943e34 + (int32_t)uPtr6) = globalData_00943e28;
   globalData_00943e28 = globalData_00943e28 + 1;
-  codePointer1 = (char *)(unsignedPointer6 + 0xe);
-  String_ToUpper(codePointer1,parameter1);
-  characterValue4 = *codePointer1;
-  if (characterValue4 != '\0') {
-    codePointer2 = codePointer1;
+  cPtr1 = (char *)(uPtr6 + 0xe);
+  String_ToUpper(cPtr1,arg1);
+  cVal4 = *cPtr1;
+  if (cVal4 != '\0') {
+    cPtr2 = cPtr1;
     do {
-      characterValue5 = '/';
-      if (characterValue4 != '\\') {
-        characterValue5 = *codePointer2;
+      cVal5 = '/';
+      if (cVal4 != '\\') {
+        cVal5 = *cPtr2;
       }
-      *codePointer2 = characterValue5;
-      characterValue4 = codePointer2[1];
-      codePointer2 = codePointer2 + 1;
-    } while (characterValue4 != '\0');
+      *cPtr2 = cVal5;
+      cVal4 = cPtr2[1];
+      cPtr2 = cPtr2 + 1;
+    } while (cVal4 != '\0');
   }
-  if (parameter3 == (uint32_t *)0x0) {
-    parameter3 = unsignedPointer6;
+  if (arg3 == (uint32_t *)0x0) {
+    arg3 = uPtr6;
   }
-  unsignedPointer6[0xd] = parameter3;
-  unsignedPointer6[10] = parameter4;
-  unsignedPointer6[9] = parameter5;
-  unsignedPointer6[0xc] = 1;
-  unsignedPointer6[0xb] = 0;
-  unsignedPointer6[0x8e] = parameter2;
-  unsignedValue3 = Resource_Hash(codePointer1);
-  unsignedPointer6[8] = unsignedValue3;
-  unsignedPointer6[1] = 0;
-  *unsignedPointer6 = 0;
-  unsignedPointer6[3] = 0;
-  unsignedPointer6[2] = 0;
-  unsignedPointer6[5] = unsignedPointer6 + 6;
-  unsignedPointer6[7] = unsignedPointer6 + 5;
-  unsignedPointer6[6] = 0;
-  List_AddTail(&globalData_00943e38,unsignedPointer6);
-  unsignedPointer6[4] = unsignedPointer6;
-  if (parameter6 == (uint32_t *)0x0) {
-    unsignedPointer6[0x8f] = 0;
-    unsignedPointer6[0x90] = 0;
-    return unsignedPointer6;
+  uPtr6[0xd] = arg3;
+  uPtr6[10] = arg4;
+  uPtr6[9] = arg5;
+  uPtr6[0xc] = 1;
+  uPtr6[0xb] = 0;
+  uPtr6[0x8e] = arg2;
+  uVal3 = Resource_Hash(cPtr1);
+  uPtr6[8] = uVal3;
+  uPtr6[1] = 0;
+  *uPtr6 = 0;
+  uPtr6[3] = 0;
+  uPtr6[2] = 0;
+  uPtr6[5] = uPtr6 + 6;
+  uPtr6[7] = uPtr6 + 5;
+  uPtr6[6] = 0;
+  List_AddTail(&globalData_00943e38,uPtr6);
+  uPtr6[4] = uPtr6;
+  if (arg6 == (uint32_t *)0x0) {
+    uPtr6[0x8f] = 0;
+    uPtr6[0x90] = 0;
+    return uPtr6;
   }
-  unsignedPointer6[0x8f] = *parameter6;
-  unsignedPointer6[0x90] = parameter6[1];
-  return unsignedPointer6;
+  uPtr6[0x8f] = *arg6;
+  uPtr6[0x90] = arg6[1];
+  return uPtr6;
 }

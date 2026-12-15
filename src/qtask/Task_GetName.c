@@ -3,7 +3,7 @@
  *
  * Name      : Task_GetName
  * Module    : qtask
- * Signature : void Task_GetName(char *parameter1,int32_t parameter2)
+ * Signature : void Task_GetName(char *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "qtask.h"
 
-void Task_GetName(char *parameter1,int32_t parameter2)
+void Task_GetName(char *arg1,int32_t arg2)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  char *codePointer5;
-  char *codePointer6;
-  char localValue_40 [64];
+  char cVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  char *cPtr5;
+  char *cPtr6;
+  char local_40 [64];
 
-  unsignedValue2 = Level_GetNameEvent();
-  if ((&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(parameter2 + 0x1c)] == 0) {
-    unsignedValue3 = Task_GetId(parameter2);
-    unsignedValue3 = TaskType_GetName(*(uint16_t *)(parameter2 + 0x1c),unsignedValue3);
-    Game_DataSymbolLoad(parameter1,string_s_d_0054e0c0,unsignedValue3);
+  uVal2 = Level_GetNameEvent();
+  if ((&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg2 + 0x1c)] == 0) {
+    uVal3 = Task_GetId(arg2);
+    uVal3 = TaskType_GetName(*(uint16_t *)(arg2 + 0x1c),uVal3);
+    Game_DataSymbolLoad(arg1,string_s_d_0054e0c0,uVal3);
     return;
   }
-  unsignedValue2 = Level_GetNameEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(parameter2 + 0x1c)])
-            (parameter2,localValue_40);
-  unsignedValue2 = 0xffffffff;
-  codePointer5 = localValue_40;
+  uVal2 = Level_GetNameEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg2 + 0x1c)])
+            (arg2,local_40);
+  uVal2 = 0xffffffff;
+  cPtr5 = local_40;
   do {
-    codePointer6 = codePointer5;
-    if (unsignedValue2 == 0) break;
-    unsignedValue2 = unsignedValue2 - 1;
-    codePointer6 = codePointer5 + 1;
-    characterValue1 = *codePointer5;
-    codePointer5 = codePointer6;
-  } while (characterValue1 != '\0');
-  unsignedValue2 = ~unsignedValue2;
-  codePointer5 = codePointer6 + -unsignedValue2;
-  for (unsignedValue4 = unsignedValue2 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *(uint32_t *)parameter1 = *(uint32_t *)codePointer5;
-    codePointer5 = codePointer5 + 4;
-    parameter1 = parameter1 + 4;
+    cPtr6 = cPtr5;
+    if (uVal2 == 0) break;
+    uVal2 = uVal2 - 1;
+    cPtr6 = cPtr5 + 1;
+    cVal1 = *cPtr5;
+    cPtr5 = cPtr6;
+  } while (cVal1 != '\0');
+  uVal2 = ~uVal2;
+  cPtr5 = cPtr6 + -uVal2;
+  for (uVal4 = uVal2 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *(uint32_t *)arg1 = *(uint32_t *)cPtr5;
+    cPtr5 = cPtr5 + 4;
+    arg1 = arg1 + 4;
   }
-  for (unsignedValue2 = unsignedValue2 & 3; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-    *parameter1 = *codePointer5;
-    codePointer5 = codePointer5 + 1;
-    parameter1 = parameter1 + 1;
+  for (uVal2 = uVal2 & 3; uVal2 != 0; uVal2 = uVal2 - 1) {
+    *arg1 = *cPtr5;
+    cPtr5 = cPtr5 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

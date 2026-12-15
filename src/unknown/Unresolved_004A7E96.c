@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A7E96
  * Module    : unknown
- * Signature : void Unresolved_004A7E96(uint32_t parameter1,int32_t parameter2,uint32_t parameter3,int32_t *parameter4)
+ * Signature : void Unresolved_004A7E96(uint32_t arg1,int32_t arg2,uint32_t arg3,int32_t *arg4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A7E96(uint32_t parameter1,int32_t parameter2,uint32_t parameter3,int32_t *parameter4)
+void Unresolved_004A7E96(uint32_t arg1,int32_t arg2,uint32_t arg3,int32_t *arg4)
 {
   do {
-    if (parameter2 < 1) {
+    if (arg2 < 1) {
       return;
     }
-    parameter2 = parameter2 + -1;
-    Unresolved_004A7E61(parameter1,parameter3,parameter4);
-  } while (*parameter4 != -1);
+    arg2 = arg2 + -1;
+    Unresolved_004A7E61(arg1,arg3,arg4);
+  } while (*arg4 != -1);
   return;
 }

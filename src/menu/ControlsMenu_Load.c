@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Load
  * Module    : menu
- * Signature : void ControlsMenu_Load(int32_t parameter1)
+ * Signature : void ControlsMenu_Load(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "menu.h"
 
-void ControlsMenu_Load(int32_t parameter1)
+void ControlsMenu_Load(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  uint32_t unsignedValue7;
-  int32_t integerValue8;
-  uint32_t *unsignedPointer9;
-  int32_t integerValue10;
-  uint32_t *unsignedPointer11;
+  int32_t *ptrVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  uint32_t uVal7;
+  int32_t iVal8;
+  uint32_t *uPtr9;
+  int32_t iVal10;
+  uint32_t *uPtr11;
 
-  integerValue2 = Profile_GetKeys();
-  integerValue3 = Config_GetActionCount();
-  integerValue8 = parameter1;
-  integerValue10 = 0;
-  if (0 < integerValue3) {
-    unsignedPointer9 = (uint32_t *)(parameter1 + 0x54);
+  iVal2 = Profile_GetKeys();
+  iVal3 = Config_GetActionCount();
+  iVal8 = arg1;
+  iVal10 = 0;
+  if (0 < iVal3) {
+    uPtr9 = (uint32_t *)(arg1 + 0x54);
     do {
-      integerValue4 = ControlsMenu_FindBinding(integerValue10);
-      unsignedValue5 = ControlsMenu_FindKey
-                        (*(uint32_t *)(integerValue2 + integerValue4 * 0xc + 4),
-                         *(uint32_t *)(integerValue2 + 8 + integerValue4 * 0xc));
-      Config_GetAction(integerValue10,0,&parameter1);
-      unsignedValue6 = MenuManager_GetString(*(uint32_t *)(integerValue8 + 0x44),parameter1);
-      Text_SetString(*unsignedPointer9,unsignedValue6);
-      ControlsMenu_SetBinding(integerValue8,integerValue10,unsignedValue5);
-      integerValue10 = integerValue10 + 1;
-      unsignedPointer9 = unsignedPointer9 + 1;
-    } while (integerValue10 < integerValue3);
+      iVal4 = ControlsMenu_FindBinding(iVal10);
+      uVal5 = ControlsMenu_FindKey
+                        (*(uint32_t *)(iVal2 + iVal4 * 0xc + 4),
+                         *(uint32_t *)(iVal2 + 8 + iVal4 * 0xc));
+      Config_GetAction(iVal10,0,&arg1);
+      uVal6 = MenuManager_GetString(*(uint32_t *)(iVal8 + 0x44),arg1);
+      Text_SetString(*uPtr9,uVal6);
+      ControlsMenu_SetBinding(iVal8,iVal10,uVal5);
+      iVal10 = iVal10 + 1;
+      uPtr9 = uPtr9 + 1;
+    } while (iVal10 < iVal3);
   }
-  unsignedPointer11 = *(uint32_t **)(integerValue8 + 8);
-  if ((*unsignedPointer11 != 0) && (unsignedPointer11 != (uint32_t *)0x0)) {
+  uPtr11 = *(uint32_t **)(iVal8 + 8);
+  if ((*uPtr11 != 0) && (uPtr11 != (uint32_t *)0x0)) {
     do {
-      pointerValue1 = (int32_t *)*unsignedPointer11;
-      if (pointerValue1 == (int32_t *)0x0) {
-        unsignedValue7 = 0;
+      ptrVal1 = (int32_t *)*uPtr11;
+      if (ptrVal1 == (int32_t *)0x0) {
+        uVal7 = 0;
       }
       else {
-        unsignedValue7 = -(uint32_t)(*pointerValue1 != 0) & (uint32_t)pointerValue1;
+        uVal7 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue7;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal7;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      integerValue8 = MenuWindow_GetLoadEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[integerValue8 * 0x180 + (uint32_t)(uint16_t)unsignedPointer11[7]] != (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[integerValue8 * 0x180 + (uint32_t)(uint16_t)unsignedPointer11[7]])(unsignedPointer11);
+      iVal8 = MenuWindow_GetLoadEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[iVal8 * 0x180 + (uint32_t)(uint16_t)uPtr11[7]] != (CodePointer *)0x0) {
+        (*(CodePointer *)(&globalData_00a96ae0)[iVal8 * 0x180 + (uint32_t)(uint16_t)uPtr11[7]])(uPtr11);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      unsignedPointer11 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-    } while (unsignedPointer11 != (uint32_t *)0x0);
+      uPtr11 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+    } while (uPtr11 != (uint32_t *)0x0);
   }
   return;
 }

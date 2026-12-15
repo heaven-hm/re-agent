@@ -17,11 +17,11 @@
 
 void Unresolved_004A5DD6(void)
 {
-  uint32_t inputRegister;
-  int32_t unaffectedRegister;
+  uint32_t inEAX;
+  int32_t unaffEBP;
 
-  globalData_00543f1c = *(uint32_t *)(unaffectedRegister + 8);
-  globalData_00543f18 = inputRegister;
-  globalData_00543f20 = unaffectedRegister;
+  globalData_00543f1c = *(uint32_t *)(unaffEBP + 8);
+  globalData_00543f18 = inEAX;
+  globalData_00543f20 = unaffEBP;
   return;
 }

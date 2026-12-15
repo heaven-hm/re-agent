@@ -17,9 +17,9 @@
 
 void GenericTBA_Close(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   QTaskList_Free(globalData_0057c1fc);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c7dc) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053c7dc) & 0xFFFFULL))));
   return;
 }

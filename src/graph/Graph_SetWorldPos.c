@@ -3,7 +3,7 @@
  *
  * Name      : Graph_SetWorldPos
  * Module    : graph
- * Signature : void Graph_SetWorldPos(int32_t parameter1,double *parameter2)
+ * Signature : void Graph_SetWorldPos(int32_t arg1,double *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "graph.h"
 
-void Graph_SetWorldPos(int32_t parameter1,double *parameter2)
+void Graph_SetWorldPos(int32_t arg1,double *arg2)
 {
-  double doubleValue1;
-  double doubleValue2;
-  double doubleValue3;
-  int32_t integerValue4;
-  double *doublePointer5;
-  uint32_t *unsignedPointer6;
-  double localValue_18;
-  double localValue_10;
-  double localValue_8;
+  double dVal1;
+  double dVal2;
+  double dVal3;
+  int32_t iVal4;
+  double *dPtr5;
+  uint32_t *uPtr6;
+  double local_18;
+  double local_10;
+  double local_8;
 
-  if (*(char *)(parameter1 + 100) == '\0') {
-    unsignedPointer6 = (uint32_t *)(parameter1 + 0x20);
-    for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-      *unsignedPointer6 = *(uint32_t *)parameter2;
-      parameter2 = (double *)((int32_t)parameter2 + 4);
-      unsignedPointer6 = unsignedPointer6 + 1;
+  if (*(char *)(arg1 + 100) == '\0') {
+    uPtr6 = (uint32_t *)(arg1 + 0x20);
+    for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+      *uPtr6 = *(uint32_t *)arg2;
+      arg2 = (double *)((int32_t)arg2 + 4);
+      uPtr6 = uPtr6 + 1;
     }
     return;
   }
-  integerValue4 = *(int32_t *)(parameter1 + 0x14);
-  doubleValue1 = *parameter2 - *(double *)(integerValue4 + 0x20);
-  doubleValue3 = parameter2[1] - *(double *)(integerValue4 + 0x28);
-  doubleValue2 = parameter2[2] - *(double *)(integerValue4 + 0x30);
-  localValue_18 = (double)*(float *)(integerValue4 + 0x70) * doubleValue1 +
-             (double)*(float *)(integerValue4 + 0x7c) * doubleValue3 + (double)*(float *)(integerValue4 + 0x88) * doubleValue2;
-  localValue_10 = (double)*(float *)(integerValue4 + 0x74) * doubleValue1 +
-             (double)*(float *)(integerValue4 + 0x80) * doubleValue3 + (double)*(float *)(integerValue4 + 0x8c) * doubleValue2;
-  localValue_8 = (double)*(float *)(integerValue4 + 0x78) * doubleValue1 +
-            (double)*(float *)(integerValue4 + 0x84) * doubleValue3 + (double)*(float *)(integerValue4 + 0x90) * doubleValue2;
-  doublePointer5 = &localValue_18;
-  unsignedPointer6 = (uint32_t *)(parameter1 + 0x20);
-  for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *unsignedPointer6 = *(uint32_t *)doublePointer5;
-    doublePointer5 = (double *)((int32_t)doublePointer5 + 4);
-    unsignedPointer6 = unsignedPointer6 + 1;
+  iVal4 = *(int32_t *)(arg1 + 0x14);
+  dVal1 = *arg2 - *(double *)(iVal4 + 0x20);
+  dVal3 = arg2[1] - *(double *)(iVal4 + 0x28);
+  dVal2 = arg2[2] - *(double *)(iVal4 + 0x30);
+  local_18 = (double)*(float *)(iVal4 + 0x70) * dVal1 +
+             (double)*(float *)(iVal4 + 0x7c) * dVal3 + (double)*(float *)(iVal4 + 0x88) * dVal2;
+  local_10 = (double)*(float *)(iVal4 + 0x74) * dVal1 +
+             (double)*(float *)(iVal4 + 0x80) * dVal3 + (double)*(float *)(iVal4 + 0x8c) * dVal2;
+  local_8 = (double)*(float *)(iVal4 + 0x78) * dVal1 +
+            (double)*(float *)(iVal4 + 0x84) * dVal3 + (double)*(float *)(iVal4 + 0x90) * dVal2;
+  dPtr5 = &local_18;
+  uPtr6 = (uint32_t *)(arg1 + 0x20);
+  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *uPtr6 = *(uint32_t *)dPtr5;
+    dPtr5 = (double *)((int32_t)dPtr5 + 4);
+    uPtr6 = uPtr6 + 1;
   }
   return;
 }

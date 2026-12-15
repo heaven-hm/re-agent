@@ -3,7 +3,7 @@
  *
  * Name      : LevelTimer_Delete
  * Module    : core
- * Signature : void LevelTimer_Delete(int32_t parameter1)
+ * Signature : void LevelTimer_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "core.h"
 
-void LevelTimer_Delete(int32_t parameter1)
+void LevelTimer_Delete(int32_t arg1)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = Task_GetId(parameter1);
-  if (-1 < integerValue1) {
-    integerValue1 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[integerValue1 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[integerValue1 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])(parameter1);
+  iVal1 = Task_GetId(arg1);
+  if (-1 < iVal1) {
+    iVal1 = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
     }
   }
-  VarString_Free(parameter1 + 0x6c);
-  VarString_Free(parameter1 + 0xbc);
+  VarString_Free(arg1 + 0x6c);
+  VarString_Free(arg1 + 0xbc);
   return;
 }

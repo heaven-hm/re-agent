@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_0048C508
  * Module    : unknown
- * Signature : void Unresolved_0048C508(int32_t parameter1,int32_t parameter2)
+ * Signature : void Unresolved_0048C508(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "unknown.h"
 
-void Unresolved_0048C508(int32_t parameter1,int32_t parameter2)
+void Unresolved_0048C508(int32_t arg1,int32_t arg2)
 {
-  *(uint32_t *)(parameter1 + 0x3e50) = 0;
-  *(CodePointer **)(parameter2 + 0x18) = CombatLieDown_Dispatch;
-  *(uint32_t *)(parameter2 + 0x1c) = 0x48c510;
+  *(uint32_t *)(arg1 + 0x3e50) = 0;
+  *(CodePointer **)(arg2 + 0x18) = CombatLieDown_Dispatch;
+  *(uint32_t *)(arg2 + 0x1c) = 0x48c510;
   return;
 }

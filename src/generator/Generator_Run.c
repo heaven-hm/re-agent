@@ -3,7 +3,7 @@
  *
  * Name      : Generator_Run
  * Module    : generator
- * Signature : void Generator_Run(int32_t parameter1)
+ * Signature : void Generator_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,59 +15,59 @@
  */
 #include "generator.h"
 
-void Generator_Run(int32_t parameter1)
+void Generator_Run(int32_t arg1)
 {
-  char characterValue1;
-  char characterValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  long double floatValue5;
-  uint32_t stackUnsignedValue_8;
+  char cVal1;
+  char cVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  long double fVal5;
+  uint32_t stackU_8;
 
-  characterValue1 = *(char *)(parameter1 + 0x23c);
-  unsignedValue3 = ExplodeObject_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue3 & 0xffff) * 4))(parameter1);
-  if (*(char *)(parameter1 + 400) == '\0') {
-    characterValue2 = VarString_HasExpr(parameter1 + 0x240);
-    if (characterValue2 != '\0') {
-      floatValue5 = (long double)VarString_EvalReal(parameter1 + 0x240,parameter1);
-      igi_subpiece8((const void *)&(stackUnsignedValue_8), 0) = (uint8_t)(int64_t)ROUND(floatValue5);
-      *(uint8_t *)(parameter1 + 0x23c) = (uint8_t)stackUnsignedValue_8;
+  cVal1 = *(char *)(arg1 + 0x23c);
+  uVal3 = ExplodeObject_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (uVal3 & 0xffff) * 4))(arg1);
+  if (*(char *)(arg1 + 400) == '\0') {
+    cVal2 = VarString_HasExpr(arg1 + 0x240);
+    if (cVal2 != '\0') {
+      fVal5 = (long double)VarString_EvalReal(arg1 + 0x240,arg1);
+      igi_subpiece8((const void *)&(stackU_8), 0) = (uint8_t)(int64_t)ROUND(fVal5);
+      *(uint8_t *)(arg1 + 0x23c) = (uint8_t)stackU_8;
     }
   }
   else {
-    *(uint8_t *)(parameter1 + 0x23c) = 0;
+    *(uint8_t *)(arg1 + 0x23c) = 0;
   }
-  if (*(char *)(parameter1 + 0x2b4) != '\0') {
-    if ((*(char *)(parameter1 + 0x23c) == '\0') && (*(int32_t *)(parameter1 + 0x2b8) == -1)) {
-      stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x2b0) * 30.0);
-      *(uint32_t *)(parameter1 + 0x2b8) = stackUnsignedValue_8;
+  if (*(char *)(arg1 + 0x2b4) != '\0') {
+    if ((*(char *)(arg1 + 0x23c) == '\0') && (*(int32_t *)(arg1 + 0x2b8) == -1)) {
+      stackU_8 = (uint32_t)(int64_t)ROUND(*(float *)(arg1 + 0x2b0) * 30.0);
+      *(uint32_t *)(arg1 + 0x2b8) = stackU_8;
     }
-    if (*(int32_t *)(parameter1 + 0x2b8) < 1) {
-      *(uint8_t *)(parameter1 + 0x23c) = 1;
+    if (*(int32_t *)(arg1 + 0x2b8) < 1) {
+      *(uint8_t *)(arg1 + 0x23c) = 1;
     }
     else {
-      *(int32_t *)(parameter1 + 0x2b8) = *(int32_t *)(parameter1 + 0x2b8) + -1;
+      *(int32_t *)(arg1 + 0x2b8) = *(int32_t *)(arg1 + 0x2b8) + -1;
     }
   }
-  integerValue4 = *(int32_t *)(parameter1 + 0x238);
-  if (*(char *)(parameter1 + 0x23c) == '\0') {
-    if (integerValue4 != 0) {
-      Sound_Stop(integerValue4);
-      *(uint32_t *)(parameter1 + 0x238) = 0;
+  iVal4 = *(int32_t *)(arg1 + 0x238);
+  if (*(char *)(arg1 + 0x23c) == '\0') {
+    if (iVal4 != 0) {
+      Sound_Stop(iVal4);
+      *(uint32_t *)(arg1 + 0x238) = 0;
     }
-    if (characterValue1 != '\0') {
-      integerValue4 = Sound_Play(parameter1,parameter1 + 0x2a0);
-      if (integerValue4 != 0) {
-        Sound_SetPos(integerValue4,parameter1 + 0x20);
+    if (cVal1 != '\0') {
+      iVal4 = Sound_Play(arg1,arg1 + 0x2a0);
+      if (iVal4 != 0) {
+        Sound_SetPos(iVal4,arg1 + 0x20);
       }
     }
   }
-  else if ((integerValue4 == 0) && (*(char *)(parameter1 + 0x290) != '\0')) {
-    integerValue4 = Sound_Play(parameter1,parameter1 + 0x290);
-    *(int32_t *)(parameter1 + 0x238) = integerValue4;
-    if (integerValue4 != 0) {
-      Sound_SetPos(integerValue4,parameter1 + 0x20);
+  else if ((iVal4 == 0) && (*(char *)(arg1 + 0x290) != '\0')) {
+    iVal4 = Sound_Play(arg1,arg1 + 0x290);
+    *(int32_t *)(arg1 + 0x238) = iVal4;
+    if (iVal4 != 0) {
+      Sound_SetPos(iVal4,arg1 + 0x20);
       return;
     }
   }

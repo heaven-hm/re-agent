@@ -3,7 +3,7 @@
  *
  * Name      : Human_Bleed
  * Module    : human
- * Signature : void Human_Bleed(int32_t parameter1,float *parameter2,int32_t parameter3)
+ * Signature : void Human_Bleed(int32_t arg1,float *arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,193 +15,193 @@
  */
 #include "human.h"
 
-void Human_Bleed(int32_t parameter1,float *parameter2,int32_t parameter3)
+void Human_Bleed(int32_t arg1,float *arg2,int32_t arg3)
 {
-  uint32_t *unsignedPointer1;
-  float floatValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  uint32_t *unsignedPointer7;
-  double *doublePointer8;
-  long double floatValue9;
-  float localValue_f4;
-  float localValue_f0;
-  float localValue_ec;
-  uint32_t localValue_e8;
-  uint32_t localValue_e4;
-  uint32_t localValue_e0;
-  uint32_t localValue_dc;
-  uint32_t localValue_d8;
-  float localValue_d4;
-  uint32_t localValue_d0;
-  uint32_t localValue_cc;
-  uint32_t localValue_c8;
-  double localValue_c4;
-  double localValue_bc;
-  double localValue_b4;
-  uint32_t stackUnsignedValue_ac;
-  uint32_t stackUnsignedValue_a8;
-  uint32_t stackUnsignedValue_a4;
-  int32_t *localValue_a0;
-  uint32_t localValue_9c;
-  float localValue_98;
-  float localValue_94;
-  double localValue_90;
-  double localValue_88;
-  double localValue_80;
-  uint8_t localValue_78 [4];
-  int32_t localValue_74;
-  int32_t localValue_70 [19];
-  int32_t localValue_24;
-  int32_t localValue_20;
-  int32_t localValue_18;
+  uint32_t *uPtr1;
+  float fVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  uint32_t *uPtr7;
+  double *dPtr8;
+  long double fVal9;
+  float local_f4;
+  float local_f0;
+  float local_ec;
+  uint32_t local_e8;
+  uint32_t local_e4;
+  uint32_t local_e0;
+  uint32_t local_dc;
+  uint32_t local_d8;
+  float local_d4;
+  uint32_t local_d0;
+  uint32_t local_cc;
+  uint32_t local_c8;
+  double local_c4;
+  double local_bc;
+  double local_b4;
+  uint32_t stackU_ac;
+  uint32_t stackU_a8;
+  uint32_t stackU_a4;
+  int32_t *local_a0;
+  uint32_t local_9c;
+  float local_98;
+  float local_94;
+  double local_90;
+  double local_88;
+  double local_80;
+  uint8_t local_78 [4];
+  int32_t local_74;
+  int32_t local_70 [19];
+  int32_t local_24;
+  int32_t local_20;
+  int32_t local_18;
 
-  integerValue3 = Profile_GetActive();
-  if (*(char *)(integerValue3 + 8) != '\0') {
-    localValue_f4 = *parameter2;
-    localValue_f0 = parameter2[1];
-    localValue_ec = parameter2[2];
-    if (((localValue_f4 != 0.0) || (localValue_f0 != 0.0)) || (localValue_ec != 0.0)) {
-      floatValue2 = 1.0 / SQRT(localValue_ec * localValue_ec + localValue_f0 * localValue_f0 + localValue_f4 * localValue_f4);
-      localValue_f4 = localValue_f4 * floatValue2;
-      localValue_f0 = localValue_f0 * floatValue2;
-      localValue_ec = localValue_ec * floatValue2;
+  iVal3 = Profile_GetActive();
+  if (*(char *)(iVal3 + 8) != '\0') {
+    local_f4 = *arg2;
+    local_f0 = arg2[1];
+    local_ec = arg2[2];
+    if (((local_f4 != 0.0) || (local_f0 != 0.0)) || (local_ec != 0.0)) {
+      fVal2 = 1.0 / SQRT(local_ec * local_ec + local_f0 * local_f0 + local_f4 * local_f4);
+      local_f4 = local_f4 * fVal2;
+      local_f0 = local_f0 * fVal2;
+      local_ec = local_ec * fVal2;
     }
-    unsignedPointer1 = (uint32_t *)(parameter3 + 8);
-    unsignedPointer7 = unsignedPointer1;
-    doublePointer8 = &localValue_90;
-    for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-      *(uint32_t *)doublePointer8 = *unsignedPointer7;
-      unsignedPointer7 = unsignedPointer7 + 1;
-      doublePointer8 = (double *)((int32_t)doublePointer8 + 4);
+    uPtr1 = (uint32_t *)(arg3 + 8);
+    uPtr7 = uPtr1;
+    dPtr8 = &local_90;
+    for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+      *(uint32_t *)dPtr8 = *uPtr7;
+      uPtr7 = uPtr7 + 1;
+      dPtr8 = (double *)((int32_t)dPtr8 + 4);
     }
-    localValue_74 = parameter1;
-    localValue_c4 = (double)((float)localValue_90 + localValue_f4 * 12288.0);
-    localValue_bc = localValue_88 + (double)localValue_f0 * 12288.0;
-    localValue_b4 = localValue_80 + (double)localValue_ec * 12288.0;
-    unsignedValue4 = Game_GetEvent8(localValue_78,0x20000000);
-    unsignedValue4 = Game_GetWorld(localValue_70,&localValue_90,&localValue_c4,1,unsignedValue4);
-    Coll_Lines(unsignedValue4);
-    if (((localValue_18 != 0) && (localValue_24 != 0)) &&
-       ((localValue_20 == 0 && (*(int32_t *)(*(int32_t *)(localValue_24 + 600) + 0x58) != 0)))) {
-      unsignedValue4 = Game_GetRandom();
-      floatValue9 = (long double)Random_Float(unsignedValue4);
-      localValue_d4 = (float)((floatValue9 + (long double)1.0) * (long double)614.4);
-      unsignedValue4 = Game_GetRandom(2);
-      integerValue3 = Random_Int(unsignedValue4);
-      if (integerValue3 == 0) {
-        localValue_98 = (float)(globalData_005bdb08 + 0x18);
+    local_74 = arg1;
+    local_c4 = (double)((float)local_90 + local_f4 * 12288.0);
+    local_bc = local_88 + (double)local_f0 * 12288.0;
+    local_b4 = local_80 + (double)local_ec * 12288.0;
+    uVal4 = Game_GetEvent8(local_78,0x20000000);
+    uVal4 = Game_GetWorld(local_70,&local_90,&local_c4,1,uVal4);
+    Coll_Lines(uVal4);
+    if (((local_18 != 0) && (local_24 != 0)) &&
+       ((local_20 == 0 && (*(int32_t *)(*(int32_t *)(local_24 + 600) + 0x58) != 0)))) {
+      uVal4 = Game_GetRandom();
+      fVal9 = (long double)Random_Float(uVal4);
+      local_d4 = (float)((fVal9 + (long double)1.0) * (long double)614.4);
+      uVal4 = Game_GetRandom(2);
+      iVal3 = Random_Int(uVal4);
+      if (iVal3 == 0) {
+        local_98 = (float)(globalData_005bdb08 + 0x18);
       }
-      else if (integerValue3 == 1) {
-        localValue_98 = (float)(globalData_005bdb10 + 0x18);
+      else if (iVal3 == 1) {
+        local_98 = (float)(globalData_005bdb10 + 0x18);
       }
       else {
-        localValue_98 = localValue_d4;
+        local_98 = local_d4;
       }
-      localValue_a0 = localValue_70;
-      localValue_9c = 0;
-      localValue_94 = localValue_d4;
-      unsignedValue5 = BulletHole_GetEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(localValue_70[0] + 0x1c)] !=
+      local_a0 = local_70;
+      local_9c = 0;
+      local_94 = local_d4;
+      uVal5 = BulletHole_GetEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(local_70[0] + 0x1c)] !=
           (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(localValue_70[0] + 0x1c)])
-                  (localValue_70[0],&localValue_a0);
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(local_70[0] + 0x1c)])
+                  (local_70[0],&local_a0);
       }
     }
-    localValue_e8 = 0;
-    localValue_e4 = 0;
-    localValue_e0 = 0;
-    localValue_d0 = 0x42fe0000;
-    localValue_cc = 0x42fe0000;
-    localValue_c8 = 0x42fe0000;
-    localValue_dc = 0x4499999a;
-    localValue_d8 = 0x4499999a;
-    if ((*(int32_t **)(parameter1 + 0x838) == (int32_t *)0x0) ||
-       (integerValue3 = **(int32_t **)(parameter1 + 0x838), integerValue3 == 0)) {
-      unsignedValue4 = Game_GetWorld(globalData_005bdad4 + 0x18,&localValue_e8,&localValue_d0,&localValue_dc,0x48c80000,0x1080000,
+    local_e8 = 0;
+    local_e4 = 0;
+    local_e0 = 0;
+    local_d0 = 0x42fe0000;
+    local_cc = 0x42fe0000;
+    local_c8 = 0x42fe0000;
+    local_dc = 0x4499999a;
+    local_d8 = 0x4499999a;
+    if ((*(int32_t **)(arg1 + 0x838) == (int32_t *)0x0) ||
+       (iVal3 = **(int32_t **)(arg1 + 0x838), iVal3 == 0)) {
+      uVal4 = Game_GetWorld(globalData_005bdad4 + 0x18,&local_e8,&local_d0,&local_dc,0x48c80000,0x1080000,
                             (int32_t)(0xf / (int64_t)(int32_t)*(int16_t *)(*(int32_t *)(globalData_005bdad4 + 0x24) + 4)
                                  ),0,0,2,0);
-      unsignedValue4 = Level_GetDynamic(unsignedValue4);
-      integerValue3 = Particle2D_New(unsignedValue4);
-      if (*(int32_t *)(parameter1 + 0x838) != 0) {
-        TaskRef_Remove(*(int32_t *)(parameter1 + 0x838));
+      uVal4 = Level_GetDynamic(uVal4);
+      iVal3 = Particle2D_New(uVal4);
+      if (*(int32_t *)(arg1 + 0x838) != 0) {
+        TaskRef_Remove(*(int32_t *)(arg1 + 0x838));
       }
-      unsignedValue4 = TaskRef_Add(integerValue3);
-      *(uint32_t *)(parameter1 + 0x838) = unsignedValue4;
+      uVal4 = TaskRef_Add(iVal3);
+      *(uint32_t *)(arg1 + 0x838) = uVal4;
     }
-    unsignedPointer7 = unsignedPointer1;
-    doublePointer8 = &localValue_90;
-    for (integerValue6 = 6; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-      *(uint32_t *)doublePointer8 = *unsignedPointer7;
-      unsignedPointer7 = unsignedPointer7 + 1;
-      doublePointer8 = (double *)((int32_t)doublePointer8 + 4);
+    uPtr7 = uPtr1;
+    dPtr8 = &local_90;
+    for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
+      *(uint32_t *)dPtr8 = *uPtr7;
+      uPtr7 = uPtr7 + 1;
+      dPtr8 = (double *)((int32_t)dPtr8 + 4);
     }
-    stackUnsignedValue_ac = 0;
-    stackUnsignedValue_a8 = 0;
-    stackUnsignedValue_a4 = 0;
-    Particle2D_Add(integerValue3,&localValue_90,&stackUnsignedValue_ac,0x3f800000,0,0,0x3f800000,0xf,0);
-    localValue_e8 = 0;
-    localValue_e4 = 0;
-    localValue_e0 = 0xc16ddf15;
-    localValue_d0 = 0x42fe0000;
-    localValue_cc = 0x42fe0000;
-    localValue_c8 = 0x42fe0000;
-    localValue_dc = 0x42cccccd;
-    localValue_d8 = 0x42cccccd;
-    if ((*(int32_t **)(parameter1 + 0x83c) == (int32_t *)0x0) ||
-       (integerValue3 = **(int32_t **)(parameter1 + 0x83c), integerValue3 == 0)) {
-      unsignedValue4 = Game_GetWorld(globalData_005bdad0 + 0x18,&localValue_e8,&localValue_d0,&localValue_dc,0x48c80000,0x80000,0,0
+    stackU_ac = 0;
+    stackU_a8 = 0;
+    stackU_a4 = 0;
+    Particle2D_Add(iVal3,&local_90,&stackU_ac,0x3f800000,0,0,0x3f800000,0xf,0);
+    local_e8 = 0;
+    local_e4 = 0;
+    local_e0 = 0xc16ddf15;
+    local_d0 = 0x42fe0000;
+    local_cc = 0x42fe0000;
+    local_c8 = 0x42fe0000;
+    local_dc = 0x42cccccd;
+    local_d8 = 0x42cccccd;
+    if ((*(int32_t **)(arg1 + 0x83c) == (int32_t *)0x0) ||
+       (iVal3 = **(int32_t **)(arg1 + 0x83c), iVal3 == 0)) {
+      uVal4 = Game_GetWorld(globalData_005bdad0 + 0x18,&local_e8,&local_d0,&local_dc,0x48c80000,0x80000,0,0
                             ,0,10,Human_BloodDrop);
-      unsignedValue4 = Level_GetDynamic(unsignedValue4);
-      integerValue3 = Particle2D_New(unsignedValue4);
-      if (*(int32_t *)(parameter1 + 0x83c) != 0) {
-        TaskRef_Remove(*(int32_t *)(parameter1 + 0x83c));
+      uVal4 = Level_GetDynamic(uVal4);
+      iVal3 = Particle2D_New(uVal4);
+      if (*(int32_t *)(arg1 + 0x83c) != 0) {
+        TaskRef_Remove(*(int32_t *)(arg1 + 0x83c));
       }
-      unsignedValue4 = TaskRef_Add(integerValue3);
-      *(uint32_t *)(parameter1 + 0x83c) = unsignedValue4;
+      uVal4 = TaskRef_Add(iVal3);
+      *(uint32_t *)(arg1 + 0x83c) = uVal4;
     }
-    unsignedValue4 = Game_GetRandom(3);
-    integerValue6 = Random_Int(unsignedValue4);
-    integerValue6 = integerValue6 + 3;
-    if (0 < integerValue6) {
+    uVal4 = Game_GetRandom(3);
+    iVal6 = Random_Int(uVal4);
+    iVal6 = iVal6 + 3;
+    if (0 < iVal6) {
       do {
-        unsignedValue4 = Game_GetRandom();
-        floatValue9 = (long double)Random_Float(unsignedValue4);
-        Particle2D_Emit(integerValue3,unsignedPointer1,&localValue_f4,0x3e32b8c3,0x43bd8000,0x44178000,0x3f800000,
-                        (float)(((floatValue9 - (long double)0.5) + (floatValue9 - (long double)0.5)) *
+        uVal4 = Game_GetRandom();
+        fVal9 = (long double)Random_Float(uVal4);
+        Particle2D_Emit(iVal3,uPtr1,&local_f4,0x3e32b8c3,0x43bd8000,0x44178000,0x3f800000,
+                        (float)(((fVal9 - (long double)0.5) + (fVal9 - (long double)0.5)) *
                                 (long double)0.05235988 + (long double)0.012799081),0,0x3f800000,0x1e,7);
-        integerValue6 = integerValue6 + -1;
-      } while (integerValue6 != 0);
+        iVal6 = iVal6 + -1;
+      } while (iVal6 != 0);
     }
-    localValue_f4 = *parameter2;
-    localValue_f0 = parameter2[1];
-    localValue_ec = parameter2[2];
-    if (((localValue_f4 != 0.0) || (localValue_f0 != 0.0)) || (localValue_ec != 0.0)) {
-      floatValue2 = 1.0 / SQRT(localValue_ec * localValue_ec + localValue_f0 * localValue_f0 + localValue_f4 * localValue_f4);
-      localValue_f4 = localValue_f4 * floatValue2;
-      localValue_f0 = localValue_f0 * floatValue2;
-      localValue_ec = localValue_ec * floatValue2;
+    local_f4 = *arg2;
+    local_f0 = arg2[1];
+    local_ec = arg2[2];
+    if (((local_f4 != 0.0) || (local_f0 != 0.0)) || (local_ec != 0.0)) {
+      fVal2 = 1.0 / SQRT(local_ec * local_ec + local_f0 * local_f0 + local_f4 * local_f4);
+      local_f4 = local_f4 * fVal2;
+      local_f0 = local_f0 * fVal2;
+      local_ec = local_ec * fVal2;
     }
-    localValue_f4 = -localValue_f4;
-    localValue_f0 = -localValue_f0;
-    localValue_ec = -localValue_ec;
-    localValue_e8 = 0;
-    localValue_e4 = 0;
-    localValue_e0 = 0xc232674f;
-    unsignedValue4 = Game_GetRandom(3);
-    integerValue6 = Random_Int(unsignedValue4);
-    integerValue6 = integerValue6 + 2;
-    if (0 < integerValue6) {
+    local_f4 = -local_f4;
+    local_f0 = -local_f0;
+    local_ec = -local_ec;
+    local_e8 = 0;
+    local_e4 = 0;
+    local_e0 = 0xc232674f;
+    uVal4 = Game_GetRandom(3);
+    iVal6 = Random_Int(uVal4);
+    iVal6 = iVal6 + 2;
+    if (0 < iVal6) {
       do {
-        unsignedValue4 = Game_GetRandom();
-        floatValue9 = (long double)Random_Float(unsignedValue4);
-        Particle2D_Emit(integerValue3,unsignedPointer1,&localValue_f4,0x3f9c61aa,0x42140000,0x42e20000,0x3f800000,
-                        (float)(((floatValue9 - (long double)0.5) + (floatValue9 - (long double)0.5)) *
+        uVal4 = Game_GetRandom();
+        fVal9 = (long double)Random_Float(uVal4);
+        Particle2D_Emit(iVal3,uPtr1,&local_f4,0x3f9c61aa,0x42140000,0x42e20000,0x3f800000,
+                        (float)(((fVal9 - (long double)0.5) + (fVal9 - (long double)0.5)) *
                                 (long double)0.05235988 + (long double)0.012799081),0,0x3f800000,0x1e,7);
-        integerValue6 = integerValue6 + -1;
-      } while (integerValue6 != 0);
+        iVal6 = iVal6 + -1;
+      } while (iVal6 != 0);
     }
   }
   return;

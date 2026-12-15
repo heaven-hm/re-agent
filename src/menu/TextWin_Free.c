@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_Free
  * Module    : menu
- * Signature : void TextWin_Free(int32_t *parameter1)
+ * Signature : void TextWin_Free(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "menu.h"
 
-void TextWin_Free(int32_t *parameter1)
+void TextWin_Free(int32_t *arg1)
 {
-  if (*parameter1 != 0) {
-    Grid_Free(*parameter1);
-    *parameter1 = 0;
+  if (*arg1 != 0) {
+    Grid_Free(*arg1);
+    *arg1 = 0;
   }
-  Mem_Free(parameter1);
+  Mem_Free(arg1);
   return;
 }

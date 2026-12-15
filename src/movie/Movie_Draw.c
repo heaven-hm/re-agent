@@ -3,7 +3,7 @@
  *
  * Name      : Movie_Draw
  * Module    : movie
- * Signature : uint32_t Movie_Draw(int32_t *parameter1)
+ * Signature : uint32_t Movie_Draw(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,61 +15,61 @@
  */
 #include "movie.h"
 
-uint32_t Movie_Draw(int32_t *parameter1)
+uint32_t Movie_Draw(int32_t *arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  int32_t *pointerValue6;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  int32_t *ptrVal6;
 
-  pointerValue3 = parameter1;
-  if (parameter1[8] != parameter1[7]) {
-    Movie_BlitFrame(parameter1);
-    if ((char)parameter1[0x5a] != '\0') {
-      integerValue5 = *parameter1;
+  ptrVal3 = arg1;
+  if (arg1[8] != arg1[7]) {
+    Movie_BlitFrame(arg1);
+    if ((char)arg1[0x5a] != '\0') {
+      iVal5 = *arg1;
       Frame_Reset();
-      Scene_Select(parameter1 + 0x5b,1);
-      integerValue1 = parameter1[0x453];
-      if (integerValue1 < parameter1[0x452]) {
-        if (parameter1[integerValue1 * 0x1f + 0x7a] + parameter1[integerValue1 * 0x1f + 0x78] +
-            parameter1[integerValue1 * 0x1f + 0x77] < integerValue5) {
-          parameter1[0x453] = integerValue1 + 1;
+      Scene_Select(arg1 + 0x5b,1);
+      iVal1 = arg1[0x453];
+      if (iVal1 < arg1[0x452]) {
+        if (arg1[iVal1 * 0x1f + 0x7a] + arg1[iVal1 * 0x1f + 0x78] +
+            arg1[iVal1 * 0x1f + 0x77] < iVal5) {
+          arg1[0x453] = iVal1 + 1;
         }
         else {
-          integerValue2 = parameter1[integerValue1 * 0x1f + 0x77];
-          parameter1 = (int32_t *)0x3f800000;
-          if (integerValue2 <= integerValue5) {
-            if (pointerValue3[integerValue1 * 0x1f + 0x75] != -1) {
-              integerValue4 = pointerValue3[integerValue1 * 0x1f + 0x79] + integerValue2;
-              if (integerValue5 < integerValue4) {
-                parameter1 = (int32_t *)(1.0 - (float)(integerValue4 - integerValue5) / (float)pointerValue3[integerValue1 * 0x1f + 0x79])
+          iVal2 = arg1[iVal1 * 0x1f + 0x77];
+          arg1 = (int32_t *)0x3f800000;
+          if (iVal2 <= iVal5) {
+            if (ptrVal3[iVal1 * 0x1f + 0x75] != -1) {
+              iVal4 = ptrVal3[iVal1 * 0x1f + 0x79] + iVal2;
+              if (iVal5 < iVal4) {
+                arg1 = (int32_t *)(1.0 - (float)(iVal4 - iVal5) / (float)ptrVal3[iVal1 * 0x1f + 0x79])
                 ;
               }
             }
-            if ((pointerValue3[integerValue1 * 0x1f + 0x76] != -1) &&
-               (pointerValue3[integerValue1 * 0x1f + 0x78] + integerValue2 <= integerValue5)) {
-              parameter1 = (int32_t *)((float)((pointerValue3[integerValue1 * 0x1f + 0x7a] - integerValue5) +
-                                        pointerValue3[integerValue1 * 0x1f + 0x78] + integerValue2) /
-                               (float)pointerValue3[integerValue1 * 0x1f + 0x7a]);
+            if ((ptrVal3[iVal1 * 0x1f + 0x76] != -1) &&
+               (ptrVal3[iVal1 * 0x1f + 0x78] + iVal2 <= iVal5)) {
+              arg1 = (int32_t *)((float)((ptrVal3[iVal1 * 0x1f + 0x7a] - iVal5) +
+                                        ptrVal3[iVal1 * 0x1f + 0x78] + iVal2) /
+                               (float)ptrVal3[iVal1 * 0x1f + 0x7a]);
             }
-            integerValue5 = 0;
-            if (0 < pointerValue3[integerValue1 * 0x1f + 0x7b]) {
-              pointerValue6 = pointerValue3 + integerValue1 * 0x1f + 0x88;
+            iVal5 = 0;
+            if (0 < ptrVal3[iVal1 * 0x1f + 0x7b]) {
+              ptrVal6 = ptrVal3 + iVal1 * 0x1f + 0x88;
               do {
-                *(float *)(*pointerValue6 + 0x14) =
-                     (float)parameter1 * (float)pointerValue3[integerValue1 * 0x1f + 0x7c] * 128.0;
-                *(float *)(*pointerValue6 + 0x18) =
-                     (float)parameter1 * (float)pointerValue3[integerValue1 * 0x1f + 0x7d] * 128.0;
-                *(float *)(*pointerValue6 + 0x1c) =
-                     (float)parameter1 * (float)pointerValue3[integerValue1 * 0x1f + 0x7e] * 128.0;
-                *(uint32_t *)(*pointerValue6 + 0x24) = *(uint32_t *)(*pointerValue6 + 0x24) | 0x80000;
-                *(int32_t **)(*pointerValue6 + 0x10) = parameter1;
-                Text_DrawAlt(*pointerValue6);
-                integerValue5 = integerValue5 + 1;
-                pointerValue6 = pointerValue6 + 1;
-              } while (integerValue5 < pointerValue3[integerValue1 * 0x1f + 0x7b]);
+                *(float *)(*ptrVal6 + 0x14) =
+                     (float)arg1 * (float)ptrVal3[iVal1 * 0x1f + 0x7c] * 128.0;
+                *(float *)(*ptrVal6 + 0x18) =
+                     (float)arg1 * (float)ptrVal3[iVal1 * 0x1f + 0x7d] * 128.0;
+                *(float *)(*ptrVal6 + 0x1c) =
+                     (float)arg1 * (float)ptrVal3[iVal1 * 0x1f + 0x7e] * 128.0;
+                *(uint32_t *)(*ptrVal6 + 0x24) = *(uint32_t *)(*ptrVal6 + 0x24) | 0x80000;
+                *(int32_t **)(*ptrVal6 + 0x10) = arg1;
+                Text_DrawAlt(*ptrVal6);
+                iVal5 = iVal5 + 1;
+                ptrVal6 = ptrVal6 + 1;
+              } while (iVal5 < ptrVal3[iVal1 * 0x1f + 0x7b]);
             }
           }
         }
@@ -78,7 +78,7 @@ uint32_t Movie_Draw(int32_t *parameter1)
       Debug_Log();
     }
     Display_SwapBuffers();
-    pointerValue3[8] = pointerValue3[7];
+    ptrVal3[8] = ptrVal3[7];
   }
   return 1;
 }

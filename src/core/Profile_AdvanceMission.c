@@ -3,7 +3,7 @@
  *
  * Name      : Profile_AdvanceMission
  * Module    : core
- * Signature : void Profile_AdvanceMission(int32_t parameter1)
+ * Signature : void Profile_AdvanceMission(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "core.h"
 
-void Profile_AdvanceMission(int32_t parameter1)
+void Profile_AdvanceMission(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
 
-  integerValue1 = Mission_GetFirst();
-  while ((integerValue1 != -1 && (integerValue1 != parameter1))) {
-    integerValue2 = Mission_Find(integerValue1);
-    integerValue3 = Profile_GetActive();
-    if (integerValue1 == *(int32_t *)(integerValue3 + 0x560)) {
-      integerValue1 = Profile_GetActive();
-      *(int32_t *)(integerValue1 + 0x560) = parameter1;
+  iVal1 = Mission_GetFirst();
+  while ((iVal1 != -1 && (iVal1 != arg1))) {
+    iVal2 = Mission_Find(iVal1);
+    iVal3 = Profile_GetActive();
+    if (iVal1 == *(int32_t *)(iVal3 + 0x560)) {
+      iVal1 = Profile_GetActive();
+      *(int32_t *)(iVal1 + 0x560) = arg1;
     }
-    integerValue1 = *(int32_t *)(integerValue2 + 0x4a4);
+    iVal1 = *(int32_t *)(iVal2 + 0x4a4);
   }
   return;
 }

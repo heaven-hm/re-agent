@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_Changed
  * Module    : menu
- * Signature : void TypeWriterBox_Changed(int32_t parameter1,uint32_t parameter2)
+ * Signature : void TypeWriterBox_Changed(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,69 +15,69 @@
  */
 #include "menu.h"
 
-void TypeWriterBox_Changed(int32_t parameter1,uint32_t parameter2)
+void TypeWriterBox_Changed(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  int32_t *pointerValue5;
-  char **codePointerPointer6;
-  int32_t integerValue7;
-  int32_t integerValue8;
-  int32_t *pointerValue9;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  int32_t *ptrVal5;
+  char **cPtrPtr6;
+  int32_t iVal7;
+  int32_t iVal8;
+  int32_t *ptrVal9;
   char *apcStack_10 [4];
 
-  integerValue7 = 4;
-  integerValue8 = *(int32_t *)(parameter1 + 0x44);
-  pointerValue9 = (int32_t *)(parameter1 + 0x78);
-  *(uint8_t **)(parameter1 + 0x58) = &globalData_00539c48;
-  *(uint32_t *)(parameter1 + 0x5c) = 0x82;
-  pointerValue5 = pointerValue9;
+  iVal7 = 4;
+  iVal8 = *(int32_t *)(arg1 + 0x44);
+  ptrVal9 = (int32_t *)(arg1 + 0x78);
+  *(uint8_t **)(arg1 + 0x58) = &globalData_00539c48;
+  *(uint32_t *)(arg1 + 0x5c) = 0x82;
+  ptrVal5 = ptrVal9;
   do {
-    if (*pointerValue5 != 0) {
-      Text_Free(*pointerValue5);
+    if (*ptrVal5 != 0) {
+      Text_Free(*ptrVal5);
     }
-    pointerValue5 = pointerValue5 + 1;
-    integerValue7 = integerValue7 + -1;
-  } while (integerValue7 != 0);
-  if (integerValue8 != 0) {
+    ptrVal5 = ptrVal5 + 1;
+    iVal7 = iVal7 + -1;
+  } while (iVal7 != 0);
+  if (iVal8 != 0) {
     apcStack_10[0] = string_font1_fnt_0053b574;
     apcStack_10[1] = string_font2_fnt_0053b568;
     apcStack_10[2] = string_font3_fnt_0053b55c;
     apcStack_10[3] = string_font4_fnt_0053b550;
-    codePointerPointer6 = apcStack_10;
-    integerValue7 = 4;
+    cPtrPtr6 = apcStack_10;
+    iVal7 = 4;
     do {
-      integerValue1 = MenuManager_FindFont(integerValue8,*codePointerPointer6);
-      if (integerValue1 != 0) {
-        integerValue1 = Text_New(integerValue1,0,0,&globalData_00567c74);
-        *pointerValue9 = integerValue1;
-        *(uint32_t *)(integerValue1 + 0x20) = 0;
+      iVal1 = MenuManager_FindFont(iVal8,*cPtrPtr6);
+      if (iVal1 != 0) {
+        iVal1 = Text_New(iVal1,0,0,&globalData_00567c74);
+        *ptrVal9 = iVal1;
+        *(uint32_t *)(iVal1 + 0x20) = 0;
       }
-      codePointerPointer6 = codePointerPointer6 + 1;
-      pointerValue9 = pointerValue9 + 1;
-      integerValue7 = integerValue7 + -1;
-    } while (integerValue7 != 0);
-    integerValue8 = 0;
-    if (0 < *(int32_t *)(parameter1 + 0x5c)) {
-      integerValue7 = 0;
+      cPtrPtr6 = cPtrPtr6 + 1;
+      ptrVal9 = ptrVal9 + 1;
+      iVal7 = iVal7 + -1;
+    } while (iVal7 != 0);
+    iVal8 = 0;
+    if (0 < *(int32_t *)(arg1 + 0x5c)) {
+      iVal7 = 0;
       do {
-        integerValue1 = integerValue7 + *(int32_t *)(parameter1 + 0x58);
-        if (*(int32_t *)(integerValue1 + 0x18) == 0) {
-          *(uint32_t *)(integerValue1 + 0x20) = *(uint32_t *)(integerValue1 + 0x1c);
+        iVal1 = iVal7 + *(int32_t *)(arg1 + 0x58);
+        if (*(int32_t *)(iVal1 + 0x18) == 0) {
+          *(uint32_t *)(iVal1 + 0x20) = *(uint32_t *)(iVal1 + 0x1c);
         }
         else {
-          unsignedValue2 = MenuManager_GetString(*(uint32_t *)(parameter1 + 0x44),*(uint32_t *)(integerValue1 + 0x1c));
-          *(uint32_t *)(integerValue1 + 0x20) = unsignedValue2;
+          uVal2 = MenuManager_GetString(*(uint32_t *)(arg1 + 0x44),*(uint32_t *)(iVal1 + 0x1c));
+          *(uint32_t *)(iVal1 + 0x20) = uVal2;
         }
-        integerValue8 = integerValue8 + 1;
-        integerValue7 = integerValue7 + 0x24;
-      } while (integerValue8 < *(int32_t *)(parameter1 + 0x5c));
+        iVal8 = iVal8 + 1;
+        iVal7 = iVal7 + 0x24;
+      } while (iVal8 < *(int32_t *)(arg1 + 0x5c));
     }
   }
-  unsignedValue3 = Param_GetChangedEvent();
-  unsignedValue4 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (unsignedValue4 & 0xffff)])(parameter1,parameter2);
+  uVal3 = Param_GetChangedEvent();
+  uVal4 = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uVal4 & 0xffff)])(arg1,arg2);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponMeleeEnter
  * Module    : human
- * Signature : void HumanPlayer_WeaponMeleeEnter(int32_t parameter1,int32_t parameter2)
+ * Signature : void HumanPlayer_WeaponMeleeEnter(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanPlayer_WeaponMeleeEnter(int32_t parameter1,int32_t parameter2)
+void HumanPlayer_WeaponMeleeEnter(int32_t arg1,int32_t arg2)
 {
-  *(uint32_t *)(parameter2 + 0x4e8) = 0;
-  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_WeaponMeleeRun;
+  *(uint32_t *)(arg2 + 0x4e8) = 0;
+  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_WeaponMeleeRun;
   return;
 }

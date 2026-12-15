@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Create
  * Module    : anim
- * Signature : void BoneObj_Create(int32_t *parameter1,int32_t parameter2)
+ * Signature : void BoneObj_Create(int32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "anim.h"
 
-void BoneObj_Create(int32_t *parameter1,int32_t parameter2)
+void BoneObj_Create(int32_t *arg1,int32_t arg2)
 {
-  int32_t *pointerValue1;
-  char characterValue2;
-  int32_t integerValue3;
-  uint32_t localValue_84 [30];
-  int32_t localValue_c;
-  uint32_t localValue_8;
+  int32_t *ptrVal1;
+  char cVal2;
+  int32_t iVal3;
+  uint32_t local_84 [30];
+  int32_t local_c;
+  uint32_t local_8;
 
-  *parameter1 = parameter2;
-  pointerValue1 = &globalData_00a542f0 + parameter2 * 3;
-  parameter1[1] = 0;
-  localValue_c = 0;
-  localValue_8 = 0;
-  localValue_84[0] = 0xffffffff;
-  if (*pointerValue1 == 0) {
-    parameter1[2] = 0;
-    Error_Show(string_Failed_to_create_boneobj_of_type_00548514,parameter2);
+  *arg1 = arg2;
+  ptrVal1 = &globalData_00a542f0 + arg2 * 3;
+  arg1[1] = 0;
+  local_c = 0;
+  local_8 = 0;
+  local_84[0] = 0xffffffff;
+  if (*ptrVal1 == 0) {
+    arg1[2] = 0;
+    Error_Show(string_Failed_to_create_boneobj_of_type_00548514,arg2);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  characterValue2 = Mem_GetMode();
-  integerValue3 = *pointerValue1;
-  if (characterValue2 == '\0') {
+  cVal2 = Mem_GetMode();
+  iVal3 = *ptrVal1;
+  if (cVal2 == '\0') {
     Mem_SetDefaultMode();
   }
-  integerValue3 = Mem_Alloc(integerValue3 * 0x84,4);
-  parameter1[2] = integerValue3;
-  if (characterValue2 == '\0') {
+  iVal3 = Mem_Alloc(iVal3 * 0x84,4);
+  arg1[2] = iVal3;
+  if (cVal2 == '\0') {
     Mem_ClearMode();
   }
-  globalData_00a5467c = parameter1[2];
-  globalData_00a54638 = pointerValue1;
-  BoneObj_Build(localValue_84,0xffffffff);
-  for (; localValue_c != 0; localValue_c = *(int32_t *)(localValue_c + 0x7c)) {
-    *(uint32_t *)(localValue_c + 0x74) = 0;
+  globalData_00a5467c = arg1[2];
+  globalData_00a54638 = ptrVal1;
+  BoneObj_Build(local_84,0xffffffff);
+  for (; local_c != 0; local_c = *(int32_t *)(local_c + 0x7c)) {
+    *(uint32_t *)(local_c + 0x74) = 0;
   }
   return;
 }

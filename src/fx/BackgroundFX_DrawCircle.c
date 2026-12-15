@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_DrawCircle
  * Module    : fx
- * Signature : void BackgroundFX_DrawCircle(float *parameter1,float *parameter2)
+ * Signature : void BackgroundFX_DrawCircle(float *arg1,float *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,86 +15,86 @@
  */
 #include "fx.h"
 
-void BackgroundFX_DrawCircle(float *parameter1,float *parameter2)
+void BackgroundFX_DrawCircle(float *arg1,float *arg2)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  float floatValue8;
-  float floatValue9;
-  float floatValue10;
-  float floatValue11;
-  uint32_t *unsignedPointer12;
-  int32_t integerValue13;
-  int32_t integerValue14;
-  uint32_t *unsignedPointer15;
-  long double floatValue16;
-  long double floatValue17;
-  int32_t localValue_5e8;
-  uint32_t localValue_5d8;
-  uint32_t localValue_5d4;
-  uint32_t localValue_5d0;
-  int32_t localValue_5cc;
-  uint32_t *localValue_5c8;
-  uint32_t localValue_5c4 [7];
-  uint32_t localValue_5a8 [362];
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  float fVal6;
+  float fVal7;
+  float fVal8;
+  float fVal9;
+  float fVal10;
+  float fVal11;
+  uint32_t *uPtr12;
+  int32_t iVal13;
+  int32_t iVal14;
+  uint32_t *uPtr15;
+  long double fVal16;
+  long double fVal17;
+  int32_t local_5e8;
+  uint32_t local_5d8;
+  uint32_t local_5d4;
+  uint32_t local_5d0;
+  int32_t local_5cc;
+  uint32_t *local_5c8;
+  uint32_t local_5c4 [7];
+  uint32_t local_5a8 [362];
 
-  floatValue16 = (long double)0.0;
-  floatValue1 = parameter1[1];
-  floatValue2 = parameter2[2];
-  floatValue3 = *parameter1;
-  floatValue4 = *parameter2;
-  floatValue5 = parameter2[4];
-  floatValue6 = parameter1[1];
-  floatValue7 = parameter2[3];
-  floatValue8 = parameter2[1];
-  floatValue9 = *parameter1;
-  floatValue10 = parameter2[5];
-  floatValue11 = parameter1[2] * parameter2[6];
-  localValue_5e8 = (int32_t)(int64_t)ROUND(floatValue11 * 0.31415927);
-  if (0x27 < localValue_5e8) {
-    localValue_5e8 = 0x28;
+  fVal16 = (long double)0.0;
+  fVal1 = arg1[1];
+  fVal2 = arg2[2];
+  fVal3 = *arg1;
+  fVal4 = *arg2;
+  fVal5 = arg2[4];
+  fVal6 = arg1[1];
+  fVal7 = arg2[3];
+  fVal8 = arg2[1];
+  fVal9 = *arg1;
+  fVal10 = arg2[5];
+  fVal11 = arg1[2] * arg2[6];
+  local_5e8 = (int32_t)(int64_t)ROUND(fVal11 * 0.31415927);
+  if (0x27 < local_5e8) {
+    local_5e8 = 0x28;
   }
-  integerValue14 = 0;
-  if (0 < localValue_5e8) {
-    unsignedPointer12 = localValue_5a8;
-    integerValue13 = localValue_5e8;
+  iVal14 = 0;
+  if (0 < local_5e8) {
+    uPtr12 = local_5a8;
+    iVal13 = local_5e8;
     do {
-      floatValue17 = (long double)fcos(floatValue16);
-      unsignedPointer12[-1] = 0;
-      *unsignedPointer12 = 0x3f800000;
-      unsignedPointer12[1] = 0;
-      unsignedPointer12[-2] = 0x3d99999a;
-      unsignedPointer12[-4] = 0;
-      unsignedPointer12[-3] = 0;
-      unsignedPointer12[-5] = 0x3f800000;
-      integerValue13 = integerValue13 + -1;
-      unsignedPointer12[-7] = (float)(floatValue17 * (long double)floatValue11 +
-                           (long double)(floatValue3 * floatValue4 + floatValue1 * floatValue2 + floatValue5));
-      floatValue17 = (long double)fsin(floatValue16);
-      unsignedPointer12[-6] = (float)(floatValue17 * (long double)floatValue11 +
-                           (long double)(floatValue8 * floatValue9 + floatValue6 * floatValue7 + floatValue10));
-      floatValue16 = (long double)6.2831855 / (long double)localValue_5e8 + floatValue16;
-      unsignedPointer12 = unsignedPointer12 + 9;
-      integerValue14 = localValue_5e8;
-    } while (integerValue13 != 0);
+      fVal17 = (long double)fcos(fVal16);
+      uPtr12[-1] = 0;
+      *uPtr12 = 0x3f800000;
+      uPtr12[1] = 0;
+      uPtr12[-2] = 0x3d99999a;
+      uPtr12[-4] = 0;
+      uPtr12[-3] = 0;
+      uPtr12[-5] = 0x3f800000;
+      iVal13 = iVal13 + -1;
+      uPtr12[-7] = (float)(fVal17 * (long double)fVal11 +
+                           (long double)(fVal3 * fVal4 + fVal1 * fVal2 + fVal5));
+      fVal17 = (long double)fsin(fVal16);
+      uPtr12[-6] = (float)(fVal17 * (long double)fVal11 +
+                           (long double)(fVal8 * fVal9 + fVal6 * fVal7 + fVal10));
+      fVal16 = (long double)6.2831855 / (long double)local_5e8 + fVal16;
+      uPtr12 = uPtr12 + 9;
+      iVal14 = local_5e8;
+    } while (iVal13 != 0);
   }
-  localValue_5d0 = 0;
-  unsignedPointer12 = localValue_5c4;
-  unsignedPointer15 = localValue_5c4 + integerValue14 * 9;
-  for (integerValue13 = 9; integerValue13 != 0; integerValue13 = integerValue13 + -1) {
-    *unsignedPointer15 = *unsignedPointer12;
-    unsignedPointer12 = unsignedPointer12 + 1;
-    unsignedPointer15 = unsignedPointer15 + 1;
+  local_5d0 = 0;
+  uPtr12 = local_5c4;
+  uPtr15 = local_5c4 + iVal14 * 9;
+  for (iVal13 = 9; iVal13 != 0; iVal13 = iVal13 + -1) {
+    *uPtr15 = *uPtr12;
+    uPtr12 = uPtr12 + 1;
+    uPtr15 = uPtr15 + 1;
   }
-  localValue_5cc = localValue_5e8 + 1;
-  localValue_5c8 = localValue_5c4;
-  localValue_5d4 = 0x80000;
-  localValue_5d8 = 1;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&localValue_5d8);
+  local_5cc = local_5e8 + 1;
+  local_5c8 = local_5c4;
+  local_5d4 = 0x80000;
+  local_5d8 = 1;
+  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_5d8);
   return;
 }

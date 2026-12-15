@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_GetLengthTo
  * Module    : anim
- * Signature : long double SplineObj_GetLengthTo(float parameter1,int32_t parameter2)
+ * Signature : long double SplineObj_GetLengthTo(float arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "anim.h"
 
-long double SplineObj_GetLengthTo(float parameter1,int32_t parameter2)
+long double SplineObj_GetLengthTo(float arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint16_t extraOutputRegister;
-  int32_t integerValue3;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint16_t extraOutVar;
+  int32_t iVal3;
 
-  integerValue2 = Task_FindById(parameter1);
-  integerValue3 = 0;
-  parameter1 = 0.0;
-  if (integerValue2 == 0) {
+  iVal2 = Task_FindById(arg1);
+  iVal3 = 0;
+  arg1 = 0.0;
+  if (iVal2 == 0) {
     return (long double)0.0;
   }
-  integerValue2 = Task_FindChild(integerValue2,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
-  if (integerValue2 != 0) {
+  iVal2 = Task_FindChild(iVal2,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+  if (iVal2 != 0) {
     do {
-      if (integerValue3 == parameter2 + 1) break;
-      integerValue1 = *(int32_t *)(integerValue2 + 0xf0);
-      if (integerValue1 != 0) {
-        parameter1 = parameter1 + *(float *)(integerValue1 + 0xf8);
+      if (iVal3 == arg2 + 1) break;
+      iVal1 = *(int32_t *)(iVal2 + 0xf0);
+      if (iVal1 != 0) {
+        arg1 = arg1 + *(float *)(iVal1 + 0xf8);
       }
-      integerValue3 = integerValue3 + 1;
-      integerValue2 = Task_FindNext(integerValue2,((uint32_t)(((uint64_t)((int16_t)((uint32_t)integerValue1 >> 0x10)) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
-    } while (integerValue2 != 0);
+      iVal3 = iVal3 + 1;
+      iVal2 = Task_FindNext(iVal2,((uint32_t)(((uint64_t)((int16_t)((uint32_t)iVal1 >> 0x10)) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
+    } while (iVal2 != 0);
   }
-  return (long double)parameter1;
+  return (long double)arg1;
 }

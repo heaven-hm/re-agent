@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_ClearFlagD68
  * Module    : human
- * Signature : void HumanPlayer_ClearFlagD68(int32_t parameter1)
+ * Signature : void HumanPlayer_ClearFlagD68(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "human.h"
 
-void HumanPlayer_ClearFlagD68(int32_t parameter1)
+void HumanPlayer_ClearFlagD68(int32_t arg1)
 {
-  *(uint8_t *)(parameter1 + 0xd68) = 0;
+  *(uint8_t *)(arg1 + 0xd68) = 0;
   return;
 }

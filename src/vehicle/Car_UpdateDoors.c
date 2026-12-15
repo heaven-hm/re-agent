@@ -3,7 +3,7 @@
  *
  * Name      : Car_UpdateDoors
  * Module    : vehicle
- * Signature : void Car_UpdateDoors(int32_t parameter1)
+ * Signature : void Car_UpdateDoors(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "vehicle.h"
 
-void Car_UpdateDoors(int32_t parameter1)
+void Car_UpdateDoors(int32_t arg1)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  long double floatValue4;
-  uint32_t localValue_8;
+  char cVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  long double fVal4;
+  uint32_t local_8;
 
-  characterValue1 = VarString_HasExpr(parameter1 + 0x928);
-  if (characterValue1 != '\0') {
-    floatValue4 = (long double)VarString_EvalReal(parameter1 + 0x928,parameter1);
-    localValue_8 = (uint32_t)(int64_t)ROUND(floatValue4);
-    unsignedValue2 = CarDoor_GetType();
-    integerValue3 = Task_FindChild(*(uint32_t *)(parameter1 + 0xe8),unsignedValue2);
-    if (integerValue3 != 0) {
-      CarDoor_SetOpen(integerValue3,localValue_8);
+  cVal1 = VarString_HasExpr(arg1 + 0x928);
+  if (cVal1 != '\0') {
+    fVal4 = (long double)VarString_EvalReal(arg1 + 0x928,arg1);
+    local_8 = (uint32_t)(int64_t)ROUND(fVal4);
+    uVal2 = CarDoor_GetType();
+    iVal3 = Task_FindChild(*(uint32_t *)(arg1 + 0xe8),uVal2);
+    if (iVal3 != 0) {
+      CarDoor_SetOpen(iVal3,local_8);
     }
   }
   return;

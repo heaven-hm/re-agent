@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PopNumber
  * Module    : qtask
- * Signature : int32_t Qvm_PopNumber(int32_t *parameter1,int32_t *parameter2,float *parameter3)
+ * Signature : int32_t Qvm_PopNumber(int32_t *arg1,int32_t *arg2,float *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "qtask.h"
 
-int32_t Qvm_PopNumber(int32_t *parameter1,int32_t *parameter2,float *parameter3)
+int32_t Qvm_PopNumber(int32_t *arg1,int32_t *arg2,float *arg3)
 {
-  float *floatPointer1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
-  int32_t integerValue4;
-  int32_t *pointerValue5;
-  int32_t localValue_20;
-  int32_t localValue_18 [2];
-  double stackDoubleValue_10;
+  float *fPtr1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
+  int32_t iVal4;
+  int32_t *ptrVal5;
+  int32_t local_20;
+  int32_t local_18 [2];
+  double stackD_10;
 
-  floatPointer1 = parameter3;
-  pointerValue3 = parameter2;
-  integerValue2 = *(int32_t *)(parameter1[10] + parameter1[7] * 4);
-  if (integerValue2 == 1) {
-    Qvm_Pop(parameter1,parameter2,0,0);
-    *parameter3 = (float)*pointerValue3;
+  fPtr1 = arg3;
+  ptrVal3 = arg2;
+  iVal2 = *(int32_t *)(arg1[10] + arg1[7] * 4);
+  if (iVal2 == 1) {
+    Qvm_Pop(arg1,arg2,0,0);
+    *arg3 = (float)*ptrVal3;
     return 1;
   }
-  if (integerValue2 == 2) {
-    Qvm_Pop(parameter1,parameter3,0,0);
-    localValue_20 = (int32_t)(int64_t)ROUND(*floatPointer1);
-    *parameter2 = localValue_20;
+  if (iVal2 == 2) {
+    Qvm_Pop(arg1,arg3,0,0);
+    local_20 = (int32_t)(int64_t)ROUND(*fPtr1);
+    *arg2 = local_20;
     return 2;
   }
-  integerValue2 = Qvm_PopSymbol(parameter1,&parameter1);
-  if (integerValue2 != 0) {
-    if ((*parameter1 == 0) || (*parameter1 == 2)) {
-      pointerValue3 = (int32_t *)(*(CodePointer *)parameter1[4])(localValue_18,parameter1[6],0);
-      integerValue2 = parameter1[1];
-      pointerValue5 = localValue_18;
-      for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-        *pointerValue5 = *pointerValue3;
-        pointerValue3 = pointerValue3 + 1;
-        pointerValue5 = pointerValue5 + 1;
+  iVal2 = Qvm_PopSymbol(arg1,&arg1);
+  if (iVal2 != 0) {
+    if ((*arg1 == 0) || (*arg1 == 2)) {
+      ptrVal3 = (int32_t *)(*(CodePointer *)arg1[4])(local_18,arg1[6],0);
+      iVal2 = arg1[1];
+      ptrVal5 = local_18;
+      for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+        *ptrVal5 = *ptrVal3;
+        ptrVal3 = ptrVal3 + 1;
+        ptrVal5 = ptrVal5 + 1;
       }
-      if (integerValue2 == 1) {
-        *parameter2 = localValue_18[0];
-        *parameter3 = (float)localValue_18[0];
-        return integerValue2;
+      if (iVal2 == 1) {
+        *arg2 = local_18[0];
+        *arg3 = (float)local_18[0];
+        return iVal2;
       }
-      if (integerValue2 == 2) {
-        localValue_20 = (int32_t)(int64_t)ROUND(stackDoubleValue_10);
-        *parameter2 = localValue_20;
-        *parameter3 = (float)stackDoubleValue_10;
-        return integerValue2;
+      if (iVal2 == 2) {
+        local_20 = (int32_t)(int64_t)ROUND(stackD_10);
+        *arg2 = local_20;
+        *arg3 = (float)stackD_10;
+        return iVal2;
       }
     }
   }

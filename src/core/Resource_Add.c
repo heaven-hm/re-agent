@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Add
  * Module    : core
- * Signature : char * Resource_Add(int32_t parameter1,char *parameter2,uint32_t parameter3)
+ * Signature : char * Resource_Add(int32_t arg1,char *arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "core.h"
 
-char * Resource_Add(int32_t parameter1,char *parameter2,uint32_t parameter3)
+char * Resource_Add(int32_t arg1,char *arg2,uint32_t arg3)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  char *codePointer5;
-  char *codePointer6;
-  char *codePointer7;
-  uint8_t localValue_8 [8];
+  uint32_t uVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  char *cPtr5;
+  char *cPtr6;
+  char *cPtr7;
+  uint8_t local_8 [8];
 
-  File_GetTime(localValue_8,parameter1);
-  integerValue2 = Chunk_Id(parameter2);
-  if ((integerValue2 == 0x46464c49) && (integerValue2 = Chunk_FormType(parameter2), integerValue2 == 0x53455249)) {
-    integerValue2 = Resource_Create(parameter1,0,parameter2,0,0,localValue_8);
-    Sys_ErrorInResourceFileS(parameter1,integerValue2,parameter2,localValue_8);
-    *(uint32_t *)(integerValue2 + 0x2c) = 1;
-    return parameter2;
+  File_GetTime(local_8,arg1);
+  iVal2 = Chunk_Id(arg2);
+  if ((iVal2 == 0x46464c49) && (iVal2 = Chunk_FormType(arg2), iVal2 == 0x53455249)) {
+    iVal2 = Resource_Create(arg1,0,arg2,0,0,local_8);
+    Sys_ErrorInResourceFileS(arg1,iVal2,arg2,local_8);
+    *(uint32_t *)(iVal2 + 0x2c) = 1;
+    return arg2;
   }
-  if ((parameter3 < 8) || (integerValue2 = Unresolved_004AAD10(parameter2,string_RESOURCE_005470f0,8), integerValue2 != 0)) {
-    integerValue2 = Resource_Create(parameter1,0,parameter2,parameter3,2,localValue_8);
-    *(uint32_t *)(integerValue2 + 0x2c) = 1;
-    return parameter2;
+  if ((arg3 < 8) || (iVal2 = Unresolved_004AAD10(arg2,string_RESOURCE_005470f0,8), iVal2 != 0)) {
+    iVal2 = Resource_Create(arg1,0,arg2,arg3,2,local_8);
+    *(uint32_t *)(iVal2 + 0x2c) = 1;
+    return arg2;
   }
-  integerValue2 = Resource_Create(parameter1,0,parameter2,0,0,localValue_8);
-  *(uint32_t *)(integerValue2 + 0x2c) = 1;
-  parameter1 = *(int32_t *)(parameter2 + 8);
-  codePointer6 = parameter2 + 0x20;
-  if (parameter1 == 0) {
-    return parameter2;
+  iVal2 = Resource_Create(arg1,0,arg2,0,0,local_8);
+  *(uint32_t *)(iVal2 + 0x2c) = 1;
+  arg1 = *(int32_t *)(arg2 + 8);
+  cPtr6 = arg2 + 0x20;
+  if (arg1 == 0) {
+    return arg2;
   }
   do {
-    unsignedValue1 = *(uint32_t *)(codePointer6 + 8);
-    integerValue3 = *(int32_t *)(codePointer6 + 4);
-    codePointer5 = codePointer6 + 0xc;
-    codePointer7 = (char *)&globalData_00943c20;
-    for (unsignedValue4 = unsignedValue1 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-      *(uint32_t *)codePointer7 = *(uint32_t *)codePointer5;
-      codePointer5 = codePointer5 + 4;
-      codePointer7 = codePointer7 + 4;
+    uVal1 = *(uint32_t *)(cPtr6 + 8);
+    iVal3 = *(int32_t *)(cPtr6 + 4);
+    cPtr5 = cPtr6 + 0xc;
+    cPtr7 = (char *)&globalData_00943c20;
+    for (uVal4 = uVal1 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+      *(uint32_t *)cPtr7 = *(uint32_t *)cPtr5;
+      cPtr5 = cPtr5 + 4;
+      cPtr7 = cPtr7 + 4;
     }
-    for (unsignedValue4 = unsignedValue1 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-      *codePointer7 = *codePointer5;
-      codePointer5 = codePointer5 + 1;
-      codePointer7 = codePointer7 + 1;
+    for (uVal4 = uVal1 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+      *cPtr7 = *cPtr5;
+      cPtr5 = cPtr5 + 1;
+      cPtr7 = cPtr7 + 1;
     }
-    *(uint8_t *)((int32_t)&globalData_00943c20 + unsignedValue1) = 0;
-    codePointer5 = codePointer6 + (unsignedValue1 + 0x2b & 0xffffffe0);
-    codePointer6 = codePointer5 + (integerValue3 + 0x1fU & 0xffffffe0);
-    integerValue3 = Resource_Create(&globalData_00943c20,0,codePointer5,integerValue3,1,localValue_8);
-    List_AddTail(integerValue2 + 0x14,integerValue3 + 8);
-    parameter1 = parameter1 + -1;
-  } while (parameter1 != 0);
-  return parameter2;
+    *(uint8_t *)((int32_t)&globalData_00943c20 + uVal1) = 0;
+    cPtr5 = cPtr6 + (uVal1 + 0x2b & 0xffffffe0);
+    cPtr6 = cPtr5 + (iVal3 + 0x1fU & 0xffffffe0);
+    iVal3 = Resource_Create(&globalData_00943c20,0,cPtr5,iVal3,1,local_8);
+    List_AddTail(iVal2 + 0x14,iVal3 + 8);
+    arg1 = arg1 + -1;
+  } while (arg1 != 0);
+  return arg2;
 }

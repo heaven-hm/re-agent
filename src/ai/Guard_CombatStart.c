@@ -3,7 +3,7 @@
  *
  * Name      : Guard_CombatStart
  * Module    : ai
- * Signature : void Guard_CombatStart(int32_t parameter1,int32_t parameter2)
+ * Signature : void Guard_CombatStart(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "ai.h"
 
-void Guard_CombatStart(int32_t parameter1,int32_t parameter2)
+void Guard_CombatStart(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  int32_t integerValue3;
-  int32_t *pointerValue4;
-  uint32_t unsignedValue5;
-  int32_t *pointerValue6;
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  int32_t iVal3;
+  int32_t *ptrVal4;
+  uint32_t uVal5;
+  int32_t *ptrVal6;
 
-  integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  *(CodePointer **)(parameter2 + 0x18) = AICombatGuard_Stand;
-  *(CodePointer **)(parameter2 + 0x20) = AICombat_End;
-  *(uint32_t *)(parameter1 + 0x3dd0) = 0xffffffff;
-  *(uint32_t *)(parameter1 + 0x3dd4) = *(uint32_t *)(parameter1 + 0x3d44);
-  *(uint32_t *)(parameter1 + 0x3dd8) = 0xffffffff;
-  pointerValue2 = *(int32_t **)**(uint32_t **)(integerValue1 + 8);
-  pointerValue6 = (int32_t *)**(uint32_t **)(integerValue1 + 8);
-  if (pointerValue2 != (int32_t *)0x0) {
-    while ((pointerValue4 = pointerValue2, (int32_t *)pointerValue6[0xb] == (int32_t *)0x0 ||
-           (integerValue3 = *(int32_t *)pointerValue6[0xb], integerValue3 == 0))) {
-      pointerValue2 = (int32_t *)*pointerValue4;
-      pointerValue6 = pointerValue4;
-      if (pointerValue2 == (int32_t *)0x0) {
-        *(uint32_t *)(integerValue1 + 8) = 0;
-        *(uint32_t *)(integerValue1 + 0x20) = 0;
+  iVal1 = *(int32_t *)(arg2 + 0x28);
+  *(CodePointer **)(arg2 + 0x18) = AICombatGuard_Stand;
+  *(CodePointer **)(arg2 + 0x20) = AICombat_End;
+  *(uint32_t *)(arg1 + 0x3dd0) = 0xffffffff;
+  *(uint32_t *)(arg1 + 0x3dd4) = *(uint32_t *)(arg1 + 0x3d44);
+  *(uint32_t *)(arg1 + 0x3dd8) = 0xffffffff;
+  ptrVal2 = *(int32_t **)**(uint32_t **)(iVal1 + 8);
+  ptrVal6 = (int32_t *)**(uint32_t **)(iVal1 + 8);
+  if (ptrVal2 != (int32_t *)0x0) {
+    while ((ptrVal4 = ptrVal2, (int32_t *)ptrVal6[0xb] == (int32_t *)0x0 ||
+           (iVal3 = *(int32_t *)ptrVal6[0xb], iVal3 == 0))) {
+      ptrVal2 = (int32_t *)*ptrVal4;
+      ptrVal6 = ptrVal4;
+      if (ptrVal2 == (int32_t *)0x0) {
+        *(uint32_t *)(iVal1 + 8) = 0;
+        *(uint32_t *)(iVal1 + 0x20) = 0;
         return;
       }
     }
-    unsignedValue5 = AITarget_Add(parameter1,integerValue3);
-    *(uint32_t *)(parameter1 + 0x3aa8) = unsignedValue5;
+    uVal5 = AITarget_Add(arg1,iVal3);
+    *(uint32_t *)(arg1 + 0x3aa8) = uVal5;
   }
-  *(uint32_t *)(integerValue1 + 8) = 0;
-  *(uint32_t *)(integerValue1 + 0x20) = 0;
+  *(uint32_t *)(iVal1 + 8) = 0;
+  *(uint32_t *)(iVal1 + 0x20) = 0;
   return;
 }

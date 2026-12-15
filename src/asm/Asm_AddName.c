@@ -3,7 +3,7 @@
  *
  * Name      : Asm_AddName
  * Module    : asm
- * Signature : int32_t Asm_AddName(int32_t parameter1,uint8_t *parameter2)
+ * Signature : int32_t Asm_AddName(int32_t arg1,uint8_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,76 +15,76 @@
  */
 #include "asm.h"
 
-int32_t Asm_AddName(int32_t parameter1,uint8_t *parameter2)
+int32_t Asm_AddName(int32_t arg1,uint8_t *arg2)
 {
-  uint8_t byteValue1;
-  uint32_t *unsignedPointer2;
-  uint8_t *bytePointer3;
-  int32_t integerValue4;
-  uint32_t *unsignedPointer5;
-  uint32_t unsignedValue6;
-  uint32_t unsignedValue7;
-  int32_t integerValue8;
-  uint8_t *bytePointer9;
-  bool byteValue10;
+  uint8_t bVal1;
+  uint32_t *uPtr2;
+  uint8_t *bPtr3;
+  int32_t iVal4;
+  uint32_t *uPtr5;
+  uint32_t uVal6;
+  uint32_t uVal7;
+  int32_t iVal8;
+  uint8_t *bPtr9;
+  bool bVal10;
 
-  unsignedPointer5 = *(uint32_t **)(parameter1 + 0x2c);
-  integerValue8 = 0;
-  for (unsignedPointer2 = (uint32_t *)*unsignedPointer5; unsignedPointer2 != (uint32_t *)0x0; unsignedPointer2 = (uint32_t *)*unsignedPointer2)
+  uPtr5 = *(uint32_t **)(arg1 + 0x2c);
+  iVal8 = 0;
+  for (uPtr2 = (uint32_t *)*uPtr5; uPtr2 != (uint32_t *)0x0; uPtr2 = (uint32_t *)*uPtr2)
   {
-    bytePointer3 = (uint8_t *)(unsignedPointer5 + 2);
-    bytePointer9 = parameter2;
+    bPtr3 = (uint8_t *)(uPtr5 + 2);
+    bPtr9 = arg2;
     do {
-      byteValue1 = *bytePointer3;
-      byteValue10 = byteValue1 < *bytePointer9;
-      if (byteValue1 != *bytePointer9) {
+      bVal1 = *bPtr3;
+      bVal10 = bVal1 < *bPtr9;
+      if (bVal1 != *bPtr9) {
 label_004bb1c4:
-        integerValue4 = (1 - (uint32_t)byteValue10) - (uint32_t)(byteValue10 != 0);
+        iVal4 = (1 - (uint32_t)bVal10) - (uint32_t)(bVal10 != 0);
         goto label_004bb1c9;
       }
-      if (byteValue1 == 0) break;
-      byteValue1 = bytePointer3[1];
-      byteValue10 = byteValue1 < bytePointer9[1];
-      if (byteValue1 != bytePointer9[1]) goto label_004bb1c4;
-      bytePointer3 = bytePointer3 + 2;
-      bytePointer9 = bytePointer9 + 2;
-    } while (byteValue1 != 0);
-    integerValue4 = 0;
+      if (bVal1 == 0) break;
+      bVal1 = bPtr3[1];
+      bVal10 = bVal1 < bPtr9[1];
+      if (bVal1 != bPtr9[1]) goto label_004bb1c4;
+      bPtr3 = bPtr3 + 2;
+      bPtr9 = bPtr9 + 2;
+    } while (bVal1 != 0);
+    iVal4 = 0;
 label_004bb1c9:
-    if (integerValue4 == 0) {
-      if (unsignedPointer5 != (uint32_t *)0x0) {
-        return integerValue8;
+    if (iVal4 == 0) {
+      if (uPtr5 != (uint32_t *)0x0) {
+        return iVal8;
       }
       break;
     }
-    integerValue8 = integerValue8 + 1;
-    unsignedPointer5 = unsignedPointer2;
+    iVal8 = iVal8 + 1;
+    uPtr5 = uPtr2;
   }
-  unsignedPointer5 = (uint32_t *)Mem_Alloc(0x88,4);
-  unsignedPointer5[1] = 0;
-  *unsignedPointer5 = 0;
-  List_AddTail((uint32_t *)(parameter1 + 0x2c),unsignedPointer5);
-  unsignedValue6 = 0xffffffff;
+  uPtr5 = (uint32_t *)Mem_Alloc(0x88,4);
+  uPtr5[1] = 0;
+  *uPtr5 = 0;
+  List_AddTail((uint32_t *)(arg1 + 0x2c),uPtr5);
+  uVal6 = 0xffffffff;
   do {
-    bytePointer3 = parameter2;
-    if (unsignedValue6 == 0) break;
-    unsignedValue6 = unsignedValue6 - 1;
-    bytePointer3 = parameter2 + 1;
-    byteValue1 = *parameter2;
-    parameter2 = bytePointer3;
-  } while (byteValue1 != 0);
-  unsignedValue6 = ~unsignedValue6;
-  bytePointer3 = bytePointer3 + -unsignedValue6;
-  bytePointer9 = (uint8_t *)(unsignedPointer5 + 2);
-  for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-    *(uint32_t *)bytePointer9 = *(uint32_t *)bytePointer3;
-    bytePointer3 = bytePointer3 + 4;
-    bytePointer9 = bytePointer9 + 4;
+    bPtr3 = arg2;
+    if (uVal6 == 0) break;
+    uVal6 = uVal6 - 1;
+    bPtr3 = arg2 + 1;
+    bVal1 = *arg2;
+    arg2 = bPtr3;
+  } while (bVal1 != 0);
+  uVal6 = ~uVal6;
+  bPtr3 = bPtr3 + -uVal6;
+  bPtr9 = (uint8_t *)(uPtr5 + 2);
+  for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+    *(uint32_t *)bPtr9 = *(uint32_t *)bPtr3;
+    bPtr3 = bPtr3 + 4;
+    bPtr9 = bPtr9 + 4;
   }
-  for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-    *bytePointer9 = *bytePointer3;
-    bytePointer3 = bytePointer3 + 1;
-    bytePointer9 = bytePointer9 + 1;
+  for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+    *bPtr9 = *bPtr3;
+    bPtr3 = bPtr3 + 1;
+    bPtr9 = bPtr9 + 1;
   }
-  return integerValue8;
+  return iVal8;
 }

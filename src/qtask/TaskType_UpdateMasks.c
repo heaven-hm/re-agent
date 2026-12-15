@@ -17,19 +17,19 @@
 
 void TaskType_UpdateMasks(void)
 {
-  uint16_t unsignedValue1;
-  uint16_t *unsignedPointer2;
-  int32_t integerValue3;
+  uint16_t uVal1;
+  uint16_t *uPtr2;
+  int32_t iVal3;
 
-  integerValue3 = 0;
-  unsignedPointer2 = &globalData_00af5f08;
+  iVal3 = 0;
+  uPtr2 = &globalData_00af5f08;
   do {
-    if (*(char *)((int32_t)unsignedPointer2 + -3) != '\0') {
-      unsignedValue1 = TaskType_GetMask(integerValue3);
-      *unsignedPointer2 = unsignedValue1;
+    if (*(char *)((int32_t)uPtr2 + -3) != '\0') {
+      uVal1 = TaskType_GetMask(iVal3);
+      *uPtr2 = uVal1;
     }
-    unsignedPointer2 = unsignedPointer2 + 0x18;
-    integerValue3 = integerValue3 + 1;
-  } while ((int32_t)unsignedPointer2 < 0xafa708);
+    uPtr2 = uPtr2 + 0x18;
+    iVal3 = iVal3 + 1;
+  } while ((int32_t)uPtr2 < 0xafa708);
   return;
 }

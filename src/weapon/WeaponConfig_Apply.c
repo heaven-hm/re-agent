@@ -3,7 +3,7 @@
  *
  * Name      : WeaponConfig_Apply
  * Module    : weapon
- * Signature : void WeaponConfig_Apply(int32_t parameter1)
+ * Signature : void WeaponConfig_Apply(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "weapon.h"
 
-void WeaponConfig_Apply(int32_t parameter1)
+void WeaponConfig_Apply(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t *unsignedPointer5;
-  int32_t stackIntegerValue_8;
-  uint32_t *stackUnsignedPointer_4;
+  uint32_t uVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  uint32_t *uPtr5;
+  int32_t stackI_8;
+  uint32_t *stackUPtr_4;
 
-  stackUnsignedPointer_4 = (uint32_t *)WeaponType_Find(*(uint32_t *)(parameter1 + 0x20));
-  if (stackUnsignedPointer_4 != (uint32_t *)0x0) {
-    unsignedValue1 = stackUnsignedPointer_4[0x1b8];
-    unsignedValue2 = stackUnsignedPointer_4[0x1b9];
-    stackIntegerValue_8 = parameter1;
-    unsignedPointer4 = (uint32_t *)(parameter1 + 0x20);
-    unsignedPointer5 = stackUnsignedPointer_4;
-    for (integerValue3 = 0x1ba; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-      *unsignedPointer5 = *unsignedPointer4;
-      unsignedPointer4 = unsignedPointer4 + 1;
-      unsignedPointer5 = unsignedPointer5 + 1;
+  stackUPtr_4 = (uint32_t *)WeaponType_Find(*(uint32_t *)(arg1 + 0x20));
+  if (stackUPtr_4 != (uint32_t *)0x0) {
+    uVal1 = stackUPtr_4[0x1b8];
+    uVal2 = stackUPtr_4[0x1b9];
+    stackI_8 = arg1;
+    uPtr4 = (uint32_t *)(arg1 + 0x20);
+    uPtr5 = stackUPtr_4;
+    for (iVal3 = 0x1ba; iVal3 != 0; iVal3 = iVal3 + -1) {
+      *uPtr5 = *uPtr4;
+      uPtr4 = uPtr4 + 1;
+      uPtr5 = uPtr5 + 1;
     }
-    stackUnsignedPointer_4[0x1b8] = unsignedValue1;
-    stackUnsignedPointer_4[0x1b9] = unsignedValue2;
-    integerValue3 = TaskType_IsUsed(*(uint32_t *)(parameter1 + 0x6f8));
-    if ((integerValue3 != 0) &&
-       ((CodePointer *)(&globalData_00a96ae0)[(_globalData_005690d8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x6f8)]
+    stackUPtr_4[0x1b8] = uVal1;
+    stackUPtr_4[0x1b9] = uVal2;
+    iVal3 = TaskType_IsUsed(*(uint32_t *)(arg1 + 0x6f8));
+    if ((iVal3 != 0) &&
+       ((CodePointer *)(&globalData_00a96ae0)[(_globalData_005690d8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x6f8)]
         != (CodePointer *)0x0)) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(_globalData_005690d8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x6f8)]
-      )(0,&stackIntegerValue_8);
+      (*(CodePointer *)(&globalData_00a96ae0)[(_globalData_005690d8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x6f8)]
+      )(0,&stackI_8);
     }
-    integerValue3 = TaskType_IsUsed(*(uint32_t *)(parameter1 + 0x6f4));
-    if ((integerValue3 != 0) &&
-       ((CodePointer *)(&globalData_00a96ae0)[(_globalData_005690d8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x6f4)]
+    iVal3 = TaskType_IsUsed(*(uint32_t *)(arg1 + 0x6f4));
+    if ((iVal3 != 0) &&
+       ((CodePointer *)(&globalData_00a96ae0)[(_globalData_005690d8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x6f4)]
         != (CodePointer *)0x0)) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(_globalData_005690d8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x6f4)]
-      )(0,&stackIntegerValue_8);
+      (*(CodePointer *)(&globalData_00a96ae0)[(_globalData_005690d8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x6f4)]
+      )(0,&stackI_8);
     }
   }
   return;

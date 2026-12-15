@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_UpdateSounds
  * Module    : scameralens
- * Signature : void SCameraLens_UpdateSounds(int32_t parameter1)
+ * Signature : void SCameraLens_UpdateSounds(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,56 +15,56 @@
  */
 #include "scameralens.h"
 
-void SCameraLens_UpdateSounds(int32_t parameter1)
+void SCameraLens_UpdateSounds(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  char *codePointer5;
+  int32_t *ptrVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  char *cPtr5;
 
-  integerValue4 = 0;
-  pointerValue1 = *(int32_t **)(parameter1 + 0x25c4);
-  integerValue3 = *(int32_t *)(parameter1 + 0x25d0);
-  if ((pointerValue1 != (int32_t *)0x0) && (integerValue4 = *pointerValue1, integerValue4 == 0)) {
-    TaskRef_Remove(pointerValue1);
-    *(uint32_t *)(parameter1 + 0x25c4) = 0;
+  iVal4 = 0;
+  ptrVal1 = *(int32_t **)(arg1 + 0x25c4);
+  iVal3 = *(int32_t *)(arg1 + 0x25d0);
+  if ((ptrVal1 != (int32_t *)0x0) && (iVal4 = *ptrVal1, iVal4 == 0)) {
+    TaskRef_Remove(ptrVal1);
+    *(uint32_t *)(arg1 + 0x25c4) = 0;
   }
-  if (*(int32_t *)(integerValue3 + 0x16c) == 0) {
-    if (integerValue4 != 0) {
-      Sound_Stop(integerValue4);
-      TaskRef_Remove(*(uint32_t *)(parameter1 + 0x25c4));
-      *(uint32_t *)(parameter1 + 0x25c4) = 0;
+  if (*(int32_t *)(iVal3 + 0x16c) == 0) {
+    if (iVal4 != 0) {
+      Sound_Stop(iVal4);
+      TaskRef_Remove(*(uint32_t *)(arg1 + 0x25c4));
+      *(uint32_t *)(arg1 + 0x25c4) = 0;
     }
   }
-  else if (integerValue4 == 0) {
-    unsignedValue2 = Level_GetDynamic(string_camera_beep_s_0053c618);
-    integerValue4 = Sound_Play(unsignedValue2);
-    if (integerValue4 != 0) {
-      Sound_SetPos(integerValue4,parameter1 + 0x20);
-      unsignedValue2 = TaskRef_Add(integerValue4);
-      *(uint32_t *)(parameter1 + 0x25c4) = unsignedValue2;
+  else if (iVal4 == 0) {
+    uVal2 = Level_GetDynamic(string_camera_beep_s_0053c618);
+    iVal4 = Sound_Play(uVal2);
+    if (iVal4 != 0) {
+      Sound_SetPos(iVal4,arg1 + 0x20);
+      uVal2 = TaskRef_Add(iVal4);
+      *(uint32_t *)(arg1 + 0x25c4) = uVal2;
     }
   }
-  integerValue4 = *(int32_t *)(parameter1 + 0x25c8);
-  if (*(char *)(integerValue3 + 0x169) == '\0') {
-    if (integerValue4 != 0) {
-      Sound_Stop(integerValue4);
-      *(uint32_t *)(parameter1 + 0x25c8) = 0;
+  iVal4 = *(int32_t *)(arg1 + 0x25c8);
+  if (*(char *)(iVal3 + 0x169) == '\0') {
+    if (iVal4 != 0) {
+      Sound_Stop(iVal4);
+      *(uint32_t *)(arg1 + 0x25c8) = 0;
     }
   }
-  else if (integerValue4 == 0) {
-    if (*(int32_t *)(integerValue3 + 0x164) == 0) {
-      codePointer5 = string_camera_beep_l_0053c5f8;
+  else if (iVal4 == 0) {
+    if (*(int32_t *)(iVal3 + 0x164) == 0) {
+      cPtr5 = string_camera_beep_l_0053c5f8;
     }
     else {
-      codePointer5 = string_camera_beep_al_0053c608;
+      cPtr5 = string_camera_beep_al_0053c608;
     }
-    unsignedValue2 = Level_GetDynamic(codePointer5);
-    integerValue3 = Sound_Play(unsignedValue2);
-    *(int32_t *)(parameter1 + 0x25c8) = integerValue3;
-    if (integerValue3 != 0) {
-      Sound_SetPos(integerValue3,parameter1 + 0x20);
+    uVal2 = Level_GetDynamic(cPtr5);
+    iVal3 = Sound_Play(uVal2);
+    *(int32_t *)(arg1 + 0x25c8) = iVal3;
+    if (iVal3 != 0) {
+      Sound_SetPos(iVal3,arg1 + 0x20);
       return;
     }
   }

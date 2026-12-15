@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Free
  * Module    : anim
- * Signature : void BoneObj_Free(int32_t *parameter1)
+ * Signature : void BoneObj_Free(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "anim.h"
 
-void BoneObj_Free(int32_t *parameter1)
+void BoneObj_Free(int32_t *arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
 
-  integerValue2 = 0;
-  if (0 < (int32_t)(&globalData_00a542f0)[*parameter1 * 3]) {
-    integerValue3 = 0;
+  iVal2 = 0;
+  if (0 < (int32_t)(&globalData_00a542f0)[*arg1 * 3]) {
+    iVal3 = 0;
     do {
-      integerValue1 = *(int32_t *)(integerValue3 + 0x80 + parameter1[2]);
-      if (integerValue1 != 0) {
-        BoneObj_DeleteBlendNode(integerValue1);
+      iVal1 = *(int32_t *)(iVal3 + 0x80 + arg1[2]);
+      if (iVal1 != 0) {
+        BoneObj_DeleteBlendNode(iVal1);
       }
-      integerValue2 = integerValue2 + 1;
-      *(uint32_t *)(integerValue3 + 0x80 + parameter1[2]) = 0;
-      integerValue3 = integerValue3 + 0x84;
-    } while (integerValue2 < (int32_t)(&globalData_00a542f0)[*parameter1 * 3]);
+      iVal2 = iVal2 + 1;
+      *(uint32_t *)(iVal3 + 0x80 + arg1[2]) = 0;
+      iVal3 = iVal3 + 0x84;
+    } while (iVal2 < (int32_t)(&globalData_00a542f0)[*arg1 * 3]);
   }
-  if (parameter1[2] != 0) {
-    Mem_Free(parameter1[2]);
-    parameter1[2] = 0;
+  if (arg1[2] != 0) {
+    Mem_Free(arg1[2]);
+    arg1[2] = 0;
   }
-  *parameter1 = 0;
-  parameter1[1] = 0;
-  parameter1[2] = 0;
+  *arg1 = 0;
+  arg1[1] = 0;
+  arg1[2] = 0;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ParamEnum_ForEachConstant
  * Module    : script
- * Signature : void ParamEnum_ForEachConstant(uint32_t parameter1)
+ * Signature : void ParamEnum_ForEachConstant(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-void ParamEnum_ForEachConstant(uint32_t parameter1)
+void ParamEnum_ForEachConstant(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Script_GetSymbolTable(ParamEnum_VisitConstant,parameter1);
-  DynObj_LinkDynamicCube(unsignedValue1);
+  uVal1 = Script_GetSymbolTable(ParamEnum_VisitConstant,arg1);
+  DynObj_LinkDynamicCube(uVal1);
   return;
 }

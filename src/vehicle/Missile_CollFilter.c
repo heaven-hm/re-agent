@@ -3,7 +3,7 @@
  *
  * Name      : Missile_CollFilter
  * Module    : vehicle
- * Signature : void Missile_CollFilter(int32_t parameter1,uint8_t *parameter2)
+ * Signature : void Missile_CollFilter(int32_t arg1,uint8_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "vehicle.h"
 
-void Missile_CollFilter(int32_t parameter1,uint8_t *parameter2)
+void Missile_CollFilter(int32_t arg1,uint8_t *arg2)
 {
-  if ((((parameter1 == *(int32_t *)(parameter2 + 4)) || (parameter1 == *(int32_t *)(parameter2 + 8))) ||
-      (parameter1 == *(int32_t *)(parameter2 + 0xc))) || (*(int16_t *)(parameter1 + 0x1c) == globalData_0053bb8c)) {
-    *parameter2 = 0;
+  if ((((arg1 == *(int32_t *)(arg2 + 4)) || (arg1 == *(int32_t *)(arg2 + 8))) ||
+      (arg1 == *(int32_t *)(arg2 + 0xc))) || (*(int16_t *)(arg1 + 0x1c) == globalData_0053bb8c)) {
+    *arg2 = 0;
     return;
   }
-  *parameter2 = 1;
+  *arg2 = 1;
   return;
 }

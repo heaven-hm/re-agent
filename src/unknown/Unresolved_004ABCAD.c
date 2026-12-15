@@ -17,51 +17,51 @@
 
 int32_t Unresolved_004ABCAD(void)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  int32_t *pointerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  int32_t *ptrVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  int32_t iVal6;
 
-  integerValue4 = -1;
-  integerValue6 = 0;
-  integerValue5 = 0;
-  pointerValue3 = &globalData_00c32440;
+  iVal4 = -1;
+  iVal6 = 0;
+  iVal5 = 0;
+  ptrVal3 = &globalData_00c32440;
   do {
-    unsignedPointer2 = (uint32_t *)*pointerValue3;
-    if (unsignedPointer2 == (uint32_t *)0x0) {
-      unsignedPointer2 = Unresolved_004AA670(0x100);
-      if (unsignedPointer2 != (uint32_t *)0x0) {
+    uPtr2 = (uint32_t *)*ptrVal3;
+    if (uPtr2 == (uint32_t *)0x0) {
+      uPtr2 = Unresolved_004AA670(0x100);
+      if (uPtr2 != (uint32_t *)0x0) {
         globalData_00c32540 = globalData_00c32540 + 0x20;
-        (&globalData_00c32440)[integerValue6] = unsignedPointer2;
-        unsignedPointer1 = unsignedPointer2;
-        for (; unsignedPointer2 < unsignedPointer1 + 0x40; unsignedPointer2 = unsignedPointer2 + 2) {
-          *(uint8_t *)(unsignedPointer2 + 1) = 0;
-          *unsignedPointer2 = 0xffffffff;
-          *(uint8_t *)((int32_t)unsignedPointer2 + 5) = 10;
-          unsignedPointer1 = (uint32_t *)(&globalData_00c32440)[integerValue6];
+        (&globalData_00c32440)[iVal6] = uPtr2;
+        uPtr1 = uPtr2;
+        for (; uPtr2 < uPtr1 + 0x40; uPtr2 = uPtr2 + 2) {
+          *(uint8_t *)(uPtr2 + 1) = 0;
+          *uPtr2 = 0xffffffff;
+          *(uint8_t *)((int32_t)uPtr2 + 5) = 10;
+          uPtr1 = (uint32_t *)(&globalData_00c32440)[iVal6];
         }
-        integerValue4 = integerValue6 << 5;
+        iVal4 = iVal6 << 5;
       }
-      return integerValue4;
+      return iVal4;
     }
-    unsignedPointer1 = unsignedPointer2 + 0x40;
-    for (; unsignedPointer2 < unsignedPointer1; unsignedPointer2 = unsignedPointer2 + 2) {
-      if ((*(uint8_t *)(unsignedPointer2 + 1) & 1) == 0) {
-        *unsignedPointer2 = 0xffffffff;
-        integerValue4 = ((int32_t)unsignedPointer2 - *pointerValue3 >> 3) + integerValue5;
-        if (integerValue4 != -1) {
-          return integerValue4;
+    uPtr1 = uPtr2 + 0x40;
+    for (; uPtr2 < uPtr1; uPtr2 = uPtr2 + 2) {
+      if ((*(uint8_t *)(uPtr2 + 1) & 1) == 0) {
+        *uPtr2 = 0xffffffff;
+        iVal4 = ((int32_t)uPtr2 - *ptrVal3 >> 3) + iVal5;
+        if (iVal4 != -1) {
+          return iVal4;
         }
         break;
       }
     }
-    pointerValue3 = pointerValue3 + 1;
-    integerValue6 = integerValue6 + 1;
-    integerValue5 = integerValue5 + 0x20;
-    if (0xc3253f < (int32_t)pointerValue3) {
-      return integerValue4;
+    ptrVal3 = ptrVal3 + 1;
+    iVal6 = iVal6 + 1;
+    iVal5 = iVal5 + 0x20;
+    if (0xc3253f < (int32_t)ptrVal3) {
+      return iVal4;
     }
   } while( true );
 }

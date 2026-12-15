@@ -3,7 +3,7 @@
  *
  * Name      : Car_WheelForce
  * Module    : vehicle
- * Signature : void Car_WheelForce(float *parameter1,float *parameter2,float *parameter3,float *parameter4, uint32_t parameter5,float parameter6,float parameter7)
+ * Signature : void Car_WheelForce(float *arg1,float *arg2,float *arg3,float *arg4, uint32_t arg5,float arg6,float arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,82 +15,82 @@
  */
 #include "vehicle.h"
 
-void Car_WheelForce(float *parameter1,float *parameter2,float *parameter3,float *parameter4, uint32_t parameter5,float parameter6,float parameter7)
+void Car_WheelForce(float *arg1,float *arg2,float *arg3,float *arg4, uint32_t arg5,float arg6,float arg7)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float localValue_70;
-  float localValue_6c;
-  float localValue_58;
-  float localValue_54;
-  float localValue_50;
-  float localValue_4c;
-  float localValue_48;
-  float localValue_44;
-  float localValue_40;
-  float localValue_3c;
-  float localValue_38;
-  float localValue_34;
-  float localValue_30;
-  float localValue_2c;
-  float localValue_28;
-  float localValue_24;
-  float localValue_20;
-  float localValue_1c;
-  float localValue_18;
-  float localValue_14;
-  float localValue_10;
-  float localValue_c;
-  float localValue_8;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  float fVal6;
+  float local_70;
+  float local_6c;
+  float local_58;
+  float local_54;
+  float local_50;
+  float local_4c;
+  float local_48;
+  float local_44;
+  float local_40;
+  float local_3c;
+  float local_38;
+  float local_34;
+  float local_30;
+  float local_2c;
+  float local_28;
+  float local_24;
+  float local_20;
+  float local_1c;
+  float local_18;
+  float local_14;
+  float local_10;
+  float local_c;
+  float local_8;
 
-  floatValue1 = *parameter1 * 44.600887 * parameter4[2];
-  localValue_4c = parameter3[2] * parameter2[2] + parameter3[1] * parameter2[1] + *parameter2 * *parameter3;
-  localValue_48 = parameter2[4] * parameter3[1] + parameter2[3] * *parameter3 + parameter2[5] * parameter3[2];
-  localValue_44 = *parameter3 * parameter2[6] + parameter3[1] * parameter2[7] + parameter3[2] * parameter2[8];
-  localValue_34 = localValue_4c;
-  localValue_30 = localValue_48;
-  localValue_2c = localValue_44;
-  Body_GetPointVelocity(&localValue_58,parameter1,&localValue_34);
-  floatValue2 = localValue_58 * *parameter4 + localValue_54 * parameter4[1] + localValue_50 * parameter4[2];
-  localValue_58 = *parameter4 * floatValue2 - localValue_58;
-  localValue_54 = parameter4[1] * floatValue2 - localValue_54;
-  localValue_50 = parameter4[2] * floatValue2 - localValue_50;
-  floatValue2 = SQRT(localValue_50 * localValue_50 + localValue_54 * localValue_54 + localValue_58 * localValue_58);
-  if (((localValue_58 != 0.0) || (localValue_54 != 0.0)) || (localValue_50 != 0.0)) {
-    floatValue3 = 1.0 / floatValue2;
-    localValue_58 = localValue_58 * floatValue3;
-    localValue_54 = localValue_54 * floatValue3;
-    localValue_50 = localValue_50 * floatValue3;
+  fVal1 = *arg1 * 44.600887 * arg4[2];
+  local_4c = arg3[2] * arg2[2] + arg3[1] * arg2[1] + *arg2 * *arg3;
+  local_48 = arg2[4] * arg3[1] + arg2[3] * *arg3 + arg2[5] * arg3[2];
+  local_44 = *arg3 * arg2[6] + arg3[1] * arg2[7] + arg3[2] * arg2[8];
+  local_34 = local_4c;
+  local_30 = local_48;
+  local_2c = local_44;
+  Body_GetPointVelocity(&local_58,arg1,&local_34);
+  fVal2 = local_58 * *arg4 + local_54 * arg4[1] + local_50 * arg4[2];
+  local_58 = *arg4 * fVal2 - local_58;
+  local_54 = arg4[1] * fVal2 - local_54;
+  local_50 = arg4[2] * fVal2 - local_50;
+  fVal2 = SQRT(local_50 * local_50 + local_54 * local_54 + local_58 * local_58);
+  if (((local_58 != 0.0) || (local_54 != 0.0)) || (local_50 != 0.0)) {
+    fVal3 = 1.0 / fVal2;
+    local_58 = local_58 * fVal3;
+    local_54 = local_54 * fVal3;
+    local_50 = local_50 * fVal3;
   }
-  floatValue5 = localValue_50 * parameter2[6] + localValue_58 * *parameter2 + localValue_54 * parameter2[3];
-  floatValue4 = localValue_58 * parameter2[1] + localValue_50 * parameter2[7] + localValue_54 * parameter2[4];
-  floatValue3 = localValue_50 * parameter2[8] + localValue_58 * parameter2[2] + localValue_54 * parameter2[5];
-  Matrix_SetRotZ(&localValue_28,parameter5);
-  floatValue6 = localValue_10 * floatValue5 + localValue_c * floatValue4 + localValue_8 * floatValue3;
-  parameter6 = (localValue_28 * floatValue5 + localValue_24 * floatValue4 + localValue_20 * floatValue3) * parameter6;
-  parameter7 = (localValue_1c * floatValue5 + localValue_18 * floatValue4 + localValue_14 * floatValue3) * parameter7;
-  floatValue5 = localValue_28 * parameter6 + localValue_1c * parameter7 + localValue_10 * floatValue6;
-  floatValue4 = localValue_24 * parameter6 + localValue_18 * parameter7 + localValue_c * floatValue6;
-  floatValue3 = localValue_20 * parameter6 + localValue_14 * parameter7 + localValue_8 * floatValue6;
-  if (floatValue2 <= (floatValue1 * 4.0) / *parameter1) {
-    localValue_70 = floatValue5 * floatValue2 * *parameter1 * 0.1;
-    localValue_6c = floatValue2 * floatValue4 * *parameter1 * 0.1;
-    localValue_44 = floatValue2 * floatValue3 * *parameter1 * 0.1;
+  fVal5 = local_50 * arg2[6] + local_58 * *arg2 + local_54 * arg2[3];
+  fVal4 = local_58 * arg2[1] + local_50 * arg2[7] + local_54 * arg2[4];
+  fVal3 = local_50 * arg2[8] + local_58 * arg2[2] + local_54 * arg2[5];
+  Matrix_SetRotZ(&local_28,arg5);
+  fVal6 = local_10 * fVal5 + local_c * fVal4 + local_8 * fVal3;
+  arg6 = (local_28 * fVal5 + local_24 * fVal4 + local_20 * fVal3) * arg6;
+  arg7 = (local_1c * fVal5 + local_18 * fVal4 + local_14 * fVal3) * arg7;
+  fVal5 = local_28 * arg6 + local_1c * arg7 + local_10 * fVal6;
+  fVal4 = local_24 * arg6 + local_18 * arg7 + local_c * fVal6;
+  fVal3 = local_20 * arg6 + local_14 * arg7 + local_8 * fVal6;
+  if (fVal2 <= (fVal1 * 4.0) / *arg1) {
+    local_70 = fVal5 * fVal2 * *arg1 * 0.1;
+    local_6c = fVal2 * fVal4 * *arg1 * 0.1;
+    local_44 = fVal2 * fVal3 * *arg1 * 0.1;
   }
   else {
-    localValue_70 = floatValue5 * floatValue1 * 0.24;
-    localValue_6c = floatValue4 * floatValue1 * 0.24;
-    localValue_44 = floatValue3 * floatValue1 * 0.24;
+    local_70 = fVal5 * fVal1 * 0.24;
+    local_6c = fVal4 * fVal1 * 0.24;
+    local_44 = fVal3 * fVal1 * 0.24;
   }
-  localValue_4c = localValue_70;
-  localValue_40 = *parameter3;
-  localValue_48 = localValue_6c;
-  localValue_3c = parameter3[1];
-  localValue_38 = parameter3[2];
-  Body_AddForce(parameter1,&localValue_4c);
+  local_4c = local_70;
+  local_40 = *arg3;
+  local_48 = local_6c;
+  local_3c = arg3[1];
+  local_38 = arg3[2];
+  Body_AddForce(arg1,&local_4c);
   return;
 }

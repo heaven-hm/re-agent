@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_SetCountry
  * Module    : core
- * Signature : void AppContext_SetCountry(char *parameter1)
+ * Signature : void AppContext_SetCountry(char *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "core.h"
 
-void AppContext_SetCountry(char *parameter1)
+void AppContext_SetCountry(char *arg1)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  char *codePointer4;
-  char *codePointer5;
+  char cVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  char *cPtr4;
+  char *cPtr5;
 
-  unsignedValue2 = 0xffffffff;
+  uVal2 = 0xffffffff;
   do {
-    codePointer4 = parameter1;
-    if (unsignedValue2 == 0) break;
-    unsignedValue2 = unsignedValue2 - 1;
-    codePointer4 = parameter1 + 1;
-    characterValue1 = *parameter1;
-    parameter1 = codePointer4;
-  } while (characterValue1 != '\0');
-  unsignedValue2 = ~unsignedValue2;
-  codePointer4 = codePointer4 + -unsignedValue2;
-  codePointer5 = (char *)&globalData_005c8c20;
-  for (unsignedValue3 = unsignedValue2 >> 2; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-    *(uint32_t *)codePointer5 = *(uint32_t *)codePointer4;
-    codePointer4 = codePointer4 + 4;
-    codePointer5 = codePointer5 + 4;
+    cPtr4 = arg1;
+    if (uVal2 == 0) break;
+    uVal2 = uVal2 - 1;
+    cPtr4 = arg1 + 1;
+    cVal1 = *arg1;
+    arg1 = cPtr4;
+  } while (cVal1 != '\0');
+  uVal2 = ~uVal2;
+  cPtr4 = cPtr4 + -uVal2;
+  cPtr5 = (char *)&globalData_005c8c20;
+  for (uVal3 = uVal2 >> 2; uVal3 != 0; uVal3 = uVal3 - 1) {
+    *(uint32_t *)cPtr5 = *(uint32_t *)cPtr4;
+    cPtr4 = cPtr4 + 4;
+    cPtr5 = cPtr5 + 4;
   }
-  for (unsignedValue2 = unsignedValue2 & 3; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-    *codePointer5 = *codePointer4;
-    codePointer4 = codePointer4 + 1;
-    codePointer5 = codePointer5 + 1;
+  for (uVal2 = uVal2 & 3; uVal2 != 0; uVal2 = uVal2 - 1) {
+    *cPtr5 = *cPtr4;
+    cPtr4 = cPtr4 + 1;
+    cPtr5 = cPtr5 + 1;
   }
   return;
 }

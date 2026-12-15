@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_GetLight
  * Module    : fx
- * Signature : void Particle2D_GetLight(int32_t parameter1,float *parameter2)
+ * Signature : void Particle2D_GetLight(int32_t arg1,float *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "fx.h"
 
-void Particle2D_GetLight(int32_t parameter1,float *parameter2)
+void Particle2D_GetLight(int32_t arg1,float *arg2)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  int32_t integerValue6;
-  int32_t *pointerValue7;
-  int32_t integerValue8;
-  float localValue_8;
-  float localValue_4;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  int32_t iVal6;
+  int32_t *ptrVal7;
+  int32_t iVal8;
+  float local_8;
+  float local_4;
 
-  floatValue5 = globalData_00b818a8;
-  floatValue4 = globalData_00b818a4;
-  localValue_8 = 0.0;
-  floatValue1 = 0.0;
-  floatValue2 = 0.0;
-  floatValue3 = 0.0;
-  localValue_4 = 0.0;
+  fVal5 = globalData_00b818a8;
+  fVal4 = globalData_00b818a4;
+  local_8 = 0.0;
+  fVal1 = 0.0;
+  fVal2 = 0.0;
+  fVal3 = 0.0;
+  local_4 = 0.0;
   if (globalData_00b041e8 < 1) {
-    floatValue1 = 0.0;
+    fVal1 = 0.0;
   }
   else {
-    pointerValue7 = globalData_00b041e4;
-    integerValue8 = globalData_00b041e8;
+    ptrVal7 = globalData_00b041e4;
+    iVal8 = globalData_00b041e8;
     do {
-      integerValue6 = *pointerValue7;
-      pointerValue7 = pointerValue7 + 1;
-      integerValue6 = integerValue6 * globalData_00b041f0;
-      floatValue1 = floatValue1 + *(float *)(integerValue6 + 0xc + globalData_00b041e0);
-      floatValue2 = floatValue2 + *(float *)(integerValue6 + 0x10 + globalData_00b041e0);
-      floatValue3 = floatValue3 + *(float *)(integerValue6 + 0x14 + globalData_00b041e0);
-      integerValue8 = integerValue8 + -1;
-    } while (integerValue8 != 0);
-    localValue_8 = floatValue2;
-    localValue_4 = floatValue3;
+      iVal6 = *ptrVal7;
+      ptrVal7 = ptrVal7 + 1;
+      iVal6 = iVal6 * globalData_00b041f0;
+      fVal1 = fVal1 + *(float *)(iVal6 + 0xc + globalData_00b041e0);
+      fVal2 = fVal2 + *(float *)(iVal6 + 0x10 + globalData_00b041e0);
+      fVal3 = fVal3 + *(float *)(iVal6 + 0x14 + globalData_00b041e0);
+      iVal8 = iVal8 + -1;
+    } while (iVal8 != 0);
+    local_8 = fVal2;
+    local_4 = fVal3;
   }
-  floatValue1 = floatValue1 + globalData_00b818a0;
-  *parameter2 = floatValue1;
-  parameter2[1] = floatValue4 + localValue_8;
-  parameter2[2] = floatValue5 + localValue_4;
-  *parameter2 = floatValue1 * *(float *)(parameter1 + 0xdc) * 255.0;
-  parameter2[1] = (floatValue4 + localValue_8) * *(float *)(parameter1 + 0xdc) * 255.0;
-  parameter2[2] = (floatValue5 + localValue_4) * *(float *)(parameter1 + 0xdc) * 255.0;
+  fVal1 = fVal1 + globalData_00b818a0;
+  *arg2 = fVal1;
+  arg2[1] = fVal4 + local_8;
+  arg2[2] = fVal5 + local_4;
+  *arg2 = fVal1 * *(float *)(arg1 + 0xdc) * 255.0;
+  arg2[1] = (fVal4 + local_8) * *(float *)(arg1 + 0xdc) * 255.0;
+  arg2[2] = (fVal5 + local_4) * *(float *)(arg1 + 0xdc) * 255.0;
   return;
 }

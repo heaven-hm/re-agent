@@ -3,7 +3,7 @@
  *
  * Name      : ComputerButtonItem_Draw
  * Module    : menu
- * Signature : void ComputerButtonItem_Draw(int32_t parameter1)
+ * Signature : void ComputerButtonItem_Draw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "menu.h"
 
-void ComputerButtonItem_Draw(int32_t parameter1)
+void ComputerButtonItem_Draw(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  if (*(char *)(parameter1 + 0x4e) != '\0') {
-    if (*(char *)(parameter1 + 0x80) != '\0') {
-      unsignedValue1 = *(uint32_t *)(parameter1 + 0x90);
+  if (*(char *)(arg1 + 0x4e) != '\0') {
+    if (*(char *)(arg1 + 0x80) != '\0') {
+      uVal1 = *(uint32_t *)(arg1 + 0x90);
       goto label_0046b5f0;
     }
-    if (*(char *)(parameter1 + 0x4e) != '\0') {
-      unsignedValue1 = *(uint32_t *)(parameter1 + 0x8c);
+    if (*(char *)(arg1 + 0x4e) != '\0') {
+      uVal1 = *(uint32_t *)(arg1 + 0x8c);
       goto label_0046b5f0;
     }
   }
-  unsignedValue1 = *(uint32_t *)(parameter1 + 0x88);
+  uVal1 = *(uint32_t *)(arg1 + 0x88);
 label_0046b5f0:
-  QVertex_DrawFrame(unsignedValue1,*(uint32_t *)(parameter1 + 0x78),*(uint32_t *)(parameter1 + 0x7c),0x43000000
+  QVertex_DrawFrame(uVal1,*(uint32_t *)(arg1 + 0x78),*(uint32_t *)(arg1 + 0x7c),0x43000000
                     ,0x43000000,0x43000000,0x3f800000,0x44029eb8,0,0x400c0000,0xffffffff);
-  if (*(int32_t *)(parameter1 + 0x84) != 0) {
-    *(uint32_t *)(*(int32_t *)(parameter1 + 0x84) + 0x20) = 0xffffffff;
-    Text_DrawAlt(*(uint32_t *)(parameter1 + 0x84));
+  if (*(int32_t *)(arg1 + 0x84) != 0) {
+    *(uint32_t *)(*(int32_t *)(arg1 + 0x84) + 0x20) = 0xffffffff;
+    Text_DrawAlt(*(uint32_t *)(arg1 + 0x84));
   }
   return;
 }

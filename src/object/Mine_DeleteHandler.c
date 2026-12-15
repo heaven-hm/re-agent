@@ -3,7 +3,7 @@
  *
  * Name      : Mine_DeleteHandler
  * Module    : object
- * Signature : void Mine_DeleteHandler(uint32_t parameter1)
+ * Signature : void Mine_DeleteHandler(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "object.h"
 
-void Mine_DeleteHandler(uint32_t parameter1)
+void Mine_DeleteHandler(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
+  uint32_t uVal1;
+  uint32_t uVal2;
 
-  unsignedValue1 = Game_GetTaskList1(parameter1);
-  QTaskList_Remove(unsignedValue1);
-  unsignedValue1 = Mine_GetList(parameter1);
-  QTaskList_Remove(unsignedValue1);
-  unsignedValue1 = Game_GetCutsceneList(parameter1);
-  QTaskList_Remove(unsignedValue1);
-  unsignedValue2 = ExplodeObject_GetType();
-  (**(CodePointer **)(&globalData_00a976e0 + (unsignedValue2 & 0xffff) * 4))(parameter1);
+  uVal1 = Game_GetTaskList1(arg1);
+  QTaskList_Remove(uVal1);
+  uVal1 = Mine_GetList(arg1);
+  QTaskList_Remove(uVal1);
+  uVal1 = Game_GetCutsceneList(arg1);
+  QTaskList_Remove(uVal1);
+  uVal2 = ExplodeObject_GetType();
+  (**(CodePointer **)(&globalData_00a976e0 + (uVal2 & 0xffff) * 4))(arg1);
   return;
 }

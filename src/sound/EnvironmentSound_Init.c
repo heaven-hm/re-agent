@@ -17,35 +17,37 @@
 
 void EnvironmentSound_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  uint8_t localValue_5c [32];
-  uint8_t localValue_3c;
-  uint8_t localValue_3b;
-  uint8_t localValue_3a;
-  uint8_t localValue_39;
-  uint8_t localValue_38 [56];
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint8_t local_5c [32];
+  uint8_t local_3c;
+  uint8_t local_3b;
+  uint8_t local_3a;
+  uint8_t local_39;
+  uint8_t local_38 [56];
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_New(string_EnvironmentSound_0053c0a4,0x5c,unsignedValue1);
-  globalData_0057bdb0 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,EnvironmentSound_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),1,EnvironmentSound_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),2,Task_Nothing);
-  unsignedValue1 = Param_GetTableEvent(EnvironmentSound_GetParams);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(EnvironmentSound_Changed);
-  QTask_RemoveEventCallback(globalData_0057bdb0,unsignedValue1);
+  uVal1 = Task_GetRootType(0,0);
+  uVal1 = TaskType_New(string_EnvironmentSound_0053c0a4,0x5c,uVal1);
+  globalData_0057bdb0 = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,0,EnvironmentSound_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),1,EnvironmentSound_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),2,Task_Nothing);
+  uVal1 = Param_GetTableEvent(EnvironmentSound_GetParams);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057bdb0) & 0xFFFFULL))),uVal1);
+  uVal1 = Param_GetChangedEvent(EnvironmentSound_Changed);
+  QTask_RemoveEventCallback(globalData_0057bdb0,uVal1);
   globalData_0057bda8 = ParamTable_New(5);
-  unsignedValue1 = Param_Bool8(7,0);
-  ParamTable_Add(globalData_0057bda8,localValue_5c,&localValue_3c,unsignedValue1);
-  unsignedValue1 = Param_Bool8(7,0);
-  ParamTable_Add(globalData_0057bda8,localValue_5c,&localValue_3b,unsignedValue1);
-  unsignedValue1 = Param_Bool8(7,0);
-  ParamTable_Add(globalData_0057bda8,localValue_5c,&localValue_3a,unsignedValue1);
-  unsignedValue1 = Param_Bool8(7,0);
-  ParamTable_Add(globalData_0057bda8,localValue_5c,&localValue_39,unsignedValue1);
-  unsignedValue1 = Param_String16(7,0);
-  ParamTable_Add(globalData_0057bda8,localValue_5c,localValue_38,unsignedValue1);
+  uVal1 = Param_Bool8(7,0);
+  ParamTable_Add(globalData_0057bda8,local_5c,&local_3c,uVal1);
+  uVal1 = Param_Bool8(7,0);
+  ParamTable_Add(globalData_0057bda8,local_5c,&local_3b,uVal1);
+  uVal1 = Param_Bool8(7,0);
+  ParamTable_Add(globalData_0057bda8,local_5c,&local_3a,uVal1);
+  uVal1 = Param_Bool8(7,0);
+  ParamTable_Add(globalData_0057bda8,local_5c,&local_39,uVal1);
+  uVal1 = Param_String16(7,0);
+  ParamTable_Add(globalData_0057bda8,local_5c,local_38,uVal1);
   return;
 }

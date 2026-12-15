@@ -3,7 +3,7 @@
  *
  * Name      : Script_RegisterSymbol
  * Module    : script
- * Signature : void Script_RegisterSymbol(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7)
+ * Signature : void Script_RegisterSymbol(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "script.h"
 
-void Script_RegisterSymbol(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7)
+void Script_RegisterSymbol(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
+  uint32_t *uPtr1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
 
   Mem_PushMode(1);
-  unsignedPointer1 = (uint32_t *)Mem_Alloc(0x1c,4);
-  unsignedPointer4 = unsignedPointer1;
-  for (integerValue3 = 7; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer4 = 0;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  uPtr1 = (uint32_t *)Mem_Alloc(0x1c,4);
+  uPtr4 = uPtr1;
+  for (iVal3 = 7; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr4 = 0;
+    uPtr4 = uPtr4 + 1;
   }
-  unsignedValue2 = SymbolTable_Add(globalData_00a43e88,parameter1,unsignedPointer1);
-  unsignedPointer1[5] = unsignedValue2;
-  unsignedPointer1[4] = parameter2;
-  unsignedPointer1[6] = parameter3;
-  unsignedPointer1[3] = parameter4;
-  *unsignedPointer1 = parameter5;
-  unsignedPointer1[1] = parameter6;
-  unsignedPointer1[2] = parameter7;
+  uVal2 = SymbolTable_Add(globalData_00a43e88,arg1,uPtr1);
+  uPtr1[5] = uVal2;
+  uPtr1[4] = arg2;
+  uPtr1[6] = arg3;
+  uPtr1[3] = arg4;
+  *uPtr1 = arg5;
+  uPtr1[1] = arg6;
+  uPtr1[2] = arg7;
   Mem_PopMode();
   return;
 }

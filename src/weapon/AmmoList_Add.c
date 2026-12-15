@@ -3,7 +3,7 @@
  *
  * Name      : AmmoList_Add
  * Module    : weapon
- * Signature : void AmmoList_Add(int32_t *parameter1,int32_t parameter2,int32_t parameter3)
+ * Signature : void AmmoList_Add(int32_t *arg1,int32_t arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "weapon.h"
 
-void AmmoList_Add(int32_t *parameter1,int32_t parameter2,int32_t parameter3)
+void AmmoList_Add(int32_t *arg1,int32_t arg2,int32_t arg3)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  int32_t *pointerValue3;
-  int32_t integerValue4;
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  int32_t *ptrVal3;
+  int32_t iVal4;
 
-  integerValue4 = 0;
-  integerValue1 = *parameter1;
-  if (0 < integerValue1) {
-    pointerValue3 = parameter1 + 1;
+  iVal4 = 0;
+  iVal1 = *arg1;
+  if (0 < iVal1) {
+    ptrVal3 = arg1 + 1;
     do {
-      if (*pointerValue3 == parameter2) {
-        if (pointerValue3 != (int32_t *)0x0) {
-          pointerValue2 = pointerValue3 + 1;
-          *pointerValue2 = pointerValue3[1] + parameter3;
+      if (*ptrVal3 == arg2) {
+        if (ptrVal3 != (int32_t *)0x0) {
+          ptrVal2 = ptrVal3 + 1;
+          *ptrVal2 = ptrVal3[1] + arg3;
           goto label_0047ce38;
         }
         break;
       }
-      integerValue4 = integerValue4 + 1;
-      pointerValue3 = pointerValue3 + 3;
-    } while (integerValue4 < integerValue1);
+      iVal4 = iVal4 + 1;
+      ptrVal3 = ptrVal3 + 3;
+    } while (iVal4 < iVal1);
   }
-  pointerValue3 = parameter1 + integerValue1 * 3 + 1;
-  pointerValue2 = pointerValue3 + 1;
-  *pointerValue3 = parameter2;
-  *pointerValue2 = parameter3;
-  *parameter1 = *parameter1 + 1;
+  ptrVal3 = arg1 + iVal1 * 3 + 1;
+  ptrVal2 = ptrVal3 + 1;
+  *ptrVal3 = arg2;
+  *ptrVal2 = arg3;
+  *arg1 = *arg1 + 1;
 label_0047ce38:
-  if (pointerValue3[2] != -1) {
-    if (*pointerValue2 < 0) {
-      *pointerValue2 = 0;
+  if (ptrVal3[2] != -1) {
+    if (*ptrVal2 < 0) {
+      *ptrVal2 = 0;
       return;
     }
-    if (pointerValue3[2] < *pointerValue2) {
-      *pointerValue2 = pointerValue3[2];
+    if (ptrVal3[2] < *ptrVal2) {
+      *ptrVal2 = ptrVal3[2];
     }
   }
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : MenuItemTask_Run
  * Module    : menu
- * Signature : void MenuItemTask_Run(int32_t parameter1)
+ * Signature : void MenuItemTask_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,246 +15,246 @@
  */
 #include "menu.h"
 
-void MenuItemTask_Run(int32_t parameter1)
+void MenuItemTask_Run(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  int32_t *pointerValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  int32_t *pointerValue5;
-  uint32_t *unsignedPointer6;
-  int32_t integerValue7;
-  int32_t integerValue8;
-  int32_t *pointerValue9;
-  int32_t integerValue10;
-  int32_t integerValue11;
-  uint32_t *stackUnsignedPointer_28;
+  uint32_t *uPtr1;
+  int32_t *ptrVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  int32_t *ptrVal5;
+  uint32_t *uPtr6;
+  int32_t iVal7;
+  int32_t iVal8;
+  int32_t *ptrVal9;
+  int32_t iVal10;
+  int32_t iVal11;
+  uint32_t *stackUPtr_28;
   int64_t lStack_24;
-  int32_t stackIntegerValue_1c;
-  int32_t stackIntegerValue_18;
-  int32_t stackIntegerValue_14;
-  int32_t stackIntegerValue_10;
-  int32_t stackIntegerValue_c;
-  uint32_t stackUnsignedValue_8;
-  uint32_t stackUnsignedValue_4;
+  int32_t stackI_1c;
+  int32_t stackI_18;
+  int32_t stackI_14;
+  int32_t stackI_10;
+  int32_t stackI_c;
+  uint32_t stackU_8;
+  uint32_t stackU_4;
 
-  unsignedPointer6 = *(uint32_t **)(parameter1 + 8);
-  if ((*unsignedPointer6 != 0) && (unsignedPointer6 != (uint32_t *)0x0)) {
+  uPtr6 = *(uint32_t **)(arg1 + 8);
+  if ((*uPtr6 != 0) && (uPtr6 != (uint32_t *)0x0)) {
     do {
-      pointerValue9 = (int32_t *)*unsignedPointer6;
-      if (pointerValue9 == (int32_t *)0x0) {
-        unsignedValue3 = 0;
+      ptrVal9 = (int32_t *)*uPtr6;
+      if (ptrVal9 == (int32_t *)0x0) {
+        uVal3 = 0;
       }
       else {
-        unsignedValue3 = -(uint32_t)(*pointerValue9 != 0) & (uint32_t)pointerValue9;
+        uVal3 = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      unsignedValue3 = MenuItem_GetCommitEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]] != (CodePointer *)0x0)
+      uVal3 = MenuItem_GetCommitEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]])(unsignedPointer6,0);
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])(uPtr6,0);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      unsignedPointer6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-    } while (unsignedPointer6 != (uint32_t *)0x0);
+      uPtr6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+    } while (uPtr6 != (uint32_t *)0x0);
   }
-  unsignedPointer6 = *(uint32_t **)(parameter1 + 8);
-  unsignedPointer1 = (uint32_t *)(parameter1 + 0x20);
-  *(uint32_t **)(parameter1 + 0x28) = unsignedPointer1;
-  *(uint32_t *)(parameter1 + 0x24) = 0;
-  *unsignedPointer1 = (uint32_t *)(parameter1 + 0x24);
-  if ((*unsignedPointer6 != 0) && (unsignedPointer6 != (uint32_t *)0x0)) {
+  uPtr6 = *(uint32_t **)(arg1 + 8);
+  uPtr1 = (uint32_t *)(arg1 + 0x20);
+  *(uint32_t **)(arg1 + 0x28) = uPtr1;
+  *(uint32_t *)(arg1 + 0x24) = 0;
+  *uPtr1 = (uint32_t *)(arg1 + 0x24);
+  if ((*uPtr6 != 0) && (uPtr6 != (uint32_t *)0x0)) {
     do {
-      pointerValue9 = (int32_t *)*unsignedPointer6;
-      if (pointerValue9 == (int32_t *)0x0) {
-        unsignedValue3 = 0;
+      ptrVal9 = (int32_t *)*uPtr6;
+      if (ptrVal9 == (int32_t *)0x0) {
+        uVal3 = 0;
       }
       else {
-        unsignedValue3 = -(uint32_t)(*pointerValue9 != 0) & (uint32_t)pointerValue9;
+        uVal3 = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer6[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer6[7] * 4))(unsignedPointer6);
+      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr6[7] * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr6[7] * 4))(uPtr6);
       }
-      unsignedPointer6 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      uPtr6 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (unsignedPointer6 != (uint32_t *)0x0);
+    } while (uPtr6 != (uint32_t *)0x0);
   }
-  unsignedPointer6 = *(uint32_t **)(parameter1 + 8);
-  stackUnsignedPointer_28 = unsignedPointer1;
-  if (*unsignedPointer6 != 0) {
-    while (unsignedPointer6 != (uint32_t *)0x0) {
-      pointerValue9 = (int32_t *)*unsignedPointer6;
-      if (pointerValue9 == (int32_t *)0x0) {
-        unsignedValue3 = 0;
+  uPtr6 = *(uint32_t **)(arg1 + 8);
+  stackUPtr_28 = uPtr1;
+  if (*uPtr6 != 0) {
+    while (uPtr6 != (uint32_t *)0x0) {
+      ptrVal9 = (int32_t *)*uPtr6;
+      if (ptrVal9 == (int32_t *)0x0) {
+        uVal3 = 0;
       }
       else {
-        unsignedValue3 = -(uint32_t)(*pointerValue9 != 0) & (uint32_t)pointerValue9;
+        uVal3 = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      unsignedValue3 = MenuItemTask_GetListEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]] != (CodePointer *)0x0)
+      uVal3 = MenuItemTask_GetListEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]])
-                  (unsignedPointer6,&stackUnsignedPointer_28);
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])
+                  (uPtr6,&stackUPtr_28);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      unsignedPointer6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
     }
   }
-  stackUnsignedValue_8 = *(uint32_t *)(parameter1 + 0x34);
-  stackIntegerValue_c = *(int32_t *)(parameter1 + 0x30);
-  stackUnsignedValue_4 = ~*(uint32_t *)(parameter1 + 0x40) & stackUnsignedValue_8;
-  stackIntegerValue_14 = stackIntegerValue_c - *(int32_t *)(parameter1 + 0x3c);
-  stackIntegerValue_10 = *(int32_t *)(parameter1 + 0x2c);
-  stackIntegerValue_18 = stackIntegerValue_10 - *(int32_t *)(parameter1 + 0x38);
-  stackIntegerValue_1c = 0;
-  if (((stackIntegerValue_18 == 0) && (stackIntegerValue_14 == 0)) && ((stackUnsignedValue_8 & 0x70) == 0)) {
-    integerValue4 = MenuItem_FindSelected(parameter1);
-    if (integerValue4 != 0) {
-      stackIntegerValue_1c = *(int32_t *)(integerValue4 + 0x38);
-      unsignedPointer6 = *(uint32_t **)(*(int32_t *)(integerValue4 + 0x14) + 8);
-      if ((*unsignedPointer6 != 0) && (unsignedPointer6 != (uint32_t *)0x0)) {
+  stackU_8 = *(uint32_t *)(arg1 + 0x34);
+  stackI_c = *(int32_t *)(arg1 + 0x30);
+  stackU_4 = ~*(uint32_t *)(arg1 + 0x40) & stackU_8;
+  stackI_14 = stackI_c - *(int32_t *)(arg1 + 0x3c);
+  stackI_10 = *(int32_t *)(arg1 + 0x2c);
+  stackI_18 = stackI_10 - *(int32_t *)(arg1 + 0x38);
+  stackI_1c = 0;
+  if (((stackI_18 == 0) && (stackI_14 == 0)) && ((stackU_8 & 0x70) == 0)) {
+    iVal4 = MenuItem_FindSelected(arg1);
+    if (iVal4 != 0) {
+      stackI_1c = *(int32_t *)(iVal4 + 0x38);
+      uPtr6 = *(uint32_t **)(*(int32_t *)(iVal4 + 0x14) + 8);
+      if ((*uPtr6 != 0) && (uPtr6 != (uint32_t *)0x0)) {
         do {
-          pointerValue9 = (int32_t *)*unsignedPointer6;
-          if (pointerValue9 == (int32_t *)0x0) {
-            unsignedValue3 = 0;
+          ptrVal9 = (int32_t *)*uPtr6;
+          if (ptrVal9 == (int32_t *)0x0) {
+            uVal3 = 0;
           }
           else {
-            unsignedValue3 = -(uint32_t)(*pointerValue9 != 0) & (uint32_t)pointerValue9;
+            uVal3 = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
           }
-          (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue3;
+          (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
           globalData_00afa7e0 = globalData_00afa7e0 + 1;
-          unsignedValue3 = MenuItem_GetSelectEvent();
-          if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]] !=
+          uVal3 = MenuItem_GetSelectEvent();
+          if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] !=
               (CodePointer *)0x0) {
-            (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]])
-                      (unsignedPointer6,&stackIntegerValue_1c);
+            (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])
+                      (uPtr6,&stackI_1c);
           }
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
-          unsignedPointer6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-        } while (unsignedPointer6 != (uint32_t *)0x0);
+          uPtr6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+        } while (uPtr6 != (uint32_t *)0x0);
         return;
       }
     }
   }
   else {
-    integerValue4 = MenuItem_FindSelected(parameter1);
-    if (((stackIntegerValue_18 == 0) && (stackIntegerValue_14 == 0)) && (integerValue4 != 0)) {
-      stackIntegerValue_1c = *(int32_t *)(integerValue4 + 0x38);
-      unsignedPointer6 = *(uint32_t **)(*(int32_t *)(integerValue4 + 0x14) + 8);
-      if ((*unsignedPointer6 != 0) && (unsignedPointer6 != (uint32_t *)0x0)) {
+    iVal4 = MenuItem_FindSelected(arg1);
+    if (((stackI_18 == 0) && (stackI_14 == 0)) && (iVal4 != 0)) {
+      stackI_1c = *(int32_t *)(iVal4 + 0x38);
+      uPtr6 = *(uint32_t **)(*(int32_t *)(iVal4 + 0x14) + 8);
+      if ((*uPtr6 != 0) && (uPtr6 != (uint32_t *)0x0)) {
         do {
-          pointerValue9 = (int32_t *)*unsignedPointer6;
-          if (pointerValue9 == (int32_t *)0x0) {
-            unsignedValue3 = 0;
+          ptrVal9 = (int32_t *)*uPtr6;
+          if (ptrVal9 == (int32_t *)0x0) {
+            uVal3 = 0;
           }
           else {
-            unsignedValue3 = -(uint32_t)(*pointerValue9 != 0) & (uint32_t)pointerValue9;
+            uVal3 = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
           }
-          (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue3;
+          (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
           globalData_00afa7e0 = globalData_00afa7e0 + 1;
-          unsignedValue3 = MenuItem_GetSelectEvent();
-          if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]] !=
+          uVal3 = MenuItem_GetSelectEvent();
+          if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] !=
               (CodePointer *)0x0) {
-            (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]])
-                      (unsignedPointer6,&stackIntegerValue_1c);
+            (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])
+                      (uPtr6,&stackI_1c);
           }
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
-          unsignedPointer6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-        } while (unsignedPointer6 != (uint32_t *)0x0);
+          uPtr6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+        } while (uPtr6 != (uint32_t *)0x0);
         return;
       }
     }
     else {
-      pointerValue9 = *(int32_t **)*unsignedPointer1;
-      integerValue4 = globalData_00afa7e0;
-      if (pointerValue9 != (int32_t *)0x0) {
-        pointerValue5 = (int32_t *)*unsignedPointer1;
-        integerValue8 = stackIntegerValue_10;
-        integerValue11 = stackIntegerValue_c;
+      ptrVal9 = *(int32_t **)*uPtr1;
+      iVal4 = globalData_00afa7e0;
+      if (ptrVal9 != (int32_t *)0x0) {
+        ptrVal5 = (int32_t *)*uPtr1;
+        iVal8 = stackI_10;
+        iVal11 = stackI_c;
         do {
-          igi_subpiece32((const void *)&(lStack_24), 0) = (int32_t)(int64_t)ROUND((float)pointerValue5[2]);
-          if (integerValue8 < (int32_t)lStack_24) {
-            integerValue10 = (int32_t)lStack_24;
+          igi_subpiece32((const void *)&(lStack_24), 0) = (int32_t)(int64_t)ROUND((float)ptrVal5[2]);
+          if (iVal8 < (int32_t)lStack_24) {
+            iVal10 = (int32_t)lStack_24;
           }
           else {
-            igi_subpiece32((const void *)&(lStack_24), 0) = (int32_t)(int64_t)ROUND((float)pointerValue5[4] + (float)pointerValue5[2]);
-            integerValue10 = (int32_t)lStack_24;
-            if (integerValue8 <= (int32_t)lStack_24) {
-              integerValue10 = integerValue8;
+            igi_subpiece32((const void *)&(lStack_24), 0) = (int32_t)(int64_t)ROUND((float)ptrVal5[4] + (float)ptrVal5[2]);
+            iVal10 = (int32_t)lStack_24;
+            if (iVal8 <= (int32_t)lStack_24) {
+              iVal10 = iVal8;
             }
           }
-          lStack_24 = (int64_t)ROUND((float)pointerValue5[3]);
-          integerValue7 = (int32_t)lStack_24;
-          if ((int32_t)lStack_24 <= integerValue11) {
-            lStack_24 = (int64_t)ROUND((float)pointerValue5[5] + (float)pointerValue5[3]);
-            integerValue7 = (int32_t)lStack_24;
-            if (integerValue11 <= (int32_t)lStack_24) {
-              integerValue7 = integerValue11;
+          lStack_24 = (int64_t)ROUND((float)ptrVal5[3]);
+          iVal7 = (int32_t)lStack_24;
+          if ((int32_t)lStack_24 <= iVal11) {
+            lStack_24 = (int64_t)ROUND((float)ptrVal5[5] + (float)ptrVal5[3]);
+            iVal7 = (int32_t)lStack_24;
+            if (iVal11 <= (int32_t)lStack_24) {
+              iVal7 = iVal11;
             }
           }
-          if (integerValue10 == integerValue8) {
-            if (integerValue7 == integerValue11) {
-              stackIntegerValue_1c = *(int32_t *)(pointerValue5[8] + 0x38);
-              unsignedPointer6 = *(uint32_t **)(*(int32_t *)(pointerValue5[8] + 0x14) + 8);
-              if (*unsignedPointer6 != 0) {
-                if (unsignedPointer6 != (uint32_t *)0x0) {
+          if (iVal10 == iVal8) {
+            if (iVal7 == iVal11) {
+              stackI_1c = *(int32_t *)(ptrVal5[8] + 0x38);
+              uPtr6 = *(uint32_t **)(*(int32_t *)(ptrVal5[8] + 0x14) + 8);
+              if (*uPtr6 != 0) {
+                if (uPtr6 != (uint32_t *)0x0) {
                   do {
-                    pointerValue5 = (int32_t *)*unsignedPointer6;
-                    if (pointerValue5 == (int32_t *)0x0) {
-                      unsignedValue3 = 0;
+                    ptrVal5 = (int32_t *)*uPtr6;
+                    if (ptrVal5 == (int32_t *)0x0) {
+                      uVal3 = 0;
                     }
                     else {
-                      unsignedValue3 = -(uint32_t)(*pointerValue5 != 0) & (uint32_t)pointerValue5;
+                      uVal3 = -(uint32_t)(*ptrVal5 != 0) & (uint32_t)ptrVal5;
                     }
-                    (&globalData_00afa6e0)[integerValue4] = unsignedValue3;
-                    globalData_00afa7e0 = integerValue4 + 1;
-                    unsignedValue3 = MenuItem_GetSelectEvent();
-                    if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]] !=
+                    (&globalData_00afa6e0)[iVal4] = uVal3;
+                    globalData_00afa7e0 = iVal4 + 1;
+                    uVal3 = MenuItem_GetSelectEvent();
+                    if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] !=
                         (CodePointer *)0x0) {
-                      (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]])
-                                (unsignedPointer6,&stackIntegerValue_1c);
+                      (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])
+                                (uPtr6,&stackI_1c);
                     }
-                    integerValue4 = globalData_00afa7e0 + -1;
-                    unsignedPointer6 = (uint32_t *)(&globalData_00afa6e0)[integerValue4];
-                  } while (unsignedPointer6 != (uint32_t *)0x0);
-                  integerValue8 = stackIntegerValue_10;
-                  integerValue11 = stackIntegerValue_c;
-                  globalData_00afa7e0 = integerValue4;
+                    iVal4 = globalData_00afa7e0 + -1;
+                    uPtr6 = (uint32_t *)(&globalData_00afa6e0)[iVal4];
+                  } while (uPtr6 != (uint32_t *)0x0);
+                  iVal8 = stackI_10;
+                  iVal11 = stackI_c;
+                  globalData_00afa7e0 = iVal4;
                 }
               }
             }
           }
-          pointerValue2 = (int32_t *)*pointerValue9;
-          pointerValue5 = pointerValue9;
-          pointerValue9 = pointerValue2;
-        } while (pointerValue2 != (int32_t *)0x0);
+          ptrVal2 = (int32_t *)*ptrVal9;
+          ptrVal5 = ptrVal9;
+          ptrVal9 = ptrVal2;
+        } while (ptrVal2 != (int32_t *)0x0);
       }
-      if ((stackIntegerValue_1c == 0) && (unsignedPointer6 = *(uint32_t **)(parameter1 + 8), *unsignedPointer6 != 0)) {
-        stackIntegerValue_1c = 0;
-        while (unsignedPointer6 != (uint32_t *)0x0) {
-          pointerValue9 = (int32_t *)*unsignedPointer6;
-          if (pointerValue9 == (int32_t *)0x0) {
-            unsignedValue3 = 0;
+      if ((stackI_1c == 0) && (uPtr6 = *(uint32_t **)(arg1 + 8), *uPtr6 != 0)) {
+        stackI_1c = 0;
+        while (uPtr6 != (uint32_t *)0x0) {
+          ptrVal9 = (int32_t *)*uPtr6;
+          if (ptrVal9 == (int32_t *)0x0) {
+            uVal3 = 0;
           }
           else {
-            unsignedValue3 = -(uint32_t)(*pointerValue9 != 0) & (uint32_t)pointerValue9;
+            uVal3 = -(uint32_t)(*ptrVal9 != 0) & (uint32_t)ptrVal9;
           }
-          (&globalData_00afa6e0)[integerValue4] = unsignedValue3;
-          globalData_00afa7e0 = integerValue4 + 1;
-          unsignedValue3 = MenuItem_GetSelectEvent();
-          if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]] !=
+          (&globalData_00afa6e0)[iVal4] = uVal3;
+          globalData_00afa7e0 = iVal4 + 1;
+          uVal3 = MenuItem_GetSelectEvent();
+          if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] !=
               (CodePointer *)0x0) {
-            (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]])
-                      (unsignedPointer6,&stackIntegerValue_1c);
+            (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])
+                      (uPtr6,&stackI_1c);
           }
-          integerValue4 = globalData_00afa7e0 + -1;
-          globalData_00afa7e0 = integerValue4;
-          unsignedPointer6 = (uint32_t *)(&globalData_00afa6e0)[integerValue4];
+          iVal4 = globalData_00afa7e0 + -1;
+          globalData_00afa7e0 = iVal4;
+          uPtr6 = (uint32_t *)(&globalData_00afa6e0)[iVal4];
         }
       }
     }

@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_NewParentSource
  * Module    : anim
- * Signature : uint32_t BoneObj_NewParentSource(uint32_t parameter1)
+ * Signature : uint32_t BoneObj_NewParentSource(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_NewParentSource(uint32_t parameter1)
+uint32_t BoneObj_NewParentSource(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = BoneObj_AllocBlendSource();
-  BoneObj_SetBlendSource(unsignedValue1,0,BoneObj_ParentOrientationCB,0,0,parameter1);
-  return unsignedValue1;
+  uVal1 = BoneObj_AllocBlendSource();
+  BoneObj_SetBlendSource(uVal1,0,BoneObj_ParentOrientationCB,0,0,arg1);
+  return uVal1;
 }

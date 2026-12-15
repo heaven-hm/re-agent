@@ -3,7 +3,7 @@
  *
  * Name      : Line2_Intersect
  * Module    : misc
- * Signature : void Line2_Intersect(float *parameter1,float *parameter2,float *parameter3,float *parameter4,float *parameter5)
+ * Signature : void Line2_Intersect(float *arg1,float *arg2,float *arg3,float *arg4,float *arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "misc.h"
 
-void Line2_Intersect(float *parameter1,float *parameter2,float *parameter3,float *parameter4,float *parameter5)
+void Line2_Intersect(float *arg1,float *arg2,float *arg3,float *arg4,float *arg5)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  float fVal6;
+  float fVal7;
 
-  if ((*parameter2 == *parameter4) && (parameter2[1] == parameter4[1])) {
-    *parameter1 = *parameter2;
-    parameter1[1] = parameter2[1];
+  if ((*arg2 == *arg4) && (arg2[1] == arg4[1])) {
+    *arg1 = *arg2;
+    arg1[1] = arg2[1];
     return;
   }
-  if ((*parameter2 == *parameter5) && (parameter2[1] == parameter5[1])) {
-    *parameter1 = *parameter2;
-    parameter1[1] = parameter2[1];
+  if ((*arg2 == *arg5) && (arg2[1] == arg5[1])) {
+    *arg1 = *arg2;
+    arg1[1] = arg2[1];
     return;
   }
-  if ((*parameter3 == *parameter4) && (parameter3[1] == parameter4[1])) {
-    *parameter1 = *parameter3;
-    parameter1[1] = parameter3[1];
+  if ((*arg3 == *arg4) && (arg3[1] == arg4[1])) {
+    *arg1 = *arg3;
+    arg1[1] = arg3[1];
     return;
   }
-  if ((*parameter3 == *parameter5) && (parameter3[1] == parameter5[1])) {
-    *parameter1 = *parameter3;
-    parameter1[1] = parameter3[1];
+  if ((*arg3 == *arg5) && (arg3[1] == arg5[1])) {
+    *arg1 = *arg3;
+    arg1[1] = arg3[1];
     return;
   }
-  floatValue1 = -(parameter3[1] - parameter2[1]);
-  floatValue6 = *parameter3 - *parameter2;
-  floatValue7 = -(parameter5[1] - parameter4[1]);
-  floatValue4 = *parameter5 - *parameter4;
-  floatValue5 = -(floatValue1 * *parameter2) - floatValue6 * parameter2[1];
-  floatValue3 = -(floatValue7 * *parameter4) - floatValue4 * parameter4[1];
-  floatValue2 = floatValue4 * floatValue1 - floatValue7 * floatValue6;
-  *parameter1 = -((floatValue5 * floatValue4 - floatValue3 * floatValue6) / floatValue2);
-  parameter1[1] = -((floatValue3 * floatValue1 - floatValue5 * floatValue7) / floatValue2);
+  fVal1 = -(arg3[1] - arg2[1]);
+  fVal6 = *arg3 - *arg2;
+  fVal7 = -(arg5[1] - arg4[1]);
+  fVal4 = *arg5 - *arg4;
+  fVal5 = -(fVal1 * *arg2) - fVal6 * arg2[1];
+  fVal3 = -(fVal7 * *arg4) - fVal4 * arg4[1];
+  fVal2 = fVal4 * fVal1 - fVal7 * fVal6;
+  *arg1 = -((fVal5 * fVal4 - fVal3 * fVal6) / fVal2);
+  arg1[1] = -((fVal3 * fVal1 - fVal5 * fVal7) / fVal2);
   return;
 }

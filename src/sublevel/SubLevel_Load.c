@@ -3,7 +3,7 @@
  *
  * Name      : SubLevel_Load
  * Module    : sublevel
- * Signature : void SubLevel_Load(int32_t parameter1)
+ * Signature : void SubLevel_Load(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "sublevel.h"
 
-void SubLevel_Load(int32_t parameter1)
+void SubLevel_Load(int32_t arg1)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  Task_DeleteChildren(parameter1);
-  if (*(char *)(parameter1 + 0x20) != '\0') {
-    integerValue1 = QFile_ReadWrite(parameter1 + 0x20,&globalData_0053b604);
-    if (integerValue1 != 0) {
-      File_Close(integerValue1);
-      integerValue1 = Script_Load(parameter1 + 0x20);
-      if (integerValue1 != 0) {
-        Script_SetSymbolContext(string_Task_New_00539abc,parameter1);
-        Script_Run(integerValue1);
-        Script_Free(integerValue1);
+  Task_DeleteChildren(arg1);
+  if (*(char *)(arg1 + 0x20) != '\0') {
+    iVal1 = QFile_ReadWrite(arg1 + 0x20,&globalData_0053b604);
+    if (iVal1 != 0) {
+      File_Close(iVal1);
+      iVal1 = Script_Load(arg1 + 0x20);
+      if (iVal1 != 0) {
+        Script_SetSymbolContext(string_Task_New_00539abc,arg1);
+        Script_Run(iVal1);
+        Script_Free(iVal1);
       }
     }
   }

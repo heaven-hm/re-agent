@@ -3,7 +3,7 @@
  *
  * Name      : Anim_GetInst
  * Module    : anim
- * Signature : uint32_t Anim_GetInst(int32_t parameter1,int32_t parameter2)
+ * Signature : uint32_t Anim_GetInst(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "anim.h"
 
-uint32_t Anim_GetInst(int32_t parameter1,int32_t parameter2)
+uint32_t Anim_GetInst(int32_t arg1,int32_t arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
+  uint32_t uVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
 
-  unsignedValue2 = 0;
-  integerValue3 = *(int32_t *)(parameter1 + 8) + parameter2 * 0x84;
-  unsignedValue1 = *(uint32_t *)(integerValue3 + 4);
-  if (((unsignedValue1 & 0x20000) != 0) && (integerValue3 = *(int32_t *)(integerValue3 + 0x80), integerValue3 != 0)) {
-    while ((unsignedValue1 & 0x10000) != 0) {
-      if (*(int32_t *)(integerValue3 + 0x24) == 1) {
-        return *(uint32_t *)(*(int32_t *)(integerValue3 + 0x28) + 0x10);
+  uVal2 = 0;
+  iVal3 = *(int32_t *)(arg1 + 8) + arg2 * 0x84;
+  uVal1 = *(uint32_t *)(iVal3 + 4);
+  if (((uVal1 & 0x20000) != 0) && (iVal3 = *(int32_t *)(iVal3 + 0x80), iVal3 != 0)) {
+    while ((uVal1 & 0x10000) != 0) {
+      if (*(int32_t *)(iVal3 + 0x24) == 1) {
+        return *(uint32_t *)(*(int32_t *)(iVal3 + 0x28) + 0x10);
       }
-      integerValue3 = *(int32_t *)(integerValue3 + 0x28);
-      if (integerValue3 == 0) {
-        return unsignedValue2;
+      iVal3 = *(int32_t *)(iVal3 + 0x28);
+      if (iVal3 == 0) {
+        return uVal2;
       }
     }
-    unsignedValue2 = *(uint32_t *)(*(int32_t *)(integerValue3 + 0x20) + 0x10);
+    uVal2 = *(uint32_t *)(*(int32_t *)(iVal3 + 0x20) + 0x10);
   }
-  return unsignedValue2;
+  return uVal2;
 }

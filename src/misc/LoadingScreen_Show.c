@@ -3,7 +3,7 @@
  *
  * Name      : LoadingScreen_Show
  * Module    : misc
- * Signature : uint32_t * LoadingScreen_Show(uint32_t parameter1)
+ * Signature : uint32_t * LoadingScreen_Show(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,73 +15,73 @@
  */
 #include "misc.h"
 
-uint32_t * LoadingScreen_Show(uint32_t parameter1)
+uint32_t * LoadingScreen_Show(uint32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t *unsignedPointer5;
-  int32_t *pointerValue6;
-  char *codePointer7;
-  int32_t localValue_34;
-  uint32_t localValue_30;
-  uint32_t localValue_2c;
-  int32_t localValue_28 [4];
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  int32_t localValue_10;
-  uint32_t localValue_c;
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint32_t *uPtr5;
+  int32_t *ptrVal6;
+  char *cPtr7;
+  int32_t local_34;
+  uint32_t local_30;
+  uint32_t local_2c;
+  int32_t local_28 [4];
+  uint32_t local_18;
+  uint32_t local_14;
+  int32_t local_10;
+  uint32_t local_c;
+  uint32_t local_8;
+  uint32_t local_4;
 
-  unsignedPointer1 = (uint32_t *)Mem_Alloc(0x1c,4);
-  integerValue2 = Display_GetMode();
-  unsignedPointer1[1] = 0;
-  *unsignedPointer1 = parameter1;
-  unsignedPointer1[2] = (*(int32_t *)(integerValue2 + 4) + -0x280) / 2 + 0x28;
-  unsignedPointer1[3] = (*(int32_t *)(integerValue2 + 8) + -0x1e0) / 2 + 0x1b8;
-  OffscreenBuffer_New(unsignedPointer1 + 4,0x230,10);
-  unsignedPointer5 = (uint32_t *)unsignedPointer1[6];
-  for (integerValue4 = 0x15e0; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *unsignedPointer5 = 0x7f00;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  uPtr1 = (uint32_t *)Mem_Alloc(0x1c,4);
+  iVal2 = Display_GetMode();
+  uPtr1[1] = 0;
+  *uPtr1 = arg1;
+  uPtr1[2] = (*(int32_t *)(iVal2 + 4) + -0x280) / 2 + 0x28;
+  uPtr1[3] = (*(int32_t *)(iVal2 + 8) + -0x1e0) / 2 + 0x1b8;
+  OffscreenBuffer_New(uPtr1 + 4,0x230,10);
+  uPtr5 = (uint32_t *)uPtr1[6];
+  for (iVal4 = 0x15e0; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *uPtr5 = 0x7f00;
+    uPtr5 = uPtr5 + 1;
   }
-  OffscreenBuffer_New(&localValue_34,*(uint32_t *)(integerValue2 + 4),*(uint32_t *)(integerValue2 + 8));
-  unsignedValue3 = Offscreen_GetMode();
-  RenderMode_Push(unsignedValue3);
-  OffscreenBuffer_SetTarget(&localValue_34);
-  unsignedValue3 = Resource_Load(string_LOCAL_menusystem_loadingscreen_r_00541368,0);
-  integerValue4 = AppContext_IsUSA();
-  if (integerValue4 == 0) {
-    codePointer7 = string_LOCAL_menusystem_loading_pic_00541348;
+  OffscreenBuffer_New(&local_34,*(uint32_t *)(iVal2 + 4),*(uint32_t *)(iVal2 + 8));
+  uVal3 = Offscreen_GetMode();
+  RenderMode_Push(uVal3);
+  OffscreenBuffer_SetTarget(&local_34);
+  uVal3 = Resource_Load(string_LOCAL_menusystem_loadingscreen_r_00541368,0);
+  iVal4 = AppContext_IsUSA();
+  if (iVal4 == 0) {
+    cPtr7 = string_LOCAL_menusystem_loading_pic_00541348;
   }
   else {
-    codePointer7 = string_LOCAL_menusystem_loading_us_pic_00541328;
+    cPtr7 = string_LOCAL_menusystem_loading_us_pic_00541328;
   }
-  integerValue4 = Text_Load(codePointer7);
-  *(uint32_t *)(integerValue4 + 0x20) = 0xffffffff;
-  *(float *)(integerValue4 + 4) = (float)((*(int32_t *)(integerValue2 + 4) + -0x280) / 2);
-  *(float *)(integerValue4 + 8) = (float)((*(int32_t *)(integerValue2 + 8) + -0x1e0) / 2);
-  Text_Draw(integerValue4);
+  iVal4 = Text_Load(cPtr7);
+  *(uint32_t *)(iVal4 + 0x20) = 0xffffffff;
+  *(float *)(iVal4 + 4) = (float)((*(int32_t *)(iVal2 + 4) + -0x280) / 2);
+  *(float *)(iVal4 + 8) = (float)((*(int32_t *)(iVal2 + 8) + -0x1e0) / 2);
+  Text_Draw(iVal4);
   RenderMode_Pop();
-  pointerValue6 = localValue_28;
-  for (integerValue2 = 10; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *pointerValue6 = 0;
-    pointerValue6 = pointerValue6 + 1;
+  ptrVal6 = local_28;
+  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *ptrVal6 = 0;
+    ptrVal6 = ptrVal6 + 1;
   }
-  localValue_28[1] = Display_GetBlitPrim();
-  localValue_8 = localValue_2c;
-  localValue_10 = localValue_34;
-  localValue_18 = 0;
-  localValue_28[3] = localValue_34 * 4;
-  localValue_14 = 0;
-  localValue_c = localValue_30;
-  localValue_4 = 1;
-  Display_DrawPrimitive(localValue_28);
-  OffscreenBuffer_Free(&localValue_34);
-  Text_Delete(integerValue4);
-  Resource_Flush(unsignedValue3);
-  LoadingScreen_Step(unsignedPointer1,0);
-  return unsignedPointer1;
+  local_28[1] = Display_GetBlitPrim();
+  local_8 = local_2c;
+  local_10 = local_34;
+  local_18 = 0;
+  local_28[3] = local_34 * 4;
+  local_14 = 0;
+  local_c = local_30;
+  local_4 = 1;
+  Display_DrawPrimitive(local_28);
+  OffscreenBuffer_Free(&local_34);
+  Text_Delete(iVal4);
+  Resource_Flush(uVal3);
+  LoadingScreen_Step(uPtr1,0);
+  return uPtr1;
 }

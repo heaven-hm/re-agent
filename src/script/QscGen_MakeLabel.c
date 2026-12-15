@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_MakeLabel
  * Module    : script
- * Signature : void QscGen_MakeLabel(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void QscGen_MakeLabel(uint32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "script.h"
 
-void QscGen_MakeLabel(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+void QscGen_MakeLabel(uint32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  Game_DataSymbolLoad(parameter1,&globalData_005479f4,parameter2,parameter3);
+  Game_DataSymbolLoad(arg1,&globalData_005479f4,arg2,arg3);
   return;
 }

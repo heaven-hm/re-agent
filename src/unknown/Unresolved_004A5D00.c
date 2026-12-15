@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5D00
  * Module    : unknown
- * Signature : void Unresolved_004A5D00(PVOID parameter1)
+ * Signature : void Unresolved_004A5D00(PVOID arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A5D00(PVOID parameter1)
+void Unresolved_004A5D00(PVOID arg1)
 {
-  Unresolved_004AE670(parameter1,(PVOID)0x4a5d18,(PEXCEPTION_RECORD)0x0,(PVOID)0x0);
+  Unresolved_004AE670(arg1,(PVOID)0x4a5d18,(PEXCEPTION_RECORD)0x0,(PVOID)0x0);
   return;
 }

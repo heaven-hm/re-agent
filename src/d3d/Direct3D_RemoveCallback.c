@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_RemoveCallback
  * Module    : d3d
- * Signature : uint32_t Direct3D_RemoveCallback(int32_t parameter1,uint32_t *parameter2)
+ * Signature : uint32_t Direct3D_RemoveCallback(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_RemoveCallback(int32_t parameter1,uint32_t *parameter2)
+uint32_t Direct3D_RemoveCallback(int32_t arg1,uint32_t *arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
+  uint32_t uVal1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
 
-  unsignedPointer2 = (uint32_t *)0x0;
-  unsignedPointer3 = (uint32_t *)*parameter2;
+  uPtr2 = (uint32_t *)0x0;
+  uPtr3 = (uint32_t *)*arg2;
   while( true ) {
-    if (unsignedPointer3 == (uint32_t *)0x0) {
+    if (uPtr3 == (uint32_t *)0x0) {
       return 0;
     }
-    if (unsignedPointer3[1] == parameter1) break;
-    unsignedPointer2 = unsignedPointer3;
-    unsignedPointer3 = (uint32_t *)*unsignedPointer3;
+    if (uPtr3[1] == arg1) break;
+    uPtr2 = uPtr3;
+    uPtr3 = (uint32_t *)*uPtr3;
   }
-  if (unsignedPointer2 == (uint32_t *)0x0) {
-    *parameter2 = *unsignedPointer3;
-    return ((uint32_t)(((uint64_t)((int3)((uint32_t)unsignedPointer3 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+  if (uPtr2 == (uint32_t *)0x0) {
+    *arg2 = *uPtr3;
+    return ((uint32_t)(((uint64_t)((int3)((uint32_t)uPtr3 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
   }
-  unsignedValue1 = *unsignedPointer3;
-  *unsignedPointer2 = unsignedValue1;
-  return ((uint32_t)(((uint64_t)((int3)((uint32_t)unsignedValue1 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+  uVal1 = *uPtr3;
+  *uPtr2 = uVal1;
+  return ((uint32_t)(((uint64_t)((int3)((uint32_t)uVal1 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
 }

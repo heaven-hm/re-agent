@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ADB32
  * Module    : unknown
- * Signature : void Unresolved_004ADB32(char *parameter1,int32_t parameter2,uint32_t *parameter3)
+ * Signature : void Unresolved_004ADB32(char *arg1,int32_t arg2,uint32_t *arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "unknown.h"
 
-void Unresolved_004ADB32(char *parameter1,int32_t parameter2,uint32_t *parameter3)
+void Unresolved_004ADB32(char *arg1,int32_t arg2,uint32_t *arg3)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
-  int32_t localValue_8;
+  uint32_t *uPtr1;
+  uint32_t local_14;
+  uint32_t local_10;
+  uint32_t local_c;
+  int32_t local_8;
 
-  unsignedPointer1 = parameter3;
-  localValue_8 = 0x404e;
-  *parameter3 = 0;
-  parameter3[1] = 0;
-  parameter3[2] = 0;
-  if (parameter2 != 0) {
-    parameter3 = (uint32_t *)parameter2;
+  uPtr1 = arg3;
+  local_8 = 0x404e;
+  *arg3 = 0;
+  arg3[1] = 0;
+  arg3[2] = 0;
+  if (arg2 != 0) {
+    arg3 = (uint32_t *)arg2;
     do {
-      localValue_14 = *unsignedPointer1;
-      localValue_10 = unsignedPointer1[1];
-      localValue_c = unsignedPointer1[2];
-      Unresolved_004ADAD7(unsignedPointer1);
-      Unresolved_004ADAD7(unsignedPointer1);
-      Unresolved_004ADA79(unsignedPointer1,&localValue_14);
-      Unresolved_004ADAD7(unsignedPointer1);
-      localValue_10 = 0;
-      localValue_c = 0;
-      localValue_14 = (uint32_t)*parameter1;
-      Unresolved_004ADA79(unsignedPointer1,&localValue_14);
-      parameter1 = parameter1 + 1;
-      parameter3 = (uint32_t *)((int32_t)parameter3 + -1);
-    } while (parameter3 != (uint32_t *)0x0);
+      local_14 = *uPtr1;
+      local_10 = uPtr1[1];
+      local_c = uPtr1[2];
+      Unresolved_004ADAD7(uPtr1);
+      Unresolved_004ADAD7(uPtr1);
+      Unresolved_004ADA79(uPtr1,&local_14);
+      Unresolved_004ADAD7(uPtr1);
+      local_10 = 0;
+      local_c = 0;
+      local_14 = (uint32_t)*arg1;
+      Unresolved_004ADA79(uPtr1,&local_14);
+      arg1 = arg1 + 1;
+      arg3 = (uint32_t *)((int32_t)arg3 + -1);
+    } while (arg3 != (uint32_t *)0x0);
   }
-  while (unsignedPointer1[2] == 0) {
-    unsignedPointer1[2] = unsignedPointer1[1] >> 0x10;
-    localValue_8 = localValue_8 + 0xfff0;
-    unsignedPointer1[1] = *unsignedPointer1 >> 0x10 | unsignedPointer1[1] << 0x10;
-    *unsignedPointer1 = *unsignedPointer1 << 0x10;
+  while (uPtr1[2] == 0) {
+    uPtr1[2] = uPtr1[1] >> 0x10;
+    local_8 = local_8 + 0xfff0;
+    uPtr1[1] = *uPtr1 >> 0x10 | uPtr1[1] << 0x10;
+    *uPtr1 = *uPtr1 << 0x10;
   }
-  while ((unsignedPointer1[2] & 0x8000) == 0) {
-    Unresolved_004ADAD7(unsignedPointer1);
-    localValue_8 = localValue_8 + 0xffff;
+  while ((uPtr1[2] & 0x8000) == 0) {
+    Unresolved_004ADAD7(uPtr1);
+    local_8 = local_8 + 0xffff;
   }
-  *(uint16_t *)((int32_t)unsignedPointer1 + 10) = (uint16_t)localValue_8;
+  *(uint16_t *)((int32_t)uPtr1 + 10) = (uint16_t)local_8;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : DirlightKeyframe_Delete
  * Module    : render
- * Signature : void DirlightKeyframe_Delete(int32_t parameter1)
+ * Signature : void DirlightKeyframe_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "render.h"
 
-void DirlightKeyframe_Delete(int32_t parameter1)
+void DirlightKeyframe_Delete(int32_t arg1)
 {
-  *(uint32_t *)(*(int32_t *)(parameter1 + 0x14) + 0x5c) = 0xff7fffff;
+  *(uint32_t *)(*(int32_t *)(arg1 + 0x14) + 0x5c) = 0xff7fffff;
   return;
 }

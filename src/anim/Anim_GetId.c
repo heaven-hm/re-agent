@@ -3,7 +3,7 @@
  *
  * Name      : Anim_GetId
  * Module    : anim
- * Signature : uint32_t Anim_GetId(uint32_t parameter1,uint32_t parameter2)
+ * Signature : uint32_t Anim_GetId(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-uint32_t Anim_GetId(uint32_t parameter1,uint32_t parameter2)
+uint32_t Anim_GetId(uint32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = Anim_GetInst(parameter1,parameter2);
-  return *(uint32_t *)(integerValue1 + 4);
+  iVal1 = Anim_GetInst(arg1,arg2);
+  return *(uint32_t *)(iVal1 + 4);
 }

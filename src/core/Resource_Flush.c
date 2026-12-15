@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Flush
  * Module    : core
- * Signature : void Resource_Flush(int32_t parameter1)
+ * Signature : void Resource_Flush(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "core.h"
 
-void Resource_Flush(int32_t parameter1)
+void Resource_Flush(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
 
-  unsignedPointer3 = (uint32_t *)*globalData_00943e38;
-  unsignedPointer2 = globalData_00943e38;
+  uPtr3 = (uint32_t *)*globalData_00943e38;
+  uPtr2 = globalData_00943e38;
   while( true ) {
-    unsignedPointer1 = unsignedPointer3;
-    if (unsignedPointer1 == (uint32_t *)0x0) {
-      Error_Show(string_Resource_Flush_Couldn_t_loca_00547150,parameter1);
+    uPtr1 = uPtr3;
+    if (uPtr1 == (uint32_t *)0x0) {
+      Error_Show(string_Resource_Flush_Couldn_t_loca_00547150,arg1);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    if (unsignedPointer2[0xd] == parameter1) break;
-    unsignedPointer3 = (uint32_t *)*unsignedPointer1;
-    unsignedPointer2 = unsignedPointer1;
+    if (uPtr2[0xd] == arg1) break;
+    uPtr3 = (uint32_t *)*uPtr1;
+    uPtr2 = uPtr1;
   }
-  if ((unsignedPointer2[9] != 3) && (unsignedPointer2[9] != 1)) {
-    Resource_Free(unsignedPointer2);
+  if ((uPtr2[9] != 3) && (uPtr2[9] != 1)) {
+    Resource_Free(uPtr2);
   }
   return;
 }

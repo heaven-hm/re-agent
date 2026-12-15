@@ -17,7 +17,7 @@
 
 void World_Init(void)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
   TaskEvent_Set(0,8);
   TaskEvent_Set(0,9);
@@ -33,9 +33,9 @@ void World_Init(void)
   TaskEvent_MapSlot(0xb,6);
   TaskEvent_MapSlot(0xd,2);
   globalData_00548176 = QTask_UnableToAllocateEven(0x181);
-  unsignedValue1 = QTask_UnableToAllocateEven(0x181);
-  globalData_00548177 = (uint8_t)unsignedValue1;
-  QTask_RemoveEventCallback(globalData_0054875c,unsignedValue1,DynCubeObj_DeactivateHandler);
+  uVal1 = QTask_UnableToAllocateEven(0x181);
+  globalData_00548177 = (uint8_t)uVal1;
+  QTask_RemoveEventCallback(globalData_0054875c,uVal1,DynCubeObj_DeactivateHandler);
   _globalData_00a44348 = 0;
   _globalData_00a4434c = 0;
   _globalData_00a44350 = 0;

@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_FreeSkeleton
  * Module    : anim
- * Signature : void BoneObj_FreeSkeleton(int32_t parameter1)
+ * Signature : void BoneObj_FreeSkeleton(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "anim.h"
 
-void BoneObj_FreeSkeleton(int32_t parameter1)
+void BoneObj_FreeSkeleton(int32_t arg1)
 {
-  if ((&globalData_00a542f0)[parameter1 * 3] != 0) {
-    Mem_Free((&globalData_00a542f4)[parameter1 * 3]);
-    (&globalData_00a542f4)[parameter1 * 3] = 0;
-    Mem_Free((&globalData_00a542f8)[parameter1 * 3]);
-    (&globalData_00a542f0)[parameter1 * 3] = 0;
-    (&globalData_00a542f4)[parameter1 * 3] = 0;
-    (&globalData_00a542f8)[parameter1 * 3] = 0;
+  if ((&globalData_00a542f0)[arg1 * 3] != 0) {
+    Mem_Free((&globalData_00a542f4)[arg1 * 3]);
+    (&globalData_00a542f4)[arg1 * 3] = 0;
+    Mem_Free((&globalData_00a542f8)[arg1 * 3]);
+    (&globalData_00a542f0)[arg1 * 3] = 0;
+    (&globalData_00a542f4)[arg1 * 3] = 0;
+    (&globalData_00a542f8)[arg1 * 3] = 0;
   }
   return;
 }

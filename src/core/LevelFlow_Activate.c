@@ -3,7 +3,7 @@
  *
  * Name      : LevelFlow_Activate
  * Module    : core
- * Signature : void LevelFlow_Activate(int32_t parameter1)
+ * Signature : void LevelFlow_Activate(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "core.h"
 
-void LevelFlow_Activate(int32_t parameter1)
+void LevelFlow_Activate(int32_t arg1)
 {
-  uint8_t stackArray_c0 [64];
-  uint8_t stackArray_80 [128];
+  uint8_t stackArr_c0 [64];
+  uint8_t stackArr_80 [128];
 
-  if (*(char *)(parameter1 + 0x78) == '\0') {
-    *(uint8_t *)(parameter1 + 0x78) = 1;
-    Task_GetName(stackArray_c0,parameter1);
-    Game_DataSymbolLoad(stackArray_80,string_s_isComplete_0054126c,stackArray_c0);
-    Script_RegisterBool8(stackArray_80,parameter1 + 0x60);
-    Game_DataSymbolLoad(stackArray_80,string_s_isFailed_00541260,stackArray_c0);
-    Script_RegisterBool8(stackArray_80,parameter1 + 0x61);
-    Game_DataSymbolLoad(stackArray_80,string_s_nTick_00541254,stackArray_c0);
-    Script_RegisterInt(stackArray_80,parameter1 + 0x68);
-    Game_DataSymbolLoad(stackArray_80,string_s_eDifficulty_00541244,stackArray_c0);
-    Script_RegisterInt(stackArray_80,parameter1 + 100);
+  if (*(char *)(arg1 + 0x78) == '\0') {
+    *(uint8_t *)(arg1 + 0x78) = 1;
+    Task_GetName(stackArr_c0,arg1);
+    Game_DataSymbolLoad(stackArr_80,string_s_isComplete_0054126c,stackArr_c0);
+    Script_RegisterBool8(stackArr_80,arg1 + 0x60);
+    Game_DataSymbolLoad(stackArr_80,string_s_isFailed_00541260,stackArr_c0);
+    Script_RegisterBool8(stackArr_80,arg1 + 0x61);
+    Game_DataSymbolLoad(stackArr_80,string_s_nTick_00541254,stackArr_c0);
+    Script_RegisterInt(stackArr_80,arg1 + 0x68);
+    Game_DataSymbolLoad(stackArr_80,string_s_eDifficulty_00541244,stackArr_c0);
+    Script_RegisterInt(stackArr_80,arg1 + 100);
     Script_RegisterBool8(string_Key0_isPressed_00541234,&globalData_005c8aa8);
     Script_RegisterBool8(string_Key1_isPressed_00541224,&globalData_005c8aa9);
     Script_RegisterBool8(string_Key2_isPressed_00541214,&globalData_005c8aaa);

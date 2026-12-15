@@ -3,7 +3,7 @@
  *
  * Name      : AnimData_Parse
  * Module    : anim
- * Signature : void AnimData_Parse(int32_t parameter1,int32_t *parameter2)
+ * Signature : void AnimData_Parse(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "anim.h"
 
-void AnimData_Parse(int32_t parameter1,int32_t *parameter2)
+void AnimData_Parse(int32_t arg1,int32_t *arg2)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  float *floatPointer3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  long double floatValue6;
-  int32_t stackIntegerValue_8;
+  char cVal1;
+  int32_t iVal2;
+  float *fPtr3;
+  int32_t iVal4;
+  int32_t iVal5;
+  long double fVal6;
+  int32_t stackI_8;
 
-  integerValue5 = *parameter2 + 1;
-  integerValue2 = Script_GetArgInt(parameter2[1],*parameter2);
-  integerValue4 = 0;
-  *(int32_t *)(parameter1 + 0x20150) = integerValue2;
-  if (0 < integerValue2) {
-    floatPointer3 = (float *)(parameter1 + 0xf8);
+  iVal5 = *arg2 + 1;
+  iVal2 = Script_GetArgInt(arg2[1],*arg2);
+  iVal4 = 0;
+  *(int32_t *)(arg1 + 0x20150) = iVal2;
+  if (0 < iVal2) {
+    fPtr3 = (float *)(arg1 + 0xf8);
     do {
-      characterValue1 = Script_GetArgInt(parameter2[1],integerValue5);
-      *(char *)(floatPointer3 + -1) = characterValue1;
-      if (characterValue1 == ' ') {
-        floatValue6 = (long double)Script_GetArgReal(parameter2[1],integerValue5 + 1);
-        stackIntegerValue_8 = (int32_t)(int64_t)ROUND(floatValue6);
-        floatValue6 = (long double)stackIntegerValue_8;
+      cVal1 = Script_GetArgInt(arg2[1],iVal5);
+      *(char *)(fPtr3 + -1) = cVal1;
+      if (cVal1 == ' ') {
+        fVal6 = (long double)Script_GetArgReal(arg2[1],iVal5 + 1);
+        stackI_8 = (int32_t)(int64_t)ROUND(fVal6);
+        fVal6 = (long double)stackI_8;
       }
       else {
-        floatValue6 = (long double)Script_GetArgReal(parameter2[1],integerValue5 + 1);
+        fVal6 = (long double)Script_GetArgReal(arg2[1],iVal5 + 1);
       }
-      integerValue5 = integerValue5 + 2;
-      integerValue4 = integerValue4 + 1;
-      *floatPointer3 = (float)floatValue6;
-      floatPointer3 = floatPointer3 + 2;
-    } while (integerValue4 < *(int32_t *)(parameter1 + 0x20150));
+      iVal5 = iVal5 + 2;
+      iVal4 = iVal4 + 1;
+      *fPtr3 = (float)fVal6;
+      fPtr3 = fPtr3 + 2;
+    } while (iVal4 < *(int32_t *)(arg1 + 0x20150));
   }
-  *parameter2 = integerValue5;
+  *arg2 = iVal5;
   return;
 }

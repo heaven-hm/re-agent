@@ -17,27 +17,27 @@
 
 void Math_InitTables(void)
 {
-  float *floatPointer1;
-  long double floatValue2;
-  long double floatValue3;
-  int32_t localValue_4;
+  float *fPtr1;
+  long double fVal2;
+  long double fVal3;
+  int32_t local_4;
 
-  localValue_4 = 0;
+  local_4 = 0;
   do {
-    floatValue2 = (long double)localValue_4;
-    localValue_4 = localValue_4 + 1;
-    floatValue3 = (long double)fsin(floatValue2 * (long double)0.0015339808);
-    *(float *)(localValue_4 * 4 + 0xa88a5c) = (float)floatValue3;
-    floatValue2 = (long double)fcos(floatValue2 * (long double)0.0015339808);
-    *(float *)(localValue_4 * 4 + 0xa84a5c) = (float)floatValue2;
-  } while (localValue_4 < 0x1000);
-  localValue_4 = 0;
-  floatPointer1 = (float *)&globalData_00a8ca60;
+    fVal2 = (long double)local_4;
+    local_4 = local_4 + 1;
+    fVal3 = (long double)fsin(fVal2 * (long double)0.0015339808);
+    *(float *)(local_4 * 4 + 0xa88a5c) = (float)fVal3;
+    fVal2 = (long double)fcos(fVal2 * (long double)0.0015339808);
+    *(float *)(local_4 * 4 + 0xa84a5c) = (float)fVal2;
+  } while (local_4 < 0x1000);
+  local_4 = 0;
+  fPtr1 = (float *)&globalData_00a8ca60;
   do {
-    floatValue2 = (long double)Math_ASinF((float)localValue_4 * 0.00024414062 - 1.0);
-    *floatPointer1 = (float)floatValue2;
-    floatPointer1 = floatPointer1 + 1;
-    localValue_4 = localValue_4 + 1;
-  } while ((int32_t)floatPointer1 < 0xa94a64);
+    fVal2 = (long double)Math_ASinF((float)local_4 * 0.00024414062 - 1.0);
+    *fPtr1 = (float)fVal2;
+    fPtr1 = fPtr1 + 1;
+    local_4 = local_4 + 1;
+  } while ((int32_t)fPtr1 < 0xa94a64);
   return;
 }

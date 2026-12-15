@@ -3,7 +3,7 @@
  *
  * Name      : Script_Error
  * Module    : script
- * Signature : void Script_Error(uint32_t parameter1,uint8_t parameter2)
+ * Signature : void Script_Error(uint32_t arg1,uint8_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "script.h"
 
-void Script_Error(uint32_t parameter1,uint8_t parameter2)
+void Script_Error(uint32_t arg1,uint8_t arg2)
 {
-  uint8_t localValue_400 [1024];
+  uint8_t local_400 [1024];
 
   globalData_00a965a8 = 1;
   if (globalData_00a96598 != 0) {
-    String_VFormat(localValue_400,parameter1,&parameter2);
+    String_VFormat(local_400,arg1,&arg2);
     if (globalData_00a43e70 == (CodePointer *)0x0) {
-      Error_Show(localValue_400);
+      Error_Show(local_400);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    (*globalData_00a43e70)(localValue_400,globalData_00a43e68);
+    (*globalData_00a43e70)(local_400,globalData_00a43e68);
   }
   return;
 }

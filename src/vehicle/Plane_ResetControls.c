@@ -3,7 +3,7 @@
  *
  * Name      : Plane_ResetControls
  * Module    : vehicle
- * Signature : void Plane_ResetControls(int32_t parameter1)
+ * Signature : void Plane_ResetControls(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "vehicle.h"
 
-void Plane_ResetControls(int32_t parameter1)
+void Plane_ResetControls(int32_t arg1)
 {
-  uint8_t unsignedValue1;
+  uint8_t uVal1;
 
-  *(uint8_t *)(parameter1 + 0x82c) = *(uint8_t *)(parameter1 + 0x830);
-  unsignedValue1 = *(uint8_t *)(parameter1 + 0x831);
-  *(uint8_t *)(parameter1 + 0x82d) = unsignedValue1;
-  *(uint8_t *)(parameter1 + 0x832) = unsignedValue1;
-  *(uint8_t *)(parameter1 + 0x833) = unsignedValue1;
-  *(uint8_t *)(parameter1 + 0x744) = 0;
-  *(uint8_t *)(parameter1 + 0x82e) = 0;
-  *(uint8_t *)(parameter1 + 0x82f) = 0;
-  if (*(int32_t *)(parameter1 + 0x1b4) != 0) {
-    Plane_CopyParts(parameter1);
+  *(uint8_t *)(arg1 + 0x82c) = *(uint8_t *)(arg1 + 0x830);
+  uVal1 = *(uint8_t *)(arg1 + 0x831);
+  *(uint8_t *)(arg1 + 0x82d) = uVal1;
+  *(uint8_t *)(arg1 + 0x832) = uVal1;
+  *(uint8_t *)(arg1 + 0x833) = uVal1;
+  *(uint8_t *)(arg1 + 0x744) = 0;
+  *(uint8_t *)(arg1 + 0x82e) = 0;
+  *(uint8_t *)(arg1 + 0x82f) = 0;
+  if (*(int32_t *)(arg1 + 0x1b4) != 0) {
+    Plane_CopyParts(arg1);
   }
   return;
 }

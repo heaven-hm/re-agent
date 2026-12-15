@@ -3,7 +3,7 @@
  *
  * Name      : Human_SayTimed
  * Module    : human
- * Signature : void Human_SayTimed(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void Human_SayTimed(int32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "human.h"
 
-void Human_SayTimed(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+void Human_SayTimed(int32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  long double floatValue4;
-  int32_t localValue_28;
-  uint8_t localValue_20 [32];
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  long double fVal4;
+  int32_t local_28;
+  uint8_t local_20 [32];
 
-  integerValue3 = 0;
-  integerValue1 = Flow_GetFrames();
-  if (*(int32_t *)(parameter1 + 0x844) <= integerValue1) {
-    if (*(int32_t **)(parameter1 + 0x840) != (int32_t *)0x0) {
-      integerValue3 = **(int32_t **)(parameter1 + 0x840);
-      if (integerValue3 != 0) {
-        Sound_Stop(integerValue3);
+  iVal3 = 0;
+  iVal1 = Flow_GetFrames();
+  if (*(int32_t *)(arg1 + 0x844) <= iVal1) {
+    if (*(int32_t **)(arg1 + 0x840) != (int32_t *)0x0) {
+      iVal3 = **(int32_t **)(arg1 + 0x840);
+      if (iVal3 != 0) {
+        Sound_Stop(iVal3);
       }
-      TaskRef_Remove(*(uint32_t *)(parameter1 + 0x840));
-      *(uint32_t *)(parameter1 + 0x840) = 0;
+      TaskRef_Remove(*(uint32_t *)(arg1 + 0x840));
+      *(uint32_t *)(arg1 + 0x840) = 0;
     }
-    unsignedValue2 = Game_GetRandom();
-    floatValue4 = (long double)Random_Float(unsignedValue2);
-    localValue_28 = (int32_t)(int64_t)ROUND(floatValue4 * (long double)-30.0);
-    integerValue1 = Flow_GetFrames();
-    *(int32_t *)(parameter1 + 0x844) = (0x1e - localValue_28) + integerValue1;
-    unsignedValue2 = Game_GetRandom(parameter3);
-    integerValue1 = Random_Int(unsignedValue2);
-    Game_DataSymbolLoad(localValue_20,&globalData_0053f4d0,parameter2,integerValue1 + 1);
-    Sound_Play(*(uint32_t *)(parameter1 + 0x4ec),localValue_20);
-    if (integerValue3 != 0) {
-      unsignedValue2 = TaskRef_Add(integerValue3);
-      *(uint32_t *)(parameter1 + 0x840) = unsignedValue2;
+    uVal2 = Game_GetRandom();
+    fVal4 = (long double)Random_Float(uVal2);
+    local_28 = (int32_t)(int64_t)ROUND(fVal4 * (long double)-30.0);
+    iVal1 = Flow_GetFrames();
+    *(int32_t *)(arg1 + 0x844) = (0x1e - local_28) + iVal1;
+    uVal2 = Game_GetRandom(arg3);
+    iVal1 = Random_Int(uVal2);
+    Game_DataSymbolLoad(local_20,&globalData_0053f4d0,arg2,iVal1 + 1);
+    Sound_Play(*(uint32_t *)(arg1 + 0x4ec),local_20);
+    if (iVal3 != 0) {
+      uVal2 = TaskRef_Add(iVal3);
+      *(uint32_t *)(arg1 + 0x840) = uVal2;
     }
   }
   return;

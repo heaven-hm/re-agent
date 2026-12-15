@@ -17,8 +17,9 @@
 
 void DebugText_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
 
   globalData_00a5ebcc = 1;
   globalData_00a5ebd0 = TextWin_New(0,0x50,0x3c);
@@ -28,13 +29,13 @@ void DebugText_Init(void)
   globalData_00a5ebd4 = 0;
   globalData_00a5ea70 = 0;
   Display_AddSetModeCallback(DebugText_OnSetMode);
-  unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_New(string_DebugText_0054d968,0x20,unsignedValue1);
-  globalData_00a5ea76 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,DebugText_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5ea76) & 0xFFFFULL))),2,DebugText_Delete);
-  unsignedValue1 = Screen_GetDrawEvent(DebugText_Draw);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5ea76) & 0xFFFFULL))),unsignedValue1);
+  uVal1 = Task_GetRootType(0,0);
+  uVal1 = TaskType_New(string_DebugText_0054d968,0x20,uVal1);
+  globalData_00a5ea76 = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,0,DebugText_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5ea76) & 0xFFFFULL))),2,DebugText_Delete);
+  uVal1 = Screen_GetDrawEvent(DebugText_Draw);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a5ea76) & 0xFFFFULL))),uVal1);
   Resource_Register(string_LOCAL_debug_fnt_0054d958,0x507c,string_ILFF_P_005488dc);
   return;
 }

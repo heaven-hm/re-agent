@@ -3,7 +3,7 @@
  *
  * Name      : Texture_LoadFile
  * Module    : render
- * Signature : void Texture_LoadFile(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void Texture_LoadFile(uint32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "render.h"
 
-void Texture_LoadFile(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+void Texture_LoadFile(uint32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint16_t unsignedValue1;
-  uint16_t unsignedValue2;
-  uint16_t unsignedValue3;
-  char *codePointer4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  uint32_t unsignedValue7;
-  char *codePointer8;
+  uint16_t uVal1;
+  uint16_t uVal2;
+  uint16_t uVal3;
+  char *cPtr4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  uint32_t uVal7;
+  char *cPtr8;
 
-  codePointer4 = (char *)Resource_Load(parameter3,0);
-  if (*codePointer4 != 'L') {
+  cPtr4 = (char *)Resource_Load(arg3,0);
+  if (*cPtr4 != 'L') {
 label_004b259f:
-    Error_Show(string_s_is_not_a_valid_Texture_file_00547074,parameter3);
+    Error_Show(string_s_is_not_a_valid_Texture_file_00547074,arg3);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  if ((((codePointer4[1] == 'O') && (codePointer4[2] == 'O')) && (codePointer4[3] == 'P')) &&
-     (*(int32_t *)(codePointer4 + 4) == 2)) {
+  if ((((cPtr4[1] == 'O') && (cPtr4[2] == 'O')) && (cPtr4[3] == 'P')) &&
+     (*(int32_t *)(cPtr4 + 4) == 2)) {
     Texture_BeginFileLoad();
-    codePointer8 = codePointer4 + 0x18;
-    unsignedValue1 = *(uint16_t *)(codePointer4 + 8);
-    unsignedValue5 = (uint32_t)*(uint16_t *)(codePointer4 + 0x16);
-    unsignedValue7 = 0;
-    unsignedValue2 = *(uint16_t *)(codePointer4 + 0x14);
-    unsignedValue3 = *(uint16_t *)(codePointer4 + 0x12);
-    unsignedValue6 = (uint32_t)*(uint16_t *)(codePointer4 + 0x10);
+    cPtr8 = cPtr4 + 0x18;
+    uVal1 = *(uint16_t *)(cPtr4 + 8);
+    uVal5 = (uint32_t)*(uint16_t *)(cPtr4 + 0x16);
+    uVal7 = 0;
+    uVal2 = *(uint16_t *)(cPtr4 + 0x14);
+    uVal3 = *(uint16_t *)(cPtr4 + 0x12);
+    uVal6 = (uint32_t)*(uint16_t *)(cPtr4 + 0x10);
   }
   else {
-    if (((codePointer4[1] != 'O') || (codePointer4[2] != 'O')) ||
-       ((codePointer4[3] != 'P' || (*(int32_t *)(codePointer4 + 4) != 0xb)))) goto label_004b259f;
+    if (((cPtr4[1] != 'O') || (cPtr4[2] != 'O')) ||
+       ((cPtr4[3] != 'P' || (*(int32_t *)(cPtr4 + 4) != 0xb)))) goto label_004b259f;
     Texture_BeginFileLoad();
-    unsignedValue7 = *(uint32_t *)(codePointer4 + 0xc);
-    codePointer8 = codePointer4 + 0x20;
-    unsignedValue5 = *(uint32_t *)(codePointer4 + 8);
-    unsignedValue1 = *(uint16_t *)(codePointer4 + 0x14);
-    unsignedValue2 = *(uint16_t *)(codePointer4 + 0x18);
-    unsignedValue6 = (uint32_t)*(uint16_t *)(codePointer4 + 0x1e) * (uint32_t)*(uint16_t *)(codePointer4 + 0x1a);
-    unsignedValue3 = *(uint16_t *)(codePointer4 + 0x16);
+    uVal7 = *(uint32_t *)(cPtr4 + 0xc);
+    cPtr8 = cPtr4 + 0x20;
+    uVal5 = *(uint32_t *)(cPtr4 + 8);
+    uVal1 = *(uint16_t *)(cPtr4 + 0x14);
+    uVal2 = *(uint16_t *)(cPtr4 + 0x18);
+    uVal6 = (uint32_t)*(uint16_t *)(cPtr4 + 0x1e) * (uint32_t)*(uint16_t *)(cPtr4 + 0x1a);
+    uVal3 = *(uint16_t *)(cPtr4 + 0x16);
   }
-  Texture_Create(parameter1,parameter2,unsignedValue6,unsignedValue3,unsignedValue2,unsignedValue5,unsignedValue1,unsignedValue7,codePointer8);
-  Resource_Unload(parameter3);
+  Texture_Create(arg1,arg2,uVal6,uVal3,uVal2,uVal5,uVal1,uVal7,cPtr8);
+  Resource_Unload(arg3);
   Texture_EndFileLoad();
   return;
 }

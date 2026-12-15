@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_TurnToHit
  * Module    : human
- * Signature : uint32_t Soldier_TurnToHit(int32_t parameter1,uint32_t *parameter2)
+ * Signature : uint32_t Soldier_TurnToHit(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "human.h"
 
-uint32_t Soldier_TurnToHit(int32_t parameter1,uint32_t *parameter2)
+uint32_t Soldier_TurnToHit(int32_t arg1,uint32_t *arg2)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  double *doublePointer3;
-  uint32_t *unsignedPointer4;
-  long double extraOutputRegister;
-  long double extraOutputRegister;
-  uint32_t stackArray_40 [4];
-  uint32_t stackUnsignedValue_30;
-  double *stackDoublePointer_2c;
-  double localValue_18;
-  double localValue_10;
-  double localValue_8;
+  char cVal1;
+  int32_t iVal2;
+  double *dPtr3;
+  uint32_t *uPtr4;
+  long double extraOutST0;
+  long double extraOutST000;
+  uint32_t stackArr_40 [4];
+  uint32_t stackU_30;
+  double *stackDPtr_2c;
+  double local_18;
+  double local_10;
+  double local_8;
 
-  stackDoublePointer_2c = (double *)parameter2;
-  stackUnsignedValue_30 = 0x45dab3;
-  characterValue1 = Vec3d_IsZero();
-  if (characterValue1 != '\0') {
+  stackDPtr_2c = (double *)arg2;
+  stackU_30 = 0x45dab3;
+  cVal1 = Vec3d_IsZero();
+  if (cVal1 != '\0') {
     return 1;
   }
-  stackDoublePointer_2c = &localValue_18;
-  doublePointer3 = &localValue_18;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *(uint32_t *)doublePointer3 = *parameter2;
-    parameter2 = parameter2 + 1;
-    doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
+  stackDPtr_2c = &local_18;
+  dPtr3 = &local_18;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *(uint32_t *)dPtr3 = *arg2;
+    arg2 = arg2 + 1;
+    dPtr3 = (double *)((int32_t)dPtr3 + 4);
   }
-  stackUnsignedValue_30 = 0x45dad9;
+  stackU_30 = 0x45dad9;
   Vec3d_Normalize();
-  if (0.0 < (float)localValue_18 * *(float *)(parameter1 + 0x7c) +
-            (float)localValue_10 * *(float *)(parameter1 + 0x88) +
-            (float)localValue_8 * *(float *)(parameter1 + 0x94)) {
-    doublePointer3 = &localValue_18;
-    unsignedPointer4 = stackArray_40;
-    for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-      *unsignedPointer4 = *(uint32_t *)doublePointer3;
-      doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
-      unsignedPointer4 = unsignedPointer4 + 1;
+  if (0.0 < (float)local_18 * *(float *)(arg1 + 0x7c) +
+            (float)local_10 * *(float *)(arg1 + 0x88) +
+            (float)local_8 * *(float *)(arg1 + 0x94)) {
+    dPtr3 = &local_18;
+    uPtr4 = stackArr_40;
+    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+      *uPtr4 = *(uint32_t *)dPtr3;
+      dPtr3 = (double *)((int32_t)dPtr3 + 4);
+      uPtr4 = uPtr4 + 1;
     }
     Vec3d_YawAngle();
-    *(float *)(parameter1 + 0x50c) = (float)extraOutputRegister;
+    *(float *)(arg1 + 0x50c) = (float)extraOutST0;
     return 0;
   }
-  doublePointer3 = &localValue_18;
-  unsignedPointer4 = stackArray_40;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer4 = *(uint32_t *)doublePointer3;
-    doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
-    unsignedPointer4 = unsignedPointer4 + 1;
+  dPtr3 = &local_18;
+  uPtr4 = stackArr_40;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr4 = *(uint32_t *)dPtr3;
+    dPtr3 = (double *)((int32_t)dPtr3 + 4);
+    uPtr4 = uPtr4 + 1;
   }
   Vec3d_YawAngle();
-  *(float *)(parameter1 + 0x50c) = (float)(extraOutputRegister + (long double)3.1415927);
+  *(float *)(arg1 + 0x50c) = (float)(extraOutST000 + (long double)3.1415927);
   return 1;
 }

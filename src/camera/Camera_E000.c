@@ -3,7 +3,7 @@
  *
  * Name      : Camera_E000
  * Module    : camera
- * Signature : uint8_t * Camera_E000(uint64_t *parameter1,uint8_t *parameter2,int32_t parameter3,int32_t parameter4)
+ * Signature : uint8_t * Camera_E000(uint64_t *arg1,uint8_t *arg2,int32_t arg3,int32_t arg4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,48 +15,48 @@
  */
 #include "camera.h"
 
-uint8_t * Camera_E000(uint64_t *parameter1,uint8_t *parameter2,int32_t parameter3,int32_t parameter4)
+uint8_t * Camera_E000(uint64_t *arg1,uint8_t *arg2,int32_t arg3,int32_t arg4)
 {
-  int32_t *pointerValue1;
-  uint8_t *unsignedPointer2;
-  int32_t integerValue3;
+  int32_t *ptrVal1;
+  uint8_t *uPtr2;
+  int32_t iVal3;
 
-  pointerValue1 = globalData_009361c0;
+  ptrVal1 = globalData_009361c0;
   if (globalData_009361c4 == '\0') {
-    pointerValue1 = (int32_t *)Unresolved_004ACBE9(*parameter1);
-    Unresolved_004ACB72(parameter2 + (uint32_t)(0 < parameter3) + (uint32_t)(*pointerValue1 == 0x2d),parameter3 + 1,pointerValue1);
+    ptrVal1 = (int32_t *)Unresolved_004ACBE9(*arg1);
+    Unresolved_004ACB72(arg2 + (uint32_t)(0 < arg3) + (uint32_t)(*ptrVal1 == 0x2d),arg3 + 1,ptrVal1);
   }
   else {
-    Unresolved_004A75E6(parameter2 + (*globalData_009361c0 == 0x2d));
+    Unresolved_004A75E6(arg2 + (*globalData_009361c0 == 0x2d));
   }
-  unsignedPointer2 = parameter2;
-  if (*pointerValue1 == 0x2d) {
-    *parameter2 = 0x2d;
-    unsignedPointer2 = parameter2 + 1;
+  uPtr2 = arg2;
+  if (*ptrVal1 == 0x2d) {
+    *arg2 = 0x2d;
+    uPtr2 = arg2 + 1;
   }
-  if (0 < parameter3) {
-    *unsignedPointer2 = unsignedPointer2[1];
-    unsignedPointer2[1] = globalData_00544280;
+  if (0 < arg3) {
+    *uPtr2 = uPtr2[1];
+    uPtr2[1] = globalData_00544280;
   }
-  unsignedPointer2 = (uint8_t *)Unresolved_004AA580();
-  if (parameter4 != 0) {
-    *unsignedPointer2 = 0x45;
+  uPtr2 = (uint8_t *)Unresolved_004AA580();
+  if (arg4 != 0) {
+    *uPtr2 = 0x45;
   }
-  if (*(char *)pointerValue1[3] != '0') {
-    integerValue3 = pointerValue1[1] + -1;
-    if (integerValue3 < 0) {
-      integerValue3 = -integerValue3;
-      unsignedPointer2[1] = 0x2d;
+  if (*(char *)ptrVal1[3] != '0') {
+    iVal3 = ptrVal1[1] + -1;
+    if (iVal3 < 0) {
+      iVal3 = -iVal3;
+      uPtr2[1] = 0x2d;
     }
-    if (99 < integerValue3) {
-      unsignedPointer2[2] = unsignedPointer2[2] + (char)(integerValue3 / 100);
-      integerValue3 = integerValue3 % 100;
+    if (99 < iVal3) {
+      uPtr2[2] = uPtr2[2] + (char)(iVal3 / 100);
+      iVal3 = iVal3 % 100;
     }
-    if (9 < integerValue3) {
-      unsignedPointer2[3] = unsignedPointer2[3] + (char)(integerValue3 / 10);
-      integerValue3 = integerValue3 % 10;
+    if (9 < iVal3) {
+      uPtr2[3] = uPtr2[3] + (char)(iVal3 / 10);
+      iVal3 = iVal3 % 10;
     }
-    unsignedPointer2[4] = unsignedPointer2[4] + (char)integerValue3;
+    uPtr2[4] = uPtr2[4] + (char)iVal3;
   }
-  return parameter2;
+  return arg2;
 }

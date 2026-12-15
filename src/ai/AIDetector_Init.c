@@ -3,7 +3,7 @@
  *
  * Name      : AIDetector_Init
  * Module    : ai
- * Signature : void AIDetector_Init(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, int32_t parameter5,int32_t parameter6)
+ * Signature : void AIDetector_Init(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, int32_t arg5,int32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "ai.h"
 
-void AIDetector_Init(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, int32_t parameter5,int32_t parameter6)
+void AIDetector_Init(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, int32_t arg5,int32_t arg6)
 {
-  uint8_t *unsignedPointer1;
-  int32_t integerValue2;
+  uint8_t *uPtr1;
+  int32_t iVal2;
 
-  *parameter1 = parameter2;
-  parameter1[4] = parameter3;
-  parameter1[5] = parameter4;
-  parameter1[3] = globalData_005c8b08;
+  *arg1 = arg2;
+  arg1[4] = arg3;
+  arg1[5] = arg4;
+  arg1[3] = globalData_005c8b08;
   globalData_005c8b08 = globalData_005c8b08 + 1 & 0x80000003;
   if ((int32_t)globalData_005c8b08 < 0) {
     globalData_005c8b08 = (globalData_005c8b08 - 1 | 0xfffffffc) + 1;
   }
-  parameter1[7] = 0;
-  parameter1[10] = 0;
-  parameter1[1] = (int32_t)(parameter5 + (parameter5 >> 0x1f & 3U)) >> 2;
-  parameter1[2] = (int32_t)(parameter6 + (parameter6 >> 0x1f & 3U)) >> 2;
-  parameter1[6] = parameter1 + 7;
-  parameter1[8] = parameter1 + 6;
-  parameter1[0xb] = parameter1 + 9;
-  parameter1[9] = parameter1 + 10;
-  unsignedPointer1 = (uint8_t *)((int32_t)parameter1 + 0x5a);
-  integerValue2 = 0xc0;
+  arg1[7] = 0;
+  arg1[10] = 0;
+  arg1[1] = (int32_t)(arg5 + (arg5 >> 0x1f & 3U)) >> 2;
+  arg1[2] = (int32_t)(arg6 + (arg6 >> 0x1f & 3U)) >> 2;
+  arg1[6] = arg1 + 7;
+  arg1[8] = arg1 + 6;
+  arg1[0xb] = arg1 + 9;
+  arg1[9] = arg1 + 10;
+  uPtr1 = (uint8_t *)((int32_t)arg1 + 0x5a);
+  iVal2 = 0xc0;
   do {
-    *unsignedPointer1 = 0;
-    unsignedPointer1 = unsignedPointer1 + 0x30;
-    integerValue2 = integerValue2 + -1;
-  } while (integerValue2 != 0);
+    *uPtr1 = 0;
+    uPtr1 = uPtr1 + 0x30;
+    iVal2 = iVal2 + -1;
+  } while (iVal2 != 0);
   return;
 }

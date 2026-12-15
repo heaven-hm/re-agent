@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_AllocPalette
  * Module    : render
- * Signature : void OffscreenBuffer_AllocPalette(int32_t *parameter1)
+ * Signature : void OffscreenBuffer_AllocPalette(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "render.h"
 
-void OffscreenBuffer_AllocPalette(int32_t *parameter1)
+void OffscreenBuffer_AllocPalette(int32_t *arg1)
 {
-  uint8_t *bytePointer1;
-  uint8_t *bytePointer2;
-  uint8_t byteValue3;
-  uint8_t *bytePointer4;
-  int32_t integerValue5;
-  uint16_t *unsignedPointer6;
-  uint32_t *unsignedPointer7;
-  uint32_t *unsignedPointer8;
+  uint8_t *bPtr1;
+  uint8_t *bPtr2;
+  uint8_t bVal3;
+  uint8_t *bPtr4;
+  int32_t iVal5;
+  uint16_t *uPtr6;
+  uint32_t *uPtr7;
+  uint32_t *uPtr8;
 
-  integerValue5 = *parameter1;
+  iVal5 = *arg1;
   do {
   } while (globalData_00a7cec8 != '\0');
   globalData_00a7cec8 = 1;
-  *(uint32_t *)(integerValue5 + 4) = 1;
-  *(uint16_t **)(integerValue5 + 8) = &globalData_00bc7a00;
-  unsignedPointer7 = (uint32_t *)parameter1[2];
-  unsignedPointer8 = &globalData_00bc8a00;
-  for (integerValue5 = 0x100; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-    *unsignedPointer8 = *unsignedPointer7;
-    unsignedPointer7 = unsignedPointer7 + 1;
-    unsignedPointer8 = unsignedPointer8 + 1;
+  *(uint32_t *)(iVal5 + 4) = 1;
+  *(uint16_t **)(iVal5 + 8) = &globalData_00bc7a00;
+  uPtr7 = (uint32_t *)arg1[2];
+  uPtr8 = &globalData_00bc8a00;
+  for (iVal5 = 0x100; iVal5 != 0; iVal5 = iVal5 + -1) {
+    *uPtr8 = *uPtr7;
+    uPtr7 = uPtr7 + 1;
+    uPtr8 = uPtr8 + 1;
   }
-  unsignedPointer6 = &globalData_00bc7a00;
-  bytePointer4 = (uint8_t *)((int32_t)&globalData_00bc8a00 + 1);
+  uPtr6 = &globalData_00bc7a00;
+  bPtr4 = (uint8_t *)((int32_t)&globalData_00bc8a00 + 1);
   do {
-    bytePointer1 = bytePointer4 + 1;
-    bytePointer2 = bytePointer4 + -1;
-    byteValue3 = *bytePointer4;
-    bytePointer4 = bytePointer4 + 4;
-    *unsignedPointer6 = ((uint16_t)(*bytePointer1 & 0xf8) << 5 | byteValue3 & 0xfffc) << 3 | (uint16_t)(*bytePointer2 >> 3);
-    unsignedPointer6 = unsignedPointer6 + 1;
-  } while ((int32_t)bytePointer4 < 0xbc8e01);
+    bPtr1 = bPtr4 + 1;
+    bPtr2 = bPtr4 + -1;
+    bVal3 = *bPtr4;
+    bPtr4 = bPtr4 + 4;
+    *uPtr6 = ((uint16_t)(*bPtr1 & 0xf8) << 5 | bVal3 & 0xfffc) << 3 | (uint16_t)(*bPtr2 >> 3);
+    uPtr6 = uPtr6 + 1;
+  } while ((int32_t)bPtr4 < 0xbc8e01);
   return;
 }

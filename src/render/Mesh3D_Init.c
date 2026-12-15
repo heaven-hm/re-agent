@@ -17,23 +17,23 @@
 
 void Mesh3D_Init(void)
 {
-  float floatValue1;
-  float *floatPointer2;
-  float *floatPointer3;
-  int32_t localValue_4;
+  float fVal1;
+  float *fPtr2;
+  float *fPtr3;
+  int32_t local_4;
 
-  localValue_4 = 0;
-  floatPointer2 = (float *)&globalData_00b817c0;
+  local_4 = 0;
+  fPtr2 = (float *)&globalData_00b817c0;
   do {
-    floatValue1 = (float)localValue_4;
-    floatPointer3 = floatPointer2 + 3;
-    localValue_4 = localValue_4 + 1;
-    floatValue1 = floatValue1 * 0.06666667;
-    floatPointer2[1] = floatValue1 * 0.7;
-    *floatPointer2 = floatValue1 * 0.7;
-    floatPointer2[2] = floatValue1 * floatValue1 * floatValue1 * 40.0 + 1.0;
-    floatPointer2 = floatPointer3;
-  } while ((int32_t)floatPointer3 < 0xb81880);
+    fVal1 = (float)local_4;
+    fPtr3 = fPtr2 + 3;
+    local_4 = local_4 + 1;
+    fVal1 = fVal1 * 0.06666667;
+    fPtr2[1] = fVal1 * 0.7;
+    *fPtr2 = fVal1 * 0.7;
+    fPtr2[2] = fVal1 * fVal1 * fVal1 * 40.0 + 1.0;
+    fPtr2 = fPtr3;
+  } while ((int32_t)fPtr3 < 0xb81880);
   globalData_00548364 = QTask_UnableToAllocateEven(0);
   globalData_00548367 = QTask_UnableToAllocateEven(0);
   globalData_00548366 = QTask_UnableToAllocateEven(0);

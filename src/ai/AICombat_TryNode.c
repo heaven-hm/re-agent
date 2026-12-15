@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_TryNode
  * Module    : ai
- * Signature : uint16_t AICombat_TryNode(int32_t parameter1,uint32_t *parameter2,char parameter3,char parameter4)
+ * Signature : uint16_t AICombat_TryNode(int32_t arg1,uint32_t *arg2,char arg3,char arg4)
  * Evidence  : CFG gate PASS, structural score 0.556, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,182 +15,182 @@
  */
 #include "ai.h"
 
-uint16_t AICombat_TryNode(int32_t parameter1,uint32_t *parameter2,char parameter3,char parameter4)
+uint16_t AICombat_TryNode(int32_t arg1,uint32_t *arg2,char arg3,char arg4)
 {
-  double *doublePointer1;
-  float floatValue2;
-  float floatValue3;
-  char characterValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  uint32_t unsignedValue8;
-  double *doublePointer9;
-  double *doublePointer10;
-  uint32_t localValue_74;
-  float localValue_70;
-  int32_t localValue_6c;
-  double localValue_68;
-  double localValue_60;
-  double localValue_58;
-  double localValue_50;
-  double localValue_48;
-  double localValue_40;
-  double localValue_38;
-  float localValue_30;
-  float localValue_2c;
-  float localValue_24;
-  float localValue_20;
-  float localValue_18;
-  float localValue_14;
+  double *dPtr1;
+  float fVal2;
+  float fVal3;
+  char cVal4;
+  int32_t iVal5;
+  int32_t iVal6;
+  int32_t iVal7;
+  uint32_t uVal8;
+  double *dPtr9;
+  double *dPtr10;
+  uint32_t local_74;
+  float local_70;
+  int32_t local_6c;
+  double local_68;
+  double local_60;
+  double local_58;
+  double local_50;
+  double local_48;
+  double local_40;
+  double local_38;
+  float local_30;
+  float local_2c;
+  float local_24;
+  float local_20;
+  float local_18;
+  float local_14;
 
-  if (parameter3 != '\0') {
-    integerValue5 = AIGraph_GetStep(parameter2[0x4d],*parameter2,globalData_005c8bb4);
-    integerValue6 = AIGraph_GetStep(parameter2[0x4d],*parameter2,globalData_005c8bac);
-    integerValue7 = AIGraph_GetStep(parameter2[0x4d],globalData_005c8bac,globalData_005c8bb4);
-    if (integerValue5 == 0) {
+  if (arg3 != '\0') {
+    iVal5 = AIGraph_GetStep(arg2[0x4d],*arg2,globalData_005c8bb4);
+    iVal6 = AIGraph_GetStep(arg2[0x4d],*arg2,globalData_005c8bac);
+    iVal7 = AIGraph_GetStep(arg2[0x4d],globalData_005c8bac,globalData_005c8bb4);
+    if (iVal5 == 0) {
       return 0;
     }
-    if (integerValue7 == 0) {
+    if (iVal7 == 0) {
       return 0;
     }
-    if (integerValue6 == 0) {
+    if (iVal6 == 0) {
       return 0;
     }
-    if (*(float *)(integerValue7 + 4) < *(float *)(integerValue6 + 4) + *(float *)(integerValue5 + 4)) {
+    if (*(float *)(iVal7 + 4) < *(float *)(iVal6 + 4) + *(float *)(iVal5 + 4)) {
       return 0;
     }
   }
-  integerValue5 = NodeGrid_Find(*(uint32_t *)(parameter1 + 0x3b68),*parameter2);
-  if (integerValue5 == 0) {
-    if ((parameter4 == '\0') || (characterValue4 = AICombat_CanSeeFrom(parameter2,parameter1), characterValue4 != '\0')) {
-      NodeGrid_GetSize(&localValue_74,&localValue_6c,*(uint32_t *)(parameter1 + 0x3b6c),*parameter2);
-      localValue_70 = (float)-((int32_t)localValue_74 / 2);
-      localValue_68 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localValue_68), 4)) << 32) | ((uint64_t)(-(localValue_6c / 2)) & 0xFFFFFFFFULL)));
-      Graph_GetNodeMatrix(&localValue_30,parameter2,1);
-      Graph_GetNodePos(&localValue_48,parameter2);
-      doublePointer1 = (double *)(parameter1 + 0x3eb0);
-      *(uint32_t *)(parameter1 + 0x3ec0) = 0;
-      *(uint32_t *)(parameter1 + 0x3ec4) = 0;
-      floatValue2 = (float)(int32_t)localValue_70 * 8192.0;
-      *doublePointer1 = (double)floatValue2;
-      floatValue3 = (float)igi_subpiece32((const void *)&(localValue_68), 0) * 8192.0;
-      localValue_68 = (double)floatValue3;
-      *(double *)(parameter1 + 0x3eb8) = (double)floatValue3;
-      localValue_70 = (float)parameter2[9] * -4096.0;
-      if ((floatValue2 < localValue_70) || (localValue_70 = (float)parameter2[9] * 4096.0, localValue_70 < floatValue2)) {
-        *doublePointer1 = (double)localValue_70;
+  iVal5 = NodeGrid_Find(*(uint32_t *)(arg1 + 0x3b68),*arg2);
+  if (iVal5 == 0) {
+    if ((arg4 == '\0') || (cVal4 = AICombat_CanSeeFrom(arg2,arg1), cVal4 != '\0')) {
+      NodeGrid_GetSize(&local_74,&local_6c,*(uint32_t *)(arg1 + 0x3b6c),*arg2);
+      local_70 = (float)-((int32_t)local_74 / 2);
+      local_68 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_68), 4)) << 32) | ((uint64_t)(-(local_6c / 2)) & 0xFFFFFFFFULL)));
+      Graph_GetNodeMatrix(&local_30,arg2,1);
+      Graph_GetNodePos(&local_48,arg2);
+      dPtr1 = (double *)(arg1 + 0x3eb0);
+      *(uint32_t *)(arg1 + 0x3ec0) = 0;
+      *(uint32_t *)(arg1 + 0x3ec4) = 0;
+      fVal2 = (float)(int32_t)local_70 * 8192.0;
+      *dPtr1 = (double)fVal2;
+      fVal3 = (float)igi_subpiece32((const void *)&(local_68), 0) * 8192.0;
+      local_68 = (double)fVal3;
+      *(double *)(arg1 + 0x3eb8) = (double)fVal3;
+      local_70 = (float)arg2[9] * -4096.0;
+      if ((fVal2 < local_70) || (local_70 = (float)arg2[9] * 4096.0, local_70 < fVal2)) {
+        *dPtr1 = (double)local_70;
       }
-      if ((float)parameter2[9] * -4096.0 <= floatValue3) {
-        if ((float)parameter2[9] * 4096.0 < floatValue3) {
-          *(double *)(parameter1 + 0x3eb8) = (double)((float)parameter2[9] * 4096.0);
+      if ((float)arg2[9] * -4096.0 <= fVal3) {
+        if ((float)arg2[9] * 4096.0 < fVal3) {
+          *(double *)(arg1 + 0x3eb8) = (double)((float)arg2[9] * 4096.0);
         }
       }
       else {
-        *(double *)(parameter1 + 0x3eb8) = (double)((float)parameter2[9] * -4096.0);
+        *(double *)(arg1 + 0x3eb8) = (double)((float)arg2[9] * -4096.0);
       }
-      integerValue5 = *(int32_t *)(parameter1 + 0x3ea0);
-      localValue_60 = (double)(localValue_30 * (float)*doublePointer1 +
-                         localValue_2c * (float)*(double *)(parameter1 + 0x3eb8));
-      localValue_58 = (double)(localValue_24 * (float)*doublePointer1 +
-                         localValue_20 * (float)*(double *)(parameter1 + 0x3eb8));
-      localValue_50 = (double)(localValue_18 * (float)*doublePointer1 +
-                         localValue_14 * (float)*(double *)(parameter1 + 0x3eb8));
-      doublePointer9 = &localValue_60;
-      doublePointer10 = doublePointer1;
-      for (integerValue6 = 6; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-        *(uint32_t *)doublePointer10 = *(uint32_t *)doublePointer9;
-        doublePointer9 = (double *)((int32_t)doublePointer9 + 4);
-        doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
+      iVal5 = *(int32_t *)(arg1 + 0x3ea0);
+      local_60 = (double)(local_30 * (float)*dPtr1 +
+                         local_2c * (float)*(double *)(arg1 + 0x3eb8));
+      local_58 = (double)(local_24 * (float)*dPtr1 +
+                         local_20 * (float)*(double *)(arg1 + 0x3eb8));
+      local_50 = (double)(local_18 * (float)*dPtr1 +
+                         local_14 * (float)*(double *)(arg1 + 0x3eb8));
+      dPtr9 = &local_60;
+      dPtr10 = dPtr1;
+      for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
+        *(uint32_t *)dPtr10 = *(uint32_t *)dPtr9;
+        dPtr9 = (double *)((int32_t)dPtr9 + 4);
+        dPtr10 = (double *)((int32_t)dPtr10 + 4);
       }
-      *doublePointer1 = localValue_48 + *doublePointer1;
-      *(double *)(parameter1 + 0x3eb8) = localValue_40 + *(double *)(parameter1 + 0x3eb8);
-      *(double *)(parameter1 + 0x3ec0) = localValue_38 + *(double *)(parameter1 + 0x3ec0);
-      if (integerValue5 != 0) {
-        NodeGrid_Release(integerValue5,*(uint32_t *)(parameter1 + 0x3ea4),*(uint32_t *)(parameter1 + 0x3ea8));
-        *(uint32_t *)(parameter1 + 0x3ea0) = 0;
+      *dPtr1 = local_48 + *dPtr1;
+      *(double *)(arg1 + 0x3eb8) = local_40 + *(double *)(arg1 + 0x3eb8);
+      *(double *)(arg1 + 0x3ec0) = local_38 + *(double *)(arg1 + 0x3ec0);
+      if (iVal5 != 0) {
+        NodeGrid_Release(iVal5,*(uint32_t *)(arg1 + 0x3ea4),*(uint32_t *)(arg1 + 0x3ea8));
+        *(uint32_t *)(arg1 + 0x3ea0) = 0;
       }
-      unsignedValue8 = NodeGrid_Acquire(*(uint32_t *)(parameter1 + 0x3b6c),*parameter2,0,0);
-      *(uint32_t *)(parameter1 + 0x3ea0) = unsignedValue8;
-      *(uint32_t *)(parameter1 + 0x3ea4) = 0;
-      *(uint32_t *)(parameter1 + 0x3ea8) = 0;
+      uVal8 = NodeGrid_Acquire(*(uint32_t *)(arg1 + 0x3b6c),*arg2,0,0);
+      *(uint32_t *)(arg1 + 0x3ea0) = uVal8;
+      *(uint32_t *)(arg1 + 0x3ea4) = 0;
+      *(uint32_t *)(arg1 + 0x3ea8) = 0;
       return 1;
     }
   }
   else {
-    if (integerValue5 == *(int32_t *)(parameter1 + 0x3ea0)) {
+    if (iVal5 == *(int32_t *)(arg1 + 0x3ea0)) {
       return 1;
     }
-    if ((*(int32_t *)(integerValue5 + 0x10) < *(int32_t *)(integerValue5 + 0x18) * *(int32_t *)(integerValue5 + 0x14)) &&
-       ((parameter4 == '\0' || (characterValue4 = AICombat_CanSeeFrom(parameter2,parameter1), characterValue4 != '\0')))) {
+    if ((*(int32_t *)(iVal5 + 0x10) < *(int32_t *)(iVal5 + 0x18) * *(int32_t *)(iVal5 + 0x14)) &&
+       ((arg4 == '\0' || (cVal4 = AICombat_CanSeeFrom(arg2,arg1), cVal4 != '\0')))) {
       globalData_005c8bb8 = globalData_005c8bb8 + 1;
       switch(globalData_005c8bb8) {
       case 1:
-        localValue_74 = 0;
-        if (0 < *(int32_t *)(integerValue5 + 0x18)) {
+        local_74 = 0;
+        if (0 < *(int32_t *)(iVal5 + 0x18)) {
           do {
-            localValue_70 = *(float *)(integerValue5 + 0x14);
-            while (localValue_70 = (float)((int32_t)localValue_70 + -1), -1 < (int32_t)localValue_70) {
-              characterValue4 = AICombat_TryCell(parameter1,integerValue5,parameter2,localValue_70,localValue_74);
-              if (characterValue4 != '\0') {
+            local_70 = *(float *)(iVal5 + 0x14);
+            while (local_70 = (float)((int32_t)local_70 + -1), -1 < (int32_t)local_70) {
+              cVal4 = AICombat_TryCell(arg1,iVal5,arg2,local_70,local_74);
+              if (cVal4 != '\0') {
                 return 1;
               }
             }
-            localValue_74 = localValue_74 + 1;
-          } while ((int32_t)localValue_74 < *(int32_t *)(integerValue5 + 0x18));
+            local_74 = local_74 + 1;
+          } while ((int32_t)local_74 < *(int32_t *)(iVal5 + 0x18));
           return 0;
         }
         break;
       case 2:
-        localValue_70 = 0.0;
-        if (0 < *(int32_t *)(integerValue5 + 0x14)) {
+        local_70 = 0.0;
+        if (0 < *(int32_t *)(iVal5 + 0x14)) {
           do {
-            localValue_74 = *(uint32_t *)(integerValue5 + 0x18);
-            while (localValue_74 = localValue_74 - 1, -1 < (int32_t)localValue_74) {
-              characterValue4 = AICombat_TryCell(parameter1,integerValue5,parameter2,localValue_70,localValue_74);
-              if (characterValue4 != '\0') {
+            local_74 = *(uint32_t *)(iVal5 + 0x18);
+            while (local_74 = local_74 - 1, -1 < (int32_t)local_74) {
+              cVal4 = AICombat_TryCell(arg1,iVal5,arg2,local_70,local_74);
+              if (cVal4 != '\0') {
                 return 1;
               }
             }
-            localValue_70 = (float)((int32_t)localValue_70 + 1);
-          } while ((int32_t)localValue_70 < *(int32_t *)(integerValue5 + 0x14));
+            local_70 = (float)((int32_t)local_70 + 1);
+          } while ((int32_t)local_70 < *(int32_t *)(iVal5 + 0x14));
           return 0;
         }
         break;
       case 3:
-        localValue_74 = *(int32_t *)(integerValue5 + 0x18) - 1;
-        if (-1 < (int32_t)localValue_74) {
+        local_74 = *(int32_t *)(iVal5 + 0x18) - 1;
+        if (-1 < (int32_t)local_74) {
           do {
-            localValue_70 = *(float *)(integerValue5 + 0x14);
-            while (localValue_70 = (float)((int32_t)localValue_70 + -1), -1 < (int32_t)localValue_70) {
-              characterValue4 = AICombat_TryCell(parameter1,integerValue5,parameter2,localValue_70,localValue_74);
-              if (characterValue4 != '\0') {
+            local_70 = *(float *)(iVal5 + 0x14);
+            while (local_70 = (float)((int32_t)local_70 + -1), -1 < (int32_t)local_70) {
+              cVal4 = AICombat_TryCell(arg1,iVal5,arg2,local_70,local_74);
+              if (cVal4 != '\0') {
                 return 1;
               }
             }
-            localValue_74 = localValue_74 - 1;
-          } while (-1 < (int32_t)localValue_74);
+            local_74 = local_74 - 1;
+          } while (-1 < (int32_t)local_74);
           return 0;
         }
         break;
       default:
         globalData_005c8bb8 = 0;
       case 0:
-        localValue_70 = 0.0;
-        if (0 < *(int32_t *)(integerValue5 + 0x14)) {
+        local_70 = 0.0;
+        if (0 < *(int32_t *)(iVal5 + 0x14)) {
           do {
-            localValue_74 = 0;
-            if (0 < *(int32_t *)(integerValue5 + 0x18)) {
+            local_74 = 0;
+            if (0 < *(int32_t *)(iVal5 + 0x18)) {
               do {
-                characterValue4 = AICombat_TryCell(parameter1,integerValue5,parameter2,localValue_70,localValue_74);
-                if (characterValue4 != '\0') {
+                cVal4 = AICombat_TryCell(arg1,iVal5,arg2,local_70,local_74);
+                if (cVal4 != '\0') {
                   return 1;
                 }
-                localValue_74 = localValue_74 + 1;
-              } while ((int32_t)localValue_74 < *(int32_t *)(integerValue5 + 0x18));
+                local_74 = local_74 + 1;
+              } while ((int32_t)local_74 < *(int32_t *)(iVal5 + 0x18));
             }
-            localValue_70 = (float)((int32_t)localValue_70 + 1);
-          } while ((int32_t)localValue_70 < *(int32_t *)(integerValue5 + 0x14));
+            local_70 = (float)((int32_t)local_70 + 1);
+          } while ((int32_t)local_70 < *(int32_t *)(iVal5 + 0x14));
         }
       }
     }

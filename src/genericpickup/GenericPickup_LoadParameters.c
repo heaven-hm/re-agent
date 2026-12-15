@@ -3,7 +3,7 @@
  *
  * Name      : GenericPickup_LoadParameters
  * Module    : genericpickup
- * Signature : void GenericPickup_LoadParameters(int32_t parameter1)
+ * Signature : void GenericPickup_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "genericpickup.h"
 
-void GenericPickup_LoadParameters(int32_t parameter1)
+void GenericPickup_LoadParameters(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  if ((*(char *)(parameter1 + 0x119) != '\0') && (*(char *)(parameter1 + 0x11a) != '\0')) {
+  if ((*(char *)(arg1 + 0x119) != '\0') && (*(char *)(arg1 + 0x11a) != '\0')) {
     Sound_PlayDefined(string_pickup_0053fdc8,0,0);
-    Sector_RemoveObject(parameter1);
-    unsignedValue1 = Game_GetWorld(parameter1);
-    DynCube_Remove(unsignedValue1);
-    *(uint8_t *)(parameter1 + 0x11a) = 0;
+    Sector_RemoveObject(arg1);
+    uVal1 = Game_GetWorld(arg1);
+    DynCube_Remove(uVal1);
+    *(uint8_t *)(arg1 + 0x11a) = 0;
   }
   return;
 }

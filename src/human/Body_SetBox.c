@@ -3,7 +3,7 @@
  *
  * Name      : Body_SetBox
  * Module    : human
- * Signature : void Body_SetBox(uint32_t parameter1,float parameter2,float parameter3,float parameter4,float parameter5)
+ * Signature : void Body_SetBox(uint32_t arg1,float arg2,float arg3,float arg4,float arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void Body_SetBox(uint32_t parameter1,float parameter2,float parameter3,float parameter4,float parameter5)
+void Body_SetBox(uint32_t arg1,float arg2,float arg3,float arg4,float arg5)
 {
-  Body_SetMass(parameter1,parameter2,(parameter5 * parameter5 + parameter4 * parameter4) * parameter2 * 0.083333336,
-               (parameter5 * parameter5 + parameter3 * parameter3) * parameter2 * 0.083333336,
-               (parameter4 * parameter4 + parameter3 * parameter3) * parameter2 * 0.083333336);
+  Body_SetMass(arg1,arg2,(arg5 * arg5 + arg4 * arg4) * arg2 * 0.083333336,
+               (arg5 * arg5 + arg3 * arg3) * arg2 * 0.083333336,
+               (arg4 * arg4 + arg3 * arg3) * arg2 * 0.083333336);
   return;
 }

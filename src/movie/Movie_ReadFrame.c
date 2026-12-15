@@ -3,7 +3,7 @@
  *
  * Name      : Movie_ReadFrame
  * Module    : movie
- * Signature : uint32_t Movie_ReadFrame(int32_t parameter1,uint32_t parameter2)
+ * Signature : uint32_t Movie_ReadFrame(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "movie.h"
 
-uint32_t Movie_ReadFrame(int32_t parameter1,uint32_t parameter2)
+uint32_t Movie_ReadFrame(int32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
+  uint32_t uVal1;
+  uint32_t uVal2;
 
-  unsignedValue2 = 0;
-  unsignedValue1 = Unresolved_004AF7A6(*(uint32_t *)(parameter1 + 0x9c),parameter2,1,
-                              *(uint32_t *)(parameter1 + 0x160),*(uint32_t *)(parameter1 + 0x140),0,0)
+  uVal2 = 0;
+  uVal1 = Unresolved_004AF7A6(*(uint32_t *)(arg1 + 0x9c),arg2,1,
+                              *(uint32_t *)(arg1 + 0x160),*(uint32_t *)(arg1 + 0x140),0,0)
   ;
-  if (unsignedValue1 != 0) {
-    return unsignedValue1 & 0xffffff00;
+  if (uVal1 != 0) {
+    return uVal1 & 0xffffff00;
   }
-  unsignedValue1 = Unresolved_004AF7A0(*(uint32_t *)(parameter1 + 0x15c),unsignedValue2,parameter1 + 300,
-                              *(uint32_t *)(parameter1 + 0x160),*(uint32_t *)(parameter1 + 0x154),
-                              *(uint32_t *)(parameter1 + 0x164));
-  if (unsignedValue1 == 0) {
-    *(uint32_t *)(parameter1 + 0x1c) = parameter2;
+  uVal1 = Unresolved_004AF7A0(*(uint32_t *)(arg1 + 0x15c),uVal2,arg1 + 300,
+                              *(uint32_t *)(arg1 + 0x160),*(uint32_t *)(arg1 + 0x154),
+                              *(uint32_t *)(arg1 + 0x164));
+  if (uVal1 == 0) {
+    *(uint32_t *)(arg1 + 0x1c) = arg2;
     return 1;
   }
-  return unsignedValue1 & 0xffffff00;
+  return uVal1 & 0xffffff00;
 }

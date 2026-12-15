@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_ReadString
  * Module    : graphstream
- * Signature : uint32_t GraphStream_ReadString(int32_t parameter1,uint32_t *parameter2)
+ * Signature : uint32_t GraphStream_ReadString(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_ReadString(int32_t parameter1,uint32_t *parameter2)
+uint32_t GraphStream_ReadString(int32_t arg1,uint32_t *arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t *unsignedPointer2;
-  uint8_t localValue_104;
-  uint8_t localValue_103;
-  uint32_t stackArray_102 [64];
+  uint32_t uVal1;
+  uint32_t *uPtr2;
+  uint8_t local_104;
+  uint8_t local_103;
+  uint32_t stackArr_102 [64];
 
-  File_Flush(*(uint32_t *)(parameter1 + 4));
-  File_Read(*(uint32_t *)(parameter1 + 4),&localValue_104,2);
-  File_Flush(*(uint32_t *)(parameter1 + 4));
-  File_Read(*(uint32_t *)(parameter1 + 4),stackArray_102,_localValue_103 & 0xff);
-  unsignedPointer2 = stackArray_102;
-  for (unsignedValue1 = (_localValue_103 & 0xff) >> 2; unsignedValue1 != 0; unsignedValue1 = unsignedValue1 - 1) {
-    *parameter2 = *unsignedPointer2;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    parameter2 = parameter2 + 1;
+  File_Flush(*(uint32_t *)(arg1 + 4));
+  File_Read(*(uint32_t *)(arg1 + 4),&local_104,2);
+  File_Flush(*(uint32_t *)(arg1 + 4));
+  File_Read(*(uint32_t *)(arg1 + 4),stackArr_102,_local_103 & 0xff);
+  uPtr2 = stackArr_102;
+  for (uVal1 = (_local_103 & 0xff) >> 2; uVal1 != 0; uVal1 = uVal1 - 1) {
+    *arg2 = *uPtr2;
+    uPtr2 = uPtr2 + 1;
+    arg2 = arg2 + 1;
   }
-  for (_localValue_103 = _localValue_103 & 3; _localValue_103 != 0; _localValue_103 = _localValue_103 - 1) {
-    *(uint8_t *)parameter2 = *(uint8_t *)unsignedPointer2;
-    unsignedPointer2 = (uint32_t *)((int32_t)unsignedPointer2 + 1);
-    parameter2 = (uint32_t *)((int32_t)parameter2 + 1);
+  for (_local_103 = _local_103 & 3; _local_103 != 0; _local_103 = _local_103 - 1) {
+    *(uint8_t *)arg2 = *(uint8_t *)uPtr2;
+    uPtr2 = (uint32_t *)((int32_t)uPtr2 + 1);
+    arg2 = (uint32_t *)((int32_t)arg2 + 1);
   }
   return 1;
 }

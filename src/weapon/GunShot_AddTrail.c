@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_AddTrail
  * Module    : weapon
- * Signature : void GunShot_AddTrail(int32_t parameter1,uint32_t *parameter2,uint32_t *parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7)
+ * Signature : void GunShot_AddTrail(int32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,42 +15,42 @@
  */
 #include "weapon.h"
 
-void GunShot_AddTrail(int32_t parameter1,uint32_t *parameter2,uint32_t *parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7)
+void GunShot_AddTrail(int32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
-  uint32_t *unsignedPointer4;
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
+  uint32_t *uPtr4;
 
-  integerValue2 = 0;
-  pointerValue3 = (int32_t *)(parameter1 + 0x548);
+  iVal2 = 0;
+  ptrVal3 = (int32_t *)(arg1 + 0x548);
   do {
-    if (*pointerValue3 == 0) {
-      unsignedPointer1 = (uint32_t *)(parameter1 + 0x518 + integerValue2 * 200);
-      *(uint32_t **)(parameter1 + 0x900 + *(int32_t *)(parameter1 + 0x9c) * 4) = unsignedPointer1;
-      *(int32_t *)(parameter1 + 0x9c) = *(int32_t *)(parameter1 + 0x9c) + 1;
-      unsignedPointer4 = unsignedPointer1;
-      for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-        *unsignedPointer4 = *parameter2;
-        parameter2 = parameter2 + 1;
-        unsignedPointer4 = unsignedPointer4 + 1;
+    if (*ptrVal3 == 0) {
+      uPtr1 = (uint32_t *)(arg1 + 0x518 + iVal2 * 200);
+      *(uint32_t **)(arg1 + 0x900 + *(int32_t *)(arg1 + 0x9c) * 4) = uPtr1;
+      *(int32_t *)(arg1 + 0x9c) = *(int32_t *)(arg1 + 0x9c) + 1;
+      uPtr4 = uPtr1;
+      for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+        *uPtr4 = *arg2;
+        arg2 = arg2 + 1;
+        uPtr4 = uPtr4 + 1;
       }
-      unsignedPointer4 = unsignedPointer1 + 6;
-      for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-        *unsignedPointer4 = *parameter3;
-        parameter3 = parameter3 + 1;
-        unsignedPointer4 = unsignedPointer4 + 1;
+      uPtr4 = uPtr1 + 6;
+      for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+        *uPtr4 = *arg3;
+        arg3 = arg3 + 1;
+        uPtr4 = uPtr4 + 1;
       }
-      unsignedPointer1[0xe] = parameter4;
-      unsignedPointer1[0xd] = parameter7;
-      unsignedPointer1[0xc] = 1;
-      unsignedPointer1[0xf] = parameter5;
-      unsignedPointer1[0x10] = parameter6;
-      unsignedPointer1[0x30] = 0;
+      uPtr1[0xe] = arg4;
+      uPtr1[0xd] = arg7;
+      uPtr1[0xc] = 1;
+      uPtr1[0xf] = arg5;
+      uPtr1[0x10] = arg6;
+      uPtr1[0x30] = 0;
       return;
     }
-    integerValue2 = integerValue2 + 1;
-    pointerValue3 = pointerValue3 + 0x32;
-  } while (integerValue2 < 5);
+    iVal2 = iVal2 + 1;
+    ptrVal3 = ptrVal3 + 0x32;
+  } while (iVal2 < 5);
   return;
 }

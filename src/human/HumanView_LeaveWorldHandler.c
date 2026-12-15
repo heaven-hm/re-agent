@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_LeaveWorldHandler
  * Module    : human
- * Signature : void HumanView_LeaveWorldHandler(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void HumanView_LeaveWorldHandler(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "human.h"
 
-void HumanView_LeaveWorldHandler(int32_t parameter1,uint32_t *parameter2)
+void HumanView_LeaveWorldHandler(int32_t arg1,uint32_t *arg2)
 {
-  if (*(char *)(parameter1 + 0xd9) != '\0') {
-    BoneDynCubeObj_Deinit(parameter1);
-    DynCube_Remove(*parameter2,parameter1);
-    *(uint8_t *)(parameter1 + 0xd9) = 0;
+  if (*(char *)(arg1 + 0xd9) != '\0') {
+    BoneDynCubeObj_Deinit(arg1);
+    DynCube_Remove(*arg2,arg1);
+    *(uint8_t *)(arg1 + 0xd9) = 0;
   }
   return;
 }

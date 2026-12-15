@@ -3,7 +3,7 @@
  *
  * Name      : MathSys_Invoke25
  * Module    : mathsys
- * Signature : void MathSys_Invoke25(char *parameter1)
+ * Signature : void MathSys_Invoke25(char *arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "mathsys.h"
 
-void MathSys_Invoke25(char *parameter1)
+void MathSys_Invoke25(char *arg1)
 {
-  char characterValue1;
-  char *codePointer3;
-  char *codePointer2;
+  char cVal1;
+  char *cPtr3;
+  char *cPtr2;
 
-  characterValue1 = *parameter1;
-  while ((characterValue1 != '\0' && (characterValue1 != globalData_00544280))) {
-    codePointer2 = parameter1 + 1;
-    parameter1 = parameter1 + 1;
-    characterValue1 = *codePointer2;
+  cVal1 = *arg1;
+  while ((cVal1 != '\0' && (cVal1 != globalData_00544280))) {
+    cPtr2 = arg1 + 1;
+    arg1 = arg1 + 1;
+    cVal1 = *cPtr2;
   }
-  if (*parameter1 != '\0') {
+  if (*arg1 != '\0') {
     do {
-      parameter1 = parameter1 + 1;
-      characterValue1 = *parameter1;
-      codePointer2 = parameter1;
-      if ((characterValue1 == '\0') || (characterValue1 == 'e')) break;
-    } while (characterValue1 != 'E');
+      arg1 = arg1 + 1;
+      cVal1 = *arg1;
+      cPtr2 = arg1;
+      if ((cVal1 == '\0') || (cVal1 == 'e')) break;
+    } while (cVal1 != 'E');
     do {
-      codePointer3 = codePointer2;
-      codePointer2 = codePointer3 + -1;
-    } while (*codePointer2 == '0');
-    if (*codePointer2 == globalData_00544280) {
-      codePointer2 = codePointer3 + -2;
+      cPtr3 = cPtr2;
+      cPtr2 = cPtr3 + -1;
+    } while (*cPtr2 == '0');
+    if (*cPtr2 == globalData_00544280) {
+      cPtr2 = cPtr3 + -2;
     }
     do {
-      characterValue1 = *parameter1;
-      codePointer2 = codePointer2 + 1;
-      parameter1 = parameter1 + 1;
-      *codePointer2 = characterValue1;
-    } while (characterValue1 != '\0');
+      cVal1 = *arg1;
+      cPtr2 = cPtr2 + 1;
+      arg1 = arg1 + 1;
+      *cPtr2 = cVal1;
+    } while (cVal1 != '\0');
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MenuLoader_Setup
  * Module    : menu
- * Signature : void MenuLoader_Setup(int32_t parameter1)
+ * Signature : void MenuLoader_Setup(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.778, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "menu.h"
 
-void MenuLoader_Setup(int32_t parameter1)
+void MenuLoader_Setup(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
+  uint32_t uVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
 
-  integerValue2 = Game_Get();
-  if (*(char *)(parameter1 + 0x120) != '\0') {
-    QFile_AliasResolve(&globalData_0057baf8,parameter1 + 0x20,0);
-    integerValue3 = QFile_DeviceIndex(&globalData_0057baf8);
-    if (integerValue3 != 0) {
-      Menu_Manager(*(uint32_t *)(integerValue2 + 0x44),parameter1 + 0x20,0,1,0);
+  iVal2 = Game_Get();
+  if (*(char *)(arg1 + 0x120) != '\0') {
+    QFile_AliasResolve(&globalData_0057baf8,arg1 + 0x20,0);
+    iVal3 = QFile_DeviceIndex(&globalData_0057baf8);
+    if (iVal3 != 0) {
+      Menu_Manager(*(uint32_t *)(iVal2 + 0x44),arg1 + 0x20,0,1,0);
     }
   }
-  if (*(char *)(parameter1 + 0x121) != '\0') {
-    unsignedValue1 = *(uint32_t *)(integerValue2 + 0x44);
-    unsignedValue4 = MenuManager_GetType();
-    integerValue2 = Task_FindChild(unsignedValue1,unsignedValue4);
-    if (integerValue2 != 0) {
-      Level_ClearTaskIdTree(integerValue2);
-      QTask_FindType(integerValue2);
+  if (*(char *)(arg1 + 0x121) != '\0') {
+    uVal1 = *(uint32_t *)(iVal2 + 0x44);
+    uVal4 = MenuManager_GetType();
+    iVal2 = Task_FindChild(uVal1,uVal4);
+    if (iVal2 != 0) {
+      Level_ClearTaskIdTree(iVal2);
+      QTask_FindType(iVal2);
     }
   }
   return;

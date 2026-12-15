@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_Create
  * Module    : object
- * Signature : void SectorObject_Create(int32_t parameter1)
+ * Signature : void SectorObject_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "object.h"
 
-void SectorObject_Create(int32_t parameter1)
+void SectorObject_Create(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
+  int32_t iVal1;
+  uint32_t *uPtr2;
 
-  RigidDynCubeObj_Init(globalData_00a44344,parameter1,0);
-  *(uint32_t *)(parameter1 + 0x70) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x80) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x90) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x74) = 0;
-  *(uint32_t *)(parameter1 + 0x78) = 0;
-  *(uint32_t *)(parameter1 + 0x7c) = 0;
-  *(uint32_t *)(parameter1 + 0x84) = 0;
-  *(uint32_t *)(parameter1 + 0x88) = 0;
-  *(uint32_t *)(parameter1 + 0x8c) = 0;
-  *(uint32_t *)(parameter1 + 0x94) = 0;
-  *(uint32_t *)(parameter1 + 0x148) = 0;
-  unsignedPointer2 = (uint32_t *)(parameter1 + 0x14c);
-  for (integerValue1 = 0x10; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = 0x1010101;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  RigidDynCubeObj_Init(globalData_00a44344,arg1,0);
+  *(uint32_t *)(arg1 + 0x70) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x80) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x90) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x74) = 0;
+  *(uint32_t *)(arg1 + 0x78) = 0;
+  *(uint32_t *)(arg1 + 0x7c) = 0;
+  *(uint32_t *)(arg1 + 0x84) = 0;
+  *(uint32_t *)(arg1 + 0x88) = 0;
+  *(uint32_t *)(arg1 + 0x8c) = 0;
+  *(uint32_t *)(arg1 + 0x94) = 0;
+  *(uint32_t *)(arg1 + 0x148) = 0;
+  uPtr2 = (uint32_t *)(arg1 + 0x14c);
+  for (iVal1 = 0x10; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = 0x1010101;
+    uPtr2 = uPtr2 + 1;
   }
-  *(uint32_t *)(parameter1 + 0x18c) = 1;
-  Pool_Init(parameter1 + 0x130,4,100,0);
+  *(uint32_t *)(arg1 + 0x18c) = 1;
+  Pool_Init(arg1 + 0x130,4,100,0);
   return;
 }

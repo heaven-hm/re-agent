@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_RemoveSymbols
  * Module    : human
- * Signature : void HumanAI_RemoveSymbols(int32_t parameter1)
+ * Signature : void HumanAI_RemoveSymbols(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "human.h"
 
-void HumanAI_RemoveSymbols(int32_t parameter1)
+void HumanAI_RemoveSymbols(int32_t arg1)
 {
-  uint8_t stackArray_c0 [64];
-  uint8_t stackArray_80 [128];
+  uint8_t stackArr_c0 [64];
+  uint8_t stackArr_80 [128];
 
-  if (*(char *)(parameter1 + 0x3ab8) != '\0') {
-    Task_GetName(stackArray_c0,parameter1);
-    *(uint8_t *)(parameter1 + 0x3ab8) = 0;
-    Game_DataSymbolLoad(stackArray_80,string_s_isDetection_0053c590,stackArray_c0);
-    Script_RemoveSymbol(stackArray_80);
+  if (*(char *)(arg1 + 0x3ab8) != '\0') {
+    Task_GetName(stackArr_c0,arg1);
+    *(uint8_t *)(arg1 + 0x3ab8) = 0;
+    Game_DataSymbolLoad(stackArr_80,string_s_isDetection_0053c590,stackArr_c0);
+    Script_RemoveSymbol(stackArr_80);
   }
   return;
 }

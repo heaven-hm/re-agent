@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjSegment_Delete
  * Module    : anim
- * Signature : void SplineObjSegment_Delete(int32_t parameter1)
+ * Signature : void SplineObjSegment_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "anim.h"
 
-void SplineObjSegment_Delete(int32_t parameter1)
+void SplineObjSegment_Delete(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
+  int32_t *ptrVal1;
+  int32_t iVal2;
 
-  DynCube_Remove(*(uint32_t *)(parameter1 + 0xf0),parameter1);
-  pointerValue1 = (int32_t *)(parameter1 + 0x5a0);
-  integerValue2 = 2;
+  DynCube_Remove(*(uint32_t *)(arg1 + 0xf0),arg1);
+  ptrVal1 = (int32_t *)(arg1 + 0x5a0);
+  iVal2 = 2;
   do {
-    if (*pointerValue1 != 0) {
-      Mem_Free(*pointerValue1);
-      *pointerValue1 = 0;
+    if (*ptrVal1 != 0) {
+      Mem_Free(*ptrVal1);
+      *ptrVal1 = 0;
     }
-    pointerValue1 = pointerValue1 + 2;
-    integerValue2 = integerValue2 + -1;
-  } while (integerValue2 != 0);
+    ptrVal1 = ptrVal1 + 2;
+    iVal2 = iVal2 + -1;
+  } while (iVal2 != 0);
   return;
 }

@@ -17,15 +17,16 @@
 
 long double Unresolved_004A8C0D(void)
 {
-  int32_t unaffectedRegister;
-  long double inputRegister;
+  int32_t unaffEBP;
+  long double inST0;
+  unkbyte10 inST1;
 
-  *(unkbyte10 *)(unaffectedRegister + -0x9e) = inputRegister;
-  if ((*(uint8_t *)(unaffectedRegister + -0x97) & 0x40) == 0) {
-    *(uint8_t *)(unaffectedRegister + -0x90) = 1;
+  *(unkbyte10 *)(unaffEBP + -0x9e) = inST1;
+  if ((*(uint8_t *)(unaffEBP + -0x97) & 0x40) == 0) {
+    *(uint8_t *)(unaffEBP + -0x90) = 1;
   }
   else {
-    *(uint8_t *)(unaffectedRegister + -0x90) = 7;
+    *(uint8_t *)(unaffEBP + -0x90) = 7;
   }
-  return *(long double *)(unaffectedRegister + -0x9e) + inputRegister;
+  return *(long double *)(unaffEBP + -0x9e) + inST0;
 }

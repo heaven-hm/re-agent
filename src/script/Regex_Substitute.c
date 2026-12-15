@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Substitute
  * Module    : script
- * Signature : void Regex_Substitute(char *parameter1,int32_t parameter2,char *parameter3,uint32_t parameter4)
+ * Signature : void Regex_Substitute(char *arg1,int32_t arg2,char *arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "script.h"
 
-void Regex_Substitute(char *parameter1,int32_t parameter2,char *parameter3,uint32_t parameter4)
+void Regex_Substitute(char *arg1,int32_t arg2,char *arg3,uint32_t arg4)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  char *codePointer4;
+  char cVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  char *cPtr4;
 
-  integerValue2 = 0;
-  if (parameter2 + -1 < 1) {
-    *parameter1 = '\0';
+  iVal2 = 0;
+  if (arg2 + -1 < 1) {
+    *arg1 = '\0';
     return;
   }
   do {
-    characterValue1 = *parameter3;
-    if (characterValue1 == '\0') break;
-    if (characterValue1 == '/') {
-      characterValue1 = parameter3[1];
-      parameter3 = parameter3 + 1;
-      if ((characterValue1 < '0') || ('9' < characterValue1)) goto label_004b0ad9;
-      Regex_GetGroup(parameter1 + integerValue2,parameter2 - integerValue2,parameter4,characterValue1 + -0x30);
-      unsignedValue3 = 0xffffffff;
-      codePointer4 = parameter1;
+    cVal1 = *arg3;
+    if (cVal1 == '\0') break;
+    if (cVal1 == '/') {
+      cVal1 = arg3[1];
+      arg3 = arg3 + 1;
+      if ((cVal1 < '0') || ('9' < cVal1)) goto label_004b0ad9;
+      Regex_GetGroup(arg1 + iVal2,arg2 - iVal2,arg4,cVal1 + -0x30);
+      uVal3 = 0xffffffff;
+      cPtr4 = arg1;
       do {
-        if (unsignedValue3 == 0) break;
-        unsignedValue3 = unsignedValue3 - 1;
-        characterValue1 = *codePointer4;
-        codePointer4 = codePointer4 + 1;
-      } while (characterValue1 != '\0');
-      integerValue2 = ~unsignedValue3 - 1;
+        if (uVal3 == 0) break;
+        uVal3 = uVal3 - 1;
+        cVal1 = *cPtr4;
+        cPtr4 = cPtr4 + 1;
+      } while (cVal1 != '\0');
+      iVal2 = ~uVal3 - 1;
     }
     else {
 label_004b0ad9:
-      parameter1[integerValue2] = characterValue1;
-      integerValue2 = integerValue2 + 1;
+      arg1[iVal2] = cVal1;
+      iVal2 = iVal2 + 1;
     }
-    parameter3 = parameter3 + 1;
-  } while (integerValue2 < parameter2 + -1);
-  parameter1[integerValue2] = '\0';
+    arg3 = arg3 + 1;
+  } while (iVal2 < arg2 + -1);
+  arg1[iVal2] = '\0';
   return;
 }

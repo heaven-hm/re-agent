@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_FillStripes
  * Module    : fx
- * Signature : void BandFilter_FillStripes(int32_t parameter1)
+ * Signature : void BandFilter_FillStripes(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "fx.h"
 
-void BandFilter_FillStripes(int32_t parameter1)
+void BandFilter_FillStripes(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  int32_t *pointerValue6;
-  int32_t *pointerValue7;
-  int32_t localValue_8;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  int32_t *ptrVal6;
+  int32_t *ptrVal7;
+  int32_t local_8;
 
-  integerValue4 = 4;
-  localValue_8 = (int32_t)(int64_t)ROUND(*(float *)(parameter1 + 100) * -128.0);
-  integerValue1 = localValue_8 * 0x100;
-  localValue_8 = (int32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x68) * -128.0);
-  integerValue1 = integerValue1 + localValue_8;
-  localValue_8 = (int32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x6c) * 128.0);
-  integerValue5 = localValue_8 + integerValue1 * -0x100;
-  localValue_8 = (int32_t)(int64_t)ROUND(*(float *)(parameter1 + 100) * -255.0);
-  integerValue1 = localValue_8 * 0x100;
-  localValue_8 = (int32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x68) * -255.0);
-  integerValue1 = integerValue1 + localValue_8;
-  pointerValue3 = &globalData_00935c10;
-  localValue_8 = (int32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x6c) * 255.0);
+  iVal4 = 4;
+  local_8 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 100) * -128.0);
+  iVal1 = local_8 * 0x100;
+  local_8 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x68) * -128.0);
+  iVal1 = iVal1 + local_8;
+  local_8 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x6c) * 128.0);
+  iVal5 = local_8 + iVal1 * -0x100;
+  local_8 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 100) * -255.0);
+  iVal1 = local_8 * 0x100;
+  local_8 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x68) * -255.0);
+  iVal1 = iVal1 + local_8;
+  ptrVal3 = &globalData_00935c10;
+  local_8 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x6c) * 255.0);
   do {
-    pointerValue7 = pointerValue3 + 0x20;
-    pointerValue6 = pointerValue3;
-    for (integerValue2 = 0x20; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-      *pointerValue6 = integerValue5;
-      pointerValue6 = pointerValue6 + 1;
+    ptrVal7 = ptrVal3 + 0x20;
+    ptrVal6 = ptrVal3;
+    for (iVal2 = 0x20; iVal2 != 0; iVal2 = iVal2 + -1) {
+      *ptrVal6 = iVal5;
+      ptrVal6 = ptrVal6 + 1;
     }
-    pointerValue3 = pointerValue3 + 0x40;
-    integerValue4 = integerValue4 + -1;
-    for (integerValue2 = 0x20; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-      *pointerValue7 = localValue_8 + integerValue1 * -0x100;
-      pointerValue7 = pointerValue7 + 1;
+    ptrVal3 = ptrVal3 + 0x40;
+    iVal4 = iVal4 + -1;
+    for (iVal2 = 0x20; iVal2 != 0; iVal2 = iVal2 + -1) {
+      *ptrVal7 = local_8 + iVal1 * -0x100;
+      ptrVal7 = ptrVal7 + 1;
     }
-  } while (integerValue4 != 0);
+  } while (iVal4 != 0);
   return;
 }

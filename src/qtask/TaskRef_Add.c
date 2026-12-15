@@ -3,7 +3,7 @@
  *
  * Name      : TaskRef_Add
  * Module    : qtask
- * Signature : void TaskRef_Add(int32_t parameter1)
+ * Signature : void TaskRef_Add(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "qtask.h"
 
-void TaskRef_Add(int32_t parameter1)
+void TaskRef_Add(int32_t arg1)
 {
-  int32_t *pointerValue1;
+  int32_t *ptrVal1;
 
-  pointerValue1 = (int32_t *)(*(int32_t *)(globalData_00567c3c + globalData_00567c40 * 4) * globalData_00567c48 + globalData_00567c38);
-  *(int32_t *)(globalData_00567c4c + (int32_t)pointerValue1) = globalData_00567c40;
+  ptrVal1 = (int32_t *)(*(int32_t *)(globalData_00567c3c + globalData_00567c40 * 4) * globalData_00567c48 + globalData_00567c38);
+  *(int32_t *)(globalData_00567c4c + (int32_t)ptrVal1) = globalData_00567c40;
   globalData_00567c40 = globalData_00567c40 + 1;
-  *pointerValue1 = parameter1;
-  *(int32_t *)(parameter1 + 0x18) = *(int32_t *)(parameter1 + 0x18) + 1;
+  *ptrVal1 = arg1;
+  *(int32_t *)(arg1 + 0x18) = *(int32_t *)(arg1 + 0x18) + 1;
   return;
 }

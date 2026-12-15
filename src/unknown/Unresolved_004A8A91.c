@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A8A91
  * Module    : unknown
- * Signature : long double Unresolved_004A8A91(uint32_t parameter1,int32_t parameter2)
+ * Signature : long double Unresolved_004A8A91(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "unknown.h"
 
-long double Unresolved_004A8A91(uint32_t parameter1,int32_t parameter2)
+long double Unresolved_004A8A91(uint32_t arg1,int32_t arg2)
 {
-  long double floatValue1;
+  long double fVal1;
 
-  if ((igi_subpiece16((const void *)&(parameter2), 2) & 0x7ff0) == 0x7ff0) {
-    floatValue1 = (long double)concatExtended(igi_subpiece16((const void *)&(parameter2), 2) | 0x7fff, ((uint64_t)(((uint64_t)(parameter2 << 0xb | parameter1 >> 0x15) << 32) | ((uint64_t)(parameter1) & 0xFFFFFFFFULL))));
+  if ((igi_subpiece16((const void *)&(arg2), 2) & 0x7ff0) == 0x7ff0) {
+    fVal1 = (long double)concatExtended(igi_subpiece16((const void *)&(arg2), 2) | 0x7fff, ((uint64_t)(((uint64_t)(arg2 << 0xb | arg1 >> 0x15) << 32) | ((uint64_t)(arg1) & 0xFFFFFFFFULL))));
   }
   else {
-    floatValue1 = (long double)(double)((uint64_t)(((uint64_t)(igi_subpiece16((const void *)&(parameter2), 2)) << 48) | ((uint64_t)(((uint64_t)(((uint64_t)((uint16_t)parameter2) << 32) | ((uint64_t)(parameter1) & 0xFFFFFFFFULL)))) & 0xFFFFFFFFFFFFULL)));
+    fVal1 = (long double)(double)((uint64_t)(((uint64_t)(igi_subpiece16((const void *)&(arg2), 2)) << 48) | ((uint64_t)(((uint64_t)(((uint64_t)((uint16_t)arg2) << 32) | ((uint64_t)(arg1) & 0xFFFFFFFFULL)))) & 0xFFFFFFFFFFFFULL)));
   }
-  return floatValue1;
+  return fVal1;
 }

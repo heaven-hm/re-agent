@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_RemoveAlarmActions
  * Module    : ai
- * Signature : void AIFunction_RemoveAlarmActions(uint32_t *parameter1)
+ * Signature : void AIFunction_RemoveAlarmActions(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "ai.h"
 
-void AIFunction_RemoveAlarmActions(uint32_t *parameter1)
+void AIFunction_RemoveAlarmActions(uint32_t *arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint8_t **unsignedPointerPointer5;
-  uint8_t *stackArrayOfPointers_18 [6];
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint8_t **uPtrPtr5;
+  uint8_t *stackPtrArr_18 [6];
 
-  integerValue4 = *(int32_t *)(globalData_005bda58 + 0x83c);
-  unsignedPointer1 = *(uint32_t **)(globalData_005bda58 + 0x8fc);
-  integerValue3 = globalData_005bda58;
-  for (unsignedPointer2 = (uint32_t *)**(uint32_t **)(globalData_005bda58 + 0x8fc); unsignedPointer2 != (uint32_t *)0x0;
-      unsignedPointer2 = (uint32_t *)*unsignedPointer2) {
-    if (unsignedPointer1[2] == integerValue4) {
-      HumanAI_EndAction(integerValue3,unsignedPointer1);
-      integerValue3 = globalData_005bda58;
+  iVal4 = *(int32_t *)(globalData_005bda58 + 0x83c);
+  uPtr1 = *(uint32_t **)(globalData_005bda58 + 0x8fc);
+  iVal3 = globalData_005bda58;
+  for (uPtr2 = (uint32_t *)**(uint32_t **)(globalData_005bda58 + 0x8fc); uPtr2 != (uint32_t *)0x0;
+      uPtr2 = (uint32_t *)*uPtr2) {
+    if (uPtr1[2] == iVal4) {
+      HumanAI_EndAction(iVal3,uPtr1);
+      iVal3 = globalData_005bda58;
     }
-    unsignedPointer1 = unsignedPointer2;
+    uPtr1 = uPtr2;
   }
-  stackArrayOfPointers_18[0] = (uint8_t *)0x1;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x3ff00000;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer5 = stackArrayOfPointers_18;
-  for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *parameter1 = *unsignedPointerPointer5;
-    unsignedPointerPointer5 = unsignedPointerPointer5 + 1;
-    parameter1 = parameter1 + 1;
+  stackPtrArr_18[0] = (uint8_t *)0x1;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x3ff00000;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr5 = stackPtrArr_18;
+  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *arg1 = *uPtrPtr5;
+    uPtrPtr5 = uPtrPtr5 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

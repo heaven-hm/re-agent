@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_NewVertical
  * Module    : menu
- * Signature : void SlideBar_NewVertical(uint32_t parameter1,uint32_t parameter2)
+ * Signature : void SlideBar_NewVertical(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "menu.h"
 
-void SlideBar_NewVertical(uint32_t parameter1,uint32_t parameter2)
+void SlideBar_NewVertical(uint32_t arg1,uint32_t arg2)
 {
-  uint16_t unsignedValue1;
-  int32_t integerValue2;
+  uint16_t uVal1;
+  int32_t iVal2;
 
-  integerValue2 = Task_New(parameter1,globalData_0053b6bc,parameter2);
-  *(uint32_t *)(integerValue2 + 0x54) = igi_subpiece32((const void *)&(string_slidevert_0053b6f0), 0);
-  *(uint32_t *)(integerValue2 + 0x58) = igi_subpiece32((const void *)&(string_slidevert_0053b6f0), 4);
-  unsignedValue1 = igi_subpiece16((const void *)&(string_slidevert_0053b6f0), 8);
-  *(uint8_t *)(integerValue2 + 0xb4) = 0;
-  *(uint32_t *)(integerValue2 + 0xac) = 0x32;
-  *(uint16_t *)(integerValue2 + 0x5c) = unsignedValue1;
-  *(uint32_t *)(integerValue2 + 0x248) = 3;
+  iVal2 = Task_New(arg1,globalData_0053b6bc,arg2);
+  *(uint32_t *)(iVal2 + 0x54) = igi_subpiece32((const void *)&(string_slidevert_0053b6f0), 0);
+  *(uint32_t *)(iVal2 + 0x58) = igi_subpiece32((const void *)&(string_slidevert_0053b6f0), 4);
+  uVal1 = igi_subpiece16((const void *)&(string_slidevert_0053b6f0), 8);
+  *(uint8_t *)(iVal2 + 0xb4) = 0;
+  *(uint32_t *)(iVal2 + 0xac) = 0x32;
+  *(uint16_t *)(iVal2 + 0x5c) = uVal1;
+  *(uint32_t *)(iVal2 + 0x248) = 3;
   return;
 }

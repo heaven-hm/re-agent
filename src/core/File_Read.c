@@ -3,7 +3,7 @@
  *
  * Name      : File_Read
  * Module    : core
- * Signature : void File_Read(int32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void File_Read(int32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "core.h"
 
-void File_Read(int32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void File_Read(int32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  (**(CodePointer **)(&globalData_009436c0 + *parameter1 * 0x8c))(*parameter1,parameter1,parameter2,parameter3);
+  (**(CodePointer **)(&globalData_009436c0 + *arg1 * 0x8c))(*arg1,arg1,arg2,arg3);
   return;
 }

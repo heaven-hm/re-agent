@@ -3,7 +3,7 @@
  *
  * Name      : Chunk_Find
  * Module    : chunk
- * Signature : int32_t * Chunk_Find(int32_t *parameter1,int32_t parameter2)
+ * Signature : int32_t * Chunk_Find(int32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "chunk.h"
 
-int32_t * Chunk_Find(int32_t *parameter1,int32_t parameter2)
+int32_t * Chunk_Find(int32_t *arg1,int32_t arg2)
 {
   while( true ) {
-    if (parameter1 == (int32_t *)0x0) {
+    if (arg1 == (int32_t *)0x0) {
       return (int32_t *)0x0;
     }
-    if (*parameter1 == parameter2) break;
-    parameter1 = (int32_t *)Chunk_Next(parameter1);
+    if (*arg1 == arg2) break;
+    arg1 = (int32_t *)Chunk_Next(arg1);
   }
-  return parameter1;
+  return arg1;
 }

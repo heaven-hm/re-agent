@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_Load
  * Module    : qtask
- * Signature : uint32_t * Qvm_Load(uint32_t parameter1,int32_t parameter2,int32_t parameter3)
+ * Signature : uint32_t * Qvm_Load(uint32_t arg1,int32_t arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,77 +15,77 @@
  */
 #include "qtask.h"
 
-uint32_t * Qvm_Load(uint32_t parameter1,int32_t parameter2,int32_t parameter3)
+uint32_t * Qvm_Load(uint32_t arg1,int32_t arg2,int32_t arg3)
 {
-  char *codePointer1;
-  uint32_t *unsignedPointer2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  uint32_t *unsignedPointer6;
+  char *cPtr1;
+  uint32_t *uPtr2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  uint32_t *uPtr6;
 
-  unsignedValue3 = parameter1;
-  codePointer1 = (char *)Resource_Load(parameter1,&parameter1);
-  if ((((codePointer1 != (char *)0x0) && (0x3b < parameter1)) && (*codePointer1 == 'L')) &&
-     (((codePointer1[1] == 'O' && (codePointer1[2] == 'O')) &&
-      ((codePointer1[3] == 'P' && (*(int32_t *)(codePointer1 + 4) == 8)))))) {
-    if (4 < *(int32_t *)(codePointer1 + 8)) {
-      integerValue4 = parameter2;
-      if (parameter2 == 0) {
-        integerValue4 = *(int32_t *)(codePointer1 + 0x34);
+  uVal3 = arg1;
+  cPtr1 = (char *)Resource_Load(arg1,&arg1);
+  if ((((cPtr1 != (char *)0x0) && (0x3b < arg1)) && (*cPtr1 == 'L')) &&
+     (((cPtr1[1] == 'O' && (cPtr1[2] == 'O')) &&
+      ((cPtr1[3] == 'P' && (*(int32_t *)(cPtr1 + 4) == 8)))))) {
+    if (4 < *(int32_t *)(cPtr1 + 8)) {
+      iVal4 = arg2;
+      if (arg2 == 0) {
+        iVal4 = *(int32_t *)(cPtr1 + 0x34);
       }
-      if (parameter3 == 0) {
-        parameter3 = *(int32_t *)(codePointer1 + 0x38);
+      if (arg3 == 0) {
+        arg3 = *(int32_t *)(cPtr1 + 0x38);
       }
-      if (integerValue4 == 0) {
-        integerValue4 = 0x800;
+      if (iVal4 == 0) {
+        iVal4 = 0x800;
       }
-      if (parameter3 == 0) {
-        parameter3 = 0x100;
+      if (arg3 == 0) {
+        arg3 = 0x100;
       }
-      unsignedValue5 = integerValue4 + 3U >> 2;
-      unsignedValue3 = (unsignedValue5 + *(int32_t *)(codePointer1 + 0x14) * 2 + parameter3) * 4 + 0x46c;
-      unsignedPointer2 = (uint32_t *)Mem_Alloc(unsignedValue3,4);
-      unsignedPointer6 = unsignedPointer2;
-      for (unsignedValue3 = unsignedValue3 >> 2; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-        *unsignedPointer6 = 0;
-        unsignedPointer6 = unsignedPointer6 + 1;
+      uVal5 = iVal4 + 3U >> 2;
+      uVal3 = (uVal5 + *(int32_t *)(cPtr1 + 0x14) * 2 + arg3) * 4 + 0x46c;
+      uPtr2 = (uint32_t *)Mem_Alloc(uVal3,4);
+      uPtr6 = uPtr2;
+      for (uVal3 = uVal3 >> 2; uVal3 != 0; uVal3 = uVal3 - 1) {
+        *uPtr6 = 0;
+        uPtr6 = uPtr6 + 1;
       }
-      for (integerValue4 = 0; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-        *(uint8_t *)unsignedPointer6 = 0;
-        unsignedPointer6 = (uint32_t *)((int32_t)unsignedPointer6 + 1);
+      for (iVal4 = 0; iVal4 != 0; iVal4 = iVal4 + -1) {
+        *(uint8_t *)uPtr6 = 0;
+        uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
       }
-      *unsignedPointer2 = codePointer1 + *(int32_t *)(codePointer1 + 0x2c);
-      unsignedPointer6 = unsignedPointer2 + 0x11b;
-      unsignedPointer2[1] = *(uint32_t *)(codePointer1 + 0x30);
-      unsignedPointer2[9] = unsignedPointer6;
-      unsignedPointer2[0x11a] = codePointer1;
-      unsignedPointer6 = unsignedPointer6 + unsignedValue5;
-      unsignedPointer2[10] = unsignedPointer6;
-      *(uint8_t *)(unsignedPointer2 + 0x9a) = 0;
-      *(uint8_t *)(unsignedPointer2 + 0x1a) = 0;
-      unsignedPointer2[0x18] = unsignedPointer6 + parameter3;
-      integerValue4 = *(int32_t *)(codePointer1 + 0x14);
-      unsignedPointer2[6] = unsignedValue5;
-      unsignedPointer2[7] = parameter3;
-      unsignedPointer2[2] = unsignedValue5;
-      unsignedPointer2[0x19] = unsignedPointer6 + parameter3 + integerValue4;
-      unsignedPointer2[3] = parameter3;
-      if (*(int32_t *)(codePointer1 + 0x14) != 0) {
-        unsignedPointer2[0x16] = codePointer1 + *(int32_t *)(codePointer1 + 0xc);
-        unsignedPointer2[0x17] = codePointer1 + *(int32_t *)(codePointer1 + 0x10);
-        unsignedPointer2[0x14] = *(uint32_t *)(codePointer1 + 0x14);
-        unsignedPointer2[0x15] = *(uint32_t *)(codePointer1 + 0x18);
+      *uPtr2 = cPtr1 + *(int32_t *)(cPtr1 + 0x2c);
+      uPtr6 = uPtr2 + 0x11b;
+      uPtr2[1] = *(uint32_t *)(cPtr1 + 0x30);
+      uPtr2[9] = uPtr6;
+      uPtr2[0x11a] = cPtr1;
+      uPtr6 = uPtr6 + uVal5;
+      uPtr2[10] = uPtr6;
+      *(uint8_t *)(uPtr2 + 0x9a) = 0;
+      *(uint8_t *)(uPtr2 + 0x1a) = 0;
+      uPtr2[0x18] = uPtr6 + arg3;
+      iVal4 = *(int32_t *)(cPtr1 + 0x14);
+      uPtr2[6] = uVal5;
+      uPtr2[7] = arg3;
+      uPtr2[2] = uVal5;
+      uPtr2[0x19] = uPtr6 + arg3 + iVal4;
+      uPtr2[3] = arg3;
+      if (*(int32_t *)(cPtr1 + 0x14) != 0) {
+        uPtr2[0x16] = cPtr1 + *(int32_t *)(cPtr1 + 0xc);
+        uPtr2[0x17] = cPtr1 + *(int32_t *)(cPtr1 + 0x10);
+        uPtr2[0x14] = *(uint32_t *)(cPtr1 + 0x14);
+        uPtr2[0x15] = *(uint32_t *)(cPtr1 + 0x18);
       }
-      if (*(int32_t *)(codePointer1 + 0x24) != 0) {
-        unsignedPointer2[0x10] = codePointer1 + *(int32_t *)(codePointer1 + 0x1c);
-        unsignedPointer2[0x11] = codePointer1 + *(int32_t *)(codePointer1 + 0x20);
-        unsignedPointer2[0xe] = *(uint32_t *)(codePointer1 + 0x24);
-        unsignedPointer2[0xf] = *(uint32_t *)(codePointer1 + 0x28);
+      if (*(int32_t *)(cPtr1 + 0x24) != 0) {
+        uPtr2[0x10] = cPtr1 + *(int32_t *)(cPtr1 + 0x1c);
+        uPtr2[0x11] = cPtr1 + *(int32_t *)(cPtr1 + 0x20);
+        uPtr2[0xe] = *(uint32_t *)(cPtr1 + 0x24);
+        uPtr2[0xf] = *(uint32_t *)(cPtr1 + 0x28);
       }
-      return unsignedPointer2;
+      return uPtr2;
     }
-    Resource_Unload(unsignedValue3);
+    Resource_Unload(uVal3);
   }
   return (uint32_t *)0x0;
 }

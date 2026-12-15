@@ -3,7 +3,7 @@
  *
  * Name      : FramesSet
  * Module    : misc
- * Signature : void FramesSet(uint32_t parameter1)
+ * Signature : void FramesSet(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "misc.h"
 
-void FramesSet(uint32_t parameter1)
+void FramesSet(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Timer_GetMs();
-  *(uint32_t *)(globalData_00567c8c + 0x30) = unsignedValue1;
+  uVal1 = Timer_GetMs();
+  *(uint32_t *)(globalData_00567c8c + 0x30) = uVal1;
   *(uint32_t *)(globalData_00567c8c + 0x50) = 0;
   *(uint32_t *)(globalData_00567c8c + 0x34) = 0;
   *(uint32_t *)(globalData_00567c8c + 0x38) = 0;
-  *(uint32_t *)(globalData_00567c8c + 0x3c) = parameter1;
+  *(uint32_t *)(globalData_00567c8c + 0x3c) = arg1;
   *(uint8_t *)(globalData_00567c8c + 0x44) = 1;
-  Sound_SetRate(parameter1);
+  Sound_SetRate(arg1);
   return;
 }

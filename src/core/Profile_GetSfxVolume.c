@@ -17,8 +17,8 @@
 
 long double Profile_GetSfxVolume(void)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = Profile_GetActive();
-  return (long double)*(float *)(integerValue1 + 0x224);
+  iVal1 = Profile_GetActive();
+  return (long double)*(float *)(iVal1 + 0x224);
 }

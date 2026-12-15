@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_NewLine
  * Module    : menu
- * Signature : void TextWin_NewLine(int32_t *parameter1,int32_t parameter2)
+ * Signature : void TextWin_NewLine(int32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "menu.h"
 
-void TextWin_NewLine(int32_t *parameter1,int32_t parameter2)
+void TextWin_NewLine(int32_t *arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  if (parameter2 != 0) {
+  if (arg2 != 0) {
     do {
-      integerValue1 = parameter1[7];
-      integerValue2 = integerValue1 + 1;
-      parameter1[6] = 0;
-      parameter1[7] = integerValue2;
-      if (*(int16_t *)(*parameter1 + 6) <= integerValue2) {
-        parameter1[7] = integerValue1;
-        TextWin_Scroll(parameter1);
+      iVal1 = arg1[7];
+      iVal2 = iVal1 + 1;
+      arg1[6] = 0;
+      arg1[7] = iVal2;
+      if (*(int16_t *)(*arg1 + 6) <= iVal2) {
+        arg1[7] = iVal1;
+        TextWin_Scroll(arg1);
       }
-      parameter2 = parameter2 + -1;
-    } while (parameter2 != 0);
+      arg2 = arg2 + -1;
+    } while (arg2 != 0);
   }
   return;
 }

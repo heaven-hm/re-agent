@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_OpenPopup
  * Module    : menu
- * Signature : void MenuManager_OpenPopup(int32_t parameter1)
+ * Signature : void MenuManager_OpenPopup(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "menu.h"
 
-void MenuManager_OpenPopup(int32_t parameter1)
+void MenuManager_OpenPopup(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  integerValue1 = Task_FindById(*(uint32_t *)(parameter1 + 0x24));
-  *(int32_t *)(parameter1 + 0x34) = integerValue1;
-  if (integerValue1 != 0) {
-    integerValue2 = MenuWindow_GetLoadEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])(integerValue1);
+  iVal1 = Task_FindById(*(uint32_t *)(arg1 + 0x24));
+  *(int32_t *)(arg1 + 0x34) = iVal1;
+  if (iVal1 != 0) {
+    iVal2 = MenuWindow_GetLoadEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])(iVal1);
     }
-    MenuManager_ArrangeWindow(parameter1,*(uint32_t *)(parameter1 + 0x34));
-    MenuManager_CollectItems(parameter1,*(uint32_t *)(parameter1 + 0x34));
-    *(uint8_t *)(parameter1 + 0x27cd) = 0;
-    *(uint8_t *)(parameter1 + 0x27ce) = 0;
-    *(uint8_t *)(parameter1 + 0x27cc) = 0;
-    *(uint8_t *)(parameter1 + 0x27cf) = 1;
-    (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(*(int32_t *)(parameter1 + 0x34) + 0x1c) * 4))
-              (*(int32_t *)(parameter1 + 0x34));
-    *(uint8_t *)(parameter1 + 0x27cf) = 0;
+    MenuManager_ArrangeWindow(arg1,*(uint32_t *)(arg1 + 0x34));
+    MenuManager_CollectItems(arg1,*(uint32_t *)(arg1 + 0x34));
+    *(uint8_t *)(arg1 + 0x27cd) = 0;
+    *(uint8_t *)(arg1 + 0x27ce) = 0;
+    *(uint8_t *)(arg1 + 0x27cc) = 0;
+    *(uint8_t *)(arg1 + 0x27cf) = 1;
+    (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(*(int32_t *)(arg1 + 0x34) + 0x1c) * 4))
+              (*(int32_t *)(arg1 + 0x34));
+    *(uint8_t *)(arg1 + 0x27cf) = 0;
   }
   return;
 }

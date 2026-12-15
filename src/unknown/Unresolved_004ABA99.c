@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ABA99
  * Module    : unknown
- * Signature : int32_t Unresolved_004ABA99(int32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : int32_t Unresolved_004ABA99(int32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,104 +15,104 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004ABA99(int32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+int32_t Unresolved_004ABA99(int32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint8_t *bytePointer1;
-  uint8_t *bytePointer2;
-  int32_t integerValue3;
-  uint8_t byteValue4;
-  uint8_t *bytePointer5;
-  uint32_t unsignedValue6;
-  uint8_t *bytePointer7;
+  uint8_t *bPtr1;
+  uint8_t *bPtr2;
+  int32_t iVal3;
+  uint8_t bVal4;
+  uint8_t *bPtr5;
+  uint32_t uVal6;
+  uint8_t *bPtr7;
 
-  bytePointer2 = (uint8_t *)*parameter1;
-  bytePointer1 = (uint8_t *)(parameter1 + 0x3e);
-  byteValue4 = (uint8_t)parameter3;
-  if ((uint32_t)parameter1[1] < parameter3) {
-    bytePointer7 = bytePointer2;
-    if (bytePointer2[parameter1[1]] != 0) {
-      bytePointer7 = bytePointer2 + parameter1[1];
+  bPtr2 = (uint8_t *)*arg1;
+  bPtr1 = (uint8_t *)(arg1 + 0x3e);
+  bVal4 = (uint8_t)arg3;
+  if ((uint32_t)arg1[1] < arg3) {
+    bPtr7 = bPtr2;
+    if (bPtr2[arg1[1]] != 0) {
+      bPtr7 = bPtr2 + arg1[1];
     }
     do {
       while( true ) {
         while( true ) {
-          if (bytePointer1 <= bytePointer7 + parameter3) {
-            bytePointer7 = (uint8_t *)(parameter1 + 2);
+          if (bPtr1 <= bPtr7 + arg3) {
+            bPtr7 = (uint8_t *)(arg1 + 2);
             goto label_004abb34;
           }
-          if (*bytePointer7 == 0) break;
-          bytePointer7 = bytePointer7 + *bytePointer7;
+          if (*bPtr7 == 0) break;
+          bPtr7 = bPtr7 + *bPtr7;
         }
-        unsignedValue6 = 1;
-        bytePointer5 = bytePointer7;
-        while (bytePointer5 = bytePointer5 + 1, *bytePointer5 == 0) {
-          unsignedValue6 = unsignedValue6 + 1;
+        uVal6 = 1;
+        bPtr5 = bPtr7;
+        while (bPtr5 = bPtr5 + 1, *bPtr5 == 0) {
+          uVal6 = uVal6 + 1;
         }
-        if (parameter3 <= unsignedValue6) {
-          if (bytePointer7 + parameter3 < bytePointer1) {
-            *parameter1 = (int32_t)(bytePointer7 + parameter3);
-            parameter1[1] = unsignedValue6 - parameter3;
+        if (arg3 <= uVal6) {
+          if (bPtr7 + arg3 < bPtr1) {
+            *arg1 = (int32_t)(bPtr7 + arg3);
+            arg1[1] = uVal6 - arg3;
           }
           else {
-            parameter1[1] = 0;
-            *parameter1 = (int32_t)(parameter1 + 2);
+            arg1[1] = 0;
+            *arg1 = (int32_t)(arg1 + 2);
           }
-          *bytePointer7 = byteValue4;
-          bytePointer2 = bytePointer7 + 8;
+          *bPtr7 = bVal4;
+          bPtr2 = bPtr7 + 8;
           goto label_004abbac;
         }
-        if (bytePointer7 != bytePointer2) break;
-        parameter1[1] = unsignedValue6;
-        bytePointer7 = bytePointer5;
+        if (bPtr7 != bPtr2) break;
+        arg1[1] = uVal6;
+        bPtr7 = bPtr5;
       }
-      parameter2 = parameter2 - unsignedValue6;
-      bytePointer7 = bytePointer5;
-    } while (parameter3 <= parameter2);
+      arg2 = arg2 - uVal6;
+      bPtr7 = bPtr5;
+    } while (arg3 <= arg2);
 label_004abbb6:
-    integerValue3 = 0;
+    iVal3 = 0;
   }
   else {
-    *bytePointer2 = byteValue4;
-    if (bytePointer2 + parameter3 < bytePointer1) {
-      *parameter1 = *parameter1 + parameter3;
-      parameter1[1] = parameter1[1] - parameter3;
+    *bPtr2 = bVal4;
+    if (bPtr2 + arg3 < bPtr1) {
+      *arg1 = *arg1 + arg3;
+      arg1[1] = arg1[1] - arg3;
     }
     else {
-      parameter1[1] = 0;
-      *parameter1 = (int32_t)(parameter1 + 2);
+      arg1[1] = 0;
+      *arg1 = (int32_t)(arg1 + 2);
     }
-    bytePointer2 = bytePointer2 + 8;
+    bPtr2 = bPtr2 + 8;
 label_004abbac:
-    integerValue3 = (int32_t)bytePointer2 * 0x10 + (int32_t)parameter1 * -0xf;
+    iVal3 = (int32_t)bPtr2 * 0x10 + (int32_t)arg1 * -0xf;
   }
-  return integerValue3;
+  return iVal3;
 label_004abb34:
-  if ((bytePointer2 <= bytePointer7) || (bytePointer1 <= bytePointer7 + parameter3)) goto label_004abbb6;
-  if (*bytePointer7 == 0) {
-    unsignedValue6 = 1;
-    bytePointer5 = bytePointer7;
-    while (bytePointer5 = bytePointer5 + 1, *bytePointer5 == 0) {
-      unsignedValue6 = unsignedValue6 + 1;
+  if ((bPtr2 <= bPtr7) || (bPtr1 <= bPtr7 + arg3)) goto label_004abbb6;
+  if (*bPtr7 == 0) {
+    uVal6 = 1;
+    bPtr5 = bPtr7;
+    while (bPtr5 = bPtr5 + 1, *bPtr5 == 0) {
+      uVal6 = uVal6 + 1;
     }
-    if (parameter3 <= unsignedValue6) {
-      if (bytePointer7 + parameter3 < bytePointer1) {
-        *parameter1 = (int32_t)(bytePointer7 + parameter3);
-        parameter1[1] = unsignedValue6 - parameter3;
+    if (arg3 <= uVal6) {
+      if (bPtr7 + arg3 < bPtr1) {
+        *arg1 = (int32_t)(bPtr7 + arg3);
+        arg1[1] = uVal6 - arg3;
       }
       else {
-        parameter1[1] = 0;
-        *parameter1 = (int32_t)(parameter1 + 2);
+        arg1[1] = 0;
+        *arg1 = (int32_t)(arg1 + 2);
       }
-      *bytePointer7 = byteValue4;
-      bytePointer2 = bytePointer7 + 8;
+      *bPtr7 = bVal4;
+      bPtr2 = bPtr7 + 8;
       goto label_004abbac;
     }
-    parameter2 = parameter2 - unsignedValue6;
-    if (parameter2 < parameter3) goto label_004abbb6;
-    bytePointer7 = bytePointer5;
+    arg2 = arg2 - uVal6;
+    if (arg2 < arg3) goto label_004abbb6;
+    bPtr7 = bPtr5;
   }
   else {
-    bytePointer7 = bytePointer7 + *bytePointer7;
+    bPtr7 = bPtr7 + *bPtr7;
   }
   goto label_004abb34;
 }

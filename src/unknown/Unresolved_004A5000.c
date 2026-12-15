@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5000
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A5000(uint32_t *parameter1,int32_t parameter2,void *parameter3,uint32_t parameter4, uint32_t parameter5)
+ * Signature : uint32_t Unresolved_004A5000(uint32_t *arg1,int32_t arg2,void *arg3,uint32_t arg4, uint32_t arg5)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A5000(uint32_t *parameter1,int32_t parameter2,void *parameter3,uint32_t parameter4, uint32_t parameter5)
+uint32_t Unresolved_004A5000(uint32_t *arg1,int32_t arg2,void *arg3,uint32_t arg4, uint32_t arg5)
 {
-  void *pointerValue1;
-  uint32_t unsignedValue2;
-  uint32_t unaffectedRegister;
-  uint32_t unaffectedRegister;
-  uint32_t unaffectedRegister;
-  uint32_t *unsignedPointer3;
-  uint32_t unaffectedRegister;
-  uint32_t *unsignedPointer4;
-  uint32_t unaffectedRegister;
+  void *ptrVal1;
+  uint32_t uVal2;
+  uint32_t unaffEBX;
+  uint32_t unaffEBP;
+  uint32_t unaffESI;
+  uint32_t *uPtr3;
+  uint32_t unaffEDI;
+  uint32_t *uPtr4;
+  uint32_t unaffRetaddr;
 
-  *parameter1 = unaffectedRegister;
-  parameter1[1] = unaffectedRegister;
-  parameter1[2] = unaffectedRegister;
-  parameter1[3] = unaffectedRegister;
-  parameter1[4] = register0x00000010;
-  parameter1[5] = unaffectedRegister;
-  parameter1[8] = 0x56433230;
-  parameter1[9] = 0;
-  pointerValue1 = ExceptionList;
-  parameter1[6] = ExceptionList;
-  if (pointerValue1 == (void *)0xffffffff) {
-    parameter1[7] = 0xffffffff;
+  *arg1 = unaffEBP;
+  arg1[1] = unaffEBX;
+  arg1[2] = unaffEDI;
+  arg1[3] = unaffESI;
+  arg1[4] = register0x00000010;
+  arg1[5] = unaffRetaddr;
+  arg1[8] = 0x56433230;
+  arg1[9] = 0;
+  ptrVal1 = ExceptionList;
+  arg1[6] = ExceptionList;
+  if (ptrVal1 == (void *)0xffffffff) {
+    arg1[7] = 0xffffffff;
   }
-  else if ((parameter2 == 0) || (parameter1[9] = parameter3, pointerValue1 = parameter3, parameter2 == 1)) {
-    parameter1[7] = *(uint32_t *)((int32_t)pointerValue1 + 0xc);
+  else if ((arg2 == 0) || (arg1[9] = arg3, ptrVal1 = arg3, arg2 == 1)) {
+    arg1[7] = *(uint32_t *)((int32_t)ptrVal1 + 0xc);
   }
   else {
-    parameter1[7] = parameter4;
-    unsignedValue2 = parameter2 - 2;
-    if (unsignedValue2 != 0) {
-      unsignedPointer3 = &parameter5;
-      unsignedPointer4 = parameter1 + 10;
-      if (6 < unsignedValue2) {
-        unsignedValue2 = 6;
+    arg1[7] = arg4;
+    uVal2 = arg2 - 2;
+    if (uVal2 != 0) {
+      uPtr3 = &arg5;
+      uPtr4 = arg1 + 10;
+      if (6 < uVal2) {
+        uVal2 = 6;
       }
-      for (; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-        *unsignedPointer4 = *unsignedPointer3;
-        unsignedPointer3 = unsignedPointer3 + 1;
-        unsignedPointer4 = unsignedPointer4 + 1;
+      for (; uVal2 != 0; uVal2 = uVal2 - 1) {
+        *uPtr4 = *uPtr3;
+        uPtr3 = uPtr3 + 1;
+        uPtr4 = uPtr4 + 1;
       }
     }
   }

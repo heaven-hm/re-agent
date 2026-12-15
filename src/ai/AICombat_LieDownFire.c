@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_LieDownFire
  * Module    : ai
- * Signature : bool AICombat_LieDownFire(int32_t parameter1)
+ * Signature : bool AICombat_LieDownFire(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "ai.h"
 
-bool AICombat_LieDownFire(int32_t parameter1)
+bool AICombat_LieDownFire(int32_t arg1)
 {
-  char characterValue1;
+  char cVal1;
 
-  Debug_Log(parameter1,0xffffffff,string_LieDown_Fire_00541abc);
-  HumanAI_SetChannel(parameter1,2,0x3f800000);
-  HumanAI_GetTargetPos(parameter1 + 0x3e88,parameter1);
-  characterValue1 = AICombat_Fire(parameter1);
-  return characterValue1 != '\0';
+  Debug_Log(arg1,0xffffffff,string_LieDown_Fire_00541abc);
+  HumanAI_SetChannel(arg1,2,0x3f800000);
+  HumanAI_GetTargetPos(arg1 + 0x3e88,arg1);
+  cVal1 = AICombat_Fire(arg1);
+  return cVal1 != '\0';
 }

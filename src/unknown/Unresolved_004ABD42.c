@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ABD42
  * Module    : unknown
- * Signature : uint32_t Unresolved_004ABD42(uint32_t parameter1,HANDLE parameter2)
+ * Signature : uint32_t Unresolved_004ABD42(uint32_t arg1,HANDLE arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004ABD42(uint32_t parameter1,HANDLE parameter2)
+uint32_t Unresolved_004ABD42(uint32_t arg1,HANDLE arg2)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
   DWORD nStdHandle;
 
-  if (parameter1 < globalData_00c32540) {
-    integerValue1 = (parameter1 & 0x1f) * 8;
-    if (*(int32_t *)((&globalData_00c32440)[(int32_t)parameter1 >> 5] + integerValue1) == -1) {
+  if (arg1 < globalData_00c32540) {
+    iVal1 = (arg1 & 0x1f) * 8;
+    if (*(int32_t *)((&globalData_00c32440)[(int32_t)arg1 >> 5] + iVal1) == -1) {
       if (globalData_00543e80 == 1) {
-        if (parameter1 == 0) {
+        if (arg1 == 0) {
           nStdHandle = 0xfffffff6;
         }
-        else if (parameter1 == 1) {
+        else if (arg1 == 1) {
           nStdHandle = 0xfffffff5;
         }
         else {
-          if (parameter1 != 2) goto label_004abd98;
+          if (arg1 != 2) goto label_004abd98;
           nStdHandle = 0xfffffff4;
         }
-        SetStdHandle(nStdHandle,parameter2);
+        SetStdHandle(nStdHandle,arg2);
       }
 label_004abd98:
-      *(HANDLE *)((&globalData_00c32440)[(int32_t)parameter1 >> 5] + integerValue1) = parameter2;
+      *(HANDLE *)((&globalData_00c32440)[(int32_t)arg1 >> 5] + iVal1) = arg2;
       return 0;
     }
   }

@@ -17,18 +17,20 @@
 
 void GenericPhysicsMagicObj_Open(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
 
-  unsignedValue1 = PhysicsMagicObj_GetType(0,0);
-  unsignedValue1 = TaskType_New(string_GenericPhysicsMagicObj_0053c490,0x768,unsignedValue1);
-  _globalData_0053c46c = ((uint32_t)(((uint64_t)(globalData_0053c46c_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
-  QTask_TriggerEvent(unsignedValue1,1,GenericPhysicsMagicObj_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c46c) & 0xFFFFULL))),2,GenericPhysicsObj_Delete);
-  unsignedValue1 = Game_GetEvent9(GenericPhysicsMagicObj_Hit);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c46c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Game_GetEvent11(GenericPhysicsObj_Explode);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c46c) & 0xFFFFULL))),unsignedValue1);
+  uVal1 = PhysicsMagicObj_GetType(0,0);
+  uVal1 = TaskType_New(string_GenericPhysicsMagicObj_0053c490,0x768,uVal1);
+  _globalData_0053c46c = ((uint32_t)(((uint64_t)(globalData_0053c46c_2) << 16) | ((uint64_t)((int16_t)uVal1) & 0xFFFFULL)));
+  QTask_TriggerEvent(uVal1,1,GenericPhysicsMagicObj_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053c46c) & 0xFFFFULL))),2,GenericPhysicsObj_Delete);
+  uVal1 = Game_GetEvent9(GenericPhysicsMagicObj_Hit);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053c46c) & 0xFFFFULL))),uVal1);
+  uVal1 = Game_GetEvent11(GenericPhysicsObj_Explode);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053c46c) & 0xFFFFULL))),uVal1);
   Script_RegisterConstant(string_TASKTYPE_GENERICPHYSICSMAGICOBJ_0053c470,_globalData_0053c46c & 0xffff);
   return;
 }

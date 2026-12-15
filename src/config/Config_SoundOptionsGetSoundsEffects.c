@@ -3,7 +3,7 @@
  *
  * Name      : Config_SoundOptionsGetSoundsEffects
  * Module    : config
- * Signature : void Config_SoundOptionsGetSoundsEffects(int32_t *parameter1)
+ * Signature : void Config_SoundOptionsGetSoundsEffects(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "config.h"
 
-void Config_SoundOptionsGetSoundsEffects(int32_t *parameter1)
+void Config_SoundOptionsGetSoundsEffects(int32_t *arg1)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
+  int32_t iVal1;
+  int32_t *ptrVal2;
   int32_t aiStack_18 [2];
-  double stackDoubleValue_10;
-  uint8_t *stackUnsignedPointer_8;
+  double stackD_10;
+  uint8_t *stackUPtr_8;
 
-  integerValue1 = Config_GetSoundOptions();
-  aiStack_18[0] = (int32_t)*(char *)(integerValue1 + 0xc);
-  integerValue1 = Config_GetSoundOptions();
-  stackUnsignedPointer_8 = &globalData_00567c74;
-  stackDoubleValue_10 = (double)(int32_t)*(char *)(integerValue1 + 0xc);
-  pointerValue2 = aiStack_18;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter1 = *pointerValue2;
-    pointerValue2 = pointerValue2 + 1;
-    parameter1 = parameter1 + 1;
+  iVal1 = Config_GetSoundOptions();
+  aiStack_18[0] = (int32_t)*(char *)(iVal1 + 0xc);
+  iVal1 = Config_GetSoundOptions();
+  stackUPtr_8 = &globalData_00567c74;
+  stackD_10 = (double)(int32_t)*(char *)(iVal1 + 0xc);
+  ptrVal2 = aiStack_18;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg1 = *ptrVal2;
+    ptrVal2 = ptrVal2 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

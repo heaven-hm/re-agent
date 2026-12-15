@@ -3,7 +3,7 @@
  *
  * Name      : File_GetTime
  * Module    : core
- * Signature : uint32_t File_GetTime(uint32_t parameter1,uint32_t parameter2)
+ * Signature : uint32_t File_GetTime(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "core.h"
 
-uint32_t File_GetTime(uint32_t parameter1,uint32_t parameter2)
+uint32_t File_GetTime(uint32_t arg1,uint32_t arg2)
 {
-  char *codePointer1;
-  char characterValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  char localValue_200;
+  char *cPtr1;
+  char cVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  char local_200;
   char acStack_1ff [511];
 
-  integerValue5 = 0;
+  iVal5 = 0;
   while( true ) {
-    integerValue5 = QFile_AliasResolve(&localValue_200,parameter2,integerValue5);
-    integerValue3 = QFile_DeviceIndex(&localValue_200);
-    integerValue4 = 0;
-    characterValue2 = localValue_200;
-    while ((characterValue2 != '\0' && (characterValue2 != ':'))) {
-      codePointer1 = acStack_1ff + integerValue4;
-      integerValue4 = integerValue4 + 1;
-      characterValue2 = *codePointer1;
+    iVal5 = QFile_AliasResolve(&local_200,arg2,iVal5);
+    iVal3 = QFile_DeviceIndex(&local_200);
+    iVal4 = 0;
+    cVal2 = local_200;
+    while ((cVal2 != '\0' && (cVal2 != ':'))) {
+      cPtr1 = acStack_1ff + iVal4;
+      iVal4 = iVal4 + 1;
+      cVal2 = *cPtr1;
     }
-    integerValue4 = (**(CodePointer **)(&globalData_009436f0 + integerValue3 * 0x8c))(integerValue3,parameter1,acStack_1ff + integerValue4);
-    if (integerValue4 == 0) break;
-    if (integerValue5 == 0) {
+    iVal4 = (**(CodePointer **)(&globalData_009436f0 + iVal3 * 0x8c))(iVal3,arg1,acStack_1ff + iVal4);
+    if (iVal4 == 0) break;
+    if (iVal5 == 0) {
       return 0xffffffff;
     }
   }

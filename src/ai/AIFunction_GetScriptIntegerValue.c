@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_GetScriptIntegerValue
  * Module    : ai
- * Signature : void AIFunction_GetScriptIntegerValue(int32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void AIFunction_GetScriptIntegerValue(int32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "ai.h"
 
-void AIFunction_GetScriptIntegerValue(int32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void AIFunction_GetScriptIntegerValue(int32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
+  int32_t iVal1;
+  int32_t *ptrVal2;
   int32_t aiStack_18 [2];
-  double stackDoubleValue_10;
-  uint8_t *stackUnsignedPointer_8;
+  double stackD_10;
+  uint8_t *stackUPtr_8;
 
-  integerValue1 = Script_GetArgInt(parameter3,0);
-  stackUnsignedPointer_8 = &globalData_00567c74;
-  aiStack_18[0] = *(int32_t *)(globalData_005bda58 + 0x3ad4 + integerValue1 * 4);
-  stackDoubleValue_10 = (double)aiStack_18[0];
-  pointerValue2 = aiStack_18;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter1 = *pointerValue2;
-    pointerValue2 = pointerValue2 + 1;
-    parameter1 = parameter1 + 1;
+  iVal1 = Script_GetArgInt(arg3,0);
+  stackUPtr_8 = &globalData_00567c74;
+  aiStack_18[0] = *(int32_t *)(globalData_005bda58 + 0x3ad4 + iVal1 * 4);
+  stackD_10 = (double)aiStack_18[0];
+  ptrVal2 = aiStack_18;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg1 = *ptrVal2;
+    ptrVal2 = ptrVal2 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

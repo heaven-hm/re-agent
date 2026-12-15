@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_SetYAxis
  * Module    : core
- * Signature : void Matrix_SetYAxis(float *parameter1,float *parameter2)
+ * Signature : void Matrix_SetYAxis(float *arg1,float *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,79 +15,79 @@
  */
 #include "core.h"
 
-void Matrix_SetYAxis(float *parameter1,float *parameter2)
+void Matrix_SetYAxis(float *arg1,float *arg2)
 {
-  float floatValue1;
-  float floatValue2;
-  float localValue_30;
-  float localValue_2c;
-  float localValue_28;
-  float localValue_24;
-  float localValue_20;
-  float localValue_1c;
-  float localValue_18;
-  float localValue_14;
+  float fVal1;
+  float fVal2;
+  float local_30;
+  float local_2c;
+  float local_28;
+  float local_24;
+  float local_20;
+  float local_1c;
+  float local_18;
+  float local_14;
 
-  floatValue1 = parameter2[2];
-  if (parameter2[2] < 0.0) {
-    floatValue1 = -floatValue1;
+  fVal1 = arg2[2];
+  if (arg2[2] < 0.0) {
+    fVal1 = -fVal1;
   }
-  if (floatValue1 <= 0.95) {
-    localValue_2c = parameter2[1];
-    localValue_30 = *parameter2;
-    localValue_18 = localValue_2c - 0.0;
-    localValue_28 = parameter2[2];
-    localValue_14 = -(localValue_30 - 0.0);
-    if ((localValue_18 == 0.0) && (localValue_14 == 0.0)) {
-      floatValue1 = 0.0;
+  if (fVal1 <= 0.95) {
+    local_2c = arg2[1];
+    local_30 = *arg2;
+    local_18 = local_2c - 0.0;
+    local_28 = arg2[2];
+    local_14 = -(local_30 - 0.0);
+    if ((local_18 == 0.0) && (local_14 == 0.0)) {
+      fVal1 = 0.0;
     }
     else {
-      floatValue1 = 1.0 / SQRT(localValue_14 * localValue_14 + localValue_18 * localValue_18 + 0.0);
-      localValue_18 = localValue_18 * floatValue1;
-      localValue_14 = localValue_14 * floatValue1;
-      floatValue1 = floatValue1 * 0.0;
+      fVal1 = 1.0 / SQRT(local_14 * local_14 + local_18 * local_18 + 0.0);
+      local_18 = local_18 * fVal1;
+      local_14 = local_14 * fVal1;
+      fVal1 = fVal1 * 0.0;
     }
-    localValue_24 = localValue_28 * localValue_14 - localValue_2c * floatValue1;
-    localValue_20 = -(localValue_28 * localValue_18 - localValue_30 * floatValue1);
-    localValue_1c = localValue_2c * localValue_18 - localValue_30 * localValue_14;
-    if (((localValue_24 != 0.0) || (localValue_20 != 0.0)) || (localValue_1c != 0.0)) {
-      floatValue2 = 1.0 / SQRT(localValue_1c * localValue_1c + localValue_20 * localValue_20 + localValue_24 * localValue_24);
-      localValue_24 = localValue_24 * floatValue2;
-      localValue_20 = localValue_20 * floatValue2;
-      localValue_1c = localValue_1c * floatValue2;
+    local_24 = local_28 * local_14 - local_2c * fVal1;
+    local_20 = -(local_28 * local_18 - local_30 * fVal1);
+    local_1c = local_2c * local_18 - local_30 * local_14;
+    if (((local_24 != 0.0) || (local_20 != 0.0)) || (local_1c != 0.0)) {
+      fVal2 = 1.0 / SQRT(local_1c * local_1c + local_20 * local_20 + local_24 * local_24);
+      local_24 = local_24 * fVal2;
+      local_20 = local_20 * fVal2;
+      local_1c = local_1c * fVal2;
     }
   }
   else {
-    localValue_30 = *parameter2;
-    localValue_2c = parameter2[1];
-    localValue_28 = parameter2[2];
-    localValue_24 = 0.0;
-    localValue_20 = -(localValue_28 - 0.0);
-    localValue_1c = localValue_2c - 0.0;
-    if ((localValue_20 != 0.0) || (localValue_1c != 0.0)) {
-      floatValue1 = 1.0 / SQRT(localValue_1c * localValue_1c + localValue_20 * localValue_20 + 0.0);
-      localValue_24 = floatValue1 * 0.0;
-      localValue_20 = localValue_20 * floatValue1;
-      localValue_1c = localValue_1c * floatValue1;
+    local_30 = *arg2;
+    local_2c = arg2[1];
+    local_28 = arg2[2];
+    local_24 = 0.0;
+    local_20 = -(local_28 - 0.0);
+    local_1c = local_2c - 0.0;
+    if ((local_20 != 0.0) || (local_1c != 0.0)) {
+      fVal1 = 1.0 / SQRT(local_1c * local_1c + local_20 * local_20 + 0.0);
+      local_24 = fVal1 * 0.0;
+      local_20 = local_20 * fVal1;
+      local_1c = local_1c * fVal1;
     }
-    localValue_18 = localValue_2c * localValue_1c - localValue_28 * localValue_20;
-    localValue_14 = -(localValue_30 * localValue_1c - localValue_28 * localValue_24);
-    floatValue1 = localValue_30 * localValue_20 - localValue_2c * localValue_24;
-    if (((localValue_18 != 0.0) || (localValue_14 != 0.0)) || (floatValue1 != 0.0)) {
-      floatValue2 = 1.0 / SQRT(floatValue1 * floatValue1 + localValue_14 * localValue_14 + localValue_18 * localValue_18);
-      localValue_18 = localValue_18 * floatValue2;
-      localValue_14 = localValue_14 * floatValue2;
-      floatValue1 = floatValue2 * floatValue1;
+    local_18 = local_2c * local_1c - local_28 * local_20;
+    local_14 = -(local_30 * local_1c - local_28 * local_24);
+    fVal1 = local_30 * local_20 - local_2c * local_24;
+    if (((local_18 != 0.0) || (local_14 != 0.0)) || (fVal1 != 0.0)) {
+      fVal2 = 1.0 / SQRT(fVal1 * fVal1 + local_14 * local_14 + local_18 * local_18);
+      local_18 = local_18 * fVal2;
+      local_14 = local_14 * fVal2;
+      fVal1 = fVal2 * fVal1;
     }
   }
-  parameter1[3] = localValue_14;
-  *parameter1 = localValue_18;
-  parameter1[1] = localValue_30;
-  parameter1[6] = floatValue1;
-  parameter1[4] = localValue_2c;
-  parameter1[7] = localValue_28;
-  parameter1[2] = localValue_24;
-  parameter1[5] = localValue_20;
-  parameter1[8] = localValue_1c;
+  arg1[3] = local_14;
+  *arg1 = local_18;
+  arg1[1] = local_30;
+  arg1[6] = fVal1;
+  arg1[4] = local_2c;
+  arg1[7] = local_28;
+  arg1[2] = local_24;
+  arg1[5] = local_20;
+  arg1[8] = local_1c;
   return;
 }

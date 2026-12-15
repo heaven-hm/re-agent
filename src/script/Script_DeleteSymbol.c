@@ -3,7 +3,7 @@
  *
  * Name      : Script_DeleteSymbol
  * Module    : script
- * Signature : void Script_DeleteSymbol(uint32_t parameter1)
+ * Signature : void Script_DeleteSymbol(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "script.h"
 
-void Script_DeleteSymbol(uint32_t parameter1)
+void Script_DeleteSymbol(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
+  uint32_t uVal1;
+  int32_t iVal2;
 
-  unsignedValue1 = parameter1;
-  integerValue2 = Script_FindSymbol(parameter1,&parameter1);
-  if (integerValue2 != 0) {
+  uVal1 = arg1;
+  iVal2 = Script_FindSymbol(arg1,&arg1);
+  if (iVal2 != 0) {
     SymbolTable_Remove(globalData_00a43e88);
-    Script_ClearRefs(parameter1);
-    Mem_Free(parameter1);
+    Script_ClearRefs(arg1);
+    Mem_Free(arg1);
     return;
   }
-  Error_Show(string_Undefined_symbol_s_005476fc,unsignedValue1);
+  Error_Show(string_Undefined_symbol_s_005476fc,uVal1);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

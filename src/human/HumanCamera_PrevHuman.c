@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_PrevHuman
  * Module    : human
- * Signature : void HumanCamera_PrevHuman(int32_t parameter1)
+ * Signature : void HumanCamera_PrevHuman(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "human.h"
 
-void HumanCamera_PrevHuman(int32_t parameter1)
+void HumanCamera_PrevHuman(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  int32_t integerValue8;
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  int32_t iVal6;
+  int32_t iVal7;
+  int32_t iVal8;
 
-  integerValue1 = *(int32_t *)(parameter1 + 0x118);
-  integerValue3 = integerValue1 + -1;
-  integerValue7 = 0;
-  *(int32_t *)(parameter1 + 0x118) = integerValue3;
-  integerValue8 = integerValue1 + 0x7f;
-  integerValue5 = integerValue3 * 8;
+  iVal1 = *(int32_t *)(arg1 + 0x118);
+  iVal3 = iVal1 + -1;
+  iVal7 = 0;
+  *(int32_t *)(arg1 + 0x118) = iVal3;
+  iVal8 = iVal1 + 0x7f;
+  iVal5 = iVal3 * 8;
   while( true ) {
-    integerValue4 = integerValue5;
-    integerValue6 = integerValue3;
-    if (integerValue3 < 0) {
-      integerValue4 = integerValue5 + 0x400;
-      integerValue6 = integerValue8;
+    iVal4 = iVal5;
+    iVal6 = iVal3;
+    if (iVal3 < 0) {
+      iVal4 = iVal5 + 0x400;
+      iVal6 = iVal8;
     }
-    if ((&globalData_005c118d)[integerValue4] != '\0') break;
-    integerValue7 = integerValue7 + 1;
-    integerValue5 = integerValue5 + -8;
-    integerValue3 = integerValue3 + -1;
-    integerValue8 = integerValue8 + -1;
-    if (0x7f < integerValue7) {
-      *(int32_t *)(parameter1 + 0x118) = integerValue1;
+    if ((&globalData_005c118d)[iVal4] != '\0') break;
+    iVal7 = iVal7 + 1;
+    iVal5 = iVal5 + -8;
+    iVal3 = iVal3 + -1;
+    iVal8 = iVal8 + -1;
+    if (0x7f < iVal7) {
+      *(int32_t *)(arg1 + 0x118) = iVal1;
       return;
     }
   }
-  pointerValue2 = *(int32_t **)((int32_t)&globalData_005c1188 + integerValue4);
-  if (*pointerValue2 != 0) {
-    *(int32_t *)(parameter1 + 0x118) = integerValue6;
-    *(int32_t **)(parameter1 + 0x68) = pointerValue2;
+  ptrVal2 = *(int32_t **)((int32_t)&globalData_005c1188 + iVal4);
+  if (*ptrVal2 != 0) {
+    *(int32_t *)(arg1 + 0x118) = iVal6;
+    *(int32_t **)(arg1 + 0x68) = ptrVal2;
     return;
   }
   Error_Show(string_ERROR_IN_HUMANCAMERA_HUMANLIST_005409a0);

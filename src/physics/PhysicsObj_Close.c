@@ -17,11 +17,11 @@
 
 void PhysicsObj_Close(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   TaskEvent_Free(globalData_0054e4cc);
   TaskEvent_Free(globalData_0054e4cd);
   TaskEvent_Free(globalData_0054e4ce);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a774b0) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a774b0) & 0xFFFFULL))));
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_Destroy
  * Module    : human
- * Signature : void HumanAI_Destroy(int32_t parameter1)
+ * Signature : void HumanAI_Destroy(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "human.h"
 
-void HumanAI_Destroy(int32_t parameter1)
+void HumanAI_Destroy(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
 
-  if (*(int32_t *)(parameter1 + 0x3e4c) != 0) {
-    TaskRef_Remove(*(int32_t *)(parameter1 + 0x3e4c));
-    *(uint32_t *)(parameter1 + 0x3e4c) = 0;
+  if (*(int32_t *)(arg1 + 0x3e4c) != 0) {
+    TaskRef_Remove(*(int32_t *)(arg1 + 0x3e4c));
+    *(uint32_t *)(arg1 + 0x3e4c) = 0;
   }
-  if (*(int32_t *)(parameter1 + 0x3c70) != 0) {
-    Script_Free(*(int32_t *)(parameter1 + 0x3c70));
+  if (*(int32_t *)(arg1 + 0x3c70) != 0) {
+    Script_Free(*(int32_t *)(arg1 + 0x3c70));
   }
-  if (*(int32_t *)(parameter1 + 0x3ea0) != 0) {
-    NodeGrid_Release(*(int32_t *)(parameter1 + 0x3ea0),*(uint32_t *)(parameter1 + 0x3ea4),
-                     *(uint32_t *)(parameter1 + 0x3ea4));
+  if (*(int32_t *)(arg1 + 0x3ea0) != 0) {
+    NodeGrid_Release(*(int32_t *)(arg1 + 0x3ea0),*(uint32_t *)(arg1 + 0x3ea4),
+                     *(uint32_t *)(arg1 + 0x3ea4));
   }
-  HumanAI_ClearMove(parameter1);
-  HumanAI_FreeEvents(parameter1);
-  if (*(int32_t *)(parameter1 + 0x3ab0) != 0) {
-    AIClaim_Release(*(int32_t *)(parameter1 + 0x3ab0));
+  HumanAI_ClearMove(arg1);
+  HumanAI_FreeEvents(arg1);
+  if (*(int32_t *)(arg1 + 0x3ab0) != 0) {
+    AIClaim_Release(*(int32_t *)(arg1 + 0x3ab0));
   }
-  if (*(int32_t *)(parameter1 + 0x3ab4) != 0) {
-    AIClaim_Release(*(int32_t *)(parameter1 + 0x3ab4));
+  if (*(int32_t *)(arg1 + 0x3ab4) != 0) {
+    AIClaim_Release(*(int32_t *)(arg1 + 0x3ab4));
   }
-  integerValue3 = Task_GetId(parameter1);
-  if (-1 < integerValue3) {
-    integerValue3 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[integerValue3 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[integerValue3 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])(parameter1);
+  iVal3 = Task_GetId(arg1);
+  if (-1 < iVal3) {
+    iVal3 = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[iVal3 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[iVal3 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
     }
   }
-  unsignedPointer1 = *(uint32_t **)(parameter1 + 0x8fc);
-  for (unsignedPointer2 = (uint32_t *)**(uint32_t **)(parameter1 + 0x8fc); unsignedPointer2 != (uint32_t *)0x0;
-      unsignedPointer2 = (uint32_t *)*unsignedPointer2) {
-    HumanAI_EndAction(parameter1,unsignedPointer1);
-    unsignedPointer1 = unsignedPointer2;
+  uPtr1 = *(uint32_t **)(arg1 + 0x8fc);
+  for (uPtr2 = (uint32_t *)**(uint32_t **)(arg1 + 0x8fc); uPtr2 != (uint32_t *)0x0;
+      uPtr2 = (uint32_t *)*uPtr2) {
+    HumanAI_EndAction(arg1,uPtr1);
+    uPtr1 = uPtr2;
   }
-  if (*(char *)(parameter1 + 0x3a28) != '\0') {
-    AIDetection_RemoveRefs(parameter1 + 0x15f8);
+  if (*(char *)(arg1 + 0x3a28) != '\0') {
+    AIDetection_RemoveRefs(arg1 + 0x15f8);
   }
   return;
 }

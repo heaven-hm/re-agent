@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Load
  * Module    : anim
- * Signature : void BoneObj_Load(uint32_t parameter1)
+ * Signature : void BoneObj_Load(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,236 +15,236 @@
  */
 #include "anim.h"
 
-void BoneObj_Load(uint32_t parameter1)
+void BoneObj_Load(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  int32_t *pointerValue6;
-  uint32_t unsignedValue7;
-  uint32_t *unsignedPointer8;
-  uint32_t *unsignedPointer9;
-  uint32_t unsignedValue10;
-  int32_t integerValue11;
-  int32_t integerValue12;
-  int32_t localValue_38;
-  uint32_t localValue_30;
-  int32_t localValue_2c;
+  uint32_t uVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  int32_t *ptrVal6;
+  uint32_t uVal7;
+  uint32_t *uPtr8;
+  uint32_t *uPtr9;
+  uint32_t uVal10;
+  int32_t iVal11;
+  int32_t iVal12;
+  int32_t local_38;
+  uint32_t local_30;
+  int32_t local_2c;
 
-  unsignedValue2 = Resource_Load(parameter1,0);
-  integerValue3 = Iff_Parse(unsignedValue2);
-  if (integerValue3 == 0) {
-    Warning_Show(string_File_s_is_not_IFF_file_005485fc,parameter1);
+  uVal2 = Resource_Load(arg1,0);
+  iVal3 = Iff_Parse(uVal2);
+  if (iVal3 == 0) {
+    Warning_Show(string_File_s_is_not_IFF_file_005485fc,arg1);
     return;
   }
-  integerValue4 = Iff_FindForm(integerValue3,0x424f424a);
-  if (integerValue4 == 0) {
-    Warning_Show(string_IFF_File_s_is_not_of_correct_ty_005485d8,parameter1);
+  iVal4 = Iff_FindForm(iVal3,0x424f424a);
+  if (iVal4 == 0) {
+    Warning_Show(string_IFF_File_s_is_not_of_correct_ty_005485d8,arg1);
     return;
   }
-  unsignedValue2 = Iff_FindForm(integerValue4,0x424f4248);
-  unsignedValue5 = Iff_FindChunk(unsignedValue2,0x424f5348);
-  pointerValue6 = (int32_t *)Iff_GetData(unsignedValue5);
-  integerValue4 = *pointerValue6;
-  unsignedValue1 = pointerValue6[1];
-  if ((int32_t)unsignedValue1 < 1) {
-    Iff_FindNextForm(unsignedValue2,0x424f4248);
+  uVal2 = Iff_FindForm(iVal4,0x424f4248);
+  uVal5 = Iff_FindChunk(uVal2,0x424f5348);
+  ptrVal6 = (int32_t *)Iff_GetData(uVal5);
+  iVal4 = *ptrVal6;
+  uVal1 = ptrVal6[1];
+  if ((int32_t)uVal1 < 1) {
+    Iff_FindNextForm(uVal2,0x424f4248);
   }
   else {
-    (&globalData_00a542f0)[integerValue4 * 3] = unsignedValue1;
-    unsignedValue5 = Mem_Alloc(unsignedValue1 * 4,4);
-    (&globalData_00a542f4)[integerValue4 * 3] = unsignedValue5;
-    unsignedValue5 = Mem_Alloc(unsignedValue1 * 0xc,4);
-    (&globalData_00a542f8)[integerValue4 * 3] = unsignedValue5;
-    unsignedValue5 = Iff_FindChunk(unsignedValue2,0x504c5354);
-    unsignedValue7 = Iff_FindChunk(unsignedValue2,0x544c5354);
-    unsignedPointer8 = (uint32_t *)Iff_GetData(unsignedValue5);
-    unsignedPointer9 = (uint32_t *)(&globalData_00a542f4)[integerValue4 * 3];
-    for (unsignedValue10 = unsignedValue1 & 0x3fffffff; unsignedValue10 != 0; unsignedValue10 = unsignedValue10 - 1) {
-      *unsignedPointer9 = *unsignedPointer8;
-      unsignedPointer8 = unsignedPointer8 + 1;
-      unsignedPointer9 = unsignedPointer9 + 1;
+    (&globalData_00a542f0)[iVal4 * 3] = uVal1;
+    uVal5 = Mem_Alloc(uVal1 * 4,4);
+    (&globalData_00a542f4)[iVal4 * 3] = uVal5;
+    uVal5 = Mem_Alloc(uVal1 * 0xc,4);
+    (&globalData_00a542f8)[iVal4 * 3] = uVal5;
+    uVal5 = Iff_FindChunk(uVal2,0x504c5354);
+    uVal7 = Iff_FindChunk(uVal2,0x544c5354);
+    uPtr8 = (uint32_t *)Iff_GetData(uVal5);
+    uPtr9 = (uint32_t *)(&globalData_00a542f4)[iVal4 * 3];
+    for (uVal10 = uVal1 & 0x3fffffff; uVal10 != 0; uVal10 = uVal10 - 1) {
+      *uPtr9 = *uPtr8;
+      uPtr8 = uPtr8 + 1;
+      uPtr9 = uPtr9 + 1;
     }
-    for (integerValue11 = 0; integerValue11 != 0; integerValue11 = integerValue11 + -1) {
-      *(uint8_t *)unsignedPointer9 = *(uint8_t *)unsignedPointer8;
-      unsignedPointer8 = (uint32_t *)((int32_t)unsignedPointer8 + 1);
-      unsignedPointer9 = (uint32_t *)((int32_t)unsignedPointer9 + 1);
+    for (iVal11 = 0; iVal11 != 0; iVal11 = iVal11 + -1) {
+      *(uint8_t *)uPtr9 = *(uint8_t *)uPtr8;
+      uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
+      uPtr9 = (uint32_t *)((int32_t)uPtr9 + 1);
     }
-    unsignedPointer8 = (uint32_t *)Iff_GetData(unsignedValue7);
-    unsignedPointer9 = (uint32_t *)(&globalData_00a542f8)[integerValue4 * 3];
-    for (unsignedValue10 = unsignedValue1 * 0xc >> 2; unsignedValue10 != 0; unsignedValue10 = unsignedValue10 - 1) {
-      *unsignedPointer9 = *unsignedPointer8;
-      unsignedPointer8 = unsignedPointer8 + 1;
-      unsignedPointer9 = unsignedPointer9 + 1;
+    uPtr8 = (uint32_t *)Iff_GetData(uVal7);
+    uPtr9 = (uint32_t *)(&globalData_00a542f8)[iVal4 * 3];
+    for (uVal10 = uVal1 * 0xc >> 2; uVal10 != 0; uVal10 = uVal10 - 1) {
+      *uPtr9 = *uPtr8;
+      uPtr8 = uPtr8 + 1;
+      uPtr9 = uPtr9 + 1;
     }
-    for (integerValue11 = 0; integerValue11 != 0; integerValue11 = integerValue11 + -1) {
-      *(uint8_t *)unsignedPointer9 = *(uint8_t *)unsignedPointer8;
-      unsignedPointer8 = (uint32_t *)((int32_t)unsignedPointer8 + 1);
-      unsignedPointer9 = (uint32_t *)((int32_t)unsignedPointer9 + 1);
+    for (iVal11 = 0; iVal11 != 0; iVal11 = iVal11 + -1) {
+      *(uint8_t *)uPtr9 = *(uint8_t *)uPtr8;
+      uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
+      uPtr9 = (uint32_t *)((int32_t)uPtr9 + 1);
     }
-    unsignedValue2 = Iff_FindNextForm(unsignedValue2,0x424f414c);
-    Iff_FindNextForm(unsignedValue2,0x424f4248);
-    unsignedValue2 = Iff_FindChunk(unsignedValue2,0x42414c48);
-    pointerValue6 = (int32_t *)Iff_GetData(unsignedValue2);
-    localValue_2c = *pointerValue6;
-    unsignedValue10 = pointerValue6[1];
-    (&globalData_00a53914)[integerValue4 * 10] = unsignedValue10;
-    unsignedValue5 = Mem_Alloc(unsignedValue10 * 0x14,4);
-    (&globalData_00a538f0)[integerValue4 * 10] = unsignedValue5;
-    unsignedPointer8 = (uint32_t *)Mem_Alloc(unsignedValue10 << 2,4);
-    (&globalData_00a538f4)[integerValue4 * 10] = unsignedPointer8;
-    for (unsignedValue10 = unsignedValue10 & 0x3fffffff; unsignedValue10 != 0; unsignedValue10 = unsignedValue10 - 1) {
-      *unsignedPointer8 = 0;
-      unsignedPointer8 = unsignedPointer8 + 1;
+    uVal2 = Iff_FindNextForm(uVal2,0x424f414c);
+    Iff_FindNextForm(uVal2,0x424f4248);
+    uVal2 = Iff_FindChunk(uVal2,0x42414c48);
+    ptrVal6 = (int32_t *)Iff_GetData(uVal2);
+    local_2c = *ptrVal6;
+    uVal10 = ptrVal6[1];
+    (&globalData_00a53914)[iVal4 * 10] = uVal10;
+    uVal5 = Mem_Alloc(uVal10 * 0x14,4);
+    (&globalData_00a538f0)[iVal4 * 10] = uVal5;
+    uPtr8 = (uint32_t *)Mem_Alloc(uVal10 << 2,4);
+    (&globalData_00a538f4)[iVal4 * 10] = uPtr8;
+    for (uVal10 = uVal10 & 0x3fffffff; uVal10 != 0; uVal10 = uVal10 - 1) {
+      *uPtr8 = 0;
+      uPtr8 = uPtr8 + 1;
     }
-    for (integerValue11 = 0; integerValue11 != 0; integerValue11 = integerValue11 + -1) {
-      *(uint8_t *)unsignedPointer8 = 0;
-      unsignedPointer8 = (uint32_t *)((int32_t)unsignedPointer8 + 1);
+    for (iVal11 = 0; iVal11 != 0; iVal11 = iVal11 + -1) {
+      *(uint8_t *)uPtr8 = 0;
+      uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
     }
-    if (0 < localValue_2c) {
+    if (0 < local_2c) {
       do {
-        unsignedValue2 = Iff_FindNextForm(unsignedValue2,0x424f414e);
-        unsignedValue5 = Iff_FindChunk(unsignedValue2,0x424f4148);
-        unsignedPointer8 = (uint32_t *)Iff_GetData(unsignedValue5);
-        unsignedValue5 = *unsignedPointer8;
-        unsignedValue7 = unsignedPointer8[1];
-        integerValue11 = unsignedPointer8[2];
-        *(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) =
-             (&globalData_00a538f0)[integerValue4 * 10] + integerValue11 * 0x14;
-        **(uint32_t **)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) = unsignedValue5;
-        *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 4) = unsignedValue7;
-        unsignedValue5 = Mem_Alloc(8,4);
-        *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 8) = unsignedValue5;
-        unsignedValue5 = Mem_Alloc(unsignedValue1 << 4,4);
-        *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 0xc) = unsignedValue5;
-        *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 0x10) = 0;
-        unsignedValue5 = Iff_FindChunk(unsignedValue2,0x424f5448);
-        pointerValue6 = (int32_t *)Iff_GetData(unsignedValue5);
-        integerValue12 = *pointerValue6;
-        **(int32_t **)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 8) = integerValue12;
-        if (0 < integerValue12) {
-          unsignedValue5 = Iff_FindChunk(unsignedValue2,0x424f5444);
-          if (integerValue12 < 2) {
-            unsignedValue10 = integerValue12 << 4;
-            unsignedValue7 = Mem_Alloc(unsignedValue10,4);
-            *(uint32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 8) + 4) =
-                 unsignedValue7;
-            unsignedPointer9 = (uint32_t *)Iff_GetData(unsignedValue5);
-            unsignedPointer8 = *(uint32_t **)
-                      (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 8) + 4);
+        uVal2 = Iff_FindNextForm(uVal2,0x424f414e);
+        uVal5 = Iff_FindChunk(uVal2,0x424f4148);
+        uPtr8 = (uint32_t *)Iff_GetData(uVal5);
+        uVal5 = *uPtr8;
+        uVal7 = uPtr8[1];
+        iVal11 = uPtr8[2];
+        *(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) =
+             (&globalData_00a538f0)[iVal4 * 10] + iVal11 * 0x14;
+        **(uint32_t **)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) = uVal5;
+        *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 4) = uVal7;
+        uVal5 = Mem_Alloc(8,4);
+        *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 8) = uVal5;
+        uVal5 = Mem_Alloc(uVal1 << 4,4);
+        *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0xc) = uVal5;
+        *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0x10) = 0;
+        uVal5 = Iff_FindChunk(uVal2,0x424f5448);
+        ptrVal6 = (int32_t *)Iff_GetData(uVal5);
+        iVal12 = *ptrVal6;
+        **(int32_t **)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 8) = iVal12;
+        if (0 < iVal12) {
+          uVal5 = Iff_FindChunk(uVal2,0x424f5444);
+          if (iVal12 < 2) {
+            uVal10 = iVal12 << 4;
+            uVal7 = Mem_Alloc(uVal10,4);
+            *(uint32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 8) + 4) =
+                 uVal7;
+            uPtr9 = (uint32_t *)Iff_GetData(uVal5);
+            uPtr8 = *(uint32_t **)
+                      (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 8) + 4);
           }
           else {
-            unsignedValue10 = integerValue12 * 0x28;
-            unsignedValue7 = Mem_Alloc(unsignedValue10,4);
-            *(uint32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 8) + 4) =
-                 unsignedValue7;
-            unsignedPointer9 = (uint32_t *)Iff_GetData(unsignedValue5);
-            unsignedPointer8 = *(uint32_t **)
-                      (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 8) + 4);
+            uVal10 = iVal12 * 0x28;
+            uVal7 = Mem_Alloc(uVal10,4);
+            *(uint32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 8) + 4) =
+                 uVal7;
+            uPtr9 = (uint32_t *)Iff_GetData(uVal5);
+            uPtr8 = *(uint32_t **)
+                      (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 8) + 4);
           }
-          for (unsignedValue10 = unsignedValue10 >> 2; unsignedValue10 != 0; unsignedValue10 = unsignedValue10 - 1) {
-            *unsignedPointer8 = *unsignedPointer9;
-            unsignedPointer9 = unsignedPointer9 + 1;
-            unsignedPointer8 = unsignedPointer8 + 1;
+          for (uVal10 = uVal10 >> 2; uVal10 != 0; uVal10 = uVal10 - 1) {
+            *uPtr8 = *uPtr9;
+            uPtr9 = uPtr9 + 1;
+            uPtr8 = uPtr8 + 1;
           }
-          for (integerValue12 = 0; integerValue12 != 0; integerValue12 = integerValue12 + -1) {
-            *(uint8_t *)unsignedPointer8 = *(uint8_t *)unsignedPointer9;
-            unsignedPointer9 = (uint32_t *)((int32_t)unsignedPointer9 + 1);
-            unsignedPointer8 = (uint32_t *)((int32_t)unsignedPointer8 + 1);
+          for (iVal12 = 0; iVal12 != 0; iVal12 = iVal12 + -1) {
+            *(uint8_t *)uPtr8 = *(uint8_t *)uPtr9;
+            uPtr9 = (uint32_t *)((int32_t)uPtr9 + 1);
+            uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
           }
         }
-        if (0 < (int32_t)unsignedValue1) {
-          localValue_38 = 0;
-          localValue_30 = unsignedValue1;
+        if (0 < (int32_t)uVal1) {
+          local_38 = 0;
+          local_30 = uVal1;
           do {
-            unsignedValue5 = Iff_FindNextChunk(unsignedValue5,0x424f5248);
-            pointerValue6 = (int32_t *)Iff_GetData(unsignedValue5);
-            integerValue12 = *pointerValue6;
-            *(int32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 0xc) + localValue_38)
-                 = integerValue12;
-            if (integerValue12 < 2) {
-              unsignedValue7 = Mem_Alloc(integerValue12 * 0x14,4);
+            uVal5 = Iff_FindNextChunk(uVal5,0x424f5248);
+            ptrVal6 = (int32_t *)Iff_GetData(uVal5);
+            iVal12 = *ptrVal6;
+            *(int32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0xc) + local_38)
+                 = iVal12;
+            if (iVal12 < 2) {
+              uVal7 = Mem_Alloc(iVal12 * 0x14,4);
               *(uint32_t *)
-               (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 0xc) + 4 + localValue_38) =
-                   unsignedValue7;
+               (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0xc) + 4 + local_38) =
+                   uVal7;
             }
             else {
-              unsignedValue7 = Mem_Alloc(integerValue12 * 0x34,4);
+              uVal7 = Mem_Alloc(iVal12 * 0x34,4);
               *(uint32_t *)
-               (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 0xc) + 4 + localValue_38) =
-                   unsignedValue7;
+               (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0xc) + 4 + local_38) =
+                   uVal7;
             }
             *(uint32_t *)
-             (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 0xc) + 8 + localValue_38) = 0
+             (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0xc) + 8 + local_38) = 0
             ;
             *(uint32_t *)
-             (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 0xc) + 0xc + localValue_38) =
+             (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0xc) + 0xc + local_38) =
                  0;
-            unsignedValue5 = Iff_FindNextChunk(unsignedValue5,0x424f5244);
-            if (integerValue12 < 2) {
-              unsignedPointer8 = (uint32_t *)Iff_GetData(unsignedValue5);
-              unsignedPointer9 = *(uint32_t **)
-                        (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 0xc) + 4 +
-                        localValue_38);
-              for (unsignedValue10 = (uint32_t)(integerValue12 * 0x14) >> 2; unsignedValue10 != 0; unsignedValue10 = unsignedValue10 - 1) {
-                *unsignedPointer9 = *unsignedPointer8;
-                unsignedPointer8 = unsignedPointer8 + 1;
-                unsignedPointer9 = unsignedPointer9 + 1;
+            uVal5 = Iff_FindNextChunk(uVal5,0x424f5244);
+            if (iVal12 < 2) {
+              uPtr8 = (uint32_t *)Iff_GetData(uVal5);
+              uPtr9 = *(uint32_t **)
+                        (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0xc) + 4 +
+                        local_38);
+              for (uVal10 = (uint32_t)(iVal12 * 0x14) >> 2; uVal10 != 0; uVal10 = uVal10 - 1) {
+                *uPtr9 = *uPtr8;
+                uPtr8 = uPtr8 + 1;
+                uPtr9 = uPtr9 + 1;
               }
             }
             else {
-              unsignedPointer8 = (uint32_t *)Iff_GetData(unsignedValue5);
-              unsignedPointer9 = *(uint32_t **)
-                        (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 0xc) + 4 +
-                        localValue_38);
-              for (unsignedValue10 = (uint32_t)(integerValue12 * 0x34) >> 2; unsignedValue10 != 0; unsignedValue10 = unsignedValue10 - 1) {
-                *unsignedPointer9 = *unsignedPointer8;
-                unsignedPointer8 = unsignedPointer8 + 1;
-                unsignedPointer9 = unsignedPointer9 + 1;
+              uPtr8 = (uint32_t *)Iff_GetData(uVal5);
+              uPtr9 = *(uint32_t **)
+                        (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0xc) + 4 +
+                        local_38);
+              for (uVal10 = (uint32_t)(iVal12 * 0x34) >> 2; uVal10 != 0; uVal10 = uVal10 - 1) {
+                *uPtr9 = *uPtr8;
+                uPtr8 = uPtr8 + 1;
+                uPtr9 = uPtr9 + 1;
               }
             }
-            localValue_38 = localValue_38 + 0x10;
-            for (integerValue12 = 0; integerValue12 != 0; integerValue12 = integerValue12 + -1) {
-              *(uint8_t *)unsignedPointer9 = *(uint8_t *)unsignedPointer8;
-              unsignedPointer8 = (uint32_t *)((int32_t)unsignedPointer8 + 1);
-              unsignedPointer9 = (uint32_t *)((int32_t)unsignedPointer9 + 1);
+            local_38 = local_38 + 0x10;
+            for (iVal12 = 0; iVal12 != 0; iVal12 = iVal12 + -1) {
+              *(uint8_t *)uPtr9 = *(uint8_t *)uPtr8;
+              uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
+              uPtr9 = (uint32_t *)((int32_t)uPtr9 + 1);
             }
-            localValue_30 = localValue_30 - 1;
-          } while (localValue_30 != 0);
+            local_30 = local_30 - 1;
+          } while (local_30 != 0);
         }
-        unsignedValue5 = Iff_FindChunk(unsignedValue2,0x424f4548);
-        pointerValue6 = (int32_t *)Iff_GetData(unsignedValue5);
-        integerValue12 = *pointerValue6;
-        if (0 < integerValue12) {
-          unsignedValue5 = Mem_Alloc(8,4);
-          *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 0x10) = unsignedValue5;
-          **(int32_t **)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 0x10) = integerValue12;
-          unsignedValue5 = Mem_Alloc(integerValue12 * 0x18,4);
-          *(uint32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 0x10) + 4) =
-               unsignedValue5;
-          unsignedValue5 = Iff_FindChunk(unsignedValue2,0x424f4544);
-          unsignedPointer8 = (uint32_t *)Iff_GetData(unsignedValue5);
-          unsignedPointer9 = *(uint32_t **)
-                    (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[integerValue4 * 10] + integerValue11 * 4) + 0x10) + 4);
-          for (unsignedValue10 = (uint32_t)(integerValue12 * 0x18) >> 2; unsignedValue10 != 0; unsignedValue10 = unsignedValue10 - 1) {
-            *unsignedPointer9 = *unsignedPointer8;
-            unsignedPointer8 = unsignedPointer8 + 1;
-            unsignedPointer9 = unsignedPointer9 + 1;
+        uVal5 = Iff_FindChunk(uVal2,0x424f4548);
+        ptrVal6 = (int32_t *)Iff_GetData(uVal5);
+        iVal12 = *ptrVal6;
+        if (0 < iVal12) {
+          uVal5 = Mem_Alloc(8,4);
+          *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0x10) = uVal5;
+          **(int32_t **)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0x10) = iVal12;
+          uVal5 = Mem_Alloc(iVal12 * 0x18,4);
+          *(uint32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0x10) + 4) =
+               uVal5;
+          uVal5 = Iff_FindChunk(uVal2,0x424f4544);
+          uPtr8 = (uint32_t *)Iff_GetData(uVal5);
+          uPtr9 = *(uint32_t **)
+                    (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0x10) + 4);
+          for (uVal10 = (uint32_t)(iVal12 * 0x18) >> 2; uVal10 != 0; uVal10 = uVal10 - 1) {
+            *uPtr9 = *uPtr8;
+            uPtr8 = uPtr8 + 1;
+            uPtr9 = uPtr9 + 1;
           }
-          for (integerValue11 = 0; integerValue11 != 0; integerValue11 = integerValue11 + -1) {
-            *(uint8_t *)unsignedPointer9 = *(uint8_t *)unsignedPointer8;
-            unsignedPointer8 = (uint32_t *)((int32_t)unsignedPointer8 + 1);
-            unsignedPointer9 = (uint32_t *)((int32_t)unsignedPointer9 + 1);
+          for (iVal11 = 0; iVal11 != 0; iVal11 = iVal11 + -1) {
+            *(uint8_t *)uPtr9 = *(uint8_t *)uPtr8;
+            uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
+            uPtr9 = (uint32_t *)((int32_t)uPtr9 + 1);
           }
         }
-        localValue_2c = localValue_2c + -1;
-      } while (localValue_2c != 0);
+        local_2c = local_2c + -1;
+      } while (local_2c != 0);
     }
   }
-  Anim_PrepareSlerps(integerValue4);
-  Iff_Free(integerValue3);
-  Resource_Unload(parameter1);
+  Anim_PrepareSlerps(iVal4);
+  Iff_Free(iVal3);
+  Resource_Unload(arg1);
   return;
 }

@@ -17,11 +17,11 @@
 
 void OffscreenBuffer_InitQVertex(void)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Offscreen_GetMode(globalData_00a84a54,OffscreenBuffer_QVertexStrip);
-  RenderMode_SetMethod(unsignedValue1);
-  unsignedValue1 = Offscreen_GetMode(globalData_0054e890,OffscreenBufferSprite_Draw);
-  RenderMode_SetMethod(unsignedValue1);
+  uVal1 = Offscreen_GetMode(globalData_00a84a54,OffscreenBuffer_QVertexStrip);
+  RenderMode_SetMethod(uVal1);
+  uVal1 = Offscreen_GetMode(globalData_0054e890,OffscreenBufferSprite_Draw);
+  RenderMode_SetMethod(uVal1);
   return;
 }

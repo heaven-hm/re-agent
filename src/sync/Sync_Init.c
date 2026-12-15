@@ -17,17 +17,18 @@
 
 void Sync_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  globalData_00a7b298 = TaskType_New(&globalData_0054e834,0x994,unsignedValue1);
+  uVal1 = Task_GetRootType(0,0);
+  globalData_00a7b298 = TaskType_New(&globalData_0054e834,0x994,uVal1);
   globalData_0054e830 = QTask_UnableToAllocateEven(0);
   globalData_0054e831 = QTask_UnableToAllocateEven(0);
   QTask_RemoveEventCallback(globalData_00a7b298,0,Sync_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7b298) & 0xFFFFULL))),1,Task_Nothing);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7b298) & 0xFFFFULL))),2,Sync_Delete);
-  unsignedValue1 = Screen_GetDrawEvent(Sync_Draw);
-  QTask_TriggerEvent(globalData_00a7b298,unsignedValue1);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7b298) & 0xFFFFULL))),1,Task_Nothing);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a7b298) & 0xFFFFULL))),2,Sync_Delete);
+  uVal1 = Screen_GetDrawEvent(Sync_Draw);
+  QTask_TriggerEvent(globalData_00a7b298,uVal1);
   return;
 }

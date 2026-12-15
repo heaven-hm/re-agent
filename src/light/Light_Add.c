@@ -3,7 +3,7 @@
  *
  * Name      : Light_Add
  * Module    : light
- * Signature : void Light_Add(uint32_t *parameter1,uint32_t *parameter2,uint32_t *parameter3,uint8_t parameter4, uint8_t parameter5)
+ * Signature : void Light_Add(uint32_t *arg1,uint32_t *arg2,uint32_t *arg3,uint8_t arg4, uint8_t arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "light.h"
 
-void Light_Add(uint32_t *parameter1,uint32_t *parameter2,uint32_t *parameter3,uint8_t parameter4, uint8_t parameter5)
+void Light_Add(uint32_t *arg1,uint32_t *arg2,uint32_t *arg3,uint8_t arg4, uint8_t arg5)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
-  unsignedPointer1 = (uint32_t *)(*(int32_t *)(globalData_00b041e4 + globalData_00b041e8 * 4) * globalData_00b041f0 + globalData_00b041e0);
-  *(int32_t *)(globalData_00b041f4 + (int32_t)unsignedPointer1) = globalData_00b041e8;
+  uPtr1 = (uint32_t *)(*(int32_t *)(globalData_00b041e4 + globalData_00b041e8 * 4) * globalData_00b041f0 + globalData_00b041e0);
+  *(int32_t *)(globalData_00b041f4 + (int32_t)uPtr1) = globalData_00b041e8;
   globalData_00b041e8 = globalData_00b041e8 + 1;
-  *unsignedPointer1 = *parameter1;
-  unsignedPointer1[1] = parameter1[1];
-  unsignedPointer1[2] = parameter1[2];
-  unsignedPointer1[3] = *parameter2;
-  unsignedPointer1[4] = parameter2[1];
-  unsignedPointer1[5] = parameter2[2];
-  unsignedPointer1[6] = *parameter3;
-  unsignedPointer1[7] = parameter3[1];
-  unsignedPointer1[8] = parameter3[2];
-  *(uint8_t *)(unsignedPointer1 + 9) = parameter4;
-  *(uint8_t *)((int32_t)unsignedPointer1 + 0x25) = parameter5;
+  *uPtr1 = *arg1;
+  uPtr1[1] = arg1[1];
+  uPtr1[2] = arg1[2];
+  uPtr1[3] = *arg2;
+  uPtr1[4] = arg2[1];
+  uPtr1[5] = arg2[2];
+  uPtr1[6] = *arg3;
+  uPtr1[7] = arg3[1];
+  uPtr1[8] = arg3[2];
+  *(uint8_t *)(uPtr1 + 9) = arg4;
+  *(uint8_t *)((int32_t)uPtr1 + 0x25) = arg5;
   return;
 }

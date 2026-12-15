@@ -3,7 +3,7 @@
  *
  * Name      : Static_Create
  * Module    : misc
- * Signature : void Static_Create(int32_t parameter1)
+ * Signature : void Static_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void Static_Create(int32_t parameter1)
+void Static_Create(int32_t arg1)
 {
   if (globalData_00a758b0 == 0) {
-    globalData_00a758b0 = parameter1;
+    globalData_00a758b0 = arg1;
   }
   return;
 }

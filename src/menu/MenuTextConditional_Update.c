@@ -3,7 +3,7 @@
  *
  * Name      : MenuTextConditional_Update
  * Module    : menu
- * Signature : void MenuTextConditional_Update(int32_t parameter1,uint32_t parameter2)
+ * Signature : void MenuTextConditional_Update(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.308, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,71 +15,71 @@
  */
 #include "menu.h"
 
-void MenuTextConditional_Update(int32_t parameter1,uint32_t parameter2)
+void MenuTextConditional_Update(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  char characterValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  uint32_t unsignedValue8;
-  uint32_t unsignedValue9;
-  long double floatValue10;
-  uint32_t stackUnsignedValue_8;
+  int32_t iVal1;
+  int32_t iVal2;
+  char cVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  int32_t iVal7;
+  uint32_t uVal8;
+  uint32_t uVal9;
+  long double fVal10;
+  uint32_t stackU_8;
 
-  *(uint32_t *)(parameter1 + 0x28) = 0;
-  *(uint32_t *)(parameter1 + 0x2c) = 0;
-  if (*(int32_t *)(parameter1 + 0x44) != 0) {
-    integerValue4 = MenuManager_FindFont(*(int32_t *)(parameter1 + 0x44),parameter1 + 0x94);
-    unsignedValue5 = MenuManager_FindSprite(*(uint32_t *)(parameter1 + 0x44),string_glow_spr_0053b758);
-    *(uint32_t *)(parameter1 + 0x20c) = unsignedValue5;
-    if (*(int32_t *)(parameter1 + 0x114) != 0) {
-      Text_Free(*(int32_t *)(parameter1 + 0x114));
-      *(uint32_t *)(parameter1 + 0x114) = 0;
+  *(uint32_t *)(arg1 + 0x28) = 0;
+  *(uint32_t *)(arg1 + 0x2c) = 0;
+  if (*(int32_t *)(arg1 + 0x44) != 0) {
+    iVal4 = MenuManager_FindFont(*(int32_t *)(arg1 + 0x44),arg1 + 0x94);
+    uVal5 = MenuManager_FindSprite(*(uint32_t *)(arg1 + 0x44),string_glow_spr_0053b758);
+    *(uint32_t *)(arg1 + 0x20c) = uVal5;
+    if (*(int32_t *)(arg1 + 0x114) != 0) {
+      Text_Free(*(int32_t *)(arg1 + 0x114));
+      *(uint32_t *)(arg1 + 0x114) = 0;
     }
-    if (integerValue4 != 0) {
-      integerValue6 = Display_GetMode();
-      integerValue6 = *(int32_t *)(integerValue6 + 4);
-      integerValue1 = *(int32_t *)(parameter1 + 0x20);
-      integerValue7 = Display_GetMode();
-      integerValue7 = *(int32_t *)(integerValue7 + 8);
-      integerValue2 = *(int32_t *)(parameter1 + 0x24);
-      unsignedValue5 = MenuManager_GetString(*(uint32_t *)(parameter1 + 0x44),parameter1 + 0x54);
-      integerValue4 = Text_New(integerValue4,(float)((integerValue6 >> 1) + -0x140 + integerValue1),
-                       (float)((integerValue7 >> 1) + -0xf0 + integerValue2),unsignedValue5);
-      *(int32_t *)(parameter1 + 0x114) = integerValue4;
-      *(uint32_t *)(integerValue4 + 0x20) = 0;
-      unsignedValue5 = Text_GetWidth(*(uint32_t *)(parameter1 + 0x114));
-      *(uint32_t *)(parameter1 + 0x28) = unsignedValue5;
-      unsignedValue5 = Text_GetHeight(*(uint32_t *)(parameter1 + 0x114));
-      *(uint32_t *)(parameter1 + 0x2c) = unsignedValue5;
+    if (iVal4 != 0) {
+      iVal6 = Display_GetMode();
+      iVal6 = *(int32_t *)(iVal6 + 4);
+      iVal1 = *(int32_t *)(arg1 + 0x20);
+      iVal7 = Display_GetMode();
+      iVal7 = *(int32_t *)(iVal7 + 8);
+      iVal2 = *(int32_t *)(arg1 + 0x24);
+      uVal5 = MenuManager_GetString(*(uint32_t *)(arg1 + 0x44),arg1 + 0x54);
+      iVal4 = Text_New(iVal4,(float)((iVal6 >> 1) + -0x140 + iVal1),
+                       (float)((iVal7 >> 1) + -0xf0 + iVal2),uVal5);
+      *(int32_t *)(arg1 + 0x114) = iVal4;
+      *(uint32_t *)(iVal4 + 0x20) = 0;
+      uVal5 = Text_GetWidth(*(uint32_t *)(arg1 + 0x114));
+      *(uint32_t *)(arg1 + 0x28) = uVal5;
+      uVal5 = Text_GetHeight(*(uint32_t *)(arg1 + 0x114));
+      *(uint32_t *)(arg1 + 0x2c) = uVal5;
     }
   }
-  VarString_Bind((int32_t *)(parameter1 + 0x11c),parameter1);
-  integerValue4 = parameter1 + 0x16c;
-  VarString_Bind(integerValue4,parameter1);
-  integerValue6 = parameter1 + 0x1bc;
-  VarString_Bind(integerValue6,parameter1);
-  if (*(int32_t *)(parameter1 + 0x11c) != 0) {
-    *(uint8_t *)(parameter1 + 0x4c) = 1;
+  VarString_Bind((int32_t *)(arg1 + 0x11c),arg1);
+  iVal4 = arg1 + 0x16c;
+  VarString_Bind(iVal4,arg1);
+  iVal6 = arg1 + 0x1bc;
+  VarString_Bind(iVal6,arg1);
+  if (*(int32_t *)(arg1 + 0x11c) != 0) {
+    *(uint8_t *)(arg1 + 0x4c) = 1;
   }
-  characterValue3 = VarString_HasExpr(integerValue4);
-  if (characterValue3 != '\0') {
-    floatValue10 = (long double)VarString_EvalReal(integerValue4,parameter1);
-    stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(floatValue10);
-    *(uint32_t *)(parameter1 + 0x210) = stackUnsignedValue_8;
-    *(char *)(parameter1 + 0x4c) = (char)(int64_t)ROUND(floatValue10);
+  cVal3 = VarString_HasExpr(iVal4);
+  if (cVal3 != '\0') {
+    fVal10 = (long double)VarString_EvalReal(iVal4,arg1);
+    stackU_8 = (uint32_t)(int64_t)ROUND(fVal10);
+    *(uint32_t *)(arg1 + 0x210) = stackU_8;
+    *(char *)(arg1 + 0x4c) = (char)(int64_t)ROUND(fVal10);
   }
-  characterValue3 = VarString_HasExpr(integerValue6);
-  if (characterValue3 != '\0') {
-    floatValue10 = (long double)VarString_EvalReal(integerValue6,parameter1);
-    stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(floatValue10);
-    *(uint32_t *)(parameter1 + 0x214) = stackUnsignedValue_8;
+  cVal3 = VarString_HasExpr(iVal6);
+  if (cVal3 != '\0') {
+    fVal10 = (long double)VarString_EvalReal(iVal6,arg1);
+    stackU_8 = (uint32_t)(int64_t)ROUND(fVal10);
+    *(uint32_t *)(arg1 + 0x214) = stackU_8;
   }
-  unsignedValue8 = Param_GetChangedEvent();
-  unsignedValue9 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue8 & 0xff) * 0x180 + (unsignedValue9 & 0xffff)])(parameter1,parameter2);
+  uVal8 = Param_GetChangedEvent();
+  uVal9 = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal8 & 0xff) * 0x180 + (uVal9 & 0xffff)])(arg1,arg2);
   return;
 }

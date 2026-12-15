@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AB891
  * Module    : unknown
- * Signature : int32_t * Unresolved_004AB891(uint32_t parameter1)
+ * Signature : int32_t * Unresolved_004AB891(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,110 +15,110 @@
  */
 #include "unknown.h"
 
-int32_t * Unresolved_004AB891(uint32_t parameter1)
+int32_t * Unresolved_004AB891(uint32_t arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
-  uint8_t **unsignedPointerPointer3;
-  int32_t *pointerValue4;
-  int32_t *pointerValue5;
-  uint8_t *unsignedPointer6;
-  uint8_t **unsignedPointerPointer7;
-  int32_t *pointerValue8;
-  uint8_t **unsignedPointerPointer9;
-  int32_t localValue_8;
+  int32_t *ptrVal1;
+  int32_t iVal2;
+  uint8_t **uPtrPtr3;
+  int32_t *ptrVal4;
+  int32_t *ptrVal5;
+  uint8_t *uPtr6;
+  uint8_t **uPtrPtr7;
+  int32_t *ptrVal8;
+  uint8_t **uPtrPtr9;
+  int32_t local_8;
 
-  pointerValue8 = (int32_t *)globalPointer_LOOP_005466d0;
+  ptrVal8 = (int32_t *)globalPointer_LOOP_005466d0;
   do {
-    if (pointerValue8[4] != -1) {
-      pointerValue5 = (int32_t *)pointerValue8[2];
-      localValue_8 = ((int32_t)pointerValue5 + (-0x18 - (int32_t)pointerValue8) >> 3) * 0x1000 + pointerValue8[4];
-      if (pointerValue5 < pointerValue8 + 0x806) {
+    if (ptrVal8[4] != -1) {
+      ptrVal5 = (int32_t *)ptrVal8[2];
+      local_8 = ((int32_t)ptrVal5 + (-0x18 - (int32_t)ptrVal8) >> 3) * 0x1000 + ptrVal8[4];
+      if (ptrVal5 < ptrVal8 + 0x806) {
         do {
-          if (((int32_t)parameter1 <= *pointerValue5) && (parameter1 < (uint32_t)pointerValue5[1])) {
-            pointerValue4 = (int32_t *)Unresolved_004ABA99(localValue_8,*pointerValue5,parameter1);
-            if (pointerValue4 != (int32_t *)0x0) goto label_004ab95c;
-            pointerValue5[1] = parameter1;
+          if (((int32_t)arg1 <= *ptrVal5) && (arg1 < (uint32_t)ptrVal5[1])) {
+            ptrVal4 = (int32_t *)Unresolved_004ABA99(local_8,*ptrVal5,arg1);
+            if (ptrVal4 != (int32_t *)0x0) goto label_004ab95c;
+            ptrVal5[1] = arg1;
           }
-          pointerValue5 = pointerValue5 + 2;
-          localValue_8 = localValue_8 + 0x1000;
-        } while (pointerValue5 < pointerValue8 + 0x806);
+          ptrVal5 = ptrVal5 + 2;
+          local_8 = local_8 + 0x1000;
+        } while (ptrVal5 < ptrVal8 + 0x806);
       }
-      pointerValue1 = (int32_t *)pointerValue8[2];
-      integerValue2 = pointerValue8[4];
-      for (pointerValue5 = pointerValue8 + 6; pointerValue5 < pointerValue1; pointerValue5 = pointerValue5 + 2) {
-        if (((int32_t)parameter1 <= *pointerValue5) && (parameter1 < (uint32_t)pointerValue5[1])) {
-          pointerValue4 = (int32_t *)Unresolved_004ABA99(integerValue2,*pointerValue5,parameter1);
-          if (pointerValue4 != (int32_t *)0x0) {
+      ptrVal1 = (int32_t *)ptrVal8[2];
+      iVal2 = ptrVal8[4];
+      for (ptrVal5 = ptrVal8 + 6; ptrVal5 < ptrVal1; ptrVal5 = ptrVal5 + 2) {
+        if (((int32_t)arg1 <= *ptrVal5) && (arg1 < (uint32_t)ptrVal5[1])) {
+          ptrVal4 = (int32_t *)Unresolved_004ABA99(iVal2,*ptrVal5,arg1);
+          if (ptrVal4 != (int32_t *)0x0) {
 label_004ab95c:
-            globalPointer_LOOP_005466d0 = (uint8_t *)pointerValue8;
-            *pointerValue5 = *pointerValue5 - parameter1;
-            pointerValue8[2] = (int32_t)pointerValue5;
-            return pointerValue4;
+            globalPointer_LOOP_005466d0 = (uint8_t *)ptrVal8;
+            *ptrVal5 = *ptrVal5 - arg1;
+            ptrVal8[2] = (int32_t)ptrVal5;
+            return ptrVal4;
           }
-          pointerValue5[1] = parameter1;
+          ptrVal5[1] = arg1;
         }
-        integerValue2 = integerValue2 + 0x1000;
+        iVal2 = iVal2 + 0x1000;
       }
     }
-    pointerValue8 = (int32_t *)*pointerValue8;
-    if (pointerValue8 == (int32_t *)globalPointer_LOOP_005466d0) {
-      unsignedPointerPointer9 = &globalPointer_LOOP_005446b0;
-      while ((unsignedPointerPointer9[4] == (uint8_t *)0xffffffff || (unsignedPointerPointer9[3] == (uint8_t *)0x0))) {
-        unsignedPointerPointer9 = (uint8_t **)*unsignedPointerPointer9;
-        if (unsignedPointerPointer9 == &globalPointer_LOOP_005446b0) {
-          unsignedPointer6 = (uint8_t *)Unresolved_004AB599();
-          if (unsignedPointer6 == (uint8_t *)0x0) {
+    ptrVal8 = (int32_t *)*ptrVal8;
+    if (ptrVal8 == (int32_t *)globalPointer_LOOP_005466d0) {
+      uPtrPtr9 = &globalPointer_LOOP_005446b0;
+      while ((uPtrPtr9[4] == (uint8_t *)0xffffffff || (uPtrPtr9[3] == (uint8_t *)0x0))) {
+        uPtrPtr9 = (uint8_t **)*uPtrPtr9;
+        if (uPtrPtr9 == &globalPointer_LOOP_005446b0) {
+          uPtr6 = (uint8_t *)Unresolved_004AB599();
+          if (uPtr6 == (uint8_t *)0x0) {
             return (int32_t *)0x0;
           }
-          pointerValue8 = *(int32_t **)(unsignedPointer6 + 0x10);
-          *(char *)(pointerValue8 + 2) = (char)parameter1;
-          globalPointer_LOOP_005466d0 = unsignedPointer6;
-          *pointerValue8 = (int32_t)pointerValue8 + parameter1 + 8;
-          pointerValue8[1] = 0xf0 - parameter1;
-          *(uint32_t *)(unsignedPointer6 + 0x18) = *(int32_t *)(unsignedPointer6 + 0x18) - (parameter1 & 0xff);
-          return pointerValue8 + 0x40;
+          ptrVal8 = *(int32_t **)(uPtr6 + 0x10);
+          *(char *)(ptrVal8 + 2) = (char)arg1;
+          globalPointer_LOOP_005466d0 = uPtr6;
+          *ptrVal8 = (int32_t)ptrVal8 + arg1 + 8;
+          ptrVal8[1] = 0xf0 - arg1;
+          *(uint32_t *)(uPtr6 + 0x18) = *(int32_t *)(uPtr6 + 0x18) - (arg1 & 0xff);
+          return ptrVal8 + 0x40;
         }
       }
-      unsignedPointerPointer3 = (uint8_t **)unsignedPointerPointer9[3];
-      localValue_8 = 0;
-      pointerValue8 = (int32_t *)(unsignedPointerPointer9[4] + ((int32_t)unsignedPointerPointer3 + (-0x18 - (int32_t)unsignedPointerPointer9) >> 3) * 0x1000);
-      unsignedPointer6 = *unsignedPointerPointer3;
-      unsignedPointerPointer7 = unsignedPointerPointer3;
-      for (; (unsignedPointer6 == (uint8_t *)0xffffffff && (localValue_8 < 0x10)); localValue_8 = localValue_8 + 1) {
-        unsignedPointerPointer7 = unsignedPointerPointer7 + 2;
-        unsignedPointer6 = *unsignedPointerPointer7;
+      uPtrPtr3 = (uint8_t **)uPtrPtr9[3];
+      local_8 = 0;
+      ptrVal8 = (int32_t *)(uPtrPtr9[4] + ((int32_t)uPtrPtr3 + (-0x18 - (int32_t)uPtrPtr9) >> 3) * 0x1000);
+      uPtr6 = *uPtrPtr3;
+      uPtrPtr7 = uPtrPtr3;
+      for (; (uPtr6 == (uint8_t *)0xffffffff && (local_8 < 0x10)); local_8 = local_8 + 1) {
+        uPtrPtr7 = uPtrPtr7 + 2;
+        uPtr6 = *uPtrPtr7;
       }
-      pointerValue5 = VirtualAlloc(pointerValue8,localValue_8 << 0xc,0x1000,4);
-      if (pointerValue5 != pointerValue8) {
+      ptrVal5 = VirtualAlloc(ptrVal8,local_8 << 0xc,0x1000,4);
+      if (ptrVal5 != ptrVal8) {
         return (int32_t *)0x0;
       }
-      Unresolved_004ACD10(pointerValue8,localValue_8 << 0xc,0);
-      unsignedPointerPointer7 = unsignedPointerPointer3;
-      if (0 < localValue_8) {
-        pointerValue5 = pointerValue8 + 1;
+      Unresolved_004ACD10(ptrVal8,local_8 << 0xc,0);
+      uPtrPtr7 = uPtrPtr3;
+      if (0 < local_8) {
+        ptrVal5 = ptrVal8 + 1;
         do {
-          *(uint8_t *)(pointerValue5 + 0x3d) = 0xff;
-          pointerValue5[-1] = (int32_t)(pointerValue5 + 1);
-          *pointerValue5 = 0xf0;
-          *unsignedPointerPointer7 = (uint8_t *)0xf0;
-          unsignedPointerPointer7[1] = (uint8_t *)0xf1;
-          pointerValue5 = pointerValue5 + 0x400;
-          unsignedPointerPointer7 = unsignedPointerPointer7 + 2;
-          localValue_8 = localValue_8 + -1;
-        } while (localValue_8 != 0);
+          *(uint8_t *)(ptrVal5 + 0x3d) = 0xff;
+          ptrVal5[-1] = (int32_t)(ptrVal5 + 1);
+          *ptrVal5 = 0xf0;
+          *uPtrPtr7 = (uint8_t *)0xf0;
+          uPtrPtr7[1] = (uint8_t *)0xf1;
+          ptrVal5 = ptrVal5 + 0x400;
+          uPtrPtr7 = uPtrPtr7 + 2;
+          local_8 = local_8 + -1;
+        } while (local_8 != 0);
       }
-      for (; (unsignedPointerPointer7 < unsignedPointerPointer9 + 0x806 && (*unsignedPointerPointer7 != (uint8_t *)0xffffffff));
-          unsignedPointerPointer7 = unsignedPointerPointer7 + 2) {
+      for (; (uPtrPtr7 < uPtrPtr9 + 0x806 && (*uPtrPtr7 != (uint8_t *)0xffffffff));
+          uPtrPtr7 = uPtrPtr7 + 2) {
       }
-      globalPointer_LOOP_005466d0 = (uint8_t *)unsignedPointerPointer9;
-      unsignedPointerPointer9[3] = (uint8_t *)(-(uint32_t)(unsignedPointerPointer7 < unsignedPointerPointer9 + 0x806) & (uint32_t)unsignedPointerPointer7);
-      *(char *)(pointerValue8 + 2) = (char)parameter1;
-      unsignedPointerPointer9[2] = (uint8_t *)unsignedPointerPointer3;
-      *unsignedPointerPointer3 = *unsignedPointerPointer3 + -parameter1;
-      pointerValue8[1] = pointerValue8[1] - parameter1;
-      *pointerValue8 = (int32_t)pointerValue8 + parameter1 + 8;
-      return pointerValue8 + 0x40;
+      globalPointer_LOOP_005466d0 = (uint8_t *)uPtrPtr9;
+      uPtrPtr9[3] = (uint8_t *)(-(uint32_t)(uPtrPtr7 < uPtrPtr9 + 0x806) & (uint32_t)uPtrPtr7);
+      *(char *)(ptrVal8 + 2) = (char)arg1;
+      uPtrPtr9[2] = (uint8_t *)uPtrPtr3;
+      *uPtrPtr3 = *uPtrPtr3 + -arg1;
+      ptrVal8[1] = ptrVal8[1] - arg1;
+      *ptrVal8 = (int32_t)ptrVal8 + arg1 + 8;
+      return ptrVal8 + 0x40;
     }
   } while( true );
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ADA79
  * Module    : unknown
- * Signature : void Unresolved_004ADA79(uint32_t *parameter1,uint32_t *parameter2)
+ * Signature : void Unresolved_004ADA79(uint32_t *arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "unknown.h"
 
-void Unresolved_004ADA79(uint32_t *parameter1,uint32_t *parameter2)
+void Unresolved_004ADA79(uint32_t *arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = Unresolved_004ADA58(*parameter1,*parameter2,parameter1);
-  if (integerValue1 != 0) {
-    integerValue1 = Unresolved_004ADA58(parameter1[1],1,parameter1 + 1);
-    if (integerValue1 != 0) {
-      parameter1[2] = parameter1[2] + 1;
+  iVal1 = Unresolved_004ADA58(*arg1,*arg2,arg1);
+  if (iVal1 != 0) {
+    iVal1 = Unresolved_004ADA58(arg1[1],1,arg1 + 1);
+    if (iVal1 != 0) {
+      arg1[2] = arg1[2] + 1;
     }
   }
-  integerValue1 = Unresolved_004ADA58(parameter1[1],parameter2[1],parameter1 + 1);
-  if (integerValue1 != 0) {
-    parameter1[2] = parameter1[2] + 1;
+  iVal1 = Unresolved_004ADA58(arg1[1],arg2[1],arg1 + 1);
+  if (iVal1 != 0) {
+    arg1[2] = arg1[2] + 1;
   }
-  Unresolved_004ADA58(parameter1[2],parameter2[2],parameter1 + 2);
+  Unresolved_004ADA58(arg1[2],arg2[2],arg1 + 2);
   return;
 }

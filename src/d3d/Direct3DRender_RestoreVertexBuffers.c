@@ -17,51 +17,51 @@
 
 void Direct3DRender_RestoreVertexBuffers(void)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  int32_t *pointerValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  uint32_t *unsignedPointer7;
-  uint32_t *unsignedPointer8;
-  uint32_t *unsignedPointer9;
-  int32_t stackIntegerValue_8;
-  int32_t stackIntegerValue_4;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  int32_t *ptrVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  uint32_t *uPtr7;
+  uint32_t *uPtr8;
+  uint32_t *uPtr9;
+  int32_t stackI_8;
+  int32_t stackI_4;
 
-  stackIntegerValue_8 = 0;
+  stackI_8 = 0;
   if (0 < globalData_0072350c) {
-    unsignedPointer7 = &globalData_007ac0a0;
+    uPtr7 = &globalData_007ac0a0;
     do {
-      (**(CodePointer **)(*(int32_t *)*unsignedPointer7 + 8))((int32_t *)*unsignedPointer7);
-      pointerValue3 = globalData_005ca110;
-      *unsignedPointer7 = 0;
-      (**(CodePointer **)(*pointerValue3 + 0x14))(pointerValue3,unsignedPointer7 + 1,unsignedPointer7,0);
-      unsignedPointer1 = (uint32_t *)unsignedPointer7[6];
-      for (unsignedPointer2 = *(uint32_t **)unsignedPointer7[6]; unsignedPointer2 != (uint32_t *)0x0;
-          unsignedPointer2 = (uint32_t *)*unsignedPointer2) {
-        integerValue4 = (**(CodePointer **)(**(int32_t **)unsignedPointer1[4] + 0xc))(*(int32_t **)unsignedPointer1[4],0x20,&stackIntegerValue_4,0);
-        if (integerValue4 == 0) {
-          unsignedValue5 = (uint32_t)*(uint16_t *)((int32_t)unsignedPointer1 + 0xe) * unsignedPointer7[5];
-          unsignedPointer8 = (uint32_t *)unsignedPointer1[5];
-          unsignedPointer9 = (uint32_t *)((uint32_t)*(uint16_t *)(unsignedPointer1 + 3) * unsignedPointer7[5] + stackIntegerValue_4);
-          for (unsignedValue6 = unsignedValue5 >> 2; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-            *unsignedPointer9 = *unsignedPointer8;
-            unsignedPointer8 = unsignedPointer8 + 1;
-            unsignedPointer9 = unsignedPointer9 + 1;
+      (**(CodePointer **)(*(int32_t *)*uPtr7 + 8))((int32_t *)*uPtr7);
+      ptrVal3 = globalData_005ca110;
+      *uPtr7 = 0;
+      (**(CodePointer **)(*ptrVal3 + 0x14))(ptrVal3,uPtr7 + 1,uPtr7,0);
+      uPtr1 = (uint32_t *)uPtr7[6];
+      for (uPtr2 = *(uint32_t **)uPtr7[6]; uPtr2 != (uint32_t *)0x0;
+          uPtr2 = (uint32_t *)*uPtr2) {
+        iVal4 = (**(CodePointer **)(**(int32_t **)uPtr1[4] + 0xc))(*(int32_t **)uPtr1[4],0x20,&stackI_4,0);
+        if (iVal4 == 0) {
+          uVal5 = (uint32_t)*(uint16_t *)((int32_t)uPtr1 + 0xe) * uPtr7[5];
+          uPtr8 = (uint32_t *)uPtr1[5];
+          uPtr9 = (uint32_t *)((uint32_t)*(uint16_t *)(uPtr1 + 3) * uPtr7[5] + stackI_4);
+          for (uVal6 = uVal5 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
+            *uPtr9 = *uPtr8;
+            uPtr8 = uPtr8 + 1;
+            uPtr9 = uPtr9 + 1;
           }
-          for (unsignedValue5 = unsignedValue5 & 3; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-            *(uint8_t *)unsignedPointer9 = *(uint8_t *)unsignedPointer8;
-            unsignedPointer8 = (uint32_t *)((int32_t)unsignedPointer8 + 1);
-            unsignedPointer9 = (uint32_t *)((int32_t)unsignedPointer9 + 1);
+          for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
+            *(uint8_t *)uPtr9 = *(uint8_t *)uPtr8;
+            uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
+            uPtr9 = (uint32_t *)((int32_t)uPtr9 + 1);
           }
-          (**(CodePointer **)(**(int32_t **)unsignedPointer1[4] + 0x10))(*(int32_t **)unsignedPointer1[4]);
+          (**(CodePointer **)(**(int32_t **)uPtr1[4] + 0x10))(*(int32_t **)uPtr1[4]);
         }
-        unsignedPointer1 = unsignedPointer2;
+        uPtr1 = uPtr2;
       }
-      stackIntegerValue_8 = stackIntegerValue_8 + 1;
-      unsignedPointer7 = unsignedPointer7 + 9;
-    } while (stackIntegerValue_8 < globalData_0072350c);
+      stackI_8 = stackI_8 + 1;
+      uPtr7 = uPtr7 + 9;
+    } while (stackI_8 < globalData_0072350c);
   }
   return;
 }

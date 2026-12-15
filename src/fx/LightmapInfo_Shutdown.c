@@ -17,7 +17,7 @@
 
 void LightmapInfo_Shutdown(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   Lightmap_FreeBuffers();
   Mem_Free(globalData_00a83b28);
@@ -29,6 +29,6 @@ void LightmapInfo_Shutdown(void)
   Pool_Free(&globalData_00a83cf8);
   Pool_Free(&globalData_00a83a00);
   QTaskList_Free(globalData_00a83b3c);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f040) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f040) & 0xFFFFULL))));
   return;
 }

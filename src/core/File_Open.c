@@ -3,7 +3,7 @@
  *
  * Name      : File_Open
  * Module    : core
- * Signature : void File_Open(uint32_t parameter1,uint32_t parameter2)
+ * Signature : void File_Open(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "core.h"
 
-void File_Open(uint32_t parameter1,uint32_t parameter2)
+void File_Open(uint32_t arg1,uint32_t arg2)
 {
-  _fsopen(parameter1,parameter2,0x40);
+  _fsopen(arg1,arg2,0x40);
   return;
 }

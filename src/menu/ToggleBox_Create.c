@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Create
  * Module    : menu
- * Signature : void ToggleBox_Create(int32_t parameter1,uint32_t parameter2)
+ * Signature : void ToggleBox_Create(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "menu.h"
 
-void ToggleBox_Create(int32_t parameter1,uint32_t parameter2)
+void ToggleBox_Create(int32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
+  uint32_t uVal1;
+  uint32_t uVal2;
 
-  unsignedValue1 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue1 & 0xffff])(parameter1,parameter2);
-  unsignedValue2 = MenuWindow_GetType(0);
-  unsignedValue2 = Task_New(0,unsignedValue2);
-  *(uint32_t *)(parameter1 + 0x94) = unsignedValue2;
-  unsignedValue2 = MenuWindow_GetType(0);
-  unsignedValue2 = Task_New(0,unsignedValue2);
-  *(uint32_t *)(parameter1 + 0x98) = unsignedValue2;
-  *(uint32_t *)(*(int32_t *)(parameter1 + 0x94) + 0x44) = *(uint32_t *)(parameter1 + 0x44);
-  *(uint32_t *)(*(int32_t *)(parameter1 + 0x98) + 0x44) = *(uint32_t *)(parameter1 + 0x44);
-  *(uint8_t *)(parameter1 + 0x54) = 0;
-  *(uint32_t *)(*(int32_t *)(parameter1 + 0x98) + 0x40) = 0;
-  *(uint32_t *)(*(int32_t *)(parameter1 + 0x94) + 0x40) = 0;
-  *(uint32_t *)(*(int32_t *)(parameter1 + 0x98) + 0x3c) = 0;
-  *(uint32_t *)(*(int32_t *)(parameter1 + 0x94) + 0x3c) = 0;
-  *(uint32_t *)(parameter1 + 0xa4) = 1;
-  *(uint32_t *)(parameter1 + 0x28) = 0x32;
-  *(uint32_t *)(parameter1 + 0x2c) = 0xf;
-  *(uint32_t *)(parameter1 + 0x9c) = 0;
-  *(uint32_t *)(parameter1 + 0xa0) = 0;
-  *(uint32_t *)(parameter1 + 0x3c) = 1;
-  *(uint32_t *)(parameter1 + 0x40) = 1;
-  VarString_Init(parameter1 + 0xac);
-  VarString_Init(parameter1 + 0xfc);
-  *(uint8_t *)(parameter1 + 0xa8) = 0;
+  uVal1 = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[uVal1 & 0xffff])(arg1,arg2);
+  uVal2 = MenuWindow_GetType(0);
+  uVal2 = Task_New(0,uVal2);
+  *(uint32_t *)(arg1 + 0x94) = uVal2;
+  uVal2 = MenuWindow_GetType(0);
+  uVal2 = Task_New(0,uVal2);
+  *(uint32_t *)(arg1 + 0x98) = uVal2;
+  *(uint32_t *)(*(int32_t *)(arg1 + 0x94) + 0x44) = *(uint32_t *)(arg1 + 0x44);
+  *(uint32_t *)(*(int32_t *)(arg1 + 0x98) + 0x44) = *(uint32_t *)(arg1 + 0x44);
+  *(uint8_t *)(arg1 + 0x54) = 0;
+  *(uint32_t *)(*(int32_t *)(arg1 + 0x98) + 0x40) = 0;
+  *(uint32_t *)(*(int32_t *)(arg1 + 0x94) + 0x40) = 0;
+  *(uint32_t *)(*(int32_t *)(arg1 + 0x98) + 0x3c) = 0;
+  *(uint32_t *)(*(int32_t *)(arg1 + 0x94) + 0x3c) = 0;
+  *(uint32_t *)(arg1 + 0xa4) = 1;
+  *(uint32_t *)(arg1 + 0x28) = 0x32;
+  *(uint32_t *)(arg1 + 0x2c) = 0xf;
+  *(uint32_t *)(arg1 + 0x9c) = 0;
+  *(uint32_t *)(arg1 + 0xa0) = 0;
+  *(uint32_t *)(arg1 + 0x3c) = 1;
+  *(uint32_t *)(arg1 + 0x40) = 1;
+  VarString_Init(arg1 + 0xac);
+  VarString_Init(arg1 + 0xfc);
+  *(uint8_t *)(arg1 + 0xa8) = 0;
   return;
 }

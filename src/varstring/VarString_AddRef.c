@@ -3,7 +3,7 @@
  *
  * Name      : VarString_AddRef
  * Module    : varstring
- * Signature : void VarString_AddRef(int32_t parameter1,int32_t parameter2)
+ * Signature : void VarString_AddRef(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "varstring.h"
 
-void VarString_AddRef(int32_t parameter1,int32_t parameter2)
+void VarString_AddRef(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t *unsignedPointer3;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t *uPtr3;
 
-  integerValue1 = 0;
-  if (0 < *(int32_t *)(parameter1 + 0x4c)) {
-    unsignedPointer3 = (uint32_t *)(parameter1 + 0xc);
+  iVal1 = 0;
+  if (0 < *(int32_t *)(arg1 + 0x4c)) {
+    uPtr3 = (uint32_t *)(arg1 + 0xc);
     do {
-      if (*(int32_t *)*unsignedPointer3 == parameter2) {
+      if (*(int32_t *)*uPtr3 == arg2) {
         return;
       }
-      integerValue1 = integerValue1 + 1;
-      unsignedPointer3 = unsignedPointer3 + 1;
-    } while (integerValue1 < *(int32_t *)(parameter1 + 0x4c));
+      iVal1 = iVal1 + 1;
+      uPtr3 = uPtr3 + 1;
+    } while (iVal1 < *(int32_t *)(arg1 + 0x4c));
   }
-  unsignedValue2 = TaskRef_Add(parameter2);
-  *(uint32_t *)(parameter1 + 0xc + *(int32_t *)(parameter1 + 0x4c) * 4) = unsignedValue2;
-  *(int32_t *)(parameter1 + 0x4c) = *(int32_t *)(parameter1 + 0x4c) + 1;
+  uVal2 = TaskRef_Add(arg2);
+  *(uint32_t *)(arg1 + 0xc + *(int32_t *)(arg1 + 0x4c) * 4) = uVal2;
+  *(int32_t *)(arg1 + 0x4c) = *(int32_t *)(arg1 + 0x4c) + 1;
   return;
 }

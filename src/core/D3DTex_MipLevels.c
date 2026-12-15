@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_MipLevels
  * Module    : core
- * Signature : int32_t D3DTex_MipLevels(uint32_t parameter1,uint32_t parameter2)
+ * Signature : int32_t D3DTex_MipLevels(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "core.h"
 
-int32_t D3DTex_MipLevels(uint32_t parameter1,uint32_t parameter2)
+int32_t D3DTex_MipLevels(uint32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  if ((int32_t)parameter2 <= (int32_t)parameter1) {
-    parameter1 = parameter2;
+  if ((int32_t)arg2 <= (int32_t)arg1) {
+    arg1 = arg2;
   }
-  unsignedValue1 = 0x1f;
-  if (parameter1 != 0) {
-    for (; parameter1 >> unsignedValue1 == 0; unsignedValue1 = unsignedValue1 - 1) {
+  uVal1 = 0x1f;
+  if (arg1 != 0) {
+    for (; arg1 >> uVal1 == 0; uVal1 = uVal1 - 1) {
     }
   }
-  return (((int32_t)unsignedValue1 < 1) - 1 & unsignedValue1) + 1;
+  return (((int32_t)uVal1 < 1) - 1 & uVal1) + 1;
 }

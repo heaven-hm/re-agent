@@ -17,8 +17,8 @@
 
 bool AppContext_IsUSA(void)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = Unresolved_004A5980((char *)&globalData_005c8c20,(char *)&globalPointer_005382c8);
-  return integerValue1 == 0;
+  iVal1 = Unresolved_004A5980((char *)&globalData_005c8c20,(char *)&globalPointer_005382c8);
+  return iVal1 == 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjectives_Create
  * Module    : menu
- * Signature : void ComputerObjectives_Create(int32_t parameter1)
+ * Signature : void ComputerObjectives_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "menu.h"
 
-void ComputerObjectives_Create(int32_t parameter1)
+void ComputerObjectives_Create(int32_t arg1)
 {
-  float floatValue1;
-  float floatValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  int32_t integerValue7;
-  uint32_t unsignedValue8;
-  uint32_t *unsignedPointer9;
+  float fVal1;
+  float fVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
+  int32_t iVal7;
+  uint32_t uVal8;
+  uint32_t *uPtr9;
 
-  integerValue3 = ComputerRes_Get();
-  integerValue4 = Display_GetMode();
-  integerValue4 = *(int32_t *)(integerValue4 + 4);
-  integerValue5 = Display_GetMode();
-  integerValue5 = *(int32_t *)(integerValue5 + 8);
-  unsignedValue6 = MenuItemTask_New(parameter1);
-  ComputerMenu_SetPanel(unsignedValue6);
-  integerValue7 = Computer_IsMapEnabled();
-  if (integerValue7 != 0) {
-    unsignedValue8 = Resource_Load(&globalData_0053f6fc,0,1,ComputerObjectives_OnTab);
-    unsignedValue8 = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font3_fnt_0053b55c,unsignedValue8);
-    ComputerTextItem_New(unsignedValue6,1,0,0,0,0,0,(float)integerValue4 * 0.1,(float)integerValue5 * 0.80833334,unsignedValue8);
+  iVal3 = ComputerRes_Get();
+  iVal4 = Display_GetMode();
+  iVal4 = *(int32_t *)(iVal4 + 4);
+  iVal5 = Display_GetMode();
+  iVal5 = *(int32_t *)(iVal5 + 8);
+  uVal6 = MenuItemTask_New(arg1);
+  ComputerMenu_SetPanel(uVal6);
+  iVal7 = Computer_IsMapEnabled();
+  if (iVal7 != 0) {
+    uVal8 = Resource_Load(&globalData_0053f6fc,0,1,ComputerObjectives_OnTab);
+    uVal8 = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font3_fnt_0053b55c,uVal8);
+    ComputerTextItem_New(uVal6,1,0,0,0,0,0,(float)iVal4 * 0.1,(float)iVal5 * 0.80833334,uVal8);
   }
-  floatValue1 = (float)integerValue5;
-  floatValue2 = (float)integerValue4;
-  unsignedValue8 = Resource_Load(&globalData_0053f714,0,1,ComputerObjectives_OnTab);
-  unsignedValue8 = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font3_fnt_0053b55c,unsignedValue8);
-  ComputerTextItem_New(unsignedValue6,2,0,0,0,0,0,floatValue2 * 0.1,floatValue1 * 0.775,unsignedValue8);
-  integerValue4 = Computer_IsMapEnabled();
-  if (integerValue4 != 0) {
-    integerValue4 = 0;
-    unsignedPointer9 = (uint32_t *)(parameter1 + 0x20);
+  fVal1 = (float)iVal5;
+  fVal2 = (float)iVal4;
+  uVal8 = Resource_Load(&globalData_0053f714,0,1,ComputerObjectives_OnTab);
+  uVal8 = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font3_fnt_0053b55c,uVal8);
+  ComputerTextItem_New(uVal6,2,0,0,0,0,0,fVal2 * 0.1,fVal1 * 0.775,uVal8);
+  iVal4 = Computer_IsMapEnabled();
+  if (iVal4 != 0) {
+    iVal4 = 0;
+    uPtr9 = (uint32_t *)(arg1 + 0x20);
     do {
-      unsignedValue8 = ComputerButtonItem_New
-                        (unsignedValue6,integerValue4 + 3,0,0,0,0,0,floatValue2 * -0.125,floatValue1 * -0.16666667,0,0,
-                         &globalData_00567c74,integerValue3 + 0x2b8,integerValue3 + 0x2d0,integerValue3 + 0x2d0,
+      uVal8 = ComputerButtonItem_New
+                        (uVal6,iVal4 + 3,0,0,0,0,0,fVal2 * -0.125,fVal1 * -0.16666667,0,0,
+                         &globalData_00567c74,iVal3 + 0x2b8,iVal3 + 0x2d0,iVal3 + 0x2d0,
                          ComputerObjectives_OnSelect);
-      *unsignedPointer9 = unsignedValue8;
-      integerValue4 = integerValue4 + 1;
-      unsignedPointer9 = unsignedPointer9 + 1;
-    } while (integerValue4 < 6);
+      *uPtr9 = uVal8;
+      iVal4 = iVal4 + 1;
+      uPtr9 = uPtr9 + 1;
+    } while (iVal4 < 6);
   }
   return;
 }

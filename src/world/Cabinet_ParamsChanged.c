@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_ParamsChanged
  * Module    : world
- * Signature : void Cabinet_ParamsChanged(int32_t parameter1,char *parameter2)
+ * Signature : void Cabinet_ParamsChanged(int32_t arg1,char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,68 +15,68 @@
  */
 #include "world.h"
 
-void Cabinet_ParamsChanged(int32_t parameter1,char *parameter2)
+void Cabinet_ParamsChanged(int32_t arg1,char *arg2)
 {
-  float floatValue1;
-  int32_t *pointerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  uint32_t *unsignedPointer5;
-  long double floatValue6;
+  float fVal1;
+  int32_t *ptrVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  uint32_t *uPtr5;
+  long double fVal6;
 
-  unsignedValue3 = VirModel_Find(parameter1 + 0x10c);
-  RigidDynCubeObj_SetModel(parameter1,unsignedValue3);
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  uVal3 = VirModel_Find(arg1 + 0x10c);
+  RigidDynCubeObj_SetModel(arg1,uVal3);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
   DynCube_Move
-            (*(uint32_t *)(parameter1 + 0x68),parameter1,parameter1 + 0xf0,(float)(floatValue6 * (long double)floatValue1))
+            (*(uint32_t *)(arg1 + 0x68),arg1,arg1 + 0xf0,(float)(fVal6 * (long double)fVal1))
   ;
-  unsignedValue3 = DynCubeObj_GetPosition(parameter1);
-  Sector_MoveObject(*(uint32_t *)(parameter1 + 0x68),parameter1,unsignedValue3);
-  Matrix_SetRotZ(parameter1 + 0x70,*(uint32_t *)(parameter1 + 0x108));
-  if (*(int32_t *)(parameter1 + 0xe8) != 0) {
-    QTask_FindType(*(int32_t *)(parameter1 + 0xe8));
+  uVal3 = DynCubeObj_GetPosition(arg1);
+  Sector_MoveObject(*(uint32_t *)(arg1 + 0x68),arg1,uVal3);
+  Matrix_SetRotZ(arg1 + 0x70,*(uint32_t *)(arg1 + 0x108));
+  if (*(int32_t *)(arg1 + 0xe8) != 0) {
+    QTask_FindType(*(int32_t *)(arg1 + 0xe8));
   }
-  unsignedValue3 = MagicObjContainer_New(0,parameter1);
-  *(uint32_t *)(parameter1 + 0xe8) = unsignedValue3;
-  RigidDynCubeObj_CreateMagicObjs(unsignedValue3,parameter1,parameter1);
-  if ((((parameter2 == (char *)0x0) || (*parameter2 == '\0')) &&
-      (unsignedPointer5 = *(uint32_t **)(*(int32_t *)(parameter1 + 0xe8) + 8), *unsignedPointer5 != 0)) && (unsignedPointer5 != (uint32_t *)0x0))
+  uVal3 = MagicObjContainer_New(0,arg1);
+  *(uint32_t *)(arg1 + 0xe8) = uVal3;
+  RigidDynCubeObj_CreateMagicObjs(uVal3,arg1,arg1);
+  if ((((arg2 == (char *)0x0) || (*arg2 == '\0')) &&
+      (uPtr5 = *(uint32_t **)(*(int32_t *)(arg1 + 0xe8) + 8), *uPtr5 != 0)) && (uPtr5 != (uint32_t *)0x0))
   {
     do {
-      pointerValue2 = (int32_t *)*unsignedPointer5;
-      if (pointerValue2 == (int32_t *)0x0) {
-        unsignedValue4 = 0;
+      ptrVal2 = (int32_t *)*uPtr5;
+      if (ptrVal2 == (int32_t *)0x0) {
+        uVal4 = 0;
       }
       else {
-        unsignedValue4 = -(uint32_t)(*pointerValue2 != 0) & (uint32_t)pointerValue2;
+        uVal4 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue4;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal4;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      unsignedValue4 = Param_GetChangedEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer5[7]] != (CodePointer *)0x0)
+      uVal4 = Param_GetChangedEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr5[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer5[7]])(unsignedPointer5,0);
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr5[7]])(uPtr5,0);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      unsignedPointer5 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-    } while (unsignedPointer5 != (uint32_t *)0x0);
+      uPtr5 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+    } while (uPtr5 != (uint32_t *)0x0);
   }
   return;
 }

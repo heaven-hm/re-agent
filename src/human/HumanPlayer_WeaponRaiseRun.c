@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponRaiseRun
  * Module    : human
- * Signature : void HumanPlayer_WeaponRaiseRun(int32_t parameter1,int32_t parameter2)
+ * Signature : void HumanPlayer_WeaponRaiseRun(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "human.h"
 
-void HumanPlayer_WeaponRaiseRun(int32_t parameter1,int32_t parameter2)
+void HumanPlayer_WeaponRaiseRun(int32_t arg1,int32_t arg2)
 {
-  CodePointer *codePointer1;
-  uint32_t unsignedValue2;
-  char characterValue3;
+  CodePointer *cPtr1;
+  uint32_t uVal2;
+  char cVal3;
 
-  if (*(int32_t *)(parameter2 + 0xd4c) != -1) {
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 4;
-    codePointer1 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0x10);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer1;
-    (*codePointer1)(parameter1,parameter2);
+  if (*(int32_t *)(arg2 + 0xd4c) != -1) {
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 4;
+    cPtr1 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x10);
+    *(CodePointer **)(arg1 + 0x14) = cPtr1;
+    (*cPtr1)(arg1,arg2);
     return;
   }
-  characterValue3 = HumanView_WeaponAtTarget(*(uint32_t *)(parameter2 + 0x4ec));
-  if (characterValue3 != '\0') {
-    *(uint8_t *)(parameter2 + 0x4d0) = 1;
-    unsignedValue2 = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 1;
-    *(uint32_t *)(parameter1 + 0xc) = unsignedValue2;
-    codePointer1 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 4);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer1;
-    (*codePointer1)(parameter1,parameter2);
+  cVal3 = HumanView_WeaponAtTarget(*(uint32_t *)(arg2 + 0x4ec));
+  if (cVal3 != '\0') {
+    *(uint8_t *)(arg2 + 0x4d0) = 1;
+    uVal2 = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 1;
+    *(uint32_t *)(arg1 + 0xc) = uVal2;
+    cPtr1 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 4);
+    *(CodePointer **)(arg1 + 0x14) = cPtr1;
+    (*cPtr1)(arg1,arg2);
   }
   return;
 }

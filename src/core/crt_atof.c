@@ -3,7 +3,7 @@
  *
  * Name      : crt_atof
  * Module    : core
- * Signature : long double crt_atof(uint8_t *parameter1)
+ * Signature : long double crt_atof(uint8_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "core.h"
 
-long double crt_atof(uint8_t *parameter1)
+long double crt_atof(uint8_t *arg1)
 {
-  uint32_t unsignedValue1;
-  size_t shortValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
+  uint32_t uVal1;
+  size_t sVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
 
   while( true ) {
     if (globalData_0054427c < 2) {
-      unsignedValue1 = (uint8_t)globalPointer_globalData_00544070[(uint32_t)*parameter1 * 2] & 8;
+      uVal1 = (uint8_t)globalPointer_globalData_00544070[(uint32_t)*arg1 * 2] & 8;
     }
     else {
-      unsignedValue1 = Unresolved_004A7F2A(*parameter1,8);
+      uVal1 = Unresolved_004A7F2A(*arg1,8);
     }
-    if (unsignedValue1 == 0) break;
-    parameter1 = parameter1 + 1;
+    if (uVal1 == 0) break;
+    arg1 = arg1 + 1;
   }
-  unsignedValue5 = 0;
-  unsignedValue4 = 0;
-  shortValue2 = Unresolved_004AA730((char *)parameter1);
-  integerValue3 = crt_fltin(parameter1,shortValue2,unsignedValue4,unsignedValue5);
-  return (long double)*(double *)(integerValue3 + 0x10);
+  uVal5 = 0;
+  uVal4 = 0;
+  sVal2 = Unresolved_004AA730((char *)arg1);
+  iVal3 = crt_fltin(arg1,sVal2,uVal4,uVal5);
+  return (long double)*(double *)(iVal3 + 0x10);
 }

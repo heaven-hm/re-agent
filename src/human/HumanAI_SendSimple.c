@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_SendSimple
  * Module    : human
- * Signature : void HumanAI_SendSimple(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void HumanAI_SendSimple(uint32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "human.h"
 
-void HumanAI_SendSimple(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+void HumanAI_SendSimple(uint32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint32_t localValue_1c [2];
-  uint32_t localValue_14;
-  uint32_t localValue_c;
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  uint32_t local_1c [2];
+  uint32_t local_14;
+  uint32_t local_c;
+  uint32_t local_8;
+  uint32_t local_4;
 
-  localValue_1c[0] = parameter2;
-  localValue_4 = 0;
-  localValue_8 = 0;
-  localValue_c = 0;
-  localValue_14 = parameter3;
-  HumanAI_Send(parameter1,localValue_1c);
+  local_1c[0] = arg2;
+  local_4 = 0;
+  local_8 = 0;
+  local_c = 0;
+  local_14 = arg3;
+  HumanAI_Send(arg1,local_1c);
   return;
 }

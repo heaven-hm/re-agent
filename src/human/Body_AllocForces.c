@@ -3,7 +3,7 @@
  *
  * Name      : Body_AllocForces
  * Module    : human
- * Signature : void Body_AllocForces(int32_t parameter1,int32_t parameter2)
+ * Signature : void Body_AllocForces(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "human.h"
 
-void Body_AllocForces(int32_t parameter1,int32_t parameter2)
+void Body_AllocForces(int32_t arg1,int32_t arg2)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  *(int32_t *)(parameter1 + 0x58) = parameter2;
-  if (parameter2 < 1) {
-    *(uint32_t *)(parameter1 + 0x54) = 0;
+  *(int32_t *)(arg1 + 0x58) = arg2;
+  if (arg2 < 1) {
+    *(uint32_t *)(arg1 + 0x54) = 0;
     return;
   }
-  unsignedValue1 = Mem_Alloc(parameter2 * 0x18,4);
-  *(uint32_t *)(parameter1 + 0x54) = unsignedValue1;
+  uVal1 = Mem_Alloc(arg2 * 0x18,4);
+  *(uint32_t *)(arg1 + 0x54) = uVal1;
   return;
 }

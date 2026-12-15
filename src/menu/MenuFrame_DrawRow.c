@@ -3,7 +3,7 @@
  *
  * Name      : MenuFrame_DrawRow
  * Module    : menu
- * Signature : int32_t MenuFrame_DrawRow(int32_t parameter1,int32_t parameter2,int32_t parameter3,int32_t parameter4,int32_t parameter5,int32_t parameter6, int32_t parameter7,int32_t parameter8)
+ * Signature : int32_t MenuFrame_DrawRow(int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,int32_t arg5,int32_t arg6, int32_t arg7,int32_t arg8)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,62 +15,62 @@
  */
 #include "menu.h"
 
-int32_t MenuFrame_DrawRow(int32_t parameter1,int32_t parameter2,int32_t parameter3,int32_t parameter4,int32_t parameter5,int32_t parameter6, int32_t parameter7,int32_t parameter8)
+int32_t MenuFrame_DrawRow(int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,int32_t arg5,int32_t arg6, int32_t arg7,int32_t arg8)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t localValue_8;
-  int32_t localValue_4;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t local_8;
+  int32_t local_4;
 
-  integerValue3 = 0;
-  integerValue2 = 0;
-  localValue_4 = 0;
-  localValue_8 = 0;
-  if (*(int32_t *)(parameter1 + 0x94) != 0) {
-    integerValue3 = Sprite_Width(*(uint32_t *)(parameter1 + 0x94 + parameter5 * 4));
-    localValue_8 = Sprite_Height(*(uint32_t *)(parameter1 + 0x94 + parameter5 * 4));
+  iVal3 = 0;
+  iVal2 = 0;
+  local_4 = 0;
+  local_8 = 0;
+  if (*(int32_t *)(arg1 + 0x94) != 0) {
+    iVal3 = Sprite_Width(*(uint32_t *)(arg1 + 0x94 + arg5 * 4));
+    local_8 = Sprite_Height(*(uint32_t *)(arg1 + 0x94 + arg5 * 4));
   }
-  if (*(int32_t *)(parameter1 + 0x98) != 0) {
-    integerValue2 = Sprite_Width(*(uint32_t *)(parameter1 + 0x94 + parameter6 * 4));
-    integerValue1 = Sprite_Height(*(uint32_t *)(parameter1 + 0x94 + parameter6 * 4));
-    if (localValue_8 <= integerValue1) {
-      localValue_8 = Sprite_Height(*(uint32_t *)(parameter1 + 0x94 + parameter6 * 4));
+  if (*(int32_t *)(arg1 + 0x98) != 0) {
+    iVal2 = Sprite_Width(*(uint32_t *)(arg1 + 0x94 + arg6 * 4));
+    iVal1 = Sprite_Height(*(uint32_t *)(arg1 + 0x94 + arg6 * 4));
+    if (local_8 <= iVal1) {
+      local_8 = Sprite_Height(*(uint32_t *)(arg1 + 0x94 + arg6 * 4));
     }
   }
-  if (*(int32_t *)(parameter1 + 0x9c) != 0) {
-    localValue_4 = Sprite_Width(*(uint32_t *)(parameter1 + 0x94 + parameter7 * 4));
-    integerValue1 = Sprite_Height(*(uint32_t *)(parameter1 + 0x94 + parameter7 * 4));
-    if (localValue_8 <= integerValue1) {
-      localValue_8 = Sprite_Height(*(uint32_t *)(parameter1 + 0x94 + parameter7 * 4));
+  if (*(int32_t *)(arg1 + 0x9c) != 0) {
+    local_4 = Sprite_Width(*(uint32_t *)(arg1 + 0x94 + arg7 * 4));
+    iVal1 = Sprite_Height(*(uint32_t *)(arg1 + 0x94 + arg7 * 4));
+    if (local_8 <= iVal1) {
+      local_8 = Sprite_Height(*(uint32_t *)(arg1 + 0x94 + arg7 * 4));
     }
   }
-  if (parameter8 != 0) {
-    parameter3 = parameter3 - localValue_8;
+  if (arg8 != 0) {
+    arg3 = arg3 - local_8;
   }
-  if (integerValue3 != 0) {
-    Draw_Sprite(*(uint32_t *)(parameter1 + 0x94 + parameter5 * 4),(float)parameter2,(float)parameter3,
+  if (iVal3 != 0) {
+    Draw_Sprite(*(uint32_t *)(arg1 + 0x94 + arg5 * 4),(float)arg2,(float)arg3,
                 0x43000000,0x43000000,0x43000000,0,0,0);
-    parameter2 = parameter2 + integerValue3;
-    parameter4 = parameter4 - integerValue3;
+    arg2 = arg2 + iVal3;
+    arg4 = arg4 - iVal3;
   }
-  if (integerValue2 == 0) {
-    parameter2 = parameter2 + (parameter4 - localValue_4);
+  if (iVal2 == 0) {
+    arg2 = arg2 + (arg4 - local_4);
   }
   else {
-    integerValue3 = (parameter4 - localValue_4) / integerValue2;
-    if (0 < integerValue3) {
+    iVal3 = (arg4 - local_4) / iVal2;
+    if (0 < iVal3) {
       do {
-        Draw_Sprite(*(uint32_t *)(parameter1 + 0x94 + parameter6 * 4),(float)parameter2,(float)parameter3,
+        Draw_Sprite(*(uint32_t *)(arg1 + 0x94 + arg6 * 4),(float)arg2,(float)arg3,
                     0x43000000,0x43000000,0x43000000,0,0,0);
-        parameter2 = parameter2 + integerValue2;
-        integerValue3 = integerValue3 + -1;
-      } while (integerValue3 != 0);
+        arg2 = arg2 + iVal2;
+        iVal3 = iVal3 + -1;
+      } while (iVal3 != 0);
     }
   }
-  if (localValue_4 != 0) {
-    Draw_Sprite(*(uint32_t *)(parameter1 + 0x94 + parameter7 * 4),(float)parameter2,(float)parameter3,
+  if (local_4 != 0) {
+    Draw_Sprite(*(uint32_t *)(arg1 + 0x94 + arg7 * 4),(float)arg2,(float)arg3,
                 0x43000000,0x43000000,0x43000000,0,0,0);
   }
-  return localValue_8;
+  return local_8;
 }

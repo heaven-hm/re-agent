@@ -3,7 +3,7 @@
  *
  * Name      : Door_AddSymbols
  * Module    : world
- * Signature : void Door_AddSymbols(int32_t parameter1)
+ * Signature : void Door_AddSymbols(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "world.h"
 
-void Door_AddSymbols(int32_t parameter1)
+void Door_AddSymbols(int32_t arg1)
 {
-  uint8_t stackArray_c0 [64];
-  uint8_t stackArray_80 [128];
+  uint8_t stackArr_c0 [64];
+  uint8_t stackArr_80 [128];
 
-  if (*(char *)(parameter1 + 0x19e) == '\0') {
-    *(uint8_t *)(parameter1 + 0x19e) = 1;
-    Task_GetName(stackArray_c0,parameter1);
-    Game_DataSymbolLoad(stackArray_80,string_s_isLocked_0053c7d0,stackArray_c0);
-    Script_RegisterBool8(stackArray_80,parameter1 + 0x198);
-    Game_DataSymbolLoad(stackArray_80,string_s_isOpen_0053c7c4,stackArray_c0);
-    Script_RegisterBool8(stackArray_80,parameter1 + 0x199);
-    Game_DataSymbolLoad(stackArray_80,string_s_isClosed_0053c7b8,stackArray_c0);
-    Script_RegisterBool8(stackArray_80,parameter1 + 0x19a);
-    Game_DataSymbolLoad(stackArray_80,string_s_isLastClosed_0053c7a8,stackArray_c0);
-    Script_RegisterBool8(stackArray_80,parameter1 + 0x19c);
-    Game_DataSymbolLoad(stackArray_80,string_s_isLastOpen_0053c798,stackArray_c0);
-    Script_RegisterBool8(stackArray_80,parameter1 + 0x19b);
-    Game_DataSymbolLoad(stackArray_80,string_s_isPicked_0053c78c,stackArray_c0);
-    Script_RegisterBool8(stackArray_80,parameter1 + 0x19d);
-    Game_DataSymbolLoad(stackArray_80,string_s_nDoorOpenTicks_0053c778,stackArray_c0);
-    Script_RegisterInt2(stackArray_80,parameter1 + 0x298);
+  if (*(char *)(arg1 + 0x19e) == '\0') {
+    *(uint8_t *)(arg1 + 0x19e) = 1;
+    Task_GetName(stackArr_c0,arg1);
+    Game_DataSymbolLoad(stackArr_80,string_s_isLocked_0053c7d0,stackArr_c0);
+    Script_RegisterBool8(stackArr_80,arg1 + 0x198);
+    Game_DataSymbolLoad(stackArr_80,string_s_isOpen_0053c7c4,stackArr_c0);
+    Script_RegisterBool8(stackArr_80,arg1 + 0x199);
+    Game_DataSymbolLoad(stackArr_80,string_s_isClosed_0053c7b8,stackArr_c0);
+    Script_RegisterBool8(stackArr_80,arg1 + 0x19a);
+    Game_DataSymbolLoad(stackArr_80,string_s_isLastClosed_0053c7a8,stackArr_c0);
+    Script_RegisterBool8(stackArr_80,arg1 + 0x19c);
+    Game_DataSymbolLoad(stackArr_80,string_s_isLastOpen_0053c798,stackArr_c0);
+    Script_RegisterBool8(stackArr_80,arg1 + 0x19b);
+    Game_DataSymbolLoad(stackArr_80,string_s_isPicked_0053c78c,stackArr_c0);
+    Script_RegisterBool8(stackArr_80,arg1 + 0x19d);
+    Game_DataSymbolLoad(stackArr_80,string_s_nDoorOpenTicks_0053c778,stackArr_c0);
+    Script_RegisterInt2(stackArr_80,arg1 + 0x298);
   }
   return;
 }

@@ -17,18 +17,21 @@
 
 void GunShot_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint16_t extraOutVar02;
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  globalData_005be3ce = TaskType_New(string_GunShot_00540890,0xc38,unsignedValue1);
+  uVal1 = Task_GetRootType(0,0);
+  globalData_005be3ce = TaskType_New(string_GunShot_00540890,0xc38,uVal1);
   globalData_005be3cc = QTask_UnableToAllocateEven(0);
   QTask_RemoveEventCallback(globalData_005be3ce,0,GunShot_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),1,GunShot_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),2,GunShot_Delete);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),4,GunShot_Render);
-  unsignedValue1 = Weapon_GetFireEvent(GunShot_FireHandler);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),unsignedValue1);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),1,GunShot_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),2,GunShot_Delete);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),4,GunShot_Render);
+  uVal1 = Weapon_GetFireEvent(GunShot_FireHandler);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),uVal1);
   Script_RegisterConstant(string_TASKTYPE_GUNSHOT_0054087c,globalData_005be3ce);
   return;
 }

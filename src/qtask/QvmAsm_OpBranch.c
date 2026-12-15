@@ -3,7 +3,7 @@
  *
  * Name      : QvmAsm_OpBranch
  * Module    : qtask
- * Signature : void QvmAsm_OpBranch(uint32_t *parameter1,int32_t *parameter2,uint8_t parameter3)
+ * Signature : void QvmAsm_OpBranch(uint32_t *arg1,int32_t *arg2,uint8_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "qtask.h"
 
-void QvmAsm_OpBranch(uint32_t *parameter1,int32_t *parameter2,uint8_t parameter3)
+void QvmAsm_OpBranch(uint32_t *arg1,int32_t *arg2,uint8_t arg3)
 {
-  int32_t integerValue1;
-  uint8_t stackUnsignedValue_2cd;
-  int32_t stackIntegerValue_2cc;
-  uint8_t stackArray_2c8 [8];
-  uint8_t stackUnsignedValue_2c0;
-  uint8_t stackArray_2bf [699];
-  int32_t stackIntegerValue_4;
+  int32_t iVal1;
+  uint8_t stackU_2cd;
+  int32_t stackI_2cc;
+  uint8_t stackArr_2c8 [8];
+  uint8_t stackU_2c0;
+  uint8_t stackArr_2bf [699];
+  int32_t stackI_4;
 
-  integerValue1 = Asm_NextToken(stackArray_2c8,parameter2[6]);
-  if ((integerValue1 == 0) || ((stackIntegerValue_4 != 9 && (stackIntegerValue_4 != 0xc)))) {
-    parameter2[1] = 1;
+  iVal1 = Asm_NextToken(stackArr_2c8,arg2[6]);
+  if ((iVal1 == 0) || ((stackI_4 != 9 && (stackI_4 != 0xc)))) {
+    arg2[1] = 1;
     return;
   }
-  stackUnsignedValue_2cd = parameter3;
-  stackIntegerValue_2cc = 0;
-  if (stackIntegerValue_4 == 9) {
-    integerValue1 = Asm_AddLabelRef(parameter2,&stackUnsignedValue_2c0);
-    if (integerValue1 == 0) {
-      parameter2[1] = 1;
+  stackU_2cd = arg3;
+  stackI_2cc = 0;
+  if (stackI_4 == 9) {
+    iVal1 = Asm_AddLabelRef(arg2,&stackU_2c0);
+    if (iVal1 == 0) {
+      arg2[1] = 1;
     }
     else {
-      *(int32_t *)(integerValue1 + 8) = *parameter2 + 1;
-      *(int32_t *)(integerValue1 + 0xc) = *parameter2 + 5;
+      *(int32_t *)(iVal1 + 8) = *arg2 + 1;
+      *(int32_t *)(iVal1 + 0xc) = *arg2 + 5;
     }
   }
   else {
-    stackIntegerValue_2cc = QvmAsm_ParseHex(stackArray_2bf);
-    stackIntegerValue_2cc = stackIntegerValue_2cc + (-5 - *parameter2);
+    stackI_2cc = QvmAsm_ParseHex(stackArr_2bf);
+    stackI_2cc = stackI_2cc + (-5 - *arg2);
   }
-  *parameter1 = 5;
-  File_Write(parameter2[4],&stackUnsignedValue_2cd,1);
-  File_Write(parameter2[4],&stackIntegerValue_2cc,4);
+  *arg1 = 5;
+  File_Write(arg2[4],&stackU_2cd,1);
+  File_Write(arg2[4],&stackI_2cc,4);
   return;
 }

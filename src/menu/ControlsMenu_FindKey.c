@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_FindKey
  * Module    : menu
- * Signature : int32_t ControlsMenu_FindKey(uint32_t parameter1,uint32_t parameter2)
+ * Signature : int32_t ControlsMenu_FindKey(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "menu.h"
 
-int32_t ControlsMenu_FindKey(uint32_t parameter1,uint32_t parameter2)
+int32_t ControlsMenu_FindKey(uint32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
 
-  unsignedValue3 = parameter1 << 0x1e | parameter2;
-  integerValue1 = Config_GetKeyCount();
-  integerValue2 = 0;
-  if (0 < integerValue1) {
+  uVal3 = arg1 << 0x1e | arg2;
+  iVal1 = Config_GetKeyCount();
+  iVal2 = 0;
+  if (0 < iVal1) {
     do {
-      Config_GetKey(integerValue2,&parameter1,0);
-      if (parameter1 == unsignedValue3) break;
-      integerValue2 = integerValue2 + 1;
-    } while (integerValue2 < integerValue1);
+      Config_GetKey(iVal2,&arg1,0);
+      if (arg1 == uVal3) break;
+      iVal2 = iVal2 + 1;
+    } while (iVal2 < iVal1);
   }
-  if (integerValue2 == integerValue1) {
+  if (iVal2 == iVal1) {
     return -1;
   }
-  return integerValue2;
+  return iVal2;
 }

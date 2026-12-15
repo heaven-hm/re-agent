@@ -3,7 +3,7 @@
  *
  * Name      : Lightmaps_Free
  * Module    : fx
- * Signature : void Lightmaps_Free(int32_t parameter1)
+ * Signature : void Lightmaps_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "fx.h"
 
-void Lightmaps_Free(int32_t parameter1)
+void Lightmaps_Free(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
 
-  integerValue1 = parameter1;
-  if (*(int32_t *)(parameter1 + 0x38) != 0) {
-    integerValue2 = 0;
-    if (0 < *(int32_t *)(parameter1 + 0x2c)) {
-      parameter1 = 0;
+  iVal1 = arg1;
+  if (*(int32_t *)(arg1 + 0x38) != 0) {
+    iVal2 = 0;
+    if (0 < *(int32_t *)(arg1 + 0x2c)) {
+      arg1 = 0;
       do {
-        unsignedPointer4 = (uint32_t *)(parameter1 + *(int32_t *)(integerValue1 + 0x38));
-        Mem_Free(unsignedPointer4[6]);
-        unsignedPointer4[6] = 0;
-        Mem_Free(unsignedPointer4[5]);
-        unsignedPointer4[5] = 0;
-        Mem_Free(unsignedPointer4[1]);
-        unsignedPointer4[1] = 0;
-        Mem_Free(*unsignedPointer4);
-        *unsignedPointer4 = 0;
-        Mem_Free(unsignedPointer4[9]);
-        unsignedPointer4[9] = 0;
-        Mem_Free(unsignedPointer4[4]);
-        unsignedPointer4[4] = 0;
-        Mem_Free(unsignedPointer4[3]);
-        unsignedPointer4[3] = 0;
-        Mem_Free(unsignedPointer4[2]);
-        unsignedPointer4[2] = 0;
-        integerValue2 = integerValue2 + 1;
-        parameter1 = parameter1 + 0x28;
-      } while (integerValue2 < *(int32_t *)(integerValue1 + 0x2c));
+        uPtr4 = (uint32_t *)(arg1 + *(int32_t *)(iVal1 + 0x38));
+        Mem_Free(uPtr4[6]);
+        uPtr4[6] = 0;
+        Mem_Free(uPtr4[5]);
+        uPtr4[5] = 0;
+        Mem_Free(uPtr4[1]);
+        uPtr4[1] = 0;
+        Mem_Free(*uPtr4);
+        *uPtr4 = 0;
+        Mem_Free(uPtr4[9]);
+        uPtr4[9] = 0;
+        Mem_Free(uPtr4[4]);
+        uPtr4[4] = 0;
+        Mem_Free(uPtr4[3]);
+        uPtr4[3] = 0;
+        Mem_Free(uPtr4[2]);
+        uPtr4[2] = 0;
+        iVal2 = iVal2 + 1;
+        arg1 = arg1 + 0x28;
+      } while (iVal2 < *(int32_t *)(iVal1 + 0x2c));
     }
-    Mem_Free(*(uint32_t *)(integerValue1 + 0x38));
-    *(uint32_t *)(integerValue1 + 0x38) = 0;
+    Mem_Free(*(uint32_t *)(iVal1 + 0x38));
+    *(uint32_t *)(iVal1 + 0x38) = 0;
   }
-  integerValue2 = 0;
-  if (0 < *(int32_t *)(integerValue1 + 0x2c)) {
-    integerValue3 = integerValue1 + 0x3c;
+  iVal2 = 0;
+  if (0 < *(int32_t *)(iVal1 + 0x2c)) {
+    iVal3 = iVal1 + 0x3c;
     do {
-      LightmapTex_Free(integerValue3);
-      integerValue2 = integerValue2 + 1;
-      integerValue3 = integerValue3 + 0x2c;
-    } while (integerValue2 < *(int32_t *)(integerValue1 + 0x2c));
+      LightmapTex_Free(iVal3);
+      iVal2 = iVal2 + 1;
+      iVal3 = iVal3 + 0x2c;
+    } while (iVal2 < *(int32_t *)(iVal1 + 0x2c));
   }
-  if (*(int32_t *)(integerValue1 + 0x24) != 0) {
-    Resource_Flush(integerValue1);
+  if (*(int32_t *)(iVal1 + 0x24) != 0) {
+    Resource_Flush(iVal1);
     return;
   }
-  integerValue2 = 0;
-  if (0 < *(int32_t *)(integerValue1 + 0x2c)) {
-    unsignedPointer4 = (uint32_t *)(integerValue1 + 0x60);
+  iVal2 = 0;
+  if (0 < *(int32_t *)(iVal1 + 0x2c)) {
+    uPtr4 = (uint32_t *)(iVal1 + 0x60);
     do {
-      Mem_Free(*unsignedPointer4);
-      *unsignedPointer4 = 0;
-      integerValue2 = integerValue2 + 1;
-      unsignedPointer4 = unsignedPointer4 + 0xb;
-    } while (integerValue2 < *(int32_t *)(integerValue1 + 0x2c));
+      Mem_Free(*uPtr4);
+      *uPtr4 = 0;
+      iVal2 = iVal2 + 1;
+      uPtr4 = uPtr4 + 0xb;
+    } while (iVal2 < *(int32_t *)(iVal1 + 0x2c));
   }
-  Mem_Free(integerValue1);
+  Mem_Free(iVal1);
   return;
 }

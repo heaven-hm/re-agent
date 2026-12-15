@@ -3,7 +3,7 @@
  *
  * Name      : Display_Display
  * Module    : display
- * Signature : int32_t * Display_Display(uint32_t parameter1,uint32_t parameter2,int32_t parameter3,int32_t parameter4,int32_t parameter5)
+ * Signature : int32_t * Display_Display(uint32_t arg1,uint32_t arg2,int32_t arg3,int32_t arg4,int32_t arg5)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "display.h"
 
-int32_t * Display_Display(uint32_t parameter1,uint32_t parameter2,int32_t parameter3,int32_t parameter4,int32_t parameter5)
+int32_t * Display_Display(uint32_t arg1,uint32_t arg2,int32_t arg3,int32_t arg4,int32_t arg5)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
   HDC hdc;
-  int32_t *pointerValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  int32_t *pointerValue5;
-  uint32_t *unsignedPointer6;
-  uint32_t *unsignedPointer7;
-  bool byteValue8;
+  int32_t *ptrVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  int32_t *ptrVal5;
+  uint32_t *uPtr6;
+  uint32_t *uPtr7;
+  bool bVal8;
   int32_t *piStack_f8;
   int32_t *piStack_f4;
   int32_t *piStack_f0;
   int32_t *piStack_ec;
-  CodePointer *stackCodePointer_e8;
+  CodePointer *stackCPtr_e8;
   int32_t *piStack_e4;
   int32_t *piStack_e0;
   int32_t *piStack_dc;
-  uint32_t stackUnsignedValue_d8;
-  uint8_t stackArray_b2 [2];
+  uint32_t stackU_d8;
+  uint8_t stackArr_b2 [2];
   int32_t aiStack_b0 [4];
-  uint32_t localValue_a0 [5];
-  uint32_t localValue_8c;
-  uint32_t stackArray_84 [7];
-  uint32_t stackUnsignedValue_68;
-  uint32_t stackUnsignedValue_64;
-  uint32_t stackUnsignedValue_54;
-  uint32_t stackArray_50 [4];
-  uint32_t stackArray_40 [8];
-  uint32_t stackUnsignedValue_20;
-  uint32_t stackUnsignedValue_14;
+  uint32_t local_a0 [5];
+  uint32_t local_8c;
+  uint32_t stackArr_84 [7];
+  uint32_t stackU_68;
+  uint32_t stackU_64;
+  uint32_t stackU_54;
+  uint32_t stackArr_50 [4];
+  uint32_t stackArr_40 [8];
+  uint32_t stackU_20;
+  uint32_t stackU_14;
   int32_t *piStack_4;
 
-  if (parameter3 == -1) {
-    parameter3 = *(int32_t *)(parameter5 + 4);
+  if (arg3 == -1) {
+    arg3 = *(int32_t *)(arg5 + 4);
   }
-  if (parameter4 == -1) {
-    parameter4 = *(int32_t *)(parameter5 + 8);
+  if (arg4 == -1) {
+    arg4 = *(int32_t *)(arg5 + 8);
   }
-  integerValue1 = AppContext_IsFullscreen();
-  if (integerValue1 == 0) {
+  iVal1 = AppContext_IsFullscreen();
+  if (iVal1 == 0) {
     ShowCursor(1);
-    stackUnsignedValue_d8 = (uint32_t *)0x4942f1;
+    stackU_d8 = (uint32_t *)0x4942f1;
     hdc = CreateICA(string_Display_00543800,(LPCSTR)0x0,(LPCSTR)0x0,(DEVMODEA *)0x0);
     GetDeviceCaps(hdc,0xc);
     DeleteDC(hdc);
@@ -67,126 +67,126 @@ int32_t * Display_Display(uint32_t parameter1,uint32_t parameter2,int32_t parame
     ShowCursor(0);
     piStack_dc = globalData_005ca10c;
     piStack_e0 = (int32_t *)0x49432e;
-    stackUnsignedValue_d8 = (uint32_t *)parameter3;
-    pointerValue2 = (int32_t *)(**(CodePointer **)(*globalData_005ca10c + 0x54))();
-    if (pointerValue2 != (int32_t *)0x0) {
-      return pointerValue2;
+    stackU_d8 = (uint32_t *)arg3;
+    ptrVal2 = (int32_t *)(**(CodePointer **)(*globalData_005ca10c + 0x54))();
+    if (ptrVal2 != (int32_t *)0x0) {
+      return ptrVal2;
     }
   }
-  globalData_005ca044 = parameter4;
-  globalData_005ca0d8 = parameter3;
-  integerValue1 = AppContext_IsFullscreen();
-  integerValue3 = 0x1f;
-  if (integerValue1 == 0) {
-    unsignedPointer6 = localValue_a0;
-    for (; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-      *unsignedPointer6 = 0;
-      unsignedPointer6 = unsignedPointer6 + 1;
+  globalData_005ca044 = arg4;
+  globalData_005ca0d8 = arg3;
+  iVal1 = AppContext_IsFullscreen();
+  iVal3 = 0x1f;
+  if (iVal1 == 0) {
+    uPtr6 = local_a0;
+    for (; iVal3 != 0; iVal3 = iVal3 + -1) {
+      *uPtr6 = 0;
+      uPtr6 = uPtr6 + 1;
     }
-    localValue_a0[0] = 0x7c;
-    localValue_a0[1] = 1;
-    stackArray_40[2] = 0x80200;
-    stackUnsignedValue_d8 = (uint32_t *)0x494426;
-    pointerValue2 = (int32_t *)(**(CodePointer **)(*globalData_005ca10c + 0x18))();
-    if (pointerValue2 != (int32_t *)0x0) {
-      return pointerValue2;
+    local_a0[0] = 0x7c;
+    local_a0[1] = 1;
+    stackArr_40[2] = 0x80200;
+    stackU_d8 = (uint32_t *)0x494426;
+    ptrVal2 = (int32_t *)(**(CodePointer **)(*globalData_005ca10c + 0x18))();
+    if (ptrVal2 != (int32_t *)0x0) {
+      return ptrVal2;
     }
-    stackUnsignedValue_d8 = &stackUnsignedValue_68;
-    stackArray_50[2] = 0x82000;
-    stackUnsignedValue_68 = 0x20;
-    stackUnsignedValue_64 = 0x40;
+    stackU_d8 = &stackU_68;
+    stackArr_50[2] = 0x82000;
+    stackU_68 = 0x20;
+    stackU_64 = 0x40;
     piStack_dc = globalData_005ca0fc;
     piStack_e0 = (int32_t *)0x494474;
-    pointerValue2 = (int32_t *)(**(CodePointer **)(*globalData_005ca0fc + 0x54))();
-    if (pointerValue2 != (int32_t *)0x0) goto label_00494662;
-    stackCodePointer_e8 = (CodePointer *)(stackArray_b2 + -6);
+    ptrVal2 = (int32_t *)(**(CodePointer **)(*globalData_005ca0fc + 0x54))();
+    if (ptrVal2 != (int32_t *)0x0) goto label_00494662;
+    stackCPtr_e8 = (CodePointer *)(stackArr_b2 + -6);
     piStack_e4 = (int32_t *)&globalData_005ca100;
     piStack_ec = globalData_005ca10c;
     piStack_f0 = (int32_t *)0x494494;
-    piStack_e0 = pointerValue2;
-    pointerValue2 = (int32_t *)(**(CodePointer **)(*globalData_005ca10c + 0x18))();
-    if (pointerValue2 != (int32_t *)0x0) {
+    piStack_e0 = ptrVal2;
+    ptrVal2 = (int32_t *)(**(CodePointer **)(*globalData_005ca10c + 0x18))();
+    if (ptrVal2 != (int32_t *)0x0) {
       piStack_e4 = globalData_005ca0fc;
-      stackCodePointer_e8 = (CodePointer *)0x4944a5;
+      stackCPtr_e8 = (CodePointer *)0x4944a5;
       (**(CodePointer **)(*globalData_005ca0fc + 8))();
-      return pointerValue2;
+      return ptrVal2;
     }
   }
   else {
-    unsignedPointer6 = localValue_a0;
-    for (; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-      *unsignedPointer6 = 0;
-      unsignedPointer6 = unsignedPointer6 + 1;
+    uPtr6 = local_a0;
+    for (; iVal3 != 0; iVal3 = iVal3 + -1) {
+      *uPtr6 = 0;
+      uPtr6 = uPtr6 + 1;
     }
-    localValue_8c = *(uint32_t *)(parameter5 + 0xc);
-    localValue_a0[0] = 0x7c;
-    localValue_a0[1] = 0x21;
-    stackArray_40[2] = 0x82218;
-    stackUnsignedValue_d8 = (uint32_t *)0x494395;
-    pointerValue2 = (int32_t *)(**(CodePointer **)(*globalData_005ca10c + 0x18))();
-    if (pointerValue2 != (int32_t *)0x0) {
-      return pointerValue2;
+    local_8c = *(uint32_t *)(arg5 + 0xc);
+    local_a0[0] = 0x7c;
+    local_a0[1] = 0x21;
+    stackArr_40[2] = 0x82218;
+    stackU_d8 = (uint32_t *)0x494395;
+    ptrVal2 = (int32_t *)(**(CodePointer **)(*globalData_005ca10c + 0x18))();
+    if (ptrVal2 != (int32_t *)0x0) {
+      return ptrVal2;
     }
-    piStack_dc = (int32_t *)(stackArray_b2 + -0xe);
-    stackUnsignedValue_d8 = &globalData_005ca100;
+    piStack_dc = (int32_t *)(stackArr_b2 + -0xe);
+    stackU_d8 = &globalData_005ca100;
     piStack_e0 = globalData_005ca0fc;
     piStack_e4 = (int32_t *)0x4943ca;
-    pointerValue2 = (int32_t *)(**(CodePointer **)(*globalData_005ca0fc + 0x30))();
-    if (pointerValue2 != (int32_t *)0x0) {
+    ptrVal2 = (int32_t *)(**(CodePointer **)(*globalData_005ca0fc + 0x30))();
+    if (ptrVal2 != (int32_t *)0x0) {
       piStack_e4 = globalData_005ca0fc;
-      stackCodePointer_e8 = (CodePointer *)0x4943df;
+      stackCPtr_e8 = (CodePointer *)0x4943df;
       (**(CodePointer **)(*globalData_005ca0fc + 8))();
-      return pointerValue2;
+      return ptrVal2;
     }
   }
-  unsignedPointer6 = (uint32_t *)(stackArray_b2 + -10);
-  for (integerValue1 = 0x1f; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer6 = 0;
-    unsignedPointer6 = unsignedPointer6 + 1;
+  uPtr6 = (uint32_t *)(stackArr_b2 + -10);
+  for (iVal1 = 0x1f; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr6 = 0;
+    uPtr6 = uPtr6 + 1;
   }
-  integerValue1 = 4;
-  byteValue8 = true;
-  pointerValue2 = piStack_4;
-  pointerValue5 = &globalData_00534a10;
+  iVal1 = 4;
+  bVal8 = true;
+  ptrVal2 = piStack_4;
+  ptrVal5 = &globalData_00534a10;
   do {
-    if (integerValue1 == 0) break;
-    integerValue1 = integerValue1 + -1;
-    byteValue8 = *pointerValue2 == *pointerValue5;
-    pointerValue2 = pointerValue2 + 1;
-    pointerValue5 = pointerValue5 + 1;
-  } while (byteValue8);
-  if (byteValue8) {
+    if (iVal1 == 0) break;
+    iVal1 = iVal1 + -1;
+    bVal8 = *ptrVal2 == *ptrVal5;
+    ptrVal2 = ptrVal2 + 1;
+    ptrVal5 = ptrVal5 + 1;
+  } while (bVal8);
+  if (bVal8) {
 label_004944fd:
-    stackUnsignedValue_54 = 0x20800;
+    stackU_54 = 0x20800;
   }
   else {
-    integerValue1 = 4;
-    byteValue8 = true;
-    pointerValue2 = piStack_4;
-    pointerValue5 = &globalData_005349f0;
+    iVal1 = 4;
+    bVal8 = true;
+    ptrVal2 = piStack_4;
+    ptrVal5 = &globalData_005349f0;
     do {
-      if (integerValue1 == 0) break;
-      integerValue1 = integerValue1 + -1;
-      byteValue8 = *pointerValue2 == *pointerValue5;
-      pointerValue2 = pointerValue2 + 1;
-      pointerValue5 = pointerValue5 + 1;
-    } while (byteValue8);
-    stackUnsignedValue_54 = 0x24000;
-    if (byteValue8) goto label_004944fd;
+      if (iVal1 == 0) break;
+      iVal1 = iVal1 + -1;
+      bVal8 = *ptrVal2 == *ptrVal5;
+      ptrVal2 = ptrVal2 + 1;
+      ptrVal5 = ptrVal5 + 1;
+    } while (bVal8);
+    stackU_54 = 0x24000;
+    if (bVal8) goto label_004944fd;
   }
-  unsignedPointer6 = stackArray_40;
-  for (integerValue1 = 8; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer6 = 0;
-    unsignedPointer6 = unsignedPointer6 + 1;
+  uPtr6 = stackArr_40;
+  for (iVal1 = 8; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr6 = 0;
+    uPtr6 = uPtr6 + 1;
   }
-  stackUnsignedValue_20 = stackUnsignedValue_14;
-  piStack_e4 = stackArray_40;
-  stackCodePointer_e8 = Direct3D_FindZBufferCB;
+  stackU_20 = stackU_14;
+  piStack_e4 = stackArr_40;
+  stackCPtr_e8 = Direct3D_FindZBufferCB;
   piStack_ec = piStack_4;
   piStack_f0 = globalData_005ca110;
   piStack_f4 = (int32_t *)0x49455a;
-  pointerValue2 = (int32_t *)(**(CodePointer **)(*globalData_005ca110 + 0x18))();
-  if (stackArray_50[3] == 0) {
+  ptrVal2 = (int32_t *)(**(CodePointer **)(*globalData_005ca110 + 0x18))();
+  if (stackArr_50[3] == 0) {
     piStack_f4 = (int32_t *)string_Couldn_t_find_zbuffer_format_005437e0;
     piStack_f8 = (int32_t *)0x494571;
     Error_Show();
@@ -194,37 +194,37 @@ label_004944fd:
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  if (pointerValue2 != (int32_t *)0x0) {
+  if (ptrVal2 != (int32_t *)0x0) {
     piStack_f4 = globalData_005ca100;
     piStack_f8 = (int32_t *)0x494585;
     (**(CodePointer **)(*globalData_005ca100 + 8))();
     piStack_f8 = globalData_005ca0fc;
     (**(CodePointer **)(*globalData_005ca0fc + 8))();
-    return pointerValue2;
+    return ptrVal2;
   }
-  globalData_00bcada4 = (uint32_t)(stackArray_50[3] < 0x19);
+  globalData_00bcada4 = (uint32_t)(stackArr_50[3] < 0x19);
   piStack_f4 = (int32_t *)0x0;
-  unsignedPointer4 = stackArray_50;
-  unsignedPointer7 = stackArray_84;
-  for (integerValue1 = 8; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer7 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer7 = unsignedPointer7 + 1;
+  uPtr4 = stackArr_50;
+  uPtr7 = stackArr_84;
+  for (iVal1 = 8; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr7 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr7 = uPtr7 + 1;
   }
   piStack_f8 = (int32_t *)&globalData_005ca104;
-  pointerValue2 = (int32_t *)(**(CodePointer **)(*globalData_005ca10c + 0x18))(globalData_005ca10c,stackArray_b2 + -0x1a);
-  if (pointerValue2 != (int32_t *)0x0) {
+  ptrVal2 = (int32_t *)(**(CodePointer **)(*globalData_005ca10c + 0x18))(globalData_005ca10c,stackArr_b2 + -0x1a);
+  if (ptrVal2 != (int32_t *)0x0) {
     (**(CodePointer **)(*globalData_005ca100 + 8))(globalData_005ca100);
     (**(CodePointer **)(*globalData_005ca0fc + 8))(globalData_005ca0fc);
-    return pointerValue2;
+    return ptrVal2;
   }
-  pointerValue5 = globalData_005ca100;
-  pointerValue2 = (int32_t *)(**(CodePointer **)(*globalData_005ca100 + 0xc))(globalData_005ca100,globalData_005ca104);
-  if (pointerValue2 == (int32_t *)0x0) {
-    pointerValue2 = (int32_t *)(**(CodePointer **)(*globalData_005ca110 + 0x10))
+  ptrVal5 = globalData_005ca100;
+  ptrVal2 = (int32_t *)(**(CodePointer **)(*globalData_005ca100 + 0xc))(globalData_005ca100,globalData_005ca104);
+  if (ptrVal2 == (int32_t *)0x0) {
+    ptrVal2 = (int32_t *)(**(CodePointer **)(*globalData_005ca110 + 0x10))
                               (globalData_005ca110,piStack_4,globalData_005ca100,&piStack_f8);
-    globalData_005ca114 = pointerValue5;
-    if (pointerValue2 == (int32_t *)0x0) {
+    globalData_005ca114 = ptrVal5;
+    if (ptrVal2 == (int32_t *)0x0) {
       return (int32_t *)0x0;
     }
     (**(CodePointer **)(*globalData_005ca100 + 0x20))(globalData_005ca100,0,globalData_005ca104);
@@ -235,5 +235,5 @@ label_00494662:
   piStack_e0 = globalData_005ca0fc;
   piStack_e4 = (int32_t *)0x49466d;
   (**(CodePointer **)(*globalData_005ca0fc + 8))();
-  return pointerValue2;
+  return ptrVal2;
 }

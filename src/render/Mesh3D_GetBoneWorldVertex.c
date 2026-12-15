@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_GetBoneWorldVertex
  * Module    : render
- * Signature : void Mesh3D_GetBoneWorldVertex(uint32_t *parameter1)
+ * Signature : void Mesh3D_GetBoneWorldVertex(uint32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "render.h"
 
-void Mesh3D_GetBoneWorldVertex(uint32_t *parameter1)
+void Mesh3D_GetBoneWorldVertex(uint32_t *arg1)
 {
-  *parameter1 = 0;
-  parameter1[2] = 0;
-  parameter1[4] = 0;
-  parameter1[1] = 0;
-  parameter1[3] = 0;
-  parameter1[5] = 0;
+  *arg1 = 0;
+  arg1[2] = 0;
+  arg1[4] = 0;
+  arg1[1] = 0;
+  arg1[3] = 0;
+  arg1[5] = 0;
   return;
 }

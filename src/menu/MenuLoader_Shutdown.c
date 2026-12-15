@@ -17,10 +17,10 @@
 
 void MenuLoader_Shutdown(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   QTaskList_Free(globalData_0057baf4);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))));
   globalData_00539adc = 0x181;
   return;
 }

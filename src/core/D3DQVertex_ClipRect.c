@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_ClipRect
  * Module    : core
- * Signature : void D3DQVertex_ClipRect(uint32_t *parameter1)
+ * Signature : void D3DQVertex_ClipRect(uint32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,156 +15,156 @@
  */
 #include "core.h"
 
-void D3DQVertex_ClipRect(uint32_t *parameter1)
+void D3DQVertex_ClipRect(uint32_t *arg1)
 {
-  float floatValue1;
-  float floatValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  float *floatPointer5;
-  uint8_t **unsignedPointerPointer6;
-  float *floatPointer7;
+  float fVal1;
+  float fVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  float *fPtr5;
+  uint8_t **uPtrPtr6;
+  float *fPtr7;
   float afStack_1c0 [10];
   float afStack_198 [10];
   float afStack_170 [10];
-  uint32_t stackUnsignedValue_148;
-  CodePointer *stackCodePointer_144;
-  uint8_t **stackPointerPointer_140;
-  float localValue_120 [4];
-  float localValue_110;
-  float localValue_10c;
-  float localValue_108;
-  float localValue_104;
-  float localValue_100;
-  uint32_t localValue_fc;
-  float localValue_f8 [4];
-  float localValue_e8;
-  float localValue_e4;
-  float localValue_e0;
-  float localValue_dc;
-  float localValue_d8;
-  uint32_t localValue_d4;
-  float localValue_d0 [4];
-  float localValue_c0;
-  float localValue_bc;
-  float localValue_b8;
-  float localValue_b4;
-  float localValue_b0;
-  uint32_t localValue_ac;
-  float localValue_a8 [4];
-  float localValue_98;
-  float localValue_94;
-  float localValue_90;
-  float localValue_8c;
-  float localValue_88;
-  uint32_t localValue_84;
-  uint8_t *localValue_80 [5];
-  uint8_t localValue_6c [108];
+  uint32_t stackU_148;
+  CodePointer *stackCPtr_144;
+  uint8_t **stackUPtrPtr_140;
+  float local_120 [4];
+  float local_110;
+  float local_10c;
+  float local_108;
+  float local_104;
+  float local_100;
+  uint32_t local_fc;
+  float local_f8 [4];
+  float local_e8;
+  float local_e4;
+  float local_e0;
+  float local_dc;
+  float local_d8;
+  uint32_t local_d4;
+  float local_d0 [4];
+  float local_c0;
+  float local_bc;
+  float local_b8;
+  float local_b4;
+  float local_b0;
+  uint32_t local_ac;
+  float local_a8 [4];
+  float local_98;
+  float local_94;
+  float local_90;
+  float local_8c;
+  float local_88;
+  uint32_t local_84;
+  uint8_t *local_80 [5];
+  uint8_t local_6c [108];
 
-  unsignedPointer4 = parameter1;
-  unsignedPointerPointer6 = localValue_80;
-  for (integerValue3 = 5; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointerPointer6 = (uint8_t *)*unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointerPointer6 = unsignedPointerPointer6 + 1;
+  uPtr4 = arg1;
+  uPtrPtr6 = local_80;
+  for (iVal3 = 5; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtrPtr6 = (uint8_t *)*uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtrPtr6 = uPtrPtr6 + 1;
   }
-  localValue_80[3] = (uint8_t *)0x3;
-  localValue_80[4] = localValue_6c;
-  floatPointer5 = (float *)parameter1[4];
-  floatValue1 = globalData_00bcabd8 + 1.0;
-  floatValue2 = globalData_00bcabdc + 1.0;
-  localValue_fc = (((uint32_t)(floatValue2 < floatPointer5[1]) * 2 | (uint32_t)(floatValue1 < *floatPointer5)) << 1 |
-             (uint32_t)(floatPointer5[1] < globalData_00bcabd4)) << 1 | (uint32_t)(*floatPointer5 < globalData_00bcabd0);
-  localValue_d4 = (((uint32_t)(floatValue2 < floatPointer5[1]) * 2 | (uint32_t)(floatValue1 < floatPointer5[9])) << 1 |
-             (uint32_t)(floatPointer5[1] < globalData_00bcabd4)) << 1 | (uint32_t)(floatPointer5[9] < globalData_00bcabd0);
-  localValue_ac = (((uint32_t)(floatValue2 < floatPointer5[10]) * 2 | (uint32_t)(floatValue1 < *floatPointer5)) << 1 |
-             (uint32_t)(floatPointer5[10] < globalData_00bcabd4)) << 1 | (uint32_t)(*floatPointer5 < globalData_00bcabd0);
-  localValue_120[2] = 1.0 / floatPointer5[2];
-  localValue_120[0] = *floatPointer5;
-  localValue_f8[0] = floatPointer5[9];
-  localValue_84 = (((uint32_t)(floatValue2 < floatPointer5[10]) * 2 | (uint32_t)(floatValue1 < floatPointer5[9])) << 1 |
-             (uint32_t)(floatPointer5[10] < globalData_00bcabd4)) << 1 | (uint32_t)(floatPointer5[9] < globalData_00bcabd0);
-  localValue_120[1] = floatPointer5[1];
-  localValue_f8[1] = floatPointer5[1];
-  localValue_120[3] = localValue_120[2] * floatPointer5[3];
-  localValue_110 = localValue_120[2] * floatPointer5[4];
-  localValue_10c = localValue_120[2] * floatPointer5[5];
-  localValue_108 = localValue_120[2] * floatPointer5[6];
-  localValue_e4 = localValue_10c;
-  localValue_104 = localValue_120[2] * floatPointer5[7];
-  localValue_e0 = localValue_108;
-  localValue_100 = localValue_120[2] * floatPointer5[8];
-  localValue_dc = localValue_104;
-  localValue_d0[0] = *floatPointer5;
-  localValue_bc = localValue_10c;
-  localValue_f8[2] = localValue_120[2];
-  localValue_d8 = localValue_100;
-  localValue_b4 = localValue_104;
-  localValue_d0[1] = floatPointer5[10];
-  localValue_f8[3] = localValue_120[2] * floatPointer5[0xc];
-  localValue_a8[0] = floatPointer5[9];
-  localValue_e8 = localValue_120[2] * floatPointer5[4];
-  localValue_b8 = localValue_108;
-  localValue_d0[2] = localValue_120[2];
-  localValue_b0 = localValue_100;
-  localValue_d0[3] = localValue_120[2] * floatPointer5[3];
-  localValue_a8[1] = floatPointer5[10];
-  localValue_a8[3] = localValue_120[2] * floatPointer5[0xc];
-  localValue_c0 = localValue_120[2] * floatPointer5[0xd];
-  localValue_a8[2] = localValue_120[2];
-  localValue_98 = localValue_120[2] * floatPointer5[0xd];
-  localValue_90 = localValue_108;
-  stackPointerPointer_140 = localValue_80;
-  localValue_8c = localValue_104;
-  stackCodePointer_144 = D3DQVertex_EmitTriangle;
-  stackUnsignedValue_148 = globalData_00bcadc0;
-  localValue_94 = localValue_10c;
-  localValue_88 = localValue_100;
-  floatPointer5 = localValue_d0;
-  floatPointer7 = afStack_170;
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *floatPointer7 = *floatPointer5;
-    floatPointer5 = floatPointer5 + 1;
-    floatPointer7 = floatPointer7 + 1;
+  local_80[3] = (uint8_t *)0x3;
+  local_80[4] = local_6c;
+  fPtr5 = (float *)arg1[4];
+  fVal1 = globalData_00bcabd8 + 1.0;
+  fVal2 = globalData_00bcabdc + 1.0;
+  local_fc = (((uint32_t)(fVal2 < fPtr5[1]) * 2 | (uint32_t)(fVal1 < *fPtr5)) << 1 |
+             (uint32_t)(fPtr5[1] < globalData_00bcabd4)) << 1 | (uint32_t)(*fPtr5 < globalData_00bcabd0);
+  local_d4 = (((uint32_t)(fVal2 < fPtr5[1]) * 2 | (uint32_t)(fVal1 < fPtr5[9])) << 1 |
+             (uint32_t)(fPtr5[1] < globalData_00bcabd4)) << 1 | (uint32_t)(fPtr5[9] < globalData_00bcabd0);
+  local_ac = (((uint32_t)(fVal2 < fPtr5[10]) * 2 | (uint32_t)(fVal1 < *fPtr5)) << 1 |
+             (uint32_t)(fPtr5[10] < globalData_00bcabd4)) << 1 | (uint32_t)(*fPtr5 < globalData_00bcabd0);
+  local_120[2] = 1.0 / fPtr5[2];
+  local_120[0] = *fPtr5;
+  local_f8[0] = fPtr5[9];
+  local_84 = (((uint32_t)(fVal2 < fPtr5[10]) * 2 | (uint32_t)(fVal1 < fPtr5[9])) << 1 |
+             (uint32_t)(fPtr5[10] < globalData_00bcabd4)) << 1 | (uint32_t)(fPtr5[9] < globalData_00bcabd0);
+  local_120[1] = fPtr5[1];
+  local_f8[1] = fPtr5[1];
+  local_120[3] = local_120[2] * fPtr5[3];
+  local_110 = local_120[2] * fPtr5[4];
+  local_10c = local_120[2] * fPtr5[5];
+  local_108 = local_120[2] * fPtr5[6];
+  local_e4 = local_10c;
+  local_104 = local_120[2] * fPtr5[7];
+  local_e0 = local_108;
+  local_100 = local_120[2] * fPtr5[8];
+  local_dc = local_104;
+  local_d0[0] = *fPtr5;
+  local_bc = local_10c;
+  local_f8[2] = local_120[2];
+  local_d8 = local_100;
+  local_b4 = local_104;
+  local_d0[1] = fPtr5[10];
+  local_f8[3] = local_120[2] * fPtr5[0xc];
+  local_a8[0] = fPtr5[9];
+  local_e8 = local_120[2] * fPtr5[4];
+  local_b8 = local_108;
+  local_d0[2] = local_120[2];
+  local_b0 = local_100;
+  local_d0[3] = local_120[2] * fPtr5[3];
+  local_a8[1] = fPtr5[10];
+  local_a8[3] = local_120[2] * fPtr5[0xc];
+  local_c0 = local_120[2] * fPtr5[0xd];
+  local_a8[2] = local_120[2];
+  local_98 = local_120[2] * fPtr5[0xd];
+  local_90 = local_108;
+  stackUPtrPtr_140 = local_80;
+  local_8c = local_104;
+  stackCPtr_144 = D3DQVertex_EmitTriangle;
+  stackU_148 = globalData_00bcadc0;
+  local_94 = local_10c;
+  local_88 = local_100;
+  fPtr5 = local_d0;
+  fPtr7 = afStack_170;
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *fPtr7 = *fPtr5;
+    fPtr5 = fPtr5 + 1;
+    fPtr7 = fPtr7 + 1;
   }
-  floatPointer5 = localValue_f8;
-  floatPointer7 = afStack_198;
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *floatPointer7 = *floatPointer5;
-    floatPointer5 = floatPointer5 + 1;
-    floatPointer7 = floatPointer7 + 1;
+  fPtr5 = local_f8;
+  fPtr7 = afStack_198;
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *fPtr7 = *fPtr5;
+    fPtr5 = fPtr5 + 1;
+    fPtr7 = fPtr7 + 1;
   }
-  floatPointer5 = localValue_120;
-  floatPointer7 = afStack_1c0;
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *floatPointer7 = *floatPointer5;
-    floatPointer5 = floatPointer5 + 1;
-    floatPointer7 = floatPointer7 + 1;
+  fPtr5 = local_120;
+  fPtr7 = afStack_1c0;
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *fPtr7 = *fPtr5;
+    fPtr5 = fPtr5 + 1;
+    fPtr7 = fPtr7 + 1;
   }
   QVertex_ClipTriangle();
-  stackPointerPointer_140 = localValue_80;
-  stackCodePointer_144 = D3DQVertex_EmitTriangle;
-  stackUnsignedValue_148 = globalData_00bcadc0;
-  floatPointer5 = localValue_a8;
-  floatPointer7 = afStack_170;
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *floatPointer7 = *floatPointer5;
-    floatPointer5 = floatPointer5 + 1;
-    floatPointer7 = floatPointer7 + 1;
+  stackUPtrPtr_140 = local_80;
+  stackCPtr_144 = D3DQVertex_EmitTriangle;
+  stackU_148 = globalData_00bcadc0;
+  fPtr5 = local_a8;
+  fPtr7 = afStack_170;
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *fPtr7 = *fPtr5;
+    fPtr5 = fPtr5 + 1;
+    fPtr7 = fPtr7 + 1;
   }
-  floatPointer5 = localValue_d0;
-  floatPointer7 = afStack_198;
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *floatPointer7 = *floatPointer5;
-    floatPointer5 = floatPointer5 + 1;
-    floatPointer7 = floatPointer7 + 1;
+  fPtr5 = local_d0;
+  fPtr7 = afStack_198;
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *fPtr7 = *fPtr5;
+    fPtr5 = fPtr5 + 1;
+    fPtr7 = fPtr7 + 1;
   }
-  floatPointer5 = localValue_f8;
-  floatPointer7 = afStack_1c0;
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *floatPointer7 = *floatPointer5;
-    floatPointer5 = floatPointer5 + 1;
-    floatPointer7 = floatPointer7 + 1;
+  fPtr5 = local_f8;
+  fPtr7 = afStack_1c0;
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *fPtr7 = *fPtr5;
+    fPtr5 = fPtr5 + 1;
+    fPtr7 = fPtr7 + 1;
   }
   QVertex_ClipTriangle();
   return;

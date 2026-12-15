@@ -17,14 +17,14 @@
 
 void Flow_PauseEnd(void)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
+  int32_t *ptrVal1;
+  int32_t iVal2;
 
   globalData_00567c80 = globalData_00567c80 + -1;
   if (globalData_00567c80 == 0) {
-    pointerValue1 = (int32_t *)(globalData_00567c8c + 0x50);
-    integerValue2 = Timer_GetMs();
-    *pointerValue1 = *pointerValue1 + (integerValue2 - globalData_00567c78);
+    ptrVal1 = (int32_t *)(globalData_00567c8c + 0x50);
+    iVal2 = Timer_GetMs();
+    *ptrVal1 = *ptrVal1 + (iVal2 - globalData_00567c78);
     globalData_00567c78 = 0;
   }
   return;

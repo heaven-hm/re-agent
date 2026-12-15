@@ -3,7 +3,7 @@
  *
  * Name      : MenuItem_FindFirst
  * Module    : menu
- * Signature : uint32_t MenuItem_FindFirst(uint32_t parameter1)
+ * Signature : uint32_t MenuItem_FindFirst(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "menu.h"
 
-uint32_t MenuItem_FindFirst(uint32_t parameter1)
+uint32_t MenuItem_FindFirst(uint32_t arg1)
 {
-  uint32_t localValue_c;
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  uint32_t local_c;
+  uint32_t local_8;
+  uint32_t local_4;
 
-  localValue_c = 0;
-  localValue_8 = 0;
-  localValue_4 = 0;
-  MenuItem_ForEach(parameter1,MenuItem_MatchFirst,&localValue_c);
-  return localValue_8;
+  local_c = 0;
+  local_8 = 0;
+  local_4 = 0;
+  MenuItem_ForEach(arg1,MenuItem_MatchFirst,&local_c);
+  return local_8;
 }

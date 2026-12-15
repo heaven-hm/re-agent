@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponLowerRun
  * Module    : human
- * Signature : void HumanPlayer_WeaponLowerRun(int32_t parameter1,int32_t parameter2)
+ * Signature : void HumanPlayer_WeaponLowerRun(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "human.h"
 
-void HumanPlayer_WeaponLowerRun(int32_t parameter1,int32_t parameter2)
+void HumanPlayer_WeaponLowerRun(int32_t arg1,int32_t arg2)
 {
-  char characterValue1;
-  int32_t integerValue2;
+  char cVal1;
+  int32_t iVal2;
 
-  characterValue1 = HumanView_WeaponAtTarget(*(uint32_t *)(parameter2 + 0x4ec));
-  if (characterValue1 != '\0') {
-    integerValue2 = Task_FindWeapon(parameter2,*(uint32_t *)(parameter2 + 0xd4c));
-    if (integerValue2 != 0) {
-      WeaponSlots_Set(parameter2 + 0x4c4,0,integerValue2);
+  cVal1 = HumanView_WeaponAtTarget(*(uint32_t *)(arg2 + 0x4ec));
+  if (cVal1 != '\0') {
+    iVal2 = Task_FindWeapon(arg2,*(uint32_t *)(arg2 + 0xd4c));
+    if (iVal2 != 0) {
+      WeaponSlots_Set(arg2 + 0x4c4,0,iVal2);
     }
-    *(uint32_t *)(parameter2 + 0xd4c) = 0xffffffff;
-    HumanPlayer_SetWeaponAnim(parameter2,10);
-    HumanView_SetWeaponTarget(*(uint32_t *)(parameter2 + 0x4ec),0,0,0x3d6e4bae,0x3d082b3f);
-    *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_WeaponRaiseRun;
+    *(uint32_t *)(arg2 + 0xd4c) = 0xffffffff;
+    HumanPlayer_SetWeaponAnim(arg2,10);
+    HumanView_SetWeaponTarget(*(uint32_t *)(arg2 + 0x4ec),0,0,0x3d6e4bae,0x3d082b3f);
+    *(CodePointer **)(arg1 + 0x14) = HumanPlayer_WeaponRaiseRun;
   }
   return;
 }

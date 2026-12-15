@@ -3,7 +3,7 @@
  *
  * Name      : QVertex_DrawLine
  * Module    : render
- * Signature : void QVertex_DrawLine(float parameter1,float parameter2,uint32_t parameter3,float parameter4,float parameter5, uint32_t parameter6,float parameter7,float parameter8,float parameter9,float parameter10, float parameter11,float parameter12,uint32_t parameter13,uint32_t parameter14, uint32_t parameter15)
+ * Signature : void QVertex_DrawLine(float arg1,float arg2,uint32_t arg3,float arg4,float arg5, uint32_t arg6,float arg7,float arg8,float arg9,float arg10, float arg11,float arg12,uint32_t arg13,uint32_t arg14, uint32_t arg15)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,57 +15,57 @@
  */
 #include "render.h"
 
-void QVertex_DrawLine(float parameter1,float parameter2,uint32_t parameter3,float parameter4,float parameter5, uint32_t parameter6,float parameter7,float parameter8,float parameter9,float parameter10, float parameter11,float parameter12,uint32_t parameter13,uint32_t parameter14, uint32_t parameter15)
+void QVertex_DrawLine(float arg1,float arg2,uint32_t arg3,float arg4,float arg5, uint32_t arg6,float arg7,float arg8,float arg9,float arg10, float arg11,float arg12,uint32_t arg13,uint32_t arg14, uint32_t arg15)
 {
-  uint32_t localValue_5c;
-  uint32_t localValue_58;
-  uint32_t localValue_54;
-  uint32_t localValue_50;
-  float *localValue_4c;
-  float localValue_48;
-  float localValue_44;
-  uint32_t localValue_40;
-  uint32_t localValue_3c;
-  uint32_t localValue_38;
-  uint32_t localValue_34;
-  float localValue_30;
-  float localValue_2c;
-  float localValue_28;
-  float localValue_24;
-  float localValue_20;
-  uint32_t localValue_1c;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  float localValue_c;
-  float localValue_8;
-  float localValue_4;
+  uint32_t local_5c;
+  uint32_t local_58;
+  uint32_t local_54;
+  uint32_t local_50;
+  float *local_4c;
+  float local_48;
+  float local_44;
+  uint32_t local_40;
+  uint32_t local_3c;
+  uint32_t local_38;
+  uint32_t local_34;
+  float local_30;
+  float local_2c;
+  float local_28;
+  float local_24;
+  float local_20;
+  uint32_t local_1c;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  float local_c;
+  float local_8;
+  float local_4;
 
-  localValue_30 = parameter7 * 0.0078125;
-  localValue_34 = parameter13;
-  localValue_40 = parameter3;
-  localValue_2c = parameter8 * 0.0078125;
-  localValue_10 = parameter13;
-  localValue_1c = parameter6;
-  localValue_4c = &localValue_48;
-  localValue_58 = parameter14;
-  localValue_28 = parameter9 * 0.0078125;
-  localValue_54 = parameter15;
-  localValue_48 = parameter1 - 0.5;
-  localValue_3c = 0;
-  localValue_38 = 0;
-  localValue_18 = 0;
-  localValue_14 = 0;
-  localValue_5c = 1;
-  localValue_50 = 2;
-  localValue_44 = parameter2 - 0.5;
+  local_30 = arg7 * 0.0078125;
+  local_34 = arg13;
+  local_40 = arg3;
+  local_2c = arg8 * 0.0078125;
+  local_10 = arg13;
+  local_1c = arg6;
+  local_4c = &local_48;
+  local_58 = arg14;
+  local_28 = arg9 * 0.0078125;
+  local_54 = arg15;
+  local_48 = arg1 - 0.5;
+  local_3c = 0;
+  local_38 = 0;
+  local_18 = 0;
+  local_14 = 0;
+  local_5c = 1;
+  local_50 = 2;
+  local_44 = arg2 - 0.5;
   globalData_00a84a50 = 0;
   globalData_00a84a58 = 0;
-  localValue_c = parameter10 * 0.0078125;
-  localValue_8 = parameter11 * 0.0078125;
-  localValue_4 = parameter12 * 0.0078125;
-  localValue_24 = parameter4 - 0.5;
-  localValue_20 = parameter5 - 0.5;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&localValue_5c);
+  local_c = arg10 * 0.0078125;
+  local_8 = arg11 * 0.0078125;
+  local_4 = arg12 * 0.0078125;
+  local_24 = arg4 - 0.5;
+  local_20 = arg5 - 0.5;
+  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_5c);
   return;
 }

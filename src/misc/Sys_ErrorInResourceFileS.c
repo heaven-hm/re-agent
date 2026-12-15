@@ -3,7 +3,7 @@
  *
  * Name      : Sys_ErrorInResourceFileS
  * Module    : misc
- * Signature : uint32_t Sys_ErrorInResourceFileS(uint32_t parameter1,int32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+ * Signature : uint32_t Sys_ErrorInResourceFileS(uint32_t arg1,int32_t arg2,uint32_t arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 0.7, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,87 +15,87 @@
  */
 #include "misc.h"
 
-uint32_t Sys_ErrorInResourceFileS(uint32_t parameter1,int32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+uint32_t Sys_ErrorInResourceFileS(uint32_t arg1,int32_t arg2,uint32_t arg3,uint32_t arg4)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  uint32_t localValue_c;
-  uint8_t localValue_8 [4];
-  int32_t localValue_4;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  uint32_t local_c;
+  uint8_t local_8 [4];
+  int32_t local_4;
 
-  integerValue1 = Chunk_FirstChild(parameter3);
+  iVal1 = Chunk_FirstChild(arg3);
   do {
-    if (integerValue1 == 0) {
+    if (iVal1 == 0) {
       return 1;
     }
-    integerValue2 = Chunk_Id(integerValue1);
-    if (integerValue2 == 0x454d414e) {
-      unsignedValue3 = Chunk_Data(integerValue1,parameter3);
-      integerValue1 = Chunk_Next(integerValue1);
-      if (integerValue1 == 0) {
+    iVal2 = Chunk_Id(iVal1);
+    if (iVal2 == 0x454d414e) {
+      uVal3 = Chunk_Data(iVal1,arg3);
+      iVal1 = Chunk_Next(iVal1);
+      if (iVal1 == 0) {
 label_004b636b:
-        Error_Show(string_Error_in_resource_file_s_005470fc,parameter1);
+        Error_Show(string_Error_in_resource_file_s_005470fc,arg1);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
-      unsignedValue6 = 0;
-      integerValue2 = Chunk_Next(integerValue1);
-      localValue_4 = integerValue2;
-      if (((integerValue2 != 0) && (integerValue4 = Chunk_Id(integerValue2), integerValue4 == 0x46464c49)) &&
-         (integerValue4 = Chunk_FormType(integerValue2), integerValue4 == 0x47554244)) {
-        for (integerValue2 = Chunk_FirstChild(integerValue2); integerValue2 != 0; integerValue2 = Chunk_Next(integerValue2)) {
-          integerValue4 = Chunk_Id(integerValue2);
-          if (integerValue4 == 0x52545343) {
-            unsignedValue6 = Chunk_Data(integerValue2,localValue_4);
+      uVal6 = 0;
+      iVal2 = Chunk_Next(iVal1);
+      local_4 = iVal2;
+      if (((iVal2 != 0) && (iVal4 = Chunk_Id(iVal2), iVal4 == 0x46464c49)) &&
+         (iVal4 = Chunk_FormType(iVal2), iVal4 == 0x47554244)) {
+        for (iVal2 = Chunk_FirstChild(iVal2); iVal2 != 0; iVal2 = Chunk_Next(iVal2)) {
+          iVal4 = Chunk_Id(iVal2);
+          if (iVal4 == 0x52545343) {
+            uVal6 = Chunk_Data(iVal2,local_4);
           }
         }
       }
-      integerValue2 = Chunk_Id(integerValue1);
-      if (integerValue2 == 0x59444f42) {
-        Chunk_GetInfo(&localValue_c,localValue_8);
-        unsignedValue5 = Chunk_Data(integerValue1,parameter3,localValue_c,1,parameter4);
-        integerValue2 = Resource_Create(unsignedValue3,unsignedValue6,unsignedValue5);
-        List_AddTail(parameter2 + 0x14,integerValue2 + 8);
+      iVal2 = Chunk_Id(iVal1);
+      if (iVal2 == 0x59444f42) {
+        Chunk_GetInfo(&local_c,local_8);
+        uVal5 = Chunk_Data(iVal1,arg3,local_c,1,arg4);
+        iVal2 = Resource_Create(uVal3,uVal6,uVal5);
+        List_AddTail(arg2 + 0x14,iVal2 + 8);
       }
       else {
-        integerValue2 = Chunk_Id(integerValue1);
-        if ((integerValue2 == 0x46464c49) && (integerValue2 = Chunk_FormType(integerValue1), integerValue2 == 0x53455249)) {
-          Chunk_GetInfo(&localValue_c,localValue_8,integerValue1);
-          integerValue2 = Resource_Create(unsignedValue3,unsignedValue6,integerValue1,0,1,parameter4);
-          List_AddTail(parameter2 + 0x14,integerValue2 + 8);
-          integerValue2 = Sys_ErrorInResourceFileS(parameter1,parameter2,integerValue1,parameter4);
-          if (integerValue2 == 0) {
+        iVal2 = Chunk_Id(iVal1);
+        if ((iVal2 == 0x46464c49) && (iVal2 = Chunk_FormType(iVal1), iVal2 == 0x53455249)) {
+          Chunk_GetInfo(&local_c,local_8,iVal1);
+          iVal2 = Resource_Create(uVal3,uVal6,iVal1,0,1,arg4);
+          List_AddTail(arg2 + 0x14,iVal2 + 8);
+          iVal2 = Sys_ErrorInResourceFileS(arg1,arg2,iVal1,arg4);
+          if (iVal2 == 0) {
             return 0;
           }
         }
         else {
-          integerValue2 = Chunk_Id(integerValue1);
-          if (integerValue2 == 0x52545343) {
-            Chunk_GetInfo(&localValue_c,localValue_8);
-            unsignedValue5 = Chunk_Data(integerValue1,parameter3,localValue_c,1,parameter4);
-            unsignedValue6 = 0;
+          iVal2 = Chunk_Id(iVal1);
+          if (iVal2 == 0x52545343) {
+            Chunk_GetInfo(&local_c,local_8);
+            uVal5 = Chunk_Data(iVal1,arg3,local_c,1,arg4);
+            uVal6 = 0;
           }
           else {
-            integerValue2 = Chunk_Id(integerValue1);
-            if (integerValue2 != 0x48544150) goto label_004b636b;
-            Chunk_GetInfo(&localValue_c,localValue_8,integerValue1);
-            unsignedValue5 = Chunk_Data(integerValue1,parameter3,localValue_c,4,parameter4);
+            iVal2 = Chunk_Id(iVal1);
+            if (iVal2 != 0x48544150) goto label_004b636b;
+            Chunk_GetInfo(&local_c,local_8,iVal1);
+            uVal5 = Chunk_Data(iVal1,arg3,local_c,4,arg4);
           }
-          integerValue2 = Resource_Create(unsignedValue3,unsignedValue6,unsignedValue5);
-          List_AddTail(parameter2 + 0x14,integerValue2 + 8);
+          iVal2 = Resource_Create(uVal3,uVal6,uVal5);
+          List_AddTail(arg2 + 0x14,iVal2 + 8);
         }
       }
     }
     else {
-      integerValue2 = Chunk_Id(integerValue1);
-      if ((integerValue2 != 0x46464c49) || (integerValue2 = Chunk_FormType(integerValue1), integerValue2 != 0x47554244))
+      iVal2 = Chunk_Id(iVal1);
+      if ((iVal2 != 0x46464c49) || (iVal2 = Chunk_FormType(iVal1), iVal2 != 0x47554244))
       goto label_004b636b;
     }
-    integerValue1 = Chunk_Next(integerValue1);
+    iVal1 = Chunk_Next(iVal1);
   } while( true );
 }

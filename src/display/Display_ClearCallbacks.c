@@ -17,15 +17,15 @@
 
 void Display_ClearCallbacks(void)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
-  unsignedPointer1 = &globalData_00c28a44;
+  uPtr1 = &globalData_00c28a44;
   globalData_00bcadec = 0;
   globalData_00bcae00 = 0;
   globalData_00bcadfc = 0;
   do {
-    *unsignedPointer1 = 0;
-    unsignedPointer1 = unsignedPointer1 + 2;
-  } while ((int32_t)unsignedPointer1 < 0xc28b44);
+    *uPtr1 = 0;
+    uPtr1 = uPtr1 + 2;
+  } while ((int32_t)uPtr1 < 0xc28b44);
   return;
 }

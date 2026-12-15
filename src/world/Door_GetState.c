@@ -3,7 +3,7 @@
  *
  * Name      : Door_GetState
  * Module    : world
- * Signature : int32_t Door_GetState(int32_t parameter1)
+ * Signature : int32_t Door_GetState(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "world.h"
 
-int32_t Door_GetState(int32_t parameter1)
+int32_t Door_GetState(int32_t arg1)
 {
-  if (*(char *)(parameter1 + 0x199) != '\0') {
+  if (*(char *)(arg1 + 0x199) != '\0') {
     return 0;
   }
-  if (*(char *)(parameter1 + 0x19a) == '\0') {
-    return 3 - (uint32_t)(*(char *)(parameter1 + 0x290) != '\0');
+  if (*(char *)(arg1 + 0x19a) == '\0') {
+    return 3 - (uint32_t)(*(char *)(arg1 + 0x290) != '\0');
   }
   return 1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Load
  * Module    : core
- * Signature : uint32_t Resource_Load(int32_t parameter1,uint32_t *parameter2)
+ * Signature : uint32_t Resource_Load(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "core.h"
 
-uint32_t Resource_Load(int32_t parameter1,uint32_t *parameter2)
+uint32_t Resource_Load(int32_t arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t localValue_4;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t local_4;
 
-  integerValue1 = parameter1;
-  integerValue2 = Resource_IsLoaded(parameter1,&parameter1);
-  if (integerValue2 != 0) {
-    if (parameter2 != (uint32_t *)0x0) {
-      *parameter2 = *(uint32_t *)(parameter1 + 0x28);
+  iVal1 = arg1;
+  iVal2 = Resource_IsLoaded(arg1,&arg1);
+  if (iVal2 != 0) {
+    if (arg2 != (uint32_t *)0x0) {
+      *arg2 = *(uint32_t *)(arg1 + 0x28);
     }
-    *(uint32_t *)(parameter1 + 0x2c) = 1;
-    return *(uint32_t *)(parameter1 + 0x34);
+    *(uint32_t *)(arg1 + 0x2c) = 1;
+    return *(uint32_t *)(arg1 + 0x34);
   }
-  integerValue2 = File_Load(integerValue1,&localValue_4);
-  if (integerValue2 == 0) {
-    Error_Show(string_Failed_to_load_resource_s_005470d0,integerValue1);
+  iVal2 = File_Load(iVal1,&local_4);
+  if (iVal2 == 0) {
+    Error_Show(string_Failed_to_load_resource_s_005470d0,iVal1);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  if (parameter2 != (uint32_t *)0x0) {
-    *parameter2 = localValue_4;
+  if (arg2 != (uint32_t *)0x0) {
+    *arg2 = local_4;
   }
-  unsignedValue3 = File_GetExpandedPath(integerValue2,localValue_4);
-  unsignedValue3 = Resource_Add(unsignedValue3);
-  return unsignedValue3;
+  uVal3 = File_GetExpandedPath(iVal2,local_4);
+  uVal3 = Resource_Add(uVal3);
+  return uVal3;
 }

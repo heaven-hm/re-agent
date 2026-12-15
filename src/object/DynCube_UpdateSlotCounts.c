@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_UpdateSlotCounts
  * Module    : object
- * Signature : void DynCube_UpdateSlotCounts(int32_t parameter1,int32_t parameter2)
+ * Signature : void DynCube_UpdateSlotCounts(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "object.h"
 
-void DynCube_UpdateSlotCounts(int32_t parameter1,int32_t parameter2)
+void DynCube_UpdateSlotCounts(int32_t arg1,int32_t arg2)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
 
-  if (*(int32_t *)(parameter1 + 0x100 + parameter2 * 4) != globalData_00536148) {
-    unsignedPointer3 = (uint32_t *)(parameter1 + 0x118 + parameter2 * 0x1fc);
-    for (integerValue2 = 0x7f; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-      *unsignedPointer3 = 0;
-      unsignedPointer3 = unsignedPointer3 + 1;
+  if (*(int32_t *)(arg1 + 0x100 + arg2 * 4) != globalData_00536148) {
+    uPtr3 = (uint32_t *)(arg1 + 0x118 + arg2 * 0x1fc);
+    for (iVal2 = 0x7f; iVal2 != 0; iVal2 = iVal2 + -1) {
+      *uPtr3 = 0;
+      uPtr3 = uPtr3 + 1;
     }
-    unsignedValue1 = DynCube_GetRoot(parameter1,parameter2);
-    DynCube_CountSlots(parameter1,unsignedValue1);
-    *(int32_t *)(parameter1 + 0x100 + parameter2 * 4) = globalData_00536148;
+    uVal1 = DynCube_GetRoot(arg1,arg2);
+    DynCube_CountSlots(arg1,uVal1);
+    *(int32_t *)(arg1 + 0x100 + arg2 * 4) = globalData_00536148;
   }
   return;
 }

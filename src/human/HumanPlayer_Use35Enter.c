@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Use35Enter
  * Module    : human
- * Signature : void HumanPlayer_Use35Enter(int32_t parameter1,float parameter2)
+ * Signature : void HumanPlayer_Use35Enter(int32_t arg1,float arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,77 +15,77 @@
  */
 #include "human.h"
 
-void HumanPlayer_Use35Enter(int32_t parameter1,float parameter2)
+void HumanPlayer_Use35Enter(int32_t arg1,float arg2)
 {
-  float *floatPointer1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  int16_t shortValue7;
-  uint32_t unsignedValue8;
-  long double floatValue9;
-  uint8_t stackArray_60 [4];
-  uint8_t stackArray_5c [4];
-  uint64_t stackUnsignedValue_58;
-  double stackDoubleValue_50;
-  double stackDoubleValue_48;
-  double stackDoubleValue_40;
-  double stackDoubleValue_38;
-  double stackDoubleValue_30;
-  uint8_t stackArray_28 [4];
-  float stackFloatValue_24;
-  float stackFloatValue_18;
-  float stackFloatValue_c;
+  float *fPtr1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  float fVal6;
+  int16_t sVal7;
+  uint32_t uVal8;
+  long double fVal9;
+  uint8_t stackArr_60 [4];
+  uint8_t stackArr_5c [4];
+  uint64_t stackU_58;
+  double stackD_50;
+  double stackD_48;
+  double stackD_40;
+  double stackD_38;
+  double stackD_30;
+  uint8_t stackArr_28 [4];
+  float stackF_24;
+  float stackF_18;
+  float stackF_c;
 
-  floatValue6 = parameter2;
-  unsignedValue8 = Human_GetClimbObject(parameter2);
-  *(uint8_t *)((int32_t)floatValue6 + 0x33d) = 0;
-  HumanPlayer_SetWeaponAnim(floatValue6,0);
-  shortValue7 = GenericTBA_GetAnim(unsignedValue8,1,0);
-  Human_PlayAnim(floatValue6,(int32_t)shortValue7);
-  floatPointer1 = (float *)((int32_t)floatValue6 + 0x520);
-  BoneObj_GetRootMotion((int32_t)floatValue6 + 0x514,floatPointer1,(int32_t)floatValue6 + 0x68);
-  floatValue4 = *(float *)((int32_t)floatValue6 + 0x78) * *floatPointer1 +
-          *(float *)((int32_t)floatValue6 + 0x7c) * *(float *)((int32_t)floatValue6 + 0x524) +
-          *(float *)((int32_t)floatValue6 + 0x80) * *(float *)((int32_t)floatValue6 + 0x528);
-  floatValue5 = *(float *)((int32_t)floatValue6 + 0x84) * *floatPointer1 +
-          *(float *)((int32_t)floatValue6 + 0x88) * *(float *)((int32_t)floatValue6 + 0x524) +
-          *(float *)((int32_t)floatValue6 + 0x8c) * *(float *)((int32_t)floatValue6 + 0x528);
-  stackUnsignedValue_58 = ((uint64_t)(((uint64_t)(floatValue5) << 32) | ((uint64_t)(floatValue4) & 0xFFFFFFFFULL)));
-  floatValue2 = *(float *)((int32_t)floatValue6 + 0x524);
-  floatValue3 = *floatPointer1;
-  *floatPointer1 = floatValue4;
-  *(float *)((int32_t)floatValue6 + 0x524) = floatValue5;
-  floatValue2 = *(float *)((int32_t)floatValue6 + 0x90) * floatValue3 +
-          *(float *)((int32_t)floatValue6 + 0x94) * floatValue2 +
-          *(float *)((int32_t)floatValue6 + 0x98) * *(float *)((int32_t)floatValue6 + 0x528);
-  stackDoubleValue_50 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackDoubleValue_50), 4)) << 32) | ((uint64_t)(floatValue2) & 0xFFFFFFFFULL)));
-  *(float *)((int32_t)floatValue6 + 0x528) = floatValue2;
-  GenericTBA_GetUsePos(unsignedValue8,&stackDoubleValue_40,stackArray_28);
-  stackDoubleValue_50 = (double)(stackFloatValue_18 * 3481.6);
-  stackDoubleValue_48 = (double)(stackFloatValue_c * 3481.6);
-  stackDoubleValue_40 = (double)((float)stackDoubleValue_40 + stackFloatValue_24 * 3481.6);
-  stackDoubleValue_38 = stackDoubleValue_38 + stackDoubleValue_50;
-  stackDoubleValue_30 = stackDoubleValue_30 + stackDoubleValue_48;
-  Human_SetPosition(floatValue6,&stackDoubleValue_40);
-  Human_SnapToGround(floatValue6);
-  Mat33_ToEulerAngles(stackArray_28,stackArray_5c,stackArray_60,&parameter2);
-  parameter2 = parameter2 + 3.1415927;
-  Human_SetYaw(floatValue6,parameter2);
-  HumanPlayer_SetFlagD44(floatValue6);
-  floatValue9 = (long double)GenericTBA_GetUseTime(unsignedValue8);
-  *(uint32_t *)((int32_t)floatValue6 + 0xd64) = 0;
-  stackUnsignedValue_58 = (int64_t)ROUND(floatValue9 * (long double)30.0);
-  *(uint32_t *)((int32_t)floatValue6 + 0xd60) = (uint32_t)stackUnsignedValue_58;
-  HumanViewCam(floatValue6,3);
-  HumanPlayer_SetFlagD68(floatValue6);
-  Human_SetExactMotion(floatValue6);
-  HumanView_ClearAngles(*(uint32_t *)((int32_t)floatValue6 + 0x4ec));
-  HumanView_LockPitch(*(uint32_t *)((int32_t)floatValue6 + 0x4ec));
-  Human_FreezeView(floatValue6);
-  *(uint32_t *)((int32_t)floatValue6 + 0xd70) = 0;
-  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_Use35Update;
+  fVal6 = arg2;
+  uVal8 = Human_GetClimbObject(arg2);
+  *(uint8_t *)((int32_t)fVal6 + 0x33d) = 0;
+  HumanPlayer_SetWeaponAnim(fVal6,0);
+  sVal7 = GenericTBA_GetAnim(uVal8,1,0);
+  Human_PlayAnim(fVal6,(int32_t)sVal7);
+  fPtr1 = (float *)((int32_t)fVal6 + 0x520);
+  BoneObj_GetRootMotion((int32_t)fVal6 + 0x514,fPtr1,(int32_t)fVal6 + 0x68);
+  fVal4 = *(float *)((int32_t)fVal6 + 0x78) * *fPtr1 +
+          *(float *)((int32_t)fVal6 + 0x7c) * *(float *)((int32_t)fVal6 + 0x524) +
+          *(float *)((int32_t)fVal6 + 0x80) * *(float *)((int32_t)fVal6 + 0x528);
+  fVal5 = *(float *)((int32_t)fVal6 + 0x84) * *fPtr1 +
+          *(float *)((int32_t)fVal6 + 0x88) * *(float *)((int32_t)fVal6 + 0x524) +
+          *(float *)((int32_t)fVal6 + 0x8c) * *(float *)((int32_t)fVal6 + 0x528);
+  stackU_58 = ((uint64_t)(((uint64_t)(fVal5) << 32) | ((uint64_t)(fVal4) & 0xFFFFFFFFULL)));
+  fVal2 = *(float *)((int32_t)fVal6 + 0x524);
+  fVal3 = *fPtr1;
+  *fPtr1 = fVal4;
+  *(float *)((int32_t)fVal6 + 0x524) = fVal5;
+  fVal2 = *(float *)((int32_t)fVal6 + 0x90) * fVal3 +
+          *(float *)((int32_t)fVal6 + 0x94) * fVal2 +
+          *(float *)((int32_t)fVal6 + 0x98) * *(float *)((int32_t)fVal6 + 0x528);
+  stackD_50 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackD_50), 4)) << 32) | ((uint64_t)(fVal2) & 0xFFFFFFFFULL)));
+  *(float *)((int32_t)fVal6 + 0x528) = fVal2;
+  GenericTBA_GetUsePos(uVal8,&stackD_40,stackArr_28);
+  stackD_50 = (double)(stackF_18 * 3481.6);
+  stackD_48 = (double)(stackF_c * 3481.6);
+  stackD_40 = (double)((float)stackD_40 + stackF_24 * 3481.6);
+  stackD_38 = stackD_38 + stackD_50;
+  stackD_30 = stackD_30 + stackD_48;
+  Human_SetPosition(fVal6,&stackD_40);
+  Human_SnapToGround(fVal6);
+  Mat33_ToEulerAngles(stackArr_28,stackArr_5c,stackArr_60,&arg2);
+  arg2 = arg2 + 3.1415927;
+  Human_SetYaw(fVal6,arg2);
+  HumanPlayer_SetFlagD44(fVal6);
+  fVal9 = (long double)GenericTBA_GetUseTime(uVal8);
+  *(uint32_t *)((int32_t)fVal6 + 0xd64) = 0;
+  stackU_58 = (int64_t)ROUND(fVal9 * (long double)30.0);
+  *(uint32_t *)((int32_t)fVal6 + 0xd60) = (uint32_t)stackU_58;
+  HumanViewCam(fVal6,3);
+  HumanPlayer_SetFlagD68(fVal6);
+  Human_SetExactMotion(fVal6);
+  HumanView_ClearAngles(*(uint32_t *)((int32_t)fVal6 + 0x4ec));
+  HumanView_LockPitch(*(uint32_t *)((int32_t)fVal6 + 0x4ec));
+  Human_FreezeView(fVal6);
+  *(uint32_t *)((int32_t)fVal6 + 0xd70) = 0;
+  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_Use35Update;
   return;
 }

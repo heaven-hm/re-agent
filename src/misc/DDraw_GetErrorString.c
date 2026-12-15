@@ -3,7 +3,7 @@
  *
  * Name      : DDraw_GetErrorString
  * Module    : misc
- * Signature : char * DDraw_GetErrorString(int32_t parameter1)
+ * Signature : char * DDraw_GetErrorString(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "misc.h"
 
-char * DDraw_GetErrorString(int32_t parameter1)
+char * DDraw_GetErrorString(int32_t arg1)
 {
-  if (parameter1 < -0x7789fdc2) {
-    if (parameter1 == -0x7789fdc3) {
+  if (arg1 < -0x7789fdc2) {
+    if (arg1 == -0x7789fdc3) {
       return string_DDERR_NOPALETTEHW_00542ffc;
     }
-    if (parameter1 < -0x7789febf) {
-      if (parameter1 == -0x7789fec0) {
+    if (arg1 < -0x7789febf) {
+      if (arg1 == -0x7789fec0) {
         return string_DDERR_NOT8BITCOLOR_00543384;
       }
-      if (parameter1 < -0x7789ff55) {
-        if (parameter1 == -0x7789ff56) {
+      if (arg1 < -0x7789ff55) {
+        if (arg1 == -0x7789ff56) {
           return string_DDERR_NO3D_00543504;
         }
-        if (parameter1 < -0x7789ffa5) {
-          if (parameter1 == -0x7789ffa6) {
+        if (arg1 < -0x7789ffa5) {
+          if (arg1 == -0x7789ffa6) {
             return string_DDERR_HEIGHTALIGN_005435c8;
           }
-          if (parameter1 < -0x7789fffa) {
-            if (parameter1 == -0x7789fffb) {
+          if (arg1 < -0x7789fffa) {
+            if (arg1 == -0x7789fffb) {
               return string_DDERR_ALREADYINITIALIZED_0054363c;
             }
-            if (parameter1 < -0x7ff8fff1) {
-              if (parameter1 == -0x7ff8fff2) {
+            if (arg1 < -0x7ff8fff1) {
+              if (arg1 == -0x7ff8fff2) {
                 return string_DDERR_OUTOFMEMORY_0054366c;
               }
-              if (parameter1 == -0x7fffbfff) {
+              if (arg1 == -0x7fffbfff) {
                 return string_DDERR_UNSUPPORTED_00543680;
               }
-              if (parameter1 == -0x7fffbffb) {
+              if (arg1 == -0x7fffbffb) {
                 return string_DDERR_GENERIC_00543694;
               }
             }
-            else if (parameter1 == -0x7ff8ffa9) {
+            else if (arg1 == -0x7ff8ffa9) {
               return string_DDERR_INVALIDPARAMS_00543658;
             }
           }
           else {
-            switch(parameter1) {
+            switch(arg1) {
             case -0x7789fff6:
               return string_DDERR_CANNOTATTACHSURFACE_00543620;
             case -0x7789ffec:
@@ -66,7 +66,7 @@ char * DDraw_GetErrorString(int32_t parameter1)
           }
         }
         else {
-          switch(parameter1) {
+          switch(arg1) {
           case -0x7789ffa1:
             return string_DDERR_INCOMPATIBLEPRIMARY_005435ac;
           case -0x7789ff9c:
@@ -87,7 +87,7 @@ char * DDraw_GetErrorString(int32_t parameter1)
         }
       }
       else {
-        switch(parameter1) {
+        switch(arg1) {
         case -0x7789ff4c:
           return string_DDERR_NOALPHAHW_005434f4;
         case -0x7789ff33:
@@ -128,7 +128,7 @@ char * DDraw_GetErrorString(int32_t parameter1)
       }
     }
     else {
-      switch(parameter1) {
+      switch(arg1) {
       case -0x7789feb6:
         return string_DDERR_NOTEXTUREHW_00543370;
       case -0x7789feb1:
@@ -207,7 +207,7 @@ char * DDraw_GetErrorString(int32_t parameter1)
     }
   }
   else {
-    switch(parameter1) {
+    switch(arg1) {
     case -0x7789fdc2:
       return string_DDERR_BLTFASTCANTCLIP_00542fe4;
     case -0x7789fdc1:

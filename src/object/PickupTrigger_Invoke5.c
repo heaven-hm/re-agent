@@ -3,7 +3,7 @@
  *
  * Name      : PickupTrigger_Invoke5
  * Module    : object
- * Signature : void PickupTrigger_Invoke5(int32_t parameter1)
+ * Signature : void PickupTrigger_Invoke5(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,48 +15,48 @@
  */
 #include "object.h"
 
-void PickupTrigger_Invoke5(int32_t parameter1)
+void PickupTrigger_Invoke5(int32_t arg1)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  long double floatValue3;
+  float fVal1;
+  uint32_t uVal2;
+  long double fVal3;
 
-  unsignedValue2 = Game_GetTaskList2(parameter1);
-  QTaskList_Add(unsignedValue2);
-  *(uint32_t *)(parameter1 + 0xf0) = 0;
-  *(uint32_t *)(parameter1 + 0xf8) = 0;
-  *(uint32_t *)(parameter1 + 0x100) = 0;
-  *(uint32_t *)(parameter1 + 0xf4) = 0;
-  *(uint32_t *)(parameter1 + 0xfc) = 0;
-  *(uint32_t *)(parameter1 + 0x104) = 0;
-  unsignedValue2 = Game_GetWorld(parameter1,0);
-  RigidDynCubeObj_Init(unsignedValue2);
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  uVal2 = Game_GetTaskList2(arg1);
+  QTaskList_Add(uVal2);
+  *(uint32_t *)(arg1 + 0xf0) = 0;
+  *(uint32_t *)(arg1 + 0xf8) = 0;
+  *(uint32_t *)(arg1 + 0x100) = 0;
+  *(uint32_t *)(arg1 + 0xf4) = 0;
+  *(uint32_t *)(arg1 + 0xfc) = 0;
+  *(uint32_t *)(arg1 + 0x104) = 0;
+  uVal2 = Game_GetWorld(arg1,0);
+  RigidDynCubeObj_Init(uVal2);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue3 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
-  unsignedValue2 = Game_GetWorld(parameter1,(uint32_t *)(parameter1 + 0xf0),(float)(floatValue3 * (long double)floatValue1));
-  DynCube_Add(unsignedValue2);
-  unsignedValue2 = DynCubeObj_GetPosition(parameter1);
-  unsignedValue2 = Game_GetWorld(parameter1,unsignedValue2);
-  Sector_AddObject(unsignedValue2);
-  *(uint8_t *)(parameter1 + 0x118) = 0;
-  *(uint8_t *)(parameter1 + 0x119) = 0;
-  *(uint8_t *)(parameter1 + 0x11a) = 1;
-  *(uint8_t *)(parameter1 + 0x108) = 0;
+  fVal3 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),2);
+  uVal2 = Game_GetWorld(arg1,(uint32_t *)(arg1 + 0xf0),(float)(fVal3 * (long double)fVal1));
+  DynCube_Add(uVal2);
+  uVal2 = DynCubeObj_GetPosition(arg1);
+  uVal2 = Game_GetWorld(arg1,uVal2);
+  Sector_AddObject(uVal2);
+  *(uint8_t *)(arg1 + 0x118) = 0;
+  *(uint8_t *)(arg1 + 0x119) = 0;
+  *(uint8_t *)(arg1 + 0x11a) = 1;
+  *(uint8_t *)(arg1 + 0x108) = 0;
   return;
 }

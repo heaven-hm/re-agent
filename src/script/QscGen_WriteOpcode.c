@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_WriteOpcode
  * Module    : script
- * Signature : void QscGen_WriteOpcode(int32_t parameter1,uint32_t parameter2)
+ * Signature : void QscGen_WriteOpcode(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "script.h"
 
-void QscGen_WriteOpcode(int32_t parameter1,uint32_t parameter2)
+void QscGen_WriteOpcode(int32_t arg1,uint32_t arg2)
 {
-  File_Write(parameter2,&globalData_00a43ee0 + parameter1 * 5,0x13);
+  File_Write(arg2,&globalData_00a43ee0 + arg1 * 5,0x13);
   return;
 }

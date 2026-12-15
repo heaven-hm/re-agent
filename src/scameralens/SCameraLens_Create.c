@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_Create
  * Module    : scameralens
- * Signature : void SCameraLens_Create(int32_t parameter1)
+ * Signature : void SCameraLens_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,73 +15,73 @@
  */
 #include "scameralens.h"
 
-void SCameraLens_Create(int32_t parameter1)
+void SCameraLens_Create(int32_t arg1)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  long double floatValue5;
-  uint32_t stackUnsignedValue_18;
-  uint32_t stackUnsignedValue_14;
-  uint32_t stackUnsignedValue_10;
-  uint32_t stackUnsignedValue_c;
-  uint32_t stackUnsignedValue_8;
-  uint32_t stackUnsignedValue_4;
+  float fVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  long double fVal5;
+  uint32_t stackU_18;
+  uint32_t stackU_14;
+  uint32_t stackU_10;
+  uint32_t stackU_c;
+  uint32_t stackU_8;
+  uint32_t stackU_4;
 
-  stackUnsignedValue_18 = 0;
-  stackUnsignedValue_14 = 0;
-  stackUnsignedValue_10 = 0;
-  stackUnsignedValue_c = 0;
-  stackUnsignedValue_8 = 0;
-  stackUnsignedValue_4 = 0;
-  unsignedValue2 = Game_GetTaskList3(parameter1);
-  QTaskList_Add(unsignedValue2);
-  QTaskList_Add(globalData_0057c18c,parameter1);
-  unsignedValue2 = Game_GetWorld(parameter1,0);
-  RigidDynCubeObj_Init(unsignedValue2);
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  stackU_18 = 0;
+  stackU_14 = 0;
+  stackU_10 = 0;
+  stackU_c = 0;
+  stackU_8 = 0;
+  stackU_4 = 0;
+  uVal2 = Game_GetTaskList3(arg1);
+  QTaskList_Add(uVal2);
+  QTaskList_Add(globalData_0057c18c,arg1);
+  uVal2 = Game_GetWorld(arg1,0);
+  RigidDynCubeObj_Init(uVal2);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue5 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),1);
-  unsignedValue2 = Game_GetWorld(parameter1,&stackUnsignedValue_18,(float)(floatValue5 * (long double)floatValue1));
-  DynCube_Add(unsignedValue2);
-  unsignedValue2 = DynCubeObj_GetPosition(parameter1);
-  Sector_AddObject(*(uint32_t *)(parameter1 + 0x68),parameter1,unsignedValue2);
-  *(uint32_t *)(parameter1 + 0x25d0) = *(uint32_t *)(parameter1 + 0x14);
-  *(uint32_t *)(parameter1 + 0xf0) = 0;
-  *(uint32_t *)(parameter1 + 0xf4) = 0;
-  *(uint32_t *)(parameter1 + 0xf8) = 0;
-  *(uint32_t *)(parameter1 + 0xfc) = 0;
-  *(uint32_t *)(parameter1 + 0x100) = 0;
-  unsignedValue3 = Human_GetMaskType(4,8);
-  unsignedValue4 = SCamera_GetDetectMask();
-  AIDetector_Init(parameter1 + 0x188,1,6,unsignedValue3 | unsignedValue4);
-  *(uint32_t *)(parameter1 + 0x25b8) = 0;
-  *(uint32_t *)(parameter1 + 0x25bc) = 0;
-  *(uint32_t *)(parameter1 + 0x25c0) = 0;
-  *(uint32_t *)(parameter1 + 0x25c4) = 0;
-  *(uint32_t *)(parameter1 + 0x25c8) = 0;
-  *(uint32_t *)(parameter1 + 0x104) = 0;
-  *(uint32_t *)(parameter1 + 0x108) = 0x3f000000;
-  *(uint8_t *)(parameter1 + 0x25cc) = 0;
-  *(uint32_t *)(parameter1 + 0x25d4) = 0;
-  *(uint32_t *)(parameter1 + 0x25d8) = 0;
-  *(uint32_t *)(parameter1 + 0x25dc) = 0;
-  *(uint32_t *)(parameter1 + 0x25e0) = 0;
+  fVal5 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),1);
+  uVal2 = Game_GetWorld(arg1,&stackU_18,(float)(fVal5 * (long double)fVal1));
+  DynCube_Add(uVal2);
+  uVal2 = DynCubeObj_GetPosition(arg1);
+  Sector_AddObject(*(uint32_t *)(arg1 + 0x68),arg1,uVal2);
+  *(uint32_t *)(arg1 + 0x25d0) = *(uint32_t *)(arg1 + 0x14);
+  *(uint32_t *)(arg1 + 0xf0) = 0;
+  *(uint32_t *)(arg1 + 0xf4) = 0;
+  *(uint32_t *)(arg1 + 0xf8) = 0;
+  *(uint32_t *)(arg1 + 0xfc) = 0;
+  *(uint32_t *)(arg1 + 0x100) = 0;
+  uVal3 = Human_GetMaskType(4,8);
+  uVal4 = SCamera_GetDetectMask();
+  AIDetector_Init(arg1 + 0x188,1,6,uVal3 | uVal4);
+  *(uint32_t *)(arg1 + 0x25b8) = 0;
+  *(uint32_t *)(arg1 + 0x25bc) = 0;
+  *(uint32_t *)(arg1 + 0x25c0) = 0;
+  *(uint32_t *)(arg1 + 0x25c4) = 0;
+  *(uint32_t *)(arg1 + 0x25c8) = 0;
+  *(uint32_t *)(arg1 + 0x104) = 0;
+  *(uint32_t *)(arg1 + 0x108) = 0x3f000000;
+  *(uint8_t *)(arg1 + 0x25cc) = 0;
+  *(uint32_t *)(arg1 + 0x25d4) = 0;
+  *(uint32_t *)(arg1 + 0x25d8) = 0;
+  *(uint32_t *)(arg1 + 0x25dc) = 0;
+  *(uint32_t *)(arg1 + 0x25e0) = 0;
   return;
 }

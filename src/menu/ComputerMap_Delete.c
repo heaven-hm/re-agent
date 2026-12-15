@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_Delete
  * Module    : menu
- * Signature : void ComputerMap_Delete(int32_t parameter1)
+ * Signature : void ComputerMap_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "menu.h"
 
-void ComputerMap_Delete(int32_t parameter1)
+void ComputerMap_Delete(int32_t arg1)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = Computer_GetView();
+  iVal1 = Computer_GetView();
   globalData_005bdd98 = 0;
-  if (*(int32_t *)(parameter1 + 0x90) != 0) {
-    TaskRef_Remove(*(int32_t *)(parameter1 + 0x90));
+  if (*(int32_t *)(arg1 + 0x90) != 0) {
+    TaskRef_Remove(*(int32_t *)(arg1 + 0x90));
   }
-  if (integerValue1 != 0) {
-    Viewport_SetDrawWorld(integerValue1,0);
-    Viewport_SetList(integerValue1,0,0);
+  if (iVal1 != 0) {
+    Viewport_SetDrawWorld(iVal1,0);
+    Viewport_SetList(iVal1,0,0);
   }
   return;
 }

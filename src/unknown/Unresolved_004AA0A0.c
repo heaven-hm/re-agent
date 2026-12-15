@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AA0A0
  * Module    : unknown
- * Signature : uint32_t * Unresolved_004AA0A0(uint32_t *parameter1,char parameter2)
+ * Signature : uint32_t * Unresolved_004AA0A0(uint32_t *arg1,char arg2)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "unknown.h"
 
-uint32_t * Unresolved_004AA0A0(uint32_t *parameter1,char parameter2)
+uint32_t * Unresolved_004AA0A0(uint32_t *arg1,char arg2)
 {
-  uint32_t unsignedValue1;
-  char characterValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  uint32_t *unsignedPointer5;
+  uint32_t uVal1;
+  char cVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  uint32_t *uPtr5;
 
-  while (((uint32_t)parameter1 & 3) != 0) {
-    unsignedValue1 = *parameter1;
-    if ((char)unsignedValue1 == parameter2) {
-      return parameter1;
+  while (((uint32_t)arg1 & 3) != 0) {
+    uVal1 = *arg1;
+    if ((char)uVal1 == arg2) {
+      return arg1;
     }
-    parameter1 = (uint32_t *)((int32_t)parameter1 + 1);
-    if ((char)unsignedValue1 == '\0') {
+    arg1 = (uint32_t *)((int32_t)arg1 + 1);
+    if ((char)uVal1 == '\0') {
       return (uint32_t *)0x0;
     }
   }
   while( true ) {
     while( true ) {
-      unsignedValue1 = *parameter1;
-      unsignedValue4 = unsignedValue1 ^ ((uint32_t)(((uint64_t)(((uint16_t)(((uint64_t)(parameter2) << 8) | ((uint64_t)(parameter2) & 0xFFULL)))) << 16) | ((uint64_t)(((uint16_t)(((uint64_t)(parameter2) << 8) | ((uint64_t)(parameter2) & 0xFFULL)))) & 0xFFFFULL)));
-      unsignedValue3 = unsignedValue1 ^ 0xffffffff ^ unsignedValue1 + 0x7efefeff;
-      unsignedPointer5 = parameter1 + 1;
-      if (((unsignedValue4 ^ 0xffffffff ^ unsignedValue4 + 0x7efefeff) & 0x81010100) != 0) break;
-      parameter1 = unsignedPointer5;
-      if ((unsignedValue3 & 0x81010100) != 0) {
-        if ((unsignedValue3 & 0x1010100) != 0) {
+      uVal1 = *arg1;
+      uVal4 = uVal1 ^ ((uint32_t)(((uint64_t)(((uint16_t)(((uint64_t)(arg2) << 8) | ((uint64_t)(arg2) & 0xFFULL)))) << 16) | ((uint64_t)(((uint16_t)(((uint64_t)(arg2) << 8) | ((uint64_t)(arg2) & 0xFFULL)))) & 0xFFFFULL)));
+      uVal3 = uVal1 ^ 0xffffffff ^ uVal1 + 0x7efefeff;
+      uPtr5 = arg1 + 1;
+      if (((uVal4 ^ 0xffffffff ^ uVal4 + 0x7efefeff) & 0x81010100) != 0) break;
+      arg1 = uPtr5;
+      if ((uVal3 & 0x81010100) != 0) {
+        if ((uVal3 & 0x1010100) != 0) {
           return (uint32_t *)0x0;
         }
-        if ((unsignedValue1 + 0x7efefeff & 0x80000000) == 0) {
+        if ((uVal1 + 0x7efefeff & 0x80000000) == 0) {
           return (uint32_t *)0x0;
         }
       }
     }
-    unsignedValue1 = *parameter1;
-    if ((char)unsignedValue1 == parameter2) {
-      return parameter1;
+    uVal1 = *arg1;
+    if ((char)uVal1 == arg2) {
+      return arg1;
     }
-    if ((char)unsignedValue1 == '\0') {
+    if ((char)uVal1 == '\0') {
       return (uint32_t *)0x0;
     }
-    characterValue2 = (char)(unsignedValue1 >> 8);
-    if (characterValue2 == parameter2) {
-      return (uint32_t *)((int32_t)parameter1 + 1);
+    cVal2 = (char)(uVal1 >> 8);
+    if (cVal2 == arg2) {
+      return (uint32_t *)((int32_t)arg1 + 1);
     }
-    if (characterValue2 == '\0') {
+    if (cVal2 == '\0') {
       return (uint32_t *)0x0;
     }
-    characterValue2 = (char)(unsignedValue1 >> 0x10);
-    if (characterValue2 == parameter2) {
-      return (uint32_t *)((int32_t)parameter1 + 2);
+    cVal2 = (char)(uVal1 >> 0x10);
+    if (cVal2 == arg2) {
+      return (uint32_t *)((int32_t)arg1 + 2);
     }
-    if (characterValue2 == '\0') break;
-    characterValue2 = (char)(unsignedValue1 >> 0x18);
-    if (characterValue2 == parameter2) {
-      return (uint32_t *)((int32_t)parameter1 + 3);
+    if (cVal2 == '\0') break;
+    cVal2 = (char)(uVal1 >> 0x18);
+    if (cVal2 == arg2) {
+      return (uint32_t *)((int32_t)arg1 + 3);
     }
-    parameter1 = unsignedPointer5;
-    if (characterValue2 == '\0') {
+    arg1 = uPtr5;
+    if (cVal2 == '\0') {
       return (uint32_t *)0x0;
     }
   }

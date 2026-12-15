@@ -17,16 +17,16 @@
 
 void File_Shutdown(void)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
 
-  unsignedPointer3 = (uint32_t *)*globalData_00943970;
-  unsignedPointer2 = globalData_00943970;
-  while (unsignedPointer1 = unsignedPointer3, unsignedPointer1 != (uint32_t *)0x0) {
-    Script_FreeRefBlock(unsignedPointer2);
-    unsignedPointer2 = unsignedPointer1;
-    unsignedPointer3 = (uint32_t *)*unsignedPointer1;
+  uPtr3 = (uint32_t *)*globalData_00943970;
+  uPtr2 = globalData_00943970;
+  while (uPtr1 = uPtr3, uPtr1 != (uint32_t *)0x0) {
+    Script_FreeRefBlock(uPtr2);
+    uPtr2 = uPtr1;
+    uPtr3 = (uint32_t *)*uPtr1;
   }
   LocalDevice_Unregister();
   return;

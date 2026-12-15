@@ -3,7 +3,7 @@
  *
  * Name      : AIEvent_GetPos
  * Module    : ai
- * Signature : void AIEvent_GetPos(int32_t *parameter1)
+ * Signature : void AIEvent_GetPos(int32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "ai.h"
 
-void AIEvent_GetPos(int32_t *parameter1)
+void AIEvent_GetPos(int32_t *arg1)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
+  int32_t iVal1;
+  int32_t *ptrVal2;
 
   if (*(int32_t *)*globalData_005bda60 != 0) {
-    pointerValue2 = (int32_t *)*globalData_005bda60 + 4;
-    for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-      *parameter1 = *pointerValue2;
-      pointerValue2 = pointerValue2 + 1;
-      parameter1 = parameter1 + 1;
+    ptrVal2 = (int32_t *)*globalData_005bda60 + 4;
+    for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+      *arg1 = *ptrVal2;
+      ptrVal2 = ptrVal2 + 1;
+      arg1 = arg1 + 1;
     }
   }
   return;

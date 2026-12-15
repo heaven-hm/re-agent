@@ -17,10 +17,10 @@
 
 long double Unresolved_004A8DD5(void)
 {
-  CodePointer *codePointer1;
-  long double floatValue2;
+  CodePointer *cPtr1;
+  long double fVal2;
 
-  codePointer1 = (CodePointer *)swi(6);
-  floatValue2 = (long double)(*codePointer1)();
-  return floatValue2 / floatValue2;
+  cPtr1 = (CodePointer *)swi(6);
+  fVal2 = (long double)(*cPtr1)();
+  return fVal2 / fVal2;
 }

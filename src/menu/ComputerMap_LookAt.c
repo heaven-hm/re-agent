@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_LookAt
  * Module    : menu
- * Signature : void ComputerMap_LookAt(int32_t parameter1,double *parameter2)
+ * Signature : void ComputerMap_LookAt(int32_t arg1,double *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ComputerMap_LookAt(int32_t parameter1,double *parameter2)
+void ComputerMap_LookAt(int32_t arg1,double *arg2)
 {
-  _globalData_005bdd78 = (double)(*(float *)(parameter1 + 0x4c) * -921600.0 + (float)*parameter2);
-  _globalData_005bdd80 = (double)(*(float *)(parameter1 + 0x58) * -921600.0 + (float)parameter2[1]);
-  _globalData_005bdd88 = (double)(*(float *)(parameter1 + 100) * -921600.0 + (float)parameter2[2]);
+  _globalData_005bdd78 = (double)(*(float *)(arg1 + 0x4c) * -921600.0 + (float)*arg2);
+  _globalData_005bdd80 = (double)(*(float *)(arg1 + 0x58) * -921600.0 + (float)arg2[1]);
+  _globalData_005bdd88 = (double)(*(float *)(arg1 + 100) * -921600.0 + (float)arg2[2]);
   return;
 }

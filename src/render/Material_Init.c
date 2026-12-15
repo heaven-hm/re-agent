@@ -17,13 +17,13 @@
 
 void Material_Init(void)
 {
-  uint8_t *unsignedPointer1;
+  uint8_t *uPtr1;
 
-  unsignedPointer1 = &globalData_00569474;
+  uPtr1 = &globalData_00569474;
   do {
-    *unsignedPointer1 = 0;
-    unsignedPointer1 = unsignedPointer1 + 0x268;
-  } while ((int32_t)unsignedPointer1 < 0x56e174);
+    *uPtr1 = 0;
+    uPtr1 = uPtr1 + 0x268;
+  } while ((int32_t)uPtr1 < 0x56e174);
   globalData_00538518 = QTask_UnableToAllocateEven(0);
   globalData_00538519 = QTask_UnableToAllocateEven(0);
   globalData_0053851a = QTask_UnableToAllocateEven(0);

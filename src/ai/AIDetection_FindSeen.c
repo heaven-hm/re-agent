@@ -3,7 +3,7 @@
  *
  * Name      : AIDetection_FindSeen
  * Module    : ai
- * Signature : uint32_t * AIDetection_FindSeen(int32_t parameter1,int32_t parameter2)
+ * Signature : uint32_t * AIDetection_FindSeen(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "ai.h"
 
-uint32_t * AIDetection_FindSeen(int32_t parameter1,int32_t parameter2)
+uint32_t * AIDetection_FindSeen(int32_t arg1,int32_t arg2)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
 
-  unsignedPointer1 = *(uint32_t **)(parameter1 + 0x18);
-  unsignedPointer2 = (uint32_t *)**(uint32_t **)(parameter1 + 0x18);
+  uPtr1 = *(uint32_t **)(arg1 + 0x18);
+  uPtr2 = (uint32_t *)**(uint32_t **)(arg1 + 0x18);
   while( true ) {
-    if (unsignedPointer2 == (uint32_t *)0x0) {
-      unsignedPointer1 = *(uint32_t **)(parameter1 + 0x24);
-      unsignedPointer2 = (uint32_t *)**(uint32_t **)(parameter1 + 0x24);
+    if (uPtr2 == (uint32_t *)0x0) {
+      uPtr1 = *(uint32_t **)(arg1 + 0x24);
+      uPtr2 = (uint32_t *)**(uint32_t **)(arg1 + 0x24);
       while( true ) {
-        if (unsignedPointer2 == (uint32_t *)0x0) {
+        if (uPtr2 == (uint32_t *)0x0) {
           return (uint32_t *)0x0;
         }
-        if ((*(char *)((int32_t)unsignedPointer1 + 0x2a) != '\0') && (*(int32_t *)unsignedPointer1[2] == parameter2)) break;
-        unsignedPointer1 = unsignedPointer2;
-        unsignedPointer2 = (uint32_t *)*unsignedPointer2;
+        if ((*(char *)((int32_t)uPtr1 + 0x2a) != '\0') && (*(int32_t *)uPtr1[2] == arg2)) break;
+        uPtr1 = uPtr2;
+        uPtr2 = (uint32_t *)*uPtr2;
       }
-      return unsignedPointer1;
+      return uPtr1;
     }
-    if ((*(char *)((int32_t)unsignedPointer1 + 0x2a) != '\0') && (*(int32_t *)unsignedPointer1[2] == parameter2)) break;
-    unsignedPointer1 = unsignedPointer2;
-    unsignedPointer2 = (uint32_t *)*unsignedPointer2;
+    if ((*(char *)((int32_t)uPtr1 + 0x2a) != '\0') && (*(int32_t *)uPtr1[2] == arg2)) break;
+    uPtr1 = uPtr2;
+    uPtr2 = (uint32_t *)*uPtr2;
   }
-  return unsignedPointer1;
+  return uPtr1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PushInt
  * Module    : qtask
- * Signature : void Qvm_PushInt(int32_t parameter1,uint32_t parameter2)
+ * Signature : void Qvm_PushInt(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "qtask.h"
 
-void Qvm_PushInt(int32_t parameter1,uint32_t parameter2)
+void Qvm_PushInt(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = *(int32_t *)(parameter1 + 0x1c) + -1;
-  *(int32_t *)(parameter1 + 0x18) = *(int32_t *)(parameter1 + 0x18) + -1;
-  *(int32_t *)(parameter1 + 0x1c) = integerValue1;
-  *(uint32_t *)(*(int32_t *)(parameter1 + 0x28) + integerValue1 * 4) = 1;
-  *(uint32_t *)(*(int32_t *)(parameter1 + 0x24) + *(int32_t *)(parameter1 + 0x18) * 4) = parameter2;
+  iVal1 = *(int32_t *)(arg1 + 0x1c) + -1;
+  *(int32_t *)(arg1 + 0x18) = *(int32_t *)(arg1 + 0x18) + -1;
+  *(int32_t *)(arg1 + 0x1c) = iVal1;
+  *(uint32_t *)(*(int32_t *)(arg1 + 0x28) + iVal1 * 4) = 1;
+  *(uint32_t *)(*(int32_t *)(arg1 + 0x24) + *(int32_t *)(arg1 + 0x18) * 4) = arg2;
   return;
 }

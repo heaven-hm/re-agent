@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_FindNear
  * Module    : weapon
- * Signature : void GunShot_FindNear(double *parameter1,int32_t parameter2,int32_t parameter3,double *parameter4)
+ * Signature : void GunShot_FindNear(double *arg1,int32_t arg2,int32_t arg3,double *arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,79 +15,79 @@
  */
 #include "weapon.h"
 
-void GunShot_FindNear(double *parameter1,int32_t parameter2,int32_t parameter3,double *parameter4)
+void GunShot_FindNear(double *arg1,int32_t arg2,int32_t arg3,double *arg4)
 {
-  double doubleValue1;
-  double doubleValue2;
-  double doubleValue3;
-  double doubleValue4;
-  int32_t *pointerValue5;
-  float floatValue6;
-  float floatValue7;
-  float floatValue8;
-  int32_t integerValue9;
-  uint32_t *unsignedPointer10;
-  double *doublePointer11;
-  long double floatValue12;
-  int32_t localValue_84;
-  int32_t localValue_80;
-  int32_t *localValue_7c;
-  double localValue_38;
-  double localValue_30;
-  double localValue_28;
-  double localValue_20;
-  double localValue_18;
-  double localValue_10;
+  double dVal1;
+  double dVal2;
+  double dVal3;
+  double dVal4;
+  int32_t *ptrVal5;
+  float fVal6;
+  float fVal7;
+  float fVal8;
+  int32_t iVal9;
+  uint32_t *uPtr10;
+  double *dPtr11;
+  long double fVal12;
+  int32_t local_84;
+  int32_t local_80;
+  int32_t *local_7c;
+  double local_38;
+  double local_30;
+  double local_28;
+  double local_20;
+  double local_18;
+  double local_10;
 
-  localValue_84 = 0;
-  localValue_80 = 0;
-  if (0 < *(int32_t *)(parameter3 + 0x94)) {
-    localValue_7c = (int32_t *)(parameter3 + 0xa4);
+  local_84 = 0;
+  local_80 = 0;
+  if (0 < *(int32_t *)(arg3 + 0x94)) {
+    local_7c = (int32_t *)(arg3 + 0xa4);
     do {
-      if (parameter2 <= localValue_84) {
+      if (arg2 <= local_84) {
         return;
       }
-      pointerValue5 = (int32_t *)*localValue_7c;
-      if (*pointerValue5 != 0) {
-        doubleValue1 = (double)((float)pointerValue5[8] * (float)pointerValue5[0xd]);
-        doubleValue2 = (double)((float)pointerValue5[9] * (float)pointerValue5[0xd]);
-        doubleValue3 = (double)((float)pointerValue5[10] * (float)pointerValue5[0xd]);
-        floatValue6 = (float)pointerValue5[8] * (float)pointerValue5[0xd] * 0.5;
-        floatValue7 = (float)pointerValue5[9] * (float)pointerValue5[0xd] * 0.5;
-        floatValue8 = (float)pointerValue5[10] * (float)pointerValue5[0xd] * 0.5;
-        localValue_20 = (double)(floatValue6 + (float)*(double *)(pointerValue5 + 2));
-        localValue_18 = (double)(floatValue7 + (float)*(double *)(pointerValue5 + 4));
-        localValue_10 = (double)(floatValue8 + (float)*(double *)(pointerValue5 + 6));
-        floatValue12 = (long double)Vec3d_DistanceSq(parameter4,&localValue_20);
-        if (floatValue12 < (long double)floatValue8 * (long double)floatValue8 +
-                     (long double)floatValue7 * (long double)floatValue7 + (long double)floatValue6 * (long double)floatValue6 +
+      ptrVal5 = (int32_t *)*local_7c;
+      if (*ptrVal5 != 0) {
+        dVal1 = (double)((float)ptrVal5[8] * (float)ptrVal5[0xd]);
+        dVal2 = (double)((float)ptrVal5[9] * (float)ptrVal5[0xd]);
+        dVal3 = (double)((float)ptrVal5[10] * (float)ptrVal5[0xd]);
+        fVal6 = (float)ptrVal5[8] * (float)ptrVal5[0xd] * 0.5;
+        fVal7 = (float)ptrVal5[9] * (float)ptrVal5[0xd] * 0.5;
+        fVal8 = (float)ptrVal5[10] * (float)ptrVal5[0xd] * 0.5;
+        local_20 = (double)(fVal6 + (float)*(double *)(ptrVal5 + 2));
+        local_18 = (double)(fVal7 + (float)*(double *)(ptrVal5 + 4));
+        local_10 = (double)(fVal8 + (float)*(double *)(ptrVal5 + 6));
+        fVal12 = (long double)Vec3d_DistanceSq(arg4,&local_20);
+        if (fVal12 < (long double)fVal8 * (long double)fVal8 +
+                     (long double)fVal7 * (long double)fVal7 + (long double)fVal6 * (long double)fVal6 +
                      (long double)268435456.0) {
-          doubleValue4 = parameter4[2];
-          unsignedPointer10 = (uint32_t *)(*localValue_7c + 8);
-          doublePointer11 = &localValue_38;
-          for (integerValue9 = 6; integerValue9 != 0; integerValue9 = integerValue9 + -1) {
-            *(uint32_t *)doublePointer11 = *unsignedPointer10;
-            unsignedPointer10 = unsignedPointer10 + 1;
-            doublePointer11 = (double *)((int32_t)doublePointer11 + 4);
+          dVal4 = arg4[2];
+          uPtr10 = (uint32_t *)(*local_7c + 8);
+          dPtr11 = &local_38;
+          for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
+            *(uint32_t *)dPtr11 = *uPtr10;
+            uPtr10 = uPtr10 + 1;
+            dPtr11 = (double *)((int32_t)dPtr11 + 4);
           }
-          doubleValue4 = ((*parameter4 - localValue_38) * doubleValue1 +
-                  (parameter4[1] - localValue_30) * doubleValue2 + (doubleValue4 - localValue_28) * doubleValue3) /
-                  (doubleValue1 * doubleValue1 + doubleValue2 * doubleValue2 + doubleValue3 * doubleValue3);
-          if ((0.0 <= doubleValue4) || (doubleValue4 <= 1.0)) {
-            *parameter1 = localValue_38 + doubleValue4 * doubleValue1;
-            parameter1[1] = localValue_30 + doubleValue4 * doubleValue2;
-            parameter1[2] = localValue_28 + doubleValue4 * doubleValue3;
-            floatValue12 = (long double)Vec3d_Distance(parameter1,parameter4);
-            if (floatValue12 < (long double)16384.0) {
-              parameter1 = parameter1 + 3;
-              localValue_84 = localValue_84 + 1;
+          dVal4 = ((*arg4 - local_38) * dVal1 +
+                  (arg4[1] - local_30) * dVal2 + (dVal4 - local_28) * dVal3) /
+                  (dVal1 * dVal1 + dVal2 * dVal2 + dVal3 * dVal3);
+          if ((0.0 <= dVal4) || (dVal4 <= 1.0)) {
+            *arg1 = local_38 + dVal4 * dVal1;
+            arg1[1] = local_30 + dVal4 * dVal2;
+            arg1[2] = local_28 + dVal4 * dVal3;
+            fVal12 = (long double)Vec3d_Distance(arg1,arg4);
+            if (fVal12 < (long double)16384.0) {
+              arg1 = arg1 + 3;
+              local_84 = local_84 + 1;
             }
           }
         }
       }
-      localValue_80 = localValue_80 + 1;
-      localValue_7c = localValue_7c + 1;
-    } while (localValue_80 < *(int32_t *)(parameter3 + 0x94));
+      local_80 = local_80 + 1;
+      local_7c = local_7c + 1;
+    } while (local_80 < *(int32_t *)(arg3 + 0x94));
   }
   return;
 }

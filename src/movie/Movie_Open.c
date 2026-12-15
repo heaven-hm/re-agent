@@ -3,7 +3,7 @@
  *
  * Name      : Movie_Open
  * Module    : movie
- * Signature : uint32_t * Movie_Open(uint32_t parameter1,int32_t parameter2,uint32_t parameter3)
+ * Signature : uint32_t * Movie_Open(uint32_t arg1,int32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "movie.h"
 
-uint32_t * Movie_Open(uint32_t parameter1,int32_t parameter2,uint32_t parameter3)
+uint32_t * Movie_Open(uint32_t arg1,int32_t arg2,uint32_t arg3)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
+  char cVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
 
-  unsignedPointer3 = &globalData_005c8e48;
-  for (integerValue2 = 0x454; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer3 = 0;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  uPtr3 = &globalData_005c8e48;
+  for (iVal2 = 0x454; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr3 = 0;
+    uPtr3 = uPtr3 + 1;
   }
-  _globalData_005c8e60 = parameter3;
+  _globalData_005c8e60 = arg3;
   globalData_005c8e40 = 0;
-  characterValue1 = Movie_OpenFile(&globalData_005c8e48,parameter1);
-  if (characterValue1 == '\0') {
+  cVal1 = Movie_OpenFile(&globalData_005c8e48,arg1);
+  if (cVal1 == '\0') {
     Display_CreateSurface();
     return (uint32_t *)0x0;
   }
-  characterValue1 = Display_CouldnTReadPixelForm(&globalData_005c8e48);
-  if (characterValue1 == '\0') {
+  cVal1 = Display_CouldnTReadPixelForm(&globalData_005c8e48);
+  if (cVal1 == '\0') {
     Display_CreateSurface(&globalData_005c8e48);
     return (uint32_t *)0x0;
   }
-  if (parameter2 != 0) {
-    characterValue1 = Movie_LoadSubtitles(&globalData_005c8e48,parameter1,parameter2);
-    if (characterValue1 == '\0') {
+  if (arg2 != 0) {
+    cVal1 = Movie_LoadSubtitles(&globalData_005c8e48,arg1,arg2);
+    if (cVal1 == '\0') {
       Display_CreateSurface(&globalData_005c8e48);
       return (uint32_t *)0x0;
     }
   }
-  characterValue1 = Movie_OpenSound(&globalData_005c8e48,parameter1);
-  if (characterValue1 == '\0') {
+  cVal1 = Movie_OpenSound(&globalData_005c8e48,arg1);
+  if (cVal1 == '\0') {
     Display_CreateSurface(&globalData_005c8e48);
     return (uint32_t *)0x0;
   }

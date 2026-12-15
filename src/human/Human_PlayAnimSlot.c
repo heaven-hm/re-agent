@@ -3,7 +3,7 @@
  *
  * Name      : Human_PlayAnimSlot
  * Module    : human
- * Signature : void Human_PlayAnimSlot(int32_t parameter1,int32_t parameter2,uint32_t parameter3)
+ * Signature : void Human_PlayAnimSlot(int32_t arg1,int32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void Human_PlayAnimSlot(int32_t parameter1,int32_t parameter2,uint32_t parameter3)
+void Human_PlayAnimSlot(int32_t arg1,int32_t arg2,uint32_t arg3)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
-  unsignedPointer1 = (uint32_t *)(*(int32_t *)(parameter1 + 0x338) + parameter2 * 8);
-  Human_PlayAnim(parameter1,*unsignedPointer1,unsignedPointer1[1],parameter3);
+  uPtr1 = (uint32_t *)(*(int32_t *)(arg1 + 0x338) + arg2 * 8);
+  Human_PlayAnim(arg1,*uPtr1,uPtr1[1],arg3);
   return;
 }

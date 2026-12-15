@@ -3,7 +3,7 @@
  *
  * Name      : FlatLayer_Create
  * Module    : misc
- * Signature : void FlatLayer_Create(int32_t parameter1)
+ * Signature : void FlatLayer_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "misc.h"
 
-void FlatLayer_Create(int32_t parameter1)
+void FlatLayer_Create(int32_t arg1)
 {
-  *(uint32_t *)(parameter1 + 0x44) = 0;
-  *(uint32_t *)(parameter1 + 0x24c) = 0;
-  *(uint32_t *)(parameter1 + 0x250) = 0;
-  *(uint32_t *)(parameter1 + 0x254) = 0;
-  *(uint32_t *)(parameter1 + 600) = 0;
-  *(uint32_t *)(parameter1 + 0x248) = 0x38d1b717;
-  *(uint32_t *)(parameter1 + 0x25c) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x260) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x264) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x268) = 0x3f800000;
-  Game_DataSymbolLoad(parameter1 + 0x48,&globalData_00567c74);
-  Game_DataSymbolLoad(parameter1 + 0x148,&globalData_00567c74);
+  *(uint32_t *)(arg1 + 0x44) = 0;
+  *(uint32_t *)(arg1 + 0x24c) = 0;
+  *(uint32_t *)(arg1 + 0x250) = 0;
+  *(uint32_t *)(arg1 + 0x254) = 0;
+  *(uint32_t *)(arg1 + 600) = 0;
+  *(uint32_t *)(arg1 + 0x248) = 0x38d1b717;
+  *(uint32_t *)(arg1 + 0x25c) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x260) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x264) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x268) = 0x3f800000;
+  Game_DataSymbolLoad(arg1 + 0x48,&globalData_00567c74);
+  Game_DataSymbolLoad(arg1 + 0x148,&globalData_00567c74);
   return;
 }

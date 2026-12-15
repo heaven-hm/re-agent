@@ -3,7 +3,7 @@
  *
  * Name      : Display_FailedToLockFramebuf
  * Module    : display
- * Signature : void Display_FailedToLockFramebuf(int32_t parameter1)
+ * Signature : void Display_FailedToLockFramebuf(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,150 +15,150 @@
  */
 #include "display.h"
 
-void Display_FailedToLockFramebuf(int32_t parameter1)
+void Display_FailedToLockFramebuf(int32_t arg1)
 {
-  uint16_t unsignedValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  char *codePointer5;
-  char *codePointer6;
-  uint8_t localValue_4a4 [1024];
-  uint32_t localValue_a4 [2];
-  int32_t localValue_9c;
-  int32_t localValue_98;
-  int32_t localValue_94;
-  uint32_t *localValue_80;
-  uint8_t localValue_58;
-  int32_t localValue_50;
-  uint32_t localValue_4c;
-  uint32_t localValue_48;
-  uint32_t localValue_44;
-  int32_t localValue_28;
-  int32_t localValue_24;
-  int32_t localValue_20;
-  int32_t localValue_1c;
-  int32_t localValue_18;
-  int32_t localValue_14;
-  int32_t localValue_10;
-  int32_t localValue_c;
-  int32_t localValue_8;
+  uint16_t uVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  char *cPtr5;
+  char *cPtr6;
+  uint8_t local_4a4 [1024];
+  uint32_t local_a4 [2];
+  int32_t local_9c;
+  int32_t local_98;
+  int32_t local_94;
+  uint32_t *local_80;
+  uint8_t local_58;
+  int32_t local_50;
+  uint32_t local_4c;
+  uint32_t local_48;
+  uint32_t local_44;
+  int32_t local_28;
+  int32_t local_24;
+  int32_t local_20;
+  int32_t local_1c;
+  int32_t local_18;
+  int32_t local_14;
+  int32_t local_10;
+  int32_t local_c;
+  int32_t local_8;
 
-  localValue_a4[0] = 0x7c;
-  integerValue3 = (**(CodePointer **)(*globalData_005ca100 + 100))(globalData_005ca100,0,localValue_a4,1,0);
-  if (integerValue3 != 0) {
-    Game_DataSymbolLoad(localValue_4a4,string_Failed_to_lock_framebuffer_005438bc);
-    unsignedValue4 = DDraw_GetErrorString(integerValue3);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,localValue_4a4,unsignedValue4);
+  local_a4[0] = 0x7c;
+  iVal3 = (**(CodePointer **)(*globalData_005ca100 + 100))(globalData_005ca100,0,local_a4,1,0);
+  if (iVal3 != 0) {
+    Game_DataSymbolLoad(local_4a4,string_Failed_to_lock_framebuffer_005438bc);
+    uVal4 = DDraw_GetErrorString(iVal3);
+    Error_Show(string_s_DirectX_error_message_s_005422a4,local_4a4,uVal4);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  localValue_18 = 0;
-  if (localValue_4c != 0) {
-    for (; (localValue_4c >> localValue_18 & 1) == 0; localValue_18 = localValue_18 + 1) {
+  local_18 = 0;
+  if (local_4c != 0) {
+    for (; (local_4c >> local_18 & 1) == 0; local_18 = local_18 + 1) {
     }
   }
-  localValue_1c = 0;
-  if (localValue_48 != 0) {
-    for (; (localValue_48 >> localValue_1c & 1) == 0; localValue_1c = localValue_1c + 1) {
+  local_1c = 0;
+  if (local_48 != 0) {
+    for (; (local_48 >> local_1c & 1) == 0; local_1c = local_1c + 1) {
     }
   }
-  localValue_14 = 0;
-  if (localValue_44 != 0) {
-    for (; (localValue_44 >> localValue_14 & 1) == 0; localValue_14 = localValue_14 + 1) {
+  local_14 = 0;
+  if (local_44 != 0) {
+    for (; (local_44 >> local_14 & 1) == 0; local_14 = local_14 + 1) {
     }
   }
-  localValue_10 = 0x1f;
-  if (localValue_4c != 0) {
-    for (; localValue_4c >> localValue_10 == 0; localValue_10 = localValue_10 + -1) {
+  local_10 = 0x1f;
+  if (local_4c != 0) {
+    for (; local_4c >> local_10 == 0; local_10 = local_10 + -1) {
     }
   }
-  localValue_c = 0x1f;
-  if (localValue_48 != 0) {
-    for (; localValue_48 >> localValue_c == 0; localValue_c = localValue_c + -1) {
+  local_c = 0x1f;
+  if (local_48 != 0) {
+    for (; local_48 >> local_c == 0; local_c = local_c + -1) {
     }
   }
-  localValue_8 = 0x1f;
-  if (localValue_44 != 0) {
-    for (; localValue_44 >> localValue_8 == 0; localValue_8 = localValue_8 + -1) {
+  local_8 = 0x1f;
+  if (local_44 != 0) {
+    for (; local_44 >> local_8 == 0; local_8 = local_8 + -1) {
     }
   }
-  localValue_24 = (localValue_10 - localValue_18) + 1;
-  localValue_20 = (localValue_c - localValue_1c) + 1;
-  localValue_28 = (localValue_8 - localValue_14) + 1;
-  codePointer5 = *(char **)(parameter1 + 0xc);
-  if ((localValue_58 & 0x40) == 0) {
+  local_24 = (local_10 - local_18) + 1;
+  local_20 = (local_c - local_1c) + 1;
+  local_28 = (local_8 - local_14) + 1;
+  cPtr5 = *(char **)(arg1 + 0xc);
+  if ((local_58 & 0x40) == 0) {
     Error_Show(string_Invalid_framebuffer_format_005438a0);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  if (localValue_50 == 0x20) {
-    parameter1 = 0;
-    if (0 < localValue_9c) {
+  if (local_50 == 0x20) {
+    arg1 = 0;
+    if (0 < local_9c) {
       do {
-        integerValue3 = 0;
-        if (0 < localValue_98) {
-          localValue_8 = 8 - localValue_28;
-          localValue_c = 8 - localValue_20;
-          localValue_10 = 8 - localValue_24;
-          codePointer6 = codePointer5;
+        iVal3 = 0;
+        if (0 < local_98) {
+          local_8 = 8 - local_28;
+          local_c = 8 - local_20;
+          local_10 = 8 - local_24;
+          cPtr6 = cPtr5;
           do {
-            unsignedValue2 = *localValue_80;
-            localValue_80 = localValue_80 + 1;
-            *codePointer6 = (char)(unsignedValue2 >> ((uint8_t)localValue_14 & 0x1f)) << ((uint8_t)localValue_8 & 0x1f);
-            codePointer6[1] = (char)(unsignedValue2 >> ((uint8_t)localValue_1c & 0x1f)) << ((uint8_t)localValue_c & 0x1f);
-            codePointer5 = codePointer6 + 3;
-            integerValue3 = integerValue3 + 1;
-            codePointer6[2] = (char)(unsignedValue2 >> ((uint8_t)localValue_18 & 0x1f)) << ((uint8_t)localValue_10 & 0x1f);
-            codePointer6 = codePointer5;
-          } while (integerValue3 < localValue_98);
+            uVal2 = *local_80;
+            local_80 = local_80 + 1;
+            *cPtr6 = (char)(uVal2 >> ((uint8_t)local_14 & 0x1f)) << ((uint8_t)local_8 & 0x1f);
+            cPtr6[1] = (char)(uVal2 >> ((uint8_t)local_1c & 0x1f)) << ((uint8_t)local_c & 0x1f);
+            cPtr5 = cPtr6 + 3;
+            iVal3 = iVal3 + 1;
+            cPtr6[2] = (char)(uVal2 >> ((uint8_t)local_18 & 0x1f)) << ((uint8_t)local_10 & 0x1f);
+            cPtr6 = cPtr5;
+          } while (iVal3 < local_98);
         }
-        parameter1 = parameter1 + 1;
-        localValue_80 = (uint32_t *)((int32_t)localValue_80 + localValue_94 + localValue_98 * -4);
-      } while (parameter1 < localValue_9c);
+        arg1 = arg1 + 1;
+        local_80 = (uint32_t *)((int32_t)local_80 + local_94 + local_98 * -4);
+      } while (arg1 < local_9c);
     }
   }
   else {
-    if (localValue_50 != 0x10) {
+    if (local_50 != 0x10) {
       Error_Show(string_Invalid_framebuffer_format_005438a0);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    parameter1 = 0;
-    if (0 < localValue_9c) {
+    arg1 = 0;
+    if (0 < local_9c) {
       do {
-        integerValue3 = 0;
-        if (0 < localValue_98) {
-          localValue_8 = 8 - localValue_28;
-          localValue_c = 8 - localValue_20;
-          localValue_10 = 8 - localValue_24;
-          codePointer6 = codePointer5;
+        iVal3 = 0;
+        if (0 < local_98) {
+          local_8 = 8 - local_28;
+          local_c = 8 - local_20;
+          local_10 = 8 - local_24;
+          cPtr6 = cPtr5;
           do {
-            unsignedValue1 = (uint16_t)*localValue_80;
-            localValue_80 = (uint32_t *)((int32_t)localValue_80 + 2);
-            *codePointer6 = (char)(unsignedValue1 >> ((uint8_t)localValue_14 & 0x1f)) << ((uint8_t)localValue_8 & 0x1f);
-            codePointer6[1] = (char)(unsignedValue1 >> ((uint8_t)localValue_1c & 0x1f)) << ((uint8_t)localValue_c & 0x1f);
-            codePointer5 = codePointer6 + 3;
-            integerValue3 = integerValue3 + 1;
-            codePointer6[2] = (char)(unsignedValue1 >> ((uint8_t)localValue_18 & 0x1f)) << ((uint8_t)localValue_10 & 0x1f);
-            codePointer6 = codePointer5;
-          } while (integerValue3 < localValue_98);
+            uVal1 = (uint16_t)*local_80;
+            local_80 = (uint32_t *)((int32_t)local_80 + 2);
+            *cPtr6 = (char)(uVal1 >> ((uint8_t)local_14 & 0x1f)) << ((uint8_t)local_8 & 0x1f);
+            cPtr6[1] = (char)(uVal1 >> ((uint8_t)local_1c & 0x1f)) << ((uint8_t)local_c & 0x1f);
+            cPtr5 = cPtr6 + 3;
+            iVal3 = iVal3 + 1;
+            cPtr6[2] = (char)(uVal1 >> ((uint8_t)local_18 & 0x1f)) << ((uint8_t)local_10 & 0x1f);
+            cPtr6 = cPtr5;
+          } while (iVal3 < local_98);
         }
-        parameter1 = parameter1 + 1;
-        localValue_80 = (uint32_t *)((int32_t)localValue_80 + localValue_94 + localValue_98 * -2);
-      } while (parameter1 < localValue_9c);
+        arg1 = arg1 + 1;
+        local_80 = (uint32_t *)((int32_t)local_80 + local_94 + local_98 * -2);
+      } while (arg1 < local_9c);
     }
   }
-  integerValue3 = (**(CodePointer **)(*globalData_005ca100 + 0x80))(globalData_005ca100,0);
-  if (integerValue3 == 0) {
+  iVal3 = (**(CodePointer **)(*globalData_005ca100 + 0x80))(globalData_005ca100,0);
+  if (iVal3 == 0) {
     return;
   }
-  Game_DataSymbolLoad(localValue_4a4,string_Failed_to_unlock_framebuffer_00543880);
-  unsignedValue4 = DDraw_GetErrorString(integerValue3);
-  Error_Show(string_s_DirectX_error_message_s_005422a4,localValue_4a4,unsignedValue4);
+  Game_DataSymbolLoad(local_4a4,string_Failed_to_unlock_framebuffer_00543880);
+  uVal4 = DDraw_GetErrorString(iVal3);
+  Error_Show(string_s_DirectX_error_message_s_005422a4,local_4a4,uVal4);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

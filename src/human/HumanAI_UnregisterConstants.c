@@ -17,7 +17,7 @@
 
 void HumanAI_UnregisterConstants(void)
 {
-  uint8_t **unsignedPointerPointer1;
+  uint8_t **uPtrPtr1;
 
   Script_UnregisterSymbol(string_AIEVENT_CREATE_0053dd5c);
   Script_UnregisterSymbol(string_AIEVENT_DELETE_0053dd4c);
@@ -47,11 +47,11 @@ void HumanAI_UnregisterConstants(void)
   Script_UnregisterSymbol(string_AIACTIONFLAG_PUSHABLE_0053db74);
   Script_UnregisterSymbol(string_HUMANAI_DETECTIONEVENT_GUNSHOT_R_0053db4c);
   Script_UnregisterSymbol(string_HUMANAI_DETECTIONEVENT_GUNSHOT_S_0053db1c);
-  unsignedPointerPointer1 = &globalPointer_string_AITYPE_RPG_0053c9c0;
+  uPtrPtr1 = &globalPointer_string_AITYPE_RPG_0053c9c0;
   do {
-    Script_UnregisterSymbol(*unsignedPointerPointer1);
-    unsignedPointerPointer1 = unsignedPointerPointer1 + 1;
-  } while ((int32_t)unsignedPointerPointer1 < 0x53ca34);
+    Script_UnregisterSymbol(*uPtrPtr1);
+    uPtrPtr1 = uPtrPtr1 + 1;
+  } while ((int32_t)uPtrPtr1 < 0x53ca34);
   Script_UnregisterSymbol(string_AIALARMACCESS_BEFORECOMBAT_0053db00);
   Script_UnregisterSymbol(string_AIALARMACCESS_AFTERCOMBAT_0053dae4);
   return;

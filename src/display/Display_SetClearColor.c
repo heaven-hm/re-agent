@@ -3,7 +3,7 @@
  *
  * Name      : Display_SetClearColor
  * Module    : display
- * Signature : void Display_SetClearColor(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void Display_SetClearColor(uint32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "display.h"
 
-void Display_SetClearColor(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+void Display_SetClearColor(uint32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  globalData_00bcadf0 = parameter1 & 0xff;
-  globalData_00bcadf4 = parameter2 & 0xff;
-  globalData_00bcadf8 = parameter3 & 0xff;
+  globalData_00bcadf0 = arg1 & 0xff;
+  globalData_00bcadf4 = arg2 & 0xff;
+  globalData_00bcadf8 = arg3 & 0xff;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_UpdateBounce
  * Module    : weapon
- * Signature : void Grenade_UpdateBounce(int32_t parameter1)
+ * Signature : void Grenade_UpdateBounce(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "weapon.h"
 
-void Grenade_UpdateBounce(int32_t parameter1)
+void Grenade_UpdateBounce(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
+  uint32_t uVal1;
+  int32_t iVal2;
 
-  if (*(int32_t *)(parameter1 + 0x1b8) == 0) {
-    integerValue2 = Flow_GetFrames();
-    if (10 < integerValue2 - *(int32_t *)(parameter1 + 0x724)) {
-      *(uint8_t *)(parameter1 + 0x728) = 0;
+  if (*(int32_t *)(arg1 + 0x1b8) == 0) {
+    iVal2 = Flow_GetFrames();
+    if (10 < iVal2 - *(int32_t *)(arg1 + 0x724)) {
+      *(uint8_t *)(arg1 + 0x728) = 0;
     }
   }
-  else if (*(char *)(parameter1 + 0x728) == '\0') {
-    unsignedValue1 = Level_GetDynamic(string_grenade_bnc_1_0054073c);
-    integerValue2 = Sound_Play(unsignedValue1);
-    if (integerValue2 != 0) {
-      Sound_SetPos(integerValue2,parameter1 + 0x20);
+  else if (*(char *)(arg1 + 0x728) == '\0') {
+    uVal1 = Level_GetDynamic(string_grenade_bnc_1_0054073c);
+    iVal2 = Sound_Play(uVal1);
+    if (iVal2 != 0) {
+      Sound_SetPos(iVal2,arg1 + 0x20);
     }
-    Grenade_MakeNoise(parameter1,0x12,2,0x46a00000);
-    *(uint8_t *)(parameter1 + 0x728) = 1;
-    unsignedValue1 = Flow_GetFrames();
-    *(uint32_t *)(parameter1 + 0x724) = unsignedValue1;
+    Grenade_MakeNoise(arg1,0x12,2,0x46a00000);
+    *(uint8_t *)(arg1 + 0x728) = 1;
+    uVal1 = Flow_GetFrames();
+    *(uint32_t *)(arg1 + 0x724) = uVal1;
     return;
   }
   return;

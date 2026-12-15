@@ -3,7 +3,7 @@
  *
  * Name      : AIClaim_IsClaimed
  * Module    : ai
- * Signature : uint32_t AIClaim_IsClaimed(int32_t parameter1)
+ * Signature : uint32_t AIClaim_IsClaimed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "ai.h"
 
-uint32_t AIClaim_IsClaimed(int32_t parameter1)
+uint32_t AIClaim_IsClaimed(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
 
-  unsignedPointer3 = (uint32_t *)*globalData_005bda28;
-  unsignedPointer2 = globalData_005bda28;
+  uPtr3 = (uint32_t *)*globalData_005bda28;
+  uPtr2 = globalData_005bda28;
   while( true ) {
-    unsignedPointer1 = unsignedPointer3;
-    if (unsignedPointer1 == (uint32_t *)0x0) {
+    uPtr1 = uPtr3;
+    if (uPtr1 == (uint32_t *)0x0) {
       return 0;
     }
-    if (unsignedPointer2[2] == parameter1) break;
-    unsignedPointer3 = (uint32_t *)*unsignedPointer1;
-    unsignedPointer2 = unsignedPointer1;
+    if (uPtr2[2] == arg1) break;
+    uPtr3 = (uint32_t *)*uPtr1;
+    uPtr2 = uPtr1;
   }
-  return ((uint32_t)(((uint64_t)((int3)((uint32_t)unsignedPointer1 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+  return ((uint32_t)(((uint64_t)((int3)((uint32_t)uPtr1 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
 }

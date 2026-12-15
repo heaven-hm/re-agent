@@ -3,7 +3,7 @@
  *
  * Name      : MipMapControl_Create
  * Module    : misc
- * Signature : void MipMapControl_Create(int32_t parameter1)
+ * Signature : void MipMapControl_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-void MipMapControl_Create(int32_t parameter1)
+void MipMapControl_Create(int32_t arg1)
 {
-  *(uint32_t *)(parameter1 + 0x20) = _globalData_00bc79f0;
-  *(uint32_t *)(parameter1 + 0x24) = globalData_00bc79e8;
-  *(int32_t *)(parameter1 + 0x28) = (int32_t)globalData_00bc79ec;
-  *(uint8_t *)(parameter1 + 0x2c) = globalData_00bc79ed;
+  *(uint32_t *)(arg1 + 0x20) = _globalData_00bc79f0;
+  *(uint32_t *)(arg1 + 0x24) = globalData_00bc79e8;
+  *(int32_t *)(arg1 + 0x28) = (int32_t)globalData_00bc79ec;
+  *(uint8_t *)(arg1 + 0x2c) = globalData_00bc79ed;
   return;
 }

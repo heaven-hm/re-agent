@@ -3,7 +3,7 @@
  *
  * Name      : Grid_LoadCharMap
  * Module    : render
- * Signature : int32_t Grid_LoadCharMap(int32_t parameter1,uint32_t parameter2)
+ * Signature : int32_t Grid_LoadCharMap(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "render.h"
 
-int32_t Grid_LoadCharMap(int32_t parameter1,uint32_t parameter2)
+int32_t Grid_LoadCharMap(int32_t arg1,uint32_t arg2)
 {
-  uint8_t unsignedValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint8_t *unsignedPointer5;
-  int32_t integerValue6;
+  uint8_t uVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint8_t *uPtr5;
+  int32_t iVal6;
 
-  Sprite_SetFixed(parameter2,1);
-  integerValue2 = Grid_New(*(uint32_t *)(parameter1 + 0x10),*(uint32_t *)(parameter1 + 0x14),parameter2);
-  integerValue3 = 0;
-  integerValue4 = 0;
-  if (*(int32_t *)(parameter1 + 0x14) < 1) {
-    return integerValue2;
+  Sprite_SetFixed(arg2,1);
+  iVal2 = Grid_New(*(uint32_t *)(arg1 + 0x10),*(uint32_t *)(arg1 + 0x14),arg2);
+  iVal3 = 0;
+  iVal4 = 0;
+  if (*(int32_t *)(arg1 + 0x14) < 1) {
+    return iVal2;
   }
   do {
-    integerValue6 = 0;
-    if (0 < *(int32_t *)(parameter1 + 0x10)) {
-      unsignedPointer5 = (uint8_t *)(integerValue4 * 0x10 + 0x24 + parameter1);
+    iVal6 = 0;
+    if (0 < *(int32_t *)(arg1 + 0x10)) {
+      uPtr5 = (uint8_t *)(iVal4 * 0x10 + 0x24 + arg1);
       do {
-        unsignedValue1 = *unsignedPointer5;
-        unsignedPointer5 = unsignedPointer5 + 0x10;
-        *(uint8_t *)(integerValue4 + 0x10 + integerValue2) = unsignedValue1;
-        integerValue4 = integerValue4 + 1;
-        integerValue6 = integerValue6 + 1;
-      } while (integerValue6 < *(int32_t *)(parameter1 + 0x10));
+        uVal1 = *uPtr5;
+        uPtr5 = uPtr5 + 0x10;
+        *(uint8_t *)(iVal4 + 0x10 + iVal2) = uVal1;
+        iVal4 = iVal4 + 1;
+        iVal6 = iVal6 + 1;
+      } while (iVal6 < *(int32_t *)(arg1 + 0x10));
     }
-    integerValue3 = integerValue3 + 1;
-  } while (integerValue3 < *(int32_t *)(parameter1 + 0x14));
-  return integerValue2;
+    iVal3 = iVal3 + 1;
+  } while (iVal3 < *(int32_t *)(arg1 + 0x14));
+  return iVal2;
 }

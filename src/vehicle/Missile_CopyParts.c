@@ -3,7 +3,7 @@
  *
  * Name      : Missile_CopyParts
  * Module    : vehicle
- * Signature : void Missile_CopyParts(int32_t parameter1)
+ * Signature : void Missile_CopyParts(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "vehicle.h"
 
-void Missile_CopyParts(int32_t parameter1)
+void Missile_CopyParts(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  int32_t integerValue5;
-  uint32_t *unsignedPointer6;
-  uint32_t *unsignedPointer7;
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  int32_t iVal5;
+  uint32_t *uPtr6;
+  uint32_t *uPtr7;
 
-  integerValue5 = 0;
-  integerValue3 = *(int32_t *)(*(int32_t *)(parameter1 + 0x1b4) + 0x2d4);
-  if (0 < *(int32_t *)(integerValue3 + 0x28)) {
-    unsignedPointer4 = (uint32_t *)(parameter1 + 0x748);
-    unsignedPointer1 = (uint32_t *)(integerValue3 + 0x2c);
+  iVal5 = 0;
+  iVal3 = *(int32_t *)(*(int32_t *)(arg1 + 0x1b4) + 0x2d4);
+  if (0 < *(int32_t *)(iVal3 + 0x28)) {
+    uPtr4 = (uint32_t *)(arg1 + 0x748);
+    uPtr1 = (uint32_t *)(iVal3 + 0x2c);
     do {
-      integerValue5 = integerValue5 + 1;
-      unsignedPointer6 = unsignedPointer1;
-      unsignedPointer7 = unsignedPointer4;
-      for (integerValue2 = 7; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-        *unsignedPointer7 = *unsignedPointer6;
-        unsignedPointer6 = unsignedPointer6 + 1;
-        unsignedPointer7 = unsignedPointer7 + 1;
+      iVal5 = iVal5 + 1;
+      uPtr6 = uPtr1;
+      uPtr7 = uPtr4;
+      for (iVal2 = 7; iVal2 != 0; iVal2 = iVal2 + -1) {
+        *uPtr7 = *uPtr6;
+        uPtr6 = uPtr6 + 1;
+        uPtr7 = uPtr7 + 1;
       }
-      unsignedPointer1 = unsignedPointer1 + 7;
-      unsignedPointer4 = unsignedPointer4 + 7;
-    } while (integerValue5 < *(int32_t *)(integerValue3 + 0x28));
+      uPtr1 = uPtr1 + 7;
+      uPtr4 = uPtr4 + 7;
+    } while (iVal5 < *(int32_t *)(iVal3 + 0x28));
   }
-  unsignedPointer1 = (uint32_t *)(parameter1 + 0x748);
-  unsignedPointer4 = (uint32_t *)(parameter1 + 0x780);
-  for (integerValue3 = 7; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer4 = *unsignedPointer1;
-    unsignedPointer1 = unsignedPointer1 + 1;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  uPtr1 = (uint32_t *)(arg1 + 0x748);
+  uPtr4 = (uint32_t *)(arg1 + 0x780);
+  for (iVal3 = 7; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr4 = *uPtr1;
+    uPtr1 = uPtr1 + 1;
+    uPtr4 = uPtr4 + 1;
   }
-  *(float *)(parameter1 + 0x794) = -*(float *)(parameter1 + 0x794);
-  unsignedPointer1 = (uint32_t *)(parameter1 + 0x764);
-  unsignedPointer4 = (uint32_t *)(parameter1 + 0x79c);
-  for (integerValue3 = 7; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer4 = *unsignedPointer1;
-    unsignedPointer1 = unsignedPointer1 + 1;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  *(float *)(arg1 + 0x794) = -*(float *)(arg1 + 0x794);
+  uPtr1 = (uint32_t *)(arg1 + 0x764);
+  uPtr4 = (uint32_t *)(arg1 + 0x79c);
+  for (iVal3 = 7; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr4 = *uPtr1;
+    uPtr1 = uPtr1 + 1;
+    uPtr4 = uPtr4 + 1;
   }
-  *(float *)(parameter1 + 0x7b0) = -*(float *)(parameter1 + 0x7b0);
+  *(float *)(arg1 + 0x7b0) = -*(float *)(arg1 + 0x7b0);
   return;
 }

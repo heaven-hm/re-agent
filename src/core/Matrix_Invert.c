@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_Invert
  * Module    : core
- * Signature : void Matrix_Invert(float *parameter1,float *parameter2)
+ * Signature : void Matrix_Invert(float *arg1,float *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "core.h"
 
-void Matrix_Invert(float *parameter1,float *parameter2)
+void Matrix_Invert(float *arg1,float *arg2)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  float *floatPointer3;
-  float localValue_28 [4];
-  float localValue_18;
-  float localValue_14;
-  float localValue_10;
-  float localValue_c;
-  float localValue_8;
-  int32_t localValue_4;
+  float fVal1;
+  int32_t iVal2;
+  float *fPtr3;
+  float local_28 [4];
+  float local_18;
+  float local_14;
+  float local_10;
+  float local_c;
+  float local_8;
+  int32_t local_4;
 
-  floatValue1 = 1.0 / ((((parameter2[6] * parameter2[5] * parameter2[1] +
-                   parameter2[3] * parameter2[7] * parameter2[2] + parameter2[8] * parameter2[4] * *parameter2) -
-                  parameter2[5] * parameter2[7] * *parameter2) - parameter2[8] * parameter2[3] * parameter2[1]) -
-                parameter2[6] * parameter2[4] * parameter2[2]);
-  localValue_28[0] = (parameter2[8] * parameter2[4] - parameter2[5] * parameter2[7]) * floatValue1;
-  localValue_28[1] = -((parameter2[8] * parameter2[3] - parameter2[6] * parameter2[5]) * floatValue1);
-  localValue_28[2] = (parameter2[3] * parameter2[7] - parameter2[6] * parameter2[4]) * floatValue1;
-  localValue_28[3] = -((parameter2[8] * parameter2[1] - parameter2[2] * parameter2[7]) * floatValue1);
-  localValue_18 = (parameter2[8] * *parameter2 - parameter2[6] * parameter2[2]) * floatValue1;
-  localValue_14 = -((*parameter2 * parameter2[7] - parameter2[6] * parameter2[1]) * floatValue1);
-  localValue_10 = (parameter2[5] * parameter2[1] - parameter2[2] * parameter2[4]) * floatValue1;
-  localValue_c = -((parameter2[5] * *parameter2 - parameter2[3] * parameter2[2]) * floatValue1);
-  localValue_4 = (int32_t)parameter2[9] + 1;
-  localValue_8 = (parameter2[4] * *parameter2 - parameter2[3] * parameter2[1]) * floatValue1;
-  floatPointer3 = localValue_28;
-  for (integerValue2 = 10; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *parameter1 = *floatPointer3;
-    floatPointer3 = floatPointer3 + 1;
-    parameter1 = parameter1 + 1;
+  fVal1 = 1.0 / ((((arg2[6] * arg2[5] * arg2[1] +
+                   arg2[3] * arg2[7] * arg2[2] + arg2[8] * arg2[4] * *arg2) -
+                  arg2[5] * arg2[7] * *arg2) - arg2[8] * arg2[3] * arg2[1]) -
+                arg2[6] * arg2[4] * arg2[2]);
+  local_28[0] = (arg2[8] * arg2[4] - arg2[5] * arg2[7]) * fVal1;
+  local_28[1] = -((arg2[8] * arg2[3] - arg2[6] * arg2[5]) * fVal1);
+  local_28[2] = (arg2[3] * arg2[7] - arg2[6] * arg2[4]) * fVal1;
+  local_28[3] = -((arg2[8] * arg2[1] - arg2[2] * arg2[7]) * fVal1);
+  local_18 = (arg2[8] * *arg2 - arg2[6] * arg2[2]) * fVal1;
+  local_14 = -((*arg2 * arg2[7] - arg2[6] * arg2[1]) * fVal1);
+  local_10 = (arg2[5] * arg2[1] - arg2[2] * arg2[4]) * fVal1;
+  local_c = -((arg2[5] * *arg2 - arg2[3] * arg2[2]) * fVal1);
+  local_4 = (int32_t)arg2[9] + 1;
+  local_8 = (arg2[4] * *arg2 - arg2[3] * arg2[1]) * fVal1;
+  fPtr3 = local_28;
+  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *arg1 = *fPtr3;
+    fPtr3 = fPtr3 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

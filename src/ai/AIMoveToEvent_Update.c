@@ -3,7 +3,7 @@
  *
  * Name      : AIMoveToEvent_Update
  * Module    : ai
- * Signature : void AIMoveToEvent_Update(uint32_t parameter1,int32_t parameter2)
+ * Signature : void AIMoveToEvent_Update(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "ai.h"
 
-void AIMoveToEvent_Update(uint32_t parameter1,int32_t parameter2)
+void AIMoveToEvent_Update(uint32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  char characterValue2;
+  int32_t iVal1;
+  char cVal2;
 
-  integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  if (*(char *)(integerValue1 + 0x24) == '\0') {
-    HumanAI_SetWalk(parameter1);
+  iVal1 = *(int32_t *)(arg2 + 0x28);
+  if (*(char *)(iVal1 + 0x24) == '\0') {
+    HumanAI_SetWalk(arg1);
   }
   else {
     HumanAI_SetRun();
   }
   Debug_Log
-            (parameter1,0xffffffff,string_Move_to_event_d_00541b30,*(uint32_t *)(integerValue1 + 0x20));
-  characterValue2 = HumanAI_RunTo(parameter1,*(uint32_t *)(integerValue1 + 0x20),integerValue1 + 8,1);
-  if (characterValue2 != '\0') {
-    HumanAI_EndAction(parameter1,parameter2);
+            (arg1,0xffffffff,string_Move_to_event_d_00541b30,*(uint32_t *)(iVal1 + 0x20));
+  cVal2 = HumanAI_RunTo(arg1,*(uint32_t *)(iVal1 + 0x20),iVal1 + 8,1);
+  if (cVal2 != '\0') {
+    HumanAI_EndAction(arg1,arg2);
   }
   return;
 }

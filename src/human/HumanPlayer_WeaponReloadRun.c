@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponReloadRun
  * Module    : human
- * Signature : void HumanPlayer_WeaponReloadRun(int32_t parameter1,int32_t parameter2)
+ * Signature : void HumanPlayer_WeaponReloadRun(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "human.h"
 
-void HumanPlayer_WeaponReloadRun(int32_t parameter1,int32_t parameter2)
+void HumanPlayer_WeaponReloadRun(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  CodePointer *codePointer3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  uint32_t *unsignedPointer7;
-  uint32_t *unsignedPointer8;
-  int32_t stackIntegerValue_24;
-  uint32_t stackArray_20 [7];
-  char stackCharacterValue_4;
-  uint8_t stackUnsignedValue_3;
+  int32_t iVal1;
+  uint32_t uVal2;
+  CodePointer *cPtr3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  uint32_t *uPtr7;
+  uint32_t *uPtr8;
+  int32_t stackI_24;
+  uint32_t stackArr_20 [7];
+  char stackC_4;
+  uint8_t stackU_3;
 
-  integerValue1 = *(int32_t *)(parameter2 + 0x4ec);
-  integerValue4 = WeaponSlots_Get(parameter2 + 0x4c4,0);
-  *(uint8_t *)(parameter2 + 0x4d0) = 0;
-  stackIntegerValue_24 = parameter2;
-  unsignedPointer7 = (uint32_t *)(integerValue1 + 0x208);
-  unsignedPointer8 = stackArray_20;
-  for (integerValue6 = 7; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-    *unsignedPointer8 = *unsignedPointer7;
-    unsignedPointer7 = unsignedPointer7 + 1;
-    unsignedPointer8 = unsignedPointer8 + 1;
+  iVal1 = *(int32_t *)(arg2 + 0x4ec);
+  iVal4 = WeaponSlots_Get(arg2 + 0x4c4,0);
+  *(uint8_t *)(arg2 + 0x4d0) = 0;
+  stackI_24 = arg2;
+  uPtr7 = (uint32_t *)(iVal1 + 0x208);
+  uPtr8 = stackArr_20;
+  for (iVal6 = 7; iVal6 != 0; iVal6 = iVal6 + -1) {
+    *uPtr8 = *uPtr7;
+    uPtr7 = uPtr7 + 1;
+    uPtr8 = uPtr8 + 1;
   }
-  stackUnsignedValue_3 = globalData_0056e214;
-  unsignedValue5 = Human_GetEvent1();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue4 + 0x1c)])
-            (integerValue4,&stackIntegerValue_24);
-  if (stackCharacterValue_4 != '\0') {
-    *(uint8_t *)(parameter2 + 0x4d0) = 1;
-    unsignedValue2 = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 1;
-    *(uint32_t *)(parameter1 + 0xc) = unsignedValue2;
-    codePointer3 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 4);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer3;
-    (*codePointer3)(parameter1,parameter2);
+  stackU_3 = globalData_0056e214;
+  uVal5 = Human_GetEvent1();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal4 + 0x1c)])
+            (iVal4,&stackI_24);
+  if (stackC_4 != '\0') {
+    *(uint8_t *)(arg2 + 0x4d0) = 1;
+    uVal2 = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 1;
+    *(uint32_t *)(arg1 + 0xc) = uVal2;
+    cPtr3 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 4);
+    *(CodePointer **)(arg1 + 0x14) = cPtr3;
+    (*cPtr3)(arg1,arg2);
   }
   return;
 }

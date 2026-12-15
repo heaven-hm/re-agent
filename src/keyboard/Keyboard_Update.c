@@ -17,51 +17,51 @@
 
 void Keyboard_Update(void)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
 
   if (globalData_005c8e30 == 0) {
-    integerValue1 = (**(CodePointer **)(*globalData_005c8e24 + 0x1c))(globalData_005c8e24);
-    if (integerValue1 != 0) {
+    iVal1 = (**(CodePointer **)(*globalData_005c8e24 + 0x1c))(globalData_005c8e24);
+    if (iVal1 != 0) {
       return;
     }
     globalData_005c8e30 = 1;
   }
-  unsignedPointer2 = &globalData_00c28c62;
-  unsignedPointer3 = &globalData_00c28d62;
-  for (integerValue1 = 0x40; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer3 = *unsignedPointer2;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  uPtr2 = &globalData_00c28c62;
+  uPtr3 = &globalData_00c28d62;
+  for (iVal1 = 0x40; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr3 = *uPtr2;
+    uPtr2 = uPtr2 + 1;
+    uPtr3 = uPtr3 + 1;
   }
   if (globalData_00c28c60 == '\0') {
-    integerValue1 = AppContext_GetWinInput();
-    if (integerValue1 != 0) {
-      unsignedPointer2 = &globalData_00c28e80;
-      unsignedPointer3 = &globalData_00c28c62;
-      for (integerValue1 = 0x40; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-        *unsignedPointer3 = *unsignedPointer2;
-        unsignedPointer2 = unsignedPointer2 + 1;
-        unsignedPointer3 = unsignedPointer3 + 1;
+    iVal1 = AppContext_GetWinInput();
+    if (iVal1 != 0) {
+      uPtr2 = &globalData_00c28e80;
+      uPtr3 = &globalData_00c28c62;
+      for (iVal1 = 0x40; iVal1 != 0; iVal1 = iVal1 + -1) {
+        *uPtr3 = *uPtr2;
+        uPtr2 = uPtr2 + 1;
+        uPtr3 = uPtr3 + 1;
       }
       return;
     }
-    integerValue1 = (**(CodePointer **)(*globalData_005c8e24 + 0x24))(globalData_005c8e24,0x100,&globalData_00c28c62);
-    if (integerValue1 == 0) {
+    iVal1 = (**(CodePointer **)(*globalData_005c8e24 + 0x24))(globalData_005c8e24,0x100,&globalData_00c28c62);
+    if (iVal1 == 0) {
       return;
     }
-    integerValue1 = (**(CodePointer **)(*globalData_005c8e24 + 0x1c))(globalData_005c8e24);
-    if ((integerValue1 == 0) &&
-       (integerValue1 = (**(CodePointer **)(*globalData_005c8e24 + 0x24))(globalData_005c8e24,0x100,&globalData_00c28c62), integerValue1 == 0))
+    iVal1 = (**(CodePointer **)(*globalData_005c8e24 + 0x1c))(globalData_005c8e24);
+    if ((iVal1 == 0) &&
+       (iVal1 = (**(CodePointer **)(*globalData_005c8e24 + 0x24))(globalData_005c8e24,0x100,&globalData_00c28c62), iVal1 == 0))
     {
       return;
     }
   }
-  unsignedPointer2 = &globalData_00c28c62;
-  for (integerValue1 = 0x40; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = 0;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  uPtr2 = &globalData_00c28c62;
+  for (iVal1 = 0x40; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = 0;
+    uPtr2 = uPtr2 + 1;
   }
   return;
 }

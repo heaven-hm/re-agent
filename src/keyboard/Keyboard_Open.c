@@ -17,69 +17,69 @@
 
 void Keyboard_Open(void)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t stackUnsignedValue_20;
-  uint32_t stackUnsignedValue_1c;
-  uint32_t *stackUnsignedPointer_18;
-  uint32_t stackUnsignedValue_14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t *uPtr3;
+  uint32_t stackU_20;
+  uint32_t stackU_1c;
+  uint32_t *stackUPtr_18;
+  uint32_t stackU_14;
+  uint32_t local_10;
+  uint32_t local_c;
+  uint32_t local_8;
+  uint32_t local_4;
 
-  localValue_10 = 0x6f1d2b61;
-  stackUnsignedValue_14 = 0;
-  stackUnsignedPointer_18 = &globalData_005c8e28;
-  stackUnsignedValue_1c = 0x700;
-  localValue_c = 0x11cfd5a0;
-  localValue_8 = 0x4544c7bf;
-  localValue_4 = 0x5453;
+  local_10 = 0x6f1d2b61;
+  stackU_14 = 0;
+  stackUPtr_18 = &globalData_005c8e28;
+  stackU_1c = 0x700;
+  local_c = 0x11cfd5a0;
+  local_8 = 0x4544c7bf;
+  local_4 = 0x5453;
   globalData_005c8e28 = (int32_t *)0x0;
   globalData_005c8e24 = (int32_t *)0x0;
-  stackUnsignedValue_20 = 0x49003e;
-  stackUnsignedValue_20 = AppContext_GethInstance();
-  integerValue1 = Unresolved_004AF740();
-  if (integerValue1 != 0) {
+  stackU_20 = 0x49003e;
+  stackU_20 = AppContext_GethInstance();
+  iVal1 = Unresolved_004AF740();
+  if (iVal1 != 0) {
     Error_Show(string_Could_not_create_DirectInput_key_00542274);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  integerValue1 = (**(CodePointer **)(*globalData_005c8e28 + 0xc))(globalData_005c8e28,&stackUnsignedValue_20,&globalData_005c8e24,0);
-  if (integerValue1 != 0) {
+  iVal1 = (**(CodePointer **)(*globalData_005c8e28 + 0xc))(globalData_005c8e28,&stackU_20,&globalData_005c8e24,0);
+  if (iVal1 != 0) {
     Error_Show(string_Could_not_create_DirectInput_dev_00542244);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  integerValue1 = (**(CodePointer **)(*globalData_005c8e24 + 0x2c))(globalData_005c8e24,&globalData_005348c8);
-  if (integerValue1 != 0) {
+  iVal1 = (**(CodePointer **)(*globalData_005c8e24 + 0x2c))(globalData_005c8e24,&globalData_005348c8);
+  if (iVal1 != 0) {
     Error_Show(string_Could_not_set_data_format_for_ke_0054221c);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  integerValue1 = *globalData_005c8e24;
-  unsignedValue2 = AppContext_GethWnd(6);
-  integerValue1 = (**(CodePointer **)(integerValue1 + 0x34))(globalData_005c8e24,unsignedValue2);
-  if (integerValue1 != 0) {
+  iVal1 = *globalData_005c8e24;
+  uVal2 = AppContext_GethWnd(6);
+  iVal1 = (**(CodePointer **)(iVal1 + 0x34))(globalData_005c8e24,uVal2);
+  if (iVal1 != 0) {
     Error_Show(string_Could_not_set_cooperative_level_f_0054216c);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  integerValue1 = (**(CodePointer **)(*globalData_005c8e24 + 0x1c))(globalData_005c8e24);
-  if (integerValue1 == 0) {
+  iVal1 = (**(CodePointer **)(*globalData_005c8e24 + 0x1c))(globalData_005c8e24);
+  if (iVal1 == 0) {
     globalData_005c8e30 = 1;
   }
   Keyboard_SetPresent();
   Keyboard_SetBlocked(0);
-  unsignedPointer3 = &globalData_00c28e80;
-  for (integerValue1 = 0x40; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer3 = 0;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  uPtr3 = &globalData_00c28e80;
+  for (iVal1 = 0x40; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr3 = 0;
+    uPtr3 = uPtr3 + 1;
   }
   AppMain_AddWinProcCallback(Keyboard_WinProcCB);
   return;

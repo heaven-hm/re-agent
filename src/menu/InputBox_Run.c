@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_Run
  * Module    : menu
- * Signature : void InputBox_Run(int32_t parameter1)
+ * Signature : void InputBox_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.917, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,107 +15,107 @@
  */
 #include "menu.h"
 
-void InputBox_Run(int32_t parameter1)
+void InputBox_Run(int32_t arg1)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  char *codePointer5;
+  char cVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  char *cPtr5;
 
-  integerValue2 = MenuManager_GetInput(*(uint32_t *)(parameter1 + 0x44));
-  if (*(char *)(integerValue2 + 3) == '\0') {
-    if (*(char *)(parameter1 + 0x195) == '\0') {
-      MenuWindow_HitTest(parameter1,*(uint32_t *)(parameter1 + 0x20),*(uint32_t *)(parameter1 + 0x24),
-                         *(uint32_t *)(parameter1 + 0x28),*(uint32_t *)(parameter1 + 0x2c),0,0);
-      if ((*(char *)(parameter1 + 0x4b) != '\0') || (*(int32_t *)(parameter1 + 0x50) == -7)) {
-        MenuManager_Pause(*(uint32_t *)(parameter1 + 0x44));
-        unsignedValue3 = 0xffffffff;
-        *(uint8_t *)(parameter1 + 0x195) = 1;
-        codePointer5 = (char *)(parameter1 + 0x54);
+  iVal2 = MenuManager_GetInput(*(uint32_t *)(arg1 + 0x44));
+  if (*(char *)(iVal2 + 3) == '\0') {
+    if (*(char *)(arg1 + 0x195) == '\0') {
+      MenuWindow_HitTest(arg1,*(uint32_t *)(arg1 + 0x20),*(uint32_t *)(arg1 + 0x24),
+                         *(uint32_t *)(arg1 + 0x28),*(uint32_t *)(arg1 + 0x2c),0,0);
+      if ((*(char *)(arg1 + 0x4b) != '\0') || (*(int32_t *)(arg1 + 0x50) == -7)) {
+        MenuManager_Pause(*(uint32_t *)(arg1 + 0x44));
+        uVal3 = 0xffffffff;
+        *(uint8_t *)(arg1 + 0x195) = 1;
+        cPtr5 = (char *)(arg1 + 0x54);
         do {
-          if (unsignedValue3 == 0) break;
-          unsignedValue3 = unsignedValue3 - 1;
-          characterValue1 = *codePointer5;
-          codePointer5 = codePointer5 + 1;
-        } while (characterValue1 != '\0');
-        *(uint32_t *)(parameter1 + 0x1a0) = ~unsignedValue3 - 1;
+          if (uVal3 == 0) break;
+          uVal3 = uVal3 - 1;
+          cVal1 = *cPtr5;
+          cPtr5 = cPtr5 + 1;
+        } while (cVal1 != '\0');
+        *(uint32_t *)(arg1 + 0x1a0) = ~uVal3 - 1;
         Sound_PlayName(string_menu_k01_0053b650,0,0);
       }
     }
     else {
-      integerValue2 = Keys_GetCount();
-      if (integerValue2 != 0) {
+      iVal2 = Keys_GetCount();
+      if (iVal2 != 0) {
         do {
-          integerValue2 = Keys_Pop();
-          unsignedValue3 = 0xffffffff;
-          codePointer5 = (char *)(parameter1 + 0x54);
+          iVal2 = Keys_Pop();
+          uVal3 = 0xffffffff;
+          cPtr5 = (char *)(arg1 + 0x54);
           do {
-            if (unsignedValue3 == 0) break;
-            unsignedValue3 = unsignedValue3 - 1;
-            characterValue1 = *codePointer5;
-            codePointer5 = codePointer5 + 1;
-          } while (characterValue1 != '\0');
-          integerValue4 = ~unsignedValue3 - 1;
-          switch(integerValue2) {
+            if (uVal3 == 0) break;
+            uVal3 = uVal3 - 1;
+            cVal1 = *cPtr5;
+            cPtr5 = cPtr5 + 1;
+          } while (cVal1 != '\0');
+          iVal4 = ~uVal3 - 1;
+          switch(iVal2) {
           case -10:
-            *(int32_t *)(parameter1 + 0x1a0) = integerValue4;
+            *(int32_t *)(arg1 + 0x1a0) = iVal4;
             break;
           case -9:
-            *(uint32_t *)(parameter1 + 0x1a0) = 0;
+            *(uint32_t *)(arg1 + 0x1a0) = 0;
             break;
           case -8:
-            MenuManager_Resume(*(uint32_t *)(parameter1 + 0x44));
-            *(uint8_t *)(parameter1 + 0x195) = 0;
+            MenuManager_Resume(*(uint32_t *)(arg1 + 0x44));
+            *(uint8_t *)(arg1 + 0x195) = 0;
             break;
           case -7:
-            MenuManager_Resume(*(uint32_t *)(parameter1 + 0x44));
-            *(uint8_t *)(parameter1 + 0x195) = 0;
-            characterValue1 = VarString_HasExpr(parameter1 + 0x144);
-            if (characterValue1 != '\0') {
-              VarString_EvalReal(parameter1 + 0x144,parameter1);
+            MenuManager_Resume(*(uint32_t *)(arg1 + 0x44));
+            *(uint8_t *)(arg1 + 0x195) = 0;
+            cVal1 = VarString_HasExpr(arg1 + 0x144);
+            if (cVal1 != '\0') {
+              VarString_EvalReal(arg1 + 0x144,arg1);
             }
             break;
           case -6:
-            if (*(int32_t *)(parameter1 + 0x1a0) < integerValue4) {
-              InputBox_DeleteChar(parameter1,*(int32_t *)(parameter1 + 0x1a0));
+            if (*(int32_t *)(arg1 + 0x1a0) < iVal4) {
+              InputBox_DeleteChar(arg1,*(int32_t *)(arg1 + 0x1a0));
             }
             break;
           case -5:
-            if (0 < *(int32_t *)(parameter1 + 0x1a0)) {
-              InputBox_DeleteChar(parameter1,*(int32_t *)(parameter1 + 0x1a0) + -1);
+            if (0 < *(int32_t *)(arg1 + 0x1a0)) {
+              InputBox_DeleteChar(arg1,*(int32_t *)(arg1 + 0x1a0) + -1);
             }
             break;
           case -4:
           case -3:
             break;
           case -2:
-            integerValue2 = *(int32_t *)(parameter1 + 0x1a0) + 1;
-            if (integerValue4 < integerValue2) {
-              integerValue2 = integerValue4;
+            iVal2 = *(int32_t *)(arg1 + 0x1a0) + 1;
+            if (iVal4 < iVal2) {
+              iVal2 = iVal4;
             }
-            *(int32_t *)(parameter1 + 0x1a0) = integerValue2;
+            *(int32_t *)(arg1 + 0x1a0) = iVal2;
             break;
           case -1:
-            unsignedValue3 = *(int32_t *)(parameter1 + 0x1a0) - 1;
-            *(uint32_t *)(parameter1 + 0x1a0) = unsignedValue3 & ((int32_t)unsignedValue3 < 0) - 1;
+            uVal3 = *(int32_t *)(arg1 + 0x1a0) - 1;
+            *(uint32_t *)(arg1 + 0x1a0) = uVal3 & ((int32_t)uVal3 < 0) - 1;
             break;
           default:
-            if (((integerValue4 < *(int32_t *)(parameter1 + 0x1a4) + -1) && (integerValue2 != 0)) && ((char)integerValue2 != '\"'))
+            if (((iVal4 < *(int32_t *)(arg1 + 0x1a4) + -1) && (iVal2 != 0)) && ((char)iVal2 != '\"'))
             {
-              InputBox_InsertChar(parameter1,*(uint32_t *)(parameter1 + 0x1a0),integerValue2);
+              InputBox_InsertChar(arg1,*(uint32_t *)(arg1 + 0x1a0),iVal2);
             }
           }
-          integerValue2 = Keys_GetCount();
-        } while (integerValue2 != 0);
+          iVal2 = Keys_GetCount();
+        } while (iVal2 != 0);
       }
     }
   }
   else {
-    *(uint8_t *)(parameter1 + 0x195) = 0;
-    *(uint32_t *)(parameter1 + 0x50) = 0;
+    *(uint8_t *)(arg1 + 0x195) = 0;
+    *(uint32_t *)(arg1 + 0x50) = 0;
   }
-  unsignedValue3 = MenuWindow_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue3 & 0xffff) * 4))(parameter1);
+  uVal3 = MenuWindow_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (uVal3 & 0xffff) * 4))(arg1);
   return;
 }

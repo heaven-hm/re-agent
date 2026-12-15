@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_BuildMasks
  * Module    : object
- * Signature : void DynCube_BuildMasks(int32_t parameter1,int32_t parameter2)
+ * Signature : void DynCube_BuildMasks(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "object.h"
 
-void DynCube_BuildMasks(int32_t parameter1,int32_t parameter2)
+void DynCube_BuildMasks(int32_t arg1,int32_t arg2)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint8_t byteValue5;
-  uint32_t *unsignedPointer6;
-  uint32_t *unsignedPointer7;
-  double localValue_58;
-  double localValue_50;
-  double localValue_48;
-  uint32_t localValue_40 [12];
-  uint8_t localValue_10;
+  uint32_t *uPtr1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint8_t bVal5;
+  uint32_t *uPtr6;
+  uint32_t *uPtr7;
+  double local_58;
+  double local_50;
+  double local_48;
+  uint32_t local_40 [12];
+  uint8_t local_10;
 
-  localValue_58 = (double)-*(int32_t *)(parameter1 + 0xde0);
-  byteValue5 = 0;
-  localValue_50 = (double)-*(int32_t *)(parameter1 + 0xde4);
-  localValue_48 = (double)-*(int32_t *)(parameter1 + 0xde8);
-  if ((parameter2 == 0) && (*(uint32_t *)(parameter1 + 0xdf0) = 1, globalData_0054876c != 0)) {
-    unsignedPointer1 = *(uint32_t **)(parameter1 + 0x10);
-    unsignedPointer6 = unsignedPointer1;
-    unsignedPointer7 = localValue_40;
-    for (integerValue4 = 0x10; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-      *unsignedPointer7 = *unsignedPointer6;
-      unsignedPointer6 = unsignedPointer6 + 1;
-      unsignedPointer7 = unsignedPointer7 + 1;
+  local_58 = (double)-*(int32_t *)(arg1 + 0xde0);
+  bVal5 = 0;
+  local_50 = (double)-*(int32_t *)(arg1 + 0xde4);
+  local_48 = (double)-*(int32_t *)(arg1 + 0xde8);
+  if ((arg2 == 0) && (*(uint32_t *)(arg1 + 0xdf0) = 1, globalData_0054876c != 0)) {
+    uPtr1 = *(uint32_t **)(arg1 + 0x10);
+    uPtr6 = uPtr1;
+    uPtr7 = local_40;
+    for (iVal4 = 0x10; iVal4 != 0; iVal4 = iVal4 + -1) {
+      *uPtr7 = *uPtr6;
+      uPtr6 = uPtr6 + 1;
+      uPtr7 = uPtr7 + 1;
     }
-    localValue_10 = 0;
-    unsignedValue3 = 7;
-    unsignedPointer7 = localValue_40 + 3;
-    unsignedPointer6 = unsignedPointer1 + 10;
+    local_10 = 0;
+    uVal3 = 7;
+    uPtr7 = local_40 + 3;
+    uPtr6 = uPtr1 + 10;
     do {
-      unsignedValue2 = *unsignedPointer6;
-      unsignedPointer6 = unsignedPointer6 + -1;
-      *unsignedPointer7 = unsignedValue2;
-      unsignedPointer7 = unsignedPointer7 + 1;
-      localValue_10 = localValue_10 | (*(uint8_t *)(unsignedPointer1 + 0xc) >> (byteValue5 & 0x1f) & 1) << ((uint8_t)unsignedValue3 & 0x1f);
-      byteValue5 = byteValue5 + 1;
-      unsignedValue3 = unsignedValue3 - 1;
-    } while (unsignedValue3 < 0x80000000);
+      uVal2 = *uPtr6;
+      uPtr6 = uPtr6 + -1;
+      *uPtr7 = uVal2;
+      uPtr7 = uPtr7 + 1;
+      local_10 = local_10 | (*(uint8_t *)(uPtr1 + 0xc) >> (bVal5 & 0x1f) & 1) << ((uint8_t)uVal3 & 0x1f);
+      bVal5 = bVal5 + 1;
+      uVal3 = uVal3 - 1;
+    } while (uVal3 < 0x80000000);
     CellMask_Disable();
-    DynCubeNode_BuildMasks(parameter1,localValue_40,0,&localValue_58);
+    DynCubeNode_BuildMasks(arg1,local_40,0,&local_58);
     CellMask_Enable();
   }
   return;

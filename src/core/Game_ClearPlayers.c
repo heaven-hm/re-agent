@@ -17,23 +17,23 @@
 
 void Game_ClearPlayers(void)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = StatusScreen_Get();
-  if (integerValue1 != 0) {
-    integerValue1 = StatusScreen_Get();
-    StatusMessageScreen_Clear(*(uint32_t *)(integerValue1 + 0x4e4));
+  iVal1 = StatusScreen_Get();
+  if (iVal1 != 0) {
+    iVal1 = StatusScreen_Get();
+    StatusMessageScreen_Clear(*(uint32_t *)(iVal1 + 0x4e4));
   }
   if (**(int32_t **)(globalData_0057babc + 0x54) != 0) {
     Task_DeleteChildren(**(int32_t **)(globalData_0057babc + 0x54));
   }
-  integerValue1 = 0xc0;
+  iVal1 = 0xc0;
   do {
-    if (*(int32_t *)(integerValue1 + globalData_0057babc) != 0) {
-      TaskRef_Remove(*(int32_t *)(integerValue1 + globalData_0057babc));
-      *(uint32_t *)(integerValue1 + globalData_0057babc) = 0;
+    if (*(int32_t *)(iVal1 + globalData_0057babc) != 0) {
+      TaskRef_Remove(*(int32_t *)(iVal1 + globalData_0057babc));
+      *(uint32_t *)(iVal1 + globalData_0057babc) = 0;
     }
-    integerValue1 = integerValue1 + 4;
-  } while (integerValue1 < 0xd0);
+    iVal1 = iVal1 + 4;
+  } while (iVal1 < 0xd0);
   return;
 }

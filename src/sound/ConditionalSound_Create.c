@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Create
  * Module    : sound
- * Signature : void ConditionalSound_Create(int32_t parameter1)
+ * Signature : void ConditionalSound_Create(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "sound.h"
 
-void ConditionalSound_Create(int32_t parameter1)
+void ConditionalSound_Create(int32_t arg1)
 {
-  VarString_Init(parameter1 + 0x20);
-  *(uint32_t *)(parameter1 + 0x90) = 0;
-  *(uint32_t *)(parameter1 + 0x98) = 0;
-  *(uint32_t *)(parameter1 + 0xa0) = 0;
-  *(uint32_t *)(parameter1 + 0x94) = 0;
-  *(uint32_t *)(parameter1 + 0x9c) = 0;
-  *(uint32_t *)(parameter1 + 0xa4) = 0;
-  *(uint8_t *)(parameter1 + 0x70) = 0;
-  *(uint8_t *)(parameter1 + 0xa8) = 0;
-  *(uint8_t *)(parameter1 + 0xa9) = 0;
-  *(uint8_t *)(parameter1 + 0xb0) = 0;
-  *(uint8_t *)(parameter1 + 0xb1) = 0;
-  *(uint8_t *)(parameter1 + 0xb2) = 0;
-  *(uint8_t *)(parameter1 + 0xb4) = 0;
-  *(uint8_t *)(parameter1 + 0xb3) = 0;
-  *(uint32_t *)(parameter1 + 0xac) = 0xffffffff;
-  *(uint32_t *)(parameter1 + 0x120) = 0;
-  *(uint8_t *)(parameter1 + 0x124) = 0;
+  VarString_Init(arg1 + 0x20);
+  *(uint32_t *)(arg1 + 0x90) = 0;
+  *(uint32_t *)(arg1 + 0x98) = 0;
+  *(uint32_t *)(arg1 + 0xa0) = 0;
+  *(uint32_t *)(arg1 + 0x94) = 0;
+  *(uint32_t *)(arg1 + 0x9c) = 0;
+  *(uint32_t *)(arg1 + 0xa4) = 0;
+  *(uint8_t *)(arg1 + 0x70) = 0;
+  *(uint8_t *)(arg1 + 0xa8) = 0;
+  *(uint8_t *)(arg1 + 0xa9) = 0;
+  *(uint8_t *)(arg1 + 0xb0) = 0;
+  *(uint8_t *)(arg1 + 0xb1) = 0;
+  *(uint8_t *)(arg1 + 0xb2) = 0;
+  *(uint8_t *)(arg1 + 0xb4) = 0;
+  *(uint8_t *)(arg1 + 0xb3) = 0;
+  *(uint32_t *)(arg1 + 0xac) = 0xffffffff;
+  *(uint32_t *)(arg1 + 0x120) = 0;
+  *(uint8_t *)(arg1 + 0x124) = 0;
   return;
 }

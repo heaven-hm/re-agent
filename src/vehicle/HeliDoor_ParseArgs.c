@@ -3,7 +3,7 @@
  *
  * Name      : HeliDoor_ParseArgs
  * Module    : vehicle
- * Signature : void HeliDoor_ParseArgs(uint32_t parameter1,int32_t *parameter2)
+ * Signature : void HeliDoor_ParseArgs(uint32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "vehicle.h"
 
-void HeliDoor_ParseArgs(uint32_t parameter1,int32_t *parameter2)
+void HeliDoor_ParseArgs(uint32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t unsignedValue3;
-  long double floatValue4;
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  uint32_t uVal3;
+  long double fVal4;
 
-  integerValue1 = parameter2[2];
-  unsignedPointer2 = (uint32_t *)*parameter2;
-  unsignedValue3 = Script_GetArgInt(parameter2[1],integerValue1);
-  *unsignedPointer2 = unsignedValue3;
-  floatValue4 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 1);
-  unsignedPointer2[1] = (float)(floatValue4 * (long double)136.53334);
-  floatValue4 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 2);
-  unsignedPointer2[2] = (float)(floatValue4 * (long double)4096.0);
+  iVal1 = arg2[2];
+  uPtr2 = (uint32_t *)*arg2;
+  uVal3 = Script_GetArgInt(arg2[1],iVal1);
+  *uPtr2 = uVal3;
+  fVal4 = (long double)Script_GetArgReal(arg2[1],iVal1 + 1);
+  uPtr2[1] = (float)(fVal4 * (long double)136.53334);
+  fVal4 = (long double)Script_GetArgReal(arg2[1],iVal1 + 2);
+  uPtr2[2] = (float)(fVal4 * (long double)4096.0);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ParamEnum_AddConstants
  * Module    : script
- * Signature : void ParamEnum_AddConstants(uint32_t parameter1,uint32_t parameter2)
+ * Signature : void ParamEnum_AddConstants(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "script.h"
 
-void ParamEnum_AddConstants(uint32_t parameter1,uint32_t parameter2)
+void ParamEnum_AddConstants(uint32_t arg1,uint32_t arg2)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
-  unsignedPointer1 = (uint32_t *)Mem_Alloc(0x480c,4);
-  unsignedPointer1[0x1202] = parameter2;
-  unsignedPointer1[1] = 0;
-  *unsignedPointer1 = 0;
-  Regex_Compile(unsignedPointer1 + 2,unsignedPointer1 + 0xa02,parameter2);
-  List_AddTail(parameter1,unsignedPointer1);
+  uPtr1 = (uint32_t *)Mem_Alloc(0x480c,4);
+  uPtr1[0x1202] = arg2;
+  uPtr1[1] = 0;
+  *uPtr1 = 0;
+  Regex_Compile(uPtr1 + 2,uPtr1 + 0xa02,arg2);
+  List_AddTail(arg1,uPtr1);
   return;
 }

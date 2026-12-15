@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC620
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AC620(uint32_t parameter1,uint32_t parameter2)
+ * Signature : uint32_t Unresolved_004AC620(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AC620(uint32_t parameter1,uint32_t parameter2)
+uint32_t Unresolved_004AC620(uint32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Unresolved_004AC66B();
-  unsignedValue1 = unsignedValue1 & ~parameter2 | parameter1 & parameter2;
-  Unresolved_004AC6FD(unsignedValue1);
-  return unsignedValue1;
+  uVal1 = Unresolved_004AC66B();
+  uVal1 = uVal1 & ~arg2 | arg1 & arg2;
+  Unresolved_004AC6FD(uVal1);
+  return uVal1;
 }

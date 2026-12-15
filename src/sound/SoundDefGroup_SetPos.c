@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGroup_SetPos
  * Module    : sound
- * Signature : void SoundDefGroup_SetPos(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void SoundDefGroup_SetPos(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "sound.h"
 
-void SoundDefGroup_SetPos(int32_t parameter1,uint32_t *parameter2)
+void SoundDefGroup_SetPos(int32_t arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
+  int32_t iVal1;
+  uint32_t *uPtr2;
 
-  unsignedPointer2 = (uint32_t *)(parameter1 + 0x48);
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = *parameter2;
-    parameter2 = parameter2 + 1;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  uPtr2 = (uint32_t *)(arg1 + 0x48);
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = *arg2;
+    arg2 = arg2 + 1;
+    uPtr2 = uPtr2 + 1;
   }
   return;
 }

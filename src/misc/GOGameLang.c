@@ -3,7 +3,7 @@
  *
  * Name      : GOGameLang
  * Module    : misc
- * Signature : void GOGameLang(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void GOGameLang(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "misc.h"
 
-void GOGameLang(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void GOGameLang(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
   char *_Str1;
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint8_t **unsignedPointerPointer3;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint8_t **uPtrPtr3;
   uint8_t **_Str2;
-  uint8_t *stackArrayOfPointers_18 [6];
+  uint8_t *stackPtrArr_18 [6];
 
   _Str2 = &globalPointer_005382c8;
   _Str1 = (char *)AppContext_GetCountry();
-  integerValue1 = Unresolved_004A5980(_Str1,(char *)_Str2);
-  if (integerValue1 == 0) {
+  iVal1 = Unresolved_004A5980(_Str1,(char *)_Str2);
+  if (iVal1 == 0) {
     *(uint32_t *)(&globalData_00bc1e28 + globalData_00bc2380 * 0x564) = 5;
   }
   else {
-    unsignedValue2 = Script_GetArgInt(parameter3,0);
-    *(uint32_t *)(&globalData_00bc1e28 + globalData_00bc2380 * 0x564) = unsignedValue2;
+    uVal2 = Script_GetArgInt(arg3,0);
+    *(uint32_t *)(&globalData_00bc1e28 + globalData_00bc2380 * 0x564) = uVal2;
     if (*(int32_t *)(&globalData_00bc1e28 + globalData_00bc2380 * 0x564) == 5) {
       *(uint32_t *)(&globalData_00bc1e28 + globalData_00bc2380 * 0x564) = 0;
     }
   }
-  stackArrayOfPointers_18[0] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer3 = stackArrayOfPointers_18;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter1 = *unsignedPointerPointer3;
-    unsignedPointerPointer3 = unsignedPointerPointer3 + 1;
-    parameter1 = parameter1 + 1;
+  stackPtrArr_18[0] = (uint8_t *)0x0;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x0;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr3 = stackPtrArr_18;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg1 = *uPtrPtr3;
+    uPtrPtr3 = uPtrPtr3 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

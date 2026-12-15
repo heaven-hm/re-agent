@@ -3,7 +3,7 @@
  *
  * Name      : Draw_RectGradient
  * Module    : draw
- * Signature : void Draw_RectGradient(float parameter1,float parameter2,float parameter3,float parameter4,float parameter5, float parameter6,float parameter7,float parameter8,float parameter9,float parameter10, float parameter11,float parameter12,float parameter13,float parameter14,float parameter15, float parameter16,uint32_t parameter17,uint32_t parameter18,uint32_t parameter19, uint32_t parameter20,uint32_t parameter21,uint32_t parameter22, uint32_t parameter23)
+ * Signature : void Draw_RectGradient(float arg1,float arg2,float arg3,float arg4,float arg5, float arg6,float arg7,float arg8,float arg9,float arg10, float arg11,float arg12,float arg13,float arg14,float arg15, float arg16,uint32_t arg17,uint32_t arg18,uint32_t arg19, uint32_t arg20,uint32_t arg21,uint32_t arg22, uint32_t arg23)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,93 +15,93 @@
  */
 #include "draw.h"
 
-void Draw_RectGradient(float parameter1,float parameter2,float parameter3,float parameter4,float parameter5, float parameter6,float parameter7,float parameter8,float parameter9,float parameter10, float parameter11,float parameter12,float parameter13,float parameter14,float parameter15, float parameter16,uint32_t parameter17,uint32_t parameter18,uint32_t parameter19, uint32_t parameter20,uint32_t parameter21,uint32_t parameter22, uint32_t parameter23)
+void Draw_RectGradient(float arg1,float arg2,float arg3,float arg4,float arg5, float arg6,float arg7,float arg8,float arg9,float arg10, float arg11,float arg12,float arg13,float arg14,float arg15, float arg16,uint32_t arg17,uint32_t arg18,uint32_t arg19, uint32_t arg20,uint32_t arg21,uint32_t arg22, uint32_t arg23)
 {
-  uint32_t localValue_a4;
-  uint32_t localValue_a0;
-  uint32_t localValue_9c;
-  uint32_t localValue_98;
-  float *localValue_94;
-  float localValue_90;
-  float localValue_8c;
-  uint32_t localValue_88;
-  uint32_t localValue_84;
-  uint32_t localValue_80;
-  uint32_t localValue_7c;
-  float localValue_78;
-  float localValue_74;
-  float localValue_70;
-  float localValue_6c;
-  float localValue_68;
-  uint32_t localValue_64;
-  uint32_t localValue_60;
-  uint32_t localValue_5c;
-  uint32_t localValue_58;
-  float localValue_54;
-  float localValue_50;
-  float localValue_4c;
-  float localValue_48;
-  float localValue_44;
-  uint32_t localValue_40;
-  uint32_t localValue_3c;
-  uint32_t localValue_38;
-  uint32_t localValue_34;
-  float localValue_30;
-  float localValue_2c;
-  float localValue_28;
-  float localValue_24;
-  float localValue_20;
-  uint32_t localValue_1c;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  float localValue_c;
-  float localValue_8;
-  float localValue_4;
+  uint32_t local_a4;
+  uint32_t local_a0;
+  uint32_t local_9c;
+  uint32_t local_98;
+  float *local_94;
+  float local_90;
+  float local_8c;
+  uint32_t local_88;
+  uint32_t local_84;
+  uint32_t local_80;
+  uint32_t local_7c;
+  float local_78;
+  float local_74;
+  float local_70;
+  float local_6c;
+  float local_68;
+  uint32_t local_64;
+  uint32_t local_60;
+  uint32_t local_5c;
+  uint32_t local_58;
+  float local_54;
+  float local_50;
+  float local_4c;
+  float local_48;
+  float local_44;
+  uint32_t local_40;
+  uint32_t local_3c;
+  uint32_t local_38;
+  uint32_t local_34;
+  float local_30;
+  float local_2c;
+  float local_28;
+  float local_24;
+  float local_20;
+  uint32_t local_1c;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  float local_c;
+  float local_8;
+  float local_4;
 
-  localValue_78 = parameter5 * 0.0078125;
-  localValue_7c = parameter17;
-  localValue_58 = parameter18;
-  localValue_54 = parameter8 * 0.0078125;
-  localValue_10 = parameter20;
-  localValue_34 = parameter19;
-  localValue_40 = parameter21;
-  localValue_30 = parameter11 * 0.0078125;
-  localValue_88 = parameter21;
-  localValue_1c = parameter21;
-  localValue_8c = parameter2;
-  localValue_64 = parameter21;
-  localValue_c = parameter14 * 0.0078125;
-  localValue_68 = parameter2;
-  localValue_94 = &localValue_90;
-  localValue_90 = parameter1;
-  localValue_48 = parameter1;
-  localValue_74 = parameter6 * 0.0078125;
-  localValue_84 = 0;
-  localValue_80 = 0;
-  localValue_60 = 0x3f800000;
-  localValue_5c = 0;
-  localValue_3c = 0;
-  localValue_38 = 0x3f800000;
-  localValue_50 = parameter9 * 0.0078125;
-  localValue_18 = 0x3f800000;
-  localValue_14 = 0x3f800000;
-  localValue_2c = parameter12 * 0.0078125;
-  localValue_8 = parameter15 * 0.0078125;
-  localValue_70 = parameter7 * 0.0078125;
-  localValue_4c = parameter10 * 0.0078125;
-  localValue_28 = parameter13 * 0.0078125;
-  localValue_4 = parameter16 * 0.0078125;
-  localValue_6c = parameter1 + parameter3;
-  localValue_44 = parameter2 + parameter4;
-  localValue_a4 = 0;
-  localValue_a0 = parameter22;
+  local_78 = arg5 * 0.0078125;
+  local_7c = arg17;
+  local_58 = arg18;
+  local_54 = arg8 * 0.0078125;
+  local_10 = arg20;
+  local_34 = arg19;
+  local_40 = arg21;
+  local_30 = arg11 * 0.0078125;
+  local_88 = arg21;
+  local_1c = arg21;
+  local_8c = arg2;
+  local_64 = arg21;
+  local_c = arg14 * 0.0078125;
+  local_68 = arg2;
+  local_94 = &local_90;
+  local_90 = arg1;
+  local_48 = arg1;
+  local_74 = arg6 * 0.0078125;
+  local_84 = 0;
+  local_80 = 0;
+  local_60 = 0x3f800000;
+  local_5c = 0;
+  local_3c = 0;
+  local_38 = 0x3f800000;
+  local_50 = arg9 * 0.0078125;
+  local_18 = 0x3f800000;
+  local_14 = 0x3f800000;
+  local_2c = arg12 * 0.0078125;
+  local_8 = arg15 * 0.0078125;
+  local_70 = arg7 * 0.0078125;
+  local_4c = arg10 * 0.0078125;
+  local_28 = arg13 * 0.0078125;
+  local_4 = arg16 * 0.0078125;
+  local_6c = arg1 + arg3;
+  local_44 = arg2 + arg4;
+  local_a4 = 0;
+  local_a0 = arg22;
   globalData_00a84a50 = 0;
   globalData_00a84a58 = 0;
-  localValue_9c = parameter23;
-  localValue_98 = 4;
-  localValue_24 = localValue_6c;
-  localValue_20 = localValue_44;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&localValue_a4);
+  local_9c = arg23;
+  local_98 = 4;
+  local_24 = local_6c;
+  local_20 = local_44;
+  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_a4);
   return;
 }

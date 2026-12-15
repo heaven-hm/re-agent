@@ -3,7 +3,7 @@
  *
  * Name      : QCube_RunTaskList
  * Module    : object
- * Signature : void QCube_RunTaskList(int32_t parameter1)
+ * Signature : void QCube_RunTaskList(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "object.h"
 
-void QCube_RunTaskList(int32_t parameter1)
+void QCube_RunTaskList(int32_t arg1)
 {
-  CodePointer *codePointer1;
-  uint32_t unsignedValue2;
+  CodePointer *cPtr1;
+  uint32_t uVal2;
 
-  for (; parameter1 != 0; parameter1 = *(int32_t *)(parameter1 + 0x58)) {
-    codePointer1 = *(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c) * 4);
-    if (codePointer1 != (CodePointer *)0x0) {
-      unsignedValue2 = QObj_GetRenderData(parameter1);
-      (*codePointer1)(parameter1,unsignedValue2);
+  for (; arg1 != 0; arg1 = *(int32_t *)(arg1 + 0x58)) {
+    cPtr1 = *(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(arg1 + 0x1c) * 4);
+    if (cPtr1 != (CodePointer *)0x0) {
+      uVal2 = QObj_GetRenderData(arg1);
+      (*cPtr1)(arg1,uVal2);
     }
-    codePointer1 = *(CodePointer **)(&globalData_00a988e0 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c) * 4);
-    if (codePointer1 != (CodePointer *)0x0) {
-      unsignedValue2 = QObj_GetRenderData(parameter1);
-      (*codePointer1)(parameter1,unsignedValue2);
+    cPtr1 = *(CodePointer **)(&globalData_00a988e0 + (uint32_t)*(uint16_t *)(arg1 + 0x1c) * 4);
+    if (cPtr1 != (CodePointer *)0x0) {
+      uVal2 = QObj_GetRenderData(arg1);
+      (*cPtr1)(arg1,uVal2);
     }
   }
   return;

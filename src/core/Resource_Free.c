@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Free
  * Module    : core
- * Signature : void Resource_Free(int32_t parameter1)
+ * Signature : void Resource_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,56 +15,56 @@
  */
 #include "core.h"
 
-void Resource_Free(int32_t parameter1)
+void Resource_Free(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t *unsignedPointer4;
-  int32_t integerValue5;
-  int32_t integerValue6;
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t *uPtr4;
+  int32_t iVal5;
+  int32_t iVal6;
 
-  switch(*(uint32_t *)(parameter1 + 0x24)) {
+  switch(*(uint32_t *)(arg1 + 0x24)) {
   case 0:
-    unsignedPointer3 = *(uint32_t **)(parameter1 + 0x14);
-    for (unsignedPointer4 = (uint32_t *)**(uint32_t **)(parameter1 + 0x14); unsignedPointer4 != (uint32_t *)0x0;
-        unsignedPointer4 = (uint32_t *)*unsignedPointer4) {
-      Resource_Free(unsignedPointer3[2]);
-      unsignedPointer3 = unsignedPointer4;
+    uPtr3 = *(uint32_t **)(arg1 + 0x14);
+    for (uPtr4 = (uint32_t *)**(uint32_t **)(arg1 + 0x14); uPtr4 != (uint32_t *)0x0;
+        uPtr4 = (uint32_t *)*uPtr4) {
+      Resource_Free(uPtr3[2]);
+      uPtr3 = uPtr4;
     }
-    List_Remove(parameter1);
-    File_Unload(*(uint32_t *)(parameter1 + 0x34));
+    List_Remove(arg1);
+    File_Unload(*(uint32_t *)(arg1 + 0x34));
     goto label_004b5cf2;
   case 1:
   case 4:
-    List_Remove(parameter1 + 8);
+    List_Remove(arg1 + 8);
     break;
   case 2:
-    File_Unload(*(uint32_t *)(parameter1 + 0x34));
+    File_Unload(*(uint32_t *)(arg1 + 0x34));
     break;
   case 3:
-    List_Remove(parameter1);
+    List_Remove(arg1);
     globalData_00943e28 = globalData_00943e28 + -1;
-    integerValue6 = *(int32_t *)(globalData_00943e34 + parameter1);
-    if (integerValue6 == globalData_00943e28) {
+    iVal6 = *(int32_t *)(globalData_00943e34 + arg1);
+    if (iVal6 == globalData_00943e28) {
       return;
     }
     goto label_004b5d30;
   default:
     goto switchTable_004b5ca3_default;
   }
-  List_Remove(parameter1);
+  List_Remove(arg1);
 label_004b5cf2:
   globalData_00943e28 = globalData_00943e28 + -1;
-  integerValue6 = *(int32_t *)(globalData_00943e34 + parameter1);
-  if (integerValue6 != globalData_00943e28) {
+  iVal6 = *(int32_t *)(globalData_00943e34 + arg1);
+  if (iVal6 != globalData_00943e28) {
 label_004b5d30:
-    integerValue5 = *(int32_t *)(globalData_00943e24 + globalData_00943e28 * 4) * globalData_00943e30 + globalData_00943e20;
-    unsignedValue1 = *(uint32_t *)(globalData_00943e24 + integerValue6 * 4);
-    integerValue2 = *(int32_t *)(globalData_00943e34 + integerValue5);
-    *(uint32_t *)(globalData_00943e24 + integerValue6 * 4) = *(uint32_t *)(globalData_00943e24 + integerValue2 * 4);
-    *(uint32_t *)(globalData_00943e24 + integerValue2 * 4) = unsignedValue1;
-    *(int32_t *)(globalData_00943e34 + integerValue5) = integerValue6;
+    iVal5 = *(int32_t *)(globalData_00943e24 + globalData_00943e28 * 4) * globalData_00943e30 + globalData_00943e20;
+    uVal1 = *(uint32_t *)(globalData_00943e24 + iVal6 * 4);
+    iVal2 = *(int32_t *)(globalData_00943e34 + iVal5);
+    *(uint32_t *)(globalData_00943e24 + iVal6 * 4) = *(uint32_t *)(globalData_00943e24 + iVal2 * 4);
+    *(uint32_t *)(globalData_00943e24 + iVal2 * 4) = uVal1;
+    *(int32_t *)(globalData_00943e34 + iVal5) = iVal6;
   }
 switchTable_004b5ca3_default:
   return;

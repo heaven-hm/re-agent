@@ -3,7 +3,7 @@
  *
  * Name      : HumanAttach_Detach
  * Module    : human
- * Signature : void HumanAttach_Detach(int32_t parameter1,uint32_t parameter2)
+ * Signature : void HumanAttach_Detach(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "human.h"
 
-void HumanAttach_Detach(int32_t parameter1,uint32_t parameter2)
+void HumanAttach_Detach(int32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t stackUnsignedValue_c;
-  uint32_t stackUnsignedValue_8;
-  uint32_t stackUnsignedValue_4;
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t stackU_c;
+  uint32_t stackU_8;
+  uint32_t stackU_4;
 
-  stackUnsignedValue_c = 0;
-  stackUnsignedValue_8 = 0;
-  stackUnsignedValue_4 = 0;
-  unsignedValue1 = Level_GetDynamic(parameter1 + 0x20,parameter1 + 0x70,parameter1 + 0x128,&stackUnsignedValue_c);
-  integerValue2 = GenericPhysicsObj_New(unsignedValue1);
-  unsignedValue3 = Game_GetEvent9();
-  if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c)] !=
+  stackU_c = 0;
+  stackU_8 = 0;
+  stackU_4 = 0;
+  uVal1 = Level_GetDynamic(arg1 + 0x20,arg1 + 0x70,arg1 + 0x128,&stackU_c);
+  iVal2 = GenericPhysicsObj_New(uVal1);
+  uVal3 = Game_GetEvent9();
+  if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c)])
-              (integerValue2,parameter2);
+    (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)])
+              (iVal2,arg2);
   }
-  *(uint8_t *)(parameter1 + 0x138) = 1;
+  *(uint8_t *)(arg1 + 0x138) = 1;
   return;
 }

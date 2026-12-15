@@ -17,14 +17,14 @@
 
 int32_t RenderMode_Pop(void)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = *(int32_t *)(&globalData_00942308 + globalData_00942304 * 4);
-  if (integerValue1 == -1) {
+  iVal1 = *(int32_t *)(&globalData_00942308 + globalData_00942304 * 4);
+  if (iVal1 == -1) {
     globalData_00a94a64 = 0xffffffff;
     return -1;
   }
   globalData_00942304 = globalData_00942304 + 1;
-  RenderMode_Select(integerValue1);
-  return integerValue1;
+  RenderMode_Select(iVal1);
+  return iVal1;
 }

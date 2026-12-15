@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ACC4D
  * Module    : unknown
- * Signature : void Unresolved_004ACC4D(uint32_t *parameter1,uint32_t *parameter2)
+ * Signature : void Unresolved_004ACC4D(uint32_t *arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "unknown.h"
 
-void Unresolved_004ACC4D(uint32_t *parameter1,uint32_t *parameter2)
+void Unresolved_004ACC4D(uint32_t *arg1,uint32_t *arg2)
 {
-  uint16_t unsignedValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t localValue_8;
+  uint16_t uVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint32_t local_8;
 
-  unsignedValue1 = *(uint16_t *)((int32_t)parameter2 + 6);
-  unsignedValue3 = (unsignedValue1 & 0x7ff0) >> 4;
-  unsignedValue2 = *parameter2;
-  localValue_8 = 0x80000000;
-  if (unsignedValue3 == 0) {
-    if (((parameter2[1] & 0xfffff) == 0) && (unsignedValue2 == 0)) {
-      parameter1[1] = 0;
-      *parameter1 = 0;
-      *(uint16_t *)(parameter1 + 2) = 0;
+  uVal1 = *(uint16_t *)((int32_t)arg2 + 6);
+  uVal3 = (uVal1 & 0x7ff0) >> 4;
+  uVal2 = *arg2;
+  local_8 = 0x80000000;
+  if (uVal3 == 0) {
+    if (((arg2[1] & 0xfffff) == 0) && (uVal2 == 0)) {
+      arg1[1] = 0;
+      *arg1 = 0;
+      *(uint16_t *)(arg1 + 2) = 0;
       return;
     }
-    integerValue4 = 0x3c01;
-    localValue_8 = 0;
+    iVal4 = 0x3c01;
+    local_8 = 0;
   }
-  else if (unsignedValue3 == 0x7ff) {
-    integerValue4 = 0x7fff;
+  else if (uVal3 == 0x7ff) {
+    iVal4 = 0x7fff;
   }
   else {
-    integerValue4 = unsignedValue3 + 0x3c00;
+    iVal4 = uVal3 + 0x3c00;
   }
-  localValue_8 = unsignedValue2 >> 0x15 | (parameter2[1] & 0xfffff) << 0xb | localValue_8;
-  parameter1[1] = localValue_8;
-  *parameter1 = unsignedValue2 << 0xb;
-  while ((localValue_8 & 0x80000000) == 0) {
-    localValue_8 = *parameter1 >> 0x1f | localValue_8 * 2;
-    *parameter1 = *parameter1 * 2;
-    parameter1[1] = localValue_8;
-    integerValue4 = integerValue4 + 0xffff;
+  local_8 = uVal2 >> 0x15 | (arg2[1] & 0xfffff) << 0xb | local_8;
+  arg1[1] = local_8;
+  *arg1 = uVal2 << 0xb;
+  while ((local_8 & 0x80000000) == 0) {
+    local_8 = *arg1 >> 0x1f | local_8 * 2;
+    *arg1 = *arg1 * 2;
+    arg1[1] = local_8;
+    iVal4 = iVal4 + 0xffff;
   }
-  *(uint16_t *)(parameter1 + 2) = unsignedValue1 & 0x8000 | (uint16_t)integerValue4;
+  *(uint16_t *)(arg1 + 2) = uVal1 & 0x8000 | (uint16_t)iVal4;
   return;
 }

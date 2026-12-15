@@ -3,7 +3,7 @@
  *
  * Name      : SoundSysMicrophone_OnTick
  * Module    : sound
- * Signature : void SoundSysMicrophone_OnTick(uint32_t *parameter1)
+ * Signature : void SoundSysMicrophone_OnTick(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "sound.h"
 
-void SoundSysMicrophone_OnTick(uint32_t *parameter1)
+void SoundSysMicrophone_OnTick(uint32_t *arg1)
 {
-  char characterValue1;
-  char *codePointer2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
+  char cVal1;
+  char *cPtr2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
   uint8_t **_Str2;
-  uint8_t **unsignedPointerPointer6;
-  char *codePointer7;
+  uint8_t **uPtrPtr6;
+  char *cPtr7;
 
-  if (*(char *)(parameter1 + 2) == '\0') {
-    integerValue3 = AppContext_GetQvmOnly();
+  if (*(char *)(arg1 + 2) == '\0') {
+    iVal3 = AppContext_GetQvmOnly();
     _Str2 = &globalPointer_globalData_00547f48;
-    if (integerValue3 == 0) {
+    if (iVal3 == 0) {
       _Str2 = (uint8_t **)&globalData_00547f44;
     }
-    codePointer2 = (char *)*parameter1;
-    unsignedValue4 = 0xffffffff;
-    codePointer7 = codePointer2;
+    cPtr2 = (char *)*arg1;
+    uVal4 = 0xffffffff;
+    cPtr7 = cPtr2;
     do {
-      if (unsignedValue4 == 0) break;
-      unsignedValue4 = unsignedValue4 - 1;
-      characterValue1 = *codePointer7;
-      codePointer7 = codePointer7 + 1;
-    } while (characterValue1 != '\0');
-    unsignedValue5 = 0xffffffff;
-    unsignedPointerPointer6 = _Str2;
+      if (uVal4 == 0) break;
+      uVal4 = uVal4 - 1;
+      cVal1 = *cPtr7;
+      cPtr7 = cPtr7 + 1;
+    } while (cVal1 != '\0');
+    uVal5 = 0xffffffff;
+    uPtrPtr6 = _Str2;
     do {
-      if (unsignedValue5 == 0) break;
-      unsignedValue5 = unsignedValue5 - 1;
-      characterValue1 = *(char *)unsignedPointerPointer6;
-      unsignedPointerPointer6 = (uint8_t **)((int32_t)unsignedPointerPointer6 + 1);
-    } while (characterValue1 != '\0');
-    if (~unsignedValue5 - 1 < ~unsignedValue4 - 1) {
-      unsignedValue4 = 0xffffffff;
-      unsignedPointerPointer6 = _Str2;
+      if (uVal5 == 0) break;
+      uVal5 = uVal5 - 1;
+      cVal1 = *(char *)uPtrPtr6;
+      uPtrPtr6 = (uint8_t **)((int32_t)uPtrPtr6 + 1);
+    } while (cVal1 != '\0');
+    if (~uVal5 - 1 < ~uVal4 - 1) {
+      uVal4 = 0xffffffff;
+      uPtrPtr6 = _Str2;
       do {
-        if (unsignedValue4 == 0) break;
-        unsignedValue4 = unsignedValue4 - 1;
-        characterValue1 = *(char *)unsignedPointerPointer6;
-        unsignedPointerPointer6 = (uint8_t **)((int32_t)unsignedPointerPointer6 + 1);
-      } while (characterValue1 != '\0');
-      unsignedValue5 = 0xffffffff;
-      codePointer7 = codePointer2;
+        if (uVal4 == 0) break;
+        uVal4 = uVal4 - 1;
+        cVal1 = *(char *)uPtrPtr6;
+        uPtrPtr6 = (uint8_t **)((int32_t)uPtrPtr6 + 1);
+      } while (cVal1 != '\0');
+      uVal5 = 0xffffffff;
+      cPtr7 = cPtr2;
       do {
-        if (unsignedValue5 == 0) break;
-        unsignedValue5 = unsignedValue5 - 1;
-        characterValue1 = *codePointer7;
-        codePointer7 = codePointer7 + 1;
-      } while (characterValue1 != '\0');
-      integerValue3 = Unresolved_004A5980(codePointer2 + ((~unsignedValue5 - 1) - (~unsignedValue4 - 1)),(char *)_Str2);
-      if (integerValue3 == 0) {
-        AnimTrigger_ParseConfigFile(*parameter1);
+        if (uVal5 == 0) break;
+        uVal5 = uVal5 - 1;
+        cVal1 = *cPtr7;
+        cPtr7 = cPtr7 + 1;
+      } while (cVal1 != '\0');
+      iVal3 = Unresolved_004A5980(cPtr2 + ((~uVal5 - 1) - (~uVal4 - 1)),(char *)_Str2);
+      if (iVal3 == 0) {
+        AnimTrigger_ParseConfigFile(*arg1);
       }
     }
   }

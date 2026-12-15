@@ -3,7 +3,7 @@
  *
  * Name      : Body_Free
  * Module    : human
- * Signature : void Body_Free(uint32_t *parameter1)
+ * Signature : void Body_Free(uint32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "human.h"
 
-void Body_Free(uint32_t *parameter1)
+void Body_Free(uint32_t *arg1)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  if (parameter1[0x15] != 0) {
-    Mem_Free(parameter1[0x15]);
-    parameter1[0x15] = 0;
-    for (integerValue1 = 0x19; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-      *parameter1 = 0;
-      parameter1 = parameter1 + 1;
+  if (arg1[0x15] != 0) {
+    Mem_Free(arg1[0x15]);
+    arg1[0x15] = 0;
+    for (iVal1 = 0x19; iVal1 != 0; iVal1 = iVal1 + -1) {
+      *arg1 = 0;
+      arg1 = arg1 + 1;
     }
   }
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : Keys_Push
  * Module    : keys
- * Signature : void Keys_Push(uint32_t parameter1)
+ * Signature : void Keys_Push(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "keys.h"
 
-void Keys_Push(uint32_t parameter1)
+void Keys_Push(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
   if (globalData_005c8ba4 < 0x1f) {
-    unsignedValue1 = globalData_005c8ba0 + globalData_005c8ba4 & 0x8000001f;
-    if ((int32_t)unsignedValue1 < 0) {
-      unsignedValue1 = (unsignedValue1 - 1 | 0xffffffe0) + 1;
+    uVal1 = globalData_005c8ba0 + globalData_005c8ba4 & 0x8000001f;
+    if ((int32_t)uVal1 < 0) {
+      uVal1 = (uVal1 - 1 | 0xffffffe0) + 1;
     }
-    *(uint32_t *)(&globalData_005c8b20 + unsignedValue1 * 4) = parameter1;
+    *(uint32_t *)(&globalData_005c8b20 + uVal1 * 4) = arg1;
     globalData_005c8ba4 = globalData_005c8ba4 + 1;
   }
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_SetAmbient
  * Module    : render
- * Signature : void TerrainMesh_SetAmbient(uint32_t *parameter1)
+ * Signature : void TerrainMesh_SetAmbient(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void TerrainMesh_SetAmbient(uint32_t *parameter1)
+void TerrainMesh_SetAmbient(uint32_t *arg1)
 {
-  _globalData_00a7da20 = *parameter1;
-  _globalData_00a7da24 = parameter1[1];
-  _globalData_00a7da28 = parameter1[2];
+  _globalData_00a7da20 = *arg1;
+  _globalData_00a7da24 = arg1[1];
+  _globalData_00a7da28 = arg1[2];
   return;
 }

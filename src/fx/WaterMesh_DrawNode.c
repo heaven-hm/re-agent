@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_DrawNode
  * Module    : fx
- * Signature : void WaterMesh_DrawNode(uint32_t parameter1,double *parameter2)
+ * Signature : void WaterMesh_DrawNode(uint32_t arg1,double *arg2)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "fx.h"
 
-void WaterMesh_DrawNode(uint32_t parameter1,double *parameter2)
+void WaterMesh_DrawNode(uint32_t arg1,double *arg2)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  double doubleValue3;
-  bool byteValue4;
-  uint32_t unsignedValue5;
-  double *doublePointer6;
-  int32_t integerValue7;
-  float *floatPointer8;
-  int32_t integerValue9;
-  double *doublePointer10;
-  float *floatPointer11;
-  int32_t integerValue12;
-  int32_t integerValue13;
-  uint64_t *unsignedPointer14;
-  uint32_t unsignedValue15;
-  double *doublePointer16;
-  uint32_t *unsignedPointer17;
-  double *doublePointer18;
-  uint32_t *unsignedPointer19;
-  long double floatValue20;
-  long double floatValue21;
+  float fVal1;
+  uint32_t uVal2;
+  double dVal3;
+  bool bVal4;
+  uint32_t uVal5;
+  double *dPtr6;
+  int32_t iVal7;
+  float *fPtr8;
+  int32_t iVal9;
+  double *dPtr10;
+  float *fPtr11;
+  int32_t iVal12;
+  int32_t iVal13;
+  uint64_t *uPtr14;
+  uint32_t uVal15;
+  double *dPtr16;
+  uint32_t *uPtr17;
+  double *dPtr18;
+  uint32_t *uPtr19;
+  long double fVal20;
+  long double fVal21;
   uint64_t uStack00000010;
   uint64_t uStack00000018;
-  double inputRegister;
-  double inputRegister;
-  int32_t inputRegister;
-  uint32_t *inputRegister;
-  uint32_t *inputRegister;
-  int32_t inputRegister;
+  double inStack00000020;
+  double inStack00000028;
+  int32_t inStack00000030;
+  uint32_t *inStack00000034;
+  uint32_t *inStack00000038;
+  int32_t inStack0000003c;
   uint32_t uStack00000040;
   uint32_t uStack00000058;
   uint32_t uStack00000070;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
+  uint32_t inStack00000088;
+  uint32_t inStack0000008c;
+  uint32_t inStack00000090;
+  uint32_t inStack00000094;
+  uint32_t inStack00000098;
+  uint32_t inStack0000009c;
+  uint32_t inStack000000a0;
+  uint32_t inStack000000a4;
+  uint32_t inStack000000a8;
+  uint32_t inStack000000ac;
+  uint32_t inStack000000b0;
+  uint32_t inStack000000b4;
+  uint32_t inStack000000b8;
+  uint32_t inStack000000bc;
+  uint32_t inStack000000c0;
+  uint32_t inStack000000c4;
+  uint32_t inStack000000c8;
+  uint32_t inStack000000cc;
+  uint32_t inStack000000d0;
   uint32_t uStack000000e0;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
-  uint32_t inputRegister;
+  uint32_t inStack00000110;
+  uint32_t inStack00000114;
+  uint32_t inStack00000118;
   uint8_t uStack00000148;
   uint8_t uStack0000014c;
   uint8_t uStack00000150;
@@ -80,417 +80,417 @@ void WaterMesh_DrawNode(uint32_t parameter1,double *parameter2)
   uint8_t uStack000001b4;
   uint8_t uStack000001b8;
   uint8_t uStack000001bc;
-  float stackFloatValue_7ffffffc;
+  float stackF_7ffffffc;
   double adStack_7ffffff8 [268435452];
-  double *localValue_8;
-  uint32_t unsignedValue22;
+  double *local_8;
+  uint32_t uVal22;
 
-  integerValue12 = parameter1;
+  iVal12 = arg1;
   Unresolved_004A54A0();
-  byteValue4 = false;
-  if (*(int32_t *)((int32_t)parameter2 + 0x24) != 0) {
+  bVal4 = false;
+  if (*(int32_t *)((int32_t)arg2 + 0x24) != 0) {
     globalData_00a8457c = globalData_00a8457c + 1;
-    if ((*(uint32_t *)(parameter1 + 0x4ab8) < *(uint32_t *)((int32_t)parameter2 + 0x1c)) ||
-       (*(uint32_t *)(parameter1 + 0x4ab8) == 0)) {
-      byteValue4 = true;
-      unsignedValue5 = 6;
+    if ((*(uint32_t *)(arg1 + 0x4ab8) < *(uint32_t *)((int32_t)arg2 + 0x1c)) ||
+       (*(uint32_t *)(arg1 + 0x4ab8) == 0)) {
+      bVal4 = true;
+      uVal5 = 6;
     }
     else {
-      unsignedValue5 = 1;
+      uVal5 = 1;
     }
-    inputRegister = *(uint32_t *)(parameter1 + 0x4acc);
-    inputRegister = *(uint32_t *)(parameter1 + 0x4ad0);
-    uStack00000010 = (uint64_t)*(uint32_t *)(parameter2 + 4);
-    doubleValue3 = (double)uStack00000010 / (double)unsignedValue5;
-    uStack00000018 = *parameter2;
-    inputRegister = parameter2[1];
-    parameter1 = 0;
-    inputRegister = (double)*(float *)(integerValue12 + 0x4a94);
-    localValue_8 = (double *)0x0;
-    doublePointer18 = parameter2;
+    inStack000000c4 = *(uint32_t *)(arg1 + 0x4acc);
+    inStack000000d0 = *(uint32_t *)(arg1 + 0x4ad0);
+    uStack00000010 = (uint64_t)*(uint32_t *)(arg2 + 4);
+    dVal3 = (double)uStack00000010 / (double)uVal5;
+    uStack00000018 = *arg2;
+    inStack00000020 = arg2[1];
+    arg1 = 0;
+    inStack00000028 = (double)*(float *)(iVal12 + 0x4a94);
+    local_8 = (double *)0x0;
+    dPtr18 = arg2;
     do {
-      unsignedValue22 = 0;
+      uVal22 = 0;
       do {
-        if (byteValue4) {
-          integerValue7 = *(int32_t *)(integerValue12 + 0x4ab8);
-          parameter2 = (double *)0x1;
-          if ((*(uint32_t *)((int32_t)doublePointer18 + 0x1c) == integerValue7 + 1U) &&
-             (((((integerValue9 = integerValue7 * 0x300 + integerValue12, *doublePointer18 == *(double *)(integerValue9 + 0xc40) &&
-                 (localValue_8 == (double *)0x0)) ||
-                ((*doublePointer18 == *(double *)(integerValue9 + 0xe80) && (parameter1 == unsignedValue5)))) ||
-               ((doublePointer18[1] == *(double *)(integerValue9 + 0xc48) && (unsignedValue22 == 0)))) ||
-              ((doublePointer18[1] == *(double *)(integerValue9 + 0xcd8) && (unsignedValue22 == unsignedValue5)))))) {
-            parameter2 = (double *)0x0;
+        if (bVal4) {
+          iVal7 = *(int32_t *)(iVal12 + 0x4ab8);
+          arg2 = (double *)0x1;
+          if ((*(uint32_t *)((int32_t)dPtr18 + 0x1c) == iVal7 + 1U) &&
+             (((((iVal9 = iVal7 * 0x300 + iVal12, *dPtr18 == *(double *)(iVal9 + 0xc40) &&
+                 (local_8 == (double *)0x0)) ||
+                ((*dPtr18 == *(double *)(iVal9 + 0xe80) && (arg1 == uVal5)))) ||
+               ((dPtr18[1] == *(double *)(iVal9 + 0xc48) && (uVal22 == 0)))) ||
+              ((dPtr18[1] == *(double *)(iVal9 + 0xcd8) && (uVal22 == uVal5)))))) {
+            arg2 = (double *)0x0;
           }
-          if ((*(uint32_t *)((int32_t)doublePointer18 + 0x1c) == integerValue7 + 2U) &&
-             ((((integerValue9 = integerValue7 * 0x300 + integerValue12,
-                *doublePointer18 == *(double *)(integerValue7 * 0x300 + 0xc40 + integerValue12) &&
-                (localValue_8 == (double *)0x0)) ||
-               ((*(double *)(integerValue9 + 0xe80) < *doublePointer18 && (parameter1 == unsignedValue5)))) ||
-              (((doublePointer18[1] == *(double *)(integerValue9 + 0xc48) && (unsignedValue22 == 0)) ||
-               ((*(double *)(integerValue9 + 0xcd8) < doublePointer18[1] && (unsignedValue22 == unsignedValue5)))))))) {
-            parameter2 = (double *)0x0;
+          if ((*(uint32_t *)((int32_t)dPtr18 + 0x1c) == iVal7 + 2U) &&
+             ((((iVal9 = iVal7 * 0x300 + iVal12,
+                *dPtr18 == *(double *)(iVal7 * 0x300 + 0xc40 + iVal12) &&
+                (local_8 == (double *)0x0)) ||
+               ((*(double *)(iVal9 + 0xe80) < *dPtr18 && (arg1 == uVal5)))) ||
+              (((dPtr18[1] == *(double *)(iVal9 + 0xc48) && (uVal22 == 0)) ||
+               ((*(double *)(iVal9 + 0xcd8) < dPtr18[1] && (uVal22 == uVal5)))))))) {
+            arg2 = (double *)0x0;
           }
-          if ((*(uint32_t *)(integerValue12 + 0x4abc) <= integerValue7 + 2U) || (parameter2 != (double *)0x0)) {
+          if ((*(uint32_t *)(iVal12 + 0x4abc) <= iVal7 + 2U) || (arg2 != (double *)0x0)) {
             WaterMesh_GetVertex();
-            unsignedPointer17 = &uStack000000e0;
-            unsignedPointer19 = (uint32_t *)
-                      ((int32_t)register0x00000010 + ((int32_t)localValue_8 + unsignedValue22) * 0x18 + 0x1668);
-            for (integerValue7 = 6; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-              *unsignedPointer19 = *unsignedPointer17;
-              unsignedPointer17 = unsignedPointer17 + 1;
-              unsignedPointer19 = unsignedPointer19 + 1;
+            uPtr17 = &uStack000000e0;
+            uPtr19 = (uint32_t *)
+                      ((int32_t)register0x00000010 + ((int32_t)local_8 + uVal22) * 0x18 + 0x1668);
+            for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
+              *uPtr19 = *uPtr17;
+              uPtr17 = uPtr17 + 1;
+              uPtr19 = uPtr19 + 1;
             }
-            integerValue7 = ((int32_t)localValue_8 + unsignedValue22) * 0xc;
-            *(uint32_t *)((int32_t)register0x00000010 + integerValue7 + 0xe7c) = inputRegister;
-            *(uint32_t *)((int32_t)register0x00000010 + integerValue7 + 0xe80) = inputRegister;
-            *(uint32_t *)((int32_t)register0x00000010 + integerValue7 + 0xe84) = inputRegister;
+            iVal7 = ((int32_t)local_8 + uVal22) * 0xc;
+            *(uint32_t *)((int32_t)register0x00000010 + iVal7 + 0xe7c) = inStack00000110;
+            *(uint32_t *)((int32_t)register0x00000010 + iVal7 + 0xe80) = inStack00000114;
+            *(uint32_t *)((int32_t)register0x00000010 + iVal7 + 0xe84) = inStack00000118;
             goto label_0052e92a;
           }
-          integerValue7 = (unsignedValue22 + (int32_t)localValue_8) * 0x18;
-          *(double *)((int32_t)register0x00000010 + integerValue7 + 0x1668) = uStack00000018;
-          *(double *)((int32_t)register0x00000010 + integerValue7 + 0x1670) = inputRegister;
-          *(double *)((int32_t)register0x00000010 + integerValue7 + 0x1678) =
-               (double)*(float *)(integerValue12 + 0x4a94);
-          integerValue7 = (unsignedValue22 + (int32_t)localValue_8) * 0xc;
-          *(uint32_t *)((int32_t)register0x00000010 + integerValue7 + 0xe7c) = 0;
-          *(uint32_t *)((int32_t)register0x00000010 + integerValue7 + 0xe80) = 0;
-          *(uint32_t *)((int32_t)register0x00000010 + integerValue7 + 0xe84) = 0x3f800000;
+          iVal7 = (uVal22 + (int32_t)local_8) * 0x18;
+          *(double *)((int32_t)register0x00000010 + iVal7 + 0x1668) = uStack00000018;
+          *(double *)((int32_t)register0x00000010 + iVal7 + 0x1670) = inStack00000020;
+          *(double *)((int32_t)register0x00000010 + iVal7 + 0x1678) =
+               (double)*(float *)(iVal12 + 0x4a94);
+          iVal7 = (uVal22 + (int32_t)local_8) * 0xc;
+          *(uint32_t *)((int32_t)register0x00000010 + iVal7 + 0xe7c) = 0;
+          *(uint32_t *)((int32_t)register0x00000010 + iVal7 + 0xe80) = 0;
+          *(uint32_t *)((int32_t)register0x00000010 + iVal7 + 0xe84) = 0x3f800000;
         }
         else {
-          unsignedPointer14 = &uStack00000018;
-          unsignedPointer17 = (uint32_t *)
-                    ((int32_t)register0x00000010 + (unsignedValue22 + (int32_t)localValue_8) * 0x18 + 0x1668);
-          for (integerValue7 = 6; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-            *unsignedPointer17 = *(uint32_t *)unsignedPointer14;
-            unsignedPointer14 = (uint64_t *)((int32_t)unsignedPointer14 + 4);
-            unsignedPointer17 = unsignedPointer17 + 1;
+          uPtr14 = &uStack00000018;
+          uPtr17 = (uint32_t *)
+                    ((int32_t)register0x00000010 + (uVal22 + (int32_t)local_8) * 0x18 + 0x1668);
+          for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
+            *uPtr17 = *(uint32_t *)uPtr14;
+            uPtr14 = (uint64_t *)((int32_t)uPtr14 + 4);
+            uPtr17 = uPtr17 + 1;
           }
 label_0052e92a:
-          doublePointer18 = parameter2;
+          dPtr18 = arg2;
         }
-        unsignedValue22 = unsignedValue22 + 1;
-        inputRegister = inputRegister + doubleValue3;
-      } while ((int32_t)unsignedValue22 <= (int32_t)unsignedValue5);
-      inputRegister = doublePointer18[1];
-      parameter1 = parameter1 + 1;
-      localValue_8 = (double *)((int32_t)localValue_8 + 0xd);
-      uStack00000018 = uStack00000018 + doubleValue3;
-    } while ((int32_t)parameter1 <= (int32_t)unsignedValue5);
-    if (byteValue4) {
-      if (unsignedValue5 != 0) {
-        localValue_8 = (double *)((int32_t)register0x00000010 + 0x17e0);
-        floatPointer11 = (float *)((int32_t)register0x00000010 + 0xf34);
-        unsignedValue22 = unsignedValue5 + 1 >> 1;
+        uVal22 = uVal22 + 1;
+        inStack00000020 = inStack00000020 + dVal3;
+      } while ((int32_t)uVal22 <= (int32_t)uVal5);
+      inStack00000020 = dPtr18[1];
+      arg1 = arg1 + 1;
+      local_8 = (double *)((int32_t)local_8 + 0xd);
+      uStack00000018 = uStack00000018 + dVal3;
+    } while ((int32_t)arg1 <= (int32_t)uVal5);
+    if (bVal4) {
+      if (uVal5 != 0) {
+        local_8 = (double *)((int32_t)register0x00000010 + 0x17e0);
+        fPtr11 = (float *)((int32_t)register0x00000010 + 0xf34);
+        uVal22 = uVal5 + 1 >> 1;
         do {
-          if (2 < unsignedValue5) {
-            floatValue20 = (long double)*(float *)(doublePointer18 + 2);
-            unsignedValue15 = unsignedValue5 - 1 >> 1;
-            floatPointer8 = floatPointer11;
-            doublePointer6 = localValue_8;
+          if (2 < uVal5) {
+            fVal20 = (long double)*(float *)(dPtr18 + 2);
+            uVal15 = uVal5 - 1 >> 1;
+            fPtr8 = fPtr11;
+            dPtr6 = local_8;
             do {
-              *doublePointer6 = (double)(floatValue20 * (long double)*doublePointer6 +
-                                ((long double)1.0 - floatValue20) *
-                                ((long double)doublePointer6[-0x27] + (long double)doublePointer6[0x27]) * (long double)0.5);
-              floatValue21 = floatValue20 * (long double)floatPointer8[1] + ((long double)1.0 - floatValue20);
-              floatValue1 = (float)floatValue21;
-              floatPointer8[1] = (float)floatValue21;
-              if (((floatPointer8[-1] != 0.0) || (*floatPointer8 != 0.0)) || (floatValue1 != 0.0)) {
-                floatValue1 = 1.0 / SQRT(floatValue1 * floatValue1 + *floatPointer8 * *floatPointer8 + floatPointer8[-1] * floatPointer8[-1]);
-                floatPointer8[-1] = floatPointer8[-1] * floatValue1;
-                *floatPointer8 = *floatPointer8 * floatValue1;
-                floatPointer8[1] = floatPointer8[1] * floatValue1;
+              *dPtr6 = (double)(fVal20 * (long double)*dPtr6 +
+                                ((long double)1.0 - fVal20) *
+                                ((long double)dPtr6[-0x27] + (long double)dPtr6[0x27]) * (long double)0.5);
+              fVal21 = fVal20 * (long double)fPtr8[1] + ((long double)1.0 - fVal20);
+              fVal1 = (float)fVal21;
+              fPtr8[1] = (float)fVal21;
+              if (((fPtr8[-1] != 0.0) || (*fPtr8 != 0.0)) || (fVal1 != 0.0)) {
+                fVal1 = 1.0 / SQRT(fVal1 * fVal1 + *fPtr8 * *fPtr8 + fPtr8[-1] * fPtr8[-1]);
+                fPtr8[-1] = fPtr8[-1] * fVal1;
+                *fPtr8 = *fPtr8 * fVal1;
+                fPtr8[1] = fPtr8[1] * fVal1;
               }
-              doublePointer6 = doublePointer6 + 6;
-              floatPointer8 = floatPointer8 + 6;
-              unsignedValue15 = unsignedValue15 - 1;
-            } while (unsignedValue15 != 0);
+              dPtr6 = dPtr6 + 6;
+              fPtr8 = fPtr8 + 6;
+              uVal15 = uVal15 - 1;
+            } while (uVal15 != 0);
           }
-          floatPointer11 = floatPointer11 + 0x4e;
-          localValue_8 = localValue_8 + 0x4e;
-          unsignedValue22 = unsignedValue22 - 1;
-        } while (unsignedValue22 != 0);
+          fPtr11 = fPtr11 + 0x4e;
+          local_8 = local_8 + 0x4e;
+          uVal22 = uVal22 - 1;
+        } while (uVal22 != 0);
       }
-      if (2 < unsignedValue5) {
-        localValue_8 = (double *)((int32_t)register0x00000010 + 0x1900);
-        floatPointer11 = (float *)((int32_t)register0x00000010 + 0xfc4);
-        unsignedValue22 = unsignedValue5 - 1 >> 1;
+      if (2 < uVal5) {
+        local_8 = (double *)((int32_t)register0x00000010 + 0x1900);
+        fPtr11 = (float *)((int32_t)register0x00000010 + 0xfc4);
+        uVal22 = uVal5 - 1 >> 1;
         do {
-          if (unsignedValue5 != 0) {
-            floatValue20 = (long double)*(float *)(doublePointer18 + 2);
-            unsignedValue15 = unsignedValue5 + 1 >> 1;
-            floatPointer8 = floatPointer11;
-            doublePointer6 = localValue_8;
+          if (uVal5 != 0) {
+            fVal20 = (long double)*(float *)(dPtr18 + 2);
+            uVal15 = uVal5 + 1 >> 1;
+            fPtr8 = fPtr11;
+            dPtr6 = local_8;
             do {
-              *doublePointer6 = (double)(floatValue20 * (long double)*doublePointer6 +
-                                ((long double)1.0 - floatValue20) * ((long double)doublePointer6[-3] + (long double)doublePointer6[3])
+              *dPtr6 = (double)(fVal20 * (long double)*dPtr6 +
+                                ((long double)1.0 - fVal20) * ((long double)dPtr6[-3] + (long double)dPtr6[3])
                                 * (long double)0.5);
-              floatValue21 = floatValue20 * (long double)floatPointer8[1] + ((long double)1.0 - floatValue20);
-              floatValue1 = (float)floatValue21;
-              floatPointer8[1] = (float)floatValue21;
-              if (((floatPointer8[-1] != 0.0) || (*floatPointer8 != 0.0)) || (floatValue1 != 0.0)) {
-                floatValue1 = 1.0 / SQRT(floatValue1 * floatValue1 + floatPointer8[-1] * floatPointer8[-1] + *floatPointer8 * *floatPointer8);
-                floatPointer8[-1] = floatPointer8[-1] * floatValue1;
-                *floatPointer8 = *floatPointer8 * floatValue1;
-                floatPointer8[1] = floatPointer8[1] * floatValue1;
+              fVal21 = fVal20 * (long double)fPtr8[1] + ((long double)1.0 - fVal20);
+              fVal1 = (float)fVal21;
+              fPtr8[1] = (float)fVal21;
+              if (((fPtr8[-1] != 0.0) || (*fPtr8 != 0.0)) || (fVal1 != 0.0)) {
+                fVal1 = 1.0 / SQRT(fVal1 * fVal1 + fPtr8[-1] * fPtr8[-1] + *fPtr8 * *fPtr8);
+                fPtr8[-1] = fPtr8[-1] * fVal1;
+                *fPtr8 = *fPtr8 * fVal1;
+                fPtr8[1] = fPtr8[1] * fVal1;
               }
-              doublePointer6 = doublePointer6 + 6;
-              floatPointer8 = floatPointer8 + 6;
-              unsignedValue15 = unsignedValue15 - 1;
-            } while (unsignedValue15 != 0);
+              dPtr6 = dPtr6 + 6;
+              fPtr8 = fPtr8 + 6;
+              uVal15 = uVal15 - 1;
+            } while (uVal15 != 0);
           }
-          floatPointer11 = floatPointer11 + 0x4e;
-          localValue_8 = localValue_8 + 0x4e;
-          unsignedValue22 = unsignedValue22 - 1;
-        } while (unsignedValue22 != 0);
+          fPtr11 = fPtr11 + 0x4e;
+          local_8 = local_8 + 0x4e;
+          uVal22 = uVal22 - 1;
+        } while (uVal22 != 0);
       }
-      if (unsignedValue5 != 0) {
-        localValue_8 = (double *)((int32_t)register0x00000010 + 0x17c8);
-        parameter2 = (double *)(unsignedValue5 + 1 >> 1);
-        floatPointer11 = (float *)((int32_t)register0x00000010 + 0xf28);
-        doublePointer6 = parameter2;
+      if (uVal5 != 0) {
+        local_8 = (double *)((int32_t)register0x00000010 + 0x17c8);
+        arg2 = (double *)(uVal5 + 1 >> 1);
+        fPtr11 = (float *)((int32_t)register0x00000010 + 0xf28);
+        dPtr6 = arg2;
         do {
-          floatValue20 = (long double)*(float *)(doublePointer18 + 2);
-          floatPointer8 = floatPointer11;
-          doublePointer10 = localValue_8;
-          doublePointer16 = parameter2;
+          fVal20 = (long double)*(float *)(dPtr18 + 2);
+          fPtr8 = fPtr11;
+          dPtr10 = local_8;
+          dPtr16 = arg2;
           do {
-            *doublePointer10 = (double)(floatValue20 * (long double)*doublePointer10 +
-                               ((long double)1.0 - floatValue20) *
-                               ((long double)doublePointer10[-0x24] + (long double)doublePointer10[0x24]) * (long double)0.5);
-            floatValue21 = floatValue20 * (long double)floatPointer8[1] + ((long double)1.0 - floatValue20);
-            floatValue1 = (float)floatValue21;
-            floatPointer8[1] = (float)floatValue21;
-            if (((floatPointer8[-1] != 0.0) || (*floatPointer8 != 0.0)) || (floatValue1 != 0.0)) {
-              floatValue1 = 1.0 / SQRT(floatValue1 * floatValue1 + *floatPointer8 * *floatPointer8 + floatPointer8[-1] * floatPointer8[-1]);
-              floatPointer8[-1] = floatPointer8[-1] * floatValue1;
-              *floatPointer8 = *floatPointer8 * floatValue1;
-              floatPointer8[1] = floatPointer8[1] * floatValue1;
+            *dPtr10 = (double)(fVal20 * (long double)*dPtr10 +
+                               ((long double)1.0 - fVal20) *
+                               ((long double)dPtr10[-0x24] + (long double)dPtr10[0x24]) * (long double)0.5);
+            fVal21 = fVal20 * (long double)fPtr8[1] + ((long double)1.0 - fVal20);
+            fVal1 = (float)fVal21;
+            fPtr8[1] = (float)fVal21;
+            if (((fPtr8[-1] != 0.0) || (*fPtr8 != 0.0)) || (fVal1 != 0.0)) {
+              fVal1 = 1.0 / SQRT(fVal1 * fVal1 + *fPtr8 * *fPtr8 + fPtr8[-1] * fPtr8[-1]);
+              fPtr8[-1] = fPtr8[-1] * fVal1;
+              *fPtr8 = *fPtr8 * fVal1;
+              fPtr8[1] = fPtr8[1] * fVal1;
             }
-            doublePointer10 = doublePointer10 + 6;
-            floatPointer8 = floatPointer8 + 6;
-            doublePointer16 = (double *)((int32_t)doublePointer16 + -1);
-          } while (doublePointer16 != (double *)0x0);
-          floatPointer11 = floatPointer11 + 0x4e;
-          localValue_8 = localValue_8 + 0x4e;
-          doublePointer6 = (double *)((int32_t)doublePointer6 + -1);
-        } while (doublePointer6 != (double *)0x0);
+            dPtr10 = dPtr10 + 6;
+            fPtr8 = fPtr8 + 6;
+            dPtr16 = (double *)((int32_t)dPtr16 + -1);
+          } while (dPtr16 != (double *)0x0);
+          fPtr11 = fPtr11 + 0x4e;
+          local_8 = local_8 + 0x4e;
+          dPtr6 = (double *)((int32_t)dPtr6 + -1);
+        } while (dPtr6 != (double *)0x0);
       }
     }
-    if (-1 < (int32_t)unsignedValue5) {
-      localValue_8 = (double *)(unsignedValue5 + 1);
-      parameter1 = 0;
+    if (-1 < (int32_t)uVal5) {
+      local_8 = (double *)(uVal5 + 1);
+      arg1 = 0;
       do {
-        integerValue12 = 0;
+        iVal12 = 0;
         do {
-          if (byteValue4) {
+          if (bVal4) {
             WaterMesh_Light();
             WaterMesh_CalcEnvUV();
           }
           else {
-            integerValue7 = parameter1 + integerValue12;
-            unsignedValue2 = *(uint32_t *)(parameter1 + 0x4a6c);
-            *(uint32_t *)(&uStack00000148 + integerValue7 * 8) = 0;
-            *(uint32_t *)(&uStack0000014c + integerValue7 * 8) = 0;
-            integerValue7 = integerValue7 * 0xc;
-            *(uint32_t *)((int32_t)register0x00000010 + integerValue7 + 0x690) = unsignedValue2;
-            unsignedValue2 = *(uint32_t *)(parameter1 + 0x4a74);
-            *(uint32_t *)((int32_t)register0x00000010 + integerValue7 + 0x694) =
-                 *(uint32_t *)(parameter1 + 0x4a70);
-            *(uint32_t *)((int32_t)register0x00000010 + integerValue7 + 0x698) = unsignedValue2;
+            iVal7 = arg1 + iVal12;
+            uVal2 = *(uint32_t *)(arg1 + 0x4a6c);
+            *(uint32_t *)(&uStack00000148 + iVal7 * 8) = 0;
+            *(uint32_t *)(&uStack0000014c + iVal7 * 8) = 0;
+            iVal7 = iVal7 * 0xc;
+            *(uint32_t *)((int32_t)register0x00000010 + iVal7 + 0x690) = uVal2;
+            uVal2 = *(uint32_t *)(arg1 + 0x4a74);
+            *(uint32_t *)((int32_t)register0x00000010 + iVal7 + 0x694) =
+                 *(uint32_t *)(arg1 + 0x4a70);
+            *(uint32_t *)((int32_t)register0x00000010 + iVal7 + 0x698) = uVal2;
           }
-          uStack00000018 = uStack00000018 + doubleValue3;
-          integerValue12 = integerValue12 + 1;
-        } while (integerValue12 <= (int32_t)unsignedValue5);
-        uStack00000018 = *parameter2;
-        parameter1 = parameter1 + 0xd;
-        localValue_8 = (double *)((int32_t)localValue_8 + -1);
-        inputRegister = inputRegister + doubleValue3;
-      } while (localValue_8 != (double *)0x0);
+          uStack00000018 = uStack00000018 + dVal3;
+          iVal12 = iVal12 + 1;
+        } while (iVal12 <= (int32_t)uVal5);
+        uStack00000018 = *arg2;
+        arg1 = arg1 + 0xd;
+        local_8 = (double *)((int32_t)local_8 + -1);
+        inStack00000020 = inStack00000020 + dVal3;
+      } while (local_8 != (double *)0x0);
     }
-    parameter1 = 0;
-    if (unsignedValue5 != 0) {
+    arg1 = 0;
+    if (uVal5 != 0) {
       do {
-        integerValue12 = 0;
-        inputRegister = parameter1 * 0xd;
+        iVal12 = 0;
+        inStack0000003c = arg1 * 0xd;
         do {
-          parameter2 = (double *)0x0;
-          localValue_8 = (double *)0x0;
-          if (parameter1 == 0) {
-            localValue_8 = (double *)0x10;
-            parameter2 = (double *)((((int32_t)(unsignedValue5 / 2) <= integerValue12) - 1 & 0xffffff20) + 0x100);
+          arg2 = (double *)0x0;
+          local_8 = (double *)0x0;
+          if (arg1 == 0) {
+            local_8 = (double *)0x10;
+            arg2 = (double *)((((int32_t)(uVal5 / 2) <= iVal12) - 1 & 0xffffff20) + 0x100);
           }
-          if (integerValue12 == 0) {
-            localValue_8 = (double *)((uint32_t)localValue_8 | 4);
-            if ((int32_t)parameter1 < (int32_t)(unsignedValue5 / 2)) {
-              parameter2 = (double *)((uint32_t)parameter2 | 0x80);
+          if (iVal12 == 0) {
+            local_8 = (double *)((uint32_t)local_8 | 4);
+            if ((int32_t)arg1 < (int32_t)(uVal5 / 2)) {
+              arg2 = (double *)((uint32_t)arg2 | 0x80);
             }
             else {
-              parameter2 = (double *)((uint32_t)parameter2 | 0x100);
+              arg2 = (double *)((uint32_t)arg2 | 0x100);
             }
           }
-          if (parameter1 == unsignedValue5 - 1) {
-            localValue_8 = (double *)((uint32_t)localValue_8 | 8);
-            if (integerValue12 < (int32_t)(unsignedValue5 / 2)) {
-              parameter2 = (double *)((uint32_t)parameter2 | 0x40);
-            }
-            else {
-              parameter2 = (double *)((uint32_t)parameter2 | 0x80);
-            }
-          }
-          if (integerValue12 == unsignedValue5 - 1) {
-            localValue_8 = (double *)((uint32_t)localValue_8 | 2);
-            if ((int32_t)parameter1 < (int32_t)(unsignedValue5 / 2)) {
-              parameter2 = (double *)((uint32_t)parameter2 | 0x40);
+          if (arg1 == uVal5 - 1) {
+            local_8 = (double *)((uint32_t)local_8 | 8);
+            if (iVal12 < (int32_t)(uVal5 / 2)) {
+              arg2 = (double *)((uint32_t)arg2 | 0x40);
             }
             else {
-              parameter2 = (double *)((uint32_t)parameter2 | 0x20);
+              arg2 = (double *)((uint32_t)arg2 | 0x80);
             }
           }
-          integerValue7 = inputRegister + integerValue12;
-          integerValue13 = integerValue7 * 0x18;
-          inputRegister = integerValue7 * 0xc;
-          unsignedPointer17 = (uint32_t *)((int32_t)register0x00000010 + integerValue13 + 0x1668);
-          unsignedPointer19 = &uStack00000040;
-          for (integerValue9 = 6; integerValue9 != 0; integerValue9 = integerValue9 + -1) {
-            *unsignedPointer19 = *unsignedPointer17;
-            unsignedPointer17 = unsignedPointer17 + 1;
-            unsignedPointer19 = unsignedPointer19 + 1;
+          if (iVal12 == uVal5 - 1) {
+            local_8 = (double *)((uint32_t)local_8 | 2);
+            if ((int32_t)arg1 < (int32_t)(uVal5 / 2)) {
+              arg2 = (double *)((uint32_t)arg2 | 0x40);
+            }
+            else {
+              arg2 = (double *)((uint32_t)arg2 | 0x20);
+            }
           }
-          inputRegister = (uint32_t *)((int32_t)register0x00000010 + integerValue13 + 0x17a0);
-          unsignedPointer17 = (uint32_t *)((int32_t)register0x00000010 + integerValue13 + 0x17a0);
-          unsignedPointer19 = &uStack00000058;
-          for (integerValue9 = 6; integerValue9 != 0; integerValue9 = integerValue9 + -1) {
-            *unsignedPointer19 = *unsignedPointer17;
-            unsignedPointer17 = unsignedPointer17 + 1;
-            unsignedPointer19 = unsignedPointer19 + 1;
+          iVal7 = inStack0000003c + iVal12;
+          iVal13 = iVal7 * 0x18;
+          inStack00000030 = iVal7 * 0xc;
+          uPtr17 = (uint32_t *)((int32_t)register0x00000010 + iVal13 + 0x1668);
+          uPtr19 = &uStack00000040;
+          for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
+            *uPtr19 = *uPtr17;
+            uPtr17 = uPtr17 + 1;
+            uPtr19 = uPtr19 + 1;
           }
-          unsignedPointer17 = (uint32_t *)((int32_t)register0x00000010 + integerValue13 + 0x1680);
-          unsignedPointer19 = &uStack00000070;
-          for (integerValue9 = 6; integerValue9 != 0; integerValue9 = integerValue9 + -1) {
-            *unsignedPointer19 = *unsignedPointer17;
-            unsignedPointer17 = unsignedPointer17 + 1;
-            unsignedPointer19 = unsignedPointer19 + 1;
+          inStack00000034 = (uint32_t *)((int32_t)register0x00000010 + iVal13 + 0x17a0);
+          uPtr17 = (uint32_t *)((int32_t)register0x00000010 + iVal13 + 0x17a0);
+          uPtr19 = &uStack00000058;
+          for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
+            *uPtr19 = *uPtr17;
+            uPtr17 = uPtr17 + 1;
+            uPtr19 = uPtr19 + 1;
           }
-          inputRegister = *(uint32_t *)((int32_t)register0x00000010 + inputRegister + 0x690);
-          inputRegister = *(uint32_t *)((int32_t)register0x00000010 + inputRegister + 0x694);
-          inputRegister = *(uint32_t *)((int32_t)register0x00000010 + inputRegister + 0x698);
-          inputRegister = (uint32_t *)((int32_t)register0x00000010 + inputRegister + 0x72c);
-          inputRegister = *(uint32_t *)((int32_t)register0x00000010 + inputRegister + 0x72c);
-          inputRegister = *(uint32_t *)((int32_t)register0x00000010 + inputRegister + 0x730);
-          inputRegister = *(uint32_t *)((int32_t)register0x00000010 + inputRegister + 0x734);
-          inputRegister = *(uint32_t *)((int32_t)register0x00000010 + inputRegister + 0x69c);
-          inputRegister = *(uint32_t *)((int32_t)register0x00000010 + inputRegister + 0x6a0);
-          inputRegister = *(uint32_t *)((int32_t)register0x00000010 + inputRegister + 0x6a4);
-          if ((*(int32_t *)(parameter1 + 0x4ac0) != 0) && (byteValue4)) {
-            inputRegister = *(uint32_t *)(&uStack00000148 + integerValue7 * 8);
-            inputRegister = *(uint32_t *)(&uStack0000014c + integerValue7 * 8);
-            inputRegister = *(uint32_t *)(&uStack000001b0 + integerValue7 * 8);
-            inputRegister = *(uint32_t *)(&uStack00000150 + integerValue7 * 8);
-            inputRegister = *(uint32_t *)(&uStack000001b4 + integerValue7 * 8);
-            inputRegister = *(uint32_t *)(&uStack00000154 + integerValue7 * 8);
+          uPtr17 = (uint32_t *)((int32_t)register0x00000010 + iVal13 + 0x1680);
+          uPtr19 = &uStack00000070;
+          for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
+            *uPtr19 = *uPtr17;
+            uPtr17 = uPtr17 + 1;
+            uPtr19 = uPtr19 + 1;
           }
-          if ((*(uint32_t *)((int32_t)parameter2 + 0x18) & (uint32_t)localValue_8 & 0x14) == 0) {
-            inputRegister = 0;
-            inputRegister = *(uint32_t *)(parameter1 + 0x4aa0);
+          inStack00000088 = *(uint32_t *)((int32_t)register0x00000010 + inStack00000030 + 0x690);
+          inStack0000008c = *(uint32_t *)((int32_t)register0x00000010 + inStack00000030 + 0x694);
+          inStack00000090 = *(uint32_t *)((int32_t)register0x00000010 + inStack00000030 + 0x698);
+          inStack00000038 = (uint32_t *)((int32_t)register0x00000010 + inStack00000030 + 0x72c);
+          inStack00000094 = *(uint32_t *)((int32_t)register0x00000010 + inStack00000030 + 0x72c);
+          inStack00000098 = *(uint32_t *)((int32_t)register0x00000010 + inStack00000030 + 0x730);
+          inStack0000009c = *(uint32_t *)((int32_t)register0x00000010 + inStack00000030 + 0x734);
+          inStack000000a0 = *(uint32_t *)((int32_t)register0x00000010 + inStack00000030 + 0x69c);
+          inStack000000a4 = *(uint32_t *)((int32_t)register0x00000010 + inStack00000030 + 0x6a0);
+          inStack000000a8 = *(uint32_t *)((int32_t)register0x00000010 + inStack00000030 + 0x6a4);
+          if ((*(int32_t *)(arg1 + 0x4ac0) != 0) && (bVal4)) {
+            inStack000000ac = *(uint32_t *)(&uStack00000148 + iVal7 * 8);
+            inStack000000b0 = *(uint32_t *)(&uStack0000014c + iVal7 * 8);
+            inStack000000b4 = *(uint32_t *)(&uStack000001b0 + iVal7 * 8);
+            inStack000000bc = *(uint32_t *)(&uStack00000150 + iVal7 * 8);
+            inStack000000b8 = *(uint32_t *)(&uStack000001b4 + iVal7 * 8);
+            inStack000000c0 = *(uint32_t *)(&uStack00000154 + iVal7 * 8);
+          }
+          if ((*(uint32_t *)((int32_t)arg2 + 0x18) & (uint32_t)local_8 & 0x14) == 0) {
+            inStack000000c8 = 0;
+            inStack000000cc = *(uint32_t *)(arg1 + 0x4aa0);
             Terrain_ConnectGraphNode();
-            if ((*(int32_t *)(parameter1 + 0x4ac0) != 0) && (byteValue4)) {
-              inputRegister = *(uint32_t *)(parameter1 + 0x4aa4);
-              inputRegister = 1;
+            if ((*(int32_t *)(arg1 + 0x4ac0) != 0) && (bVal4)) {
+              inStack000000cc = *(uint32_t *)(arg1 + 0x4aa4);
+              inStack000000c8 = 1;
               Terrain_ConnectGraphNode();
             }
           }
           else {
-            inputRegister = *(uint32_t *)(parameter1 + 0x4aa0);
-            inputRegister = 0;
+            inStack000000cc = *(uint32_t *)(arg1 + 0x4aa0);
+            inStack000000c8 = 0;
             WaterMesh_DrawSplitTri();
-            if ((*(int32_t *)(parameter1 + 0x4ac0) != 0) && (byteValue4)) {
-              inputRegister = *(uint32_t *)(parameter1 + 0x4aa4);
-              inputRegister = 1;
+            if ((*(int32_t *)(arg1 + 0x4ac0) != 0) && (bVal4)) {
+              inStack000000cc = *(uint32_t *)(arg1 + 0x4aa4);
+              inStack000000c8 = 1;
               WaterMesh_DrawSplitTri();
             }
           }
-          unsignedPointer17 = (uint32_t *)((int32_t)register0x00000010 + integerValue13 + 0x1680);
-          unsignedPointer19 = &uStack00000040;
-          for (integerValue9 = 6; integerValue9 != 0; integerValue9 = integerValue9 + -1) {
-            *unsignedPointer19 = *unsignedPointer17;
-            unsignedPointer17 = unsignedPointer17 + 1;
-            unsignedPointer19 = unsignedPointer19 + 1;
+          uPtr17 = (uint32_t *)((int32_t)register0x00000010 + iVal13 + 0x1680);
+          uPtr19 = &uStack00000040;
+          for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
+            *uPtr19 = *uPtr17;
+            uPtr17 = uPtr17 + 1;
+            uPtr19 = uPtr19 + 1;
           }
-          unsignedPointer17 = (uint32_t *)((int32_t)register0x00000010 + integerValue13 + 0x17b8);
-          unsignedPointer19 = &uStack00000058;
-          for (integerValue9 = 6; integerValue9 != 0; integerValue9 = integerValue9 + -1) {
-            *unsignedPointer19 = *unsignedPointer17;
-            unsignedPointer17 = unsignedPointer17 + 1;
-            unsignedPointer19 = unsignedPointer19 + 1;
+          uPtr17 = (uint32_t *)((int32_t)register0x00000010 + iVal13 + 0x17b8);
+          uPtr19 = &uStack00000058;
+          for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
+            *uPtr19 = *uPtr17;
+            uPtr17 = uPtr17 + 1;
+            uPtr19 = uPtr19 + 1;
           }
-          unsignedPointer17 = inputRegister;
-          unsignedPointer19 = &uStack00000070;
-          for (integerValue9 = 6; integerValue9 != 0; integerValue9 = integerValue9 + -1) {
-            *unsignedPointer19 = *unsignedPointer17;
-            unsignedPointer17 = unsignedPointer17 + 1;
-            unsignedPointer19 = unsignedPointer19 + 1;
+          uPtr17 = inStack00000034;
+          uPtr19 = &uStack00000070;
+          for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
+            *uPtr19 = *uPtr17;
+            uPtr17 = uPtr17 + 1;
+            uPtr19 = uPtr19 + 1;
           }
-          if (*(int32_t *)(parameter1 + 0x4ac8) == 0) {
-            inputRegister = *(uint32_t *)((int32_t)register0x00000010 + inputRegister + 0x69c)
+          if (*(int32_t *)(arg1 + 0x4ac8) == 0) {
+            inStack00000088 = *(uint32_t *)((int32_t)register0x00000010 + inStack00000030 + 0x69c)
             ;
-            inputRegister = *(uint32_t *)((int32_t)register0x00000010 + inputRegister + 0x6a0)
+            inStack0000008c = *(uint32_t *)((int32_t)register0x00000010 + inStack00000030 + 0x6a0)
             ;
-            inputRegister = *(uint32_t *)((int32_t)register0x00000010 + inputRegister + 0x6a4)
+            inStack00000090 = *(uint32_t *)((int32_t)register0x00000010 + inStack00000030 + 0x6a4)
             ;
-            inputRegister = *(uint32_t *)((int32_t)register0x00000010 + inputRegister + 0x738)
+            inStack00000094 = *(uint32_t *)((int32_t)register0x00000010 + inStack00000030 + 0x738)
             ;
-            inputRegister = *(uint32_t *)((int32_t)register0x00000010 + inputRegister + 0x73c)
+            inStack00000098 = *(uint32_t *)((int32_t)register0x00000010 + inStack00000030 + 0x73c)
             ;
-            inputRegister = *(uint32_t *)((int32_t)register0x00000010 + inputRegister + 0x740)
+            inStack0000009c = *(uint32_t *)((int32_t)register0x00000010 + inStack00000030 + 0x740)
             ;
-            inputRegister = *inputRegister;
-            inputRegister = inputRegister[1];
-            inputRegister = inputRegister[2];
+            inStack000000a0 = *inStack00000038;
+            inStack000000a4 = inStack00000038[1];
+            inStack000000a8 = inStack00000038[2];
           }
           else {
-            inputRegister = 0x3f800000;
-            inputRegister = 0x3f800000;
-            inputRegister = 0;
-            inputRegister = 0x3f800000;
-            inputRegister = 0x3f800000;
-            inputRegister = 0;
-            inputRegister = 0x3f800000;
-            inputRegister = 0x3f800000;
-            inputRegister = 0;
+            inStack00000088 = 0x3f800000;
+            inStack0000008c = 0x3f800000;
+            inStack00000090 = 0;
+            inStack00000094 = 0x3f800000;
+            inStack00000098 = 0x3f800000;
+            inStack0000009c = 0;
+            inStack000000a0 = 0x3f800000;
+            inStack000000a4 = 0x3f800000;
+            inStack000000a8 = 0;
           }
-          if ((*(int32_t *)(parameter1 + 0x4ac0) != 0) && (byteValue4)) {
-            inputRegister = *(uint32_t *)(&uStack00000150 + integerValue7 * 8);
-            inputRegister = *(uint32_t *)(&uStack00000154 + integerValue7 * 8);
-            inputRegister = *(uint32_t *)(&uStack000001b8 + integerValue7 * 8);
-            inputRegister = *(uint32_t *)(&uStack000001b0 + integerValue7 * 8);
-            inputRegister = *(uint32_t *)(&uStack000001bc + integerValue7 * 8);
-            inputRegister = *(uint32_t *)(&uStack000001b4 + integerValue7 * 8);
+          if ((*(int32_t *)(arg1 + 0x4ac0) != 0) && (bVal4)) {
+            inStack000000ac = *(uint32_t *)(&uStack00000150 + iVal7 * 8);
+            inStack000000b0 = *(uint32_t *)(&uStack00000154 + iVal7 * 8);
+            inStack000000b4 = *(uint32_t *)(&uStack000001b8 + iVal7 * 8);
+            inStack000000bc = *(uint32_t *)(&uStack000001b0 + iVal7 * 8);
+            inStack000000b8 = *(uint32_t *)(&uStack000001bc + iVal7 * 8);
+            inStack000000c0 = *(uint32_t *)(&uStack000001b4 + iVal7 * 8);
           }
-          if ((*(uint32_t *)((int32_t)parameter2 + 0x18) & (uint32_t)localValue_8 & 10) == 0) {
-            inputRegister = 0;
-            inputRegister = *(uint32_t *)(parameter1 + 0x4aa0);
+          if ((*(uint32_t *)((int32_t)arg2 + 0x18) & (uint32_t)local_8 & 10) == 0) {
+            inStack000000c8 = 0;
+            inStack000000cc = *(uint32_t *)(arg1 + 0x4aa0);
             Terrain_ConnectGraphNode();
-            if ((*(int32_t *)(parameter1 + 0x4ac0) != 0) && (byteValue4)) {
-              inputRegister = *(uint32_t *)(parameter1 + 0x4aa4);
-              inputRegister = 1;
+            if ((*(int32_t *)(arg1 + 0x4ac0) != 0) && (bVal4)) {
+              inStack000000cc = *(uint32_t *)(arg1 + 0x4aa4);
+              inStack000000c8 = 1;
               Terrain_ConnectGraphNode();
             }
           }
           else {
-            inputRegister = *(uint32_t *)(parameter1 + 0x4aa0);
-            inputRegister = 0;
+            inStack000000cc = *(uint32_t *)(arg1 + 0x4aa0);
+            inStack000000c8 = 0;
             WaterMesh_DrawSplitTri();
-            if ((*(int32_t *)(parameter1 + 0x4ac0) != 0) && (byteValue4)) {
-              inputRegister = *(uint32_t *)(parameter1 + 0x4aa4);
-              inputRegister = 1;
+            if ((*(int32_t *)(arg1 + 0x4ac0) != 0) && (bVal4)) {
+              inStack000000cc = *(uint32_t *)(arg1 + 0x4aa4);
+              inStack000000c8 = 1;
               WaterMesh_DrawSplitTri();
             }
           }
-          integerValue12 = integerValue12 + 1;
-        } while (integerValue12 < (int32_t)unsignedValue5);
-        parameter1 = parameter1 + 1;
-      } while ((int32_t)parameter1 < (int32_t)unsignedValue5);
+          iVal12 = iVal12 + 1;
+        } while (iVal12 < (int32_t)uVal5);
+        arg1 = arg1 + 1;
+      } while ((int32_t)arg1 < (int32_t)uVal5);
     }
   }
   return;

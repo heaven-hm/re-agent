@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal32x9_Size
  * Module    : script
- * Signature : void ParamReal32x9_Size(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void ParamReal32x9_Size(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "script.h"
 
-void ParamReal32x9_Size(uint32_t parameter1,uint32_t *parameter2)
+void ParamReal32x9_Size(uint32_t arg1,uint32_t *arg2)
 {
-  *parameter2 = 0x28;
+  *arg2 = 0x28;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_Process
  * Module    : camera
- * Signature : void BinocularOverlay_Process(int32_t parameter1)
+ * Signature : void BinocularOverlay_Process(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_Process(int32_t parameter1)
+void BinocularOverlay_Process(int32_t arg1)
 {
-  TransContext_Create(parameter1 + 0x88,parameter1 + 0x38,parameter1 + 0x60,*(uint32_t *)(parameter1 + 0x78));
-  TransContext_Select(parameter1 + 0x88);
-  BinocularOverlay_Draw(parameter1);
+  TransContext_Create(arg1 + 0x88,arg1 + 0x38,arg1 + 0x60,*(uint32_t *)(arg1 + 0x78));
+  TransContext_Select(arg1 + 0x88);
+  BinocularOverlay_Draw(arg1);
   TransContext_Invalidate();
   return;
 }

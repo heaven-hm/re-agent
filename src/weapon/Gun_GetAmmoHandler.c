@@ -3,7 +3,7 @@
  *
  * Name      : Gun_GetAmmoHandler
  * Module    : weapon
- * Signature : void Gun_GetAmmoHandler(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void Gun_GetAmmoHandler(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "weapon.h"
 
-void Gun_GetAmmoHandler(int32_t parameter1,uint32_t *parameter2)
+void Gun_GetAmmoHandler(int32_t arg1,uint32_t *arg2)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  uint32_t uVal3;
+  int32_t iVal4;
 
-  unsignedPointer2 = parameter2;
-  unsignedPointer1 = *(uint32_t **)(parameter1 + 300);
-  *parameter2 = *(uint32_t *)(parameter1 + 0x144);
-  parameter2[1] = 0;
-  if (unsignedPointer1 != (uint32_t *)0x0) {
-    integerValue4 = *(int32_t *)(parameter1 + 0x14);
-    parameter1 = 0;
-    unsignedValue3 = AmmoList_GetEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue4 + 0x1c)] !=
+  uPtr2 = arg2;
+  uPtr1 = *(uint32_t **)(arg1 + 300);
+  *arg2 = *(uint32_t *)(arg1 + 0x144);
+  arg2[1] = 0;
+  if (uPtr1 != (uint32_t *)0x0) {
+    iVal4 = *(int32_t *)(arg1 + 0x14);
+    arg1 = 0;
+    uVal3 = AmmoList_GetEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal4 + 0x1c)] !=
         (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue4 + 0x1c)])
-                (integerValue4,&parameter1);
+      (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal4 + 0x1c)])
+                (iVal4,&arg1);
     }
-    if (parameter1 != 0) {
-      integerValue4 = AmmoList_Find(parameter1,*unsignedPointer1);
-      if (integerValue4 != 0) {
-        unsignedPointer2[1] = *(uint32_t *)(integerValue4 + 4);
+    if (arg1 != 0) {
+      iVal4 = AmmoList_Find(arg1,*uPtr1);
+      if (iVal4 != 0) {
+        uPtr2[1] = *(uint32_t *)(iVal4 + 4);
       }
     }
   }

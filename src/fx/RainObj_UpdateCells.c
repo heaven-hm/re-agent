@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_UpdateCells
  * Module    : fx
- * Signature : void RainObj_UpdateCells(int32_t parameter1)
+ * Signature : void RainObj_UpdateCells(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,129 +15,129 @@
  */
 #include "fx.h"
 
-void RainObj_UpdateCells(int32_t parameter1)
+void RainObj_UpdateCells(int32_t arg1)
 {
-  float floatValue1;
-  double *doublePointer2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t *unsignedPointer5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  int32_t *pointerValue8;
-  double *doublePointer9;
-  double *doublePointer10;
-  uint8_t *localValue_7c0;
-  int32_t *localValue_7bc;
-  double *localValue_7b8;
-  float localValue_7b4;
-  int32_t localValue_7b0 [48];
+  float fVal1;
+  double *dPtr2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint32_t *uPtr5;
+  int32_t iVal6;
+  int32_t iVal7;
+  int32_t *ptrVal8;
+  double *dPtr9;
+  double *dPtr10;
+  uint8_t *local_7c0;
+  int32_t *local_7bc;
+  double *local_7b8;
+  float local_7b4;
+  int32_t local_7b0 [48];
   float afStack_6f0 [50];
-  uint32_t localValue_628 [98];
-  uint8_t localValue_4a0 [16];
-  double localValue_490 [145];
+  uint32_t local_628 [98];
+  uint8_t local_4a0 [16];
+  double local_490 [145];
 
-  localValue_7bc = (int32_t *)0x7;
-  floatValue1 = *(float *)(parameter1 + 0x2c7c);
+  local_7bc = (int32_t *)0x7;
+  fVal1 = *(float *)(arg1 + 0x2c7c);
   globalData_00a76c88 = 0;
-  integerValue7 = parameter1 + 0x68;
+  iVal7 = arg1 + 0x68;
   do {
-    localValue_7c0 = (uint8_t *)0x7;
+    local_7c0 = (uint8_t *)0x7;
     do {
-      integerValue6 = 7;
+      iVal6 = 7;
       do {
-        RainObj_WrapCell(parameter1,integerValue7,floatValue1 * 7.0);
-        RainObj_CheckCell(parameter1,integerValue7);
-        integerValue7 = integerValue7 + 0x20;
-        integerValue6 = integerValue6 + -1;
-      } while (integerValue6 != 0);
-      localValue_7c0 = (uint8_t *)((int32_t)localValue_7c0 + -1);
-    } while (localValue_7c0 != (uint8_t *)0x0);
-    localValue_7bc = (int32_t *)((int32_t)localValue_7bc + -1);
-  } while (localValue_7bc != (int32_t *)0x0);
-  if (*(char *)(parameter1 + 0x2cb4) == '\0') {
-    integerValue7 = 0;
-    localValue_7b8 = (double *)(parameter1 + 0x128);
-    localValue_7c0 = (uint8_t *)0x0;
+        RainObj_WrapCell(arg1,iVal7,fVal1 * 7.0);
+        RainObj_CheckCell(arg1,iVal7);
+        iVal7 = iVal7 + 0x20;
+        iVal6 = iVal6 + -1;
+      } while (iVal6 != 0);
+      local_7c0 = (uint8_t *)((int32_t)local_7c0 + -1);
+    } while (local_7c0 != (uint8_t *)0x0);
+    local_7bc = (int32_t *)((int32_t)local_7bc + -1);
+  } while (local_7bc != (int32_t *)0x0);
+  if (*(char *)(arg1 + 0x2cb4) == '\0') {
+    iVal7 = 0;
+    local_7b8 = (double *)(arg1 + 0x128);
+    local_7c0 = (uint8_t *)0x0;
     do {
-      localValue_7bc = (int32_t *)((int32_t)localValue_7b8 + -0xa4);
-      localValue_7b4 = 0.0;
-      unsignedPointer5 = localValue_628 + integerValue7 * 2;
-      doublePointer2 = localValue_490 + integerValue7 * 3;
-      integerValue6 = integerValue7;
+      local_7bc = (int32_t *)((int32_t)local_7b8 + -0xa4);
+      local_7b4 = 0.0;
+      uPtr5 = local_628 + iVal7 * 2;
+      dPtr2 = local_490 + iVal7 * 3;
+      iVal6 = iVal7;
       do {
-        integerValue4 = 0;
-        pointerValue8 = localValue_7bc;
+        iVal4 = 0;
+        ptrVal8 = local_7bc;
         do {
-          if (*pointerValue8 != 0) break;
-          integerValue4 = integerValue4 + 1;
-          pointerValue8 = pointerValue8 + 8;
-        } while (integerValue4 < 7);
-        integerValue7 = integerValue6;
-        if (integerValue4 != 7) {
-          integerValue7 = integerValue6 + 1;
-          doublePointer9 = localValue_7b8;
-          doublePointer10 = doublePointer2 + -2;
-          for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-            *(uint32_t *)doublePointer10 = *(uint32_t *)doublePointer9;
-            doublePointer9 = (double *)((int32_t)doublePointer9 + 4);
-            doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
+          if (*ptrVal8 != 0) break;
+          iVal4 = iVal4 + 1;
+          ptrVal8 = ptrVal8 + 8;
+        } while (iVal4 < 7);
+        iVal7 = iVal6;
+        if (iVal4 != 7) {
+          iVal7 = iVal6 + 1;
+          dPtr9 = local_7b8;
+          dPtr10 = dPtr2 + -2;
+          for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+            *(uint32_t *)dPtr10 = *(uint32_t *)dPtr9;
+            dPtr9 = (double *)((int32_t)dPtr9 + 4);
+            dPtr10 = (double *)((int32_t)dPtr10 + 4);
           }
-          *doublePointer2 = *doublePointer2 + 81920.0;
-          localValue_7b0[integerValue6] = (int32_t)localValue_7c0;
-          afStack_6f0[integerValue7] = localValue_7b4;
-          *unsignedPointer5 = 0;
-          unsignedPointer5[1] = 0xc1190000;
-          doublePointer2 = doublePointer2 + 3;
-          unsignedPointer5 = unsignedPointer5 + 2;
+          *dPtr2 = *dPtr2 + 81920.0;
+          local_7b0[iVal6] = (int32_t)local_7c0;
+          afStack_6f0[iVal7] = local_7b4;
+          *uPtr5 = 0;
+          uPtr5[1] = 0xc1190000;
+          dPtr2 = dPtr2 + 3;
+          uPtr5 = uPtr5 + 2;
         }
-        localValue_7b8 = (double *)((int32_t)localValue_7b8 + 0xe0);
-        localValue_7b4 = (float)((int32_t)localValue_7b4 + 1);
-        localValue_7bc = localValue_7bc + 0x38;
-        integerValue6 = integerValue7;
-      } while ((int32_t)localValue_7b4 < 7);
-      localValue_7c0 = (uint8_t *)((int32_t)localValue_7c0 + 1);
-    } while ((int32_t)localValue_7c0 < 7);
-    if (0 < integerValue7) {
-      localValue_7c0 = localValue_4a0;
-      localValue_7bc = (int32_t *)(parameter1 + 0x2d18);
-      unsignedPointer5 = localValue_628;
+        local_7b8 = (double *)((int32_t)local_7b8 + 0xe0);
+        local_7b4 = (float)((int32_t)local_7b4 + 1);
+        local_7bc = local_7bc + 0x38;
+        iVal6 = iVal7;
+      } while ((int32_t)local_7b4 < 7);
+      local_7c0 = (uint8_t *)((int32_t)local_7c0 + 1);
+    } while ((int32_t)local_7c0 < 7);
+    if (0 < iVal7) {
+      local_7c0 = local_4a0;
+      local_7bc = (int32_t *)(arg1 + 0x2d18);
+      uPtr5 = local_628;
       do {
-        integerValue4 = 0x13;
-        if (integerValue6 < 0x14) {
-          integerValue4 = integerValue6;
+        iVal4 = 0x13;
+        if (iVal6 < 0x14) {
+          iVal4 = iVal6;
         }
-        Coll_DropPointsMat(globalData_00a44344,localValue_7bc,localValue_7c0,integerValue4,unsignedPointer5,0xff,0,0xffffffff);
-        integerValue6 = integerValue6 + -0x13;
-        unsignedPointer5 = unsignedPointer5 + 0x26;
-        localValue_7c0 = localValue_7c0 + 0x1c8;
-        localValue_7bc = (int32_t *)((int32_t)localValue_7bc + 0x850);
-      } while (0 < integerValue6);
+        Coll_DropPointsMat(globalData_00a44344,local_7bc,local_7c0,iVal4,uPtr5,0xff,0,0xffffffff);
+        iVal6 = iVal6 + -0x13;
+        uPtr5 = uPtr5 + 0x26;
+        local_7c0 = local_7c0 + 0x1c8;
+        local_7bc = (int32_t *)((int32_t)local_7bc + 0x850);
+      } while (0 < iVal6);
     }
-    integerValue6 = 0;
-    if (0 < integerValue7) {
-      localValue_7b8 = (double *)(parameter1 + 0x2d30);
+    iVal6 = 0;
+    if (0 < iVal7) {
+      local_7b8 = (double *)(arg1 + 0x2d30);
       do {
-        if (*(int32_t *)(localValue_7b8 + 8) != 0) {
-          integerValue4 = 7;
-          unsignedPointer5 = (uint32_t *)
-                   ((localValue_7b0[integerValue6] * 7 + (int32_t)afStack_6f0[integerValue6 + 1]) * 0xe0 + 0x84 + parameter1);
+        if (*(int32_t *)(local_7b8 + 8) != 0) {
+          iVal4 = 7;
+          uPtr5 = (uint32_t *)
+                   ((local_7b0[iVal6] * 7 + (int32_t)afStack_6f0[iVal6 + 1]) * 0xe0 + 0x84 + arg1);
           do {
-            if ((float)*(double *)(unsignedPointer5 + -3) - *(float *)(parameter1 + 0x2c7c) * 0.5 <
-                (float)*localValue_7b8) {
-              *unsignedPointer5 = 0;
+            if ((float)*(double *)(uPtr5 + -3) - *(float *)(arg1 + 0x2c7c) * 0.5 <
+                (float)*local_7b8) {
+              *uPtr5 = 0;
             }
-            unsignedPointer5 = unsignedPointer5 + 8;
-            integerValue4 = integerValue4 + -1;
-          } while (integerValue4 != 0);
+            uPtr5 = uPtr5 + 8;
+            iVal4 = iVal4 + -1;
+          } while (iVal4 != 0);
         }
-        integerValue6 = integerValue6 + 1;
-        localValue_7b8 = localValue_7b8 + 0xe;
-      } while (integerValue6 < integerValue7);
+        iVal6 = iVal6 + 1;
+        local_7b8 = local_7b8 + 0xe;
+      } while (iVal6 < iVal7);
     }
-    unsignedValue3 = RainObj_IsCameraCellVisible(parameter1);
-    *(uint32_t *)(parameter1 + 0x2d10) = unsignedValue3;
-    *(int32_t *)(parameter1 + 0x4288) = integerValue7;
+    uVal3 = RainObj_IsCameraCellVisible(arg1);
+    *(uint32_t *)(arg1 + 0x2d10) = uVal3;
+    *(int32_t *)(arg1 + 0x4288) = iVal7;
   }
   Debug_printf(string_Visible_Cubes_d_0054e2f0,globalData_00a76c88);
   return;

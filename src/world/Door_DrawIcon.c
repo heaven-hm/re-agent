@@ -3,7 +3,7 @@
  *
  * Name      : Door_DrawIcon
  * Module    : world
- * Signature : void Door_DrawIcon(int32_t parameter1,int32_t *parameter2)
+ * Signature : void Door_DrawIcon(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "world.h"
 
-void Door_DrawIcon(int32_t parameter1,int32_t *parameter2)
+void Door_DrawIcon(int32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  integerValue1 = *parameter2;
-  integerValue2 = integerValue1 + 0x41c;
-  if (*(char *)(parameter1 + 0x198) == '\0') {
-    integerValue2 = integerValue1 + 0x464;
+  iVal1 = *arg2;
+  iVal2 = iVal1 + 0x41c;
+  if (*(char *)(arg1 + 0x198) == '\0') {
+    iVal2 = iVal1 + 0x464;
   }
-  StatusScreen_DrawActionIcon(integerValue1,integerValue2);
+  StatusScreen_DrawActionIcon(iVal1,iVal2);
   return;
 }

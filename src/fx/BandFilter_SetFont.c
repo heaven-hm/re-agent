@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_SetFont
  * Module    : fx
- * Signature : void BandFilter_SetFont(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5)
+ * Signature : void BandFilter_SetFont(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "fx.h"
 
-void BandFilter_SetFont(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5)
+void BandFilter_SetFont(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5)
 {
-  globalData_00935c04 = parameter1;
-  _globalData_0093603c = parameter2;
-  _globalData_00936040 = parameter3;
-  _globalData_00936044 = parameter4;
-  _globalData_00936048 = parameter5;
+  globalData_00935c04 = arg1;
+  _globalData_0093603c = arg2;
+  _globalData_00936040 = arg3;
+  _globalData_00936044 = arg4;
+  _globalData_00936048 = arg5;
   return;
 }

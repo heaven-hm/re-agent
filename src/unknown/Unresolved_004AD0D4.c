@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AD0D4
  * Module    : unknown
- * Signature : int32_t Unresolved_004AD0D4(LPSTR parameter1,WCHAR parameter2)
+ * Signature : int32_t Unresolved_004AD0D4(LPSTR arg1,WCHAR arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004AD0D4(LPSTR parameter1,WCHAR parameter2)
+int32_t Unresolved_004AD0D4(LPSTR arg1,WCHAR arg2)
 {
   LPSTR lpMultiByteStr;
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  lpMultiByteStr = parameter1;
-  if (parameter1 == (LPSTR)0x0) {
+  lpMultiByteStr = arg1;
+  if (arg1 == (LPSTR)0x0) {
     return 0;
   }
   if (globalData_009361e4 == 0) {
-    if ((uint16_t)parameter2 < 0x100) {
-      *parameter1 = (CHAR)parameter2;
+    if ((uint16_t)arg2 < 0x100) {
+      *arg1 = (CHAR)arg2;
       return 1;
     }
   }
   else {
-    parameter1 = (LPSTR)0x0;
-    integerValue1 = WideCharToMultiByte(globalData_009361f4,0x220,&parameter2,1,lpMultiByteStr,globalData_0054427c,
-                                (LPCSTR)0x0,(LPBOOL)&parameter1);
-    if ((integerValue1 != 0) && (parameter1 == (LPSTR)0x0)) {
-      return integerValue1;
+    arg1 = (LPSTR)0x0;
+    iVal1 = WideCharToMultiByte(globalData_009361f4,0x220,&arg2,1,lpMultiByteStr,globalData_0054427c,
+                                (LPCSTR)0x0,(LPBOOL)&arg1);
+    if ((iVal1 != 0) && (arg1 == (LPSTR)0x0)) {
+      return iVal1;
     }
   }
   _globalData_00936064 = 0x2a;

@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_FindPic
  * Module    : menu
- * Signature : uint32_t MenuManager_FindPic(int32_t parameter1,char *parameter2)
+ * Signature : uint32_t MenuManager_FindPic(int32_t arg1,char *arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_FindPic(int32_t parameter1,char *parameter2)
+uint32_t MenuManager_FindPic(int32_t arg1,char *arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
   char *_Str2;
 
-  integerValue2 = 0;
-  if (0 < *(int16_t *)(parameter1 + 0x2668)) {
-    _Str2 = (char *)(parameter1 + 0x1de4);
+  iVal2 = 0;
+  if (0 < *(int16_t *)(arg1 + 0x2668)) {
+    _Str2 = (char *)(arg1 + 0x1de4);
     do {
-      integerValue1 = Unresolved_004A5980(parameter2,_Str2);
-      if (integerValue1 == 0) {
-        return *(uint32_t *)(parameter1 + 0x1e24 + integerValue2 * 0x44);
+      iVal1 = Unresolved_004A5980(arg2,_Str2);
+      if (iVal1 == 0) {
+        return *(uint32_t *)(arg1 + 0x1e24 + iVal2 * 0x44);
       }
-      integerValue2 = integerValue2 + 1;
+      iVal2 = iVal2 + 1;
       _Str2 = _Str2 + 0x44;
-    } while (integerValue2 < *(int16_t *)(parameter1 + 0x2668));
+    } while (iVal2 < *(int16_t *)(arg1 + 0x2668));
   }
   return 0;
 }

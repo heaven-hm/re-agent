@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AB0E4
  * Module    : unknown
- * Signature : int32_t * Unresolved_004AB0E4(uint32_t *parameter1)
+ * Signature : int32_t * Unresolved_004AB0E4(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,157 +15,157 @@
  */
 #include "unknown.h"
 
-int32_t * Unresolved_004AB0E4(uint32_t *parameter1)
+int32_t * Unresolved_004AB0E4(uint32_t *arg1)
 {
-  uint32_t *unsignedPointer1;
-  char *codePointer2;
-  int32_t *pointerValue3;
-  char characterValue4;
-  int32_t *pointerValue5;
-  uint32_t unsignedValue6;
-  uint8_t byteValue7;
-  uint32_t unsignedValue8;
-  int32_t integerValue9;
-  int32_t integerValue10;
-  uint32_t *unsignedPointer11;
-  int32_t integerValue12;
-  int32_t *pointerValue13;
-  uint32_t unsignedValue14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
-  int32_t localValue_8;
+  uint32_t *uPtr1;
+  char *cPtr2;
+  int32_t *ptrVal3;
+  char cVal4;
+  int32_t *ptrVal5;
+  uint32_t uVal6;
+  uint8_t bVal7;
+  uint32_t uVal8;
+  int32_t iVal9;
+  int32_t iVal10;
+  uint32_t *uPtr11;
+  int32_t iVal12;
+  int32_t *ptrVal13;
+  uint32_t uVal14;
+  uint32_t local_10;
+  uint32_t local_c;
+  int32_t local_8;
 
-  unsignedPointer11 = globalData_00c321f8 + globalData_00c321f4 * 5;
-  unsignedValue8 = (int32_t)parameter1 + 0x17U & 0xfffffff0;
-  integerValue9 = (int32_t)((int32_t)parameter1 + 0x17U) >> 4;
-  integerValue10 = integerValue9 + -1;
-  if (integerValue10 < 0x20) {
-    localValue_10 = 0xffffffff >> ((uint8_t)integerValue10 & 0x1f);
-    localValue_c = 0xffffffff;
+  uPtr11 = globalData_00c321f8 + globalData_00c321f4 * 5;
+  uVal8 = (int32_t)arg1 + 0x17U & 0xfffffff0;
+  iVal9 = (int32_t)((int32_t)arg1 + 0x17U) >> 4;
+  iVal10 = iVal9 + -1;
+  if (iVal10 < 0x20) {
+    local_10 = 0xffffffff >> ((uint8_t)iVal10 & 0x1f);
+    local_c = 0xffffffff;
   }
   else {
-    localValue_c = 0xffffffff >> ((char)integerValue9 - 0x21U & 0x1f);
-    localValue_10 = 0;
+    local_c = 0xffffffff >> ((char)iVal9 - 0x21U & 0x1f);
+    local_10 = 0;
   }
-  for (parameter1 = globalData_00c321ec;
-      (parameter1 < unsignedPointer11 && ((parameter1[1] & localValue_c) == 0 && (*parameter1 & localValue_10) == 0));
-      parameter1 = parameter1 + 5) {
+  for (arg1 = globalData_00c321ec;
+      (arg1 < uPtr11 && ((arg1[1] & local_c) == 0 && (*arg1 & local_10) == 0));
+      arg1 = arg1 + 5) {
   }
-  if (parameter1 == unsignedPointer11) {
-    for (parameter1 = globalData_00c321f8;
-        (parameter1 < globalData_00c321ec && ((parameter1[1] & localValue_c) == 0 && (*parameter1 & localValue_10) == 0));
-        parameter1 = parameter1 + 5) {
+  if (arg1 == uPtr11) {
+    for (arg1 = globalData_00c321f8;
+        (arg1 < globalData_00c321ec && ((arg1[1] & local_c) == 0 && (*arg1 & local_10) == 0));
+        arg1 = arg1 + 5) {
     }
-    if (parameter1 == globalData_00c321ec) {
-      for (; (parameter1 < unsignedPointer11 && (parameter1[2] == 0)); parameter1 = parameter1 + 5) {
+    if (arg1 == globalData_00c321ec) {
+      for (; (arg1 < uPtr11 && (arg1[2] == 0)); arg1 = arg1 + 5) {
       }
-      if (parameter1 == unsignedPointer11) {
-        for (parameter1 = globalData_00c321f8; (parameter1 < globalData_00c321ec && (parameter1[2] == 0));
-            parameter1 = parameter1 + 5) {
+      if (arg1 == uPtr11) {
+        for (arg1 = globalData_00c321f8; (arg1 < globalData_00c321ec && (arg1[2] == 0));
+            arg1 = arg1 + 5) {
         }
-        if ((parameter1 == globalData_00c321ec) &&
-           (parameter1 = (uint32_t *)Unresolved_004AB3ED(), parameter1 == (uint32_t *)0x0)) {
+        if ((arg1 == globalData_00c321ec) &&
+           (arg1 = (uint32_t *)Unresolved_004AB3ED(), arg1 == (uint32_t *)0x0)) {
           return (int32_t *)0x0;
         }
       }
-      unsignedValue6 = Unresolved_004AB49E(parameter1);
-      *(uint32_t *)parameter1[4] = unsignedValue6;
-      if (*(int32_t *)parameter1[4] == -1) {
+      uVal6 = Unresolved_004AB49E(arg1);
+      *(uint32_t *)arg1[4] = uVal6;
+      if (*(int32_t *)arg1[4] == -1) {
         return (int32_t *)0x0;
       }
     }
   }
-  pointerValue5 = (int32_t *)parameter1[4];
-  localValue_8 = *pointerValue5;
-  if ((localValue_8 == -1) ||
-     ((pointerValue5[localValue_8 + 0x31] & localValue_c) == 0 && (pointerValue5[localValue_8 + 0x11] & localValue_10) == 0)) {
-    localValue_8 = 0;
-    unsignedPointer11 = (uint32_t *)(pointerValue5 + 0x11);
-    if ((pointerValue5[0x31] & localValue_c) == 0 && (pointerValue5[0x11] & localValue_10) == 0) {
+  ptrVal5 = (int32_t *)arg1[4];
+  local_8 = *ptrVal5;
+  if ((local_8 == -1) ||
+     ((ptrVal5[local_8 + 0x31] & local_c) == 0 && (ptrVal5[local_8 + 0x11] & local_10) == 0)) {
+    local_8 = 0;
+    uPtr11 = (uint32_t *)(ptrVal5 + 0x11);
+    if ((ptrVal5[0x31] & local_c) == 0 && (ptrVal5[0x11] & local_10) == 0) {
       do {
-        unsignedPointer1 = unsignedPointer11 + 0x21;
-        localValue_8 = localValue_8 + 1;
-        unsignedPointer11 = unsignedPointer11 + 1;
-      } while ((*unsignedPointer1 & localValue_c) == 0 && (localValue_10 & *unsignedPointer11) == 0);
+        uPtr1 = uPtr11 + 0x21;
+        local_8 = local_8 + 1;
+        uPtr11 = uPtr11 + 1;
+      } while ((*uPtr1 & local_c) == 0 && (local_10 & *uPtr11) == 0);
     }
   }
-  integerValue9 = 0;
-  pointerValue3 = pointerValue5 + localValue_8 * 0x81 + 0x51;
-  localValue_10 = pointerValue5[localValue_8 + 0x11] & localValue_10;
-  if (localValue_10 == 0) {
-    localValue_10 = pointerValue5[localValue_8 + 0x31] & localValue_c;
-    integerValue9 = 0x20;
+  iVal9 = 0;
+  ptrVal3 = ptrVal5 + local_8 * 0x81 + 0x51;
+  local_10 = ptrVal5[local_8 + 0x11] & local_10;
+  if (local_10 == 0) {
+    local_10 = ptrVal5[local_8 + 0x31] & local_c;
+    iVal9 = 0x20;
   }
-  for (; -1 < (int32_t)localValue_10; localValue_10 = localValue_10 << 1) {
-    integerValue9 = integerValue9 + 1;
+  for (; -1 < (int32_t)local_10; local_10 = local_10 << 1) {
+    iVal9 = iVal9 + 1;
   }
-  pointerValue13 = (int32_t *)pointerValue3[integerValue9 * 2 + 1];
-  integerValue12 = *pointerValue13 - unsignedValue8;
-  integerValue10 = (integerValue12 >> 4) + -1;
-  if (0x3f < integerValue10) {
-    integerValue10 = 0x3f;
+  ptrVal13 = (int32_t *)ptrVal3[iVal9 * 2 + 1];
+  iVal12 = *ptrVal13 - uVal8;
+  iVal10 = (iVal12 >> 4) + -1;
+  if (0x3f < iVal10) {
+    iVal10 = 0x3f;
   }
-  globalData_00c321ec = parameter1;
-  if (integerValue10 != integerValue9) {
-    if (pointerValue13[1] == pointerValue13[2]) {
-      if (integerValue9 < 0x20) {
-        codePointer2 = (char *)((int32_t)pointerValue5 + integerValue9 + 4);
-        unsignedValue14 = ~(0x80000000U >> ((uint8_t)integerValue9 & 0x1f));
-        pointerValue5[localValue_8 + 0x11] = unsignedValue14 & pointerValue5[localValue_8 + 0x11];
-        *codePointer2 = *codePointer2 + -1;
-        if (*codePointer2 == '\0') {
-          *parameter1 = *parameter1 & unsignedValue14;
+  globalData_00c321ec = arg1;
+  if (iVal10 != iVal9) {
+    if (ptrVal13[1] == ptrVal13[2]) {
+      if (iVal9 < 0x20) {
+        cPtr2 = (char *)((int32_t)ptrVal5 + iVal9 + 4);
+        uVal14 = ~(0x80000000U >> ((uint8_t)iVal9 & 0x1f));
+        ptrVal5[local_8 + 0x11] = uVal14 & ptrVal5[local_8 + 0x11];
+        *cPtr2 = *cPtr2 + -1;
+        if (*cPtr2 == '\0') {
+          *arg1 = *arg1 & uVal14;
         }
       }
       else {
-        codePointer2 = (char *)((int32_t)pointerValue5 + integerValue9 + 4);
-        unsignedValue14 = ~(0x80000000U >> ((uint8_t)integerValue9 - 0x20 & 0x1f));
-        pointerValue5[localValue_8 + 0x31] = pointerValue5[localValue_8 + 0x31] & unsignedValue14;
-        *codePointer2 = *codePointer2 + -1;
-        if (*codePointer2 == '\0') {
-          parameter1[1] = parameter1[1] & unsignedValue14;
+        cPtr2 = (char *)((int32_t)ptrVal5 + iVal9 + 4);
+        uVal14 = ~(0x80000000U >> ((uint8_t)iVal9 - 0x20 & 0x1f));
+        ptrVal5[local_8 + 0x31] = ptrVal5[local_8 + 0x31] & uVal14;
+        *cPtr2 = *cPtr2 + -1;
+        if (*cPtr2 == '\0') {
+          arg1[1] = arg1[1] & uVal14;
         }
       }
     }
-    *(int32_t *)(pointerValue13[2] + 4) = pointerValue13[1];
-    *(int32_t *)(pointerValue13[1] + 8) = pointerValue13[2];
-    if (integerValue12 == 0) goto label_004ab3aa;
-    pointerValue13[1] = pointerValue3[integerValue10 * 2 + 1];
-    pointerValue13[2] = (int32_t)(pointerValue3 + integerValue10 * 2);
-    (pointerValue3 + integerValue10 * 2)[1] = (int32_t)pointerValue13;
-    *(int32_t **)(pointerValue13[1] + 8) = pointerValue13;
-    if (pointerValue13[1] == pointerValue13[2]) {
-      characterValue4 = *(char *)(integerValue10 + 4 + (int32_t)pointerValue5);
-      byteValue7 = (uint8_t)integerValue10;
-      if (integerValue10 < 0x20) {
-        *(char *)(integerValue10 + 4 + (int32_t)pointerValue5) = characterValue4 + '\x01';
-        if (characterValue4 == '\0') {
-          *parameter1 = *parameter1 | 0x80000000U >> (byteValue7 & 0x1f);
+    *(int32_t *)(ptrVal13[2] + 4) = ptrVal13[1];
+    *(int32_t *)(ptrVal13[1] + 8) = ptrVal13[2];
+    if (iVal12 == 0) goto label_004ab3aa;
+    ptrVal13[1] = ptrVal3[iVal10 * 2 + 1];
+    ptrVal13[2] = (int32_t)(ptrVal3 + iVal10 * 2);
+    (ptrVal3 + iVal10 * 2)[1] = (int32_t)ptrVal13;
+    *(int32_t **)(ptrVal13[1] + 8) = ptrVal13;
+    if (ptrVal13[1] == ptrVal13[2]) {
+      cVal4 = *(char *)(iVal10 + 4 + (int32_t)ptrVal5);
+      bVal7 = (uint8_t)iVal10;
+      if (iVal10 < 0x20) {
+        *(char *)(iVal10 + 4 + (int32_t)ptrVal5) = cVal4 + '\x01';
+        if (cVal4 == '\0') {
+          *arg1 = *arg1 | 0x80000000U >> (bVal7 & 0x1f);
         }
-        pointerValue5[localValue_8 + 0x11] = pointerValue5[localValue_8 + 0x11] | 0x80000000U >> (byteValue7 & 0x1f);
+        ptrVal5[local_8 + 0x11] = ptrVal5[local_8 + 0x11] | 0x80000000U >> (bVal7 & 0x1f);
       }
       else {
-        *(char *)(integerValue10 + 4 + (int32_t)pointerValue5) = characterValue4 + '\x01';
-        if (characterValue4 == '\0') {
-          parameter1[1] = parameter1[1] | 0x80000000U >> (byteValue7 - 0x20 & 0x1f);
+        *(char *)(iVal10 + 4 + (int32_t)ptrVal5) = cVal4 + '\x01';
+        if (cVal4 == '\0') {
+          arg1[1] = arg1[1] | 0x80000000U >> (bVal7 - 0x20 & 0x1f);
         }
-        pointerValue5[localValue_8 + 0x31] = pointerValue5[localValue_8 + 0x31] | 0x80000000U >> (byteValue7 - 0x20 & 0x1f);
+        ptrVal5[local_8 + 0x31] = ptrVal5[local_8 + 0x31] | 0x80000000U >> (bVal7 - 0x20 & 0x1f);
       }
     }
   }
-  if (integerValue12 != 0) {
-    *pointerValue13 = integerValue12;
-    *(int32_t *)(integerValue12 + -4 + (int32_t)pointerValue13) = integerValue12;
+  if (iVal12 != 0) {
+    *ptrVal13 = iVal12;
+    *(int32_t *)(iVal12 + -4 + (int32_t)ptrVal13) = iVal12;
   }
 label_004ab3aa:
-  pointerValue13 = (int32_t *)((int32_t)pointerValue13 + integerValue12);
-  *pointerValue13 = unsignedValue8 + 1;
-  *(uint32_t *)((int32_t)pointerValue13 + (unsignedValue8 - 4)) = unsignedValue8 + 1;
-  integerValue9 = *pointerValue3;
-  *pointerValue3 = integerValue9 + 1;
-  if (((integerValue9 == 0) && (parameter1 == globalData_00c321f0)) && (localValue_8 == globalData_00c321e8)) {
+  ptrVal13 = (int32_t *)((int32_t)ptrVal13 + iVal12);
+  *ptrVal13 = uVal8 + 1;
+  *(uint32_t *)((int32_t)ptrVal13 + (uVal8 - 4)) = uVal8 + 1;
+  iVal9 = *ptrVal3;
+  *ptrVal3 = iVal9 + 1;
+  if (((iVal9 == 0) && (arg1 == globalData_00c321f0)) && (local_8 == globalData_00c321e8)) {
     globalData_00c321f0 = (uint32_t *)0x0;
   }
-  *pointerValue5 = localValue_8;
-  return pointerValue13 + 1;
+  *ptrVal5 = local_8;
+  return ptrVal13 + 1;
 }

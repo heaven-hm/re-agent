@@ -3,7 +3,7 @@
  *
  * Name      : HandiCamFilter_Run
  * Module    : handicamfilter
- * Signature : void HandiCamFilter_Run(int32_t parameter1)
+ * Signature : void HandiCamFilter_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "handicamfilter.h"
 
-void HandiCamFilter_Run(int32_t parameter1)
+void HandiCamFilter_Run(int32_t arg1)
 {
-  float floatValue1;
-  int32_t integerValue2;
+  float fVal1;
+  int32_t iVal2;
 
-  integerValue2 = Timer_GetMs();
-  _globalData_00936038 = (float)(integerValue2 - *(int32_t *)(parameter1 + 0x50)) * 0.024 + _globalData_00936038;
-  floatValue1 = (float)(integerValue2 - *(int32_t *)(parameter1 + 0x50)) * 0.001 + *(float *)(parameter1 + 0x4c);
-  *(float *)(parameter1 + 0x4c) = floatValue1;
-  if (1.5 < floatValue1) {
-    *(uint32_t *)(parameter1 + 0x4c) = 0;
+  iVal2 = Timer_GetMs();
+  _globalData_00936038 = (float)(iVal2 - *(int32_t *)(arg1 + 0x50)) * 0.024 + _globalData_00936038;
+  fVal1 = (float)(iVal2 - *(int32_t *)(arg1 + 0x50)) * 0.001 + *(float *)(arg1 + 0x4c);
+  *(float *)(arg1 + 0x4c) = fVal1;
+  if (1.5 < fVal1) {
+    *(uint32_t *)(arg1 + 0x4c) = 0;
   }
-  *(int32_t *)(parameter1 + 0x50) = integerValue2;
+  *(int32_t *)(arg1 + 0x50) = iVal2;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ParamTable_Extend
  * Module    : script
- * Signature : void ParamTable_Extend(uint32_t *parameter1,int32_t parameter2)
+ * Signature : void ParamTable_Extend(uint32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "script.h"
 
-void ParamTable_Extend(uint32_t *parameter1,int32_t parameter2)
+void ParamTable_Extend(uint32_t *arg1,int32_t arg2)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t *unsignedPointer4;
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t *uPtr4;
 
-  unsignedPointer1 = (uint32_t *)ParamTable_New(*parameter1 + parameter2);
-  unsignedPointer3 = (uint32_t *)parameter1[2];
-  unsignedPointer4 = (uint32_t *)unsignedPointer1[2];
-  for (integerValue2 = (*parameter1 & 0xfffffff) << 2; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer4 = *unsignedPointer3;
-    unsignedPointer3 = unsignedPointer3 + 1;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  uPtr1 = (uint32_t *)ParamTable_New(*arg1 + arg2);
+  uPtr3 = (uint32_t *)arg1[2];
+  uPtr4 = (uint32_t *)uPtr1[2];
+  for (iVal2 = (*arg1 & 0xfffffff) << 2; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr4 = *uPtr3;
+    uPtr3 = uPtr3 + 1;
+    uPtr4 = uPtr4 + 1;
   }
-  for (integerValue2 = 0; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *(uint8_t *)unsignedPointer4 = *(uint8_t *)unsignedPointer3;
-    unsignedPointer3 = (uint32_t *)((int32_t)unsignedPointer3 + 1);
-    unsignedPointer4 = (uint32_t *)((int32_t)unsignedPointer4 + 1);
+  for (iVal2 = 0; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *(uint8_t *)uPtr4 = *(uint8_t *)uPtr3;
+    uPtr3 = (uint32_t *)((int32_t)uPtr3 + 1);
+    uPtr4 = (uint32_t *)((int32_t)uPtr4 + 1);
   }
-  *unsignedPointer1 = *parameter1;
+  *uPtr1 = *arg1;
   return;
 }

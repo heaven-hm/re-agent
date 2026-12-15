@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_SetBinding
  * Module    : menu
- * Signature : void ControlsMenu_SetBinding(int32_t parameter1,int32_t parameter2,uint32_t parameter3)
+ * Signature : void ControlsMenu_SetBinding(int32_t arg1,int32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "menu.h"
 
-void ControlsMenu_SetBinding(int32_t parameter1,int32_t parameter2,uint32_t parameter3)
+void ControlsMenu_SetBinding(int32_t arg1,int32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
 
-  integerValue2 = parameter1;
-  integerValue1 = *(int32_t *)(parameter1 + 0x154 + parameter2 * 4);
-  *(uint32_t *)(parameter1 + 0x254 + parameter2 * 4) = parameter3;
-  if (integerValue1 != 0) {
-    Config_GetKey(parameter3,0,&parameter1);
-    unsignedValue3 = MenuManager_GetString(*(uint32_t *)(integerValue2 + 0x44),parameter1);
-    Text_SetString(integerValue1,unsignedValue3);
+  iVal2 = arg1;
+  iVal1 = *(int32_t *)(arg1 + 0x154 + arg2 * 4);
+  *(uint32_t *)(arg1 + 0x254 + arg2 * 4) = arg3;
+  if (iVal1 != 0) {
+    Config_GetKey(arg3,0,&arg1);
+    uVal3 = MenuManager_GetString(*(uint32_t *)(iVal2 + 0x44),arg1);
+    Text_SetString(iVal1,uVal3);
   }
   return;
 }

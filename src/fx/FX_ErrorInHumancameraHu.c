@@ -3,7 +3,7 @@
  *
  * Name      : FX_ErrorInHumancameraHu
  * Module    : fx
- * Signature : void FX_ErrorInHumancameraHu(int32_t parameter1)
+ * Signature : void FX_ErrorInHumancameraHu(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "fx.h"
 
-void FX_ErrorInHumancameraHu(int32_t parameter1)
+void FX_ErrorInHumancameraHu(int32_t arg1)
 {
-  char *codePointer1;
-  int32_t integerValue2;
+  char *cPtr1;
+  int32_t iVal2;
 
-  integerValue2 = 0;
-  codePointer1 = &globalData_005c118d;
+  iVal2 = 0;
+  cPtr1 = &globalData_005c118d;
   do {
-    if (*codePointer1 != '\0') {
-      if (*(int32_t *)(&globalData_005c1188)[integerValue2 * 2] != 0) {
-        *(int32_t **)(parameter1 + 0x68) = (int32_t *)(&globalData_005c1188)[integerValue2 * 2];
-        *(int32_t *)(parameter1 + 0x118) = integerValue2;
+    if (*cPtr1 != '\0') {
+      if (*(int32_t *)(&globalData_005c1188)[iVal2 * 2] != 0) {
+        *(int32_t **)(arg1 + 0x68) = (int32_t *)(&globalData_005c1188)[iVal2 * 2];
+        *(int32_t *)(arg1 + 0x118) = iVal2;
         return;
       }
       Error_Show(string_ERROR_IN_HUMANCAMERA_HUMANLIST_005409a0);
@@ -34,8 +34,8 @@ void FX_ErrorInHumancameraHu(int32_t parameter1)
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    codePointer1 = codePointer1 + 8;
-    integerValue2 = integerValue2 + 1;
-  } while ((int32_t)codePointer1 < 0x5c158d);
+    cPtr1 = cPtr1 + 8;
+    iVal2 = iVal2 + 1;
+  } while ((int32_t)cPtr1 < 0x5c158d);
   return;
 }

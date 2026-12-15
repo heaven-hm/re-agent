@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Close
  * Module    : localdevice
- * Signature : void LocalDevice_Close(uint32_t parameter1,int32_t parameter2)
+ * Signature : void LocalDevice_Close(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "localdevice.h"
 
-void LocalDevice_Close(uint32_t parameter1,int32_t parameter2)
+void LocalDevice_Close(uint32_t arg1,int32_t arg2)
 {
-  *(uint32_t *)(parameter2 + 0xa8) = 0;
-  Unresolved_004A5234(*(uint32_t *)(parameter2 + 0x98));
+  *(uint32_t *)(arg2 + 0xa8) = 0;
+  Unresolved_004A5234(*(uint32_t *)(arg2 + 0x98));
   return;
 }

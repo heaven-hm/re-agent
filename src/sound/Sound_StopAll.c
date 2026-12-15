@@ -17,19 +17,19 @@
 
 void Sound_StopAll(void)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  integerValue2 = globalData_00a5e5f4;
-  while (integerValue2 != 0) {
-    integerValue1 = *(int32_t *)(integerValue2 + 4);
-    if (*(int32_t *)(integerValue2 + 0x1c) != 0) {
-      Voice_Stop(*(int32_t *)(integerValue2 + 0x1c));
-      Voice_Free(*(uint32_t *)(integerValue2 + 0x1c));
+  iVal2 = globalData_00a5e5f4;
+  while (iVal2 != 0) {
+    iVal1 = *(int32_t *)(iVal2 + 4);
+    if (*(int32_t *)(iVal2 + 0x1c) != 0) {
+      Voice_Stop(*(int32_t *)(iVal2 + 0x1c));
+      Voice_Free(*(uint32_t *)(iVal2 + 0x1c));
     }
-    SoundInst_Unlink(integerValue2,&globalData_00a5e5f4);
-    SoundInst_Push(integerValue2,&globalData_00a5e5ec);
-    integerValue2 = integerValue1;
+    SoundInst_Unlink(iVal2,&globalData_00a5e5f4);
+    SoundInst_Push(iVal2,&globalData_00a5e5ec);
+    iVal2 = iVal1;
   }
   return;
 }

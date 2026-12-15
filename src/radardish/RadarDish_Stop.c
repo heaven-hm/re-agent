@@ -3,7 +3,7 @@
  *
  * Name      : RadarDish_Stop
  * Module    : radardish
- * Signature : void RadarDish_Stop(int32_t parameter1)
+ * Signature : void RadarDish_Stop(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "radardish.h"
 
-void RadarDish_Stop(int32_t parameter1)
+void RadarDish_Stop(int32_t arg1)
 {
-  *(uint32_t *)(parameter1 + 0x13c) = 0;
+  *(uint32_t *)(arg1 + 0x13c) = 0;
   return;
 }

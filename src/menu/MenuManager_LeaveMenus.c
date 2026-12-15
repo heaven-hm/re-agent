@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_LeaveMenus
  * Module    : menu
- * Signature : void MenuManager_LeaveMenus(uint32_t *parameter1,int32_t parameter2,uint32_t parameter3)
+ * Signature : void MenuManager_LeaveMenus(uint32_t *arg1,int32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "menu.h"
 
-void MenuManager_LeaveMenus(uint32_t *parameter1,int32_t parameter2,uint32_t parameter3)
+void MenuManager_LeaveMenus(uint32_t *arg1,int32_t arg2,uint32_t arg3)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint8_t **unsignedPointerPointer5;
-  uint8_t *stackArrayOfPointers_18 [6];
+  char cVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint8_t **uPtrPtr5;
+  uint8_t *stackPtrArr_18 [6];
 
-  unsignedValue2 = Script_GetArgInt(parameter3,0);
-  integerValue3 = Script_GetArgInt(parameter3,1);
-  characterValue1 = LevelFlow_IsFailed();
-  integerValue4 = 6;
-  if ((characterValue1 == '\0') || (integerValue3 != 9)) {
-    *(uint32_t *)(parameter2 + 0x20) = unsignedValue2;
-    *(uint32_t *)(parameter2 + 0x28) = 6;
-    *(int32_t *)(parameter2 + 0x2c) = integerValue3;
+  uVal2 = Script_GetArgInt(arg3,0);
+  iVal3 = Script_GetArgInt(arg3,1);
+  cVal1 = LevelFlow_IsFailed();
+  iVal4 = 6;
+  if ((cVal1 == '\0') || (iVal3 != 9)) {
+    *(uint32_t *)(arg2 + 0x20) = uVal2;
+    *(uint32_t *)(arg2 + 0x28) = 6;
+    *(int32_t *)(arg2 + 0x2c) = iVal3;
   }
-  stackArrayOfPointers_18[0] = (uint8_t *)0x1;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x3ff00000;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer5 = stackArrayOfPointers_18;
-  for (; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *parameter1 = *unsignedPointerPointer5;
-    unsignedPointerPointer5 = unsignedPointerPointer5 + 1;
-    parameter1 = parameter1 + 1;
+  stackPtrArr_18[0] = (uint8_t *)0x1;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x3ff00000;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr5 = stackPtrArr_18;
+  for (; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *arg1 = *uPtrPtr5;
+    uPtrPtr5 = uPtrPtr5 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

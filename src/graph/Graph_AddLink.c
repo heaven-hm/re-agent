@@ -3,7 +3,7 @@
  *
  * Name      : Graph_AddLink
  * Module    : graph
- * Signature : uint32_t * Graph_AddLink(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+ * Signature : uint32_t * Graph_AddLink(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "graph.h"
 
-uint32_t * Graph_AddLink(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+uint32_t * Graph_AddLink(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t unsignedValue2;
+  uint32_t *uPtr1;
+  uint32_t uVal2;
 
   Mem_PushMode(1);
-  unsignedPointer1 = (uint32_t *)Mem_Alloc(0x18,4);
+  uPtr1 = (uint32_t *)Mem_Alloc(0x18,4);
   Mem_PopMode();
-  unsignedPointer1[2] = parameter2;
-  unsignedPointer1[3] = parameter3;
-  unsignedPointer1[4] = parameter4;
-  unsignedPointer1[5] = parameter1;
-  unsignedPointer1[1] = 0;
-  *unsignedPointer1 = 0;
-  List_AddTail(parameter1 + 0x70,unsignedPointer1);
-  unsignedValue2 = Graph_GetNode(parameter1,unsignedPointer1[2],unsignedPointer1);
-  GraphNode_AddLink(unsignedValue2);
-  unsignedValue2 = Graph_GetNode(parameter1,unsignedPointer1[3],unsignedPointer1);
-  GraphNode_AddLink(unsignedValue2);
-  *(int32_t *)(parameter1 + 0x60) = *(int32_t *)(parameter1 + 0x60) + 1;
-  return unsignedPointer1;
+  uPtr1[2] = arg2;
+  uPtr1[3] = arg3;
+  uPtr1[4] = arg4;
+  uPtr1[5] = arg1;
+  uPtr1[1] = 0;
+  *uPtr1 = 0;
+  List_AddTail(arg1 + 0x70,uPtr1);
+  uVal2 = Graph_GetNode(arg1,uPtr1[2],uPtr1);
+  GraphNode_AddLink(uVal2);
+  uVal2 = Graph_GetNode(arg1,uPtr1[3],uPtr1);
+  GraphNode_AddLink(uVal2);
+  *(int32_t *)(arg1 + 0x60) = *(int32_t *)(arg1 + 0x60) + 1;
+  return uPtr1;
 }

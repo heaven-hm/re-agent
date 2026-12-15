@@ -18,224 +18,224 @@
 void Mixer_Init(void)
 {
   LPHMIXER phmx;
-  uint8_t byteValue1;
+  uint8_t bVal1;
   HMIXEROBJ hmxobj;
   UINT UVar2;
   MMRESULT MVar3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  uint32_t *unsignedPointer6;
-  int32_t integerValue7;
+  int32_t iVal4;
+  int32_t iVal5;
+  uint32_t *uPtr6;
+  int32_t iVal7;
   CHAR *pCVar8;
-  tagMIXERLINEA *pointerValue9;
+  tagMIXERLINEA *ptrVal9;
   LPHMIXER ppHVar10;
-  uint8_t *bytePointer11;
-  char *codePointer12;
+  uint8_t *bPtr11;
+  char *cPtr12;
   DWORD *pDVar13;
-  uint32_t *unsignedPointer14;
-  bool byteValue15;
-  int32_t localValue_1a8;
-  DWORD *localValue_1a4;
-  uint32_t *localValue_1a0;
-  int32_t localValue_19c;
-  uint32_t *localValue_198;
-  uint32_t localValue_194;
-  uint32_t localValue_190;
-  UINT localValue_18c;
-  uint32_t localValue_188;
-  tagMIXERLINECONTROLSA localValue_180;
-  tMIXERCONTROLDETAILS localValue_168;
-  tagMIXERLINEA localValue_150;
-  tagMIXERLINEA localValue_a8;
+  uint32_t *uPtr14;
+  bool bVal15;
+  int32_t local_1a8;
+  DWORD *local_1a4;
+  uint32_t *local_1a0;
+  int32_t local_19c;
+  uint32_t *local_198;
+  uint32_t local_194;
+  uint32_t local_190;
+  UINT local_18c;
+  uint32_t local_188;
+  tagMIXERLINECONTROLSA local_180;
+  tMIXERCONTROLDETAILS local_168;
+  tagMIXERLINEA local_150;
+  tagMIXERLINEA local_a8;
 
-  integerValue7 = 0;
-  localValue_1a8 = 0;
+  iVal7 = 0;
+  local_1a8 = 0;
   UVar2 = mixerGetNumDevs();
-  localValue_18c = 0;
+  local_18c = 0;
   if ((int32_t)UVar2 < 1) {
     globalData_005ca150 = 0;
     return;
   }
   do {
-    phmx = (LPHMIXER)(&globalData_00676e58 + integerValue7 * 0xd9);
+    phmx = (LPHMIXER)(&globalData_00676e58 + iVal7 * 0xd9);
     ppHVar10 = phmx;
-    for (integerValue4 = 0xd9; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
+    for (iVal4 = 0xd9; iVal4 != 0; iVal4 = iVal4 + -1) {
       *ppHVar10 = (HMIXER)0x0;
       ppHVar10 = ppHVar10 + 1;
     }
-    MVar3 = mixerOpen(phmx,localValue_18c,0,0,0);
-    integerValue4 = integerValue7;
+    MVar3 = mixerOpen(phmx,local_18c,0,0,0);
+    iVal4 = iVal7;
     if (((MVar3 == 0) &&
-        (MVar3 = mixerGetDevCapsA((UINT_PTR)*phmx,(LPMIXERCAPSA)(&globalData_00676e5c + integerValue7 * 0xd9),0x30)
-        , MVar3 == 0)) && (localValue_194 = 0, (&globalData_00676e88)[integerValue7 * 0xd9] != 0)) {
+        (MVar3 = mixerGetDevCapsA((UINT_PTR)*phmx,(LPMIXERCAPSA)(&globalData_00676e5c + iVal7 * 0xd9),0x30)
+        , MVar3 == 0)) && (local_194 = 0, (&globalData_00676e88)[iVal7 * 0xd9] != 0)) {
       do {
         hmxobj = (HMIXEROBJ)*phmx;
-        pointerValue9 = &localValue_a8;
-        for (integerValue5 = 0x2a; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-          pointerValue9->cbStruct = 0;
-          pointerValue9 = (tagMIXERLINEA *)&pointerValue9->dwDestination;
+        ptrVal9 = &local_a8;
+        for (iVal5 = 0x2a; iVal5 != 0; iVal5 = iVal5 + -1) {
+          ptrVal9->cbStruct = 0;
+          ptrVal9 = (tagMIXERLINEA *)&ptrVal9->dwDestination;
         }
-        localValue_a8.cbStruct = 0xa8;
-        localValue_a8.dwSource = 0;
-        localValue_a8.dwDestination = localValue_194;
-        MVar3 = mixerGetLineInfoA(hmxobj,&localValue_a8,0x80000000);
-        if ((MVar3 == 0) && ((localValue_a8.Target.dwType == 1 || (localValue_a8.Target.dwType == 5)))) {
-          pointerValue9 = &localValue_a8;
-          pDVar13 = &globalData_00676e8c + integerValue7 * 0xd9;
-          for (integerValue4 = 0x2a; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-            *pDVar13 = pointerValue9->cbStruct;
-            pointerValue9 = (tagMIXERLINEA *)&pointerValue9->dwDestination;
+        local_a8.cbStruct = 0xa8;
+        local_a8.dwSource = 0;
+        local_a8.dwDestination = local_194;
+        MVar3 = mixerGetLineInfoA(hmxobj,&local_a8,0x80000000);
+        if ((MVar3 == 0) && ((local_a8.Target.dwType == 1 || (local_a8.Target.dwType == 5)))) {
+          ptrVal9 = &local_a8;
+          pDVar13 = &globalData_00676e8c + iVal7 * 0xd9;
+          for (iVal4 = 0x2a; iVal4 != 0; iVal4 = iVal4 + -1) {
+            *pDVar13 = ptrVal9->cbStruct;
+            ptrVal9 = (tagMIXERLINEA *)&ptrVal9->dwDestination;
             pDVar13 = pDVar13 + 1;
           }
-          localValue_188 = 0;
-          if (localValue_a8.cConnections != 0) {
+          local_188 = 0;
+          if (local_a8.cConnections != 0) {
             do {
-              pointerValue9 = &localValue_150;
-              for (integerValue4 = 0x2a; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-                pointerValue9->cbStruct = 0;
-                pointerValue9 = (tagMIXERLINEA *)&pointerValue9->dwDestination;
+              ptrVal9 = &local_150;
+              for (iVal4 = 0x2a; iVal4 != 0; iVal4 = iVal4 + -1) {
+                ptrVal9->cbStruct = 0;
+                ptrVal9 = (tagMIXERLINEA *)&ptrVal9->dwDestination;
               }
-              localValue_150.cbStruct = 0xa8;
-              localValue_150.dwDestination = localValue_194;
-              localValue_150.dwSource = localValue_188;
-              MVar3 = mixerGetLineInfoA((HMIXEROBJ)*phmx,&localValue_150,0x80000001);
+              local_150.cbStruct = 0xa8;
+              local_150.dwDestination = local_194;
+              local_150.dwSource = local_188;
+              MVar3 = mixerGetLineInfoA((HMIXEROBJ)*phmx,&local_150,0x80000001);
               if (MVar3 == 0) {
-                unsignedPointer6 = (uint32_t *)0x0;
-                localValue_1a4 = (DWORD *)0x0;
-                localValue_1a0 = (uint32_t *)0x0;
-                localValue_198 = (uint32_t *)0x0;
-                if (localValue_150.dwComponentType == 0x1008) {
+                uPtr6 = (uint32_t *)0x0;
+                local_1a4 = (DWORD *)0x0;
+                local_1a0 = (uint32_t *)0x0;
+                local_198 = (uint32_t *)0x0;
+                if (local_150.dwComponentType == 0x1008) {
 label_004957ce:
-                  localValue_1a4 = &globalData_00676f34 + integerValue7 * 0xd9;
-                  localValue_1a0 = &globalData_006771ac + integerValue7 * 0xd9;
-                  localValue_198 = &globalData_006771b0 + integerValue7 * 0xd9;
-                  unsignedPointer6 = &globalData_00677084 + integerValue7 * 0xd9;
+                  local_1a4 = &globalData_00676f34 + iVal7 * 0xd9;
+                  local_1a0 = &globalData_006771ac + iVal7 * 0xd9;
+                  local_198 = &globalData_006771b0 + iVal7 * 0xd9;
+                  uPtr6 = &globalData_00677084 + iVal7 * 0xd9;
                 }
                 else {
-                  bytePointer11 = &globalData_005439f8;
-                  pCVar8 = localValue_150.szName;
+                  bPtr11 = &globalData_005439f8;
+                  pCVar8 = local_150.szName;
                   do {
-                    byteValue1 = *pCVar8;
-                    byteValue15 = byteValue1 < *bytePointer11;
-                    if (byteValue1 != *bytePointer11) {
+                    bVal1 = *pCVar8;
+                    bVal15 = bVal1 < *bPtr11;
+                    if (bVal1 != *bPtr11) {
 label_004957c5:
-                      integerValue4 = (1 - (uint32_t)byteValue15) - (uint32_t)(byteValue15 != 0);
+                      iVal4 = (1 - (uint32_t)bVal15) - (uint32_t)(bVal15 != 0);
                       goto label_004957ca;
                     }
-                    if (byteValue1 == 0) break;
-                    byteValue1 = pCVar8[1];
-                    byteValue15 = byteValue1 < bytePointer11[1];
-                    if (byteValue1 != bytePointer11[1]) goto label_004957c5;
+                    if (bVal1 == 0) break;
+                    bVal1 = pCVar8[1];
+                    bVal15 = bVal1 < bPtr11[1];
+                    if (bVal1 != bPtr11[1]) goto label_004957c5;
                     pCVar8 = pCVar8 + 2;
-                    bytePointer11 = bytePointer11 + 2;
-                  } while (byteValue1 != 0);
-                  integerValue4 = 0;
+                    bPtr11 = bPtr11 + 2;
+                  } while (bVal1 != 0);
+                  iVal4 = 0;
 label_004957ca:
-                  if (integerValue4 == 0) goto label_004957ce;
+                  if (iVal4 == 0) goto label_004957ce;
                 }
-                if ((localValue_150.dwComponentType == 0x1009) || (localValue_150.dwComponentType == 0x1005))
+                if ((local_150.dwComponentType == 0x1009) || (local_150.dwComponentType == 0x1005))
                 {
 label_0049583f:
                   if (globalData_006840e8 != '\0') {
-                    localValue_1a4 = &globalData_00676fdc + integerValue7 * 0xd9;
-                    localValue_1a0 = &globalData_006771b4 + integerValue7 * 0xd9;
-                    localValue_198 = &globalData_006771b8 + integerValue7 * 0xd9;
-                    unsignedPointer6 = &globalData_00677118 + integerValue7 * 0xd9;
+                    local_1a4 = &globalData_00676fdc + iVal7 * 0xd9;
+                    local_1a0 = &globalData_006771b4 + iVal7 * 0xd9;
+                    local_198 = &globalData_006771b8 + iVal7 * 0xd9;
+                    uPtr6 = &globalData_00677118 + iVal7 * 0xd9;
                   }
                 }
                 else {
-                  codePointer12 = string_CD_Audio_005439ec;
-                  pCVar8 = localValue_150.szName;
+                  cPtr12 = string_CD_Audio_005439ec;
+                  pCVar8 = local_150.szName;
                   do {
-                    byteValue1 = *pCVar8;
-                    byteValue15 = byteValue1 < (uint8_t)*codePointer12;
-                    if (byteValue1 != *codePointer12) {
+                    bVal1 = *pCVar8;
+                    bVal15 = bVal1 < (uint8_t)*cPtr12;
+                    if (bVal1 != *cPtr12) {
 label_00495836:
-                      integerValue4 = (1 - (uint32_t)byteValue15) - (uint32_t)(byteValue15 != 0);
+                      iVal4 = (1 - (uint32_t)bVal15) - (uint32_t)(bVal15 != 0);
                       goto label_0049583b;
                     }
-                    if (byteValue1 == 0) break;
-                    byteValue1 = pCVar8[1];
-                    byteValue15 = byteValue1 < (uint8_t)codePointer12[1];
-                    if (byteValue1 != codePointer12[1]) goto label_00495836;
+                    if (bVal1 == 0) break;
+                    bVal1 = pCVar8[1];
+                    bVal15 = bVal1 < (uint8_t)cPtr12[1];
+                    if (bVal1 != cPtr12[1]) goto label_00495836;
                     pCVar8 = pCVar8 + 2;
-                    codePointer12 = codePointer12 + 2;
-                  } while (byteValue1 != 0);
-                  integerValue4 = 0;
+                    cPtr12 = cPtr12 + 2;
+                  } while (bVal1 != 0);
+                  iVal4 = 0;
 label_0049583b:
-                  if (integerValue4 == 0) goto label_0049583f;
+                  if (iVal4 == 0) goto label_0049583f;
                 }
-                if (unsignedPointer6 != (uint32_t *)0x0) {
-                  localValue_180.dwLineID = localValue_150.dwLineID;
-                  localValue_180.cbStruct = 0x18;
-                  localValue_180.cControls = localValue_150.cControls;
-                  localValue_180.cbmxctrl = 0x94;
-                  localValue_180.pamxctrl = (LPMIXERCONTROLA)Mem_Alloc(localValue_150.cControls * 0x94,4);
-                  MVar3 = mixerGetLineControlsA((HMIXEROBJ)*phmx,&localValue_180,0x80000000);
+                if (uPtr6 != (uint32_t *)0x0) {
+                  local_180.dwLineID = local_150.dwLineID;
+                  local_180.cbStruct = 0x18;
+                  local_180.cControls = local_150.cControls;
+                  local_180.cbmxctrl = 0x94;
+                  local_180.pamxctrl = (LPMIXERCONTROLA)Mem_Alloc(local_150.cControls * 0x94,4);
+                  MVar3 = mixerGetLineControlsA((HMIXEROBJ)*phmx,&local_180,0x80000000);
                   if (MVar3 == 0) {
-                    localValue_190 = 0;
-                    if (localValue_180.cControls != 0) {
-                      localValue_19c = 0;
+                    local_190 = 0;
+                    if (local_180.cControls != 0) {
+                      local_19c = 0;
                       do {
-                        if (*(int32_t *)((localValue_180.pamxctrl)->szShortName + localValue_19c + -0x14 + 8) ==
+                        if (*(int32_t *)((local_180.pamxctrl)->szShortName + local_19c + -0x14 + 8) ==
                             0x50030001) {
-                          pointerValue9 = &localValue_150;
-                          pDVar13 = localValue_1a4;
-                          for (integerValue4 = 0x2a; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-                            *pDVar13 = pointerValue9->cbStruct;
-                            pointerValue9 = (tagMIXERLINEA *)&pointerValue9->dwDestination;
+                          ptrVal9 = &local_150;
+                          pDVar13 = local_1a4;
+                          for (iVal4 = 0x2a; iVal4 != 0; iVal4 = iVal4 + -1) {
+                            *pDVar13 = ptrVal9->cbStruct;
+                            ptrVal9 = (tagMIXERLINEA *)&ptrVal9->dwDestination;
                             pDVar13 = pDVar13 + 1;
                           }
-                          pCVar8 = (localValue_180.pamxctrl)->szShortName + localValue_19c + -0x14;
-                          unsignedPointer14 = unsignedPointer6;
-                          for (integerValue4 = 0x25; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-                            *unsignedPointer14 = *(uint32_t *)pCVar8;
+                          pCVar8 = (local_180.pamxctrl)->szShortName + local_19c + -0x14;
+                          uPtr14 = uPtr6;
+                          for (iVal4 = 0x25; iVal4 != 0; iVal4 = iVal4 + -1) {
+                            *uPtr14 = *(uint32_t *)pCVar8;
                             pCVar8 = pCVar8 + 4;
-                            unsignedPointer14 = unsignedPointer14 + 1;
+                            uPtr14 = uPtr14 + 1;
                           }
-                          localValue_168.dwControlID = unsignedPointer6[1];
-                          localValue_168.u.hwndOwner = (HWND)unsignedPointer6[4];
-                          localValue_168.cbStruct = 0x18;
-                          localValue_168.cChannels = localValue_1a4[7];
-                          localValue_168.cbDetails = 4;
-                          localValue_168.paDetails = (LPVOID)Mem_Alloc(localValue_168.cChannels << 2,4);
-                          MVar3 = mixerGetControlDetailsA((HMIXEROBJ)*phmx,&localValue_168,0x80000000);
+                          local_168.dwControlID = uPtr6[1];
+                          local_168.u.hwndOwner = (HWND)uPtr6[4];
+                          local_168.cbStruct = 0x18;
+                          local_168.cChannels = local_1a4[7];
+                          local_168.cbDetails = 4;
+                          local_168.paDetails = (LPVOID)Mem_Alloc(local_168.cChannels << 2,4);
+                          MVar3 = mixerGetControlDetailsA((HMIXEROBJ)*phmx,&local_168,0x80000000);
                           if (MVar3 == 0) {
-                            if (localValue_1a4[7] != 0) {
-                              *localValue_1a0 = *(uint32_t *)localValue_168.paDetails;
+                            if (local_1a4[7] != 0) {
+                              *local_1a0 = *(uint32_t *)local_168.paDetails;
                             }
-                            if (1 < localValue_1a4[7]) {
-                              *localValue_198 = *(uint32_t *)((int32_t)localValue_168.paDetails + 4);
+                            if (1 < local_1a4[7]) {
+                              *local_198 = *(uint32_t *)((int32_t)local_168.paDetails + 4);
                             }
                           }
-                          Mem_Free(localValue_168.paDetails);
-                          localValue_1a8 = localValue_1a8 + 1;
-                          localValue_168.paDetails = (LPVOID)0x0;
+                          Mem_Free(local_168.paDetails);
+                          local_1a8 = local_1a8 + 1;
+                          local_168.paDetails = (LPVOID)0x0;
                         }
-                        localValue_190 = localValue_190 + 1;
-                        localValue_19c = localValue_19c + 0x94;
-                      } while (localValue_190 < localValue_180.cControls);
+                        local_190 = local_190 + 1;
+                        local_19c = local_19c + 0x94;
+                      } while (local_190 < local_180.cControls);
                     }
-                    Mem_Free(localValue_180.pamxctrl);
-                    localValue_180.pamxctrl = (LPMIXERCONTROLA)0x0;
+                    Mem_Free(local_180.pamxctrl);
+                    local_180.pamxctrl = (LPMIXERCONTROLA)0x0;
                   }
                 }
               }
-              localValue_188 = localValue_188 + 1;
-            } while (localValue_188 < localValue_a8.cConnections);
+              local_188 = local_188 + 1;
+            } while (local_188 < local_a8.cConnections);
           }
-          if (((&globalData_00677084)[integerValue7 * 0xd9] != 0) && ((&globalData_00677118)[integerValue7 * 0xd9] != 0)) {
-            localValue_1a8 = localValue_1a8 + 1;
+          if (((&globalData_00677084)[iVal7 * 0xd9] != 0) && ((&globalData_00677118)[iVal7 * 0xd9] != 0)) {
+            local_1a8 = local_1a8 + 1;
           }
-          integerValue4 = localValue_1a8;
+          iVal4 = local_1a8;
         }
-        localValue_194 = localValue_194 + 1;
-      } while (localValue_194 < (uint32_t)(&globalData_00676e88)[integerValue7 * 0xd9]);
+        local_194 = local_194 + 1;
+      } while (local_194 < (uint32_t)(&globalData_00676e88)[iVal7 * 0xd9]);
     }
-    localValue_18c = localValue_18c + 1;
-    integerValue7 = integerValue4;
-    if ((int32_t)UVar2 <= (int32_t)localValue_18c) {
-      globalData_005ca150 = integerValue4;
+    local_18c = local_18c + 1;
+    iVal7 = iVal4;
+    if ((int32_t)UVar2 <= (int32_t)local_18c) {
+      globalData_005ca150 = iVal4;
       return;
     }
   } while( true );

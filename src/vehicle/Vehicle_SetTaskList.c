@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_SetTaskList
  * Module    : vehicle
- * Signature : void Vehicle_SetTaskList(uint32_t parameter1)
+ * Signature : void Vehicle_SetTaskList(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "vehicle.h"
 
-void Vehicle_SetTaskList(uint32_t parameter1)
+void Vehicle_SetTaskList(uint32_t arg1)
 {
-  globalData_00a76c40 = parameter1;
+  globalData_00a76c40 = arg1;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Lookup
  * Module    : script
- * Signature : uint32_t SymbolTable_Lookup(uint32_t parameter1,uint32_t *parameter2,int32_t parameter3)
+ * Signature : uint32_t SymbolTable_Lookup(uint32_t arg1,uint32_t *arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "script.h"
 
-uint32_t SymbolTable_Lookup(uint32_t parameter1,uint32_t *parameter2,int32_t parameter3)
+uint32_t SymbolTable_Lookup(uint32_t arg1,uint32_t *arg2,int32_t arg3)
 {
-  char characterValue1;
+  char cVal1;
 
-  characterValue1 = SymbolTable_Find(parameter1,&parameter3,parameter3);
-  if (characterValue1 == '\0') {
-    if (parameter2 != (uint32_t *)0x0) {
-      *parameter2 = 0;
+  cVal1 = SymbolTable_Find(arg1,&arg3,arg3);
+  if (cVal1 == '\0') {
+    if (arg2 != (uint32_t *)0x0) {
+      *arg2 = 0;
     }
     return 0;
   }
-  if (parameter2 != (uint32_t *)0x0) {
-    *parameter2 = *(uint32_t *)(parameter3 + 0xc);
+  if (arg2 != (uint32_t *)0x0) {
+    *arg2 = *(uint32_t *)(arg3 + 0xc);
   }
-  return *(uint32_t *)(parameter3 + 8);
+  return *(uint32_t *)(arg3 + 8);
 }

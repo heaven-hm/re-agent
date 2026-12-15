@@ -17,9 +17,9 @@
 
 void Human_Close(void)
 {
-  uint16_t extraOutputRegister;
-  uint32_t *unsignedPointer1;
-  uint8_t **unsignedPointerPointer2;
+  uint16_t extraOutVar;
+  uint32_t *uPtr1;
+  uint8_t **uPtrPtr2;
 
   QTaskList_Free(globalData_005bdc24);
   QTaskList_Free(globalData_005bdc18);
@@ -31,18 +31,18 @@ void Human_Close(void)
   }
   TaskEvent_Free(globalData_0053f316);
   TaskEvent_Free(globalData_0053f317);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bdaf8) & 0xFFFFULL))));
   AreaActivate_RemoveCriteria(globalData_005bdb00);
-  unsignedPointer1 = &globalData_005bdad8;
+  uPtr1 = &globalData_005bdad8;
   do {
-    AreaActivate_RemoveCriteria(*unsignedPointer1);
-    unsignedPointer1 = unsignedPointer1 + 1;
-  } while ((int32_t)unsignedPointer1 < 0x5bdaf8);
-  unsignedPointerPointer2 = &globalPointer_string_HUMAN_TEAM_GOOD_0053f348;
+    AreaActivate_RemoveCriteria(*uPtr1);
+    uPtr1 = uPtr1 + 1;
+  } while ((int32_t)uPtr1 < 0x5bdaf8);
+  uPtrPtr2 = &globalPointer_string_HUMAN_TEAM_GOOD_0053f348;
   do {
-    Script_UnregisterSymbol(*unsignedPointerPointer2);
-    unsignedPointerPointer2 = unsignedPointerPointer2 + 1;
-  } while ((int32_t)unsignedPointerPointer2 < 0x53f350);
+    Script_UnregisterSymbol(*uPtrPtr2);
+    uPtrPtr2 = uPtrPtr2 + 1;
+  } while ((int32_t)uPtrPtr2 < 0x53f350);
   Task_ClearGlobalFlags(1);
   return;
 }

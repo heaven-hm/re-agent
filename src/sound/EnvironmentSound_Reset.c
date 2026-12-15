@@ -3,7 +3,7 @@
  *
  * Name      : EnvironmentSound_Reset
  * Module    : sound
- * Signature : void EnvironmentSound_Reset(int32_t parameter1)
+ * Signature : void EnvironmentSound_Reset(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "sound.h"
 
-void EnvironmentSound_Reset(int32_t parameter1)
+void EnvironmentSound_Reset(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
+  uint32_t uVal1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
 
-  *(uint32_t *)(parameter1 + 0x34) = 0;
-  if (*(int32_t *)(parameter1 + 0x38) != 0) {
-    Sound_Stop(*(int32_t *)(parameter1 + 0x38));
-    *(uint32_t *)(parameter1 + 0x38) = 0;
+  *(uint32_t *)(arg1 + 0x34) = 0;
+  if (*(int32_t *)(arg1 + 0x38) != 0) {
+    Sound_Stop(*(int32_t *)(arg1 + 0x38));
+    *(uint32_t *)(arg1 + 0x38) = 0;
   }
-  unsignedValue1 = Sound_Play(parameter1,parameter1 + 0x24);
-  *(uint32_t *)(parameter1 + 0x38) = unsignedValue1;
-  Sound_SetVolume(unsignedValue1,0xbf800000,*(uint32_t *)(parameter1 + 0x34));
-  unsignedPointer2 = (uint32_t *)(parameter1 + 0x4c);
-  integerValue3 = 4;
+  uVal1 = Sound_Play(arg1,arg1 + 0x24);
+  *(uint32_t *)(arg1 + 0x38) = uVal1;
+  Sound_SetVolume(uVal1,0xbf800000,*(uint32_t *)(arg1 + 0x34));
+  uPtr2 = (uint32_t *)(arg1 + 0x4c);
+  iVal3 = 4;
   do {
-    unsignedPointer2[-4] = 0;
-    *unsignedPointer2 = 0;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    integerValue3 = integerValue3 + -1;
-  } while (integerValue3 != 0);
+    uPtr2[-4] = 0;
+    *uPtr2 = 0;
+    uPtr2 = uPtr2 + 1;
+    iVal3 = iVal3 + -1;
+  } while (iVal3 != 0);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AD809
  * Module    : unknown
- * Signature : void * Unresolved_004AD809(int32_t parameter1,int32_t parameter2)
+ * Signature : void * Unresolved_004AD809(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "unknown.h"
 
-void * Unresolved_004AD809(int32_t parameter1,int32_t parameter2)
+void * Unresolved_004AD809(int32_t arg1,int32_t arg2)
 {
   void *_Dst;
-  LPVOID pointerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
+  LPVOID ptrVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
 
-  unsignedValue3 = parameter1 * parameter2;
-  unsignedValue4 = unsignedValue3;
-  if (unsignedValue3 < 0xffffffe1) {
-    if (unsignedValue3 == 0) {
-      unsignedValue4 = 1;
+  uVal3 = arg1 * arg2;
+  uVal4 = uVal3;
+  if (uVal3 < 0xffffffe1) {
+    if (uVal3 == 0) {
+      uVal4 = 1;
     }
-    unsignedValue4 = unsignedValue4 + 0xf & 0xfffffff0;
+    uVal4 = uVal4 + 0xf & 0xfffffff0;
   }
   do {
-    if (unsignedValue4 < 0xffffffe1) {
+    if (uVal4 < 0xffffffe1) {
       if (globalData_00c3242c == 3) {
-        if ((unsignedValue3 <= globalData_00c321fc) &&
-           (_Dst = (void *)Unresolved_004AB0E4(unsignedValue3), _Dst != (void *)0x0)) {
-          unsignedValue4 = unsignedValue3;
+        if ((uVal3 <= globalData_00c321fc) &&
+           (_Dst = (void *)Unresolved_004AB0E4(uVal3), _Dst != (void *)0x0)) {
+          uVal4 = uVal3;
           goto label_004ad8a2;
         }
       }
-      else if (((globalData_00c3242c == 2) && (unsignedValue4 <= globalData_005466d4)) &&
-              (_Dst = (void *)Unresolved_004AB891(unsignedValue4 >> 4), _Dst != (void *)0x0)) {
+      else if (((globalData_00c3242c == 2) && (uVal4 <= globalData_005466d4)) &&
+              (_Dst = (void *)Unresolved_004AB891(uVal4 >> 4), _Dst != (void *)0x0)) {
 label_004ad8a2:
-        Unresolved_004ACD10(_Dst,0,unsignedValue4);
+        Unresolved_004ACD10(_Dst,0,uVal4);
         return _Dst;
       }
-      pointerValue1 = HeapAlloc(globalData_00c32428,8,unsignedValue4);
-      if (pointerValue1 != (LPVOID)0x0) {
-        return pointerValue1;
+      ptrVal1 = HeapAlloc(globalData_00c32428,8,uVal4);
+      if (ptrVal1 != (LPVOID)0x0) {
+        return ptrVal1;
       }
     }
     if (globalData_00936250 == 0) {
       return (void *)0x0;
     }
-    integerValue2 = Unresolved_004AD722(unsignedValue4);
-    if (integerValue2 == 0) {
+    iVal2 = Unresolved_004AD722(uVal4);
+    if (iVal2 == 0) {
       return (void *)0x0;
     }
   } while( true );

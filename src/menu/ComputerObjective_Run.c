@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjective_Run
  * Module    : menu
- * Signature : void ComputerObjective_Run(int32_t parameter1)
+ * Signature : void ComputerObjective_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "menu.h"
 
-void ComputerObjective_Run(int32_t parameter1)
+void ComputerObjective_Run(int32_t arg1)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
-  long double floatValue4;
-  char stackCharacterValue_8;
+  char cVal1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
+  long double fVal4;
+  char stackC_8;
 
-  characterValue1 = VarString_HasExpr(parameter1 + 0x20);
-  if (characterValue1 != '\0') {
-    floatValue4 = (long double)VarString_EvalReal(parameter1 + 0x20,parameter1);
-    stackCharacterValue_8 = (char)(int64_t)ROUND(floatValue4);
-    if (stackCharacterValue_8 == '\0') {
+  cVal1 = VarString_HasExpr(arg1 + 0x20);
+  if (cVal1 != '\0') {
+    fVal4 = (long double)VarString_EvalReal(arg1 + 0x20,arg1);
+    stackC_8 = (char)(int64_t)ROUND(fVal4);
+    if (stackC_8 == '\0') {
       return;
     }
   }
-  globalData_005bdc78 = parameter1;
-  pointerValue3 = (int32_t *)(parameter1 + 0x134);
-  integerValue2 = 6;
+  globalData_005bdc78 = arg1;
+  ptrVal3 = (int32_t *)(arg1 + 0x134);
+  iVal2 = 6;
   do {
-    characterValue1 = VarString_HasExpr(pointerValue3 + -0x28);
-    if (characterValue1 == '\0') {
-      *pointerValue3 = 0;
+    cVal1 = VarString_HasExpr(ptrVal3 + -0x28);
+    if (cVal1 == '\0') {
+      *ptrVal3 = 0;
     }
     else {
-      floatValue4 = (long double)VarString_EvalReal(pointerValue3 + -0x28,parameter1);
-      stackCharacterValue_8 = (char)(int64_t)ROUND(floatValue4);
-      *pointerValue3 = (int32_t)stackCharacterValue_8;
+      fVal4 = (long double)VarString_EvalReal(ptrVal3 + -0x28,arg1);
+      stackC_8 = (char)(int64_t)ROUND(fVal4);
+      *ptrVal3 = (int32_t)stackC_8;
     }
-    characterValue1 = VarString_HasExpr(pointerValue3 + -0x14);
-    if (characterValue1 == '\0') {
-      pointerValue3[1] = 0;
+    cVal1 = VarString_HasExpr(ptrVal3 + -0x14);
+    if (cVal1 == '\0') {
+      ptrVal3[1] = 0;
     }
     else {
-      floatValue4 = (long double)VarString_EvalReal(pointerValue3 + -0x14,parameter1);
-      stackCharacterValue_8 = (char)(int64_t)ROUND(floatValue4);
-      pointerValue3[1] = (int32_t)stackCharacterValue_8;
+      fVal4 = (long double)VarString_EvalReal(ptrVal3 + -0x14,arg1);
+      stackC_8 = (char)(int64_t)ROUND(fVal4);
+      ptrVal3[1] = (int32_t)stackC_8;
     }
-    pointerValue3 = pointerValue3 + 0x33;
-    integerValue2 = integerValue2 + -1;
-  } while (integerValue2 != 0);
+    ptrVal3 = ptrVal3 + 0x33;
+    iVal2 = iVal2 + -1;
+  } while (iVal2 != 0);
   return;
 }

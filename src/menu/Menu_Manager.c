@@ -3,7 +3,7 @@
  *
  * Name      : Menu_Manager
  * Module    : menu
- * Signature : int32_t Menu_Manager(uint32_t parameter1,char *parameter2,char parameter3,char parameter4,uint8_t parameter5)
+ * Signature : int32_t Menu_Manager(uint32_t arg1,char *arg2,char arg3,char arg4,uint8_t arg5)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,163 +15,163 @@
  */
 #include "menu.h"
 
-int32_t Menu_Manager(uint32_t parameter1,char *parameter2,char parameter3,char parameter4,uint8_t parameter5)
+int32_t Menu_Manager(uint32_t arg1,char *arg2,char arg3,char arg4,uint8_t arg5)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  char *codePointer3;
-  char *codePointer4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  uint32_t unsignedValue8;
-  uint32_t unsignedValue9;
-  uint32_t *unsignedPointer10;
-  char *codePointer11;
-  uint8_t localValue_11d;
-  uint32_t localValue_11c [5];
-  uint8_t localValue_108;
-  uint8_t localValue_106;
-  uint32_t localValue_104;
-  char localValue_100 [128];
-  char localValue_80 [128];
+  char cVal1;
+  int32_t iVal2;
+  char *cPtr3;
+  char *cPtr4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  int32_t iVal7;
+  uint32_t uVal8;
+  uint32_t uVal9;
+  uint32_t *uPtr10;
+  char *cPtr11;
+  uint8_t local_11d;
+  uint32_t local_11c [5];
+  uint8_t local_108;
+  uint8_t local_106;
+  uint32_t local_104;
+  char local_100 [128];
+  char local_80 [128];
 
-  if (parameter3 != '\0') {
-    integerValue2 = Profile_GetActive();
-    unsignedPointer10 = localValue_11c;
-    for (integerValue7 = 0x47; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-      *unsignedPointer10 = 0;
-      unsignedPointer10 = unsignedPointer10 + 1;
+  if (arg3 != '\0') {
+    iVal2 = Profile_GetActive();
+    uPtr10 = local_11c;
+    for (iVal7 = 0x47; iVal7 != 0; iVal7 = iVal7 + -1) {
+      *uPtr10 = 0;
+      uPtr10 = uPtr10 + 1;
     }
-    localValue_104 = Direct3D_GetRenderMode();
-    localValue_106 = 1;
-    localValue_11c[1] = 0x280;
-    localValue_11c[2] = 0x1e0;
-    localValue_11c[4] = 0x10;
-    localValue_11c[3] = 1;
-    localValue_104 = Direct3D_GetRenderMode();
-    codePointer3 = (char *)(integerValue2 + 0x11f);
-    localValue_106 = 1;
-    localValue_108 = 1;
-    if (codePointer3 == (char *)0x0) {
-      codePointer3 = &globalData_00567c74;
+    local_104 = Direct3D_GetRenderMode();
+    local_106 = 1;
+    local_11c[1] = 0x280;
+    local_11c[2] = 0x1e0;
+    local_11c[4] = 0x10;
+    local_11c[3] = 1;
+    local_104 = Direct3D_GetRenderMode();
+    cPtr3 = (char *)(iVal2 + 0x11f);
+    local_106 = 1;
+    local_108 = 1;
+    if (cPtr3 == (char *)0x0) {
+      cPtr3 = &globalData_00567c74;
     }
-    unsignedValue8 = 0xffffffff;
+    uVal8 = 0xffffffff;
     do {
-      codePointer11 = codePointer3;
-      if (unsignedValue8 == 0) break;
-      unsignedValue8 = unsignedValue8 - 1;
-      codePointer11 = codePointer3 + 1;
-      characterValue1 = *codePointer3;
-      codePointer3 = codePointer11;
-    } while (characterValue1 != '\0');
-    unsignedValue8 = ~unsignedValue8;
-    codePointer3 = codePointer11 + -unsignedValue8;
-    codePointer11 = localValue_80;
-    for (unsignedValue9 = unsignedValue8 >> 2; unsignedValue9 != 0; unsignedValue9 = unsignedValue9 - 1) {
-      *(uint32_t *)codePointer11 = *(uint32_t *)codePointer3;
-      codePointer3 = codePointer3 + 4;
-      codePointer11 = codePointer11 + 4;
+      cPtr11 = cPtr3;
+      if (uVal8 == 0) break;
+      uVal8 = uVal8 - 1;
+      cPtr11 = cPtr3 + 1;
+      cVal1 = *cPtr3;
+      cPtr3 = cPtr11;
+    } while (cVal1 != '\0');
+    uVal8 = ~uVal8;
+    cPtr3 = cPtr11 + -uVal8;
+    cPtr11 = local_80;
+    for (uVal9 = uVal8 >> 2; uVal9 != 0; uVal9 = uVal9 - 1) {
+      *(uint32_t *)cPtr11 = *(uint32_t *)cPtr3;
+      cPtr3 = cPtr3 + 4;
+      cPtr11 = cPtr11 + 4;
     }
-    codePointer4 = (char *)(integerValue2 + 0x1f);
-    for (unsignedValue8 = unsignedValue8 & 3; unsignedValue8 != 0; unsignedValue8 = unsignedValue8 - 1) {
-      *codePointer11 = *codePointer3;
-      codePointer3 = codePointer3 + 1;
-      codePointer11 = codePointer11 + 1;
+    cPtr4 = (char *)(iVal2 + 0x1f);
+    for (uVal8 = uVal8 & 3; uVal8 != 0; uVal8 = uVal8 - 1) {
+      *cPtr11 = *cPtr3;
+      cPtr3 = cPtr3 + 1;
+      cPtr11 = cPtr11 + 1;
     }
-    if (codePointer4 == (char *)0x0) {
-      codePointer4 = &globalData_00567c74;
+    if (cPtr4 == (char *)0x0) {
+      cPtr4 = &globalData_00567c74;
     }
-    unsignedValue8 = 0xffffffff;
+    uVal8 = 0xffffffff;
     do {
-      codePointer3 = codePointer4;
-      if (unsignedValue8 == 0) break;
-      unsignedValue8 = unsignedValue8 - 1;
-      codePointer3 = codePointer4 + 1;
-      characterValue1 = *codePointer4;
-      codePointer4 = codePointer3;
-    } while (characterValue1 != '\0');
-    unsignedValue8 = ~unsignedValue8;
-    codePointer3 = codePointer3 + -unsignedValue8;
-    codePointer11 = localValue_100;
-    for (unsignedValue9 = unsignedValue8 >> 2; unsignedValue9 != 0; unsignedValue9 = unsignedValue9 - 1) {
-      *(uint32_t *)codePointer11 = *(uint32_t *)codePointer3;
-      codePointer3 = codePointer3 + 4;
-      codePointer11 = codePointer11 + 4;
+      cPtr3 = cPtr4;
+      if (uVal8 == 0) break;
+      uVal8 = uVal8 - 1;
+      cPtr3 = cPtr4 + 1;
+      cVal1 = *cPtr4;
+      cPtr4 = cPtr3;
+    } while (cVal1 != '\0');
+    uVal8 = ~uVal8;
+    cPtr3 = cPtr3 + -uVal8;
+    cPtr11 = local_100;
+    for (uVal9 = uVal8 >> 2; uVal9 != 0; uVal9 = uVal9 - 1) {
+      *(uint32_t *)cPtr11 = *(uint32_t *)cPtr3;
+      cPtr3 = cPtr3 + 4;
+      cPtr11 = cPtr11 + 4;
     }
-    for (unsignedValue8 = unsignedValue8 & 3; unsignedValue8 != 0; unsignedValue8 = unsignedValue8 - 1) {
-      *codePointer11 = *codePointer3;
-      codePointer3 = codePointer3 + 1;
-      codePointer11 = codePointer11 + 1;
+    for (uVal8 = uVal8 & 3; uVal8 != 0; uVal8 = uVal8 - 1) {
+      *cPtr11 = *cPtr3;
+      cPtr3 = cPtr3 + 1;
+      cPtr11 = cPtr11 + 1;
     }
-    Screen_RequestMode(localValue_11c,0);
-    Display_SetMode(localValue_11c);
+    Screen_RequestMode(local_11c,0);
+    Display_SetMode(local_11c);
   }
-  integerValue2 = Script_Load(parameter2);
-  if (integerValue2 == 0) {
-    Error_Show(string_Failed_to_load_menumanager_s_00539a7c,parameter2);
+  iVal2 = Script_Load(arg2);
+  if (iVal2 == 0) {
+    Error_Show(string_Failed_to_load_menumanager_s_00539a7c,arg2);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  ScriptInit(parameter2,1,0,0);
-  Script_SetSymbolContext(string_Task_New_00539abc,parameter1);
-  Script_Run(integerValue2);
-  Script_Free(integerValue2);
-  unsignedValue5 = MenuManager_GetType();
-  integerValue2 = Task_FindChild(parameter1,unsignedValue5);
-  unsignedValue8 = 0xffffffff;
+  ScriptInit(arg2,1,0,0);
+  Script_SetSymbolContext(string_Task_New_00539abc,arg1);
+  Script_Run(iVal2);
+  Script_Free(iVal2);
+  uVal5 = MenuManager_GetType();
+  iVal2 = Task_FindChild(arg1,uVal5);
+  uVal8 = 0xffffffff;
   do {
-    codePointer3 = parameter2;
-    if (unsignedValue8 == 0) break;
-    unsignedValue8 = unsignedValue8 - 1;
-    codePointer3 = parameter2 + 1;
-    characterValue1 = *parameter2;
-    parameter2 = codePointer3;
-  } while (characterValue1 != '\0');
-  unsignedValue8 = ~unsignedValue8;
-  codePointer3 = codePointer3 + -unsignedValue8;
-  codePointer11 = (char *)(integerValue2 + 0x26c5);
-  for (unsignedValue9 = unsignedValue8 >> 2; unsignedValue9 != 0; unsignedValue9 = unsignedValue9 - 1) {
-    *(uint32_t *)codePointer11 = *(uint32_t *)codePointer3;
-    codePointer3 = codePointer3 + 4;
-    codePointer11 = codePointer11 + 4;
+    cPtr3 = arg2;
+    if (uVal8 == 0) break;
+    uVal8 = uVal8 - 1;
+    cPtr3 = arg2 + 1;
+    cVal1 = *arg2;
+    arg2 = cPtr3;
+  } while (cVal1 != '\0');
+  uVal8 = ~uVal8;
+  cPtr3 = cPtr3 + -uVal8;
+  cPtr11 = (char *)(iVal2 + 0x26c5);
+  for (uVal9 = uVal8 >> 2; uVal9 != 0; uVal9 = uVal9 - 1) {
+    *(uint32_t *)cPtr11 = *(uint32_t *)cPtr3;
+    cPtr3 = cPtr3 + 4;
+    cPtr11 = cPtr11 + 4;
   }
-  for (unsignedValue8 = unsignedValue8 & 3; unsignedValue8 != 0; unsignedValue8 = unsignedValue8 - 1) {
-    *codePointer11 = *codePointer3;
-    codePointer3 = codePointer3 + 1;
-    codePointer11 = codePointer11 + 1;
+  for (uVal8 = uVal8 & 3; uVal8 != 0; uVal8 = uVal8 - 1) {
+    *cPtr11 = *cPtr3;
+    cPtr3 = cPtr3 + 1;
+    cPtr11 = cPtr11 + 1;
   }
-  localValue_11d = 1;
-  unsignedValue5 = Param_GetChangedEvent(&localValue_11d);
-  Task_Broadcast(parameter1,unsignedValue5);
-  localValue_11d = 0;
-  *(uint32_t *)(integerValue2 + 0x28) = (-(uint32_t)(parameter4 != '\0') & 0xfffffff7) + 9;
+  local_11d = 1;
+  uVal5 = Param_GetChangedEvent(&local_11d);
+  Task_Broadcast(arg1,uVal5);
+  local_11d = 0;
+  *(uint32_t *)(iVal2 + 0x28) = (-(uint32_t)(arg4 != '\0') & 0xfffffff7) + 9;
   if (globalData_00539828 == 0) {
-    *(uint32_t *)(integerValue2 + 0x20) = 900;
+    *(uint32_t *)(iVal2 + 0x20) = 900;
   }
   globalData_00539828 = 0;
-  if (parameter3 == '\0') {
-    *(uint32_t *)(integerValue2 + 0x26b8) = 0xffffffff;
-    *(uint8_t *)(integerValue2 + 0x282c) = 0;
+  if (arg3 == '\0') {
+    *(uint32_t *)(iVal2 + 0x26b8) = 0xffffffff;
+    *(uint8_t *)(iVal2 + 0x282c) = 0;
   }
   else {
-    unsignedValue5 = BackgroundFX_New(integerValue2);
-    *(uint32_t *)(integerValue2 + 0x27e0) = unsignedValue5;
-    unsignedValue5 = Flow_GetFps();
-    *(uint32_t *)(integerValue2 + 0x26b8) = unsignedValue5;
+    uVal5 = BackgroundFX_New(iVal2);
+    *(uint32_t *)(iVal2 + 0x27e0) = uVal5;
+    uVal5 = Flow_GetFps();
+    *(uint32_t *)(iVal2 + 0x26b8) = uVal5;
     FramesSet(0x3c);
-    *(uint8_t *)(integerValue2 + 0x282c) = 1;
+    *(uint8_t *)(iVal2 + 0x282c) = 1;
   }
-  *(uint32_t *)(integerValue2 + 0x2838) = 0;
-  *(uint8_t *)(integerValue2 + 0x26c3) = parameter5;
-  integerValue7 = File_Open(string_ymbe_afp_00536328,&globalData_00536298);
-  if (integerValue7 != 0) {
-    Unresolved_004A52A4(integerValue7,0,0);
-    integerValue6 = Unresolved_004A528A(integerValue7);
-    Unresolved_004A5234(integerValue7);
-    if (integerValue6 == 0x40) {
-      return integerValue2;
+  *(uint32_t *)(iVal2 + 0x2838) = 0;
+  *(uint8_t *)(iVal2 + 0x26c3) = arg5;
+  iVal7 = File_Open(string_ymbe_afp_00536328,&globalData_00536298);
+  if (iVal7 != 0) {
+    Unresolved_004A52A4(iVal7,0,0);
+    iVal6 = Unresolved_004A528A(iVal7);
+    Unresolved_004A5234(iVal7);
+    if (iVal6 == 0x40) {
+      return iVal2;
     }
   }
   Error_Show(string_EXCEPTION_FAULT_0x000004_00539aa0);

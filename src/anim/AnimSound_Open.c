@@ -17,20 +17,22 @@
 
 void AnimSound_Open(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_New(string_AnimSound_0054ede8,4,unsignedValue1);
-  _globalData_00a83764 = ((uint32_t)(((uint64_t)(globalData_00a83764_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(unsignedValue1,0,Debug_Log);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83764) & 0xFFFFULL))),2,Debug_Log);
-  unsignedValue1 = AnimTrigger_GetParseEvent(AnimSound_Parse);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83764) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = AnimTrigger_GetSizeEvent(AnimSound_GetSize);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83764) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = AnimTrigger_GetFireEvent(AnimSound_Fire);
-  QTask_RemoveEventCallback(_globalData_00a83764 & 0xffff,unsignedValue1);
+  uVal1 = Task_GetRootType(0,0);
+  uVal1 = TaskType_New(string_AnimSound_0054ede8,4,uVal1);
+  _globalData_00a83764 = ((uint32_t)(((uint64_t)(globalData_00a83764_2) << 16) | ((uint64_t)((int16_t)uVal1) & 0xFFFFULL)));
+  QTask_RemoveEventCallback(uVal1,0,Debug_Log);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a83764) & 0xFFFFULL))),2,Debug_Log);
+  uVal1 = AnimTrigger_GetParseEvent(AnimSound_Parse);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a83764) & 0xFFFFULL))),uVal1);
+  uVal1 = AnimTrigger_GetSizeEvent(AnimSound_GetSize);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a83764) & 0xFFFFULL))),uVal1);
+  uVal1 = AnimTrigger_GetFireEvent(AnimSound_Fire);
+  QTask_RemoveEventCallback(_globalData_00a83764 & 0xffff,uVal1);
   Script_RegisterConstant(string_TASKTYPE_ANIMSOUND_0054edd4,_globalData_00a83764 & 0xffff);
   return;
 }

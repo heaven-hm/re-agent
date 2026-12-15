@@ -17,45 +17,45 @@
 
 int32_t Unresolved_004AAD10(char *_Str1,char *_Str2,size_t _MaxCount)
 {
-  char characterValue1;
-  char characterValue2;
-  size_t shortValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  char *codePointer6;
-  char *codePointer7;
+  char cVal1;
+  char cVal2;
+  size_t sVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  char *cPtr6;
+  char *cPtr7;
 
-  unsignedValue5 = 0;
+  uVal5 = 0;
   if (_MaxCount != 0) {
-    shortValue3 = _MaxCount;
-    codePointer6 = _Str1;
+    sVal3 = _MaxCount;
+    cPtr6 = _Str1;
     do {
-      if (shortValue3 == 0) break;
-      shortValue3 = shortValue3 - 1;
-      characterValue1 = *codePointer6;
-      codePointer6 = codePointer6 + 1;
-    } while (characterValue1 != '\0');
-    integerValue4 = _MaxCount - shortValue3;
+      if (sVal3 == 0) break;
+      sVal3 = sVal3 - 1;
+      cVal1 = *cPtr6;
+      cPtr6 = cPtr6 + 1;
+    } while (cVal1 != '\0');
+    iVal4 = _MaxCount - sVal3;
     do {
-      codePointer6 = _Str2;
-      codePointer7 = _Str1;
-      if (integerValue4 == 0) break;
-      integerValue4 = integerValue4 + -1;
-      codePointer7 = _Str1 + 1;
-      codePointer6 = _Str2 + 1;
-      characterValue2 = *_Str1;
-      characterValue1 = *_Str2;
-      _Str2 = codePointer6;
-      _Str1 = codePointer7;
-    } while (characterValue1 == characterValue2);
-    unsignedValue5 = 0;
-    if ((uint8_t)codePointer6[-1] <= (uint8_t)codePointer7[-1]) {
-      if (codePointer6[-1] == codePointer7[-1]) {
+      cPtr6 = _Str2;
+      cPtr7 = _Str1;
+      if (iVal4 == 0) break;
+      iVal4 = iVal4 + -1;
+      cPtr7 = _Str1 + 1;
+      cPtr6 = _Str2 + 1;
+      cVal2 = *_Str1;
+      cVal1 = *_Str2;
+      _Str2 = cPtr6;
+      _Str1 = cPtr7;
+    } while (cVal1 == cVal2);
+    uVal5 = 0;
+    if ((uint8_t)cPtr6[-1] <= (uint8_t)cPtr7[-1]) {
+      if (cPtr6[-1] == cPtr7[-1]) {
         return 0;
       }
-      unsignedValue5 = 0xfffffffe;
+      uVal5 = 0xfffffffe;
     }
-    unsignedValue5 = ~unsignedValue5;
+    uVal5 = ~uVal5;
   }
-  return unsignedValue5;
+  return uVal5;
 }

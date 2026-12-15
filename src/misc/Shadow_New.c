@@ -3,7 +3,7 @@
  *
  * Name      : Shadow_New
  * Module    : misc
- * Signature : int32_t Shadow_New (uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9)
+ * Signature : int32_t Shadow_New (uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,57 +15,57 @@
  */
 #include "misc.h"
 
-int32_t Shadow_New (uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9)
+int32_t Shadow_New (uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
 
-  integerValue2 = Task_New(parameter1,globalData_00a5e36c,0);
-  *(uint32_t *)(integerValue2 + 0x20) = globalData_00a44344;
-  *(uint32_t *)(integerValue2 + 0x24) = parameter2;
-  *(uint32_t *)(integerValue2 + 0x28) = parameter3;
-  *(uint32_t *)(integerValue2 + 0x2c) = parameter4;
-  *(uint32_t *)(integerValue2 + 0x30) = parameter5;
-  *(uint32_t *)(integerValue2 + 0x34) = parameter6;
-  *(uint32_t *)(integerValue2 + 0x38) = parameter7;
-  *(uint32_t *)(integerValue2 + 0x3c) = parameter8;
-  *(uint32_t *)(integerValue2 + 0x70) = parameter9;
-  unsignedValue3 = PolyList_New(*(uint32_t *)(integerValue2 + 0x20),0,*(uint32_t *)(integerValue2 + 0x24),&globalData_00548718,
-                       (int32_t *)(integerValue2 + 0x78),2,0,0,0,0,0);
-  *(uint32_t *)(integerValue2 + 0x74) = unsignedValue3;
-  integerValue1 = integerValue2 + 0x118;
-  *(int32_t *)(integerValue2 + 0x84) = integerValue1;
-  *(int32_t *)(integerValue2 + 0x88) = integerValue1;
-  *(int32_t *)(integerValue2 + 0x8c) = integerValue1;
-  *(int32_t *)(integerValue2 + 0x78) = integerValue2 + 0x40;
-  *(int32_t *)(integerValue2 + 0xd4) = integerValue1;
-  *(int32_t *)(integerValue2 + 0xd8) = integerValue1;
-  *(int32_t *)(integerValue2 + 0xdc) = integerValue1;
-  *(int32_t *)(integerValue2 + 0x7c) = integerValue2 + 0x4c;
-  *(int32_t *)(integerValue2 + 0x80) = integerValue2 + 0x58;
-  *(uint32_t *)(integerValue2 + 0xa8) = 0;
-  *(uint32_t *)(integerValue2 + 0xac) = 0;
-  *(uint32_t *)(integerValue2 + 0xb0) = 0;
-  *(uint32_t *)(integerValue2 + 0xc0) = 0;
-  *(uint32_t *)(integerValue2 + 0x90) = 0;
-  *(uint32_t *)(integerValue2 + 0x94) = 0;
-  *(uint32_t *)(integerValue2 + 0x98) = 0x3f800000;
-  *(uint32_t *)(integerValue2 + 0x9c) = 0;
-  *(uint32_t *)(integerValue2 + 0xa0) = 0;
-  *(uint32_t *)(integerValue2 + 0xa4) = 0x3f800000;
-  *(int32_t *)(integerValue2 + 200) = integerValue2 + 0x4c;
-  *(int32_t *)(integerValue2 + 0xcc) = integerValue2 + 100;
-  *(int32_t *)(integerValue2 + 0xd0) = integerValue2 + 0x58;
-  *(uint32_t *)(integerValue2 + 0xf8) = 0;
-  *(uint32_t *)(integerValue2 + 0xfc) = 0;
-  *(uint32_t *)(integerValue2 + 0x100) = 0;
-  *(uint32_t *)(integerValue2 + 0x110) = 0;
-  *(uint32_t *)(integerValue2 + 0xe0) = 0x3f800000;
-  *(uint32_t *)(integerValue2 + 0xe4) = 0;
-  *(uint32_t *)(integerValue2 + 0xe8) = 0x3f800000;
-  *(uint32_t *)(integerValue2 + 0xf0) = 0;
-  *(uint32_t *)(integerValue2 + 0xec) = 0x3f800000;
-  *(uint32_t *)(integerValue2 + 0xf4) = 0x3f800000;
-  return integerValue2;
+  iVal2 = Task_New(arg1,globalData_00a5e36c,0);
+  *(uint32_t *)(iVal2 + 0x20) = globalData_00a44344;
+  *(uint32_t *)(iVal2 + 0x24) = arg2;
+  *(uint32_t *)(iVal2 + 0x28) = arg3;
+  *(uint32_t *)(iVal2 + 0x2c) = arg4;
+  *(uint32_t *)(iVal2 + 0x30) = arg5;
+  *(uint32_t *)(iVal2 + 0x34) = arg6;
+  *(uint32_t *)(iVal2 + 0x38) = arg7;
+  *(uint32_t *)(iVal2 + 0x3c) = arg8;
+  *(uint32_t *)(iVal2 + 0x70) = arg9;
+  uVal3 = PolyList_New(*(uint32_t *)(iVal2 + 0x20),0,*(uint32_t *)(iVal2 + 0x24),&globalData_00548718,
+                       (int32_t *)(iVal2 + 0x78),2,0,0,0,0,0);
+  *(uint32_t *)(iVal2 + 0x74) = uVal3;
+  iVal1 = iVal2 + 0x118;
+  *(int32_t *)(iVal2 + 0x84) = iVal1;
+  *(int32_t *)(iVal2 + 0x88) = iVal1;
+  *(int32_t *)(iVal2 + 0x8c) = iVal1;
+  *(int32_t *)(iVal2 + 0x78) = iVal2 + 0x40;
+  *(int32_t *)(iVal2 + 0xd4) = iVal1;
+  *(int32_t *)(iVal2 + 0xd8) = iVal1;
+  *(int32_t *)(iVal2 + 0xdc) = iVal1;
+  *(int32_t *)(iVal2 + 0x7c) = iVal2 + 0x4c;
+  *(int32_t *)(iVal2 + 0x80) = iVal2 + 0x58;
+  *(uint32_t *)(iVal2 + 0xa8) = 0;
+  *(uint32_t *)(iVal2 + 0xac) = 0;
+  *(uint32_t *)(iVal2 + 0xb0) = 0;
+  *(uint32_t *)(iVal2 + 0xc0) = 0;
+  *(uint32_t *)(iVal2 + 0x90) = 0;
+  *(uint32_t *)(iVal2 + 0x94) = 0;
+  *(uint32_t *)(iVal2 + 0x98) = 0x3f800000;
+  *(uint32_t *)(iVal2 + 0x9c) = 0;
+  *(uint32_t *)(iVal2 + 0xa0) = 0;
+  *(uint32_t *)(iVal2 + 0xa4) = 0x3f800000;
+  *(int32_t *)(iVal2 + 200) = iVal2 + 0x4c;
+  *(int32_t *)(iVal2 + 0xcc) = iVal2 + 100;
+  *(int32_t *)(iVal2 + 0xd0) = iVal2 + 0x58;
+  *(uint32_t *)(iVal2 + 0xf8) = 0;
+  *(uint32_t *)(iVal2 + 0xfc) = 0;
+  *(uint32_t *)(iVal2 + 0x100) = 0;
+  *(uint32_t *)(iVal2 + 0x110) = 0;
+  *(uint32_t *)(iVal2 + 0xe0) = 0x3f800000;
+  *(uint32_t *)(iVal2 + 0xe4) = 0;
+  *(uint32_t *)(iVal2 + 0xe8) = 0x3f800000;
+  *(uint32_t *)(iVal2 + 0xf0) = 0;
+  *(uint32_t *)(iVal2 + 0xec) = 0x3f800000;
+  *(uint32_t *)(iVal2 + 0xf4) = 0x3f800000;
+  return iVal2;
 }

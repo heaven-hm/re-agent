@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayerInput_CreateHandler
  * Module    : human
- * Signature : void HumanPlayerInput_CreateHandler(int32_t parameter1)
+ * Signature : void HumanPlayerInput_CreateHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "human.h"
 
-void HumanPlayerInput_CreateHandler(int32_t parameter1)
+void HumanPlayerInput_CreateHandler(int32_t arg1)
 {
-  *(uint8_t *)(parameter1 + 0x80) = 0;
-  *(uint8_t *)(parameter1 + 0x81) = 0;
-  *(uint8_t *)(parameter1 + 0x82) = 0;
-  *(uint32_t *)(parameter1 + 0x184) = 0;
-  *(uint32_t *)(parameter1 + 0x188) = 0;
-  *(uint32_t *)(parameter1 + 0x18c) = 0;
-  *(uint32_t *)(parameter1 + 400) = 0;
-  VarString_Init(parameter1 + 0x194);
+  *(uint8_t *)(arg1 + 0x80) = 0;
+  *(uint8_t *)(arg1 + 0x81) = 0;
+  *(uint8_t *)(arg1 + 0x82) = 0;
+  *(uint32_t *)(arg1 + 0x184) = 0;
+  *(uint32_t *)(arg1 + 0x188) = 0;
+  *(uint32_t *)(arg1 + 0x18c) = 0;
+  *(uint32_t *)(arg1 + 400) = 0;
+  VarString_Init(arg1 + 0x194);
   return;
 }

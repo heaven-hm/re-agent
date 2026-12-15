@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Write
  * Module    : localdevice
- * Signature : void LocalDevice_Write(uint32_t parameter1,int32_t parameter2,uint32_t parameter3,int32_t parameter4)
+ * Signature : void LocalDevice_Write(uint32_t arg1,int32_t arg2,uint32_t arg3,int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "localdevice.h"
 
-void LocalDevice_Write(uint32_t parameter1,int32_t parameter2,uint32_t parameter3,int32_t parameter4)
+void LocalDevice_Write(uint32_t arg1,int32_t arg2,uint32_t arg3,int32_t arg4)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = crt_fwrite(parameter3,1,parameter4,*(uint32_t *)(parameter2 + 0x98));
-  if (integerValue1 < parameter4) {
-    *(uint32_t *)(parameter2 + 0x9c) = 1;
+  iVal1 = crt_fwrite(arg3,1,arg4,*(uint32_t *)(arg2 + 0x98));
+  if (iVal1 < arg4) {
+    *(uint32_t *)(arg2 + 0x9c) = 1;
   }
   return;
 }

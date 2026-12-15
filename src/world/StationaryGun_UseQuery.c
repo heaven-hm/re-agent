@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_UseQuery
  * Module    : world
- * Signature : void StationaryGun_UseQuery(int32_t parameter1,int32_t parameter2)
+ * Signature : void StationaryGun_UseQuery(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "world.h"
 
-void StationaryGun_UseQuery(int32_t parameter1,int32_t parameter2)
+void StationaryGun_UseQuery(int32_t arg1,int32_t arg2)
 {
-  double stackDoubleValue_18;
-  double stackDoubleValue_10;
-  double stackDoubleValue_8;
+  double stackD_18;
+  double stackD_10;
+  double stackD_8;
 
-  if (*(char *)(parameter1 + 0x21c) == '\0') {
-    Model_GetPoint(&stackDoubleValue_18,parameter1,0);
-    stackDoubleValue_18 = stackDoubleValue_18 + *(double *)(parameter1 + 0x20);
-    stackDoubleValue_10 = stackDoubleValue_10 + *(double *)(parameter1 + 0x28);
-    stackDoubleValue_8 = stackDoubleValue_8 + *(double *)(parameter1 + 0x30);
-    if (0.0 <= (double)*(float *)(parameter1 + 0x74) * (*(double *)(parameter2 + 8) - stackDoubleValue_18) +
-               (double)*(float *)(parameter1 + 0x80) * (*(double *)(parameter2 + 0x10) - stackDoubleValue_10) +
-               (double)*(float *)(parameter1 + 0x8c) * (*(double *)(parameter2 + 0x18) - stackDoubleValue_8)) {
-      UseQuery_Consider(parameter2,parameter1,&stackDoubleValue_18);
+  if (*(char *)(arg1 + 0x21c) == '\0') {
+    Model_GetPoint(&stackD_18,arg1,0);
+    stackD_18 = stackD_18 + *(double *)(arg1 + 0x20);
+    stackD_10 = stackD_10 + *(double *)(arg1 + 0x28);
+    stackD_8 = stackD_8 + *(double *)(arg1 + 0x30);
+    if (0.0 <= (double)*(float *)(arg1 + 0x74) * (*(double *)(arg2 + 8) - stackD_18) +
+               (double)*(float *)(arg1 + 0x80) * (*(double *)(arg2 + 0x10) - stackD_10) +
+               (double)*(float *)(arg1 + 0x8c) * (*(double *)(arg2 + 0x18) - stackD_8)) {
+      UseQuery_Consider(arg2,arg1,&stackD_18);
     }
   }
   return;

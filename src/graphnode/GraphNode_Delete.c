@@ -3,7 +3,7 @@
  *
  * Name      : GraphNode_Delete
  * Module    : graphnode
- * Signature : void GraphNode_Delete(int32_t parameter1)
+ * Signature : void GraphNode_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "graphnode.h"
 
-void GraphNode_Delete(int32_t parameter1)
+void GraphNode_Delete(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
+  int32_t *ptrVal1;
+  int32_t iVal2;
 
-  if (*(char *)(parameter1 + 0x3c) != '\0') {
-    pointerValue1 = (int32_t *)(parameter1 + 0x4c);
-    integerValue2 = 3;
+  if (*(char *)(arg1 + 0x3c) != '\0') {
+    ptrVal1 = (int32_t *)(arg1 + 0x4c);
+    iVal2 = 3;
     do {
-      if (*pointerValue1 != 0) {
-        Text_Free(*pointerValue1);
+      if (*ptrVal1 != 0) {
+        Text_Free(*ptrVal1);
       }
-      pointerValue1 = pointerValue1 + 1;
-      integerValue2 = integerValue2 + -1;
-    } while (integerValue2 != 0);
+      ptrVal1 = ptrVal1 + 1;
+      iVal2 = iVal2 + -1;
+    } while (iVal2 != 0);
   }
   return;
 }

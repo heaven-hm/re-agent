@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_SetVolume
  * Module    : sound
- * Signature : void SoundDefGraph_SetVolume(int32_t parameter1,float *parameter2)
+ * Signature : void SoundDefGraph_SetVolume(int32_t arg1,float *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "sound.h"
 
-void SoundDefGraph_SetVolume(int32_t parameter1,float *parameter2)
+void SoundDefGraph_SetVolume(int32_t arg1,float *arg2)
 {
-  if (0.0 <= *parameter2) {
-    *(float *)(parameter1 + 0xb8) = *parameter2;
+  if (0.0 <= *arg2) {
+    *(float *)(arg1 + 0xb8) = *arg2;
   }
-  if (0.0 <= parameter2[1]) {
-    *(float *)(parameter1 + 0xbc) = parameter2[1];
+  if (0.0 <= arg2[1]) {
+    *(float *)(arg1 + 0xbc) = arg2[1];
   }
   return;
 }

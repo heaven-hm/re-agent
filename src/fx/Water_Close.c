@@ -17,11 +17,11 @@
 
 void Water_Close(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   ParamType_Free(globalData_00a80300);
   QTaskList_Free(globalData_00a80304);
   Task_ClearGlobalFlags(0x40000000);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a81014) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a81014) & 0xFFFFULL))));
   return;
 }

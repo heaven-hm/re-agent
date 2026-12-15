@@ -3,7 +3,7 @@
  *
  * Name      : Mine_MapHandler
  * Module    : object
- * Signature : void Mine_MapHandler(int32_t parameter1,int32_t parameter2)
+ * Signature : void Mine_MapHandler(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "object.h"
 
-void Mine_MapHandler(int32_t parameter1,int32_t parameter2)
+void Mine_MapHandler(int32_t arg1,int32_t arg2)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  long double floatValue3;
+  float fVal1;
+  int32_t iVal2;
+  long double fVal3;
 
-  *(int32_t *)(parameter2 + 0xc) = parameter1 + 0x20;
-  *(int32_t *)(parameter2 + 0x10) = parameter1 + 0x70;
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  *(int32_t *)(arg2 + 0xc) = arg1 + 0x20;
+  *(int32_t *)(arg2 + 0x10) = arg1 + 0x70;
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue3 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
-  *(uint32_t *)(parameter2 + 0x18) = 0;
-  *(float *)(parameter2 + 0x14) = (float)(floatValue3 * (long double)floatValue1);
-  if ((*(char *)(parameter1 + 400) == '\0') && (*(char *)(parameter1 + 0x249) != '\0')) {
-    integerValue2 = ComputerRes_Get();
-    *(int32_t *)(parameter2 + 0x18) = integerValue2 + 0x360;
-    ComputerObject_DrawSprite(parameter2);
-    *(uint32_t *)(parameter2 + 0x18) = 0;
+  fVal3 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
+  *(uint32_t *)(arg2 + 0x18) = 0;
+  *(float *)(arg2 + 0x14) = (float)(fVal3 * (long double)fVal1);
+  if ((*(char *)(arg1 + 400) == '\0') && (*(char *)(arg1 + 0x249) != '\0')) {
+    iVal2 = ComputerRes_Get();
+    *(int32_t *)(arg2 + 0x18) = iVal2 + 0x360;
+    ComputerObject_DrawSprite(arg2);
+    *(uint32_t *)(arg2 + 0x18) = 0;
   }
   return;
 }

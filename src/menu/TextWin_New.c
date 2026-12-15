@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_New
  * Module    : menu
- * Signature : uint32_t * TextWin_New(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : uint32_t * TextWin_New(int32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "menu.h"
 
-uint32_t * TextWin_New(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+uint32_t * TextWin_New(int32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t unsignedValue2;
+  uint32_t *uPtr1;
+  uint32_t uVal2;
 
-  unsignedPointer1 = (uint32_t *)Mem_Alloc(0x24,4);
-  if (parameter1 == 0) {
-    unsignedValue2 = 0;
+  uPtr1 = (uint32_t *)Mem_Alloc(0x24,4);
+  if (arg1 == 0) {
+    uVal2 = 0;
   }
   else {
-    unsignedValue2 = Grid_New(parameter2,parameter3,parameter1);
+    uVal2 = Grid_New(arg2,arg3,arg1);
   }
-  *unsignedPointer1 = unsignedValue2;
-  unsignedPointer1[6] = 0;
-  unsignedPointer1[7] = 0;
-  unsignedPointer1[2] = 0;
-  unsignedPointer1[3] = 0;
-  unsignedPointer1[1] = 0;
-  unsignedPointer1[4] = parameter2;
-  unsignedPointer1[5] = parameter3;
-  return unsignedPointer1;
+  *uPtr1 = uVal2;
+  uPtr1[6] = 0;
+  uPtr1[7] = 0;
+  uPtr1[2] = 0;
+  uPtr1[3] = 0;
+  uPtr1[1] = 0;
+  uPtr1[4] = arg2;
+  uPtr1[5] = arg3;
+  return uPtr1;
 }

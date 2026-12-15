@@ -17,16 +17,16 @@
 
 void Config_RegisterScriptSymbols(void)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t *unsignedPointer4;
-  char *codePointer5;
-  uint8_t *unsignedPointer6;
-  uint32_t *unsignedPointer7;
-  int32_t integerValue8;
-  uint32_t *unsignedPointer9;
-  uint32_t localValue_500 [320];
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t *uPtr4;
+  char *cPtr5;
+  uint8_t *uPtr6;
+  uint32_t *uPtr7;
+  int32_t iVal8;
+  uint32_t *uPtr9;
+  uint32_t local_500 [320];
 
   Script_RegisterFunction("GOStart",GOStart,0,1);
   Script_RegisterFunction("GOPlayer",GOPlayer,0,1);
@@ -132,58 +132,58 @@ void Config_RegisterScriptSymbols(void)
   Script_RegisterFunction(string_Config_IsGermany_00537bc4,Config_IsGermany,0,0);
   Script_RegisterFunction(string_Config_ResetGraphicOptions_00537ba8,Config_ResetGraphicOptions,0,0);
   Script_RegisterFunction(string_DefineGameOptions_00537b94,0,0,1);
-  codePointer5 = string_MoveLeft_00536558;
+  cPtr5 = string_MoveLeft_00536558;
   do {
-    Script_RegisterConstant(codePointer5,*(uint32_t *)(codePointer5 + 0x20));
-    codePointer5 = codePointer5 + 0x24;
-  } while (codePointer5 < &globalData_00536924);
-  codePointer5 = string_INPUTPORT_DEVICE_KEYBOARD_00536928;
+    Script_RegisterConstant(cPtr5,*(uint32_t *)(cPtr5 + 0x20));
+    cPtr5 = cPtr5 + 0x24;
+  } while (cPtr5 < &globalData_00536924);
+  cPtr5 = string_INPUTPORT_DEVICE_KEYBOARD_00536928;
   do {
-    Script_RegisterConstant(codePointer5,*(uint32_t *)(codePointer5 + 0x20));
-    codePointer5 = codePointer5 + 0x24;
-  } while (codePointer5 < &globalData_00536994);
-  codePointer5 = string_KEY_ANGLE_00536998;
+    Script_RegisterConstant(cPtr5,*(uint32_t *)(cPtr5 + 0x20));
+    cPtr5 = cPtr5 + 0x24;
+  } while (cPtr5 < &globalData_00536994);
+  cPtr5 = string_KEY_ANGLE_00536998;
   do {
-    Script_RegisterConstant(codePointer5,*(uint32_t *)(codePointer5 + 0x20));
-    codePointer5 = codePointer5 + 0x24;
-  } while (codePointer5 < &globalData_00537b74);
-  integerValue8 = 0;
-  codePointer5 = "ENGLISH";
+    Script_RegisterConstant(cPtr5,*(uint32_t *)(cPtr5 + 0x20));
+    cPtr5 = cPtr5 + 0x24;
+  } while (cPtr5 < &globalData_00537b74);
+  iVal8 = 0;
+  cPtr5 = "ENGLISH";
   do {
-    Script_RegisterConstant(codePointer5,integerValue8);
-    codePointer5 = codePointer5 + 0x10;
-    integerValue8 = integerValue8 + 1;
-  } while ((int32_t)codePointer5 < 0x53337c);
-  integerValue8 = 0;
-  unsignedPointer6 = &globalData_0053337c;
+    Script_RegisterConstant(cPtr5,iVal8);
+    cPtr5 = cPtr5 + 0x10;
+    iVal8 = iVal8 + 1;
+  } while ((int32_t)cPtr5 < 0x53337c);
+  iVal8 = 0;
+  uPtr6 = &globalData_0053337c;
   do {
-    Script_RegisterConstant(unsignedPointer6,integerValue8);
-    unsignedPointer6 = unsignedPointer6 + 0x10;
-    integerValue8 = integerValue8 + 1;
-  } while ((int32_t)unsignedPointer6 < 0x5333ac);
-  unsignedValue1 = Direct3D_GetRenderMode();
-  RenderMode_Push(unsignedValue1);
-  integerValue8 = Display_EnumModes(localValue_500,5);
-  globalData_00567c90 = integerValue8;
-  if (0 < integerValue8) {
-    unsignedPointer3 = &globalData_00568098;
-    unsignedPointer4 = localValue_500;
+    Script_RegisterConstant(uPtr6,iVal8);
+    uPtr6 = uPtr6 + 0x10;
+    iVal8 = iVal8 + 1;
+  } while ((int32_t)uPtr6 < 0x5333ac);
+  uVal1 = Direct3D_GetRenderMode();
+  RenderMode_Push(uVal1);
+  iVal8 = Display_EnumModes(local_500,5);
+  globalData_00567c90 = iVal8;
+  if (0 < iVal8) {
+    uPtr3 = &globalData_00568098;
+    uPtr4 = local_500;
     do {
-      unsignedPointer7 = unsignedPointer4;
-      unsignedPointer9 = unsignedPointer3 + -0x100;
-      for (integerValue2 = 0x40; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-        *unsignedPointer9 = *unsignedPointer7;
-        unsignedPointer7 = unsignedPointer7 + 1;
-        unsignedPointer9 = unsignedPointer9 + 1;
+      uPtr7 = uPtr4;
+      uPtr9 = uPtr3 + -0x100;
+      for (iVal2 = 0x40; iVal2 != 0; iVal2 = iVal2 + -1) {
+        *uPtr9 = *uPtr7;
+        uPtr7 = uPtr7 + 1;
+        uPtr9 = uPtr9 + 1;
       }
-      *unsignedPointer3 = 0;
-      unsignedPointer3 = unsignedPointer3 + 0x101;
-      integerValue8 = integerValue8 + -1;
-      unsignedPointer4 = unsignedPointer4 + 0x40;
-    } while (integerValue8 != 0);
+      *uPtr3 = 0;
+      uPtr3 = uPtr3 + 0x101;
+      iVal8 = iVal8 + -1;
+      uPtr4 = uPtr4 + 0x40;
+    } while (iVal8 != 0);
   }
-  unsignedValue1 = Display_GetMode(8,Config_AddDisplayMode);
-  Display_FindModes(unsignedValue1);
+  uVal1 = Display_GetMode(8,Config_AddDisplayMode);
+  Display_FindModes(uVal1);
   RenderMode_Pop();
   globalData_00bc79c8 = 0;
   return;

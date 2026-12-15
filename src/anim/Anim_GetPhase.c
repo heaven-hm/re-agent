@@ -3,7 +3,7 @@
  *
  * Name      : Anim_GetPhase
  * Module    : anim
- * Signature : long double Anim_GetPhase(uint32_t parameter1,uint32_t parameter2)
+ * Signature : long double Anim_GetPhase(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "anim.h"
 
-long double Anim_GetPhase(uint32_t parameter1,uint32_t parameter2)
+long double Anim_GetPhase(uint32_t arg1,uint32_t arg2)
 {
-  long double floatValue1;
-  long double floatValue2;
+  long double fVal1;
+  long double fVal2;
 
-  floatValue1 = (long double)Anim_GetTime(parameter1,parameter2);
-  floatValue2 = (long double)Anim_GetLength(parameter1,parameter2);
-  return (long double)(float)floatValue1 / floatValue2;
+  fVal1 = (long double)Anim_GetTime(arg1,arg2);
+  fVal2 = (long double)Anim_GetLength(arg1,arg2);
+  return (long double)(float)fVal1 / fVal2;
 }

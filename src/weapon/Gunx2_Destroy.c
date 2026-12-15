@@ -3,7 +3,7 @@
  *
  * Name      : Gunx2_Destroy
  * Module    : weapon
- * Signature : void Gunx2_Destroy(int32_t parameter1)
+ * Signature : void Gunx2_Destroy(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "weapon.h"
 
-void Gunx2_Destroy(int32_t parameter1)
+void Gunx2_Destroy(int32_t arg1)
 {
-  QTask_FindType(*(uint32_t *)(parameter1 + 0xe8));
+  QTask_FindType(*(uint32_t *)(arg1 + 0xe8));
   return;
 }

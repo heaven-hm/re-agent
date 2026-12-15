@@ -3,7 +3,7 @@
  *
  * Name      : MovieSubtitle_RegisterText
  * Module    : misc
- * Signature : void MovieSubtitle_RegisterText(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void MovieSubtitle_RegisterText(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,59 +15,59 @@
  */
 #include "misc.h"
 
-void MovieSubtitle_RegisterText(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void MovieSubtitle_RegisterText(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
-  uint8_t **unsignedPointerPointer2;
-  long double floatValue3;
-  uint32_t stackUnsignedValue_450;
-  uint32_t stackUnsignedValue_44c;
-  uint32_t stackUnsignedValue_448;
-  uint32_t stackUnsignedValue_444;
-  uint32_t stackUnsignedValue_440;
-  uint32_t stackUnsignedValue_43c;
-  float stackFloatValue_438;
-  float stackFloatValue_434;
-  float stackFloatValue_430;
-  float stackFloatValue_42c;
-  float stackFloatValue_428;
-  float stackFloatValue_424;
-  float stackFloatValue_420;
-  uint8_t stackUnsignedValue_41c;
-  uint8_t *stackArrayOfPointers_418 [6];
-  uint8_t stackArray_400 [1024];
+  int32_t iVal1;
+  uint8_t **uPtrPtr2;
+  long double fVal3;
+  uint32_t stackU_450;
+  uint32_t stackU_44c;
+  uint32_t stackU_448;
+  uint32_t stackU_444;
+  uint32_t stackU_440;
+  uint32_t stackU_43c;
+  float stackF_438;
+  float stackF_434;
+  float stackF_430;
+  float stackF_42c;
+  float stackF_428;
+  float stackF_424;
+  float stackF_420;
+  uint8_t stackU_41c;
+  uint8_t *stackPtrArr_418 [6];
+  uint8_t stackArr_400 [1024];
 
-  stackUnsignedValue_44c = Script_GetArgInt(parameter3,0);
-  stackUnsignedValue_450 = Script_GetArgString(parameter3,1,stackArray_400,0x400);
-  stackUnsignedValue_448 = Script_GetArgInt(parameter3,2);
-  stackUnsignedValue_444 = Script_GetArgInt(parameter3,3);
-  floatValue3 = (long double)Script_GetArgReal(parameter3,4);
-  stackFloatValue_438 = (float)floatValue3;
-  floatValue3 = (long double)Script_GetArgReal(parameter3,5);
-  stackFloatValue_434 = (float)floatValue3;
-  floatValue3 = (long double)Script_GetArgReal(parameter3,6);
-  stackFloatValue_430 = (float)floatValue3;
-  stackUnsignedValue_41c = Script_GetArgInt(parameter3,7);
-  floatValue3 = (long double)Script_GetArgReal(parameter3,8);
-  stackFloatValue_42c = (float)floatValue3;
-  floatValue3 = (long double)Script_GetArgReal(parameter3,9);
-  stackFloatValue_428 = (float)floatValue3;
-  stackUnsignedValue_440 = Script_GetArgInt(parameter3,10);
-  floatValue3 = (long double)Script_GetArgReal(parameter3,0xb);
-  stackFloatValue_424 = (float)floatValue3;
-  stackUnsignedValue_43c = Script_GetArgInt(parameter3,0xc);
-  floatValue3 = (long double)Script_GetArgReal(parameter3,0xd);
-  stackFloatValue_420 = (float)floatValue3;
-  Movie_AddSubtitle(parameter2,&stackUnsignedValue_450);
-  stackArrayOfPointers_418[0] = (uint8_t *)0xe;
-  stackArrayOfPointers_418[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_418[3] = (uint8_t *)0x402c0000;
-  stackArrayOfPointers_418[4] = &globalData_00567c74;
-  unsignedPointerPointer2 = stackArrayOfPointers_418;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter1 = *unsignedPointerPointer2;
-    unsignedPointerPointer2 = unsignedPointerPointer2 + 1;
-    parameter1 = parameter1 + 1;
+  stackU_44c = Script_GetArgInt(arg3,0);
+  stackU_450 = Script_GetArgString(arg3,1,stackArr_400,0x400);
+  stackU_448 = Script_GetArgInt(arg3,2);
+  stackU_444 = Script_GetArgInt(arg3,3);
+  fVal3 = (long double)Script_GetArgReal(arg3,4);
+  stackF_438 = (float)fVal3;
+  fVal3 = (long double)Script_GetArgReal(arg3,5);
+  stackF_434 = (float)fVal3;
+  fVal3 = (long double)Script_GetArgReal(arg3,6);
+  stackF_430 = (float)fVal3;
+  stackU_41c = Script_GetArgInt(arg3,7);
+  fVal3 = (long double)Script_GetArgReal(arg3,8);
+  stackF_42c = (float)fVal3;
+  fVal3 = (long double)Script_GetArgReal(arg3,9);
+  stackF_428 = (float)fVal3;
+  stackU_440 = Script_GetArgInt(arg3,10);
+  fVal3 = (long double)Script_GetArgReal(arg3,0xb);
+  stackF_424 = (float)fVal3;
+  stackU_43c = Script_GetArgInt(arg3,0xc);
+  fVal3 = (long double)Script_GetArgReal(arg3,0xd);
+  stackF_420 = (float)fVal3;
+  Movie_AddSubtitle(arg2,&stackU_450);
+  stackPtrArr_418[0] = (uint8_t *)0xe;
+  stackPtrArr_418[2] = (uint8_t *)0x0;
+  stackPtrArr_418[3] = (uint8_t *)0x402c0000;
+  stackPtrArr_418[4] = &globalData_00567c74;
+  uPtrPtr2 = stackPtrArr_418;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg1 = *uPtrPtr2;
+    uPtrPtr2 = uPtrPtr2 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

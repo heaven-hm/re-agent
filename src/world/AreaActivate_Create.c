@@ -3,7 +3,7 @@
  *
  * Name      : AreaActivate_Create
  * Module    : world
- * Signature : void AreaActivate_Create(int32_t parameter1)
+ * Signature : void AreaActivate_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "world.h"
 
-void AreaActivate_Create(int32_t parameter1)
+void AreaActivate_Create(int32_t arg1)
 {
-  *(uint8_t *)(parameter1 + 0xb5) = 0;
-  *(uint32_t *)(parameter1 + 0xa8) = 0;
-  *(uint32_t *)(parameter1 + 0xac) = 0;
-  *(uint32_t *)(parameter1 + 0xb0) = 0;
+  *(uint8_t *)(arg1 + 0xb5) = 0;
+  *(uint32_t *)(arg1 + 0xa8) = 0;
+  *(uint32_t *)(arg1 + 0xac) = 0;
+  *(uint32_t *)(arg1 + 0xb0) = 0;
   return;
 }

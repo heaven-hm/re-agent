@@ -3,7 +3,7 @@
  *
  * Name      : ModelViewBox_Create
  * Module    : modelviewbox
- * Signature : void ModelViewBox_Create(int32_t parameter1,uint32_t parameter2)
+ * Signature : void ModelViewBox_Create(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "modelviewbox.h"
 
-void ModelViewBox_Create(int32_t parameter1,uint32_t parameter2)
+void ModelViewBox_Create(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  long double floatValue4;
-  uint32_t stackUnsignedValue_40;
-  uint32_t stackUnsignedValue_3c;
-  uint32_t stackUnsignedValue_38;
-  uint32_t stackUnsignedValue_34;
-  uint32_t stackUnsignedValue_30;
-  uint32_t stackUnsignedValue_2c;
-  uint32_t stackUnsignedValue_28;
-  uint32_t stackUnsignedValue_24;
-  uint32_t stackUnsignedValue_20;
-  uint32_t stackUnsignedValue_1c;
-  uint32_t stackUnsignedValue_18;
-  uint32_t stackUnsignedValue_14;
-  uint32_t stackUnsignedValue_10;
-  uint32_t stackUnsignedValue_c;
-  uint32_t stackUnsignedValue_8;
-  uint32_t stackUnsignedValue_4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  long double fVal4;
+  uint32_t stackU_40;
+  uint32_t stackU_3c;
+  uint32_t stackU_38;
+  uint32_t stackU_34;
+  uint32_t stackU_30;
+  uint32_t stackU_2c;
+  uint32_t stackU_28;
+  uint32_t stackU_24;
+  uint32_t stackU_20;
+  uint32_t stackU_1c;
+  uint32_t stackU_18;
+  uint32_t stackU_14;
+  uint32_t stackU_10;
+  uint32_t stackU_c;
+  uint32_t stackU_8;
+  uint32_t stackU_4;
 
-  stackUnsignedValue_40 = 0;
-  stackUnsignedValue_3c = 0;
-  stackUnsignedValue_38 = 0;
-  stackUnsignedValue_34 = 0;
-  stackUnsignedValue_30 = 0;
-  stackUnsignedValue_2c = 0;
-  unsignedValue2 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue2 & 0xffff])(parameter1,parameter2);
-  *(uint32_t *)(parameter1 + 0x28) = 300;
-  *(uint32_t *)(parameter1 + 0x2c) = 200;
-  *(uint32_t *)(parameter1 + 0x3c) = 1;
-  *(uint32_t *)(parameter1 + 0x40) = 1;
-  *(uint8_t *)(parameter1 + 0x54) = 0;
-  unsignedValue3 = World_New(0x1000);
-  integerValue1 = parameter1 + 0x60;
-  *(uint32_t *)(parameter1 + 0x58) = unsignedValue3;
-  Camera_Init(integerValue1);
-  stackUnsignedValue_28 = 0x3f800000;
-  stackUnsignedValue_24 = 0;
-  stackUnsignedValue_20 = 0;
-  stackUnsignedValue_1c = 0;
-  stackUnsignedValue_18 = 0x3f800000;
-  stackUnsignedValue_14 = 0;
-  stackUnsignedValue_10 = 0;
-  stackUnsignedValue_c = 0;
-  stackUnsignedValue_8 = 0x3f800000;
-  stackUnsignedValue_4 = 0;
-  unsignedValue3 = Screen_GetFrame(parameter1,0,0);
-  floatValue4 = (long double)fptan((long double)0.7853981852531433);
-  Camera_Set(integerValue1,&stackUnsignedValue_40,&stackUnsignedValue_28,(float)floatValue4,0x3f800000,0x43960000,unsignedValue3);
-  unsignedValue3 = Viewport_New(*(uint32_t *)(*(int32_t *)(parameter1 + 0x44) + 0x14),0,0,0x3f800000,0x3f800000,
-                       *(uint32_t *)(parameter1 + 0x58),integerValue1,0,0,0,0,0x3f800000);
-  *(uint32_t *)(parameter1 + 0x5c) = unsignedValue3;
-  TerraDrawTask_New(unsignedValue3,*(uint32_t *)(parameter1 + 0x58));
-  Viewport_SetDrawWorld(*(uint32_t *)(parameter1 + 0x5c),0);
+  stackU_40 = 0;
+  stackU_3c = 0;
+  stackU_38 = 0;
+  stackU_34 = 0;
+  stackU_30 = 0;
+  stackU_2c = 0;
+  uVal2 = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[uVal2 & 0xffff])(arg1,arg2);
+  *(uint32_t *)(arg1 + 0x28) = 300;
+  *(uint32_t *)(arg1 + 0x2c) = 200;
+  *(uint32_t *)(arg1 + 0x3c) = 1;
+  *(uint32_t *)(arg1 + 0x40) = 1;
+  *(uint8_t *)(arg1 + 0x54) = 0;
+  uVal3 = World_New(0x1000);
+  iVal1 = arg1 + 0x60;
+  *(uint32_t *)(arg1 + 0x58) = uVal3;
+  Camera_Init(iVal1);
+  stackU_28 = 0x3f800000;
+  stackU_24 = 0;
+  stackU_20 = 0;
+  stackU_1c = 0;
+  stackU_18 = 0x3f800000;
+  stackU_14 = 0;
+  stackU_10 = 0;
+  stackU_c = 0;
+  stackU_8 = 0x3f800000;
+  stackU_4 = 0;
+  uVal3 = Screen_GetFrame(arg1,0,0);
+  fVal4 = (long double)fptan((long double)0.7853981852531433);
+  Camera_Set(iVal1,&stackU_40,&stackU_28,(float)fVal4,0x3f800000,0x43960000,uVal3);
+  uVal3 = Viewport_New(*(uint32_t *)(*(int32_t *)(arg1 + 0x44) + 0x14),0,0,0x3f800000,0x3f800000,
+                       *(uint32_t *)(arg1 + 0x58),iVal1,0,0,0,0,0x3f800000);
+  *(uint32_t *)(arg1 + 0x5c) = uVal3;
+  TerraDrawTask_New(uVal3,*(uint32_t *)(arg1 + 0x58));
+  Viewport_SetDrawWorld(*(uint32_t *)(arg1 + 0x5c),0);
   return;
 }

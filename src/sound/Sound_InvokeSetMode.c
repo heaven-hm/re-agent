@@ -3,7 +3,7 @@
  *
  * Name      : Sound_InvokeSetMode
  * Module    : sound
- * Signature : void Sound_InvokeSetMode(int32_t parameter1)
+ * Signature : void Sound_InvokeSetMode(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,59 +15,59 @@
  */
 #include "sound.h"
 
-void Sound_InvokeSetMode(int32_t parameter1)
+void Sound_InvokeSetMode(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t *pointerValue5;
-  uint32_t *unsignedPointer6;
-  uint32_t *unsignedPointer7;
-  uint32_t *unsignedPointer8;
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t *ptrVal5;
+  uint32_t *uPtr6;
+  uint32_t *uPtr7;
+  uint32_t *uPtr8;
 
   if (globalData_00a5ea65 != '\0') {
     Display_SetMode(&globalData_00a5e620);
-    unsignedPointer6 = &globalData_00a5e620;
-    unsignedPointer8 = &globalData_00a5e940;
-    for (integerValue4 = 0x47; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-      *unsignedPointer8 = *unsignedPointer6;
-      unsignedPointer6 = unsignedPointer6 + 1;
-      unsignedPointer8 = unsignedPointer8 + 1;
+    uPtr6 = &globalData_00a5e620;
+    uPtr8 = &globalData_00a5e940;
+    for (iVal4 = 0x47; iVal4 != 0; iVal4 = iVal4 + -1) {
+      *uPtr8 = *uPtr6;
+      uPtr6 = uPtr6 + 1;
+      uPtr8 = uPtr8 + 1;
     }
     globalData_00a5ea65 = '\0';
   }
   Display_NextFrame();
-  unsignedPointer7 = *(uint32_t **)(parameter1 + 8);
-  if ((*unsignedPointer7 != 0) && (unsignedPointer7 != (uint32_t *)0x0)) {
+  uPtr7 = *(uint32_t **)(arg1 + 8);
+  if ((*uPtr7 != 0) && (uPtr7 != (uint32_t *)0x0)) {
     do {
-      pointerValue5 = (int32_t *)*unsignedPointer7;
-      if (pointerValue5 == (int32_t *)0x0) {
-        unsignedValue2 = 0;
+      ptrVal5 = (int32_t *)*uPtr7;
+      if (ptrVal5 == (int32_t *)0x0) {
+        uVal2 = 0;
       }
       else {
-        unsignedValue2 = -(uint32_t)(*pointerValue5 != 0) & (uint32_t)pointerValue5;
+        uVal2 = -(uint32_t)(*ptrVal5 != 0) & (uint32_t)ptrVal5;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue2;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal2;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      integerValue4 = Screen_GetDrawEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[integerValue4 * 0x180 + (uint32_t)(uint16_t)unsignedPointer7[7]] != (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[integerValue4 * 0x180 + (uint32_t)(uint16_t)unsignedPointer7[7]])(unsignedPointer7);
+      iVal4 = Screen_GetDrawEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)(uint16_t)uPtr7[7]] != (CodePointer *)0x0) {
+        (*(CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)(uint16_t)uPtr7[7]])(uPtr7);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      unsignedPointer7 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-    } while (unsignedPointer7 != (uint32_t *)0x0);
+      uPtr7 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+    } while (uPtr7 != (uint32_t *)0x0);
   }
-  integerValue4 = 0;
+  iVal4 = 0;
   if (0 < globalData_00a5ea68) {
-    pointerValue5 = &globalData_00a5e740;
+    ptrVal5 = &globalData_00a5e740;
     do {
-      integerValue1 = *pointerValue5;
-      integerValue3 = Screen_GetDrawEvent();
-      (*(CodePointer *)(&globalData_00a96ae0)[integerValue3 * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])(integerValue1);
-      integerValue4 = integerValue4 + 1;
-      pointerValue5 = pointerValue5 + 2;
-    } while (integerValue4 < globalData_00a5ea68);
+      iVal1 = *ptrVal5;
+      iVal3 = Screen_GetDrawEvent();
+      (*(CodePointer *)(&globalData_00a96ae0)[iVal3 * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])(iVal1);
+      iVal4 = iVal4 + 1;
+      ptrVal5 = ptrVal5 + 2;
+    } while (iVal4 < globalData_00a5ea68);
   }
   Display_EndFrame();
   globalData_00a5ea60 = globalData_00a5ea60 + 1;

@@ -3,7 +3,7 @@
  *
  * Name      : GlassShatter_PlaySound
  * Module    : glassshatter
- * Signature : void GlassShatter_PlaySound(uint32_t parameter1)
+ * Signature : void GlassShatter_PlaySound(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "glassshatter.h"
 
-void GlassShatter_PlaySound(uint32_t parameter1)
+void GlassShatter_PlaySound(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
+  uint32_t uVal1;
+  int32_t iVal2;
 
-  unsignedValue1 = Game_GetRandom(3);
-  integerValue2 = Random_Int(unsignedValue1);
-  unsignedValue1 = Level_GetDynamic(string_glass_crush_1_0053c880 + integerValue2 * 0x20);
-  integerValue2 = Sound_Play(unsignedValue1);
-  if (integerValue2 != 0) {
-    Sound_SetPos(integerValue2,parameter1);
+  uVal1 = Game_GetRandom(3);
+  iVal2 = Random_Int(uVal1);
+  uVal1 = Level_GetDynamic(string_glass_crush_1_0053c880 + iVal2 * 0x20);
+  iVal2 = Sound_Play(uVal1);
+  if (iVal2 != 0) {
+    Sound_SetPos(iVal2,arg1);
   }
   return;
 }

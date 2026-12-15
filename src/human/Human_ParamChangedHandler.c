@@ -3,7 +3,7 @@
  *
  * Name      : Human_ParamChangedHandler
  * Module    : human
- * Signature : void Human_ParamChangedHandler(int32_t parameter1)
+ * Signature : void Human_ParamChangedHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "human.h"
 
-void Human_ParamChangedHandler(int32_t parameter1)
+void Human_ParamChangedHandler(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  int32_t iVal1;
+  uint32_t uVal2;
 
-  integerValue1 = VirModel_Find(parameter1 + 0x100);
-  if (integerValue1 != 0) {
-    BoneDynCubeObj_SetModel(parameter1,integerValue1);
-    BoneObj_Update(parameter1 + 0x78,parameter1 + 0x68);
+  iVal1 = VirModel_Find(arg1 + 0x100);
+  if (iVal1 != 0) {
+    BoneDynCubeObj_SetModel(arg1,iVal1);
+    BoneObj_Update(arg1 + 0x78,arg1 + 0x68);
   }
-  unsignedValue2 = Game_GetWorld(parameter1,parameter1 + 0xe0,*(uint32_t *)(parameter1 + 0xa0));
-  DynCube_Move(unsignedValue2);
-  unsignedValue2 = *(uint32_t *)(parameter1 + 0xf8);
-  *(uint32_t *)(parameter1 + 0x50c) = unsignedValue2;
-  *(uint32_t *)(parameter1 + 0x508) = unsignedValue2;
-  Matrix_SetRotZ(parameter1 + 0x78,unsignedValue2);
+  uVal2 = Game_GetWorld(arg1,arg1 + 0xe0,*(uint32_t *)(arg1 + 0xa0));
+  DynCube_Move(uVal2);
+  uVal2 = *(uint32_t *)(arg1 + 0xf8);
+  *(uint32_t *)(arg1 + 0x50c) = uVal2;
+  *(uint32_t *)(arg1 + 0x508) = uVal2;
+  Matrix_SetRotZ(arg1 + 0x78,uVal2);
   return;
 }

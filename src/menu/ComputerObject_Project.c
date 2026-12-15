@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_Project
  * Module    : menu
- * Signature : void ComputerObject_Project(float *parameter1,float *parameter2,int32_t parameter3)
+ * Signature : void ComputerObject_Project(float *arg1,float *arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "menu.h"
 
-void ComputerObject_Project(float *parameter1,float *parameter2,int32_t parameter3)
+void ComputerObject_Project(float *arg1,float *arg2,int32_t arg3)
 {
-  float floatValue1;
-  float floatValue2;
-  int32_t integerValue3;
-  long double floatValue4;
+  float fVal1;
+  float fVal2;
+  int32_t iVal3;
+  long double fVal4;
 
-  integerValue3 = Display_GetMode();
-  floatValue2 = ((float)*(int32_t *)(integerValue3 + 4) * 0.5) / (parameter2[2] * *(float *)(parameter3 + 8));
-  integerValue3 = Display_GetMode();
-  *parameter1 = floatValue2 * *parameter2 + (float)*(int32_t *)(integerValue3 + 4) * 0.5;
-  floatValue4 = (long double)Display_GetAspect();
-  floatValue1 = parameter2[1];
-  integerValue3 = Display_GetMode();
-  parameter1[1] = (float)*(int32_t *)(integerValue3 + 8) * 0.5 + (float)(floatValue4 * (long double)floatValue1 * (long double)floatValue2);
+  iVal3 = Display_GetMode();
+  fVal2 = ((float)*(int32_t *)(iVal3 + 4) * 0.5) / (arg2[2] * *(float *)(arg3 + 8));
+  iVal3 = Display_GetMode();
+  *arg1 = fVal2 * *arg2 + (float)*(int32_t *)(iVal3 + 4) * 0.5;
+  fVal4 = (long double)Display_GetAspect();
+  fVal1 = arg2[1];
+  iVal3 = Display_GetMode();
+  arg1[1] = (float)*(int32_t *)(iVal3 + 8) * 0.5 + (float)(fVal4 * (long double)fVal1 * (long double)fVal2);
   return;
 }

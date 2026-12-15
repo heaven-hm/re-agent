@@ -3,7 +3,7 @@
  *
  * Name      : LightSource_Remove
  * Module    : misc
- * Signature : void LightSource_Remove(int32_t parameter1)
+ * Signature : void LightSource_Remove(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "misc.h"
 
-void LightSource_Remove(int32_t parameter1)
+void LightSource_Remove(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t *pointerValue4;
-  int32_t integerValue5;
-  int32_t *pointerValue6;
-  int32_t localValue_4;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t *ptrVal4;
+  int32_t iVal5;
+  int32_t *ptrVal6;
+  int32_t local_4;
 
-  localValue_4 = 0;
+  local_4 = 0;
   if (0 < globalData_00a83d00) {
-    pointerValue6 = globalData_00a83cfc;
+    ptrVal6 = globalData_00a83cfc;
     do {
-      pointerValue4 = (int32_t *)(*pointerValue6 * globalData_00a83d08 + globalData_00a83cf8);
-      if (*pointerValue4 == parameter1) {
+      ptrVal4 = (int32_t *)(*ptrVal6 * globalData_00a83d08 + globalData_00a83cf8);
+      if (*ptrVal4 == arg1) {
         globalData_00a83d00 = globalData_00a83d00 + -1;
-        integerValue1 = *(int32_t *)(globalData_00a83d0c + (int32_t)pointerValue4);
-        if (integerValue1 != globalData_00a83d00) {
-          integerValue2 = globalData_00a83cfc[integerValue1];
-          integerValue5 = globalData_00a83cfc[globalData_00a83d00] * globalData_00a83d08 + globalData_00a83cf8;
-          integerValue3 = *(int32_t *)(globalData_00a83d0c + integerValue5);
-          globalData_00a83cfc[integerValue1] = globalData_00a83cfc[integerValue3];
-          globalData_00a83cfc[integerValue3] = integerValue2;
-          *(int32_t *)(globalData_00a83d0c + integerValue5) = integerValue1;
+        iVal1 = *(int32_t *)(globalData_00a83d0c + (int32_t)ptrVal4);
+        if (iVal1 != globalData_00a83d00) {
+          iVal2 = globalData_00a83cfc[iVal1];
+          iVal5 = globalData_00a83cfc[globalData_00a83d00] * globalData_00a83d08 + globalData_00a83cf8;
+          iVal3 = *(int32_t *)(globalData_00a83d0c + iVal5);
+          globalData_00a83cfc[iVal1] = globalData_00a83cfc[iVal3];
+          globalData_00a83cfc[iVal3] = iVal2;
+          *(int32_t *)(globalData_00a83d0c + iVal5) = iVal1;
         }
         return;
       }
-      pointerValue6 = pointerValue6 + 1;
-      localValue_4 = localValue_4 + 1;
-    } while (localValue_4 < globalData_00a83d00);
+      ptrVal6 = ptrVal6 + 1;
+      local_4 = local_4 + 1;
+    } while (local_4 < globalData_00a83d00);
   }
   Error_Show(string_Lightsource_not_found_0054f0bc);
   do {

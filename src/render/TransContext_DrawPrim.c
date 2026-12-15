@@ -3,7 +3,7 @@
  *
  * Name      : TransContext_DrawPrim
  * Module    : render
- * Signature : void TransContext_DrawPrim(int32_t parameter1)
+ * Signature : void TransContext_DrawPrim(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "render.h"
 
-void TransContext_DrawPrim(int32_t parameter1)
+void TransContext_DrawPrim(int32_t arg1)
 {
-  TransContext_Select(parameter1 + 0x10);
+  TransContext_Select(arg1 + 0x10);
   return;
 }

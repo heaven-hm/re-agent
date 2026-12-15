@@ -17,7 +17,7 @@
 
 void SplinePathGuide_Close(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   QTaskList_Free(globalData_00a83760);
   QTaskList_Free(globalData_00a83754);
@@ -25,7 +25,7 @@ void SplinePathGuide_Close(void)
   globalData_0054ed52 = 0xff;
   TaskEvent_Free(globalData_0054ed53);
   globalData_0054ed53 = 0xff;
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ed50) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ed50) & 0xFFFFULL))));
   globalData_0054ed50 = 0x181;
   return;
 }

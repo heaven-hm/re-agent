@@ -3,7 +3,7 @@
  *
  * Name      : Game_DropToGround
  * Module    : core
- * Signature : void Game_DropToGround(uint32_t parameter1,int32_t parameter2)
+ * Signature : void Game_DropToGround(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "core.h"
 
-void Game_DropToGround(uint32_t parameter1,int32_t parameter2)
+void Game_DropToGround(uint32_t arg1,int32_t arg2)
 {
-  uint32_t unsignedValue1;
-  double localValue_80;
-  uint8_t localValue_78 [4];
-  uint32_t localValue_74;
-  uint8_t localValue_70 [24];
-  uint32_t localValue_58;
-  uint32_t localValue_54;
-  int32_t localValue_18;
+  uint32_t uVal1;
+  double local_80;
+  uint8_t local_78 [4];
+  uint32_t local_74;
+  uint8_t local_70 [24];
+  uint32_t local_58;
+  uint32_t local_54;
+  int32_t local_18;
 
-  localValue_74 = parameter1;
-  localValue_80 = -1638400.0;
-  unsignedValue1 = Game_GetEvent13(localValue_78,0xffffffff);
-  unsignedValue1 = Game_GetWorld(localValue_70,parameter2,1,&localValue_80,unsignedValue1);
-  Coll_DropPoints(unsignedValue1);
-  if (localValue_18 == 0) {
-    localValue_80 = -localValue_80;
-    unsignedValue1 = Game_GetEvent13(localValue_78,0xffffffff);
-    unsignedValue1 = Game_GetWorld(localValue_70,parameter2,1,&localValue_80,unsignedValue1);
-    Coll_DropPoints(unsignedValue1);
-    if (localValue_18 == 0) {
+  local_74 = arg1;
+  local_80 = -1638400.0;
+  uVal1 = Game_GetEvent13(local_78,0xffffffff);
+  uVal1 = Game_GetWorld(local_70,arg2,1,&local_80,uVal1);
+  Coll_DropPoints(uVal1);
+  if (local_18 == 0) {
+    local_80 = -local_80;
+    uVal1 = Game_GetEvent13(local_78,0xffffffff);
+    uVal1 = Game_GetWorld(local_70,arg2,1,&local_80,uVal1);
+    Coll_DropPoints(uVal1);
+    if (local_18 == 0) {
       return;
     }
   }
-  *(uint32_t *)(parameter2 + 0x10) = localValue_58;
-  *(uint32_t *)(parameter2 + 0x14) = localValue_54;
+  *(uint32_t *)(arg2 + 0x10) = local_58;
+  *(uint32_t *)(arg2 + 0x14) = local_54;
   return;
 }

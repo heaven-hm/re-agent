@@ -3,7 +3,7 @@
  *
  * Name      : Music_SetVolume
  * Module    : sound
- * Signature : void Music_SetVolume(float parameter1,float parameter2)
+ * Signature : void Music_SetVolume(float arg1,float arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "sound.h"
 
-void Music_SetVolume(float parameter1,float parameter2)
+void Music_SetVolume(float arg1,float arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
-  uint32_t localValue_8;
+  uint32_t uVal1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
+  uint32_t local_8;
 
-  _globalData_00543904 = parameter1;
-  _globalData_00543908 = parameter2;
-  integerValue3 = 0;
+  _globalData_00543904 = arg1;
+  _globalData_00543908 = arg2;
+  iVal3 = 0;
   if (0 < globalData_005ca150) {
-    unsignedPointer2 = &globalData_006771b8;
+    uPtr2 = &globalData_006771b8;
     do {
-      if (((unsignedPointer2[-0xd8] != 0) && (unsignedPointer2[-0xcb] != 0)) && (unsignedPointer2[-0x77] != 0)) {
-        localValue_8 = (uint32_t)(int64_t)ROUND((float)*unsignedPointer2 * parameter1 * parameter2);
-        unsignedValue1 = localValue_8;
-        localValue_8 = (uint32_t)(int64_t)ROUND((float)unsignedPointer2[-1] * parameter1 * parameter2);
-        Mixer_SetVolume(unsignedPointer2[-0xd8],unsignedPointer2 + -0x77,unsignedPointer2 + -0x28,localValue_8,unsignedValue1);
+      if (((uPtr2[-0xd8] != 0) && (uPtr2[-0xcb] != 0)) && (uPtr2[-0x77] != 0)) {
+        local_8 = (uint32_t)(int64_t)ROUND((float)*uPtr2 * arg1 * arg2);
+        uVal1 = local_8;
+        local_8 = (uint32_t)(int64_t)ROUND((float)uPtr2[-1] * arg1 * arg2);
+        Mixer_SetVolume(uPtr2[-0xd8],uPtr2 + -0x77,uPtr2 + -0x28,local_8,uVal1);
       }
-      integerValue3 = integerValue3 + 1;
-      unsignedPointer2 = unsignedPointer2 + 0xd9;
-    } while (integerValue3 < globalData_005ca150);
+      iVal3 = iVal3 + 1;
+      uPtr2 = uPtr2 + 0xd9;
+    } while (iVal3 < globalData_005ca150);
   }
   return;
 }

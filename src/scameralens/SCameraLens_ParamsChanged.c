@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_ParamsChanged
  * Module    : scameralens
- * Signature : void SCameraLens_ParamsChanged(int32_t parameter1)
+ * Signature : void SCameraLens_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,78 +15,78 @@
  */
 #include "scameralens.h"
 
-void SCameraLens_ParamsChanged(int32_t parameter1)
+void SCameraLens_ParamsChanged(int32_t arg1)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  double *doublePointer5;
-  uint32_t *unsignedPointer6;
-  uint32_t *unsignedPointer7;
-  long double floatValue8;
-  double stackDoubleValue_18;
-  double stackDoubleValue_10;
-  double stackDoubleValue_8;
+  float fVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  double *dPtr5;
+  uint32_t *uPtr6;
+  uint32_t *uPtr7;
+  long double fVal8;
+  double stackD_18;
+  double stackD_10;
+  double stackD_8;
 
-  integerValue2 = *(int32_t *)(parameter1 + 0x25d0);
-  integerValue3 = VirModel_Find(integerValue2 + 0x128);
-  if (integerValue3 != 0) {
-    RigidDynCubeObj_SetModel(parameter1,integerValue3);
+  iVal2 = *(int32_t *)(arg1 + 0x25d0);
+  iVal3 = VirModel_Find(iVal2 + 0x128);
+  if (iVal3 != 0) {
+    RigidDynCubeObj_SetModel(arg1,iVal3);
   }
-  Model_GetPoint(&stackDoubleValue_18,*(uint32_t *)(parameter1 + 0x25d0),0);
-  stackDoubleValue_18 = stackDoubleValue_18 + *(double *)(integerValue2 + 0x20);
-  stackDoubleValue_10 = stackDoubleValue_10 + *(double *)(integerValue2 + 0x28);
-  stackDoubleValue_8 = stackDoubleValue_8 + *(double *)(integerValue2 + 0x30);
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  Model_GetPoint(&stackD_18,*(uint32_t *)(arg1 + 0x25d0),0);
+  stackD_18 = stackD_18 + *(double *)(iVal2 + 0x20);
+  stackD_10 = stackD_10 + *(double *)(iVal2 + 0x28);
+  stackD_8 = stackD_8 + *(double *)(iVal2 + 0x30);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue8 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  fVal8 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
   DynCube_Move
-            (*(uint32_t *)(parameter1 + 0x68),parameter1,&stackDoubleValue_18,(float)(floatValue8 * (long double)floatValue1));
-  unsignedValue4 = DynCubeObj_GetPosition(parameter1);
-  Sector_MoveObject(*(uint32_t *)(parameter1 + 0x68),parameter1,unsignedValue4);
-  unsignedValue4 = *(uint32_t *)(integerValue2 + 0x120);
-  *(uint32_t *)(parameter1 + 0xf0) = unsignedValue4;
+            (*(uint32_t *)(arg1 + 0x68),arg1,&stackD_18,(float)(fVal8 * (long double)fVal1));
+  uVal4 = DynCubeObj_GetPosition(arg1);
+  Sector_MoveObject(*(uint32_t *)(arg1 + 0x68),arg1,uVal4);
+  uVal4 = *(uint32_t *)(iVal2 + 0x120);
+  *(uint32_t *)(arg1 + 0xf0) = uVal4;
   Matrix_SetEuler
-            ((uint32_t *)(parameter1 + 0x70),unsignedValue4,0,
-             *(float *)(integerValue2 + 0x108) + *(float *)(integerValue2 + 0x124));
-  Model_GetPoint(&stackDoubleValue_18,parameter1,1);
-  stackDoubleValue_18 = stackDoubleValue_18 + *(double *)(parameter1 + 0x20);
-  stackDoubleValue_10 = stackDoubleValue_10 + *(double *)(parameter1 + 0x28);
-  stackDoubleValue_8 = stackDoubleValue_8 + *(double *)(parameter1 + 0x30);
-  doublePointer5 = &stackDoubleValue_18;
-  unsignedPointer6 = (uint32_t *)(parameter1 + 0x110);
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer6 = *(uint32_t *)doublePointer5;
-    doublePointer5 = (double *)((int32_t)doublePointer5 + 4);
-    unsignedPointer6 = unsignedPointer6 + 1;
+            ((uint32_t *)(arg1 + 0x70),uVal4,0,
+             *(float *)(iVal2 + 0x108) + *(float *)(iVal2 + 0x124));
+  Model_GetPoint(&stackD_18,arg1,1);
+  stackD_18 = stackD_18 + *(double *)(arg1 + 0x20);
+  stackD_10 = stackD_10 + *(double *)(arg1 + 0x28);
+  stackD_8 = stackD_8 + *(double *)(arg1 + 0x30);
+  dPtr5 = &stackD_18;
+  uPtr6 = (uint32_t *)(arg1 + 0x110);
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr6 = *(uint32_t *)dPtr5;
+    dPtr5 = (double *)((int32_t)dPtr5 + 4);
+    uPtr6 = uPtr6 + 1;
   }
-  unsignedPointer6 = (uint32_t *)(parameter1 + 0x70);
-  unsignedPointer7 = (uint32_t *)(parameter1 + 0x128);
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer7 = *unsignedPointer6;
-    unsignedPointer6 = unsignedPointer6 + 1;
-    unsignedPointer7 = unsignedPointer7 + 1;
+  uPtr6 = (uint32_t *)(arg1 + 0x70);
+  uPtr7 = (uint32_t *)(arg1 + 0x128);
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr7 = *uPtr6;
+    uPtr6 = uPtr6 + 1;
+    uPtr7 = uPtr7 + 1;
   }
-  *(double *)(parameter1 + 0x150) = (double)((float)((int32_t)*(int16_t *)(integerValue2 + 0x154) / 2) * 0.017453292)
+  *(double *)(arg1 + 0x150) = (double)((float)((int32_t)*(int16_t *)(iVal2 + 0x154) / 2) * 0.017453292)
   ;
-  *(double *)(parameter1 + 0x158) = (double)((float)((int32_t)*(int16_t *)(integerValue2 + 0x156) / 2) * 0.017453292)
+  *(double *)(arg1 + 0x158) = (double)((float)((int32_t)*(int16_t *)(iVal2 + 0x156) / 2) * 0.017453292)
   ;
-  *(double *)(parameter1 + 0x160) = (double)(*(float *)(integerValue2 + 0x158) * 4096.0);
+  *(double *)(arg1 + 0x160) = (double)(*(float *)(iVal2 + 0x158) * 4096.0);
   return;
 }

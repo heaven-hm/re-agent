@@ -75,73 +75,73 @@ SINGLE_TYPES = {
 
 # ---------------------------------------------------------------- identifiers
 VARIABLE_PREFIXES = [
-    ("f10Var", "extendedValue"),
-    ("ullVar", "unsignedLongLongValue"),
-    ("llVar", "longLongValue"),
-    ("ulVar", "unsignedLongValue"),
-    ("usVar", "unsignedShortValue"),
-    ("ppuVar", "unsignedPointerPointer"),
-    ("ppdVar", "doublePointerPointer"),
-    ("ppfVar", "floatPointerPointer"),
-    ("ppbVar", "bytePointerPointer"),
-    ("ppcVar", "codePointerPointer"),
-    ("ppVar", "pointerPointer"),
-    ("pcVar", "codePointer"),
-    ("puVar", "unsignedPointer"),
-    ("pbVar", "bytePointer"),
-    ("pdVar", "doublePointer"),
-    ("pfVar", "floatPointer"),
-    ("psVar", "shortPointer"),
-    ("pVar", "pointerValue"),
-    ("iVar", "integerValue"),
-    ("uVar", "unsignedValue"),
-    ("lVar", "longValue"),
-    ("cVar", "characterValue"),
-    ("bVar", "byteValue"),
-    ("sVar", "shortValue"),
-    ("fVar", "floatValue"),
-    ("dVar", "doubleValue"),
+    ("f10Var", "extVal"),
+    ("ullVar", "u64Val"),
+    ("llVar", "i64Val"),
+    ("ulVar", "u32Val"),
+    ("usVar", "u16Val"),
+    ("ppuVar", "uPtrPtr"),
+    ("ppdVar", "dPtrPtr"),
+    ("ppfVar", "fPtrPtr"),
+    ("ppbVar", "bPtrPtr"),
+    ("ppcVar", "cPtrPtr"),
+    ("ppVar", "ptrPtr"),
+    ("pcVar", "cPtr"),
+    ("puVar", "uPtr"),
+    ("pbVar", "bPtr"),
+    ("pdVar", "dPtr"),
+    ("pfVar", "fPtr"),
+    ("psVar", "sPtr"),
+    ("pVar", "ptr"),
+    ("iVar", "iVal"),
+    ("uVar", "uVal"),
+    ("lVar", "lVal"),
+    ("cVar", "cVal"),
+    ("bVar", "bVal"),
+    ("sVar", "sVal"),
+    ("fVar", "fVal"),
+    ("dVar", "dVal"),
 ]
 
 POINTER_KINDS = {
-    "": "value",
-    "u": "unsigned",
-    "f": "float",
-    "d": "double",
-    "b": "byte",
-    "c": "code",
-    "s": "short",
-    "w": "word",
-    "l": "long",
+    "": "Val",
+    "u": "U",
+    "f": "F",
+    "d": "D",
+    "b": "B",
+    "c": "C",
+    "s": "S",
+    "w": "W",
+    "l": "L",
 }
 
 STACK_PREFIXES = [
-    ("apuStack", "stackArrayOfPointers"),
-    ("ppuStack", "stackPointerPointer"),
-    ("ppdStack", "stackDoublePointer"),
-    ("f10Stack", "stackExtendedValue"),
-    ("auStack", "stackArray"),
-    ("uStack", "stackUnsignedValue"),
-    ("iStack", "stackIntegerValue"),
-    ("dStack", "stackDoubleValue"),
-    ("fStack", "stackFloatValue"),
-    ("cStack", "stackCharacterValue"),
-    ("bStack", "stackByteValue"),
-    ("sStack", "stackShortValue"),
-    ("pcStack", "stackCodePointer"),
-    ("puStack", "stackUnsignedPointer"),
-    ("pbStack", "stackBytePointer"),
-    ("pdStack", "stackDoublePointer"),
-    ("pfStack", "stackFloatPointer"),
-    ("psStack", "stackShortPointer"),
-    ("pStack", "stackPointer"),
-    ("local", "localValue"),
+    ("apuStack", "stackPtrArr"),
+    ("ppuStack", "stackUPtrPtr"),
+    ("ppdStack", "stackDPtrPtr"),
+    ("f10Stack", "stackExt"),
+    ("auStack", "stackArr"),
+    ("uStack", "stackU"),
+    ("iStack", "stackI"),
+    ("dStack", "stackD"),
+    ("fStack", "stackF"),
+    ("cStack", "stackC"),
+    ("bStack", "stackB"),
+    ("sStack", "stackS"),
+    ("pcStack", "stackCPtr"),
+    ("puStack", "stackUPtr"),
+    ("pbStack", "stackBPtr"),
+    ("pdStack", "stackDPtr"),
+    ("pfStack", "stackFPtr"),
+    ("psStack", "stackSPtr"),
+    ("pStack", "stackPtr"),
+    ("local", "local"),
 ]
 
 REGISTER_PREFIXES = [
-    ("in_", "input"),
-    ("unaff_", "unaffected"),
-    ("extraout_", "extraOutput"),
+    ("in_", "in"),
+    ("unaff_", "unaff"),
+    ("extraout_", "extraOut"),
 ]
 
 DATA_PREFIXES = [
@@ -340,22 +340,23 @@ def expand_identifier(name: str) -> str:
     match = re.fullmatch(r"(p+)([a-z]?)Var(\d+)", name)
     if match:
         depth = len(match.group(1))
-        kind = POINTER_KINDS.get(match.group(2), "value")
-        return "pointer" * depth + kind.capitalize() + match.group(3)
+        kind = POINTER_KINDS.get(match.group(2), "Val")
+        return "ptr" * depth + kind + match.group(3)
     for prefix, full in STACK_PREFIXES:
         match = re.fullmatch(re.escape(prefix) + r"_([0-9a-fA-F]+)(.*)", name)
         if match:
             return f"{full}_{match.group(1)}{match.group(2)}"
     for prefix, full in REGISTER_PREFIXES:
         if name.startswith(prefix):
-            return full + "Register"
+            remainder = re.sub(r"[^0-9A-Za-z]", "", name[len(prefix):])
+            return full + (remainder[:1].upper() + remainder[1:] if remainder else "Reg")
     for prefix, full in DATA_PREFIXES:
         if name.startswith(prefix):
             remainder = name[len(prefix):].lstrip("_")
             return full + "_" + expand_identifier(remainder)
     match = re.fullmatch(r"param_(\d+)", name)
     if match:
-        return "parameter" + match.group(1)
+        return "arg" + match.group(1)
     if name.startswith("s_"):
         label = re.sub(r"_[0-9a-fA-F]{6,8}$", "", name[2:])
         label = re.sub(r"[^0-9A-Za-z]+", "_", label).strip("_") or "text"
@@ -534,6 +535,79 @@ def drop_forward_declaration(body: str) -> str:
     return definition + "\n" + "\n".join(lines[brace:])
 
 
+DECLARATION = re.compile(
+    r"^(?P<indent>\s+)(?P<type>[A-Za-z_][\w ]*?)(?P<pointer>\s*\*+)?"
+    r"\s+(?P<name>[A-Za-z_]\w*)(?P<array>\s*\[\d+\])?;$"
+)
+STATEMENT_WORDS = {"return", "if", "else", "while", "for", "switch", "case", "goto", "do"}
+
+
+def declaration_width(ctype: str) -> int:
+    """Size in bytes of a declared type, used to pick the widest duplicate."""
+    if "*" in ctype:
+        return 4
+    if "long double" in ctype:
+        return 10
+    if "double" in ctype:
+        return 8
+    if "float" in ctype:
+        return 4
+    match = re.search(r"(\d+)$", ctype)
+    if match:
+        return int(match.group(1)) // 8
+    return 4
+
+
+def dedupe_declarations(body: str) -> str:
+    """Keep one declaration per local name, using the widest observed type.
+
+    Ghidra prints a register pseudo-variable once per type it observes, so the
+    same name can be declared several times. C cannot redefine a local, and the
+    pseudo-variable has no storage of its own, so the widest declaration is kept
+    and the narrower ones are dropped.
+    """
+    lines = body.splitlines()
+    start = next((i for i, line in enumerate(lines) if line.strip() == "{"), None)
+    if start is None:
+        return body
+    block = []
+    index = start + 1
+    while index < len(lines):
+        match = DECLARATION.match(lines[index])
+        if match and match.group("type") not in STATEMENT_WORDS:
+            block.append((index, match))
+            index += 1
+            continue
+        if not lines[index].strip() and block:
+            index += 1
+            continue
+        break
+    if not block:
+        return body
+    widest = {}
+    for position, match in block:
+        name = match.group("name")
+        ctype = match.group("type") + (match.group("pointer") or "")
+        width = declaration_width(ctype)
+        if name not in widest or width > widest[name][0]:
+            widest[name] = (width, position, ctype)
+    kept = {}
+    for position, match in block:
+        name = match.group("name")
+        width, best_position, best_type = widest[name]
+        if position == best_position:
+            kept[position] = f"{match.group('indent')}{best_type} {name}{match.group('array') or ''};"
+    result = []
+    for position, line in enumerate(lines):
+        if position in kept:
+            result.append(kept[position])
+        elif any(position == p for p, _ in block):
+            continue
+        else:
+            result.append(line)
+    return "\n".join(result)
+
+
 def sanitize_signature(definition: str) -> str:
     signature = definition.strip().rstrip(";")
     signature = re.sub(r"\b__cdecl\b", "", signature)
@@ -559,7 +633,7 @@ def render_natives_header(prototypes: dict) -> str:
         " * Project I.G.I. (2000) - recovered function declarations.",
         " *",
         " * One entry per function recovered from the US retail v1.0 executable.",
-        " * Each address is recorded in symbols/symbols.tsv.",
+        " * Each address is recorded in symbols/names.tsv.",
         " */",
         "#ifndef IGI_NATIVES_H",
         "#define IGI_NATIVES_H",
@@ -585,7 +659,7 @@ def render_module_header(module: str, prototypes: dict) -> str:
         f" * Project I.G.I. (2000) - {module} module declarations.",
         " *",
         " * Generated from the retail executable; see src/natives.h for the",
-        " * complete declaration list and symbols/symbols.tsv for addresses.",
+        " * complete declaration list and symbols/names.tsv for addresses.",
         " */",
         f"#ifndef {guard}",
         f"#define {guard}",
@@ -654,7 +728,7 @@ def main() -> int:
 
         catalog_name = symbol["catalog_name"]
         verified_name = symbol["name"]
-        if catalog_name != verified_name:
+        if catalog_name and catalog_name != verified_name:
             body = re.sub(r"\b" + re.escape(catalog_name) + r"\b", verified_name, body)
 
         # The decompiler export may still carry an earlier name for this
@@ -665,6 +739,7 @@ def main() -> int:
 
         body = re.sub(r"\b[A-Za-z_]\w*\b", lambda match: expand_identifier(match.group(0)), body)
         body = expand_subpieces(body)
+        body = dedupe_declarations(body)
 
         definition, _, remainder = body.partition("\n")
         signature = normalize_types(sanitize_signature(definition))

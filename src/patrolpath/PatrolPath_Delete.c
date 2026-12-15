@@ -3,7 +3,7 @@
  *
  * Name      : PatrolPath_Delete
  * Module    : patrolpath
- * Signature : void PatrolPath_Delete(int32_t parameter1)
+ * Signature : void PatrolPath_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "patrolpath.h"
 
-void PatrolPath_Delete(int32_t parameter1)
+void PatrolPath_Delete(int32_t arg1)
 {
-  if (*(char *)(parameter1 + 0x30) != '\0') {
-    List_Remove(parameter1 + 0x20);
+  if (*(char *)(arg1 + 0x30) != '\0') {
+    List_Remove(arg1 + 0x20);
   }
   return;
 }

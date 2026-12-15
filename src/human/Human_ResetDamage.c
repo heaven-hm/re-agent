@@ -3,7 +3,7 @@
  *
  * Name      : Human_ResetDamage
  * Module    : human
- * Signature : void Human_ResetDamage(int32_t parameter1)
+ * Signature : void Human_ResetDamage(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "human.h"
 
-void Human_ResetDamage(int32_t parameter1)
+void Human_ResetDamage(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
 
-  integerValue2 = 0;
-  *(uint32_t *)(parameter1 + 0x254) = 0;
-  unsignedPointer3 = (uint32_t *)(parameter1 + 0x260);
+  iVal2 = 0;
+  *(uint32_t *)(arg1 + 0x254) = 0;
+  uPtr3 = (uint32_t *)(arg1 + 0x260);
   do {
-    unsignedPointer1 = (uint32_t *)HumanDamage_GetZone((uint32_t *)(parameter1 + 0x254),integerValue2);
-    *unsignedPointer3 = 0;
-    unsignedPointer3[1] = *unsignedPointer1;
-    integerValue2 = integerValue2 + 1;
-    unsignedPointer3 = unsignedPointer3 + 2;
-  } while (integerValue2 < 0x11);
+    uPtr1 = (uint32_t *)HumanDamage_GetZone((uint32_t *)(arg1 + 0x254),iVal2);
+    *uPtr3 = 0;
+    uPtr3[1] = *uPtr1;
+    iVal2 = iVal2 + 1;
+    uPtr3 = uPtr3 + 2;
+  } while (iVal2 < 0x11);
   return;
 }

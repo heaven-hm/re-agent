@@ -17,9 +17,9 @@
 
 uint32_t Unresolved_004A9CCC(void)
 {
-  uint32_t inputRegister;
+  uint32_t inEAX;
 
-  if ((inputRegister & 0x80000) == 0) {
+  if ((inEAX & 0x80000) == 0) {
     return 1;
   }
   return 7;

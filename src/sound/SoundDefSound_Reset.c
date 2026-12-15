@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_Reset
  * Module    : sound
- * Signature : void SoundDefSound_Reset(int32_t parameter1)
+ * Signature : void SoundDefSound_Reset(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "sound.h"
 
-void SoundDefSound_Reset(int32_t parameter1)
+void SoundDefSound_Reset(int32_t arg1)
 {
-  *(uint32_t *)(parameter1 + 0xb8) = 0xffffffff;
-  *(uint32_t *)(parameter1 + 0xbc) = 0xffffffff;
-  *(uint32_t *)(parameter1 + 0xc0) = 0xffffffff;
-  *(uint32_t *)(parameter1 + 0xa0) = 0;
-  *(uint32_t *)(parameter1 + 0xa8) = 0;
-  *(uint32_t *)(parameter1 + 0xb0) = 0;
-  *(uint32_t *)(parameter1 + 0x88) = 0;
-  *(uint32_t *)(parameter1 + 0x90) = 0;
-  *(uint32_t *)(parameter1 + 0x98) = 0;
-  *(uint32_t *)(parameter1 + 0xa4) = 0;
-  *(uint32_t *)(parameter1 + 0xac) = 0;
-  *(uint32_t *)(parameter1 + 0xb4) = 0;
-  *(uint32_t *)(parameter1 + 0x8c) = 0;
-  *(uint32_t *)(parameter1 + 0x94) = 0;
-  *(uint32_t *)(parameter1 + 0x9c) = 0;
-  *(uint32_t *)(parameter1 + 0xc4) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 200) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0xcc) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0xd0) = 0;
-  *(uint32_t *)(parameter1 + 0xd4) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0xd8) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x124) = 0xbf800000;
-  *(uint8_t *)(parameter1 + 0xdc) = 0;
-  *(uint8_t *)(parameter1 + 0xdd) = 0;
-  *(uint8_t *)(parameter1 + 0xdf) = 0;
-  *(uint8_t *)(parameter1 + 0xff) = 0;
-  *(uint32_t *)(parameter1 + 0x128) = 0;
-  *(uint32_t *)(parameter1 + 300) = 0;
+  *(uint32_t *)(arg1 + 0xb8) = 0xffffffff;
+  *(uint32_t *)(arg1 + 0xbc) = 0xffffffff;
+  *(uint32_t *)(arg1 + 0xc0) = 0xffffffff;
+  *(uint32_t *)(arg1 + 0xa0) = 0;
+  *(uint32_t *)(arg1 + 0xa8) = 0;
+  *(uint32_t *)(arg1 + 0xb0) = 0;
+  *(uint32_t *)(arg1 + 0x88) = 0;
+  *(uint32_t *)(arg1 + 0x90) = 0;
+  *(uint32_t *)(arg1 + 0x98) = 0;
+  *(uint32_t *)(arg1 + 0xa4) = 0;
+  *(uint32_t *)(arg1 + 0xac) = 0;
+  *(uint32_t *)(arg1 + 0xb4) = 0;
+  *(uint32_t *)(arg1 + 0x8c) = 0;
+  *(uint32_t *)(arg1 + 0x94) = 0;
+  *(uint32_t *)(arg1 + 0x9c) = 0;
+  *(uint32_t *)(arg1 + 0xc4) = 0x3f800000;
+  *(uint32_t *)(arg1 + 200) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0xcc) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0xd0) = 0;
+  *(uint32_t *)(arg1 + 0xd4) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0xd8) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x124) = 0xbf800000;
+  *(uint8_t *)(arg1 + 0xdc) = 0;
+  *(uint8_t *)(arg1 + 0xdd) = 0;
+  *(uint8_t *)(arg1 + 0xdf) = 0;
+  *(uint8_t *)(arg1 + 0xff) = 0;
+  *(uint32_t *)(arg1 + 0x128) = 0;
+  *(uint32_t *)(arg1 + 300) = 0;
   return;
 }

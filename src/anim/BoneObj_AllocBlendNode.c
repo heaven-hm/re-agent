@@ -17,13 +17,13 @@
 
 void BoneObj_AllocBlendNode(void)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
-  unsignedPointer1 = (uint32_t *)(*(int32_t *)(globalData_00a54664 + globalData_00a54668 * 4) * globalData_00a54670 + globalData_00a54660);
-  *(int32_t *)(globalData_00a54674 + (int32_t)unsignedPointer1) = globalData_00a54668;
+  uPtr1 = (uint32_t *)(*(int32_t *)(globalData_00a54664 + globalData_00a54668 * 4) * globalData_00a54670 + globalData_00a54660);
+  *(int32_t *)(globalData_00a54674 + (int32_t)uPtr1) = globalData_00a54668;
   globalData_00a54668 = globalData_00a54668 + 1;
-  *unsignedPointer1 = 0;
-  unsignedPointer1[7] = 0xffffffff;
-  unsignedPointer1[9] = 0xffffffff;
+  *uPtr1 = 0;
+  uPtr1[7] = 0xffffffff;
+  uPtr1[9] = 0xffffffff;
   return;
 }

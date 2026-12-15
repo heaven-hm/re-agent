@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Setup
  * Module    : world
- * Signature : void StationaryGun_Setup(int32_t parameter1)
+ * Signature : void StationaryGun_Setup(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "world.h"
 
-void StationaryGun_Setup(int32_t parameter1)
+void StationaryGun_Setup(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Game_GetTaskList0(parameter1);
-  QTaskList_Remove(unsignedValue1);
-  DynCube_Remove(*(uint32_t *)(parameter1 + 0x68),parameter1);
+  uVal1 = Game_GetTaskList0(arg1);
+  QTaskList_Remove(uVal1);
+  DynCube_Remove(*(uint32_t *)(arg1 + 0x68),arg1);
   return;
 }

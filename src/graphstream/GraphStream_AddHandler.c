@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_AddHandler
  * Module    : graphstream
- * Signature : void GraphStream_AddHandler(uint32_t parameter1,int32_t parameter2,int32_t parameter3)
+ * Signature : void GraphStream_AddHandler(uint32_t arg1,int32_t arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "graphstream.h"
 
-void GraphStream_AddHandler(uint32_t parameter1,int32_t parameter2,int32_t parameter3)
+void GraphStream_AddHandler(uint32_t arg1,int32_t arg2,int32_t arg3)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  int32_t *pointerValue3;
-  uint32_t *unsignedPointer4;
-  int32_t integerValue5;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  int32_t *ptrVal3;
+  uint32_t *uPtr4;
+  int32_t iVal5;
 
-  integerValue5 = GraphStream_Hash(parameter1);
-  pointerValue3 = globalData_00a76d18;
-  unsignedPointer4 = (uint32_t *)*globalData_00a774a0;
-  unsignedPointer2 = globalData_00a774a0;
+  iVal5 = GraphStream_Hash(arg1);
+  ptrVal3 = globalData_00a76d18;
+  uPtr4 = (uint32_t *)*globalData_00a774a0;
+  uPtr2 = globalData_00a774a0;
   while( true ) {
-    unsignedPointer1 = unsignedPointer4;
-    if (unsignedPointer1 == (uint32_t *)0x0) {
+    uPtr1 = uPtr4;
+    if (uPtr1 == (uint32_t *)0x0) {
       if (*globalData_00a76d18 != 0) {
-        globalData_00a76d18[2] = integerValue5;
-        pointerValue3[3] = parameter2;
-        pointerValue3[4] = parameter3;
-        List_Remove(pointerValue3);
-        pointerValue3[1] = 0;
-        *pointerValue3 = 0;
-        List_AddTail(&globalData_00a774a0,pointerValue3);
+        globalData_00a76d18[2] = iVal5;
+        ptrVal3[3] = arg2;
+        ptrVal3[4] = arg3;
+        List_Remove(ptrVal3);
+        ptrVal3[1] = 0;
+        *ptrVal3 = 0;
+        List_AddTail(&globalData_00a774a0,ptrVal3);
       }
       return;
     }
-    if (unsignedPointer2[2] == integerValue5) break;
-    unsignedPointer4 = (uint32_t *)*unsignedPointer1;
-    unsignedPointer2 = unsignedPointer1;
+    if (uPtr2[2] == iVal5) break;
+    uPtr4 = (uint32_t *)*uPtr1;
+    uPtr2 = uPtr1;
   }
-  Warning_Show(string_GraphStream_collision_in_hash_f_0054e3e8,parameter1);
+  Warning_Show(string_GraphStream_collision_in_hash_f_0054e3e8,arg1);
   return;
 }

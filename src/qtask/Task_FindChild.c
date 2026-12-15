@@ -3,7 +3,7 @@
  *
  * Name      : Task_FindChild
  * Module    : qtask
- * Signature : uint32_t * Task_FindChild(int32_t parameter1,int16_t parameter2)
+ * Signature : uint32_t * Task_FindChild(int32_t arg1,int16_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "qtask.h"
 
-uint32_t * Task_FindChild(int32_t parameter1,int16_t parameter2)
+uint32_t * Task_FindChild(int32_t arg1,int16_t arg2)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
 
-  unsignedPointer1 = *(uint32_t **)(parameter1 + 8);
-  unsignedPointer2 = (uint32_t *)**(uint32_t **)(parameter1 + 8);
+  uPtr1 = *(uint32_t **)(arg1 + 8);
+  uPtr2 = (uint32_t *)**(uint32_t **)(arg1 + 8);
   while( true ) {
-    if (unsignedPointer2 == (uint32_t *)0x0) {
+    if (uPtr2 == (uint32_t *)0x0) {
       return (uint32_t *)0x0;
     }
-    if (*(int16_t *)(unsignedPointer1 + 7) == parameter2) break;
-    unsignedPointer1 = unsignedPointer2;
-    unsignedPointer2 = (uint32_t *)*unsignedPointer2;
+    if (*(int16_t *)(uPtr1 + 7) == arg2) break;
+    uPtr1 = uPtr2;
+    uPtr2 = (uint32_t *)*uPtr2;
   }
-  return unsignedPointer1;
+  return uPtr1;
 }

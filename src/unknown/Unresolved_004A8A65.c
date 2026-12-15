@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A8A65
  * Module    : unknown
- * Signature : void Unresolved_004A8A65(uint32_t parameter1,uint32_t parameter2)
+ * Signature : void Unresolved_004A8A65(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A8A65(uint32_t parameter1,uint32_t parameter2)
+void Unresolved_004A8A65(uint32_t arg1,uint32_t arg2)
 {
-  Unresolved_004A8A91(parameter1,parameter2);
+  Unresolved_004A8A91(arg1,arg2);
   Unresolved_004A8AD0();
   Unresolved_004A892E();
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_SetWeaponAnim
  * Module    : human
- * Signature : void HumanPlayer_SetWeaponAnim(int32_t parameter1,int32_t parameter2)
+ * Signature : void HumanPlayer_SetWeaponAnim(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,119 +15,119 @@
  */
 #include "human.h"
 
-void HumanPlayer_SetWeaponAnim(int32_t parameter1,int32_t parameter2)
+void HumanPlayer_SetWeaponAnim(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  int32_t integerValue7;
-  int32_t integerValue8;
-  long double floatValue9;
-  long double floatValue10;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
-  float localValue_8;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  int32_t iVal7;
+  int32_t iVal8;
+  long double fVal9;
+  long double fVal10;
+  uint32_t local_10;
+  uint32_t local_c;
+  float local_8;
 
-  integerValue1 = *(int32_t *)(parameter1 + 0x4ec);
-  unsignedValue6 = 0;
-  unsignedValue5 = 0;
-  integerValue7 = -1;
-  integerValue8 = -1;
-  localValue_8 = 0.0;
-  localValue_10 = 0x3ecccccd;
-  localValue_c = 0x3ecccccd;
-  *(int32_t *)(parameter1 + 0xd58) = parameter2;
-  if (parameter2 == 0) {
-    *(uint32_t *)(parameter1 + 0xd5c) = 0;
-    Human_StopWeaponAnim(parameter1,0);
+  iVal1 = *(int32_t *)(arg1 + 0x4ec);
+  uVal6 = 0;
+  uVal5 = 0;
+  iVal7 = -1;
+  iVal8 = -1;
+  local_8 = 0.0;
+  local_10 = 0x3ecccccd;
+  local_c = 0x3ecccccd;
+  *(int32_t *)(arg1 + 0xd58) = arg2;
+  if (arg2 == 0) {
+    *(uint32_t *)(arg1 + 0xd5c) = 0;
+    Human_StopWeaponAnim(arg1,0);
     return;
   }
-  integerValue3 = WeaponSlots_Get(parameter1 + 0x4c4,0);
-  if (integerValue3 == 0) {
+  iVal3 = WeaponSlots_Get(arg1 + 0x4c4,0);
+  if (iVal3 == 0) {
     return;
   }
-  integerValue3 = Weapon_GetType(integerValue3);
-  switch(parameter2) {
+  iVal3 = Weapon_GetType(iVal3);
+  switch(arg2) {
   case 1:
   case 9:
-    integerValue7 = *(int32_t *)(integerValue3 + 0x67c);
-    integerValue8 = *(int32_t *)(integerValue3 + 0x694);
-    unsignedValue5 = 1;
-    unsignedValue6 = 1;
+    iVal7 = *(int32_t *)(iVal3 + 0x67c);
+    iVal8 = *(int32_t *)(iVal3 + 0x694);
+    uVal5 = 1;
+    uVal6 = 1;
     break;
   case 2:
-    integerValue7 = *(int32_t *)(integerValue3 + 0x680);
-    integerValue8 = *(int32_t *)(integerValue3 + 0x698);
-    unsignedValue5 = 1;
-    unsignedValue6 = 1;
+    iVal7 = *(int32_t *)(iVal3 + 0x680);
+    iVal8 = *(int32_t *)(iVal3 + 0x698);
+    uVal5 = 1;
+    uVal6 = 1;
     break;
   case 3:
-    integerValue7 = *(int32_t *)(integerValue3 + 0x680);
-    integerValue8 = *(int32_t *)(integerValue3 + 0x69c);
-    unsignedValue5 = 1;
-    unsignedValue6 = 1;
+    iVal7 = *(int32_t *)(iVal3 + 0x680);
+    iVal8 = *(int32_t *)(iVal3 + 0x69c);
+    uVal5 = 1;
+    uVal6 = 1;
     break;
   case 4:
-    integerValue7 = *(int32_t *)(integerValue3 + 0x67c);
-    integerValue8 = *(int32_t *)(integerValue3 + 0x6a0);
-    unsignedValue5 = 1;
-    unsignedValue6 = 1;
+    iVal7 = *(int32_t *)(iVal3 + 0x67c);
+    iVal8 = *(int32_t *)(iVal3 + 0x6a0);
+    uVal5 = 1;
+    uVal6 = 1;
     break;
   case 5:
-    integerValue7 = *(int32_t *)(integerValue3 + 0x67c);
-    integerValue8 = *(int32_t *)(integerValue3 + 0x6a4);
-    unsignedValue5 = 1;
-    unsignedValue6 = 1;
+    iVal7 = *(int32_t *)(iVal3 + 0x67c);
+    iVal8 = *(int32_t *)(iVal3 + 0x6a4);
+    uVal5 = 1;
+    uVal6 = 1;
     break;
   case 6:
-    integerValue7 = *(int32_t *)(integerValue3 + 0x684);
-    integerValue8 = *(int32_t *)(integerValue3 + 0x6a8);
-    localValue_10 = 0;
-    localValue_c = 0;
-    unsignedValue4 = Game_GetRandom();
-    floatValue9 = (long double)Random_Float(unsignedValue4);
-    floatValue10 = (long double)BoneObj_GetTicksPerFrame();
-    localValue_8 = (float)(floatValue10 * (long double)(float)(floatValue9 * (long double)0.175) * (long double)30.0);
+    iVal7 = *(int32_t *)(iVal3 + 0x684);
+    iVal8 = *(int32_t *)(iVal3 + 0x6a8);
+    local_10 = 0;
+    local_c = 0;
+    uVal4 = Game_GetRandom();
+    fVal9 = (long double)Random_Float(uVal4);
+    fVal10 = (long double)BoneObj_GetTicksPerFrame();
+    local_8 = (float)(fVal10 * (long double)(float)(fVal9 * (long double)0.175) * (long double)30.0);
     break;
   case 7:
-    integerValue7 = *(int32_t *)(integerValue3 + 0x690);
-    integerValue8 = *(int32_t *)(integerValue3 + 0x6ac);
+    iVal7 = *(int32_t *)(iVal3 + 0x690);
+    iVal8 = *(int32_t *)(iVal3 + 0x6ac);
     goto label_004139c0;
   case 8:
-    integerValue2 = *(int32_t *)(parameter1 + 0x4e8);
-    if (integerValue2 == 0) {
-      integerValue7 = *(int32_t *)(integerValue3 + 0x684);
-      integerValue8 = *(int32_t *)(integerValue3 + 0x6a8);
+    iVal2 = *(int32_t *)(arg1 + 0x4e8);
+    if (iVal2 == 0) {
+      iVal7 = *(int32_t *)(iVal3 + 0x684);
+      iVal8 = *(int32_t *)(iVal3 + 0x6a8);
     }
-    else if (integerValue2 == 1) {
-      integerValue7 = *(int32_t *)(integerValue3 + 0x688);
-      integerValue8 = *(int32_t *)(integerValue3 + 0x6a8);
+    else if (iVal2 == 1) {
+      iVal7 = *(int32_t *)(iVal3 + 0x688);
+      iVal8 = *(int32_t *)(iVal3 + 0x6a8);
     }
-    else if (integerValue2 == 2) {
-      integerValue7 = *(int32_t *)(integerValue3 + 0x68c);
-      integerValue8 = *(int32_t *)(integerValue3 + 0x6a8);
+    else if (iVal2 == 2) {
+      iVal7 = *(int32_t *)(iVal3 + 0x68c);
+      iVal8 = *(int32_t *)(iVal3 + 0x6a8);
     }
     goto label_004139c0;
   case 10:
-    integerValue7 = *(int32_t *)(integerValue3 + 0x67c);
-    integerValue8 = *(int32_t *)(integerValue3 + 0x694);
-    unsignedValue5 = 1;
-    unsignedValue6 = 1;
+    iVal7 = *(int32_t *)(iVal3 + 0x67c);
+    iVal8 = *(int32_t *)(iVal3 + 0x694);
+    uVal5 = 1;
+    uVal6 = 1;
 label_004139c0:
-    localValue_10 = 0;
-    localValue_c = 0;
+    local_10 = 0;
+    local_c = 0;
     break;
   default:
     goto switchTable_0041386d_default;
   }
-  if ((integerValue7 != -1) && (HumanPlayer_PlayAnim(parameter1,integerValue7,unsignedValue5,localValue_10), localValue_8 != 0.0)) {
-    Anim_SetTime(integerValue1 + 0x68,0,localValue_8);
+  if ((iVal7 != -1) && (HumanPlayer_PlayAnim(arg1,iVal7,uVal5,local_10), local_8 != 0.0)) {
+    Anim_SetTime(iVal1 + 0x68,0,local_8);
   }
-  if (integerValue8 != -1) {
-    Human_PlayWeaponAnim(parameter1,integerValue8,unsignedValue6,localValue_c);
+  if (iVal8 != -1) {
+    Human_PlayWeaponAnim(arg1,iVal8,uVal6,local_c);
   }
 switchTable_0041386d_default:
   return;

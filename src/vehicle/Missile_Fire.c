@@ -3,7 +3,7 @@
  *
  * Name      : Missile_Fire
  * Module    : vehicle
- * Signature : void Missile_Fire(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void Missile_Fire(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "vehicle.h"
 
-void Missile_Fire(uint32_t parameter1,uint32_t *parameter2)
+void Missile_Fire(uint32_t arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  int32_t iVal1;
+  uint32_t uVal2;
 
-  integerValue1 = parameter2[8];
-  unsignedValue2 = Level_GetDynamic(*parameter2,parameter2[1],parameter2[2],parameter2[5],
-                              *(uint32_t *)(integerValue1 + 0x660),parameter2[6],parameter2[7],
-                              *(uint32_t *)(integerValue1 + 0x6e0),integerValue1);
-  Missile_New(unsignedValue2);
+  iVal1 = arg2[8];
+  uVal2 = Level_GetDynamic(*arg2,arg2[1],arg2[2],arg2[5],
+                              *(uint32_t *)(iVal1 + 0x660),arg2[6],arg2[7],
+                              *(uint32_t *)(iVal1 + 0x6e0),iVal1);
+  Missile_New(uVal2);
   return;
 }

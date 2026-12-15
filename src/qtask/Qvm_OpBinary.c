@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpBinary
  * Module    : qtask
- * Signature : void Qvm_OpBinary(uint32_t parameter1,float parameter2,float parameter3,uint8_t *parameter4,uint8_t *parameter5,uint8_t *parameter6, int32_t parameter7,int32_t parameter8,uint8_t parameter9)
+ * Signature : void Qvm_OpBinary(uint32_t arg1,float arg2,float arg3,uint8_t *arg4,uint8_t *arg5,uint8_t *arg6, int32_t arg7,int32_t arg8,uint8_t arg9)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,107 +15,107 @@
  */
 #include "qtask.h"
 
-void Qvm_OpBinary(uint32_t parameter1,float parameter2,float parameter3,uint8_t *parameter4,uint8_t *parameter5,uint8_t *parameter6, int32_t parameter7,int32_t parameter8,uint8_t parameter9)
+void Qvm_OpBinary(uint32_t arg1,float arg2,float arg3,uint8_t *arg4,uint8_t *arg5,uint8_t *arg6, int32_t arg7,int32_t arg8,uint8_t arg9)
 {
-  uint8_t byteValue1;
-  int32_t integerValue2;
-  uint8_t *bytePointer3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  uint8_t *bytePointer7;
-  uint8_t *bytePointer8;
-  uint8_t *bytePointer9;
-  bool byteValue10;
-  uint16_t unsignedValue11;
+  uint8_t bVal1;
+  int32_t iVal2;
+  uint8_t *bPtr3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  uint8_t *bPtr7;
+  uint8_t *bPtr8;
+  uint8_t *bPtr9;
+  bool bVal10;
+  uint16_t uVal11;
   uint8_t uStack00000000;
-  int32_t *inputRegister;
+  int32_t *inStack00001028;
 
   Unresolved_004A54A0();
-  Qvm_SaveStack(inputRegister);
-  integerValue2 = Qvm_PopNumbers(inputRegister,&uStack00000000,&parameter1,&parameter3,&parameter2);
-  if (integerValue2 == 0) {
-    parameter6 = (uint8_t *)0x0;
-    integerValue2 = Qvm_PopString(inputRegister,&parameter4,&parameter7,3);
-    if (integerValue2 == 0) {
-      if (inputRegister[8] == 0) {
-        inputRegister[8] = 6;
-        inputRegister[4] = inputRegister[5];
-        Qvm_RestoreStack(inputRegister);
+  Qvm_SaveStack(inStack00001028);
+  iVal2 = Qvm_PopNumbers(inStack00001028,&uStack00000000,&arg1,&arg3,&arg2);
+  if (iVal2 == 0) {
+    arg6 = (uint8_t *)0x0;
+    iVal2 = Qvm_PopString(inStack00001028,&arg4,&arg7,3);
+    if (iVal2 == 0) {
+      if (inStack00001028[8] == 0) {
+        inStack00001028[8] = 6;
+        inStack00001028[4] = inStack00001028[5];
+        Qvm_RestoreStack(inStack00001028);
       }
     }
     else {
-      integerValue2 = Qvm_PopString(inputRegister,&parameter5,&parameter8,3);
-      if (integerValue2 != 0) {
-        integerValue4 = inputRegister[5];
-        switch(*(uint8_t *)(*inputRegister + integerValue4)) {
+      iVal2 = Qvm_PopString(inStack00001028,&arg5,&arg8,3);
+      if (iVal2 != 0) {
+        iVal4 = inStack00001028[5];
+        switch(*(uint8_t *)(*inStack00001028 + iVal4)) {
         case 0x19:
-          if ((uint32_t)(parameter7 + parameter8) < 0x1001) {
-            bytePointer3 = &parameter9;
+          if ((uint32_t)(arg7 + arg8) < 0x1001) {
+            bPtr3 = &arg9;
           }
           else {
-            bytePointer3 = (uint8_t *)Mem_Alloc(parameter7 + parameter8,4);
-            parameter6 = bytePointer3;
+            bPtr3 = (uint8_t *)Mem_Alloc(arg7 + arg8,4);
+            arg6 = bPtr3;
           }
-          unsignedValue5 = 0xffffffff;
-          bytePointer7 = parameter5;
+          uVal5 = 0xffffffff;
+          bPtr7 = arg5;
           do {
-            bytePointer9 = bytePointer7;
-            if (unsignedValue5 == 0) break;
-            unsignedValue5 = unsignedValue5 - 1;
-            bytePointer9 = bytePointer7 + 1;
-            byteValue1 = *bytePointer7;
-            bytePointer7 = bytePointer9;
-          } while (byteValue1 != 0);
-          unsignedValue5 = ~unsignedValue5;
-          bytePointer7 = bytePointer9 + -unsignedValue5;
-          bytePointer9 = bytePointer3;
-          for (unsignedValue6 = unsignedValue5 >> 2; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-            *(uint32_t *)bytePointer9 = *(uint32_t *)bytePointer7;
-            bytePointer7 = bytePointer7 + 4;
-            bytePointer9 = bytePointer9 + 4;
+            bPtr9 = bPtr7;
+            if (uVal5 == 0) break;
+            uVal5 = uVal5 - 1;
+            bPtr9 = bPtr7 + 1;
+            bVal1 = *bPtr7;
+            bPtr7 = bPtr9;
+          } while (bVal1 != 0);
+          uVal5 = ~uVal5;
+          bPtr7 = bPtr9 + -uVal5;
+          bPtr9 = bPtr3;
+          for (uVal6 = uVal5 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
+            *(uint32_t *)bPtr9 = *(uint32_t *)bPtr7;
+            bPtr7 = bPtr7 + 4;
+            bPtr9 = bPtr9 + 4;
           }
-          for (unsignedValue5 = unsignedValue5 & 3; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-            *bytePointer9 = *bytePointer7;
-            bytePointer7 = bytePointer7 + 1;
-            bytePointer9 = bytePointer9 + 1;
+          for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
+            *bPtr9 = *bPtr7;
+            bPtr7 = bPtr7 + 1;
+            bPtr9 = bPtr9 + 1;
           }
-          unsignedValue5 = 0xffffffff;
-          bytePointer7 = parameter4;
+          uVal5 = 0xffffffff;
+          bPtr7 = arg4;
           do {
-            bytePointer9 = bytePointer7;
-            if (unsignedValue5 == 0) break;
-            unsignedValue5 = unsignedValue5 - 1;
-            bytePointer9 = bytePointer7 + 1;
-            byteValue1 = *bytePointer7;
-            bytePointer7 = bytePointer9;
-          } while (byteValue1 != 0);
-          unsignedValue5 = ~unsignedValue5;
-          integerValue2 = -1;
-          bytePointer7 = bytePointer3;
+            bPtr9 = bPtr7;
+            if (uVal5 == 0) break;
+            uVal5 = uVal5 - 1;
+            bPtr9 = bPtr7 + 1;
+            bVal1 = *bPtr7;
+            bPtr7 = bPtr9;
+          } while (bVal1 != 0);
+          uVal5 = ~uVal5;
+          iVal2 = -1;
+          bPtr7 = bPtr3;
           do {
-            bytePointer8 = bytePointer7;
-            if (integerValue2 == 0) break;
-            integerValue2 = integerValue2 + -1;
-            bytePointer8 = bytePointer7 + 1;
-            byteValue1 = *bytePointer7;
-            bytePointer7 = bytePointer8;
-          } while (byteValue1 != 0);
-          bytePointer7 = bytePointer9 + -unsignedValue5;
-          bytePointer9 = bytePointer8 + -1;
-          for (unsignedValue6 = unsignedValue5 >> 2; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-            *(uint32_t *)bytePointer9 = *(uint32_t *)bytePointer7;
-            bytePointer7 = bytePointer7 + 4;
-            bytePointer9 = bytePointer9 + 4;
+            bPtr8 = bPtr7;
+            if (iVal2 == 0) break;
+            iVal2 = iVal2 + -1;
+            bPtr8 = bPtr7 + 1;
+            bVal1 = *bPtr7;
+            bPtr7 = bPtr8;
+          } while (bVal1 != 0);
+          bPtr7 = bPtr9 + -uVal5;
+          bPtr9 = bPtr8 + -1;
+          for (uVal6 = uVal5 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
+            *(uint32_t *)bPtr9 = *(uint32_t *)bPtr7;
+            bPtr7 = bPtr7 + 4;
+            bPtr9 = bPtr9 + 4;
           }
-          for (unsignedValue5 = unsignedValue5 & 3; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-            *bytePointer9 = *bytePointer7;
-            bytePointer7 = bytePointer7 + 1;
-            bytePointer9 = bytePointer9 + 1;
+          for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
+            *bPtr9 = *bPtr7;
+            bPtr7 = bPtr7 + 1;
+            bPtr9 = bPtr9 + 1;
           }
-          Qvm_PushString(inputRegister,bytePointer3,3);
-          if (parameter6 != (uint8_t *)0x0) {
-            Mem_Free(parameter6);
+          Qvm_PushString(inStack00001028,bPtr3,3);
+          if (arg6 != (uint8_t *)0x0) {
+            Mem_Free(arg6);
           }
           goto label_004be2bd;
         case 0x1a:
@@ -130,254 +130,254 @@ void Qvm_OpBinary(uint32_t parameter1,float parameter2,float parameter3,uint8_t 
         case 0x23:
           goto switchTable_004bdf96_caseD_1d;
         case 0x24:
-          bytePointer3 = parameter5;
-          bytePointer7 = parameter4;
+          bPtr3 = arg5;
+          bPtr7 = arg4;
           do {
-            byteValue1 = *bytePointer3;
-            byteValue10 = byteValue1 < *bytePointer7;
-            if (byteValue1 != *bytePointer7) {
+            bVal1 = *bPtr3;
+            bVal10 = bVal1 < *bPtr7;
+            if (bVal1 != *bPtr7) {
 label_004be2ff:
-              integerValue2 = (1 - (uint32_t)byteValue10) - (uint32_t)(byteValue10 != 0);
+              iVal2 = (1 - (uint32_t)bVal10) - (uint32_t)(bVal10 != 0);
               goto label_004be304;
             }
-            if (byteValue1 == 0) break;
-            byteValue1 = bytePointer3[1];
-            byteValue10 = byteValue1 < bytePointer7[1];
-            if (byteValue1 != bytePointer7[1]) goto label_004be2ff;
-            bytePointer3 = bytePointer3 + 2;
-            bytePointer7 = bytePointer7 + 2;
-          } while (byteValue1 != 0);
-          integerValue2 = 0;
+            if (bVal1 == 0) break;
+            bVal1 = bPtr3[1];
+            bVal10 = bVal1 < bPtr7[1];
+            if (bVal1 != bPtr7[1]) goto label_004be2ff;
+            bPtr3 = bPtr3 + 2;
+            bPtr7 = bPtr7 + 2;
+          } while (bVal1 != 0);
+          iVal2 = 0;
 label_004be304:
-          Qvm_PushInt(inputRegister,integerValue2 == 0);
-          inputRegister[5] = inputRegister[5] + 1;
+          Qvm_PushInt(inStack00001028,iVal2 == 0);
+          inStack00001028[5] = inStack00001028[5] + 1;
           return;
         case 0x25:
-          bytePointer3 = parameter5;
-          bytePointer7 = parameter4;
+          bPtr3 = arg5;
+          bPtr7 = arg4;
           do {
-            byteValue1 = *bytePointer3;
-            byteValue10 = byteValue1 < *bytePointer7;
-            if (byteValue1 != *bytePointer7) {
+            bVal1 = *bPtr3;
+            bVal10 = bVal1 < *bPtr7;
+            if (bVal1 != *bPtr7) {
 label_004be357:
-              integerValue2 = (1 - (uint32_t)byteValue10) - (uint32_t)(byteValue10 != 0);
+              iVal2 = (1 - (uint32_t)bVal10) - (uint32_t)(bVal10 != 0);
               goto label_004be35c;
             }
-            if (byteValue1 == 0) break;
-            byteValue1 = bytePointer3[1];
-            byteValue10 = byteValue1 < bytePointer7[1];
-            if (byteValue1 != bytePointer7[1]) goto label_004be357;
-            bytePointer3 = bytePointer3 + 2;
-            bytePointer7 = bytePointer7 + 2;
-          } while (byteValue1 != 0);
-          integerValue2 = 0;
+            if (bVal1 == 0) break;
+            bVal1 = bPtr3[1];
+            bVal10 = bVal1 < bPtr7[1];
+            if (bVal1 != bPtr7[1]) goto label_004be357;
+            bPtr3 = bPtr3 + 2;
+            bPtr7 = bPtr7 + 2;
+          } while (bVal1 != 0);
+          iVal2 = 0;
 label_004be35c:
-          Qvm_PushInt(inputRegister,integerValue2 != 0);
-          inputRegister[5] = inputRegister[5] + 1;
+          Qvm_PushInt(inStack00001028,iVal2 != 0);
+          inStack00001028[5] = inStack00001028[5] + 1;
           return;
         case 0x26:
-          bytePointer3 = parameter5;
-          bytePointer7 = parameter4;
+          bPtr3 = arg5;
+          bPtr7 = arg4;
           do {
-            byteValue1 = *bytePointer3;
-            byteValue10 = byteValue1 < *bytePointer7;
-            if (byteValue1 != *bytePointer7) {
+            bVal1 = *bPtr3;
+            bVal10 = bVal1 < *bPtr7;
+            if (bVal1 != *bPtr7) {
 label_004be3af:
-              integerValue2 = (1 - (uint32_t)byteValue10) - (uint32_t)(byteValue10 != 0);
+              iVal2 = (1 - (uint32_t)bVal10) - (uint32_t)(bVal10 != 0);
               goto label_004be3b4;
             }
-            if (byteValue1 == 0) break;
-            byteValue1 = bytePointer3[1];
-            byteValue10 = byteValue1 < bytePointer7[1];
-            if (byteValue1 != bytePointer7[1]) goto label_004be3af;
-            bytePointer3 = bytePointer3 + 2;
-            bytePointer7 = bytePointer7 + 2;
-          } while (byteValue1 != 0);
-          integerValue2 = 0;
+            if (bVal1 == 0) break;
+            bVal1 = bPtr3[1];
+            bVal10 = bVal1 < bPtr7[1];
+            if (bVal1 != bPtr7[1]) goto label_004be3af;
+            bPtr3 = bPtr3 + 2;
+            bPtr7 = bPtr7 + 2;
+          } while (bVal1 != 0);
+          iVal2 = 0;
 label_004be3b4:
-          Qvm_PushInt(inputRegister,integerValue2 < 0);
-          inputRegister[5] = inputRegister[5] + 1;
+          Qvm_PushInt(inStack00001028,iVal2 < 0);
+          inStack00001028[5] = inStack00001028[5] + 1;
           return;
         case 0x27:
-          bytePointer3 = parameter5;
-          bytePointer7 = parameter4;
+          bPtr3 = arg5;
+          bPtr7 = arg4;
           do {
-            byteValue1 = *bytePointer3;
-            byteValue10 = byteValue1 < *bytePointer7;
-            if (byteValue1 != *bytePointer7) {
+            bVal1 = *bPtr3;
+            bVal10 = bVal1 < *bPtr7;
+            if (bVal1 != *bPtr7) {
 label_004be407:
-              integerValue2 = (1 - (uint32_t)byteValue10) - (uint32_t)(byteValue10 != 0);
+              iVal2 = (1 - (uint32_t)bVal10) - (uint32_t)(bVal10 != 0);
               goto label_004be40c;
             }
-            if (byteValue1 == 0) break;
-            byteValue1 = bytePointer3[1];
-            byteValue10 = byteValue1 < bytePointer7[1];
-            if (byteValue1 != bytePointer7[1]) goto label_004be407;
-            bytePointer3 = bytePointer3 + 2;
-            bytePointer7 = bytePointer7 + 2;
-          } while (byteValue1 != 0);
-          integerValue2 = 0;
+            if (bVal1 == 0) break;
+            bVal1 = bPtr3[1];
+            bVal10 = bVal1 < bPtr7[1];
+            if (bVal1 != bPtr7[1]) goto label_004be407;
+            bPtr3 = bPtr3 + 2;
+            bPtr7 = bPtr7 + 2;
+          } while (bVal1 != 0);
+          iVal2 = 0;
 label_004be40c:
-          Qvm_PushInt(inputRegister,integerValue2 < 1);
-          inputRegister[5] = inputRegister[5] + 1;
+          Qvm_PushInt(inStack00001028,iVal2 < 1);
+          inStack00001028[5] = inStack00001028[5] + 1;
           return;
         case 0x28:
-          bytePointer3 = parameter5;
-          bytePointer7 = parameter4;
+          bPtr3 = arg5;
+          bPtr7 = arg4;
           do {
-            byteValue1 = *bytePointer3;
-            byteValue10 = byteValue1 < *bytePointer7;
-            if (byteValue1 != *bytePointer7) {
+            bVal1 = *bPtr3;
+            bVal10 = bVal1 < *bPtr7;
+            if (bVal1 != *bPtr7) {
 label_004be45f:
-              integerValue2 = (1 - (uint32_t)byteValue10) - (uint32_t)(byteValue10 != 0);
+              iVal2 = (1 - (uint32_t)bVal10) - (uint32_t)(bVal10 != 0);
               goto label_004be464;
             }
-            if (byteValue1 == 0) break;
-            byteValue1 = bytePointer3[1];
-            byteValue10 = byteValue1 < bytePointer7[1];
-            if (byteValue1 != bytePointer7[1]) goto label_004be45f;
-            bytePointer3 = bytePointer3 + 2;
-            bytePointer7 = bytePointer7 + 2;
-          } while (byteValue1 != 0);
-          integerValue2 = 0;
+            if (bVal1 == 0) break;
+            bVal1 = bPtr3[1];
+            bVal10 = bVal1 < bPtr7[1];
+            if (bVal1 != bPtr7[1]) goto label_004be45f;
+            bPtr3 = bPtr3 + 2;
+            bPtr7 = bPtr7 + 2;
+          } while (bVal1 != 0);
+          iVal2 = 0;
 label_004be464:
-          Qvm_PushInt(inputRegister,0 < integerValue2);
-          inputRegister[5] = inputRegister[5] + 1;
+          Qvm_PushInt(inStack00001028,0 < iVal2);
+          inStack00001028[5] = inStack00001028[5] + 1;
           return;
         case 0x29:
-          bytePointer3 = parameter5;
-          bytePointer7 = parameter4;
+          bPtr3 = arg5;
+          bPtr7 = arg4;
           do {
-            byteValue1 = *bytePointer3;
-            byteValue10 = byteValue1 < *bytePointer7;
-            if (byteValue1 != *bytePointer7) {
+            bVal1 = *bPtr3;
+            bVal10 = bVal1 < *bPtr7;
+            if (bVal1 != *bPtr7) {
 label_004be4b7:
-              integerValue2 = (1 - (uint32_t)byteValue10) - (uint32_t)(byteValue10 != 0);
+              iVal2 = (1 - (uint32_t)bVal10) - (uint32_t)(bVal10 != 0);
               goto label_004be4bc;
             }
-            if (byteValue1 == 0) break;
-            byteValue1 = bytePointer3[1];
-            byteValue10 = byteValue1 < bytePointer7[1];
-            if (byteValue1 != bytePointer7[1]) goto label_004be4b7;
-            bytePointer3 = bytePointer3 + 2;
-            bytePointer7 = bytePointer7 + 2;
-          } while (byteValue1 != 0);
-          integerValue2 = 0;
+            if (bVal1 == 0) break;
+            bVal1 = bPtr3[1];
+            bVal10 = bVal1 < bPtr7[1];
+            if (bVal1 != bPtr7[1]) goto label_004be4b7;
+            bPtr3 = bPtr3 + 2;
+            bPtr7 = bPtr7 + 2;
+          } while (bVal1 != 0);
+          iVal2 = 0;
 label_004be4bc:
-          Qvm_PushInt(inputRegister,-1 < integerValue2);
-          inputRegister[5] = inputRegister[5] + 1;
+          Qvm_PushInt(inStack00001028,-1 < iVal2);
+          inStack00001028[5] = inStack00001028[5] + 1;
           return;
         default:
-          inputRegister[4] = integerValue4;
-          inputRegister[8] = 3;
-          inputRegister[5] = inputRegister[5] + 1;
+          inStack00001028[4] = iVal4;
+          inStack00001028[8] = 3;
+          inStack00001028[5] = inStack00001028[5] + 1;
           return;
         }
       }
-      if (inputRegister[8] == 0) {
-        inputRegister[8] = 6;
-        inputRegister[4] = inputRegister[5];
-        Qvm_RestoreStack(inputRegister);
+      if (inStack00001028[8] == 0) {
+        inStack00001028[8] = 6;
+        inStack00001028[4] = inStack00001028[5];
+        Qvm_RestoreStack(inStack00001028);
       }
     }
     goto label_004be2bd;
   }
-  integerValue4 = inputRegister[5];
-  if (integerValue2 == 1) {
-    switch(*(uint8_t *)(*inputRegister + integerValue4)) {
+  iVal4 = inStack00001028[5];
+  if (iVal2 == 1) {
+    switch(*(uint8_t *)(*inStack00001028 + iVal4)) {
     case 0x19:
-      Qvm_PushInt(inputRegister,_uStack00000000 + parameter1);
-      inputRegister[5] = inputRegister[5] + 1;
+      Qvm_PushInt(inStack00001028,_uStack00000000 + arg1);
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     case 0x1a:
-      Qvm_PushInt(inputRegister,parameter1 - _uStack00000000);
-      inputRegister[5] = inputRegister[5] + 1;
+      Qvm_PushInt(inStack00001028,arg1 - _uStack00000000);
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     case 0x1b:
-      Qvm_PushInt(inputRegister,_uStack00000000 * parameter1);
-      inputRegister[5] = inputRegister[5] + 1;
+      Qvm_PushInt(inStack00001028,_uStack00000000 * arg1);
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     case 0x1c:
-      Qvm_PushInt(inputRegister,(int32_t)parameter1 / (int32_t)_uStack00000000);
-      inputRegister[5] = inputRegister[5] + 1;
+      Qvm_PushInt(inStack00001028,(int32_t)arg1 / (int32_t)_uStack00000000);
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     case 0x1d:
-      Qvm_PushInt(inputRegister,parameter1 << ((uint8_t)_uStack00000000 & 0x1f));
-      inputRegister[5] = inputRegister[5] + 1;
+      Qvm_PushInt(inStack00001028,arg1 << ((uint8_t)_uStack00000000 & 0x1f));
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     case 0x1e:
-      Qvm_PushInt(inputRegister,(int32_t)parameter1 >> ((uint8_t)_uStack00000000 & 0x1f));
-      inputRegister[5] = inputRegister[5] + 1;
+      Qvm_PushInt(inStack00001028,(int32_t)arg1 >> ((uint8_t)_uStack00000000 & 0x1f));
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     case 0x1f:
-      Qvm_PushInt(inputRegister,_uStack00000000 & parameter1);
-      inputRegister[5] = inputRegister[5] + 1;
+      Qvm_PushInt(inStack00001028,_uStack00000000 & arg1);
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     case 0x20:
-      Qvm_PushInt(inputRegister,_uStack00000000 | parameter1);
-      inputRegister[5] = inputRegister[5] + 1;
+      Qvm_PushInt(inStack00001028,_uStack00000000 | arg1);
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     case 0x21:
-      Qvm_PushInt(inputRegister,_uStack00000000 ^ parameter1);
-      inputRegister[5] = inputRegister[5] + 1;
+      Qvm_PushInt(inStack00001028,_uStack00000000 ^ arg1);
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     case 0x22:
-      if ((parameter1 != 0) && (_uStack00000000 != 0)) goto label_004bde15;
+      if ((arg1 != 0) && (_uStack00000000 != 0)) goto label_004bde15;
       goto label_004be07c;
     case 0x23:
-      if ((parameter1 == 0) && (_uStack00000000 == 0)) {
-        Qvm_PushInt(inputRegister,0);
-        inputRegister[5] = inputRegister[5] + 1;
+      if ((arg1 == 0) && (_uStack00000000 == 0)) {
+        Qvm_PushInt(inStack00001028,0);
+        inStack00001028[5] = inStack00001028[5] + 1;
         return;
       }
       goto label_004be0da;
     case 0x24:
-      Qvm_PushInt(inputRegister,parameter1 == _uStack00000000);
-      inputRegister[5] = inputRegister[5] + 1;
+      Qvm_PushInt(inStack00001028,arg1 == _uStack00000000);
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     case 0x25:
-      Qvm_PushInt(inputRegister,parameter1 != _uStack00000000);
-      inputRegister[5] = inputRegister[5] + 1;
+      Qvm_PushInt(inStack00001028,arg1 != _uStack00000000);
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     case 0x26:
-      Qvm_PushInt(inputRegister,(int32_t)parameter1 < (int32_t)_uStack00000000);
-      inputRegister[5] = inputRegister[5] + 1;
+      Qvm_PushInt(inStack00001028,(int32_t)arg1 < (int32_t)_uStack00000000);
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     case 0x27:
-      Qvm_PushInt(inputRegister,(int32_t)parameter1 <= (int32_t)_uStack00000000);
-      inputRegister[5] = inputRegister[5] + 1;
+      Qvm_PushInt(inStack00001028,(int32_t)arg1 <= (int32_t)_uStack00000000);
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     case 0x28:
-      Qvm_PushInt(inputRegister,(int32_t)_uStack00000000 < (int32_t)parameter1);
-      inputRegister[5] = inputRegister[5] + 1;
+      Qvm_PushInt(inStack00001028,(int32_t)_uStack00000000 < (int32_t)arg1);
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     case 0x29:
-      Qvm_PushInt(inputRegister,(int32_t)_uStack00000000 <= (int32_t)parameter1);
-      inputRegister[5] = inputRegister[5] + 1;
+      Qvm_PushInt(inStack00001028,(int32_t)_uStack00000000 <= (int32_t)arg1);
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     default:
-      inputRegister[8] = 3;
-      inputRegister[4] = integerValue4;
-      Qvm_RestoreStack(inputRegister);
+      inStack00001028[8] = 3;
+      inStack00001028[4] = iVal4;
+      Qvm_RestoreStack(inStack00001028);
     }
     goto label_004be2bd;
   }
-  switch(*(uint8_t *)(*inputRegister + integerValue4)) {
+  switch(*(uint8_t *)(*inStack00001028 + iVal4)) {
   case 0x19:
-    Qvm_PushFloat(inputRegister,parameter3 + parameter2);
-    inputRegister[5] = inputRegister[5] + 1;
+    Qvm_PushFloat(inStack00001028,arg3 + arg2);
+    inStack00001028[5] = inStack00001028[5] + 1;
     return;
   case 0x1a:
-    Qvm_PushFloat(inputRegister,parameter2 - parameter3);
-    inputRegister[5] = inputRegister[5] + 1;
+    Qvm_PushFloat(inStack00001028,arg2 - arg3);
+    inStack00001028[5] = inStack00001028[5] + 1;
     return;
   case 0x1b:
-    Qvm_PushFloat(inputRegister,parameter3 * parameter2);
-    inputRegister[5] = inputRegister[5] + 1;
+    Qvm_PushFloat(inStack00001028,arg3 * arg2);
+    inStack00001028[5] = inStack00001028[5] + 1;
     return;
   case 0x1c:
-    Qvm_PushFloat(inputRegister,parameter2 / parameter3);
-    inputRegister[5] = inputRegister[5] + 1;
+    Qvm_PushFloat(inStack00001028,arg2 / arg3);
+    inStack00001028[5] = inStack00001028[5] + 1;
     return;
   case 0x1d:
   case 0x1e:
@@ -386,69 +386,69 @@ label_004be4bc:
   case 0x21:
     goto switchTable_004bdf96_caseD_1d;
   case 0x22:
-    if ((parameter2 != 0.0) && (parameter3 != 0.0)) {
-      Qvm_PushInt(inputRegister,1);
-      inputRegister[5] = inputRegister[5] + 1;
+    if ((arg2 != 0.0) && (arg3 != 0.0)) {
+      Qvm_PushInt(inStack00001028,1);
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     }
     goto label_004be07c;
   case 0x23:
-    if ((parameter2 == 0.0) && (parameter3 == 0.0)) {
-      Qvm_PushInt(inputRegister,0);
-      inputRegister[5] = inputRegister[5] + 1;
+    if ((arg2 == 0.0) && (arg3 == 0.0)) {
+      Qvm_PushInt(inStack00001028,0);
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     }
 label_004be0da:
-    Qvm_PushInt(inputRegister,1);
-    inputRegister[5] = inputRegister[5] + 1;
+    Qvm_PushInt(inStack00001028,1);
+    inStack00001028[5] = inStack00001028[5] + 1;
     return;
   case 0x24:
-    if (parameter2 != parameter3) goto label_004be07c;
+    if (arg2 != arg3) goto label_004be07c;
     goto label_004bde15;
   case 0x25:
-    unsignedValue11 = (uint16_t)(parameter2 == parameter3) << 0xe;
+    uVal11 = (uint16_t)(arg2 == arg3) << 0xe;
     break;
   case 0x26:
-    unsignedValue11 = (uint16_t)(parameter2 < parameter3) << 8;
+    uVal11 = (uint16_t)(arg2 < arg3) << 8;
     goto label_004be13e;
   case 0x27:
-    unsignedValue11 = (uint16_t)(parameter2 < parameter3) << 8 | (uint16_t)(parameter2 == parameter3) << 0xe;
+    uVal11 = (uint16_t)(arg2 < arg3) << 8 | (uint16_t)(arg2 == arg3) << 0xe;
 label_004be13e:
-    if (unsignedValue11 != 0) goto label_004bde15;
+    if (uVal11 != 0) goto label_004bde15;
     goto label_004be07c;
   case 0x28:
-    unsignedValue11 = (uint16_t)(parameter2 < parameter3) << 8 | (uint16_t)(parameter2 == parameter3) << 0xe;
+    uVal11 = (uint16_t)(arg2 < arg3) << 8 | (uint16_t)(arg2 == arg3) << 0xe;
     break;
   case 0x29:
-    if (parameter2 < parameter3) {
-      Qvm_PushInt(inputRegister,0);
-      inputRegister[5] = inputRegister[5] + 1;
+    if (arg2 < arg3) {
+      Qvm_PushInt(inStack00001028,0);
+      inStack00001028[5] = inStack00001028[5] + 1;
       return;
     }
-    Qvm_PushInt(inputRegister,1);
-    inputRegister[5] = inputRegister[5] + 1;
+    Qvm_PushInt(inStack00001028,1);
+    inStack00001028[5] = inStack00001028[5] + 1;
     return;
   default:
-    inputRegister[8] = 3;
-    inputRegister[4] = integerValue4;
-    Qvm_RestoreStack(inputRegister);
+    inStack00001028[8] = 3;
+    inStack00001028[4] = iVal4;
+    Qvm_RestoreStack(inStack00001028);
     goto label_004be2bd;
   }
-  if (unsignedValue11 == 0) {
+  if (uVal11 == 0) {
 label_004bde15:
-    Qvm_PushInt(inputRegister,1);
-    inputRegister[5] = inputRegister[5] + 1;
+    Qvm_PushInt(inStack00001028,1);
+    inStack00001028[5] = inStack00001028[5] + 1;
     return;
   }
 label_004be07c:
-  Qvm_PushInt(inputRegister,0);
-  inputRegister[5] = inputRegister[5] + 1;
+  Qvm_PushInt(inStack00001028,0);
+  inStack00001028[5] = inStack00001028[5] + 1;
   return;
 switchTable_004bdf96_caseD_1d:
-  inputRegister[8] = 6;
-  inputRegister[4] = integerValue4;
-  Qvm_RestoreStack(inputRegister);
+  inStack00001028[8] = 6;
+  inStack00001028[4] = iVal4;
+  Qvm_RestoreStack(inStack00001028);
 label_004be2bd:
-  inputRegister[5] = inputRegister[5] + 1;
+  inStack00001028[5] = inStack00001028[5] + 1;
   return;
 }

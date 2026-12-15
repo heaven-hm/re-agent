@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGroup_Find
  * Module    : sound
- * Signature : void SoundDefGroup_Find(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void SoundDefGroup_Find(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,62 +15,62 @@
  */
 #include "sound.h"
 
-void SoundDefGroup_Find(int32_t parameter1,uint32_t *parameter2)
+void SoundDefGroup_Find(int32_t arg1,uint32_t *arg2)
 {
-  uint8_t byteValue1;
-  int32_t *pointerValue2;
-  uint8_t *bytePointer3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  uint8_t *bytePointer6;
-  uint32_t *unsignedPointer7;
-  bool byteValue8;
+  uint8_t bVal1;
+  int32_t *ptrVal2;
+  uint8_t *bPtr3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  uint8_t *bPtr6;
+  uint32_t *uPtr7;
+  bool bVal8;
 
-  if (parameter2[1] == 0) {
-    bytePointer3 = (uint8_t *)*parameter2;
-    bytePointer6 = (uint8_t *)(parameter1 + 0x22);
+  if (arg2[1] == 0) {
+    bPtr3 = (uint8_t *)*arg2;
+    bPtr6 = (uint8_t *)(arg1 + 0x22);
     do {
-      byteValue1 = *bytePointer3;
-      byteValue8 = byteValue1 < *bytePointer6;
-      if (byteValue1 != *bytePointer6) {
+      bVal1 = *bPtr3;
+      bVal8 = bVal1 < *bPtr6;
+      if (bVal1 != *bPtr6) {
 label_004eb6b5:
-        integerValue4 = (1 - (uint32_t)byteValue8) - (uint32_t)(byteValue8 != 0);
+        iVal4 = (1 - (uint32_t)bVal8) - (uint32_t)(bVal8 != 0);
         goto label_004eb6ba;
       }
-      if (byteValue1 == 0) break;
-      byteValue1 = bytePointer3[1];
-      byteValue8 = byteValue1 < bytePointer6[1];
-      if (byteValue1 != bytePointer6[1]) goto label_004eb6b5;
-      bytePointer3 = bytePointer3 + 2;
-      bytePointer6 = bytePointer6 + 2;
-    } while (byteValue1 != 0);
-    integerValue4 = 0;
+      if (bVal1 == 0) break;
+      bVal1 = bPtr3[1];
+      bVal8 = bVal1 < bPtr6[1];
+      if (bVal1 != bPtr6[1]) goto label_004eb6b5;
+      bPtr3 = bPtr3 + 2;
+      bPtr6 = bPtr6 + 2;
+    } while (bVal1 != 0);
+    iVal4 = 0;
 label_004eb6ba:
-    if (integerValue4 == 0) {
-      parameter2[1] = parameter1;
+    if (iVal4 == 0) {
+      arg2[1] = arg1;
       return;
     }
-    unsignedPointer7 = *(uint32_t **)(parameter1 + 8);
-    if ((*unsignedPointer7 != 0) && (unsignedPointer7 != (uint32_t *)0x0)) {
+    uPtr7 = *(uint32_t **)(arg1 + 8);
+    if ((*uPtr7 != 0) && (uPtr7 != (uint32_t *)0x0)) {
       do {
-        pointerValue2 = (int32_t *)*unsignedPointer7;
-        if (pointerValue2 == (int32_t *)0x0) {
-          unsignedValue5 = 0;
+        ptrVal2 = (int32_t *)*uPtr7;
+        if (ptrVal2 == (int32_t *)0x0) {
+          uVal5 = 0;
         }
         else {
-          unsignedValue5 = -(uint32_t)(*pointerValue2 != 0) & (uint32_t)pointerValue2;
+          uVal5 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
         }
-        (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue5;
+        (&globalData_00afa6e0)[globalData_00afa7e0] = uVal5;
         globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        unsignedValue5 = Sound_GetFindEvent();
-        if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer7[7]] != (CodePointer *)0x0
+        uVal5 = Sound_GetFindEvent();
+        if ((CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr7[7]] != (CodePointer *)0x0
            ) {
-          (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer7[7]])
-                    (unsignedPointer7,parameter2);
+          (*(CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr7[7]])
+                    (uPtr7,arg2);
         }
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-        unsignedPointer7 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-      } while (unsignedPointer7 != (uint32_t *)0x0);
+        uPtr7 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      } while (uPtr7 != (uint32_t *)0x0);
     }
   }
   return;

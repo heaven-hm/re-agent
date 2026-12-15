@@ -17,11 +17,11 @@
 
 void BoneDynCubeObj_OpenD3D(void)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
   BoneDynCubeObj_Init();
-  unsignedValue1 = QCube_GetNearClipEvent(BoneDynCubeObj_NearZHandler);
-  unsignedValue1 = BoneDynCubeObj_GetType(unsignedValue1);
-  QTask_RemoveEventCallback(unsignedValue1);
+  uVal1 = QCube_GetNearClipEvent(BoneDynCubeObj_NearZHandler);
+  uVal1 = BoneDynCubeObj_GetType(uVal1);
+  QTask_RemoveEventCallback(uVal1);
   return;
 }

@@ -17,29 +17,31 @@
 
 void CarAI_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  uint8_t localValue_84 [32];
-  uint8_t localValue_64 [4];
-  uint8_t localValue_60 [4];
-  uint8_t localValue_5c [92];
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint8_t local_84 [32];
+  uint8_t local_64 [4];
+  uint8_t local_60 [4];
+  uint8_t local_5c [92];
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_New(string_CarAI_0053ba90,0x84,unsignedValue1);
-  globalData_0053ba50 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,CarAI_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053ba50) & 0xFFFFULL))),1,CarAI_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053ba50) & 0xFFFFULL))),2,Task_Nothing);
-  unsignedValue1 = Param_GetTableEvent(CarAI_GetParams);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053ba50) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(CarAI_Changed);
-  QTask_RemoveEventCallback(globalData_0053ba50,unsignedValue1);
+  uVal1 = Task_GetRootType(0,0);
+  uVal1 = TaskType_New(string_CarAI_0053ba90,0x84,uVal1);
+  globalData_0053ba50 = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,0,CarAI_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053ba50) & 0xFFFFULL))),1,CarAI_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053ba50) & 0xFFFFULL))),2,Task_Nothing);
+  uVal1 = Param_GetTableEvent(CarAI_GetParams);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053ba50) & 0xFFFFULL))),uVal1);
+  uVal1 = Param_GetChangedEvent(CarAI_Changed);
+  QTask_RemoveEventCallback(globalData_0053ba50,uVal1);
   globalData_0057bc74 = ParamTable_New(3);
-  unsignedValue1 = Param_Int32(7,0);
-  ParamTable_Add(globalData_0057bc74,localValue_84,localValue_5c,unsignedValue1);
-  unsignedValue1 = Param_Int32(7,0);
-  ParamTable_Add(globalData_0057bc74,localValue_84,localValue_64,unsignedValue1);
-  unsignedValue1 = Param_Int32(7,0);
-  ParamTable_Add(globalData_0057bc74,localValue_84,localValue_60,unsignedValue1);
+  uVal1 = Param_Int32(7,0);
+  ParamTable_Add(globalData_0057bc74,local_84,local_5c,uVal1);
+  uVal1 = Param_Int32(7,0);
+  ParamTable_Add(globalData_0057bc74,local_84,local_64,uVal1);
+  uVal1 = Param_Int32(7,0);
+  ParamTable_Add(globalData_0057bc74,local_84,local_60,uVal1);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_NewOrientationSource
  * Module    : anim
- * Signature : uint32_t BoneObj_NewOrientationSource(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : uint32_t BoneObj_NewOrientationSource(uint32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_NewOrientationSource(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+uint32_t BoneObj_NewOrientationSource(uint32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
+  uint32_t uVal1;
+  uint32_t uVal2;
 
-  unsignedValue1 = BoneObj_AllocBlendSource();
-  unsignedValue2 = BoneObj_AllocOrientation();
-  BoneObj_SetOrientation(unsignedValue2,parameter1,parameter2,parameter3);
-  BoneObj_SetBlendSource(unsignedValue1,0,BoneObj_GetOrientationCB,0,BoneObj_FreeOrientation,unsignedValue2);
-  return unsignedValue1;
+  uVal1 = BoneObj_AllocBlendSource();
+  uVal2 = BoneObj_AllocOrientation();
+  BoneObj_SetOrientation(uVal2,arg1,arg2,arg3);
+  BoneObj_SetBlendSource(uVal1,0,BoneObj_GetOrientationCB,0,BoneObj_FreeOrientation,uVal2);
+  return uVal1;
 }

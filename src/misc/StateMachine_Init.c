@@ -3,7 +3,7 @@
  *
  * Name      : StateMachine_Init
  * Module    : misc
- * Signature : void StateMachine_Init(uint32_t *parameter1,uint32_t parameter2,int32_t parameter3,int32_t parameter4, uint32_t parameter5,uint32_t parameter6)
+ * Signature : void StateMachine_Init(uint32_t *arg1,uint32_t arg2,int32_t arg3,int32_t arg4, uint32_t arg5,uint32_t arg6)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "misc.h"
 
-void StateMachine_Init(uint32_t *parameter1,uint32_t parameter2,int32_t parameter3,int32_t parameter4, uint32_t parameter5,uint32_t parameter6)
+void StateMachine_Init(uint32_t *arg1,uint32_t arg2,int32_t arg3,int32_t arg4, uint32_t arg5,uint32_t arg6)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
+  int32_t iVal1;
+  uint32_t *uPtr2;
 
-  *parameter1 = parameter2;
-  parameter1[1] = parameter3;
-  parameter1[2] = 0;
-  parameter1[3] = 0xffffffff;
-  parameter1[4] = parameter4;
-  parameter1[5] = *(uint32_t *)(parameter3 + parameter4 * 4);
-  parameter1[6] = parameter5;
-  parameter1[8] = parameter6;
-  parameter1[7] = 0xffffffff;
-  unsignedPointer2 = parameter1 + 9;
-  for (integerValue1 = 10; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = 0;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  *arg1 = arg2;
+  arg1[1] = arg3;
+  arg1[2] = 0;
+  arg1[3] = 0xffffffff;
+  arg1[4] = arg4;
+  arg1[5] = *(uint32_t *)(arg3 + arg4 * 4);
+  arg1[6] = arg5;
+  arg1[8] = arg6;
+  arg1[7] = 0xffffffff;
+  uPtr2 = arg1 + 9;
+  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = 0;
+    uPtr2 = uPtr2 + 1;
   }
   return;
 }

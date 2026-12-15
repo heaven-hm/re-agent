@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayerInput_LoadParameters
  * Module    : human
- * Signature : void HumanPlayerInput_LoadParameters(int32_t parameter1)
+ * Signature : void HumanPlayerInput_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "human.h"
 
-void HumanPlayerInput_LoadParameters(int32_t parameter1)
+void HumanPlayerInput_LoadParameters(int32_t arg1)
 {
-  int32_t integerValue1;
-  char characterValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  uint32_t *unsignedPointer6;
-  uint32_t *unsignedPointer7;
-  long double floatValue8;
-  uint32_t stackUnsignedValue_b0;
-  uint32_t *stackUnsignedPointer_ac;
+  int32_t iVal1;
+  char cVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  uint32_t *uPtr6;
+  uint32_t *uPtr7;
+  long double fVal8;
+  uint32_t stackU_b0;
+  uint32_t *stackUPtr_ac;
   int64_t lStack_a8;
-  uint32_t stackArray_a0 [40];
+  uint32_t stackArr_a0 [40];
 
-  integerValue1 = *(int32_t *)(parameter1 + 0x14);
-  if (((*(char *)(parameter1 + 0x81) == '\0') || (*(int32_t *)(parameter1 + 400) == 0)) ||
-     (integerValue5 = *(int32_t *)(parameter1 + 0x18c), *(int32_t *)(parameter1 + 400) <= integerValue5)) {
-    Input_SamplePlayerFrame(stackArray_a0,parameter1);
-    if ((*(char *)(parameter1 + 0x80) != '\0') && (*(int32_t *)(parameter1 + 0x18c) < 9000)) {
-      unsignedPointer6 = stackArray_a0;
-      unsignedPointer7 = (uint32_t *)(*(int32_t *)(parameter1 + 0x18c) * 0xa0 + *(int32_t *)(parameter1 + 0x188));
-      for (integerValue5 = 0x28; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-        *unsignedPointer7 = *unsignedPointer6;
-        unsignedPointer6 = unsignedPointer6 + 1;
-        unsignedPointer7 = unsignedPointer7 + 1;
+  iVal1 = *(int32_t *)(arg1 + 0x14);
+  if (((*(char *)(arg1 + 0x81) == '\0') || (*(int32_t *)(arg1 + 400) == 0)) ||
+     (iVal5 = *(int32_t *)(arg1 + 0x18c), *(int32_t *)(arg1 + 400) <= iVal5)) {
+    Input_SamplePlayerFrame(stackArr_a0,arg1);
+    if ((*(char *)(arg1 + 0x80) != '\0') && (*(int32_t *)(arg1 + 0x18c) < 9000)) {
+      uPtr6 = stackArr_a0;
+      uPtr7 = (uint32_t *)(*(int32_t *)(arg1 + 0x18c) * 0xa0 + *(int32_t *)(arg1 + 0x188));
+      for (iVal5 = 0x28; iVal5 != 0; iVal5 = iVal5 + -1) {
+        *uPtr7 = *uPtr6;
+        uPtr6 = uPtr6 + 1;
+        uPtr7 = uPtr7 + 1;
       }
-      *(int32_t *)(parameter1 + 0x18c) = *(int32_t *)(parameter1 + 0x18c) + 1;
-      *(int32_t *)(parameter1 + 400) = *(int32_t *)(parameter1 + 400) + 1;
+      *(int32_t *)(arg1 + 0x18c) = *(int32_t *)(arg1 + 0x18c) + 1;
+      *(int32_t *)(arg1 + 400) = *(int32_t *)(arg1 + 400) + 1;
     }
   }
   else {
-    unsignedPointer6 = (uint32_t *)(integerValue5 * 0xa0 + *(int32_t *)(parameter1 + 0x184));
-    unsignedPointer7 = stackArray_a0;
-    for (integerValue4 = 0x28; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-      *unsignedPointer7 = *unsignedPointer6;
-      unsignedPointer6 = unsignedPointer6 + 1;
-      unsignedPointer7 = unsignedPointer7 + 1;
+    uPtr6 = (uint32_t *)(iVal5 * 0xa0 + *(int32_t *)(arg1 + 0x184));
+    uPtr7 = stackArr_a0;
+    for (iVal4 = 0x28; iVal4 != 0; iVal4 = iVal4 + -1) {
+      *uPtr7 = *uPtr6;
+      uPtr6 = uPtr6 + 1;
+      uPtr7 = uPtr7 + 1;
     }
-    *(int32_t *)(parameter1 + 0x18c) = integerValue5 + 1;
+    *(int32_t *)(arg1 + 0x18c) = iVal5 + 1;
   }
-  characterValue2 = VarString_HasExpr(parameter1 + 0x194);
-  if (characterValue2 == '\0') {
+  cVal2 = VarString_HasExpr(arg1 + 0x194);
+  if (cVal2 == '\0') {
     Computer_SetMapEnabled(1);
   }
   else {
-    floatValue8 = (long double)VarString_EvalReal(parameter1 + 0x194,parameter1);
-    lStack_a8 = (int64_t)ROUND(floatValue8);
+    fVal8 = (long double)VarString_EvalReal(arg1 + 0x194,arg1);
+    lStack_a8 = (int64_t)ROUND(fVal8);
     Computer_SetMapEnabled((uint32_t)lStack_a8);
   }
-  stackUnsignedPointer_ac = stackArray_a0;
-  stackUnsignedValue_b0 = 0xffffffff;
-  unsignedValue3 = Vehicle_GetControlEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)] !=
+  stackUPtr_ac = stackArr_a0;
+  stackU_b0 = 0xffffffff;
+  uVal3 = Vehicle_GetControlEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])
-              (integerValue1,&stackUnsignedValue_b0);
+    (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
+              (iVal1,&stackU_b0);
   }
   return;
 }

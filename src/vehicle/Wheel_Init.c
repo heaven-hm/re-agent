@@ -17,25 +17,29 @@
 
 void Wheel_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint16_t extraOutVar02;
+  uint16_t extraOutVar03;
 
-  unsignedValue1 = MagicObj_GetType(0,0);
-  unsignedValue1 = TaskType_New(string_Wheel_0053be4c,0x158,unsignedValue1);
-  _globalData_0057bd30 = ((uint32_t)(((uint64_t)(globalData_0057bd30_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(unsignedValue1,0,Wheel_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),1,Wheel_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),2,Wheel_Delete);
-  unsignedValue1 = MagicObj_GetMoveEvent(Wheel_Move);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Game_GetEvent9(Task_Nothing);
-  QTask_RemoveEventCallback(_globalData_0057bd30 & 0xffff,unsignedValue1);
-  unsignedValue1 = Game_GetEvent11(Task_Nothing);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = PhysicsObjType_GetFreeEvent(Rotor_FreeDef);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = AIDetection_GetEvent0(VehiclePart_CollFilter);
-  QTask_RemoveEventCallback(_globalData_0057bd30 & 0xffff,unsignedValue1);
+  uVal1 = MagicObj_GetType(0,0);
+  uVal1 = TaskType_New(string_Wheel_0053be4c,0x158,uVal1);
+  _globalData_0057bd30 = ((uint32_t)(((uint64_t)(globalData_0057bd30_2) << 16) | ((uint64_t)((int16_t)uVal1) & 0xFFFFULL)));
+  QTask_RemoveEventCallback(uVal1,0,Wheel_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),1,Wheel_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),2,Wheel_Delete);
+  uVal1 = MagicObj_GetMoveEvent(Wheel_Move);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),uVal1);
+  uVal1 = Game_GetEvent9(Task_Nothing);
+  QTask_RemoveEventCallback(_globalData_0057bd30 & 0xffff,uVal1);
+  uVal1 = Game_GetEvent11(Task_Nothing);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),uVal1);
+  uVal1 = PhysicsObjType_GetFreeEvent(Rotor_FreeDef);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057bd30) & 0xFFFFULL))),uVal1);
+  uVal1 = AIDetection_GetEvent0(VehiclePart_CollFilter);
+  QTask_RemoveEventCallback(_globalData_0057bd30 & 0xffff,uVal1);
   Script_RegisterConstant(string_TASKTYPE_WHEEL_0053be3c,_globalData_0057bd30 & 0xffff);
   return;
 }

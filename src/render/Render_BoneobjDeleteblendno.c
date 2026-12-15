@@ -3,7 +3,7 @@
  *
  * Name      : Render_BoneobjDeleteblendno
  * Module    : render
- * Signature : void Render_BoneobjDeleteblendno(uint32_t parameter1,uint32_t parameter2)
+ * Signature : void Render_BoneobjDeleteblendno(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "render.h"
 
-void Render_BoneobjDeleteblendno(uint32_t parameter1,uint32_t parameter2)
+void Render_BoneobjDeleteblendno(uint32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
+  int32_t iVal1;
+  int32_t *ptrVal2;
 
-  pointerValue2 = (int32_t *)BoneObj_GetBlendBranch(parameter1,parameter2);
-  integerValue1 = *pointerValue2;
-  if (integerValue1 != -1) {
-    if (integerValue1 != 0) {
-      if (integerValue1 == 1) {
-        BoneObj_DeleteBlendSource(pointerValue2[1]);
-        *pointerValue2 = -1;
+  ptrVal2 = (int32_t *)BoneObj_GetBlendBranch(arg1,arg2);
+  iVal1 = *ptrVal2;
+  if (iVal1 != -1) {
+    if (iVal1 != 0) {
+      if (iVal1 == 1) {
+        BoneObj_DeleteBlendSource(ptrVal2[1]);
+        *ptrVal2 = -1;
         return;
       }
       Error_Show(string_BoneObj_DeleteBlendNodeBranch_I_00548570);
@@ -34,8 +34,8 @@ void Render_BoneobjDeleteblendno(uint32_t parameter1,uint32_t parameter2)
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    BoneObj_DeleteBlendNode(pointerValue2[1]);
+    BoneObj_DeleteBlendNode(ptrVal2[1]);
   }
-  *pointerValue2 = -1;
+  *ptrVal2 = -1;
   return;
 }

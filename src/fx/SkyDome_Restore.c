@@ -17,18 +17,18 @@
 
 void SkyDome_Restore(void)
 {
-  uint32_t *unsignedPointer1;
-  int32_t *pointerValue2;
-  int32_t integerValue3;
-  uint8_t stackArray_e [14];
+  uint32_t *uPtr1;
+  int32_t *ptrVal2;
+  int32_t iVal3;
+  uint8_t stackArr_e [14];
 
-  integerValue3 = globalData_00a84568;
+  iVal3 = globalData_00a84568;
   if (globalData_00a84568 != 0) {
-    unsignedPointer1 = (uint32_t *)(globalData_00a84568 + 0x50);
-    pointerValue2 = (int32_t *)*unsignedPointer1;
-    (**(CodePointer **)(*pointerValue2 + 8))(pointerValue2);
-    (**(CodePointer **)(*globalData_005ca110 + 0x14))(globalData_005ca110,stackArray_e + -6,unsignedPointer1,0);
-    SkyDome_Fill(integerValue3);
+    uPtr1 = (uint32_t *)(globalData_00a84568 + 0x50);
+    ptrVal2 = (int32_t *)*uPtr1;
+    (**(CodePointer **)(*ptrVal2 + 8))(ptrVal2);
+    (**(CodePointer **)(*globalData_005ca110 + 0x14))(globalData_005ca110,stackArr_e + -6,uPtr1,0);
+    SkyDome_Fill(iVal3);
   }
   return;
 }

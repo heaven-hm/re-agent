@@ -136,14 +136,14 @@ address-derived name and is counted as unresolved.
 
 uint32_t Game_Start(void)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
   AppContext_SetName(&globalPointer_00536144);
   AppContext_SetQvmOnly(1);
   Modules_Open();
   Flow_New(0);
-  integerValue1 = AppContext_GetPlayIntro();
-  if (integerValue1 == 0) {
+  iVal1 = AppContext_GetPlayIntro();
+  if (iVal1 == 0) {
     Flow_SetRequest(4);
     return 1;
   }
@@ -153,8 +153,8 @@ uint32_t Game_Start(void)
 ```
 
 Every file follows the same shape: provenance header, module header, decompiled body.
-Identifiers carry the type and role Ghidra inferred (`integerValue1`, `unsignedPointer2`,
-`localValue_50`). Globals keep their address (`globalData_00543ea0`) so they can be
+Identifiers carry the type and role Ghidra inferred in short form (`iVal1`, `uPtr2`,
+`local_50`). Globals keep their address (`globalData_00543ea0`) so they can be
 checked against the binary.
 
 ## Coverage by module

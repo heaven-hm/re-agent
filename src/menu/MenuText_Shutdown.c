@@ -17,14 +17,14 @@
 
 void MenuText_Shutdown(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   QTaskList_Free(globalData_0057bbf4);
   Script_UnregisterSymbol(string_TEXT_BLACK_0053b7d8);
   Script_UnregisterSymbol(string_TEXT_WHITE_0053b7cc);
   Script_UnregisterSymbol(string_TEXT_GREEN_0053b7c0);
   Script_UnregisterSymbol(string_BTEXT_ORANGE_0053b7b3 + 1);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b770) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b770) & 0xFFFFULL))));
   globalData_0053b770 = 0x181;
   return;
 }

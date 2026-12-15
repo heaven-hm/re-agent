@@ -3,7 +3,7 @@
  *
  * Name      : Heli_ParseArgs
  * Module    : vehicle
- * Signature : void Heli_ParseArgs(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void Heli_ParseArgs(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "vehicle.h"
 
-void Heli_ParseArgs(uint32_t parameter1,uint32_t *parameter2)
+void Heli_ParseArgs(uint32_t arg1,uint32_t *arg2)
 {
-  Heli_ParseConfig(*parameter2,parameter2 + 2,parameter2[1]);
+  Heli_ParseConfig(*arg2,arg2 + 2,arg2[1]);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_FindDeviceCB
  * Module    : d3d
- * Signature : bool Direct3D_FindDeviceCB (uint32_t parameter1,uint32_t parameter2,uint32_t *parameter3,uint32_t *parameter4)
+ * Signature : bool Direct3D_FindDeviceCB (uint32_t arg1,uint32_t arg2,uint32_t *arg3,uint32_t *arg4)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "d3d.h"
 
-bool Direct3D_FindDeviceCB (uint32_t parameter1,uint32_t parameter2,uint32_t *parameter3,uint32_t *parameter4)
+bool Direct3D_FindDeviceCB (uint32_t arg1,uint32_t arg2,uint32_t *arg3,uint32_t *arg4)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  int32_t *pointerValue3;
-  uint32_t *unsignedPointer4;
-  bool byteValue5;
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  int32_t *ptrVal3;
+  uint32_t *uPtr4;
+  bool bVal5;
 
-  integerValue1 = 4;
-  byteValue5 = true;
-  pointerValue2 = parameter3 + 0x31;
-  pointerValue3 = &globalData_00534a00;
+  iVal1 = 4;
+  bVal5 = true;
+  ptrVal2 = arg3 + 0x31;
+  ptrVal3 = &globalData_00534a00;
   do {
-    if (integerValue1 == 0) break;
-    integerValue1 = integerValue1 + -1;
-    byteValue5 = *pointerValue2 == *pointerValue3;
-    pointerValue2 = pointerValue2 + 1;
-    pointerValue3 = pointerValue3 + 1;
-  } while (byteValue5);
-  if (byteValue5) {
+    if (iVal1 == 0) break;
+    iVal1 = iVal1 + -1;
+    bVal5 = *ptrVal2 == *ptrVal3;
+    ptrVal2 = ptrVal2 + 1;
+    ptrVal3 = ptrVal3 + 1;
+  } while (bVal5);
+  if (bVal5) {
     globalData_00bcacf4 = 1;
   }
-  integerValue1 = 4;
-  byteValue5 = true;
-  pointerValue2 = parameter3 + 0x31;
-  pointerValue3 = &globalData_005349e0;
+  iVal1 = 4;
+  bVal5 = true;
+  ptrVal2 = arg3 + 0x31;
+  ptrVal3 = &globalData_005349e0;
   do {
-    if (integerValue1 == 0) break;
-    integerValue1 = integerValue1 + -1;
-    byteValue5 = *pointerValue2 == *pointerValue3;
-    pointerValue2 = pointerValue2 + 1;
-    pointerValue3 = pointerValue3 + 1;
-  } while (byteValue5);
-  if (byteValue5) {
+    if (iVal1 == 0) break;
+    iVal1 = iVal1 + -1;
+    bVal5 = *ptrVal2 == *ptrVal3;
+    ptrVal2 = ptrVal2 + 1;
+    ptrVal3 = ptrVal3 + 1;
+  } while (bVal5);
+  if (bVal5) {
     globalData_00bcad74 = 1;
     globalData_00bcacf4 = 1;
   }
   else if (globalData_00bcacf4 == 0) {
     return true;
   }
-  unsignedPointer4 = parameter4;
-  for (integerValue1 = 0x3b; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer4 = *parameter3;
-    parameter3 = parameter3 + 1;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  uPtr4 = arg4;
+  for (iVal1 = 0x3b; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr4 = *arg3;
+    arg3 = arg3 + 1;
+    uPtr4 = uPtr4 + 1;
   }
-  _globalData_005ca108 = (uint32_t)parameter4[0x11] >> 8 & 1;
+  _globalData_005ca108 = (uint32_t)arg4[0x11] >> 8 & 1;
   return globalData_00bcad74 == 0;
 }

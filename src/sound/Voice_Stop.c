@@ -3,7 +3,7 @@
  *
  * Name      : Voice_Stop
  * Module    : sound
- * Signature : void Voice_Stop(int32_t parameter1)
+ * Signature : void Voice_Stop(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void Voice_Stop(int32_t parameter1)
+void Voice_Stop(int32_t arg1)
 {
   if (globalData_006840e9 != '\0') {
-    (**(CodePointer **)(**(int32_t **)(parameter1 + 0x10) + 0x48))(*(int32_t **)(parameter1 + 0x10));
+    (**(CodePointer **)(**(int32_t **)(arg1 + 0x10) + 0x48))(*(int32_t **)(arg1 + 0x10));
   }
   return;
 }

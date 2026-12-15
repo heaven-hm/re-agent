@@ -3,7 +3,7 @@
  *
  * Name      : crt_strlwr
  * Module    : core
- * Signature : char * crt_strlwr(char *parameter1)
+ * Signature : char * crt_strlwr(char *arg1)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "core.h"
 
-char * crt_strlwr(char *parameter1)
+char * crt_strlwr(char *arg1)
 {
-  char characterValue1;
+  char cVal1;
   size_t _Size;
-  int32_t integerValue2;
-  char *codePointer3;
-  void *localValue_8;
+  int32_t iVal2;
+  char *cPtr3;
+  void *local_8;
 
-  localValue_8 = (void *)0x0;
+  local_8 = (void *)0x0;
   if (globalData_009361e4 == 0) {
-    characterValue1 = *parameter1;
-    codePointer3 = parameter1;
-    while (characterValue1 != '\0') {
-      characterValue1 = *codePointer3;
-      if (('@' < characterValue1) && (characterValue1 < '[')) {
-        *codePointer3 = characterValue1 + ' ';
+    cVal1 = *arg1;
+    cPtr3 = arg1;
+    while (cVal1 != '\0') {
+      cVal1 = *cPtr3;
+      if (('@' < cVal1) && (cVal1 < '[')) {
+        *cPtr3 = cVal1 + ' ';
       }
-      codePointer3 = codePointer3 + 1;
-      characterValue1 = *codePointer3;
+      cPtr3 = cPtr3 + 1;
+      cVal1 = *cPtr3;
     }
   }
   else {
-    _Size = Unresolved_004AD4D3(globalData_009361e4,0x100,parameter1,0xffffffff,0,0,0,1);
-    if (((_Size != 0) && (localValue_8 = Unresolved_004AA670(_Size), localValue_8 != (void *)0x0)) &&
-       (integerValue2 = Unresolved_004AD4D3(globalData_009361e4,0x100,parameter1,0xffffffff,localValue_8,_Size,0,1),
-       integerValue2 != 0)) {
-      Unresolved_004AA580(parameter1,localValue_8);
+    _Size = Unresolved_004AD4D3(globalData_009361e4,0x100,arg1,0xffffffff,0,0,0,1);
+    if (((_Size != 0) && (local_8 = Unresolved_004AA670(_Size), local_8 != (void *)0x0)) &&
+       (iVal2 = Unresolved_004AD4D3(globalData_009361e4,0x100,arg1,0xffffffff,local_8,_Size,0,1),
+       iVal2 != 0)) {
+      Unresolved_004AA580(arg1,local_8);
     }
-    crt_free(localValue_8);
+    crt_free(local_8);
   }
-  return parameter1;
+  return arg1;
 }

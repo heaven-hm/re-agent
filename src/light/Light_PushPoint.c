@@ -3,7 +3,7 @@
  *
  * Name      : Light_PushPoint
  * Module    : light
- * Signature : void Light_PushPoint(uint32_t *parameter1,uint32_t *parameter2,uint32_t parameter3)
+ * Signature : void Light_PushPoint(uint32_t *arg1,uint32_t *arg2,uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "light.h"
 
-void Light_PushPoint(uint32_t *parameter1,uint32_t *parameter2,uint32_t parameter3)
+void Light_PushPoint(uint32_t *arg1,uint32_t *arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
 
   globalData_00b03f90 = globalData_00b03f90 + 1;
   if ((globalData_00b04260 < 10) && (globalData_00b03f90 < 0x18)) {
-    integerValue1 = globalData_00b04260 * 0x28;
+    iVal1 = globalData_00b04260 * 0x28;
     (&globalData_00b04200)[globalData_00b03df0] = globalData_00b04260 + 0x10000;
     globalData_00b03df0 = globalData_00b03df0 + 1;
     globalData_00b04260 = globalData_00b04260 + 1;
-    unsignedPointer3 = (uint32_t *)(&globalData_00b03e00 + integerValue1);
-    for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-      *unsignedPointer3 = *parameter1;
-      parameter1 = parameter1 + 1;
-      unsignedPointer3 = unsignedPointer3 + 1;
+    uPtr3 = (uint32_t *)(&globalData_00b03e00 + iVal1);
+    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+      *uPtr3 = *arg1;
+      arg1 = arg1 + 1;
+      uPtr3 = uPtr3 + 1;
     }
-    *(uint32_t *)(&globalData_00b03e18 + integerValue1) = *parameter2;
-    *(uint32_t *)(&globalData_00b03e1c + integerValue1) = parameter2[1];
-    *(uint32_t *)(&globalData_00b03e20 + integerValue1) = parameter2[2];
-    *(uint32_t *)(&globalData_00b03e24 + integerValue1) = parameter3;
+    *(uint32_t *)(&globalData_00b03e18 + iVal1) = *arg2;
+    *(uint32_t *)(&globalData_00b03e1c + iVal1) = arg2[1];
+    *(uint32_t *)(&globalData_00b03e20 + iVal1) = arg2[2];
+    *(uint32_t *)(&globalData_00b03e24 + iVal1) = arg3;
   }
   return;
 }

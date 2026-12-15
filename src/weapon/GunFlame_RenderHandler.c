@@ -3,7 +3,7 @@
  *
  * Name      : GunFlame_RenderHandler
  * Module    : weapon
- * Signature : void GunFlame_RenderHandler(int32_t parameter1,int32_t parameter2)
+ * Signature : void GunFlame_RenderHandler(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "weapon.h"
 
-void GunFlame_RenderHandler(int32_t parameter1,int32_t parameter2)
+void GunFlame_RenderHandler(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
   int32_t aiStack_18 [4];
-  int32_t stackIntegerValue_8;
-  int32_t stackIntegerValue_4;
+  int32_t stackI_8;
+  int32_t stackI_4;
 
-  integerValue3 = *(int32_t *)(*(int32_t *)(parameter1 + 0x14) + 0x20);
-  integerValue1 = Screen_GetFrame();
-  if (*(int32_t *)(integerValue3 + 0x138) < integerValue1 + -1) {
-    *(uint32_t *)(parameter1 + 0x13c) = 0xffffffff;
+  iVal3 = *(int32_t *)(*(int32_t *)(arg1 + 0x14) + 0x20);
+  iVal1 = Screen_GetFrame();
+  if (*(int32_t *)(iVal3 + 0x138) < iVal1 + -1) {
+    *(uint32_t *)(arg1 + 0x13c) = 0xffffffff;
   }
   else {
-    if (*(int32_t *)(parameter1 + 0x13c) == -1) {
-      *(int32_t *)(parameter1 + 0x13c) = integerValue1;
+    if (*(int32_t *)(arg1 + 0x13c) == -1) {
+      *(int32_t *)(arg1 + 0x13c) = iVal1;
     }
-    if ((integerValue1 - *(int32_t *)(parameter1 + 0x13c) & 1U) == 0) {
-      unsignedValue2 = Game_GetRandom2(3);
-      integerValue3 = Random_Int(unsignedValue2);
+    if ((iVal1 - *(int32_t *)(arg1 + 0x13c) & 1U) == 0) {
+      uVal2 = Game_GetRandom2(3);
+      iVal3 = Random_Int(uVal2);
       aiStack_18[0] = 0;
       aiStack_18[1] = 4;
       aiStack_18[2] = 7;
-      Matrix_RotateY(parameter1 + 0x70,parameter1 + 0x70,(float)aiStack_18[integerValue3] * 0.017453292);
-      aiStack_18[3] = parameter2;
-      stackIntegerValue_8 = parameter2 + 0x18;
-      stackIntegerValue_4 = parameter1;
-      unsignedValue4 = MagicObj_GetMoveEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)] !=
+      Matrix_RotateY(arg1 + 0x70,arg1 + 0x70,(float)aiStack_18[iVal3] * 0.017453292);
+      aiStack_18[3] = arg2;
+      stackI_8 = arg2 + 0x18;
+      stackI_4 = arg1;
+      uVal4 = MagicObj_GetMoveEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] !=
           (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])
-                  (parameter1,aiStack_18 + 3);
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
+                  (arg1,aiStack_18 + 3);
       }
-      unsignedValue4 = RigidDynCubeObj_GetType();
-      (**(CodePointer **)(&globalData_00a982e0 + (unsignedValue4 & 0xffff) * 4))(parameter1,0);
+      uVal4 = RigidDynCubeObj_GetType();
+      (**(CodePointer **)(&globalData_00a982e0 + (uVal4 & 0xffff) * 4))(arg1,0);
       return;
     }
   }

@@ -3,7 +3,7 @@
  *
  * Name      : Texture_Download
  * Module    : render
- * Signature : void Texture_Download(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7)
+ * Signature : void Texture_Download(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "render.h"
 
-void Texture_Download(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7)
+void Texture_Download(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7)
 {
-  uint32_t localValue_30;
-  uint32_t localValue_2c;
-  uint32_t localValue_28;
-  uint32_t localValue_24;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
-  int32_t localValue_8;
-  uint32_t localValue_4;
+  uint32_t local_30;
+  uint32_t local_2c;
+  uint32_t local_28;
+  uint32_t local_24;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  uint32_t local_c;
+  int32_t local_8;
+  uint32_t local_4;
 
-  localValue_2c = parameter2;
-  localValue_30 = parameter1;
-  localValue_14 = parameter5;
-  localValue_18 = parameter4;
-  localValue_4 = parameter7;
-  localValue_24 = parameter3;
-  localValue_8 = (int32_t)globalData_00943b3c;
-  localValue_10 = parameter6;
-  localValue_c = 0;
-  localValue_28 = 0;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00546fb0])(&localValue_30);
+  local_2c = arg2;
+  local_30 = arg1;
+  local_14 = arg5;
+  local_18 = arg4;
+  local_4 = arg7;
+  local_24 = arg3;
+  local_8 = (int32_t)globalData_00943b3c;
+  local_10 = arg6;
+  local_c = 0;
+  local_28 = 0;
+  (*(CodePointer *)(&globalData_00a94e84)[globalData_00546fb0])(&local_30);
   return;
 }

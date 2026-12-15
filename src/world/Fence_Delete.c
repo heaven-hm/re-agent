@@ -3,7 +3,7 @@
  *
  * Name      : Fence_Delete
  * Module    : world
- * Signature : void Fence_Delete(int32_t parameter1)
+ * Signature : void Fence_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "world.h"
 
-void Fence_Delete(int32_t parameter1)
+void Fence_Delete(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Game_GetTaskList0(parameter1);
-  QTaskList_Remove(unsignedValue1);
-  unsignedValue1 = Game_GetTaskList1(parameter1);
-  QTaskList_Remove(unsignedValue1);
-  unsignedValue1 = Game_GetWorld(parameter1);
-  DynCube_Remove(unsignedValue1);
-  VarString_Free(parameter1 + 0x120);
+  uVal1 = Game_GetTaskList0(arg1);
+  QTaskList_Remove(uVal1);
+  uVal1 = Game_GetTaskList1(arg1);
+  QTaskList_Remove(uVal1);
+  uVal1 = Game_GetWorld(arg1);
+  DynCube_Remove(uVal1);
+  VarString_Free(arg1 + 0x120);
   return;
 }

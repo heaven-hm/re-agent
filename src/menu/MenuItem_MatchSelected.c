@@ -3,7 +3,7 @@
  *
  * Name      : MenuItem_MatchSelected
  * Module    : menu
- * Signature : void MenuItem_MatchSelected(int32_t parameter1,int32_t parameter2)
+ * Signature : void MenuItem_MatchSelected(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void MenuItem_MatchSelected(int32_t parameter1,int32_t parameter2)
+void MenuItem_MatchSelected(int32_t arg1,int32_t arg2)
 {
-  if (*(char *)(parameter1 + 0x4e) != '\0') {
-    *(int32_t *)(parameter2 + 4) = parameter1;
+  if (*(char *)(arg1 + 0x4e) != '\0') {
+    *(int32_t *)(arg2 + 4) = arg1;
   }
   return;
 }

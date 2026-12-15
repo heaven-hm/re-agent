@@ -3,7 +3,7 @@
  *
  * Name      : Task_FindNext
  * Module    : qtask
- * Signature : int32_t * Task_FindNext(int32_t *parameter1,int16_t parameter2)
+ * Signature : int32_t * Task_FindNext(int32_t *arg1,int16_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "qtask.h"
 
-int32_t * Task_FindNext(int32_t *parameter1,int16_t parameter2)
+int32_t * Task_FindNext(int32_t *arg1,int16_t arg2)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  parameter1 = (int32_t *)*parameter1;
-  if (parameter1 != (int32_t *)0x0) {
-    integerValue1 = *parameter1;
-    while (integerValue1 != 0) {
-      if (parameter1 == (int32_t *)0x0) {
+  arg1 = (int32_t *)*arg1;
+  if (arg1 != (int32_t *)0x0) {
+    iVal1 = *arg1;
+    while (iVal1 != 0) {
+      if (arg1 == (int32_t *)0x0) {
         return (int32_t *)0x0;
       }
-      if ((int16_t)parameter1[7] == parameter2) {
-        return parameter1;
+      if ((int16_t)arg1[7] == arg2) {
+        return arg1;
       }
-      parameter1 = (int32_t *)*parameter1;
-      if (parameter1 == (int32_t *)0x0) {
+      arg1 = (int32_t *)*arg1;
+      if (arg1 == (int32_t *)0x0) {
         return (int32_t *)0x0;
       }
-      integerValue1 = *parameter1;
+      iVal1 = *arg1;
     }
   }
   return (int32_t *)0x0;

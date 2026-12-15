@@ -3,7 +3,7 @@
  *
  * Name      : AILookAtEvent_Update
  * Module    : ai
- * Signature : void AILookAtEvent_Update(uint32_t parameter1,int32_t parameter2)
+ * Signature : void AILookAtEvent_Update(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "ai.h"
 
-void AILookAtEvent_Update(uint32_t parameter1,int32_t parameter2)
+void AILookAtEvent_Update(uint32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  char characterValue2;
-  int32_t integerValue3;
-  int32_t stackIntegerValue_8;
+  int32_t iVal1;
+  char cVal2;
+  int32_t iVal3;
+  int32_t stackI_8;
 
-  integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  integerValue3 = Flow_GetFrames();
+  iVal1 = *(int32_t *)(arg2 + 0x28);
+  iVal3 = Flow_GetFrames();
   Debug_Log
-            (parameter1,0xffffffff,string_Look_at_event_d_00541b44,*(int32_t *)(integerValue1 + 0x24) - integerValue3);
-  if (*(int32_t *)(integerValue1 + 0x24) < 0) {
-    integerValue3 = Flow_GetFrames();
-    stackIntegerValue_8 = (int32_t)(int64_t)ROUND(*(float *)(integerValue1 + 0x20) * -30.0);
-    *(int32_t *)(integerValue1 + 0x24) = integerValue3 - stackIntegerValue_8;
+            (arg1,0xffffffff,string_Look_at_event_d_00541b44,*(int32_t *)(iVal1 + 0x24) - iVal3);
+  if (*(int32_t *)(iVal1 + 0x24) < 0) {
+    iVal3 = Flow_GetFrames();
+    stackI_8 = (int32_t)(int64_t)ROUND(*(float *)(iVal1 + 0x20) * -30.0);
+    *(int32_t *)(iVal1 + 0x24) = iVal3 - stackI_8;
   }
-  characterValue2 = HumanAI_FaceTo(parameter1,integerValue1 + 8,0x3d0efa35,0);
-  if (characterValue2 != '\0') {
-    integerValue3 = Flow_GetFrames();
-    if (*(int32_t *)(integerValue1 + 0x24) < integerValue3) {
-      HumanAI_EndAction(parameter1,parameter2);
+  cVal2 = HumanAI_FaceTo(arg1,iVal1 + 8,0x3d0efa35,0);
+  if (cVal2 != '\0') {
+    iVal3 = Flow_GetFrames();
+    if (*(int32_t *)(iVal1 + 0x24) < iVal3) {
+      HumanAI_EndAction(arg1,arg2);
     }
   }
   return;

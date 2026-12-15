@@ -3,7 +3,7 @@
  *
  * Name      : WeaponConfigContainer_Create
  * Module    : weapon
- * Signature : void WeaponConfigContainer_Create(int32_t parameter1)
+ * Signature : void WeaponConfigContainer_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "weapon.h"
 
-void WeaponConfigContainer_Create(int32_t parameter1)
+void WeaponConfigContainer_Create(int32_t arg1)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  char *codePointer4;
-  char *codePointer5;
+  char cVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  char *cPtr4;
+  char *cPtr5;
 
-  *(uint8_t *)(parameter1 + 0x20) = 0;
-  unsignedValue2 = 0xffffffff;
-  codePointer4 = (char *)&globalData_005690f0;
+  *(uint8_t *)(arg1 + 0x20) = 0;
+  uVal2 = 0xffffffff;
+  cPtr4 = (char *)&globalData_005690f0;
   do {
-    codePointer5 = codePointer4;
-    if (unsignedValue2 == 0) break;
-    unsignedValue2 = unsignedValue2 - 1;
-    codePointer5 = codePointer4 + 1;
-    characterValue1 = *codePointer4;
-    codePointer4 = codePointer5;
-  } while (characterValue1 != '\0');
-  unsignedValue2 = ~unsignedValue2;
-  codePointer4 = codePointer5 + -unsignedValue2;
-  codePointer5 = (char *)(parameter1 + 0x21);
-  for (unsignedValue3 = unsignedValue2 >> 2; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-    *(uint32_t *)codePointer5 = *(uint32_t *)codePointer4;
-    codePointer4 = codePointer4 + 4;
-    codePointer5 = codePointer5 + 4;
+    cPtr5 = cPtr4;
+    if (uVal2 == 0) break;
+    uVal2 = uVal2 - 1;
+    cPtr5 = cPtr4 + 1;
+    cVal1 = *cPtr4;
+    cPtr4 = cPtr5;
+  } while (cVal1 != '\0');
+  uVal2 = ~uVal2;
+  cPtr4 = cPtr5 + -uVal2;
+  cPtr5 = (char *)(arg1 + 0x21);
+  for (uVal3 = uVal2 >> 2; uVal3 != 0; uVal3 = uVal3 - 1) {
+    *(uint32_t *)cPtr5 = *(uint32_t *)cPtr4;
+    cPtr4 = cPtr4 + 4;
+    cPtr5 = cPtr5 + 4;
   }
-  for (unsignedValue2 = unsignedValue2 & 3; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-    *codePointer5 = *codePointer4;
-    codePointer4 = codePointer4 + 1;
-    codePointer5 = codePointer5 + 1;
+  for (uVal2 = uVal2 & 3; uVal2 != 0; uVal2 = uVal2 - 1) {
+    *cPtr5 = *cPtr4;
+    cPtr4 = cPtr4 + 1;
+    cPtr5 = cPtr5 + 1;
   }
   return;
 }

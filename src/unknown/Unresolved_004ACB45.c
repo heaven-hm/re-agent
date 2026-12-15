@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ACB45
  * Module    : unknown
- * Signature : void Unresolved_004ACB45(uint32_t parameter1,uint32_t parameter2)
+ * Signature : void Unresolved_004ACB45(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "unknown.h"
 
-void Unresolved_004ACB45(uint32_t parameter1,uint32_t parameter2)
+void Unresolved_004ACB45(uint32_t arg1,uint32_t arg2)
 {
-  uint8_t localValue_10 [12];
+  uint8_t local_10 [12];
 
-  Unresolved_004ADBF9(localValue_10,&parameter2,parameter2,0,0,0,0);
-  Unresolved_004ACB02(localValue_10,parameter1);
+  Unresolved_004ADBF9(local_10,&arg2,arg2,0,0,0,0);
+  Unresolved_004ACB02(local_10,arg1);
   return;
 }

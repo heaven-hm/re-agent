@@ -3,7 +3,7 @@
  *
  * Name      : GraphNode_Run
  * Module    : graphnode
- * Signature : void GraphNode_Run(uint32_t parameter1)
+ * Signature : void GraphNode_Run(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "graphnode.h"
 
-void GraphNode_Run(uint32_t parameter1)
+void GraphNode_Run(uint32_t arg1)
 {
-  QTask_FindType(parameter1);
+  QTask_FindType(arg1);
   return;
 }

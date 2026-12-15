@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_SpawnDrop
  * Module    : fx
- * Signature : void RainObj_SpawnDrop(int32_t parameter1,uint32_t parameter2,float *parameter3,float parameter4,float parameter5, uint32_t parameter6)
+ * Signature : void RainObj_SpawnDrop(int32_t arg1,uint32_t arg2,float *arg3,float arg4,float arg5, uint32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,91 +15,91 @@
  */
 #include "fx.h"
 
-void RainObj_SpawnDrop(int32_t parameter1,uint32_t parameter2,float *parameter3,float parameter4,float parameter5, uint32_t parameter6)
+void RainObj_SpawnDrop(int32_t arg1,uint32_t arg2,float *arg3,float arg4,float arg5, uint32_t arg6)
 {
-  float floatValue1;
-  float floatValue2;
-  long double floatValue3;
-  long double floatValue4;
-  float localValue_84;
-  float localValue_80;
-  float localValue_7c;
-  float localValue_78;
-  float localValue_74;
-  float localValue_70;
-  float localValue_6c;
-  float localValue_68;
-  float localValue_64;
-  float localValue_60;
-  float localValue_5c;
-  float localValue_58;
-  float localValue_54;
-  float localValue_48;
-  float localValue_3c;
-  float localValue_30;
-  int32_t localValue_2c;
-  uint8_t localValue_28 [8];
-  float localValue_20;
-  float localValue_14;
-  float localValue_8;
-  int32_t localValue_4;
+  float fVal1;
+  float fVal2;
+  long double fVal3;
+  long double fVal4;
+  float local_84;
+  float local_80;
+  float local_7c;
+  float local_78;
+  float local_74;
+  float local_70;
+  float local_6c;
+  float local_68;
+  float local_64;
+  float local_60;
+  float local_5c;
+  float local_58;
+  float local_54;
+  float local_48;
+  float local_3c;
+  float local_30;
+  int32_t local_2c;
+  uint8_t local_28 [8];
+  float local_20;
+  float local_14;
+  float local_8;
+  int32_t local_4;
 
-  if (*(int32_t *)(parameter1 + 0x2ca8) < 0x14) {
-    localValue_84 = *parameter3;
-    localValue_80 = parameter3[1];
-    localValue_7c = parameter3[2];
-    if (((localValue_84 != 0.0) || (localValue_80 != 0.0)) || (localValue_7c != 0.0)) {
-      floatValue1 = 1.0 / SQRT(localValue_7c * localValue_7c + localValue_80 * localValue_80 + localValue_84 * localValue_84);
-      localValue_84 = localValue_84 * floatValue1;
-      localValue_80 = localValue_80 * floatValue1;
-      localValue_7c = localValue_7c * floatValue1;
+  if (*(int32_t *)(arg1 + 0x2ca8) < 0x14) {
+    local_84 = *arg3;
+    local_80 = arg3[1];
+    local_7c = arg3[2];
+    if (((local_84 != 0.0) || (local_80 != 0.0)) || (local_7c != 0.0)) {
+      fVal1 = 1.0 / SQRT(local_7c * local_7c + local_80 * local_80 + local_84 * local_84);
+      local_84 = local_84 * fVal1;
+      local_80 = local_80 * fVal1;
+      local_7c = local_7c * fVal1;
     }
-    floatValue2 = 0.0;
-    floatValue1 = 1.0;
-    if (0.75 < ABS(localValue_84)) {
-      floatValue1 = 0.0;
-      floatValue2 = 1.0;
+    fVal2 = 0.0;
+    fVal1 = 1.0;
+    if (0.75 < ABS(local_84)) {
+      fVal1 = 0.0;
+      fVal2 = 1.0;
     }
-    localValue_78 = floatValue2 * localValue_7c;
-    localValue_74 = -(floatValue1 * localValue_7c);
-    localValue_70 = floatValue1 * localValue_80 - floatValue2 * localValue_84;
-    if (((localValue_78 != 0.0) || (localValue_74 != 0.0)) ||
-       (localValue_6c = localValue_78, localValue_68 = localValue_74, localValue_64 = localValue_70, localValue_70 != 0.0)) {
-      localValue_64 = 1.0 / SQRT(localValue_70 * localValue_70 + localValue_74 * localValue_74 + localValue_78 * localValue_78);
-      localValue_6c = localValue_78 * localValue_64;
-      localValue_68 = localValue_74 * localValue_64;
-      localValue_64 = localValue_70 * localValue_64;
+    local_78 = fVal2 * local_7c;
+    local_74 = -(fVal1 * local_7c);
+    local_70 = fVal1 * local_80 - fVal2 * local_84;
+    if (((local_78 != 0.0) || (local_74 != 0.0)) ||
+       (local_6c = local_78, local_68 = local_74, local_64 = local_70, local_70 != 0.0)) {
+      local_64 = 1.0 / SQRT(local_70 * local_70 + local_74 * local_74 + local_78 * local_78);
+      local_6c = local_78 * local_64;
+      local_68 = local_74 * local_64;
+      local_64 = local_70 * local_64;
     }
-    localValue_60 = localValue_68 * localValue_7c - localValue_64 * localValue_80;
-    localValue_5c = -(localValue_6c * localValue_7c - localValue_64 * localValue_84);
-    localValue_58 = localValue_6c * localValue_80 - localValue_68 * localValue_84;
-    floatValue3 = (long double)Random_Float(&globalData_00a76c90);
-    localValue_54 = (float)(floatValue3 * (long double)parameter4);
-    floatValue3 = (long double)Random_Float(&globalData_00a76c90);
+    local_60 = local_68 * local_7c - local_64 * local_80;
+    local_5c = -(local_6c * local_7c - local_64 * local_84);
+    local_58 = local_6c * local_80 - local_68 * local_84;
+    fVal3 = (long double)Random_Float(&globalData_00a76c90);
+    local_54 = (float)(fVal3 * (long double)arg4);
+    fVal3 = (long double)Random_Float(&globalData_00a76c90);
     Matrix_SetEuler
-              (localValue_28,parameter4 * 0.5 - localValue_54,0,
-               (float)((long double)3.1415927 - floatValue3 * (long double)6.2831855));
-    localValue_2c = localValue_4 + 2;
-    localValue_48 = localValue_8 * localValue_84 + localValue_14 * localValue_6c + localValue_20 * localValue_60;
-    localValue_3c = localValue_8 * localValue_80 + localValue_14 * localValue_68 + localValue_20 * localValue_5c;
-    localValue_30 = localValue_8 * localValue_7c + localValue_14 * localValue_64 + localValue_20 * localValue_58;
-    floatValue3 = (long double)Random_Float(&globalData_00a76c90);
-    localValue_78 = localValue_48;
-    localValue_74 = localValue_3c;
-    floatValue3 = (floatValue3 * (long double)0.25 + (long double)0.75) * (long double)parameter5;
-    floatValue4 = (long double)localValue_30;
-    if (((localValue_48 != 0.0) || (localValue_3c != 0.0)) || (localValue_30 != 0.0)) {
-      floatValue4 = (long double)1.0 /
-              SQRT((long double)localValue_30 * (long double)localValue_30 +
-                   (long double)localValue_3c * (long double)localValue_3c + (long double)localValue_48 * (long double)localValue_48);
-      localValue_78 = (float)((long double)localValue_48 * floatValue4);
-      localValue_74 = (float)((long double)localValue_3c * floatValue4);
-      floatValue4 = floatValue4 * (long double)localValue_30;
+              (local_28,arg4 * 0.5 - local_54,0,
+               (float)((long double)3.1415927 - fVal3 * (long double)6.2831855));
+    local_2c = local_4 + 2;
+    local_48 = local_8 * local_84 + local_14 * local_6c + local_20 * local_60;
+    local_3c = local_8 * local_80 + local_14 * local_68 + local_20 * local_5c;
+    local_30 = local_8 * local_7c + local_14 * local_64 + local_20 * local_58;
+    fVal3 = (long double)Random_Float(&globalData_00a76c90);
+    local_78 = local_48;
+    local_74 = local_3c;
+    fVal3 = (fVal3 * (long double)0.25 + (long double)0.75) * (long double)arg5;
+    fVal4 = (long double)local_30;
+    if (((local_48 != 0.0) || (local_3c != 0.0)) || (local_30 != 0.0)) {
+      fVal4 = (long double)1.0 /
+              SQRT((long double)local_30 * (long double)local_30 +
+                   (long double)local_3c * (long double)local_3c + (long double)local_48 * (long double)local_48);
+      local_78 = (float)((long double)local_48 * fVal4);
+      local_74 = (float)((long double)local_3c * fVal4);
+      fVal4 = fVal4 * (long double)local_30;
     }
-    localValue_78 = (float)((long double)localValue_78 * floatValue3);
-    localValue_74 = (float)((long double)localValue_74 * floatValue3);
-    localValue_70 = (float)(floatValue4 * floatValue3);
-    RainObj_AddDrop(parameter1,parameter2,&localValue_78,parameter6);
+    local_78 = (float)((long double)local_78 * fVal3);
+    local_74 = (float)((long double)local_74 * fVal3);
+    local_70 = (float)(fVal4 * fVal3);
+    RainObj_AddDrop(arg1,arg2,&local_78,arg6);
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Adpcm_Init
  * Module    : misc
- * Signature : void Adpcm_Init(uint16_t *parameter1,uint16_t parameter2)
+ * Signature : void Adpcm_Init(uint16_t *arg1,uint16_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "misc.h"
 
-void Adpcm_Init(uint16_t *parameter1,uint16_t parameter2)
+void Adpcm_Init(uint16_t *arg1,uint16_t arg2)
 {
-  *parameter1 = parameter2;
-  parameter1[3] = 0;
-  parameter1[1] = 0;
-  parameter1[4] = 0;
-  parameter1[2] = 0;
-  *(uint8_t *)(parameter1 + 5) = 0;
+  *arg1 = arg2;
+  arg1[3] = 0;
+  arg1[1] = 0;
+  arg1[4] = 0;
+  arg1[2] = 0;
+  *(uint8_t *)(arg1 + 5) = 0;
   return;
 }

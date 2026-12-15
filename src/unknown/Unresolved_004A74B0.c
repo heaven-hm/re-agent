@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A74B0
  * Module    : unknown
- * Signature : void Unresolved_004A74B0(uint64_t *parameter1,int32_t parameter2,int32_t parameter3,uint32_t parameter4)
+ * Signature : void Unresolved_004A74B0(uint64_t *arg1,int32_t arg2,int32_t arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A74B0(uint64_t *parameter1,int32_t parameter2,int32_t parameter3,uint32_t parameter4)
+void Unresolved_004A74B0(uint64_t *arg1,int32_t arg2,int32_t arg3,uint32_t arg4)
 {
-  char *codePointer1;
-  char *codePointer2;
+  char *cPtr1;
+  char *cPtr2;
 
-  globalData_009361c0 = (int32_t *)Unresolved_004ACBE9(*parameter1);
+  globalData_009361c0 = (int32_t *)Unresolved_004ACBE9(*arg1);
   globalData_009361c8 = globalData_009361c0[1] + -1;
-  codePointer1 = (char *)((uint32_t)(*globalData_009361c0 == 0x2d) + parameter2);
-  Unresolved_004ACB72(codePointer1,parameter3,globalData_009361c0);
+  cPtr1 = (char *)((uint32_t)(*globalData_009361c0 == 0x2d) + arg2);
+  Unresolved_004ACB72(cPtr1,arg3,globalData_009361c0);
   globalData_009361cc = globalData_009361c8 < globalData_009361c0[1] + -1;
   globalData_009361c8 = globalData_009361c0[1] + -1;
-  if ((globalData_009361c8 < -4) || (parameter3 <= globalData_009361c8)) {
-    Unresolved_004A754B(parameter1,parameter2,parameter3,parameter4);
+  if ((globalData_009361c8 < -4) || (arg3 <= globalData_009361c8)) {
+    Unresolved_004A754B(arg1,arg2,arg3,arg4);
   }
   else {
     if ((bool)globalData_009361cc) {
       do {
-        codePointer2 = codePointer1;
-        codePointer1 = codePointer2 + 1;
-      } while (*codePointer2 != '\0');
-      codePointer2[-1] = '\0';
+        cPtr2 = cPtr1;
+        cPtr1 = cPtr2 + 1;
+      } while (*cPtr2 != '\0');
+      cPtr2[-1] = '\0';
     }
-    Unresolved_004A7572(parameter1,parameter2,parameter3);
+    Unresolved_004A7572(arg1,arg2,arg3);
   }
   return;
 }

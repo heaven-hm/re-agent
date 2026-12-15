@@ -17,27 +17,27 @@
 
 void Joystick_Shutdown(void)
 {
-  int32_t *pointerValue1;
-  int32_t *pointerValue2;
-  int32_t integerValue3;
+  int32_t *ptrVal1;
+  int32_t *ptrVal2;
+  int32_t iVal3;
 
   if (globalData_00a7b4f0 == (int32_t *)0x0) {
     globalData_00a7b638 = 0;
     return;
   }
-  integerValue3 = 0;
+  iVal3 = 0;
   if (0 < globalData_00a7b638) {
-    pointerValue2 = &globalData_00a7b4e0;
+    ptrVal2 = &globalData_00a7b4e0;
     do {
-      pointerValue1 = (int32_t *)*pointerValue2;
-      if (pointerValue1 != (int32_t *)0x0) {
-        (**(CodePointer **)(*pointerValue1 + 0x20))(pointerValue1);
-        (**(CodePointer **)(*(int32_t *)*pointerValue2 + 8))((int32_t *)*pointerValue2);
-        *pointerValue2 = 0;
+      ptrVal1 = (int32_t *)*ptrVal2;
+      if (ptrVal1 != (int32_t *)0x0) {
+        (**(CodePointer **)(*ptrVal1 + 0x20))(ptrVal1);
+        (**(CodePointer **)(*(int32_t *)*ptrVal2 + 8))((int32_t *)*ptrVal2);
+        *ptrVal2 = 0;
       }
-      integerValue3 = integerValue3 + 1;
-      pointerValue2 = pointerValue2 + 1;
-    } while (integerValue3 < globalData_00a7b638);
+      iVal3 = iVal3 + 1;
+      ptrVal2 = ptrVal2 + 1;
+    } while (iVal3 < globalData_00a7b638);
   }
   (**(CodePointer **)(*globalData_00a7b4f0 + 8))(globalData_00a7b4f0);
   globalData_00a7b4f0 = (int32_t *)0x0;

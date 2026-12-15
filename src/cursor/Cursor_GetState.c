@@ -3,7 +3,7 @@
  *
  * Name      : Cursor_GetState
  * Module    : cursor
- * Signature : void Cursor_GetState(int32_t parameter1,uint32_t *parameter2,uint32_t *parameter3,uint32_t *parameter4, uint32_t *parameter5)
+ * Signature : void Cursor_GetState(int32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t *arg4, uint32_t *arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "cursor.h"
 
-void Cursor_GetState(int32_t parameter1,uint32_t *parameter2,uint32_t *parameter3,uint32_t *parameter4, uint32_t *parameter5)
+void Cursor_GetState(int32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t *arg4, uint32_t *arg5)
 {
-  *parameter2 = *(uint32_t *)(parameter1 + 0x24);
-  *parameter3 = *(uint32_t *)(parameter1 + 0x28);
-  *parameter4 = *(uint32_t *)(parameter1 + 0x3c);
-  *parameter5 = *(uint32_t *)(parameter1 + 0x38);
+  *arg2 = *(uint32_t *)(arg1 + 0x24);
+  *arg3 = *(uint32_t *)(arg1 + 0x28);
+  *arg4 = *(uint32_t *)(arg1 + 0x3c);
+  *arg5 = *(uint32_t *)(arg1 + 0x38);
   return;
 }

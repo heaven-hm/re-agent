@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ReadLinkID1
  * Module    : graph
- * Signature : void Graph_ReadLinkID1(int32_t parameter1)
+ * Signature : void Graph_ReadLinkID1(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "graph.h"
 
-void Graph_ReadLinkID1(int32_t parameter1)
+void Graph_ReadLinkID1(int32_t arg1)
 {
   globalData_00a77258 = 0xffffffff;
   globalData_00a77254 = 0xffffffff;
-  *(uint32_t *)(parameter1 + 0xc) = 0;
-  GraphStream_ReadValue(parameter1,&globalData_00a77258,0);
+  *(uint32_t *)(arg1 + 0xc) = 0;
+  GraphStream_ReadValue(arg1,&globalData_00a77258,0);
   return;
 }

@@ -17,19 +17,19 @@
 
 void TaskType_WarnLeaks(void)
 {
-  uint32_t unsignedValue1;
-  char *codePointer2;
-  int32_t integerValue3;
+  uint32_t uVal1;
+  char *cPtr2;
+  int32_t iVal3;
 
-  integerValue3 = 0;
-  codePointer2 = &globalData_00af5f05;
+  iVal3 = 0;
+  cPtr2 = &globalData_00af5f05;
   do {
-    if (*codePointer2 != '\0') {
-      unsignedValue1 = TaskType_GetName(integerValue3);
-      Warning_Show(string_QTasktype_s_not_deallocated_0053616c,unsignedValue1);
+    if (*cPtr2 != '\0') {
+      uVal1 = TaskType_GetName(iVal3);
+      Warning_Show(string_QTasktype_s_not_deallocated_0053616c,uVal1);
     }
-    codePointer2 = codePointer2 + 0x30;
-    integerValue3 = integerValue3 + 1;
-  } while ((int32_t)codePointer2 < 0xafa705);
+    cPtr2 = cPtr2 + 0x30;
+    iVal3 = iVal3 + 1;
+  } while ((int32_t)cPtr2 < 0xafa705);
   return;
 }

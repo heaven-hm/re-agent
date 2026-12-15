@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_SetTarget
  * Module    : menu
- * Signature : void ComputerMap_SetTarget(int32_t parameter1,int32_t parameter2)
+ * Signature : void ComputerMap_SetTarget(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "menu.h"
 
-void ComputerMap_SetTarget(int32_t parameter1,int32_t parameter2)
+void ComputerMap_SetTarget(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
 
-  integerValue1 = parameter1;
-  ComputerMap_ClearTarget(parameter1);
-  integerValue2 = parameter2;
-  if (*(int32_t *)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(parameter2 + 0x1c) * 4) != 0) {
-    unsignedValue3 = ComputerMap_GetSelectEvent();
-    if ((&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c)] != 0) {
-      unsignedValue3 = ComputerMap_GetSelectEvent();
-      (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c)])
-                (integerValue2,&parameter1);
-      if ((char)parameter1 != '\0') {
-        unsignedValue4 = TaskRef_Add(integerValue2);
-        *(uint32_t *)(integerValue1 + 0x90) = unsignedValue4;
+  iVal1 = arg1;
+  ComputerMap_ClearTarget(arg1);
+  iVal2 = arg2;
+  if (*(int32_t *)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(arg2 + 0x1c) * 4) != 0) {
+    uVal3 = ComputerMap_GetSelectEvent();
+    if ((&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)] != 0) {
+      uVal3 = ComputerMap_GetSelectEvent();
+      (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)])
+                (iVal2,&arg1);
+      if ((char)arg1 != '\0') {
+        uVal4 = TaskRef_Add(iVal2);
+        *(uint32_t *)(iVal1 + 0x90) = uVal4;
       }
     }
   }

@@ -3,7 +3,7 @@
  *
  * Name      : StateMachine_Update
  * Module    : misc
- * Signature : void StateMachine_Update(uint32_t *parameter1,uint32_t parameter2)
+ * Signature : void StateMachine_Update(uint32_t *arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,51 +15,51 @@
  */
 #include "misc.h"
 
-void StateMachine_Update(uint32_t *parameter1,uint32_t parameter2)
+void StateMachine_Update(uint32_t *arg1,uint32_t arg2)
 {
-  uint8_t *bytePointer1;
-  int32_t *pointerValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint8_t byteValue5;
-  uint8_t *bytePointer6;
-  int32_t integerValue7;
+  uint8_t *bPtr1;
+  int32_t *ptrVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint8_t bVal5;
+  uint8_t *bPtr6;
+  int32_t iVal7;
 
-  unsignedValue3 = parameter1[2];
-  integerValue4 = parameter1[6];
-  (*(CodePointer *)*parameter1)(parameter1,parameter2);
-  integerValue7 = 0;
-  parameter1[7] = 0xffffffff;
-  if (0 < integerValue4) {
-    bytePointer6 = (uint8_t *)(parameter1 + 9);
+  uVal3 = arg1[2];
+  iVal4 = arg1[6];
+  (*(CodePointer *)*arg1)(arg1,arg2);
+  iVal7 = 0;
+  arg1[7] = 0xffffffff;
+  if (0 < iVal4) {
+    bPtr6 = (uint8_t *)(arg1 + 9);
     do {
-      byteValue5 = *bytePointer6;
-      bytePointer1 = (uint8_t *)(parameter1[8] + integerValue7 * 8);
-      pointerValue2 = (int32_t *)(*(int32_t *)(parameter1[8] + 4 + integerValue7 * 8) + (uint32_t)byteValue5 * 0xc);
-      if (*pointerValue2 == 0) {
-        if ((pointerValue2[2] & unsignedValue3) == 0) goto label_004ec255;
+      bVal5 = *bPtr6;
+      bPtr1 = (uint8_t *)(arg1[8] + iVal7 * 8);
+      ptrVal2 = (int32_t *)(*(int32_t *)(arg1[8] + 4 + iVal7 * 8) + (uint32_t)bVal5 * 0xc);
+      if (*ptrVal2 == 0) {
+        if ((ptrVal2[2] & uVal3) == 0) goto label_004ec255;
 label_004ec27a:
-        if ((byteValue5 != 0) && (byteValue5 = bytePointer6[1], bytePointer6[1] = byteValue5 - 1, (uint8_t)(byteValue5 - 1) == 0)) {
+        if ((bVal5 != 0) && (bVal5 = bPtr6[1], bPtr6[1] = bVal5 - 1, (uint8_t)(bVal5 - 1) == 0)) {
 label_004ec288:
-          *bytePointer6 = 0;
-          bytePointer6[1] = 0;
+          *bPtr6 = 0;
+          bPtr6[1] = 0;
         }
       }
       else {
-        if ((pointerValue2[2] & unsignedValue3) != pointerValue2[2]) goto label_004ec27a;
+        if ((ptrVal2[2] & uVal3) != ptrVal2[2]) goto label_004ec27a;
 label_004ec255:
-        byteValue5 = byteValue5 + 1;
-        *bytePointer6 = byteValue5;
-        if (byteValue5 == *bytePointer1) {
-          parameter1[7] = integerValue7;
+        bVal5 = bVal5 + 1;
+        *bPtr6 = bVal5;
+        if (bVal5 == *bPtr1) {
+          arg1[7] = iVal7;
           goto label_004ec288;
         }
-        bytePointer6[1] = *(uint8_t *)(*(int32_t *)(bytePointer1 + 4) + 4 + (uint32_t)byteValue5 * 0xc);
+        bPtr6[1] = *(uint8_t *)(*(int32_t *)(bPtr1 + 4) + 4 + (uint32_t)bVal5 * 0xc);
       }
-      integerValue7 = integerValue7 + 1;
-      bytePointer6 = bytePointer6 + 2;
-    } while (integerValue7 < integerValue4);
+      iVal7 = iVal7 + 1;
+      bPtr6 = bPtr6 + 2;
+    } while (iVal7 < iVal4);
   }
-  (*(CodePointer *)parameter1[5])(parameter1,parameter2);
+  (*(CodePointer *)arg1[5])(arg1,arg2);
   return;
 }

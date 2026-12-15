@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_Compile
  * Module    : script
- * Signature : int32_t QscGen_Compile(uint32_t parameter1,int32_t parameter2)
+ * Signature : int32_t QscGen_Compile(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,93 +15,93 @@
  */
 #include "script.h"
 
-int32_t QscGen_Compile(uint32_t parameter1,int32_t parameter2)
+int32_t QscGen_Compile(uint32_t arg1,int32_t arg2)
 {
-  uint32_t *unsignedPointer1;
-  char characterValue2;
-  int32_t integerValue3;
-  char *codePointer4;
-  uint32_t *unsignedPointer5;
-  uint32_t *unsignedPointer6;
-  int32_t integerValue7;
-  uint32_t localValue_864;
-  uint32_t *localValue_85c;
-  uint32_t localValue_858;
-  uint32_t **localValue_854;
-  uint8_t localValue_850 [32];
-  uint8_t localValue_830 [8];
-  uint8_t localValue_828 [40];
-  uint8_t localValue_800 [2048];
+  uint32_t *uPtr1;
+  char cVal2;
+  int32_t iVal3;
+  char *cPtr4;
+  uint32_t *uPtr5;
+  uint32_t *uPtr6;
+  int32_t iVal7;
+  uint32_t local_864;
+  uint32_t *local_85c;
+  uint32_t local_858;
+  uint32_t **local_854;
+  uint8_t local_850 [32];
+  uint8_t local_830 [8];
+  uint8_t local_828 [40];
+  uint8_t local_800 [2048];
 
-  QScript_Cleanup(parameter1);
-  localValue_85c = &localValue_858;
+  QScript_Cleanup(arg1);
+  local_85c = &local_858;
   _globalData_00a442d0 = 0x20202020;
-  localValue_854 = &localValue_85c;
+  local_854 = &local_85c;
   _globalData_00a442d4 = 0x20202020;
   _globalData_00a442d8 = 0x20202020;
   _globalData_00a442dc = 0x20202020;
   _globalData_00a442e0 = 0x20202020;
-  localValue_858 = 0;
+  local_858 = 0;
   globalData_00a442c8 = 0;
   globalData_00a442e4 = 0;
-  integerValue7 = 0;
-  unsignedPointer6 = &globalData_00a43ee0;
+  iVal7 = 0;
+  uPtr6 = &globalData_00a43ee0;
   do {
-    Qvm_CallHandler(integerValue7,1,&localValue_864,0);
-    *unsignedPointer6 = 0x20202020;
-    unsignedPointer6[1] = 0x20202020;
-    unsignedPointer6[2] = 0x20202020;
-    unsignedPointer6[3] = 0x20202020;
-    *(uint16_t *)(unsignedPointer6 + 4) = 0x2020;
-    *(uint8_t *)((int32_t)unsignedPointer6 + 0x12) = 0x20;
-    *(uint8_t *)((int32_t)unsignedPointer6 + 0x13) = 0;
-    if ((char)localValue_864 != '\0') {
-      unsignedPointer5 = &localValue_864;
-      codePointer4 = (char *)((int32_t)unsignedPointer6 + 0xb);
-      characterValue2 = (char)localValue_864;
+    Qvm_CallHandler(iVal7,1,&local_864,0);
+    *uPtr6 = 0x20202020;
+    uPtr6[1] = 0x20202020;
+    uPtr6[2] = 0x20202020;
+    uPtr6[3] = 0x20202020;
+    *(uint16_t *)(uPtr6 + 4) = 0x2020;
+    *(uint8_t *)((int32_t)uPtr6 + 0x12) = 0x20;
+    *(uint8_t *)((int32_t)uPtr6 + 0x13) = 0;
+    if ((char)local_864 != '\0') {
+      uPtr5 = &local_864;
+      cPtr4 = (char *)((int32_t)uPtr6 + 0xb);
+      cVal2 = (char)local_864;
       do {
-        *codePointer4 = characterValue2;
-        characterValue2 = *(char *)((int32_t)unsignedPointer5 + 1);
-        codePointer4 = codePointer4 + 1;
-        unsignedPointer5 = (uint32_t *)((int32_t)unsignedPointer5 + 1);
-      } while (characterValue2 != '\0');
+        *cPtr4 = cVal2;
+        cVal2 = *(char *)((int32_t)uPtr5 + 1);
+        cPtr4 = cPtr4 + 1;
+        uPtr5 = (uint32_t *)((int32_t)uPtr5 + 1);
+      } while (cVal2 != '\0');
     }
-    unsignedPointer6 = unsignedPointer6 + 5;
-    integerValue7 = integerValue7 + 1;
-  } while ((int32_t)unsignedPointer6 < 0xa442b4);
+    uPtr6 = uPtr6 + 5;
+    iVal7 = iVal7 + 1;
+  } while ((int32_t)uPtr6 < 0xa442b4);
   globalData_00a965a8 = 0;
-  Lexer_Init(localValue_830,localValue_850,localValue_800,0x800);
-  Reader_InitMem(localValue_850,*(uint32_t *)(parameter2 + 0x80),*(uint32_t *)(parameter2 + 0x84));
-  integerValue7 = QFile_ReadWrite(parameter1,&globalData_00538354);
-  if (integerValue7 == 0) {
-    QscGen_Error(string_Failed_to_open_file_s_for_wri_0054775c,parameter1);
+  Lexer_Init(local_830,local_850,local_800,0x800);
+  Reader_InitMem(local_850,*(uint32_t *)(arg2 + 0x80),*(uint32_t *)(arg2 + 0x84));
+  iVal7 = QFile_ReadWrite(arg1,&globalData_00538354);
+  if (iVal7 == 0) {
+    QscGen_Error(string_Failed_to_open_file_s_for_wri_0054775c,arg1);
   }
   else {
     QscGen_Log(string_Parsing_script_and_generating_as_00547980);
     while( true ) {
-      localValue_864 = 0;
-      integerValue3 = Lexer_Next(localValue_830,localValue_828);
-      if (integerValue3 == 0) break;
-      integerValue3 = Parse_Block(localValue_830,&localValue_864);
-      if (integerValue3 == 0) {
+      local_864 = 0;
+      iVal3 = Lexer_Next(local_830,local_828);
+      if (iVal3 == 0) break;
+      iVal3 = Parse_Block(local_830,&local_864);
+      if (iVal3 == 0) {
         globalData_00a442c8 = globalData_00a442c8 + 1;
         break;
       }
-      List_AddTail(&localValue_85c,localValue_864);
-      QscGen_Statement(integerValue7,localValue_864);
+      List_AddTail(&local_85c,local_864);
+      QscGen_Statement(iVal7,local_864);
     }
-    QscGen_WriteOpcode(0,integerValue7);
-    QscGen_WriteNewline(integerValue7);
-    File_Close(integerValue7);
+    QscGen_WriteOpcode(0,iVal7);
+    QscGen_WriteNewline(iVal7);
+    File_Close(iVal7);
   }
-  unsignedPointer5 = (uint32_t *)*localValue_85c;
-  unsignedPointer6 = localValue_85c;
-  while (unsignedPointer1 = unsignedPointer5, unsignedPointer1 != (uint32_t *)0x0) {
-    List_Remove(unsignedPointer6);
-    Block_Free(unsignedPointer6);
-    unsignedPointer6 = unsignedPointer1;
-    unsignedPointer5 = (uint32_t *)*unsignedPointer1;
+  uPtr5 = (uint32_t *)*local_85c;
+  uPtr6 = local_85c;
+  while (uPtr1 = uPtr5, uPtr1 != (uint32_t *)0x0) {
+    List_Remove(uPtr6);
+    Block_Free(uPtr6);
+    uPtr6 = uPtr1;
+    uPtr5 = (uint32_t *)*uPtr1;
   }
-  Reader_Free(localValue_850);
+  Reader_Free(local_850);
   return globalData_00a442c8;
 }

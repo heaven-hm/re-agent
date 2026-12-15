@@ -3,7 +3,7 @@
  *
  * Name      : ParamString_Format
  * Module    : script
- * Signature : void ParamString_Format(uint32_t parameter1,int32_t parameter2)
+ * Signature : void ParamString_Format(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "script.h"
 
-void ParamString_Format(uint32_t parameter1,int32_t parameter2)
+void ParamString_Format(uint32_t arg1,int32_t arg2)
 {
-  char *codePointer1;
-  char characterValue2;
-  char *codePointer3;
+  char *cPtr1;
+  char cVal2;
+  char *cPtr3;
 
-  codePointer3 = *(char **)(parameter2 + 4);
-  characterValue2 = *codePointer3;
-  while (characterValue2 != '\0') {
-    codePointer1 = codePointer3 + 1;
-    codePointer3 = codePointer3 + 1;
-    characterValue2 = *codePointer1;
+  cPtr3 = *(char **)(arg2 + 4);
+  cVal2 = *cPtr3;
+  while (cVal2 != '\0') {
+    cPtr1 = cPtr3 + 1;
+    cPtr3 = cPtr3 + 1;
+    cVal2 = *cPtr1;
   }
-  Game_DataSymbolLoad(codePointer3,&globalData_0053f730,parameter1);
+  Game_DataSymbolLoad(cPtr3,&globalData_0053f730,arg1);
   return;
 }

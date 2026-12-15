@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_JoinWorldHandler
  * Module    : human
- * Signature : void HumanView_JoinWorldHandler(int32_t parameter1)
+ * Signature : void HumanView_JoinWorldHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanView_JoinWorldHandler(int32_t parameter1)
+void HumanView_JoinWorldHandler(int32_t arg1)
 {
-  if (*(char *)(parameter1 + 0xd8) != '\0') {
-    HumanView_AddToWorld(parameter1);
+  if (*(char *)(arg1 + 0xd8) != '\0') {
+    HumanView_AddToWorld(arg1);
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Script_GetArgString
  * Module    : script
- * Signature : void Script_GetArgString(int32_t parameter1,int32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+ * Signature : void Script_GetArgString(int32_t arg1,int32_t arg2,uint32_t arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "script.h"
 
-void Script_GetArgString(int32_t parameter1,int32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+void Script_GetArgString(int32_t arg1,int32_t arg2,uint32_t arg3,uint32_t arg4)
 {
-  if (*(int32_t *)(parameter1 + 4) == 0) {
-    Sys_SyntaxErrorInStringE(*(uint32_t *)(*(int32_t *)(parameter1 + 8) + parameter2 * 4),parameter3,parameter4);
+  if (*(int32_t *)(arg1 + 4) == 0) {
+    Sys_SyntaxErrorInStringE(*(uint32_t *)(*(int32_t *)(arg1 + 8) + arg2 * 4),arg3,arg4);
     return;
   }
-  Qvm_GetStringArg(parameter1,parameter2,parameter3,parameter4);
+  Qvm_GetStringArg(arg1,arg2,arg3,arg4);
   return;
 }

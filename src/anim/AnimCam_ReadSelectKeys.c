@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_ReadSelectKeys
  * Module    : anim
- * Signature : void AnimCam_ReadSelectKeys(uint32_t parameter1,int32_t parameter2)
+ * Signature : void AnimCam_ReadSelectKeys(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "anim.h"
 
-void AnimCam_ReadSelectKeys(uint32_t parameter1,int32_t parameter2)
+void AnimCam_ReadSelectKeys(uint32_t arg1,int32_t arg2)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
-  *(uint8_t *)(parameter2 + 0xd4) = 1;
+  *(uint8_t *)(arg2 + 0xd4) = 1;
   if (((globalData_00c28c7f & 0x80) != 0) || ((globalData_00c28cff & 0x80) != 0)) {
-    unsignedPointer1 = (uint32_t *)(parameter2 + 0x1b8);
+    uPtr1 = (uint32_t *)(arg2 + 0x1b8);
     if (((globalData_00c28c8c & 0x80) != 0) || ((globalData_00c28c98 & 0x80) != 0)) {
-      unsignedPointer1 = (uint32_t *)(parameter2 + 0x1bc);
+      uPtr1 = (uint32_t *)(arg2 + 0x1bc);
     }
     if ((globalData_00c28c6d & 0x80) != 0) {
-      *unsignedPointer1 = *(uint32_t *)(parameter2 + 0xd8);
+      *uPtr1 = *(uint32_t *)(arg2 + 0xd8);
     }
     if ((igi_subpiece8((const void *)&(globalData_00c28c62), 2) & 0x80) != 0) {
-      *unsignedPointer1 = *(uint32_t *)(parameter2 + 0xdc);
+      *uPtr1 = *(uint32_t *)(arg2 + 0xdc);
     }
     if ((igi_subpiece8((const void *)&(globalData_00c28c62), 3) & 0x80) != 0) {
-      *unsignedPointer1 = *(uint32_t *)(parameter2 + 0xe0);
+      *uPtr1 = *(uint32_t *)(arg2 + 0xe0);
     }
     if ((globalData_00c28c66 & 0x80) != 0) {
-      *unsignedPointer1 = *(uint32_t *)(parameter2 + 0xe4);
+      *uPtr1 = *(uint32_t *)(arg2 + 0xe4);
     }
     if ((globalData_00c28c67 & 0x80) != 0) {
-      *unsignedPointer1 = *(uint32_t *)(parameter2 + 0xe8);
+      *uPtr1 = *(uint32_t *)(arg2 + 0xe8);
     }
     if ((globalData_00c28c68 & 0x80) != 0) {
-      *unsignedPointer1 = *(uint32_t *)(parameter2 + 0xec);
+      *uPtr1 = *(uint32_t *)(arg2 + 0xec);
     }
     if ((globalData_00c28c69 & 0x80) != 0) {
-      *unsignedPointer1 = *(uint32_t *)(parameter2 + 0xf0);
+      *uPtr1 = *(uint32_t *)(arg2 + 0xf0);
     }
     if ((globalData_00c28c6a & 0x80) != 0) {
-      *unsignedPointer1 = *(uint32_t *)(parameter2 + 0xf4);
+      *uPtr1 = *(uint32_t *)(arg2 + 0xf4);
     }
     if ((globalData_00c28c6b & 0x80) != 0) {
-      *unsignedPointer1 = *(uint32_t *)(parameter2 + 0xf8);
+      *uPtr1 = *(uint32_t *)(arg2 + 0xf8);
     }
     if ((globalData_00c28c6c & 0x80) != 0) {
-      *unsignedPointer1 = *(uint32_t *)(parameter2 + 0xfc);
+      *uPtr1 = *(uint32_t *)(arg2 + 0xfc);
     }
   }
   if ((globalData_00c28c6c & 0x80) != 0) {
-    *(uint32_t *)(parameter2 + 0x1f0) = 0;
+    *(uint32_t *)(arg2 + 0x1f0) = 0;
   }
   if (((globalData_00c28c91 & 0x80) != 0) && ((globalData_00c28d91 & 0x80) == 0)) {
-    *(uint8_t *)(parameter2 + 0x214) = *(uint8_t *)(parameter2 + 0x214) ^ 1;
+    *(uint8_t *)(arg2 + 0x214) = *(uint8_t *)(arg2 + 0x214) ^ 1;
   }
   if (((globalData_00c28c92 & 0x80) != 0) && ((globalData_00c28d92 & 0x80) == 0)) {
-    *(uint8_t *)(parameter2 + 0x215) = *(uint8_t *)(parameter2 + 0x215) ^ 1;
+    *(uint8_t *)(arg2 + 0x215) = *(uint8_t *)(arg2 + 0x215) ^ 1;
   }
   if (((globalData_00c28c93 & 0x80) != 0) && ((globalData_00c28d93 & 0x80) == 0)) {
-    *(uint8_t *)(parameter2 + 0x216) = *(uint8_t *)(parameter2 + 0x216) ^ 1;
+    *(uint8_t *)(arg2 + 0x216) = *(uint8_t *)(arg2 + 0x216) ^ 1;
   }
   return;
 }

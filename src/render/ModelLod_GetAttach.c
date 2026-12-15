@@ -3,7 +3,7 @@
  *
  * Name      : ModelLod_GetAttach
  * Module    : render
- * Signature : int32_t ModelLod_GetAttach(int32_t parameter1,int32_t parameter2)
+ * Signature : int32_t ModelLod_GetAttach(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-int32_t ModelLod_GetAttach(int32_t parameter1,int32_t parameter2)
+int32_t ModelLod_GetAttach(int32_t arg1,int32_t arg2)
 {
-  return *(int32_t *)(*(int32_t *)(*(int32_t *)(parameter1 + 0xc) + 0xc) + 0x8c) + parameter2 * 0x44;
+  return *(int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0xc) + 0xc) + 0x8c) + arg2 * 0x44;
 }

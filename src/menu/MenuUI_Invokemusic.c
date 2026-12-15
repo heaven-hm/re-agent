@@ -3,7 +3,7 @@
  *
  * Name      : MenuUI_Invokemusic
  * Module    : menu
- * Signature : void MenuUI_Invokemusic(int32_t parameter1)
+ * Signature : void MenuUI_Invokemusic(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "menu.h"
 
-void MenuUI_Invokemusic(int32_t parameter1)
+void MenuUI_Invokemusic(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  uint8_t *bytePointer2;
-  int32_t integerValue3;
-  uint8_t byteValue4;
-  uint8_t byteValue5;
-  char characterValue6;
-  uint32_t unsignedValue7;
-  int32_t integerValue8;
-  uint8_t *bytePointer9;
-  int32_t *pointerValue10;
-  bool byteValue11;
-  int32_t stackIntegerValue_4;
+  int32_t *ptrVal1;
+  uint8_t *bPtr2;
+  int32_t iVal3;
+  uint8_t bVal4;
+  uint8_t bVal5;
+  char cVal6;
+  uint32_t uVal7;
+  int32_t iVal8;
+  uint8_t *bPtr9;
+  int32_t *ptrVal10;
+  bool bVal11;
+  int32_t stackI_4;
 
-  integerValue3 = parameter1;
-  bytePointer2 = (uint8_t *)(parameter1 + 0x27cc);
-  if ((*(char *)(parameter1 + 0x282c) != '\0') && (*(char *)(parameter1 + 0x26bf) != '\0')) {
-    MenuManager_PlayMusic(parameter1);
+  iVal3 = arg1;
+  bPtr2 = (uint8_t *)(arg1 + 0x27cc);
+  if ((*(char *)(arg1 + 0x282c) != '\0') && (*(char *)(arg1 + 0x26bf) != '\0')) {
+    MenuManager_PlayMusic(arg1);
   }
-  integerValue8 = *(int32_t *)(integerValue3 + 0x27e0);
-  if (integerValue8 != 0) {
-    (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(integerValue8 + 0x1c) * 4))(integerValue8);
+  iVal8 = *(int32_t *)(iVal3 + 0x27e0);
+  if (iVal8 != 0) {
+    (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(iVal8 + 0x1c) * 4))(iVal8);
   }
-  (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(*(int32_t *)(integerValue3 + 0x27c8) + 0x1c) * 4))
-            (*(int32_t *)(integerValue3 + 0x27c8));
-  if (*(char *)(integerValue3 + 0x26c3) != '\0') {
-    integerValue8 = 5;
-    byteValue11 = true;
-    bytePointer9 = bytePointer2;
-    pointerValue10 = &globalData_0057bac8;
+  (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(*(int32_t *)(iVal3 + 0x27c8) + 0x1c) * 4))
+            (*(int32_t *)(iVal3 + 0x27c8));
+  if (*(char *)(iVal3 + 0x26c3) != '\0') {
+    iVal8 = 5;
+    bVal11 = true;
+    bPtr9 = bPtr2;
+    ptrVal10 = &globalData_0057bac8;
     do {
-      if (integerValue8 == 0) break;
-      integerValue8 = integerValue8 + -1;
-      byteValue11 = *(int32_t *)bytePointer9 == *pointerValue10;
-      bytePointer9 = bytePointer9 + 4;
-      pointerValue10 = pointerValue10 + 1;
-    } while (byteValue11);
-    if (((((byteValue11) && (*(int32_t *)(integerValue3 + 0x38) == globalData_0057baec)) &&
-         (*(int32_t *)(integerValue3 + 0x30) == globalData_0057bae4)) &&
-        ((integerValue8 = Keys_GetCount(), integerValue8 == 0 && (*(char *)(integerValue3 + 0x26c4) == '\0')))) &&
-       (*(int32_t *)(integerValue3 + 0x27e8) == 0)) {
+      if (iVal8 == 0) break;
+      iVal8 = iVal8 + -1;
+      bVal11 = *(int32_t *)bPtr9 == *ptrVal10;
+      bPtr9 = bPtr9 + 4;
+      ptrVal10 = ptrVal10 + 1;
+    } while (bVal11);
+    if (((((bVal11) && (*(int32_t *)(iVal3 + 0x38) == globalData_0057baec)) &&
+         (*(int32_t *)(iVal3 + 0x30) == globalData_0057bae4)) &&
+        ((iVal8 = Keys_GetCount(), iVal8 == 0 && (*(char *)(iVal3 + 0x26c4) == '\0')))) &&
+       (*(int32_t *)(iVal3 + 0x27e8) == 0)) {
       if (0xe10 < globalData_0057bae8) {
-        MenuManager_Free(integerValue3);
+        MenuManager_Free(iVal3);
         Flow_SetRequest(8);
         globalData_0057bae8 = 0;
         return;
@@ -68,174 +68,174 @@ void MenuUI_Invokemusic(int32_t parameter1)
     else {
       globalData_0057bae8 = 0;
     }
-    bytePointer9 = bytePointer2;
-    pointerValue10 = &globalData_0057bac8;
-    for (integerValue8 = 5; integerValue8 != 0; integerValue8 = integerValue8 + -1) {
-      *pointerValue10 = *(int32_t *)bytePointer9;
-      bytePointer9 = bytePointer9 + 4;
-      pointerValue10 = pointerValue10 + 1;
+    bPtr9 = bPtr2;
+    ptrVal10 = &globalData_0057bac8;
+    for (iVal8 = 5; iVal8 != 0; iVal8 = iVal8 + -1) {
+      *ptrVal10 = *(int32_t *)bPtr9;
+      bPtr9 = bPtr9 + 4;
+      ptrVal10 = ptrVal10 + 1;
     }
-    globalData_0057baec = *(int32_t *)(integerValue3 + 0x38);
-    globalData_0057bae4 = *(int32_t *)(integerValue3 + 0x30);
-    *(uint8_t *)(integerValue3 + 0x26c4) = 0;
+    globalData_0057baec = *(int32_t *)(iVal3 + 0x38);
+    globalData_0057bae4 = *(int32_t *)(iVal3 + 0x30);
+    *(uint8_t *)(iVal3 + 0x26c4) = 0;
   }
-  if (*(int32_t *)(integerValue3 + 0x28) != 9) {
+  if (*(int32_t *)(iVal3 + 0x28) != 9) {
     globalData_0057badc = 0;
   }
-  switch(*(int32_t *)(integerValue3 + 0x28)) {
+  switch(*(int32_t *)(iVal3 + 0x28)) {
   case 0:
   case 1:
-    MenuManager_OpenScreen(integerValue3,*(uint32_t *)(integerValue3 + 0x20),*(int32_t *)(integerValue3 + 0x28) == 0);
+    MenuManager_OpenScreen(iVal3,*(uint32_t *)(iVal3 + 0x20),*(int32_t *)(iVal3 + 0x28) == 0);
     goto label_0041831a;
   case 2:
-    MenuManager_ReadInput(integerValue3);
-    pointerValue10 = (int32_t *)(integerValue3 + 0x27dc);
-    pointerValue1 = (int32_t *)(integerValue3 + 0x27d8);
-    Cursor_GetState(*(uint32_t *)(integerValue3 + 0x27c8),pointerValue1,pointerValue10,&parameter1,&stackIntegerValue_4);
-    *bytePointer2 = (uint8_t)parameter1;
-    *(uint8_t *)(integerValue3 + 0x27cd) = parameter1 != stackIntegerValue_4 & (uint8_t)parameter1;
-    *(bool *)(integerValue3 + 0x27ce) = parameter1 == 0 && parameter1 != stackIntegerValue_4;
-    integerValue8 = Display_GetMode();
-    *pointerValue1 = *pointerValue1 + (0x140 - (*(int32_t *)(integerValue8 + 4) >> 1));
-    integerValue8 = Display_GetMode();
-    *pointerValue10 = *pointerValue10 + (0xf0 - (*(int32_t *)(integerValue8 + 8) >> 1));
+    MenuManager_ReadInput(iVal3);
+    ptrVal10 = (int32_t *)(iVal3 + 0x27dc);
+    ptrVal1 = (int32_t *)(iVal3 + 0x27d8);
+    Cursor_GetState(*(uint32_t *)(iVal3 + 0x27c8),ptrVal1,ptrVal10,&arg1,&stackI_4);
+    *bPtr2 = (uint8_t)arg1;
+    *(uint8_t *)(iVal3 + 0x27cd) = arg1 != stackI_4 & (uint8_t)arg1;
+    *(bool *)(iVal3 + 0x27ce) = arg1 == 0 && arg1 != stackI_4;
+    iVal8 = Display_GetMode();
+    *ptrVal1 = *ptrVal1 + (0x140 - (*(int32_t *)(iVal8 + 4) >> 1));
+    iVal8 = Display_GetMode();
+    *ptrVal10 = *ptrVal10 + (0xf0 - (*(int32_t *)(iVal8 + 8) >> 1));
   default:
 switchTable_004181b9_default:
-    integerValue8 = *(int32_t *)(integerValue3 + 0x34);
-    if (integerValue8 != 0) {
-      (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(integerValue8 + 0x1c) * 4))(integerValue8);
+    iVal8 = *(int32_t *)(iVal3 + 0x34);
+    if (iVal8 != 0) {
+      (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(iVal8 + 0x1c) * 4))(iVal8);
       return;
     }
-    integerValue3 = *(int32_t *)(integerValue3 + 0x30);
-    if (integerValue3 != 0) {
-      (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(integerValue3 + 0x1c) * 4))(integerValue3);
+    iVal3 = *(int32_t *)(iVal3 + 0x30);
+    if (iVal3 != 0) {
+      (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c) * 4))(iVal3);
     }
     break;
   case 3:
-    *(uint8_t *)(integerValue3 + 0x27cd) = 0;
-    *(uint8_t *)(integerValue3 + 0x27ce) = 0;
-    *bytePointer2 = 0;
+    *(uint8_t *)(iVal3 + 0x27cd) = 0;
+    *(uint8_t *)(iVal3 + 0x27ce) = 0;
+    *bPtr2 = 0;
     goto switchTable_004181b9_default;
   case 4:
-    MenuManager_Refresh(integerValue3,0);
+    MenuManager_Refresh(iVal3,0);
 label_0041831a:
-    *(uint32_t *)(integerValue3 + 0xcc) = 0;
-    *(uint32_t *)(integerValue3 + 0xc4) = 0;
-    *(uint32_t *)(integerValue3 + 200) = 0;
-    *(uint32_t *)(integerValue3 + 0x28) = 5;
+    *(uint32_t *)(iVal3 + 0xcc) = 0;
+    *(uint32_t *)(iVal3 + 0xc4) = 0;
+    *(uint32_t *)(iVal3 + 200) = 0;
+    *(uint32_t *)(iVal3 + 0x28) = 5;
     return;
   case 5:
   case 7:
-    if (*(int32_t *)(integerValue3 + 0xcc) != 0x10) {
-      *(uint32_t *)(integerValue3 + 0xcc) =
-           (2 - (uint32_t)(*(char *)(integerValue3 + 0x26c1) != '\0')) + *(int32_t *)(integerValue3 + 0xcc);
+    if (*(int32_t *)(iVal3 + 0xcc) != 0x10) {
+      *(uint32_t *)(iVal3 + 0xcc) =
+           (2 - (uint32_t)(*(char *)(iVal3 + 0x26c1) != '\0')) + *(int32_t *)(iVal3 + 0xcc);
     }
-    if (*(int32_t *)(integerValue3 + 200) == 0x10) {
-      *(uint32_t *)(integerValue3 + 0x28) = 2;
+    if (*(int32_t *)(iVal3 + 200) == 0x10) {
+      *(uint32_t *)(iVal3 + 0x28) = 2;
       Keys_Clear();
       return;
     }
     break;
   case 6:
   case 8:
-    if (*(int32_t *)(integerValue3 + 0xcc) != 0) {
-      *(uint32_t *)(integerValue3 + 0xcc) =
-           *(int32_t *)(integerValue3 + 0xcc) - (2 - (uint32_t)(*(char *)(integerValue3 + 0x26c1) != '\0'));
+    if (*(int32_t *)(iVal3 + 0xcc) != 0) {
+      *(uint32_t *)(iVal3 + 0xcc) =
+           *(int32_t *)(iVal3 + 0xcc) - (2 - (uint32_t)(*(char *)(iVal3 + 0x26c1) != '\0'));
     }
-    if (*(int32_t *)(integerValue3 + 200) == 0) {
-      *(uint32_t *)(integerValue3 + 0x28) = *(uint32_t *)(integerValue3 + 0x2c);
-      MenuManager_ClosePopup(integerValue3);
+    if (*(int32_t *)(iVal3 + 200) == 0) {
+      *(uint32_t *)(iVal3 + 0x28) = *(uint32_t *)(iVal3 + 0x2c);
+      MenuManager_ClosePopup(iVal3);
       return;
     }
     break;
   case 9:
     if (((igi_subpiece8((const void *)&(globalData_00c28c62), 1) & 0x80) == 0) || ((igi_subpiece8((const void *)&(globalData_00c28d62), 1) & 0x80) != 0)) {
-      byteValue11 = false;
+      bVal11 = false;
     }
     else {
-      byteValue11 = true;
+      bVal11 = true;
     }
-    characterValue6 = LevelFlow_IsFailed();
-    if (characterValue6 != '\0') {
-      unsignedValue7 = Game_GetPlayer(0);
-      characterValue6 = Human_IsDead(unsignedValue7);
-      if (characterValue6 == '\0') {
+    cVal6 = LevelFlow_IsFailed();
+    if (cVal6 != '\0') {
+      uVal7 = Game_GetPlayer(0);
+      cVal6 = Human_IsDead(uVal7);
+      if (cVal6 == '\0') {
         if (globalData_0057badc < 0x97) {
           globalData_0057badc = globalData_0057badc + 1;
         }
         else {
-          byteValue11 = true;
+          bVal11 = true;
           globalData_0057badc = 0;
         }
       }
     }
-    unsignedValue7 = Game_GetPlayer(0);
-    characterValue6 = Human_IsDead(unsignedValue7);
-    if (characterValue6 != '\0') {
+    uVal7 = Game_GetPlayer(0);
+    cVal6 = Human_IsDead(uVal7);
+    if (cVal6 != '\0') {
       if (((globalData_00c28c9b & 0x80) == 0) || ((globalData_00c28d9b & 0x80) != 0)) {
-        byteValue5 = 0;
+        bVal5 = 0;
       }
       else {
-        byteValue5 = 1;
+        bVal5 = 1;
       }
       if (((globalData_00c28c7e & 0x80) == 0) || ((globalData_00c28d7e & 0x80) != 0)) {
-        byteValue4 = 0;
+        bVal4 = 0;
       }
       else {
-        byteValue4 = 1;
+        bVal4 = 1;
       }
-      byteValue11 = (bool)(byteValue11 | byteValue5 | byteValue4);
+      bVal11 = (bool)(bVal11 | bVal5 | bVal4);
     }
-    if (byteValue11) {
-      *(uint32_t *)(integerValue3 + 0x30) = 0;
-      MenuManager_Reset(integerValue3);
-      characterValue6 = Game_IsPaused();
-      if (characterValue6 == '\0') {
+    if (bVal11) {
+      *(uint32_t *)(iVal3 + 0x30) = 0;
+      MenuManager_Reset(iVal3);
+      cVal6 = Game_IsPaused();
+      if (cVal6 == '\0') {
         Game_SetPaused(1);
         return;
       }
     }
     else {
-      characterValue6 = Game_IsPaused();
-      if (characterValue6 != '\0') {
+      cVal6 = Game_IsPaused();
+      if (cVal6 != '\0') {
         Game_SetPaused(0);
         return;
       }
     }
     break;
   case 10:
-    MenuManager_Free(integerValue3);
+    MenuManager_Free(iVal3);
     Flow_SetRequest(1);
     return;
   case 0xb:
     Flow_SetRequest(6);
-    *(uint32_t *)(integerValue3 + 0x28) = 9;
+    *(uint32_t *)(iVal3 + 0x28) = 9;
     return;
   case 0xc:
     Flow_SetRequest(5);
-    *(uint32_t *)(integerValue3 + 0x28) = 9;
+    *(uint32_t *)(iVal3 + 0x28) = 9;
     return;
   case 0xd:
-    MenuManager_Free(integerValue3);
+    MenuManager_Free(iVal3);
     Flow_SetRequest(4);
     return;
   case 0xe:
-    MenuManager_OpenPopup(integerValue3);
-    *(uint32_t *)(integerValue3 + 0xcc) = 0;
-    *(uint32_t *)(integerValue3 + 200) = 0;
-    *(uint32_t *)(integerValue3 + 0xc4) = 0;
-    *(uint32_t *)(integerValue3 + 0x28) = 7;
+    MenuManager_OpenPopup(iVal3);
+    *(uint32_t *)(iVal3 + 0xcc) = 0;
+    *(uint32_t *)(iVal3 + 200) = 0;
+    *(uint32_t *)(iVal3 + 0xc4) = 0;
+    *(uint32_t *)(iVal3 + 0x28) = 7;
     return;
   case 0xf:
-    *(uint32_t *)(integerValue3 + 0x28) = 2;
-    *(uint32_t *)(integerValue3 + 0xcc) = 0x10;
-    *(uint32_t *)(integerValue3 + 200) = 0x10;
-    *(uint32_t *)(integerValue3 + 0xc4) = 0x10;
+    *(uint32_t *)(iVal3 + 0x28) = 2;
+    *(uint32_t *)(iVal3 + 0xcc) = 0x10;
+    *(uint32_t *)(iVal3 + 200) = 0x10;
+    *(uint32_t *)(iVal3 + 0xc4) = 0x10;
     return;
   case 0x10:
     break;
   case 0x11:
-    *(uint32_t *)(integerValue3 + 0x28) = 9;
+    *(uint32_t *)(iVal3 + 0x28) = 9;
     return;
   }
   return;

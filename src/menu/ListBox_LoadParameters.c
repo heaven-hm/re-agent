@@ -3,7 +3,7 @@
  *
  * Name      : ListBox_LoadParameters
  * Module    : menu
- * Signature : void ListBox_LoadParameters(int32_t parameter1)
+ * Signature : void ListBox_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,42 +15,42 @@
  */
 #include "menu.h"
 
-void ListBox_LoadParameters(int32_t parameter1)
+void ListBox_LoadParameters(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
 
-  integerValue5 = *(int32_t *)(parameter1 + 0xd4);
-  integerValue1 = *(int32_t *)(parameter1 + 0xbe8);
-  integerValue2 = *(int32_t *)(parameter1 + 0xd8);
-  (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(integerValue5 + 0x1c) * 4))(integerValue5);
-  (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c) * 4))(integerValue2);
-  integerValue3 = *(int32_t *)(parameter1 + 0xbe0);
-  if (integerValue3 != 0) {
-    if ((*(char *)(integerValue5 + 0x4b) == '\0') && (*(int32_t *)(parameter1 + 0x50) != -1)) {
-      if ((*(char *)(integerValue2 + 0x4b) != '\0') || (*(int32_t *)(parameter1 + 0x50) == -2)) {
-        *(int32_t *)(parameter1 + 0xbe4) = (*(int32_t *)(parameter1 + 0xbe4) + 1) % integerValue3;
+  iVal5 = *(int32_t *)(arg1 + 0xd4);
+  iVal1 = *(int32_t *)(arg1 + 0xbe8);
+  iVal2 = *(int32_t *)(arg1 + 0xd8);
+  (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(iVal5 + 0x1c) * 4))(iVal5);
+  (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c) * 4))(iVal2);
+  iVal3 = *(int32_t *)(arg1 + 0xbe0);
+  if (iVal3 != 0) {
+    if ((*(char *)(iVal5 + 0x4b) == '\0') && (*(int32_t *)(arg1 + 0x50) != -1)) {
+      if ((*(char *)(iVal2 + 0x4b) != '\0') || (*(int32_t *)(arg1 + 0x50) == -2)) {
+        *(int32_t *)(arg1 + 0xbe4) = (*(int32_t *)(arg1 + 0xbe4) + 1) % iVal3;
       }
     }
     else {
-      integerValue5 = *(int32_t *)(parameter1 + 0xbe4) + -1;
-      *(int32_t *)(parameter1 + 0xbe4) = integerValue5;
-      if (integerValue5 == -1) {
-        *(int32_t *)(parameter1 + 0xbe4) = integerValue3 + -1;
+      iVal5 = *(int32_t *)(arg1 + 0xbe4) + -1;
+      *(int32_t *)(arg1 + 0xbe4) = iVal5;
+      if (iVal5 == -1) {
+        *(int32_t *)(arg1 + 0xbe4) = iVal3 + -1;
       }
     }
-    *(uint32_t *)(parameter1 + 0xbe8) =
-         *(uint32_t *)(parameter1 + 0xe0 + *(int32_t *)(parameter1 + 0xbe4) * 0x2c);
+    *(uint32_t *)(arg1 + 0xbe8) =
+         *(uint32_t *)(arg1 + 0xe0 + *(int32_t *)(arg1 + 0xbe4) * 0x2c);
   }
-  *(uint32_t *)(parameter1 + 0x50) = 0;
-  if (integerValue1 != *(int32_t *)(parameter1 + 0xbe8)) {
+  *(uint32_t *)(arg1 + 0x50) = 0;
+  if (iVal1 != *(int32_t *)(arg1 + 0xbe8)) {
     Sound_PlayName(string_menu_high_00539a70,0,0);
-    VarString_EvalReal(parameter1 + 0xce8,parameter1);
+    VarString_EvalReal(arg1 + 0xce8,arg1);
   }
-  unsignedValue4 = MenuWindow_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue4 & 0xffff) * 4))(parameter1);
+  uVal4 = MenuWindow_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (uVal4 & 0xffff) * 4))(arg1);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MenuUI_Processglowspr
  * Module    : menu
- * Signature : void MenuUI_Processglowspr(int32_t parameter1,uint32_t parameter2)
+ * Signature : void MenuUI_Processglowspr(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.182, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,51 +15,51 @@
  */
 #include "menu.h"
 
-void MenuUI_Processglowspr(int32_t parameter1,uint32_t parameter2)
+void MenuUI_Processglowspr(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
-  uint32_t unsignedValue7;
-  uint32_t unsignedValue8;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  int32_t iVal6;
+  uint32_t uVal7;
+  uint32_t uVal8;
 
-  *(uint32_t *)(parameter1 + 0x28) = 0;
-  *(uint32_t *)(parameter1 + 0x2c) = 0;
-  if (*(int32_t *)(parameter1 + 0x44) != 0) {
-    integerValue3 = MenuManager_FindFont(*(int32_t *)(parameter1 + 0x44),parameter1 + 0x94);
-    unsignedValue4 = MenuManager_FindSprite(*(uint32_t *)(parameter1 + 0x44),string_glow_spr_0053b758);
-    *(uint32_t *)(parameter1 + 0x16c) = unsignedValue4;
-    if (*(int32_t *)(parameter1 + 0x114) != 0) {
-      Text_Free(*(int32_t *)(parameter1 + 0x114));
-      *(uint32_t *)(parameter1 + 0x114) = 0;
+  *(uint32_t *)(arg1 + 0x28) = 0;
+  *(uint32_t *)(arg1 + 0x2c) = 0;
+  if (*(int32_t *)(arg1 + 0x44) != 0) {
+    iVal3 = MenuManager_FindFont(*(int32_t *)(arg1 + 0x44),arg1 + 0x94);
+    uVal4 = MenuManager_FindSprite(*(uint32_t *)(arg1 + 0x44),string_glow_spr_0053b758);
+    *(uint32_t *)(arg1 + 0x16c) = uVal4;
+    if (*(int32_t *)(arg1 + 0x114) != 0) {
+      Text_Free(*(int32_t *)(arg1 + 0x114));
+      *(uint32_t *)(arg1 + 0x114) = 0;
     }
-    if (integerValue3 != 0) {
-      integerValue5 = Display_GetMode();
-      integerValue5 = *(int32_t *)(integerValue5 + 4);
-      integerValue1 = *(int32_t *)(parameter1 + 0x20);
-      integerValue6 = Display_GetMode();
-      integerValue6 = *(int32_t *)(integerValue6 + 8);
-      integerValue2 = *(int32_t *)(parameter1 + 0x24);
-      unsignedValue4 = MenuManager_GetString(*(uint32_t *)(parameter1 + 0x44),parameter1 + 0x54);
-      integerValue3 = Text_New(integerValue3,(float)((integerValue5 >> 1) + -0x140 + integerValue1),
-                       (float)((integerValue6 >> 1) + -0xf0 + integerValue2),unsignedValue4);
-      *(int32_t *)(parameter1 + 0x114) = integerValue3;
-      *(uint32_t *)(integerValue3 + 0x20) = 0;
-      unsignedValue4 = Text_GetWidth(*(uint32_t *)(parameter1 + 0x114));
-      *(uint32_t *)(parameter1 + 0x28) = unsignedValue4;
-      unsignedValue4 = Text_GetHeight(*(uint32_t *)(parameter1 + 0x114));
-      *(uint32_t *)(parameter1 + 0x2c) = unsignedValue4;
+    if (iVal3 != 0) {
+      iVal5 = Display_GetMode();
+      iVal5 = *(int32_t *)(iVal5 + 4);
+      iVal1 = *(int32_t *)(arg1 + 0x20);
+      iVal6 = Display_GetMode();
+      iVal6 = *(int32_t *)(iVal6 + 8);
+      iVal2 = *(int32_t *)(arg1 + 0x24);
+      uVal4 = MenuManager_GetString(*(uint32_t *)(arg1 + 0x44),arg1 + 0x54);
+      iVal3 = Text_New(iVal3,(float)((iVal5 >> 1) + -0x140 + iVal1),
+                       (float)((iVal6 >> 1) + -0xf0 + iVal2),uVal4);
+      *(int32_t *)(arg1 + 0x114) = iVal3;
+      *(uint32_t *)(iVal3 + 0x20) = 0;
+      uVal4 = Text_GetWidth(*(uint32_t *)(arg1 + 0x114));
+      *(uint32_t *)(arg1 + 0x28) = uVal4;
+      uVal4 = Text_GetHeight(*(uint32_t *)(arg1 + 0x114));
+      *(uint32_t *)(arg1 + 0x2c) = uVal4;
     }
   }
-  VarString_Bind((int32_t *)(parameter1 + 0x11c),parameter1);
-  if (*(int32_t *)(parameter1 + 0x11c) != 0) {
-    *(uint8_t *)(parameter1 + 0x4c) = 1;
+  VarString_Bind((int32_t *)(arg1 + 0x11c),arg1);
+  if (*(int32_t *)(arg1 + 0x11c) != 0) {
+    *(uint8_t *)(arg1 + 0x4c) = 1;
   }
-  unsignedValue7 = Param_GetChangedEvent();
-  unsignedValue8 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (unsignedValue8 & 0xffff)])(parameter1,parameter2);
+  uVal7 = Param_GetChangedEvent();
+  uVal8 = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uVal8 & 0xffff)])(arg1,arg2);
   return;
 }

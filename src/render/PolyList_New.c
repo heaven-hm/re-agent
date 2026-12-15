@@ -3,7 +3,7 @@
  *
  * Name      : PolyList_New
  * Module    : render
- * Signature : int32_t PolyList_New(uint32_t parameter1,int32_t parameter2,uint32_t *parameter3,uint32_t *parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,int32_t parameter8, uint32_t parameter9,uint32_t parameter10,uint32_t parameter11)
+ * Signature : int32_t PolyList_New(uint32_t arg1,int32_t arg2,uint32_t *arg3,uint32_t *arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,int32_t arg8, uint32_t arg9,uint32_t arg10,uint32_t arg11)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "render.h"
 
-int32_t PolyList_New(uint32_t parameter1,int32_t parameter2,uint32_t *parameter3,uint32_t *parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,int32_t parameter8, uint32_t parameter9,uint32_t parameter10,uint32_t parameter11)
+int32_t PolyList_New(uint32_t arg1,int32_t arg2,uint32_t *arg3,uint32_t *arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,int32_t arg8, uint32_t arg9,uint32_t arg10,uint32_t arg11)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
 
-  integerValue1 = Task_New(parameter2,globalData_00543c64,0);
-  *(uint32_t *)(integerValue1 + 0x68) = parameter1;
-  *(uint32_t *)(integerValue1 + 0x6c) = parameter5;
-  *(uint32_t *)(integerValue1 + 0x9c) = parameter6;
-  *(uint32_t *)(integerValue1 + 0xa0) = parameter7;
-  *(int32_t *)(integerValue1 + 0xa8) = parameter8;
-  *(uint32_t *)(integerValue1 + 0xa4) = parameter9;
-  *(uint32_t *)(integerValue1 + 0xb0) = parameter10;
-  *(uint32_t *)(integerValue1 + 0xac) = parameter11;
-  *(uint32_t *)(integerValue1 + 0x98) = 0;
-  if (parameter2 == 0) {
-    *(uint32_t *)(integerValue1 + 0xb4) = 0;
+  iVal1 = Task_New(arg2,globalData_00543c64,0);
+  *(uint32_t *)(iVal1 + 0x68) = arg1;
+  *(uint32_t *)(iVal1 + 0x6c) = arg5;
+  *(uint32_t *)(iVal1 + 0x9c) = arg6;
+  *(uint32_t *)(iVal1 + 0xa0) = arg7;
+  *(int32_t *)(iVal1 + 0xa8) = arg8;
+  *(uint32_t *)(iVal1 + 0xa4) = arg9;
+  *(uint32_t *)(iVal1 + 0xb0) = arg10;
+  *(uint32_t *)(iVal1 + 0xac) = arg11;
+  *(uint32_t *)(iVal1 + 0x98) = 0;
+  if (arg2 == 0) {
+    *(uint32_t *)(iVal1 + 0xb4) = 0;
   }
   else {
-    unsignedValue2 = TaskRef_Add(parameter2);
-    *(uint32_t *)(integerValue1 + 0xb4) = unsignedValue2;
+    uVal2 = TaskRef_Add(arg2);
+    *(uint32_t *)(iVal1 + 0xb4) = uVal2;
   }
-  unsignedPointer4 = (uint32_t *)(integerValue1 + 0x20);
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer4 = *parameter3;
-    parameter3 = parameter3 + 1;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  uPtr4 = (uint32_t *)(iVal1 + 0x20);
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr4 = *arg3;
+    arg3 = arg3 + 1;
+    uPtr4 = uPtr4 + 1;
   }
-  unsignedPointer4 = (uint32_t *)(integerValue1 + 0x70);
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer4 = *parameter4;
-    parameter4 = parameter4 + 1;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  uPtr4 = (uint32_t *)(iVal1 + 0x70);
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr4 = *arg4;
+    arg4 = arg4 + 1;
+    uPtr4 = uPtr4 + 1;
   }
-  if (parameter8 != 0) {
-    DynCube_ListAdd(parameter1,integerValue1,0);
+  if (arg8 != 0) {
+    DynCube_ListAdd(arg1,iVal1,0);
   }
-  return integerValue1;
+  return iVal1;
 }

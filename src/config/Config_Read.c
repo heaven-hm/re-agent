@@ -3,7 +3,7 @@
  *
  * Name      : Config_Read
  * Module    : config
- * Signature : void Config_Read(uint32_t parameter1)
+ * Signature : void Config_Read(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "config.h"
 
-void Config_Read(uint32_t parameter1)
+void Config_Read(uint32_t arg1)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = Script_Load(parameter1);
-  if (integerValue1 == 0) {
+  iVal1 = Script_Load(arg1);
+  if (iVal1 == 0) {
     Config_ResetProfiles();
     Config_AddMissingKeys();
     Config_FixDisplayModes();
     Config_Apply();
     return;
   }
-  Script_Run(integerValue1);
-  Script_Free(integerValue1);
+  Script_Run(iVal1);
+  Script_Free(iVal1);
   Config_AddMissingKeys();
   Config_FixDisplayModes();
   Config_Apply();

@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_UseHandler
  * Module    : camera
- * Signature : void BinocularOverlay_UseHandler(int32_t parameter1,int32_t parameter2)
+ * Signature : void BinocularOverlay_UseHandler(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,79 +15,79 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_UseHandler(int32_t parameter1,int32_t parameter2)
+void BinocularOverlay_UseHandler(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  float *floatPointer3;
-  uint32_t *unsignedPointer4;
-  float *floatPointer5;
-  float *floatPointer6;
-  uint32_t *unsignedPointer7;
-  float stackFloatValue_50;
-  float stackFloatValue_4c;
-  float stackFloatValue_48;
-  float stackFloatValue_44;
-  float stackFloatValue_40;
-  float stackFloatValue_3c;
-  float stackFloatValue_38;
-  float stackFloatValue_34;
-  float stackFloatValue_30;
-  int32_t stackIntegerValue_2c;
+  int32_t iVal1;
+  int32_t iVal2;
+  float *fPtr3;
+  uint32_t *uPtr4;
+  float *fPtr5;
+  float *fPtr6;
+  uint32_t *uPtr7;
+  float stackF_50;
+  float stackF_4c;
+  float stackF_48;
+  float stackF_44;
+  float stackF_40;
+  float stackF_3c;
+  float stackF_38;
+  float stackF_34;
+  float stackF_30;
+  int32_t stackI_2c;
   float afStack_28 [4];
-  float stackFloatValue_18;
-  float stackFloatValue_14;
-  float stackFloatValue_10;
-  float stackFloatValue_c;
-  float stackFloatValue_8;
-  int32_t stackIntegerValue_4;
+  float stackF_18;
+  float stackF_14;
+  float stackF_10;
+  float stackF_c;
+  float stackF_8;
+  int32_t stackI_4;
 
-  floatPointer6 = (float *)(parameter1 + 0x38);
-  integerValue1 = *(int32_t *)(*(int32_t *)(parameter2 + 0x2c) + 0x4ec);
-  floatPointer3 = (float *)(integerValue1 + 0xf8);
-  floatPointer5 = floatPointer6;
-  for (integerValue2 = 10; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *floatPointer5 = *floatPointer3;
-    floatPointer3 = floatPointer3 + 1;
-    floatPointer5 = floatPointer5 + 1;
+  fPtr6 = (float *)(arg1 + 0x38);
+  iVal1 = *(int32_t *)(*(int32_t *)(arg2 + 0x2c) + 0x4ec);
+  fPtr3 = (float *)(iVal1 + 0xf8);
+  fPtr5 = fPtr6;
+  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *fPtr5 = *fPtr3;
+    fPtr3 = fPtr3 + 1;
+    fPtr5 = fPtr5 + 1;
   }
-  Matrix_SetEuler(&stackFloatValue_50,0x4096cbe4,0,0);
+  Matrix_SetEuler(&stackF_50,0x4096cbe4,0,0);
   afStack_28[0] =
-       stackFloatValue_44 * *(float *)(parameter1 + 0x3c) +
-       stackFloatValue_50 * *floatPointer6 + stackFloatValue_38 * *(float *)(parameter1 + 0x40);
+       stackF_44 * *(float *)(arg1 + 0x3c) +
+       stackF_50 * *fPtr6 + stackF_38 * *(float *)(arg1 + 0x40);
   afStack_28[1] =
-       stackFloatValue_40 * *(float *)(parameter1 + 0x3c) +
-       stackFloatValue_4c * *floatPointer6 + stackFloatValue_34 * *(float *)(parameter1 + 0x40);
+       stackF_40 * *(float *)(arg1 + 0x3c) +
+       stackF_4c * *fPtr6 + stackF_34 * *(float *)(arg1 + 0x40);
   afStack_28[2] =
-       stackFloatValue_3c * *(float *)(parameter1 + 0x3c) +
-       stackFloatValue_48 * *floatPointer6 + stackFloatValue_30 * *(float *)(parameter1 + 0x40);
+       stackF_3c * *(float *)(arg1 + 0x3c) +
+       stackF_48 * *fPtr6 + stackF_30 * *(float *)(arg1 + 0x40);
   afStack_28[3] =
-       stackFloatValue_44 * *(float *)(parameter1 + 0x48) +
-       stackFloatValue_50 * *(float *)(parameter1 + 0x44) + stackFloatValue_38 * *(float *)(parameter1 + 0x4c);
-  stackFloatValue_18 = stackFloatValue_40 * *(float *)(parameter1 + 0x48) +
-              stackFloatValue_4c * *(float *)(parameter1 + 0x44) + stackFloatValue_34 * *(float *)(parameter1 + 0x4c);
-  stackFloatValue_14 = stackFloatValue_3c * *(float *)(parameter1 + 0x48) +
-              stackFloatValue_48 * *(float *)(parameter1 + 0x44) + stackFloatValue_30 * *(float *)(parameter1 + 0x4c);
-  stackIntegerValue_4 = *(int32_t *)(parameter1 + 0x5c) + 1 + stackIntegerValue_2c;
-  stackFloatValue_10 = stackFloatValue_44 * *(float *)(parameter1 + 0x54) +
-              stackFloatValue_50 * *(float *)(parameter1 + 0x50) + stackFloatValue_38 * *(float *)(parameter1 + 0x58);
-  stackFloatValue_c = stackFloatValue_40 * *(float *)(parameter1 + 0x54) +
-             stackFloatValue_4c * *(float *)(parameter1 + 0x50) + stackFloatValue_34 * *(float *)(parameter1 + 0x58);
-  stackFloatValue_8 = stackFloatValue_3c * *(float *)(parameter1 + 0x54) +
-             stackFloatValue_48 * *(float *)(parameter1 + 0x50) + stackFloatValue_30 * *(float *)(parameter1 + 0x58);
-  floatPointer3 = afStack_28;
-  for (integerValue2 = 10; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *floatPointer6 = *floatPointer3;
-    floatPointer3 = floatPointer3 + 1;
-    floatPointer6 = floatPointer6 + 1;
+       stackF_44 * *(float *)(arg1 + 0x48) +
+       stackF_50 * *(float *)(arg1 + 0x44) + stackF_38 * *(float *)(arg1 + 0x4c);
+  stackF_18 = stackF_40 * *(float *)(arg1 + 0x48) +
+              stackF_4c * *(float *)(arg1 + 0x44) + stackF_34 * *(float *)(arg1 + 0x4c);
+  stackF_14 = stackF_3c * *(float *)(arg1 + 0x48) +
+              stackF_48 * *(float *)(arg1 + 0x44) + stackF_30 * *(float *)(arg1 + 0x4c);
+  stackI_4 = *(int32_t *)(arg1 + 0x5c) + 1 + stackI_2c;
+  stackF_10 = stackF_44 * *(float *)(arg1 + 0x54) +
+              stackF_50 * *(float *)(arg1 + 0x50) + stackF_38 * *(float *)(arg1 + 0x58);
+  stackF_c = stackF_40 * *(float *)(arg1 + 0x54) +
+             stackF_4c * *(float *)(arg1 + 0x50) + stackF_34 * *(float *)(arg1 + 0x58);
+  stackF_8 = stackF_3c * *(float *)(arg1 + 0x54) +
+             stackF_48 * *(float *)(arg1 + 0x50) + stackF_30 * *(float *)(arg1 + 0x58);
+  fPtr3 = afStack_28;
+  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *fPtr6 = *fPtr3;
+    fPtr3 = fPtr3 + 1;
+    fPtr6 = fPtr6 + 1;
   }
-  unsignedPointer4 = (uint32_t *)(integerValue1 + 0xe0);
-  unsignedPointer7 = (uint32_t *)(parameter1 + 0x60);
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer7 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer7 = unsignedPointer7 + 1;
+  uPtr4 = (uint32_t *)(iVal1 + 0xe0);
+  uPtr7 = (uint32_t *)(arg1 + 0x60);
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr7 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr7 = uPtr7 + 1;
   }
-  *(uint32_t *)(parameter1 + 0x78) = *(uint32_t *)(integerValue1 + 0x1e4);
+  *(uint32_t *)(arg1 + 0x78) = *(uint32_t *)(iVal1 + 0x1e4);
   return;
 }

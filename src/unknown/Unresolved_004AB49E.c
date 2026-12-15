@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AB49E
  * Module    : unknown
- * Signature : int32_t Unresolved_004AB49E(int32_t parameter1)
+ * Signature : int32_t Unresolved_004AB49E(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,64 +15,64 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004AB49E(int32_t parameter1)
+int32_t Unresolved_004AB49E(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  char characterValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  LPVOID pointerValue6;
-  int32_t *pointerValue7;
-  int32_t integerValue8;
-  int32_t integerValue9;
+  int32_t *ptrVal1;
+  char cVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  LPVOID ptrVal6;
+  int32_t *ptrVal7;
+  int32_t iVal8;
+  int32_t iVal9;
   int32_t *lpAddress;
 
-  integerValue3 = *(int32_t *)(parameter1 + 0x10);
-  integerValue9 = 0;
-  for (integerValue4 = *(int32_t *)(parameter1 + 8); -1 < integerValue4; integerValue4 = integerValue4 << 1) {
-    integerValue9 = integerValue9 + 1;
+  iVal3 = *(int32_t *)(arg1 + 0x10);
+  iVal9 = 0;
+  for (iVal4 = *(int32_t *)(arg1 + 8); -1 < iVal4; iVal4 = iVal4 << 1) {
+    iVal9 = iVal9 + 1;
   }
-  integerValue8 = 0x3f;
-  integerValue4 = integerValue9 * 0x204 + 0x144 + integerValue3;
-  integerValue5 = integerValue4;
+  iVal8 = 0x3f;
+  iVal4 = iVal9 * 0x204 + 0x144 + iVal3;
+  iVal5 = iVal4;
   do {
-    *(int32_t *)(integerValue5 + 8) = integerValue5;
-    *(int32_t *)(integerValue5 + 4) = integerValue5;
-    integerValue5 = integerValue5 + 8;
-    integerValue8 = integerValue8 + -1;
-  } while (integerValue8 != 0);
-  lpAddress = (int32_t *)(integerValue9 * 0x8000 + *(int32_t *)(parameter1 + 0xc));
-  pointerValue6 = VirtualAlloc(lpAddress,0x8000,0x1000,4);
-  if (pointerValue6 == (LPVOID)0x0) {
-    integerValue9 = -1;
+    *(int32_t *)(iVal5 + 8) = iVal5;
+    *(int32_t *)(iVal5 + 4) = iVal5;
+    iVal5 = iVal5 + 8;
+    iVal8 = iVal8 + -1;
+  } while (iVal8 != 0);
+  lpAddress = (int32_t *)(iVal9 * 0x8000 + *(int32_t *)(arg1 + 0xc));
+  ptrVal6 = VirtualAlloc(lpAddress,0x8000,0x1000,4);
+  if (ptrVal6 == (LPVOID)0x0) {
+    iVal9 = -1;
   }
   else {
     if (lpAddress <= lpAddress + 0x1c00) {
-      pointerValue7 = lpAddress + 4;
+      ptrVal7 = lpAddress + 4;
       do {
-        pointerValue7[-2] = -1;
-        pointerValue7[0x3fb] = -1;
-        pointerValue7[-1] = 0xff0;
-        *pointerValue7 = (int32_t)(pointerValue7 + 0x3ff);
-        pointerValue7[1] = (int32_t)(pointerValue7 + -0x401);
-        pointerValue7[0x3fa] = 0xff0;
-        pointerValue1 = pointerValue7 + 0x3fc;
-        pointerValue7 = pointerValue7 + 0x400;
-      } while (pointerValue1 <= lpAddress + 0x1c00);
+        ptrVal7[-2] = -1;
+        ptrVal7[0x3fb] = -1;
+        ptrVal7[-1] = 0xff0;
+        *ptrVal7 = (int32_t)(ptrVal7 + 0x3ff);
+        ptrVal7[1] = (int32_t)(ptrVal7 + -0x401);
+        ptrVal7[0x3fa] = 0xff0;
+        ptrVal1 = ptrVal7 + 0x3fc;
+        ptrVal7 = ptrVal7 + 0x400;
+      } while (ptrVal1 <= lpAddress + 0x1c00);
     }
-    *(int32_t **)(integerValue4 + 0x1fc) = lpAddress + 3;
-    lpAddress[5] = integerValue4 + 0x1f8;
-    *(int32_t **)(integerValue4 + 0x200) = lpAddress + 0x1c03;
-    lpAddress[0x1c04] = integerValue4 + 0x1f8;
-    *(uint32_t *)(integerValue3 + 0x44 + integerValue9 * 4) = 0;
-    *(uint32_t *)(integerValue3 + 0xc4 + integerValue9 * 4) = 1;
-    characterValue2 = *(char *)(integerValue3 + 0x43);
-    *(char *)(integerValue3 + 0x43) = characterValue2 + '\x01';
-    if (characterValue2 == '\0') {
-      *(uint32_t *)(parameter1 + 4) = *(uint32_t *)(parameter1 + 4) | 1;
+    *(int32_t **)(iVal4 + 0x1fc) = lpAddress + 3;
+    lpAddress[5] = iVal4 + 0x1f8;
+    *(int32_t **)(iVal4 + 0x200) = lpAddress + 0x1c03;
+    lpAddress[0x1c04] = iVal4 + 0x1f8;
+    *(uint32_t *)(iVal3 + 0x44 + iVal9 * 4) = 0;
+    *(uint32_t *)(iVal3 + 0xc4 + iVal9 * 4) = 1;
+    cVal2 = *(char *)(iVal3 + 0x43);
+    *(char *)(iVal3 + 0x43) = cVal2 + '\x01';
+    if (cVal2 == '\0') {
+      *(uint32_t *)(arg1 + 4) = *(uint32_t *)(arg1 + 4) | 1;
     }
-    *(uint32_t *)(parameter1 + 8) = *(uint32_t *)(parameter1 + 8) & ~(0x80000000U >> ((uint8_t)integerValue9 & 0x1f));
+    *(uint32_t *)(arg1 + 8) = *(uint32_t *)(arg1 + 8) & ~(0x80000000U >> ((uint8_t)iVal9 & 0x1f));
   }
-  return integerValue9;
+  return iVal9;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Scene_SetBounds
  * Module    : render
- * Signature : void Scene_SetBounds(int32_t parameter1,uint32_t *parameter2,uint32_t *parameter3)
+ * Signature : void Scene_SetBounds(int32_t arg1,uint32_t *arg2,uint32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "render.h"
 
-void Scene_SetBounds(int32_t parameter1,uint32_t *parameter2,uint32_t *parameter3)
+void Scene_SetBounds(int32_t arg1,uint32_t *arg2,uint32_t *arg3)
 {
-  *(uint32_t *)(parameter1 + 0x30) = *parameter2;
-  *(uint32_t *)(parameter1 + 0x34) = parameter2[1];
-  *(uint32_t *)(parameter1 + 0x38) = *parameter3;
-  *(uint32_t *)(parameter1 + 0x3c) = parameter3[1];
+  *(uint32_t *)(arg1 + 0x30) = *arg2;
+  *(uint32_t *)(arg1 + 0x34) = arg2[1];
+  *(uint32_t *)(arg1 + 0x38) = *arg3;
+  *(uint32_t *)(arg1 + 0x3c) = arg3[1];
   globalData_00684110 = globalData_00684110 + 1;
   return;
 }

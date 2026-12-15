@@ -17,18 +17,18 @@
 
 void Joystick_Init(void)
 {
-  int32_t *pointerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  int32_t integerValue5;
-  uint32_t *unsignedPointer6;
+  int32_t *ptrVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  int32_t iVal5;
+  uint32_t *uPtr6;
 
-  integerValue5 = 0;
+  iVal5 = 0;
   globalData_00a7b638 = 0;
-  unsignedValue2 = AppContext_GethInstance(0x700,&globalData_00a7b4f0,0);
-  integerValue3 = Unresolved_004AF740(unsignedValue2);
-  if (integerValue3 != 0) {
+  uVal2 = AppContext_GethInstance(0x700,&globalData_00a7b4f0,0);
+  iVal3 = Unresolved_004AF740(uVal2);
+  if (iVal3 != 0) {
     Error_Show(string_Could_not_create_DirectInput_joy_0054e950);
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -36,30 +36,30 @@ void Joystick_Init(void)
   }
   (**(CodePointer **)(*globalData_00a7b4f0 + 0x10))(globalData_00a7b4f0,4,Joystick_EnumDevice,0,1);
   if ((globalData_00a7b638 != 0) && (0 < globalData_00a7b638)) {
-    unsignedPointer4 = &globalData_00a7b4e0;
-    unsignedPointer6 = &globalData_00a7b430;
+    uPtr4 = &globalData_00a7b4e0;
+    uPtr6 = &globalData_00a7b430;
     do {
-      integerValue3 = Joystick_Acquire(integerValue5);
-      if (integerValue3 == 0) {
+      iVal3 = Joystick_Acquire(iVal5);
+      if (iVal3 == 0) {
         Error_Show(string_Could_not_acquire_one_or_more_jo_0054e920);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
-      pointerValue1 = (int32_t *)*unsignedPointer4;
-      *unsignedPointer6 = 0x2c;
-      integerValue3 = (**(CodePointer **)(*pointerValue1 + 0xc))(pointerValue1,unsignedPointer6);
-      if (integerValue3 != 0) {
+      ptrVal1 = (int32_t *)*uPtr4;
+      *uPtr6 = 0x2c;
+      iVal3 = (**(CodePointer **)(*ptrVal1 + 0xc))(ptrVal1,uPtr6);
+      if (iVal3 != 0) {
         Error_Show(string_Could_not_get_capabilities_for_o_0054e8e8);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
-      Joystick_InitInput(integerValue5);
-      integerValue5 = integerValue5 + 1;
-      unsignedPointer6 = unsignedPointer6 + 0xb;
-      unsignedPointer4 = unsignedPointer4 + 1;
-    } while (integerValue5 < globalData_00a7b638);
+      Joystick_InitInput(iVal5);
+      iVal5 = iVal5 + 1;
+      uPtr6 = uPtr6 + 0xb;
+      uPtr4 = uPtr4 + 1;
+    } while (iVal5 < globalData_00a7b638);
   }
   return;
 }

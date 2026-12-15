@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_Free
  * Module    : modelfile
- * Signature : void ModelFile_Free(int32_t parameter1)
+ * Signature : void ModelFile_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,74 +15,74 @@
  */
 #include "modelfile.h"
 
-void ModelFile_Free(int32_t parameter1)
+void ModelFile_Free(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  List_Remove(parameter1);
-  integerValue2 = 0;
-  if (0 < *(int32_t *)(parameter1 + 0x44)) {
-    integerValue1 = 0;
+  List_Remove(arg1);
+  iVal2 = 0;
+  if (0 < *(int32_t *)(arg1 + 0x44)) {
+    iVal1 = 0;
     do {
-      Palette_Free(integerValue1 + *(int32_t *)(parameter1 + 0x3c));
-      integerValue2 = integerValue2 + 1;
-      integerValue1 = integerValue1 + 0xc;
-    } while (integerValue2 < *(int32_t *)(parameter1 + 0x44));
+      Palette_Free(iVal1 + *(int32_t *)(arg1 + 0x3c));
+      iVal2 = iVal2 + 1;
+      iVal1 = iVal1 + 0xc;
+    } while (iVal2 < *(int32_t *)(arg1 + 0x44));
   }
-  if (*(int32_t *)(parameter1 + 0x3c) != 0) {
-    Mem_Free(*(int32_t *)(parameter1 + 0x3c));
-    *(uint32_t *)(parameter1 + 0x3c) = 0;
+  if (*(int32_t *)(arg1 + 0x3c) != 0) {
+    Mem_Free(*(int32_t *)(arg1 + 0x3c));
+    *(uint32_t *)(arg1 + 0x3c) = 0;
   }
-  integerValue2 = 0;
-  if (0 < *(int32_t *)(parameter1 + 0x40)) {
-    integerValue1 = 0;
+  iVal2 = 0;
+  if (0 < *(int32_t *)(arg1 + 0x40)) {
+    iVal1 = 0;
     do {
-      if (*(int32_t *)(integerValue1 + 4 + *(int32_t *)(parameter1 + 0x38)) != 0) {
-        Palette_Free(integerValue1 + *(int32_t *)(parameter1 + 0x38));
+      if (*(int32_t *)(iVal1 + 4 + *(int32_t *)(arg1 + 0x38)) != 0) {
+        Palette_Free(iVal1 + *(int32_t *)(arg1 + 0x38));
       }
-      integerValue2 = integerValue2 + 1;
-      integerValue1 = integerValue1 + 0xc;
-    } while (integerValue2 < *(int32_t *)(parameter1 + 0x40));
+      iVal2 = iVal2 + 1;
+      iVal1 = iVal1 + 0xc;
+    } while (iVal2 < *(int32_t *)(arg1 + 0x40));
   }
-  if (*(int32_t *)(parameter1 + 0x38) != 0) {
-    Mem_Free(*(int32_t *)(parameter1 + 0x38));
-    *(uint32_t *)(parameter1 + 0x38) = 0;
+  if (*(int32_t *)(arg1 + 0x38) != 0) {
+    Mem_Free(*(int32_t *)(arg1 + 0x38));
+    *(uint32_t *)(arg1 + 0x38) = 0;
   }
-  integerValue2 = *(int32_t *)(parameter1 + 0x40);
-  if (-1 < integerValue2 + -1) {
-    integerValue1 = (integerValue2 + -1) * 0x24;
+  iVal2 = *(int32_t *)(arg1 + 0x40);
+  if (-1 < iVal2 + -1) {
+    iVal1 = (iVal2 + -1) * 0x24;
     do {
-      Texture_Free(integerValue1 + *(int32_t *)(parameter1 + 0x34));
-      integerValue1 = integerValue1 + -0x24;
-      integerValue2 = integerValue2 + -1;
-    } while (integerValue2 != 0);
+      Texture_Free(iVal1 + *(int32_t *)(arg1 + 0x34));
+      iVal1 = iVal1 + -0x24;
+      iVal2 = iVal2 + -1;
+    } while (iVal2 != 0);
   }
-  if (*(int32_t *)(parameter1 + 0x34) != 0) {
-    Mem_Free(*(int32_t *)(parameter1 + 0x34));
-    *(uint32_t *)(parameter1 + 0x34) = 0;
+  if (*(int32_t *)(arg1 + 0x34) != 0) {
+    Mem_Free(*(int32_t *)(arg1 + 0x34));
+    *(uint32_t *)(arg1 + 0x34) = 0;
   }
-  integerValue2 = *(int32_t *)(parameter1 + 0x24);
-  for (integerValue1 = *(int32_t *)(*(int32_t *)(parameter1 + 0x24) + 4); integerValue1 != 0; integerValue1 = *(int32_t *)(integerValue1 + 4)) {
-    CollMesh_Free(integerValue2);
-    integerValue2 = integerValue1;
+  iVal2 = *(int32_t *)(arg1 + 0x24);
+  for (iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0x24) + 4); iVal1 != 0; iVal1 = *(int32_t *)(iVal1 + 4)) {
+    CollMesh_Free(iVal2);
+    iVal2 = iVal1;
   }
-  integerValue2 = *(int32_t *)(parameter1 + 0x18);
-  for (integerValue1 = *(int32_t *)(*(int32_t *)(parameter1 + 0x18) + 4); integerValue1 != 0; integerValue1 = *(int32_t *)(integerValue1 + 4)) {
-    Mesh_Free(integerValue2);
-    integerValue2 = integerValue1;
+  iVal2 = *(int32_t *)(arg1 + 0x18);
+  for (iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0x18) + 4); iVal1 != 0; iVal1 = *(int32_t *)(iVal1 + 4)) {
+    Mesh_Free(iVal2);
+    iVal2 = iVal1;
   }
-  integerValue2 = *(int32_t *)(parameter1 + 0x30);
-  for (integerValue1 = *(int32_t *)(*(int32_t *)(parameter1 + 0x30) + 4); integerValue1 != 0; integerValue1 = *(int32_t *)(integerValue1 + 4)) {
-    List_Remove(integerValue2);
-    Mem_Free(integerValue2);
-    integerValue2 = integerValue1;
+  iVal2 = *(int32_t *)(arg1 + 0x30);
+  for (iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0x30) + 4); iVal1 != 0; iVal1 = *(int32_t *)(iVal1 + 4)) {
+    List_Remove(iVal2);
+    Mem_Free(iVal2);
+    iVal2 = iVal1;
   }
-  Resource_Flush(*(uint32_t *)(parameter1 + 0xc));
-  if (*(int32_t *)(parameter1 + 0x48) == 0) {
-    Resource_Flush(*(uint32_t *)(parameter1 + 8));
+  Resource_Flush(*(uint32_t *)(arg1 + 0xc));
+  if (*(int32_t *)(arg1 + 0x48) == 0) {
+    Resource_Flush(*(uint32_t *)(arg1 + 8));
   }
-  Mem_Free(parameter1);
+  Mem_Free(arg1);
   VirModel_InitAllLods();
   return;
 }

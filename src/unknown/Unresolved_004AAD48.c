@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AAD48
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AAD48(uint32_t parameter1)
+ * Signature : uint32_t Unresolved_004AAD48(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AAD48(uint32_t parameter1)
+uint32_t Unresolved_004AAD48(uint32_t arg1)
 {
   globalData_00c321f8 = HeapAlloc(globalData_00c32428,0,0x140);
   if (globalData_00c321f8 == (LPVOID)0x0) {
@@ -24,7 +24,7 @@ uint32_t Unresolved_004AAD48(uint32_t parameter1)
   globalData_00c321f0 = 0;
   globalData_00c321f4 = 0;
   globalData_00c321ec = globalData_00c321f8;
-  globalData_00c321fc = parameter1;
+  globalData_00c321fc = arg1;
   globalData_00c321e4 = 0x10;
   return 1;
 }

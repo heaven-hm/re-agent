@@ -17,13 +17,14 @@
 
 void LightObj_Shutdown(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
 
   Pool_Free(&globalData_00afa800);
   Pool_Free(&globalData_00afa820);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f800) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f800) & 0xFFFFULL))));
   globalData_0054f800 = 0x181;
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f802) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054f802) & 0xFFFFULL))));
   globalData_0054f802 = 0x181;
   return;
 }

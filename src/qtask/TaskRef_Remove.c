@@ -3,7 +3,7 @@
  *
  * Name      : TaskRef_Remove
  * Module    : qtask
- * Signature : void TaskRef_Remove(int32_t *parameter1)
+ * Signature : void TaskRef_Remove(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "qtask.h"
 
-void TaskRef_Remove(int32_t *parameter1)
+void TaskRef_Remove(int32_t *arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
+  int32_t *ptrVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  int32_t iVal5;
 
-  if (*parameter1 != 0) {
-    pointerValue1 = (int32_t *)(*parameter1 + 0x18);
-    *pointerValue1 = *pointerValue1 + -1;
+  if (*arg1 != 0) {
+    ptrVal1 = (int32_t *)(*arg1 + 0x18);
+    *ptrVal1 = *ptrVal1 + -1;
   }
   globalData_00567c40 = globalData_00567c40 + -1;
-  integerValue2 = *(int32_t *)(globalData_00567c4c + (int32_t)parameter1);
-  if (integerValue2 != globalData_00567c40) {
-    integerValue5 = *(int32_t *)(globalData_00567c3c + globalData_00567c40 * 4) * globalData_00567c48 + globalData_00567c38;
-    unsignedValue3 = *(uint32_t *)(globalData_00567c3c + integerValue2 * 4);
-    integerValue4 = *(int32_t *)(globalData_00567c4c + integerValue5);
-    *(uint32_t *)(globalData_00567c3c + integerValue2 * 4) = *(uint32_t *)(globalData_00567c3c + integerValue4 * 4);
-    *(uint32_t *)(globalData_00567c3c + integerValue4 * 4) = unsignedValue3;
-    *(int32_t *)(globalData_00567c4c + integerValue5) = integerValue2;
+  iVal2 = *(int32_t *)(globalData_00567c4c + (int32_t)arg1);
+  if (iVal2 != globalData_00567c40) {
+    iVal5 = *(int32_t *)(globalData_00567c3c + globalData_00567c40 * 4) * globalData_00567c48 + globalData_00567c38;
+    uVal3 = *(uint32_t *)(globalData_00567c3c + iVal2 * 4);
+    iVal4 = *(int32_t *)(globalData_00567c4c + iVal5);
+    *(uint32_t *)(globalData_00567c3c + iVal2 * 4) = *(uint32_t *)(globalData_00567c3c + iVal4 * 4);
+    *(uint32_t *)(globalData_00567c3c + iVal4 * 4) = uVal3;
+    *(int32_t *)(globalData_00567c4c + iVal5) = iVal2;
   }
   return;
 }

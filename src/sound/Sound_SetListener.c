@@ -3,7 +3,7 @@
  *
  * Name      : Sound_SetListener
  * Module    : sound
- * Signature : void Sound_SetListener(uint32_t *parameter1,uint32_t *parameter2,uint32_t *parameter3)
+ * Signature : void Sound_SetListener(uint32_t *arg1,uint32_t *arg2,uint32_t *arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "sound.h"
 
-void Sound_SetListener(uint32_t *parameter1,uint32_t *parameter2,uint32_t *parameter3)
+void Sound_SetListener(uint32_t *arg1,uint32_t *arg2,uint32_t *arg3)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
+  int32_t iVal1;
+  uint32_t *uPtr2;
 
-  unsignedPointer2 = &globalData_005ca160;
-  for (integerValue1 = 10; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = *parameter1;
-    parameter1 = parameter1 + 1;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  uPtr2 = &globalData_005ca160;
+  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = *arg1;
+    arg1 = arg1 + 1;
+    uPtr2 = uPtr2 + 1;
   }
-  unsignedPointer2 = &globalData_005ca138;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = *parameter2;
-    parameter2 = parameter2 + 1;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  uPtr2 = &globalData_005ca138;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = *arg2;
+    arg2 = arg2 + 1;
+    uPtr2 = uPtr2 + 1;
   }
-  unsignedPointer2 = &globalData_00676ab8;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = *parameter3;
-    parameter3 = parameter3 + 1;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  uPtr2 = &globalData_00676ab8;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = *arg3;
+    arg3 = arg3 + 1;
+    uPtr2 = uPtr2 + 1;
   }
   return;
 }

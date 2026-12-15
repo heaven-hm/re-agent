@@ -3,7 +3,7 @@
  *
  * Name      : Error_Show
  * Module    : error
- * Signature : void Error_Show(uint32_t parameter1,uint8_t parameter2)
+ * Signature : void Error_Show(uint32_t arg1,uint8_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "error.h"
 
-void Error_Show(uint32_t parameter1,uint8_t parameter2)
+void Error_Show(uint32_t arg1,uint8_t arg2)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  char *codePointer3;
+  char cVal1;
+  uint32_t uVal2;
+  char *cPtr3;
 
   if (globalData_00936268 != (CodePointer *)0x0) {
     Game_DataSymbolLoad(&globalData_00a84640,string_Fatal_error_00546db8);
-    unsignedValue2 = 0xffffffff;
-    codePointer3 = &globalData_00a84640;
+    uVal2 = 0xffffffff;
+    cPtr3 = &globalData_00a84640;
     do {
-      if (unsignedValue2 == 0) break;
-      unsignedValue2 = unsignedValue2 - 1;
-      characterValue1 = *codePointer3;
-      codePointer3 = codePointer3 + 1;
-    } while (characterValue1 != '\0');
-    String_VFormat(~unsignedValue2 + 0xa8463f,parameter1,&parameter2);
+      if (uVal2 == 0) break;
+      uVal2 = uVal2 - 1;
+      cVal1 = *cPtr3;
+      cPtr3 = cPtr3 + 1;
+    } while (cVal1 != '\0');
+    String_VFormat(~uVal2 + 0xa8463f,arg1,&arg2);
     (*globalData_00936268)(&globalData_00a84640);
   }
   if (globalData_0093626c == (CodePointer *)0x0) {

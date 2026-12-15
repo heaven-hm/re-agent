@@ -3,7 +3,7 @@
  *
  * Name      : Body_AddForce
  * Module    : human
- * Signature : void Body_AddForce(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void Body_AddForce(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "human.h"
 
-void Body_AddForce(int32_t parameter1,uint32_t *parameter2)
+void Body_AddForce(int32_t arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
+  int32_t iVal1;
+  uint32_t *uPtr2;
 
-  unsignedPointer2 = (uint32_t *)(*(int32_t *)(parameter1 + 0x54) + *(int32_t *)(parameter1 + 0x5c) * 0x18);
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = *parameter2;
-    parameter2 = parameter2 + 1;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  uPtr2 = (uint32_t *)(*(int32_t *)(arg1 + 0x54) + *(int32_t *)(arg1 + 0x5c) * 0x18);
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = *arg2;
+    arg2 = arg2 + 1;
+    uPtr2 = uPtr2 + 1;
   }
-  *(int32_t *)(parameter1 + 0x5c) = *(int32_t *)(parameter1 + 0x5c) + 1;
+  *(int32_t *)(arg1 + 0x5c) = *(int32_t *)(arg1 + 0x5c) + 1;
   return;
 }

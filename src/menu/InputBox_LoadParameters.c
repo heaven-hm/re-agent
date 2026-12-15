@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_LoadParameters
  * Module    : menu
- * Signature : void InputBox_LoadParameters(int32_t parameter1)
+ * Signature : void InputBox_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,128 +15,128 @@
  */
 #include "menu.h"
 
-void InputBox_LoadParameters(int32_t parameter1)
+void InputBox_LoadParameters(int32_t arg1)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint16_t unsignedValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  uint32_t unsignedValue8;
-  uint32_t unsignedValue9;
-  char *codePointer10;
-  float stackFloatValue_18c;
-  uint32_t stackUnsignedValue_188;
-  uint32_t stackUnsignedValue_184;
-  uint32_t stackUnsignedValue_180;
-  uint32_t stackUnsignedValue_17c;
-  float *stackFloatPointer_178;
-  float stackFloatValue_174;
-  float stackFloatValue_170;
-  uint32_t stackUnsignedValue_16c;
-  uint32_t stackUnsignedValue_168;
-  uint32_t stackUnsignedValue_164;
-  uint32_t stackUnsignedValue_15c;
-  uint32_t stackUnsignedValue_158;
-  uint32_t stackUnsignedValue_154;
-  float stackFloatValue_150;
-  float stackFloatValue_14c;
-  uint32_t stackUnsignedValue_148;
-  uint32_t stackUnsignedValue_144;
-  uint32_t stackUnsignedValue_140;
-  uint32_t stackUnsignedValue_138;
-  uint32_t stackUnsignedValue_134;
-  uint32_t stackUnsignedValue_130;
+  char cVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint16_t uVal4;
+  int32_t iVal5;
+  int32_t iVal6;
+  int32_t iVal7;
+  uint32_t uVal8;
+  uint32_t uVal9;
+  char *cPtr10;
+  float stackF_18c;
+  uint32_t stackU_188;
+  uint32_t stackU_184;
+  uint32_t stackU_180;
+  uint32_t stackU_17c;
+  float *stackFPtr_178;
+  float stackF_174;
+  float stackF_170;
+  uint32_t stackU_16c;
+  uint32_t stackU_168;
+  uint32_t stackU_164;
+  uint32_t stackU_15c;
+  uint32_t stackU_158;
+  uint32_t stackU_154;
+  float stackF_150;
+  float stackF_14c;
+  uint32_t stackU_148;
+  uint32_t stackU_144;
+  uint32_t stackU_140;
+  uint32_t stackU_138;
+  uint32_t stackU_134;
+  uint32_t stackU_130;
   char acStack_12c [44];
   char acStack_100 [256];
 
-  integerValue5 = MenuManager_GetFade(*(uint32_t *)(parameter1 + 0x44));
-  stackFloatValue_18c = (float)(integerValue5 + -8) * 0.125;
-  if (stackFloatValue_18c <= 0.0) {
-    stackFloatValue_18c = 0.0;
+  iVal5 = MenuManager_GetFade(*(uint32_t *)(arg1 + 0x44));
+  stackF_18c = (float)(iVal5 + -8) * 0.125;
+  if (stackF_18c <= 0.0) {
+    stackF_18c = 0.0;
   }
-  unsignedValue4 = MenuWindow_GetType();
-  integerValue5 = Screen_GetDrawEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue4 + integerValue5 * 0x180])(parameter1);
-  if (*(int32_t *)(parameter1 + 0x19c) != 0) {
-    integerValue5 = *(int32_t *)(parameter1 + 0x20);
-    codePointer10 = (char *)(parameter1 + 0x54);
-    integerValue2 = *(int32_t *)(parameter1 + 0x24);
-    if (*(char *)(parameter1 + 0x196) != '\0') {
-      unsignedValue8 = 0xffffffff;
+  uVal4 = MenuWindow_GetType();
+  iVal5 = Screen_GetDrawEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal4 + iVal5 * 0x180])(arg1);
+  if (*(int32_t *)(arg1 + 0x19c) != 0) {
+    iVal5 = *(int32_t *)(arg1 + 0x20);
+    cPtr10 = (char *)(arg1 + 0x54);
+    iVal2 = *(int32_t *)(arg1 + 0x24);
+    if (*(char *)(arg1 + 0x196) != '\0') {
+      uVal8 = 0xffffffff;
       do {
-        if (unsignedValue8 == 0) break;
-        unsignedValue8 = unsignedValue8 - 1;
-        characterValue1 = *codePointer10;
-        codePointer10 = codePointer10 + 1;
-      } while (characterValue1 != '\0');
-      unsignedValue9 = ~unsignedValue8 - 1;
-      unsignedValue8 = 0;
-      if (0 < (int32_t)unsignedValue9) {
-        unsignedValue8 = unsignedValue9 >> 2;
-        codePointer10 = acStack_100;
-        while (unsignedValue8 != 0) {
-          unsignedValue8 = unsignedValue8 - 1;
-          builtin_strncpy(codePointer10,"****",4);
-          codePointer10 = codePointer10 + 4;
+        if (uVal8 == 0) break;
+        uVal8 = uVal8 - 1;
+        cVal1 = *cPtr10;
+        cPtr10 = cPtr10 + 1;
+      } while (cVal1 != '\0');
+      uVal9 = ~uVal8 - 1;
+      uVal8 = 0;
+      if (0 < (int32_t)uVal9) {
+        uVal8 = uVal9 >> 2;
+        cPtr10 = acStack_100;
+        while (uVal8 != 0) {
+          uVal8 = uVal8 - 1;
+          builtin_strncpy(cPtr10,"****",4);
+          cPtr10 = cPtr10 + 4;
         }
-        for (unsignedValue8 = unsignedValue9 & 3; unsignedValue8 != 0; unsignedValue8 = unsignedValue8 - 1) {
-          *codePointer10 = '*';
-          codePointer10 = codePointer10 + 1;
+        for (uVal8 = uVal9 & 3; uVal8 != 0; uVal8 = uVal8 - 1) {
+          *cPtr10 = '*';
+          cPtr10 = cPtr10 + 1;
         }
-        unsignedValue8 = unsignedValue9;
+        uVal8 = uVal9;
       }
-      acStack_100[unsignedValue8] = '\0';
-      codePointer10 = acStack_100;
+      acStack_100[uVal8] = '\0';
+      cPtr10 = acStack_100;
     }
-    Text_SetString(*(uint32_t *)(parameter1 + 0x19c),codePointer10);
-    *(float *)(*(int32_t *)(parameter1 + 0x19c) + 4) = (float)(integerValue5 + 2);
-    *(float *)(*(int32_t *)(parameter1 + 0x19c) + 8) = (float)(integerValue2 + 2);
-    *(uint32_t *)(*(int32_t *)(parameter1 + 0x19c) + 0x24) =
-         *(uint32_t *)(*(int32_t *)(parameter1 + 0x19c) + 0x24) | 0x80000;
-    *(float *)(*(int32_t *)(parameter1 + 0x19c) + 0x10) = stackFloatValue_18c;
-    Text_DrawAlt(*(uint32_t *)(parameter1 + 0x19c));
-    if (*(char *)(parameter1 + 0x195) != '\0') {
-      integerValue6 = Flow_GetFrames();
-      integerValue7 = Flow_GetFps();
-      if (((integerValue6 << 1) / integerValue7 & 1U) != 0) {
-        Unresolved_004A5500(acStack_12c,codePointer10,*(size_t *)(parameter1 + 0x1a0));
-        integerValue6 = *(int32_t *)(parameter1 + 0x1a0);
-        unsignedValue3 = *(uint32_t *)(parameter1 + 0x19c);
-        acStack_12c[integerValue6] = 'a';
-        acStack_12c[integerValue6 + 1] = '\0';
-        Text_SetString(unsignedValue3,acStack_12c);
-        integerValue6 = Text_GetWidth(*(uint32_t *)(parameter1 + 0x19c));
-        stackUnsignedValue_138 = 0x3f800000;
-        integerValue6 = integerValue5 + -4 + integerValue6;
-        stackFloatValue_174 = (float)integerValue6;
-        stackUnsignedValue_15c = 0x3f800000;
-        stackFloatValue_170 = (float)(integerValue2 + 0xc);
-        stackFloatPointer_178 = &stackFloatValue_174;
-        stackUnsignedValue_134 = 0x3f800000;
-        stackUnsignedValue_158 = 0x3f800000;
-        stackFloatValue_150 = (float)(integerValue6 + 6);
-        stackUnsignedValue_130 = 0x3f800000;
-        stackUnsignedValue_154 = 0x3f800000;
-        stackUnsignedValue_144 = 0;
-        stackUnsignedValue_168 = 0;
-        stackUnsignedValue_140 = 0;
-        stackUnsignedValue_164 = 0;
-        stackUnsignedValue_148 = 0x3f800000;
-        stackUnsignedValue_16c = 0x3f800000;
-        stackUnsignedValue_184 = 0;
-        stackUnsignedValue_188 = 1;
-        stackUnsignedValue_180 = 0;
-        stackUnsignedValue_17c = 2;
+    Text_SetString(*(uint32_t *)(arg1 + 0x19c),cPtr10);
+    *(float *)(*(int32_t *)(arg1 + 0x19c) + 4) = (float)(iVal5 + 2);
+    *(float *)(*(int32_t *)(arg1 + 0x19c) + 8) = (float)(iVal2 + 2);
+    *(uint32_t *)(*(int32_t *)(arg1 + 0x19c) + 0x24) =
+         *(uint32_t *)(*(int32_t *)(arg1 + 0x19c) + 0x24) | 0x80000;
+    *(float *)(*(int32_t *)(arg1 + 0x19c) + 0x10) = stackF_18c;
+    Text_DrawAlt(*(uint32_t *)(arg1 + 0x19c));
+    if (*(char *)(arg1 + 0x195) != '\0') {
+      iVal6 = Flow_GetFrames();
+      iVal7 = Flow_GetFps();
+      if (((iVal6 << 1) / iVal7 & 1U) != 0) {
+        Unresolved_004A5500(acStack_12c,cPtr10,*(size_t *)(arg1 + 0x1a0));
+        iVal6 = *(int32_t *)(arg1 + 0x1a0);
+        uVal3 = *(uint32_t *)(arg1 + 0x19c);
+        acStack_12c[iVal6] = 'a';
+        acStack_12c[iVal6 + 1] = '\0';
+        Text_SetString(uVal3,acStack_12c);
+        iVal6 = Text_GetWidth(*(uint32_t *)(arg1 + 0x19c));
+        stackU_138 = 0x3f800000;
+        iVal6 = iVal5 + -4 + iVal6;
+        stackF_174 = (float)iVal6;
+        stackU_15c = 0x3f800000;
+        stackF_170 = (float)(iVal2 + 0xc);
+        stackFPtr_178 = &stackF_174;
+        stackU_134 = 0x3f800000;
+        stackU_158 = 0x3f800000;
+        stackF_150 = (float)(iVal6 + 6);
+        stackU_130 = 0x3f800000;
+        stackU_154 = 0x3f800000;
+        stackU_144 = 0;
+        stackU_168 = 0;
+        stackU_140 = 0;
+        stackU_164 = 0;
+        stackU_148 = 0x3f800000;
+        stackU_16c = 0x3f800000;
+        stackU_184 = 0;
+        stackU_188 = 1;
+        stackU_180 = 0;
+        stackU_17c = 2;
         globalData_00a84a50 = 0;
         globalData_00a84a58 = 0;
-        stackFloatValue_14c = stackFloatValue_170;
-        (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&stackUnsignedValue_188);
+        stackF_14c = stackF_170;
+        (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&stackU_188);
       }
     }
   }
-  MenuWindow_DrawEnd(parameter1,0x3f000000,stackFloatValue_18c,(int32_t)*(char *)(parameter1 + 0x4d));
+  MenuWindow_DrawEnd(arg1,0x3f000000,stackF_18c,(int32_t)*(char *)(arg1 + 0x4d));
   return;
 }

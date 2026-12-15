@@ -3,7 +3,7 @@
  *
  * Name      : Sector_Delete
  * Module    : world
- * Signature : void Sector_Delete(int32_t parameter1)
+ * Signature : void Sector_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void Sector_Delete(int32_t parameter1)
+void Sector_Delete(int32_t arg1)
 {
-  Sector_RemoveAllObjects(parameter1);
-  Pool_Free(parameter1 + 0x130);
-  QTask_FindType(*(uint32_t *)(parameter1 + 0xe8));
+  Sector_RemoveAllObjects(arg1);
+  Pool_Free(arg1 + 0x130);
+  QTask_FindType(*(uint32_t *)(arg1 + 0xe8));
   return;
 }

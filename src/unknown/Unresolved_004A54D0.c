@@ -17,33 +17,33 @@
 
 char * Unresolved_004A54D0(char *_Str,int32_t _Ch)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  char *codePointer4;
-  char *codePointer3;
+  char cVal1;
+  int32_t iVal2;
+  char *cPtr4;
+  char *cPtr3;
 
-  integerValue2 = -1;
+  iVal2 = -1;
   do {
-    codePointer4 = _Str;
-    if (integerValue2 == 0) break;
-    integerValue2 = integerValue2 + -1;
-    codePointer4 = _Str + 1;
-    characterValue1 = *_Str;
-    _Str = codePointer4;
-  } while (characterValue1 != '\0');
-  integerValue2 = -(integerValue2 + 1);
-  codePointer4 = codePointer4 + -1;
+    cPtr4 = _Str;
+    if (iVal2 == 0) break;
+    iVal2 = iVal2 + -1;
+    cPtr4 = _Str + 1;
+    cVal1 = *_Str;
+    _Str = cPtr4;
+  } while (cVal1 != '\0');
+  iVal2 = -(iVal2 + 1);
+  cPtr4 = cPtr4 + -1;
   do {
-    codePointer3 = codePointer4;
-    if (integerValue2 == 0) break;
-    integerValue2 = integerValue2 + -1;
-    codePointer3 = codePointer4 + -1;
-    characterValue1 = *codePointer4;
-    codePointer4 = codePointer3;
-  } while ((char)_Ch != characterValue1);
-  codePointer3 = codePointer3 + 1;
-  if (*codePointer3 != (char)_Ch) {
-    codePointer3 = (char *)0x0;
+    cPtr3 = cPtr4;
+    if (iVal2 == 0) break;
+    iVal2 = iVal2 + -1;
+    cPtr3 = cPtr4 + -1;
+    cVal1 = *cPtr4;
+    cPtr4 = cPtr3;
+  } while ((char)_Ch != cVal1);
+  cPtr3 = cPtr3 + 1;
+  if (*cPtr3 != (char)_Ch) {
+    cPtr3 = (char *)0x0;
   }
-  return codePointer3;
+  return cPtr3;
 }

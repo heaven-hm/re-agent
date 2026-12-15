@@ -3,7 +3,7 @@
  *
  * Name      : AnimObj_SaveState
  * Module    : anim
- * Signature : void AnimObj_SaveState(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void AnimObj_SaveState(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "anim.h"
 
-void AnimObj_SaveState(int32_t parameter1,uint32_t *parameter2)
+void AnimObj_SaveState(int32_t arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
-  uint32_t *unsignedPointer4;
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
+  uint32_t *uPtr4;
 
-  unsignedPointer4 = (uint32_t *)*parameter2;
-  unsignedPointer2 = (uint32_t *)(parameter1 + 0x20);
-  unsignedPointer3 = (uint32_t *)parameter2[2];
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer3 = *unsignedPointer2;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  uPtr4 = (uint32_t *)*arg2;
+  uPtr2 = (uint32_t *)(arg1 + 0x20);
+  uPtr3 = (uint32_t *)arg2[2];
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr3 = *uPtr2;
+    uPtr2 = uPtr2 + 1;
+    uPtr3 = uPtr3 + 1;
   }
-  unsignedPointer2 = (uint32_t *)(parameter1 + 0x70);
-  unsignedPointer3 = unsignedPointer4 + 6;
-  for (integerValue1 = 10; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer3 = *unsignedPointer2;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  uPtr2 = (uint32_t *)(arg1 + 0x70);
+  uPtr3 = uPtr4 + 6;
+  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr3 = *uPtr2;
+    uPtr2 = uPtr2 + 1;
+    uPtr3 = uPtr3 + 1;
   }
-  unsignedPointer2 = (uint32_t *)(parameter1 + 0x20);
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer4 = *unsignedPointer2;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  uPtr2 = (uint32_t *)(arg1 + 0x20);
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr4 = *uPtr2;
+    uPtr2 = uPtr2 + 1;
+    uPtr4 = uPtr4 + 1;
   }
   return;
 }

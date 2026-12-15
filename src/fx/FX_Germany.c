@@ -17,12 +17,12 @@
 
 void FX_Germany(void)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
   if ((char)globalData_005c8c20 == '\0') {
     GetLocaleInfoA(0x400,0x1002,(LPSTR)&globalData_005c8c20,0x100);
-    integerValue1 = Unresolved_004A5980((char *)&globalData_005c8c20,string_Germany_00541d60);
-    if (integerValue1 == 0) {
+    iVal1 = Unresolved_004A5980((char *)&globalData_005c8c20,string_Germany_00541d60);
+    if (iVal1 == 0) {
       AppContext_SetGerman(1);
     }
   }

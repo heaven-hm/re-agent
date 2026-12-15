@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_WriteUByte
  * Module    : graphstream
- * Signature : uint32_t GraphStream_WriteUByte(int32_t parameter1,uint8_t parameter2)
+ * Signature : uint32_t GraphStream_WriteUByte(int32_t arg1,uint8_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_WriteUByte(int32_t parameter1,uint8_t parameter2)
+uint32_t GraphStream_WriteUByte(int32_t arg1,uint8_t arg2)
 {
-  uint16_t inputRegister;
-  uint8_t stackArray_4 [3];
-  uint8_t localValue_1;
+  uint16_t inCX;
+  uint8_t stackArr_4 [3];
+  uint8_t local_1;
 
-  _stackArray_4 = ((uint32_t)(((uint64_t)(parameter2) << 24) | ((uint64_t)(((uint32_t)(((uint64_t)(0) << 16) | ((uint64_t)(inputRegister) & 0xFFFFULL)))) & 0xFFFFFFULL)));
-  File_Flush(*(uint32_t *)(parameter1 + 4));
-  File_Write(*(uint32_t *)(parameter1 + 4),stackArray_4 + 2,2);
+  _stackArr_4 = ((uint32_t)(((uint64_t)(arg2) << 24) | ((uint64_t)(((uint32_t)(((uint64_t)(0) << 16) | ((uint64_t)(inCX) & 0xFFFFULL)))) & 0xFFFFFFULL)));
+  File_Flush(*(uint32_t *)(arg1 + 4));
+  File_Write(*(uint32_t *)(arg1 + 4),stackArr_4 + 2,2);
   return 1;
 }

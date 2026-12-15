@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_GetDefSize
  * Module    : vehicle
- * Signature : void Rotor_GetDefSize(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void Rotor_GetDefSize(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "vehicle.h"
 
-void Rotor_GetDefSize(uint32_t parameter1,uint32_t *parameter2)
+void Rotor_GetDefSize(uint32_t arg1,uint32_t *arg2)
 {
-  *parameter2 = 0x20;
+  *arg2 = 0x20;
   return;
 }

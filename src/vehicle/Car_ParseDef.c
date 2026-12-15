@@ -3,7 +3,7 @@
  *
  * Name      : Car_ParseDef
  * Module    : vehicle
- * Signature : void Car_ParseDef(uint32_t parameter1,int32_t *parameter2)
+ * Signature : void Car_ParseDef(uint32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,95 +15,95 @@
  */
 #include "vehicle.h"
 
-void Car_ParseDef(uint32_t parameter1,int32_t *parameter2)
+void Car_ParseDef(uint32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
-  uint8_t unsignedValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  int32_t integerValue7;
-  uint32_t unsignedValue8;
-  uint8_t *unsignedPointer9;
-  int32_t integerValue10;
-  long double floatValue11;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
+  uint8_t uVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  int32_t iVal7;
+  uint32_t uVal8;
+  uint8_t *uPtr9;
+  int32_t iVal10;
+  long double fVal11;
 
-  pointerValue3 = parameter2;
-  integerValue1 = *parameter2;
-  integerValue2 = parameter2[1];
-  unsignedValue5 = PhysicsObjType_GetParseEvent();
-  unsignedValue6 = Vehicle_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (unsignedValue6 & 0xffff)])(parameter1,parameter2);
-  integerValue7 = parameter2[2];
-  parameter2[2] = integerValue7 + 1;
-  integerValue7 = Script_GetArgInt(integerValue2,integerValue7);
-  *(int32_t *)(integerValue1 + 0x118) = integerValue7;
-  parameter2 = (int32_t *)0x0;
-  if (0 < integerValue7) {
-    unsignedPointer9 = (uint8_t *)(integerValue1 + 0x11d);
+  ptrVal3 = arg2;
+  iVal1 = *arg2;
+  iVal2 = arg2[1];
+  uVal5 = PhysicsObjType_GetParseEvent();
+  uVal6 = Vehicle_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uVal6 & 0xffff)])(arg1,arg2);
+  iVal7 = arg2[2];
+  arg2[2] = iVal7 + 1;
+  iVal7 = Script_GetArgInt(iVal2,iVal7);
+  *(int32_t *)(iVal1 + 0x118) = iVal7;
+  arg2 = (int32_t *)0x0;
+  if (0 < iVal7) {
+    uPtr9 = (uint8_t *)(iVal1 + 0x11d);
     do {
-      integerValue7 = pointerValue3[2];
-      pointerValue3[2] = integerValue7 + 1;
-      unsignedValue4 = Script_GetArgInt(integerValue2,integerValue7);
-      unsignedPointer9[-1] = unsignedValue4;
-      integerValue7 = pointerValue3[2];
-      pointerValue3[2] = integerValue7 + 1;
-      unsignedValue4 = Script_GetArgInt(integerValue2,integerValue7);
-      *unsignedPointer9 = unsignedValue4;
-      integerValue7 = pointerValue3[2];
-      pointerValue3[2] = integerValue7 + 1;
-      floatValue11 = (long double)Script_GetArgReal(integerValue2,integerValue7);
-      *(float *)(unsignedPointer9 + 3) = (float)floatValue11;
-      integerValue7 = pointerValue3[2];
-      pointerValue3[2] = integerValue7 + 1;
-      unsignedValue8 = Script_GetArgInt(integerValue2,integerValue7);
-      *(uint32_t *)(unsignedPointer9 + 7) = unsignedValue8;
-      integerValue7 = pointerValue3[2];
-      pointerValue3[2] = integerValue7 + 1;
-      floatValue11 = (long double)Script_GetArgReal(integerValue2,integerValue7);
-      *(float *)(unsignedPointer9 + 0xb) = (float)(floatValue11 * (long double)4096.0);
-      integerValue7 = pointerValue3[2];
-      pointerValue3[2] = integerValue7 + 1;
-      floatValue11 = (long double)Script_GetArgReal(integerValue2,integerValue7);
-      *(float *)(unsignedPointer9 + 0xf) = (float)floatValue11;
-      parameter2 = (int32_t *)((int32_t)parameter2 + 1);
-      unsignedPointer9 = unsignedPointer9 + 0x14;
-    } while ((int32_t)parameter2 < *(int32_t *)(integerValue1 + 0x118));
+      iVal7 = ptrVal3[2];
+      ptrVal3[2] = iVal7 + 1;
+      uVal4 = Script_GetArgInt(iVal2,iVal7);
+      uPtr9[-1] = uVal4;
+      iVal7 = ptrVal3[2];
+      ptrVal3[2] = iVal7 + 1;
+      uVal4 = Script_GetArgInt(iVal2,iVal7);
+      *uPtr9 = uVal4;
+      iVal7 = ptrVal3[2];
+      ptrVal3[2] = iVal7 + 1;
+      fVal11 = (long double)Script_GetArgReal(iVal2,iVal7);
+      *(float *)(uPtr9 + 3) = (float)fVal11;
+      iVal7 = ptrVal3[2];
+      ptrVal3[2] = iVal7 + 1;
+      uVal8 = Script_GetArgInt(iVal2,iVal7);
+      *(uint32_t *)(uPtr9 + 7) = uVal8;
+      iVal7 = ptrVal3[2];
+      ptrVal3[2] = iVal7 + 1;
+      fVal11 = (long double)Script_GetArgReal(iVal2,iVal7);
+      *(float *)(uPtr9 + 0xb) = (float)(fVal11 * (long double)4096.0);
+      iVal7 = ptrVal3[2];
+      ptrVal3[2] = iVal7 + 1;
+      fVal11 = (long double)Script_GetArgReal(iVal2,iVal7);
+      *(float *)(uPtr9 + 0xf) = (float)fVal11;
+      arg2 = (int32_t *)((int32_t)arg2 + 1);
+      uPtr9 = uPtr9 + 0x14;
+    } while ((int32_t)arg2 < *(int32_t *)(iVal1 + 0x118));
   }
-  integerValue7 = pointerValue3[2];
-  pointerValue3[2] = integerValue7 + 1;
-  floatValue11 = (long double)Script_GetArgReal(integerValue2,integerValue7);
-  *(float *)(integerValue1 + 0x25c) = (float)(floatValue11 * (long double)4096.0);
-  integerValue7 = pointerValue3[2];
-  pointerValue3[2] = integerValue7 + 1;
-  unsignedValue4 = Script_GetArgInt(integerValue2,integerValue7);
-  *(uint8_t *)(integerValue1 + 0x260) = unsignedValue4;
-  integerValue7 = pointerValue3[2];
-  pointerValue3[2] = integerValue7 + 1;
-  unsignedValue4 = Script_GetArgInt(integerValue2,integerValue7);
-  *(uint8_t *)(integerValue1 + 0x261) = unsignedValue4;
-  integerValue7 = pointerValue3[2];
-  pointerValue3[2] = integerValue7 + 1;
-  Script_GetArgString(integerValue2,integerValue7,integerValue1 + 0x262,0x20);
-  integerValue7 = pointerValue3[2];
-  pointerValue3[2] = integerValue7 + 1;
-  integerValue7 = Script_GetArgInt(integerValue2,integerValue7);
-  integerValue10 = 0;
-  *(int32_t *)(integerValue1 + 0x2ac) = integerValue7;
-  if (0 < integerValue7) {
-    parameter2 = (int32_t *)(integerValue1 + 0x284);
+  iVal7 = ptrVal3[2];
+  ptrVal3[2] = iVal7 + 1;
+  fVal11 = (long double)Script_GetArgReal(iVal2,iVal7);
+  *(float *)(iVal1 + 0x25c) = (float)(fVal11 * (long double)4096.0);
+  iVal7 = ptrVal3[2];
+  ptrVal3[2] = iVal7 + 1;
+  uVal4 = Script_GetArgInt(iVal2,iVal7);
+  *(uint8_t *)(iVal1 + 0x260) = uVal4;
+  iVal7 = ptrVal3[2];
+  ptrVal3[2] = iVal7 + 1;
+  uVal4 = Script_GetArgInt(iVal2,iVal7);
+  *(uint8_t *)(iVal1 + 0x261) = uVal4;
+  iVal7 = ptrVal3[2];
+  ptrVal3[2] = iVal7 + 1;
+  Script_GetArgString(iVal2,iVal7,iVal1 + 0x262,0x20);
+  iVal7 = ptrVal3[2];
+  ptrVal3[2] = iVal7 + 1;
+  iVal7 = Script_GetArgInt(iVal2,iVal7);
+  iVal10 = 0;
+  *(int32_t *)(iVal1 + 0x2ac) = iVal7;
+  if (0 < iVal7) {
+    arg2 = (int32_t *)(iVal1 + 0x284);
     do {
-      integerValue7 = pointerValue3[2];
-      pointerValue3[2] = integerValue7 + 1;
-      unsignedValue8 = Script_GetArgInt(integerValue2,integerValue7);
-      integerValue10 = integerValue10 + 1;
-      *parameter2 = unsignedValue8;
-      parameter2 = parameter2 + 1;
-    } while (integerValue10 < *(int32_t *)(integerValue1 + 0x2ac));
+      iVal7 = ptrVal3[2];
+      ptrVal3[2] = iVal7 + 1;
+      uVal8 = Script_GetArgInt(iVal2,iVal7);
+      iVal10 = iVal10 + 1;
+      *arg2 = uVal8;
+      arg2 = arg2 + 1;
+    } while (iVal10 < *(int32_t *)(iVal1 + 0x2ac));
   }
-  integerValue7 = pointerValue3[2];
-  pointerValue3[2] = integerValue7 + 1;
-  Script_GetArgString(integerValue2,integerValue7,integerValue1 + 0x2b0,0x10);
+  iVal7 = ptrVal3[2];
+  ptrVal3[2] = iVal7 + 1;
+  Script_GetArgString(iVal2,iVal7,iVal1 + 0x2b0,0x10);
   return;
 }

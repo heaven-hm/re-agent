@@ -93,19 +93,21 @@ meaning:
 
 | Ghidra | Reconstruction |
 | --- | --- |
-| `iVar1` | `integerValue1` |
-| `uVar2` | `unsignedValue2` |
-| `puVar3` | `unsignedPointer3` |
-| `pppuVar6` | `pointerPointerPointerValue6` |
-| `fVar4` | `floatValue4` |
-| `param_1` | `parameter1` |
-| `local_50` | `localValue_50` |
-| `auStack_18` | `stackArray_18` |
+| `iVar1` | `iVal1` |
+| `uVar2` | `uVal2` |
+| `puVar3` | `uPtr3` |
+| `pppuVar6` | `ptrPtrPtrU6` |
+| `fVar4` | `fVal4` |
+| `param_1` | `arg1` |
+| `local_50` | `local_50` |
+| `auStack_18` | `stackArr_18` |
 | `DAT_00543ea0` | `globalData_00543ea0` |
 | `PTR_DAT_00544070` | `globalPointer_globalData_00544070` |
 | `s_Loading_00547098` | `string_Loading_00547098` |
 | `LAB_00401050` | `label_00401050` |
-| `in_EAX` | `inputRegister` |
+| `in_EAX` | `inEax` |
+| `extraout_var` | `extraOutVar` |
+| `unaff_retaddr` | `unaffRetaddr` |
 
 Numbers are kept because they are part of the evidence: `globalData_00543ea0` tells you
 where to look in the binary.

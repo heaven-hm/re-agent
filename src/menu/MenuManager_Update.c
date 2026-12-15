@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_Update
  * Module    : menu
- * Signature : void MenuManager_Update(int32_t parameter1,char *parameter2)
+ * Signature : void MenuManager_Update(int32_t arg1,char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "menu.h"
 
-void MenuManager_Update(int32_t parameter1,char *parameter2)
+void MenuManager_Update(int32_t arg1,char *arg2)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Task_FindById(*(uint32_t *)(parameter1 + 0x20));
-  *(uint32_t *)(parameter1 + 0x30) = unsignedValue1;
-  if ((parameter2 == (char *)0x0) || (*parameter2 == '\0')) {
-    MenuManager_ArrangeWindow(parameter1,unsignedValue1);
+  uVal1 = Task_FindById(*(uint32_t *)(arg1 + 0x20));
+  *(uint32_t *)(arg1 + 0x30) = uVal1;
+  if ((arg2 == (char *)0x0) || (*arg2 == '\0')) {
+    MenuManager_ArrangeWindow(arg1,uVal1);
   }
   else {
-    MenuManager_LoadResources(parameter1);
+    MenuManager_LoadResources(arg1);
   }
-  unsignedValue1 = MenuManager_FindSprite(parameter1,string_pointer_spr_005399ec);
-  Cursor_SetSprite(*(uint32_t *)(parameter1 + 0x27c8),unsignedValue1);
-  unsignedValue1 = Profile_GetLanguage();
-  *(uint32_t *)(parameter1 + 0x27e4) = unsignedValue1;
+  uVal1 = MenuManager_FindSprite(arg1,string_pointer_spr_005399ec);
+  Cursor_SetSprite(*(uint32_t *)(arg1 + 0x27c8),uVal1);
+  uVal1 = Profile_GetLanguage();
+  *(uint32_t *)(arg1 + 0x27e4) = uVal1;
   return;
 }

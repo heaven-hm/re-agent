@@ -3,7 +3,7 @@
  *
  * Name      : Graph_Find
  * Module    : graph
- * Signature : int32_t Graph_Find(int32_t parameter1)
+ * Signature : int32_t Graph_Find(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "graph.h"
 
-int32_t Graph_Find(int32_t parameter1)
+int32_t Graph_Find(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
-  uint32_t *unsignedPointer4;
-  uint32_t unsignedValue5;
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
+  uint32_t *uPtr4;
+  uint32_t uVal5;
 
-  if (parameter1 != -1) {
-    unsignedPointer4 = (uint32_t *)*globalData_00a77248;
-    unsignedPointer3 = globalData_00a77248;
-    while (unsignedPointer2 = unsignedPointer4, unsignedPointer2 != (uint32_t *)0x0) {
-      if ((int32_t *)unsignedPointer3[2] != (int32_t *)0x0) {
-        integerValue1 = *(int32_t *)unsignedPointer3[2];
-        if (*(int32_t *)(integerValue1 + 0x50) == -1) {
-          unsignedValue5 = Task_GetId(integerValue1);
-          *(uint32_t *)(integerValue1 + 0x50) = unsignedValue5;
+  if (arg1 != -1) {
+    uPtr4 = (uint32_t *)*globalData_00a77248;
+    uPtr3 = globalData_00a77248;
+    while (uPtr2 = uPtr4, uPtr2 != (uint32_t *)0x0) {
+      if ((int32_t *)uPtr3[2] != (int32_t *)0x0) {
+        iVal1 = *(int32_t *)uPtr3[2];
+        if (*(int32_t *)(iVal1 + 0x50) == -1) {
+          uVal5 = Task_GetId(iVal1);
+          *(uint32_t *)(iVal1 + 0x50) = uVal5;
         }
-        if (parameter1 == *(int32_t *)(integerValue1 + 0x50)) {
-          return integerValue1;
+        if (arg1 == *(int32_t *)(iVal1 + 0x50)) {
+          return iVal1;
         }
       }
-      unsignedPointer3 = unsignedPointer2;
-      unsignedPointer4 = (uint32_t *)*unsignedPointer2;
+      uPtr3 = uPtr2;
+      uPtr4 = (uint32_t *)*uPtr2;
     }
   }
   return 0;

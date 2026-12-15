@@ -3,7 +3,7 @@
  *
  * Name      : PolyList_DrawItem
  * Module    : render
- * Signature : void PolyList_DrawItem(uint32_t *parameter1)
+ * Signature : void PolyList_DrawItem(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "render.h"
 
-void PolyList_DrawItem(uint32_t *parameter1)
+void PolyList_DrawItem(uint32_t *arg1)
 {
-  uint8_t stackArray_10 [4];
-  uint32_t stackUnsignedValue_c;
-  uint32_t stackUnsignedValue_4;
+  uint8_t stackArr_10 [4];
+  uint32_t stackU_c;
+  uint32_t stackU_4;
 
-  stackUnsignedValue_c = globalData_00c311bc;
-  stackUnsignedValue_4 = *parameter1;
-  Primitive_Draw(stackArray_10);
+  stackU_c = globalData_00c311bc;
+  stackU_4 = *arg1;
+  Primitive_Draw(stackArr_10);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_SetColors
  * Module    : fx
- * Signature : void SkyDome_SetColors(uint32_t *parameter1,uint32_t *parameter2,uint32_t *parameter3, uint32_t *parameter4,uint32_t *parameter5,uint32_t *parameter6)
+ * Signature : void SkyDome_SetColors(uint32_t *arg1,uint32_t *arg2,uint32_t *arg3, uint32_t *arg4,uint32_t *arg5,uint32_t *arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "fx.h"
 
-void SkyDome_SetColors(uint32_t *parameter1,uint32_t *parameter2,uint32_t *parameter3, uint32_t *parameter4,uint32_t *parameter5,uint32_t *parameter6)
+void SkyDome_SetColors(uint32_t *arg1,uint32_t *arg2,uint32_t *arg3, uint32_t *arg4,uint32_t *arg5,uint32_t *arg6)
 {
-  *parameter1 = *parameter2;
-  parameter1[1] = parameter2[1];
-  parameter1[2] = parameter2[2];
-  parameter1[3] = *parameter2;
-  parameter1[4] = parameter2[1];
-  parameter1[5] = parameter2[2];
-  parameter1[6] = *parameter3;
-  parameter1[7] = parameter3[1];
-  parameter1[8] = parameter3[2];
-  parameter1[9] = *parameter4;
-  parameter1[10] = parameter4[1];
-  parameter1[0xb] = parameter4[2];
-  parameter1[0xc] = *parameter5;
-  parameter1[0xd] = parameter5[1];
-  parameter1[0xe] = parameter5[2];
-  parameter1[0xf] = *parameter6;
-  parameter1[0x10] = parameter6[1];
-  parameter1[0x11] = parameter6[2];
-  SkyDome_Fill(parameter1);
+  *arg1 = *arg2;
+  arg1[1] = arg2[1];
+  arg1[2] = arg2[2];
+  arg1[3] = *arg2;
+  arg1[4] = arg2[1];
+  arg1[5] = arg2[2];
+  arg1[6] = *arg3;
+  arg1[7] = arg3[1];
+  arg1[8] = arg3[2];
+  arg1[9] = *arg4;
+  arg1[10] = arg4[1];
+  arg1[0xb] = arg4[2];
+  arg1[0xc] = *arg5;
+  arg1[0xd] = arg5[1];
+  arg1[0xe] = arg5[2];
+  arg1[0xf] = *arg6;
+  arg1[0x10] = arg6[1];
+  arg1[0x11] = arg6[2];
+  SkyDome_Fill(arg1);
   return;
 }

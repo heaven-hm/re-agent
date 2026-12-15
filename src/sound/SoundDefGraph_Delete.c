@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_Delete
  * Module    : sound
- * Signature : void SoundDefGraph_Delete(int32_t parameter1)
+ * Signature : void SoundDefGraph_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void SoundDefGraph_Delete(int32_t parameter1)
+void SoundDefGraph_Delete(int32_t arg1)
 {
-  if (*(char *)(parameter1 + 0xd4) == '\0') {
-    Sound_RemoveTask(parameter1);
+  if (*(char *)(arg1 + 0xd4) == '\0') {
+    Sound_RemoveTask(arg1);
   }
   return;
 }

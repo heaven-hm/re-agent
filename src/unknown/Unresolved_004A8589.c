@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A8589
  * Module    : unknown
- * Signature : long double Unresolved_004A8589(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3, uint32_t parameter4,uint32_t parameter5,uint32_t parameter6, uint32_t parameter7,uint32_t parameter8,uint32_t parameter9)
+ * Signature : long double Unresolved_004A8589(uint32_t arg1,uint32_t arg2,uint32_t arg3, uint32_t arg4,uint32_t arg5,uint32_t arg6, uint32_t arg7,uint32_t arg8,uint32_t arg9)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "unknown.h"
 
-long double Unresolved_004A8589(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3, uint32_t parameter4,uint32_t parameter5,uint32_t parameter6, uint32_t parameter7,uint32_t parameter8,uint32_t parameter9)
+long double Unresolved_004A8589(uint32_t arg1,uint32_t arg2,uint32_t arg3, uint32_t arg4,uint32_t arg5,uint32_t arg6, uint32_t arg7,uint32_t arg8,uint32_t arg9)
 {
-  int32_t integerValue1;
-  uint32_t localValue_24;
-  int32_t localValue_20;
-  uint32_t localValue_1c;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
-  uint32_t stackUnsignedValue_8;
+  int32_t iVal1;
+  uint32_t local_24;
+  int32_t local_20;
+  uint32_t local_1c;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  uint32_t local_c;
+  uint32_t stackU_8;
 
-  localValue_20 = Unresolved_004A8637(parameter2);
-  if (localValue_20 == 0) {
-    Unresolved_004A87FC(parameter9,0xffff);
-    Unresolved_004A8611(parameter1);
-    return (long double)(double)((uint64_t)(((uint64_t)(parameter8) << 32) | ((uint64_t)(parameter7) & 0xFFFFFFFFULL)));
+  local_20 = Unresolved_004A8637(arg2);
+  if (local_20 == 0) {
+    Unresolved_004A87FC(arg9,0xffff);
+    Unresolved_004A8611(arg1);
+    return (long double)(double)((uint64_t)(((uint64_t)(arg8) << 32) | ((uint64_t)(arg7) & 0xFFFFFFFFULL)));
   }
-  localValue_1c = parameter3;
-  localValue_18 = parameter4;
-  localValue_14 = parameter5;
-  localValue_10 = parameter6;
-  localValue_24 = parameter1;
-  localValue_c = parameter7;
-  stackUnsignedValue_8 = parameter8;
-  Unresolved_004A87FC(parameter9,0xffff);
-  integerValue1 = Unresolved_004AD36E(&localValue_24);
-  if (integerValue1 == 0) {
-    Unresolved_004A8611(parameter1);
+  local_1c = arg3;
+  local_18 = arg4;
+  local_14 = arg5;
+  local_10 = arg6;
+  local_24 = arg1;
+  local_c = arg7;
+  stackU_8 = arg8;
+  Unresolved_004A87FC(arg9,0xffff);
+  iVal1 = Unresolved_004AD36E(&local_24);
+  if (iVal1 == 0) {
+    Unresolved_004A8611(arg1);
   }
-  return (long double)(double)((uint64_t)(((uint64_t)(stackUnsignedValue_8) << 32) | ((uint64_t)(localValue_c) & 0xFFFFFFFFULL)));
+  return (long double)(double)((uint64_t)(((uint64_t)(stackU_8) << 32) | ((uint64_t)(local_c) & 0xFFFFFFFFULL)));
 }

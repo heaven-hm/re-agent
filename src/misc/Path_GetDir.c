@@ -3,7 +3,7 @@
  *
  * Name      : Path_GetDir
  * Module    : misc
- * Signature : void Path_GetDir(uint8_t *parameter1,int32_t parameter2,char *parameter3)
+ * Signature : void Path_GetDir(uint8_t *arg1,int32_t arg2,char *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "misc.h"
 
-void Path_GetDir(uint8_t *parameter1,int32_t parameter2,char *parameter3)
+void Path_GetDir(uint8_t *arg1,int32_t arg2,char *arg3)
 {
-  char characterValue1;
-  char *codePointer2;
-  int32_t integerValue3;
-  int32_t integerValue4;
+  char cVal1;
+  char *cPtr2;
+  int32_t iVal3;
+  int32_t iVal4;
 
-  codePointer2 = (char *)0x0;
-  integerValue4 = 0;
-  if (0 < parameter2) {
-    integerValue3 = (int32_t)parameter1 - (int32_t)parameter3;
+  cPtr2 = (char *)0x0;
+  iVal4 = 0;
+  if (0 < arg2) {
+    iVal3 = (int32_t)arg1 - (int32_t)arg3;
     do {
-      characterValue1 = *parameter3;
-      if (characterValue1 == '\0') break;
-      if ((characterValue1 == '\\') || (characterValue1 == '/')) {
-        codePointer2 = parameter3 + integerValue3;
+      cVal1 = *arg3;
+      if (cVal1 == '\0') break;
+      if ((cVal1 == '\\') || (cVal1 == '/')) {
+        cPtr2 = arg3 + iVal3;
       }
-      parameter3[integerValue3] = characterValue1;
-      integerValue4 = integerValue4 + 1;
-      parameter3 = parameter3 + 1;
-    } while (integerValue4 < parameter2);
-    if (codePointer2 != (char *)0x0) {
-      *codePointer2 = '\0';
+      arg3[iVal3] = cVal1;
+      iVal4 = iVal4 + 1;
+      arg3 = arg3 + 1;
+    } while (iVal4 < arg2);
+    if (cPtr2 != (char *)0x0) {
+      *cPtr2 = '\0';
       return;
     }
   }
-  *parameter1 = 0;
+  *arg1 = 0;
   return;
 }

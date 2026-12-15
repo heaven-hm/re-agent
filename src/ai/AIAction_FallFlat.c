@@ -3,7 +3,7 @@
  *
  * Name      : AIAction_FallFlat
  * Module    : ai
- * Signature : void AIAction_FallFlat(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void AIAction_FallFlat(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "ai.h"
 
-void AIAction_FallFlat(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void AIAction_FallFlat(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint8_t **unsignedPointerPointer5;
-  long double floatValue6;
-  uint8_t *stackArrayOfPointers_18 [6];
+  char cVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint8_t **uPtrPtr5;
+  long double fVal6;
+  uint8_t *stackPtrArr_18 [6];
 
-  unsignedValue2 = Graph_GetNode(*(uint32_t *)(globalData_005bda58 + 0x3b6c),
+  uVal2 = Graph_GetNode(*(uint32_t *)(globalData_005bda58 + 0x3b6c),
                         *(uint32_t *)(globalData_005bda58 + 0x3e2c));
-  unsignedValue3 = AIGraph_GetStairCriteria();
-  characterValue1 = GraphNode_HasCriteria(unsignedValue2,unsignedValue3);
-  if (characterValue1 != '\0') {
-    stackArrayOfPointers_18[0] = (uint8_t *)0x2;
-    stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-    stackArrayOfPointers_18[3] = (uint8_t *)0x40000000;
-    stackArrayOfPointers_18[4] = &globalData_00567c74;
-    unsignedPointerPointer5 = stackArrayOfPointers_18;
-    for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-      *parameter1 = *unsignedPointerPointer5;
-      unsignedPointerPointer5 = unsignedPointerPointer5 + 1;
-      parameter1 = parameter1 + 1;
+  uVal3 = AIGraph_GetStairCriteria();
+  cVal1 = GraphNode_HasCriteria(uVal2,uVal3);
+  if (cVal1 != '\0') {
+    stackPtrArr_18[0] = (uint8_t *)0x2;
+    stackPtrArr_18[2] = (uint8_t *)0x0;
+    stackPtrArr_18[3] = (uint8_t *)0x40000000;
+    stackPtrArr_18[4] = &globalData_00567c74;
+    uPtrPtr5 = stackPtrArr_18;
+    for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+      *arg1 = *uPtrPtr5;
+      uPtrPtr5 = uPtrPtr5 + 1;
+      arg1 = arg1 + 1;
     }
     return;
   }
-  integerValue4 = AIEvent_GetCurrent();
-  if ((*(int32_t **)(integerValue4 + 0x2c) != (int32_t *)0x0) && (integerValue4 = **(int32_t **)(integerValue4 + 0x2c), integerValue4 != 0)) {
-    unsignedValue2 = DynCubeObj_GetPosition(*(uint32_t *)(globalData_005bda58 + 0x14));
-    unsignedValue2 = DynCubeObj_GetPosition(integerValue4,unsignedValue2);
-    floatValue6 = (long double)Vec3d_Distance(unsignedValue2);
-    if (floatValue6 < (long double)*(double *)(globalData_005bda58 + 0x3db8)) {
-      stackArrayOfPointers_18[0] = (uint8_t *)0x2;
-      stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-      stackArrayOfPointers_18[3] = (uint8_t *)0x40000000;
-      stackArrayOfPointers_18[4] = &globalData_00567c74;
-      unsignedPointerPointer5 = stackArrayOfPointers_18;
-      for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-        *parameter1 = *unsignedPointerPointer5;
-        unsignedPointerPointer5 = unsignedPointerPointer5 + 1;
-        parameter1 = parameter1 + 1;
+  iVal4 = AIEvent_GetCurrent();
+  if ((*(int32_t **)(iVal4 + 0x2c) != (int32_t *)0x0) && (iVal4 = **(int32_t **)(iVal4 + 0x2c), iVal4 != 0)) {
+    uVal2 = DynCubeObj_GetPosition(*(uint32_t *)(globalData_005bda58 + 0x14));
+    uVal2 = DynCubeObj_GetPosition(iVal4,uVal2);
+    fVal6 = (long double)Vec3d_Distance(uVal2);
+    if (fVal6 < (long double)*(double *)(globalData_005bda58 + 0x3db8)) {
+      stackPtrArr_18[0] = (uint8_t *)0x2;
+      stackPtrArr_18[2] = (uint8_t *)0x0;
+      stackPtrArr_18[3] = (uint8_t *)0x40000000;
+      stackPtrArr_18[4] = &globalData_00567c74;
+      uPtrPtr5 = stackPtrArr_18;
+      for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+        *arg1 = *uPtrPtr5;
+        uPtrPtr5 = uPtrPtr5 + 1;
+        arg1 = arg1 + 1;
       }
       return;
     }
   }
-  integerValue4 = HumanAI_AllocParam(globalData_005bda58);
-  floatValue6 = (long double)Script_GetArgReal(parameter3,0);
-  *(float *)(integerValue4 + 8) = (float)floatValue6;
-  unsignedValue2 = Script_GetArgInt(parameter3,1);
-  HumanAI_PushAction(AIFallFlat_Start,integerValue4,unsignedValue2);
-  stackArrayOfPointers_18[0] = (uint8_t *)0x2;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x40000000;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer5 = stackArrayOfPointers_18;
-  for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *parameter1 = *unsignedPointerPointer5;
-    unsignedPointerPointer5 = unsignedPointerPointer5 + 1;
-    parameter1 = parameter1 + 1;
+  iVal4 = HumanAI_AllocParam(globalData_005bda58);
+  fVal6 = (long double)Script_GetArgReal(arg3,0);
+  *(float *)(iVal4 + 8) = (float)fVal6;
+  uVal2 = Script_GetArgInt(arg3,1);
+  HumanAI_PushAction(AIFallFlat_Start,iVal4,uVal2);
+  stackPtrArr_18[0] = (uint8_t *)0x2;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x40000000;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr5 = stackPtrArr_18;
+  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *arg1 = *uPtrPtr5;
+    uPtrPtr5 = uPtrPtr5 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

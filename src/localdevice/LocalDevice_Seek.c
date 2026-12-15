@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Seek
  * Module    : localdevice
- * Signature : void LocalDevice_Seek(uint32_t parameter1,int32_t parameter2,uint32_t parameter3,int32_t parameter4)
+ * Signature : void LocalDevice_Seek(uint32_t arg1,int32_t arg2,uint32_t arg3,int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "localdevice.h"
 
-void LocalDevice_Seek(uint32_t parameter1,int32_t parameter2,uint32_t parameter3,int32_t parameter4)
+void LocalDevice_Seek(uint32_t arg1,int32_t arg2,uint32_t arg3,int32_t arg4)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  if (parameter4 == 0) {
-    unsignedValue1 = 0;
+  if (arg4 == 0) {
+    uVal1 = 0;
   }
-  else if (parameter4 == 1) {
-    unsignedValue1 = 1;
+  else if (arg4 == 1) {
+    uVal1 = 1;
   }
   else {
-    if (parameter4 != 2) {
+    if (arg4 != 2) {
       return;
     }
-    unsignedValue1 = 2;
+    uVal1 = 2;
   }
-  Unresolved_004A52A4(*(uint32_t *)(parameter2 + 0x98),parameter3,unsignedValue1);
+  Unresolved_004A52A4(*(uint32_t *)(arg2 + 0x98),arg3,uVal1);
   return;
 }

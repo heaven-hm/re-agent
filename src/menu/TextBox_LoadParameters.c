@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_LoadParameters
  * Module    : menu
- * Signature : void TextBox_LoadParameters(int32_t parameter1)
+ * Signature : void TextBox_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "menu.h"
 
-void TextBox_LoadParameters(int32_t parameter1)
+void TextBox_LoadParameters(int32_t arg1)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  int32_t *pointerValue4;
-  long double floatValue5;
-  int32_t stackIntegerValue_8;
+  char cVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  int32_t *ptrVal4;
+  long double fVal5;
+  int32_t stackI_8;
 
-  characterValue1 = VarString_HasExpr(parameter1 + 0x21f4);
-  if (characterValue1 != '\0') {
-    floatValue5 = (long double)VarString_EvalReal(parameter1 + 0x21f4,parameter1);
-    stackIntegerValue_8 = (int32_t)(int64_t)ROUND(floatValue5);
-    integerValue2 = 0;
-    if (0 < *(int32_t *)(parameter1 + 0x21a0)) {
-      pointerValue4 = (int32_t *)(parameter1 + 0x19c);
+  cVal1 = VarString_HasExpr(arg1 + 0x21f4);
+  if (cVal1 != '\0') {
+    fVal5 = (long double)VarString_EvalReal(arg1 + 0x21f4,arg1);
+    stackI_8 = (int32_t)(int64_t)ROUND(fVal5);
+    iVal2 = 0;
+    if (0 < *(int32_t *)(arg1 + 0x21a0)) {
+      ptrVal4 = (int32_t *)(arg1 + 0x19c);
       do {
-        if (stackIntegerValue_8 == *pointerValue4) {
-          *(int32_t *)(parameter1 + 0x219c) = integerValue2;
+        if (stackI_8 == *ptrVal4) {
+          *(int32_t *)(arg1 + 0x219c) = iVal2;
           break;
         }
-        integerValue2 = integerValue2 + 1;
-        pointerValue4 = pointerValue4 + 0x42;
-      } while (integerValue2 < *(int32_t *)(parameter1 + 0x21a0));
+        iVal2 = iVal2 + 1;
+        ptrVal4 = ptrVal4 + 0x42;
+      } while (iVal2 < *(int32_t *)(arg1 + 0x21a0));
     }
   }
-  unsignedValue3 = MenuWindow_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue3 & 0xffff) * 4))(parameter1);
+  uVal3 = MenuWindow_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (uVal3 & 0xffff) * 4))(arg1);
   return;
 }

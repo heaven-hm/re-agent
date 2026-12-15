@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_InputHandler
  * Module    : human
- * Signature : void SoldierRPG_InputHandler(int32_t parameter1,int32_t parameter2)
+ * Signature : void SoldierRPG_InputHandler(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "human.h"
 
-void SoldierRPG_InputHandler(int32_t parameter1,int32_t parameter2)
+void SoldierRPG_InputHandler(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
 
-  if (*(char *)(parameter1 + 0x250) == '\0') {
-    unsignedPointer2 = (uint32_t *)(parameter1 + 0x1b0);
-    unsignedPointer3 = (uint32_t *)(parameter1 + 0x110);
-    for (integerValue1 = 0x28; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-      *unsignedPointer3 = *unsignedPointer2;
-      unsignedPointer2 = unsignedPointer2 + 1;
-      unsignedPointer3 = unsignedPointer3 + 1;
+  if (*(char *)(arg1 + 0x250) == '\0') {
+    uPtr2 = (uint32_t *)(arg1 + 0x1b0);
+    uPtr3 = (uint32_t *)(arg1 + 0x110);
+    for (iVal1 = 0x28; iVal1 != 0; iVal1 = iVal1 + -1) {
+      *uPtr3 = *uPtr2;
+      uPtr2 = uPtr2 + 1;
+      uPtr3 = uPtr3 + 1;
     }
-    unsignedPointer2 = *(uint32_t **)(parameter2 + 4);
-    unsignedPointer3 = (uint32_t *)(parameter1 + 0x1b0);
-    for (integerValue1 = 0x28; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-      *unsignedPointer3 = *unsignedPointer2;
-      unsignedPointer2 = unsignedPointer2 + 1;
-      unsignedPointer3 = unsignedPointer3 + 1;
+    uPtr2 = *(uint32_t **)(arg2 + 4);
+    uPtr3 = (uint32_t *)(arg1 + 0x1b0);
+    for (iVal1 = 0x28; iVal1 != 0; iVal1 = iVal1 + -1) {
+      *uPtr3 = *uPtr2;
+      uPtr2 = uPtr2 + 1;
+      uPtr3 = uPtr3 + 1;
     }
   }
-  SoldierRPG_Update(parameter1);
+  SoldierRPG_Update(arg1);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : DefineHumanPlayerAmmoLimit
  * Module    : script
- * Signature : void DefineHumanPlayerAmmoLimit(uint32_t *parameter1,uint32_t parameter2,int32_t *parameter3)
+ * Signature : void DefineHumanPlayerAmmoLimit(uint32_t *arg1,uint32_t arg2,int32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,40 +15,40 @@
  */
 #include "script.h"
 
-void DefineHumanPlayerAmmoLimit(uint32_t *parameter1,uint32_t parameter2,int32_t *parameter3)
+void DefineHumanPlayerAmmoLimit(uint32_t *arg1,uint32_t arg2,int32_t *arg3)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  uint8_t **unsignedPointerPointer6;
-  uint8_t *stackArrayOfPointers_18 [6];
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  uint8_t **uPtrPtr6;
+  uint8_t *stackPtrArr_18 [6];
 
-  integerValue4 = 0;
+  iVal4 = 0;
   globalData_0056df98 = 0;
-  if (0 < *parameter3) {
+  if (0 < *arg3) {
     do {
-      integerValue2 = globalData_0056df98;
-      integerValue1 = globalData_0056df98 * 2;
-      integerValue5 = integerValue4 + 1;
-      unsignedValue3 = Script_GetArgInt(parameter3,integerValue4);
-      (&globalData_0056df9c)[integerValue1] = unsignedValue3;
-      integerValue4 = integerValue4 + 2;
-      unsignedValue3 = Script_GetArgInt(parameter3,integerValue5);
-      (&globalData_0056dfa0)[integerValue2 * 2] = unsignedValue3;
+      iVal2 = globalData_0056df98;
+      iVal1 = globalData_0056df98 * 2;
+      iVal5 = iVal4 + 1;
+      uVal3 = Script_GetArgInt(arg3,iVal4);
+      (&globalData_0056df9c)[iVal1] = uVal3;
+      iVal4 = iVal4 + 2;
+      uVal3 = Script_GetArgInt(arg3,iVal5);
+      (&globalData_0056dfa0)[iVal2 * 2] = uVal3;
       globalData_0056df98 = globalData_0056df98 + 1;
-    } while (integerValue4 < *parameter3);
+    } while (iVal4 < *arg3);
   }
-  stackArrayOfPointers_18[0] = (uint8_t *)0x1;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x3ff00000;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer6 = stackArrayOfPointers_18;
-  for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *parameter1 = *unsignedPointerPointer6;
-    unsignedPointerPointer6 = unsignedPointerPointer6 + 1;
-    parameter1 = parameter1 + 1;
+  stackPtrArr_18[0] = (uint8_t *)0x1;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x3ff00000;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr6 = stackPtrArr_18;
+  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *arg1 = *uPtrPtr6;
+    uPtrPtr6 = uPtrPtr6 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

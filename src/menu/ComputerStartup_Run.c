@@ -3,7 +3,7 @@
  *
  * Name      : ComputerStartup_Run
  * Module    : menu
- * Signature : void ComputerStartup_Run(int32_t parameter1)
+ * Signature : void ComputerStartup_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "menu.h"
 
-void ComputerStartup_Run(int32_t parameter1)
+void ComputerStartup_Run(int32_t arg1)
 {
-  int32_t integerValue1;
-  CodePointer *codePointer2;
-  float floatValue3;
+  int32_t iVal1;
+  CodePointer *cPtr2;
+  float fVal3;
 
-  if ((*(uint8_t *)(parameter1 + 0x70) & 1) != 0) {
-    floatValue3 = *(float *)(parameter1 + 0x40) + 1.0;
-    integerValue1 = *(int32_t *)(parameter1 + 0x20);
-    *(float *)(parameter1 + 0x40) = floatValue3;
-    if (*(float *)(parameter1 + 0x44 + integerValue1 * 4) < floatValue3) {
-      codePointer2 = *(CodePointer **)(parameter1 + 0x74 + integerValue1 * 4);
-      if (codePointer2 != (CodePointer *)0x0) {
-        (*codePointer2)(*(uint32_t *)(parameter1 + 0x14),integerValue1);
+  if ((*(uint8_t *)(arg1 + 0x70) & 1) != 0) {
+    fVal3 = *(float *)(arg1 + 0x40) + 1.0;
+    iVal1 = *(int32_t *)(arg1 + 0x20);
+    *(float *)(arg1 + 0x40) = fVal3;
+    if (*(float *)(arg1 + 0x44 + iVal1 * 4) < fVal3) {
+      cPtr2 = *(CodePointer **)(arg1 + 0x74 + iVal1 * 4);
+      if (cPtr2 != (CodePointer *)0x0) {
+        (*cPtr2)(*(uint32_t *)(arg1 + 0x14),iVal1);
       }
-      if (*(int32_t *)(parameter1 + 0x20) < *(int32_t *)(parameter1 + 0x24) + -1) {
-        *(uint32_t *)(parameter1 + 0x40) = 0;
-        *(int32_t *)(parameter1 + 0x20) = *(int32_t *)(parameter1 + 0x20) + 1;
+      if (*(int32_t *)(arg1 + 0x20) < *(int32_t *)(arg1 + 0x24) + -1) {
+        *(uint32_t *)(arg1 + 0x40) = 0;
+        *(int32_t *)(arg1 + 0x20) = *(int32_t *)(arg1 + 0x20) + 1;
         return;
       }
-      *(uint32_t *)(parameter1 + 0x70) = *(uint32_t *)(parameter1 + 0x70) & 0xfffffffe | 2;
+      *(uint32_t *)(arg1 + 0x70) = *(uint32_t *)(arg1 + 0x70) & 0xfffffffe | 2;
     }
   }
   return;

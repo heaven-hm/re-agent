@@ -17,13 +17,13 @@
 
 void FreeCamera_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_New(string_FreeCamera_0054f7d4,0x90,unsignedValue1);
-  globalData_0054f7d0 = (uint16_t)unsignedValue1;
-  QTask_TriggerEvent(unsignedValue1,1,FreeCamera_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f7d0) & 0xFFFFULL))),2,Task_Nothing);
+  uVal1 = Task_GetRootType(0,0);
+  uVal1 = TaskType_New(string_FreeCamera_0054f7d4,0x90,uVal1);
+  globalData_0054f7d0 = (uint16_t)uVal1;
+  QTask_TriggerEvent(uVal1,1,FreeCamera_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f7d0) & 0xFFFFULL))),2,Task_Nothing);
   return;
 }

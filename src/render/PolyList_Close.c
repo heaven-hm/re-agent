@@ -17,13 +17,13 @@
 
 void PolyList_Close(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   PtrList_Clear(globalData_00bcade8,globalData_0072057c);
   PtrList_Clear(globalData_00bcad7c,globalData_007205a4);
   PtrList_Clear(globalData_00bcadac,globalData_007205a8);
   PtrList_Clear(globalData_00bcadc4,globalData_007205a0);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00543c64) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00543c64) & 0xFFFFULL))));
   Primitive_Unregister(globalData_00c311bc);
   return;
 }

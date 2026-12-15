@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_New
  * Module    : render
- * Signature : void OffscreenBuffer_New(int32_t *parameter1,int32_t parameter2,int32_t parameter3)
+ * Signature : void OffscreenBuffer_New(int32_t *arg1,int32_t arg2,int32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "render.h"
 
-void OffscreenBuffer_New(int32_t *parameter1,int32_t parameter2,int32_t parameter3)
+void OffscreenBuffer_New(int32_t *arg1,int32_t arg2,int32_t arg3)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
+  uint32_t *uPtr1;
+  uint32_t uVal2;
+  int32_t iVal3;
 
-  unsignedPointer1 = (uint32_t *)Mem_Alloc(parameter2 * parameter3 * 4,4);
-  parameter1[2] = (int32_t)unsignedPointer1;
-  parameter1[1] = parameter3;
-  *parameter1 = parameter2;
-  for (unsignedValue2 = parameter2 * parameter3 & 0x3fffffff; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-    *unsignedPointer1 = 0;
-    unsignedPointer1 = unsignedPointer1 + 1;
+  uPtr1 = (uint32_t *)Mem_Alloc(arg2 * arg3 * 4,4);
+  arg1[2] = (int32_t)uPtr1;
+  arg1[1] = arg3;
+  *arg1 = arg2;
+  for (uVal2 = arg2 * arg3 & 0x3fffffff; uVal2 != 0; uVal2 = uVal2 - 1) {
+    *uPtr1 = 0;
+    uPtr1 = uPtr1 + 1;
   }
-  for (integerValue3 = 0; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *(uint8_t *)unsignedPointer1 = 0;
-    unsignedPointer1 = (uint32_t *)((int32_t)unsignedPointer1 + 1);
+  for (iVal3 = 0; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *(uint8_t *)uPtr1 = 0;
+    uPtr1 = (uint32_t *)((int32_t)uPtr1 + 1);
   }
   return;
 }

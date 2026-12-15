@@ -3,7 +3,7 @@
  *
  * Name      : SplineCache_Remove
  * Module    : anim
- * Signature : void SplineCache_Remove(int32_t parameter1)
+ * Signature : void SplineCache_Remove(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "anim.h"
 
-void SplineCache_Remove(int32_t parameter1)
+void SplineCache_Remove(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
+  int32_t *ptrVal1;
+  int32_t iVal2;
 
-  integerValue2 = 0;
-  pointerValue1 = &globalData_00720558;
+  iVal2 = 0;
+  ptrVal1 = &globalData_00720558;
   do {
-    if (parameter1 == *pointerValue1) {
-      (&globalData_00720558)[integerValue2] = 0;
-      *(uint32_t *)(&globalData_00720560 + integerValue2 * 4) = 0;
+    if (arg1 == *ptrVal1) {
+      (&globalData_00720558)[iVal2] = 0;
+      *(uint32_t *)(&globalData_00720560 + iVal2 * 4) = 0;
       return;
     }
-    pointerValue1 = pointerValue1 + 1;
-    integerValue2 = integerValue2 + 1;
-  } while ((int32_t)pointerValue1 < 0x72055c);
+    ptrVal1 = ptrVal1 + 1;
+    iVal2 = iVal2 + 1;
+  } while ((int32_t)ptrVal1 < 0x72055c);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AIKickGrenade_Start
  * Module    : ai
- * Signature : void AIKickGrenade_Start(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void AIKickGrenade_Start(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "ai.h"
 
-void AIKickGrenade_Start(int32_t parameter1,uint32_t *parameter2)
+void AIKickGrenade_Start(int32_t arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  int32_t iVal1;
+  uint32_t uVal2;
 
-  integerValue1 = parameter2[10];
-  parameter2[6] = AIKickGrenade_Update;
-  parameter2[8] = AIKickGrenade_End;
-  AIGraph_FindNearest(&parameter2,*(uint32_t *)(parameter1 + 0x3b6c),integerValue1 + 8);
-  unsignedValue2 = *parameter2;
-  *(uint8_t *)(integerValue1 + 0x24) = 0;
-  *(uint32_t *)(integerValue1 + 0x20) = unsignedValue2;
+  iVal1 = arg2[10];
+  arg2[6] = AIKickGrenade_Update;
+  arg2[8] = AIKickGrenade_End;
+  AIGraph_FindNearest(&arg2,*(uint32_t *)(arg1 + 0x3b6c),iVal1 + 8);
+  uVal2 = *arg2;
+  *(uint8_t *)(iVal1 + 0x24) = 0;
+  *(uint32_t *)(iVal1 + 0x20) = uVal2;
   return;
 }

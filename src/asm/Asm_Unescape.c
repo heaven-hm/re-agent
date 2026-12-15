@@ -3,7 +3,7 @@
  *
  * Name      : Asm_Unescape
  * Module    : asm
- * Signature : void Asm_Unescape(uint8_t *parameter1,char *parameter2)
+ * Signature : void Asm_Unescape(uint8_t *arg1,char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "asm.h"
 
-void Asm_Unescape(uint8_t *parameter1,char *parameter2)
+void Asm_Unescape(uint8_t *arg1,char *arg2)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  char *codePointer3;
+  char cVal1;
+  int32_t iVal2;
+  char *cPtr3;
 
-  integerValue2 = 0;
-  if (parameter2[1] == '\"') {
-    *parameter1 = 0;
+  iVal2 = 0;
+  if (arg2[1] == '\"') {
+    *arg1 = 0;
     return;
   }
   do {
-    codePointer3 = parameter2 + 1;
-    if (*codePointer3 == '\\') {
-      characterValue1 = parameter2[2];
-      codePointer3 = parameter2 + 2;
-      if (characterValue1 == 'n') {
-        parameter1[integerValue2] = 10;
+    cPtr3 = arg2 + 1;
+    if (*cPtr3 == '\\') {
+      cVal1 = arg2[2];
+      cPtr3 = arg2 + 2;
+      if (cVal1 == 'n') {
+        arg1[iVal2] = 10;
       }
-      else if (characterValue1 == 'r') {
-        parameter1[integerValue2] = 0xd;
+      else if (cVal1 == 'r') {
+        arg1[iVal2] = 0xd;
       }
-      else if (characterValue1 == 't') {
-        parameter1[integerValue2] = 9;
+      else if (cVal1 == 't') {
+        arg1[iVal2] = 9;
       }
       else {
-        parameter1[integerValue2] = characterValue1;
+        arg1[iVal2] = cVal1;
       }
     }
     else {
-      parameter1[integerValue2] = *codePointer3;
+      arg1[iVal2] = *cPtr3;
     }
-    integerValue2 = integerValue2 + 1;
-    parameter2 = codePointer3;
-  } while (codePointer3[1] != '\"');
-  parameter1[integerValue2] = 0;
+    iVal2 = iVal2 + 1;
+    arg2 = cPtr3;
+  } while (cPtr3[1] != '\"');
+  arg1[iVal2] = 0;
   return;
 }

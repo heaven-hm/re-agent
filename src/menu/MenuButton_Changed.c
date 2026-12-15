@@ -3,7 +3,7 @@
  *
  * Name      : MenuButton_Changed
  * Module    : menu
- * Signature : void MenuButton_Changed(int32_t parameter1,uint32_t parameter2)
+ * Signature : void MenuButton_Changed(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "menu.h"
 
-void MenuButton_Changed(int32_t parameter1,uint32_t parameter2)
+void MenuButton_Changed(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
 
-  if (*(int32_t *)(parameter1 + 0x44) != 0) {
-    integerValue1 = MenuManager_FindSprite(*(int32_t *)(parameter1 + 0x44),parameter1 + 0x54);
-    *(int32_t *)(parameter1 + 0x94) = integerValue1;
-    if (integerValue1 == 0) {
-      *(uint32_t *)(parameter1 + 0x28) = 0;
-      *(uint32_t *)(parameter1 + 0x2c) = 0;
+  if (*(int32_t *)(arg1 + 0x44) != 0) {
+    iVal1 = MenuManager_FindSprite(*(int32_t *)(arg1 + 0x44),arg1 + 0x54);
+    *(int32_t *)(arg1 + 0x94) = iVal1;
+    if (iVal1 == 0) {
+      *(uint32_t *)(arg1 + 0x28) = 0;
+      *(uint32_t *)(arg1 + 0x2c) = 0;
     }
     else {
-      unsignedValue2 = Sprite_Width(integerValue1);
-      *(uint32_t *)(parameter1 + 0x28) = unsignedValue2;
-      unsignedValue2 = Sprite_Height(integerValue1);
-      *(uint32_t *)(parameter1 + 0x2c) = unsignedValue2;
+      uVal2 = Sprite_Width(iVal1);
+      *(uint32_t *)(arg1 + 0x28) = uVal2;
+      uVal2 = Sprite_Height(iVal1);
+      *(uint32_t *)(arg1 + 0x2c) = uVal2;
     }
   }
-  unsignedValue3 = Param_GetChangedEvent();
-  unsignedValue4 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (unsignedValue4 & 0xffff)])(parameter1,parameter2);
+  uVal3 = Param_GetChangedEvent();
+  uVal4 = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uVal4 & 0xffff)])(arg1,arg2);
   return;
 }

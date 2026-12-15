@@ -3,7 +3,7 @@
  *
  * Name      : Ladder_DrawIcon
  * Module    : ladder
- * Signature : void Ladder_DrawIcon(uint32_t parameter1,int32_t *parameter2)
+ * Signature : void Ladder_DrawIcon(uint32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "ladder.h"
 
-void Ladder_DrawIcon(uint32_t parameter1,int32_t *parameter2)
+void Ladder_DrawIcon(uint32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = *parameter2;
+  iVal1 = *arg2;
   Display_GetMode();
   Display_GetMode();
-  StatusScreen_DrawActionIcon(integerValue1,integerValue1 + 0x494);
+  StatusScreen_DrawActionIcon(iVal1,iVal1 + 0x494);
   return;
 }

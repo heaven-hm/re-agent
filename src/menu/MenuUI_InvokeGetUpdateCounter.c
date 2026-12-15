@@ -3,7 +3,7 @@
  *
  * Name      : MenuUI_InvokeGetUpdateCounter
  * Module    : menu
- * Signature : void MenuUI_InvokeGetUpdateCounter(uint32_t parameter1)
+ * Signature : void MenuUI_InvokeGetUpdateCounter(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "menu.h"
 
-void MenuUI_InvokeGetUpdateCounter(uint32_t parameter1)
+void MenuUI_InvokeGetUpdateCounter(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
   Flow_GetFrames();
-  unsignedValue1 = MenuWindow_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue1 & 0xffff) * 4))(parameter1);
+  uVal1 = MenuWindow_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (uVal1 & 0xffff) * 4))(arg1);
   return;
 }

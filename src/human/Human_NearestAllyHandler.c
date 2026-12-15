@@ -3,7 +3,7 @@
  *
  * Name      : Human_NearestAllyHandler
  * Module    : human
- * Signature : void Human_NearestAllyHandler(int32_t parameter1,int32_t *parameter2)
+ * Signature : void Human_NearestAllyHandler(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,51 +15,51 @@
  */
 #include "human.h"
 
-void Human_NearestAllyHandler(int32_t parameter1,int32_t *parameter2)
+void Human_NearestAllyHandler(int32_t arg1,int32_t *arg2)
 {
-  float *floatPointer1;
-  int32_t integerValue2;
-  double *doublePointer3;
-  double *doublePointer4;
-  int32_t *pointerValue5;
-  long double floatValue6;
-  double localValue_38;
-  double localValue_30;
-  double localValue_28;
-  double localValue_20;
-  double localValue_18;
-  double localValue_10;
+  float *fPtr1;
+  int32_t iVal2;
+  double *dPtr3;
+  double *dPtr4;
+  int32_t *ptrVal5;
+  long double fVal6;
+  double local_38;
+  double local_30;
+  double local_28;
+  double local_20;
+  double local_18;
+  double local_10;
 
-  if ((*parameter2 != parameter1) && (parameter2[0xc] == *(int32_t *)(parameter1 + 0xfc))) {
-    doublePointer3 = (double *)parameter2[1];
-    localValue_38 = *(double *)(parameter1 + 0x20) - *doublePointer3;
-    localValue_30 = *(double *)(parameter1 + 0x28) - doublePointer3[1];
-    localValue_28 = *(double *)(parameter1 + 0x30) - doublePointer3[2];
-    floatPointer1 = (float *)parameter2[2];
-    localValue_20 = (double)*floatPointer1 * localValue_38 +
-               (double)floatPointer1[3] * localValue_30 + (double)floatPointer1[6] * localValue_28;
-    localValue_18 = (double)floatPointer1[1] * localValue_38 +
-               (double)floatPointer1[4] * localValue_30 + (double)floatPointer1[7] * localValue_28;
-    localValue_10 = (double)floatPointer1[2] * localValue_38 +
-               (double)floatPointer1[5] * localValue_30 + (double)floatPointer1[8] * localValue_28;
-    doublePointer3 = &localValue_20;
-    doublePointer4 = &localValue_38;
-    for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-      *(uint32_t *)doublePointer4 = *(uint32_t *)doublePointer3;
-      doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
-      doublePointer4 = (double *)((int32_t)doublePointer4 + 4);
+  if ((*arg2 != arg1) && (arg2[0xc] == *(int32_t *)(arg1 + 0xfc))) {
+    dPtr3 = (double *)arg2[1];
+    local_38 = *(double *)(arg1 + 0x20) - *dPtr3;
+    local_30 = *(double *)(arg1 + 0x28) - dPtr3[1];
+    local_28 = *(double *)(arg1 + 0x30) - dPtr3[2];
+    fPtr1 = (float *)arg2[2];
+    local_20 = (double)*fPtr1 * local_38 +
+               (double)fPtr1[3] * local_30 + (double)fPtr1[6] * local_28;
+    local_18 = (double)fPtr1[1] * local_38 +
+               (double)fPtr1[4] * local_30 + (double)fPtr1[7] * local_28;
+    local_10 = (double)fPtr1[2] * local_38 +
+               (double)fPtr1[5] * local_30 + (double)fPtr1[8] * local_28;
+    dPtr3 = &local_20;
+    dPtr4 = &local_38;
+    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+      *(uint32_t *)dPtr4 = *(uint32_t *)dPtr3;
+      dPtr3 = (double *)((int32_t)dPtr3 + 4);
+      dPtr4 = (double *)((int32_t)dPtr4 + 4);
     }
-    localValue_30 = 0.0;
-    floatValue6 = (long double)Vec3d_Length(&localValue_38);
-    if ((*(double *)(parameter2 + 4) < 0.0) || (floatValue6 < (long double)*(double *)(parameter2 + 4))) {
-      *(double *)(parameter2 + 4) = (double)floatValue6;
-      localValue_30 = localValue_18;
-      doublePointer3 = &localValue_38;
-      pointerValue5 = parameter2 + 6;
-      for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-        *pointerValue5 = *(int32_t *)doublePointer3;
-        doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
-        pointerValue5 = pointerValue5 + 1;
+    local_30 = 0.0;
+    fVal6 = (long double)Vec3d_Length(&local_38);
+    if ((*(double *)(arg2 + 4) < 0.0) || (fVal6 < (long double)*(double *)(arg2 + 4))) {
+      *(double *)(arg2 + 4) = (double)fVal6;
+      local_30 = local_18;
+      dPtr3 = &local_38;
+      ptrVal5 = arg2 + 6;
+      for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+        *ptrVal5 = *(int32_t *)dPtr3;
+        dPtr3 = (double *)((int32_t)dPtr3 + 4);
+        ptrVal5 = ptrVal5 + 1;
       }
       return;
     }

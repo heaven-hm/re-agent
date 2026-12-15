@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_GetTree
  * Module    : object
- * Signature : int32_t DynCube_GetTree(int32_t parameter1,uint32_t parameter2)
+ * Signature : int32_t DynCube_GetTree(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,40 +15,40 @@
  */
 #include "object.h"
 
-int32_t DynCube_GetTree(int32_t parameter1,uint32_t parameter2)
+int32_t DynCube_GetTree(int32_t arg1,uint32_t arg2)
 {
-  bool byteValue1;
-  uint8_t byteValue2;
-  int32_t integerValue3;
+  bool bVal1;
+  uint8_t bVal2;
+  int32_t iVal3;
 
-  integerValue3 = (parameter2 & 0xffff) * 4;
-  if ((((*(int32_t *)(&globalData_00a982e0 + integerValue3) == 0) && (*(int32_t *)(&globalData_00a988e0 + integerValue3) == 0)) &&
-      (*(int32_t *)(&globalData_00a9c4e0 + integerValue3) == 0)) && (*(int32_t *)(&globalData_00a9cae0 + integerValue3) == 0)) {
-    byteValue1 = false;
+  iVal3 = (arg2 & 0xffff) * 4;
+  if ((((*(int32_t *)(&globalData_00a982e0 + iVal3) == 0) && (*(int32_t *)(&globalData_00a988e0 + iVal3) == 0)) &&
+      (*(int32_t *)(&globalData_00a9c4e0 + iVal3) == 0)) && (*(int32_t *)(&globalData_00a9cae0 + iVal3) == 0)) {
+    bVal1 = false;
   }
   else {
-    byteValue1 = true;
+    bVal1 = true;
   }
-  if (((*(int32_t *)(&globalData_00a9ace0 + integerValue3) == 0) && (*(int32_t *)(&globalData_00a9a0e0 + integerValue3) == 0)) &&
-     ((*(int32_t *)(&globalData_00a9a6e0 + integerValue3) == 0 && (*(int32_t *)(&globalData_00a99ae0 + integerValue3) == 0)))) {
-    byteValue2 = 0;
+  if (((*(int32_t *)(&globalData_00a9ace0 + iVal3) == 0) && (*(int32_t *)(&globalData_00a9a0e0 + iVal3) == 0)) &&
+     ((*(int32_t *)(&globalData_00a9a6e0 + iVal3) == 0 && (*(int32_t *)(&globalData_00a99ae0 + iVal3) == 0)))) {
+    bVal2 = 0;
   }
   else {
-    byteValue2 = 1;
+    bVal2 = 1;
   }
-  if (parameter1 == 4) {
+  if (arg1 == 4) {
     return 4;
   }
-  if (parameter1 == 8) {
+  if (arg1 == 8) {
     return 5;
   }
-  if (parameter1 == 2) {
-    if (byteValue1) {
-      return 2 - (uint32_t)byteValue2;
+  if (arg1 == 2) {
+    if (bVal1) {
+      return 2 - (uint32_t)bVal2;
     }
-    return (-(uint32_t)byteValue2 & 0xfffffffe) + 3;
+    return (-(uint32_t)bVal2 & 0xfffffffe) + 3;
   }
-  if (parameter1 == 1) {
+  if (arg1 == 1) {
     return 0;
   }
   Error_Show(string_Invalid_category_005481ec);

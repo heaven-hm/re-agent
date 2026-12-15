@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_CleanupList
  * Module    : human
- * Signature : void HumanCamera_CleanupList(int32_t parameter1)
+ * Signature : void HumanCamera_CleanupList(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "human.h"
 
-void HumanCamera_CleanupList(int32_t parameter1)
+void HumanCamera_CleanupList(int32_t arg1)
 {
-  *(uint32_t *)(parameter1 + 0x68) = 0;
+  *(uint32_t *)(arg1 + 0x68) = 0;
   return;
 }

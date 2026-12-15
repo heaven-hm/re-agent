@@ -17,8 +17,8 @@
 
 void * Unresolved_004AA670(size_t _Size)
 {
-  void *pointerValue1;
+  void *ptrVal1;
 
-  pointerValue1 = Unresolved_004AA682(_Size,globalData_00936250);
-  return pointerValue1;
+  ptrVal1 = Unresolved_004AA682(_Size,globalData_00936250);
+  return ptrVal1;
 }

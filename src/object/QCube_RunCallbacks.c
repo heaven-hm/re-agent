@@ -3,7 +3,7 @@
  *
  * Name      : QCube_RunCallbacks
  * Module    : object
- * Signature : void QCube_RunCallbacks(uint32_t *parameter1,uint32_t parameter2)
+ * Signature : void QCube_RunCallbacks(uint32_t *arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "object.h"
 
-void QCube_RunCallbacks(uint32_t *parameter1,uint32_t parameter2)
+void QCube_RunCallbacks(uint32_t *arg1,uint32_t arg2)
 {
-  for (; parameter1 != (uint32_t *)0x0; parameter1 = (uint32_t *)*parameter1) {
-    (*(CodePointer *)parameter1[1])(parameter2);
+  for (; arg1 != (uint32_t *)0x0; arg1 = (uint32_t *)*arg1) {
+    (*(CodePointer *)arg1[1])(arg2);
   }
   return;
 }

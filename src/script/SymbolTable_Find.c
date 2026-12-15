@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Find
  * Module    : script
- * Signature : uint32_t SymbolTable_Find(int32_t *parameter1,uint32_t *parameter2,uint8_t *parameter3)
+ * Signature : uint32_t SymbolTable_Find(int32_t *arg1,uint32_t *arg2,uint8_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,48 +15,48 @@
  */
 #include "script.h"
 
-uint32_t SymbolTable_Find(int32_t *parameter1,uint32_t *parameter2,uint8_t *parameter3)
+uint32_t SymbolTable_Find(int32_t *arg1,uint32_t *arg2,uint8_t *arg3)
 {
-  uint8_t byteValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
-  int32_t integerValue4;
-  uint8_t *bytePointer5;
-  uint8_t *bytePointer6;
-  bool byteValue7;
+  uint8_t bVal1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
+  int32_t iVal4;
+  uint8_t *bPtr5;
+  uint8_t *bPtr6;
+  bool bVal7;
 
-  integerValue4 = SymbolTable_Hash(parameter3,parameter1[1]);
-  unsignedPointer2 = *(uint32_t **)(*parameter1 + integerValue4 * 0xc);
-  unsignedPointer3 = (uint32_t *)*unsignedPointer2;
+  iVal4 = SymbolTable_Hash(arg3,arg1[1]);
+  uPtr2 = *(uint32_t **)(*arg1 + iVal4 * 0xc);
+  uPtr3 = (uint32_t *)*uPtr2;
   do {
-    if (unsignedPointer3 == (uint32_t *)0x0) {
-      *parameter2 = 0;
+    if (uPtr3 == (uint32_t *)0x0) {
+      *arg2 = 0;
       return 0;
     }
-    bytePointer6 = (uint8_t *)unsignedPointer2[2];
-    bytePointer5 = parameter3;
+    bPtr6 = (uint8_t *)uPtr2[2];
+    bPtr5 = arg3;
     do {
-      byteValue1 = *bytePointer5;
-      byteValue7 = byteValue1 < *bytePointer6;
-      if (byteValue1 != *bytePointer6) {
+      bVal1 = *bPtr5;
+      bVal7 = bVal1 < *bPtr6;
+      if (bVal1 != *bPtr6) {
 label_004c0501:
-        integerValue4 = (1 - (uint32_t)byteValue7) - (uint32_t)(byteValue7 != 0);
+        iVal4 = (1 - (uint32_t)bVal7) - (uint32_t)(bVal7 != 0);
         goto label_004c0506;
       }
-      if (byteValue1 == 0) break;
-      byteValue1 = bytePointer5[1];
-      byteValue7 = byteValue1 < bytePointer6[1];
-      if (byteValue1 != bytePointer6[1]) goto label_004c0501;
-      bytePointer5 = bytePointer5 + 2;
-      bytePointer6 = bytePointer6 + 2;
-    } while (byteValue1 != 0);
-    integerValue4 = 0;
+      if (bVal1 == 0) break;
+      bVal1 = bPtr5[1];
+      bVal7 = bVal1 < bPtr6[1];
+      if (bVal1 != bPtr6[1]) goto label_004c0501;
+      bPtr5 = bPtr5 + 2;
+      bPtr6 = bPtr6 + 2;
+    } while (bVal1 != 0);
+    iVal4 = 0;
 label_004c0506:
-    if (integerValue4 == 0) {
-      *parameter2 = unsignedPointer2;
+    if (iVal4 == 0) {
+      *arg2 = uPtr2;
       return 1;
     }
-    unsignedPointer2 = unsignedPointer3;
-    unsignedPointer3 = (uint32_t *)*unsignedPointer3;
+    uPtr2 = uPtr3;
+    uPtr3 = (uint32_t *)*uPtr3;
   } while( true );
 }

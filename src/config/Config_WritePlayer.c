@@ -3,7 +3,7 @@
  *
  * Name      : Config_WritePlayer
  * Module    : config
- * Signature : void Config_WritePlayer(uint32_t parameter1,int32_t parameter2)
+ * Signature : void Config_WritePlayer(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "config.h"
 
-void Config_WritePlayer(uint32_t parameter1,int32_t parameter2)
+void Config_WritePlayer(uint32_t arg1,int32_t arg2)
 {
-  uint32_t unsignedValue1;
-  uint8_t localValue_100 [256];
+  uint32_t uVal1;
+  uint8_t local_100 [256];
 
-  unsignedValue1 = Game_DataSymbolLoad(localValue_100,string_s_s_00538364,"GOPlayer",
-                              &globalData_00bc28c8 + parameter2 * 0x564);
-  File_Write(parameter1,localValue_100,unsignedValue1);
-  unsignedValue1 = Game_DataSymbolLoad(localValue_100,string_s_d_00538358,"GOActiveMission",
-                              *(uint32_t *)(&globalData_00bc28e8 + parameter2 * 0x564));
-  File_Write(parameter1,localValue_100,unsignedValue1);
-  Config_WriteInput(parameter1,parameter2);
-  Config_WriteGfx(parameter1,parameter2);
-  Config_WriteGame(parameter1,parameter2);
-  Config_WriteSound(parameter1,parameter2);
+  uVal1 = Game_DataSymbolLoad(local_100,string_s_s_00538364,"GOPlayer",
+                              &globalData_00bc28c8 + arg2 * 0x564);
+  File_Write(arg1,local_100,uVal1);
+  uVal1 = Game_DataSymbolLoad(local_100,string_s_d_00538358,"GOActiveMission",
+                              *(uint32_t *)(&globalData_00bc28e8 + arg2 * 0x564));
+  File_Write(arg1,local_100,uVal1);
+  Config_WriteInput(arg1,arg2);
+  Config_WriteGfx(arg1,arg2);
+  Config_WriteGame(arg1,arg2);
+  Config_WriteSound(arg1,arg2);
   return;
 }

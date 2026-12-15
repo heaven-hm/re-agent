@@ -3,7 +3,7 @@
  *
  * Name      : Vec3d_PitchAngle
  * Module    : core
- * Signature : long double Vec3d_PitchAngle(uint8_t parameter1,uint32_t parameter2,uint32_t parameter3, uint32_t parameter4,double parameter5)
+ * Signature : long double Vec3d_PitchAngle(uint8_t arg1,uint32_t arg2,uint32_t arg3, uint32_t arg4,double arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "core.h"
 
-long double Vec3d_PitchAngle(uint8_t parameter1,uint32_t parameter2,uint32_t parameter3, uint32_t parameter4,double parameter5)
+long double Vec3d_PitchAngle(uint8_t arg1,uint32_t arg2,uint32_t arg3, uint32_t arg4,double arg5)
 {
-  char characterValue1;
-  long double floatValue2;
+  char cVal1;
+  long double fVal2;
 
-  _parameter1 = 0;
-  parameter2 = 0;
-  characterValue1 = Vec3d_IsZero(&parameter1);
-  if (characterValue1 != '\0') {
+  _arg1 = 0;
+  arg2 = 0;
+  cVal1 = Vec3d_IsZero(&arg1);
+  if (cVal1 != '\0') {
     return (long double)0.0;
   }
-  Vec3d_Normalize(&parameter1);
-  floatValue2 = (long double)Math_ACos(parameter3,parameter4);
-  if (parameter5 < 0.0) {
-    floatValue2 = -floatValue2;
+  Vec3d_Normalize(&arg1);
+  fVal2 = (long double)Math_ACos(arg3,arg4);
+  if (arg5 < 0.0) {
+    fVal2 = -fVal2;
   }
-  return floatValue2;
+  return fVal2;
 }

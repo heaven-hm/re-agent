@@ -3,7 +3,7 @@
  *
  * Name      : Regex_InitClasses
  * Module    : script
- * Signature : void Regex_InitClasses(uint32_t *parameter1,uint32_t *parameter2)
+ * Signature : void Regex_InitClasses(uint32_t *arg1,uint32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "script.h"
 
-void Regex_InitClasses(uint32_t *parameter1,uint32_t *parameter2)
+void Regex_InitClasses(uint32_t *arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  for (integerValue1 = 0x40; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter1 = 0x1010101;
-    parameter1 = parameter1 + 1;
+  for (iVal1 = 0x40; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg1 = 0x1010101;
+    arg1 = arg1 + 1;
   }
-  *parameter2 = 1;
+  *arg2 = 1;
   return;
 }

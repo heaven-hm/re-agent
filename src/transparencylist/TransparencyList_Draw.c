@@ -3,7 +3,7 @@
  *
  * Name      : TransparencyList_Draw
  * Module    : transparencylist
- * Signature : void TransparencyList_Draw(int32_t *parameter1)
+ * Signature : void TransparencyList_Draw(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "transparencylist.h"
 
-void TransparencyList_Draw(int32_t *parameter1)
+void TransparencyList_Draw(int32_t *arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t localValue_4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t local_4;
 
-  localValue_4 = *(int32_t *)(*(int32_t *)((int32_t)parameter1 + 0xc) + 0x6c);
-  integerValue4 = *(int32_t *)(*(int32_t *)((int32_t)parameter1 + 0xc) + 0x78);
-  crt_qsort(integerValue4,localValue_4,8,TransparencyList_Compare);
-  if (localValue_4 < 1) {
+  local_4 = *(int32_t *)(*(int32_t *)((int32_t)arg1 + 0xc) + 0x6c);
+  iVal4 = *(int32_t *)(*(int32_t *)((int32_t)arg1 + 0xc) + 0x78);
+  crt_qsort(iVal4,local_4,8,TransparencyList_Compare);
+  if (local_4 < 1) {
     _globalData_00a84620 = 0;
     return;
   }
-  parameter1 = (int32_t *)(integerValue4 + 4);
+  arg1 = (int32_t *)(iVal4 + 4);
   do {
-    integerValue4 = *parameter1;
-    integerValue3 = *(int32_t *)(integerValue4 + 4);
-    integerValue1 = *(int32_t *)(integerValue4 + 0x18);
-    unsignedValue2 = *(uint32_t *)(integerValue4 + 0x1c);
-    integerValue4 = integerValue4 + 0x20;
-    if (0 < integerValue3) {
+    iVal4 = *arg1;
+    iVal3 = *(int32_t *)(iVal4 + 4);
+    iVal1 = *(int32_t *)(iVal4 + 0x18);
+    uVal2 = *(uint32_t *)(iVal4 + 0x1c);
+    iVal4 = iVal4 + 0x20;
+    if (0 < iVal3) {
       do {
-        (**(CodePointer **)(*globalData_005ca114 + 100))(globalData_005ca114,4,unsignedValue2,integerValue4,3,0);
-        integerValue4 = integerValue4 + integerValue1 * 3;
-        integerValue3 = integerValue3 + -1;
-      } while (integerValue3 != 0);
+        (**(CodePointer **)(*globalData_005ca114 + 100))(globalData_005ca114,4,uVal2,iVal4,3,0);
+        iVal4 = iVal4 + iVal1 * 3;
+        iVal3 = iVal3 + -1;
+      } while (iVal3 != 0);
     }
-    parameter1 = parameter1 + 2;
-    localValue_4 = localValue_4 + -1;
-  } while (localValue_4 != 0);
+    arg1 = arg1 + 2;
+    local_4 = local_4 + -1;
+  } while (local_4 != 0);
   _globalData_00a84620 = 0;
   return;
 }

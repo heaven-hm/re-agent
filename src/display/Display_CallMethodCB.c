@@ -3,7 +3,7 @@
  *
  * Name      : Display_CallMethodCB
  * Module    : display
- * Signature : void Display_CallMethodCB(uint32_t *parameter1,uint32_t *parameter2)
+ * Signature : void Display_CallMethodCB(uint32_t *arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "display.h"
 
-void Display_CallMethodCB(uint32_t *parameter1,uint32_t *parameter2)
+void Display_CallMethodCB(uint32_t *arg1,uint32_t *arg2)
 {
-  RenderMode_Call(*parameter1,*parameter2,parameter2[1]);
+  RenderMode_Call(*arg1,*arg2,arg2[1]);
   return;
 }

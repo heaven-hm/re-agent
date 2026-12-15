@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_AllocTexture
  * Module    : render
- * Signature : void OffscreenBuffer_AllocTexture(int32_t *parameter1)
+ * Signature : void OffscreenBuffer_AllocTexture(int32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "render.h"
 
-void OffscreenBuffer_AllocTexture(int32_t *parameter1)
+void OffscreenBuffer_AllocTexture(int32_t *arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t unsignedValue5;
-  uint32_t *unsignedPointer6;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  uint32_t uVal5;
+  uint32_t *uPtr6;
 
-  integerValue1 = *parameter1;
-  unsignedPointer4 = (uint32_t *)Mem_Alloc(parameter1[3] * parameter1[7],4);
-  *(uint32_t **)(integerValue1 + 0xc) = unsignedPointer4;
-  integerValue2 = parameter1[3];
-  integerValue3 = parameter1[7];
-  unsignedPointer6 = (uint32_t *)parameter1[0xb];
-  for (unsignedValue5 = (uint32_t)(integerValue2 * integerValue3) >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-    *unsignedPointer4 = *unsignedPointer6;
-    unsignedPointer6 = unsignedPointer6 + 1;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  iVal1 = *arg1;
+  uPtr4 = (uint32_t *)Mem_Alloc(arg1[3] * arg1[7],4);
+  *(uint32_t **)(iVal1 + 0xc) = uPtr4;
+  iVal2 = arg1[3];
+  iVal3 = arg1[7];
+  uPtr6 = (uint32_t *)arg1[0xb];
+  for (uVal5 = (uint32_t)(iVal2 * iVal3) >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+    *uPtr4 = *uPtr6;
+    uPtr6 = uPtr6 + 1;
+    uPtr4 = uPtr4 + 1;
   }
-  for (unsignedValue5 = integerValue2 * integerValue3 & 3; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-    *(uint8_t *)unsignedPointer4 = *(uint8_t *)unsignedPointer6;
-    unsignedPointer6 = (uint32_t *)((int32_t)unsignedPointer6 + 1);
-    unsignedPointer4 = (uint32_t *)((int32_t)unsignedPointer4 + 1);
+  for (uVal5 = iVal2 * iVal3 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
+    *(uint8_t *)uPtr4 = *(uint8_t *)uPtr6;
+    uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
+    uPtr4 = (uint32_t *)((int32_t)uPtr4 + 1);
   }
-  *(int16_t *)(integerValue1 + 4) = (int16_t)parameter1[6];
-  *(int16_t *)(integerValue1 + 6) = (int16_t)parameter1[7];
-  *(int16_t *)(integerValue1 + 8) = (int16_t)parameter1[3];
-  *(int16_t *)(integerValue1 + 10) = (int16_t)parameter1[8];
+  *(int16_t *)(iVal1 + 4) = (int16_t)arg1[6];
+  *(int16_t *)(iVal1 + 6) = (int16_t)arg1[7];
+  *(int16_t *)(iVal1 + 8) = (int16_t)arg1[3];
+  *(int16_t *)(iVal1 + 10) = (int16_t)arg1[8];
   return;
 }

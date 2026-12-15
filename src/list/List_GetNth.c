@@ -3,7 +3,7 @@
  *
  * Name      : List_GetNth
  * Module    : list
- * Signature : uint32_t * List_GetNth(uint32_t *parameter1,int32_t parameter2)
+ * Signature : uint32_t * List_GetNth(uint32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "list.h"
 
-uint32_t * List_GetNth(uint32_t *parameter1,int32_t parameter2)
+uint32_t * List_GetNth(uint32_t *arg1,int32_t arg2)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
 
-  integerValue3 = 0;
-  unsignedPointer1 = (uint32_t *)*parameter1;
-  unsignedPointer2 = *(uint32_t **)*parameter1;
+  iVal3 = 0;
+  uPtr1 = (uint32_t *)*arg1;
+  uPtr2 = *(uint32_t **)*arg1;
   while( true ) {
-    if (unsignedPointer2 == (uint32_t *)0x0) {
+    if (uPtr2 == (uint32_t *)0x0) {
       return (uint32_t *)0x0;
     }
-    if (integerValue3 == parameter2) break;
-    integerValue3 = integerValue3 + 1;
-    unsignedPointer1 = unsignedPointer2;
-    unsignedPointer2 = (uint32_t *)*unsignedPointer2;
+    if (iVal3 == arg2) break;
+    iVal3 = iVal3 + 1;
+    uPtr1 = uPtr2;
+    uPtr2 = (uint32_t *)*uPtr2;
   }
-  return unsignedPointer1;
+  return uPtr1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_InitEvents
  * Module    : human
- * Signature : void HumanAI_InitEvents(int32_t parameter1)
+ * Signature : void HumanAI_InitEvents(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "human.h"
 
-void HumanAI_InitEvents(int32_t parameter1)
+void HumanAI_InitEvents(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
 
-  integerValue3 = 0;
-  unsignedPointer1 = (uint32_t *)(parameter1 + 0x810);
-  *(uint32_t **)(parameter1 + 0x818) = unsignedPointer1;
-  unsignedPointer4 = (uint32_t *)(parameter1 + 0x87c);
-  *unsignedPointer1 = (uint32_t *)(parameter1 + 0x814);
-  *(uint32_t *)(parameter1 + 0x814) = 0;
-  unsignedPointer2 = (uint32_t *)(parameter1 + 0x6f0);
+  iVal3 = 0;
+  uPtr1 = (uint32_t *)(arg1 + 0x810);
+  *(uint32_t **)(arg1 + 0x818) = uPtr1;
+  uPtr4 = (uint32_t *)(arg1 + 0x87c);
+  *uPtr1 = (uint32_t *)(arg1 + 0x814);
+  *(uint32_t *)(arg1 + 0x814) = 0;
+  uPtr2 = (uint32_t *)(arg1 + 0x6f0);
   do {
-    integerValue3 = integerValue3 + 1;
-    *unsignedPointer2 = unsignedPointer2 + 1;
-    unsignedPointer2[2] = unsignedPointer2;
-    unsignedPointer2[1] = 0;
-    *(uint8_t *)(parameter1 + 0x8e3 + integerValue3) = 0;
-    *unsignedPointer4 = 0;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer2 = unsignedPointer2 + 3;
-  } while (integerValue3 < 0x18);
-  unsignedPointer4 = (uint32_t *)(parameter1 + 0xf0);
-  integerValue3 = 0x20;
+    iVal3 = iVal3 + 1;
+    *uPtr2 = uPtr2 + 1;
+    uPtr2[2] = uPtr2;
+    uPtr2[1] = 0;
+    *(uint8_t *)(arg1 + 0x8e3 + iVal3) = 0;
+    *uPtr4 = 0;
+    uPtr4 = uPtr4 + 1;
+    uPtr2 = uPtr2 + 3;
+  } while (iVal3 < 0x18);
+  uPtr4 = (uint32_t *)(arg1 + 0xf0);
+  iVal3 = 0x20;
   do {
-    unsignedPointer4[1] = 0;
-    *unsignedPointer4 = 0;
-    List_AddTail(unsignedPointer1,unsignedPointer4);
-    unsignedPointer4 = unsignedPointer4 + 0xc;
-    integerValue3 = integerValue3 + -1;
-  } while (integerValue3 != 0);
-  *(uint32_t *)(parameter1 + 0x8e0) = 0;
+    uPtr4[1] = 0;
+    *uPtr4 = 0;
+    List_AddTail(uPtr1,uPtr4);
+    uPtr4 = uPtr4 + 0xc;
+    iVal3 = iVal3 + -1;
+  } while (iVal3 != 0);
+  *(uint32_t *)(arg1 + 0x8e0) = 0;
   return;
 }

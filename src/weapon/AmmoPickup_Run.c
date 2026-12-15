@@ -3,7 +3,7 @@
  *
  * Name      : AmmoPickup_Run
  * Module    : weapon
- * Signature : void AmmoPickup_Run(int32_t parameter1)
+ * Signature : void AmmoPickup_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void AmmoPickup_Run(int32_t parameter1)
+void AmmoPickup_Run(int32_t arg1)
 {
-  if (*(char *)(parameter1 + 0x109) != '\0') {
-    QTask_FindType(parameter1);
+  if (*(char *)(arg1 + 0x109) != '\0') {
+    QTask_FindType(arg1);
   }
   return;
 }

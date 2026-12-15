@@ -17,12 +17,12 @@
 
 void Render_ClosestZ2F(void)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = TransContext_GetNearClipMethod();
-  if ((&globalData_00a94e84)[integerValue1] != 0) {
-    integerValue1 = TransContext_GetNearClipMethod();
-    (*(CodePointer *)(&globalData_00a94e84)[integerValue1])();
+  iVal1 = TransContext_GetNearClipMethod();
+  if ((&globalData_00a94e84)[iVal1] != 0) {
+    iVal1 = TransContext_GetNearClipMethod();
+    (*(CodePointer *)(&globalData_00a94e84)[iVal1])();
   }
   return;
 }

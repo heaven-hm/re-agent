@@ -3,7 +3,7 @@
  *
  * Name      : Hermite_Eval
  * Module    : misc
- * Signature : long double Hermite_Eval(double *parameter1,double parameter2)
+ * Signature : long double Hermite_Eval(double *arg1,double arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "misc.h"
 
-long double Hermite_Eval(double *parameter1,double parameter2)
+long double Hermite_Eval(double *arg1,double arg2)
 {
-  long double floatValue1;
+  long double fVal1;
 
-  floatValue1 = (long double)parameter2;
-  return floatValue1 * (long double)*parameter1 +
-         floatValue1 * floatValue1 * (long double)parameter1[3] + floatValue1 * floatValue1 * floatValue1 * (long double)parameter1[2] +
-         (long double)parameter1[1];
+  fVal1 = (long double)arg2;
+  return fVal1 * (long double)*arg1 +
+         fVal1 * fVal1 * (long double)arg1[3] + fVal1 * fVal1 * fVal1 * (long double)arg1[2] +
+         (long double)arg1[1];
 }

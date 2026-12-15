@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Process
  * Module    : menu
- * Signature : void ControlsMenu_Process(int32_t parameter1,uint32_t parameter2)
+ * Signature : void ControlsMenu_Process(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "menu.h"
 
-void ControlsMenu_Process(int32_t parameter1,uint32_t parameter2)
+void ControlsMenu_Process(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t *unsignedPointer3;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t *uPtr3;
 
-  integerValue1 = Config_GetActionCount();
-  unsignedValue2 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue2 & 0xffff])(parameter1,parameter2);
-  *(uint32_t *)(parameter1 + 0x20) = 300;
-  *(uint32_t *)(parameter1 + 0x24) = 0xe6;
-  *(uint32_t *)(parameter1 + 0x28) = 0x168;
-  *(uint32_t *)(parameter1 + 0x2c) = 200;
-  *(uint32_t *)(parameter1 + 0x3c) = 1;
-  *(uint32_t *)(parameter1 + 0x40) = 1;
-  if (0 < integerValue1) {
-    unsignedPointer3 = (uint32_t *)(parameter1 + 0x154);
+  iVal1 = Config_GetActionCount();
+  uVal2 = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[uVal2 & 0xffff])(arg1,arg2);
+  *(uint32_t *)(arg1 + 0x20) = 300;
+  *(uint32_t *)(arg1 + 0x24) = 0xe6;
+  *(uint32_t *)(arg1 + 0x28) = 0x168;
+  *(uint32_t *)(arg1 + 0x2c) = 200;
+  *(uint32_t *)(arg1 + 0x3c) = 1;
+  *(uint32_t *)(arg1 + 0x40) = 1;
+  if (0 < iVal1) {
+    uPtr3 = (uint32_t *)(arg1 + 0x154);
     do {
-      unsignedPointer3[-0x40] = 0;
-      *unsignedPointer3 = 0;
-      unsignedPointer3 = unsignedPointer3 + 1;
-      integerValue1 = integerValue1 + -1;
-    } while (integerValue1 != 0);
+      uPtr3[-0x40] = 0;
+      *uPtr3 = 0;
+      uPtr3 = uPtr3 + 1;
+      iVal1 = iVal1 + -1;
+    } while (iVal1 != 0);
   }
-  *(uint32_t *)(parameter1 + 0x354) = 0;
-  *(uint8_t *)(parameter1 + 0x358) = 0;
-  *(uint32_t *)(parameter1 + 0x35c) = 0xffffffff;
-  *(uint8_t *)(parameter1 + 0x359) = 0;
-  *(uint8_t *)(parameter1 + 0x35a) = 0;
+  *(uint32_t *)(arg1 + 0x354) = 0;
+  *(uint8_t *)(arg1 + 0x358) = 0;
+  *(uint32_t *)(arg1 + 0x35c) = 0xffffffff;
+  *(uint8_t *)(arg1 + 0x359) = 0;
+  *(uint8_t *)(arg1 + 0x35a) = 0;
   Random_Init(&globalData_0057bc48);
   return;
 }

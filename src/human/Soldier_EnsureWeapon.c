@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_EnsureWeapon
  * Module    : human
- * Signature : void Soldier_EnsureWeapon(int32_t parameter1)
+ * Signature : void Soldier_EnsureWeapon(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "human.h"
 
-void Soldier_EnsureWeapon(int32_t parameter1)
+void Soldier_EnsureWeapon(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
 
-  integerValue2 = parameter1;
-  integerValue1 = parameter1 + 0x4c4;
-  integerValue3 = WeaponSlots_Get(integerValue1,0);
-  if (integerValue3 == 0) {
-    integerValue5 = 0;
-    integerValue3 = WeaponType_GetMaxId();
-    integerValue3 = integerValue3 + 1;
-    if (integerValue3 != 0) {
-      parameter1 = integerValue3;
+  iVal2 = arg1;
+  iVal1 = arg1 + 0x4c4;
+  iVal3 = WeaponSlots_Get(iVal1,0);
+  if (iVal3 == 0) {
+    iVal5 = 0;
+    iVal3 = WeaponType_GetMaxId();
+    iVal3 = iVal3 + 1;
+    if (iVal3 != 0) {
+      arg1 = iVal3;
       do {
-        integerValue5 = integerValue5 + 1;
-        if (integerValue3 <= integerValue5) {
-          integerValue5 = 0;
+        iVal5 = iVal5 + 1;
+        if (iVal3 <= iVal5) {
+          iVal5 = 0;
         }
-        integerValue4 = Task_FindWeapon(integerValue2,integerValue5);
-        if (integerValue4 != 0) {
-          WeaponSlots_Set(integerValue1,0,integerValue4);
+        iVal4 = Task_FindWeapon(iVal2,iVal5);
+        if (iVal4 != 0) {
+          WeaponSlots_Set(iVal1,0,iVal4);
         }
-        parameter1 = parameter1 + -1;
-      } while (parameter1 != 0);
+        arg1 = arg1 + -1;
+      } while (arg1 != 0);
     }
   }
   return;

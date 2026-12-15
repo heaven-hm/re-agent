@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_NewBlendNode
  * Module    : anim
- * Signature : uint32_t BoneObj_NewBlendNode (uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9,uint32_t parameter10)
+ * Signature : uint32_t BoneObj_NewBlendNode (uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,uint32_t arg10)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_NewBlendNode (uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9,uint32_t parameter10)
+uint32_t BoneObj_NewBlendNode (uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,uint32_t arg10)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = BoneObj_AllocBlendNode();
+  uVal1 = BoneObj_AllocBlendNode();
   BoneObj_SetBlendNode
-            (unsignedValue1,0,parameter1,parameter2,parameter3,parameter4,parameter5,parameter6,parameter7,parameter8,parameter9,
-             parameter10);
-  return unsignedValue1;
+            (uVal1,0,arg1,arg2,arg3,arg4,arg5,arg6,arg7,arg8,arg9,
+             arg10);
+  return uVal1;
 }

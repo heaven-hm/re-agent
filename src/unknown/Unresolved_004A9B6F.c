@@ -17,10 +17,10 @@
 
 unkbyte10 Unresolved_004A9B6F(void)
 {
-  int32_t unaffectedRegister;
+  int32_t unaffEBP;
   unkbyte10 Var1;
 
   Var1 = _globalData_00544540;
-  *(uint8_t *)(unaffectedRegister + -0x90) = 3;
+  *(uint8_t *)(unaffEBP + -0x90) = 3;
   return Var1;
 }

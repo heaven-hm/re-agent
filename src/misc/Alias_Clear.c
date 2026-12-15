@@ -17,12 +17,12 @@
 
 void Alias_Clear(void)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
-  unsignedPointer1 = &globalData_009423c0;
+  uPtr1 = &globalData_009423c0;
   do {
-    *unsignedPointer1 = 0;
-    unsignedPointer1 = unsignedPointer1 + 0x25;
-  } while ((int32_t)unsignedPointer1 < 0x943640);
+    *uPtr1 = 0;
+    uPtr1 = uPtr1 + 0x25;
+  } while ((int32_t)uPtr1 < 0x943640);
   return;
 }

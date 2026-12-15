@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_CreateHandler
  * Module    : human
- * Signature : void HumanView_CreateHandler(int32_t parameter1)
+ * Signature : void HumanView_CreateHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "human.h"
 
-void HumanView_CreateHandler(int32_t parameter1)
+void HumanView_CreateHandler(int32_t arg1)
 {
-  long double floatValue1;
+  long double fVal1;
 
-  *(uint8_t *)(parameter1 + 0xd8) = 0;
-  *(uint8_t *)(parameter1 + 0xd9) = 0;
-  HumanView_ClearAngles(parameter1);
-  *(uint32_t *)(parameter1 + 0x180) = 0;
-  *(uint32_t *)(parameter1 + 0x188) = 0;
-  *(uint32_t *)(parameter1 + 400) = 0;
-  *(uint8_t *)(parameter1 + 0x138) = 0;
-  *(uint8_t *)(parameter1 + 0x139) = 1;
-  *(uint8_t *)(parameter1 + 0x13a) = 0;
-  *(uint32_t *)(parameter1 + 0x184) = 0;
-  *(uint32_t *)(parameter1 + 0x18c) = 0;
-  *(uint32_t *)(parameter1 + 0x194) = 0;
-  *(uint8_t *)(parameter1 + 0x198) = 0;
-  *(uint32_t *)(parameter1 + 0x19c) = 0;
-  *(uint32_t *)(parameter1 + 0x1a0) = 0;
-  *(uint32_t *)(parameter1 + 0x1a4) = 0;
-  *(uint32_t *)(parameter1 + 0x1a8) = 0;
-  *(uint32_t *)(parameter1 + 0x1ac) = 0;
-  *(uint32_t *)(parameter1 + 0x1b0) = 0;
-  *(uint32_t *)(parameter1 + 0x1b4) = 0;
-  *(uint32_t *)(parameter1 + 0x1c4) = 0;
-  HumanView_ClearWeaponAngles(parameter1);
-  floatValue1 = (long double)fptan((long double)0.7853981852531433);
-  *(uint32_t *)(parameter1 + 0x1ec) = 0;
-  *(uint32_t *)(parameter1 + 0x20c) = 0xffffffff;
-  *(uint32_t *)(parameter1 + 800) = 0;
-  *(uint32_t *)(parameter1 + 0x324) = 0;
-  *(float *)(parameter1 + 0x1e4) = (float)floatValue1;
-  floatValue1 = (long double)fptan((long double)0.5235987901687622);
-  *(float *)(parameter1 + 0x1e8) = (float)floatValue1;
+  *(uint8_t *)(arg1 + 0xd8) = 0;
+  *(uint8_t *)(arg1 + 0xd9) = 0;
+  HumanView_ClearAngles(arg1);
+  *(uint32_t *)(arg1 + 0x180) = 0;
+  *(uint32_t *)(arg1 + 0x188) = 0;
+  *(uint32_t *)(arg1 + 400) = 0;
+  *(uint8_t *)(arg1 + 0x138) = 0;
+  *(uint8_t *)(arg1 + 0x139) = 1;
+  *(uint8_t *)(arg1 + 0x13a) = 0;
+  *(uint32_t *)(arg1 + 0x184) = 0;
+  *(uint32_t *)(arg1 + 0x18c) = 0;
+  *(uint32_t *)(arg1 + 0x194) = 0;
+  *(uint8_t *)(arg1 + 0x198) = 0;
+  *(uint32_t *)(arg1 + 0x19c) = 0;
+  *(uint32_t *)(arg1 + 0x1a0) = 0;
+  *(uint32_t *)(arg1 + 0x1a4) = 0;
+  *(uint32_t *)(arg1 + 0x1a8) = 0;
+  *(uint32_t *)(arg1 + 0x1ac) = 0;
+  *(uint32_t *)(arg1 + 0x1b0) = 0;
+  *(uint32_t *)(arg1 + 0x1b4) = 0;
+  *(uint32_t *)(arg1 + 0x1c4) = 0;
+  HumanView_ClearWeaponAngles(arg1);
+  fVal1 = (long double)fptan((long double)0.7853981852531433);
+  *(uint32_t *)(arg1 + 0x1ec) = 0;
+  *(uint32_t *)(arg1 + 0x20c) = 0xffffffff;
+  *(uint32_t *)(arg1 + 800) = 0;
+  *(uint32_t *)(arg1 + 0x324) = 0;
+  *(float *)(arg1 + 0x1e4) = (float)fVal1;
+  fVal1 = (long double)fptan((long double)0.5235987901687622);
+  *(float *)(arg1 + 0x1e8) = (float)fVal1;
   return;
 }

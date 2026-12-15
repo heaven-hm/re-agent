@@ -17,70 +17,70 @@
 
 void FX_FailedGetMouseStateS(void)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t unaffectedRegister;
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t unaffESI;
   int32_t *piStack_24;
-  int32_t stackIntegerValue_20;
-  uint8_t *stackUnsignedPointer_1c;
-  char localValue_14;
-  char stackCharacterValue_13;
-  char stackCharacterValue_12;
-  char stackCharacterValue_11;
-  char stackCharacterValue_10;
-  char stackCharacterValue_f;
-  char stackCharacterValue_e;
-  char stackCharacterValue_d;
+  int32_t stackI_20;
+  uint8_t *stackUPtr_1c;
+  char local_14;
+  char stackC_13;
+  char stackC_12;
+  char stackC_11;
+  char stackC_10;
+  char stackC_f;
+  char stackC_e;
+  char stackC_d;
 
-  stackUnsignedPointer_1c = &localValue_14;
-  stackIntegerValue_20 = 0x14;
+  stackUPtr_1c = &local_14;
+  stackI_20 = 0x14;
   piStack_24 = globalData_005c8e1c;
-  integerValue1 = (**(CodePointer **)(*globalData_005c8e1c + 0x24))();
-  if (integerValue1 != 0) {
-    integerValue1 = (**(CodePointer **)(*globalData_005c8e1c + 0x1c))(globalData_005c8e1c);
-    if (integerValue1 != 0) {
+  iVal1 = (**(CodePointer **)(*globalData_005c8e1c + 0x24))();
+  if (iVal1 != 0) {
+    iVal1 = (**(CodePointer **)(*globalData_005c8e1c + 0x1c))(globalData_005c8e1c);
+    if (iVal1 != 0) {
       return;
     }
-    integerValue1 = (**(CodePointer **)(*globalData_005c8e1c + 0x24))(globalData_005c8e1c,0x14,&piStack_24);
-    if (integerValue1 != 0) {
-      unsignedValue2 = DInput_GetErrorString(integerValue1);
-      Error_Show(string_Failed_get_mouse_state_s_00542134,unsignedValue2);
+    iVal1 = (**(CodePointer **)(*globalData_005c8e1c + 0x24))(globalData_005c8e1c,0x14,&piStack_24);
+    if (iVal1 != 0) {
+      uVal2 = DInput_GetErrorString(iVal1);
+      Error_Show(string_Failed_get_mouse_state_s_00542134,uVal2);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
   }
-  _globalData_00c28f84 = (float)stackIntegerValue_20 * 0.003921569;
-  globalData_00c28f88 = (float)(int32_t)stackUnsignedPointer_1c * 0.003921569;
-  integerValue1 = AppContext_GetWinInput();
-  if (integerValue1 == 0) {
-    globalData_00c28f8c = (uint32_t)(localValue_14 != '\0');
-    if (stackCharacterValue_13 != '\0') {
+  _globalData_00c28f84 = (float)stackI_20 * 0.003921569;
+  globalData_00c28f88 = (float)(int32_t)stackUPtr_1c * 0.003921569;
+  iVal1 = AppContext_GetWinInput();
+  if (iVal1 == 0) {
+    globalData_00c28f8c = (uint32_t)(local_14 != '\0');
+    if (stackC_13 != '\0') {
       globalData_00c28f8c = globalData_00c28f8c | 2;
     }
-    if (stackCharacterValue_12 != '\0') {
+    if (stackC_12 != '\0') {
       globalData_00c28f8c = globalData_00c28f8c | 4;
     }
-    if (stackCharacterValue_11 != '\0') {
+    if (stackC_11 != '\0') {
       globalData_00c28f8c = globalData_00c28f8c | 8;
     }
-    if (stackCharacterValue_10 != '\0') {
+    if (stackC_10 != '\0') {
       globalData_00c28f8c = globalData_00c28f8c | 0x10;
     }
-    if (stackCharacterValue_f != '\0') {
+    if (stackC_f != '\0') {
       globalData_00c28f8c = globalData_00c28f8c | 0x20;
     }
-    if (stackCharacterValue_e != '\0') {
+    if (stackC_e != '\0') {
       globalData_00c28f8c = globalData_00c28f8c | 0x40;
     }
-    if (stackCharacterValue_d != '\0') {
+    if (stackC_d != '\0') {
       globalData_00c28f8c = globalData_00c28f8c | 0x80;
     }
-    if (0 < unaffectedRegister) {
+    if (0 < unaffESI) {
       globalData_00c28f8c = globalData_00c28f8c | 0x100;
       return;
     }
-    if (unaffectedRegister < 0) {
+    if (unaffESI < 0) {
       globalData_00c28f8c = globalData_00c28f8c | 0x200;
     }
   }

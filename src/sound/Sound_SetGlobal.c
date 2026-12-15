@@ -3,7 +3,7 @@
  *
  * Name      : Sound_SetGlobal
  * Module    : sound
- * Signature : void Sound_SetGlobal(int32_t parameter1,uint8_t parameter2)
+ * Signature : void Sound_SetGlobal(int32_t arg1,uint8_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void Sound_SetGlobal(int32_t parameter1,uint8_t parameter2)
+void Sound_SetGlobal(int32_t arg1,uint8_t arg2)
 {
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054881b * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])
-            (parameter1,&parameter2);
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054881b * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
+            (arg1,&arg2);
   return;
 }

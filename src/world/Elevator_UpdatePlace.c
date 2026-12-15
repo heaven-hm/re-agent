@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_UpdatePlace
  * Module    : world
- * Signature : void Elevator_UpdatePlace(float parameter1)
+ * Signature : void Elevator_UpdatePlace(float arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,125 +15,125 @@
  */
 #include "world.h"
 
-void Elevator_UpdatePlace(float parameter1)
+void Elevator_UpdatePlace(float arg1)
 {
-  float floatValue1;
-  double doubleValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  float *floatPointer6;
-  float *floatPointer7;
-  long double floatValue8;
-  char localValue_55;
-  float localValue_54;
-  float localValue_50 [4];
-  float localValue_40;
-  float stackFloatValue_3c;
-  float localValue_38;
-  float localValue_34;
-  float localValue_30;
-  int32_t localValue_2c;
-  float localValue_28;
-  float stackFloatValue_24;
-  float localValue_20;
-  float stackFloatValue_1c;
-  float localValue_18;
-  float stackFloatValue_14;
-  float localValue_10;
-  float localValue_c;
-  float localValue_8;
-  int32_t localValue_4;
+  float fVal1;
+  double dVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  float *fPtr6;
+  float *fPtr7;
+  long double fVal8;
+  char local_55;
+  float local_54;
+  float local_50 [4];
+  float local_40;
+  float stackF_3c;
+  float local_38;
+  float local_34;
+  float local_30;
+  int32_t local_2c;
+  float local_28;
+  float stackF_24;
+  float local_20;
+  float stackF_1c;
+  float local_18;
+  float stackF_14;
+  float local_10;
+  float local_c;
+  float local_8;
+  int32_t local_4;
 
-  integerValue3 = (int32_t)parameter1;
-  localValue_55 = '\x01';
-  if (*(int32_t *)((int32_t)parameter1 + 0x180) != -1) {
-    floatValue8 = (long double)SplineObj_GetLength(*(int32_t *)((int32_t)parameter1 + 0x180));
-    localValue_54 = (float)floatValue8;
-    floatValue1 = *(float *)((int32_t)parameter1 + 0x184);
-    if (localValue_54 <= *(float *)((int32_t)parameter1 + 0x184)) {
-      *(float *)((int32_t)parameter1 + 0x184) = localValue_54;
-      floatValue1 = localValue_54 - 0.1;
+  iVal3 = (int32_t)arg1;
+  local_55 = '\x01';
+  if (*(int32_t *)((int32_t)arg1 + 0x180) != -1) {
+    fVal8 = (long double)SplineObj_GetLength(*(int32_t *)((int32_t)arg1 + 0x180));
+    local_54 = (float)fVal8;
+    fVal1 = *(float *)((int32_t)arg1 + 0x184);
+    if (local_54 <= *(float *)((int32_t)arg1 + 0x184)) {
+      *(float *)((int32_t)arg1 + 0x184) = local_54;
+      fVal1 = local_54 - 0.1;
     }
-    parameter1 = floatValue1;
-    if (parameter1 < 0.0) {
-      parameter1 = 0.0;
-      *(uint32_t *)(integerValue3 + 0x184) = 0;
+    arg1 = fVal1;
+    if (arg1 < 0.0) {
+      arg1 = 0.0;
+      *(uint32_t *)(iVal3 + 0x184) = 0;
     }
-    if (*(char *)(integerValue3 + 0x18c) == '\0') {
-      localValue_50[0] = 0.0;
-      localValue_50[1] = 0.0;
-      localValue_50[2] = 0.0;
-      SplineObj_GetPoints(*(uint32_t *)(integerValue3 + 0x180),&localValue_28,integerValue3 + 0xf0,&localValue_55,parameter1,0,
-                          0,localValue_50);
-      if (localValue_55 == '\0') {
+    if (*(char *)(iVal3 + 0x18c) == '\0') {
+      local_50[0] = 0.0;
+      local_50[1] = 0.0;
+      local_50[2] = 0.0;
+      SplineObj_GetPoints(*(uint32_t *)(iVal3 + 0x180),&local_28,iVal3 + 0xf0,&local_55,arg1,0,
+                          0,local_50);
+      if (local_55 == '\0') {
         return;
       }
-      if (*(char *)(integerValue3 + 0x18d) == '\0') {
-        localValue_50[0] = stackFloatValue_1c * *(float *)(integerValue3 + 0x124) +
-                      localValue_10 * *(float *)(integerValue3 + 0x128) + localValue_28 * *(float *)(integerValue3 + 0x120);
-        localValue_50[1] = localValue_18 * *(float *)(integerValue3 + 0x124) +
-                      localValue_c * *(float *)(integerValue3 + 0x128) + stackFloatValue_24 * *(float *)(integerValue3 + 0x120);
-        localValue_50[2] = stackFloatValue_14 * *(float *)(integerValue3 + 0x124) +
-                      localValue_8 * *(float *)(integerValue3 + 0x128) + localValue_20 * *(float *)(integerValue3 + 0x120);
-        localValue_50[3] = stackFloatValue_1c * *(float *)(integerValue3 + 0x130) +
-                      localValue_10 * *(float *)(integerValue3 + 0x134) + localValue_28 * *(float *)(integerValue3 + 300);
-        localValue_40 = localValue_18 * *(float *)(integerValue3 + 0x130) +
-                   localValue_c * *(float *)(integerValue3 + 0x134) + stackFloatValue_24 * *(float *)(integerValue3 + 300);
-        stackFloatValue_3c = stackFloatValue_14 * *(float *)(integerValue3 + 0x130) +
-                    localValue_8 * *(float *)(integerValue3 + 0x134) + localValue_20 * *(float *)(integerValue3 + 300);
-        localValue_38 = localValue_28 * *(float *)(integerValue3 + 0x138) +
-                   stackFloatValue_1c * *(float *)(integerValue3 + 0x13c) + localValue_10 * *(float *)(integerValue3 + 0x140);
-        localValue_34 = stackFloatValue_24 * *(float *)(integerValue3 + 0x138) +
-                   localValue_18 * *(float *)(integerValue3 + 0x13c) + localValue_c * *(float *)(integerValue3 + 0x140);
-        localValue_2c = *(int32_t *)(integerValue3 + 0x144) + 1 + localValue_4;
-        localValue_30 = localValue_20 * *(float *)(integerValue3 + 0x138) +
-                   stackFloatValue_14 * *(float *)(integerValue3 + 0x13c) + localValue_8 * *(float *)(integerValue3 + 0x140);
-        floatPointer6 = localValue_50;
-        floatPointer7 = (float *)(integerValue3 + 0x70);
-        for (integerValue4 = 10; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-          *floatPointer7 = *floatPointer6;
-          floatPointer6 = floatPointer6 + 1;
-          floatPointer7 = floatPointer7 + 1;
+      if (*(char *)(iVal3 + 0x18d) == '\0') {
+        local_50[0] = stackF_1c * *(float *)(iVal3 + 0x124) +
+                      local_10 * *(float *)(iVal3 + 0x128) + local_28 * *(float *)(iVal3 + 0x120);
+        local_50[1] = local_18 * *(float *)(iVal3 + 0x124) +
+                      local_c * *(float *)(iVal3 + 0x128) + stackF_24 * *(float *)(iVal3 + 0x120);
+        local_50[2] = stackF_14 * *(float *)(iVal3 + 0x124) +
+                      local_8 * *(float *)(iVal3 + 0x128) + local_20 * *(float *)(iVal3 + 0x120);
+        local_50[3] = stackF_1c * *(float *)(iVal3 + 0x130) +
+                      local_10 * *(float *)(iVal3 + 0x134) + local_28 * *(float *)(iVal3 + 300);
+        local_40 = local_18 * *(float *)(iVal3 + 0x130) +
+                   local_c * *(float *)(iVal3 + 0x134) + stackF_24 * *(float *)(iVal3 + 300);
+        stackF_3c = stackF_14 * *(float *)(iVal3 + 0x130) +
+                    local_8 * *(float *)(iVal3 + 0x134) + local_20 * *(float *)(iVal3 + 300);
+        local_38 = local_28 * *(float *)(iVal3 + 0x138) +
+                   stackF_1c * *(float *)(iVal3 + 0x13c) + local_10 * *(float *)(iVal3 + 0x140);
+        local_34 = stackF_24 * *(float *)(iVal3 + 0x138) +
+                   local_18 * *(float *)(iVal3 + 0x13c) + local_c * *(float *)(iVal3 + 0x140);
+        local_2c = *(int32_t *)(iVal3 + 0x144) + 1 + local_4;
+        local_30 = local_20 * *(float *)(iVal3 + 0x138) +
+                   stackF_14 * *(float *)(iVal3 + 0x13c) + local_8 * *(float *)(iVal3 + 0x140);
+        fPtr6 = local_50;
+        fPtr7 = (float *)(iVal3 + 0x70);
+        for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
+          *fPtr7 = *fPtr6;
+          fPtr6 = fPtr6 + 1;
+          fPtr7 = fPtr7 + 1;
         }
       }
     }
     else {
-      integerValue4 = SplineObj_GetWaypointCount(*(uint32_t *)(integerValue3 + 0x180));
-      SplineObj_GetWaypointPos(localValue_50,*(uint32_t *)(integerValue3 + 0x180),0);
-      SplineObj_GetWaypointPos(&localValue_28,*(uint32_t *)(integerValue3 + 0x180),integerValue4 + -1);
-      doubleValue2 = (double)*(float *)(integerValue3 + 0x184) / (double)localValue_54;
-      *(double *)(integerValue3 + 0xf0) =
-           doubleValue2 * ((double)((uint64_t)(((uint64_t)(stackFloatValue_24) << 32) | ((uint64_t)(localValue_28) & 0xFFFFFFFFULL))) - (double)((uint64_t)(((uint64_t)(localValue_50[1]) << 32) | ((uint64_t)(localValue_50[0]) & 0xFFFFFFFFULL)))
-                   ) + (double)((uint64_t)(((uint64_t)(localValue_50[1]) << 32) | ((uint64_t)(localValue_50[0]) & 0xFFFFFFFFULL)));
-      *(double *)(integerValue3 + 0xf8) =
-           doubleValue2 * ((double)((uint64_t)(((uint64_t)(stackFloatValue_1c) << 32) | ((uint64_t)(localValue_20) & 0xFFFFFFFFULL))) - (double)((uint64_t)(((uint64_t)(localValue_50[3]) << 32) | ((uint64_t)(localValue_50[2]) & 0xFFFFFFFFULL)))
-                   ) + (double)((uint64_t)(((uint64_t)(localValue_50[3]) << 32) | ((uint64_t)(localValue_50[2]) & 0xFFFFFFFFULL)));
-      *(double *)(integerValue3 + 0x100) =
-           doubleValue2 * ((double)((uint64_t)(((uint64_t)(stackFloatValue_14) << 32) | ((uint64_t)(localValue_18) & 0xFFFFFFFFULL))) - (double)((uint64_t)(((uint64_t)(stackFloatValue_3c) << 32) | ((uint64_t)(localValue_40) & 0xFFFFFFFFULL)))) +
-           (double)((uint64_t)(((uint64_t)(stackFloatValue_3c) << 32) | ((uint64_t)(localValue_40) & 0xFFFFFFFFULL)));
+      iVal4 = SplineObj_GetWaypointCount(*(uint32_t *)(iVal3 + 0x180));
+      SplineObj_GetWaypointPos(local_50,*(uint32_t *)(iVal3 + 0x180),0);
+      SplineObj_GetWaypointPos(&local_28,*(uint32_t *)(iVal3 + 0x180),iVal4 + -1);
+      dVal2 = (double)*(float *)(iVal3 + 0x184) / (double)local_54;
+      *(double *)(iVal3 + 0xf0) =
+           dVal2 * ((double)((uint64_t)(((uint64_t)(stackF_24) << 32) | ((uint64_t)(local_28) & 0xFFFFFFFFULL))) - (double)((uint64_t)(((uint64_t)(local_50[1]) << 32) | ((uint64_t)(local_50[0]) & 0xFFFFFFFFULL)))
+                   ) + (double)((uint64_t)(((uint64_t)(local_50[1]) << 32) | ((uint64_t)(local_50[0]) & 0xFFFFFFFFULL)));
+      *(double *)(iVal3 + 0xf8) =
+           dVal2 * ((double)((uint64_t)(((uint64_t)(stackF_1c) << 32) | ((uint64_t)(local_20) & 0xFFFFFFFFULL))) - (double)((uint64_t)(((uint64_t)(local_50[3]) << 32) | ((uint64_t)(local_50[2]) & 0xFFFFFFFFULL)))
+                   ) + (double)((uint64_t)(((uint64_t)(local_50[3]) << 32) | ((uint64_t)(local_50[2]) & 0xFFFFFFFFULL)));
+      *(double *)(iVal3 + 0x100) =
+           dVal2 * ((double)((uint64_t)(((uint64_t)(stackF_14) << 32) | ((uint64_t)(local_18) & 0xFFFFFFFFULL))) - (double)((uint64_t)(((uint64_t)(stackF_3c) << 32) | ((uint64_t)(local_40) & 0xFFFFFFFFULL)))) +
+           (double)((uint64_t)(((uint64_t)(stackF_3c) << 32) | ((uint64_t)(local_40) & 0xFFFFFFFFULL)));
     }
-    if (localValue_55 != '\0') {
-      if (*(float *)(integerValue3 + 0x9c) <= *(float *)(integerValue3 + 0xa0)) {
-        floatValue1 = *(float *)(integerValue3 + 0xa0);
+    if (local_55 != '\0') {
+      if (*(float *)(iVal3 + 0x9c) <= *(float *)(iVal3 + 0xa0)) {
+        fVal1 = *(float *)(iVal3 + 0xa0);
       }
       else {
-        floatValue1 = *(float *)(integerValue3 + 0x9c);
+        fVal1 = *(float *)(iVal3 + 0x9c);
       }
-      if (*(float *)(integerValue3 + 0x98) <= floatValue1) {
-        if (*(float *)(integerValue3 + 0x9c) <= *(float *)(integerValue3 + 0xa0)) {
-          floatValue1 = *(float *)(integerValue3 + 0xa0);
+      if (*(float *)(iVal3 + 0x98) <= fVal1) {
+        if (*(float *)(iVal3 + 0x9c) <= *(float *)(iVal3 + 0xa0)) {
+          fVal1 = *(float *)(iVal3 + 0xa0);
         }
         else {
-          floatValue1 = *(float *)(integerValue3 + 0x9c);
+          fVal1 = *(float *)(iVal3 + 0x9c);
         }
       }
       else {
-        floatValue1 = *(float *)(integerValue3 + 0x98);
+        fVal1 = *(float *)(iVal3 + 0x98);
       }
-      floatValue8 = (long double)VirModel_GetRadius(*(uint32_t *)(integerValue3 + 0x6c));
-      unsignedValue5 = Game_GetWorld(integerValue3,integerValue3 + 0xf0,(float)(floatValue8 * (long double)floatValue1));
-      DynCube_Move(unsignedValue5);
+      fVal8 = (long double)VirModel_GetRadius(*(uint32_t *)(iVal3 + 0x6c));
+      uVal5 = Game_GetWorld(iVal3,iVal3 + 0xf0,(float)(fVal8 * (long double)fVal1));
+      DynCube_Move(uVal5);
     }
   }
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : Terrain_LoadLightmaps
  * Module    : world
- * Signature : void Terrain_LoadLightmaps(int32_t parameter1)
+ * Signature : void Terrain_LoadLightmaps(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "world.h"
 
-void Terrain_LoadLightmaps(int32_t parameter1)
+void Terrain_LoadLightmaps(int32_t arg1)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  int32_t *pointerValue6;
-  char *codePointer7;
-  char *codePointer8;
-  int32_t localValue_8;
-  char *localValue_4;
+  char cVal1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  int32_t *ptrVal6;
+  char *cPtr7;
+  char *cPtr8;
+  int32_t local_8;
+  char *local_4;
 
-  codePointer7 = (char *)(parameter1 + 0xe00);
-  integerValue5 = -1;
-  codePointer8 = codePointer7;
+  cPtr7 = (char *)(arg1 + 0xe00);
+  iVal5 = -1;
+  cPtr8 = cPtr7;
   do {
-    if (integerValue5 == 0) break;
-    integerValue5 = integerValue5 + -1;
-    characterValue1 = *codePointer8;
-    codePointer8 = codePointer8 + 1;
-  } while (characterValue1 != '\0');
-  if (integerValue5 != -2) {
-    localValue_4 = codePointer7;
-    integerValue5 = Resource_Exists(codePointer7);
-    if (integerValue5 != 0) {
-      pointerValue3 = (int32_t *)Resource_Load(codePointer7,&localValue_8);
-      *(int32_t **)(parameter1 + 0xdf8) = pointerValue3;
-      if ((pointerValue3 != (int32_t *)0x0) && (integerValue5 = 0, 0 < localValue_8)) {
-        pointerValue6 = &globalData_00b81b20;
+    if (iVal5 == 0) break;
+    iVal5 = iVal5 + -1;
+    cVal1 = *cPtr8;
+    cPtr8 = cPtr8 + 1;
+  } while (cVal1 != '\0');
+  if (iVal5 != -2) {
+    local_4 = cPtr7;
+    iVal5 = Resource_Exists(cPtr7);
+    if (iVal5 != 0) {
+      ptrVal3 = (int32_t *)Resource_Load(cPtr7,&local_8);
+      *(int32_t **)(arg1 + 0xdf8) = ptrVal3;
+      if ((ptrVal3 != (int32_t *)0x0) && (iVal5 = 0, 0 < local_8)) {
+        ptrVal6 = &globalData_00b81b20;
         do {
-          integerValue2 = *pointerValue3;
-          pointerValue3 = pointerValue3 + 1;
-          if (integerValue2 != 0) {
-            integerValue4 = Texture_GetTMUs();
-            if (1 < integerValue4) {
+          iVal2 = *ptrVal3;
+          ptrVal3 = ptrVal3 + 1;
+          if (iVal2 != 0) {
+            iVal4 = Texture_GetTMUs();
+            if (1 < iVal4) {
               Texture_SetActiveTMU(1);
             }
-            Texture_Download(pointerValue6 + 2,*(uint32_t *)(parameter1 + 0xdf4),integerValue2,integerValue2,integerValue2,1,pointerValue3)
+            Texture_Download(ptrVal6 + 2,*(uint32_t *)(arg1 + 0xdf4),iVal2,iVal2,iVal2,1,ptrVal3)
             ;
-            integerValue4 = Texture_GetTMUs();
-            if (1 < integerValue4) {
+            iVal4 = Texture_GetTMUs();
+            if (1 < iVal4) {
               Texture_SetActiveTMU(0xffffffff);
             }
-            *pointerValue6 = integerValue2;
-            pointerValue6[1] = (int32_t)pointerValue3;
+            *ptrVal6 = iVal2;
+            ptrVal6[1] = (int32_t)ptrVal3;
           }
-          pointerValue6 = pointerValue6 + 0xb;
-          pointerValue3 = (int32_t *)((int32_t)pointerValue3 + integerValue2 * integerValue2);
-          integerValue5 = integerValue5 + 4 + integerValue2 * integerValue2;
-        } while (integerValue5 < localValue_8);
-        codePointer7 = localValue_4;
+          ptrVal6 = ptrVal6 + 0xb;
+          ptrVal3 = (int32_t *)((int32_t)ptrVal3 + iVal2 * iVal2);
+          iVal5 = iVal5 + 4 + iVal2 * iVal2;
+        } while (iVal5 < local_8);
+        cPtr7 = local_4;
       }
-      Resource_Unload(codePointer7);
+      Resource_Unload(cPtr7);
     }
   }
   return;

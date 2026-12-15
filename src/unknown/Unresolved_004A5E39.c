@@ -17,9 +17,9 @@
 
 uint32_t Unresolved_004A5E39(void)
 {
-  int32_t unaffectedRegister;
+  int32_t unaffEBP;
 
-  *(uint32_t *)(unaffectedRegister + -4) = 0xffffffff;
-  ExceptionList = *(void **)(unaffectedRegister + -0x10);
+  *(uint32_t *)(unaffEBP + -4) = 0xffffffff;
+  ExceptionList = *(void **)(unaffEBP + -0x10);
   return 0;
 }

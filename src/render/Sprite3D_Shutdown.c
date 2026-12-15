@@ -17,9 +17,9 @@
 
 void Sprite3D_Shutdown(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   Pool_Free(&globalData_00c28fa0);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00c28f98) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00c28f98) & 0xFFFFULL))));
   return;
 }

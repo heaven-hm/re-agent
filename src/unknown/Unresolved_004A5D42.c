@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5D42
  * Module    : unknown
- * Signature : void Unresolved_004A5D42(int32_t parameter1,int32_t parameter2)
+ * Signature : void Unresolved_004A5D42(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A5D42(int32_t parameter1,int32_t parameter2)
+void Unresolved_004A5D42(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
   void *pvStack_1c;
-  CodePointer *stackCodePointer_18;
-  uint32_t localValue_14;
-  int32_t stackIntegerValue_10;
+  CodePointer *stackCPtr_18;
+  uint32_t local_14;
+  int32_t stackI_10;
 
-  stackIntegerValue_10 = parameter1;
-  stackCodePointer_18 = MathSys_Invoke7;
+  stackI_10 = arg1;
+  stackCPtr_18 = MathSys_Invoke7;
   pvStack_1c = ExceptionList;
   ExceptionList = &pvStack_1c;
   while( true ) {
-    integerValue1 = *(int32_t *)(parameter1 + 8);
-    integerValue2 = *(int32_t *)(parameter1 + 0xc);
-    if ((integerValue2 == -1) || (integerValue2 == parameter2)) break;
-    localValue_14 = *(uint32_t *)(integerValue1 + integerValue2 * 0xc);
-    *(uint32_t *)(parameter1 + 0xc) = localValue_14;
-    if (*(int32_t *)(integerValue1 + 4 + integerValue2 * 0xc) == 0) {
+    iVal1 = *(int32_t *)(arg1 + 8);
+    iVal2 = *(int32_t *)(arg1 + 0xc);
+    if ((iVal2 == -1) || (iVal2 == arg2)) break;
+    local_14 = *(uint32_t *)(iVal1 + iVal2 * 0xc);
+    *(uint32_t *)(arg1 + 0xc) = local_14;
+    if (*(int32_t *)(iVal1 + 4 + iVal2 * 0xc) == 0) {
       Unresolved_004A5DD6(0x101);
-      (**(CodePointer **)(integerValue1 + 8 + integerValue2 * 0xc))();
+      (**(CodePointer **)(iVal1 + 8 + iVal2 * 0xc))();
     }
   }
   ExceptionList = pvStack_1c;

@@ -17,27 +17,29 @@
 
 void AddAmmo_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  uint8_t localValue_48 [36];
-  uint8_t localValue_24 [32];
-  uint8_t localValue_4 [4];
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint8_t local_48 [36];
+  uint8_t local_24 [32];
+  uint8_t local_4 [4];
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_New(string_AddAmmo_0053fe60,0x48,unsignedValue1);
-  globalData_005be30c = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,AddAmmo_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),1,AddAmmo_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),2,Task_Nothing);
-  unsignedValue1 = Param_GetTableEvent(AddAmmo_GetParams);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(AddAmmo_Changed);
-  QTask_RemoveEventCallback(globalData_005be30c,unsignedValue1);
+  uVal1 = Task_GetRootType(0,0);
+  uVal1 = TaskType_New(string_AddAmmo_0053fe60,0x48,uVal1);
+  globalData_005be30c = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,0,AddAmmo_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),1,AddAmmo_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),2,Task_Nothing);
+  uVal1 = Param_GetTableEvent(AddAmmo_GetParams);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),uVal1);
+  uVal1 = Param_GetChangedEvent(AddAmmo_Changed);
+  QTask_RemoveEventCallback(globalData_005be30c,uVal1);
   globalData_005be310 = ParamTable_New(2);
-  unsignedValue1 = AmmoType_GetEnum();
-  unsignedValue1 = Param_EnumString32(7,unsignedValue1);
-  ParamTable_Add(globalData_005be310,localValue_48,localValue_24,unsignedValue1);
-  unsignedValue1 = Param_Int16(7,0);
-  ParamTable_Add(globalData_005be310,localValue_48,localValue_4,unsignedValue1);
+  uVal1 = AmmoType_GetEnum();
+  uVal1 = Param_EnumString32(7,uVal1);
+  ParamTable_Add(globalData_005be310,local_48,local_24,uVal1);
+  uVal1 = Param_Int16(7,0);
+  ParamTable_Add(globalData_005be310,local_48,local_4,uVal1);
   return;
 }

@@ -17,19 +17,19 @@
 
 uint32_t Unresolved_004A9BD1(void)
 {
-  uint32_t unsignedValue1;
-  long double inputRegister;
+  uint32_t uVal1;
+  long double inST0;
 
-  if (ROUND(inputRegister) == inputRegister) {
-    if (ROUND(inputRegister * (long double)_globalData_00544572) == inputRegister * (long double)_globalData_00544572) {
-      unsignedValue1 = 2;
+  if (ROUND(inST0) == inST0) {
+    if (ROUND(inST0 * (long double)_globalData_00544572) == inST0 * (long double)_globalData_00544572) {
+      uVal1 = 2;
     }
     else {
-      unsignedValue1 = 1;
+      uVal1 = 1;
     }
   }
   else {
-    unsignedValue1 = 0;
+    uVal1 = 0;
   }
-  return unsignedValue1;
+  return uVal1;
 }

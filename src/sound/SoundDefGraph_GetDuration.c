@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_GetDuration
  * Module    : sound
- * Signature : void SoundDefGraph_GetDuration(int32_t parameter1,int32_t *parameter2)
+ * Signature : void SoundDefGraph_GetDuration(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "sound.h"
 
-void SoundDefGraph_GetDuration(int32_t parameter1,int32_t *parameter2)
+void SoundDefGraph_GetDuration(int32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  long double floatValue2;
-  int32_t stackIntegerValue_8;
+  int32_t iVal1;
+  long double fVal2;
+  int32_t stackI_8;
 
-  floatValue2 = (long double)Sound_GetDuration(*(uint32_t *)(parameter1 + 0x180),
-                                     *(uint32_t *)(parameter1 + 0x184));
-  integerValue1 = Sound_GetRate();
-  stackIntegerValue_8 = (int32_t)(int64_t)ROUND((float)integerValue1 * (float)floatValue2);
-  if (*parameter2 < stackIntegerValue_8) {
-    *parameter2 = stackIntegerValue_8;
+  fVal2 = (long double)Sound_GetDuration(*(uint32_t *)(arg1 + 0x180),
+                                     *(uint32_t *)(arg1 + 0x184));
+  iVal1 = Sound_GetRate();
+  stackI_8 = (int32_t)(int64_t)ROUND((float)iVal1 * (float)fVal2);
+  if (*arg2 < stackI_8) {
+    *arg2 = stackI_8;
   }
   return;
 }

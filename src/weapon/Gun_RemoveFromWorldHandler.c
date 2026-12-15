@@ -3,7 +3,7 @@
  *
  * Name      : Gun_RemoveFromWorldHandler
  * Module    : weapon
- * Signature : void Gun_RemoveFromWorldHandler(uint32_t parameter1)
+ * Signature : void Gun_RemoveFromWorldHandler(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "weapon.h"
 
-void Gun_RemoveFromWorldHandler(uint32_t parameter1)
+void Gun_RemoveFromWorldHandler(uint32_t arg1)
 {
-  Gun_RemoveFromWorld(parameter1);
+  Gun_RemoveFromWorld(arg1);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5B90
  * Module    : unknown
- * Signature : void Unresolved_004A5B90(uint32_t *parameter1,uint32_t *parameter2)
+ * Signature : void Unresolved_004A5B90(uint32_t *arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A5B90(uint32_t *parameter1,uint32_t *parameter2)
+void Unresolved_004A5B90(uint32_t *arg1,uint32_t *arg2)
 {
-  for (; parameter1 < parameter2; parameter1 = parameter1 + 1) {
-    if ((CodePointer *)*parameter1 != (CodePointer *)0x0) {
-      (*(CodePointer *)*parameter1)();
+  for (; arg1 < arg2; arg1 = arg1 + 1) {
+    if ((CodePointer *)*arg1 != (CodePointer *)0x0) {
+      (*(CodePointer *)*arg1)();
     }
   }
   return;

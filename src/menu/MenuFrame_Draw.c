@@ -3,7 +3,7 @@
  *
  * Name      : MenuFrame_Draw
  * Module    : menu
- * Signature : void MenuFrame_Draw(int32_t parameter1)
+ * Signature : void MenuFrame_Draw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "menu.h"
 
-void MenuFrame_Draw(int32_t parameter1)
+void MenuFrame_Draw(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint16_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
-  int32_t integerValue7;
+  int32_t iVal1;
+  uint16_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  int32_t iVal6;
+  int32_t iVal7;
 
-  integerValue3 = Display_GetMode();
-  integerValue3 = (*(int32_t *)(integerValue3 + 4) >> 1) + -0x140 + *(int32_t *)(parameter1 + 0x20);
-  integerValue4 = Display_GetMode();
-  integerValue1 = *(int32_t *)(parameter1 + 0x28);
-  integerValue4 = (*(int32_t *)(integerValue4 + 8) >> 1) + -0xf0 + *(int32_t *)(parameter1 + 0x24);
-  integerValue7 = *(int32_t *)(parameter1 + 0x2c);
-  unsignedValue2 = MenuWindow_GetType();
-  integerValue5 = Screen_GetDrawEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue2 + integerValue5 * 0x180])(parameter1);
-  integerValue5 = MenuFrame_DrawRow(parameter1,integerValue3,integerValue4,integerValue1,0,1,2,0);
-  integerValue6 = MenuFrame_DrawRow(parameter1,integerValue3,integerValue4 + integerValue7,integerValue1,6,5,4,1);
-  integerValue7 = integerValue7 - (integerValue6 + integerValue5);
-  MenuFrame_DrawColumn(parameter1,integerValue3,integerValue4 + integerValue5,integerValue7,7,0);
-  MenuFrame_DrawColumn(parameter1,integerValue1 + integerValue3,integerValue4 + integerValue5,integerValue7,3,1);
+  iVal3 = Display_GetMode();
+  iVal3 = (*(int32_t *)(iVal3 + 4) >> 1) + -0x140 + *(int32_t *)(arg1 + 0x20);
+  iVal4 = Display_GetMode();
+  iVal1 = *(int32_t *)(arg1 + 0x28);
+  iVal4 = (*(int32_t *)(iVal4 + 8) >> 1) + -0xf0 + *(int32_t *)(arg1 + 0x24);
+  iVal7 = *(int32_t *)(arg1 + 0x2c);
+  uVal2 = MenuWindow_GetType();
+  iVal5 = Screen_GetDrawEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal2 + iVal5 * 0x180])(arg1);
+  iVal5 = MenuFrame_DrawRow(arg1,iVal3,iVal4,iVal1,0,1,2,0);
+  iVal6 = MenuFrame_DrawRow(arg1,iVal3,iVal4 + iVal7,iVal1,6,5,4,1);
+  iVal7 = iVal7 - (iVal6 + iVal5);
+  MenuFrame_DrawColumn(arg1,iVal3,iVal4 + iVal5,iVal7,7,0);
+  MenuFrame_DrawColumn(arg1,iVal1 + iVal3,iVal4 + iVal5,iVal7,3,1);
   return;
 }

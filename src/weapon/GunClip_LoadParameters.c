@@ -3,7 +3,7 @@
  *
  * Name      : GunClip_LoadParameters
  * Module    : weapon
- * Signature : void GunClip_LoadParameters(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void GunClip_LoadParameters(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "weapon.h"
 
-void GunClip_LoadParameters(int32_t parameter1,uint32_t *parameter2)
+void GunClip_LoadParameters(int32_t arg1,uint32_t *arg2)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t *unsignedPointer5;
+  uint32_t uVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  uint32_t *uPtr5;
 
-  unsignedValue1 = Camera_GetListeners(parameter1);
-  QTaskList_Add(unsignedValue1);
-  integerValue2 = VirModel_Find(*parameter2);
-  if (integerValue2 == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*parameter2);
+  uVal1 = Camera_GetListeners(arg1);
+  QTaskList_Add(uVal1);
+  iVal2 = VirModel_Find(*arg2);
+  if (iVal2 == 0) {
+    Error_Show(string_VirModel_s_not_available_0053badc,*arg2);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  unsignedPointer4 = parameter2 + 8;
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0xf0);
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer5 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  uPtr4 = arg2 + 8;
+  uPtr5 = (uint32_t *)(arg1 + 0xf0);
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr5 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr5 = uPtr5 + 1;
   }
-  unsignedPointer4 = parameter2 + 0x18;
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x108);
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer5 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  uPtr4 = arg2 + 0x18;
+  uPtr5 = (uint32_t *)(arg1 + 0x108);
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr5 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr5 = uPtr5 + 1;
   }
-  RigidDynCubeObj_Init(parameter2[1],parameter1,integerValue2);
-  unsignedPointer4 = parameter2 + 0xe;
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x70);
-  for (integerValue2 = 10; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer5 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  RigidDynCubeObj_Init(arg2[1],arg1,iVal2);
+  uPtr4 = arg2 + 0xe;
+  uPtr5 = (uint32_t *)(arg1 + 0x70);
+  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr5 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr5 = uPtr5 + 1;
   }
-  *(uint32_t *)(parameter1 + 0x138) = parameter2[0x23];
-  *(uint32_t *)(parameter1 + 0x130) = parameter2[0x22];
-  *(uint32_t *)(parameter1 + 0x13c) = 0xffffffff;
+  *(uint32_t *)(arg1 + 0x138) = arg2[0x23];
+  *(uint32_t *)(arg1 + 0x130) = arg2[0x22];
+  *(uint32_t *)(arg1 + 0x13c) = 0xffffffff;
   return;
 }

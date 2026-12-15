@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_Init
  * Module    : render
- * Signature : void Sprite_Init(uint32_t *parameter1,uint8_t parameter2,uint16_t parameter3,uint16_t parameter4, uint16_t parameter5,uint16_t parameter6,uint16_t parameter7,uint32_t parameter8, uint32_t parameter9,int32_t parameter10,int32_t parameter11)
+ * Signature : void Sprite_Init(uint32_t *arg1,uint8_t arg2,uint16_t arg3,uint16_t arg4, uint16_t arg5,uint16_t arg6,uint16_t arg7,uint32_t arg8, uint32_t arg9,int32_t arg10,int32_t arg11)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "render.h"
 
-void Sprite_Init(uint32_t *parameter1,uint8_t parameter2,uint16_t parameter3,uint16_t parameter4, uint16_t parameter5,uint16_t parameter6,uint16_t parameter7,uint32_t parameter8, uint32_t parameter9,int32_t parameter10,int32_t parameter11)
+void Sprite_Init(uint32_t *arg1,uint8_t arg2,uint16_t arg3,uint16_t arg4, uint16_t arg5,uint16_t arg6,uint16_t arg7,uint32_t arg8, uint32_t arg9,int32_t arg10,int32_t arg11)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
+  uint32_t *uPtr1;
+  uint32_t uVal2;
+  int32_t iVal3;
 
-  unsignedValue2 = parameter10 * 9 + 9;
-  *parameter1 = parameter9;
-  *(int16_t *)(parameter1 + 5) = (int16_t)parameter10;
-  parameter1[3] = 0;
-  *(uint8_t *)((int32_t)parameter1 + 0x16) = parameter2;
-  unsignedPointer1 = (uint32_t *)Mem_Alloc(unsignedValue2 * 4 + parameter11 * 0x24,4);
-  parameter1[4] = parameter11;
-  parameter1[2] = unsignedPointer1;
-  parameter1[1] = unsignedPointer1 + unsignedValue2;
-  for (unsignedValue2 = unsignedValue2 & 0x3fffffff; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-    *unsignedPointer1 = 0;
-    unsignedPointer1 = unsignedPointer1 + 1;
+  uVal2 = arg10 * 9 + 9;
+  *arg1 = arg9;
+  *(int16_t *)(arg1 + 5) = (int16_t)arg10;
+  arg1[3] = 0;
+  *(uint8_t *)((int32_t)arg1 + 0x16) = arg2;
+  uPtr1 = (uint32_t *)Mem_Alloc(uVal2 * 4 + arg11 * 0x24,4);
+  arg1[4] = arg11;
+  arg1[2] = uPtr1;
+  arg1[1] = uPtr1 + uVal2;
+  for (uVal2 = uVal2 & 0x3fffffff; uVal2 != 0; uVal2 = uVal2 - 1) {
+    *uPtr1 = 0;
+    uPtr1 = uPtr1 + 1;
   }
-  for (integerValue3 = 0; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *(uint8_t *)unsignedPointer1 = 0;
-    unsignedPointer1 = (uint32_t *)((int32_t)unsignedPointer1 + 1);
+  for (iVal3 = 0; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *(uint8_t *)uPtr1 = 0;
+    uPtr1 = (uint32_t *)((int32_t)uPtr1 + 1);
   }
-  parameter10 = parameter10 * 0x24;
-  *(uint32_t *)(parameter1[2] + 4 + parameter10) = parameter8;
-  *(uint16_t *)(parameter1[2] + 8 + parameter10) = parameter3;
-  *(uint16_t *)(parameter1[2] + 10 + parameter10) = parameter4;
-  *(uint16_t *)(parameter1[2] + 0xc + parameter10) = parameter5;
-  *(uint16_t *)(parameter1[2] + 0xe + parameter10) = parameter6;
-  *(uint16_t *)(parameter1[2] + 0x10 + parameter10) = parameter7;
+  arg10 = arg10 * 0x24;
+  *(uint32_t *)(arg1[2] + 4 + arg10) = arg8;
+  *(uint16_t *)(arg1[2] + 8 + arg10) = arg3;
+  *(uint16_t *)(arg1[2] + 10 + arg10) = arg4;
+  *(uint16_t *)(arg1[2] + 0xc + arg10) = arg5;
+  *(uint16_t *)(arg1[2] + 0xe + arg10) = arg6;
+  *(uint16_t *)(arg1[2] + 0x10 + arg10) = arg7;
   return;
 }

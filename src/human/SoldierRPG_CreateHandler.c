@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_CreateHandler
  * Module    : human
- * Signature : void SoldierRPG_CreateHandler(int32_t parameter1,uint32_t parameter2)
+ * Signature : void SoldierRPG_CreateHandler(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "human.h"
 
-void SoldierRPG_CreateHandler(int32_t parameter1,uint32_t parameter2)
+void SoldierRPG_CreateHandler(int32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Human_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue1 & 0xffff])(parameter1,parameter2);
-  StateMachine_Init(parameter1 + 0x2ec,SoldierRPG_UpdateInput,&globalPointer_SoldierRPG_StandEnter_0053e6a8,0,1,
+  uVal1 = Human_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[uVal1 & 0xffff])(arg1,arg2);
+  StateMachine_Init(arg1 + 0x2ec,SoldierRPG_UpdateInput,&globalPointer_SoldierRPG_StandEnter_0053e6a8,0,1,
                     &globalData_0053e718);
-  *(uint8_t **)(parameter1 + 0x338) = &globalData_0053e720;
-  Human_InitDamage(parameter1,&globalData_0053e798);
-  *(uint32_t *)(parameter1 + 0xcf8) = 2;
-  *(uint32_t *)(parameter1 + 0xcfc) = 2;
-  *(uint8_t *)(parameter1 + 0xd00) = 1;
-  *(uint8_t *)(parameter1 + 0xd01) = 0;
+  *(uint8_t **)(arg1 + 0x338) = &globalData_0053e720;
+  Human_InitDamage(arg1,&globalData_0053e798);
+  *(uint32_t *)(arg1 + 0xcf8) = 2;
+  *(uint32_t *)(arg1 + 0xcfc) = 2;
+  *(uint8_t *)(arg1 + 0xd00) = 1;
+  *(uint8_t *)(arg1 + 0xd01) = 0;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MathSys_Invoke12
  * Module    : mathsys
- * Signature : int64_t MathSys_Invoke12(uint32_t parameter1,int32_t parameter2,uint32_t parameter3,int32_t parameter4)
+ * Signature : int64_t MathSys_Invoke12(uint32_t arg1,int32_t arg2,uint32_t arg3,int32_t arg4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "mathsys.h"
 
-int64_t MathSys_Invoke12(uint32_t parameter1,int32_t parameter2,uint32_t parameter3,int32_t parameter4)
+int64_t MathSys_Invoke12(uint32_t arg1,int32_t arg2,uint32_t arg3,int32_t arg4)
 {
-  if (parameter4 == 0 && parameter2 == 0) {
-    return (uint64_t)parameter1 * (uint64_t)parameter3;
+  if (arg4 == 0 && arg2 == 0) {
+    return (uint64_t)arg1 * (uint64_t)arg3;
   }
-  return ((uint64_t)(((uint64_t)((int32_t)((uint64_t)parameter1 * (uint64_t)parameter3 >> 0x20) +
-                  parameter2 * parameter3 + parameter1 * parameter4) << 32) | ((uint64_t)((int32_t)((uint64_t)parameter1 * (uint64_t)parameter3)) & 0xFFFFFFFFULL)));
+  return ((uint64_t)(((uint64_t)((int32_t)((uint64_t)arg1 * (uint64_t)arg3 >> 0x20) +
+                  arg2 * arg3 + arg1 * arg4) << 32) | ((uint64_t)((int32_t)((uint64_t)arg1 * (uint64_t)arg3)) & 0xFFFFFFFFULL)));
 }

@@ -3,7 +3,7 @@
  *
  * Name      : RenderMode_CreateMethod
  * Module    : render
- * Signature : void RenderMode_CreateMethod(uint32_t parameter1)
+ * Signature : void RenderMode_CreateMethod(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "render.h"
 
-void RenderMode_CreateMethod(uint32_t parameter1)
+void RenderMode_CreateMethod(uint32_t arg1)
 {
-  int32_t integerValue1;
-  char *codePointer2;
+  int32_t iVal1;
+  char *cPtr2;
 
-  integerValue1 = 0;
-  codePointer2 = &globalData_00a94a84;
+  iVal1 = 0;
+  cPtr2 = &globalData_00a94a84;
   do {
-    if (*codePointer2 == '\0') {
-      (&globalData_00a94a80)[integerValue1 * 2] = parameter1;
-      (&globalData_00a94a84)[integerValue1 * 8] = 1;
+    if (*cPtr2 == '\0') {
+      (&globalData_00a94a80)[iVal1 * 2] = arg1;
+      (&globalData_00a94a84)[iVal1 * 8] = 1;
       return;
     }
-    codePointer2 = codePointer2 + 8;
-    integerValue1 = integerValue1 + 1;
-  } while ((int32_t)codePointer2 < 0xa94e84);
-  Error_Show(string_RenderMode_Failed_to_create_new_00546ed4,parameter1);
+    cPtr2 = cPtr2 + 8;
+    iVal1 = iVal1 + 1;
+  } while ((int32_t)cPtr2 < 0xa94e84);
+  Error_Show(string_RenderMode_Failed_to_create_new_00546ed4,arg1);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

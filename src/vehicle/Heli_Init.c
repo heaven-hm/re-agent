@@ -17,12 +17,12 @@
 
 void Heli_Init(void)
 {
-  uint16_t unsignedValue1;
+  uint16_t uVal1;
 
   Unresolved_004A54A0();
   Vehicle_GetType();
-  unsignedValue1 = TaskType_New();
-  _globalData_0053be58 = ((uint32_t)(((uint64_t)(globalData_0053be58_2) << 16) | ((uint64_t)(unsignedValue1) & 0xFFFFULL)));
+  uVal1 = TaskType_New();
+  _globalData_0053be58 = ((uint32_t)(((uint64_t)(globalData_0053be58_2) << 16) | ((uint64_t)(uVal1) & 0xFFFFULL)));
   QTask_RemoveEventCallback();
   QTask_TriggerEvent();
   QTask_TriggerEvent();

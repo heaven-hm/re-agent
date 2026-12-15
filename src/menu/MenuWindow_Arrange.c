@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_Arrange
  * Module    : menu
- * Signature : void MenuWindow_Arrange(int32_t parameter1)
+ * Signature : void MenuWindow_Arrange(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,139 +15,139 @@
  */
 #include "menu.h"
 
-void MenuWindow_Arrange(int32_t parameter1)
+void MenuWindow_Arrange(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t *pointerValue5;
-  int32_t integerValue6;
+  uint32_t uVal1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t *ptrVal5;
+  int32_t iVal6;
   char acStack_24 [4];
-  int32_t stackIntegerValue_20;
-  int32_t stackIntegerValue_1c;
-  uint8_t stackUnsignedValue_18;
-  uint8_t stackUnsignedValue_17;
-  int32_t stackIntegerValue_14;
-  int32_t stackIntegerValue_10;
-  int32_t stackIntegerValue_c;
-  int32_t stackIntegerValue_8;
-  int32_t stackIntegerValue_4;
+  int32_t stackI_20;
+  int32_t stackI_1c;
+  uint8_t stackU_18;
+  uint8_t stackU_17;
+  int32_t stackI_14;
+  int32_t stackI_10;
+  int32_t stackI_c;
+  int32_t stackI_8;
+  int32_t stackI_4;
 
-  integerValue6 = parameter1;
-  stackUnsignedValue_18 = 0;
-  stackUnsignedValue_17 = 0;
-  stackIntegerValue_4 = parameter1;
-  if (*(int32_t *)(parameter1 + 0x38) == 0) goto switchTable_0042455a_default;
-  integerValue3 = 0;
-  pointerValue5 = (int32_t *)(-(uint32_t)(**(int32_t **)(parameter1 + 8) != 0) & (uint32_t)*(int32_t **)(parameter1 + 8));
-  integerValue4 = 0;
-  parameter1 = 0;
-  stackIntegerValue_4 = integerValue6;
-  while (pointerValue5 != (int32_t *)0x0) {
+  iVal6 = arg1;
+  stackU_18 = 0;
+  stackU_17 = 0;
+  stackI_4 = arg1;
+  if (*(int32_t *)(arg1 + 0x38) == 0) goto switchTable_0042455a_default;
+  iVal3 = 0;
+  ptrVal5 = (int32_t *)(-(uint32_t)(**(int32_t **)(arg1 + 8) != 0) & (uint32_t)*(int32_t **)(arg1 + 8));
+  iVal4 = 0;
+  arg1 = 0;
+  stackI_4 = iVal6;
+  while (ptrVal5 != (int32_t *)0x0) {
     acStack_24[0] = '\0';
     if (((CodePointer *)(&globalData_00a96ae0)
-                 [(_globalData_0053b920 >> 8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(pointerValue5 + 7)] !=
+                 [(_globalData_0053b920 >> 8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(ptrVal5 + 7)] !=
          (CodePointer *)0x0) &&
        ((*(CodePointer *)(&globalData_00a96ae0)
-                  [(_globalData_0053b920 >> 8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(pointerValue5 + 7)])
-                  (pointerValue5,acStack_24), acStack_24[0] != '\0')) {
-      parameter1 = parameter1 + stackIntegerValue_1c;
-      integerValue3 = integerValue3 + stackIntegerValue_20;
-      integerValue4 = integerValue4 + 1;
+                  [(_globalData_0053b920 >> 8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(ptrVal5 + 7)])
+                  (ptrVal5,acStack_24), acStack_24[0] != '\0')) {
+      arg1 = arg1 + stackI_1c;
+      iVal3 = iVal3 + stackI_20;
+      iVal4 = iVal4 + 1;
     }
-    pointerValue5 = (int32_t *)*pointerValue5;
-    if ((pointerValue5 == (int32_t *)0x0) || (*pointerValue5 == 0)) break;
+    ptrVal5 = (int32_t *)*ptrVal5;
+    if ((ptrVal5 == (int32_t *)0x0) || (*ptrVal5 == 0)) break;
   }
-  switch(*(uint32_t *)(integerValue6 + 0x38)) {
+  switch(*(uint32_t *)(iVal6 + 0x38)) {
   case 1:
-    stackIntegerValue_8 = *(int32_t *)(integerValue6 + 0x34);
-    stackIntegerValue_10 = *(int32_t *)(integerValue6 + 0x24) + stackIntegerValue_8;
-    stackUnsignedValue_17 = 1;
+    stackI_8 = *(int32_t *)(iVal6 + 0x34);
+    stackI_10 = *(int32_t *)(iVal6 + 0x24) + stackI_8;
+    stackU_17 = 1;
     break;
   case 2:
-    stackUnsignedValue_17 = 1;
-    stackIntegerValue_8 = (*(int32_t *)(integerValue6 + 0x2c) - parameter1) / (integerValue4 + 1);
-    stackIntegerValue_10 = *(int32_t *)(integerValue6 + 0x24) + stackIntegerValue_8;
+    stackU_17 = 1;
+    stackI_8 = (*(int32_t *)(iVal6 + 0x2c) - arg1) / (iVal4 + 1);
+    stackI_10 = *(int32_t *)(iVal6 + 0x24) + stackI_8;
     break;
   case 3:
-    stackIntegerValue_8 = *(int32_t *)(integerValue6 + 0x34);
-    stackUnsignedValue_17 = 1;
-    stackIntegerValue_10 = ((*(int32_t *)(integerValue6 + 0x2c) - stackIntegerValue_8 * integerValue4) + *(int32_t *)(integerValue6 + 0x24)) - parameter1;
+    stackI_8 = *(int32_t *)(iVal6 + 0x34);
+    stackU_17 = 1;
+    stackI_10 = ((*(int32_t *)(iVal6 + 0x2c) - stackI_8 * iVal4) + *(int32_t *)(iVal6 + 0x24)) - arg1;
     break;
   case 4:
-    stackIntegerValue_c = *(int32_t *)(integerValue6 + 0x30);
-    stackIntegerValue_14 = *(int32_t *)(integerValue6 + 0x20) + stackIntegerValue_c;
+    stackI_c = *(int32_t *)(iVal6 + 0x30);
+    stackI_14 = *(int32_t *)(iVal6 + 0x20) + stackI_c;
     goto label_00424665;
   case 5:
-    stackIntegerValue_c = (*(int32_t *)(integerValue6 + 0x28) - integerValue3) / (integerValue4 + 1);
-    stackIntegerValue_14 = *(int32_t *)(integerValue6 + 0x20) + stackIntegerValue_c;
+    stackI_c = (*(int32_t *)(iVal6 + 0x28) - iVal3) / (iVal4 + 1);
+    stackI_14 = *(int32_t *)(iVal6 + 0x20) + stackI_c;
     goto label_00424665;
   case 6:
-    stackIntegerValue_c = *(int32_t *)(integerValue6 + 0x30);
-    stackIntegerValue_14 = ((*(int32_t *)(integerValue6 + 0x28) - stackIntegerValue_c * integerValue4) + *(int32_t *)(integerValue6 + 0x20)) - integerValue3;
+    stackI_c = *(int32_t *)(iVal6 + 0x30);
+    stackI_14 = ((*(int32_t *)(iVal6 + 0x28) - stackI_c * iVal4) + *(int32_t *)(iVal6 + 0x20)) - iVal3;
     goto label_00424665;
   case 7:
-    stackIntegerValue_10 = *(int32_t *)(integerValue6 + 0x24) + *(int32_t *)(integerValue6 + 0x34);
-    integerValue4 = integerValue4 + -1;
-    if (integerValue4 < 1) {
-      integerValue4 = 1;
+    stackI_10 = *(int32_t *)(iVal6 + 0x24) + *(int32_t *)(iVal6 + 0x34);
+    iVal4 = iVal4 + -1;
+    if (iVal4 < 1) {
+      iVal4 = 1;
     }
-    stackUnsignedValue_17 = 1;
-    stackIntegerValue_8 = ((*(int32_t *)(integerValue6 + 0x2c) + *(int32_t *)(integerValue6 + 0x34) * -2) - parameter1) / integerValue4;
+    stackU_17 = 1;
+    stackI_8 = ((*(int32_t *)(iVal6 + 0x2c) + *(int32_t *)(iVal6 + 0x34) * -2) - arg1) / iVal4;
     break;
   case 8:
-    integerValue4 = integerValue4 + -1;
-    stackIntegerValue_14 = *(int32_t *)(integerValue6 + 0x20) + *(int32_t *)(integerValue6 + 0x30);
-    if (integerValue4 < 1) {
-      integerValue4 = 1;
+    iVal4 = iVal4 + -1;
+    stackI_14 = *(int32_t *)(iVal6 + 0x20) + *(int32_t *)(iVal6 + 0x30);
+    if (iVal4 < 1) {
+      iVal4 = 1;
     }
-    stackIntegerValue_c = ((*(int32_t *)(integerValue6 + 0x28) + *(int32_t *)(integerValue6 + 0x30) * -2) - integerValue3) / integerValue4;
+    stackI_c = ((*(int32_t *)(iVal6 + 0x28) + *(int32_t *)(iVal6 + 0x30) * -2) - iVal3) / iVal4;
 label_00424665:
-    stackUnsignedValue_18 = 1;
+    stackU_18 = 1;
   }
 switchTable_0042455a_default:
-  unsignedPointer2 = *(uint32_t **)(integerValue6 + 8);
-  if ((*unsignedPointer2 != 0) && (unsignedPointer2 != (uint32_t *)0x0)) {
+  uPtr2 = *(uint32_t **)(iVal6 + 8);
+  if ((*uPtr2 != 0) && (uPtr2 != (uint32_t *)0x0)) {
     do {
-      pointerValue5 = (int32_t *)*unsignedPointer2;
-      if (pointerValue5 == (int32_t *)0x0) {
-        unsignedValue1 = 0;
+      ptrVal5 = (int32_t *)*uPtr2;
+      if (ptrVal5 == (int32_t *)0x0) {
+        uVal1 = 0;
       }
       else {
-        unsignedValue1 = -(uint32_t)(*pointerValue5 != 0) & (uint32_t)pointerValue5;
+        uVal1 = -(uint32_t)(*ptrVal5 != 0) & (uint32_t)ptrVal5;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue1;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal1;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if ((CodePointer *)(&globalData_00a96ae0)[(_globalData_0053b920 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer2[7]] !=
+      if ((CodePointer *)(&globalData_00a96ae0)[(_globalData_0053b920 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr2[7]] !=
           (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[(_globalData_0053b920 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer2[7]])
-                  (unsignedPointer2,&stackUnsignedValue_18);
+        (*(CodePointer *)(&globalData_00a96ae0)[(_globalData_0053b920 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr2[7]])
+                  (uPtr2,&stackU_18);
       }
-      unsignedPointer2 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      uPtr2 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (unsignedPointer2 != (uint32_t *)0x0);
+    } while (uPtr2 != (uint32_t *)0x0);
   }
-  unsignedPointer2 = *(uint32_t **)(integerValue6 + 8);
-  if ((*unsignedPointer2 != 0) && (unsignedPointer2 != (uint32_t *)0x0)) {
-    integerValue6 = globalData_0053b910;
+  uPtr2 = *(uint32_t **)(iVal6 + 8);
+  if ((*uPtr2 != 0) && (uPtr2 != (uint32_t *)0x0)) {
+    iVal6 = globalData_0053b910;
     do {
-      pointerValue5 = (int32_t *)*unsignedPointer2;
-      if (pointerValue5 == (int32_t *)0x0) {
-        unsignedValue1 = 0;
+      ptrVal5 = (int32_t *)*uPtr2;
+      if (ptrVal5 == (int32_t *)0x0) {
+        uVal1 = 0;
       }
       else {
-        unsignedValue1 = -(uint32_t)(*pointerValue5 != 0) & (uint32_t)pointerValue5;
+        uVal1 = -(uint32_t)(*ptrVal5 != 0) & (uint32_t)ptrVal5;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue1;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal1;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)(uint16_t)unsignedPointer2[7] + integerValue6 * 0x180] != (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)(uint16_t)unsignedPointer2[7] + integerValue6 * 0x180])(unsignedPointer2);
-        integerValue6 = globalData_0053b910;
+      if ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)(uint16_t)uPtr2[7] + iVal6 * 0x180] != (CodePointer *)0x0) {
+        (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)(uint16_t)uPtr2[7] + iVal6 * 0x180])(uPtr2);
+        iVal6 = globalData_0053b910;
       }
-      unsignedPointer2 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      uPtr2 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (unsignedPointer2 != (uint32_t *)0x0);
+    } while (uPtr2 != (uint32_t *)0x0);
   }
   return;
 }

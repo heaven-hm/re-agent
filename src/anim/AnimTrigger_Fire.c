@@ -3,7 +3,7 @@
  *
  * Name      : AnimTrigger_Fire
  * Module    : anim
- * Signature : void AnimTrigger_Fire(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void AnimTrigger_Fire(int32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "anim.h"
 
-void AnimTrigger_Fire(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+void AnimTrigger_Fire(int32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  uint32_t localValue_c;
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  uint32_t local_c;
+  uint32_t local_8;
+  uint32_t local_4;
 
-  integerValue1 = 0;
+  iVal1 = 0;
   if (0 < globalData_00a5ef84) {
-    pointerValue2 = &globalData_00a5ec80;
-    while (*pointerValue2 != parameter1) {
-      integerValue1 = integerValue1 + 1;
-      pointerValue2 = pointerValue2 + 3;
-      if (globalData_00a5ef84 <= integerValue1) {
+    ptrVal2 = &globalData_00a5ec80;
+    while (*ptrVal2 != arg1) {
+      iVal1 = iVal1 + 1;
+      ptrVal2 = ptrVal2 + 3;
+      if (globalData_00a5ef84 <= iVal1) {
         return;
       }
     }
-    localValue_c = parameter2;
-    localValue_8 = (&globalData_00a5ec88)[integerValue1 * 3];
-    localValue_4 = parameter3;
+    local_c = arg2;
+    local_8 = (&globalData_00a5ec88)[iVal1 * 3];
+    local_4 = arg3;
     (*(CodePointer *)(&globalData_00a96ae0)
-              [(uint32_t)*(uint16_t *)(&globalData_00a5ec84 + integerValue1 * 0xc) + (_globalData_0054db80 & 0xff) * 0x180])
-              (0,&localValue_c);
+              [(uint32_t)*(uint16_t *)(&globalData_00a5ec84 + iVal1 * 0xc) + (_globalData_0054db80 & 0xff) * 0x180])
+              (0,&local_c);
   }
   return;
 }

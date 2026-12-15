@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AD225
  * Module    : unknown
- * Signature : BOOL Unresolved_004AD225(DWORD parameter1,LPCSTR parameter2,int32_t parameter3,LPWORD parameter4,UINT parameter5, LCID parameter6,int32_t parameter7)
+ * Signature : BOOL Unresolved_004AD225(DWORD arg1,LPCSTR arg2,int32_t arg3,LPWORD arg4,UINT arg5, LCID arg6,int32_t arg7)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,72 +15,72 @@
  */
 #include "unknown.h"
 
-BOOL Unresolved_004AD225(DWORD parameter1,LPCSTR parameter2,int32_t parameter3,LPWORD parameter4,UINT parameter5, LCID parameter6,int32_t parameter7)
+BOOL Unresolved_004AD225(DWORD arg1,LPCSTR arg2,int32_t arg3,LPWORD arg4,UINT arg5, LCID arg6,int32_t arg7)
 {
   WCHAR *pWVar1;
   BOOL BVar2;
-  int32_t integerValue3;
+  int32_t iVal3;
   uint8_t uStack00000000;
   WCHAR aWStack_2a [5];
-  WORD localValue_20 [2];
-  uint8_t *localValue_1c;
-  void *localValue_14;
-  uint32_t stackUnsignedValue_10;
-  uint8_t *stackUnsignedPointer_c;
-  uint32_t localValue_8;
+  WORD local_20 [2];
+  uint8_t *local_1c;
+  void *local_14;
+  uint32_t stackU_10;
+  uint8_t *stackUPtr_c;
+  uint32_t local_8;
 
-  localValue_8 = 0xffffffff;
-  stackUnsignedPointer_c = &globalData_00534868;
-  stackUnsignedValue_10 = 0x4a67ec;
-  localValue_14 = ExceptionList;
-  localValue_1c = (uint8_t *)(aWStack_2a + -7);
-  ExceptionList = &localValue_14;
+  local_8 = 0xffffffff;
+  stackUPtr_c = &globalData_00534868;
+  stackU_10 = 0x4a67ec;
+  local_14 = ExceptionList;
+  local_1c = (uint8_t *)(aWStack_2a + -7);
+  ExceptionList = &local_14;
   pWVar1 = aWStack_2a + -7;
   if (globalData_00936248 == 0) {
-    integerValue3 = 1;
-    ExceptionList = &localValue_14;
-    BVar2 = GetStringTypeW(1,L"",1,localValue_20);
+    iVal3 = 1;
+    ExceptionList = &local_14;
+    BVar2 = GetStringTypeW(1,L"",1,local_20);
     if (BVar2 == 0) {
-      BVar2 = GetStringTypeA(0,1,"",1,localValue_20);
+      BVar2 = GetStringTypeA(0,1,"",1,local_20);
       if (BVar2 == 0) {
-        ExceptionList = localValue_14;
+        ExceptionList = local_14;
         return 0;
       }
-      integerValue3 = 2;
+      iVal3 = 2;
     }
-    globalData_00936248 = integerValue3;
-    pWVar1 = (WCHAR *)localValue_1c;
+    globalData_00936248 = iVal3;
+    pWVar1 = (WCHAR *)local_1c;
   }
-  localValue_1c = (uint8_t *)pWVar1;
+  local_1c = (uint8_t *)pWVar1;
   if (globalData_00936248 == 2) {
-    if (parameter6 == 0) {
-      parameter6 = globalData_009361e4;
+    if (arg6 == 0) {
+      arg6 = globalData_009361e4;
     }
-    BVar2 = GetStringTypeA(parameter6,parameter1,parameter2,parameter3,parameter4);
-    ExceptionList = localValue_14;
+    BVar2 = GetStringTypeA(arg6,arg1,arg2,arg3,arg4);
+    ExceptionList = local_14;
     return BVar2;
   }
   if (globalData_00936248 == 1) {
-    if (parameter5 == 0) {
-      parameter5 = globalData_009361f4;
+    if (arg5 == 0) {
+      arg5 = globalData_009361f4;
     }
-    integerValue3 = MultiByteToWideChar(parameter5,(-(uint32_t)(parameter7 != 0) & 8) + 1,parameter2,parameter3,(LPWSTR)0x0,
+    iVal3 = MultiByteToWideChar(arg5,(-(uint32_t)(arg7 != 0) & 8) + 1,arg2,arg3,(LPWSTR)0x0,
                                 0);
-    if (integerValue3 != 0) {
-      localValue_8 = 0;
+    if (iVal3 != 0) {
+      local_8 = 0;
       Unresolved_004A54A0();
-      localValue_1c = (uint8_t *)(aWStack_2a + -7);
-      Unresolved_004ACD10(aWStack_2a + -7,0,integerValue3 * 2);
-      localValue_8 = 0xffffffff;
+      local_1c = (uint8_t *)(aWStack_2a + -7);
+      Unresolved_004ACD10(aWStack_2a + -7,0,iVal3 * 2);
+      local_8 = 0xffffffff;
       if ((&uStack00000000 != (uint8_t *)0x38) &&
-         (integerValue3 = MultiByteToWideChar(parameter5,1,parameter2,parameter3,aWStack_2a + -7,integerValue3), integerValue3 != 0))
+         (iVal3 = MultiByteToWideChar(arg5,1,arg2,arg3,aWStack_2a + -7,iVal3), iVal3 != 0))
       {
-        BVar2 = GetStringTypeW(parameter1,aWStack_2a + -7,integerValue3,parameter4);
-        ExceptionList = localValue_14;
+        BVar2 = GetStringTypeW(arg1,aWStack_2a + -7,iVal3,arg4);
+        ExceptionList = local_14;
         return BVar2;
       }
     }
   }
-  ExceptionList = localValue_14;
+  ExceptionList = local_14;
   return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Console_VPrint
  * Module    : core
- * Signature : void Console_VPrint(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void Console_VPrint(uint32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void Console_VPrint(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+void Console_VPrint(uint32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  String_VFormat(&globalData_00a5ea78,parameter2,parameter3);
-  TextWin_Print(parameter1,&globalData_00a5ea78);
+  String_VFormat(&globalData_00a5ea78,arg2,arg3);
+  TextWin_Print(arg1,&globalData_00a5ea78);
   return;
 }

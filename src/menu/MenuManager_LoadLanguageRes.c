@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_LoadLanguageRes
  * Module    : menu
- * Signature : void MenuManager_LoadLanguageRes(int32_t parameter1,uint32_t parameter2)
+ * Signature : void MenuManager_LoadLanguageRes(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "menu.h"
 
-void MenuManager_LoadLanguageRes(int32_t parameter1,uint32_t parameter2)
+void MenuManager_LoadLanguageRes(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint8_t localValue_100 [256];
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint8_t local_100 [256];
 
-  integerValue3 = 0;
-  integerValue1 = Config_GetLanguageCount();
-  if (0 < integerValue1) {
+  iVal3 = 0;
+  iVal1 = Config_GetLanguageCount();
+  if (0 < iVal1) {
     do {
-      unsignedValue2 = Config_GetLanguageName(integerValue3);
-      Game_DataSymbolLoad(localValue_100,string_LOCAL_language_s_s_00539a4c,unsignedValue2,parameter2);
-      unsignedValue2 = Resource_Load(localValue_100,0);
-      *(uint32_t *)(parameter1 + 0x1dc + *(int32_t *)(parameter1 + 0x25c) * 4) = unsignedValue2;
-      integerValue3 = integerValue3 + 1;
-      *(int32_t *)(parameter1 + 0x25c) = *(int32_t *)(parameter1 + 0x25c) + 1;
-      integerValue1 = Config_GetLanguageCount();
-    } while (integerValue3 < integerValue1);
+      uVal2 = Config_GetLanguageName(iVal3);
+      Game_DataSymbolLoad(local_100,string_LOCAL_language_s_s_00539a4c,uVal2,arg2);
+      uVal2 = Resource_Load(local_100,0);
+      *(uint32_t *)(arg1 + 0x1dc + *(int32_t *)(arg1 + 0x25c) * 4) = uVal2;
+      iVal3 = iVal3 + 1;
+      *(int32_t *)(arg1 + 0x25c) = *(int32_t *)(arg1 + 0x25c) + 1;
+      iVal1 = Config_GetLanguageCount();
+    } while (iVal3 < iVal1);
   }
   return;
 }

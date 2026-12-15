@@ -17,15 +17,16 @@
 
 void Flow_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_New(&globalData_00536274,0x54,unsignedValue1);
-  globalData_00567c7c = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,QTask_ProcessLOCALconfigqsc);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00567c7c) & 0xFFFFULL))),1,Flow_RunHandler);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00567c7c) & 0xFFFFULL))),2,Flow_DeleteHandler);
+  uVal1 = Task_GetRootType(0,0);
+  uVal1 = TaskType_New(&globalData_00536274,0x54,uVal1);
+  globalData_00567c7c = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,0,QTask_ProcessLOCALconfigqsc);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00567c7c) & 0xFFFFULL))),1,Flow_RunHandler);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00567c7c) & 0xFFFFULL))),2,Flow_DeleteHandler);
   Script_RegisterConstant(string_FLOW_EVENT_QUIT_00536264,1);
   Script_RegisterConstant(string_FLOW_EVENT_INTRO_00536250,2);
   Script_RegisterConstant(string_FLOW_EVENT_MAINMENU_0053623c,3);

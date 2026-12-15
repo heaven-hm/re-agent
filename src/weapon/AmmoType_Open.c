@@ -3,7 +3,7 @@
  *
  * Name      : AmmoType_Open
  * Module    : weapon
- * Signature : void AmmoType_Open(uint32_t *parameter1)
+ * Signature : void AmmoType_Open(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "weapon.h"
 
-void AmmoType_Open(uint32_t *parameter1)
+void AmmoType_Open(uint32_t *arg1)
 {
-  int32_t integerValue1;
-  uint8_t stackArray_100 [256];
+  int32_t iVal1;
+  uint8_t stackArr_100 [256];
 
-  if (*(char *)(parameter1 + 2) != '\0') {
-    Game_DataSymbolLoad(stackArray_100,string_s_s_005391e4,*parameter1,string_ammo_qsc_005408c4);
-    integerValue1 = Script_Load(stackArray_100);
-    if (integerValue1 == 0) {
+  if (*(char *)(arg1 + 2) != '\0') {
+    Game_DataSymbolLoad(stackArr_100,string_s_s_005391e4,*arg1,string_ammo_qsc_005408c4);
+    iVal1 = Script_Load(stackArr_100);
+    if (iVal1 == 0) {
       Error_Show(string_AmmoType_Open_Couldn_t_load_s_00540898,string_ammo_qsc_005408c4);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    Script_Run(integerValue1);
-    Script_Free(integerValue1);
+    Script_Run(iVal1);
+    Script_Free(iVal1);
   }
   return;
 }

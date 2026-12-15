@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_SetFrame
  * Module    : render
- * Signature : void Sprite_SetFrame(int32_t parameter1,int32_t parameter2,int32_t parameter3,uint16_t parameter4,uint16_t parameter5, uint16_t parameter6,uint16_t parameter7,uint16_t parameter8,uint32_t parameter9, uint32_t parameter10,uint32_t parameter11,uint32_t parameter12,uint32_t parameter13)
+ * Signature : void Sprite_SetFrame(int32_t arg1,int32_t arg2,int32_t arg3,uint16_t arg4,uint16_t arg5, uint16_t arg6,uint16_t arg7,uint16_t arg8,uint32_t arg9, uint32_t arg10,uint32_t arg11,uint32_t arg12,uint32_t arg13)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "render.h"
 
-void Sprite_SetFrame(int32_t parameter1,int32_t parameter2,int32_t parameter3,uint16_t parameter4,uint16_t parameter5, uint16_t parameter6,uint16_t parameter7,uint16_t parameter8,uint32_t parameter9, uint32_t parameter10,uint32_t parameter11,uint32_t parameter12,uint32_t parameter13)
+void Sprite_SetFrame(int32_t arg1,int32_t arg2,int32_t arg3,uint16_t arg4,uint16_t arg5, uint16_t arg6,uint16_t arg7,uint16_t arg8,uint32_t arg9, uint32_t arg10,uint32_t arg11,uint32_t arg12,uint32_t arg13)
 {
-  parameter2 = parameter2 * 0x24;
-  *(uint16_t *)(*(int32_t *)(parameter1 + 8) + 8 + parameter2) = parameter6;
-  *(uint16_t *)(*(int32_t *)(parameter1 + 8) + 10 + parameter2) = parameter7;
-  *(uint16_t *)(*(int32_t *)(parameter1 + 8) + 0xc + parameter2) = parameter4;
-  *(uint16_t *)(*(int32_t *)(parameter1 + 8) + 0xe + parameter2) = parameter5;
-  *(uint16_t *)(*(int32_t *)(parameter1 + 8) + 0x10 + parameter2) = parameter8;
-  *(uint32_t *)(*(int32_t *)(parameter1 + 8) + 4 + parameter2) = parameter9;
-  *(int32_t *)(*(int32_t *)(parameter1 + 8) + parameter2) = *(int32_t *)(parameter1 + 4) + parameter3 * 0x24;
-  *(uint32_t *)(*(int32_t *)(parameter1 + 8) + 0x14 + parameter2) = parameter10;
-  *(uint32_t *)(*(int32_t *)(parameter1 + 8) + 0x18 + parameter2) = parameter11;
-  *(uint32_t *)(*(int32_t *)(parameter1 + 8) + 0x1c + parameter2) = parameter12;
-  *(uint32_t *)(*(int32_t *)(parameter1 + 8) + 0x20 + parameter2) = parameter13;
+  arg2 = arg2 * 0x24;
+  *(uint16_t *)(*(int32_t *)(arg1 + 8) + 8 + arg2) = arg6;
+  *(uint16_t *)(*(int32_t *)(arg1 + 8) + 10 + arg2) = arg7;
+  *(uint16_t *)(*(int32_t *)(arg1 + 8) + 0xc + arg2) = arg4;
+  *(uint16_t *)(*(int32_t *)(arg1 + 8) + 0xe + arg2) = arg5;
+  *(uint16_t *)(*(int32_t *)(arg1 + 8) + 0x10 + arg2) = arg8;
+  *(uint32_t *)(*(int32_t *)(arg1 + 8) + 4 + arg2) = arg9;
+  *(int32_t *)(*(int32_t *)(arg1 + 8) + arg2) = *(int32_t *)(arg1 + 4) + arg3 * 0x24;
+  *(uint32_t *)(*(int32_t *)(arg1 + 8) + 0x14 + arg2) = arg10;
+  *(uint32_t *)(*(int32_t *)(arg1 + 8) + 0x18 + arg2) = arg11;
+  *(uint32_t *)(*(int32_t *)(arg1 + 8) + 0x1c + arg2) = arg12;
+  *(uint32_t *)(*(int32_t *)(arg1 + 8) + 0x20 + arg2) = arg13;
   return;
 }

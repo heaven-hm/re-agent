@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ClearNodes
  * Module    : graph
- * Signature : void Graph_ClearNodes(int32_t parameter1,int32_t parameter2)
+ * Signature : void Graph_ClearNodes(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "graph.h"
 
-void Graph_ClearNodes(int32_t parameter1,int32_t parameter2)
+void Graph_ClearNodes(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  if ((*(int32_t *)(parameter1 + 0x6c) != 0) && (integerValue1 = Graph_GetNodeSize(parameter1), 0 < parameter2)
+  if ((*(int32_t *)(arg1 + 0x6c) != 0) && (iVal1 = Graph_GetNodeSize(arg1), 0 < arg2)
      ) {
-    integerValue2 = 0;
+    iVal2 = 0;
     do {
-      *(uint32_t *)(integerValue2 + *(int32_t *)(parameter1 + 0x6c)) = 0xffffffff;
-      integerValue2 = integerValue2 + integerValue1;
-      parameter2 = parameter2 + -1;
-    } while (parameter2 != 0);
+      *(uint32_t *)(iVal2 + *(int32_t *)(arg1 + 0x6c)) = 0xffffffff;
+      iVal2 = iVal2 + iVal1;
+      arg2 = arg2 + -1;
+    } while (arg2 != 0);
   }
   return;
 }

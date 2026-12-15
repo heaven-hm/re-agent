@@ -3,7 +3,7 @@
  *
  * Name      : Ladder_Use
  * Module    : ladder
- * Signature : void Ladder_Use(int32_t parameter1,int32_t *parameter2)
+ * Signature : void Ladder_Use(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,71 +15,71 @@
  */
 #include "ladder.h"
 
-void Ladder_Use(int32_t parameter1,int32_t *parameter2)
+void Ladder_Use(int32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  double doubleValue2;
-  double doubleValue3;
-  double doubleValue4;
-  char characterValue5;
-  long double floatValue6;
-  float localValue_50;
-  float localValue_4c;
-  float localValue_48;
-  int32_t localValue_44;
-  int32_t localValue_40;
-  int32_t localValue_3c;
-  double localValue_38;
-  double localValue_30;
-  double localValue_28;
-  uint8_t localValue_20 [16];
-  double localValue_10;
+  int32_t iVal1;
+  double dVal2;
+  double dVal3;
+  double dVal4;
+  char cVal5;
+  long double fVal6;
+  float local_50;
+  float local_4c;
+  float local_48;
+  int32_t local_44;
+  int32_t local_40;
+  int32_t local_3c;
+  double local_38;
+  double local_30;
+  double local_28;
+  uint8_t local_20 [16];
+  double local_10;
 
-  doubleValue2 = *(double *)(parameter2 + 2) - *(double *)(parameter1 + 0x20);
-  doubleValue4 = *(double *)(parameter2 + 4) - *(double *)(parameter1 + 0x28);
-  doubleValue3 = *(double *)(parameter2 + 6) - *(double *)(parameter1 + 0x30);
-  integerValue1 = *parameter2;
-  localValue_38 = (double)*(float *)(parameter1 + 0x70) * doubleValue2 +
-             (double)*(float *)(parameter1 + 0x7c) * doubleValue4 + (double)*(float *)(parameter1 + 0x88) * doubleValue3
+  dVal2 = *(double *)(arg2 + 2) - *(double *)(arg1 + 0x20);
+  dVal4 = *(double *)(arg2 + 4) - *(double *)(arg1 + 0x28);
+  dVal3 = *(double *)(arg2 + 6) - *(double *)(arg1 + 0x30);
+  iVal1 = *arg2;
+  local_38 = (double)*(float *)(arg1 + 0x70) * dVal2 +
+             (double)*(float *)(arg1 + 0x7c) * dVal4 + (double)*(float *)(arg1 + 0x88) * dVal3
   ;
-  doubleValue2 = (double)*(float *)(parameter1 + 0x80) * doubleValue4 +
-          (double)*(float *)(parameter1 + 0x74) * doubleValue2 + (double)*(float *)(parameter1 + 0x8c) * doubleValue3;
-  doubleValue3 = doubleValue2;
-  if (doubleValue2 < 0.0) {
-    doubleValue3 = -doubleValue2;
+  dVal2 = (double)*(float *)(arg1 + 0x80) * dVal4 +
+          (double)*(float *)(arg1 + 0x74) * dVal2 + (double)*(float *)(arg1 + 0x8c) * dVal3;
+  dVal3 = dVal2;
+  if (dVal2 < 0.0) {
+    dVal3 = -dVal2;
   }
-  if (((doubleValue3 < *(double *)(parameter2 + 0x1e)) && (-2867.2 < localValue_38)) && (localValue_38 < 2867.2)) {
-    localValue_44 = parameter2[9];
-    localValue_40 = parameter2[0xc];
-    localValue_3c = parameter2[0xf];
-    localValue_50 = *(float *)(parameter1 + 0x74);
-    localValue_4c = *(float *)(parameter1 + 0x80);
-    localValue_48 = *(float *)(parameter1 + 0x8c);
-    if (0.0 < doubleValue2) {
-      localValue_50 = -localValue_50;
-      localValue_4c = -localValue_4c;
-      localValue_48 = -localValue_48;
+  if (((dVal3 < *(double *)(arg2 + 0x1e)) && (-2867.2 < local_38)) && (local_38 < 2867.2)) {
+    local_44 = arg2[9];
+    local_40 = arg2[0xc];
+    local_3c = arg2[0xf];
+    local_50 = *(float *)(arg1 + 0x74);
+    local_4c = *(float *)(arg1 + 0x80);
+    local_48 = *(float *)(arg1 + 0x8c);
+    if (0.0 < dVal2) {
+      local_50 = -local_50;
+      local_4c = -local_4c;
+      local_48 = -local_48;
     }
-    floatValue6 = (long double)Vec3_Angle(&localValue_44,&localValue_50);
-    Model_GetPoint(localValue_20,parameter1,1);
-    if ((((float)floatValue6 < 0.7853982) &&
-        (*(double *)(parameter2 + 6) < localValue_10 + *(double *)(parameter1 + 0x30))) &&
-       (*(double *)(parameter1 + 0x30) < *(double *)(parameter2 + 6))) {
-      parameter2[0x20] = parameter1;
-      parameter2[0x1c] = 0;
-      parameter2[0x1d] = 0;
-      *(uint8_t *)(integerValue1 + 0xd7b) = 0;
+    fVal6 = (long double)Vec3_Angle(&local_44,&local_50);
+    Model_GetPoint(local_20,arg1,1);
+    if ((((float)fVal6 < 0.7853982) &&
+        (*(double *)(arg2 + 6) < local_10 + *(double *)(arg1 + 0x30))) &&
+       (*(double *)(arg1 + 0x30) < *(double *)(arg2 + 6))) {
+      arg2[0x20] = arg1;
+      arg2[0x1c] = 0;
+      arg2[0x1d] = 0;
+      *(uint8_t *)(iVal1 + 0xd7b) = 0;
     }
   }
-  Model_GetPoint(&localValue_38,parameter1,1);
-  localValue_38 = localValue_38 + *(double *)(parameter1 + 0x20);
-  localValue_30 = localValue_30 + *(double *)(parameter1 + 0x28);
-  localValue_28 = localValue_28 + *(double *)(parameter1 + 0x30);
-  if (((double)*(float *)(parameter1 + 0x80) * (*(double *)(parameter2 + 4) - localValue_30) +
-       (double)*(float *)(parameter1 + 0x74) * (*(double *)(parameter2 + 2) - localValue_38) +
-       (double)*(float *)(parameter1 + 0x8c) * (*(double *)(parameter2 + 6) - localValue_28) < 0.0) &&
-     (characterValue5 = UseQuery_Consider(parameter2,parameter1,&localValue_38), characterValue5 != '\0')) {
-    *(uint8_t *)(integerValue1 + 0xd7b) = 1;
+  Model_GetPoint(&local_38,arg1,1);
+  local_38 = local_38 + *(double *)(arg1 + 0x20);
+  local_30 = local_30 + *(double *)(arg1 + 0x28);
+  local_28 = local_28 + *(double *)(arg1 + 0x30);
+  if (((double)*(float *)(arg1 + 0x80) * (*(double *)(arg2 + 4) - local_30) +
+       (double)*(float *)(arg1 + 0x74) * (*(double *)(arg2 + 2) - local_38) +
+       (double)*(float *)(arg1 + 0x8c) * (*(double *)(arg2 + 6) - local_28) < 0.0) &&
+     (cVal5 = UseQuery_Consider(arg2,arg1,&local_38), cVal5 != '\0')) {
+    *(uint8_t *)(iVal1 + 0xd7b) = 1;
   }
   return;
 }

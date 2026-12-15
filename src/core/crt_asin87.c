@@ -17,9 +17,9 @@
 
 void crt_asin87(void)
 {
-  long double inputRegister;
+  long double inST0;
 
-  Unresolved_004A9D28((double)inputRegister);
+  Unresolved_004A9D28((double)inST0);
   crt_asin87_core();
   return;
 }

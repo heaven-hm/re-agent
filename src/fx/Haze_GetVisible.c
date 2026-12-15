@@ -3,7 +3,7 @@
  *
  * Name      : Haze_GetVisible
  * Module    : fx
- * Signature : void Haze_GetVisible(uint32_t *parameter1,int32_t *parameter2)
+ * Signature : void Haze_GetVisible(uint32_t *arg1,int32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "fx.h"
 
-void Haze_GetVisible(uint32_t *parameter1,int32_t *parameter2)
+void Haze_GetVisible(uint32_t *arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t *unsignedPointer4;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t *uPtr4;
 
-  integerValue1 = globalData_00a5e300 * 4;
-  *parameter1 = &globalData_00a546bc + integerValue1;
-  unsignedPointer3 = &globalData_00a54694;
-  unsignedPointer4 = (uint32_t *)(&globalData_00a546bc + integerValue1);
-  for (integerValue2 = globalData_00a5e2fc; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer4 = *unsignedPointer3;
-    unsignedPointer3 = unsignedPointer3 + 1;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  iVal1 = globalData_00a5e300 * 4;
+  *arg1 = &globalData_00a546bc + iVal1;
+  uPtr3 = &globalData_00a54694;
+  uPtr4 = (uint32_t *)(&globalData_00a546bc + iVal1);
+  for (iVal2 = globalData_00a5e2fc; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr4 = *uPtr3;
+    uPtr3 = uPtr3 + 1;
+    uPtr4 = uPtr4 + 1;
   }
-  *parameter2 = globalData_00a5e2fc;
+  *arg2 = globalData_00a5e2fc;
   globalData_00a5e300 = globalData_00a5e300 + globalData_00a5e2fc;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : QTaskList_Remove
  * Module    : qtask
- * Signature : void QTaskList_Remove(int32_t *parameter1,int32_t parameter2)
+ * Signature : void QTaskList_Remove(int32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "qtask.h"
 
-void QTaskList_Remove(int32_t *parameter1,int32_t parameter2)
+void QTaskList_Remove(int32_t *arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
 
-  integerValue2 = 0;
-  integerValue1 = *parameter1;
-  if (0 < integerValue1) {
-    pointerValue3 = parameter1 + 2;
+  iVal2 = 0;
+  iVal1 = *arg1;
+  if (0 < iVal1) {
+    ptrVal3 = arg1 + 2;
     do {
-      if (*pointerValue3 == parameter2) {
-        *parameter1 = integerValue1 + -1;
-        parameter1[integerValue2 + 2] = parameter1[integerValue1 + 1];
+      if (*ptrVal3 == arg2) {
+        *arg1 = iVal1 + -1;
+        arg1[iVal2 + 2] = arg1[iVal1 + 1];
         return;
       }
-      integerValue2 = integerValue2 + 1;
-      pointerValue3 = pointerValue3 + 1;
-    } while (integerValue2 < integerValue1);
+      iVal2 = iVal2 + 1;
+      ptrVal3 = ptrVal3 + 1;
+    } while (iVal2 < iVal1);
   }
   Error_Show(string_Trying_to_remove_unrigistered_QT_00547f08);
   do {

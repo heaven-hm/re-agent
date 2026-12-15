@@ -3,7 +3,7 @@
  *
  * Name      : Task_Alloc
  * Module    : qtask
- * Signature : uint32_t * Task_Alloc(uint32_t parameter1,uint16_t parameter2)
+ * Signature : uint32_t * Task_Alloc(uint32_t arg1,uint16_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "qtask.h"
 
-uint32_t * Task_Alloc(uint32_t parameter1,uint16_t parameter2)
+uint32_t * Task_Alloc(uint32_t arg1,uint16_t arg2)
 {
-  int32_t integerValue1;
-  uint8_t unsignedValue2;
-  uint32_t *unsignedPointer3;
-  int32_t integerValue4;
+  int32_t iVal1;
+  uint8_t uVal2;
+  uint32_t *uPtr3;
+  int32_t iVal4;
 
   globalData_00567c58 = globalData_00567c58 + 1;
-  integerValue4 = (uint32_t)parameter2 * 0x30;
-  if (((&globalData_00af5f04)[integerValue4] == '\0') ||
-     (integerValue1 = *(int32_t *)(&globalData_00af5ef4 + integerValue4), *(int32_t *)(&globalData_00af5ef8 + integerValue4) <= integerValue1)) {
-    unsignedValue2 = 0;
+  iVal4 = (uint32_t)arg2 * 0x30;
+  if (((&globalData_00af5f04)[iVal4] == '\0') ||
+     (iVal1 = *(int32_t *)(&globalData_00af5ef4 + iVal4), *(int32_t *)(&globalData_00af5ef8 + iVal4) <= iVal1)) {
+    uVal2 = 0;
     Mem_PushMode(1);
-    unsignedPointer3 = (uint32_t *)Mem_Alloc(*(uint32_t *)(&globalData_00af5ee4 + integerValue4),4);
+    uPtr3 = (uint32_t *)Mem_Alloc(*(uint32_t *)(&globalData_00af5ee4 + iVal4),4);
     Mem_PopMode();
   }
   else {
-    unsignedValue2 = 1;
-    unsignedPointer3 = (uint32_t *)
-             (*(int32_t *)(*(int32_t *)(&globalData_00af5ef0 + integerValue4) + integerValue1 * 4) *
-              *(int32_t *)(&globalData_00af5efc + integerValue4) + *(int32_t *)(&globalData_00af5eec + integerValue4));
-    *(int32_t *)(*(int32_t *)(&globalData_00af5f00 + integerValue4) + (int32_t)unsignedPointer3) = integerValue1;
-    *(int32_t *)(&globalData_00af5ef4 + integerValue4) = *(int32_t *)(&globalData_00af5ef4 + integerValue4) + 1;
+    uVal2 = 1;
+    uPtr3 = (uint32_t *)
+             (*(int32_t *)(*(int32_t *)(&globalData_00af5ef0 + iVal4) + iVal1 * 4) *
+              *(int32_t *)(&globalData_00af5efc + iVal4) + *(int32_t *)(&globalData_00af5eec + iVal4));
+    *(int32_t *)(*(int32_t *)(&globalData_00af5f00 + iVal4) + (int32_t)uPtr3) = iVal1;
+    *(int32_t *)(&globalData_00af5ef4 + iVal4) = *(int32_t *)(&globalData_00af5ef4 + iVal4) + 1;
   }
-  unsignedPointer3[1] = 0;
-  *unsignedPointer3 = 0;
-  unsignedPointer3[5] = parameter1;
-  *(uint8_t *)((int32_t)unsignedPointer3 + 0x1e) = unsignedValue2;
-  *(uint16_t *)(unsignedPointer3 + 7) = parameter2;
-  unsignedPointer3[6] = 0;
-  unsignedPointer3[2] = unsignedPointer3 + 3;
-  unsignedPointer3[3] = 0;
-  unsignedPointer3[4] = unsignedPointer3 + 2;
-  return unsignedPointer3;
+  uPtr3[1] = 0;
+  *uPtr3 = 0;
+  uPtr3[5] = arg1;
+  *(uint8_t *)((int32_t)uPtr3 + 0x1e) = uVal2;
+  *(uint16_t *)(uPtr3 + 7) = arg2;
+  uPtr3[6] = 0;
+  uPtr3[2] = uPtr3 + 3;
+  uPtr3[3] = 0;
+  uPtr3[4] = uPtr3 + 2;
+  return uPtr3;
 }

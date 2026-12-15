@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_ReloadEnter
  * Module    : human
- * Signature : void Soldier_ReloadEnter(int32_t parameter1,int32_t parameter2)
+ * Signature : void Soldier_ReloadEnter(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void Soldier_ReloadEnter(int32_t parameter1,int32_t parameter2)
+void Soldier_ReloadEnter(int32_t arg1,int32_t arg2)
 {
-  *(uint8_t *)(parameter2 + 0x696) = 0;
-  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
-  *(CodePointer **)(parameter1 + 0x14) = SoldierPistol_State28Update;
+  *(uint8_t *)(arg2 + 0x696) = 0;
+  Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0);
+  *(CodePointer **)(arg1 + 0x14) = SoldierPistol_State28Update;
   return;
 }

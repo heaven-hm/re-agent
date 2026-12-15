@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBufferSprite_RenderRect
  * Module    : render
- * Signature : void OffscreenBufferSprite_RenderRect(int32_t parameter1)
+ * Signature : void OffscreenBufferSprite_RenderRect(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,100 +15,100 @@
  */
 #include "render.h"
 
-void OffscreenBufferSprite_RenderRect(int32_t parameter1)
+void OffscreenBufferSprite_RenderRect(int32_t arg1)
 {
-  float floatValue1;
-  float floatValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  int32_t integerValue8;
-  uint32_t unsignedValue9;
-  uint32_t unsignedValue10;
-  int32_t integerValue11;
-  uint32_t unsignedValue12;
-  int32_t integerValue13;
-  int32_t integerValue14;
-  int32_t integerValue15;
-  int32_t integerValue16;
-  uint32_t *unsignedPointer17;
-  int32_t localValue_54;
-  uint32_t *localValue_50;
-  int32_t localValue_44;
-  uint64_t localValue_10;
-  int32_t localValue_8;
+  float fVal1;
+  float fVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  int32_t iVal6;
+  int32_t iVal7;
+  int32_t iVal8;
+  uint32_t uVal9;
+  uint32_t uVal10;
+  int32_t iVal11;
+  uint32_t uVal12;
+  int32_t iVal13;
+  int32_t iVal14;
+  int32_t iVal15;
+  int32_t iVal16;
+  uint32_t *uPtr17;
+  int32_t local_54;
+  uint32_t *local_50;
+  int32_t local_44;
+  uint64_t local_10;
+  int32_t local_8;
 
   if (globalData_00bcaaa8 != 0) {
-    igi_subpiece32((const void *)&(localValue_10), 0) = (int32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x50));
-    integerValue14 = (int32_t)localValue_10;
-    integerValue15 = globalData_00bcaaa0 * (int32_t)localValue_10;
-    igi_subpiece32((const void *)&(localValue_10), 0) = (int32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x4c));
-    integerValue3 = (int32_t)localValue_10;
-    localValue_50 = (uint32_t *)(globalData_00bcaaa8 + (integerValue15 + (int32_t)localValue_10) * 4);
-    igi_subpiece32((const void *)&(localValue_10), 0) = (int32_t)(int64_t)ROUND(globalData_00bcaac0);
-    integerValue15 = (int32_t)localValue_10;
-    igi_subpiece32((const void *)&(localValue_10), 0) = (int32_t)(int64_t)ROUND(globalData_00bcaac4);
-    integerValue4 = (int32_t)localValue_10;
-    igi_subpiece32((const void *)&(localValue_10), 0) = (int32_t)(int64_t)ROUND(_globalData_00bcaac8);
-    integerValue16 = (int32_t)localValue_10 + integerValue15;
-    igi_subpiece32((const void *)&(localValue_10), 0) = (int32_t)(int64_t)ROUND(_globalData_00bcaacc);
-    integerValue11 = (int32_t)localValue_10 + integerValue4;
-    if (((integerValue3 < integerValue16) && (integerValue14 < integerValue11)) &&
-       (igi_subpiece32((const void *)&(localValue_10), 0) = (int32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x6c)),
-       integerValue15 <= (int32_t)localValue_10 + integerValue3)) {
-      igi_subpiece32((const void *)&(localValue_10), 0) = (int32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x70));
-      integerValue13 = (int32_t)localValue_10;
-      if (integerValue4 <= (int32_t)localValue_10 + integerValue14) {
-        floatValue1 = *(float *)(parameter1 + 0x54);
-        floatValue2 = 1.0 - floatValue1;
-        localValue_44 = 0;
-        igi_subpiece32((const void *)&(localValue_10), 0) = (int32_t)(int64_t)ROUND(floatValue1 * *(float *)(parameter1 + 0x58) * 255.0);
-        integerValue5 = (int32_t)localValue_10;
-        igi_subpiece32((const void *)&(localValue_10), 0) = (int32_t)(int64_t)ROUND(floatValue1 * *(float *)(parameter1 + 0x5c) * 255.0);
-        integerValue6 = (int32_t)localValue_10;
-        igi_subpiece32((const void *)&(localValue_10), 0) = (int32_t)(int64_t)ROUND(floatValue1 * *(float *)(parameter1 + 0x60) * 255.0);
-        integerValue7 = (int32_t)localValue_10;
-        if (0 < integerValue13) {
+    igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x50));
+    iVal14 = (int32_t)local_10;
+    iVal15 = globalData_00bcaaa0 * (int32_t)local_10;
+    igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x4c));
+    iVal3 = (int32_t)local_10;
+    local_50 = (uint32_t *)(globalData_00bcaaa8 + (iVal15 + (int32_t)local_10) * 4);
+    igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(globalData_00bcaac0);
+    iVal15 = (int32_t)local_10;
+    igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(globalData_00bcaac4);
+    iVal4 = (int32_t)local_10;
+    igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(_globalData_00bcaac8);
+    iVal16 = (int32_t)local_10 + iVal15;
+    igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(_globalData_00bcaacc);
+    iVal11 = (int32_t)local_10 + iVal4;
+    if (((iVal3 < iVal16) && (iVal14 < iVal11)) &&
+       (igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x6c)),
+       iVal15 <= (int32_t)local_10 + iVal3)) {
+      igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x70));
+      iVal13 = (int32_t)local_10;
+      if (iVal4 <= (int32_t)local_10 + iVal14) {
+        fVal1 = *(float *)(arg1 + 0x54);
+        fVal2 = 1.0 - fVal1;
+        local_44 = 0;
+        igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(fVal1 * *(float *)(arg1 + 0x58) * 255.0);
+        iVal5 = (int32_t)local_10;
+        igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(fVal1 * *(float *)(arg1 + 0x5c) * 255.0);
+        iVal6 = (int32_t)local_10;
+        igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(fVal1 * *(float *)(arg1 + 0x60) * 255.0);
+        iVal7 = (int32_t)local_10;
+        if (0 < iVal13) {
           do {
-            if (((integerValue4 <= integerValue14) && (integerValue14 < integerValue11)) &&
-               (localValue_54 = 0, 0.0 < *(float *)(parameter1 + 0x6c))) {
-              integerValue13 = integerValue3;
-              unsignedPointer17 = localValue_50;
+            if (((iVal4 <= iVal14) && (iVal14 < iVal11)) &&
+               (local_54 = 0, 0.0 < *(float *)(arg1 + 0x6c))) {
+              iVal13 = iVal3;
+              uPtr17 = local_50;
               do {
-                if ((integerValue15 <= integerValue13) && (integerValue13 < integerValue16)) {
-                  unsignedValue12 = *unsignedPointer17;
-                  localValue_10 = (uint64_t)(unsignedValue12 & 0xff);
-                  localValue_8 = (int32_t)(int64_t)ROUND((float)(unsignedValue12 >> 0x10 & 0xff) * floatValue2);
-                  unsignedValue9 = integerValue5 + localValue_8;
-                  localValue_8 = (int32_t)(int64_t)ROUND((float)(unsignedValue12 >> 8 & 0xff) * floatValue2);
-                  integerValue8 = localValue_8;
-                  localValue_8 = (int32_t)(int64_t)ROUND((float)localValue_10 * floatValue2);
-                  unsignedValue12 = 0xff;
-                  if (unsignedValue9 < 0x100) {
-                    unsignedValue12 = unsignedValue9;
+                if ((iVal15 <= iVal13) && (iVal13 < iVal16)) {
+                  uVal12 = *uPtr17;
+                  local_10 = (uint64_t)(uVal12 & 0xff);
+                  local_8 = (int32_t)(int64_t)ROUND((float)(uVal12 >> 0x10 & 0xff) * fVal2);
+                  uVal9 = iVal5 + local_8;
+                  local_8 = (int32_t)(int64_t)ROUND((float)(uVal12 >> 8 & 0xff) * fVal2);
+                  iVal8 = local_8;
+                  local_8 = (int32_t)(int64_t)ROUND((float)local_10 * fVal2);
+                  uVal12 = 0xff;
+                  if (uVal9 < 0x100) {
+                    uVal12 = uVal9;
                   }
-                  unsignedValue9 = integerValue8 + integerValue6;
-                  if (0xff < unsignedValue9) {
-                    unsignedValue9 = 0xff;
+                  uVal9 = iVal8 + iVal6;
+                  if (0xff < uVal9) {
+                    uVal9 = 0xff;
                   }
-                  unsignedValue10 = localValue_8 + integerValue7;
-                  if (0xff < unsignedValue10) {
-                    unsignedValue10 = 0xff;
+                  uVal10 = local_8 + iVal7;
+                  if (0xff < uVal10) {
+                    uVal10 = 0xff;
                   }
-                  *unsignedPointer17 = ((unsignedValue12 & 0xff) << 8 | unsignedValue9 & 0xffff) << 8 | unsignedValue10 & 0xffffff;
+                  *uPtr17 = ((uVal12 & 0xff) << 8 | uVal9 & 0xffff) << 8 | uVal10 & 0xffffff;
                 }
-                unsignedPointer17 = unsignedPointer17 + 1;
-                localValue_54 = localValue_54 + 1;
-                integerValue13 = integerValue13 + 1;
-              } while ((float)localValue_54 < *(float *)(parameter1 + 0x6c));
+                uPtr17 = uPtr17 + 1;
+                local_54 = local_54 + 1;
+                iVal13 = iVal13 + 1;
+              } while ((float)local_54 < *(float *)(arg1 + 0x6c));
             }
-            localValue_50 = localValue_50 + globalData_00bcaaa0;
-            localValue_8 = (int32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x70));
-            localValue_44 = localValue_44 + 1;
-            integerValue14 = integerValue14 + 1;
-          } while (localValue_44 < localValue_8);
+            local_50 = local_50 + globalData_00bcaaa0;
+            local_8 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x70));
+            local_44 = local_44 + 1;
+            iVal14 = iVal14 + 1;
+          } while (local_44 < local_8);
         }
       }
     }

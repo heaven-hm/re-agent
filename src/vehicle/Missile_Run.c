@@ -3,7 +3,7 @@
  *
  * Name      : Missile_Run
  * Module    : vehicle
- * Signature : void Missile_Run(int32_t parameter1)
+ * Signature : void Missile_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,120 +15,120 @@
  */
 #include "vehicle.h"
 
-void Missile_Run(int32_t parameter1)
+void Missile_Run(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  uint32_t *unsignedPointer7;
-  char *codePointer8;
-  uint32_t *unsignedPointer9;
-  uint32_t *unsignedPointer10;
-  uint32_t stackUnsignedValue_98;
-  uint32_t stackUnsignedValue_94;
-  uint8_t stackArray_90 [4];
-  int32_t stackIntegerValue_8c;
-  uint32_t stackArray_88 [6];
-  uint8_t stackArray_70 [88];
-  int32_t stackIntegerValue_18;
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  uint32_t *uPtr7;
+  char *cPtr8;
+  uint32_t *uPtr9;
+  uint32_t *uPtr10;
+  uint32_t stackU_98;
+  uint32_t stackU_94;
+  uint8_t stackArr_90 [4];
+  int32_t stackI_8c;
+  uint32_t stackArr_88 [6];
+  uint8_t stackArr_70 [88];
+  int32_t stackI_18;
 
-  integerValue4 = *(int32_t *)(*(int32_t *)(parameter1 + 0x1b4) + 0x2d4);
-  if ((*(int32_t **)(parameter1 + 0x860) != (int32_t *)0x0) &&
-     (integerValue1 = **(int32_t **)(parameter1 + 0x860), integerValue1 != 0)) {
-    unsignedPointer9 = (uint32_t *)(integerValue1 + 0x20);
-    unsignedPointer10 = (uint32_t *)(parameter1 + 0x828);
-    for (integerValue6 = 6; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-      *unsignedPointer10 = *unsignedPointer9;
-      unsignedPointer9 = unsignedPointer9 + 1;
-      unsignedPointer10 = unsignedPointer10 + 1;
+  iVal4 = *(int32_t *)(*(int32_t *)(arg1 + 0x1b4) + 0x2d4);
+  if ((*(int32_t **)(arg1 + 0x860) != (int32_t *)0x0) &&
+     (iVal1 = **(int32_t **)(arg1 + 0x860), iVal1 != 0)) {
+    uPtr9 = (uint32_t *)(iVal1 + 0x20);
+    uPtr10 = (uint32_t *)(arg1 + 0x828);
+    for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
+      *uPtr10 = *uPtr9;
+      uPtr9 = uPtr9 + 1;
+      uPtr10 = uPtr10 + 1;
     }
   }
-  integerValue1 = *(int32_t *)(integerValue4 + 0x11c);
-  if (integerValue1 == 0) {
-    Missile_SteerNone(parameter1,parameter1 + 0x828);
+  iVal1 = *(int32_t *)(iVal4 + 0x11c);
+  if (iVal1 == 0) {
+    Missile_SteerNone(arg1,arg1 + 0x828);
   }
-  else if (integerValue1 == 1) {
-    Missile_SteerHind(parameter1);
+  else if (iVal1 == 1) {
+    Missile_SteerHind(arg1);
   }
-  else if (integerValue1 == 2) {
-    Missile_SteerBallistic(parameter1,parameter1 + 0x828);
+  else if (iVal1 == 2) {
+    Missile_SteerBallistic(arg1,arg1 + 0x828);
   }
-  else if (integerValue1 == 3) {
-    Missile_SteerAntitank(parameter1,parameter1 + 0x828);
+  else if (iVal1 == 3) {
+    Missile_SteerAntitank(arg1,arg1 + 0x828);
   }
-  else if (integerValue1 == 4) {
-    Missile_SteerKeyboard(parameter1);
+  else if (iVal1 == 4) {
+    Missile_SteerKeyboard(arg1);
   }
-  if ((*(float *)(parameter1 + 0x864) != 0.0) && (*(int32_t *)(integerValue4 + 0x118) != 0)) {
-    Missile_EmitSmoke(parameter1);
+  if ((*(float *)(arg1 + 0x864) != 0.0) && (*(int32_t *)(iVal4 + 0x118) != 0)) {
+    Missile_EmitSmoke(arg1);
   }
-  Missile_Move(parameter1);
-  Missile_UpdateSound(parameter1);
-  Vehicle_RunParts(parameter1);
-  unsignedPointer7 = *(uint32_t **)(parameter1 + 8);
-  if ((*unsignedPointer7 != 0) && (unsignedPointer7 != (uint32_t *)0x0)) {
+  Missile_Move(arg1);
+  Missile_UpdateSound(arg1);
+  Vehicle_RunParts(arg1);
+  uPtr7 = *(uint32_t **)(arg1 + 8);
+  if ((*uPtr7 != 0) && (uPtr7 != (uint32_t *)0x0)) {
     do {
-      pointerValue2 = (int32_t *)*unsignedPointer7;
-      if (pointerValue2 == (int32_t *)0x0) {
-        unsignedValue3 = 0;
+      ptrVal2 = (int32_t *)*uPtr7;
+      if (ptrVal2 == (int32_t *)0x0) {
+        uVal3 = 0;
       }
       else {
-        unsignedValue3 = -(uint32_t)(*pointerValue2 != 0) & (uint32_t)pointerValue2;
+        uVal3 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer7[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer7[7] * 4))(unsignedPointer7);
+      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr7[7] * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr7[7] * 4))(uPtr7);
       }
-      unsignedPointer7 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      uPtr7 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (unsignedPointer7 != (uint32_t *)0x0);
+    } while (uPtr7 != (uint32_t *)0x0);
   }
-  if (*(int32_t *)(parameter1 + 0x1b8) == 0) {
+  if (*(int32_t *)(arg1 + 0x1b8) == 0) {
     if ((*(uint8_t *)(globalData_00bc2360 + 0x68) & 0x1f) == 0) {
-      unsignedPointer9 = (uint32_t *)(parameter1 + 0x20);
-      unsignedPointer10 = stackArray_88;
-      for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-        *unsignedPointer10 = *unsignedPointer9;
-        unsignedPointer9 = unsignedPointer9 + 1;
-        unsignedPointer10 = unsignedPointer10 + 1;
+      uPtr9 = (uint32_t *)(arg1 + 0x20);
+      uPtr10 = stackArr_88;
+      for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+        *uPtr10 = *uPtr9;
+        uPtr9 = uPtr9 + 1;
+        uPtr10 = uPtr10 + 1;
       }
-      stackIntegerValue_8c = parameter1;
-      stackUnsignedValue_98 = 0;
-      stackUnsignedValue_94 = 0xc14f4000;
-      unsignedValue5 = Game_GetWorld(stackArray_70,stackArray_88,1,&stackUnsignedValue_98,0xc,stackArray_90,0xffffffff);
-      Coll_DropPoints(unsignedValue5);
-      if (stackIntegerValue_18 == 0) {
-        QTask_FindType(parameter1);
+      stackI_8c = arg1;
+      stackU_98 = 0;
+      stackU_94 = 0xc14f4000;
+      uVal5 = Game_GetWorld(stackArr_70,stackArr_88,1,&stackU_98,0xc,stackArr_90,0xffffffff);
+      Coll_DropPoints(uVal5);
+      if (stackI_18 == 0) {
+        QTask_FindType(arg1);
       }
     }
     return;
   }
-  integerValue4 = 0;
-  codePointer8 = (char *)(parameter1 + 0x1d6);
+  iVal4 = 0;
+  cPtr8 = (char *)(arg1 + 0x1d6);
   do {
-    if (*codePointer8 != '\0') break;
-    integerValue4 = integerValue4 + 1;
-    codePointer8 = codePointer8 + 0x38;
-  } while (integerValue4 < 0x16);
-  unsignedPointer9 = (uint32_t *)(parameter1 + 0x20);
-  unsignedPointer10 = stackArray_88;
-  for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *unsignedPointer10 = *unsignedPointer9;
-    unsignedPointer9 = unsignedPointer9 + 1;
-    unsignedPointer10 = unsignedPointer10 + 1;
+    if (*cPtr8 != '\0') break;
+    iVal4 = iVal4 + 1;
+    cPtr8 = cPtr8 + 0x38;
+  } while (iVal4 < 0x16);
+  uPtr9 = (uint32_t *)(arg1 + 0x20);
+  uPtr10 = stackArr_88;
+  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *uPtr10 = *uPtr9;
+    uPtr9 = uPtr9 + 1;
+    uPtr10 = uPtr10 + 1;
   }
-  stackIntegerValue_8c = parameter1;
-  stackUnsignedValue_98 = 0;
-  stackUnsignedValue_94 = 0xc0c80000;
-  unsignedValue5 = Game_GetWorld(stackArray_70,stackArray_88,1,&stackUnsignedValue_98,0xc,stackArray_90,0xffffffff);
-  Coll_DropPoints(unsignedValue5);
-  Explosion_Spawn(stackArray_88,1,1,0x40a00000,0x46200000,0x45e00000,0x45c00000,10,5,stackArray_70,
+  stackI_8c = arg1;
+  stackU_98 = 0;
+  stackU_94 = 0xc0c80000;
+  uVal5 = Game_GetWorld(stackArr_70,stackArr_88,1,&stackU_98,0xc,stackArr_90,0xffffffff);
+  Coll_DropPoints(uVal5);
+  Explosion_Spawn(stackArr_88,1,1,0x40a00000,0x46200000,0x45e00000,0x45c00000,10,5,stackArr_70,
                string_1009_01_1_0053bc88,string_explo_03_l_0053bc94,0x15,2,0x47c80000,
-               *(uint32_t *)(parameter1 + 0x894));
-  QTask_FindType(parameter1);
+               *(uint32_t *)(arg1 + 0x894));
+  QTask_FindType(arg1);
   return;
 }

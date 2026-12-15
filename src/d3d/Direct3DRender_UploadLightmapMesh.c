@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_UploadLightmapMesh
  * Module    : d3d
- * Signature : void Direct3DRender_UploadLightmapMesh(int32_t parameter1)
+ * Signature : void Direct3DRender_UploadLightmapMesh(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_UploadLightmapMesh(int32_t parameter1)
+void Direct3DRender_UploadLightmapMesh(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t *unsignedPointer5;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t *uPtr4;
+  uint32_t *uPtr5;
 
-  integerValue1 = parameter1;
-  if (*(int32_t *)(parameter1 + 0x28) == 0) {
-    unsignedPointer4 = (uint32_t *)(parameter1 + 0x30);
-    parameter1 = 0;
-    integerValue2 = (**(CodePointer **)(**(int32_t **)*unsignedPointer4 + 0xc))(*(int32_t **)*unsignedPointer4,0x20);
-    if (integerValue2 == 0) {
-      unsignedPointer4 = *(uint32_t **)(integerValue1 + 0x14);
-      unsignedPointer5 = &parameter1 + (uint32_t)*(uint16_t *)(integerValue1 + 0x2c) * 10;
-      for (unsignedValue3 = (uint32_t)(*(int32_t *)(integerValue1 + 0x10) * 0x28) >> 2; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-        *unsignedPointer5 = *unsignedPointer4;
-        unsignedPointer4 = unsignedPointer4 + 1;
-        unsignedPointer5 = unsignedPointer5 + 1;
+  iVal1 = arg1;
+  if (*(int32_t *)(arg1 + 0x28) == 0) {
+    uPtr4 = (uint32_t *)(arg1 + 0x30);
+    arg1 = 0;
+    iVal2 = (**(CodePointer **)(**(int32_t **)*uPtr4 + 0xc))(*(int32_t **)*uPtr4,0x20);
+    if (iVal2 == 0) {
+      uPtr4 = *(uint32_t **)(iVal1 + 0x14);
+      uPtr5 = &arg1 + (uint32_t)*(uint16_t *)(iVal1 + 0x2c) * 10;
+      for (uVal3 = (uint32_t)(*(int32_t *)(iVal1 + 0x10) * 0x28) >> 2; uVal3 != 0; uVal3 = uVal3 - 1) {
+        *uPtr5 = *uPtr4;
+        uPtr4 = uPtr4 + 1;
+        uPtr5 = uPtr5 + 1;
       }
-      for (integerValue2 = 0; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-        *(uint8_t *)unsignedPointer5 = *(uint8_t *)unsignedPointer4;
-        unsignedPointer4 = (uint32_t *)((int32_t)unsignedPointer4 + 1);
-        unsignedPointer5 = (uint32_t *)((int32_t)unsignedPointer5 + 1);
+      for (iVal2 = 0; iVal2 != 0; iVal2 = iVal2 + -1) {
+        *(uint8_t *)uPtr5 = *(uint8_t *)uPtr4;
+        uPtr4 = (uint32_t *)((int32_t)uPtr4 + 1);
+        uPtr5 = (uint32_t *)((int32_t)uPtr5 + 1);
       }
-      (**(CodePointer **)(*(int32_t *)**(uint32_t **)(integerValue1 + 0x30) + 0x10))
-                ((int32_t *)**(uint32_t **)(integerValue1 + 0x30));
-      *(uint32_t *)(integerValue1 + 0x28) = 1;
+      (**(CodePointer **)(*(int32_t *)**(uint32_t **)(iVal1 + 0x30) + 0x10))
+                ((int32_t *)**(uint32_t **)(iVal1 + 0x30));
+      *(uint32_t *)(iVal1 + 0x28) = 1;
     }
   }
   return;

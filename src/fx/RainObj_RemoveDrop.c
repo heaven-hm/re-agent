@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_RemoveDrop
  * Module    : fx
- * Signature : void RainObj_RemoveDrop(int32_t parameter1,int32_t parameter2)
+ * Signature : void RainObj_RemoveDrop(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "fx.h"
 
-void RainObj_RemoveDrop(int32_t parameter1,int32_t parameter2)
+void RainObj_RemoveDrop(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  int32_t iVal1;
+  uint32_t uVal2;
 
-  integerValue1 = *(int32_t *)(parameter1 + 0x2ca8);
-  if (integerValue1 != 0) {
-    if (integerValue1 + -1 != parameter2) {
-      unsignedValue2 = *(uint32_t *)(parameter1 + 0x2b4c + parameter2 * 4);
-      *(uint32_t *)(parameter1 + 0x2b4c + parameter2 * 4) =
-           *(uint32_t *)(parameter1 + 0x2b48 + integerValue1 * 4);
-      *(uint32_t *)(parameter1 + 0x2b48 + *(int32_t *)(parameter1 + 0x2ca8) * 4) = unsignedValue2;
+  iVal1 = *(int32_t *)(arg1 + 0x2ca8);
+  if (iVal1 != 0) {
+    if (iVal1 + -1 != arg2) {
+      uVal2 = *(uint32_t *)(arg1 + 0x2b4c + arg2 * 4);
+      *(uint32_t *)(arg1 + 0x2b4c + arg2 * 4) =
+           *(uint32_t *)(arg1 + 0x2b48 + iVal1 * 4);
+      *(uint32_t *)(arg1 + 0x2b48 + *(int32_t *)(arg1 + 0x2ca8) * 4) = uVal2;
     }
-    *(int32_t *)(parameter1 + 0x2ca8) = *(int32_t *)(parameter1 + 0x2ca8) + -1;
+    *(int32_t *)(arg1 + 0x2ca8) = *(int32_t *)(arg1 + 0x2ca8) + -1;
   }
   return;
 }

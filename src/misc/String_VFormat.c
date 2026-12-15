@@ -3,7 +3,7 @@
  *
  * Name      : String_VFormat
  * Module    : misc
- * Signature : uint32_t String_VFormat(uint8_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : uint32_t String_VFormat(uint8_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "misc.h"
 
-uint32_t String_VFormat(uint8_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+uint32_t String_VFormat(uint8_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint32_t unsignedValue1;
-  uint8_t *localValue_24;
-  int32_t localValue_20;
-  uint8_t *localValue_1c;
-  uint32_t localValue_18;
+  uint32_t uVal1;
+  uint8_t *local_24;
+  int32_t local_20;
+  uint8_t *local_1c;
+  uint32_t local_18;
 
-  localValue_1c = parameter1;
-  localValue_24 = parameter1;
-  localValue_18 = 0x42;
-  localValue_20 = 0x7fffffff;
-  unsignedValue1 = _output(&localValue_24,parameter2,parameter3);
-  localValue_20 = localValue_20 + -1;
-  if (localValue_20 < 0) {
-    crt_flsbuf(0,&localValue_24);
+  local_1c = arg1;
+  local_24 = arg1;
+  local_18 = 0x42;
+  local_20 = 0x7fffffff;
+  uVal1 = _output(&local_24,arg2,arg3);
+  local_20 = local_20 + -1;
+  if (local_20 < 0) {
+    crt_flsbuf(0,&local_24);
   }
   else {
-    *localValue_24 = 0;
+    *local_24 = 0;
   }
-  return unsignedValue1;
+  return uVal1;
 }

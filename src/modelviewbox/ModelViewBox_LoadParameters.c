@@ -3,7 +3,7 @@
  *
  * Name      : ModelViewBox_LoadParameters
  * Module    : modelviewbox
- * Signature : void ModelViewBox_LoadParameters(float parameter1)
+ * Signature : void ModelViewBox_LoadParameters(float arg1)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "modelviewbox.h"
 
-void ModelViewBox_LoadParameters(float parameter1)
+void ModelViewBox_LoadParameters(float arg1)
 {
-  int32_t integerValue1;
-  uint16_t unsignedValue2;
-  int32_t integerValue3;
+  int32_t iVal1;
+  uint16_t uVal2;
+  int32_t iVal3;
 
-  integerValue1 = (int32_t)parameter1;
-  integerValue3 = MenuManager_GetFade(*(uint32_t *)((int32_t)parameter1 + 0x44));
-  parameter1 = (float)(integerValue3 + -8) * 0.125;
-  if (parameter1 <= 0.0) {
-    parameter1 = 0.0;
+  iVal1 = (int32_t)arg1;
+  iVal3 = MenuManager_GetFade(*(uint32_t *)((int32_t)arg1 + 0x44));
+  arg1 = (float)(iVal3 + -8) * 0.125;
+  if (arg1 <= 0.0) {
+    arg1 = 0.0;
   }
-  MenuWindow_DrawEnd(integerValue1,0,parameter1,0);
-  unsignedValue2 = MenuWindow_GetType();
-  integerValue3 = Screen_GetDrawEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue2 + integerValue3 * 0x180])(integerValue1);
+  MenuWindow_DrawEnd(iVal1,0,arg1,0);
+  uVal2 = MenuWindow_GetType();
+  iVal3 = Screen_GetDrawEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal2 + iVal3 * 0x180])(iVal1);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Gun_CollFilter
  * Module    : weapon
- * Signature : void Gun_CollFilter(int32_t parameter1,uint8_t *parameter2)
+ * Signature : void Gun_CollFilter(int32_t arg1,uint8_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "weapon.h"
 
-void Gun_CollFilter(int32_t parameter1,uint8_t *parameter2)
+void Gun_CollFilter(int32_t arg1,uint8_t *arg2)
 {
-  int32_t integerValue1;
-  char characterValue2;
-  uint32_t unsignedValue3;
-  uint16_t extraOutputRegister;
+  int32_t iVal1;
+  char cVal2;
+  uint32_t uVal3;
+  uint16_t extraOutVar;
 
-  if ((((*(int32_t *)(parameter2 + 8) == parameter1) ||
-       (integerValue1 = *(int32_t *)(parameter1 + 0x14), *(int32_t *)(parameter2 + 8) == integerValue1)) ||
-      (*(int32_t *)(parameter2 + 0xc) == parameter1)) || (*(int32_t *)(parameter2 + 0xc) == integerValue1)) {
+  if ((((*(int32_t *)(arg2 + 8) == arg1) ||
+       (iVal1 = *(int32_t *)(arg1 + 0x14), *(int32_t *)(arg2 + 8) == iVal1)) ||
+      (*(int32_t *)(arg2 + 0xc) == arg1)) || (*(int32_t *)(arg2 + 0xc) == iVal1)) {
 label_0047a935:
-    *parameter2 = 0;
+    *arg2 = 0;
     return;
   }
-  if (integerValue1 != 0) {
-    unsignedValue3 = MagicObj_GetType();
-    characterValue2 = TaskType_IsA
-                      (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(parameter1 + 0x14) + 0x1c)) & 0xFFFFULL))),unsignedValue3
+  if (iVal1 != 0) {
+    uVal3 = MagicObj_GetType();
+    cVal2 = TaskType_IsA
+                      (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(arg1 + 0x14) + 0x1c)) & 0xFFFFULL))),uVal3
                       );
-    if ((characterValue2 != '\0') && (*(int32_t *)(parameter2 + 8) == *(int32_t *)(*(int32_t *)(parameter1 + 0x14) + 0x130)))
+    if ((cVal2 != '\0') && (*(int32_t *)(arg2 + 8) == *(int32_t *)(*(int32_t *)(arg1 + 0x14) + 0x130)))
     goto label_0047a935;
   }
-  *parameter2 = 1;
+  *arg2 = 1;
   return;
 }

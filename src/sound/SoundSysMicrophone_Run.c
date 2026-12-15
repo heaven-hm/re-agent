@@ -3,7 +3,7 @@
  *
  * Name      : SoundSysMicrophone_Run
  * Module    : sound
- * Signature : void SoundSysMicrophone_Run(int32_t parameter1)
+ * Signature : void SoundSysMicrophone_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,54 +15,54 @@
  */
 #include "sound.h"
 
-void SoundSysMicrophone_Run(int32_t parameter1)
+void SoundSysMicrophone_Run(int32_t arg1)
 {
-  CodePointer *codePointer1;
-  int32_t *pointerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t *unsignedPointer5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  int32_t stackIntegerValue_8;
-  uint8_t stackUnsignedValue_4;
+  CodePointer *cPtr1;
+  int32_t *ptrVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t *uPtr5;
+  int32_t iVal6;
+  int32_t iVal7;
+  int32_t stackI_8;
+  uint8_t stackU_4;
 
-  stackIntegerValue_8 = parameter1;
-  stackUnsignedValue_4 = 1;
-  integerValue7 = 0;
-  pointerValue2 = (int32_t *)Sound_GetTasks();
-  if (0 < *pointerValue2) {
-    integerValue6 = 8;
+  stackI_8 = arg1;
+  stackU_4 = 1;
+  iVal7 = 0;
+  ptrVal2 = (int32_t *)Sound_GetTasks();
+  if (0 < *ptrVal2) {
+    iVal6 = 8;
     do {
-      integerValue3 = Sound_GetTasks();
-      codePointer1 = (CodePointer *)(&globalData_00a96ae0)
-                       [(uint32_t)*(uint16_t *)(*(int32_t *)(integerValue3 + integerValue6) + 0x1c) +
+      iVal3 = Sound_GetTasks();
+      cPtr1 = (CodePointer *)(&globalData_00a96ae0)
+                       [(uint32_t)*(uint16_t *)(*(int32_t *)(iVal3 + iVal6) + 0x1c) +
                         (uint32_t)globalData_0054db6a * 0x180];
-      integerValue3 = Sound_GetTasks(&stackIntegerValue_8);
-      (*codePointer1)(*(uint32_t *)(integerValue3 + integerValue6));
-      integerValue7 = integerValue7 + 1;
-      integerValue6 = integerValue6 + 4;
-      pointerValue2 = (int32_t *)Sound_GetTasks();
-    } while (integerValue7 < *pointerValue2);
+      iVal3 = Sound_GetTasks(&stackI_8);
+      (*cPtr1)(*(uint32_t *)(iVal3 + iVal6));
+      iVal7 = iVal7 + 1;
+      iVal6 = iVal6 + 4;
+      ptrVal2 = (int32_t *)Sound_GetTasks();
+    } while (iVal7 < *ptrVal2);
   }
-  unsignedPointer5 = *(uint32_t **)(parameter1 + 8);
-  if ((*unsignedPointer5 != 0) && (unsignedPointer5 != (uint32_t *)0x0)) {
+  uPtr5 = *(uint32_t **)(arg1 + 8);
+  if ((*uPtr5 != 0) && (uPtr5 != (uint32_t *)0x0)) {
     do {
-      pointerValue2 = (int32_t *)*unsignedPointer5;
-      if (pointerValue2 == (int32_t *)0x0) {
-        unsignedValue4 = 0;
+      ptrVal2 = (int32_t *)*uPtr5;
+      if (ptrVal2 == (int32_t *)0x0) {
+        uVal4 = 0;
       }
       else {
-        unsignedValue4 = -(uint32_t)(*pointerValue2 != 0) & (uint32_t)pointerValue2;
+        uVal4 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue4;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal4;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer5[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer5[7] * 4))(unsignedPointer5);
+      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr5[7] * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr5[7] * 4))(uPtr5);
       }
-      unsignedPointer5 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      uPtr5 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (unsignedPointer5 != (uint32_t *)0x0);
+    } while (uPtr5 != (uint32_t *)0x0);
   }
   return;
 }

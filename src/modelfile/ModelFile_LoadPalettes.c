@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_LoadPalettes
  * Module    : modelfile
- * Signature : void ModelFile_LoadPalettes(int32_t parameter1)
+ * Signature : void ModelFile_LoadPalettes(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "modelfile.h"
 
-void ModelFile_LoadPalettes(int32_t parameter1)
+void ModelFile_LoadPalettes(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  int32_t *pointerValue7;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  int32_t *ptrVal7;
 
-  integerValue2 = parameter1;
-  integerValue6 = 0;
-  pointerValue3 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(parameter1 + 8),0x50414c46,0);
-  integerValue1 = *pointerValue3;
-  *(int32_t *)(parameter1 + 0x44) = integerValue1;
-  if (integerValue1 < 1) {
-    *(uint32_t *)(parameter1 + 0x3c) = 0;
+  iVal2 = arg1;
+  iVal6 = 0;
+  ptrVal3 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(arg1 + 8),0x50414c46,0);
+  iVal1 = *ptrVal3;
+  *(int32_t *)(arg1 + 0x44) = iVal1;
+  if (iVal1 < 1) {
+    *(uint32_t *)(arg1 + 0x3c) = 0;
   }
   else {
-    unsignedValue4 = Mem_Alloc(integerValue1 * 0xc,4);
-    pointerValue3 = pointerValue3 + 1;
-    *(uint32_t *)(parameter1 + 0x3c) = unsignedValue4;
-    if (0 < integerValue1) {
-      parameter1 = integerValue1;
+    uVal4 = Mem_Alloc(iVal1 * 0xc,4);
+    ptrVal3 = ptrVal3 + 1;
+    *(uint32_t *)(arg1 + 0x3c) = uVal4;
+    if (0 < iVal1) {
+      arg1 = iVal1;
       do {
-        Game_DataSymbolLoad(&globalData_00a4ec6c,string_spalettes_s_pal_00548338,&globalData_00a4ed6c,pointerValue3);
-        Palette_Load(*(int32_t *)(integerValue2 + 0x3c) + integerValue6,&globalData_00a4ec6c);
-        unsignedValue5 = 0xffffffff;
-        pointerValue7 = pointerValue3;
+        Game_DataSymbolLoad(&globalData_00a4ec6c,string_spalettes_s_pal_00548338,&globalData_00a4ed6c,ptrVal3);
+        Palette_Load(*(int32_t *)(iVal2 + 0x3c) + iVal6,&globalData_00a4ec6c);
+        uVal5 = 0xffffffff;
+        ptrVal7 = ptrVal3;
         do {
-          if (unsignedValue5 == 0) break;
-          unsignedValue5 = unsignedValue5 - 1;
-          integerValue1 = *pointerValue7;
-          pointerValue7 = (int32_t *)((int32_t)pointerValue7 + 1);
-        } while ((char)integerValue1 != '\0');
-        integerValue6 = integerValue6 + 0xc;
-        parameter1 = parameter1 + -1;
-        pointerValue3 = (int32_t *)((int32_t)pointerValue3 + ~unsignedValue5);
-        if (parameter1 == 0) {
+          if (uVal5 == 0) break;
+          uVal5 = uVal5 - 1;
+          iVal1 = *ptrVal7;
+          ptrVal7 = (int32_t *)((int32_t)ptrVal7 + 1);
+        } while ((char)iVal1 != '\0');
+        iVal6 = iVal6 + 0xc;
+        arg1 = arg1 + -1;
+        ptrVal3 = (int32_t *)((int32_t)ptrVal3 + ~uVal5);
+        if (arg1 == 0) {
           return;
         }
       } while( true );

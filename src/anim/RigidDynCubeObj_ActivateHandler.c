@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_ActivateHandler
  * Module    : anim
- * Signature : void RigidDynCubeObj_ActivateHandler(int32_t parameter1,int32_t *parameter2)
+ * Signature : void RigidDynCubeObj_ActivateHandler(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,56 +15,56 @@
  */
 #include "anim.h"
 
-void RigidDynCubeObj_ActivateHandler(int32_t parameter1,int32_t *parameter2)
+void RigidDynCubeObj_ActivateHandler(int32_t arg1,int32_t *arg2)
 {
-  float floatValue1;
-  int32_t *pointerValue2;
-  uint32_t unsignedValue3;
-  uint32_t *unsignedPointer4;
-  long double floatValue5;
+  float fVal1;
+  int32_t *ptrVal2;
+  uint32_t uVal3;
+  uint32_t *uPtr4;
+  long double fVal5;
 
-  if (*parameter2 == 0) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*arg2 == 0) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
-    if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-      if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-        floatValue1 = *(float *)(parameter1 + 0xa0);
+    if (*(float *)(arg1 + 0x98) <= fVal1) {
+      if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+        fVal1 = *(float *)(arg1 + 0xa0);
       }
       else {
-        floatValue1 = *(float *)(parameter1 + 0x9c);
+        fVal1 = *(float *)(arg1 + 0x9c);
       }
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x98);
+      fVal1 = *(float *)(arg1 + 0x98);
     }
-    floatValue5 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),parameter2[2]);
-    DynCube_Add(parameter2[1],parameter1,parameter1 + 0x20,(float)(floatValue5 * (long double)floatValue1));
+    fVal5 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),arg2[2]);
+    DynCube_Add(arg2[1],arg1,arg1 + 0x20,(float)(fVal5 * (long double)fVal1));
   }
-  unsignedPointer4 = *(uint32_t **)(parameter1 + 8);
-  if ((*unsignedPointer4 != 0) && (unsignedPointer4 != (uint32_t *)0x0)) {
+  uPtr4 = *(uint32_t **)(arg1 + 8);
+  if ((*uPtr4 != 0) && (uPtr4 != (uint32_t *)0x0)) {
     do {
-      pointerValue2 = (int32_t *)*unsignedPointer4;
-      if (pointerValue2 == (int32_t *)0x0) {
-        unsignedValue3 = 0;
+      ptrVal2 = (int32_t *)*uPtr4;
+      if (ptrVal2 == (int32_t *)0x0) {
+        uVal3 = 0;
       }
       else {
-        unsignedValue3 = -(uint32_t)(*pointerValue2 != 0) & (uint32_t)pointerValue2;
+        uVal3 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      unsignedValue3 = World_GetEvent0();
-      if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer4[7]] != (CodePointer *)0x0)
+      uVal3 = World_GetEvent0();
+      if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr4[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer4[7]])(unsignedPointer4,parameter2)
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr4[7]])(uPtr4,arg2)
         ;
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      unsignedPointer4 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-    } while (unsignedPointer4 != (uint32_t *)0x0);
+      uPtr4 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+    } while (uPtr4 != (uint32_t *)0x0);
   }
   return;
 }

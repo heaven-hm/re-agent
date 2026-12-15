@@ -17,26 +17,28 @@
 
 void SkyTask_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  uint8_t localValue_78 [108];
-  uint8_t localValue_c [4];
-  uint8_t localValue_8 [8];
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint8_t local_78 [108];
+  uint8_t local_c [4];
+  uint8_t local_8 [8];
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_New(string_SkyTask_0054f6e8,0x78,unsignedValue1);
-  globalData_0054f6e4 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,4,SkyTask_Render);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))),0,SkyTask_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))),2,Lensflare_Delete);
-  unsignedValue1 = Param_GetChangedEvent(Task_Nothing);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetTableEvent(SkyTask_GetParams);
-  QTask_RemoveEventCallback(globalData_0054f6e4,unsignedValue1);
+  uVal1 = Task_GetRootType(0,0);
+  uVal1 = TaskType_New(string_SkyTask_0054f6e8,0x78,uVal1);
+  globalData_0054f6e4 = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,4,SkyTask_Render);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))),0,SkyTask_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))),2,Lensflare_Delete);
+  uVal1 = Param_GetChangedEvent(Task_Nothing);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))),uVal1);
+  uVal1 = Param_GetTableEvent(SkyTask_GetParams);
+  QTask_RemoveEventCallback(globalData_0054f6e4,uVal1);
   globalData_00a84558 = ParamTable_New(2);
-  unsignedValue1 = Param_Real32(7,0);
-  ParamTable_Add(globalData_00a84558,localValue_78,localValue_8,unsignedValue1);
-  unsignedValue1 = Param_Angle(7,0);
-  ParamTable_Add(globalData_00a84558,localValue_78,localValue_c,unsignedValue1);
+  uVal1 = Param_Real32(7,0);
+  ParamTable_Add(globalData_00a84558,local_78,local_8,uVal1);
+  uVal1 = Param_Angle(7,0);
+  ParamTable_Add(globalData_00a84558,local_78,local_c,uVal1);
   return;
 }

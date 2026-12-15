@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_Follow
  * Module    : ai
- * Signature : void AICombat_Follow(int32_t parameter1,int32_t *parameter2)
+ * Signature : void AICombat_Follow(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,74 +15,74 @@
  */
 #include "ai.h"
 
-void AICombat_Follow(int32_t parameter1,int32_t *parameter2)
+void AICombat_Follow(int32_t arg1,int32_t *arg2)
 {
-  int32_t *pointerValue1;
-  char characterValue2;
-  int32_t integerValue3;
-  double stackDoubleValue_30;
-  double stackDoubleValue_28;
-  double stackDoubleValue_20;
-  double stackDoubleValue_18;
-  double stackDoubleValue_10;
-  double stackDoubleValue_8;
+  int32_t *ptrVal1;
+  char cVal2;
+  int32_t iVal3;
+  double stackD_30;
+  double stackD_28;
+  double stackD_20;
+  double stackD_18;
+  double stackD_10;
+  double stackD_8;
 
-  pointerValue1 = parameter2;
-  integerValue3 = parameter2[10];
-  Debug_Log(parameter1,0xffffffff,string_Combat_Follow_005418cc);
-  *(uint32_t *)(parameter1 + 0x3cdc) = 0x3f800000;
-  AICombat_Update(parameter1,integerValue3 + 8);
-  if (*(int32_t *)(parameter1 + 0x3de4) == 0) {
-    HumanAI_EndAction(parameter1,pointerValue1);
+  ptrVal1 = arg2;
+  iVal3 = arg2[10];
+  Debug_Log(arg1,0xffffffff,string_Combat_Follow_005418cc);
+  *(uint32_t *)(arg1 + 0x3cdc) = 0x3f800000;
+  AICombat_Update(arg1,iVal3 + 8);
+  if (*(int32_t *)(arg1 + 0x3de4) == 0) {
+    HumanAI_EndAction(arg1,ptrVal1);
     return;
   }
-  if (*(int32_t *)(parameter1 + 0x3de8) == -1) {
-    AIAction_SetStep(parameter1,pointerValue1,pointerValue1[7],0);
+  if (*(int32_t *)(arg1 + 0x3de8) == -1) {
+    AIAction_SetStep(arg1,ptrVal1,ptrVal1[7],0);
     return;
   }
-  HumanAI_SetRun(parameter1);
+  HumanAI_SetRun(arg1);
   Debug_Log
-            (parameter1,0xffffffff,string_Tracking_target_at_node_d_005418b0,
-             *(uint32_t *)(parameter1 + 0x3de8));
-  if (*(char *)(parameter1 + 0x3df0) != '\0') {
-    parameter2 = (int32_t *)0x0;
-    AICombat_FindCover(&parameter2,parameter1,*(uint8_t *)(*(int32_t *)(parameter1 + 0x3de4) + 0x29),5);
-    if ((parameter2 != (int32_t *)0x0) && (*parameter2 != *(int32_t *)(parameter1 + 0x3e2c))) {
-      *(int32_t *)(parameter1 + 0x3de8) = *parameter2;
-      *(uint32_t *)(integerValue3 + 0x20) = 0;
+            (arg1,0xffffffff,string_Tracking_target_at_node_d_005418b0,
+             *(uint32_t *)(arg1 + 0x3de8));
+  if (*(char *)(arg1 + 0x3df0) != '\0') {
+    arg2 = (int32_t *)0x0;
+    AICombat_FindCover(&arg2,arg1,*(uint8_t *)(*(int32_t *)(arg1 + 0x3de4) + 0x29),5);
+    if ((arg2 != (int32_t *)0x0) && (*arg2 != *(int32_t *)(arg1 + 0x3e2c))) {
+      *(int32_t *)(arg1 + 0x3de8) = *arg2;
+      *(uint32_t *)(iVal3 + 0x20) = 0;
     }
-    *(uint8_t *)(parameter1 + 0x3df0) = 0;
+    *(uint8_t *)(arg1 + 0x3df0) = 0;
   }
-  characterValue2 = HumanAI_RunTo(parameter1,*(uint32_t *)(parameter1 + 0x3de8),parameter1 + 0x3eb0,0);
-  if (characterValue2 != '\0') {
-    *(uint32_t *)(parameter1 + 0x3de8) = 0xffffffff;
-    AIAction_SetStep(parameter1,pointerValue1,pointerValue1[7],0);
-    AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0xffffffff);
+  cVal2 = HumanAI_RunTo(arg1,*(uint32_t *)(arg1 + 0x3de8),arg1 + 0x3eb0,0);
+  if (cVal2 != '\0') {
+    *(uint32_t *)(arg1 + 0x3de8) = 0xffffffff;
+    AIAction_SetStep(arg1,ptrVal1,ptrVal1[7],0);
+    AITarget_SetState(*(uint32_t *)(arg1 + 0x3aa8),arg1,0xffffffff);
     return;
   }
-  if (*(char *)(*(int32_t *)(parameter1 + 0x3de4) + 0x29) != '\0') {
-    integerValue3 = *(int32_t *)(parameter1 + 0x3aa8);
-    stackDoubleValue_30 = *(double *)(integerValue3 + 0x110) - *(double *)(parameter1 + 0x20);
-    stackDoubleValue_28 = *(double *)(integerValue3 + 0x118) - *(double *)(parameter1 + 0x28);
-    stackDoubleValue_20 = *(double *)(integerValue3 + 0x120) - *(double *)(parameter1 + 0x30);
-    stackDoubleValue_18 = (double)*(float *)(parameter1 + 0x7c);
-    stackDoubleValue_10 = (double)*(float *)(parameter1 + 0x88);
-    stackDoubleValue_8 = (double)*(float *)(parameter1 + 0x94);
-    Vec3d_Normalize(&stackDoubleValue_30);
-    if (0.96 < stackDoubleValue_18 * stackDoubleValue_30 + stackDoubleValue_10 * stackDoubleValue_28 + stackDoubleValue_8 * stackDoubleValue_20) {
-      integerValue3 = AITarget_CountState(*(uint32_t *)(parameter1 + 0x3aa8),0);
-      if (3 < integerValue3) {
-        integerValue3 = AITarget_GetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1);
-        if (integerValue3 != 0) {
-          AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,2);
+  if (*(char *)(*(int32_t *)(arg1 + 0x3de4) + 0x29) != '\0') {
+    iVal3 = *(int32_t *)(arg1 + 0x3aa8);
+    stackD_30 = *(double *)(iVal3 + 0x110) - *(double *)(arg1 + 0x20);
+    stackD_28 = *(double *)(iVal3 + 0x118) - *(double *)(arg1 + 0x28);
+    stackD_20 = *(double *)(iVal3 + 0x120) - *(double *)(arg1 + 0x30);
+    stackD_18 = (double)*(float *)(arg1 + 0x7c);
+    stackD_10 = (double)*(float *)(arg1 + 0x88);
+    stackD_8 = (double)*(float *)(arg1 + 0x94);
+    Vec3d_Normalize(&stackD_30);
+    if (0.96 < stackD_18 * stackD_30 + stackD_10 * stackD_28 + stackD_8 * stackD_20) {
+      iVal3 = AITarget_CountState(*(uint32_t *)(arg1 + 0x3aa8),0);
+      if (3 < iVal3) {
+        iVal3 = AITarget_GetState(*(uint32_t *)(arg1 + 0x3aa8),arg1);
+        if (iVal3 != 0) {
+          AITarget_SetState(*(uint32_t *)(arg1 + 0x3aa8),arg1,2);
           return;
         }
       }
-      *(uint32_t *)(parameter1 + 0x3c8c) = 0x3f800000;
-      AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0);
+      *(uint32_t *)(arg1 + 0x3c8c) = 0x3f800000;
+      AITarget_SetState(*(uint32_t *)(arg1 + 0x3aa8),arg1,0);
       return;
     }
   }
-  AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0xffffffff);
+  AITarget_SetState(*(uint32_t *)(arg1 + 0x3aa8),arg1,0xffffffff);
   return;
 }

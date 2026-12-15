@@ -3,7 +3,7 @@
  *
  * Name      : PatrolRoute_Current
  * Module    : misc
- * Signature : uint32_t PatrolRoute_Current(int32_t parameter1)
+ * Signature : uint32_t PatrolRoute_Current(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-uint32_t PatrolRoute_Current(int32_t parameter1)
+uint32_t PatrolRoute_Current(int32_t arg1)
 {
-  return *(uint32_t *)(parameter1 + 4);
+  return *(uint32_t *)(arg1 + 4);
 }

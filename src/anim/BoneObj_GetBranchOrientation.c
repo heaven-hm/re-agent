@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetBranchOrientation
  * Module    : anim
- * Signature : uint32_t BoneObj_GetBranchOrientation(uint32_t parameter1,uint32_t parameter2,int32_t *parameter3)
+ * Signature : uint32_t BoneObj_GetBranchOrientation(uint32_t arg1,uint32_t arg2,int32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_GetBranchOrientation(uint32_t parameter1,uint32_t parameter2,int32_t *parameter3)
+uint32_t BoneObj_GetBranchOrientation(uint32_t arg1,uint32_t arg2,int32_t *arg3)
 {
-  CodePointer *codePointer1;
-  uint32_t unsignedValue2;
+  CodePointer *cPtr1;
+  uint32_t uVal2;
 
-  unsignedValue2 = 0xffffffff;
-  if (*parameter3 == 1) {
-    codePointer1 = *(CodePointer **)(parameter3[1] + 4);
-    if (codePointer1 != (CodePointer *)0x0) {
-      unsignedValue2 = (*codePointer1)(parameter1,parameter2,*(uint32_t *)(parameter3[1] + 0x10));
-      return unsignedValue2;
+  uVal2 = 0xffffffff;
+  if (*arg3 == 1) {
+    cPtr1 = *(CodePointer **)(arg3[1] + 4);
+    if (cPtr1 != (CodePointer *)0x0) {
+      uVal2 = (*cPtr1)(arg1,arg2,*(uint32_t *)(arg3[1] + 0x10));
+      return uVal2;
     }
   }
-  else if (*parameter3 == 0) {
-    unsignedValue2 = BoneObj_GetNodeOrientation(parameter1,parameter2,parameter3[1]);
+  else if (*arg3 == 0) {
+    uVal2 = BoneObj_GetNodeOrientation(arg1,arg2,arg3[1]);
   }
-  return unsignedValue2;
+  return uVal2;
 }

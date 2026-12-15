@@ -3,7 +3,7 @@
  *
  * Name      : Anim_SetTime
  * Module    : anim
- * Signature : void Anim_SetTime(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void Anim_SetTime(uint32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-void Anim_SetTime(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+void Anim_SetTime(uint32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = Anim_GetInst(parameter1,parameter2);
-  *(uint32_t *)(integerValue1 + 0x2c) = parameter3;
+  iVal1 = Anim_GetInst(arg1,arg2);
+  *(uint32_t *)(iVal1 + 0x2c) = arg3;
   return;
 }

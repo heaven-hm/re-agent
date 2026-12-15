@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_Init_004D9620
  * Module    : anim
- * Signature : void BoneDynCubeObj_Init_004D9620(uint32_t parameter1,int32_t parameter2,int16_t parameter3,uint32_t parameter4)
+ * Signature : void BoneDynCubeObj_Init_004D9620(uint32_t arg1,int32_t arg2,int16_t arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution+disambiguated (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "anim.h"
 
-void BoneDynCubeObj_Init_004D9620(uint32_t parameter1,int32_t parameter2,int16_t parameter3,uint32_t parameter4)
+void BoneDynCubeObj_Init_004D9620(uint32_t arg1,int32_t arg2,int16_t arg3,uint32_t arg4)
 {
-  long double floatValue1;
+  long double fVal1;
 
-  DynCubeObj_ClearRenderData(parameter2);
-  BoneObj_Create(parameter2 + 0x68,(int32_t)parameter3);
-  *(uint32_t *)(parameter2 + 0x74) = parameter4;
-  *(uint32_t *)(parameter2 + 0x78) = 0x3f800000;
-  *(uint32_t *)(parameter2 + 0x7c) = 0;
-  *(uint32_t *)(parameter2 + 0x80) = 0;
-  *(uint32_t *)(parameter2 + 0x84) = 0;
-  *(uint32_t *)(parameter2 + 0x88) = 0x3f800000;
-  *(uint32_t *)(parameter2 + 0x8c) = 0;
-  *(uint32_t *)(parameter2 + 0x90) = 0;
-  *(uint32_t *)(parameter2 + 0x94) = 0;
-  *(uint32_t *)(parameter2 + 0x98) = 0x3f800000;
-  *(uint32_t *)(parameter2 + 0x9c) = 0;
-  floatValue1 = (long double)VirModel_GetRadius(parameter4);
-  *(float *)(parameter2 + 0xa0) = (float)floatValue1;
-  *(uint32_t *)(parameter2 + 0xa4) = 0x3f800000;
-  *(uint32_t *)(parameter2 + 0xa8) = 0x3f800000;
-  *(uint32_t *)(parameter2 + 0xac) = 0x3f800000;
-  *(uint32_t *)(parameter2 + 0xd0) = 0;
-  *(uint32_t *)(parameter2 + 0xb0) = 0x3f800000;
-  *(uint32_t *)(parameter2 + 0xb4) = 0;
-  *(uint32_t *)(parameter2 + 0xb8) = 0;
-  *(uint32_t *)(parameter2 + 0xbc) = 0;
-  *(uint32_t *)(parameter2 + 0xc0) = 0;
-  *(uint32_t *)(parameter2 + 0xc4) = 0;
-  *(uint32_t *)(parameter2 + 200) = 0;
-  *(uint32_t *)(parameter2 + 0xcc) = 1;
-  *(uint32_t *)(parameter2 + 0xd4) = 1;
+  DynCubeObj_ClearRenderData(arg2);
+  BoneObj_Create(arg2 + 0x68,(int32_t)arg3);
+  *(uint32_t *)(arg2 + 0x74) = arg4;
+  *(uint32_t *)(arg2 + 0x78) = 0x3f800000;
+  *(uint32_t *)(arg2 + 0x7c) = 0;
+  *(uint32_t *)(arg2 + 0x80) = 0;
+  *(uint32_t *)(arg2 + 0x84) = 0;
+  *(uint32_t *)(arg2 + 0x88) = 0x3f800000;
+  *(uint32_t *)(arg2 + 0x8c) = 0;
+  *(uint32_t *)(arg2 + 0x90) = 0;
+  *(uint32_t *)(arg2 + 0x94) = 0;
+  *(uint32_t *)(arg2 + 0x98) = 0x3f800000;
+  *(uint32_t *)(arg2 + 0x9c) = 0;
+  fVal1 = (long double)VirModel_GetRadius(arg4);
+  *(float *)(arg2 + 0xa0) = (float)fVal1;
+  *(uint32_t *)(arg2 + 0xa4) = 0x3f800000;
+  *(uint32_t *)(arg2 + 0xa8) = 0x3f800000;
+  *(uint32_t *)(arg2 + 0xac) = 0x3f800000;
+  *(uint32_t *)(arg2 + 0xd0) = 0;
+  *(uint32_t *)(arg2 + 0xb0) = 0x3f800000;
+  *(uint32_t *)(arg2 + 0xb4) = 0;
+  *(uint32_t *)(arg2 + 0xb8) = 0;
+  *(uint32_t *)(arg2 + 0xbc) = 0;
+  *(uint32_t *)(arg2 + 0xc0) = 0;
+  *(uint32_t *)(arg2 + 0xc4) = 0;
+  *(uint32_t *)(arg2 + 200) = 0;
+  *(uint32_t *)(arg2 + 0xcc) = 1;
+  *(uint32_t *)(arg2 + 0xd4) = 1;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Vec3_ToAngles
  * Module    : core
- * Signature : void Vec3_ToAngles(float *parameter1,float *parameter2,float *parameter3)
+ * Signature : void Vec3_ToAngles(float *arg1,float *arg2,float *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "core.h"
 
-void Vec3_ToAngles(float *parameter1,float *parameter2,float *parameter3)
+void Vec3_ToAngles(float *arg1,float *arg2,float *arg3)
 {
-  float floatValue1;
-  long double floatValue2;
+  float fVal1;
+  long double fVal2;
 
-  if (*parameter1 == 0.0) {
-    *parameter3 = 0.0;
+  if (*arg1 == 0.0) {
+    *arg3 = 0.0;
   }
   else {
-    floatValue2 = (long double)fpatan((long double)parameter1[1],(long double)*parameter1);
-    *parameter3 = (float)floatValue2;
+    fVal2 = (long double)fpatan((long double)arg1[1],(long double)*arg1);
+    *arg3 = (float)fVal2;
   }
-  floatValue1 = SQRT(parameter1[2] * parameter1[2] + parameter1[1] * parameter1[1] + *parameter1 * *parameter1);
-  if (floatValue1 == 0.0) {
-    *parameter2 = 0.0;
+  fVal1 = SQRT(arg1[2] * arg1[2] + arg1[1] * arg1[1] + *arg1 * *arg1);
+  if (fVal1 == 0.0) {
+    *arg2 = 0.0;
     return;
   }
-  floatValue2 = (long double)Math_ASinF(parameter1[2] / floatValue1);
-  *parameter2 = (float)-floatValue2;
+  fVal2 = (long double)Math_ASinF(arg1[2] / fVal1);
+  *arg2 = (float)-fVal2;
   return;
 }

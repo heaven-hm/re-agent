@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_FreeFade
  * Module    : anim
- * Signature : void BoneObj_FreeFade(int32_t parameter1)
+ * Signature : void BoneObj_FreeFade(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "anim.h"
 
-void BoneObj_FreeFade(int32_t parameter1)
+void BoneObj_FreeFade(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
 
-  integerValue1 = *(int32_t *)(globalData_00a54654 + parameter1);
+  iVal1 = *(int32_t *)(globalData_00a54654 + arg1);
   globalData_00a54648 = globalData_00a54648 + -1;
-  if (integerValue1 != globalData_00a54648) {
-    integerValue4 = *(int32_t *)(globalData_00a54644 + globalData_00a54648 * 4) * globalData_00a54650 + globalData_00a54640;
-    unsignedValue2 = *(uint32_t *)(globalData_00a54644 + integerValue1 * 4);
-    integerValue3 = *(int32_t *)(globalData_00a54654 + integerValue4);
-    *(uint32_t *)(globalData_00a54644 + integerValue1 * 4) = *(uint32_t *)(globalData_00a54644 + integerValue3 * 4);
-    *(uint32_t *)(globalData_00a54644 + integerValue3 * 4) = unsignedValue2;
-    *(int32_t *)(globalData_00a54654 + integerValue4) = integerValue1;
+  if (iVal1 != globalData_00a54648) {
+    iVal4 = *(int32_t *)(globalData_00a54644 + globalData_00a54648 * 4) * globalData_00a54650 + globalData_00a54640;
+    uVal2 = *(uint32_t *)(globalData_00a54644 + iVal1 * 4);
+    iVal3 = *(int32_t *)(globalData_00a54654 + iVal4);
+    *(uint32_t *)(globalData_00a54644 + iVal1 * 4) = *(uint32_t *)(globalData_00a54644 + iVal3 * 4);
+    *(uint32_t *)(globalData_00a54644 + iVal3 * 4) = uVal2;
+    *(int32_t *)(globalData_00a54654 + iVal4) = iVal1;
   }
   return;
 }

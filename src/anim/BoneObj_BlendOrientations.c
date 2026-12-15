@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_BlendOrientations
  * Module    : anim
- * Signature : int32_t BoneObj_BlendOrientations (float *parameter1,int32_t parameter2,float *parameter3,int32_t parameter4,float *parameter5, uint32_t parameter6)
+ * Signature : int32_t BoneObj_BlendOrientations (float *arg1,int32_t arg2,float *arg3,int32_t arg4,float *arg5, uint32_t arg6)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,126 +15,126 @@
  */
 #include "anim.h"
 
-int32_t BoneObj_BlendOrientations (float *parameter1,int32_t parameter2,float *parameter3,int32_t parameter4,float *parameter5, uint32_t parameter6)
+int32_t BoneObj_BlendOrientations (float *arg1,int32_t arg2,float *arg3,int32_t arg4,float *arg5, uint32_t arg6)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  float floatValue8;
-  float floatValue9;
-  float floatValue10;
-  float floatValue11;
-  float floatValue12;
-  float floatValue13;
-  float floatValue14;
-  float floatValue15;
-  float floatValue16;
-  float floatValue17;
-  int32_t integerValue18;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  float fVal6;
+  float fVal7;
+  float fVal8;
+  float fVal9;
+  float fVal10;
+  float fVal11;
+  float fVal12;
+  float fVal13;
+  float fVal14;
+  float fVal15;
+  float fVal16;
+  float fVal17;
+  int32_t iVal18;
 
-  if (parameter2 == -1) {
-    if (parameter4 == -1) {
+  if (arg2 == -1) {
+    if (arg4 == -1) {
       return -1;
     }
-    for (integerValue18 = 5; integerValue18 != 0; integerValue18 = integerValue18 + -1) {
-      *parameter1 = *parameter5;
-      parameter5 = parameter5 + 1;
-      parameter1 = parameter1 + 1;
+    for (iVal18 = 5; iVal18 != 0; iVal18 = iVal18 + -1) {
+      *arg1 = *arg5;
+      arg5 = arg5 + 1;
+      arg1 = arg1 + 1;
     }
-    return parameter4;
+    return arg4;
   }
-  if (parameter4 == -1) {
-    for (integerValue18 = 5; integerValue18 != 0; integerValue18 = integerValue18 + -1) {
-      *parameter1 = *parameter3;
-      parameter3 = parameter3 + 1;
-      parameter1 = parameter1 + 1;
+  if (arg4 == -1) {
+    for (iVal18 = 5; iVal18 != 0; iVal18 = iVal18 + -1) {
+      *arg1 = *arg3;
+      arg3 = arg3 + 1;
+      arg1 = arg1 + 1;
     }
-    return parameter2;
+    return arg2;
   }
-  if (parameter2 == 0) {
-    if (parameter4 == 0) {
-      BoneObj_Slerp(parameter1,parameter3,parameter5,parameter6);
+  if (arg2 == 0) {
+    if (arg4 == 0) {
+      BoneObj_Slerp(arg1,arg3,arg5,arg6);
       return 0;
     }
-    floatValue1 = parameter3[1];
-    floatValue2 = parameter3[2];
-    floatValue3 = parameter5[2];
-    floatValue4 = parameter5[1];
-    floatValue5 = parameter5[3];
-    floatValue6 = *parameter5;
-    floatValue7 = parameter3[2];
-    floatValue8 = parameter3[1];
-    floatValue9 = parameter3[3];
-    floatValue10 = *parameter3;
-    floatValue11 = parameter5[1];
-    floatValue12 = parameter5[2];
-    floatValue13 = (*parameter5 + parameter5[2]) * (*parameter3 + parameter3[1]);
-    floatValue17 = (parameter5[3] + parameter5[1]) * (parameter3[3] - parameter3[2]);
-    floatValue14 = (parameter5[3] - parameter5[1]) * (parameter3[3] + parameter3[2]);
-    floatValue15 = floatValue14 + floatValue17 + floatValue13;
-    floatValue16 = ((parameter5[2] - *parameter5) * (*parameter3 - parameter3[1]) + floatValue15) * 0.5;
-    *parameter1 = ((*parameter3 + parameter3[3]) * (parameter5[3] + *parameter5) + floatValue16) - floatValue15;
-    floatValue14 = (floatValue16 + (floatValue7 + floatValue8) * (floatValue5 - floatValue6)) - floatValue14;
-    parameter1[1] = floatValue14;
-    floatValue17 = (floatValue16 + (floatValue11 + floatValue12) * (floatValue9 - floatValue10)) - floatValue17;
-    parameter1[2] = floatValue17;
-    floatValue13 = ((floatValue3 - floatValue4) * (floatValue1 - floatValue2) + floatValue16) - floatValue13;
-    parameter1[3] = floatValue13;
-    floatValue1 = (float)((int32_t)parameter3[4] + 1 + (int32_t)parameter5[4]);
-    parameter1[4] = floatValue1;
-    if ((int32_t)floatValue1 < 0x3e9) {
+    fVal1 = arg3[1];
+    fVal2 = arg3[2];
+    fVal3 = arg5[2];
+    fVal4 = arg5[1];
+    fVal5 = arg5[3];
+    fVal6 = *arg5;
+    fVal7 = arg3[2];
+    fVal8 = arg3[1];
+    fVal9 = arg3[3];
+    fVal10 = *arg3;
+    fVal11 = arg5[1];
+    fVal12 = arg5[2];
+    fVal13 = (*arg5 + arg5[2]) * (*arg3 + arg3[1]);
+    fVal17 = (arg5[3] + arg5[1]) * (arg3[3] - arg3[2]);
+    fVal14 = (arg5[3] - arg5[1]) * (arg3[3] + arg3[2]);
+    fVal15 = fVal14 + fVal17 + fVal13;
+    fVal16 = ((arg5[2] - *arg5) * (*arg3 - arg3[1]) + fVal15) * 0.5;
+    *arg1 = ((*arg3 + arg3[3]) * (arg5[3] + *arg5) + fVal16) - fVal15;
+    fVal14 = (fVal16 + (fVal7 + fVal8) * (fVal5 - fVal6)) - fVal14;
+    arg1[1] = fVal14;
+    fVal17 = (fVal16 + (fVal11 + fVal12) * (fVal9 - fVal10)) - fVal17;
+    arg1[2] = fVal17;
+    fVal13 = ((fVal3 - fVal4) * (fVal1 - fVal2) + fVal16) - fVal13;
+    arg1[3] = fVal13;
+    fVal1 = (float)((int32_t)arg3[4] + 1 + (int32_t)arg5[4]);
+    arg1[4] = fVal1;
+    if ((int32_t)fVal1 < 0x3e9) {
       return 1;
     }
-    parameter1[4] = 0.0;
-    floatValue1 = 1.0 / SQRT(floatValue14 * floatValue14 + floatValue17 * floatValue17 + floatValue13 * floatValue13 + *parameter1 * *parameter1);
-    *parameter1 = *parameter1 * floatValue1;
-    parameter1[1] = floatValue14 * floatValue1;
-    parameter1[2] = floatValue17 * floatValue1;
-    parameter1[3] = floatValue13 * floatValue1;
+    arg1[4] = 0.0;
+    fVal1 = 1.0 / SQRT(fVal14 * fVal14 + fVal17 * fVal17 + fVal13 * fVal13 + *arg1 * *arg1);
+    *arg1 = *arg1 * fVal1;
+    arg1[1] = fVal14 * fVal1;
+    arg1[2] = fVal17 * fVal1;
+    arg1[3] = fVal13 * fVal1;
     return 1;
   }
-  if (parameter4 == 1) {
-    BoneObj_Slerp(parameter1,parameter3,parameter5,parameter6);
+  if (arg4 == 1) {
+    BoneObj_Slerp(arg1,arg3,arg5,arg6);
     return 1;
   }
-  floatValue1 = parameter3[2];
-  floatValue2 = parameter3[1];
-  floatValue3 = parameter5[1];
-  floatValue4 = parameter5[2];
-  floatValue5 = parameter3[3];
-  floatValue6 = *parameter3;
-  floatValue7 = parameter5[1];
-  floatValue8 = parameter5[2];
-  floatValue9 = parameter5[3];
-  floatValue10 = *parameter5;
-  floatValue11 = parameter3[2];
-  floatValue12 = parameter3[1];
-  floatValue13 = (*parameter3 + parameter3[2]) * (parameter5[1] + *parameter5);
-  floatValue17 = (parameter3[3] + parameter3[1]) * (parameter5[3] - parameter5[2]);
-  floatValue14 = (parameter3[3] - parameter3[1]) * (parameter5[3] + parameter5[2]);
-  floatValue15 = floatValue14 + floatValue17 + floatValue13;
-  floatValue16 = ((parameter3[2] - *parameter3) * (*parameter5 - parameter5[1]) + floatValue15) * 0.5;
-  *parameter1 = ((*parameter3 + parameter3[3]) * (parameter5[3] + *parameter5) + floatValue16) - floatValue15;
-  floatValue14 = (floatValue16 + (floatValue7 + floatValue8) * (floatValue5 - floatValue6)) - floatValue14;
-  parameter1[1] = floatValue14;
-  floatValue17 = (floatValue16 + (floatValue11 + floatValue12) * (floatValue9 - floatValue10)) - floatValue17;
-  parameter1[2] = floatValue17;
-  floatValue13 = ((floatValue3 - floatValue4) * (floatValue1 - floatValue2) + floatValue16) - floatValue13;
-  parameter1[3] = floatValue13;
-  floatValue1 = (float)((int32_t)parameter3[4] + 1 + (int32_t)parameter5[4]);
-  parameter1[4] = floatValue1;
-  if ((int32_t)floatValue1 < 0x3e9) {
+  fVal1 = arg3[2];
+  fVal2 = arg3[1];
+  fVal3 = arg5[1];
+  fVal4 = arg5[2];
+  fVal5 = arg3[3];
+  fVal6 = *arg3;
+  fVal7 = arg5[1];
+  fVal8 = arg5[2];
+  fVal9 = arg5[3];
+  fVal10 = *arg5;
+  fVal11 = arg3[2];
+  fVal12 = arg3[1];
+  fVal13 = (*arg3 + arg3[2]) * (arg5[1] + *arg5);
+  fVal17 = (arg3[3] + arg3[1]) * (arg5[3] - arg5[2]);
+  fVal14 = (arg3[3] - arg3[1]) * (arg5[3] + arg5[2]);
+  fVal15 = fVal14 + fVal17 + fVal13;
+  fVal16 = ((arg3[2] - *arg3) * (*arg5 - arg5[1]) + fVal15) * 0.5;
+  *arg1 = ((*arg3 + arg3[3]) * (arg5[3] + *arg5) + fVal16) - fVal15;
+  fVal14 = (fVal16 + (fVal7 + fVal8) * (fVal5 - fVal6)) - fVal14;
+  arg1[1] = fVal14;
+  fVal17 = (fVal16 + (fVal11 + fVal12) * (fVal9 - fVal10)) - fVal17;
+  arg1[2] = fVal17;
+  fVal13 = ((fVal3 - fVal4) * (fVal1 - fVal2) + fVal16) - fVal13;
+  arg1[3] = fVal13;
+  fVal1 = (float)((int32_t)arg3[4] + 1 + (int32_t)arg5[4]);
+  arg1[4] = fVal1;
+  if ((int32_t)fVal1 < 0x3e9) {
     return 1;
   }
-  parameter1[4] = 0.0;
-  floatValue1 = 1.0 / SQRT(*parameter1 * *parameter1 + floatValue14 * floatValue14 + floatValue17 * floatValue17 + floatValue13 * floatValue13);
-  *parameter1 = *parameter1 * floatValue1;
-  parameter1[1] = floatValue14 * floatValue1;
-  parameter1[2] = floatValue17 * floatValue1;
-  parameter1[3] = floatValue13 * floatValue1;
+  arg1[4] = 0.0;
+  fVal1 = 1.0 / SQRT(*arg1 * *arg1 + fVal14 * fVal14 + fVal17 * fVal17 + fVal13 * fVal13);
+  *arg1 = *arg1 * fVal1;
+  arg1[1] = fVal14 * fVal1;
+  arg1[2] = fVal17 * fVal1;
+  arg1[3] = fVal13 * fVal1;
   return 1;
 }

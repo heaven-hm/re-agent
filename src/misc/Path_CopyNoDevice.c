@@ -3,7 +3,7 @@
  *
  * Name      : Path_CopyNoDevice
  * Module    : misc
- * Signature : char * Path_CopyNoDevice(char *parameter1,size_t parameter2,char *parameter3)
+ * Signature : char * Path_CopyNoDevice(char *arg1,size_t arg2,char *arg3)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "misc.h"
 
-char * Path_CopyNoDevice(char *parameter1,size_t parameter2,char *parameter3)
+char * Path_CopyNoDevice(char *arg1,size_t arg2,char *arg3)
 {
-  char characterValue1;
-  int32_t integerValue2;
+  char cVal1;
+  int32_t iVal2;
 
-  integerValue2 = 0;
-  characterValue1 = *parameter3;
+  iVal2 = 0;
+  cVal1 = *arg3;
   while( true ) {
-    if (characterValue1 == '\0') {
-      if (parameter1 != (char *)0x0) {
-        Unresolved_004A5500(parameter1,parameter3,parameter2);
-        parameter1[parameter2 - 1] = '\0';
+    if (cVal1 == '\0') {
+      if (arg1 != (char *)0x0) {
+        Unresolved_004A5500(arg1,arg3,arg2);
+        arg1[arg2 - 1] = '\0';
       }
-      return parameter3;
+      return arg3;
     }
-    if (characterValue1 == ':') break;
-    characterValue1 = parameter3[integerValue2 + 1];
-    integerValue2 = integerValue2 + 1;
+    if (cVal1 == ':') break;
+    cVal1 = arg3[iVal2 + 1];
+    iVal2 = iVal2 + 1;
   }
-  if (parameter1 != (char *)0x0) {
-    Unresolved_004A5500(parameter1,parameter3 + integerValue2 + 1,parameter2);
-    parameter1[parameter2 - 1] = '\0';
+  if (arg1 != (char *)0x0) {
+    Unresolved_004A5500(arg1,arg3 + iVal2 + 1,arg2);
+    arg1[arg2 - 1] = '\0';
   }
-  return parameter3 + integerValue2 + 1;
+  return arg3 + iVal2 + 1;
 }

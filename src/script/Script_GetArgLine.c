@@ -3,7 +3,7 @@
  *
  * Name      : Script_GetArgLine
  * Module    : script
- * Signature : uint32_t Script_GetArgLine(int32_t parameter1,int32_t parameter2)
+ * Signature : uint32_t Script_GetArgLine(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "script.h"
 
-uint32_t Script_GetArgLine(int32_t parameter1,int32_t parameter2)
+uint32_t Script_GetArgLine(int32_t arg1,int32_t arg2)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  if (*(int32_t *)(parameter1 + 4) == 0) {
-    return *(uint32_t *)(*(int32_t *)(*(int32_t *)(parameter1 + 8) + parameter2 * 4) + 0x24);
+  if (*(int32_t *)(arg1 + 4) == 0) {
+    return *(uint32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 8) + arg2 * 4) + 0x24);
   }
-  unsignedValue1 = Qvm_GetArgLine(parameter1,parameter2);
-  return unsignedValue1;
+  uVal1 = Qvm_GetArgLine(arg1,arg2);
+  return uVal1;
 }

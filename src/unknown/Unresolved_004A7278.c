@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A7278
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A7278(double *parameter1)
+ * Signature : uint32_t Unresolved_004A7278(double *arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A7278(double *parameter1)
+uint32_t Unresolved_004A7278(double *arg1)
 {
-  if (0.0 <= *parameter1) {
+  if (0.0 <= *arg1) {
     return 1;
   }
   return 0;

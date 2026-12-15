@@ -17,32 +17,37 @@
 
 void MagicObj_Open(void)
 {
-  uint32_t unsignedValue1;
-  uint8_t unsignedValue2;
-  uint16_t unsignedValue3;
-  uint32_t unsignedValue4;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint8_t uVal2;
+  uint16_t uVal3;
+  uint32_t uVal4;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint16_t extraOutVar02;
+  uint16_t extraOutVar03;
+  uint16_t extraOutVar04;
 
-  unsignedValue4 = RigidDynCubeObj_GetType(0,0);
-  unsignedValue3 = TaskType_New(string_MagicObj_00548660,0x138,unsignedValue4);
-  _globalData_00548648 = ((uint32_t)(((uint64_t)(_globalData_0054864a) << 16) | ((uint64_t)(unsignedValue3) & 0xFFFFULL)));
-  unsignedValue2 = QTask_UnableToAllocateEven(0);
-  _globalData_00548648 = ((uint32_t)(((uint64_t)(unsignedValue2) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL)));
-  unsignedValue2 = QTask_UnableToAllocateEven(0);
-  unsignedValue1 = _globalData_00548648;
-  _globalData_00548648 = ((uint32_t)(((uint64_t)(unsignedValue2) << 24) | ((uint64_t)(_globalData_00548648) & 0xFFFFFFULL)));
-  QTask_RemoveEventCallback(unsignedValue1 & 0xffff,4,0);
-  unsignedValue4 = RigidDynCubeObj_GetEvent2(MagicObj_EnterHandler);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),unsignedValue4);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),1,MagicObj_RunHandler);
+  uVal4 = RigidDynCubeObj_GetType(0,0);
+  uVal3 = TaskType_New(string_MagicObj_00548660,0x138,uVal4);
+  _globalData_00548648 = ((uint32_t)(((uint64_t)(_globalData_0054864a) << 16) | ((uint64_t)(uVal3) & 0xFFFFULL)));
+  uVal2 = QTask_UnableToAllocateEven(0);
+  _globalData_00548648 = ((uint32_t)(((uint64_t)(uVal2) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL)));
+  uVal2 = QTask_UnableToAllocateEven(0);
+  uVal1 = _globalData_00548648;
+  _globalData_00548648 = ((uint32_t)(((uint64_t)(uVal2) << 24) | ((uint64_t)(_globalData_00548648) & 0xFFFFFFULL)));
+  QTask_RemoveEventCallback(uVal1 & 0xffff,4,0);
+  uVal4 = RigidDynCubeObj_GetEvent2(MagicObj_EnterHandler);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),uVal4);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),1,MagicObj_RunHandler);
   QTask_RemoveEventCallback
-            (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),0,MagicObj_CreateHandler);
-  unsignedValue4 = MagicObj_GetMoveEvent(MagicObj_MoveHandler);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),unsignedValue4);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),0xc,PhysicsMagicObj_Slot12);
-  unsignedValue4 = RigidDynCubeObj_GetEvent3(Task_Nothing);
-  QTask_RemoveEventCallback(_globalData_00548648 & 0xffff,unsignedValue4);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),2,VehiclePart_Delete);
+            (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),0,MagicObj_CreateHandler);
+  uVal4 = MagicObj_GetMoveEvent(MagicObj_MoveHandler);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),uVal4);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),0xc,PhysicsMagicObj_Slot12);
+  uVal4 = RigidDynCubeObj_GetEvent3(Task_Nothing);
+  QTask_RemoveEventCallback(_globalData_00548648 & 0xffff,uVal4);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00548648) & 0xFFFFULL))),2,VehiclePart_Delete);
   Script_RegisterConstant(string_TASKTYPE_MAGICOBJ_0054864c,_globalData_00548648 & 0xffff);
   return;
 }

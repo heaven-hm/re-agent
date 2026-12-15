@@ -3,7 +3,7 @@
  *
  * Name      : LevelScript_Run
  * Module    : core
- * Signature : void LevelScript_Run(int32_t parameter1)
+ * Signature : void LevelScript_Run(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "core.h"
 
-void LevelScript_Run(int32_t parameter1)
+void LevelScript_Run(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t stackUnsignedValue_8;
-  char stackCharacterValue_4;
+  int32_t *ptrVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t *uPtr4;
+  uint32_t stackU_8;
+  char stackC_4;
 
-  if (*(int32_t *)(parameter1 + 0x24) == 0) {
-    unsignedPointer4 = *(uint32_t **)(parameter1 + 8);
-    *(uint32_t *)(parameter1 + 0x24) = -(uint32_t)(*unsignedPointer4 != 0) & (uint32_t)unsignedPointer4;
-    if ((*unsignedPointer4 != 0) && (unsignedPointer4 != (uint32_t *)0x0)) {
+  if (*(int32_t *)(arg1 + 0x24) == 0) {
+    uPtr4 = *(uint32_t **)(arg1 + 8);
+    *(uint32_t *)(arg1 + 0x24) = -(uint32_t)(*uPtr4 != 0) & (uint32_t)uPtr4;
+    if ((*uPtr4 != 0) && (uPtr4 != (uint32_t *)0x0)) {
       do {
-        pointerValue1 = (int32_t *)*unsignedPointer4;
-        if (pointerValue1 == (int32_t *)0x0) {
-          unsignedValue3 = 0;
+        ptrVal1 = (int32_t *)*uPtr4;
+        if (ptrVal1 == (int32_t *)0x0) {
+          uVal3 = 0;
         }
         else {
-          unsignedValue3 = -(uint32_t)(*pointerValue1 != 0) & (uint32_t)pointerValue1;
+          uVal3 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
         }
-        (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue3;
+        (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
         globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        unsignedValue3 = Param_GetChangedEvent();
-        if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer4[7]] != (CodePointer *)0x0
+        uVal3 = Param_GetChangedEvent();
+        if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr4[7]] != (CodePointer *)0x0
            ) {
-          (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer4[7]])(unsignedPointer4,0);
+          (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr4[7]])(uPtr4,0);
         }
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-        unsignedPointer4 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-      } while (unsignedPointer4 != (uint32_t *)0x0);
+        uPtr4 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      } while (uPtr4 != (uint32_t *)0x0);
     }
   }
   while( true ) {
-    integerValue2 = *(int32_t *)(parameter1 + 0x24);
-    stackUnsignedValue_8 = *(uint32_t *)(parameter1 + 0x20);
-    stackCharacterValue_4 = '\0';
-    if ((integerValue2 == 0) ||
-       ((*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(integerValue2 + 0x1c) + (uint32_t)globalData_0054f6f2 * 0x180])
-                  (integerValue2,&stackUnsignedValue_8), stackCharacterValue_4 == '\0')) break;
-    pointerValue1 = (int32_t *)**(uint32_t **)(parameter1 + 0x24);
-    if (pointerValue1 == (int32_t *)0x0) {
-      *(uint32_t *)(parameter1 + 0x24) = 0;
+    iVal2 = *(int32_t *)(arg1 + 0x24);
+    stackU_8 = *(uint32_t *)(arg1 + 0x20);
+    stackC_4 = '\0';
+    if ((iVal2 == 0) ||
+       ((*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(iVal2 + 0x1c) + (uint32_t)globalData_0054f6f2 * 0x180])
+                  (iVal2,&stackU_8), stackC_4 == '\0')) break;
+    ptrVal1 = (int32_t *)**(uint32_t **)(arg1 + 0x24);
+    if (ptrVal1 == (int32_t *)0x0) {
+      *(uint32_t *)(arg1 + 0x24) = 0;
     }
     else {
-      *(uint32_t *)(parameter1 + 0x24) = -(uint32_t)(*pointerValue1 != 0) & (uint32_t)pointerValue1;
+      *(uint32_t *)(arg1 + 0x24) = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
     }
   }
   return;

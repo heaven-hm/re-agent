@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Compile
  * Module    : script
- * Signature : uint32_t Regex_Compile(int32_t *parameter1,int32_t *parameter2,uint32_t parameter3)
+ * Signature : uint32_t Regex_Compile(int32_t *arg1,int32_t *arg2,uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,310 +15,310 @@
  */
 #include "script.h"
 
-uint32_t Regex_Compile(int32_t *parameter1,int32_t *parameter2,uint32_t parameter3)
+uint32_t Regex_Compile(int32_t *arg1,int32_t *arg2,uint32_t arg3)
 {
-  char characterValue1;
-  char characterValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  uint32_t unsignedValue7;
-  int32_t *pointerValue8;
-  int32_t integerValue9;
-  int32_t integerValue10;
-  int32_t *pointerValue11;
-  int32_t *pointerValue12;
-  char *codePointer13;
-  uint32_t *unsignedPointer14;
-  int32_t *pointerValue15;
-  bool byteValue16;
-  int32_t localValue_b30;
-  int32_t localValue_b2c;
-  uint32_t localValue_b28;
-  int32_t *localValue_b24;
-  int32_t localValue_b20;
-  int32_t localValue_b1c;
-  int32_t localValue_b14;
-  int32_t *localValue_b10;
-  int32_t localValue_b08;
-  int32_t localValue_b04;
-  int32_t localValue_b00 [2];
-  uint8_t localValue_af7;
-  uint8_t localValue_af6;
-  uint8_t localValue_af3;
-  char localValue_a00 [512];
-  int32_t localValue_800 [256];
-  int32_t localValue_400 [256];
+  char cVal1;
+  char cVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  uint32_t uVal7;
+  int32_t *ptrVal8;
+  int32_t iVal9;
+  int32_t iVal10;
+  int32_t *ptrVal11;
+  int32_t *ptrVal12;
+  char *cPtr13;
+  uint32_t *uPtr14;
+  int32_t *ptrVal15;
+  bool bVal16;
+  int32_t local_b30;
+  int32_t local_b2c;
+  uint32_t local_b28;
+  int32_t *local_b24;
+  int32_t local_b20;
+  int32_t local_b1c;
+  int32_t local_b14;
+  int32_t *local_b10;
+  int32_t local_b08;
+  int32_t local_b04;
+  int32_t local_b00 [2];
+  uint8_t local_af7;
+  uint8_t local_af6;
+  uint8_t local_af3;
+  char local_a00 [512];
+  int32_t local_800 [256];
+  int32_t local_400 [256];
 
-  integerValue3 = Regex_Expand(localValue_a00,parameter3);
-  if (integerValue3 == 0) {
+  iVal3 = Regex_Expand(local_a00,arg3);
+  if (iVal3 == 0) {
     return 0;
   }
-  integerValue3 = 0;
-  localValue_b28 = 0;
-  localValue_b30 = 0;
-  localValue_b20 = 0;
-  localValue_b04 = 0;
-  localValue_b14 = -1;
-  Regex_InitClasses(parameter2,&localValue_b28);
-  unsignedValue5 = 0xffffffff;
-  codePointer13 = localValue_a00;
+  iVal3 = 0;
+  local_b28 = 0;
+  local_b30 = 0;
+  local_b20 = 0;
+  local_b04 = 0;
+  local_b14 = -1;
+  Regex_InitClasses(arg2,&local_b28);
+  uVal5 = 0xffffffff;
+  cPtr13 = local_a00;
   do {
-    if (unsignedValue5 == 0) break;
-    unsignedValue5 = unsignedValue5 - 1;
-    characterValue1 = *codePointer13;
-    codePointer13 = codePointer13 + 1;
-  } while (characterValue1 != '\0');
-  integerValue6 = ~unsignedValue5 - 1;
-  integerValue9 = 0;
-  localValue_b1c = 0;
-  if (0 < integerValue6) {
-    localValue_b24 = localValue_800;
-    localValue_b10 = localValue_400;
-    integerValue10 = 1;
-    pointerValue8 = parameter1;
+    if (uVal5 == 0) break;
+    uVal5 = uVal5 - 1;
+    cVal1 = *cPtr13;
+    cPtr13 = cPtr13 + 1;
+  } while (cVal1 != '\0');
+  iVal6 = ~uVal5 - 1;
+  iVal9 = 0;
+  local_b1c = 0;
+  if (0 < iVal6) {
+    local_b24 = local_800;
+    local_b10 = local_400;
+    iVal10 = 1;
+    ptrVal8 = arg1;
     do {
-      integerValue3 = localValue_b14;
-      switch(localValue_a00[integerValue9]) {
+      iVal3 = local_b14;
+      switch(local_a00[iVal9]) {
       case '$':
-        pointerValue8[2] = 0x4000;
+        ptrVal8[2] = 0x4000;
         goto label_004afe0f;
       case '(':
-        pointerValue8[2] = 0x8000;
-        *localValue_b24 = localValue_b14;
-        pointerValue8[4] = -1;
-        pointerValue8[3] = integerValue10;
-        pointerValue8[1] = localValue_b04;
-        localValue_b14 = localValue_b04;
-        localValue_b04 = localValue_b04 + 1;
-        *localValue_b10 = localValue_b1c;
-        localValue_b30 = localValue_b30 + 1;
-        localValue_b10 = localValue_b10 + 1;
-        localValue_b24 = localValue_b24 + 1;
-        *pointerValue8 = integerValue3;
+        ptrVal8[2] = 0x8000;
+        *local_b24 = local_b14;
+        ptrVal8[4] = -1;
+        ptrVal8[3] = iVal10;
+        ptrVal8[1] = local_b04;
+        local_b14 = local_b04;
+        local_b04 = local_b04 + 1;
+        *local_b10 = local_b1c;
+        local_b30 = local_b30 + 1;
+        local_b10 = local_b10 + 1;
+        local_b24 = local_b24 + 1;
+        *ptrVal8 = iVal3;
         break;
       case ')':
-        if (localValue_b30 == 0) {
+        if (local_b30 == 0) {
           return 0;
         }
-        localValue_b10 = localValue_b10 + -1;
-        localValue_b24 = localValue_b24 + -1;
-        localValue_b08 = *localValue_b10;
-        integerValue3 = *localValue_b24;
-        pointerValue8[1] = localValue_b14;
-        *pointerValue8 = integerValue3;
-        pointerValue8[2] = 0x10000;
-        pointerValue8[4] = -1;
-        pointerValue8[3] = integerValue10;
-        parameter1[localValue_b08 * 5 + 4] = integerValue10;
-        localValue_b30 = localValue_b30 + -1;
-        localValue_b14 = integerValue3;
+        local_b10 = local_b10 + -1;
+        local_b24 = local_b24 + -1;
+        local_b08 = *local_b10;
+        iVal3 = *local_b24;
+        ptrVal8[1] = local_b14;
+        *ptrVal8 = iVal3;
+        ptrVal8[2] = 0x10000;
+        ptrVal8[4] = -1;
+        ptrVal8[3] = iVal10;
+        arg1[local_b08 * 5 + 4] = iVal10;
+        local_b30 = local_b30 + -1;
+        local_b14 = iVal3;
         break;
       case '*':
-        if (integerValue10 == 1) {
+        if (iVal10 == 1) {
           return 0;
         }
-        unsignedValue5 = pointerValue8[-3];
-        localValue_b1c = localValue_b1c + -1;
-        integerValue10 = integerValue10 + -1;
-        if ((0xff < (int32_t)unsignedValue5) && ((unsignedValue5 & 0x11000) == 0)) {
+        uVal5 = ptrVal8[-3];
+        local_b1c = local_b1c + -1;
+        iVal10 = iVal10 + -1;
+        if ((0xff < (int32_t)uVal5) && ((uVal5 & 0x11000) == 0)) {
           return 0;
         }
-        if ((unsignedValue5 & 0x10000) == 0) {
-          pointerValue8[-2] = localValue_b1c;
-          pointerValue8[-3] = pointerValue8[-3] | 0x200;
-          pointerValue8[-1] = integerValue10;
-          pointerValue8 = pointerValue8 + -5;
+        if ((uVal5 & 0x10000) == 0) {
+          ptrVal8[-2] = local_b1c;
+          ptrVal8[-3] = ptrVal8[-3] | 0x200;
+          ptrVal8[-1] = iVal10;
+          ptrVal8 = ptrVal8 + -5;
         }
         else {
-          pointerValue8[-2] = localValue_b08;
-          parameter1[localValue_b08 * 5 + 2] = parameter1[localValue_b08 * 5 + 2] | 0x20000;
-          pointerValue8[-3] = pointerValue8[-3] | 0x200;
-          pointerValue8[-1] = integerValue10;
-          pointerValue8 = pointerValue8 + -5;
+          ptrVal8[-2] = local_b08;
+          arg1[local_b08 * 5 + 2] = arg1[local_b08 * 5 + 2] | 0x20000;
+          ptrVal8[-3] = ptrVal8[-3] | 0x200;
+          ptrVal8[-1] = iVal10;
+          ptrVal8 = ptrVal8 + -5;
         }
         break;
       case '.':
-        pointerValue8[2] = 0x1000;
+        ptrVal8[2] = 0x1000;
         goto label_004afe0f;
       case '/':
-        integerValue9 = integerValue9 + 1;
+        iVal9 = iVal9 + 1;
       default:
-        unsignedValue5 = (uint32_t)localValue_a00[integerValue9];
+        uVal5 = (uint32_t)local_a00[iVal9];
         goto label_004afe0c;
       case '?':
-        if (integerValue10 == 1) {
+        if (iVal10 == 1) {
           return 0;
         }
-        localValue_b1c = localValue_b1c + -1;
-        integerValue10 = integerValue10 + -1;
-        if ((pointerValue8[-3] & 0x10000U) != 0) {
-          parameter1[localValue_b08 * 5 + 2] = parameter1[localValue_b08 * 5 + 2] | 0x20000;
+        local_b1c = local_b1c + -1;
+        iVal10 = iVal10 + -1;
+        if ((ptrVal8[-3] & 0x10000U) != 0) {
+          arg1[local_b08 * 5 + 2] = arg1[local_b08 * 5 + 2] | 0x20000;
         }
-        pointerValue8[-2] = integerValue10;
-        pointerValue8[-1] = integerValue10;
-        pointerValue8[-3] = pointerValue8[-3] | 0x40000;
-        pointerValue8 = pointerValue8 + -5;
+        ptrVal8[-2] = iVal10;
+        ptrVal8[-1] = iVal10;
+        ptrVal8[-3] = ptrVal8[-3] | 0x40000;
+        ptrVal8 = ptrVal8 + -5;
         break;
       case '[':
-        localValue_b2c = integerValue9 + 1;
-        pointerValue12 = localValue_b00;
-        for (integerValue3 = 0x40; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-          *pointerValue12 = 0;
-          pointerValue12 = pointerValue12 + 1;
+        local_b2c = iVal9 + 1;
+        ptrVal12 = local_b00;
+        for (iVal3 = 0x40; iVal3 != 0; iVal3 = iVal3 + -1) {
+          *ptrVal12 = 0;
+          ptrVal12 = ptrVal12 + 1;
         }
-        characterValue1 = localValue_a00[integerValue9 + 1];
-        if (characterValue1 == '~') {
-          localValue_b2c = integerValue9 + 2;
+        cVal1 = local_a00[iVal9 + 1];
+        if (cVal1 == '~') {
+          local_b2c = iVal9 + 2;
         }
-        characterValue2 = localValue_a00[localValue_b2c];
-        integerValue9 = localValue_b2c;
-        while (characterValue2 != ']') {
-          if (integerValue6 <= integerValue9) {
+        cVal2 = local_a00[local_b2c];
+        iVal9 = local_b2c;
+        while (cVal2 != ']') {
+          if (iVal6 <= iVal9) {
             return 0;
           }
-          if (characterValue2 == '\\') {
-            integerValue3 = integerValue9 + 1;
-            integerValue9 = integerValue9 + 1;
-            switch(localValue_a00[integerValue3]) {
+          if (cVal2 == '\\') {
+            iVal3 = iVal9 + 1;
+            iVal9 = iVal9 + 1;
+            switch(local_a00[iVal3]) {
             case '\0':
               goto switchTable_004afc77_caseD_0;
             default:
-              *(uint8_t *)((int32_t)localValue_b00 + (int32_t)localValue_a00[integerValue3]) = 1;
+              *(uint8_t *)((int32_t)local_b00 + (int32_t)local_a00[iVal3]) = 1;
               break;
             case 'N':
             case 'n':
-              localValue_af6 = 1;
+              local_af6 = 1;
               break;
             case 'R':
             case 'r':
-              localValue_af3 = 1;
+              local_af3 = 1;
               break;
             case 'T':
             case 't':
-              localValue_af7 = 1;
+              local_af7 = 1;
             }
           }
-          else if (characterValue2 == '/') {
-            integerValue3 = integerValue9 + 1;
-            integerValue9 = integerValue9 + 1;
-            *(uint8_t *)((int32_t)localValue_b00 + (int32_t)localValue_a00[integerValue3]) = 1;
+          else if (cVal2 == '/') {
+            iVal3 = iVal9 + 1;
+            iVal9 = iVal9 + 1;
+            *(uint8_t *)((int32_t)local_b00 + (int32_t)local_a00[iVal3]) = 1;
           }
-          else if (localValue_a00[integerValue9 + 1] == '-') {
-            integerValue3 = integerValue9 + 2;
-            integerValue9 = integerValue9 + 2;
-            integerValue4 = (int32_t)characterValue2;
-            if (localValue_a00[integerValue3] <= integerValue4) {
+          else if (local_a00[iVal9 + 1] == '-') {
+            iVal3 = iVal9 + 2;
+            iVal9 = iVal9 + 2;
+            iVal4 = (int32_t)cVal2;
+            if (local_a00[iVal3] <= iVal4) {
               return 0;
             }
-            unsignedValue7 = (localValue_a00[integerValue3] - integerValue4) + 1;
-            unsignedPointer14 = (uint32_t *)((int32_t)localValue_b00 + integerValue4);
-            for (unsignedValue5 = unsignedValue7 >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-              *unsignedPointer14 = 0x1010101;
-              unsignedPointer14 = unsignedPointer14 + 1;
+            uVal7 = (local_a00[iVal3] - iVal4) + 1;
+            uPtr14 = (uint32_t *)((int32_t)local_b00 + iVal4);
+            for (uVal5 = uVal7 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+              *uPtr14 = 0x1010101;
+              uPtr14 = uPtr14 + 1;
             }
-            for (unsignedValue7 = unsignedValue7 & 3; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-              *(uint8_t *)unsignedPointer14 = 1;
-              unsignedPointer14 = (uint32_t *)((int32_t)unsignedPointer14 + 1);
+            for (uVal7 = uVal7 & 3; uVal7 != 0; uVal7 = uVal7 - 1) {
+              *(uint8_t *)uPtr14 = 1;
+              uPtr14 = (uint32_t *)((int32_t)uPtr14 + 1);
             }
           }
           else {
-            *(uint8_t *)((int32_t)localValue_b00 + (int32_t)characterValue2) = 1;
+            *(uint8_t *)((int32_t)local_b00 + (int32_t)cVal2) = 1;
           }
-          integerValue3 = integerValue9 + 1;
-          integerValue9 = integerValue9 + 1;
-          characterValue2 = localValue_a00[integerValue3];
+          iVal3 = iVal9 + 1;
+          iVal9 = iVal9 + 1;
+          cVal2 = local_a00[iVal3];
         }
-        if (characterValue1 == '~') {
-          integerValue3 = 0;
+        if (cVal1 == '~') {
+          iVal3 = 0;
           do {
-            *(bool *)((int32_t)localValue_b00 + integerValue3) = *(char *)((int32_t)localValue_b00 + integerValue3) == '\0';
-            integerValue3 = integerValue3 + 1;
-          } while (integerValue3 < 0x100);
+            *(bool *)((int32_t)local_b00 + iVal3) = *(char *)((int32_t)local_b00 + iVal3) == '\0';
+            iVal3 = iVal3 + 1;
+          } while (iVal3 < 0x100);
         }
-        unsignedValue5 = 0;
-        if (0 < (int32_t)localValue_b28) {
-          pointerValue12 = parameter2;
+        uVal5 = 0;
+        if (0 < (int32_t)local_b28) {
+          ptrVal12 = arg2;
           do {
-            integerValue3 = 0x40;
-            byteValue16 = true;
-            pointerValue11 = localValue_b00;
-            pointerValue15 = pointerValue12;
+            iVal3 = 0x40;
+            bVal16 = true;
+            ptrVal11 = local_b00;
+            ptrVal15 = ptrVal12;
             do {
-              if (integerValue3 == 0) break;
-              integerValue3 = integerValue3 + -1;
-              byteValue16 = *pointerValue11 == *pointerValue15;
-              pointerValue11 = pointerValue11 + 1;
-              pointerValue15 = pointerValue15 + 1;
-            } while (byteValue16);
-            if (byteValue16) break;
-            unsignedValue5 = unsignedValue5 + 1;
-            pointerValue12 = pointerValue12 + 0x40;
-          } while ((int32_t)unsignedValue5 < (int32_t)localValue_b28);
-          if (0x1f < (int32_t)unsignedValue5) {
+              if (iVal3 == 0) break;
+              iVal3 = iVal3 + -1;
+              bVal16 = *ptrVal11 == *ptrVal15;
+              ptrVal11 = ptrVal11 + 1;
+              ptrVal15 = ptrVal15 + 1;
+            } while (bVal16);
+            if (bVal16) break;
+            uVal5 = uVal5 + 1;
+            ptrVal12 = ptrVal12 + 0x40;
+          } while ((int32_t)uVal5 < (int32_t)local_b28);
+          if (0x1f < (int32_t)uVal5) {
             return 0;
           }
         }
-        if (unsignedValue5 == localValue_b28) {
-          pointerValue12 = localValue_b00;
-          pointerValue11 = parameter2 + localValue_b28 * 0x40;
-          for (integerValue3 = 0x40; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-            *pointerValue11 = *pointerValue12;
-            pointerValue12 = pointerValue12 + 1;
-            pointerValue11 = pointerValue11 + 1;
+        if (uVal5 == local_b28) {
+          ptrVal12 = local_b00;
+          ptrVal11 = arg2 + local_b28 * 0x40;
+          for (iVal3 = 0x40; iVal3 != 0; iVal3 = iVal3 + -1) {
+            *ptrVal11 = *ptrVal12;
+            ptrVal12 = ptrVal12 + 1;
+            ptrVal11 = ptrVal11 + 1;
           }
-          localValue_b28 = localValue_b28 + 1;
+          local_b28 = local_b28 + 1;
         }
-        unsignedValue5 = unsignedValue5 | 0x1000;
+        uVal5 = uVal5 | 0x1000;
 label_004afe0c:
-        pointerValue8[2] = unsignedValue5;
+        ptrVal8[2] = uVal5;
         goto label_004afe0f;
       case '^':
-        pointerValue8[2] = 0x2000;
+        ptrVal8[2] = 0x2000;
 label_004afe0f:
-        pointerValue8[4] = -1;
-        pointerValue8[3] = integerValue10;
+        ptrVal8[4] = -1;
+        ptrVal8[3] = iVal10;
         break;
       case '{':
-        if (localValue_b20 != 0) {
+        if (local_b20 != 0) {
           return 0;
         }
-        if (localValue_b30 != 0) {
+        if (local_b30 != 0) {
           return 0;
         }
-        pointerValue8[2] = 0x400;
-        pointerValue8[4] = integerValue10;
-        pointerValue8[3] = integerValue10;
-        localValue_b20 = 1;
+        ptrVal8[2] = 0x400;
+        ptrVal8[4] = iVal10;
+        ptrVal8[3] = iVal10;
+        local_b20 = 1;
         break;
       case '}':
-        if (localValue_b20 != 1) {
+        if (local_b20 != 1) {
           return 0;
         }
-        if (localValue_b30 != 0) {
+        if (local_b30 != 0) {
           return 0;
         }
-        pointerValue8[2] = 0x800;
-        pointerValue8[4] = integerValue10;
-        pointerValue8[3] = integerValue10;
-        localValue_b20 = 0;
+        ptrVal8[2] = 0x800;
+        ptrVal8[4] = iVal10;
+        ptrVal8[3] = iVal10;
+        local_b20 = 0;
       }
-      integerValue9 = integerValue9 + 1;
-      integerValue3 = localValue_b1c + 1;
-      integerValue10 = integerValue10 + 1;
-      pointerValue8 = pointerValue8 + 5;
-      if (integerValue6 <= integerValue9) goto code_r0x004afe2f;
-      localValue_b1c = integerValue3;
+      iVal9 = iVal9 + 1;
+      iVal3 = local_b1c + 1;
+      iVal10 = iVal10 + 1;
+      ptrVal8 = ptrVal8 + 5;
+      if (iVal6 <= iVal9) goto code_r0x004afe2f;
+      local_b1c = iVal3;
     } while( true );
   }
 label_004afe3f:
-  parameter1[integerValue3 * 5 + 2] = 0x100;
-  parameter1[integerValue3 * 5 + 4] = integerValue3;
-  parameter1[integerValue3 * 5 + 3] = integerValue3;
+  arg1[iVal3 * 5 + 2] = 0x100;
+  arg1[iVal3 * 5 + 4] = iVal3;
+  arg1[iVal3 * 5 + 3] = iVal3;
   return 1;
 code_r0x004afe2f:
-  if ((localValue_b20 != 0) || (localValue_b30 != 0)) {
+  if ((local_b20 != 0) || (local_b30 != 0)) {
 switchTable_004afc77_caseD_0:
     return 0;
   }

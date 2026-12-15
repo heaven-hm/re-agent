@@ -17,17 +17,19 @@
 
 long double Unresolved_004A56E4(void)
 {
-  long double inputRegister;
-  long double extraOutputRegister;
+  uint16_t inFPUStatusWord;
+  long double inST0;
+  long double inST1;
+  long double extraOutST1;
 
   do {
     if (globalData_0093605c == 1) {
-      inputRegister = (long double)Unresolved_004A96AC();
-      inputRegister = extraOutputRegister;
+      inST1 = (long double)Unresolved_004A96AC();
+      inST0 = extraOutST1;
     }
     else {
-      inputRegister = inputRegister - (long double)(unkint10)(inputRegister / inputRegister) * inputRegister;
+      inST1 = inST1 - (long double)(unkint10)(inST1 / inST0) * inST0;
     }
-  } while ((inputRegister & 0x400) != 0);
-  return inputRegister;
+  } while ((inFPUStatusWord & 0x400) != 0);
+  return inST1;
 }

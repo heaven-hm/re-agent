@@ -3,7 +3,7 @@
  *
  * Name      : AmmoPickup_OnEvent
  * Module    : weapon
- * Signature : void AmmoPickup_OnEvent(int32_t parameter1,int32_t *parameter2)
+ * Signature : void AmmoPickup_OnEvent(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "weapon.h"
 
-void AmmoPickup_OnEvent(int32_t parameter1,int32_t *parameter2)
+void AmmoPickup_OnEvent(int32_t arg1,int32_t *arg2)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  long double floatValue3;
-  double localValue_30;
-  uint64_t localValue_28;
-  double localValue_20;
-  double localValue_18;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
+  float fVal1;
+  uint32_t uVal2;
+  long double fVal3;
+  double local_30;
+  uint64_t local_28;
+  double local_20;
+  double local_18;
+  uint32_t local_10;
+  uint32_t local_c;
 
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue3 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
-  localValue_30 = (double)(floatValue3 * (long double)floatValue1);
-  if (floatValue3 * (long double)floatValue1 < (long double)2867.2) {
-    localValue_30 = 2867.2;
+  fVal3 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
+  local_30 = (double)(fVal3 * (long double)fVal1);
+  if (fVal3 * (long double)fVal1 < (long double)2867.2) {
+    local_30 = 2867.2;
   }
-  localValue_20 = *(double *)(parameter1 + 0x20) - *(double *)(parameter2 + 2);
-  localValue_18 = *(double *)(parameter1 + 0x28) - *(double *)(parameter2 + 4);
-  localValue_28 = *(double *)(parameter1 + 0x30) - *(double *)(parameter2 + 6);
-  if (localValue_28 < 0.0) {
-    localValue_28 = -localValue_28;
+  local_20 = *(double *)(arg1 + 0x20) - *(double *)(arg2 + 2);
+  local_18 = *(double *)(arg1 + 0x28) - *(double *)(arg2 + 4);
+  local_28 = *(double *)(arg1 + 0x30) - *(double *)(arg2 + 6);
+  if (local_28 < 0.0) {
+    local_28 = -local_28;
   }
-  localValue_10 = 0;
-  localValue_c = 0;
-  floatValue3 = (long double)Vec3d_Length(&localValue_20);
-  if ((floatValue3 < (long double)localValue_30) && (localValue_28 < 4096.0)) {
-    localValue_28 = (double)((uint64_t)(((uint64_t)((int32_t)*(int16_t *)(parameter1 + 0x130)) << 32) | ((uint64_t)(*(uint32_t *)(parameter1 + 0x10c)) & 0xFFFFFFFFULL)));
-    if ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(*parameter2 + 0x1c) + (_globalData_0053fe28 & 0xff) * 0x180]
+  local_10 = 0;
+  local_c = 0;
+  fVal3 = (long double)Vec3d_Length(&local_20);
+  if ((fVal3 < (long double)local_30) && (local_28 < 4096.0)) {
+    local_28 = (double)((uint64_t)(((uint64_t)((int32_t)*(int16_t *)(arg1 + 0x130)) << 32) | ((uint64_t)(*(uint32_t *)(arg1 + 0x10c)) & 0xFFFFFFFFULL)));
+    if ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(*arg2 + 0x1c) + (_globalData_0053fe28 & 0xff) * 0x180]
         != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(*parameter2 + 0x1c) + (_globalData_0053fe28 & 0xff) * 0x180]
-      )(*parameter2,&localValue_28);
+      (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(*arg2 + 0x1c) + (_globalData_0053fe28 & 0xff) * 0x180]
+      )(*arg2,&local_28);
     }
-    *(uint8_t *)(parameter1 + 0x109) = 1;
-    unsignedValue2 = Level_GetDynamic(string_PICKEDUPAMMO_0053fe38,string_STATUSSCREEN_ammo_spr_0053fe48,
+    *(uint8_t *)(arg1 + 0x109) = 1;
+    uVal2 = Level_GetDynamic(string_PICKEDUPAMMO_0053fe38,string_STATUSSCREEN_ammo_spr_0053fe48,
                                 &globalData_00567c74);
-    StatusMessageShow(unsignedValue2);
+    StatusMessageShow(uVal2);
   }
   return;
 }

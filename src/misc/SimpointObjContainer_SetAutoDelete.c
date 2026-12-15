@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjContainer_SetAutoDelete
  * Module    : misc
- * Signature : void SimpointObjContainer_SetAutoDelete(int32_t parameter1,uint8_t parameter2)
+ * Signature : void SimpointObjContainer_SetAutoDelete(int32_t arg1,uint8_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "misc.h"
 
-void SimpointObjContainer_SetAutoDelete(int32_t parameter1,uint8_t parameter2)
+void SimpointObjContainer_SetAutoDelete(int32_t arg1,uint8_t arg2)
 {
-  *(uint8_t *)(parameter1 + 0x60) = parameter2;
+  *(uint8_t *)(arg1 + 0x60) = arg2;
   return;
 }

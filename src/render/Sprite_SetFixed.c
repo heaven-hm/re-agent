@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_SetFixed
  * Module    : render
- * Signature : void Sprite_SetFixed(int32_t parameter1,int32_t parameter2)
+ * Signature : void Sprite_SetFixed(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "render.h"
 
-void Sprite_SetFixed(int32_t parameter1,int32_t parameter2)
+void Sprite_SetFixed(int32_t arg1,int32_t arg2)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
-  if (parameter2 == 0) {
-    *(uint32_t *)(*(int32_t *)(parameter1 + 8) + 4 + (uint32_t)*(uint16_t *)(parameter1 + 0x14) * 0x24) =
-         *(uint32_t *)(*(int32_t *)(parameter1 + 8) + 4 + (uint32_t)*(uint16_t *)(parameter1 + 0x14) * 0x24) &
+  if (arg2 == 0) {
+    *(uint32_t *)(*(int32_t *)(arg1 + 8) + 4 + (uint32_t)*(uint16_t *)(arg1 + 0x14) * 0x24) =
+         *(uint32_t *)(*(int32_t *)(arg1 + 8) + 4 + (uint32_t)*(uint16_t *)(arg1 + 0x14) * 0x24) &
          0xfffeffff;
     return;
   }
-  unsignedPointer1 = (uint32_t *)(*(int32_t *)(parameter1 + 8) + 4 + (uint32_t)*(uint16_t *)(parameter1 + 0x14) * 0x24);
-  *unsignedPointer1 = *unsignedPointer1 | 0x10000;
+  uPtr1 = (uint32_t *)(*(int32_t *)(arg1 + 8) + 4 + (uint32_t)*(uint16_t *)(arg1 + 0x14) * 0x24);
+  *uPtr1 = *uPtr1 | 0x10000;
   return;
 }

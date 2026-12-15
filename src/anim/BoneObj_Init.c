@@ -17,23 +17,23 @@
 
 void BoneObj_Init(void)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
 
   BoneObj_SetRoot(0,0);
   globalData_00a54678 = 1;
-  unsignedPointer2 = &globalData_00a538f0;
-  unsignedPointer1 = &globalData_00a542f4;
+  uPtr2 = &globalData_00a538f0;
+  uPtr1 = &globalData_00a542f4;
   do {
-    unsignedPointer1[-1] = 0;
-    *unsignedPointer1 = 0;
-    unsignedPointer2[9] = 0;
-    unsignedPointer1[1] = 0;
-    *unsignedPointer2 = 0;
-    unsignedPointer2[1] = 0;
-    unsignedPointer1 = unsignedPointer1 + 3;
-    unsignedPointer2 = unsignedPointer2 + 10;
-  } while ((int32_t)unsignedPointer1 < 0xa545f4);
+    uPtr1[-1] = 0;
+    *uPtr1 = 0;
+    uPtr2[9] = 0;
+    uPtr1[1] = 0;
+    *uPtr2 = 0;
+    uPtr2[1] = 0;
+    uPtr1 = uPtr1 + 3;
+    uPtr2 = uPtr2 + 10;
+  } while ((int32_t)uPtr1 < 0xa545f4);
   Pool_Init(&globalData_00a54640,0x10,0x80,4);
   Pool_Init(&globalData_00a54620,0x34,0x80,4);
   Pool_Init(&globalData_00a54608,0x1c,0x80,4);

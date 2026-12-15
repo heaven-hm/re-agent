@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_DrawList
  * Module    : menu
- * Signature : void ControlsMenu_DrawList(int32_t parameter1,float parameter2)
+ * Signature : void ControlsMenu_DrawList(int32_t arg1,float arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,64 +15,64 @@
  */
 #include "menu.h"
 
-void ControlsMenu_DrawList(int32_t parameter1,float parameter2)
+void ControlsMenu_DrawList(int32_t arg1,float arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  float floatValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  int32_t localValue_1c;
-  int32_t *localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
+  int32_t iVal1;
+  int32_t iVal2;
+  float fVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  int32_t local_1c;
+  int32_t *local_18;
+  uint32_t local_14;
+  uint32_t local_10;
 
-  integerValue4 = Display_GetMode();
-  integerValue1 = *(int32_t *)(integerValue4 + 4);
-  integerValue2 = *(int32_t *)(parameter1 + 0x20);
-  integerValue4 = Display_GetMode();
-  unsignedValue5 = *(uint32_t *)(parameter1 + 0x354);
-  localValue_1c = (*(int32_t *)(integerValue4 + 8) >> 1) + -0xf0 + *(int32_t *)(parameter1 + 0x24);
-  integerValue4 = unsignedValue5 + 10;
-  if ((int32_t)unsignedValue5 < integerValue4) {
-    localValue_18 = (int32_t *)(parameter1 + 0x154 + unsignedValue5 * 4);
-    floatValue3 = (float)((integerValue1 >> 1) + -0x140 + integerValue2);
+  iVal4 = Display_GetMode();
+  iVal1 = *(int32_t *)(iVal4 + 4);
+  iVal2 = *(int32_t *)(arg1 + 0x20);
+  iVal4 = Display_GetMode();
+  uVal5 = *(uint32_t *)(arg1 + 0x354);
+  local_1c = (*(int32_t *)(iVal4 + 8) >> 1) + -0xf0 + *(int32_t *)(arg1 + 0x24);
+  iVal4 = uVal5 + 10;
+  if ((int32_t)uVal5 < iVal4) {
+    local_18 = (int32_t *)(arg1 + 0x154 + uVal5 * 4);
+    fVal3 = (float)((iVal1 >> 1) + -0x140 + iVal2);
     do {
-      integerValue1 = localValue_18[-0x40];
-      integerValue2 = *localValue_18;
-      if ((integerValue1 != 0) && (integerValue2 != 0)) {
-        *(uint32_t *)(integerValue1 + 0x14) = 0;
-        *(uint32_t *)(integerValue1 + 0x1c) = 0;
-        *(float *)(integerValue1 + 4) = floatValue3 + 4.0;
-        *(uint32_t *)(integerValue1 + 0x18) = 0x43000000;
-        *(uint32_t *)(integerValue1 + 0x24) = *(uint32_t *)(integerValue1 + 0x24) | 0x80000;
-        *(float *)(integerValue1 + 0x10) = parameter2;
-        *(float *)(integerValue1 + 8) = (float)localValue_1c + 5.0;
-        Text_DrawAlt(integerValue1);
-        *(uint32_t *)(integerValue2 + 0x24) = *(uint32_t *)(integerValue2 + 0x24) | 0x80000;
-        *(uint32_t *)(integerValue2 + 0x14) = 0x43000000;
-        *(uint32_t *)(integerValue2 + 0x18) = 0x42aa0000;
-        *(float *)(integerValue2 + 4) = floatValue3 + 214.0;
-        *(uint32_t *)(integerValue2 + 0x1c) = 0;
-        *(float *)(integerValue2 + 0x10) = parameter2;
-        *(float *)(integerValue2 + 8) = (float)localValue_1c + 5.0;
-        Text_DrawAlt(integerValue2);
+      iVal1 = local_18[-0x40];
+      iVal2 = *local_18;
+      if ((iVal1 != 0) && (iVal2 != 0)) {
+        *(uint32_t *)(iVal1 + 0x14) = 0;
+        *(uint32_t *)(iVal1 + 0x1c) = 0;
+        *(float *)(iVal1 + 4) = fVal3 + 4.0;
+        *(uint32_t *)(iVal1 + 0x18) = 0x43000000;
+        *(uint32_t *)(iVal1 + 0x24) = *(uint32_t *)(iVal1 + 0x24) | 0x80000;
+        *(float *)(iVal1 + 0x10) = arg2;
+        *(float *)(iVal1 + 8) = (float)local_1c + 5.0;
+        Text_DrawAlt(iVal1);
+        *(uint32_t *)(iVal2 + 0x24) = *(uint32_t *)(iVal2 + 0x24) | 0x80000;
+        *(uint32_t *)(iVal2 + 0x14) = 0x43000000;
+        *(uint32_t *)(iVal2 + 0x18) = 0x42aa0000;
+        *(float *)(iVal2 + 4) = fVal3 + 214.0;
+        *(uint32_t *)(iVal2 + 0x1c) = 0;
+        *(float *)(iVal2 + 0x10) = arg2;
+        *(float *)(iVal2 + 8) = (float)local_1c + 5.0;
+        Text_DrawAlt(iVal2);
       }
-      localValue_14 = 0x41800000;
-      if ((unsignedValue5 & 1) == 0) {
-        localValue_14 = 0x42000000;
+      local_14 = 0x41800000;
+      if ((uVal5 & 1) == 0) {
+        local_14 = 0x42000000;
       }
-      Draw_RectA(floatValue3,(float)localValue_1c,0x43520000,0x41a00000,0,localValue_14,0,parameter2 * 0.5,0x80000,0);
-      localValue_10 = 0x42000000;
-      if ((unsignedValue5 & 1) == 0) {
-        localValue_10 = 0x42400000;
+      Draw_RectA(fVal3,(float)local_1c,0x43520000,0x41a00000,0,local_14,0,arg2 * 0.5,0x80000,0);
+      local_10 = 0x42000000;
+      if ((uVal5 & 1) == 0) {
+        local_10 = 0x42400000;
       }
-      Draw_RectA(floatValue3 + 210.0,(float)localValue_1c,0x43160000,0x41a00000,0,localValue_10,0,parameter2 * 0.5,
+      Draw_RectA(fVal3 + 210.0,(float)local_1c,0x43160000,0x41a00000,0,local_10,0,arg2 * 0.5,
                  0x80000,0);
-      localValue_1c = localValue_1c + 0x14;
-      unsignedValue5 = unsignedValue5 + 1;
-      localValue_18 = localValue_18 + 1;
-    } while ((int32_t)unsignedValue5 < integerValue4);
+      local_1c = local_1c + 0x14;
+      uVal5 = uVal5 + 1;
+      local_18 = local_18 + 1;
+    } while ((int32_t)uVal5 < iVal4);
   }
   return;
 }

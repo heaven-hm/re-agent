@@ -3,7 +3,7 @@
  *
  * Name      : RainEffect_Run
  * Module    : fx
- * Signature : void RainEffect_Run(int32_t parameter1)
+ * Signature : void RainEffect_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "fx.h"
 
-void RainEffect_Run(int32_t parameter1)
+void RainEffect_Run(int32_t arg1)
 {
-  char characterValue1;
-  long double floatValue2;
-  uint32_t stackUnsignedValue_8;
+  char cVal1;
+  long double fVal2;
+  uint32_t stackU_8;
 
-  if (*(int32_t *)(parameter1 + 0x20) != 0) {
-    characterValue1 = VarString_HasExpr(parameter1 + 0x38);
-    if (characterValue1 != '\0') {
-      floatValue2 = (long double)VarString_EvalReal(parameter1 + 0x38,parameter1);
-      stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(floatValue2);
-      Rain_SetFalling(*(uint32_t *)(parameter1 + 0x20),stackUnsignedValue_8);
+  if (*(int32_t *)(arg1 + 0x20) != 0) {
+    cVal1 = VarString_HasExpr(arg1 + 0x38);
+    if (cVal1 != '\0') {
+      fVal2 = (long double)VarString_EvalReal(arg1 + 0x38,arg1);
+      stackU_8 = (uint32_t)(int64_t)ROUND(fVal2);
+      Rain_SetFalling(*(uint32_t *)(arg1 + 0x20),stackU_8);
     }
-    Rain_Update_00499CF0(*(uint32_t *)(parameter1 + 0x20));
+    Rain_Update_00499CF0(*(uint32_t *)(arg1 + 0x20));
   }
   return;
 }

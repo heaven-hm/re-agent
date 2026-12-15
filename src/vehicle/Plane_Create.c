@@ -3,7 +3,7 @@
  *
  * Name      : Plane_Create
  * Module    : vehicle
- * Signature : void Plane_Create(int32_t parameter1)
+ * Signature : void Plane_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Plane_Create(int32_t parameter1)
+void Plane_Create(int32_t arg1)
 {
-  Plane_Reset(parameter1);
-  VarString_Init(parameter1 + 0x838);
+  Plane_Reset(arg1);
+  VarString_Init(arg1 + 0x838);
   return;
 }

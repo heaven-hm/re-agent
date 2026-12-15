@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_FreeEvent
  * Module    : human
- * Signature : void HumanAI_FreeEvent(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void HumanAI_FreeEvent(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "human.h"
 
-void HumanAI_FreeEvent(int32_t parameter1,uint32_t *parameter2)
+void HumanAI_FreeEvent(int32_t arg1,uint32_t *arg2)
 {
-  List_Remove(parameter2);
-  if (parameter2[0xb] != 0) {
-    TaskRef_Remove(parameter2[0xb]);
-    parameter2[0xb] = 0;
+  List_Remove(arg2);
+  if (arg2[0xb] != 0) {
+    TaskRef_Remove(arg2[0xb]);
+    arg2[0xb] = 0;
   }
-  if (parameter2[10] != 0) {
-    TaskRef_Remove(parameter2[10]);
-    parameter2[10] = 0;
+  if (arg2[10] != 0) {
+    TaskRef_Remove(arg2[10]);
+    arg2[10] = 0;
   }
-  parameter2[1] = 0;
-  *parameter2 = 0;
-  List_AddTail(parameter1 + 0x810,parameter2);
-  *(int32_t *)(parameter1 + 0x8e0) = *(int32_t *)(parameter1 + 0x8e0) + -1;
+  arg2[1] = 0;
+  *arg2 = 0;
+  List_AddTail(arg1 + 0x810,arg2);
+  *(int32_t *)(arg1 + 0x8e0) = *(int32_t *)(arg1 + 0x8e0) + -1;
   return;
 }

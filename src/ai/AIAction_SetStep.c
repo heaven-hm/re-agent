@@ -3,7 +3,7 @@
  *
  * Name      : AIAction_SetStep
  * Module    : ai
- * Signature : void AIAction_SetStep(uint32_t parameter1,int32_t parameter2,CodePointer *parameter3,uint32_t parameter4)
+ * Signature : void AIAction_SetStep(uint32_t arg1,int32_t arg2,CodePointer *arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "ai.h"
 
-void AIAction_SetStep(uint32_t parameter1,int32_t parameter2,CodePointer *parameter3,uint32_t parameter4)
+void AIAction_SetStep(uint32_t arg1,int32_t arg2,CodePointer *arg3,uint32_t arg4)
 {
-  *(uint32_t *)(parameter2 + 0x24) = parameter4;
-  if (parameter3 != (CodePointer *)0x0) {
-    (*parameter3)(parameter1,parameter2);
+  *(uint32_t *)(arg2 + 0x24) = arg4;
+  if (arg3 != (CodePointer *)0x0) {
+    (*arg3)(arg1,arg2);
   }
   return;
 }

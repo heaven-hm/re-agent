@@ -17,15 +17,15 @@
 
 void OffscreenBuffer_InitTextures(void)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Offscreen_GetMode();
-  RenderMode_SetMethod(unsignedValue1,globalData_00546fa8,OffscreenBuffer_AllocTexture);
-  RenderMode_SetMethod(unsignedValue1,globalData_00546fac,OffscreenBuffer_DeAllocTexture);
-  RenderMode_SetMethod(unsignedValue1,globalData_00546fb0,Task_Nothing);
-  RenderMode_SetMethod(unsignedValue1,globalData_00a84a48,OffscreenBuffer_AllocPalette);
-  RenderMode_SetMethod(unsignedValue1,globalData_00a84a40,OffscreenBuffer_DeAllocPalette);
-  RenderMode_SetMethod(unsignedValue1,globalData_00a84a44,Task_Nothing);
+  uVal1 = Offscreen_GetMode();
+  RenderMode_SetMethod(uVal1,globalData_00546fa8,OffscreenBuffer_AllocTexture);
+  RenderMode_SetMethod(uVal1,globalData_00546fac,OffscreenBuffer_DeAllocTexture);
+  RenderMode_SetMethod(uVal1,globalData_00546fb0,Task_Nothing);
+  RenderMode_SetMethod(uVal1,globalData_00a84a48,OffscreenBuffer_AllocPalette);
+  RenderMode_SetMethod(uVal1,globalData_00a84a40,OffscreenBuffer_DeAllocPalette);
+  RenderMode_SetMethod(uVal1,globalData_00a84a44,Task_Nothing);
   _globalData_00a7cec8 = 0;
   _globalData_00a7cecc = 0;
   return;

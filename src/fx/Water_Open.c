@@ -17,22 +17,22 @@
 
 void Water_Open(void)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
   Unresolved_004A54A0();
   globalData_00a81020 = 0;
-  unsignedPointer1 = &globalData_00a80430;
+  uPtr1 = &globalData_00a80430;
   do {
-    unsignedPointer1[-10] = 0xffffffff;
-    *unsignedPointer1 = 0;
-    unsignedPointer1[-4] = 0;
-    unsignedPointer1[-3] = 0;
-    unsignedPointer1[-8] = 0;
-    unsignedPointer1[-7] = 0;
-    unsignedPointer1[-6] = 0;
-    unsignedPointer1[-5] = 0;
-    unsignedPointer1 = unsignedPointer1 + 0xc;
-  } while ((int32_t)unsignedPointer1 < 0xa81030);
+    uPtr1[-10] = 0xffffffff;
+    *uPtr1 = 0;
+    uPtr1[-4] = 0;
+    uPtr1[-3] = 0;
+    uPtr1[-8] = 0;
+    uPtr1[-7] = 0;
+    uPtr1[-6] = 0;
+    uPtr1[-5] = 0;
+    uPtr1 = uPtr1 + 0xc;
+  } while ((int32_t)uPtr1 < 0xa81030);
   RigidDynCubeObj_GetType();
   globalData_00a81014 = TaskType_New();
   QTask_RemoveEventCallback();

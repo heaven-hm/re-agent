@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_WriteInt
  * Module    : graphstream
- * Signature : uint32_t GraphStream_WriteInt(int32_t parameter1,uint32_t parameter2)
+ * Signature : uint32_t GraphStream_WriteInt(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_WriteInt(int32_t parameter1,uint32_t parameter2)
+uint32_t GraphStream_WriteInt(int32_t arg1,uint32_t arg2)
 {
-  uint8_t localValue_8;
-  uint32_t localValue_7;
+  uint8_t local_8;
+  uint32_t local_7;
 
-  localValue_8 = 5;
-  localValue_7 = parameter2;
-  File_Flush(*(uint32_t *)(parameter1 + 4));
-  File_Write(*(uint32_t *)(parameter1 + 4),&localValue_8,5);
+  local_8 = 5;
+  local_7 = arg2;
+  File_Flush(*(uint32_t *)(arg1 + 4));
+  File_Write(*(uint32_t *)(arg1 + 4),&local_8,5);
   return 1;
 }

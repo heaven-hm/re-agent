@@ -17,20 +17,20 @@
 
 void Script_FreeSymbols(void)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
 
   if (globalData_00a43e88 != 0) {
     SymbolTable_Destroy(globalData_00a43e88);
     globalData_00a43e88 = 0;
   }
-  unsignedPointer3 = (uint32_t *)*globalData_00a43ea0;
-  unsignedPointer2 = globalData_00a43ea0;
-  while (unsignedPointer1 = unsignedPointer3, unsignedPointer1 != (uint32_t *)0x0) {
-    Script_FreeRefBlock(unsignedPointer2);
-    unsignedPointer2 = unsignedPointer1;
-    unsignedPointer3 = (uint32_t *)*unsignedPointer1;
+  uPtr3 = (uint32_t *)*globalData_00a43ea0;
+  uPtr2 = globalData_00a43ea0;
+  while (uPtr1 = uPtr3, uPtr1 != (uint32_t *)0x0) {
+    Script_FreeRefBlock(uPtr2);
+    uPtr2 = uPtr1;
+    uPtr3 = (uint32_t *)*uPtr1;
   }
   if (globalData_00a43e8c != 0) {
     Warning_Show(string_d_script_symbol_references_not_d_00547714,globalData_00a43e8c);

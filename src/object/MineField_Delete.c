@@ -3,7 +3,7 @@
  *
  * Name      : MineField_Delete
  * Module    : object
- * Signature : void MineField_Delete(int32_t parameter1)
+ * Signature : void MineField_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "object.h"
 
-void MineField_Delete(int32_t parameter1)
+void MineField_Delete(int32_t arg1)
 {
-  VarString_Free(parameter1 + 0x38);
+  VarString_Free(arg1 + 0x38);
   return;
 }

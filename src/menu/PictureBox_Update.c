@@ -3,7 +3,7 @@
  *
  * Name      : PictureBox_Update
  * Module    : menu
- * Signature : void PictureBox_Update(int32_t parameter1,uint32_t parameter2)
+ * Signature : void PictureBox_Update(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "menu.h"
 
-void PictureBox_Update(int32_t parameter1,uint32_t parameter2)
+void PictureBox_Update(int32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
+  uint32_t uVal1;
+  uint32_t uVal2;
 
-  VarString_Bind(parameter1 + 0x95c,parameter1);
-  VarString_Bind(parameter1 + 0x9ac,parameter1);
-  unsignedValue1 = Param_GetChangedEvent();
-  unsignedValue2 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue1 & 0xff) * 0x180 + (unsignedValue2 & 0xffff)])(parameter1,parameter2);
+  VarString_Bind(arg1 + 0x95c,arg1);
+  VarString_Bind(arg1 + 0x9ac,arg1);
+  uVal1 = Param_GetChangedEvent();
+  uVal2 = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal1 & 0xff) * 0x180 + (uVal2 & 0xffff)])(arg1,arg2);
   return;
 }

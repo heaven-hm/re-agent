@@ -3,7 +3,7 @@
  *
  * Name      : QCube_AddCallback
  * Module    : object
- * Signature : void QCube_AddCallback(uint32_t parameter1)
+ * Signature : void QCube_AddCallback(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "object.h"
 
-void QCube_AddCallback(uint32_t parameter1)
+void QCube_AddCallback(uint32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  int32_t *pointerValue2;
-  int32_t integerValue3;
+  uint32_t *uPtr1;
+  int32_t *ptrVal2;
+  int32_t iVal3;
 
-  integerValue3 = 0;
-  pointerValue2 = &globalData_00a4eeac;
+  iVal3 = 0;
+  ptrVal2 = &globalData_00a4eeac;
   do {
-    if (*pointerValue2 == 0) {
-      unsignedPointer1 = (uint32_t *)(integerValue3 * 8 + 0xa4eea8);
-      *unsignedPointer1 = globalData_00a538e4;
-      globalData_00a538e4 = unsignedPointer1;
-      (&globalData_00a4eeac)[integerValue3 * 2] = parameter1;
+    if (*ptrVal2 == 0) {
+      uPtr1 = (uint32_t *)(iVal3 * 8 + 0xa4eea8);
+      *uPtr1 = globalData_00a538e4;
+      globalData_00a538e4 = uPtr1;
+      (&globalData_00a4eeac)[iVal3 * 2] = arg1;
       return;
     }
-    pointerValue2 = pointerValue2 + 2;
-    integerValue3 = integerValue3 + 1;
-  } while ((int32_t)pointerValue2 < 0xa4eefc);
+    ptrVal2 = ptrVal2 + 2;
+    iVal3 = iVal3 + 1;
+  } while ((int32_t)ptrVal2 < 0xa4eefc);
   Error_Show(string_No_more_QCube_callbacks_availabl_005484dc);
   do {
                     // WARNING: Do nothing block with infinite loop

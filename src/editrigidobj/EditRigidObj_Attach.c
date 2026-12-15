@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObj_Attach
  * Module    : editrigidobj
- * Signature : void EditRigidObj_Attach(int32_t parameter1)
+ * Signature : void EditRigidObj_Attach(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,109 +15,109 @@
  */
 #include "editrigidobj.h"
 
-void EditRigidObj_Attach(int32_t parameter1)
+void EditRigidObj_Attach(int32_t arg1)
 {
-  double doubleValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint64_t *unsignedPointer5;
-  float *floatPointer6;
-  double *doublePointer7;
-  float *floatPointer8;
-  float *floatPointer9;
-  uint64_t localValue_30;
-  uint64_t localValue_28;
-  uint64_t localValue_20;
-  float localValue_18;
-  float localValue_14;
-  float localValue_10;
-  int32_t localValue_c;
+  double dVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint64_t *uPtr5;
+  float *fPtr6;
+  double *dPtr7;
+  float *fPtr8;
+  float *fPtr9;
+  uint64_t local_30;
+  uint64_t local_28;
+  uint64_t local_20;
+  float local_18;
+  float local_14;
+  float local_10;
+  int32_t local_c;
 
-  unsignedValue2 = RigidDynCubeObj_GetType();
-  integerValue3 = Task_FindAncestor(parameter1,unsignedValue2);
-  if (integerValue3 == 0) {
-    *(uint32_t *)(parameter1 + 0x158) = 0;
-    *(uint32_t *)(parameter1 + 0x160) = 0;
-    *(uint32_t *)(parameter1 + 0x168) = 0;
-    *(uint32_t *)(parameter1 + 0x15c) = 0;
-    *(uint32_t *)(parameter1 + 0x164) = 0;
-    *(uint32_t *)(parameter1 + 0x16c) = 0;
-    *(uint32_t *)(parameter1 + 0x170) = 0x3f800000;
-    *(uint32_t *)(parameter1 + 0x174) = 0;
-    *(uint32_t *)(parameter1 + 0x178) = 0;
-    *(uint32_t *)(parameter1 + 0x17c) = 0;
-    *(uint32_t *)(parameter1 + 0x180) = 0x3f800000;
-    *(uint32_t *)(parameter1 + 0x184) = 0;
-    *(uint32_t *)(parameter1 + 0x188) = 0;
-    *(uint32_t *)(parameter1 + 0x18c) = 0;
-    *(uint32_t *)(parameter1 + 400) = 0x3f800000;
-    *(uint32_t *)(parameter1 + 0x194) = 0;
+  uVal2 = RigidDynCubeObj_GetType();
+  iVal3 = Task_FindAncestor(arg1,uVal2);
+  if (iVal3 == 0) {
+    *(uint32_t *)(arg1 + 0x158) = 0;
+    *(uint32_t *)(arg1 + 0x160) = 0;
+    *(uint32_t *)(arg1 + 0x168) = 0;
+    *(uint32_t *)(arg1 + 0x15c) = 0;
+    *(uint32_t *)(arg1 + 0x164) = 0;
+    *(uint32_t *)(arg1 + 0x16c) = 0;
+    *(uint32_t *)(arg1 + 0x170) = 0x3f800000;
+    *(uint32_t *)(arg1 + 0x174) = 0;
+    *(uint32_t *)(arg1 + 0x178) = 0;
+    *(uint32_t *)(arg1 + 0x17c) = 0;
+    *(uint32_t *)(arg1 + 0x180) = 0x3f800000;
+    *(uint32_t *)(arg1 + 0x184) = 0;
+    *(uint32_t *)(arg1 + 0x188) = 0;
+    *(uint32_t *)(arg1 + 0x18c) = 0;
+    *(uint32_t *)(arg1 + 400) = 0x3f800000;
+    *(uint32_t *)(arg1 + 0x194) = 0;
     return;
   }
-  doublePointer7 = (double *)(parameter1 + 0x158);
-  *doublePointer7 = *(double *)(parameter1 + 0xf0) - *(double *)(integerValue3 + 0x20);
-  *(double *)(parameter1 + 0x160) = *(double *)(parameter1 + 0xf8) - *(double *)(integerValue3 + 0x28);
-  doubleValue1 = *(double *)(parameter1 + 0x100) - *(double *)(integerValue3 + 0x30);
-  *(double *)(parameter1 + 0x168) = doubleValue1;
-  localValue_30 = (double)*(float *)(integerValue3 + 0x88) * doubleValue1 +
-             (double)*(float *)(integerValue3 + 0x7c) * *(double *)(parameter1 + 0x160) +
-             (double)*(float *)(integerValue3 + 0x70) * *doublePointer7;
-  localValue_28 = (double)*(float *)(integerValue3 + 0x80) * *(double *)(parameter1 + 0x160) +
-             (double)*(float *)(integerValue3 + 0x8c) * doubleValue1 + (double)*(float *)(integerValue3 + 0x74) * *doublePointer7;
-  localValue_20 = (double)*(float *)(integerValue3 + 0x84) * *(double *)(parameter1 + 0x160) +
-             (double)*(float *)(integerValue3 + 0x90) * doubleValue1 + (double)*(float *)(integerValue3 + 0x78) * *doublePointer7;
-  unsignedPointer5 = &localValue_30;
-  for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *(uint32_t *)doublePointer7 = *(uint32_t *)unsignedPointer5;
-    unsignedPointer5 = (uint64_t *)((int32_t)unsignedPointer5 + 4);
-    doublePointer7 = (double *)((int32_t)doublePointer7 + 4);
+  dPtr7 = (double *)(arg1 + 0x158);
+  *dPtr7 = *(double *)(arg1 + 0xf0) - *(double *)(iVal3 + 0x20);
+  *(double *)(arg1 + 0x160) = *(double *)(arg1 + 0xf8) - *(double *)(iVal3 + 0x28);
+  dVal1 = *(double *)(arg1 + 0x100) - *(double *)(iVal3 + 0x30);
+  *(double *)(arg1 + 0x168) = dVal1;
+  local_30 = (double)*(float *)(iVal3 + 0x88) * dVal1 +
+             (double)*(float *)(iVal3 + 0x7c) * *(double *)(arg1 + 0x160) +
+             (double)*(float *)(iVal3 + 0x70) * *dPtr7;
+  local_28 = (double)*(float *)(iVal3 + 0x80) * *(double *)(arg1 + 0x160) +
+             (double)*(float *)(iVal3 + 0x8c) * dVal1 + (double)*(float *)(iVal3 + 0x74) * *dPtr7;
+  local_20 = (double)*(float *)(iVal3 + 0x84) * *(double *)(arg1 + 0x160) +
+             (double)*(float *)(iVal3 + 0x90) * dVal1 + (double)*(float *)(iVal3 + 0x78) * *dPtr7;
+  uPtr5 = &local_30;
+  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *(uint32_t *)dPtr7 = *(uint32_t *)uPtr5;
+    uPtr5 = (uint64_t *)((int32_t)uPtr5 + 4);
+    dPtr7 = (double *)((int32_t)dPtr7 + 4);
   }
-  localValue_30 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(integerValue3 + 0x7c)) << 32) | ((uint64_t)(*(uint32_t *)(integerValue3 + 0x70)) & 0xFFFFFFFFULL)));
-  localValue_28 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(integerValue3 + 0x74)) << 32) | ((uint64_t)(*(uint32_t *)(integerValue3 + 0x88)) & 0xFFFFFFFFULL)));
-  localValue_20 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(integerValue3 + 0x8c)) << 32) | ((uint64_t)(*(uint32_t *)(integerValue3 + 0x80)) & 0xFFFFFFFFULL)));
-  localValue_18 = (float)*(uint32_t *)(integerValue3 + 0x78);
-  localValue_14 = (float)*(uint32_t *)(integerValue3 + 0x84);
-  floatPointer9 = (float *)(parameter1 + 0x170);
-  localValue_10 = (float)*(uint32_t *)(integerValue3 + 0x90);
-  localValue_c = *(uint32_t *)(integerValue3 + 0x94);
-  floatPointer6 = (float *)&localValue_30;
-  floatPointer8 = floatPointer9;
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *floatPointer8 = *floatPointer6;
-    floatPointer6 = floatPointer6 + 1;
-    floatPointer8 = floatPointer8 + 1;
+  local_30 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(iVal3 + 0x7c)) << 32) | ((uint64_t)(*(uint32_t *)(iVal3 + 0x70)) & 0xFFFFFFFFULL)));
+  local_28 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(iVal3 + 0x74)) << 32) | ((uint64_t)(*(uint32_t *)(iVal3 + 0x88)) & 0xFFFFFFFFULL)));
+  local_20 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(iVal3 + 0x8c)) << 32) | ((uint64_t)(*(uint32_t *)(iVal3 + 0x80)) & 0xFFFFFFFFULL)));
+  local_18 = (float)*(uint32_t *)(iVal3 + 0x78);
+  local_14 = (float)*(uint32_t *)(iVal3 + 0x84);
+  fPtr9 = (float *)(arg1 + 0x170);
+  local_10 = (float)*(uint32_t *)(iVal3 + 0x90);
+  local_c = *(uint32_t *)(iVal3 + 0x94);
+  fPtr6 = (float *)&local_30;
+  fPtr8 = fPtr9;
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *fPtr8 = *fPtr6;
+    fPtr6 = fPtr6 + 1;
+    fPtr8 = fPtr8 + 1;
   }
-  localValue_c = *(int32_t *)(parameter1 + 0x194) + 1 + *(int32_t *)(parameter1 + 300);
-  localValue_30 = (double)((uint64_t)(((uint64_t)(*(float *)(parameter1 + 0x18c) * *(float *)(parameter1 + 0x110) +
-                              *(float *)(parameter1 + 0x108) * *(float *)(parameter1 + 0x174) +
-                              *(float *)(parameter1 + 0x180) * *(float *)(parameter1 + 0x10c)) << 32) | ((uint64_t)(*(float *)(parameter1 + 0x110) * *(float *)(parameter1 + 0x188) +
-                              *(float *)(parameter1 + 0x108) * *floatPointer9 +
-                              *(float *)(parameter1 + 0x17c) * *(float *)(parameter1 + 0x10c)) & 0xFFFFFFFFULL)));
-  localValue_28 = (double)((uint64_t)(((uint64_t)(*(float *)(parameter1 + 0x17c) * *(float *)(parameter1 + 0x118) +
-                              *(float *)(parameter1 + 0x11c) * *(float *)(parameter1 + 0x188) +
-                              *floatPointer9 * *(float *)(parameter1 + 0x114)) << 32) | ((uint64_t)(*(float *)(parameter1 + 400) * *(float *)(parameter1 + 0x110) +
-                              *(float *)(parameter1 + 0x178) * *(float *)(parameter1 + 0x108) +
-                              *(float *)(parameter1 + 0x184) * *(float *)(parameter1 + 0x10c)) & 0xFFFFFFFFULL)));
-  localValue_20 = (double)((uint64_t)(((uint64_t)(*(float *)(parameter1 + 0x184) * *(float *)(parameter1 + 0x118) +
-                              *(float *)(parameter1 + 400) * *(float *)(parameter1 + 0x11c) +
-                              *(float *)(parameter1 + 0x178) * *(float *)(parameter1 + 0x114)) << 32) | ((uint64_t)(*(float *)(parameter1 + 0x180) * *(float *)(parameter1 + 0x118) +
-                              *(float *)(parameter1 + 0x18c) * *(float *)(parameter1 + 0x11c) +
-                              *(float *)(parameter1 + 0x114) * *(float *)(parameter1 + 0x174)) & 0xFFFFFFFFULL)));
-  localValue_18 = *floatPointer9 * *(float *)(parameter1 + 0x120) +
-             *(float *)(parameter1 + 0x188) * *(float *)(parameter1 + 0x128) +
-             *(float *)(parameter1 + 0x17c) * *(float *)(parameter1 + 0x124);
-  localValue_14 = *(float *)(parameter1 + 0x120) * *(float *)(parameter1 + 0x174) +
-             *(float *)(parameter1 + 0x180) * *(float *)(parameter1 + 0x124) +
-             *(float *)(parameter1 + 0x18c) * *(float *)(parameter1 + 0x128);
-  localValue_10 = *(float *)(parameter1 + 0x178) * *(float *)(parameter1 + 0x120) +
-             *(float *)(parameter1 + 0x184) * *(float *)(parameter1 + 0x124) +
-             *(float *)(parameter1 + 400) * *(float *)(parameter1 + 0x128);
-  floatPointer6 = (float *)&localValue_30;
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *floatPointer9 = *floatPointer6;
-    floatPointer6 = floatPointer6 + 1;
-    floatPointer9 = floatPointer9 + 1;
+  local_c = *(int32_t *)(arg1 + 0x194) + 1 + *(int32_t *)(arg1 + 300);
+  local_30 = (double)((uint64_t)(((uint64_t)(*(float *)(arg1 + 0x18c) * *(float *)(arg1 + 0x110) +
+                              *(float *)(arg1 + 0x108) * *(float *)(arg1 + 0x174) +
+                              *(float *)(arg1 + 0x180) * *(float *)(arg1 + 0x10c)) << 32) | ((uint64_t)(*(float *)(arg1 + 0x110) * *(float *)(arg1 + 0x188) +
+                              *(float *)(arg1 + 0x108) * *fPtr9 +
+                              *(float *)(arg1 + 0x17c) * *(float *)(arg1 + 0x10c)) & 0xFFFFFFFFULL)));
+  local_28 = (double)((uint64_t)(((uint64_t)(*(float *)(arg1 + 0x17c) * *(float *)(arg1 + 0x118) +
+                              *(float *)(arg1 + 0x11c) * *(float *)(arg1 + 0x188) +
+                              *fPtr9 * *(float *)(arg1 + 0x114)) << 32) | ((uint64_t)(*(float *)(arg1 + 400) * *(float *)(arg1 + 0x110) +
+                              *(float *)(arg1 + 0x178) * *(float *)(arg1 + 0x108) +
+                              *(float *)(arg1 + 0x184) * *(float *)(arg1 + 0x10c)) & 0xFFFFFFFFULL)));
+  local_20 = (double)((uint64_t)(((uint64_t)(*(float *)(arg1 + 0x184) * *(float *)(arg1 + 0x118) +
+                              *(float *)(arg1 + 400) * *(float *)(arg1 + 0x11c) +
+                              *(float *)(arg1 + 0x178) * *(float *)(arg1 + 0x114)) << 32) | ((uint64_t)(*(float *)(arg1 + 0x180) * *(float *)(arg1 + 0x118) +
+                              *(float *)(arg1 + 0x18c) * *(float *)(arg1 + 0x11c) +
+                              *(float *)(arg1 + 0x114) * *(float *)(arg1 + 0x174)) & 0xFFFFFFFFULL)));
+  local_18 = *fPtr9 * *(float *)(arg1 + 0x120) +
+             *(float *)(arg1 + 0x188) * *(float *)(arg1 + 0x128) +
+             *(float *)(arg1 + 0x17c) * *(float *)(arg1 + 0x124);
+  local_14 = *(float *)(arg1 + 0x120) * *(float *)(arg1 + 0x174) +
+             *(float *)(arg1 + 0x180) * *(float *)(arg1 + 0x124) +
+             *(float *)(arg1 + 0x18c) * *(float *)(arg1 + 0x128);
+  local_10 = *(float *)(arg1 + 0x178) * *(float *)(arg1 + 0x120) +
+             *(float *)(arg1 + 0x184) * *(float *)(arg1 + 0x124) +
+             *(float *)(arg1 + 400) * *(float *)(arg1 + 0x128);
+  fPtr6 = (float *)&local_30;
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *fPtr9 = *fPtr6;
+    fPtr6 = fPtr6 + 1;
+    fPtr9 = fPtr9 + 1;
   }
   return;
 }

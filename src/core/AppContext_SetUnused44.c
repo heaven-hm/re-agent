@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_SetUnused44
  * Module    : core
- * Signature : void AppContext_SetUnused44(uint32_t parameter1)
+ * Signature : void AppContext_SetUnused44(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "core.h"
 
-void AppContext_SetUnused44(uint32_t parameter1)
+void AppContext_SetUnused44(uint32_t arg1)
 {
-  _globalData_005c8c04 = parameter1;
+  _globalData_005c8c04 = arg1;
   return;
 }

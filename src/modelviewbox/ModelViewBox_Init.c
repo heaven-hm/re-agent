@@ -17,34 +17,37 @@
 
 void ModelViewBox_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  uint8_t localValue_c8 [40];
-  uint8_t localValue_a0 [4];
-  uint8_t localValue_9c [156];
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint16_t extraOutVar02;
+  uint8_t local_c8 [40];
+  uint8_t local_a0 [4];
+  uint8_t local_9c [156];
 
-  unsignedValue1 = MenuWindow_GetType(0,0);
-  unsignedValue1 = TaskType_New(string_ModelViewBox_0053b858,200,unsignedValue1);
-  globalData_0053b854 = (uint16_t)unsignedValue1;
-  QTask_TriggerEvent(unsignedValue1,1,MenuUI_InvokeGetUpdateCounter);
-  unsignedValue1 = Screen_GetDrawEvent(ModelViewBox_LoadParameters);
-  QTask_TriggerEvent(globalData_0053b854,unsignedValue1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b854) & 0xFFFFULL))),2,ModelViewBox_Delete);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b854) & 0xFFFFULL))),0,ModelViewBox_Create);
-  unsignedValue1 = Param_GetTableEvent(ModelViewBox_GetParams);
-  QTask_RemoveEventCallback(globalData_0053b854,unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(ModelViewBox_Changed);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b854) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Level_GetActivateEvent(ModelViewBox_Activate);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b854) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Level_GetDeactivateEvent(ModelViewBox_Deactivate);
-  QTask_TriggerEvent(globalData_0053b854,unsignedValue1);
+  uVal1 = MenuWindow_GetType(0,0);
+  uVal1 = TaskType_New(string_ModelViewBox_0053b858,200,uVal1);
+  globalData_0053b854 = (uint16_t)uVal1;
+  QTask_TriggerEvent(uVal1,1,MenuUI_InvokeGetUpdateCounter);
+  uVal1 = Screen_GetDrawEvent(ModelViewBox_LoadParameters);
+  QTask_TriggerEvent(globalData_0053b854,uVal1);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b854) & 0xFFFFULL))),2,ModelViewBox_Delete);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053b854) & 0xFFFFULL))),0,ModelViewBox_Create);
+  uVal1 = Param_GetTableEvent(ModelViewBox_GetParams);
+  QTask_RemoveEventCallback(globalData_0053b854,uVal1);
+  uVal1 = Param_GetChangedEvent(ModelViewBox_Changed);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053b854) & 0xFFFFULL))),uVal1);
+  uVal1 = Level_GetActivateEvent(ModelViewBox_Activate);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0053b854) & 0xFFFFULL))),uVal1);
+  uVal1 = Level_GetDeactivateEvent(ModelViewBox_Deactivate);
+  QTask_TriggerEvent(globalData_0053b854,uVal1);
   _globalData_0057bc30 = 0;
   _globalData_0057bc34 = 0x280;
   globalData_0057bc28 = ParamTable_New(2);
-  unsignedValue1 = Param_Int32(7,&globalData_0057bc30);
-  ParamTable_Add(globalData_0057bc28,localValue_c8,localValue_a0,unsignedValue1);
-  unsignedValue1 = Param_Int32(7,&globalData_0057bc30);
-  ParamTable_Add(globalData_0057bc28,localValue_c8,localValue_9c,unsignedValue1);
+  uVal1 = Param_Int32(7,&globalData_0057bc30);
+  ParamTable_Add(globalData_0057bc28,local_c8,local_a0,uVal1);
+  uVal1 = Param_Int32(7,&globalData_0057bc30);
+  ParamTable_Add(globalData_0057bc28,local_c8,local_9c,uVal1);
   return;
 }

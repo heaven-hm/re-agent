@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_LoadParameters
  * Module    : menu
- * Signature : void ComputerObject_LoadParameters(int32_t parameter1)
+ * Signature : void ComputerObject_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.583, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,155 +15,155 @@
  */
 #include "menu.h"
 
-void ComputerObject_LoadParameters(int32_t parameter1)
+void ComputerObject_LoadParameters(int32_t arg1)
 {
-  uint16_t unsignedValue1;
-  CodePointer *codePointer2;
-  int16_t shortValue3;
-  uint32_t unsignedValue4;
-  int32_t *pointerValue5;
-  int32_t integerValue6;
-  uint32_t unsignedValue7;
-  int32_t integerValue8;
-  int32_t integerValue9;
-  int32_t stackIntegerValue_2c;
-  int32_t stackIntegerValue_28;
-  uint32_t stackUnsignedValue_24;
-  uint32_t stackUnsignedValue_20;
-  uint32_t stackUnsignedValue_18;
-  uint32_t stackUnsignedValue_14;
-  uint32_t stackUnsignedValue_10;
-  uint32_t stackUnsignedValue_c;
-  uint32_t stackUnsignedValue_8;
-  uint32_t stackUnsignedValue_4;
+  uint16_t uVal1;
+  CodePointer *cPtr2;
+  int16_t sVal3;
+  uint32_t uVal4;
+  int32_t *ptrVal5;
+  int32_t iVal6;
+  uint32_t uVal7;
+  int32_t iVal8;
+  int32_t iVal9;
+  int32_t stackI_2c;
+  int32_t stackI_28;
+  uint32_t stackU_24;
+  uint32_t stackU_20;
+  uint32_t stackU_18;
+  uint32_t stackU_14;
+  uint32_t stackU_10;
+  uint32_t stackU_c;
+  uint32_t stackU_8;
+  uint32_t stackU_4;
 
-  unsignedValue4 = Computer_GetView();
-  stackIntegerValue_28 = Viewport_GetCamera(unsignedValue4);
-  stackIntegerValue_2c = stackIntegerValue_28 + 0x28;
-  stackUnsignedValue_24 = *(uint32_t *)(stackIntegerValue_28 + 0x40);
-  stackUnsignedValue_10 = 0xffffffff;
-  stackUnsignedValue_c = 0xffffffff;
-  integerValue8 = 0;
-  stackUnsignedValue_14 = 0;
-  stackUnsignedValue_20 = 0;
-  stackUnsignedValue_18 = 0;
-  stackUnsignedValue_8 = 0;
-  stackUnsignedValue_4 = 0;
-  if ((*(uint8_t *)(parameter1 + 0x20) & 1) != 0) {
-    pointerValue5 = (int32_t *)Human_GetList();
-    if (0 < *pointerValue5) {
-      integerValue9 = 8;
+  uVal4 = Computer_GetView();
+  stackI_28 = Viewport_GetCamera(uVal4);
+  stackI_2c = stackI_28 + 0x28;
+  stackU_24 = *(uint32_t *)(stackI_28 + 0x40);
+  stackU_10 = 0xffffffff;
+  stackU_c = 0xffffffff;
+  iVal8 = 0;
+  stackU_14 = 0;
+  stackU_20 = 0;
+  stackU_18 = 0;
+  stackU_8 = 0;
+  stackU_4 = 0;
+  if ((*(uint8_t *)(arg1 + 0x20) & 1) != 0) {
+    ptrVal5 = (int32_t *)Human_GetList();
+    if (0 < *ptrVal5) {
+      iVal9 = 8;
       do {
-        integerValue6 = Human_GetList();
-        unsignedValue1 = *(uint16_t *)(*(int32_t *)(integerValue6 + integerValue9) + 0x1c);
-        unsignedValue7 = ComputerObject_GetEvent0();
-        codePointer2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + (unsignedValue7 & 0xff) * 0x180];
-        integerValue6 = Human_GetList(&stackIntegerValue_2c);
-        (*codePointer2)(*(uint32_t *)(integerValue6 + integerValue9));
-        integerValue8 = integerValue8 + 1;
-        integerValue9 = integerValue9 + 4;
-        pointerValue5 = (int32_t *)Human_GetList();
-      } while (integerValue8 < *pointerValue5);
+        iVal6 = Human_GetList();
+        uVal1 = *(uint16_t *)(*(int32_t *)(iVal6 + iVal9) + 0x1c);
+        uVal7 = ComputerObject_GetEvent0();
+        cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal7 & 0xff) * 0x180];
+        iVal6 = Human_GetList(&stackI_2c);
+        (*cPtr2)(*(uint32_t *)(iVal6 + iVal9));
+        iVal8 = iVal8 + 1;
+        iVal9 = iVal9 + 4;
+        ptrVal5 = (int32_t *)Human_GetList();
+      } while (iVal8 < *ptrVal5);
     }
   }
-  if ((*(uint8_t *)(parameter1 + 0x20) & 2) != 0) {
-    integerValue8 = 0;
-    pointerValue5 = (int32_t *)Game_GetTaskList4();
-    if (0 < *pointerValue5) {
-      integerValue9 = 8;
+  if ((*(uint8_t *)(arg1 + 0x20) & 2) != 0) {
+    iVal8 = 0;
+    ptrVal5 = (int32_t *)Game_GetTaskList4();
+    if (0 < *ptrVal5) {
+      iVal9 = 8;
       do {
-        integerValue6 = Game_GetTaskList4();
-        unsignedValue1 = *(uint16_t *)(*(int32_t *)(integerValue6 + integerValue9) + 0x1c);
-        unsignedValue7 = ComputerObject_GetEvent0();
-        codePointer2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + (unsignedValue7 & 0xff) * 0x180];
-        integerValue6 = Game_GetTaskList4(&stackIntegerValue_2c);
-        (*codePointer2)(*(uint32_t *)(integerValue6 + integerValue9));
-        integerValue8 = integerValue8 + 1;
-        integerValue9 = integerValue9 + 4;
-        pointerValue5 = (int32_t *)Game_GetTaskList4();
-      } while (integerValue8 < *pointerValue5);
+        iVal6 = Game_GetTaskList4();
+        uVal1 = *(uint16_t *)(*(int32_t *)(iVal6 + iVal9) + 0x1c);
+        uVal7 = ComputerObject_GetEvent0();
+        cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal7 & 0xff) * 0x180];
+        iVal6 = Game_GetTaskList4(&stackI_2c);
+        (*cPtr2)(*(uint32_t *)(iVal6 + iVal9));
+        iVal8 = iVal8 + 1;
+        iVal9 = iVal9 + 4;
+        ptrVal5 = (int32_t *)Game_GetTaskList4();
+      } while (iVal8 < *ptrVal5);
     }
   }
-  if ((*(uint8_t *)(parameter1 + 0x20) & 4) != 0) {
-    integerValue8 = 0;
-    pointerValue5 = (int32_t *)ComputerHilight_GetList();
-    if (0 < *pointerValue5) {
-      integerValue9 = 8;
+  if ((*(uint8_t *)(arg1 + 0x20) & 4) != 0) {
+    iVal8 = 0;
+    ptrVal5 = (int32_t *)ComputerHilight_GetList();
+    if (0 < *ptrVal5) {
+      iVal9 = 8;
       do {
-        integerValue6 = ComputerHilight_GetList();
-        unsignedValue1 = *(uint16_t *)(*(int32_t *)(integerValue6 + integerValue9) + 0x1c);
-        unsignedValue7 = ComputerObject_GetEvent0();
-        codePointer2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + (unsignedValue7 & 0xff) * 0x180];
-        integerValue6 = ComputerHilight_GetList(&stackIntegerValue_2c);
-        (*codePointer2)(*(uint32_t *)(integerValue6 + integerValue9));
-        integerValue8 = integerValue8 + 1;
-        integerValue9 = integerValue9 + 4;
-        pointerValue5 = (int32_t *)ComputerHilight_GetList();
-      } while (integerValue8 < *pointerValue5);
+        iVal6 = ComputerHilight_GetList();
+        uVal1 = *(uint16_t *)(*(int32_t *)(iVal6 + iVal9) + 0x1c);
+        uVal7 = ComputerObject_GetEvent0();
+        cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal7 & 0xff) * 0x180];
+        iVal6 = ComputerHilight_GetList(&stackI_2c);
+        (*cPtr2)(*(uint32_t *)(iVal6 + iVal9));
+        iVal8 = iVal8 + 1;
+        iVal9 = iVal9 + 4;
+        ptrVal5 = (int32_t *)ComputerHilight_GetList();
+      } while (iVal8 < *ptrVal5);
     }
   }
-  if ((*(uint8_t *)(parameter1 + 0x20) & 8) != 0) {
-    shortValue3 = ComputerMap_GetZoom();
-    if (0 < shortValue3) {
-      integerValue8 = 0;
-      pointerValue5 = (int32_t *)SCameraLens_GetList();
-      if (0 < *pointerValue5) {
-        integerValue9 = 8;
+  if ((*(uint8_t *)(arg1 + 0x20) & 8) != 0) {
+    sVal3 = ComputerMap_GetZoom();
+    if (0 < sVal3) {
+      iVal8 = 0;
+      ptrVal5 = (int32_t *)SCameraLens_GetList();
+      if (0 < *ptrVal5) {
+        iVal9 = 8;
         do {
-          integerValue6 = SCameraLens_GetList();
-          unsignedValue1 = *(uint16_t *)(*(int32_t *)(integerValue6 + integerValue9) + 0x1c);
-          unsignedValue7 = ComputerObject_GetEvent0();
-          codePointer2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + (unsignedValue7 & 0xff) * 0x180];
-          integerValue6 = SCameraLens_GetList(&stackIntegerValue_2c);
-          (*codePointer2)(*(uint32_t *)(integerValue6 + integerValue9));
-          integerValue8 = integerValue8 + 1;
-          integerValue9 = integerValue9 + 4;
-          pointerValue5 = (int32_t *)SCameraLens_GetList();
-        } while (integerValue8 < *pointerValue5);
+          iVal6 = SCameraLens_GetList();
+          uVal1 = *(uint16_t *)(*(int32_t *)(iVal6 + iVal9) + 0x1c);
+          uVal7 = ComputerObject_GetEvent0();
+          cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal7 & 0xff) * 0x180];
+          iVal6 = SCameraLens_GetList(&stackI_2c);
+          (*cPtr2)(*(uint32_t *)(iVal6 + iVal9));
+          iVal8 = iVal8 + 1;
+          iVal9 = iVal9 + 4;
+          ptrVal5 = (int32_t *)SCameraLens_GetList();
+        } while (iVal8 < *ptrVal5);
       }
-      integerValue8 = ComputerMap_Get();
-      integerValue8 = *(int32_t *)(integerValue8 + 0xa4);
-      if (integerValue8 != 0) {
-        unsignedValue7 = ComputerObject_GetEvent1();
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue8 + 0x1c)])
-                  (integerValue8,&stackIntegerValue_2c);
+      iVal8 = ComputerMap_Get();
+      iVal8 = *(int32_t *)(iVal8 + 0xa4);
+      if (iVal8 != 0) {
+        uVal7 = ComputerObject_GetEvent1();
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal8 + 0x1c)])
+                  (iVal8,&stackI_2c);
       }
     }
   }
-  if ((*(uint8_t *)(parameter1 + 0x20) & 0x10) != 0) {
-    integerValue8 = 0;
-    pointerValue5 = (int32_t *)Game_GetTaskList1();
-    if (0 < *pointerValue5) {
-      integerValue9 = 8;
+  if ((*(uint8_t *)(arg1 + 0x20) & 0x10) != 0) {
+    iVal8 = 0;
+    ptrVal5 = (int32_t *)Game_GetTaskList1();
+    if (0 < *ptrVal5) {
+      iVal9 = 8;
       do {
-        integerValue6 = Game_GetTaskList1();
-        unsignedValue1 = *(uint16_t *)(*(int32_t *)(integerValue6 + integerValue9) + 0x1c);
-        unsignedValue7 = ComputerObject_GetEvent0();
-        codePointer2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + (unsignedValue7 & 0xff) * 0x180];
-        if (codePointer2 != (CodePointer *)0x0) {
-          integerValue6 = Game_GetTaskList1(&stackIntegerValue_2c);
-          (*codePointer2)(*(uint32_t *)(integerValue6 + integerValue9));
+        iVal6 = Game_GetTaskList1();
+        uVal1 = *(uint16_t *)(*(int32_t *)(iVal6 + iVal9) + 0x1c);
+        uVal7 = ComputerObject_GetEvent0();
+        cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal7 & 0xff) * 0x180];
+        if (cPtr2 != (CodePointer *)0x0) {
+          iVal6 = Game_GetTaskList1(&stackI_2c);
+          (*cPtr2)(*(uint32_t *)(iVal6 + iVal9));
         }
-        integerValue8 = integerValue8 + 1;
-        integerValue9 = integerValue9 + 4;
-        pointerValue5 = (int32_t *)Game_GetTaskList1();
-      } while (integerValue8 < *pointerValue5);
+        iVal8 = iVal8 + 1;
+        iVal9 = iVal9 + 4;
+        ptrVal5 = (int32_t *)Game_GetTaskList1();
+      } while (iVal8 < *ptrVal5);
     }
-    integerValue8 = 0;
-    pointerValue5 = (int32_t *)GunHolder_GetList();
-    if (0 < *pointerValue5) {
-      integerValue9 = 8;
+    iVal8 = 0;
+    ptrVal5 = (int32_t *)GunHolder_GetList();
+    if (0 < *ptrVal5) {
+      iVal9 = 8;
       do {
-        integerValue6 = GunHolder_GetList();
-        unsignedValue1 = *(uint16_t *)(*(int32_t *)(integerValue6 + integerValue9) + 0x1c);
-        unsignedValue7 = ComputerObject_GetEvent0();
-        codePointer2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + (unsignedValue7 & 0xff) * 0x180];
-        integerValue6 = GunHolder_GetList(&stackIntegerValue_2c);
-        (*codePointer2)(*(uint32_t *)(integerValue6 + integerValue9));
-        integerValue8 = integerValue8 + 1;
-        integerValue9 = integerValue9 + 4;
-        pointerValue5 = (int32_t *)GunHolder_GetList();
-      } while (integerValue8 < *pointerValue5);
+        iVal6 = GunHolder_GetList();
+        uVal1 = *(uint16_t *)(*(int32_t *)(iVal6 + iVal9) + 0x1c);
+        uVal7 = ComputerObject_GetEvent0();
+        cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal7 & 0xff) * 0x180];
+        iVal6 = GunHolder_GetList(&stackI_2c);
+        (*cPtr2)(*(uint32_t *)(iVal6 + iVal9));
+        iVal8 = iVal8 + 1;
+        iVal9 = iVal9 + 4;
+        ptrVal5 = (int32_t *)GunHolder_GetList();
+      } while (iVal8 < *ptrVal5);
     }
   }
   return;

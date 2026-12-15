@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_GetTargetPos
  * Module    : human
- * Signature : void HumanAI_GetTargetPos(uint32_t *parameter1,int32_t parameter2)
+ * Signature : void HumanAI_GetTargetPos(uint32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "human.h"
 
-void HumanAI_GetTargetPos(uint32_t *parameter1,int32_t parameter2)
+void HumanAI_GetTargetPos(uint32_t *arg1,int32_t arg2)
 {
-  char characterValue1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
+  char cVal1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
 
-  unsignedPointer2 = (uint32_t *)DynCubeObj_GetPosition(**(uint32_t **)(*(int32_t *)(parameter2 + 0x3aa8) + 0xc))
+  uPtr2 = (uint32_t *)DynCubeObj_GetPosition(**(uint32_t **)(*(int32_t *)(arg2 + 0x3aa8) + 0xc))
   ;
-  unsignedPointer4 = parameter1;
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer4 = *unsignedPointer2;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  uPtr4 = arg1;
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr4 = *uPtr2;
+    uPtr2 = uPtr2 + 1;
+    uPtr4 = uPtr4 + 1;
   }
-  characterValue1 = Human_IsCrouching(**(uint32_t **)(*(int32_t *)(parameter2 + 0x3aa8) + 0xc));
-  if (characterValue1 == '\0') {
-    *(double *)(parameter1 + 4) = *(double *)(parameter1 + 4) + 2048.0;
+  cVal1 = Human_IsCrouching(**(uint32_t **)(*(int32_t *)(arg2 + 0x3aa8) + 0xc));
+  if (cVal1 == '\0') {
+    *(double *)(arg1 + 4) = *(double *)(arg1 + 4) + 2048.0;
     return;
   }
-  *(double *)(parameter1 + 4) = *(double *)(parameter1 + 4) + 1024.0;
+  *(double *)(arg1 + 4) = *(double *)(arg1 + 4) + 1024.0;
   return;
 }

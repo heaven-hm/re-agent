@@ -3,7 +3,7 @@
  *
  * Name      : AddAmmo_Run
  * Module    : addammo
- * Signature : void AddAmmo_Run(int32_t parameter1)
+ * Signature : void AddAmmo_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "addammo.h"
 
-void AddAmmo_Run(int32_t parameter1)
+void AddAmmo_Run(int32_t arg1)
 {
-  int32_t integerValue1;
-  char characterValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
+  int32_t iVal1;
+  char cVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
 
-  integerValue1 = *(int32_t *)(parameter1 + 0x14);
-  unsignedValue3 = Human_GetType();
-  characterValue2 = TaskType_IsA(*(uint16_t *)(integerValue1 + 0x1c),unsignedValue3);
-  if (characterValue2 != '\0') {
-    integerValue4 = AmmoType_Find(*(uint32_t *)(parameter1 + 0x20));
-    if (integerValue4 != 0) {
-      AmmoList_Add(integerValue1 + 0x340,*(uint32_t *)(parameter1 + 0x20),(int32_t)*(int16_t *)(parameter1 + 0x44));
+  iVal1 = *(int32_t *)(arg1 + 0x14);
+  uVal3 = Human_GetType();
+  cVal2 = TaskType_IsA(*(uint16_t *)(iVal1 + 0x1c),uVal3);
+  if (cVal2 != '\0') {
+    iVal4 = AmmoType_Find(*(uint32_t *)(arg1 + 0x20));
+    if (iVal4 != 0) {
+      AmmoList_Add(iVal1 + 0x340,*(uint32_t *)(arg1 + 0x20),(int32_t)*(int16_t *)(arg1 + 0x44));
     }
   }
-  QTask_FindType(parameter1);
+  QTask_FindType(arg1);
   return;
 }

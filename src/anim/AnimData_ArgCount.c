@@ -3,7 +3,7 @@
  *
  * Name      : AnimData_ArgCount
  * Module    : anim
- * Signature : void AnimData_ArgCount(uint32_t parameter1,int32_t *parameter2)
+ * Signature : void AnimData_ArgCount(uint32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-void AnimData_ArgCount(uint32_t parameter1,int32_t *parameter2)
+void AnimData_ArgCount(uint32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = Script_GetArgInt(parameter2[2],parameter2[1]);
-  *parameter2 = integerValue1 * 2 + 1;
+  iVal1 = Script_GetArgInt(arg2[2],arg2[1]);
+  *arg2 = iVal1 * 2 + 1;
   return;
 }

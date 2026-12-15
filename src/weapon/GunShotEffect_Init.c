@@ -17,19 +17,20 @@
 
 void GunShotEffect_Init(void)
 {
-  uint16_t unsignedValue1;
-  uint32_t unsignedValue2;
-  uint16_t extraOutputRegister;
+  uint16_t uVal1;
+  uint32_t uVal2;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
 
-  unsignedValue2 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_New(string_GunShotEffect_0053c1cc,0x20,unsignedValue2);
-  _globalData_0057be78 = ((uint32_t)(((uint64_t)(globalData_0057be78_2) << 16) | ((uint64_t)(unsignedValue1) & 0xFFFFULL)));
-  unsignedValue2 = GameMaterial_GetImpactEvent(GunShotEffect_Impact);
-  QTask_RemoveEventCallback(_globalData_0057be78 & 0xffff,unsignedValue2);
-  unsignedValue2 = GameMaterial_GetParseEvent(GunShotEffect_ParseArgs);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057be78) & 0xFFFFULL))),unsignedValue2);
-  unsignedValue2 = GameMaterial_GetSizeEvent(AIStationaryGun_GetDefSize);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057be78) & 0xFFFFULL))),unsignedValue2);
+  uVal2 = Task_GetRootType(0,0);
+  uVal1 = TaskType_New(string_GunShotEffect_0053c1cc,0x20,uVal2);
+  _globalData_0057be78 = ((uint32_t)(((uint64_t)(globalData_0057be78_2) << 16) | ((uint64_t)(uVal1) & 0xFFFFULL)));
+  uVal2 = GameMaterial_GetImpactEvent(GunShotEffect_Impact);
+  QTask_RemoveEventCallback(_globalData_0057be78 & 0xffff,uVal2);
+  uVal2 = GameMaterial_GetParseEvent(GunShotEffect_ParseArgs);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057be78) & 0xFFFFULL))),uVal2);
+  uVal2 = GameMaterial_GetSizeEvent(AIStationaryGun_GetDefSize);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057be78) & 0xFFFFULL))),uVal2);
   Script_RegisterConstant(string_TASKTYPE_GUNSHOTEFFECT_0053c1b4,_globalData_0057be78 & 0xffff);
   globalData_0057be7c = Game_AddSprite(string_concrete1_spr_0053c1a4);
   _globalData_0057be80 = Game_AddSprite(string_concrete2_spr_0053c194);

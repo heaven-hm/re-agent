@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_PopActions
  * Module    : human
- * Signature : void HumanAI_PopActions(int32_t parameter1)
+ * Signature : void HumanAI_PopActions(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "human.h"
 
-void HumanAI_PopActions(int32_t parameter1)
+void HumanAI_PopActions(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
 
-  unsignedPointer1 = *(uint32_t **)(parameter1 + 0x8fc);
-  unsignedPointer2 = (uint32_t *)**(uint32_t **)(parameter1 + 0x8fc);
-  while ((unsignedPointer2 != (uint32_t *)0x0 && ((*(uint8_t *)(unsignedPointer1 + 4) & 1) == 0))) {
-    HumanAI_EndAction(parameter1,unsignedPointer1);
-    unsignedPointer1 = unsignedPointer2;
-    unsignedPointer2 = (uint32_t *)*unsignedPointer2;
+  uPtr1 = *(uint32_t **)(arg1 + 0x8fc);
+  uPtr2 = (uint32_t *)**(uint32_t **)(arg1 + 0x8fc);
+  while ((uPtr2 != (uint32_t *)0x0 && ((*(uint8_t *)(uPtr1 + 4) & 1) == 0))) {
+    HumanAI_EndAction(arg1,uPtr1);
+    uPtr1 = uPtr2;
+    uPtr2 = (uint32_t *)*uPtr2;
   }
   return;
 }

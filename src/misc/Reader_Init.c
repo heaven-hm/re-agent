@@ -3,7 +3,7 @@
  *
  * Name      : Reader_Init
  * Module    : misc
- * Signature : uint32_t * Reader_Init(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+ * Signature : uint32_t * Reader_Init(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "misc.h"
 
-uint32_t * Reader_Init(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+uint32_t * Reader_Init(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
+  uint32_t *uPtr1;
+  uint32_t uVal2;
+  uint32_t uVal3;
 
-  unsignedPointer1 = (uint32_t *)Mem_Alloc(globalData_00a969c4,4);
-  parameter1[1] = unsignedPointer1;
-  unsignedValue3 = globalData_00a969c4;
-  for (unsignedValue2 = globalData_00a969c4 >> 2; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-    *unsignedPointer1 = 0;
-    unsignedPointer1 = unsignedPointer1 + 1;
+  uPtr1 = (uint32_t *)Mem_Alloc(globalData_00a969c4,4);
+  arg1[1] = uPtr1;
+  uVal3 = globalData_00a969c4;
+  for (uVal2 = globalData_00a969c4 >> 2; uVal2 != 0; uVal2 = uVal2 - 1) {
+    *uPtr1 = 0;
+    uPtr1 = uPtr1 + 1;
   }
-  for (unsignedValue3 = unsignedValue3 & 3; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-    *(uint8_t *)unsignedPointer1 = 0;
-    unsignedPointer1 = (uint32_t *)((int32_t)unsignedPointer1 + 1);
+  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
+    *(uint8_t *)uPtr1 = 0;
+    uPtr1 = (uint32_t *)((int32_t)uPtr1 + 1);
   }
-  parameter1[7] = parameter2;
-  parameter1[4] = parameter3;
-  *parameter1 = parameter1[1];
-  parameter1[2] = 0;
-  parameter1[3] = 0;
-  parameter1[5] = 0;
-  parameter1[6] = parameter4;
-  return parameter1;
+  arg1[7] = arg2;
+  arg1[4] = arg3;
+  *arg1 = arg1[1];
+  arg1[2] = 0;
+  arg1[3] = 0;
+  arg1[5] = 0;
+  arg1[6] = arg4;
+  return arg1;
 }

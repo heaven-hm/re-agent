@@ -17,13 +17,15 @@
 
 int64_t __allshl(void)
 {
-  uint32_t inputRegister;
+  uint32_t inEAX;
+  uint8_t inCL;
+  int32_t inEDX;
 
-  if (0x3f < inputRegister) {
+  if (0x3f < inCL) {
     return 0;
   }
-  if (inputRegister < 0x20) {
-    return ((uint64_t)(((uint64_t)(inputRegister << (inputRegister & 0x1f) | inputRegister >> 0x20 - (inputRegister & 0x1f)) << 32) | ((uint64_t)(inputRegister << (inputRegister & 0x1f)) & 0xFFFFFFFFULL)));
+  if (inCL < 0x20) {
+    return ((uint64_t)(((uint64_t)(inEDX << (inCL & 0x1f) | inEAX >> 0x20 - (inCL & 0x1f)) << 32) | ((uint64_t)(inEAX << (inCL & 0x1f)) & 0xFFFFFFFFULL)));
   }
-  return (uint64_t)(inputRegister << (inputRegister & 0x1f)) << 0x20;
+  return (uint64_t)(inEAX << (inCL & 0x1f)) << 0x20;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Origo_Changed
  * Module    : origo
- * Signature : void Origo_Changed(int32_t parameter1)
+ * Signature : void Origo_Changed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "origo.h"
 
-void Origo_Changed(int32_t parameter1)
+void Origo_Changed(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  double *doublePointer6;
-  double *doublePointer7;
-  uint32_t stackUnsignedValue_20;
-  double stackDoubleValue_18;
-  double stackDoubleValue_10;
-  double stackDoubleValue_8;
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  double *dPtr6;
+  double *dPtr7;
+  uint32_t stackU_20;
+  double stackD_18;
+  double stackD_10;
+  double stackD_8;
 
-  if (*(int32_t *)(parameter1 + 0x128) == 0) {
-    stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(*(double *)(parameter1 + 0xf8));
-    unsignedPointer1 = (uint32_t *)(parameter1 + 0x110);
-    *unsignedPointer1 = stackUnsignedValue_20 & 0xfffffffe;
-    *(uint32_t *)(parameter1 + 0x128) = 1;
-    stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(*(double *)(parameter1 + 0x100));
-    *(uint32_t *)(parameter1 + 0x114) = stackUnsignedValue_20 & 0xfffffffe;
-    stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(*(double *)(parameter1 + 0x108));
-    *(uint32_t *)(parameter1 + 0x118) = stackUnsignedValue_20 & 0xfffffffe;
-    *(uint32_t *)(parameter1 + 0x11c) = *unsignedPointer1;
-    *(uint32_t *)(parameter1 + 0x120) = *(uint32_t *)(parameter1 + 0x114);
-    *(uint32_t *)(parameter1 + 0x124) = *(uint32_t *)(parameter1 + 0x118);
-    integerValue2 = *(int32_t *)(parameter1 + 0xf0);
-    *(uint32_t *)(integerValue2 + 0xde0) = *unsignedPointer1;
-    *(uint32_t *)(integerValue2 + 0xde4) = *(uint32_t *)(parameter1 + 0x114);
-    *(uint32_t *)(integerValue2 + 0xde8) = *(uint32_t *)(parameter1 + 0x118);
+  if (*(int32_t *)(arg1 + 0x128) == 0) {
+    stackU_20 = (uint32_t)(int64_t)ROUND(*(double *)(arg1 + 0xf8));
+    uPtr1 = (uint32_t *)(arg1 + 0x110);
+    *uPtr1 = stackU_20 & 0xfffffffe;
+    *(uint32_t *)(arg1 + 0x128) = 1;
+    stackU_20 = (uint32_t)(int64_t)ROUND(*(double *)(arg1 + 0x100));
+    *(uint32_t *)(arg1 + 0x114) = stackU_20 & 0xfffffffe;
+    stackU_20 = (uint32_t)(int64_t)ROUND(*(double *)(arg1 + 0x108));
+    *(uint32_t *)(arg1 + 0x118) = stackU_20 & 0xfffffffe;
+    *(uint32_t *)(arg1 + 0x11c) = *uPtr1;
+    *(uint32_t *)(arg1 + 0x120) = *(uint32_t *)(arg1 + 0x114);
+    *(uint32_t *)(arg1 + 0x124) = *(uint32_t *)(arg1 + 0x118);
+    iVal2 = *(int32_t *)(arg1 + 0xf0);
+    *(uint32_t *)(iVal2 + 0xde0) = *uPtr1;
+    *(uint32_t *)(iVal2 + 0xde4) = *(uint32_t *)(arg1 + 0x114);
+    *(uint32_t *)(iVal2 + 0xde8) = *(uint32_t *)(arg1 + 0x118);
   }
-  doublePointer6 = (double *)(parameter1 + 0xf8);
-  stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(*doublePointer6);
-  unsignedValue4 = stackUnsignedValue_20 & 0xfffffffe;
-  _globalData_00ba1fc8 = doublePointer6;
-  *(uint32_t *)(parameter1 + 0x110) = unsignedValue4;
-  stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(*(double *)(parameter1 + 0x100));
-  *(uint32_t *)(parameter1 + 0x114) = stackUnsignedValue_20 & 0xfffffffe;
-  stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(*(double *)(parameter1 + 0x108));
-  *(uint32_t *)(parameter1 + 0x118) = stackUnsignedValue_20 & 0xfffffffe;
-  _globalData_00ba1fd0 = *(int32_t *)(parameter1 + 0x11c) - unsignedValue4;
-  _globalData_00ba1fd4 = *(int32_t *)(parameter1 + 0x120) - *(int32_t *)(parameter1 + 0x114);
-  _globalData_00ba1fd8 = *(int32_t *)(parameter1 + 0x124) - *(int32_t *)(parameter1 + 0x118);
-  unsignedValue3 = *(uint32_t *)(parameter1 + 0xf0);
-  integerValue2 = *(int32_t *)(parameter1 + 0x11c);
-  doublePointer7 = &stackDoubleValue_18;
-  for (integerValue5 = 6; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-    *(uint32_t *)doublePointer7 = *(uint32_t *)doublePointer6;
-    doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
-    doublePointer7 = (double *)((int32_t)doublePointer7 + 4);
+  dPtr6 = (double *)(arg1 + 0xf8);
+  stackU_20 = (uint32_t)(int64_t)ROUND(*dPtr6);
+  uVal4 = stackU_20 & 0xfffffffe;
+  _globalData_00ba1fc8 = dPtr6;
+  *(uint32_t *)(arg1 + 0x110) = uVal4;
+  stackU_20 = (uint32_t)(int64_t)ROUND(*(double *)(arg1 + 0x100));
+  *(uint32_t *)(arg1 + 0x114) = stackU_20 & 0xfffffffe;
+  stackU_20 = (uint32_t)(int64_t)ROUND(*(double *)(arg1 + 0x108));
+  *(uint32_t *)(arg1 + 0x118) = stackU_20 & 0xfffffffe;
+  _globalData_00ba1fd0 = *(int32_t *)(arg1 + 0x11c) - uVal4;
+  _globalData_00ba1fd4 = *(int32_t *)(arg1 + 0x120) - *(int32_t *)(arg1 + 0x114);
+  _globalData_00ba1fd8 = *(int32_t *)(arg1 + 0x124) - *(int32_t *)(arg1 + 0x118);
+  uVal3 = *(uint32_t *)(arg1 + 0xf0);
+  iVal2 = *(int32_t *)(arg1 + 0x11c);
+  dPtr7 = &stackD_18;
+  for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
+    *(uint32_t *)dPtr7 = *(uint32_t *)dPtr6;
+    dPtr6 = (double *)((int32_t)dPtr6 + 4);
+    dPtr7 = (double *)((int32_t)dPtr7 + 4);
   }
-  stackDoubleValue_18 = stackDoubleValue_18 - (double)integerValue2;
-  stackDoubleValue_10 = stackDoubleValue_10 - (double)*(int32_t *)(parameter1 + 0x120);
-  stackDoubleValue_8 = stackDoubleValue_8 - (double)*(int32_t *)(parameter1 + 0x124);
-  DynCube_Move(unsignedValue3,parameter1,&stackDoubleValue_18,0x45800000);
+  stackD_18 = stackD_18 - (double)iVal2;
+  stackD_10 = stackD_10 - (double)*(int32_t *)(arg1 + 0x120);
+  stackD_8 = stackD_8 - (double)*(int32_t *)(arg1 + 0x124);
+  DynCube_Move(uVal3,arg1,&stackD_18,0x45800000);
   return;
 }

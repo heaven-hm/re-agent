@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_CheckSides
  * Module    : human
- * Signature : uint32_t HumanAI_CheckSides(int32_t parameter1)
+ * Signature : uint32_t HumanAI_CheckSides(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,103 +15,103 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_CheckSides(int32_t parameter1)
+uint32_t HumanAI_CheckSides(int32_t arg1)
 {
-  float floatValue1;
-  float floatValue2;
-  uint32_t unsignedValue3;
-  float floatValue4;
-  float floatValue5;
-  double doubleValue6;
-  char characterValue7;
-  int32_t integerValue8;
-  float *floatPointer9;
-  double *doublePointer10;
-  double *doublePointer11;
-  uint32_t unsignedValue12;
-  uint32_t localValue_64;
-  double localValue_50;
-  double localValue_48;
-  double localValue_40;
-  double localValue_38;
-  double localValue_30;
-  double localValue_28;
-  double localValue_20;
-  double localValue_18;
-  double localValue_10;
+  float fVal1;
+  float fVal2;
+  uint32_t uVal3;
+  float fVal4;
+  float fVal5;
+  double dVal6;
+  char cVal7;
+  int32_t iVal8;
+  float *fPtr9;
+  double *dPtr10;
+  double *dPtr11;
+  uint32_t uVal12;
+  uint32_t local_64;
+  double local_50;
+  double local_48;
+  double local_40;
+  double local_38;
+  double local_30;
+  double local_28;
+  double local_20;
+  double local_18;
+  double local_10;
 
-  unsignedValue3 = *(uint32_t *)(parameter1 + 0x14);
-  localValue_64 = 3;
-  localValue_50 = -12288.0;
-  localValue_48 = 0.0;
-  localValue_40 = 0.0;
-  integerValue8 = Human_GetMatrix(unsignedValue3);
-  floatValue1 = *(float *)(integerValue8 + 8);
-  floatValue4 = (float)localValue_40;
-  integerValue8 = Human_GetMatrix(unsignedValue3);
-  floatValue2 = *(float *)(integerValue8 + 4);
-  floatValue5 = (float)localValue_48;
-  floatPointer9 = (float *)Human_GetMatrix(unsignedValue3);
-  localValue_20 = (double)(*floatPointer9 * (float)localValue_50 + floatValue2 * floatValue5 + floatValue1 * floatValue4);
-  integerValue8 = Human_GetMatrix(unsignedValue3);
-  floatValue1 = *(float *)(integerValue8 + 0x14);
-  floatValue4 = (float)localValue_40;
-  integerValue8 = Human_GetMatrix(unsignedValue3);
-  floatValue2 = *(float *)(integerValue8 + 0x10);
-  floatValue5 = (float)localValue_48;
-  integerValue8 = Human_GetMatrix(unsignedValue3);
-  localValue_18 = (double)(*(float *)(integerValue8 + 0xc) * (float)localValue_50 + floatValue2 * floatValue5 + floatValue1 * floatValue4);
-  integerValue8 = Human_GetMatrix(unsignedValue3);
-  floatValue1 = *(float *)(integerValue8 + 0x20);
-  floatValue4 = (float)localValue_40;
-  integerValue8 = Human_GetMatrix(unsignedValue3);
-  floatValue2 = *(float *)(integerValue8 + 0x1c);
-  floatValue5 = (float)localValue_48;
-  integerValue8 = Human_GetMatrix(unsignedValue3);
-  doubleValue6 = localValue_20;
-  floatValue1 = *(float *)(integerValue8 + 0x18) * (float)localValue_50 + floatValue2 * floatValue5 + floatValue1 * floatValue4;
-  localValue_10 = (double)floatValue1;
-  doublePointer10 = &localValue_20;
-  doublePointer11 = &localValue_50;
-  for (integerValue8 = 6; integerValue8 != 0; integerValue8 = integerValue8 + -1) {
-    *(uint32_t *)doublePointer11 = *(uint32_t *)doublePointer10;
-    doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
-    doublePointer11 = (double *)((int32_t)doublePointer11 + 4);
+  uVal3 = *(uint32_t *)(arg1 + 0x14);
+  local_64 = 3;
+  local_50 = -12288.0;
+  local_48 = 0.0;
+  local_40 = 0.0;
+  iVal8 = Human_GetMatrix(uVal3);
+  fVal1 = *(float *)(iVal8 + 8);
+  fVal4 = (float)local_40;
+  iVal8 = Human_GetMatrix(uVal3);
+  fVal2 = *(float *)(iVal8 + 4);
+  fVal5 = (float)local_48;
+  fPtr9 = (float *)Human_GetMatrix(uVal3);
+  local_20 = (double)(*fPtr9 * (float)local_50 + fVal2 * fVal5 + fVal1 * fVal4);
+  iVal8 = Human_GetMatrix(uVal3);
+  fVal1 = *(float *)(iVal8 + 0x14);
+  fVal4 = (float)local_40;
+  iVal8 = Human_GetMatrix(uVal3);
+  fVal2 = *(float *)(iVal8 + 0x10);
+  fVal5 = (float)local_48;
+  iVal8 = Human_GetMatrix(uVal3);
+  local_18 = (double)(*(float *)(iVal8 + 0xc) * (float)local_50 + fVal2 * fVal5 + fVal1 * fVal4);
+  iVal8 = Human_GetMatrix(uVal3);
+  fVal1 = *(float *)(iVal8 + 0x20);
+  fVal4 = (float)local_40;
+  iVal8 = Human_GetMatrix(uVal3);
+  fVal2 = *(float *)(iVal8 + 0x1c);
+  fVal5 = (float)local_48;
+  iVal8 = Human_GetMatrix(uVal3);
+  dVal6 = local_20;
+  fVal1 = *(float *)(iVal8 + 0x18) * (float)local_50 + fVal2 * fVal5 + fVal1 * fVal4;
+  local_10 = (double)fVal1;
+  dPtr10 = &local_20;
+  dPtr11 = &local_50;
+  for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
+    *(uint32_t *)dPtr11 = *(uint32_t *)dPtr10;
+    dPtr10 = (double *)((int32_t)dPtr10 + 4);
+    dPtr11 = (double *)((int32_t)dPtr11 + 4);
   }
-  doublePointer10 = &localValue_20;
-  doublePointer11 = &localValue_38;
-  for (integerValue8 = 6; integerValue8 != 0; integerValue8 = integerValue8 + -1) {
-    *(uint32_t *)doublePointer11 = *(uint32_t *)doublePointer10;
-    doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
-    doublePointer11 = (double *)((int32_t)doublePointer11 + 4);
+  dPtr10 = &local_20;
+  dPtr11 = &local_38;
+  for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
+    *(uint32_t *)dPtr11 = *(uint32_t *)dPtr10;
+    dPtr10 = (double *)((int32_t)dPtr10 + 4);
+    dPtr11 = (double *)((int32_t)dPtr11 + 4);
   }
-  localValue_30 = -localValue_30;
-  localValue_28 = (double)floatValue1;
-  localValue_38 = -doubleValue6;
-  doublePointer10 = (double *)DynCubeObj_GetPosition(unsignedValue3);
-  localValue_50 = localValue_50 + *doublePointer10;
-  integerValue8 = DynCubeObj_GetPosition(unsignedValue3);
-  localValue_48 = localValue_48 + *(double *)(integerValue8 + 8);
-  integerValue8 = DynCubeObj_GetPosition(unsignedValue3);
-  localValue_40 = localValue_40 + *(double *)(integerValue8 + 0x10);
-  doublePointer10 = (double *)DynCubeObj_GetPosition(unsignedValue3);
-  localValue_38 = localValue_38 + *doublePointer10;
-  integerValue8 = DynCubeObj_GetPosition(unsignedValue3);
-  localValue_30 = localValue_30 + *(double *)(integerValue8 + 8);
-  integerValue8 = DynCubeObj_GetPosition(unsignedValue3);
-  localValue_28 = localValue_28 + *(double *)(integerValue8 + 0x10);
-  integerValue8 = Graph_GetNode(*(uint32_t *)(parameter1 + 0x3b6c),*(uint32_t *)(parameter1 + 0x3e2c));
-  if (integerValue8 == 0) {
+  local_30 = -local_30;
+  local_28 = (double)fVal1;
+  local_38 = -dVal6;
+  dPtr10 = (double *)DynCubeObj_GetPosition(uVal3);
+  local_50 = local_50 + *dPtr10;
+  iVal8 = DynCubeObj_GetPosition(uVal3);
+  local_48 = local_48 + *(double *)(iVal8 + 8);
+  iVal8 = DynCubeObj_GetPosition(uVal3);
+  local_40 = local_40 + *(double *)(iVal8 + 0x10);
+  dPtr10 = (double *)DynCubeObj_GetPosition(uVal3);
+  local_38 = local_38 + *dPtr10;
+  iVal8 = DynCubeObj_GetPosition(uVal3);
+  local_30 = local_30 + *(double *)(iVal8 + 8);
+  iVal8 = DynCubeObj_GetPosition(uVal3);
+  local_28 = local_28 + *(double *)(iVal8 + 0x10);
+  iVal8 = Graph_GetNode(*(uint32_t *)(arg1 + 0x3b6c),*(uint32_t *)(arg1 + 0x3e2c));
+  if (iVal8 == 0) {
     return 0;
   }
-  characterValue7 = Graph_IsInNode(&localValue_50,integerValue8,0,0,0);
-  unsignedValue12 = 2;
-  if (characterValue7 != '\0') {
-    unsignedValue12 = localValue_64;
+  cVal7 = Graph_IsInNode(&local_50,iVal8,0,0,0);
+  uVal12 = 2;
+  if (cVal7 != '\0') {
+    uVal12 = local_64;
   }
-  characterValue7 = Graph_IsInNode(&localValue_38,integerValue8,0,0,0);
-  if (characterValue7 == '\0') {
-    unsignedValue12 = unsignedValue12 & 0xfffffffd;
+  cVal7 = Graph_IsInNode(&local_38,iVal8,0,0,0);
+  if (cVal7 == '\0') {
+    uVal12 = uVal12 & 0xfffffffd;
   }
-  return unsignedValue12;
+  return uVal12;
 }

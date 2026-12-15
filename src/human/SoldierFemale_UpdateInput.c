@@ -3,7 +3,7 @@
  *
  * Name      : SoldierFemale_UpdateInput
  * Module    : human
- * Signature : void SoldierFemale_UpdateInput(int32_t parameter1,int32_t parameter2)
+ * Signature : void SoldierFemale_UpdateInput(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,75 +15,75 @@
  */
 #include "human.h"
 
-void SoldierFemale_UpdateInput(int32_t parameter1,int32_t parameter2)
+void SoldierFemale_UpdateInput(int32_t arg1,int32_t arg2)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  uint32_t stackUnsignedValue_8;
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  uint32_t stackU_8;
 
-  unsignedValue4 = *(uint32_t *)(parameter1 + 8) & 0xffc3e01c;
-  unsignedValue1 = *(uint32_t *)(*(int32_t *)(parameter2 + 0x70) + 4);
-  if ((unsignedValue1 & 0x100) != 0) {
-    unsignedValue4 = unsignedValue4 | 1;
+  uVal4 = *(uint32_t *)(arg1 + 8) & 0xffc3e01c;
+  uVal1 = *(uint32_t *)(*(int32_t *)(arg2 + 0x70) + 4);
+  if ((uVal1 & 0x100) != 0) {
+    uVal4 = uVal4 | 1;
   }
-  if ((unsignedValue1 & 0x10000) != 0) {
-    unsignedValue4 = unsignedValue4 | 2;
+  if ((uVal1 & 0x10000) != 0) {
+    uVal4 = uVal4 | 2;
   }
-  if (*(char *)(parameter2 + 0xd00) != '\0') {
-    unsignedValue4 = unsignedValue4 | 0x40000;
+  if (*(char *)(arg2 + 0xd00) != '\0') {
+    uVal4 = uVal4 | 0x40000;
   }
-  if (*(float *)(parameter2 + 0x1b8) != 0.0) {
-    unsignedValue4 = unsignedValue4 | 0x20;
+  if (*(float *)(arg2 + 0x1b8) != 0.0) {
+    uVal4 = uVal4 | 0x20;
   }
-  if (*(float *)(parameter2 + 0x1bc) != 0.0) {
-    unsignedValue4 = unsignedValue4 | 0x40;
+  if (*(float *)(arg2 + 0x1bc) != 0.0) {
+    uVal4 = uVal4 | 0x40;
   }
-  if (*(float *)(parameter2 + 0x1c0) != 0.0) {
-    unsignedValue4 = unsignedValue4 | 0x80;
+  if (*(float *)(arg2 + 0x1c0) != 0.0) {
+    uVal4 = uVal4 | 0x80;
   }
-  if (*(float *)(parameter2 + 0x1c4) != 0.0) {
-    unsignedValue4 = unsignedValue4 | 0x100;
+  if (*(float *)(arg2 + 0x1c4) != 0.0) {
+    uVal4 = uVal4 | 0x100;
   }
-  if (*(float *)(parameter2 + 0x1c8) != 0.0) {
-    unsignedValue4 = unsignedValue4 | 0x200;
+  if (*(float *)(arg2 + 0x1c8) != 0.0) {
+    uVal4 = uVal4 | 0x200;
   }
-  if (*(float *)(parameter2 + 0x1cc) != 0.0) {
-    unsignedValue4 = unsignedValue4 | 0x400;
+  if (*(float *)(arg2 + 0x1cc) != 0.0) {
+    uVal4 = uVal4 | 0x400;
   }
-  if (*(float *)(parameter2 + 0x1d0) != 0.0) {
-    unsignedValue4 = unsignedValue4 | 0x800;
+  if (*(float *)(arg2 + 0x1d0) != 0.0) {
+    uVal4 = uVal4 | 0x800;
   }
-  if (*(float *)(parameter2 + 0x1d4) != 0.0) {
-    unsignedValue4 = unsignedValue4 | 0x1000;
+  if (*(float *)(arg2 + 0x1d4) != 0.0) {
+    uVal4 = uVal4 | 0x1000;
   }
-  if (*(float *)(parameter2 + 0x204) != 0.0) {
-    stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(*(float *)(parameter2 + 0x204));
-    unsignedValue4 = unsignedValue4 | 0x80000;
-    *(uint32_t *)(parameter2 + 0xd0c) = stackUnsignedValue_8;
+  if (*(float *)(arg2 + 0x204) != 0.0) {
+    stackU_8 = (uint32_t)(int64_t)ROUND(*(float *)(arg2 + 0x204));
+    uVal4 = uVal4 | 0x80000;
+    *(uint32_t *)(arg2 + 0xd0c) = stackU_8;
   }
-  if (*(float *)(parameter2 + 0x208) != 0.0) {
-    stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(*(float *)(parameter2 + 0x208));
-    unsignedValue4 = unsignedValue4 | 0x100000;
-    *(uint32_t *)(parameter2 + 0xd10) = stackUnsignedValue_8;
-    SoldierFemale_UseTarget(parameter2);
-    *(uint32_t *)(parameter2 + 0x208) = 0;
+  if (*(float *)(arg2 + 0x208) != 0.0) {
+    stackU_8 = (uint32_t)(int64_t)ROUND(*(float *)(arg2 + 0x208));
+    uVal4 = uVal4 | 0x100000;
+    *(uint32_t *)(arg2 + 0xd10) = stackU_8;
+    SoldierFemale_UseTarget(arg2);
+    *(uint32_t *)(arg2 + 0x208) = 0;
   }
-  if (*(float *)(parameter2 + 0x20c) != 0.0) {
-    unsignedValue4 = unsignedValue4 | 0x200000;
+  if (*(float *)(arg2 + 0x20c) != 0.0) {
+    uVal4 = uVal4 | 0x200000;
   }
-  if (*(float *)(parameter2 + 0x210) != 0.0) {
-    stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(*(float *)(parameter2 + 0x210));
-    integerValue2 = Task_FindWeapon(parameter2,stackUnsignedValue_8);
-    if (integerValue2 != 0) {
-      WeaponSlots_Set(parameter2 + 0x4c4,0,integerValue2);
-      *(uint32_t *)(parameter1 + 8) = unsignedValue4;
+  if (*(float *)(arg2 + 0x210) != 0.0) {
+    stackU_8 = (uint32_t)(int64_t)ROUND(*(float *)(arg2 + 0x210));
+    iVal2 = Task_FindWeapon(arg2,stackU_8);
+    if (iVal2 != 0) {
+      WeaponSlots_Set(arg2 + 0x4c4,0,iVal2);
+      *(uint32_t *)(arg1 + 8) = uVal4;
       return;
     }
-    unsignedValue3 = Task_GetId(parameter2,stackUnsignedValue_8);
-    Warning_Show(string_d_is_trying_to_change_to_inval_0053e660,unsignedValue3);
+    uVal3 = Task_GetId(arg2,stackU_8);
+    Warning_Show(string_d_is_trying_to_change_to_inval_0053e660,uVal3);
   }
-  *(uint32_t *)(parameter1 + 8) = unsignedValue4;
+  *(uint32_t *)(arg1 + 8) = uVal4;
   return;
 }

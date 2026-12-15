@@ -17,62 +17,62 @@
 
 void Game_UpdateCheats(void)
 {
-  uint16_t unsignedValue1;
-  CodePointer *codePointer2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  int32_t *pointerValue5;
-  uint32_t unsignedValue6;
-  uint32_t unaffectedRegister;
-  uint32_t unaffectedRegister;
-  int32_t integerValue7;
-  uint64_t unsignedValue8;
-  int32_t localValue_10;
-  uint8_t localValue_c [4];
-  int32_t localValue_8;
-  uint32_t localValue_4;
+  uint16_t uVal1;
+  CodePointer *cPtr2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  int32_t *ptrVal5;
+  uint32_t uVal6;
+  uint32_t unaffESI;
+  uint32_t unaffEDI;
+  int32_t iVal7;
+  uint64_t uVal8;
+  int32_t local_10;
+  uint8_t local_c [4];
+  int32_t local_8;
+  uint32_t local_4;
 
-  unsignedValue3 = Flow_GetType();
-  Task_ClearPair(&localValue_10,localValue_c,unsignedValue3);
+  uVal3 = Flow_GetType();
+  Task_ClearPair(&local_10,local_c,uVal3);
   Screen_GetDrawEvent();
-  unsignedValue3 = Screen_GetType();
-  Task_ClearPair(&localValue_8,localValue_c,unsignedValue3);
-  if (localValue_10 != 0) {
+  uVal3 = Screen_GetType();
+  Task_ClearPair(&local_8,local_c,uVal3);
+  if (local_10 != 0) {
     Debug_printf(string_Time_spent_redrawing_2f_00539804,
-                 (double)(((float)localValue_8 / (float)localValue_10) * 100.0));
+                 (double)(((float)local_8 / (float)local_10) * 100.0));
   }
-  integerValue4 = Game_CheatKeyDown();
-  if ((integerValue4 != 0) && (integerValue4 = Game_GetPlayer(), integerValue4 != 0)) {
-    integerValue7 = 0;
-    integerValue4 = WeaponType_GetCount();
-    if (0 < integerValue4) {
-      unsignedValue8 = ((uint64_t)(((uint64_t)(unaffectedRegister) << 32) | ((uint64_t)(unaffectedRegister) & 0xFFFFFFFFULL)));
+  iVal4 = Game_CheatKeyDown();
+  if ((iVal4 != 0) && (iVal4 = Game_GetPlayer(), iVal4 != 0)) {
+    iVal7 = 0;
+    iVal4 = WeaponType_GetCount();
+    if (0 < iVal4) {
+      uVal8 = ((uint64_t)(((uint64_t)(unaffEDI) << 32) | ((uint64_t)(unaffESI) & 0xFFFFFFFFULL)));
       do {
-        pointerValue5 = (int32_t *)WeaponType_Get(integerValue7,unsignedValue8);
-        localValue_8 = *pointerValue5;
-        localValue_4 = (pointerValue5[0x192] < 1) - 1 & pointerValue5[0x192];
-        integerValue4 = Game_GetPlayer(0);
-        unsignedValue1 = *(uint16_t *)(integerValue4 + 0x1c);
-        unsignedValue6 = GunPickup_GetEvent();
-        codePointer2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + (unsignedValue6 & 0xff) * 0x180];
-        if (codePointer2 != (CodePointer *)0x0) {
-          unsignedValue3 = Game_GetPlayer(0,&localValue_8);
-          (*codePointer2)(unsignedValue3);
+        ptrVal5 = (int32_t *)WeaponType_Get(iVal7,uVal8);
+        local_8 = *ptrVal5;
+        local_4 = (ptrVal5[0x192] < 1) - 1 & ptrVal5[0x192];
+        iVal4 = Game_GetPlayer(0);
+        uVal1 = *(uint16_t *)(iVal4 + 0x1c);
+        uVal6 = GunPickup_GetEvent();
+        cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal6 & 0xff) * 0x180];
+        if (cPtr2 != (CodePointer *)0x0) {
+          uVal3 = Game_GetPlayer(0,&local_8);
+          (*cPtr2)(uVal3);
         }
-        integerValue7 = integerValue7 + 1;
-        integerValue4 = WeaponType_GetCount();
-      } while (integerValue7 < integerValue4);
+        iVal7 = iVal7 + 1;
+        iVal4 = WeaponType_GetCount();
+      } while (iVal7 < iVal4);
     }
-    unsignedValue3 = Script_EvalConst(string_AMMO_ID_M203_00538e0c,10);
-    integerValue4 = Game_GetPlayer(0,unsignedValue3);
-    AmmoList_Add(integerValue4 + 0x340);
+    uVal3 = Script_EvalConst(string_AMMO_ID_M203_00538e0c,10);
+    iVal4 = Game_GetPlayer(0,uVal3);
+    AmmoList_Add(iVal4 + 0x340);
   }
-  integerValue4 = Game_CheatKeyPressed();
-  if (integerValue4 != 0) {
+  iVal4 = Game_CheatKeyPressed();
+  if (iVal4 != 0) {
     Flow_SetRequest();
   }
-  integerValue4 = Game_CheatKeyPressed();
-  if (integerValue4 != 0) {
+  iVal4 = Game_CheatKeyPressed();
+  if (iVal4 != 0) {
     *(uint8_t *)(globalData_0057babc + 0xe1) = *(uint8_t *)(globalData_0057babc + 0xe1) ^ 1;
   }
   return;

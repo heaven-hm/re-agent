@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjSegment_Setup
  * Module    : anim
- * Signature : void SplineObjSegment_Setup (int32_t parameter1,double *parameter2,double *parameter3,float *parameter4,float *parameter5, char parameter6,uint8_t parameter7,uint32_t parameter8)
+ * Signature : void SplineObjSegment_Setup (int32_t arg1,double *arg2,double *arg3,float *arg4,float *arg5, char arg6,uint8_t arg7,uint32_t arg8)
  * Evidence  : CFG gate PASS, structural score 0.444, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,436 +15,436 @@
  */
 #include "anim.h"
 
-void SplineObjSegment_Setup (int32_t parameter1,double *parameter2,double *parameter3,float *parameter4,float *parameter5, char parameter6,uint8_t parameter7,uint32_t parameter8)
+void SplineObjSegment_Setup (int32_t arg1,double *arg2,double *arg3,float *arg4,float *arg5, char arg6,uint8_t arg7,uint32_t arg8)
 {
-  float floatValue1;
-  double doubleValue2;
-  float floatValue3;
-  float floatValue4;
-  char characterValue5;
-  int32_t *pointerValue6;
-  int32_t integerValue7;
-  float *floatPointer8;
-  uint32_t unsignedValue9;
-  float *floatPointer10;
-  uint32_t *unsignedPointer11;
-  int32_t integerValue12;
-  float *floatPointer13;
-  uint32_t *unsignedPointer14;
-  int32_t *pointerValue15;
-  long double floatValue16;
-  uint8_t *unsignedPointer17;
-  double doubleValue18;
-  float localValue_120;
-  int32_t *localValue_11c;
-  int32_t localValue_10c;
-  uint64_t localValue_108;
-  float localValue_fc;
-  float localValue_f8;
-  float localValue_f4;
-  int32_t *localValue_f0;
-  float localValue_ec;
-  float localValue_e8;
-  float localValue_e4;
-  float localValue_e0;
-  float localValue_dc;
-  float localValue_d8 [2];
-  uint64_t localValue_d0;
-  uint64_t localValue_c8;
-  uint32_t localValue_c0;
-  uint32_t localValue_bc;
-  uint32_t localValue_b8;
-  uint32_t localValue_b4;
-  float localValue_b0;
-  float localValue_ac;
-  float localValue_a8;
-  float localValue_a4;
-  uint8_t localValue_a0 [4];
-  uint8_t localValue_9c [4];
-  double localValue_98;
-  double localValue_90;
-  double localValue_88;
-  uint32_t localValue_7c;
-  uint32_t localValue_78;
-  float localValue_74;
-  uint8_t localValue_70 [4];
-  uint8_t localValue_6c [4];
-  uint8_t localValue_68 [32];
-  uint8_t localValue_48 [32];
-  uint8_t localValue_28 [36];
+  float fVal1;
+  double dVal2;
+  float fVal3;
+  float fVal4;
+  char cVal5;
+  int32_t *ptrVal6;
+  int32_t iVal7;
+  float *fPtr8;
+  uint32_t uVal9;
+  float *fPtr10;
+  uint32_t *uPtr11;
+  int32_t iVal12;
+  float *fPtr13;
+  uint32_t *uPtr14;
+  int32_t *ptrVal15;
+  long double fVal16;
+  uint8_t *uPtr17;
+  double dVal18;
+  float local_120;
+  int32_t *local_11c;
+  int32_t local_10c;
+  uint64_t local_108;
+  float local_fc;
+  float local_f8;
+  float local_f4;
+  int32_t *local_f0;
+  float local_ec;
+  float local_e8;
+  float local_e4;
+  float local_e0;
+  float local_dc;
+  float local_d8 [2];
+  uint64_t local_d0;
+  uint64_t local_c8;
+  uint32_t local_c0;
+  uint32_t local_bc;
+  uint32_t local_b8;
+  uint32_t local_b4;
+  float local_b0;
+  float local_ac;
+  float local_a8;
+  float local_a4;
+  uint8_t local_a0 [4];
+  uint8_t local_9c [4];
+  double local_98;
+  double local_90;
+  double local_88;
+  uint32_t local_7c;
+  uint32_t local_78;
+  float local_74;
+  uint8_t local_70 [4];
+  uint8_t local_6c [4];
+  uint8_t local_68 [32];
+  uint8_t local_48 [32];
+  uint8_t local_28 [36];
 
-  *(char *)(parameter1 + 0x5b4) = parameter6;
-  *(uint8_t *)(parameter1 + 0x5b5) = parameter7;
-  *(uint32_t *)(parameter1 + 0xa4) = 0;
-  *(uint32_t *)(parameter1 + 0x59c) = parameter8;
-  if (parameter6 != '\0') {
-    *(uint32_t *)(parameter1 + 0x59c) = 1;
+  *(char *)(arg1 + 0x5b4) = arg6;
+  *(uint8_t *)(arg1 + 0x5b5) = arg7;
+  *(uint32_t *)(arg1 + 0xa4) = 0;
+  *(uint32_t *)(arg1 + 0x59c) = arg8;
+  if (arg6 != '\0') {
+    *(uint32_t *)(arg1 + 0x59c) = 1;
   }
-  floatValue16 = (long double)Vec3d_Distance(parameter2,parameter3);
-  Hermite_Init(localValue_68,*(uint32_t *)parameter2,*(uint32_t *)((int32_t)parameter2 + 4),
-               *(uint32_t *)parameter3,*(uint32_t *)((int32_t)parameter3 + 4),
-               (double)(*parameter4 * (float)floatValue16),(double)(*parameter5 * (float)floatValue16));
-  Hermite_Init(localValue_48,*(uint32_t *)(parameter2 + 1),*(uint32_t *)((int32_t)parameter2 + 0xc),
-               *(uint32_t *)(parameter3 + 1),*(uint32_t *)((int32_t)parameter3 + 0xc),
-               (double)(parameter4[3] * (float)floatValue16),(double)(parameter5[3] * (float)floatValue16));
-  Hermite_Init(localValue_28,*(uint32_t *)(parameter2 + 2),*(uint32_t *)((int32_t)parameter2 + 0x14),
-               *(uint32_t *)(parameter3 + 2),*(uint32_t *)((int32_t)parameter3 + 0x14),
-               (double)(parameter4[6] * (float)floatValue16),(double)(parameter5[6] * (float)floatValue16));
-  Mat33_ToEulerAngles(parameter4,&localValue_74,localValue_70,localValue_6c);
-  Mat33_ToEulerAngles(parameter5,&localValue_a4,localValue_a0,localValue_9c);
-  integerValue7 = *(int32_t *)(parameter1 + 0x59c);
-  localValue_108 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localValue_108), 4)) << 32) | ((uint64_t)(integerValue7) & 0xFFFFFFFFULL)));
-  localValue_98 = (*parameter2 + *parameter3) * 0.5;
-  localValue_90 = (parameter3[1] + parameter2[1]) * 0.5;
-  localValue_88 = (parameter3[2] + parameter2[2]) * 0.5;
-  *(uint32_t *)(parameter1 + 0xf8) = 0;
-  localValue_120 = 0.0;
-  localValue_ec = 1.0 / (float)integerValue7;
-  if (-1 < integerValue7) {
+  fVal16 = (long double)Vec3d_Distance(arg2,arg3);
+  Hermite_Init(local_68,*(uint32_t *)arg2,*(uint32_t *)((int32_t)arg2 + 4),
+               *(uint32_t *)arg3,*(uint32_t *)((int32_t)arg3 + 4),
+               (double)(*arg4 * (float)fVal16),(double)(*arg5 * (float)fVal16));
+  Hermite_Init(local_48,*(uint32_t *)(arg2 + 1),*(uint32_t *)((int32_t)arg2 + 0xc),
+               *(uint32_t *)(arg3 + 1),*(uint32_t *)((int32_t)arg3 + 0xc),
+               (double)(arg4[3] * (float)fVal16),(double)(arg5[3] * (float)fVal16));
+  Hermite_Init(local_28,*(uint32_t *)(arg2 + 2),*(uint32_t *)((int32_t)arg2 + 0x14),
+               *(uint32_t *)(arg3 + 2),*(uint32_t *)((int32_t)arg3 + 0x14),
+               (double)(arg4[6] * (float)fVal16),(double)(arg5[6] * (float)fVal16));
+  Mat33_ToEulerAngles(arg4,&local_74,local_70,local_6c);
+  Mat33_ToEulerAngles(arg5,&local_a4,local_a0,local_9c);
+  iVal7 = *(int32_t *)(arg1 + 0x59c);
+  local_108 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_108), 4)) << 32) | ((uint64_t)(iVal7) & 0xFFFFFFFFULL)));
+  local_98 = (*arg2 + *arg3) * 0.5;
+  local_90 = (arg3[1] + arg2[1]) * 0.5;
+  local_88 = (arg3[2] + arg2[2]) * 0.5;
+  *(uint32_t *)(arg1 + 0xf8) = 0;
+  local_120 = 0.0;
+  local_ec = 1.0 / (float)iVal7;
+  if (-1 < iVal7) {
     do {
-      floatValue16 = (long double)(int32_t)localValue_120 * (long double)localValue_ec;
-      localValue_dc = (float)floatValue16;
-      if (parameter6 == '\0') {
-        for (localValue_f0 = (int32_t *)localValue_74; floatValue1 = localValue_a4, 3.1415927 < localValue_a4 - (float)localValue_f0;
-            localValue_f0 = (int32_t *)((float)localValue_f0 + 6.2831855)) {
+      fVal16 = (long double)(int32_t)local_120 * (long double)local_ec;
+      local_dc = (float)fVal16;
+      if (arg6 == '\0') {
+        for (local_f0 = (int32_t *)local_74; fVal1 = local_a4, 3.1415927 < local_a4 - (float)local_f0;
+            local_f0 = (int32_t *)((float)local_f0 + 6.2831855)) {
         }
-        for (; floatValue1 - (float)localValue_f0 < -3.1415927; floatValue1 = floatValue1 + 6.2831855) {
+        for (; fVal1 - (float)local_f0 < -3.1415927; fVal1 = fVal1 + 6.2831855) {
         }
-        localValue_108 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localValue_108), 4)) << 32) | ((uint64_t)(floatValue1) & 0xFFFFFFFFULL)));
-        doubleValue2 = (double)floatValue16;
-        integerValue7 = parameter1 + (int32_t)localValue_120 * 0xc;
-        unsignedPointer17 = localValue_68;
-        doubleValue18 = doubleValue2;
-        floatValue16 = (long double)Hermite_Eval();
-        *(float *)(integerValue7 + 0x104) = (float)(floatValue16 - (long double)localValue_98);
-        floatPointer8 = (float *)(parameter1 + ((int32_t)localValue_120 * 3 + 0x42) * 4);
-        floatValue16 = (long double)Hermite_Eval(localValue_48,doubleValue2,unsignedPointer17,doubleValue18);
-        *floatPointer8 = (float)(floatValue16 - (long double)localValue_90);
-        floatValue16 = (long double)Hermite_Eval(localValue_28,doubleValue2);
-        *(float *)(integerValue7 + 0x10c) = (float)(floatValue16 - (long double)localValue_88);
-        if (localValue_120 == 0.0) {
-          floatPointer8 = parameter4;
-          floatPointer10 = (float *)(parameter1 + 0x200);
-          for (integerValue7 = 10; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-            *floatPointer10 = *floatPointer8;
-            floatPointer8 = floatPointer8 + 1;
-            floatPointer10 = floatPointer10 + 1;
+        local_108 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_108), 4)) << 32) | ((uint64_t)(fVal1) & 0xFFFFFFFFULL)));
+        dVal2 = (double)fVal16;
+        iVal7 = arg1 + (int32_t)local_120 * 0xc;
+        uPtr17 = local_68;
+        dVal18 = dVal2;
+        fVal16 = (long double)Hermite_Eval();
+        *(float *)(iVal7 + 0x104) = (float)(fVal16 - (long double)local_98);
+        fPtr8 = (float *)(arg1 + ((int32_t)local_120 * 3 + 0x42) * 4);
+        fVal16 = (long double)Hermite_Eval(local_48,dVal2,uPtr17,dVal18);
+        *fPtr8 = (float)(fVal16 - (long double)local_90);
+        fVal16 = (long double)Hermite_Eval(local_28,dVal2);
+        *(float *)(iVal7 + 0x10c) = (float)(fVal16 - (long double)local_88);
+        if (local_120 == 0.0) {
+          fPtr8 = arg4;
+          fPtr10 = (float *)(arg1 + 0x200);
+          for (iVal7 = 10; iVal7 != 0; iVal7 = iVal7 + -1) {
+            *fPtr10 = *fPtr8;
+            fPtr8 = fPtr8 + 1;
+            fPtr10 = fPtr10 + 1;
           }
         }
         else {
-          if (localValue_120 != (float)*(int32_t *)(parameter1 + 0x59c)) {
-            unsignedPointer17 = localValue_68;
-            doubleValue18 = doubleValue2;
-            floatValue16 = (long double)Hermite_Slope();
-            localValue_fc = (float)floatValue16;
-            floatValue16 = (long double)Hermite_Slope(localValue_48,doubleValue2,unsignedPointer17,doubleValue18);
-            localValue_f8 = (float)floatValue16;
-            floatValue16 = (long double)Hermite_Slope(localValue_28,doubleValue2);
-            localValue_f4 = (float)floatValue16;
-            if (((localValue_fc == 0.0) && (localValue_f8 == 0.0)) && (localValue_f4 == 0.0)) {
-              localValue_e4 = 0.0;
-              localValue_e0 = 0.0;
+          if (local_120 != (float)*(int32_t *)(arg1 + 0x59c)) {
+            uPtr17 = local_68;
+            dVal18 = dVal2;
+            fVal16 = (long double)Hermite_Slope();
+            local_fc = (float)fVal16;
+            fVal16 = (long double)Hermite_Slope(local_48,dVal2,uPtr17,dVal18);
+            local_f8 = (float)fVal16;
+            fVal16 = (long double)Hermite_Slope(local_28,dVal2);
+            local_f4 = (float)fVal16;
+            if (((local_fc == 0.0) && (local_f8 == 0.0)) && (local_f4 == 0.0)) {
+              local_e4 = 0.0;
+              local_e0 = 0.0;
             }
             else {
               Vec3_ToAngles();
             }
-            localValue_e8 = ((float)(int32_t *)localValue_108 - (float)localValue_f0) * localValue_dc + (float)localValue_f0;
-            Matrix_SetEuler(parameter1 + 0x200 + (int32_t)localValue_120 * 0x28,localValue_e8,localValue_e4);
-            localValue_fc = *(float *)(integerValue7 + 0x104) - *(float *)(integerValue7 + 0xf8);
-            localValue_f8 = *floatPointer8 - *(float *)(parameter1 + ((int32_t)localValue_120 * 3 + 0x3f) * 4);
-            localValue_f4 = *(float *)(integerValue7 + 0x10c) - *(float *)(integerValue7 + 0x100);
-            floatValue1 = SQRT(localValue_f4 * localValue_f4 + localValue_f8 * localValue_f8 + localValue_fc * localValue_fc);
-            *(float *)(parameter1 + 0x544 + (int32_t)localValue_120 * 4) = floatValue1;
+            local_e8 = ((float)(int32_t *)local_108 - (float)local_f0) * local_dc + (float)local_f0;
+            Matrix_SetEuler(arg1 + 0x200 + (int32_t)local_120 * 0x28,local_e8,local_e4);
+            local_fc = *(float *)(iVal7 + 0x104) - *(float *)(iVal7 + 0xf8);
+            local_f8 = *fPtr8 - *(float *)(arg1 + ((int32_t)local_120 * 3 + 0x3f) * 4);
+            local_f4 = *(float *)(iVal7 + 0x10c) - *(float *)(iVal7 + 0x100);
+            fVal1 = SQRT(local_f4 * local_f4 + local_f8 * local_f8 + local_fc * local_fc);
+            *(float *)(arg1 + 0x544 + (int32_t)local_120 * 4) = fVal1;
             goto label_004e4bac;
           }
-          floatPointer10 = parameter5;
-          floatPointer13 = (float *)(parameter1 + 0x200 + (int32_t)localValue_120 * 0x28);
-          for (integerValue12 = 10; integerValue12 != 0; integerValue12 = integerValue12 + -1) {
-            *floatPointer13 = *floatPointer10;
-            floatPointer10 = floatPointer10 + 1;
-            floatPointer13 = floatPointer13 + 1;
+          fPtr10 = arg5;
+          fPtr13 = (float *)(arg1 + 0x200 + (int32_t)local_120 * 0x28);
+          for (iVal12 = 10; iVal12 != 0; iVal12 = iVal12 + -1) {
+            *fPtr13 = *fPtr10;
+            fPtr10 = fPtr10 + 1;
+            fPtr13 = fPtr13 + 1;
           }
-          floatValue4 = *(float *)(integerValue7 + 0x104) - *(float *)(integerValue7 + 0xf8);
-          floatValue1 = *floatPointer8 - *(float *)(parameter1 + ((int32_t)localValue_120 * 3 + 0x3f) * 4);
-          floatValue3 = *(float *)(integerValue7 + 0x10c) - *(float *)(integerValue7 + 0x100);
-          localValue_108 = (double)floatValue3;
-          floatValue1 = SQRT(floatValue3 * floatValue3 + floatValue1 * floatValue1 + floatValue4 * floatValue4);
-          *(float *)(parameter1 + 0x544 + (int32_t)localValue_120 * 4) = floatValue1;
-          *(float *)(parameter1 + 0xf8) = floatValue1 + *(float *)(parameter1 + 0xf8);
+          fVal4 = *(float *)(iVal7 + 0x104) - *(float *)(iVal7 + 0xf8);
+          fVal1 = *fPtr8 - *(float *)(arg1 + ((int32_t)local_120 * 3 + 0x3f) * 4);
+          fVal3 = *(float *)(iVal7 + 0x10c) - *(float *)(iVal7 + 0x100);
+          local_108 = (double)fVal3;
+          fVal1 = SQRT(fVal3 * fVal3 + fVal1 * fVal1 + fVal4 * fVal4);
+          *(float *)(arg1 + 0x544 + (int32_t)local_120 * 4) = fVal1;
+          *(float *)(arg1 + 0xf8) = fVal1 + *(float *)(arg1 + 0xf8);
         }
       }
       else {
-        integerValue7 = parameter1 + (int32_t)localValue_120 * 0xc;
-        localValue_d0 = (parameter3[1] - parameter2[1]) * (double)localValue_dc + parameter2[1];
-        localValue_c8 = (parameter3[2] - parameter2[2]) * (double)localValue_dc + parameter2[2];
-        *(float *)(integerValue7 + 0x104) =
-             (float)((floatValue16 * ((long double)*parameter3 - (long double)*parameter2) + (long double)*parameter2) -
-                    (long double)localValue_98);
-        *(float *)(parameter1 + ((int32_t)localValue_120 * 3 + 0x42) * 4) =
-             (float)((long double)localValue_d0 - (long double)localValue_90);
-        *(float *)(integerValue7 + 0x10c) = (float)((long double)localValue_c8 - (long double)localValue_88);
-        integerValue7 = parameter1 + (int32_t)localValue_120 * 0x28;
-        localValue_108 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localValue_108), 4)) << 32) | ((uint64_t)((uint32_t *)(integerValue7 + 0x200)) & 0xFFFFFFFFULL)));
-        *(uint32_t *)(integerValue7 + 0x200) = 0;
-        *(uint32_t *)(integerValue7 + 0x204) = 0;
-        *(uint32_t *)(parameter1 + ((int32_t)localValue_120 * 5 + 0x41) * 8) = 0;
-        *(uint32_t *)(integerValue7 + 0x20c) = 0;
-        *(uint32_t *)(integerValue7 + 0x210) = 0;
-        *(uint32_t *)(integerValue7 + 0x214) = 0;
-        *(uint32_t *)(integerValue7 + 0x218) = 0;
-        *(uint32_t *)(integerValue7 + 0x21c) = 0;
-        *(uint32_t *)(integerValue7 + 0x220) = 0;
-        *(uint32_t *)(integerValue7 + 0x224) = 0;
-        localValue_b0 = (float)((long double)*parameter3 - (long double)*parameter2);
-        localValue_ac = (float)((long double)parameter3[1] - (long double)parameter2[1]);
-        localValue_a8 = (float)((long double)parameter3[2] - (long double)parameter2[2]);
-        if ((((long double)*parameter3 - (long double)*parameter2 == (long double)0.0) && (localValue_ac == 0.0)) &&
-           (localValue_a8 == 0.0)) {
-          localValue_7c = 0;
-          localValue_78 = 0;
+        iVal7 = arg1 + (int32_t)local_120 * 0xc;
+        local_d0 = (arg3[1] - arg2[1]) * (double)local_dc + arg2[1];
+        local_c8 = (arg3[2] - arg2[2]) * (double)local_dc + arg2[2];
+        *(float *)(iVal7 + 0x104) =
+             (float)((fVal16 * ((long double)*arg3 - (long double)*arg2) + (long double)*arg2) -
+                    (long double)local_98);
+        *(float *)(arg1 + ((int32_t)local_120 * 3 + 0x42) * 4) =
+             (float)((long double)local_d0 - (long double)local_90);
+        *(float *)(iVal7 + 0x10c) = (float)((long double)local_c8 - (long double)local_88);
+        iVal7 = arg1 + (int32_t)local_120 * 0x28;
+        local_108 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_108), 4)) << 32) | ((uint64_t)((uint32_t *)(iVal7 + 0x200)) & 0xFFFFFFFFULL)));
+        *(uint32_t *)(iVal7 + 0x200) = 0;
+        *(uint32_t *)(iVal7 + 0x204) = 0;
+        *(uint32_t *)(arg1 + ((int32_t)local_120 * 5 + 0x41) * 8) = 0;
+        *(uint32_t *)(iVal7 + 0x20c) = 0;
+        *(uint32_t *)(iVal7 + 0x210) = 0;
+        *(uint32_t *)(iVal7 + 0x214) = 0;
+        *(uint32_t *)(iVal7 + 0x218) = 0;
+        *(uint32_t *)(iVal7 + 0x21c) = 0;
+        *(uint32_t *)(iVal7 + 0x220) = 0;
+        *(uint32_t *)(iVal7 + 0x224) = 0;
+        local_b0 = (float)((long double)*arg3 - (long double)*arg2);
+        local_ac = (float)((long double)arg3[1] - (long double)arg2[1]);
+        local_a8 = (float)((long double)arg3[2] - (long double)arg2[2]);
+        if ((((long double)*arg3 - (long double)*arg2 == (long double)0.0) && (local_ac == 0.0)) &&
+           (local_a8 == 0.0)) {
+          local_7c = 0;
+          local_78 = 0;
         }
         else {
           Vec3_ToAngles();
         }
-        Matrix_SetRotZ((int32_t *)localValue_108);
-        if (localValue_120 == 0.0) {
-          floatValue1 = SQRT(localValue_a8 * localValue_a8 + localValue_ac * localValue_ac + localValue_b0 * localValue_b0) * localValue_ec;
-          *(float *)(parameter1 + 0x548) = floatValue1;
+        Matrix_SetRotZ((int32_t *)local_108);
+        if (local_120 == 0.0) {
+          fVal1 = SQRT(local_a8 * local_a8 + local_ac * local_ac + local_b0 * local_b0) * local_ec;
+          *(float *)(arg1 + 0x548) = fVal1;
 label_004e4bac:
-          *(float *)(parameter1 + 0xf8) = floatValue1 + *(float *)(parameter1 + 0xf8);
+          *(float *)(arg1 + 0xf8) = fVal1 + *(float *)(arg1 + 0xf8);
         }
       }
-      localValue_120 = (float)((int32_t)localValue_120 + 1);
-    } while ((int32_t)localValue_120 <= *(int32_t *)(parameter1 + 0x59c));
+      local_120 = (float)((int32_t)local_120 + 1);
+    } while ((int32_t)local_120 <= *(int32_t *)(arg1 + 0x59c));
   }
-  *(uint32_t *)(parameter1 + 0x548 + *(int32_t *)(parameter1 + 0x59c) * 4) = 0;
-  pointerValue6 = (int32_t *)VirModel_Find();
-  *(int32_t **)(parameter1 + 0x6c) = pointerValue6;
-  if (pointerValue6 == (int32_t *)0x0) {
+  *(uint32_t *)(arg1 + 0x548 + *(int32_t *)(arg1 + 0x59c) * 4) = 0;
+  ptrVal6 = (int32_t *)VirModel_Find();
+  *(int32_t **)(arg1 + 0x6c) = ptrVal6;
+  if (ptrVal6 == (int32_t *)0x0) {
     return;
   }
-  *(uint32_t *)(parameter1 + 0xfc) = 0;
-  *(uint32_t *)(parameter1 + 0x100) = 0;
-  localValue_10c = 0;
-  if (0 < (int16_t)pointerValue6[0xf]) {
-    localValue_11c = pointerValue6;
+  *(uint32_t *)(arg1 + 0xfc) = 0;
+  *(uint32_t *)(arg1 + 0x100) = 0;
+  local_10c = 0;
+  if (0 < (int16_t)ptrVal6[0xf]) {
+    local_11c = ptrVal6;
     do {
-      integerValue7 = *(int32_t *)(*(int32_t *)(*localValue_11c + 0xc) + 0xc);
-      if (*(int32_t *)(integerValue7 + 0x20) == 0) {
-        integerValue7 = *(int32_t *)(integerValue7 + 0x24);
-        integerValue12 = 0;
-        floatPointer8 = *(float **)(integerValue7 + 0x10);
-        if (0 < *(int32_t *)(integerValue7 + 0xc)) {
+      iVal7 = *(int32_t *)(*(int32_t *)(*local_11c + 0xc) + 0xc);
+      if (*(int32_t *)(iVal7 + 0x20) == 0) {
+        iVal7 = *(int32_t *)(iVal7 + 0x24);
+        iVal12 = 0;
+        fPtr8 = *(float **)(iVal7 + 0x10);
+        if (0 < *(int32_t *)(iVal7 + 0xc)) {
           do {
-            if (*floatPointer8 < *(float *)(parameter1 + 0xfc)) {
-              *(float *)(parameter1 + 0xfc) = *floatPointer8;
+            if (*fPtr8 < *(float *)(arg1 + 0xfc)) {
+              *(float *)(arg1 + 0xfc) = *fPtr8;
             }
-            if (*(float *)(parameter1 + 0x100) < *floatPointer8) {
-              *(float *)(parameter1 + 0x100) = *floatPointer8;
+            if (*(float *)(arg1 + 0x100) < *fPtr8) {
+              *(float *)(arg1 + 0x100) = *fPtr8;
             }
-            integerValue12 = integerValue12 + 1;
-            floatPointer8 = floatPointer8 + 8;
-          } while (integerValue12 < *(int32_t *)(integerValue7 + 0xc));
+            iVal12 = iVal12 + 1;
+            fPtr8 = fPtr8 + 8;
+          } while (iVal12 < *(int32_t *)(iVal7 + 0xc));
         }
       }
-      localValue_11c = localValue_11c + 1;
-      localValue_10c = localValue_10c + 1;
-    } while (localValue_10c < (int16_t)pointerValue6[0xf]);
+      local_11c = local_11c + 1;
+      local_10c = local_10c + 1;
+    } while (local_10c < (int16_t)ptrVal6[0xf]);
   }
-  igi_subpiece32((const void *)&(localValue_108), 0) = pointerValue6;
-  if (*(char *)(parameter1 + 0x5b4) == '\0') {
-    localValue_120 = 0.0;
-    integerValue7 = 0;
+  igi_subpiece32((const void *)&(local_108), 0) = ptrVal6;
+  if (*(char *)(arg1 + 0x5b4) == '\0') {
+    local_120 = 0.0;
+    iVal7 = 0;
     do {
-      integerValue12 = SplineMesh_GetVerts(parameter1,0,integerValue7,1,0,&localValue_108);
-      if (0 < (int32_t)(int32_t *)localValue_108) {
-        floatPointer8 = (float *)(integerValue12 + 4);
-        pointerValue6 = (int32_t *)localValue_108;
+      iVal12 = SplineMesh_GetVerts(arg1,0,iVal7,1,0,&local_108);
+      if (0 < (int32_t)(int32_t *)local_108) {
+        fPtr8 = (float *)(iVal12 + 4);
+        ptrVal6 = (int32_t *)local_108;
         do {
-          floatValue1 = SQRT(*floatPointer8 * *floatPointer8 + floatPointer8[1] * floatPointer8[1] + floatPointer8[-1] * floatPointer8[-1]);
-          if (localValue_120 <= floatValue1) {
-            localValue_120 = floatValue1;
+          fVal1 = SQRT(*fPtr8 * *fPtr8 + fPtr8[1] * fPtr8[1] + fPtr8[-1] * fPtr8[-1]);
+          if (local_120 <= fVal1) {
+            local_120 = fVal1;
           }
-          floatPointer8 = floatPointer8 + 3;
-          pointerValue6 = (int32_t *)((int32_t)pointerValue6 + -1);
-        } while (pointerValue6 != (int32_t *)0x0);
+          fPtr8 = fPtr8 + 3;
+          ptrVal6 = (int32_t *)((int32_t)ptrVal6 + -1);
+        } while (ptrVal6 != (int32_t *)0x0);
       }
-      if (localValue_120 <= 1.0) {
-        localValue_120 = 1.0;
+      if (local_120 <= 1.0) {
+        local_120 = 1.0;
       }
-      integerValue7 = integerValue7 + 1;
-    } while (integerValue7 < 2);
+      iVal7 = iVal7 + 1;
+    } while (iVal7 < 2);
   }
   else {
-    localValue_120 = 1.0;
-    characterValue5 = Vec3d_Equal(parameter2,parameter3);
-    if (characterValue5 == '\0') {
-      localValue_fc = (float)((long double)*parameter3 - (long double)*parameter2);
-      localValue_f8 = (float)((long double)parameter3[1] - (long double)parameter2[1]);
-      localValue_f4 = (float)((long double)parameter3[2] - (long double)parameter2[2]);
-      if ((((long double)*parameter3 - (long double)*parameter2 == (long double)0.0) && (localValue_f8 == 0.0)) &&
-         (localValue_f4 == 0.0)) {
-        localValue_fc = 1.0;
-        localValue_f8 = 0.0;
-        localValue_f4 = 0.0;
+    local_120 = 1.0;
+    cVal5 = Vec3d_Equal(arg2,arg3);
+    if (cVal5 == '\0') {
+      local_fc = (float)((long double)*arg3 - (long double)*arg2);
+      local_f8 = (float)((long double)arg3[1] - (long double)arg2[1]);
+      local_f4 = (float)((long double)arg3[2] - (long double)arg2[2]);
+      if ((((long double)*arg3 - (long double)*arg2 == (long double)0.0) && (local_f8 == 0.0)) &&
+         (local_f4 == 0.0)) {
+        local_fc = 1.0;
+        local_f8 = 0.0;
+        local_f4 = 0.0;
       }
-      floatValue1 = 1.0 / (*(float *)(parameter1 + 0x100) - *(float *)(parameter1 + 0xfc));
-      localValue_d8[0] = *(float *)(parameter1 + 0x200);
-      localValue_d8[1] = (float)*(uint32_t *)(parameter1 + 0x20c);
-      localValue_d0 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(parameter1 + 0x204)) << 32) | ((uint64_t)(*(uint32_t *)(parameter1 + 0x218)) & 0xFFFFFFFFULL)))
+      fVal1 = 1.0 / (*(float *)(arg1 + 0x100) - *(float *)(arg1 + 0xfc));
+      local_d8[0] = *(float *)(arg1 + 0x200);
+      local_d8[1] = (float)*(uint32_t *)(arg1 + 0x20c);
+      local_d0 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(arg1 + 0x204)) << 32) | ((uint64_t)(*(uint32_t *)(arg1 + 0x218)) & 0xFFFFFFFFULL)))
       ;
-      localValue_c8 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(parameter1 + 0x21c)) << 32) | ((uint64_t)(*(uint32_t *)(parameter1 + 0x210)) & 0xFFFFFFFFULL)))
+      local_c8 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(arg1 + 0x21c)) << 32) | ((uint64_t)(*(uint32_t *)(arg1 + 0x210)) & 0xFFFFFFFFULL)))
       ;
-      localValue_b8 = *(uint32_t *)(parameter1 + 0x220);
-      localValue_c0 = *(uint32_t *)(parameter1 + 0x208);
-      floatPointer8 = (float *)(parameter1 + 0x70);
-      localValue_bc = *(uint32_t *)(parameter1 + 0x214);
-      localValue_b4 = *(uint32_t *)(parameter1 + 0x224);
-      floatPointer10 = localValue_d8;
-      floatPointer13 = floatPointer8;
-      for (integerValue7 = 10; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-        *floatPointer13 = *floatPointer10;
-        floatPointer10 = floatPointer10 + 1;
-        floatPointer13 = floatPointer13 + 1;
+      local_b8 = *(uint32_t *)(arg1 + 0x220);
+      local_c0 = *(uint32_t *)(arg1 + 0x208);
+      fPtr8 = (float *)(arg1 + 0x70);
+      local_bc = *(uint32_t *)(arg1 + 0x214);
+      local_b4 = *(uint32_t *)(arg1 + 0x224);
+      fPtr10 = local_d8;
+      fPtr13 = fPtr8;
+      for (iVal7 = 10; iVal7 != 0; iVal7 = iVal7 + -1) {
+        *fPtr13 = *fPtr10;
+        fPtr10 = fPtr10 + 1;
+        fPtr13 = fPtr13 + 1;
       }
-      *floatPointer8 = localValue_fc;
-      *(float *)(parameter1 + 0x74) = localValue_f8;
-      *(float *)(parameter1 + 0x78) = localValue_f4;
-      igi_subpiece32((const void *)&(localValue_108), 0) = (int32_t *)(floatValue1 * *floatPointer8);
-      *floatPointer8 = (float)(int32_t *)localValue_108;
-      localValue_ec = floatValue1 * *(float *)(parameter1 + 0x74);
-      *(float *)(parameter1 + 0x74) = localValue_ec;
-      floatValue1 = floatValue1 * *(float *)(parameter1 + 0x78);
-      *(float *)(parameter1 + 0x78) = floatValue1;
-      if (*(char *)(parameter1 + 0x5b5) != '\0') {
-        *floatPointer8 = -(float)(int32_t *)localValue_108;
-        *(float *)(parameter1 + 0x74) = -localValue_ec;
-        *(float *)(parameter1 + 0x78) = -floatValue1;
+      *fPtr8 = local_fc;
+      *(float *)(arg1 + 0x74) = local_f8;
+      *(float *)(arg1 + 0x78) = local_f4;
+      igi_subpiece32((const void *)&(local_108), 0) = (int32_t *)(fVal1 * *fPtr8);
+      *fPtr8 = (float)(int32_t *)local_108;
+      local_ec = fVal1 * *(float *)(arg1 + 0x74);
+      *(float *)(arg1 + 0x74) = local_ec;
+      fVal1 = fVal1 * *(float *)(arg1 + 0x78);
+      *(float *)(arg1 + 0x78) = fVal1;
+      if (*(char *)(arg1 + 0x5b5) != '\0') {
+        *fPtr8 = -(float)(int32_t *)local_108;
+        *(float *)(arg1 + 0x74) = -local_ec;
+        *(float *)(arg1 + 0x78) = -fVal1;
       }
-      localValue_d8[0] = *floatPointer8;
-      localValue_d8[1] = (float)*(uint32_t *)(parameter1 + 0x7c);
-      localValue_d0 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(parameter1 + 0x74)) << 32) | ((uint64_t)(*(uint32_t *)(parameter1 + 0x88)) & 0xFFFFFFFFULL)));
-      localValue_c8 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(parameter1 + 0x8c)) << 32) | ((uint64_t)(*(uint32_t *)(parameter1 + 0x80)) & 0xFFFFFFFFULL)));
-      localValue_c0 = *(uint32_t *)(parameter1 + 0x78);
-      localValue_bc = *(uint32_t *)(parameter1 + 0x84);
-      localValue_b8 = *(uint32_t *)(parameter1 + 0x90);
-      localValue_b4 = *(uint32_t *)(parameter1 + 0x94);
-      floatPointer10 = localValue_d8;
-      floatPointer13 = floatPointer8;
-      for (integerValue7 = 10; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-        *floatPointer13 = *floatPointer10;
-        floatPointer10 = floatPointer10 + 1;
-        floatPointer13 = floatPointer13 + 1;
+      local_d8[0] = *fPtr8;
+      local_d8[1] = (float)*(uint32_t *)(arg1 + 0x7c);
+      local_d0 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(arg1 + 0x74)) << 32) | ((uint64_t)(*(uint32_t *)(arg1 + 0x88)) & 0xFFFFFFFFULL)));
+      local_c8 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(arg1 + 0x8c)) << 32) | ((uint64_t)(*(uint32_t *)(arg1 + 0x80)) & 0xFFFFFFFFULL)));
+      local_c0 = *(uint32_t *)(arg1 + 0x78);
+      local_bc = *(uint32_t *)(arg1 + 0x84);
+      local_b8 = *(uint32_t *)(arg1 + 0x90);
+      local_b4 = *(uint32_t *)(arg1 + 0x94);
+      fPtr10 = local_d8;
+      fPtr13 = fPtr8;
+      for (iVal7 = 10; iVal7 != 0; iVal7 = iVal7 + -1) {
+        *fPtr13 = *fPtr10;
+        fPtr10 = fPtr10 + 1;
+        fPtr13 = fPtr13 + 1;
       }
-      localValue_120 = SQRT(*(float *)(parameter1 + 0x78) * *(float *)(parameter1 + 0x78) +
-                       *(float *)(parameter1 + 0x74) * *(float *)(parameter1 + 0x74) + *floatPointer8 * *floatPointer8);
-      localValue_e4 = SQRT(*(float *)(parameter1 + 0x84) * *(float *)(parameter1 + 0x84) +
-                      *(float *)(parameter1 + 0x80) * *(float *)(parameter1 + 0x80) +
-                      *(float *)(parameter1 + 0x7c) * *(float *)(parameter1 + 0x7c));
-      localValue_e0 = SQRT(*(float *)(parameter1 + 0x90) * *(float *)(parameter1 + 0x90) +
-                      *(float *)(parameter1 + 0x8c) * *(float *)(parameter1 + 0x8c) +
-                      *(float *)(parameter1 + 0x88) * *(float *)(parameter1 + 0x88));
-      if (localValue_120 < localValue_e4) {
-        localValue_120 = localValue_e4;
+      local_120 = SQRT(*(float *)(arg1 + 0x78) * *(float *)(arg1 + 0x78) +
+                       *(float *)(arg1 + 0x74) * *(float *)(arg1 + 0x74) + *fPtr8 * *fPtr8);
+      local_e4 = SQRT(*(float *)(arg1 + 0x84) * *(float *)(arg1 + 0x84) +
+                      *(float *)(arg1 + 0x80) * *(float *)(arg1 + 0x80) +
+                      *(float *)(arg1 + 0x7c) * *(float *)(arg1 + 0x7c));
+      local_e0 = SQRT(*(float *)(arg1 + 0x90) * *(float *)(arg1 + 0x90) +
+                      *(float *)(arg1 + 0x8c) * *(float *)(arg1 + 0x8c) +
+                      *(float *)(arg1 + 0x88) * *(float *)(arg1 + 0x88));
+      if (local_120 < local_e4) {
+        local_120 = local_e4;
       }
-      if (localValue_120 < localValue_e0) {
-        localValue_120 = localValue_e0;
+      if (local_120 < local_e0) {
+        local_120 = local_e0;
       }
-      localValue_d8[0] = *floatPointer8;
-      localValue_d0 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(parameter1 + 0x74)) << 32) | ((uint64_t)(*(uint32_t *)(parameter1 + 0x88)) & 0xFFFFFFFFULL)));
-      localValue_d8[1] = (float)*(uint32_t *)(parameter1 + 0x7c);
-      localValue_c0 = *(uint32_t *)(parameter1 + 0x78);
-      localValue_b8 = *(uint32_t *)(parameter1 + 0x90);
-      localValue_c8 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(parameter1 + 0x8c)) << 32) | ((uint64_t)(*(uint32_t *)(parameter1 + 0x80)) & 0xFFFFFFFFULL)));
-      floatPointer8 = (float *)(parameter1 + 0x520);
-      localValue_b4 = *(uint32_t *)(parameter1 + 0x94);
-      localValue_bc = *(uint32_t *)(parameter1 + 0x84);
-      floatPointer10 = localValue_d8;
-      floatPointer13 = floatPointer8;
-      for (integerValue7 = 10; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-        *floatPointer13 = *floatPointer10;
-        floatPointer10 = floatPointer10 + 1;
-        floatPointer13 = floatPointer13 + 1;
+      local_d8[0] = *fPtr8;
+      local_d0 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(arg1 + 0x74)) << 32) | ((uint64_t)(*(uint32_t *)(arg1 + 0x88)) & 0xFFFFFFFFULL)));
+      local_d8[1] = (float)*(uint32_t *)(arg1 + 0x7c);
+      local_c0 = *(uint32_t *)(arg1 + 0x78);
+      local_b8 = *(uint32_t *)(arg1 + 0x90);
+      local_c8 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(arg1 + 0x8c)) << 32) | ((uint64_t)(*(uint32_t *)(arg1 + 0x80)) & 0xFFFFFFFFULL)));
+      fPtr8 = (float *)(arg1 + 0x520);
+      local_b4 = *(uint32_t *)(arg1 + 0x94);
+      local_bc = *(uint32_t *)(arg1 + 0x84);
+      fPtr10 = local_d8;
+      fPtr13 = fPtr8;
+      for (iVal7 = 10; iVal7 != 0; iVal7 = iVal7 + -1) {
+        *fPtr13 = *fPtr10;
+        fPtr10 = fPtr10 + 1;
+        fPtr13 = fPtr13 + 1;
       }
-      Matrix_Invert(floatPointer8,floatPointer8);
+      Matrix_Invert(fPtr8,fPtr8);
     }
-    pointerValue6 = *(int32_t **)(parameter1 + 0x6c);
-    floatValue1 = 0.0;
-    integerValue7 = (int32_t)(int16_t)pointerValue6[0xf];
-    if (0 < integerValue7) {
+    ptrVal6 = *(int32_t **)(arg1 + 0x6c);
+    fVal1 = 0.0;
+    iVal7 = (int32_t)(int16_t)ptrVal6[0xf];
+    if (0 < iVal7) {
       do {
-        integerValue12 = *(int32_t *)(*(int32_t *)(*pointerValue6 + 0xc) + 0xc);
-        if (floatValue1 < *(float *)(integerValue12 + 0x78)) {
-          floatValue1 = *(float *)(integerValue12 + 0x78);
+        iVal12 = *(int32_t *)(*(int32_t *)(*ptrVal6 + 0xc) + 0xc);
+        if (fVal1 < *(float *)(iVal12 + 0x78)) {
+          fVal1 = *(float *)(iVal12 + 0x78);
         }
-        pointerValue6 = pointerValue6 + 1;
-        integerValue7 = integerValue7 + -1;
-      } while (integerValue7 != 0);
+        ptrVal6 = ptrVal6 + 1;
+        iVal7 = iVal7 + -1;
+      } while (iVal7 != 0);
     }
-    localValue_120 = floatValue1 * localValue_120 * 1.1;
+    local_120 = fVal1 * local_120 * 1.1;
   }
-  DynCube_Move(*(uint32_t *)(parameter1 + 0xf0),parameter1,&localValue_98,localValue_120);
-  *(float *)(parameter1 + 0xf4) = localValue_120;
-  SplineCache_Remove(parameter1);
-  if ((*(int32_t *)(parameter1 + 0x5b0) != *(int32_t *)(parameter1 + 0x6c)) || (parameter6 != '\0')) {
-    pointerValue6 = (int32_t *)(parameter1 + 0x5a0);
-    integerValue7 = 2;
+  DynCube_Move(*(uint32_t *)(arg1 + 0xf0),arg1,&local_98,local_120);
+  *(float *)(arg1 + 0xf4) = local_120;
+  SplineCache_Remove(arg1);
+  if ((*(int32_t *)(arg1 + 0x5b0) != *(int32_t *)(arg1 + 0x6c)) || (arg6 != '\0')) {
+    ptrVal6 = (int32_t *)(arg1 + 0x5a0);
+    iVal7 = 2;
     do {
-      if (*pointerValue6 != 0) {
+      if (*ptrVal6 != 0) {
         Mem_Free();
-        *pointerValue6 = 0;
+        *ptrVal6 = 0;
       }
-      pointerValue6 = pointerValue6 + 2;
-      integerValue7 = integerValue7 + -1;
-    } while (integerValue7 != 0);
-    if (parameter6 != '\0') goto label_004e51ae;
+      ptrVal6 = ptrVal6 + 2;
+      iVal7 = iVal7 + -1;
+    } while (iVal7 != 0);
+    if (arg6 != '\0') goto label_004e51ae;
   }
-  integerValue7 = 0;
-  if (*(int32_t *)(parameter1 + 0x6c) != 0) {
-    integerValue12 = *(int32_t *)(parameter1 + 0xa4);
-    localValue_f0 = (int32_t *)(parameter1 + 0x5a0);
-    localValue_11c = (int32_t *)0x0;
-    localValue_108 = (double)((uint64_t)igi_subpiece32((const void *)&(localValue_108), 4) << 0x20);
+  iVal7 = 0;
+  if (*(int32_t *)(arg1 + 0x6c) != 0) {
+    iVal12 = *(int32_t *)(arg1 + 0xa4);
+    local_f0 = (int32_t *)(arg1 + 0x5a0);
+    local_11c = (int32_t *)0x0;
+    local_108 = (double)((uint64_t)igi_subpiece32((const void *)&(local_108), 4) << 0x20);
     do {
-      pointerValue6 = localValue_f0;
-      globalData_00a5e3f8 = *(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(parameter1 + 0x6c) + integerValue12 * 4) +
-                                               0xc) + 0xc) + 0x2c) + integerValue7;
-      pointerValue15 = localValue_f0;
+      ptrVal6 = local_f0;
+      globalData_00a5e3f8 = *(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0x6c) + iVal12 * 4) +
+                                               0xc) + 0xc) + 0x2c) + iVal7;
+      ptrVal15 = local_f0;
       if (*(int32_t *)(globalData_00a5e3f8 + 0xc) != 0) {
-        globalData_00a5e3ec = SplineMesh_GetVerts(parameter1,integerValue12,localValue_11c,1,0,0);
-        if (*pointerValue6 == 0) {
-          integerValue7 = *(int32_t *)(globalData_00a5e3f8 + 0xc);
-          pointerValue6[1] = integerValue7;
-          integerValue7 = Mem_Alloc(integerValue7 * 0x18);
-          *pointerValue6 = integerValue7;
+        globalData_00a5e3ec = SplineMesh_GetVerts(arg1,iVal12,local_11c,1,0,0);
+        if (*ptrVal6 == 0) {
+          iVal7 = *(int32_t *)(globalData_00a5e3f8 + 0xc);
+          ptrVal6[1] = iVal7;
+          iVal7 = Mem_Alloc(iVal7 * 0x18);
+          *ptrVal6 = iVal7;
         }
-        pointerValue15 = localValue_f0;
-        unsignedPointer11 = *(uint32_t **)(globalData_00a5e3f8 + 0x1c);
-        unsignedPointer14 = (uint32_t *)*pointerValue6;
-        for (unsignedValue9 = (uint32_t)(pointerValue6[1] * 0x18) >> 2; unsignedValue9 != 0; unsignedValue9 = unsignedValue9 - 1) {
-          *unsignedPointer14 = *unsignedPointer11;
-          unsignedPointer11 = unsignedPointer11 + 1;
-          unsignedPointer14 = unsignedPointer14 + 1;
+        ptrVal15 = local_f0;
+        uPtr11 = *(uint32_t **)(globalData_00a5e3f8 + 0x1c);
+        uPtr14 = (uint32_t *)*ptrVal6;
+        for (uVal9 = (uint32_t)(ptrVal6[1] * 0x18) >> 2; uVal9 != 0; uVal9 = uVal9 - 1) {
+          *uPtr14 = *uPtr11;
+          uPtr11 = uPtr11 + 1;
+          uPtr14 = uPtr14 + 1;
         }
-        for (integerValue7 = 0; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-          *(uint8_t *)unsignedPointer14 = *(uint8_t *)unsignedPointer11;
-          unsignedPointer11 = (uint32_t *)((int32_t)unsignedPointer11 + 1);
-          unsignedPointer14 = (uint32_t *)((int32_t)unsignedPointer14 + 1);
+        for (iVal7 = 0; iVal7 != 0; iVal7 = iVal7 + -1) {
+          *(uint8_t *)uPtr14 = *(uint8_t *)uPtr11;
+          uPtr11 = (uint32_t *)((int32_t)uPtr11 + 1);
+          uPtr14 = (uint32_t *)((int32_t)uPtr14 + 1);
         }
-        globalData_00a5e3f0 = localValue_f0;
+        globalData_00a5e3f0 = local_f0;
         SplineObj_BendVerts();
-        globalData_00a5e374 = *pointerValue15;
+        globalData_00a5e374 = *ptrVal15;
         globalData_00a5e400 = 0;
         SplineObjSegment_GrowRadius();
-        integerValue7 = (int32_t)(int32_t *)localValue_108;
+        iVal7 = (int32_t)(int32_t *)local_108;
       }
-      integerValue7 = integerValue7 + 0x20;
-      localValue_11c = (int32_t *)((int32_t)localValue_11c + 1);
-      localValue_f0 = pointerValue15 + 2;
-      localValue_108 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localValue_108), 4)) << 32) | ((uint64_t)(integerValue7) & 0xFFFFFFFFULL)));
-    } while (integerValue7 < 0x40);
+      iVal7 = iVal7 + 0x20;
+      local_11c = (int32_t *)((int32_t)local_11c + 1);
+      local_f0 = ptrVal15 + 2;
+      local_108 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_108), 4)) << 32) | ((uint64_t)(iVal7) & 0xFFFFFFFFULL)));
+    } while (iVal7 < 0x40);
   }
 label_004e51ae:
-  *(uint32_t *)(parameter1 + 0x5b0) = *(uint32_t *)(parameter1 + 0x6c);
+  *(uint32_t *)(arg1 + 0x5b0) = *(uint32_t *)(arg1 + 0x6c);
   return;
 }

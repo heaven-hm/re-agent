@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_IsCameraCellVisible
  * Module    : fx
- * Signature : uint32_t RainObj_IsCameraCellVisible(int32_t parameter1)
+ * Signature : uint32_t RainObj_IsCameraCellVisible(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "fx.h"
 
-uint32_t RainObj_IsCameraCellVisible(int32_t parameter1)
+uint32_t RainObj_IsCameraCellVisible(int32_t arg1)
 {
-  double doubleValue1;
-  double *doublePointer2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
+  double dVal1;
+  double *dPtr2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
 
-  unsignedValue6 = 0;
-  doubleValue1 = (double)*(float *)(parameter1 + 0x2c7c) * 0.5;
-  doublePointer2 = (double *)(parameter1 + 0x78);
-  integerValue5 = 7;
+  uVal6 = 0;
+  dVal1 = (double)*(float *)(arg1 + 0x2c7c) * 0.5;
+  dPtr2 = (double *)(arg1 + 0x78);
+  iVal5 = 7;
   do {
-    integerValue4 = 7;
+    iVal4 = 7;
     do {
-      integerValue3 = 7;
+      iVal3 = 7;
       do {
-        if (((ABS(doublePointer2[-2] - *(double *)(parameter1 + 0x2c08)) <= doubleValue1) &&
-            (ABS((double)(float)((long double)doublePointer2[-1] - (long double)*(double *)(parameter1 + 0x2c10))) <=
-             doubleValue1)) &&
-           (ABS((double)(float)((long double)*doublePointer2 - (long double)*(double *)(parameter1 + 0x2c18))) <= doubleValue1
+        if (((ABS(dPtr2[-2] - *(double *)(arg1 + 0x2c08)) <= dVal1) &&
+            (ABS((double)(float)((long double)dPtr2[-1] - (long double)*(double *)(arg1 + 0x2c10))) <=
+             dVal1)) &&
+           (ABS((double)(float)((long double)*dPtr2 - (long double)*(double *)(arg1 + 0x2c18))) <= dVal1
            )) {
-          unsignedValue6 = unsignedValue6 | *(uint32_t *)((int32_t)doublePointer2 + 0xc);
+          uVal6 = uVal6 | *(uint32_t *)((int32_t)dPtr2 + 0xc);
         }
-        doublePointer2 = doublePointer2 + 4;
-        integerValue3 = integerValue3 + -1;
-      } while (integerValue3 != 0);
-      integerValue4 = integerValue4 + -1;
-    } while (integerValue4 != 0);
-    integerValue5 = integerValue5 + -1;
-  } while (integerValue5 != 0);
-  return unsignedValue6;
+        dPtr2 = dPtr2 + 4;
+        iVal3 = iVal3 + -1;
+      } while (iVal3 != 0);
+      iVal4 = iVal4 + -1;
+    } while (iVal4 != 0);
+    iVal5 = iVal5 + -1;
+  } while (iVal5 != 0);
+  return uVal6;
 }

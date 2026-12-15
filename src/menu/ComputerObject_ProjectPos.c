@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_ProjectPos
  * Module    : menu
- * Signature : void ComputerObject_ProjectPos(float *parameter1,float *parameter2,double *parameter3,uint32_t *parameter4)
+ * Signature : void ComputerObject_ProjectPos(float *arg1,float *arg2,double *arg3,uint32_t *arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "menu.h"
 
-void ComputerObject_ProjectPos(float *parameter1,float *parameter2,double *parameter3,uint32_t *parameter4)
+void ComputerObject_ProjectPos(float *arg1,float *arg2,double *arg3,uint32_t *arg4)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  double *doublePointer8;
-  float *floatPointer9;
-  float floatValue10;
-  int32_t integerValue11;
-  long double floatValue12;
-  long double floatValue13;
-  long double floatValue14;
-  long double floatValue15;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  float fVal6;
+  float fVal7;
+  double *dPtr8;
+  float *fPtr9;
+  float fVal10;
+  int32_t iVal11;
+  long double fVal12;
+  long double fVal13;
+  long double fVal14;
+  long double fVal15;
 
-  doublePointer8 = (double *)*parameter4;
-  floatValue12 = (long double)*parameter3 - (long double)*doublePointer8;
-  floatValue13 = (long double)parameter3[1] - (long double)doublePointer8[1];
-  floatValue14 = (long double)parameter3[2] - (long double)doublePointer8[2];
-  floatPointer9 = (float *)parameter4[1];
-  floatValue1 = floatPointer9[2];
-  floatValue2 = floatPointer9[1];
-  floatValue3 = *floatPointer9;
-  floatValue4 = floatPointer9[5];
-  floatValue5 = floatPointer9[4];
-  floatValue6 = floatPointer9[3];
-  floatValue7 = (float)(floatValue12 * (long double)floatPointer9[6] +
-                 floatValue13 * (long double)floatPointer9[7] + floatValue14 * (long double)floatPointer9[8]);
-  integerValue11 = Display_GetMode();
-  floatValue10 = ((float)*(int32_t *)(integerValue11 + 4) * 0.5) / (floatValue7 * (float)parameter4[2]);
-  integerValue11 = Display_GetMode();
-  *parameter1 = floatValue10 * (float)(floatValue12 * (long double)floatValue3 +
-                             floatValue13 * (long double)floatValue2 + floatValue14 * (long double)floatValue1) +
-             (float)*(int32_t *)(integerValue11 + 4) * 0.5;
-  integerValue11 = Display_GetMode();
-  integerValue11 = *(int32_t *)(integerValue11 + 8);
-  floatValue15 = (long double)Display_GetAspect();
-  parameter1[1] = (float)(floatValue15 * (long double)floatValue10 *
-                       (long double)(float)(floatValue12 * (long double)floatValue6 +
-                                       floatValue13 * (long double)floatValue5 + floatValue14 * (long double)floatValue4) +
-                      (long double)((float)integerValue11 * 0.5));
-  if (parameter2 != (float *)0x0) {
-    *parameter2 = floatValue7;
+  dPtr8 = (double *)*arg4;
+  fVal12 = (long double)*arg3 - (long double)*dPtr8;
+  fVal13 = (long double)arg3[1] - (long double)dPtr8[1];
+  fVal14 = (long double)arg3[2] - (long double)dPtr8[2];
+  fPtr9 = (float *)arg4[1];
+  fVal1 = fPtr9[2];
+  fVal2 = fPtr9[1];
+  fVal3 = *fPtr9;
+  fVal4 = fPtr9[5];
+  fVal5 = fPtr9[4];
+  fVal6 = fPtr9[3];
+  fVal7 = (float)(fVal12 * (long double)fPtr9[6] +
+                 fVal13 * (long double)fPtr9[7] + fVal14 * (long double)fPtr9[8]);
+  iVal11 = Display_GetMode();
+  fVal10 = ((float)*(int32_t *)(iVal11 + 4) * 0.5) / (fVal7 * (float)arg4[2]);
+  iVal11 = Display_GetMode();
+  *arg1 = fVal10 * (float)(fVal12 * (long double)fVal3 +
+                             fVal13 * (long double)fVal2 + fVal14 * (long double)fVal1) +
+             (float)*(int32_t *)(iVal11 + 4) * 0.5;
+  iVal11 = Display_GetMode();
+  iVal11 = *(int32_t *)(iVal11 + 8);
+  fVal15 = (long double)Display_GetAspect();
+  arg1[1] = (float)(fVal15 * (long double)fVal10 *
+                       (long double)(float)(fVal12 * (long double)fVal6 +
+                                       fVal13 * (long double)fVal5 + fVal14 * (long double)fVal4) +
+                      (long double)((float)iVal11 * 0.5));
+  if (arg2 != (float *)0x0) {
+    *arg2 = fVal7;
   }
   return;
 }

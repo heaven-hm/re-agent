@@ -3,7 +3,7 @@
  *
  * Name      : VarString_Free
  * Module    : varstring
- * Signature : void VarString_Free(int32_t *parameter1)
+ * Signature : void VarString_Free(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "varstring.h"
 
-void VarString_Free(int32_t *parameter1)
+void VarString_Free(int32_t *arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
+  int32_t *ptrVal1;
+  int32_t iVal2;
 
-  integerValue2 = 0;
-  if (0 < parameter1[0x13]) {
-    pointerValue1 = parameter1 + 3;
+  iVal2 = 0;
+  if (0 < arg1[0x13]) {
+    ptrVal1 = arg1 + 3;
     do {
-      TaskRef_Remove(*pointerValue1);
-      integerValue2 = integerValue2 + 1;
-      pointerValue1 = pointerValue1 + 1;
-    } while (integerValue2 < parameter1[0x13]);
+      TaskRef_Remove(*ptrVal1);
+      iVal2 = iVal2 + 1;
+      ptrVal1 = ptrVal1 + 1;
+    } while (iVal2 < arg1[0x13]);
   }
-  parameter1[0x13] = 0;
-  if (*parameter1 != 0) {
-    Mem_Free(*parameter1);
-    *parameter1 = 0;
+  arg1[0x13] = 0;
+  if (*arg1 != 0) {
+    Mem_Free(*arg1);
+    *arg1 = 0;
   }
-  if (parameter1[1] != 0) {
-    Mem_Free(parameter1[1]);
-    parameter1[1] = 0;
+  if (arg1[1] != 0) {
+    Mem_Free(arg1[1]);
+    arg1[1] = 0;
   }
-  if (parameter1[2] != 0) {
-    Expr_Free(parameter1[2]);
-    parameter1[2] = 0;
+  if (arg1[2] != 0) {
+    Expr_Free(arg1[2]);
+    arg1[2] = 0;
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Glass_Hit
  * Module    : glass
- * Signature : void Glass_Hit(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void Glass_Hit(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "glass.h"
 
-void Glass_Hit(int32_t parameter1,uint32_t *parameter2)
+void Glass_Hit(int32_t arg1,uint32_t *arg2)
 {
-  float floatValue1;
-  float stackFloatValue_c;
-  float stackFloatValue_8;
-  float stackFloatValue_4;
+  float fVal1;
+  float stackF_c;
+  float stackF_8;
+  float stackF_4;
 
-  floatValue1 = (float)parameter2[1] + *(float *)(parameter1 + 0x13c);
-  *(float *)(parameter1 + 0x13c) = floatValue1;
-  if ((*(float *)(parameter1 + 0x140) <= floatValue1) && (*(char *)(parameter1 + 0x144) == '\0')) {
-    *(uint8_t *)(parameter1 + 0x144) = 1;
-    stackFloatValue_c = (float)parameter2[2] * 0.007;
-    stackFloatValue_8 = (float)parameter2[3] * 0.007;
-    stackFloatValue_4 = (float)parameter2[4] * 0.007;
-    GlassShatter_Spawn(*(uint32_t *)(parameter1 + 0x6c),&stackFloatValue_c,parameter1 + 0x20,parameter1 + 0x70,
-                       *parameter2);
+  fVal1 = (float)arg2[1] + *(float *)(arg1 + 0x13c);
+  *(float *)(arg1 + 0x13c) = fVal1;
+  if ((*(float *)(arg1 + 0x140) <= fVal1) && (*(char *)(arg1 + 0x144) == '\0')) {
+    *(uint8_t *)(arg1 + 0x144) = 1;
+    stackF_c = (float)arg2[2] * 0.007;
+    stackF_8 = (float)arg2[3] * 0.007;
+    stackF_4 = (float)arg2[4] * 0.007;
+    GlassShatter_Spawn(*(uint32_t *)(arg1 + 0x6c),&stackF_c,arg1 + 0x20,arg1 + 0x70,
+                       *arg2);
   }
   return;
 }

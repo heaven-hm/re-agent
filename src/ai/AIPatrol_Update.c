@@ -3,7 +3,7 @@
  *
  * Name      : AIPatrol_Update
  * Module    : ai
- * Signature : void AIPatrol_Update(int32_t parameter1,uint32_t parameter2)
+ * Signature : void AIPatrol_Update(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,93 +15,93 @@
  */
 #include "ai.h"
 
-void AIPatrol_Update(int32_t parameter1,uint32_t parameter2)
+void AIPatrol_Update(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  char characterValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  char *codePointer6;
-  uint8_t stackArray_18 [24];
+  int32_t iVal1;
+  char cVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  char *cPtr6;
+  uint8_t stackArr_18 [24];
 
-  integerValue1 = parameter1 + 0x14fc + *(int32_t *)(parameter1 + 0x1514) * 0x1c;
-  integerValue3 = PatrolRoute_Current(integerValue1);
-  if (*(char *)(integerValue1 + 0x14) != '\0') {
-    HumanAI_SetChannel(parameter1,1,0x3f800000);
+  iVal1 = arg1 + 0x14fc + *(int32_t *)(arg1 + 0x1514) * 0x1c;
+  iVal3 = PatrolRoute_Current(iVal1);
+  if (*(char *)(iVal1 + 0x14) != '\0') {
+    HumanAI_SetChannel(arg1,1,0x3f800000);
   }
-  if (*(char *)(integerValue1 + 0x15) == '\0') {
-    HumanAI_SetRun(parameter1);
+  if (*(char *)(iVal1 + 0x15) == '\0') {
+    HumanAI_SetRun(arg1);
   }
   else {
     HumanAI_SetWalk();
   }
-  if (integerValue3 == 0) {
+  if (iVal3 == 0) {
     return;
   }
-  integerValue4 = PatrolPathCommand_GetType(integerValue3);
-  integerValue3 = GameScreen_GetView(integerValue3);
-  switch(integerValue4) {
+  iVal4 = PatrolPathCommand_GetType(iVal3);
+  iVal3 = GameScreen_GetView(iVal3);
+  switch(iVal4) {
   case 0:
-    Debug_Log(parameter1,0xffffffff,string_Patrolling_Standaction_d_00541c44,integerValue3);
-    if (*(int32_t *)(integerValue1 + 0x18) == -1) {
-      *(uint32_t *)(integerValue1 + 0x18) = 0;
-      HumanAI_SetChannel(parameter1,3,(float)integerValue3);
+    Debug_Log(arg1,0xffffffff,string_Patrolling_Standaction_d_00541c44,iVal3);
+    if (*(int32_t *)(iVal1 + 0x18) == -1) {
+      *(uint32_t *)(iVal1 + 0x18) = 0;
+      HumanAI_SetChannel(arg1,3,(float)iVal3);
       return;
     }
-    characterValue2 = HumanAI_InPose(parameter1,*(char *)(integerValue1 + 0x14) != '\0');
+    cVal2 = HumanAI_InPose(arg1,*(char *)(iVal1 + 0x14) != '\0');
     break;
   case 1:
-    if (*(int32_t *)(integerValue1 + 0x18) == -1) {
-      integerValue4 = Flow_GetFrames();
-      *(int32_t *)(integerValue1 + 0x18) = integerValue4 + integerValue3;
+    if (*(int32_t *)(iVal1 + 0x18) == -1) {
+      iVal4 = Flow_GetFrames();
+      *(int32_t *)(iVal1 + 0x18) = iVal4 + iVal3;
     }
-    integerValue3 = Flow_GetFrames();
+    iVal3 = Flow_GetFrames();
     Debug_Log
-              (parameter1,0xffffffff,string_Patrolling_Delay_d_00541c64,*(int32_t *)(integerValue1 + 0x18) - integerValue3);
-    integerValue3 = Flow_GetFrames();
-    if (integerValue3 <= *(int32_t *)(integerValue1 + 0x18)) {
+              (arg1,0xffffffff,string_Patrolling_Delay_d_00541c64,*(int32_t *)(iVal1 + 0x18) - iVal3);
+    iVal3 = Flow_GetFrames();
+    if (iVal3 <= *(int32_t *)(iVal1 + 0x18)) {
       return;
     }
     goto label_0048eaf3;
   case 2:
   case 3:
-    if (integerValue4 == 2) {
-      *(uint8_t *)(integerValue1 + 0x14) = 0;
-      *(uint8_t *)(integerValue1 + 0x15) = 1;
-      unsignedValue5 = *(uint32_t *)(parameter1 + 0x3e2c);
-      codePointer6 = string_Patrolling_Walkto_d_Cur_d_00541be8;
+    if (iVal4 == 2) {
+      *(uint8_t *)(iVal1 + 0x14) = 0;
+      *(uint8_t *)(iVal1 + 0x15) = 1;
+      uVal5 = *(uint32_t *)(arg1 + 0x3e2c);
+      cPtr6 = string_Patrolling_Walkto_d_Cur_d_00541be8;
 label_0048ead6:
-      Debug_Log(parameter1,0xffffffff,codePointer6,integerValue3,unsignedValue5);
+      Debug_Log(arg1,0xffffffff,cPtr6,iVal3,uVal5);
     }
-    else if (integerValue4 == 3) {
-      *(uint8_t *)(integerValue1 + 0x14) = 0;
-      *(uint8_t *)(integerValue1 + 0x15) = 0;
-      unsignedValue5 = *(uint32_t *)(parameter1 + 0x3e2c);
-      codePointer6 = string_Patrolling_Runto_d_Cur_d_00541c08;
+    else if (iVal4 == 3) {
+      *(uint8_t *)(iVal1 + 0x14) = 0;
+      *(uint8_t *)(iVal1 + 0x15) = 0;
+      uVal5 = *(uint32_t *)(arg1 + 0x3e2c);
+      cPtr6 = string_Patrolling_Runto_d_Cur_d_00541c08;
       goto label_0048ead6;
     }
-    characterValue2 = HumanAI_RunTo(parameter1,integerValue3,0,1);
+    cVal2 = HumanAI_RunTo(arg1,iVal3,0,1);
     break;
   case 4:
-    *(uint8_t *)(integerValue1 + 0x14) = 1;
+    *(uint8_t *)(iVal1 + 0x14) = 1;
     goto label_0048eaf3;
   case 5:
-    Debug_Log(parameter1,0xffffffff,string_Patrolling_LookAtNode_d_00541c28,integerValue3);
-    unsignedValue5 = Graph_GetNode(*(uint32_t *)(parameter1 + 0x3b6c),integerValue3);
-    Graph_GetNodePos(stackArray_18,unsignedValue5);
-    characterValue2 = HumanAI_AimAt(parameter1,stackArray_18,0x3d567750,0);
+    Debug_Log(arg1,0xffffffff,string_Patrolling_LookAtNode_d_00541c28,iVal3);
+    uVal5 = Graph_GetNode(*(uint32_t *)(arg1 + 0x3b6c),iVal3);
+    Graph_GetNodePos(stackArr_18,uVal5);
+    cVal2 = HumanAI_AimAt(arg1,stackArr_18,0x3d567750,0);
     break;
   default:
     goto switchTable_0048e9a2_caseD_6;
   case 7:
-    HumanAI_EndAction(parameter1,parameter2);
+    HumanAI_EndAction(arg1,arg2);
     return;
   }
-  if (characterValue2 != '\0') {
+  if (cVal2 != '\0') {
 label_0048eaf3:
-    PatrolRoute_Advance(integerValue1);
-    *(uint32_t *)(integerValue1 + 0x18) = 0xffffffff;
+    PatrolRoute_Advance(iVal1);
+    *(uint32_t *)(iVal1 + 0x18) = 0xffffffff;
   }
 switchTable_0048e9a2_caseD_6:
   return;

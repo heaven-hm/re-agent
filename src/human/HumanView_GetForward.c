@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_GetForward
  * Module    : human
- * Signature : void HumanView_GetForward(uint32_t *parameter1,int32_t parameter2)
+ * Signature : void HumanView_GetForward(uint32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanView_GetForward(uint32_t *parameter1,int32_t parameter2)
+void HumanView_GetForward(uint32_t *arg1,int32_t arg2)
 {
-  *parameter1 = *(uint32_t *)(parameter2 + 0xfc);
-  parameter1[1] = *(uint32_t *)(parameter2 + 0x108);
-  parameter1[2] = *(uint32_t *)(parameter2 + 0x114);
+  *arg1 = *(uint32_t *)(arg2 + 0xfc);
+  arg1[1] = *(uint32_t *)(arg2 + 0x108);
+  arg1[2] = *(uint32_t *)(arg2 + 0x114);
   return;
 }

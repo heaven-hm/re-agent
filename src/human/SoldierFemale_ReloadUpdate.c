@@ -3,7 +3,7 @@
  *
  * Name      : SoldierFemale_ReloadUpdate
  * Module    : human
- * Signature : void SoldierFemale_ReloadUpdate(int32_t parameter1,int32_t parameter2)
+ * Signature : void SoldierFemale_ReloadUpdate(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,53 +15,53 @@
  */
 #include "human.h"
 
-void SoldierFemale_ReloadUpdate(int32_t parameter1,int32_t parameter2)
+void SoldierFemale_ReloadUpdate(int32_t arg1,int32_t arg2)
 {
-  uint32_t unsignedValue1;
-  CodePointer *codePointer2;
-  uint32_t unsignedValue3;
+  uint32_t uVal1;
+  CodePointer *cPtr2;
+  uint32_t uVal3;
 
-  unsignedValue3 = WeaponSlots_Get(parameter2 + 0x4c4,0);
-  unsignedValue1 = *(uint32_t *)(parameter1 + 8);
-  if ((unsignedValue1 & 4) == 0) {
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 8;
-    codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0x20);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer2;
-    (*codePointer2)(parameter1,parameter2);
+  uVal3 = WeaponSlots_Get(arg2 + 0x4c4,0);
+  uVal1 = *(uint32_t *)(arg1 + 8);
+  if ((uVal1 & 4) == 0) {
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 8;
+    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x20);
+    *(CodePointer **)(arg1 + 0x14) = cPtr2;
+    (*cPtr2)(arg1,arg2);
     return;
   }
-  if ((unsignedValue1 & 0x10000) != 0) {
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 9;
-    codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0x24);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer2;
-    (*codePointer2)(parameter1,parameter2);
+  if ((uVal1 & 0x10000) != 0) {
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 9;
+    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x24);
+    *(CodePointer **)(arg1 + 0x14) = cPtr2;
+    (*cPtr2)(arg1,arg2);
     return;
   }
-  if ((unsignedValue1 & 0x20000) != 0) {
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 10;
-    codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0x28);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer2;
-    (*codePointer2)(parameter1,parameter2);
+  if ((uVal1 & 0x20000) != 0) {
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 10;
+    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x28);
+    *(CodePointer **)(arg1 + 0x14) = cPtr2;
+    (*cPtr2)(arg1,arg2);
     return;
   }
-  if ((unsignedValue1 & 1) != 0) {
-    Weapon_UseAmmo(unsignedValue3,1);
-    if ((unsignedValue1 & 0x200000) != 0) {
-      *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-      *(uint32_t *)(parameter1 + 0x10) = 5;
-      codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0x14);
-      *(CodePointer **)(parameter1 + 0x14) = codePointer2;
-      (*codePointer2)(parameter1,parameter2);
+  if ((uVal1 & 1) != 0) {
+    Weapon_UseAmmo(uVal3,1);
+    if ((uVal1 & 0x200000) != 0) {
+      *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+      *(uint32_t *)(arg1 + 0x10) = 5;
+      cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x14);
+      *(CodePointer **)(arg1 + 0x14) = cPtr2;
+      (*cPtr2)(arg1,arg2);
       return;
     }
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 0;
-    codePointer2 = (CodePointer *)**(uint32_t **)(parameter1 + 4);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer2;
-    (*codePointer2)(parameter1,parameter2);
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 0;
+    cPtr2 = (CodePointer *)**(uint32_t **)(arg1 + 4);
+    *(CodePointer **)(arg1 + 0x14) = cPtr2;
+    (*cPtr2)(arg1,arg2);
   }
   return;
 }

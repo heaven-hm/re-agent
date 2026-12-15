@@ -3,7 +3,7 @@
  *
  * Name      : Flow_SetRequest
  * Module    : core
- * Signature : void Flow_SetRequest(uint32_t parameter1)
+ * Signature : void Flow_SetRequest(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "core.h"
 
-void Flow_SetRequest(uint32_t parameter1)
+void Flow_SetRequest(uint32_t arg1)
 {
-  *(uint32_t *)(globalData_00567c8c + 0x2c) = parameter1;
+  *(uint32_t *)(globalData_00567c8c + 0x2c) = arg1;
   return;
 }

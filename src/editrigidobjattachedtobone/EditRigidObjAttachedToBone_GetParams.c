@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObjAttachedToBone_GetParams
  * Module    : editrigidobjattachedtobone
- * Signature : void EditRigidObjAttachedToBone_GetParams(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void EditRigidObjAttachedToBone_GetParams(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "editrigidobjattachedtobone.h"
 
-void EditRigidObjAttachedToBone_GetParams(uint32_t parameter1,uint32_t *parameter2)
+void EditRigidObjAttachedToBone_GetParams(uint32_t arg1,uint32_t *arg2)
 {
-  *parameter2 = globalData_00ba8080;
+  *arg2 = globalData_00ba8080;
   return;
 }

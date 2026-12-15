@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A6D7D
  * Module    : unknown
- * Signature : DWORD Unresolved_004A6D7D(uint32_t parameter1,LONG parameter2,DWORD parameter3)
+ * Signature : DWORD Unresolved_004A6D7D(uint32_t arg1,LONG arg2,DWORD arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "unknown.h"
 
-DWORD Unresolved_004A6D7D(uint32_t parameter1,LONG parameter2,DWORD parameter3)
+DWORD Unresolved_004A6D7D(uint32_t arg1,LONG arg2,DWORD arg3)
 {
-  uint8_t *bytePointer1;
+  uint8_t *bPtr1;
   HANDLE hFile;
   DWORD DVar2;
   DWORD DVar3;
-  int32_t integerValue4;
+  int32_t iVal4;
 
-  if (parameter1 < globalData_00c32540) {
-    integerValue4 = (parameter1 & 0x1f) * 8;
-    if ((*(uint8_t *)((&globalData_00c32440)[(int32_t)parameter1 >> 5] + 4 + integerValue4) & 1) != 0) {
-      hFile = (HANDLE)Unresolved_004ABE33(parameter1);
+  if (arg1 < globalData_00c32540) {
+    iVal4 = (arg1 & 0x1f) * 8;
+    if ((*(uint8_t *)((&globalData_00c32440)[(int32_t)arg1 >> 5] + 4 + iVal4) & 1) != 0) {
+      hFile = (HANDLE)Unresolved_004ABE33(arg1);
       if (hFile == (HANDLE)0xffffffff) {
         _globalData_00936064 = 9;
         return 0xffffffff;
       }
-      DVar2 = SetFilePointer(hFile,parameter2,(PLONG)0x0,parameter3);
+      DVar2 = SetFilePointer(hFile,arg2,(PLONG)0x0,arg3);
       if (DVar2 == 0xffffffff) {
         DVar3 = GetLastError();
       }
@@ -39,8 +39,8 @@ DWORD Unresolved_004A6D7D(uint32_t parameter1,LONG parameter2,DWORD parameter3)
         DVar3 = 0;
       }
       if (DVar3 == 0) {
-        bytePointer1 = (uint8_t *)((&globalData_00c32440)[(int32_t)parameter1 >> 5] + 4 + integerValue4);
-        *bytePointer1 = *bytePointer1 & 0xfd;
+        bPtr1 = (uint8_t *)((&globalData_00c32440)[(int32_t)arg1 >> 5] + 4 + iVal4);
+        *bPtr1 = *bPtr1 & 0xfd;
         return DVar2;
       }
       Unresolved_004ABC46(DVar3);

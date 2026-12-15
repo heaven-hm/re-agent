@@ -3,7 +3,7 @@
  *
  * Name      : AmbientArea_Set
  * Module    : ambientarea
- * Signature : void AmbientArea_Set(int32_t parameter1,uint32_t *parameter2,uint32_t *parameter3,uint32_t *parameter4, char *parameter5)
+ * Signature : void AmbientArea_Set(int32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t *arg4, char *arg5)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,55 +15,55 @@
  */
 #include "ambientarea.h"
 
-void AmbientArea_Set(int32_t parameter1,uint32_t *parameter2,uint32_t *parameter3,uint32_t *parameter4, char *parameter5)
+void AmbientArea_Set(int32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t *arg4, char *arg5)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  char *codePointer5;
-  uint32_t *unsignedPointer6;
-  char *codePointer7;
+  char cVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  char *cPtr5;
+  uint32_t *uPtr6;
+  char *cPtr7;
 
-  unsignedPointer6 = (uint32_t *)(parameter1 + 0x20);
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer6 = *parameter2;
-    parameter2 = parameter2 + 1;
-    unsignedPointer6 = unsignedPointer6 + 1;
+  uPtr6 = (uint32_t *)(arg1 + 0x20);
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr6 = *arg2;
+    arg2 = arg2 + 1;
+    uPtr6 = uPtr6 + 1;
   }
-  unsignedPointer6 = (uint32_t *)(parameter1 + 0x38);
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer6 = *parameter4;
-    parameter4 = parameter4 + 1;
-    unsignedPointer6 = unsignedPointer6 + 1;
+  uPtr6 = (uint32_t *)(arg1 + 0x38);
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr6 = *arg4;
+    arg4 = arg4 + 1;
+    uPtr6 = uPtr6 + 1;
   }
-  unsignedPointer6 = (uint32_t *)(parameter1 + 0x50);
-  for (integerValue2 = 10; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer6 = *parameter3;
-    parameter3 = parameter3 + 1;
-    unsignedPointer6 = unsignedPointer6 + 1;
+  uPtr6 = (uint32_t *)(arg1 + 0x50);
+  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr6 = *arg3;
+    arg3 = arg3 + 1;
+    uPtr6 = uPtr6 + 1;
   }
-  unsignedValue3 = 0xffffffff;
+  uVal3 = 0xffffffff;
   do {
-    codePointer5 = parameter5;
-    if (unsignedValue3 == 0) break;
-    unsignedValue3 = unsignedValue3 - 1;
-    codePointer5 = parameter5 + 1;
-    characterValue1 = *parameter5;
-    parameter5 = codePointer5;
-  } while (characterValue1 != '\0');
-  unsignedValue3 = ~unsignedValue3;
-  codePointer5 = codePointer5 + -unsignedValue3;
-  codePointer7 = (char *)(parameter1 + 0x94);
-  for (unsignedValue4 = unsignedValue3 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *(uint32_t *)codePointer7 = *(uint32_t *)codePointer5;
-    codePointer5 = codePointer5 + 4;
-    codePointer7 = codePointer7 + 4;
+    cPtr5 = arg5;
+    if (uVal3 == 0) break;
+    uVal3 = uVal3 - 1;
+    cPtr5 = arg5 + 1;
+    cVal1 = *arg5;
+    arg5 = cPtr5;
+  } while (cVal1 != '\0');
+  uVal3 = ~uVal3;
+  cPtr5 = cPtr5 + -uVal3;
+  cPtr7 = (char *)(arg1 + 0x94);
+  for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *(uint32_t *)cPtr7 = *(uint32_t *)cPtr5;
+    cPtr5 = cPtr5 + 4;
+    cPtr7 = cPtr7 + 4;
   }
-  for (unsignedValue3 = unsignedValue3 & 3; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-    *codePointer7 = *codePointer5;
-    codePointer5 = codePointer5 + 1;
-    codePointer7 = codePointer7 + 1;
+  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
+    *cPtr7 = *cPtr5;
+    cPtr5 = cPtr5 + 1;
+    cPtr7 = cPtr7 + 1;
   }
   return;
 }

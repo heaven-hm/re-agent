@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_CheckDeath
  * Module    : human
- * Signature : void HumanPlayer_CheckDeath(int32_t parameter1)
+ * Signature : void HumanPlayer_CheckDeath(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "human.h"
 
-void HumanPlayer_CheckDeath(int32_t parameter1)
+void HumanPlayer_CheckDeath(int32_t arg1)
 {
-  char characterValue1;
+  char cVal1;
 
-  if (*(float *)(parameter1 + 600) <= *(float *)(parameter1 + 0x254)) {
-    characterValue1 = PlayerXPHit();
-    if (characterValue1 == '\0') {
-      *(uint8_t *)(parameter1 + 0xcf5) = 1;
-      *(uint32_t *)(parameter1 + 0x2f4) = *(uint32_t *)(parameter1 + 0x2f4) | 0x20000;
+  if (*(float *)(arg1 + 600) <= *(float *)(arg1 + 0x254)) {
+    cVal1 = PlayerXPHit();
+    if (cVal1 == '\0') {
+      *(uint8_t *)(arg1 + 0xcf5) = 1;
+      *(uint32_t *)(arg1 + 0x2f4) = *(uint32_t *)(arg1 + 0x2f4) | 0x20000;
     }
   }
   return;

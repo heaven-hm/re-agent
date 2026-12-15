@@ -3,7 +3,7 @@
  *
  * Name      : FlashBang_Explode
  * Module    : flashbang
- * Signature : int32_t FlashBang_Explode(int32_t *parameter1,int32_t *parameter2,uint32_t parameter3,uint32_t parameter4)
+ * Signature : int32_t FlashBang_Explode(int32_t *arg1,int32_t *arg2,uint32_t arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,61 +15,61 @@
  */
 #include "flashbang.h"
 
-int32_t FlashBang_Explode(int32_t *parameter1,int32_t *parameter2,uint32_t parameter3,uint32_t parameter4)
+int32_t FlashBang_Explode(int32_t *arg1,int32_t *arg2,uint32_t arg3,uint32_t arg4)
 {
-  uint16_t unsignedValue1;
-  CodePointer *codePointer2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  int32_t *pointerValue5;
-  int32_t integerValue6;
-  uint32_t unsignedValue7;
-  int32_t integerValue8;
-  int32_t integerValue9;
-  int32_t *localValue_10;
-  uint32_t localValue_c;
-  int32_t stackIntegerValue_8;
-  uint32_t stackUnsignedValue_4;
+  uint16_t uVal1;
+  CodePointer *cPtr2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  int32_t *ptrVal5;
+  int32_t iVal6;
+  uint32_t uVal7;
+  int32_t iVal8;
+  int32_t iVal9;
+  int32_t *local_10;
+  uint32_t local_c;
+  int32_t stackI_8;
+  uint32_t stackU_4;
 
-  unsignedValue3 = Level_GetDynamic(globalData_005c1144,0);
-  integerValue4 = Task_New(unsignedValue3);
-  localValue_10 = parameter1;
-  *(uint32_t *)(integerValue4 + 0x40) = parameter3;
-  *(uint32_t *)(integerValue4 + 0x3c) = parameter4;
-  pointerValue5 = (int32_t *)(integerValue4 + 0x20);
-  for (integerValue8 = 6; integerValue8 != 0; integerValue8 = integerValue8 + -1) {
-    *pointerValue5 = *parameter1;
-    parameter1 = parameter1 + 1;
-    pointerValue5 = pointerValue5 + 1;
+  uVal3 = Level_GetDynamic(globalData_005c1144,0);
+  iVal4 = Task_New(uVal3);
+  local_10 = arg1;
+  *(uint32_t *)(iVal4 + 0x40) = arg3;
+  *(uint32_t *)(iVal4 + 0x3c) = arg4;
+  ptrVal5 = (int32_t *)(iVal4 + 0x20);
+  for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
+    *ptrVal5 = *arg1;
+    arg1 = arg1 + 1;
+    ptrVal5 = ptrVal5 + 1;
   }
-  localValue_c = parameter3;
-  integerValue8 = 0;
-  pointerValue5 = (int32_t *)Human_GetList();
-  if (0 < *pointerValue5) {
-    integerValue9 = 8;
+  local_c = arg3;
+  iVal8 = 0;
+  ptrVal5 = (int32_t *)Human_GetList();
+  if (0 < *ptrVal5) {
+    iVal9 = 8;
     do {
-      integerValue6 = Human_GetList();
-      unsignedValue1 = *(uint16_t *)(*(int32_t *)(integerValue6 + integerValue9) + 0x1c);
-      unsignedValue7 = FlashBang_GetEvent();
-      codePointer2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + (unsignedValue7 & 0xff) * 0x180];
-      integerValue6 = Human_GetList(&localValue_10);
-      (*codePointer2)(*(uint32_t *)(integerValue6 + integerValue9));
-      integerValue8 = integerValue8 + 1;
-      integerValue9 = integerValue9 + 4;
-      pointerValue5 = (int32_t *)Human_GetList();
-    } while (integerValue8 < *pointerValue5);
+      iVal6 = Human_GetList();
+      uVal1 = *(uint16_t *)(*(int32_t *)(iVal6 + iVal9) + 0x1c);
+      uVal7 = FlashBang_GetEvent();
+      cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal7 & 0xff) * 0x180];
+      iVal6 = Human_GetList(&local_10);
+      (*cPtr2)(*(uint32_t *)(iVal6 + iVal9));
+      iVal8 = iVal8 + 1;
+      iVal9 = iVal9 + 4;
+      ptrVal5 = (int32_t *)Human_GetList();
+    } while (iVal8 < *ptrVal5);
   }
-  if (((parameter2 != (int32_t *)0x0) && (*parameter2 != 0)) &&
-     (unsignedValue7 = BulletHole_GetEvent(),
-     (&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(*parameter2 + 0x1c)] != 0)) {
-    localValue_10 = parameter2;
-    integerValue8 = *parameter2;
-    stackIntegerValue_8 = globalData_005c1148 + 0x18;
-    localValue_c = 0;
-    stackUnsignedValue_4 = 0x45000000;
-    unsignedValue7 = BulletHole_GetEvent();
-    (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue8 + 0x1c)])
-              (integerValue8,&localValue_10);
+  if (((arg2 != (int32_t *)0x0) && (*arg2 != 0)) &&
+     (uVal7 = BulletHole_GetEvent(),
+     (&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(*arg2 + 0x1c)] != 0)) {
+    local_10 = arg2;
+    iVal8 = *arg2;
+    stackI_8 = globalData_005c1148 + 0x18;
+    local_c = 0;
+    stackU_4 = 0x45000000;
+    uVal7 = BulletHole_GetEvent();
+    (*(CodePointer *)(&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal8 + 0x1c)])
+              (iVal8,&local_10);
   }
-  return integerValue4;
+  return iVal4;
 }

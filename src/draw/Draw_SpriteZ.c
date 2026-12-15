@@ -3,7 +3,7 @@
  *
  * Name      : Draw_SpriteZ
  * Module    : draw
- * Signature : void Draw_SpriteZ(uint32_t *parameter1,float parameter2,float parameter3,float parameter4,float parameter5, float parameter6,int32_t parameter7,uint32_t parameter8,uint32_t parameter9,uint32_t parameter10 )
+ * Signature : void Draw_SpriteZ(uint32_t *arg1,float arg2,float arg3,float arg4,float arg5, float arg6,int32_t arg7,uint32_t arg8,uint32_t arg9,uint32_t arg10 )
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "draw.h"
 
-void Draw_SpriteZ(uint32_t *parameter1,float parameter2,float parameter3,float parameter4,float parameter5, float parameter6,int32_t parameter7,uint32_t parameter8,uint32_t parameter9,uint32_t parameter10 )
+void Draw_SpriteZ(uint32_t *arg1,float arg2,float arg3,float arg4,float arg5, float arg6,int32_t arg7,uint32_t arg8,uint32_t arg9,uint32_t arg10 )
 {
-  uint32_t *unsignedPointer1;
-  uint32_t localValue_5c;
-  uint32_t localValue_58;
-  uint32_t localValue_54;
-  uint32_t localValue_50;
-  float *localValue_4c;
-  float localValue_48;
-  float localValue_44;
-  uint32_t localValue_40;
-  uint32_t localValue_3c;
-  uint32_t localValue_38;
-  uint32_t localValue_34;
-  float localValue_30;
-  float localValue_2c;
-  float localValue_28;
-  float localValue_24;
-  float localValue_20;
-  uint32_t localValue_1c;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  float localValue_c;
-  float localValue_8;
-  float localValue_4;
+  uint32_t *uPtr1;
+  uint32_t local_5c;
+  uint32_t local_58;
+  uint32_t local_54;
+  uint32_t local_50;
+  float *local_4c;
+  float local_48;
+  float local_44;
+  uint32_t local_40;
+  uint32_t local_3c;
+  uint32_t local_38;
+  uint32_t local_34;
+  float local_30;
+  float local_2c;
+  float local_28;
+  float local_24;
+  float local_20;
+  uint32_t local_1c;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  float local_c;
+  float local_8;
+  float local_4;
 
-  localValue_34 = 0x3f800000;
-  localValue_40 = parameter10;
-  localValue_1c = parameter10;
-  localValue_10 = 0x3f800000;
-  unsignedPointer1 = (uint32_t *)(parameter1[2] + parameter7 * 0x24);
-  localValue_30 = parameter4 * 0.0078125;
-  localValue_3c = unsignedPointer1[5];
-  localValue_38 = unsignedPointer1[6];
-  localValue_18 = unsignedPointer1[7];
-  localValue_14 = unsignedPointer1[8];
-  localValue_2c = parameter5 * 0.0078125;
-  localValue_28 = parameter6 * 0.0078125;
-  localValue_48 = (float)(int32_t)*(int16_t *)(unsignedPointer1 + 2) + parameter2;
-  localValue_44 = (float)(int32_t)*(int16_t *)((int32_t)unsignedPointer1 + 10) + parameter3;
-  localValue_24 = (float)(int32_t)*(int16_t *)(unsignedPointer1 + 3) + (float)(int32_t)*(int16_t *)(unsignedPointer1 + 2) + parameter2;
-  localValue_4c = &localValue_48;
-  localValue_58 = parameter8;
-  localValue_5c = 0;
-  localValue_54 = parameter9;
-  localValue_50 = 2;
-  localValue_20 = (float)(int32_t)*(int16_t *)((int32_t)unsignedPointer1 + 0xe) + (float)(int32_t)*(int16_t *)((int32_t)unsignedPointer1 + 10) +
-             parameter3;
-  globalData_00a84a50 = *unsignedPointer1;
-  globalData_00a84a58 = *parameter1;
-  localValue_c = localValue_30;
-  localValue_8 = localValue_2c;
-  localValue_4 = localValue_28;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&localValue_5c);
+  local_34 = 0x3f800000;
+  local_40 = arg10;
+  local_1c = arg10;
+  local_10 = 0x3f800000;
+  uPtr1 = (uint32_t *)(arg1[2] + arg7 * 0x24);
+  local_30 = arg4 * 0.0078125;
+  local_3c = uPtr1[5];
+  local_38 = uPtr1[6];
+  local_18 = uPtr1[7];
+  local_14 = uPtr1[8];
+  local_2c = arg5 * 0.0078125;
+  local_28 = arg6 * 0.0078125;
+  local_48 = (float)(int32_t)*(int16_t *)(uPtr1 + 2) + arg2;
+  local_44 = (float)(int32_t)*(int16_t *)((int32_t)uPtr1 + 10) + arg3;
+  local_24 = (float)(int32_t)*(int16_t *)(uPtr1 + 3) + (float)(int32_t)*(int16_t *)(uPtr1 + 2) + arg2;
+  local_4c = &local_48;
+  local_58 = arg8;
+  local_5c = 0;
+  local_54 = arg9;
+  local_50 = 2;
+  local_20 = (float)(int32_t)*(int16_t *)((int32_t)uPtr1 + 0xe) + (float)(int32_t)*(int16_t *)((int32_t)uPtr1 + 10) +
+             arg3;
+  globalData_00a84a50 = *uPtr1;
+  globalData_00a84a58 = *arg1;
+  local_c = local_30;
+  local_8 = local_2c;
+  local_4 = local_28;
+  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_5c);
   return;
 }

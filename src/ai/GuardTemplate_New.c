@@ -3,7 +3,7 @@
  *
  * Name      : GuardTemplate_New
  * Module    : ai
- * Signature : uint32_t * GuardTemplate_New(int32_t parameter1,int32_t parameter2)
+ * Signature : uint32_t * GuardTemplate_New(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "ai.h"
 
-uint32_t * GuardTemplate_New(int32_t parameter1,int32_t parameter2)
+uint32_t * GuardTemplate_New(int32_t arg1,int32_t arg2)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t unsignedValue2;
+  uint32_t *uPtr1;
+  uint32_t uVal2;
 
-  unsignedPointer1 = (uint32_t *)Mem_Alloc(0x2c,4);
-  unsignedPointer1[10] = 0;
-  unsignedPointer1[9] = 0;
-  unsignedValue2 = Task_GetId(parameter2);
-  unsignedPointer1[8] = unsignedValue2;
-  *(uint16_t *)(unsignedPointer1 + 7) = *(uint16_t *)(parameter2 + 0x1c);
-  unsignedPointer1[5] = parameter1;
-  unsignedPointer1[1] = 0;
-  *unsignedPointer1 = 0;
-  unsignedPointer1[2] = unsignedPointer1 + 3;
-  unsignedPointer1[4] = unsignedPointer1 + 2;
-  unsignedPointer1[3] = 0;
-  if (parameter1 != 0) {
-    List_AddTail(parameter1 + 8,unsignedPointer1);
+  uPtr1 = (uint32_t *)Mem_Alloc(0x2c,4);
+  uPtr1[10] = 0;
+  uPtr1[9] = 0;
+  uVal2 = Task_GetId(arg2);
+  uPtr1[8] = uVal2;
+  *(uint16_t *)(uPtr1 + 7) = *(uint16_t *)(arg2 + 0x1c);
+  uPtr1[5] = arg1;
+  uPtr1[1] = 0;
+  *uPtr1 = 0;
+  uPtr1[2] = uPtr1 + 3;
+  uPtr1[4] = uPtr1 + 2;
+  uPtr1[3] = 0;
+  if (arg1 != 0) {
+    List_AddTail(arg1 + 8,uPtr1);
   }
-  return unsignedPointer1;
+  return uPtr1;
 }

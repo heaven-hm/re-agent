@@ -3,7 +3,7 @@
  *
  * Name      : CockpitShield_LoadParameters
  * Module    : misc
- * Signature : void CockpitShield_LoadParameters(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void CockpitShield_LoadParameters(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "misc.h"
 
-void CockpitShield_LoadParameters(int32_t parameter1,uint32_t *parameter2)
+void CockpitShield_LoadParameters(int32_t arg1,uint32_t *arg2)
 {
-  float floatValue1;
-  double doubleValue2;
-  float *floatPointer3;
-  double *doublePointer4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  double *doublePointer7;
-  double *doublePointer8;
-  long double floatValue9;
-  double stackDoubleValue_30;
-  double stackDoubleValue_28;
-  double stackDoubleValue_20;
-  double stackDoubleValue_18;
-  double stackDoubleValue_10;
-  double stackDoubleValue_8;
+  float fVal1;
+  double dVal2;
+  float *fPtr3;
+  double *dPtr4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  double *dPtr7;
+  double *dPtr8;
+  long double fVal9;
+  double stackD_30;
+  double stackD_28;
+  double stackD_20;
+  double stackD_18;
+  double stackD_10;
+  double stackD_8;
 
-  floatPointer3 = (float *)parameter2[1];
-  doubleValue2 = (double)(*floatPointer3 * (float)*(double *)(parameter1 + 0xf0) +
-                  floatPointer3[1] * (float)*(double *)(parameter1 + 0xf8) +
-                  floatPointer3[2] * (float)*(double *)(parameter1 + 0x100));
-  stackDoubleValue_18 = doubleValue2;
-  stackDoubleValue_10 = (double)(floatPointer3[3] * (float)*(double *)(parameter1 + 0xf0) +
-                      floatPointer3[4] * (float)*(double *)(parameter1 + 0xf8) +
-                      floatPointer3[5] * (float)*(double *)(parameter1 + 0x100));
-  doublePointer4 = (double *)*parameter2;
-  stackDoubleValue_8 = (double)(floatPointer3[6] * (float)*(double *)(parameter1 + 0xf0) +
-                     floatPointer3[7] * (float)*(double *)(parameter1 + 0xf8) +
-                     floatPointer3[8] * (float)*(double *)(parameter1 + 0x100));
-  doublePointer7 = &stackDoubleValue_18;
-  doublePointer8 = &stackDoubleValue_30;
-  for (integerValue6 = 6; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-    *(uint32_t *)doublePointer8 = *(uint32_t *)doublePointer7;
-    doublePointer7 = (double *)((int32_t)doublePointer7 + 4);
-    doublePointer8 = (double *)((int32_t)doublePointer8 + 4);
+  fPtr3 = (float *)arg2[1];
+  dVal2 = (double)(*fPtr3 * (float)*(double *)(arg1 + 0xf0) +
+                  fPtr3[1] * (float)*(double *)(arg1 + 0xf8) +
+                  fPtr3[2] * (float)*(double *)(arg1 + 0x100));
+  stackD_18 = dVal2;
+  stackD_10 = (double)(fPtr3[3] * (float)*(double *)(arg1 + 0xf0) +
+                      fPtr3[4] * (float)*(double *)(arg1 + 0xf8) +
+                      fPtr3[5] * (float)*(double *)(arg1 + 0x100));
+  dPtr4 = (double *)*arg2;
+  stackD_8 = (double)(fPtr3[6] * (float)*(double *)(arg1 + 0xf0) +
+                     fPtr3[7] * (float)*(double *)(arg1 + 0xf8) +
+                     fPtr3[8] * (float)*(double *)(arg1 + 0x100));
+  dPtr7 = &stackD_18;
+  dPtr8 = &stackD_30;
+  for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
+    *(uint32_t *)dPtr8 = *(uint32_t *)dPtr7;
+    dPtr7 = (double *)((int32_t)dPtr7 + 4);
+    dPtr8 = (double *)((int32_t)dPtr8 + 4);
   }
-  stackDoubleValue_30 = doubleValue2 + *doublePointer4;
-  stackDoubleValue_28 = stackDoubleValue_28 + doublePointer4[1];
-  stackDoubleValue_20 = stackDoubleValue_20 + doublePointer4[2];
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  stackD_30 = dVal2 + *dPtr4;
+  stackD_28 = stackD_28 + dPtr4[1];
+  stackD_20 = stackD_20 + dPtr4[2];
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue9 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
-  unsignedValue5 = Game_GetWorld(parameter1,&stackDoubleValue_30,(float)(floatValue9 * (long double)floatValue1));
-  DynCube_Move(unsignedValue5);
-  CockpitShield_SetMatrix(parameter1,parameter2[1]);
+  fVal9 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
+  uVal5 = Game_GetWorld(arg1,&stackD_30,(float)(fVal9 * (long double)fVal1));
+  DynCube_Move(uVal5);
+  CockpitShield_SetMatrix(arg1,arg2[1]);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Spas12_Reload
  * Module    : misc
- * Signature : void Spas12_Reload(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void Spas12_Reload(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,74 +15,74 @@
  */
 #include "misc.h"
 
-void Spas12_Reload(int32_t parameter1,uint32_t *parameter2)
+void Spas12_Reload(int32_t arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint32_t *unsignedPointer5;
-  uint32_t unsignedValue6;
-  char characterValue7;
-  uint32_t unsignedValue8;
-  int32_t integerValue9;
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint32_t *uPtr5;
+  uint32_t uVal6;
+  char cVal7;
+  uint32_t uVal8;
+  int32_t iVal9;
 
-  unsignedPointer5 = parameter2;
-  integerValue4 = parameter1;
-  parameter2 = (uint32_t *)*parameter2;
-  integerValue1 = *(int32_t *)(parameter1 + 0x128);
-  unsignedPointer2 = *(uint32_t **)(parameter1 + 300);
-  integerValue9 = *(int32_t *)(parameter1 + 0x14);
-  parameter1 = 0;
-  unsignedValue8 = AmmoList_GetEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue9 + 0x1c)] !=
+  uPtr5 = arg2;
+  iVal4 = arg1;
+  arg2 = (uint32_t *)*arg2;
+  iVal1 = *(int32_t *)(arg1 + 0x128);
+  uPtr2 = *(uint32_t **)(arg1 + 300);
+  iVal9 = *(int32_t *)(arg1 + 0x14);
+  arg1 = 0;
+  uVal8 = AmmoList_GetEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[(uVal8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal9 + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue9 + 0x1c)])
-              (integerValue9,&parameter1);
+    (*(CodePointer *)(&globalData_00a96ae0)[(uVal8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal9 + 0x1c)])
+              (iVal9,&arg1);
   }
-  integerValue9 = AmmoList_Find(parameter1,*unsignedPointer2);
-  unsignedValue6 = parameter2;
-  *(uint8_t *)(unsignedPointer5 + 8) = 0;
-  if (((integerValue9 == 0) || (*(int32_t *)(integerValue9 + 4) == 0)) && (*(int32_t *)(integerValue4 + 0x1ac) == 0)) {
-    *(uint8_t *)(unsignedPointer5 + 8) = 1;
+  iVal9 = AmmoList_Find(arg1,*uPtr2);
+  uVal6 = arg2;
+  *(uint8_t *)(uPtr5 + 8) = 0;
+  if (((iVal9 == 0) || (*(int32_t *)(iVal9 + 4) == 0)) && (*(int32_t *)(iVal4 + 0x1ac) == 0)) {
+    *(uint8_t *)(uPtr5 + 8) = 1;
   }
   else {
-    switch(*(uint32_t *)(integerValue4 + 0x1ac)) {
+    switch(*(uint32_t *)(iVal4 + 0x1ac)) {
     case 0:
-      HumanPlayer_PlayAnim(parameter2,0x3d,0,0x3ecccccd);
-      *(uint32_t *)(integerValue4 + 0x1ac) = 1;
+      HumanPlayer_PlayAnim(arg2,0x3d,0,0x3ecccccd);
+      *(uint32_t *)(iVal4 + 0x1ac) = 1;
       return;
     case 1:
-      characterValue7 = HumanPlayer_AnimDone(parameter2);
-      if (characterValue7 != '\0') {
-        HumanPlayer_PlayAnim(unsignedValue6,0x3e,0,0);
-        *(uint32_t *)(integerValue4 + 0x1ac) = 2;
+      cVal7 = HumanPlayer_AnimDone(arg2);
+      if (cVal7 != '\0') {
+        HumanPlayer_PlayAnim(uVal6,0x3e,0,0);
+        *(uint32_t *)(iVal4 + 0x1ac) = 2;
         return;
       }
       break;
     case 2:
-      characterValue7 = HumanPlayer_AnimDone(parameter2);
-      if (characterValue7 != '\0') {
-        integerValue3 = *(int32_t *)(integerValue4 + 0x144);
-        integerValue1 = *(int32_t *)(integerValue1 + 0x648);
-        if ((integerValue1 != integerValue3) && (*(int32_t *)(integerValue9 + 4) != 0)) {
-          *(int32_t *)(integerValue9 + 4) = *(int32_t *)(integerValue9 + 4) + -1;
-          *(int32_t *)(integerValue4 + 0x144) = *(int32_t *)(integerValue4 + 0x144) + 1;
-          if (integerValue1 - integerValue3 != 1) {
-            HumanPlayer_PlayAnim(unsignedValue6,0x3e,0,0);
+      cVal7 = HumanPlayer_AnimDone(arg2);
+      if (cVal7 != '\0') {
+        iVal3 = *(int32_t *)(iVal4 + 0x144);
+        iVal1 = *(int32_t *)(iVal1 + 0x648);
+        if ((iVal1 != iVal3) && (*(int32_t *)(iVal9 + 4) != 0)) {
+          *(int32_t *)(iVal9 + 4) = *(int32_t *)(iVal9 + 4) + -1;
+          *(int32_t *)(iVal4 + 0x144) = *(int32_t *)(iVal4 + 0x144) + 1;
+          if (iVal1 - iVal3 != 1) {
+            HumanPlayer_PlayAnim(uVal6,0x3e,0,0);
             return;
           }
         }
-        HumanPlayer_PlayAnim(unsignedValue6,0x3f,0,0);
-        *(uint32_t *)(integerValue4 + 0x1ac) = 3;
+        HumanPlayer_PlayAnim(uVal6,0x3f,0,0);
+        *(uint32_t *)(iVal4 + 0x1ac) = 3;
         return;
       }
       break;
     case 3:
-      characterValue7 = HumanPlayer_AnimDone(parameter2);
-      if (characterValue7 != '\0') {
-        *(uint8_t *)(unsignedPointer5 + 8) = 1;
-        *(uint32_t *)(integerValue4 + 0x1ac) = 0;
+      cVal7 = HumanPlayer_AnimDone(arg2);
+      if (cVal7 != '\0') {
+        *(uint8_t *)(uPtr5 + 8) = 1;
+        *(uint32_t *)(iVal4 + 0x1ac) = 0;
         return;
       }
     }

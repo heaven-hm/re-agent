@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponRecoverRun
  * Module    : human
- * Signature : void HumanPlayer_WeaponRecoverRun(int32_t parameter1,int32_t parameter2)
+ * Signature : void HumanPlayer_WeaponRecoverRun(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "human.h"
 
-void HumanPlayer_WeaponRecoverRun(int32_t parameter1,int32_t parameter2)
+void HumanPlayer_WeaponRecoverRun(int32_t arg1,int32_t arg2)
 {
-  CodePointer *codePointer1;
-  char characterValue2;
+  CodePointer *cPtr1;
+  char cVal2;
 
-  characterValue2 = HumanView_WeaponAtTarget(*(uint32_t *)(parameter2 + 0x4ec));
-  if (characterValue2 != '\0') {
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 1;
-    codePointer1 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 4);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer1;
-    (*codePointer1)(parameter1,parameter2);
+  cVal2 = HumanView_WeaponAtTarget(*(uint32_t *)(arg2 + 0x4ec));
+  if (cVal2 != '\0') {
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 1;
+    cPtr1 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 4);
+    *(CodePointer **)(arg1 + 0x14) = cPtr1;
+    (*cPtr1)(arg1,arg2);
   }
   return;
 }

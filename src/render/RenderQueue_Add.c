@@ -3,7 +3,7 @@
  *
  * Name      : RenderQueue_Add
  * Module    : render
- * Signature : void RenderQueue_Add(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void RenderQueue_Add(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "render.h"
 
-void RenderQueue_Add(int32_t parameter1,uint32_t *parameter2)
+void RenderQueue_Add(int32_t arg1,uint32_t *arg2)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
-  unsignedPointer1 = (uint32_t *)(globalData_00bcabe4 + parameter1 * 0xc);
-  *parameter2 = *(uint32_t *)(globalData_00bcabe4 + parameter1 * 0xc);
-  *unsignedPointer1 = parameter2;
+  uPtr1 = (uint32_t *)(globalData_00bcabe4 + arg1 * 0xc);
+  *arg2 = *(uint32_t *)(globalData_00bcabe4 + arg1 * 0xc);
+  *uPtr1 = arg2;
   return;
 }

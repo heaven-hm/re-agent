@@ -3,7 +3,7 @@
  *
  * Name      : WeaponType_FindByKey
  * Module    : weapon
- * Signature : int32_t WeaponType_FindByKey(uint8_t *parameter1)
+ * Signature : int32_t WeaponType_FindByKey(uint8_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "weapon.h"
 
-int32_t WeaponType_FindByKey(uint8_t *parameter1)
+int32_t WeaponType_FindByKey(uint8_t *arg1)
 {
-  uint8_t byteValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint8_t *bytePointer4;
-  int32_t integerValue5;
-  int32_t integerValue6;
-  uint8_t *bytePointer7;
-  bool byteValue8;
+  uint8_t bVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint8_t *bPtr4;
+  int32_t iVal5;
+  int32_t iVal6;
+  uint8_t *bPtr7;
+  bool bVal8;
 
-  integerValue2 = WeaponType_GetCount();
-  integerValue6 = 0;
-  if (0 < integerValue2) {
+  iVal2 = WeaponType_GetCount();
+  iVal6 = 0;
+  if (0 < iVal2) {
     do {
-      integerValue3 = WeaponType_Get(integerValue6);
-      bytePointer4 = (uint8_t *)(integerValue3 + 0x61c);
-      bytePointer7 = parameter1;
+      iVal3 = WeaponType_Get(iVal6);
+      bPtr4 = (uint8_t *)(iVal3 + 0x61c);
+      bPtr7 = arg1;
       do {
-        byteValue1 = *bytePointer4;
-        byteValue8 = byteValue1 < *bytePointer7;
-        if (byteValue1 != *bytePointer7) {
+        bVal1 = *bPtr4;
+        bVal8 = bVal1 < *bPtr7;
+        if (bVal1 != *bPtr7) {
 label_00413c4f:
-          integerValue5 = (1 - (uint32_t)byteValue8) - (uint32_t)(byteValue8 != 0);
+          iVal5 = (1 - (uint32_t)bVal8) - (uint32_t)(bVal8 != 0);
           goto label_00413c54;
         }
-        if (byteValue1 == 0) break;
-        byteValue1 = bytePointer4[1];
-        byteValue8 = byteValue1 < bytePointer7[1];
-        if (byteValue1 != bytePointer7[1]) goto label_00413c4f;
-        bytePointer4 = bytePointer4 + 2;
-        bytePointer7 = bytePointer7 + 2;
-      } while (byteValue1 != 0);
-      integerValue5 = 0;
+        if (bVal1 == 0) break;
+        bVal1 = bPtr4[1];
+        bVal8 = bVal1 < bPtr7[1];
+        if (bVal1 != bPtr7[1]) goto label_00413c4f;
+        bPtr4 = bPtr4 + 2;
+        bPtr7 = bPtr7 + 2;
+      } while (bVal1 != 0);
+      iVal5 = 0;
 label_00413c54:
-      if (integerValue5 == 0) {
-        return integerValue3;
+      if (iVal5 == 0) {
+        return iVal3;
       }
-      integerValue6 = integerValue6 + 1;
-    } while (integerValue6 < integerValue2);
+      iVal6 = iVal6 + 1;
+    } while (iVal6 < iVal2);
   }
   return 0;
 }

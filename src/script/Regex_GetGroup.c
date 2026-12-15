@@ -3,7 +3,7 @@
  *
  * Name      : Regex_GetGroup
  * Module    : script
- * Signature : uint32_t Regex_GetGroup(uint8_t *parameter1,int32_t parameter2,int32_t parameter3,int32_t parameter4)
+ * Signature : uint32_t Regex_GetGroup(uint8_t *arg1,int32_t arg2,int32_t arg3,int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "script.h"
 
-uint32_t Regex_GetGroup(uint8_t *parameter1,int32_t parameter2,int32_t parameter3,int32_t parameter4)
+uint32_t Regex_GetGroup(uint8_t *arg1,int32_t arg2,int32_t arg3,int32_t arg4)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  if (parameter4 < globalData_009422e4) {
-    if (parameter2 != 0) {
-      integerValue1 = 0;
-      integerValue2 = integerValue1;
-      if (0 < parameter2 + -1) {
+  if (arg4 < globalData_009422e4) {
+    if (arg2 != 0) {
+      iVal1 = 0;
+      iVal2 = iVal1;
+      if (0 < arg2 + -1) {
         do {
-          integerValue2 = integerValue1;
-          if (*(int32_t *)(globalData_009422e0 + 4 + parameter4 * 8) + -1 <= integerValue1) break;
-          integerValue2 = integerValue1 + 1;
-          parameter1[integerValue1] = *(uint8_t *)(*(int32_t *)(globalData_009422e0 + parameter4 * 8) + integerValue1 + parameter3);
-          integerValue1 = integerValue2;
-        } while (integerValue2 < parameter2 + -1);
+          iVal2 = iVal1;
+          if (*(int32_t *)(globalData_009422e0 + 4 + arg4 * 8) + -1 <= iVal1) break;
+          iVal2 = iVal1 + 1;
+          arg1[iVal1] = *(uint8_t *)(*(int32_t *)(globalData_009422e0 + arg4 * 8) + iVal1 + arg3);
+          iVal1 = iVal2;
+        } while (iVal2 < arg2 + -1);
       }
-      parameter1[integerValue2] = 0;
+      arg1[iVal2] = 0;
       return 1;
     }
   }
-  else if (parameter2 != 0) {
-    *parameter1 = 0;
+  else if (arg2 != 0) {
+    *arg1 = 0;
   }
   return 0;
 }

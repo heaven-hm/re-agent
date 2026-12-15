@@ -3,7 +3,7 @@
  *
  * Name      : Script_EvalConst
  * Module    : script
- * Signature : uint32_t Script_EvalConst(uint32_t parameter1)
+ * Signature : uint32_t Script_EvalConst(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "script.h"
 
-uint32_t Script_EvalConst(uint32_t parameter1)
+uint32_t Script_EvalConst(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
   Mem_PushMode(1);
-  unsignedValue1 = Script_EvalExpr(parameter1);
+  uVal1 = Script_EvalExpr(arg1);
   Mem_PopMode();
-  return unsignedValue1;
+  return uVal1;
 }

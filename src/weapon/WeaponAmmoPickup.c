@@ -3,7 +3,7 @@
  *
  * Name      : WeaponAmmoPickup
  * Module    : weapon
- * Signature : void WeaponAmmoPickup(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void WeaponAmmoPickup(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void WeaponAmmoPickup(int32_t parameter1,uint32_t *parameter2)
+void WeaponAmmoPickup(int32_t arg1,uint32_t *arg2)
 {
-  if (*(char *)(parameter1 + 0xcf5) == '\0') {
-    AmmoList_Add(parameter1 + 0x340,*parameter2,parameter2[1]);
+  if (*(char *)(arg1 + 0xcf5) == '\0') {
+    AmmoList_Add(arg1 + 0x340,*arg2,arg2[1]);
     Sound_PlayDefined(string_weaponpickup_1_0053f410,0,0);
   }
   return;

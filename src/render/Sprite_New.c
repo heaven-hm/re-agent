@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_New
  * Module    : render
- * Signature : uint32_t Sprite_New(uint32_t parameter1)
+ * Signature : uint32_t Sprite_New(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "render.h"
 
-uint32_t Sprite_New(uint32_t parameter1)
+uint32_t Sprite_New(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
+  uint32_t uVal1;
+  int32_t iVal2;
 
-  unsignedValue1 = Mem_Alloc(0x18,4);
-  integerValue2 = Sprite_Load(unsignedValue1,parameter1);
-  if (integerValue2 == 0) {
-    Mem_Free(unsignedValue1);
+  uVal1 = Mem_Alloc(0x18,4);
+  iVal2 = Sprite_Load(uVal1,arg1);
+  if (iVal2 == 0) {
+    Mem_Free(uVal1);
     return 0;
   }
-  return unsignedValue1;
+  return uVal1;
 }

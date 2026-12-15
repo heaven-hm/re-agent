@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A9FC1
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A9FC1(uint32_t parameter1)
+ * Signature : uint32_t Unresolved_004A9FC1(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,51 +15,51 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A9FC1(uint32_t parameter1)
+uint32_t Unresolved_004A9FC1(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t localValue_8;
+  uint32_t uVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint32_t local_8;
 
-  unsignedValue1 = parameter1;
+  uVal1 = arg1;
   if (globalData_009361e4 == 0) {
-    if ((int32_t)parameter1 < 0x41) {
-      return parameter1;
+    if ((int32_t)arg1 < 0x41) {
+      return arg1;
     }
-    if ((int32_t)parameter1 < 0x5b) {
-      return parameter1 + 0x20;
+    if ((int32_t)arg1 < 0x5b) {
+      return arg1 + 0x20;
     }
-    return parameter1;
+    return arg1;
   }
-  unsignedValue3 = 1;
-  if ((int32_t)parameter1 < 0x100) {
+  uVal3 = 1;
+  if ((int32_t)arg1 < 0x100) {
     if (globalData_0054427c < 2) {
-      unsignedValue2 = (uint8_t)globalPointer_globalData_00544070[parameter1 * 2] & 1;
+      uVal2 = (uint8_t)globalPointer_globalData_00544070[arg1 * 2] & 1;
     }
     else {
-      unsignedValue2 = Unresolved_004A7F2A(parameter1,1);
+      uVal2 = Unresolved_004A7F2A(arg1,1);
     }
-    if (unsignedValue2 == 0) {
-      return unsignedValue1;
+    if (uVal2 == 0) {
+      return uVal1;
     }
   }
-  if ((globalPointer_globalData_00544070[((int32_t)unsignedValue1 >> 8 & 0xffU) * 2 + 1] & 0x80) == 0) {
-    parameter1 = ((uint32_t)(((uint64_t)((int3)(parameter1 >> 8)) << 8) | ((uint64_t)((char)unsignedValue1) & 0xFFULL))) & 0xffff00ff;
+  if ((globalPointer_globalData_00544070[((int32_t)uVal1 >> 8 & 0xffU) * 2 + 1] & 0x80) == 0) {
+    arg1 = ((uint32_t)(((uint64_t)((int3)(arg1 >> 8)) << 8) | ((uint64_t)((char)uVal1) & 0xFFULL))) & 0xffff00ff;
   }
   else {
-    unsignedValue2 = parameter1 >> 0x10;
-    igi_subpiece16((const void *)&(parameter1), 0) = ((uint16_t)(((uint64_t)((char)unsignedValue1) << 8) | ((uint64_t)((char)(unsignedValue1 >> 8)) & 0xFFULL)));
-    parameter1 = ((uint32_t)(((uint64_t)((int16_t)unsignedValue2) << 16) | ((uint64_t)((uint16_t)parameter1) & 0xFFFFULL))) & 0xff00ffff;
-    unsignedValue3 = 2;
+    uVal2 = arg1 >> 0x10;
+    igi_subpiece16((const void *)&(arg1), 0) = ((uint16_t)(((uint64_t)((char)uVal1) << 8) | ((uint64_t)((char)(uVal1 >> 8)) & 0xFFULL)));
+    arg1 = ((uint32_t)(((uint64_t)((int16_t)uVal2) << 16) | ((uint64_t)((uint16_t)arg1) & 0xFFFFULL))) & 0xff00ffff;
+    uVal3 = 2;
   }
-  integerValue4 = Unresolved_004AD4D3(globalData_009361e4,0x100,&parameter1,unsignedValue3,&localValue_8,3,0,1);
-  if (integerValue4 == 0) {
-    return unsignedValue1;
+  iVal4 = Unresolved_004AD4D3(globalData_009361e4,0x100,&arg1,uVal3,&local_8,3,0,1);
+  if (iVal4 == 0) {
+    return uVal1;
   }
-  if (integerValue4 == 1) {
-    return localValue_8 & 0xff;
+  if (iVal4 == 1) {
+    return local_8 & 0xff;
   }
-  return localValue_8 & 0xffff;
+  return local_8 & 0xffff;
 }

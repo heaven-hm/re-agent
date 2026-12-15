@@ -17,11 +17,11 @@
 
 void __math_exit(void)
 {
-  uint16_t inputRegister;
-  uint16_t unaffectedRegister;
+  uint16_t inFPUStatusWord;
+  uint16_t unaffRetaddr;
 
-  if (((unaffectedRegister == 0x27f) || ((unaffectedRegister & 0x20) == 0)) ||
-     ((inputRegister & 0x20) == 0)) {
+  if (((unaffRetaddr == 0x27f) || ((unaffRetaddr & 0x20) == 0)) ||
+     ((inFPUStatusWord & 0x20) == 0)) {
     return;
   }
   Unresolved_004A9C57();

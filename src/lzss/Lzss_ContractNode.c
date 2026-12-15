@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_ContractNode
  * Module    : lzss
- * Signature : void Lzss_ContractNode(int32_t parameter1,int16_t parameter2,int16_t parameter3)
+ * Signature : void Lzss_ContractNode(int32_t arg1,int16_t arg2,int16_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "lzss.h"
 
-void Lzss_ContractNode(int32_t parameter1,int16_t parameter2,int16_t parameter3)
+void Lzss_ContractNode(int32_t arg1,int16_t arg2,int16_t arg3)
 {
-  int16_t *shortPointer1;
-  int32_t integerValue2;
+  int16_t *sPtr1;
+  int32_t iVal2;
 
-  shortPointer1 = (int16_t *)(parameter1 + parameter2 * 6);
-  *(uint16_t *)(parameter1 + parameter3 * 6) = *(uint16_t *)(parameter1 + parameter2 * 6);
-  integerValue2 = parameter1 + *shortPointer1 * 6;
-  if (*(int16_t *)(parameter1 + 4 + *shortPointer1 * 6) == parameter2) {
-    *(int16_t *)(integerValue2 + 4) = parameter3;
-    *shortPointer1 = 0;
+  sPtr1 = (int16_t *)(arg1 + arg2 * 6);
+  *(uint16_t *)(arg1 + arg3 * 6) = *(uint16_t *)(arg1 + arg2 * 6);
+  iVal2 = arg1 + *sPtr1 * 6;
+  if (*(int16_t *)(arg1 + 4 + *sPtr1 * 6) == arg2) {
+    *(int16_t *)(iVal2 + 4) = arg3;
+    *sPtr1 = 0;
     return;
   }
-  *(int16_t *)(integerValue2 + 2) = parameter3;
-  *shortPointer1 = 0;
+  *(int16_t *)(iVal2 + 2) = arg3;
+  *sPtr1 = 0;
   return;
 }

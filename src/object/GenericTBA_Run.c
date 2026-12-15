@@ -3,7 +3,7 @@
  *
  * Name      : GenericTBA_Run
  * Module    : object
- * Signature : void GenericTBA_Run(int32_t parameter1)
+ * Signature : void GenericTBA_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "object.h"
 
-void GenericTBA_Run(int32_t parameter1)
+void GenericTBA_Run(int32_t arg1)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  long double floatValue3;
-  uint8_t stackUnsignedValue_8;
+  char cVal1;
+  uint32_t uVal2;
+  long double fVal3;
+  uint8_t stackU_8;
 
-  if (*(char *)(parameter1 + 0x238) != '\0') {
-    unsignedValue2 = ExplodeObject_GetType();
-    (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue2 & 0xffff) * 4))(parameter1);
+  if (*(char *)(arg1 + 0x238) != '\0') {
+    uVal2 = ExplodeObject_GetType();
+    (**(CodePointer **)(&globalData_00a970e0 + (uVal2 & 0xffff) * 4))(arg1);
   }
-  if (*(char *)(parameter1 + 400) == '\0') {
-    characterValue1 = VarString_HasExpr(parameter1 + 600);
-    if (characterValue1 != '\0') {
-      floatValue3 = (long double)VarString_EvalReal(parameter1 + 600,parameter1);
-      stackUnsignedValue_8 = (uint8_t)(int64_t)ROUND(floatValue3);
-      *(uint8_t *)(parameter1 + 0x240) = stackUnsignedValue_8;
+  if (*(char *)(arg1 + 400) == '\0') {
+    cVal1 = VarString_HasExpr(arg1 + 600);
+    if (cVal1 != '\0') {
+      fVal3 = (long double)VarString_EvalReal(arg1 + 600,arg1);
+      stackU_8 = (uint8_t)(int64_t)ROUND(fVal3);
+      *(uint8_t *)(arg1 + 0x240) = stackU_8;
     }
   }
   else {
-    *(uint8_t *)(parameter1 + 0x240) = 0;
+    *(uint8_t *)(arg1 + 0x240) = 0;
   }
-  if (*(int32_t *)(parameter1 + 0x23c) + 2 < *(int32_t *)(globalData_00bc2360 + 0x68)) {
-    *(uint8_t *)(parameter1 + 0x239) = 0;
+  if (*(int32_t *)(arg1 + 0x23c) + 2 < *(int32_t *)(globalData_00bc2360 + 0x68)) {
+    *(uint8_t *)(arg1 + 0x239) = 0;
   }
-  *(uint8_t *)(parameter1 + 0x23a) = *(uint8_t *)(parameter1 + 0x239);
-  if (*(int32_t *)(parameter1 + 0x244) + 2 < *(int32_t *)(globalData_00bc2360 + 0x68)) {
-    *(uint8_t *)(parameter1 + 0x242) = 0;
+  *(uint8_t *)(arg1 + 0x23a) = *(uint8_t *)(arg1 + 0x239);
+  if (*(int32_t *)(arg1 + 0x244) + 2 < *(int32_t *)(globalData_00bc2360 + 0x68)) {
+    *(uint8_t *)(arg1 + 0x242) = 0;
   }
   return;
 }

@@ -17,16 +17,16 @@
 
 void PolyList_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
 
-  unsignedValue1 = TaskType_New(string_PolyListDynCubeObj_00543c84,0xb8,globalData_0054875c,0,0);
-  globalData_00543c64 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,4,PolyList_Render);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00543c64) & 0xFFFFULL))),2,PolyList_Delete);
+  uVal1 = TaskType_New(string_PolyListDynCubeObj_00543c84,0xb8,globalData_0054875c,0,0);
+  globalData_00543c64 = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,4,PolyList_Render);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00543c64) & 0xFFFFULL))),2,PolyList_Delete);
   globalData_00c311bc = Primitive_Register(string_PolyListDynCubeObjPrimitive_00543c68);
-  unsignedValue1 = Direct3D_GetRenderMode(globalData_00c311bc,PolyList_Draw);
-  RenderMode_SetMethod(unsignedValue1);
+  uVal1 = Direct3D_GetRenderMode(globalData_00c311bc,PolyList_Draw);
+  RenderMode_SetMethod(uVal1);
   globalData_0072057c = PtrList_Add(globalData_00bcade8,PolyList_SetStagesCB);
   globalData_007205a4 = PtrList_Add(globalData_00bcad7c,Task_Nothing);
   globalData_007205a8 = PtrList_Add(globalData_00bcadac,PolyList_SetLightsCB);

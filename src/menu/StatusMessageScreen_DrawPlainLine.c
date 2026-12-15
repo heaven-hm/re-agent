@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_DrawPlainLine
  * Module    : menu
- * Signature : void StatusMessageScreen_DrawPlainLine(int32_t parameter1,int32_t parameter2,uint32_t parameter3,float parameter4)
+ * Signature : void StatusMessageScreen_DrawPlainLine(int32_t arg1,int32_t arg2,uint32_t arg3,float arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "menu.h"
 
-void StatusMessageScreen_DrawPlainLine(int32_t parameter1,int32_t parameter2,uint32_t parameter3,float parameter4)
+void StatusMessageScreen_DrawPlainLine(int32_t arg1,int32_t arg2,uint32_t arg3,float arg4)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  int32_t integerValue3;
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  int32_t iVal3;
 
-  integerValue3 = 3;
-  pointerValue2 = (int32_t *)(parameter1 + 0x30 + parameter2 * 0x102c);
+  iVal3 = 3;
+  ptrVal2 = (int32_t *)(arg1 + 0x30 + arg2 * 0x102c);
   do {
-    *(uint32_t *)(*pointerValue2 + 4) = parameter3;
-    *(float *)(*pointerValue2 + 8) = parameter4;
-    Text_DrawAlt(*pointerValue2);
-    integerValue1 = Text_GetHeight(*pointerValue2);
-    pointerValue2 = pointerValue2 + 1;
-    integerValue3 = integerValue3 + -1;
-    parameter4 = (float)integerValue1 + parameter4;
-  } while (integerValue3 != 0);
+    *(uint32_t *)(*ptrVal2 + 4) = arg3;
+    *(float *)(*ptrVal2 + 8) = arg4;
+    Text_DrawAlt(*ptrVal2);
+    iVal1 = Text_GetHeight(*ptrVal2);
+    ptrVal2 = ptrVal2 + 1;
+    iVal3 = iVal3 + -1;
+    arg4 = (float)iVal1 + arg4;
+  } while (iVal3 != 0);
   return;
 }

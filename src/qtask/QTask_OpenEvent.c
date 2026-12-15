@@ -17,16 +17,16 @@
 
 void QTask_OpenEvent(void)
 {
-  CodePointer *codePointer1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
+  CodePointer *cPtr1;
+  int32_t iVal2;
+  uint32_t uVal3;
 
-  integerValue2 = Unresolved_004A5000(&globalData_0054f8e0,0);
-  if (integerValue2 == 0) {
-    integerValue2 = Flow_Get();
-    codePointer1 = *(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c) * 4);
-    unsignedValue3 = Flow_Get();
-    (*codePointer1)(unsignedValue3);
+  iVal2 = Unresolved_004A5000(&globalData_0054f8e0,0);
+  if (iVal2 == 0) {
+    iVal2 = Flow_Get();
+    cPtr1 = *(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c) * 4);
+    uVal3 = Flow_Get();
+    (*cPtr1)(uVal3);
     return;
   }
   AppMain_SetRunning(0);

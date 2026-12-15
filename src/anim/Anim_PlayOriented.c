@@ -3,7 +3,7 @@
  *
  * Name      : Anim_PlayOriented
  * Module    : anim
- * Signature : void Anim_PlayOriented(uint32_t *parameter1,int32_t parameter2,uint32_t parameter3,uint32_t parameter4, int32_t parameter5,uint32_t parameter6,float parameter7)
+ * Signature : void Anim_PlayOriented(uint32_t *arg1,int32_t arg2,uint32_t arg3,uint32_t arg4, int32_t arg5,uint32_t arg6,float arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "anim.h"
 
-void Anim_PlayOriented(uint32_t *parameter1,int32_t parameter2,uint32_t parameter3,uint32_t parameter4, int32_t parameter5,uint32_t parameter6,float parameter7)
+void Anim_PlayOriented(uint32_t *arg1,int32_t arg2,uint32_t arg3,uint32_t arg4, int32_t arg5,uint32_t arg6,float arg7)
 {
-  int32_t integerValue1;
-  float floatValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
+  int32_t iVal1;
+  float fVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
 
-  floatValue2 = (parameter7 * 4800.0) / globalData_00a54658;
-  integerValue1 = parameter1[2] + parameter2 * 0x84;
-  if (parameter5 < 0) {
-    unsignedValue3 = BoneObj_NewParentSource(integerValue1);
+  fVal2 = (arg7 * 4800.0) / globalData_00a54658;
+  iVal1 = arg1[2] + arg2 * 0x84;
+  if (arg5 < 0) {
+    uVal3 = BoneObj_NewParentSource(iVal1);
   }
   else {
-    unsignedValue3 = BoneObj_NewAnimSource(*parameter1,parameter2,parameter5,parameter6);
+    uVal3 = BoneObj_NewAnimSource(*arg1,arg2,arg5,arg6);
   }
-  unsignedValue4 = BoneObj_NewOrientationSource(parameter2,parameter3,parameter4);
-  unsignedValue3 = BoneObj_NewBlendNode(1,unsignedValue4,1,unsignedValue3,0,0,0,0,0,0);
-  BoneObj_BlendTo(integerValue1,unsignedValue3,floatValue2,0);
-  *(uint32_t *)(integerValue1 + 4) = *(uint32_t *)(integerValue1 + 4) | 0x20000;
+  uVal4 = BoneObj_NewOrientationSource(arg2,arg3,arg4);
+  uVal3 = BoneObj_NewBlendNode(1,uVal4,1,uVal3,0,0,0,0,0,0);
+  BoneObj_BlendTo(iVal1,uVal3,fVal2,0);
+  *(uint32_t *)(iVal1 + 4) = *(uint32_t *)(iVal1 + 4) | 0x20000;
   return;
 }

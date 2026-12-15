@@ -3,7 +3,7 @@
  *
  * Name      : QTask_RemoveEventCallback
  * Module    : qtask
- * Signature : void QTask_RemoveEventCallback(uint16_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void QTask_RemoveEventCallback(uint16_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "qtask.h"
 
-void QTask_RemoveEventCallback(uint16_t parameter1,uint32_t parameter2,uint32_t parameter3)
+void QTask_RemoveEventCallback(uint16_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint16_t *unsignedPointer3;
-  bool byteValue4;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint16_t *uPtr3;
+  bool bVal4;
 
   globalData_00567c6c = globalData_00567c6c + 1;
   globalData_00536148 = globalData_00536148 + 1;
-  integerValue2 = (parameter2 & 0xff) * 0x180;
-  integerValue1 = (uint32_t)parameter1 + integerValue2;
-  byteValue4 = globalData_00567c6c == 1;
-  (&globalData_00a96ae0)[integerValue1] = parameter3;
-  (&globalData_0054ff34)[integerValue1] = byteValue4;
-  integerValue1 = 0;
-  unsignedPointer3 = &globalData_00af5ee8;
+  iVal2 = (arg2 & 0xff) * 0x180;
+  iVal1 = (uint32_t)arg1 + iVal2;
+  bVal4 = globalData_00567c6c == 1;
+  (&globalData_00a96ae0)[iVal1] = arg3;
+  (&globalData_0054ff34)[iVal1] = bVal4;
+  iVal1 = 0;
+  uPtr3 = &globalData_00af5ee8;
   do {
-    if (((*(char *)((int32_t)unsignedPointer3 + 0x1d) != '\0') && (*unsignedPointer3 == parameter1)) &&
-       ((&globalData_0054ff34)[integerValue1 + integerValue2] == '\0')) {
-      QTask_RemoveEventCallback(integerValue1,parameter2,parameter3);
+    if (((*(char *)((int32_t)uPtr3 + 0x1d) != '\0') && (*uPtr3 == arg1)) &&
+       ((&globalData_0054ff34)[iVal1 + iVal2] == '\0')) {
+      QTask_RemoveEventCallback(iVal1,arg2,arg3);
     }
-    unsignedPointer3 = unsignedPointer3 + 0x18;
-    integerValue1 = integerValue1 + 1;
-  } while ((int32_t)unsignedPointer3 < 0xafa6e8);
+    uPtr3 = uPtr3 + 0x18;
+    iVal1 = iVal1 + 1;
+  } while ((int32_t)uPtr3 < 0xafa6e8);
   TaskType_UpdateMasks();
   globalData_00567c6c = globalData_00567c6c + -1;
   return;

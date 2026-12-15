@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Play
  * Module    : sound
- * Signature : void ConditionalSound_Play(int32_t parameter1)
+ * Signature : void ConditionalSound_Play(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "sound.h"
 
-void ConditionalSound_Play(int32_t parameter1)
+void ConditionalSound_Play(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
+  uint32_t uVal1;
+  int32_t iVal2;
 
-  ConditionalSound_Stop(parameter1);
-  if (*(char *)(parameter1 + 0xa8) != '\0') {
-    unsignedValue1 = Sound_HashBucket(parameter1 + 0x70);
-    *(uint32_t *)(parameter1 + 0xb8) = unsignedValue1;
-    unsignedValue1 = Sound_HashName(parameter1 + 0x70);
-    *(uint32_t *)(parameter1 + 0xbc) = unsignedValue1;
-    *(uint32_t *)(parameter1 + 0xc0) = 0;
-    *(uint32_t *)(parameter1 + 0xc4) = 0;
-    SoundParams_Init(parameter1 + 200);
-    SoundHandle_Play((uint32_t *)(parameter1 + 0xb8));
-    *(uint8_t *)(parameter1 + 0x124) = 1;
-    *(uint8_t *)(parameter1 + 0xb2) = 1;
+  ConditionalSound_Stop(arg1);
+  if (*(char *)(arg1 + 0xa8) != '\0') {
+    uVal1 = Sound_HashBucket(arg1 + 0x70);
+    *(uint32_t *)(arg1 + 0xb8) = uVal1;
+    uVal1 = Sound_HashName(arg1 + 0x70);
+    *(uint32_t *)(arg1 + 0xbc) = uVal1;
+    *(uint32_t *)(arg1 + 0xc0) = 0;
+    *(uint32_t *)(arg1 + 0xc4) = 0;
+    SoundParams_Init(arg1 + 200);
+    SoundHandle_Play((uint32_t *)(arg1 + 0xb8));
+    *(uint8_t *)(arg1 + 0x124) = 1;
+    *(uint8_t *)(arg1 + 0xb2) = 1;
     return;
   }
-  integerValue2 = Sound_Play(parameter1,parameter1 + 0x70);
-  if (integerValue2 != 0) {
-    unsignedValue1 = TaskRef_Add(integerValue2);
-    *(uint32_t *)(parameter1 + 0x120) = unsignedValue1;
-    if (*(char *)(parameter1 + 0xb3) != '\0') {
-      Sound_SetGlobal(integerValue2,1);
-      *(uint8_t *)(parameter1 + 0x124) = 1;
-      *(uint8_t *)(parameter1 + 0xb2) = 1;
+  iVal2 = Sound_Play(arg1,arg1 + 0x70);
+  if (iVal2 != 0) {
+    uVal1 = TaskRef_Add(iVal2);
+    *(uint32_t *)(arg1 + 0x120) = uVal1;
+    if (*(char *)(arg1 + 0xb3) != '\0') {
+      Sound_SetGlobal(iVal2,1);
+      *(uint8_t *)(arg1 + 0x124) = 1;
+      *(uint8_t *)(arg1 + 0xb2) = 1;
       return;
     }
-    Sound_SetPos(integerValue2,parameter1 + 0x90);
-    *(uint8_t *)(parameter1 + 0x124) = 1;
-    *(uint8_t *)(parameter1 + 0xb2) = 1;
+    Sound_SetPos(iVal2,arg1 + 0x90);
+    *(uint8_t *)(arg1 + 0x124) = 1;
+    *(uint8_t *)(arg1 + 0xb2) = 1;
   }
   return;
 }

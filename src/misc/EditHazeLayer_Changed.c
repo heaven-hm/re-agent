@@ -3,7 +3,7 @@
  *
  * Name      : EditHazeLayer_Changed
  * Module    : misc
- * Signature : void EditHazeLayer_Changed(int32_t parameter1)
+ * Signature : void EditHazeLayer_Changed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,54 +15,54 @@
  */
 #include "misc.h"
 
-void EditHazeLayer_Changed(int32_t parameter1)
+void EditHazeLayer_Changed(int32_t arg1)
 {
-  double *doublePointer1;
-  double doubleValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  uint32_t unsignedValue7;
-  uint32_t unsignedValue8;
-  uint32_t *unsignedPointer9;
-  double *doublePointer10;
-  uint32_t localValue_38;
-  double localValue_20;
-  double localValue_18;
-  double localValue_10;
+  double *dPtr1;
+  double dVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  uint32_t uVal7;
+  uint32_t uVal8;
+  uint32_t *uPtr9;
+  double *dPtr10;
+  uint32_t local_38;
+  double local_20;
+  double local_18;
+  double local_10;
 
-  integerValue3 = 0x40000000 >> ((uint8_t)*(uint32_t *)(parameter1 + 0x70) & 0x1f);
-  unsignedPointer9 = (uint32_t *)(parameter1 + 0x28);
-  doublePointer10 = &localValue_20;
-  for (integerValue6 = 6; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-    *(uint32_t *)doublePointer10 = *unsignedPointer9;
-    unsignedPointer9 = unsignedPointer9 + 1;
-    doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
+  iVal3 = 0x40000000 >> ((uint8_t)*(uint32_t *)(arg1 + 0x70) & 0x1f);
+  uPtr9 = (uint32_t *)(arg1 + 0x28);
+  dPtr10 = &local_20;
+  for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
+    *(uint32_t *)dPtr10 = *uPtr9;
+    uPtr9 = uPtr9 + 1;
+    dPtr10 = (double *)((int32_t)dPtr10 + 4);
   }
-  localValue_38 = (uint32_t)(int64_t)ROUND(localValue_20);
-  unsignedValue4 = integerValue3 * -2;
-  unsignedValue7 = localValue_38 & unsignedValue4;
-  doublePointer10 = (double *)(parameter1 + 0x40);
-  *doublePointer10 = (double)(int32_t)unsignedValue7;
-  localValue_38 = (uint32_t)(int64_t)ROUND(localValue_18);
-  unsignedValue8 = localValue_38 & unsignedValue4;
-  *(double *)(parameter1 + 0x48) = (double)(int32_t)unsignedValue8;
-  localValue_38 = (uint32_t)(int64_t)ROUND(localValue_10);
-  doublePointer1 = (double *)(parameter1 + 0x58);
-  *(double *)(parameter1 + 0x50) = (double)(int32_t)(localValue_38 & unsignedValue4);
-  doubleValue2 = (double)(integerValue3 * 2);
-  *doublePointer1 = doubleValue2 + (double)(int32_t)unsignedValue7;
-  *(double *)(parameter1 + 0x60) = doubleValue2 + (double)(int32_t)unsignedValue8;
-  *(double *)(parameter1 + 0x68) = doubleValue2 + (double)(int32_t)(localValue_38 & unsignedValue4);
-  doubleValue2 = *(double *)(parameter1 + 0x80) + *(double *)(parameter1 + 0x38);
-  if (*(int32_t *)(parameter1 + 0x20) == 0) {
-    unsignedValue5 = HazeLayer_New(doublePointer10,doublePointer1,0,*(uint32_t *)(parameter1 + 0x74),
-                          *(double *)(parameter1 + 0x78) + *(double *)(parameter1 + 0x38),doubleValue2);
-    *(uint32_t *)(parameter1 + 0x20) = unsignedValue5;
+  local_38 = (uint32_t)(int64_t)ROUND(local_20);
+  uVal4 = iVal3 * -2;
+  uVal7 = local_38 & uVal4;
+  dPtr10 = (double *)(arg1 + 0x40);
+  *dPtr10 = (double)(int32_t)uVal7;
+  local_38 = (uint32_t)(int64_t)ROUND(local_18);
+  uVal8 = local_38 & uVal4;
+  *(double *)(arg1 + 0x48) = (double)(int32_t)uVal8;
+  local_38 = (uint32_t)(int64_t)ROUND(local_10);
+  dPtr1 = (double *)(arg1 + 0x58);
+  *(double *)(arg1 + 0x50) = (double)(int32_t)(local_38 & uVal4);
+  dVal2 = (double)(iVal3 * 2);
+  *dPtr1 = dVal2 + (double)(int32_t)uVal7;
+  *(double *)(arg1 + 0x60) = dVal2 + (double)(int32_t)uVal8;
+  *(double *)(arg1 + 0x68) = dVal2 + (double)(int32_t)(local_38 & uVal4);
+  dVal2 = *(double *)(arg1 + 0x80) + *(double *)(arg1 + 0x38);
+  if (*(int32_t *)(arg1 + 0x20) == 0) {
+    uVal5 = HazeLayer_New(dPtr10,dPtr1,0,*(uint32_t *)(arg1 + 0x74),
+                          *(double *)(arg1 + 0x78) + *(double *)(arg1 + 0x38),dVal2);
+    *(uint32_t *)(arg1 + 0x20) = uVal5;
     return;
   }
-  HazeLayer_Set(*(int32_t *)(parameter1 + 0x20),doublePointer10,doublePointer1,0,*(uint32_t *)(parameter1 + 0x74),
-                *(double *)(parameter1 + 0x78) + *(double *)(parameter1 + 0x38),doubleValue2);
+  HazeLayer_Set(*(int32_t *)(arg1 + 0x20),dPtr10,dPtr1,0,*(uint32_t *)(arg1 + 0x74),
+                *(double *)(arg1 + 0x78) + *(double *)(arg1 + 0x38),dVal2);
   return;
 }

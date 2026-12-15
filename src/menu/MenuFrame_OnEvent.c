@@ -3,7 +3,7 @@
  *
  * Name      : MenuFrame_OnEvent
  * Module    : menu
- * Signature : void MenuFrame_OnEvent(int32_t parameter1,uint32_t parameter2)
+ * Signature : void MenuFrame_OnEvent(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "menu.h"
 
-void MenuFrame_OnEvent(int32_t parameter1,uint32_t parameter2)
+void MenuFrame_OnEvent(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  uint32_t *unsignedPointer5;
-  uint8_t stackArray_40 [64];
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  uint32_t *uPtr5;
+  uint8_t stackArr_40 [64];
 
-  if (*(int32_t *)(parameter1 + 0x44) != 0) {
-    integerValue1 = 0;
-    unsignedPointer5 = (uint32_t *)(parameter1 + 0x94);
+  if (*(int32_t *)(arg1 + 0x44) != 0) {
+    iVal1 = 0;
+    uPtr5 = (uint32_t *)(arg1 + 0x94);
     do {
-      integerValue1 = integerValue1 + 1;
-      Game_DataSymbolLoad(stackArray_40,string_s_d_spr_0053b848,parameter1 + 0x54,integerValue1);
-      unsignedValue2 = MenuManager_FindSprite(*(uint32_t *)(parameter1 + 0x44),stackArray_40);
-      *unsignedPointer5 = unsignedValue2;
-      unsignedPointer5 = unsignedPointer5 + 1;
-    } while (integerValue1 < 8);
+      iVal1 = iVal1 + 1;
+      Game_DataSymbolLoad(stackArr_40,string_s_d_spr_0053b848,arg1 + 0x54,iVal1);
+      uVal2 = MenuManager_FindSprite(*(uint32_t *)(arg1 + 0x44),stackArr_40);
+      *uPtr5 = uVal2;
+      uPtr5 = uPtr5 + 1;
+    } while (iVal1 < 8);
   }
-  unsignedValue3 = Param_GetChangedEvent();
-  unsignedValue4 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (unsignedValue4 & 0xffff)])(parameter1,parameter2);
+  uVal3 = Param_GetChangedEvent();
+  uVal4 = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uVal4 & 0xffff)])(arg1,arg2);
   return;
 }

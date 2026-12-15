@@ -17,7 +17,7 @@
 
 bool Unresolved_004A5E25(void)
 {
-  int32_t unaffectedRegister;
+  int32_t unaffEBP;
 
-  return *(int32_t *)**(uint32_t **)(unaffectedRegister + -0x14) == -0x3ffffffb;
+  return *(int32_t *)**(uint32_t **)(unaffEBP + -0x14) == -0x3ffffffb;
 }

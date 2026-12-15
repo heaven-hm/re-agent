@@ -3,7 +3,7 @@
  *
  * Name      : Human_SetYaw
  * Module    : human
- * Signature : void Human_SetYaw(int32_t parameter1,uint32_t parameter2)
+ * Signature : void Human_SetYaw(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void Human_SetYaw(int32_t parameter1,uint32_t parameter2)
+void Human_SetYaw(int32_t arg1,uint32_t arg2)
 {
-  *(uint32_t *)(parameter1 + 0x50c) = parameter2;
-  *(uint32_t *)(parameter1 + 0x508) = parameter2;
-  Matrix_SetRotZ(parameter1 + 0x78,parameter2);
-  BoneObj_Update(parameter1 + 0x78,parameter1 + 0x68);
+  *(uint32_t *)(arg1 + 0x50c) = arg2;
+  *(uint32_t *)(arg1 + 0x508) = arg2;
+  Matrix_SetRotZ(arg1 + 0x78,arg2);
+  BoneObj_Update(arg1 + 0x78,arg1 + 0x68);
   return;
 }

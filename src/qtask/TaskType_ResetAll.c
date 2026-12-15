@@ -17,13 +17,13 @@
 
 void TaskType_ResetAll(void)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
-  unsignedPointer1 = &globalData_00af5ee0;
+  uPtr1 = &globalData_00af5ee0;
   do {
-    *(uint8_t *)((int32_t)unsignedPointer1 + 0x25) = 0;
-    *unsignedPointer1 = 0;
-    unsignedPointer1 = unsignedPointer1 + 0xc;
-  } while ((int32_t)unsignedPointer1 < 0xafa6e0);
+    *(uint8_t *)((int32_t)uPtr1 + 0x25) = 0;
+    *uPtr1 = 0;
+    uPtr1 = uPtr1 + 0xc;
+  } while ((int32_t)uPtr1 < 0xafa6e0);
   return;
 }

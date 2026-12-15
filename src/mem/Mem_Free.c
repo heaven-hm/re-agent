@@ -3,7 +3,7 @@
  *
  * Name      : Mem_Free
  * Module    : mem
- * Signature : void Mem_Free(int32_t parameter1)
+ * Signature : void Mem_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "mem.h"
 
-void Mem_Free(int32_t parameter1)
+void Mem_Free(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
   globalData_00942300 = globalData_00942300 + -1;
-  unsignedValue1 = *(uint32_t *)(parameter1 - 4U & 0xfffffffc);
-  List_Remove(unsignedValue1);
-  crt_free(unsignedValue1);
+  uVal1 = *(uint32_t *)(arg1 - 4U & 0xfffffffc);
+  List_Remove(uVal1);
+  crt_free(uVal1);
   return;
 }

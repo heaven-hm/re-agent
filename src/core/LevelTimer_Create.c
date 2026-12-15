@@ -3,7 +3,7 @@
  *
  * Name      : LevelTimer_Create
  * Module    : core
- * Signature : void LevelTimer_Create(int32_t parameter1)
+ * Signature : void LevelTimer_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "core.h"
 
-void LevelTimer_Create(int32_t parameter1)
+void LevelTimer_Create(int32_t arg1)
 {
-  VarString_Init(parameter1 + 0x6c);
-  VarString_Init(parameter1 + 0xbc);
-  *(uint32_t *)(parameter1 + 0x20) = 0;
-  *(uint32_t *)(parameter1 + 0x28) = 0;
-  *(uint32_t *)(parameter1 + 0x30) = 0;
-  *(uint32_t *)(parameter1 + 0x24) = 0;
-  *(uint32_t *)(parameter1 + 0x2c) = 0;
-  *(uint32_t *)(parameter1 + 0x34) = 0;
-  *(uint32_t *)(parameter1 + 0x38) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x3c) = 0;
-  *(uint32_t *)(parameter1 + 0x40) = 0;
-  *(uint32_t *)(parameter1 + 0x44) = 0;
-  *(uint32_t *)(parameter1 + 0x48) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x4c) = 0;
-  *(uint32_t *)(parameter1 + 0x50) = 0;
-  *(uint32_t *)(parameter1 + 0x54) = 0;
-  *(uint32_t *)(parameter1 + 0x58) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x5c) = 0;
-  *(uint8_t *)(parameter1 + 0x68) = 0;
-  *(uint8_t *)(parameter1 + 0x60) = 1;
-  *(uint32_t *)(parameter1 + 100) = 0;
+  VarString_Init(arg1 + 0x6c);
+  VarString_Init(arg1 + 0xbc);
+  *(uint32_t *)(arg1 + 0x20) = 0;
+  *(uint32_t *)(arg1 + 0x28) = 0;
+  *(uint32_t *)(arg1 + 0x30) = 0;
+  *(uint32_t *)(arg1 + 0x24) = 0;
+  *(uint32_t *)(arg1 + 0x2c) = 0;
+  *(uint32_t *)(arg1 + 0x34) = 0;
+  *(uint32_t *)(arg1 + 0x38) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x3c) = 0;
+  *(uint32_t *)(arg1 + 0x40) = 0;
+  *(uint32_t *)(arg1 + 0x44) = 0;
+  *(uint32_t *)(arg1 + 0x48) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x4c) = 0;
+  *(uint32_t *)(arg1 + 0x50) = 0;
+  *(uint32_t *)(arg1 + 0x54) = 0;
+  *(uint32_t *)(arg1 + 0x58) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x5c) = 0;
+  *(uint8_t *)(arg1 + 0x68) = 0;
+  *(uint8_t *)(arg1 + 0x60) = 1;
+  *(uint32_t *)(arg1 + 100) = 0;
   return;
 }

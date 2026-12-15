@@ -3,7 +3,7 @@
  *
  * Name      : SoundList_Remove
  * Module    : sound
- * Signature : void SoundList_Remove(uint32_t parameter1,uint32_t parameter2)
+ * Signature : void SoundList_Remove(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "sound.h"
 
-void SoundList_Remove(uint32_t parameter1,uint32_t parameter2)
+void SoundList_Remove(uint32_t arg1,uint32_t arg2)
 {
-  List_Remove(parameter2);
+  List_Remove(arg2);
   return;
 }

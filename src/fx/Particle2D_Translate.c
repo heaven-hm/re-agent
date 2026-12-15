@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Translate
  * Module    : fx
- * Signature : void Particle2D_Translate(int32_t parameter1,double *parameter2)
+ * Signature : void Particle2D_Translate(int32_t arg1,double *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "fx.h"
 
-void Particle2D_Translate(int32_t parameter1,double *parameter2)
+void Particle2D_Translate(int32_t arg1,double *arg2)
 {
-  double *doublePointer1;
-  int32_t integerValue2;
+  double *dPtr1;
+  int32_t iVal2;
 
-  integerValue2 = 0;
-  if (0 < *(int32_t *)(parameter1 + 0xf0)) {
+  iVal2 = 0;
+  if (0 < *(int32_t *)(arg1 + 0xf0)) {
     do {
-      integerValue2 = integerValue2 + 1;
-      doublePointer1 = *(double **)(*(int32_t *)(parameter1 + 0x6c) + -4 + integerValue2 * 4);
-      *doublePointer1 = *doublePointer1 + *parameter2;
-      doublePointer1[1] = parameter2[1] + doublePointer1[1];
-      doublePointer1[2] = doublePointer1[2] + parameter2[2];
-    } while (integerValue2 < *(int32_t *)(parameter1 + 0xf0));
+      iVal2 = iVal2 + 1;
+      dPtr1 = *(double **)(*(int32_t *)(arg1 + 0x6c) + -4 + iVal2 * 4);
+      *dPtr1 = *dPtr1 + *arg2;
+      dPtr1[1] = arg2[1] + dPtr1[1];
+      dPtr1[2] = dPtr1[2] + arg2[2];
+    } while (iVal2 < *(int32_t *)(arg1 + 0xf0));
   }
   return;
 }

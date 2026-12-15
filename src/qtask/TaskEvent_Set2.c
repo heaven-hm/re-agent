@@ -3,7 +3,7 @@
  *
  * Name      : TaskEvent_Set2
  * Module    : qtask
- * Signature : void TaskEvent_Set2(uint16_t parameter1,int32_t parameter2)
+ * Signature : void TaskEvent_Set2(uint16_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "qtask.h"
 
-void TaskEvent_Set2(uint16_t parameter1,int32_t parameter2)
+void TaskEvent_Set2(uint16_t arg1,int32_t arg2)
 {
-  parameter2 = parameter2 * 6;
-  (&globalData_0054f932)[parameter2] = 1;
-  *(uint16_t *)(&globalData_0054f930 + parameter2) = parameter1;
-  (&globalData_0054f933)[parameter2] = 0;
+  arg2 = arg2 * 6;
+  (&globalData_0054f932)[arg2] = 1;
+  *(uint16_t *)(&globalData_0054f930 + arg2) = arg1;
+  (&globalData_0054f933)[arg2] = 0;
   return;
 }

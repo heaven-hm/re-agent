@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_MakeMatrix
  * Module    : d3d
- * Signature : void Direct3D_MakeMatrix(uint32_t *parameter1,uint32_t *parameter2,uint32_t *parameter3)
+ * Signature : void Direct3D_MakeMatrix(uint32_t *arg1,uint32_t *arg2,uint32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "d3d.h"
 
-void Direct3D_MakeMatrix(uint32_t *parameter1,uint32_t *parameter2,uint32_t *parameter3)
+void Direct3D_MakeMatrix(uint32_t *arg1,uint32_t *arg2,uint32_t *arg3)
 {
-  *parameter1 = *parameter2;
-  parameter1[1] = parameter2[3];
-  parameter1[2] = parameter2[6];
-  parameter1[3] = 0;
-  parameter1[4] = parameter2[1];
-  parameter1[5] = parameter2[4];
-  parameter1[6] = parameter2[7];
-  parameter1[7] = 0;
-  parameter1[8] = parameter2[2];
-  parameter1[9] = parameter2[5];
-  parameter1[10] = parameter2[8];
-  parameter1[0xb] = 0;
-  if (parameter3 == (uint32_t *)0x0) {
-    parameter1[0xc] = 0;
-    parameter1[0xd] = 0;
-    parameter1[0xe] = 0;
-    parameter1[0xf] = 0x3f800000;
+  *arg1 = *arg2;
+  arg1[1] = arg2[3];
+  arg1[2] = arg2[6];
+  arg1[3] = 0;
+  arg1[4] = arg2[1];
+  arg1[5] = arg2[4];
+  arg1[6] = arg2[7];
+  arg1[7] = 0;
+  arg1[8] = arg2[2];
+  arg1[9] = arg2[5];
+  arg1[10] = arg2[8];
+  arg1[0xb] = 0;
+  if (arg3 == (uint32_t *)0x0) {
+    arg1[0xc] = 0;
+    arg1[0xd] = 0;
+    arg1[0xe] = 0;
+    arg1[0xf] = 0x3f800000;
     return;
   }
-  parameter1[0xc] = *parameter3;
-  parameter1[0xd] = parameter3[1];
-  parameter1[0xe] = parameter3[2];
-  parameter1[0xf] = 0x3f800000;
+  arg1[0xc] = *arg3;
+  arg1[0xd] = arg3[1];
+  arg1[0xe] = arg3[2];
+  arg1[0xf] = 0x3f800000;
   return;
 }

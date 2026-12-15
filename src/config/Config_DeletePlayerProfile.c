@@ -3,7 +3,7 @@
  *
  * Name      : Config_DeletePlayerProfile
  * Module    : config
- * Signature : void Config_DeletePlayerProfile(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void Config_DeletePlayerProfile(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "config.h"
 
-void Config_DeletePlayerProfile(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void Config_DeletePlayerProfile(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t *unsignedPointer4;
-  uint8_t **unsignedPointerPointer5;
-  uint32_t *unsignedPointer6;
-  uint8_t *stackArrayOfPointers_18 [6];
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t *uPtr4;
+  uint8_t **uPtrPtr5;
+  uint32_t *uPtr6;
+  uint8_t *stackPtrArr_18 [6];
 
-  integerValue1 = Script_GetArgInt(parameter3,0);
-  if (globalData_00bc2380 <= integerValue1) {
-    stackArrayOfPointers_18[0] = (uint8_t *)0x0;
-    stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-    stackArrayOfPointers_18[3] = (uint8_t *)0x0;
-    stackArrayOfPointers_18[4] = &globalData_00567c74;
-    unsignedPointerPointer5 = stackArrayOfPointers_18;
-    for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-      *parameter1 = *unsignedPointerPointer5;
-      unsignedPointerPointer5 = unsignedPointerPointer5 + 1;
-      parameter1 = parameter1 + 1;
+  iVal1 = Script_GetArgInt(arg3,0);
+  if (globalData_00bc2380 <= iVal1) {
+    stackPtrArr_18[0] = (uint8_t *)0x0;
+    stackPtrArr_18[2] = (uint8_t *)0x0;
+    stackPtrArr_18[3] = (uint8_t *)0x0;
+    stackPtrArr_18[4] = &globalData_00567c74;
+    uPtrPtr5 = stackPtrArr_18;
+    for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+      *arg1 = *uPtrPtr5;
+      uPtrPtr5 = uPtrPtr5 + 1;
+      arg1 = arg1 + 1;
     }
     return;
   }
-  if (integerValue1 <= globalData_00bc2384) {
+  if (iVal1 <= globalData_00bc2384) {
     globalData_00bc2384 = globalData_00bc2384 + -1;
   }
-  integerValue1 = integerValue1 + 1;
-  if (integerValue1 < globalData_00bc2380) {
-    unsignedPointer3 = (uint32_t *)(&globalData_00bc2388 + integerValue1 * 0x564);
+  iVal1 = iVal1 + 1;
+  if (iVal1 < globalData_00bc2380) {
+    uPtr3 = (uint32_t *)(&globalData_00bc2388 + iVal1 * 0x564);
     do {
-      integerValue1 = integerValue1 + 1;
-      unsignedPointer4 = unsignedPointer3;
-      unsignedPointer6 = unsignedPointer3 + -0x159;
-      for (integerValue2 = 0x159; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-        *unsignedPointer6 = *unsignedPointer4;
-        unsignedPointer4 = unsignedPointer4 + 1;
-        unsignedPointer6 = unsignedPointer6 + 1;
+      iVal1 = iVal1 + 1;
+      uPtr4 = uPtr3;
+      uPtr6 = uPtr3 + -0x159;
+      for (iVal2 = 0x159; iVal2 != 0; iVal2 = iVal2 + -1) {
+        *uPtr6 = *uPtr4;
+        uPtr4 = uPtr4 + 1;
+        uPtr6 = uPtr6 + 1;
       }
-      unsignedPointer3 = unsignedPointer3 + 0x159;
-    } while (integerValue1 < globalData_00bc2380);
+      uPtr3 = uPtr3 + 0x159;
+    } while (iVal1 < globalData_00bc2380);
   }
   globalData_00bc2380 = globalData_00bc2380 + -1;
-  stackArrayOfPointers_18[0] = (uint8_t *)0x1;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x3ff00000;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer5 = stackArrayOfPointers_18;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter1 = *unsignedPointerPointer5;
-    unsignedPointerPointer5 = unsignedPointerPointer5 + 1;
-    parameter1 = parameter1 + 1;
+  stackPtrArr_18[0] = (uint8_t *)0x1;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x3ff00000;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr5 = stackPtrArr_18;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg1 = *uPtrPtr5;
+    uPtrPtr5 = uPtrPtr5 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

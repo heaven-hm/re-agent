@@ -17,10 +17,10 @@
 
 unkbyte10 Unresolved_004A9186(void)
 {
-  unkbyte10 inputRegister;
+  unkbyte10 inST0;
   unkbyte10 Stack0000000c;
 
-  Stack0000000c = inputRegister;
+  Stack0000000c = inST0;
   Unresolved_004A8CA0();
   return Stack0000000c;
 }

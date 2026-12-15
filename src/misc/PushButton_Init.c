@@ -17,14 +17,14 @@
 
 void PushButton_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
 
-  unsignedValue1 = MenuItem_GetType(0,0);
-  globalData_0054f718 = TaskType_New(string_PushButton_0054dee8,0x7c,unsignedValue1);
-  unsignedValue1 = Screen_GetDrawEvent(PushButton_Draw);
-  QTask_TriggerEvent(globalData_0054f718,unsignedValue1);
-  unsignedValue1 = MenuItemTask_GetListEvent(PushButton_AddToList);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f718) & 0xFFFFULL))),unsignedValue1);
+  uVal1 = MenuItem_GetType(0,0);
+  globalData_0054f718 = TaskType_New(string_PushButton_0054dee8,0x7c,uVal1);
+  uVal1 = Screen_GetDrawEvent(PushButton_Draw);
+  QTask_TriggerEvent(globalData_0054f718,uVal1);
+  uVal1 = MenuItemTask_GetListEvent(PushButton_AddToList);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f718) & 0xFFFFULL))),uVal1);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Pixel_8To32
  * Module    : misc
- * Signature : void Pixel_8To32(int32_t parameter1,int32_t parameter2,int32_t parameter3,int32_t parameter4,uint8_t *parameter5,int32_t parameter6, int32_t parameter7,int32_t parameter8,int32_t *parameter9)
+ * Signature : void Pixel_8To32(int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,uint8_t *arg5,int32_t arg6, int32_t arg7,int32_t arg8,int32_t *arg9)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,81 +15,81 @@
  */
 #include "misc.h"
 
-void Pixel_8To32(int32_t parameter1,int32_t parameter2,int32_t parameter3,int32_t parameter4,uint8_t *parameter5,int32_t parameter6, int32_t parameter7,int32_t parameter8,int32_t *parameter9)
+void Pixel_8To32(int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,uint8_t *arg5,int32_t arg6, int32_t arg7,int32_t arg8,int32_t *arg9)
 {
-  int32_t *pointerValue1;
-  int32_t *pointerValue2;
-  int32_t integerValue3;
-  uint8_t *bytePointer4;
-  uint8_t *bytePointer5;
-  uint8_t byteValue6;
-  int32_t integerValue7;
-  int32_t integerValue8;
-  int32_t localValue_8;
-  int32_t localValue_4;
+  int32_t *ptrVal1;
+  int32_t *ptrVal2;
+  int32_t iVal3;
+  uint8_t *bPtr4;
+  uint8_t *bPtr5;
+  uint8_t bVal6;
+  int32_t iVal7;
+  int32_t iVal8;
+  int32_t local_8;
+  int32_t local_4;
 
-  pointerValue2 = parameter9;
-  if (parameter9 == (int32_t *)0x0) {
-    integerValue8 = 0;
-    integerValue3 = 0;
-    parameter9 = (int32_t *)parameter7;
+  ptrVal2 = arg9;
+  if (arg9 == (int32_t *)0x0) {
+    iVal8 = 0;
+    iVal3 = 0;
+    arg9 = (int32_t *)arg7;
   }
   else {
-    integerValue8 = *parameter9;
-    pointerValue1 = parameter9 + 2;
-    integerValue3 = parameter9[1];
-    parameter9 = (int32_t *)*pointerValue1;
-    if (parameter7 - integerValue8 <= *pointerValue1) {
-      parameter9 = (int32_t *)(parameter7 - integerValue8);
+    iVal8 = *arg9;
+    ptrVal1 = arg9 + 2;
+    iVal3 = arg9[1];
+    arg9 = (int32_t *)*ptrVal1;
+    if (arg7 - iVal8 <= *ptrVal1) {
+      arg9 = (int32_t *)(arg7 - iVal8);
     }
-    integerValue7 = parameter8 - integerValue3;
-    parameter8 = pointerValue2[3];
-    if (integerValue7 <= pointerValue2[3]) {
-      parameter8 = integerValue7;
+    iVal7 = arg8 - iVal3;
+    arg8 = ptrVal2[3];
+    if (iVal7 <= ptrVal2[3]) {
+      arg8 = iVal7;
     }
   }
-  if (parameter4 != 0) {
-    localValue_8 = integerValue3 * parameter7 + integerValue8 + parameter4;
+  if (arg4 != 0) {
+    local_8 = iVal3 * arg7 + iVal8 + arg4;
   }
-  parameter5 = (uint8_t *)(integerValue3 * parameter7 + integerValue8 + (int32_t)parameter5);
-  localValue_4 = 0;
-  if (0 < parameter3) {
+  arg5 = (uint8_t *)(iVal3 * arg7 + iVal8 + (int32_t)arg5);
+  local_4 = 0;
+  if (0 < arg3) {
     do {
-      integerValue8 = 0;
-      if (0 < parameter2) {
-        bytePointer4 = (uint8_t *)(parameter1 + 3);
-        bytePointer5 = parameter5;
+      iVal8 = 0;
+      if (0 < arg2) {
+        bPtr4 = (uint8_t *)(arg1 + 3);
+        bPtr5 = arg5;
         do {
-          if ((integerValue8 < (int32_t)parameter9) && (localValue_4 < parameter8)) {
-            if (parameter4 == 0) {
-              byteValue6 = -(*bytePointer5 != 0);
+          if ((iVal8 < (int32_t)arg9) && (local_4 < arg8)) {
+            if (arg4 == 0) {
+              bVal6 = -(*bPtr5 != 0);
             }
             else {
-              byteValue6 = bytePointer5[localValue_8 - (int32_t)parameter5];
+              bVal6 = bPtr5[local_8 - (int32_t)arg5];
             }
-            *bytePointer4 = byteValue6;
-            bytePointer4[-1] = *(uint8_t *)(parameter6 + 2 + (uint32_t)*bytePointer5 * 4);
-            bytePointer4[-2] = *(uint8_t *)(parameter6 + 1 + (uint32_t)*bytePointer5 * 4);
-            bytePointer4[-3] = *(uint8_t *)(parameter6 + (uint32_t)*bytePointer5 * 4);
+            *bPtr4 = bVal6;
+            bPtr4[-1] = *(uint8_t *)(arg6 + 2 + (uint32_t)*bPtr5 * 4);
+            bPtr4[-2] = *(uint8_t *)(arg6 + 1 + (uint32_t)*bPtr5 * 4);
+            bPtr4[-3] = *(uint8_t *)(arg6 + (uint32_t)*bPtr5 * 4);
           }
           else {
-            *bytePointer4 = 0;
-            bytePointer4[-1] = 0;
-            bytePointer4[-2] = 0;
-            bytePointer4[-3] = 0;
+            *bPtr4 = 0;
+            bPtr4[-1] = 0;
+            bPtr4[-2] = 0;
+            bPtr4[-3] = 0;
           }
-          integerValue8 = integerValue8 + 1;
-          bytePointer5 = bytePointer5 + 1;
-          bytePointer4 = bytePointer4 + 4;
-        } while (integerValue8 < parameter2);
+          iVal8 = iVal8 + 1;
+          bPtr5 = bPtr5 + 1;
+          bPtr4 = bPtr4 + 4;
+        } while (iVal8 < arg2);
       }
-      if (parameter4 != 0) {
-        localValue_8 = localValue_8 + parameter7;
+      if (arg4 != 0) {
+        local_8 = local_8 + arg7;
       }
-      parameter5 = parameter5 + parameter7;
-      localValue_4 = localValue_4 + 1;
-      parameter1 = parameter1 + parameter2 * 4;
-    } while (localValue_4 < parameter3);
+      arg5 = arg5 + arg7;
+      local_4 = local_4 + 1;
+      arg1 = arg1 + arg2 * 4;
+    } while (local_4 < arg3);
   }
   return;
 }

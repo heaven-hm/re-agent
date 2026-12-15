@@ -3,7 +3,7 @@
  *
  * Name      : Gun_DrawHandler
  * Module    : weapon
- * Signature : void Gun_DrawHandler(int32_t parameter1)
+ * Signature : void Gun_DrawHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "weapon.h"
 
-void Gun_DrawHandler(int32_t parameter1)
+void Gun_DrawHandler(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  if ((*(int32_t *)(parameter1 + 0x144) != 0) || (*(int32_t *)(*(int32_t *)(parameter1 + 0x128) + 0x618) != 5)) {
-    unsignedValue1 = RigidDynCubeObj_GetType();
-    (**(CodePointer **)(&globalData_00a982e0 + (unsignedValue1 & 0xffff) * 4))(parameter1,0);
+  if ((*(int32_t *)(arg1 + 0x144) != 0) || (*(int32_t *)(*(int32_t *)(arg1 + 0x128) + 0x618) != 5)) {
+    uVal1 = RigidDynCubeObj_GetType();
+    (**(CodePointer **)(&globalData_00a982e0 + (uVal1 & 0xffff) * 4))(arg1,0);
   }
   return;
 }

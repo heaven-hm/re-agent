@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_Hash
  * Module    : graphstream
- * Signature : int32_t GraphStream_Hash(char *parameter1)
+ * Signature : int32_t GraphStream_Hash(char *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "graphstream.h"
 
-int32_t GraphStream_Hash(char *parameter1)
+int32_t GraphStream_Hash(char *arg1)
 {
-  int32_t integerValue1;
-  char characterValue2;
-  uint32_t unsignedValue3;
+  int32_t iVal1;
+  char cVal2;
+  uint32_t uVal3;
 
-  integerValue1 = 0;
-  unsignedValue3 = 1;
-  characterValue2 = *parameter1;
-  while (characterValue2 != '\0') {
-    parameter1 = parameter1 + 1;
-    if (('`' < characterValue2) && (characterValue2 < '{')) {
-      characterValue2 = characterValue2 + -0x20;
+  iVal1 = 0;
+  uVal3 = 1;
+  cVal2 = *arg1;
+  while (cVal2 != '\0') {
+    arg1 = arg1 + 1;
+    if (('`' < cVal2) && (cVal2 < '{')) {
+      cVal2 = cVal2 + -0x20;
     }
-    integerValue1 = integerValue1 + (int32_t)characterValue2 * unsignedValue3;
-    unsignedValue3 = unsignedValue3 + 0x13d & 0xffff;
-    characterValue2 = *parameter1;
+    iVal1 = iVal1 + (int32_t)cVal2 * uVal3;
+    uVal3 = uVal3 + 0x13d & 0xffff;
+    cVal2 = *arg1;
   }
-  return integerValue1;
+  return iVal1;
 }

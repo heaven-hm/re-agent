@@ -3,7 +3,7 @@
  *
  * Name      : Computer_New
  * Module    : menu
- * Signature : uint32_t Computer_New(uint32_t parameter1)
+ * Signature : uint32_t Computer_New(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "menu.h"
 
-uint32_t Computer_New(uint32_t parameter1)
+uint32_t Computer_New(uint32_t arg1)
 {
-  uint16_t extraOutputRegister;
-  uint32_t unsignedValue1;
+  uint16_t extraOutVar;
+  uint32_t uVal1;
 
   Mem_PushMode(1);
-  unsignedValue1 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2c4) & 0xFFFFULL))),0);
+  uVal1 = Task_New(arg1,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be2c4) & 0xFFFFULL))),0);
   Mem_PopMode();
-  return unsignedValue1;
+  return uVal1;
 }

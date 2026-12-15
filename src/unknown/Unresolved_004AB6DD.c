@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AB6DD
  * Module    : unknown
- * Signature : void Unresolved_004AB6DD(uint8_t **parameter1)
+ * Signature : void Unresolved_004AB6DD(uint8_t **arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "unknown.h"
 
-void Unresolved_004AB6DD(uint8_t **parameter1)
+void Unresolved_004AB6DD(uint8_t **arg1)
 {
-  VirtualFree(parameter1[4],0,0x8000);
-  if ((uint8_t **)globalPointer_LOOP_005466d0 == parameter1) {
-    globalPointer_LOOP_005466d0 = parameter1[1];
+  VirtualFree(arg1[4],0,0x8000);
+  if ((uint8_t **)globalPointer_LOOP_005466d0 == arg1) {
+    globalPointer_LOOP_005466d0 = arg1[1];
   }
-  if (parameter1 == &globalPointer_LOOP_005446b0) {
+  if (arg1 == &globalPointer_LOOP_005446b0) {
     globalData_005446c0 = 0xffffffff;
     return;
   }
-  *(uint8_t **)parameter1[1] = *parameter1;
-  *(uint8_t **)(*parameter1 + 4) = parameter1[1];
-  HeapFree(globalData_00c32428,0,parameter1);
+  *(uint8_t **)arg1[1] = *arg1;
+  *(uint8_t **)(*arg1 + 4) = arg1[1];
+  HeapFree(globalData_00c32428,0,arg1);
   return;
 }

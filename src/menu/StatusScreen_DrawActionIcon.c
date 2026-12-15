@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_DrawActionIcon
  * Module    : menu
- * Signature : void StatusScreen_DrawActionIcon(int32_t parameter1,int32_t parameter2)
+ * Signature : void StatusScreen_DrawActionIcon(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "menu.h"
 
-void StatusScreen_DrawActionIcon(int32_t parameter1,int32_t parameter2)
+void StatusScreen_DrawActionIcon(int32_t arg1,int32_t arg2)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
+  float fVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
 
-  integerValue2 = Display_GetMode();
-  integerValue2 = *(int32_t *)(integerValue2 + 4);
-  integerValue3 = Display_GetMode();
-  integerValue3 = *(int32_t *)(integerValue3 + 8);
-  if (parameter2 != 0) {
-    integerValue4 = Sprite_Width(parameter2);
-    integerValue5 = Sprite_Height(parameter2);
-    if (1.0 <= *(float *)(parameter1 + 0x4e8)) {
-      floatValue1 = 2.0 - *(float *)(parameter1 + 0x4e8);
+  iVal2 = Display_GetMode();
+  iVal2 = *(int32_t *)(iVal2 + 4);
+  iVal3 = Display_GetMode();
+  iVal3 = *(int32_t *)(iVal3 + 8);
+  if (arg2 != 0) {
+    iVal4 = Sprite_Width(arg2);
+    iVal5 = Sprite_Height(arg2);
+    if (1.0 <= *(float *)(arg1 + 0x4e8)) {
+      fVal1 = 2.0 - *(float *)(arg1 + 0x4e8);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x4e8);
+      fVal1 = *(float *)(arg1 + 0x4e8);
     }
-    QVertex_DrawFrame(parameter2,(float)integerValue2 * 0.5 - (float)(integerValue4 / 2),
-                      (float)integerValue3 * 0.875 - (float)(integerValue5 / 2),0x43000000,0x43000000,0x43000000,
-                      floatValue1 * 0.7 + 0.3,0,0,0x80000,0);
+    QVertex_DrawFrame(arg2,(float)iVal2 * 0.5 - (float)(iVal4 / 2),
+                      (float)iVal3 * 0.875 - (float)(iVal5 / 2),0x43000000,0x43000000,0x43000000,
+                      fVal1 * 0.7 + 0.3,0,0,0x80000,0);
   }
   return;
 }

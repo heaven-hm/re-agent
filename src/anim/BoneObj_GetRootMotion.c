@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetRootMotion
  * Module    : anim
- * Signature : void BoneObj_GetRootMotion(uint32_t *parameter1,uint32_t *parameter2,int32_t parameter3)
+ * Signature : void BoneObj_GetRootMotion(uint32_t *arg1,uint32_t *arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "anim.h"
 
-void BoneObj_GetRootMotion(uint32_t *parameter1,uint32_t *parameter2,int32_t parameter3)
+void BoneObj_GetRootMotion(uint32_t *arg1,uint32_t *arg2,int32_t arg3)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = *(int32_t *)(*(int32_t *)(parameter3 + 8) + 0x80);
-  if (integerValue1 == 0) {
-    if (parameter1 != (uint32_t *)0x0) {
-      *parameter1 = 0;
-      parameter1[1] = 0;
-      parameter1[2] = 0;
+  iVal1 = *(int32_t *)(*(int32_t *)(arg3 + 8) + 0x80);
+  if (iVal1 == 0) {
+    if (arg1 != (uint32_t *)0x0) {
+      *arg1 = 0;
+      arg1[1] = 0;
+      arg1[2] = 0;
     }
-    if (parameter2 != (uint32_t *)0x0) {
-      *parameter2 = 0;
-      parameter2[1] = 0;
-      parameter2[2] = 0;
+    if (arg2 != (uint32_t *)0x0) {
+      *arg2 = 0;
+      arg2[1] = 0;
+      arg2[2] = 0;
     }
   }
   else {
-    integerValue1 = BoneBlend_GetMotion(parameter1,parameter2,integerValue1);
-    if (integerValue1 == 0) {
-      if (parameter1 != (uint32_t *)0x0) {
-        *parameter1 = 0;
-        parameter1[1] = 0;
-        parameter1[2] = 0;
+    iVal1 = BoneBlend_GetMotion(arg1,arg2,iVal1);
+    if (iVal1 == 0) {
+      if (arg1 != (uint32_t *)0x0) {
+        *arg1 = 0;
+        arg1[1] = 0;
+        arg1[2] = 0;
       }
-      if (parameter2 != (uint32_t *)0x0) {
-        *parameter2 = 0;
-        parameter2[1] = 0;
-        parameter2[2] = 0;
+      if (arg2 != (uint32_t *)0x0) {
+        *arg2 = 0;
+        arg2[1] = 0;
+        arg2[2] = 0;
         return;
       }
     }

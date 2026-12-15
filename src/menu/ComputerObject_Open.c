@@ -17,25 +17,26 @@
 
 void ComputerObject_Open(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_New(string_ComputerObject_0053f6c0,0x24,unsignedValue1);
-  globalData_0053f580 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,ComputerObject_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053f580) & 0xFFFFULL))),2,ComputerObject_Delete);
-  unsignedValue1 = Screen_GetDrawEvent(ComputerObject_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053f580) & 0xFFFFULL))),unsignedValue1);
+  uVal1 = Task_GetRootType(0,0);
+  uVal1 = TaskType_New(string_ComputerObject_0053f6c0,0x24,uVal1);
+  globalData_0053f580 = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,0,ComputerObject_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f580) & 0xFFFFULL))),2,ComputerObject_Delete);
+  uVal1 = Screen_GetDrawEvent(ComputerObject_LoadParameters);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053f580) & 0xFFFFULL))),uVal1);
   globalData_0053f582 = ComputerObject_GetEvent0();
   globalData_0053f583 = ComputerObject_GetEvent1();
   globalData_0053f584 = ComputerObject_GetEvent2();
-  unsignedValue1 = ComputerObject_GetEvent0(ComputerObject_DrawVehicle);
-  unsignedValue1 = Vehicle_GetType(unsignedValue1);
-  QTask_RemoveEventCallback(unsignedValue1);
-  unsignedValue1 = ComputerObject_GetEvent2(ComputerObject_DrawLine);
-  unsignedValue1 = RigidDynCubeObj_GetType(unsignedValue1);
-  QTask_RemoveEventCallback(unsignedValue1);
+  uVal1 = ComputerObject_GetEvent0(ComputerObject_DrawVehicle);
+  uVal1 = Vehicle_GetType(uVal1);
+  QTask_RemoveEventCallback(uVal1);
+  uVal1 = ComputerObject_GetEvent2(ComputerObject_DrawLine);
+  uVal1 = RigidDynCubeObj_GetType(uVal1);
+  QTask_RemoveEventCallback(uVal1);
   Script_RegisterConstant(string_MARKER_NONE_0053f6b4,0xffffffff);
   Script_RegisterConstant(string_MARKER_BOX_0053f6a8,0);
   Script_RegisterConstant(string_MARKER_COLOR_NONE_0053f694,0xffffffff);

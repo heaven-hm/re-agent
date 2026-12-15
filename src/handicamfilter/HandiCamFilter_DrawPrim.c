@@ -3,7 +3,7 @@
  *
  * Name      : HandiCamFilter_DrawPrim
  * Module    : handicamfilter
- * Signature : void HandiCamFilter_DrawPrim(int32_t parameter1)
+ * Signature : void HandiCamFilter_DrawPrim(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "handicamfilter.h"
 
-void HandiCamFilter_DrawPrim(int32_t parameter1)
+void HandiCamFilter_DrawPrim(int32_t arg1)
 {
   if ((CodePointer *)(&globalData_00a94e84)[globalData_00935bfc] != (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a94e84)[globalData_00935bfc])(*(uint32_t *)(parameter1 + 0xc));
+    (*(CodePointer *)(&globalData_00a94e84)[globalData_00935bfc])(*(uint32_t *)(arg1 + 0xc));
   }
   return;
 }

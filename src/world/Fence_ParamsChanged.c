@@ -3,7 +3,7 @@
  *
  * Name      : Fence_ParamsChanged
  * Module    : world
- * Signature : void Fence_ParamsChanged(int32_t parameter1)
+ * Signature : void Fence_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "world.h"
 
-void Fence_ParamsChanged(int32_t parameter1)
+void Fence_ParamsChanged(int32_t arg1)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  long double floatValue4;
+  float fVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  long double fVal4;
 
-  integerValue2 = VirModel_Find(parameter1 + 0x10c);
-  if (integerValue2 != 0) {
-    RigidDynCubeObj_SetModel(parameter1,integerValue2);
+  iVal2 = VirModel_Find(arg1 + 0x10c);
+  if (iVal2 != 0) {
+    RigidDynCubeObj_SetModel(arg1,iVal2);
   }
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue4 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
-  unsignedValue3 = Game_GetWorld(parameter1,parameter1 + 0xf0,(float)(floatValue4 * (long double)floatValue1));
-  DynCube_Move(unsignedValue3);
-  Matrix_SetRotZ(parameter1 + 0x70,*(uint32_t *)(parameter1 + 0x108));
-  VarString_Bind(parameter1 + 0x120,parameter1);
+  fVal4 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
+  uVal3 = Game_GetWorld(arg1,arg1 + 0xf0,(float)(fVal4 * (long double)fVal1));
+  DynCube_Move(uVal3);
+  Matrix_SetRotZ(arg1 + 0x70,*(uint32_t *)(arg1 + 0x108));
+  VarString_Bind(arg1 + 0x120,arg1);
   return;
 }

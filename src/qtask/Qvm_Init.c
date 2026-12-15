@@ -17,24 +17,24 @@
 
 void Qvm_Init(void)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  integerValue2 = 0;
+  iVal2 = 0;
   do {
-    integerValue1 = 0;
+    iVal1 = 0;
     do {
-      Qvm_SetHandler(integerValue1,integerValue2,Qvm_OpNotImplemented);
-      integerValue1 = integerValue1 + 1;
-    } while (integerValue1 < 0x31);
-    integerValue2 = integerValue2 + 1;
-  } while (integerValue2 < 4);
-  integerValue2 = 0;
+      Qvm_SetHandler(iVal1,iVal2,Qvm_OpNotImplemented);
+      iVal1 = iVal1 + 1;
+    } while (iVal1 < 0x31);
+    iVal2 = iVal2 + 1;
+  } while (iVal2 < 4);
+  iVal2 = 0;
   do {
-    Qvm_SetHandler(integerValue2,0,Qvm_OpIllegal);
-    Qvm_SetHandler(integerValue2,1,Qvm_OpName);
-    integerValue2 = integerValue2 + 1;
-  } while (integerValue2 < 0x31);
+    Qvm_SetHandler(iVal2,0,Qvm_OpIllegal);
+    Qvm_SetHandler(iVal2,1,Qvm_OpName);
+    iVal2 = iVal2 + 1;
+  } while (iVal2 < 0x31);
   Qvm_SetHandler(0,0,Qvm_OpBrk);
   Qvm_SetHandler(1,0,Qvm_OpNop);
   Qvm_SetHandler(3,0,Qvm_OpPushB);

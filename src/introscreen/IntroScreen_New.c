@@ -3,7 +3,7 @@
  *
  * Name      : IntroScreen_New
  * Module    : introscreen
- * Signature : void IntroScreen_New(uint32_t parameter1,int32_t parameter2,uint8_t parameter3)
+ * Signature : void IntroScreen_New(uint32_t arg1,int32_t arg2,uint8_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "introscreen.h"
 
-void IntroScreen_New(uint32_t parameter1,int32_t parameter2,uint8_t parameter3)
+void IntroScreen_New(uint32_t arg1,int32_t arg2,uint8_t arg3)
 {
-  int32_t integerValue1;
-  uint32_t inputRegister;
-  uint16_t unsignedValue2;
-  uint16_t extraOutputRegister;
-  uint32_t localValue_c;
-  uint8_t **localValue_8;
-  uint8_t localValue_4;
+  int32_t iVal1;
+  uint32_t inEDX;
+  uint16_t uVal2;
+  uint16_t extraOutVar;
+  uint32_t local_c;
+  uint8_t **local_8;
+  uint8_t local_4;
 
-  unsignedValue2 = (uint16_t)((uint32_t)inputRegister >> 0x10);
-  if (parameter2 == 0) {
-    integerValue1 = AppContext_IsUSA();
-    localValue_8 = &globalPointer_string_INTROSCREEN_eidos_avi_005393f8;
-    if (integerValue1 == 0) {
-      localValue_8 = &globalPointer_string_INTROSCREEN_eidos_avi_005393e8;
+  uVal2 = (uint16_t)((uint32_t)inEDX >> 0x10);
+  if (arg2 == 0) {
+    iVal1 = AppContext_IsUSA();
+    local_8 = &globalPointer_string_INTROSCREEN_eidos_avi_005393f8;
+    if (iVal1 == 0) {
+      local_8 = &globalPointer_string_INTROSCREEN_eidos_avi_005393e8;
     }
-    localValue_c = 4;
-    unsignedValue2 = extraOutputRegister;
+    local_c = 4;
+    uVal2 = extraOutVar;
   }
   else {
-    if (parameter2 != 1) {
+    if (arg2 != 1) {
       Error_Show(string_Invalid_introscreen_mode_00539524);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    localValue_8 = &globalPointer_string_INTROSCREEN_outro_avi_00539408;
-    localValue_c = 1;
+    local_8 = &globalPointer_string_INTROSCREEN_outro_avi_00539408;
+    local_c = 1;
   }
-  localValue_4 = parameter3;
-  Task_New(parameter1,((uint32_t)(((uint64_t)(unsignedValue2) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),&localValue_c);
+  local_4 = arg3;
+  Task_New(arg1,((uint32_t)(((uint64_t)(uVal2) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),&local_c);
   return;
 }

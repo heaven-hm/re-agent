@@ -3,7 +3,7 @@
  *
  * Name      : PlaceExplosiveTBA_GetParams
  * Module    : placeexplosivetba
- * Signature : void PlaceExplosiveTBA_GetParams(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void PlaceExplosiveTBA_GetParams(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "placeexplosivetba.h"
 
-void PlaceExplosiveTBA_GetParams(uint32_t parameter1,uint32_t *parameter2)
+void PlaceExplosiveTBA_GetParams(uint32_t arg1,uint32_t *arg2)
 {
-  *parameter2 = globalData_0057be8c;
+  *arg2 = globalData_0057be8c;
   return;
 }

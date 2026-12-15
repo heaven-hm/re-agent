@@ -3,7 +3,7 @@
  *
  * Name      : Sound_Play
  * Module    : sound
- * Signature : uint32_t Sound_Play(uint32_t parameter1,char *parameter2)
+ * Signature : uint32_t Sound_Play(uint32_t arg1,char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,54 +15,54 @@
  */
 #include "sound.h"
 
-uint32_t Sound_Play(uint32_t parameter1,char *parameter2)
+uint32_t Sound_Play(uint32_t arg1,char *arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  uint16_t extraOutputRegister;
-  int32_t integerValue4;
-  int32_t *pointerValue5;
-  int32_t integerValue6;
-  char *localValue_10;
-  int32_t *localValue_c;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  uint16_t extraOutVar;
+  int32_t iVal4;
+  int32_t *ptrVal5;
+  int32_t iVal6;
+  char *local_10;
+  int32_t *local_c;
   int32_t *piStack_8;
-  uint8_t stackUnsignedValue_4;
+  uint8_t stackU_4;
 
-  if (((globalData_00a5e60a == '\0') && (*globalData_00a5e610 != 0)) && (*parameter2 != '\0')) {
-    localValue_10 = parameter2;
-    localValue_c = (int32_t *)0x0;
-    integerValue6 = 0;
+  if (((globalData_00a5e60a == '\0') && (*globalData_00a5e610 != 0)) && (*arg2 != '\0')) {
+    local_10 = arg2;
+    local_c = (int32_t *)0x0;
+    iVal6 = 0;
     if (0 < *globalData_00a5e610) {
-      integerValue4 = 8;
+      iVal4 = 8;
       do {
-        integerValue1 = *(int32_t *)((int32_t)globalData_00a5e610 + integerValue4);
-        unsignedValue2 = Sound_GetFindEvent();
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])
-                  (integerValue1,&localValue_10);
-        integerValue6 = integerValue6 + 1;
-        integerValue4 = integerValue4 + 4;
-      } while (integerValue6 < *globalData_00a5e610);
-      if (localValue_c != (int32_t *)0x0) {
-        piStack_8 = localValue_c;
-        stackUnsignedValue_4 = 0;
-        unsignedValue3 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((int16_t)localValue_c[7]) & 0xFFFFULL))),&piStack_8);
-        pointerValue5 = (int32_t *)localValue_c[2];
-        if ((*pointerValue5 != 0) && (pointerValue5 != (int32_t *)0x0)) {
+        iVal1 = *(int32_t *)((int32_t)globalData_00a5e610 + iVal4);
+        uVal2 = Sound_GetFindEvent();
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
+                  (iVal1,&local_10);
+        iVal6 = iVal6 + 1;
+        iVal4 = iVal4 + 4;
+      } while (iVal6 < *globalData_00a5e610);
+      if (local_c != (int32_t *)0x0) {
+        piStack_8 = local_c;
+        stackU_4 = 0;
+        uVal3 = Task_New(arg1,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((int16_t)local_c[7]) & 0xFFFFULL))),&piStack_8);
+        ptrVal5 = (int32_t *)local_c[2];
+        if ((*ptrVal5 != 0) && (ptrVal5 != (int32_t *)0x0)) {
           while( true ) {
-            piStack_8 = pointerValue5;
-            Task_New(unsignedValue3,(int16_t)pointerValue5[7],&piStack_8);
-            pointerValue5 = (int32_t *)*pointerValue5;
-            if (pointerValue5 == (int32_t *)0x0) break;
-            if (*pointerValue5 == 0) {
-              return unsignedValue3;
+            piStack_8 = ptrVal5;
+            Task_New(uVal3,(int16_t)ptrVal5[7],&piStack_8);
+            ptrVal5 = (int32_t *)*ptrVal5;
+            if (ptrVal5 == (int32_t *)0x0) break;
+            if (*ptrVal5 == 0) {
+              return uVal3;
             }
-            if (pointerValue5 == (int32_t *)0x0) {
-              return unsignedValue3;
+            if (ptrVal5 == (int32_t *)0x0) {
+              return uVal3;
             }
           }
         }
-        return unsignedValue3;
+        return uVal3;
       }
     }
   }

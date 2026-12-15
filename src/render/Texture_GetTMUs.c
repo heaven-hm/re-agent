@@ -17,14 +17,14 @@
 
 uint32_t Texture_GetTMUs(void)
 {
-  uint32_t unsignedValue1;
-  uint32_t localValue_4;
+  uint32_t uVal1;
+  uint32_t local_4;
 
-  localValue_4 = 1;
-  unsignedValue1 = 1;
+  local_4 = 1;
+  uVal1 = 1;
   if ((CodePointer *)(&globalData_00a94e84)[globalData_00546fb4] != (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a94e84)[globalData_00546fb4])(&localValue_4);
-    unsignedValue1 = localValue_4;
+    (*(CodePointer *)(&globalData_00a94e84)[globalData_00546fb4])(&local_4);
+    uVal1 = local_4;
   }
-  return unsignedValue1;
+  return uVal1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Add
  * Module    : script
- * Signature : uint32_t SymbolTable_Add(int32_t *parameter1,char *parameter2,uint32_t parameter3)
+ * Signature : uint32_t SymbolTable_Add(int32_t *arg1,char *arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,61 +15,61 @@
  */
 #include "script.h"
 
-uint32_t SymbolTable_Add(int32_t *parameter1,char *parameter2,uint32_t parameter3)
+uint32_t SymbolTable_Add(int32_t *arg1,char *arg2,uint32_t arg3)
 {
-  char *codePointer1;
-  char characterValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  char *codePointer6;
-  char *codePointer7;
+  char *cPtr1;
+  char cVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  char *cPtr6;
+  char *cPtr7;
 
-  codePointer1 = parameter2;
-  characterValue2 = SymbolTable_Find(parameter1,&parameter2,parameter2);
-  if (characterValue2 != '\0') {
-    Error_Show(string_Symbol_s_already_registered_i_00547e78,codePointer1);
+  cPtr1 = arg2;
+  cVal2 = SymbolTable_Find(arg1,&arg2,arg2);
+  if (cVal2 != '\0') {
+    Error_Show(string_Symbol_s_already_registered_i_00547e78,cPtr1);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  unsignedValue4 = 0xffffffff;
-  codePointer6 = codePointer1;
+  uVal4 = 0xffffffff;
+  cPtr6 = cPtr1;
   do {
-    if (unsignedValue4 == 0) break;
-    unsignedValue4 = unsignedValue4 - 1;
-    characterValue2 = *codePointer6;
-    codePointer6 = codePointer6 + 1;
-  } while (characterValue2 != '\0');
-  parameter2 = (char *)Mem_Alloc(~unsignedValue4 + 0x10,4);
-  *(uint32_t **)((int32_t)parameter2 + 8) = (uint32_t *)((int32_t)parameter2 + 0x10);
-  *(uint32_t *)((int32_t)parameter2 + 0xc) = parameter3;
-  unsignedValue4 = 0xffffffff;
-  codePointer6 = codePointer1;
+    if (uVal4 == 0) break;
+    uVal4 = uVal4 - 1;
+    cVal2 = *cPtr6;
+    cPtr6 = cPtr6 + 1;
+  } while (cVal2 != '\0');
+  arg2 = (char *)Mem_Alloc(~uVal4 + 0x10,4);
+  *(uint32_t **)((int32_t)arg2 + 8) = (uint32_t *)((int32_t)arg2 + 0x10);
+  *(uint32_t *)((int32_t)arg2 + 0xc) = arg3;
+  uVal4 = 0xffffffff;
+  cPtr6 = cPtr1;
   do {
-    codePointer7 = codePointer6;
-    if (unsignedValue4 == 0) break;
-    unsignedValue4 = unsignedValue4 - 1;
-    codePointer7 = codePointer6 + 1;
-    characterValue2 = *codePointer6;
-    codePointer6 = codePointer7;
-  } while (characterValue2 != '\0');
-  unsignedValue4 = ~unsignedValue4;
-  codePointer6 = codePointer7 + -unsignedValue4;
-  codePointer7 = *(char **)((int32_t)parameter2 + 8);
-  for (unsignedValue5 = unsignedValue4 >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-    *(uint32_t *)codePointer7 = *(uint32_t *)codePointer6;
-    codePointer6 = codePointer6 + 4;
-    codePointer7 = codePointer7 + 4;
+    cPtr7 = cPtr6;
+    if (uVal4 == 0) break;
+    uVal4 = uVal4 - 1;
+    cPtr7 = cPtr6 + 1;
+    cVal2 = *cPtr6;
+    cPtr6 = cPtr7;
+  } while (cVal2 != '\0');
+  uVal4 = ~uVal4;
+  cPtr6 = cPtr7 + -uVal4;
+  cPtr7 = *(char **)((int32_t)arg2 + 8);
+  for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+    *(uint32_t *)cPtr7 = *(uint32_t *)cPtr6;
+    cPtr6 = cPtr6 + 4;
+    cPtr7 = cPtr7 + 4;
   }
-  for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *codePointer7 = *codePointer6;
-    codePointer6 = codePointer6 + 1;
-    codePointer7 = codePointer7 + 1;
+  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *cPtr7 = *cPtr6;
+    cPtr6 = cPtr6 + 1;
+    cPtr7 = cPtr7 + 1;
   }
-  *(uint32_t *)((int32_t)parameter2 + 4) = 0;
-  *(uint32_t *)parameter2 = 0;
-  integerValue3 = SymbolTable_Hash(codePointer1,parameter1[1]);
-  List_AddHead(*parameter1 + integerValue3 * 0xc,parameter2);
-  return *(uint32_t *)((int32_t)parameter2 + 8);
+  *(uint32_t *)((int32_t)arg2 + 4) = 0;
+  *(uint32_t *)arg2 = 0;
+  iVal3 = SymbolTable_Hash(cPtr1,arg1[1]);
+  List_AddHead(*arg1 + iVal3 * 0xc,arg2);
+  return *(uint32_t *)((int32_t)arg2 + 8);
 }

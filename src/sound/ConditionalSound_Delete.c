@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Delete
  * Module    : sound
- * Signature : void ConditionalSound_Delete(int32_t parameter1)
+ * Signature : void ConditionalSound_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "sound.h"
 
-void ConditionalSound_Delete(int32_t parameter1)
+void ConditionalSound_Delete(int32_t arg1)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  ConditionalSound_Stop(parameter1);
-  integerValue1 = Task_GetId(parameter1);
-  if (-1 < integerValue1) {
-    integerValue1 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[integerValue1 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[integerValue1 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])(parameter1);
+  ConditionalSound_Stop(arg1);
+  iVal1 = Task_GetId(arg1);
+  if (-1 < iVal1) {
+    iVal1 = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
     }
   }
-  VarString_Free(parameter1 + 0x20);
+  VarString_Free(arg1 + 0x20);
   return;
 }

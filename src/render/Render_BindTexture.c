@@ -3,7 +3,7 @@
  *
  * Name      : Render_BindTexture
  * Module    : render
- * Signature : void Render_BindTexture(float *parameter1,int32_t parameter2,int32_t parameter3,uint32_t parameter4)
+ * Signature : void Render_BindTexture(float *arg1,int32_t arg2,int32_t arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "render.h"
 
-void Render_BindTexture(float *parameter1,int32_t parameter2,int32_t parameter3,uint32_t parameter4)
+void Render_BindTexture(float *arg1,int32_t arg2,int32_t arg3,uint32_t arg4)
 {
-  int32_t *pointerValue1;
-  float *floatPointer2;
+  int32_t *ptrVal1;
+  float *fPtr2;
 
-  pointerValue1 = (int32_t *)VirModel_Find(parameter4);
-  if ((pointerValue1 != (int32_t *)0x0) && (*pointerValue1 != 0)) {
-    floatPointer2 = (float *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(*pointerValue1 + 0xc) + 0xc) + 0x88) + parameter3 * 0x10);
-    *parameter1 = *floatPointer2;
-    parameter1[1] = floatPointer2[1];
-    parameter1[2] = floatPointer2[2];
-    *parameter1 = *(float *)(parameter2 + 0x98) * *parameter1;
-    parameter1[1] = *(float *)(parameter2 + 0x9c) * parameter1[1];
-    parameter1[2] = *(float *)(parameter2 + 0xa0) * parameter1[2];
+  ptrVal1 = (int32_t *)VirModel_Find(arg4);
+  if ((ptrVal1 != (int32_t *)0x0) && (*ptrVal1 != 0)) {
+    fPtr2 = (float *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(*ptrVal1 + 0xc) + 0xc) + 0x88) + arg3 * 0x10);
+    *arg1 = *fPtr2;
+    arg1[1] = fPtr2[1];
+    arg1[2] = fPtr2[2];
+    *arg1 = *(float *)(arg2 + 0x98) * *arg1;
+    arg1[1] = *(float *)(arg2 + 0x9c) * arg1[1];
+    arg1[2] = *(float *)(arg2 + 0xa0) * arg1[2];
   }
   return;
 }

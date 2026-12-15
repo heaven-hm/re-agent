@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_Delete
  * Module    : terminal
- * Signature : void Terminal_Delete(int32_t parameter1)
+ * Signature : void Terminal_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "terminal.h"
 
-void Terminal_Delete(int32_t parameter1)
+void Terminal_Delete(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
+  uint32_t uVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
 
-  unsignedValue1 = Game_GetTaskList0(parameter1);
-  QTaskList_Remove(unsignedValue1);
-  unsignedValue2 = ExplodeObject_GetType();
-  (**(CodePointer **)(&globalData_00a976e0 + (unsignedValue2 & 0xffff) * 4))(parameter1);
-  integerValue3 = Task_GetId(parameter1);
-  if (-1 < integerValue3) {
-    integerValue3 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[integerValue3 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[integerValue3 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])(parameter1);
+  uVal1 = Game_GetTaskList0(arg1);
+  QTaskList_Remove(uVal1);
+  uVal2 = ExplodeObject_GetType();
+  (**(CodePointer **)(&globalData_00a976e0 + (uVal2 & 0xffff) * 4))(arg1);
+  iVal3 = Task_GetId(arg1);
+  if (-1 < iVal3) {
+    iVal3 = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[iVal3 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[iVal3 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
     }
   }
-  VarString_Free(parameter1 + 0x250);
+  VarString_Free(arg1 + 0x250);
   return;
 }

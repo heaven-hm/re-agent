@@ -3,7 +3,7 @@
  *
  * Name      : Water_FindById
  * Module    : fx
- * Signature : int32_t Water_FindById(int32_t parameter1)
+ * Signature : int32_t Water_FindById(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "fx.h"
 
-int32_t Water_FindById(int32_t parameter1)
+int32_t Water_FindById(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  int32_t integerValue3;
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  int32_t iVal3;
 
-  integerValue1 = 0;
+  iVal1 = 0;
   if (0 < globalData_00a8101c) {
-    pointerValue2 = &globalData_00a80200;
-    integerValue3 = globalData_00a8101c;
+    ptrVal2 = &globalData_00a80200;
+    iVal3 = globalData_00a8101c;
     do {
-      if (*(int32_t *)(*pointerValue2 + 0x4c20) == parameter1) {
-        integerValue1 = *pointerValue2 + 0xf8;
+      if (*(int32_t *)(*ptrVal2 + 0x4c20) == arg1) {
+        iVal1 = *ptrVal2 + 0xf8;
       }
-      pointerValue2 = pointerValue2 + 1;
-      integerValue3 = integerValue3 + -1;
-    } while (integerValue3 != 0);
+      ptrVal2 = ptrVal2 + 1;
+      iVal3 = iVal3 + -1;
+    } while (iVal3 != 0);
   }
-  return integerValue1;
+  return iVal1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Missile_ParseArgs
  * Module    : vehicle
- * Signature : void Missile_ParseArgs(uint32_t parameter1,int32_t *parameter2)
+ * Signature : void Missile_ParseArgs(uint32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,64 +15,64 @@
  */
 #include "vehicle.h"
 
-void Missile_ParseArgs(uint32_t parameter1,int32_t *parameter2)
+void Missile_ParseArgs(uint32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  long double floatValue7;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  long double fVal7;
 
-  integerValue1 = *parameter2;
-  integerValue2 = parameter2[1];
-  unsignedValue4 = PhysicsObjType_GetParseEvent();
-  unsignedValue5 = Vehicle_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (unsignedValue5 & 0xffff)])(parameter1,parameter2);
-  integerValue3 = parameter2[2];
-  parameter2[2] = integerValue3 + 1;
-  unsignedValue6 = Script_GetArgInt(integerValue2,integerValue3);
-  *(uint32_t *)(integerValue1 + 0x118) = unsignedValue6;
-  integerValue3 = parameter2[2];
-  parameter2[2] = integerValue3 + 1;
-  unsignedValue6 = Script_GetArgInt(integerValue2,integerValue3);
-  *(uint32_t *)(integerValue1 + 0x11c) = unsignedValue6;
-  integerValue3 = parameter2[2];
-  parameter2[2] = integerValue3 + 1;
-  floatValue7 = (long double)Script_GetArgReal(integerValue2,integerValue3);
-  *(float *)(integerValue1 + 0x120) = (float)floatValue7;
-  integerValue3 = parameter2[2];
-  parameter2[2] = integerValue3 + 1;
-  floatValue7 = (long double)Script_GetArgReal(integerValue2,integerValue3);
-  *(float *)(integerValue1 + 0x124) = (float)(floatValue7 * (long double)0.033333335);
-  integerValue3 = parameter2[2];
-  parameter2[2] = integerValue3 + 1;
-  floatValue7 = (long double)Script_GetArgReal(integerValue2,integerValue3);
-  *(float *)(integerValue1 + 0x128) = (float)floatValue7;
-  integerValue3 = parameter2[2];
-  parameter2[2] = integerValue3 + 1;
-  floatValue7 = (long double)Script_GetArgReal(integerValue2,integerValue3);
-  *(float *)(integerValue1 + 300) = (float)(floatValue7 * (long double)4096.0);
-  integerValue3 = parameter2[2];
-  parameter2[2] = integerValue3 + 1;
-  floatValue7 = (long double)Script_GetArgReal(integerValue2,integerValue3);
-  *(float *)(integerValue1 + 0x130) = (float)(floatValue7 * (long double)4096.0);
-  integerValue3 = parameter2[2];
-  parameter2[2] = integerValue3 + 1;
-  floatValue7 = (long double)Script_GetArgReal(integerValue2,integerValue3);
-  *(float *)(integerValue1 + 0x134) = (float)floatValue7;
-  integerValue3 = parameter2[2];
-  parameter2[2] = integerValue3 + 1;
-  floatValue7 = (long double)Script_GetArgReal(integerValue2,integerValue3);
-  *(float *)(integerValue1 + 0x138) = (float)floatValue7;
-  integerValue3 = parameter2[2];
-  parameter2[2] = integerValue3 + 1;
-  Script_GetArgString(integerValue2,integerValue3,integerValue1 + 0x13c,0x100);
-  integerValue3 = parameter2[2];
-  parameter2[2] = integerValue3 + 1;
-  Script_GetArgString(integerValue2,integerValue3,integerValue1 + 0x23c,0x10);
-  unsignedValue6 = Game_AddSprite(integerValue1 + 0x13c);
-  *(uint32_t *)(integerValue1 + 0x24c) = unsignedValue6;
+  iVal1 = *arg2;
+  iVal2 = arg2[1];
+  uVal4 = PhysicsObjType_GetParseEvent();
+  uVal5 = Vehicle_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uVal5 & 0xffff)])(arg1,arg2);
+  iVal3 = arg2[2];
+  arg2[2] = iVal3 + 1;
+  uVal6 = Script_GetArgInt(iVal2,iVal3);
+  *(uint32_t *)(iVal1 + 0x118) = uVal6;
+  iVal3 = arg2[2];
+  arg2[2] = iVal3 + 1;
+  uVal6 = Script_GetArgInt(iVal2,iVal3);
+  *(uint32_t *)(iVal1 + 0x11c) = uVal6;
+  iVal3 = arg2[2];
+  arg2[2] = iVal3 + 1;
+  fVal7 = (long double)Script_GetArgReal(iVal2,iVal3);
+  *(float *)(iVal1 + 0x120) = (float)fVal7;
+  iVal3 = arg2[2];
+  arg2[2] = iVal3 + 1;
+  fVal7 = (long double)Script_GetArgReal(iVal2,iVal3);
+  *(float *)(iVal1 + 0x124) = (float)(fVal7 * (long double)0.033333335);
+  iVal3 = arg2[2];
+  arg2[2] = iVal3 + 1;
+  fVal7 = (long double)Script_GetArgReal(iVal2,iVal3);
+  *(float *)(iVal1 + 0x128) = (float)fVal7;
+  iVal3 = arg2[2];
+  arg2[2] = iVal3 + 1;
+  fVal7 = (long double)Script_GetArgReal(iVal2,iVal3);
+  *(float *)(iVal1 + 300) = (float)(fVal7 * (long double)4096.0);
+  iVal3 = arg2[2];
+  arg2[2] = iVal3 + 1;
+  fVal7 = (long double)Script_GetArgReal(iVal2,iVal3);
+  *(float *)(iVal1 + 0x130) = (float)(fVal7 * (long double)4096.0);
+  iVal3 = arg2[2];
+  arg2[2] = iVal3 + 1;
+  fVal7 = (long double)Script_GetArgReal(iVal2,iVal3);
+  *(float *)(iVal1 + 0x134) = (float)fVal7;
+  iVal3 = arg2[2];
+  arg2[2] = iVal3 + 1;
+  fVal7 = (long double)Script_GetArgReal(iVal2,iVal3);
+  *(float *)(iVal1 + 0x138) = (float)fVal7;
+  iVal3 = arg2[2];
+  arg2[2] = iVal3 + 1;
+  Script_GetArgString(iVal2,iVal3,iVal1 + 0x13c,0x100);
+  iVal3 = arg2[2];
+  arg2[2] = iVal3 + 1;
+  Script_GetArgString(iVal2,iVal3,iVal1 + 0x23c,0x10);
+  uVal6 = Game_AddSprite(iVal1 + 0x13c);
+  *(uint32_t *)(iVal1 + 0x24c) = uVal6;
   return;
 }

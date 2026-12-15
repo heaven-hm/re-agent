@@ -17,14 +17,14 @@
 
 void RigidDynCubeObj_OpenD3D(void)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
   RigidDynCubeObj_Open();
-  unsignedValue1 = QCube_GetNearClipEvent(Camera_ApplyBandFilter);
-  unsignedValue1 = RigidDynCubeObj_GetType(unsignedValue1);
-  QTask_RemoveEventCallback(unsignedValue1);
-  unsignedValue1 = QObj_GetEvent(RigidDynCubeObj_GetSphereHandler);
-  unsignedValue1 = RigidDynCubeObj_GetType(unsignedValue1);
-  QTask_RemoveEventCallback(unsignedValue1);
+  uVal1 = QCube_GetNearClipEvent(Camera_ApplyBandFilter);
+  uVal1 = RigidDynCubeObj_GetType(uVal1);
+  QTask_RemoveEventCallback(uVal1);
+  uVal1 = QObj_GetEvent(RigidDynCubeObj_GetSphereHandler);
+  uVal1 = RigidDynCubeObj_GetType(uVal1);
+  QTask_RemoveEventCallback(uVal1);
   return;
 }

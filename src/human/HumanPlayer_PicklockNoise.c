@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_PicklockNoise
  * Module    : human
- * Signature : void HumanPlayer_PicklockNoise(uint32_t parameter1,int32_t parameter2)
+ * Signature : void HumanPlayer_PicklockNoise(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "human.h"
 
-void HumanPlayer_PicklockNoise(uint32_t parameter1,int32_t parameter2)
+void HumanPlayer_PicklockNoise(uint32_t arg1,int32_t arg2)
 {
-  uint32_t localValue_1c;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
-  uint32_t localValue_8;
-  int32_t localValue_4;
+  uint32_t local_1c;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  uint32_t local_c;
+  uint32_t local_8;
+  int32_t local_4;
 
-  localValue_1c = 0xc;
-  localValue_18 = *(uint32_t *)(parameter2 + 0xfc);
-  localValue_14 = 0x46;
-  localValue_10 = 0x46a00000;
-  localValue_c = DynCubeObj_GetPosition(parameter2);
-  localValue_8 = parameter1;
-  localValue_4 = parameter2;
-  HumanAI_Broadcast(&localValue_1c);
+  local_1c = 0xc;
+  local_18 = *(uint32_t *)(arg2 + 0xfc);
+  local_14 = 0x46;
+  local_10 = 0x46a00000;
+  local_c = DynCubeObj_GetPosition(arg2);
+  local_8 = arg1;
+  local_4 = arg2;
+  HumanAI_Broadcast(&local_1c);
   return;
 }

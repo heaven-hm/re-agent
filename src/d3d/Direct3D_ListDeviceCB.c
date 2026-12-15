@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_ListDeviceCB
  * Module    : d3d
- * Signature : uint32_t Direct3D_ListDeviceCB(char *parameter1,uint32_t parameter2,uint32_t *parameter3,int32_t *parameter4)
+ * Signature : uint32_t Direct3D_ListDeviceCB(char *arg1,uint32_t arg2,uint32_t *arg3,int32_t *arg4)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3D_ListDeviceCB(char *parameter1,uint32_t parameter2,uint32_t *parameter3,int32_t *parameter4)
+uint32_t Direct3D_ListDeviceCB(char *arg1,uint32_t arg2,uint32_t *arg3,int32_t *arg4)
 {
-  int32_t *pointerValue1;
-  char characterValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  uint32_t *unsignedPointer6;
-  int32_t *pointerValue7;
-  char *codePointer8;
-  uint32_t *unsignedPointer9;
-  int32_t *pointerValue10;
+  int32_t *ptrVal1;
+  char cVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  uint32_t *uPtr6;
+  int32_t *ptrVal7;
+  char *cPtr8;
+  uint32_t *uPtr9;
+  int32_t *ptrVal10;
 
-  if (*parameter4 == 1) {
-    if ((parameter4[2] != 0) && (integerValue3 = Unresolved_004A5BB0(parameter1,parameter4[2]), integerValue3 == 0)) {
+  if (*arg4 == 1) {
+    if ((arg4[2] != 0) && (iVal3 = Unresolved_004A5BB0(arg1,arg4[2]), iVal3 == 0)) {
       return 1;
     }
-    unsignedValue4 = 0xffffffff;
-    pointerValue1 = (int32_t *)(parameter4[5] + *(int32_t *)parameter4[6] * 0x668);
+    uVal4 = 0xffffffff;
+    ptrVal1 = (int32_t *)(arg4[5] + *(int32_t *)arg4[6] * 0x668);
     do {
-      codePointer8 = parameter1;
-      if (unsignedValue4 == 0) break;
-      unsignedValue4 = unsignedValue4 - 1;
-      codePointer8 = parameter1 + 1;
-      characterValue2 = *parameter1;
-      parameter1 = codePointer8;
-    } while (characterValue2 != '\0');
-    unsignedValue4 = ~unsignedValue4;
-    pointerValue7 = (int32_t *)(codePointer8 + -unsignedValue4);
-    pointerValue10 = pointerValue1 + 0x13e;
-    for (unsignedValue5 = unsignedValue4 >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-      *pointerValue10 = *pointerValue7;
-      pointerValue7 = pointerValue7 + 1;
-      pointerValue10 = pointerValue10 + 1;
+      cPtr8 = arg1;
+      if (uVal4 == 0) break;
+      uVal4 = uVal4 - 1;
+      cPtr8 = arg1 + 1;
+      cVal2 = *arg1;
+      arg1 = cPtr8;
+    } while (cVal2 != '\0');
+    uVal4 = ~uVal4;
+    ptrVal7 = (int32_t *)(cPtr8 + -uVal4);
+    ptrVal10 = ptrVal1 + 0x13e;
+    for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+      *ptrVal10 = *ptrVal7;
+      ptrVal7 = ptrVal7 + 1;
+      ptrVal10 = ptrVal10 + 1;
     }
-    for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-      *(char *)pointerValue10 = (char)*pointerValue7;
-      pointerValue7 = (int32_t *)((int32_t)pointerValue7 + 1);
-      pointerValue10 = (int32_t *)((int32_t)pointerValue10 + 1);
+    for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+      *(char *)ptrVal10 = (char)*ptrVal7;
+      ptrVal7 = (int32_t *)((int32_t)ptrVal7 + 1);
+      ptrVal10 = (int32_t *)((int32_t)ptrVal10 + 1);
     }
-    unsignedPointer6 = parameter3;
-    unsignedPointer9 = (uint32_t *)(pointerValue1 + 0x15e);
-    for (integerValue3 = 0x3b; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-      *unsignedPointer9 = *unsignedPointer6;
-      unsignedPointer6 = unsignedPointer6 + 1;
-      unsignedPointer9 = unsignedPointer9 + 1;
+    uPtr6 = arg3;
+    uPtr9 = (uint32_t *)(ptrVal1 + 0x15e);
+    for (iVal3 = 0x3b; iVal3 != 0; iVal3 = iVal3 + -1) {
+      *uPtr9 = *uPtr6;
+      uPtr6 = uPtr6 + 1;
+      uPtr9 = uPtr9 + 1;
     }
-    pointerValue7 = parameter4 + 9;
-    pointerValue10 = pointerValue1;
-    for (integerValue3 = 0x13e; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-      *pointerValue10 = *pointerValue7;
-      pointerValue7 = pointerValue7 + 1;
-      pointerValue10 = pointerValue10 + 1;
+    ptrVal7 = arg4 + 9;
+    ptrVal10 = ptrVal1;
+    for (iVal3 = 0x13e; iVal3 != 0; iVal3 = iVal3 + -1) {
+      *ptrVal10 = *ptrVal7;
+      ptrVal7 = ptrVal7 + 1;
+      ptrVal10 = ptrVal10 + 1;
     }
-    pointerValue1[0x199] = *parameter3 >> 0x13 & 1;
-    *(int32_t *)parameter4[6] = *(int32_t *)parameter4[6] + 1;
-    if (parameter4[2] != 0) {
+    ptrVal1[0x199] = *arg3 >> 0x13 & 1;
+    *(int32_t *)arg4[6] = *(int32_t *)arg4[6] + 1;
+    if (arg4[2] != 0) {
       return 0;
     }
   }

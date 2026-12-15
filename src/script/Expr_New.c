@@ -3,7 +3,7 @@
  *
  * Name      : Expr_New
  * Module    : script
- * Signature : uint32_t * Expr_New(int32_t parameter1,char *parameter2,int32_t parameter3,int32_t parameter4)
+ * Signature : uint32_t * Expr_New(int32_t arg1,char *arg2,int32_t arg3,int32_t arg4)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,199 +15,199 @@
  */
 #include "script.h"
 
-uint32_t * Expr_New(int32_t parameter1,char *parameter2,int32_t parameter3,int32_t parameter4)
+uint32_t * Expr_New(int32_t arg1,char *arg2,int32_t arg3,int32_t arg4)
 {
-  char characterValue1;
-  uint8_t unsignedValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  char *codePointer7;
-  uint32_t *unsignedPointer8;
-  char *codePointer9;
-  char *codePointer10;
+  char cVal1;
+  uint8_t uVal2;
+  uint32_t *uPtr3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  char *cPtr7;
+  uint32_t *uPtr8;
+  char *cPtr9;
+  char *cPtr10;
 
-  unsignedValue4 = 0;
-  if (parameter4 == 0) {
-    if ((parameter1 == 2) || (parameter1 == 5)) {
-      unsignedValue4 = 0xffffffff;
-      codePointer7 = parameter2;
+  uVal4 = 0;
+  if (arg4 == 0) {
+    if ((arg1 == 2) || (arg1 == 5)) {
+      uVal4 = 0xffffffff;
+      cPtr7 = arg2;
       do {
-        if (unsignedValue4 == 0) break;
-        unsignedValue4 = unsignedValue4 - 1;
-        characterValue1 = *codePointer7;
-        codePointer7 = codePointer7 + 1;
-      } while (characterValue1 != '\0');
-      unsignedValue4 = ~unsignedValue4;
+        if (uVal4 == 0) break;
+        uVal4 = uVal4 - 1;
+        cVal1 = *cPtr7;
+        cPtr7 = cPtr7 + 1;
+      } while (cVal1 != '\0');
+      uVal4 = ~uVal4;
     }
   }
   else {
-    unsignedValue4 = 0xffffffff;
-    codePointer7 = *(char **)(parameter4 + 8);
+    uVal4 = 0xffffffff;
+    cPtr7 = *(char **)(arg4 + 8);
     do {
-      if (unsignedValue4 == 0) break;
-      unsignedValue4 = unsignedValue4 - 1;
-      characterValue1 = *codePointer7;
-      codePointer7 = codePointer7 + 1;
-    } while (characterValue1 != '\0');
-    unsignedValue5 = 0xffffffff;
-    codePointer7 = parameter2;
+      if (uVal4 == 0) break;
+      uVal4 = uVal4 - 1;
+      cVal1 = *cPtr7;
+      cPtr7 = cPtr7 + 1;
+    } while (cVal1 != '\0');
+    uVal5 = 0xffffffff;
+    cPtr7 = arg2;
     do {
-      if (unsignedValue5 == 0) break;
-      unsignedValue5 = unsignedValue5 - 1;
-      characterValue1 = *codePointer7;
-      codePointer7 = codePointer7 + 1;
-    } while (characterValue1 != '\0');
-    unsignedValue4 = ~unsignedValue4 + (~unsignedValue5 - 1);
+      if (uVal5 == 0) break;
+      uVal5 = uVal5 - 1;
+      cVal1 = *cPtr7;
+      cPtr7 = cPtr7 + 1;
+    } while (cVal1 != '\0');
+    uVal4 = ~uVal4 + (~uVal5 - 1);
   }
-  unsignedPointer3 = (uint32_t *)Mem_Alloc(unsignedValue4 + 0x28,4);
-  unsignedPointer8 = unsignedPointer3;
-  for (integerValue6 = 10; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-    *unsignedPointer8 = 0;
-    unsignedPointer8 = unsignedPointer8 + 1;
+  uPtr3 = (uint32_t *)Mem_Alloc(uVal4 + 0x28,4);
+  uPtr8 = uPtr3;
+  for (iVal6 = 10; iVal6 != 0; iVal6 = iVal6 + -1) {
+    *uPtr8 = 0;
+    uPtr8 = uPtr8 + 1;
   }
-  *(char *)unsignedPointer3 = (char)parameter1;
-  unsignedPointer3[9] = parameter3 + 1;
-  switch(parameter1) {
+  *(char *)uPtr3 = (char)arg1;
+  uPtr3[9] = arg3 + 1;
+  switch(arg1) {
   case 1:
-    unsignedPointer3[2] = *(uint32_t *)parameter2;
-    return unsignedPointer3;
+    uPtr3[2] = *(uint32_t *)arg2;
+    return uPtr3;
   case 2:
-    unsignedPointer3[2] = unsignedPointer3 + 10;
-    if (parameter4 != 0) {
-      unsignedValue4 = 0xffffffff;
-      codePointer7 = *(char **)(parameter4 + 8);
+    uPtr3[2] = uPtr3 + 10;
+    if (arg4 != 0) {
+      uVal4 = 0xffffffff;
+      cPtr7 = *(char **)(arg4 + 8);
       do {
-        codePointer10 = codePointer7;
-        if (unsignedValue4 == 0) break;
-        unsignedValue4 = unsignedValue4 - 1;
-        codePointer10 = codePointer7 + 1;
-        characterValue1 = *codePointer7;
-        codePointer7 = codePointer10;
-      } while (characterValue1 != '\0');
-      unsignedValue4 = ~unsignedValue4;
-      codePointer7 = codePointer10 + -unsignedValue4;
-      codePointer10 = (char *)(unsignedPointer3 + 10);
-      for (unsignedValue5 = unsignedValue4 >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-        *(uint32_t *)codePointer10 = *(uint32_t *)codePointer7;
-        codePointer7 = codePointer7 + 4;
-        codePointer10 = codePointer10 + 4;
+        cPtr10 = cPtr7;
+        if (uVal4 == 0) break;
+        uVal4 = uVal4 - 1;
+        cPtr10 = cPtr7 + 1;
+        cVal1 = *cPtr7;
+        cPtr7 = cPtr10;
+      } while (cVal1 != '\0');
+      uVal4 = ~uVal4;
+      cPtr7 = cPtr10 + -uVal4;
+      cPtr10 = (char *)(uPtr3 + 10);
+      for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+        *(uint32_t *)cPtr10 = *(uint32_t *)cPtr7;
+        cPtr7 = cPtr7 + 4;
+        cPtr10 = cPtr10 + 4;
       }
-      for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-        *codePointer10 = *codePointer7;
-        codePointer7 = codePointer7 + 1;
-        codePointer10 = codePointer10 + 1;
+      for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+        *cPtr10 = *cPtr7;
+        cPtr7 = cPtr7 + 1;
+        cPtr10 = cPtr10 + 1;
       }
-      unsignedValue4 = 0xffffffff;
+      uVal4 = 0xffffffff;
       do {
-        codePointer7 = parameter2;
-        if (unsignedValue4 == 0) break;
-        unsignedValue4 = unsignedValue4 - 1;
-        codePointer7 = parameter2 + 1;
-        characterValue1 = *parameter2;
-        parameter2 = codePointer7;
-      } while (characterValue1 != '\0');
-      unsignedValue4 = ~unsignedValue4;
-      integerValue6 = -1;
-      codePointer10 = (char *)unsignedPointer3[2];
+        cPtr7 = arg2;
+        if (uVal4 == 0) break;
+        uVal4 = uVal4 - 1;
+        cPtr7 = arg2 + 1;
+        cVal1 = *arg2;
+        arg2 = cPtr7;
+      } while (cVal1 != '\0');
+      uVal4 = ~uVal4;
+      iVal6 = -1;
+      cPtr10 = (char *)uPtr3[2];
       do {
-        codePointer9 = codePointer10;
-        if (integerValue6 == 0) break;
-        integerValue6 = integerValue6 + -1;
-        codePointer9 = codePointer10 + 1;
-        characterValue1 = *codePointer10;
-        codePointer10 = codePointer9;
-      } while (characterValue1 != '\0');
-      codePointer7 = codePointer7 + -unsignedValue4;
-      codePointer10 = codePointer9 + -1;
-      for (unsignedValue5 = unsignedValue4 >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-        *(uint32_t *)codePointer10 = *(uint32_t *)codePointer7;
-        codePointer7 = codePointer7 + 4;
-        codePointer10 = codePointer10 + 4;
+        cPtr9 = cPtr10;
+        if (iVal6 == 0) break;
+        iVal6 = iVal6 + -1;
+        cPtr9 = cPtr10 + 1;
+        cVal1 = *cPtr10;
+        cPtr10 = cPtr9;
+      } while (cVal1 != '\0');
+      cPtr7 = cPtr7 + -uVal4;
+      cPtr10 = cPtr9 + -1;
+      for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+        *(uint32_t *)cPtr10 = *(uint32_t *)cPtr7;
+        cPtr7 = cPtr7 + 4;
+        cPtr10 = cPtr10 + 4;
       }
-      for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-        *codePointer10 = *codePointer7;
-        codePointer7 = codePointer7 + 1;
-        codePointer10 = codePointer10 + 1;
+      for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+        *cPtr10 = *cPtr7;
+        cPtr7 = cPtr7 + 1;
+        cPtr10 = cPtr10 + 1;
       }
-      codePointer7 = *(char **)(parameter4 + 0x20);
-      if (codePointer7 != (char *)0x0) {
-        if (*(int32_t *)(codePointer7 + 0x18) == parameter4) {
-          *(uint32_t **)(codePointer7 + 0x18) = unsignedPointer3;
-          unsignedPointer3[8] = *(uint32_t *)(parameter4 + 0x20);
-          Expr_Free(parameter4);
-          return unsignedPointer3;
+      cPtr7 = *(char **)(arg4 + 0x20);
+      if (cPtr7 != (char *)0x0) {
+        if (*(int32_t *)(cPtr7 + 0x18) == arg4) {
+          *(uint32_t **)(cPtr7 + 0x18) = uPtr3;
+          uPtr3[8] = *(uint32_t *)(arg4 + 0x20);
+          Expr_Free(arg4);
+          return uPtr3;
         }
-        if (*(int32_t *)(codePointer7 + 0x1c) == parameter4) {
-          *(uint32_t **)(codePointer7 + 0x1c) = unsignedPointer3;
-          unsignedPointer3[8] = *(uint32_t *)(parameter4 + 0x20);
-          Expr_Free(parameter4);
-          return unsignedPointer3;
+        if (*(int32_t *)(cPtr7 + 0x1c) == arg4) {
+          *(uint32_t **)(cPtr7 + 0x1c) = uPtr3;
+          uPtr3[8] = *(uint32_t *)(arg4 + 0x20);
+          Expr_Free(arg4);
+          return uPtr3;
         }
-        if (*codePointer7 != '\x06') {
+        if (*cPtr7 != '\x06') {
           Error_Show(string_Internal_error_005476e8);
           do {
                     // WARNING: Do nothing block with infinite loop
           } while( true );
         }
-        *(uint32_t **)(codePointer7 + 8) = unsignedPointer3;
-        unsignedPointer3[8] = *(uint32_t *)(parameter4 + 0x20);
+        *(uint32_t **)(cPtr7 + 8) = uPtr3;
+        uPtr3[8] = *(uint32_t *)(arg4 + 0x20);
       }
-      Expr_Free(parameter4);
-      return unsignedPointer3;
+      Expr_Free(arg4);
+      return uPtr3;
     }
     break;
   case 3:
-    unsignedPointer3[2] = *(uint32_t *)parameter2;
-    unsignedPointer3[3] = *(uint32_t *)(parameter2 + 4);
-    return unsignedPointer3;
+    uPtr3[2] = *(uint32_t *)arg2;
+    uPtr3[3] = *(uint32_t *)(arg2 + 4);
+    return uPtr3;
   case 5:
-    unsignedPointer3[2] = 0;
-    unsignedPointer3[4] = unsignedPointer3 + 10;
-    unsignedPointer3[3] = 0;
+    uPtr3[2] = 0;
+    uPtr3[4] = uPtr3 + 10;
+    uPtr3[3] = 0;
     break;
   case 7:
-    *(uint8_t *)((int32_t)unsignedPointer3 + 1) = 0x1d;
-    unsignedValue2 = Expr_Precedence(0x1d);
-    *(uint8_t *)((int32_t)unsignedPointer3 + 2) = unsignedValue2;
+    *(uint8_t *)((int32_t)uPtr3 + 1) = 0x1d;
+    uVal2 = Expr_Precedence(0x1d);
+    *(uint8_t *)((int32_t)uPtr3 + 2) = uVal2;
   case 4:
   case 6:
-    unsignedPointer3[2] = parameter2;
-    return unsignedPointer3;
+    uPtr3[2] = arg2;
+    return uPtr3;
   case 8:
-    characterValue1 = *parameter2;
-    *(char *)((int32_t)unsignedPointer3 + 1) = characterValue1;
-    unsignedValue2 = Expr_Precedence((int32_t)characterValue1);
-    *(uint8_t *)((int32_t)unsignedPointer3 + 2) = unsignedValue2;
-    return unsignedPointer3;
+    cVal1 = *arg2;
+    *(char *)((int32_t)uPtr3 + 1) = cVal1;
+    uVal2 = Expr_Precedence((int32_t)cVal1);
+    *(uint8_t *)((int32_t)uPtr3 + 2) = uVal2;
+    return uPtr3;
   default:
     Error_Show(string_Script_Internal_Error_Illegal_e_005476b4);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  unsignedValue4 = 0xffffffff;
+  uVal4 = 0xffffffff;
   do {
-    codePointer7 = parameter2;
-    if (unsignedValue4 == 0) break;
-    unsignedValue4 = unsignedValue4 - 1;
-    codePointer7 = parameter2 + 1;
-    characterValue1 = *parameter2;
-    parameter2 = codePointer7;
-  } while (characterValue1 != '\0');
-  unsignedValue4 = ~unsignedValue4;
-  codePointer7 = codePointer7 + -unsignedValue4;
-  codePointer10 = (char *)(unsignedPointer3 + 10);
-  for (unsignedValue5 = unsignedValue4 >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-    *(uint32_t *)codePointer10 = *(uint32_t *)codePointer7;
-    codePointer7 = codePointer7 + 4;
-    codePointer10 = codePointer10 + 4;
+    cPtr7 = arg2;
+    if (uVal4 == 0) break;
+    uVal4 = uVal4 - 1;
+    cPtr7 = arg2 + 1;
+    cVal1 = *arg2;
+    arg2 = cPtr7;
+  } while (cVal1 != '\0');
+  uVal4 = ~uVal4;
+  cPtr7 = cPtr7 + -uVal4;
+  cPtr10 = (char *)(uPtr3 + 10);
+  for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+    *(uint32_t *)cPtr10 = *(uint32_t *)cPtr7;
+    cPtr7 = cPtr7 + 4;
+    cPtr10 = cPtr10 + 4;
   }
-  for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *codePointer10 = *codePointer7;
-    codePointer7 = codePointer7 + 1;
-    codePointer10 = codePointer10 + 1;
+  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *cPtr10 = *cPtr7;
+    cPtr7 = cPtr7 + 1;
+    cPtr10 = cPtr10 + 1;
   }
-  return unsignedPointer3;
+  return uPtr3;
 }

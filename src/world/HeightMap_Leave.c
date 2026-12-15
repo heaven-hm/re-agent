@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Leave
  * Module    : world
- * Signature : void HeightMap_Leave(int32_t parameter1)
+ * Signature : void HeightMap_Leave(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "world.h"
 
-void HeightMap_Leave(int32_t parameter1)
+void HeightMap_Leave(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  if (*(int32_t *)(parameter1 + 0xe8) != 0) {
+  if (*(int32_t *)(arg1 + 0xe8) != 0) {
     globalData_00ba2058 = 0;
-    integerValue1 = globalData_00b97df4 + -1;
-    integerValue2 = globalData_00b97df4 + -2;
-    globalData_00b97df4 = integerValue1;
-    if (-1 < integerValue2) {
-      globalData_00ba2058 = *(uint32_t *)(&globalData_00b97d40 + integerValue2 * 4);
+    iVal1 = globalData_00b97df4 + -1;
+    iVal2 = globalData_00b97df4 + -2;
+    globalData_00b97df4 = iVal1;
+    if (-1 < iVal2) {
+      globalData_00ba2058 = *(uint32_t *)(&globalData_00b97d40 + iVal2 * 4);
     }
   }
   return;

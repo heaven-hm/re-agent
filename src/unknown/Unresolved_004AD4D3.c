@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AD4D3
  * Module    : unknown
- * Signature : int32_t Unresolved_004AD4D3(LCID parameter1,DWORD parameter2,LPCSTR parameter3,int32_t parameter4,LPWSTR parameter5, int32_t parameter6,UINT parameter7,int32_t parameter8)
+ * Signature : int32_t Unresolved_004AD4D3(LCID arg1,DWORD arg2,LPCSTR arg3,int32_t arg4,LPWSTR arg5, int32_t arg6,UINT arg7,int32_t arg8)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004AD4D3(LCID parameter1,DWORD parameter2,LPCSTR parameter3,int32_t parameter4,LPWSTR parameter5, int32_t parameter6,UINT parameter7,int32_t parameter8)
+int32_t Unresolved_004AD4D3(LCID arg1,DWORD arg2,LPCSTR arg3,int32_t arg4,LPWSTR arg5, int32_t arg6,UINT arg7,int32_t arg8)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
   uint8_t uStack00000000;
   WCHAR aWStack_2e [13];
-  void *localValue_14;
-  uint32_t stackUnsignedValue_10;
-  uint8_t *stackUnsignedPointer_c;
-  uint32_t localValue_8;
+  void *local_14;
+  uint32_t stackU_10;
+  uint8_t *stackUPtr_c;
+  uint32_t local_8;
 
-  localValue_8 = 0xffffffff;
-  stackUnsignedPointer_c = &globalData_00534878;
-  stackUnsignedValue_10 = 0x4a67ec;
-  localValue_14 = ExceptionList;
-  ExceptionList = &localValue_14;
+  local_8 = 0xffffffff;
+  stackUPtr_c = &globalData_00534878;
+  stackU_10 = 0x4a67ec;
+  local_14 = ExceptionList;
+  ExceptionList = &local_14;
   if (globalData_0093624c == 0) {
-    ExceptionList = &localValue_14;
-    integerValue1 = LCMapStringW(0,0x100,L"",1,(LPWSTR)0x0,0);
-    if (integerValue1 == 0) {
-      integerValue1 = LCMapStringA(0,0x100,"",1,(LPSTR)0x0,0);
-      if (integerValue1 == 0) {
-        ExceptionList = localValue_14;
+    ExceptionList = &local_14;
+    iVal1 = LCMapStringW(0,0x100,L"",1,(LPWSTR)0x0,0);
+    if (iVal1 == 0) {
+      iVal1 = LCMapStringA(0,0x100,"",1,(LPSTR)0x0,0);
+      if (iVal1 == 0) {
+        ExceptionList = local_14;
         return 0;
       }
       globalData_0093624c = 2;
@@ -46,78 +46,78 @@ int32_t Unresolved_004AD4D3(LCID parameter1,DWORD parameter2,LPCSTR parameter3,i
       globalData_0093624c = 1;
     }
   }
-  if (0 < parameter4) {
-    parameter4 = Unresolved_004AD6F7(parameter3,parameter4);
+  if (0 < arg4) {
+    arg4 = Unresolved_004AD6F7(arg3,arg4);
   }
   if (globalData_0093624c == 2) {
-    integerValue1 = LCMapStringA(parameter1,parameter2,parameter3,parameter4,(LPSTR)parameter5,parameter6);
-    ExceptionList = localValue_14;
-    return integerValue1;
+    iVal1 = LCMapStringA(arg1,arg2,arg3,arg4,(LPSTR)arg5,arg6);
+    ExceptionList = local_14;
+    return iVal1;
   }
   if (globalData_0093624c == 1) {
-    if (parameter7 == 0) {
-      parameter7 = globalData_009361f4;
+    if (arg7 == 0) {
+      arg7 = globalData_009361f4;
     }
-    integerValue1 = MultiByteToWideChar(parameter7,(-(uint32_t)(parameter8 != 0) & 8) + 1,parameter3,parameter4,(LPWSTR)0x0,
+    iVal1 = MultiByteToWideChar(arg7,(-(uint32_t)(arg8 != 0) & 8) + 1,arg3,arg4,(LPWSTR)0x0,
                                 0);
-    if (integerValue1 == 0) {
-      ExceptionList = localValue_14;
+    if (iVal1 == 0) {
+      ExceptionList = local_14;
       return 0;
     }
-    localValue_8 = 0;
+    local_8 = 0;
     Unresolved_004A54A0();
-    localValue_8 = 0xffffffff;
+    local_8 = 0xffffffff;
     if (&uStack00000000 == (uint8_t *)0x3c) {
-      ExceptionList = localValue_14;
+      ExceptionList = local_14;
       return 0;
     }
-    integerValue2 = MultiByteToWideChar(parameter7,1,parameter3,parameter4,aWStack_2e + -7,integerValue1);
-    if (integerValue2 == 0) {
-      ExceptionList = localValue_14;
+    iVal2 = MultiByteToWideChar(arg7,1,arg3,arg4,aWStack_2e + -7,iVal1);
+    if (iVal2 == 0) {
+      ExceptionList = local_14;
       return 0;
     }
-    integerValue2 = LCMapStringW(parameter1,parameter2,aWStack_2e + -7,integerValue1,(LPWSTR)0x0,0);
-    if (integerValue2 == 0) {
-      ExceptionList = localValue_14;
+    iVal2 = LCMapStringW(arg1,arg2,aWStack_2e + -7,iVal1,(LPWSTR)0x0,0);
+    if (iVal2 == 0) {
+      ExceptionList = local_14;
       return 0;
     }
-    if ((parameter2 & 0x400) == 0) {
-      localValue_8 = 1;
+    if ((arg2 & 0x400) == 0) {
+      local_8 = 1;
       Unresolved_004A54A0();
-      localValue_8 = 0xffffffff;
+      local_8 = 0xffffffff;
       if (&uStack00000000 == (uint8_t *)0x3c) {
-        ExceptionList = localValue_14;
+        ExceptionList = local_14;
         return 0;
       }
-      integerValue1 = LCMapStringW(parameter1,parameter2,aWStack_2e + -7,integerValue1,aWStack_2e + -7,integerValue2);
-      if (integerValue1 == 0) {
-        ExceptionList = localValue_14;
+      iVal1 = LCMapStringW(arg1,arg2,aWStack_2e + -7,iVal1,aWStack_2e + -7,iVal2);
+      if (iVal1 == 0) {
+        ExceptionList = local_14;
         return 0;
       }
-      if (parameter6 == 0) {
-        parameter6 = 0;
-        parameter5 = (LPWSTR)0x0;
+      if (arg6 == 0) {
+        arg6 = 0;
+        arg5 = (LPWSTR)0x0;
       }
-      integerValue2 = WideCharToMultiByte(parameter7,0x220,aWStack_2e + -7,integerValue2,(LPSTR)parameter5,parameter6,
+      iVal2 = WideCharToMultiByte(arg7,0x220,aWStack_2e + -7,iVal2,(LPSTR)arg5,arg6,
                                   (LPCSTR)0x0,(LPBOOL)0x0);
-      integerValue1 = integerValue2;
+      iVal1 = iVal2;
     }
     else {
-      if (parameter6 == 0) {
-        ExceptionList = localValue_14;
-        return integerValue2;
+      if (arg6 == 0) {
+        ExceptionList = local_14;
+        return iVal2;
       }
-      if (parameter6 < integerValue2) {
-        ExceptionList = localValue_14;
+      if (arg6 < iVal2) {
+        ExceptionList = local_14;
         return 0;
       }
-      integerValue1 = LCMapStringW(parameter1,parameter2,aWStack_2e + -7,integerValue1,parameter5,parameter6);
+      iVal1 = LCMapStringW(arg1,arg2,aWStack_2e + -7,iVal1,arg5,arg6);
     }
-    if (integerValue1 != 0) {
-      ExceptionList = localValue_14;
-      return integerValue2;
+    if (iVal1 != 0) {
+      ExceptionList = local_14;
+      return iVal2;
     }
   }
-  ExceptionList = localValue_14;
+  ExceptionList = local_14;
   return 0;
 }

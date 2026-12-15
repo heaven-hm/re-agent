@@ -3,7 +3,7 @@
  *
  * Name      : Random_Float
  * Module    : misc
- * Signature : long double Random_Float(uint32_t *parameter1)
+ * Signature : long double Random_Float(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "misc.h"
 
-long double Random_Float(uint32_t *parameter1)
+long double Random_Float(uint32_t *arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = parameter1[2] ^ *parameter1 >> 7;
-  parameter1[2] = unsignedValue1;
-  unsignedValue1 = parameter1[1] ^ unsignedValue1;
-  parameter1[1] = unsignedValue1;
-  unsignedValue1 = *parameter1 + unsignedValue1;
-  *parameter1 = unsignedValue1;
-  return (long double)(unsignedValue1 & 0xffff) * (long double)1.52587890625e-05;
+  uVal1 = arg1[2] ^ *arg1 >> 7;
+  arg1[2] = uVal1;
+  uVal1 = arg1[1] ^ uVal1;
+  arg1[1] = uVal1;
+  uVal1 = *arg1 + uVal1;
+  *arg1 = uVal1;
+  return (long double)(uVal1 & 0xffff) * (long double)1.52587890625e-05;
 }

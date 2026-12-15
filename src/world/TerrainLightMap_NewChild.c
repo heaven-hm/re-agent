@@ -3,7 +3,7 @@
  *
  * Name      : TerrainLightMap_NewChild
  * Module    : world
- * Signature : int32_t TerrainLightMap_NewChild(uint32_t parameter1,int32_t parameter2,uint32_t *parameter3)
+ * Signature : int32_t TerrainLightMap_NewChild(uint32_t arg1,int32_t arg2,uint32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,40 +15,41 @@
  */
 #include "world.h"
 
-int32_t TerrainLightMap_NewChild(uint32_t parameter1,int32_t parameter2,uint32_t *parameter3)
+int32_t TerrainLightMap_NewChild(uint32_t arg1,int32_t arg2,uint32_t *arg3)
 {
-  char characterValue1;
-  uint16_t extraOutputRegister;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t *unsignedPointer5;
+  char cVal1;
+  uint16_t extraOutVar;
+  int32_t iVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint16_t extraOutVar00;
+  uint32_t *uPtr5;
 
-  characterValue1 = Mem_GetMode();
-  if (characterValue1 == '\0') {
+  cVal1 = Mem_GetMode();
+  if (cVal1 == '\0') {
     Mem_SetDefaultMode();
-    integerValue2 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a76cdc) & 0xFFFFULL))),0);
+    iVal2 = Task_New(arg1,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a76cdc) & 0xFFFFULL))),0);
     Mem_ClearMode();
   }
   else {
-    integerValue2 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a76cdc) & 0xFFFFULL))),0);
+    iVal2 = Task_New(arg1,((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a76cdc) & 0xFFFFULL))),0);
   }
-  *(uint8_t *)(integerValue2 + 0xca) = 1;
-  *(uint32_t *)(integerValue2 + 0xb8) = *(uint32_t *)(parameter2 + 0xb8);
-  *(uint32_t *)(integerValue2 + 0xd8) = *(uint32_t *)(parameter2 + 0xd8);
-  *(uint32_t *)(integerValue2 + 0xd4) = *(uint32_t *)(parameter2 + 0xd4);
-  *(uint32_t *)(integerValue2 + 0xbc) = *(uint32_t *)(parameter2 + 0xbc);
-  *(uint32_t *)(integerValue2 + 0x108) = *(uint32_t *)(parameter2 + 0x108);
-  unsignedPointer5 = (uint32_t *)(integerValue2 + 0x70);
-  for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *unsignedPointer5 = *parameter3;
-    parameter3 = parameter3 + 1;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  *(uint8_t *)(iVal2 + 0xca) = 1;
+  *(uint32_t *)(iVal2 + 0xb8) = *(uint32_t *)(arg2 + 0xb8);
+  *(uint32_t *)(iVal2 + 0xd8) = *(uint32_t *)(arg2 + 0xd8);
+  *(uint32_t *)(iVal2 + 0xd4) = *(uint32_t *)(arg2 + 0xd4);
+  *(uint32_t *)(iVal2 + 0xbc) = *(uint32_t *)(arg2 + 0xbc);
+  *(uint32_t *)(iVal2 + 0x108) = *(uint32_t *)(arg2 + 0x108);
+  uPtr5 = (uint32_t *)(iVal2 + 0x70);
+  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *uPtr5 = *arg3;
+    arg3 = arg3 + 1;
+    uPtr5 = uPtr5 + 1;
   }
-  unsignedValue3 = Param_GetChangedEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c)] !=
+  uVal3 = Param_GetChangedEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c)])(integerValue2,0);
+    (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)])(iVal2,0);
   }
-  return integerValue2;
+  return iVal2;
 }

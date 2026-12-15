@@ -17,16 +17,16 @@
 
 void Unresolved_004A7290(int32_t flag,char *argument,char *number)
 {
-  uint32_t localValue_c;
-  uint32_t localValue_8;
+  uint32_t local_c;
+  uint32_t local_8;
 
   if (flag == 0) {
     Unresolved_004ACB45(&number,number);
     *(char **)argument = number;
     return;
   }
-  Unresolved_004ACB18(&localValue_c);
-  *(uint32_t *)argument = localValue_c;
-  *(uint32_t *)(argument + 4) = localValue_8;
+  Unresolved_004ACB18(&local_c);
+  *(uint32_t *)argument = local_c;
+  *(uint32_t *)(argument + 4) = local_8;
   return;
 }

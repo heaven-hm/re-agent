@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_CellSize
  * Module    : object
- * Signature : uint32_t DynCube_CellSize(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4,uint32_t parameter5,uint32_t parameter6)
+ * Signature : uint32_t DynCube_CellSize(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4,uint32_t arg5,uint32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "object.h"
 
-uint32_t DynCube_CellSize(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4,uint32_t parameter5,uint32_t parameter6)
+uint32_t DynCube_CellSize(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4,uint32_t arg5,uint32_t arg6)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  int32_t iVal1;
+  uint32_t uVal2;
 
-  unsignedValue2 = parameter1 ^ parameter4 | parameter2 ^ parameter5 | parameter3 ^ parameter6;
-  if (unsignedValue2 == 0) {
+  uVal2 = arg1 ^ arg4 | arg2 ^ arg5 | arg3 ^ arg6;
+  if (uVal2 == 0) {
     return 0x2000;
   }
-  integerValue1 = 0x1f;
-  if (unsignedValue2 != 0) {
-    for (; unsignedValue2 >> integerValue1 == 0; integerValue1 = integerValue1 + -1) {
+  iVal1 = 0x1f;
+  if (uVal2 != 0) {
+    for (; uVal2 >> iVal1 == 0; iVal1 = iVal1 + -1) {
     }
   }
-  unsignedValue2 = 1 << ((uint8_t)integerValue1 & 0x1f);
-  if (unsignedValue2 < 0x2000) {
+  uVal2 = 1 << ((uint8_t)iVal1 & 0x1f);
+  if (uVal2 < 0x2000) {
     return 0x2000;
   }
-  if (0x40000000 < unsignedValue2) {
-    unsignedValue2 = 0x40000000;
+  if (0x40000000 < uVal2) {
+    uVal2 = 0x40000000;
   }
-  return unsignedValue2;
+  return uVal2;
 }

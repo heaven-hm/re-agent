@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Create
  * Module    : menu
- * Signature : void ScrollListBox_Create(int32_t parameter1,uint32_t parameter2)
+ * Signature : void ScrollListBox_Create(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "menu.h"
 
-void ScrollListBox_Create(int32_t parameter1,uint32_t parameter2)
+void ScrollListBox_Create(int32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
+  uint32_t uVal1;
+  uint32_t uVal2;
 
-  unsignedValue1 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue1 & 0xffff])(parameter1,parameter2);
-  *(uint32_t *)(parameter1 + 0x1254) = 0;
-  ScrollListBox_Clear(parameter1);
-  VarString_Init(parameter1 + 0x12b0);
-  VarString_Init(parameter1 + 0x1300);
-  VarString_Init(parameter1 + 0x1350);
-  VarString_Init(parameter1 + 0x13a0);
-  *(uint8_t *)(parameter1 + 0x12a8) = 0;
-  *(uint32_t *)(parameter1 + 0x3c) = 1;
-  *(uint32_t *)(parameter1 + 0x40) = 1;
-  *(uint8_t *)(parameter1 + 0x125c) = 0;
-  *(uint32_t *)(parameter1 + 0x28) = 100;
-  *(uint32_t *)(parameter1 + 0x2c) = 100;
-  *(uint32_t *)(parameter1 + 0x12ac) = 0;
-  unsignedValue2 = SlideBar_NewVertical(0,*(uint32_t *)(parameter1 + 0x44));
-  *(uint32_t *)(parameter1 + 0x13f4) = unsignedValue2;
-  unsignedValue2 = MenuWindow_New(0,*(uint32_t *)(parameter1 + 0x44));
-  *(uint32_t *)(parameter1 + 0x13f8) = unsignedValue2;
-  *(uint8_t *)(parameter1 + 0x12aa) = 0;
+  uVal1 = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[uVal1 & 0xffff])(arg1,arg2);
+  *(uint32_t *)(arg1 + 0x1254) = 0;
+  ScrollListBox_Clear(arg1);
+  VarString_Init(arg1 + 0x12b0);
+  VarString_Init(arg1 + 0x1300);
+  VarString_Init(arg1 + 0x1350);
+  VarString_Init(arg1 + 0x13a0);
+  *(uint8_t *)(arg1 + 0x12a8) = 0;
+  *(uint32_t *)(arg1 + 0x3c) = 1;
+  *(uint32_t *)(arg1 + 0x40) = 1;
+  *(uint8_t *)(arg1 + 0x125c) = 0;
+  *(uint32_t *)(arg1 + 0x28) = 100;
+  *(uint32_t *)(arg1 + 0x2c) = 100;
+  *(uint32_t *)(arg1 + 0x12ac) = 0;
+  uVal2 = SlideBar_NewVertical(0,*(uint32_t *)(arg1 + 0x44));
+  *(uint32_t *)(arg1 + 0x13f4) = uVal2;
+  uVal2 = MenuWindow_New(0,*(uint32_t *)(arg1 + 0x44));
+  *(uint32_t *)(arg1 + 0x13f8) = uVal2;
+  *(uint8_t *)(arg1 + 0x12aa) = 0;
   return;
 }

@@ -17,8 +17,8 @@
 
 void FPU_SetTruncate(void)
 {
-  uint16_t inputRegister;
+  uint16_t inFPUControlWord;
 
-  globalData_006e5bc4 = inputRegister | 0xc00;
+  globalData_006e5bc4 = inFPUControlWord | 0xc00;
   return;
 }

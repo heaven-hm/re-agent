@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_BlastHandler
  * Module    : weapon
- * Signature : void Grenade_BlastHandler(int32_t parameter1,uint32_t parameter2)
+ * Signature : void Grenade_BlastHandler(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "weapon.h"
 
-void Grenade_BlastHandler(int32_t parameter1,uint32_t parameter2)
+void Grenade_BlastHandler(int32_t arg1,uint32_t arg2)
 {
-  float floatValue1;
-  long double floatValue2;
+  float fVal1;
+  long double fVal2;
 
-  if (*(int32_t *)(parameter1 + 0x720) != 0) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(int32_t *)(arg1 + 0x720) != 0) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
-    if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-      if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-        floatValue1 = *(float *)(parameter1 + 0xa0);
+    if (*(float *)(arg1 + 0x98) <= fVal1) {
+      if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+        fVal1 = *(float *)(arg1 + 0xa0);
       }
       else {
-        floatValue1 = *(float *)(parameter1 + 0x9c);
+        fVal1 = *(float *)(arg1 + 0x9c);
       }
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x98);
+      fVal1 = *(float *)(arg1 + 0x98);
     }
-    floatValue2 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),0);
-    floatValue2 = (long double)Game_BlastFalloff(parameter2,parameter1,parameter1 + 0x20,
-                                       (float)(floatValue2 * (long double)floatValue1));
-    if (floatValue2 != (long double)0.0) {
-      *(uint32_t *)(parameter1 + 0x720) = 0;
+    fVal2 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),0);
+    fVal2 = (long double)Game_BlastFalloff(arg2,arg1,arg1 + 0x20,
+                                       (float)(fVal2 * (long double)fVal1));
+    if (fVal2 != (long double)0.0) {
+      *(uint32_t *)(arg1 + 0x720) = 0;
     }
   }
   return;

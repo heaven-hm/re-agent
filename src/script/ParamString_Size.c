@@ -3,7 +3,7 @@
  *
  * Name      : ParamString_Size
  * Module    : script
- * Signature : void ParamString_Size(char *parameter1,uint32_t *parameter2)
+ * Signature : void ParamString_Size(char *arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "script.h"
 
-void ParamString_Size(char *parameter1,uint32_t *parameter2)
+void ParamString_Size(char *arg1,uint32_t *arg2)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
+  char cVal1;
+  uint32_t uVal2;
 
-  unsignedValue2 = 0xffffffff;
+  uVal2 = 0xffffffff;
   do {
-    if (unsignedValue2 == 0) break;
-    unsignedValue2 = unsignedValue2 - 1;
-    characterValue1 = *parameter1;
-    parameter1 = parameter1 + 1;
-  } while (characterValue1 != '\0');
-  *parameter2 = ~unsignedValue2;
+    if (uVal2 == 0) break;
+    uVal2 = uVal2 - 1;
+    cVal1 = *arg1;
+    arg1 = arg1 + 1;
+  } while (cVal1 != '\0');
+  *arg2 = ~uVal2;
   return;
 }

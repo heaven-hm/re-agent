@@ -3,7 +3,7 @@
  *
  * Name      : ModelLODSettings_Changed
  * Module    : render
- * Signature : void ModelLODSettings_Changed(int32_t parameter1)
+ * Signature : void ModelLODSettings_Changed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "render.h"
 
-void ModelLODSettings_Changed(int32_t parameter1)
+void ModelLODSettings_Changed(int32_t arg1)
 {
-  float floatValue1;
-  float *floatPointer2;
-  int32_t integerValue3;
-  float *floatPointer4;
-  int32_t integerValue5;
+  float fVal1;
+  float *fPtr2;
+  int32_t iVal3;
+  float *fPtr4;
+  int32_t iVal5;
 
-  integerValue3 = 0;
-  floatPointer2 = (float *)(parameter1 + 0x30);
-  floatPointer4 = floatPointer2;
+  iVal3 = 0;
+  fPtr2 = (float *)(arg1 + 0x30);
+  fPtr4 = fPtr2;
   do {
-    if ((integerValue3 != 0) && (*floatPointer4 < floatPointer4[-1])) {
-      *floatPointer4 = floatPointer4[-1];
+    if ((iVal3 != 0) && (*fPtr4 < fPtr4[-1])) {
+      *fPtr4 = fPtr4[-1];
     }
-    integerValue3 = integerValue3 + 1;
-    floatPointer4 = floatPointer4 + 1;
-  } while (integerValue3 < 5);
-  integerValue3 = VirModel_Find(parameter1 + 0x20);
-  if (integerValue3 != 0) {
-    *(uint32_t *)(integerValue3 + 0x24) = 1;
-    integerValue5 = 5;
-    floatPointer4 = (float *)(integerValue3 + 0x28);
+    iVal3 = iVal3 + 1;
+    fPtr4 = fPtr4 + 1;
+  } while (iVal3 < 5);
+  iVal3 = VirModel_Find(arg1 + 0x20);
+  if (iVal3 != 0) {
+    *(uint32_t *)(iVal3 + 0x24) = 1;
+    iVal5 = 5;
+    fPtr4 = (float *)(iVal3 + 0x28);
     do {
-      floatValue1 = *floatPointer2;
-      floatPointer2 = floatPointer2 + 1;
-      integerValue5 = integerValue5 + -1;
-      *floatPointer4 = floatValue1 * 4096.0;
-      floatPointer4 = floatPointer4 + 1;
-    } while (integerValue5 != 0);
+      fVal1 = *fPtr2;
+      fPtr2 = fPtr2 + 1;
+      iVal5 = iVal5 + -1;
+      *fPtr4 = fVal1 * 4096.0;
+      fPtr4 = fPtr4 + 1;
+    } while (iVal5 != 0);
   }
   return;
 }

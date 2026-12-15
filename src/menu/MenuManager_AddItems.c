@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_AddItems
  * Module    : menu
- * Signature : void MenuManager_AddItems(int32_t parameter1,int32_t parameter2)
+ * Signature : void MenuManager_AddItems(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "menu.h"
 
-void MenuManager_AddItems(int32_t parameter1,int32_t parameter2)
+void MenuManager_AddItems(int32_t arg1,int32_t arg2)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  int32_t *pointerValue3;
+  char cVal1;
+  uint32_t uVal2;
+  int32_t *ptrVal3;
 
-  unsignedValue2 = MenuWindow_GetType();
-  characterValue1 = TaskType_IsA(*(uint16_t *)(parameter2 + 0x1c),unsignedValue2);
-  if ((characterValue1 != '\0') && (*(char *)(parameter2 + 0x4c) != '\0')) {
-    *(int32_t *)(parameter1 + 0x3c + *(int32_t *)(parameter1 + 0xbc) * 4) = parameter2;
-    *(int32_t *)(parameter1 + 0xbc) = *(int32_t *)(parameter1 + 0xbc) + 1;
+  uVal2 = MenuWindow_GetType();
+  cVal1 = TaskType_IsA(*(uint16_t *)(arg2 + 0x1c),uVal2);
+  if ((cVal1 != '\0') && (*(char *)(arg2 + 0x4c) != '\0')) {
+    *(int32_t *)(arg1 + 0x3c + *(int32_t *)(arg1 + 0xbc) * 4) = arg2;
+    *(int32_t *)(arg1 + 0xbc) = *(int32_t *)(arg1 + 0xbc) + 1;
     return;
   }
-  pointerValue3 = *(int32_t **)(parameter2 + 8);
-  if ((*pointerValue3 != 0) && (pointerValue3 != (int32_t *)0x0)) {
+  ptrVal3 = *(int32_t **)(arg2 + 8);
+  if ((*ptrVal3 != 0) && (ptrVal3 != (int32_t *)0x0)) {
     while( true ) {
-      MenuManager_AddItems(parameter1,pointerValue3);
-      pointerValue3 = (int32_t *)*pointerValue3;
-      if (pointerValue3 == (int32_t *)0x0) break;
-      if (*pointerValue3 == 0) {
+      MenuManager_AddItems(arg1,ptrVal3);
+      ptrVal3 = (int32_t *)*ptrVal3;
+      if (ptrVal3 == (int32_t *)0x0) break;
+      if (*ptrVal3 == 0) {
         return;
       }
-      if (pointerValue3 == (int32_t *)0x0) {
+      if (ptrVal3 == (int32_t *)0x0) {
         return;
       }
     }

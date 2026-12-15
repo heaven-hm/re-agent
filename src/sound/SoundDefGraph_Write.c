@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_Write
  * Module    : sound
- * Signature : void SoundDefGraph_Write(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void SoundDefGraph_Write(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,223 +15,223 @@
  */
 #include "sound.h"
 
-void SoundDefGraph_Write(uint32_t parameter1,uint32_t *parameter2)
+void SoundDefGraph_Write(uint32_t arg1,uint32_t *arg2)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  char *codePointer6;
-  char *codePointer7;
-  char *codePointer8;
-  int32_t localValue_410;
-  float *localValue_40c;
-  char localValue_408 [1028];
+  char cVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  char *cPtr6;
+  char *cPtr7;
+  char *cPtr8;
+  int32_t local_410;
+  float *local_40c;
+  char local_408 [1028];
 
-  integerValue5 = 0;
-  if (0 < (int32_t)parameter2[1]) {
+  iVal5 = 0;
+  if (0 < (int32_t)arg2[1]) {
     do {
-      unsignedValue2 = 0xffffffff;
-      codePointer6 = &globalData_0054da30;
+      uVal2 = 0xffffffff;
+      cPtr6 = &globalData_0054da30;
       do {
-        codePointer8 = codePointer6;
-        if (unsignedValue2 == 0) break;
-        unsignedValue2 = unsignedValue2 - 1;
-        codePointer8 = codePointer6 + 1;
-        characterValue1 = *codePointer6;
-        codePointer6 = codePointer8;
-      } while (characterValue1 != '\0');
-      unsignedValue2 = ~unsignedValue2;
-      integerValue3 = -1;
-      codePointer6 = (char *)*parameter2;
+        cPtr8 = cPtr6;
+        if (uVal2 == 0) break;
+        uVal2 = uVal2 - 1;
+        cPtr8 = cPtr6 + 1;
+        cVal1 = *cPtr6;
+        cPtr6 = cPtr8;
+      } while (cVal1 != '\0');
+      uVal2 = ~uVal2;
+      iVal3 = -1;
+      cPtr6 = (char *)*arg2;
       do {
-        codePointer7 = codePointer6;
-        if (integerValue3 == 0) break;
-        integerValue3 = integerValue3 + -1;
-        codePointer7 = codePointer6 + 1;
-        characterValue1 = *codePointer6;
-        codePointer6 = codePointer7;
-      } while (characterValue1 != '\0');
-      codePointer6 = codePointer8 + -unsignedValue2;
-      codePointer8 = codePointer7 + -1;
-      for (unsignedValue4 = unsignedValue2 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-        *(uint32_t *)codePointer8 = *(uint32_t *)codePointer6;
-        codePointer6 = codePointer6 + 4;
-        codePointer8 = codePointer8 + 4;
+        cPtr7 = cPtr6;
+        if (iVal3 == 0) break;
+        iVal3 = iVal3 + -1;
+        cPtr7 = cPtr6 + 1;
+        cVal1 = *cPtr6;
+        cPtr6 = cPtr7;
+      } while (cVal1 != '\0');
+      cPtr6 = cPtr8 + -uVal2;
+      cPtr8 = cPtr7 + -1;
+      for (uVal4 = uVal2 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+        *(uint32_t *)cPtr8 = *(uint32_t *)cPtr6;
+        cPtr6 = cPtr6 + 4;
+        cPtr8 = cPtr8 + 4;
       }
-      integerValue5 = integerValue5 + 1;
-      for (unsignedValue2 = unsignedValue2 & 3; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-        *codePointer8 = *codePointer6;
-        codePointer6 = codePointer6 + 1;
-        codePointer8 = codePointer8 + 1;
+      iVal5 = iVal5 + 1;
+      for (uVal2 = uVal2 & 3; uVal2 != 0; uVal2 = uVal2 - 1) {
+        *cPtr8 = *cPtr6;
+        cPtr6 = cPtr6 + 1;
+        cPtr8 = cPtr8 + 1;
       }
-    } while (integerValue5 < (int32_t)parameter2[1]);
+    } while (iVal5 < (int32_t)arg2[1]);
   }
-  Game_DataSymbolLoad(localValue_408,string_s_s_s_8_08f_8_08f_0054daf8,string_DefineGraph_00548840,
-                      parameter1 + 0x140,parameter1 + 0x160,*(uint32_t *)(parameter1 + 0xa0),
-                      *(uint32_t *)(parameter1 + 0xa4),*(uint32_t *)(parameter1 + 0xa8),
-                      *(uint32_t *)(parameter1 + 0xac),*(uint32_t *)(parameter1 + 0xb0),
-                      *(uint32_t *)(parameter1 + 0xb4),(double)*(float *)(parameter1 + 0xb8),
-                      (double)*(float *)(parameter1 + 200),(double)*(float *)(parameter1 + 0xcc),
-                      *(uint32_t *)(parameter1 + 0xd8),*(uint32_t *)(parameter1 + 0xdc),
-                      *(uint32_t *)(parameter1 + 0xe4),*(uint32_t *)(parameter1 + 0xe0));
-  unsignedValue2 = 0xffffffff;
-  codePointer6 = localValue_408;
+  Game_DataSymbolLoad(local_408,string_s_s_s_8_08f_8_08f_0054daf8,string_DefineGraph_00548840,
+                      arg1 + 0x140,arg1 + 0x160,*(uint32_t *)(arg1 + 0xa0),
+                      *(uint32_t *)(arg1 + 0xa4),*(uint32_t *)(arg1 + 0xa8),
+                      *(uint32_t *)(arg1 + 0xac),*(uint32_t *)(arg1 + 0xb0),
+                      *(uint32_t *)(arg1 + 0xb4),(double)*(float *)(arg1 + 0xb8),
+                      (double)*(float *)(arg1 + 200),(double)*(float *)(arg1 + 0xcc),
+                      *(uint32_t *)(arg1 + 0xd8),*(uint32_t *)(arg1 + 0xdc),
+                      *(uint32_t *)(arg1 + 0xe4),*(uint32_t *)(arg1 + 0xe0));
+  uVal2 = 0xffffffff;
+  cPtr6 = local_408;
   do {
-    codePointer8 = codePointer6;
-    if (unsignedValue2 == 0) break;
-    unsignedValue2 = unsignedValue2 - 1;
-    codePointer8 = codePointer6 + 1;
-    characterValue1 = *codePointer6;
-    codePointer6 = codePointer8;
-  } while (characterValue1 != '\0');
-  localValue_410 = 0xb;
-  unsignedValue2 = ~unsignedValue2;
-  integerValue5 = -1;
-  codePointer6 = (char *)*parameter2;
+    cPtr8 = cPtr6;
+    if (uVal2 == 0) break;
+    uVal2 = uVal2 - 1;
+    cPtr8 = cPtr6 + 1;
+    cVal1 = *cPtr6;
+    cPtr6 = cPtr8;
+  } while (cVal1 != '\0');
+  local_410 = 0xb;
+  uVal2 = ~uVal2;
+  iVal5 = -1;
+  cPtr6 = (char *)*arg2;
   do {
-    codePointer7 = codePointer6;
-    if (integerValue5 == 0) break;
-    integerValue5 = integerValue5 + -1;
-    codePointer7 = codePointer6 + 1;
-    characterValue1 = *codePointer6;
-    codePointer6 = codePointer7;
-  } while (characterValue1 != '\0');
-  codePointer6 = codePointer8 + -unsignedValue2;
-  codePointer8 = codePointer7 + -1;
-  for (unsignedValue4 = unsignedValue2 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *(uint32_t *)codePointer8 = *(uint32_t *)codePointer6;
-    codePointer6 = codePointer6 + 4;
-    codePointer8 = codePointer8 + 4;
+    cPtr7 = cPtr6;
+    if (iVal5 == 0) break;
+    iVal5 = iVal5 + -1;
+    cPtr7 = cPtr6 + 1;
+    cVal1 = *cPtr6;
+    cPtr6 = cPtr7;
+  } while (cVal1 != '\0');
+  cPtr6 = cPtr8 + -uVal2;
+  cPtr8 = cPtr7 + -1;
+  for (uVal4 = uVal2 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *(uint32_t *)cPtr8 = *(uint32_t *)cPtr6;
+    cPtr6 = cPtr6 + 4;
+    cPtr8 = cPtr8 + 4;
   }
-  for (unsignedValue2 = unsignedValue2 & 3; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-    *codePointer8 = *codePointer6;
-    codePointer6 = codePointer6 + 1;
-    codePointer8 = codePointer8 + 1;
+  for (uVal2 = uVal2 & 3; uVal2 != 0; uVal2 = uVal2 - 1) {
+    *cPtr8 = *cPtr6;
+    cPtr6 = cPtr6 + 1;
+    cPtr8 = cPtr8 + 1;
   }
-  localValue_40c = (float *)(parameter1 + 0xe8);
+  local_40c = (float *)(arg1 + 0xe8);
   do {
-    Game_DataSymbolLoad(localValue_408,string_8_08f_0054daec,(double)*localValue_40c);
-    unsignedValue2 = 0xffffffff;
-    codePointer6 = localValue_408;
+    Game_DataSymbolLoad(local_408,string_8_08f_0054daec,(double)*local_40c);
+    uVal2 = 0xffffffff;
+    cPtr6 = local_408;
     do {
-      codePointer8 = codePointer6;
-      if (unsignedValue2 == 0) break;
-      unsignedValue2 = unsignedValue2 - 1;
-      codePointer8 = codePointer6 + 1;
-      characterValue1 = *codePointer6;
-      codePointer6 = codePointer8;
-    } while (characterValue1 != '\0');
-    unsignedValue2 = ~unsignedValue2;
-    integerValue5 = -1;
-    codePointer6 = (char *)*parameter2;
+      cPtr8 = cPtr6;
+      if (uVal2 == 0) break;
+      uVal2 = uVal2 - 1;
+      cPtr8 = cPtr6 + 1;
+      cVal1 = *cPtr6;
+      cPtr6 = cPtr8;
+    } while (cVal1 != '\0');
+    uVal2 = ~uVal2;
+    iVal5 = -1;
+    cPtr6 = (char *)*arg2;
     do {
-      codePointer7 = codePointer6;
-      if (integerValue5 == 0) break;
-      integerValue5 = integerValue5 + -1;
-      codePointer7 = codePointer6 + 1;
-      characterValue1 = *codePointer6;
-      codePointer6 = codePointer7;
-    } while (characterValue1 != '\0');
-    codePointer6 = codePointer8 + -unsignedValue2;
-    codePointer8 = codePointer7 + -1;
-    for (unsignedValue4 = unsignedValue2 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-      *(uint32_t *)codePointer8 = *(uint32_t *)codePointer6;
-      codePointer6 = codePointer6 + 4;
-      codePointer8 = codePointer8 + 4;
+      cPtr7 = cPtr6;
+      if (iVal5 == 0) break;
+      iVal5 = iVal5 + -1;
+      cPtr7 = cPtr6 + 1;
+      cVal1 = *cPtr6;
+      cPtr6 = cPtr7;
+    } while (cVal1 != '\0');
+    cPtr6 = cPtr8 + -uVal2;
+    cPtr8 = cPtr7 + -1;
+    for (uVal4 = uVal2 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+      *(uint32_t *)cPtr8 = *(uint32_t *)cPtr6;
+      cPtr6 = cPtr6 + 4;
+      cPtr8 = cPtr8 + 4;
     }
-    for (unsignedValue2 = unsignedValue2 & 3; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-      *codePointer8 = *codePointer6;
-      codePointer6 = codePointer6 + 1;
-      codePointer8 = codePointer8 + 1;
+    for (uVal2 = uVal2 & 3; uVal2 != 0; uVal2 = uVal2 - 1) {
+      *cPtr8 = *cPtr6;
+      cPtr6 = cPtr6 + 1;
+      cPtr8 = cPtr8 + 1;
     }
-    localValue_40c = localValue_40c + 1;
-    localValue_410 = localValue_410 + -1;
-  } while (localValue_410 != 0);
-  localValue_40c = (float *)(parameter1 + 0x114);
-  localValue_410 = 0xb;
+    local_40c = local_40c + 1;
+    local_410 = local_410 + -1;
+  } while (local_410 != 0);
+  local_40c = (float *)(arg1 + 0x114);
+  local_410 = 0xb;
   do {
-    Game_DataSymbolLoad(localValue_408,string_8_08f_0054daec,(double)*localValue_40c);
-    unsignedValue2 = 0xffffffff;
-    codePointer6 = localValue_408;
+    Game_DataSymbolLoad(local_408,string_8_08f_0054daec,(double)*local_40c);
+    uVal2 = 0xffffffff;
+    cPtr6 = local_408;
     do {
-      codePointer8 = codePointer6;
-      if (unsignedValue2 == 0) break;
-      unsignedValue2 = unsignedValue2 - 1;
-      codePointer8 = codePointer6 + 1;
-      characterValue1 = *codePointer6;
-      codePointer6 = codePointer8;
-    } while (characterValue1 != '\0');
-    unsignedValue2 = ~unsignedValue2;
-    integerValue5 = -1;
-    codePointer6 = (char *)*parameter2;
+      cPtr8 = cPtr6;
+      if (uVal2 == 0) break;
+      uVal2 = uVal2 - 1;
+      cPtr8 = cPtr6 + 1;
+      cVal1 = *cPtr6;
+      cPtr6 = cPtr8;
+    } while (cVal1 != '\0');
+    uVal2 = ~uVal2;
+    iVal5 = -1;
+    cPtr6 = (char *)*arg2;
     do {
-      codePointer7 = codePointer6;
-      if (integerValue5 == 0) break;
-      integerValue5 = integerValue5 + -1;
-      codePointer7 = codePointer6 + 1;
-      characterValue1 = *codePointer6;
-      codePointer6 = codePointer7;
-    } while (characterValue1 != '\0');
-    codePointer6 = codePointer8 + -unsignedValue2;
-    codePointer8 = codePointer7 + -1;
-    for (unsignedValue4 = unsignedValue2 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-      *(uint32_t *)codePointer8 = *(uint32_t *)codePointer6;
-      codePointer6 = codePointer6 + 4;
-      codePointer8 = codePointer8 + 4;
+      cPtr7 = cPtr6;
+      if (iVal5 == 0) break;
+      iVal5 = iVal5 + -1;
+      cPtr7 = cPtr6 + 1;
+      cVal1 = *cPtr6;
+      cPtr6 = cPtr7;
+    } while (cVal1 != '\0');
+    cPtr6 = cPtr8 + -uVal2;
+    cPtr8 = cPtr7 + -1;
+    for (uVal4 = uVal2 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+      *(uint32_t *)cPtr8 = *(uint32_t *)cPtr6;
+      cPtr6 = cPtr6 + 4;
+      cPtr8 = cPtr8 + 4;
     }
-    for (unsignedValue2 = unsignedValue2 & 3; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-      *codePointer8 = *codePointer6;
-      codePointer6 = codePointer6 + 1;
-      codePointer8 = codePointer8 + 1;
+    for (uVal2 = uVal2 & 3; uVal2 != 0; uVal2 = uVal2 - 1) {
+      *cPtr8 = *cPtr6;
+      cPtr6 = cPtr6 + 1;
+      cPtr8 = cPtr8 + 1;
     }
-    localValue_40c = localValue_40c + 1;
-    localValue_410 = localValue_410 + -1;
-  } while (localValue_410 != 0);
-  if (parameter2[1] == 0) {
-    codePointer6 = &globalData_0054d9c8;
+    local_40c = local_40c + 1;
+    local_410 = local_410 + -1;
+  } while (local_410 != 0);
+  if (arg2[1] == 0) {
+    cPtr6 = &globalData_0054d9c8;
   }
   else {
-    unsignedValue2 = *(uint32_t *)(*(int32_t *)(parameter1 + 0x14) + 0x10);
-    if (parameter1 == (-(uint32_t)(*(int32_t *)(unsignedValue2 + 4) != 0) & unsignedValue2)) {
-      codePointer6 = &globalData_00547a40;
+    uVal2 = *(uint32_t *)(*(int32_t *)(arg1 + 0x14) + 0x10);
+    if (arg1 == (-(uint32_t)(*(int32_t *)(uVal2 + 4) != 0) & uVal2)) {
+      cPtr6 = &globalData_00547a40;
     }
     else {
-      codePointer6 = &globalData_0054d9d0;
+      cPtr6 = &globalData_0054d9d0;
     }
   }
-  unsignedValue2 = 0xffffffff;
+  uVal2 = 0xffffffff;
   do {
-    codePointer8 = codePointer6;
-    if (unsignedValue2 == 0) break;
-    unsignedValue2 = unsignedValue2 - 1;
-    codePointer8 = codePointer6 + 1;
-    characterValue1 = *codePointer6;
-    codePointer6 = codePointer8;
-  } while (characterValue1 != '\0');
-  unsignedValue2 = ~unsignedValue2;
-  integerValue5 = -1;
-  codePointer6 = (char *)*parameter2;
+    cPtr8 = cPtr6;
+    if (uVal2 == 0) break;
+    uVal2 = uVal2 - 1;
+    cPtr8 = cPtr6 + 1;
+    cVal1 = *cPtr6;
+    cPtr6 = cPtr8;
+  } while (cVal1 != '\0');
+  uVal2 = ~uVal2;
+  iVal5 = -1;
+  cPtr6 = (char *)*arg2;
   do {
-    codePointer7 = codePointer6;
-    if (integerValue5 == 0) break;
-    integerValue5 = integerValue5 + -1;
-    codePointer7 = codePointer6 + 1;
-    characterValue1 = *codePointer6;
-    codePointer6 = codePointer7;
-  } while (characterValue1 != '\0');
-  codePointer6 = codePointer8 + -unsignedValue2;
-  codePointer8 = codePointer7 + -1;
-  for (unsignedValue4 = unsignedValue2 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *(uint32_t *)codePointer8 = *(uint32_t *)codePointer6;
-    codePointer6 = codePointer6 + 4;
-    codePointer8 = codePointer8 + 4;
+    cPtr7 = cPtr6;
+    if (iVal5 == 0) break;
+    iVal5 = iVal5 + -1;
+    cPtr7 = cPtr6 + 1;
+    cVal1 = *cPtr6;
+    cPtr6 = cPtr7;
+  } while (cVal1 != '\0');
+  cPtr6 = cPtr8 + -uVal2;
+  cPtr8 = cPtr7 + -1;
+  for (uVal4 = uVal2 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *(uint32_t *)cPtr8 = *(uint32_t *)cPtr6;
+    cPtr6 = cPtr6 + 4;
+    cPtr8 = cPtr8 + 4;
   }
-  for (unsignedValue2 = unsignedValue2 & 3; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-    *codePointer8 = *codePointer6;
-    codePointer6 = codePointer6 + 1;
-    codePointer8 = codePointer8 + 1;
+  for (uVal2 = uVal2 & 3; uVal2 != 0; uVal2 = uVal2 - 1) {
+    *cPtr8 = *cPtr6;
+    cPtr6 = cPtr6 + 1;
+    cPtr8 = cPtr8 + 1;
   }
   return;
 }

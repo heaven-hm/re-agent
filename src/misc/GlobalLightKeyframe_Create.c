@@ -3,7 +3,7 @@
  *
  * Name      : GlobalLightKeyframe_Create
  * Module    : misc
- * Signature : void GlobalLightKeyframe_Create(int32_t parameter1)
+ * Signature : void GlobalLightKeyframe_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "misc.h"
 
-void GlobalLightKeyframe_Create(int32_t parameter1)
+void GlobalLightKeyframe_Create(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
+  uint32_t *uPtr1;
+  int32_t iVal2;
 
-  integerValue2 = 5;
-  unsignedPointer1 = (uint32_t *)(parameter1 + 0x50);
+  iVal2 = 5;
+  uPtr1 = (uint32_t *)(arg1 + 0x50);
   do {
-    unsignedPointer1[-1] = 0;
-    *unsignedPointer1 = 0;
-    unsignedPointer1[1] = 0;
-    unsignedPointer1[2] = 0x3f800000;
-    unsignedPointer1[3] = 0x3f800000;
-    unsignedPointer1[4] = 0x3f800000;
-    unsignedPointer1[5] = 0;
-    unsignedPointer1[0xf] = 0xffffffff;
-    unsignedPointer1 = unsignedPointer1 + 0x11;
-    integerValue2 = integerValue2 + -1;
-  } while (integerValue2 != 0);
-  *(uint32_t *)(parameter1 + 0x2c) = 0;
-  *(uint32_t *)(parameter1 + 0x30) = 0;
-  *(uint32_t *)(parameter1 + 0x34) = 0;
-  *(uint32_t *)(parameter1 + 0x48) = 0;
-  *(uint32_t *)(parameter1 + 0x44) = 0;
-  *(uint8_t *)(parameter1 + 0x1a0) = 0;
-  *(uint32_t *)(parameter1 + 0x20) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x24) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x28) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x38) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x3c) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x40) = 0x3f800000;
+    uPtr1[-1] = 0;
+    *uPtr1 = 0;
+    uPtr1[1] = 0;
+    uPtr1[2] = 0x3f800000;
+    uPtr1[3] = 0x3f800000;
+    uPtr1[4] = 0x3f800000;
+    uPtr1[5] = 0;
+    uPtr1[0xf] = 0xffffffff;
+    uPtr1 = uPtr1 + 0x11;
+    iVal2 = iVal2 + -1;
+  } while (iVal2 != 0);
+  *(uint32_t *)(arg1 + 0x2c) = 0;
+  *(uint32_t *)(arg1 + 0x30) = 0;
+  *(uint32_t *)(arg1 + 0x34) = 0;
+  *(uint32_t *)(arg1 + 0x48) = 0;
+  *(uint32_t *)(arg1 + 0x44) = 0;
+  *(uint8_t *)(arg1 + 0x1a0) = 0;
+  *(uint32_t *)(arg1 + 0x20) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x24) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x28) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x38) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x3c) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x40) = 0x3f800000;
   return;
 }

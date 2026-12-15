@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Init
  * Module    : localdevice
- * Signature : uint32_t LocalDevice_Init(uint32_t parameter1)
+ * Signature : uint32_t LocalDevice_Init(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "localdevice.h"
 
-uint32_t LocalDevice_Init(uint32_t parameter1)
+uint32_t LocalDevice_Init(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t *unsignedPointer2;
+  uint32_t uVal1;
+  uint32_t *uPtr2;
 
-  unsignedValue1 = Device_New();
-  Device_SetInit(unsignedValue1,LocalDevice_Init);
-  Device_SetShutdown(unsignedValue1,Debug_Log);
-  Device_SetOpen(unsignedValue1,LocalDevice_Open);
-  Device_SetClose(unsignedValue1,LocalDevice_Close);
-  Device_SetRead(unsignedValue1,LocalDevice_Read);
-  Device_SetWrite(unsignedValue1,LocalDevice_Write);
-  Device_SetSeek(unsignedValue1,LocalDevice_Seek);
-  Device_SetTell(unsignedValue1,LocalDevice_Tell);
-  Device_SetSize(unsignedValue1,LocalDevice_Size);
-  Device_SetEof(unsignedValue1,LocalDevice_Eof);
-  Device_SetUnused(unsignedValue1,LocalDevice_GetUnused);
-  Device_SetError(unsignedValue1,LocalDevice_GetError);
-  Device_SetControl(unsignedValue1,LocalDevice_Control);
-  Device_SetEnumDir(unsignedValue1,LocalDevice_EnumDir);
-  Device_SetGetTime(unsignedValue1,LocalDevice_GetTime);
-  Device_SetDelete(unsignedValue1,LocalDevice_Delete);
-  Device_SetName(unsignedValue1,parameter1);
-  unsignedPointer2 = &globalData_00a7b6e8;
+  uVal1 = Device_New();
+  Device_SetInit(uVal1,LocalDevice_Init);
+  Device_SetShutdown(uVal1,Debug_Log);
+  Device_SetOpen(uVal1,LocalDevice_Open);
+  Device_SetClose(uVal1,LocalDevice_Close);
+  Device_SetRead(uVal1,LocalDevice_Read);
+  Device_SetWrite(uVal1,LocalDevice_Write);
+  Device_SetSeek(uVal1,LocalDevice_Seek);
+  Device_SetTell(uVal1,LocalDevice_Tell);
+  Device_SetSize(uVal1,LocalDevice_Size);
+  Device_SetEof(uVal1,LocalDevice_Eof);
+  Device_SetUnused(uVal1,LocalDevice_GetUnused);
+  Device_SetError(uVal1,LocalDevice_GetError);
+  Device_SetControl(uVal1,LocalDevice_Control);
+  Device_SetEnumDir(uVal1,LocalDevice_EnumDir);
+  Device_SetGetTime(uVal1,LocalDevice_GetTime);
+  Device_SetDelete(uVal1,LocalDevice_Delete);
+  Device_SetName(uVal1,arg1);
+  uPtr2 = &globalData_00a7b6e8;
   do {
-    *unsignedPointer2 = 0;
-    unsignedPointer2 = unsignedPointer2 + 0x2b;
-  } while ((int32_t)unsignedPointer2 < 0xa7c1a8);
-  return unsignedValue1;
+    *uPtr2 = 0;
+    uPtr2 = uPtr2 + 0x2b;
+  } while ((int32_t)uPtr2 < 0xa7c1a8);
+  return uVal1;
 }

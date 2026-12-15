@@ -3,7 +3,7 @@
  *
  * Name      : AIAction_SetCombat
  * Module    : ai
- * Signature : void AIAction_SetCombat(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void AIAction_SetCombat(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,51 +15,51 @@
  */
 #include "ai.h"
 
-void AIAction_SetCombat(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void AIAction_SetCombat(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  uint32_t *unsignedPointer6;
-  uint8_t **unsignedPointerPointer7;
-  uint32_t *unsignedPointer8;
-  uint8_t *stackArrayOfPointers_18 [6];
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  uint32_t *uPtr6;
+  uint8_t **uPtrPtr7;
+  uint32_t *uPtr8;
+  uint8_t *stackPtrArr_18 [6];
 
-  integerValue1 = HumanAI_AllocParam(globalData_005bda58);
-  integerValue2 = AIEvent_GetCurrent();
-  unsignedValue3 = Script_GetArgInt(parameter3,0);
-  if (((integerValue2 != 0) && (*(int32_t **)(integerValue2 + 0x2c) != (int32_t *)0x0)) && (**(int32_t **)(integerValue2 + 0x2c) != 0))
+  iVal1 = HumanAI_AllocParam(globalData_005bda58);
+  iVal2 = AIEvent_GetCurrent();
+  uVal3 = Script_GetArgInt(arg3,0);
+  if (((iVal2 != 0) && (*(int32_t **)(iVal2 + 0x2c) != (int32_t *)0x0)) && (**(int32_t **)(iVal2 + 0x2c) != 0))
   {
-    unsignedPointer6 = (uint32_t *)(integerValue2 + 0x10);
-    unsignedPointer8 = (uint32_t *)(integerValue1 + 8);
-    for (integerValue5 = 6; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-      *unsignedPointer8 = *unsignedPointer6;
-      unsignedPointer6 = unsignedPointer6 + 1;
-      unsignedPointer8 = unsignedPointer8 + 1;
+    uPtr6 = (uint32_t *)(iVal2 + 0x10);
+    uPtr8 = (uint32_t *)(iVal1 + 8);
+    for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
+      *uPtr8 = *uPtr6;
+      uPtr6 = uPtr6 + 1;
+      uPtr8 = uPtr8 + 1;
     }
-    *(uint32_t *)(integerValue1 + 0x24) = 0;
-    *(uint32_t *)(integerValue1 + 0x20) = 0;
-    if ((*(int32_t **)(integerValue2 + 0x28) != (int32_t *)0x0) && (integerValue5 = **(int32_t **)(integerValue2 + 0x28), integerValue5 != 0)) {
-      unsignedValue4 = TaskRef_Add(integerValue5);
-      *(uint32_t *)(integerValue1 + 0x20) = unsignedValue4;
+    *(uint32_t *)(iVal1 + 0x24) = 0;
+    *(uint32_t *)(iVal1 + 0x20) = 0;
+    if ((*(int32_t **)(iVal2 + 0x28) != (int32_t *)0x0) && (iVal5 = **(int32_t **)(iVal2 + 0x28), iVal5 != 0)) {
+      uVal4 = TaskRef_Add(iVal5);
+      *(uint32_t *)(iVal1 + 0x20) = uVal4;
     }
-    if ((*(int32_t **)(integerValue2 + 0x2c) != (int32_t *)0x0) && (integerValue2 = **(int32_t **)(integerValue2 + 0x2c), integerValue2 != 0)) {
-      unsignedValue4 = TaskRef_Add(integerValue2);
-      *(uint32_t *)(integerValue1 + 0x24) = unsignedValue4;
+    if ((*(int32_t **)(iVal2 + 0x2c) != (int32_t *)0x0) && (iVal2 = **(int32_t **)(iVal2 + 0x2c), iVal2 != 0)) {
+      uVal4 = TaskRef_Add(iVal2);
+      *(uint32_t *)(iVal1 + 0x24) = uVal4;
     }
-    HumanAI_PushAction(AISetCombat_Start,integerValue1,unsignedValue3);
+    HumanAI_PushAction(AISetCombat_Start,iVal1,uVal3);
   }
-  stackArrayOfPointers_18[0] = (uint8_t *)0x1;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x3ff00000;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer7 = stackArrayOfPointers_18;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter1 = *unsignedPointerPointer7;
-    unsignedPointerPointer7 = unsignedPointerPointer7 + 1;
-    parameter1 = parameter1 + 1;
+  stackPtrArr_18[0] = (uint8_t *)0x1;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x3ff00000;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr7 = stackPtrArr_18;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg1 = *uPtrPtr7;
+    uPtrPtr7 = uPtrPtr7 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

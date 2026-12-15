@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObj_New
  * Module    : editrigidobj
- * Signature : int32_t EditRigidObj_New(uint32_t parameter1,char *parameter2,uint32_t *parameter3,uint32_t *parameter4, uint32_t *parameter5,uint32_t *parameter6)
+ * Signature : int32_t EditRigidObj_New(uint32_t arg1,char *arg2,uint32_t *arg3,uint32_t *arg4, uint32_t *arg5,uint32_t *arg6)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "editrigidobj.h"
 
-int32_t EditRigidObj_New(uint32_t parameter1,char *parameter2,uint32_t *parameter3,uint32_t *parameter4, uint32_t *parameter5,uint32_t *parameter6)
+int32_t EditRigidObj_New(uint32_t arg1,char *arg2,uint32_t *arg3,uint32_t *arg4, uint32_t *arg5,uint32_t *arg6)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  char *codePointer6;
-  uint32_t *unsignedPointer7;
-  char *codePointer8;
+  char cVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  char *cPtr6;
+  uint32_t *uPtr7;
+  char *cPtr8;
 
-  integerValue2 = Task_New(parameter1,globalData_0054e1ac,0);
-  unsignedPointer7 = (uint32_t *)(integerValue2 + 0xf0);
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer7 = *parameter3;
-    parameter3 = parameter3 + 1;
-    unsignedPointer7 = unsignedPointer7 + 1;
+  iVal2 = Task_New(arg1,globalData_0054e1ac,0);
+  uPtr7 = (uint32_t *)(iVal2 + 0xf0);
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr7 = *arg3;
+    arg3 = arg3 + 1;
+    uPtr7 = uPtr7 + 1;
   }
-  unsignedPointer7 = (uint32_t *)(integerValue2 + 0x108);
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer7 = *parameter4;
-    parameter4 = parameter4 + 1;
-    unsignedPointer7 = unsignedPointer7 + 1;
+  uPtr7 = (uint32_t *)(iVal2 + 0x108);
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr7 = *arg4;
+    arg4 = arg4 + 1;
+    uPtr7 = uPtr7 + 1;
   }
-  unsignedValue4 = 0xffffffff;
+  uVal4 = 0xffffffff;
   do {
-    codePointer6 = parameter2;
-    if (unsignedValue4 == 0) break;
-    unsignedValue4 = unsignedValue4 - 1;
-    codePointer6 = parameter2 + 1;
-    characterValue1 = *parameter2;
-    parameter2 = codePointer6;
-  } while (characterValue1 != '\0');
-  unsignedValue4 = ~unsignedValue4;
-  codePointer6 = codePointer6 + -unsignedValue4;
-  codePointer8 = (char *)(integerValue2 + 0x130);
-  for (unsignedValue5 = unsignedValue4 >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-    *(uint32_t *)codePointer8 = *(uint32_t *)codePointer6;
-    codePointer6 = codePointer6 + 4;
-    codePointer8 = codePointer8 + 4;
+    cPtr6 = arg2;
+    if (uVal4 == 0) break;
+    uVal4 = uVal4 - 1;
+    cPtr6 = arg2 + 1;
+    cVal1 = *arg2;
+    arg2 = cPtr6;
+  } while (cVal1 != '\0');
+  uVal4 = ~uVal4;
+  cPtr6 = cPtr6 + -uVal4;
+  cPtr8 = (char *)(iVal2 + 0x130);
+  for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+    *(uint32_t *)cPtr8 = *(uint32_t *)cPtr6;
+    cPtr6 = cPtr6 + 4;
+    cPtr8 = cPtr8 + 4;
   }
-  for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *codePointer8 = *codePointer6;
-    codePointer6 = codePointer6 + 1;
-    codePointer8 = codePointer8 + 1;
+  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *cPtr8 = *cPtr6;
+    cPtr6 = cPtr6 + 1;
+    cPtr8 = cPtr8 + 1;
   }
-  *(uint32_t *)(integerValue2 + 0x140) = *parameter5;
-  *(uint32_t *)(integerValue2 + 0x144) = parameter5[1];
-  *(uint32_t *)(integerValue2 + 0x148) = parameter5[2];
-  *(uint32_t *)(integerValue2 + 0x14c) = *parameter6;
-  *(uint32_t *)(integerValue2 + 0x150) = parameter6[1];
-  *(uint32_t *)(integerValue2 + 0x154) = parameter6[2];
-  EditRigidObj_ParamsChanged(integerValue2,0);
-  return integerValue2;
+  *(uint32_t *)(iVal2 + 0x140) = *arg5;
+  *(uint32_t *)(iVal2 + 0x144) = arg5[1];
+  *(uint32_t *)(iVal2 + 0x148) = arg5[2];
+  *(uint32_t *)(iVal2 + 0x14c) = *arg6;
+  *(uint32_t *)(iVal2 + 0x150) = arg6[1];
+  *(uint32_t *)(iVal2 + 0x154) = arg6[2];
+  EditRigidObj_ParamsChanged(iVal2,0);
+  return iVal2;
 }

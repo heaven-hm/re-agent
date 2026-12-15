@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_Run
  * Module    : sound
- * Signature : void SoundDefGraph_Run(int32_t parameter1)
+ * Signature : void SoundDefGraph_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void SoundDefGraph_Run(int32_t parameter1)
+void SoundDefGraph_Run(int32_t arg1)
 {
-  if (*(char *)(parameter1 + 0xd5) == '\0') {
-    SoundDefGraph_Update(parameter1);
+  if (*(char *)(arg1 + 0xd5) == '\0') {
+    SoundDefGraph_Update(arg1);
     return;
   }
   QTask_FindType();

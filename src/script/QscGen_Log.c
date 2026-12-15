@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_Log
  * Module    : script
- * Signature : void QscGen_Log(uint32_t parameter1,uint8_t parameter2)
+ * Signature : void QscGen_Log(uint32_t arg1,uint8_t arg2)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "script.h"
 
-void QscGen_Log(uint32_t parameter1,uint8_t parameter2)
+void QscGen_Log(uint32_t arg1,uint8_t arg2)
 {
-  uint8_t localValue_400 [1024];
+  uint8_t local_400 [1024];
 
   if (globalData_00a442c0 != (CodePointer *)0x0) {
-    String_VFormat(localValue_400,parameter1,&parameter2);
-    (*globalData_00a442c0)(localValue_400,globalData_00a442cc);
+    String_VFormat(local_400,arg1,&arg2);
+    (*globalData_00a442c0)(local_400,globalData_00a442cc);
   }
   return;
 }

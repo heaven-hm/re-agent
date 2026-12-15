@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_SetModel
  * Module    : anim
- * Signature : void BoneDynCubeObj_SetModel(int32_t parameter1,int32_t parameter2)
+ * Signature : void BoneDynCubeObj_SetModel(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "anim.h"
 
-void BoneDynCubeObj_SetModel(int32_t parameter1,int32_t parameter2)
+void BoneDynCubeObj_SetModel(int32_t arg1,int32_t arg2)
 {
-  long double floatValue1;
+  long double fVal1;
 
-  if (parameter2 != 0) {
-    *(int32_t *)(parameter1 + 0x74) = parameter2;
-    floatValue1 = (long double)VirModel_GetRadius(parameter2);
-    *(float *)(parameter1 + 0xa0) = (float)floatValue1;
+  if (arg2 != 0) {
+    *(int32_t *)(arg1 + 0x74) = arg2;
+    fVal1 = (long double)VirModel_GetRadius(arg2);
+    *(float *)(arg1 + 0xa0) = (float)fVal1;
     return;
   }
   Error_Show(string_VirModel_is_null_0054033c);

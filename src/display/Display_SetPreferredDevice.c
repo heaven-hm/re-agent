@@ -3,7 +3,7 @@
  *
  * Name      : Display_SetPreferredDevice
  * Module    : display
- * Signature : void Display_SetPreferredDevice(uint32_t parameter1,uint32_t parameter2)
+ * Signature : void Display_SetPreferredDevice(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "display.h"
 
-void Display_SetPreferredDevice(uint32_t parameter1,uint32_t parameter2)
+void Display_SetPreferredDevice(uint32_t arg1,uint32_t arg2)
 {
-  globalData_005c9f9c = parameter1;
-  globalData_005c9fa0 = parameter2;
+  globalData_005c9f9c = arg1;
+  globalData_005c9fa0 = arg2;
   return;
 }

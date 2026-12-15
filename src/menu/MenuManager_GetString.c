@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_GetString
  * Module    : menu
- * Signature : char * MenuManager_GetString(int32_t parameter1,uint32_t parameter2)
+ * Signature : char * MenuManager_GetString(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "menu.h"
 
-char * MenuManager_GetString(int32_t parameter1,uint32_t parameter2)
+char * MenuManager_GetString(int32_t arg1,uint32_t arg2)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  char *codePointer4;
-  char *codePointer5;
-  uint32_t unsignedValue6;
-  uint32_t unsignedValue7;
-  char *codePointer8;
-  char localValue_100 [256];
+  char cVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  char *cPtr4;
+  char *cPtr5;
+  uint32_t uVal6;
+  uint32_t uVal7;
+  char *cPtr8;
+  char local_100 [256];
 
-  unsignedValue2 = Config_GetLanguageName(*(uint32_t *)(parameter1 + 0x27e4));
-  Game_DataSymbolLoad(localValue_100,string_LOCAL_s_s_00539ad0,unsignedValue2,parameter2);
-  integerValue3 = Resource_Find(localValue_100);
-  if (integerValue3 != 0) {
-    codePointer4 = (char *)Resource_Load(localValue_100,0);
-    return codePointer4;
+  uVal2 = Config_GetLanguageName(*(uint32_t *)(arg1 + 0x27e4));
+  Game_DataSymbolLoad(local_100,string_LOCAL_s_s_00539ad0,uVal2,arg2);
+  iVal3 = Resource_Find(local_100);
+  if (iVal3 != 0) {
+    cPtr4 = (char *)Resource_Load(local_100,0);
+    return cPtr4;
   }
-  for (codePointer4 = *(char **)(parameter1 + 0x260); codePointer4 != (char *)0x0;
-      codePointer4 = *(char **)(codePointer4 + 0x84)) {
-    integerValue3 = Unresolved_004A5980(localValue_100,codePointer4);
-    if (integerValue3 == 0) {
-      return codePointer4 + 0x40;
+  for (cPtr4 = *(char **)(arg1 + 0x260); cPtr4 != (char *)0x0;
+      cPtr4 = *(char **)(cPtr4 + 0x84)) {
+    iVal3 = Unresolved_004A5980(local_100,cPtr4);
+    if (iVal3 == 0) {
+      return cPtr4 + 0x40;
     }
   }
   Mem_PushMode(1);
-  codePointer5 = (char *)Mem_Alloc(0x88,4);
-  Game_DataSymbolLoad(codePointer5 + 0x40,string_RM_s_00539ac8,parameter2);
-  unsignedValue6 = 0xffffffff;
-  codePointer4 = localValue_100;
+  cPtr5 = (char *)Mem_Alloc(0x88,4);
+  Game_DataSymbolLoad(cPtr5 + 0x40,string_RM_s_00539ac8,arg2);
+  uVal6 = 0xffffffff;
+  cPtr4 = local_100;
   do {
-    codePointer8 = codePointer4;
-    if (unsignedValue6 == 0) break;
-    unsignedValue6 = unsignedValue6 - 1;
-    codePointer8 = codePointer4 + 1;
-    characterValue1 = *codePointer4;
-    codePointer4 = codePointer8;
-  } while (characterValue1 != '\0');
-  unsignedValue6 = ~unsignedValue6;
-  codePointer4 = codePointer8 + -unsignedValue6;
-  codePointer8 = codePointer5;
-  for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-    *(uint32_t *)codePointer8 = *(uint32_t *)codePointer4;
-    codePointer4 = codePointer4 + 4;
-    codePointer8 = codePointer8 + 4;
+    cPtr8 = cPtr4;
+    if (uVal6 == 0) break;
+    uVal6 = uVal6 - 1;
+    cPtr8 = cPtr4 + 1;
+    cVal1 = *cPtr4;
+    cPtr4 = cPtr8;
+  } while (cVal1 != '\0');
+  uVal6 = ~uVal6;
+  cPtr4 = cPtr8 + -uVal6;
+  cPtr8 = cPtr5;
+  for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+    *(uint32_t *)cPtr8 = *(uint32_t *)cPtr4;
+    cPtr4 = cPtr4 + 4;
+    cPtr8 = cPtr8 + 4;
   }
-  for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-    *codePointer8 = *codePointer4;
-    codePointer4 = codePointer4 + 1;
-    codePointer8 = codePointer8 + 1;
+  for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+    *cPtr8 = *cPtr4;
+    cPtr4 = cPtr4 + 1;
+    cPtr8 = cPtr8 + 1;
   }
   Mem_PopMode();
-  *(uint32_t *)(codePointer5 + 0x84) = *(uint32_t *)(parameter1 + 0x260);
-  *(char **)(parameter1 + 0x260) = codePointer5;
-  return codePointer5 + 0x40;
+  *(uint32_t *)(cPtr5 + 0x84) = *(uint32_t *)(arg1 + 0x260);
+  *(char **)(arg1 + 0x260) = cPtr5;
+  return cPtr5 + 0x40;
 }

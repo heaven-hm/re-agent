@@ -3,7 +3,7 @@
  *
  * Name      : GlobalLight_Create
  * Module    : globallight
- * Signature : void GlobalLight_Create(int32_t parameter1)
+ * Signature : void GlobalLight_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "globallight.h"
 
-void GlobalLight_Create(int32_t parameter1)
+void GlobalLight_Create(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
+  uint32_t *uPtr1;
+  int32_t iVal2;
 
-  integerValue2 = 5;
-  *(uint32_t *)(parameter1 + 0x20) = globalData_00a44344;
-  unsignedPointer1 = (uint32_t *)(parameter1 + 0x50);
+  iVal2 = 5;
+  *(uint32_t *)(arg1 + 0x20) = globalData_00a44344;
+  uPtr1 = (uint32_t *)(arg1 + 0x50);
   do {
-    unsignedPointer1[-1] = 0;
-    *unsignedPointer1 = 0;
-    unsignedPointer1[1] = 0;
-    unsignedPointer1[2] = 0x3f800000;
-    unsignedPointer1[3] = 0x3f800000;
-    unsignedPointer1[4] = 0x3f800000;
-    unsignedPointer1[5] = 0;
-    unsignedPointer1[6] = 0x3f800000;
-    unsignedPointer1[7] = 0;
-    unsignedPointer1[8] = 0;
-    unsignedPointer1[9] = 0;
-    unsignedPointer1[10] = 0x3f800000;
-    unsignedPointer1[0xb] = 0;
-    unsignedPointer1[0xc] = 0;
-    unsignedPointer1[0xd] = 0;
-    unsignedPointer1[0xe] = 0x3f800000;
-    unsignedPointer1 = unsignedPointer1 + 0x10;
-    integerValue2 = integerValue2 + -1;
-  } while (integerValue2 != 0);
-  Texture_ResetColorParams(parameter1 + 0x198);
-  *(uint8_t *)(parameter1 + 0x1b5) = 1;
-  *(uint8_t *)(parameter1 + 0x1b4) = 0;
-  globalData_00a8437c = parameter1;
+    uPtr1[-1] = 0;
+    *uPtr1 = 0;
+    uPtr1[1] = 0;
+    uPtr1[2] = 0x3f800000;
+    uPtr1[3] = 0x3f800000;
+    uPtr1[4] = 0x3f800000;
+    uPtr1[5] = 0;
+    uPtr1[6] = 0x3f800000;
+    uPtr1[7] = 0;
+    uPtr1[8] = 0;
+    uPtr1[9] = 0;
+    uPtr1[10] = 0x3f800000;
+    uPtr1[0xb] = 0;
+    uPtr1[0xc] = 0;
+    uPtr1[0xd] = 0;
+    uPtr1[0xe] = 0x3f800000;
+    uPtr1 = uPtr1 + 0x10;
+    iVal2 = iVal2 + -1;
+  } while (iVal2 != 0);
+  Texture_ResetColorParams(arg1 + 0x198);
+  *(uint8_t *)(arg1 + 0x1b5) = 1;
+  *(uint8_t *)(arg1 + 0x1b4) = 0;
+  globalData_00a8437c = arg1;
   return;
 }

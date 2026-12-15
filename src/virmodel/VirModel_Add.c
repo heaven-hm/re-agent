@@ -3,7 +3,7 @@
  *
  * Name      : VirModel_Add
  * Module    : virmodel
- * Signature : uint32_t * VirModel_Add(char *parameter1)
+ * Signature : uint32_t * VirModel_Add(char *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "virmodel.h"
 
-uint32_t * VirModel_Add(char *parameter1)
+uint32_t * VirModel_Add(char *arg1)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  char *codePointer5;
-  char *codePointer6;
+  char cVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  char *cPtr5;
+  char *cPtr6;
 
-  if (parameter1 == (char *)0x0) {
+  if (arg1 == (char *)0x0) {
     return (uint32_t *)0x0;
   }
   if (599 < globalData_00a4edec) {
@@ -33,29 +33,29 @@ uint32_t * VirModel_Add(char *parameter1)
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  unsignedValue3 = 0xffffffff;
-  integerValue2 = globalData_00a4edec * 0x12;
+  uVal3 = 0xffffffff;
+  iVal2 = globalData_00a4edec * 0x12;
   do {
-    codePointer5 = parameter1;
-    if (unsignedValue3 == 0) break;
-    unsignedValue3 = unsignedValue3 - 1;
-    codePointer5 = parameter1 + 1;
-    characterValue1 = *parameter1;
-    parameter1 = codePointer5;
-  } while (characterValue1 != '\0');
-  unsignedValue3 = ~unsignedValue3;
-  codePointer5 = codePointer5 + -unsignedValue3;
-  codePointer6 = &globalData_00a443b4 + globalData_00a4edec * 0x48;
-  for (unsignedValue4 = unsignedValue3 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *(uint32_t *)codePointer6 = *(uint32_t *)codePointer5;
-    codePointer5 = codePointer5 + 4;
-    codePointer6 = codePointer6 + 4;
+    cPtr5 = arg1;
+    if (uVal3 == 0) break;
+    uVal3 = uVal3 - 1;
+    cPtr5 = arg1 + 1;
+    cVal1 = *arg1;
+    arg1 = cPtr5;
+  } while (cVal1 != '\0');
+  uVal3 = ~uVal3;
+  cPtr5 = cPtr5 + -uVal3;
+  cPtr6 = &globalData_00a443b4 + globalData_00a4edec * 0x48;
+  for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *(uint32_t *)cPtr6 = *(uint32_t *)cPtr5;
+    cPtr5 = cPtr5 + 4;
+    cPtr6 = cPtr6 + 4;
   }
-  for (unsignedValue3 = unsignedValue3 & 3; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-    *codePointer6 = *codePointer5;
-    codePointer5 = codePointer5 + 1;
-    codePointer6 = codePointer6 + 1;
+  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
+    *cPtr6 = *cPtr5;
+    cPtr5 = cPtr5 + 1;
+    cPtr6 = cPtr6 + 1;
   }
   globalData_00a4edec = globalData_00a4edec + 1;
-  return &globalData_00a443a0 + integerValue2;
+  return &globalData_00a443a0 + iVal2;
 }

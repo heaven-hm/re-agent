@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_ThrowUpdate
  * Module    : human
- * Signature : void Soldier_ThrowUpdate(int32_t parameter1,int32_t parameter2)
+ * Signature : void Soldier_ThrowUpdate(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,90 +15,90 @@
  */
 #include "human.h"
 
-void Soldier_ThrowUpdate(int32_t parameter1,int32_t parameter2)
+void Soldier_ThrowUpdate(int32_t arg1,int32_t arg2)
 {
-  float floatValue1;
-  float floatValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  CodePointer *codePointer5;
-  int32_t integerValue6;
-  uint32_t unsignedValue7;
-  long double floatValue8;
-  long double floatValue9;
-  uint32_t stackUnsignedValue_54;
-  uint8_t stackArray_4c [12];
-  double stackDoubleValue_40;
-  double stackDoubleValue_38;
-  double stackDoubleValue_30;
-  uint8_t stackArray_28 [40];
+  float fVal1;
+  float fVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  CodePointer *cPtr5;
+  int32_t iVal6;
+  uint32_t uVal7;
+  long double fVal8;
+  long double fVal9;
+  uint32_t stackU_54;
+  uint8_t stackArr_4c [12];
+  double stackD_40;
+  double stackD_38;
+  double stackD_30;
+  uint8_t stackArr_28 [40];
 
-  unsignedValue3 = *(uint32_t *)(parameter1 + 8);
-  integerValue4 = *(int32_t *)(parameter2 + 0x800);
-  if ((unsignedValue3 & 4) == 0) {
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 0x1d;
-    codePointer5 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0x74);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer5;
-    (*codePointer5)(parameter1,parameter2);
+  uVal3 = *(uint32_t *)(arg1 + 8);
+  iVal4 = *(int32_t *)(arg2 + 0x800);
+  if ((uVal3 & 4) == 0) {
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 0x1d;
+    cPtr5 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x74);
+    *(CodePointer **)(arg1 + 0x14) = cPtr5;
+    (*cPtr5)(arg1,arg2);
     return;
   }
-  if ((unsignedValue3 & 0x10000) != 0) {
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 0x1e;
-    codePointer5 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0x78);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer5;
-    (*codePointer5)(parameter1,parameter2);
+  if ((uVal3 & 0x10000) != 0) {
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 0x1e;
+    cPtr5 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x78);
+    *(CodePointer **)(arg1 + 0x14) = cPtr5;
+    (*cPtr5)(arg1,arg2);
     return;
   }
-  if ((unsignedValue3 & 0x20000) != 0) {
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 0x20;
-    codePointer5 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0x80);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer5;
-    (*codePointer5)(parameter1,parameter2);
+  if ((uVal3 & 0x20000) != 0) {
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 0x20;
+    cPtr5 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x80);
+    *(CodePointer **)(arg1 + 0x14) = cPtr5;
+    (*cPtr5)(arg1,arg2);
     return;
   }
-  integerValue6 = AI_HasTarget(integerValue4);
-  if ((integerValue6 == 1) && (*(int32_t *)(parameter2 + 0x538) == 0xb)) {
-    integerValue6 = Anim_GetId(parameter2 + 0x68,0);
-    if ((*(int32_t *)(parameter2 + 0x53c) == integerValue6) && (*(char *)(parameter2 + 0xd18) == '\0')) {
-      unsignedValue7 = Game_GetRandom();
-      floatValue8 = (long double)Random_Float(unsignedValue7);
-      floatValue1 = *(float *)(integerValue4 + 0x3d9c);
-      floatValue2 = *(float *)(integerValue4 + 0x3d98);
-      unsignedValue7 = Game_GetRandom();
-      floatValue9 = (long double)Random_Float(unsignedValue7);
-      integerValue6 = *(int32_t *)(parameter2 + 0x70);
-      stackUnsignedValue_54 = (uint32_t)
+  iVal6 = AI_HasTarget(iVal4);
+  if ((iVal6 == 1) && (*(int32_t *)(arg2 + 0x538) == 0xb)) {
+    iVal6 = Anim_GetId(arg2 + 0x68,0);
+    if ((*(int32_t *)(arg2 + 0x53c) == iVal6) && (*(char *)(arg2 + 0xd18) == '\0')) {
+      uVal7 = Game_GetRandom();
+      fVal8 = (long double)Random_Float(uVal7);
+      fVal1 = *(float *)(iVal4 + 0x3d9c);
+      fVal2 = *(float *)(iVal4 + 0x3d98);
+      uVal7 = Game_GetRandom();
+      fVal9 = (long double)Random_Float(uVal7);
+      iVal6 = *(int32_t *)(arg2 + 0x70);
+      stackU_54 = (uint32_t)
                   (int64_t)
-                  ROUND(floatValue9 * (long double)*(float *)(integerValue4 + 0x3da4) * (long double)30.0 +
-                        (long double)*(float *)(integerValue4 + 0x3da0));
-      stackDoubleValue_40 = (double)(*(float *)(integerValue6 + 0x858) + (float)*(double *)(parameter2 + 0x20));
-      stackDoubleValue_38 = (double)(*(float *)(integerValue6 + 0x85c) + (float)*(double *)(parameter2 + 0x28));
-      stackDoubleValue_30 = (double)(*(float *)(integerValue6 + 0x860) + (float)*(double *)(parameter2 + 0x30));
-      AI_AimThrow(stackArray_28,stackArray_4c,integerValue4,&stackDoubleValue_40,
-                  (float)(floatValue8 * (long double)floatValue1 + (long double)floatValue2));
-      unsignedValue7 = WeaponType_Find(*(uint32_t *)(integerValue4 + 0x3e04),stackUnsignedValue_54);
-      unsignedValue7 = Level_GetDynamic(parameter2,&stackDoubleValue_40,stackArray_28,stackArray_4c,unsignedValue7);
-      Grenade_Throw(unsignedValue7);
-      *(uint8_t *)(parameter2 + 0xd18) = 1;
+                  ROUND(fVal9 * (long double)*(float *)(iVal4 + 0x3da4) * (long double)30.0 +
+                        (long double)*(float *)(iVal4 + 0x3da0));
+      stackD_40 = (double)(*(float *)(iVal6 + 0x858) + (float)*(double *)(arg2 + 0x20));
+      stackD_38 = (double)(*(float *)(iVal6 + 0x85c) + (float)*(double *)(arg2 + 0x28));
+      stackD_30 = (double)(*(float *)(iVal6 + 0x860) + (float)*(double *)(arg2 + 0x30));
+      AI_AimThrow(stackArr_28,stackArr_4c,iVal4,&stackD_40,
+                  (float)(fVal8 * (long double)fVal1 + (long double)fVal2));
+      uVal7 = WeaponType_Find(*(uint32_t *)(iVal4 + 0x3e04),stackU_54);
+      uVal7 = Level_GetDynamic(arg2,&stackD_40,stackArr_28,stackArr_4c,uVal7);
+      Grenade_Throw(uVal7);
+      *(uint8_t *)(arg2 + 0xd18) = 1;
     }
   }
-  if ((unsignedValue3 & 1) != 0) {
-    if ((unsignedValue3 & 0x2000000) != 0) {
-      *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-      *(uint32_t *)(parameter1 + 0x10) = 10;
-      codePointer5 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0x28);
-      *(CodePointer **)(parameter1 + 0x14) = codePointer5;
-      (*codePointer5)(parameter1,parameter2);
+  if ((uVal3 & 1) != 0) {
+    if ((uVal3 & 0x2000000) != 0) {
+      *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+      *(uint32_t *)(arg1 + 0x10) = 10;
+      cPtr5 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x28);
+      *(CodePointer **)(arg1 + 0x14) = cPtr5;
+      (*cPtr5)(arg1,arg2);
       return;
     }
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 0;
-    codePointer5 = (CodePointer *)**(uint32_t **)(parameter1 + 4);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer5;
-    (*codePointer5)(parameter1,parameter2);
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 0;
+    cPtr5 = (CodePointer *)**(uint32_t **)(arg1 + 4);
+    *(CodePointer **)(arg1 + 0x14) = cPtr5;
+    (*cPtr5)(arg1,arg2);
   }
   return;
 }

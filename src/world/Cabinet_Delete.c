@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_Delete
  * Module    : world
- * Signature : void Cabinet_Delete(int32_t parameter1)
+ * Signature : void Cabinet_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "world.h"
 
-void Cabinet_Delete(int32_t parameter1)
+void Cabinet_Delete(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
+  uint32_t uVal1;
+  int32_t iVal2;
 
-  unsignedValue1 = Game_GetTaskList0(parameter1);
-  QTaskList_Remove(unsignedValue1);
-  integerValue2 = Task_GetId(parameter1);
-  if (-1 < integerValue2) {
-    integerValue2 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])(parameter1);
+  uVal1 = Game_GetTaskList0(arg1);
+  QTaskList_Remove(uVal1);
+  iVal2 = Task_GetId(arg1);
+  if (-1 < iVal2) {
+    iVal2 = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
     }
   }
-  if (*(int32_t *)(parameter1 + 0xe8) != 0) {
-    QTask_FindType(*(int32_t *)(parameter1 + 0xe8));
+  if (*(int32_t *)(arg1 + 0xe8) != 0) {
+    QTask_FindType(*(int32_t *)(arg1 + 0xe8));
   }
-  Sector_RemoveObject(parameter1);
-  DynCube_Remove(*(uint32_t *)(parameter1 + 0x68),parameter1);
+  Sector_RemoveObject(arg1);
+  DynCube_Remove(*(uint32_t *)(arg1 + 0x68),arg1);
   return;
 }

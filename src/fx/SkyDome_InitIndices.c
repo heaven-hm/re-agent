@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_InitIndices
  * Module    : fx
- * Signature : void SkyDome_InitIndices(int32_t parameter1)
+ * Signature : void SkyDome_InitIndices(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "fx.h"
 
-void SkyDome_InitIndices(int32_t parameter1)
+void SkyDome_InitIndices(int32_t arg1)
 {
-  int16_t shortValue1;
-  int16_t *shortPointer2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int16_t shortValue5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  int16_t shortValue8;
+  int16_t sVal1;
+  int16_t *sPtr2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int16_t sVal5;
+  int32_t iVal6;
+  int32_t iVal7;
+  int16_t sVal8;
 
-  shortPointer2 = (int16_t *)(parameter1 + 0x54);
-  integerValue6 = 0;
-  integerValue4 = 0x13;
+  sPtr2 = (int16_t *)(arg1 + 0x54);
+  iVal6 = 0;
+  iVal4 = 0x13;
   do {
-    integerValue7 = integerValue6;
-    *shortPointer2 = 0;
-    shortPointer2[1] = (int16_t)integerValue4 + 1;
-    shortPointer2[2] = (int16_t)integerValue7 + 1;
-    shortPointer2 = shortPointer2 + 3;
-    integerValue6 = integerValue7 + 1;
-    integerValue4 = integerValue7;
-  } while (integerValue7 + 1 < 0x14);
-  integerValue6 = 0;
+    iVal7 = iVal6;
+    *sPtr2 = 0;
+    sPtr2[1] = (int16_t)iVal4 + 1;
+    sPtr2[2] = (int16_t)iVal7 + 1;
+    sPtr2 = sPtr2 + 3;
+    iVal6 = iVal7 + 1;
+    iVal4 = iVal7;
+  } while (iVal7 + 1 < 0x14);
+  iVal6 = 0;
   do {
-    shortValue1 = (int16_t)integerValue6 * 0x14;
-    integerValue4 = 0;
-    integerValue7 = 0x13;
+    sVal1 = (int16_t)iVal6 * 0x14;
+    iVal4 = 0;
+    iVal7 = 0x13;
     do {
-      integerValue3 = integerValue4;
-      shortValue5 = (int16_t)integerValue3 + 0x15 + shortValue1;
-      *shortPointer2 = (int16_t)integerValue3 + 1 + shortValue1;
-      shortValue8 = (int16_t)integerValue7 + 1 + shortValue1;
-      shortPointer2[1] = shortValue8;
-      shortPointer2[2] = shortValue5;
-      shortPointer2[3] = shortValue8;
-      shortPointer2[4] = (int16_t)integerValue7 + 0x15 + shortValue1;
-      shortPointer2[5] = shortValue5;
-      shortPointer2 = shortPointer2 + 6;
-      integerValue4 = integerValue3 + 1;
-      integerValue7 = integerValue3;
-    } while (integerValue3 + 1 < 0x14);
-    integerValue6 = integerValue6 + 1;
-  } while (integerValue6 < 0xf);
+      iVal3 = iVal4;
+      sVal5 = (int16_t)iVal3 + 0x15 + sVal1;
+      *sPtr2 = (int16_t)iVal3 + 1 + sVal1;
+      sVal8 = (int16_t)iVal7 + 1 + sVal1;
+      sPtr2[1] = sVal8;
+      sPtr2[2] = sVal5;
+      sPtr2[3] = sVal8;
+      sPtr2[4] = (int16_t)iVal7 + 0x15 + sVal1;
+      sPtr2[5] = sVal5;
+      sPtr2 = sPtr2 + 6;
+      iVal4 = iVal3 + 1;
+      iVal7 = iVal3;
+    } while (iVal3 + 1 < 0x14);
+    iVal6 = iVal6 + 1;
+  } while (iVal6 < 0xf);
   return;
 }

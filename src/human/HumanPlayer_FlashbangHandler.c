@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_FlashbangHandler
  * Module    : human
- * Signature : void HumanPlayer_FlashbangHandler(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void HumanPlayer_FlashbangHandler(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "human.h"
 
-void HumanPlayer_FlashbangHandler(int32_t parameter1,uint32_t *parameter2)
+void HumanPlayer_FlashbangHandler(int32_t arg1,uint32_t *arg2)
 {
-  double *doublePointer1;
-  long double floatValue2;
-  double stackDoubleValue_30;
-  double stackDoubleValue_28;
-  double stackDoubleValue_20;
-  double stackDoubleValue_18;
-  double stackDoubleValue_10;
-  double stackDoubleValue_8;
+  double *dPtr1;
+  long double fVal2;
+  double stackD_30;
+  double stackD_28;
+  double stackD_20;
+  double stackD_18;
+  double stackD_10;
+  double stackD_8;
 
-  HumanView_GetEye(&stackDoubleValue_30,*(uint32_t *)(parameter1 + 0x4ec));
-  doublePointer1 = (double *)*parameter2;
-  stackDoubleValue_18 = *doublePointer1 - stackDoubleValue_30;
-  stackDoubleValue_10 = doublePointer1[1] - stackDoubleValue_28;
-  stackDoubleValue_8 = doublePointer1[2] - stackDoubleValue_20;
-  floatValue2 = (long double)Vec3d_Length(&stackDoubleValue_18);
-  if (floatValue2 < (long double)102400.0) {
-    *(uint32_t *)(parameter1 + 0xdc8) = 0x3f800000;
+  HumanView_GetEye(&stackD_30,*(uint32_t *)(arg1 + 0x4ec));
+  dPtr1 = (double *)*arg2;
+  stackD_18 = *dPtr1 - stackD_30;
+  stackD_10 = dPtr1[1] - stackD_28;
+  stackD_8 = dPtr1[2] - stackD_20;
+  fVal2 = (long double)Vec3d_Length(&stackD_18);
+  if (fVal2 < (long double)102400.0) {
+    *(uint32_t *)(arg1 + 0xdc8) = 0x3f800000;
   }
-  if (floatValue2 - (long double)(float)parameter2[1] < (long double)0.0) {
-    *(uint32_t *)(parameter1 + 0xddc) = 0x40000000;
+  if (fVal2 - (long double)(float)arg2[1] < (long double)0.0) {
+    *(uint32_t *)(arg1 + 0xddc) = 0x40000000;
   }
   return;
 }

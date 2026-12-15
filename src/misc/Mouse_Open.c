@@ -17,38 +17,38 @@
 
 void Mouse_Open(void)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
+  uint32_t uVal1;
+  int32_t iVal2;
 
   globalData_005c8e14 = (int32_t *)0x0;
   globalData_005c8e1c = (int32_t *)0x0;
-  unsignedValue1 = AppContext_GethInstance(0x700,&globalData_005349d0,&globalData_005c8e14,0);
-  integerValue2 = Unresolved_004AE730(unsignedValue1);
-  if (integerValue2 != 0) {
+  uVal1 = AppContext_GethInstance(0x700,&globalData_005349d0,&globalData_005c8e14,0);
+  iVal2 = Unresolved_004AE730(uVal1);
+  if (iVal2 != 0) {
     Error_Show(string_Could_not_create_DirectInput_mou_005421f0);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  integerValue2 = (**(CodePointer **)(*globalData_005c8e14 + 0x24))
+  iVal2 = (**(CodePointer **)(*globalData_005c8e14 + 0x24))
                     (globalData_005c8e14,&globalData_00534910,&globalData_005349b0,&globalData_005c8e1c,0);
-  if (integerValue2 != 0) {
+  if (iVal2 != 0) {
     Error_Show(string_Could_not_create_DirectInput_dev_005421c4);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  integerValue2 = (**(CodePointer **)(*globalData_005c8e1c + 0x2c))(globalData_005c8e1c,&globalData_005348b0);
-  if (integerValue2 != 0) {
+  iVal2 = (**(CodePointer **)(*globalData_005c8e1c + 0x2c))(globalData_005c8e1c,&globalData_005348b0);
+  if (iVal2 != 0) {
     Error_Show(string_Could_not_set_data_format_for_mo_0054219c);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  integerValue2 = *globalData_005c8e1c;
-  unsignedValue1 = AppContext_GethWnd(6);
-  integerValue2 = (**(CodePointer **)(integerValue2 + 0x34))(globalData_005c8e1c,unsignedValue1);
-  if (integerValue2 == 0) {
+  iVal2 = *globalData_005c8e1c;
+  uVal1 = AppContext_GethWnd(6);
+  iVal2 = (**(CodePointer **)(iVal2 + 0x34))(globalData_005c8e1c,uVal1);
+  if (iVal2 == 0) {
     Mouse_GetCaps();
     globalData_005c8e10 = 0;
     globalData_005c8e0c = 0;

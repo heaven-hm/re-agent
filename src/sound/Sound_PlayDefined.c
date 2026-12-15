@@ -3,7 +3,7 @@
  *
  * Name      : Sound_PlayDefined
  * Module    : sound
- * Signature : void Sound_PlayDefined(char *parameter1,uint32_t parameter2,uint32_t *parameter3)
+ * Signature : void Sound_PlayDefined(char *arg1,uint32_t arg2,uint32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,55 +15,55 @@
  */
 #include "sound.h"
 
-void Sound_PlayDefined(char *parameter1,uint32_t parameter2,uint32_t *parameter3)
+void Sound_PlayDefined(char *arg1,uint32_t arg2,uint32_t *arg3)
 {
-  int32_t integerValue1;
-  int16_t shortValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  uint32_t *unsignedPointer8;
-  char *localValue_60;
-  int32_t localValue_5c;
-  uint32_t stackArray_58 [22];
+  int32_t iVal1;
+  int16_t sVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  int32_t iVal7;
+  uint32_t *uPtr8;
+  char *local_60;
+  int32_t local_5c;
+  uint32_t stackArr_58 [22];
 
-  if (((globalData_00a5e60a == '\0') && (*globalData_00a5e610 != 0)) && (*parameter1 != '\0')) {
-    localValue_60 = parameter1;
-    localValue_5c = 0;
-    integerValue7 = 0;
+  if (((globalData_00a5e60a == '\0') && (*globalData_00a5e610 != 0)) && (*arg1 != '\0')) {
+    local_60 = arg1;
+    local_5c = 0;
+    iVal7 = 0;
     if (0 < *globalData_00a5e610) {
-      integerValue6 = 8;
+      iVal6 = 8;
       do {
-        integerValue1 = *(int32_t *)(integerValue6 + (int32_t)globalData_00a5e610);
-        unsignedValue3 = Sound_GetFindEvent();
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])
-                  (integerValue1,&localValue_60);
-        integerValue7 = integerValue7 + 1;
-        integerValue6 = integerValue6 + 4;
-      } while (integerValue7 < *globalData_00a5e610);
-      if (((localValue_5c != 0) &&
-          (shortValue2 = SoundDefGroup_GetType(), *(int16_t *)(localValue_5c + 0x1c) != shortValue2)) &&
-         ((shortValue2 = SoundDefGraph_GetType(), *(int16_t *)(localValue_5c + 0x1c) != shortValue2 &&
-          (shortValue2 = SoundDefTriggerOnce_GetType(), *(int16_t *)(localValue_5c + 0x1c) != shortValue2)))) {
-        integerValue7 = localValue_5c + 0xff;
-        unsignedValue4 = Sound_HashBucket(integerValue7);
-        unsignedValue5 = Sound_HashName(integerValue7);
-        if (parameter3 == (uint32_t *)0x0) {
-          SoundParams_Init(stackArray_58);
+        iVal1 = *(int32_t *)(iVal6 + (int32_t)globalData_00a5e610);
+        uVal3 = Sound_GetFindEvent();
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
+                  (iVal1,&local_60);
+        iVal7 = iVal7 + 1;
+        iVal6 = iVal6 + 4;
+      } while (iVal7 < *globalData_00a5e610);
+      if (((local_5c != 0) &&
+          (sVal2 = SoundDefGroup_GetType(), *(int16_t *)(local_5c + 0x1c) != sVal2)) &&
+         ((sVal2 = SoundDefGraph_GetType(), *(int16_t *)(local_5c + 0x1c) != sVal2 &&
+          (sVal2 = SoundDefTriggerOnce_GetType(), *(int16_t *)(local_5c + 0x1c) != sVal2)))) {
+        iVal7 = local_5c + 0xff;
+        uVal4 = Sound_HashBucket(iVal7);
+        uVal5 = Sound_HashName(iVal7);
+        if (arg3 == (uint32_t *)0x0) {
+          SoundParams_Init(stackArr_58);
         }
         else {
-          unsignedPointer8 = stackArray_58;
-          for (integerValue7 = 8; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-            *unsignedPointer8 = *parameter3;
-            parameter3 = parameter3 + 1;
-            unsignedPointer8 = unsignedPointer8 + 1;
+          uPtr8 = stackArr_58;
+          for (iVal7 = 8; iVal7 != 0; iVal7 = iVal7 + -1) {
+            *uPtr8 = *arg3;
+            arg3 = arg3 + 1;
+            uPtr8 = uPtr8 + 1;
           }
         }
-        integerValue7 = globalData_00a5e5f8;
+        iVal7 = globalData_00a5e5f8;
         globalData_00a5e5f8 = globalData_00a5e5f8 + 1;
-        SoundInst_Request(integerValue7,unsignedValue4,unsignedValue5,parameter2 | 1,stackArray_58);
+        SoundInst_Request(iVal7,uVal4,uVal5,arg2 | 1,stackArr_58);
       }
     }
   }

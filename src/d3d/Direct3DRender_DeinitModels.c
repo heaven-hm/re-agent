@@ -17,23 +17,23 @@
 
 void Direct3DRender_DeinitModels(void)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
 
-  integerValue3 = 0;
+  iVal3 = 0;
   if (globalData_0072350c < 1) {
     globalData_0072350c = 0;
     return;
   }
-  unsignedPointer2 = &globalData_007ac0a0;
+  uPtr2 = &globalData_007ac0a0;
   do {
-    (**(CodePointer **)(*(int32_t *)*unsignedPointer2 + 8))((int32_t *)*unsignedPointer2);
-    integerValue1 = globalData_0072350c;
-    *unsignedPointer2 = 0;
-    integerValue3 = integerValue3 + 1;
-    unsignedPointer2 = unsignedPointer2 + 9;
-  } while (integerValue3 < integerValue1);
+    (**(CodePointer **)(*(int32_t *)*uPtr2 + 8))((int32_t *)*uPtr2);
+    iVal1 = globalData_0072350c;
+    *uPtr2 = 0;
+    iVal3 = iVal3 + 1;
+    uPtr2 = uPtr2 + 9;
+  } while (iVal3 < iVal1);
   globalData_0072350c = 0;
   return;
 }

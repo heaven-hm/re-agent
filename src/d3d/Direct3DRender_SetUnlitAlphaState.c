@@ -17,18 +17,18 @@
 
 void Direct3DRender_SetUnlitAlphaState(void)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t stackIntegerValue_8;
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t stackI_8;
 
-  stackIntegerValue_8 = (int32_t)(int64_t)ROUND(globalData_00b818ec * -255.0);
-  integerValue1 = stackIntegerValue_8 * 0x100;
-  stackIntegerValue_8 = (int32_t)(int64_t)ROUND(globalData_00b818f0 * -255.0);
-  integerValue1 = integerValue1 + stackIntegerValue_8;
-  stackIntegerValue_8 = (int32_t)(int64_t)ROUND(globalData_00b818f4 * 255.0);
-  unsignedValue2 = 0x22;
-  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x22,stackIntegerValue_8 + integerValue1 * -0x100);
-  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x26,unsignedValue2);
+  stackI_8 = (int32_t)(int64_t)ROUND(globalData_00b818ec * -255.0);
+  iVal1 = stackI_8 * 0x100;
+  stackI_8 = (int32_t)(int64_t)ROUND(globalData_00b818f0 * -255.0);
+  iVal1 = iVal1 + stackI_8;
+  stackI_8 = (int32_t)(int64_t)ROUND(globalData_00b818f4 * 255.0);
+  uVal2 = 0x22;
+  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x22,stackI_8 + iVal1 * -0x100);
+  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x26,uVal2);
   (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x23,0);
   (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x8c,3);
   (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x1c,globalData_005470b4);

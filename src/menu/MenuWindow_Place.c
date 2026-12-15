@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_Place
  * Module    : menu
- * Signature : void MenuWindow_Place(int32_t parameter1,char *parameter2)
+ * Signature : void MenuWindow_Place(int32_t arg1,char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "menu.h"
 
-void MenuWindow_Place(int32_t parameter1,char *parameter2)
+void MenuWindow_Place(int32_t arg1,char *arg2)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = *(int32_t *)(parameter2 + 0x14);
-  if (*parameter2 == '\0') {
-    if (*(int32_t *)(parameter1 + 0x3c) == 1) {
-      *(int32_t *)(parameter1 + 0x20) =
-           (*(int32_t *)(integerValue1 + 0x28) - *(int32_t *)(parameter1 + 0x28) >> 1) + *(int32_t *)(integerValue1 + 0x20);
+  iVal1 = *(int32_t *)(arg2 + 0x14);
+  if (*arg2 == '\0') {
+    if (*(int32_t *)(arg1 + 0x3c) == 1) {
+      *(int32_t *)(arg1 + 0x20) =
+           (*(int32_t *)(iVal1 + 0x28) - *(int32_t *)(arg1 + 0x28) >> 1) + *(int32_t *)(iVal1 + 0x20);
     }
   }
   else {
-    *(uint32_t *)(parameter1 + 0x20) = *(uint32_t *)(parameter2 + 4);
-    *(int32_t *)(parameter2 + 4) =
-         *(int32_t *)(parameter2 + 4) + *(int32_t *)(parameter1 + 0x28) + *(int32_t *)(parameter2 + 0xc);
+    *(uint32_t *)(arg1 + 0x20) = *(uint32_t *)(arg2 + 4);
+    *(int32_t *)(arg2 + 4) =
+         *(int32_t *)(arg2 + 4) + *(int32_t *)(arg1 + 0x28) + *(int32_t *)(arg2 + 0xc);
   }
-  if (parameter2[1] != '\0') {
-    *(uint32_t *)(parameter1 + 0x24) = *(uint32_t *)(parameter2 + 8);
-    integerValue1 = *(int32_t *)(parameter1 + 0x2c);
-    parameter2[2] = '\x01';
-    *(int32_t *)(parameter2 + 8) = *(int32_t *)(parameter2 + 8) + integerValue1 + *(int32_t *)(parameter2 + 0x10);
+  if (arg2[1] != '\0') {
+    *(uint32_t *)(arg1 + 0x24) = *(uint32_t *)(arg2 + 8);
+    iVal1 = *(int32_t *)(arg1 + 0x2c);
+    arg2[2] = '\x01';
+    *(int32_t *)(arg2 + 8) = *(int32_t *)(arg2 + 8) + iVal1 + *(int32_t *)(arg2 + 0x10);
     return;
   }
-  if (*(int32_t *)(parameter1 + 0x40) == 1) {
-    *(int32_t *)(parameter1 + 0x24) =
-         (*(int32_t *)(integerValue1 + 0x2c) - *(int32_t *)(parameter1 + 0x2c) >> 1) + *(int32_t *)(integerValue1 + 0x24);
+  if (*(int32_t *)(arg1 + 0x40) == 1) {
+    *(int32_t *)(arg1 + 0x24) =
+         (*(int32_t *)(iVal1 + 0x2c) - *(int32_t *)(arg1 + 0x2c) >> 1) + *(int32_t *)(iVal1 + 0x24);
   }
-  parameter2[2] = '\x01';
+  arg2[2] = '\x01';
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ADB05
  * Module    : unknown
- * Signature : void Unresolved_004ADB05(uint32_t *parameter1)
+ * Signature : void Unresolved_004ADB05(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "unknown.h"
 
-void Unresolved_004ADB05(uint32_t *parameter1)
+void Unresolved_004ADB05(uint32_t *arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = parameter1[1];
-  parameter1[1] = unsignedValue1 >> 1 | parameter1[2] << 0x1f;
-  parameter1[2] = parameter1[2] >> 1;
-  *parameter1 = *parameter1 >> 1 | unsignedValue1 << 0x1f;
+  uVal1 = arg1[1];
+  arg1[1] = uVal1 >> 1 | arg1[2] << 0x1f;
+  arg1[2] = arg1[2] >> 1;
+  *arg1 = *arg1 >> 1 | uVal1 << 0x1f;
   return;
 }

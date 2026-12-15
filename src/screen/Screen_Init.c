@@ -17,23 +17,24 @@
 
 void Screen_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  int32_t iVal2;
+  uint32_t *uPtr3;
 
   globalData_005488c8 = TaskEvent_Alloc2(0);
-  unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_New(string_Screen_005488d0,0x20,unsignedValue1);
-  globalData_00a5e618 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,Task_Nothing);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e618) & 0xFFFFULL))),1,SubLevel_Run);
-  unsignedValue1 = Screen_GetDrawEvent(Sound_InvokeSetMode);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e618) & 0xFFFFULL))),unsignedValue1);
-  unsignedPointer3 = &globalData_00a5e940;
-  for (integerValue2 = 0x47; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer3 = 0;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  uVal1 = Task_GetRootType(0,0);
+  uVal1 = TaskType_New(string_Screen_005488d0,0x20,uVal1);
+  globalData_00a5e618 = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,0,Task_Nothing);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e618) & 0xFFFFULL))),1,SubLevel_Run);
+  uVal1 = Screen_GetDrawEvent(Sound_InvokeSetMode);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a5e618) & 0xFFFFULL))),uVal1);
+  uPtr3 = &globalData_00a5e940;
+  for (iVal2 = 0x47; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr3 = 0;
+    uPtr3 = uPtr3 + 1;
   }
   globalData_00a5ea65 = 0;
   globalData_00a5ea66 = 1;

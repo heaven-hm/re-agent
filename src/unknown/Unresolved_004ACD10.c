@@ -17,34 +17,34 @@
 
 void * Unresolved_004ACD10(void *_Dst,int32_t _Val,size_t _Size)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  size_t shortValue3;
-  uint32_t *unsignedPointer4;
+  uint32_t uVal1;
+  uint32_t uVal2;
+  size_t sVal3;
+  uint32_t *uPtr4;
 
   if (_Size == 0) {
     return _Dst;
   }
-  unsignedValue1 = _Val & 0xff;
-  unsignedPointer4 = _Dst;
+  uVal1 = _Val & 0xff;
+  uPtr4 = _Dst;
   if (3 < _Size) {
-    unsignedValue2 = -(int32_t)_Dst & 3;
-    shortValue3 = _Size;
-    if (unsignedValue2 != 0) {
-      shortValue3 = _Size - unsignedValue2;
+    uVal2 = -(int32_t)_Dst & 3;
+    sVal3 = _Size;
+    if (uVal2 != 0) {
+      sVal3 = _Size - uVal2;
       do {
-        *(uint8_t *)unsignedPointer4 = (uint8_t)_Val;
-        unsignedPointer4 = (uint32_t *)((int32_t)unsignedPointer4 + 1);
-        unsignedValue2 = unsignedValue2 - 1;
-      } while (unsignedValue2 != 0);
+        *(uint8_t *)uPtr4 = (uint8_t)_Val;
+        uPtr4 = (uint32_t *)((int32_t)uPtr4 + 1);
+        uVal2 = uVal2 - 1;
+      } while (uVal2 != 0);
     }
-    unsignedValue1 = unsignedValue1 * 0x1010101;
-    _Size = shortValue3 & 3;
-    unsignedValue2 = shortValue3 >> 2;
-    if (unsignedValue2 != 0) {
-      for (; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-        *unsignedPointer4 = unsignedValue1;
-        unsignedPointer4 = unsignedPointer4 + 1;
+    uVal1 = uVal1 * 0x1010101;
+    _Size = sVal3 & 3;
+    uVal2 = sVal3 >> 2;
+    if (uVal2 != 0) {
+      for (; uVal2 != 0; uVal2 = uVal2 - 1) {
+        *uPtr4 = uVal1;
+        uPtr4 = uPtr4 + 1;
       }
       if (_Size == 0) {
         return _Dst;
@@ -52,8 +52,8 @@ void * Unresolved_004ACD10(void *_Dst,int32_t _Val,size_t _Size)
     }
   }
   do {
-    *(char *)unsignedPointer4 = (char)unsignedValue1;
-    unsignedPointer4 = (uint32_t *)((int32_t)unsignedPointer4 + 1);
+    *(char *)uPtr4 = (char)uVal1;
+    uPtr4 = (uint32_t *)((int32_t)uPtr4 + 1);
     _Size = _Size - 1;
   } while (_Size != 0);
   return _Dst;

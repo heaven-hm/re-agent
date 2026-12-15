@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ACBE9
  * Module    : unknown
- * Signature : uint8_t * Unresolved_004ACBE9(uint8_t parameter1)
+ * Signature : uint8_t * Unresolved_004ACBE9(uint8_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "unknown.h"
 
-uint8_t * Unresolved_004ACBE9(uint8_t parameter1)
+uint8_t * Unresolved_004ACBE9(uint8_t arg1)
 {
-  uint32_t localValue_10;
-  uint32_t stackUnsignedValue_c;
-  uint16_t stackUnsignedValue_8;
+  uint32_t local_10;
+  uint32_t stackU_c;
+  uint16_t stackU_8;
 
-  Unresolved_004ACC4D(&localValue_10,&parameter1);
-  _globalData_00936240 = Camera_1Snan(localValue_10,stackUnsignedValue_c,stackUnsignedValue_8,0x11,0,&globalData_00936218);
+  Unresolved_004ACC4D(&local_10,&arg1);
+  _globalData_00936240 = Camera_1Snan(local_10,stackU_c,stackU_8,0x11,0,&globalData_00936218);
   _globalData_00936238 = (int32_t)globalData_0093621a;
   _globalData_0093623c = (int32_t)globalData_00936218;
   _globalData_00936244 = &globalData_0093621c;

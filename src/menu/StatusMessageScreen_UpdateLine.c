@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_UpdateLine
  * Module    : menu
- * Signature : void StatusMessageScreen_UpdateLine(int32_t parameter1,int32_t parameter2)
+ * Signature : void StatusMessageScreen_UpdateLine(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,69 +15,69 @@
  */
 #include "menu.h"
 
-void StatusMessageScreen_UpdateLine(int32_t parameter1,int32_t parameter2)
+void StatusMessageScreen_UpdateLine(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  bool byteValue5;
-  int32_t localValue_8;
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  bool bVal5;
+  int32_t local_8;
 
-  integerValue1 = StatusMessageScreen_GetMessage(parameter1,parameter2);
-  if (integerValue1 == 0) {
-    StatusMessageScreen_RemoveLine(parameter1,parameter2);
+  iVal1 = StatusMessageScreen_GetMessage(arg1,arg2);
+  if (iVal1 == 0) {
+    StatusMessageScreen_RemoveLine(arg1,arg2);
     return;
   }
-  if (*(char *)(integerValue1 + 0x1c6) == '\0') {
-    integerValue4 = parameter1 + parameter2 * 0x102c;
-    integerValue3 = *(int32_t *)(parameter1 + 0x24 + parameter2 * 0x102c);
-    if (integerValue3 < 9) {
-      if (integerValue3 < 2) {
-        *(float *)(integerValue4 + 0x48) = *(float *)(integerValue4 + 0x48) + 0.5;
-        *(int32_t *)(integerValue4 + 0x24) = *(int32_t *)(integerValue4 + 0x24) + 1;
+  if (*(char *)(iVal1 + 0x1c6) == '\0') {
+    iVal4 = arg1 + arg2 * 0x102c;
+    iVal3 = *(int32_t *)(arg1 + 0x24 + arg2 * 0x102c);
+    if (iVal3 < 9) {
+      if (iVal3 < 2) {
+        *(float *)(iVal4 + 0x48) = *(float *)(iVal4 + 0x48) + 0.5;
+        *(int32_t *)(iVal4 + 0x24) = *(int32_t *)(iVal4 + 0x24) + 1;
         return;
       }
-      *(float *)(integerValue4 + 0x44) = *(float *)(integerValue4 + 0x44) + 0.14285715;
-      *(int32_t *)(integerValue4 + 0x24) = *(int32_t *)(integerValue4 + 0x24) + 1;
+      *(float *)(iVal4 + 0x44) = *(float *)(iVal4 + 0x44) + 0.14285715;
+      *(int32_t *)(iVal4 + 0x24) = *(int32_t *)(iVal4 + 0x24) + 1;
       return;
     }
-    if (**(char **)(integerValue4 + 0x2c) == '\0') {
-      integerValue3 = *(int32_t *)(integerValue4 + 0x28) + 1;
-      *(int32_t *)(integerValue4 + 0x28) = integerValue3;
-      localValue_8 = (int32_t)(int64_t)ROUND(*(float *)(integerValue1 + 0x1d8) * 30.0);
-      if (localValue_8 < integerValue3) {
-        StatusMessageScreen_RemoveLine(parameter1,parameter2);
-        *(int32_t *)(integerValue4 + 0x24) = *(int32_t *)(integerValue4 + 0x24) + 1;
+    if (**(char **)(iVal4 + 0x2c) == '\0') {
+      iVal3 = *(int32_t *)(iVal4 + 0x28) + 1;
+      *(int32_t *)(iVal4 + 0x28) = iVal3;
+      local_8 = (int32_t)(int64_t)ROUND(*(float *)(iVal1 + 0x1d8) * 30.0);
+      if (local_8 < iVal3) {
+        StatusMessageScreen_RemoveLine(arg1,arg2);
+        *(int32_t *)(iVal4 + 0x24) = *(int32_t *)(iVal4 + 0x24) + 1;
         return;
       }
     }
     else {
-      unsignedValue2 = integerValue3 - 9U & 0x80000001;
-      byteValue5 = unsignedValue2 == 0;
-      if ((int32_t)unsignedValue2 < 0) {
-        byteValue5 = (unsignedValue2 - 1 | 0xfffffffe) == 0xffffffff;
+      uVal2 = iVal3 - 9U & 0x80000001;
+      bVal5 = uVal2 == 0;
+      if ((int32_t)uVal2 < 0) {
+        bVal5 = (uVal2 - 1 | 0xfffffffe) == 0xffffffff;
       }
-      if (byteValue5) {
-        *(char **)(integerValue4 + 0x2c) = *(char **)(integerValue4 + 0x2c) + 1;
-        StatusMessageScreen_WrapText(parameter1,parameter2,0x43650000);
-        *(int32_t *)(integerValue4 + 0x24) = *(int32_t *)(integerValue4 + 0x24) + 1;
+      if (bVal5) {
+        *(char **)(iVal4 + 0x2c) = *(char **)(iVal4 + 0x2c) + 1;
+        StatusMessageScreen_WrapText(arg1,arg2,0x43650000);
+        *(int32_t *)(iVal4 + 0x24) = *(int32_t *)(iVal4 + 0x24) + 1;
         return;
       }
     }
   }
   else {
-    integerValue4 = parameter1 + parameter2 * 0x102c;
-    if (*(int32_t *)(parameter1 + 0x28 + parameter2 * 0x102c) == 0) {
-      integerValue3 = Display_GetMode();
-      StatusMessageScreen_WrapText(parameter1,parameter2,(float)*(int32_t *)(integerValue3 + 4) * 0.96875);
+    iVal4 = arg1 + arg2 * 0x102c;
+    if (*(int32_t *)(arg1 + 0x28 + arg2 * 0x102c) == 0) {
+      iVal3 = Display_GetMode();
+      StatusMessageScreen_WrapText(arg1,arg2,(float)*(int32_t *)(iVal3 + 4) * 0.96875);
     }
-    localValue_8 = (int32_t)(int64_t)ROUND(*(float *)(integerValue1 + 0x1d8) * 30.0);
-    if (localValue_8 < *(int32_t *)(integerValue4 + 0x28)) {
-      StatusMessageScreen_RemoveLine(parameter1,parameter2);
+    local_8 = (int32_t)(int64_t)ROUND(*(float *)(iVal1 + 0x1d8) * 30.0);
+    if (local_8 < *(int32_t *)(iVal4 + 0x28)) {
+      StatusMessageScreen_RemoveLine(arg1,arg2);
     }
-    *(int32_t *)(integerValue4 + 0x28) = *(int32_t *)(integerValue4 + 0x28) + 1;
+    *(int32_t *)(iVal4 + 0x28) = *(int32_t *)(iVal4 + 0x28) + 1;
   }
-  *(int32_t *)(integerValue4 + 0x24) = *(int32_t *)(integerValue4 + 0x24) + 1;
+  *(int32_t *)(iVal4 + 0x24) = *(int32_t *)(iVal4 + 0x24) + 1;
   return;
 }

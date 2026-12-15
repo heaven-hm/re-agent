@@ -3,7 +3,7 @@
  *
  * Name      : File_ScanDir
  * Module    : core
- * Signature : void File_ScanDir(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void File_ScanDir(uint32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "core.h"
 
-void File_ScanDir(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+void File_ScanDir(uint32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  char *codePointer1;
-  char characterValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  char localValue_80;
+  char *cPtr1;
+  char cVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  char local_80;
   char acStack_7f [127];
 
-  integerValue3 = QFile_AliasResolve(&localValue_80,parameter1,0);
-  integerValue4 = QFile_DeviceIndex(&localValue_80);
+  iVal3 = QFile_AliasResolve(&local_80,arg1,0);
+  iVal4 = QFile_DeviceIndex(&local_80);
   while( true ) {
-    if ((integerValue4 < 1) || (4 < integerValue4)) {
-      Error_Show(string_Illegal_device_name_in_path_s_00546f4c,parameter1);
+    if ((iVal4 < 1) || (4 < iVal4)) {
+      Error_Show(string_Illegal_device_name_in_path_s_00546f4c,arg1);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    if (*(int32_t *)(&globalData_00943708 + integerValue4 * 0x8c) == 0) {
-      unsignedValue5 = Device_GetName(integerValue4);
-      Error_Show(string_Device_not_present_s_00546f34,unsignedValue5);
+    if (*(int32_t *)(&globalData_00943708 + iVal4 * 0x8c) == 0) {
+      uVal5 = Device_GetName(iVal4);
+      Error_Show(string_Device_not_present_s_00546f34,uVal5);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    integerValue6 = 0;
-    characterValue2 = localValue_80;
-    while ((characterValue2 != '\0' && (characterValue2 != ':'))) {
-      codePointer1 = acStack_7f + integerValue6;
-      integerValue6 = integerValue6 + 1;
-      characterValue2 = *codePointer1;
+    iVal6 = 0;
+    cVal2 = local_80;
+    while ((cVal2 != '\0' && (cVal2 != ':'))) {
+      cPtr1 = acStack_7f + iVal6;
+      iVal6 = iVal6 + 1;
+      cVal2 = *cPtr1;
     }
-    (**(CodePointer **)(&globalData_009436ec + integerValue4 * 0x8c))(integerValue4,acStack_7f + integerValue6,parameter2,parameter3);
-    if (integerValue3 == 0) break;
-    integerValue3 = QFile_AliasResolve(&localValue_80,parameter1,integerValue3);
-    integerValue4 = QFile_DeviceIndex(&localValue_80);
+    (**(CodePointer **)(&globalData_009436ec + iVal4 * 0x8c))(iVal4,acStack_7f + iVal6,arg2,arg3);
+    if (iVal3 == 0) break;
+    iVal3 = QFile_AliasResolve(&local_80,arg1,iVal3);
+    iVal4 = QFile_DeviceIndex(&local_80);
   }
   return;
 }

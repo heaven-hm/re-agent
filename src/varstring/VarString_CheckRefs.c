@@ -3,7 +3,7 @@
  *
  * Name      : VarString_CheckRefs
  * Module    : varstring
- * Signature : void VarString_CheckRefs(int32_t parameter1)
+ * Signature : void VarString_CheckRefs(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "varstring.h"
 
-void VarString_CheckRefs(int32_t parameter1)
+void VarString_CheckRefs(int32_t arg1)
 {
-  bool byteValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t *unsignedPointer4;
+  bool bVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t *uPtr4;
 
-  byteValue1 = true;
-  integerValue2 = *(int32_t *)(parameter1 + 0x4c);
-  if (0 < integerValue2) {
-    unsignedPointer4 = (uint32_t *)(parameter1 + 0xc);
-    unsignedPointer3 = unsignedPointer4;
+  bVal1 = true;
+  iVal2 = *(int32_t *)(arg1 + 0x4c);
+  if (0 < iVal2) {
+    uPtr4 = (uint32_t *)(arg1 + 0xc);
+    uPtr3 = uPtr4;
     do {
-      if (*(int32_t *)*unsignedPointer3 == 0) {
-        byteValue1 = false;
+      if (*(int32_t *)*uPtr3 == 0) {
+        bVal1 = false;
       }
-      unsignedPointer3 = unsignedPointer3 + 1;
-      integerValue2 = integerValue2 + -1;
-    } while (integerValue2 != 0);
-    if (!byteValue1) {
-      integerValue2 = 0;
+      uPtr3 = uPtr3 + 1;
+      iVal2 = iVal2 + -1;
+    } while (iVal2 != 0);
+    if (!bVal1) {
+      iVal2 = 0;
       do {
-        TaskRef_Remove(*unsignedPointer4);
-        integerValue2 = integerValue2 + 1;
-        unsignedPointer4 = unsignedPointer4 + 1;
-      } while (integerValue2 < *(int32_t *)(parameter1 + 0x4c));
-      *(uint32_t *)(parameter1 + 0x4c) = 0;
-      Mem_Free(*(uint32_t *)(parameter1 + 4));
-      *(uint32_t *)(parameter1 + 4) = 0;
-      if (*(int32_t *)(parameter1 + 8) != 0) {
-        Expr_Free(*(int32_t *)(parameter1 + 8));
-        *(uint32_t *)(parameter1 + 8) = 0;
+        TaskRef_Remove(*uPtr4);
+        iVal2 = iVal2 + 1;
+        uPtr4 = uPtr4 + 1;
+      } while (iVal2 < *(int32_t *)(arg1 + 0x4c));
+      *(uint32_t *)(arg1 + 0x4c) = 0;
+      Mem_Free(*(uint32_t *)(arg1 + 4));
+      *(uint32_t *)(arg1 + 4) = 0;
+      if (*(int32_t *)(arg1 + 8) != 0) {
+        Expr_Free(*(int32_t *)(arg1 + 8));
+        *(uint32_t *)(arg1 + 8) = 0;
       }
     }
   }

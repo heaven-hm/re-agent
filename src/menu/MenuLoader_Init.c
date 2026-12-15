@@ -17,29 +17,32 @@
 
 void MenuLoader_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  uint8_t localValue_124 [32];
-  uint8_t localValue_104 [256];
-  uint8_t localValue_4;
-  uint8_t localValue_3 [3];
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint16_t extraOutVar02;
+  uint8_t local_124 [32];
+  uint8_t local_104 [256];
+  uint8_t local_4;
+  uint8_t local_3 [3];
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_New(string_MenuLoader_00539ae0,0x124,unsignedValue1);
-  globalData_00539adc = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,MenuLoader_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))),2,Task_Nothing);
-  unsignedValue1 = Param_GetTableEvent(MenuLoader_GetParams);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(MenuLoader_Setup);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))),unsignedValue1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))),1,Task_Nothing);
+  uVal1 = Task_GetRootType(0,0);
+  uVal1 = TaskType_New(string_MenuLoader_00539ae0,0x124,uVal1);
+  globalData_00539adc = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,0,MenuLoader_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))),2,Task_Nothing);
+  uVal1 = Param_GetTableEvent(MenuLoader_GetParams);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))),uVal1);
+  uVal1 = Param_GetChangedEvent(MenuLoader_Setup);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))),uVal1);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))),1,Task_Nothing);
   globalData_0057baf4 = ParamTable_New(3);
-  unsignedValue1 = Param_String256(7,0);
-  ParamTable_Add(globalData_0057baf4,localValue_124,localValue_104,unsignedValue1);
-  unsignedValue1 = Param_PushButton(6,0);
-  ParamTable_Add(globalData_0057baf4,localValue_124,&localValue_4,unsignedValue1);
-  unsignedValue1 = Param_PushButton(6,0);
-  ParamTable_Add(globalData_0057baf4,localValue_124,localValue_3,unsignedValue1);
+  uVal1 = Param_String256(7,0);
+  ParamTable_Add(globalData_0057baf4,local_124,local_104,uVal1);
+  uVal1 = Param_PushButton(6,0);
+  ParamTable_Add(globalData_0057baf4,local_124,&local_4,uVal1);
+  uVal1 = Param_PushButton(6,0);
+  ParamTable_Add(globalData_0057baf4,local_124,local_3,uVal1);
   return;
 }

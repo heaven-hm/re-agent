@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_FindNearest
  * Module    : ai
- * Signature : uint32_t AIGraph_FindNearest(int32_t *parameter1,int32_t parameter2,uint32_t parameter3)
+ * Signature : uint32_t AIGraph_FindNearest(int32_t *arg1,int32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,94 +15,94 @@
  */
 #include "ai.h"
 
-uint32_t AIGraph_FindNearest(int32_t *parameter1,int32_t parameter2,uint32_t parameter3)
+uint32_t AIGraph_FindNearest(int32_t *arg1,int32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t *pointerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  double *doublePointer6;
-  uint32_t *unsignedPointer7;
-  uint32_t *unsignedPointer8;
-  int32_t *pointerValue9;
-  long double floatValue10;
-  int32_t localValue_48;
-  uint64_t localValue_44;
-  uint32_t localValue_3c;
-  uint64_t localValue_38;
-  int32_t localValue_30 [4];
-  uint8_t localValue_20 [28];
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t *ptrVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  double *dPtr6;
+  uint32_t *uPtr7;
+  uint32_t *uPtr8;
+  int32_t *ptrVal9;
+  long double fVal10;
+  int32_t local_48;
+  uint64_t local_44;
+  uint32_t local_3c;
+  uint64_t local_38;
+  int32_t local_30 [4];
+  uint8_t local_20 [28];
 
-  igi_subpiece32((const void *)&(localValue_38), 4) = 0x41838800;
-  *parameter1 = 0;
-  igi_subpiece32((const void *)&(localValue_44), 0) = 0;
-  igi_subpiece32((const void *)&(localValue_44), 4) = 0;
-  localValue_3c = 0;
-  igi_subpiece32((const void *)&(localValue_38), 0) = 0;
-  localValue_30[0] = 0;
-  localValue_30[1] = 0x41838800;
-  localValue_30[2] = 0;
-  localValue_30[3] = 0x41838800;
-  localValue_48 = 0;
-  if (0 < *(int32_t *)(parameter2 + 0x58)) {
+  igi_subpiece32((const void *)&(local_38), 4) = 0x41838800;
+  *arg1 = 0;
+  igi_subpiece32((const void *)&(local_44), 0) = 0;
+  igi_subpiece32((const void *)&(local_44), 4) = 0;
+  local_3c = 0;
+  igi_subpiece32((const void *)&(local_38), 0) = 0;
+  local_30[0] = 0;
+  local_30[1] = 0x41838800;
+  local_30[2] = 0;
+  local_30[3] = 0x41838800;
+  local_48 = 0;
+  if (0 < *(int32_t *)(arg2 + 0x58)) {
     do {
-      integerValue1 = Graph_GetNode(parameter2,localValue_48);
-      if ((integerValue1 != 0) &&
-         (unsignedValue2 = AIGraph_GetViewCriteria(), (*(uint32_t *)(integerValue1 + 0x30) & unsignedValue2) == 0)) {
-        Graph_GetNodePos(localValue_20,integerValue1);
-        floatValue10 = (long double)Vec3d_Distance(localValue_20,parameter3);
-        integerValue5 = 0;
-        doublePointer6 = (double *)&localValue_38;
-        pointerValue3 = (int32_t *)&localValue_44;
-        floatValue10 = floatValue10 - (long double)*(float *)(integerValue1 + 0x24) * (long double)4096.0;
+      iVal1 = Graph_GetNode(arg2,local_48);
+      if ((iVal1 != 0) &&
+         (uVal2 = AIGraph_GetViewCriteria(), (*(uint32_t *)(iVal1 + 0x30) & uVal2) == 0)) {
+        Graph_GetNodePos(local_20,iVal1);
+        fVal10 = (long double)Vec3d_Distance(local_20,arg3);
+        iVal5 = 0;
+        dPtr6 = (double *)&local_38;
+        ptrVal3 = (int32_t *)&local_44;
+        fVal10 = fVal10 - (long double)*(float *)(iVal1 + 0x24) * (long double)4096.0;
 label_00509790:
-        if (*pointerValue3 != 0) {
-          if ((long double)*doublePointer6 <= floatValue10) goto code_r0x005097a2;
-          unsignedPointer7 = (uint32_t *)((int32_t)&localValue_44 + integerValue5 * 4);
-          unsignedPointer8 = (uint32_t *)((int32_t)&localValue_44 + (integerValue5 + 1) * 4);
-          for (unsignedValue2 = 2U - integerValue5; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-            *unsignedPointer8 = *unsignedPointer7;
-            unsignedPointer7 = unsignedPointer7 + 1;
-            unsignedPointer8 = unsignedPointer8 + 1;
+        if (*ptrVal3 != 0) {
+          if ((long double)*dPtr6 <= fVal10) goto code_r0x005097a2;
+          uPtr7 = (uint32_t *)((int32_t)&local_44 + iVal5 * 4);
+          uPtr8 = (uint32_t *)((int32_t)&local_44 + (iVal5 + 1) * 4);
+          for (uVal2 = 2U - iVal5; uVal2 != 0; uVal2 = uVal2 - 1) {
+            *uPtr8 = *uPtr7;
+            uPtr7 = uPtr7 + 1;
+            uPtr8 = uPtr8 + 1;
           }
-          pointerValue3 = (int32_t *)((int32_t)&localValue_44 + (integerValue5 * 2 + 3) * 4);
-          pointerValue9 = localValue_30 + integerValue5 * 2;
-          for (integerValue4 = (2U - integerValue5 & 0x1fffffff) << 1; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-            *pointerValue9 = *pointerValue3;
-            pointerValue3 = pointerValue3 + 1;
-            pointerValue9 = pointerValue9 + 1;
+          ptrVal3 = (int32_t *)((int32_t)&local_44 + (iVal5 * 2 + 3) * 4);
+          ptrVal9 = local_30 + iVal5 * 2;
+          for (iVal4 = (2U - iVal5 & 0x1fffffff) << 1; iVal4 != 0; iVal4 = iVal4 + -1) {
+            *ptrVal9 = *ptrVal3;
+            ptrVal3 = ptrVal3 + 1;
+            ptrVal9 = ptrVal9 + 1;
           }
-          for (integerValue4 = 0; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-            *(char *)pointerValue9 = (char)*pointerValue3;
-            pointerValue3 = (int32_t *)((int32_t)pointerValue3 + 1);
-            pointerValue9 = (int32_t *)((int32_t)pointerValue9 + 1);
+          for (iVal4 = 0; iVal4 != 0; iVal4 = iVal4 + -1) {
+            *(char *)ptrVal9 = (char)*ptrVal3;
+            ptrVal3 = (int32_t *)((int32_t)ptrVal3 + 1);
+            ptrVal9 = (int32_t *)((int32_t)ptrVal9 + 1);
           }
         }
-        if (integerValue5 < 3) {
-          *(double *)((int32_t)&localValue_44 + (integerValue5 * 2 + 3) * 4) = (double)floatValue10;
-          *(int32_t *)((int32_t)&localValue_44 + integerValue5 * 4) = integerValue1;
+        if (iVal5 < 3) {
+          *(double *)((int32_t)&local_44 + (iVal5 * 2 + 3) * 4) = (double)fVal10;
+          *(int32_t *)((int32_t)&local_44 + iVal5 * 4) = iVal1;
         }
       }
 label_005097b0:
-      integerValue1 = (int32_t)localValue_44;
-      localValue_48 = localValue_48 + 1;
-    } while (localValue_48 < *(int32_t *)(parameter2 + 0x58));
-    if ((int32_t)localValue_44 != 0) {
-      Graph_GetNodePos(localValue_20,(int32_t)localValue_44);
-      if (0.0 <= (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localValue_38), 4)) << 32) | ((uint64_t)((uint32_t)localValue_38) & 0xFFFFFFFFULL)))) {
-        *parameter1 = integerValue1;
+      iVal1 = (int32_t)local_44;
+      local_48 = local_48 + 1;
+    } while (local_48 < *(int32_t *)(arg2 + 0x58));
+    if ((int32_t)local_44 != 0) {
+      Graph_GetNodePos(local_20,(int32_t)local_44);
+      if (0.0 <= (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_38), 4)) << 32) | ((uint64_t)((uint32_t)local_38) & 0xFFFFFFFFULL)))) {
+        *arg1 = iVal1;
         return 1;
       }
-      *parameter1 = integerValue1;
+      *arg1 = iVal1;
       return 2;
     }
   }
   return 0;
 code_r0x005097a2:
-  integerValue5 = integerValue5 + 1;
-  pointerValue3 = pointerValue3 + 1;
-  doublePointer6 = doublePointer6 + 1;
-  if (2 < integerValue5) goto label_005097b0;
+  iVal5 = iVal5 + 1;
+  ptrVal3 = ptrVal3 + 1;
+  dPtr6 = dPtr6 + 1;
+  if (2 < iVal5) goto label_005097b0;
   goto label_00509790;
 }

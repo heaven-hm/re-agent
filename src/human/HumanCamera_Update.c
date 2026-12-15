@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_Update
  * Module    : human
- * Signature : void HumanCamera_Update(int32_t parameter1)
+ * Signature : void HumanCamera_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.7, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,67 +15,67 @@
  */
 #include "human.h"
 
-void HumanCamera_Update(int32_t parameter1)
+void HumanCamera_Update(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  bool byteValue3;
-  long double floatValue4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  bool bVal3;
+  long double fVal4;
 
-  unsignedValue2 = 0;
-  if ((*(int32_t **)(parameter1 + 0x68) == (int32_t *)0x0) || (integerValue1 = **(int32_t **)(parameter1 + 0x68), integerValue1 == 0))
+  uVal2 = 0;
+  if ((*(int32_t **)(arg1 + 0x68) == (int32_t *)0x0) || (iVal1 = **(int32_t **)(arg1 + 0x68), iVal1 == 0))
   {
-    FX_ErrorInHumancameraHu(parameter1);
+    FX_ErrorInHumancameraHu(arg1);
     return;
   }
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00540992 * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])
-            (integerValue1,parameter1 + 0x70);
-  integerValue1 = *(int32_t *)(parameter1 + 0xe0);
-  byteValue3 = *(int32_t *)(parameter1 + 0xe8) != integerValue1;
-  *(int32_t *)(parameter1 + 0xe8) = integerValue1;
-  switch(integerValue1) {
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00540992 * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
+            (iVal1,arg1 + 0x70);
+  iVal1 = *(int32_t *)(arg1 + 0xe0);
+  bVal3 = *(int32_t *)(arg1 + 0xe8) != iVal1;
+  *(int32_t *)(arg1 + 0xe8) = iVal1;
+  switch(iVal1) {
   case 1:
-    if (byteValue3) {
-      HumanCamera_FirstPersonEnter(parameter1);
+    if (bVal3) {
+      HumanCamera_FirstPersonEnter(arg1);
     }
-    Task_Nothing(parameter1);
-    Camera_FirstPerson_Update(parameter1);
-    unsignedValue2 = 1;
+    Task_Nothing(arg1);
+    Camera_FirstPerson_Update(arg1);
+    uVal2 = 1;
     break;
   case 2:
-    if (byteValue3) {
-      HumanCamera_ThirdPersonEnter(parameter1);
+    if (bVal3) {
+      HumanCamera_ThirdPersonEnter(arg1);
     }
-    Camera_ThirdPerson_Update(parameter1);
-    HumanCamera_ThirdPersonUpdate(parameter1);
+    Camera_ThirdPerson_Update(arg1);
+    HumanCamera_ThirdPersonUpdate(arg1);
     break;
   case 3:
-    if (byteValue3) {
-      HumanCamera_MovementEnter(parameter1);
+    if (bVal3) {
+      HumanCamera_MovementEnter(arg1);
     }
-    Camera_Sniper_Update(parameter1);
-    HumanCamera_MovementUpdate(parameter1);
+    Camera_Sniper_Update(arg1);
+    HumanCamera_MovementUpdate(arg1);
     break;
   case 4:
-    if (byteValue3) {
-      Task_Nothing(parameter1);
+    if (bVal3) {
+      Task_Nothing(arg1);
     }
-    Task_Nothing(parameter1);
-    Camera_FirstPerson_Update(parameter1);
+    Task_Nothing(arg1);
+    Camera_FirstPerson_Update(arg1);
     break;
   case 5:
-    if (byteValue3) {
-      HumanCamera_DeathCameraEnter(parameter1);
+    if (bVal3) {
+      HumanCamera_DeathCameraEnter(arg1);
     }
-    Camera_Binocular_Update(parameter1);
-    Camera_Binocular_DrawOverlay(parameter1);
-    *(uint32_t *)(parameter1 + 0x124) = *(uint32_t *)(parameter1 + 0x124) & 0xfffffffe;
+    Camera_Binocular_Update(arg1);
+    Camera_Binocular_DrawOverlay(arg1);
+    *(uint32_t *)(arg1 + 0x124) = *(uint32_t *)(arg1 + 0x124) & 0xfffffffe;
   }
-  HumanCamera_ControlListInput(parameter1);
-  floatValue4 = (long double)LevelFlow_GetHour(unsignedValue2);
-  unsignedValue2 = Screen_GetFrame(parameter1,(float)floatValue4);
-  Camera_Set(*(uint32_t *)(parameter1 + 100),parameter1 + 0x20,parameter1 + 0x38,
-                     *(uint32_t *)(parameter1 + 0x60),0x3f800000,0x43960000,unsignedValue2);
-  globalData_00b81700 = *(uint32_t *)(parameter1 + 0xdc);
+  HumanCamera_ControlListInput(arg1);
+  fVal4 = (long double)LevelFlow_GetHour(uVal2);
+  uVal2 = Screen_GetFrame(arg1,(float)fVal4);
+  Camera_Set(*(uint32_t *)(arg1 + 100),arg1 + 0x20,arg1 + 0x38,
+                     *(uint32_t *)(arg1 + 0x60),0x3f800000,0x43960000,uVal2);
+  globalData_00b81700 = *(uint32_t *)(arg1 + 0xdc);
   return;
 }

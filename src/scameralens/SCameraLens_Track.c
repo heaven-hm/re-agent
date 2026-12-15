@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_Track
  * Module    : scameralens
- * Signature : void SCameraLens_Track(int32_t parameter1)
+ * Signature : void SCameraLens_Track(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,187 +15,187 @@
  */
 #include "scameralens.h"
 
-void SCameraLens_Track(int32_t parameter1)
+void SCameraLens_Track(int32_t arg1)
 {
-  float floatValue1;
-  int16_t shortValue2;
-  int32_t integerValue3;
-  float floatValue4;
-  float floatValue5;
-  uint32_t *unsignedPointer6;
-  uint32_t *unsignedPointer7;
-  int32_t integerValue8;
-  double *doublePointer9;
-  double **doublePointerPointer10;
-  long double floatValue11;
-  long double floatValue12;
+  float fVal1;
+  int16_t sVal2;
+  int32_t iVal3;
+  float fVal4;
+  float fVal5;
+  uint32_t *uPtr6;
+  uint32_t *uPtr7;
+  int32_t iVal8;
+  double *dPtr9;
+  double **dPtrPtr10;
+  long double fVal11;
+  long double fVal12;
   double *apdStack_64 [5];
-  char *stackCodePointer_50;
-  uint32_t localValue_3c;
-  double localValue_30;
-  double localValue_28;
-  double localValue_20;
-  double localValue_18;
-  double localValue_10;
-  double localValue_8;
+  char *stackCPtr_50;
+  uint32_t local_3c;
+  double local_30;
+  double local_28;
+  double local_20;
+  double local_18;
+  double local_10;
+  double local_8;
 
-  integerValue3 = *(int32_t *)(parameter1 + 0x25d0);
-  floatValue4 = *(float *)(parameter1 + 0xf4);
-  stackCodePointer_50 = (char *)0x0;
-  *(uint8_t *)(integerValue3 + 0x169) = 0;
-  *(uint32_t *)(integerValue3 + 0x164) = 0;
-  unsignedPointer6 = *(uint32_t **)(parameter1 + 0x1ac);
-  for (unsignedPointer7 = (uint32_t *)**(uint32_t **)(parameter1 + 0x1ac); unsignedPointer7 != (uint32_t *)0x0;
-      unsignedPointer7 = (uint32_t *)*unsignedPointer7) {
-    if (*(char *)((int32_t)unsignedPointer6 + 0x29) != '\0') {
-      stackCodePointer_50 = *(char **)unsignedPointer6[2];
-      *(uint32_t *)(integerValue3 + 0x164) = 1;
+  iVal3 = *(int32_t *)(arg1 + 0x25d0);
+  fVal4 = *(float *)(arg1 + 0xf4);
+  stackCPtr_50 = (char *)0x0;
+  *(uint8_t *)(iVal3 + 0x169) = 0;
+  *(uint32_t *)(iVal3 + 0x164) = 0;
+  uPtr6 = *(uint32_t **)(arg1 + 0x1ac);
+  for (uPtr7 = (uint32_t *)**(uint32_t **)(arg1 + 0x1ac); uPtr7 != (uint32_t *)0x0;
+      uPtr7 = (uint32_t *)*uPtr7) {
+    if (*(char *)((int32_t)uPtr6 + 0x29) != '\0') {
+      stackCPtr_50 = *(char **)uPtr6[2];
+      *(uint32_t *)(iVal3 + 0x164) = 1;
       break;
     }
-    unsignedPointer6 = unsignedPointer7;
+    uPtr6 = uPtr7;
   }
-  unsignedPointer6 = *(uint32_t **)(parameter1 + 0x1a0);
-  for (unsignedPointer7 = (uint32_t *)**(uint32_t **)(parameter1 + 0x1a0); unsignedPointer7 != (uint32_t *)0x0;
-      unsignedPointer7 = (uint32_t *)*unsignedPointer7) {
-    if (*(char *)((int32_t)unsignedPointer6 + 0x29) != '\0') {
-      stackCodePointer_50 = *(char **)unsignedPointer6[2];
-      *(uint32_t *)(integerValue3 + 0x164) = 0;
+  uPtr6 = *(uint32_t **)(arg1 + 0x1a0);
+  for (uPtr7 = (uint32_t *)**(uint32_t **)(arg1 + 0x1a0); uPtr7 != (uint32_t *)0x0;
+      uPtr7 = (uint32_t *)*uPtr7) {
+    if (*(char *)((int32_t)uPtr6 + 0x29) != '\0') {
+      stackCPtr_50 = *(char **)uPtr6[2];
+      *(uint32_t *)(iVal3 + 0x164) = 0;
       break;
     }
-    unsignedPointer6 = unsignedPointer7;
+    uPtr6 = uPtr7;
   }
-  if (stackCodePointer_50 != (char *)0x0) {
-    if ((char *)*(int32_t *)(parameter1 + 0x25b8) != stackCodePointer_50) {
-      *(char **)(parameter1 + 0x25b8) = stackCodePointer_50;
-      if (*(int32_t *)(integerValue3 + 0x164) == 0) {
-        *(uint32_t *)(integerValue3 + 0x16c) = 0x5a;
+  if (stackCPtr_50 != (char *)0x0) {
+    if ((char *)*(int32_t *)(arg1 + 0x25b8) != stackCPtr_50) {
+      *(char **)(arg1 + 0x25b8) = stackCPtr_50;
+      if (*(int32_t *)(iVal3 + 0x164) == 0) {
+        *(uint32_t *)(iVal3 + 0x16c) = 0x5a;
       }
       else {
-        *(uint32_t *)(integerValue3 + 0x16c) = 0;
+        *(uint32_t *)(iVal3 + 0x16c) = 0;
       }
     }
-    if (*(int32_t *)(integerValue3 + 0x16c) != 0) {
-      *(int32_t *)(integerValue3 + 0x16c) = *(int32_t *)(integerValue3 + 0x16c) + -1;
+    if (*(int32_t *)(iVal3 + 0x16c) != 0) {
+      *(int32_t *)(iVal3 + 0x16c) = *(int32_t *)(iVal3 + 0x16c) + -1;
     }
-    if (*(int32_t *)(integerValue3 + 0x16c) == 0) {
-      *(uint8_t *)(integerValue3 + 0x169) = 1;
+    if (*(int32_t *)(iVal3 + 0x16c) == 0) {
+      *(uint8_t *)(iVal3 + 0x169) = 1;
     }
-    apdStack_64[4] = &localValue_30;
+    apdStack_64[4] = &local_30;
     apdStack_64[3] = (double *)0x441ccb;
     SCameraLens_GetTargetPos();
-    localValue_30 = localValue_30 - *(double *)(parameter1 + 0x20);
-    localValue_28 = localValue_28 - *(double *)(parameter1 + 0x28);
-    localValue_20 = localValue_20 - *(double *)(parameter1 + 0x30);
-    localValue_18 = (double)*(float *)(parameter1 + 0x70) * localValue_30 +
-               (double)*(float *)(parameter1 + 0x7c) * localValue_28 +
-               (double)*(float *)(parameter1 + 0x88) * localValue_20;
-    localValue_10 = (double)*(float *)(parameter1 + 0x74) * localValue_30 +
-               (double)*(float *)(parameter1 + 0x80) * localValue_28 +
-               (double)*(float *)(parameter1 + 0x8c) * localValue_20;
-    localValue_8 = (double)*(float *)(parameter1 + 0x78) * localValue_30 +
-              (double)*(float *)(parameter1 + 0x84) * localValue_28 +
-              (double)*(float *)(parameter1 + 0x90) * localValue_20;
-    doublePointer9 = &localValue_18;
-    doublePointerPointer10 = apdStack_64;
-    for (integerValue8 = 6; integerValue8 != 0; integerValue8 = integerValue8 + -1) {
-      *doublePointerPointer10 = (double *)*(uint32_t *)doublePointer9;
-      doublePointer9 = (double *)((int32_t)doublePointer9 + 4);
-      doublePointerPointer10 = doublePointerPointer10 + 1;
+    local_30 = local_30 - *(double *)(arg1 + 0x20);
+    local_28 = local_28 - *(double *)(arg1 + 0x28);
+    local_20 = local_20 - *(double *)(arg1 + 0x30);
+    local_18 = (double)*(float *)(arg1 + 0x70) * local_30 +
+               (double)*(float *)(arg1 + 0x7c) * local_28 +
+               (double)*(float *)(arg1 + 0x88) * local_20;
+    local_10 = (double)*(float *)(arg1 + 0x74) * local_30 +
+               (double)*(float *)(arg1 + 0x80) * local_28 +
+               (double)*(float *)(arg1 + 0x8c) * local_20;
+    local_8 = (double)*(float *)(arg1 + 0x78) * local_30 +
+              (double)*(float *)(arg1 + 0x84) * local_28 +
+              (double)*(float *)(arg1 + 0x90) * local_20;
+    dPtr9 = &local_18;
+    dPtrPtr10 = apdStack_64;
+    for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
+      *dPtrPtr10 = (double *)*(uint32_t *)dPtr9;
+      dPtr9 = (double *)((int32_t)dPtr9 + 4);
+      dPtrPtr10 = dPtrPtr10 + 1;
     }
-    floatValue11 = (long double)Vec3d_YawAngle();
-    floatValue12 = floatValue11;
-    if (floatValue11 < (long double)0.0) {
-      floatValue12 = -floatValue11;
+    fVal11 = (long double)Vec3d_YawAngle();
+    fVal12 = fVal11;
+    if (fVal11 < (long double)0.0) {
+      fVal12 = -fVal11;
     }
-    if ((long double)0.08726647 < floatValue12) {
-      if ((long double)-0.01308997 <= floatValue11) {
-        if ((long double)0.01308997 < floatValue11) {
-          floatValue11 = (long double)0.01308997;
+    if ((long double)0.08726647 < fVal12) {
+      if ((long double)-0.01308997 <= fVal11) {
+        if ((long double)0.01308997 < fVal11) {
+          fVal11 = (long double)0.01308997;
         }
       }
       else {
-        floatValue11 = (long double)-0.01308997;
+        fVal11 = (long double)-0.01308997;
       }
-      floatValue11 = floatValue11 + (long double)*(float *)(parameter1 + 0xf4);
-      floatValue1 = (float)floatValue11;
-      *(float *)(parameter1 + 0xf4) = (float)floatValue11;
-      floatValue5 = (float)-(int32_t)*(int16_t *)(integerValue3 + 0x148) * 0.017453292;
-      if (floatValue5 <= floatValue1) {
-        floatValue5 = (float)(int32_t)*(int16_t *)(integerValue3 + 0x14a) * 0.017453292;
-        if (floatValue5 < floatValue1) {
-          *(float *)(parameter1 + 0xf4) = floatValue5;
+      fVal11 = fVal11 + (long double)*(float *)(arg1 + 0xf4);
+      fVal1 = (float)fVal11;
+      *(float *)(arg1 + 0xf4) = (float)fVal11;
+      fVal5 = (float)-(int32_t)*(int16_t *)(iVal3 + 0x148) * 0.017453292;
+      if (fVal5 <= fVal1) {
+        fVal5 = (float)(int32_t)*(int16_t *)(iVal3 + 0x14a) * 0.017453292;
+        if (fVal5 < fVal1) {
+          *(float *)(arg1 + 0xf4) = fVal5;
         }
       }
       else {
-        *(float *)(parameter1 + 0xf4) = floatValue5;
+        *(float *)(arg1 + 0xf4) = fVal5;
       }
     }
     goto label_00441fb1;
   }
-  *(uint32_t *)(integerValue3 + 0x16c) = 0;
-  if (*(int32_t *)(parameter1 + 0x25b8) != 0) {
-    *(uint32_t *)(parameter1 + 0x25b8) = 0;
-    *(uint32_t *)(parameter1 + 0x25bc) = 0x3c;
+  *(uint32_t *)(iVal3 + 0x16c) = 0;
+  if (*(int32_t *)(arg1 + 0x25b8) != 0) {
+    *(uint32_t *)(arg1 + 0x25b8) = 0;
+    *(uint32_t *)(arg1 + 0x25bc) = 0x3c;
   }
-  if (*(int32_t *)(parameter1 + 0x25bc) != 0) {
-    *(int32_t *)(parameter1 + 0x25bc) = *(int32_t *)(parameter1 + 0x25bc) + -1;
+  if (*(int32_t *)(arg1 + 0x25bc) != 0) {
+    *(int32_t *)(arg1 + 0x25bc) = *(int32_t *)(arg1 + 0x25bc) + -1;
   }
-  if (*(int32_t *)(parameter1 + 0x25bc) != 0) goto label_00441fb1;
-  if (*(int32_t *)(parameter1 + 0x100) == 0) {
-    shortValue2 = *(int16_t *)(integerValue3 + 0x14a);
-    *(uint32_t *)(parameter1 + 0x100) = 1;
-    *(float *)(parameter1 + 0xf8) = (float)(int32_t)shortValue2 * 0.017453292;
+  if (*(int32_t *)(arg1 + 0x25bc) != 0) goto label_00441fb1;
+  if (*(int32_t *)(arg1 + 0x100) == 0) {
+    sVal2 = *(int16_t *)(iVal3 + 0x14a);
+    *(uint32_t *)(arg1 + 0x100) = 1;
+    *(float *)(arg1 + 0xf8) = (float)(int32_t)sVal2 * 0.017453292;
   }
-  if (*(int32_t *)(parameter1 + 0xfc) != 0) {
-    *(int32_t *)(parameter1 + 0xfc) = *(int32_t *)(parameter1 + 0xfc) + -1;
+  if (*(int32_t *)(arg1 + 0xfc) != 0) {
+    *(int32_t *)(arg1 + 0xfc) = *(int32_t *)(arg1 + 0xfc) + -1;
     goto label_00441fb1;
   }
-  if (*(float *)(parameter1 + 0xf8) <= *(float *)(parameter1 + 0xf4)) {
-    if ((*(float *)(parameter1 + 0xf8) < *(float *)(parameter1 + 0xf4)) &&
-       (floatValue1 = *(float *)(parameter1 + 0xf4) -
-                (float)(int32_t)*(int16_t *)(integerValue3 + 0x14c) * 0.017453292 * 0.033333335,
-       *(float *)(parameter1 + 0xf4) = floatValue1, floatValue1 < *(float *)(parameter1 + 0xf8))) goto label_00441f16;
+  if (*(float *)(arg1 + 0xf8) <= *(float *)(arg1 + 0xf4)) {
+    if ((*(float *)(arg1 + 0xf8) < *(float *)(arg1 + 0xf4)) &&
+       (fVal1 = *(float *)(arg1 + 0xf4) -
+                (float)(int32_t)*(int16_t *)(iVal3 + 0x14c) * 0.017453292 * 0.033333335,
+       *(float *)(arg1 + 0xf4) = fVal1, fVal1 < *(float *)(arg1 + 0xf8))) goto label_00441f16;
   }
   else {
-    floatValue1 = (float)(int32_t)*(int16_t *)(integerValue3 + 0x14c) * 0.017453292 * 0.033333335 +
-            *(float *)(parameter1 + 0xf4);
-    *(float *)(parameter1 + 0xf4) = floatValue1;
-    if (*(float *)(parameter1 + 0xf8) < floatValue1) {
+    fVal1 = (float)(int32_t)*(int16_t *)(iVal3 + 0x14c) * 0.017453292 * 0.033333335 +
+            *(float *)(arg1 + 0xf4);
+    *(float *)(arg1 + 0xf4) = fVal1;
+    if (*(float *)(arg1 + 0xf8) < fVal1) {
 label_00441f16:
-      *(uint32_t *)(parameter1 + 0xf4) = *(uint32_t *)(parameter1 + 0xf8);
+      *(uint32_t *)(arg1 + 0xf4) = *(uint32_t *)(arg1 + 0xf8);
     }
   }
-  if (*(float *)(parameter1 + 0xf4) == *(float *)(parameter1 + 0xf8)) {
-    localValue_3c = (uint32_t)(int64_t)ROUND(*(float *)(integerValue3 + 0x150) * 30.0);
-    *(uint32_t *)(parameter1 + 0xfc) = localValue_3c;
-    if (*(int32_t *)(parameter1 + 0x100) == -1) {
-      shortValue2 = *(int16_t *)(integerValue3 + 0x14a);
-      *(uint32_t *)(parameter1 + 0x100) = 1;
-      *(float *)(parameter1 + 0xf8) = (float)(int32_t)shortValue2 * 0.017453292;
+  if (*(float *)(arg1 + 0xf4) == *(float *)(arg1 + 0xf8)) {
+    local_3c = (uint32_t)(int64_t)ROUND(*(float *)(iVal3 + 0x150) * 30.0);
+    *(uint32_t *)(arg1 + 0xfc) = local_3c;
+    if (*(int32_t *)(arg1 + 0x100) == -1) {
+      sVal2 = *(int16_t *)(iVal3 + 0x14a);
+      *(uint32_t *)(arg1 + 0x100) = 1;
+      *(float *)(arg1 + 0xf8) = (float)(int32_t)sVal2 * 0.017453292;
     }
     else {
-      shortValue2 = *(int16_t *)(integerValue3 + 0x148);
-      *(uint32_t *)(parameter1 + 0x100) = 0xffffffff;
-      *(float *)(parameter1 + 0xf8) = (float)-(int32_t)shortValue2 * 0.017453292;
+      sVal2 = *(int16_t *)(iVal3 + 0x148);
+      *(uint32_t *)(arg1 + 0x100) = 0xffffffff;
+      *(float *)(arg1 + 0xf8) = (float)-(int32_t)sVal2 * 0.017453292;
     }
   }
 label_00441fb1:
-  stackCodePointer_50 = *(char **)(parameter1 + 0x25c0);
-  if (floatValue4 == *(float *)(parameter1 + 0xf4)) {
-    if (stackCodePointer_50 != (char *)0x0) {
+  stackCPtr_50 = *(char **)(arg1 + 0x25c0);
+  if (fVal4 == *(float *)(arg1 + 0xf4)) {
+    if (stackCPtr_50 != (char *)0x0) {
       apdStack_64[4] = (double *)0x442003;
       Sound_Stop();
-      *(uint32_t *)(parameter1 + 0x25c0) = 0;
+      *(uint32_t *)(arg1 + 0x25c0) = 0;
     }
   }
-  else if (stackCodePointer_50 == (char *)0x0) {
-    stackCodePointer_50 = string_camera_move_0053c628;
-    apdStack_64[4] = (double *)parameter1;
+  else if (stackCPtr_50 == (char *)0x0) {
+    stackCPtr_50 = string_camera_move_0053c628;
+    apdStack_64[4] = (double *)arg1;
     apdStack_64[3] = (double *)0x441fd7;
     apdStack_64[4] = (double *)Sound_Play();
-    *(double **)(parameter1 + 0x25c0) = apdStack_64[4];
+    *(double **)(arg1 + 0x25c0) = apdStack_64[4];
     if (apdStack_64[4] != (double *)0x0) {
-      stackCodePointer_50 = (char *)(parameter1 + 0x20);
+      stackCPtr_50 = (char *)(arg1 + 0x20);
       apdStack_64[3] = (double *)0x441fee;
       Sound_SetPos();
       return;

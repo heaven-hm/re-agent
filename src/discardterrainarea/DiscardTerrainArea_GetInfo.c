@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrainArea_GetInfo
  * Module    : discardterrainarea
- * Signature : void DiscardTerrainArea_GetInfo(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void DiscardTerrainArea_GetInfo(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "discardterrainarea.h"
 
-void DiscardTerrainArea_GetInfo(int32_t parameter1,uint32_t *parameter2)
+void DiscardTerrainArea_GetInfo(int32_t arg1,uint32_t *arg2)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t *unsignedPointer4;
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t *uPtr4;
 
-  unsignedPointer3 = (uint32_t *)(parameter1 + 0x20);
-  unsignedPointer4 = parameter2;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer4 = *unsignedPointer3;
-    unsignedPointer3 = unsignedPointer3 + 1;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  uPtr3 = (uint32_t *)(arg1 + 0x20);
+  uPtr4 = arg2;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr4 = *uPtr3;
+    uPtr3 = uPtr3 + 1;
+    uPtr4 = uPtr4 + 1;
   }
-  parameter2[6] = 0;
-  parameter2[7] = 0;
-  parameter2[8] = 0;
-  parameter2[9] = 0x3f800000;
-  parameter2[10] = 0;
-  parameter2[0xb] = 0;
-  parameter2[0xc] = 0;
-  parameter2[0xd] = 0x3f800000;
-  parameter2[0xe] = 0;
-  parameter2[0xf] = 0;
-  parameter2[0x10] = 0;
-  parameter2[0x11] = 0x3f800000;
-  parameter2[0x12] = 0;
-  unsignedValue1 = *(uint32_t *)(parameter1 + 0x68);
-  parameter2[0x14] = 0;
-  parameter2[0x13] = (float)(0x40000000 >> ((uint8_t)unsignedValue1 & 0x1f));
+  arg2[6] = 0;
+  arg2[7] = 0;
+  arg2[8] = 0;
+  arg2[9] = 0x3f800000;
+  arg2[10] = 0;
+  arg2[0xb] = 0;
+  arg2[0xc] = 0;
+  arg2[0xd] = 0x3f800000;
+  arg2[0xe] = 0;
+  arg2[0xf] = 0;
+  arg2[0x10] = 0;
+  arg2[0x11] = 0x3f800000;
+  arg2[0x12] = 0;
+  uVal1 = *(uint32_t *)(arg1 + 0x68);
+  arg2[0x14] = 0;
+  arg2[0x13] = (float)(0x40000000 >> ((uint8_t)uVal1 & 0x1f));
   return;
 }

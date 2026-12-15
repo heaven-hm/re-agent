@@ -3,7 +3,7 @@
  *
  * Name      : EditVariable_Create
  * Module    : editvariable
- * Signature : void EditVariable_Create(int32_t parameter1)
+ * Signature : void EditVariable_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "editvariable.h"
 
-void EditVariable_Create(int32_t parameter1)
+void EditVariable_Create(int32_t arg1)
 {
-  VarString_Init(parameter1 + 0x38);
-  VarString_Init(parameter1 + 0x88);
-  *(uint32_t *)(parameter1 + 0xd8) = 0;
-  *(uint8_t *)(parameter1 + 0xdc) = 0;
+  VarString_Init(arg1 + 0x38);
+  VarString_Init(arg1 + 0x88);
+  *(uint32_t *)(arg1 + 0xd8) = 0;
+  *(uint8_t *)(arg1 + 0xdc) = 0;
   return;
 }

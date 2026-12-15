@@ -3,7 +3,7 @@
  *
  * Name      : DynObj_LinkDynamicCube
  * Module    : physics
- * Signature : void DynObj_LinkDynamicCube(int32_t *parameter1,CodePointer *parameter2,uint32_t parameter3)
+ * Signature : void DynObj_LinkDynamicCube(int32_t *arg1,CodePointer *arg2,uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 0.5, confidence 4/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "physics.h"
 
-void DynObj_LinkDynamicCube(int32_t *parameter1,CodePointer *parameter2,uint32_t parameter3)
+void DynObj_LinkDynamicCube(int32_t *arg1,CodePointer *arg2,uint32_t arg3)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t localValue_4;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t local_4;
 
-  integerValue4 = 0;
+  iVal4 = 0;
   if (globalData_00a44314 == (CodePointer *)0x0) {
-    SymbolTable_ForEach(parameter1,parameter2,parameter3);
+    SymbolTable_ForEach(arg1,arg2,arg3);
   }
   else {
-    localValue_4 = 0;
-    if (0 < parameter1[1]) {
+    local_4 = 0;
+    if (0 < arg1[1]) {
       do {
-        unsignedPointer1 = *(uint32_t **)(*parameter1 + integerValue4);
-        for (unsignedPointer2 = (uint32_t *)**(uint32_t **)(*parameter1 + integerValue4); unsignedPointer2 != (uint32_t *)0x0
-            ; unsignedPointer2 = (uint32_t *)*unsignedPointer2) {
-          integerValue3 = (*globalData_00a44314)(unsignedPointer1[2],unsignedPointer1[3],globalData_00a44318);
-          if (integerValue3 != 0) {
-            (*parameter2)(unsignedPointer1[2],unsignedPointer1[3],parameter3);
+        uPtr1 = *(uint32_t **)(*arg1 + iVal4);
+        for (uPtr2 = (uint32_t *)**(uint32_t **)(*arg1 + iVal4); uPtr2 != (uint32_t *)0x0
+            ; uPtr2 = (uint32_t *)*uPtr2) {
+          iVal3 = (*globalData_00a44314)(uPtr1[2],uPtr1[3],globalData_00a44318);
+          if (iVal3 != 0) {
+            (*arg2)(uPtr1[2],uPtr1[3],arg3);
           }
-          unsignedPointer1 = unsignedPointer2;
+          uPtr1 = uPtr2;
         }
-        localValue_4 = localValue_4 + 1;
-        integerValue4 = integerValue4 + 0xc;
-      } while (localValue_4 < parameter1[1]);
+        local_4 = local_4 + 1;
+        iVal4 = iVal4 + 0xc;
+      } while (local_4 < arg1[1]);
       return;
     }
   }

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A52A4
  * Module    : unknown
- * Signature : int32_t Unresolved_004A52A4(int32_t parameter1,int32_t parameter2,int32_t parameter3)
+ * Signature : int32_t Unresolved_004A52A4(int32_t arg1,int32_t arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004A52A4(int32_t parameter1,int32_t parameter2,int32_t parameter3)
+int32_t Unresolved_004A52A4(int32_t arg1,int32_t arg2,int32_t arg3)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
+  uint32_t uVal1;
+  int32_t iVal2;
 
-  if (((*(uint32_t *)(parameter1 + 0xc) & 0x83) == 0) ||
-     (((parameter3 != 0 && (parameter3 != 1)) && (parameter3 != 2)))) {
+  if (((*(uint32_t *)(arg1 + 0xc) & 0x83) == 0) ||
+     (((arg3 != 0 && (arg3 != 1)) && (arg3 != 2)))) {
     _globalData_00936064 = 0x16;
-    integerValue2 = -1;
+    iVal2 = -1;
   }
   else {
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0xc) & 0xffffffef;
-    if (parameter3 == 1) {
-      integerValue2 = Unresolved_004A6E17(parameter1);
-      parameter2 = parameter2 + integerValue2;
-      parameter3 = 0;
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0xc) & 0xffffffef;
+    if (arg3 == 1) {
+      iVal2 = Unresolved_004A6E17(arg1);
+      arg2 = arg2 + iVal2;
+      arg3 = 0;
     }
-    Unresolved_004A6BD2(parameter1);
-    unsignedValue1 = *(uint32_t *)(parameter1 + 0xc);
-    if ((unsignedValue1 & 0x80) == 0) {
-      if ((((unsignedValue1 & 1) != 0) && ((unsignedValue1 & 8) != 0)) && ((unsignedValue1 & 0x400) == 0)) {
-        *(uint32_t *)(parameter1 + 0x18) = 0x200;
+    Unresolved_004A6BD2(arg1);
+    uVal1 = *(uint32_t *)(arg1 + 0xc);
+    if ((uVal1 & 0x80) == 0) {
+      if ((((uVal1 & 1) != 0) && ((uVal1 & 8) != 0)) && ((uVal1 & 0x400) == 0)) {
+        *(uint32_t *)(arg1 + 0x18) = 0x200;
       }
     }
     else {
-      *(uint32_t *)(parameter1 + 0xc) = unsignedValue1 & 0xfffffffc;
+      *(uint32_t *)(arg1 + 0xc) = uVal1 & 0xfffffffc;
     }
-    integerValue2 = Unresolved_004A6D7D(*(uint32_t *)(parameter1 + 0x10),parameter2,parameter3);
-    integerValue2 = (integerValue2 != -1) - 1;
+    iVal2 = Unresolved_004A6D7D(*(uint32_t *)(arg1 + 0x10),arg2,arg3);
+    iVal2 = (iVal2 != -1) - 1;
   }
-  return integerValue2;
+  return iVal2;
 }

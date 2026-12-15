@@ -3,7 +3,7 @@
  *
  * Name      : MenuScreen_LoadParameters
  * Module    : menu
- * Signature : void MenuScreen_LoadParameters(int32_t parameter1)
+ * Signature : void MenuScreen_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "menu.h"
 
-void MenuScreen_LoadParameters(int32_t parameter1)
+void MenuScreen_LoadParameters(int32_t arg1)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
+  char cVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
 
-  if (*(int32_t *)(parameter1 + 0x44) != 0) {
-    integerValue2 = MenuManager_GetInput(*(int32_t *)(parameter1 + 0x44));
-    if (integerValue2 != 0) {
-      if (*(char *)(integerValue2 + 4) != '\0') {
-        characterValue1 = VarString_HasExpr(parameter1 + 0xac);
-        if (characterValue1 != '\0') {
-          VarString_EvalReal(parameter1 + 0xac,parameter1);
+  if (*(int32_t *)(arg1 + 0x44) != 0) {
+    iVal2 = MenuManager_GetInput(*(int32_t *)(arg1 + 0x44));
+    if (iVal2 != 0) {
+      if (*(char *)(iVal2 + 4) != '\0') {
+        cVal1 = VarString_HasExpr(arg1 + 0xac);
+        if (cVal1 != '\0') {
+          VarString_EvalReal(arg1 + 0xac,arg1);
         }
       }
-      *(uint8_t *)(integerValue2 + 4) = 0;
+      *(uint8_t *)(iVal2 + 4) = 0;
     }
   }
-  unsignedValue3 = MenuWindow_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue3 & 0xffff) * 4))(parameter1);
+  uVal3 = MenuWindow_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (uVal3 & 0xffff) * 4))(arg1);
   return;
 }

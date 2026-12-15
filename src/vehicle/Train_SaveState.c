@@ -3,7 +3,7 @@
  *
  * Name      : Train_SaveState
  * Module    : vehicle
- * Signature : void Train_SaveState(int32_t parameter1,int32_t *parameter2)
+ * Signature : void Train_SaveState(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "vehicle.h"
 
-void Train_SaveState(int32_t parameter1,int32_t *parameter2)
+void Train_SaveState(int32_t arg1,int32_t *arg2)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t *unsignedPointer4;
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t *uPtr4;
 
-  unsignedPointer1 = (uint32_t *)*parameter2;
-  unsignedPointer3 = (uint32_t *)(parameter1 + 0x20);
-  unsignedPointer4 = (uint32_t *)parameter2[2];
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer4 = *unsignedPointer3;
-    unsignedPointer3 = unsignedPointer3 + 1;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  uPtr1 = (uint32_t *)*arg2;
+  uPtr3 = (uint32_t *)(arg1 + 0x20);
+  uPtr4 = (uint32_t *)arg2[2];
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr4 = *uPtr3;
+    uPtr3 = uPtr3 + 1;
+    uPtr4 = uPtr4 + 1;
   }
-  *unsignedPointer1 = *(uint32_t *)(parameter1 + 0x764);
-  unsignedPointer1[1] = *(uint32_t *)(parameter1 + 0x768);
-  unsignedPointer1[2] = *(uint32_t *)(parameter1 + 0x720);
-  unsignedPointer1[3] = *(uint32_t *)(parameter1 + 0x730);
+  *uPtr1 = *(uint32_t *)(arg1 + 0x764);
+  uPtr1[1] = *(uint32_t *)(arg1 + 0x768);
+  uPtr1[2] = *(uint32_t *)(arg1 + 0x720);
+  uPtr1[3] = *(uint32_t *)(arg1 + 0x730);
   return;
 }

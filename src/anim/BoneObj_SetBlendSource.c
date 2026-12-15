@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_SetBlendSource
  * Module    : anim
- * Signature : void BoneObj_SetBlendSource (uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6)
+ * Signature : void BoneObj_SetBlendSource (uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "anim.h"
 
-void BoneObj_SetBlendSource (uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6)
+void BoneObj_SetBlendSource (uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6)
 {
-  *parameter1 = parameter2;
-  parameter1[1] = parameter3;
-  parameter1[2] = parameter4;
-  parameter1[3] = parameter5;
-  parameter1[4] = parameter6;
+  *arg1 = arg2;
+  arg1[1] = arg3;
+  arg1[2] = arg4;
+  arg1[3] = arg5;
+  arg1[4] = arg6;
   return;
 }

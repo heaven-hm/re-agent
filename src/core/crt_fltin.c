@@ -3,7 +3,7 @@
  *
  * Name      : crt_fltin
  * Module    : core
- * Signature : uint8_t * crt_fltin(int32_t parameter1)
+ * Signature : uint8_t * crt_fltin(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "core.h"
 
-uint8_t * crt_fltin(int32_t parameter1)
+uint8_t * crt_fltin(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint8_t localValue_1c [12];
-  uint32_t localValue_10;
-  uint32_t stackUnsignedValue_c;
-  int32_t localValue_8;
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint8_t local_1c [12];
+  uint32_t local_10;
+  uint32_t stackU_c;
+  int32_t local_8;
 
-  unsignedValue3 = 0;
-  unsignedValue1 = Unresolved_004ADBF9(localValue_1c,&localValue_8,parameter1,0,0,0,0);
-  if ((unsignedValue1 & 4) == 0) {
-    integerValue2 = Unresolved_004ACAEC(localValue_1c,&localValue_10);
-    if (((unsignedValue1 & 2) != 0) || (integerValue2 == 1)) {
-      unsignedValue3 = 0x80;
+  uVal3 = 0;
+  uVal1 = Unresolved_004ADBF9(local_1c,&local_8,arg1,0,0,0,0);
+  if ((uVal1 & 4) == 0) {
+    iVal2 = Unresolved_004ACAEC(local_1c,&local_10);
+    if (((uVal1 & 2) != 0) || (iVal2 == 1)) {
+      uVal3 = 0x80;
     }
-    if (((unsignedValue1 & 1) != 0) || (integerValue2 == 2)) {
-      unsignedValue3 = unsignedValue3 | 0x100;
+    if (((uVal1 & 1) != 0) || (iVal2 == 2)) {
+      uVal3 = uVal3 | 0x100;
     }
   }
   else {
-    unsignedValue3 = 0x200;
-    localValue_10 = 0;
-    stackUnsignedValue_c = 0;
+    uVal3 = 0x200;
+    local_10 = 0;
+    stackU_c = 0;
   }
-  *(uint32_t *)globalPointer_globalData_0054ec40 = unsignedValue3;
-  *(int32_t *)(globalPointer_globalData_0054ec40 + 4) = localValue_8 - parameter1;
-  *(uint64_t *)(globalPointer_globalData_0054ec40 + 0x10) = ((uint64_t)(((uint64_t)(stackUnsignedValue_c) << 32) | ((uint64_t)(localValue_10) & 0xFFFFFFFFULL)));
+  *(uint32_t *)globalPointer_globalData_0054ec40 = uVal3;
+  *(int32_t *)(globalPointer_globalData_0054ec40 + 4) = local_8 - arg1;
+  *(uint64_t *)(globalPointer_globalData_0054ec40 + 0x10) = ((uint64_t)(((uint64_t)(stackU_c) << 32) | ((uint64_t)(local_10) & 0xFFFFFFFFULL)));
   return globalPointer_globalData_0054ec40;
 }

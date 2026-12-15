@@ -17,23 +17,23 @@
 
 void FadeOutEnd_Draw(void)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
 
-  integerValue3 = *(int32_t *)(globalData_00a5ec74 + 0x28);
-  if (0xfe < integerValue3) {
-    integerValue3 = 0xff;
+  iVal3 = *(int32_t *)(globalData_00a5ec74 + 0x28);
+  if (0xfe < iVal3) {
+    iVal3 = 0xff;
   }
-  integerValue2 = *(int32_t *)(globalData_00a5ec74 + 0x24);
-  if (0xfe < integerValue2) {
-    integerValue2 = 0xff;
+  iVal2 = *(int32_t *)(globalData_00a5ec74 + 0x24);
+  if (0xfe < iVal2) {
+    iVal2 = 0xff;
   }
-  integerValue1 = *(int32_t *)(globalData_00a5ec74 + 0x20);
-  if (0xfe < integerValue1) {
-    integerValue1 = 0xff;
+  iVal1 = *(int32_t *)(globalData_00a5ec74 + 0x20);
+  if (0xfe < iVal1) {
+    iVal1 = 0xff;
   }
-  FadeOut_Draw(globalData_00a5ec74,integerValue1,integerValue2,integerValue3,*(uint32_t *)(globalData_00a5ec74 + 0x2c));
+  FadeOut_Draw(globalData_00a5ec74,iVal1,iVal2,iVal3,*(uint32_t *)(globalData_00a5ec74 + 0x2c));
   globalData_00a5ec74 = 0;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_BodyLeanEnter
  * Module    : human
- * Signature : void HumanPlayer_BodyLeanEnter(int32_t parameter1,int32_t parameter2)
+ * Signature : void HumanPlayer_BodyLeanEnter(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "human.h"
 
-void HumanPlayer_BodyLeanEnter(int32_t parameter1,int32_t parameter2)
+void HumanPlayer_BodyLeanEnter(int32_t arg1,int32_t arg2)
 {
-  if (*(char *)(parameter2 + 0x33d) == '\0') {
-    Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0x3e4ccccd);
-    *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_BodyLeanRun;
+  if (*(char *)(arg2 + 0x33d) == '\0') {
+    Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0x3e4ccccd);
+    *(CodePointer **)(arg1 + 0x14) = HumanPlayer_BodyLeanRun;
     return;
   }
-  Human_PlayAnimSlot(parameter2,0x13,0x3e4ccccd);
-  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_BodyLeanRun;
+  Human_PlayAnimSlot(arg2,0x13,0x3e4ccccd);
+  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_BodyLeanRun;
   return;
 }

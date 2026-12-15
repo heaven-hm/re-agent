@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_Changed
  * Module    : menu
- * Signature : void MenuWindow_Changed(int32_t parameter1,char *parameter2)
+ * Signature : void MenuWindow_Changed(int32_t arg1,char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void MenuWindow_Changed(int32_t parameter1,char *parameter2)
+void MenuWindow_Changed(int32_t arg1,char *arg2)
 {
-  if (((parameter2 == (char *)0x0) || (*parameter2 == '\0')) && (*(int32_t *)(parameter1 + 0x44) != 0)) {
-    MenuManager_RefreshScreen(*(int32_t *)(parameter1 + 0x44));
+  if (((arg2 == (char *)0x0) || (*arg2 == '\0')) && (*(int32_t *)(arg1 + 0x44) != 0)) {
+    MenuManager_RefreshScreen(*(int32_t *)(arg1 + 0x44));
   }
   return;
 }

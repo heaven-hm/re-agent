@@ -3,7 +3,7 @@
  *
  * Name      : MagicObjContainer_New
  * Module    : object
- * Signature : void MagicObjContainer_New(uint32_t parameter1,uint32_t parameter2)
+ * Signature : void MagicObjContainer_New(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "object.h"
 
-void MagicObjContainer_New(uint32_t parameter1,uint32_t parameter2)
+void MagicObjContainer_New(uint32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = Task_New(parameter1,globalData_00a5e364,0);
-  *(uint32_t *)(integerValue1 + 0x20) = parameter2;
+  iVal1 = Task_New(arg1,globalData_00a5e364,0);
+  *(uint32_t *)(iVal1 + 0x20) = arg2;
   return;
 }

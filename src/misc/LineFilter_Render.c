@@ -3,7 +3,7 @@
  *
  * Name      : LineFilter_Render
  * Module    : misc
- * Signature : void LineFilter_Render(int32_t parameter1)
+ * Signature : void LineFilter_Render(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,441 +15,441 @@
  */
 #include "misc.h"
 
-void LineFilter_Render(int32_t parameter1)
+void LineFilter_Render(int32_t arg1)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  float floatValue7;
-  float *floatPointer8;
-  uint8_t *unsignedPointer9;
-  long double floatValue10;
-  uint8_t *stackUnsignedPointer_1ec;
-  float *stackFloatPointer_1e8;
-  float *stackFloatPointer_1e4;
-  float *stackFloatPointer_1e0;
-  int32_t stackIntegerValue_1dc;
-  float *stackFloatPointer_1d8;
-  uint32_t stackUnsignedValue_1d4;
-  float *stackFloatPointer_1d0;
-  float *stackFloatPointer_1cc;
-  int32_t stackIntegerValue_1c8;
-  uint64_t *stackUnsignedPointer_1c4;
-  float stackFloatValue_1c0;
-  float *stackFloatPointer_1bc;
-  uint8_t stackArray_1b8 [8];
-  float *stackFloatPointer_1b0;
-  uint64_t stackUnsignedValue_1ac;
-  float *stackFloatPointer_1a4;
-  float stackFloatValue_1a0;
-  float stackFloatValue_19c;
-  float *stackFloatPointer_198;
-  uint32_t stackUnsignedValue_194;
-  uint32_t stackUnsignedValue_190;
-  float *stackFloatPointer_18c;
-  float stackFloatValue_188;
-  float stackFloatValue_184;
-  uint32_t stackUnsignedValue_180;
-  float *stackFloatPointer_17c;
-  uint32_t stackUnsignedValue_178;
-  uint32_t stackUnsignedValue_174;
-  uint32_t stackUnsignedValue_170;
-  float *stackFloatPointer_16c;
-  uint32_t stackUnsignedValue_168;
-  uint32_t stackUnsignedValue_164;
-  uint32_t stackUnsignedValue_160;
-  float *stackFloatPointer_15c;
-  uint32_t stackUnsignedValue_158;
-  uint32_t stackUnsignedValue_154;
-  uint32_t stackUnsignedValue_150;
-  float *stackFloatPointer_14c;
-  uint32_t stackUnsignedValue_148;
-  uint32_t stackUnsignedValue_144;
-  uint32_t stackUnsignedValue_140;
-  float *stackFloatPointer_13c;
-  uint32_t stackUnsignedValue_138;
-  uint32_t stackUnsignedValue_134;
-  uint32_t stackUnsignedValue_130;
-  float *stackFloatPointer_12c;
-  uint32_t stackUnsignedValue_128;
-  uint32_t stackUnsignedValue_124;
-  uint32_t stackUnsignedValue_120;
-  float *stackFloatPointer_11c;
-  uint32_t stackUnsignedValue_118;
-  uint32_t stackUnsignedValue_114;
-  float *stackFloatPointer_110;
-  uint32_t stackUnsignedValue_10c;
-  uint32_t stackUnsignedValue_108;
-  float *stackFloatPointer_104;
-  uint32_t stackUnsignedValue_100;
-  uint32_t stackUnsignedValue_fc;
-  float *stackFloatPointer_f8;
-  uint32_t stackUnsignedValue_f4;
-  uint32_t stackUnsignedValue_f0;
-  float *stackFloatPointer_ec;
-  uint32_t stackUnsignedValue_e8;
-  uint32_t stackUnsignedValue_e4;
-  float *stackFloatPointer_e0;
-  uint32_t stackUnsignedValue_dc;
-  uint32_t stackUnsignedValue_d8;
-  float *stackFloatPointer_d4;
-  uint32_t stackUnsignedValue_d0;
-  uint32_t stackUnsignedValue_cc;
-  float *stackFloatPointer_c8;
-  uint32_t stackUnsignedValue_c4;
-  uint32_t stackUnsignedValue_c0;
-  float *stackFloatPointer_bc;
-  uint32_t stackUnsignedValue_b8;
-  uint32_t stackUnsignedValue_b4;
-  float *stackFloatPointer_b0;
-  uint32_t stackUnsignedValue_ac;
-  uint32_t stackUnsignedValue_a8;
-  float *stackFloatPointer_a4;
-  uint32_t stackUnsignedValue_a0;
-  uint8_t *stackUnsignedPointer_9c;
-  uint8_t stackArray_40 [64];
+  float fVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  float fVal7;
+  float *fPtr8;
+  uint8_t *uPtr9;
+  long double fVal10;
+  uint8_t *stackUPtr_1ec;
+  float *stackFPtr_1e8;
+  float *stackFPtr_1e4;
+  float *stackFPtr_1e0;
+  int32_t stackI_1dc;
+  float *stackFPtr_1d8;
+  uint32_t stackU_1d4;
+  float *stackFPtr_1d0;
+  float *stackFPtr_1cc;
+  int32_t stackI_1c8;
+  uint64_t *stackUPtr_1c4;
+  float stackF_1c0;
+  float *stackFPtr_1bc;
+  uint8_t stackArr_1b8 [8];
+  float *stackFPtr_1b0;
+  uint64_t stackU_1ac;
+  float *stackFPtr_1a4;
+  float stackF_1a0;
+  float stackF_19c;
+  float *stackFPtr_198;
+  uint32_t stackU_194;
+  uint32_t stackU_190;
+  float *stackFPtr_18c;
+  float stackF_188;
+  float stackF_184;
+  uint32_t stackU_180;
+  float *stackFPtr_17c;
+  uint32_t stackU_178;
+  uint32_t stackU_174;
+  uint32_t stackU_170;
+  float *stackFPtr_16c;
+  uint32_t stackU_168;
+  uint32_t stackU_164;
+  uint32_t stackU_160;
+  float *stackFPtr_15c;
+  uint32_t stackU_158;
+  uint32_t stackU_154;
+  uint32_t stackU_150;
+  float *stackFPtr_14c;
+  uint32_t stackU_148;
+  uint32_t stackU_144;
+  uint32_t stackU_140;
+  float *stackFPtr_13c;
+  uint32_t stackU_138;
+  uint32_t stackU_134;
+  uint32_t stackU_130;
+  float *stackFPtr_12c;
+  uint32_t stackU_128;
+  uint32_t stackU_124;
+  uint32_t stackU_120;
+  float *stackFPtr_11c;
+  uint32_t stackU_118;
+  uint32_t stackU_114;
+  float *stackFPtr_110;
+  uint32_t stackU_10c;
+  uint32_t stackU_108;
+  float *stackFPtr_104;
+  uint32_t stackU_100;
+  uint32_t stackU_fc;
+  float *stackFPtr_f8;
+  uint32_t stackU_f4;
+  uint32_t stackU_f0;
+  float *stackFPtr_ec;
+  uint32_t stackU_e8;
+  uint32_t stackU_e4;
+  float *stackFPtr_e0;
+  uint32_t stackU_dc;
+  uint32_t stackU_d8;
+  float *stackFPtr_d4;
+  uint32_t stackU_d0;
+  uint32_t stackU_cc;
+  float *stackFPtr_c8;
+  uint32_t stackU_c4;
+  uint32_t stackU_c0;
+  float *stackFPtr_bc;
+  uint32_t stackU_b8;
+  uint32_t stackU_b4;
+  float *stackFPtr_b0;
+  uint32_t stackU_ac;
+  uint32_t stackU_a8;
+  float *stackFPtr_a4;
+  uint32_t stackU_a0;
+  uint8_t *stackUPtr_9c;
+  uint8_t stackArr_40 [64];
 
-  stackUnsignedPointer_9c = stackArray_40;
-  stackUnsignedValue_a0 = 3;
-  stackFloatPointer_a4 = globalData_005ca114;
-  stackUnsignedValue_a8 = 0x4a2d15;
+  stackUPtr_9c = stackArr_40;
+  stackU_a0 = 3;
+  stackFPtr_a4 = globalData_005ca114;
+  stackU_a8 = 0x4a2d15;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x30))();
-  stackUnsignedValue_a8 = 0;
-  stackUnsignedValue_ac = 0x2f;
+  stackU_a8 = 0;
+  stackU_ac = 0x2f;
   *(uint32_t *)(globalData_00bcade8 + 4) = 0xffffffff;
   *(uint32_t *)(globalData_00bcad7c + 4) = 0xffffffff;
   *(uint32_t *)(globalData_00bcadac + 4) = 0xffffffff;
   *(uint32_t *)(globalData_00bcadc4 + 4) = 0xffffffff;
-  stackFloatPointer_b0 = globalData_005ca114;
-  stackUnsignedValue_b4 = 0x4a2d8e;
+  stackFPtr_b0 = globalData_005ca114;
+  stackU_b4 = 0x4a2d8e;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
-  stackUnsignedValue_b4 = 0;
-  stackUnsignedValue_b8 = 0x1c;
-  stackFloatPointer_bc = globalData_005ca114;
-  stackUnsignedValue_c0 = 0x4a2d9d;
+  stackU_b4 = 0;
+  stackU_b8 = 0x1c;
+  stackFPtr_bc = globalData_005ca114;
+  stackU_c0 = 0x4a2d9d;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
-  stackUnsignedValue_c0 = 0;
-  stackUnsignedValue_c4 = 0x1d;
-  stackFloatPointer_c8 = globalData_005ca114;
-  stackUnsignedValue_cc = 0x4a2dac;
+  stackU_c0 = 0;
+  stackU_c4 = 0x1d;
+  stackFPtr_c8 = globalData_005ca114;
+  stackU_cc = 0x4a2dac;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
-  stackUnsignedValue_cc = 1;
-  stackUnsignedValue_d0 = 0x16;
-  stackFloatPointer_d4 = globalData_005ca114;
-  stackUnsignedValue_d8 = 0x4a2dbb;
+  stackU_cc = 1;
+  stackU_d0 = 0x16;
+  stackFPtr_d4 = globalData_005ca114;
+  stackU_d8 = 0x4a2dbb;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
-  stackUnsignedValue_d8 = 0;
-  stackUnsignedValue_dc = 0x89;
-  stackFloatPointer_e0 = globalData_005ca114;
-  stackUnsignedValue_e4 = 0x4a2dcd;
+  stackU_d8 = 0;
+  stackU_dc = 0x89;
+  stackFPtr_e0 = globalData_005ca114;
+  stackU_e4 = 0x4a2dcd;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
-  stackUnsignedValue_e4 = 1;
-  stackUnsignedValue_e8 = 0x1a;
-  stackFloatPointer_ec = globalData_005ca114;
-  stackUnsignedValue_f0 = 0x4a2ddc;
+  stackU_e4 = 1;
+  stackU_e8 = 0x1a;
+  stackFPtr_ec = globalData_005ca114;
+  stackU_f0 = 0x4a2ddc;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
-  stackUnsignedValue_f0 = 0;
-  stackUnsignedValue_f4 = 0xf;
-  stackFloatPointer_f8 = globalData_005ca114;
-  stackUnsignedValue_fc = 0x4a2deb;
+  stackU_f0 = 0;
+  stackU_f4 = 0xf;
+  stackFPtr_f8 = globalData_005ca114;
+  stackU_fc = 0x4a2deb;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
-  stackUnsignedValue_fc = 4;
-  stackUnsignedValue_100 = 0x17;
-  stackFloatPointer_104 = globalData_005ca114;
-  stackUnsignedValue_108 = 0x4a2dfa;
+  stackU_fc = 4;
+  stackU_100 = 0x17;
+  stackFPtr_104 = globalData_005ca114;
+  stackU_108 = 0x4a2dfa;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
-  stackUnsignedValue_108 = 1;
-  stackUnsignedValue_10c = 7;
-  stackFloatPointer_110 = globalData_005ca114;
-  stackUnsignedValue_114 = 0x4a2e09;
+  stackU_108 = 1;
+  stackU_10c = 7;
+  stackFPtr_110 = globalData_005ca114;
+  stackU_114 = 0x4a2e09;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
-  stackUnsignedValue_114 = 0;
-  stackUnsignedValue_118 = 0xe;
-  stackFloatPointer_11c = globalData_005ca114;
-  stackUnsignedValue_120 = 0x4a2e18;
+  stackU_114 = 0;
+  stackU_118 = 0xe;
+  stackFPtr_11c = globalData_005ca114;
+  stackU_120 = 0x4a2e18;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
-  stackUnsignedValue_120 = 3;
-  stackUnsignedValue_124 = 4;
-  stackUnsignedValue_128 = 0;
-  stackFloatPointer_12c = globalData_005ca114;
-  stackUnsignedValue_130 = 0x4a2e2c;
+  stackU_120 = 3;
+  stackU_124 = 4;
+  stackU_128 = 0;
+  stackFPtr_12c = globalData_005ca114;
+  stackU_130 = 0x4a2e2c;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x94))();
-  stackUnsignedValue_130 = 2;
-  stackUnsignedValue_134 = 5;
-  stackUnsignedValue_138 = 0;
-  stackFloatPointer_13c = globalData_005ca114;
-  stackUnsignedValue_140 = 0x4a2e40;
+  stackU_130 = 2;
+  stackU_134 = 5;
+  stackU_138 = 0;
+  stackFPtr_13c = globalData_005ca114;
+  stackU_140 = 0x4a2e40;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x94))();
-  stackUnsignedValue_140 = 0;
-  stackUnsignedValue_144 = 6;
-  stackUnsignedValue_148 = 0;
-  stackFloatPointer_14c = globalData_005ca114;
-  stackUnsignedValue_150 = 0x4a2e54;
+  stackU_140 = 0;
+  stackU_144 = 6;
+  stackU_148 = 0;
+  stackFPtr_14c = globalData_005ca114;
+  stackU_150 = 0x4a2e54;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x94))();
-  stackUnsignedValue_150 = 3;
-  stackUnsignedValue_154 = 1;
-  stackUnsignedValue_158 = 0;
-  stackFloatPointer_15c = globalData_005ca114;
-  stackUnsignedValue_160 = 0x4a2e68;
+  stackU_150 = 3;
+  stackU_154 = 1;
+  stackU_158 = 0;
+  stackFPtr_15c = globalData_005ca114;
+  stackU_160 = 0x4a2e68;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x94))();
-  stackUnsignedValue_160 = 2;
-  stackUnsignedValue_164 = 2;
-  stackUnsignedValue_168 = 0;
-  stackFloatPointer_16c = globalData_005ca114;
-  stackUnsignedValue_170 = 0x4a2e7c;
+  stackU_160 = 2;
+  stackU_164 = 2;
+  stackU_168 = 0;
+  stackFPtr_16c = globalData_005ca114;
+  stackU_170 = 0x4a2e7c;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x94))();
-  stackUnsignedValue_170 = 0;
-  stackUnsignedValue_174 = 3;
-  stackUnsignedValue_178 = 0;
-  stackFloatPointer_17c = globalData_005ca114;
-  stackUnsignedValue_180 = 0x4a2e90;
+  stackU_170 = 0;
+  stackU_174 = 3;
+  stackU_178 = 0;
+  stackFPtr_17c = globalData_005ca114;
+  stackU_180 = 0x4a2e90;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x94))();
-  stackUnsignedValue_180 = 1;
-  stackFloatValue_184 = 1.4013e-45;
-  stackFloatValue_188 = 1.4013e-45;
-  stackFloatPointer_18c = globalData_005ca114;
-  stackUnsignedValue_190 = 0x4a2ea4;
+  stackU_180 = 1;
+  stackF_184 = 1.4013e-45;
+  stackF_188 = 1.4013e-45;
+  stackFPtr_18c = globalData_005ca114;
+  stackU_190 = 0x4a2ea4;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x94))();
-  stackUnsignedValue_190 = 0;
-  stackUnsignedValue_194 = 0;
-  stackFloatPointer_198 = globalData_005ca114;
-  stackFloatValue_19c = 6.812583e-39;
+  stackU_190 = 0;
+  stackU_194 = 0;
+  stackFPtr_198 = globalData_005ca114;
+  stackF_19c = 6.812583e-39;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x8c))();
-  stackFloatValue_19c = 1.4013e-45;
-  stackFloatValue_1a0 = 3.78351e-44;
-  stackFloatPointer_1a4 = globalData_005ca114;
-  stackUnsignedValue_1ac = ((uint64_t)(((uint64_t)(0x4a2ec5) << 32) | ((uint64_t)((uint32_t)stackUnsignedValue_1ac) & 0xFFFFFFFFULL)));
+  stackF_19c = 1.4013e-45;
+  stackF_1a0 = 3.78351e-44;
+  stackFPtr_1a4 = globalData_005ca114;
+  stackU_1ac = ((uint64_t)(((uint64_t)(0x4a2ec5) << 32) | ((uint64_t)((uint32_t)stackU_1ac) & 0xFFFFFFFFULL)));
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
-  stackUnsignedValue_1ac = 0x500000013;
-  stackFloatPointer_1b0 = globalData_005ca114;
-  igi_subpiece32((const void *)&(stackArray_1b8), 4) = 0x4a2ed4;
+  stackU_1ac = 0x500000013;
+  stackFPtr_1b0 = globalData_005ca114;
+  igi_subpiece32((const void *)&(stackArr_1b8), 4) = 0x4a2ed4;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
-  igi_subpiece32((const void *)&(stackArray_1b8), 4) = 6;
-  igi_subpiece32((const void *)&(stackArray_1b8), 0) = 0x14;
-  stackFloatPointer_1bc = globalData_005ca114;
-  stackFloatValue_1c0 = 6.812647e-39;
+  igi_subpiece32((const void *)&(stackArr_1b8), 4) = 6;
+  igi_subpiece32((const void *)&(stackArr_1b8), 0) = 0x14;
+  stackFPtr_1bc = globalData_005ca114;
+  stackF_1c0 = 6.812647e-39;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
-  stackFloatPointer_18c = *(float **)(parameter1 + 0x30);
-  stackUnsignedPointer_1c4 = &stackUnsignedValue_1ac;
-  stackFloatValue_1c0 = 0.0;
+  stackFPtr_18c = *(float **)(arg1 + 0x30);
+  stackUPtr_1c4 = &stackU_1ac;
+  stackF_1c0 = 0.0;
   if (globalData_00bcad04 < globalData_00bcad08 + 200) {
-    stackIntegerValue_1c8 = 0x2020;
-    stackFloatPointer_1cc = globalData_00bcad00;
-    stackFloatPointer_1d0 = (float *)0x4a2f51;
-    integerValue2 = (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0xc))();
+    stackI_1c8 = 0x2020;
+    stackFPtr_1cc = globalData_00bcad00;
+    stackFPtr_1d0 = (float *)0x4a2f51;
+    iVal2 = (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0xc))();
     globalData_00bcad08 = 200;
-    integerValue6 = 0;
+    iVal6 = 0;
   }
   else {
-    stackIntegerValue_1c8 = 0x1020;
-    stackFloatPointer_1cc = globalData_00bcad00;
-    stackFloatPointer_1d0 = (float *)0x4a2f15;
-    integerValue2 = (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0xc))();
-    stackFloatPointer_1bc = stackFloatPointer_1bc + globalData_00bcad08 * 7;
-    integerValue6 = globalData_00bcad08;
+    stackI_1c8 = 0x1020;
+    stackFPtr_1cc = globalData_00bcad00;
+    stackFPtr_1d0 = (float *)0x4a2f15;
+    iVal2 = (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0xc))();
+    stackFPtr_1bc = stackFPtr_1bc + globalData_00bcad08 * 7;
+    iVal6 = globalData_00bcad08;
     globalData_00bcad08 = globalData_00bcad08 + 200;
   }
-  if ((integerValue2 == 0) && (stackFloatPointer_1bc != (float *)0x0)) {
-    floatPointer8 = (float *)0x0;
-    igi_subpiece32((const void *)&(stackArray_1b8), 0) = globalData_00bcabbc;
+  if ((iVal2 == 0) && (stackFPtr_1bc != (float *)0x0)) {
+    fPtr8 = (float *)0x0;
+    igi_subpiece32((const void *)&(stackArr_1b8), 0) = globalData_00bcabbc;
     if (globalData_00bcabbc + 4.0 <= _globalData_00bcabc4 + globalData_00bcabbc) {
       do {
-        if ((int32_t)floatPointer8 < 200) {
-          igi_subpiece32((const void *)&(stackArray_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND((float)igi_subpiece32((const void *)&(stackArray_1b8), 0))), 0);
-          floatValue1 = (float)(int32_t)igi_subpiece32((const void *)&(stackArray_1b8), 4);
-          igi_subpiece32((const void *)&(stackArray_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(globalData_00bcabb8)), 0);
-          *stackFloatPointer_1bc = (float)(int32_t)igi_subpiece32((const void *)&(stackArray_1b8), 4);
-          stackFloatPointer_1bc[1] = floatValue1;
-          stackFloatPointer_1bc[2] = stackFloatValue_188;
-          stackFloatPointer_1bc[3] = stackFloatValue_184;
-          igi_subpiece32((const void *)&(stackArray_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(*(float *)(parameter1 + 0x20) * 255.0)), 0);
-          unsignedValue5 = igi_subpiece32((const void *)&(stackArray_1b8), 4) | 0x4c00;
-          igi_subpiece32((const void *)&(stackArray_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(*(float *)(parameter1 + 0x24) * 255.0)), 0);
-          unsignedValue5 = unsignedValue5 << 8 | igi_subpiece32((const void *)&(stackArray_1b8), 4);
-          igi_subpiece32((const void *)&(stackArray_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(*(float *)(parameter1 + 0x28) * 255.0)), 0);
-          stackFloatPointer_1bc[4] = (float)(unsignedValue5 << 8 | igi_subpiece32((const void *)&(stackArray_1b8), 4));
-          igi_subpiece32((const void *)&(stackArray_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(_globalData_00bcabc0 + globalData_00bcabb8)), 0);
-          stackUnsignedValue_1ac = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackArray_1b8), 4)) << 32) | ((uint64_t)((uint32_t)stackUnsignedValue_1ac) & 0xFFFFFFFFULL)));
-          stackFloatPointer_1bc[7] = (float)(int32_t)igi_subpiece32((const void *)&(stackArray_1b8), 4);
-          stackFloatPointer_1bc[8] = floatValue1;
-          stackFloatPointer_1bc[9] = stackFloatValue_188;
-          stackFloatPointer_1bc[10] = stackFloatValue_184;
-          igi_subpiece32((const void *)&(stackArray_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(*(float *)(parameter1 + 0x20) * 255.0)), 0);
-          unsignedValue5 = igi_subpiece32((const void *)&(stackArray_1b8), 4) | 0x4c00;
-          igi_subpiece32((const void *)&(stackArray_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(*(float *)(parameter1 + 0x24) * 255.0)), 0);
-          unsignedValue5 = unsignedValue5 << 8 | igi_subpiece32((const void *)&(stackArray_1b8), 4);
-          unique0x0000a400 = (int64_t)ROUND(*(float *)(parameter1 + 0x28) * 255.0);
-          floatPointer8 = (float *)((int32_t)floatPointer8 + 2);
-          stackFloatPointer_1bc[0xb] = (float)(unsignedValue5 << 8 | igi_subpiece32((const void *)&(stackArray_1b8), 4));
-          stackFloatPointer_1bc = stackFloatPointer_1bc + 0xe;
+        if ((int32_t)fPtr8 < 200) {
+          igi_subpiece32((const void *)&(stackArr_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND((float)igi_subpiece32((const void *)&(stackArr_1b8), 0))), 0);
+          fVal1 = (float)(int32_t)igi_subpiece32((const void *)&(stackArr_1b8), 4);
+          igi_subpiece32((const void *)&(stackArr_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(globalData_00bcabb8)), 0);
+          *stackFPtr_1bc = (float)(int32_t)igi_subpiece32((const void *)&(stackArr_1b8), 4);
+          stackFPtr_1bc[1] = fVal1;
+          stackFPtr_1bc[2] = stackF_188;
+          stackFPtr_1bc[3] = stackF_184;
+          igi_subpiece32((const void *)&(stackArr_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(*(float *)(arg1 + 0x20) * 255.0)), 0);
+          uVal5 = igi_subpiece32((const void *)&(stackArr_1b8), 4) | 0x4c00;
+          igi_subpiece32((const void *)&(stackArr_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(*(float *)(arg1 + 0x24) * 255.0)), 0);
+          uVal5 = uVal5 << 8 | igi_subpiece32((const void *)&(stackArr_1b8), 4);
+          igi_subpiece32((const void *)&(stackArr_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(*(float *)(arg1 + 0x28) * 255.0)), 0);
+          stackFPtr_1bc[4] = (float)(uVal5 << 8 | igi_subpiece32((const void *)&(stackArr_1b8), 4));
+          igi_subpiece32((const void *)&(stackArr_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(_globalData_00bcabc0 + globalData_00bcabb8)), 0);
+          stackU_1ac = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackArr_1b8), 4)) << 32) | ((uint64_t)((uint32_t)stackU_1ac) & 0xFFFFFFFFULL)));
+          stackFPtr_1bc[7] = (float)(int32_t)igi_subpiece32((const void *)&(stackArr_1b8), 4);
+          stackFPtr_1bc[8] = fVal1;
+          stackFPtr_1bc[9] = stackF_188;
+          stackFPtr_1bc[10] = stackF_184;
+          igi_subpiece32((const void *)&(stackArr_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(*(float *)(arg1 + 0x20) * 255.0)), 0);
+          uVal5 = igi_subpiece32((const void *)&(stackArr_1b8), 4) | 0x4c00;
+          igi_subpiece32((const void *)&(stackArr_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(*(float *)(arg1 + 0x24) * 255.0)), 0);
+          uVal5 = uVal5 << 8 | igi_subpiece32((const void *)&(stackArr_1b8), 4);
+          unique0x0000a400 = (int64_t)ROUND(*(float *)(arg1 + 0x28) * 255.0);
+          fPtr8 = (float *)((int32_t)fPtr8 + 2);
+          stackFPtr_1bc[0xb] = (float)(uVal5 << 8 | igi_subpiece32((const void *)&(stackArr_1b8), 4));
+          stackFPtr_1bc = stackFPtr_1bc + 0xe;
         }
         else {
-          stackFloatPointer_1d0 = globalData_00bcad00;
-          stackUnsignedValue_1d4 = 0x4a30ed;
+          stackFPtr_1d0 = globalData_00bcad00;
+          stackU_1d4 = 0x4a30ed;
           (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0x10))();
-          stackUnsignedValue_1d4 = 0;
-          stackFloatPointer_1e0 = globalData_00bcad00;
-          stackFloatPointer_1e4 = (float *)0x2;
-          stackFloatPointer_1e8 = globalData_005ca114;
-          stackUnsignedPointer_1ec = (uint8_t *)0x4a3105;
-          stackIntegerValue_1dc = integerValue6;
-          stackFloatPointer_1d8 = floatPointer8;
+          stackU_1d4 = 0;
+          stackFPtr_1e0 = globalData_00bcad00;
+          stackFPtr_1e4 = (float *)0x2;
+          stackFPtr_1e8 = globalData_005ca114;
+          stackUPtr_1ec = (uint8_t *)0x4a3105;
+          stackI_1dc = iVal6;
+          stackFPtr_1d8 = fPtr8;
           (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x7c))();
-          stackUnsignedPointer_1ec = (uint8_t *)0x0;
+          stackUPtr_1ec = (uint8_t *)0x0;
           if (globalData_00bcad04 < globalData_00bcad08 + 200) {
-            integerValue2 = (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0xc))(globalData_00bcad00,0x2020,&stackFloatPointer_1d8);
+            iVal2 = (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0xc))(globalData_00bcad00,0x2020,&stackFPtr_1d8);
             globalData_00bcad08 = 200;
-            integerValue6 = 0;
+            iVal6 = 0;
           }
           else {
-            integerValue2 = (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0xc))(globalData_00bcad00,0x1020);
-            stackFloatPointer_1bc = stackFloatPointer_1bc + globalData_00bcad08 * 7;
-            integerValue6 = globalData_00bcad08;
+            iVal2 = (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0xc))(globalData_00bcad00,0x1020);
+            stackFPtr_1bc = stackFPtr_1bc + globalData_00bcad08 * 7;
+            iVal6 = globalData_00bcad08;
             globalData_00bcad08 = globalData_00bcad08 + 200;
           }
-          if (integerValue2 != 0) {
+          if (iVal2 != 0) {
             return;
           }
-          if (stackFloatPointer_1bc == (float *)0x0) {
+          if (stackFPtr_1bc == (float *)0x0) {
             return;
           }
-          igi_subpiece32((const void *)&(stackArray_1b8), 0) = (float)igi_subpiece32((const void *)&(stackArray_1b8), 0) - 4.0;
-          floatPointer8 = (float *)0x0;
+          igi_subpiece32((const void *)&(stackArr_1b8), 0) = (float)igi_subpiece32((const void *)&(stackArr_1b8), 0) - 4.0;
+          fPtr8 = (float *)0x0;
         }
-        igi_subpiece32((const void *)&(stackArray_1b8), 0) = (float)igi_subpiece32((const void *)&(stackArray_1b8), 0) + 4.0;
-      } while ((float)igi_subpiece32((const void *)&(stackArray_1b8), 0) + 4.0 <= _globalData_00bcabc4 + globalData_00bcabbc);
+        igi_subpiece32((const void *)&(stackArr_1b8), 0) = (float)igi_subpiece32((const void *)&(stackArr_1b8), 0) + 4.0;
+      } while ((float)igi_subpiece32((const void *)&(stackArr_1b8), 0) + 4.0 <= _globalData_00bcabc4 + globalData_00bcabbc);
     }
-    stackFloatPointer_1d0 = globalData_00bcad00;
-    stackUnsignedValue_1d4 = 0x4a31cc;
+    stackFPtr_1d0 = globalData_00bcad00;
+    stackU_1d4 = 0x4a31cc;
     (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0x10))();
-    if (0 < (int32_t)floatPointer8) {
-      stackUnsignedValue_1d4 = 0;
-      stackFloatPointer_1e0 = globalData_00bcad00;
-      stackFloatPointer_1e4 = (float *)0x2;
-      stackFloatPointer_1e8 = globalData_005ca114;
-      stackUnsignedPointer_1ec = (uint8_t *)0x4a31e8;
-      stackIntegerValue_1dc = integerValue6;
-      stackFloatPointer_1d8 = floatPointer8;
+    if (0 < (int32_t)fPtr8) {
+      stackU_1d4 = 0;
+      stackFPtr_1e0 = globalData_00bcad00;
+      stackFPtr_1e4 = (float *)0x2;
+      stackFPtr_1e8 = globalData_005ca114;
+      stackUPtr_1ec = (uint8_t *)0x4a31e8;
+      stackI_1dc = iVal6;
+      stackFPtr_1d8 = fPtr8;
       (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x7c))();
     }
-    if (0.0 < stackFloatValue_1a0) {
-      floatValue1 = stackFloatValue_1a0 * 10.0;
-      stackFloatPointer_1b0 = (float *)0x3f800000;
-      if (floatValue1 < 1.0) {
-        stackFloatPointer_1b0 = (float *)(1.0 / floatValue1);
-        floatValue1 = 1.0;
+    if (0.0 < stackF_1a0) {
+      fVal1 = stackF_1a0 * 10.0;
+      stackFPtr_1b0 = (float *)0x3f800000;
+      if (fVal1 < 1.0) {
+        stackFPtr_1b0 = (float *)(1.0 / fVal1);
+        fVal1 = 1.0;
       }
-      stackUnsignedValue_1d4 = 0;
-      stackArray_1b8 = (uint8_t  [8])(int64_t)ROUND(floatValue1);
-      integerValue6 = igi_subpiece32((const void *)&(stackArray_1b8), 0);
-      stackFloatPointer_1d8 = &stackFloatValue_1c0;
+      stackU_1d4 = 0;
+      stackArr_1b8 = (uint8_t  [8])(int64_t)ROUND(fVal1);
+      iVal6 = igi_subpiece32((const void *)&(stackArr_1b8), 0);
+      stackFPtr_1d8 = &stackF_1c0;
       if (globalData_00bcad04 < globalData_00bcad08 + 200) {
-        stackIntegerValue_1dc = 0x2020;
-        stackFloatPointer_1e0 = globalData_00bcad00;
-        stackFloatPointer_1e4 = (float *)0x4a329f;
-        integerValue3 = (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0xc))();
+        stackI_1dc = 0x2020;
+        stackFPtr_1e0 = globalData_00bcad00;
+        stackFPtr_1e4 = (float *)0x4a329f;
+        iVal3 = (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0xc))();
         globalData_00bcad08 = 200;
-        integerValue2 = 0;
+        iVal2 = 0;
       }
       else {
-        stackIntegerValue_1dc = 0x1020;
-        stackFloatPointer_1e0 = globalData_00bcad00;
-        stackFloatPointer_1e4 = (float *)0x4a3268;
-        integerValue3 = (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0xc))();
-        stackFloatPointer_1d0 = stackFloatPointer_1d0 + globalData_00bcad08 * 7;
-        integerValue2 = globalData_00bcad08;
+        stackI_1dc = 0x1020;
+        stackFPtr_1e0 = globalData_00bcad00;
+        stackFPtr_1e4 = (float *)0x4a3268;
+        iVal3 = (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0xc))();
+        stackFPtr_1d0 = stackFPtr_1d0 + globalData_00bcad08 * 7;
+        iVal2 = globalData_00bcad08;
         globalData_00bcad08 = globalData_00bcad08 + 200;
       }
-      if ((integerValue3 == 0) && (stackFloatPointer_1d0 != (float *)0x0)) {
-        unsignedPointer9 = (uint8_t *)0x0;
-        igi_subpiece32((const void *)&(stackArray_1b8), 4) = stackFloatValue_1c0 + globalData_00bcabbc;
-        stackFloatPointer_1cc = (float *)globalData_00bcabbc;
-        if ((float)igi_subpiece32((const void *)&(stackArray_1b8), 4) <= _globalData_00bcabc4 + globalData_00bcabbc) {
+      if ((iVal3 == 0) && (stackFPtr_1d0 != (float *)0x0)) {
+        uPtr9 = (uint8_t *)0x0;
+        igi_subpiece32((const void *)&(stackArr_1b8), 4) = stackF_1c0 + globalData_00bcabbc;
+        stackFPtr_1cc = (float *)globalData_00bcabbc;
+        if ((float)igi_subpiece32((const void *)&(stackArr_1b8), 4) <= _globalData_00bcabc4 + globalData_00bcabbc) {
           do {
-            integerValue3 = 0;
-            if (0 < integerValue6) {
+            iVal3 = 0;
+            if (0 < iVal6) {
               do {
-                if ((int32_t)unsignedPointer9 < 200) {
-                  stackFloatPointer_1bc = (float *)(int64_t)ROUND((float)stackFloatPointer_1cc);
-                  igi_subpiece32((const void *)&(stackArray_1b8), 0) =
-                       igi_subpiece64((const void *)&((uint64_t)(int64_t)ROUND((float)stackFloatPointer_1cc) >> 0x20), 0);
-                  stackFloatPointer_1e4 = (float *)&globalData_00935bf0;
-                  stackFloatPointer_1bc = (float *)(float)(int32_t)stackFloatPointer_1bc;
-                  stackFloatPointer_1e8 = (float *)0x4a3325;
-                  floatValue10 = (long double)Random_Float();
-                  stackFloatPointer_1e8 = (float *)&globalData_00935bf0;
-                  *stackFloatPointer_1d0 = (float)(floatValue10 * (long double)_globalData_00bcabc0 + (long double)globalData_00bcabb8);
-                  stackFloatPointer_1d0[1] = (float)stackFloatPointer_1bc;
-                  stackFloatPointer_1d0[2] = stackFloatValue_19c;
-                  stackFloatPointer_1d0[3] = (float)stackFloatPointer_198;
-                  stackUnsignedPointer_1ec = (uint8_t *)0x4a3362;
-                  floatValue10 = (long double)Random_Float();
-                  stackUnsignedPointer_1ec = &globalData_00935bf0;
-                  igi_subpiece32((const void *)&(stackUnsignedValue_1ac), 0) = (uint32_t)(int64_t)ROUND(floatValue10 * (long double)255.0);
-                  unsignedValue5 = (uint32_t)stackUnsignedValue_1ac;
-                  stackUnsignedValue_1ac = (int64_t)ROUND((float)stackFloatPointer_1b0 * 255.0);
-                  floatValue7 = (float)((((uint32_t)stackUnsignedValue_1ac << 8 | unsignedValue5) << 8 | unsignedValue5) << 8 | unsignedValue5);
-                  stackFloatPointer_1d0[4] = floatValue7;
-                  stackFloatPointer_1d0 = stackFloatPointer_1d0 + 7;
-                  floatValue10 = (long double)Random_Float();
-                  *stackFloatPointer_1d0 = (float)(floatValue10 * (long double)50.0 + (long double)stackFloatPointer_1d0[-7]);
-                  floatValue1 = _globalData_00bcabc0 + globalData_00bcabb8;
-                  if (*stackFloatPointer_1d0 < floatValue1) {
-                    floatValue1 = *stackFloatPointer_1d0;
+                if ((int32_t)uPtr9 < 200) {
+                  stackFPtr_1bc = (float *)(int64_t)ROUND((float)stackFPtr_1cc);
+                  igi_subpiece32((const void *)&(stackArr_1b8), 0) =
+                       igi_subpiece64((const void *)&((uint64_t)(int64_t)ROUND((float)stackFPtr_1cc) >> 0x20), 0);
+                  stackFPtr_1e4 = (float *)&globalData_00935bf0;
+                  stackFPtr_1bc = (float *)(float)(int32_t)stackFPtr_1bc;
+                  stackFPtr_1e8 = (float *)0x4a3325;
+                  fVal10 = (long double)Random_Float();
+                  stackFPtr_1e8 = (float *)&globalData_00935bf0;
+                  *stackFPtr_1d0 = (float)(fVal10 * (long double)_globalData_00bcabc0 + (long double)globalData_00bcabb8);
+                  stackFPtr_1d0[1] = (float)stackFPtr_1bc;
+                  stackFPtr_1d0[2] = stackF_19c;
+                  stackFPtr_1d0[3] = (float)stackFPtr_198;
+                  stackUPtr_1ec = (uint8_t *)0x4a3362;
+                  fVal10 = (long double)Random_Float();
+                  stackUPtr_1ec = &globalData_00935bf0;
+                  igi_subpiece32((const void *)&(stackU_1ac), 0) = (uint32_t)(int64_t)ROUND(fVal10 * (long double)255.0);
+                  uVal5 = (uint32_t)stackU_1ac;
+                  stackU_1ac = (int64_t)ROUND((float)stackFPtr_1b0 * 255.0);
+                  fVal7 = (float)((((uint32_t)stackU_1ac << 8 | uVal5) << 8 | uVal5) << 8 | uVal5);
+                  stackFPtr_1d0[4] = fVal7;
+                  stackFPtr_1d0 = stackFPtr_1d0 + 7;
+                  fVal10 = (long double)Random_Float();
+                  *stackFPtr_1d0 = (float)(fVal10 * (long double)50.0 + (long double)stackFPtr_1d0[-7]);
+                  fVal1 = _globalData_00bcabc0 + globalData_00bcabb8;
+                  if (*stackFPtr_1d0 < fVal1) {
+                    fVal1 = *stackFPtr_1d0;
                   }
-                  *stackFloatPointer_1d0 = floatValue1;
-                  stackFloatPointer_1d0[1] = (float)stackFloatPointer_1bc;
-                  stackFloatPointer_1d0[2] = stackFloatValue_19c;
-                  stackFloatPointer_1d0[3] = (float)stackFloatPointer_198;
-                  stackFloatPointer_1d0[4] = floatValue7;
-                  stackFloatPointer_1d0 = stackFloatPointer_1d0 + 7;
-                  unsignedPointer9 = unsignedPointer9 + 2;
-                  integerValue6 = stackIntegerValue_1c8;
+                  *stackFPtr_1d0 = fVal1;
+                  stackFPtr_1d0[1] = (float)stackFPtr_1bc;
+                  stackFPtr_1d0[2] = stackF_19c;
+                  stackFPtr_1d0[3] = (float)stackFPtr_198;
+                  stackFPtr_1d0[4] = fVal7;
+                  stackFPtr_1d0 = stackFPtr_1d0 + 7;
+                  uPtr9 = uPtr9 + 2;
+                  iVal6 = stackI_1c8;
                 }
                 else {
-                  stackFloatPointer_1e4 = globalData_00bcad00;
-                  stackFloatPointer_1e8 = (float *)0x4a3427;
+                  stackFPtr_1e4 = globalData_00bcad00;
+                  stackFPtr_1e8 = (float *)0x4a3427;
                   (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0x10))();
-                  stackFloatPointer_1e8 = (float *)0x0;
-                  stackUnsignedPointer_1ec = unsignedPointer9;
-                  (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x7c))(globalData_005ca114,2,globalData_00bcad00,integerValue2);
+                  stackFPtr_1e8 = (float *)0x0;
+                  stackUPtr_1ec = uPtr9;
+                  (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x7c))(globalData_005ca114,2,globalData_00bcad00,iVal2);
                   if (globalData_00bcad04 < globalData_00bcad08 + 200) {
-                    integerValue4 = (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0xc))
-                                      (globalData_00bcad00,0x2020,&stackUnsignedPointer_1ec,0);
+                    iVal4 = (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0xc))
+                                      (globalData_00bcad00,0x2020,&stackUPtr_1ec,0);
                     globalData_00bcad08 = 200;
-                    integerValue2 = 0;
+                    iVal2 = 0;
                   }
                   else {
-                    integerValue4 = (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0xc))(globalData_00bcad00,0x1020);
-                    stackFloatPointer_1d0 = stackFloatPointer_1d0 + globalData_00bcad08 * 7;
-                    integerValue2 = globalData_00bcad08;
+                    iVal4 = (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0xc))(globalData_00bcad00,0x1020);
+                    stackFPtr_1d0 = stackFPtr_1d0 + globalData_00bcad08 * 7;
+                    iVal2 = globalData_00bcad08;
                     globalData_00bcad08 = globalData_00bcad08 + 200;
                   }
-                  if (integerValue4 != 0) {
+                  if (iVal4 != 0) {
                     return;
                   }
-                  if (stackFloatPointer_1d0 == (float *)0x0) {
+                  if (stackFPtr_1d0 == (float *)0x0) {
                     return;
                   }
-                  unsignedPointer9 = (uint8_t *)0x0;
+                  uPtr9 = (uint8_t *)0x0;
                 }
-                integerValue3 = integerValue3 + 1;
-              } while (integerValue3 < integerValue6);
+                iVal3 = iVal3 + 1;
+              } while (iVal3 < iVal6);
             }
-            stackFloatPointer_1cc = (float *)igi_subpiece32((const void *)&(stackArray_1b8), 4);
-            igi_subpiece32((const void *)&(stackArray_1b8), 4) = stackFloatValue_1c0 + (float)igi_subpiece32((const void *)&(stackArray_1b8), 4);
-          } while ((float)igi_subpiece32((const void *)&(stackArray_1b8), 4) <= _globalData_00bcabc4 + globalData_00bcabbc);
+            stackFPtr_1cc = (float *)igi_subpiece32((const void *)&(stackArr_1b8), 4);
+            igi_subpiece32((const void *)&(stackArr_1b8), 4) = stackF_1c0 + (float)igi_subpiece32((const void *)&(stackArr_1b8), 4);
+          } while ((float)igi_subpiece32((const void *)&(stackArr_1b8), 4) <= _globalData_00bcabc4 + globalData_00bcabbc);
         }
-        stackFloatPointer_1e4 = globalData_00bcad00;
-        stackFloatPointer_1e8 = (float *)0x4a3502;
+        stackFPtr_1e4 = globalData_00bcad00;
+        stackFPtr_1e8 = (float *)0x4a3502;
         (**(CodePointer **)((int32_t)*globalData_00bcad00 + 0x10))();
-        if (0 < (int32_t)unsignedPointer9) {
-          stackFloatPointer_1e8 = (float *)0x0;
-          stackUnsignedPointer_1ec = unsignedPointer9;
-          (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x7c))(globalData_005ca114,2,globalData_00bcad00,integerValue2);
+        if (0 < (int32_t)uPtr9) {
+          stackFPtr_1e8 = (float *)0x0;
+          stackUPtr_1ec = uPtr9;
+          (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x7c))(globalData_005ca114,2,globalData_00bcad00,iVal2);
         }
       }
     }

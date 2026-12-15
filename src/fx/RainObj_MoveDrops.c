@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_MoveDrops
  * Module    : fx
- * Signature : void RainObj_MoveDrops(int32_t parameter1)
+ * Signature : void RainObj_MoveDrops(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "fx.h"
 
-void RainObj_MoveDrops(int32_t parameter1)
+void RainObj_MoveDrops(int32_t arg1)
 {
-  float floatValue1;
-  float *floatPointer2;
-  uint32_t *unsignedPointer3;
-  int32_t integerValue4;
+  float fVal1;
+  float *fPtr2;
+  uint32_t *uPtr3;
+  int32_t iVal4;
 
-  integerValue4 = 0;
-  if (0 < *(int32_t *)(parameter1 + 0x2ca8)) {
-    unsignedPointer3 = (uint32_t *)(parameter1 + 0x2b4c);
+  iVal4 = 0;
+  if (0 < *(int32_t *)(arg1 + 0x2ca8)) {
+    uPtr3 = (uint32_t *)(arg1 + 0x2b4c);
     do {
-      floatPointer2 = (float *)*unsignedPointer3;
-      *floatPointer2 = floatPointer2[3] + *floatPointer2;
-      floatPointer2[1] = floatPointer2[4] + floatPointer2[1];
-      floatValue1 = floatPointer2[2];
-      floatPointer2[2] = floatPointer2[5] + floatValue1;
-      if (floatPointer2[5] + floatValue1 < *(float *)(parameter1 + 0x2c7c) * -0.5) {
-        RainObj_RemoveDrop(parameter1,integerValue4);
+      fPtr2 = (float *)*uPtr3;
+      *fPtr2 = fPtr2[3] + *fPtr2;
+      fPtr2[1] = fPtr2[4] + fPtr2[1];
+      fVal1 = fPtr2[2];
+      fPtr2[2] = fPtr2[5] + fVal1;
+      if (fPtr2[5] + fVal1 < *(float *)(arg1 + 0x2c7c) * -0.5) {
+        RainObj_RemoveDrop(arg1,iVal4);
       }
-      integerValue4 = integerValue4 + 1;
-      unsignedPointer3 = unsignedPointer3 + 1;
-    } while (integerValue4 < *(int32_t *)(parameter1 + 0x2ca8));
+      iVal4 = iVal4 + 1;
+      uPtr3 = uPtr3 + 1;
+    } while (iVal4 < *(int32_t *)(arg1 + 0x2ca8));
   }
   return;
 }

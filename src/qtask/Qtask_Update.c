@@ -17,18 +17,18 @@
 
 void Qtask_Update(void)
 {
-  int32_t *pointerValue1;
+  int32_t *ptrVal1;
 
   if (globalData_00a758a4 != 0) {
     Task_DeleteChildren(globalData_00a758a4);
   }
-  pointerValue1 = &globalData_00a71890;
+  ptrVal1 = &globalData_00a71890;
   do {
-    if (*pointerValue1 != 0) {
-      TaskRef_Remove(*pointerValue1);
-      *pointerValue1 = 0;
+    if (*ptrVal1 != 0) {
+      TaskRef_Remove(*ptrVal1);
+      *ptrVal1 = 0;
     }
-    pointerValue1 = pointerValue1 + 1;
-  } while ((int32_t)pointerValue1 < 0xa75890);
+    ptrVal1 = ptrVal1 + 1;
+  } while ((int32_t)ptrVal1 < 0xa75890);
   return;
 }

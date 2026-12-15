@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpPush
  * Module    : qtask
- * Signature : void Qvm_OpPush(int32_t *parameter1)
+ * Signature : void Qvm_OpPush(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "qtask.h"
 
-void Qvm_OpPush(int32_t *parameter1)
+void Qvm_OpPush(int32_t *arg1)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
+  char cVal1;
+  uint32_t uVal2;
 
-  characterValue1 = *(char *)(*parameter1 + parameter1[5]);
-  unsignedValue2 = *(uint32_t *)((char *)(*parameter1 + parameter1[5]) + 1);
-  if (characterValue1 == '\x02') {
-    Qvm_PushInt(parameter1,unsignedValue2);
-    parameter1[5] = parameter1[5] + 5;
+  cVal1 = *(char *)(*arg1 + arg1[5]);
+  uVal2 = *(uint32_t *)((char *)(*arg1 + arg1[5]) + 1);
+  if (cVal1 == '\x02') {
+    Qvm_PushInt(arg1,uVal2);
+    arg1[5] = arg1[5] + 5;
     return;
   }
-  if (characterValue1 == '\x06') {
-    Qvm_PushAddress(parameter1,unsignedValue2);
-    parameter1[5] = parameter1[5] + 5;
+  if (cVal1 == '\x06') {
+    Qvm_PushAddress(arg1,uVal2);
+    arg1[5] = arg1[5] + 5;
     return;
   }
   Error_Show(string_Internal_error_00547c20);

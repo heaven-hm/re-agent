@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_Create
  * Module    : menu
- * Signature : void TypeWriterBox_Create(int32_t parameter1,uint32_t parameter2)
+ * Signature : void TypeWriterBox_Create(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "menu.h"
 
-void TypeWriterBox_Create(int32_t parameter1,uint32_t parameter2)
+void TypeWriterBox_Create(int32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue1 & 0xffff])(parameter1,parameter2);
-  *(uint32_t *)(parameter1 + 0x28) = 100;
-  *(uint32_t *)(parameter1 + 0x2c) = 100;
-  *(uint32_t *)(parameter1 + 0x3c) = 1;
-  *(uint32_t *)(parameter1 + 0x40) = 1;
-  *(uint32_t *)(parameter1 + 0x78) = 0;
-  *(uint32_t *)(parameter1 + 0x7c) = 0;
-  *(uint32_t *)(parameter1 + 0x80) = 0;
-  *(uint32_t *)(parameter1 + 0x84) = 0;
-  *(uint32_t *)(parameter1 + 0x54) = 0;
+  uVal1 = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[uVal1 & 0xffff])(arg1,arg2);
+  *(uint32_t *)(arg1 + 0x28) = 100;
+  *(uint32_t *)(arg1 + 0x2c) = 100;
+  *(uint32_t *)(arg1 + 0x3c) = 1;
+  *(uint32_t *)(arg1 + 0x40) = 1;
+  *(uint32_t *)(arg1 + 0x78) = 0;
+  *(uint32_t *)(arg1 + 0x7c) = 0;
+  *(uint32_t *)(arg1 + 0x80) = 0;
+  *(uint32_t *)(arg1 + 0x84) = 0;
+  *(uint32_t *)(arg1 + 0x54) = 0;
   return;
 }

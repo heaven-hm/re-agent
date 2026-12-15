@@ -17,11 +17,11 @@
 
 unkbyte10 Unresolved_004A9CA0(void)
 {
-  long double inputRegister;
-  long double floatValue1;
+  long double inST0;
+  long double fVal1;
   unkbyte10 Var2;
 
-  floatValue1 = (long double)f2xm1(-(ROUND(inputRegister) - inputRegister));
-  Var2 = fscale((long double)1 + floatValue1,ROUND(inputRegister));
+  fVal1 = (long double)f2xm1(-(ROUND(inST0) - inST0));
+  Var2 = fscale((long double)1 + fVal1,ROUND(inST0));
   return Var2;
 }

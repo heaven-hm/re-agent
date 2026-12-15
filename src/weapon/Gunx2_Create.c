@@ -3,7 +3,7 @@
  *
  * Name      : Gunx2_Create
  * Module    : weapon
- * Signature : void Gunx2_Create(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void Gunx2_Create(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "weapon.h"
 
-void Gunx2_Create(int32_t parameter1,uint32_t *parameter2)
+void Gunx2_Create(int32_t arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t *unsignedPointer5;
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  uint32_t *uPtr5;
 
-  integerValue1 = VirModel_Find(*parameter2);
-  if (integerValue1 == 0) {
-    Warning_Show(string_VirModel_s_not_available_0053badc,*parameter2);
+  iVal1 = VirModel_Find(*arg2);
+  if (iVal1 == 0) {
+    Warning_Show(string_VirModel_s_not_available_0053badc,*arg2);
   }
-  unsignedPointer4 = parameter2 + 8;
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0xf0);
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer5 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  uPtr4 = arg2 + 8;
+  uPtr5 = (uint32_t *)(arg1 + 0xf0);
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr5 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr5 = uPtr5 + 1;
   }
-  unsignedPointer4 = parameter2 + 0x18;
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x108);
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer5 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  uPtr4 = arg2 + 0x18;
+  uPtr5 = (uint32_t *)(arg1 + 0x108);
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr5 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr5 = uPtr5 + 1;
   }
-  RigidDynCubeObj_Init(parameter2[1],parameter1,integerValue1);
-  *(uint32_t *)(parameter1 + 0xec) = 0;
-  unsignedPointer4 = parameter2 + 0xe;
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x70);
-  for (integerValue1 = 10; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer5 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  RigidDynCubeObj_Init(arg2[1],arg1,iVal1);
+  *(uint32_t *)(arg1 + 0xec) = 0;
+  uPtr4 = arg2 + 0xe;
+  uPtr5 = (uint32_t *)(arg1 + 0x70);
+  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr5 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr5 = uPtr5 + 1;
   }
-  unsignedValue2 = parameter2[0x22];
-  *(uint32_t *)(parameter1 + 0x130) = unsignedValue2;
-  unsignedValue2 = MagicObjContainer_New(0,unsignedValue2);
-  *(uint32_t *)(parameter1 + 0xe8) = unsignedValue2;
-  RigidDynCubeObj_CreateMagicObjs(unsignedValue2,parameter1,*(uint32_t *)(parameter1 + 0x130));
+  uVal2 = arg2[0x22];
+  *(uint32_t *)(arg1 + 0x130) = uVal2;
+  uVal2 = MagicObjContainer_New(0,uVal2);
+  *(uint32_t *)(arg1 + 0xe8) = uVal2;
+  RigidDynCubeObj_CreateMagicObjs(uVal2,arg1,*(uint32_t *)(arg1 + 0x130));
   return;
 }

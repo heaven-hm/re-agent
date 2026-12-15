@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A9D28
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A9D28(uint32_t parameter1,uint32_t parameter2)
+ * Signature : uint32_t Unresolved_004A9D28(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A9D28(uint32_t parameter1,uint32_t parameter2)
+uint32_t Unresolved_004A9D28(uint32_t arg1,uint32_t arg2)
 {
-  if ((parameter2 & 0x7ff00000) == 0x7ff00000) {
-    return parameter2;
+  if ((arg2 & 0x7ff00000) == 0x7ff00000) {
+    return arg2;
   }
-  return parameter2 & 0x7ff00000;
+  return arg2 & 0x7ff00000;
 }

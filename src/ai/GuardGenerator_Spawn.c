@@ -3,7 +3,7 @@
  *
  * Name      : GuardGenerator_Spawn
  * Module    : ai
- * Signature : void GuardGenerator_Spawn(int32_t parameter1)
+ * Signature : void GuardGenerator_Spawn(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "ai.h"
 
-void GuardGenerator_Spawn(int32_t parameter1)
+void GuardGenerator_Spawn(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  int32_t iVal1;
+  uint32_t uVal2;
 
-  integerValue1 = parameter1;
-  if (*(int32_t *)(parameter1 + 0x7c) != 0) {
+  iVal1 = arg1;
+  if (*(int32_t *)(arg1 + 0x7c) != 0) {
     Mem_PushMode(1);
-    GuardTemplate_Spawn(*(uint32_t *)(integerValue1 + 0x7c),integerValue1);
-    parameter1 = ((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(parameter1), 1)) << 8) | ((uint64_t)(1) & 0xFFULL)));
-    unsignedValue2 = Param_GetChangedEvent(&parameter1);
-    Task_BroadcastChildren(integerValue1,unsignedValue2);
+    GuardTemplate_Spawn(*(uint32_t *)(iVal1 + 0x7c),iVal1);
+    arg1 = ((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(arg1), 1)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+    uVal2 = Param_GetChangedEvent(&arg1);
+    Task_BroadcastChildren(iVal1,uVal2);
     Mem_PopMode();
   }
   return;

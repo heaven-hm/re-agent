@@ -3,7 +3,7 @@
  *
  * Name      : AIAction_FireAtTask
  * Module    : ai
- * Signature : void AIAction_FireAtTask(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void AIAction_FireAtTask(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "ai.h"
 
-void AIAction_FireAtTask(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void AIAction_FireAtTask(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint8_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint8_t **unsignedPointerPointer4;
-  long double floatValue5;
-  uint32_t stackUnsignedValue_20;
-  uint8_t *stackArrayOfPointers_18 [6];
+  uint8_t uVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint8_t **uPtrPtr4;
+  long double fVal5;
+  uint32_t stackU_20;
+  uint8_t *stackPtrArr_18 [6];
 
-  integerValue2 = HumanAI_AllocParam(globalData_005bda58);
-  unsignedValue3 = Script_GetArgInt(parameter3,0);
-  *(uint32_t *)(integerValue2 + 8) = unsignedValue3;
-  floatValue5 = (long double)Script_GetArgReal(parameter3,1);
-  stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(floatValue5 * (long double)30.0);
-  *(uint32_t *)(integerValue2 + 0xc) = stackUnsignedValue_20;
-  floatValue5 = (long double)Script_GetArgReal(parameter3,2);
-  stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(floatValue5 * (long double)30.0);
-  *(uint32_t *)(integerValue2 + 0x10) = stackUnsignedValue_20;
-  unsignedValue1 = Script_GetArgInt(parameter3,3);
-  *(uint8_t *)(integerValue2 + 0x18) = unsignedValue1;
-  unsignedValue3 = Script_GetArgInt(parameter3,4);
-  HumanAI_PushAction(AIFireAtTask_Start,integerValue2,unsignedValue3);
-  stackArrayOfPointers_18[0] = (uint8_t *)0x5;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x40140000;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer4 = stackArrayOfPointers_18;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *parameter1 = *unsignedPointerPointer4;
-    unsignedPointerPointer4 = unsignedPointerPointer4 + 1;
-    parameter1 = parameter1 + 1;
+  iVal2 = HumanAI_AllocParam(globalData_005bda58);
+  uVal3 = Script_GetArgInt(arg3,0);
+  *(uint32_t *)(iVal2 + 8) = uVal3;
+  fVal5 = (long double)Script_GetArgReal(arg3,1);
+  stackU_20 = (uint32_t)(int64_t)ROUND(fVal5 * (long double)30.0);
+  *(uint32_t *)(iVal2 + 0xc) = stackU_20;
+  fVal5 = (long double)Script_GetArgReal(arg3,2);
+  stackU_20 = (uint32_t)(int64_t)ROUND(fVal5 * (long double)30.0);
+  *(uint32_t *)(iVal2 + 0x10) = stackU_20;
+  uVal1 = Script_GetArgInt(arg3,3);
+  *(uint8_t *)(iVal2 + 0x18) = uVal1;
+  uVal3 = Script_GetArgInt(arg3,4);
+  HumanAI_PushAction(AIFireAtTask_Start,iVal2,uVal3);
+  stackPtrArr_18[0] = (uint8_t *)0x5;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x40140000;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr4 = stackPtrArr_18;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *arg1 = *uPtrPtr4;
+    uPtrPtr4 = uPtrPtr4 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

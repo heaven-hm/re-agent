@@ -17,14 +17,14 @@
 
 void Stream_Update(void)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  uint8_t localValue_4 [4];
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  uint8_t local_4 [4];
 
   if ((globalData_005ca1b4 != '\0') && (globalData_005ca194 != 0)) {
-    pointerValue2 = globalData_005ca190;
-    (**(CodePointer **)(*globalData_005ca190 + 0x10))(globalData_005ca190,localValue_4,0);
-    if (pointerValue2 < globalData_005ca1a4) {
+    ptrVal2 = globalData_005ca190;
+    (**(CodePointer **)(*globalData_005ca190 + 0x10))(globalData_005ca190,local_4,0);
+    if (ptrVal2 < globalData_005ca1a4) {
       if (globalData_005ca198 == 0) {
         return;
       }
@@ -32,8 +32,8 @@ void Stream_Update(void)
     else if (globalData_005ca198 != 0) {
       return;
     }
-    integerValue1 = Stream_Fill(globalData_005ca190,globalData_005ca198,globalData_005ca1a4);
-    if ((integerValue1 != 0) && (globalData_005ca1b0 == 0)) {
+    iVal1 = Stream_Fill(globalData_005ca190,globalData_005ca198,globalData_005ca1a4);
+    if ((iVal1 != 0) && (globalData_005ca1b0 == 0)) {
       Stream_Stop();
     }
     globalData_005ca198 = globalData_005ca198 ^ (uint32_t)globalData_005ca1a4;

@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_OnEvent
  * Module    : human
- * Signature : void HumanAI_OnEvent(int32_t parameter1,int32_t *parameter2)
+ * Signature : void HumanAI_OnEvent(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,109 +15,109 @@
  */
 #include "human.h"
 
-void HumanAI_OnEvent(int32_t parameter1,int32_t *parameter2)
+void HumanAI_OnEvent(int32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  bool byteValue2;
-  char characterValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
-  uint16_t extraOutputRegister;
-  uint32_t unsignedValue7;
-  long double floatValue8;
+  int32_t iVal1;
+  bool bVal2;
+  char cVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  int32_t iVal6;
+  uint16_t extraOutVar;
+  uint32_t uVal7;
+  long double fVal8;
 
-  unsignedValue7 = parameter2[2];
-  byteValue2 = true;
-  integerValue6 = *(int32_t *)(parameter1 + 0x14);
-  if (*(char *)(parameter1 + 0x3aba) != '\0') {
+  uVal7 = arg2[2];
+  bVal2 = true;
+  iVal6 = *(int32_t *)(arg1 + 0x14);
+  if (*(char *)(arg1 + 0x3aba) != '\0') {
     return;
   }
-  characterValue3 = Human_IsActive(integerValue6);
-  if (characterValue3 == '\0') {
+  cVal3 = Human_IsActive(iVal6);
+  if (cVal3 == '\0') {
     return;
   }
-  if (*(int32_t *)(parameter1 + 0x3c70) == 0) {
+  if (*(int32_t *)(arg1 + 0x3c70) == 0) {
     return;
   }
-  if (integerValue6 == parameter2[6]) {
+  if (iVal6 == arg2[6]) {
     return;
   }
-  if (integerValue6 == parameter2[5]) {
+  if (iVal6 == arg2[5]) {
     return;
   }
-  integerValue1 = *parameter2;
-  if (*(char *)(parameter1 + 0x3d14) == '\0') {
-    if (integerValue1 != 0) {
+  iVal1 = *arg2;
+  if (*(char *)(arg1 + 0x3d14) == '\0') {
+    if (iVal1 != 0) {
       return;
     }
   }
-  else if (*(char *)(integerValue1 + 0x8e4 + parameter1) == '\0') {
+  else if (*(char *)(iVal1 + 0x8e4 + arg1) == '\0') {
     return;
   }
-  if (unsignedValue7 == 0) goto label_004502c2;
-  if ((unsignedValue7 & 2) != 0) {
-    unsignedValue7 = unsignedValue7 & 0xfffffffd;
-    floatValue8 = (long double)Vec3d_Distance(parameter2[4],parameter1 + 0x20);
-    if ((long double)(float)parameter2[3] < floatValue8) {
-      byteValue2 = false;
+  if (uVal7 == 0) goto label_004502c2;
+  if ((uVal7 & 2) != 0) {
+    uVal7 = uVal7 & 0xfffffffd;
+    fVal8 = (long double)Vec3d_Distance(arg2[4],arg1 + 0x20);
+    if ((long double)(float)arg2[3] < fVal8) {
+      bVal2 = false;
     }
   }
-  if (((unsignedValue7 & 1) != 0) && (byteValue2)) {
-    unsignedValue7 = unsignedValue7 & 0xfffffffe;
-    characterValue3 = AIView_CanSee(parameter1 + 0x20,parameter2[4],*(uint8_t *)(parameter1 + 0x3abb));
-    if (characterValue3 == '\0') {
-      byteValue2 = false;
+  if (((uVal7 & 1) != 0) && (bVal2)) {
+    uVal7 = uVal7 & 0xfffffffe;
+    cVal3 = AIView_CanSee(arg1 + 0x20,arg2[4],*(uint8_t *)(arg1 + 0x3abb));
+    if (cVal3 == '\0') {
+      bVal2 = false;
     }
   }
-  if (((unsignedValue7 & 4) != 0) && (byteValue2)) {
-    unsignedValue7 = unsignedValue7 & 0xfffffffb;
-    if (parameter2[6] != 0) {
-      unsignedValue4 = Human_GetType();
-      characterValue3 = TaskType_IsA
-                        (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(parameter2[6] + 0x1c)) & 0xFFFFULL))),unsignedValue4);
-      if (characterValue3 != '\0') goto label_0045022f;
+  if (((uVal7 & 4) != 0) && (bVal2)) {
+    uVal7 = uVal7 & 0xfffffffb;
+    if (arg2[6] != 0) {
+      uVal4 = Human_GetType();
+      cVal3 = TaskType_IsA
+                        (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(arg2[6] + 0x1c)) & 0xFFFFULL))),uVal4);
+      if (cVal3 != '\0') goto label_0045022f;
     }
-    byteValue2 = false;
+    bVal2 = false;
   }
 label_0045022f:
-  if (((unsignedValue7 & 0xc) != 0) && (byteValue2)) {
-    unsignedValue7 = unsignedValue7 & 0xfffffff3;
-    characterValue3 = Human_IsDead(parameter2[6]);
-    if (characterValue3 != '\0') {
-      byteValue2 = false;
+  if (((uVal7 & 0xc) != 0) && (bVal2)) {
+    uVal7 = uVal7 & 0xfffffff3;
+    cVal3 = Human_IsDead(arg2[6]);
+    if (cVal3 != '\0') {
+      bVal2 = false;
     }
   }
-  if (((unsignedValue7 & 0x14) != 0) && (byteValue2)) {
-    unsignedValue7 = unsignedValue7 & 0xffffffeb;
-    characterValue3 = Human_IsDead(parameter2[6]);
-    if (characterValue3 == '\0') {
-      byteValue2 = false;
+  if (((uVal7 & 0x14) != 0) && (bVal2)) {
+    uVal7 = uVal7 & 0xffffffeb;
+    cVal3 = Human_IsDead(arg2[6]);
+    if (cVal3 == '\0') {
+      bVal2 = false;
     }
   }
-  if (((unsignedValue7 & 0x24) != 0) && (byteValue2)) {
-    unsignedValue7 = unsignedValue7 & 0xffffffdb;
-    integerValue5 = Human_GetTeam(integerValue6);
-    if (parameter2[1] != integerValue5) {
-      byteValue2 = false;
+  if (((uVal7 & 0x24) != 0) && (bVal2)) {
+    uVal7 = uVal7 & 0xffffffdb;
+    iVal5 = Human_GetTeam(iVal6);
+    if (arg2[1] != iVal5) {
+      bVal2 = false;
     }
   }
-  if ((unsignedValue7 & 0x44) != 0) {
-    if (!byteValue2) {
+  if ((uVal7 & 0x44) != 0) {
+    if (!bVal2) {
       return;
     }
-    integerValue6 = Human_GetTeam(integerValue6);
-    if (parameter2[1] == integerValue6) {
+    iVal6 = Human_GetTeam(iVal6);
+    if (arg2[1] == iVal6) {
       return;
     }
   }
-  if (!byteValue2) {
+  if (!bVal2) {
     return;
   }
 label_004502c2:
-  integerValue6 = HumanAI_NewEvent(parameter1,parameter2);
-  if (integerValue6 != 0) {
-    List_AddTail(parameter1 + (integerValue1 * 3 + 0x1bc) * 4,integerValue6);
+  iVal6 = HumanAI_NewEvent(arg1,arg2);
+  if (iVal6 != 0) {
+    List_AddTail(arg1 + (iVal1 * 3 + 0x1bc) * 4,iVal6);
   }
   return;
 }

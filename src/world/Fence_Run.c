@@ -3,7 +3,7 @@
  *
  * Name      : Fence_Run
  * Module    : world
- * Signature : void Fence_Run(int32_t parameter1)
+ * Signature : void Fence_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,101 +15,101 @@
  */
 #include "world.h"
 
-void Fence_Run(int32_t parameter1)
+void Fence_Run(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  float floatValue2;
-  char characterValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  uint32_t *unsignedPointer7;
-  double *doublePointer8;
-  double *doublePointer9;
-  long double floatValue10;
+  int32_t *ptrVal1;
+  float fVal2;
+  char cVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  uint32_t *uPtr7;
+  double *dPtr8;
+  double *dPtr9;
+  long double fVal10;
   int64_t lStack_60;
   float afStack_54 [3];
-  double stackDoubleValue_48;
-  double stackDoubleValue_40;
-  double stackDoubleValue_38;
-  double stackDoubleValue_30;
-  uint32_t stackUnsignedValue_28;
-  uint32_t stackUnsignedValue_24;
-  uint32_t stackUnsignedValue_20;
-  uint32_t stackUnsignedValue_1c;
-  double stackDoubleValue_18;
-  double stackDoubleValue_10;
-  double stackDoubleValue_8;
+  double stackD_48;
+  double stackD_40;
+  double stackD_38;
+  double stackD_30;
+  uint32_t stackU_28;
+  uint32_t stackU_24;
+  uint32_t stackU_20;
+  uint32_t stackU_1c;
+  double stackD_18;
+  double stackD_10;
+  double stackD_8;
 
-  characterValue3 = VarString_HasExpr(parameter1 + 0x120);
-  if (characterValue3 == '\0') {
-    *(uint8_t *)(parameter1 + 0x11c) = 0;
+  cVal3 = VarString_HasExpr(arg1 + 0x120);
+  if (cVal3 == '\0') {
+    *(uint8_t *)(arg1 + 0x11c) = 0;
   }
   else {
-    floatValue10 = (long double)VarString_EvalReal(parameter1 + 0x120,parameter1);
-    lStack_60 = (int64_t)ROUND(floatValue10);
-    *(uint8_t *)(parameter1 + 0x11c) = (uint8_t)lStack_60;
+    fVal10 = (long double)VarString_EvalReal(arg1 + 0x120,arg1);
+    lStack_60 = (int64_t)ROUND(fVal10);
+    *(uint8_t *)(arg1 + 0x11c) = (uint8_t)lStack_60;
   }
-  if (*(int32_t *)(parameter1 + 0x170) == 0) {
-    if (*(char *)(parameter1 + 0x11c) != '\0') {
-      unsignedValue4 = AmbientArea_New(parameter1);
-      *(uint32_t *)(parameter1 + 0x170) = unsignedValue4;
-      Model_GetLocalPoint(afStack_54,parameter1,0);
-      Model_GetLocalPoint(&lStack_60,parameter1,1);
-      floatValue2 = ((float)lStack_60 + afStack_54[0]) * 0.5;
-      stackUnsignedValue_28 = 0;
-      stackUnsignedValue_24 = 0x3ffc0000;
-      stackUnsignedValue_20 = 0;
-      stackUnsignedValue_1c = 0x40000000;
-      stackDoubleValue_18 = (double)(*(float *)(parameter1 + 0x78) * 8192.0 + *(float *)(parameter1 + 0x70) * floatValue2)
+  if (*(int32_t *)(arg1 + 0x170) == 0) {
+    if (*(char *)(arg1 + 0x11c) != '\0') {
+      uVal4 = AmbientArea_New(arg1);
+      *(uint32_t *)(arg1 + 0x170) = uVal4;
+      Model_GetLocalPoint(afStack_54,arg1,0);
+      Model_GetLocalPoint(&lStack_60,arg1,1);
+      fVal2 = ((float)lStack_60 + afStack_54[0]) * 0.5;
+      stackU_28 = 0;
+      stackU_24 = 0x3ffc0000;
+      stackU_20 = 0;
+      stackU_1c = 0x40000000;
+      stackD_18 = (double)(*(float *)(arg1 + 0x78) * 8192.0 + *(float *)(arg1 + 0x70) * fVal2)
       ;
-      stackDoubleValue_10 = (double)(*(float *)(parameter1 + 0x84) * 8192.0 + *(float *)(parameter1 + 0x7c) * floatValue2)
+      stackD_10 = (double)(*(float *)(arg1 + 0x84) * 8192.0 + *(float *)(arg1 + 0x7c) * fVal2)
       ;
-      stackDoubleValue_8 = (double)(*(float *)(parameter1 + 0x90) * 8192.0 + *(float *)(parameter1 + 0x88) * floatValue2);
-      doublePointer8 = &stackDoubleValue_18;
-      doublePointer9 = &stackDoubleValue_48;
-      for (integerValue6 = 6; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-        *(uint32_t *)doublePointer9 = *(uint32_t *)doublePointer8;
-        doublePointer8 = (double *)((int32_t)doublePointer8 + 4);
-        doublePointer9 = (double *)((int32_t)doublePointer9 + 4);
+      stackD_8 = (double)(*(float *)(arg1 + 0x90) * 8192.0 + *(float *)(arg1 + 0x88) * fVal2);
+      dPtr8 = &stackD_18;
+      dPtr9 = &stackD_48;
+      for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
+        *(uint32_t *)dPtr9 = *(uint32_t *)dPtr8;
+        dPtr8 = (double *)((int32_t)dPtr8 + 4);
+        dPtr9 = (double *)((int32_t)dPtr9 + 4);
       }
-      stackDoubleValue_48 = stackDoubleValue_18 + *(double *)(parameter1 + 0x20);
-      stackDoubleValue_40 = stackDoubleValue_40 + *(double *)(parameter1 + 0x28);
-      stackDoubleValue_38 = stackDoubleValue_38 + *(double *)(parameter1 + 0x30);
-      stackDoubleValue_30 = (double)(((float)lStack_60 - afStack_54[0]) * 0.00012207031 + 1.5);
-      AmbientArea_Set(*(uint32_t *)(parameter1 + 0x170),&stackDoubleValue_48,(float *)(parameter1 + 0x70),
-                      &stackDoubleValue_30,string_elfence_loop_0053c518);
-      integerValue6 = *(int32_t *)(parameter1 + 0x170);
-      unsignedValue5 = Param_GetChangedEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue6 + 0x1c)] !=
+      stackD_48 = stackD_18 + *(double *)(arg1 + 0x20);
+      stackD_40 = stackD_40 + *(double *)(arg1 + 0x28);
+      stackD_38 = stackD_38 + *(double *)(arg1 + 0x30);
+      stackD_30 = (double)(((float)lStack_60 - afStack_54[0]) * 0.00012207031 + 1.5);
+      AmbientArea_Set(*(uint32_t *)(arg1 + 0x170),&stackD_48,(float *)(arg1 + 0x70),
+                      &stackD_30,string_elfence_loop_0053c518);
+      iVal6 = *(int32_t *)(arg1 + 0x170);
+      uVal5 = Param_GetChangedEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal6 + 0x1c)] !=
           (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue6 + 0x1c)])
-                  (integerValue6,0);
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal6 + 0x1c)])
+                  (iVal6,0);
       }
     }
   }
-  else if (*(char *)(parameter1 + 0x11c) == '\0') {
-    QTask_FindType(*(int32_t *)(parameter1 + 0x170));
-    *(uint32_t *)(parameter1 + 0x170) = 0;
+  else if (*(char *)(arg1 + 0x11c) == '\0') {
+    QTask_FindType(*(int32_t *)(arg1 + 0x170));
+    *(uint32_t *)(arg1 + 0x170) = 0;
   }
-  unsignedPointer7 = *(uint32_t **)(parameter1 + 8);
-  if ((*unsignedPointer7 != 0) && (unsignedPointer7 != (uint32_t *)0x0)) {
+  uPtr7 = *(uint32_t **)(arg1 + 8);
+  if ((*uPtr7 != 0) && (uPtr7 != (uint32_t *)0x0)) {
     do {
-      pointerValue1 = (int32_t *)*unsignedPointer7;
-      if (pointerValue1 == (int32_t *)0x0) {
-        unsignedValue5 = 0;
+      ptrVal1 = (int32_t *)*uPtr7;
+      if (ptrVal1 == (int32_t *)0x0) {
+        uVal5 = 0;
       }
       else {
-        unsignedValue5 = -(uint32_t)(*pointerValue1 != 0) & (uint32_t)pointerValue1;
+        uVal5 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue5;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal5;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer7[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer7[7] * 4))(unsignedPointer7);
+      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr7[7] * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr7[7] * 4))(uPtr7);
       }
-      unsignedPointer7 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      uPtr7 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (unsignedPointer7 != (uint32_t *)0x0);
+    } while (uPtr7 != (uint32_t *)0x0);
   }
   return;
 }

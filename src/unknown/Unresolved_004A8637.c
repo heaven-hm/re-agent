@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A8637
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A8637(int32_t parameter1)
+ * Signature : uint32_t Unresolved_004A8637(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A8637(int32_t parameter1)
+uint32_t Unresolved_004A8637(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
+  int32_t *ptrVal1;
+  int32_t iVal2;
 
-  integerValue2 = 0;
-  pointerValue1 = &globalData_00544290;
+  iVal2 = 0;
+  ptrVal1 = &globalData_00544290;
   do {
-    if (*pointerValue1 == parameter1) {
-      return *(uint32_t *)(integerValue2 * 8 + 0x544294);
+    if (*ptrVal1 == arg1) {
+      return *(uint32_t *)(iVal2 * 8 + 0x544294);
     }
-    pointerValue1 = pointerValue1 + 2;
-    integerValue2 = integerValue2 + 1;
-  } while ((int32_t)pointerValue1 < 0x544368);
+    ptrVal1 = ptrVal1 + 2;
+    iVal2 = iVal2 + 1;
+  } while ((int32_t)ptrVal1 < 0x544368);
   return 0;
 }

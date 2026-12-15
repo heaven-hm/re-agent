@@ -3,7 +3,7 @@
  *
  * Name      : Display_CreateSurface
  * Module    : display
- * Signature : void Display_CreateSurface(uint32_t *parameter1)
+ * Signature : void Display_CreateSurface(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.636, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,78 +15,78 @@
  */
 #include "display.h"
 
-void Display_CreateSurface(uint32_t *parameter1)
+void Display_CreateSurface(uint32_t *arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
-  uint32_t *unsignedPointer4;
+  int32_t *ptrVal1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
+  uint32_t *uPtr4;
 
-  unsignedPointer4 = parameter1;
-  if (*(char *)((int32_t)parameter1 + 0x2a) != '\0') {
+  uPtr4 = arg1;
+  if (*(char *)((int32_t)arg1 + 0x2a) != '\0') {
     AppMain_RemoveWinProcCallback(Movie_WinProcCB);
   }
-  if (*(char *)(parameter1 + 0x5a) != '\0') {
-    pointerValue3 = parameter1 + 0x452;
-    parameter1 = (uint32_t *)0x0;
-    if (0 < *pointerValue3) {
-      pointerValue3 = unsignedPointer4 + 0x7b;
+  if (*(char *)(arg1 + 0x5a) != '\0') {
+    ptrVal3 = arg1 + 0x452;
+    arg1 = (uint32_t *)0x0;
+    if (0 < *ptrVal3) {
+      ptrVal3 = uPtr4 + 0x7b;
       do {
-        integerValue2 = 0;
-        Mem_Free(pointerValue3[4]);
-        pointerValue3[4] = 0;
-        if (0 < *pointerValue3) {
-          pointerValue1 = pointerValue3 + 0xd;
+        iVal2 = 0;
+        Mem_Free(ptrVal3[4]);
+        ptrVal3[4] = 0;
+        if (0 < *ptrVal3) {
+          ptrVal1 = ptrVal3 + 0xd;
           do {
-            Text_Free(*pointerValue1);
-            integerValue2 = integerValue2 + 1;
-            pointerValue1 = pointerValue1 + 1;
-          } while (integerValue2 < *pointerValue3);
+            Text_Free(*ptrVal1);
+            iVal2 = iVal2 + 1;
+            ptrVal1 = ptrVal1 + 1;
+          } while (iVal2 < *ptrVal3);
         }
-        parameter1 = (uint32_t *)((int32_t)parameter1 + 1);
-        pointerValue3 = pointerValue3 + 0x1f;
-      } while ((int32_t)parameter1 < (int32_t)unsignedPointer4[0x452]);
+        arg1 = (uint32_t *)((int32_t)arg1 + 1);
+        ptrVal3 = ptrVal3 + 0x1f;
+      } while ((int32_t)arg1 < (int32_t)uPtr4[0x452]);
     }
-    pointerValue3 = unsignedPointer4 + 0x6e;
-    integerValue2 = 4;
+    ptrVal3 = uPtr4 + 0x6e;
+    iVal2 = 4;
     do {
-      if (*pointerValue3 != 0) {
-        Sprite_Delete(*pointerValue3);
+      if (*ptrVal3 != 0) {
+        Sprite_Delete(*ptrVal3);
       }
-      pointerValue3 = pointerValue3 + 1;
-      integerValue2 = integerValue2 + -1;
-    } while (integerValue2 != 0);
-    Scene_Free(unsignedPointer4 + 0x5b);
+      ptrVal3 = ptrVal3 + 1;
+      iVal2 = iVal2 + -1;
+    } while (iVal2 != 0);
+    Scene_Free(uPtr4 + 0x5b);
   }
-  if ((unsignedPointer4[0x56] != 0) && (*(char *)((int32_t)unsignedPointer4 + 0x29) != '\0')) {
-    Voice_Stop(unsignedPointer4[0x56]);
-    Voice_Free(unsignedPointer4[0x56]);
+  if ((uPtr4[0x56] != 0) && (*(char *)((int32_t)uPtr4 + 0x29) != '\0')) {
+    Voice_Stop(uPtr4[0x56]);
+    Voice_Free(uPtr4[0x56]);
   }
-  if (unsignedPointer4[0x58] != 0) {
-    Mem_Free(unsignedPointer4[0x58]);
-    unsignedPointer4[0x58] = 0;
+  if (uPtr4[0x58] != 0) {
+    Mem_Free(uPtr4[0x58]);
+    uPtr4[0x58] = 0;
   }
-  if (unsignedPointer4[0x59] != 0) {
-    Mem_Free(unsignedPointer4[0x59]);
-    unsignedPointer4[0x59] = 0;
+  if (uPtr4[0x59] != 0) {
+    Mem_Free(uPtr4[0x59]);
+    uPtr4[0x59] = 0;
   }
-  if (unsignedPointer4[0x55] != 0) {
-    Mem_Free(unsignedPointer4[0x55]);
-    unsignedPointer4[0x55] = 0;
+  if (uPtr4[0x55] != 0) {
+    Mem_Free(uPtr4[0x55]);
+    uPtr4[0x55] = 0;
   }
-  if (unsignedPointer4[0x57] != 0) {
-    Unresolved_004AF776(unsignedPointer4[0x57],0x400e,0,0);
-    Unresolved_004AF770(unsignedPointer4[0x57]);
+  if (uPtr4[0x57] != 0) {
+    Unresolved_004AF776(uPtr4[0x57],0x400e,0,0);
+    Unresolved_004AF770(uPtr4[0x57]);
   }
-  if (unsignedPointer4[0x27] != 0) {
-    Unresolved_004AF76A(unsignedPointer4[0x27]);
+  if (uPtr4[0x27] != 0) {
+    Unresolved_004AF76A(uPtr4[0x27]);
   }
-  if (unsignedPointer4[0xb] != 0) {
-    Unresolved_004AF764(unsignedPointer4[0xb]);
+  if (uPtr4[0xb] != 0) {
+    Unresolved_004AF764(uPtr4[0xb]);
   }
-  for (integerValue2 = 0x454; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer4 = 0;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  for (iVal2 = 0x454; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr4 = 0;
+    uPtr4 = uPtr4 + 1;
   }
   return;
 }

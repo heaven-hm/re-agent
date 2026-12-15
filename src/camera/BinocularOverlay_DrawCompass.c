@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_DrawCompass
  * Module    : camera
- * Signature : void BinocularOverlay_DrawCompass(int32_t parameter1)
+ * Signature : void BinocularOverlay_DrawCompass(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,133 +15,133 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_DrawCompass(int32_t parameter1)
+void BinocularOverlay_DrawCompass(int32_t arg1)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  float *floatPointer7;
-  float *floatPointer8;
-  float localValue_c0;
-  float localValue_b0;
-  int32_t localValue_ac;
-  float localValue_a8;
-  float localValue_a4;
-  float localValue_a0;
-  float localValue_9c;
-  float localValue_98;
-  float localValue_94;
-  float localValue_90;
-  float localValue_8c;
-  float localValue_88;
-  uint32_t localValue_84;
-  uint32_t localValue_80;
-  uint32_t localValue_7c;
-  uint32_t localValue_78;
-  float *localValue_74;
-  uint8_t localValue_70 [4];
-  float localValue_6c [18];
-  float localValue_24 [9];
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
+  float *fPtr7;
+  float *fPtr8;
+  float local_c0;
+  float local_b0;
+  int32_t local_ac;
+  float local_a8;
+  float local_a4;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  float local_94;
+  float local_90;
+  float local_8c;
+  float local_88;
+  uint32_t local_84;
+  uint32_t local_80;
+  uint32_t local_7c;
+  uint32_t local_78;
+  float *local_74;
+  uint8_t local_70 [4];
+  float local_6c [18];
+  float local_24 [9];
 
-  integerValue4 = Display_GetMode();
-  integerValue4 = *(int32_t *)(integerValue4 + 4);
-  integerValue5 = Display_GetMode();
-  integerValue5 = *(int32_t *)(integerValue5 + 8);
-  Vec3_ToAngles(parameter1 + 0x7c,localValue_70,&localValue_b0);
-  localValue_a4 = (float)integerValue4 * 0.625;
-  localValue_a0 = (float)integerValue5 * 0.7916667;
-  localValue_9c = (float)integerValue4 * 0.28125;
-  integerValue4 = Text_GetHeight(*(uint32_t *)(parameter1 + 0x24));
-  localValue_98 = (float)integerValue4 + (float)integerValue4 + 26.0;
-  localValue_94 = localValue_9c * 0.5;
-  localValue_90 = localValue_98 * 0.5;
-  localValue_a8 = localValue_9c * 0.015625;
-  if (localValue_b0 < 0.0) {
-    localValue_b0 = localValue_b0 + 6.2831855;
+  iVal4 = Display_GetMode();
+  iVal4 = *(int32_t *)(iVal4 + 4);
+  iVal5 = Display_GetMode();
+  iVal5 = *(int32_t *)(iVal5 + 8);
+  Vec3_ToAngles(arg1 + 0x7c,local_70,&local_b0);
+  local_a4 = (float)iVal4 * 0.625;
+  local_a0 = (float)iVal5 * 0.7916667;
+  local_9c = (float)iVal4 * 0.28125;
+  iVal4 = Text_GetHeight(*(uint32_t *)(arg1 + 0x24));
+  local_98 = (float)iVal4 + (float)iVal4 + 26.0;
+  local_94 = local_9c * 0.5;
+  local_90 = local_98 * 0.5;
+  local_a8 = local_9c * 0.015625;
+  if (local_b0 < 0.0) {
+    local_b0 = local_b0 + 6.2831855;
   }
-  unsignedValue6 = 0;
-  localValue_c0 = localValue_9c * localValue_b0 * 0.15915494;
-  localValue_88 = localValue_90 + localValue_a0;
+  uVal6 = 0;
+  local_c0 = local_9c * local_b0 * 0.15915494;
+  local_88 = local_90 + local_a0;
   do {
-    integerValue4 = 0;
-    if ((unsignedValue6 & 0xf) == 0) {
-      floatValue1 = 12.0;
-      integerValue4 = *(int32_t *)(parameter1 + 0x24 + ((int32_t)unsignedValue6 >> 4) * 4);
+    iVal4 = 0;
+    if ((uVal6 & 0xf) == 0) {
+      fVal1 = 12.0;
+      iVal4 = *(int32_t *)(arg1 + 0x24 + ((int32_t)uVal6 >> 4) * 4);
     }
-    else if ((unsignedValue6 & 7) == 0) {
-      floatValue1 = 8.0;
+    else if ((uVal6 & 7) == 0) {
+      fVal1 = 8.0;
     }
     else {
-      floatValue1 = 4.0;
+      fVal1 = 4.0;
     }
-    floatValue2 = floatValue1 * 0.5 + localValue_90 + localValue_a0;
-    localValue_8c = localValue_c0 + localValue_a4;
-    floatValue1 = localValue_88 - floatValue1 * 0.5;
-    QVertex_DrawLine(localValue_8c,floatValue1,0x3f800000,localValue_8c,floatValue2,0x3f800000,0,0x42800000,0,0,0x42800000
+    fVal2 = fVal1 * 0.5 + local_90 + local_a0;
+    local_8c = local_c0 + local_a4;
+    fVal1 = local_88 - fVal1 * 0.5;
+    QVertex_DrawLine(local_8c,fVal1,0x3f800000,local_8c,fVal2,0x3f800000,0,0x42800000,0,0,0x42800000
                      ,0,0x3f800000,0,0);
-    if (integerValue4 != 0) {
-      localValue_ac = Text_GetWidth(integerValue4);
-      floatValue3 = (float)localValue_ac;
-      localValue_ac = Text_GetHeight(integerValue4);
-      floatValue3 = localValue_8c - floatValue3 * 0.5;
-      *(float *)(integerValue4 + 4) = floatValue3;
-      *(float *)(integerValue4 + 8) = (floatValue1 - (float)localValue_ac) - 2.0;
-      Text_DrawAlt(integerValue4);
-      *(float *)(integerValue4 + 4) = floatValue3;
-      *(float *)(integerValue4 + 8) = floatValue2 + 2.0;
-      Text_DrawAlt(integerValue4);
+    if (iVal4 != 0) {
+      local_ac = Text_GetWidth(iVal4);
+      fVal3 = (float)local_ac;
+      local_ac = Text_GetHeight(iVal4);
+      fVal3 = local_8c - fVal3 * 0.5;
+      *(float *)(iVal4 + 4) = fVal3;
+      *(float *)(iVal4 + 8) = (fVal1 - (float)local_ac) - 2.0;
+      Text_DrawAlt(iVal4);
+      *(float *)(iVal4 + 4) = fVal3;
+      *(float *)(iVal4 + 8) = fVal2 + 2.0;
+      Text_DrawAlt(iVal4);
     }
-    localValue_c0 = localValue_c0 + localValue_a8;
-    if (localValue_9c <= localValue_c0) {
-      localValue_c0 = localValue_c0 - localValue_9c;
+    local_c0 = local_c0 + local_a8;
+    if (local_9c <= local_c0) {
+      local_c0 = local_c0 - local_9c;
     }
-    unsignedValue6 = unsignedValue6 + 1;
-  } while ((int32_t)unsignedValue6 < 0x40);
-  floatValue1 = localValue_94 + localValue_a4;
-  localValue_74 = localValue_6c;
-  localValue_6c[5] = 1.0;
-  localValue_6c[1] = localValue_a0 + 4.0;
-  localValue_6c[6] = 0.0;
-  localValue_6c[7] = 64.0;
-  localValue_6c[8] = 0.0;
-  localValue_6c[3] = 0.0;
-  localValue_6c[4] = 0.0;
-  localValue_6c[2] = 1.0;
-  floatPointer7 = localValue_6c;
-  floatPointer8 = localValue_6c + 9;
-  for (integerValue4 = 9; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *floatPointer8 = *floatPointer7;
-    floatPointer7 = floatPointer7 + 1;
-    floatPointer8 = floatPointer8 + 1;
+    uVal6 = uVal6 + 1;
+  } while ((int32_t)uVal6 < 0x40);
+  fVal1 = local_94 + local_a4;
+  local_74 = local_6c;
+  local_6c[5] = 1.0;
+  local_6c[1] = local_a0 + 4.0;
+  local_6c[6] = 0.0;
+  local_6c[7] = 64.0;
+  local_6c[8] = 0.0;
+  local_6c[3] = 0.0;
+  local_6c[4] = 0.0;
+  local_6c[2] = 1.0;
+  fPtr7 = local_6c;
+  fPtr8 = local_6c + 9;
+  for (iVal4 = 9; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *fPtr8 = *fPtr7;
+    fPtr7 = fPtr7 + 1;
+    fPtr8 = fPtr8 + 1;
   }
-  floatPointer7 = localValue_6c;
-  floatPointer8 = localValue_24;
-  for (integerValue4 = 9; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *floatPointer8 = *floatPointer7;
-    floatPointer7 = floatPointer7 + 1;
-    floatPointer8 = floatPointer8 + 1;
+  fPtr7 = local_6c;
+  fPtr8 = local_24;
+  for (iVal4 = 9; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *fPtr8 = *fPtr7;
+    fPtr7 = fPtr7 + 1;
+    fPtr8 = fPtr8 + 1;
   }
-  localValue_a8 = floatValue1 - 4.0;
-  localValue_6c[10] = localValue_a0;
-  localValue_80 = 0x800000;
-  localValue_84 = 0;
-  localValue_7c = 0;
-  localValue_78 = 3;
+  local_a8 = fVal1 - 4.0;
+  local_6c[10] = local_a0;
+  local_80 = 0x800000;
+  local_84 = 0;
+  local_7c = 0;
+  local_78 = 3;
   globalData_00a84a50 = 0;
-  localValue_24[1] = localValue_a0;
-  localValue_6c[0] = floatValue1;
-  localValue_6c[9] = localValue_a8;
-  localValue_24[0] = floatValue1 + 4.0;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&localValue_84);
-  localValue_6c[10] = localValue_98 + localValue_a0;
-  localValue_6c[1] = localValue_6c[10] - 4.0;
-  localValue_6c[9] = localValue_a8;
-  localValue_6c[0] = floatValue1;
-  localValue_24[0] = floatValue1 + 4.0;
-  localValue_24[1] = localValue_6c[10];
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&localValue_84);
+  local_24[1] = local_a0;
+  local_6c[0] = fVal1;
+  local_6c[9] = local_a8;
+  local_24[0] = fVal1 + 4.0;
+  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_84);
+  local_6c[10] = local_98 + local_a0;
+  local_6c[1] = local_6c[10] - 4.0;
+  local_6c[9] = local_a8;
+  local_6c[0] = fVal1;
+  local_24[0] = fVal1 + 4.0;
+  local_24[1] = local_6c[10];
+  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_84);
   return;
 }

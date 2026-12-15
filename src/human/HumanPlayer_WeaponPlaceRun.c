@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponPlaceRun
  * Module    : human
- * Signature : void HumanPlayer_WeaponPlaceRun(int32_t parameter1,int32_t parameter2)
+ * Signature : void HumanPlayer_WeaponPlaceRun(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "human.h"
 
-void HumanPlayer_WeaponPlaceRun(int32_t parameter1,int32_t parameter2)
+void HumanPlayer_WeaponPlaceRun(int32_t arg1,int32_t arg2)
 {
-  CodePointer *codePointer1;
-  uint32_t unsignedValue2;
-  uint8_t stackArray_8 [4];
-  int32_t stackIntegerValue_4;
+  CodePointer *cPtr1;
+  uint32_t uVal2;
+  uint8_t stackArr_8 [4];
+  int32_t stackI_4;
 
-  if (*(char *)(parameter2 + 0x4d3) == '\0') {
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 1;
-    codePointer1 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 4);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer1;
-    (*codePointer1)(parameter1,parameter2);
+  if (*(char *)(arg2 + 0x4d3) == '\0') {
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 1;
+    cPtr1 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 4);
+    *(CodePointer **)(arg1 + 0x14) = cPtr1;
+    (*cPtr1)(arg1,arg2);
     return;
   }
-  HumanView_SetWeaponAngles(*(uint32_t *)(parameter2 + 0x4ec),0xbf1c61aa,0xbeb2b8c3);
-  unsignedValue2 = WeaponSlots_Get(parameter2 + 0x4c4,0);
-  Weapon_GetAmmo(unsignedValue2,stackArray_8);
-  if ((stackIntegerValue_4 == 0) && (globalData_0056e214 == '\0')) {
-    HumanPlayer_CycleWeapon(parameter2,1);
-    *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_WeaponLowerRun;
+  HumanView_SetWeaponAngles(*(uint32_t *)(arg2 + 0x4ec),0xbf1c61aa,0xbeb2b8c3);
+  uVal2 = WeaponSlots_Get(arg2 + 0x4c4,0);
+  Weapon_GetAmmo(uVal2,stackArr_8);
+  if ((stackI_4 == 0) && (globalData_0056e214 == '\0')) {
+    HumanPlayer_CycleWeapon(arg2,1);
+    *(CodePointer **)(arg1 + 0x14) = HumanPlayer_WeaponLowerRun;
     return;
   }
-  Weapon_UseAmmo(unsignedValue2,globalData_0056e214);
-  HumanView_SetWeaponTarget(*(uint32_t *)(parameter2 + 0x4ec),0,0,0x3d6e4bae,0x3d082b3f);
-  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_WeaponRecoverRun;
+  Weapon_UseAmmo(uVal2,globalData_0056e214);
+  HumanView_SetWeaponTarget(*(uint32_t *)(arg2 + 0x4ec),0,0,0x3d6e4bae,0x3d082b3f);
+  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_WeaponRecoverRun;
   return;
 }

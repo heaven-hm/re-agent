@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathNode_Create
  * Module    : anim
- * Signature : void SplinePathNode_Create(int32_t parameter1)
+ * Signature : void SplinePathNode_Create(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "anim.h"
 
-void SplinePathNode_Create(int32_t parameter1)
+void SplinePathNode_Create(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
+  int32_t iVal1;
+  uint32_t *uPtr2;
 
-  if (*(int16_t *)(*(int32_t *)(parameter1 + 0x14) + 0x1c) != globalData_0054ed4e) {
+  if (*(int16_t *)(*(int32_t *)(arg1 + 0x14) + 0x1c) != globalData_0054ed4e) {
     Warning_Show(string_Parent_must_be_of_type_SplinePat_0054ed78);
   }
-  *(uint32_t *)(parameter1 + 0x38) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x48) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x58) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x6c) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x20) = 0;
-  *(uint32_t *)(parameter1 + 0x28) = 0;
-  *(uint32_t *)(parameter1 + 0x30) = 0;
-  *(uint32_t *)(parameter1 + 0x78) = 0;
-  *(uint32_t *)(parameter1 + 0x80) = 0;
-  *(uint32_t *)(parameter1 + 0x88) = 0;
-  *(uint32_t *)(parameter1 + 0x3c) = 0;
-  *(uint32_t *)(parameter1 + 0x40) = 0;
-  *(uint32_t *)(parameter1 + 0x44) = 0;
-  *(uint32_t *)(parameter1 + 0x4c) = 0;
-  *(uint32_t *)(parameter1 + 0x50) = 0;
-  *(uint32_t *)(parameter1 + 0x54) = 0;
-  *(uint32_t *)(parameter1 + 0x5c) = 0;
-  *(uint32_t *)(parameter1 + 0x24) = 0;
-  *(uint32_t *)(parameter1 + 0x2c) = 0;
-  *(uint32_t *)(parameter1 + 0x34) = 0;
-  *(uint32_t *)(parameter1 + 0x60) = 0;
-  *(uint32_t *)(parameter1 + 100) = 0;
-  *(uint32_t *)(parameter1 + 0x68) = 0;
-  *(uint32_t *)(parameter1 + 0x70) = 0;
-  *(uint32_t *)(parameter1 + 0x7c) = 0;
-  *(uint32_t *)(parameter1 + 0x84) = 0;
-  *(uint32_t *)(parameter1 + 0x8c) = 0;
-  *(uint32_t *)(parameter1 + 0x98) = 0;
-  *(uint32_t *)(parameter1 + 0x90) = 0;
-  *(uint32_t *)(parameter1 + 0x94) = 0;
-  *(uint8_t *)(parameter1 + 0xc4) = 1;
-  unsignedPointer2 = (uint32_t *)(parameter1 + 0x9c);
-  for (integerValue1 = 10; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = 0;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  *(uint32_t *)(arg1 + 0x38) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x48) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x58) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x6c) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x20) = 0;
+  *(uint32_t *)(arg1 + 0x28) = 0;
+  *(uint32_t *)(arg1 + 0x30) = 0;
+  *(uint32_t *)(arg1 + 0x78) = 0;
+  *(uint32_t *)(arg1 + 0x80) = 0;
+  *(uint32_t *)(arg1 + 0x88) = 0;
+  *(uint32_t *)(arg1 + 0x3c) = 0;
+  *(uint32_t *)(arg1 + 0x40) = 0;
+  *(uint32_t *)(arg1 + 0x44) = 0;
+  *(uint32_t *)(arg1 + 0x4c) = 0;
+  *(uint32_t *)(arg1 + 0x50) = 0;
+  *(uint32_t *)(arg1 + 0x54) = 0;
+  *(uint32_t *)(arg1 + 0x5c) = 0;
+  *(uint32_t *)(arg1 + 0x24) = 0;
+  *(uint32_t *)(arg1 + 0x2c) = 0;
+  *(uint32_t *)(arg1 + 0x34) = 0;
+  *(uint32_t *)(arg1 + 0x60) = 0;
+  *(uint32_t *)(arg1 + 100) = 0;
+  *(uint32_t *)(arg1 + 0x68) = 0;
+  *(uint32_t *)(arg1 + 0x70) = 0;
+  *(uint32_t *)(arg1 + 0x7c) = 0;
+  *(uint32_t *)(arg1 + 0x84) = 0;
+  *(uint32_t *)(arg1 + 0x8c) = 0;
+  *(uint32_t *)(arg1 + 0x98) = 0;
+  *(uint32_t *)(arg1 + 0x90) = 0;
+  *(uint32_t *)(arg1 + 0x94) = 0;
+  *(uint8_t *)(arg1 + 0xc4) = 1;
+  uPtr2 = (uint32_t *)(arg1 + 0x9c);
+  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = 0;
+    uPtr2 = uPtr2 + 1;
   }
   return;
 }

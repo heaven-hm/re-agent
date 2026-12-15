@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathNode_UpdateMatrix
  * Module    : anim
- * Signature : void SplinePathNode_UpdateMatrix(float parameter1)
+ * Signature : void SplinePathNode_UpdateMatrix(float arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,132 +15,132 @@
  */
 #include "anim.h"
 
-void SplinePathNode_UpdateMatrix(float parameter1)
+void SplinePathNode_UpdateMatrix(float arg1)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  char characterValue3;
-  long double floatValue4;
-  long double floatValue5;
-  long double floatValue6;
-  long double floatValue7;
-  long double floatValue8;
-  long double floatValue9;
-  long double floatValue10;
-  float localValue_3c;
-  float localValue_30;
-  float localValue_2c;
-  float localValue_28;
-  float localValue_24;
-  float localValue_20;
-  float localValue_1c;
-  float localValue_14;
-  float localValue_10;
+  float fVal1;
+  int32_t iVal2;
+  char cVal3;
+  long double fVal4;
+  long double fVal5;
+  long double fVal6;
+  long double fVal7;
+  long double fVal8;
+  long double fVal9;
+  long double fVal10;
+  float local_3c;
+  float local_30;
+  float local_2c;
+  float local_28;
+  float local_24;
+  float local_20;
+  float local_1c;
+  float local_14;
+  float local_10;
 
-  integerValue2 = (int32_t)parameter1;
-  characterValue3 = Vec3d_IsZero((double *)((int32_t)parameter1 + 0x78));
-  if (characterValue3 != '\0') {
-    *(uint32_t *)((int32_t)parameter1 + 0x38) = 0x3f800000;
-    *(uint32_t *)((int32_t)parameter1 + 0x3c) = 0;
-    *(uint32_t *)((int32_t)parameter1 + 0x40) = 0;
-    *(uint32_t *)((int32_t)parameter1 + 0x44) = 0;
-    *(uint32_t *)((int32_t)parameter1 + 0x48) = 0x3f800000;
-    *(uint32_t *)((int32_t)parameter1 + 0x4c) = 0;
-    *(uint32_t *)((int32_t)parameter1 + 0x50) = 0;
-    *(uint32_t *)((int32_t)parameter1 + 0x54) = 0;
-    *(uint32_t *)((int32_t)parameter1 + 0x58) = 0x3f800000;
-    *(uint32_t *)((int32_t)parameter1 + 0x5c) = 0;
+  iVal2 = (int32_t)arg1;
+  cVal3 = Vec3d_IsZero((double *)((int32_t)arg1 + 0x78));
+  if (cVal3 != '\0') {
+    *(uint32_t *)((int32_t)arg1 + 0x38) = 0x3f800000;
+    *(uint32_t *)((int32_t)arg1 + 0x3c) = 0;
+    *(uint32_t *)((int32_t)arg1 + 0x40) = 0;
+    *(uint32_t *)((int32_t)arg1 + 0x44) = 0;
+    *(uint32_t *)((int32_t)arg1 + 0x48) = 0x3f800000;
+    *(uint32_t *)((int32_t)arg1 + 0x4c) = 0;
+    *(uint32_t *)((int32_t)arg1 + 0x50) = 0;
+    *(uint32_t *)((int32_t)arg1 + 0x54) = 0;
+    *(uint32_t *)((int32_t)arg1 + 0x58) = 0x3f800000;
+    *(uint32_t *)((int32_t)arg1 + 0x5c) = 0;
     return;
   }
-  floatValue4 = (long double)*(double *)((int32_t)parameter1 + 0x78);
-  floatValue5 = (long double)*(double *)((int32_t)parameter1 + 0x80);
-  localValue_14 = (float)*(double *)((int32_t)parameter1 + 0x80);
-  floatValue6 = (long double)*(double *)((int32_t)parameter1 + 0x88);
-  localValue_10 = (float)*(double *)((int32_t)parameter1 + 0x88);
-  localValue_24 = (float)(floatValue5 * (long double)*(float *)((int32_t)parameter1 + 0x58) -
-                    floatValue6 * (long double)*(float *)((int32_t)parameter1 + 0x4c));
-  localValue_20 = (float)-(floatValue4 * (long double)*(float *)((int32_t)parameter1 + 0x58) -
-                     floatValue6 * (long double)*(float *)((int32_t)parameter1 + 0x40));
-  localValue_1c = (float)(floatValue4 * (long double)*(float *)((int32_t)parameter1 + 0x4c) -
-                    floatValue5 * (long double)*(float *)((int32_t)parameter1 + 0x40));
-  if (((localValue_24 == 0.0) && (localValue_20 == 0.0)) && (localValue_1c == 0.0)) {
-    floatValue6 = (long double)localValue_14;
-    floatValue7 = (long double)localValue_10;
-    floatValue8 = (long double)0.0;
-    floatValue9 = (long double)0.0;
-    floatValue10 = floatValue9 + floatValue8 + floatValue4;
-    floatValue5 = floatValue10;
-    if (floatValue10 < (long double)0.0) {
-      floatValue5 = -floatValue10;
+  fVal4 = (long double)*(double *)((int32_t)arg1 + 0x78);
+  fVal5 = (long double)*(double *)((int32_t)arg1 + 0x80);
+  local_14 = (float)*(double *)((int32_t)arg1 + 0x80);
+  fVal6 = (long double)*(double *)((int32_t)arg1 + 0x88);
+  local_10 = (float)*(double *)((int32_t)arg1 + 0x88);
+  local_24 = (float)(fVal5 * (long double)*(float *)((int32_t)arg1 + 0x58) -
+                    fVal6 * (long double)*(float *)((int32_t)arg1 + 0x4c));
+  local_20 = (float)-(fVal4 * (long double)*(float *)((int32_t)arg1 + 0x58) -
+                     fVal6 * (long double)*(float *)((int32_t)arg1 + 0x40));
+  local_1c = (float)(fVal4 * (long double)*(float *)((int32_t)arg1 + 0x4c) -
+                    fVal5 * (long double)*(float *)((int32_t)arg1 + 0x40));
+  if (((local_24 == 0.0) && (local_20 == 0.0)) && (local_1c == 0.0)) {
+    fVal6 = (long double)local_14;
+    fVal7 = (long double)local_10;
+    fVal8 = (long double)0.0;
+    fVal9 = (long double)0.0;
+    fVal10 = fVal9 + fVal8 + fVal4;
+    fVal5 = fVal10;
+    if (fVal10 < (long double)0.0) {
+      fVal5 = -fVal10;
     }
-    parameter1 = (float)floatValue5;
-    floatValue5 = floatValue10;
-    if (floatValue10 < (long double)0.0) {
-      floatValue5 = -floatValue10;
+    arg1 = (float)fVal5;
+    fVal5 = fVal10;
+    if (fVal10 < (long double)0.0) {
+      fVal5 = -fVal10;
     }
-    localValue_3c = (float)floatValue5;
-    if (floatValue10 < (long double)0.0) {
-      floatValue10 = -floatValue10;
+    local_3c = (float)fVal5;
+    if (fVal10 < (long double)0.0) {
+      fVal10 = -fVal10;
     }
-    if (localValue_3c <= parameter1) {
-      if (floatValue10 <= (long double)localValue_3c) {
-        localValue_30 = (float)(floatValue8 - floatValue9);
-        localValue_2c = (float)-(floatValue7 - (long double)0.0);
-        localValue_28 = (float)(floatValue6 - (long double)0.0);
+    if (local_3c <= arg1) {
+      if (fVal10 <= (long double)local_3c) {
+        local_30 = (float)(fVal8 - fVal9);
+        local_2c = (float)-(fVal7 - (long double)0.0);
+        local_28 = (float)(fVal6 - (long double)0.0);
       }
       else {
-        localValue_30 = (float)(floatValue8 - floatValue9);
-        localValue_2c = (float)-(floatValue7 - (long double)0.0);
-        localValue_28 = (float)(floatValue6 - (long double)0.0);
+        local_30 = (float)(fVal8 - fVal9);
+        local_2c = (float)-(fVal7 - (long double)0.0);
+        local_28 = (float)(fVal6 - (long double)0.0);
       }
     }
-    else if (floatValue10 <= (long double)parameter1) {
-      localValue_30 = (float)(floatValue8 - floatValue9);
-      localValue_2c = (float)-(floatValue7 - (long double)0.0);
-      localValue_28 = (float)(floatValue6 - (long double)0.0);
+    else if (fVal10 <= (long double)arg1) {
+      local_30 = (float)(fVal8 - fVal9);
+      local_2c = (float)-(fVal7 - (long double)0.0);
+      local_28 = (float)(fVal6 - (long double)0.0);
     }
     else {
-      localValue_30 = (float)(floatValue8 - floatValue9);
-      localValue_2c = (float)-(floatValue7 - (long double)0.0);
-      localValue_28 = (float)(floatValue6 - (long double)0.0);
+      local_30 = (float)(fVal8 - fVal9);
+      local_2c = (float)-(fVal7 - (long double)0.0);
+      local_28 = (float)(fVal6 - (long double)0.0);
     }
-    localValue_24 = (float)(floatValue6 * (long double)localValue_28 - floatValue7 * (long double)localValue_2c);
-    localValue_20 = (float)-(floatValue4 * (long double)localValue_28 - floatValue7 * (long double)localValue_30);
-    localValue_1c = (float)(floatValue4 * (long double)localValue_2c - floatValue6 * (long double)localValue_30);
+    local_24 = (float)(fVal6 * (long double)local_28 - fVal7 * (long double)local_2c);
+    local_20 = (float)-(fVal4 * (long double)local_28 - fVal7 * (long double)local_30);
+    local_1c = (float)(fVal4 * (long double)local_2c - fVal6 * (long double)local_30);
   }
   else {
-    localValue_30 = (float)((long double)localValue_20 * floatValue6 - (long double)localValue_1c * floatValue5);
-    localValue_2c = (float)-((long double)localValue_24 * floatValue6 - (long double)localValue_1c * floatValue4);
-    localValue_28 = (float)((long double)localValue_24 * floatValue5 - (long double)localValue_20 * floatValue4);
+    local_30 = (float)((long double)local_20 * fVal6 - (long double)local_1c * fVal5);
+    local_2c = (float)-((long double)local_24 * fVal6 - (long double)local_1c * fVal4);
+    local_28 = (float)((long double)local_24 * fVal5 - (long double)local_20 * fVal4);
   }
-  if (((localValue_30 != 0.0) || (localValue_2c != 0.0)) || (localValue_28 != 0.0)) {
-    floatValue1 = 1.0 / SQRT(localValue_28 * localValue_28 + localValue_2c * localValue_2c + localValue_30 * localValue_30);
-    localValue_30 = localValue_30 * floatValue1;
-    localValue_2c = localValue_2c * floatValue1;
-    localValue_28 = localValue_28 * floatValue1;
+  if (((local_30 != 0.0) || (local_2c != 0.0)) || (local_28 != 0.0)) {
+    fVal1 = 1.0 / SQRT(local_28 * local_28 + local_2c * local_2c + local_30 * local_30);
+    local_30 = local_30 * fVal1;
+    local_2c = local_2c * fVal1;
+    local_28 = local_28 * fVal1;
   }
-  if (((localValue_24 != 0.0) || (localValue_20 != 0.0)) || (localValue_1c != 0.0)) {
-    floatValue1 = 1.0 / SQRT(localValue_1c * localValue_1c + localValue_20 * localValue_20 + localValue_24 * localValue_24);
-    localValue_24 = localValue_24 * floatValue1;
-    localValue_20 = localValue_20 * floatValue1;
-    localValue_1c = localValue_1c * floatValue1;
+  if (((local_24 != 0.0) || (local_20 != 0.0)) || (local_1c != 0.0)) {
+    fVal1 = 1.0 / SQRT(local_1c * local_1c + local_20 * local_20 + local_24 * local_24);
+    local_24 = local_24 * fVal1;
+    local_20 = local_20 * fVal1;
+    local_1c = local_1c * fVal1;
   }
-  if (((floatValue4 != (long double)0.0) || (localValue_14 != 0.0)) || (localValue_10 != 0.0)) {
-    floatValue5 = (long double)1.0 /
-            SQRT((long double)localValue_10 * (long double)localValue_10 +
-                 (long double)localValue_14 * (long double)localValue_14 + floatValue4 * floatValue4);
-    floatValue4 = floatValue4 * floatValue5;
-    localValue_14 = (float)((long double)localValue_14 * floatValue5);
-    localValue_10 = (float)((long double)localValue_10 * floatValue5);
+  if (((fVal4 != (long double)0.0) || (local_14 != 0.0)) || (local_10 != 0.0)) {
+    fVal5 = (long double)1.0 /
+            SQRT((long double)local_10 * (long double)local_10 +
+                 (long double)local_14 * (long double)local_14 + fVal4 * fVal4);
+    fVal4 = fVal4 * fVal5;
+    local_14 = (float)((long double)local_14 * fVal5);
+    local_10 = (float)((long double)local_10 * fVal5);
   }
-  *(float *)(integerValue2 + 0x38) = localValue_24;
-  *(float *)(integerValue2 + 0x44) = localValue_20;
-  *(float *)(integerValue2 + 0x50) = localValue_1c;
-  *(float *)(integerValue2 + 0x48) = localValue_14;
-  *(float *)(integerValue2 + 0x54) = localValue_10;
-  *(float *)(integerValue2 + 0x40) = localValue_30;
-  *(float *)(integerValue2 + 0x3c) = (float)floatValue4;
-  *(float *)(integerValue2 + 0x4c) = localValue_2c;
-  *(float *)(integerValue2 + 0x58) = localValue_28;
+  *(float *)(iVal2 + 0x38) = local_24;
+  *(float *)(iVal2 + 0x44) = local_20;
+  *(float *)(iVal2 + 0x50) = local_1c;
+  *(float *)(iVal2 + 0x48) = local_14;
+  *(float *)(iVal2 + 0x54) = local_10;
+  *(float *)(iVal2 + 0x40) = local_30;
+  *(float *)(iVal2 + 0x3c) = (float)fVal4;
+  *(float *)(iVal2 + 0x4c) = local_2c;
+  *(float *)(iVal2 + 0x58) = local_28;
   return;
 }

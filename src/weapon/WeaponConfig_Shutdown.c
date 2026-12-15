@@ -17,14 +17,15 @@
 
 void WeaponConfig_Shutdown(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
 
   ParamEnum_Free(&globalData_005691f0);
   ParamEnum_Free(&globalData_005690e0);
   QTaskList_Free(globalData_00569208);
   QTaskList_Free(_globalData_00569204);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005384c2) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005384c0) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005384c2) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005384c0) & 0xFFFFULL))));
   TaskEvent_Free(globalData_005690d8);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrainArea_Changed
  * Module    : discardterrainarea
- * Signature : void DiscardTerrainArea_Changed(int32_t parameter1)
+ * Signature : void DiscardTerrainArea_Changed(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,85 +15,85 @@
  */
 #include "discardterrainarea.h"
 
-void DiscardTerrainArea_Changed(int32_t parameter1)
+void DiscardTerrainArea_Changed(int32_t arg1)
 {
-  int32_t integerValue1;
-  char characterValue2;
-  double doubleValue3;
-  double doubleValue4;
-  double doubleValue5;
-  double doubleValue6;
-  double doubleValue7;
-  int32_t integerValue8;
-  uint32_t unsignedValue9;
-  int32_t integerValue10;
-  int32_t integerValue11;
-  int32_t integerValue12;
-  uint32_t *unsignedPointer13;
-  double *doublePointer14;
-  uint32_t stackUnsignedValue_50;
-  double stackDoubleValue_48;
-  double stackDoubleValue_40;
-  double stackDoubleValue_38;
-  double stackDoubleValue_30;
-  double stackDoubleValue_28;
-  double stackDoubleValue_20;
-  double stackDoubleValue_18;
-  double stackDoubleValue_10;
-  double stackDoubleValue_8;
+  int32_t iVal1;
+  char cVal2;
+  double dVal3;
+  double dVal4;
+  double dVal5;
+  double dVal6;
+  double dVal7;
+  int32_t iVal8;
+  uint32_t uVal9;
+  int32_t iVal10;
+  int32_t iVal11;
+  int32_t iVal12;
+  uint32_t *uPtr13;
+  double *dPtr14;
+  uint32_t stackU_50;
+  double stackD_48;
+  double stackD_40;
+  double stackD_38;
+  double stackD_30;
+  double stackD_28;
+  double stackD_20;
+  double stackD_18;
+  double stackD_10;
+  double stackD_8;
 
-  integerValue11 = 0x40000000 >> ((uint8_t)*(uint32_t *)(parameter1 + 0x68) & 0x1f);
-  unsignedPointer13 = (uint32_t *)(parameter1 + 0x20);
-  doublePointer14 = &stackDoubleValue_48;
-  for (integerValue8 = 6; integerValue8 != 0; integerValue8 = integerValue8 + -1) {
-    *(uint32_t *)doublePointer14 = *unsignedPointer13;
-    unsignedPointer13 = unsignedPointer13 + 1;
-    doublePointer14 = (double *)((int32_t)doublePointer14 + 4);
+  iVal11 = 0x40000000 >> ((uint8_t)*(uint32_t *)(arg1 + 0x68) & 0x1f);
+  uPtr13 = (uint32_t *)(arg1 + 0x20);
+  dPtr14 = &stackD_48;
+  for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
+    *(uint32_t *)dPtr14 = *uPtr13;
+    uPtr13 = uPtr13 + 1;
+    dPtr14 = (double *)((int32_t)dPtr14 + 4);
   }
-  integerValue12 = integerValue11 * 2;
-  unsignedValue9 = integerValue11 * -2;
-  stackUnsignedValue_50 = (uint32_t)(int64_t)ROUND((double)*(int32_t *)(globalData_00a44344 + 0xde0) + stackDoubleValue_48);
-  doubleValue7 = (double)(int32_t)(stackUnsignedValue_50 & unsignedValue9);
-  stackUnsignedValue_50 = (uint32_t)(int64_t)ROUND((double)*(int32_t *)(globalData_00a44344 + 0xde4) + stackDoubleValue_40);
-  doubleValue3 = (double)(int32_t)(stackUnsignedValue_50 & unsignedValue9);
-  stackUnsignedValue_50 = (uint32_t)(int64_t)ROUND((double)*(int32_t *)(globalData_00a44344 + 0xde8) + stackDoubleValue_38);
-  doubleValue4 = (double)(int32_t)(stackUnsignedValue_50 & unsignedValue9);
-  doubleValue6 = (double)integerValue12;
-  stackDoubleValue_18 = doubleValue6 + doubleValue7;
-  stackDoubleValue_10 = doubleValue6 + doubleValue3;
-  stackDoubleValue_8 = doubleValue6 + doubleValue4;
-  doubleValue5 = doubleValue6 * 0.5;
-  stackDoubleValue_48 = (doubleValue5 + doubleValue7) - (double)*(int32_t *)(globalData_00a44344 + 0xde0);
-  stackDoubleValue_40 = (doubleValue5 + doubleValue3) - (double)*(int32_t *)(globalData_00a44344 + 0xde4);
-  stackDoubleValue_38 = (doubleValue5 + doubleValue4) - (double)*(int32_t *)(globalData_00a44344 + 0xde8);
-  integerValue8 = *(int32_t *)(globalData_00a44344 + 0xde0);
-  stackDoubleValue_30 = doubleValue7 - (double)integerValue8;
-  integerValue11 = *(int32_t *)(globalData_00a44344 + 0xde4);
-  stackDoubleValue_28 = doubleValue3 - (double)integerValue11;
-  integerValue1 = *(int32_t *)(globalData_00a44344 + 0xde8);
-  characterValue2 = *(char *)(parameter1 + 0x70);
-  stackDoubleValue_20 = doubleValue4 - (double)integerValue1;
-  doublePointer14 = &stackDoubleValue_30;
-  unsignedPointer13 = (uint32_t *)(parameter1 + 0x38);
-  for (integerValue10 = 6; integerValue10 != 0; integerValue10 = integerValue10 + -1) {
-    *unsignedPointer13 = *(uint32_t *)doublePointer14;
-    doublePointer14 = (double *)((int32_t)doublePointer14 + 4);
-    unsignedPointer13 = unsignedPointer13 + 1;
+  iVal12 = iVal11 * 2;
+  uVal9 = iVal11 * -2;
+  stackU_50 = (uint32_t)(int64_t)ROUND((double)*(int32_t *)(globalData_00a44344 + 0xde0) + stackD_48);
+  dVal7 = (double)(int32_t)(stackU_50 & uVal9);
+  stackU_50 = (uint32_t)(int64_t)ROUND((double)*(int32_t *)(globalData_00a44344 + 0xde4) + stackD_40);
+  dVal3 = (double)(int32_t)(stackU_50 & uVal9);
+  stackU_50 = (uint32_t)(int64_t)ROUND((double)*(int32_t *)(globalData_00a44344 + 0xde8) + stackD_38);
+  dVal4 = (double)(int32_t)(stackU_50 & uVal9);
+  dVal6 = (double)iVal12;
+  stackD_18 = dVal6 + dVal7;
+  stackD_10 = dVal6 + dVal3;
+  stackD_8 = dVal6 + dVal4;
+  dVal5 = dVal6 * 0.5;
+  stackD_48 = (dVal5 + dVal7) - (double)*(int32_t *)(globalData_00a44344 + 0xde0);
+  stackD_40 = (dVal5 + dVal3) - (double)*(int32_t *)(globalData_00a44344 + 0xde4);
+  stackD_38 = (dVal5 + dVal4) - (double)*(int32_t *)(globalData_00a44344 + 0xde8);
+  iVal8 = *(int32_t *)(globalData_00a44344 + 0xde0);
+  stackD_30 = dVal7 - (double)iVal8;
+  iVal11 = *(int32_t *)(globalData_00a44344 + 0xde4);
+  stackD_28 = dVal3 - (double)iVal11;
+  iVal1 = *(int32_t *)(globalData_00a44344 + 0xde8);
+  cVal2 = *(char *)(arg1 + 0x70);
+  stackD_20 = dVal4 - (double)iVal1;
+  dPtr14 = &stackD_30;
+  uPtr13 = (uint32_t *)(arg1 + 0x38);
+  for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
+    *uPtr13 = *(uint32_t *)dPtr14;
+    dPtr14 = (double *)((int32_t)dPtr14 + 4);
+    uPtr13 = uPtr13 + 1;
   }
-  stackDoubleValue_18 = (doubleValue6 + doubleValue7) - (double)integerValue8;
-  stackDoubleValue_10 = (doubleValue6 + doubleValue3) - (double)integerValue11;
-  stackDoubleValue_8 = (doubleValue6 + doubleValue4) - (double)integerValue1;
-  doublePointer14 = &stackDoubleValue_18;
-  unsignedPointer13 = (uint32_t *)(parameter1 + 0x50);
-  for (integerValue8 = 6; integerValue8 != 0; integerValue8 = integerValue8 + -1) {
-    *unsignedPointer13 = *(uint32_t *)doublePointer14;
-    doublePointer14 = (double *)((int32_t)doublePointer14 + 4);
-    unsignedPointer13 = unsignedPointer13 + 1;
+  stackD_18 = (dVal6 + dVal7) - (double)iVal8;
+  stackD_10 = (dVal6 + dVal3) - (double)iVal11;
+  stackD_8 = (dVal6 + dVal4) - (double)iVal1;
+  dPtr14 = &stackD_18;
+  uPtr13 = (uint32_t *)(arg1 + 0x50);
+  for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
+    *uPtr13 = *(uint32_t *)dPtr14;
+    dPtr14 = (double *)((int32_t)dPtr14 + 4);
+    uPtr13 = uPtr13 + 1;
   }
-  if (characterValue2 != '\0') {
-    Task_DeleteChildren(parameter1);
-    DiscardTerrainArea_Fill(parameter1,*(uint32_t *)(parameter1 + 0x68),integerValue12,&stackDoubleValue_48);
-    *(uint8_t *)(parameter1 + 0x70) = 0;
+  if (cVal2 != '\0') {
+    Task_DeleteChildren(arg1);
+    DiscardTerrainArea_Fill(arg1,*(uint32_t *)(arg1 + 0x68),iVal12,&stackD_48);
+    *(uint8_t *)(arg1 + 0x70) = 0;
   }
   return;
 }

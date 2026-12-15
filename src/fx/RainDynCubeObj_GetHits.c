@@ -3,7 +3,7 @@
  *
  * Name      : RainDynCubeObj_GetHits
  * Module    : fx
- * Signature : void RainDynCubeObj_GetHits(int32_t parameter1,int32_t parameter2,int32_t *parameter3)
+ * Signature : void RainDynCubeObj_GetHits(int32_t arg1,int32_t arg2,int32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "fx.h"
 
-void RainDynCubeObj_GetHits(int32_t parameter1,int32_t parameter2,int32_t *parameter3)
+void RainDynCubeObj_GetHits(int32_t arg1,int32_t arg2,int32_t *arg3)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
+  int32_t iVal1;
+  int32_t *ptrVal2;
 
-  *parameter3 = 0;
-  pointerValue2 = &globalData_00a76ca4;
+  *arg3 = 0;
+  ptrVal2 = &globalData_00a76ca4;
   do {
-    integerValue1 = *pointerValue2;
-    if (integerValue1 != 0) {
-      *(int32_t *)(parameter1 + *parameter3 * 4) = integerValue1 + 0x2d18;
-      *(uint32_t *)(parameter2 + *parameter3 * 4) = *(uint32_t *)(integerValue1 + 0x4288);
-      *parameter3 = *parameter3 + 1;
+    iVal1 = *ptrVal2;
+    if (iVal1 != 0) {
+      *(int32_t *)(arg1 + *arg3 * 4) = iVal1 + 0x2d18;
+      *(uint32_t *)(arg2 + *arg3 * 4) = *(uint32_t *)(iVal1 + 0x4288);
+      *arg3 = *arg3 + 1;
     }
-    pointerValue2 = pointerValue2 + 1;
-  } while ((int32_t)pointerValue2 < 0xa76cc4);
+    ptrVal2 = ptrVal2 + 1;
+  } while ((int32_t)ptrVal2 < 0xa76cc4);
   return;
 }

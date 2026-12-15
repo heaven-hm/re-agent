@@ -3,7 +3,7 @@
  *
  * Name      : Human_DeactivateHandler
  * Module    : human
- * Signature : void Human_DeactivateHandler(int32_t parameter1,uint32_t parameter2)
+ * Signature : void Human_DeactivateHandler(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "human.h"
 
-void Human_DeactivateHandler(int32_t parameter1,uint32_t parameter2)
+void Human_DeactivateHandler(int32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
+  uint32_t uVal1;
+  uint32_t uVal2;
 
-  if (*(char *)(parameter1 + 0xcf6) != '\0') {
-    *(uint8_t *)(parameter1 + 0xcf6) = 0;
-    unsignedValue1 = World_GetEvent1();
-    unsignedValue2 = BoneDynCubeObj_GetType();
-    (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue1 & 0xff) * 0x180 + (unsignedValue2 & 0xffff)])(parameter1,parameter2);
+  if (*(char *)(arg1 + 0xcf6) != '\0') {
+    *(uint8_t *)(arg1 + 0xcf6) = 0;
+    uVal1 = World_GetEvent1();
+    uVal2 = BoneDynCubeObj_GetType();
+    (*(CodePointer *)(&globalData_00a96ae0)[(uVal1 & 0xff) * 0x180 + (uVal2 & 0xffff)])(arg1,arg2);
   }
   return;
 }

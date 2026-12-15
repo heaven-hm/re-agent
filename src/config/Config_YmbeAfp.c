@@ -17,26 +17,26 @@
 
 void Config_YmbeAfp(void)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  char characterValue3;
-  uint32_t localValue_4;
+  int32_t iVal1;
+  int32_t iVal2;
+  char cVal3;
+  uint32_t local_4;
 
-  localValue_4 = globalData_00536408;
-  characterValue3 = 'A';
+  local_4 = globalData_00536408;
+  cVal3 = 'A';
   do {
-    GetDriveTypeA((LPCSTR)&localValue_4);
-    integerValue1 = File_Open(string_ymbe_afp_00536328,&globalData_00536298);
-    if (integerValue1 != 0) {
-      Unresolved_004A52A4(integerValue1,0,0);
-      integerValue2 = Unresolved_004A528A(integerValue1);
-      Unresolved_004A5234(integerValue1);
-      if (integerValue2 == 0x40) {
+    GetDriveTypeA((LPCSTR)&local_4);
+    iVal1 = File_Open(string_ymbe_afp_00536328,&globalData_00536298);
+    if (iVal1 != 0) {
+      Unresolved_004A52A4(iVal1,0,0);
+      iVal2 = Unresolved_004A528A(iVal1);
+      Unresolved_004A5234(iVal1);
+      if (iVal2 == 0x40) {
         return;
       }
     }
-    characterValue3 = characterValue3 + '\x01';
-  } while (characterValue3 < '[');
+    cVal3 = cVal3 + '\x01';
+  } while (cVal3 < '[');
   Error_Show(string_IGI_CD_not_found_Please_insert_C_005363d8);
   do {
                     // WARNING: Do nothing block with infinite loop

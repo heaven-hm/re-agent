@@ -3,7 +3,7 @@
  *
  * Name      : Gun_DrawAmmoBar
  * Module    : weapon
- * Signature : void Gun_DrawAmmoBar(int32_t parameter1,float parameter2)
+ * Signature : void Gun_DrawAmmoBar(int32_t arg1,float arg2)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "weapon.h"
 
-void Gun_DrawAmmoBar(int32_t parameter1,float parameter2)
+void Gun_DrawAmmoBar(int32_t arg1,float arg2)
 {
-  uint32_t *unsignedPointer1;
-  float floatValue2;
-  float floatValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
-  uint32_t unsignedValue7;
-  int32_t integerValue8;
-  int32_t integerValue9;
-  uint32_t unsignedValue10;
-  uint8_t stackArray_10 [16];
+  uint32_t *uPtr1;
+  float fVal2;
+  float fVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  int32_t iVal6;
+  uint32_t uVal7;
+  int32_t iVal8;
+  int32_t iVal9;
+  uint32_t uVal10;
+  uint8_t stackArr_10 [16];
 
-  integerValue4 = parameter1;
-  unsignedValue10 = 0;
-  unsignedPointer1 = *(uint32_t **)(parameter1 + 300);
-  parameter1 = 0;
-  integerValue5 = Display_GetMode();
-  integerValue5 = *(int32_t *)(integerValue5 + 4);
-  integerValue6 = Display_GetMode();
-  integerValue6 = *(int32_t *)(integerValue6 + 8);
-  integerValue9 = *(int32_t *)(integerValue4 + 0x144);
-  integerValue8 = *(int32_t *)(integerValue4 + 0x14);
-  unsignedValue7 = AmmoList_GetEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue8 + 0x1c)] !=
+  iVal4 = arg1;
+  uVal10 = 0;
+  uPtr1 = *(uint32_t **)(arg1 + 300);
+  arg1 = 0;
+  iVal5 = Display_GetMode();
+  iVal5 = *(int32_t *)(iVal5 + 4);
+  iVal6 = Display_GetMode();
+  iVal6 = *(int32_t *)(iVal6 + 8);
+  iVal9 = *(int32_t *)(iVal4 + 0x144);
+  iVal8 = *(int32_t *)(iVal4 + 0x14);
+  uVal7 = AmmoList_GetEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal8 + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue8 + 0x1c)])
-              (integerValue8,&parameter1);
+    (*(CodePointer *)(&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal8 + 0x1c)])
+              (iVal8,&arg1);
   }
-  integerValue8 = AmmoList_Find(parameter1,*unsignedPointer1);
-  if (integerValue8 != 0) {
-    unsignedValue10 = *(uint32_t *)(integerValue8 + 4);
+  iVal8 = AmmoList_Find(arg1,*uPtr1);
+  if (iVal8 != 0) {
+    uVal10 = *(uint32_t *)(iVal8 + 4);
   }
-  integerValue9 = *(int32_t *)(integerValue4 + 0x19c) + (6 - integerValue9) * 10;
-  if (integerValue9 < 0) {
-    integerValue9 = 0;
+  iVal9 = *(int32_t *)(iVal4 + 0x19c) + (6 - iVal9) * 10;
+  if (iVal9 < 0) {
+    iVal9 = 0;
   }
-  Game_DataSymbolLoad(stackArray_10,&globalData_00540464,unsignedValue10);
-  integerValue4 = (int32_t)parameter2;
-  Text_SetString(*(uint32_t *)((int32_t)parameter2 + 0x4e0),stackArray_10);
-  integerValue8 = integerValue4 + 0x104;
-  parameter2 = (float)integerValue5 * 0.984375 - 4.0;
-  floatValue2 = parameter2 - 8.0;
-  floatValue3 = (float)integerValue6 * 0.8958333 + 4.0;
-  integerValue5 = Sprite_Width(integerValue8);
-  integerValue6 = Text_GetWidth(*(uint32_t *)(integerValue4 + 0x4e0));
-  floatValue2 = (floatValue2 - (float)integerValue5) - (float)integerValue6;
-  integerValue5 = Sprite_Width(integerValue8);
-  integerValue6 = Sprite_Height(integerValue8);
-  QVertex_DrawQuadEx(integerValue8,floatValue2,floatValue3,floatValue2,(float)integerValue6 + floatValue3,(float)integerValue5 + floatValue2,floatValue3,
-                      (float)integerValue5 + floatValue2,(float)integerValue6 + floatValue3,0x43000000,0x43000000,0x43000000,0,0
-                      ,integerValue9,0,0);
-  floatValue2 = parameter2;
-  parameter2 = (float)Text_GetWidth(*(uint32_t *)(integerValue4 + 0x4e0));
-  *(float *)(*(int32_t *)(integerValue4 + 0x4e0) + 4) = floatValue2 - (float)(int32_t)parameter2;
-  *(float *)(*(int32_t *)(integerValue4 + 0x4e0) + 8) = floatValue3;
-  Text_DrawAlt(*(uint32_t *)(integerValue4 + 0x4e0));
+  Game_DataSymbolLoad(stackArr_10,&globalData_00540464,uVal10);
+  iVal4 = (int32_t)arg2;
+  Text_SetString(*(uint32_t *)((int32_t)arg2 + 0x4e0),stackArr_10);
+  iVal8 = iVal4 + 0x104;
+  arg2 = (float)iVal5 * 0.984375 - 4.0;
+  fVal2 = arg2 - 8.0;
+  fVal3 = (float)iVal6 * 0.8958333 + 4.0;
+  iVal5 = Sprite_Width(iVal8);
+  iVal6 = Text_GetWidth(*(uint32_t *)(iVal4 + 0x4e0));
+  fVal2 = (fVal2 - (float)iVal5) - (float)iVal6;
+  iVal5 = Sprite_Width(iVal8);
+  iVal6 = Sprite_Height(iVal8);
+  QVertex_DrawQuadEx(iVal8,fVal2,fVal3,fVal2,(float)iVal6 + fVal3,(float)iVal5 + fVal2,fVal3,
+                      (float)iVal5 + fVal2,(float)iVal6 + fVal3,0x43000000,0x43000000,0x43000000,0,0
+                      ,iVal9,0,0);
+  fVal2 = arg2;
+  arg2 = (float)Text_GetWidth(*(uint32_t *)(iVal4 + 0x4e0));
+  *(float *)(*(int32_t *)(iVal4 + 0x4e0) + 4) = fVal2 - (float)(int32_t)arg2;
+  *(float *)(*(int32_t *)(iVal4 + 0x4e0) + 8) = fVal3;
+  Text_DrawAlt(*(uint32_t *)(iVal4 + 0x4e0));
   return;
 }

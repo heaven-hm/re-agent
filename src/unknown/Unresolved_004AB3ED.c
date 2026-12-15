@@ -17,32 +17,32 @@
 
 uint32_t * Unresolved_004AB3ED(void)
 {
-  uint32_t *unsignedPointer1;
-  LPVOID pointerValue2;
+  uint32_t *uPtr1;
+  LPVOID ptrVal2;
 
   if (globalData_00c321f4 == globalData_00c321e4) {
-    pointerValue2 = HeapReAlloc(globalData_00c32428,0,globalData_00c321f8,(globalData_00c321e4 * 5 + 0x50) * 4);
-    if (pointerValue2 == (LPVOID)0x0) {
+    ptrVal2 = HeapReAlloc(globalData_00c32428,0,globalData_00c321f8,(globalData_00c321e4 * 5 + 0x50) * 4);
+    if (ptrVal2 == (LPVOID)0x0) {
       return (uint32_t *)0x0;
     }
     globalData_00c321e4 = globalData_00c321e4 + 0x10;
-    globalData_00c321f8 = pointerValue2;
+    globalData_00c321f8 = ptrVal2;
   }
-  unsignedPointer1 = (uint32_t *)((int32_t)globalData_00c321f8 + globalData_00c321f4 * 0x14);
-  pointerValue2 = HeapAlloc(globalData_00c32428,8,0x41c4);
-  unsignedPointer1[4] = pointerValue2;
-  if (pointerValue2 != (LPVOID)0x0) {
-    pointerValue2 = VirtualAlloc((LPVOID)0x0,0x100000,0x2000,4);
-    unsignedPointer1[3] = pointerValue2;
-    if (pointerValue2 != (LPVOID)0x0) {
-      unsignedPointer1[2] = 0xffffffff;
-      *unsignedPointer1 = 0;
-      unsignedPointer1[1] = 0;
+  uPtr1 = (uint32_t *)((int32_t)globalData_00c321f8 + globalData_00c321f4 * 0x14);
+  ptrVal2 = HeapAlloc(globalData_00c32428,8,0x41c4);
+  uPtr1[4] = ptrVal2;
+  if (ptrVal2 != (LPVOID)0x0) {
+    ptrVal2 = VirtualAlloc((LPVOID)0x0,0x100000,0x2000,4);
+    uPtr1[3] = ptrVal2;
+    if (ptrVal2 != (LPVOID)0x0) {
+      uPtr1[2] = 0xffffffff;
+      *uPtr1 = 0;
+      uPtr1[1] = 0;
       globalData_00c321f4 = globalData_00c321f4 + 1;
-      *(uint32_t *)unsignedPointer1[4] = 0xffffffff;
-      return unsignedPointer1;
+      *(uint32_t *)uPtr1[4] = 0xffffffff;
+      return uPtr1;
     }
-    HeapFree(globalData_00c32428,0,(LPVOID)unsignedPointer1[4]);
+    HeapFree(globalData_00c32428,0,(LPVOID)uPtr1[4]);
   }
   return (uint32_t *)0x0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Missile_EmitSmoke
  * Module    : vehicle
- * Signature : void Missile_EmitSmoke(int32_t parameter1)
+ * Signature : void Missile_EmitSmoke(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,115 +15,115 @@
  */
 #include "vehicle.h"
 
-void Missile_EmitSmoke(int32_t parameter1)
+void Missile_EmitSmoke(int32_t arg1)
 {
-  float floatValue1;
-  float floatValue2;
-  int16_t shortValue3;
-  float floatValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  int32_t integerValue7;
-  uint32_t *unsignedPointer8;
-  double *doublePointer9;
-  long double floatValue10;
-  long double floatValue11;
-  int32_t localValue_50;
-  uint64_t localValue_48;
-  float localValue_40;
-  double localValue_3c;
-  double localValue_34;
-  double localValue_2c;
-  uint32_t localValue_24;
-  uint32_t localValue_20;
-  uint32_t localValue_1c;
-  double localValue_18;
-  double localValue_10;
-  double localValue_8;
+  float fVal1;
+  float fVal2;
+  int16_t sVal3;
+  float fVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
+  int32_t iVal7;
+  uint32_t *uPtr8;
+  double *dPtr9;
+  long double fVal10;
+  long double fVal11;
+  int32_t local_50;
+  uint64_t local_48;
+  float local_40;
+  double local_3c;
+  double local_34;
+  double local_2c;
+  uint32_t local_24;
+  uint32_t local_20;
+  uint32_t local_1c;
+  double local_18;
+  double local_10;
+  double local_8;
 
-  integerValue5 = parameter1;
-  integerValue7 = *(int32_t *)(parameter1 + 0x878) + 1;
-  localValue_50 = (int32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x880));
-  *(int32_t *)(parameter1 + 0x878) = integerValue7;
-  if (localValue_50 <= integerValue7) {
-    floatValue10 = (long double)Random_Float(&globalData_0057bc88);
-    floatValue4 = *(float *)(parameter1 + 0xf8);
-    shortValue3 = *(int16_t *)(*(int32_t *)(*(int32_t *)(**(int32_t **)(parameter1 + 0x6c) + 0xc) + 0xc) + 0x7c);
-    *(uint32_t *)(parameter1 + 0x878) = 0;
-    if (shortValue3 == 0) {
-      unsignedPointer8 = (uint32_t *)(parameter1 + 0x20);
-      doublePointer9 = &localValue_18;
-      for (integerValue7 = 6; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-        *(uint32_t *)doublePointer9 = *unsignedPointer8;
-        unsignedPointer8 = unsignedPointer8 + 1;
-        doublePointer9 = (double *)((int32_t)doublePointer9 + 4);
+  iVal5 = arg1;
+  iVal7 = *(int32_t *)(arg1 + 0x878) + 1;
+  local_50 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x880));
+  *(int32_t *)(arg1 + 0x878) = iVal7;
+  if (local_50 <= iVal7) {
+    fVal10 = (long double)Random_Float(&globalData_0057bc88);
+    fVal4 = *(float *)(arg1 + 0xf8);
+    sVal3 = *(int16_t *)(*(int32_t *)(*(int32_t *)(**(int32_t **)(arg1 + 0x6c) + 0xc) + 0xc) + 0x7c);
+    *(uint32_t *)(arg1 + 0x878) = 0;
+    if (sVal3 == 0) {
+      uPtr8 = (uint32_t *)(arg1 + 0x20);
+      dPtr9 = &local_18;
+      for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
+        *(uint32_t *)dPtr9 = *uPtr8;
+        uPtr8 = uPtr8 + 1;
+        dPtr9 = (double *)((int32_t)dPtr9 + 4);
       }
     }
     else {
-      if (shortValue3 == 1) {
-        Model_GetLocalPoint(&localValue_48,parameter1,0);
-        floatValue11 = -(long double)igi_subpiece32((const void *)&(localValue_48), 4);
-        floatValue1 = *(float *)(parameter1 + 0x78);
-        floatValue2 = *(float *)(parameter1 + 0x70);
-        unsignedPointer8 = (uint32_t *)(parameter1 + 0x20);
-        doublePointer9 = &localValue_18;
-        for (integerValue7 = 6; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-          *(uint32_t *)doublePointer9 = *unsignedPointer8;
-          unsignedPointer8 = unsignedPointer8 + 1;
-          doublePointer9 = (double *)((int32_t)doublePointer9 + 4);
+      if (sVal3 == 1) {
+        Model_GetLocalPoint(&local_48,arg1,0);
+        fVal11 = -(long double)igi_subpiece32((const void *)&(local_48), 4);
+        fVal1 = *(float *)(arg1 + 0x78);
+        fVal2 = *(float *)(arg1 + 0x70);
+        uPtr8 = (uint32_t *)(arg1 + 0x20);
+        dPtr9 = &local_18;
+        for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
+          *(uint32_t *)dPtr9 = *uPtr8;
+          uPtr8 = uPtr8 + 1;
+          dPtr9 = (double *)((int32_t)dPtr9 + 4);
         }
-        localValue_18 = (double)((float)(floatValue11 * (long double)*(float *)(parameter1 + 0x74) +
-                                   (long double)(float)localValue_48 * (long double)floatValue2 +
-                                   (long double)localValue_40 * (long double)floatValue1) + (float)localValue_18);
-        localValue_10 = (double)((float)(floatValue11 * (long double)*(float *)(parameter1 + 0x80) +
-                                   (long double)(float)localValue_48 * (long double)*(float *)(parameter1 + 0x7c) +
-                                   (long double)localValue_40 * (long double)*(float *)(parameter1 + 0x84)) +
-                           (float)localValue_10);
-        floatValue11 = floatValue11 * (long double)*(float *)(parameter1 + 0x8c) +
-                 (long double)(float)localValue_48 * (long double)*(float *)(parameter1 + 0x88) +
-                 (long double)localValue_40 * (long double)*(float *)(parameter1 + 0x90) + (long double)localValue_8;
+        local_18 = (double)((float)(fVal11 * (long double)*(float *)(arg1 + 0x74) +
+                                   (long double)(float)local_48 * (long double)fVal2 +
+                                   (long double)local_40 * (long double)fVal1) + (float)local_18);
+        local_10 = (double)((float)(fVal11 * (long double)*(float *)(arg1 + 0x80) +
+                                   (long double)(float)local_48 * (long double)*(float *)(arg1 + 0x7c) +
+                                   (long double)local_40 * (long double)*(float *)(arg1 + 0x84)) +
+                           (float)local_10);
+        fVal11 = fVal11 * (long double)*(float *)(arg1 + 0x8c) +
+                 (long double)(float)local_48 * (long double)*(float *)(arg1 + 0x88) +
+                 (long double)local_40 * (long double)*(float *)(arg1 + 0x90) + (long double)local_8;
       }
       else {
-        Model_GetPoint(&localValue_18,parameter1,1);
-        localValue_18 = localValue_18 + *(double *)(parameter1 + 0x20);
-        localValue_10 = localValue_10 + *(double *)(parameter1 + 0x28);
-        floatValue11 = (long double)localValue_8 + (long double)*(double *)(parameter1 + 0x30);
+        Model_GetPoint(&local_18,arg1,1);
+        local_18 = local_18 + *(double *)(arg1 + 0x20);
+        local_10 = local_10 + *(double *)(arg1 + 0x28);
+        fVal11 = (long double)local_8 + (long double)*(double *)(arg1 + 0x30);
       }
-      localValue_8 = (double)floatValue11;
+      local_8 = (double)fVal11;
     }
-    localValue_24 = *(uint32_t *)(parameter1 + 0x114);
-    localValue_20 = *(uint32_t *)(parameter1 + 0x118);
-    localValue_1c = *(uint32_t *)(parameter1 + 0x11c);
-    localValue_48 = (int64_t)ROUND(floatValue4 / *(float *)(parameter1 + 0x884));
-    parameter1 = (int32_t)(float)localValue_48;
-    if ((int32_t)(float)localValue_48 < 2) {
-      parameter1 = 1;
+    local_24 = *(uint32_t *)(arg1 + 0x114);
+    local_20 = *(uint32_t *)(arg1 + 0x118);
+    local_1c = *(uint32_t *)(arg1 + 0x11c);
+    local_48 = (int64_t)ROUND(fVal4 / *(float *)(arg1 + 0x884));
+    arg1 = (int32_t)(float)local_48;
+    if ((int32_t)(float)local_48 < 2) {
+      arg1 = 1;
     }
-    floatValue4 = 1.0 / (float)parameter1;
-    localValue_3c = (double)(floatValue4 * *(float *)(integerValue5 + 0x108));
-    localValue_34 = (double)(floatValue4 * *(float *)(integerValue5 + 0x10c));
-    localValue_2c = (double)(floatValue4 * *(float *)(integerValue5 + 0x110));
-    if (0 < parameter1) {
+    fVal4 = 1.0 / (float)arg1;
+    local_3c = (double)(fVal4 * *(float *)(iVal5 + 0x108));
+    local_34 = (double)(fVal4 * *(float *)(iVal5 + 0x10c));
+    local_2c = (double)(fVal4 * *(float *)(iVal5 + 0x110));
+    if (0 < arg1) {
       do {
         Random_Float(&globalData_0057bc88);
         Random_Float(&globalData_0057bc88);
         Random_Float(&globalData_0057bc88);
-        localValue_48 = (int64_t)ROUND(*(float *)(integerValue5 + 0x88c) * 3.0);
-        unsignedValue6 = (float)localValue_48;
-        floatValue11 = (long double)Random_Float(&globalData_0057bc88);
-        localValue_48 = (int64_t)
-                   ROUND((floatValue11 * (long double)0.3 + (long double)0.6) * (long double)*(float *)(integerValue5 + 0x88c)
+        local_48 = (int64_t)ROUND(*(float *)(iVal5 + 0x88c) * 3.0);
+        uVal6 = (float)local_48;
+        fVal11 = (long double)Random_Float(&globalData_0057bc88);
+        local_48 = (int64_t)
+                   ROUND((fVal11 * (long double)0.3 + (long double)0.6) * (long double)*(float *)(iVal5 + 0x88c)
                          * (long double)30.0);
-        floatValue11 = (long double)Random_Float(&globalData_0057bc88,0x3f800000,unsignedValue6,(float)localValue_48);
-        floatValue11 = (long double)Random_Float(&globalData_0057bc88,(float)(floatValue11 * (long double)6.2831855));
-        Particle2D_Add(*(uint32_t *)(integerValue5 + 0x868),&localValue_18,&localValue_24,
-                       (float)(floatValue10 * (long double)0.3 + (long double)0.15),
-                       (float)(((long double)0.5 - floatValue11) * (long double)0.037699115));
-        localValue_18 = localValue_3c + localValue_18;
-        parameter1 = parameter1 + -1;
-        localValue_10 = localValue_34 + localValue_10;
-        localValue_8 = localValue_2c + localValue_8;
-      } while (parameter1 != 0);
+        fVal11 = (long double)Random_Float(&globalData_0057bc88,0x3f800000,uVal6,(float)local_48);
+        fVal11 = (long double)Random_Float(&globalData_0057bc88,(float)(fVal11 * (long double)6.2831855));
+        Particle2D_Add(*(uint32_t *)(iVal5 + 0x868),&local_18,&local_24,
+                       (float)(fVal10 * (long double)0.3 + (long double)0.15),
+                       (float)(((long double)0.5 - fVal11) * (long double)0.037699115));
+        local_18 = local_3c + local_18;
+        arg1 = arg1 + -1;
+        local_10 = local_34 + local_10;
+        local_8 = local_2c + local_8;
+      } while (arg1 != 0);
     }
   }
   return;

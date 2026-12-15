@@ -17,15 +17,15 @@
 
 void Mouse_GetCaps(void)
 {
-  int32_t integerValue1;
-  uint32_t localValue_2c [2];
-  uint8_t stackUnsignedValue_24;
+  int32_t iVal1;
+  uint32_t local_2c [2];
+  uint8_t stackU_24;
 
-  localValue_2c[0] = 0x2c;
-  integerValue1 = (**(CodePointer **)(*globalData_005c8e1c + 0xc))(globalData_005c8e1c,localValue_2c);
-  if (integerValue1 == 0) {
+  local_2c[0] = 0x2c;
+  iVal1 = (**(CodePointer **)(*globalData_005c8e1c + 0xc))(globalData_005c8e1c,local_2c);
+  if (iVal1 == 0) {
     globalData_00c28f80 = 1;
-    globalData_00c28f81 = stackUnsignedValue_24;
+    globalData_00c28f81 = stackU_24;
     return;
   }
   Error_Show(string_Could_not_get_mouse_caps_00542150);

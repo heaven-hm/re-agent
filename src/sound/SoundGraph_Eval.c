@@ -3,7 +3,7 @@
  *
  * Name      : SoundGraph_Eval
  * Module    : sound
- * Signature : void SoundGraph_Eval(float *parameter1,float *parameter2,float parameter3)
+ * Signature : void SoundGraph_Eval(float *arg1,float *arg2,float arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "sound.h"
 
-void SoundGraph_Eval(float *parameter1,float *parameter2,float parameter3)
+void SoundGraph_Eval(float *arg1,float *arg2,float arg3)
 {
-  int32_t integerValue1;
-  float floatValue2;
-  int32_t localValue_8;
+  int32_t iVal1;
+  float fVal2;
+  int32_t local_8;
 
-  if (1.0 <= parameter3) {
-    *parameter1 = parameter2[10];
+  if (1.0 <= arg3) {
+    *arg1 = arg2[10];
     return;
   }
-  if (parameter3 <= 0.0) {
-    *parameter1 = *parameter2;
+  if (arg3 <= 0.0) {
+    *arg1 = *arg2;
     return;
   }
-  localValue_8 = (int32_t)(int64_t)ROUND(parameter3 * 10.0);
-  integerValue1 = localValue_8 + 1;
-  floatValue2 = (float)localValue_8 * 0.1;
-  if (floatValue2 == parameter3) {
-    *parameter1 = parameter2[localValue_8];
+  local_8 = (int32_t)(int64_t)ROUND(arg3 * 10.0);
+  iVal1 = local_8 + 1;
+  fVal2 = (float)local_8 * 0.1;
+  if (fVal2 == arg3) {
+    *arg1 = arg2[local_8];
     return;
   }
-  if ((float)integerValue1 * 0.1 == parameter3) {
-    *parameter1 = parameter2[integerValue1];
+  if ((float)iVal1 * 0.1 == arg3) {
+    *arg1 = arg2[iVal1];
     return;
   }
-  *parameter1 = (parameter3 - floatValue2) *
-             ((parameter2[integerValue1] - parameter2[localValue_8]) / ((float)integerValue1 * 0.1 - floatValue2)) + parameter2[localValue_8]
+  *arg1 = (arg3 - fVal2) *
+             ((arg2[iVal1] - arg2[local_8]) / ((float)iVal1 * 0.1 - fVal2)) + arg2[local_8]
   ;
   return;
 }

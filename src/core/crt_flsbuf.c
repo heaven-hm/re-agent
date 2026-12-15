@@ -3,7 +3,7 @@
  *
  * Name      : crt_flsbuf
  * Module    : core
- * Signature : uint32_t crt_flsbuf(uint32_t parameter1,int32_t *parameter2)
+ * Signature : uint32_t crt_flsbuf(uint32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,67 +15,67 @@
  */
 #include "core.h"
 
-uint32_t crt_flsbuf(uint32_t parameter1,int32_t *parameter2)
+uint32_t crt_flsbuf(uint32_t arg1,int32_t *arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t *pointerValue4;
-  int32_t integerValue5;
-  uint8_t *unsignedPointer6;
+  uint32_t uVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t *ptrVal4;
+  int32_t iVal5;
+  uint8_t *uPtr6;
 
-  pointerValue4 = parameter2;
-  unsignedValue1 = parameter2[3];
-  unsignedValue2 = parameter2[4];
-  if (((unsignedValue1 & 0x82) == 0) || ((unsignedValue1 & 0x40) != 0)) {
+  ptrVal4 = arg2;
+  uVal1 = arg2[3];
+  uVal2 = arg2[4];
+  if (((uVal1 & 0x82) == 0) || ((uVal1 & 0x40) != 0)) {
 label_004a7714:
-    parameter2[3] = unsignedValue1 | 0x20;
+    arg2[3] = uVal1 | 0x20;
   }
   else {
-    if ((unsignedValue1 & 1) != 0) {
-      parameter2[1] = 0;
-      if ((unsignedValue1 & 0x10) == 0) goto label_004a7714;
-      *parameter2 = parameter2[2];
-      parameter2[3] = unsignedValue1 & 0xfffffffe;
+    if ((uVal1 & 1) != 0) {
+      arg2[1] = 0;
+      if ((uVal1 & 0x10) == 0) goto label_004a7714;
+      *arg2 = arg2[2];
+      arg2[3] = uVal1 & 0xfffffffe;
     }
-    unsignedValue1 = parameter2[3];
-    parameter2[1] = 0;
-    parameter2 = (int32_t *)0x0;
-    pointerValue4[3] = unsignedValue1 & 0xffffffef | 2;
-    if (((unsignedValue1 & 0x10c) == 0) &&
-       (((pointerValue4 != (int32_t *)&globalData_00546860 && (pointerValue4 != (int32_t *)&globalData_00546880)) ||
-        (integerValue5 = Unresolved_004AD0AE(unsignedValue2), integerValue5 == 0)))) {
-      Unresolved_004AC323(pointerValue4);
+    uVal1 = arg2[3];
+    arg2[1] = 0;
+    arg2 = (int32_t *)0x0;
+    ptrVal4[3] = uVal1 & 0xffffffef | 2;
+    if (((uVal1 & 0x10c) == 0) &&
+       (((ptrVal4 != (int32_t *)&globalData_00546860 && (ptrVal4 != (int32_t *)&globalData_00546880)) ||
+        (iVal5 = Unresolved_004AD0AE(uVal2), iVal5 == 0)))) {
+      Unresolved_004AC323(ptrVal4);
     }
-    if ((*(uint16_t *)(pointerValue4 + 3) & 0x108) == 0) {
-      integerValue5 = 1;
-      parameter2 = (int32_t *)Unresolved_004ABEC7(unsignedValue2,&parameter1,1);
+    if ((*(uint16_t *)(ptrVal4 + 3) & 0x108) == 0) {
+      iVal5 = 1;
+      arg2 = (int32_t *)Unresolved_004ABEC7(uVal2,&arg1,1);
     }
     else {
-      integerValue3 = pointerValue4[2];
-      integerValue5 = *pointerValue4 - integerValue3;
-      *pointerValue4 = integerValue3 + 1;
-      pointerValue4[1] = pointerValue4[6] + -1;
-      if (integerValue5 < 1) {
-        if (unsignedValue2 == 0xffffffff) {
-          unsignedPointer6 = &globalData_00543fb0;
+      iVal3 = ptrVal4[2];
+      iVal5 = *ptrVal4 - iVal3;
+      *ptrVal4 = iVal3 + 1;
+      ptrVal4[1] = ptrVal4[6] + -1;
+      if (iVal5 < 1) {
+        if (uVal2 == 0xffffffff) {
+          uPtr6 = &globalData_00543fb0;
         }
         else {
-          unsignedPointer6 = (uint8_t *)((&globalData_00c32440)[(int32_t)unsignedValue2 >> 5] + (unsignedValue2 & 0x1f) * 8);
+          uPtr6 = (uint8_t *)((&globalData_00c32440)[(int32_t)uVal2 >> 5] + (uVal2 & 0x1f) * 8);
         }
-        if ((unsignedPointer6[4] & 0x20) != 0) {
-          Unresolved_004A6D7D(unsignedValue2,0,2);
+        if ((uPtr6[4] & 0x20) != 0) {
+          Unresolved_004A6D7D(uVal2,0,2);
         }
       }
       else {
-        parameter2 = (int32_t *)Unresolved_004ABEC7(unsignedValue2,integerValue3,integerValue5);
+        arg2 = (int32_t *)Unresolved_004ABEC7(uVal2,iVal3,iVal5);
       }
-      *(uint8_t *)pointerValue4[2] = (uint8_t)parameter1;
+      *(uint8_t *)ptrVal4[2] = (uint8_t)arg1;
     }
-    if (parameter2 == (int32_t *)integerValue5) {
-      return parameter1 & 0xff;
+    if (arg2 == (int32_t *)iVal5) {
+      return arg1 & 0xff;
     }
-    pointerValue4[3] = pointerValue4[3] | 0x20;
+    ptrVal4[3] = ptrVal4[3] | 0x20;
   }
   return 0xffffffff;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GuardGenerator_Snapshot
  * Module    : ai
- * Signature : void GuardGenerator_Snapshot(int32_t parameter1)
+ * Signature : void GuardGenerator_Snapshot(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,80 +15,80 @@
  */
 #include "ai.h"
 
-void GuardGenerator_Snapshot(int32_t parameter1)
+void GuardGenerator_Snapshot(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  int32_t *pointerValue7;
-  int32_t *localValue_14;
-  int32_t localValue_10;
-  int32_t stackIntegerValue_c;
-  int32_t stackIntegerValue_8;
-  uint32_t stackUnsignedValue_4;
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  int32_t *ptrVal7;
+  int32_t *local_14;
+  int32_t local_10;
+  int32_t stackI_c;
+  int32_t stackI_8;
+  uint32_t stackU_4;
 
-  localValue_10 = 0;
-  pointerValue7 = *(int32_t **)(parameter1 + 8);
-  integerValue6 = localValue_10;
-  if (**(int32_t **)(parameter1 + 8) != 0) {
+  local_10 = 0;
+  ptrVal7 = *(int32_t **)(arg1 + 8);
+  iVal6 = local_10;
+  if (**(int32_t **)(arg1 + 8) != 0) {
 joined_r0x00488243:
-    pointerValue2 = pointerValue7;
-    localValue_10 = integerValue6;
-    if (pointerValue2 != (int32_t *)0x0) {
-      localValue_14 = (int32_t *)0x0;
-      unsignedValue3 = Param_GetTableEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(pointerValue2 + 7)] !=
+    ptrVal2 = ptrVal7;
+    local_10 = iVal6;
+    if (ptrVal2 != (int32_t *)0x0) {
+      local_14 = (int32_t *)0x0;
+      uVal3 = Param_GetTableEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(ptrVal2 + 7)] !=
           (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(pointerValue2 + 7)])
-                  (pointerValue2,&localValue_14);
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(ptrVal2 + 7)])
+                  (ptrVal2,&local_14);
       }
-      if (localValue_14 != (int32_t *)0x0) goto code_r0x00488295;
+      if (local_14 != (int32_t *)0x0) goto code_r0x00488295;
       goto label_0048836e;
     }
   }
 label_004883a2:
-  QTask_FindType(-(uint32_t)(**(int32_t **)(parameter1 + 8) != 0) & (uint32_t)*(int32_t **)(parameter1 + 8));
+  QTask_FindType(-(uint32_t)(**(int32_t **)(arg1 + 8) != 0) & (uint32_t)*(int32_t **)(arg1 + 8));
   return;
 code_r0x00488295:
-  integerValue4 = GuardTemplate_New(integerValue6,pointerValue2);
-  if (integerValue6 == 0) {
-    *(int32_t *)(parameter1 + 0x7c) = integerValue4;
+  iVal4 = GuardTemplate_New(iVal6,ptrVal2);
+  if (iVal6 == 0) {
+    *(int32_t *)(arg1 + 0x7c) = iVal4;
   }
-  *(int32_t **)(integerValue4 + 0x24) = localValue_14;
-  unsignedValue5 = Mem_Alloc(*localValue_14 << 2,4);
-  *(uint32_t *)(integerValue4 + 0x28) = unsignedValue5;
-  pointerValue7 = *(int32_t **)(integerValue4 + 0x24);
-  integerValue6 = 0;
-  if (0 < *pointerValue7) {
-    stackIntegerValue_c = 0;
+  *(int32_t **)(iVal4 + 0x24) = local_14;
+  uVal5 = Mem_Alloc(*local_14 << 2,4);
+  *(uint32_t *)(iVal4 + 0x28) = uVal5;
+  ptrVal7 = *(int32_t **)(iVal4 + 0x24);
+  iVal6 = 0;
+  if (0 < *ptrVal7) {
+    stackI_c = 0;
     do {
-      pointerValue7 = (int32_t *)(pointerValue7[2] + stackIntegerValue_c);
-      integerValue1 = *pointerValue7;
-      unsignedValue5 = ParamOp_Size(&stackIntegerValue_8);
-      ParamType_Call(integerValue1 + (int32_t)pointerValue2,pointerValue7[1],unsignedValue5);
-      if (stackIntegerValue_8 != 0) {
-        unsignedValue5 = Mem_Alloc(stackIntegerValue_8,4);
-        *(uint32_t *)(*(int32_t *)(integerValue4 + 0x28) + integerValue6 * 4) = unsignedValue5;
-        stackUnsignedValue_4 = *(uint32_t *)(*(int32_t *)(integerValue4 + 0x28) + integerValue6 * 4);
-        unsignedValue5 = ParamOp_Copy(&stackUnsignedValue_4);
-        ParamType_Call(integerValue1 + (int32_t)pointerValue2,pointerValue7[1],unsignedValue5);
+      ptrVal7 = (int32_t *)(ptrVal7[2] + stackI_c);
+      iVal1 = *ptrVal7;
+      uVal5 = ParamOp_Size(&stackI_8);
+      ParamType_Call(iVal1 + (int32_t)ptrVal2,ptrVal7[1],uVal5);
+      if (stackI_8 != 0) {
+        uVal5 = Mem_Alloc(stackI_8,4);
+        *(uint32_t *)(*(int32_t *)(iVal4 + 0x28) + iVal6 * 4) = uVal5;
+        stackU_4 = *(uint32_t *)(*(int32_t *)(iVal4 + 0x28) + iVal6 * 4);
+        uVal5 = ParamOp_Copy(&stackU_4);
+        ParamType_Call(iVal1 + (int32_t)ptrVal2,ptrVal7[1],uVal5);
       }
-      pointerValue7 = *(int32_t **)(integerValue4 + 0x24);
-      integerValue6 = integerValue6 + 1;
-      stackIntegerValue_c = stackIntegerValue_c + 0x10;
-    } while (integerValue6 < *pointerValue7);
+      ptrVal7 = *(int32_t **)(iVal4 + 0x24);
+      iVal6 = iVal6 + 1;
+      stackI_c = stackI_c + 0x10;
+    } while (iVal6 < *ptrVal7);
   }
-  pointerValue7 = (int32_t *)pointerValue2[2];
-  if ((*pointerValue7 == 0) || (integerValue6 = integerValue4, pointerValue7 == (int32_t *)0x0)) {
+  ptrVal7 = (int32_t *)ptrVal2[2];
+  if ((*ptrVal7 == 0) || (iVal6 = iVal4, ptrVal7 == (int32_t *)0x0)) {
 label_0048836e:
-    pointerValue7 = (int32_t *)*pointerValue2;
-    if ((pointerValue7 == (int32_t *)0x0) || (integerValue6 = localValue_10, *pointerValue7 == 0)) {
-      if (((int32_t *)pointerValue2[5])[5] == parameter1) goto label_004883a2;
-      pointerValue7 = (int32_t *)pointerValue2[5];
-      integerValue6 = *(int32_t *)(localValue_10 + 0x14);
+    ptrVal7 = (int32_t *)*ptrVal2;
+    if ((ptrVal7 == (int32_t *)0x0) || (iVal6 = local_10, *ptrVal7 == 0)) {
+      if (((int32_t *)ptrVal2[5])[5] == arg1) goto label_004883a2;
+      ptrVal7 = (int32_t *)ptrVal2[5];
+      iVal6 = *(int32_t *)(local_10 + 0x14);
     }
   }
   goto joined_r0x00488243;

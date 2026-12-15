@@ -3,7 +3,7 @@
  *
  * Name      : Movie_OpenSound
  * Module    : movie
- * Signature : uint32_t Movie_OpenSound(int32_t parameter1,uint32_t parameter2)
+ * Signature : uint32_t Movie_OpenSound(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "movie.h"
 
-uint32_t Movie_OpenSound(int32_t parameter1,uint32_t parameter2)
+uint32_t Movie_OpenSound(int32_t arg1,uint32_t arg2)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  char *codePointer7;
-  char *codePointer8;
-  char *codePointer9;
-  char localValue_800 [1024];
-  uint8_t localValue_400 [1024];
+  char cVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
+  char *cPtr7;
+  char *cPtr8;
+  char *cPtr9;
+  char local_800 [1024];
+  uint8_t local_400 [1024];
 
-  characterValue1 = Sound_IsReady();
-  if (characterValue1 != '\0') {
-    Path_StripExtension(localValue_800,0x400,parameter2);
-    unsignedValue4 = 0xffffffff;
-    codePointer7 = &globalData_005422e0;
+  cVal1 = Sound_IsReady();
+  if (cVal1 != '\0') {
+    Path_StripExtension(local_800,0x400,arg2);
+    uVal4 = 0xffffffff;
+    cPtr7 = &globalData_005422e0;
     do {
-      codePointer9 = codePointer7;
-      if (unsignedValue4 == 0) break;
-      unsignedValue4 = unsignedValue4 - 1;
-      codePointer9 = codePointer7 + 1;
-      characterValue1 = *codePointer7;
-      codePointer7 = codePointer9;
-    } while (characterValue1 != '\0');
-    unsignedValue4 = ~unsignedValue4;
-    integerValue5 = -1;
-    codePointer7 = localValue_800;
+      cPtr9 = cPtr7;
+      if (uVal4 == 0) break;
+      uVal4 = uVal4 - 1;
+      cPtr9 = cPtr7 + 1;
+      cVal1 = *cPtr7;
+      cPtr7 = cPtr9;
+    } while (cVal1 != '\0');
+    uVal4 = ~uVal4;
+    iVal5 = -1;
+    cPtr7 = local_800;
     do {
-      codePointer8 = codePointer7;
-      if (integerValue5 == 0) break;
-      integerValue5 = integerValue5 + -1;
-      codePointer8 = codePointer7 + 1;
-      characterValue1 = *codePointer7;
-      codePointer7 = codePointer8;
-    } while (characterValue1 != '\0');
-    codePointer7 = codePointer9 + -unsignedValue4;
-    codePointer9 = codePointer8 + -1;
-    for (unsignedValue6 = unsignedValue4 >> 2; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-      *(uint32_t *)codePointer9 = *(uint32_t *)codePointer7;
-      codePointer7 = codePointer7 + 4;
-      codePointer9 = codePointer9 + 4;
+      cPtr8 = cPtr7;
+      if (iVal5 == 0) break;
+      iVal5 = iVal5 + -1;
+      cPtr8 = cPtr7 + 1;
+      cVal1 = *cPtr7;
+      cPtr7 = cPtr8;
+    } while (cVal1 != '\0');
+    cPtr7 = cPtr9 + -uVal4;
+    cPtr9 = cPtr8 + -1;
+    for (uVal6 = uVal4 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
+      *(uint32_t *)cPtr9 = *(uint32_t *)cPtr7;
+      cPtr7 = cPtr7 + 4;
+      cPtr9 = cPtr9 + 4;
     }
-    for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-      *codePointer9 = *codePointer7;
-      codePointer7 = codePointer7 + 1;
-      codePointer9 = codePointer9 + 1;
+    for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+      *cPtr9 = *cPtr7;
+      cPtr7 = cPtr7 + 1;
+      cPtr9 = cPtr9 + 1;
     }
-    Display_SoundInvalidFilename(localValue_400,localValue_800);
-    unsignedValue2 = Sound_HashBucket(localValue_400);
-    unsignedValue3 = Sound_HashName(localValue_400);
-    integerValue5 = Voice_Play(unsignedValue2,unsignedValue3,1,0);
-    *(int32_t *)(parameter1 + 0x158) = integerValue5;
-    if (integerValue5 != 0) {
-      *(uint8_t *)(parameter1 + 0x29) = 1;
+    Display_SoundInvalidFilename(local_400,local_800);
+    uVal2 = Sound_HashBucket(local_400);
+    uVal3 = Sound_HashName(local_400);
+    iVal5 = Voice_Play(uVal2,uVal3,1,0);
+    *(int32_t *)(arg1 + 0x158) = iVal5;
+    if (iVal5 != 0) {
+      *(uint8_t *)(arg1 + 0x29) = 1;
     }
   }
   return 1;

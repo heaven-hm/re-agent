@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_GetInfo
  * Module    : vehicle
- * Signature : void Vehicle_GetInfo(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void Vehicle_GetInfo(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "vehicle.h"
 
-void Vehicle_GetInfo(int32_t parameter1,uint32_t *parameter2)
+void Vehicle_GetInfo(int32_t arg1,uint32_t *arg2)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t *unsignedPointer4;
-  long double floatValue5;
+  float fVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t *uPtr4;
+  long double fVal5;
 
-  unsignedPointer3 = (uint32_t *)(parameter1 + 0x20);
-  unsignedPointer4 = parameter2;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer4 = *unsignedPointer3;
-    unsignedPointer3 = unsignedPointer3 + 1;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  uPtr3 = (uint32_t *)(arg1 + 0x20);
+  uPtr4 = arg2;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr4 = *uPtr3;
+    uPtr3 = uPtr3 + 1;
+    uPtr4 = uPtr4 + 1;
   }
-  parameter2[6] = *(uint32_t *)(parameter1 + 0x108);
-  parameter2[7] = *(uint32_t *)(parameter1 + 0x10c);
-  parameter2[8] = *(uint32_t *)(parameter1 + 0x110);
-  unsignedPointer3 = (uint32_t *)(parameter1 + 0x70);
-  unsignedPointer4 = parameter2 + 9;
-  for (integerValue2 = 10; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer4 = *unsignedPointer3;
-    unsignedPointer3 = unsignedPointer3 + 1;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  arg2[6] = *(uint32_t *)(arg1 + 0x108);
+  arg2[7] = *(uint32_t *)(arg1 + 0x10c);
+  arg2[8] = *(uint32_t *)(arg1 + 0x110);
+  uPtr3 = (uint32_t *)(arg1 + 0x70);
+  uPtr4 = arg2 + 9;
+  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr4 = *uPtr3;
+    uPtr3 = uPtr3 + 1;
+    uPtr4 = uPtr4 + 1;
   }
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue5 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
-  parameter2[0x14] = 0;
-  parameter2[0x13] = (float)(floatValue5 * (long double)floatValue1);
+  fVal5 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
+  arg2[0x14] = 0;
+  arg2[0x13] = (float)(fVal5 * (long double)fVal1);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : QvmAsm_OpPlain
  * Module    : qtask
- * Signature : void QvmAsm_OpPlain(uint32_t *parameter1,int32_t parameter2,uint8_t parameter3)
+ * Signature : void QvmAsm_OpPlain(uint32_t *arg1,int32_t arg2,uint8_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "qtask.h"
 
-void QvmAsm_OpPlain(uint32_t *parameter1,int32_t parameter2,uint8_t parameter3)
+void QvmAsm_OpPlain(uint32_t *arg1,int32_t arg2,uint8_t arg3)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
-  unsignedPointer1 = parameter1;
-  parameter1 = (uint32_t *)((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(parameter1), 1)) << 8) | ((uint64_t)(parameter3) & 0xFFULL)));
-  *unsignedPointer1 = 1;
-  File_Write(*(uint32_t *)(parameter2 + 0x10),&parameter1,1);
+  uPtr1 = arg1;
+  arg1 = (uint32_t *)((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(arg1), 1)) << 8) | ((uint64_t)(arg3) & 0xFFULL)));
+  *uPtr1 = 1;
+  File_Write(*(uint32_t *)(arg2 + 0x10),&arg1,1);
   return;
 }

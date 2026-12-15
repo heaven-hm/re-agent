@@ -17,41 +17,41 @@
 
 void Direct3D_Init(void)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
 
   globalData_005ca0e0 = RenderMode_Create(string_Direct3D_005436a4);
-  unsignedValue1 = Display_GetOpenMethod(Direct3D_DisplayOpen);
-  RenderMode_SetMethod(globalData_005ca0e0,unsignedValue1);
-  unsignedValue1 = Display_GetCloseMethod(Task_Nothing);
-  RenderMode_SetMethod(globalData_005ca0e0,unsignedValue1);
-  unsignedValue1 = Display_GetSetModeMethod(Direct3D_SetMode);
-  RenderMode_SetMethod(globalData_005ca0e0,unsignedValue1);
-  unsignedValue1 = Display_GetUnsetModeMethod(DisplayRender_ProcessCouldntsetcooper);
-  RenderMode_SetMethod(globalData_005ca0e0,unsignedValue1);
-  unsignedValue1 = Display_GetVSyncMethod(DisplayRender_ProcessCouldntwaitforvb);
-  RenderMode_SetMethod(globalData_005ca0e0,unsignedValue1);
-  unsignedValue1 = Display_GetSwapBuffersMethod(DisplayRender_ProcessCouldntevicttext);
-  RenderMode_SetMethod(globalData_005ca0e0,unsignedValue1);
-  unsignedValue1 = Display_GetClearMethod(DisplayRender_ProcessCouldntclearscre);
-  RenderMode_SetMethod(globalData_005ca0e0,unsignedValue1);
-  unsignedValue1 = Display_GetEnumMethod(Display_InitDirectDraw);
-  RenderMode_SetMethod(globalData_005ca0e0,unsignedValue1);
-  unsignedValue1 = Display_GetBlitPrim(Direct3D_Blit);
-  RenderMode_SetMethod(globalData_005ca0e0,unsignedValue1);
-  unsignedValue1 = Display_GetClipWindowPrim(Display_CouldnTSetClippingWi);
-  RenderMode_SetMethod(globalData_005ca0e0,unsignedValue1);
-  unsignedValue1 = Display_GetSnapshotPrim(Display_FailedToLockFramebuf);
-  RenderMode_SetMethod(globalData_005ca0e0,unsignedValue1);
-  unsignedValue1 = Display_GetGFXCapsMethod(DisplayRender_ProcessCouldntgetdevice);
-  RenderMode_SetMethod(globalData_005ca0e0,unsignedValue1);
+  uVal1 = Display_GetOpenMethod(Direct3D_DisplayOpen);
+  RenderMode_SetMethod(globalData_005ca0e0,uVal1);
+  uVal1 = Display_GetCloseMethod(Task_Nothing);
+  RenderMode_SetMethod(globalData_005ca0e0,uVal1);
+  uVal1 = Display_GetSetModeMethod(Direct3D_SetMode);
+  RenderMode_SetMethod(globalData_005ca0e0,uVal1);
+  uVal1 = Display_GetUnsetModeMethod(DisplayRender_ProcessCouldntsetcooper);
+  RenderMode_SetMethod(globalData_005ca0e0,uVal1);
+  uVal1 = Display_GetVSyncMethod(DisplayRender_ProcessCouldntwaitforvb);
+  RenderMode_SetMethod(globalData_005ca0e0,uVal1);
+  uVal1 = Display_GetSwapBuffersMethod(DisplayRender_ProcessCouldntevicttext);
+  RenderMode_SetMethod(globalData_005ca0e0,uVal1);
+  uVal1 = Display_GetClearMethod(DisplayRender_ProcessCouldntclearscre);
+  RenderMode_SetMethod(globalData_005ca0e0,uVal1);
+  uVal1 = Display_GetEnumMethod(Display_InitDirectDraw);
+  RenderMode_SetMethod(globalData_005ca0e0,uVal1);
+  uVal1 = Display_GetBlitPrim(Direct3D_Blit);
+  RenderMode_SetMethod(globalData_005ca0e0,uVal1);
+  uVal1 = Display_GetClipWindowPrim(Display_CouldnTSetClippingWi);
+  RenderMode_SetMethod(globalData_005ca0e0,uVal1);
+  uVal1 = Display_GetSnapshotPrim(Display_FailedToLockFramebuf);
+  RenderMode_SetMethod(globalData_005ca0e0,uVal1);
+  uVal1 = Display_GetGFXCapsMethod(DisplayRender_ProcessCouldntgetdevice);
+  RenderMode_SetMethod(globalData_005ca0e0,uVal1);
   globalData_00bcad78 = 1;
   globalData_005ca0f8 = 1;
-  unsignedPointer3 = &globalData_00bcad20;
-  for (integerValue2 = 0x14; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer3 = 0;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  uPtr3 = &globalData_00bcad20;
+  for (iVal2 = 0x14; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr3 = 0;
+    uPtr3 = uPtr3 + 1;
   }
   globalData_00bcabec = 0x3a83126f;
   _globalData_00bcad70 = 0x4479ffff;

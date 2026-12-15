@@ -3,7 +3,7 @@
  *
  * Name      : Texture_SetColorParams
  * Module    : render
- * Signature : void Texture_SetColorParams(uint32_t *parameter1)
+ * Signature : void Texture_SetColorParams(uint32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "render.h"
 
-void Texture_SetColorParams(uint32_t *parameter1)
+void Texture_SetColorParams(uint32_t *arg1)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
+  int32_t iVal1;
+  uint32_t *uPtr2;
 
-  unsignedPointer2 = &globalData_00943b20;
-  for (integerValue1 = 7; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = *parameter1;
-    parameter1 = parameter1 + 1;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  uPtr2 = &globalData_00943b20;
+  for (iVal1 = 7; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = *arg1;
+    arg1 = arg1 + 1;
+    uPtr2 = uPtr2 + 1;
   }
   return;
 }

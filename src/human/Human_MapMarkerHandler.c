@@ -3,7 +3,7 @@
  *
  * Name      : Human_MapMarkerHandler
  * Module    : human
- * Signature : void Human_MapMarkerHandler(float parameter1,uint32_t *parameter2)
+ * Signature : void Human_MapMarkerHandler(float arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,62 +15,62 @@
  */
 #include "human.h"
 
-void Human_MapMarkerHandler(float parameter1,uint32_t *parameter2)
+void Human_MapMarkerHandler(float arg1,uint32_t *arg2)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  double *doublePointer4;
-  float *floatPointer5;
-  uint32_t *unsignedPointer6;
-  int16_t shortValue7;
-  uint32_t unsignedValue8;
-  float stackFloatValue_1c;
-  float stackFloatValue_18;
-  float stackFloatValue_14;
-  float stackFloatValue_10;
-  float stackFloatValue_c;
-  float stackFloatValue_8;
-  int32_t stackIntegerValue_4;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  double *dPtr4;
+  float *fPtr5;
+  uint32_t *uPtr6;
+  int16_t sVal7;
+  uint32_t uVal8;
+  float stackF_1c;
+  float stackF_18;
+  float stackF_14;
+  float stackF_10;
+  float stackF_c;
+  float stackF_8;
+  int32_t stackI_4;
 
-  shortValue7 = ComputerMap_GetZoom();
-  if (shortValue7 != 0) {
-    shortValue7 = ComputerMap_GetZoom();
-    unsignedPointer6 = parameter2;
-    stackIntegerValue_4 = (int32_t)parameter1;
-    if (shortValue7 != 3) {
-      parameter2[3] = (double *)((int32_t)parameter1 + 0x20);
-      parameter2[4] = (int32_t)parameter1 + 0x78;
-      unsignedValue8 = *(uint32_t *)((int32_t)parameter1 + 0xa0);
-      parameter2[7] = 1;
-      parameter2[5] = unsignedValue8;
-      if ((*(int32_t *)((int32_t)parameter1 + 0xfc) == 0) || (*(int32_t *)((int32_t)parameter1 + 0xfc) == 2)) {
-        parameter2[8] = 3;
+  sVal7 = ComputerMap_GetZoom();
+  if (sVal7 != 0) {
+    sVal7 = ComputerMap_GetZoom();
+    uPtr6 = arg2;
+    stackI_4 = (int32_t)arg1;
+    if (sVal7 != 3) {
+      arg2[3] = (double *)((int32_t)arg1 + 0x20);
+      arg2[4] = (int32_t)arg1 + 0x78;
+      uVal8 = *(uint32_t *)((int32_t)arg1 + 0xa0);
+      arg2[7] = 1;
+      arg2[5] = uVal8;
+      if ((*(int32_t *)((int32_t)arg1 + 0xfc) == 0) || (*(int32_t *)((int32_t)arg1 + 0xfc) == 2)) {
+        arg2[8] = 3;
       }
       else {
-        parameter2[8] = 0;
+        arg2[8] = 0;
       }
-      if (*(char *)((int32_t)parameter1 + 0xcf6) != '\0') {
-        doublePointer4 = (double *)*parameter2;
-        floatValue1 = (float)((long double)*(double *)((int32_t)parameter1 + 0x20) - (long double)*doublePointer4);
-        floatValue2 = (float)((long double)*(double *)((int32_t)parameter1 + 0x28) - (long double)doublePointer4[1]);
-        floatValue3 = (float)((long double)*(double *)((int32_t)parameter1 + 0x30) - (long double)doublePointer4[2]);
-        floatPointer5 = (float *)parameter2[1];
-        stackFloatValue_1c = floatValue1 * *floatPointer5 + floatValue2 * floatPointer5[3] + floatValue3 * floatPointer5[6];
-        stackFloatValue_18 = floatValue1 * floatPointer5[1] + floatValue2 * floatPointer5[4] + floatValue3 * floatPointer5[7];
-        stackFloatValue_14 = floatValue1 * floatPointer5[2] + floatValue2 * floatPointer5[5] + floatValue3 * floatPointer5[8];
-        stackFloatValue_10 = stackFloatValue_1c;
-        stackFloatValue_c = stackFloatValue_18;
-        stackFloatValue_8 = stackFloatValue_14;
-        parameter1 = (float)Mesh3D_Exclude(&stackFloatValue_1c,parameter2[5],0);
-        if (parameter1 == 0.0) {
-          stackFloatValue_c = parameter1;
-          stackFloatValue_8 = parameter1;
-          unsignedValue8 = AIDetection_GetEvent0(&stackFloatValue_10,0xffffffff,0xffffffff,&parameter1);
-          unsignedValue8 = Game_GetWorld(*unsignedPointer6,unsignedPointer6[3],unsignedValue8);
-          Coll_LineOfSight(unsignedValue8);
-          if (parameter1 != 0.0) {
-            ComputerObject_DrawMarker(unsignedPointer6);
+      if (*(char *)((int32_t)arg1 + 0xcf6) != '\0') {
+        dPtr4 = (double *)*arg2;
+        fVal1 = (float)((long double)*(double *)((int32_t)arg1 + 0x20) - (long double)*dPtr4);
+        fVal2 = (float)((long double)*(double *)((int32_t)arg1 + 0x28) - (long double)dPtr4[1]);
+        fVal3 = (float)((long double)*(double *)((int32_t)arg1 + 0x30) - (long double)dPtr4[2]);
+        fPtr5 = (float *)arg2[1];
+        stackF_1c = fVal1 * *fPtr5 + fVal2 * fPtr5[3] + fVal3 * fPtr5[6];
+        stackF_18 = fVal1 * fPtr5[1] + fVal2 * fPtr5[4] + fVal3 * fPtr5[7];
+        stackF_14 = fVal1 * fPtr5[2] + fVal2 * fPtr5[5] + fVal3 * fPtr5[8];
+        stackF_10 = stackF_1c;
+        stackF_c = stackF_18;
+        stackF_8 = stackF_14;
+        arg1 = (float)Mesh3D_Exclude(&stackF_1c,arg2[5],0);
+        if (arg1 == 0.0) {
+          stackF_c = arg1;
+          stackF_8 = arg1;
+          uVal8 = AIDetection_GetEvent0(&stackF_10,0xffffffff,0xffffffff,&arg1);
+          uVal8 = Game_GetWorld(*uPtr6,uPtr6[3],uVal8);
+          Coll_LineOfSight(uVal8);
+          if (arg1 != 0.0) {
+            ComputerObject_DrawMarker(uPtr6);
           }
         }
       }

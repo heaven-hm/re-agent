@@ -3,7 +3,7 @@
  *
  * Name      : GunCasing_DrawHandler
  * Module    : weapon
- * Signature : void GunCasing_DrawHandler(uint32_t parameter1)
+ * Signature : void GunCasing_DrawHandler(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "weapon.h"
 
-void GunCasing_DrawHandler(uint32_t parameter1)
+void GunCasing_DrawHandler(uint32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  int32_t iVal1;
+  uint32_t uVal2;
 
-  integerValue1 = Viewport_GetCurrentCamera();
-  if (*(int32_t *)(integerValue1 + 0x5c) != 0) {
-    unsignedValue2 = RigidDynCubeObj_GetType();
-    (**(CodePointer **)(&globalData_00a982e0 + (unsignedValue2 & 0xffff) * 4))(parameter1,0);
+  iVal1 = Viewport_GetCurrentCamera();
+  if (*(int32_t *)(iVal1 + 0x5c) != 0) {
+    uVal2 = RigidDynCubeObj_GetType();
+    (**(CodePointer **)(&globalData_00a982e0 + (uVal2 & 0xffff) * 4))(arg1,0);
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_Draw
  * Module    : menu
- * Signature : void ToggleBox_Draw(float parameter1)
+ * Signature : void ToggleBox_Draw(float arg1)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,95 +15,95 @@
  */
 #include "menu.h"
 
-void ToggleBox_Draw(float parameter1)
+void ToggleBox_Draw(float arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  float floatValue6;
-  int32_t integerValue7;
-  int32_t integerValue8;
-  uint16_t unsignedValue9;
-  int32_t integerValue10;
-  int32_t integerValue11;
-  int32_t integerValue12;
-  int32_t integerValue13;
-  int32_t integerValue14;
-  int32_t integerValue15;
-  int32_t integerValue16;
-  int32_t stackIntegerValue_10;
-  uint32_t stackUnsignedValue_c;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  float fVal6;
+  int32_t iVal7;
+  int32_t iVal8;
+  uint16_t uVal9;
+  int32_t iVal10;
+  int32_t iVal11;
+  int32_t iVal12;
+  int32_t iVal13;
+  int32_t iVal14;
+  int32_t iVal15;
+  int32_t iVal16;
+  int32_t stackI_10;
+  uint32_t stackU_c;
 
-  integerValue7 = (int32_t)parameter1;
-  if (*(int32_t *)((int32_t)parameter1 + 0xa4) == 0) {
-    stackIntegerValue_10 = *(int32_t *)((int32_t)parameter1 + 0x98);
+  iVal7 = (int32_t)arg1;
+  if (*(int32_t *)((int32_t)arg1 + 0xa4) == 0) {
+    stackI_10 = *(int32_t *)((int32_t)arg1 + 0x98);
   }
   else {
-    stackIntegerValue_10 = *(int32_t *)((int32_t)parameter1 + 0x94);
+    stackI_10 = *(int32_t *)((int32_t)arg1 + 0x94);
   }
-  integerValue8 = stackIntegerValue_10;
-  integerValue10 = MenuManager_GetFade(*(uint32_t *)((int32_t)parameter1 + 0x44));
-  parameter1 = (float)(integerValue10 + -8) * 0.125;
-  if (parameter1 <= 0.0) {
-    parameter1 = 0.0;
+  iVal8 = stackI_10;
+  iVal10 = MenuManager_GetFade(*(uint32_t *)((int32_t)arg1 + 0x44));
+  arg1 = (float)(iVal10 + -8) * 0.125;
+  if (arg1 <= 0.0) {
+    arg1 = 0.0;
   }
-  unsignedValue9 = MenuWindow_GetType();
-  integerValue10 = Screen_GetDrawEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue9 + integerValue10 * 0x180])(integerValue7);
-  if ((*(int32_t *)(integerValue7 + 0x9c) != 0) && (*(int32_t *)(integerValue7 + 0xa0) != 0)) {
-    integerValue11 = Text_GetHeight(*(int32_t *)(integerValue7 + 0x9c));
-    integerValue10 = *(int32_t *)(integerValue7 + 0x2c);
-    integerValue1 = *(int32_t *)(integerValue7 + 0x24);
-    integerValue12 = Text_GetWidth(*(uint32_t *)(integerValue7 + 0x9c));
-    integerValue2 = *(int32_t *)(integerValue7 + 0x28);
-    integerValue3 = *(int32_t *)(integerValue7 + 0x20);
-    integerValue13 = Text_GetWidth(*(uint32_t *)(integerValue7 + 0xa0));
-    integerValue5 = *(int32_t *)(integerValue7 + 0x28) * 3;
-    integerValue4 = *(int32_t *)(integerValue7 + 0x20);
-    integerValue14 = Display_GetMode();
-    integerValue14 = *(int32_t *)(integerValue14 + 4);
-    integerValue15 = Display_GetMode();
-    integerValue15 = *(int32_t *)(integerValue15 + 4);
-    integerValue16 = Display_GetMode();
-    integerValue16 = *(int32_t *)(integerValue16 + 8);
-    *(uint32_t *)(*(int32_t *)(integerValue7 + 0x9c) + 0x14) = 0;
-    *(uint32_t *)(*(int32_t *)(integerValue7 + 0x9c) + 0x18) = 0;
-    *(uint32_t *)(*(int32_t *)(integerValue7 + 0x9c) + 0x1c) = 0;
-    *(uint32_t *)(*(int32_t *)(integerValue7 + 0x9c) + 0x24) = *(uint32_t *)(*(int32_t *)(integerValue7 + 0x9c) + 0x24) | 0x80000;
-    *(float *)(*(int32_t *)(integerValue7 + 0x9c) + 0x10) = parameter1;
-    *(float *)(*(int32_t *)(integerValue7 + 0x9c) + 4) =
-         (float)((((int32_t)(integerValue2 + (integerValue2 >> 0x1f & 3U)) >> 2) - integerValue12 / 2) + integerValue3 + -0x140 +
-                (integerValue14 >> 1));
-    floatValue6 = (float)((integerValue10 - integerValue11) / 2 + integerValue1 + -0xf0 + (integerValue16 >> 1));
-    *(float *)(*(int32_t *)(integerValue7 + 0x9c) + 8) = floatValue6;
-    Text_DrawAlt(*(uint32_t *)(integerValue7 + 0x9c));
-    *(uint32_t *)(*(int32_t *)(integerValue7 + 0xa0) + 0x14) = 0;
-    *(uint32_t *)(*(int32_t *)(integerValue7 + 0xa0) + 0x18) = 0;
-    *(uint32_t *)(*(int32_t *)(integerValue7 + 0xa0) + 0x1c) = 0;
-    *(uint32_t *)(*(int32_t *)(integerValue7 + 0xa0) + 0x24) = *(uint32_t *)(*(int32_t *)(integerValue7 + 0xa0) + 0x24) | 0x80000;
-    *(float *)(*(int32_t *)(integerValue7 + 0xa0) + 0x10) = parameter1;
-    *(float *)(*(int32_t *)(integerValue7 + 0xa0) + 4) =
-         (float)((integerValue15 >> 1) + -0x140 +
-                (((int32_t)(integerValue5 + (integerValue5 >> 0x1f & 3U)) >> 2) - integerValue13 / 2) + integerValue4);
-    *(float *)(*(int32_t *)(integerValue7 + 0xa0) + 8) = floatValue6;
-    Text_DrawAlt(*(uint32_t *)(integerValue7 + 0xa0));
+  uVal9 = MenuWindow_GetType();
+  iVal10 = Screen_GetDrawEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal9 + iVal10 * 0x180])(iVal7);
+  if ((*(int32_t *)(iVal7 + 0x9c) != 0) && (*(int32_t *)(iVal7 + 0xa0) != 0)) {
+    iVal11 = Text_GetHeight(*(int32_t *)(iVal7 + 0x9c));
+    iVal10 = *(int32_t *)(iVal7 + 0x2c);
+    iVal1 = *(int32_t *)(iVal7 + 0x24);
+    iVal12 = Text_GetWidth(*(uint32_t *)(iVal7 + 0x9c));
+    iVal2 = *(int32_t *)(iVal7 + 0x28);
+    iVal3 = *(int32_t *)(iVal7 + 0x20);
+    iVal13 = Text_GetWidth(*(uint32_t *)(iVal7 + 0xa0));
+    iVal5 = *(int32_t *)(iVal7 + 0x28) * 3;
+    iVal4 = *(int32_t *)(iVal7 + 0x20);
+    iVal14 = Display_GetMode();
+    iVal14 = *(int32_t *)(iVal14 + 4);
+    iVal15 = Display_GetMode();
+    iVal15 = *(int32_t *)(iVal15 + 4);
+    iVal16 = Display_GetMode();
+    iVal16 = *(int32_t *)(iVal16 + 8);
+    *(uint32_t *)(*(int32_t *)(iVal7 + 0x9c) + 0x14) = 0;
+    *(uint32_t *)(*(int32_t *)(iVal7 + 0x9c) + 0x18) = 0;
+    *(uint32_t *)(*(int32_t *)(iVal7 + 0x9c) + 0x1c) = 0;
+    *(uint32_t *)(*(int32_t *)(iVal7 + 0x9c) + 0x24) = *(uint32_t *)(*(int32_t *)(iVal7 + 0x9c) + 0x24) | 0x80000;
+    *(float *)(*(int32_t *)(iVal7 + 0x9c) + 0x10) = arg1;
+    *(float *)(*(int32_t *)(iVal7 + 0x9c) + 4) =
+         (float)((((int32_t)(iVal2 + (iVal2 >> 0x1f & 3U)) >> 2) - iVal12 / 2) + iVal3 + -0x140 +
+                (iVal14 >> 1));
+    fVal6 = (float)((iVal10 - iVal11) / 2 + iVal1 + -0xf0 + (iVal16 >> 1));
+    *(float *)(*(int32_t *)(iVal7 + 0x9c) + 8) = fVal6;
+    Text_DrawAlt(*(uint32_t *)(iVal7 + 0x9c));
+    *(uint32_t *)(*(int32_t *)(iVal7 + 0xa0) + 0x14) = 0;
+    *(uint32_t *)(*(int32_t *)(iVal7 + 0xa0) + 0x18) = 0;
+    *(uint32_t *)(*(int32_t *)(iVal7 + 0xa0) + 0x1c) = 0;
+    *(uint32_t *)(*(int32_t *)(iVal7 + 0xa0) + 0x24) = *(uint32_t *)(*(int32_t *)(iVal7 + 0xa0) + 0x24) | 0x80000;
+    *(float *)(*(int32_t *)(iVal7 + 0xa0) + 0x10) = arg1;
+    *(float *)(*(int32_t *)(iVal7 + 0xa0) + 4) =
+         (float)((iVal15 >> 1) + -0x140 +
+                (((int32_t)(iVal5 + (iVal5 >> 0x1f & 3U)) >> 2) - iVal13 / 2) + iVal4);
+    *(float *)(*(int32_t *)(iVal7 + 0xa0) + 8) = fVal6;
+    Text_DrawAlt(*(uint32_t *)(iVal7 + 0xa0));
   }
-  stackIntegerValue_10 = 0x42800000;
-  if (*(char *)(integerValue7 + 0x4d) == '\0') {
-    stackIntegerValue_10 = 0;
+  stackI_10 = 0x42800000;
+  if (*(char *)(iVal7 + 0x4d) == '\0') {
+    stackI_10 = 0;
   }
-  stackUnsignedValue_c = 0x42800000;
-  if (*(char *)(integerValue7 + 0x4d) == '\0') {
-    stackUnsignedValue_c = 0;
+  stackU_c = 0x42800000;
+  if (*(char *)(iVal7 + 0x4d) == '\0') {
+    stackU_c = 0;
   }
-  integerValue10 = Display_GetMode
-                     ((float)*(int32_t *)(integerValue8 + 0x28),(float)*(int32_t *)(integerValue8 + 0x2c),stackUnsignedValue_c,
-                      0x43000000,stackIntegerValue_10,parameter1,0x3f800000,0x80000,0);
-  integerValue10 = Display_GetMode
-                     ((float)((*(int32_t *)(integerValue10 + 8) >> 1) + -0xf0 + *(int32_t *)(integerValue8 + 0x24)));
-  Draw_RectAZ((float)((*(int32_t *)(integerValue10 + 4) >> 1) + -0x140 + *(int32_t *)(integerValue8 + 0x20)));
-  MenuWindow_DrawEnd(integerValue7,0x3f000000,parameter1,(int32_t)*(char *)(integerValue7 + 0x4d));
+  iVal10 = Display_GetMode
+                     ((float)*(int32_t *)(iVal8 + 0x28),(float)*(int32_t *)(iVal8 + 0x2c),stackU_c,
+                      0x43000000,stackI_10,arg1,0x3f800000,0x80000,0);
+  iVal10 = Display_GetMode
+                     ((float)((*(int32_t *)(iVal10 + 8) >> 1) + -0xf0 + *(int32_t *)(iVal8 + 0x24)));
+  Draw_RectAZ((float)((*(int32_t *)(iVal10 + 4) >> 1) + -0x140 + *(int32_t *)(iVal8 + 0x20)));
+  MenuWindow_DrawEnd(iVal7,0x3f000000,arg1,(int32_t)*(char *)(iVal7 + 0x4d));
   return;
 }

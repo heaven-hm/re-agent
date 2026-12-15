@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_FreeAnims
  * Module    : anim
- * Signature : void BoneObj_FreeAnims(int32_t parameter1)
+ * Signature : void BoneObj_FreeAnims(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,69 +15,69 @@
  */
 #include "anim.h"
 
-void BoneObj_FreeAnims(int32_t parameter1)
+void BoneObj_FreeAnims(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t *pointerValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t *ptrVal4;
+  int32_t iVal5;
+  int32_t iVal6;
 
-  integerValue3 = parameter1;
-  integerValue5 = parameter1 * 0x28;
-  if (*(int32_t *)(&globalData_00a53910 + integerValue5) != 0) {
-    Pool_Free(&globalData_00a538f8 + integerValue5);
-    *(uint32_t *)(&globalData_00a53910 + integerValue5) = 0;
+  iVal3 = arg1;
+  iVal5 = arg1 * 0x28;
+  if (*(int32_t *)(&globalData_00a53910 + iVal5) != 0) {
+    Pool_Free(&globalData_00a538f8 + iVal5);
+    *(uint32_t *)(&globalData_00a53910 + iVal5) = 0;
   }
-  integerValue5 = (&globalData_00a53914)[parameter1 * 10];
-  if (0 < integerValue5) {
-    integerValue1 = (&globalData_00a542f0)[parameter1 * 3];
-    if ((integerValue1 != 0) && (parameter1 = 0, 0 < integerValue5)) {
+  iVal5 = (&globalData_00a53914)[arg1 * 10];
+  if (0 < iVal5) {
+    iVal1 = (&globalData_00a542f0)[arg1 * 3];
+    if ((iVal1 != 0) && (arg1 = 0, 0 < iVal5)) {
       do {
-        integerValue2 = *(int32_t *)((&globalData_00a538f4)[integerValue3 * 10] + parameter1 * 4);
-        if (integerValue2 != 0) {
-          *(uint32_t *)((&globalData_00a538f4)[integerValue3 * 10] + parameter1 * 4) = 0;
-          integerValue6 = *(int32_t *)(integerValue2 + 0x10);
-          if (integerValue6 != 0) {
-            Mem_Free(*(uint32_t *)(integerValue6 + 4));
-            *(uint32_t *)(integerValue6 + 4) = 0;
-            Mem_Free(integerValue6);
+        iVal2 = *(int32_t *)((&globalData_00a538f4)[iVal3 * 10] + arg1 * 4);
+        if (iVal2 != 0) {
+          *(uint32_t *)((&globalData_00a538f4)[iVal3 * 10] + arg1 * 4) = 0;
+          iVal6 = *(int32_t *)(iVal2 + 0x10);
+          if (iVal6 != 0) {
+            Mem_Free(*(uint32_t *)(iVal6 + 4));
+            *(uint32_t *)(iVal6 + 4) = 0;
+            Mem_Free(iVal6);
           }
-          integerValue6 = *(int32_t *)(integerValue2 + 8);
-          Mem_Free(*(uint32_t *)(integerValue6 + 4));
-          *(uint32_t *)(integerValue6 + 4) = 0;
-          Mem_Free(integerValue6);
-          integerValue2 = *(int32_t *)(integerValue2 + 0xc);
-          if (0 < integerValue1) {
-            pointerValue4 = (int32_t *)(integerValue2 + 8);
-            integerValue6 = integerValue1;
+          iVal6 = *(int32_t *)(iVal2 + 8);
+          Mem_Free(*(uint32_t *)(iVal6 + 4));
+          *(uint32_t *)(iVal6 + 4) = 0;
+          Mem_Free(iVal6);
+          iVal2 = *(int32_t *)(iVal2 + 0xc);
+          if (0 < iVal1) {
+            ptrVal4 = (int32_t *)(iVal2 + 8);
+            iVal6 = iVal1;
             do {
-              Mem_Free(pointerValue4[-1]);
-              pointerValue4[-1] = 0;
-              if (*pointerValue4 != 0) {
-                Mem_Free(*pointerValue4);
-                *pointerValue4 = 0;
+              Mem_Free(ptrVal4[-1]);
+              ptrVal4[-1] = 0;
+              if (*ptrVal4 != 0) {
+                Mem_Free(*ptrVal4);
+                *ptrVal4 = 0;
               }
-              if (pointerValue4[1] != 0) {
-                Mem_Free(pointerValue4[1]);
-                pointerValue4[1] = 0;
+              if (ptrVal4[1] != 0) {
+                Mem_Free(ptrVal4[1]);
+                ptrVal4[1] = 0;
               }
-              pointerValue4 = pointerValue4 + 4;
-              integerValue6 = integerValue6 + -1;
-            } while (integerValue6 != 0);
+              ptrVal4 = ptrVal4 + 4;
+              iVal6 = iVal6 + -1;
+            } while (iVal6 != 0);
           }
-          Mem_Free(integerValue2);
+          Mem_Free(iVal2);
         }
-        parameter1 = parameter1 + 1;
-      } while (parameter1 < integerValue5);
+        arg1 = arg1 + 1;
+      } while (arg1 < iVal5);
     }
-    Mem_Free((&globalData_00a538f0)[integerValue3 * 10]);
-    (&globalData_00a538f0)[integerValue3 * 10] = 0;
-    Mem_Free((&globalData_00a538f4)[integerValue3 * 10]);
-    (&globalData_00a538f0)[integerValue3 * 10] = 0;
-    (&globalData_00a53914)[integerValue3 * 10] = 0;
-    (&globalData_00a538f4)[integerValue3 * 10] = 0;
+    Mem_Free((&globalData_00a538f0)[iVal3 * 10]);
+    (&globalData_00a538f0)[iVal3 * 10] = 0;
+    Mem_Free((&globalData_00a538f4)[iVal3 * 10]);
+    (&globalData_00a538f0)[iVal3 * 10] = 0;
+    (&globalData_00a53914)[iVal3 * 10] = 0;
+    (&globalData_00a538f4)[iVal3 * 10] = 0;
   }
   return;
 }

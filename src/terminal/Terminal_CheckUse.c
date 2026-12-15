@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_CheckUse
  * Module    : terminal
- * Signature : void Terminal_CheckUse(int32_t parameter1,int32_t parameter2)
+ * Signature : void Terminal_CheckUse(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "terminal.h"
 
-void Terminal_CheckUse(int32_t parameter1,int32_t parameter2)
+void Terminal_CheckUse(int32_t arg1,int32_t arg2)
 {
-  float floatValue1;
-  double stackDoubleValue_30;
-  double stackDoubleValue_28;
-  double stackDoubleValue_20;
-  double stackDoubleValue_18;
-  double stackDoubleValue_10;
-  double stackDoubleValue_8;
+  float fVal1;
+  double stackD_30;
+  double stackD_28;
+  double stackD_20;
+  double stackD_18;
+  double stackD_10;
+  double stackD_8;
 
-  if (*(char *)(parameter1 + 0x240) != '\0') {
-    Model_GetPoint(&stackDoubleValue_30,parameter1,1);
-    stackDoubleValue_30 = stackDoubleValue_30 + *(double *)(parameter1 + 0x20);
-    stackDoubleValue_28 = stackDoubleValue_28 + *(double *)(parameter1 + 0x28);
-    stackDoubleValue_20 = stackDoubleValue_20 + *(double *)(parameter1 + 0x30);
-    stackDoubleValue_18 = *(double *)(parameter2 + 8) - stackDoubleValue_30;
-    stackDoubleValue_10 = *(double *)(parameter2 + 0x10) - stackDoubleValue_28;
-    stackDoubleValue_8 = *(double *)(parameter2 + 0x18) - stackDoubleValue_20;
-    floatValue1 = *(float *)(parameter1 + 0x70) * (float)stackDoubleValue_18 +
-            *(float *)(parameter1 + 0x7c) * (float)stackDoubleValue_10 +
-            *(float *)(parameter1 + 0x88) * (float)stackDoubleValue_8;
-    if (0.0 < *(float *)(parameter1 + 0x74) * (float)stackDoubleValue_18 +
-              *(float *)(parameter1 + 0x80) * (float)stackDoubleValue_10 +
-              *(float *)(parameter1 + 0x8c) * (float)stackDoubleValue_8) {
-      if (floatValue1 < 0.0) {
-        floatValue1 = -floatValue1;
+  if (*(char *)(arg1 + 0x240) != '\0') {
+    Model_GetPoint(&stackD_30,arg1,1);
+    stackD_30 = stackD_30 + *(double *)(arg1 + 0x20);
+    stackD_28 = stackD_28 + *(double *)(arg1 + 0x28);
+    stackD_20 = stackD_20 + *(double *)(arg1 + 0x30);
+    stackD_18 = *(double *)(arg2 + 8) - stackD_30;
+    stackD_10 = *(double *)(arg2 + 0x10) - stackD_28;
+    stackD_8 = *(double *)(arg2 + 0x18) - stackD_20;
+    fVal1 = *(float *)(arg1 + 0x70) * (float)stackD_18 +
+            *(float *)(arg1 + 0x7c) * (float)stackD_10 +
+            *(float *)(arg1 + 0x88) * (float)stackD_8;
+    if (0.0 < *(float *)(arg1 + 0x74) * (float)stackD_18 +
+              *(float *)(arg1 + 0x80) * (float)stackD_10 +
+              *(float *)(arg1 + 0x8c) * (float)stackD_8) {
+      if (fVal1 < 0.0) {
+        fVal1 = -fVal1;
       }
-      if (floatValue1 < 3072.0) {
-        UseQuery_Consider(parameter2,parameter1,&stackDoubleValue_30);
+      if (fVal1 < 3072.0) {
+        UseQuery_Consider(arg2,arg1,&stackD_30);
         return;
       }
     }

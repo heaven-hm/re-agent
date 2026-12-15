@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_Clamp
  * Module    : ai
- * Signature : void AIStationaryGun_Clamp(int32_t parameter1)
+ * Signature : void AIStationaryGun_Clamp(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "ai.h"
 
-void AIStationaryGun_Clamp(int32_t parameter1)
+void AIStationaryGun_Clamp(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  float floatValue2;
-  int32_t integerValue3;
+  uint32_t uVal1;
+  float fVal2;
+  int32_t iVal3;
 
-  integerValue3 = *(int32_t *)(parameter1 + 0x1b8);
-  if (*(float *)(integerValue3 + 0x24) <= *(float *)(parameter1 + 0x1bc)) {
-    if (*(float *)(parameter1 + 0x1bc) <= *(float *)(integerValue3 + 0x20)) goto label_0046fa0c;
-    unsignedValue1 = *(uint32_t *)(integerValue3 + 0x20);
+  iVal3 = *(int32_t *)(arg1 + 0x1b8);
+  if (*(float *)(iVal3 + 0x24) <= *(float *)(arg1 + 0x1bc)) {
+    if (*(float *)(arg1 + 0x1bc) <= *(float *)(iVal3 + 0x20)) goto label_0046fa0c;
+    uVal1 = *(uint32_t *)(iVal3 + 0x20);
   }
   else {
-    unsignedValue1 = *(uint32_t *)(integerValue3 + 0x24);
+    uVal1 = *(uint32_t *)(iVal3 + 0x24);
   }
-  *(uint32_t *)(parameter1 + 0x1bc) = unsignedValue1;
+  *(uint32_t *)(arg1 + 0x1bc) = uVal1;
 label_0046fa0c:
-  if (*(float *)(integerValue3 + 0x28) < 6.2831855) {
-    floatValue2 = -*(float *)(integerValue3 + 0x28);
-    if (floatValue2 <= *(float *)(parameter1 + 0x1c0)) {
-      if (*(float *)(parameter1 + 0x1c0) <= *(float *)(integerValue3 + 0x28)) {
+  if (*(float *)(iVal3 + 0x28) < 6.2831855) {
+    fVal2 = -*(float *)(iVal3 + 0x28);
+    if (fVal2 <= *(float *)(arg1 + 0x1c0)) {
+      if (*(float *)(arg1 + 0x1c0) <= *(float *)(iVal3 + 0x28)) {
         return;
       }
-      floatValue2 = *(float *)(integerValue3 + 0x28);
+      fVal2 = *(float *)(iVal3 + 0x28);
     }
-    *(float *)(parameter1 + 0x1c0) = floatValue2;
+    *(float *)(arg1 + 0x1c0) = fVal2;
   }
   return;
 }

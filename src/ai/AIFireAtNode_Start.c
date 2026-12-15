@@ -3,7 +3,7 @@
  *
  * Name      : AIFireAtNode_Start
  * Module    : ai
- * Signature : void AIFireAtNode_Start(uint32_t parameter1,int32_t parameter2)
+ * Signature : void AIFireAtNode_Start(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "ai.h"
 
-void AIFireAtNode_Start(uint32_t parameter1,int32_t parameter2)
+void AIFireAtNode_Start(uint32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  *(CodePointer **)(parameter2 + 0x18) = AIFireAtNode_Update;
-  *(uint8_t *)(integerValue1 + 0x19) = 0;
-  *(uint32_t *)(integerValue1 + 0x14) = 0xffffffff;
+  iVal1 = *(int32_t *)(arg2 + 0x28);
+  *(CodePointer **)(arg2 + 0x18) = AIFireAtNode_Update;
+  *(uint8_t *)(iVal1 + 0x19) = 0;
+  *(uint32_t *)(iVal1 + 0x14) = 0xffffffff;
   return;
 }

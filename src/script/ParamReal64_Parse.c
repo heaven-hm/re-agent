@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal64_Parse
  * Module    : script
- * Signature : void ParamReal64_Parse(double *parameter1,int32_t *parameter2)
+ * Signature : void ParamReal64_Parse(double *arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "script.h"
 
-void ParamReal64_Parse(double *parameter1,int32_t *parameter2)
+void ParamReal64_Parse(double *arg1,int32_t *arg2)
 {
-  long double floatValue1;
+  long double fVal1;
 
-  ParamCursor_Need(parameter2,1);
-  floatValue1 = (long double)Script_GetArgReal(parameter2[1],*parameter2);
-  *parameter1 = (double)floatValue1;
-  *parameter2 = *parameter2 + 1;
+  ParamCursor_Need(arg2,1);
+  fVal1 = (long double)Script_GetArgReal(arg2[1],*arg2);
+  *arg1 = (double)fVal1;
+  *arg2 = *arg2 + 1;
   return;
 }

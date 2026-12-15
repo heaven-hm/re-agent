@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_SoundInfoHandler
  * Module    : human
- * Signature : void HumanView_SoundInfoHandler(int32_t parameter1,int32_t *parameter2)
+ * Signature : void HumanView_SoundInfoHandler(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanView_SoundInfoHandler(int32_t parameter1,int32_t *parameter2)
+void HumanView_SoundInfoHandler(int32_t arg1,int32_t *arg2)
 {
-  *parameter2 = parameter1 + 0xe0;
-  parameter2[1] = parameter1 + 0xf8;
-  parameter2[2] = 0;
+  *arg2 = arg1 + 0xe0;
+  arg2[1] = arg1 + 0xf8;
+  arg2[2] = 0;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Car_Delete
  * Module    : vehicle
- * Signature : void Car_Delete(int32_t parameter1)
+ * Signature : void Car_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "vehicle.h"
 
-void Car_Delete(int32_t parameter1)
+void Car_Delete(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
+  uint32_t uVal1;
+  int32_t iVal2;
 
-  Vehicle_Free(parameter1);
-  if (*(char *)(parameter1 + 0x2ed5) == '\0') {
-    unsignedValue1 = Game_GetWorld(parameter1);
-    DynCube_Remove(unsignedValue1);
+  Vehicle_Free(arg1);
+  if (*(char *)(arg1 + 0x2ed5) == '\0') {
+    uVal1 = Game_GetWorld(arg1);
+    DynCube_Remove(uVal1);
   }
-  unsignedValue1 = Game_GetTaskList3(parameter1);
-  QTaskList_Remove(unsignedValue1);
-  if (*(int32_t *)(parameter1 + 0x74c) != 0) {
-    QTaskList_Free(*(int32_t *)(parameter1 + 0x74c));
+  uVal1 = Game_GetTaskList3(arg1);
+  QTaskList_Remove(uVal1);
+  if (*(int32_t *)(arg1 + 0x74c) != 0) {
+    QTaskList_Free(*(int32_t *)(arg1 + 0x74c));
   }
-  integerValue2 = Task_GetId(parameter1);
-  if (-1 < integerValue2) {
-    integerValue2 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])(parameter1);
+  iVal2 = Task_GetId(arg1);
+  if (-1 < iVal2) {
+    iVal2 = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
     }
   }
-  VarString_Free(parameter1 + 0x928);
-  VarString_Free(parameter1 + 0x978);
-  VarString_Free(parameter1 + 0x9c8);
-  unsignedValue1 = Game_GetTaskList4(parameter1);
-  QTaskList_Remove(unsignedValue1);
-  AIDetection_RemoveRefs(parameter1 + 0xa90);
+  VarString_Free(arg1 + 0x928);
+  VarString_Free(arg1 + 0x978);
+  VarString_Free(arg1 + 0x9c8);
+  uVal1 = Game_GetTaskList4(arg1);
+  QTaskList_Remove(uVal1);
+  AIDetection_RemoveRefs(arg1 + 0xa90);
   return;
 }

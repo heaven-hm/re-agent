@@ -3,7 +3,7 @@
  *
  * Name      : crt_fwrite
  * Module    : core
- * Signature : uint32_t crt_fwrite(char *parameter1,uint32_t parameter2,uint32_t parameter3,int32_t *parameter4)
+ * Signature : uint32_t crt_fwrite(char *arg1,uint32_t arg2,uint32_t arg3,int32_t *arg4)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,70 +15,70 @@
  */
 #include "core.h"
 
-uint32_t crt_fwrite(char *parameter1,uint32_t parameter2,uint32_t parameter3,int32_t *parameter4)
+uint32_t crt_fwrite(char *arg1,uint32_t arg2,uint32_t arg3,int32_t *arg4)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
+  int32_t *ptrVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
 
-  pointerValue1 = parameter4;
-  unsignedValue5 = parameter2 * parameter3;
-  if (unsignedValue5 == 0) {
-    parameter3 = 0;
+  ptrVal1 = arg4;
+  uVal5 = arg2 * arg3;
+  if (uVal5 == 0) {
+    arg3 = 0;
   }
   else {
-    unsignedValue4 = unsignedValue5;
-    if ((*(uint16_t *)(parameter4 + 3) & 0x10c) == 0) {
-      parameter4 = (int32_t *)0x1000;
+    uVal4 = uVal5;
+    if ((*(uint16_t *)(arg4 + 3) & 0x10c) == 0) {
+      arg4 = (int32_t *)0x1000;
     }
     else {
-      parameter4 = (int32_t *)parameter4[6];
+      arg4 = (int32_t *)arg4[6];
     }
     do {
-      if (((pointerValue1[3] & 0x108U) == 0) || (unsignedValue6 = pointerValue1[1], unsignedValue6 == 0)) {
-        if (parameter4 <= unsignedValue4) {
-          if (((pointerValue1[3] & 0x108U) != 0) && (integerValue2 = Unresolved_004A6BD2(pointerValue1), integerValue2 != 0)) {
+      if (((ptrVal1[3] & 0x108U) == 0) || (uVal6 = ptrVal1[1], uVal6 == 0)) {
+        if (arg4 <= uVal4) {
+          if (((ptrVal1[3] & 0x108U) != 0) && (iVal2 = Unresolved_004A6BD2(ptrVal1), iVal2 != 0)) {
 label_00516e7a:
-            return (unsignedValue5 - unsignedValue4) / parameter2;
+            return (uVal5 - uVal4) / arg2;
           }
-          if (parameter4 == (int32_t *)0x0) {
-            unsignedValue6 = unsignedValue4;
+          if (arg4 == (int32_t *)0x0) {
+            uVal6 = uVal4;
           }
           else {
-            unsignedValue6 = unsignedValue4 - unsignedValue4 % (uint32_t)parameter4;
+            uVal6 = uVal4 - uVal4 % (uint32_t)arg4;
           }
-          unsignedValue3 = Unresolved_004ABEC7(pointerValue1[4],parameter1,unsignedValue6);
-          if ((unsignedValue3 == 0xffffffff) || (unsignedValue4 = unsignedValue4 - unsignedValue3, unsignedValue3 < unsignedValue6)) {
-            pointerValue1[3] = pointerValue1[3] | 0x20;
+          uVal3 = Unresolved_004ABEC7(ptrVal1[4],arg1,uVal6);
+          if ((uVal3 == 0xffffffff) || (uVal4 = uVal4 - uVal3, uVal3 < uVal6)) {
+            ptrVal1[3] = ptrVal1[3] | 0x20;
             goto label_00516e7a;
           }
           goto label_00516e31;
         }
-        integerValue2 = crt_flsbuf((int32_t)*parameter1,pointerValue1);
-        if (integerValue2 == -1) goto label_00516e7a;
-        parameter1 = parameter1 + 1;
-        parameter4 = (int32_t *)pointerValue1[6];
-        unsignedValue4 = unsignedValue4 - 1;
-        if ((int32_t)parameter4 < 1) {
-          parameter4 = (int32_t *)0x1;
+        iVal2 = crt_flsbuf((int32_t)*arg1,ptrVal1);
+        if (iVal2 == -1) goto label_00516e7a;
+        arg1 = arg1 + 1;
+        arg4 = (int32_t *)ptrVal1[6];
+        uVal4 = uVal4 - 1;
+        if ((int32_t)arg4 < 1) {
+          arg4 = (int32_t *)0x1;
         }
       }
       else {
-        unsignedValue3 = unsignedValue4;
-        if (unsignedValue6 <= unsignedValue4) {
-          unsignedValue3 = unsignedValue6;
+        uVal3 = uVal4;
+        if (uVal6 <= uVal4) {
+          uVal3 = uVal6;
         }
-        Unresolved_004AA7B0(*pointerValue1,parameter1,unsignedValue3);
-        pointerValue1[1] = pointerValue1[1] - unsignedValue3;
-        *pointerValue1 = *pointerValue1 + unsignedValue3;
-        unsignedValue4 = unsignedValue4 - unsignedValue3;
+        Unresolved_004AA7B0(*ptrVal1,arg1,uVal3);
+        ptrVal1[1] = ptrVal1[1] - uVal3;
+        *ptrVal1 = *ptrVal1 + uVal3;
+        uVal4 = uVal4 - uVal3;
 label_00516e31:
-        parameter1 = parameter1 + unsignedValue3;
+        arg1 = arg1 + uVal3;
       }
-    } while (unsignedValue4 != 0);
+    } while (uVal4 != 0);
   }
-  return parameter3;
+  return arg3;
 }

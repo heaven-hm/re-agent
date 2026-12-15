@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_FindCell
  * Module    : fx
- * Signature : double * RainObj_FindCell(int32_t parameter1,double *parameter2)
+ * Signature : double * RainObj_FindCell(int32_t arg1,double *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,40 +15,40 @@
  */
 #include "fx.h"
 
-double * RainObj_FindCell(int32_t parameter1,double *parameter2)
+double * RainObj_FindCell(int32_t arg1,double *arg2)
 {
-  float floatValue1;
-  double *doublePointer2;
-  int32_t integerValue3;
-  double *doublePointer4;
-  double *doublePointer5;
-  int32_t integerValue6;
-  int32_t localValue_10;
+  float fVal1;
+  double *dPtr2;
+  int32_t iVal3;
+  double *dPtr4;
+  double *dPtr5;
+  int32_t iVal6;
+  int32_t local_10;
 
-  floatValue1 = *(float *)(parameter1 + 0x2c7c) * 0.5;
-  localValue_10 = 0;
-  doublePointer4 = (double *)(parameter1 + 0x68);
+  fVal1 = *(float *)(arg1 + 0x2c7c) * 0.5;
+  local_10 = 0;
+  dPtr4 = (double *)(arg1 + 0x68);
   do {
-    integerValue6 = 0;
-    doublePointer5 = doublePointer4;
+    iVal6 = 0;
+    dPtr5 = dPtr4;
     do {
-      integerValue3 = 0;
-      doublePointer2 = doublePointer5;
+      iVal3 = 0;
+      dPtr2 = dPtr5;
       do {
-        if (((ABS(*doublePointer2 - *parameter2) <= (double)floatValue1) &&
-            (ABS((float)((long double)doublePointer2[1] - (long double)parameter2[1])) <= floatValue1)) &&
-           (ABS((float)((long double)doublePointer2[2] - (long double)parameter2[2])) <= floatValue1)) {
-          return doublePointer2;
+        if (((ABS(*dPtr2 - *arg2) <= (double)fVal1) &&
+            (ABS((float)((long double)dPtr2[1] - (long double)arg2[1])) <= fVal1)) &&
+           (ABS((float)((long double)dPtr2[2] - (long double)arg2[2])) <= fVal1)) {
+          return dPtr2;
         }
-        integerValue3 = integerValue3 + 1;
-        doublePointer2 = doublePointer2 + 4;
-      } while (integerValue3 < 7);
-      integerValue6 = integerValue6 + 1;
-      doublePointer5 = doublePointer5 + 0x1c;
-    } while (integerValue6 < 7);
-    doublePointer4 = doublePointer4 + 0xc4;
-    localValue_10 = localValue_10 + 1;
-    if (6 < localValue_10) {
+        iVal3 = iVal3 + 1;
+        dPtr2 = dPtr2 + 4;
+      } while (iVal3 < 7);
+      iVal6 = iVal6 + 1;
+      dPtr5 = dPtr5 + 0x1c;
+    } while (iVal6 < 7);
+    dPtr4 = dPtr4 + 0xc4;
+    local_10 = local_10 + 1;
+    if (6 < local_10) {
       return (double *)0x0;
     }
   } while( true );

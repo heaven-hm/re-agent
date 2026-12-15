@@ -17,8 +17,8 @@
 
 void Display_Open(void)
 {
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  uint32_t local_8;
+  uint32_t local_4;
 
   if (globalData_005ca02c == '\0') {
     igi_subpiece8((const void *)&(globalData_005c9fa8), 0) = 0;
@@ -41,9 +41,9 @@ void Display_Open(void)
     globalData_0054233c = Primitive_Register(string_SnapshotPrimitive_0054236c);
     Direct3D_Init();
     Offscreen_Init();
-    localValue_8 = Display_GetOpenMethod();
-    localValue_4 = 0;
-    RenderMode_ForEach(Display_CallMethodCB,&localValue_8);
+    local_8 = Display_GetOpenMethod();
+    local_4 = 0;
+    RenderMode_ForEach(Display_CallMethodCB,&local_8);
     Error_SetHandler(Display_ErrorHandler);
     Warning_SetHandler(DisplayRender_Invoke4);
     Error_SetMessageBoxHandler(DisplayRender_Invoke4);

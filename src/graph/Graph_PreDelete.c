@@ -3,7 +3,7 @@
  *
  * Name      : Graph_PreDelete
  * Module    : graph
- * Signature : void Graph_PreDelete(int32_t parameter1)
+ * Signature : void Graph_PreDelete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,48 +15,48 @@
  */
 #include "graph.h"
 
-void Graph_PreDelete(int32_t parameter1)
+void Graph_PreDelete(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  int32_t *pointerValue6;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
+  int32_t iVal4;
+  int32_t iVal5;
+  int32_t *ptrVal6;
 
-  unsignedPointer3 = (uint32_t *)*globalData_00a77248;
-  unsignedPointer2 = globalData_00a77248;
+  uPtr3 = (uint32_t *)*globalData_00a77248;
+  uPtr2 = globalData_00a77248;
   do {
-    unsignedPointer1 = unsignedPointer3;
-    if (unsignedPointer1 == (uint32_t *)0x0) {
+    uPtr1 = uPtr3;
+    if (uPtr1 == (uint32_t *)0x0) {
 label_004fadf0:
-      integerValue5 = 0;
-      if (0 < *(int32_t *)(parameter1 + 0x58)) {
+      iVal5 = 0;
+      if (0 < *(int32_t *)(arg1 + 0x58)) {
         do {
-          integerValue4 = Graph_GetNode(parameter1,integerValue5);
-          if (integerValue4 != 0) {
-            pointerValue6 = (int32_t *)(integerValue4 + 0x13c);
-            integerValue4 = 0x40;
+          iVal4 = Graph_GetNode(arg1,iVal5);
+          if (iVal4 != 0) {
+            ptrVal6 = (int32_t *)(iVal4 + 0x13c);
+            iVal4 = 0x40;
             do {
-              if (*pointerValue6 != 0) {
-                GraphLink_Free(*pointerValue6);
+              if (*ptrVal6 != 0) {
+                GraphLink_Free(*ptrVal6);
               }
-              pointerValue6 = pointerValue6 + 1;
-              integerValue4 = integerValue4 + -1;
-            } while (integerValue4 != 0);
+              ptrVal6 = ptrVal6 + 1;
+              iVal4 = iVal4 + -1;
+            } while (iVal4 != 0);
           }
-          integerValue5 = integerValue5 + 1;
-        } while (integerValue5 < *(int32_t *)(parameter1 + 0x58));
+          iVal5 = iVal5 + 1;
+        } while (iVal5 < *(int32_t *)(arg1 + 0x58));
       }
       return;
     }
-    if (((int32_t *)unsignedPointer2[2] != (int32_t *)0x0) && (*(int32_t *)unsignedPointer2[2] == parameter1)) {
-      TaskRef_Remove(unsignedPointer2[2]);
-      List_Remove(unsignedPointer2);
-      Mem_Free(unsignedPointer2);
+    if (((int32_t *)uPtr2[2] != (int32_t *)0x0) && (*(int32_t *)uPtr2[2] == arg1)) {
+      TaskRef_Remove(uPtr2[2]);
+      List_Remove(uPtr2);
+      Mem_Free(uPtr2);
       goto label_004fadf0;
     }
-    unsignedPointer3 = (uint32_t *)*unsignedPointer1;
-    unsignedPointer2 = unsignedPointer1;
+    uPtr3 = (uint32_t *)*uPtr1;
+    uPtr2 = uPtr1;
   } while( true );
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_CreateHandler
  * Module    : human
- * Signature : void Soldier_CreateHandler(int32_t parameter1,uint32_t parameter2)
+ * Signature : void Soldier_CreateHandler(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "human.h"
 
-void Soldier_CreateHandler(int32_t parameter1,uint32_t parameter2)
+void Soldier_CreateHandler(int32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
 
-  unsignedPointer3 = (uint32_t *)(parameter1 + 0xcf8);
-  for (integerValue2 = 0x16; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer3 = 0;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  uPtr3 = (uint32_t *)(arg1 + 0xcf8);
+  for (iVal2 = 0x16; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr3 = 0;
+    uPtr3 = uPtr3 + 1;
   }
-  unsignedValue1 = Human_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue1 & 0xffff])(parameter1,parameter2);
-  StateMachine_Init(parameter1 + 0x2ec,Soldier_UpdateInput,&globalPointer_Soldier_StandEnter_0053ec10,0,1,
+  uVal1 = Human_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[uVal1 & 0xffff])(arg1,arg2);
+  StateMachine_Init(arg1 + 0x2ec,Soldier_UpdateInput,&globalPointer_Soldier_StandEnter_0053ec10,0,1,
                     &globalData_0053ecd8);
-  *(uint8_t **)(parameter1 + 0x338) = &globalData_0053ed10;
-  Human_InitDamage(parameter1,&globalData_0053f1d0);
-  *(uint32_t *)(parameter1 + 0xcfc) = 0xffffffff;
-  *(uint8_t *)(parameter1 + 0xd00) = 1;
-  *(uint8_t *)(parameter1 + 0xd01) = 0;
-  *(uint32_t *)(parameter1 + 0xd08) = 0;
-  *(uint32_t *)(parameter1 + 0xd04) = 0x3ea8f5c3;
-  *(uint32_t *)(parameter1 + 0xcf8) = 1;
+  *(uint8_t **)(arg1 + 0x338) = &globalData_0053ed10;
+  Human_InitDamage(arg1,&globalData_0053f1d0);
+  *(uint32_t *)(arg1 + 0xcfc) = 0xffffffff;
+  *(uint8_t *)(arg1 + 0xd00) = 1;
+  *(uint8_t *)(arg1 + 0xd01) = 0;
+  *(uint32_t *)(arg1 + 0xd08) = 0;
+  *(uint32_t *)(arg1 + 0xd04) = 0x3ea8f5c3;
+  *(uint32_t *)(arg1 + 0xcf8) = 1;
   return;
 }

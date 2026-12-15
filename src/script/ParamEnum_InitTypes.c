@@ -17,17 +17,17 @@
 
 void ParamEnum_InitTypes(void)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Param_Int32();
-  globalData_0054e160 = ParamType_New(string_EnumInt32_0054e1a0,unsignedValue1);
-  unsignedValue1 = Param_Real32();
-  globalData_0054e150 = ParamType_New(string_EnumReal32_0054e194,unsignedValue1);
-  unsignedValue1 = Param_String16();
-  globalData_0054e154 = ParamType_New(string_EnumString16_0054e184,unsignedValue1);
-  unsignedValue1 = Param_String32();
-  globalData_0054e158 = ParamType_New(string_EnumString32_0054e174,unsignedValue1);
-  unsignedValue1 = Param_String256();
-  globalData_0054e15c = ParamType_New(string_EnumString256_0054e164,unsignedValue1);
+  uVal1 = Param_Int32();
+  globalData_0054e160 = ParamType_New(string_EnumInt32_0054e1a0,uVal1);
+  uVal1 = Param_Real32();
+  globalData_0054e150 = ParamType_New(string_EnumReal32_0054e194,uVal1);
+  uVal1 = Param_String16();
+  globalData_0054e154 = ParamType_New(string_EnumString16_0054e184,uVal1);
+  uVal1 = Param_String32();
+  globalData_0054e158 = ParamType_New(string_EnumString32_0054e174,uVal1);
+  uVal1 = Param_String256();
+  globalData_0054e15c = ParamType_New(string_EnumString256_0054e164,uVal1);
   return;
 }

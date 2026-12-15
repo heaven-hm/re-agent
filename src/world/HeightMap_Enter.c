@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Enter
  * Module    : world
- * Signature : void HeightMap_Enter(int32_t parameter1)
+ * Signature : void HeightMap_Enter(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "world.h"
 
-void HeightMap_Enter(int32_t parameter1)
+void HeightMap_Enter(int32_t arg1)
 {
-  if ((*(int32_t *)(parameter1 + 0xbc) < 0) ||
-     (*(int32_t *)(*(int32_t *)(*(int32_t *)(parameter1 + 0x68) + 0xdd0) + *(int32_t *)(parameter1 + 0xbc) * 0xc) == 0)) {
-    *(uint32_t *)(parameter1 + 0xe8) = 0;
+  if ((*(int32_t *)(arg1 + 0xbc) < 0) ||
+     (*(int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0x68) + 0xdd0) + *(int32_t *)(arg1 + 0xbc) * 0xc) == 0)) {
+    *(uint32_t *)(arg1 + 0xe8) = 0;
     return;
   }
-  *(uint32_t *)(parameter1 + 0xe8) = 1;
-  *(int32_t *)(&globalData_00b97d40 + globalData_00b97df4 * 4) = *(int32_t *)(parameter1 + 0xf8) + 1;
-  globalData_00ba2058 = *(int32_t *)(parameter1 + 0xf8) + 1;
+  *(uint32_t *)(arg1 + 0xe8) = 1;
+  *(int32_t *)(&globalData_00b97d40 + globalData_00b97df4 * 4) = *(int32_t *)(arg1 + 0xf8) + 1;
+  globalData_00ba2058 = *(int32_t *)(arg1 + 0xf8) + 1;
   globalData_00b97df4 = globalData_00b97df4 + 1;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AnimScaleTask_Create
  * Module    : anim
- * Signature : void AnimScaleTask_Create(int32_t parameter1)
+ * Signature : void AnimScaleTask_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,48 +15,48 @@
  */
 #include "anim.h"
 
-void AnimScaleTask_Create(int32_t parameter1)
+void AnimScaleTask_Create(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
 
-  *(uint32_t *)(parameter1 + 0x20154) = 0xffffffff;
-  *(uint32_t *)(parameter1 + 0x2014c) = 0xffffffff;
-  *(uint32_t *)(parameter1 + 0x20) = 0;
-  *(uint32_t *)(parameter1 + 0x28) = 0;
-  *(uint32_t *)(parameter1 + 0x30) = 0;
-  *(uint32_t *)(parameter1 + 0x24) = 0;
-  *(uint32_t *)(parameter1 + 0x2c) = 0;
-  *(uint32_t *)(parameter1 + 0x34) = 0;
-  *(uint32_t *)(parameter1 + 0x38) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x3c) = 0;
-  *(uint32_t *)(parameter1 + 0x40) = 0;
-  *(uint32_t *)(parameter1 + 0x44) = 0;
-  *(uint32_t *)(parameter1 + 0x48) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x4c) = 0;
-  *(uint32_t *)(parameter1 + 0x50) = 0;
-  *(uint32_t *)(parameter1 + 0x54) = 0;
-  *(uint32_t *)(parameter1 + 0x58) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x5c) = 0;
-  *(uint32_t *)(parameter1 + 0x20150) = 1;
-  *(uint8_t *)(parameter1 + 0xf4) = 0x20;
-  *(uint32_t *)(parameter1 + 0xf8) = 0;
-  *(uint8_t *)(parameter1 + 0x200f4) = 1;
-  *(uint8_t *)(parameter1 + 0x200f5) = 0;
-  *(uint32_t *)(parameter1 + 0x20148) = 0;
-  VarString_Init(parameter1 + 0x200f8);
-  unsignedPointer3 = (uint32_t *)(parameter1 + 0x6c);
-  for (integerValue2 = 0x22; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer3 = 0;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  *(uint32_t *)(arg1 + 0x20154) = 0xffffffff;
+  *(uint32_t *)(arg1 + 0x2014c) = 0xffffffff;
+  *(uint32_t *)(arg1 + 0x20) = 0;
+  *(uint32_t *)(arg1 + 0x28) = 0;
+  *(uint32_t *)(arg1 + 0x30) = 0;
+  *(uint32_t *)(arg1 + 0x24) = 0;
+  *(uint32_t *)(arg1 + 0x2c) = 0;
+  *(uint32_t *)(arg1 + 0x34) = 0;
+  *(uint32_t *)(arg1 + 0x38) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x3c) = 0;
+  *(uint32_t *)(arg1 + 0x40) = 0;
+  *(uint32_t *)(arg1 + 0x44) = 0;
+  *(uint32_t *)(arg1 + 0x48) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x4c) = 0;
+  *(uint32_t *)(arg1 + 0x50) = 0;
+  *(uint32_t *)(arg1 + 0x54) = 0;
+  *(uint32_t *)(arg1 + 0x58) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x5c) = 0;
+  *(uint32_t *)(arg1 + 0x20150) = 1;
+  *(uint8_t *)(arg1 + 0xf4) = 0x20;
+  *(uint32_t *)(arg1 + 0xf8) = 0;
+  *(uint8_t *)(arg1 + 0x200f4) = 1;
+  *(uint8_t *)(arg1 + 0x200f5) = 0;
+  *(uint32_t *)(arg1 + 0x20148) = 0;
+  VarString_Init(arg1 + 0x200f8);
+  uPtr3 = (uint32_t *)(arg1 + 0x6c);
+  for (iVal2 = 0x22; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr3 = 0;
+    uPtr3 = uPtr3 + 1;
   }
-  *(uint32_t *)(parameter1 + 100) = 0;
-  *(uint32_t *)(parameter1 + 0x60) = 0;
-  unsignedValue1 = AnimTask_GetList((uint32_t *)(parameter1 + 0x60));
-  List_AddTail(unsignedValue1);
-  *(int32_t *)(parameter1 + 0x68) = parameter1;
-  *(uint32_t *)(parameter1 + 0x20160) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x20164) = 0;
+  *(uint32_t *)(arg1 + 100) = 0;
+  *(uint32_t *)(arg1 + 0x60) = 0;
+  uVal1 = AnimTask_GetList((uint32_t *)(arg1 + 0x60));
+  List_AddTail(uVal1);
+  *(int32_t *)(arg1 + 0x68) = arg1;
+  *(uint32_t *)(arg1 + 0x20160) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x20164) = 0;
   return;
 }

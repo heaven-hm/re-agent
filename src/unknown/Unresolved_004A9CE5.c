@@ -17,12 +17,12 @@
 
 uint32_t Unresolved_004A9CE5(void)
 {
-  uint32_t unsignedValue1;
-  int32_t inputRegister;
+  uint32_t uVal1;
+  int32_t inEDX;
 
-  unsignedValue1 = *(uint32_t *)(inputRegister + 4) & 0x7ff00000;
-  if (unsignedValue1 == 0x7ff00000) {
-    return *(uint32_t *)(inputRegister + 4);
+  uVal1 = *(uint32_t *)(inEDX + 4) & 0x7ff00000;
+  if (uVal1 == 0x7ff00000) {
+    return *(uint32_t *)(inEDX + 4);
   }
-  return unsignedValue1;
+  return uVal1;
 }

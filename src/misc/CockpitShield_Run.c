@@ -3,7 +3,7 @@
  *
  * Name      : CockpitShield_Run
  * Module    : misc
- * Signature : void CockpitShield_Run(int32_t parameter1)
+ * Signature : void CockpitShield_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "misc.h"
 
-void CockpitShield_Run(int32_t parameter1)
+void CockpitShield_Run(int32_t arg1)
 {
-  float floatValue1;
+  float fVal1;
 
-  if (*(char *)(*(int32_t *)(parameter1 + 0x130) + 0x82c) == '\0') {
-    floatValue1 = 0.0;
+  if (*(char *)(*(int32_t *)(arg1 + 0x130) + 0x82c) == '\0') {
+    fVal1 = 0.0;
   }
   else {
-    floatValue1 = **(float **)(parameter1 + 0x138) * 0.017453292;
+    fVal1 = **(float **)(arg1 + 0x138) * 0.017453292;
   }
-  if (floatValue1 == *(float *)(parameter1 + 0x13c)) {
+  if (fVal1 == *(float *)(arg1 + 0x13c)) {
     return;
   }
-  *(float *)(parameter1 + 0x13c) = floatValue1 * 0.01999998 + *(float *)(parameter1 + 0x13c) * 0.98;
+  *(float *)(arg1 + 0x13c) = fVal1 * 0.01999998 + *(float *)(arg1 + 0x13c) * 0.98;
   return;
 }

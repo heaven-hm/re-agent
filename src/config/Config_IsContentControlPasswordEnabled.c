@@ -3,7 +3,7 @@
  *
  * Name      : Config_IsContentControlPasswordEnabled
  * Module    : config
- * Signature : void Config_IsContentControlPasswordEnabled(int32_t *parameter1)
+ * Signature : void Config_IsContentControlPasswordEnabled(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "config.h"
 
-void Config_IsContentControlPasswordEnabled(int32_t *parameter1)
+void Config_IsContentControlPasswordEnabled(int32_t *arg1)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t *pointerValue4;
-  char *codePointer5;
+  char cVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t *ptrVal4;
+  char *cPtr5;
   int32_t aiStack_18 [2];
-  double stackDoubleValue_10;
-  uint8_t *stackUnsignedPointer_8;
+  double stackD_10;
+  uint8_t *stackUPtr_8;
 
-  unsignedValue2 = 0xffffffff;
-  codePointer5 = &globalData_00bc79c8;
+  uVal2 = 0xffffffff;
+  cPtr5 = &globalData_00bc79c8;
   do {
-    if (unsignedValue2 == 0) break;
-    unsignedValue2 = unsignedValue2 - 1;
-    characterValue1 = *codePointer5;
-    codePointer5 = codePointer5 + 1;
-  } while (characterValue1 != '\0');
-  aiStack_18[0] = ~unsignedValue2 - 1;
-  unsignedValue2 = 0xffffffff;
-  codePointer5 = &globalData_00bc79c8;
+    if (uVal2 == 0) break;
+    uVal2 = uVal2 - 1;
+    cVal1 = *cPtr5;
+    cPtr5 = cPtr5 + 1;
+  } while (cVal1 != '\0');
+  aiStack_18[0] = ~uVal2 - 1;
+  uVal2 = 0xffffffff;
+  cPtr5 = &globalData_00bc79c8;
   do {
-    if (unsignedValue2 == 0) break;
-    unsignedValue2 = unsignedValue2 - 1;
-    characterValue1 = *codePointer5;
-    codePointer5 = codePointer5 + 1;
-  } while (characterValue1 != '\0');
-  stackUnsignedPointer_8 = &globalData_00567c74;
-  stackDoubleValue_10 = (double)(~unsignedValue2 - 1);
-  pointerValue4 = aiStack_18;
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *parameter1 = *pointerValue4;
-    pointerValue4 = pointerValue4 + 1;
-    parameter1 = parameter1 + 1;
+    if (uVal2 == 0) break;
+    uVal2 = uVal2 - 1;
+    cVal1 = *cPtr5;
+    cPtr5 = cPtr5 + 1;
+  } while (cVal1 != '\0');
+  stackUPtr_8 = &globalData_00567c74;
+  stackD_10 = (double)(~uVal2 - 1);
+  ptrVal4 = aiStack_18;
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *arg1 = *ptrVal4;
+    ptrVal4 = ptrVal4 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

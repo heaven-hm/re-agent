@@ -17,25 +17,29 @@
 
 void Afterburner_Init(void)
 {
-  uint16_t unsignedValue1;
-  uint32_t unsignedValue2;
-  uint16_t extraOutputRegister;
+  uint16_t uVal1;
+  uint32_t uVal2;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint16_t extraOutVar02;
+  uint16_t extraOutVar03;
 
-  unsignedValue2 = MagicObj_GetType(0,0);
-  unsignedValue1 = TaskType_New(string_Afterburner_0053bd74,0x140,unsignedValue2);
-  _globalData_0057bcf8 = ((uint32_t)(((uint64_t)(globalData_0057bcf8_2) << 16) | ((uint64_t)(unsignedValue1) & 0xFFFFULL)));
+  uVal2 = MagicObj_GetType(0,0);
+  uVal1 = TaskType_New(string_Afterburner_0053bd74,0x140,uVal2);
+  _globalData_0057bcf8 = ((uint32_t)(((uint64_t)(globalData_0057bcf8_2) << 16) | ((uint64_t)(uVal1) & 0xFFFFULL)));
   globalData_00bc2364 = Primitive_Register(string_AfterburnerPrimitive_0053bd5c);
   Primitive_SetHandler(globalData_00bc2364,Afterburner_DrawPrim);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),0,Afterburner_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),1,Afterburner_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),2,EditorMagicObj_Delete);
-  unsignedValue2 = MagicObj_GetMoveEvent(Afterburner_Move);
-  QTask_RemoveEventCallback(_globalData_0057bcf8 & 0xffff,unsignedValue2);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),4,Afterburner_Draw);
-  unsignedValue2 = Screen_GetDrawEvent(0);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),unsignedValue2);
-  unsignedValue2 = RigidDynCubeObj_GetEvent2(0);
-  QTask_RemoveEventCallback(_globalData_0057bcf8 & 0xffff,unsignedValue2);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),0,Afterburner_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),1,Afterburner_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),2,EditorMagicObj_Delete);
+  uVal2 = MagicObj_GetMoveEvent(Afterburner_Move);
+  QTask_RemoveEventCallback(_globalData_0057bcf8 & 0xffff,uVal2);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),4,Afterburner_Draw);
+  uVal2 = Screen_GetDrawEvent(0);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057bcf8) & 0xFFFFULL))),uVal2);
+  uVal2 = RigidDynCubeObj_GetEvent2(0);
+  QTask_RemoveEventCallback(_globalData_0057bcf8 & 0xffff,uVal2);
   Script_RegisterConstant(string_TASKTYPE_AFTERBURNER_0053bd44,_globalData_0057bcf8 & 0xffff);
   return;
 }

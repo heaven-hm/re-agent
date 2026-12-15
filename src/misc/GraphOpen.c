@@ -3,7 +3,7 @@
  *
  * Name      : GraphOpen
  * Module    : misc
- * Signature : void GraphOpen(uint32_t parameter1,int32_t parameter2)
+ * Signature : void GraphOpen(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,54 +15,54 @@
  */
 #include "misc.h"
 
-void GraphOpen(uint32_t parameter1,int32_t parameter2)
+void GraphOpen(uint32_t arg1,int32_t arg2)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t localValue_20;
-  uint8_t localValue_1c [4];
-  int32_t localValue_18;
-  uint8_t *localValue_14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint32_t local_20;
+  uint8_t local_1c [4];
+  int32_t local_18;
+  uint8_t *local_14;
+  uint32_t local_10;
+  uint32_t local_c;
+  uint32_t local_8;
+  uint32_t local_4;
 
-  integerValue2 = parameter2;
-  localValue_18 = QFile_ReadWrite(parameter2,&globalData_0053b604);
-  if (localValue_18 == 0) {
-    Warning_Show(string_Unable_to_open_s_for_reading_0054e410,integerValue2);
+  iVal2 = arg2;
+  local_18 = QFile_ReadWrite(arg2,&globalData_0053b604);
+  if (local_18 == 0) {
+    Warning_Show(string_Unable_to_open_s_for_reading_0054e410,iVal2);
     return;
   }
-  localValue_14 = localValue_1c;
-  File_Read(localValue_18,&parameter2,4);
-  unsignedValue1 = parameter1;
-  if (parameter2 == -0x112234) {
-    localValue_10 = parameter1;
-    localValue_c = 0;
-    localValue_8 = 0;
-    integerValue2 = File_Eof(localValue_18);
-    while (integerValue2 == 0) {
-      GraphStream_ReadInt(localValue_1c,&localValue_20);
-      integerValue2 = GraphStream_Find(localValue_20);
-      if (integerValue2 == 0) {
-        GraphStream_Skip(localValue_1c,2);
+  local_14 = local_1c;
+  File_Read(local_18,&arg2,4);
+  uVal1 = arg1;
+  if (arg2 == -0x112234) {
+    local_10 = arg1;
+    local_c = 0;
+    local_8 = 0;
+    iVal2 = File_Eof(local_18);
+    while (iVal2 == 0) {
+      GraphStream_ReadInt(local_1c,&local_20);
+      iVal2 = GraphStream_Find(local_20);
+      if (iVal2 == 0) {
+        GraphStream_Skip(local_1c,2);
       }
       else {
-        GraphStream_ReadByte(localValue_1c,&parameter1);
-        localValue_4 = parameter1 & 0xff;
-        (**(CodePointer **)(integerValue2 + 0x10))(&localValue_14);
+        GraphStream_ReadByte(local_1c,&arg1);
+        local_4 = arg1 & 0xff;
+        (**(CodePointer **)(iVal2 + 0x10))(&local_14);
       }
-      integerValue2 = File_Eof(localValue_18);
+      iVal2 = File_Eof(local_18);
     }
-    Debug_Log(unsignedValue1,0);
+    Debug_Log(uVal1,0);
   }
   else {
-    File_Flush(localValue_18);
-    File_Seek(localValue_18,0,0);
-    Graph_Read(parameter1,localValue_1c);
+    File_Flush(local_18);
+    File_Seek(local_18,0,0);
+    Graph_Read(arg1,local_1c);
   }
-  File_Flush(localValue_18);
-  File_Close(localValue_18);
+  File_Flush(local_18);
+  File_Close(local_18);
   return;
 }

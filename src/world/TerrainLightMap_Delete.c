@@ -3,7 +3,7 @@
  *
  * Name      : TerrainLightMap_Delete
  * Module    : world
- * Signature : void TerrainLightMap_Delete(int32_t parameter1)
+ * Signature : void TerrainLightMap_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "world.h"
 
-void TerrainLightMap_Delete(int32_t parameter1)
+void TerrainLightMap_Delete(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
 
-  if (*(char *)(parameter1 + 0xcd) != '\0') {
-    if (*(char *)(parameter1 + 0xca) == '\0') {
-      integerValue2 = *(int32_t *)(parameter1 + 0xd8);
-      integerValue3 = *(int32_t *)(*(int32_t *)(parameter1 + 0x68) + 0xdec);
-      integerValue1 = integerValue3 + -1;
-      if (integerValue2 != integerValue1) {
-        integerValue3 = *(int32_t *)(&globalData_00bc009c + integerValue3 * 4);
-        (&globalData_00bc00a0)[integerValue2] = integerValue3;
-        *(int32_t *)(integerValue3 + 0xd8) = integerValue2;
+  if (*(char *)(arg1 + 0xcd) != '\0') {
+    if (*(char *)(arg1 + 0xca) == '\0') {
+      iVal2 = *(int32_t *)(arg1 + 0xd8);
+      iVal3 = *(int32_t *)(*(int32_t *)(arg1 + 0x68) + 0xdec);
+      iVal1 = iVal3 + -1;
+      if (iVal2 != iVal1) {
+        iVal3 = *(int32_t *)(&globalData_00bc009c + iVal3 * 4);
+        (&globalData_00bc00a0)[iVal2] = iVal3;
+        *(int32_t *)(iVal3 + 0xd8) = iVal2;
       }
-      *(int32_t *)(*(int32_t *)(parameter1 + 0x68) + 0xdec) = integerValue1;
-      if ((*(int32_t *)(parameter1 + 0x108) != 0) && ((&globalData_00b81b24)[*(int32_t *)(parameter1 + 0xdc) * 0xb] == 0)
+      *(int32_t *)(*(int32_t *)(arg1 + 0x68) + 0xdec) = iVal1;
+      if ((*(int32_t *)(arg1 + 0x108) != 0) && ((&globalData_00b81b24)[*(int32_t *)(arg1 + 0xdc) * 0xb] == 0)
          ) {
-        Texture_Free(*(int32_t *)(parameter1 + 0x108));
+        Texture_Free(*(int32_t *)(arg1 + 0x108));
       }
     }
-    DynCube_Remove(*(uint32_t *)(parameter1 + 0x68),parameter1);
+    DynCube_Remove(*(uint32_t *)(arg1 + 0x68),arg1);
   }
   return;
 }

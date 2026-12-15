@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathGuide_ParamsChanged
  * Module    : anim
- * Signature : void SplinePathGuide_ParamsChanged(int32_t parameter1)
+ * Signature : void SplinePathGuide_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "anim.h"
 
-void SplinePathGuide_ParamsChanged(int32_t parameter1)
+void SplinePathGuide_ParamsChanged(int32_t arg1)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
+  float fVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
 
   _globalData_00a8375c = 0;
-  if (0.0 <= *(float *)(parameter1 + 0x40)) {
-    if (*(float *)(parameter1 + 0x40) <= 1.0) {
-      floatValue1 = *(float *)(parameter1 + 0x40);
+  if (0.0 <= *(float *)(arg1 + 0x40)) {
+    if (*(float *)(arg1 + 0x40) <= 1.0) {
+      fVal1 = *(float *)(arg1 + 0x40);
     }
     else {
-      floatValue1 = 1.0;
+      fVal1 = 1.0;
     }
   }
   else {
-    floatValue1 = 0.0;
+    fVal1 = 0.0;
   }
-  *(float *)(parameter1 + 0x40) = floatValue1;
-  if (0.0 < floatValue1) {
-    SplinePathGuide_SetStart(parameter1);
+  *(float *)(arg1 + 0x40) = fVal1;
+  if (0.0 < fVal1) {
+    SplinePathGuide_SetStart(arg1);
   }
-  if (*(int32_t *)(parameter1 + 0x34) == 0) {
-    unsignedValue3 = *(uint32_t *)(parameter1 + 0x2c) & 0xfffffffe;
-  }
-  else {
-    unsignedValue3 = *(uint32_t *)(parameter1 + 0x2c) | 1;
-  }
-  *(uint32_t *)(parameter1 + 0x2c) = unsignedValue3;
-  if (*(float *)(parameter1 + 0x3c) <= 0.0) {
-    unsignedValue2 = 0;
+  if (*(int32_t *)(arg1 + 0x34) == 0) {
+    uVal3 = *(uint32_t *)(arg1 + 0x2c) & 0xfffffffe;
   }
   else {
-    unsignedValue2 = *(uint32_t *)(parameter1 + 0x3c);
+    uVal3 = *(uint32_t *)(arg1 + 0x2c) | 1;
   }
-  *(uint32_t *)(parameter1 + 0x3c) = unsignedValue2;
-  if (0 < *(int32_t *)(parameter1 + 0x24)) {
-    integerValue4 = Task_FindById(*(int32_t *)(parameter1 + 0x24));
-    if ((integerValue4 != 0) &&
-       ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054ed53 * 0x180 + (uint32_t)*(uint16_t *)(integerValue4 + 0x1c)] !=
+  *(uint32_t *)(arg1 + 0x2c) = uVal3;
+  if (*(float *)(arg1 + 0x3c) <= 0.0) {
+    uVal2 = 0;
+  }
+  else {
+    uVal2 = *(uint32_t *)(arg1 + 0x3c);
+  }
+  *(uint32_t *)(arg1 + 0x3c) = uVal2;
+  if (0 < *(int32_t *)(arg1 + 0x24)) {
+    iVal4 = Task_FindById(*(int32_t *)(arg1 + 0x24));
+    if ((iVal4 != 0) &&
+       ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054ed53 * 0x180 + (uint32_t)*(uint16_t *)(iVal4 + 0x1c)] !=
         (CodePointer *)0x0)) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054ed53 * 0x180 + (uint32_t)*(uint16_t *)(integerValue4 + 0x1c)])
-                (integerValue4,0);
+      (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054ed53 * 0x180 + (uint32_t)*(uint16_t *)(iVal4 + 0x1c)])
+                (iVal4,0);
     }
   }
   return;

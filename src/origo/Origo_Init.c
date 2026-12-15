@@ -17,34 +17,44 @@
 
 void Origo_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  uint8_t localValue_130 [248];
-  uint8_t localValue_38 [56];
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint16_t extraOutVar02;
+  uint16_t extraOutVar03;
+  uint16_t extraOutVar04;
+  uint16_t extraOutVar05;
+  uint16_t extraOutVar06;
+  uint16_t extraOutVar07;
+  uint16_t extraOutVar08;
+  uint16_t extraOutVar09;
+  uint8_t local_130 [248];
+  uint8_t local_38 [56];
 
-  unsignedValue1 = RigidDynCubeObj_GetType(0,0);
-  unsignedValue1 = TaskType_New(string_Origo_0054f010,0x130,unsignedValue1);
-  globalData_00a83854 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,Origo_Create);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),4,Debug_Log);
+  uVal1 = RigidDynCubeObj_GetType(0,0);
+  uVal1 = TaskType_New(string_Origo_0054f010,0x130,uVal1);
+  globalData_00a83854 = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,0,Origo_Create);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),4,Debug_Log);
   QTask_RemoveEventCallback
-            (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),7,Origo_GetBounds);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),2,Origo_Delete);
-  unsignedValue1 = Param_GetTableEvent(Origo_GetParams);
-  QTask_RemoveEventCallback(globalData_00a83854,unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(Origo_Changed);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),unsignedValue1);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),10,0);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),0xb,0);
-  unsignedValue1 = QCube_GetNearClipEvent(0);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),unsignedValue1);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),9,0);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),8,0);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),0xc,0);
-  unsignedValue1 = DynCubeObj_GetMaskVisibleEvent(DiscardTerrain_MaskVisible);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),unsignedValue1);
+            (((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),7,Origo_GetBounds);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),2,Origo_Delete);
+  uVal1 = Param_GetTableEvent(Origo_GetParams);
+  QTask_RemoveEventCallback(globalData_00a83854,uVal1);
+  uVal1 = Param_GetChangedEvent(Origo_Changed);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),uVal1);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),10,0);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),0xb,0);
+  uVal1 = QCube_GetNearClipEvent(0);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),uVal1);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar08) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),9,0);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),8,0);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),0xc,0);
+  uVal1 = DynCubeObj_GetMaskVisibleEvent(DiscardTerrain_MaskVisible);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar09) << 16) | ((uint64_t)(globalData_00a83854) & 0xFFFFULL))),uVal1);
   globalData_00a83850 = ParamTable_New(1);
-  unsignedValue1 = Param_ObjectPos(7,0);
-  ParamTable_Add(globalData_00a83850,localValue_130,localValue_38,unsignedValue1);
+  uVal1 = Param_ObjectPos(7,0);
+  ParamTable_Add(globalData_00a83850,local_130,local_38,uVal1);
   return;
 }

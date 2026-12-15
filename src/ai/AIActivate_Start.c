@@ -3,7 +3,7 @@
  *
  * Name      : AIActivate_Start
  * Module    : ai
- * Signature : void AIActivate_Start(int32_t *parameter1,int32_t parameter2)
+ * Signature : void AIActivate_Start(int32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,64 +15,64 @@
  */
 #include "ai.h"
 
-void AIActivate_Start(int32_t *parameter1,int32_t parameter2)
+void AIActivate_Start(int32_t *arg1,int32_t arg2)
 {
-  bool byteValue1;
-  int32_t *pointerValue2;
-  char characterValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  int32_t localValue_4;
+  bool bVal1;
+  int32_t *ptrVal2;
+  char cVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  int32_t local_4;
 
-  pointerValue2 = parameter1;
-  integerValue6 = *(int32_t *)(parameter2 + 0x28);
-  *(CodePointer **)(parameter2 + 0x18) = AIActivate_Update;
-  *(CodePointer **)(parameter2 + 0x20) = AIActivate_End;
-  byteValue1 = false;
-  localValue_4 = 0;
-  if (*(int32_t *)(integerValue6 + 8) == parameter1[0xeb0]) {
-    localValue_4 = Task_FindById(parameter1[0xeb1]);
-    if (localValue_4 == 0) {
-      Warning_Show(string_Level_QTask_ID_d_not_defined_00541bb8,pointerValue2[0xeb1]);
-      *(uint32_t *)(integerValue6 + 0xc) = 0xffffffff;
+  ptrVal2 = arg1;
+  iVal6 = *(int32_t *)(arg2 + 0x28);
+  *(CodePointer **)(arg2 + 0x18) = AIActivate_Update;
+  *(CodePointer **)(arg2 + 0x20) = AIActivate_End;
+  bVal1 = false;
+  local_4 = 0;
+  if (*(int32_t *)(iVal6 + 8) == arg1[0xeb0]) {
+    local_4 = Task_FindById(arg1[0xeb1]);
+    if (local_4 == 0) {
+      Warning_Show(string_Level_QTask_ID_d_not_defined_00541bb8,ptrVal2[0xeb1]);
+      *(uint32_t *)(iVal6 + 0xc) = 0xffffffff;
       return;
     }
-    byteValue1 = true;
+    bVal1 = true;
   }
-  integerValue4 = Task_FindById(*(uint32_t *)(integerValue6 + 8));
-  if (integerValue4 == 0) {
-    Warning_Show(string_Level_QTask_ID_d_not_defined_00541bb8,*(uint32_t *)(integerValue6 + 8));
-    *(uint32_t *)(integerValue6 + 0xc) = 0xffffffff;
+  iVal4 = Task_FindById(*(uint32_t *)(iVal6 + 8));
+  if (iVal4 == 0) {
+    Warning_Show(string_Level_QTask_ID_d_not_defined_00541bb8,*(uint32_t *)(iVal6 + 8));
+    *(uint32_t *)(iVal6 + 0xc) = 0xffffffff;
     return;
   }
-  *(uint32_t *)(integerValue6 + 0xc) = 0xffffffff;
-  *(uint32_t *)(integerValue6 + 0x10) = 0xffffffff;
-  characterValue3 = AIClaim_IsClaimed(integerValue4);
-  if (characterValue3 == '\0') {
-    if ((byteValue1) && (characterValue3 = AIClaim_IsClaimed(localValue_4), characterValue3 != '\0')) {
+  *(uint32_t *)(iVal6 + 0xc) = 0xffffffff;
+  *(uint32_t *)(iVal6 + 0x10) = 0xffffffff;
+  cVal3 = AIClaim_IsClaimed(iVal4);
+  if (cVal3 == '\0') {
+    if ((bVal1) && (cVal3 = AIClaim_IsClaimed(local_4), cVal3 != '\0')) {
       return;
     }
-    unsignedValue5 = RigidDynCubeObj_GetType();
-    characterValue3 = TaskType_IsA(*(uint16_t *)(integerValue4 + 0x1c),unsignedValue5);
-    if ((characterValue3 != '\0') &&
-       (AIGraph_FindNearest(&parameter1,pointerValue2[0xedb],integerValue4 + 0x20), parameter1 != (int32_t *)0x0)) {
-      parameter2 = -1;
-      characterValue3 = AIGraph_Search(pointerValue2,parameter1,10,AIActivate_Check,&parameter2);
-      if (characterValue3 != '\0') {
-        if (*parameter1 == parameter2) {
-          *(int32_t *)(integerValue6 + 0xc) = parameter2;
+    uVal5 = RigidDynCubeObj_GetType();
+    cVal3 = TaskType_IsA(*(uint16_t *)(iVal4 + 0x1c),uVal5);
+    if ((cVal3 != '\0') &&
+       (AIGraph_FindNearest(&arg1,ptrVal2[0xedb],iVal4 + 0x20), arg1 != (int32_t *)0x0)) {
+      arg2 = -1;
+      cVal3 = AIGraph_Search(ptrVal2,arg1,10,AIActivate_Check,&arg2);
+      if (cVal3 != '\0') {
+        if (*arg1 == arg2) {
+          *(int32_t *)(iVal6 + 0xc) = arg2;
         }
         else {
-          *(int32_t *)(integerValue6 + 0xc) = *parameter1;
-          *(int32_t *)(integerValue6 + 0x10) = parameter2;
+          *(int32_t *)(iVal6 + 0xc) = *arg1;
+          *(int32_t *)(iVal6 + 0x10) = arg2;
         }
       }
-      integerValue6 = AIClaim_Set(integerValue4,1);
-      pointerValue2[0xeac] = integerValue6;
-      if (byteValue1) {
-        integerValue6 = AIClaim_Set(localValue_4,1);
-        pointerValue2[0xead] = integerValue6;
+      iVal6 = AIClaim_Set(iVal4,1);
+      ptrVal2[0xeac] = iVal6;
+      if (bVal1) {
+        iVal6 = AIClaim_Set(local_4,1);
+        ptrVal2[0xead] = iVal6;
       }
     }
   }

@@ -3,7 +3,7 @@
  *
  * Name      : RainDynCubeObj_Setup
  * Module    : fx
- * Signature : void RainDynCubeObj_Setup(uint32_t parameter1)
+ * Signature : void RainDynCubeObj_Setup(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "fx.h"
 
-void RainDynCubeObj_Setup(uint32_t parameter1)
+void RainDynCubeObj_Setup(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
-  long double floatValue2;
+  uint32_t uVal1;
+  long double fVal2;
 
-  unsignedValue1 = parameter1;
-  RainObj_Simulate(parameter1);
-  RainObj_MoveDrops(unsignedValue1);
-  *(int32_t *)(unsignedValue1 + 0x2d0c) = *(int32_t *)(unsignedValue1 + 0x2d0c) + 1;
+  uVal1 = arg1;
+  RainObj_Simulate(arg1);
+  RainObj_MoveDrops(uVal1);
+  *(int32_t *)(uVal1 + 0x2d0c) = *(int32_t *)(uVal1 + 0x2d0c) + 1;
   if (globalData_00a76cc4 == (CodePointer *)0x0) {
     return;
   }
-  if (*(int32_t *)(unsignedValue1 + 0x2cac) != 0) {
-    floatValue2 = (long double)VarString_EvalReal(unsignedValue1 + 0x2cb8,unsignedValue1);
-    parameter1 = ((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(parameter1), 1)) << 8) | ((uint64_t)(1) & 0xFFULL)));
-    if (floatValue2 != (long double)0.0) goto label_004f71cb;
+  if (*(int32_t *)(uVal1 + 0x2cac) != 0) {
+    fVal2 = (long double)VarString_EvalReal(uVal1 + 0x2cb8,uVal1);
+    arg1 = ((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(arg1), 1)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+    if (fVal2 != (long double)0.0) goto label_004f71cb;
   }
-  parameter1 = parameter1 & 0xffffff00;
+  arg1 = arg1 & 0xffffff00;
 label_004f71cb:
-  igi_subpiece16((const void *)&(parameter1), 0) = ((uint16_t)(((uint64_t)(*(uint8_t *)(unsignedValue1 + 0x2d10)) << 8) | ((uint64_t)((uint8_t)parameter1) & 0xFFULL)));
-  (*globalData_00a76cc4)(&parameter1);
+  igi_subpiece16((const void *)&(arg1), 0) = ((uint16_t)(((uint64_t)(*(uint8_t *)(uVal1 + 0x2d10)) << 8) | ((uint64_t)((uint8_t)arg1) & 0xFFULL)));
+  (*globalData_00a76cc4)(&arg1);
   return;
 }

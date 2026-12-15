@@ -3,7 +3,7 @@
  *
  * Name      : Voice_IsPlaying
  * Module    : sound
- * Signature : uint32_t Voice_IsPlaying(int32_t parameter1)
+ * Signature : uint32_t Voice_IsPlaying(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "sound.h"
 
-uint32_t Voice_IsPlaying(int32_t parameter1)
+uint32_t Voice_IsPlaying(int32_t arg1)
 {
-  int16_t shortValue1;
-  uint32_t inputRegister;
-  uint32_t unsignedValue2;
+  int16_t sVal1;
+  uint32_t inEAX;
+  uint32_t uVal2;
 
-  unsignedValue2 = ((uint32_t)(((uint64_t)((int3)((uint32_t)inputRegister >> 8)) << 8) | ((uint64_t)(globalData_006840e9) & 0xFFULL)));
+  uVal2 = ((uint32_t)(((uint64_t)((int3)((uint32_t)inEAX >> 8)) << 8) | ((uint64_t)(globalData_006840e9) & 0xFFULL)));
   if (globalData_006840e9 != '\0') {
-    shortValue1 = *(int16_t *)(*(int32_t *)(parameter1 + 0xc) + 0x14);
-    if ((shortValue1 == 2) || (shortValue1 == 0)) {
-      return ((uint32_t)(((uint64_t)((int3)((uint32_t)*(int32_t *)(parameter1 + 0x3c) >> 8)) << 8) | ((uint64_t)(*(int32_t *)(parameter1 + 0x3c) != 2) & 0xFFULL)));
+    sVal1 = *(int16_t *)(*(int32_t *)(arg1 + 0xc) + 0x14);
+    if ((sVal1 == 2) || (sVal1 == 0)) {
+      return ((uint32_t)(((uint64_t)((int3)((uint32_t)*(int32_t *)(arg1 + 0x3c) >> 8)) << 8) | ((uint64_t)(*(int32_t *)(arg1 + 0x3c) != 2) & 0xFFULL)));
     }
-    unsignedValue2 = (**(CodePointer **)(**(int32_t **)(parameter1 + 0x10) + 0x24))(*(int32_t **)(parameter1 + 0x10));
-    if (unsignedValue2 == 0) {
-      unsignedValue2 = 0;
+    uVal2 = (**(CodePointer **)(**(int32_t **)(arg1 + 0x10) + 0x24))(*(int32_t **)(arg1 + 0x10));
+    if (uVal2 == 0) {
+      uVal2 = 0;
     }
   }
-  return unsignedValue2 & 0xffffff00;
+  return uVal2 & 0xffffff00;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_Find
  * Module    : graphstream
- * Signature : uint32_t * GraphStream_Find(int32_t parameter1)
+ * Signature : uint32_t * GraphStream_Find(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "graphstream.h"
 
-uint32_t * GraphStream_Find(int32_t parameter1)
+uint32_t * GraphStream_Find(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
 
-  unsignedPointer3 = (uint32_t *)*globalData_00a774a0;
-  unsignedPointer2 = globalData_00a774a0;
+  uPtr3 = (uint32_t *)*globalData_00a774a0;
+  uPtr2 = globalData_00a774a0;
   while( true ) {
-    unsignedPointer1 = unsignedPointer3;
-    if (unsignedPointer1 == (uint32_t *)0x0) {
+    uPtr1 = uPtr3;
+    if (uPtr1 == (uint32_t *)0x0) {
       return (uint32_t *)0x0;
     }
-    if (unsignedPointer2[2] == parameter1) break;
-    unsignedPointer3 = (uint32_t *)*unsignedPointer1;
-    unsignedPointer2 = unsignedPointer1;
+    if (uPtr2[2] == arg1) break;
+    uPtr3 = (uint32_t *)*uPtr1;
+    uPtr2 = uPtr1;
   }
-  return unsignedPointer2;
+  return uPtr2;
 }

@@ -17,21 +17,21 @@
 
 void Offscreen_Init(void)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
   globalData_006e5bb8 = RenderMode_Create(string_OffscreenBuffer_00543b00);
-  unsignedValue1 = Display_GetOpenMethod(Offscreen_Open);
-  RenderMode_SetMethod(globalData_006e5bb8,unsignedValue1);
-  unsignedValue1 = Display_GetCloseMethod(Task_Nothing);
-  RenderMode_SetMethod(globalData_006e5bb8,unsignedValue1);
-  unsignedValue1 = Display_GetClearMethod(Offscreen_Clear);
-  RenderMode_SetMethod(globalData_006e5bb8,unsignedValue1);
-  unsignedValue1 = Display_GetSwapBuffersMethod(Task_Nothing);
-  RenderMode_SetMethod(globalData_006e5bb8,unsignedValue1);
-  unsignedValue1 = Display_GetBlitPrim(Offscreen_Blit);
-  RenderMode_SetMethod(globalData_006e5bb8,unsignedValue1);
-  unsignedValue1 = Display_GetClipWindowPrim(Offscreen_ClipWindow);
-  RenderMode_SetMethod(globalData_006e5bb8,unsignedValue1);
+  uVal1 = Display_GetOpenMethod(Offscreen_Open);
+  RenderMode_SetMethod(globalData_006e5bb8,uVal1);
+  uVal1 = Display_GetCloseMethod(Task_Nothing);
+  RenderMode_SetMethod(globalData_006e5bb8,uVal1);
+  uVal1 = Display_GetClearMethod(Offscreen_Clear);
+  RenderMode_SetMethod(globalData_006e5bb8,uVal1);
+  uVal1 = Display_GetSwapBuffersMethod(Task_Nothing);
+  RenderMode_SetMethod(globalData_006e5bb8,uVal1);
+  uVal1 = Display_GetBlitPrim(Offscreen_Blit);
+  RenderMode_SetMethod(globalData_006e5bb8,uVal1);
+  uVal1 = Display_GetClipWindowPrim(Offscreen_ClipWindow);
+  RenderMode_SetMethod(globalData_006e5bb8,uVal1);
   globalData_006e5bbc = 1;
   return;
 }

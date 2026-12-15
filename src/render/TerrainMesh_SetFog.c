@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_SetFog
  * Module    : render
- * Signature : void TerrainMesh_SetFog(float *parameter1,float parameter2)
+ * Signature : void TerrainMesh_SetFog(float *arg1,float arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "render.h"
 
-void TerrainMesh_SetFog(float *parameter1,float parameter2)
+void TerrainMesh_SetFog(float *arg1,float arg2)
 {
-  _globalData_00a7da30 = *parameter1;
-  _globalData_00a7da34 = parameter1[1];
-  _globalData_00a7da38 = parameter1[2];
-  globalData_00a7da18 = parameter2;
+  _globalData_00a7da30 = *arg1;
+  _globalData_00a7da34 = arg1[1];
+  _globalData_00a7da38 = arg1[2];
+  globalData_00a7da18 = arg2;
   if (0.0 <= _globalData_00a7da30) {
     if (1.0 < _globalData_00a7da30) {
       _globalData_00a7da30 = 1.0;
@@ -45,11 +45,11 @@ void TerrainMesh_SetFog(float *parameter1,float parameter2)
   else {
     _globalData_00a7da38 = 0.0;
   }
-  if (parameter2 < 0.0) {
+  if (arg2 < 0.0) {
     globalData_00a7da18 = 0.0;
     return;
   }
-  if (16384.0 < parameter2) {
+  if (16384.0 < arg2) {
     globalData_00a7da18 = 16384.0;
   }
   return;

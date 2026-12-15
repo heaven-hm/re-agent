@@ -3,7 +3,7 @@
  *
  * Name      : Car_InitWheels
  * Module    : vehicle
- * Signature : void Car_InitWheels(int32_t parameter1)
+ * Signature : void Car_InitWheels(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "vehicle.h"
 
-void Car_InitWheels(int32_t parameter1)
+void Car_InitWheels(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  char *codePointer3;
-  int32_t integerValue4;
+  int32_t iVal1;
+  int32_t iVal2;
+  char *cPtr3;
+  int32_t iVal4;
 
-  integerValue1 = *(int32_t *)(*(int32_t *)(parameter1 + 0x1b4) + 0x2d4);
-  *(uint32_t *)(parameter1 + 0x758) = 0;
-  *(uint32_t *)(parameter1 + 0x754) = 0;
-  if (*(char *)(integerValue1 + 0x260) == '\0') {
-    *(uint32_t *)(parameter1 + 0x750) = *(uint32_t *)(integerValue1 + 0x118);
+  iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0x1b4) + 0x2d4);
+  *(uint32_t *)(arg1 + 0x758) = 0;
+  *(uint32_t *)(arg1 + 0x754) = 0;
+  if (*(char *)(iVal1 + 0x260) == '\0') {
+    *(uint32_t *)(arg1 + 0x750) = *(uint32_t *)(iVal1 + 0x118);
   }
-  integerValue4 = 0;
-  if (0 < *(int32_t *)(integerValue1 + 0x118)) {
-    integerValue2 = parameter1 + 0x75c;
-    codePointer3 = (char *)(integerValue1 + 0x11c);
+  iVal4 = 0;
+  if (0 < *(int32_t *)(iVal1 + 0x118)) {
+    iVal2 = arg1 + 0x75c;
+    cPtr3 = (char *)(iVal1 + 0x11c);
     do {
-      if (codePointer3[1] != '\0') {
-        *(int32_t *)(parameter1 + 0x758) = *(int32_t *)(parameter1 + 0x758) + 1;
+      if (cPtr3[1] != '\0') {
+        *(int32_t *)(arg1 + 0x758) = *(int32_t *)(arg1 + 0x758) + 1;
       }
-      if (*codePointer3 != '\0') {
-        *(int32_t *)(parameter1 + 0x754) = *(int32_t *)(parameter1 + 0x754) + 1;
+      if (*cPtr3 != '\0') {
+        *(int32_t *)(arg1 + 0x754) = *(int32_t *)(arg1 + 0x754) + 1;
       }
-      *(bool *)integerValue2 = *(char *)(integerValue1 + 0x260) == '\0';
-      integerValue4 = integerValue4 + 1;
-      codePointer3 = codePointer3 + 0x14;
-      integerValue2 = integerValue2 + 0x1c;
-    } while (integerValue4 < *(int32_t *)(integerValue1 + 0x118));
+      *(bool *)iVal2 = *(char *)(iVal1 + 0x260) == '\0';
+      iVal4 = iVal4 + 1;
+      cPtr3 = cPtr3 + 0x14;
+      iVal2 = iVal2 + 0x1c;
+    } while (iVal4 < *(int32_t *)(iVal1 + 0x118));
   }
   return;
 }

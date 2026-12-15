@@ -3,7 +3,7 @@
  *
  * Name      : Config_VerifyContentControlPassword
  * Module    : config
- * Signature : void Config_VerifyContentControlPassword(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void Config_VerifyContentControlPassword(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "config.h"
 
-void Config_VerifyContentControlPassword(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void Config_VerifyContentControlPassword(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint8_t byteValue1;
-  uint8_t *bytePointer2;
-  int32_t integerValue3;
-  uint8_t *bytePointer4;
-  uint32_t *unsignedPointer5;
-  bool byteValue6;
-  uint32_t stackArray_38 [2];
-  double stackDoubleValue_30;
-  uint8_t *stackUnsignedPointer_28;
+  uint8_t bVal1;
+  uint8_t *bPtr2;
+  int32_t iVal3;
+  uint8_t *bPtr4;
+  uint32_t *uPtr5;
+  bool bVal6;
+  uint32_t stackArr_38 [2];
+  double stackD_30;
+  uint8_t *stackUPtr_28;
   uint8_t abStack_20 [32];
 
-  Script_GetArgString(parameter3,0,abStack_20,0x20);
-  bytePointer4 = &globalData_00bc79c8;
-  bytePointer2 = abStack_20;
+  Script_GetArgString(arg3,0,abStack_20,0x20);
+  bPtr4 = &globalData_00bc79c8;
+  bPtr2 = abStack_20;
   do {
-    byteValue1 = *bytePointer2;
-    byteValue6 = byteValue1 < *bytePointer4;
-    if (byteValue1 != *bytePointer4) {
+    bVal1 = *bPtr2;
+    bVal6 = bVal1 < *bPtr4;
+    if (bVal1 != *bPtr4) {
 label_00403d0d:
-      integerValue3 = (1 - (uint32_t)byteValue6) - (uint32_t)(byteValue6 != 0);
+      iVal3 = (1 - (uint32_t)bVal6) - (uint32_t)(bVal6 != 0);
       goto label_00403d12;
     }
-    if (byteValue1 == 0) break;
-    byteValue1 = bytePointer2[1];
-    byteValue6 = byteValue1 < bytePointer4[1];
-    if (byteValue1 != bytePointer4[1]) goto label_00403d0d;
-    bytePointer2 = bytePointer2 + 2;
-    bytePointer4 = bytePointer4 + 2;
-  } while (byteValue1 != 0);
-  integerValue3 = 0;
+    if (bVal1 == 0) break;
+    bVal1 = bPtr2[1];
+    bVal6 = bVal1 < bPtr4[1];
+    if (bVal1 != bPtr4[1]) goto label_00403d0d;
+    bPtr2 = bPtr2 + 2;
+    bPtr4 = bPtr4 + 2;
+  } while (bVal1 != 0);
+  iVal3 = 0;
 label_00403d12:
-  bytePointer4 = &globalData_00bc79c8;
-  stackArray_38[0] = (uint32_t)(integerValue3 == 0);
-  bytePointer2 = abStack_20;
+  bPtr4 = &globalData_00bc79c8;
+  stackArr_38[0] = (uint32_t)(iVal3 == 0);
+  bPtr2 = abStack_20;
   do {
-    byteValue1 = *bytePointer2;
-    byteValue6 = byteValue1 < *bytePointer4;
-    if (byteValue1 != *bytePointer4) {
+    bVal1 = *bPtr2;
+    bVal6 = bVal1 < *bPtr4;
+    if (bVal1 != *bPtr4) {
 label_00403d4e:
-      integerValue3 = (1 - (uint32_t)byteValue6) - (uint32_t)(byteValue6 != 0);
+      iVal3 = (1 - (uint32_t)bVal6) - (uint32_t)(bVal6 != 0);
       goto label_00403d53;
     }
-    if (byteValue1 == 0) break;
-    byteValue1 = bytePointer2[1];
-    byteValue6 = byteValue1 < bytePointer4[1];
-    if (byteValue1 != bytePointer4[1]) goto label_00403d4e;
-    bytePointer2 = bytePointer2 + 2;
-    bytePointer4 = bytePointer4 + 2;
-  } while (byteValue1 != 0);
-  integerValue3 = 0;
+    if (bVal1 == 0) break;
+    bVal1 = bPtr2[1];
+    bVal6 = bVal1 < bPtr4[1];
+    if (bVal1 != bPtr4[1]) goto label_00403d4e;
+    bPtr2 = bPtr2 + 2;
+    bPtr4 = bPtr4 + 2;
+  } while (bVal1 != 0);
+  iVal3 = 0;
 label_00403d53:
-  stackUnsignedPointer_28 = &globalData_00567c74;
-  stackDoubleValue_30 = (double)(integerValue3 == 0);
-  unsignedPointer5 = stackArray_38;
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *parameter1 = *unsignedPointer5;
-    unsignedPointer5 = unsignedPointer5 + 1;
-    parameter1 = parameter1 + 1;
+  stackUPtr_28 = &globalData_00567c74;
+  stackD_30 = (double)(iVal3 == 0);
+  uPtr5 = stackArr_38;
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *arg1 = *uPtr5;
+    uPtr5 = uPtr5 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

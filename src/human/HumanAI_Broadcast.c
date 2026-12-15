@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_Broadcast
  * Module    : human
- * Signature : void HumanAI_Broadcast(uint32_t parameter1)
+ * Signature : void HumanAI_Broadcast(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "human.h"
 
-void HumanAI_Broadcast(uint32_t parameter1)
+void HumanAI_Broadcast(uint32_t arg1)
 {
-  uint16_t unsignedValue1;
-  CodePointer *codePointer2;
-  int32_t *pointerValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  int32_t integerValue7;
+  uint16_t uVal1;
+  CodePointer *cPtr2;
+  int32_t *ptrVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  int32_t iVal7;
 
-  integerValue6 = 0;
-  pointerValue3 = (int32_t *)Human_GetList();
-  if (0 < *pointerValue3) {
-    integerValue7 = 8;
+  iVal6 = 0;
+  ptrVal3 = (int32_t *)Human_GetList();
+  if (0 < *ptrVal3) {
+    iVal7 = 8;
     do {
-      integerValue4 = Human_GetList();
-      unsignedValue1 = *(uint16_t *)(*(int32_t *)(integerValue4 + integerValue7) + 0x1c);
-      unsignedValue5 = HumanAI_GetEventSlot();
-      codePointer2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + (unsignedValue5 & 0xff) * 0x180];
-      integerValue4 = Human_GetList(parameter1);
-      (*codePointer2)(*(uint32_t *)(integerValue4 + integerValue7));
-      integerValue6 = integerValue6 + 1;
-      integerValue7 = integerValue7 + 4;
-      pointerValue3 = (int32_t *)Human_GetList();
-    } while (integerValue6 < *pointerValue3);
+      iVal4 = Human_GetList();
+      uVal1 = *(uint16_t *)(*(int32_t *)(iVal4 + iVal7) + 0x1c);
+      uVal5 = HumanAI_GetEventSlot();
+      cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal5 & 0xff) * 0x180];
+      iVal4 = Human_GetList(arg1);
+      (*cPtr2)(*(uint32_t *)(iVal4 + iVal7));
+      iVal6 = iVal6 + 1;
+      iVal7 = iVal7 + 4;
+      ptrVal3 = (int32_t *)Human_GetList();
+    } while (iVal6 < *ptrVal3);
   }
   return;
 }

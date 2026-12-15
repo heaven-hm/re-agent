@@ -3,7 +3,7 @@
  *
  * Name      : QVertex_DrawQuadUV
  * Module    : render
- * Signature : void QVertex_DrawQuadUV(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4 ,uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9,uint32_t parameter10,uint32_t parameter11, uint32_t parameter12,uint32_t parameter13,uint32_t parameter14, uint32_t parameter15,uint32_t parameter16,uint32_t parameter17,float parameter18, float parameter19,float parameter20,uint32_t parameter21,uint32_t parameter22, int32_t parameter23,uint32_t parameter24,uint32_t parameter25)
+ * Signature : void QVertex_DrawQuadUV(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4 ,uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,uint32_t arg10,uint32_t arg11, uint32_t arg12,uint32_t arg13,uint32_t arg14, uint32_t arg15,uint32_t arg16,uint32_t arg17,float arg18, float arg19,float arg20,uint32_t arg21,uint32_t arg22, int32_t arg23,uint32_t arg24,uint32_t arg25)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,93 +15,93 @@
  */
 #include "render.h"
 
-void QVertex_DrawQuadUV(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4 ,uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9,uint32_t parameter10,uint32_t parameter11, uint32_t parameter12,uint32_t parameter13,uint32_t parameter14, uint32_t parameter15,uint32_t parameter16,uint32_t parameter17,float parameter18, float parameter19,float parameter20,uint32_t parameter21,uint32_t parameter22, int32_t parameter23,uint32_t parameter24,uint32_t parameter25)
+void QVertex_DrawQuadUV(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4 ,uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,uint32_t arg10,uint32_t arg11, uint32_t arg12,uint32_t arg13,uint32_t arg14, uint32_t arg15,uint32_t arg16,uint32_t arg17,float arg18, float arg19,float arg20,uint32_t arg21,uint32_t arg22, int32_t arg23,uint32_t arg24,uint32_t arg25)
 {
-  uint32_t localValue_a4;
-  uint32_t localValue_a0;
-  uint32_t localValue_9c;
-  uint32_t localValue_98;
-  uint32_t *localValue_94;
-  uint32_t localValue_90;
-  uint32_t localValue_8c;
-  uint32_t localValue_88;
-  uint32_t localValue_84;
-  uint32_t localValue_80;
-  uint32_t localValue_7c;
-  float localValue_78;
-  float localValue_74;
-  float localValue_70;
-  uint32_t localValue_6c;
-  uint32_t localValue_68;
-  uint32_t localValue_64;
-  uint32_t localValue_60;
-  uint32_t localValue_5c;
-  uint32_t localValue_58;
-  float localValue_54;
-  float localValue_50;
-  float localValue_4c;
-  uint32_t localValue_48;
-  uint32_t localValue_44;
-  uint32_t localValue_40;
-  uint32_t localValue_3c;
-  uint32_t localValue_38;
-  uint32_t localValue_34;
-  float localValue_30;
-  float localValue_2c;
-  float localValue_28;
-  uint32_t localValue_24;
-  uint32_t localValue_20;
-  uint32_t localValue_1c;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  float localValue_c;
-  float localValue_8;
-  float localValue_4;
+  uint32_t local_a4;
+  uint32_t local_a0;
+  uint32_t local_9c;
+  uint32_t local_98;
+  uint32_t *local_94;
+  uint32_t local_90;
+  uint32_t local_8c;
+  uint32_t local_88;
+  uint32_t local_84;
+  uint32_t local_80;
+  uint32_t local_7c;
+  float local_78;
+  float local_74;
+  float local_70;
+  uint32_t local_6c;
+  uint32_t local_68;
+  uint32_t local_64;
+  uint32_t local_60;
+  uint32_t local_5c;
+  uint32_t local_58;
+  float local_54;
+  float local_50;
+  float local_4c;
+  uint32_t local_48;
+  uint32_t local_44;
+  uint32_t local_40;
+  uint32_t local_3c;
+  uint32_t local_38;
+  uint32_t local_34;
+  float local_30;
+  float local_2c;
+  float local_28;
+  uint32_t local_24;
+  uint32_t local_20;
+  uint32_t local_1c;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  float local_c;
+  float local_8;
+  float local_4;
 
-  localValue_a4 = 0;
-  localValue_7c = parameter22;
-  localValue_78 = parameter18 * 0.0078125;
-  localValue_58 = parameter22;
-  localValue_10 = parameter22;
-  localValue_34 = parameter22;
-  localValue_40 = parameter21;
-  localValue_88 = parameter21;
-  localValue_1c = parameter21;
-  localValue_80 = parameter11;
-  localValue_64 = parameter21;
-  localValue_74 = parameter19 * 0.0078125;
-  localValue_60 = parameter12;
-  localValue_3c = parameter14;
-  localValue_84 = parameter10;
-  localValue_38 = parameter15;
-  localValue_14 = parameter17;
-  localValue_5c = parameter13;
-  localValue_90 = parameter2;
-  localValue_6c = parameter4;
-  localValue_18 = parameter16;
-  localValue_70 = parameter20 * 0.0078125;
-  localValue_68 = parameter5;
-  localValue_44 = parameter7;
-  localValue_8c = parameter3;
-  localValue_94 = &localValue_90;
-  localValue_24 = parameter8;
-  localValue_48 = parameter6;
-  localValue_a0 = parameter24;
-  localValue_20 = parameter9;
-  localValue_9c = parameter25;
-  localValue_98 = 4;
-  globalData_00a84a50 = *(uint32_t *)(parameter1[2] + parameter23 * 0x24);
-  globalData_00a84a58 = *parameter1;
-  localValue_54 = localValue_78;
-  localValue_50 = localValue_74;
-  localValue_4c = localValue_70;
-  localValue_30 = localValue_78;
-  localValue_2c = localValue_74;
-  localValue_28 = localValue_70;
-  localValue_c = localValue_78;
-  localValue_8 = localValue_74;
-  localValue_4 = localValue_70;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&localValue_a4);
+  local_a4 = 0;
+  local_7c = arg22;
+  local_78 = arg18 * 0.0078125;
+  local_58 = arg22;
+  local_10 = arg22;
+  local_34 = arg22;
+  local_40 = arg21;
+  local_88 = arg21;
+  local_1c = arg21;
+  local_80 = arg11;
+  local_64 = arg21;
+  local_74 = arg19 * 0.0078125;
+  local_60 = arg12;
+  local_3c = arg14;
+  local_84 = arg10;
+  local_38 = arg15;
+  local_14 = arg17;
+  local_5c = arg13;
+  local_90 = arg2;
+  local_6c = arg4;
+  local_18 = arg16;
+  local_70 = arg20 * 0.0078125;
+  local_68 = arg5;
+  local_44 = arg7;
+  local_8c = arg3;
+  local_94 = &local_90;
+  local_24 = arg8;
+  local_48 = arg6;
+  local_a0 = arg24;
+  local_20 = arg9;
+  local_9c = arg25;
+  local_98 = 4;
+  globalData_00a84a50 = *(uint32_t *)(arg1[2] + arg23 * 0x24);
+  globalData_00a84a58 = *arg1;
+  local_54 = local_78;
+  local_50 = local_74;
+  local_4c = local_70;
+  local_30 = local_78;
+  local_2c = local_74;
+  local_28 = local_70;
+  local_c = local_78;
+  local_8 = local_74;
+  local_4 = local_70;
+  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_a4);
   return;
 }

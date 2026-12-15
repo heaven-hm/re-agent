@@ -3,7 +3,7 @@
  *
  * Name      : Rain_Render
  * Module    : fx
- * Signature : void Rain_Render(int32_t parameter1)
+ * Signature : void Rain_Render(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "fx.h"
 
-void Rain_Render(int32_t parameter1)
+void Rain_Render(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  integerValue1 = Direct3D_GetRenderMode();
-  integerValue2 = RenderMode_GetCurrent();
-  if (integerValue2 == integerValue1) {
-    if (*(float *)(parameter1 + 0x56a8) == 0.0) {
-      *(uint8_t *)(parameter1 + 0x56ad) = 0;
+  iVal1 = Direct3D_GetRenderMode();
+  iVal2 = RenderMode_GetCurrent();
+  if (iVal2 == iVal1) {
+    if (*(float *)(arg1 + 0x56a8) == 0.0) {
+      *(uint8_t *)(arg1 + 0x56ad) = 0;
       return;
     }
-    Rain_Update(parameter1);
-    Rain_Draw(parameter1);
+    Rain_Update(arg1);
+    Rain_Draw(arg1);
   }
   return;
 }

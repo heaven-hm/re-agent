@@ -3,7 +3,7 @@
  *
  * Name      : TextureModifier_Collect
  * Module    : render
- * Signature : void TextureModifier_Collect(int32_t parameter1)
+ * Signature : void TextureModifier_Collect(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "render.h"
 
-void TextureModifier_Collect(int32_t parameter1)
+void TextureModifier_Collect(int32_t arg1)
 {
-  if ((-1 < *(int32_t *)(parameter1 + 0xbc)) &&
-     (*(int32_t *)(&globalData_00ba50a8 + *(int32_t *)(parameter1 + 0xe4) * 0x30) != 0)) {
-    *(int32_t *)(&globalData_00b97da0 + globalData_00b97df8 * 4) = *(int32_t *)(parameter1 + 0xe4);
+  if ((-1 < *(int32_t *)(arg1 + 0xbc)) &&
+     (*(int32_t *)(&globalData_00ba50a8 + *(int32_t *)(arg1 + 0xe4) * 0x30) != 0)) {
+    *(int32_t *)(&globalData_00b97da0 + globalData_00b97df8 * 4) = *(int32_t *)(arg1 + 0xe4);
     globalData_00b97df8 = globalData_00b97df8 + 1;
   }
   return;

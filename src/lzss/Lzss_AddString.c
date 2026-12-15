@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_AddString
  * Module    : lzss
- * Signature : int32_t Lzss_AddString(int32_t parameter1,int32_t parameter2,uint32_t parameter3,int16_t *parameter4)
+ * Signature : int32_t Lzss_AddString(int32_t arg1,int32_t arg2,uint32_t arg3,int16_t *arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,54 +15,54 @@
  */
 #include "lzss.h"
 
-int32_t Lzss_AddString(int32_t parameter1,int32_t parameter2,uint32_t parameter3,int16_t *parameter4)
+int32_t Lzss_AddString(int32_t arg1,int32_t arg2,uint32_t arg3,int16_t *arg4)
 {
-  int16_t shortValue1;
-  uint32_t unsignedValue2;
-  int16_t shortValue3;
-  uint32_t unsignedValue4;
-  int16_t *shortPointer5;
-  uint32_t unsignedValue6;
-  uint32_t unsignedValue7;
-  int32_t integerValue8;
-  int32_t stackIntegerValue_8;
+  int16_t sVal1;
+  uint32_t uVal2;
+  int16_t sVal3;
+  uint32_t uVal4;
+  int16_t *sPtr5;
+  uint32_t uVal6;
+  uint32_t uVal7;
+  int32_t iVal8;
+  int32_t stackI_8;
 
-  shortValue3 = (int16_t)parameter3;
-  if (shortValue3 == 0) {
+  sVal3 = (int16_t)arg3;
+  if (sVal3 == 0) {
     return 0;
   }
-  stackIntegerValue_8 = 0;
-  shortValue1 = *(int16_t *)(parameter1 + 0x3004);
+  stackI_8 = 0;
+  sVal1 = *(int16_t *)(arg1 + 0x3004);
   do {
-    integerValue8 = 0;
-    unsignedValue4 = (uint32_t)shortValue1;
-    unsignedValue6 = (int32_t)shortValue3;
+    iVal8 = 0;
+    uVal4 = (uint32_t)sVal1;
+    uVal6 = (int32_t)sVal3;
     do {
-      unsignedValue7 = (uint32_t)*(uint8_t *)((unsignedValue4 & 0x7ff) + parameter2);
-      unsignedValue2 = (uint32_t)*(uint8_t *)((unsignedValue6 & 0x7ff) + parameter2);
-      if (unsignedValue2 != unsignedValue7) break;
-      integerValue8 = integerValue8 + 1;
-      unsignedValue4 = unsignedValue4 + 1;
-      unsignedValue6 = unsignedValue6 + 1;
-    } while (integerValue8 < 0x82);
-    if ((stackIntegerValue_8 <= integerValue8) && (*parameter4 = shortValue1, stackIntegerValue_8 = integerValue8, 0x81 < integerValue8)) {
-      Lzss_ReplaceNode(parameter1,shortValue1,parameter3);
-      return integerValue8;
+      uVal7 = (uint32_t)*(uint8_t *)((uVal4 & 0x7ff) + arg2);
+      uVal2 = (uint32_t)*(uint8_t *)((uVal6 & 0x7ff) + arg2);
+      if (uVal2 != uVal7) break;
+      iVal8 = iVal8 + 1;
+      uVal4 = uVal4 + 1;
+      uVal6 = uVal6 + 1;
+    } while (iVal8 < 0x82);
+    if ((stackI_8 <= iVal8) && (*arg4 = sVal1, stackI_8 = iVal8, 0x81 < iVal8)) {
+      Lzss_ReplaceNode(arg1,sVal1,arg3);
+      return iVal8;
     }
-    if ((int32_t)(unsignedValue2 - unsignedValue7) < 0) {
-      shortPointer5 = (int16_t *)(parameter1 + 2 + shortValue1 * 6);
+    if ((int32_t)(uVal2 - uVal7) < 0) {
+      sPtr5 = (int16_t *)(arg1 + 2 + sVal1 * 6);
     }
     else {
-      shortPointer5 = (int16_t *)(parameter1 + 4 + shortValue1 * 6);
+      sPtr5 = (int16_t *)(arg1 + 4 + sVal1 * 6);
     }
-    if (*shortPointer5 == 0) {
-      *shortPointer5 = shortValue3;
-      shortPointer5 = (int16_t *)(parameter1 + shortValue3 * 6);
-      *shortPointer5 = shortValue1;
-      shortPointer5[2] = 0;
-      shortPointer5[1] = 0;
-      return stackIntegerValue_8;
+    if (*sPtr5 == 0) {
+      *sPtr5 = sVal3;
+      sPtr5 = (int16_t *)(arg1 + sVal3 * 6);
+      *sPtr5 = sVal1;
+      sPtr5[2] = 0;
+      sPtr5[1] = 0;
+      return stackI_8;
     }
-    shortValue1 = *shortPointer5;
+    sVal1 = *sPtr5;
   } while( true );
 }

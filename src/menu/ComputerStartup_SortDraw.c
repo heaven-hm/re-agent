@@ -3,7 +3,7 @@
  *
  * Name      : ComputerStartup_SortDraw
  * Module    : menu
- * Signature : void ComputerStartup_SortDraw(int32_t parameter1)
+ * Signature : void ComputerStartup_SortDraw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void ComputerStartup_SortDraw(int32_t parameter1)
+void ComputerStartup_SortDraw(int32_t arg1)
 {
-  if (((*(uint8_t *)(*(int32_t *)(parameter1 + 0xc) + 0x70) & 1) != 0) &&
+  if (((*(uint8_t *)(*(int32_t *)(arg1 + 0xc) + 0x70) & 1) != 0) &&
      ((CodePointer *)(&globalData_00a94e84)[globalData_005bdc54] != (CodePointer *)0x0)) {
-    (*(CodePointer *)(&globalData_00a94e84)[globalData_005bdc54])(*(int32_t *)(parameter1 + 0xc));
+    (*(CodePointer *)(&globalData_00a94e84)[globalData_005bdc54])(*(int32_t *)(arg1 + 0xc));
   }
   return;
 }

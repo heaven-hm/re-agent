@@ -3,7 +3,7 @@
  *
  * Name      : Script_ClearRefs
  * Module    : script
- * Signature : void Script_ClearRefs(int32_t parameter1)
+ * Signature : void Script_ClearRefs(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "script.h"
 
-void Script_ClearRefs(int32_t parameter1)
+void Script_ClearRefs(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
 
-  unsignedPointer3 = (uint32_t *)*globalData_00a43e90;
-  unsignedPointer2 = globalData_00a43e90;
-  while (unsignedPointer1 = unsignedPointer3, unsignedPointer1 != (uint32_t *)0x0) {
-    if (unsignedPointer2[2] == parameter1) {
-      unsignedPointer2[2] = 0;
+  uPtr3 = (uint32_t *)*globalData_00a43e90;
+  uPtr2 = globalData_00a43e90;
+  while (uPtr1 = uPtr3, uPtr1 != (uint32_t *)0x0) {
+    if (uPtr2[2] == arg1) {
+      uPtr2[2] = 0;
     }
-    unsignedPointer2 = unsignedPointer1;
-    unsignedPointer3 = (uint32_t *)*unsignedPointer1;
+    uPtr2 = uPtr1;
+    uPtr3 = (uint32_t *)*uPtr1;
   }
   return;
 }

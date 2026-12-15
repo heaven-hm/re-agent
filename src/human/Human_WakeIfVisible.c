@@ -3,7 +3,7 @@
  *
  * Name      : Human_WakeIfVisible
  * Module    : human
- * Signature : void Human_WakeIfVisible(int32_t parameter1)
+ * Signature : void Human_WakeIfVisible(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "human.h"
 
-void Human_WakeIfVisible(int32_t parameter1)
+void Human_WakeIfVisible(int32_t arg1)
 {
-  int32_t integerValue1;
-  long double floatValue2;
-  long double floatValue3;
-  long double floatValue4;
-  uint8_t localValue_1c [4];
-  float localValue_18;
-  float localValue_14;
-  float localValue_10;
-  float localValue_c;
-  float localValue_8;
-  float localValue_4;
+  int32_t iVal1;
+  long double fVal2;
+  long double fVal3;
+  long double fVal4;
+  uint8_t local_1c [4];
+  float local_18;
+  float local_14;
+  float local_10;
+  float local_c;
+  float local_8;
+  float local_4;
 
-  if (*(char *)(parameter1 + 0xd8) != '\0') {
+  if (*(char *)(arg1 + 0xd8) != '\0') {
     Viewport_GetCurrentCamera();
-    floatValue2 = (long double)*(double *)(parameter1 + 0x20) - (long double)_globalData_00bcab08;
-    floatValue3 = (long double)*(double *)(parameter1 + 0x28) - (long double)_globalData_00bcab10;
-    floatValue4 = (long double)*(double *)(parameter1 + 0x30) - (long double)_globalData_00bcab18;
-    localValue_18 = (float)((long double)globalData_00bcaae0 * floatValue2 +
-                      (long double)globalData_00bcaae4 * floatValue3 + (long double)_globalData_00bcaae8 * floatValue4);
-    localValue_14 = (float)((long double)_globalData_00bcaaec * floatValue2 +
-                      (long double)_globalData_00bcaaf0 * floatValue3 + (long double)_globalData_00bcaaf4 * floatValue4);
-    localValue_10 = (float)((long double)globalData_00bcaaf8 * floatValue2 +
-                      (long double)globalData_00bcaafc * floatValue3 + (long double)globalData_00bcab00 * floatValue4);
-    localValue_c = localValue_18;
-    localValue_8 = localValue_14;
-    localValue_4 = localValue_10;
-    integerValue1 = Mesh3D_Exclude(&localValue_c,*(uint32_t *)(parameter1 + 0xa0),localValue_1c);
-    if (integerValue1 == 0) {
-      integerValue1 = Mesh3D_GetBoneMeshLOD(parameter1);
-      if ((integerValue1 != -1) && (integerValue1 < 4)) {
-        Human_Wake(parameter1);
+    fVal2 = (long double)*(double *)(arg1 + 0x20) - (long double)_globalData_00bcab08;
+    fVal3 = (long double)*(double *)(arg1 + 0x28) - (long double)_globalData_00bcab10;
+    fVal4 = (long double)*(double *)(arg1 + 0x30) - (long double)_globalData_00bcab18;
+    local_18 = (float)((long double)globalData_00bcaae0 * fVal2 +
+                      (long double)globalData_00bcaae4 * fVal3 + (long double)_globalData_00bcaae8 * fVal4);
+    local_14 = (float)((long double)_globalData_00bcaaec * fVal2 +
+                      (long double)_globalData_00bcaaf0 * fVal3 + (long double)_globalData_00bcaaf4 * fVal4);
+    local_10 = (float)((long double)globalData_00bcaaf8 * fVal2 +
+                      (long double)globalData_00bcaafc * fVal3 + (long double)globalData_00bcab00 * fVal4);
+    local_c = local_18;
+    local_8 = local_14;
+    local_4 = local_10;
+    iVal1 = Mesh3D_Exclude(&local_c,*(uint32_t *)(arg1 + 0xa0),local_1c);
+    if (iVal1 == 0) {
+      iVal1 = Mesh3D_GetBoneMeshLOD(arg1);
+      if ((iVal1 != -1) && (iVal1 < 4)) {
+        Human_Wake(arg1);
       }
     }
   }

@@ -17,20 +17,20 @@
 
 void HumanCamera_Close(void)
 {
-  char *codePointer1;
-  uint16_t extraOutputRegister;
+  char *cPtr1;
+  uint16_t extraOutVar;
 
   TaskEvent_Free(globalData_00540992);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00540990) & 0xFFFFULL))));
-  codePointer1 = &globalData_005c118d;
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00540990) & 0xFFFFULL))));
+  cPtr1 = &globalData_005c118d;
   do {
-    if (*codePointer1 != '\0') {
+    if (*cPtr1 != '\0') {
       Error_Show(string_HumanCamera_humanlist_not_empty_005409c0);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    codePointer1 = codePointer1 + 8;
-  } while ((int32_t)codePointer1 < 0x5c158d);
+    cPtr1 = cPtr1 + 8;
+  } while ((int32_t)cPtr1 < 0x5c158d);
   return;
 }

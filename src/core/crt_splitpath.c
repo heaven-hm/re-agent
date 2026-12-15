@@ -3,7 +3,7 @@
  *
  * Name      : crt_splitpath
  * Module    : core
- * Signature : void crt_splitpath(uint8_t *parameter1,uint8_t *parameter2,uint8_t *parameter3,int32_t parameter4,uint8_t *parameter5)
+ * Signature : void crt_splitpath(uint8_t *arg1,uint8_t *arg2,uint8_t *arg3,int32_t arg4,uint8_t *arg5)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,93 +15,93 @@
  */
 #include "core.h"
 
-void crt_splitpath(uint8_t *parameter1,uint8_t *parameter2,uint8_t *parameter3,int32_t parameter4,uint8_t *parameter5)
+void crt_splitpath(uint8_t *arg1,uint8_t *arg2,uint8_t *arg3,int32_t arg4,uint8_t *arg5)
 {
-  uint8_t byteValue1;
-  size_t shortValue2;
-  uint8_t *bytePointer3;
-  uint32_t unsignedValue4;
-  uint8_t *localValue_8;
+  uint8_t bVal1;
+  size_t sVal2;
+  uint8_t *bPtr3;
+  uint32_t uVal4;
+  uint8_t *local_8;
 
-  localValue_8 = (uint8_t *)0x0;
-  shortValue2 = Unresolved_004AA730((char *)parameter1);
-  if ((shortValue2 == 0) || (parameter1[1] != 0x3a)) {
-    bytePointer3 = parameter1;
-    if (parameter2 != (uint8_t *)0x0) {
-      *parameter2 = 0;
+  local_8 = (uint8_t *)0x0;
+  sVal2 = Unresolved_004AA730((char *)arg1);
+  if ((sVal2 == 0) || (arg1[1] != 0x3a)) {
+    bPtr3 = arg1;
+    if (arg2 != (uint8_t *)0x0) {
+      *arg2 = 0;
     }
   }
   else {
-    if (parameter2 != (uint8_t *)0x0) {
-      crt_mbsnbcpy(parameter2,parameter1,2);
-      parameter2[2] = 0;
+    if (arg2 != (uint8_t *)0x0) {
+      crt_mbsnbcpy(arg2,arg1,2);
+      arg2[2] = 0;
     }
-    bytePointer3 = parameter1 + 2;
+    bPtr3 = arg1 + 2;
   }
-  parameter2 = (uint8_t *)0x0;
-  parameter1 = bytePointer3;
-  if (*bytePointer3 != 0) {
+  arg2 = (uint8_t *)0x0;
+  arg1 = bPtr3;
+  if (*bPtr3 != 0) {
     do {
-      byteValue1 = *parameter1;
-      if ((*(uint8_t *)((int32_t)&globalData_00c32320 + byteValue1 + 1) & 4) == 0) {
-        if ((byteValue1 == 0x2f) || (byteValue1 == 0x5c)) {
-          parameter2 = parameter1 + 1;
+      bVal1 = *arg1;
+      if ((*(uint8_t *)((int32_t)&globalData_00c32320 + bVal1 + 1) & 4) == 0) {
+        if ((bVal1 == 0x2f) || (bVal1 == 0x5c)) {
+          arg2 = arg1 + 1;
         }
-        else if (byteValue1 == 0x2e) {
-          localValue_8 = parameter1;
+        else if (bVal1 == 0x2e) {
+          local_8 = arg1;
         }
       }
       else {
-        parameter1 = parameter1 + 1;
+        arg1 = arg1 + 1;
       }
-      parameter1 = parameter1 + 1;
-    } while (*parameter1 != 0);
-    if (parameter2 != (uint8_t *)0x0) {
-      if (parameter3 != (uint8_t *)0x0) {
-        unsignedValue4 = (int32_t)parameter2 - (int32_t)bytePointer3;
-        if (0xfe < unsignedValue4) {
-          unsignedValue4 = 0xff;
+      arg1 = arg1 + 1;
+    } while (*arg1 != 0);
+    if (arg2 != (uint8_t *)0x0) {
+      if (arg3 != (uint8_t *)0x0) {
+        uVal4 = (int32_t)arg2 - (int32_t)bPtr3;
+        if (0xfe < uVal4) {
+          uVal4 = 0xff;
         }
-        crt_mbsnbcpy(parameter3,bytePointer3,unsignedValue4);
-        parameter3[unsignedValue4] = 0;
+        crt_mbsnbcpy(arg3,bPtr3,uVal4);
+        arg3[uVal4] = 0;
       }
-      bytePointer3 = parameter2;
+      bPtr3 = arg2;
       goto label_00516be7;
     }
   }
-  if (parameter3 != (uint8_t *)0x0) {
-    *parameter3 = 0;
+  if (arg3 != (uint8_t *)0x0) {
+    *arg3 = 0;
   }
 label_00516be7:
-  if ((localValue_8 == (uint8_t *)0x0) || (localValue_8 < bytePointer3)) {
-    if (parameter4 != 0) {
-      unsignedValue4 = 0xff;
-      if ((uint32_t)((int32_t)parameter1 - (int32_t)bytePointer3) < 0xff) {
-        unsignedValue4 = (int32_t)parameter1 - (int32_t)bytePointer3;
+  if ((local_8 == (uint8_t *)0x0) || (local_8 < bPtr3)) {
+    if (arg4 != 0) {
+      uVal4 = 0xff;
+      if ((uint32_t)((int32_t)arg1 - (int32_t)bPtr3) < 0xff) {
+        uVal4 = (int32_t)arg1 - (int32_t)bPtr3;
       }
-      crt_mbsnbcpy(parameter4,bytePointer3,unsignedValue4);
-      *(uint8_t *)(unsignedValue4 + parameter4) = 0;
+      crt_mbsnbcpy(arg4,bPtr3,uVal4);
+      *(uint8_t *)(uVal4 + arg4) = 0;
     }
-    if (parameter5 != (uint8_t *)0x0) {
-      *parameter5 = 0;
+    if (arg5 != (uint8_t *)0x0) {
+      *arg5 = 0;
     }
   }
   else {
-    if (parameter4 != 0) {
-      unsignedValue4 = (int32_t)localValue_8 - (int32_t)bytePointer3;
-      if (0xfe < unsignedValue4) {
-        unsignedValue4 = 0xff;
+    if (arg4 != 0) {
+      uVal4 = (int32_t)local_8 - (int32_t)bPtr3;
+      if (0xfe < uVal4) {
+        uVal4 = 0xff;
       }
-      crt_mbsnbcpy(parameter4,bytePointer3,unsignedValue4);
-      *(uint8_t *)(unsignedValue4 + parameter4) = 0;
+      crt_mbsnbcpy(arg4,bPtr3,uVal4);
+      *(uint8_t *)(uVal4 + arg4) = 0;
     }
-    if (parameter5 != (uint8_t *)0x0) {
-      unsignedValue4 = 0xff;
-      if ((uint32_t)((int32_t)parameter1 - (int32_t)localValue_8) < 0xff) {
-        unsignedValue4 = (int32_t)parameter1 - (int32_t)localValue_8;
+    if (arg5 != (uint8_t *)0x0) {
+      uVal4 = 0xff;
+      if ((uint32_t)((int32_t)arg1 - (int32_t)local_8) < 0xff) {
+        uVal4 = (int32_t)arg1 - (int32_t)local_8;
       }
-      crt_mbsnbcpy(parameter5,localValue_8,unsignedValue4);
-      parameter5[unsignedValue4] = 0;
+      crt_mbsnbcpy(arg5,local_8,uVal4);
+      arg5[uVal4] = 0;
     }
   }
   return;

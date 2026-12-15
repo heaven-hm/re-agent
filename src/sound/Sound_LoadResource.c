@@ -3,7 +3,7 @@
  *
  * Name      : Sound_LoadResource
  * Module    : sound
- * Signature : void Sound_LoadResource(uint32_t parameter1)
+ * Signature : void Sound_LoadResource(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "sound.h"
 
-void Sound_LoadResource(uint32_t parameter1)
+void Sound_LoadResource(uint32_t arg1)
 {
-  int32_t integerValue1;
-  uint8_t localValue_80 [128];
+  int32_t iVal1;
+  uint8_t local_80 [128];
 
-  Path_GetDir(localValue_80,0x80,parameter1);
-  integerValue1 = Resource_Exists(parameter1);
-  if (integerValue1 != 0) {
-    Resource_Load(parameter1,0);
-    Resource_ForEach(localValue_80,Sound_LoadResourceEntry,0);
-    Resource_Unload(parameter1);
+  Path_GetDir(local_80,0x80,arg1);
+  iVal1 = Resource_Exists(arg1);
+  if (iVal1 != 0) {
+    Resource_Load(arg1,0);
+    Resource_ForEach(local_80,Sound_LoadResourceEntry,0);
+    Resource_Unload(arg1);
   }
   return;
 }

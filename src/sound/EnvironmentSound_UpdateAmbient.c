@@ -3,7 +3,7 @@
  *
  * Name      : EnvironmentSound_UpdateAmbient
  * Module    : sound
- * Signature : void EnvironmentSound_UpdateAmbient(int32_t parameter1)
+ * Signature : void EnvironmentSound_UpdateAmbient(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "sound.h"
 
-void EnvironmentSound_UpdateAmbient(int32_t parameter1)
+void EnvironmentSound_UpdateAmbient(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  long double floatValue2;
+  uint32_t uVal1;
+  long double fVal2;
 
-  floatValue2 = (long double)RainDynCubeObj_IsRainingAt(globalData_0057bdac + 0x28);
-  if (floatValue2 == (long double)0.0) {
-    *(float *)(parameter1 + 0x34) = *(float *)(parameter1 + 0x34) - 0.02;
+  fVal2 = (long double)RainDynCubeObj_IsRainingAt(globalData_0057bdac + 0x28);
+  if (fVal2 == (long double)0.0) {
+    *(float *)(arg1 + 0x34) = *(float *)(arg1 + 0x34) - 0.02;
   }
   else {
-    *(float *)(parameter1 + 0x34) = *(float *)(parameter1 + 0x34) + 0.02;
+    *(float *)(arg1 + 0x34) = *(float *)(arg1 + 0x34) + 0.02;
     Debug_printf(string_Ambient_rain_0053c104);
   }
-  if (0.0 <= *(float *)(parameter1 + 0x34)) {
-    if (*(float *)(parameter1 + 0x34) <= 1.0) {
-      unsignedValue1 = *(uint32_t *)(parameter1 + 0x34);
+  if (0.0 <= *(float *)(arg1 + 0x34)) {
+    if (*(float *)(arg1 + 0x34) <= 1.0) {
+      uVal1 = *(uint32_t *)(arg1 + 0x34);
     }
     else {
-      unsignedValue1 = 0x3f800000;
+      uVal1 = 0x3f800000;
     }
   }
   else {
-    unsignedValue1 = 0;
+    uVal1 = 0;
   }
-  *(uint32_t *)(parameter1 + 0x34) = unsignedValue1;
-  Sound_SetVolume(*(uint32_t *)(parameter1 + 0x38),0xbf800000,unsignedValue1);
-  Sound_SetPos(*(uint32_t *)(parameter1 + 0x38),globalData_0057bdac + 0x28);
+  *(uint32_t *)(arg1 + 0x34) = uVal1;
+  Sound_SetVolume(*(uint32_t *)(arg1 + 0x38),0xbf800000,uVal1);
+  Sound_SetPos(*(uint32_t *)(arg1 + 0x38),globalData_0057bdac + 0x28);
   return;
 }

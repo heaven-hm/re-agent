@@ -17,10 +17,10 @@
 
 void IntroScreen_Shutdown(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   SoundFree(string_LOCAL_screens_intro_005394b4);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))));
   Alias_Remove(string_INTROSCREEN_005394a4);
   return;
 }

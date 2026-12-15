@@ -3,7 +3,7 @@
  *
  * Name      : Iff_Free
  * Module    : iff
- * Signature : void Iff_Free(uint32_t *parameter1)
+ * Signature : void Iff_Free(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "iff.h"
 
-void Iff_Free(uint32_t *parameter1)
+void Iff_Free(uint32_t *arg1)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
-  while (parameter1 != (uint32_t *)0x0) {
-    if (parameter1[2] != 0) {
-      Iff_Free(parameter1[2]);
+  while (arg1 != (uint32_t *)0x0) {
+    if (arg1[2] != 0) {
+      Iff_Free(arg1[2]);
     }
-    if (parameter1[3] != 0) {
-      Mem_Free(parameter1[7]);
-      parameter1[7] = 0;
+    if (arg1[3] != 0) {
+      Mem_Free(arg1[7]);
+      arg1[7] = 0;
     }
-    unsignedPointer1 = (uint32_t *)*parameter1;
-    Mem_Free(parameter1);
-    parameter1 = unsignedPointer1;
+    uPtr1 = (uint32_t *)*arg1;
+    Mem_Free(arg1);
+    arg1 = uPtr1;
   }
   return;
 }

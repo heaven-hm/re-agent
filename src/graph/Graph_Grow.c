@@ -3,7 +3,7 @@
  *
  * Name      : Graph_Grow
  * Module    : graph
- * Signature : void Graph_Grow(int32_t parameter1,int32_t parameter2)
+ * Signature : void Graph_Grow(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "graph.h"
 
-void Graph_Grow(int32_t parameter1,int32_t parameter2)
+void Graph_Grow(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  uint32_t *unsignedPointer7;
-  uint32_t *unsignedPointer8;
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  uint32_t *uPtr7;
+  uint32_t *uPtr8;
 
-  unsignedPointer2 = *(uint32_t **)(parameter1 + 0x6c);
-  integerValue1 = *(int32_t *)(parameter1 + 0x58) + ((parameter2 - *(int32_t *)(parameter1 + 0x58)) / 100 + 1) * 100;
-  integerValue3 = Graph_GetNodeSize(parameter1);
-  unsignedValue4 = Mem_Alloc(integerValue3 * integerValue1,4);
-  *(uint32_t *)(parameter1 + 0x6c) = unsignedValue4;
-  Graph_ClearNodes(parameter1,integerValue1);
-  if (unsignedPointer2 != (uint32_t *)0x0) {
-    unsignedValue5 = *(int32_t *)(parameter1 + 0x58) * integerValue3;
-    unsignedPointer7 = unsignedPointer2;
-    unsignedPointer8 = *(uint32_t **)(parameter1 + 0x6c);
-    for (unsignedValue6 = unsignedValue5 >> 2; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-      *unsignedPointer8 = *unsignedPointer7;
-      unsignedPointer7 = unsignedPointer7 + 1;
-      unsignedPointer8 = unsignedPointer8 + 1;
+  uPtr2 = *(uint32_t **)(arg1 + 0x6c);
+  iVal1 = *(int32_t *)(arg1 + 0x58) + ((arg2 - *(int32_t *)(arg1 + 0x58)) / 100 + 1) * 100;
+  iVal3 = Graph_GetNodeSize(arg1);
+  uVal4 = Mem_Alloc(iVal3 * iVal1,4);
+  *(uint32_t *)(arg1 + 0x6c) = uVal4;
+  Graph_ClearNodes(arg1,iVal1);
+  if (uPtr2 != (uint32_t *)0x0) {
+    uVal5 = *(int32_t *)(arg1 + 0x58) * iVal3;
+    uPtr7 = uPtr2;
+    uPtr8 = *(uint32_t **)(arg1 + 0x6c);
+    for (uVal6 = uVal5 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
+      *uPtr8 = *uPtr7;
+      uPtr7 = uPtr7 + 1;
+      uPtr8 = uPtr8 + 1;
     }
-    for (unsignedValue5 = unsignedValue5 & 3; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-      *(uint8_t *)unsignedPointer8 = *(uint8_t *)unsignedPointer7;
-      unsignedPointer7 = (uint32_t *)((int32_t)unsignedPointer7 + 1);
-      unsignedPointer8 = (uint32_t *)((int32_t)unsignedPointer8 + 1);
+    for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
+      *(uint8_t *)uPtr8 = *(uint8_t *)uPtr7;
+      uPtr7 = (uint32_t *)((int32_t)uPtr7 + 1);
+      uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
     }
-    Mem_Free(unsignedPointer2);
+    Mem_Free(uPtr2);
   }
-  *(int32_t *)(parameter1 + 0x58) = integerValue1;
-  unsignedValue6 = Graph_GetAllocEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)] !=
+  *(int32_t *)(arg1 + 0x58) = iVal1;
+  uVal6 = Graph_GetAllocEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])
-              (parameter1,0);
+    (*(CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
+              (arg1,0);
   }
   return;
 }

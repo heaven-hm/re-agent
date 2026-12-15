@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_GetHeight
  * Module    : render
- * Signature : void Sprite_GetHeight(uint32_t parameter1)
+ * Signature : void Sprite_GetHeight(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "render.h"
 
-void Sprite_GetHeight(uint32_t parameter1)
+void Sprite_GetHeight(uint32_t arg1)
 {
-  Sprite_Height(parameter1);
+  Sprite_Height(arg1);
   return;
 }

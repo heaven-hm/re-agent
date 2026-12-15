@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_Delete
  * Module    : menu
- * Signature : void MenuManager_Delete(int32_t parameter1)
+ * Signature : void MenuManager_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "menu.h"
 
-void MenuManager_Delete(int32_t parameter1)
+void MenuManager_Delete(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
+  uint32_t uVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
 
-  if (*(char *)(parameter1 + 0x282c) != '\0') {
+  if (*(char *)(arg1 + 0x282c) != '\0') {
     Sound_StopAll();
   }
-  if (*(char *)(parameter1 + 0x26be) != '\0') {
+  if (*(char *)(arg1 + 0x26be) != '\0') {
     Keys_Uninstall();
-    *(uint8_t *)(parameter1 + 0x26be) = 0;
+    *(uint8_t *)(arg1 + 0x26be) = 0;
   }
-  MenuManager_Free(*(uint32_t *)(parameter1 + 0x27c8));
-  MenuManager_FreeResources(parameter1);
-  Scene_Free(parameter1 + 0x266c);
-  unsignedValue3 = globalData_00bcadf8;
-  unsignedValue2 = globalData_00bcadf4;
-  unsignedValue1 = globalData_00bcadf0;
-  if (-1 < *(int32_t *)(parameter1 + 0x26b8)) {
+  MenuManager_Free(*(uint32_t *)(arg1 + 0x27c8));
+  MenuManager_FreeResources(arg1);
+  Scene_Free(arg1 + 0x266c);
+  uVal3 = globalData_00bcadf8;
+  uVal2 = globalData_00bcadf4;
+  uVal1 = globalData_00bcadf0;
+  if (-1 < *(int32_t *)(arg1 + 0x26b8)) {
     Display_SetClearColor(0,0,0);
     Display_Clear();
-    Display_SetClearColor(unsignedValue1,unsignedValue2,unsignedValue3);
-    FramesSet(*(uint32_t *)(parameter1 + 0x26b8));
+    Display_SetClearColor(uVal1,uVal2,uVal3);
+    FramesSet(*(uint32_t *)(arg1 + 0x26b8));
   }
-  integerValue4 = Task_GetId(parameter1);
-  if (-1 < integerValue4) {
-    integerValue4 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[integerValue4 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[integerValue4 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])(parameter1);
+  iVal4 = Task_GetId(arg1);
+  if (-1 < iVal4) {
+    iVal4 = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
     }
   }
   Script_UnregisterSymbol(string_MenuManager_RequestScreen_005399ac);

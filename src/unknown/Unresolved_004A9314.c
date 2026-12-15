@@ -17,12 +17,13 @@
 
 uint32_t Unresolved_004A9314(void)
 {
-  uint32_t inputRegister;
+  uint32_t inEAX;
+  uint16_t inFPUStatusWord;
 
-  if ((inputRegister & 0x3800) == 0) {
+  if ((inFPUStatusWord & 0x3800) == 0) {
     Unresolved_004A9256();
-    return inputRegister;
+    return inEAX;
   }
   Unresolved_004A9256();
-  return inputRegister;
+  return inEAX;
 }

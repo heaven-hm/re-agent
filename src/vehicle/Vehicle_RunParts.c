@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_RunParts
  * Module    : vehicle
- * Signature : void Vehicle_RunParts(int32_t parameter1)
+ * Signature : void Vehicle_RunParts(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "vehicle.h"
 
-void Vehicle_RunParts(int32_t parameter1)
+void Vehicle_RunParts(int32_t arg1)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = *(int32_t *)(parameter1 + 0xe8);
-  if (integerValue1 != 0) {
-    (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c) * 4))(integerValue1);
+  iVal1 = *(int32_t *)(arg1 + 0xe8);
+  if (iVal1 != 0) {
+    (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c) * 4))(iVal1);
   }
   return;
 }

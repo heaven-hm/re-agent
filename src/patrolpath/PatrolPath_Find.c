@@ -3,7 +3,7 @@
  *
  * Name      : PatrolPath_Find
  * Module    : patrolpath
- * Signature : int32_t PatrolPath_Find(int32_t parameter1)
+ * Signature : int32_t PatrolPath_Find(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "patrolpath.h"
 
-int32_t PatrolPath_Find(int32_t parameter1)
+int32_t PatrolPath_Find(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
-  int32_t integerValue4;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
+  int32_t iVal4;
 
-  unsignedPointer3 = (uint32_t *)*globalData_005bda70;
-  unsignedPointer2 = globalData_005bda70;
+  uPtr3 = (uint32_t *)*globalData_005bda70;
+  uPtr2 = globalData_005bda70;
   while( true ) {
-    unsignedPointer1 = unsignedPointer3;
-    if (unsignedPointer1 == (uint32_t *)0x0) {
+    uPtr1 = uPtr3;
+    if (uPtr1 == (uint32_t *)0x0) {
       return 0;
     }
-    integerValue4 = PatrolPath_FromNode(unsignedPointer2);
-    if (*(int32_t *)(integerValue4 + 0x28) == parameter1) break;
-    unsignedPointer3 = (uint32_t *)*unsignedPointer1;
-    unsignedPointer2 = unsignedPointer1;
+    iVal4 = PatrolPath_FromNode(uPtr2);
+    if (*(int32_t *)(iVal4 + 0x28) == arg1) break;
+    uPtr3 = (uint32_t *)*uPtr1;
+    uPtr2 = uPtr1;
   }
-  return integerValue4;
+  return iVal4;
 }

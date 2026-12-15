@@ -3,7 +3,7 @@
  *
  * Name      : TagItemReal32_GetParams
  * Module    : misc
- * Signature : void TagItemReal32_GetParams(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void TagItemReal32_GetParams(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "misc.h"
 
-void TagItemReal32_GetParams(uint32_t parameter1,uint32_t *parameter2)
+void TagItemReal32_GetParams(uint32_t arg1,uint32_t *arg2)
 {
-  *parameter2 = globalData_00a7a4f0;
+  *arg2 = globalData_00a7a4f0;
   return;
 }

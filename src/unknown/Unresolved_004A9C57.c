@@ -17,8 +17,8 @@
 
 long double Unresolved_004A9C57(void)
 {
-  long double inputRegister;
+  long double inST0;
 
   Unresolved_004AD371();
-  return (long double)(double)inputRegister;
+  return (long double)(double)inST0;
 }

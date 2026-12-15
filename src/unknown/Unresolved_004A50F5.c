@@ -18,55 +18,55 @@
 void Unresolved_004A50F5(void)
 {
   DWORD DVar1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
   HMODULE pHVar5;
-  uint32_t unsignedValue6;
-  uint8_t stackArray_6a [10];
-  _STARTUPINFOA localValue_60;
-  uint8_t *localValue_1c;
-  uint32_t *localValue_18;
+  uint32_t uVal6;
+  uint8_t stackArr_6a [10];
+  _STARTUPINFOA local_60;
+  uint8_t *local_1c;
+  uint32_t *local_18;
   void *pvStack_14;
-  uint32_t stackUnsignedValue_10;
-  uint8_t *stackUnsignedPointer_c;
-  uint32_t localValue_8;
+  uint32_t stackU_10;
+  uint8_t *stackUPtr_c;
+  uint32_t local_8;
 
-  localValue_8 = 0xffffffff;
-  stackUnsignedPointer_c = &globalData_00534308;
-  stackUnsignedValue_10 = 0x4a67ec;
+  local_8 = 0xffffffff;
+  stackUPtr_c = &globalData_00534308;
+  stackU_10 = 0x4a67ec;
   pvStack_14 = ExceptionList;
-  localValue_1c = stackArray_6a + -0xe;
+  local_1c = stackArr_6a + -0xe;
   ExceptionList = &pvStack_14;
   DVar1 = GetVersion();
   _globalData_0093607c = DVar1 >> 8 & 0xff;
   _globalData_00936078 = DVar1 & 0xff;
   _globalData_00936074 = _globalData_00936078 * 0x100 + _globalData_0093607c;
   _globalData_00936070 = DVar1 >> 0x10;
-  integerValue2 = Unresolved_004A6787(0);
-  if (integerValue2 == 0) {
+  iVal2 = Unresolved_004A6787(0);
+  if (iVal2 == 0) {
     Unresolved_004A5210(0x1c);
   }
-  localValue_8 = 0;
+  local_8 = 0;
   Unresolved_004A6467();
   globalData_00c32554 = GetCommandLineA();
   globalData_0093604c = Unresolved_004A6335();
   Unresolved_004A60E8();
   Unresolved_004A602F();
   Unresolved_004A5AA8();
-  localValue_60.dwFlags = 0;
-  GetStartupInfoA(&localValue_60);
-  unsignedValue3 = Unresolved_004A5FD7();
-  if ((localValue_60.dwFlags & 1) == 0) {
-    unsignedValue4 = 10;
+  local_60.dwFlags = 0;
+  GetStartupInfoA(&local_60);
+  uVal3 = Unresolved_004A5FD7();
+  if ((local_60.dwFlags & 1) == 0) {
+    uVal4 = 10;
   }
   else {
-    unsignedValue4 = (uint32_t)localValue_60.wShowWindow;
+    uVal4 = (uint32_t)local_60.wShowWindow;
   }
-  unsignedValue6 = 0;
+  uVal6 = 0;
   pHVar5 = GetModuleHandleA((LPCSTR)0x0);
-  unsignedValue3 = FX_Igimutex(pHVar5,unsignedValue6,unsignedValue3,unsignedValue4);
-  Unresolved_004A5AD5(unsignedValue3);
-  Unresolved_004A5E53(*(uint32_t *)*localValue_18,localValue_18);
+  uVal3 = FX_Igimutex(pHVar5,uVal6,uVal3,uVal4);
+  Unresolved_004A5AD5(uVal3);
+  Unresolved_004A5E53(*(uint32_t *)*local_18,local_18);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Chunk_Data
  * Module    : chunk
- * Signature : int32_t Chunk_Data(int32_t parameter1,int32_t parameter2)
+ * Signature : int32_t Chunk_Data(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "chunk.h"
 
-int32_t Chunk_Data(int32_t parameter1,int32_t parameter2)
+int32_t Chunk_Data(int32_t arg1,int32_t arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
+  uint32_t uVal1;
+  uint32_t uVal2;
 
-  if ((parameter2 != 0) && (parameter1 != 0)) {
-    unsignedValue1 = *(uint32_t *)(parameter2 + 8);
-    if (((~(unsignedValue1 - 1) & unsignedValue1) == unsignedValue1) && ((uint32_t)(parameter1 - parameter2) < *(uint32_t *)(parameter2 + 4))) {
-      unsignedValue2 = *(uint32_t *)(parameter1 + 8);
-      if (((~(unsignedValue2 - 1) & unsignedValue2) == unsignedValue2) && (unsignedValue2 <= unsignedValue1)) {
-        if (*(int32_t *)(parameter1 + 4) == 0) {
+  if ((arg2 != 0) && (arg1 != 0)) {
+    uVal1 = *(uint32_t *)(arg2 + 8);
+    if (((~(uVal1 - 1) & uVal1) == uVal1) && ((uint32_t)(arg1 - arg2) < *(uint32_t *)(arg2 + 4))) {
+      uVal2 = *(uint32_t *)(arg1 + 8);
+      if (((~(uVal2 - 1) & uVal2) == uVal2) && (uVal2 <= uVal1)) {
+        if (*(int32_t *)(arg1 + 4) == 0) {
           return 0;
         }
-        return (unsignedValue2 + 0xf + (parameter1 - parameter2) & ~(unsignedValue2 - 1)) + parameter2;
+        return (uVal2 + 0xf + (arg1 - arg2) & ~(uVal2 - 1)) + arg2;
       }
     }
     _globalData_00a43e5c = 1;

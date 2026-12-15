@@ -3,7 +3,7 @@
  *
  * Name      : GameMaterial_Attach
  * Module    : core
- * Signature : void GameMaterial_Attach(uint32_t parameter1)
+ * Signature : void GameMaterial_Attach(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "core.h"
 
-void GameMaterial_Attach(uint32_t parameter1)
+void GameMaterial_Attach(uint32_t arg1)
 {
-  uint8_t *unsignedPointer1;
-  int32_t integerValue2;
+  uint8_t *uPtr1;
+  int32_t iVal2;
 
-  integerValue2 = 0;
-  unsignedPointer1 = &globalData_00569210;
+  iVal2 = 0;
+  uPtr1 = &globalData_00569210;
   do {
-    Terrain_SetMaterial(parameter1,integerValue2,unsignedPointer1);
-    unsignedPointer1 = unsignedPointer1 + 0x268;
-    integerValue2 = integerValue2 + 1;
-  } while ((int32_t)unsignedPointer1 < 0x56df10);
+    Terrain_SetMaterial(arg1,iVal2,uPtr1);
+    uPtr1 = uPtr1 + 0x268;
+    iVal2 = iVal2 + 1;
+  } while ((int32_t)uPtr1 < 0x56df10);
   return;
 }

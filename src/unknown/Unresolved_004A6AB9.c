@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A6AB9
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A6AB9(uint32_t parameter1)
+ * Signature : uint32_t Unresolved_004A6AB9(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A6AB9(uint32_t parameter1)
+uint32_t Unresolved_004A6AB9(uint32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
   HANDLE hObject;
   BOOL BVar3;
   DWORD DVar4;
-  int32_t integerValue5;
+  int32_t iVal5;
 
-  if (globalData_00c32540 <= parameter1) {
+  if (globalData_00c32540 <= arg1) {
     globalData_00936068 = 0;
     _globalData_00936064 = 9;
     return 0xffffffff;
   }
-  integerValue5 = (parameter1 & 0x1f) * 8;
-  if ((*(uint8_t *)((&globalData_00c32440)[(int32_t)parameter1 >> 5] + 4 + integerValue5) & 1) == 0) {
+  iVal5 = (arg1 & 0x1f) * 8;
+  if ((*(uint8_t *)((&globalData_00c32440)[(int32_t)arg1 >> 5] + 4 + iVal5) & 1) == 0) {
     _globalData_00936064 = 9;
     globalData_00936068 = 0;
     return 0xffffffff;
   }
-  integerValue1 = Unresolved_004ABE33(parameter1);
-  if (integerValue1 != -1) {
-    if ((parameter1 == 1) || (parameter1 == 2)) {
-      integerValue1 = Unresolved_004ABE33(2);
-      integerValue2 = Unresolved_004ABE33(1);
-      if (integerValue2 == integerValue1) goto label_004a6b32;
+  iVal1 = Unresolved_004ABE33(arg1);
+  if (iVal1 != -1) {
+    if ((arg1 == 1) || (arg1 == 2)) {
+      iVal1 = Unresolved_004ABE33(2);
+      iVal2 = Unresolved_004ABE33(1);
+      if (iVal2 == iVal1) goto label_004a6b32;
     }
-    hObject = (HANDLE)Unresolved_004ABE33(parameter1);
+    hObject = (HANDLE)Unresolved_004ABE33(arg1);
     BVar3 = CloseHandle(hObject);
     if (BVar3 == 0) {
       DVar4 = GetLastError();
@@ -52,8 +52,8 @@ uint32_t Unresolved_004A6AB9(uint32_t parameter1)
 label_004a6b32:
   DVar4 = 0;
 label_004a6b34:
-  Unresolved_004ABDB9(parameter1);
-  *(uint8_t *)((&globalData_00c32440)[(int32_t)parameter1 >> 5] + 4 + integerValue5) = 0;
+  Unresolved_004ABDB9(arg1);
+  *(uint8_t *)((&globalData_00c32440)[(int32_t)arg1 >> 5] + 4 + iVal5) = 0;
   if (DVar4 == 0) {
     return 0;
   }

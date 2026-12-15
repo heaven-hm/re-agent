@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayerInput_DeleteHandler
  * Module    : human
- * Signature : void HumanPlayerInput_DeleteHandler(int32_t parameter1)
+ * Signature : void HumanPlayerInput_DeleteHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,79 +15,79 @@
  */
 #include "human.h"
 
-void HumanPlayerInput_DeleteHandler(int32_t parameter1)
+void HumanPlayerInput_DeleteHandler(int32_t arg1)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  char *codePointer5;
-  uint32_t *unsignedPointer6;
-  char *codePointer7;
-  char *codePointer8;
+  char cVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  char *cPtr5;
+  uint32_t *uPtr6;
+  char *cPtr7;
+  char *cPtr8;
   char acStack_100 [4];
   char acStack_fc [2];
-  char stackCharacterValue_fa;
-  uint32_t stackArray_f9 [62];
+  char stackC_fa;
+  uint32_t stackArr_f9 [62];
 
-  if ((*(char *)(parameter1 + 0x80) == '\0') || (*(int32_t *)(parameter1 + 400) == 0)) {
-    if ((*(char *)(parameter1 + 0x81) != '\0') && (*(int32_t *)(parameter1 + 0x184) != 0)) {
-      File_Unload(*(int32_t *)(parameter1 + 0x184));
+  if ((*(char *)(arg1 + 0x80) == '\0') || (*(int32_t *)(arg1 + 400) == 0)) {
+    if ((*(char *)(arg1 + 0x81) != '\0') && (*(int32_t *)(arg1 + 0x184) != 0)) {
+      File_Unload(*(int32_t *)(arg1 + 0x184));
     }
   }
   else {
     acStack_100 = (char  [4])igi_subpiece32((const void *)&(string_LOCAL_0053f30c), 0);
     acStack_fc = (char  [2])igi_subpiece16((const void *)&(string_LOCAL_0053f30c), 4);
-    stackCharacterValue_fa = string_LOCAL_0053f30c[6];
-    unsignedPointer6 = stackArray_f9;
-    for (integerValue2 = 0x3e; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-      *unsignedPointer6 = 0;
-      unsignedPointer6 = unsignedPointer6 + 1;
+    stackC_fa = string_LOCAL_0053f30c[6];
+    uPtr6 = stackArr_f9;
+    for (iVal2 = 0x3e; iVal2 != 0; iVal2 = iVal2 + -1) {
+      *uPtr6 = 0;
+      uPtr6 = uPtr6 + 1;
     }
-    *(uint8_t *)unsignedPointer6 = 0;
-    unsignedValue3 = 0xffffffff;
-    codePointer5 = (char *)(parameter1 + 0x82);
+    *(uint8_t *)uPtr6 = 0;
+    uVal3 = 0xffffffff;
+    cPtr5 = (char *)(arg1 + 0x82);
     do {
-      codePointer8 = codePointer5;
-      if (unsignedValue3 == 0) break;
-      unsignedValue3 = unsignedValue3 - 1;
-      codePointer8 = codePointer5 + 1;
-      characterValue1 = *codePointer5;
-      codePointer5 = codePointer8;
-    } while (characterValue1 != '\0');
-    unsignedValue3 = ~unsignedValue3;
-    integerValue2 = -1;
-    codePointer5 = acStack_100;
+      cPtr8 = cPtr5;
+      if (uVal3 == 0) break;
+      uVal3 = uVal3 - 1;
+      cPtr8 = cPtr5 + 1;
+      cVal1 = *cPtr5;
+      cPtr5 = cPtr8;
+    } while (cVal1 != '\0');
+    uVal3 = ~uVal3;
+    iVal2 = -1;
+    cPtr5 = acStack_100;
     do {
-      codePointer7 = codePointer5;
-      if (integerValue2 == 0) break;
-      integerValue2 = integerValue2 + -1;
-      codePointer7 = codePointer5 + 1;
-      characterValue1 = *codePointer5;
-      codePointer5 = codePointer7;
-    } while (characterValue1 != '\0');
-    codePointer5 = codePointer8 + -unsignedValue3;
-    codePointer8 = codePointer7 + -1;
-    for (unsignedValue4 = unsignedValue3 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-      *(uint32_t *)codePointer8 = *(uint32_t *)codePointer5;
-      codePointer5 = codePointer5 + 4;
-      codePointer8 = codePointer8 + 4;
+      cPtr7 = cPtr5;
+      if (iVal2 == 0) break;
+      iVal2 = iVal2 + -1;
+      cPtr7 = cPtr5 + 1;
+      cVal1 = *cPtr5;
+      cPtr5 = cPtr7;
+    } while (cVal1 != '\0');
+    cPtr5 = cPtr8 + -uVal3;
+    cPtr8 = cPtr7 + -1;
+    for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+      *(uint32_t *)cPtr8 = *(uint32_t *)cPtr5;
+      cPtr5 = cPtr5 + 4;
+      cPtr8 = cPtr8 + 4;
     }
-    for (unsignedValue3 = unsignedValue3 & 3; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-      *codePointer8 = *codePointer5;
-      codePointer5 = codePointer5 + 1;
-      codePointer8 = codePointer8 + 1;
+    for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
+      *cPtr8 = *cPtr5;
+      cPtr5 = cPtr5 + 1;
+      cPtr8 = cPtr8 + 1;
     }
-    integerValue2 = QFile_ReadWrite(acStack_100,&globalData_00538354);
-    if (integerValue2 != 0) {
-      File_Write(integerValue2,*(uint32_t *)(parameter1 + 0x188),*(int32_t *)(parameter1 + 400) * 0xa0);
-      File_Close(integerValue2);
+    iVal2 = QFile_ReadWrite(acStack_100,&globalData_00538354);
+    if (iVal2 != 0) {
+      File_Write(iVal2,*(uint32_t *)(arg1 + 0x188),*(int32_t *)(arg1 + 400) * 0xa0);
+      File_Close(iVal2);
     }
   }
-  if (*(int32_t *)(parameter1 + 0x188) != 0) {
-    Mem_Free(*(int32_t *)(parameter1 + 0x188));
-    *(uint32_t *)(parameter1 + 0x188) = 0;
+  if (*(int32_t *)(arg1 + 0x188) != 0) {
+    Mem_Free(*(int32_t *)(arg1 + 0x188));
+    *(uint32_t *)(arg1 + 0x188) = 0;
   }
-  VarString_Free(parameter1 + 0x194);
+  VarString_Free(arg1 + 0x194);
   return;
 }

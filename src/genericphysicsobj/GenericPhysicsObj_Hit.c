@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsObj_Hit
  * Module    : genericphysicsobj
- * Signature : void GenericPhysicsObj_Hit(int32_t parameter1,int32_t parameter2)
+ * Signature : void GenericPhysicsObj_Hit(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "genericphysicsobj.h"
 
-void GenericPhysicsObj_Hit(int32_t parameter1,int32_t parameter2)
+void GenericPhysicsObj_Hit(int32_t arg1,int32_t arg2)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float stackFloatValue_18;
-  float stackFloatValue_14;
-  float stackFloatValue_10;
-  uint32_t stackUnsignedValue_c;
-  uint32_t stackUnsignedValue_8;
-  uint32_t stackUnsignedValue_4;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  float stackF_18;
+  float stackF_14;
+  float stackF_10;
+  uint32_t stackU_c;
+  uint32_t stackU_8;
+  uint32_t stackU_4;
 
-  floatValue1 = *(float *)(parameter2 + 8);
-  floatValue2 = *(float *)(parameter2 + 0xc);
-  stackUnsignedValue_c = 0;
-  floatValue3 = *(float *)(parameter2 + 0x10);
-  stackUnsignedValue_8 = 0;
-  stackUnsignedValue_4 = 0;
-  stackFloatValue_18 = (floatValue1 * *(float *)(parameter1 + 0x70) +
-              floatValue2 * *(float *)(parameter1 + 0x7c) + floatValue3 * *(float *)(parameter1 + 0x88)) * 0.2;
-  stackFloatValue_14 = (floatValue1 * *(float *)(parameter1 + 0x74) +
-              floatValue2 * *(float *)(parameter1 + 0x80) + floatValue3 * *(float *)(parameter1 + 0x8c)) * 0.2;
-  stackFloatValue_10 = (floatValue1 * *(float *)(parameter1 + 0x78) +
-              floatValue2 * *(float *)(parameter1 + 0x84) + floatValue3 * *(float *)(parameter1 + 0x90)) * 0.2;
-  Body_AddForce(parameter1 + 0xf0,&stackFloatValue_18);
+  fVal1 = *(float *)(arg2 + 8);
+  fVal2 = *(float *)(arg2 + 0xc);
+  stackU_c = 0;
+  fVal3 = *(float *)(arg2 + 0x10);
+  stackU_8 = 0;
+  stackU_4 = 0;
+  stackF_18 = (fVal1 * *(float *)(arg1 + 0x70) +
+              fVal2 * *(float *)(arg1 + 0x7c) + fVal3 * *(float *)(arg1 + 0x88)) * 0.2;
+  stackF_14 = (fVal1 * *(float *)(arg1 + 0x74) +
+              fVal2 * *(float *)(arg1 + 0x80) + fVal3 * *(float *)(arg1 + 0x8c)) * 0.2;
+  stackF_10 = (fVal1 * *(float *)(arg1 + 0x78) +
+              fVal2 * *(float *)(arg1 + 0x84) + fVal3 * *(float *)(arg1 + 0x90)) * 0.2;
+  Body_AddForce(arg1 + 0xf0,&stackF_18);
   return;
 }

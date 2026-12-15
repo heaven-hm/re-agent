@@ -3,7 +3,7 @@
  *
  * Name      : Mouse_WinProcCB
  * Module    : misc
- * Signature : uint32_t Mouse_WinProcCB(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : uint32_t Mouse_WinProcCB(uint32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t Mouse_WinProcCB(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+uint32_t Mouse_WinProcCB(uint32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  switch(parameter2) {
+  switch(arg2) {
   case 0x201:
     globalData_005c8e10 = 1;
     return 1;
@@ -37,7 +37,7 @@ uint32_t Mouse_WinProcCB(uint32_t parameter1,uint32_t parameter2,uint32_t parame
     globalData_005c8e18 = 0;
     break;
   case 0x20a:
-    globalData_005c8e08 = globalData_005c8e08 + (int32_t)(int16_t)((uint32_t)parameter3 >> 0x10) / 0x78;
+    globalData_005c8e08 = globalData_005c8e08 + (int32_t)(int16_t)((uint32_t)arg3 >> 0x10) / 0x78;
     return 1;
   }
   return 1;

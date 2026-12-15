@@ -3,7 +3,7 @@
  *
  * Name      : DisplayRender_Invoke4
  * Module    : displayrender
- * Signature : void DisplayRender_Invoke4(uint32_t parameter1)
+ * Signature : void DisplayRender_Invoke4(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "displayrender.h"
 
-void DisplayRender_Invoke4(uint32_t parameter1)
+void DisplayRender_Invoke4(uint32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
-  uint32_t stackArray_11c [71];
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
+  uint32_t stackArr_11c [71];
 
-  unsignedPointer2 = &globalData_00c28b40;
-  unsignedPointer3 = stackArray_11c;
-  for (integerValue1 = 0x47; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer3 = *unsignedPointer2;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  uPtr2 = &globalData_00c28b40;
+  uPtr3 = stackArr_11c;
+  for (iVal1 = 0x47; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr3 = *uPtr2;
+    uPtr2 = uPtr2 + 1;
+    uPtr3 = uPtr3 + 1;
   }
   if (globalData_005ca02c != '\0') {
     Display_UnsetMode(0);
   }
-  App_MessageBox(parameter1);
+  App_MessageBox(arg1);
   if (globalData_005ca02c != '\0') {
-    Display_SetMode(stackArray_11c);
+    Display_SetMode(stackArr_11c);
   }
   return;
 }

@@ -17,143 +17,143 @@
 
 void StatusMessageScreen_WrapText(void)
 {
-  int32_t integerValue1;
-  char characterValue2;
-  uint8_t unsignedValue3;
-  bool byteValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  uint32_t unsignedValue7;
-  uint32_t unsignedValue8;
-  char *codePointer9;
-  uint32_t *unsignedPointer10;
-  char *codePointer11;
-  char *codePointer12;
-  char *codePointer13;
-  uint8_t *unsignedPointer14;
-  char characterValue15;
+  int32_t iVal1;
+  char cVal2;
+  uint8_t uVal3;
+  bool bVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  uint32_t uVal7;
+  uint32_t uVal8;
+  char *cPtr9;
+  uint32_t *uPtr10;
+  char *cPtr11;
+  char *cPtr12;
+  char *cPtr13;
+  uint8_t *uPtr14;
+  char cVal15;
   int32_t iStack00000004;
   uint32_t *puStack00000008;
   char *pcStack0000000c;
   char cStack00000018;
-  int32_t inputRegister;
-  int32_t inputRegister;
-  float inputRegister;
+  int32_t inStack0000281c;
+  int32_t inStack00002820;
+  float inStack00002824;
 
   Unresolved_004A54A0();
-  unsignedValue5 = StatusMessageScreen_GetFont(inputRegister,inputRegister);
-  codePointer11 = (char *)0x0;
+  uVal5 = StatusMessageScreen_GetFont(inStack0000281c,inStack00002820);
+  cPtr11 = (char *)0x0;
   pcStack0000000c = (char *)0x3;
   iStack00000004 = 0;
-  integerValue1 = inputRegister + 0x20 + inputRegister * 0x102c;
-  codePointer9 = (char *)(integerValue1 + 0x2c);
-  unsignedValue3 = **(uint8_t **)(integerValue1 + 0xc);
-  **(uint8_t **)(integerValue1 + 0xc) = 0;
-  puStack00000008 = (uint32_t *)(integerValue1 + 0x10);
+  iVal1 = inStack0000281c + 0x20 + inStack00002820 * 0x102c;
+  cPtr9 = (char *)(iVal1 + 0x2c);
+  uVal3 = **(uint8_t **)(iVal1 + 0xc);
+  **(uint8_t **)(iVal1 + 0xc) = 0;
+  puStack00000008 = (uint32_t *)(iVal1 + 0x10);
   do {
     Text_SetString(*puStack00000008,&globalData_00567c74);
     puStack00000008 = puStack00000008 + 1;
     pcStack0000000c = (char *)((int32_t)pcStack0000000c + -1);
   } while (pcStack0000000c != (char *)0x0);
-  characterValue15 = *codePointer9;
-  codePointer12 = codePointer9;
-  if (characterValue15 != '\0') {
+  cVal15 = *cPtr9;
+  cPtr12 = cPtr9;
+  if (cVal15 != '\0') {
     pcStack0000000c = &cStack00000018;
     do {
       if (8 < iStack00000004) break;
-      *codePointer9 = '\0';
-      integerValue6 = Sprite_StringWidth(unsignedValue5,codePointer12);
-      if ((inputRegister <= (float)integerValue6) || (characterValue15 == '\n')) {
-        byteValue4 = true;
+      *cPtr9 = '\0';
+      iVal6 = Sprite_StringWidth(uVal5,cPtr12);
+      if ((inStack00002824 <= (float)iVal6) || (cVal15 == '\n')) {
+        bVal4 = true;
       }
       else {
-        byteValue4 = false;
+        bVal4 = false;
       }
-      *codePointer9 = characterValue15;
-      if (byteValue4) {
-        if (codePointer11 == (char *)0x0) {
-          codePointer11 = codePointer9 + -1;
+      *cPtr9 = cVal15;
+      if (bVal4) {
+        if (cPtr11 == (char *)0x0) {
+          cPtr11 = cPtr9 + -1;
         }
-        characterValue15 = *codePointer11;
-        unsignedValue7 = 0xffffffff;
-        *codePointer11 = '\0';
+        cVal15 = *cPtr11;
+        uVal7 = 0xffffffff;
+        *cPtr11 = '\0';
         do {
-          codePointer13 = codePointer12;
-          if (unsignedValue7 == 0) break;
-          unsignedValue7 = unsignedValue7 - 1;
-          codePointer13 = codePointer12 + 1;
-          characterValue2 = *codePointer12;
-          codePointer12 = codePointer13;
-        } while (characterValue2 != '\0');
-        unsignedValue7 = ~unsignedValue7;
-        codePointer12 = codePointer13 + -unsignedValue7;
-        codePointer13 = pcStack0000000c;
-        for (unsignedValue8 = unsignedValue7 >> 2; unsignedValue8 != 0; unsignedValue8 = unsignedValue8 - 1) {
-          *(uint32_t *)codePointer13 = *(uint32_t *)codePointer12;
-          codePointer12 = codePointer12 + 4;
-          codePointer13 = codePointer13 + 4;
+          cPtr13 = cPtr12;
+          if (uVal7 == 0) break;
+          uVal7 = uVal7 - 1;
+          cPtr13 = cPtr12 + 1;
+          cVal2 = *cPtr12;
+          cPtr12 = cPtr13;
+        } while (cVal2 != '\0');
+        uVal7 = ~uVal7;
+        cPtr12 = cPtr13 + -uVal7;
+        cPtr13 = pcStack0000000c;
+        for (uVal8 = uVal7 >> 2; uVal8 != 0; uVal8 = uVal8 - 1) {
+          *(uint32_t *)cPtr13 = *(uint32_t *)cPtr12;
+          cPtr12 = cPtr12 + 4;
+          cPtr13 = cPtr13 + 4;
         }
         iStack00000004 = iStack00000004 + 1;
-        for (unsignedValue7 = unsignedValue7 & 3; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-          *codePointer13 = *codePointer12;
-          codePointer12 = codePointer12 + 1;
-          codePointer13 = codePointer13 + 1;
+        for (uVal7 = uVal7 & 3; uVal7 != 0; uVal7 = uVal7 - 1) {
+          *cPtr13 = *cPtr12;
+          cPtr12 = cPtr12 + 1;
+          cPtr13 = cPtr13 + 1;
         }
         pcStack0000000c = pcStack0000000c + 0x400;
-        *codePointer11 = characterValue15;
-        codePointer12 = codePointer11 + 1;
+        *cPtr11 = cVal15;
+        cPtr12 = cPtr11 + 1;
       }
-      if (*codePointer9 == ' ') {
-        codePointer11 = codePointer9;
+      if (*cPtr9 == ' ') {
+        cPtr11 = cPtr9;
       }
-      characterValue15 = codePointer9[1];
-      codePointer9 = codePointer9 + 1;
-    } while (characterValue15 != '\0');
+      cVal15 = cPtr9[1];
+      cPtr9 = cPtr9 + 1;
+    } while (cVal15 != '\0');
   }
-  if (codePointer9 != codePointer12) {
-    unsignedValue7 = 0xffffffff;
+  if (cPtr9 != cPtr12) {
+    uVal7 = 0xffffffff;
     do {
-      codePointer9 = codePointer12;
-      if (unsignedValue7 == 0) break;
-      unsignedValue7 = unsignedValue7 - 1;
-      codePointer9 = codePointer12 + 1;
-      characterValue15 = *codePointer12;
-      codePointer12 = codePointer9;
-    } while (characterValue15 != '\0');
-    unsignedValue7 = ~unsignedValue7;
-    codePointer9 = codePointer9 + -unsignedValue7;
-    codePointer11 = &cStack00000018 + iStack00000004 * 0x400;
-    for (unsignedValue8 = unsignedValue7 >> 2; unsignedValue8 != 0; unsignedValue8 = unsignedValue8 - 1) {
-      *(uint32_t *)codePointer11 = *(uint32_t *)codePointer9;
-      codePointer9 = codePointer9 + 4;
-      codePointer11 = codePointer11 + 4;
+      cPtr9 = cPtr12;
+      if (uVal7 == 0) break;
+      uVal7 = uVal7 - 1;
+      cPtr9 = cPtr12 + 1;
+      cVal15 = *cPtr12;
+      cPtr12 = cPtr9;
+    } while (cVal15 != '\0');
+    uVal7 = ~uVal7;
+    cPtr9 = cPtr9 + -uVal7;
+    cPtr11 = &cStack00000018 + iStack00000004 * 0x400;
+    for (uVal8 = uVal7 >> 2; uVal8 != 0; uVal8 = uVal8 - 1) {
+      *(uint32_t *)cPtr11 = *(uint32_t *)cPtr9;
+      cPtr9 = cPtr9 + 4;
+      cPtr11 = cPtr11 + 4;
     }
     iStack00000004 = iStack00000004 + 1;
-    for (unsignedValue7 = unsignedValue7 & 3; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-      *codePointer11 = *codePointer9;
-      codePointer9 = codePointer9 + 1;
-      codePointer11 = codePointer11 + 1;
+    for (uVal7 = uVal7 & 3; uVal7 != 0; uVal7 = uVal7 - 1) {
+      *cPtr11 = *cPtr9;
+      cPtr9 = cPtr9 + 1;
+      cPtr11 = cPtr11 + 1;
     }
   }
   if (iStack00000004 < 4) {
-    integerValue6 = 0;
+    iVal6 = 0;
   }
   else {
-    integerValue6 = iStack00000004 + -3;
+    iVal6 = iStack00000004 + -3;
   }
-  if (iStack00000004 <= integerValue6) {
-    **(uint8_t **)(integerValue1 + 0xc) = unsignedValue3;
+  if (iStack00000004 <= iVal6) {
+    **(uint8_t **)(iVal1 + 0xc) = uVal3;
     return;
   }
-  unsignedPointer10 = (uint32_t *)(integerValue1 + 0x10);
-  iStack00000004 = iStack00000004 - integerValue6;
-  unsignedPointer14 = &cStack00000018 + integerValue6 * 0x400;
+  uPtr10 = (uint32_t *)(iVal1 + 0x10);
+  iStack00000004 = iStack00000004 - iVal6;
+  uPtr14 = &cStack00000018 + iVal6 * 0x400;
   do {
-    Text_SetString(*unsignedPointer10,unsignedPointer14);
-    unsignedPointer14 = unsignedPointer14 + 0x400;
-    unsignedPointer10 = unsignedPointer10 + 1;
+    Text_SetString(*uPtr10,uPtr14);
+    uPtr14 = uPtr14 + 0x400;
+    uPtr10 = uPtr10 + 1;
     iStack00000004 = iStack00000004 + -1;
   } while (iStack00000004 != 0);
-  **(uint8_t **)(integerValue1 + 0xc) = unsignedValue3;
+  **(uint8_t **)(iVal1 + 0xc) = uVal3;
   return;
 }

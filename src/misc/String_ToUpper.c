@@ -3,7 +3,7 @@
  *
  * Name      : String_ToUpper
  * Module    : misc
- * Signature : void String_ToUpper(uint8_t *parameter1,char *parameter2)
+ * Signature : void String_ToUpper(uint8_t *arg1,char *arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "misc.h"
 
-void String_ToUpper(uint8_t *parameter1,char *parameter2)
+void String_ToUpper(uint8_t *arg1,char *arg2)
 {
-  char characterValue1;
-  uint8_t unsignedValue2;
+  char cVal1;
+  uint8_t uVal2;
 
-  characterValue1 = *parameter2;
-  if (characterValue1 == '\0') {
-    *parameter1 = 0;
+  cVal1 = *arg2;
+  if (cVal1 == '\0') {
+    *arg1 = 0;
     return;
   }
   do {
-    unsignedValue2 = Unresolved_004AD73D((int32_t)characterValue1);
-    *parameter1 = unsignedValue2;
-    characterValue1 = parameter2[1];
-    parameter1 = parameter1 + 1;
-    parameter2 = parameter2 + 1;
-  } while (characterValue1 != '\0');
-  *parameter1 = 0;
+    uVal2 = Unresolved_004AD73D((int32_t)cVal1);
+    *arg1 = uVal2;
+    cVal1 = arg2[1];
+    arg1 = arg1 + 1;
+    arg2 = arg2 + 1;
+  } while (cVal1 != '\0');
+  *arg1 = 0;
   return;
 }

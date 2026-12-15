@@ -3,7 +3,7 @@
  *
  * Name      : Script_GetArgReal
  * Module    : script
- * Signature : void Script_GetArgReal(int32_t parameter1,int32_t parameter2)
+ * Signature : void Script_GetArgReal(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "script.h"
 
-void Script_GetArgReal(int32_t parameter1,int32_t parameter2)
+void Script_GetArgReal(int32_t arg1,int32_t arg2)
 {
-  if (*(int32_t *)(parameter1 + 4) == 0) {
-    Expr_EvalReal(*(uint32_t *)(*(int32_t *)(parameter1 + 8) + parameter2 * 4));
+  if (*(int32_t *)(arg1 + 4) == 0) {
+    Expr_EvalReal(*(uint32_t *)(*(int32_t *)(arg1 + 8) + arg2 * 4));
     return;
   }
-  Qvm_GetRealArg(parameter1,parameter2);
+  Qvm_GetRealArg(arg1,arg2);
   return;
 }

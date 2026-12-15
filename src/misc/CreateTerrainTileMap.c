@@ -3,7 +3,7 @@
  *
  * Name      : CreateTerrainTileMap
  * Module    : misc
- * Signature : void CreateTerrainTileMap(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void CreateTerrainTileMap(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "misc.h"
 
-void CreateTerrainTileMap(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void CreateTerrainTileMap(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
-  uint8_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint8_t **unsignedPointerPointer5;
-  uint8_t *stackArrayOfPointers_18 [6];
+  int32_t iVal1;
+  uint8_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint8_t **uPtrPtr5;
+  uint8_t *stackPtrArr_18 [6];
 
-  integerValue3 = Script_GetArgInt(parameter3,0);
-  integerValue4 = 0;
+  iVal3 = Script_GetArgInt(arg3,0);
+  iVal4 = 0;
   do {
-    integerValue1 = integerValue4 + 1;
-    unsignedValue2 = Script_GetArgInt(parameter3,integerValue1);
-    (&globalData_00c30080)[integerValue4 + integerValue3 * 0x40] = unsignedValue2;
-    integerValue4 = integerValue1;
-  } while (integerValue1 < 0x40);
-  stackArrayOfPointers_18[0] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer5 = stackArrayOfPointers_18;
-  for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *parameter1 = *unsignedPointerPointer5;
-    unsignedPointerPointer5 = unsignedPointerPointer5 + 1;
-    parameter1 = parameter1 + 1;
+    iVal1 = iVal4 + 1;
+    uVal2 = Script_GetArgInt(arg3,iVal1);
+    (&globalData_00c30080)[iVal4 + iVal3 * 0x40] = uVal2;
+    iVal4 = iVal1;
+  } while (iVal1 < 0x40);
+  stackPtrArr_18[0] = (uint8_t *)0x0;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x0;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr5 = stackPtrArr_18;
+  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *arg1 = *uPtrPtr5;
+    uPtrPtr5 = uPtrPtr5 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

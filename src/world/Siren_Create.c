@@ -3,7 +3,7 @@
  *
  * Name      : Siren_Create
  * Module    : world
- * Signature : void Siren_Create(int32_t parameter1,uint32_t parameter2)
+ * Signature : void Siren_Create(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "world.h"
 
-void Siren_Create(int32_t parameter1,uint32_t parameter2)
+void Siren_Create(int32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = ExplodeObject_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue1 & 0xffff])(parameter1,parameter2);
-  ExplodeObject_Setup(parameter1,0x3f800000,0x3f000000,0x3f000000,0x3f800000,0,5,4,
+  uVal1 = ExplodeObject_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[uVal1 & 0xffff])(arg1,arg2);
+  ExplodeObject_Setup(arg1,0x3f800000,0x3f000000,0x3f000000,0x3f800000,0,5,4,
                       string_explosion_1_0053c854);
-  *(uint8_t *)(parameter1 + 0x2d0) = 0;
-  *(uint8_t *)(parameter1 + 0x2d1) = 0;
-  *(uint8_t *)(parameter1 + 0x2d2) = 0;
-  *(uint8_t *)(parameter1 + 0x238) = 0;
-  *(uint8_t *)(parameter1 + 600) = 0;
-  *(uint32_t *)(parameter1 + 0x2c8) = 0;
-  *(uint32_t *)(parameter1 + 0x2cc) = 0;
-  VarString_Init(parameter1 + 0x278);
+  *(uint8_t *)(arg1 + 0x2d0) = 0;
+  *(uint8_t *)(arg1 + 0x2d1) = 0;
+  *(uint8_t *)(arg1 + 0x2d2) = 0;
+  *(uint8_t *)(arg1 + 0x238) = 0;
+  *(uint8_t *)(arg1 + 600) = 0;
+  *(uint32_t *)(arg1 + 0x2c8) = 0;
+  *(uint32_t *)(arg1 + 0x2cc) = 0;
+  VarString_Init(arg1 + 0x278);
   return;
 }

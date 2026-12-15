@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Pop
  * Module    : script
- * Signature : uint32_t Regex_Pop(int32_t parameter1,int32_t *parameter2,uint32_t *parameter3,uint32_t *parameter4, uint32_t *parameter5,uint32_t *parameter6)
+ * Signature : uint32_t Regex_Pop(int32_t arg1,int32_t *arg2,uint32_t *arg3,uint32_t *arg4, uint32_t *arg5,uint32_t *arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "script.h"
 
-uint32_t Regex_Pop(int32_t parameter1,int32_t *parameter2,uint32_t *parameter3,uint32_t *parameter4, uint32_t *parameter5,uint32_t *parameter6)
+uint32_t Regex_Pop(int32_t arg1,int32_t *arg2,uint32_t *arg3,uint32_t *arg4, uint32_t *arg5,uint32_t *arg6)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
+  uint32_t uVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
 
-  integerValue5 = *parameter2;
-  if (integerValue5 < 1) {
-    unsignedValue6 = 0xffffffff;
-    unsignedValue3 = 0;
+  iVal5 = *arg2;
+  if (iVal5 < 1) {
+    uVal6 = 0xffffffff;
+    uVal3 = 0;
   }
   else {
-    integerValue4 = integerValue5 + -1;
-    unsignedValue6 = *(uint32_t *)(parameter1 + 0xc + integerValue4 * 0x14);
-    unsignedValue3 = *(uint32_t *)(parameter1 + 8 + integerValue4 * 0x14);
-    unsignedValue1 = *(uint32_t *)(parameter1 + 4 + integerValue4 * 0x14);
-    unsignedValue2 = *(uint32_t *)(parameter1 + integerValue4 * 0x14);
-    parameter1 = parameter1 + integerValue4 * 0x14;
-    if (*(int32_t *)(parameter1 + 0x10) != 0) {
-      *(int32_t *)(parameter1 + 0x10) = *(int32_t *)(parameter1 + 0x10) + -1;
-      *(int32_t *)(parameter1 + 8) = *(int32_t *)(parameter1 + 8) + -1;
-      integerValue4 = integerValue5;
+    iVal4 = iVal5 + -1;
+    uVal6 = *(uint32_t *)(arg1 + 0xc + iVal4 * 0x14);
+    uVal3 = *(uint32_t *)(arg1 + 8 + iVal4 * 0x14);
+    uVal1 = *(uint32_t *)(arg1 + 4 + iVal4 * 0x14);
+    uVal2 = *(uint32_t *)(arg1 + iVal4 * 0x14);
+    arg1 = arg1 + iVal4 * 0x14;
+    if (*(int32_t *)(arg1 + 0x10) != 0) {
+      *(int32_t *)(arg1 + 0x10) = *(int32_t *)(arg1 + 0x10) + -1;
+      *(int32_t *)(arg1 + 8) = *(int32_t *)(arg1 + 8) + -1;
+      iVal4 = iVal5;
     }
-    if (parameter4 != (uint32_t *)0x0) {
-      *parameter4 = unsignedValue3;
+    if (arg4 != (uint32_t *)0x0) {
+      *arg4 = uVal3;
     }
-    if (parameter5 != (uint32_t *)0x0) {
-      *parameter5 = unsignedValue1;
+    if (arg5 != (uint32_t *)0x0) {
+      *arg5 = uVal1;
     }
-    if (parameter6 != (uint32_t *)0x0) {
-      *parameter6 = unsignedValue2;
+    if (arg6 != (uint32_t *)0x0) {
+      *arg6 = uVal2;
     }
-    unsignedValue3 = 1;
-    integerValue5 = integerValue4;
+    uVal3 = 1;
+    iVal5 = iVal4;
   }
-  *parameter2 = integerValue5;
-  if (parameter3 != (uint32_t *)0x0) {
-    *parameter3 = unsignedValue6;
+  *arg2 = iVal5;
+  if (arg3 != (uint32_t *)0x0) {
+    *arg3 = uVal6;
   }
-  return unsignedValue3;
+  return uVal3;
 }

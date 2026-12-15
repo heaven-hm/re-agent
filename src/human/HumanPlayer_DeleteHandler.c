@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_DeleteHandler
  * Module    : human
- * Signature : void HumanPlayer_DeleteHandler(int32_t parameter1)
+ * Signature : void HumanPlayer_DeleteHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "human.h"
 
-void HumanPlayer_DeleteHandler(int32_t parameter1)
+void HumanPlayer_DeleteHandler(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
+  uint32_t uVal1;
+  uint32_t uVal2;
 
-  if (*(int32_t *)(parameter1 + 0xde8) != 0) {
-    TaskRef_Remove(*(int32_t *)(parameter1 + 0xde8));
-    *(uint32_t *)(parameter1 + 0xde8) = 0;
+  if (*(int32_t *)(arg1 + 0xde8) != 0) {
+    TaskRef_Remove(*(int32_t *)(arg1 + 0xde8));
+    *(uint32_t *)(arg1 + 0xde8) = 0;
   }
-  QTaskList_Remove(globalData_0056e210,parameter1);
-  BoneDynCubeObj_Deinit(parameter1);
-  unsignedValue1 = Game_GetWorld(parameter1);
-  DynCube_Remove(unsignedValue1);
-  unsignedValue2 = Human_GetType();
-  (**(CodePointer **)(&globalData_00a976e0 + (unsignedValue2 & 0xffff) * 4))(parameter1);
-  if (*(int32_t *)(parameter1 + 0xdbc) != 0) {
-    TaskRef_Remove(*(int32_t *)(parameter1 + 0xdbc));
+  QTaskList_Remove(globalData_0056e210,arg1);
+  BoneDynCubeObj_Deinit(arg1);
+  uVal1 = Game_GetWorld(arg1);
+  DynCube_Remove(uVal1);
+  uVal2 = Human_GetType();
+  (**(CodePointer **)(&globalData_00a976e0 + (uVal2 & 0xffff) * 4))(arg1);
+  if (*(int32_t *)(arg1 + 0xdbc) != 0) {
+    TaskRef_Remove(*(int32_t *)(arg1 + 0xdbc));
   }
   return;
 }

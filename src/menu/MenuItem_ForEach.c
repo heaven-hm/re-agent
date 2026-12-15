@@ -3,7 +3,7 @@
  *
  * Name      : MenuItem_ForEach
  * Module    : menu
- * Signature : void MenuItem_ForEach(int32_t parameter1,CodePointer *parameter2,uint32_t parameter3)
+ * Signature : void MenuItem_ForEach(int32_t arg1,CodePointer *arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "menu.h"
 
-void MenuItem_ForEach(int32_t parameter1,CodePointer *parameter2,uint32_t parameter3)
+void MenuItem_ForEach(int32_t arg1,CodePointer *arg2,uint32_t arg3)
 {
-  int32_t *pointerValue1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t *unsignedPointer5;
-  int32_t localValue_4;
+  int32_t *ptrVal1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t *uPtr5;
+  int32_t local_4;
 
-  localValue_4 = 0;
-  unsignedPointer5 = *(uint32_t **)(parameter1 + 8);
-  integerValue3 = localValue_4;
-  if (**(uint32_t **)(parameter1 + 8) != 0) {
-    while (localValue_4 = integerValue3, unsignedPointer2 = unsignedPointer5, unsignedPointer2 != (uint32_t *)0x0) {
-      pointerValue1 = (int32_t *)*unsignedPointer2;
-      if (pointerValue1 == (int32_t *)0x0) {
-        unsignedPointer5 = (uint32_t *)0x0;
+  local_4 = 0;
+  uPtr5 = *(uint32_t **)(arg1 + 8);
+  iVal3 = local_4;
+  if (**(uint32_t **)(arg1 + 8) != 0) {
+    while (local_4 = iVal3, uPtr2 = uPtr5, uPtr2 != (uint32_t *)0x0) {
+      ptrVal1 = (int32_t *)*uPtr2;
+      if (ptrVal1 == (int32_t *)0x0) {
+        uPtr5 = (uint32_t *)0x0;
       }
       else {
-        unsignedPointer5 = (uint32_t *)(-(uint32_t)(*pointerValue1 != 0) & (uint32_t)pointerValue1);
+        uPtr5 = (uint32_t *)(-(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1);
       }
-      unsignedValue4 = MenuItem_GetFindEvent();
-      integerValue3 = localValue_4;
-      if ((&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer2[7]] != 0) {
-        unsignedValue4 = MenuItem_GetFindEvent();
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer2[7]])
-                  (unsignedPointer2,&localValue_4);
-        integerValue3 = 0;
-        if (localValue_4 != 0) {
-          (*parameter2)(localValue_4,parameter3);
-          localValue_4 = 0;
-          integerValue3 = localValue_4;
+      uVal4 = MenuItem_GetFindEvent();
+      iVal3 = local_4;
+      if ((&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr2[7]] != 0) {
+        uVal4 = MenuItem_GetFindEvent();
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr2[7]])
+                  (uPtr2,&local_4);
+        iVal3 = 0;
+        if (local_4 != 0) {
+          (*arg2)(local_4,arg3);
+          local_4 = 0;
+          iVal3 = local_4;
         }
       }
     }

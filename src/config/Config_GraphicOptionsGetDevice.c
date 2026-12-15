@@ -3,7 +3,7 @@
  *
  * Name      : Config_GraphicOptionsGetDevice
  * Module    : config
- * Signature : void Config_GraphicOptionsGetDevice(int32_t *parameter1)
+ * Signature : void Config_GraphicOptionsGetDevice(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,68 +15,68 @@
  */
 #include "config.h"
 
-void Config_GraphicOptionsGetDevice(int32_t *parameter1)
+void Config_GraphicOptionsGetDevice(int32_t *arg1)
 {
-  uint8_t byteValue1;
-  int32_t integerValue2;
-  uint8_t *bytePointer3;
-  int32_t integerValue4;
-  uint8_t *bytePointer5;
-  int32_t *pointerValue6;
-  uint8_t *bytePointer7;
-  bool byteValue8;
+  uint8_t bVal1;
+  int32_t iVal2;
+  uint8_t *bPtr3;
+  int32_t iVal4;
+  uint8_t *bPtr5;
+  int32_t *ptrVal6;
+  uint8_t *bPtr7;
+  bool bVal8;
   int32_t aiStack_18 [2];
-  double stackDoubleValue_10;
-  uint8_t *stackUnsignedPointer_8;
+  double stackD_10;
+  uint8_t *stackUPtr_8;
 
-  integerValue4 = 0;
+  iVal4 = 0;
   if (0 < globalData_00567c90) {
-    bytePointer7 = &globalData_00567c98;
+    bPtr7 = &globalData_00567c98;
     do {
-      integerValue2 = Config_GetGraphicOptions();
-      bytePointer3 = (uint8_t *)(integerValue2 + 0x13);
-      bytePointer5 = bytePointer7;
+      iVal2 = Config_GetGraphicOptions();
+      bPtr3 = (uint8_t *)(iVal2 + 0x13);
+      bPtr5 = bPtr7;
       do {
-        byteValue1 = *bytePointer3;
-        byteValue8 = byteValue1 < *bytePointer5;
-        if (byteValue1 != *bytePointer5) {
+        bVal1 = *bPtr3;
+        bVal8 = bVal1 < *bPtr5;
+        if (bVal1 != *bPtr5) {
 label_0040475d:
-          integerValue2 = (1 - (uint32_t)byteValue8) - (uint32_t)(byteValue8 != 0);
+          iVal2 = (1 - (uint32_t)bVal8) - (uint32_t)(bVal8 != 0);
           goto label_00404762;
         }
-        if (byteValue1 == 0) break;
-        byteValue1 = bytePointer3[1];
-        byteValue8 = byteValue1 < bytePointer5[1];
-        if (byteValue1 != bytePointer5[1]) goto label_0040475d;
-        bytePointer3 = bytePointer3 + 2;
-        bytePointer5 = bytePointer5 + 2;
-      } while (byteValue1 != 0);
-      integerValue2 = 0;
+        if (bVal1 == 0) break;
+        bVal1 = bPtr3[1];
+        bVal8 = bVal1 < bPtr5[1];
+        if (bVal1 != bPtr5[1]) goto label_0040475d;
+        bPtr3 = bPtr3 + 2;
+        bPtr5 = bPtr5 + 2;
+      } while (bVal1 != 0);
+      iVal2 = 0;
 label_00404762:
-      if (integerValue2 == 0) {
-        aiStack_18[0] = integerValue4;
-        stackDoubleValue_10 = (double)integerValue4;
-        stackUnsignedPointer_8 = &globalData_00567c74;
-        pointerValue6 = aiStack_18;
-        for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-          *parameter1 = *pointerValue6;
-          pointerValue6 = pointerValue6 + 1;
-          parameter1 = parameter1 + 1;
+      if (iVal2 == 0) {
+        aiStack_18[0] = iVal4;
+        stackD_10 = (double)iVal4;
+        stackUPtr_8 = &globalData_00567c74;
+        ptrVal6 = aiStack_18;
+        for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+          *arg1 = *ptrVal6;
+          ptrVal6 = ptrVal6 + 1;
+          arg1 = arg1 + 1;
         }
         return;
       }
-      integerValue4 = integerValue4 + 1;
-      bytePointer7 = bytePointer7 + 0x404;
-    } while (integerValue4 < globalData_00567c90);
+      iVal4 = iVal4 + 1;
+      bPtr7 = bPtr7 + 0x404;
+    } while (iVal4 < globalData_00567c90);
   }
   aiStack_18[0] = 0;
-  stackDoubleValue_10 = 0.0;
-  stackUnsignedPointer_8 = &globalData_00567c74;
-  pointerValue6 = aiStack_18;
-  for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *parameter1 = *pointerValue6;
-    pointerValue6 = pointerValue6 + 1;
-    parameter1 = parameter1 + 1;
+  stackD_10 = 0.0;
+  stackUPtr_8 = &globalData_00567c74;
+  ptrVal6 = aiStack_18;
+  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *arg1 = *ptrVal6;
+    ptrVal6 = ptrVal6 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }
