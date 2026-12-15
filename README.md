@@ -1,4 +1,6 @@
-# Project I.G.I. — Decompilation Reconstruction
+![Project IGI Decomp](docs/banner.svg)
+
+# Project IGI Decomp
 
 Reconstructed C11 sources for the retail **Project I.G.I.** (2000) Windows executable.
 Every function recovered from the binary lives in its own file, named after what the
@@ -26,9 +28,18 @@ is not a buildable game.
 No game assets, binaries, or data files are included. You need your own copy of the game
 to follow the addresses in this tree.
 
+**This project does not provide the original Win32 API.** The Windows/DirectX functions
+the game calls (`CreateFileA`, `DirectDrawCreateEx`, `GetTickCount`, …) live in Microsoft's
+libraries, not in `IGI.EXE`, so no decompilation of them exists here. Where the recovered
+code crosses that boundary, this project declares the import and replaces it with a
+portable host layer of its own, so the tree can be read and built on operating systems
+that have no Win32 API at all. That replacement is new code, not a copy of Microsoft's
+implementation. See [Platform boundary](#platform-boundary).
+
 ## Contents
 
 - [Layout](#layout)
+- [Platform boundary](#platform-boundary)
 - [Which build this is](#which-build-this-is)
 - [How the reconstruction works](#how-the-reconstruction-works)
 - [Naming policy](#naming-policy)
@@ -44,6 +55,7 @@ to follow the addresses in this tree.
 ```
 src/
   igi.h                     fixed-width types and decompiler helper shims
+  win32.h                   declarations of the imported Windows/DirectX boundary
   natives.h                 declaration of every recovered function
   <module>/<module>.h       module header
   <module>/<Function>.c     one recovered function per file
@@ -62,6 +74,46 @@ tools/
   verify_sources.py         consistency check for the whole tree
   ghidra/                   headless Ghidra scripts used for the export
 ```
+
+## Platform boundary
+
+The retail executable does not contain the Windows API. It imports it: the PE import
+table names `KERNEL32.dll`, `USER32.dll`, `GDI32.dll`, `DDRAW.dll`, `DINPUT.dll`,
+`DSOUND.dll`, `OLE32.dll` and `AVIFIL32.dll`, and each call in the recovered code is a
+jump through that table. Those libraries are Microsoft's, they are not part of this
+repository, and nothing here reimplements or redistributes them. The reconstruction only
+records the boundary:
+
+```c
+/* what the binary does: call through the import table */
+iVal1 = CreateFileA(path, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
+```
+
+`src/win32.h` gives that boundary C declarations so the tree can be type-checked on a
+host without `windows.h`, which is all a reading aid needs. Making the game *run* is a
+different job: every one of those imported calls must be answered by new host code.
+
+So a port replaces the API rather than recreating it. `platform/` is that replacement:
+a small host layer that answers the parts of the Win32, DirectDraw, DirectInput,
+DirectSound and AVIFile surface the recovered code actually calls, backed by portable
+facilities (the C library, POSIX, SDL2/OpenGL where a display is wanted). It is original
+code written for this project, GPL-2.0-or-later like the rest of the tree, and it
+deliberately does not copy Microsoft's implementation, headers, or binaries.
+
+The layer is built up boundary by boundary, and the table records where each group lands:
+
+| Imported group | Replaced in |
+| --- | --- |
+| File, memory, time, module calls in `KERNEL32.dll` | `platform/kernel32.c` |
+| Window, message and input calls in `USER32.dll` | `platform/user32.c` |
+| Surface and palette calls in `GDI32.dll` | `platform/gdi32.c` |
+| DirectDraw 7 and the Direct3D 7 device | `platform/ddraw.c`, `platform/d3d7.c` |
+| DirectInput, DirectSound, AVIFile | `platform/dinput.c`, `platform/dsound.c`, `platform/avifile.c` |
+
+Today `src/win32.h` declares the boundary and the unused imports are reported by name
+rather than failing silently, so a run says exactly which one is still missing. The host
+implementations are added as the port progresses; an import with no host code refuses the
+call and logs the name, the arguments and the caller address.
 
 ## Which build this is
 
@@ -232,6 +284,10 @@ The exact commands and expected counts are in [docs/VERIFY.md](docs/VERIFY.md).
   offsets, and x87 80-bit arithmetic appears as `long double` with helper calls.
 - **The code is not a build.** There is no linker script, no data section layout, and no
   attempt to match the original ABI. Treat it as annotated disassembly in C form.
+- **No Win32 API is included, and none is reimplemented faithfully.** The imports are
+  Microsoft's. The host layer replaces them well enough to start the code and to exercise
+  it headlessly; it is not a compatible reimplementation of Windows and is not intended
+  as one.
 - **Only static evidence is used.** No runtime trace is required to reproduce anything in
   this tree; `docs/VERIFY.md` explains how to re-derive every number.
 

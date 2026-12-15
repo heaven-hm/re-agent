@@ -41,12 +41,32 @@ complete list, with per-module counts, is in [MODULES.md](MODULES.md).
 | Header | Purpose |
 | --- | --- |
 | `src/igi.h` | Fixed-width type aliases, `CodePointer`, and the helper shims |
+| `src/win32.h` | The imported Windows/DirectX boundary: types and import prototypes |
 | `src/natives.h` | Declaration of every recovered function |
 | `src/<module>/<module>.h` | Declaration of the functions in that module |
 
 Each source file includes its module header, which includes `igi.h`, which includes
-`natives.h`. That means every call in the tree has a declaration in scope, and the
-declarations can be diffed against `symbols/symbols.tsv`.
+`win32.h` and then `natives.h`. That means every call in the tree has a declaration in
+scope, and the declarations can be diffed against `symbols/symbols.tsv`.
+
+## Platform boundary
+
+The game is Windows code, but Windows is not part of it. The imported functions are
+entries in the PE import table, so the recovered bodies contain calls to names that no
+source file in this tree defines. `src/win32.h` gives those names C declarations so the
+tree type-checks on a host without `windows.h`; it declares the boundary, it does not
+implement it.
+
+On Windows the header includes `<windows.h>` and the real libraries answer the calls.
+Everywhere else the import has to be answered by this project, and that is the job of
+`platform/`: a host layer that supplies the used part of KERNEL32, USER32, GDI32,
+DirectDraw, Direct3D 7, DirectInput, DirectSound and AVIFile from portable code. No
+Microsoft implementation, header or binary is copied or redistributed; the layer is new
+code that stands in for the API so the recovered code can be started and exercised.
+
+An import the layer has not implemented yet refuses the call and reports its name
+instead of continuing with an undefined result, so a run names the next boundary to fill.
+
 
 ## Types
 
