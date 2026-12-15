@@ -19,7 +19,7 @@ uint32_t GraphStream_WriteBlob(int32_t text, uint32_t data, uint32_t size)
 {
   GraphStream_WriteUByte(text,10);
   GraphStream_WriteInt(text,size);
-  File_Flush(*(uint32_t *)(text + 4));
-  File_Write(*(uint32_t *)(text + 4),data,size);
+  File_Flush(*((uint32_t *)igi_ptr((uintptr_t)((text + 4)))));
+  File_Write(*((uint32_t *)igi_ptr((uintptr_t)((text + 4)))),data,size);
   return 1;
 }

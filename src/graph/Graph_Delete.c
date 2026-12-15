@@ -17,9 +17,9 @@
 
 uint32_t Graph_Delete(int32_t group)
 {
-  if (*(int32_t *)(group + 0x6c) != 0) {
-    Mem_Free(*(int32_t *)(group + 0x6c));
-    *(uint32_t *)(group + 0x6c) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((group + 0x6c)))) != 0) {
+    Mem_Free(*((int32_t *)igi_ptr((uintptr_t)((group + 0x6c)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((group + 0x6c)))) = 0;
   }
   return 0;
 }

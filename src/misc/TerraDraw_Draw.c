@@ -24,7 +24,7 @@ uint32_t TerraDraw_Draw(int32_t task)
     current = Viewport_GetDrawWorld(current);
     current = Viewport_GetCurrent(current);
     current = Viewport_GetLists(current);
-    QCube_Render(*(uint32_t *)(task + 0x20),current);
+    QCube_Render(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x20)))),current);
   }
   return 0;
 }

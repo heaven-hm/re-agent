@@ -19,13 +19,13 @@ uint32_t Human_SetGround(int32_t human, int32_t task)
 {
   uint32_t uintValue1;
 
-  if (*(int32_t *)(human + 0x768) != 0) {
-    TaskRef_Remove(*(int32_t *)(human + 0x768));
-    *(uint32_t *)(human + 0x768) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x768)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((human + 0x768)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((human + 0x768)))) = 0;
   }
   if (task != 0) {
     uintValue1 = TaskRef_Add(task);
-    *(uint32_t *)(human + 0x768) = uintValue1;
+    *((uint32_t *)igi_ptr((uintptr_t)((human + 0x768)))) = uintValue1;
   }
   return 0;
 }

@@ -17,8 +17,8 @@
 
 uint32_t AsciiBox_Activate(int32_t angleBeta)
 {
-  if (*(int32_t *)(angleBeta + 0xf0) == 0) {
-    *(uint32_t *)(angleBeta + 0xf0) = 1;
+  if (*((int32_t *)igi_ptr((uintptr_t)((angleBeta + 0xf0)))) == 0) {
+    *((uint32_t *)igi_ptr((uintptr_t)((angleBeta + 0xf0)))) = 1;
   }
   return 0;
 }

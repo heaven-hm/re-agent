@@ -17,6 +17,6 @@
 
 uint32_t AIClaim_Release(int32_t count)
 {
-  AIClaim_Set(*(uint32_t *)(count + 8),0);
+  AIClaim_Set(*((uint32_t *)igi_ptr((uintptr_t)((count + 8)))),0);
   return 0;
 }

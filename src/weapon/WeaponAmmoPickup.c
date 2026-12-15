@@ -17,7 +17,7 @@
 
 uint32_t WeaponAmmoPickup(int32_t human, uint32_t * message)
 {
-  if (*(char *)(human + 0xcf5) == '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((human + 0xcf5)))) == '\0') {
     AmmoList_Add(human + 0x340,*message,message[1]);
     Sound_PlayDefined(string_weaponpickup_1_0053f410,0,0);
   }

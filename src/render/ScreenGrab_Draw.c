@@ -21,7 +21,7 @@ uint32_t ScreenGrab_Draw(int32_t group)
 
   active = ScreenGrab_IsActive();
   if (active != '\0') {
-    ScreenGrab_Save(*(uint32_t *)(group + 0x20));
+    ScreenGrab_Save(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x20)))));
   }
   return 0;
 }

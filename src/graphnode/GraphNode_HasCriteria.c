@@ -17,5 +17,5 @@
 
 bool GraphNode_HasCriteria(int32_t node, uint32_t mask)
 {
-  return (*(uint32_t *)(node + 0x30) & mask) != 0;
+  return (*((uint32_t *)igi_ptr((uintptr_t)((node + 0x30)))) & mask) != 0;
 }

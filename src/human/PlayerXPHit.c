@@ -17,5 +17,5 @@
 
 uint32_t PlayerXPHit(void)
 {
-  return ((uint32_t)(((uint64_t)((int3)((uint32_t)globalData_0057babc >> 8)) << 8) | ((uint64_t)(*(uint8_t *)(globalData_0057babc + 0xe1)) & 0xFFULL)));
+  return ((uint32_t)(((uint64_t)((int3)((uint32_t)globalData_0057babc >> 8)) << 8) | ((uint64_t)(*((uint8_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0xe1))))) & 0xFFULL)));
 }

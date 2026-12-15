@@ -21,9 +21,9 @@ uint32_t TextWin_Advance(int32_t weight, int32_t num)
 
   if (num != 0) {
     do {
-      intValue1 = *(int32_t *)(weight + 0x18) + 1;
-      *(int32_t *)(weight + 0x18) = intValue1;
-      if (*(int32_t *)(weight + 0x10) <= intValue1) {
+      intValue1 = *((int32_t *)igi_ptr((uintptr_t)((weight + 0x18)))) + 1;
+      *((int32_t *)igi_ptr((uintptr_t)((weight + 0x18)))) = intValue1;
+      if (*((int32_t *)igi_ptr((uintptr_t)((weight + 0x10)))) <= intValue1) {
         TextWin_NewLine(weight,1);
       }
       num = num + -1;

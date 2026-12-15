@@ -17,9 +17,9 @@
 
 uint32_t SkyTask_Create(int32_t task)
 {
-  *(uint32_t *)(task + 0x68) = globalData_00a44344;
-  *(uint32_t *)(task + 0x6c) = 0;
-  *(uint32_t *)(task + 0x70) = 0;
-  DynCube_ListAdd(*(uint32_t *)(task + 0x68),task,0);
+  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x68)))) = globalData_00a44344;
+  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x6c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x70)))) = 0;
+  DynCube_ListAdd(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x68)))),task,0);
   return 0;
 }

@@ -19,12 +19,12 @@ uint32_t MenuManager_PlayMusic(int32_t minimap)
 {
   uint32_t hBucket;
 
-  if (*(int32_t *)(minimap + 0x2838) == 0) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x2838)))) == 0) {
     hBucket = Sound_HashBucket(string_menu_music_00539a64);
-    *(uint32_t *)(minimap + 0x2830) = hBucket;
+    *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x2830)))) = hBucket;
     hBucket = Sound_HashName(string_menu_music_00539a64);
-    *(uint32_t *)(minimap + 0x2834) = hBucket;
-    *(uint32_t *)(minimap + 0x283c) = 0x30;
+    *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x2834)))) = hBucket;
+    *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x283c)))) = 0x30;
     SoundParams_Init(minimap + 0x2840);
   }
   SoundHandle_Play(minimap + 0x2830);

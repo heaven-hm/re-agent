@@ -23,15 +23,15 @@ uint32_t SoundHandle_IsPlaying(int32_t handle)
   if (globalData_00a5e5f4 != 0) {
     intValue1 = globalData_00a5e5f4;
     do {
-      if ((*(int32_t *)(intValue1 + 0x10) == *(int32_t *)(handle + 4)) &&
-         (*(int32_t *)(intValue1 + 0x14) == *(int32_t *)(handle + 8))) {
-        if (*(int32_t *)(intValue1 + 0x1c) == 0) {
+      if ((*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x10)))) == *((int32_t *)igi_ptr((uintptr_t)((handle + 4))))) &&
+         (*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x14)))) == *((int32_t *)igi_ptr((uintptr_t)((handle + 8)))))) {
+        if (*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x1c)))) == 0) {
           return 1;
         }
-        playing = Voice_IsPlaying(*(int32_t *)(intValue1 + 0x1c));
+        playing = Voice_IsPlaying(*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x1c)))));
         return playing;
       }
-      intValue1 = *(int32_t *)(intValue1 + 4);
+      intValue1 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 4))));
     } while (intValue1 != 0);
   }
   return 0;

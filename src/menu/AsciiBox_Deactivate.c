@@ -17,8 +17,8 @@
 
 uint32_t AsciiBox_Deactivate(int32_t angleBeta)
 {
-  if (*(int32_t *)(angleBeta + 0xf0) != 0) {
-    *(uint32_t *)(angleBeta + 0xf0) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((angleBeta + 0xf0)))) != 0) {
+    *((uint32_t *)igi_ptr((uintptr_t)((angleBeta + 0xf0)))) = 0;
   }
   return 0;
 }

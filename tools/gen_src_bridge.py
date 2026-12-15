@@ -25,6 +25,7 @@ from generate_sources import is_type_cast, matching_paren, parse_unary_end
 sys.path.insert(0, str(Path(__file__).resolve().parent / "recomp"))
 from analyze import Analyzer  # noqa: E402
 import tick_rate  # noqa: E402
+import abi_analysis  # noqa: E402
 
 
 # Functions already replaced by recomp/runtime/tick_rate/HLE/PATCHES/NATIVE.
@@ -213,85 +214,19 @@ def return_mask_for(ctype: str, fn_mask: str, is_inferred_void: bool = False) ->
 
 
 def us_func_is_stack_abi(fn, an: Analyzer) -> tuple[bool, str]:
-    """Check US binary machine code for stack-only arguments (no register args)."""
-    if fn.bad or not fn.insns:
-        return False, "bad-cfg"
-    if fn.tail_calls:
-        return False, "tail-call"
+    """Check binary code for stack-only arguments (no incoming register input).
 
-    ordered = [fn.insns[a] for a in sorted(fn.insns)]
-    for ins in ordered:
-        if ins.mnem in ("retf", "iret", "iretd", "int", "hlt"):
-            return False, "special-ret"
-
-    written = set()
-    has_frame_ptr = False
-    entry_addrs = sorted(fn.insns)
-    for addr in entry_addrs[:20]:
-        if addr != fn.entry and addr in fn.block_starts:
-            break
-        ins = fn.insns[addr]
-        if ins.mnem == "call":
-            written.update({"eax", "ecx", "edx"})
-            continue
-        if ins.mnem in ("jmp", "jo", "jno", "jb", "jae", "je", "jne", "jbe", "ja",
-                        "js", "jns", "jp", "jnp", "jl", "jge", "jle", "jg", "jecxz"):
-            break
-        if ins.mnem == "mov" and len(ins.ops) == 2:
-            d, s = ins.ops[0], ins.ops[1]
-            if d.type == 1 and s.type == 1 and an.md.reg_name(d.reg) == "ebp" and an.md.reg_name(s.reg) == "esp":
-                has_frame_ptr = True
-                written.add("ebp")
-                continue
-
-        try:
-            regs_read, regs_write = ins.raw.regs_access()
-        except Exception:
-            return False, "regs-access-fail"
-        rnames = {an.md.reg_name(r) for r in regs_read}
-        wnames = {an.md.reg_name(r) for r in regs_write}
-        norm = {
-            "al": "eax", "ah": "eax", "ax": "eax", "eax": "eax",
-            "cl": "ecx", "ch": "ecx", "cx": "ecx", "ecx": "ecx",
-            "dl": "edx", "dh": "edx", "dx": "edx", "edx": "edx",
-            "bl": "ebx", "bh": "ebx", "bx": "ebx", "ebx": "ebx",
-            "bp": "ebp", "ebp": "ebp", "si": "esi", "esi": "esi", "di": "edi", "edi": "edi",
-        }
-        if ins.mnem in ("xor", "sub") and len(ins.ops) == 2 and ins.ops[0].type == 1 and ins.ops[1].type == 1 and ins.ops[0].reg == ins.ops[1].reg:
-            rn = norm.get(an.md.reg_name(ins.ops[0].reg))
-            if rn:
-                written.add(rn)
-            continue
-        for r in rnames:
-            parent = norm.get(r)
-            if parent in ("eax", "ecx", "edx") and parent not in written:
-                return False, f"reads-{parent}-input"
-            if parent == "ebp" and not has_frame_ptr and parent not in written and ins.mnem != "push":
-                return False, "reads-ebp-input"
-        for w in wnames:
-            parent = norm.get(w)
-            if parent:
-                written.add(parent)
-    return True, "ok"
+    Uses the CFG dataflow analysis in `tools/abi_analysis.py`; kept as a
+    two-value wrapper for callers that only need the boolean and reason.
+    """
+    ok, reason, _ = abi_analysis.stack_abi_single(fn, an)
+    return ok, reason
 
 
 def us_func_is_cdecl_clean(fn, an: Analyzer) -> tuple[bool, str]:
-    """Check US binary machine code for pure __cdecl, non-x87, non-register-arg ABI."""
-    ok, reason = us_func_is_stack_abi(fn, an)
-    if not ok:
-        return False, reason
-    for ins in (fn.insns[a] for a in sorted(fn.insns)):
-        raw0 = ins.raw.bytes[0]
-        if 0xD8 <= raw0 <= 0xDF:
-            return False, "uses-x87"
-        if ins.mnem in ("ret", "retn") and ins.ops:
-            return False, "stdcall-ret-imm"
-        if "fs:" in ins.text or "gs:" in ins.text:
-            return False, "uses-seg"
-        # Reject narrow stack parameter reads (caller may leave garbage in upper bits)
-        if re.search(r"\b(?:byte|word) ptr \[(?:esp|ebp\s*\+)", ins.text):
-            return False, "narrow-stack-param"
-    return True, "ok"
+    """Check binary code for a clean __cdecl, non-x87, non-stdcall ABI."""
+    ok, reason, _ = abi_analysis.cdecl_clean_single(fn, an)
+    return ok, reason
 
 
 def detect_return_mask(fn) -> str:
@@ -311,7 +246,12 @@ def detect_return_mask(fn) -> str:
 
 
 def wrap_guest_pointer_casts(body: str) -> str:
-    """Wrap `(Type *)expr` casts through `igi_ptr((uintptr_t)(expr))` idempotently."""
+    """Wrap `(Type *)expr` casts through `igi_ptr((uintptr_t)(expr))` idempotently.
+
+    After wrapping an outer cast, scanning continues inside its operand so
+    nested casts (e.g. `*(T *)(*(U *)(p) + n)`) are wrapped as well.
+    """
+    prefix = "igi_ptr((uintptr_t)("
     position = 0
     while True:
         open_idx = body.find("(", position)
@@ -322,6 +262,12 @@ def wrap_guest_pointer_casts(body: str) -> str:
             break
         cast_inner = body[open_idx + 1 : close_idx]
         if "*" in cast_inner and is_type_cast(cast_inner) and "(*" not in cast_inner:
+            cast_str = body[open_idx : close_idx + 1]
+            # Skip a cast that is already followed by the igi_ptr wrapper.
+            after = body[close_idx + 1 :].lstrip()
+            if after.startswith("igi_ptr("):
+                position = open_idx + 1
+                continue
             # Skip cast inside function-pointer type or `sizeof(...)`
             op_start = close_idx + 1
             op_end = parse_unary_end(body, op_start)
@@ -330,25 +276,65 @@ def wrap_guest_pointer_casts(body: str) -> str:
                 operand
                 and operand not in ("0", "0x0", "0u", "0U", "0L", "NULL")
                 and not operand.startswith(('"', "'", "&", "igi_ptr(", "((", "(void *)igi_ptr"))
-                and "igi_ptr(" not in operand
                 and not re.fullmatch(r"\(uintptr_t\)\(int64_t\)\(.*\)", operand)
             ):
-                # Do not wrap if operand is just `NULL`-like or already a cast like `(Type *)(uintptr_t)igi_ptr(...)`
-                # Also skip if followed immediately by nothing meaningful (e.g. inside `((Type *)igi_ptr(...))`)
-                before = body[max(0, open_idx - 16) : open_idx]
-                if "igi_ptr" not in before:
-                    # Unwrap redundant `(uintptr_t)(int64_t)` if present
-                    inner = operand
-                    m_up = re.fullmatch(r"\(\s*uintptr_t\s*\)\s*\(\s*int64_t\s*\)\s*(.+)", inner, re.S)
-                    if m_up:
-                        inner = m_up.group(1).strip()
-                    cast_str = body[open_idx : close_idx + 1]
-                    replacement = f"({cast_str}igi_ptr((uintptr_t)({inner})))"
-                    body = body[:open_idx] + replacement + body[op_end:]
-                    position = open_idx + len(replacement)
-                    continue
+                # Unwrap redundant `(uintptr_t)(int64_t)` if present
+                inner = operand
+                m_up = re.fullmatch(r"\(\s*uintptr_t\s*\)\s*\(\s*int64_t\s*\)\s*(.+)", inner, re.S)
+                if m_up:
+                    inner = m_up.group(1).strip()
+                replacement = f"({cast_str}{prefix}{inner})))"
+                body = body[:open_idx] + replacement + body[op_end:]
+                # Continue inside the wrapped operand to reach nested casts.
+                position = open_idx + 1 + len(cast_str) + len(prefix)
+                continue
         position = open_idx + 1
     return body
+
+
+def body_has_indirect_call(body: str) -> bool:
+    """True when `body` contains a call through an expression, like
+    `(*fn)(args)` or `(*(CodePointer *)(expr))(args)`.
+
+    The outer parentheses are balanced before checking for a following `(`,
+    so an ordinary dereference cast such as `*(uint16_t *)(p + 4)` inside a
+    call argument is not mistaken for an indirect call.
+    """
+    position = 0
+    while True:
+        open_idx = body.find("(", position)
+        if open_idx < 0:
+            return False
+        close_idx = matching_paren(body, open_idx)
+        if close_idx < 0:
+            return False
+        inner = body[open_idx + 1 : close_idx].lstrip()
+        j = close_idx + 1
+        while j < len(body) and body[j] in " \t\r\n":
+            j += 1
+        if inner.startswith("*") and j < len(body) and body[j] == "(":
+            return True
+        position = open_idx + 1
+
+
+def param_used_as_pointer(body: str, pname: str) -> bool:
+    """Heuristic: the decompiled body dereferences or indexes this parameter.
+
+    Ghidra often types guest pointers as int32_t/uint32_t, so the declared type
+    alone does not tell the differential tests which arguments are pointers.
+    """
+    n = re.escape(pname)
+    patterns = (
+        # *(TYPE *)(p + off) or (*(TYPE *)(p))[i] (before or after wrapping)
+        r"\*\s*\([^()]*\*[^()]*\)\s*\(\s*" + n + r"\b",
+        # igi_ptr((uintptr_t)((p + off))) (already-wrapped files)
+        r"igi_ptr\(\s*\(uintptr_t\)\s*\(\s*\(?\s*" + n + r"\b",
+        # p[i]
+        r"\b" + n + r"\s*\[",
+        # (TYPE *)(p + off) / (TYPE *)p
+        r"\(\s*[A-Za-z_][\w\s]*\*\s*\)\s*\(?\s*" + n + r"\b",
+    )
+    return any(re.search(pat, body) for pat in patterns)
 
 
 def parse_src_signature(path: Path):
@@ -379,20 +365,33 @@ def parse_src_signature(path: Path):
     return txt, inc, def_line, ret_type, name, params, body
 
 
-def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], body: str) -> tuple[bool, str]:
+def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], body: str,
+                     evidence: dict | None = None) -> tuple[bool, str]:
+    """Check the recovered C body for host/guest pointer and ABI hazards.
+
+    `evidence` (when given) receives structured details about the primary
+    rejection reason for the JSON report.
+    """
+    def fail(reason: str, detail: str | None = None, **extra) -> tuple[bool, str]:
+        if evidence is not None:
+            if detail is not None:
+                evidence["detail"] = detail
+            evidence.update(extra)
+        return False, reason
+
     if row["gate"] != "PASS":
-        return False, "gate-fail"
+        return fail("gate-fail", f"gate={row['gate']}")
     if row["verification"] not in ("callgraph", "registrar", "name-agrees"):
-        return False, "weak-verification"
+        return fail("weak-verification", f"verification={row['verification']}")
     if len(params) > 6:
-        return False, "too-many-params"
+        return fail("too-many-params", f"params={len(params)}")
     if not is_safe_scalar_or_ptr_ctype(ret_type, allow_void=True):
-        return False, "unsafe-ret-type"
+        return fail("unsafe-ret-type", ret_type)
     for ptype, _ in params:
         if not is_safe_scalar_or_ptr_ctype(ptype, allow_void=False):
-            return False, "unsafe-param-type"
+            return fail("unsafe-param-type", ptype)
     if "@" in row.get("signature", ""):
-        return False, "custom-reg-sig"
+        return fail("custom-reg-sig", row.get("signature"))
 
     bad_tokens = (
         "inEax", "inEcx", "inEdx", "inEbx", "inEsi", "inEdi", "inEbp",
@@ -402,27 +401,37 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
     )
     for tok in bad_tokens:
         if tok in body:
-            return False, f"uses-{tok}"
+            return fail(f"uses-{tok}", f"token={tok}", token=tok)
     # Reject address-of-local-variable escaping or pointer arrays to host stack
-    if re.search(r"&(?:localVar_|stack|param\d+)", body):
-        return False, "takes-host-stack-addr"
-    if re.search(r"\b(?:float|double)\b", body):
-        return False, "uses-float-double"
-    if "(*(uint32_t *)" in body and "(*(" in body:
-        pass
-    # Reject multi-level pointers or host-width-dependent C types in locals/casts
-    if re.search(r"\*\s*\*", body):
-        return False, "multi-level-ptr"
+    host_addr = re.search(r"&(?:localVar_|stack|param\d+)", body)
+    if host_addr:
+        return fail("takes-host-stack-addr", host_addr.group(0), expression=host_addr.group(0))
+    fd = re.search(r"\b(?:float|double)\b", body)
+    if fd:
+        return fail("uses-float-double", fd.group(0), token=fd.group(0))
+    # Guest pointers are 32-bit addresses stored in 32-bit slots.  A multi-level
+    # pointer dereference would read/write host pointer width (64-bit) unless it
+    # has an explicit guest-memory adapter; keep rejecting until that exists.
+    multi = re.search(r"\*\s*\*", body)
+    if multi:
+        return fail("multi-level-ptr", "nested pointer dereference")
     stripped_body = re.sub(r"igi_ptr\(\(uintptr_t\)", "", body)
-    if re.search(r"\b(?:long|size_t|ssize_t|intptr_t|uintptr_t|UINT_PTR|ULONG_PTR|LONG_PTR|INT_PTR|DWORD_PTR)\b", stripped_body):
-        return False, "host-width-type"
-    # Reject indirect call `(*...)(...)`
-    if re.search(r"\(\s*\*[^)]+\)\s*\(", body):
-        return False, "indirect-call"
-    # Reject untyped &globalData_ offset/array indexing where Ghidra stride may differ
-    if "(&globalData_" in body or re.search(r"&\s*globalData_[0-9a-fA-F_]+\s*\+", body):
-        return False, "untyped-global-arith"
-    # Reject implicit integer-to-pointer local assignments (e.g. `uintPtr1 = globalData_X;` without `igi_ptr`)
+    hw = re.search(r"\b(?:long|size_t|ssize_t|intptr_t|uintptr_t|UINT_PTR|ULONG_PTR|LONG_PTR|INT_PTR|DWORD_PTR)\b", stripped_body)
+    if hw:
+        return fail("host-width-type", hw.group(0), token=hw.group(0))
+    # Indirect calls need an explicit guest function-address adapter.  They are
+    # not activated until that representation exists (see docs/NATIVE_PIPELINE.md).
+    if body_has_indirect_call(body):
+        return fail("indirect-call", "call through function-pointer expression")
+    # Untyped &globalData_ indexing: globals.h has lost the original array element
+    # type, so the byte stride may not match the retail code.
+    global_arith = re.search(r"&\(\s*globalData_[0-9a-fA-F_]+\s*\)|\(\s*&\s*globalData_[0-9a-fA-F_]+\s*\)\s*\[|&\s*globalData_[0-9a-fA-F_]+\s*\+", body)
+    if global_arith or "(&globalData_" in body or re.search(r"&\s*globalData_[0-9a-fA-F_]+\s*\+", body):
+        m = re.search(r"globalData_[0-9a-fA-F_]+", body)
+        return fail("untyped-global-arith", "indexed or offset globalData expression",
+                    symbol=m.group(0) if m else None)
+    # Implicit integer-to-pointer local assignments: a guest address assigned to
+    # a pointer local must pass through igi_ptr() to become a host pointer.
     ptr_locals = set()
     for line in body.splitlines()[1:]:
         s = line.strip()
@@ -433,11 +442,14 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
         dm = re.match(r"^(?P<t>[A-Za-z_][\w\s\*]*?)\s+(?P<n>[A-Za-z_]\w*)\s*(?:\[[^\]]*\])?;$", s)
         if dm and is_pointer_ctype(dm.group("t")):
             ptr_locals.add(dm.group("n"))
-    for pname in ptr_locals:
+    for pname in sorted(ptr_locals):
         for am in re.finditer(rf"(?m)^\s+{re.escape(pname)}\s*=\s*([^;]+);", body):
             rhs = am.group(1).strip()
-            if not (rhs.startswith(("&", "\"", "igi_ptr(")) or rhs in ptr_locals or re.fullmatch(r"\([^)]*\*[^)]*\)\s*igi_ptr\(.*", rhs) or rhs in ("0", "0x0", "NULL")):
-                return False, "implicit-int-to-ptr-assign"
+            if not (rhs.startswith(("&", "\"", "igi_ptr(")) or rhs in ptr_locals
+                    or re.fullmatch(r"\([^)]*\*[^)]*\)\s*igi_ptr\(.*", rhs)
+                    or rhs in ("0", "0x0", "NULL")):
+                return fail("implicit-int-to-ptr-assign", f"{pname} = {rhs}",
+                            local=pname, expression=rhs[:120])
     return True, "ok"
 
 
@@ -483,8 +495,53 @@ def main() -> int:
 
     active_files: list[Path] = []
     catalog_files: list[Path] = []
+    catalog_added: set[Path] = set()
     active_entries: list[tuple[int, str, str, list[tuple[str, str]]]] = []
     reject_reasons: dict[str, int] = {}
+    records: dict[Path, dict] = {}
+
+    def get_record(p: Path) -> dict:
+        rec = records.get(p)
+        if rec is None:
+            rec = {
+                "source_file": str(p.relative_to(root)),
+                "address": None,
+                "function": None,
+                "stage": None,
+                "primary_reason": None,
+                "addressable": None,
+                "evidence": {},
+                "all_reasons": [],
+            }
+            records[p] = rec
+        return rec
+
+    for p in all_src_files:
+        get_record(p)
+
+    ADDRESSABLE_STAGES = {"binary-analysis", "abi", "safety", "evidence"}
+    NON_ADDRESSABLE_REASONS = {"crt-or-reserved", "missing-symbol", "difftest-excluded", "unparsed-source"}
+
+    def reject(p: Path, stage: str, reason: str, evidence: dict | None = None,
+               *, addressable: bool | None = None) -> None:
+        rec = get_record(p)
+        ev = evidence or {}
+        if addressable is None:
+            addressable = reason not in NON_ADDRESSABLE_REASONS and stage in ADDRESSABLE_STAGES | {"dependency-pruning"}
+        if rec["primary_reason"] is None:
+            rec["stage"] = stage
+            rec["primary_reason"] = reason
+            rec["addressable"] = bool(addressable)
+            rec["evidence"] = ev
+        rec["all_reasons"].append({
+            "stage": stage,
+            "reason": reason,
+            "evidence": ev,
+        })
+        reject_reasons[reason] = reject_reasons.get(reason, 0) + 1
+        if p not in catalog_added:
+            catalog_added.add(p)
+            catalog_files.append(p)
 
     exclusions: set[int] = set()
     excl_path = root / "tools" / "difftest_exclusions.txt"
@@ -494,51 +551,69 @@ def main() -> int:
             if line:
                 exclusions.add(int(line, 16))
 
+    parsed_count = len(parsed_by_path)
+    verified_addr_count = 0
+
     for p in all_src_files:
         info = parsed_by_path.get(p)
         if not info:
-            catalog_files.append(p)
+            reject(p, "parse", "unparsed-source", {"detail": "no decompiled address or C signature"})
             continue
         addr, ret_type, name, params, body, txt = info
-        row = sym_by_addr.get(addr)
+        rec = get_record(p)
+        rec["address"] = f"0x{addr:08X}"
+        rec["function"] = name
+        if addr in funcs:
+            verified_addr_count += 1
         if addr in exclusions:
-            reject_reasons["difftest-excluded"] = reject_reasons.get("difftest-excluded", 0) + 1
-            catalog_files.append(p)
+            reject(p, "excluded", "difftest-excluded", {"address": f"0x{addr:08X}"})
             continue
-        if not row or addr not in funcs or addr in reserved or (0x004A5000 <= addr < 0x004AF7B0):
-            reason = "crt-or-reserved"
-            reject_reasons[reason] = reject_reasons.get(reason, 0) + 1
-            catalog_files.append(p)
+        row = sym_by_addr.get(addr)
+        if not row:
+            reject(p, "symbol-resolution", "missing-symbol", {"address": f"0x{addr:08X}"})
             continue
-        if re.search(r"\bstack[A-Z][A-Za-z0-9]*_[0-9a-f]+\b", body):
-            # Ghidra stack-frame pseudo-locals: the real frame layout (a struct
+        if addr not in funcs:
+            reject(p, "binary-analysis", "binary-analysis-failed", {"address": f"0x{addr:08X}"})
+            continue
+        if addr in reserved or (0x004A5000 <= addr < 0x004AF7B0):
+            reject(p, "reserved", "crt-or-reserved", {"address": f"0x{addr:08X}"})
+            continue
+        stack_pseudo = re.findall(r"\bstack[A-Z][A-Za-z0-9]*_[0-9a-f]+\b", body)
+        if stack_pseudo and (
+            re.search(r"&\s*stack[A-Z]", body)
+            or re.search(r"\bstack[A-Z][A-Za-z0-9]*_[0-9a-f]+\s*\[", body)
+            # Used as a base address for a dereference (the real frame layout is lost).
+            or re.search(r"\*\s*\(\s*[^)]*\*\s*\)\s*\(?\s*stack[A-Z]", body)
+            or re.search(r"\(\s*[A-Za-z_][\w\s]*\*\s*\)\s*stack[A-Z]", body)
+        ):
+            # Ghidra stack-frame pseudo-objects: the real frame layout (a struct
             # passed to retail code) is lost, so the C cannot run natively.
-            reject_reasons["stack-frame-pseudo-locals"] = reject_reasons.get("stack-frame-pseudo-locals", 0) + 1
-            catalog_files.append(p)
+            reject(p, "safety", "stack-frame-pseudo-locals",
+                   {"pseudo_locals": sorted(set(stack_pseudo))[:8]})
             continue
         _lv = set(re.findall(r"\blocalVar_[0-9a-f]+\b", body))
         _lv_arr = set(re.findall(r"\b(localVar_[0-9a-f]+)\s*\[", body))
         if _lv_arr and (_lv - _lv_arr):
             # A stack array next to scalar locals is usually one struct built on
             # the retail stack; host locals are not laid out like that.
-            reject_reasons["stack-struct-locals"] = reject_reasons.get("stack-struct-locals", 0) + 1
-            catalog_files.append(p)
+            reject(p, "safety", "stack-struct-locals",
+                   {"arrays": sorted(_lv_arr)[:8], "scalar_locals": sorted(_lv - _lv_arr)[:8]})
             continue
-        ok_bin, r_bin = us_func_is_cdecl_clean(funcs[addr], an)
+        ok_bin, r_bin, ev_bin = abi_analysis.cdecl_clean_single(funcs[addr], an)
         if not ok_bin:
-            reject_reasons[r_bin] = reject_reasons.get(r_bin, 0) + 1
-            catalog_files.append(p)
+            reject(p, "abi", r_bin, ev_bin)
             continue
-        ok_src, r_src = src_body_is_safe(row, ret_type, params, body)
+        ev_src: dict = {}
+        ok_src, r_src = src_body_is_safe(row, ret_type, params, body, ev_src)
         if not ok_src:
-            reject_reasons[r_src] = reject_reasons.get(r_src, 0) + 1
-            catalog_files.append(p)
+            reject(p, "safety", r_src, ev_src)
             continue
 
         if ret_type != "void" and body_only_returns_zero(body) and not x86_zeros_eax_before_all_rets(funcs[addr]):
             if addr in caller_reads_eax:
-                reject_reasons["misdecompiled-ret-eax"] = reject_reasons.get("misdecompiled-ret-eax", 0) + 1
-                catalog_files.append(p)
+                reject(p, "evidence", "misdecompiled-ret-eax",
+                       {"detail": "body only returns zero but retail eax is not zeroed before all returns",
+                        "caller_reads_eax": True})
                 continue
             inferred_void_addrs.add(addr)
 
@@ -555,67 +630,83 @@ def main() -> int:
         active_files.append(p)
         active_entries.append((addr, name, ret_type, params))
 
+    initial_eligible_count = len(active_entries)
+
     # Also ensure every non-active callee referenced by an active function is trampoline-safe
     # (stack-arg ABI, non-float return, and matching call-site arity), and reject any
     # active function that takes the address of another function (function pointer / vtable).
     call_re = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
     tok_re = re.compile(r"\b([A-Za-z_]\w*)\b")
     from generate_sources import split_top_level
-    callee_unsafe: set[str] = set()
+    callee_unsafe: dict[str, str] = {}
     for name, (c_addr, c_ret, c_params, _) in parsed_by_name.items():
         if c_addr not in funcs:
-            callee_unsafe.add(name)
+            callee_unsafe[name] = "no-binary-function"
             continue
         if not is_safe_scalar_or_ptr_ctype(c_ret, allow_void=True):
-            callee_unsafe.add(name)
+            callee_unsafe[name] = f"unsafe-ret-type:{c_ret}"
             continue
         if any(not is_safe_scalar_or_ptr_ctype(pt, allow_void=False) for pt, _ in c_params):
-            callee_unsafe.add(name)
+            callee_unsafe[name] = "unsafe-param-type"
             continue
-        ok_stack, _ = us_func_is_stack_abi(funcs[c_addr], an)
+        ok_stack, r_stack, _ = abi_analysis.stack_abi_single(funcs[c_addr], an)
         if not ok_stack:
-            callee_unsafe.add(name)
+            callee_unsafe[name] = f"non-stack-abi:{r_stack}"
+            continue
 
-    def body_takes_func_ptr(body: str) -> bool:
+    def body_takes_func_ptr(body: str) -> str | None:
         for tm in tok_re.finditer(body):
             tok = tm.group(1)
             if tok in parsed_by_name or tok in sym_by_name:
                 # Must be followed by '(' to be a direct call, not a function pointer value
                 rest = body[tm.end() :].lstrip()
                 if not rest.startswith("("):
-                    return True
-        return False
+                    return tok
+        return None
 
     # Filter out active functions that take function pointers first
     kept_fp_files = []
     kept_fp_entries = []
     for p, entry in zip(active_files, active_entries):
         _, _, _, _, body, _ = parsed_by_path[p]
-        if body_takes_func_ptr(body):
-            reject_reasons["takes-func-ptr"] = reject_reasons.get("takes-func-ptr", 0) + 1
-            catalog_files.append(p)
+        tok = body_takes_func_ptr(body)
+        if tok is not None:
+            reject(p, "dependency-pruning", "takes-func-ptr", {"token": tok})
         else:
             kept_fp_files.append(p)
             kept_fp_entries.append(entry)
     active_files, active_entries = kept_fp_files, kept_fp_entries
 
-    def calls_are_trampoline_safe(body: str, active_set: set[str]) -> bool:
+    def calls_are_trampoline_safe(body: str, active_set: set[str]) -> tuple[bool, dict]:
         for m in call_re.finditer(body):
             callee = m.group(1)
             if callee in active_set:
                 if callee in parsed_by_name:
                     _, c_ret, c_params, _ = parsed_by_name[callee]
                     if is_pointer_ctype(c_ret) or any(is_pointer_ctype(pt) for pt, _ in c_params):
-                        return False
+                        return False, {
+                            "subreason": "active-callee-pointer-abi",
+                            "callee": callee,
+                            "callee_ret": c_ret,
+                        }
                     close = matching_paren(body, m.end() - 1)
                     if close > 0:
                         args_str = body[m.end() : close].strip()
                         nargs = len(split_top_level(args_str)) if args_str else 0
                         if nargs != len(c_params):
-                            return False
+                            return False, {
+                                "subreason": "call-arity-mismatch",
+                                "callee": callee,
+                                "call_args": nargs,
+                                "declared_params": len(c_params),
+                            }
                 continue
             if callee in callee_unsafe:
-                return False
+                return False, {
+                    "subreason": "unsafe-non-active-callee",
+                    "callee": callee,
+                    "callee_reason": callee_unsafe[callee],
+                }
             if callee in parsed_by_name:
                 _, _, c_params, _ = parsed_by_name[callee]
                 close = matching_paren(body, m.end() - 1)
@@ -623,8 +714,13 @@ def main() -> int:
                     args_str = body[m.end() : close].strip()
                     nargs = len(split_top_level(args_str)) if args_str else 0
                     if nargs != len(c_params):
-                        return False
-        return True
+                        return False, {
+                            "subreason": "call-arity-mismatch",
+                            "callee": callee,
+                            "call_args": nargs,
+                            "declared_params": len(c_params),
+                        }
+        return True, {}
 
     # Iteratively prune active_entries if any calls an unsafe non-active callee
     changed = True
@@ -635,12 +731,12 @@ def main() -> int:
         kept_entries = []
         for p, entry in zip(active_files, active_entries):
             _, _, _, _, body, _ = parsed_by_path[p]
-            if calls_are_trampoline_safe(body, active_set):
+            ok_call, ev_call = calls_are_trampoline_safe(body, active_set)
+            if ok_call:
                 kept_files.append(p)
                 kept_entries.append(entry)
             else:
-                reject_reasons["unsafe-callee-abi"] = reject_reasons.get("unsafe-callee-abi", 0) + 1
-                catalog_files.append(p)
+                reject(p, "dependency-pruning", "unsafe-callee-abi", ev_call)
                 changed = True
         active_files, active_entries = kept_files, kept_entries
 
@@ -659,6 +755,85 @@ def main() -> int:
                 c_addr, c_ret, c_params, _ = parsed_by_name[callee]
                 needed_trampolines[callee] = (c_addr, c_ret, c_params)
 
+    # ---- Rejection and coverage reports ---------------------------------
+    def json_safe(value):
+        if isinstance(value, dict):
+            return {str(k): json_safe(v) for k, v in value.items()}
+        if isinstance(value, (list, tuple)):
+            return [json_safe(v) for v in value]
+        if isinstance(value, (set, frozenset)):
+            return sorted(json_safe(v) for v in value)
+        if isinstance(value, bytes):
+            return value.hex()
+        if isinstance(value, (str, int, float, bool)) or value is None:
+            return value
+        return str(value)
+
+    rejection_records = sorted(
+        (rec for rec in records.values() if rec["primary_reason"] is not None),
+        key=lambda r: (r["stage"] or "", r["primary_reason"] or "", r["source_file"]),
+    )
+    all_reason_counts: dict[str, int] = {}
+    for rec in rejection_records:
+        for item in rec["all_reasons"]:
+            all_reason_counts[item["reason"]] = all_reason_counts.get(item["reason"], 0) + 1
+    rejection_report = {
+        "total_source_files": len(all_src_files),
+        "rejected_source_files": len(rejection_records),
+        "total_occurrences": sum(reject_reasons.values()),
+        "by_primary_reason": dict(sorted(reject_reasons.items(), key=lambda kv: (-kv[1], kv[0]))),
+        "by_all_reasons": dict(sorted(all_reason_counts.items(), key=lambda kv: (-kv[1], kv[0]))),
+        "records": rejection_records,
+    }
+    (gen_dir / "src_native_rejections.json").write_text(
+        json.dumps(json_safe(rejection_report), indent=2) + "\n"
+    )
+
+    coverage = {
+        "total_source_files": len(all_src_files),
+        "parsed_source_files": parsed_count,
+        "source_files_with_verified_binary_address": verified_addr_count,
+        "eligible_source_functions": initial_eligible_count,
+        "active_native_functions": len(active_entries),
+        "registered_native_hooks": len(active_entries),
+        "catalog_only_functions": len(catalog_files),
+        "rejected_source_files": len(rejection_records),
+        "generated_trampolines": len(needed_trampolines),
+        "runtime_invoked_functions": None,
+        "notes": [
+            "Source-file counts are not gameplay coverage.",
+            "runtime_invoked_functions is null at build time; see runtime report.",
+        ],
+    }
+    (gen_dir / "src_native_coverage.json").write_text(
+        json.dumps(coverage, indent=2) + "\n"
+    )
+    summary_lines = [
+        "Native C source integration summary",
+        f"  total source files:              {coverage['total_source_files']}",
+        f"  parsed source files:             {coverage['parsed_source_files']}",
+        f"  verified binary addresses:       {coverage['source_files_with_verified_binary_address']}",
+        f"  eligible source functions:       {coverage['eligible_source_functions']}",
+        f"  active native functions:         {coverage['active_native_functions']}",
+        f"  registered native hooks:         {coverage['registered_native_hooks']}",
+        f"  catalog-only functions:          {coverage['catalog_only_functions']}",
+        f"  rejected source files:           {coverage['rejected_source_files']}",
+        f"  generated trampolines:           {coverage['generated_trampolines']}",
+        f"  runtime-invoked functions:       unknown at build time",
+        "",
+        "Rejection stages:",
+    ]
+    stage_counts: dict[str, int] = {}
+    for rec in rejection_records:
+        stage_counts[rec["stage"]] = stage_counts.get(rec["stage"], 0) + 1
+    for stage, count in sorted(stage_counts.items()):
+        summary_lines.append(f"  {stage}: {count}")
+    summary_lines.append("")
+    summary_lines.append("Rejection categories (primary reason):")
+    for reason, count in rejection_report["by_primary_reason"].items():
+        summary_lines.append(f"  {reason}: {count}")
+    (gen_dir / "src_native_report.txt").write_text("\n".join(summary_lines) + "\n")
+
     # Emit files
     (gen_dir / "active_src_files.txt").write_text(
         "\n".join(str(p.relative_to(root)) for p in active_files) + "\n"
@@ -671,12 +846,26 @@ def main() -> int:
     (gen_dir / "src_native_hooks.json").write_text(json.dumps(hooks_map, indent=1) + "\n")
 
     # Generate src_dispatch.c
+    meta_rows = sorted(
+        zip(active_entries, active_files),
+        key=lambda item: item[0][0],
+    )
+    meta_idx_by_addr = {addr: i for i, ((addr, _, _, _), _) in enumerate(meta_rows)}
+    tramp_items = sorted(needed_trampolines.items())
+    tramp_idx_by_name = {name: i for i, (name, _) in enumerate(tramp_items)}
     lines = [
         "/* Generated by tools/gen_src_bridge.py - do not edit. */",
         '#include "recomp.h"',
         '#include "runtime.h"',
         '#include "native.h"',
         "#include <stdlib.h>",
+        "#include <stdio.h>",
+        "#include <string.h>",
+        "#if defined(_WIN32)",
+        "#include <direct.h>",
+        "#else",
+        "#include <sys/stat.h>",
+        "#endif",
         "",
         "int g_igi_src_native = 1;",
         "static uint32_t g_src_native_decline = 0;",
@@ -686,10 +875,206 @@ def main() -> int:
         f"const uint32_t g_src_compiled_total = {len(all_src_files)}u;",
         f"const uint32_t g_src_active_total = {len(active_entries)}u;",
         "",
+    ]
+    tramp_meta_rows = "\n".join(
+        f'    {{ 0x{c_addr:08X}u, "{name}" }},'
+        for name, (c_addr, _ret, _params) in tramp_items
+    ) or '    { 0u, "" },'
+    stats_block = r'''
+/* ---- Per-function runtime instrumentation (generated) ---------------- */
+#define SRC_ACTIVE_COUNT __ACTIVE_COUNT__u
+#define SRC_TRAMPOLINE_COUNT __TRAMP_COUNT__u
+#if defined(_MSC_VER) && !defined(__clang__)
+#include <intrin.h>
+#define SRC_STAT_INC(x) ((uint64_t)_InterlockedIncrement64((volatile __int64 *)&(x)))
+#else
+#define SRC_STAT_INC(x) ((uint64_t)__atomic_add_fetch(&(x), 1, __ATOMIC_RELAXED))
+#endif
+typedef struct SrcStatCounters {
+    uint64_t entered;
+    uint64_t returned_ok;
+    uint64_t guest_fallback;
+    uint64_t native_failed;
+    uint64_t differential_mismatch;
+} SrcStatCounters;
+typedef struct SrcTrampMeta {
+    uint32_t addr;
+    const char *name;
+} SrcTrampMeta;
+static SrcStatCounters g_src_stats[SRC_ACTIVE_COUNT ? SRC_ACTIVE_COUNT : 1u];
+static const SrcTrampMeta g_src_tramp_meta[SRC_TRAMPOLINE_COUNT ? SRC_TRAMPOLINE_COUNT : 1u] = {
+__TRAMP_META__
+};
+static uint64_t g_src_tramp_exec[SRC_TRAMPOLINE_COUNT ? SRC_TRAMPOLINE_COUNT : 1u];
+static int g_src_stats_on = 0;
+static char g_src_stats_path[900] = "build/reports/native_runtime_coverage.json";
+
+int src_stats_enabled(void) { return g_src_stats_on; }
+static int src_stats_find(uint32_t addr)
+{
+    uint32_t lo = 0, hi = g_src_active_meta_count;
+    while (lo < hi) {
+        uint32_t mid = lo + (hi - lo) / 2u;
+        uint32_t a = g_src_active_meta[mid].addr;
+        if (a == addr)
+            return (int)mid;
+        if (a < addr)
+            lo = mid + 1u;
+        else
+            hi = mid;
+    }
+    return -1;
+}
+static inline void src_stats_enter(uint32_t idx)
+{
+    if (idx < SRC_ACTIVE_COUNT)
+        SRC_STAT_INC(g_src_stats[idx].entered);
+}
+static inline void src_stats_ok(uint32_t idx)
+{
+    if (idx < SRC_ACTIVE_COUNT)
+        SRC_STAT_INC(g_src_stats[idx].returned_ok);
+}
+static inline void src_stats_fallback(uint32_t idx)
+{
+    if (idx < SRC_ACTIVE_COUNT)
+        SRC_STAT_INC(g_src_stats[idx].guest_fallback);
+}
+void src_stats_record_mismatch(uint32_t addr)
+{
+    if (!g_src_stats_on)
+        return;
+    int i = src_stats_find(addr);
+    if (i >= 0)
+        SRC_STAT_INC(g_src_stats[i].differential_mismatch);
+}
+void src_stats_record_failure(uint32_t addr)
+{
+    if (!g_src_stats_on)
+        return;
+    int i = src_stats_find(addr);
+    if (i >= 0)
+        SRC_STAT_INC(g_src_stats[i].native_failed);
+}
+static void src_mkdirs(const char *path)
+{
+    char buf[900];
+    snprintf(buf, sizeof(buf), "%s", path);
+    for (char *p = buf + 1; *p; p++) {
+        if (*p != '/')
+            continue;
+        *p = 0;
+#if defined(_WIN32)
+        _mkdir(buf);
+#else
+        mkdir(buf, 0777);
+#endif
+        *p = '/';
+    }
+}
+static void src_json_string(FILE *f, const char *s)
+{
+    fputc('"', f);
+    for (; s && *s; s++) {
+        unsigned char ch = (unsigned char)*s;
+        if (ch == '"' || ch == '\\')
+            fprintf(f, "\\%c", ch);
+        else if (ch == '\n')
+            fputs("\\n", f);
+        else if (ch == '\r')
+            fputs("\\r", f);
+        else if (ch == '\t')
+            fputs("\\t", f);
+        else if (ch < 0x20)
+            fprintf(f, "\\u%04X", ch);
+        else
+            fputc(ch, f);
+    }
+    fputc('"', f);
+}
+void src_stats_write_report(const char *path)
+{
+    const char *out = (path && *path) ? path : g_src_stats_path;
+    src_mkdirs(out);
+    FILE *f = fopen(out, "w");
+    if (!f) {
+        rt_log("native stats: cannot write %s", out);
+        return;
+    }
+    uint64_t total_entered = 0, total_ok = 0, total_fallback = 0, total_failed = 0, total_mismatch = 0;
+    uint64_t total_tramp_exec = 0;
+    uint32_t executed_active = 0, executed_tramp = 0;
+    for (uint32_t i = 0; i < g_src_active_meta_count; i++) {
+        total_entered += g_src_stats[i].entered;
+        total_ok += g_src_stats[i].returned_ok;
+        total_fallback += g_src_stats[i].guest_fallback;
+        total_failed += g_src_stats[i].native_failed;
+        total_mismatch += g_src_stats[i].differential_mismatch;
+        if (g_src_stats[i].entered)
+            executed_active++;
+    }
+    for (uint32_t i = 0; i < SRC_TRAMPOLINE_COUNT; i++) {
+        total_tramp_exec += g_src_tramp_exec[i];
+        if (g_src_tramp_exec[i])
+            executed_tramp++;
+    }
+    fprintf(f, "{\n");
+    fprintf(f, "  \"format_version\": 1,\n");
+    fprintf(f, "  \"instrumentation_enabled\": %s,\n", g_src_stats_on ? "true" : "false");
+    fprintf(f, "  \"totals\": {\n");
+    fprintf(f, "    \"active_functions_registered\": %u,\n", g_src_active_meta_count);
+    fprintf(f, "    \"active_functions_executed\": %u,\n", executed_active);
+    fprintf(f, "    \"hook_entered\": %llu,\n", (unsigned long long)total_entered);
+    fprintf(f, "    \"returned_ok\": %llu,\n", (unsigned long long)total_ok);
+    fprintf(f, "    \"guest_fallback_invoked\": %llu,\n", (unsigned long long)total_fallback);
+    fprintf(f, "    \"native_failed\": %llu,\n", (unsigned long long)total_failed);
+    fprintf(f, "    \"differential_mismatch\": %llu,\n", (unsigned long long)total_mismatch);
+    fprintf(f, "    \"trampolines_generated\": %u,\n", SRC_TRAMPOLINE_COUNT);
+    fprintf(f, "    \"trampolines_executed\": %u,\n", executed_tramp);
+    fprintf(f, "    \"trampoline_calls\": %llu\n", (unsigned long long)total_tramp_exec);
+    fprintf(f, "  },\n");
+    fprintf(f, "  \"active_functions\": [\n");
+    for (uint32_t i = 0; i < g_src_active_meta_count; i++) {
+        const SrcFuncMeta *m = &g_src_active_meta[i];
+        fprintf(f, "    {\"address\": \"0x%08X\", \"symbol\": ", m->addr);
+        src_json_string(f, m->name);
+        fputs(", \"module\": ", f);
+        src_json_string(f, m->module);
+        fprintf(f, ", \"hook_registered\": true, \"hook_entered\": %llu, \"returned_ok\": %llu, \"guest_fallback_invoked\": %llu, \"native_failed\": %llu, \"differential_mismatch\": %llu}%s\n",
+                (unsigned long long)g_src_stats[i].entered,
+                (unsigned long long)g_src_stats[i].returned_ok,
+                (unsigned long long)g_src_stats[i].guest_fallback,
+                (unsigned long long)g_src_stats[i].native_failed,
+                (unsigned long long)g_src_stats[i].differential_mismatch,
+                i + 1u < g_src_active_meta_count ? "," : "");
+    }
+    fprintf(f, "  ],\n");
+    fprintf(f, "  \"trampolines\": [\n");
+    for (uint32_t i = 0; i < SRC_TRAMPOLINE_COUNT; i++) {
+        fprintf(f, "    {\"address\": \"0x%08X\", \"symbol\": ", g_src_tramp_meta[i].addr);
+        src_json_string(f, g_src_tramp_meta[i].name);
+        fprintf(f, ", \"generated\": true, \"executed\": %llu}%s\n",
+                (unsigned long long)g_src_tramp_exec[i],
+                i + 1u < SRC_TRAMPOLINE_COUNT ? "," : "");
+    }
+    fprintf(f, "  ]\n");
+    fprintf(f, "}\n");
+    fclose(f);
+    rt_log("native stats: wrote %s", out);
+}
+'''
+    stats_block = stats_block.replace("__ACTIVE_COUNT__", str(len(active_entries)))
+    stats_block = stats_block.replace("__TRAMP_COUNT__", str(len(tramp_items)))
+    stats_block = stats_block.replace("__TRAMP_META__", tramp_meta_rows)
+    lines.extend(stats_block.splitlines())
+    lines += [
+        "",
         "static void src_native_atexit(void)",
         "{",
         '    rt_log("src C11 execution summary: %llu calls across %u active functions (%u total compiled)",',
         "           (unsigned long long)g_src_native_calls, g_src_active_total, g_src_compiled_total);",
+        "    if (g_src_stats_on)",
+        "        src_stats_write_report(NULL);",
         "}",
         "",
         "void src_native_init(void)",
@@ -704,6 +1089,14 @@ def main() -> int:
         "            const char *dash = strchr(v, '-');",
         "            g_src_native_range_lo = (uint32_t)strtoul(v, NULL, 16);",
         "            g_src_native_range_hi = (uint32_t)strtoul(dash + 1, NULL, 16);",
+        "        }",
+        "    }",
+        "    const char *rp = getenv(\"IGI_RUNTIME_REPORT\");",
+        "    const char *st = getenv(\"IGI_NATIVE_STATS\");",
+        "    if ((rp && *rp) || (st && *st && !(st[0] == '0' && st[1] == '\\0'))) {",
+        "        g_src_stats_on = 1;",
+        "        if (rp && *rp) {",
+        "            snprintf(g_src_stats_path, sizeof(g_src_stats_path), \"%s\", rp);",
         "        }",
         "    }",
         "    atexit(src_native_atexit);",
@@ -745,14 +1138,19 @@ def main() -> int:
     lines.append("")
     for addr, name, ret_type, params in active_entries:
         c_ret = canonical_abi_ctype(ret_type)
+        meta_idx = meta_idx_by_addr.get(addr, 0)
         lines.append(
             f"int rt_src_{addr:08X}(Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, uint64_t *ret)"
         )
         lines.append("{")
         lines.append("    (void)ecx; (void)eax;")
+        lines.append(f"    if (__builtin_expect(g_src_stats_on != 0, 0)) src_stats_enter({meta_idx}u);")
         # Differential hook: IGI_NATIVE_CHECK / IGI_NATIVE_DUMP (runtime/src/capture.c)
         lines.append(f"    if (__builtin_expect(g_native_hook != 0, 0)) {{ int hr_ = g_native_hook(0x{addr:08X}u, c, esp, ecx, eax, ret); if (hr_ >= 0) return hr_; }}")
-        lines.append(f'    if (!src_should_run(0x{addr:08X}u, "{name}")) {{ return 0; }}')
+        lines.append(f'    if (!src_should_run(0x{addr:08X}u, "{name}")) {{')
+        lines.append(f'        if (__builtin_expect(g_src_stats_on != 0, 0)) src_stats_fallback({meta_idx}u);')
+        lines.append("        return 0;")
+        lines.append("    }")
         lines.append("    uint32_t saved_esp = c->r[4];")
         lines.append("    c->r[4] = esp;")
         call_args = []
@@ -777,22 +1175,20 @@ def main() -> int:
             lines.append(f"    uint32_t rv = (uint32_t){call_str};")
         lines.append("    c->r[4] = saved_esp;")
         lines.append("    *ret = ((uint64_t)(esp + 4u) << 32) | rv;")
+        lines.append(f"    if (__builtin_expect(g_src_stats_on != 0, 0)) src_stats_ok({meta_idx}u);")
         lines.append("    return 1;")
         lines.append("}")
 
     lines.append("")
     lines.append("/* ---- Metadata table for differential testing (sorted by addr) ------- */")
     lines.append("const SrcFuncMeta g_src_active_meta[] = {")
-    meta_rows = sorted(
-        zip(active_entries, active_files),
-        key=lambda item: item[0][0],
-    )
     for (addr, name, ret_type, params), p_file in meta_rows:
         fn_mask = detect_return_mask(funcs[addr]) if addr in funcs else ""
         rmask = return_mask_for(ret_type, fn_mask, addr in inferred_void_addrs)
         ptr_bits = 0
-        for i, (pt, _) in enumerate(params):
-            if is_pointer_ctype(pt):
+        meta_body = parsed_by_path[p_file][4] if p_file in parsed_by_path else ""
+        for i, (pt, pname) in enumerate(params):
+            if is_pointer_ctype(pt) or param_used_as_pointer(meta_body, pname):
                 ptr_bits |= (1 << i)
         mod_name = p_file.parent.name
         lines.append(
@@ -815,7 +1211,8 @@ def main() -> int:
 
     lines.append("")
     lines.append("/* ---- Non-active callees bridged back into guest_call ---------------- */")
-    for callee, (c_addr, c_ret, c_params) in sorted(needed_trampolines.items()):
+    for callee, (c_addr, c_ret, c_params) in tramp_items:
+        tramp_idx = tramp_idx_by_name[callee]
         ret_sig = "void *" if is_pointer_ctype(c_ret) else ("void" if c_ret == "void" else "uint32_t")
         # Use permissive empty parameter list in C or fixed args matching caller usage
         # Fixed args with default uint32_t/uintptr_t up to len(c_params):
@@ -825,11 +1222,13 @@ def main() -> int:
             arr_init = ", ".join(f"a{i}" for i in range(len(c_params)))
             lines.append(f"{ret_sig} {callee}({pdecl})")
             lines.append("{")
+            lines.append(f"    if (__builtin_expect(g_src_stats_on != 0, 0)) SRC_STAT_INC(g_src_tramp_exec[{tramp_idx}u]);")
             lines.append(f"    uintptr_t args[{len(c_params)}] = {{ {arr_init} }};")
             lines.append(f"    uint32_t rv = guest_call_host(rt_current_ctx(), 0x{c_addr:08X}u, {len(c_params)}, args);")
         else:
             lines.append(f"{ret_sig} {callee}(void)")
             lines.append("{")
+            lines.append(f"    if (__builtin_expect(g_src_stats_on != 0, 0)) SRC_STAT_INC(g_src_tramp_exec[{tramp_idx}u]);")
             lines.append(f"    uint32_t rv = guest_call(rt_current_ctx(), 0x{c_addr:08X}u, 0, NULL);")
         rmask = detect_return_mask(funcs[c_addr]) if c_addr in funcs else ""
         if ret_sig == "void *":
@@ -844,7 +1243,8 @@ def main() -> int:
         f"gen_src_bridge: total={len(all_src_files)}, active={len(active_files)}, "
         f"catalog={len(catalog_files)}, trampolines={len(needed_trampolines)}"
     )
-    print("reject breakdown:", dict(sorted(reject_reasons.items(), key=lambda kv: -kv[1])[:12]))
+    print("reject breakdown:", json.dumps(dict(sorted(reject_reasons.items(), key=lambda kv: (-kv[1], kv[0])))))
+    print(f"gen_src_bridge: report={gen_dir / 'src_native_report.txt'} rejections={gen_dir / 'src_native_rejections.json'} coverage={gen_dir / 'src_native_coverage.json'}")
     return 0
 
 

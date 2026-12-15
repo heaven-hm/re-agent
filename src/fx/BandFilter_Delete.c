@@ -17,7 +17,7 @@
 
 uint32_t BandFilter_Delete(int32_t task)
 {
-  Sprite_Delete(*(uint32_t *)(task + 0x70));
+  Sprite_Delete(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x70)))));
   Texture_Free(task + 0x2c);
   return 0;
 }

@@ -17,7 +17,7 @@
 
 uint32_t BoneMagicObj_IsOther(int32_t object, uint8_t * valueA)
 {
-  if ((object == *(int32_t *)(valueA + 4)) || (*(int32_t *)(object + 0x118) == *(int32_t *)(valueA + 4))) {
+  if ((object == *((int32_t *)igi_ptr((uintptr_t)((valueA + 4))))) || (*((int32_t *)igi_ptr((uintptr_t)((object + 0x118)))) == *((int32_t *)igi_ptr((uintptr_t)((valueA + 4)))))) {
     *valueA = 0;
     return 0;
   }

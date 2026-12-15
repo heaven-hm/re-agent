@@ -17,6 +17,6 @@
 
 uint32_t ComputerTextItem_Delete(int32_t item)
 {
-  Text_Free(*(uint32_t *)(item + 0x78));
+  Text_Free(*((uint32_t *)igi_ptr((uintptr_t)((item + 0x78)))));
   return 0;
 }

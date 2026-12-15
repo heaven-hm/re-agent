@@ -17,8 +17,8 @@
 
 uint32_t MenuItem_MatchSelected(int32_t item, int32_t text)
 {
-  if (*(char *)(item + 0x4e) != '\0') {
-    *(int32_t *)(text + 4) = item;
+  if (*((char *)igi_ptr((uintptr_t)((item + 0x4e)))) != '\0') {
+    *((int32_t *)igi_ptr((uintptr_t)((text + 4)))) = item;
   }
   return 0;
 }

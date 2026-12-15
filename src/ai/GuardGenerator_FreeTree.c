@@ -17,8 +17,8 @@
 
 uint32_t GuardGenerator_FreeTree(int32_t group)
 {
-  if (*(int32_t *)(group + 0x7c) != 0) {
-    GuardTemplate_Free(*(int32_t *)(group + 0x7c));
+  if (*((int32_t *)igi_ptr((uintptr_t)((group + 0x7c)))) != 0) {
+    GuardTemplate_Free(*((int32_t *)igi_ptr((uintptr_t)((group + 0x7c)))));
   }
   return 0;
 }

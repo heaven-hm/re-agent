@@ -22,22 +22,22 @@ uint32_t Graph_ParamsChanged(int32_t group)
   uint32_t type;
   uint8_t localVar_18 [24];
 
-  uintValue1 = *(uint16_t *)(*(int32_t *)(group + 0x14) + 0x1c);
+  uintValue1 = *((uint16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((group + 0x14)))) + 0x1c))));
   type = RigidDynCubeObj_GetType();
   charValue2 = TaskType_IsA(uintValue1,type);
   if (charValue2 == '\0') {
-    if (*(char *)(group + 100) == '\0') goto label_004f91e1;
+    if (*((char *)igi_ptr((uintptr_t)((group + 100)))) == '\0') goto label_004f91e1;
     Graph_GetWorldPos(localVar_18,group);
-    *(uint8_t *)(group + 100) = 0;
+    *((uint8_t *)igi_ptr((uintptr_t)((group + 100)))) = 0;
   }
   else {
-    if (*(char *)(group + 100) != '\0') goto label_004f91e1;
+    if (*((char *)igi_ptr((uintptr_t)((group + 100)))) != '\0') goto label_004f91e1;
     Graph_GetWorldPos(localVar_18,group);
-    *(uint8_t *)(group + 100) = 1;
+    *((uint8_t *)igi_ptr((uintptr_t)((group + 100)))) = 1;
   }
   Graph_SetWorldPos(group,localVar_18);
 label_004f91e1:
   type = Task_GetId(group);
-  *(uint32_t *)(group + 0x50) = type;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x50)))) = type;
   return 0;
 }

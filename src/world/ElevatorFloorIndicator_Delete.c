@@ -19,6 +19,6 @@ uint32_t ElevatorFloorIndicator_Delete(int32_t filePtr)
 {
   VarString_Free(filePtr + 0x1a4);
   VarString_Free(filePtr + 500);
-  DynCube_Remove(*(uint32_t *)(filePtr + 0x68),filePtr);
+  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x68)))),filePtr);
   return 0;
 }

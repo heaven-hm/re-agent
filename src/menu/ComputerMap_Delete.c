@@ -21,8 +21,8 @@ uint32_t ComputerMap_Delete(int32_t map)
 
   view = Computer_GetView();
   globalData_005bdd98 = 0;
-  if (*(int32_t *)(map + 0x90) != 0) {
-    TaskRef_Remove(*(int32_t *)(map + 0x90));
+  if (*((int32_t *)igi_ptr((uintptr_t)((map + 0x90)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((map + 0x90)))));
   }
   if (view != 0) {
     Viewport_SetDrawWorld(view,0);

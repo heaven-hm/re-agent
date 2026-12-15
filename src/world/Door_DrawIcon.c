@@ -22,7 +22,7 @@ uint32_t Door_DrawIcon(int32_t data, int32_t * arg)
 
   intValue1 = *arg;
   intValue2 = intValue1 + 0x41c;
-  if (*(char *)(data + 0x198) == '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((data + 0x198)))) == '\0') {
     intValue2 = intValue1 + 0x464;
   }
   StatusScreen_DrawActionIcon(intValue1,intValue2);

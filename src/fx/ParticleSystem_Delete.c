@@ -17,8 +17,8 @@
 
 uint32_t ParticleSystem_Delete(int32_t particleSystem)
 {
-  DynCube_ListRemove(*(uint32_t *)(particleSystem + 0x80),particleSystem,0);
-  Mem_Free(*(uint32_t *)(particleSystem + 0x7c));
-  *(uint32_t *)(particleSystem + 0x7c) = 0;
+  DynCube_ListRemove(*((uint32_t *)igi_ptr((uintptr_t)((particleSystem + 0x80)))),particleSystem,0);
+  Mem_Free(*((uint32_t *)igi_ptr((uintptr_t)((particleSystem + 0x7c)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((particleSystem + 0x7c)))) = 0;
   return 0;
 }

@@ -19,15 +19,15 @@ uint32_t Plane_ResetControls(int32_t param)
 {
   uint8_t uintValue1;
 
-  *(uint8_t *)(param + 0x82c) = *(uint8_t *)(param + 0x830);
-  uintValue1 = *(uint8_t *)(param + 0x831);
-  *(uint8_t *)(param + 0x82d) = uintValue1;
-  *(uint8_t *)(param + 0x832) = uintValue1;
-  *(uint8_t *)(param + 0x833) = uintValue1;
-  *(uint8_t *)(param + 0x744) = 0;
-  *(uint8_t *)(param + 0x82e) = 0;
-  *(uint8_t *)(param + 0x82f) = 0;
-  if (*(int32_t *)(param + 0x1b4) != 0) {
+  *((uint8_t *)igi_ptr((uintptr_t)((param + 0x82c)))) = *((uint8_t *)igi_ptr((uintptr_t)((param + 0x830))));
+  uintValue1 = *((uint8_t *)igi_ptr((uintptr_t)((param + 0x831))));
+  *((uint8_t *)igi_ptr((uintptr_t)((param + 0x82d)))) = uintValue1;
+  *((uint8_t *)igi_ptr((uintptr_t)((param + 0x832)))) = uintValue1;
+  *((uint8_t *)igi_ptr((uintptr_t)((param + 0x833)))) = uintValue1;
+  *((uint8_t *)igi_ptr((uintptr_t)((param + 0x744)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((param + 0x82e)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((param + 0x82f)))) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((param + 0x1b4)))) != 0) {
     Plane_CopyParts(param);
   }
   return 0;

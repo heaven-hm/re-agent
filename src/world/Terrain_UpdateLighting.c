@@ -17,9 +17,9 @@
 
 uint32_t Terrain_UpdateLighting(int32_t task)
 {
-  if (*(int32_t *)(task + 0xdc8) == 0) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((task + 0xdc8)))) == 0) {
     TerrainMesh_SetupLighting(task,0);
-    *(uint32_t *)(task + 0xdc8) = 1;
+    *((uint32_t *)igi_ptr((uintptr_t)((task + 0xdc8)))) = 1;
   }
   return 0;
 }

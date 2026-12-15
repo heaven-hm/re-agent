@@ -19,9 +19,9 @@ int32_t Qvm_GetString(int32_t task, int32_t index)
 {
   int32_t intValue1;
 
-  if ((index < *(int32_t *)(task + 8)) &&
-     (intValue1 = *(int32_t *)(*(int32_t *)(task + 0x10) + index * 4), intValue1 < *(int32_t *)(task + 0xc))) {
-    return *(int32_t *)(task + 0x14) + intValue1;
+  if ((index < *((int32_t *)igi_ptr((uintptr_t)((task + 8))))) &&
+     (intValue1 = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((task + 0x10)))) + index * 4)))), intValue1 < *((int32_t *)igi_ptr((uintptr_t)((task + 0xc)))))) {
+    return *((int32_t *)igi_ptr((uintptr_t)((task + 0x14)))) + intValue1;
   }
   return 0;
 }

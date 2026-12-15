@@ -17,6 +17,6 @@
 
 uint32_t EditorMagicObj_Delete(int32_t object)
 {
-  DynCube_Remove(*(uint32_t *)(object + 0x68),object);
+  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x68)))),object);
   return 0;
 }

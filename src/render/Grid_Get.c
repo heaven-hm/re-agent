@@ -17,5 +17,5 @@
 
 uint8_t Grid_Get(int32_t group, int32_t coordX, int32_t coordY)
 {
-  return *(uint8_t *)(*(int16_t *)(group + 4) * coordY + group + 0x10 + coordX);
+  return *((uint8_t *)igi_ptr((uintptr_t)((*((int16_t *)igi_ptr((uintptr_t)((group + 4)))) * coordY + group + 0x10 + coordX))));
 }

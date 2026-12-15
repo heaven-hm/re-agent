@@ -26,7 +26,7 @@ int32_t AmmoType_FindByCaliber(int32_t caliber)
   if (0 < count) {
     do {
       get = AmmoType_Get(intValue3);
-      if (*(int32_t *)(get + 4) == caliber) {
+      if (*((int32_t *)igi_ptr((uintptr_t)((get + 4)))) == caliber) {
         return get;
       }
       intValue3 = intValue3 + 1;

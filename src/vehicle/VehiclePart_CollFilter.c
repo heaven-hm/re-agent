@@ -17,8 +17,8 @@
 
 uint32_t VehiclePart_CollFilter(int32_t task, uint8_t * filePtr)
 {
-  if (((*(int32_t *)(filePtr + 8) == task) || (*(int32_t *)(filePtr + 0xc) == task)) ||
-     (*(int32_t *)(task + 0x130) == *(int32_t *)(filePtr + 8))) {
+  if (((*((int32_t *)igi_ptr((uintptr_t)((filePtr + 8)))) == task) || (*((int32_t *)igi_ptr((uintptr_t)((filePtr + 0xc)))) == task)) ||
+     (*((int32_t *)igi_ptr((uintptr_t)((task + 0x130)))) == *((int32_t *)igi_ptr((uintptr_t)((filePtr + 8)))))) {
     *filePtr = 0;
     return 0;
   }

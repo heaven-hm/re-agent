@@ -17,8 +17,8 @@
 
 uint32_t SoundDefSound_GetName(int32_t text, uint32_t * out)
 {
-  if (*(char *)(text + 0xdf) != '\0') {
-    *out = (char *)(text + 0xdf);
+  if (*((char *)igi_ptr((uintptr_t)((text + 0xdf)))) != '\0') {
+    *out = ((char *)igi_ptr((uintptr_t)((text + 0xdf))));
   }
   return 0;
 }

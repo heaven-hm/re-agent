@@ -17,7 +17,7 @@
 
 uint32_t HazeLayer_Leave(int32_t task)
 {
-  if (*(int32_t *)(task + 0x8c) == 0) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((task + 0x8c)))) == 0) {
     globalData_00a5e2fc = globalData_00a5e2fc + -1;
   }
   return 0;

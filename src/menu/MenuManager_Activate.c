@@ -17,8 +17,8 @@
 
 uint32_t MenuManager_Activate(int32_t minimap)
 {
-  if (*(char *)(minimap + 0x26bd) == '\0') {
-    *(uint8_t *)(minimap + 0x26bd) = 1;
+  if (*((char *)igi_ptr((uintptr_t)((minimap + 0x26bd)))) == '\0') {
+    *((uint8_t *)igi_ptr((uintptr_t)((minimap + 0x26bd)))) = 1;
   }
   return 0;
 }

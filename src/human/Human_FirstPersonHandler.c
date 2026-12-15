@@ -17,7 +17,7 @@
 
 uint32_t Human_FirstPersonHandler(int32_t human, int32_t * message)
 {
-  if ((*message == 0) || (*(char *)(*(int32_t *)(human + 0x4ec) + 0xd9) == '\0')) {
+  if ((*message == 0) || (*((char *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((human + 0x4ec)))) + 0xd9)))) == '\0')) {
     *message = 0;
     return 0;
   }

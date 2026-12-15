@@ -21,18 +21,18 @@ uint32_t Lightmap_UploadObject(int32_t object)
   int32_t intValue2;
   int32_t intValue3;
 
-  intValue1 = *(int32_t *)(object + 0xdc);
-  if (*(int32_t *)(intValue1 + 0x20) == 0) {
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((object + 0xdc))));
+  if (*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))) == 0) {
     intValue2 = 0;
-    if (0 < *(int16_t *)(*(int32_t *)(object + 0x6c) + 0x3c)) {
+    if (0 < *((int16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 0x6c)))) + 0x3c))))) {
       intValue3 = intValue1;
       do {
         Lightmap_UploadRef(intValue3);
         intValue2 = intValue2 + 1;
         intValue3 = intValue3 + 0x24;
-      } while (intValue2 < *(int16_t *)(*(int32_t *)(object + 0x6c) + 0x3c));
+      } while (intValue2 < *((int16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 0x6c)))) + 0x3c)))));
     }
-    *(uint32_t *)(intValue1 + 0x20) = 1;
+    *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))) = 1;
   }
   return 0;
 }

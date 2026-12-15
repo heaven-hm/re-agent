@@ -19,7 +19,7 @@ uint32_t GraphNode_ParamsChanged(int32_t num)
 {
   uint32_t node;
 
-  node = Graph_GetNode(*(uint32_t *)(num + 0x14),*(uint32_t *)(num + 0x38));
+  node = Graph_GetNode(*((uint32_t *)igi_ptr((uintptr_t)((num + 0x14)))),*((uint32_t *)igi_ptr((uintptr_t)((num + 0x38)))));
   Task_Nothing(num,node);
   return 0;
 }

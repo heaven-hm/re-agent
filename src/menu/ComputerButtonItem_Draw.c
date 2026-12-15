@@ -19,23 +19,23 @@ uint32_t ComputerButtonItem_Draw(int32_t item)
 {
   uint32_t uintValue1;
 
-  if (*(char *)(item + 0x4e) != '\0') {
-    if (*(char *)(item + 0x80) != '\0') {
-      uintValue1 = *(uint32_t *)(item + 0x90);
+  if (*((char *)igi_ptr((uintptr_t)((item + 0x4e)))) != '\0') {
+    if (*((char *)igi_ptr((uintptr_t)((item + 0x80)))) != '\0') {
+      uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((item + 0x90))));
       goto label_0046b5f0;
     }
-    if (*(char *)(item + 0x4e) != '\0') {
-      uintValue1 = *(uint32_t *)(item + 0x8c);
+    if (*((char *)igi_ptr((uintptr_t)((item + 0x4e)))) != '\0') {
+      uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((item + 0x8c))));
       goto label_0046b5f0;
     }
   }
-  uintValue1 = *(uint32_t *)(item + 0x88);
+  uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((item + 0x88))));
 label_0046b5f0:
-  QVertex_DrawFrame(uintValue1,*(uint32_t *)(item + 0x78),*(uint32_t *)(item + 0x7c),0x43000000
+  QVertex_DrawFrame(uintValue1,*((uint32_t *)igi_ptr((uintptr_t)((item + 0x78)))),*((uint32_t *)igi_ptr((uintptr_t)((item + 0x7c)))),0x43000000
                     ,0x43000000,0x43000000,0x3f800000,0x44029eb8,0,0x400c0000,0xffffffff);
-  if (*(int32_t *)(item + 0x84) != 0) {
-    *(uint32_t *)(*(int32_t *)(item + 0x84) + 0x20) = 0xffffffff;
-    Text_DrawAlt(*(uint32_t *)(item + 0x84));
+  if (*((int32_t *)igi_ptr((uintptr_t)((item + 0x84)))) != 0) {
+    *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((item + 0x84)))) + 0x20)))) = 0xffffffff;
+    Text_DrawAlt(*((uint32_t *)igi_ptr((uintptr_t)((item + 0x84)))));
   }
   return 0;
 }

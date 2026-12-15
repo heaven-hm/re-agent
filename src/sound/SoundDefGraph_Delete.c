@@ -17,7 +17,7 @@
 
 uint32_t SoundDefGraph_Delete(int32_t text)
 {
-  if (*(char *)(text + 0xd4) == '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((text + 0xd4)))) == '\0') {
     Sound_RemoveTask(text);
   }
   return 0;

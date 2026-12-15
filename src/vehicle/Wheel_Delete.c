@@ -20,12 +20,12 @@ uint32_t Wheel_Delete(int32_t weight)
   int32_t intValue1;
   int16_t type;
 
-  intValue1 = *(int32_t *)(weight + 0x130);
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((weight + 0x130))));
   type = Car_GetType();
-  if (*(int16_t *)(intValue1 + 0x1c) == type) {
-    *(int32_t *)(intValue1 + 0x750) = *(int32_t *)(intValue1 + 0x750) + -1;
-    *(uint8_t *)(intValue1 + 0x75c + *(int32_t *)(weight + 0x148) * 0x1c) = 0;
+  if (*((int16_t *)igi_ptr((uintptr_t)((intValue1 + 0x1c)))) == type) {
+    *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x750)))) = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x750)))) + -1;
+    *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0x75c + *((int32_t *)igi_ptr((uintptr_t)((weight + 0x148)))) * 0x1c)))) = 0;
   }
-  DynCube_Remove(*(uint32_t *)(weight + 0x68),weight);
+  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((weight + 0x68)))),weight);
   return 0;
 }

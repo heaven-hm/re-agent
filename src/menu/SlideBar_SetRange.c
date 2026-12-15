@@ -17,12 +17,12 @@
 
 uint32_t SlideBar_SetRange(int32_t slideBar, uint32_t coordX, uint32_t coordY, uint32_t weight, int32_t handle, uint32_t steps)
 {
-  *(uint32_t *)(slideBar + 0x20) = coordX;
-  *(uint32_t *)(slideBar + 0x24) = coordY;
-  *(int32_t *)(slideBar + 0x2c) = handle;
-  *(int32_t *)(slideBar + 0xac) =
-       ((handle - *(int32_t *)(*(int32_t *)(slideBar + 0x9c) + 0x2c)) -
-       *(int32_t *)(*(int32_t *)(slideBar + 0x98) + 0x2c)) + -6;
-  *(uint32_t *)(slideBar + 0x248) = steps;
+  *((uint32_t *)igi_ptr((uintptr_t)((slideBar + 0x20)))) = coordX;
+  *((uint32_t *)igi_ptr((uintptr_t)((slideBar + 0x24)))) = coordY;
+  *((int32_t *)igi_ptr((uintptr_t)((slideBar + 0x2c)))) = handle;
+  *((int32_t *)igi_ptr((uintptr_t)((slideBar + 0xac)))) =
+       ((handle - *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((slideBar + 0x9c)))) + 0x2c))))) -
+       *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((slideBar + 0x98)))) + 0x2c))))) + -6;
+  *((uint32_t *)igi_ptr((uintptr_t)((slideBar + 0x248)))) = steps;
   return 0;
 }

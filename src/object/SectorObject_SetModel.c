@@ -20,9 +20,9 @@ uint32_t SectorObject_SetModel(int32_t sectorObj, uint32_t name)
   int32_t find;
 
   find = VirModel_Find(name);
-  if (*(int32_t *)(sectorObj + 0x6c) != find) {
-    *(int32_t *)(sectorObj + 0x6c) = find;
-    *(uint32_t *)(sectorObj + 0x18c) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0x6c)))) != find) {
+    *((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0x6c)))) = find;
+    *((uint32_t *)igi_ptr((uintptr_t)((sectorObj + 0x18c)))) = 0;
   }
   return 0;
 }

@@ -21,8 +21,8 @@ uint32_t HumanAIConfigItem_UpdateName(int32_t item)
   uint32_t difficultyName;
   uint8_t localVar_100 [256];
 
-  name = AIType_GetName(*(uint32_t *)(item + 0x24));
-  difficultyName = Config_GetDifficultyName(*(uint32_t *)(item + 0x20));
+  name = AIType_GetName(*((uint32_t *)igi_ptr((uintptr_t)((item + 0x24)))));
+  difficultyName = Config_GetDifficultyName(*((uint32_t *)igi_ptr((uintptr_t)((item + 0x20)))));
   Game_DataSymbolLoad(localVar_100,string_s_s_00538400,name,difficultyName);
   Debug_Log(item,localVar_100);
   return 0;

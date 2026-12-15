@@ -18,9 +18,9 @@
 uint32_t Afterburner_DrawPrim(int32_t param)
 {
   Debug_Log
-            (*(int32_t *)(param + 0xc),*(uint32_t *)(param + 0x10),
-             *(uint32_t *)(*(int32_t *)(param + 0xc) + 0x48),*(uint32_t *)(param + 0x14),
-             *(uint32_t *)(param + 0x18),*(uint32_t *)(param + 0x20),
-             *(uint32_t *)(param + 0x1c),param + 0x24);
+            (*((int32_t *)igi_ptr((uintptr_t)((param + 0xc)))),*((uint32_t *)igi_ptr((uintptr_t)((param + 0x10)))),
+             *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((param + 0xc)))) + 0x48)))),*((uint32_t *)igi_ptr((uintptr_t)((param + 0x14)))),
+             *((uint32_t *)igi_ptr((uintptr_t)((param + 0x18)))),*((uint32_t *)igi_ptr((uintptr_t)((param + 0x20)))),
+             *((uint32_t *)igi_ptr((uintptr_t)((param + 0x1c)))),param + 0x24);
   return 0;
 }

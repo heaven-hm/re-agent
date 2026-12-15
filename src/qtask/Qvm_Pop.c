@@ -21,17 +21,17 @@ uint32_t Qvm_Pop(int32_t virtualMachine, int32_t * value, int32_t * size, uint32
   int32_t intValue2;
 
   if (type != (uint32_t *)0x0) {
-    *type = *(uint32_t *)(*(int32_t *)(virtualMachine + 0x28) + *(int32_t *)(virtualMachine + 0x1c) * 4);
+    *type = *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x28)))) + *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x1c)))) * 4))));
   }
-  intValue2 = *(int32_t *)(*(int32_t *)(virtualMachine + 0x28) + *(int32_t *)(virtualMachine + 0x1c) * 4);
+  intValue2 = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x28)))) + *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x1c)))) * 4))));
   if (((intValue2 == 1) || (intValue2 == 2)) || (intValue2 == 5)) {
 label_004bcd14:
     if (value != (int32_t *)0x0) {
-      *value = *(int32_t *)(*(int32_t *)(virtualMachine + 0x24) + *(int32_t *)(virtualMachine + 0x18) * 4);
+      *value = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x24)))) + *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x18)))) * 4))));
     }
     intValue1 = 4;
-    *(int32_t *)(virtualMachine + 0x1c) = *(int32_t *)(virtualMachine + 0x1c) + 1;
-    intValue2 = *(int32_t *)(virtualMachine + 0x18) + 1;
+    *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x1c)))) = *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x1c)))) + 1;
+    intValue2 = *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x18)))) + 1;
   }
   else {
     if ((intValue2 != 3) && (intValue2 != 4)) {
@@ -44,14 +44,14 @@ label_004bcd14:
       }
     }
     if (value != (int32_t *)0x0) {
-      *value = *(int32_t *)(virtualMachine + 0x24) + 4 + *(int32_t *)(virtualMachine + 0x18) * 4;
+      *value = *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x24)))) + 4 + *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x18)))) * 4;
     }
-    intValue2 = *(int32_t *)(virtualMachine + 0x18);
-    intValue1 = *(int32_t *)(*(int32_t *)(virtualMachine + 0x24) + intValue2 * 4) + 1;
-    *(int32_t *)(virtualMachine + 0x1c) = *(int32_t *)(virtualMachine + 0x1c) + 1;
-    intValue2 = intValue2 + 1 + *(int32_t *)(*(int32_t *)(virtualMachine + 0x24) + intValue2 * 4);
+    intValue2 = *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x18))));
+    intValue1 = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x24)))) + intValue2 * 4)))) + 1;
+    *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x1c)))) = *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x1c)))) + 1;
+    intValue2 = intValue2 + 1 + *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x24)))) + intValue2 * 4))));
   }
-  *(int32_t *)(virtualMachine + 0x18) = intValue2;
+  *((int32_t *)igi_ptr((uintptr_t)((virtualMachine + 0x18)))) = intValue2;
   if (size != (int32_t *)0x0) {
     *size = intValue1;
   }

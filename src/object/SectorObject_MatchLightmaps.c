@@ -21,6 +21,6 @@ uint32_t SectorObject_MatchLightmaps(int32_t sectorObj, int32_t * arg)
     arg[1] = 0;
     return 0;
   }
-  arg[1] = (uint32_t)(*(int32_t *)(*arg + 4) == *(int32_t *)(sectorObj + 0x6c));
+  arg[1] = (uint32_t)(*((int32_t *)igi_ptr((uintptr_t)((*arg + 4)))) == *((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0x6c)))));
   return 0;
 }

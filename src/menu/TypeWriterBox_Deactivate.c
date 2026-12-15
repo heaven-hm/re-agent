@@ -17,8 +17,8 @@
 
 uint32_t TypeWriterBox_Deactivate(int32_t typewriter)
 {
-  if (*(int32_t *)(typewriter + 0x54) != 0) {
-    *(uint32_t *)(typewriter + 0x54) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((typewriter + 0x54)))) != 0) {
+    *((uint32_t *)igi_ptr((uintptr_t)((typewriter + 0x54)))) = 0;
   }
   return 0;
 }

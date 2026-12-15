@@ -24,6 +24,6 @@ uint32_t Asm_NextToken(int32_t lex, uint32_t token)
     if (intValue1 == 0) {
       return 0;
     }
-  } while (*(int32_t *)(lex + 0x2c4) == 1);
+  } while (*((int32_t *)igi_ptr((uintptr_t)((lex + 0x2c4)))) == 1);
   return 1;
 }

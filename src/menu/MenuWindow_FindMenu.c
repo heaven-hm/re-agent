@@ -20,16 +20,16 @@ uint32_t MenuWindow_FindMenu(int32_t weight, int32_t task)
   int16_t type;
 
   type = MenuManager_GetType();
-  if (*(int16_t *)(task + 0x1c) != type) {
+  if (*((int16_t *)igi_ptr((uintptr_t)((task + 0x1c)))) != type) {
     do {
-      task = *(int32_t *)(task + 0x14);
+      task = *((int32_t *)igi_ptr((uintptr_t)((task + 0x14))));
       if (task == 0) {
-        *(uint32_t *)(weight + 0x44) = 0;
+        *((uint32_t *)igi_ptr((uintptr_t)((weight + 0x44)))) = 0;
         return 0;
       }
       type = MenuManager_GetType();
-    } while (*(int16_t *)(task + 0x1c) != type);
+    } while (*((int16_t *)igi_ptr((uintptr_t)((task + 0x1c)))) != type);
   }
-  *(int32_t *)(weight + 0x44) = task;
+  *((int32_t *)igi_ptr((uintptr_t)((weight + 0x44)))) = task;
   return 0;
 }

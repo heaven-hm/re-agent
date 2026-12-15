@@ -19,14 +19,14 @@ uint32_t MenuManager_SetFocus(int32_t minimap, int32_t index)
 {
   int32_t intValue1;
 
-  if (*(int32_t *)(minimap + 0x38) != 0) {
-    *(uint8_t *)(*(int32_t *)(minimap + 0x38) + 0x4d) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x38)))) != 0) {
+    *((uint8_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x38)))) + 0x4d)))) = 0;
   }
-  *(int32_t *)(minimap + 0xc0) = index;
-  intValue1 = *(int32_t *)(minimap + 0x3c + index * 4);
-  *(int32_t *)(minimap + 0x38) = intValue1;
+  *((int32_t *)igi_ptr((uintptr_t)((minimap + 0xc0)))) = index;
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((minimap + 0x3c + index * 4))));
+  *((int32_t *)igi_ptr((uintptr_t)((minimap + 0x38)))) = intValue1;
   if (intValue1 != 0) {
-    *(uint8_t *)(intValue1 + 0x4d) = 1;
+    *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0x4d)))) = 1;
   }
   return 0;
 }

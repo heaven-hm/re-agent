@@ -17,6 +17,6 @@
 
 uint32_t GenericTBA_DrawIcon(int32_t task, uint32_t * arg)
 {
-  StatusScreen_DrawActionIcon(*arg,*(uint32_t *)(task + 0x254));
+  StatusScreen_DrawActionIcon(*arg,*((uint32_t *)igi_ptr((uintptr_t)((task + 0x254)))));
   return 0;
 }

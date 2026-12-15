@@ -17,8 +17,8 @@
 
 uint32_t Missile_CollFilter(int32_t task, uint8_t * message)
 {
-  if ((((task == *(int32_t *)(message + 4)) || (task == *(int32_t *)(message + 8))) ||
-      (task == *(int32_t *)(message + 0xc))) || (*(int16_t *)(task + 0x1c) == globalData_0053bb8c)) {
+  if ((((task == *((int32_t *)igi_ptr((uintptr_t)((message + 4))))) || (task == *((int32_t *)igi_ptr((uintptr_t)((message + 8)))))) ||
+      (task == *((int32_t *)igi_ptr((uintptr_t)((message + 0xc)))))) || (*((int16_t *)igi_ptr((uintptr_t)((task + 0x1c)))) == globalData_0053bb8c)) {
     *message = 0;
     return 0;
   }

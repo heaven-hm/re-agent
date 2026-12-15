@@ -17,11 +17,11 @@
 
 uint32_t BinocularOverlay_Delete(int32_t overlap)
 {
-  Text_Free(*(uint32_t *)(overlap + 0x20));
-  Text_Free(*(uint32_t *)(overlap + 0x34));
-  Text_Free(*(uint32_t *)(overlap + 0x24));
-  Text_Free(*(uint32_t *)(overlap + 0x28));
-  Text_Free(*(uint32_t *)(overlap + 0x2c));
-  Text_Free(*(uint32_t *)(overlap + 0x30));
+  Text_Free(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x20)))));
+  Text_Free(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x34)))));
+  Text_Free(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x24)))));
+  Text_Free(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x28)))));
+  Text_Free(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x2c)))));
+  Text_Free(*((uint32_t *)igi_ptr((uintptr_t)((overlap + 0x30)))));
   return 0;
 }

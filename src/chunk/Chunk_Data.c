@@ -21,11 +21,11 @@ int32_t Chunk_Data(int32_t count, int32_t parent)
   uint32_t uintValue2;
 
   if ((parent != 0) && (count != 0)) {
-    uintValue1 = *(uint32_t *)(parent + 8);
-    if (((~(uintValue1 - 1) & uintValue1) == uintValue1) && ((uint32_t)(count - parent) < *(uint32_t *)(parent + 4))) {
-      uintValue2 = *(uint32_t *)(count + 8);
+    uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((parent + 8))));
+    if (((~(uintValue1 - 1) & uintValue1) == uintValue1) && ((uint32_t)(count - parent) < *((uint32_t *)igi_ptr((uintptr_t)((parent + 4)))))) {
+      uintValue2 = *((uint32_t *)igi_ptr((uintptr_t)((count + 8))));
       if (((~(uintValue2 - 1) & uintValue2) == uintValue2) && (uintValue2 <= uintValue1)) {
-        if (*(int32_t *)(count + 4) == 0) {
+        if (*((int32_t *)igi_ptr((uintptr_t)((count + 4)))) == 0) {
           return 0;
         }
         return (uintValue2 + 0xf + (count - parent) & ~(uintValue2 - 1)) + parent;

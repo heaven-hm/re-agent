@@ -19,8 +19,8 @@ uint32_t Human_Wake(int32_t human)
 {
   uint32_t uintValue1;
 
-  if (*(char *)(human + 0xd8) != '\0') {
-    *(uint8_t *)(human + 0xd8) = 0;
+  if (*((char *)igi_ptr((uintptr_t)((human + 0xd8)))) != '\0') {
+    *((uint8_t *)igi_ptr((uintptr_t)((human + 0xd8)))) = 0;
     BoneObj_Update(human + 0x78,human + 0x68);
     uintValue1 = Anim_GetId(human + 0x68,0);
     Human_ApplyLook(human,uintValue1);

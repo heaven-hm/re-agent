@@ -17,5 +17,5 @@
 
 uint32_t AIEvent_GetCurrent(void)
 {
-  return -(uint32_t)(*(int32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60)) != 0) & (*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60));
+  return -(uint32_t)(*((int32_t *)igi_ptr((uintptr_t)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60))))) != 0) & (*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60));
 }

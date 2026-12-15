@@ -20,8 +20,8 @@ uint32_t MenuExpr_Eval(int32_t entry)
   uint32_t uintValue1;
 
   uintValue1 = 0;
-  if (*(int32_t *)(entry + 8) != 0) {
-    uintValue1 = Expr_EvalInt(*(int32_t *)(entry + 8));
+  if (*((int32_t *)igi_ptr((uintptr_t)((entry + 8)))) != 0) {
+    uintValue1 = Expr_EvalInt(*((int32_t *)igi_ptr((uintptr_t)((entry + 8)))));
   }
   return uintValue1;
 }

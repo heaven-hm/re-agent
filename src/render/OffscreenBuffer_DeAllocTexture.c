@@ -17,7 +17,7 @@
 
 uint32_t OffscreenBuffer_DeAllocTexture(int32_t task)
 {
-  Mem_Free(*(uint32_t *)(task + 0xc));
-  *(uint32_t *)(task + 0xc) = 0;
+  Mem_Free(*((uint32_t *)igi_ptr((uintptr_t)((task + 0xc)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((task + 0xc)))) = 0;
   return 0;
 }

@@ -17,9 +17,9 @@
 
 uint32_t Scene_Free(int32_t text)
 {
-  Mem_Free(*(uint32_t *)(text + 0x48));
-  *(uint32_t *)(text + 0x48) = 0;
-  Mem_Free(*(uint32_t *)(text + 0x44));
-  *(uint32_t *)(text + 0x44) = 0;
+  Mem_Free(*((uint32_t *)igi_ptr((uintptr_t)((text + 0x48)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x48)))) = 0;
+  Mem_Free(*((uint32_t *)igi_ptr((uintptr_t)((text + 0x44)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x44)))) = 0;
   return 0;
 }

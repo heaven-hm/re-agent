@@ -19,16 +19,16 @@ uint32_t Origo_Create(int32_t object)
 {
   uint32_t find;
 
-  *(uint32_t *)(object + 0xf0) = globalData_00a44344;
-  *(uint32_t *)(object + 0xf8) = 0;
-  *(uint32_t *)(object + 0x100) = 0;
-  *(uint32_t *)(object + 0x108) = 0;
-  *(uint32_t *)(object + 0xfc) = 0;
-  *(uint32_t *)(object + 0x104) = 0;
-  *(uint32_t *)(object + 0x10c) = 0;
-  *(uint32_t *)(object + 0x128) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((object + 0xf0)))) = globalData_00a44344;
+  *((uint32_t *)igi_ptr((uintptr_t)((object + 0xf8)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((object + 0x100)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((object + 0x108)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((object + 0xfc)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((object + 0x104)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((object + 0x10c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((object + 0x128)))) = 0;
   find = VirModel_Find(string_johan_0053c918);
-  RigidDynCubeObj_Init(*(uint32_t *)(object + 0xf0),object,find);
-  DynCube_Add(*(uint32_t *)(object + 0xf0),object,(uint32_t *)(object + 0xf8),0x45800000,1);
+  RigidDynCubeObj_Init(*((uint32_t *)igi_ptr((uintptr_t)((object + 0xf0)))),object,find);
+  DynCube_Add(*((uint32_t *)igi_ptr((uintptr_t)((object + 0xf0)))),object,((uint32_t *)igi_ptr((uintptr_t)((object + 0xf8)))),0x45800000,1);
   return 0;
 }

@@ -17,8 +17,8 @@
 
 uint32_t HumanPlayer_UpdateFenceTimer(int32_t human)
 {
-  if (*(int32_t *)(human + 0xde0) != 0) {
-    *(int32_t *)(human + 0xde0) = *(int32_t *)(human + 0xde0) + -1;
+  if (*((int32_t *)igi_ptr((uintptr_t)((human + 0xde0)))) != 0) {
+    *((int32_t *)igi_ptr((uintptr_t)((human + 0xde0)))) = *((int32_t *)igi_ptr((uintptr_t)((human + 0xde0)))) + -1;
   }
   return 0;
 }

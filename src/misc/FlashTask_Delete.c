@@ -18,6 +18,6 @@
 uint32_t FlashTask_Delete(int32_t task)
 {
   PointLightObj_Delete
-            (*(uint32_t *)(task + 0x24),*(uint32_t *)(task + 0x20));
+            (*((uint32_t *)igi_ptr((uintptr_t)((task + 0x24)))),*((uint32_t *)igi_ptr((uintptr_t)((task + 0x20)))));
   return 0;
 }

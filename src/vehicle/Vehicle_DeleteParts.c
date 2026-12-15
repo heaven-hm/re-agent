@@ -17,9 +17,9 @@
 
 uint32_t Vehicle_DeleteParts(int32_t vector)
 {
-  if (*(int32_t *)(vector + 0xe8) != 0) {
-    Task_Delete(*(int32_t *)(vector + 0xe8));
-    *(uint32_t *)(vector + 0xe8) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((vector + 0xe8)))) != 0) {
+    Task_Delete(*((int32_t *)igi_ptr((uintptr_t)((vector + 0xe8)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((vector + 0xe8)))) = 0;
   }
   return 0;
 }

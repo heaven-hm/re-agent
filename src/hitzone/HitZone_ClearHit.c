@@ -17,8 +17,8 @@
 
 uint32_t HitZone_ClearHit(uint32_t task, int32_t * arg)
 {
-  *(uint32_t *)(*(int32_t *)(*arg + 0x20) + 0x58) = 0;
-  *(uint32_t *)(*(int32_t *)(*arg + 0x20) + 0x50) = 0;
-  *(uint32_t *)(*(int32_t *)(*arg + 0x20) + 0x4c) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*arg + 0x20)))) + 0x58)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*arg + 0x20)))) + 0x50)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*arg + 0x20)))) + 0x4c)))) = 0;
   return 0;
 }

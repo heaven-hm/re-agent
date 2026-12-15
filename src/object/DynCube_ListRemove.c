@@ -17,19 +17,19 @@
 
 uint32_t DynCube_ListRemove(int32_t task, int32_t object, int32_t list)
 {
-  if (*(int32_t *)(object + 0x54) == 0) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((object + 0x54)))) == 0) {
     if (list == -1) {
-      *(uint32_t *)(task + 0xd18) = *(uint32_t *)(object + 0x58);
+      *((uint32_t *)igi_ptr((uintptr_t)((task + 0xd18)))) = *((uint32_t *)igi_ptr((uintptr_t)((object + 0x58))));
     }
     else {
-      *(uint32_t *)(task + 0xd1c + list * 4) = *(uint32_t *)(object + 0x58);
+      *((uint32_t *)igi_ptr((uintptr_t)((task + 0xd1c + list * 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((object + 0x58))));
     }
   }
   else {
-    *(uint32_t *)(*(int32_t *)(object + 0x54) + 0x58) = *(uint32_t *)(object + 0x58);
+    *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 0x54)))) + 0x58)))) = *((uint32_t *)igi_ptr((uintptr_t)((object + 0x58))));
   }
-  if (*(int32_t *)(object + 0x58) != 0) {
-    *(uint32_t *)(*(int32_t *)(object + 0x58) + 0x54) = *(uint32_t *)(object + 0x54);
+  if (*((int32_t *)igi_ptr((uintptr_t)((object + 0x58)))) != 0) {
+    *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 0x58)))) + 0x54)))) = *((uint32_t *)igi_ptr((uintptr_t)((object + 0x54))));
   }
   return 0;
 }

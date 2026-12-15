@@ -17,7 +17,7 @@
 
 uint32_t HumanAttach_Run(int32_t human)
 {
-  if (*(char *)(human + 0x138) == '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((human + 0x138)))) == '\0') {
     Debug_Log(human);
     return 0;
   }

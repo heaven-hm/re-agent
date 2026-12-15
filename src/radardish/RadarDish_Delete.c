@@ -17,12 +17,12 @@
 
 uint32_t RadarDish_Delete(int32_t result)
 {
-  DynCube_Remove(*(uint32_t *)(result + 0x68),result);
-  if (*(int32_t *)(result + 0x174) != 0) {
-    TaskRef_Remove(*(int32_t *)(result + 0x174));
+  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((result + 0x68)))),result);
+  if (*((int32_t *)igi_ptr((uintptr_t)((result + 0x174)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((result + 0x174)))));
   }
-  if (*(int32_t *)(result + 0x178) != 0) {
-    QTaskList_Free(*(int32_t *)(result + 0x178));
+  if (*((int32_t *)igi_ptr((uintptr_t)((result + 0x178)))) != 0) {
+    QTaskList_Free(*((int32_t *)igi_ptr((uintptr_t)((result + 0x178)))));
   }
   return 0;
 }

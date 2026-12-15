@@ -17,6 +17,6 @@
 
 uint32_t Lensflare_Delete(int32_t length)
 {
-  DynCube_ListRemove(*(uint32_t *)(length + 0x68),length,0);
+  DynCube_ListRemove(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68)))),length,0);
   return 0;
 }

@@ -21,6 +21,6 @@ uint32_t Glass_Delete(int32_t group)
 
   taskList3 = Game_GetTaskList3(group);
   QTaskList_Remove(taskList3);
-  DynCube_Remove(*(uint32_t *)(group + 0x68),group);
+  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x68)))),group);
   return 0;
 }

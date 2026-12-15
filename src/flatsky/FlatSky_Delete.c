@@ -17,7 +17,7 @@
 
 uint32_t FlatSky_Delete(int32_t text)
 {
-  SkyDome_Free(*(uint32_t *)(text + 0x84));
-  DynCube_ListRemove(*(uint32_t *)(text + 0x68),text,0xffffffff);
+  SkyDome_Free(*((uint32_t *)igi_ptr((uintptr_t)((text + 0x84)))));
+  DynCube_ListRemove(*((uint32_t *)igi_ptr((uintptr_t)((text + 0x68)))),text,0xffffffff);
   return 0;
 }

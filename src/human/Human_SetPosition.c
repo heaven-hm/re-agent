@@ -19,18 +19,18 @@ uint32_t Human_SetPosition(int32_t human, uint32_t * position)
 {
   uint32_t world;
 
-  world = Game_GetWorld(human,position,*(uint32_t *)(human + 0xa0));
+  world = Game_GetWorld(human,position,*((uint32_t *)igi_ptr((uintptr_t)((human + 0xa0)))));
   DynCube_Move(world);
-  HumanView_UpdatePosition(*(uint32_t *)(human + 0x4ec),human);
-  *(uint32_t *)(human + 2000) = *position;
-  *(uint32_t *)(human + 0x7d4) = position[1];
-  *(uint32_t *)(human + 0x7d8) = position[2];
-  *(uint32_t *)(human + 0x7dc) = position[3];
-  *(uint32_t *)(human + 0x67c) = 0;
-  *(uint32_t *)(human + 0x680) = 0;
-  *(uint32_t *)(human + 0x684) = 0;
-  *(uint32_t *)(human + 0x670) = 0;
-  *(uint32_t *)(human + 0x674) = 0;
-  *(uint32_t *)(human + 0x678) = 0;
+  HumanView_UpdatePosition(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x4ec)))),human);
+  *((uint32_t *)igi_ptr((uintptr_t)((human + 2000)))) = *position;
+  *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7d4)))) = position[1];
+  *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7d8)))) = position[2];
+  *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7dc)))) = position[3];
+  *((uint32_t *)igi_ptr((uintptr_t)((human + 0x67c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((human + 0x680)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((human + 0x684)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((human + 0x670)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((human + 0x674)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((human + 0x678)))) = 0;
   return 0;
 }

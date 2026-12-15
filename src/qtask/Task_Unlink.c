@@ -17,7 +17,7 @@
 
 uint32_t Task_Unlink(int32_t task)
 {
-  if (*(int32_t *)(task + 0x14) != 0) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((task + 0x14)))) != 0) {
     List_Remove(task);
   }
   return 0;

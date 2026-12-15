@@ -24,10 +24,10 @@ uint32_t StatusMessageScreen_GetFont(uint32_t text, uint32_t index)
   if (message == 0) {
     return 0;
   }
-  if (*(char *)(message + 0x1c6) == '\0') {
-    font = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font1_fnt_0053b574);
+  if (*((char *)igi_ptr((uintptr_t)((message + 0x1c6)))) == '\0') {
+    font = MenuManager_FindFont(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x120)))),string_font1_fnt_0053b574);
     return font;
   }
-  font = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font4_fnt_0053b550);
+  font = MenuManager_FindFont(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x120)))),string_font4_fnt_0053b550);
   return font;
 }

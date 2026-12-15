@@ -21,6 +21,6 @@ uint32_t Ladder_Delete(int32_t length)
 
   taskList0 = Game_GetTaskList0(length);
   QTaskList_Remove(taskList0);
-  DynCube_Remove(*(uint32_t *)(length + 0x68),length);
+  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68)))),length);
   return 0;
 }

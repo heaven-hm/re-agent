@@ -60,11 +60,11 @@ records arguments, and compares them against the reconstructed signature would t
 
 ## 7. Portable runtime and native C11
 
-`build/igi-decomp` compiles all 5,724 `src/` C11 files (`igi_src_active` + `igi_src_catalog`), maps all 5,135 `src/globals.h` symbols onto 4 GiB-aligned `g_mem` loaded from the user's own US retail `IGI.EXE`, bridges the `src/win32.h` import boundary to `igi-recomp`'s SDL2 and OpenGL shims (`runtime/src/src_win32_bridge.c`, zero `<windows.h>`), and runs 552 ABI-verified `src/` functions directly (`IGI_SRC_NATIVE=1`).
+`build/igi-decomp` compiles all 5,724 `src/` C11 files (`igi_src_active` + `igi_src_catalog`), maps all 5,135 `src/globals.h` symbols onto 4 GiB-aligned `g_mem` loaded from the user's own US retail `IGI.EXE`, bridges the `src/win32.h` import boundary to `igi-recomp`'s SDL2 and OpenGL shims (`runtime/src/src_win32_bridge.c`, zero `<windows.h>`), and runs 1,360 ABI-verified `src/` functions directly (`IGI_SRC_NATIVE=1`).
 
 What remains for full `src/` coverage:
 
-1. **Promote the remaining `igi_src_catalog` functions into `igi_src_active`.** Handle x87 floating-point ABI, `__thiscall`/`__fastcall` register arguments, and untyped `&globalData_` stride expressions so the remaining 5,172 functions can run natively in `build/igi-decomp`.
+1. **Promote the remaining `igi_src_catalog` functions into `igi_src_active`.** Handle x87 floating-point ABI, `__thiscall`/`__fastcall` register arguments, and untyped `&globalData_` stride expressions so the remaining 4,364 functions can run natively in `build/igi-decomp`.
 2. **Recover full struct types for object layouts.** Replace byte-offset pointer arithmetic in `src/` with typed US-verified structs so pointer-width handling requires no `igi_ptr(...)` casts.
 3. **Differential verification.** Run per-function comparisons (`IGI_SRC_NATIVE=-ADDR` / `LO-HI`) across full missions.
 

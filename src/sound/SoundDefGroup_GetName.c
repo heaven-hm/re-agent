@@ -17,8 +17,8 @@
 
 uint32_t SoundDefGroup_GetName(int32_t group, uint32_t * out)
 {
-  if (*(char *)(group + 0x22) != '\0') {
-    *out = (char *)(group + 0x22);
+  if (*((char *)igi_ptr((uintptr_t)((group + 0x22)))) != '\0') {
+    *out = ((char *)igi_ptr((uintptr_t)((group + 0x22))));
   }
   return 0;
 }

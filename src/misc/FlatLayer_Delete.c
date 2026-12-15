@@ -17,9 +17,9 @@
 
 uint32_t FlatLayer_Delete(int32_t length)
 {
-  if (*(int32_t *)(length + 0x44) != 0) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((length + 0x44)))) != 0) {
     Texture_Free(length + 0x20);
-    *(uint32_t *)(length + 0x44) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)((length + 0x44)))) = 0;
   }
   return 0;
 }

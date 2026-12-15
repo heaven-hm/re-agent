@@ -19,10 +19,10 @@ uint32_t GunHolder_Destroy(int32_t task)
 {
   VarString_Free(task + 0x25f4);
   VarString_Free(task + 0x2644);
-  if (*(int32_t *)(task + 0xe8) != 0) {
-    Task_Delete(*(int32_t *)(task + 0xe8));
+  if (*((int32_t *)igi_ptr((uintptr_t)((task + 0xe8)))) != 0) {
+    Task_Delete(*((int32_t *)igi_ptr((uintptr_t)((task + 0xe8)))));
   }
-  DynCube_Remove(*(uint32_t *)(task + 0x68),task);
+  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x68)))),task);
   AIDetection_RemoveRefs(task + 0x168);
   return 0;
 }

@@ -23,7 +23,7 @@ uint32_t GraphStream_ReadBlob(int32_t text, uint32_t out, uint32_t size)
   intValue1 = text;
   GraphStream_ReadByte(text,&text);
   GraphStream_ReadInt(intValue1,localVar_4);
-  File_Flush(*(uint32_t *)(intValue1 + 4));
-  File_Read(*(uint32_t *)(intValue1 + 4),out,size);
+  File_Flush(*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 4)))));
+  File_Read(*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 4)))),out,size);
   return 1;
 }

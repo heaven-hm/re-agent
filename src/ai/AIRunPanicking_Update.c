@@ -20,15 +20,15 @@ uint32_t AIRunPanicking_Update(int32_t aiState, int32_t valueA)
   int32_t intValue1;
   char charValue2;
 
-  intValue1 = *(int32_t *)(valueA + 0x28);
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((valueA + 0x28))));
   Debug_Log(aiState,0xffffffff,string_Run_panicking_00541b94);
-  if (*(int32_t *)(intValue1 + 0x28) != -1) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x28)))) != -1) {
     HumanAI_SetChannel(aiState,5,0x3f800000);
-    charValue2 = HumanAI_RunTo(aiState,*(uint32_t *)(intValue1 + 0x28),aiState + 0x3eb0,0);
+    charValue2 = HumanAI_RunTo(aiState,*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x28)))),aiState + 0x3eb0,0);
     if (charValue2 == '\0') {
       return 0;
     }
-    *(uint32_t *)(aiState + 0x3de8) = 0xffffffff;
+    *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3de8)))) = 0xffffffff;
   }
   HumanAI_EndAction(aiState,valueA);
   return 0;

@@ -17,8 +17,8 @@
 
 uint32_t TypeWriterBox_Activate(int32_t typewriter)
 {
-  if (*(int32_t *)(typewriter + 0x54) == 0) {
-    *(uint32_t *)(typewriter + 0x54) = 1;
+  if (*((int32_t *)igi_ptr((uintptr_t)((typewriter + 0x54)))) == 0) {
+    *((uint32_t *)igi_ptr((uintptr_t)((typewriter + 0x54)))) = 1;
   }
   return 0;
 }

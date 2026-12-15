@@ -20,31 +20,31 @@ uint32_t Lensflare_Changed(int32_t length)
   int16_t type;
   int32_t byId;
 
-  if (*(int32_t *)(length + 0x84) == -1) {
-    byId = *(int32_t *)(length + 0x14);
+  if (*((int32_t *)igi_ptr((uintptr_t)((length + 0x84)))) == -1) {
+    byId = *((int32_t *)igi_ptr((uintptr_t)((length + 0x14))));
     if (byId != 0) {
       type = Dirlight_GetType();
-      if (*(int16_t *)(byId + 0x1c) == type) {
-        *(uint32_t *)(length + 0x6c) = *(uint32_t *)(byId + 0x24);
-        *(uint32_t *)(length + 0x70) = *(uint32_t *)(byId + 0x28);
-        *(uint32_t *)(length + 0x74) = *(uint32_t *)(byId + 0x2c);
-        *(uint32_t *)(length + 0x78) = *(uint32_t *)(byId + 0x30);
-        *(uint32_t *)(length + 0x7c) = *(uint32_t *)(byId + 0x34);
-        *(uint32_t *)(length + 0x80) = *(uint32_t *)(byId + 0x38);
+      if (*((int16_t *)igi_ptr((uintptr_t)((byId + 0x1c)))) == type) {
+        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x6c)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x24))));
+        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x70)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x28))));
+        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x74)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x2c))));
+        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x78)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x30))));
+        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x7c)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x34))));
+        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x80)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x38))));
       }
     }
   }
   else {
-    byId = Task_FindById(*(int32_t *)(length + 0x84));
+    byId = Task_FindById(*((int32_t *)igi_ptr((uintptr_t)((length + 0x84)))));
     if (byId != 0) {
       type = Dirlight_GetType();
-      if (*(int16_t *)(byId + 0x1c) == type) {
-        *(uint32_t *)(length + 0x6c) = *(uint32_t *)(byId + 0x24);
-        *(uint32_t *)(length + 0x70) = *(uint32_t *)(byId + 0x28);
-        *(uint32_t *)(length + 0x74) = *(uint32_t *)(byId + 0x2c);
-        *(uint32_t *)(length + 0x78) = *(uint32_t *)(byId + 0x30);
-        *(uint32_t *)(length + 0x7c) = *(uint32_t *)(byId + 0x34);
-        *(uint32_t *)(length + 0x80) = *(uint32_t *)(byId + 0x38);
+      if (*((int16_t *)igi_ptr((uintptr_t)((byId + 0x1c)))) == type) {
+        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x6c)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x24))));
+        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x70)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x28))));
+        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x74)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x2c))));
+        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x78)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x30))));
+        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x7c)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x34))));
+        *((uint32_t *)igi_ptr((uintptr_t)((length + 0x80)))) = *((uint32_t *)igi_ptr((uintptr_t)((byId + 0x38))));
         return 0;
       }
     }

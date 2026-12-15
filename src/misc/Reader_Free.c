@@ -17,7 +17,7 @@
 
 uint32_t Reader_Free(int32_t result)
 {
-  Mem_Free(*(uint32_t *)(result + 4));
-  *(uint32_t *)(result + 4) = 0;
+  Mem_Free(*((uint32_t *)igi_ptr((uintptr_t)((result + 4)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((result + 4)))) = 0;
   return 0;
 }

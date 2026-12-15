@@ -17,6 +17,6 @@
 
 uint32_t Gunx2_Destroy(int32_t task)
 {
-  Task_Delete(*(uint32_t *)(task + 0xe8));
+  Task_Delete(*((uint32_t *)igi_ptr((uintptr_t)((task + 0xe8)))));
   return 0;
 }

@@ -190,6 +190,8 @@ static int check(uint32_t fn, Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, 
             rt_log("check %08X: st phys %u differs", fn, k);
     rt_log("check %08X: call %u %s (%u differences, eax %08X/%08X)", fn, check_calls, n ? "DIFFERENT" : "identical",
            n, (uint32_t)rn, (uint32_t)rr);
+    if (n)
+        src_stats_record_mismatch(fn);
     *ret = rr;
     return 1;
 }

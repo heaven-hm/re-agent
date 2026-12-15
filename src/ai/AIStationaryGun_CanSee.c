@@ -19,10 +19,10 @@ uint32_t AIStationaryGun_CanSee(int32_t group, uint8_t * quat)
 {
   int32_t intValue1;
 
-  intValue1 = *(int32_t *)(quat + 8);
-  if ((((intValue1 == group) || (intValue1 == *(int32_t *)(group + 0x14))) ||
-      (*(int32_t *)(quat + 0xc) == group)) ||
-     ((*(int32_t *)(quat + 0xc) == *(int32_t *)(group + 0x14) || (intValue1 == *(int32_t *)(group + 0x130))))
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((quat + 8))));
+  if ((((intValue1 == group) || (intValue1 == *((int32_t *)igi_ptr((uintptr_t)((group + 0x14)))))) ||
+      (*((int32_t *)igi_ptr((uintptr_t)((quat + 0xc)))) == group)) ||
+     ((*((int32_t *)igi_ptr((uintptr_t)((quat + 0xc)))) == *((int32_t *)igi_ptr((uintptr_t)((group + 0x14)))) || (intValue1 == *((int32_t *)igi_ptr((uintptr_t)((group + 0x130)))))))
      ) {
     *quat = 0;
     return 0;

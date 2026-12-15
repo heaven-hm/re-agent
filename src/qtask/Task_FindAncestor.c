@@ -20,10 +20,10 @@ int32_t Task_FindAncestor(int32_t task, uint32_t type)
   int32_t intValue1;
   char charValue2;
 
-  intValue1 = *(int32_t *)(task + 0x14);
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((task + 0x14))));
   while ((intValue1 != 0 &&
-         (charValue2 = TaskType_IsA(*(uint16_t *)(intValue1 + 0x1c),type), charValue2 == '\0'))) {
-    intValue1 = *(int32_t *)(intValue1 + 0x14);
+         (charValue2 = TaskType_IsA(*((uint16_t *)igi_ptr((uintptr_t)((intValue1 + 0x1c)))),type), charValue2 == '\0'))) {
+    intValue1 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x14))));
   }
   return intValue1;
 }

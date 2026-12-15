@@ -17,8 +17,8 @@
 
 uint32_t Script_GetArgReal(int32_t args, int32_t index)
 {
-  if (*(int32_t *)(args + 4) == 0) {
-    Expr_EvalReal(*(uint32_t *)(*(int32_t *)(args + 8) + index * 4));
+  if (*((int32_t *)igi_ptr((uintptr_t)((args + 4)))) == 0) {
+    Expr_EvalReal(*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((args + 8)))) + index * 4)))));
     return 0;
   }
   Qvm_GetRealArg(args,index);

@@ -17,8 +17,8 @@
 
 uint32_t AmbientArea_Delete(int32_t valueA)
 {
-  if (*(int32_t *)(valueA + 0x1b8) != 0) {
-    TaskRef_Remove(*(int32_t *)(valueA + 0x1b8));
+  if (*((int32_t *)igi_ptr((uintptr_t)((valueA + 0x1b8)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((valueA + 0x1b8)))));
   }
   VarString_Free(valueA + 0x1bc);
   return 0;

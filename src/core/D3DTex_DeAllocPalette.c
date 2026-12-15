@@ -17,7 +17,7 @@
 
 uint32_t D3DTex_DeAllocPalette(int32_t param)
 {
-  Mem_Free(*(uint32_t *)(param + 8));
-  *(uint32_t *)(param + 8) = 0;
+  Mem_Free(*((uint32_t *)igi_ptr((uintptr_t)((param + 8)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((param + 8)))) = 0;
   return 0;
 }

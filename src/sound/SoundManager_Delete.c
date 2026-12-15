@@ -17,8 +17,8 @@
 
 uint32_t SoundManager_Delete(int32_t matrix)
 {
-  if (*(int32_t *)(matrix + 0x40) != 0) {
-    TaskRef_Remove(*(int32_t *)(matrix + 0x40));
+  if (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x40)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x40)))));
   }
   return 0;
 }

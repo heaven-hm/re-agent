@@ -22,17 +22,17 @@ uint32_t TexSet_Free(int32_t set)
 
   intValue2 = 0;
   intValue1 = set + 0xc;
-  if (*(int32_t *)(set + 8) != 0) {
-    Palette_Free(*(int32_t *)(set + 8));
-    Mem_Free(*(uint32_t *)(set + 8));
-    *(uint32_t *)(set + 8) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((set + 8)))) != 0) {
+    Palette_Free(*((int32_t *)igi_ptr((uintptr_t)((set + 8)))));
+    Mem_Free(*((uint32_t *)igi_ptr((uintptr_t)((set + 8)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((set + 8)))) = 0;
   }
-  if (0 < *(int32_t *)(set + 4)) {
+  if (0 < *((int32_t *)igi_ptr((uintptr_t)((set + 4))))) {
     do {
       Texture_Free(intValue1);
       intValue2 = intValue2 + 1;
       intValue1 = intValue1 + 0x24;
-    } while (intValue2 < *(int32_t *)(set + 4));
+    } while (intValue2 < *((int32_t *)igi_ptr((uintptr_t)((set + 4)))));
   }
   Mem_Free(set);
   return 0;

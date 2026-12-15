@@ -26,7 +26,7 @@ uint32_t TextWin_NewLine(int32_t * weight, int32_t num)
       intValue2 = intValue1 + 1;
       weight[6] = 0;
       weight[7] = intValue2;
-      if (*(int16_t *)(*weight + 6) <= intValue2) {
+      if (*((int16_t *)igi_ptr((uintptr_t)((*weight + 6)))) <= intValue2) {
         weight[7] = intValue1;
         TextWin_Scroll(weight);
       }

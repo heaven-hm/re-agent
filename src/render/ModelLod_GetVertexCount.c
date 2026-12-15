@@ -17,5 +17,5 @@
 
 int32_t ModelLod_GetVertexCount(int32_t length)
 {
-  return (int32_t)*(int16_t *)(*(int32_t *)(*(int32_t *)(length + 0xc) + 0xc) + 0x7c);
+  return (int32_t)*((int16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0xc)))) + 0xc)))) + 0x7c))));
 }

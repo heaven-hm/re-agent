@@ -19,11 +19,11 @@ int32_t Chunk_FirstChild(int32_t count)
 {
   uint32_t uintValue1;
 
-  if ((count != 0) && (*(uint32_t *)(count + 4) != 0)) {
-    uintValue1 = *(uint32_t *)(count + 8);
+  if ((count != 0) && (*((uint32_t *)igi_ptr((uintptr_t)((count + 4)))) != 0)) {
+    uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((count + 8))));
     if ((~(uintValue1 - 1) & uintValue1) == uintValue1) {
       uintValue1 = uintValue1 + 0x13 & ~(uintValue1 - 1);
-      if (uintValue1 < *(uint32_t *)(count + 4)) {
+      if (uintValue1 < *((uint32_t *)igi_ptr((uintptr_t)((count + 4))))) {
         return uintValue1 + count;
       }
     }

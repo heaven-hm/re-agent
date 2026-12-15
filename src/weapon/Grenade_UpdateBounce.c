@@ -20,22 +20,22 @@ uint32_t Grenade_UpdateBounce(int32_t group)
   uint32_t dynamic;
   int32_t frames;
 
-  if (*(int32_t *)(group + 0x1b8) == 0) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((group + 0x1b8)))) == 0) {
     frames = Flow_GetFrames();
-    if (10 < frames - *(int32_t *)(group + 0x724)) {
-      *(uint8_t *)(group + 0x728) = 0;
+    if (10 < frames - *((int32_t *)igi_ptr((uintptr_t)((group + 0x724))))) {
+      *((uint8_t *)igi_ptr((uintptr_t)((group + 0x728)))) = 0;
     }
   }
-  else if (*(char *)(group + 0x728) == '\0') {
+  else if (*((char *)igi_ptr((uintptr_t)((group + 0x728)))) == '\0') {
     dynamic = Level_GetDynamic(string_grenade_bnc_1_0054073c);
     frames = Sound_Play(dynamic);
     if (frames != 0) {
       Sound_SetPos(frames,group + 0x20);
     }
     Grenade_MakeNoise(group,0x12,2,0x46a00000);
-    *(uint8_t *)(group + 0x728) = 1;
+    *((uint8_t *)igi_ptr((uintptr_t)((group + 0x728)))) = 1;
     dynamic = Flow_GetFrames();
-    *(uint32_t *)(group + 0x724) = dynamic;
+    *((uint32_t *)igi_ptr((uintptr_t)((group + 0x724)))) = dynamic;
     return 0;
   }
   return 0;

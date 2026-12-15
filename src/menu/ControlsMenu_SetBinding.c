@@ -22,11 +22,11 @@ uint32_t ControlsMenu_SetBinding(int32_t cameraMode, int32_t row, uint32_t key)
   uint32_t string;
 
   intValue2 = cameraMode;
-  intValue1 = *(int32_t *)(cameraMode + 0x154 + row * 4);
-  *(uint32_t *)(cameraMode + 0x254 + row * 4) = key;
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((cameraMode + 0x154 + row * 4))));
+  *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x254 + row * 4)))) = key;
   if (intValue1 != 0) {
     Config_GetKey(key,0,&cameraMode);
-    string = MenuManager_GetString(*(uint32_t *)(intValue2 + 0x44),cameraMode);
+    string = MenuManager_GetString(*((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x44)))),cameraMode);
     Text_SetString(intValue1,string);
   }
   return 0;

@@ -62,6 +62,7 @@ file(GLOB RECOMP_TOOLS "${CMAKE_SOURCE_DIR}/tools/recomp/*.py")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
     ${RECOMP_TOOLS}
     "${CMAKE_SOURCE_DIR}/tools/gen_src_bridge.py"
+    "${CMAKE_SOURCE_DIR}/tools/abi_analysis.py"
     "${CMAKE_SOURCE_DIR}/symbols/symbols.tsv"
     "${IGI_EXE}")
 

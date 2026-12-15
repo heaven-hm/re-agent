@@ -19,7 +19,7 @@ uint32_t AIKickGrenade_End(uint32_t aiState, int32_t valueA)
 {
   int32_t intValue1;
 
-  intValue1 = *(int32_t *)(*(int32_t *)(valueA + 0x28) + 0x28);
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((valueA + 0x28)))) + 0x28))));
   if (intValue1 != 0) {
     TaskRef_Remove(intValue1);
   }

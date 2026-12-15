@@ -17,5 +17,5 @@
 
 int32_t ModelLod_GetTexAnimStateSize(int32_t length)
 {
-  return *(int32_t *)(*(int32_t *)(length + 0xc) + 0x10) << 2;
+  return *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0xc)))) + 0x10)))) << 2;
 }

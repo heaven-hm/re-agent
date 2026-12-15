@@ -22,13 +22,13 @@ uint32_t AddAmmo_Run(int32_t task)
   uint32_t type;
   int32_t find;
 
-  intValue1 = *(int32_t *)(task + 0x14);
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((task + 0x14))));
   type = Human_GetType();
-  charValue2 = TaskType_IsA(*(uint16_t *)(intValue1 + 0x1c),type);
+  charValue2 = TaskType_IsA(*((uint16_t *)igi_ptr((uintptr_t)((intValue1 + 0x1c)))),type);
   if (charValue2 != '\0') {
-    find = AmmoType_Find(*(uint32_t *)(task + 0x20));
+    find = AmmoType_Find(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x20)))));
     if (find != 0) {
-      AmmoList_Add(intValue1 + 0x340,*(uint32_t *)(task + 0x20),(int32_t)*(int16_t *)(task + 0x44));
+      AmmoList_Add(intValue1 + 0x340,*((uint32_t *)igi_ptr((uintptr_t)((task + 0x20)))),(int32_t)*((int16_t *)igi_ptr((uintptr_t)((task + 0x44)))));
     }
   }
   Task_Delete(task);

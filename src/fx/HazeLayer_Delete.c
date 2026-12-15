@@ -17,7 +17,7 @@
 
 uint32_t HazeLayer_Delete(int32_t task)
 {
-  DynCube_Remove(*(uint32_t *)(task + 0x68),task);
+  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x68)))),task);
   Task_Delete(task);
   return 0;
 }

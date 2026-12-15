@@ -17,10 +17,10 @@
 
 uint32_t GunShot_Release(int32_t text, uint32_t value)
 {
-  if (*(int32_t *)(text + 0x94) == 0) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x94)))) == 0) {
     Task_Delete(text);
     return 0;
   }
-  *(uint32_t *)(text + 0x68) = value;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x68)))) = value;
   return 0;
 }

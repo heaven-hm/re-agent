@@ -17,7 +17,7 @@
 
 uint32_t Car_CollFilter(int32_t task, uint8_t * message)
 {
-  if ((*(int32_t *)(message + 8) == task) || (*(int32_t *)(message + 0xc) == task)) {
+  if ((*((int32_t *)igi_ptr((uintptr_t)((message + 8)))) == task) || (*((int32_t *)igi_ptr((uintptr_t)((message + 0xc)))) == task)) {
     *message = 0;
     return 0;
   }

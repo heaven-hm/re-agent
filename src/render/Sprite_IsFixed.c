@@ -17,6 +17,6 @@
 
 uint32_t Sprite_IsFixed(int32_t text)
 {
-  return *(uint32_t *)(*(int32_t *)(text + 8) + 4 + (uint32_t)*(uint16_t *)(text + 0x14) * 0x24) >> 0x10 & 1
+  return *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((text + 8)))) + 4 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((text + 0x14)))) * 0x24)))) >> 0x10 & 1
   ;
 }

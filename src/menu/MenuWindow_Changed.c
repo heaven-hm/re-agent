@@ -17,8 +17,8 @@
 
 uint32_t MenuWindow_Changed(int32_t weight, char * name)
 {
-  if (((name == (char *)0x0) || (*name == '\0')) && (*(int32_t *)(weight + 0x44) != 0)) {
-    MenuManager_RefreshScreen(*(int32_t *)(weight + 0x44));
+  if (((name == (char *)0x0) || (*name == '\0')) && (*((int32_t *)igi_ptr((uintptr_t)((weight + 0x44)))) != 0)) {
+    MenuManager_RefreshScreen(*((int32_t *)igi_ptr((uintptr_t)((weight + 0x44)))));
   }
   return 0;
 }

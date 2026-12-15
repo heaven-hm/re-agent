@@ -21,31 +21,31 @@ uint32_t AICombat_Reposition(int32_t aiState, int32_t valueA)
   char inNode;
   uint32_t node;
 
-  intValue1 = *(int32_t *)(valueA + 0x28);
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((valueA + 0x28))));
   Debug_Log(aiState,0xffffffff,string_Combat_RePosition_0054189c);
-  *(uint32_t *)(aiState + 0x3cdc) = 0x3f800000;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3cdc)))) = 0x3f800000;
   AICombat_Update(aiState,intValue1 + 8);
-  if (*(int32_t *)(aiState + 0x3de4) == 0) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3de4)))) == 0) {
     HumanAI_EndAction(aiState,valueA);
     return 0;
   }
-  if (*(int32_t *)(aiState + 0x3ea0) == 0) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3ea0)))) == 0) {
     node = Task_GetId(aiState);
     Warning_Show(string_HumanAI_d_has_no_nodeoccupatio_00541858,node);
   }
   else {
-    node = Graph_GetNode(*(uint32_t *)(aiState + 0x3b6c),
-                          *(uint32_t *)(*(int32_t *)(aiState + 0x3ea0) + 0xc));
+    node = Graph_GetNode(*((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3b6c)))),
+                          *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3ea0)))) + 0xc)))));
     inNode = Graph_IsInNode(aiState + 0x3eb0,node,0x33333333,0x3fd33333,0);
     if (inNode == '\0') {
       Debug_Log
                 (aiState,0xffffffff,string_Position_not_on_node_d_00541880,
-                 *(uint32_t *)(*(int32_t *)(aiState + 0x3ea0) + 0xc));
+                 *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3ea0)))) + 0xc)))));
     }
-    inNode = HumanAI_RunTo(aiState,*(uint32_t *)(*(int32_t *)(aiState + 0x3ea0) + 0xc),aiState + 0x3eb0
+    inNode = HumanAI_RunTo(aiState,*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3ea0)))) + 0xc)))),aiState + 0x3eb0
                           ,0);
     if (inNode != '\0') {
-      AIAction_SetStep(aiState,valueA,*(uint32_t *)(valueA + 0x1c),0);
+      AIAction_SetStep(aiState,valueA,*((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x1c)))),0);
       return 0;
     }
   }

@@ -19,15 +19,15 @@ uint32_t SCameraLens_Delete(int32_t length)
 {
   uint32_t taskList3;
 
-  if (*(int32_t *)(length + 0x25c4) != 0) {
-    TaskRef_Remove(*(int32_t *)(length + 0x25c4));
-    *(uint32_t *)(length + 0x25c4) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((length + 0x25c4)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((length + 0x25c4)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((length + 0x25c4)))) = 0;
   }
   taskList3 = Game_GetTaskList3(length);
   QTaskList_Remove(taskList3);
   QTaskList_Remove(globalData_0057c18c,length);
   Sector_RemoveObject(length);
-  DynCube_Remove(*(uint32_t *)(length + 0x68),length);
+  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68)))),length);
   AIDetection_RemoveRefs(length + 0x188);
   return 0;
 }

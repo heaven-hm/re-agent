@@ -17,7 +17,7 @@
 
 uint32_t TerrainLightMap_Hide(int32_t lightmap)
 {
-  if (*(int32_t *)(lightmap + 0xe0) != 0) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((lightmap + 0xe0)))) != 0) {
     globalData_00b97d24 = globalData_00b97d24 + -1;
   }
   return 0;

@@ -17,8 +17,8 @@
 
 uint32_t RotatingObject_Stop(int32_t task)
 {
-  if (*(char *)(task + 0x138) != '\0') {
-    *(uint8_t *)(task + 0x1a8) = 1;
+  if (*((char *)igi_ptr((uintptr_t)((task + 0x138)))) != '\0') {
+    *((uint8_t *)igi_ptr((uintptr_t)((task + 0x1a8)))) = 1;
   }
   return 0;
 }

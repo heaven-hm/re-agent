@@ -19,10 +19,10 @@ uint32_t AICombat_End(int32_t aiState)
 {
   char charValue1;
 
-  if (*(int32_t *)(aiState + 0x3aa8) != 0) {
-    AITarget_Remove(*(int32_t *)(aiState + 0x3aa8),aiState,*(uint8_t *)(aiState + 0x3aba));
-    AITarget_SetState(*(uint32_t *)(aiState + 0x3aa8),aiState,0xffffffff);
-    *(uint32_t *)(aiState + 0x3aa8) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3aa8)))) != 0) {
+    AITarget_Remove(*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3aa8)))),aiState,*((uint8_t *)igi_ptr((uintptr_t)((aiState + 0x3aba)))));
+    AITarget_SetState(*((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3aa8)))),aiState,0xffffffff);
+    *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3aa8)))) = 0;
   }
   charValue1 = HumanAI_InPose(aiState,4);
   if (charValue1 != '\0') {

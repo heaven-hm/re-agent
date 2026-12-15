@@ -17,8 +17,8 @@
 
 uint32_t SCameraLens_IsOther(int32_t length, uint8_t * arg)
 {
-  if ((*(int32_t *)(arg + 8) == *(int32_t *)(length + 0x25d0)) ||
-     (*(int32_t *)(arg + 0xc) == *(int32_t *)(length + 0x25d0))) {
+  if ((*((int32_t *)igi_ptr((uintptr_t)((arg + 8)))) == *((int32_t *)igi_ptr((uintptr_t)((length + 0x25d0))))) ||
+     (*((int32_t *)igi_ptr((uintptr_t)((arg + 0xc)))) == *((int32_t *)igi_ptr((uintptr_t)((length + 0x25d0)))))) {
     *arg = 0;
     return 0;
   }

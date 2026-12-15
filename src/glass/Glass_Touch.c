@@ -18,11 +18,11 @@
 uint32_t Glass_Touch(int32_t group, int32_t * arg)
 {
   arg[2] = 1;
-  if (*(char *)(group + 0x144) == '\0') {
-    *(uint32_t *)(group + 0x13c) = *(uint32_t *)(group + 0x140);
-    *(uint8_t *)(group + 0x144) = 1;
+  if (*((char *)igi_ptr((uintptr_t)((group + 0x144)))) == '\0') {
+    *((uint32_t *)igi_ptr((uintptr_t)((group + 0x13c)))) = *((uint32_t *)igi_ptr((uintptr_t)((group + 0x140))));
+    *((uint8_t *)igi_ptr((uintptr_t)((group + 0x144)))) = 1;
     GlassShatter_SpawnFrom
-              (*(uint32_t *)(group + 0x6c),group + 0x70,group + 0x20,*arg + 0x20,
+              (*((uint32_t *)igi_ptr((uintptr_t)((group + 0x6c)))),group + 0x70,group + 0x20,*arg + 0x20,
                0x46400000,0x434ccccd);
   }
   return 0;

@@ -21,12 +21,12 @@ uint32_t ComputerObjectives_OnSelect(int32_t valueB, int32_t * itemId)
   uint32_t byId;
   int32_t get;
 
-  if (*(int32_t *)(valueB + 0x38) == *itemId) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((valueB + 0x38)))) == *itemId) {
     buttons = ComputerMenu_GetButtons();
-    *(uint8_t *)(valueB + 0x81) = *(uint8_t *)(valueB + 0x80);
-    *(uint8_t *)(valueB + 0x80) = buttons & 0x10;
+    *((uint8_t *)igi_ptr((uintptr_t)((valueB + 0x81)))) = *((uint8_t *)igi_ptr((uintptr_t)((valueB + 0x80))));
+    *((uint8_t *)igi_ptr((uintptr_t)((valueB + 0x80)))) = buttons & 0x10;
     if ((buttons & 0x10) != 0) {
-      switch(igi_float_bits(*(uint32_t *)(valueB + 0x38))) {
+      switch(igi_float_bits(*((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x38)))))) {
       case 1077936128u:
         byId = 0;
         break;
@@ -49,8 +49,8 @@ uint32_t ComputerObjectives_OnSelect(int32_t valueB, int32_t * itemId)
         goto switchTable_00469098_default;
       }
       get = ComputerObjective_Get(byId);
-      if (*(int32_t *)(get + 0x20) != -1) {
-        byId = Task_FindById(*(int32_t *)(get + 0x20));
+      if (*((int32_t *)igi_ptr((uintptr_t)((get + 0x20)))) != -1) {
+        byId = Task_FindById(*((int32_t *)igi_ptr((uintptr_t)((get + 0x20)))));
         ComputerMap_SetStartTask(byId);
         ComputerMenu_SetScreen(1);
       }

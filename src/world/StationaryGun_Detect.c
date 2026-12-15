@@ -17,9 +17,9 @@
 
 uint32_t StationaryGun_Detect(int32_t object, uint8_t * matrix)
 {
-  if ((((*(int32_t *)(matrix + 8) == object) || (*(int32_t *)(matrix + 8) == *(int32_t *)(object + 0x208)))
-      || (*(int32_t *)(matrix + 0xc) == object)) ||
-     (*(int32_t *)(matrix + 0xc) == *(int32_t *)(object + 0x208))) {
+  if ((((*((int32_t *)igi_ptr((uintptr_t)((matrix + 8)))) == object) || (*((int32_t *)igi_ptr((uintptr_t)((matrix + 8)))) == *((int32_t *)igi_ptr((uintptr_t)((object + 0x208))))))
+      || (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0xc)))) == object)) ||
+     (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0xc)))) == *((int32_t *)igi_ptr((uintptr_t)((object + 0x208)))))) {
     *matrix = 0;
     return 0;
   }
