@@ -19,16 +19,6 @@ void Cabinet_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_138 [240];
   uint8_t localValue_48 [24];
   uint8_t localValue_30 [4];

@@ -91,7 +91,7 @@ Every file keeps this shape:
 
 - [ ] `python3 tools/verify_sources.py` passes.
 - [ ] Every new or changed name lists its evidence in the pull request.
-- [ ] The affected entries in `symbols/names.tsv` and `symbols/symbols.tsv` are updated.
+- [ ] The affected entries in `symbols/symbols.tsv` are updated.
 - [ ] No file outside the affected module was reformatted.
 
 ## Licence

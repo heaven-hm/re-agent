@@ -19,7 +19,6 @@ void WeaponConfig_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_82c [32];
   uint8_t localValue_80c [4];
   uint8_t localValue_808 [4];

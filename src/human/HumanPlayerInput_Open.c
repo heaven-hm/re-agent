@@ -19,8 +19,6 @@ void HumanPlayerInput_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_1e4 [128];
   uint8_t localValue_164;
   uint8_t localValue_163;

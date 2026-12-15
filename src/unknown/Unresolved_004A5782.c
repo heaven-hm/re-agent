@@ -19,20 +19,11 @@ uint32_t Unresolved_004A5782(int32_t parameter1,uint32_t parameter2,uint32_t par
 {
   uint32_t inputRegister;
   uint32_t unsignedValue1;
-  char extraOutputRegister;
-  uint32_t extraOutputRegister;
-  int32_t extraOutputRegister;
   int32_t integerValue2;
-  int32_t extraOutputRegister;
   bool byteValue3;
-  int16_t inputRegister;
   long double extraOutputRegister;
   long double floatValue4;
-  long double extraOutputRegister;
-  long double extraOutputRegister;
-  long double extraOutputRegister;
   long double floatValue5;
-  unkbyte10 inputRegister;
   uint8_t localValue_78 [20];
   uint32_t stackUnsignedValue_64;
   uint8_t stackArray_e [10];
@@ -84,7 +75,7 @@ label_004a582c:
         igi_subpiece32((const void *)&(stackArray_e), 6) = 0x4a57d6;
         unsignedValue1 = Unresolved_004A9CA0();
         if (globalData_00936058 == 0) {
-          unsignedValue1 = unknownFunction_004a9d89();
+          unsignedValue1 = Unresolved_004A9D89();
           return unsignedValue1;
         }
         return unsignedValue1;

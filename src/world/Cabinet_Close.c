@@ -18,7 +18,6 @@
 void Cabinet_Close(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   QTaskList_Free(globalData_0057c1a8);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c1a4) & 0xFFFFULL))));

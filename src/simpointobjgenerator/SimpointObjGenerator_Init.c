@@ -19,8 +19,6 @@ void SimpointObjGenerator_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_158 [32];
   uint8_t localValue_138 [80];
   uint8_t localValue_e8 [132];

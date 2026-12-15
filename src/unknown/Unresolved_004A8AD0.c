@@ -19,7 +19,6 @@ void Unresolved_004A8AD0(void)
 {
   long double floatValue1;
   uint8_t byteValue2;
-  int32_t inputRegister;
   uint16_t unsignedValue3;
   int32_t unaffectedRegister;
   long double inputRegister;

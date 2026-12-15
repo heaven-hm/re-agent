@@ -2,7 +2,7 @@
  * Project I.G.I. (2000) - unknown module declarations.
  *
  * Generated from the retail executable; see src/natives.h for the
- * complete declaration list and symbols/names.tsv for addresses.
+ * complete declaration list and symbols/symbols.tsv for addresses.
  */
 #ifndef IGI_UNKNOWN_UNKNOWN_H
 #define IGI_UNKNOWN_UNKNOWN_H
@@ -217,6 +217,7 @@ void Unresolved_004A9CB5(void);
 uint32_t Unresolved_004A9CCC(void);
 uint32_t Unresolved_004A9CE5(void);
 uint32_t Unresolved_004A9D28(uint32_t parameter1,uint32_t parameter2);
+void Unresolved_004A9D89(void);
 uint32_t Unresolved_004A9E2C(int32_t parameter1,int32_t parameter2,double parameter3,double *parameter4);
 uint32_t Unresolved_004A9F5C(double parameter1);
 uint32_t Unresolved_004A9FC1(uint32_t parameter1);

@@ -2,7 +2,7 @@
  * Project I.G.I. (2000) - misc module declarations.
  *
  * Generated from the retail executable; see src/natives.h for the
- * complete declaration list and symbols/names.tsv for addresses.
+ * complete declaration list and symbols/symbols.tsv for addresses.
  */
 #ifndef IGI_MISC_MISC_H
 #define IGI_MISC_MISC_H
@@ -344,6 +344,7 @@ void WideScreenFilter_New (uint32_t parameter1,uint32_t parameter2,uint32_t para
 void Wildcard_Find(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6);
 void Wildcard_ToRegex(uint8_t *parameter1,char *parameter2);
 int64_t __allshl(void);
+void __math_exit(void);
 void _fsopen(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3);
 int32_t _output(uint32_t parameter1,uint8_t *parameter2,uint32_t *parameter3);
 

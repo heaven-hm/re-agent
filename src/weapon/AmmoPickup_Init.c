@@ -19,11 +19,6 @@ void AmmoPickup_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_138 [112];
   uint8_t localValue_c8 [128];
   uint8_t localValue_48 [32];

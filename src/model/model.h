@@ -2,7 +2,7 @@
  * Project I.G.I. (2000) - model module declarations.
  *
  * Generated from the retail executable; see src/natives.h for the
- * complete declaration list and symbols/names.tsv for addresses.
+ * complete declaration list and symbols/symbols.tsv for addresses.
  */
 #ifndef IGI_MODEL_MODEL_H
 #define IGI_MODEL_MODEL_H

@@ -19,11 +19,6 @@ void TypeWriterBox_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_88 [40];
   uint8_t localValue_60 [4];
   uint8_t localValue_5c [92];

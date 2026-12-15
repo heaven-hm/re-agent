@@ -21,8 +21,6 @@ void LightmapInfo_Init(void)
   uint16_t extraOutputRegister;
   int32_t integerValue2;
   int32_t integerValue3;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t *unsignedPointer4;
   int32_t localValue_fc;
   uint32_t localValue_f8;

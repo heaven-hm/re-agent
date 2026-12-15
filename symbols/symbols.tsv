@@ -3304,6 +3304,8 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 004A9CCC	Unresolved_004A9CCC	void __convention("regparm")(int32_t arg1, long double arg2 @ st0) __pure	unknown	PASS	5/6	none		Camera_SetFieldOfView_18		unresolved
 004A9CE5	Unresolved_004A9CE5	long double __fastcall(int32_t arg1, double* arg2)	unknown	PASS	5/6	none		Camera_ApplyLineFilter_18		unresolved
 004A9D28	Unresolved_004A9D28	int32_t(int32_t arg1 @ 0x8) __pure	unknown	PASS	5/6	none		Camera_ApplyBandFilter_18		unresolved
+004A9D4B	__math_exit	void __math_exit(void)	misc			crt-export-only				export-only
+004A9D89	Unresolved_004A9D89	void Unresolved_004A9D89(void)	unknown			none		FUN_004a9d89		export-only
 004A9E2C	Unresolved_004A9E2C	int32_t(double arg1, int32_t arg2, int32_t arg3, double* arg4)	unknown	PASS	5/6	none		Camera_ResetMatrix_18		unresolved
 004A9F5C	Unresolved_004A9F5C	int32_t __convention("regparm")(int32_t arg1, int32_t arg2, int32_t arg3, double arg4)	unknown	PASS	5/6	none		Camera_UpdateTransform_19		unresolved
 004A9FC1	Unresolved_004A9FC1	uint32_t __fastcall(int32_t arg1)	unknown	PASS	5/6	none		Camera_SetFieldOfView_19		unresolved

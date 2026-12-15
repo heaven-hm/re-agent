@@ -18,7 +18,6 @@
 void AIGraph_Shutdown(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint16_t unsignedValue1;
 
   NodeCriteria_Unregister(globalData_00a7b2d8 | globalData_00a7b2d4 | globalData_00a7b2d0);

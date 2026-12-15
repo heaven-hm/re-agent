@@ -19,7 +19,6 @@ void SplinePath_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = TaskType_New(string_SplinePathDynCubeObj_0054eda4,0x200,globalData_0054875c,0,0);
   globalData_0054ed4e = (uint16_t)unsignedValue1;

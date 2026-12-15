@@ -19,10 +19,6 @@ void NoiseQTask_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_130 [32];
   uint8_t localValue_110 [24];
   uint8_t localValue_f8 [80];

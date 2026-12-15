@@ -19,7 +19,6 @@ void Unresolved_004A8935(void)
 {
   char characterValue1;
   int32_t unaffectedRegister;
-  uint16_t inputRegister;
   long double inputRegister;
 
   if (globalData_00936058 != 0) {

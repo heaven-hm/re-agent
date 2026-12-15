@@ -19,7 +19,6 @@ long double Unresolved_004A9AFD(void)
 {
   int32_t integerValue1;
   char extraOutputRegister;
-  char extraOutputRegister;
   int32_t unaffectedRegister;
   long double floatValue2;
 

@@ -2,7 +2,7 @@
  * Project I.G.I. (2000) - recovered function declarations.
  *
  * One entry per function recovered from the US retail v1.0 executable.
- * Each address is recorded in symbols/names.tsv.
+ * Each address is recorded in symbols/symbols.tsv.
  */
 #ifndef IGI_NATIVES_H
 #define IGI_NATIVES_H
@@ -5350,6 +5350,7 @@ void Unresolved_004A9CB5(void);
 uint32_t Unresolved_004A9CCC(void);
 uint32_t Unresolved_004A9CE5(void);
 uint32_t Unresolved_004A9D28(uint32_t parameter1,uint32_t parameter2);
+void Unresolved_004A9D89(void);
 uint32_t Unresolved_004A9E2C(int32_t parameter1,int32_t parameter2,double parameter3,double *parameter4);
 uint32_t Unresolved_004A9F5C(double parameter1);
 uint32_t Unresolved_004A9FC1(uint32_t parameter1);
@@ -5715,6 +5716,7 @@ void World_LoadTextures(int32_t parameter1,char *parameter2);
 int32_t World_New(uint32_t *parameter1);
 void World_Shutdown(void);
 int64_t __allshl(void);
+void __math_exit(void);
 void _fsopen(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3);
 int32_t _output(uint32_t parameter1,uint8_t *parameter2,uint32_t *parameter3);
 void crt_acos87(void);

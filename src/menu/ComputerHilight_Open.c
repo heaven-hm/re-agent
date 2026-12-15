@@ -19,8 +19,6 @@ void ComputerHilight_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_4e0 [32];
   uint8_t localValue_4c0 [24];
   uint8_t localValue_4a8 [80];

@@ -2,7 +2,7 @@
  * Project I.G.I. (2000) - screen module declarations.
  *
  * Generated from the retail executable; see src/natives.h for the
- * complete declaration list and symbols/names.tsv for addresses.
+ * complete declaration list and symbols/symbols.tsv for addresses.
  */
 #ifndef IGI_SCREEN_SCREEN_H
 #define IGI_SCREEN_SCREEN_H

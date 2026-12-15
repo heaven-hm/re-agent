@@ -20,7 +20,6 @@ uint32_t HumanView_New(uint32_t parameter1)
   char characterValue1;
   uint16_t extraOutputRegister;
   uint32_t unsignedValue2;
-  uint16_t extraOutputRegister;
 
   characterValue1 = Mem_GetMode();
   if (characterValue1 == '\0') {

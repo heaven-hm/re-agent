@@ -20,13 +20,7 @@ void SoundSys_Init(void)
   char characterValue1;
   uint32_t unsignedValue2;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   int32_t integerValue3;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   int32_t integerValue4;
   uint32_t *unsignedPointer5;
 

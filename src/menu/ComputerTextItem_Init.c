@@ -19,8 +19,6 @@ void ComputerTextItem_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = MenuItem_GetType(0,0);
   unsignedValue1 = TaskType_New(string_ComputerTextItem_0053fd84,0x90,unsignedValue1);

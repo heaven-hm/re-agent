@@ -2,7 +2,7 @@
  * Project I.G.I. (2000) - flatsky module declarations.
  *
  * Generated from the retail executable; see src/natives.h for the
- * complete declaration list and symbols/names.tsv for addresses.
+ * complete declaration list and symbols/symbols.tsv for addresses.
  */
 #ifndef IGI_FLATSKY_FLATSKY_H
 #define IGI_FLATSKY_FLATSKY_H

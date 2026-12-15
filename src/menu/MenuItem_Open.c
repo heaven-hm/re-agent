@@ -19,8 +19,6 @@ void MenuItem_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   globalData_0054e71e = QTask_UnableToAllocateEven(0);
   globalData_0054e71d = QTask_UnableToAllocateEven(0);

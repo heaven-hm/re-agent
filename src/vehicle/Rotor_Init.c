@@ -20,14 +20,6 @@ void Rotor_Init(void)
   uint16_t unsignedValue1;
   uint32_t unsignedValue2;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue2 = MagicObj_GetType(0,0);
   unsignedValue1 = TaskType_New(string_Rotor_0053bda0,0x140,unsignedValue2);

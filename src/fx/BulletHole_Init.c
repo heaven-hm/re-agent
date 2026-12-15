@@ -19,8 +19,6 @@ void BulletHole_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = QTask_UnableToAllocateEven(0);
   globalData_00540904 = (uint8_t)unsignedValue1;

@@ -16,12 +16,12 @@ is not a buildable game.
 | Size | 1,384,448 bytes |
 | SHA-256 | `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01` |
 | Link timestamp | 2000-11-23 19:49:26 UTC |
-| Functions recovered | **5,722** |
-| Named functions | **5,406** (94.4%) |
-| Independently verified names | **4,804** (88.9% of named) |
-| Still unresolved | **326** (5.7%) |
+| Functions recovered | **5,724** |
+| Named functions | **5,407** (94.3%) |
+| Independently verified names | **4,804** (88.8% of named) |
+| Still unresolved | **327** (5.7%) |
 | Modules | **102** |
-| Reconstructed C | **305,332 lines** |
+| Reconstructed C | **304,297 lines** |
 
 No game assets, binaries, or data files are included. You need your own copy of the game
 to follow the addresses in this tree.
@@ -48,8 +48,7 @@ src/
   <module>/<module>.h       module header
   <module>/<Function>.c     one recovered function per file
 symbols/
-  names.tsv                 address, name, module, naming origin
-  symbols.tsv               address, name, signature, evidence, alternate names
+  symbols.tsv               address, name, signature, module, evidence, alternate names
 docs/
   TARGET.md                 binary identity and build comparison
   ARCHITECTURE.md           how the reconstruction is organised
@@ -114,7 +113,7 @@ the two builds differ in layout, the US image is the only authority used here; s
 | `catalog-only` | 252 | Project name kept, no independent confirmation |
 | `callgraph-weak` | 317 | Candidate name adopted with agreement < 0.80 |
 | `address-only` | 33 | Placeholder replaced by address match alone |
-| `none` | 326 | No name found; file is `Unresolved_<address>` |
+| `none` | 327 | No name found; file is `Unresolved_<address>` |
 
 Names are never invented. When the evidence does not support a name, the file keeps an
 address-derived name and is counted as unresolved.
@@ -191,7 +190,7 @@ call-graph check described above.
 | SHA-256 | `dea34892…915a01` | `ae93669a…6c3289` |
 | Build date | 2000-11-23 | 2000-11-24 |
 | Menu wording | `Play I'm Going In` | `Play Project IGI` |
-| Function entries | 5,732 | 7,068 |
+| Function entries | 5,734 | 7,068 |
 | Shared addressed functions | 5,387 | 5,387 |
 | Identical names at shared addresses | 5,129 | 5,129 |
 | Script registrar pairs | 120, 116 names agree | 120 |
@@ -210,7 +209,7 @@ analyzeHeadless /tmp/igi-project igi -import /path/to/IGI.EXE \
 
 # 2. Build the symbol table from the function catalog and the name reference.
 python3 tools/build_symbols.py --catalog IGINatives_VERIFIED.json \
-    --natives natives --reference names.tsv --verify name_verification.json \
+    --natives natives --reference reference_names.tsv --verify name_verification.json \
     --out symbols
 
 # 3. Generate the source tree.
@@ -225,7 +224,7 @@ The exact commands and expected counts are in [docs/VERIFY.md](docs/VERIFY.md).
 
 ## Status and limitations
 
-- **326 functions are unnamed.** They are filed as `unknown/Unresolved_<address>.c` and
+- **327 functions are unnamed.** They are filed as `unknown/Unresolved_<address>.c` and
   keep their full decompiled body so they can still be studied.
 - **602 names carry weaker evidence.** They are marked in `symbols/symbols.tsv`, so a
   reader can tell an asserted name from a plausible one.

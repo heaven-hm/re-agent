@@ -18,7 +18,6 @@
 void WeaponConfig_Shutdown(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   ParamEnum_Free(&globalData_005691f0);
   ParamEnum_Free(&globalData_005690e0);

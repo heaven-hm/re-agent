@@ -3,7 +3,7 @@
 The tree is complete as a function-level reconstruction: every function the decompiler can
 reach has a file. What remains is mostly naming and type work.
 
-## 1. Name the remaining 326 functions
+## 1. Name the remaining 327 functions
 
 They are filed under `src/unknown/`. Useful approaches, in order of strength:
 

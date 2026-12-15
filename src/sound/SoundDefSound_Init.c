@@ -19,14 +19,6 @@ void SoundDefSound_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0x200,0);
   unsignedValue1 = TaskType_New(string_SoundDefSound_0054d9b8,0x130,unsignedValue1);

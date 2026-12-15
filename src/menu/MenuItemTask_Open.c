@@ -19,9 +19,6 @@ void MenuItemTask_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
   globalData_0054e708 = TaskType_New(string_MenuItemTask_0054e70c,0x44,unsignedValue1);

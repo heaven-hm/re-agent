@@ -19,10 +19,6 @@ void Siren_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_2d8 [568];
   uint8_t localValue_a0 [32];
   uint8_t localValue_80 [32];

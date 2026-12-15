@@ -18,7 +18,6 @@
 void Dirlight_Close(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   Pool_Free(&globalData_00ba1e00);
   QTaskList_Free(globalData_00a83d48);

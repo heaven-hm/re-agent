@@ -19,10 +19,6 @@ void GenericPhysicsObj_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_720 [112];
   uint8_t localValue_6b0 [228];
   uint8_t localValue_5cc [20];

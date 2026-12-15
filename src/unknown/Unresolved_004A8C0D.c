@@ -19,7 +19,6 @@ long double Unresolved_004A8C0D(void)
 {
   int32_t unaffectedRegister;
   long double inputRegister;
-  unkbyte10 inputRegister;
 
   *(unkbyte10 *)(unaffectedRegister + -0x9e) = inputRegister;
   if ((*(uint8_t *)(unaffectedRegister + -0x97) & 0x40) == 0) {

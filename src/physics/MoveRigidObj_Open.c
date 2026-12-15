@@ -19,10 +19,6 @@ void MoveRigidObj_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t *unsignedPointer2;
   uint8_t *unsignedPointer3;
   int32_t integerValue4;

@@ -23,7 +23,6 @@ uint32_t AIView_Contains(double *parameter1,double *parameter2)
   long double floatValue4;
   float floatValue5;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint32_t unsignedValue6;
   uint32_t unsignedValue7;
   uint16_t unsignedValue8;

@@ -19,11 +19,6 @@ void RocketPod_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = MagicObj_GetType(0,0);
   unsignedValue1 = TaskType_New(string_RocketPod_0053bb54,0x140,unsignedValue1);

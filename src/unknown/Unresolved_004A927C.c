@@ -18,7 +18,6 @@
 uint32_t Unresolved_004A927C(uint32_t parameter1)
 {
   uint32_t inputRegister;
-  uint16_t inputRegister;
 
   if ((parameter1 & 0x7f800000) == 0x7f800000) {
     return inputRegister;

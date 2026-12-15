@@ -3,7 +3,7 @@
  *
  * Name      : Mem_Alloc
  * Module    : mem
- * Signature : uint32_t Mem_Alloc(int32_t parameter1,int32_t parameter2)
+ * Signature : uint32_t Mem_Alloc(int32_t requestedSize,int32_t alignment)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "mem.h"
 
-uint32_t Mem_Alloc(int32_t parameter1,int32_t parameter2)
+uint32_t Mem_Alloc(int32_t requestedSize,int32_t alignment)
 {
-  size_t _Size;
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
+  size_t totalSize;
+  uint32_t *nextBlock;
+  uint32_t *followingBlock;
+  uint32_t *block;
+  int32_t totalReservedBytes;
+  int32_t totalRequestedBytes;
+  uint32_t userPointer;
 
-  _Size = parameter1 + 0x1c + parameter2;
+  totalSize = requestedSize + 0x1c + alignment;
   globalData_00942300 = globalData_00942300 + 1;
-  unsignedPointer3 = Unresolved_004AA670(_Size);
-  if (unsignedPointer3 != (uint32_t *)0x0) {
-    unsignedValue6 = (int32_t)unsignedPointer3 + parameter2 + 0x1b & ~(parameter2 - 1U);
-    *(uint32_t **)(unsignedValue6 - 4 & 0xfffffffc) = unsignedPointer3;
-    unsignedPointer3[1] = 0;
-    *unsignedPointer3 = 0;
+  block = Unresolved_004AA670(totalSize);
+  if (block != (uint32_t *)0x0) {
+    userPointer = (int32_t)block + alignment + 0x1b & ~(alignment - 1U);
+    *(uint32_t **)(userPointer - 4 & 0xfffffffc) = block;
+    block[1] = 0;
+    *block = 0;
     if (globalData_009422fc == '\0') {
       Mem_Init();
     }
-    List_AddTail(&globalData_00a960f0,unsignedPointer3);
-    unsignedPointer3[2] = unsignedValue6;
-    unsignedPointer3[3] = _Size;
-    unsignedPointer3[4] = parameter1;
-    return unsignedValue6;
+    List_AddTail(&globalData_00a960f0,block);
+    block[2] = userPointer;
+    block[3] = totalSize;
+    block[4] = requestedSize;
+    return userPointer;
   }
-  integerValue4 = 0;
-  integerValue5 = 0;
-  unsignedPointer2 = (uint32_t *)*globalData_00a960f0;
-  unsignedPointer3 = globalData_00a960f0;
-  while (unsignedPointer1 = unsignedPointer2, unsignedPointer1 != (uint32_t *)0x0) {
-    integerValue4 = integerValue4 + unsignedPointer3[3];
-    integerValue5 = integerValue5 + unsignedPointer3[4];
-    unsignedPointer3 = unsignedPointer1;
-    unsignedPointer2 = (uint32_t *)*unsignedPointer1;
+  totalReservedBytes = 0;
+  totalRequestedBytes = 0;
+  followingBlock = (uint32_t *)*globalData_00a960f0;
+  block = globalData_00a960f0;
+  while (nextBlock = followingBlock, nextBlock != (uint32_t *)0x0) {
+    totalReservedBytes = totalReservedBytes + block[3];
+    totalRequestedBytes = totalRequestedBytes + block[4];
+    block = nextBlock;
+    followingBlock = (uint32_t *)*nextBlock;
   }
-  Error_Show(string_Mem_Alloc_failed_to_allocate_00546e3c,_Size,integerValue5,integerValue4);
+  Error_Show(string_Mem_Alloc_failed_to_allocate_00546e3c,totalSize,totalRequestedBytes,totalReservedBytes);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

@@ -19,8 +19,6 @@ void MenuButton_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_98 [84];
   uint8_t localValue_44 [68];
 

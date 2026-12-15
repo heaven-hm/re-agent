@@ -17,9 +17,6 @@
 
 long double crt_asin87_core(int32_t parameter1,uint32_t parameter2)
 {
-  uint32_t inputRegister;
-  bool inputRegister;
-  int16_t inputRegister;
   long double inputRegister;
   long double extraOutputRegister;
   long double floatValue1;

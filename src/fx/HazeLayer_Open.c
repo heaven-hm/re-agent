@@ -19,8 +19,6 @@ void HazeLayer_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = TaskType_New(string_Hazinglayers_0054866c,0x90,globalData_00548638,0,0);
   globalData_00a5e304 = (uint16_t)unsignedValue1;

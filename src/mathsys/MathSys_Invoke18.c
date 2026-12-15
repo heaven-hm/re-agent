@@ -20,7 +20,6 @@ long double MathSys_Invoke18(void)
   int32_t integerValue1;
   int32_t unaffectedRegister;
   long double inputRegister;
-  long double inputRegister;
   double adStack_78 [2];
   uint32_t stackUnsignedValue_64;
 

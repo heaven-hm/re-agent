@@ -17,13 +17,10 @@
 
 uint64_t Unresolved_004A9B8E(void)
 {
-  uint32_t inputRegister;
-  uint8_t inputRegister;
   int32_t unaffectedRegister;
   long double inputRegister;
   long double floatValue1;
   long double floatValue2;
-  uint32_t unaffectedRegister;
 
   floatValue1 = ABS(inputRegister);
   *(uint16_t *)(unaffectedRegister + -0xa0) =

@@ -19,11 +19,6 @@ void CarDoor_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = MagicObj_GetType(0,0);
   unsignedValue1 = TaskType_New(string_CarDoor_0053bad4,0x148,unsignedValue1);

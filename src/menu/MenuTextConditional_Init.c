@@ -19,9 +19,6 @@ void MenuTextConditional_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_218 [84];
   uint8_t localValue_1c4 [64];
   uint8_t localValue_184 [64];

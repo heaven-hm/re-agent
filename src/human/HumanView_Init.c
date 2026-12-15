@@ -19,13 +19,6 @@ void HumanView_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = BoneDynCubeObj_GetType(0,0);
   unsignedValue1 = TaskType_New(string_HumanView_0053f4d8,0x328,unsignedValue1);

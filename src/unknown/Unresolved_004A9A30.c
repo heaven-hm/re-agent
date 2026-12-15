@@ -18,16 +18,11 @@
 unkbyte10 Unresolved_004A9A30(void)
 {
   int32_t integerValue1;
-  char inputRegister;
-  uint8_t extraOutputRegister;
-  uint8_t extraOutputRegister;
   uint8_t byteValue2;
   int32_t unaffectedRegister;
   long double floatValue3;
   unkbyte10 Var4;
   long double inputRegister;
-  unkbyte10 extraOutputRegister;
-  unkbyte10 extraOutputRegister;
   long double extraOutputRegister;
 
   *(uint8_t *)(unaffectedRegister + -0x90) = 0xfe;

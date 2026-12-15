@@ -19,10 +19,6 @@ void StatusMessage_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_1e0 [32];
   uint8_t localValue_1c0 [24];
   uint8_t localValue_1a8 [40];

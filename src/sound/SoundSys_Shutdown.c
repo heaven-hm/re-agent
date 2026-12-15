@@ -18,7 +18,6 @@
 void SoundSys_Shutdown(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   QTaskList_Free(globalData_00a5e60c);
   QTaskList_Free(globalData_00a5e610);

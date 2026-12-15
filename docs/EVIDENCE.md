@@ -22,8 +22,10 @@ blocks used to decide it.
 | 3/6 checks | 3 | Weakest entries |
 
 The catalog contains **5,732** function entries. The decompiler produced bodies for
-**5,722** of them; the remaining 10 are entry stubs whose code Ghidra folded into a
-neighbouring function, so they have no standalone body.
+**5,724** entries: 5,722 from the catalog and 2 CRT routines the catalog does not list
+(`__math_exit` and one unresolved function at `0x004A9D89`). The remaining 10 catalog
+entries are entry stubs whose code Ghidra folded into a neighbouring function, so they
+have no standalone body.
 
 ## 2. Names stated by the binary
 
@@ -69,7 +71,7 @@ score = |actual callees ∩ expected callees| / |actual callees ∪ expected cal
 | Name already agreed with the reference | 226 |
 | Name asserted by the registrar | 120 |
 | Project name kept without independent confirmation | 252 |
-| No name found | 326 |
+| No name found | 327 |
 
 ## 5. Where every name came from
 
@@ -80,7 +82,7 @@ score = |actual callees ∩ expected callees| / |actual callees ∪ expected cal
 | Project catalog name kept, verified by call graph | — |
 | Registrar name | 120 |
 | Project catalog name | 475 |
-| Unresolved | 326 |
+| Unresolved | 327 |
 
 The project catalog supplies the rest. When a catalog name conflicts with a verified
 candidate, the candidate wins only if the call graph agrees; otherwise the catalog name is
@@ -91,7 +93,7 @@ kept and marked `catalog-only` in `symbols/symbols.tsv`.
 | Property | Value |
 | --- | --- |
 | Decompiler | Ghidra 12.2, headless |
-| Functions decompiled | 5,722 |
+| Functions decompiled | 5,724 |
 | Failures | 0 |
 | Post-processing | type normalisation, `CONCAT`/`SUB` rewrites, identifier expansion |
 

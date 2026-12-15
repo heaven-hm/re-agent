@@ -19,7 +19,6 @@ void ComputerStartup_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
   globalData_0053f520 = TaskType_New(string_ComputerStartup_0053f540,0x90,unsignedValue1);

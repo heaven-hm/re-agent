@@ -20,7 +20,6 @@ void StatusScreen_Init(void)
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
   int32_t integerValue2;
-  uint16_t extraOutputRegister;
   uint8_t **unsignedPointerPointer3;
   uint32_t *unsignedPointer4;
 

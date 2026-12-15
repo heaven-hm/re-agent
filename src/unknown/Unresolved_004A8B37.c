@@ -20,10 +20,8 @@ void Unresolved_004A8B37(void)
   long double floatValue1;
   char characterValue2;
   uint8_t byteValue3;
-  int32_t inputRegister;
   uint16_t unsignedValue4;
   int32_t unaffectedRegister;
-  long double inputRegister;
   long double inputRegister;
 
   if (*(char *)(inputRegister + 0xe) == '\x05') {

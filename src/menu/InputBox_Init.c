@@ -19,11 +19,6 @@ void InputBox_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_1a8 [40];
   uint8_t localValue_180 [124];
   uint8_t localValue_104 [80];

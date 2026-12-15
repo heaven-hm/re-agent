@@ -19,8 +19,6 @@ void Cursor_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
   unsignedValue1 = TaskType_New(string_Cursor_0053b9f8,0x40,unsignedValue1);

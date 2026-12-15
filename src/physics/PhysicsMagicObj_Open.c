@@ -19,8 +19,6 @@ void PhysicsMagicObj_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = PhysicsObj_GetType(0,0);
   unsignedValue1 = TaskType_New(string_PhysicsMagicObj_0054e68c,0x768,unsignedValue1);

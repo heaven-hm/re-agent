@@ -19,10 +19,6 @@ void Particle2D_Open(void)
 {
   uint16_t extraOutputRegister;
   uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   globalData_0054e568 = TaskType_New(string_Particle2DDynCubeObjTask_0054e56c,0x100,globalData_0054875c,0x19,0);
   globalData_0054e56a = QTask_UnableToAllocateEven(0);

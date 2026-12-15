@@ -18,7 +18,6 @@
 void FlatSky_Close(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   QTaskList_Free(globalData_00ba1fe0);
   QTaskList_Free(globalData_00ba1fe4);

@@ -20,8 +20,6 @@ void CubeModifier_Init(void)
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
   int32_t integerValue2;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint32_t *unsignedPointer3;
   uint8_t localValue_178 [40];
   uint8_t localValue_150 [72];

@@ -15,7 +15,7 @@ Naming policy
 Inputs:
   --catalog     IGINatives_VERIFIED.json
   --natives     natives/ directory (area layout)
-  --reference   names.tsv from the external symbol table
+  --reference   reference_names.tsv from the external symbol table
   --verify      name_verification.json (call-graph agreement)
   --registrar   registrar pairs JSON (addr int -> name) [optional]
 """
@@ -24,6 +24,8 @@ import json
 import re
 import sys
 from pathlib import Path
+
+from generate_sources import derive_module
 
 PLACEHOLDER = [
     re.compile(r"_\d+$"),
@@ -189,18 +191,25 @@ def main() -> int:
 
     entries.sort(key=lambda x: x["addr"])
 
+    prefix_counts = {}
+    for e in entries:
+        prefix = re.split(r"[_0-9]", e["name"], maxsplit=1)[0].lower()
+        prefix_counts[prefix] = prefix_counts.get(prefix, 0) + 1
+    for e in entries:
+        e["module"] = derive_module(e["name"], prefix_counts)
+
     (out / "symbols.json").write_text(json.dumps(entries, indent=1) + "\n")
     with (out / "symbols.tsv").open("w") as fh:
         fh.write(
-            "address\tname\tarea\tsignature\tgate\tconfidence\torigin\t"
-            "verification\tcallgraph_score\tcatalog_name\treference_name\n"
+            "address\tname\tsignature\tmodule\tgate\tconfidence\t"
+            "verification\tcallgraph_score\tcatalog_name\treference_name\torigin\n"
         )
         for e in entries:
             fh.write(
-                f"{e['entry']}\t{e['name']}\t{e['area']}\t{e['proto']}\t"
-                f"{e['gate']}\t{e['confidence']}\t{e['origin']}\t"
-                f"{e['verification']}\t{e['callgraph_score']}\t"
-                f"{e['catalog_name']}\t{e['reference_name'] or ''}\n"
+                f"{e['entry']}\t{e['name']}\t{e['proto']}\t{e['module']}\t"
+                f"{e['gate']}\t{e['confidence']}\t{e['verification']}\t"
+                f"{e['callgraph_score'] if e['callgraph_score'] is not None else ''}\t"
+                f"{e['catalog_name']}\t{e['reference_name'] or ''}\t{e['origin']}\n"
             )
     with (out / "names_seed.tsv").open("w") as fh:
         for e in entries:

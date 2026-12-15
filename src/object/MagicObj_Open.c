@@ -22,11 +22,6 @@ void MagicObj_Open(void)
   uint16_t unsignedValue3;
   uint32_t unsignedValue4;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue4 = RigidDynCubeObj_GetType(0,0);
   unsignedValue3 = TaskType_New(string_MagicObj_00548660,0x138,unsignedValue4);

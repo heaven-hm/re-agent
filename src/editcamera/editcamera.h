@@ -2,7 +2,7 @@
  * Project I.G.I. (2000) - editcamera module declarations.
  *
  * Generated from the retail executable; see src/natives.h for the
- * complete declaration list and symbols/names.tsv for addresses.
+ * complete declaration list and symbols/symbols.tsv for addresses.
  */
 #ifndef IGI_EDITCAMERA_EDITCAMERA_H
 #define IGI_EDITCAMERA_EDITCAMERA_H

@@ -19,11 +19,6 @@ void GunPickup_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_158 [112];
   uint8_t localValue_e8 [128];
   uint8_t localValue_68 [64];

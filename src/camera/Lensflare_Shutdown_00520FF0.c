@@ -18,7 +18,6 @@
 void Lensflare_Shutdown(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   ParamType_Free(globalData_00a83898);
   QTaskList_Free(globalData_00a83970);

@@ -19,7 +19,6 @@ void Shadow_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
   globalData_00a5e36c = TaskType_New(string_Shadow_00548740,0x124,unsignedValue1);

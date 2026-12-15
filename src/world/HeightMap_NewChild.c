@@ -22,7 +22,6 @@ int32_t HeightMap_NewChild(uint32_t parameter1,int32_t parameter2,uint32_t *para
   int32_t integerValue2;
   uint32_t unsignedValue3;
   int32_t integerValue4;
-  uint16_t extraOutputRegister;
   uint32_t *unsignedPointer5;
   uint32_t *unsignedPointer6;
 

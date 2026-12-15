@@ -19,7 +19,6 @@ void Unresolved_004A892E(void)
 {
   char characterValue1;
   int32_t unaffectedRegister;
-  uint16_t inputRegister;
   long double inputRegister;
 
   globalData_009361d8 = '\0';

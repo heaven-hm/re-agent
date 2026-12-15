@@ -19,7 +19,6 @@ void Game_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   AppMain_ParseCmdLineArgs(string_Level_00539688,LevelMission_Invoke4);
   unsignedValue1 = Task_GetRootType(0,0);

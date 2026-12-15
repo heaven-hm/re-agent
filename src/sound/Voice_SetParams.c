@@ -24,8 +24,6 @@ void Voice_SetParams(int32_t parameter1,float *parameter2)
   int32_t integerValue5;
   int32_t integerValue6;
   uint32_t unaffectedRegister;
-  uint32_t unaffectedRegister;
-  uint32_t unaffectedRegister;
   float *floatPointer7;
   uint64_t *unsignedPointer8;
   double *doublePointer9;
