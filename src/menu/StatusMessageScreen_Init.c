@@ -23,14 +23,14 @@ void StatusMessageScreen_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_StatusMessageScreen_00540b30,0x18440,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_StatusMessageScreen_00540b30,0x18440,unsignedValue1);
   globalData_00540b08 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,CombatState_Invoke7);
+  QTask_RemoveEventCallback(unsignedValue1,0,StatusMessageScreen_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00540b08) & 0xFFFFULL))),1,StatusMessageScreen_Run);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00540b08) & 0xFFFFULL))),2,StatusMessageScreen_Delete);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(StatusMessageScreen_LoadParameters);
+  unsignedValue1 = Screen_GetDrawEvent(StatusMessageScreen_Draw);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00540b08) & 0xFFFFULL))),unsignedValue1);
-  Game_DefineOptions(string_StatusMessageScreen_ClearMessage_00540b0c,StatusMessageScreen_ClearMessages,0
+  Script_RegisterFunction(string_StatusMessageScreen_ClearMessage_00540b0c,StatusMessageScreen_ClearMessages,0
                      ,0);
   return;
 }

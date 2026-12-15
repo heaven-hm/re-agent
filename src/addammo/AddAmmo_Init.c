@@ -26,20 +26,20 @@ void AddAmmo_Init(void)
   uint8_t localValue_4 [4];
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_AddAmmo_0053fe60,0x48,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_AddAmmo_0053fe60,0x48,unsignedValue1);
   globalData_005be30c = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,GunX2_Open);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),1,AddAmmo_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),2,AIGraph_LoadParameters);
-  unsignedValue1 = Param_GetTableEvent(GunX2_Init);
+  QTask_RemoveEventCallback(unsignedValue1,0,AddAmmo_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),1,AddAmmo_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),2,Task_Nothing);
+  unsignedValue1 = Param_GetTableEvent(AddAmmo_GetParams);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(GunX2_Setup);
+  unsignedValue1 = Param_GetChangedEvent(AddAmmo_Changed);
   QTask_RemoveEventCallback(globalData_005be30c,unsignedValue1);
   globalData_005be310 = ParamTable_New(2);
   unsignedValue1 = AmmoType_GetEnum();
   unsignedValue1 = Param_EnumString32(7,unsignedValue1);
-  Script_UndefinedParameterTy(globalData_005be310,localValue_48,localValue_24,unsignedValue1);
+  ParamTable_Add(globalData_005be310,localValue_48,localValue_24,unsignedValue1);
   unsignedValue1 = Param_Int16(7,0);
-  Script_UndefinedParameterTy(globalData_005be310,localValue_48,localValue_4,unsignedValue1);
+  ParamTable_Add(globalData_005be310,localValue_48,localValue_4,unsignedValue1);
   return;
 }

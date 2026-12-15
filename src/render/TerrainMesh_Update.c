@@ -67,7 +67,7 @@ void TerrainMesh_Update(void)
   globalData_00c28fbc = 0;
   globalData_00c31090 = 0;
   if (globalData_00b16ca4 != 0) {
-    Terrain_RenderQuadtree();
+    TerrainMesh_Build();
   }
   return;
 }

@@ -180,7 +180,7 @@ void Particle2D_Draw(float parameter1)
           integerValue12 = *(int32_t *)((int32_t)floatValue6 + 0x80);
           integerValue7 = *(uint8_t *)(*(int16_t *)(integerValue7 + 0x28) + 0x10 + *(int32_t *)(integerValue12 + 0xc)) - 1;
         }
-        Qsprite_Register4Az(integerValue12,stackFloatValue_30,stackFloatValue_2c,stackFloatValue_38,stackFloatValue_34,stackFloatValue_40,stackFloatValue_3c,
+        QVertex_DrawQuadEx(integerValue12,stackFloatValue_30,stackFloatValue_2c,stackFloatValue_38,stackFloatValue_34,stackFloatValue_40,stackFloatValue_3c,
                             stackFloatValue_28,stackFloatValue_24,floatValue9,floatValue8,stackFloatValue_10,parameter1,stackUnsignedValue_5c,integerValue7,
                             unsignedValue4 | 0x1000000,0);
       }

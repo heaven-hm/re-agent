@@ -45,7 +45,7 @@ uint32_t UseQuery_Consider(int32_t parameter1,uint32_t parameter2,double *parame
   localValue_20 = parameter3[2] - *(double *)(parameter1 + 0x18);
   stackDoublePointer_40 = &localValue_30;
   stackUnsignedValue_44 = 0x416b05;
-  floatValue9 = (long double)Vec3_Length();
+  floatValue9 = (long double)Vec3d_Length();
   floatValue10 = (long double)*(double *)(parameter1 + 0x78);
   unsignedValue3 = ((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((uint16_t)(floatValue9 < floatValue10) << 8 | (uint16_t)(NAN(floatValue9) || NAN(floatValue10)) << 10 |
                    (uint16_t)(floatValue9 == floatValue10) << 0xe) & 0xFFFFULL)));
@@ -77,7 +77,7 @@ uint32_t UseQuery_Consider(int32_t parameter1,uint32_t parameter2,double *parame
         doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
         unsignedPointer8 = unsignedPointer8 + 1;
       }
-      floatValue10 = (long double)WeaponType_InitType();
+      floatValue10 = (long double)Vec3d_PitchAngle();
       if ((long double)0.0 <= floatValue10) {
         doublePointer6 = &localValue_30;
         unsignedPointer8 = stackArray_54;
@@ -86,7 +86,7 @@ uint32_t UseQuery_Consider(int32_t parameter1,uint32_t parameter2,double *parame
           doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
           unsignedPointer8 = unsignedPointer8 + 1;
         }
-        floatValue10 = (long double)WeaponType_InitType();
+        floatValue10 = (long double)Vec3d_PitchAngle();
       }
       else {
         doublePointer6 = &localValue_30;
@@ -96,7 +96,7 @@ uint32_t UseQuery_Consider(int32_t parameter1,uint32_t parameter2,double *parame
           doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
           unsignedPointer8 = unsignedPointer8 + 1;
         }
-        floatValue10 = (long double)WeaponType_InitType();
+        floatValue10 = (long double)Vec3d_PitchAngle();
         floatValue10 = -floatValue10;
       }
       floatValue1 = (float)floatValue10;
@@ -107,7 +107,7 @@ uint32_t UseQuery_Consider(int32_t parameter1,uint32_t parameter2,double *parame
         doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
         unsignedPointer8 = unsignedPointer8 + 1;
       }
-      floatValue10 = (long double)WeaponType_GetConfig();
+      floatValue10 = (long double)Vec3d_YawAngle();
       if ((long double)0.0 <= floatValue10) {
         doublePointer6 = &localValue_30;
         unsignedPointer8 = stackArray_54;
@@ -116,7 +116,7 @@ uint32_t UseQuery_Consider(int32_t parameter1,uint32_t parameter2,double *parame
           doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
           unsignedPointer8 = unsignedPointer8 + 1;
         }
-        floatValue10 = (long double)WeaponType_GetConfig();
+        floatValue10 = (long double)Vec3d_YawAngle();
         unsignedValue4 = extraOutputRegister;
       }
       else {
@@ -127,7 +127,7 @@ uint32_t UseQuery_Consider(int32_t parameter1,uint32_t parameter2,double *parame
           doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
           unsignedPointer8 = unsignedPointer8 + 1;
         }
-        floatValue10 = (long double)WeaponType_GetConfig();
+        floatValue10 = (long double)Vec3d_YawAngle();
         floatValue10 = -floatValue10;
         unsignedValue4 = extraOutputRegister;
       }

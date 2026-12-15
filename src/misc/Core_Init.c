@@ -17,30 +17,30 @@
 
 void Core_Init(void)
 {
-  AnimSound_LoadParameters();
+  Debug_Log();
   App_ResetErrorHandlers();
   Error_SetUnusedFlag(1);
   FX_Germany();
-  AnimSound_LoadParameters();
+  Debug_Log();
   Math_InitTables();
   Mem_Init();
-  AnimSound_LoadParameters();
+  Debug_Log();
   File_Init();
   RenderMode_Init();
-  Display_DisplayCanOnlyBeOpen();
+  Display_Open();
   Resource_Init();
-  Sys_Allocpalette();
-  Sys_Alloctexture();
+  Palette_Register();
+  Texture_Init();
   Sound_Init();
-  Sys_QvertexRegisterstrip();
+  QVertex_Init();
   Keyboard_Open();
-  FX_CouldNotCreateDirect();
-  Physics_CouldNotCreateDirect();
+  Mouse_Open();
+  Joystick_Init();
   Scene_InitList();
-  Display_Transcontextprimitiv();
-  Display_ClearSurfaces();
-  AnimSound_LoadParameters();
-  Sys_Sortrender();
+  TransContext_Init();
+  Timer_Open();
+  Debug_Log();
+  SortRender_Init();
   Display_CheckCapabilities();
   return;
 }

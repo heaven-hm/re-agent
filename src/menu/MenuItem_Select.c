@@ -22,19 +22,19 @@ void MenuItem_Select(int32_t parameter1,int32_t *parameter2)
   if (*parameter2 == *(int32_t *)(parameter1 + 0x38)) {
     unsignedValue1 = parameter2[6];
     if ((unsignedValue1 & 1) != 0) {
-      Physics_MenuitemMoveCalledWi(*(uint32_t *)(parameter1 + 0x14),0xfffffffd);
+      MenuItem_Move(*(uint32_t *)(parameter1 + 0x14),0xfffffffd);
       return;
     }
     if ((unsignedValue1 & 2) != 0) {
-      Physics_MenuitemMoveCalledWi(*(uint32_t *)(parameter1 + 0x14),0xfffffffc);
+      MenuItem_Move(*(uint32_t *)(parameter1 + 0x14),0xfffffffc);
       return;
     }
     if ((unsignedValue1 & 4) != 0) {
-      Physics_MenuitemMoveCalledWi(*(uint32_t *)(parameter1 + 0x14),0xffffffff);
+      MenuItem_Move(*(uint32_t *)(parameter1 + 0x14),0xffffffff);
       return;
     }
     if ((unsignedValue1 & 8) != 0) {
-      Physics_MenuitemMoveCalledWi(*(uint32_t *)(parameter1 + 0x14),0xfffffffe);
+      MenuItem_Move(*(uint32_t *)(parameter1 + 0x14),0xfffffffe);
       return;
     }
     *(uint8_t *)(parameter1 + 0x4d) = 1;

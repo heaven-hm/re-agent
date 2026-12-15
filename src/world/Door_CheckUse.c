@@ -40,7 +40,7 @@ void Door_CheckUse(int32_t parameter1,int32_t parameter2)
       return;
     }
   }
-  WeaponType_UpdateAnim(&stackDoubleValue_48,parameter1,0);
+  Model_GetPoint(&stackDoubleValue_48,parameter1,0);
   stackDoubleValue_48 = stackDoubleValue_48 + *(double *)(parameter1 + 0x20);
   stackDoubleValue_40 = stackDoubleValue_40 + *(double *)(parameter1 + 0x28);
   stackDoubleValue_38 = stackDoubleValue_38 + *(double *)(parameter1 + 0x30);

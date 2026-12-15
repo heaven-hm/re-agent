@@ -32,9 +32,9 @@ void Gun_GetAmmoTextPos(float *parameter1,float *parameter2,int32_t parameter3,i
   pointerValue1 = *(int32_t **)(parameter3 + 0x128);
   unsignedPointer2 = *(uint32_t **)(parameter3 + 300);
   parameter3 = 0;
-  integerValue4 = Display_GetActiveMode();
+  integerValue4 = Display_GetMode();
   integerValue4 = *(int32_t *)(integerValue4 + 4);
-  integerValue5 = Display_GetActiveMode();
+  integerValue5 = Display_GetMode();
   integerValue5 = *(int32_t *)(integerValue5 + 8);
   integerValue7 = *(int32_t *)(integerValue7 + 0x14);
   unsignedValue6 = AmmoList_GetEvent();

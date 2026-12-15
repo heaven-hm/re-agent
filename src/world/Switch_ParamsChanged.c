@@ -25,7 +25,7 @@ void Switch_ParamsChanged(int32_t parameter1)
   uint32_t *unsignedPointer6;
   long double floatValue7;
 
-  unsignedValue3 = DynObj_Missing(parameter1 + 0x170);
+  unsignedValue3 = VirModel_Find(parameter1 + 0x170);
   RigidDynCubeObj_SetModel(parameter1,unsignedValue3);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
@@ -44,8 +44,8 @@ void Switch_ParamsChanged(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue7 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
-  WorldObject_CommitTransform
+  floatValue7 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  DynCube_Move
             (*(uint32_t *)(parameter1 + 0x68),parameter1,parameter1 + 0xf0,(float)(floatValue7 * (long double)floatValue1))
   ;
   unsignedValue3 = DynCubeObj_GetPosition(parameter1);
@@ -59,7 +59,7 @@ void Switch_ParamsChanged(int32_t parameter1)
     unsignedPointer6 = unsignedPointer6 + 1;
   }
   *(uint8_t *)(parameter1 + 0x1c1) = unsignedValue2;
-  Script_Isexists(parameter1 + 0x1d0,parameter1);
+  VarString_Bind(parameter1 + 0x1d0,parameter1);
   Switch_UpdateLocal(parameter1);
   return;
 }

@@ -389,11 +389,11 @@ void Terrain_Load(int32_t parameter1,char *parameter2)
     codePointer11 = codePointer11 + 1;
     codePointer13 = codePointer13 + 1;
   }
-  Game_DefineOptions(string_CreateTerrainMaterial_005481b4,CreateTerrainMaterial,0,0xe2);
-  Game_DefineOptions(string_CreateTerrainTileMap_0054819c,CreateTerrainTileMap,0,0x41);
-  unsignedValue4 = Qvm_Load(localValue_80);
-  Qvm_Execute(unsignedValue4);
-  Qvm_Cleanup(unsignedValue4);
+  Script_RegisterFunction(string_CreateTerrainMaterial_005481b4,CreateTerrainMaterial,0,0xe2);
+  Script_RegisterFunction(string_CreateTerrainTileMap_0054819c,CreateTerrainTileMap,0,0x41);
+  unsignedValue4 = Script_Load(localValue_80);
+  Script_Run(unsignedValue4);
+  Script_Free(unsignedValue4);
   Script_UnregisterSymbol(string_CreateTerrainMaterial_005481b4);
   Script_UnregisterSymbol(string_CreateTerrainTileMap_0054819c);
   localValue_84 = localValue_84 >> 5;

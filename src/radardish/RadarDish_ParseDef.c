@@ -24,9 +24,9 @@ void RadarDish_ParseDef(uint32_t parameter1,int32_t *parameter2)
   integerValue1 = parameter2[2];
   integerValue2 = *parameter2;
   Script_GetArgString(parameter2[1],integerValue1,integerValue2,0x20);
-  floatValue3 = (long double)Profile_ValueSet(parameter2[1],integerValue1 + 1);
+  floatValue3 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 1);
   *(float *)(integerValue2 + 0x20) = (float)floatValue3;
-  floatValue3 = (long double)Profile_ValueSet(parameter2[1],integerValue1 + 2);
+  floatValue3 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 2);
   *(float *)(integerValue2 + 0x24) = (float)floatValue3;
   return;
 }

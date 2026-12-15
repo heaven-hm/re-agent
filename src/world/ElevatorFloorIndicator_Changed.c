@@ -24,7 +24,7 @@ void ElevatorFloorIndicator_Changed(int32_t parameter1)
   uint32_t *unsignedPointer5;
   long double floatValue6;
 
-  unsignedValue2 = DynObj_Missing(parameter1 + 0x180);
+  unsignedValue2 = VirModel_Find(parameter1 + 0x180);
   RigidDynCubeObj_SetModel(parameter1,unsignedValue2);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
@@ -43,8 +43,8 @@ void ElevatorFloorIndicator_Changed(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue6 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
-  WorldObject_CommitTransform
+  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  DynCube_Move
             (*(uint32_t *)(parameter1 + 0x68),parameter1,parameter1 + 0xf0,(float)(floatValue6 * (long double)floatValue1))
   ;
   unsignedPointer4 = (uint32_t *)(parameter1 + 0x108);
@@ -55,7 +55,7 @@ void ElevatorFloorIndicator_Changed(int32_t parameter1)
     unsignedPointer5 = unsignedPointer5 + 1;
   }
   Switch_UpdateLocal(parameter1);
-  Script_Isexists(parameter1 + 0x1a4,parameter1);
-  Script_Isexists(parameter1 + 500,parameter1);
+  VarString_Bind(parameter1 + 0x1a4,parameter1);
+  VarString_Bind(parameter1 + 500,parameter1);
   return;
 }

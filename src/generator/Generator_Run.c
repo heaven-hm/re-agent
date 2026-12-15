@@ -25,7 +25,7 @@ void Generator_Run(int32_t parameter1)
   uint32_t stackUnsignedValue_8;
 
   characterValue1 = *(char *)(parameter1 + 0x23c);
-  unsignedValue3 = FX_TrailUpdate();
+  unsignedValue3 = ExplodeObject_GetType();
   (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue3 & 0xffff) * 4))(parameter1);
   if (*(char *)(parameter1 + 400) == '\0') {
     characterValue2 = VarString_HasExpr(parameter1 + 0x240);

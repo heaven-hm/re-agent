@@ -17,6 +17,6 @@
 
 void MenuButton_New(uint32_t parameter1)
 {
-  Object_Create(parameter1,globalData_0053b7f0,parameter1);
+  Task_New(parameter1,globalData_0053b7f0,parameter1);
   return;
 }

@@ -26,8 +26,8 @@ void EditorMagicObj_Open(void)
   uint16_t extraOutputRegister;
   uint16_t extraOutputRegister;
 
-  unsignedValue1 = MagicObj_GetTypeId(0,0);
-  unsignedValue1 = TaskType_Register(string_EditorMagicObj_0054ee0c,0x140,unsignedValue1);
+  unsignedValue1 = MagicObj_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_EditorMagicObj_0054ee0c,0x140,unsignedValue1);
   _globalData_00a8376c = ((uint32_t)(((uint64_t)(globalData_00a8376c_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
   QTask_RemoveEventCallback(unsignedValue1,0,EditorMagicObj_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),2,EditorMagicObj_Delete);
@@ -35,13 +35,13 @@ void EditorMagicObj_Open(void)
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = RigidDynCubeObj_GetEvent1(EditorMagicObj_GetArgSize);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = RigidDynCubeObj_GetEvent2(EditorMagicObj_LoadParameters);
+  unsignedValue1 = RigidDynCubeObj_GetEvent2(EditorMagicObj_Move);
   QTask_RemoveEventCallback(_globalData_00a8376c & 0xffff,unsignedValue1);
   unsignedValue1 = QCube_GetNearClipEvent(0);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),unsignedValue1);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),9,0);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),10,0);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a8376c) & 0xFFFFULL))),0xb,0);
-  TaskType_Set(string_TASKTYPE_EDITORMAGICOBJ_0054edf4,_globalData_00a8376c & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_EDITORMAGICOBJ_0054edf4,_globalData_00a8376c & 0xffff);
   return;
 }

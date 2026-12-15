@@ -46,9 +46,9 @@ void BinocularOverlay_DrawCompass(int32_t parameter1)
   float localValue_6c [18];
   float localValue_24 [9];
 
-  integerValue4 = Display_GetActiveMode();
+  integerValue4 = Display_GetMode();
   integerValue4 = *(int32_t *)(integerValue4 + 4);
-  integerValue5 = Display_GetActiveMode();
+  integerValue5 = Display_GetMode();
   integerValue5 = *(int32_t *)(integerValue5 + 8);
   Vec3_ToAngles(parameter1 + 0x7c,localValue_70,&localValue_b0);
   localValue_a4 = (float)integerValue4 * 0.625;

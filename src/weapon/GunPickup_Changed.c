@@ -25,10 +25,10 @@ void GunPickup_Changed(int32_t parameter1)
   uint32_t *unsignedPointer6;
   long double floatValue7;
 
-  Qhash_Init(1);
+  Mem_PushMode(1);
   unsignedValue2 = Script_EvalExpr(parameter1 + 0x130);
   *(uint32_t *)(parameter1 + 300) = unsignedValue2;
-  Qhash_Reset();
+  Mem_PopMode();
   integerValue3 = WeaponType_Find(*(uint32_t *)(parameter1 + 300));
   if (integerValue3 != 0) {
     unsignedPointer5 = (uint32_t *)(parameter1 + 0xf0);
@@ -38,7 +38,7 @@ void GunPickup_Changed(int32_t parameter1)
       unsignedPointer5 = unsignedPointer5 + 1;
       unsignedPointer6 = unsignedPointer6 + 1;
     }
-    integerValue4 = DynObj_Missing(integerValue3 + 0x61c);
+    integerValue4 = VirModel_Find(integerValue3 + 0x61c);
     if (integerValue4 != 0) {
       RigidDynCubeObj_SetModel(parameter1,integerValue4);
     }
@@ -59,9 +59,9 @@ void GunPickup_Changed(int32_t parameter1)
     else {
       floatValue1 = *(float *)(parameter1 + 0x98);
     }
-    floatValue7 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+    floatValue7 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
     unsignedValue2 = Game_GetWorld(parameter1,parameter1 + 0xf0,(float)(floatValue7 * (long double)floatValue1));
-    WorldObject_CommitTransform(unsignedValue2);
+    DynCube_Move(unsignedValue2);
     unsignedValue2 = DynCubeObj_GetPosition(parameter1);
     Sector_MoveObject(*(uint32_t *)(parameter1 + 0x68),parameter1,unsignedValue2);
     *(uint32_t *)(parameter1 + 0x150) = *(uint32_t *)(integerValue3 + 0x648);

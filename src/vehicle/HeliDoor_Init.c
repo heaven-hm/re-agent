@@ -25,15 +25,15 @@ void HeliDoor_Init(void)
   uint16_t extraOutputRegister;
   uint16_t extraOutputRegister;
 
-  unsignedValue1 = MagicObj_GetTypeId(0,0);
-  unsignedValue1 = TaskType_Register(string_HeliDoor_0053bb30,0x148,unsignedValue1);
+  unsignedValue1 = MagicObj_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_HeliDoor_0053bb30,0x148,unsignedValue1);
   _globalData_0053bb18 = ((uint32_t)(((uint64_t)(globalData_0053bb18_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(unsignedValue1,0,CarDoor_LoadParameters);
+  QTask_RemoveEventCallback(unsignedValue1,0,CarDoor_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),1,HeliDoor_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),2,VehiclePhysics_Invoke9);
-  unsignedValue1 = MagicObj_GetEventId(HeliDoor_Setup);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),2,VehiclePart_Delete);
+  unsignedValue1 = MagicObj_GetMoveEvent(HeliDoor_Setup);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Game_GetEvent9(VehiclePhysics_Invoke3);
+  unsignedValue1 = Game_GetEvent9(Rotor_ForwardEvent9);
   QTask_RemoveEventCallback(_globalData_0053bb18 & 0xffff,unsignedValue1);
   unsignedValue1 = Game_GetEvent11(0);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),unsignedValue1);
@@ -41,8 +41,8 @@ void HeliDoor_Init(void)
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = RigidDynCubeObj_GetEvent1(EditorMagicObj_GetArgSize);
   QTask_RemoveEventCallback(_globalData_0053bb18 & 0xffff,unsignedValue1);
-  unsignedValue1 = AIDetection_GetEvent0(VehiclePhysics_ProcessHeliWheel);
+  unsignedValue1 = AIDetection_GetEvent0(VehiclePart_CollFilter);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053bb18) & 0xFFFFULL))),unsignedValue1);
-  TaskType_Set(string_TASKTYPE_HELIDOOR_0053bb1c,_globalData_0053bb18 & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_HELIDOOR_0053bb1c,_globalData_0053bb18 & 0xffff);
   return;
 }

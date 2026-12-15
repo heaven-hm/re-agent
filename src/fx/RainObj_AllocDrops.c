@@ -23,9 +23,9 @@ void RainObj_AllocDrops(int32_t parameter1)
   int32_t *pointerValue4;
   int32_t integerValue5;
 
-  characterValue1 = QHash_ValueGet();
+  characterValue1 = Mem_GetMode();
   if (characterValue1 == '\0') {
-    QHash_ValueSet();
+    Mem_SetDefaultMode();
   }
   unsignedValue2 = Mem_Alloc(800,4);
   *(uint32_t *)(parameter1 + 0x2b48) = unsignedValue2;

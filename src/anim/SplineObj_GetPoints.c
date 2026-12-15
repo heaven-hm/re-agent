@@ -400,7 +400,7 @@ label_004ff5c5:
             localValue_d8 = (double)floatValue6;
             localValue_e0 = (double)floatValue4;
             localValue_e8 = (double)floatValue2;
-            floatValue21 = (long double)Vec3_DistanceSq(parameter3,&localValue_e8);
+            floatValue21 = (long double)Vec3d_DistanceSq(parameter3,&localValue_e8);
             if (floatValue21 <= (long double)floatValue3) {
               do {
                 if (integerValue13 < *(int32_t *)(integerValue16 + 0x59c) + -1) {
@@ -463,9 +463,9 @@ label_004ff5c5:
                 localValue_f0 = (double)floatValue6;
                 localValue_f8 = (double)floatValue4;
                 localValue_100 = (double)floatValue2;
-                floatValue21 = (long double)Vec3_DistanceSq(parameter3,&localValue_100);
+                floatValue21 = (long double)Vec3d_DistanceSq(parameter3,&localValue_100);
                 floatValue2 = (float)floatValue21;
-                floatValue21 = (long double)Vec3_DistanceSq(parameter3,&localValue_e8);
+                floatValue21 = (long double)Vec3d_DistanceSq(parameter3,&localValue_e8);
                 floatValue4 = (float)floatValue21;
                 integerValue16 = integerValue10;
               } while (floatValue3 < floatValue2 == floatValue3 < floatValue4);
@@ -550,7 +550,7 @@ label_004ff5c5:
             localValue_f0 = (double)floatValue6;
             localValue_f8 = (double)floatValue4;
             localValue_100 = (double)floatValue2;
-            floatValue21 = (long double)Vec3_DistanceSq(parameter3,&localValue_100);
+            floatValue21 = (long double)Vec3d_DistanceSq(parameter3,&localValue_100);
             if (floatValue21 <= (long double)floatValue3) {
               integerValue13 = localValue_130;
               do {
@@ -613,9 +613,9 @@ label_004ff5c5:
                 localValue_f0 = (double)floatValue6;
                 localValue_f8 = (double)floatValue4;
                 localValue_100 = (double)floatValue2;
-                floatValue21 = (long double)Vec3_DistanceSq(parameter3,&localValue_100);
+                floatValue21 = (long double)Vec3d_DistanceSq(parameter3,&localValue_100);
                 floatValue2 = (float)floatValue21;
-                floatValue21 = (long double)Vec3_DistanceSq(parameter3,&localValue_e8);
+                floatValue21 = (long double)Vec3d_DistanceSq(parameter3,&localValue_e8);
                 integerValue16 = integerValue10;
               } while (floatValue3 < floatValue2 == (long double)floatValue3 < floatValue21);
               floatValue3 = *(float *)(integerValue10 + 0x548 + integerValue13 * 4);

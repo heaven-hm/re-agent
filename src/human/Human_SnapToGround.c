@@ -35,7 +35,7 @@ void Human_SnapToGround(int32_t parameter1)
   localValue_24 = 0;
   localValue_20 = 0;
   localValue_1c = 0;
-  Human_GroundQuery(parameter1,localValue_18,localValue_18,&localValue_24,parameter1 + 0x2f4,0x4a7a0000);
+  Human_ProbeGround(parameter1,localValue_18,localValue_18,&localValue_24,parameter1 + 0x2f4,0x4a7a0000);
   Human_SetPosition(parameter1,localValue_18);
   return;
 }

@@ -17,25 +17,25 @@
 
 void RenderModules_Shutdown(void)
 {
-  Camera_UpdateTransform();
-  AnimSound_LoadParameters();
-  AnimSound_LoadParameters();
+  Direct3DRender_Shutdown();
+  Debug_Log();
+  Debug_Log();
   Rain_Close();
-  MagicObjContainer_Update();
+  MagicObjContainer_Close();
   Sector_Close();
   BoneMagicObj_Shutdown();
   Mesh3D_Shutdown();
-  SoundSys_SetMasterVolume();
+  Shadow_Close();
   SplineObjSegment_Shutdown();
-  AnimSound_LoadParameters();
+  Debug_Log();
   PolyList_Close();
   BoneDynCubeObj_CloseD3D();
-  MagicObj_Shutdown();
+  MagicObj_Close();
   Camera_ApplyHandiCam();
-  Sprite3D_Update();
+  Sprite3D_Shutdown();
   LensFlare_Shutdown();
-  AnimSound_LoadParameters();
-  PointlightDynCubeObj_Update();
+  Debug_Log();
+  LightObj_Shutdown();
   Model_Shutdown();
   TerrainModules_Shutdown();
   return;

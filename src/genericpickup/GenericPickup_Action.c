@@ -43,7 +43,7 @@ void GenericPickup_Action(int32_t parameter1,int32_t parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue3 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue3 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   localValue_30 = (double)(floatValue3 * (long double)floatValue1);
   if (floatValue3 * (long double)floatValue1 < (long double)2867.2) {
     localValue_30 = 2867.2;
@@ -56,7 +56,7 @@ void GenericPickup_Action(int32_t parameter1,int32_t parameter2)
   }
   localValue_10 = 0;
   localValue_c = 0;
-  floatValue3 = (long double)Vec3_Length(&localValue_20);
+  floatValue3 = (long double)Vec3d_Length(&localValue_20);
   if ((floatValue3 < (long double)localValue_30) && (doubleValue2 < 4096.0)) {
     *(uint8_t *)(parameter1 + 0x119) = 1;
   }

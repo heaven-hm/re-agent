@@ -20,7 +20,7 @@ int32_t ComputerTextItem_New (uint32_t parameter1,uint32_t parameter2,uint32_t p
   int32_t integerValue1;
   int32_t integerValue2;
 
-  integerValue1 = Object_Create(parameter1,globalData_005be2bc,0);
+  integerValue1 = Task_New(parameter1,globalData_005be2bc,0);
   MenuItem_Setup(integerValue1,parameter2,parameter3,parameter4,parameter5,parameter6,(int32_t)parameter7,parameter13);
   integerValue2 = Text_New(parameter10,parameter8,parameter9,parameter11);
   *(int32_t *)(integerValue1 + 0x78) = integerValue2;

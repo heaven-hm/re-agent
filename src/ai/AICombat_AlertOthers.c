@@ -34,6 +34,6 @@ void AICombat_AlertOthers(int32_t parameter1)
   localValue_c = DynCubeObj_GetPosition(unsignedValue1);
   localValue_4 = **(uint32_t **)(*(int32_t *)(parameter1 + 0x3de4) + 8);
   localValue_8 = unsignedValue1;
-  AI_EventBroadcast(&localValue_1c);
+  HumanAI_Broadcast(&localValue_1c);
   return;
 }

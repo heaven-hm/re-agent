@@ -25,8 +25,8 @@ void StatusMessageScreen_DrawLine(int32_t parameter1,int32_t parameter2,float pa
 
   floatValue2 = parameter4;
   floatValue1 = parameter3;
-  Display_GetActiveMode();
-  Display_GetActiveMode();
+  Display_GetMode();
+  Display_GetMode();
   integerValue4 = parameter1 + parameter2 * 0x102c;
   integerValue3 = *(int32_t *)(parameter1 + 0x3c + parameter2 * 0x102c);
   if ((integerValue3 != 0) && (9 < *(int32_t *)(integerValue4 + 0x24))) {

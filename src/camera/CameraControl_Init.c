@@ -21,9 +21,9 @@ void CameraControl_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_CameraControlTask_0054d978,0x2c,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_CameraControlTask_0054d978,0x2c,unsignedValue1);
   globalData_0054d974 = (uint16_t)unsignedValue1;
-  QTask_TriggerEvent(unsignedValue1,1,CameraControlTask_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054d974) & 0xFFFFULL))),2,AIGraph_LoadParameters);
+  QTask_TriggerEvent(unsignedValue1,1,CameraControl_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054d974) & 0xFFFFULL))),2,Task_Nothing);
   return;
 }

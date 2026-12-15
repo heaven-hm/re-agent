@@ -37,9 +37,9 @@ void ViewportQTask_Setup(int32_t parameter1)
   uint32_t stackArray_d0 [10];
   uint8_t stackArray_a8 [168];
 
-  integerValue8 = Display_GetActiveMode();
+  integerValue8 = Display_GetMode();
   integerValue8 = *(int32_t *)(integerValue8 + 4);
-  integerValue9 = Display_GetActiveMode();
+  integerValue9 = Display_GetMode();
   integerValue9 = *(int32_t *)(integerValue9 + 8);
   floatValue1 = *(float *)(parameter1 + 0x20);
   floatValue2 = *(float *)(parameter1 + 0x24);
@@ -77,7 +77,7 @@ void ViewportQTask_Setup(int32_t parameter1)
   TransContext_Create(stackArray_a8,stackArray_d0,stackArray_e8,
                       (float)unsignedPointer12[0x10] * *(float *)(parameter1 + 0x30));
   TransContext_SetUnk5C(stackArray_a8,0x3f800000);
-  Transcontext_SetActiveTransContext(stackArray_a8);
+  TransContext_Select(stackArray_a8);
   globalData_005470b4 = *(uint32_t *)(parameter1 + 0xbc);
   unsignedPointer12 = &globalData_00a5ebe0;
   do {
@@ -99,7 +99,7 @@ void ViewportQTask_Setup(int32_t parameter1)
       }
       (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue10;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      integerValue8 = StatusScreen_GetEvent_004E7530();
+      integerValue8 = Screen_GetDrawEvent();
       if ((CodePointer *)(&globalData_00a96ae0)[integerValue8 * 0x180 + (uint32_t)(uint16_t)unsignedPointer13[7]] != (CodePointer *)0x0) {
         (*(CodePointer *)(&globalData_00a96ae0)[integerValue8 * 0x180 + (uint32_t)(uint16_t)unsignedPointer13[7]])(unsignedPointer13);
       }
@@ -112,7 +112,7 @@ void ViewportQTask_Setup(int32_t parameter1)
   globalData_00a5ec68 = 0;
   *(int32_t *)(&globalData_00a5ec1c + globalData_00a5ec6c * 4) = parameter1;
   globalData_00a5ec6c = globalData_00a5ec6c + 1;
-  AnimSound_LoadParameters();
+  Debug_Log();
   Scene_DrawAll();
   return;
 }

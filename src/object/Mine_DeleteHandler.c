@@ -21,12 +21,12 @@ void Mine_DeleteHandler(uint32_t parameter1)
   uint32_t unsignedValue2;
 
   unsignedValue1 = Game_GetTaskList1(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
+  QTaskList_Remove(unsignedValue1);
   unsignedValue1 = Mine_GetList(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
+  QTaskList_Remove(unsignedValue1);
   unsignedValue1 = Game_GetCutsceneList(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
-  unsignedValue2 = FX_TrailUpdate();
+  QTaskList_Remove(unsignedValue1);
+  unsignedValue2 = ExplodeObject_GetType();
   (**(CodePointer **)(&globalData_00a976e0 + (unsignedValue2 & 0xffff) * 4))(parameter1);
   return;
 }

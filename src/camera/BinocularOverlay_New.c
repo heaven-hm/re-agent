@@ -20,8 +20,8 @@ uint32_t BinocularOverlay_New(uint32_t parameter1)
   uint16_t extraOutputRegister;
   uint32_t unsignedValue1;
 
-  Qhash_Init(1);
-  unsignedValue1 = Object_Create(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005401f8) & 0xFFFFULL))),0);
-  Qhash_Reset();
+  Mem_PushMode(1);
+  unsignedValue1 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005401f8) & 0xFFFFULL))),0);
+  Mem_PopMode();
   return unsignedValue1;
 }

@@ -17,6 +17,6 @@
 
 void AIDetection_Remove(uint32_t parameter1)
 {
-  DynObj_TryingToRemoveUnrigi(globalData_005c8ac0,parameter1);
+  QTaskList_Remove(globalData_005c8ac0,parameter1);
   return;
 }

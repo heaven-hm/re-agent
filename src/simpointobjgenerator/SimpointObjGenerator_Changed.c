@@ -28,7 +28,7 @@ void SimpointObjGenerator_Changed(int32_t parameter1)
   uint8_t stackArray_80 [128];
 
   codePointer1 = (char *)(parameter1 + 0xf4);
-  integerValue3 = DynObj_Missing(codePointer1);
+  integerValue3 = VirModel_Find(codePointer1);
   if (((integerValue3 == 0) && (codePointer1 != (char *)0x0)) && (*(char *)(parameter1 + 0xf5) != '*')) {
     Game_DataSymbolLoad(stackArray_80,string_Model_s_not_available_0053bcac,codePointer1);
     unsignedValue4 = 0xffffffff;

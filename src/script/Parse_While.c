@@ -20,7 +20,7 @@ uint32_t Parse_While(int32_t parameter1,uint32_t *parameter2)
   uint32_t *unsignedPointer1;
   int32_t integerValue2;
 
-  Sys_While(parameter1);
+  Parse_Keyword(parameter1);
   unsignedPointer1 = (uint32_t *)Mem_Alloc(0x14,4);
   *unsignedPointer1 = 0;
   unsignedPointer1[1] = 0;
@@ -37,7 +37,7 @@ uint32_t Parse_While(int32_t parameter1,uint32_t *parameter2)
     if (integerValue2 != 0) {
       integerValue2 = Lexer_Next(parameter1,parameter1 + 8);
       if (integerValue2 != 0) {
-        integerValue2 = Sys_UnexpectedEndOfFile(parameter1,unsignedPointer1 + 4);
+        integerValue2 = Parse_Block(parameter1,unsignedPointer1 + 4);
         if (integerValue2 != 0) {
           return 1;
         }

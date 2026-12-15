@@ -52,11 +52,11 @@ void MoveRigidObj_Changed(int32_t parameter1,char *parameter2)
     stackIntegerValue_4 = stackIntegerValue_4 + -1;
     floatPointer6 = floatPointer6 + -1;
   } while (-1 < stackIntegerValue_4);
-  unsignedValue3 = DynObj_Missing(parameter1 + 0x180);
+  unsignedValue3 = VirModel_Find(parameter1 + 0x180);
   RigidDynCubeObj_SetModel(parameter1,unsignedValue3);
   MoveRigidObj_Apply(parameter1,parameter1,1);
-  QTask_CleanupTypes(*(uint32_t *)(parameter1 + 0xe8));
-  Car_GunCreate(*(uint32_t *)(parameter1 + 0xe8),parameter1,parameter1);
+  Task_DeleteChildren(*(uint32_t *)(parameter1 + 0xe8));
+  RigidDynCubeObj_CreateMagicObjs(*(uint32_t *)(parameter1 + 0xe8),parameter1,parameter1);
   if (((parameter2 == (char *)0x0) || (*parameter2 == '\0')) &&
      ((unsignedPointer9 = *(uint32_t **)(parameter1 + 8), *unsignedPointer9 != 0 && (unsignedPointer9 != (uint32_t *)0x0)))) {
     do {
@@ -78,6 +78,6 @@ void MoveRigidObj_Changed(int32_t parameter1,char *parameter2)
       unsignedPointer9 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
     } while (unsignedPointer9 != (uint32_t *)0x0);
   }
-  Script_Isexists(parameter1 + 0x1b4,parameter1);
+  VarString_Bind(parameter1 + 0x1b4,parameter1);
   return;
 }

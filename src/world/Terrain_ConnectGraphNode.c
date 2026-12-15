@@ -106,7 +106,7 @@ void Terrain_ConnectGraphNode(double *parameter1)
   localValue_130 = parameter1[6] - localValue_1f0;
   localValue_128 = parameter1[7] - localValue_1e8;
   localValue_120 = parameter1[8] - localValue_1e0;
-  AnimSound_LoadParameters(0);
+  Debug_Log(0);
   if (*(int32_t *)(parameter1 + 0x11) == 0) {
     localValue_210 = 0.8125;
     floatValue15 = (long double)Unresolved_004A56DA();
@@ -183,7 +183,7 @@ void Terrain_ConnectGraphNode(double *parameter1)
     doubleValue2 = 1.0;
   }
   localValue_20c = (int32_t)(int64_t)ROUND((doubleValue2 * (1.0 - (double)localValue_210) + (double)localValue_210) * 255.0);
-  AnimSound_LoadParameters(localValue_20c << 0x18);
+  Debug_Log(localValue_20c << 0x18);
   localValue_1f8 = (uint32_t *)&localValue_1b0;
   floatPointer8 = localValue_74;
   doublePointer14 = localValue_190 + 1;
@@ -342,7 +342,7 @@ void Terrain_ConnectGraphNode(double *parameter1)
   unsignedValue10 = igi_subpiece32((const void *)&(localValue_1a8), 0) & igi_subpiece32((const void *)&(localValue_1b0), 4) & (uint32_t)localValue_1b0;
   if (((unsignedValue9 != 0 || unsignedValue10 != 0) && ((unsignedValue10 & 0x10) == 0)) && (unsignedValue9 != 0)) {
     localValue_20 = localValue_1fc;
-    Terrain_SampleHeightmap
+    TerrainMesh_ClipTriangle
               (localValue_98,localValue_68,localValue_38,localValue_118,localValue_100,localValue_e8,localValue_190,localValue_190 + 2,
                localValue_190 + 4,(uint32_t)localValue_1b0,igi_subpiece32((const void *)&(localValue_1b0), 4),igi_subpiece32((const void *)&(localValue_1a8), 0));
   }

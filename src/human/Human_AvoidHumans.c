@@ -45,13 +45,13 @@ void Human_AvoidHumans(uint32_t parameter1,double *parameter2,double *parameter3
         if (doubleValue2 < 7372.8) {
           localValue_10 = 0;
           localValue_c = 0;
-          floatValue4 = (long double)Vec3_Length(&localValue_20);
+          floatValue4 = (long double)Vec3d_Length(&localValue_20);
           if (floatValue4 < (long double)2252.8) {
             localValue_20 = *parameter2 - *(double *)(integerValue1 + 0x20);
             localValue_10 = 0;
             localValue_c = 0;
             localValue_18 = parameter2[1] - *(double *)(integerValue1 + 0x28);
-            floatValue5 = (long double)Vec3_Length(&localValue_20);
+            floatValue5 = (long double)Vec3d_Length(&localValue_20);
             if ((long double)(double)floatValue4 < floatValue5) {
               *(uint32_t *)parameter3 = *(uint32_t *)parameter2;
               *(uint32_t *)((int32_t)parameter3 + 4) = *(uint32_t *)((int32_t)parameter2 + 4);

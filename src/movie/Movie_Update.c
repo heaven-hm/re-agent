@@ -28,11 +28,11 @@ int32_t Movie_Update(uint32_t *parameter1)
   uint8_t localValue_58 [88];
 
   if (parameter1[1] == 0) {
-    unsignedValue2 = Timer_Now();
+    unsignedValue2 = Timer_GetMs();
     parameter1[1] = unsignedValue2;
   }
   else {
-    integerValue3 = Timer_Now();
+    integerValue3 = Timer_GetMs();
     *parameter1 = (integerValue3 - parameter1[2]) - parameter1[1];
   }
   if (parameter1[0x56] != 0) {
@@ -55,7 +55,7 @@ int32_t Movie_Update(uint32_t *parameter1)
       }
     }
   }
-  integerValue3 = Timer_Now();
+  integerValue3 = Timer_GetMs();
   unsignedValue2 = parameter1[3];
   unsignedValue5 = (integerValue3 - parameter1[2]) - parameter1[1];
   *parameter1 = unsignedValue5;

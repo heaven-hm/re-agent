@@ -24,9 +24,9 @@ void Human_RegisterVarsHandler(int32_t parameter1)
     *(uint8_t *)(parameter1 + 0xcf4) = 1;
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isDead_0053f438,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0xcf5);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0xcf5);
     Game_DataSymbolLoad(stackArray_80,string_s_eTeam_0053f42c,stackArray_c0);
-    SymbolRegister_Int32(stackArray_80,parameter1 + 0xfc);
+    Script_RegisterInt2(stackArray_80,parameter1 + 0xfc);
   }
   return;
 }

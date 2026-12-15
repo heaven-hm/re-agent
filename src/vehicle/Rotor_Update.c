@@ -78,9 +78,9 @@ void Rotor_Update(int32_t parameter1,uint32_t *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue12 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue12 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue5 = Game_GetWorld(parameter1,&stackDoubleValue_18,(float)(floatValue12 * (long double)floatValue1));
-  WorldObject_CommitTransform(unsignedValue5);
+  DynCube_Move(unsignedValue5);
   floatPointer2 = (float *)parameter2[1];
   stackUnsignedValue_40 = (double)((uint64_t)(((uint64_t)(floatPointer2[1] * *(float *)(parameter1 + 0x118) +
                                *(float *)(parameter1 + 0x10c) * *floatPointer2 +
@@ -125,7 +125,7 @@ void Rotor_Update(int32_t parameter1,uint32_t *parameter2)
       }
       (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue6;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      unsignedValue6 = MagicObj_GetEventId();
+      unsignedValue6 = MagicObj_GetMoveEvent();
       if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue6 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer9[7]] != (CodePointer *)0x0)
       {
         (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue6 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer9[7]])

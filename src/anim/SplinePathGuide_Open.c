@@ -29,28 +29,28 @@ void SplinePathGuide_Open(void)
   uint8_t localValue_4 [4];
 
   unsignedValue1 = Task_GetRootType(0,0);
-  globalData_0054ed50 = TaskType_Register(string_SplinePathGuideQTask_0054edbc,0x44,unsignedValue1);
+  globalData_0054ed50 = TaskType_New(string_SplinePathGuideQTask_0054edbc,0x44,unsignedValue1);
   globalData_0054ed52 = QTask_UnableToAllocateEven(0);
   globalData_0054ed53 = QTask_UnableToAllocateEven(0);
-  QTask_TriggerEvent(globalData_0054ed50,1,SplinePathGuideQTask_LoadParameters);
+  QTask_TriggerEvent(globalData_0054ed50,1,SplinePathGuide_Run);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ed50) & 0xFFFFULL))),0,SplinePathGuide_Create);
   unsignedValue1 = Param_GetTableEvent(SplinePathGuide_GetParamTable);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ed50) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(SplinePathGuideQTask_Setup);
+  unsignedValue1 = Param_GetChangedEvent(SplinePathGuide_ParamsChanged);
   QTask_RemoveEventCallback(globalData_0054ed50,unsignedValue1);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ed50) & 0xFFFFULL))),2,
-                     WeatherWaterSky_InvokeTryingToRemoveUnrigi);
+                     SplinePathGuide_Delete);
   globalData_00a83754 = ParamTable_New(5);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_00a83754,localValue_44,localValue_24,unsignedValue1);
+  ParamTable_Add(globalData_00a83754,localValue_44,localValue_24,unsignedValue1);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_00a83754,localValue_44,localValue_20,unsignedValue1);
+  ParamTable_Add(globalData_00a83754,localValue_44,localValue_20,unsignedValue1);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_00a83754,localValue_44,localValue_14,unsignedValue1);
+  ParamTable_Add(globalData_00a83754,localValue_44,localValue_14,unsignedValue1);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_00a83754,localValue_44,localValue_10,unsignedValue1);
+  ParamTable_Add(globalData_00a83754,localValue_44,localValue_10,unsignedValue1);
   unsignedValue1 = Param_Real32(7,0);
-  Script_UndefinedParameterTy(globalData_00a83754,localValue_44,localValue_4,unsignedValue1);
-  globalData_00a83760 = Mem_Alloc8(100);
+  ParamTable_Add(globalData_00a83754,localValue_44,localValue_4,unsignedValue1);
+  globalData_00a83760 = QTaskList_New(100);
   return;
 }

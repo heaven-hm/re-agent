@@ -17,6 +17,6 @@
 
 void PhysicsObjLoad(uint32_t parameter1)
 {
-  Sys_IllegalDeviceNameInP(parameter1,PhysicsObjLoad_Visit,0);
+  File_ScanDir(parameter1,PhysicsObjLoad_Visit,0);
   return;
 }

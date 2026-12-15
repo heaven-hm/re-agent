@@ -19,9 +19,9 @@ bool AICombat_StandRollRight(int32_t parameter1)
 {
   char characterValue1;
 
-  AnimSound_LoadParameters(parameter1,0xffffffff,string_Stand_Roll_right_00541a08);
+  Debug_Log(parameter1,0xffffffff,string_Stand_Roll_right_00541a08);
   *(uint32_t *)(parameter1 + 0x3c80) = 0x3f800000;
   *(uint32_t *)(parameter1 + 0x3df4) = 0xffffffff;
-  characterValue1 = Locomotion_GetState(parameter1,1);
+  characterValue1 = HumanAI_InPose(parameter1,1);
   return characterValue1 != '\0';
 }

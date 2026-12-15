@@ -18,6 +18,6 @@
 void HandiCamFilter_Delete(int32_t parameter1)
 {
   Sprite_Free(parameter1 + 0x34);
-  Heap_FreeEntry(*(uint32_t *)(parameter1 + 0x30));
+  Sprite_Delete(*(uint32_t *)(parameter1 + 0x30));
   return;
 }

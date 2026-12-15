@@ -37,7 +37,7 @@ void FlashBang_Create(int32_t parameter1)
   stackUnsignedValue_1c = 0x4519999a;
   unsignedValue1 = Game_GetWorld(globalData_005c114c + 0x18,&stackUnsignedValue_c,&stackUnsignedValue_18,&stackUnsignedValue_20,0x49480000,0x1000008,0,
                         0x3c6eeeef,0,0x14,0);
-  unsignedValue1 = Script_FormatString(unsignedValue1);
+  unsignedValue1 = Level_GetDynamic(unsignedValue1);
   unsignedValue1 = Particle2D_New(unsignedValue1);
   *(uint32_t *)(parameter1 + 0x38) = unsignedValue1;
   return;

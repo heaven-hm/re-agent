@@ -25,7 +25,7 @@ void Soldier_EnsureWeapon(int32_t parameter1)
 
   integerValue2 = parameter1;
   integerValue1 = parameter1 + 0x4c4;
-  integerValue3 = Table_GetAt(integerValue1,0);
+  integerValue3 = WeaponSlots_Get(integerValue1,0);
   if (integerValue3 == 0) {
     integerValue5 = 0;
     integerValue3 = WeaponType_GetMaxId();

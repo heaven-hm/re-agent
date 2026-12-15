@@ -27,7 +27,7 @@ uint32_t Script_EvalExpr(char *parameter1)
   uint8_t localValue_830 [48];
   uint8_t localValue_800 [2048];
 
-  Script_BufInit(localValue_830,localValue_850,localValue_800,0x800);
+  Lexer_Init(localValue_830,localValue_850,localValue_800,0x800);
   unsignedValue4 = 0xffffffff;
   codePointer5 = parameter1;
   do {

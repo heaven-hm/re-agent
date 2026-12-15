@@ -120,16 +120,16 @@ void ComputerMap_Trace(int32_t parameter1)
     unsignedValue8 = Computer_GetView();
     floatPointer12 = (float *)Viewport_GetCamera(unsignedValue8);
     floatValue19 = (long double)Display_GetAspect();
-    integerValue9 = Display_GetActiveMode();
+    integerValue9 = Display_GetMode();
     integerValue9 = *(int32_t *)(integerValue9 + 4);
     floatValue1 = floatPointer12[0x10];
-    integerValue13 = Display_GetActiveMode();
+    integerValue13 = Display_GetMode();
     localValue_b8 = (((double)(floatValue2 + floatValue2) - (double)integerValue9) * (double)floatValue1) /
                (double)*(int32_t *)(integerValue13 + 4);
-    integerValue9 = Display_GetActiveMode();
+    integerValue9 = Display_GetMode();
     integerValue9 = *(int32_t *)(integerValue9 + 8);
     floatValue2 = floatPointer12[0x10];
-    integerValue13 = Display_GetActiveMode();
+    integerValue13 = Display_GetMode();
     localValue_b0 = ((double)(float)floatValue19 * (double)floatValue2 * ((double)(floatValue3 + floatValue3) - (double)integerValue9)) /
                (double)*(int32_t *)(integerValue13 + 4);
     localValue_114 = (int32_t *)Human_GetList();
@@ -156,7 +156,7 @@ void ComputerMap_Trace(int32_t parameter1)
       doublePointer16 = (double *)((int32_t)doublePointer16 + 4);
       doublePointer18 = (double *)((int32_t)doublePointer18 + 4);
     }
-    Vec3_Normalize(&localValue_d0);
+    Vec3d_Normalize(&localValue_d0);
     localValue_d0 = localValue_d0 * 4096000.0;
     localValue_c8 = localValue_c8 * 4096000.0;
     localValue_c0 = localValue_c0 * 4096000.0;
@@ -181,7 +181,7 @@ void ComputerMap_Trace(int32_t parameter1)
         integerValue13 = DynCubeObj_GetPosition(localValue_108);
         localValue_dc = *(double *)(integerValue13 + 0x10);
         unsignedValue8 = DynCubeObj_GetPosition(localValue_108,&localValue_ec);
-        floatValue19 = (long double)Vec3_DistanceSq(unsignedValue8);
+        floatValue19 = (long double)Vec3d_DistanceSq(unsignedValue8);
         if (floatValue19 < (long double)*(float *)(parameter1 + 0x70) * (long double)167772160.0) {
           byteValue5 = true;
           break;
@@ -204,7 +204,7 @@ void ComputerMap_Trace(int32_t parameter1)
           doublePointer16 = (double *)((int32_t)doublePointer16 + 4);
         }
         localValue_dc = *(double *)(integerValue13 + 0x30);
-        floatValue19 = (long double)Vec3_DistanceSq(integerValue13 + 0x20,&localValue_ec);
+        floatValue19 = (long double)Vec3d_DistanceSq(integerValue13 + 0x20,&localValue_ec);
         if (floatValue19 < (long double)*(float *)(parameter1 + 0x70) * (long double)167772160.0) {
           *(uint8_t *)(integerValue13 + 0x248) = 1;
           *(uint32_t *)(integerValue13 + 0x23c) = 9;
@@ -231,7 +231,7 @@ void ComputerMap_Trace(int32_t parameter1)
         integerValue15 = DynCubeObj_GetPosition(integerValue13);
         localValue_dc = *(double *)(integerValue15 + 0x10);
         unsignedValue8 = DynCubeObj_GetPosition(integerValue13,&localValue_ec);
-        floatValue19 = (long double)Vec3_DistanceSq(unsignedValue8);
+        floatValue19 = (long double)Vec3d_DistanceSq(unsignedValue8);
         if (floatValue19 < (long double)*(float *)(parameter1 + 0x70) * (long double)167772160.0) {
           *(int32_t *)(parameter1 + 0xa4) = integerValue13;
           byteValue4 = true;

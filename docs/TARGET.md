@@ -60,8 +60,9 @@ be used as a name reference:
 - **Script registrar.** The game registers script commands as `(name, function pointer)`
   pairs starting at `0x004B8890`. This image holds 120 pairs; 116 of those names sit at
   the same addresses in the EU symbol vocabulary.
-- **Entry code.** `0x00401000` calls the app-context initialiser, the flow handler and the
-  flow state setter before returning, matching the documented start-up sequence.
+- **Entry code.** `0x00401000` calls the app-context initialiser, opens the modules, creates
+  the flow and sets its request state before returning, matching the documented start-up
+  sequence.
 - **Spot checks.** `0x00403B30` reads the German build flag, `0x00488E90` reads the USA
   level-flow flag, and `0x00441BF0` drives the camera lens track, all at addresses that
   the EU vocabulary assigns to the same roles.

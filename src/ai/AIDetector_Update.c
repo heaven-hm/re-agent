@@ -33,7 +33,7 @@ void AIDetector_Update(int32_t parameter1,uint32_t parameter2,int32_t parameter3
 
   integerValue5 = parameter1;
   integerValue2 = *globalData_005c8ac0;
-  unsignedValue6 = Frames_GetUpdateCounter();
+  unsignedValue6 = Flow_GetFrames();
   unsignedValue6 = unsignedValue6 & 0x80000003;
   if ((int32_t)unsignedValue6 < 0) {
     unsignedValue6 = (unsignedValue6 - 1 | 0xfffffffc) + 1;
@@ -95,7 +95,7 @@ label_0048983b:
           AIDetector_RemoveSlot(integerValue7);
           AIDetector_AddSlot(integerValue5,integerValue8,integerValue3,parameter1);
         }
-        AI_TestCandidate(integerValue5,integerValue7,stackArray_20,parameter2,parameter3);
+        AIDetector_UpdateSlot(integerValue5,integerValue7,stackArray_20,parameter2,parameter3);
       }
       parameter1 = parameter1 + 1;
       localValue_30 = localValue_30 + 4;

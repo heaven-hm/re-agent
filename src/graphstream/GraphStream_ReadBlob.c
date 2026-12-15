@@ -24,6 +24,6 @@ uint32_t GraphStream_ReadBlob(int32_t parameter1,uint32_t parameter2,uint32_t pa
   GraphStream_ReadByte(parameter1,&parameter1);
   GraphStream_ReadInt(integerValue1,localValue_4);
   File_Flush(*(uint32_t *)(integerValue1 + 4));
-  Resource_Unpack(*(uint32_t *)(integerValue1 + 4),parameter2,parameter3);
+  File_Read(*(uint32_t *)(integerValue1 + 4),parameter2,parameter3);
   return 1;
 }

@@ -38,7 +38,7 @@ void DefineGroup(int32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
   stackIntegerValue_84 = 1;
   Script_GetArgString(parameter3,0,stackArray_3e,0x20);
   stackUnsignedValue_40 = 1;
-  unsignedValue1 = Object_Create(parameter2,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054db4a) & 0xFFFFULL))),&stackUnsignedPointer_80);
+  unsignedValue1 = Task_New(parameter2,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054db4a) & 0xFFFFULL))),&stackUnsignedPointer_80);
   Script_SetSymbolContext(string_DefineGroup_00548858,unsignedValue1);
   Script_SetSymbolContext(string_DefineSound_0054884c,unsignedValue1);
   Script_SetSymbolContext(string_DefineGraph_00548840,unsignedValue1);
@@ -46,7 +46,7 @@ void DefineGroup(int32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
   integerValue2 = Script_HasArg(parameter3,1);
   if (integerValue2 != 0) {
     do {
-      Script_GetArg(parameter3,integerValue3);
+      Script_GetArgInt(parameter3,integerValue3);
       integerValue3 = integerValue3 + 1;
       integerValue2 = Script_HasArg(parameter3,integerValue3);
     } while (integerValue2 != 0);

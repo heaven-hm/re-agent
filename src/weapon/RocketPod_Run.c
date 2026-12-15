@@ -86,7 +86,7 @@ void RocketPod_Run(int32_t parameter1)
             doublePointer9 = (double *)((int32_t)doublePointer9 + 4);
             pointerValue14 = pointerValue14 + 1;
           }
-          floatValue15 = (long double)WeaponType_GetConfig();
+          floatValue15 = (long double)Vec3d_YawAngle();
           if ((long double)0.0 <= floatValue15) {
             doublePointer9 = &localValue_4c;
             pointerValue14 = &stackIntegerValue_b8;
@@ -95,7 +95,7 @@ void RocketPod_Run(int32_t parameter1)
               doublePointer9 = (double *)((int32_t)doublePointer9 + 4);
               pointerValue14 = pointerValue14 + 1;
             }
-            floatValue15 = (long double)WeaponType_GetConfig();
+            floatValue15 = (long double)Vec3d_YawAngle();
           }
           else {
             doublePointer9 = &localValue_4c;
@@ -105,7 +105,7 @@ void RocketPod_Run(int32_t parameter1)
               doublePointer9 = (double *)((int32_t)doublePointer9 + 4);
               pointerValue14 = pointerValue14 + 1;
             }
-            floatValue15 = (long double)WeaponType_GetConfig();
+            floatValue15 = (long double)Vec3d_YawAngle();
             floatValue15 = -floatValue15;
           }
           if (floatValue15 < (long double)1.3) {
@@ -149,8 +149,8 @@ void RocketPod_Run(int32_t parameter1)
               }
               localValue_b4 = floatValue1 * 0.0073242188 + 5.0;
               stackUnsignedPointer_b0 = localValue_20;
-              unsignedValue11 = Script_FormatString(parameter1,parameter1,&localValue_64);
-              Menu_VirmodelSNotAvailabl(unsignedValue11);
+              unsignedValue11 = Level_GetDynamic(parameter1,parameter1,&localValue_64);
+              Missile_New(unsignedValue11);
               stackUnsignedPointer_a4 = (uint8_t *)**(uint32_t **)(parameter1 + 0x138);
               stackCodePointer_a8 = (char *)0x427cfe;
               stackCodePointer_a8 = (char *)Game_GetRandom();

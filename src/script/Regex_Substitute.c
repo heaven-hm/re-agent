@@ -34,7 +34,7 @@ void Regex_Substitute(char *parameter1,int32_t parameter2,char *parameter3,uint3
       characterValue1 = parameter3[1];
       parameter3 = parameter3 + 1;
       if ((characterValue1 < '0') || ('9' < characterValue1)) goto label_004b0ad9;
-      Sys_CheckHeap(parameter1 + integerValue2,parameter2 - integerValue2,parameter4,characterValue1 + -0x30);
+      Regex_GetGroup(parameter1 + integerValue2,parameter2 - integerValue2,parameter4,characterValue1 + -0x30);
       unsignedValue3 = 0xffffffff;
       codePointer4 = parameter1;
       do {

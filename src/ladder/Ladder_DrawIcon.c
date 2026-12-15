@@ -20,8 +20,8 @@ void Ladder_DrawIcon(uint32_t parameter1,int32_t *parameter2)
   int32_t integerValue1;
 
   integerValue1 = *parameter2;
-  Display_GetActiveMode();
-  Display_GetActiveMode();
+  Display_GetMode();
+  Display_GetMode();
   StatusScreen_DrawActionIcon(integerValue1,integerValue1 + 0x494);
   return;
 }

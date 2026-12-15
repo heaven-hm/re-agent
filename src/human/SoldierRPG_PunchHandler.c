@@ -52,13 +52,13 @@ void SoldierRPG_PunchHandler(int32_t parameter1,float *parameter2)
     integerValue5 = DynCubeObj_GetPosition(parameter1);
     integerValue6 = DynCubeObj_GetPosition(parameter2[1]);
     stackDoubleValue_3c = *(double *)(integerValue5 + 0x10) - *(double *)(integerValue6 + 0x10);
-    Vec3_Normalize(&stackDoubleValue_4c);
+    Vec3d_Normalize(&stackDoubleValue_4c);
     integerValue5 = 0xe;
     if (stackDoubleValue_4c * stackDoubleValue_34 + stackDoubleValue_44 * stackDoubleValue_2c + stackDoubleValue_3c * stackDoubleValue_24 < 0.0) {
       integerValue5 = 0xd;
     }
     *(int32_t *)(parameter1 + 0x2e8) = integerValue5;
-    Human_GetLimbDamageRecord(floatPointer1,integerValue5);
+    HumanDamage_GetZone(floatPointer1,integerValue5);
     floatValue2 = *(float *)(parameter1 + 0x264 + integerValue5 * 8) * *parameter2;
     *(float *)(parameter1 + 0x260 + integerValue5 * 8) = floatValue2 + *(float *)(parameter1 + 0x260 + integerValue5 * 8);
     floatValue2 = floatValue2 + *floatPointer1;
@@ -88,6 +88,6 @@ void SoldierRPG_PunchHandler(int32_t parameter1,float *parameter2)
   stackUnsignedValue_18 = 1;
   stackUnsignedValue_14 = 0;
   stackFloatValue_4 = stackFloatValue_8;
-  AI_TakeCover(*(uint32_t *)(parameter1 + 0x800),&stackUnsignedValue_1c);
+  HumanAI_Send(*(uint32_t *)(parameter1 + 0x800),&stackUnsignedValue_1c);
   return;
 }

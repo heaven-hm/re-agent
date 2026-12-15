@@ -83,7 +83,7 @@ void M203_RunHandler(int32_t parameter1)
   unsignedValue4 = Game_GetWorld(stackArray_70,stackArray_88,stackArray_b8,1,unsignedValue4);
   Coll_Lines(unsignedValue4);
   if (stackIntegerValue_18 != 0) {
-    FX_SmokeEmit(stackArray_68,1,1,*(uint32_t *)(parameter1 + 0x124),
+    Explosion_Spawn(stackArray_68,1,1,*(uint32_t *)(parameter1 + 0x124),
                  *(float *)(parameter1 + 0x120) * 4096.0,0,0x45800000,3,1,stackArray_70,
                  string_1009_01_1_0053bc88,string_explo_proxy_0054063c,0x15,2,0x47c80000,0);
     QTask_FindType(parameter1);
@@ -106,9 +106,9 @@ void M203_RunHandler(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue10 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue10 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue4 = Game_GetWorld(parameter1,doublePointer7,(float)(floatValue10 * (long double)floatValue1));
-  WorldObject_CommitTransform(unsignedValue4);
+  DynCube_Move(unsignedValue4);
   stackUnsignedValue_cc = 0;
   unsignedPointer9 = stackArray_a0;
   for (integerValue5 = 6; integerValue5 != 0; integerValue5 = integerValue5 + -1) {

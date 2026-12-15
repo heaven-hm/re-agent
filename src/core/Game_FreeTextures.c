@@ -24,7 +24,7 @@ void Game_FreeTextures(void)
   if (0 < globalData_0057bab4) {
     unsignedPointer2 = &globalData_0057b600;
     do {
-      Struct_Clear36(unsignedPointer2);
+      Texture_Free(unsignedPointer2);
       integerValue1 = integerValue1 + 1;
       unsignedPointer2 = unsignedPointer2 + 0x3c;
     } while (integerValue1 < globalData_0057bab4);

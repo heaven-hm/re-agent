@@ -29,7 +29,7 @@ void SCameraControl_AddSymbols(int32_t parameter1)
     (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + integerValue2 * 0x180])(parameter1);
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isDetection_0053c590,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x2a0);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x2a0);
   }
   return;
 }

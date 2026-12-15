@@ -25,7 +25,7 @@ void SoundDefSound_GetRange(int32_t parameter1,float *parameter2)
   if (integerValue1 != 0) {
     shortValue2 = SoundDefGroup_GetType();
     if (*(int16_t *)(integerValue1 + 0x1c) == shortValue2) {
-      floatValue3 = (long double)Vec3_Length(parameter1 + 0xa0);
+      floatValue3 = (long double)Vec3d_Length(parameter1 + 0xa0);
       floatValue3 = floatValue3 + (long double)*(float *)(parameter1 + 0xd8);
       goto label_004e8bb5;
     }

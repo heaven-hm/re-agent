@@ -35,7 +35,7 @@ int32_t Particle2D_New(uint32_t parameter1,uint32_t parameter2,int32_t parameter
   localValue_c = 0;
   localValue_8 = 0;
   localValue_4 = 0;
-  integerValue1 = Object_Create(parameter1,globalData_0054e568,0);
+  integerValue1 = Task_New(parameter1,globalData_0054e568,0);
   DynCubeObj_ClearRenderData(integerValue1);
   DynCube_Add(parameter2,integerValue1,&localValue_18,0x45800000,2);
   *(uint32_t *)(integerValue1 + 0xf8) = parameter12;
@@ -59,7 +59,7 @@ int32_t Particle2D_New(uint32_t parameter1,uint32_t parameter2,int32_t parameter
   }
   *(uint32_t *)(integerValue1 + 0xdc) = parameter11;
   *(uint32_t *)(integerValue1 + 0xec) = parameter13;
-  Qhash_Init(1);
+  Mem_PushMode(1);
   unsignedValue2 = Mem_Alloc(*(int32_t *)(integerValue1 + 0xf8) * 0x58,4);
   *(uint32_t *)(integerValue1 + 0x68) = unsignedValue2;
   unsignedValue2 = Mem_Alloc(*(int32_t *)(integerValue1 + 0xf8) << 2,4);
@@ -72,7 +72,7 @@ int32_t Particle2D_New(uint32_t parameter1,uint32_t parameter2,int32_t parameter
   *(uint32_t *)(integerValue1 + 0x74) = unsignedValue2;
   unsignedValue2 = Mem_Alloc(*(int32_t *)(integerValue1 + 0xf8) * 0x18,4);
   *(uint32_t *)(integerValue1 + 0x78) = unsignedValue2;
-  Qhash_Reset();
+  Mem_PopMode();
   integerValue3 = 0;
   if (0 < *(int32_t *)(integerValue1 + 0xf8)) {
     integerValue4 = 0;

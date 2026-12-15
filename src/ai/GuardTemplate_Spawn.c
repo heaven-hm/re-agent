@@ -26,9 +26,9 @@ void GuardTemplate_Spawn(int32_t parameter1,int32_t parameter2)
   int32_t integerValue7;
   int32_t integerValue8;
 
-  integerValue4 = Object_Create(parameter2,*(uint16_t *)(parameter1 + 0x1c),0);
+  integerValue4 = Task_New(parameter2,*(uint16_t *)(parameter1 + 0x1c),0);
   if (0 < *(int32_t *)(parameter1 + 0x20)) {
-    Script_LevelqtaskidDAlready(*(int32_t *)(parameter1 + 0x20),integerValue4);
+    Level_SetTaskId(*(int32_t *)(parameter1 + 0x20),integerValue4);
   }
   pointerValue5 = *(int32_t **)(parameter1 + 0x24);
   integerValue8 = 0;

@@ -43,7 +43,7 @@ uint32_t File_Load(uint32_t parameter1,uint32_t *parameter2)
     *(int32_t *)(integerValue2 + 0xc) = *pointerValue1;
     *(uint32_t *)(integerValue2 + 0x18) = unsignedValue5;
     *(uint32_t *)(integerValue2 + 0x10) = unsignedValue4;
-    Resource_Unpack(pointerValue1,unsignedValue5,unsignedValue4);
+    File_Read(pointerValue1,unsignedValue5,unsignedValue4);
     File_Control(pointerValue1,0);
     integerValue6 = File_GetError(pointerValue1);
     if (integerValue6 == 0) {

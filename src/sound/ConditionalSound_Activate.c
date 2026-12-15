@@ -24,13 +24,13 @@ void ConditionalSound_Activate(int32_t parameter1)
     *(uint8_t *)(parameter1 + 0xb4) = 1;
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isRun_0053ba44,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0xb0);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0xb0);
     Game_DataSymbolLoad(stackArray_80,string_s_isLastRun_0053ba34,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0xb1);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0xb1);
     Game_DataSymbolLoad(stackArray_80,string_s_isPlaying_0053ba24,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0xb2);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0xb2);
     Game_DataSymbolLoad(stackArray_80,string_s_nPlayTick_0053ba14,stackArray_c0);
-    SymbolRegister_Int32(stackArray_80,parameter1 + 0xac);
+    Script_RegisterInt2(stackArray_80,parameter1 + 0xac);
   }
   return;
 }

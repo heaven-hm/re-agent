@@ -29,28 +29,28 @@ void EditHazeLayer_Init(void)
   uint8_t localValue_10 [8];
   uint8_t localValue_8 [8];
 
-  unsignedValue1 = EditorRigidObj_OnEvent(0,0);
-  unsignedValue1 = TaskType_Register(string_EditHazinglayer_0054f6a0,0x88,unsignedValue1);
+  unsignedValue1 = EditorRigidObj_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_EditHazinglayer_0054f6a0,0x88,unsignedValue1);
   globalData_00a84398 = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,0,EditHazinglayer_Create);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a84398) & 0xFFFFULL))),7,0);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a84398) & 0xFFFFULL))),2,EditHazeLayer_Delete);
-  unsignedValue1 = Param_GetTableEvent(RenderLight_Invoke4);
+  unsignedValue1 = Param_GetTableEvent(EditHazeLayer_GetParams);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a84398) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(EditHazinglayer_LoadParameters);
+  unsignedValue1 = Param_GetChangedEvent(EditHazeLayer_Changed);
   QTask_RemoveEventCallback(globalData_00a84398,unsignedValue1);
-  unsignedValue1 = DynCubeObj_GetMaskVisibleEvent(DiscardTerrain_Prepare);
+  unsignedValue1 = DynCubeObj_GetMaskVisibleEvent(DiscardTerrain_MaskVisible);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a84398) & 0xFFFFULL))),unsignedValue1);
   globalData_00a8439c = ParamTable_New(5);
   unsignedValue1 = Param_ObjectPos(7,0);
-  Script_UndefinedParameterTy(globalData_00a8439c,localValue_88,localValue_60,unsignedValue1);
+  ParamTable_Add(globalData_00a8439c,localValue_88,localValue_60,unsignedValue1);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_00a8439c,localValue_88,localValue_18,unsignedValue1);
+  ParamTable_Add(globalData_00a8439c,localValue_88,localValue_18,unsignedValue1);
   unsignedValue1 = Param_Real32(7,0);
-  Script_UndefinedParameterTy(globalData_00a8439c,localValue_88,localValue_14,unsignedValue1);
+  ParamTable_Add(globalData_00a8439c,localValue_88,localValue_14,unsignedValue1);
   unsignedValue1 = Param_Real64(7,0);
-  Script_UndefinedParameterTy(globalData_00a8439c,localValue_88,localValue_10,unsignedValue1);
+  ParamTable_Add(globalData_00a8439c,localValue_88,localValue_10,unsignedValue1);
   unsignedValue1 = Param_Real64(7,0);
-  Script_UndefinedParameterTy(globalData_00a8439c,localValue_88,localValue_8,unsignedValue1);
+  ParamTable_Add(globalData_00a8439c,localValue_88,localValue_8,unsignedValue1);
   return;
 }

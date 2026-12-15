@@ -19,10 +19,10 @@ void GameMaterial_LoadParameters(void)
 {
   int32_t integerValue1;
 
-  integerValue1 = Qvm_Load(string_LOCAL_material_material_qsc_00538590);
+  integerValue1 = Script_Load(string_LOCAL_material_material_qsc_00538590);
   if (integerValue1 != 0) {
-    Qvm_Execute(integerValue1);
-    Qvm_Cleanup(integerValue1);
+    Script_Run(integerValue1);
+    Script_Free(integerValue1);
     return;
   }
   Error_Show(string_GameMaterial_LoadParameters_Cou_00538558,string_LOCAL_material_material_qsc_00538590);

@@ -20,7 +20,7 @@ void Human_SetPosition(int32_t parameter1,uint32_t *parameter2)
   uint32_t unsignedValue1;
 
   unsignedValue1 = Game_GetWorld(parameter1,parameter2,*(uint32_t *)(parameter1 + 0xa0));
-  WorldObject_CommitTransform(unsignedValue1);
+  DynCube_Move(unsignedValue1);
   HumanView_UpdatePosition(*(uint32_t *)(parameter1 + 0x4ec),parameter1);
   *(uint32_t *)(parameter1 + 2000) = *parameter2;
   *(uint32_t *)(parameter1 + 0x7d4) = parameter2[1];

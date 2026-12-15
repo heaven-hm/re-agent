@@ -26,7 +26,7 @@ void Elevator_ParamsChanged(int32_t parameter1,char *parameter2)
   uint32_t *unsignedPointer7;
   long double floatValue8;
 
-  unsignedValue2 = DynObj_Missing(parameter1 + 0x170);
+  unsignedValue2 = VirModel_Find(parameter1 + 0x170);
   RigidDynCubeObj_SetModel(parameter1,unsignedValue2);
   unsignedValue2 = *(uint32_t *)(parameter1 + 0x1a4);
   unsignedPointer5 = (uint32_t *)(parameter1 + 0x70);
@@ -44,14 +44,14 @@ void Elevator_ParamsChanged(int32_t parameter1,char *parameter2)
   integerValue3 = parameter1 + 0x1c4;
   integerValue6 = 10;
   do {
-    Script_Isexists(integerValue3,parameter1);
+    VarString_Bind(integerValue3,parameter1);
     integerValue3 = integerValue3 + 0x50;
     integerValue6 = integerValue6 + -1;
   } while (integerValue6 != 0);
-  Script_Isexists(parameter1 + 0x534,parameter1);
-  Script_Isexists(parameter1 + 0x4e4,parameter1);
-  Script_Isexists(parameter1 + 0x584,parameter1);
-  floatValue8 = (long double)Physics_SimulateRigidBody(*(uint32_t *)(parameter1 + 0x180));
+  VarString_Bind(parameter1 + 0x534,parameter1);
+  VarString_Bind(parameter1 + 0x4e4,parameter1);
+  VarString_Bind(parameter1 + 0x584,parameter1);
+  floatValue8 = (long double)SplineObj_GetLength(*(uint32_t *)(parameter1 + 0x180));
   floatValue1 = (float)floatValue8;
   *(uint32_t *)(parameter1 + 0x184) = *(uint32_t *)(parameter1 + 0x188);
   if (*(float *)(parameter1 + 0x188) < 0.0) {

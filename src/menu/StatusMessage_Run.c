@@ -39,7 +39,7 @@ void StatusMessage_Run(int32_t parameter1)
         return;
       }
       integerValue3 = StatusScreen_Get(parameter1);
-      FX_RmS(*(uint32_t *)(integerValue3 + 0x4e4));
+      StatusMessageScreen_AddMessage(*(uint32_t *)(integerValue3 + 0x4e4));
       unsignedValue1 = *(uint32_t *)(globalData_00bc2360 + 0x68);
       *(uint8_t *)(parameter1 + 0x1d4) = 1;
       *(uint32_t *)(parameter1 + 0x1c8) = unsignedValue1;

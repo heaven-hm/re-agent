@@ -20,7 +20,7 @@ void AmmoPickup_Close(void)
   uint16_t extraOutputRegister;
 
   QTaskList_Free(globalData_005be304);
-  QTask_InitContext(globalData_0053fe28);
+  TaskEvent_Free(globalData_0053fe28);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be300) & 0xFFFFULL))));
   return;
 }

@@ -272,17 +272,17 @@ void DrawBandFilter(int32_t parameter1)
     unsignedValue6 = stackUnsignedValue_338;
     afStack_2d8[stackUnsignedValue_338] = floatValue1;
     stackUnsignedValue_36c = ((uint64_t)(((uint64_t)(0x4a3c39) << 32) | ((uint64_t)((int32_t)stackUnsignedValue_36c) & 0xFFFFFFFFULL)));
-    unsignedValue2 = QHash_ValueGet();
+    unsignedValue2 = Mem_GetMode();
     stackUnsignedValue_348 = (float)((uint32_t)(((uint64_t)(unsignedValue2) << 24) | ((uint64_t)((uint32_t)stackUnsignedValue_348) & 0xFFFFFFULL)));
     igi_subpiece32((const void *)&(stackUnsignedValue_36c), 0) = 0x4a3c43;
     igi_subpiece32((const void *)&(stackUnsignedValue_36c), 4) = parameter1;
-    Camera_ResetMatrix();
+    BandFilter_FillStripes();
     stackUnsignedValue_36c = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackUnsignedValue_36c), 4)) << 32) | ((uint64_t)(parameter1) & 0xFFFFFFFFULL)));
     stackFloatPointer_370 = (float *)0x4a3c49;
     BandFilter_AddNoise();
     if (igi_subpiece8((const void *)&(stackUnsignedValue_348), 3) == '\0') {
       stackUnsignedValue_36c = ((uint64_t)(((uint64_t)(0x4a3c59) << 32) | ((uint64_t)((int32_t)stackUnsignedValue_36c) & 0xFFFFFFFFULL)));
-      QHash_ValueSet();
+      Mem_SetDefaultMode();
     }
     stackUnsignedValue_36c = 0x935c1000000003;
     stackFloatPointer_370 = (float *)0x10;
@@ -382,12 +382,12 @@ void DrawBandFilter(int32_t parameter1)
       stackUnsignedValue_398 = 4;
       stackIntegerValue_38c = integerValue7;
       (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x7c))(globalData_005ca114);
-      unsignedValue2 = QHash_ValueGet();
+      unsignedValue2 = Mem_GetMode();
       stackUnsignedValue_380 = (int32_t *)((uint32_t)(((uint64_t)(unsignedValue2) << 24) | ((uint64_t)((uint32_t)stackUnsignedValue_380) & 0xFFFFFFULL)));
       BandFilter_FillSolid();
       BandFilter_AddNoise(parameter1);
       if (igi_subpiece8((const void *)&(stackUnsignedValue_380), 3) == '\0') {
-        QHash_ValueSet();
+        Mem_SetDefaultMode();
       }
       Texture_Download(parameter1 + 0x2c,0,0x40,0x10,0x10,3,&globalData_00935c10);
       if (igi_subpiece8((const void *)&(stackUnsignedValue_380), 3) == '\0') {

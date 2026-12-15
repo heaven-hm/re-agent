@@ -54,7 +54,7 @@ void Graph_Create(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x34) = 0;
   *(uint8_t *)(parameter1 + 100) = 0;
   unsignedValue4 = RigidDynCubeObj_GetType();
-  characterValue2 = TaskType_IsDerivedFrom(unsignedValue1,unsignedValue4);
+  characterValue2 = TaskType_IsA(unsignedValue1,unsignedValue4);
   if (characterValue2 != '\0') {
     *(uint8_t *)(parameter1 + 100) = 1;
   }

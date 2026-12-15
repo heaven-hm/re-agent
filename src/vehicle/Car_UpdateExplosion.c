@@ -48,13 +48,13 @@ void Car_UpdateExplosion(int32_t parameter1)
     else {
       localValue_30 = *(float *)(parameter1 + 0x98);
     }
-    floatValue5 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+    floatValue5 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
     integerValue2 = *(int32_t *)(*(int32_t *)(parameter1 + 0x1b4) + 0x2d4);
     floatValue1 = *(float *)(integerValue2 + 0x2ac);
     localValue_30 = (float)(floatValue5 * (long double)localValue_30);
     if (*(int32_t *)(parameter1 + 0x920) == -1) {
       if (floatValue1 == 0.0) {
-        FX_SmokeEmit(parameter1 + 0x20,1,0,0x3f800000,localValue_30 * 0.25,localValue_30 * 0.05,localValue_30 * 0.005,
+        Explosion_Spawn(parameter1 + 0x20,1,0,0x3f800000,localValue_30 * 0.25,localValue_30 * 0.05,localValue_30 * 0.005,
                      3,1,0,string_1009_01_1_0053bc88,string_explo_03_l_0053bc94,0x15,2,0x47c80000,0);
         *(uint32_t *)(parameter1 + 0x920) = 10;
         return;
@@ -65,11 +65,11 @@ void Car_UpdateExplosion(int32_t parameter1)
         do {
           unsignedValue3 = Game_GetRandom(0x1e);
           unsignedValue3 = Random_Int(unsignedValue3);
-          WeaponType_UpdateAnim(&localValue_20,parameter1,*unsignedPointer4);
+          Model_GetPoint(&localValue_20,parameter1,*unsignedPointer4);
           localValue_20 = localValue_20 + *(double *)(parameter1 + 0x20);
           localValue_18 = localValue_18 + *(double *)(parameter1 + 0x28);
           localValue_10 = localValue_10 + *(double *)(parameter1 + 0x30);
-          FX_SmokeEmit(&localValue_20,1,unsignedValue3,0x3f800000,0x46400000,0x45400000,0x45400000,3,2,0,
+          Explosion_Spawn(&localValue_20,1,unsignedValue3,0x3f800000,0x46400000,0x45400000,0x45400000,3,2,0,
                        string_1009_01_1_0053bc88,string_explo_03_l_0053bc94,0x15,2,0x47c80000,0);
           unsignedPointer4 = unsignedPointer4 + 1;
           localValue_30 = (float)((int32_t)localValue_30 + -1);
@@ -85,13 +85,13 @@ void Car_UpdateExplosion(int32_t parameter1)
       localValue_18 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localValue_18), 4)) << 32) | ((uint64_t)(0x3f800000) & 0xFFFFFFFFULL)));
       localValue_28 = localValue_2c;
       localValue_24 = localValue_2c;
-      unsignedValue3 = Script_FormatString(integerValue2 + 0x2b0,parameter1 + 0x20,parameter1 + 0x70,&localValue_20,&localValue_2c);
+      unsignedValue3 = Level_GetDynamic(integerValue2 + 0x2b0,parameter1 + 0x20,parameter1 + 0x70,&localValue_20,&localValue_2c);
       EditRigidObj_New(unsignedValue3);
       localValue_30 = (float)Game_GetWorld();
-      QTask_CleanupTypes(parameter1);
+      Task_DeleteChildren(parameter1);
       *(uint32_t *)(parameter1 + 0x748) = 0;
       Vehicle_DeleteParts(parameter1);
-      Car_Cleanup(parameter1,&localValue_30);
+      Car_OnWorldEvent1(parameter1,&localValue_30);
       *(uint8_t *)(parameter1 + 0x2ed5) = 1;
     }
   }

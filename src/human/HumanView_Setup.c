@@ -36,7 +36,7 @@ void HumanView_Setup(int32_t parameter1,uint32_t parameter2)
       HumanView_ApplyRot(parameter1);
       unsignedValue4 = BoneDynCubeObj_GetType();
       (**(CodePointer **)(&globalData_00a982e0 + (unsignedValue4 & 0xffff) * 4))(parameter1,parameter2);
-      integerValue2 = Table_GetAt(integerValue1 + 0x4c4,0);
+      integerValue2 = WeaponSlots_Get(integerValue1 + 0x4c4,0);
       if (integerValue2 != 0) {
         stackArray_48[0] = 1;
         unsignedValue4 = Gun_GetEvent2();

@@ -52,9 +52,9 @@ void Gun_MoveHandler(int32_t parameter1,uint32_t *parameter2)
     else {
       floatValue2 = *(float *)(parameter1 + 0x98);
     }
-    floatValue7 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+    floatValue7 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
     unsignedValue3 = Game_GetWorld(parameter1,*parameter2,(float)(floatValue7 * (long double)floatValue2));
-    WorldObject_CommitTransform(unsignedValue3);
+    DynCube_Move(unsignedValue3);
   }
   unsignedPointer5 = (uint32_t *)parameter2[1];
   unsignedPointer6 = (uint32_t *)(parameter1 + 0x70);
@@ -64,7 +64,7 @@ void Gun_MoveHandler(int32_t parameter1,uint32_t *parameter2)
     unsignedPointer6 = unsignedPointer6 + 1;
   }
   doublePointer1 = (double *)(parameter1 + 0x178);
-  WeaponType_UpdateAnim(doublePointer1,parameter1,2);
+  Model_GetPoint(doublePointer1,parameter1,2);
   *doublePointer1 = *(double *)(parameter1 + 0x20) + *doublePointer1;
   *(double *)(parameter1 + 0x180) = *(double *)(parameter1 + 0x28) + *(double *)(parameter1 + 0x180);
   *(double *)(parameter1 + 0x188) = *(double *)(parameter1 + 0x30) + *(double *)(parameter1 + 0x188);

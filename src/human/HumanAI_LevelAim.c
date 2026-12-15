@@ -33,7 +33,7 @@ void HumanAI_LevelAim(float parameter1)
   floatValue1 = floatValue2;
 label_00451437:
   parameter1 = floatValue1;
-  AnimSound_LoadParameters(integerValue3,0xffffffff,string_A_f_CA_f_0053deac,(double)floatValue4,(double)parameter1);
+  Debug_Log(integerValue3,0xffffffff,string_A_f_CA_f_0053deac,(double)floatValue4,(double)parameter1);
   *(float *)(integerValue3 + 0x3c78) = parameter1 * 0.31830987;
   return;
 }

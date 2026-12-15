@@ -22,7 +22,7 @@ void Profile_ApplyPerformance(void)
   uint32_t unsignedValue3;
   uint32_t localValue_4;
 
-  integerValue2 = Config_GetActivePlayerProfileRecord();
+  integerValue2 = Profile_GetActive();
   unsignedValue1 = *(uint32_t *)(integerValue2 + 0x18);
   if ((unsignedValue1 & 1) == 0) {
     localValue_4 = unsignedValue1 & 2;
@@ -32,8 +32,8 @@ void Profile_ApplyPerformance(void)
   }
   integerValue2 = Texture_GetSetLODId();
   (*(CodePointer *)(&globalData_00a94e84)[integerValue2])(&localValue_4);
-  App_ContextSetTerrainLightmapsUsed(~unsignedValue1 >> 2 & 1);
-  App_ContextSetLightmapsUsed(~unsignedValue1 >> 3 & 1);
+  AppContext_SetTerrainLightmapsUsed(~unsignedValue1 >> 2 & 1);
+  AppContext_SetLightmapsUsed(~unsignedValue1 >> 3 & 1);
   if ((unsignedValue1 & 0x10) == 0) {
     if ((unsignedValue1 & 0x20) == 0) {
       unsignedValue3 = 0xa3;

@@ -42,9 +42,9 @@ void HumanPlayer_UpdateLadder(float parameter1)
     Human_ShowShadow(floatValue1);
     Human_EnableCollision(floatValue1);
     Human_ClearExactMotion(floatValue1);
-    Human_ViewCam(floatValue1,1);
+    HumanViewCam(floatValue1,1);
     HumanPlayer_ClearFlagD44(floatValue1);
-    Human_StateAnimation(floatValue1,0,0);
+    Human_PlayAnimSlot(floatValue1,0,0);
     if ((*(uint32_t *)((int32_t)floatValue1 + 0x2f4) & 0x20000) == 0) {
       return;
     }
@@ -54,7 +54,7 @@ void HumanPlayer_UpdateLadder(float parameter1)
   }
   else {
     if (*(char *)((int32_t)floatValue1 + 0xd7b) == '\0') {
-      WeaponType_UpdateAnim(&localValue_30,integerValue2,2);
+      Model_GetPoint(&localValue_30,integerValue2,2);
       localValue_10 = (double)(*(float *)(integerValue2 + 0x84) * 3915.776 + *(float *)(integerValue2 + 0x80) * 1515.52);
       localValue_8 = (double)(*(float *)(integerValue2 + 0x90) * 3915.776 + *(float *)(integerValue2 + 0x8c) * 1515.52);
       localValue_30 = (double)*(float *)(integerValue2 + 0x78) * 3915.776 +
@@ -68,7 +68,7 @@ void HumanPlayer_UpdateLadder(float parameter1)
       *(uint32_t *)((int32_t)floatValue1 + 0xd80) = 0;
     }
     else {
-      WeaponType_UpdateAnim(&localValue_30,integerValue2,3);
+      Model_GetPoint(&localValue_30,integerValue2,3);
       localValue_10 = (double)(*(float *)(integerValue2 + 0x84) * 3481.6 - *(float *)(integerValue2 + 0x80) * 1638.4);
       localValue_8 = (double)(*(float *)(integerValue2 + 0x90) * 3481.6 - *(float *)(integerValue2 + 0x8c) * 1638.4);
       localValue_30 = ((double)*(float *)(integerValue2 + 0x78) * 3481.6 -
@@ -97,7 +97,7 @@ void HumanPlayer_UpdateLadder(float parameter1)
     Human_HideShadow(floatValue1);
     Human_LeaveGround(floatValue1);
     Human_SetExactMotion(floatValue1);
-    Human_ViewCam(floatValue1,3);
+    HumanViewCam(floatValue1,3);
     HumanPlayer_SetFlagD44(floatValue1);
     *(uint32_t *)((int32_t)floatValue1 + 0xd7c) = *(uint32_t *)(integerValue2 + 0x138);
     if (*(char *)((int32_t)floatValue1 + 0xd7b) == '\0') {

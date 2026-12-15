@@ -22,18 +22,18 @@ void SoldierRPG_StandEnter(int32_t parameter1,int32_t parameter2)
   *(uint8_t *)(parameter2 + 0x33d) = 0;
   *(uint8_t *)(parameter2 + 0x696) = 0;
   if (*(int32_t *)(parameter2 + 0xcfc) == -1) {
-    Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
+    Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
     *(CodePointer **)(parameter1 + 0x14) = SoldierRPG_StandUpdate;
     return;
   }
   integerValue1 = Anim_Exists(parameter2 + 0x68,0,*(int32_t *)(parameter2 + 0xcfc));
   if (integerValue1 == 0) {
     Warning_Show(string_Animation_d_not_found_0053e628,*(uint32_t *)(parameter2 + 0xcfc));
-    Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
+    Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
     *(CodePointer **)(parameter1 + 0x14) = SoldierRPG_StandUpdate;
     return;
   }
-  Bones_PlayAnimation(parameter2 + 0x68,0,*(uint32_t *)(parameter2 + 0xcfc),0,0);
+  Anim_Play(parameter2 + 0x68,0,*(uint32_t *)(parameter2 + 0xcfc),0,0);
   *(CodePointer **)(parameter1 + 0x14) = SoldierRPG_StandUpdate;
   return;
 }

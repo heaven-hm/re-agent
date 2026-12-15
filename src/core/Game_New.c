@@ -17,6 +17,6 @@
 
 uint32_t Game_New(uint32_t parameter1)
 {
-  Object_Create(parameter1,globalData_0057b1a2,0);
+  Task_New(parameter1,globalData_0057b1a2,0);
   return globalData_0057babc;
 }

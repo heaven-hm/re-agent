@@ -98,11 +98,11 @@ void AIStationaryGun_Move(int32_t parameter1,uint32_t *parameter2)
   else {
     stackFloatValue_6c = *(float *)(parameter1 + 0x98);
   }
-  floatValue17 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
-  WorldObject_CommitTransform
+  floatValue17 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  DynCube_Move
             (*(uint32_t *)(parameter1 + 0x68),parameter1,&stackDoubleValue_40,(float)(floatValue17 * (long double)stackFloatValue_6c)
             );
-  Mat33_RotateZ(afStack_68,*(uint32_t *)(parameter1 + 0x1c0));
+  Matrix_SetRotZ(afStack_68,*(uint32_t *)(parameter1 + 0x1c0));
   floatValue1 = afStack_68[3] * *(float *)(parameter1 + 0x10c) +
           afStack_68[0] * *(float *)(parameter1 + 0x108) + stackFloatValue_50 * *(float *)(parameter1 + 0x110);
   floatValue4 = stackFloatValue_58 * *(float *)(parameter1 + 0x10c) +
@@ -150,7 +150,7 @@ void AIStationaryGun_Move(int32_t parameter1,uint32_t *parameter2)
     floatPointer13 = floatPointer13 + 1;
     floatPointer12 = floatPointer12 + 1;
   }
-  Weapon_ReloadClip(parameter1);
+  AIStationaryGun_PlaceWeapon(parameter1);
   unsignedPointer14 = *(uint32_t **)(parameter1 + 8);
   if ((((*unsignedPointer14 != 0) && (unsignedPointer14 != (uint32_t *)0x0)) &&
       (stackUnsignedValue_94 = (double)((uint64_t)(((uint64_t)((float *)(parameter1 + 0x70)) << 32) | ((uint64_t)(parameter1 + 0x20) & 0xFFFFFFFFULL))), *unsignedPointer14 != 0)) &&
@@ -165,7 +165,7 @@ void AIStationaryGun_Move(int32_t parameter1,uint32_t *parameter2)
       }
       (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue9;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      unsignedValue9 = MagicObj_GetEventId();
+      unsignedValue9 = MagicObj_GetMoveEvent();
       if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue9 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer14[7]] != (CodePointer *)0x0)
       {
         (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue9 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer14[7]])

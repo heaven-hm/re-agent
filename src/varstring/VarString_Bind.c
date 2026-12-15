@@ -43,7 +43,7 @@ void VarString_Bind(uint32_t *parameter1,uint32_t parameter2)
   if (0 < (int32_t)parameter1[0x13]) {
     unsignedPointer6 = parameter1 + 3;
     do {
-      Qtask_UpdateList(*unsignedPointer6);
+      TaskRef_Remove(*unsignedPointer6);
       *unsignedPointer6 = 0;
       integerValue8 = integerValue8 + 1;
       unsignedPointer6 = unsignedPointer6 + 1;
@@ -147,10 +147,10 @@ void VarString_Bind(uint32_t *parameter1,uint32_t parameter2)
     Mem_Free(parameter1[1]);
     parameter1[1] = 0;
   }
-  characterValue1 = QHash_ValueGet();
+  characterValue1 = Mem_GetMode();
   if (characterValue1 == '\0') {
-    QHash_ValueSet();
-    Sys_ScriptStackUnderflow(0);
+    Mem_SetDefaultMode();
+    Script_PushWarningLevel(0);
     unsignedValue3 = 0xffffffff;
     codePointer5 = localValue_400;
     do {
@@ -163,11 +163,11 @@ void VarString_Bind(uint32_t *parameter1,uint32_t parameter2)
     parameter1[1] = unsignedValue2;
     unsignedValue2 = Script_ParseExpr(localValue_400);
     parameter1[2] = unsignedValue2;
-    Sys_ScriptStackOverflow();
+    Script_PopWarningLevel();
     Mem_ClearMode();
   }
   else {
-    Sys_ScriptStackUnderflow(0);
+    Script_PushWarningLevel(0);
     unsignedValue3 = 0xffffffff;
     codePointer5 = localValue_400;
     do {
@@ -180,7 +180,7 @@ void VarString_Bind(uint32_t *parameter1,uint32_t parameter2)
     parameter1[1] = unsignedValue2;
     unsignedValue2 = Script_ParseExpr(localValue_400);
     parameter1[2] = unsignedValue2;
-    Sys_ScriptStackOverflow();
+    Script_PopWarningLevel();
   }
   unsignedValue3 = 0xffffffff;
   codePointer5 = localValue_400;

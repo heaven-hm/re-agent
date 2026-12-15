@@ -58,7 +58,7 @@ void InputBox_LoadParameters(int32_t parameter1)
     stackFloatValue_18c = 0.0;
   }
   unsignedValue4 = MenuWindow_GetType();
-  integerValue5 = StatusScreen_GetEvent_004E7530();
+  integerValue5 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue4 + integerValue5 * 0x180])(parameter1);
   if (*(int32_t *)(parameter1 + 0x19c) != 0) {
     integerValue5 = *(int32_t *)(parameter1 + 0x20);
@@ -99,8 +99,8 @@ void InputBox_LoadParameters(int32_t parameter1)
     *(float *)(*(int32_t *)(parameter1 + 0x19c) + 0x10) = stackFloatValue_18c;
     Text_DrawAlt(*(uint32_t *)(parameter1 + 0x19c));
     if (*(char *)(parameter1 + 0x195) != '\0') {
-      integerValue6 = Frames_GetUpdateCounter();
-      integerValue7 = Frames_Get();
+      integerValue6 = Flow_GetFrames();
+      integerValue7 = Flow_GetFps();
       if (((integerValue6 << 1) / integerValue7 & 1U) != 0) {
         Unresolved_004A5500(acStack_12c,codePointer10,*(size_t *)(parameter1 + 0x1a0));
         integerValue6 = *(int32_t *)(parameter1 + 0x1a0);

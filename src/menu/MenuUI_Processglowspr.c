@@ -37,13 +37,13 @@ void MenuUI_Processglowspr(int32_t parameter1,uint32_t parameter2)
       *(uint32_t *)(parameter1 + 0x114) = 0;
     }
     if (integerValue3 != 0) {
-      integerValue5 = Display_GetActiveMode();
+      integerValue5 = Display_GetMode();
       integerValue5 = *(int32_t *)(integerValue5 + 4);
       integerValue1 = *(int32_t *)(parameter1 + 0x20);
-      integerValue6 = Display_GetActiveMode();
+      integerValue6 = Display_GetMode();
       integerValue6 = *(int32_t *)(integerValue6 + 8);
       integerValue2 = *(int32_t *)(parameter1 + 0x24);
-      unsignedValue4 = Menu_LocalSS(*(uint32_t *)(parameter1 + 0x44),parameter1 + 0x54);
+      unsignedValue4 = MenuManager_GetString(*(uint32_t *)(parameter1 + 0x44),parameter1 + 0x54);
       integerValue3 = Text_New(integerValue3,(float)((integerValue5 >> 1) + -0x140 + integerValue1),
                        (float)((integerValue6 >> 1) + -0xf0 + integerValue2),unsignedValue4);
       *(int32_t *)(parameter1 + 0x114) = integerValue3;
@@ -54,7 +54,7 @@ void MenuUI_Processglowspr(int32_t parameter1,uint32_t parameter2)
       *(uint32_t *)(parameter1 + 0x2c) = unsignedValue4;
     }
   }
-  Script_Isexists((int32_t *)(parameter1 + 0x11c),parameter1);
+  VarString_Bind((int32_t *)(parameter1 + 0x11c),parameter1);
   if (*(int32_t *)(parameter1 + 0x11c) != 0) {
     *(uint8_t *)(parameter1 + 0x4c) = 1;
   }

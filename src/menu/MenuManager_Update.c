@@ -22,7 +22,7 @@ void MenuManager_Update(int32_t parameter1,char *parameter2)
   unsignedValue1 = Task_FindById(*(uint32_t *)(parameter1 + 0x20));
   *(uint32_t *)(parameter1 + 0x30) = unsignedValue1;
   if ((parameter2 == (char *)0x0) || (*parameter2 == '\0')) {
-    Menu_PlayMusic(parameter1,unsignedValue1);
+    MenuManager_ArrangeWindow(parameter1,unsignedValue1);
   }
   else {
     MenuManager_LoadResources(parameter1);

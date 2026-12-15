@@ -67,7 +67,7 @@ void CarAI_Drive(int32_t parameter1)
     doublePointer1 = (double *)((int32_t)doublePointer1 + 4);
     pointerValue3 = pointerValue3 + 1;
   }
-  floatValue4 = (long double)WeaponType_GetConfig();
+  floatValue4 = (long double)Vec3d_YawAngle();
   if (floatValue4 <= (long double)0.17453294) {
     if (-0.17453294 <= (float)floatValue4) {
       *(float *)(parameter1 + 0x5c) = (float)floatValue4 * -1.9098593;

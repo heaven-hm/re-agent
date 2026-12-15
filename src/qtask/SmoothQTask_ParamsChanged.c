@@ -42,7 +42,7 @@ void SmoothQTask_ParamsChanged(int32_t parameter1,char *parameter2)
       unsignedPointer3 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
     } while (unsignedPointer3 != (uint32_t *)0x0);
   }
-  Script_Isexists(parameter1 + 0xa8,parameter1);
+  VarString_Bind(parameter1 + 0xa8,parameter1);
   *(uint32_t *)(parameter1 + 0x68) = *(uint32_t *)(parameter1 + 0x78);
   *(uint32_t *)(parameter1 + 0x6c) = *(uint32_t *)(parameter1 + 0x7c);
   return;

@@ -22,24 +22,24 @@ int32_t PatrolRoute_Advance(int32_t parameter1)
   int32_t integerValue3;
   int32_t integerValue4;
 
-  integerValue2 = PatrolPath_OnTick(parameter1);
+  integerValue2 = PatrolRoute_Next(parameter1);
   integerValue4 = integerValue2;
   if (integerValue2 != 0) {
-    integerValue3 = PatrolPathCommand_Process(integerValue2);
+    integerValue3 = PatrolPathCommand_GetType(integerValue2);
     if (integerValue3 == 6) {
       if (integerValue2 == *(int32_t *)(parameter1 + 8)) {
         return 0;
       }
       *(int32_t *)(parameter1 + 4) = integerValue2;
       *(int32_t *)(parameter1 + 8) = integerValue2;
-      integerValue4 = PatrolPath_OnTick(parameter1);
+      integerValue4 = PatrolRoute_Next(parameter1);
       if (integerValue4 == integerValue2) {
         return 0;
       }
       if (integerValue4 == 0) {
         return 0;
       }
-      integerValue3 = PatrolPathCommand_Process(integerValue4);
+      integerValue3 = PatrolPathCommand_GetType(integerValue4);
     }
     if (1 < integerValue3) {
       if (integerValue3 < 4) {

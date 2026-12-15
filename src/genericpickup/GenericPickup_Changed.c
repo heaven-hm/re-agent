@@ -22,7 +22,7 @@ void GenericPickup_Changed(int32_t parameter1)
   uint32_t unsignedValue3;
   long double floatValue4;
 
-  integerValue2 = DynObj_Missing(parameter1 + 0x108);
+  integerValue2 = VirModel_Find(parameter1 + 0x108);
   if (integerValue2 != 0) {
     RigidDynCubeObj_SetModel(parameter1,integerValue2);
   }
@@ -44,9 +44,9 @@ void GenericPickup_Changed(int32_t parameter1)
     else {
       floatValue1 = *(float *)(parameter1 + 0x98);
     }
-    floatValue4 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+    floatValue4 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
     unsignedValue3 = Game_GetWorld(parameter1,parameter1 + 0xf0,(float)(floatValue4 * (long double)floatValue1));
-    WorldObject_CommitTransform(unsignedValue3);
+    DynCube_Move(unsignedValue3);
     unsignedValue3 = DynCubeObj_GetPosition(parameter1);
     unsignedValue3 = Game_GetWorld(parameter1,unsignedValue3);
     Sector_MoveObject(unsignedValue3);

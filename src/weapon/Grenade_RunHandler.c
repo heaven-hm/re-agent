@@ -36,7 +36,7 @@ void Grenade_RunHandler(int32_t parameter1)
   if (aiStack_80[0] != 0) {
     *(int32_t *)(parameter1 + 0x720) = aiStack_80[0] + -1;
     Grenade_UpdatePhysics(parameter1);
-    Weapon_GrenadeBnc1(parameter1);
+    Grenade_UpdateBounce(parameter1);
     unsignedPointer7 = *(uint32_t **)(parameter1 + 8);
     if ((*unsignedPointer7 != 0) && (unsignedPointer7 != (uint32_t *)0x0)) {
       do {
@@ -96,7 +96,7 @@ label_00476b6a:
     floatValue8 = (float)unsignedPointer3[1] * 4096.0;
     unsignedValue5 = *unsignedPointer3;
   }
-  FX_SmokeEmit(integerValue1,1,1,unsignedValue5,floatValue8,floatValue9,0x45c00000,3,1,stackArray_70,string_1009_01_1_0053bc88,
+  Explosion_Spawn(integerValue1,1,1,unsignedValue5,floatValue8,floatValue9,0x45c00000,3,1,stackArray_70,string_1009_01_1_0053bc88,
                string_explo_02_m_0053c690,0x15,2,0x47200000,0);
 label_00476c20:
   QTask_FindType(parameter1);

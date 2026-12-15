@@ -57,7 +57,7 @@ uint32_t KnifeStab_Try(uint32_t *parameter1,uint32_t parameter2)
   localValue_e0 = 0;
   localValue_dc = 0;
   localValue_d8 = 0;
-  Mat33_PostRotateZ(localValue_b0,parameter1[5],parameter2);
+  Matrix_RotateZ(localValue_b0,parameter1[5],parameter2);
   localValue_d4 = localValue_ac;
   localValue_100 = (double)localValue_a0 * 8192.0;
   unsignedPointer6 = (uint32_t *)parameter1[2];
@@ -97,7 +97,7 @@ uint32_t KnifeStab_Try(uint32_t *parameter1,uint32_t parameter2)
       unsignedValue4 = Game_GetEvent9();
       if ((&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(localValue_70[0] + 0x1c)] != 0) {
         unsignedValue3 = Human_GetType();
-        characterValue2 = TaskType_IsDerivedFrom
+        characterValue2 = TaskType_IsA
                           (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(localValue_70[0] + 0x1c)) & 0xFFFFULL))),unsignedValue3);
         if ((characterValue2 != '\0') && (*(int32_t *)(localValue_70[0] + 0x800) != 0)) {
           integerValue5 = AI_HasTarget(*(int32_t *)(localValue_70[0] + 0x800));

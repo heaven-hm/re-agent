@@ -46,7 +46,7 @@ void AIAction_FallFlat(uint32_t *parameter1,uint32_t parameter2,uint32_t paramet
   if ((*(int32_t **)(integerValue4 + 0x2c) != (int32_t *)0x0) && (integerValue4 = **(int32_t **)(integerValue4 + 0x2c), integerValue4 != 0)) {
     unsignedValue2 = DynCubeObj_GetPosition(*(uint32_t *)(globalData_005bda58 + 0x14));
     unsignedValue2 = DynCubeObj_GetPosition(integerValue4,unsignedValue2);
-    floatValue6 = (long double)Vec3_Distance(unsignedValue2);
+    floatValue6 = (long double)Vec3d_Distance(unsignedValue2);
     if (floatValue6 < (long double)*(double *)(globalData_005bda58 + 0x3db8)) {
       stackArrayOfPointers_18[0] = (uint8_t *)0x2;
       stackArrayOfPointers_18[2] = (uint8_t *)0x0;
@@ -62,10 +62,10 @@ void AIAction_FallFlat(uint32_t *parameter1,uint32_t parameter2,uint32_t paramet
     }
   }
   integerValue4 = HumanAI_AllocParam(globalData_005bda58);
-  floatValue6 = (long double)Profile_ValueSet(parameter3,0);
+  floatValue6 = (long double)Script_GetArgReal(parameter3,0);
   *(float *)(integerValue4 + 8) = (float)floatValue6;
-  unsignedValue2 = Script_GetArg(parameter3,1);
-  AI_SelectTarget(AIFallFlat_Start,integerValue4,unsignedValue2);
+  unsignedValue2 = Script_GetArgInt(parameter3,1);
+  HumanAI_PushAction(AIFallFlat_Start,integerValue4,unsignedValue2);
   stackArrayOfPointers_18[0] = (uint8_t *)0x2;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;
   stackArrayOfPointers_18[3] = (uint8_t *)0x40000000;

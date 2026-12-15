@@ -23,12 +23,12 @@ void ComputerMap_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_ComputerMap_0053f778,0xac,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_ComputerMap_0053f778,0xac,unsignedValue1);
   globalData_005bdd90 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,ComputerMap_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdd90) & 0xFFFFULL))),1,PickupTrigger_Invoke29);
+  QTask_RemoveEventCallback(unsignedValue1,0,ComputerMap_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdd90) & 0xFFFFULL))),1,ComputerMap_Run);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdd90) & 0xFFFFULL))),2,ComputerMap_Delete);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(MenuUI_InvokeOnEvent);
+  unsignedValue1 = Screen_GetDrawEvent(MenuWindow_Draw);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdd90) & 0xFFFFULL))),unsignedValue1);
   globalData_0053f760 = QTask_UnableToAllocateEven(0);
   Script_RegisterInt16(string_Computer_nZoomLevel_0053f764,&globalData_005bdda0);

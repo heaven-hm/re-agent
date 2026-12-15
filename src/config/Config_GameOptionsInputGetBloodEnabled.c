@@ -23,9 +23,9 @@ void Config_GameOptionsInputGetBloodEnabled(int32_t *parameter1)
   double stackDoubleValue_10;
   uint8_t *stackUnsignedPointer_8;
 
-  integerValue1 = Config_GetActivePlayerProfileRecord();
+  integerValue1 = Profile_GetActive();
   aiStack_18[0] = (int32_t)*(char *)(integerValue1 + 8);
-  integerValue1 = Config_GetActivePlayerProfileRecord();
+  integerValue1 = Profile_GetActive();
   stackUnsignedPointer_8 = &globalData_00567c74;
   stackDoubleValue_10 = (double)(int32_t)*(char *)(integerValue1 + 8);
   pointerValue2 = aiStack_18;

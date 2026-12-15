@@ -38,28 +38,28 @@ void MenuScreen_Process(int32_t parameter1,uint32_t parameter2)
       globalData_0057bc0c = 0xc;
     }
     if (*(int32_t *)(parameter1 + 0x98) != 0) {
-      integerValue2 = Picture_GetWidth(*(int32_t *)(parameter1 + 0x98));
+      integerValue2 = Text_Width(*(int32_t *)(parameter1 + 0x98));
       stackIntegerValue_8 = (int32_t)(int64_t)ROUND(320.0 - (float)integerValue2 * 0.5);
       *(float *)(*(int32_t *)(parameter1 + 0x98) + 4) = (float)(globalData_0057bc0c + stackIntegerValue_8);
-      integerValue2 = Display_GetActiveMode();
+      integerValue2 = Display_GetMode();
       *(float *)(*(int32_t *)(parameter1 + 0x98) + 8) = (float)((*(int32_t *)(integerValue2 + 8) >> 1) + -0xdc);
       *(uint32_t *)(*(int32_t *)(parameter1 + 0x98) + 0x20) = 0;
     }
     if (*(int32_t *)(parameter1 + 0x94) != 0) {
       *(uint32_t *)(*(int32_t *)(parameter1 + 0x94) + 0x20) = 0;
-      integerValue2 = Display_GetActiveMode();
+      integerValue2 = Display_GetMode();
       *(float *)(*(int32_t *)(parameter1 + 0x94) + 4) = (float)((*(int32_t *)(integerValue2 + 4) >> 1) + -0x140);
-      integerValue2 = Display_GetActiveMode();
+      integerValue2 = Display_GetMode();
       *(float *)(*(int32_t *)(parameter1 + 0x94) + 8) = (float)((*(int32_t *)(integerValue2 + 8) >> 1) + -0xf0);
-      unsignedValue1 = Picture_GetWidth(*(uint32_t *)(parameter1 + 0x94));
+      unsignedValue1 = Text_Width(*(uint32_t *)(parameter1 + 0x94));
       *(uint32_t *)(parameter1 + 0x28) = unsignedValue1;
-      unsignedValue1 = Picture_GetHeight(*(uint32_t *)(parameter1 + 0x94));
+      unsignedValue1 = Text_Height(*(uint32_t *)(parameter1 + 0x94));
       *(uint32_t *)(parameter1 + 0x2c) = unsignedValue1;
     }
   }
-  Script_Isexists(parameter1 + 0xac,parameter1);
-  Script_Isexists(parameter1 + 0xfc,parameter1);
-  Script_Isexists(parameter1 + 0x14c,parameter1);
+  VarString_Bind(parameter1 + 0xac,parameter1);
+  VarString_Bind(parameter1 + 0xfc,parameter1);
+  VarString_Bind(parameter1 + 0x14c,parameter1);
   unsignedValue3 = Param_GetChangedEvent();
   unsignedValue4 = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (unsignedValue4 & 0xffff)])(parameter1,parameter2);

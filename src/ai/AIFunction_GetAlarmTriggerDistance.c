@@ -54,7 +54,7 @@ void AIFunction_GetAlarmTriggerDistance(uint32_t *parameter1)
     return;
   }
   unsignedValue2 = RigidDynCubeObj_GetType();
-  characterValue1 = TaskType_IsDerivedFrom(*(uint16_t *)(integerValue3 + 0x1c),unsignedValue2);
+  characterValue1 = TaskType_IsA(*(uint16_t *)(integerValue3 + 0x1c),unsignedValue2);
   if (characterValue1 == '\0') {
     stackArray_18[0] = 0xffffffff;
     stackDoubleValue_10 = -1.0;
@@ -67,10 +67,10 @@ void AIFunction_GetAlarmTriggerDistance(uint32_t *parameter1)
     }
     return;
   }
-  floatValue5 = (long double)Vec3_Distance(globalData_005bda58 + 0x20,integerValue3 + 0x20);
+  floatValue5 = (long double)Vec3d_Distance(globalData_005bda58 + 0x20,integerValue3 + 0x20);
   stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(floatValue5);
   stackArray_18[0] = stackUnsignedValue_20;
-  floatValue5 = (long double)Vec3_Distance(globalData_005bda58 + 0x20,integerValue3 + 0x20);
+  floatValue5 = (long double)Vec3d_Distance(globalData_005bda58 + 0x20,integerValue3 + 0x20);
   stackDoubleValue_10 = (double)floatValue5;
   stackUnsignedPointer_8 = &globalData_00567c74;
   unsignedPointer4 = stackArray_18;

@@ -22,9 +22,9 @@ void InputBox_Changed(int32_t parameter1,uint32_t parameter2)
   int32_t integerValue3;
   uint32_t unsignedValue4;
 
-  Script_Isexists(parameter1 + 0xa4,parameter1);
-  Script_Isexists(parameter1 + 0xf4,parameter1);
-  Script_Isexists(parameter1 + 0x144,parameter1);
+  VarString_Bind(parameter1 + 0xa4,parameter1);
+  VarString_Bind(parameter1 + 0xf4,parameter1);
+  VarString_Bind(parameter1 + 0x144,parameter1);
   if (*(int32_t *)(parameter1 + 0x19c) != 0) {
     Text_Free(*(int32_t *)(parameter1 + 0x19c));
     *(uint32_t *)(parameter1 + 0x19c) = 0;

@@ -23,17 +23,17 @@ void AILookAtEvent_Update(uint32_t parameter1,int32_t parameter2)
   int32_t stackIntegerValue_8;
 
   integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  integerValue3 = Frames_GetUpdateCounter();
-  AnimSound_LoadParameters
+  integerValue3 = Flow_GetFrames();
+  Debug_Log
             (parameter1,0xffffffff,string_Look_at_event_d_00541b44,*(int32_t *)(integerValue1 + 0x24) - integerValue3);
   if (*(int32_t *)(integerValue1 + 0x24) < 0) {
-    integerValue3 = Frames_GetUpdateCounter();
+    integerValue3 = Flow_GetFrames();
     stackIntegerValue_8 = (int32_t)(int64_t)ROUND(*(float *)(integerValue1 + 0x20) * -30.0);
     *(int32_t *)(integerValue1 + 0x24) = integerValue3 - stackIntegerValue_8;
   }
   characterValue2 = HumanAI_FaceTo(parameter1,integerValue1 + 8,0x3d0efa35,0);
   if (characterValue2 != '\0') {
-    integerValue3 = Frames_GetUpdateCounter();
+    integerValue3 = Flow_GetFrames();
     if (*(int32_t *)(integerValue1 + 0x24) < integerValue3) {
       HumanAI_EndAction(parameter1,parameter2);
     }

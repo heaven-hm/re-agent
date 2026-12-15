@@ -24,7 +24,7 @@ void Display_CreateSurface(uint32_t *parameter1)
 
   unsignedPointer4 = parameter1;
   if (*(char *)((int32_t)parameter1 + 0x2a) != '\0') {
-    FX_UnableToRemoveWinpro(DisplayRender_InvokeRestoreDevice);
+    AppMain_RemoveWinProcCallback(Movie_WinProcCB);
   }
   if (*(char *)(parameter1 + 0x5a) != '\0') {
     pointerValue3 = parameter1 + 0x452;
@@ -51,7 +51,7 @@ void Display_CreateSurface(uint32_t *parameter1)
     integerValue2 = 4;
     do {
       if (*pointerValue3 != 0) {
-        Heap_FreeEntry(*pointerValue3);
+        Sprite_Delete(*pointerValue3);
       }
       pointerValue3 = pointerValue3 + 1;
       integerValue2 = integerValue2 + -1;

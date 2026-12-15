@@ -19,7 +19,7 @@ void SectorObject_SetModel(int32_t parameter1,uint32_t parameter2)
 {
   int32_t integerValue1;
 
-  integerValue1 = DynObj_Missing(parameter2);
+  integerValue1 = VirModel_Find(parameter2);
   if (*(int32_t *)(parameter1 + 0x6c) != integerValue1) {
     *(int32_t *)(parameter1 + 0x6c) = integerValue1;
     *(uint32_t *)(parameter1 + 0x18c) = 0;

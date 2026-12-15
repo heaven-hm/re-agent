@@ -23,16 +23,16 @@ void AnimSound_Open(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_AnimSound_0054ede8,4,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_AnimSound_0054ede8,4,unsignedValue1);
   _globalData_00a83764 = ((uint32_t)(((uint64_t)(globalData_00a83764_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(unsignedValue1,0,AnimSound_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83764) & 0xFFFFULL))),2,AnimSound_LoadParameters);
-  unsignedValue1 = AnimTrigger_GetParseEvent(WeatherWaterSky_Invoke23);
+  QTask_RemoveEventCallback(unsignedValue1,0,Debug_Log);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83764) & 0xFFFFULL))),2,Debug_Log);
+  unsignedValue1 = AnimTrigger_GetParseEvent(AnimSound_Parse);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83764) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = AnimTrigger_GetSizeEvent(WeatherWaterSky_InvokeFormatString);
+  unsignedValue1 = AnimTrigger_GetSizeEvent(AnimSound_GetSize);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a83764) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = AnimTrigger_GetFireEvent(AnimSound_Process);
+  unsignedValue1 = AnimTrigger_GetFireEvent(AnimSound_Fire);
   QTask_RemoveEventCallback(_globalData_00a83764 & 0xffff,unsignedValue1);
-  TaskType_Set(string_TASKTYPE_ANIMSOUND_0054edd4,_globalData_00a83764 & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_ANIMSOUND_0054edd4,_globalData_00a83764 & 0xffff);
   return;
 }

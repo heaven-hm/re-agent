@@ -74,7 +74,7 @@ void SimpointObjContainer_Run(int32_t parameter1)
     *(float *)(parameter1 + 0x58) = floatValue2;
     localValue_24 = *(float *)(parameter1 + 0x5c) * 0.99;
     *(float *)(parameter1 + 0x5c) = localValue_24;
-    Mat33_FromEulerAngles(&localValue_50,floatValue1,floatValue2,localValue_24);
+    Matrix_SetEuler(&localValue_50,floatValue1,floatValue2,localValue_24);
     do {
       floatValue1 = (float)pointerValue8[0x3c];
       pointerValue8[0x3c] = (int32_t)(floatValue3 * floatValue1);

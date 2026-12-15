@@ -55,12 +55,12 @@ void MissionOpen(uint32_t *parameter1)
     if (integerValue2 == 0) {
       codePointer6 = string_mission_qsc_00540a0c;
     }
-    integerValue2 = Sys_ResolveSymbol(0,0,0,codePointer6,acStack_104,1);
+    integerValue2 = Wildcard_Find(0,0,0,codePointer6,acStack_104,1);
     if (integerValue2 != 0) {
-      integerValue2 = Qvm_Load(*parameter1);
+      integerValue2 = Script_Load(*parameter1);
       if (integerValue2 != 0) {
-        Qvm_Execute(integerValue2);
-        Qvm_Cleanup(integerValue2);
+        Script_Run(integerValue2);
+        Script_Free(integerValue2);
         return;
       }
       Error_Show(string_Mission_Open_Couldn_t_load_sc_005409e0,codePointer6);
@@ -70,7 +70,7 @@ void MissionOpen(uint32_t *parameter1)
     }
   }
   else {
-    Sys_IllegalDeviceNameInP(*parameter1,MissionOpen,0);
+    File_ScanDir(*parameter1,MissionOpen,0);
   }
   return;
 }

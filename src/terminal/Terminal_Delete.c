@@ -22,8 +22,8 @@ void Terminal_Delete(int32_t parameter1)
   int32_t integerValue3;
 
   unsignedValue1 = Game_GetTaskList0(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
-  unsignedValue2 = FX_TrailUpdate();
+  QTaskList_Remove(unsignedValue1);
+  unsignedValue2 = ExplodeObject_GetType();
   (**(CodePointer **)(&globalData_00a976e0 + (unsignedValue2 & 0xffff) * 4))(parameter1);
   integerValue3 = Task_GetId(parameter1);
   if (-1 < integerValue3) {

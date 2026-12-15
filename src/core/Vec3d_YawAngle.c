@@ -24,11 +24,11 @@ long double Vec3d_YawAngle(double parameter1,uint32_t parameter2,uint32_t parame
 
   uStack00000014 = 0;
   uStack00000018 = 0;
-  characterValue1 = Vec3_IsZero(&parameter1);
+  characterValue1 = Vec3d_IsZero(&parameter1);
   if (characterValue1 != '\0') {
     return (long double)0.0;
   }
-  Vec3_Normalize(&parameter1);
+  Vec3d_Normalize(&parameter1);
   floatValue2 = (long double)Math_ACos(parameter2,parameter3);
   if (0.0 < parameter1) {
     floatValue2 = -floatValue2;

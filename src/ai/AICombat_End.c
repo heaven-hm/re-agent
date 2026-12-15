@@ -21,12 +21,12 @@ void AICombat_End(int32_t parameter1)
 
   if (*(int32_t *)(parameter1 + 0x3aa8) != 0) {
     AITarget_Remove(*(int32_t *)(parameter1 + 0x3aa8),parameter1,*(uint8_t *)(parameter1 + 0x3aba));
-    Combat_SetAimMode(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0xffffffff);
+    AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0xffffffff);
     *(uint32_t *)(parameter1 + 0x3aa8) = 0;
   }
-  characterValue1 = Locomotion_GetState(parameter1,4);
+  characterValue1 = HumanAI_InPose(parameter1,4);
   if (characterValue1 != '\0') {
-    AI_WriteChannel(parameter1,4,0x3f800000);
+    HumanAI_SetChannel(parameter1,4,0x3f800000);
   }
   return;
 }

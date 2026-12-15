@@ -25,8 +25,8 @@ int32_t SimpointObjContainer_New (uint32_t parameter1,char *parameter2,char *par
   char *codePointer6;
   char *codePointer7;
 
-  unsignedValue2 = Script_FormatString(globalData_00a7a628,0);
-  integerValue3 = Object_Create(unsignedValue2);
+  unsignedValue2 = Level_GetDynamic(globalData_00a7a628,0);
+  integerValue3 = Task_New(unsignedValue2);
   *(uint32_t *)(integerValue3 + 0x20) = parameter1;
   unsignedValue4 = 0xffffffff;
   do {

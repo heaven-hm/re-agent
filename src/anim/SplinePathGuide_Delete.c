@@ -17,6 +17,6 @@
 
 void SplinePathGuide_Delete(uint32_t parameter1)
 {
-  DynObj_TryingToRemoveUnrigi(globalData_00a83760,parameter1);
+  QTaskList_Remove(globalData_00a83760,parameter1);
   return;
 }

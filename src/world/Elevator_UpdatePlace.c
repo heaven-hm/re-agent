@@ -48,7 +48,7 @@ void Elevator_UpdatePlace(float parameter1)
   integerValue3 = (int32_t)parameter1;
   localValue_55 = '\x01';
   if (*(int32_t *)((int32_t)parameter1 + 0x180) != -1) {
-    floatValue8 = (long double)Physics_SimulateRigidBody(*(int32_t *)((int32_t)parameter1 + 0x180));
+    floatValue8 = (long double)SplineObj_GetLength(*(int32_t *)((int32_t)parameter1 + 0x180));
     localValue_54 = (float)floatValue8;
     floatValue1 = *(float *)((int32_t)parameter1 + 0x184);
     if (localValue_54 <= *(float *)((int32_t)parameter1 + 0x184)) {
@@ -99,9 +99,9 @@ void Elevator_UpdatePlace(float parameter1)
       }
     }
     else {
-      integerValue4 = Physics_CheckHullCollision(*(uint32_t *)(integerValue3 + 0x180));
-      Physics_UpdateForces(localValue_50,*(uint32_t *)(integerValue3 + 0x180),0);
-      Physics_UpdateForces(&localValue_28,*(uint32_t *)(integerValue3 + 0x180),integerValue4 + -1);
+      integerValue4 = SplineObj_GetWaypointCount(*(uint32_t *)(integerValue3 + 0x180));
+      SplineObj_GetWaypointPos(localValue_50,*(uint32_t *)(integerValue3 + 0x180),0);
+      SplineObj_GetWaypointPos(&localValue_28,*(uint32_t *)(integerValue3 + 0x180),integerValue4 + -1);
       doubleValue2 = (double)*(float *)(integerValue3 + 0x184) / (double)localValue_54;
       *(double *)(integerValue3 + 0xf0) =
            doubleValue2 * ((double)((uint64_t)(((uint64_t)(stackFloatValue_24) << 32) | ((uint64_t)(localValue_28) & 0xFFFFFFFFULL))) - (double)((uint64_t)(((uint64_t)(localValue_50[1]) << 32) | ((uint64_t)(localValue_50[0]) & 0xFFFFFFFFULL)))
@@ -131,9 +131,9 @@ void Elevator_UpdatePlace(float parameter1)
       else {
         floatValue1 = *(float *)(integerValue3 + 0x98);
       }
-      floatValue8 = (long double)Render_ComputeNormals(*(uint32_t *)(integerValue3 + 0x6c));
+      floatValue8 = (long double)VirModel_GetRadius(*(uint32_t *)(integerValue3 + 0x6c));
       unsignedValue5 = Game_GetWorld(integerValue3,integerValue3 + 0xf0,(float)(floatValue8 * (long double)floatValue1));
-      WorldObject_CommitTransform(unsignedValue5);
+      DynCube_Move(unsignedValue5);
     }
   }
   return;

@@ -20,7 +20,7 @@ void Gun_Cleanup(int32_t parameter1)
   uint32_t unsignedValue1;
 
   unsignedValue1 = Game_GetWorld(parameter1,0);
-  RigidDynCubeObj_Init_004C5710(unsignedValue1);
+  RigidDynCubeObj_Init(unsignedValue1);
   *(uint32_t *)(parameter1 + 0xec) = 0;
   unsignedValue1 = Game_GetWorld(parameter1,0);
   DynCube_ListAdd(unsignedValue1);

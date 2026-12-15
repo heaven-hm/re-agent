@@ -30,15 +30,15 @@ void Wire_GetMatrix(uint32_t parameter1,uint32_t parameter2)
   double localValue_10;
   double localValue_8;
 
-  WeaponType_UpdateAnim(&localValue_18,parameter2,0);
-  WeaponType_UpdateAnim(&localValue_30,parameter2,1);
+  Model_GetPoint(&localValue_18,parameter2,0);
+  Model_GetPoint(&localValue_30,parameter2,1);
   localValue_48 = localValue_30 - localValue_18;
   localValue_40 = localValue_28 - localValue_10;
   localValue_38 = localValue_20 - localValue_8;
-  Vec3_Normalize(&localValue_48);
+  Vec3d_Normalize(&localValue_48);
   localValue_54 = (float)localValue_48;
   localValue_50 = (float)localValue_40;
   localValue_4c = (float)localValue_38;
-  WeaponType_SetCategory(parameter1,&localValue_54);
+  Matrix_SetYAxis(parameter1,&localValue_54);
   return;
 }

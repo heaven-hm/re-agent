@@ -27,10 +27,10 @@ void SoundDefTriggerOnce_Run(int32_t parameter1)
     return;
   }
   if (*(char *)(parameter1 + 0x123) == '\0') {
-    SoundDefTriggerOnce_Update_004EA040(parameter1);
+    SoundDefTriggerOnce_Update(parameter1);
   }
   else {
-    SoundDefTriggerOnce_Update_004EA040(parameter1);
+    SoundDefTriggerOnce_Update(parameter1);
     integerValue2 = Sound_GetRate();
     *(float *)(parameter1 + 0x128) = 1.0 / (float)integerValue2 + *(float *)(parameter1 + 0x128);
   }

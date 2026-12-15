@@ -26,8 +26,8 @@ void LevelStart(int32_t parameter1)
   uint8_t stackArray_200 [256];
   uint8_t stackArray_100 [256];
 
-  Frames_Set(0x1e);
-  Game_TimingBegin();
+  FramesSet(0x1e);
+  Flow_PauseBegin();
   integerValue1 = Mission_Find(globalData_00539560);
   if (integerValue1 == 0) {
     Error_Show(string_The_mission_ID_d_does_not_exist_00539788,globalData_00539560);
@@ -36,22 +36,22 @@ void LevelStart(int32_t parameter1)
     } while( true );
   }
   Game_DataSymbolLoad(&globalData_0057b568,string_LOCAL_s_0053977c,integerValue1 + 0x144);
-  Script_RegisterNamespace(string_MISSION_00539770,&globalData_0057b568);
+  Alias_Set(string_MISSION_00539770,&globalData_0057b568);
   globalData_0057babc = parameter1;
   HumanMonitor_Reset();
-  Camera_ResetFrameCounters(globalData_0057babc + 0x60);
+  Camera_Init(globalData_0057babc + 0x60);
   Game_SetDisplayMode();
   Profile_ApplyPerformance();
   unsignedValue2 = LoadingScreen_Show(9);
   unsignedValue3 = World_New(0xdac);
   *(uint32_t *)(globalData_0057babc + 0x20) = unsignedValue3;
   *(uint32_t *)(globalData_0057babc + 0xe4) = 0;
-  HumanPlayer_UpdateHealth(*(uint32_t *)(globalData_0057babc + 0x20));
+  GameMaterial_Attach(*(uint32_t *)(globalData_0057babc + 0x20));
   globalData_00a44344 = *(uint32_t *)(globalData_0057babc + 0x20);
-  AnimSound_LoadParameters(*(uint32_t *)(globalData_0057babc + 0x20));
+  Debug_Log(*(uint32_t *)(globalData_0057babc + 0x20));
   Game_DataSymbolLoad(stackArray_280,string_sterrain_terrain_0053975c,&globalData_0057b568);
   World_LoadTextures(*(uint32_t *)(globalData_0057babc + 0x20),stackArray_280);
-  DynObj_Createterrainmateria(*(uint32_t *)(globalData_0057babc + 0x20),stackArray_280);
+  Terrain_Load(*(uint32_t *)(globalData_0057babc + 0x20),stackArray_280);
   Texture_SetActiveTMU(0);
   Texture_BeginList(0x3f800000,0xdb840);
   VirModel_RestoreCount();
@@ -64,7 +64,7 @@ void LevelStart(int32_t parameter1)
   Game_DataSymbolLoad(stackArray_100,string_LOCAL_s_0053977c,integerValue1 + 0x344);
   Model_SetDir(stackArray_100);
   unsignedValue3 = ModelFile_Load(integerValue1 + 0x464);
-  Script_CallNativeHandler(unsignedValue3);
+  Level_SetModels(unsignedValue3);
   LoadingScreen_Step(unsignedValue2,1);
   Texture_EndList();
   Texture_SetActiveTMU(0xffffffff);
@@ -73,26 +73,26 @@ void LevelStart(int32_t parameter1)
     integerValue1 = Model_GetInitMethod();
     (*(CodePointer *)(&globalData_00a94e84)[integerValue1])(0);
   }
-  Sound_Load(string_LOCAL_common_sounds_00539738);
-  Sound_Load(string_MISSION_sounds_00539728);
+  SoundLoad(string_LOCAL_common_sounds_00539738);
+  SoundLoad(string_MISSION_sounds_00539728);
   LoadingScreen_Step(unsignedValue2,1);
   unsignedValue3 = Resource_Load(string_LOCAL_common_sprites_sprites_res_00539704,0);
   *(uint32_t *)(globalData_0057babc + 0xe8) = unsignedValue3;
-  Level_LocalCommonSprites();
+  Game_LoadSprites();
   LoadingScreen_Step(unsignedValue2,1);
   unsignedValue3 = Resource_Load(string_LOCAL_common_textures_textures_r_005396e0,0);
   *(uint32_t *)(globalData_0057babc + 0xec) = unsignedValue3;
-  Level_LocalCommonTextures();
+  Game_LoadTextures();
   LoadingScreen_Step(unsignedValue2,1);
-  AI_ComputerComputerRes();
+  ComputerRes_Load();
   LoadingScreen_Step(unsignedValue2,1);
-  FX_LanguageMessagesRes();
+  StatusMessages_Load();
   LoadingScreen_Step(unsignedValue2,1);
-  unsignedValue3 = Game_GetScriptContext();
-  unsignedValue3 = GameScreen_OnEvent(unsignedValue3);
+  unsignedValue3 = Flow_GetScreen();
+  unsignedValue3 = GameScreen_New(unsignedValue3);
   *(uint32_t *)(globalData_0057babc + 0x44) = unsignedValue3;
   unsignedValue3 = Game_Get();
-  unsignedValue3 = Script_ParseEnumString(unsignedValue3);
+  unsignedValue3 = Level_New(unsignedValue3);
   *(uint32_t *)(globalData_0057babc + 0x4c) = unsignedValue3;
   LoadingScreen_Step(unsignedValue2,1);
   Sound_SetUnusedByte(0);
@@ -100,12 +100,12 @@ void LevelStart(int32_t parameter1)
   SoundSys_LoadDefs(parameter1,string_MISSION_sounds_005396b8);
   unsignedValue3 = Game_GetWorld();
   unsignedValue3 = Game_Get(globalData_0057babc + 0x60,unsignedValue3);
-  unsignedValue3 = CameraControlTask_Process(unsignedValue3);
+  unsignedValue3 = CameraControl_New(unsignedValue3);
   unsignedValue4 = TaskRef_Add(unsignedValue3);
   *(uint32_t *)(globalData_0057babc + 0x54) = unsignedValue4;
   unsignedValue4 = Game_GetWorld();
   unsignedValue3 = Game_Get(unsignedValue3,unsignedValue4);
-  CameraControlTask_Action(unsignedValue3);
+  CameraControl_AddListener(unsignedValue3);
   *(uint32_t *)(globalData_0057babc + 0x48) = 0;
   BoneObj_SetFrameRate(0x41f00000);
   if (globalData_00c28c61 != '\0') {
@@ -113,21 +113,21 @@ void LevelStart(int32_t parameter1)
     if (globalData_00c28f80 != '\0') {
       unsignedValue3 = 3;
     }
-    unsignedValue3 = Config_SetGamma(unsignedValue3,0x3dcccccd,0x3d162fc9,0x3d162fc9,0x3dcccccd,0x3d162fc9,0x3d162fc9,
+    unsignedValue3 = Profile_GetKeys(unsignedValue3,0x3dcccccd,0x3d162fc9,0x3d162fc9,0x3dcccccd,0x3d162fc9,0x3d162fc9,
                             0x3dcccccd,0x3d162fc9,0x3d162fc9,0x3dcccccd,0x3d162fc9,0x3d162fc9);
-    unsignedValue3 = Config_SetResolution(unsignedValue3);
-    InputPort_Action(0,unsignedValue3);
+    unsignedValue3 = Profile_GetKeyCount(unsignedValue3);
+    InputPort_Setup(0,unsignedValue3);
     globalData_00bc20a0 = 1;
   }
-  RainDynCubeObj_SetCallback(LevelMission_ProcessLOCALcommontextu);
+  RainDynCubeObj_SetCallback(Game_SetRaining);
   EnvironmentSound_SetListener(globalData_0057babc + 0x60);
   Lod_SendChanged();
   CutScene_SetCamera(globalData_0057babc + 0x60);
   CutScene_SetTicksPerSecond(0x1e);
   integerValue1 = Game_Get();
-  unsignedValue3 = GameScreen_Process(*(uint32_t *)(integerValue1 + 0x44));
+  unsignedValue3 = GameScreen_GetView(*(uint32_t *)(integerValue1 + 0x44));
   CutScene_SetFilterParent(unsignedValue3);
-  Level_LoadObjects(&globalData_0057b568,0x1e);
+  LevelLoad(&globalData_0057b568,0x1e);
   LoadingScreen_Step(unsignedValue2,1);
   integerValue1 = 0;
   do {
@@ -150,7 +150,7 @@ void LevelStart(int32_t parameter1)
       SoundParams_Init(globalData_0057babc + 0x100);
       Mem_ClearMode();
       LoadingScreen_Delete(unsignedValue2);
-      Game_TimingEnd();
+      Flow_PauseEnd();
       return;
     }
   }

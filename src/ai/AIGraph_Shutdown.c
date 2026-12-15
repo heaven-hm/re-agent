@@ -25,7 +25,7 @@ void AIGraph_Shutdown(void)
   QTaskList_Free(globalData_00a7b2cc);
   unsignedValue1 = extraOutputRegister;
   if (globalData_0054e83e != -1) {
-    QTask_InitContext(globalData_0054e83e);
+    TaskEvent_Free(globalData_0054e83e);
     unsignedValue1 = extraOutputRegister;
   }
   TaskType_Free(((uint32_t)(((uint64_t)(unsignedValue1) << 16) | ((uint64_t)(globalData_0054e83c) & 0xFFFFULL))));

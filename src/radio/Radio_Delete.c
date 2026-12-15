@@ -19,10 +19,10 @@ void Radio_Delete(int32_t parameter1)
 {
   uint32_t unsignedValue1;
 
-  unsignedValue1 = FX_TrailUpdate();
+  unsignedValue1 = ExplodeObject_GetType();
   (**(CodePointer **)(&globalData_00a976e0 + (unsignedValue1 & 0xffff) * 4))(parameter1);
   if (*(int32_t *)(parameter1 + 0x238) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x238));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x238));
     *(uint32_t *)(parameter1 + 0x238) = 0;
   }
   VarString_Free(parameter1 + 0x244);

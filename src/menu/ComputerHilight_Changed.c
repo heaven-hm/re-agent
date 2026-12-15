@@ -61,12 +61,12 @@ label_0046861f:
       integerValue5 = integerValue5 + 1;
     } while (integerValue7 < 0x4fc);
   }
-  Qhash_Init(1);
+  Mem_PushMode(1);
   unsignedValue3 = Script_EvalExpr(parameter1 + 0x294);
   *(uint32_t *)(parameter1 + 0x2b4) = unsignedValue3;
   unsignedValue3 = Script_EvalExpr(parameter1 + 0x2b8);
   *(uint32_t *)(parameter1 + 0x2d8) = unsignedValue3;
-  Qhash_Reset();
-  Script_Isexists(parameter1 + 0x38,parameter1);
+  Mem_PopMode();
+  VarString_Bind(parameter1 + 0x38,parameter1);
   return;
 }

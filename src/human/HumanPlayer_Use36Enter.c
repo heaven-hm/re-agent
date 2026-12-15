@@ -137,7 +137,7 @@ void HumanPlayer_Use36Enter(int32_t parameter1,int32_t parameter2)
     igi_subpiece32((const void *)&(stackUnsignedValue_110), 0) = floatValue8;
     if (floatValue8 != 0.0) {
       unsignedValue7 = EditRigidObj_GetType();
-      characterValue4 = TaskType_IsDerivedFrom
+      characterValue4 = TaskType_IsA
                         (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)((int32_t)floatValue8 + 0x1c)) & 0xFFFFULL))),unsignedValue7);
       floatValue2 = (float)stackUnsignedValue_110;
       if (characterValue4 != '\0') {
@@ -148,12 +148,12 @@ void HumanPlayer_Use36Enter(int32_t parameter1,int32_t parameter2)
           doublePointer11 = (double *)((int32_t)doublePointer11 + 4);
           unsignedPointer10 = unsignedPointer10 + 1;
         }
-        Mat33_FromEulerAngles((int32_t)(float)stackUnsignedValue_110 + 0x108,0x3fc90fdb,0,stackFloatValue_114);
-        Mat33_FromEulerAngles((int32_t)floatValue2 + 0x70,0x3fc90fdb,0,stackFloatValue_114);
+        Matrix_SetEuler((int32_t)(float)stackUnsignedValue_110 + 0x108,0x3fc90fdb,0,stackFloatValue_114);
+        Matrix_SetEuler((int32_t)floatValue2 + 0x70,0x3fc90fdb,0,stackFloatValue_114);
       }
     }
   }
-  Vec3_Normalize(&stackDoubleValue_ec);
+  Vec3d_Normalize(&stackDoubleValue_ec);
   stackDoubleValue_ec = stackDoubleValue_ec * 2048.0;
   stackDoubleValue_e4 = stackDoubleValue_e4 * 2048.0;
   stackDoubleValue_dc = stackDoubleValue_dc * 2048.0;
@@ -168,7 +168,7 @@ void HumanPlayer_Use36Enter(int32_t parameter1,int32_t parameter2)
   *(uint32_t *)(parameter2 + 0xd64) = 0;
   stackUnsignedValue_110 = (int64_t)ROUND(floatValue13 * (long double)30.0);
   *(float *)(parameter2 + 0xd60) = (float)stackUnsignedValue_110;
-  Human_ViewCam(parameter2,3);
+  HumanViewCam(parameter2,3);
   HumanPlayer_SetFlagD68(parameter2);
   Human_SetExactMotion(parameter2);
   HumanView_ClearAngles(*(uint32_t *)(parameter2 + 0x4ec));

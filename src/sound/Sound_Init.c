@@ -17,8 +17,8 @@
 
 void Sound_Init(void)
 {
-  Display_Cdaudio();
-  Display_CdAudio();
+  CD_Open();
+  Mixer_Init();
   Sound_InitDirectSound();
   Stream_Init();
   return;

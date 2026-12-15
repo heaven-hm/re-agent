@@ -17,11 +17,11 @@
 
 void LightmapTex_Alloc(int32_t parameter1)
 {
-  Qhash_Init(1);
+  Mem_PushMode(1);
   Texture_SetActiveTMU(1);
   Texture_Alloc(parameter1,0,(int32_t)*(int16_t *)(parameter1 + 0x28) << 2,(int32_t)*(int16_t *)(parameter1 + 0x28),
                 (int32_t)*(int16_t *)(parameter1 + 0x2a),3,0,0xa808003c);
   Texture_SetActiveTMU(0xffffffff);
-  Qhash_Reset();
+  Mem_PopMode();
   return;
 }

@@ -19,16 +19,16 @@ void SubLevel_Load(int32_t parameter1)
 {
   int32_t integerValue1;
 
-  QTask_CleanupTypes(parameter1);
+  Task_DeleteChildren(parameter1);
   if (*(char *)(parameter1 + 0x20) != '\0') {
     integerValue1 = QFile_ReadWrite(parameter1 + 0x20,&globalData_0053b604);
     if (integerValue1 != 0) {
       File_Close(integerValue1);
-      integerValue1 = Qvm_Load(parameter1 + 0x20);
+      integerValue1 = Script_Load(parameter1 + 0x20);
       if (integerValue1 != 0) {
         Script_SetSymbolContext(string_Task_New_00539abc,parameter1);
-        Qvm_Execute(integerValue1);
-        Qvm_Cleanup(integerValue1);
+        Script_Run(integerValue1);
+        Script_Free(integerValue1);
       }
     }
   }

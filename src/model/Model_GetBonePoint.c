@@ -24,16 +24,16 @@ void Model_GetBonePoint(uint32_t *parameter1,int32_t parameter2,int32_t paramete
   uint16_t extraOutputRegister;
 
   unsignedValue2 = RigidDynCubeObj_GetType();
-  characterValue1 = TaskType_IsDerivedFrom(*(uint16_t *)(parameter2 + 0x1c),unsignedValue2);
+  characterValue1 = TaskType_IsA(*(uint16_t *)(parameter2 + 0x1c),unsignedValue2);
   if (characterValue1 == '\0') {
     unsignedValue2 = BoneDynCubeObj_GetType();
-    characterValue1 = TaskType_IsDerivedFrom(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(parameter2 + 0x1c)) & 0xFFFFULL))),unsignedValue2);
+    characterValue1 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(parameter2 + 0x1c)) & 0xFFFFULL))),unsignedValue2);
     if (characterValue1 != '\0') {
-      unsignedPointer3 = (uint32_t *)DynObj_Missing(parameter4);
+      unsignedPointer3 = (uint32_t *)VirModel_Find(parameter4);
       if (unsignedPointer3 != (uint32_t *)0x0) {
         integerValue4 = ModelLod_GetVertexCount(*unsignedPointer3);
         if (parameter3 < integerValue4) {
-          Render_TransformVertices(parameter1,parameter2,parameter3,parameter4);
+          Mesh3D_GetBoneWorldVertex(parameter1,parameter2,parameter3,parameter4);
           return;
         }
       }

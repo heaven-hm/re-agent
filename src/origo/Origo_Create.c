@@ -27,8 +27,8 @@ void Origo_Create(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x104) = 0;
   *(uint32_t *)(parameter1 + 0x10c) = 0;
   *(uint32_t *)(parameter1 + 0x128) = 0;
-  unsignedValue1 = DynObj_Missing(string_johan_0053c918);
-  RigidDynCubeObj_Init_004C5710(*(uint32_t *)(parameter1 + 0xf0),parameter1,unsignedValue1);
+  unsignedValue1 = VirModel_Find(string_johan_0053c918);
+  RigidDynCubeObj_Init(*(uint32_t *)(parameter1 + 0xf0),parameter1,unsignedValue1);
   DynCube_Add(*(uint32_t *)(parameter1 + 0xf0),parameter1,(uint32_t *)(parameter1 + 0xf8),0x45800000,1);
   return;
 }

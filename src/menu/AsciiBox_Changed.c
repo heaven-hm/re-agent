@@ -37,7 +37,7 @@ void AsciiBox_Changed(int32_t parameter1,uint32_t parameter2)
       *(int32_t *)(parameter1 + 0xec) = integerValue1 + 2;
     }
   }
-  AsciiBox_Update(parameter1);
+  AsciiBox_Reload(parameter1);
   integerValue1 = *(int32_t *)(parameter1 + 0xf4);
   unsignedValue2 = Param_GetChangedEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])

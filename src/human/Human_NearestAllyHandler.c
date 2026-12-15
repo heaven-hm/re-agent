@@ -50,7 +50,7 @@ void Human_NearestAllyHandler(int32_t parameter1,int32_t *parameter2)
       doublePointer4 = (double *)((int32_t)doublePointer4 + 4);
     }
     localValue_30 = 0.0;
-    floatValue6 = (long double)Vec3_Length(&localValue_38);
+    floatValue6 = (long double)Vec3d_Length(&localValue_38);
     if ((*(double *)(parameter2 + 4) < 0.0) || (floatValue6 < (long double)*(double *)(parameter2 + 4))) {
       *(double *)(parameter2 + 4) = (double)floatValue6;
       localValue_30 = localValue_18;

@@ -49,7 +49,7 @@ void Missile_SteerTo(int32_t parameter1,double *parameter2)
     doublePointer5 = (double *)((int32_t)doublePointer5 + 4);
     unsignedPointer6 = unsignedPointer6 + 1;
   }
-  floatValue7 = (long double)WeaponType_InitType();
+  floatValue7 = (long double)Vec3d_PitchAngle();
   localValue_28 = (double)floatValue7;
   doublePointer5 = &localValue_20;
   unsignedPointer6 = stackArray_50;
@@ -58,7 +58,7 @@ void Missile_SteerTo(int32_t parameter1,double *parameter2)
     doublePointer5 = (double *)((int32_t)doublePointer5 + 4);
     unsignedPointer6 = unsignedPointer6 + 1;
   }
-  floatValue7 = (long double)WeaponType_GetConfig();
+  floatValue7 = (long double)Vec3d_YawAngle();
   if (-1.0 <= localValue_28) {
     if (1.0 < localValue_28) {
       localValue_28 = 1.0;

@@ -31,7 +31,7 @@ void Sprite_Free(int32_t *parameter1)
   if ((parameter1[4] != 0) && (integerValue2 = 0, 0 < parameter1[4])) {
     integerValue1 = 0;
     do {
-      Struct_Clear36(parameter1[1] + integerValue1);
+      Texture_Free(parameter1[1] + integerValue1);
       integerValue2 = integerValue2 + 1;
       integerValue1 = integerValue1 + 0x24;
     } while (integerValue2 < parameter1[4]);

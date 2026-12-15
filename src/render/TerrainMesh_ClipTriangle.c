@@ -86,8 +86,8 @@ void TerrainMesh_ClipTriangle (uint32_t *parameter1,uint32_t *parameter2,uint32_
   if ((parameter10 & 0x10) == 0) {
     if ((parameter11 & 0x10) != 0) {
       if ((parameter12 & 0x10) != 0) {
-        Terrain_CalculateNormals(1,0);
-        Terrain_CalculateNormals(2,0);
+        TerrainMesh_ClipEdge(1,0);
+        TerrainMesh_ClipEdge(2,0);
         return;
       }
       _globalData_00a7daa0 = globalData_00a7da80;
@@ -108,8 +108,8 @@ void TerrainMesh_ClipTriangle (uint32_t *parameter1,uint32_t *parameter2,uint32_
       _globalData_00a7daa4 = unsignedValue11;
       _globalData_00a7daa8 = globalData_00a7da88;
       _globalData_00a7daac = unsignedValue6;
-      Terrain_CalculateNormals(1,0);
-      Terrain_CalculateNormals(3,2);
+      TerrainMesh_ClipEdge(1,0);
+      TerrainMesh_ClipEdge(3,2);
       return;
     }
     if ((parameter12 & 0x10) == 0) {
@@ -138,13 +138,13 @@ void TerrainMesh_ClipTriangle (uint32_t *parameter1,uint32_t *parameter2,uint32_
   }
   else {
     if ((parameter11 & 0x10) != 0) {
-      Terrain_CalculateNormals(0,2);
-      Terrain_CalculateNormals(1,2);
+      TerrainMesh_ClipEdge(0,2);
+      TerrainMesh_ClipEdge(1,2);
       return;
     }
     if ((parameter12 & 0x10) != 0) {
-      Terrain_CalculateNormals(0,1);
-      Terrain_CalculateNormals(2,1);
+      TerrainMesh_ClipEdge(0,1);
+      TerrainMesh_ClipEdge(2,1);
       return;
     }
     unsignedValue11 = 2;
@@ -168,7 +168,7 @@ void TerrainMesh_ClipTriangle (uint32_t *parameter1,uint32_t *parameter2,uint32_
     _globalData_00a7daa8 = unsignedValue2;
     _globalData_00a7daac = unsignedValue3;
   }
-  Terrain_CalculateNormals(unsignedValue10,unsignedValue11);
-  Terrain_CalculateNormals(3,1);
+  TerrainMesh_ClipEdge(unsignedValue10,unsignedValue11);
+  TerrainMesh_ClipEdge(3,1);
   return;
 }

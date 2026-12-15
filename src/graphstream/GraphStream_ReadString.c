@@ -24,9 +24,9 @@ uint32_t GraphStream_ReadString(int32_t parameter1,uint32_t *parameter2)
   uint32_t stackArray_102 [64];
 
   File_Flush(*(uint32_t *)(parameter1 + 4));
-  Resource_Unpack(*(uint32_t *)(parameter1 + 4),&localValue_104,2);
+  File_Read(*(uint32_t *)(parameter1 + 4),&localValue_104,2);
   File_Flush(*(uint32_t *)(parameter1 + 4));
-  Resource_Unpack(*(uint32_t *)(parameter1 + 4),stackArray_102,_localValue_103 & 0xff);
+  File_Read(*(uint32_t *)(parameter1 + 4),stackArray_102,_localValue_103 & 0xff);
   unsignedPointer2 = stackArray_102;
   for (unsignedValue1 = (_localValue_103 & 0xff) >> 2; unsignedValue1 != 0; unsignedValue1 = unsignedValue1 - 1) {
     *parameter2 = *unsignedPointer2;

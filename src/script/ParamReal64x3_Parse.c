@@ -20,13 +20,13 @@ void ParamReal64x3_Parse(double *parameter1,int32_t *parameter2)
   int32_t integerValue1;
   long double floatValue2;
 
-  Script_TooFewParametersInLi(parameter2,3);
+  ParamCursor_Need(parameter2,3);
   integerValue1 = *parameter2;
-  floatValue2 = (long double)Profile_ValueSet(parameter2[1],integerValue1);
+  floatValue2 = (long double)Script_GetArgReal(parameter2[1],integerValue1);
   *parameter1 = (double)floatValue2;
-  floatValue2 = (long double)Profile_ValueSet(parameter2[1],integerValue1 + 1);
+  floatValue2 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 1);
   parameter1[1] = (double)floatValue2;
-  floatValue2 = (long double)Profile_ValueSet(parameter2[1],integerValue1 + 2);
+  floatValue2 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 2);
   parameter1[2] = (double)floatValue2;
   *parameter2 = *parameter2 + 3;
   return;

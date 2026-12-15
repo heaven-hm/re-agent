@@ -48,7 +48,7 @@ void LevelFlow_CheckState(int32_t parameter1)
   *(uint8_t *)(parameter1 + 0x61) = 0;
   *(uint32_t *)(parameter1 + 0x68) = 0;
   *(uint8_t *)(parameter1 + 0x11c) = 0;
-  unsignedPointer1 = (uint32_t *)Config_GetActivePlayerProfileRecord();
+  unsignedPointer1 = (uint32_t *)Profile_GetActive();
   if (unsignedPointer1 == (uint32_t *)0x0) {
     Warning_Show(string_LevelFlow_No_player_profile_fou_00541180);
     *(uint32_t *)(parameter1 + 100) = 1;

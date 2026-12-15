@@ -17,6 +17,6 @@
 
 void Direct3D_AddUnsetModeCallback(uint32_t parameter1)
 {
-  Display_NoMoreDirect3DCallba(parameter1,&globalData_005ca11c);
+  Direct3D_AddCallback(parameter1,&globalData_005ca11c);
   return;
 }

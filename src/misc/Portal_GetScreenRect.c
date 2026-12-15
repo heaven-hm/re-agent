@@ -153,7 +153,7 @@ uint32_t Portal_GetScreenRect (int32_t parameter1,int32_t parameter2,int32_t par
       stackUnsignedValue_b94 = 0x4ddb8c;
       localValue_b60 = localValue_b64;
       localValue_b50 = localValue_b5c;
-      Vec3_ProjectRayPlane();
+      Vec3_RayPlane();
       if (167772.17 <
           (localValue_b58 - localValue_b2c) * (localValue_b58 - localValue_b2c) +
           (localValue_b5c - localValue_b30) * (localValue_b5c - localValue_b30) +

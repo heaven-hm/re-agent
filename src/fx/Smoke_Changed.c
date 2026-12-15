@@ -71,8 +71,8 @@ void Smoke_Changed(int32_t parameter1)
   stackUnsignedValue_5c = 0;
   stackUnsignedValue_58 = 0x3f800000;
   stackUnsignedValue_54 = 0;
-  Mat33_PostRotateZ(stackArray_28,&stackUnsignedValue_78,*(uint32_t *)(parameter1 + 0x80));
-  Mat33_PostRotateX(stackArray_50,stackArray_28,*(uint32_t *)(parameter1 + 0x7c));
+  Matrix_RotateZ(stackArray_28,&stackUnsignedValue_78,*(uint32_t *)(parameter1 + 0x80));
+  Matrix_RotateX(stackArray_50,stackArray_28,*(uint32_t *)(parameter1 + 0x7c));
   *(uint32_t *)(parameter1 + 0x78) = stackUnsignedValue_30;
   integerValue3 = *(int32_t *)(parameter1 + 0x110);
   *(uint32_t *)(parameter1 + 0x70) = stackUnsignedValue_48;
@@ -114,12 +114,12 @@ label_00438168:
   unsignedValue2 = Game_GetWorld(integerValue3,&stackUnsignedValue_90,&stackFloatValue_84,&stackFloatValue_98,0x48c80000,floatValue1,0,
                         *(float *)(parameter1 + 0x114) * 0.033333335,0,*(uint32_t *)(parameter1 + 0xf8),
                         0);
-  unsignedValue2 = Script_FormatString(unsignedValue2);
+  unsignedValue2 = Level_GetDynamic(unsignedValue2);
   unsignedValue2 = Particle2D_New(unsignedValue2);
   *(uint32_t *)(parameter1 + 0xf4) = unsignedValue2;
   Particle2D_SetAutoDelete(unsignedValue2,0);
 label_0043821c:
-  Script_Isexists(parameter1 + 0xa4,parameter1);
+  VarString_Bind(parameter1 + 0xa4,parameter1);
   Smoke_UpdateLocal(parameter1);
   return;
 }

@@ -94,7 +94,7 @@ void HumanCamera_WatchKiller(int32_t parameter1)
   localValue_b8 = localValue_88 - localValue_e0;
   localValue_b0 = localValue_80 - localValue_d8;
   localValue_98 = localValue_d8 + 4096.0;
-  floatValue8 = (long double)Vec3_Length(&localValue_c0);
+  floatValue8 = (long double)Vec3d_Length(&localValue_c0);
   if ((long double)0.0 < floatValue8) {
     floatValue8 = (long double)10240.0 / floatValue8;
     localValue_c0 = (double)(floatValue8 * (long double)localValue_c0);
@@ -136,7 +136,7 @@ void HumanCamera_WatchKiller(int32_t parameter1)
     doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
     unsignedPointer5 = unsignedPointer5 + 1;
   }
-  Mat33_RotateX(&localValue_110,0xbfc90fdb);
+  Matrix_SetRotX(&localValue_110,0xbfc90fdb);
   localValue_e8 = (double)((uint64_t)(((uint64_t)(localValue_10c * localValue_138 + localValue_100 * localValue_134 + localValue_f4 * localValue_130) << 32) | ((uint64_t)(localValue_110 * localValue_138 + localValue_104 * localValue_134 + localValue_f8 * localValue_130) & 0xFFFFFFFFULL)));
   localValue_e0 = (double)((uint64_t)(((uint64_t)(localValue_12c * localValue_110 + localValue_128 * localValue_104 + localValue_124 * localValue_f8) << 32) | ((uint64_t)(localValue_108 * localValue_138 + localValue_fc * localValue_134 + localValue_f0 * localValue_130) & 0xFFFFFFFFULL)));
   localValue_d8 = (double)((uint64_t)(((uint64_t)(localValue_12c * localValue_108 + localValue_128 * localValue_fc + localValue_124 * localValue_f0) << 32) | ((uint64_t)(localValue_12c * localValue_10c + localValue_128 * localValue_100 + localValue_124 * localValue_f4) & 0xFFFFFFFFULL)));

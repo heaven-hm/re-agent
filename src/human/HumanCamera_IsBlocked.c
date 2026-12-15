@@ -170,7 +170,7 @@ label_00483d32:
       localValue_158 = localValue_70 - *doublePointer2;
       localValue_150 = localValue_68 - doublePointer2[1];
       localValue_148 = localValue_60 - doublePointer2[2];
-      Vec3_Normalize(&localValue_158);
+      Vec3d_Normalize(&localValue_158);
       localValue_158 = localValue_158 * 20.48;
       localValue_150 = localValue_150 * 20.48;
       localValue_148 = localValue_148 * 20.48;

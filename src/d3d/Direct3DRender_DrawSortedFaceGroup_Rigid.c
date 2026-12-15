@@ -245,7 +245,7 @@ void Direct3DRender_DrawSortedFaceGroup_Rigid(double *parameter1)
     floatValue15 = (long double)Display_GetAspect();
     stackUnsignedValue_1c4 = 0;
     stackFloatValue_1d8 = (float)(floatValue15 * (long double)stackFloatValue_1dc);
-    Transcontext_SetActiveTransContext(apiStack_224);
+    TransContext_Select(apiStack_224);
   }
   if (*(uint16_t *)(integerValue5 + 0x10) == 0xffff) {
     (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,1,3);
@@ -268,7 +268,7 @@ void Direct3DRender_DrawSortedFaceGroup_Rigid(double *parameter1)
                *(uint16_t *)(integerValue5 + 0x14),integerValue5 + 0x1c,*(uint16_t *)(integerValue5 + 0xc),0);
   }
   if (*(int32_t *)((int32_t)parameter1 + 0x5c) == 0) {
-    Transcontext_SetActiveTransContext(stackArray_168);
+    TransContext_Select(stackArray_168);
   }
   ModelLod_RestoreTexAnims(stackFloatValue_26c);
   return;

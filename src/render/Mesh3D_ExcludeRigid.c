@@ -62,7 +62,7 @@ void Mesh3D_ExcludeRigid(int32_t parameter1,uint32_t parameter2)
   localValue_c = localValue_18;
   localValue_8 = localValue_14;
   localValue_4 = localValue_10;
-  Render_DrawBoneMesh(&localValue_18,
+  Mesh3D_Exclude(&localValue_18,
                       floatValue1 * *(float *)(*(int32_t *)(*(int32_t *)(**(int32_t **)(parameter1 + 0x6c) + 0xc) + 0xc)
                                         + 0x3c),parameter2);
   return;

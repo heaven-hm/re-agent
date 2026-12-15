@@ -17,6 +17,6 @@
 
 void BinocularHolder_Changed(int32_t parameter1)
 {
-  Script_Isexists(parameter1 + 0x24,parameter1);
+  VarString_Bind(parameter1 + 0x24,parameter1);
   return;
 }

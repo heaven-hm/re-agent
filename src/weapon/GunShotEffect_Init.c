@@ -23,15 +23,15 @@ void GunShotEffect_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue2 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_GunShotEffect_0053c1cc,0x20,unsignedValue2);
+  unsignedValue1 = TaskType_New(string_GunShotEffect_0053c1cc,0x20,unsignedValue2);
   _globalData_0057be78 = ((uint32_t)(((uint64_t)(globalData_0057be78_2) << 16) | ((uint64_t)(unsignedValue1) & 0xFFFFULL)));
-  unsignedValue2 = GameMaterial_GetImpactEvent(GunShotEffect_LoadParameters);
+  unsignedValue2 = GameMaterial_GetImpactEvent(GunShotEffect_Impact);
   QTask_RemoveEventCallback(_globalData_0057be78 & 0xffff,unsignedValue2);
-  unsignedValue2 = HumanPlayer_CheckGround(GunShotEffect_ParseArgs);
+  unsignedValue2 = GameMaterial_GetParseEvent(GunShotEffect_ParseArgs);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057be78) & 0xFFFFULL))),unsignedValue2);
-  unsignedValue2 = HumanPlayer_UpdateMotion(AIStationaryGun_GetDefSize);
+  unsignedValue2 = GameMaterial_GetSizeEvent(AIStationaryGun_GetDefSize);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057be78) & 0xFFFFULL))),unsignedValue2);
-  TaskType_Set(string_TASKTYPE_GUNSHOTEFFECT_0053c1b4,_globalData_0057be78 & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_GUNSHOTEFFECT_0053c1b4,_globalData_0057be78 & 0xffff);
   globalData_0057be7c = Game_AddSprite(string_concrete1_spr_0053c1a4);
   _globalData_0057be80 = Game_AddSprite(string_concrete2_spr_0053c194);
   return;

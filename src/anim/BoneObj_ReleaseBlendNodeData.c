@@ -17,7 +17,7 @@
 
 void BoneObj_ReleaseBlendNodeData(int32_t parameter1)
 {
-  AIGraph_LoadParameters(parameter1);
+  Task_Nothing(parameter1);
   if (*(CodePointer **)(parameter1 + 0x10) != (CodePointer *)0x0) {
     (**(CodePointer **)(parameter1 + 0x10))(*(uint32_t *)(parameter1 + 0x18));
   }

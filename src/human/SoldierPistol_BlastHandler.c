@@ -41,7 +41,7 @@ void SoldierPistol_BlastHandler(int32_t parameter1,int32_t parameter2)
   stackDoubleValue_18 = *doublePointer3 - stackDoubleValue_30;
   stackDoubleValue_10 = doublePointer3[1] - stackDoubleValue_28;
   stackDoubleValue_8 = doublePointer3[2] - stackDoubleValue_20;
-  floatValue5 = (long double)Vec3_Length(&stackDoubleValue_18);
+  floatValue5 = (long double)Vec3d_Length(&stackDoubleValue_18);
   floatValue5 = floatValue5 - (long double)*(float *)(parameter2 + 0xc) * (long double)3.0;
   if ((long double)0.0 <= floatValue5) {
     floatValue5 = (long double)1.0 - floatValue5 / ((long double)*(float *)(parameter2 + 0xc) * (long double)6.0);
@@ -54,7 +54,7 @@ void SoldierPistol_BlastHandler(int32_t parameter1,int32_t parameter2)
                   (float)(floatValue5 * (long double)0.02617994),*(uint32_t *)(parameter2 + 0x14));
 label_0045a4c6:
   *(uint32_t *)(parameter1 + 0x2e8) = 0xd;
-  Human_GetLimbDamageRecord(floatPointer1,0xd);
+  HumanDamage_GetZone(floatPointer1,0xd);
   floatValue5 = (long double)Game_BlastFalloff(parameter2,parameter1,(double *)(parameter1 + 0x20),
                                      *(float *)(parameter1 + 0xa0) * 0.33333334,1);
   if (floatValue5 == (long double)0.0) {

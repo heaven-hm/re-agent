@@ -76,7 +76,7 @@ void HumanPlayerInput_ParamsChanged(int32_t parameter1)
         codePointer6 = codePointer6 + 1;
         codePointer9 = codePointer9 + 1;
       }
-      integerValue3 = Resource_PackUnpack(acStack_100,&stackUnsignedValue_104);
+      integerValue3 = File_Load(acStack_100,&stackUnsignedValue_104);
       *(int32_t *)(parameter1 + 0x184) = integerValue3;
       if (integerValue3 != 0) {
         *(uint32_t *)(parameter1 + 400) = stackUnsignedValue_104 / 0xa0;
@@ -87,6 +87,6 @@ void HumanPlayerInput_ParamsChanged(int32_t parameter1)
     unsignedValue2 = Mem_Alloc(0x15f900,4);
     *(uint32_t *)(parameter1 + 0x188) = unsignedValue2;
   }
-  Script_Isexists(parameter1 + 0x194,parameter1);
+  VarString_Bind(parameter1 + 0x194,parameter1);
   return;
 }

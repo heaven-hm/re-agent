@@ -18,7 +18,7 @@
 void AICombat_EnterKneel(int32_t parameter1,int32_t parameter2)
 {
   *(uint32_t *)(parameter1 + 0x3e50) = 0;
-  *(CodePointer **)(parameter2 + 0x18) = CombatKneel;
+  *(CodePointer **)(parameter2 + 0x18) = AICombat_Kneel;
   *(CodePointer **)(parameter2 + 0x1c) = AICombat_EnterKneel;
   return;
 }

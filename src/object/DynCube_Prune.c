@@ -43,7 +43,7 @@ void DynCube_Prune(int32_t parameter1,int32_t parameter2)
     if ((*(char *)(parameter2 + 0x30) == '\0') && (*(int32_t *)(parameter2 + 0x2c) == 0)) {
       integerValue2 = *(int32_t *)(*(int32_t *)(integerValue1 + 0xc + integerValue9 * 4) + 0x3c);
       if (integerValue2 != 0) {
-        DynCubeObj_Action(integerValue2);
+        CellMask_Free(integerValue2);
       }
       integerValue2 = *(int32_t *)(*(int32_t *)(integerValue1 + 0xc + integerValue9 * 4) + *(int32_t *)(parameter1 + 0xd14));
       integerValue5 = *(int32_t *)(parameter1 + 0xd08) + -1;

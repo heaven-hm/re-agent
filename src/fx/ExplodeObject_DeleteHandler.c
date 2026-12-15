@@ -21,7 +21,7 @@ void ExplodeObject_DeleteHandler(int32_t parameter1)
   int32_t integerValue2;
 
   unsignedValue1 = Game_GetTaskList3(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
+  QTaskList_Remove(unsignedValue1);
   integerValue2 = Task_GetId(parameter1);
   if (-1 < integerValue2) {
     integerValue2 = Level_GetDeactivateEvent();

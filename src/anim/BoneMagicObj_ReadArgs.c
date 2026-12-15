@@ -25,11 +25,11 @@ void BoneMagicObj_ReadArgs(uint32_t parameter1,int32_t *parameter2)
   integerValue1 = parameter2[2];
   unsignedPointer2 = (uint16_t *)*parameter2;
   parameter2[2] = integerValue1 + 1;
-  unsignedValue3 = Script_GetArg(parameter2[1],integerValue1);
+  unsignedValue3 = Script_GetArgInt(parameter2[1],integerValue1);
   *unsignedPointer2 = unsignedValue3;
   integerValue1 = parameter2[2];
   parameter2[2] = integerValue1 + 1;
-  unsignedValue4 = Script_GetArg(parameter2[1],integerValue1);
+  unsignedValue4 = Script_GetArgInt(parameter2[1],integerValue1);
   *(uint32_t *)(unsignedPointer2 + 2) = unsignedValue4;
   return;
 }

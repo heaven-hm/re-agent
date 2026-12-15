@@ -24,7 +24,7 @@ void Gun_RemoveHandler(int32_t parameter1,uint32_t parameter2)
   if ((*(int32_t **)(parameter1 + 0x194) != (int32_t *)0x0) &&
      (integerValue1 = **(int32_t **)(parameter1 + 0x194), integerValue1 != 0)) {
     QTask_FindType(integerValue1);
-    Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x194));
+    TaskRef_Remove(*(uint32_t *)(parameter1 + 0x194));
     *(uint32_t *)(parameter1 + 0x194) = 0;
   }
   if (*(char *)(parameter1 + 0xf0) != '\0') {

@@ -42,7 +42,7 @@ void GenericPickup_Cleanup(int32_t parameter1,uint32_t parameter2)
     else {
       floatValue1 = *(float *)(parameter1 + 0x98);
     }
-    floatValue6 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),2);
+    floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
     unsignedValue3 = Game_GetWorld(parameter1,parameter1 + 0xf0,(float)(floatValue6 * (long double)floatValue1));
     DynCube_Add(unsignedValue3);
     unsignedValue3 = DynCubeObj_GetPosition(parameter1);

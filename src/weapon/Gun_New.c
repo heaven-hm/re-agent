@@ -21,7 +21,7 @@ int32_t Gun_New(uint32_t parameter1,uint16_t parameter2,uint32_t parameter3,uint
   int32_t integerValue2;
   uint32_t unsignedValue3;
 
-  Qhash_Init(1);
+  Mem_PushMode(1);
   integerValue2 = WeaponType_Find(parameter3);
   if (integerValue2 == 0) {
     Warning_Show(string_EUnknown_weapon_type_d_005407e7 + 1,parameter3);
@@ -30,7 +30,7 @@ int32_t Gun_New(uint32_t parameter1,uint16_t parameter2,uint32_t parameter3,uint
   else {
     unsignedValue1 = *(uint16_t *)(integerValue2 + 0x6d8);
   }
-  integerValue2 = Object_Create(parameter1,unsignedValue1,0);
+  integerValue2 = Task_New(parameter1,unsignedValue1,0);
   *(uint8_t *)(integerValue2 + 0xf1) = parameter5;
   *(uint16_t *)(integerValue2 + 0x124) = parameter2;
   Game_DataSymbolLoad(integerValue2 + 0x104,&globalData_0053fde4,parameter3);
@@ -40,6 +40,6 @@ int32_t Gun_New(uint32_t parameter1,uint16_t parameter2,uint32_t parameter3,uint
     (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c)])(integerValue2,0);
   }
   *(uint32_t *)(integerValue2 + 0x144) = parameter4;
-  Qhash_Reset();
+  Mem_PopMode();
   return integerValue2;
 }

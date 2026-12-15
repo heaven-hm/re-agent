@@ -29,7 +29,7 @@ void TexSet_Free(int32_t parameter1)
   }
   if (0 < *(int32_t *)(parameter1 + 4)) {
     do {
-      Struct_Clear36(integerValue1);
+      Texture_Free(integerValue1);
       integerValue2 = integerValue2 + 1;
       integerValue1 = integerValue1 + 0x24;
     } while (integerValue2 < *(int32_t *)(parameter1 + 4));

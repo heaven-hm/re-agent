@@ -26,6 +26,6 @@ void WeaponConfig_Shutdown(void)
   QTaskList_Free(_globalData_00569204);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005384c2) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005384c0) & 0xFFFFULL))));
-  QTask_InitContext(globalData_005690d8);
+  TaskEvent_Free(globalData_005690d8);
   return;
 }

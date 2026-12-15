@@ -19,7 +19,7 @@ void GunFlame_DeleteHandler(uint32_t parameter1)
 {
   uint32_t unsignedValue1;
 
-  unsignedValue1 = Qtask_GetList(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
+  unsignedValue1 = Camera_GetListeners(parameter1);
+  QTaskList_Remove(unsignedValue1);
   return;
 }

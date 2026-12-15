@@ -24,7 +24,7 @@ void D3DTex_Init(void)
   RenderMode_SetMethod(unsignedValue1);
   unsignedValue1 = Direct3D_GetRenderMode(globalData_00546fa8,D3DTex_AllocTexture);
   RenderMode_SetMethod(unsignedValue1);
-  unsignedValue1 = Direct3D_GetRenderMode(globalData_00546fac,AnimSpline_InvokeCouldnTGetSurfaceDes);
+  unsignedValue1 = Direct3D_GetRenderMode(globalData_00546fac,D3DTex_DeAllocTexture);
   RenderMode_SetMethod(unsignedValue1);
   unsignedValue1 = Direct3D_GetRenderMode(globalData_00546fb0,D3DTex_DownloadTexture);
   RenderMode_SetMethod(unsignedValue1);
@@ -32,12 +32,12 @@ void D3DTex_Init(void)
   RenderMode_SetMethod(unsignedValue1);
   unsignedValue1 = Direct3D_GetRenderMode(globalData_00a84a40,D3DTex_DeAllocPalette);
   RenderMode_SetMethod(unsignedValue1);
-  unsignedValue1 = Direct3D_GetRenderMode(globalData_00a84a44,AnimSound_LoadParameters);
+  unsignedValue1 = Direct3D_GetRenderMode(globalData_00a84a44,Debug_Log);
   RenderMode_SetMethod(unsignedValue1);
-  unsignedValue1 = Texture_GetRefreshId(AIGraph_LoadParameters);
+  unsignedValue1 = Texture_GetRefreshId(Task_Nothing);
   unsignedValue1 = Direct3D_GetRenderMode(unsignedValue1);
   RenderMode_SetMethod(unsignedValue1);
-  unsignedValue1 = Texture_GetReloadId(AIGraph_LoadParameters);
+  unsignedValue1 = Texture_GetReloadId(Task_Nothing);
   unsignedValue1 = Direct3D_GetRenderMode(unsignedValue1);
   RenderMode_SetMethod(unsignedValue1);
   unsignedValue1 = Direct3D_GetRenderMode(globalData_00546fbc,D3DTex_GetActiveTMU);

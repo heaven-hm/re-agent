@@ -51,7 +51,7 @@ void ComputerMap_Run(int32_t parameter1)
   ComputerMap_ClampCamera(parameter1);
   floatValue8 = (long double)LevelFlow_GetHour(0);
   unsignedValue5 = Screen_GetFrame(parameter1,(float)floatValue8);
-  Camera_SubmitFrame(unsignedValue3,&globalData_005bdd78,parameter1 + 0x20,*(uint32_t *)(parameter1 + 0x70),0x3f800000,
+  Camera_Set(unsignedValue3,&globalData_005bdd78,parameter1 + 0x20,*(uint32_t *)(parameter1 + 0x70),0x3f800000,
                      0x43960000,unsignedValue5);
   if (*(int32_t *)(parameter1 + 0x7c) == 0) {
     *(uint32_t *)(parameter1 + 0x78) = 0x3dcccccd;

@@ -18,6 +18,6 @@
 void WeaponType_LoadAll(void)
 {
   globalData_0057b18c = 0;
-  Sys_IllegalDeviceNameInP(string_LOCAL_weapons_005391f8,WeaponType_Open,0);
+  File_ScanDir(string_LOCAL_weapons_005391f8,WeaponType_Open,0);
   return;
 }

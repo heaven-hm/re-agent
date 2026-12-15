@@ -17,6 +17,6 @@
 
 void StatusMessageScreen_Delete(uint32_t parameter1)
 {
-  StatusList_Clear(parameter1);
+  StatusMessageScreen_Clear(parameter1);
   return;
 }

@@ -84,11 +84,11 @@ void Afterburner_Move(int32_t parameter1,uint32_t *parameter2)
   else {
     stackFloatValue_6c = *(float *)(parameter1 + 0x98);
   }
-  floatValue11 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue11 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue6 = Game_GetWorld(parameter1,&stackDoubleValue_18,(float)(floatValue11 * (long double)stackFloatValue_6c));
-  WorldObject_CommitTransform(unsignedValue6);
+  DynCube_Move(unsignedValue6);
   floatValue11 = (long double)Random_Float(&globalData_0057bd00);
-  Mat33_RotateY(afStack_68,(float)floatValue11);
+  Matrix_SetRotY(afStack_68,(float)floatValue11);
   afStack_94[0] =
        afStack_68[3] * *(float *)(parameter1 + 0x10c) +
        afStack_68[0] * *(float *)(parameter1 + 0x108) + stackFloatValue_50 * *(float *)(parameter1 + 0x110);

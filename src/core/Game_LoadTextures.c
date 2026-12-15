@@ -82,7 +82,7 @@ void Game_LoadTextures(void)
         codePointer7 = codePointer7 + 1;
         codePointer10 = codePointer10 + 1;
       }
-      Sys_SIsNotAValidTextureF(codePointer5 + 0x18,0,localValue_100);
+      Texture_LoadFile(codePointer5 + 0x18,0,localValue_100);
       integerValue6 = integerValue6 + 1;
       codePointer5 = codePointer5 + 0x3c;
     } while (integerValue6 < globalData_0057bab4);

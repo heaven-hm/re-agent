@@ -69,7 +69,7 @@ void BoneDynCubeObj_NearZHandler(int32_t parameter1,int32_t parameter2)
     stackFloatValue_c = stackFloatValue_18;
     stackFloatValue_8 = stackFloatValue_14;
     stackFloatValue_4 = stackFloatValue_10;
-    integerValue7 = Render_DrawBoneMesh(&stackFloatValue_18,
+    integerValue7 = Mesh3D_Exclude(&stackFloatValue_18,
                                 floatValue1 * *(float *)(*(int32_t *)(*(int32_t *)(*pointerValue2 + 0xc) + 0xc) + 0x3c),0
                                );
     if ((integerValue7 == 0) &&

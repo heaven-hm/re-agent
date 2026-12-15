@@ -78,7 +78,7 @@ void Soldier_GetDeathVelocity(double *parameter1,int32_t parameter2,uint32_t par
   localValue_674 = -1;
   Anim_GetPosKey(&localValue_624,0,parameter2 + 0x68,parameter4,0);
   localValue_61c = 0.0;
-  integerValue3 = Bone_GetNode(parameter3,parameter4);
+  integerValue3 = Anim_GetPosKeyCount(parameter3,parameter4);
   Anim_GetPosKey(&localValue_66c,0,parameter2 + 0x68,parameter4,integerValue3 + -1);
   localValue_66c = localValue_66c - localValue_624;
   localValue_668 = localValue_668 - localValue_620;
@@ -93,7 +93,7 @@ void Soldier_GetDeathVelocity(double *parameter1,int32_t parameter2,uint32_t par
     localValue_65c = (double)localValue_66c;
     localValue_654 = (double)localValue_668;
     localValue_64c = (double)localValue_664;
-    Mat33_RotateZ(&localValue_5d8,*(uint32_t *)(parameter2 + 0x50c));
+    Matrix_SetRotZ(&localValue_5d8,*(uint32_t *)(parameter2 + 0x50c));
     localValue_670 = -3276.8;
     localValue_628 = 0;
     localValue_640 = (double)(localValue_5d8 * (float)localValue_65c +
@@ -115,7 +115,7 @@ void Soldier_GetDeathVelocity(double *parameter1,int32_t parameter2,uint32_t par
       integerValue3 = localValue_628;
       localValue_628 = localValue_628 + 0x48;
       do {
-        Mat33_RotateZ(&localValue_600,(float)localValue_660 * 22.0 * 0.017453292);
+        Matrix_SetRotZ(&localValue_600,(float)localValue_660 * 22.0 * 0.017453292);
         doublePointer6 = (double *)((int32_t)localValue_5a8 + integerValue3);
         unsignedPointer7 = (uint32_t *)(parameter2 + 0x20);
         unsignedPointer8 = (uint32_t *)((int32_t)localValue_4d0 + integerValue3);
@@ -171,7 +171,7 @@ void Soldier_GetDeathVelocity(double *parameter1,int32_t parameter2,uint32_t par
       localValue_618 = localValue_4d0[localValue_674 * 3] - adStack_3f0[localValue_674 * 0xe];
       localValue_610 = localValue_4d0[localValue_674 * 3 + 1] - adStack_3f0[localValue_674 * 0xe + 1];
       floatValue10 = (long double)Anim_GetLengthSeconds(parameter3,parameter4);
-      characterValue2 = Vec3_IsZero(&localValue_618);
+      characterValue2 = Vec3d_IsZero(&localValue_618);
       if (characterValue2 != '\0') {
         floatValue1 = 1.0 / (float)(floatValue10 * (long double)30.0);
         doublePointer6 = &localValue_640;
@@ -186,7 +186,7 @@ void Soldier_GetDeathVelocity(double *parameter1,int32_t parameter2,uint32_t par
         parameter1[2] = (double)-(floatValue1 * (float)parameter1[2]);
         return;
       }
-      floatValue11 = (long double)Vec3_Length(&localValue_618);
+      floatValue11 = (long double)Vec3d_Length(&localValue_618);
       if (floatValue11 <= (long double)localValue_644) {
         floatValue11 = (long double)1.0 - floatValue11 / (long double)localValue_644;
         localValue_65c = (double)(floatValue11 * (long double)localValue_640);

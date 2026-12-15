@@ -31,7 +31,7 @@ void Config_GraphicOptionsGetPerfLevelFromFlags(uint32_t *parameter1,uint32_t pa
   uint8_t *stackUnsignedPointer_8;
 
   integerValue3 = 0x1f;
-  unsignedValue1 = Script_GetArg(parameter3,0);
+  unsignedValue1 = Script_GetArgInt(parameter3,0);
   integerValue5 = 0;
   unsignedPointer8 = &globalData_00537b74;
   do {

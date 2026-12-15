@@ -33,7 +33,7 @@ void Human_AIEventHandler(int32_t parameter1,int32_t parameter2)
       }
       (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue2;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      unsignedValue2 = AI_CheckHearing();
+      unsignedValue2 = HumanAI_GetEventSlot();
       if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer3[7]] != (CodePointer *)0x0)
       {
         (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer3[7]])(unsignedPointer3,parameter2)

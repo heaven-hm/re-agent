@@ -19,6 +19,6 @@ void TaskEvent_MapSlot(uint8_t parameter1,int32_t parameter2)
 {
   (&globalData_0054ff24)[parameter2] = parameter1;
   *(char *)((int32_t)&globalData_00a969e0 + (uint32_t)parameter1) = (char)parameter2;
-  QTask_DeleteTask();
+  TaskType_UpdateMasks();
   return;
 }

@@ -18,7 +18,7 @@
 void SoundManager_Delete(int32_t parameter1)
 {
   if (*(int32_t *)(parameter1 + 0x40) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x40));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x40));
   }
   return;
 }

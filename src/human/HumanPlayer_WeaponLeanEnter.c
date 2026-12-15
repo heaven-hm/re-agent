@@ -28,6 +28,6 @@ void HumanPlayer_WeaponLeanEnter(int32_t parameter1,int32_t parameter2)
   (*codePointer1)(parameter2 + 0x2ec,parameter2);
   HumanView_SetWeaponTarget
             (*(uint32_t *)(parameter2 + 0x4ec),0xbf1c61aa,0xbeb2b8c3,0x3d6e4bae,0x3d082b3f);
-  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_Invoke20;
+  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_WeaponLeanRun;
   return;
 }

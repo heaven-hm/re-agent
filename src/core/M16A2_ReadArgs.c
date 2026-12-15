@@ -23,11 +23,11 @@ void M16A2_ReadArgs(uint32_t parameter1,uint32_t *parameter2)
 
   integerValue1 = parameter2[2];
   floatPointer2 = (float *)*parameter2;
-  floatValue3 = (long double)Profile_ValueSet(parameter2[1],integerValue1);
+  floatValue3 = (long double)Script_GetArgReal(parameter2[1],integerValue1);
   *floatPointer2 = (float)floatValue3;
-  floatValue3 = (long double)Profile_ValueSet(parameter2[1],integerValue1 + 1);
+  floatValue3 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 1);
   floatPointer2[1] = (float)floatValue3;
-  floatValue3 = (long double)Profile_ValueSet(parameter2[1],integerValue1 + 2);
+  floatValue3 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 2);
   floatPointer2[2] = (float)floatValue3;
   parameter2[2] = integerValue1 + 3;
   return;

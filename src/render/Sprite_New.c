@@ -21,7 +21,7 @@ uint32_t Sprite_New(uint32_t parameter1)
   int32_t integerValue2;
 
   unsignedValue1 = Mem_Alloc(0x18,4);
-  integerValue2 = Sys_IlfFileCorruptS(unsignedValue1,parameter1);
+  integerValue2 = Sprite_Load(unsignedValue1,parameter1);
   if (integerValue2 == 0) {
     Mem_Free(unsignedValue1);
     return 0;

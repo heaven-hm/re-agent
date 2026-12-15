@@ -17,6 +17,6 @@
 
 void ComputerObjectives_New(uint32_t parameter1)
 {
-  Object_Create(parameter1,globalData_005bdd70,0);
+  Task_New(parameter1,globalData_005bdd70,0);
   return;
 }

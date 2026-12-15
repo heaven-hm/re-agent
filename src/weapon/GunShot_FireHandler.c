@@ -33,6 +33,6 @@ void GunShot_FireHandler(uint32_t parameter1,int32_t *parameter2)
   stackUnsignedValue_c = *(uint32_t *)(integerValue3 + 4);
   stackUnsignedValue_8 = *(uint32_t *)(integerValue3 + 0x10);
   stackUnsignedValue_4 = *(uint32_t *)(integerValue3 + 0x1c);
-  GunShot_TakeSlot(stackArray_14[0],parameter2[2],&stackUnsignedValue_c,integerValue1,integerValue2,parameter2[0xb]);
+  GunShot_AddBullet(stackArray_14[0],parameter2[2],&stackUnsignedValue_c,integerValue1,integerValue2,parameter2[0xb]);
   return;
 }

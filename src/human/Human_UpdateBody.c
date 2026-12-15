@@ -110,7 +110,7 @@ void Human_UpdateBody(float parameter1)
     *(float *)((int32_t)floatValue4 + 0x50c) = localValue_2c;
     *(float *)((int32_t)floatValue4 + 0x508) = localValue_2c + *(float *)(integerValue2 + 0x134);
   }
-  Mat33_FromEulerAngles
+  Matrix_SetEuler
             ((int32_t)floatValue4 + 0x78,*(uint32_t *)((int32_t)floatValue4 + 0x4f8),
              *(uint32_t *)((int32_t)floatValue4 + 0x500),*(uint32_t *)((int32_t)floatValue4 + 0x508));
   return;

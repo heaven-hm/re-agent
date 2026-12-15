@@ -23,7 +23,7 @@ uint32_t Resource_Load(int32_t parameter1,uint32_t *parameter2)
   uint32_t localValue_4;
 
   integerValue1 = parameter1;
-  integerValue2 = Is_ResourceLoaded(parameter1,&parameter1);
+  integerValue2 = Resource_IsLoaded(parameter1,&parameter1);
   if (integerValue2 != 0) {
     if (parameter2 != (uint32_t *)0x0) {
       *parameter2 = *(uint32_t *)(parameter1 + 0x28);
@@ -31,7 +31,7 @@ uint32_t Resource_Load(int32_t parameter1,uint32_t *parameter2)
     *(uint32_t *)(parameter1 + 0x2c) = 1;
     return *(uint32_t *)(parameter1 + 0x34);
   }
-  integerValue2 = Resource_PackUnpack(integerValue1,&localValue_4);
+  integerValue2 = File_Load(integerValue1,&localValue_4);
   if (integerValue2 == 0) {
     Error_Show(string_Failed_to_load_resource_s_005470d0,integerValue1);
     do {
@@ -42,6 +42,6 @@ uint32_t Resource_Load(int32_t parameter1,uint32_t *parameter2)
     *parameter2 = localValue_4;
   }
   unsignedValue3 = File_GetExpandedPath(integerValue2,localValue_4);
-  unsignedValue3 = Sys_Resource(unsignedValue3);
+  unsignedValue3 = Resource_Add(unsignedValue3);
   return unsignedValue3;
 }

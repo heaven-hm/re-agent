@@ -25,7 +25,7 @@ void Human_ResetDamage(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x254) = 0;
   unsignedPointer3 = (uint32_t *)(parameter1 + 0x260);
   do {
-    unsignedPointer1 = (uint32_t *)Human_GetLimbDamageRecord((uint32_t *)(parameter1 + 0x254),integerValue2);
+    unsignedPointer1 = (uint32_t *)HumanDamage_GetZone((uint32_t *)(parameter1 + 0x254),integerValue2);
     *unsignedPointer3 = 0;
     unsignedPointer3[1] = *unsignedPointer1;
     integerValue2 = integerValue2 + 1;

@@ -104,7 +104,7 @@ label_00470b9f:
 label_00470ae3:
       *(float *)(integerValue1 + 0x1e4) = floatValue4;
       if ((*(int32_t **)(parameter1 + 0x1c4) == (int32_t *)0x0) || (**(int32_t **)(parameter1 + 0x1c4) == 0)) {
-        Binocular_Process(parameter1);
+        Binocular_StopSound(parameter1);
         integerValue5 = Sound_Play(integerValue5,string_bin_zoom_1_0053ff78);
         if (integerValue5 == 0) {
           *(uint32_t *)(parameter1 + 0x1b8) = 0;
@@ -120,9 +120,9 @@ label_00470ae3:
   }
   else {
     *(uint32_t *)(integerValue1 + 0x1e4) = *unsignedPointer2;
-    Binocular_Process(parameter1);
+    Binocular_StopSound(parameter1);
   }
-  Binocular_Process(parameter1);
+  Binocular_StopSound(parameter1);
 label_00470a62:
   *(uint32_t *)(parameter1 + 0x1b8) = 0;
   return;

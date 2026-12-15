@@ -26,19 +26,19 @@ void GraphNode_Open(void)
   uint8_t localValue_118 [56];
   uint8_t localValue_e0 [224];
 
-  unsignedValue1 = EditorRigidObj_OnEvent(0,0);
-  unsignedValue1 = TaskType_Register(string_GraphNode_0054ed0c,0x118,unsignedValue1);
+  unsignedValue1 = EditorRigidObj_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_GraphNode_0054ed0c,0x118,unsignedValue1);
   globalData_0054ec9c = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,0,GraphNode_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),1,GraphNode_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),2,WeatherWaterSky_Invoke18);
-  unsignedValue1 = Param_GetChangedEvent(GraphNode_LoadParameters);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),2,GraphNode_Delete);
+  unsignedValue1 = Param_GetChangedEvent(GraphNode_ParamsChanged);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetTableEvent(WeatherWaterSky_InvokeFindType);
+  unsignedValue1 = Param_GetTableEvent(GraphNode_GetParamTable);
   QTask_RemoveEventCallback(globalData_0054ec9c,unsignedValue1);
-  unsignedValue1 = Graph_GetUnusedEvent1(AIGraph_LoadParameters);
+  unsignedValue1 = Graph_GetUnusedEvent1(Task_Nothing);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),unsignedValue1);
-  _globalData_00a800f0 = DynObj_MtpNlodvirmodelD(string_1703_01_1_0054ed00);
+  _globalData_00a800f0 = VirModel_Add(string_1703_01_1_0054ed00);
   unsignedPointer2 = &globalData_00a800fc;
   do {
     *(uint8_t *)(unsignedPointer2 + -1) = 0;
@@ -47,6 +47,6 @@ void GraphNode_Open(void)
   } while ((int32_t)unsignedPointer2 < 0xa801fc);
   globalData_00a801fc = ParamTable_New(1);
   unsignedValue1 = Param_Int32(2,0);
-  Script_UndefinedParameterTy(globalData_00a801fc,localValue_118,localValue_e0,unsignedValue1);
+  ParamTable_Add(globalData_00a801fc,localValue_118,localValue_e0,unsignedValue1);
   return;
 }

@@ -26,7 +26,7 @@ void Heli_ParseConfig(int32_t parameter1,int32_t *parameter2,uint32_t *parameter
   Vehicle_ParseConfig(parameter1,parameter2,parameter3);
   integerValue2 = *parameter2;
   *parameter2 = integerValue2 + 1;
-  integerValue2 = Script_GetArg(parameter3,integerValue2);
+  integerValue2 = Script_GetArgInt(parameter3,integerValue2);
   integerValue4 = 0;
   *(int32_t *)(parameter1 + 0x118) = integerValue2;
   if (0 < integerValue2) {
@@ -34,7 +34,7 @@ void Heli_ParseConfig(int32_t parameter1,int32_t *parameter2,uint32_t *parameter
     do {
       integerValue2 = *parameter2;
       *parameter2 = integerValue2 + 1;
-      unsignedValue3 = Script_GetArg(unsignedValue1,integerValue2);
+      unsignedValue3 = Script_GetArgInt(unsignedValue1,integerValue2);
       integerValue4 = integerValue4 + 1;
       *parameter3 = unsignedValue3;
       parameter3 = parameter3 + 1;
@@ -42,7 +42,7 @@ void Heli_ParseConfig(int32_t parameter1,int32_t *parameter2,uint32_t *parameter
   }
   integerValue2 = *parameter2;
   *parameter2 = integerValue2 + 1;
-  integerValue2 = Script_GetArg(unsignedValue1,integerValue2);
+  integerValue2 = Script_GetArgInt(unsignedValue1,integerValue2);
   integerValue4 = 0;
   *(int32_t *)(parameter1 + 0x150) = integerValue2;
   if (0 < integerValue2) {
@@ -50,7 +50,7 @@ void Heli_ParseConfig(int32_t parameter1,int32_t *parameter2,uint32_t *parameter
     do {
       integerValue2 = *parameter2;
       *parameter2 = integerValue2 + 1;
-      unsignedValue3 = Script_GetArg(unsignedValue1,integerValue2);
+      unsignedValue3 = Script_GetArgInt(unsignedValue1,integerValue2);
       integerValue4 = integerValue4 + 1;
       *parameter3 = unsignedValue3;
       parameter3 = parameter3 + 1;

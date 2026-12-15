@@ -51,7 +51,7 @@ int32_t SkyDome_New(void)
                     ,&stackUnsignedPointer_44,&stackUnsignedPointer_44);
   SkyDome_SetAngle(integerValue1,0x3ec90fdb);
   SkyDome_InitIndices(integerValue1);
-  Light_ComputeDirectional(integerValue1);
+  SkyDome_Fill(integerValue1);
   globalData_00a84568 = integerValue1;
   return integerValue1;
 }

@@ -46,6 +46,6 @@ void GenericPhysicsMagicObj_Hit(int32_t parameter1,int32_t *parameter2)
   stackFloatValue_18 = stackFloatValue_18 * floatValue2;
   stackFloatValue_14 = stackFloatValue_14 * floatValue2;
   stackFloatValue_10 = stackFloatValue_10 * floatValue2;
-  ForceAccumulator_Add(parameter1 + 0xf0,&stackFloatValue_18);
+  Body_AddForce(parameter1 + 0xf0,&stackFloatValue_18);
   return;
 }

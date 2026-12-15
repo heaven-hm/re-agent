@@ -17,8 +17,8 @@
 
 void Direct3D_Shutdown(void)
 {
-  Direct3D_RemoveRestoreCallback(DisplayRender_Invoke6);
-  FX_UnableToRemoveWinpro(Direct3D_WinProcCB);
+  Direct3D_RemoveRestoreCallback(Direct3D_RestoreVertexBuffers);
+  AppMain_RemoveWinProcCallback(Direct3D_WinProcCB);
   PtrList_Clear(globalData_00bcadc4,globalData_00bcacec);
   PtrList_Clear(globalData_00bcadc4,globalData_00bcade0);
   QTaskList_Free(globalData_00bcade8);

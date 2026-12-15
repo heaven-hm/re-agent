@@ -22,7 +22,7 @@ int32_t Task_FindAncestor(int32_t parameter1,uint32_t parameter2)
 
   integerValue1 = *(int32_t *)(parameter1 + 0x14);
   while ((integerValue1 != 0 &&
-         (characterValue2 = TaskType_IsDerivedFrom(*(uint16_t *)(integerValue1 + 0x1c),parameter2), characterValue2 == '\0'))) {
+         (characterValue2 = TaskType_IsA(*(uint16_t *)(integerValue1 + 0x1c),parameter2), characterValue2 == '\0'))) {
     integerValue1 = *(int32_t *)(integerValue1 + 0x14);
   }
   return integerValue1;

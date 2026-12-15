@@ -44,7 +44,7 @@ void Dragunov_Use(int32_t parameter1,int32_t parameter2)
       *(float *)(parameter2 + 0x20) = *(float *)(parameter2 + 0x20) * 0.05;
       *(float *)(parameter2 + 0x24) = *(float *)(parameter2 + 0x24) * 0.05;
       if ((*(float *)(integerValue1 + 0x1cc) != 0.0) && (*(float *)(integerValue1 + 300) == 0.0)) {
-        Human_TaskViewReset(*(uint32_t *)(integerValue1 + 0x4ec));
+        HumanTaskViewReset(*(uint32_t *)(integerValue1 + 0x4ec));
       }
       if ((*(float *)(integerValue1 + 0x1e8) == 0.0) && (*(float *)(integerValue1 + 300) == 0.0)) {
         if (*(float *)(integerValue1 + 0x1ec) != 0.0) {

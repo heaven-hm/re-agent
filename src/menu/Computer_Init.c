@@ -24,11 +24,11 @@ void Computer_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = RigidDynCubeObj_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_Computer_0053fda0,0x198,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_Computer_0053fda0,0x198,unsignedValue1);
   globalData_005be2c4 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,Computer_LoadParameters);
+  QTask_RemoveEventCallback(unsignedValue1,0,Computer_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2c4) & 0xFFFFULL))),1,Computer_Setup);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2c4) & 0xFFFFULL))),2,Computer_Process);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2c4) & 0xFFFFULL))),2,Computer_Destroy);
   unsignedValue1 = Game_GetEvent7(Task_FalseHandler);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2c4) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Game_GetEvent8(Task_FalseHandler);

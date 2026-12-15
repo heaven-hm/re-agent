@@ -17,6 +17,6 @@
 
 void Resource_Find(uint32_t parameter1)
 {
-  Is_ResourceLoaded(parameter1,0);
+  Resource_IsLoaded(parameter1,0);
   return;
 }

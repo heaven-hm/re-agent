@@ -23,7 +23,7 @@ void Script_DeleteSymbol(uint32_t parameter1)
   unsignedValue1 = parameter1;
   integerValue2 = Script_FindSymbol(parameter1,&parameter1);
   if (integerValue2 != 0) {
-    Symbol_Remove(globalData_00a43e88);
+    SymbolTable_Remove(globalData_00a43e88);
     Script_ClearRefs(parameter1);
     Mem_Free(parameter1);
     return;

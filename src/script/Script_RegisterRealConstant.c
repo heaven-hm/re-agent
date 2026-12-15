@@ -17,6 +17,6 @@
 
 void Script_RegisterRealConstant(uint32_t parameter1,uint32_t parameter2)
 {
-  Q_TaskHashTableSet(parameter1,Script_RealValue,parameter2,8,0,2,0);
+  Script_RegisterSymbol(parameter1,Script_RealValue,parameter2,8,0,2,0);
   return;
 }

@@ -35,7 +35,7 @@ void Heli_ParamsChanged(int32_t parameter1)
   uint8_t stackArray_80 [128];
 
   codePointer1 = (char *)(parameter1 + 0x154);
-  integerValue5 = DynObj_Missing(codePointer1);
+  integerValue5 = VirModel_Find(codePointer1);
   if (integerValue5 == 0) {
     if ((*codePointer1 != '\0') && (*(char *)(parameter1 + 0x155) != '*')) {
       Game_DataSymbolLoad(stackArray_80,string_Model_s_not_available_0053bcac,codePointer1);
@@ -95,9 +95,9 @@ void Heli_ParamsChanged(int32_t parameter1)
   else {
     floatValue2 = *(float *)(parameter1 + 0x98);
   }
-  floatValue14 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue14 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue6 = Game_GetWorld(parameter1,parameter1 + 0x168,(float)(floatValue14 * (long double)floatValue2));
-  WorldObject_CommitTransform(unsignedValue6);
+  DynCube_Move(unsignedValue6);
   unsignedPointer10 = (uint32_t *)(parameter1 + 0x18c);
   unsignedPointer13 = (uint32_t *)(parameter1 + 0x70);
   for (integerValue5 = 10; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
@@ -106,7 +106,7 @@ void Heli_ParamsChanged(int32_t parameter1)
     unsignedPointer13 = unsignedPointer13 + 1;
   }
   Vehicle_DeleteParts(parameter1);
-  CarGun_ConstructPath(parameter1);
+  Vehicle_NewParts(parameter1);
   unsignedPointer11 = *(uint32_t **)(*(int32_t *)(parameter1 + 0xe8) + 8);
   if ((*unsignedPointer11 != 0) && (unsignedPointer11 != (uint32_t *)0x0)) {
     do {
@@ -128,9 +128,9 @@ void Heli_ParamsChanged(int32_t parameter1)
       unsignedPointer11 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
     } while (unsignedPointer11 != (uint32_t *)0x0);
   }
-  Script_Isexists(parameter1 + 0x758,parameter1);
-  Script_Isexists(parameter1 + 0x7a8,parameter1);
-  Script_Isexists(parameter1 + 0x7f8,parameter1);
+  VarString_Bind(parameter1 + 0x758,parameter1);
+  VarString_Bind(parameter1 + 0x7a8,parameter1);
+  VarString_Bind(parameter1 + 0x7f8,parameter1);
   *(uint8_t *)(parameter1 + 0x751) = 0;
   return;
 }

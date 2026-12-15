@@ -50,7 +50,7 @@ uint32_t * Movie_Open(uint32_t parameter1,int32_t parameter2,uint32_t parameter3
     Display_CreateSurface(&globalData_005c8e48);
     return (uint32_t *)0x0;
   }
-  FX_FailedToRegisterWinp(DisplayRender_InvokeRestoreDevice);
+  AppMain_AddWinProcCallback(Movie_WinProcCB);
   globalData_005c8e72 = 1;
   globalData_005c8e70 = 1;
   return &globalData_005c8e48;

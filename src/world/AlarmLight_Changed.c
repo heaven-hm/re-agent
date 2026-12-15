@@ -28,7 +28,7 @@ void AlarmLight_Changed(int32_t parameter1,char *parameter2)
   uint32_t *unsignedPointer9;
   long double floatValue10;
 
-  unsignedValue4 = DynObj_Missing(parameter1 + 0x140);
+  unsignedValue4 = VirModel_Find(parameter1 + 0x140);
   RigidDynCubeObj_SetModel(parameter1,unsignedValue4);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
@@ -47,8 +47,8 @@ void AlarmLight_Changed(int32_t parameter1,char *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue10 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
-  WorldObject_CommitTransform
+  floatValue10 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  DynCube_Move
             (*(uint32_t *)(parameter1 + 0x68),parameter1,parameter1 + 0xf0,(float)(floatValue10 * (long double)floatValue1)
             );
   unsignedValue4 = DynCubeObj_GetPosition(parameter1);
@@ -64,9 +64,9 @@ void AlarmLight_Changed(int32_t parameter1,char *parameter2)
   if (integerValue2 != 0) {
     QTask_FindType(integerValue2);
   }
-  unsignedValue4 = CarGun_Create(0,parameter1);
+  unsignedValue4 = MagicObjContainer_New(0,parameter1);
   *(uint32_t *)(parameter1 + 0xe8) = unsignedValue4;
-  Car_GunCreate(unsignedValue4,parameter1,parameter1);
+  RigidDynCubeObj_CreateMagicObjs(unsignedValue4,parameter1,parameter1);
   if ((((parameter2 == (char *)0x0) || (*parameter2 == '\0')) &&
       (unsignedPointer8 = *(uint32_t **)(*(int32_t *)(parameter1 + 0xe8) + 8), *unsignedPointer8 != 0)) && (unsignedPointer8 != (uint32_t *)0x0))
   {
@@ -89,6 +89,6 @@ void AlarmLight_Changed(int32_t parameter1,char *parameter2)
       unsignedPointer8 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
     } while (unsignedPointer8 != (uint32_t *)0x0);
   }
-  Script_Isexists(parameter1 + 0x1a4,parameter1);
+  VarString_Bind(parameter1 + 0x1a4,parameter1);
   return;
 }

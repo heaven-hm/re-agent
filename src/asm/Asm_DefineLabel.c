@@ -63,7 +63,7 @@ uint32_t * Asm_DefineLabel(int32_t parameter1,char *parameter2)
   SymbolTable_Lookup(*(uint32_t *)(parameter1 + 0x1c),&localValue_84,localValue_80);
   if (localValue_84 == (uint32_t *)0x0) {
     unsignedPointer2 = (uint32_t *)Mem_Alloc(0x9c,4);
-    Symbol_CheckRegister(*(uint32_t *)(parameter1 + 0x1c),localValue_80,unsignedPointer2);
+    SymbolTable_Add(*(uint32_t *)(parameter1 + 0x1c),localValue_80,unsignedPointer2);
     unsignedPointer2[1] = 0;
     *unsignedPointer2 = 0;
     List_AddTail(parameter1 + 0x20,unsignedPointer2);

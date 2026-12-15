@@ -18,6 +18,6 @@
 void Mission_LoadAll(void)
 {
   globalData_005c89fc = 0;
-  Sys_IllegalDeviceNameInP(string_LOCAL_missions_00540a70,Mission_Open,0);
+  File_ScanDir(string_LOCAL_missions_00540a70,MissionOpen,0);
   return;
 }

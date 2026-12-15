@@ -31,19 +31,19 @@ void HitZone_Init(void)
   uint16_t extraOutputRegister;
   uint16_t extraOutputRegister;
 
-  unsignedValue1 = MagicObj_GetTypeId(0,0);
-  unsignedValue1 = TaskType_Register(string_HitZone_0053bb84,0x148,unsignedValue1);
+  unsignedValue1 = MagicObj_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_HitZone_0053bb84,0x148,unsignedValue1);
   _globalData_0053bb6c = ((uint32_t)(((uint64_t)(globalData_0053bb6c_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
   QTask_RemoveEventCallback(unsignedValue1,0,HitZone_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053bb6c) & 0xFFFFULL))),1,AIGraph_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053bb6c) & 0xFFFFULL))),2,AIGraph_LoadParameters);
-  unsignedValue1 = MagicObj_GetEventId(AIGraph_LoadParameters);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053bb6c) & 0xFFFFULL))),1,Task_Nothing);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053bb6c) & 0xFFFFULL))),2,Task_Nothing);
+  unsignedValue1 = MagicObj_GetMoveEvent(Task_Nothing);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053bb6c) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Game_GetEvent9(0);
   QTask_RemoveEventCallback(_globalData_0053bb6c & 0xffff,unsignedValue1);
   unsignedValue1 = Game_GetEvent11(0);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053bb6c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = RigidDynCubeObj_GetEvent0(VehiclePhysics_InvokeValueSet);
+  unsignedValue1 = RigidDynCubeObj_GetEvent0(HitZone_ParseArgs);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053bb6c) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = RigidDynCubeObj_GetEvent1(HitZone_GetArgSize);
   QTask_RemoveEventCallback(_globalData_0053bb6c & 0xffff,unsignedValue1);
@@ -60,6 +60,6 @@ void HitZone_Init(void)
   unsignedValue1 = RigidDynCubeObj_GetEvent2(0);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053bb6c) & 0xFFFFULL))),unsignedValue1);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053bb6c) & 0xFFFFULL))),4,0);
-  TaskType_Set(string_TASKTYPE_HITZONE_0053bb70,_globalData_0053bb6c & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_HITZONE_0053bb70,_globalData_0053bb6c & 0xffff);
   return;
 }

@@ -36,7 +36,7 @@ void DisplayRender_ProcessCouldntclearscre(void)
     integerValue1 = (**(CodePointer **)(*globalData_005ca114 + 0x28))(globalData_005ca114);
     if (integerValue1 != 0) {
       Game_DataSymbolLoad(&stackUnsignedValue_41c,string_Couldn_t_clear_screen_0054253c);
-      unsignedValue2 = DDERR_GENERIC(integerValue1);
+      unsignedValue2 = DDraw_GetErrorString(integerValue1);
       Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUnsignedValue_41c,unsignedValue2);
       do {
                     // WARNING: Do nothing block with infinite loop

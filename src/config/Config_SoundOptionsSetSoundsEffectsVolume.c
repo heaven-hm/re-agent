@@ -23,8 +23,8 @@ void Config_SoundOptionsSetSoundsEffectsVolume (uint32_t *parameter1,uint32_t pa
   long double floatValue4;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  floatValue4 = (long double)Profile_ValueSet(parameter3,0);
-  floatPointer1 = (float *)Config_SaveGameOptions();
+  floatValue4 = (long double)Script_GetArgReal(parameter3,0);
+  floatPointer1 = (float *)Config_GetSoundOptions();
   *floatPointer1 = (float)floatValue4;
   stackArrayOfPointers_18[0] = (uint8_t *)0x0;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;

@@ -17,7 +17,7 @@
 
 void ComputerStartup_Delete(int32_t parameter1)
 {
-  Heap_FreeEntry(*(uint32_t *)(parameter1 + 0x8c));
+  Sprite_Delete(*(uint32_t *)(parameter1 + 0x8c));
   (**(CodePointer **)(**(int32_t **)(parameter1 + 0x88) + 8))(*(int32_t **)(parameter1 + 0x88));
   return;
 }

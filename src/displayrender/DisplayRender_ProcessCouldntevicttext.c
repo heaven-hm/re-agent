@@ -37,7 +37,7 @@ void DisplayRender_ProcessCouldntevicttext(void)
       integerValue1 = (**(CodePointer **)(*globalData_005ca110 + 0x1c))();
       if (integerValue1 != 0) {
         Game_DataSymbolLoad(&tStack_704.y,string_Couldn_t_evict_textures_00543868);
-        unsignedValue2 = DDERR_GENERIC(integerValue1);
+        unsignedValue2 = DDraw_GetErrorString(integerValue1);
         Error_Show(string_s_DirectX_error_message_s_005422a4,&tStack_704.y,unsignedValue2);
         do {
                     // WARNING: Do nothing block with infinite loop
@@ -74,10 +74,10 @@ void DisplayRender_ProcessCouldntevicttext(void)
         ClientToScreen(pHVar3,lpPoint_00);
       }
       else {
-        integerValue1 = Display_GetActiveMode();
+        integerValue1 = Display_GetMode();
         tStack_704.x = *(LONG *)(integerValue1 + 4);
         stackUnsignedValue_708 = 0;
-        integerValue1 = Display_GetActiveMode();
+        integerValue1 = Display_GetMode();
         tStack_704.y = *(LONG *)(integerValue1 + 8);
       }
       integerValue1 = (**(CodePointer **)(*globalData_005ca0fc + 0x14))(globalData_005ca0fc,stackArray_712 + 6,globalData_005ca100,0,0x200)
@@ -88,7 +88,7 @@ void DisplayRender_ProcessCouldntevicttext(void)
       }
       if (integerValue1 != 0) {
         Game_DataSymbolLoad(&stackUnsignedValue_708,string_Couldn_t_update_primary_surface_00543808);
-        unsignedValue2 = DDERR_GENERIC(integerValue1);
+        unsignedValue2 = DDraw_GetErrorString(integerValue1);
         Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUnsignedValue_708,unsignedValue2);
         do {
                     // WARNING: Do nothing block with infinite loop
@@ -99,7 +99,7 @@ void DisplayRender_ProcessCouldntevicttext(void)
       integerValue1 = (**(CodePointer **)(*globalData_005ca0fc + 0x2c))(globalData_005ca0fc,0);
       if (integerValue1 != 0) {
         Game_DataSymbolLoad(&stackUnsignedValue_708,string_Couldn_t_flip_00543858);
-        unsignedValue2 = DDERR_GENERIC(integerValue1);
+        unsignedValue2 = DDraw_GetErrorString(integerValue1);
         Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUnsignedValue_708,unsignedValue2);
         do {
                     // WARNING: Do nothing block with infinite loop
@@ -109,7 +109,7 @@ void DisplayRender_ProcessCouldntevicttext(void)
     integerValue1 = (**(CodePointer **)(*globalData_005ca114 + 0x14))(globalData_005ca114);
     if (integerValue1 != 0) {
       Game_DataSymbolLoad(stackArray_712 + 6,string_BeginScene_failed_00543734);
-      unsignedValue2 = DDERR_GENERIC(integerValue1);
+      unsignedValue2 = DDraw_GetErrorString(integerValue1);
       Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_712 + 6,unsignedValue2);
       do {
                     // WARNING: Do nothing block with infinite loop

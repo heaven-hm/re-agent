@@ -23,9 +23,9 @@ void Config_GraphicOptionsGetTransparency(int32_t *parameter1)
   double stackDoubleValue_10;
   uint8_t *stackUnsignedPointer_8;
 
-  integerValue1 = Config_GetActiveGraphicOptions();
+  integerValue1 = Config_GetGraphicOptions();
   aiStack_18[0] = (int32_t)*(char *)(integerValue1 + 0x10);
-  integerValue1 = Config_GetActiveGraphicOptions();
+  integerValue1 = Config_GetGraphicOptions();
   stackUnsignedPointer_8 = &globalData_00567c74;
   stackDoubleValue_10 = (double)(int32_t)*(char *)(integerValue1 + 0x10);
   pointerValue2 = aiStack_18;

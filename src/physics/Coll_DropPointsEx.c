@@ -192,7 +192,7 @@ void Coll_DropPointsEx(int32_t parameter1,int32_t parameter2,uint32_t *parameter
   unsignedValue4 = Coll_Descend(parameter1,&localValue_68,&localValue_68,parameter3,integerValue6);
   _localValue_14 = ((uint64_t)(((uint64_t)(unsignedValue4) << 32) | ((uint64_t)(localValue_14) & 0xFFFFFFFFULL)));
   if ((parameter8 & 0x7fffffff) != 0) {
-    World_TraceBatch(parameter1,parameter2,parameter3,localValue_350,parameter4,parameter6,parameter7,parameter8 & 0x7fffffff,
+    Coll_LinesEx(parameter1,parameter2,parameter3,localValue_350,parameter4,parameter6,parameter7,parameter8 & 0x7fffffff,
                      parameter9);
   }
   if (((parameter8 & 0x80000000) != 0) && (0 < parameter4)) {

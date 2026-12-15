@@ -17,6 +17,6 @@
 
 void Sky_Init(void)
 {
-  _globalData_00a84570 = DynObj_MtpNlodvirmodelD(&globalPointer_globalData_0054f72c);
+  _globalData_00a84570 = VirModel_Add(&globalPointer_globalData_0054f72c);
   return;
 }

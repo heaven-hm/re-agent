@@ -25,7 +25,7 @@ void AIPlaySound_Update(int32_t parameter1,int32_t parameter2)
     HumanAI_EndAction(parameter1,parameter2);
     return;
   }
-  unsignedValue1 = Script_FormatString(*(int32_t *)(parameter2 + 0x28) + 8);
+  unsignedValue1 = Level_GetDynamic(*(int32_t *)(parameter2 + 0x28) + 8);
   integerValue2 = Sound_Play(unsignedValue1);
   if (integerValue2 != 0) {
     Sound_SetPos(integerValue2,parameter1 + 0x20);

@@ -47,6 +47,6 @@ void HumanAI_SetWalk(int32_t parameter1)
       }
     }
   }
-  AI_WriteChannel(parameter1,0,(float)(characterValue2 == '\0'));
+  HumanAI_SetChannel(parameter1,0,(float)(characterValue2 == '\0'));
   return;
 }

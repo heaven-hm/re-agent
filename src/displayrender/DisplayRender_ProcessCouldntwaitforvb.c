@@ -29,7 +29,7 @@ void DisplayRender_ProcessCouldntwaitforvb(void)
     return;
   }
   Game_DataSymbolLoad(&stackUnsignedValue_40c,string_Couldn_t_wait_for_vblank_00542520);
-  unsignedValue2 = DDERR_GENERIC(integerValue1);
+  unsignedValue2 = DDraw_GetErrorString(integerValue1);
   Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUnsignedValue_40c,unsignedValue2);
   do {
                     // WARNING: Do nothing block with infinite loop

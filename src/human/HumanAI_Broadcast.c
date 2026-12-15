@@ -32,7 +32,7 @@ void HumanAI_Broadcast(uint32_t parameter1)
     do {
       integerValue4 = Human_GetList();
       unsignedValue1 = *(uint16_t *)(*(int32_t *)(integerValue4 + integerValue7) + 0x1c);
-      unsignedValue5 = AI_CheckHearing();
+      unsignedValue5 = HumanAI_GetEventSlot();
       codePointer2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + (unsignedValue5 & 0xff) * 0x180];
       integerValue4 = Human_GetList(parameter1);
       (*codePointer2)(*(uint32_t *)(integerValue4 + integerValue7));

@@ -29,8 +29,8 @@ void SectorObject_FillMagicRefs(int32_t *parameter1,int32_t parameter2,int32_t *
       return;
     }
     unsignedPointer1 = (uint32_t *)pointerValue2[0x1b];
-    unsignedValue4 = MagicObj_GetTypeId();
-    characterValue3 = TaskType_IsDerivedFrom((int16_t)pointerValue2[7],unsignedValue4);
+    unsignedValue4 = MagicObj_GetType();
+    characterValue3 = TaskType_IsA((int16_t)pointerValue2[7],unsignedValue4);
     if (((characterValue3 != '\0') && ((int32_t *)pointerValue2[0x1b] != (int32_t *)0x0)) &&
        (*(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)pointerValue2[0x1b] + 0xc) + 0xc) + 0x20) == 3)) {
       integerValue5 = 0;

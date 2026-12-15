@@ -24,7 +24,7 @@ int32_t TagItem_AddString16(uint32_t parameter1,char *parameter2,char *parameter
   char *codePointer5;
   char *codePointer6;
 
-  integerValue2 = Object_Create(parameter1,globalData_00a7a4fe,0);
+  integerValue2 = Task_New(parameter1,globalData_00a7a4fe,0);
   unsignedValue3 = 0xffffffff;
   codePointer5 = parameter2;
   do {
@@ -70,6 +70,6 @@ int32_t TagItem_AddString16(uint32_t parameter1,char *parameter2,char *parameter
     codePointer5 = codePointer5 + 1;
     codePointer6 = codePointer6 + 1;
   }
-  AnimSound_LoadParameters(integerValue2,parameter2);
+  Debug_Log(integerValue2,parameter2);
   return integerValue2;
 }

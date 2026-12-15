@@ -22,11 +22,11 @@ void EnvironmentSound_Run(int32_t parameter1)
   uint32_t *unsignedPointer3;
 
   if (*(char *)(parameter1 + 0x21) != '\0') {
-    Vehicle_AmbientRain(parameter1);
+    EnvironmentSound_UpdateAmbient(parameter1);
     EnvironmentSound_UpdateSurfaces(parameter1);
   }
   if (*(char *)(parameter1 + 0x20) != '\0') {
-    Vehicle_LeftEcco2F2F2F2F(parameter1);
+    EnvironmentSound_UpdateEcho(parameter1);
   }
   unsignedPointer3 = *(uint32_t **)(parameter1 + 8);
   if ((*unsignedPointer3 != 0) && (unsignedPointer3 != (uint32_t *)0x0)) {

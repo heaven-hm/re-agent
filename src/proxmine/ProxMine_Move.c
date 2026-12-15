@@ -58,9 +58,9 @@ void ProxMine_Move(int32_t parameter1,uint32_t *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue6 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue2 = Game_GetWorld(parameter1,*parameter2,(float)(floatValue6 * (long double)floatValue1));
-  WorldObject_CommitTransform(unsignedValue2);
+  DynCube_Move(unsignedValue2);
   unsignedPointer4 = (uint32_t *)parameter2[1];
   unsignedPointer5 = (uint32_t *)(parameter1 + 0x70);
   for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {

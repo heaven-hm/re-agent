@@ -22,7 +22,7 @@ void AIDetector_UpdateSlot(int32_t parameter1,int32_t parameter2,uint32_t parame
   long double floatValue3;
 
   if (*(int32_t *)(parameter2 + 0x10) == 0) {
-    characterValue1 = AI_BuildEyeSnapshot(parameter4,parameter3);
+    characterValue1 = AIView_Contains(parameter4,parameter3);
     if (characterValue1 == '\0') {
       *(uint8_t *)(parameter2 + 0x28) = 0;
       *(uint8_t *)(parameter2 + 0x29) = 0;
@@ -34,14 +34,14 @@ void AIDetector_UpdateSlot(int32_t parameter1,int32_t parameter2,uint32_t parame
   }
   if (*(char *)(parameter2 + 0x28) != '\0') {
     if (*(int32_t *)(parameter2 + 0x14) == 0) {
-      unsignedValue2 = AI_LineOfSight(parameter5,parameter4,**(uint32_t **)(parameter2 + 8),parameter3);
+      unsignedValue2 = AIDetection_IsVisible(parameter5,parameter4,**(uint32_t **)(parameter2 + 8),parameter3);
       *(uint8_t *)(parameter2 + 0x29) = unsignedValue2;
       *(int32_t *)(parameter2 + 0x14) = *(int32_t *)(parameter1 + 8) + 1;
     }
     *(int32_t *)(parameter2 + 0x14) = *(int32_t *)(parameter2 + 0x14) + -1;
   }
   *(int32_t *)(parameter2 + 0x10) = *(int32_t *)(parameter2 + 0x10) + -1;
-  floatValue3 = (long double)Vec3_Distance(parameter4,parameter3);
+  floatValue3 = (long double)Vec3d_Distance(parameter4,parameter3);
   *(double *)(parameter2 + 0x20) = (double)floatValue3;
   return;
 }

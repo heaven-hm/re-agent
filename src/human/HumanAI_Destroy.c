@@ -22,18 +22,18 @@ void HumanAI_Destroy(int32_t parameter1)
   int32_t integerValue3;
 
   if (*(int32_t *)(parameter1 + 0x3e4c) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x3e4c));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x3e4c));
     *(uint32_t *)(parameter1 + 0x3e4c) = 0;
   }
   if (*(int32_t *)(parameter1 + 0x3c70) != 0) {
-    Qvm_Cleanup(*(int32_t *)(parameter1 + 0x3c70));
+    Script_Free(*(int32_t *)(parameter1 + 0x3c70));
   }
   if (*(int32_t *)(parameter1 + 0x3ea0) != 0) {
     NodeGrid_Release(*(int32_t *)(parameter1 + 0x3ea0),*(uint32_t *)(parameter1 + 0x3ea4),
                      *(uint32_t *)(parameter1 + 0x3ea4));
   }
   HumanAI_ClearMove(parameter1);
-  AI_CombatTarget(parameter1);
+  HumanAI_FreeEvents(parameter1);
   if (*(int32_t *)(parameter1 + 0x3ab0) != 0) {
     AIClaim_Release(*(int32_t *)(parameter1 + 0x3ab0));
   }

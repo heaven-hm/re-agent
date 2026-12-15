@@ -30,9 +30,9 @@ void Dragunov_Render(int32_t parameter1,uint32_t parameter2)
   uint32_t unsignedValue11;
   int32_t integerValue12;
 
-  integerValue8 = Display_GetActiveMode();
+  integerValue8 = Display_GetMode();
   integerValue8 = *(int32_t *)(integerValue8 + 4);
-  integerValue9 = Display_GetActiveMode();
+  integerValue9 = Display_GetMode();
   integerValue9 = *(int32_t *)(integerValue9 + 8);
   if (*(int32_t *)(parameter1 + 0x1b0) == 0) {
     unsignedValue10 = StatusScreen_GetEvent();

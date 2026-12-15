@@ -21,20 +21,20 @@ void LevelRestart(void)
   int32_t integerValue2;
   uint32_t unsignedValue3;
 
-  Game_TimingBegin();
-  QHash_ValueSet();
+  Flow_PauseBegin();
+  Mem_SetDefaultMode();
   unsignedValue1 = LoadingScreen_Show(5);
   Sound_StopAll();
   HumanMonitor_Reset();
   LoadingScreen_Step(unsignedValue1,1);
   integerValue2 = StatusScreen_Get();
-  StatusList_Clear(*(uint32_t *)(integerValue2 + 0x4e4));
+  StatusMessageScreen_Clear(*(uint32_t *)(integerValue2 + 0x4e4));
   ComputerLog_Clear();
   LoadingScreen_Step(unsignedValue1,1);
   Qtask_Update();
   LoadingScreen_Step(unsignedValue1,1);
   Lod_SendChanged();
-  Level_LoadObjects(&globalData_0057b568,0x1e);
+  LevelLoad(&globalData_0057b568,0x1e);
   LoadingScreen_Step(unsignedValue1,1);
   integerValue2 = 0;
   do {
@@ -45,6 +45,6 @@ void LevelRestart(void)
   Mem_ClearMode();
   LoadingScreen_Step(unsignedValue1,1);
   LoadingScreen_Delete(unsignedValue1);
-  Game_TimingEnd();
+  Flow_PauseEnd();
   return;
 }

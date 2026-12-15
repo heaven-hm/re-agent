@@ -61,7 +61,7 @@ void Ladder_Use(int32_t parameter1,int32_t *parameter2)
       localValue_48 = -localValue_48;
     }
     floatValue6 = (long double)Vec3_Angle(&localValue_44,&localValue_50);
-    WeaponType_UpdateAnim(localValue_20,parameter1,1);
+    Model_GetPoint(localValue_20,parameter1,1);
     if ((((float)floatValue6 < 0.7853982) &&
         (*(double *)(parameter2 + 6) < localValue_10 + *(double *)(parameter1 + 0x30))) &&
        (*(double *)(parameter1 + 0x30) < *(double *)(parameter2 + 6))) {
@@ -71,7 +71,7 @@ void Ladder_Use(int32_t parameter1,int32_t *parameter2)
       *(uint8_t *)(integerValue1 + 0xd7b) = 0;
     }
   }
-  WeaponType_UpdateAnim(&localValue_38,parameter1,1);
+  Model_GetPoint(&localValue_38,parameter1,1);
   localValue_38 = localValue_38 + *(double *)(parameter1 + 0x20);
   localValue_30 = localValue_30 + *(double *)(parameter1 + 0x28);
   localValue_28 = localValue_28 + *(double *)(parameter1 + 0x30);

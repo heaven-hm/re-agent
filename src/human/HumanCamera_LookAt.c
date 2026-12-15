@@ -38,7 +38,7 @@ void HumanCamera_LookAt(float *parameter1,double *parameter2,double *parameter3)
     localValue_1c = 1.0;
   }
   else {
-    Vec3_Normalize(&localValue_24);
+    Vec3d_Normalize(&localValue_24);
     floatValue4 = (float)localValue_14;
   }
   floatValue2 = (float)localValue_24;

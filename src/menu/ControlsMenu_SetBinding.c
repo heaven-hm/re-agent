@@ -25,8 +25,8 @@ void ControlsMenu_SetBinding(int32_t parameter1,int32_t parameter2,uint32_t para
   integerValue1 = *(int32_t *)(parameter1 + 0x154 + parameter2 * 4);
   *(uint32_t *)(parameter1 + 0x254 + parameter2 * 4) = parameter3;
   if (integerValue1 != 0) {
-    KEY_ANGLE(parameter3,0,&parameter1);
-    unsignedValue3 = Menu_LocalSS(*(uint32_t *)(integerValue2 + 0x44),parameter1);
+    Config_GetKey(parameter3,0,&parameter1);
+    unsignedValue3 = MenuManager_GetString(*(uint32_t *)(integerValue2 + 0x44),parameter1);
     Text_SetString(integerValue1,unsignedValue3);
   }
   return;

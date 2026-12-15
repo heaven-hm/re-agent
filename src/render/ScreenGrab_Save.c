@@ -71,12 +71,12 @@ void ScreenGrab_Save(char *parameter1)
       }
       globalData_00a70c64 = globalData_00a70c64 + globalData_0054dcbc;
     } while (integerValue2 != 0);
-    characterValue1 = QHash_ValueGet();
+    characterValue1 = Mem_GetMode();
     if (characterValue1 == '\0') {
-      QHash_ValueSet();
+      Mem_SetDefaultMode();
     }
-    integerValue2 = Display_GetActiveMode(4);
-    integerValue3 = Display_GetActiveMode();
+    integerValue2 = Display_GetMode(4);
+    integerValue3 = Display_GetMode();
     integerValue2 = Mem_Alloc(*(int32_t *)(integerValue2 + 8) * *(int32_t *)(integerValue3 + 4) * 3);
     if (characterValue1 == '\0') {
       Mem_ClearMode();
@@ -85,11 +85,11 @@ void ScreenGrab_Save(char *parameter1)
       integerValue3 = QFile_ReadWrite(localValue_400,&globalData_00538354);
       if (integerValue3 != 0) {
         Display_Snapshot(integerValue2);
-        integerValue4 = Display_GetActiveMode();
-        integerValue4 = Display_GetActiveMode(*(uint32_t *)(integerValue4 + 8));
+        integerValue4 = Display_GetMode();
+        integerValue4 = Display_GetMode(*(uint32_t *)(integerValue4 + 8));
         Tga_WriteHeader(integerValue3,&globalData_00a70c48,*(uint32_t *)(integerValue4 + 4));
-        integerValue4 = Display_GetActiveMode();
-        integerValue5 = Display_GetActiveMode();
+        integerValue4 = Display_GetMode();
+        integerValue5 = Display_GetMode();
         File_Write(integerValue3,integerValue2,*(int32_t *)(integerValue4 + 8) * *(int32_t *)(integerValue5 + 4) * 3);
         File_Flush(integerValue3);
         File_Close(integerValue3);

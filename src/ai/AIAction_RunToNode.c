@@ -23,10 +23,10 @@ void AIAction_RunToNode(uint32_t *parameter1,uint32_t parameter2,uint32_t parame
   uint8_t *stackArrayOfPointers_18 [6];
 
   integerValue1 = HumanAI_AllocParam(globalData_005bda58);
-  unsignedValue2 = Script_GetArg(parameter3,0);
+  unsignedValue2 = Script_GetArgInt(parameter3,0);
   *(uint32_t *)(integerValue1 + 8) = unsignedValue2;
-  unsignedValue2 = Script_GetArg(parameter3,1);
-  AI_SelectTarget(CombatState_ProcessRunToNoded,integerValue1,unsignedValue2);
+  unsignedValue2 = Script_GetArgInt(parameter3,1);
+  HumanAI_PushAction(AIRunToNode_Start,integerValue1,unsignedValue2);
   stackArrayOfPointers_18[0] = (uint8_t *)0x2;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;
   stackArrayOfPointers_18[3] = (uint8_t *)0x40000000;

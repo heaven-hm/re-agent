@@ -20,7 +20,7 @@ void Ladder_Delete(int32_t parameter1)
   uint32_t unsignedValue1;
 
   unsignedValue1 = Game_GetTaskList0(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
+  QTaskList_Remove(unsignedValue1);
   DynCube_Remove(*(uint32_t *)(parameter1 + 0x68),parameter1);
   return;
 }

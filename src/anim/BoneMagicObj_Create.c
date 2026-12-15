@@ -23,7 +23,7 @@ void BoneMagicObj_Create(int32_t parameter1,uint32_t *parameter2)
   uint32_t *unsignedPointer3;
   uint32_t *unsignedPointer4;
 
-  integerValue2 = DynObj_Missing(*parameter2);
+  integerValue2 = VirModel_Find(*parameter2);
   if (integerValue2 == 0) {
     Error_Show(string_VirModel_s_not_available_0053badc,*parameter2);
     do {

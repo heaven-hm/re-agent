@@ -42,7 +42,7 @@ void Game_ResetState(void)
   } while (integerValue1 < 0xe0);
   integerValue2 = Task_FindById(0);
   if (*(int32_t *)(globalData_0057babc + 0xc0) != 0) {
-    Qtask_UpdateList(*(int32_t *)(globalData_0057babc + 0xc0));
+    TaskRef_Remove(*(int32_t *)(globalData_0057babc + 0xc0));
     *(uint32_t *)(globalData_0057babc + 0xc0) = 0;
   }
   if (integerValue2 != 0) {
@@ -63,7 +63,7 @@ void Game_ResetState(void)
   Music_SetSfxVolume((float)floatValue4);
   integerValue2 = AppContext_GetTerrainLightmapsUsed();
   if (integerValue2 == 0) {
-    unsignedValue3 = Script_EvaluateCondition();
+    unsignedValue3 = Level_GetStatic();
     Game_DeleteTasksOfType(unsignedValue3);
   }
   return;

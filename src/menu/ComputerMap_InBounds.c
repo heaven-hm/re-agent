@@ -24,7 +24,7 @@ uint32_t ComputerMap_InBounds(uint32_t parameter1,double *parameter2)
   double *doublePointer5;
   uint32_t unsignedValue6;
 
-  doublePointer5 = (double *)DefineComputerLimit_OnEvent();
+  doublePointer5 = (double *)ComputerLimit_Get();
   unsignedValue6 = 0;
   if (doublePointer5 != (double *)0x0) {
     doubleValue3 = (double)*(float *)(doublePointer5 + 3) * 0.5 * 4096.0;

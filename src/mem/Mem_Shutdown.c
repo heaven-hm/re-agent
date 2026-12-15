@@ -24,7 +24,7 @@ void Mem_Shutdown(void)
   int32_t integerValue5;
 
   integerValue5 = 0;
-  AnimSound_LoadParameters();
+  Debug_Log();
   unsignedPointer3 = (uint32_t *)*globalData_00a960f0;
   unsignedPointer2 = globalData_00a960f0;
   while (unsignedPointer1 = unsignedPointer3, unsignedPointer1 != (uint32_t *)0x0) {

@@ -88,9 +88,9 @@ void Rudder_Move(int32_t parameter1,uint32_t *parameter2)
   else {
     stackFloatValue_94 = *(float *)(parameter1 + 0x98);
   }
-  floatValue13 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue13 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue8 = Game_GetWorld(parameter1,&stackDoubleValue_18,(float)(floatValue13 * (long double)stackFloatValue_94));
-  WorldObject_CommitTransform(unsignedValue8);
+  DynCube_Move(unsignedValue8);
   integerValue4 = **(int32_t **)(parameter1 + 0x138);
   floatValue1 = (float)(*(int32_t **)(parameter1 + 0x138))[1] * 0.017453292;
   if (integerValue4 == 1) {
@@ -112,7 +112,7 @@ void Rudder_Move(int32_t parameter1,uint32_t *parameter2)
     stackFloatValue_94 = *(float *)(integerValue2 + 4);
   }
 label_00436483:
-  Mat33_RotateX(afStack_68,stackFloatValue_94);
+  Matrix_SetRotX(afStack_68,stackFloatValue_94);
   afStack_90[0] =
        afStack_68[3] * *(float *)(parameter1 + 0x10c) +
        afStack_68[0] * *(float *)(parameter1 + 0x108) + stackFloatValue_50 * *(float *)(parameter1 + 0x110);

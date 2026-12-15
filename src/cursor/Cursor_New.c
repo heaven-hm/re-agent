@@ -17,6 +17,6 @@
 
 void Cursor_New(uint32_t parameter1)
 {
-  Object_Create(0,globalData_0057bc60,parameter1);
+  Task_New(0,globalData_0057bc60,parameter1);
   return;
 }

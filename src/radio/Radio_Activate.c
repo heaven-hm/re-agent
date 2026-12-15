@@ -24,12 +24,12 @@ void Radio_Activate(int32_t parameter1)
 
   if (*(char *)(parameter1 + 0x241) == '\0') {
     *(uint8_t *)(parameter1 + 0x241) = 1;
-    unsignedValue1 = FX_TrailUpdate();
+    unsignedValue1 = ExplodeObject_GetType();
     integerValue2 = Level_GetActivateEvent();
     (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + integerValue2 * 0x180])(parameter1);
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isOn_0053b68c,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x240);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x240);
   }
   return;
 }

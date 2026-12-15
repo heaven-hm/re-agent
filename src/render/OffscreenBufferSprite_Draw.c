@@ -21,6 +21,6 @@ void OffscreenBufferSprite_Draw(int32_t parameter1)
     OffscreenBufferSprite_RenderRect(parameter1);
     return;
   }
-  Physics_Offscreenbuffersprit();
+  OffscreenBufferSprite_RenderSprite();
   return;
 }

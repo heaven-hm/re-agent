@@ -17,7 +17,7 @@
 
 void AICombat_EnterStand(int32_t parameter1,int32_t parameter2)
 {
-  *(CodePointer **)(parameter2 + 0x18) = CombatStand;
+  *(CodePointer **)(parameter2 + 0x18) = AICombat_Stand;
   *(CodePointer **)(parameter2 + 0x1c) = AICombat_EnterStand;
   *(uint32_t *)(parameter1 + 0x3e50) = 0;
   return;

@@ -19,7 +19,7 @@ void SoldierFemale_AimEnter(int32_t parameter1,int32_t parameter2)
 {
   *(uint8_t *)(parameter2 + 0x33d) = 0;
   *(uint8_t *)(parameter2 + 0x696) = 0;
-  Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
-  *(CodePointer **)(parameter1 + 0x14) = HumanAI_InvokeStateAnimation;
+  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
+  *(CodePointer **)(parameter1 + 0x14) = SoldierFemale_AimUpdate;
   return;
 }

@@ -25,7 +25,7 @@ void HumanState_Enter06(int32_t parameter1,int32_t parameter2)
   integerValue1 = parameter2 + 0x68;
   *(uint8_t *)(parameter2 + 0x33d) = 0;
   floatValue3 = (long double)Anim_GetPhase(integerValue1,0);
-  Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0x3e4ccccd);
+  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0x3e4ccccd);
   integerValue2 = *(int32_t *)(parameter1 + 0xc);
   if (((integerValue2 == 4) || (integerValue2 == 0xe)) || (integerValue2 == 0x19)) {
     floatValue4 = (long double)Anim_GetLength(integerValue1,0);

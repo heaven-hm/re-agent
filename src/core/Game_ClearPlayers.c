@@ -22,15 +22,15 @@ void Game_ClearPlayers(void)
   integerValue1 = StatusScreen_Get();
   if (integerValue1 != 0) {
     integerValue1 = StatusScreen_Get();
-    StatusList_Clear(*(uint32_t *)(integerValue1 + 0x4e4));
+    StatusMessageScreen_Clear(*(uint32_t *)(integerValue1 + 0x4e4));
   }
   if (**(int32_t **)(globalData_0057babc + 0x54) != 0) {
-    QTask_CleanupTypes(**(int32_t **)(globalData_0057babc + 0x54));
+    Task_DeleteChildren(**(int32_t **)(globalData_0057babc + 0x54));
   }
   integerValue1 = 0xc0;
   do {
     if (*(int32_t *)(integerValue1 + globalData_0057babc) != 0) {
-      Qtask_UpdateList(*(int32_t *)(integerValue1 + globalData_0057babc));
+      TaskRef_Remove(*(int32_t *)(integerValue1 + globalData_0057babc));
       *(uint32_t *)(integerValue1 + globalData_0057babc) = 0;
     }
     integerValue1 = integerValue1 + 4;

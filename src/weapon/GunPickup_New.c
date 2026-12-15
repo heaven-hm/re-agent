@@ -42,8 +42,8 @@ int32_t GunPickup_New(uint32_t parameter1,uint32_t *parameter2,uint32_t paramete
   localValue_b4 = 0.0;
   localValue_b0 = 0.0;
   localValue_ac = 0;
-  Qhash_Init(1);
-  integerValue3 = Object_Create(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2e0) & 0xFFFFULL))),0);
+  Mem_PushMode(1);
+  integerValue3 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2e0) & 0xFFFFULL))),0);
   unsignedPointer7 = parameter2;
   unsignedPointer8 = (uint32_t *)(integerValue3 + 0xf0);
   for (integerValue6 = 6; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
@@ -67,7 +67,7 @@ int32_t GunPickup_New(uint32_t parameter1,uint32_t *parameter2,uint32_t paramete
   if (byteValue1) {
     localValue_b0 = 1.5707964;
   }
-  Mat33_FromEulerAngles(integerValue3 + 0x70,localValue_b4,localValue_b0,localValue_ac);
+  Matrix_SetEuler(integerValue3 + 0x70,localValue_b4,localValue_b0,localValue_ac);
   unsignedPointer7 = parameter2;
   unsignedPointer8 = stackArray_a0;
   for (integerValue6 = 6; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
@@ -96,7 +96,7 @@ int32_t GunPickup_New(uint32_t parameter1,uint32_t *parameter2,uint32_t paramete
       parameter2 = parameter2 + 1;
       unsignedPointer7 = unsignedPointer7 + 1;
     }
-    Qhash_Reset();
+    Mem_PopMode();
     return integerValue3;
   }
   unsignedPointer7 = stackArray_68;
@@ -107,6 +107,6 @@ int32_t GunPickup_New(uint32_t parameter1,uint32_t *parameter2,uint32_t paramete
     unsignedPointer8 = unsignedPointer8 + 1;
   }
   *(double *)(integerValue3 + 0x118) = *(double *)(integerValue3 + 0x118) + 409.6;
-  Qhash_Reset();
+  Mem_PopMode();
   return integerValue3;
 }

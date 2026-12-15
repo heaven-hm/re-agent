@@ -93,6 +93,6 @@ void HumanPlayer_BodyFlyRun(int32_t parameter1,int32_t parameter2)
   stackDoubleValue_38 = (double)(floatValue3 * stackFloatValue_48 + (float)stackDoubleValue_38);
   stackDoubleValue_30 = (double)(floatValue3 * stackFloatValue_44 + (float)stackDoubleValue_30);
   unsignedValue5 = Game_GetWorld(parameter2,&stackUnsignedValue_40,*(uint32_t *)(parameter2 + 0xa0));
-  WorldObject_CommitTransform(unsignedValue5);
+  DynCube_Move(unsignedValue5);
   return;
 }

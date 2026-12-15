@@ -27,13 +27,13 @@ void DeathZone_Open(void)
   uint16_t extraOutputRegister;
   uint16_t extraOutputRegister;
 
-  unsignedValue2 = MagicObj_GetTypeId(0,0);
-  unsignedValue2 = TaskType_Register(string_DeathZone_0053f514,0x138,unsignedValue2);
+  unsignedValue2 = MagicObj_GetType(0,0);
+  unsignedValue2 = TaskType_New(string_DeathZone_0053f514,0x138,unsignedValue2);
   _globalData_0053f4fc = ((uint32_t)(((uint64_t)(_globalData_0053f4fe) << 16) | ((uint64_t)((int16_t)unsignedValue2) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(unsignedValue2,0,DeathZone_LoadParameters);
+  QTask_RemoveEventCallback(unsignedValue2,0,DeathZone_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),1,DeathZone_Setup);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),2,VehiclePhysics_Invoke9);
-  unsignedValue2 = MagicObj_GetEventId(DeathZone_Process);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),2,VehiclePart_Delete);
+  unsignedValue2 = MagicObj_GetMoveEvent(DeathZone_Move);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),unsignedValue2);
   unsignedValue2 = Game_GetEvent9(0);
   QTask_RemoveEventCallback(_globalData_0053f4fc & 0xffff,unsignedValue2);
@@ -44,7 +44,7 @@ void DeathZone_Open(void)
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),9,0);
   unsignedValue2 = AIDetection_GetEvent0(Task_FalseHandler);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),unsignedValue2);
-  TaskType_Set(string_TASKTYPE_DEATHZONE_0053f500,_globalData_0053f4fc & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_DEATHZONE_0053f500,_globalData_0053f4fc & 0xffff);
   unsignedValue1 = QTask_UnableToAllocateEven(0);
   _globalData_0053f4fc = ((uint32_t)(((uint64_t)(unsignedValue1) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL)));
   return;

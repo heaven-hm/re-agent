@@ -37,7 +37,7 @@ void ModelFile_Setup(int32_t parameter1,uint32_t parameter2,int32_t parameter3)
   if (parameter3 != 0) {
     Game_DataSymbolLoad(localValue_100,string_stextures_s_res_00548280,&globalData_00a4ed6c,parameter2);
     Resource_Load(localValue_100,0);
-    DynObj_LocalTexturesSTex(parameter1);
+    ModelFile_LoadTextures(parameter1);
     ModelFile_LoadPalettes(parameter1);
     Resource_Unload(localValue_100);
   }

@@ -19,13 +19,13 @@ void FramesSet(uint32_t parameter1)
 {
   uint32_t unsignedValue1;
 
-  unsignedValue1 = Timer_Now();
+  unsignedValue1 = Timer_GetMs();
   *(uint32_t *)(globalData_00567c8c + 0x30) = unsignedValue1;
   *(uint32_t *)(globalData_00567c8c + 0x50) = 0;
   *(uint32_t *)(globalData_00567c8c + 0x34) = 0;
   *(uint32_t *)(globalData_00567c8c + 0x38) = 0;
   *(uint32_t *)(globalData_00567c8c + 0x3c) = parameter1;
   *(uint8_t *)(globalData_00567c8c + 0x44) = 1;
-  Timer_SetLimit(parameter1);
+  Sound_SetRate(parameter1);
   return;
 }

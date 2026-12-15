@@ -20,7 +20,7 @@ void AIGraph_AllocRoutes(int32_t parameter1)
   int32_t integerValue1;
   uint32_t unsignedValue2;
 
-  Qhash_Init(1);
+  Mem_PushMode(1);
   if (*(int32_t *)(parameter1 + 0xb8) != 0) {
     Mem_Free(*(int32_t *)(parameter1 + 0xb8));
     *(uint32_t *)(parameter1 + 0xb8) = 0;
@@ -31,6 +31,6 @@ void AIGraph_AllocRoutes(int32_t parameter1)
     *(uint32_t *)(parameter1 + 0xb8) = unsignedValue2;
     AIGraph_ClearRoutes(parameter1);
   }
-  Qhash_Reset();
+  Mem_PopMode();
   return;
 }

@@ -19,9 +19,9 @@ void TextBox_Init(void)
 {
   Unresolved_004A54A0();
   MenuWindow_GetType();
-  globalData_0053b580 = TaskType_Register();
+  globalData_0053b580 = TaskType_New();
   QTask_TriggerEvent();
-  StatusScreen_GetEvent_004E7530();
+  Screen_GetDrawEvent();
   QTask_TriggerEvent();
   QTask_TriggerEvent();
   MenuWindow_GetLoadEvent();
@@ -35,14 +35,14 @@ void TextBox_Init(void)
   QTask_RemoveEventCallback();
   globalData_0057bb98 = ParamTable_New();
   Param_String32();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_Int32();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_Int32();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_VarString();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_VarString();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   return;
 }

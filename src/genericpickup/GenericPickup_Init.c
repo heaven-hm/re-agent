@@ -32,15 +32,15 @@ void GenericPickup_Init(void)
   uint8_t localValue_30 [24];
   uint8_t localValue_18 [24];
 
-  unsignedValue1 = SoundSys_Update3DPosition(0,0);
-  unsignedValue1 = TaskType_Register(string_GenericPickup_0053fdb8,0x120,unsignedValue1);
+  unsignedValue1 = SectorInteriorObject_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_GenericPickup_0053fdb8,0x120,unsignedValue1);
   globalData_005be2d0 = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,0,PickupTrigger_Invoke5);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2d0) & 0xFFFFULL))),1,GenericPickup_LoadParameters);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2d0) & 0xFFFFULL))),2,GenericPickup_Setup);
-  unsignedValue1 = Param_GetTableEvent(PickupTrigger_InvokeMissing);
+  unsignedValue1 = Param_GetTableEvent(GenericPickup_GetParams);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2d0) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(GenericPickup_Process);
+  unsignedValue1 = Param_GetChangedEvent(GenericPickup_Changed);
   QTask_RemoveEventCallback(globalData_005be2d0,unsignedValue1);
   unsignedValue1 = Level_GetActivateEvent(GenericPickup_Update);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2d0) & 0xFFFFULL))),unsignedValue1);
@@ -60,10 +60,10 @@ void GenericPickup_Init(void)
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2d0) & 0xFFFFULL))),unsignedValue1);
   globalData_005be2d4 = ParamTable_New(3);
   unsignedValue1 = Param_ObjectPos(7,0);
-  Script_UndefinedParameterTy(globalData_005be2d4,localValue_120,localValue_30,unsignedValue1);
+  ParamTable_Add(globalData_005be2d4,localValue_120,localValue_30,unsignedValue1);
   unsignedValue1 = Param_Real32x9(7,0);
-  Script_UndefinedParameterTy(globalData_005be2d4,localValue_120,localValue_b0,unsignedValue1);
+  ParamTable_Add(globalData_005be2d4,localValue_120,localValue_b0,unsignedValue1);
   unsignedValue1 = Param_String16(7,0);
-  Script_UndefinedParameterTy(globalData_005be2d4,localValue_120,localValue_18,unsignedValue1);
+  ParamTable_Add(globalData_005be2d4,localValue_120,localValue_18,unsignedValue1);
   return;
 }

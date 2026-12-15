@@ -25,20 +25,20 @@ void Human_SayTimed(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
   uint8_t localValue_20 [32];
 
   integerValue3 = 0;
-  integerValue1 = Frames_GetUpdateCounter();
+  integerValue1 = Flow_GetFrames();
   if (*(int32_t *)(parameter1 + 0x844) <= integerValue1) {
     if (*(int32_t **)(parameter1 + 0x840) != (int32_t *)0x0) {
       integerValue3 = **(int32_t **)(parameter1 + 0x840);
       if (integerValue3 != 0) {
         Sound_Stop(integerValue3);
       }
-      Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x840));
+      TaskRef_Remove(*(uint32_t *)(parameter1 + 0x840));
       *(uint32_t *)(parameter1 + 0x840) = 0;
     }
     unsignedValue2 = Game_GetRandom();
     floatValue4 = (long double)Random_Float(unsignedValue2);
     localValue_28 = (int32_t)(int64_t)ROUND(floatValue4 * (long double)-30.0);
-    integerValue1 = Frames_GetUpdateCounter();
+    integerValue1 = Flow_GetFrames();
     *(int32_t *)(parameter1 + 0x844) = (0x1e - localValue_28) + integerValue1;
     unsignedValue2 = Game_GetRandom(parameter3);
     integerValue1 = Random_Int(unsignedValue2);

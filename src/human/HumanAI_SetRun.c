@@ -47,6 +47,6 @@ void HumanAI_SetRun(int32_t parameter1)
       }
     }
   }
-  AI_WriteChannel(parameter1,0,(float)(int32_t)characterValue2);
+  HumanAI_SetChannel(parameter1,0,(float)(int32_t)characterValue2);
   return;
 }

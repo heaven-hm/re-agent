@@ -19,7 +19,7 @@ void HumanAI_Send(int32_t parameter1,uint32_t parameter2)
 {
   uint32_t unsignedValue1;
 
-  unsignedValue1 = AI_CheckHearing();
+  unsignedValue1 = HumanAI_GetEventSlot();
   (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue1 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])
             (parameter1,parameter2);
   return;

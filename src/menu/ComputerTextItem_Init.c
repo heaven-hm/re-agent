@@ -23,14 +23,14 @@ void ComputerTextItem_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = MenuItem_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_ComputerTextItem_0053fd84,0x90,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_ComputerTextItem_0053fd84,0x90,unsignedValue1);
   globalData_005be2bc = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,AIGraph_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2bc) & 0xFFFFULL))),1,AIGraph_LoadParameters);
+  QTask_RemoveEventCallback(unsignedValue1,0,Task_Nothing);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2bc) & 0xFFFFULL))),1,Task_Nothing);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2bc) & 0xFFFFULL))),2,ComputerTextItem_Delete);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(ComputerTextItem_Process);
+  unsignedValue1 = Screen_GetDrawEvent(ComputerTextItem_Draw);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2bc) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = EditRigidObjAttachedToBone_Action(Computer_Create);
+  unsignedValue1 = MenuItemTask_GetListEvent(ComputerItem_AddToList);
   QTask_RemoveEventCallback(globalData_005be2bc,unsignedValue1);
   return;
 }

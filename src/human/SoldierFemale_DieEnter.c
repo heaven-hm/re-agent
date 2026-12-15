@@ -21,7 +21,7 @@ void SoldierFemale_DieEnter(int32_t parameter1,int32_t parameter2)
   int32_t integerValue2;
 
   integerValue2 = *(int32_t *)(parameter2 + 0x800);
-  integerValue1 = Table_GetAt(parameter2 + 0x4c4,0);
+  integerValue1 = WeaponSlots_Get(parameter2 + 0x4c4,0);
   if (integerValue1 != 0) {
     Weapon_Drop(integerValue1);
     WeaponSlots_Set(parameter2 + 0x4c4,0,0);
@@ -29,17 +29,17 @@ void SoldierFemale_DieEnter(int32_t parameter1,int32_t parameter2)
   Weapon_DeleteAll(parameter2);
   *(uint8_t *)(parameter2 + 0x33d) = 0;
   *(uint8_t *)(parameter2 + 0x696) = 1;
-  integerValue1 = Human_GetLimbDamageRecord(parameter2 + 0x254,*(uint32_t *)(parameter2 + 0x2e8));
+  integerValue1 = HumanDamage_GetZone(parameter2 + 0x254,*(uint32_t *)(parameter2 + 0x2e8));
   if (((integerValue2 == 0) || (integerValue2 = *(int32_t *)(integerValue2 + 0x3ad0), integerValue2 == -1)) || (integerValue2 == -1)) {
     integerValue2 = *(int32_t *)(integerValue1 + 8);
   }
-  Bones_PlayAnimation(parameter2 + 0x68,0,integerValue2,0,0);
-  Soldier_DeathFallSolver(parameter2 + 0xd38,parameter2,*(uint32_t *)(parameter2 + 0xcf8),integerValue2);
-  Human_ViewCam(parameter2,3);
+  Anim_Play(parameter2 + 0x68,0,integerValue2,0,0);
+  Soldier_GetDeathVelocity(parameter2 + 0xd38,parameter2,*(uint32_t *)(parameter2 + 0xcf8),integerValue2);
+  HumanViewCam(parameter2,3);
   HumanView_LockPitch(*(uint32_t *)(parameter2 + 0x4ec));
   Human_FreezeView(parameter2);
   Human_Say(parameter2,string_ai_death_0053e640,4);
   Human_DisableLook(parameter2);
-  *(CodePointer **)(parameter1 + 0x14) = HumanAI_FindAnimation;
+  *(CodePointer **)(parameter1 + 0x14) = SoldierFemale_DieUpdate;
   return;
 }

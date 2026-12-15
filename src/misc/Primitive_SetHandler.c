@@ -22,6 +22,6 @@ void Primitive_SetHandler(uint32_t parameter1,uint32_t parameter2)
 
   localValue_8 = parameter1;
   localValue_4 = parameter2;
-  RenderMode_ForEach(DisplayRender_Invoke2,&localValue_8);
+  RenderMode_ForEach(Primitive_SetHandlerCB,&localValue_8);
   return;
 }

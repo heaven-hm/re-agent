@@ -19,9 +19,9 @@ void Sprite3D_Init(void)
 {
   uint32_t unsignedValue1;
 
-  unsignedValue1 = TaskType_Register(string_Sprite3D_0054f874,0x88,globalData_0054875c,0,0);
+  unsignedValue1 = TaskType_New(string_Sprite3D_0054f874,0x88,globalData_0054875c,0,0);
   globalData_00c28f98 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,4,Sprite3D_LoadParameters);
+  QTask_RemoveEventCallback(unsignedValue1,4,Sprite3D_Draw);
   Pool_Init(&globalData_00c28fa0,0x88,100,4);
   return;
 }

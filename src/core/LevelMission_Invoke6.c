@@ -98,7 +98,7 @@ void LevelMission_Invoke6(int32_t *parameter1,int32_t parameter2)
       codePointer9 = codePointer9 + 1;
       codePointer11 = codePointer11 + 1;
     }
-    Sys_IlfFileCorruptS(codePointer10 + 0x40,codePointer3);
+    Sprite_Load(codePointer10 + 0x40,codePointer3);
     *(int16_t *)(parameter2 + 0x2664) = *(int16_t *)(parameter2 + 0x2664) + 1;
   }
   else {
@@ -155,7 +155,7 @@ void LevelMission_Invoke6(int32_t *parameter1,int32_t parameter2)
         codePointer9 = codePointer9 + 1;
         codePointer10 = codePointer10 + 1;
       }
-      Sys_IlfFileCorruptS(codePointer1 + 0x40,codePointer3);
+      Sprite_Load(codePointer1 + 0x40,codePointer3);
       *(int16_t *)(parameter2 + 0x2666) = *(int16_t *)(parameter2 + 0x2666) + 1;
       return;
     }

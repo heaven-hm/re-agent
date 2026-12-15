@@ -23,7 +23,7 @@ void Gunx2_Create(int32_t parameter1,uint32_t *parameter2)
   uint32_t *unsignedPointer4;
   uint32_t *unsignedPointer5;
 
-  integerValue1 = DynObj_Missing(*parameter2);
+  integerValue1 = VirModel_Find(*parameter2);
   if (integerValue1 == 0) {
     Warning_Show(string_VirModel_s_not_available_0053badc,*parameter2);
   }
@@ -41,7 +41,7 @@ void Gunx2_Create(int32_t parameter1,uint32_t *parameter2)
     unsignedPointer4 = unsignedPointer4 + 1;
     unsignedPointer5 = unsignedPointer5 + 1;
   }
-  RigidDynCubeObj_Init_004C5710(parameter2[1],parameter1,integerValue1);
+  RigidDynCubeObj_Init(parameter2[1],parameter1,integerValue1);
   *(uint32_t *)(parameter1 + 0xec) = 0;
   unsignedPointer4 = parameter2 + 0xe;
   unsignedPointer5 = (uint32_t *)(parameter1 + 0x70);
@@ -52,8 +52,8 @@ void Gunx2_Create(int32_t parameter1,uint32_t *parameter2)
   }
   unsignedValue2 = parameter2[0x22];
   *(uint32_t *)(parameter1 + 0x130) = unsignedValue2;
-  unsignedValue2 = CarGun_Create(0,unsignedValue2);
+  unsignedValue2 = MagicObjContainer_New(0,unsignedValue2);
   *(uint32_t *)(parameter1 + 0xe8) = unsignedValue2;
-  Car_GunCreate(unsignedValue2,parameter1,*(uint32_t *)(parameter1 + 0x130));
+  RigidDynCubeObj_CreateMagicObjs(unsignedValue2,parameter1,*(uint32_t *)(parameter1 + 0x130));
   return;
 }

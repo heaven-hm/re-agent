@@ -25,7 +25,7 @@ void AIAction_Combat(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter
   uint8_t *stackArrayOfPointers_18 [6];
 
   integerValue2 = HumanAI_AllocParam(globalData_005bda58);
-  unsignedValue3 = Script_GetArg(parameter3,0);
+  unsignedValue3 = Script_GetArgInt(parameter3,0);
   unsignedValue1 = globalData_005bda60;
   *(uint8_t *)(integerValue2 + 0x28) = 1;
   *(uint32_t *)(integerValue2 + 8) = unsignedValue1;
@@ -72,7 +72,7 @@ void AIAction_Combat(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter
   case 0x19:
     codePointer5 = Patrol_CombatStart;
   }
-  AI_SelectTarget(codePointer5,integerValue2,unsignedValue3);
+  HumanAI_PushAction(codePointer5,integerValue2,unsignedValue3);
 switchTable_0044d1b2_caseD_6:
   stackArrayOfPointers_18[0] = (uint8_t *)0x1;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;

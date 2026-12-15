@@ -21,7 +21,7 @@ int32_t Shadow_New (uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,
   int32_t integerValue2;
   uint32_t unsignedValue3;
 
-  integerValue2 = Object_Create(parameter1,globalData_00a5e36c,0);
+  integerValue2 = Task_New(parameter1,globalData_00a5e36c,0);
   *(uint32_t *)(integerValue2 + 0x20) = globalData_00a44344;
   *(uint32_t *)(integerValue2 + 0x24) = parameter2;
   *(uint32_t *)(integerValue2 + 0x28) = parameter3;

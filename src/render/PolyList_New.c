@@ -22,7 +22,7 @@ int32_t PolyList_New(uint32_t parameter1,int32_t parameter2,uint32_t *parameter3
   int32_t integerValue3;
   uint32_t *unsignedPointer4;
 
-  integerValue1 = Object_Create(parameter2,globalData_00543c64,0);
+  integerValue1 = Task_New(parameter2,globalData_00543c64,0);
   *(uint32_t *)(integerValue1 + 0x68) = parameter1;
   *(uint32_t *)(integerValue1 + 0x6c) = parameter5;
   *(uint32_t *)(integerValue1 + 0x9c) = parameter6;

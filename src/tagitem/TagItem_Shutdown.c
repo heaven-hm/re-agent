@@ -33,6 +33,6 @@ void TagItem_Shutdown(void)
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a4e0) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a4fe) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a4e8) & 0xFFFFULL))));
-  QTask_InitContext(globalData_00a7a4f4);
+  TaskEvent_Free(globalData_00a7a4f4);
   return;
 }

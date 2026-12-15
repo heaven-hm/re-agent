@@ -78,12 +78,12 @@ void InputBox_Run(int32_t parameter1)
             break;
           case -6:
             if (*(int32_t *)(parameter1 + 0x1a0) < integerValue4) {
-              menu_k01(parameter1,*(int32_t *)(parameter1 + 0x1a0));
+              InputBox_DeleteChar(parameter1,*(int32_t *)(parameter1 + 0x1a0));
             }
             break;
           case -5:
             if (0 < *(int32_t *)(parameter1 + 0x1a0)) {
-              menu_k01(parameter1,*(int32_t *)(parameter1 + 0x1a0) + -1);
+              InputBox_DeleteChar(parameter1,*(int32_t *)(parameter1 + 0x1a0) + -1);
             }
             break;
           case -4:
@@ -103,7 +103,7 @@ void InputBox_Run(int32_t parameter1)
           default:
             if (((integerValue4 < *(int32_t *)(parameter1 + 0x1a4) + -1) && (integerValue2 != 0)) && ((char)integerValue2 != '\"'))
             {
-              Menu_MenuK01D(parameter1,*(uint32_t *)(parameter1 + 0x1a0),integerValue2);
+              InputBox_InsertChar(parameter1,*(uint32_t *)(parameter1 + 0x1a0),integerValue2);
             }
           }
           integerValue2 = Keys_GetCount();

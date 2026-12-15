@@ -23,8 +23,8 @@ int32_t M203_New(uint32_t parameter1,int32_t parameter2,int32_t parameter3,uint3
   int32_t integerValue3;
   uint32_t *unsignedPointer4;
 
-  Qhash_Init(1);
-  integerValue1 = Object_Create(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3b0) & 0xFFFFULL))),0);
+  Mem_PushMode(1);
+  integerValue1 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3b0) & 0xFFFFULL))),0);
   if (parameter2 != 0) {
     unsignedValue2 = TaskRef_Add(parameter2);
     *(uint32_t *)(integerValue1 + 0x114) = unsignedValue2;
@@ -48,10 +48,10 @@ int32_t M203_New(uint32_t parameter1,int32_t parameter2,int32_t parameter3,uint3
   *(uint32_t *)(integerValue1 + 0x108) = *parameter6;
   *(uint32_t *)(integerValue1 + 0x10c) = parameter6[1];
   *(uint32_t *)(integerValue1 + 0x110) = parameter6[2];
-  unsignedValue2 = DynObj_Missing(parameter7);
+  unsignedValue2 = VirModel_Find(parameter7);
   RigidDynCubeObj_SetModel(integerValue1,unsignedValue2);
   *(uint32_t *)(integerValue1 + 0x120) = parameter8;
   *(uint32_t *)(integerValue1 + 0x124) = parameter9;
-  Qhash_Reset();
+  Mem_PopMode();
   return integerValue1;
 }

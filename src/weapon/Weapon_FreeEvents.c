@@ -17,14 +17,14 @@
 
 void Weapon_FreeEvents(void)
 {
-  QTask_InitContext(globalData_00a76c02);
-  QTask_InitContext(globalData_00a76c03);
-  QTask_InitContext(globalData_00a76c10);
-  QTask_InitContext(globalData_00a76c01);
-  QTask_InitContext(globalData_00a76c00);
-  QTask_InitContext(globalData_00a76c09);
+  TaskEvent_Free(globalData_00a76c02);
+  TaskEvent_Free(globalData_00a76c03);
+  TaskEvent_Free(globalData_00a76c10);
+  TaskEvent_Free(globalData_00a76c01);
+  TaskEvent_Free(globalData_00a76c00);
+  TaskEvent_Free(globalData_00a76c09);
   TaskEvent_Free2(globalData_00a76bfc);
   TaskEvent_Free2(globalData_00a76c04);
-  QTask_InitContext(globalData_00a76c08);
+  TaskEvent_Free(globalData_00a76c08);
   return;
 }

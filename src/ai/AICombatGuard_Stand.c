@@ -29,7 +29,7 @@ void AICombatGuard_Stand(int32_t parameter1,int32_t parameter2)
   integerValue4 = *(int32_t *)(parameter2 + 0x28);
   integerValue3 = *(int32_t *)(integerValue4 + 0x20);
   *(uint32_t *)(integerValue4 + 0x20) = 0;
-  AnimSound_LoadParameters(parameter1,0xffffffff,string_Guard_Combat_Stand_00541930);
+  Debug_Log(parameter1,0xffffffff,string_Guard_Combat_Stand_00541930);
   AICombat_Update(parameter1,*(int32_t *)(parameter2 + 0x28) + 8);
   integerValue1 = *(int32_t *)(parameter1 + 0x3de4);
   if (integerValue1 == 0) {
@@ -37,10 +37,10 @@ void AICombatGuard_Stand(int32_t parameter1,int32_t parameter2)
     return;
   }
   if (*(CodePointer **)(parameter2 + 0x24) == (CodePointer *)0x0) {
-    characterValue2 = Locomotion_GetState(parameter1,0);
+    characterValue2 = HumanAI_InPose(parameter1,0);
     if (characterValue2 != '\0') {
       if (*(char *)(integerValue1 + 0x29) == '\0') {
-        Combat_SetAimMode(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0xffffffff);
+        AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0xffffffff);
         integerValue3 = integerValue3 + 1;
         *(int32_t *)(integerValue4 + 0x20) = integerValue3;
         if (*(int32_t *)(parameter1 + 0x3d50) < integerValue3) {
@@ -48,7 +48,7 @@ void AICombatGuard_Stand(int32_t parameter1,int32_t parameter2)
           return;
         }
         if (*(char *)(integerValue1 + 0x28) == '\0') {
-          AnimSound_LoadParameters(parameter1,0xffffffff,string_Turning_to_target_005418f4);
+          Debug_Log(parameter1,0xffffffff,string_Turning_to_target_005418f4);
           HumanAI_GetTargetPos(localValue_18,parameter1);
           HumanAI_FaceTo(parameter1,localValue_18,0x3d0efa35,0);
           return;
@@ -58,7 +58,7 @@ void AICombatGuard_Stand(int32_t parameter1,int32_t parameter2)
       if (integerValue4 == 0) {
         AIAction_SetStep(parameter1,parameter2,0,Combat_Reload);
         *(uint32_t *)(parameter1 + 0x3dd4) = 0;
-        Combat_SetAimMode(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,1);
+        AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,1);
         return;
       }
       unsignedValue5 = Game_GetRandom();
@@ -70,22 +70,22 @@ void AICombatGuard_Stand(int32_t parameter1,int32_t parameter2)
       *(uint32_t *)(parameter1 + 0x3dd4) = localValue_20;
       if (*(int32_t *)(parameter1 + 0x3ddc) == 5) {
         HumanAI_FaceTo(parameter1,*(int32_t *)(parameter1 + 0x3aa8) + 0x110,0x3d0efa35,1);
-        AI_WriteChannel(parameter1,9,0x3f800000);
+        HumanAI_SetChannel(parameter1,9,0x3f800000);
       }
       else if (*(char *)(integerValue1 + 0x29) != '\0') {
         integerValue4 = AITarget_CountState(*(uint32_t *)(parameter1 + 0x3aa8),0);
         if (integerValue4 < 4) {
-          Combat_SetAimMode(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0);
+          AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0);
           HumanAI_GetTargetPos(parameter1 + 0x3e88,parameter1);
-          Combat_BeginBurst(parameter1,*(uint8_t *)(*(int32_t *)(parameter2 + 0x28) + 0x28));
+          AICombat_StartBurst(parameter1,*(uint8_t *)(*(int32_t *)(parameter2 + 0x28) + 0x28));
           *(uint8_t *)(*(int32_t *)(parameter2 + 0x28) + 0x28) = 0;
-          *(CodePointer **)(parameter2 + 0x24) = StandFire;
+          *(CodePointer **)(parameter2 + 0x24) = AICombat_StandFire;
           return;
         }
-        Combat_SetAimMode(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,2);
+        AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,2);
         return;
       }
-      Combat_SetAimMode(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0xffffffff);
+      AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0xffffffff);
     }
   }
   else {

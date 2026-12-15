@@ -91,7 +91,7 @@ void DiscardTerrainArea_Changed(int32_t parameter1)
     unsignedPointer13 = unsignedPointer13 + 1;
   }
   if (characterValue2 != '\0') {
-    QTask_CleanupTypes(parameter1);
+    Task_DeleteChildren(parameter1);
     DiscardTerrainArea_Fill(parameter1,*(uint32_t *)(parameter1 + 0x68),integerValue12,&stackDoubleValue_48);
     *(uint8_t *)(parameter1 + 0x70) = 0;
   }

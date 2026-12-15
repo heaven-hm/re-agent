@@ -24,21 +24,21 @@ void Ladder_Open(void)
   uint16_t extraOutputRegister;
   uint16_t extraOutputRegister;
 
-  unsignedValue1 = MagicObj_GetTypeId(0,0);
-  unsignedValue1 = TaskType_Register(string_Ladder_0053c538,0x140,unsignedValue1);
+  unsignedValue1 = MagicObj_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_Ladder_0053c538,0x140,unsignedValue1);
   _globalData_0057c15c = ((uint32_t)(((uint64_t)(globalData_0057c15c_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
   QTask_RemoveEventCallback(unsignedValue1,0,Ladder_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c15c) & 0xFFFFULL))),2,Ladder_Setup);
-  unsignedValue1 = Param_GetChangedEvent(AIGraph_LoadParameters);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c15c) & 0xFFFFULL))),2,Ladder_Delete);
+  unsignedValue1 = Param_GetChangedEvent(Task_Nothing);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c15c) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Game_GetEvent2(Ladder_Use);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c15c) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Game_GetEvent3(Ladder_GetUseKind);
   QTask_RemoveEventCallback(_globalData_0057c15c & 0xffff,unsignedValue1);
-  unsignedValue1 = Game_GetEvent4(AIGraph_LoadParameters);
+  unsignedValue1 = Game_GetEvent4(Task_Nothing);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c15c) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Game_GetEvent6(Ladder_DrawIcon);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c15c) & 0xFFFFULL))),unsignedValue1);
-  TaskType_Set(string_TASKTYPE_LADDER_0053c528,_globalData_0057c15c & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_LADDER_0053c528,_globalData_0057c15c & 0xffff);
   return;
 }

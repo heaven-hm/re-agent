@@ -33,7 +33,7 @@ void EditRigidObj_Create(int32_t parameter1)
   localValue_14 = 0;
   localValue_10 = 0;
   localValue_c = 0;
-  RigidDynCubeObj_Init_004C5710(globalData_00a44344,parameter1,0);
+  RigidDynCubeObj_Init(globalData_00a44344,parameter1,0);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
   }
@@ -51,7 +51,7 @@ void EditRigidObj_Create(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue3 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),2);
+  floatValue3 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
   DynCube_Add(globalData_00a44344,parameter1,&localValue_20,(float)(floatValue3 * (long double)floatValue1));
   unsignedValue2 = DynCubeObj_GetPosition(parameter1);
   Sector_AddObject(globalData_00a44344,parameter1,unsignedValue2);

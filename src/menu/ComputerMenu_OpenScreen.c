@@ -21,11 +21,11 @@ void ComputerMenu_OpenScreen(int32_t parameter1)
   int32_t integerValue1;
   uint32_t unsignedValue2;
 
-  Qhash_Init(1);
+  Mem_PushMode(1);
   if (globalData_005be2b0 == 0) {
     integerValue1 = Game_Get(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),0);
-    unsignedValue2 = GameScreen_Process(*(uint32_t *)(integerValue1 + 0x44));
-    Object_Create(unsignedValue2);
+    unsignedValue2 = GameScreen_GetView(*(uint32_t *)(integerValue1 + 0x44));
+    Task_New(unsignedValue2);
   }
   if (parameter1 == 1) {
     ComputerMap_New(globalData_005be2b0);
@@ -42,6 +42,6 @@ void ComputerMenu_OpenScreen(int32_t parameter1)
     }
     ComputerLog_New(globalData_005be2b0);
   }
-  Qhash_Reset();
+  Mem_PopMode();
   return;
 }

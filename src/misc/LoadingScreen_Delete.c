@@ -24,9 +24,9 @@ void LoadingScreen_Delete(int32_t parameter1)
   unsignedValue3 = globalData_00bcadf8;
   unsignedValue2 = globalData_00bcadf4;
   unsignedValue1 = globalData_00bcadf0;
-  Display_SetBackgroundColourFn(0,0,0);
+  Display_SetClearColor(0,0,0);
   Display_Clear();
-  Display_SetBackgroundColourFn(unsignedValue1,unsignedValue2,unsignedValue3);
+  Display_SetClearColor(unsignedValue1,unsignedValue2,unsignedValue3);
   OffscreenBuffer_Free(parameter1 + 0x10);
   Mem_Free(parameter1);
   return;

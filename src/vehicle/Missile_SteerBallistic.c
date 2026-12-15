@@ -27,7 +27,7 @@ void Missile_SteerBallistic(int32_t parameter1,double *parameter2)
   localValue_18 = *parameter2 - *(double *)(parameter1 + 0x20);
   localValue_10 = parameter2[1] - *(double *)(parameter1 + 0x28);
   localValue_8 = parameter2[2] - *(double *)(parameter1 + 0x30);
-  floatValue3 = (long double)Vec3_Length(&localValue_18);
+  floatValue3 = (long double)Vec3d_Length(&localValue_18);
   doublePointer2 = &localValue_18;
   for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
     *(uint32_t *)doublePointer2 = *(uint32_t *)parameter2;

@@ -26,19 +26,19 @@ void ExplodeMagicObj_ParseArgs(uint32_t parameter1,int32_t *parameter2)
   integerValue2 = *parameter2;
   Script_GetArgString(parameter2[1],integerValue1,integerValue2,0x10);
   Script_GetArgString(parameter2[1],integerValue1 + 1,integerValue2 + 0x2c,0x10);
-  floatValue4 = (long double)Profile_ValueSet(parameter2[1],integerValue1 + 2);
+  floatValue4 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 2);
   *(float *)(integerValue2 + 0x10) = (float)floatValue4;
-  unsignedValue3 = Script_GetArg(parameter2[1],integerValue1 + 3);
+  unsignedValue3 = Script_GetArgInt(parameter2[1],integerValue1 + 3);
   *(uint32_t *)(integerValue2 + 0x28) = unsignedValue3;
-  unsignedValue3 = Script_GetArg(parameter2[1],integerValue1 + 4);
+  unsignedValue3 = Script_GetArgInt(parameter2[1],integerValue1 + 4);
   *(uint32_t *)(integerValue2 + 0x24) = unsignedValue3;
-  floatValue4 = (long double)Profile_ValueSet(parameter2[1],integerValue1 + 5);
+  floatValue4 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 5);
   *(float *)(integerValue2 + 0x20) = (float)floatValue4;
-  floatValue4 = (long double)Profile_ValueSet(parameter2[1],integerValue1 + 6);
+  floatValue4 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 6);
   *(float *)(integerValue2 + 0x18) = (float)floatValue4;
-  floatValue4 = (long double)Profile_ValueSet(parameter2[1],integerValue1 + 7);
+  floatValue4 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 7);
   *(float *)(integerValue2 + 0x1c) = (float)floatValue4;
-  floatValue4 = (long double)Profile_ValueSet(parameter2[1],integerValue1 + 8);
+  floatValue4 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 8);
   *(float *)(integerValue2 + 0x14) = (float)floatValue4;
   return;
 }

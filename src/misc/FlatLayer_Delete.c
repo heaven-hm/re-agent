@@ -18,7 +18,7 @@
 void FlatLayer_Delete(int32_t parameter1)
 {
   if (*(int32_t *)(parameter1 + 0x44) != 0) {
-    Struct_Clear36(parameter1 + 0x20);
+    Texture_Free(parameter1 + 0x20);
     *(uint32_t *)(parameter1 + 0x44) = 0;
   }
   return;

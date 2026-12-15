@@ -23,7 +23,7 @@ uint32_t * Text_Load(uint32_t parameter1)
   uint32_t *unsignedPointer4;
 
   integerValue2 = Mem_Alloc(0x18,4);
-  integerValue3 = Sys_IlfFileCorruptS(integerValue2,parameter1);
+  integerValue3 = Sprite_Load(integerValue2,parameter1);
   if (integerValue3 == 0) {
     Mem_Free(integerValue2);
     return (uint32_t *)0x0;

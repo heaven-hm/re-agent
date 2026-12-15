@@ -30,16 +30,16 @@ void Patrol_CombatStart(int32_t parameter1,int32_t parameter2)
   unsignedPointer8 = (uint32_t *)(integerValue1 + 8);
   characterValue4 = Human_IsCrouching(*(uint32_t *)(parameter1 + 0x14));
   if (characterValue4 == '\0') {
-    characterValue4 = Locomotion_GetState(parameter1,2);
+    characterValue4 = HumanAI_InPose(parameter1,2);
     if (characterValue4 == '\0') {
-      *(CodePointer **)(parameter2 + 0x18) = Combat_MobileC;
+      *(CodePointer **)(parameter2 + 0x18) = AICombat_EnterStand;
     }
     else {
       *(uint32_t *)(parameter2 + 0x18) = 0x48c510;
     }
   }
   else {
-    *(CodePointer **)(parameter2 + 0x18) = Combat_MobileA;
+    *(CodePointer **)(parameter2 + 0x18) = AICombat_EnterKneel;
   }
   *(CodePointer **)(parameter2 + 0x20) = AICombat_End;
   *(uint32_t *)(parameter1 + 0x3dd0) = 0xffffffff;

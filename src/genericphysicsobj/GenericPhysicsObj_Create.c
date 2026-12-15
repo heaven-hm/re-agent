@@ -17,6 +17,6 @@
 
 void GenericPhysicsObj_Create(uint32_t parameter1)
 {
-  GenericPhysicsObj_Update(parameter1);
+  GenericPhysicsObj_Init(parameter1);
   return;
 }

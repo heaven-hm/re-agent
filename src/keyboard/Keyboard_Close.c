@@ -26,6 +26,6 @@ void Keyboard_Close(void)
     (**(CodePointer **)(*globalData_005c8e28 + 8))(globalData_005c8e28);
     globalData_005c8e28 = (int32_t *)0x0;
   }
-  FX_UnableToRemoveWinpro(DisplayRender_InvokeOpenDevice);
+  AppMain_RemoveWinProcCallback(Keyboard_WinProcCB);
   return;
 }

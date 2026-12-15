@@ -34,12 +34,12 @@ void Config_GraphicOptionsGetResolution(uint32_t *parameter1,uint32_t parameter2
   double stackDoubleValue_10;
   uint8_t *stackUnsignedPointer_8;
 
-  integerValue1 = Script_GetArg(parameter3,0);
-  pointerValue2 = (int32_t *)Config_GetActiveGraphicOptions();
+  integerValue1 = Script_GetArgInt(parameter3,0);
+  pointerValue2 = (int32_t *)Config_GetGraphicOptions();
   integerValue7 = *pointerValue2;
-  integerValue3 = Config_GetActiveGraphicOptions();
+  integerValue3 = Config_GetGraphicOptions();
   integerValue3 = *(int32_t *)(integerValue3 + 4);
-  integerValue4 = Config_GetActiveGraphicOptions();
+  integerValue4 = Config_GetGraphicOptions();
   unsignedPointer11 = (uint32_t *)0x0;
   integerValue13 = 0x7fffffff;
   unsignedPointer12 = (uint32_t *)(&globalData_00567d98 + integerValue1 * 0x404);

@@ -53,12 +53,12 @@ void AIStationaryGun_PlaceWeapon(int32_t parameter1)
   double localValue_10;
   double localValue_8;
 
-  unsignedValue2 = Table_GetAt(parameter1 + 0x1c4,0);
-  WeaponType_UpdateAnim(&localValue_18,parameter1,1);
+  unsignedValue2 = WeaponSlots_Get(parameter1 + 0x1c4,0);
+  Model_GetPoint(&localValue_18,parameter1,1);
   localValue_18 = localValue_18 + *(double *)(parameter1 + 0x20);
   localValue_10 = localValue_10 + *(double *)(parameter1 + 0x28);
   localValue_8 = localValue_8 + *(double *)(parameter1 + 0x30);
-  Mat33_FromEulerAngles
+  Matrix_SetEuler
             (&localValue_94,*(uint32_t *)(parameter1 + 0x1bc),0,*(uint32_t *)(parameter1 + 0x1c0));
   integerValue3 = *(int32_t *)(parameter1 + 0x130);
   localValue_44[0] = localValue_94 * *(float *)(integerValue3 + 0x70) +
@@ -90,7 +90,7 @@ void AIStationaryGun_PlaceWeapon(int32_t parameter1)
   }
   localValue_1c = floatValue1;
   if (floatValue1 != 0.0) {
-    Mat33_RotateY(&localValue_94,floatValue1);
+    Matrix_SetRotY(&localValue_94,floatValue1);
     localValue_44[0] = localValue_6c[0] * localValue_94 + localValue_6c[1] * localValue_88 + localValue_6c[2] * localValue_7c;
     localValue_44[1] = localValue_6c[0] * localValue_90 + localValue_6c[1] * localValue_84 + localValue_6c[2] * localValue_78;
     localValue_44[2] = localValue_6c[0] * localValue_8c + localValue_6c[1] * localValue_80 + localValue_6c[2] * localValue_74;

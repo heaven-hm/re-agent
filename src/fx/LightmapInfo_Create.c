@@ -22,10 +22,10 @@ void LightmapInfo_Create(int32_t parameter1)
   int32_t *pointerValue3;
 
   if (globalData_00a83a08 == 0) {
-    unsignedValue1 = Light_LightmapsRes();
+    unsignedValue1 = Lightmap_GetResPath();
     integerValue2 = Resource_Exists(unsignedValue1);
     if (integerValue2 != 0) {
-      unsignedValue1 = Light_LightmapsRes(0);
+      unsignedValue1 = Lightmap_GetResPath(0);
       Resource_Load(unsignedValue1);
     }
   }

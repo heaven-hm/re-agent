@@ -29,12 +29,12 @@ void PictureBox_Init(void)
   uint8_t localValue_50 [80];
 
   unsignedValue1 = MenuWindow_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_PictureBox_0053b590,0x9fc,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_PictureBox_0053b590,0x9fc,unsignedValue1);
   globalData_0053b58c = (uint16_t)unsignedValue1;
-  QTask_TriggerEvent(unsignedValue1,1,PictureBox_LoadParameters);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(PictureBox_Setup);
+  QTask_TriggerEvent(unsignedValue1,1,PictureBox_Run);
+  unsignedValue1 = Screen_GetDrawEvent(PictureBox_Draw);
   QTask_TriggerEvent(globalData_0053b58c,unsignedValue1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b58c) & 0xFFFFULL))),2,PictureBox_Process);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b58c) & 0xFFFFULL))),2,PictureBox_Delete);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b58c) & 0xFFFFULL))),0,PictureBox_Create);
   unsignedValue1 = Param_GetTableEvent(PictureBox_GetParams);
   QTask_RemoveEventCallback(globalData_0053b58c,unsignedValue1);
@@ -46,12 +46,12 @@ void PictureBox_Init(void)
   QTask_TriggerEvent(globalData_0053b58c,unsignedValue1);
   globalData_0057bba8 = ParamTable_New(4);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_0057bba8,localValue_9fc,localValue_9d4,unsignedValue1);
+  ParamTable_Add(globalData_0057bba8,localValue_9fc,localValue_9d4,unsignedValue1);
   unsignedValue1 = Param_Int32(7,0);
-  Script_UndefinedParameterTy(globalData_0057bba8,localValue_9fc,localValue_9d0,unsignedValue1);
+  ParamTable_Add(globalData_0057bba8,localValue_9fc,localValue_9d0,unsignedValue1);
   unsignedValue1 = Param_VarString(7,0);
-  Script_UndefinedParameterTy(globalData_0057bba8,localValue_9fc,localValue_a0,unsignedValue1);
+  ParamTable_Add(globalData_0057bba8,localValue_9fc,localValue_a0,unsignedValue1);
   unsignedValue1 = Param_VarString(7,0);
-  Script_UndefinedParameterTy(globalData_0057bba8,localValue_9fc,localValue_50,unsignedValue1);
+  ParamTable_Add(globalData_0057bba8,localValue_9fc,localValue_50,unsignedValue1);
   return;
 }

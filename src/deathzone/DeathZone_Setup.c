@@ -33,7 +33,7 @@ void DeathZone_Setup(int32_t parameter1)
 
   if (*(int32_t *)(parameter1 + 0x130) != 0) {
     unsignedValue5 = Vehicle_GetType();
-    characterValue3 = TaskType_IsDerivedFrom
+    characterValue3 = TaskType_IsA
                       (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(parameter1 + 0x130) + 0x1c)) & 0xFFFFULL))),
                        unsignedValue5);
     if (characterValue3 != '\0') {

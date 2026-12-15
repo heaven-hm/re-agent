@@ -24,6 +24,6 @@ uint32_t Regex_Find(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,
   if (integerValue1 == 0) {
     return 0;
   }
-  unsignedValue2 = Sys_ExecuteBytecode(parameter1,parameter2,parameter3,parameter5,&globalData_00938280,&globalData_009402e0,parameter6);
+  unsignedValue2 = Regex_Search(parameter1,parameter2,parameter3,parameter5,&globalData_00938280,&globalData_009402e0,parameter6);
   return unsignedValue2;
 }

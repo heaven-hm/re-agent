@@ -28,23 +28,23 @@ void HumanPlayer_WeaponMedipackRun(int32_t parameter1,int32_t parameter2)
 
   integerValue1 = *(int32_t *)(parameter2 + 0x4ec);
   integerValue7 = parameter2 + 0x4c4;
-  unsignedValue4 = Table_GetAt(integerValue7,0);
+  unsignedValue4 = WeaponSlots_Get(integerValue7,0);
   integerValue5 = Weapon_GetType(unsignedValue4);
   if (*(float *)(parameter2 + 0x1c8) == 0.0) {
-    unsignedValue4 = Table_GetAt(integerValue7,0);
+    unsignedValue4 = WeaponSlots_Get(integerValue7,0);
     integerValue6 = Weapon_GetType(unsignedValue4);
-    Bones_PlayAnimation(integerValue1 + 0x68,0,*(uint32_t *)(integerValue6 + 0x68c),0,0);
-    *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_GetTeam;
+    Anim_Play(integerValue1 + 0x68,0,*(uint32_t *)(integerValue6 + 0x68c),0,0);
+    *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_WeaponWaitRun;
   }
   if (*(int32_t *)(parameter2 + 0xd6c) == 0) {
     unsignedValue4 = Script_EvalConst(string_AMMO_ID_MEDIPACK_00538e2c);
     integerValue6 = AmmoList_Find(parameter2 + 0x340,unsignedValue4);
     if (integerValue6 != 0) {
       if ((*(int32_t *)(integerValue6 + 4) == 0) || (*(float *)(parameter2 + 0x254) == 0.0)) {
-        unsignedValue4 = Table_GetAt(integerValue7,0);
+        unsignedValue4 = WeaponSlots_Get(integerValue7,0);
         integerValue7 = Weapon_GetType(unsignedValue4);
-        Bones_PlayAnimation(integerValue1 + 0x68,0,*(uint32_t *)(integerValue7 + 0x68c),0,0);
-        *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_GetTeam;
+        Anim_Play(integerValue1 + 0x68,0,*(uint32_t *)(integerValue7 + 0x68c),0,0);
+        *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_WeaponWaitRun;
         return;
       }
       floatPointer2 = *(float **)(integerValue5 + 0x6e4);

@@ -19,7 +19,7 @@ void RadarDish_Delete(int32_t parameter1)
 {
   DynCube_Remove(*(uint32_t *)(parameter1 + 0x68),parameter1);
   if (*(int32_t *)(parameter1 + 0x174) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x174));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x174));
   }
   if (*(int32_t *)(parameter1 + 0x178) != 0) {
     QTaskList_Free(*(int32_t *)(parameter1 + 0x178));

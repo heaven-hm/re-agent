@@ -23,11 +23,11 @@ void AISetCombat_End(uint32_t parameter1,int32_t parameter2)
   integerValue1 = *(int32_t *)(parameter2 + 0x28);
   integerValue2 = *(int32_t *)(integerValue1 + 0x24);
   if (integerValue2 != 0) {
-    Qtask_UpdateList(integerValue2);
+    TaskRef_Remove(integerValue2);
   }
   integerValue1 = *(int32_t *)(integerValue1 + 0x20);
   if (integerValue1 != 0) {
-    Qtask_UpdateList(integerValue1);
+    TaskRef_Remove(integerValue1);
   }
   return;
 }

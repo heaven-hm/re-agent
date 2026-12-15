@@ -21,8 +21,8 @@ void AIKickGrenade_Start(int32_t parameter1,uint32_t *parameter2)
   uint32_t unsignedValue2;
 
   integerValue1 = parameter2[10];
-  parameter2[6] = AIAction_KickGrenade_Run;
-  parameter2[8] = CombatState_ProcessKickgrenade;
+  parameter2[6] = AIKickGrenade_Update;
+  parameter2[8] = AIKickGrenade_End;
   AIGraph_FindNearest(&parameter2,*(uint32_t *)(parameter1 + 0x3b6c),integerValue1 + 8);
   unsignedValue2 = *parameter2;
   *(uint8_t *)(integerValue1 + 0x24) = 0;

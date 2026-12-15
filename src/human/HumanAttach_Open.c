@@ -23,18 +23,18 @@ void HumanAttach_Open(void)
   uint16_t extraOutputRegister;
   uint16_t extraOutputRegister;
 
-  unsignedValue1 = EditRigidObjAttachedToBone_OnEvent(0,0);
-  unsignedValue1 = TaskType_Register(string_HumanAttach_0053f4f0,0x140,unsignedValue1);
+  unsignedValue1 = EditRigidObjAttachedToBone_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_HumanAttach_0053f4f0,0x140,unsignedValue1);
   globalData_005bdc48 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,PickupTrigger_InvokeLoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc48) & 0xFFFFULL))),1,PickupTrigger_InvokeFindType);
-  unsignedValue1 = Game_GetEvent9(HumanAttach_LoadParameters);
+  QTask_RemoveEventCallback(unsignedValue1,0,HumanAttach_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc48) & 0xFFFFULL))),1,HumanAttach_Run);
+  unsignedValue1 = Game_GetEvent9(HumanAttach_Detach);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc48) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Game_GetEvent8(Task_FalseHandler);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc48) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Game_GetEvent13(Task_FalseHandler);
   QTask_RemoveEventCallback(globalData_005bdc48,unsignedValue1);
-  unsignedValue1 = AIDetection_GetEvent0(PickupTrigger_ProcessDeathZone);
+  unsignedValue1 = AIDetection_GetEvent0(HumanAttach_Detect);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdc48) & 0xFFFFULL))),unsignedValue1);
   return;
 }

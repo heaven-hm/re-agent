@@ -35,7 +35,7 @@ void MipMapControl_ParamsChanged(int32_t parameter1)
     integerValue1 = (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114);
     if (integerValue1 != 0) {
       Game_DataSymbolLoad(&stackUnsignedValue_410,string_Couldn_t_set_texturestagestate_0054ef38);
-      unsignedValue3 = DDERR_GENERIC(integerValue1);
+      unsignedValue3 = DDraw_GetErrorString(integerValue1);
       Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUnsignedValue_410,unsignedValue3);
       do {
                     // WARNING: Do nothing block with infinite loop

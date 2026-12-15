@@ -26,7 +26,7 @@ void Human_Say(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
     if (integerValue1 != 0) {
       Sound_Stop(integerValue1);
     }
-    Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x840));
+    TaskRef_Remove(*(uint32_t *)(parameter1 + 0x840));
     *(uint32_t *)(parameter1 + 0x840) = 0;
   }
   unsignedValue2 = Game_GetRandom(parameter3);

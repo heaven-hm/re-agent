@@ -27,28 +27,28 @@ void Binocular_Open(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Gun_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_Binocular_0053ff6c,0x1c8,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_Binocular_0053ff6c,0x1c8,unsignedValue1);
   _globalData_005be33c = ((uint32_t)(((uint64_t)(globalData_005be33c_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(unsignedValue1,0,Binocular_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be33c) & 0xFFFFULL))),2,Binocular_Setup);
+  QTask_RemoveEventCallback(unsignedValue1,0,Binocular_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be33c) & 0xFFFFULL))),2,Binocular_Delete);
   unsignedValue1 = Weapon_GetMoveEvent(ProxMine_Move);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be33c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Human_GetEvent0(Binocular_Update);
+  unsignedValue1 = Human_GetEvent0(Binocular_Use);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be33c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Human_GetEvent1(AIGraph_LoadParameters);
+  unsignedValue1 = Human_GetEvent1(Task_Nothing);
   QTask_RemoveEventCallback(_globalData_005be33c & 0xffff,unsignedValue1);
-  unsignedValue1 = StatusScreen_GetEvent(Binocular_Action);
+  unsignedValue1 = StatusScreen_GetEvent(Binocular_StatusDisplay);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be33c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(WeaponGun_Invoke8);
+  unsignedValue1 = Param_GetChangedEvent(Binocular_ParamsChanged);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be33c) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = WeaponType_GetInitEvent2(Binocular_ParseArg);
   QTask_RemoveEventCallback(_globalData_005be33c & 0xffff,unsignedValue1);
   unsignedValue1 = WeaponType_GetSizeEvent2(EditorMagicObj_GetArgSize);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be33c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Weapon_GetDeselectEvent(Binocular_Cleanup);
+  unsignedValue1 = Weapon_GetDeselectEvent(Binocular_Unzoom);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be33c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = AIConfig_LoadSettings(Binocular_Config);
+  unsignedValue1 = WeaponConfig_GetEvent(Binocular_Config);
   QTask_RemoveEventCallback(_globalData_005be33c & 0xffff,unsignedValue1);
-  TaskType_Set(string_TASKTYPE_BINOCULAR_0053ff58,_globalData_005be33c & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_BINOCULAR_0053ff58,_globalData_005be33c & 0xffff);
   return;
 }

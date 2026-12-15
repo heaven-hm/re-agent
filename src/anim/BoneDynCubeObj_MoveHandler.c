@@ -21,7 +21,7 @@ void BoneDynCubeObj_MoveHandler(int32_t parameter1,int32_t parameter2)
   uint32_t *unsignedPointer2;
   uint32_t *unsignedPointer3;
 
-  WorldObject_CommitTransform(globalData_00a44344,parameter1,parameter2,*(uint32_t *)(parameter1 + 0xa0));
+  DynCube_Move(globalData_00a44344,parameter1,parameter2,*(uint32_t *)(parameter1 + 0xa0));
   unsignedPointer2 = (uint32_t *)(parameter2 + 0x18);
   unsignedPointer3 = (uint32_t *)(parameter1 + 0x78);
   for (integerValue1 = 10; integerValue1 != 0; integerValue1 = integerValue1 + -1) {

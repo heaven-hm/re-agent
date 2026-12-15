@@ -19,7 +19,7 @@ void ComputerObject_New(uint32_t parameter1)
 {
   int32_t integerValue1;
 
-  integerValue1 = Object_Create(parameter1,globalData_0053f580,0);
+  integerValue1 = Task_New(parameter1,globalData_0053f580,0);
   *(uint32_t *)(integerValue1 + 0x20) = 0;
   return;
 }

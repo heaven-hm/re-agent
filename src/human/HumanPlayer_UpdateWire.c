@@ -114,7 +114,7 @@ void HumanPlayer_UpdateWire(int32_t parameter1)
     Human_LeaveGround(parameter1);
     HumanView_ClearAngles(*(uint32_t *)(parameter1 + 0x4ec));
     Human_SetExactMotion(parameter1);
-    Human_ViewCam(parameter1,3);
+    HumanViewCam(parameter1,3);
     HumanPlayer_SetFlagD44(parameter1);
     Human_HideShadow(parameter1);
     *(uint32_t *)(parameter1 + 0x2f8) = *(uint32_t *)(parameter1 + 0x2fc);
@@ -142,7 +142,7 @@ void HumanPlayer_UpdateWire(int32_t parameter1)
     HumanView_UnlockPitch(*(uint32_t *)(parameter1 + 0x4ec));
     Human_EnableCollision(parameter1);
     Human_ClearExactMotion(parameter1);
-    Human_ViewCam(parameter1,1);
+    HumanViewCam(parameter1,1);
     HumanPlayer_ClearFlagD44(parameter1);
     Human_ShowShadow(parameter1);
     *(uint8_t *)(integerValue5 + 0x130) = 0;

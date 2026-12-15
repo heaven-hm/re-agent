@@ -24,15 +24,15 @@ void BackgroundFX_DrawLayers(uint32_t parameter1,float parameter2)
   BackgroundFX_SetTransform
             (localValue_1c,parameter2 * 0.002,(float)(floatValue1 * (long double)0.25 + (long double)1.25),0x43480000,
              0x43960000);
-  BackgroundFX_Process(&globalData_00539be8,localValue_1c);
+  BackgroundFX_DrawShape(&globalData_00539be8,localValue_1c);
   floatValue1 = (long double)fcos((long double)parameter2 * (long double)0.0025);
   BackgroundFX_SetTransform
             (localValue_1c,parameter2 * -0.0014285714,(float)(floatValue1 * (long double)0.15 + (long double)1.15),
              0x43c80000,0x437a0000);
-  BackgroundFX_Process(&globalPointer_globalData_00539bf8,localValue_1c);
+  BackgroundFX_DrawShape(&globalPointer_globalData_00539bf8,localValue_1c);
   floatValue1 = (long double)fsin((long double)parameter2 * (long double)0.0033333334);
   BackgroundFX_SetTransform
             (localValue_1c,parameter2 * 0.0011111111,(float)(floatValue1 + (long double)2.0),0x43160000,0x437a0000);
-  BackgroundFX_Process(&globalPointer_globalData_00539c08,localValue_1c);
+  BackgroundFX_DrawShape(&globalPointer_globalData_00539c08,localValue_1c);
   return;
 }

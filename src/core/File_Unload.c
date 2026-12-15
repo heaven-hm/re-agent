@@ -19,7 +19,7 @@ void File_Unload(uint32_t parameter1)
 {
   int32_t integerValue1;
 
-  integerValue1 = Sys_NoFilesLoadedAtAddre(parameter1);
+  integerValue1 = File_FindLoaded(parameter1);
   if (*(CodePointer **)(&globalData_00943700 + *(int32_t *)(integerValue1 + 0xc) * 0x8c) == (CodePointer *)0x0) {
     Mem_Free(parameter1);
     Script_FreeRefBlock(integerValue1);

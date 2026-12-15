@@ -19,6 +19,6 @@ void TaskEvent_UnmapSlot(uint32_t parameter1)
 {
   (&globalData_0054ff24)[*(char *)((int32_t)&globalData_00a969e0 + (parameter1 & 0xff))] = 0xff;
   *(uint8_t *)((int32_t)&globalData_00a969e0 + (parameter1 & 0xff)) = 0xff;
-  QTask_DeleteTask();
+  TaskType_UpdateMasks();
   return;
 }

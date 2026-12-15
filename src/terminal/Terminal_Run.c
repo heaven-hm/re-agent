@@ -22,7 +22,7 @@ void Terminal_Run(int32_t parameter1)
   long double floatValue3;
   uint8_t stackUnsignedValue_8;
 
-  unsignedValue2 = FX_TrailUpdate();
+  unsignedValue2 = ExplodeObject_GetType();
   (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue2 & 0xffff) * 4))(parameter1);
   if (*(char *)(parameter1 + 400) == '\0') {
     characterValue1 = VarString_HasExpr(parameter1 + 0x250);

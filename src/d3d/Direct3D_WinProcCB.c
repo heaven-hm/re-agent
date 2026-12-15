@@ -40,9 +40,9 @@ uint32_t Direct3D_WinProcCB(HWND parameter1,int32_t parameter2,uint32_t paramete
     else if (parameter2 == 0x24) {
       tStack_10.left = 0;
       tStack_10.top = 0;
-      integerValue1 = Display_GetActiveMode();
+      integerValue1 = Display_GetMode();
       tStack_10.right = *(int32_t *)(integerValue1 + 4);
-      integerValue1 = Display_GetActiveMode();
+      integerValue1 = Display_GetMode();
       tStack_10.bottom = *(int32_t *)(integerValue1 + 8);
       bMenu = 0;
       integerValue1 = AppContext_IsFullscreen();

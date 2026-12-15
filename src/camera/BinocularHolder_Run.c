@@ -34,13 +34,13 @@ void BinocularHolder_Run(int32_t parameter1)
   if (*(char *)(parameter1 + 0x74) == '\0') {
     if ((pointerValue1 != (int32_t *)0x0) && (*pointerValue1 != 0)) {
       QTask_FindType(*pointerValue1);
-      Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x20));
+      TaskRef_Remove(*(uint32_t *)(parameter1 + 0x20));
       *(uint32_t *)(parameter1 + 0x20) = 0;
     }
   }
   else if (pointerValue1 == (int32_t *)0x0) {
     integerValue3 = Game_Get();
-    unsignedValue4 = GameScreen_Process(*(uint32_t *)(integerValue3 + 0x44));
+    unsignedValue4 = GameScreen_GetView(*(uint32_t *)(integerValue3 + 0x44));
     unsignedValue4 = BinocularOverlay_New(unsignedValue4);
     unsignedValue4 = TaskRef_Add(unsignedValue4);
     *(uint32_t *)(parameter1 + 0x20) = unsignedValue4;

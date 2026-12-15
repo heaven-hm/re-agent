@@ -31,7 +31,7 @@ void HumanCamera_RemoveHuman(int32_t parameter1)
         } while( true );
       }
       if (*(int32_t *)*unsignedPointer1 == parameter1) {
-        Qtask_UpdateList((&globalData_005c1188)[integerValue2 * 2]);
+        TaskRef_Remove((&globalData_005c1188)[integerValue2 * 2]);
         (&globalData_005c1188)[integerValue2 * 2] = 0;
         (&globalData_005c118d)[integerValue2 * 8] = 0;
         return;

@@ -27,22 +27,22 @@ void SCameraControl_Open(void)
   uint8_t localValue_54 [84];
 
   unsignedValue1 = Terminal_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_SCameraControl_0053c580,0x2f8,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_SCameraControl_0053c580,0x2f8,unsignedValue1);
   globalData_0057c174 = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,0,SCameraControl_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),1,SCameraControl_LoadParameters);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),1,SCameraControl_Run);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),2,SCameraControl_Delete);
-  unsignedValue1 = Param_GetTableEvent(DoorCabinet_Invoke8);
+  unsignedValue1 = Param_GetTableEvent(SCameraControl_GetParams);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Param_GetChangedEvent(SCameraControl_ParamsChanged);
   QTask_RemoveEventCallback(globalData_0057c174,unsignedValue1);
-  unsignedValue1 = Level_GetActivateEvent(SCameraControl_Setup);
+  unsignedValue1 = Level_GetActivateEvent(SCameraControl_AddSymbols);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Level_GetDeactivateEvent(SCameraControl_Process);
+  unsignedValue1 = Level_GetDeactivateEvent(SCameraControl_RemoveSymbols);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c174) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Terminal_GetParams(1);
   globalData_0057c170 = ParamTable_Extend(unsignedValue1);
   unsignedValue1 = Param_VarString(7,0);
-  Script_UndefinedParameterTy(globalData_0057c170,localValue_2f8,localValue_54,unsignedValue1);
+  ParamTable_Add(globalData_0057c170,localValue_2f8,localValue_54,unsignedValue1);
   return;
 }

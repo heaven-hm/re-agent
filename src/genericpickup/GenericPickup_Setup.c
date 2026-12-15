@@ -21,7 +21,7 @@ void GenericPickup_Setup(int32_t parameter1)
   int32_t integerValue2;
 
   unsignedValue1 = Game_GetTaskList2(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
+  QTaskList_Remove(unsignedValue1);
   if (*(char *)(parameter1 + 0x11a) != '\0') {
     Sector_RemoveObject(parameter1);
     unsignedValue1 = Game_GetWorld(parameter1);

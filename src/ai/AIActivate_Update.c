@@ -43,7 +43,7 @@ void AIActivate_Update(uint32_t parameter1,int32_t parameter2)
   else {
     characterValue2 = HumanAI_RunTo(parameter1,*(int32_t *)(integerValue1 + 0xc),0,0);
     if (characterValue2 != '\0') {
-      AI_WriteChannel(parameter1,4,(float)*(int32_t *)(*(int32_t *)(parameter2 + 0x28) + 8));
+      HumanAI_SetChannel(parameter1,4,(float)*(int32_t *)(*(int32_t *)(parameter2 + 0x28) + 8));
       *(uint32_t *)(*(int32_t *)(parameter2 + 0x28) + 0xc) = 0xffffffff;
       return;
     }

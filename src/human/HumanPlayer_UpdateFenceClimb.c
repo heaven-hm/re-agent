@@ -108,7 +108,7 @@ void HumanPlayer_UpdateFenceClimb(float parameter1)
     Human_HideShadow(floatValue4);
     Human_LeaveGround(floatValue4);
     Human_SetExactMotion(floatValue4);
-    Human_ViewCam(floatValue4,3);
+    HumanViewCam(floatValue4,3);
     HumanPlayer_SetFlagD44(floatValue4);
     *(uint32_t *)((int32_t)floatValue4 + 0x2f8) = *(uint32_t *)((int32_t)floatValue4 + 0x2fc);
     *(uint32_t *)((int32_t)floatValue4 + 0x2fc) = 0x29;
@@ -123,7 +123,7 @@ void HumanPlayer_UpdateFenceClimb(float parameter1)
     unsignedValue6 = DynCubeObj_GetPosition(floatValue4);
     localValue_c = (double)((uint64_t)(((uint64_t)(floatValue4) << 32) | ((uint64_t)(unsignedValue6) & 0xFFFFFFFFULL)));
     localValue_4 = floatValue4;
-    AI_EventBroadcast(&localValue_1c);
+    HumanAI_Broadcast(&localValue_1c);
   }
   else {
     *(uint8_t *)((int32_t)floatValue4 + 0xd92) = 0;
@@ -134,10 +134,10 @@ void HumanPlayer_UpdateFenceClimb(float parameter1)
     Human_ShowShadow(floatValue4);
     Human_EnableCollision(floatValue4);
     Human_ClearExactMotion(floatValue4);
-    Human_ViewCam(floatValue4,1);
+    HumanViewCam(floatValue4,1);
     HumanPlayer_ClearFlagD44(floatValue4);
     Human_SetClimbObject(floatValue4,0);
-    Human_StateAnimation(floatValue4,0,0);
+    Human_PlayAnimSlot(floatValue4,0,0);
     if ((*(uint32_t *)((int32_t)floatValue4 + 0x2f4) & 0x20000) != 0) {
       *(uint32_t *)((int32_t)floatValue4 + 0x2f8) = *(uint32_t *)((int32_t)floatValue4 + 0x2fc);
       *(uint32_t *)((int32_t)floatValue4 + 0x2fc) = 0x2f;

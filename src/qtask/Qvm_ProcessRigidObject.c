@@ -58,7 +58,7 @@ void Qvm_ProcessRigidObject(int32_t parameter1,uint32_t *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue6 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   parameter2[0x13] = (float)(floatValue6 * (long double)floatValue1);
   codePointer2 = (char *)parameter2[0x14];
   if (codePointer2 != (char *)0x0) {

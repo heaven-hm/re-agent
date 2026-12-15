@@ -99,8 +99,8 @@ void PhysicsObj_Collide(int32_t parameter1,uint32_t parameter2,uint32_t paramete
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue10 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
-  WorldObject_CommitTransform(parameter5,parameter1,&localValue_40,(float)(floatValue10 * (long double)floatValue1));
+  floatValue10 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  DynCube_Move(parameter5,parameter1,&localValue_40,(float)(floatValue10 * (long double)floatValue1));
   integerValue2 = PhysicsObj_CheckContacts(parameter1,parameter5,parameter6,parameter7);
   if (integerValue2 == 0) {
     if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
@@ -120,8 +120,8 @@ void PhysicsObj_Collide(int32_t parameter1,uint32_t parameter2,uint32_t paramete
     else {
       floatValue1 = *(float *)(parameter1 + 0x98);
     }
-    floatValue10 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
-    WorldObject_CommitTransform(parameter5,parameter1,parameter1 + 0x6c0,(float)(floatValue10 * (long double)floatValue1));
+    floatValue10 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+    DynCube_Move(parameter5,parameter1,parameter1 + 0x6c0,(float)(floatValue10 * (long double)floatValue1));
     floatPointer3 = (float *)(parameter1 + 0x694);
     floatPointer4 = floatPointer6;
     for (integerValue2 = 10; integerValue2 != 0; integerValue2 = integerValue2 + -1) {

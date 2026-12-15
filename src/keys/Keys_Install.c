@@ -20,6 +20,6 @@ void Keys_Install(void)
   globalData_005c8ba0 = 0;
   globalData_005c8ba4 = 0;
   globalData_005c8ba8 = 1;
-  FX_FailedToRegisterWinp(CombatState_Invoke16);
+  AppMain_AddWinProcCallback(Keys_WndProc);
   return;
 }

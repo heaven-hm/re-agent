@@ -22,7 +22,7 @@ void MenuManager_ActivatePopupScreen(uint32_t *parameter1,int32_t parameter2,uin
   uint8_t **unsignedPointerPointer3;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  unsignedValue1 = Script_GetArg(parameter3,0);
+  unsignedValue1 = Script_GetArgInt(parameter3,0);
   stackArrayOfPointers_18[0] = (uint8_t *)0x1;
   *(uint32_t *)(parameter2 + 0x24) = unsignedValue1;
   *(uint32_t *)(parameter2 + 0x28) = 0xe;

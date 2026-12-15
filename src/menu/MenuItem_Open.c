@@ -26,18 +26,18 @@ void MenuItem_Open(void)
   globalData_0054e71d = QTask_UnableToAllocateEven(0);
   globalData_0054e71c = QTask_UnableToAllocateEven(0);
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_MenuItem_0054e724,0x54,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_MenuItem_0054e724,0x54,unsignedValue1);
   globalData_0054e720 = (uint16_t)unsignedValue1;
   QTask_TriggerEvent(unsignedValue1,1,SubLevel_Run);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(MenuUI_InvokeOnEvent);
+  unsignedValue1 = Screen_GetDrawEvent(MenuWindow_Draw);
   QTask_TriggerEvent(globalData_0054e720,unsignedValue1);
   unsignedValue1 = MenuItem_GetFindEvent(MenuItem_Identify);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e720) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = MenuItem_GetSelectEvent(WeatherLightmap_InvokeMenuitemMoveCalledWi);
+  unsignedValue1 = MenuItem_GetSelectEvent(MenuItem_Select);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e720) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = EditRigidObjAttachedToBone_OnTick(WeatherLightmap_InvokeOnTick);
+  unsignedValue1 = MenuItemTask_GetPointerEvent(MenuItem_ForwardPointer);
   QTask_RemoveEventCallback(globalData_0054e720,unsignedValue1);
-  unsignedValue1 = MenuItem_GetCommitEvent(MenuItem_LoadParameters);
+  unsignedValue1 = MenuItem_GetCommitEvent(MenuItem_Commit);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e720) & 0xFFFFULL))),unsignedValue1);
   return;
 }

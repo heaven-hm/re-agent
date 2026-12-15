@@ -30,11 +30,11 @@ void SCameraLens_ParamsChanged(int32_t parameter1)
   double stackDoubleValue_8;
 
   integerValue2 = *(int32_t *)(parameter1 + 0x25d0);
-  integerValue3 = DynObj_Missing(integerValue2 + 0x128);
+  integerValue3 = VirModel_Find(integerValue2 + 0x128);
   if (integerValue3 != 0) {
     RigidDynCubeObj_SetModel(parameter1,integerValue3);
   }
-  WeaponType_UpdateAnim(&stackDoubleValue_18,*(uint32_t *)(parameter1 + 0x25d0),0);
+  Model_GetPoint(&stackDoubleValue_18,*(uint32_t *)(parameter1 + 0x25d0),0);
   stackDoubleValue_18 = stackDoubleValue_18 + *(double *)(integerValue2 + 0x20);
   stackDoubleValue_10 = stackDoubleValue_10 + *(double *)(integerValue2 + 0x28);
   stackDoubleValue_8 = stackDoubleValue_8 + *(double *)(integerValue2 + 0x30);
@@ -55,17 +55,17 @@ void SCameraLens_ParamsChanged(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue8 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
-  WorldObject_CommitTransform
+  floatValue8 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  DynCube_Move
             (*(uint32_t *)(parameter1 + 0x68),parameter1,&stackDoubleValue_18,(float)(floatValue8 * (long double)floatValue1));
   unsignedValue4 = DynCubeObj_GetPosition(parameter1);
   Sector_MoveObject(*(uint32_t *)(parameter1 + 0x68),parameter1,unsignedValue4);
   unsignedValue4 = *(uint32_t *)(integerValue2 + 0x120);
   *(uint32_t *)(parameter1 + 0xf0) = unsignedValue4;
-  Mat33_FromEulerAngles
+  Matrix_SetEuler
             ((uint32_t *)(parameter1 + 0x70),unsignedValue4,0,
              *(float *)(integerValue2 + 0x108) + *(float *)(integerValue2 + 0x124));
-  WeaponType_UpdateAnim(&stackDoubleValue_18,parameter1,1);
+  Model_GetPoint(&stackDoubleValue_18,parameter1,1);
   stackDoubleValue_18 = stackDoubleValue_18 + *(double *)(parameter1 + 0x20);
   stackDoubleValue_10 = stackDoubleValue_10 + *(double *)(parameter1 + 0x28);
   stackDoubleValue_8 = stackDoubleValue_8 + *(double *)(parameter1 + 0x30);

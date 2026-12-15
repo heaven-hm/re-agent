@@ -109,7 +109,7 @@ void Direct3DRender_SplineNearZ(int32_t parameter1,int32_t parameter2)
     stackFloatValue_54 = stackFloatValue_3c;
     stackFloatValue_50 = stackFloatValue_38;
     stackFloatValue_70 = (float)stackFloatPointer_8c;
-    integerValue9 = Render_DrawBoneMesh();
+    integerValue9 = Mesh3D_Exclude();
     if (((integerValue9 == 0) && (floatValue17 = stackFloatValue_50 - stackFloatValue_70, floatValue17 <= *(float *)(parameter2 + 8))) &&
        (*(int32_t *)(integerValue19 + 0x20) == 0)) {
       stackFloatValue_74 = *(float *)(parameter2 + 8);

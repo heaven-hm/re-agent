@@ -23,7 +23,7 @@ void HumanCamera_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  globalData_00540990 = TaskType_Register(string_HumanCamera_00540994,0x128,unsignedValue1);
+  globalData_00540990 = TaskType_New(string_HumanCamera_00540994,0x128,unsignedValue1);
   globalData_00540992 = QTask_UnableToAllocateEven(0);
   QTask_RemoveEventCallback(globalData_00540990,0,HumanCamera_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00540990) & 0xFFFFULL))),1,HumanCamera_Update);

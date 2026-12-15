@@ -33,7 +33,7 @@ void Door_ParamsChanged(int32_t parameter1,char *parameter2)
   uint8_t stackArray_80 [128];
 
   codePointer8 = (char *)(parameter1 + 0x148);
-  integerValue4 = DynObj_Missing(codePointer8);
+  integerValue4 = VirModel_Find(codePointer8);
   if (((integerValue4 == 0) && (codePointer8 != (char *)0x0)) && (*(char *)(parameter1 + 0x149) != '*')) {
     Game_DataSymbolLoad(stackArray_80,string_Model_s_not_available_0053bcac,codePointer8);
     unsignedValue6 = 0xffffffff;
@@ -85,9 +85,9 @@ void Door_ParamsChanged(int32_t parameter1,char *parameter2)
       unsignedPointer12 = unsignedPointer12 + 1;
     }
   }
-  Script_Isexists(parameter1 + 0x1a0,parameter1);
-  Script_Isexists(parameter1 + 0x1f0,parameter1);
-  Script_Isexists(parameter1 + 0x240,parameter1);
+  VarString_Bind(parameter1 + 0x1a0,parameter1);
+  VarString_Bind(parameter1 + 0x1f0,parameter1);
+  VarString_Bind(parameter1 + 0x240,parameter1);
   *(uint8_t *)(parameter1 + 0x19a) = 1;
   *(uint8_t *)(parameter1 + 0x19c) = 1;
   *(uint8_t *)(parameter1 + 0x199) = 0;
@@ -107,9 +107,9 @@ void Door_ParamsChanged(int32_t parameter1,char *parameter2)
   if (*(int32_t *)(parameter1 + 0xe8) != 0) {
     QTask_FindType(*(int32_t *)(parameter1 + 0xe8));
   }
-  unsignedValue5 = CarGun_Create(0,parameter1);
+  unsignedValue5 = MagicObjContainer_New(0,parameter1);
   *(uint32_t *)(parameter1 + 0xe8) = unsignedValue5;
-  Car_GunCreate(unsignedValue5,parameter1,parameter1);
+  RigidDynCubeObj_CreateMagicObjs(unsignedValue5,parameter1,parameter1);
   unsignedPointer9 = *(uint32_t **)(parameter1 + 8);
   if ((*unsignedPointer9 != 0) && (unsignedPointer9 != (uint32_t *)0x0)) {
     do {

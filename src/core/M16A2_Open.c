@@ -25,20 +25,20 @@ void M16A2_Open(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Gun_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_GunM16A2_00540448,0x1b0,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_GunM16A2_00540448,0x1b0,unsignedValue1);
   _globalData_005be36c = ((uint32_t)(((uint64_t)(globalData_005be36c_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
   QTask_RemoveEventCallback(unsignedValue1,0,M16A2_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be36c) & 0xFFFFULL))),2,Gun_Delete);
-  unsignedValue1 = Human_GetEvent0(GunM16A2_LoadParameters);
+  unsignedValue1 = Human_GetEvent0(M16A2_Use);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be36c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = StatusScreen_GetEvent(GunM16A2_Setup);
+  unsignedValue1 = StatusScreen_GetEvent(M16A2_Render);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be36c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = WeaponType_GetInitEvent2(GunM16A2_Process);
+  unsignedValue1 = WeaponType_GetInitEvent2(M16A2_ReadArgs);
   QTask_RemoveEventCallback(_globalData_005be36c & 0xffff,unsignedValue1);
-  unsignedValue1 = WeaponType_GetSizeEvent2(GunM16A2_ConfigM203);
+  unsignedValue1 = WeaponType_GetSizeEvent2(M16A2_GetDataSize);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be36c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = AIConfig_LoadSettings(GunM16A2_Update);
+  unsignedValue1 = WeaponConfig_GetEvent(M16A2_Config);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be36c) & 0xFFFFULL))),unsignedValue1);
-  TaskType_Set(string_TASKTYPE_GUNM16A2_00540434,_globalData_005be36c & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_GUNM16A2_00540434,_globalData_005be36c & 0xffff);
   return;
 }

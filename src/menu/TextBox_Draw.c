@@ -30,10 +30,10 @@ void TextBox_Draw(float parameter1)
   if (parameter1 <= 0.0) {
     parameter1 = 0.0;
   }
-  integerValue5 = Display_GetActiveMode();
+  integerValue5 = Display_GetMode();
   integerValue5 = *(int32_t *)(integerValue5 + 4);
   integerValue1 = *(int32_t *)(integerValue3 + 0x20);
-  integerValue6 = Display_GetActiveMode();
+  integerValue6 = Display_GetMode();
   if ((((*(int32_t *)(integerValue3 + 0x21a0) != 0) && (*(int32_t *)(integerValue3 + 0x98) != 0)) &&
       (*(int32_t *)(integerValue3 + 0x94) != 0)) &&
      (integerValue2 = *(int32_t *)(integerValue3 + 0x1a0 + *(int32_t *)(integerValue3 + 0x219c) * 0x108), integerValue2 != 0)) {
@@ -44,7 +44,7 @@ void TextBox_Draw(float parameter1)
   }
   MenuWindow_DrawEnd(integerValue3,0x3f000000,parameter1,0);
   unsignedValue4 = MenuWindow_GetType();
-  integerValue5 = StatusScreen_GetEvent_004E7530();
+  integerValue5 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue4 + integerValue5 * 0x180])(integerValue3);
   return;
 }

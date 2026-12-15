@@ -46,13 +46,13 @@ void ComputerObject_ProjectPos(float *parameter1,float *parameter2,double *param
   floatValue6 = floatPointer9[3];
   floatValue7 = (float)(floatValue12 * (long double)floatPointer9[6] +
                  floatValue13 * (long double)floatPointer9[7] + floatValue14 * (long double)floatPointer9[8]);
-  integerValue11 = Display_GetActiveMode();
+  integerValue11 = Display_GetMode();
   floatValue10 = ((float)*(int32_t *)(integerValue11 + 4) * 0.5) / (floatValue7 * (float)parameter4[2]);
-  integerValue11 = Display_GetActiveMode();
+  integerValue11 = Display_GetMode();
   *parameter1 = floatValue10 * (float)(floatValue12 * (long double)floatValue3 +
                              floatValue13 * (long double)floatValue2 + floatValue14 * (long double)floatValue1) +
              (float)*(int32_t *)(integerValue11 + 4) * 0.5;
-  integerValue11 = Display_GetActiveMode();
+  integerValue11 = Display_GetMode();
   integerValue11 = *(int32_t *)(integerValue11 + 8);
   floatValue15 = (long double)Display_GetAspect();
   parameter1[1] = (float)(floatValue15 * (long double)floatValue10 *

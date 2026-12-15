@@ -21,8 +21,8 @@ int32_t GunShot_New(uint32_t parameter1,int32_t parameter2,int32_t parameter3)
   int32_t integerValue1;
   uint32_t unsignedValue2;
 
-  Qhash_Init(1);
-  integerValue1 = Object_Create(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),0);
+  Mem_PushMode(1);
+  integerValue1 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),0);
   if (parameter2 != 0) {
     unsignedValue2 = TaskRef_Add(parameter2);
     *(uint32_t *)(integerValue1 + 0x6c) = unsignedValue2;
@@ -31,6 +31,6 @@ int32_t GunShot_New(uint32_t parameter1,int32_t parameter2,int32_t parameter3)
     unsignedValue2 = TaskRef_Add(parameter3);
     *(uint32_t *)(integerValue1 + 0x70) = unsignedValue2;
   }
-  Qhash_Reset();
+  Mem_PopMode();
   return integerValue1;
 }

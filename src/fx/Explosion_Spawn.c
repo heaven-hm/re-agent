@@ -32,7 +32,7 @@ void Explosion_Spawn(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3
   unsignedValue1 = Game_GetRandom();
   floatValue2 = (long double)Random_Float(unsignedValue1);
   localValue_4 = (float)(floatValue2 - (long double)0.3);
-  FX_DebrisSpawn(parameter1,parameter2,parameter3,parameter4,parameter5,parameter6,parameter7,parameter8,parameter9,parameter10,
+  Explosion_New(parameter1,parameter2,parameter3,parameter4,parameter5,parameter6,parameter7,parameter8,parameter9,parameter10,
                  parameter11,parameter12,parameter13,parameter14,parameter15,&localValue_c,0x3fc90fdb,0x43880000,
                  0x44aa0000,parameter16);
   return;

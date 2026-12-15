@@ -26,14 +26,14 @@ void HumanAI_ParamsChanged(int32_t *parameter1)
   integerValue2 = Script_EvalExpr((int32_t)parameter1 + 0x3d15);
   pointerValue1[0xf4e] = integerValue2;
   if (pointerValue1[0xf1c] != 0) {
-    Qvm_Cleanup(pointerValue1[0xf1c]);
+    Script_Free(pointerValue1[0xf1c]);
     pointerValue1[0xf1c] = 0;
   }
   integerValue2 = Task_GetId(pointerValue1);
   if (integerValue2 != -1) {
     unsignedValue3 = Task_GetId(pointerValue1);
     Game_DataSymbolLoad(pointerValue1 + 0xedc,string_MISSION_AI_d_qsc_0053de84,unsignedValue3);
-    integerValue2 = Qvm_Load(pointerValue1 + 0xedc);
+    integerValue2 = Script_Load(pointerValue1 + 0xedc);
     pointerValue1[0xf1c] = integerValue2;
     pointerValue1[0x237] = 0;
   }
@@ -66,6 +66,6 @@ void HumanAI_ParamsChanged(int32_t *parameter1)
   unsignedValue3 = Human_GetTeam(pointerValue1[5],6,unsignedValue3);
   AIDetector_Init(pointerValue1 + 0x57e,unsignedValue3);
   *(uint8_t *)(pointerValue1 + 0xe8a) = 1;
-  AIConfig_NoHumanaiconfigTaskF(pointerValue1);
+  HumanAIConfig_Apply(pointerValue1);
   return;
 }

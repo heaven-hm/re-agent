@@ -17,6 +17,6 @@
 
 void SoundLoad(uint32_t parameter1)
 {
-  Sys_IllegalDeviceNameInP(parameter1,SoundLoad_File,0);
+  File_ScanDir(parameter1,SoundLoad_File,0);
   return;
 }

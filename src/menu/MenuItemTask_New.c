@@ -19,7 +19,7 @@ void MenuItemTask_New(uint32_t parameter1)
 {
   int32_t integerValue1;
 
-  integerValue1 = Object_Create(parameter1,globalData_0054e708,0);
+  integerValue1 = Task_New(parameter1,globalData_0054e708,0);
   *(uint32_t *)(integerValue1 + 0x2c) = 0;
   *(uint32_t *)(integerValue1 + 0x30) = 0;
   *(uint32_t *)(integerValue1 + 0x34) = 0;

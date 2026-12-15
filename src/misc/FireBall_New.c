@@ -23,9 +23,9 @@ int32_t FireBall_New(uint32_t parameter1,uint32_t parameter2,float parameter3,ui
   int32_t integerValue4;
   long double floatValue5;
 
-  unsignedValue2 = Script_FormatString(globalData_005c1168,0);
-  integerValue3 = Object_Create(unsignedValue2);
-  integerValue4 = DynObj_Missing(parameter2);
+  unsignedValue2 = Level_GetDynamic(globalData_005c1168,0);
+  integerValue3 = Task_New(unsignedValue2);
+  integerValue4 = VirModel_Find(parameter2);
   if (integerValue4 == 0) {
     Error_Show(string_VirModel_is_null_0054033c);
     do {
@@ -50,9 +50,9 @@ int32_t FireBall_New(uint32_t parameter1,uint32_t parameter2,float parameter3,ui
   else {
     floatValue1 = *(float *)(integerValue3 + 0x98);
   }
-  floatValue5 = (long double)Render_ComputeNormals(*(uint32_t *)(integerValue3 + 0x6c));
+  floatValue5 = (long double)VirModel_GetRadius(*(uint32_t *)(integerValue3 + 0x6c));
   unsignedValue2 = Game_GetWorld(integerValue3,parameter1,(float)(floatValue5 * (long double)floatValue1));
-  WorldObject_CommitTransform(unsignedValue2);
+  DynCube_Move(unsignedValue2);
   *(uint32_t *)(integerValue3 + 0x108) = parameter8;
   *(uint32_t *)(integerValue3 + 0x98) = 0x3a83126f;
   *(uint32_t *)(integerValue3 + 0x9c) = 0x3a83126f;
@@ -65,6 +65,6 @@ int32_t FireBall_New(uint32_t parameter1,uint32_t parameter2,float parameter3,ui
   *(float *)(integerValue3 + 0x10c) = parameter3 * 0.00048828125;
   *(uint32_t *)(integerValue3 + 0x110) = parameter9;
   *(uint32_t *)(integerValue3 + 0x114) = parameter10;
-  AnimSound_LoadParameters(integerValue3 + 0xc0,integerValue4);
+  Debug_Log(integerValue3 + 0xc0,integerValue4);
   return integerValue3;
 }

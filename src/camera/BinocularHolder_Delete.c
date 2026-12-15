@@ -23,7 +23,7 @@ void BinocularHolder_Delete(int32_t parameter1)
   if ((*(int32_t **)(parameter1 + 0x20) != (int32_t *)0x0) && (integerValue1 = **(int32_t **)(parameter1 + 0x20), integerValue1 != 0))
   {
     QTask_FindType(integerValue1);
-    Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x20));
+    TaskRef_Remove(*(uint32_t *)(parameter1 + 0x20));
     *(uint32_t *)(parameter1 + 0x20) = 0;
   }
   return;

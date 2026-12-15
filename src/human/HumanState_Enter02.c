@@ -19,8 +19,8 @@ void HumanState_Enter02(int32_t parameter1,int32_t parameter2)
 {
   *(uint8_t *)(parameter2 + 0x33d) = 0;
   Anim_GetPhase(parameter2 + 0x68,0);
-  Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0x3e4ccccd);
+  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0x3e4ccccd);
   HumanPlayer_RequestWeaponAnim(parameter2,3);
-  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_ApplyRecoil;
+  *(CodePointer **)(parameter1 + 0x14) = HumanState_Update02;
   return;
 }

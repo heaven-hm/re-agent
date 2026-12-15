@@ -17,7 +17,7 @@
 
 void Afterburner_DrawPrim(int32_t parameter1)
 {
-  AnimSound_LoadParameters
+  Debug_Log
             (*(int32_t *)(parameter1 + 0xc),*(uint32_t *)(parameter1 + 0x10),
              *(uint32_t *)(*(int32_t *)(parameter1 + 0xc) + 0x48),*(uint32_t *)(parameter1 + 0x14),
              *(uint32_t *)(parameter1 + 0x18),*(uint32_t *)(parameter1 + 0x20),

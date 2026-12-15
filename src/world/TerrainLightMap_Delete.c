@@ -34,7 +34,7 @@ void TerrainLightMap_Delete(int32_t parameter1)
       *(int32_t *)(*(int32_t *)(parameter1 + 0x68) + 0xdec) = integerValue1;
       if ((*(int32_t *)(parameter1 + 0x108) != 0) && ((&globalData_00b81b24)[*(int32_t *)(parameter1 + 0xdc) * 0xb] == 0)
          ) {
-        Struct_Clear36(*(int32_t *)(parameter1 + 0x108));
+        Texture_Free(*(int32_t *)(parameter1 + 0x108));
       }
     }
     DynCube_Remove(*(uint32_t *)(parameter1 + 0x68),parameter1);

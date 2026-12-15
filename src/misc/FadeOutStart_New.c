@@ -19,7 +19,7 @@ uint32_t FadeOutStart_New(uint32_t parameter1)
 {
   uint32_t unsignedValue1;
 
-  unsignedValue1 = Object_Create(parameter1,globalData_00a5ec70,0);
+  unsignedValue1 = Task_New(parameter1,globalData_00a5ec70,0);
   FadeOut_InitTask(unsignedValue1);
   return unsignedValue1;
 }

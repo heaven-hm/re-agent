@@ -40,13 +40,13 @@ void MenuTextConditional_Update(int32_t parameter1,uint32_t parameter2)
       *(uint32_t *)(parameter1 + 0x114) = 0;
     }
     if (integerValue4 != 0) {
-      integerValue6 = Display_GetActiveMode();
+      integerValue6 = Display_GetMode();
       integerValue6 = *(int32_t *)(integerValue6 + 4);
       integerValue1 = *(int32_t *)(parameter1 + 0x20);
-      integerValue7 = Display_GetActiveMode();
+      integerValue7 = Display_GetMode();
       integerValue7 = *(int32_t *)(integerValue7 + 8);
       integerValue2 = *(int32_t *)(parameter1 + 0x24);
-      unsignedValue5 = Menu_LocalSS(*(uint32_t *)(parameter1 + 0x44),parameter1 + 0x54);
+      unsignedValue5 = MenuManager_GetString(*(uint32_t *)(parameter1 + 0x44),parameter1 + 0x54);
       integerValue4 = Text_New(integerValue4,(float)((integerValue6 >> 1) + -0x140 + integerValue1),
                        (float)((integerValue7 >> 1) + -0xf0 + integerValue2),unsignedValue5);
       *(int32_t *)(parameter1 + 0x114) = integerValue4;
@@ -57,11 +57,11 @@ void MenuTextConditional_Update(int32_t parameter1,uint32_t parameter2)
       *(uint32_t *)(parameter1 + 0x2c) = unsignedValue5;
     }
   }
-  Script_Isexists((int32_t *)(parameter1 + 0x11c),parameter1);
+  VarString_Bind((int32_t *)(parameter1 + 0x11c),parameter1);
   integerValue4 = parameter1 + 0x16c;
-  Script_Isexists(integerValue4,parameter1);
+  VarString_Bind(integerValue4,parameter1);
   integerValue6 = parameter1 + 0x1bc;
-  Script_Isexists(integerValue6,parameter1);
+  VarString_Bind(integerValue6,parameter1);
   if (*(int32_t *)(parameter1 + 0x11c) != 0) {
     *(uint8_t *)(parameter1 + 0x4c) = 1;
   }

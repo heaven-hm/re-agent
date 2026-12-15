@@ -19,6 +19,6 @@ void HumanAI_AimAt(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,ui
 {
   *(uint32_t *)(parameter1 + 0x3ec8) = 0x3cd4629b;
   *(uint32_t *)(parameter1 + 0x3ecc) = 0x3cd4629b;
-  AI_CaFCgF(parameter1,parameter2,parameter3,parameter4);
+  HumanAI_TurnTo(parameter1,parameter2,parameter3,parameter4);
   return;
 }

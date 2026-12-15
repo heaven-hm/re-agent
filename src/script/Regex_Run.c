@@ -68,11 +68,11 @@ uint32_t Regex_Run(int32_t *parameter1,int32_t *parameter2,char *parameter3,int3
           return 0;
         }
         if (integerValue7 == -1) {
-          integerValue7 = Sys_ReadFileBlock(&globalData_0093dae0,&localValue_20,&localValue_4,&localValue_24,&localValue_1c,&localValue_18);
+          integerValue7 = Regex_Pop(&globalData_0093dae0,&localValue_20,&localValue_4,&localValue_24,&localValue_1c,&localValue_18);
           if (integerValue7 == 0) {
             return 0;
           }
-          integerValue7 = Sys_CloseFileStream(parameter4,localValue_4,0,localValue_24,localValue_20);
+          integerValue7 = Regex_Next(parameter4,localValue_4,0,localValue_24,localValue_20);
           localValue_10 = localValue_1c;
           localValue_14 = 0;
         }
@@ -93,7 +93,7 @@ uint32_t Regex_Run(int32_t *parameter1,int32_t *parameter2,char *parameter3,int3
           return 1;
         }
         if (unsignedValue5 != 0x800) break;
-        integerValue7 = Sys_CloseFileStream(parameter4,integerValue7,1,localValue_24,localValue_20);
+        integerValue7 = Regex_Next(parameter4,integerValue7,1,localValue_24,localValue_20);
         localValue_10 = localValue_10 + -1;
         if (localValue_10 < 0) {
           return 0;
@@ -107,7 +107,7 @@ uint32_t Regex_Run(int32_t *parameter1,int32_t *parameter2,char *parameter3,int3
       unsignedValue9 = 1;
       integerValue3 = 0;
 label_004b0509:
-      integerValue7 = Sys_CloseFileStream(parameter4,integerValue7,unsignedValue9,integerValue3,localValue_20);
+      integerValue7 = Regex_Next(parameter4,integerValue7,unsignedValue9,integerValue3,localValue_20);
     }
     if (unsignedValue5 == 0x4000) {
       if (localValue_c <= localValue_24) {
@@ -123,7 +123,7 @@ label_004b0507:
         if (unsignedValue5 == 0x400) {
           *(int32_t *)(&globalData_0093aa88 + localValue_1c * 8) = localValue_24;
           *(uint32_t *)(&globalData_0093aa8c + localValue_1c * 8) = 0;
-          integerValue7 = Sys_CloseFileStream(parameter4,integerValue7,1,localValue_24,localValue_20);
+          integerValue7 = Regex_Next(parameter4,integerValue7,1,localValue_24,localValue_20);
           localValue_10 = localValue_10 + 1;
           localValue_1c = localValue_1c + 1;
           if (9 < localValue_1c) {
@@ -144,15 +144,15 @@ label_004b0507:
             }
           }
           else {
-            unsignedValue5 = Sys_FreeMemory(unsignedValue6,parameter5,unsignedValue5 & 0xff);
+            unsignedValue5 = Regex_ClassHas(unsignedValue6,parameter5,unsignedValue5 & 0xff);
           }
           if (((pointerValue1[2] & 0x200U) != 0) && (unsignedValue5 != 0)) {
-            Sys_OpenFileStream(&globalData_0093dae0,&localValue_20,integerValue7,localValue_24,localValue_1c,localValue_18);
+            Regex_Push(&globalData_0093dae0,&localValue_20,integerValue7,localValue_24,localValue_1c,localValue_18);
           }
           if (((pointerValue1[2] & 0x40000U) != 0) && (unsignedValue5 != 0)) {
-            Sys_OpenFileStream(&globalData_0093dae0,&localValue_20,integerValue7,localValue_24,localValue_1c,localValue_18);
+            Regex_Push(&globalData_0093dae0,&localValue_20,integerValue7,localValue_24,localValue_1c,localValue_18);
           }
-          integerValue7 = Sys_CloseFileStream(parameter4,integerValue7,unsignedValue5,localValue_24,localValue_20);
+          integerValue7 = Regex_Next(parameter4,integerValue7,unsignedValue5,localValue_24,localValue_20);
           if (unsignedValue5 != 0) {
             localValue_14 = localValue_14 + 1;
             localValue_24 = localValue_24 + 1;
@@ -170,7 +170,7 @@ label_004b0507:
         else {
           unsignedValue9 = 1;
         }
-        integerValue7 = Sys_CloseFileStream(parameter4,integerValue7,unsignedValue9,localValue_24,localValue_20);
+        integerValue7 = Regex_Next(parameter4,integerValue7,unsignedValue9,localValue_24,localValue_20);
         localValue_18 = localValue_18 + -1;
       }
     }
@@ -178,9 +178,9 @@ label_004b0507:
       localValue_14 = 0;
       *(uint32_t *)(&globalData_0093d2e0 + pointerValue1[1] * 4) = 0;
       if ((pointerValue1[2] & 0x20000U) != 0) {
-        Sys_OpenFileStream(&globalData_0093dae0,&localValue_20,integerValue7,localValue_24,localValue_1c,localValue_18);
+        Regex_Push(&globalData_0093dae0,&localValue_20,integerValue7,localValue_24,localValue_1c,localValue_18);
       }
-      integerValue7 = Sys_CloseFileStream(parameter4,integerValue7,1,localValue_24,localValue_20);
+      integerValue7 = Regex_Next(parameter4,integerValue7,1,localValue_24,localValue_20);
       localValue_18 = localValue_18 + 1;
     }
   } while( true );

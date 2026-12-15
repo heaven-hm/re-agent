@@ -19,6 +19,6 @@ void HumanPlayer_WeaponDryFireEnter(int32_t parameter1,int32_t parameter2)
 {
   HumanPlayer_SetWeaponAnim(parameter2,1);
   Sound_Play(*(uint32_t *)(parameter2 + 0x4ec),string_guns_dry_1_00538e58);
-  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_Invoke12;
+  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_WeaponDryFireRun;
   return;
 }

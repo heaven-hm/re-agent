@@ -20,16 +20,16 @@ void Graph_Close(void)
   uint16_t extraOutputRegister;
 
   QTaskList_Free(globalData_00a76d10);
-  QTask_InitContext(globalData_0054e368);
-  QTask_InitContext(globalData_0054e369);
-  QTask_InitContext(globalData_0054e36a);
-  QTask_InitContext(globalData_0054e36b);
-  QTask_InitContext(globalData_0054e36c);
-  QTask_InitContext(globalData_0054e36d);
-  QTask_InitContext(globalData_0054e36e);
-  QTask_InitContext(globalData_0054e370);
-  QTask_InitContext(globalData_0054e36f);
-  QTask_InitContext(globalData_0054e371);
+  TaskEvent_Free(globalData_0054e368);
+  TaskEvent_Free(globalData_0054e369);
+  TaskEvent_Free(globalData_0054e36a);
+  TaskEvent_Free(globalData_0054e36b);
+  TaskEvent_Free(globalData_0054e36c);
+  TaskEvent_Free(globalData_0054e36d);
+  TaskEvent_Free(globalData_0054e36e);
+  TaskEvent_Free(globalData_0054e370);
+  TaskEvent_Free(globalData_0054e36f);
+  TaskEvent_Free(globalData_0054e371);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e364) & 0xFFFFULL))));
   return;
 }

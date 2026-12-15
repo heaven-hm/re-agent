@@ -18,6 +18,6 @@
 void Sound_SetRate(uint32_t parameter1)
 {
   globalData_00a5e5fc = parameter1;
-  Timer_Commit(parameter1);
+  Sound_SetUpdateRate(parameter1);
   return;
 }

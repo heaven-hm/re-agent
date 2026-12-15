@@ -27,13 +27,13 @@ void MenuFrame_Run(int32_t parameter1)
     MenuWindow_HitTest(parameter1,*(uint32_t *)(parameter1 + 0x20),*(uint32_t *)(parameter1 + 0x24),
                        *(uint32_t *)(parameter1 + 0x28),*(uint32_t *)(parameter1 + 0x2c),0,0);
     if ((*(char *)(parameter1 + 0x49) != '\0') && (*(char *)(parameter1 + 0x48) == '\0')) {
-      menu_high(*(uint32_t *)(parameter1 + 0x44),parameter1);
+      MenuManager_FocusItem(*(uint32_t *)(parameter1 + 0x44),parameter1);
     }
     pointerValue1 = *(int32_t **)(parameter1 + 8);
     if (*pointerValue1 != 0) {
       while (pointerValue1 != (int32_t *)0x0) {
         unsignedValue3 = MenuWindow_GetType();
-        characterValue2 = TaskType_IsDerivedFrom(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((int16_t)pointerValue1[7]) & 0xFFFFULL))),unsignedValue3);
+        characterValue2 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((int16_t)pointerValue1[7]) & 0xFFFFULL))),unsignedValue3);
         if (characterValue2 != '\0') {
           pointerValue1[0x14] = *(int32_t *)(parameter1 + 0x50);
           *(uint8_t *)((int32_t)pointerValue1 + 0x4d) = *(uint8_t *)(parameter1 + 0x4d);

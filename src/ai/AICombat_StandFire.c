@@ -19,8 +19,8 @@ bool AICombat_StandFire(int32_t parameter1)
 {
   char characterValue1;
 
-  AnimSound_LoadParameters(parameter1,0xffffffff,string_Stand_Fire_00541a1c);
+  Debug_Log(parameter1,0xffffffff,string_Stand_Fire_00541a1c);
   HumanAI_GetTargetPos(parameter1 + 0x3e88,parameter1);
-  characterValue1 = Combat_RunFire(parameter1);
+  characterValue1 = AICombat_Fire(parameter1);
   return characterValue1 != '\0';
 }

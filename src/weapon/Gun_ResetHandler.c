@@ -52,7 +52,7 @@ void Gun_ResetHandler(int32_t parameter1)
     else {
       floatValue1 = *(float *)(parameter1 + 0x98);
     }
-    floatValue3 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),2);
+    floatValue3 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
     unsignedValue2 = Game_GetWorld(parameter1,&stackUnsignedValue_18,(float)(floatValue3 * (long double)floatValue1));
     DynCube_Add(unsignedValue2);
     *(uint8_t *)(parameter1 + 0xf0) = 1;

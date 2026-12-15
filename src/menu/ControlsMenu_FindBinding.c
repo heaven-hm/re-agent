@@ -22,9 +22,9 @@ int32_t ControlsMenu_FindBinding(uint32_t parameter1)
   int32_t integerValue3;
   int32_t localValue_4;
 
-  integerValue1 = Config_SetResolution();
-  pointerValue2 = (int32_t *)Config_SetGamma();
-  Config_Moveleft(parameter1,&localValue_4,0);
+  integerValue1 = Profile_GetKeyCount();
+  pointerValue2 = (int32_t *)Profile_GetKeys();
+  Config_GetAction(parameter1,&localValue_4,0);
   integerValue3 = 0;
   if (0 < integerValue1) {
     do {

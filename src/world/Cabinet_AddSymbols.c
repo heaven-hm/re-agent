@@ -24,11 +24,11 @@ void Cabinet_AddSymbols(int32_t parameter1)
     *(uint8_t *)(parameter1 + 0x129) = 1;
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isInUse_0053c4f4,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x11f);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x11f);
     Game_DataSymbolLoad(stackArray_80,string_s_isLastInUse_0053c4e4,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x120);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x120);
     Game_DataSymbolLoad(stackArray_80,string_s_isSearched_0053c6dc,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x128);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x128);
   }
   return;
 }

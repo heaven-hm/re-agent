@@ -25,20 +25,20 @@ void AnimObj_Open(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = RigidDynCubeObj_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_AnimRigidDynCubeObj_0054f678,0x158,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_AnimRigidDynCubeObj_0054f678,0x158,unsignedValue1);
   globalData_0054f498 = (uint16_t)unsignedValue1;
-  QTask_TriggerEvent(unsignedValue1,1,AIGraph_LoadParameters);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),0,AIGraph_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),2,AIGraph_LoadParameters);
-  unsignedValue1 = Vehicle_GetControlEvent(AnimRigidDynCubeObj_Update);
+  QTask_TriggerEvent(unsignedValue1,1,Task_Nothing);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),0,Task_Nothing);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),2,Task_Nothing);
+  unsignedValue1 = Vehicle_GetControlEvent(AnimObj_Control);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Vehicle_GetInputInfoEvent(AnimObj_GetInputInfo);
   QTask_RemoveEventCallback(globalData_0054f498,unsignedValue1);
-  unsignedValue1 = Vehicle_GetStateSizeEvent(AnimScaleTask_Update);
+  unsignedValue1 = Vehicle_GetStateSizeEvent(AnimObj_GetStateSize);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Vehicle_GetSaveEvent(AnimRigidDynCubeObj_OnEvent);
+  unsignedValue1 = Vehicle_GetSaveEvent(AnimObj_SaveState);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Vehicle_GetLoadEvent(AnimRigidDynCubeObj_Action);
+  unsignedValue1 = Vehicle_GetLoadEvent(AnimObj_LoadState);
   QTask_RemoveEventCallback(globalData_0054f498,unsignedValue1);
   return;
 }

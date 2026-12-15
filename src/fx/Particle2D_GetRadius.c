@@ -28,7 +28,7 @@ long double Particle2D_GetRadius(int32_t parameter1)
   if (((localValue_18 == 0.0) && (localValue_10 == 0.0)) && (localValue_8 == 0.0)) {
     return (long double)1.0;
   }
-  floatValue1 = (long double)Vec3_Length(&localValue_18);
+  floatValue1 = (long double)Vec3d_Length(&localValue_18);
   floatValue1 = floatValue1 * (long double)0.5 + (long double)8192.0;
   if (floatValue1 < (long double)1.0) {
     floatValue1 = (long double)1.0;

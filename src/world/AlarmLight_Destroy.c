@@ -20,10 +20,10 @@ void AlarmLight_Destroy(int32_t parameter1)
   uint32_t unsignedValue1;
 
   if (*(char *)(parameter1 + 0x1a1) == '\0') {
-    FX_SmokeEmit(parameter1 + 0x20,1,0,0x3d4ccccd,0x45800000,0,0x45000000,5,2,0,string_1009_01_1_0053bc88,
+    Explosion_Spawn(parameter1 + 0x20,1,0,0x3d4ccccd,0x45800000,0,0x45000000,5,2,0,string_1009_01_1_0053bc88,
                  parameter1 + 0x180,0x15,2,0x46a00000,0);
     *(uint8_t *)(parameter1 + 0x1a1) = 1;
-    unsignedValue1 = DynObj_Missing(parameter1 + 0x150);
+    unsignedValue1 = VirModel_Find(parameter1 + 0x150);
     RigidDynCubeObj_SetModel(parameter1,unsignedValue1);
   }
   return;

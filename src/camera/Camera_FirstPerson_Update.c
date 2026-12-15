@@ -71,7 +71,7 @@ void Camera_FirstPerson_Update(int32_t parameter1)
     unsignedPointer2 = unsignedPointer2 + 1;
     unsignedPointer4 = unsignedPointer4 + 1;
   }
-  Mat33_RotateX(&localValue_6c,0xbfc90fdb);
+  Matrix_SetRotX(&localValue_6c,0xbfc90fdb);
   localValue_40[0] = localValue_6c * localValue_94[0] + localValue_60 * localValue_94[1] + localValue_54 * localValue_94[2];
   localValue_40[1] = localValue_68 * localValue_94[0] + localValue_5c * localValue_94[1] + localValue_50 * localValue_94[2];
   localValue_40[2] = localValue_64 * localValue_94[0] + localValue_58 * localValue_94[1] + localValue_4c * localValue_94[2];

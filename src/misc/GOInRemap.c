@@ -26,11 +26,11 @@ void GOInRemap(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
 
   integerValue4 = globalData_00bc2380 * 0x564;
   integerValue1 = globalData_00bc2380 * 0x73 + -0x73 + *(int32_t *)(&globalData_00bc2358 + globalData_00bc2380 * 0x564);
-  unsignedValue2 = Script_GetArg(parameter3,0);
+  unsignedValue2 = Script_GetArgInt(parameter3,0);
   (&globalData_00bc25bc)[integerValue1 * 3] = unsignedValue2;
-  unsignedValue2 = Script_GetArg(parameter3,1);
+  unsignedValue2 = Script_GetArgInt(parameter3,1);
   (&globalData_00bc25c0)[integerValue1 * 3] = unsignedValue2;
-  unsignedValue3 = Script_GetArg(parameter3,2);
+  unsignedValue3 = Script_GetArgInt(parameter3,2);
   *(uint32_t *)(&globalData_00bc25c4 + integerValue1 * 0xc) = unsignedValue3 & 0x3fffffff;
   *(int32_t *)(&globalData_00bc2358 + integerValue4) = *(int32_t *)(&globalData_00bc2358 + integerValue4) + 1;
   stackArrayOfPointers_18[0] = (uint8_t *)0x0;

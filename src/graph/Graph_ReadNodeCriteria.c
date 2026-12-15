@@ -20,7 +20,7 @@ void Graph_ReadNodeCriteria(int32_t parameter1)
   uint32_t unsignedValue1;
 
   GraphStream_ReadValue(parameter1,&globalData_00a77294,0x100);
-  unsignedValue1 = Script_GraphnodeIdAlreadyUs
+  unsignedValue1 = Graph_AddNode
                     (*(uint32_t *)(parameter1 + 4),globalData_00a77260,&globalData_00a77268,globalData_00a77280,
                      globalData_00a77284,globalData_00a77398,&globalData_00a77294,0);
   *(uint32_t *)(parameter1 + 8) = unsignedValue1;

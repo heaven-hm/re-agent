@@ -29,17 +29,17 @@ void Rotor_Init(void)
   uint16_t extraOutputRegister;
   uint16_t extraOutputRegister;
 
-  unsignedValue2 = MagicObj_GetTypeId(0,0);
-  unsignedValue1 = TaskType_Register(string_Rotor_0053bda0,0x140,unsignedValue2);
+  unsignedValue2 = MagicObj_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_Rotor_0053bda0,0x140,unsignedValue2);
   _globalData_0057bd10 = ((uint32_t)(((uint64_t)(globalData_0057bd10_2) << 16) | ((uint64_t)(unsignedValue1) & 0xFFFFULL)));
   globalData_0057bd14 = Primitive_Register(string_RotorPrimitive_0053bd90);
-  Primitive_SetHandler(globalData_0057bd14,Rotor_LoadParameters);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),0,Rotor_Setup);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),1,Rotor_Tick);
+  Primitive_SetHandler(globalData_0057bd14,Rotor_DrawPrim);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),0,Rotor_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),1,Rotor_Run);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),2,EditorMagicObj_Delete);
-  unsignedValue2 = MagicObj_GetEventId(Rotor_Update);
+  unsignedValue2 = MagicObj_GetMoveEvent(Rotor_Update);
   QTask_RemoveEventCallback(_globalData_0057bd10 & 0xffff,unsignedValue2);
-  unsignedValue2 = Game_GetEvent9(VehiclePhysics_Invoke3);
+  unsignedValue2 = Game_GetEvent9(Rotor_ForwardEvent9);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),unsignedValue2);
   unsignedValue2 = Game_GetEvent11(0);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),unsignedValue2);
@@ -47,15 +47,15 @@ void Rotor_Init(void)
   QTask_RemoveEventCallback(_globalData_0057bd10 & 0xffff,unsignedValue2);
   unsignedValue2 = PhysicsObjType_GetSizeEvent(Rotor_GetDefSize);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),unsignedValue2);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),4,Rotor_OnEvent);
-  unsignedValue2 = StatusScreen_GetEvent_004E7530(0);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),4,Rotor_Draw);
+  unsignedValue2 = Screen_GetDrawEvent(0);
   QTask_TriggerEvent(_globalData_0057bd10 & 0xffff,unsignedValue2);
   unsignedValue2 = RigidDynCubeObj_GetEvent2(0);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),unsignedValue2);
-  unsignedValue2 = PhysicsObjType_GetFreeEvent(PhysicsObj_Setup);
+  unsignedValue2 = PhysicsObjType_GetFreeEvent(Rotor_FreeDef);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),unsignedValue2);
   unsignedValue2 = BulletHole_GetEvent(0);
   QTask_RemoveEventCallback(_globalData_0057bd10 & 0xffff,unsignedValue2);
-  TaskType_Set(string_TASKTYPE_ROTOR_0053bd80,_globalData_0057bd10 & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_ROTOR_0053bd80,_globalData_0057bd10 & 0xffff);
   return;
 }

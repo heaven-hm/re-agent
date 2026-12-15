@@ -77,8 +77,8 @@ void MagicObj_MoveHandler(int32_t parameter1,uint32_t *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue11 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
-  WorldObject_CommitTransform
+  floatValue11 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  DynCube_Move
             (*(uint32_t *)(parameter1 + 0x68),parameter1,&stackDoubleValue_18,(float)(floatValue11 * (long double)floatValue1));
   floatPointer2 = (float *)parameter2[1];
   stackUnsignedValue_40 = (double)((uint64_t)(((uint64_t)(floatPointer2[2] * *(float *)(parameter1 + 0x124) +
@@ -124,7 +124,7 @@ void MagicObj_MoveHandler(int32_t parameter1,uint32_t *parameter2)
       }
       (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue5;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      unsignedValue5 = MagicObj_GetEventId();
+      unsignedValue5 = MagicObj_GetMoveEvent();
       if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer8[7]] != (CodePointer *)0x0)
       {
         (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer8[7]])

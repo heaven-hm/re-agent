@@ -30,8 +30,8 @@ void AmmoPickup_Init(void)
   uint8_t localValue_28 [32];
   uint8_t localValue_8 [8];
 
-  unsignedValue1 = SoundSys_Update3DPosition(0,0);
-  globalData_005be300 = TaskType_Register(string_AmmoPickup_0053fe2c,0x138,unsignedValue1);
+  unsignedValue1 = SectorInteriorObject_GetType(0,0);
+  globalData_005be300 = TaskType_New(string_AmmoPickup_0053fe2c,0x138,unsignedValue1);
   globalData_0053fe28 = QTask_UnableToAllocateEven(0);
   QTask_RemoveEventCallback(globalData_005be300,0,AmmoPickup_LoadParameters);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be300) & 0xFFFFULL))),1,AmmoPickup_Run);
@@ -52,13 +52,13 @@ void AmmoPickup_Init(void)
   QTask_RemoveEventCallback(globalData_005be300,unsignedValue1);
   globalData_005be304 = ParamTable_New(4);
   unsignedValue1 = Param_ObjectPos(7,0);
-  Script_UndefinedParameterTy(globalData_005be304,localValue_138,localValue_48,unsignedValue1);
+  ParamTable_Add(globalData_005be304,localValue_138,localValue_48,unsignedValue1);
   unsignedValue1 = Param_Real32x9(7,0);
-  Script_UndefinedParameterTy(globalData_005be304,localValue_138,localValue_c8,unsignedValue1);
+  ParamTable_Add(globalData_005be304,localValue_138,localValue_c8,unsignedValue1);
   unsignedValue1 = AmmoType_GetEnum();
   unsignedValue1 = Param_EnumString32(7,unsignedValue1);
-  Script_UndefinedParameterTy(globalData_005be304,localValue_138,localValue_28,unsignedValue1);
+  ParamTable_Add(globalData_005be304,localValue_138,localValue_28,unsignedValue1);
   unsignedValue1 = Param_Int16(7,0);
-  Script_UndefinedParameterTy(globalData_005be304,localValue_138,localValue_8,unsignedValue1);
+  ParamTable_Add(globalData_005be304,localValue_138,localValue_8,unsignedValue1);
   return;
 }

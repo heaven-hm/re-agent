@@ -66,7 +66,7 @@ void GunHolder_Run(int32_t parameter1)
       unsignedPointer9 = unsignedPointer9 + 1;
     }
     *(uint8_t *)(parameter1 + 0x160) = 0;
-    Car_DetectionSweep(parameter1 + 0x168,(uint32_t *)(parameter1 + 0xf0),parameter1,
+    AIDetector_Update(parameter1 + 0x168,(uint32_t *)(parameter1 + 0xf0),parameter1,
                        *(uint32_t *)(parameter1 + 0x2694));
   }
   unsignedPointer7 = *(uint32_t **)(parameter1 + 8);
@@ -105,7 +105,7 @@ void GunHolder_Run(int32_t parameter1)
         }
         (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue5;
         globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        unsignedValue5 = MagicObj_GetEventId();
+        unsignedValue5 = MagicObj_GetMoveEvent();
         if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer7[7]] != (CodePointer *)0x0
            ) {
           (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer7[7]])

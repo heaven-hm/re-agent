@@ -26,30 +26,30 @@ void DefineHumanPlayerGeneral(uint32_t *parameter1,uint32_t parameter2,uint32_t 
   uint32_t stackUnsignedValue_20;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  floatValue6 = (long double)Profile_ValueSet(parameter3,0);
+  floatValue6 = (long double)Script_GetArgReal(parameter3,0);
   _globalData_0056e1e8 = (float)floatValue6;
-  floatValue6 = (long double)Profile_ValueSet(parameter3,1);
+  floatValue6 = (long double)Script_GetArgReal(parameter3,1);
   _globalData_0056e1ec = (float)(floatValue6 * (long double)4.096e+06 * (long double)9.259259e-06);
-  floatValue6 = (long double)Profile_ValueSet(parameter3,2);
+  floatValue6 = (long double)Script_GetArgReal(parameter3,2);
   _globalData_0056e1f0 = (float)(floatValue6 * (long double)4.096e+06 * (long double)9.259259e-06);
-  floatValue6 = (long double)Profile_ValueSet(parameter3,3);
+  floatValue6 = (long double)Script_GetArgReal(parameter3,3);
   _globalData_0056e1f4 = (float)(floatValue6 * (long double)4.096e+06 * (long double)9.259259e-06);
-  floatValue6 = (long double)Profile_ValueSet(parameter3,4);
+  floatValue6 = (long double)Script_GetArgReal(parameter3,4);
   globalData_0056e1f8 = (float)(floatValue6 * (long double)4096.0);
-  floatValue6 = (long double)Profile_ValueSet(parameter3,5);
+  floatValue6 = (long double)Script_GetArgReal(parameter3,5);
   globalData_0056e1fc = (float)(floatValue6 * (long double)4096.0);
-  floatValue6 = (long double)Profile_ValueSet(parameter3,6);
+  floatValue6 = (long double)Script_GetArgReal(parameter3,6);
   stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(floatValue6 * (long double)30.0);
   _globalData_0056e200 = stackUnsignedValue_20;
-  floatValue6 = (long double)Profile_ValueSet(parameter3,7);
+  floatValue6 = (long double)Script_GetArgReal(parameter3,7);
   globalData_0056e204 = (float)floatValue6;
-  floatValue6 = (long double)Profile_ValueSet(parameter3,8);
+  floatValue6 = (long double)Script_GetArgReal(parameter3,8);
   _globalData_0056e208 = (float)floatValue6;
   floatPointer3 = (float *)&globalData_005389f8;
   integerValue2 = 9;
   do {
     integerValue5 = integerValue2 + 1;
-    floatValue6 = (long double)Profile_ValueSet(parameter3,integerValue2);
+    floatValue6 = (long double)Script_GetArgReal(parameter3,integerValue2);
     *floatPointer3 = (float)floatValue6;
     integerValue1 = integerValue2 + -8;
     floatPointer3 = floatPointer3 + 4;
@@ -57,7 +57,7 @@ void DefineHumanPlayerGeneral(uint32_t *parameter1,uint32_t parameter2,uint32_t 
   } while (integerValue1 < 0x11);
   floatPointer3 = (float *)&globalData_00538b08;
   do {
-    floatValue6 = (long double)Profile_ValueSet(parameter3,integerValue5);
+    floatValue6 = (long double)Script_GetArgReal(parameter3,integerValue5);
     *floatPointer3 = (float)floatValue6;
     floatPointer3 = floatPointer3 + 4;
     integerValue5 = integerValue5 + 1;

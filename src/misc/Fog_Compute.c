@@ -24,7 +24,7 @@ void Fog_Compute(float *parameter1,uint32_t parameter2,float parameter3,float pa
   if (parameter5 == 0) {
     Haze_GetVisible(&parameter5,&parameter6);
   }
-  Hazinglayers_Process(localValue_c,parameter1,&globalData_00bcab08,parameter2,parameter5,parameter6);
+  Haze_GetFog(localValue_c,parameter1,&globalData_00bcab08,parameter2,parameter5,parameter6);
   floatValue1 = globalData_00bcab20 * 0.83 + 0.17;
   if (floatValue1 < 1.0) {
     parameter3 = floatValue1 * parameter3;

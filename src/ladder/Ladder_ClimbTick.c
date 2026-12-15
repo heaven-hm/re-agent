@@ -43,7 +43,7 @@ void Ladder_ClimbTick(int32_t parameter1,int32_t parameter2)
     integerValue5 = *(int32_t *)(&globalData_00538c14 + unsignedValue3 * 4);
     *(uint32_t *)(parameter2 + 0xd8c) = unsignedValue3 % 0xc;
     Game_DataSymbolLoad(stackArray_20,string_walk_ladder_d_00538db4,integerValue5 + 1);
-    unsignedValue4 = Script_FormatString(stackArray_20);
+    unsignedValue4 = Level_GetDynamic(stackArray_20);
     integerValue5 = Sound_Play(unsignedValue4);
     if (integerValue5 != 0) {
       Sound_SetPos(integerValue5,parameter2 + 0x20);
@@ -55,7 +55,7 @@ void Ladder_ClimbTick(int32_t parameter1,int32_t parameter2)
     stackUnsignedValue_2c = DynCubeObj_GetPosition(parameter2);
     stackIntegerValue_28 = parameter2;
     stackIntegerValue_24 = parameter2;
-    AI_EventBroadcast(&stackUnsignedValue_3c);
+    HumanAI_Broadcast(&stackUnsignedValue_3c);
   }
   if (*(int32_t *)(parameter2 + 0xd84) == 0) {
     if ((unsignedValue1 & 0x80) != 0) {

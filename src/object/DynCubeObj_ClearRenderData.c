@@ -17,6 +17,6 @@
 
 void DynCubeObj_ClearRenderData(uint32_t parameter1)
 {
-  Qtask_SetCallbackData(parameter1,0);
+  QObj_SetRenderData(parameter1,0);
   return;
 }

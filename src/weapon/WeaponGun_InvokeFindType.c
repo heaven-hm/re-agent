@@ -153,7 +153,7 @@ void WeaponGun_InvokeFindType(int32_t parameter1,int32_t *parameter2)
         }
         BulletHole_Place(parameter1 + 0x20,parameter1 + 0x70,integerValue2,stackIntegerValue_c,integerValue1,0,parameter2[2],parameter2[3])
         ;
-        unsignedValue9 = Timer_Now();
+        unsignedValue9 = Timer_GetMs();
         *(uint32_t *)(integerValue2 + 0xe144) = unsignedValue9;
         return;
       }
@@ -182,7 +182,7 @@ void WeaponGun_InvokeFindType(int32_t parameter1,int32_t *parameter2)
     QTask_FindType(integerValue12);
     unsignedValue15 = extraOutputRegister;
   }
-  integerValue12 = Object_Create(parameter1,((uint32_t)(((uint64_t)(unsignedValue15) << 16) | ((uint64_t)(globalData_005c1138) & 0xFFFFULL))),0);
+  integerValue12 = Task_New(parameter1,((uint32_t)(((uint64_t)(unsignedValue15) << 16) | ((uint64_t)(globalData_005c1138) & 0xFFFFULL))),0);
   pointerValue8 = (int32_t *)(globalData_005c110c[globalData_005c1110] * globalData_005c1118 + globalData_005c1108);
   *(int32_t *)(globalData_005c111c + (int32_t)pointerValue8) = globalData_005c1110;
   globalData_005c1110 = globalData_005c1110 + 1;
@@ -198,7 +198,7 @@ void WeaponGun_InvokeFindType(int32_t parameter1,int32_t *parameter2)
   *(uint32_t *)(integerValue12 + 0x44e4) = 0;
   BulletHole_Place(parameter1 + 0x20,parameter1 + 0x70,integerValue12,integerValue12 + 0x20,integerValue1,0,parameter2[2],parameter2[3])
   ;
-  unsignedValue9 = Timer_Now();
+  unsignedValue9 = Timer_GetMs();
   *(uint32_t *)(integerValue12 + 0xe144) = unsignedValue9;
   return;
 }

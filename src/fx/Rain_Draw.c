@@ -70,7 +70,7 @@ void Rain_Draw(int32_t parameter1)
         else {
           unsignedValue3 = *(uint32_t *)(integerValue8 + 0x18);
         }
-        pointerValue5 = (int32_t *)SortRender_Add(DisplayRender_Invoke5,0x10,unsignedValue3);
+        pointerValue5 = (int32_t *)SortRender_Add(Rain_DrawCell,0x10,unsignedValue3);
         pointerValue5[2] = localValue_10;
         *pointerValue5 = parameter1;
         pointerValue5[1] = integerValue8;

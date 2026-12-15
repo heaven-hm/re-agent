@@ -33,9 +33,9 @@ void StatusScreen_Draw(int32_t parameter1)
   integerValue3 = Game_Get();
   integerValue3 = *(int32_t *)(integerValue3 + 0x5c);
   integerValue4 = Game_Get();
-  integerValue5 = Display_GetActiveMode();
+  integerValue5 = Display_GetMode();
   integerValue5 = *(int32_t *)(integerValue5 + 4);
-  integerValue6 = Display_GetActiveMode();
+  integerValue6 = Display_GetMode();
   integerValue2 = parameter1;
   integerValue6 = *(int32_t *)(integerValue6 + 8);
   Scene_Select(parameter1 + 0x20,1);
@@ -51,7 +51,7 @@ void StatusScreen_Draw(int32_t parameter1)
       }
       (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue7;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      integerValue8 = StatusScreen_GetEvent_004E7530();
+      integerValue8 = Screen_GetDrawEvent();
       if ((CodePointer *)(&globalData_00a96ae0)[integerValue8 * 0x180 + (uint32_t)(uint16_t)unsignedPointer11[7]] != (CodePointer *)0x0) {
         (*(CodePointer *)(&globalData_00a96ae0)[integerValue8 * 0x180 + (uint32_t)(uint16_t)unsignedPointer11[7]])(unsignedPointer11);
       }
@@ -87,6 +87,6 @@ void StatusScreen_Draw(int32_t parameter1)
       Text_DrawAlt(*(uint32_t *)(integerValue2 + 0x4dc));
     }
   }
-  AnimSound_LoadParameters();
+  Debug_Log();
   return;
 }

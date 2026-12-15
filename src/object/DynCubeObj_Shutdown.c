@@ -19,7 +19,7 @@ void DynCubeObj_Shutdown(void)
 {
   uint16_t extraOutputRegister;
 
-  QTask_InitContext(globalData_0054875e);
+  TaskEvent_Free(globalData_0054875e);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054875c) & 0xFFFFULL))));
   return;
 }

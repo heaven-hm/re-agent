@@ -24,22 +24,22 @@ void RadarDish_Open(void)
   uint16_t extraOutputRegister;
   uint16_t extraOutputRegister;
 
-  unsignedValue1 = MagicObj_GetTypeId(0,0);
-  unsignedValue1 = TaskType_Register(string_RadarDish_0053c848,0x180,unsignedValue1);
+  unsignedValue1 = MagicObj_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_RadarDish_0053c848,0x180,unsignedValue1);
   _globalData_0057c20c = ((uint32_t)(((uint64_t)(globalData_0057c20c_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(unsignedValue1,0,DoorCabinet_ProcessVirModelsnotavai);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c20c) & 0xFFFFULL))),1,RadarDish_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c20c) & 0xFFFFULL))),2,RadarDish_Setup);
+  QTask_RemoveEventCallback(unsignedValue1,0,RadarDish_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c20c) & 0xFFFFULL))),1,RadarDish_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c20c) & 0xFFFFULL))),2,RadarDish_Delete);
   unsignedValue1 = Param_GetChangedEvent(RadarDish_ParamsChanged);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c20c) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = RigidDynCubeObj_GetEvent0(RadarDish_ParseDef);
   QTask_RemoveEventCallback(_globalData_0057c20c & 0xffff,unsignedValue1);
   unsignedValue1 = RigidDynCubeObj_GetEvent1(ParamReal32x9_Size);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c20c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Game_GetEvent9(Siren_Trigger);
+  unsignedValue1 = Game_GetEvent9(RadarDish_Stop);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c20c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Sound_GetInfoEvent(Siren_PlaySound);
+  unsignedValue1 = Sound_GetInfoEvent(RadarDish_GetSoundSource);
   QTask_RemoveEventCallback(_globalData_0057c20c & 0xffff,unsignedValue1);
-  TaskType_Set(string_TASKTYPE_RADARDISH_0053c834,_globalData_0057c20c & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_RADARDISH_0053c834,_globalData_0057c20c & 0xffff);
   return;
 }

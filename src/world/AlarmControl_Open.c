@@ -28,24 +28,24 @@ void AlarmControl_Open(void)
   uint8_t localValue_54 [84];
 
   unsignedValue1 = Terminal_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_AlarmControl_0053c540,0x350,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_AlarmControl_0053c540,0x350,unsignedValue1);
   globalData_0057c164 = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,0,AlarmControl_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c164) & 0xFFFFULL))),1,AlarmControl_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c164) & 0xFFFFULL))),2,AlarmControl_TriggerAlarm);
-  unsignedValue1 = Param_GetTableEvent(AlarmControl_CheckTrigger);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c164) & 0xFFFFULL))),1,AlarmControl_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c164) & 0xFFFFULL))),2,AlarmControl_Delete);
+  unsignedValue1 = Param_GetTableEvent(AlarmControl_GetParams);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c164) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(AlarmControl_SetTrigger);
+  unsignedValue1 = Param_GetChangedEvent(AlarmControl_ParamsChanged);
   QTask_RemoveEventCallback(globalData_0057c164,unsignedValue1);
-  unsignedValue1 = Level_GetActivateEvent(AlarmControl_Setup);
+  unsignedValue1 = Level_GetActivateEvent(AlarmControl_Activate);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c164) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Level_GetDeactivateEvent(AlarmControl_Process);
+  unsignedValue1 = Level_GetDeactivateEvent(AlarmControl_Deactivate);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c164) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Terminal_GetParams(2);
   globalData_0057c168 = ParamTable_Extend(unsignedValue1);
   unsignedValue1 = Param_VarString(7,0);
-  Script_UndefinedParameterTy(globalData_0057c168,localValue_350,localValue_a4,unsignedValue1);
+  ParamTable_Add(globalData_0057c168,localValue_350,localValue_a4,unsignedValue1);
   unsignedValue1 = Param_VarString(7,0);
-  Script_UndefinedParameterTy(globalData_0057c168,localValue_350,localValue_54,unsignedValue1);
+  ParamTable_Add(globalData_0057c168,localValue_350,localValue_54,unsignedValue1);
   return;
 }

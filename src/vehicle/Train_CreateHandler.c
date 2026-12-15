@@ -55,7 +55,7 @@ void Train_CreateHandler(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x34) = 0;
   *(uint8_t *)(parameter1 + 0x780) = 0;
   unsignedValue3 = Game_GetWorld(parameter1,0);
-  RigidDynCubeObj_Init_004C5710(unsignedValue3);
+  RigidDynCubeObj_Init(unsignedValue3);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue2 = *(float *)(parameter1 + 0xa0);
   }
@@ -73,12 +73,12 @@ void Train_CreateHandler(int32_t parameter1)
   else {
     floatValue2 = *(float *)(parameter1 + 0x98);
   }
-  floatValue4 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),2);
+  floatValue4 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
   unsignedValue3 = Game_GetWorld(parameter1,(uint32_t *)(parameter1 + 0x20),(float)(floatValue4 * (long double)floatValue2));
   DynCube_Add(unsignedValue3);
   unsignedValue3 = SoundParams_New(2);
   *(uint32_t *)(parameter1 + 0x884) = unsignedValue3;
-  Vehicle_Init_004F4680(parameter1);
+  Vehicle_Init(parameter1);
   *(uint32_t *)(parameter1 + 0x888) = 0xffffffff;
   *(uint32_t *)(parameter1 + 0x88c) = 0;
   VarString_Init(parameter1 + 0x890);

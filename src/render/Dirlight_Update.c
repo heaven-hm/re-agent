@@ -195,7 +195,7 @@ label_00526a86:
                   *(float *)(integerValue8 + 0x28) * *(float *)(integerValue15 + 0x30));
       localValue_2c = *(float *)(integerValue8 + 0x2c) * *(float *)(integerValue15 + 0x28) -
                  *(float *)(integerValue8 + 0x28) * *(float *)(integerValue15 + 0x2c);
-      Mat33_FromAxisAngle(&localValue_28,&localValue_34,(float)(floatValue17 * (long double)floatValue2));
+      Matrix_SetAxisAngle(&localValue_28,&localValue_34,(float)(floatValue17 * (long double)floatValue2));
       floatValue6 = localValue_28 * *(float *)(integerValue15 + 0x28) +
               localValue_24 * *(float *)(integerValue15 + 0x2c) + localValue_20 * *(float *)(integerValue15 + 0x30);
       floatValue7 = localValue_1c * *(float *)(integerValue15 + 0x28) +

@@ -17,6 +17,6 @@
 
 void Controller_Shutdown(void)
 {
-  QTask_InitContext(globalData_00a7b254);
+  TaskEvent_Free(globalData_00a7b254);
   return;
 }

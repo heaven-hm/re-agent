@@ -21,7 +21,7 @@ void QvmAsm_RegisterOps(void)
 
   integerValue1 = 0;
   do {
-    Qvm_SetHandler(integerValue1,2,Qvm_Invoke4);
+    Qvm_SetHandler(integerValue1,2,QvmAsm_OpPlain);
     integerValue1 = integerValue1 + 1;
   } while (integerValue1 < 0x31);
   Qvm_SetHandler(2,2,QvmAsm_OpPush);

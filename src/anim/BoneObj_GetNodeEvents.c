@@ -22,15 +22,15 @@ uint32_t BoneObj_GetNodeEvents(uint32_t parameter1,uint32_t parameter2,int32_t p
   int32_t integerValue3;
   uint32_t unsignedValue4;
 
-  AIGraph_LoadParameters(parameter4);
+  Task_Nothing(parameter4);
   pointerValue1 = (int32_t *)BoneObj_GetBlendBranch(parameter4,0);
   pointerValue2 = (int32_t *)BoneObj_GetBlendBranch(parameter4,1);
   if (*(CodePointer **)(parameter4 + 0x14) == (CodePointer *)0x0) {
     if (*pointerValue1 != -1) {
-      parameter2 = Render_BlendbranchToIllegal(parameter1,parameter2,parameter3,pointerValue1);
+      parameter2 = BoneObj_GetBranchEvents(parameter1,parameter2,parameter3,pointerValue1);
     }
     if (*pointerValue2 != -1) {
-      parameter2 = Render_BlendbranchToIllegal(parameter1,parameter2,parameter3,pointerValue2);
+      parameter2 = BoneObj_GetBranchEvents(parameter1,parameter2,parameter3,pointerValue2);
     }
     return parameter2;
   }
@@ -40,12 +40,12 @@ uint32_t BoneObj_GetNodeEvents(uint32_t parameter1,uint32_t parameter2,int32_t p
   }
   if (integerValue3 == 0) {
     Render_BoneobjDeleteblendno(parameter4,0);
-    unsignedValue4 = Render_BlendbranchToIllegal(parameter1,parameter2,parameter3,pointerValue2);
+    unsignedValue4 = BoneObj_GetBranchEvents(parameter1,parameter2,parameter3,pointerValue2);
     return unsignedValue4;
   }
   if (integerValue3 == 1) {
     Render_BoneobjDeleteblendno(parameter4,1);
-    unsignedValue4 = Render_BlendbranchToIllegal(parameter1,parameter2,parameter3,pointerValue1);
+    unsignedValue4 = BoneObj_GetBranchEvents(parameter1,parameter2,parameter3,pointerValue1);
     return unsignedValue4;
   }
   if (integerValue3 == 2) {
@@ -54,7 +54,7 @@ uint32_t BoneObj_GetNodeEvents(uint32_t parameter1,uint32_t parameter2,int32_t p
     return parameter2;
   }
   *(uint32_t *)(parameter3 + 4) = *(uint32_t *)(parameter3 + 4) | 0x10000;
-  unsignedValue4 = Render_BlendbranchToIllegal(parameter1,parameter2,parameter3,pointerValue1);
-  unsignedValue4 = Render_BlendbranchToIllegal(parameter1,unsignedValue4,parameter3,pointerValue2);
+  unsignedValue4 = BoneObj_GetBranchEvents(parameter1,parameter2,parameter3,pointerValue1);
+  unsignedValue4 = BoneObj_GetBranchEvents(parameter1,unsignedValue4,parameter3,pointerValue2);
   return unsignedValue4;
 }

@@ -17,6 +17,6 @@
 
 void InputPort_New(uint32_t parameter1)
 {
-  Object_Create(parameter1,globalData_00a5efa0,0);
+  Task_New(parameter1,globalData_00a5efa0,0);
   return;
 }

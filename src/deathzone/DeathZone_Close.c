@@ -18,6 +18,6 @@
 void DeathZone_Close(void)
 {
   TaskType_Free(globalData_0053f4fc);
-  QTask_InitContext(globalData_0053f4fe);
+  TaskEvent_Free(globalData_0053f4fe);
   return;
 }

@@ -22,14 +22,14 @@ uint32_t Movie_WinProcCB(uint32_t parameter1,int32_t parameter2,uint32_t paramet
   if (parameter2 == 6) {
     if (((int16_t)parameter3 == 0) || (parameter3 >> 0x10 != 0)) {
       if (globalData_005c8e40 == 0) {
-        globalData_005c8e40 = Timer_Now();
+        globalData_005c8e40 = Timer_GetMs();
         return 1;
       }
     }
     else if (globalData_005c8e40 == 0) {
       return 1;
     }
-    integerValue1 = Timer_Now();
+    integerValue1 = Timer_GetMs();
     integerValue1 = integerValue1 - globalData_005c8e40;
     globalData_005c8e40 = 0;
     globalData_005c8e50 = globalData_005c8e50 + integerValue1;

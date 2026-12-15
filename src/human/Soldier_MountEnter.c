@@ -47,7 +47,7 @@ void Soldier_MountEnter(int32_t parameter1,float parameter2)
   HumanView_ClearAngles(*(uint32_t *)((int32_t)floatValue1 + 0x4ec));
   HumanView_LockPitch(*(uint32_t *)((int32_t)floatValue1 + 0x4ec));
   Human_FreezeView(floatValue1);
-  Human_SetParent(floatValue1,unsignedValue2);
+  Human_SetPlatform(floatValue1,unsignedValue2);
   *(CodePointer **)(parameter1 + 0x14) = Soldier_MountRun;
   return;
 }

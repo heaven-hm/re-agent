@@ -82,9 +82,9 @@ void HeliWheel_Process(int32_t parameter1,uint32_t *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue10 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue10 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue4 = Game_GetWorld(parameter1,&stackDoubleValue_40,(float)(floatValue10 * (long double)floatValue1));
-  WorldObject_CommitTransform(unsignedValue4);
+  DynCube_Move(unsignedValue4);
   floatPointer3 = (float *)parameter2[1];
   stackUnsignedValue_28 = (double)((uint64_t)(((uint64_t)(*(float *)(parameter1 + 0x10c) * *floatPointer3 +
                                floatPointer3[2] * *(float *)(parameter1 + 0x124) +

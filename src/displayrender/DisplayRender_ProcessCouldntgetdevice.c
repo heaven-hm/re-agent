@@ -41,7 +41,7 @@ void DisplayRender_ProcessCouldntgetdevice(int32_t parameter1)
   integerValue1 = (**(CodePointer **)(*globalData_005ca114 + 0xc))(globalData_005ca114,stackArray_7e4);
   if (integerValue1 != 0) {
     Game_DataSymbolLoad(stackArray_408,string_Couldn_t_get_device_caps_00542844);
-    unsignedValue2 = DDERR_GENERIC(integerValue1);
+    unsignedValue2 = DDraw_GetErrorString(integerValue1);
     Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_408,unsignedValue2);
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -52,7 +52,7 @@ void DisplayRender_ProcessCouldntgetdevice(int32_t parameter1)
   integerValue1 = (**(CodePointer **)(*globalData_005ca10c + 0x2c))(globalData_005ca10c,stackArray_700,stackArray_584);
   if (integerValue1 != 0) {
     Game_DataSymbolLoad(stackArray_414,string_Couldn_t_get_driver_caps_00542488);
-    unsignedValue2 = DDERR_GENERIC(integerValue1);
+    unsignedValue2 = DDraw_GetErrorString(integerValue1);
     Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_414,unsignedValue2);
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -64,7 +64,7 @@ void DisplayRender_ProcessCouldntgetdevice(int32_t parameter1)
   integerValue5 = parameter1;
   Game_DataSymbolLoad();
   Game_DataSymbolLoad(parameter1,string_s_ZBuffer_formats_005427e4,parameter1,integerValue5,codePointer6,integerValue1);
-  (**(CodePointer **)(*globalData_005ca110 + 0x18))(globalData_005ca110,unsignedPointer4,Display_GetDDErrStr,parameter1);
+  (**(CodePointer **)(*globalData_005ca110 + 0x18))(globalData_005ca110,unsignedPointer4,Direct3D_ZBufferCapsCB,parameter1);
   unsignedPointerPointer3 = &globalPointer_globalData_0053b688;
   if ((stackUnsignedValue_7c4 & 0x40000) == 0) {
     unsignedPointerPointer3 = (uint8_t **)&globalData_0053b684;

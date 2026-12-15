@@ -139,7 +139,7 @@ uint32_t Body_Integrate(int32_t parameter1,float *parameter2)
   }
   if (((*(float *)(parameter1 + 0x30) != 0.0) || (*(float *)(parameter1 + 0x34) != 0.0)) ||
      (*(float *)(parameter1 + 0x38) != 0.0)) {
-    Mat33_Scale(&localValue_28,*(uint32_t *)(parameter1 + 0xc),*(uint32_t *)(parameter1 + 0x10),
+    Matrix_SetScale(&localValue_28,*(uint32_t *)(parameter1 + 0xc),*(uint32_t *)(parameter1 + 0x10),
                 *(uint32_t *)(parameter1 + 0x14));
     floatPointer11 = (float *)(parameter1 + 0x48);
     *floatPointer11 = localValue_28 * *(float *)(parameter1 + 0x30) +

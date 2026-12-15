@@ -80,7 +80,7 @@ void SplineObjSegment_Setup (int32_t parameter1,double *parameter2,double *param
   if (parameter6 != '\0') {
     *(uint32_t *)(parameter1 + 0x59c) = 1;
   }
-  floatValue16 = (long double)Vec3_Distance(parameter2,parameter3);
+  floatValue16 = (long double)Vec3d_Distance(parameter2,parameter3);
   Hermite_Init(localValue_68,*(uint32_t *)parameter2,*(uint32_t *)((int32_t)parameter2 + 4),
                *(uint32_t *)parameter3,*(uint32_t *)((int32_t)parameter3 + 4),
                (double)(*parameter4 * (float)floatValue16),(double)(*parameter5 * (float)floatValue16));
@@ -149,7 +149,7 @@ void SplineObjSegment_Setup (int32_t parameter1,double *parameter2,double *param
               Vec3_ToAngles();
             }
             localValue_e8 = ((float)(int32_t *)localValue_108 - (float)localValue_f0) * localValue_dc + (float)localValue_f0;
-            Mat33_FromEulerAngles(parameter1 + 0x200 + (int32_t)localValue_120 * 0x28,localValue_e8,localValue_e4);
+            Matrix_SetEuler(parameter1 + 0x200 + (int32_t)localValue_120 * 0x28,localValue_e8,localValue_e4);
             localValue_fc = *(float *)(integerValue7 + 0x104) - *(float *)(integerValue7 + 0xf8);
             localValue_f8 = *floatPointer8 - *(float *)(parameter1 + ((int32_t)localValue_120 * 3 + 0x3f) * 4);
             localValue_f4 = *(float *)(integerValue7 + 0x10c) - *(float *)(integerValue7 + 0x100);
@@ -206,7 +206,7 @@ void SplineObjSegment_Setup (int32_t parameter1,double *parameter2,double *param
         else {
           Vec3_ToAngles();
         }
-        Mat33_RotateZ((int32_t *)localValue_108);
+        Matrix_SetRotZ((int32_t *)localValue_108);
         if (localValue_120 == 0.0) {
           floatValue1 = SQRT(localValue_a8 * localValue_a8 + localValue_ac * localValue_ac + localValue_b0 * localValue_b0) * localValue_ec;
           *(float *)(parameter1 + 0x548) = floatValue1;
@@ -218,7 +218,7 @@ label_004e4bac:
     } while ((int32_t)localValue_120 <= *(int32_t *)(parameter1 + 0x59c));
   }
   *(uint32_t *)(parameter1 + 0x548 + *(int32_t *)(parameter1 + 0x59c) * 4) = 0;
-  pointerValue6 = (int32_t *)DynObj_Missing();
+  pointerValue6 = (int32_t *)VirModel_Find();
   *(int32_t **)(parameter1 + 0x6c) = pointerValue6;
   if (pointerValue6 == (int32_t *)0x0) {
     return;
@@ -383,7 +383,7 @@ label_004e4bac:
     }
     localValue_120 = floatValue1 * localValue_120 * 1.1;
   }
-  WorldObject_CommitTransform(*(uint32_t *)(parameter1 + 0xf0),parameter1,&localValue_98,localValue_120);
+  DynCube_Move(*(uint32_t *)(parameter1 + 0xf0),parameter1,&localValue_98,localValue_120);
   *(float *)(parameter1 + 0xf4) = localValue_120;
   SplineCache_Remove(parameter1);
   if ((*(int32_t *)(parameter1 + 0x5b0) != *(int32_t *)(parameter1 + 0x6c)) || (parameter6 != '\0')) {
@@ -432,7 +432,7 @@ label_004e4bac:
           unsignedPointer14 = (uint32_t *)((int32_t)unsignedPointer14 + 1);
         }
         globalData_00a5e3f0 = localValue_f0;
-        SoundSys_EvaluateTrigger();
+        SplineObj_BendVerts();
         globalData_00a5e374 = *pointerValue15;
         globalData_00a5e400 = 0;
         SplineObjSegment_GrowRadius();

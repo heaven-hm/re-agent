@@ -24,11 +24,11 @@ void CarDoor_ParseArgs(uint32_t parameter1,int32_t *parameter2)
 
   integerValue1 = parameter2[2];
   unsignedPointer2 = (uint32_t *)*parameter2;
-  unsignedValue3 = Script_GetArg(parameter2[1],integerValue1);
+  unsignedValue3 = Script_GetArgInt(parameter2[1],integerValue1);
   *unsignedPointer2 = unsignedValue3;
-  floatValue4 = (long double)Profile_ValueSet(parameter2[1],integerValue1 + 1);
+  floatValue4 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 1);
   unsignedPointer2[1] = (float)(floatValue4 * (long double)0.017453292 * (long double)0.033333335);
-  floatValue4 = (long double)Profile_ValueSet(parameter2[1],integerValue1 + 2);
+  floatValue4 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 2);
   unsignedPointer2[2] = (float)(floatValue4 * (long double)0.017453292);
   return;
 }

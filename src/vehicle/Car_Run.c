@@ -27,11 +27,11 @@ void Car_Run(int32_t parameter1)
   uint64_t stackUnsignedValue_c;
   int32_t stackIntegerValue_4;
 
-  integerValue3 = Frames_GetUpdateCounter();
+  integerValue3 = Flow_GetFrames();
   if (*(int32_t *)(parameter1 + 0x924) == integerValue3) {
     return;
   }
-  unsignedValue4 = Frames_GetUpdateCounter();
+  unsignedValue4 = Flow_GetFrames();
   *(uint32_t *)(parameter1 + 0x924) = unsignedValue4;
   if (*(char *)(parameter1 + 0x2ed5) != '\0') {
     return;
@@ -110,7 +110,7 @@ label_0042e3ce:
         }
         (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue5;
         globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        unsignedValue5 = MagicObj_GetEventId();
+        unsignedValue5 = MagicObj_GetMoveEvent();
         if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]] != (CodePointer *)0x0
            ) {
           (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]])
@@ -120,15 +120,15 @@ label_0042e3ce:
         unsignedPointer6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
       }
     }
-    unsignedValue4 = Weapon_EjectShell();
+    unsignedValue4 = AIStationaryGun_GetType();
     for (integerValue3 = Task_FindChild(*(uint32_t *)(parameter1 + 0xe8),unsignedValue4); integerValue3 != 0;
         integerValue3 = Task_FindNext(integerValue3,unsignedValue4)) {
       (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(integerValue3 + 0x1c) * 4))(integerValue3);
-      unsignedValue4 = Weapon_EjectShell();
+      unsignedValue4 = AIStationaryGun_GetType();
     }
   }
   *(uint8_t *)(parameter1 + 0x2ecc) = 0;
   *(uint32_t *)(parameter1 + 0x2ed0) = 0;
-  Car_ExplosionTick(parameter1);
+  Car_UpdateExplosion(parameter1);
   return;
 }

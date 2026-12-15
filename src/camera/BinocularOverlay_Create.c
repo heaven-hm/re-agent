@@ -28,7 +28,7 @@ void BinocularOverlay_Create(int32_t parameter1)
   integerValue3 = parameter1 + 0x2b54;
   integerValue2 = 0xc;
   do {
-    Weapon_UpdateZoom(integerValue3,0x1e,0x3ca3d70a);
+    VUMeter_Init(integerValue3,0x1e,0x3ca3d70a);
     integerValue3 = integerValue3 + 0x14;
     integerValue2 = integerValue2 + -1;
   } while (integerValue2 != 0);
@@ -64,7 +64,7 @@ void BinocularOverlay_Create(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x80) = 0;
   *(uint32_t *)(parameter1 + 0x84) = 0;
   Random_Init(parameter1 + 0x138);
-  Weapon_EjectMagazine(parameter1 + 0x14c,0x18);
+  BinocularOverlay_InitGrid(parameter1 + 0x14c,0x18);
   *(uint32_t *)(parameter1 + 0x148) = 0;
   *(uint32_t *)(parameter1 + 0x144) = 0;
   unsignedPointer4 = (uint32_t *)(parameter1 + 0x2c44);

@@ -33,9 +33,9 @@ void Gun_DrawAmmoItems(int32_t parameter1,int32_t parameter2)
   unsignedValue8 = 0;
   unsignedPointer1 = *(uint32_t **)(parameter1 + 300);
   localValue_1c = 0;
-  integerValue4 = Display_GetActiveMode();
+  integerValue4 = Display_GetMode();
   integerValue4 = *(int32_t *)(integerValue4 + 4);
-  integerValue5 = Display_GetActiveMode();
+  integerValue5 = Display_GetMode();
   localValue_14 = *(int32_t *)(integerValue5 + 8);
   integerValue5 = *(int32_t *)(parameter1 + 0x144);
   integerValue7 = *(int32_t *)(parameter1 + 0x14);

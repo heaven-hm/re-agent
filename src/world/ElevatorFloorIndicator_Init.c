@@ -33,16 +33,16 @@ void ElevatorFloorIndicator_Init(void)
   uint8_t localValue_54 [84];
 
   unsignedValue1 = RigidDynCubeObj_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_ElevatorFloorIndicator_0053c364,0x248,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_ElevatorFloorIndicator_0053c364,0x248,unsignedValue1);
   globalData_0057bf84 = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,0,ElevatorFloorIndicator_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bf84) & 0xFFFFULL))),1,ElevatorFloorIndicator_Setup);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bf84) & 0xFFFFULL))),2,ElevatorFloorIndicator_Process);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bf84) & 0xFFFFULL))),1,ElevatorFloorIndicator_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bf84) & 0xFFFFULL))),2,ElevatorFloorIndicator_Delete);
   unsignedValue1 = Param_GetTableEvent(ElevatorFloorIndicator_GetParams);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bf84) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(ElevatorFloorIndicator_Update);
+  unsignedValue1 = Param_GetChangedEvent(ElevatorFloorIndicator_Changed);
   QTask_RemoveEventCallback(globalData_0057bf84,unsignedValue1);
-  unsignedValue1 = Game_GetEvent9(AIGraph_LoadParameters);
+  unsignedValue1 = Game_GetEvent9(Task_Nothing);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bf84) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = RigidDynCubeObj_GetEvent4(ElevatorFloorIndicator_Action);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057bf84) & 0xFFFFULL))),unsignedValue1);
@@ -50,18 +50,18 @@ void ElevatorFloorIndicator_Init(void)
   QTask_RemoveEventCallback(globalData_0057bf84,unsignedValue1);
   globalData_0057bf88 = ParamTable_New(7);
   unsignedValue1 = Param_ObjectPos(7,0);
-  Script_UndefinedParameterTy(globalData_0057bf88,localValue_248,localValue_158,unsignedValue1);
+  ParamTable_Add(globalData_0057bf88,localValue_248,localValue_158,unsignedValue1);
   unsignedValue1 = Param_Real32x9(7,0);
-  Script_UndefinedParameterTy(globalData_0057bf88,localValue_248,localValue_140,unsignedValue1);
+  ParamTable_Add(globalData_0057bf88,localValue_248,localValue_140,unsignedValue1);
   unsignedValue1 = Param_String16(7,0);
-  Script_UndefinedParameterTy(globalData_0057bf88,localValue_248,localValue_d8,unsignedValue1);
+  ParamTable_Add(globalData_0057bf88,localValue_248,localValue_d8,unsignedValue1);
   unsignedValue1 = Param_String16(7,0);
-  Script_UndefinedParameterTy(globalData_0057bf88,localValue_248,localValue_c8,unsignedValue1);
+  ParamTable_Add(globalData_0057bf88,localValue_248,localValue_c8,unsignedValue1);
   unsignedValue1 = Param_String16(7,0);
-  Script_UndefinedParameterTy(globalData_0057bf88,localValue_248,localValue_b8,unsignedValue1);
+  ParamTable_Add(globalData_0057bf88,localValue_248,localValue_b8,unsignedValue1);
   unsignedValue1 = Param_VarString(7,0);
-  Script_UndefinedParameterTy(globalData_0057bf88,localValue_248,localValue_a4,unsignedValue1);
+  ParamTable_Add(globalData_0057bf88,localValue_248,localValue_a4,unsignedValue1);
   unsignedValue1 = Param_VarString(7,0);
-  Script_UndefinedParameterTy(globalData_0057bf88,localValue_248,localValue_54,unsignedValue1);
+  ParamTable_Add(globalData_0057bf88,localValue_248,localValue_54,unsignedValue1);
   return;
 }

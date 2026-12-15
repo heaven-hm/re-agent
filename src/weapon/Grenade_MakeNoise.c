@@ -32,6 +32,6 @@ void Grenade_MakeNoise(int32_t parameter1,uint32_t parameter2,uint32_t parameter
   localValue_18 = 0xffffffff;
   localValue_8 = parameter1;
   localValue_4 = 0;
-  AI_EventBroadcast(&localValue_1c);
+  HumanAI_Broadcast(&localValue_1c);
   return;
 }

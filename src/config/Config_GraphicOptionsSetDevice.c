@@ -27,8 +27,8 @@ void Config_GraphicOptionsSetDevice(uint32_t *parameter1,uint32_t parameter2,uin
   char *codePointer8;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  integerValue2 = Script_GetArg(parameter3,0);
-  integerValue3 = Config_GetActiveGraphicOptions();
+  integerValue2 = Script_GetArgInt(parameter3,0);
+  integerValue3 = Config_GetGraphicOptions();
   unsignedValue4 = 0xffffffff;
   codePointer6 = &globalData_00567d18 + integerValue2 * 0x404;
   do {
@@ -52,7 +52,7 @@ void Config_GraphicOptionsSetDevice(uint32_t *parameter1,uint32_t parameter2,uin
     codePointer6 = codePointer6 + 1;
     codePointer8 = codePointer8 + 1;
   }
-  integerValue3 = Config_GetActiveGraphicOptions();
+  integerValue3 = Config_GetGraphicOptions();
   unsignedValue4 = 0xffffffff;
   codePointer6 = &globalData_00567c98 + integerValue2 * 0x404;
   do {

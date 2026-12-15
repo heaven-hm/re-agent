@@ -35,14 +35,14 @@ void AICombat_StartBurst(int32_t parameter1,char parameter2)
   floatValue10 = (long double)Random_Float(unsignedValue5);
   floatValue1 = *(float *)(parameter1 + 0x3d74);
   floatValue2 = *(float *)(parameter1 + 0x3d70);
-  characterValue4 = Locomotion_GetState(parameter1,4);
+  characterValue4 = HumanAI_InPose(parameter1,4);
   if (characterValue4 == '\0') {
-    unsignedValue5 = Table_GetAt(integerValue7 + 0x4c4,0);
+    unsignedValue5 = WeaponSlots_Get(integerValue7 + 0x4c4,0);
   }
   else {
     integerValue3 = **(int32_t **)(integerValue7 + 0x7b4);
     StationaryGun_GetMuzzle(integerValue3,parameter1 + 0x38,parameter1 + 0x78);
-    unsignedValue5 = Table_GetAt(integerValue3 + 0x20c,0);
+    unsignedValue5 = WeaponSlots_Get(integerValue3 + 0x20c,0);
   }
   integerValue6 = Weapon_GetType(unsignedValue5);
   Weapon_GetAmmo(unsignedValue5,localValue_8);
@@ -74,7 +74,7 @@ void AICombat_StartBurst(int32_t parameter1,char parameter2)
   if (*(int32_t *)(parameter1 + 0x3e54) == 0) {
     *(uint32_t *)(parameter1 + 0x3e54) = 1;
   }
-  floatValue10 = (long double)Vec3_Distance(parameter1 + 0x20,parameter1 + 0x3e88);
+  floatValue10 = (long double)Vec3d_Distance(parameter1 + 0x20,parameter1 + 0x3e88);
   if (floatValue10 < (long double)0.0) {
 label_0048bb31:
     *(uint32_t *)(integerValue7 + 0x4d4) = *(uint32_t *)(parameter1 + 0x3d68);
@@ -94,7 +94,7 @@ label_0048bb31:
   }
 label_0048bb81:
   *(uint32_t *)(parameter1 + 0x3e58) = localValue_8[0];
-  unsignedValue5 = Frames_GetUpdateCounter();
+  unsignedValue5 = Flow_GetFrames();
   *(uint32_t *)(parameter1 + 0x3e5c) = unsignedValue5;
   *(uint32_t *)(parameter1 + 0x3e60) = 0;
   *(uint8_t *)(parameter1 + 0x3e6a) = 0;

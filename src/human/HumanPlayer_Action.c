@@ -24,10 +24,10 @@ void HumanPlayer_Action(int32_t parameter1)
   long double floatValue5;
 
   floatPointer1 = (float *)(parameter1 + 0x254);
-  characterValue3 = Human_HitDamage();
+  characterValue3 = PlayerXPHit();
   if ((characterValue3 == '\0') && (*(int32_t *)(parameter1 + 0xde0) == 0)) {
     *(uint32_t *)(parameter1 + 0x2e8) = 0xd;
-    Human_GetLimbDamageRecord(floatPointer1,0xd);
+    HumanDamage_GetZone(floatPointer1,0xd);
     floatValue2 = _globalData_0056e208;
     *(uint32_t *)(parameter1 + 0xde0) = 0x2d;
     floatValue2 = floatValue2 * *(float *)(parameter1 + 0x2cc);

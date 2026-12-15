@@ -19,12 +19,12 @@ void QObj_Open(void)
 {
   uint32_t unsignedValue1;
 
-  QTask_CleanupEvents(0,4);
-  QTask_CleanupEvents(0,5);
-  QTask_CleanupEvents(0,6);
-  QTask_CleanupEvents(0,7);
+  TaskEvent_Set(0,4);
+  TaskEvent_Set(0,5);
+  TaskEvent_Set(0,6);
+  TaskEvent_Set(0,7);
   globalData_0054863a = QTask_UnableToAllocateEven(0);
   unsignedValue1 = Task_GetRootType(0,0);
-  globalData_00548638 = TaskType_Register(&globalData_0054863c,0x50,unsignedValue1);
+  globalData_00548638 = TaskType_New(&globalData_0054863c,0x50,unsignedValue1);
   return;
 }

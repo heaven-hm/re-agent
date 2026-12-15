@@ -23,9 +23,9 @@ void ControlsMenu_Activate(int32_t parameter1)
   if (*(char *)(parameter1 + 0x358) == '\0') {
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_nOffset_0053b900,stackArray_c0);
-    SymbolRegister_Int32(stackArray_80,parameter1 + 0x354);
+    Script_RegisterInt2(stackArray_80,parameter1 + 0x354);
     Game_DataSymbolLoad(stackArray_80,string_s_isReset_0053b8f4,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x35a);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x35a);
     *(uint8_t *)(parameter1 + 0x358) = 1;
   }
   return;

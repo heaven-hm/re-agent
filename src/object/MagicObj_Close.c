@@ -19,9 +19,9 @@ void MagicObj_Close(void)
 {
   TaskType_Free(globalData_00548648);
   globalData_00548648 = 0x181;
-  QTask_InitContext(globalData_0054864a);
+  TaskEvent_Free(globalData_0054864a);
   globalData_0054864a = 0xff;
-  QTask_InitContext(globalData_0054864b);
+  TaskEvent_Free(globalData_0054864b);
   globalData_0054864b = 0xff;
   return;
 }

@@ -21,7 +21,7 @@ uint32_t GraphStream_ReadDouble(int32_t parameter1,uint64_t *parameter2)
   uint64_t localValue_b;
 
   File_Flush(*(uint32_t *)(parameter1 + 4));
-  Resource_Unpack(*(uint32_t *)(parameter1 + 4),&localValue_c,9);
+  File_Read(*(uint32_t *)(parameter1 + 4),&localValue_c,9);
   *parameter2 = localValue_b;
   return 1;
 }

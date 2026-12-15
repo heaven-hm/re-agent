@@ -26,10 +26,10 @@ void ControlsMenu_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = MenuWindow_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_ControlsMenu_0053b8c0,0x364,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_ControlsMenu_0053b8c0,0x364,unsignedValue1);
   globalData_0053b874 = (uint16_t)unsignedValue1;
-  QTask_TriggerEvent(unsignedValue1,1,ControlsMenu_LoadParameters);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(ControlsMenu_Setup);
+  QTask_TriggerEvent(unsignedValue1,1,ControlsMenu_Run);
+  unsignedValue1 = Screen_GetDrawEvent(ControlsMenu_Draw);
   QTask_TriggerEvent(globalData_0053b874,unsignedValue1);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),2,ControlsMenu_Delete);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),0,ControlsMenu_Process);
@@ -37,17 +37,17 @@ void ControlsMenu_Init(void)
   QTask_RemoveEventCallback(globalData_0053b874,unsignedValue1);
   unsignedValue1 = Param_GetChangedEvent(ControlsMenu_Update);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Level_GetActivateEvent(ControlsMenu_OnEvent);
+  unsignedValue1 = Level_GetActivateEvent(ControlsMenu_Activate);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Level_GetDeactivateEvent(ControlsMenu_Action);
+  unsignedValue1 = Level_GetDeactivateEvent(ControlsMenu_Deactivate);
   QTask_TriggerEvent(globalData_0053b874,unsignedValue1);
-  unsignedValue1 = MenuWindow_GetLoadEvent(ControlsMenu_Cleanup);
+  unsignedValue1 = MenuWindow_GetLoadEvent(ControlsMenu_Load);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = MenuWindow_GetSaveEvent(ControlsMenu_InitOffsets);
+  unsignedValue1 = MenuWindow_GetSaveEvent(ControlsMenu_Save);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))),unsignedValue1);
-  Game_DefineOptions(string_ControlsMenu_ConvertFloatFromOff_0053b89c,ControlsMenu_ConvertFloatFromOffset
+  Script_RegisterFunction(string_ControlsMenu_ConvertFloatFromOff_0053b89c,ControlsMenu_ConvertFloatFromOffset
                      ,0,1);
-  Game_DefineOptions(string_ControlsMenu_ConvertOffsetFromFl_0053b878,ControlsMenu_ConvertOffsetFromFloat
+  Script_RegisterFunction(string_ControlsMenu_ConvertOffsetFromFl_0053b878,ControlsMenu_ConvertOffsetFromFloat
                      ,0,1);
   return;
 }

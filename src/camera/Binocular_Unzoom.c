@@ -20,7 +20,7 @@ void Binocular_Unzoom(int32_t parameter1)
   uint16_t unsignedValue1;
   int32_t integerValue2;
 
-  Binocular_Process(parameter1);
+  Binocular_StopSound(parameter1);
   *(uint32_t *)(parameter1 + 0x1b0) = 0;
   *(uint32_t *)(parameter1 + 0x1b8) = 1;
   unsignedValue1 = Gun_GetType();

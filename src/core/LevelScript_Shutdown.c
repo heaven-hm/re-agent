@@ -19,7 +19,7 @@ void LevelScript_Shutdown(void)
 {
   uint16_t extraOutputRegister;
 
-  QTask_InitContext(globalData_0054f6f2);
+  TaskEvent_Free(globalData_0054f6f2);
   globalData_0054f6f2 = 0xff;
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f6f0) & 0xFFFFULL))));
   QTaskList_Free(globalData_00a84564);

@@ -21,7 +21,7 @@ void SoldierRPG_AnimEnter(int32_t parameter1,int32_t parameter2)
 
   *(uint8_t *)(parameter2 + 0x696) = 0;
   if (*(int32_t *)(parameter2 + 0xd04) == -1) {
-    Human_StateAnimation(parameter2,2,0);
+    Human_PlayAnimSlot(parameter2,2,0);
     *(uint32_t *)(parameter2 + 0xd04) = 0;
     *(CodePointer **)(parameter1 + 0x14) = SoldierRPG_AnimUpdate;
     return;
@@ -29,7 +29,7 @@ void SoldierRPG_AnimEnter(int32_t parameter1,int32_t parameter2)
   integerValue1 = Anim_Exists(parameter2 + 0x68,0,*(int32_t *)(parameter2 + 0xd04));
   if (integerValue1 == 0) {
     Warning_Show(string_Animation_d_not_found_0053e628,*(uint32_t *)(parameter2 + 0xd04));
-    Human_StateAnimation(parameter2,2,0);
+    Human_PlayAnimSlot(parameter2,2,0);
     *(uint32_t *)(parameter2 + 0xd04) = 0;
     *(CodePointer **)(parameter1 + 0x14) = SoldierRPG_AnimUpdate;
     return;

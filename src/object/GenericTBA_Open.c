@@ -35,21 +35,21 @@ void GenericTBA_Open(void)
 
   _globalData_0057c1f0 = 10;
   _globalData_0057c1f4 = StatusScreen_GetActionSprites();
-  unsignedValue1 = FX_TrailUpdate(0,0);
-  unsignedValue1 = TaskType_Register(string_GenericTBA_0053c7e0,0x2a8,unsignedValue1);
+  unsignedValue1 = ExplodeObject_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_GenericTBA_0053c7e0,0x2a8,unsignedValue1);
   globalData_0053c7dc = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,0,GenericTBA_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c7dc) & 0xFFFFULL))),1,GenericTBA_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c7dc) & 0xFFFFULL))),2,GenericTBA_Setup);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c7dc) & 0xFFFFULL))),1,GenericTBA_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c7dc) & 0xFFFFULL))),2,GenericTBA_Delete);
   unsignedValue1 = Param_GetTableEvent(GenericTBA_GetParamsHandler);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c7dc) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Param_GetChangedEvent(GenericTBA_ParamsChanged);
   QTask_RemoveEventCallback(globalData_0053c7dc,unsignedValue1);
-  unsignedValue1 = Level_GetActivateEvent(GenericTBA_Process);
+  unsignedValue1 = Level_GetActivateEvent(GenericTBA_AddSymbols);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c7dc) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Level_GetDeactivateEvent(GenericTBA_Update);
+  unsignedValue1 = Level_GetDeactivateEvent(GenericTBA_RemoveSymbols);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c7dc) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Game_GetEvent2(GenericTBA_OnEvent);
+  unsignedValue1 = Game_GetEvent2(Terminal_CheckUse);
   QTask_RemoveEventCallback(globalData_0053c7dc,unsignedValue1);
   unsignedValue1 = Game_GetEvent3(EditorMagicObj_GetArgSize);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c7dc) & 0xFFFFULL))),unsignedValue1);
@@ -62,14 +62,14 @@ void GenericTBA_Open(void)
   unsignedValue1 = ExplodeObject_GetParams(5);
   globalData_0057c1fc = ParamTable_Extend(unsignedValue1);
   unsignedValue1 = Param_Bool8(7,0);
-  Script_UndefinedParameterTy(globalData_0057c1fc,localValue_2a8,localValue_70,unsignedValue1);
+  ParamTable_Add(globalData_0057c1fc,localValue_2a8,localValue_70,unsignedValue1);
   unsignedValue1 = Param_VarString(7,0);
-  Script_UndefinedParameterTy(globalData_0057c1fc,localValue_2a8,localValue_50,unsignedValue1);
+  ParamTable_Add(globalData_0057c1fc,localValue_2a8,localValue_50,unsignedValue1);
   unsignedValue1 = Param_Int16(7,0);
-  Script_UndefinedParameterTy(globalData_0057c1fc,localValue_2a8,localValue_5e,unsignedValue1);
+  ParamTable_Add(globalData_0057c1fc,localValue_2a8,localValue_5e,unsignedValue1);
   unsignedValue1 = Param_Real32(7,0);
-  Script_UndefinedParameterTy(globalData_0057c1fc,localValue_2a8,localValue_5c,unsignedValue1);
+  ParamTable_Add(globalData_0057c1fc,localValue_2a8,localValue_5c,unsignedValue1);
   unsignedValue1 = Param_DropDownCombo(7,&globalData_0057c1f0);
-  Script_UndefinedParameterTy(globalData_0057c1fc,localValue_2a8,localValue_58,unsignedValue1);
+  ParamTable_Add(globalData_0057c1fc,localValue_2a8,localValue_58,unsignedValue1);
   return;
 }

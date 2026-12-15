@@ -37,35 +37,35 @@ void Sector_Open(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = RigidDynCubeObj_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_Sector_005486c4,0x148,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_Sector_005486c4,0x148,unsignedValue1);
   igi_subpiece16((const void *)&(globalData_00548694), 0) = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,4,Sector_LoadParameters);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((uint16_t)globalData_00548694) & 0xFFFFULL))),0,Sector_Setup);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((uint16_t)globalData_00548694) & 0xFFFFULL))),2,Sector_Process);
-  unsignedValue1 = World_GetEvent0(PhysicsRigid_Invoke12);
+  QTask_RemoveEventCallback(unsignedValue1,4,Sector_Render);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((uint16_t)globalData_00548694) & 0xFFFFULL))),0,Sector_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((uint16_t)globalData_00548694) & 0xFFFFULL))),2,Sector_Delete);
+  unsignedValue1 = World_GetEvent0(Sector_WorldAdd);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((uint16_t)globalData_00548694) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = World_GetEvent1(Sector_Update);
+  unsignedValue1 = World_GetEvent1(Sector_WorldRemove);
   QTask_RemoveEventCallback((uint16_t)globalData_00548694,unsignedValue1);
-  unsignedValue1 = TaskType_Register(string_SectorObject_005486b4,0x1a0,
+  unsignedValue1 = TaskType_New(string_SectorObject_005486b4,0x1a0,
                             ((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((uint16_t)globalData_00548694) & 0xFFFFULL))),0,0);
   igi_subpiece16((const void *)&(globalData_00548694), 2) = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,4,Sector_OnEvent);
-  unsignedValue1 = CellMask_GetDrawEvent(AIGraph_LoadParameters);
+  unsignedValue1 = CellMask_GetDrawEvent(Task_Nothing);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(globalData_00548694), 2)) & 0xFFFFULL))),unsignedValue1);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(globalData_00548694), 2)) & 0xFFFFULL))),0,PhysicsRigid_Invoke6);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(globalData_00548694), 2)) & 0xFFFFULL))),0,SectorObject_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(globalData_00548694), 2)) & 0xFFFFULL))),2,SectorObject_Delete);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(globalData_00548694), 2)) & 0xFFFFULL))),10,SectorObject_Slot10);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(globalData_00548694), 2)) & 0xFFFFULL))),9,SectorObject_Slot9);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(globalData_00548694), 2)) & 0xFFFFULL))),8,SectorObject_Slot8);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(globalData_00548694), 2)) & 0xFFFFULL))),0xb,SectorObject_Slot11);
-  unsignedValue1 = QCube_GetEnclosingEvent(Sector_Cleanup);
+  unsignedValue1 = QCube_GetEnclosingEvent(SectorObject_LocateHandler);
   QTask_RemoveEventCallback(igi_subpiece16((const void *)&(globalData_00548694), 2),unsignedValue1);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(globalData_00548694), 2)) & 0xFFFFULL))),1,SectorObject_Run);
   unsignedValue1 = Mesh3D_GetEvent1(SectorObject_LoadLightmaps);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(globalData_00548694), 2)) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Mesh3D_GetEvent2(SectorObject_FreeLightmaps);
   QTask_RemoveEventCallback(igi_subpiece16((const void *)&(globalData_00548694), 2),unsignedValue1);
-  unsignedValue1 = Mesh3D_GetEvent3(PhysicsRigid_InvokeGetTypeId);
+  unsignedValue1 = Mesh3D_GetEvent3(SectorObject_MatchLightmaps);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(globalData_00548694), 2)) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = QCube_GetNearClipEvent(SectorObject_NearClip);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(globalData_00548694), 2)) & 0xFFFFULL))),unsignedValue1);
@@ -76,7 +76,7 @@ void Sector_Open(void)
   Pool_Init(&globalData_00a5e338,0x20,0x14,0);
   Pool_Init(&globalData_00a5e318,0xc,1000,0);
   unsignedValue1 = RigidDynCubeObj_GetType(0,0);
-  globalData_00548698 = TaskType_Register(string_SectorInteriorObject_0054869c,0xf0,unsignedValue1);
+  globalData_00548698 = TaskType_New(string_SectorInteriorObject_0054869c,0xf0,unsignedValue1);
   unsignedValue1 = World_GetEvent0(SectorInteriorObject_WorldAdd);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548698) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = World_GetEvent1(SectorInteriorObject_WorldRemove);

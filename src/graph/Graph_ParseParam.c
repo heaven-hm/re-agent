@@ -24,15 +24,15 @@ void Graph_ParseParam(int32_t parameter1,int32_t *parameter2)
   integerValue1 = *parameter2;
   *(uint8_t *)(parameter1 + 0x68) = 0;
   *(uint8_t *)(parameter1 + 0x69) = 0;
-  Script_GetArg(parameter2[1],integerValue1);
-  unsignedValue2 = Script_GetArg(parameter2[1],integerValue1 + 1);
+  Script_GetArgInt(parameter2[1],integerValue1);
+  unsignedValue2 = Script_GetArgInt(parameter2[1],integerValue1 + 1);
   *(uint32_t *)(parameter1 + 0x58) = unsignedValue2;
-  Script_GetArg(parameter2[1],integerValue1 + 2);
+  Script_GetArgInt(parameter2[1],integerValue1 + 2);
   *(uint32_t *)(parameter1 + 0x5c) = 0;
   *(uint32_t *)(parameter1 + 0x60) = 0;
   unsignedValue2 = Task_GetId(parameter1);
   Game_DataSymbolLoad(stackArray_400,string_MISSION_graphs_graph_d_dat_0054e4b0,unsignedValue2);
-  Graph_Open(parameter1,stackArray_400);
+  GraphOpen(parameter1,stackArray_400);
   *parameter2 = integerValue1 + 3;
   return;
 }

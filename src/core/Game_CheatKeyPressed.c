@@ -22,9 +22,9 @@ uint32_t Game_CheatKeyPressed(int32_t parameter1)
   if (((((*(uint8_t *)((int32_t)&globalData_00c28c62 + parameter1) & 0x80) != 0) &&
        ((*(uint8_t *)((int32_t)&globalData_00c28d62 + parameter1) & 0x80) == 0)) && ((globalData_00c28c7f & 0x80) != 0)) &&
      ((globalData_00c28c8c & 0x80) != 0)) {
-    integerValue1 = Config_GetActivePlayerProfileRecord();
+    integerValue1 = Profile_GetActive();
     if (integerValue1 != 0) {
-      integerValue1 = Config_GetActivePlayerProfileRecord();
+      integerValue1 = Profile_GetActive();
       if ((0xd < *(int32_t *)(integerValue1 + 0x560)) && (globalData_0057b194 != 0)) {
         return 1;
       }

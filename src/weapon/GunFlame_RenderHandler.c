@@ -40,11 +40,11 @@ void GunFlame_RenderHandler(int32_t parameter1,int32_t parameter2)
       aiStack_18[0] = 0;
       aiStack_18[1] = 4;
       aiStack_18[2] = 7;
-      Mat33_PostRotateY(parameter1 + 0x70,parameter1 + 0x70,(float)aiStack_18[integerValue3] * 0.017453292);
+      Matrix_RotateY(parameter1 + 0x70,parameter1 + 0x70,(float)aiStack_18[integerValue3] * 0.017453292);
       aiStack_18[3] = parameter2;
       stackIntegerValue_8 = parameter2 + 0x18;
       stackIntegerValue_4 = parameter1;
-      unsignedValue4 = MagicObj_GetEventId();
+      unsignedValue4 = MagicObj_GetMoveEvent();
       if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)] !=
           (CodePointer *)0x0) {
         (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])

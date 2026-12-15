@@ -39,14 +39,14 @@ void Human_DamageApply(float parameter1,uint32_t *parameter2)
   if (*(char *)((int32_t)parameter1 + 0xcf6) == '\0') {
     return;
   }
-  pointerValue10 = (int32_t *)Config_GetActivePlayerProfileRecord();
+  pointerValue10 = (int32_t *)Profile_GetActive();
   if (pointerValue10 == (int32_t *)0x0) {
     Warning_Show(string_No_active_playerprofile_found_00538484);
     return;
   }
-  integerValue11 = Human_ResolveHitZone(parameter1,parameter2);
+  integerValue11 = Human_GetHitZone(parameter1,parameter2);
   *(int32_t *)((int32_t)parameter1 + 0x2e8) = integerValue11;
-  Human_GetLimbDamageRecord(floatPointer1,integerValue11);
+  HumanDamage_GetZone(floatPointer1,integerValue11);
   parameter1 = *(float *)((int32_t)parameter1 + 0x264 + integerValue11 * 8) * (float)parameter2[1];
   integerValue2 = *pointerValue10;
   if (integerValue2 == 0) {
@@ -60,13 +60,13 @@ void Human_DamageApply(float parameter1,uint32_t *parameter2)
       Warning_Show(string_Difficulty_level_not_defined_d_005390cc,integerValue2);
     }
   }
-  characterValue9 = Human_HitDamage();
+  characterValue9 = PlayerXPHit();
   if (characterValue9 == '\0') {
     *(float *)(integerValue8 + 0x260 + integerValue11 * 8) = parameter1 + *(float *)(integerValue8 + 0x260 + integerValue11 * 8);
     *floatPointer1 = parameter1 + *floatPointer1;
   }
   if ((((*(float *)(integerValue8 + 600) <= *floatPointer1) && (*(int32_t *)(integerValue8 + 0xde8) == 0)) && (parameter2[5] != 0)
-      ) && (characterValue9 = TaskType_IsDerivedFrom
+      ) && (characterValue9 = TaskType_IsA
                               (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(parameter2[5] + 0x1c)) & 0xFFFFULL))),
                                ((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548638) & 0xFFFFULL)))), characterValue9 != '\0')) {
     unsignedValue12 = TaskRef_Add(parameter2[5]);

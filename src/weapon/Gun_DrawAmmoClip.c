@@ -36,9 +36,9 @@ void Gun_DrawAmmoClip(int32_t parameter1,int32_t parameter2)
   unsignedPointer1 = *(uint32_t **)(parameter1 + 300);
   localValue_24 = 0;
   parameter1 = 0;
-  integerValue3 = Display_GetActiveMode();
+  integerValue3 = Display_GetMode();
   localValue_18 = *(int32_t *)(integerValue3 + 4);
-  integerValue3 = Display_GetActiveMode();
+  integerValue3 = Display_GetMode();
   localValue_14 = *(float *)(integerValue3 + 8);
   integerValue3 = *(int32_t *)(integerValue6 + 0x144);
   integerValue5 = *(int32_t *)(integerValue6 + 0x14);

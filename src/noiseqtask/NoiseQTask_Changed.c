@@ -42,7 +42,7 @@ void NoiseQTask_Changed(int32_t parameter1,char *parameter2)
       unsignedPointer3 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
     } while (unsignedPointer3 != (uint32_t *)0x0);
   }
-  Script_Isexists(parameter1 + 0xd8,parameter1);
+  VarString_Bind(parameter1 + 0xd8,parameter1);
   if (*(double *)(parameter1 + 0xb0) < *(double *)(parameter1 + 0xa8)) {
     *(uint32_t *)(parameter1 + 0xb0) = *(uint32_t *)(parameter1 + 0xa8);
     *(uint32_t *)(parameter1 + 0xb4) = *(uint32_t *)(parameter1 + 0xac);

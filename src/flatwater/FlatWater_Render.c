@@ -376,7 +376,7 @@ void FlatWater_Render (float *parameter1,float parameter2,float parameter3,float
         integerValue17 = 0;
         if (0 < localValue_8) {
           do {
-            Vec3_ProjectRayPlane();
+            Vec3_RayPlane();
             inputRegister = inputRegister - 0.0;
             inputRegister = inputRegister - 0.0;
             inputRegister = inputRegister - -floatValue1;

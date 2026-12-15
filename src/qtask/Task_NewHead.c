@@ -19,7 +19,7 @@ int32_t Task_NewHead(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
 {
   int32_t integerValue1;
 
-  integerValue1 = QTask_LinkEventHandler(parameter1,parameter2);
+  integerValue1 = Task_Alloc(parameter1,parameter2);
   if (parameter1 != 0) {
     List_AddHead(parameter1 + 8,integerValue1);
   }

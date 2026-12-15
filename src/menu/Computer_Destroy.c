@@ -31,7 +31,7 @@ void Computer_Destroy(int32_t parameter1)
     QTask_FindType(*(int32_t *)(parameter1 + 0x130));
   }
   integerValue1 = Game_Get();
-  unsignedValue2 = GameScreen_Process(*(uint32_t *)(integerValue1 + 0x44));
+  unsignedValue2 = GameScreen_GetView(*(uint32_t *)(integerValue1 + 0x44));
   Viewport_SetDrawWorld(unsignedValue2,1);
   Viewport_SetList(unsignedValue2,0xffffffff,1);
   Viewport_SetList(unsignedValue2,0,1);

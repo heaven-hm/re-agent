@@ -21,9 +21,9 @@ void FreeCamera_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_FreeCamera_0054f7d4,0x90,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_FreeCamera_0054f7d4,0x90,unsignedValue1);
   globalData_0054f7d0 = (uint16_t)unsignedValue1;
-  QTask_TriggerEvent(unsignedValue1,1,FreeCamera_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f7d0) & 0xFFFFULL))),2,AIGraph_LoadParameters);
+  QTask_TriggerEvent(unsignedValue1,1,FreeCamera_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f7d0) & 0xFFFFULL))),2,Task_Nothing);
   return;
 }

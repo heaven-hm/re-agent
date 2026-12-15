@@ -28,7 +28,7 @@ int32_t NodeCriteria_Register(uint32_t parameter1)
       (&globalData_00a800f8)[integerValue2 * 8] = 1;
       integerValue3 = 1 << ((uint8_t)integerValue2 & 0x1f);
       (&globalData_00a800fc)[integerValue2 * 2] = parameter1;
-      TaskType_Set(parameter1,integerValue3);
+      Script_RegisterConstant(parameter1,integerValue3);
       return integerValue3;
     }
     codePointer1 = codePointer1 + 8;

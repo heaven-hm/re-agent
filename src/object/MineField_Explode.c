@@ -28,10 +28,10 @@ void MineField_Explode(int32_t parameter1)
     localValue_8 = 0;
     (**(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c) * 4))(integerValue1,localValue_58);
     if (*(char *)(parameter1 + 200) != '\0') {
-      WeaponType_CycleWeapon(integerValue1,localValue_58);
+      Game_DropToGround(integerValue1,localValue_58);
     }
     stackUnsignedValue_60 = (uint32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x94) * 30.0);
-    FX_SmokeEmit(localValue_58,1,stackUnsignedValue_60,*(uint32_t *)(parameter1 + 0x90),
+    Explosion_Spawn(localValue_58,1,stackUnsignedValue_60,*(uint32_t *)(parameter1 + 0x90),
                  *(float *)(parameter1 + 0x88) * 4096.0,*(float *)(parameter1 + 0x8c) * 4096.0,0x45c00000,
                  *(uint32_t *)(parameter1 + 0x98),*(uint32_t *)(parameter1 + 0x9c),0,
                  string_1009_01_1_0053bc88,parameter1 + 0xa0,0xffffffff,0,0x47c80000,0);

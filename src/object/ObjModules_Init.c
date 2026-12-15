@@ -17,8 +17,8 @@
 
 void ObjModules_Init(void)
 {
-  QObj_Init();
-  Qtask_Initialize();
+  QObj_Open();
+  Camera_Open();
   DynCubeObj_Init();
   BoneObj_Init();
   Light_Open();

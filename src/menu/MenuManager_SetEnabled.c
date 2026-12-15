@@ -21,7 +21,7 @@ void MenuManager_SetEnabled(uint32_t *parameter1,int32_t parameter2,uint32_t par
   uint8_t **unsignedPointerPointer2;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  integerValue1 = Script_GetArg(parameter3,0);
+  integerValue1 = Script_GetArgInt(parameter3,0);
   if (integerValue1 == 1) {
     *(uint32_t *)(parameter2 + 0x28) = 0x11;
   }

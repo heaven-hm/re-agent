@@ -22,7 +22,7 @@ void AIFunction_SetSecondaryViewGamma(uint32_t *parameter1,uint32_t parameter2,u
   long double floatValue3;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  floatValue3 = (long double)Profile_ValueSet(parameter3,0);
+  floatValue3 = (long double)Script_GetArgReal(parameter3,0);
   *(double *)(globalData_005bda58 + 200) = (double)(floatValue3 * (long double)0.017453292);
   stackArrayOfPointers_18[0] = (uint8_t *)0x1;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;

@@ -22,11 +22,11 @@ void ParamQuat32_Parse(uint32_t parameter1,int32_t *parameter2)
   long double floatValue3;
   long double floatValue4;
 
-  Script_TooFewParametersInLi(parameter2,3);
+  ParamCursor_Need(parameter2,3);
   integerValue1 = *parameter2;
-  floatValue2 = (long double)Profile_ValueSet(parameter2[1],integerValue1);
-  floatValue3 = (long double)Profile_ValueSet(parameter2[1],integerValue1 + 1);
-  floatValue4 = (long double)Profile_ValueSet(parameter2[1],integerValue1 + 2);
+  floatValue2 = (long double)Script_GetArgReal(parameter2[1],integerValue1);
+  floatValue3 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 1);
+  floatValue4 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 2);
   Quat_SetEuler(parameter1,(float)floatValue2,(float)floatValue3,(float)floatValue4);
   *parameter2 = *parameter2 + 3;
   return;

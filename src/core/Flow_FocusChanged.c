@@ -18,9 +18,9 @@
 void Flow_FocusChanged(int32_t parameter1)
 {
   if (parameter1 == 0) {
-    Game_TimingBegin();
+    Flow_PauseBegin();
     return;
   }
-  Game_TimingEnd();
+  Flow_PauseEnd();
   return;
 }

@@ -41,7 +41,7 @@ char * MenuManager_GetString(int32_t parameter1,uint32_t parameter2)
       return codePointer4 + 0x40;
     }
   }
-  Qhash_Init(1);
+  Mem_PushMode(1);
   codePointer5 = (char *)Mem_Alloc(0x88,4);
   Game_DataSymbolLoad(codePointer5 + 0x40,string_RM_s_00539ac8,parameter2);
   unsignedValue6 = 0xffffffff;
@@ -67,7 +67,7 @@ char * MenuManager_GetString(int32_t parameter1,uint32_t parameter2)
     codePointer4 = codePointer4 + 1;
     codePointer8 = codePointer8 + 1;
   }
-  Qhash_Reset();
+  Mem_PopMode();
   *(uint32_t *)(codePointer5 + 0x84) = *(uint32_t *)(parameter1 + 0x260);
   *(char **)(parameter1 + 0x260) = codePointer5;
   return codePointer5 + 0x40;

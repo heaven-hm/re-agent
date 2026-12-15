@@ -47,7 +47,7 @@ void HumanPlayer_Use34Enter(int32_t parameter1,int32_t parameter2)
   Human_SetYaw(integerValue1,parameter2);
   HumanPlayer_SetWeaponAnim(integerValue1,0);
   Human_PlayAnim(integerValue1,0xbd,0,0);
-  Human_ViewCam(integerValue1,3);
+  HumanViewCam(integerValue1,3);
   HumanView_ClearAngles(*(uint32_t *)(integerValue1 + 0x4ec));
   HumanView_LockPitch(*(uint32_t *)(integerValue1 + 0x4ec));
   Human_FreezeView(integerValue1);

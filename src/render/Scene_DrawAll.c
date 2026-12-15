@@ -50,6 +50,6 @@ void Scene_DrawAll(void)
   _globalData_00684108 = &globalData_00684100;
   _globalData_00684104 = 0;
   TransContext_Invalidate();
-  AnimSound_LoadParameters();
+  Debug_Log();
   return;
 }

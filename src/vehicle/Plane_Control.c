@@ -69,9 +69,9 @@ void Plane_Control(float parameter1,int32_t *parameter2)
     else {
       floatValue7 = *(float *)((int32_t)parameter1 + 0x98);
     }
-    floatValue11 = (long double)Render_ComputeNormals(*(uint32_t *)((int32_t)parameter1 + 0x6c));
+    floatValue11 = (long double)VirModel_GetRadius(*(uint32_t *)((int32_t)parameter1 + 0x6c));
     unsignedValue4 = Game_GetWorld(parameter1,(int32_t)parameter1 + 0x168,(float)(floatValue11 * (long double)floatValue7));
-    WorldObject_CommitTransform(unsignedValue4);
+    DynCube_Move(unsignedValue4);
     unsignedValue4 = *(uint32_t *)((int32_t)parameter1 + 0x1b4);
     unsignedPointer8 = (uint32_t *)((int32_t)parameter1 + 0x18c);
     unsignedPointer10 = (uint32_t *)((int32_t)parameter1 + 0x70);
@@ -90,7 +90,7 @@ void Plane_Control(float parameter1,int32_t *parameter2)
     *(uint32_t *)((int32_t)parameter1 + 0x72c) = 0;
     *(uint32_t *)((int32_t)parameter1 + 0x73c) = 0;
     Vehicle_DeleteParts(parameter1);
-    CarGun_ConstructPath(parameter1);
+    Vehicle_NewParts(parameter1);
     Plane_ResetControls(parameter1);
     if (((*(float *)((int32_t)parameter1 + 0x180) == 0.0) && (*(float *)((int32_t)parameter1 + 0x184) == 0.0)) &&
        (*(float *)((int32_t)parameter1 + 0x188) == 0.0)) {
@@ -126,7 +126,7 @@ void Plane_Control(float parameter1,int32_t *parameter2)
           }
           (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue5;
           globalData_00afa7e0 = globalData_00afa7e0 + 1;
-          unsignedValue5 = MagicObj_GetEventId();
+          unsignedValue5 = MagicObj_GetMoveEvent();
           if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer9[7]] !=
               (CodePointer *)0x0) {
             (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer9[7]])
@@ -140,7 +140,7 @@ void Plane_Control(float parameter1,int32_t *parameter2)
   }
   if (0 < *parameter2) {
     Plane_Fly(parameter1);
-    VehicleChild_Dispatch(parameter1);
+    Vehicle_RunParts(parameter1);
   }
   return;
 }

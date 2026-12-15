@@ -20,16 +20,16 @@ void Human_ParamChangedHandler(int32_t parameter1)
   int32_t integerValue1;
   uint32_t unsignedValue2;
 
-  integerValue1 = DynObj_Missing(parameter1 + 0x100);
+  integerValue1 = VirModel_Find(parameter1 + 0x100);
   if (integerValue1 != 0) {
-    Render_VirmodelIsNull(parameter1,integerValue1);
+    BoneDynCubeObj_SetModel(parameter1,integerValue1);
     BoneObj_Update(parameter1 + 0x78,parameter1 + 0x68);
   }
   unsignedValue2 = Game_GetWorld(parameter1,parameter1 + 0xe0,*(uint32_t *)(parameter1 + 0xa0));
-  WorldObject_CommitTransform(unsignedValue2);
+  DynCube_Move(unsignedValue2);
   unsignedValue2 = *(uint32_t *)(parameter1 + 0xf8);
   *(uint32_t *)(parameter1 + 0x50c) = unsignedValue2;
   *(uint32_t *)(parameter1 + 0x508) = unsignedValue2;
-  Mat33_RotateZ(parameter1 + 0x78,unsignedValue2);
+  Matrix_SetRotZ(parameter1 + 0x78,unsignedValue2);
   return;
 }

@@ -19,7 +19,7 @@ void MenuUI_InvokeGetUpdateCounter(uint32_t parameter1)
 {
   uint32_t unsignedValue1;
 
-  Frames_GetUpdateCounter();
+  Flow_GetFrames();
   unsignedValue1 = MenuWindow_GetType();
   (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue1 & 0xffff) * 4))(parameter1);
   return;

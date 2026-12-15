@@ -31,7 +31,7 @@ void HumanAI_FindWeapons(int32_t parameter1)
   if (*pointerValue3 != 0) {
     while (pointerValue3 != (int32_t *)0x0) {
       unsignedValue5 = Gun_GetType();
-      characterValue4 = TaskType_IsDerivedFrom((int16_t)pointerValue3[7],unsignedValue5);
+      characterValue4 = TaskType_IsA((int16_t)pointerValue3[7],unsignedValue5);
       if (characterValue4 != '\0') {
         unsignedPointer6 = (uint32_t *)Weapon_GetType(pointerValue3);
         if (unsignedPointer6 == (uint32_t *)0x0) {

@@ -17,7 +17,7 @@
 
 void AIGraph_Create(int32_t parameter1,uint32_t parameter2)
 {
-  Graph_LoadParameters(parameter1,parameter2);
+  Graph_Create(parameter1,parameter2);
   *(uint32_t *)(parameter1 + 0x80) = 0;
   *(uint32_t *)(parameter1 + 0xa0) = 0;
   *(uint32_t *)(parameter1 + 0x84) = 0x3ff00000;

@@ -37,10 +37,10 @@ void BoneObj_Create(int32_t *parameter1,int32_t parameter2)
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  characterValue2 = QHash_ValueGet();
+  characterValue2 = Mem_GetMode();
   integerValue3 = *pointerValue1;
   if (characterValue2 == '\0') {
-    QHash_ValueSet();
+    Mem_SetDefaultMode();
   }
   integerValue3 = Mem_Alloc(integerValue3 * 0x84,4);
   parameter1[2] = integerValue3;

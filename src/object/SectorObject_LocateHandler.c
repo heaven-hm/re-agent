@@ -90,7 +90,7 @@ void SectorObject_LocateHandler(int32_t *parameter1,uint32_t *parameter2)
     else {
       floatValue1 = (float)parameter1[0x26];
     }
-    floatValue17 = (long double)Render_ComputeNormals(parameter1[0x1b]);
+    floatValue17 = (long double)VirModel_GetRadius(parameter1[0x1b]);
     aiStack_70[0] = 0;
     stackIntegerValue_18 = 0;
     piStack_a4 = aiStack_70;

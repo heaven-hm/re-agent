@@ -30,7 +30,7 @@ void ParamVarString_Parse(int32_t *parameter1,int32_t *parameter2)
     Mem_Free(*parameter1);
     *parameter1 = 0;
   }
-  Script_TooFewParametersInLi(parameter2,1);
+  ParamCursor_Need(parameter2,1);
   Script_GetArgString(parameter2[1],*parameter2,acStack_400,0x400);
   integerValue3 = -1;
   codePointer2 = acStack_400;

@@ -23,12 +23,12 @@ void AIAction_Patrol(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter
   uint8_t *stackArrayOfPointers_18 [6];
 
   integerValue1 = HumanAI_AllocParam(globalData_005bda58);
-  unsignedValue2 = Script_GetArg(parameter3,0);
+  unsignedValue2 = Script_GetArgInt(parameter3,0);
   *(uint32_t *)(integerValue1 + 8) = unsignedValue2;
-  unsignedValue2 = Script_GetArg(parameter3,1);
+  unsignedValue2 = Script_GetArgInt(parameter3,1);
   *(uint32_t *)(integerValue1 + 0xc) = unsignedValue2;
-  unsignedValue2 = Script_GetArg(parameter3,2);
-  AI_SelectTarget(AI_PatrolDelayStandAction,integerValue1,unsignedValue2);
+  unsignedValue2 = Script_GetArgInt(parameter3,2);
+  HumanAI_PushAction(AIPatrol_Start,integerValue1,unsignedValue2);
   stackArrayOfPointers_18[0] = (uint8_t *)0x3;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;
   stackArrayOfPointers_18[3] = (uint8_t *)0x40080000;

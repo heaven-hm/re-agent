@@ -18,6 +18,6 @@
 void HumanPlayer_WeaponDisabledEnter(int32_t parameter1,uint32_t parameter2)
 {
   HumanPlayer_SetWeaponAnim(parameter2,0);
-  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_Invoke9;
+  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_WeaponDisabledRun;
   return;
 }

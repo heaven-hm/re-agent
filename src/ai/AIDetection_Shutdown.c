@@ -17,9 +17,9 @@
 
 void AIDetection_Shutdown(void)
 {
-  QTask_InitContext(globalData_0054127c);
-  QTask_InitContext(globalData_0054127d);
-  QTask_InitContext(globalData_0054127e);
+  TaskEvent_Free(globalData_0054127c);
+  TaskEvent_Free(globalData_0054127d);
+  TaskEvent_Free(globalData_0054127e);
   QTaskList_Free(globalData_005c8ac0);
   return;
 }

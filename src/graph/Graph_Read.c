@@ -44,7 +44,7 @@ void Graph_Read(int32_t parameter1,uint32_t parameter2)
     Mem_Free(*(int32_t *)(parameter1 + 0x6c));
     *(uint32_t *)(parameter1 + 0x6c) = 0;
   }
-  integerValue2 = Script_UndefinedGraphnodeda(parameter1,4);
+  integerValue2 = Graph_GetNodeSize(parameter1,4);
   unsignedValue3 = Mem_Alloc(integerValue2 * *pointerValue1);
   *(uint32_t *)(parameter1 + 0x6c) = unsignedValue3;
   Graph_ClearNodes(parameter1,*pointerValue1);
@@ -74,7 +74,7 @@ void Graph_Read(int32_t parameter1,uint32_t parameter2)
         stackUnsignedValue_108 = Terrain_GetMaterial(globalData_00a44344,localValue_25c);
       }
       GraphStream_ReadString(parameter2,stackArray_20c,0x100);
-      integerValue5 = Script_GraphnodeIdAlreadyUs
+      integerValue5 = Graph_AddNode
                         (parameter1,localValue_240[0],stackArray_238,stackUnsignedValue_220,stackArray_21c[0],stackUnsignedValue_108,
                          stackArray_20c,0);
       if (integerValue5 != 0) {

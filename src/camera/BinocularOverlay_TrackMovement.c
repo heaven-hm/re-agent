@@ -58,7 +58,7 @@ void BinocularOverlay_TrackMovement(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x134) = 0;
   *(uint32_t *)(parameter1 + 0x130) = 0;
   unsignedValue2 = Human_GetType();
-  characterValue1 = TaskType_IsDerivedFrom(*(uint16_t *)(parameter1 + 0x1c),unsignedValue2);
+  characterValue1 = TaskType_IsA(*(uint16_t *)(parameter1 + 0x1c),unsignedValue2);
   integerValue8 = parameter1;
   while( true ) {
     if (characterValue1 != '\0') {
@@ -99,7 +99,7 @@ void BinocularOverlay_TrackMovement(int32_t parameter1)
             localValue_4c = localValue_58;
             localValue_48 = localValue_54;
             localValue_44 = localValue_50;
-            integerValue6 = Render_DrawBoneMesh(&localValue_4c,floatValue4,0);
+            integerValue6 = Mesh3D_Exclude(&localValue_4c,floatValue4,0);
             if (integerValue6 == 0) {
               localValue_80 = 0.0;
               *(int32_t *)(parameter1 + 0x130) = *(int32_t *)(parameter1 + 0x130) + 1;
@@ -109,7 +109,7 @@ void BinocularOverlay_TrackMovement(int32_t parameter1)
               unsignedValue2 = AIDetection_GetEvent0(localValue_40,0xffffffff,0xffffffff,&localValue_80);
               unsignedValue2 = Game_GetWorld(&globalData_00bcab08,localValue_18,unsignedValue2);
               Coll_LineOfSight(unsignedValue2);
-              Weapon_UpdateMuzzleFlash(&globalData_00bcaae0,&localValue_64,&localValue_7c,&localValue_30);
+              View_Project(&globalData_00bcaae0,&localValue_64,&localValue_7c,&localValue_30);
               if (0.0 < localValue_7c) {
                 BinocularOverlay_AddTarget
                           (parameter1,integerValue7,localValue_7c,floatValue4,&localValue_64,localValue_80 == 0.0,
@@ -125,7 +125,7 @@ void BinocularOverlay_TrackMovement(int32_t parameter1)
       pointerValue3 = (int32_t *)(parameter1 + 0x2c50);
       integerValue8 = 10;
       do {
-        integerValue7 = Timer_Now();
+        integerValue7 = Timer_GetMs();
         if (pointerValue3[1] == 0) {
           if (3000 < integerValue7 - pointerValue3[4]) {
             pointerValue3[-3] = 0;
@@ -163,7 +163,7 @@ void BinocularOverlay_TrackMovement(int32_t parameter1)
           localValue_68 = (float)(int32_t)localValue_80 * 0.004 * 1.5707964;
           localValue_6c = (1.0 - (float)(int32_t)localValue_80 * 0.004) * 10.0 + 1.0;
           localValue_70 = localValue_74;
-          Weapon_UpdateBarrel(&globalData_00bcaae0,&localValue_7c,&localValue_74,pointerValue3[3]);
+          View_ScaleSize(&globalData_00bcaae0,&localValue_7c,&localValue_74,pointerValue3[3]);
           QVertex_DrawPolyline
                     (&globalData_005340b0,5,pointerValue3[6],pointerValue3[7],0x3f800000,localValue_64,localValue_60,localValue_5c,
                      0x3f000000,localValue_68,localValue_7c * localValue_6c,localValue_78 * localValue_6c,0,0);
@@ -176,7 +176,7 @@ void BinocularOverlay_TrackMovement(int32_t parameter1)
     integerValue8 = *(int32_t *)(integerValue8 + 0x14);
     if (integerValue8 == 0) break;
     unsignedValue2 = Human_GetType();
-    characterValue1 = TaskType_IsDerivedFrom(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(integerValue8 + 0x1c)) & 0xFFFFULL))),unsignedValue2);
+    characterValue1 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(integerValue8 + 0x1c)) & 0xFFFFULL))),unsignedValue2);
   }
   return;
 }

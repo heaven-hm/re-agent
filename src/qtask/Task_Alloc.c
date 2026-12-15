@@ -27,9 +27,9 @@ uint32_t * Task_Alloc(uint32_t parameter1,uint16_t parameter2)
   if (((&globalData_00af5f04)[integerValue4] == '\0') ||
      (integerValue1 = *(int32_t *)(&globalData_00af5ef4 + integerValue4), *(int32_t *)(&globalData_00af5ef8 + integerValue4) <= integerValue1)) {
     unsignedValue2 = 0;
-    Qhash_Init(1);
+    Mem_PushMode(1);
     unsignedPointer3 = (uint32_t *)Mem_Alloc(*(uint32_t *)(&globalData_00af5ee4 + integerValue4),4);
-    Qhash_Reset();
+    Mem_PopMode();
   }
   else {
     unsignedValue2 = 1;

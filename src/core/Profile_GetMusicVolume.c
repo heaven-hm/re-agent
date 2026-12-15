@@ -19,6 +19,6 @@ long double Profile_GetMusicVolume(void)
 {
   int32_t integerValue1;
 
-  integerValue1 = Config_GetActivePlayerProfileRecord();
+  integerValue1 = Profile_GetActive();
   return (long double)*(float *)(integerValue1 + 0x228);
 }

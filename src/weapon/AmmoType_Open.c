@@ -22,15 +22,15 @@ void AmmoType_Open(uint32_t *parameter1)
 
   if (*(char *)(parameter1 + 2) != '\0') {
     Game_DataSymbolLoad(stackArray_100,string_s_s_005391e4,*parameter1,string_ammo_qsc_005408c4);
-    integerValue1 = Qvm_Load(stackArray_100);
+    integerValue1 = Script_Load(stackArray_100);
     if (integerValue1 == 0) {
       Error_Show(string_AmmoType_Open_Couldn_t_load_s_00540898,string_ammo_qsc_005408c4);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    Qvm_Execute(integerValue1);
-    Qvm_Cleanup(integerValue1);
+    Script_Run(integerValue1);
+    Script_Free(integerValue1);
   }
   return;
 }

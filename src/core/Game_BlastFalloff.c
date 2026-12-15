@@ -28,7 +28,7 @@ long double Game_BlastFalloff(int32_t parameter1,uint32_t parameter2,double *par
   localValue_18 = *doublePointer2 - *parameter3;
   localValue_10 = doublePointer2[1] - parameter3[1];
   localValue_8 = doublePointer2[2] - parameter3[2];
-  floatValue3 = (long double)Vec3_Length(&localValue_18);
+  floatValue3 = (long double)Vec3d_Length(&localValue_18);
   floatValue3 = (floatValue3 - (long double)parameter4) - (long double)*(float *)(parameter1 + 0xc);
   floatValue1 = (float)floatValue3;
   if (floatValue3 < (long double)0.0) {

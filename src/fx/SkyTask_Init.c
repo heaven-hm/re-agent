@@ -26,19 +26,19 @@ void SkyTask_Init(void)
   uint8_t localValue_8 [8];
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_SkyTask_0054f6e8,0x78,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_SkyTask_0054f6e8,0x78,unsignedValue1);
   globalData_0054f6e4 = (uint16_t)unsignedValue1;
   QTask_RemoveEventCallback(unsignedValue1,4,SkyTask_Render);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))),0,LevelScript_Execute);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))),0,SkyTask_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))),2,Lensflare_Delete);
-  unsignedValue1 = Param_GetChangedEvent(AIGraph_LoadParameters);
+  unsignedValue1 = Param_GetChangedEvent(Task_Nothing);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f6e4) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetTableEvent(LevelScript_Create);
+  unsignedValue1 = Param_GetTableEvent(SkyTask_GetParams);
   QTask_RemoveEventCallback(globalData_0054f6e4,unsignedValue1);
   globalData_00a84558 = ParamTable_New(2);
   unsignedValue1 = Param_Real32(7,0);
-  Script_UndefinedParameterTy(globalData_00a84558,localValue_78,localValue_8,unsignedValue1);
+  ParamTable_Add(globalData_00a84558,localValue_78,localValue_8,unsignedValue1);
   unsignedValue1 = Param_Angle(7,0);
-  Script_UndefinedParameterTy(globalData_00a84558,localValue_78,localValue_c,unsignedValue1);
+  ParamTable_Add(globalData_00a84558,localValue_78,localValue_c,unsignedValue1);
   return;
 }

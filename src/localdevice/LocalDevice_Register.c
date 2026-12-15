@@ -17,6 +17,6 @@
 
 void LocalDevice_Register(void)
 {
-  Device_Register(string_LOCAL_0053f30c,AnimSpline_Invoke3);
+  Device_Register(string_LOCAL_0053f30c,LocalDevice_Init);
   return;
 }

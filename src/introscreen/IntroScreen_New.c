@@ -46,6 +46,6 @@ void IntroScreen_New(uint32_t parameter1,int32_t parameter2,uint8_t parameter3)
     localValue_c = 1;
   }
   localValue_4 = parameter3;
-  Object_Create(parameter1,((uint32_t)(((uint64_t)(unsignedValue2) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),&localValue_c);
+  Task_New(parameter1,((uint32_t)(((uint64_t)(unsignedValue2) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),&localValue_c);
   return;
 }

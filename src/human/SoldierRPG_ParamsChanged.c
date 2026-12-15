@@ -45,7 +45,7 @@ void SoldierRPG_ParamsChanged(int32_t parameter1,uint32_t parameter2)
       Human_PlayAnim(parameter1,2,0,0);
     }
     else {
-      Bones_PlayAnimation(parameter1 + 0x68,0,*(uint32_t *)(parameter1 + 0xcfc),0,0);
+      Anim_Play(parameter1 + 0x68,0,*(uint32_t *)(parameter1 + 0xcfc),0,0);
     }
   }
   if (*(char *)(parameter1 + 0xd01) == '\0') {

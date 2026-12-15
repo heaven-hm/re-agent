@@ -28,21 +28,21 @@ void MenuLoader_Init(void)
   uint8_t localValue_3 [3];
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_MenuLoader_00539ae0,0x124,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_MenuLoader_00539ae0,0x124,unsignedValue1);
   globalData_00539adc = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,MenuUI_Invoke6);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))),2,AIGraph_LoadParameters);
+  QTask_RemoveEventCallback(unsignedValue1,0,MenuLoader_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))),2,Task_Nothing);
   unsignedValue1 = Param_GetTableEvent(MenuLoader_GetParams);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Param_GetChangedEvent(MenuLoader_Setup);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))),unsignedValue1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))),1,AIGraph_LoadParameters);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00539adc) & 0xFFFFULL))),1,Task_Nothing);
   globalData_0057baf4 = ParamTable_New(3);
   unsignedValue1 = Param_String256(7,0);
-  Script_UndefinedParameterTy(globalData_0057baf4,localValue_124,localValue_104,unsignedValue1);
+  ParamTable_Add(globalData_0057baf4,localValue_124,localValue_104,unsignedValue1);
   unsignedValue1 = Param_PushButton(6,0);
-  Script_UndefinedParameterTy(globalData_0057baf4,localValue_124,&localValue_4,unsignedValue1);
+  ParamTable_Add(globalData_0057baf4,localValue_124,&localValue_4,unsignedValue1);
   unsignedValue1 = Param_PushButton(6,0);
-  Script_UndefinedParameterTy(globalData_0057baf4,localValue_124,localValue_3,unsignedValue1);
+  ParamTable_Add(globalData_0057baf4,localValue_124,localValue_3,unsignedValue1);
   return;
 }

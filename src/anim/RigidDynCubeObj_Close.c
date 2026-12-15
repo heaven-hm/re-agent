@@ -36,10 +36,10 @@ void RigidDynCubeObj_Close(void)
       pointerValue1 = pointerValue1 + 10;
     } while (integerValue2 < globalData_00a4433c);
   }
-  QTask_InitContext((uint8_t)globalData_00547f3c);
-  QTask_InitContext(igi_subpiece8((const void *)&(globalData_00547f3c), 1));
-  QTask_InitContext(igi_subpiece8((const void *)&(globalData_00547f3c), 2));
-  QTask_InitContext(igi_subpiece8((const void *)&(globalData_00547f3c), 3));
-  QTask_InitContext(globalData_00547f40);
+  TaskEvent_Free((uint8_t)globalData_00547f3c);
+  TaskEvent_Free(igi_subpiece8((const void *)&(globalData_00547f3c), 1));
+  TaskEvent_Free(igi_subpiece8((const void *)&(globalData_00547f3c), 2));
+  TaskEvent_Free(igi_subpiece8((const void *)&(globalData_00547f3c), 3));
+  TaskEvent_Free(globalData_00547f40);
   return;
 }

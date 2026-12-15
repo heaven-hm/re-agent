@@ -169,7 +169,7 @@ uint32_t * Expr_New(int32_t parameter1,char *parameter2,int32_t parameter3,int32
     break;
   case 7:
     *(uint8_t *)((int32_t)unsignedPointer3 + 1) = 0x1d;
-    unsignedValue2 = Sys_ScriptInternalErrorU(0x1d);
+    unsignedValue2 = Expr_Precedence(0x1d);
     *(uint8_t *)((int32_t)unsignedPointer3 + 2) = unsignedValue2;
   case 4:
   case 6:
@@ -178,7 +178,7 @@ uint32_t * Expr_New(int32_t parameter1,char *parameter2,int32_t parameter3,int32
   case 8:
     characterValue1 = *parameter2;
     *(char *)((int32_t)unsignedPointer3 + 1) = characterValue1;
-    unsignedValue2 = Sys_ScriptInternalErrorU((int32_t)characterValue1);
+    unsignedValue2 = Expr_Precedence((int32_t)characterValue1);
     *(uint8_t *)((int32_t)unsignedPointer3 + 2) = unsignedValue2;
     return unsignedPointer3;
   default:

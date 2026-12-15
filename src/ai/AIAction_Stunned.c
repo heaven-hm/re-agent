@@ -24,10 +24,10 @@ void AIAction_Stunned(uint32_t *parameter1,uint32_t parameter2,uint32_t paramete
   uint8_t *stackArrayOfPointers_18 [6];
 
   integerValue1 = HumanAI_AllocParam(globalData_005bda58);
-  floatValue4 = (long double)Profile_ValueSet(parameter3,0);
+  floatValue4 = (long double)Script_GetArgReal(parameter3,0);
   *(float *)(integerValue1 + 8) = (float)floatValue4;
-  unsignedValue2 = Script_GetArg(parameter3,1);
-  AI_SelectTarget(AIStunned_Start,integerValue1,unsignedValue2);
+  unsignedValue2 = Script_GetArgInt(parameter3,1);
+  HumanAI_PushAction(AIStunned_Start,integerValue1,unsignedValue2);
   stackArrayOfPointers_18[0] = (uint8_t *)0x2;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;
   stackArrayOfPointers_18[3] = (uint8_t *)0x40000000;

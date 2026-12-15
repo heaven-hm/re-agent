@@ -34,7 +34,7 @@ void Plane_Reset(int32_t parameter1)
   localValue_8 = 0;
   localValue_4 = 0;
   unsignedValue2 = Game_GetWorld(parameter1,0);
-  RigidDynCubeObj_Init_004C5710(unsignedValue2);
+  RigidDynCubeObj_Init(unsignedValue2);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
   }
@@ -52,14 +52,14 @@ void Plane_Reset(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue3 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),2);
+  floatValue3 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
   unsignedValue2 = Game_GetWorld(parameter1,&localValue_18,(float)(floatValue3 * (long double)floatValue1));
   DynCube_Add(unsignedValue2);
   unsignedValue2 = SoundParams_New(2);
   *(uint32_t *)(parameter1 + 0x828) = unsignedValue2;
   *(uint32_t *)(parameter1 + 0x834) = 0;
   *(uint8_t *)(parameter1 + 0x154) = 0;
-  Vehicle_Init_004F4680(parameter1);
+  Vehicle_Init(parameter1);
   *(uint32_t *)(parameter1 + 0x740) = 0x3f800000;
   *(uint8_t *)(parameter1 + 0x830) = 0;
   *(uint8_t *)(parameter1 + 0x831) = 1;

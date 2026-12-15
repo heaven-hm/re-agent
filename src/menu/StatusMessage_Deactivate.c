@@ -23,15 +23,15 @@ void StatusMessage_Deactivate(int32_t parameter1)
   if (*(char *)(parameter1 + 0x1d5) != '\0') {
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isSendt_00540afc,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     Game_DataSymbolLoad(stackArray_80,string_s_nTickSendt_00540aec,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     Game_DataSymbolLoad(stackArray_80,string_s_isFinishedDisplay_00540ad4,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     Game_DataSymbolLoad(stackArray_80,string_s_nFinishedDisplay_00540ac0,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     Game_DataSymbolLoad(stackArray_80,string_s_nTicksSinceFinishedDisplay_00540aa0,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     *(uint8_t *)(parameter1 + 0x1d5) = 0;
   }
   return;

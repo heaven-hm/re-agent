@@ -69,7 +69,7 @@ label_004518f2:
     localValue_12c = -1;
     if (*(int32_t *)(parameter1 + 0x3e30) == parameter2) {
       do {
-        integerValue3 = AI_SteerHuman(parameter1);
+        integerValue3 = HumanAI_MoveStep(parameter1);
         while (integerValue3 != 0) {
           if (integerValue3 == 1) {
             return 0;
@@ -108,7 +108,7 @@ label_004518f2:
       if (characterValue1 == '\0') {
         Graph_GetNodePos(localValue_68,integerValue3);
         unsignedValue2 = DynCubeObj_GetPosition(*(uint32_t *)(parameter1 + 0x14));
-        floatValue14 = (long double)Vec3_Distance(localValue_68,unsignedValue2);
+        floatValue14 = (long double)Vec3d_Distance(localValue_68,unsignedValue2);
         localValue_12c = *(int32_t *)(parameter1 + 0x3e2c);
         unsignedPointer4 = *(uint32_t **)(parameter1 + 0xe0);
         for (unsignedPointer12 = (uint32_t *)**(uint32_t **)(parameter1 + 0xe0); unsignedPointer12 != (uint32_t *)0x0
@@ -124,7 +124,7 @@ label_004518f2:
               if (integerValue3 == parameter2) {
                 Graph_GetNodePos(localValue_68,integerValue9);
                 unsignedValue2 = DynCubeObj_GetPosition(*(uint32_t *)(parameter1 + 0x14));
-                floatValue15 = (long double)Vec3_Distance(localValue_68,unsignedValue2);
+                floatValue15 = (long double)Vec3d_Distance(localValue_68,unsignedValue2);
                 if ((long double)(double)floatValue14 <= floatValue15) break;
               }
               else {

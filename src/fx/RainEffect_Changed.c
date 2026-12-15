@@ -38,6 +38,6 @@ label_00436a82:
 label_00436ac3:
   Rain_SetAlpha(*(uint32_t *)(parameter1 + 0x20),*(uint32_t *)(parameter1 + 0x30));
   *(uint32_t *)(parameter1 + 0x34) = *(uint32_t *)(parameter1 + 0x30);
-  Script_Isexists(parameter1 + 0x38,parameter1);
+  VarString_Bind(parameter1 + 0x38,parameter1);
   return;
 }

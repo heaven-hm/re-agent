@@ -36,7 +36,7 @@ void TextBox_Update(int32_t parameter1)
   integerValue7 = parameter1 + 0x9c;
   if (0 < *(int32_t *)(parameter1 + 0x21a0)) {
     do {
-      unsignedValue3 = Menu_LocalSS(*(uint32_t *)(parameter1 + 0x44),integerValue7);
+      unsignedValue3 = MenuManager_GetString(*(uint32_t *)(parameter1 + 0x44),integerValue7);
       *(uint32_t *)(integerValue7 + 0x104) = unsignedValue3;
       integerValue7 = integerValue7 + 0x108;
       integerValue5 = integerValue5 + 1;

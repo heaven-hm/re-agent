@@ -22,12 +22,12 @@ void GuardGenerator_Spawn(int32_t parameter1)
 
   integerValue1 = parameter1;
   if (*(int32_t *)(parameter1 + 0x7c) != 0) {
-    Qhash_Init(1);
+    Mem_PushMode(1);
     GuardTemplate_Spawn(*(uint32_t *)(integerValue1 + 0x7c),integerValue1);
     parameter1 = ((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(parameter1), 1)) << 8) | ((uint64_t)(1) & 0xFFULL)));
     unsignedValue2 = Param_GetChangedEvent(&parameter1);
     Task_BroadcastChildren(integerValue1,unsignedValue2);
-    Qhash_Reset();
+    Mem_PopMode();
   }
   return;
 }

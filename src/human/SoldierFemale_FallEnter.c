@@ -19,7 +19,7 @@ void SoldierFemale_FallEnter(int32_t parameter1,int32_t parameter2)
 {
   *(uint8_t *)(parameter2 + 0x33d) = 0;
   *(uint8_t *)(parameter2 + 0x696) = 0;
-  Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
+  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
   *(uint32_t *)(parameter2 + 0x664) = *(uint32_t *)(parameter2 + 0x688);
   *(uint32_t *)(parameter2 + 0x668) = *(uint32_t *)(parameter2 + 0x68c);
   *(uint32_t *)(parameter2 + 0x66c) = *(uint32_t *)(parameter2 + 0x690);

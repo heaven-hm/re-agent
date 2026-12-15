@@ -33,7 +33,7 @@ void SoldierPistol_DieEnter(int32_t parameter1,int32_t parameter2)
   aiStack_8[0] = 0x1a;
   aiStack_8[1] = 0x18;
   parameter2 = -1;
-  integerValue5 = Table_GetAt(integerValue1,0);
+  integerValue5 = WeaponSlots_Get(integerValue1,0);
   if (integerValue5 != 0) {
     Weapon_Drop(integerValue5);
     WeaponSlots_Set(integerValue1,0,0);
@@ -42,7 +42,7 @@ void SoldierPistol_DieEnter(int32_t parameter1,int32_t parameter2)
   *(uint8_t *)(integerValue3 + 0x33d) = 0;
   *(uint8_t *)(integerValue3 + 0x696) = 1;
   integerValue1 = *(int32_t *)(integerValue3 + 0x2e8);
-  integerValue6 = Human_GetLimbDamageRecord(integerValue6,integerValue1);
+  integerValue6 = HumanDamage_GetZone(integerValue6,integerValue1);
   if ((integerValue2 == 0) || (integerValue2 = *(int32_t *)(integerValue2 + 0x3ad0), integerValue2 == -1)) {
     unsignedValue7 = Game_GetRandom(2);
     integerValue5 = Random_Int(unsignedValue7);
@@ -65,13 +65,13 @@ void SoldierPistol_DieEnter(int32_t parameter1,int32_t parameter2)
   else {
     parameter2 = integerValue2;
   }
-  Bones_PlayAnimation(integerValue3 + 0x68,0,parameter2,0,0);
-  Soldier_DeathFallSolver(integerValue3 + 0xd38,integerValue3,*(uint32_t *)(integerValue3 + 0xcf8),parameter2);
-  Human_ViewCam(integerValue3,3);
+  Anim_Play(integerValue3 + 0x68,0,parameter2,0,0);
+  Soldier_GetDeathVelocity(integerValue3 + 0xd38,integerValue3,*(uint32_t *)(integerValue3 + 0xcf8),parameter2);
+  HumanViewCam(integerValue3,3);
   HumanView_LockPitch(*(uint32_t *)(integerValue3 + 0x4ec));
   Human_FreezeView(integerValue3);
   Human_Say(integerValue3,string_ai_death_0053e640,4);
   Human_DisableLook(integerValue3);
-  *(CodePointer **)(parameter1 + 0x14) = HumanAI_CheckAnimProgress;
+  *(CodePointer **)(parameter1 + 0x14) = SoldierPistol_DieUpdate;
   return;
 }

@@ -53,7 +53,7 @@ void ExplodeObject_RunHandler(int32_t parameter1)
     }
     if ((*(char *)(parameter1 + 0x1e4) != '\0') || (*(int32_t *)(parameter1 + 500) == 0)) {
       ExplodeObject_Explode(parameter1);
-      integerValue4 = DynObj_Missing(parameter1 + 0x180);
+      integerValue4 = VirModel_Find(parameter1 + 0x180);
       if (integerValue4 == 0) {
         return;
       }

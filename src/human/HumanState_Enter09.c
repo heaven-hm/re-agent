@@ -24,7 +24,7 @@ void HumanState_Enter09(int32_t parameter1,int32_t parameter2)
   integerValue1 = parameter2 + 0x68;
   *(uint8_t *)(parameter2 + 0x33d) = 0;
   floatValue2 = (long double)Anim_GetPhase(integerValue1,0);
-  Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0x3e4ccccd);
+  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0x3e4ccccd);
   switch(*(uint32_t *)(parameter1 + 0xc)) {
   case 1:
   case 10:

@@ -28,6 +28,6 @@ void AnimCam_ReadKeys(uint32_t parameter1,int32_t *parameter2)
   } while (integerValue2 < 0x58);
   AnimCam_ReadSelectKeys(parameter1,parameter1,parameter2);
   AnimCam_ReadModeKeys(parameter1,parameter2);
-  Light_U2F(parameter1,parameter2);
+  AnimCam_DrawInfo(parameter1,parameter2);
   return;
 }

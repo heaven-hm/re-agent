@@ -54,11 +54,11 @@ void AIActivate_Start(int32_t *parameter1,int32_t parameter2)
       return;
     }
     unsignedValue5 = RigidDynCubeObj_GetType();
-    characterValue3 = TaskType_IsDerivedFrom(*(uint16_t *)(integerValue4 + 0x1c),unsignedValue5);
+    characterValue3 = TaskType_IsA(*(uint16_t *)(integerValue4 + 0x1c),unsignedValue5);
     if ((characterValue3 != '\0') &&
        (AIGraph_FindNearest(&parameter1,pointerValue2[0xedb],integerValue4 + 0x20), parameter1 != (int32_t *)0x0)) {
       parameter2 = -1;
-      characterValue3 = AIGraph_Search(pointerValue2,parameter1,10,CombatState_Invoke18,&parameter2);
+      characterValue3 = AIGraph_Search(pointerValue2,parameter1,10,AIActivate_Check,&parameter2);
       if (characterValue3 != '\0') {
         if (*parameter1 == parameter2) {
           *(int32_t *)(integerValue6 + 0xc) = parameter2;

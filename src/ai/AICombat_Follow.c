@@ -29,7 +29,7 @@ void AICombat_Follow(int32_t parameter1,int32_t *parameter2)
 
   pointerValue1 = parameter2;
   integerValue3 = parameter2[10];
-  AnimSound_LoadParameters(parameter1,0xffffffff,string_Combat_Follow_005418cc);
+  Debug_Log(parameter1,0xffffffff,string_Combat_Follow_005418cc);
   *(uint32_t *)(parameter1 + 0x3cdc) = 0x3f800000;
   AICombat_Update(parameter1,integerValue3 + 8);
   if (*(int32_t *)(parameter1 + 0x3de4) == 0) {
@@ -41,12 +41,12 @@ void AICombat_Follow(int32_t parameter1,int32_t *parameter2)
     return;
   }
   HumanAI_SetRun(parameter1);
-  AnimSound_LoadParameters
+  Debug_Log
             (parameter1,0xffffffff,string_Tracking_target_at_node_d_005418b0,
              *(uint32_t *)(parameter1 + 0x3de8));
   if (*(char *)(parameter1 + 0x3df0) != '\0') {
     parameter2 = (int32_t *)0x0;
-    FX_FindfreepositionStac(&parameter2,parameter1,*(uint8_t *)(*(int32_t *)(parameter1 + 0x3de4) + 0x29),5);
+    AICombat_FindCover(&parameter2,parameter1,*(uint8_t *)(*(int32_t *)(parameter1 + 0x3de4) + 0x29),5);
     if ((parameter2 != (int32_t *)0x0) && (*parameter2 != *(int32_t *)(parameter1 + 0x3e2c))) {
       *(int32_t *)(parameter1 + 0x3de8) = *parameter2;
       *(uint32_t *)(integerValue3 + 0x20) = 0;
@@ -57,7 +57,7 @@ void AICombat_Follow(int32_t parameter1,int32_t *parameter2)
   if (characterValue2 != '\0') {
     *(uint32_t *)(parameter1 + 0x3de8) = 0xffffffff;
     AIAction_SetStep(parameter1,pointerValue1,pointerValue1[7],0);
-    Combat_SetAimMode(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0xffffffff);
+    AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0xffffffff);
     return;
   }
   if (*(char *)(*(int32_t *)(parameter1 + 0x3de4) + 0x29) != '\0') {
@@ -68,21 +68,21 @@ void AICombat_Follow(int32_t parameter1,int32_t *parameter2)
     stackDoubleValue_18 = (double)*(float *)(parameter1 + 0x7c);
     stackDoubleValue_10 = (double)*(float *)(parameter1 + 0x88);
     stackDoubleValue_8 = (double)*(float *)(parameter1 + 0x94);
-    Vec3_Normalize(&stackDoubleValue_30);
+    Vec3d_Normalize(&stackDoubleValue_30);
     if (0.96 < stackDoubleValue_18 * stackDoubleValue_30 + stackDoubleValue_10 * stackDoubleValue_28 + stackDoubleValue_8 * stackDoubleValue_20) {
       integerValue3 = AITarget_CountState(*(uint32_t *)(parameter1 + 0x3aa8),0);
       if (3 < integerValue3) {
         integerValue3 = AITarget_GetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1);
         if (integerValue3 != 0) {
-          Combat_SetAimMode(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,2);
+          AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,2);
           return;
         }
       }
       *(uint32_t *)(parameter1 + 0x3c8c) = 0x3f800000;
-      Combat_SetAimMode(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0);
+      AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0);
       return;
     }
   }
-  Combat_SetAimMode(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0xffffffff);
+  AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0xffffffff);
   return;
 }

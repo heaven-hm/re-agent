@@ -17,6 +17,6 @@
 
 void TaskEvent_Free2(uint32_t parameter1)
 {
-  QTask_InitContext(parameter1);
+  TaskEvent_Free(parameter1);
   return;
 }

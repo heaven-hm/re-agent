@@ -70,7 +70,7 @@ label_004e699e:
     integerValue3 = 0;
 label_004e69a3:
     if (integerValue3 == 0) {
-      Display_SoundFileSNotValidFo(*parameter1,parameter1[1]);
+      Sound_Load(*parameter1,parameter1[1]);
     }
   }
   return;

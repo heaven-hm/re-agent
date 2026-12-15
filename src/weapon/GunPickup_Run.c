@@ -34,7 +34,7 @@ void GunPickup_Run(int32_t parameter1)
     if (floatValue6 <= (long double)0.5) {
       codePointer4 = string_weapondrop_02_0053fdf4;
     }
-    unsignedValue3 = Script_FormatString(codePointer4);
+    unsignedValue3 = Level_GetDynamic(codePointer4);
     integerValue5 = Sound_Play(unsignedValue3);
     if (integerValue5 != 0) {
       Sound_SetPos(integerValue5,parameter1 + 0xf0);
@@ -71,9 +71,9 @@ label_0046cf9f:
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue6 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue3 = Game_GetWorld(parameter1,parameter1 + 0xf0,(float)(floatValue6 * (long double)floatValue1));
-  WorldObject_CommitTransform(unsignedValue3);
+  DynCube_Move(unsignedValue3);
   if (*(char *)(parameter1 + 0x129) != '\0') {
     QTask_FindType(parameter1);
   }

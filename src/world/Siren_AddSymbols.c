@@ -24,14 +24,14 @@ void Siren_AddSymbols(int32_t parameter1)
 
   if (*(char *)(parameter1 + 0x2d2) == '\0') {
     *(uint8_t *)(parameter1 + 0x2d2) = 1;
-    unsignedValue1 = FX_TrailUpdate();
+    unsignedValue1 = ExplodeObject_GetType();
     integerValue2 = Level_GetActivateEvent();
     (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + integerValue2 * 0x180])(parameter1);
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isOn_0053b68c,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x2d0);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x2d0);
     Game_DataSymbolLoad(stackArray_80,string_s_isLastOn_0053c734,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x2d1);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x2d1);
   }
   return;
 }

@@ -78,7 +78,7 @@ label_00489d6d:
     localValue_18 = *(double *)(integerValue1 + 8) - localValue_30;
     localValue_10 = *(double *)(integerValue1 + 0x10) - localValue_28;
     localValue_8 = *(double *)(integerValue1 + 0x18) - localValue_20;
-    floatValue7 = (long double)Vec3_Length(&localValue_18);
+    floatValue7 = (long double)Vec3d_Length(&localValue_18);
     if (floatValue7 < (long double)614.4) {
       return 0xf;
     }

@@ -28,9 +28,9 @@ void ComputerStartup_Draw(int32_t parameter1)
     integerValue4 = SortRender_Add(ComputerStartup_SortDraw,0x10,*(uint32_t *)(parameter1 + 0x58));
     *(uint32_t *)(integerValue4 + 4) = globalData_005bdc50;
     *(int32_t *)(integerValue4 + 0xc) = parameter1;
-    characterValue3 = QHash_ValueGet();
+    characterValue3 = Mem_GetMode();
     if (characterValue3 == '\0') {
-      QHash_ValueSet();
+      Mem_SetDefaultMode();
     }
     stackIntegerValue_8 = (int32_t)(int64_t)ROUND(_globalData_00bcabc0);
     stackIntegerValue_10 = (int32_t)(int64_t)ROUND(_globalData_00bcabc4);

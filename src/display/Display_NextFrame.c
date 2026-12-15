@@ -17,7 +17,7 @@
 
 void Display_NextFrame(void)
 {
-  Display_SwapBuffers_00491CC0();
+  Display_SwapBuffers();
   Display_Clear();
   Frame_Reset();
   Display_RunCallbacks(globalData_00bcae00);

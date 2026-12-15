@@ -20,7 +20,7 @@ void SectorObject_Create(int32_t parameter1)
   int32_t integerValue1;
   uint32_t *unsignedPointer2;
 
-  RigidDynCubeObj_Init_004C5710(globalData_00a44344,parameter1,0);
+  RigidDynCubeObj_Init(globalData_00a44344,parameter1,0);
   *(uint32_t *)(parameter1 + 0x70) = 0x3f800000;
   *(uint32_t *)(parameter1 + 0x80) = 0x3f800000;
   *(uint32_t *)(parameter1 + 0x90) = 0x3f800000;

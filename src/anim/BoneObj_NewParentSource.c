@@ -20,6 +20,6 @@ uint32_t BoneObj_NewParentSource(uint32_t parameter1)
   uint32_t unsignedValue1;
 
   unsignedValue1 = BoneObj_AllocBlendSource();
-  BoneObj_SetBlendSource(unsignedValue1,0,PhysicsRigid_Invoke8,0,0,parameter1);
+  BoneObj_SetBlendSource(unsignedValue1,0,BoneObj_ParentOrientationCB,0,0,parameter1);
   return unsignedValue1;
 }

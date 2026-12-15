@@ -50,9 +50,9 @@ void AIFunction_GetAlarmControlStatus(int32_t *parameter1)
     }
     return;
   }
-  characterValue1 = Env_ActivateEntity(integerValue2);
+  characterValue1 = AlarmControl_IsAlarm(integerValue2);
   aiStack_18[0] = (int32_t)characterValue1;
-  characterValue1 = Env_ActivateEntity(integerValue2);
+  characterValue1 = AlarmControl_IsAlarm(integerValue2);
   stackDoubleValue_10 = (double)(int32_t)characterValue1;
   stackUnsignedPointer_8 = &globalData_00567c74;
   pointerValue3 = aiStack_18;

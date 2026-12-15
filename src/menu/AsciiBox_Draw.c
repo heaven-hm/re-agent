@@ -39,10 +39,10 @@ void AsciiBox_Draw(float parameter1)
                     *(uint32_t *)(integerValue3 + 0x24),0,*(uint32_t *)(integerValue3 + 0x2c),
                     *(uint32_t *)(integerValue3 + 0xe4));
   unsignedValue4 = MenuWindow_GetType();
-  integerValue5 = StatusScreen_GetEvent_004E7530();
+  integerValue5 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue4 + integerValue5 * 0x180])(integerValue3);
   integerValue5 = *(int32_t *)(integerValue3 + 0xf4);
-  integerValue6 = StatusScreen_GetEvent_004E7530();
+  integerValue6 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[integerValue6 * 0x180 + (uint32_t)*(uint16_t *)(integerValue5 + 0x1c)])(integerValue5);
   if ((*(int32_t *)(integerValue3 + 0xd4) != 0) && (*(int32_t *)(integerValue3 + 0xdc) != 0)) {
     codePointer8 = *(char **)(integerValue3 + 0xe0);
@@ -51,10 +51,10 @@ void AsciiBox_Draw(float parameter1)
     if (integerValue5 <= stackIntegerValue_8) {
       stackIntegerValue_8 = integerValue5;
     }
-    integerValue5 = Display_GetActiveMode();
+    integerValue5 = Display_GetMode();
     integerValue5 = *(int32_t *)(integerValue5 + 4);
     integerValue6 = *(int32_t *)(integerValue3 + 0x20);
-    integerValue7 = Display_GetActiveMode();
+    integerValue7 = Display_GetMode();
     stackIntegerValue_c = (*(int32_t *)(integerValue7 + 8) >> 1) + -0xec + *(int32_t *)(integerValue3 + 0x24);
     if (0 < stackIntegerValue_8) {
       do {

@@ -24,7 +24,7 @@ void ConditionalContainer_Activate(int32_t parameter1)
     *(uint8_t *)(parameter1 + 0x111) = 1;
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isRun_0053ba44,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x110);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x110);
   }
   return;
 }

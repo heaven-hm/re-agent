@@ -20,9 +20,9 @@ int32_t * SoundParams_New(int32_t parameter1)
   int32_t *pointerValue1;
   int32_t *pointerValue2;
 
-  Qhash_Init(1);
+  Mem_PushMode(1);
   pointerValue1 = (int32_t *)Mem_Alloc(parameter1 * 4 + 4,4);
-  Qhash_Reset();
+  Mem_PopMode();
   if ((pointerValue1 == (int32_t *)0x0) || (*pointerValue1 = parameter1, parameter1 < 1)) {
     return pointerValue1;
   }

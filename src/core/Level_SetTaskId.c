@@ -28,7 +28,7 @@ void Level_SetTaskId(int32_t parameter1,uint32_t parameter2)
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    Qtask_UpdateList(pointerValue1);
+    TaskRef_Remove(pointerValue1);
   }
   unsignedValue2 = TaskRef_Add(parameter2);
   (&globalData_00a71890)[parameter1] = unsignedValue2;

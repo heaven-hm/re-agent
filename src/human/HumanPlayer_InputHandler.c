@@ -37,6 +37,6 @@ void HumanPlayer_InputHandler(int32_t parameter1,int32_t parameter2)
       unsignedPointer3 = unsignedPointer3 + 1;
     }
   }
-  HumanPlayer_RunUpdate(parameter1);
+  HumanPlayer_Update(parameter1);
   return;
 }

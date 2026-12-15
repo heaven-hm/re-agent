@@ -17,7 +17,7 @@
 
 void TaskNote_Free(int32_t parameter1)
 {
-  Qtask_UpdateList(*(uint32_t *)(parameter1 + 8));
+  TaskRef_Remove(*(uint32_t *)(parameter1 + 8));
   List_Remove(parameter1);
   Mem_Free(parameter1);
   return;

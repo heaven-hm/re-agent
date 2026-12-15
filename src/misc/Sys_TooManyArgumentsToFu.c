@@ -36,8 +36,8 @@ int32_t * Sys_TooManyArgumentsToFu(int32_t parameter1,int32_t parameter2)
       do {
         integerValue2 = Lexer_Next(parameter1,parameter1 + 8);
         if (integerValue2 == 0) {
-          unsignedValue3 = DynObj_CreateMagicObject(parameter1);
-          unsignedValue3 = DynObj_LookupHashItem(parameter1,unsignedValue3);
+          unsignedValue3 = Lexer_LineText(parameter1);
+          unsignedValue3 = Lexer_TextLine(parameter1,unsignedValue3);
           codePointer10 = string_Parse_error_missing_in_lin_00547658;
 label_004ba732:
           Script_Error(codePointer10,unsignedValue3);
@@ -56,8 +56,8 @@ label_004ba73a:
         integerValue2 = Expr_ParseTokens(parameter1,unsignedPointer8,0,1);
         if (integerValue2 == 0) goto label_004ba73a;
         if ((*(int32_t *)(parameter1 + 0x18) != 0x18) && (integerValue7 < *(int32_t *)(parameter2 + 0xc) + -1)) {
-          unsignedValue3 = DynObj_CreateMagicObject(parameter1);
-          unsignedValue3 = DynObj_LookupHashItem(parameter1,unsignedValue3);
+          unsignedValue3 = Lexer_LineText(parameter1);
+          unsignedValue3 = Lexer_TextLine(parameter1,unsignedValue3);
           codePointer10 = string_Too_few_arguments_to_functions_i_00547628;
           goto label_004ba732;
         }
@@ -67,15 +67,15 @@ label_004ba73a:
     }
     if (*(int32_t *)(parameter2 + 0xc) != 0) {
       if (*(int32_t *)(parameter1 + 0x18) == 0x18) {
-        unsignedValue3 = DynObj_CreateMagicObject(parameter1);
-        unsignedValue3 = DynObj_LookupHashItem(parameter1,unsignedValue3);
+        unsignedValue3 = Lexer_LineText(parameter1);
+        unsignedValue3 = Lexer_TextLine(parameter1,unsignedValue3);
         Script_Error(string_Too_many_arguments_to_function_i_00547684,unsignedValue3);
         Mem_Free(unsignedPointer1);
         return (int32_t *)0x0;
       }
       if (*(int32_t *)(parameter1 + 0x18) != 0x16) {
-        unsignedValue3 = DynObj_CreateMagicObject(parameter1);
-        unsignedValue3 = DynObj_LookupHashItem(parameter1,unsignedValue3);
+        unsignedValue3 = Lexer_LineText(parameter1);
+        unsignedValue3 = Lexer_TextLine(parameter1,unsignedValue3);
         Script_Error(string_Syntax_error_in_line_d_s_00547590,unsignedValue3);
         Mem_Free(unsignedPointer1);
         return (int32_t *)0x0;
@@ -119,8 +119,8 @@ label_004ba73a:
         *pointerValue5 = 0;
         return pointerValue5;
       }
-      unsignedValue3 = DynObj_CreateMagicObject(parameter1);
-      unsignedValue3 = DynObj_LookupHashItem(parameter1,unsignedValue3);
+      unsignedValue3 = Lexer_LineText(parameter1);
+      unsignedValue3 = Lexer_TextLine(parameter1,unsignedValue3);
       Script_Error(string_Too_many_arguments_to_function_i_00547684,unsignedValue3);
       Mem_Free(unsignedPointer1);
       return (int32_t *)0x0;
@@ -136,8 +136,8 @@ label_004ba5c2:
       *unsignedPointer8 = 0;
       integerValue2 = Lexer_Next(parameter1,parameter1 + 8);
       if (integerValue2 == 0) {
-        unsignedValue3 = DynObj_CreateMagicObject(parameter1);
-        unsignedValue3 = DynObj_LookupHashItem(parameter1,unsignedValue3);
+        unsignedValue3 = Lexer_LineText(parameter1);
+        unsignedValue3 = Lexer_TextLine(parameter1,unsignedValue3);
         Script_Error(string_Parse_error_missing_in_lin_00547658,unsignedValue3);
         if (0 < integerValue7) {
           unsignedPointer8 = unsignedPointer1;
@@ -153,8 +153,8 @@ label_004ba5c2:
 label_004ba553:
         if (integerValue7 < globalData_00a969c0) {
           if (*(int32_t *)(parameter1 + 0x18) != 0x16) {
-            unsignedValue3 = DynObj_CreateMagicObject(parameter1);
-            unsignedValue3 = DynObj_LookupHashItem(parameter1,unsignedValue3);
+            unsignedValue3 = Lexer_LineText(parameter1);
+            unsignedValue3 = Lexer_TextLine(parameter1,unsignedValue3);
             Script_Error(string_Syntax_error_in_line_d_s_00547590,unsignedValue3);
             Mem_Free(unsignedPointer1);
             return (int32_t *)0x0;
@@ -197,8 +197,8 @@ label_004ba553:
       unsignedPointer8 = unsignedPointer8 + 1;
     } while (integerValue7 < globalData_00a969c0);
   }
-  unsignedValue3 = DynObj_CreateMagicObject(parameter1);
-  unsignedValue3 = DynObj_LookupHashItem(parameter1,unsignedValue3);
+  unsignedValue3 = Lexer_LineText(parameter1);
+  unsignedValue3 = Lexer_TextLine(parameter1,unsignedValue3);
   Script_Error(string_Too_many_arguments_to_function_i_00547684,unsignedValue3);
   Mem_Free(unsignedPointer1);
   return (int32_t *)0x0;

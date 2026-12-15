@@ -9,14 +9,14 @@ Every function recovered from the executable becomes exactly one `.c` file named
 the function:
 
 ```
-src/human/HumanPlayer_PicklockUpdate.c
-src/camera/SCameraLens_Track.c
-src/flow/Flow_SetState.c
+src/human/HumanPlayer_PicklockEnter.c
+src/scameralens/SCameraLens_Track.c
+src/core/Flow_SetRequest.c
 src/unknown/Unresolved_004A8CA0.c
 ```
 
 The file name is the C identifier of the function. Where two functions would collide, the
-address is appended (`QTask_Update_00452340.c`). Files are therefore stable under
+address is appended (`BoneDynCubeObj_Init_004D9620.c`). Files are therefore stable under
 regeneration and easy to link back to `symbols/names.tsv`.
 
 ## Modules
@@ -26,9 +26,9 @@ The first token of a resolved name selects the module:
 | Name | Module |
 | --- | --- |
 | `HumanPlayer_PicklockEnter` | `human` |
-| `SCameraLens_Track` | `camera` |
+| `SCameraLens_Track` | `scameralens` |
 | `Config_IsGermany` | `config` |
-| `QVM_Load` | `qtask` |
+| `Qvm_Load` | `qtask` |
 | `Unresolved_004A8CA0` | `unknown` |
 
 Prefix families are collapsed into one module (`Human*`, `Soldier*`, `HumanPlayer*` and

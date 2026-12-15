@@ -22,14 +22,14 @@ void Script_RegisterSymbol(uint32_t parameter1,uint32_t parameter2,uint32_t para
   int32_t integerValue3;
   uint32_t *unsignedPointer4;
 
-  Qhash_Init(1);
+  Mem_PushMode(1);
   unsignedPointer1 = (uint32_t *)Mem_Alloc(0x1c,4);
   unsignedPointer4 = unsignedPointer1;
   for (integerValue3 = 7; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
     *unsignedPointer4 = 0;
     unsignedPointer4 = unsignedPointer4 + 1;
   }
-  unsignedValue2 = Symbol_CheckRegister(globalData_00a43e88,parameter1,unsignedPointer1);
+  unsignedValue2 = SymbolTable_Add(globalData_00a43e88,parameter1,unsignedPointer1);
   unsignedPointer1[5] = unsignedValue2;
   unsignedPointer1[4] = parameter2;
   unsignedPointer1[6] = parameter3;
@@ -37,6 +37,6 @@ void Script_RegisterSymbol(uint32_t parameter1,uint32_t parameter2,uint32_t para
   *unsignedPointer1 = parameter5;
   unsignedPointer1[1] = parameter6;
   unsignedPointer1[2] = parameter7;
-  Qhash_Reset();
+  Mem_PopMode();
   return;
 }

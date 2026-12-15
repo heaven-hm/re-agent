@@ -18,7 +18,7 @@
 void SoldierPistol_State23Enter(int32_t parameter1,int32_t parameter2)
 {
   *(uint8_t *)(parameter2 + 0x696) = 0;
-  Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
+  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
   *(CodePointer **)(parameter1 + 0x14) = Soldier_CrouchReloadRun;
   return;
 }

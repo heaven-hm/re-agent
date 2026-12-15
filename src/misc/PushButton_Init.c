@@ -21,10 +21,10 @@ void PushButton_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = MenuItem_GetType(0,0);
-  globalData_0054f718 = TaskType_Register(string_PushButton_0054dee8,0x7c,unsignedValue1);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(RenderLight_Invoke18);
+  globalData_0054f718 = TaskType_New(string_PushButton_0054dee8,0x7c,unsignedValue1);
+  unsignedValue1 = Screen_GetDrawEvent(PushButton_Draw);
   QTask_TriggerEvent(globalData_0054f718,unsignedValue1);
-  unsignedValue1 = EditRigidObjAttachedToBone_Action(PushButton_LoadParameters);
+  unsignedValue1 = MenuItemTask_GetListEvent(PushButton_AddToList);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f718) & 0xFFFFULL))),unsignedValue1);
   return;
 }

@@ -25,7 +25,7 @@ int32_t Qvm_Run(int32_t *parameter1)
   parameter1[0xb] = 0;
   parameter1[8] = 0;
   parameter1[4] = 0;
-  Qvm_Execute_004BCFD0(parameter1);
+  Qvm_Execute(parameter1);
   if (parameter1[8] == 0) {
     return 0;
   }

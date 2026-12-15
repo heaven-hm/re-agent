@@ -30,7 +30,7 @@ void DefineMagicObj(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3
   Script_GetArgString(parameter3,0,&globalData_00b97e00 + integerValue4,0x10);
   Script_GetArgString(unsignedValue2,1,&globalData_00b97e10 + globalData_00a4433c * 0x28,0x10);
   integerValue4 = globalData_00a4433c;
-  unsignedValue3 = Script_GetArg(unsignedValue2,2);
+  unsignedValue3 = Script_GetArgInt(unsignedValue2,2);
   (&globalData_00b97e20)[integerValue4 * 0x14] = unsignedValue3;
   unsignedValue1 = globalData_00547f3c >> 8;
   (&globalData_00b97e24)[integerValue4 * 10] = 0;

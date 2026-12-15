@@ -68,8 +68,8 @@ void AI_AimThrow(uint32_t *parameter1,float *parameter2,int32_t parameter3,doubl
     unsignedPointer2 = (uint64_t *)((int32_t)unsignedPointer2 + 4);
     doublePointerPointer3 = doublePointerPointer3 + 1;
   }
-  floatValue4 = (long double)WeaponType_InitType();
-  Mat33_RotateX(&localValue_28,(float)floatValue4);
+  floatValue4 = (long double)Vec3d_PitchAngle();
+  Matrix_SetRotX(&localValue_28,(float)floatValue4);
   localValue_50 = (double)((uint64_t)(((uint64_t)(localValue_18 * *(float *)(parameter3 + 0x54) +
                               localValue_c * *(float *)(parameter3 + 0x58) +
                               localValue_24 * *(float *)(parameter3 + 0x50)) << 32) | ((uint64_t)(localValue_1c * *(float *)(parameter3 + 0x54) +

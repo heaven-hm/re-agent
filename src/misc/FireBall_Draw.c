@@ -154,7 +154,7 @@ void FireBall_Draw(float parameter1)
     afStack_bc[6] = 0.0;
     afStack_bc[7] = 0.0;
     afStack_bc[8] = 1.0;
-    Mat33_PostRotateZ(afStack_bc,afStack_bc,*(uint32_t *)((int32_t)parameter1 + 0x110));
+    Matrix_RotateZ(afStack_bc,afStack_bc,*(uint32_t *)((int32_t)parameter1 + 0x110));
     *(float *)((int32_t)parameter1 + 0x110) =
          *(float *)((int32_t)parameter1 + 0x114) + *(float *)((int32_t)parameter1 + 0x110);
     afStack_70[0] = *floatPointer7;

@@ -31,7 +31,7 @@ void HumanPlayer_WeaponPlaceRun(int32_t parameter1,int32_t parameter2)
     return;
   }
   HumanView_SetWeaponAngles(*(uint32_t *)(parameter2 + 0x4ec),0xbf1c61aa,0xbeb2b8c3);
-  unsignedValue2 = Table_GetAt(parameter2 + 0x4c4,0);
+  unsignedValue2 = WeaponSlots_Get(parameter2 + 0x4c4,0);
   Weapon_GetAmmo(unsignedValue2,stackArray_8);
   if ((stackIntegerValue_4 == 0) && (globalData_0056e214 == '\0')) {
     HumanPlayer_CycleWeapon(parameter2,1);

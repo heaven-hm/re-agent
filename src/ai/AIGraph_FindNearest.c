@@ -51,7 +51,7 @@ uint32_t AIGraph_FindNearest(int32_t *parameter1,int32_t parameter2,uint32_t par
       if ((integerValue1 != 0) &&
          (unsignedValue2 = AIGraph_GetViewCriteria(), (*(uint32_t *)(integerValue1 + 0x30) & unsignedValue2) == 0)) {
         Graph_GetNodePos(localValue_20,integerValue1);
-        floatValue10 = (long double)Vec3_Distance(localValue_20,parameter3);
+        floatValue10 = (long double)Vec3d_Distance(localValue_20,parameter3);
         integerValue5 = 0;
         doublePointer6 = (double *)&localValue_38;
         pointerValue3 = (int32_t *)&localValue_44;

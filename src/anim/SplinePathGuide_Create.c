@@ -26,6 +26,6 @@ void SplinePathGuide_Create(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x40) = 0;
   *(uint32_t *)(parameter1 + 0x30) = 0;
   *(uint32_t *)(parameter1 + 0x34) = 0;
-  DynObj_QtasklistIsFull(globalData_00a83760,parameter1);
+  QTaskList_Add(globalData_00a83760,parameter1);
   return;
 }

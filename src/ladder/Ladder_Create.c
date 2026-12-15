@@ -29,15 +29,15 @@ void Ladder_Create(int32_t parameter1,uint32_t *parameter2)
   float stackFloatValue_4;
 
   unsignedValue2 = Game_GetTaskList0(parameter1);
-  DynObj_QtasklistIsFull(unsignedValue2);
-  integerValue3 = DynObj_Missing(*parameter2);
+  QTaskList_Add(unsignedValue2);
+  integerValue3 = VirModel_Find(*parameter2);
   if (integerValue3 == 0) {
     Error_Show(string_VirModel_s_not_available_0053badc,*parameter2);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  RigidDynCubeObj_Init_004C5710(parameter2[1],parameter1,integerValue3);
+  RigidDynCubeObj_Init(parameter2[1],parameter1,integerValue3);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
   }
@@ -55,7 +55,7 @@ void Ladder_Create(int32_t parameter1,uint32_t *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue6 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),1);
+  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),1);
   DynCube_Add(parameter2[1],parameter1,parameter2 + 2,(float)(floatValue6 * (long double)floatValue1));
   unsignedPointer4 = parameter2 + 0xe;
   unsignedPointer5 = (uint32_t *)(parameter1 + 0x70);
@@ -66,7 +66,7 @@ void Ladder_Create(int32_t parameter1,uint32_t *parameter2)
   }
   unsignedValue2 = parameter2[0x22];
   *(uint32_t *)(parameter1 + 0x130) = unsignedValue2;
-  Car_GunCreate(parameter1,parameter1,unsignedValue2);
+  RigidDynCubeObj_CreateMagicObjs(parameter1,parameter1,unsignedValue2);
   Model_GetLocalPoint(stackArray_18,parameter1,2);
   Model_GetLocalPoint(stackArray_c,parameter1,3);
   stackFloatValue_10 = stackFloatValue_10 - stackFloatValue_4;

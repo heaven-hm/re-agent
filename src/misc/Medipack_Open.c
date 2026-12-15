@@ -24,21 +24,21 @@ void Medipack_Open(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Gun_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_Medipack_0053ff04,0x1b0,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_Medipack_0053ff04,0x1b0,unsignedValue1);
   _globalData_005be334 = ((uint32_t)(((uint64_t)(globalData_005be334_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(unsignedValue1,0,WeaponGun_Invoke5);
+  QTask_RemoveEventCallback(unsignedValue1,0,Medipack_Create);
   unsignedValue1 = Weapon_GetMoveEvent(ProxMine_Move);
   QTask_RemoveEventCallback(_globalData_005be334 & 0xffff,unsignedValue1);
-  unsignedValue1 = Human_GetEvent0(AIGraph_LoadParameters);
+  unsignedValue1 = Human_GetEvent0(Task_Nothing);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be334) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Human_GetEvent1(AIGraph_LoadParameters);
+  unsignedValue1 = Human_GetEvent1(Task_Nothing);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be334) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = WeaponType_GetInitEvent2(WeaponGun_InvokeValueSet);
+  unsignedValue1 = WeaponType_GetInitEvent2(Medipack_ParseArg);
   QTask_RemoveEventCallback(_globalData_005be334 & 0xffff,unsignedValue1);
-  unsignedValue1 = WeaponType_GetSizeEvent2(VehiclePhysics_Invoke2);
+  unsignedValue1 = WeaponType_GetSizeEvent2(RocketPod_GetArgSize);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be334) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = AIConfig_LoadSettings(Medipack_Update);
+  unsignedValue1 = WeaponConfig_GetEvent(Medipack_Config);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be334) & 0xFFFFULL))),unsignedValue1);
-  TaskType_Set(string_TASKTYPE_MEDIPACK_0053fef0,_globalData_005be334 & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_MEDIPACK_0053fef0,_globalData_005be334 & 0xffff);
   return;
 }

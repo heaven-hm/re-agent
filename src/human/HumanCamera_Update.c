@@ -38,7 +38,7 @@ void HumanCamera_Update(int32_t parameter1)
     if (byteValue3) {
       HumanCamera_FirstPersonEnter(parameter1);
     }
-    AIGraph_LoadParameters(parameter1);
+    Task_Nothing(parameter1);
     Camera_FirstPerson_Update(parameter1);
     unsignedValue2 = 1;
     break;
@@ -58,9 +58,9 @@ void HumanCamera_Update(int32_t parameter1)
     break;
   case 4:
     if (byteValue3) {
-      AIGraph_LoadParameters(parameter1);
+      Task_Nothing(parameter1);
     }
-    AIGraph_LoadParameters(parameter1);
+    Task_Nothing(parameter1);
     Camera_FirstPerson_Update(parameter1);
     break;
   case 5:
@@ -71,10 +71,10 @@ void HumanCamera_Update(int32_t parameter1)
     Camera_Binocular_DrawOverlay(parameter1);
     *(uint32_t *)(parameter1 + 0x124) = *(uint32_t *)(parameter1 + 0x124) & 0xfffffffe;
   }
-  Human_FindNextCamera(parameter1);
+  HumanCamera_ControlListInput(parameter1);
   floatValue4 = (long double)LevelFlow_GetHour(unsignedValue2);
   unsignedValue2 = Screen_GetFrame(parameter1,(float)floatValue4);
-  Camera_SubmitFrame(*(uint32_t *)(parameter1 + 100),parameter1 + 0x20,parameter1 + 0x38,
+  Camera_Set(*(uint32_t *)(parameter1 + 100),parameter1 + 0x20,parameter1 + 0x38,
                      *(uint32_t *)(parameter1 + 0x60),0x3f800000,0x43960000,unsignedValue2);
   globalData_00b81700 = *(uint32_t *)(parameter1 + 0xdc);
   return;

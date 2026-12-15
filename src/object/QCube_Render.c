@@ -36,7 +36,7 @@ void QCube_Render(int32_t parameter1,char *parameter2,int32_t parameter3)
   }
   QCube_UpdateViewScale();
   Light_ResetFrame();
-  Hazinglayers_OnEvent();
+  Haze_ResetFrame();
   if (globalData_00bcab38 == 0) {
     globalData_0054843c = 1;
     globalData_00a538cc = 0;

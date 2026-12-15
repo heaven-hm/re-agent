@@ -21,12 +21,12 @@ uint32_t AICombat_KneelReload(int32_t parameter1)
   uint32_t unsignedValue2;
   int32_t aiStack_8 [2];
 
-  unsignedValue2 = Table_GetAt(*(int32_t *)(parameter1 + 0x14) + 0x4c4,0);
-  AnimSound_LoadParameters(parameter1,0xffffffff,string_Kneel_Reload_00541aac);
-  AI_WriteChannel(parameter1,1,0x3f800000);
+  unsignedValue2 = WeaponSlots_Get(*(int32_t *)(parameter1 + 0x14) + 0x4c4,0);
+  Debug_Log(parameter1,0xffffffff,string_Kneel_Reload_00541aac);
+  HumanAI_SetChannel(parameter1,1,0x3f800000);
   Weapon_GetAmmo(unsignedValue2,aiStack_8);
   if (aiStack_8[0] != 0) {
-    characterValue1 = Locomotion_GetState(parameter1,1);
+    characterValue1 = HumanAI_InPose(parameter1,1);
     if (characterValue1 != '\0') {
       *(uint8_t *)(parameter1 + 0x3df1) = *(uint8_t *)(parameter1 + 0x3df1) ^ 1;
       return 1;

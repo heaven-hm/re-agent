@@ -34,7 +34,7 @@ void MenuWindow_Draw(int32_t parameter1)
       }
       (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue2;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      integerValue3 = StatusScreen_GetEvent_004E7530();
+      integerValue3 = Screen_GetDrawEvent();
       if ((CodePointer *)(&globalData_00a96ae0)[integerValue3 * 0x180 + (uint32_t)(uint16_t)unsignedPointer4[7]] != (CodePointer *)0x0) {
         (*(CodePointer *)(&globalData_00a96ae0)[integerValue3 * 0x180 + (uint32_t)(uint16_t)unsignedPointer4[7]])(unsignedPointer4);
       }

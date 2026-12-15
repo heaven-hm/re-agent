@@ -25,8 +25,8 @@ void SectorObject_CountMagicLods(int32_t *parameter1,int32_t *parameter2)
     if (parameter2 == (int32_t *)0x0) {
       return;
     }
-    unsignedValue3 = MagicObj_GetTypeId();
-    characterValue2 = TaskType_IsDerivedFrom((int16_t)parameter2[7],unsignedValue3);
+    unsignedValue3 = MagicObj_GetType();
+    characterValue2 = TaskType_IsA((int16_t)parameter2[7],unsignedValue3);
     if (characterValue2 != '\0') {
       pointerValue1 = (int32_t *)parameter2[0x1b];
       if ((pointerValue1 != (int32_t *)0x0) && (*(int32_t *)(*(int32_t *)(*(int32_t *)(*pointerValue1 + 0xc) + 0xc) + 0x20) == 3))

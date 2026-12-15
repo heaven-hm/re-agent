@@ -68,7 +68,7 @@ void TypeWriterBox_Run(int32_t parameter1)
   MenuManager_MarkBusy(*(uint32_t *)(parameter1 + 0x44));
   if ((((globalData_00c28c7f & 0x80) != 0) && ((globalData_00c28c8c & 0x80) != 0)) && ((globalData_00c28c7a & 0x80) != 0)
      ) {
-    AnimSound_LoadParameters(1);
+    Debug_Log(1);
   }
   return;
 }

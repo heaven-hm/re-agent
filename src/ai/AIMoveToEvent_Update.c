@@ -27,7 +27,7 @@ void AIMoveToEvent_Update(uint32_t parameter1,int32_t parameter2)
   else {
     HumanAI_SetRun();
   }
-  AnimSound_LoadParameters
+  Debug_Log
             (parameter1,0xffffffff,string_Move_to_event_d_00541b30,*(uint32_t *)(integerValue1 + 0x20));
   characterValue2 = HumanAI_RunTo(parameter1,*(uint32_t *)(integerValue1 + 0x20),integerValue1 + 8,1);
   if (characterValue2 != '\0') {

@@ -17,6 +17,6 @@
 
 void Display_AddSetModeCallback(uint32_t parameter1)
 {
-  Display_NoMoreDisplayCallbac(parameter1,&globalData_00bcadec);
+  Display_AddCallback(parameter1,&globalData_00bcadec);
   return;
 }

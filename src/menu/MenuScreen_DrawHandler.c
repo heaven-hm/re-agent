@@ -23,7 +23,7 @@ void MenuScreen_DrawHandler(int32_t parameter1)
   uint32_t unsignedValue4;
 
   unsignedValue2 = MenuWindow_GetType();
-  integerValue3 = StatusScreen_GetEvent_004E7530();
+  integerValue3 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue2 + integerValue3 * 0x180])(parameter1);
   MenuScreen_DrawFrame(parameter1);
   if (*(int32_t *)(parameter1 + 0x98) != 0) {
@@ -33,7 +33,7 @@ void MenuScreen_DrawHandler(int32_t parameter1)
   if (integerValue3 != 0) {
     integerValue3 = MenuManager_GetBackgroundFX(*(uint32_t *)(parameter1 + 0x44));
     unsignedValue2 = *(uint16_t *)(integerValue3 + 0x1c);
-    integerValue3 = StatusScreen_GetEvent_004E7530();
+    integerValue3 = Screen_GetDrawEvent();
     codePointer1 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue2 + integerValue3 * 0x180];
     unsignedValue4 = MenuManager_GetBackgroundFX(*(uint32_t *)(parameter1 + 0x44));
     (*codePointer1)(unsignedValue4);

@@ -19,7 +19,7 @@ void Grenade_Close(void)
 {
   uint16_t extraOutputRegister;
 
-  QTask_InitContext(globalData_005be3b8);
+  TaskEvent_Free(globalData_005be3b8);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))));
   return;
 }

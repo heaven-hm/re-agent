@@ -52,7 +52,7 @@ uint32_t Graph_IsInNode(double *parameter1,int32_t parameter2,double parameter3,
   }
   localValue_48 = 0;
   stackUnsignedValue_44 = 0;
-  unsignedValue5 = Vec3_IsZero(&localValue_58);
+  unsignedValue5 = Vec3d_IsZero(&localValue_58);
   if ((char)unsignedValue5 == '\0') {
     Graph_GetNodeMatrix(&localValue_28,parameter2,1);
     floatValue1 = localValue_28 * (float)localValue_58 +

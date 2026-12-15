@@ -25,7 +25,7 @@ void Display_Close(void)
   }
   localValue_8 = Display_GetCloseMethod();
   localValue_4 = 0;
-  RenderMode_ForEach(DisplayRender_Invoke3,&localValue_8);
+  RenderMode_ForEach(Display_CallMethodCB,&localValue_8);
   Direct3D_Shutdown();
   Offscreen_Shutdown();
   globalData_005ca02c = 0;

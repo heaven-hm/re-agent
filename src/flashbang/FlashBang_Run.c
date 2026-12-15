@@ -65,7 +65,7 @@ void FlashBang_Run(int32_t parameter1)
                           + (long double)0.020362176),0,0x3f800000,0x5a,0x1e);
     parameter1 = parameter1 + -1;
   } while (parameter1 != 0);
-  unsignedValue3 = Script_FormatString(string_explo_flash_00540930);
+  unsignedValue3 = Level_GetDynamic(string_explo_flash_00540930);
   integerValue4 = Sound_Play(unsignedValue3);
   if (integerValue4 != 0) {
     Sound_SetPos(integerValue4,unsignedPointer1);
@@ -77,7 +77,7 @@ void FlashBang_Run(int32_t parameter1)
   stackUnsignedValue_4 = 0;
   stackIntegerValue_8 = integerValue2;
   stackUnsignedPointer_c = unsignedPointer1;
-  AI_EventBroadcast(&stackUnsignedValue_1c);
+  HumanAI_Broadcast(&stackUnsignedValue_1c);
   QTask_FindType(integerValue2);
   return;
 }

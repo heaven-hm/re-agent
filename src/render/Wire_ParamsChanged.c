@@ -37,12 +37,12 @@ void Wire_ParamsChanged(int32_t parameter1)
   stackDoubleValue_58 = *(double *)(parameter1 + 0x108) - *(double *)(parameter1 + 0xf0);
   stackDoubleValue_50 = *(double *)(parameter1 + 0x110) - *(double *)(parameter1 + 0xf8);
   stackDoubleValue_48 = *(double *)(parameter1 + 0x118) - *(double *)(parameter1 + 0x100);
-  floatValue6 = (long double)Vec3_Length(&stackDoubleValue_58);
-  Vec3_Normalize(&stackDoubleValue_58);
+  floatValue6 = (long double)Vec3d_Length(&stackDoubleValue_58);
+  Vec3d_Normalize(&stackDoubleValue_58);
   stackFloatValue_64 = (float)stackDoubleValue_58;
   stackFloatValue_60 = (float)stackDoubleValue_50;
   stackFloatValue_5c = (float)stackDoubleValue_48;
-  WeaponType_SetCategory(stackArray_28,&stackFloatValue_64);
+  Matrix_SetYAxis(stackArray_28,&stackFloatValue_64);
   unsignedPointer4 = stackArray_28;
   unsignedPointer5 = (uint32_t *)(parameter1 + 0x70);
   for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
@@ -51,7 +51,7 @@ void Wire_ParamsChanged(int32_t parameter1)
     unsignedPointer5 = unsignedPointer5 + 1;
   }
   *(float *)(parameter1 + 0x9c) = (float)((long double)(double)floatValue6 * (long double)0.000244140625);
-  unsignedValue2 = DynObj_Missing(parameter1 + 0x120);
+  unsignedValue2 = VirModel_Find(parameter1 + 0x120);
   RigidDynCubeObj_SetModel(parameter1,unsignedValue2);
   stackDoubleValue_40 = (*(double *)(parameter1 + 0x108) + *(double *)(parameter1 + 0xf0)) * 0.5;
   stackDoubleValue_38 = (*(double *)(parameter1 + 0xf8) + *(double *)(parameter1 + 0x110)) * 0.5;
@@ -73,8 +73,8 @@ void Wire_ParamsChanged(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue6 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
-  WorldObject_CommitTransform
+  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  DynCube_Move
             (*(uint32_t *)(parameter1 + 0x68),parameter1,&stackDoubleValue_40,(float)(floatValue6 * (long double)floatValue1));
   return;
 }

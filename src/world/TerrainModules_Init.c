@@ -19,13 +19,13 @@ void TerrainModules_Init(void)
 {
   WorldModules_Init();
   QCube_InitTables();
-  AnimSound_LoadParameters();
+  Debug_Log();
   QCube_Init();
-  AnimSound_LoadParameters();
-  AnimSound_LoadParameters();
+  Debug_Log();
+  Debug_Log();
   TerrainMesh_Init();
-  Light_Watermesh();
-  Hazinglayers_Init();
+  WaterMesh_Open();
+  HazeLayer_Open();
   TransparencyList_Init();
   return;
 }

@@ -249,8 +249,8 @@ void SplineObj_Process(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x198) = *(uint32_t *)(integerValue9 + 0x24);
   *(uint8_t *)(parameter1 + 0x1a4) = 0;
   *(uint8_t *)(parameter1 + 0x1a0) = 0;
-  unsignedValue8 = DynObj_Missing(parameter1 + 0x178);
-  RigidDynCubeObj_Init_004C5710(globalData_00a44344,parameter1,unsignedValue8);
+  unsignedValue8 = VirModel_Find(parameter1 + 0x178);
+  RigidDynCubeObj_Init(globalData_00a44344,parameter1,unsignedValue8);
   *(uint32_t *)(parameter1 + 0x19c) = globalData_00a44344;
   if (byteValue6) {
     integerValue9 = Task_FindNext(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));

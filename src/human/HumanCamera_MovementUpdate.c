@@ -87,7 +87,7 @@ void HumanCamera_MovementUpdate(int32_t parameter1)
   int32_t localValue_18;
 
   unsignedValue1 = **(uint32_t **)(parameter1 + 0x68);
-  Mat33_FromEulerAngles
+  Matrix_SetEuler
             (&localValue_174,*(uint32_t *)(parameter1 + 0x108),0,*(uint32_t *)(parameter1 + 0x10c));
   floatValue2 = -*(float *)(parameter1 + 0x114);
   floatValue3 = localValue_170 * floatValue2;
@@ -135,7 +135,7 @@ void HumanCamera_MovementUpdate(int32_t parameter1)
     Coll_Lines(unsignedValue7);
     if (localValue_18 == 0) {
 label_00483866:
-      Mat33_RotateX(&localValue_174,0xbfc90fdb);
+      Matrix_SetRotX(&localValue_174,0xbfc90fdb);
       localValue_b8[0] = localValue_14c * localValue_174 + localValue_148 * localValue_168 + localValue_144 * localValue_15c;
       localValue_b8[1] = localValue_14c * localValue_170 + localValue_148 * localValue_164 + localValue_144 * localValue_158;
       localValue_b8[2] = localValue_14c * localValue_16c + localValue_148 * localValue_160 + localValue_144 * localValue_154;
@@ -170,9 +170,9 @@ label_00483866:
           localValue_18c = localValue_68 - localValue_124;
           localValue_184 = localValue_60 - localValue_11c;
           localValue_17c = localValue_58 - localValue_114;
-          floatValue14 = (long double)Vec3_Length(&localValue_18c);
+          floatValue14 = (long double)Vec3d_Length(&localValue_18c);
           localValue_f0 = (double)floatValue14;
-          Vec3_Normalize(&localValue_18c);
+          Vec3d_Normalize(&localValue_18c);
           *(float *)(parameter1 + 0x110) = (float)localValue_f0;
           doubleValue5 = localValue_f0 - 204.8;
           if (doubleValue5 < 0.0) {
@@ -191,7 +191,7 @@ label_00483866:
     localValue_18c = localValue_68 - localValue_d0;
     localValue_184 = localValue_60 - localValue_c8;
     localValue_17c = localValue_58 - localValue_c0;
-    Vec3_Normalize(&localValue_18c);
+    Vec3d_Normalize(&localValue_18c);
     localValue_18c = localValue_18c * 20.48;
     localValue_184 = localValue_184 * 20.48;
     localValue_17c = localValue_17c * 20.48;

@@ -30,13 +30,13 @@ void MenuButton_LoadParameters(float parameter1)
     parameter1 = 0.0;
   }
   unsignedValue3 = MenuWindow_GetType();
-  integerValue4 = StatusScreen_GetEvent_004E7530();
+  integerValue4 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue3 + integerValue4 * 0x180])(integerValue2);
   if (*(int32_t *)(integerValue2 + 0x94) != 0) {
-    integerValue4 = Display_GetActiveMode();
+    integerValue4 = Display_GetMode();
     integerValue4 = *(int32_t *)(integerValue4 + 4);
     integerValue1 = *(int32_t *)(integerValue2 + 0x20);
-    integerValue5 = Display_GetActiveMode();
+    integerValue5 = Display_GetMode();
     QVertex_DrawFrame(*(uint32_t *)(integerValue2 + 0x94),(float)((integerValue4 >> 1) + -0x140 + integerValue1),
                       (float)((*(int32_t *)(integerValue5 + 8) >> 1) + -0xf0 + *(int32_t *)(integerValue2 + 0x24)),
                       0x43000000,0x43000000,0x43000000,parameter1,0x3f800000,0,0x80000,0);

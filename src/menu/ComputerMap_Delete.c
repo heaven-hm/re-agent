@@ -22,7 +22,7 @@ void ComputerMap_Delete(int32_t parameter1)
   integerValue1 = Computer_GetView();
   globalData_005bdd98 = 0;
   if (*(int32_t *)(parameter1 + 0x90) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x90));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x90));
   }
   if (integerValue1 != 0) {
     Viewport_SetDrawWorld(integerValue1,0);

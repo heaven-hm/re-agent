@@ -25,11 +25,11 @@ void Gun_ReloadHandler(int32_t parameter1,int32_t *parameter2)
   uint32_t *unsignedPointer6;
 
   integerValue1 = *parameter2;
-  unsignedValue4 = Table_GetAt(integerValue1 + 0x4c4,0);
+  unsignedValue4 = WeaponSlots_Get(integerValue1 + 0x4c4,0);
   Weapon_GetType(unsignedValue4);
   *(uint8_t *)(parameter2 + 8) = 0;
   if (*(int32_t *)(parameter1 + 0x1ac) == 0) {
-    characterValue3 = Human_IsActivePlayer(integerValue1);
+    characterValue3 = Human_IsPlayer(integerValue1);
     if (characterValue3 != '\0') {
       HumanPlayer_SetWeaponAnim(integerValue1,7);
     }

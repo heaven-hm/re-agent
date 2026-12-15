@@ -24,12 +24,12 @@ void AIAction_Activate(uint32_t *parameter1,uint32_t parameter2,uint32_t paramet
   uint8_t *stackArrayOfPointers_18 [6];
 
   integerValue2 = HumanAI_AllocParam(globalData_005bda58);
-  unsignedValue3 = Script_GetArg(parameter3,0);
+  unsignedValue3 = Script_GetArgInt(parameter3,0);
   *(uint32_t *)(integerValue2 + 8) = unsignedValue3;
-  unsignedValue1 = Script_GetArg(parameter3,1);
+  unsignedValue1 = Script_GetArgInt(parameter3,1);
   *(uint8_t *)(integerValue2 + 0x14) = unsignedValue1;
-  unsignedValue3 = Script_GetArg(parameter3,2);
-  AI_SelectTarget(FX_LevelQtaskIdDNotDefi,integerValue2,unsignedValue3);
+  unsignedValue3 = Script_GetArgInt(parameter3,2);
+  HumanAI_PushAction(AIActivate_Start,integerValue2,unsignedValue3);
   stackArrayOfPointers_18[0] = (uint8_t *)0x3;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;
   stackArrayOfPointers_18[3] = (uint8_t *)0x40080000;

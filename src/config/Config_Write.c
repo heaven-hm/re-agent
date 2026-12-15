@@ -27,12 +27,12 @@ void Config_Write(uint32_t parameter1)
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  Config_SaveInputOptions(integerValue1);
-  Config_Gocontentcontrolpw(integerValue1);
+  Config_WriteStart(integerValue1);
+  Config_WriteContentControl(integerValue1);
   integerValue2 = 0;
   if (0 < globalData_00bc2380) {
     do {
-      Config_Goplayer(integerValue1,integerValue2);
+      Config_WritePlayer(integerValue1,integerValue2);
       integerValue2 = integerValue2 + 1;
     } while (integerValue2 < globalData_00bc2380);
   }

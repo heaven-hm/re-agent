@@ -20,7 +20,7 @@ uint32_t HumanAI_GetGunAmmo(int32_t parameter1)
   int32_t integerValue1;
   uint32_t localValue_8 [2];
 
-  integerValue1 = Table_GetAt(*(int32_t *)(parameter1 + 0x14) + 0x4c4,0);
+  integerValue1 = WeaponSlots_Get(*(int32_t *)(parameter1 + 0x14) + 0x4c4,0);
   if (integerValue1 == 0) {
     return 0;
   }

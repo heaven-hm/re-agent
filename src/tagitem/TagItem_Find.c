@@ -28,7 +28,7 @@ int32_t * TagItem_Find(int32_t parameter1,uint8_t *parameter2)
   pointerValue2 = *(int32_t **)(parameter1 + 8);
   if (*pointerValue2 != 0) {
     while (pointerValue2 != (int32_t *)0x0) {
-      characterValue3 = TaskType_IsDerivedFrom((int16_t)pointerValue2[7],globalData_00a7a4fc);
+      characterValue3 = TaskType_IsA((int16_t)pointerValue2[7],globalData_00a7a4fc);
       if (characterValue3 != '\0') {
         bytePointer4 = (uint8_t *)(pointerValue2 + 8);
         bytePointer6 = parameter2;

@@ -23,7 +23,7 @@ void AIFunction_GetScriptIntegerValue(int32_t *parameter1,uint32_t parameter2,ui
   double stackDoubleValue_10;
   uint8_t *stackUnsignedPointer_8;
 
-  integerValue1 = Script_GetArg(parameter3,0);
+  integerValue1 = Script_GetArgInt(parameter3,0);
   stackUnsignedPointer_8 = &globalData_00567c74;
   aiStack_18[0] = *(int32_t *)(globalData_005bda58 + 0x3ad4 + integerValue1 * 4);
   stackDoubleValue_10 = (double)aiStack_18[0];

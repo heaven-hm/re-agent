@@ -39,27 +39,27 @@ void Task_New_004F0780(int32_t *parameter1,uint32_t parameter2,uint32_t paramete
     } while( true );
   }
   globalData_00a70c74 = Script_GetArgLine(parameter3,0);
-  stackIntegerValue_c8 = Script_GetArg(parameter3,0);
+  stackIntegerValue_c8 = Script_GetArgInt(parameter3,0);
   Script_GetArgString(parameter3,1,stackArray_64,100);
   stackIntegerValue_cc = 3;
   Script_GetArgString(parameter3,2,stackArray_a4,0x40);
   if (globalData_00a758bc == '\0') {
-    unsignedValue2 = QTask_QtaskTypeSNotDefined(stackArray_64,0);
-    integerValue3 = Object_Create(parameter2,unsignedValue2);
+    unsignedValue2 = TaskType_Find(stackArray_64,0);
+    integerValue3 = Task_New_004F0780(parameter2,unsignedValue2);
   }
   else {
-    unsignedValue2 = QTask_QtaskTypeSNotDefined(stackArray_64,0);
-    integerValue3 = QTask_RegisterEventCallback(parameter2,unsignedValue2);
+    unsignedValue2 = TaskType_Find(stackArray_64,0);
+    integerValue3 = Task_NewHead(parameter2,unsignedValue2);
     globalData_00a758bc = '\0';
   }
   if (globalData_00a758a8 == 0) {
     globalData_00a758a8 = integerValue3;
   }
-  AnimSound_LoadParameters(integerValue3,stackArray_a4);
+  Debug_Log(integerValue3,stackArray_a4);
   if (-1 < stackIntegerValue_c8) {
     integerValue4 = Task_FindById(stackIntegerValue_c8);
     if (integerValue4 == 0) {
-      Script_LevelqtaskidDAlready(stackIntegerValue_c8,integerValue3);
+      Level_SetTaskId(stackIntegerValue_c8,integerValue3);
     }
     else {
       stackIntegerValue_c8 = -1;
@@ -109,7 +109,7 @@ void Task_New_004F0780(int32_t *parameter1,uint32_t parameter2,uint32_t paramete
   if (integerValue4 != 0) {
     do {
       stackIntegerValue_cc = integerValue3 + 1;
-      Script_GetArg(parameter3,integerValue3);
+      Script_GetArgInt(parameter3,integerValue3);
       integerValue4 = Script_HasArg(parameter3,stackIntegerValue_cc);
       integerValue3 = stackIntegerValue_cc;
     } while (integerValue4 != 0);

@@ -26,14 +26,14 @@ int32_t TextureModifier_NewChild(uint32_t parameter1,int32_t parameter2,uint32_t
   uint32_t *unsignedPointer5;
   uint32_t *unsignedPointer6;
 
-  characterValue1 = QHash_ValueGet();
+  characterValue1 = Mem_GetMode();
   if (characterValue1 == '\0') {
-    QHash_ValueSet();
-    integerValue2 = Object_Create(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),0);
+    Mem_SetDefaultMode();
+    integerValue2 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),0);
     Mem_ClearMode();
   }
   else {
-    integerValue2 = Object_Create(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),0);
+    integerValue2 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a8f0) & 0xFFFFULL))),0);
   }
   *(uint8_t *)(integerValue2 + 0xd4) = 1;
   *(uint32_t *)(integerValue2 + 0xb8) = *(uint32_t *)(parameter2 + 0xb8);

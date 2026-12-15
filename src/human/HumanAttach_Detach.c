@@ -27,7 +27,7 @@ void HumanAttach_Detach(int32_t parameter1,uint32_t parameter2)
   stackUnsignedValue_c = 0;
   stackUnsignedValue_8 = 0;
   stackUnsignedValue_4 = 0;
-  unsignedValue1 = Script_FormatString(parameter1 + 0x20,parameter1 + 0x70,parameter1 + 0x128,&stackUnsignedValue_c);
+  unsignedValue1 = Level_GetDynamic(parameter1 + 0x20,parameter1 + 0x70,parameter1 + 0x128,&stackUnsignedValue_c);
   integerValue2 = GenericPhysicsObj_New(unsignedValue1);
   unsignedValue3 = Game_GetEvent9();
   if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c)] !=

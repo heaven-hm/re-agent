@@ -23,7 +23,7 @@ uint32_t GraphStream_ReadVec3d(int32_t parameter1,uint32_t *parameter2)
   uint32_t localValue_1b [6];
 
   File_Flush(*(uint32_t *)(parameter1 + 4));
-  Resource_Unpack(*(uint32_t *)(parameter1 + 4),&localValue_1c,0x19);
+  File_Read(*(uint32_t *)(parameter1 + 4),&localValue_1c,0x19);
   unsignedPointer2 = localValue_1b;
   for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
     *parameter2 = *unsignedPointer2;

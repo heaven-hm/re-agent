@@ -21,8 +21,8 @@ int32_t SimpointObjContainer_Add (int32_t parameter1,uint32_t parameter2,uint32_
   int32_t integerValue2;
   uint32_t *unsignedPointer3;
 
-  integerValue1 = Object_Create(parameter1,parameter2,0);
-  integerValue2 = DynObj_Missing(parameter1 + 0x24);
+  integerValue1 = Task_New(parameter1,parameter2,0);
+  integerValue2 = VirModel_Find(parameter1 + 0x24);
   if (integerValue2 == 0) {
     Error_Show(string_VirModel_is_null_0054033c);
     do {

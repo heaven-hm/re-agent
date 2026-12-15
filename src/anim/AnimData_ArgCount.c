@@ -19,7 +19,7 @@ void AnimData_ArgCount(uint32_t parameter1,int32_t *parameter2)
 {
   int32_t integerValue1;
 
-  integerValue1 = Script_GetArg(parameter2[2],parameter2[1]);
+  integerValue1 = Script_GetArgInt(parameter2[2],parameter2[1]);
   *parameter2 = integerValue1 * 2 + 1;
   return;
 }

@@ -46,8 +46,8 @@ void EditRigidObjAttachedToBone_Create(int32_t parameter1)
   localValue_c = 0;
   localValue_8 = 0;
   localValue_4 = 0;
-  RigidDynCubeObj_Init_004C5710(globalData_00a44344,parameter1,0);
-  floatValue1 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),2);
+  RigidDynCubeObj_Init(globalData_00a44344,parameter1,0);
+  floatValue1 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
   DynCube_Add(*(uint32_t *)(parameter1 + 0x68),parameter1,&localValue_18,(float)floatValue1);
   return;
 }

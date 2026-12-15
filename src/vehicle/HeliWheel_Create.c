@@ -24,7 +24,7 @@ void HeliWheel_Create(int32_t parameter1,uint32_t *parameter2)
   uint32_t *unsignedPointer5;
   long double floatValue6;
 
-  integerValue2 = DynObj_Missing(*parameter2);
+  integerValue2 = VirModel_Find(*parameter2);
   if (integerValue2 == 0) {
     Error_Show(string_VirModel_s_not_available_0053badc,*parameter2);
     do {
@@ -45,7 +45,7 @@ void HeliWheel_Create(int32_t parameter1,uint32_t *parameter2)
     unsignedPointer4 = unsignedPointer4 + 1;
     unsignedPointer5 = unsignedPointer5 + 1;
   }
-  RigidDynCubeObj_Init_004C5710(parameter2[1],parameter1,integerValue2);
+  RigidDynCubeObj_Init(parameter2[1],parameter1,integerValue2);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
   }
@@ -63,7 +63,7 @@ void HeliWheel_Create(int32_t parameter1,uint32_t *parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue6 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),2);
+  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
   DynCube_Add(parameter2[1],parameter1,parameter2 + 2,(float)(floatValue6 * (long double)floatValue1));
   unsignedPointer4 = parameter2 + 0xe;
   unsignedPointer5 = (uint32_t *)(parameter1 + 0x70);

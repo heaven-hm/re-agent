@@ -24,15 +24,15 @@ void Viewport_Init(void)
   uint32_t *unsignedPointer3;
 
   unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_Register(string_ViewportQTask_0054d990,200,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_ViewportQTask_0054d990,200,unsignedValue1);
   globalData_0054d98c = (uint16_t)unsignedValue1;
   QTask_TriggerEvent(unsignedValue1,1,SubLevel_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054d98c) & 0xFFFFULL))),2,ViewportQTask_LoadParameters);
-  unsignedValue1 = StatusScreen_GetEvent_004E7530(ViewportQTask_Setup);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054d98c) & 0xFFFFULL))),2,Viewport_Delete);
+  unsignedValue1 = Screen_GetDrawEvent(ViewportQTask_Setup);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054d98c) & 0xFFFFULL))),unsignedValue1);
   globalData_00a5ec64 = 1;
-  Display_AddFrameCallback(ViewportQTask_Process);
-  ViewportQTask_Process();
+  Display_AddFrameCallback(Viewport_ResetFrame);
+  Viewport_ResetFrame();
   unsignedPointer3 = &globalData_00a5ebe0;
   for (integerValue2 = 0xf; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
     *unsignedPointer3 = 0;

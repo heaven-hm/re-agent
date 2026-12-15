@@ -26,9 +26,9 @@ void Grenade_ParseArgsHandler(uint32_t parameter1,uint32_t *parameter2)
   integerValue1 = parameter2[2];
   unsignedValue2 = parameter2[1];
   floatPointer3 = (float *)*parameter2;
-  floatValue5 = (long double)Profile_ValueSet(unsignedValue2,integerValue1);
+  floatValue5 = (long double)Script_GetArgReal(unsignedValue2,integerValue1);
   *floatPointer3 = (float)floatValue5;
-  floatValue4 = (float)Script_GetArg(unsignedValue2,integerValue1 + 1);
+  floatValue4 = (float)Script_GetArgInt(unsignedValue2,integerValue1 + 1);
   floatPointer3[1] = floatValue4;
   return;
 }

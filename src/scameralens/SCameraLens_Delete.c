@@ -20,12 +20,12 @@ void SCameraLens_Delete(int32_t parameter1)
   uint32_t unsignedValue1;
 
   if (*(int32_t *)(parameter1 + 0x25c4) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x25c4));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x25c4));
     *(uint32_t *)(parameter1 + 0x25c4) = 0;
   }
   unsignedValue1 = Game_GetTaskList3(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
-  DynObj_TryingToRemoveUnrigi(globalData_0057c18c,parameter1);
+  QTaskList_Remove(unsignedValue1);
+  QTaskList_Remove(globalData_0057c18c,parameter1);
   Sector_RemoveObject(parameter1);
   DynCube_Remove(*(uint32_t *)(parameter1 + 0x68),parameter1);
   AIDetection_RemoveRefs(parameter1 + 0x188);

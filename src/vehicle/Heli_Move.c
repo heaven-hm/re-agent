@@ -108,9 +108,9 @@ label_00431ebd:
     localValue_74 = floatValue4 * *(float *)(integerValue3 + 0xc) * *(float *)(integerValue10 + 8);
     localValue_20 = 0.0;
     localValue_28 = floatValue6 * *(float *)(integerValue3 + 0x14) * floatValue2 * *(float *)(integerValue10 + 8) * 0.08;
-    ForceAccumulator_Add(integerValue1,localValue_50);
-    ForceAccumulator_Add(integerValue1,&localValue_74);
-    ForceAccumulator_Add(integerValue1,&localValue_28);
+    Body_AddForce(integerValue1,localValue_50);
+    Body_AddForce(integerValue1,&localValue_74);
+    Body_AddForce(integerValue1,&localValue_28);
   }
   if ((*(int32_t *)(parameter1 + 0x1b8) == 0) && (2.0 < *(float *)(parameter1 + 0xf8))) {
     floatValue7 = *(float *)(parameter1 + 0x70);
@@ -131,7 +131,7 @@ label_00431ebd:
         floatValue7 = floatValue7 * -0.7;
       }
     }
-    Mat33_RotateX(&localValue_28,
+    Matrix_SetRotX(&localValue_28,
                   floatValue7 * *(float *)(*(int32_t *)(*(int32_t *)(parameter1 + 0x1b4) + 0x2d4) + 0x14) *
                   0.00029088822);
     localValue_50[0] = localValue_1c * *(float *)(parameter1 + 0x74) +
@@ -191,7 +191,7 @@ label_00431ebd:
         }
         (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue9;
         globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        unsignedValue9 = MagicObj_GetEventId();
+        unsignedValue9 = MagicObj_GetMoveEvent();
         if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue9 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer12[7]] !=
             (CodePointer *)0x0) {
           (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue9 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer12[7]])

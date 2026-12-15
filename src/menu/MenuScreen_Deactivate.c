@@ -23,7 +23,7 @@ void MenuScreen_Deactivate(int32_t parameter1)
   if (*(int32_t *)(parameter1 + 0x1a0) != 0) {
     Task_GetName(stackArray_100,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_nUserData_0053b828,stackArray_100);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     *(uint32_t *)(parameter1 + 0x1a0) = 0;
   }
   return;

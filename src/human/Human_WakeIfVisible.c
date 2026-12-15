@@ -43,7 +43,7 @@ void Human_WakeIfVisible(int32_t parameter1)
     localValue_c = localValue_18;
     localValue_8 = localValue_14;
     localValue_4 = localValue_10;
-    integerValue1 = Render_DrawBoneMesh(&localValue_c,*(uint32_t *)(parameter1 + 0xa0),localValue_1c);
+    integerValue1 = Mesh3D_Exclude(&localValue_c,*(uint32_t *)(parameter1 + 0xa0),localValue_1c);
     if (integerValue1 == 0) {
       integerValue1 = Mesh3D_GetBoneMeshLOD(parameter1);
       if ((integerValue1 != -1) && (integerValue1 < 4)) {

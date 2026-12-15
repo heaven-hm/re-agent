@@ -26,7 +26,7 @@ uint32_t Script_ParseExpr(char *parameter1)
   uint8_t localValue_830 [48];
   uint8_t localValue_800 [2048];
 
-  Script_BufInit(localValue_830,localValue_850,localValue_800,0x800);
+  Lexer_Init(localValue_830,localValue_850,localValue_800,0x800);
   unsignedValue3 = 0xffffffff;
   codePointer4 = parameter1;
   do {

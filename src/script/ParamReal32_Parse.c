@@ -19,8 +19,8 @@ void ParamReal32_Parse(float *parameter1,int32_t *parameter2)
 {
   long double floatValue1;
 
-  Script_TooFewParametersInLi(parameter2,1);
-  floatValue1 = (long double)Profile_ValueSet(parameter2[1],*parameter2);
+  ParamCursor_Need(parameter2,1);
+  floatValue1 = (long double)Script_GetArgReal(parameter2[1],*parameter2);
   *parameter1 = (float)floatValue1;
   *parameter2 = *parameter2 + 1;
   return;

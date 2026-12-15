@@ -51,38 +51,38 @@ void Soldier_Update(int32_t parameter1)
   ;
   Human_FireAnimTrigger(parameter1);
   if (*(int32_t *)(parameter1 + 0x76c) == 0) {
-    Human_MovementIntegrator();
+    Human_UpdateMove();
   }
   else {
-    Human_AttachedMovement();
+    Human_MoveOnPlatform();
   }
   HumanView_UpdateBody(*(uint32_t *)(parameter1 + 0x4ec),parameter1);
-  Muzzle_Eye(parameter1);
+  Human_UpdateWeapon(parameter1);
   Human_SendPosition(parameter1);
   Soldier_Footstep(parameter1);
   floatValue2 = *(float *)(parameter1 + 0x66c);
   if (*(float *)(parameter1 + 0x66c) < 0.0) {
     floatValue2 = -floatValue2;
   }
-  Human_DebugLog(parameter1,string_Speed_Z_m_s_2f_0053909c,(double)(floatValue2 * 0.00024414062 * 30.0));
+  Human_printf(parameter1,string_Speed_Z_m_s_2f_0053909c,(double)(floatValue2 * 0.00024414062 * 30.0));
   unsignedValue5 = Human_GetGround(parameter1);
-  Human_DebugLog(parameter1,string_Ground_task_x_00539088,unsignedValue5);
-  Human_DebugLog(parameter1,string_Attach_task_x_00539074,*(uint32_t *)(parameter1 + 0x76c));
-  Human_DebugLog(parameter1,string_Delta_move_pos_X_2f_0053905c,(double)*(float *)(parameter1 + 0x728));
-  Human_DebugLog(parameter1,string_Delta_move_pos_Y_2f_00539044,(double)*(float *)(parameter1 + 0x72c));
-  Human_DebugLog(parameter1,string_Delta_move_pos_Z_2f_0053902c,(double)*(float *)(parameter1 + 0x730));
-  Human_DebugLog(parameter1,string_Delta_move_Alpha_2f_00539014,(double)*(float *)(parameter1 + 0x75c));
-  Human_DebugLog(parameter1,string_Delta_move_Beta_2f_00538ffc,(double)*(float *)(parameter1 + 0x760));
-  Human_DebugLog(parameter1,string_Delta_move_Gamma_2f_00538fe4,(double)*(float *)(parameter1 + 0x764));
-  Human_DebugLog(parameter1,string_Distance_to_ground_from_feet_00538fbc,
+  Human_printf(parameter1,string_Ground_task_x_00539088,unsignedValue5);
+  Human_printf(parameter1,string_Attach_task_x_00539074,*(uint32_t *)(parameter1 + 0x76c));
+  Human_printf(parameter1,string_Delta_move_pos_X_2f_0053905c,(double)*(float *)(parameter1 + 0x728));
+  Human_printf(parameter1,string_Delta_move_pos_Y_2f_00539044,(double)*(float *)(parameter1 + 0x72c));
+  Human_printf(parameter1,string_Delta_move_pos_Z_2f_0053902c,(double)*(float *)(parameter1 + 0x730));
+  Human_printf(parameter1,string_Delta_move_Alpha_2f_00539014,(double)*(float *)(parameter1 + 0x75c));
+  Human_printf(parameter1,string_Delta_move_Beta_2f_00538ffc,(double)*(float *)(parameter1 + 0x760));
+  Human_printf(parameter1,string_Delta_move_Gamma_2f_00538fe4,(double)*(float *)(parameter1 + 0x764));
+  Human_printf(parameter1,string_Distance_to_ground_from_feet_00538fbc,
                  *(double *)(parameter1 + 0x710) * 0.000244140625);
-  Human_DebugLog(parameter1,string_Ground_angle_3f_00538fa8,
+  Human_printf(parameter1,string_Ground_angle_3f_00538fa8,
                  (double)(*(float *)(parameter1 + 0x718) * 57.295776));
-  Human_DebugLog(parameter1,string_Delta_translation_X_2f_00538f8c,(double)*floatPointer1);
-  Human_DebugLog(parameter1,string_Delta_translation_Y_2f_00538f70,(double)*(float *)(parameter1 + 0x524));
-  Human_DebugLog(parameter1,string_Delta_translation_Z_2f_00538f54,(double)*(float *)(parameter1 + 0x528));
+  Human_printf(parameter1,string_Delta_translation_X_2f_00538f8c,(double)*floatPointer1);
+  Human_printf(parameter1,string_Delta_translation_Y_2f_00538f70,(double)*(float *)(parameter1 + 0x524));
+  Human_printf(parameter1,string_Delta_translation_Z_2f_00538f54,(double)*(float *)(parameter1 + 0x528));
   if ((*(uint8_t *)(parameter1 + 0x2f4) & 4) != 0) {
-    Human_DebugLog(parameter1,string_Ground_00538f48);
+    Human_printf(parameter1,string_Ground_00538f48);
   }
   return;
 }

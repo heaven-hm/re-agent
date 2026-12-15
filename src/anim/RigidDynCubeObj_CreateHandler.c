@@ -24,14 +24,14 @@ void RigidDynCubeObj_CreateHandler(int32_t parameter1,uint32_t *parameter2)
   long double floatValue5;
 
   if (parameter2 != (uint32_t *)0x0) {
-    integerValue2 = DynObj_Missing(*parameter2);
+    integerValue2 = VirModel_Find(*parameter2);
     if (integerValue2 == 0) {
       Error_Show(string_VirModel_s_not_available_0053badc,*parameter2);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    RigidDynCubeObj_Init_004C5710(parameter2[1],parameter1,integerValue2);
+    RigidDynCubeObj_Init(parameter2[1],parameter1,integerValue2);
     if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
       floatValue1 = *(float *)(parameter1 + 0xa0);
     }
@@ -49,7 +49,7 @@ void RigidDynCubeObj_CreateHandler(int32_t parameter1,uint32_t *parameter2)
     else {
       floatValue1 = *(float *)(parameter1 + 0x98);
     }
-    floatValue5 = (long double)Render_ComputeNormals
+    floatValue5 = (long double)VirModel_GetRadius
                                (*(uint32_t *)(parameter1 + 0x6c),*(uint32_t *)(parameter1 + 0xd4));
     DynCube_Add(parameter2[1],parameter1,parameter2 + 2,(float)(floatValue5 * (long double)floatValue1));
     unsignedPointer3 = parameter2 + 0xe;
@@ -59,7 +59,7 @@ void RigidDynCubeObj_CreateHandler(int32_t parameter1,uint32_t *parameter2)
       unsignedPointer3 = unsignedPointer3 + 1;
       unsignedPointer4 = unsignedPointer4 + 1;
     }
-    Car_GunCreate(parameter1,parameter1,parameter1);
+    RigidDynCubeObj_CreateMagicObjs(parameter1,parameter1,parameter1);
     *(uint32_t *)(parameter1 + 0xc0) = 0;
     *(uint32_t *)(parameter1 + 0xc4) = 0;
     *(uint32_t *)(parameter1 + 200) = 0;

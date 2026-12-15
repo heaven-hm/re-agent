@@ -19,7 +19,7 @@ void TerraDrawTask_New(uint32_t parameter1,uint32_t parameter2)
 {
   int32_t integerValue1;
 
-  integerValue1 = Object_Create(parameter1,globalData_0054d9a0,0);
+  integerValue1 = Task_New(parameter1,globalData_0054d9a0,0);
   *(uint32_t *)(integerValue1 + 0x20) = parameter2;
   return;
 }

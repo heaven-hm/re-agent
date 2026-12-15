@@ -38,7 +38,7 @@ void Wheel_Run(float parameter1)
   integerValue6 = (int32_t)parameter1;
   integerValue2 = *(int32_t *)((int32_t)parameter1 + 0x130);
   unsignedValue9 = Vehicle_GetType();
-  characterValue7 = TaskType_IsDerivedFrom
+  characterValue7 = TaskType_IsA
                     (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)((int32_t)parameter1 + 0x130) + 0x1c)) & 0xFFFFULL))),
                      unsignedValue9);
   if (characterValue7 != '\0') {
@@ -72,7 +72,7 @@ void Wheel_Run(float parameter1)
         }
       }
       if (*(char *)(integerValue5 + 0x261) != '\0') {
-        floatValue13 = (long double)Vehicle_InitPlane(integerValue3,integerValue11);
+        floatValue13 = (long double)Car_GetTrackFactor(integerValue3,integerValue11);
         parameter1 = (float)(floatValue13 * (long double)parameter1);
       }
       integerValue5 = integerValue5 + *(int32_t *)(integerValue6 + 0x148) * 0x14;
@@ -85,7 +85,7 @@ void Wheel_Run(float parameter1)
       }
       if ((*(float *)(integerValue6 + 0x13c) != 0.0) && (-1 < *(int32_t *)(integerValue5 + 0x124))) {
         integerValue4 = *(int32_t *)(*(int32_t *)(integerValue6 + 0x14c) + 0x2d4);
-        Vehicle_UpdateRudder
+        Car_LiftJoint
                   (integerValue3,*(int32_t *)(integerValue5 + 0x124),
                    *(float *)(integerValue6 + 0x13c) * *(float *)(integerValue4 + 0x2ec),
                    *(uint32_t *)(integerValue4 + 0x2ec));

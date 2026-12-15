@@ -27,18 +27,18 @@ void SCameraLens_UpdateSounds(int32_t parameter1)
   pointerValue1 = *(int32_t **)(parameter1 + 0x25c4);
   integerValue3 = *(int32_t *)(parameter1 + 0x25d0);
   if ((pointerValue1 != (int32_t *)0x0) && (integerValue4 = *pointerValue1, integerValue4 == 0)) {
-    Qtask_UpdateList(pointerValue1);
+    TaskRef_Remove(pointerValue1);
     *(uint32_t *)(parameter1 + 0x25c4) = 0;
   }
   if (*(int32_t *)(integerValue3 + 0x16c) == 0) {
     if (integerValue4 != 0) {
       Sound_Stop(integerValue4);
-      Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x25c4));
+      TaskRef_Remove(*(uint32_t *)(parameter1 + 0x25c4));
       *(uint32_t *)(parameter1 + 0x25c4) = 0;
     }
   }
   else if (integerValue4 == 0) {
-    unsignedValue2 = Script_FormatString(string_camera_beep_s_0053c618);
+    unsignedValue2 = Level_GetDynamic(string_camera_beep_s_0053c618);
     integerValue4 = Sound_Play(unsignedValue2);
     if (integerValue4 != 0) {
       Sound_SetPos(integerValue4,parameter1 + 0x20);
@@ -60,7 +60,7 @@ void SCameraLens_UpdateSounds(int32_t parameter1)
     else {
       codePointer5 = string_camera_beep_al_0053c608;
     }
-    unsignedValue2 = Script_FormatString(codePointer5);
+    unsignedValue2 = Level_GetDynamic(codePointer5);
     integerValue3 = Sound_Play(unsignedValue2);
     *(int32_t *)(parameter1 + 0x25c8) = integerValue3;
     if (integerValue3 != 0) {

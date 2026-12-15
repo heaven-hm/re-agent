@@ -55,7 +55,7 @@ void AlarmLight_Run(int32_t parameter1)
     if (*(char *)(parameter1 + 0x1a0) != '\0') goto label_0043a337;
     integerValue8 = parameter1 + 0x130;
   }
-  unsignedValue4 = DynObj_Missing(integerValue8);
+  unsignedValue4 = VirModel_Find(integerValue8);
   RigidDynCubeObj_SetModel(parameter1,unsignedValue4);
 label_0043a337:
   unsignedPointer6 = *(uint32_t **)(parameter1 + 8);

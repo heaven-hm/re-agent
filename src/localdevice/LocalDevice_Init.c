@@ -22,21 +22,21 @@ uint32_t LocalDevice_Init(uint32_t parameter1)
 
   unsignedValue1 = Device_New();
   Device_SetInit(unsignedValue1,LocalDevice_Init);
-  Device_SetShutdown(unsignedValue1,AnimSound_LoadParameters);
-  Device_SetOpen(unsignedValue1,AnimSpline_ProcessIllegalopenmodeX);
+  Device_SetShutdown(unsignedValue1,Debug_Log);
+  Device_SetOpen(unsignedValue1,LocalDevice_Open);
   Device_SetClose(unsignedValue1,LocalDevice_Close);
   Device_SetRead(unsignedValue1,LocalDevice_Read);
   Device_SetWrite(unsignedValue1,LocalDevice_Write);
   Device_SetSeek(unsignedValue1,LocalDevice_Seek);
   Device_SetTell(unsignedValue1,LocalDevice_Tell);
   Device_SetSize(unsignedValue1,LocalDevice_Size);
-  Device_SetEof(unsignedValue1,AnimSpline_Invoke11);
+  Device_SetEof(unsignedValue1,LocalDevice_Eof);
   Device_SetUnused(unsignedValue1,LocalDevice_GetUnused);
   Device_SetError(unsignedValue1,LocalDevice_GetError);
   Device_SetControl(unsignedValue1,LocalDevice_Control);
   Device_SetEnumDir(unsignedValue1,LocalDevice_EnumDir);
   Device_SetGetTime(unsignedValue1,LocalDevice_GetTime);
-  Device_SetDelete(unsignedValue1,AnimSpline_Invoke4);
+  Device_SetDelete(unsignedValue1,LocalDevice_Delete);
   Device_SetName(unsignedValue1,parameter1);
   unsignedPointer2 = &globalData_00a7b6e8;
   do {

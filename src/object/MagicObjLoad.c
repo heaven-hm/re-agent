@@ -17,6 +17,6 @@
 
 void MagicObjLoad(uint32_t parameter1)
 {
-  Sys_IllegalDeviceNameInP(parameter1,MagicObj_LoadDirEntry,0);
+  File_ScanDir(parameter1,MagicObj_LoadDirEntry,0);
   return;
 }

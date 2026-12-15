@@ -89,7 +89,7 @@ void Gun_FireHandler(int32_t parameter1,char *parameter2)
   stackIntegerValue_124 = *(int32_t *)(parameter1 + 0x128);
   if (*(uint32_t **)(parameter2 + 4) == (uint32_t *)0x0) {
     doublePointer1 = (double *)(parameter1 + 0x150);
-    WeaponType_UpdateAnim(doublePointer1,parameter1,2);
+    Model_GetPoint(doublePointer1,parameter1,2);
     *doublePointer1 = *(double *)(parameter1 + 0x20) + *doublePointer1;
     *(double *)(parameter1 + 0x158) = *(double *)(parameter1 + 0x28) + *(double *)(parameter1 + 0x158);
     *(double *)(parameter1 + 0x160) = *(double *)(parameter1 + 0x30) + *(double *)(parameter1 + 0x160);
@@ -138,7 +138,7 @@ void Gun_FireHandler(int32_t parameter1,char *parameter2)
     else {
       integerValue9 = stackIntegerValue_124 + 0x6b0;
     }
-    unsignedValue6 = Script_FormatString(integerValue9);
+    unsignedValue6 = Level_GetDynamic(integerValue9);
     integerValue9 = Sound_Play(unsignedValue6);
   }
   else {
@@ -148,14 +148,14 @@ void Gun_FireHandler(int32_t parameter1,char *parameter2)
       if (*pointerValue2 != 0) {
         Sound_Stop(*pointerValue2);
       }
-      Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x194));
+      TaskRef_Remove(*(uint32_t *)(parameter1 + 0x194));
       *(uint32_t *)(parameter1 + 0x194) = 0;
-      unsignedValue6 = Script_FormatString(stackIntegerValue_124 + 0x6c0);
+      unsignedValue6 = Level_GetDynamic(stackIntegerValue_124 + 0x6c0);
       integerValue9 = Sound_Play(unsignedValue6);
     }
     else {
       if (pointerValue2 == (int32_t *)0x0) {
-        unsignedValue6 = Script_FormatString(stackIntegerValue_124 + 0x6b0);
+        unsignedValue6 = Level_GetDynamic(stackIntegerValue_124 + 0x6b0);
         integerValue9 = Sound_Play(unsignedValue6);
         if (integerValue9 != 0) {
           unsignedPointer7 = (uint32_t *)TaskRef_Add(integerValue9);
@@ -173,7 +173,7 @@ void Gun_FireHandler(int32_t parameter1,char *parameter2)
 label_00478dca:
   parameter2[1] = stackCharacterValue_132;
   if (stackCharacterValue_132 != '\0') {
-    WeaponType_SetCategory(afStack_80,unsignedPointer11);
+    Matrix_SetYAxis(afStack_80,unsignedPointer11);
     floatPointer13 = *(float **)(parameter2 + 0xc);
     floatPointer12 = afStack_80;
     floatPointer14 = afStack_28;
@@ -218,7 +218,7 @@ label_00478dca:
           unsignedValue6 = Game_GetRandom();
           floatValue15 = (long double)Random_Float(unsignedValue6);
           lStack_110 = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(lStack_110), 4)) << 32) | ((uint64_t)((float)(floatValue15 * (long double)6.2831855)) & 0xFFFFFFFFULL)));
-          Mat33_FromEulerAngles
+          Matrix_SetEuler
                     (&stackFloatValue_104,stackFloatValue_108 * stackFloatValue_114,(float)(floatValue15 * (long double)6.2831855),0);
           afStack_dc[0] =
                stackFloatValue_104 * afStack_80[0] + stackFloatValue_f8 * afStack_80[1] + stackFloatValue_ec * afStack_80[2];
@@ -295,7 +295,7 @@ label_00478dca:
         integerValue10 = integerValue10 + 1;
       } while (integerValue10 < *(int32_t *)(integerValue9 + 0x640));
     }
-    WeaponType_UpdateAnim(&stackDoubleValue_58,parameter1,3);
+    Model_GetPoint(&stackDoubleValue_58,parameter1,3);
     stackDoubleValue_58 = stackDoubleValue_58 + *(double *)(parameter1 + 0x20);
     stackDoubleValue_50 = stackDoubleValue_50 + *(double *)(parameter1 + 0x28);
     stackDoubleValue_48 = stackDoubleValue_48 + *(double *)(parameter1 + 0x30);
@@ -312,7 +312,7 @@ label_00478dca:
       integerValue10 = ((integerValue10 + 4) * 0x3e8000) / 0x1a5e0;
       lStack_110 = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(lStack_110), 4)) << 32) | ((uint64_t)(integerValue10) & 0xFFFFFFFFULL)));
       stackFloatValue_130 = (float)integerValue10;
-      Mat33_RotateY(&stackFloatValue_104,-stackFloatValue_114);
+      Matrix_SetRotY(&stackFloatValue_104,-stackFloatValue_114);
       floatValue3 = stackFloatValue_104 * stackFloatValue_130 + stackFloatValue_100 * stackFloatValue_12c + stackFloatValue_fc * stackFloatValue_128;
       floatValue5 = stackFloatValue_f8 * stackFloatValue_130 + stackFloatValue_f4 * stackFloatValue_12c + stackFloatValue_f0 * stackFloatValue_128;
       floatValue4 = stackFloatValue_ec * stackFloatValue_130 + stackFloatValue_e8 * stackFloatValue_12c + stackFloatValue_e4 * stackFloatValue_128;
@@ -325,10 +325,10 @@ label_00478dca:
       stackFloatValue_130 = stackFloatValue_120 + stackFloatValue_b4;
       stackFloatValue_12c = stackFloatValue_11c + stackFloatValue_b0;
       stackFloatValue_128 = stackFloatValue_118 + stackFloatValue_ac;
-      unsignedValue6 = Script_FormatString(&stackDoubleValue_58,&stackFloatValue_130,(float *)(parameter1 + 0x70),integerValue9 + 0x62c);
-      Gun_SpawnCasing(unsignedValue6);
+      unsignedValue6 = Level_GetDynamic(&stackDoubleValue_58,&stackFloatValue_130,(float *)(parameter1 + 0x70),integerValue9 + 0x62c);
+      GunCasing_New(unsignedValue6);
     }
-    WeaponType_UpdateAnim(&stackDoubleValue_40,parameter1,2);
+    Model_GetPoint(&stackDoubleValue_40,parameter1,2);
     stackDoubleValue_40 = stackDoubleValue_40 + *(double *)(parameter1 + 0x20);
     stackDoubleValue_38 = stackDoubleValue_38 + *(double *)(parameter1 + 0x28);
     stackDoubleValue_30 = stackDoubleValue_30 + *(double *)(parameter1 + 0x30);
@@ -337,7 +337,7 @@ label_00478dca:
       if (integerValue10 != 0) {
         QTask_FindType(integerValue10);
       }
-      Qtask_UpdateList(*(uint32_t *)(parameter1 + 400));
+      TaskRef_Remove(*(uint32_t *)(parameter1 + 400));
       *(uint32_t *)(parameter1 + 400) = 0;
     }
     integerValue10 = *(int32_t *)(integerValue9 + 0x644);

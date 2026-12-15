@@ -26,7 +26,7 @@ int32_t WeaponType_FindByKey(uint8_t *parameter1)
   uint8_t *bytePointer7;
   bool byteValue8;
 
-  integerValue2 = Weapons_CountGet();
+  integerValue2 = WeaponType_GetCount();
   integerValue6 = 0;
   if (0 < integerValue2) {
     do {

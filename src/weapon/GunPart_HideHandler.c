@@ -23,12 +23,12 @@ void GunPart_HideHandler(int32_t parameter1,int32_t *parameter2)
 
   integerValue2 = parameter1;
   integerValue1 = *(int32_t *)(*(int32_t *)(parameter1 + 0x14) + 0x20);
-  unsignedValue3 = Weapon_FiringStateGet();
+  unsignedValue3 = Gun_GetEvent1();
   if ((&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(*(int32_t *)(integerValue1 + 0x14) + 0x1c)] !=
       0) {
     integerValue1 = *(int32_t *)(integerValue1 + 0x14);
     parameter1 = *parameter2;
-    unsignedValue3 = Weapon_FiringStateGet();
+    unsignedValue3 = Gun_GetEvent1();
     (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])
               (integerValue1,&parameter1);
     if (parameter1 != 0) {

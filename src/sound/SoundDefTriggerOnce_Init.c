@@ -37,15 +37,15 @@ void SoundDefTriggerOnce_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0x200,0);
-  unsignedValue1 = TaskType_Register(string_SoundDefTriggerOnce_0054da64,0x138,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_SoundDefTriggerOnce_0054da64,0x138,unsignedValue1);
   globalData_0054da60 = (uint16_t)unsignedValue1;
   globalData_0054da62 = globalData_0054da60;
-  QTask_RemoveEventCallback(unsignedValue1,0,SoundDefTriggerOnce_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),1,SoundDefTriggerOnce_Setup);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),2,Sound_Invoke8);
-  unsignedValue1 = SoundSysMicrophone_Process(SoundDefTriggerOnce_Process);
+  QTask_RemoveEventCallback(unsignedValue1,0,SoundDefTriggerOnce_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),1,SoundDefTriggerOnce_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),2,SoundDefTriggerOnce_Delete);
+  unsignedValue1 = SoundSysMicrophone_GetPlayEvent(SoundDefTriggerOnce_Play);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Sound_GetListEvent(SoundDefTriggerOnce_Update);
+  unsignedValue1 = Sound_GetListEvent(SoundDefTriggerOnce_Write);
   QTask_RemoveEventCallback(globalData_0054da60,unsignedValue1);
   unsignedValue1 = Sound_GetFindEvent(SoundDefTriggerOnce_Find);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),unsignedValue1);
@@ -59,9 +59,9 @@ void SoundDefTriggerOnce_Init(void)
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Sound_GetSetGlobalEvent(SoundDef_SetGlobal);
   QTask_RemoveEventCallback(globalData_0054da60,unsignedValue1);
-  unsignedValue1 = Sound_GetRangeEvent(SoundDefTriggerOnce_OnEvent);
+  unsignedValue1 = Sound_GetRangeEvent(SoundDefTriggerOnce_GetRange);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Sound_GetDurationEvent(SoundDefTriggerOnce_Action);
+  unsignedValue1 = Sound_GetDurationEvent(SoundDefTriggerOnce_GetDuration);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054da60) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Sound_GetStopEvent(SoundDefTriggerOnce_Stop);
   QTask_TriggerEvent(globalData_0054da60,unsignedValue1);

@@ -24,7 +24,7 @@ void ExplodeMagicObj_Run(int32_t parameter1)
 
   if ((*(char *)(parameter1 + 0x148) == '\0') &&
      (*(float *)(parameter1 + 0x140) <= *(float *)(parameter1 + 0x13c))) {
-    integerValue2 = DynObj_Missing(*(uint32_t *)(parameter1 + 0x138));
+    integerValue2 = VirModel_Find(*(uint32_t *)(parameter1 + 0x138));
     if (integerValue2 == 0) {
       Error_Show(string_VirModel_s_not_available_0053badc,*(uint32_t *)(parameter1 + 0x138));
       do {
@@ -54,7 +54,7 @@ void ExplodeMagicObj_Run(int32_t parameter1)
       } while (unsignedPointer4 != (uint32_t *)0x0);
     }
     integerValue2 = *(int32_t *)(parameter1 + 0x138);
-    FX_SmokeEmit(parameter1 + 0x20,1,0,*(uint32_t *)(parameter1 + 0x144),
+    Explosion_Spawn(parameter1 + 0x20,1,0,*(uint32_t *)(parameter1 + 0x144),
                  *(float *)(integerValue2 + 0x14) * 4096.0,*(float *)(integerValue2 + 0x18) * 4096.0,0x45c00000,
                  *(uint32_t *)(integerValue2 + 0x24),*(uint32_t *)(integerValue2 + 0x28),0,string_1009_01_1_0053bc88,
                  integerValue2 + 0x2c,0x15,2,0x47c80000,0);

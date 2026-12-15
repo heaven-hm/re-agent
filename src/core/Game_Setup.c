@@ -25,12 +25,12 @@ void Game_Setup(int32_t parameter1)
   uint32_t unsignedValue6;
   uint32_t *unsignedPointer7;
 
-  Level_TimeSpentRedrawing2F();
+  Game_UpdateCheats();
   characterValue2 = LevelFlow_IsComplete();
-  if ((characterValue2 != '\0') || (integerValue3 = DEBUG_KEYSENABLEINVALID(0x58), integerValue3 != 0)) {
-    Qhash_Init(1);
+  if ((characterValue2 != '\0') || (integerValue3 = Game_CheatKeyPressed(0x58), integerValue3 != 0)) {
+    Mem_PushMode(1);
     unsignedValue4 = LoadingScreen_Show(1);
-    Qhash_Reset();
+    Mem_PopMode();
     integerValue3 = Mission_Find(globalData_00539560);
     globalData_00539560 = *(int32_t *)(integerValue3 + 0x4a4);
     integerValue3 = File_Open(string_ymbe_afp_00536328,&globalData_00536298);
@@ -40,12 +40,12 @@ void Game_Setup(int32_t parameter1)
       Unresolved_004A5234(integerValue3);
       if (integerValue5 == 0x40) {
         if (globalData_00539560 == -1) {
-          Flow_SetState(7);
+          Flow_SetRequest(7);
         }
         else {
           Profile_AdvanceMission(globalData_00539560);
           Config_Write(string_LOCAL_config_qsc_005362f4);
-          Flow_SetState(4);
+          Flow_SetRequest(4);
         }
         QTask_FindType(parameter1);
         LoadingScreen_Delete(unsignedValue4);

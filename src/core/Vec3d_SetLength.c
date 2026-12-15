@@ -19,7 +19,7 @@ void Vec3d_SetLength(double *parameter1,double parameter2)
 {
   long double floatValue1;
 
-  floatValue1 = (long double)Vec3_Length(parameter1);
+  floatValue1 = (long double)Vec3d_Length(parameter1);
   floatValue1 = (long double)1.0 / floatValue1;
   *parameter1 = (double)(floatValue1 * (long double)*parameter1 * (long double)parameter2);
   parameter1[1] = (double)(floatValue1 * (long double)parameter1[1] * (long double)parameter2);

@@ -24,10 +24,10 @@ void Elevator_Move(int32_t parameter1)
   long double floatValue5;
 
   if (*(int32_t *)(parameter1 + 0x180) != -1) {
-    Physics_SimulateRigidBody(*(int32_t *)(parameter1 + 0x180));
-    integerValue2 = Physics_CheckHullCollision(*(uint32_t *)(parameter1 + 0x180));
+    SplineObj_GetLength(*(int32_t *)(parameter1 + 0x180));
+    integerValue2 = SplineObj_GetWaypointCount(*(uint32_t *)(parameter1 + 0x180));
     if (integerValue2 != 0) {
-      floatValue3 = (long double)Physics_ApplyImpulse
+      floatValue3 = (long double)SplineObj_GetLengthTo
                                  (*(uint32_t *)(parameter1 + 0x180),*(uint32_t *)(parameter1 + 0x19c))
       ;
       floatValue4 = floatValue3 - (long double)*(float *)(parameter1 + 0x184);

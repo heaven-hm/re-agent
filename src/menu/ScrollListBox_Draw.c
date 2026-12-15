@@ -38,9 +38,9 @@ void ScrollListBox_Draw(float parameter1)
   if (integerValue2 <= *(int32_t *)(integerValue1 + 0x1254)) {
     stackIntegerValue_10 = integerValue2;
   }
-  integerValue3 = Display_GetActiveMode();
+  integerValue3 = Display_GetMode();
   integerValue3 = (*(int32_t *)(integerValue3 + 4) >> 1) + -0x140 + *(int32_t *)(integerValue1 + 0x20);
-  integerValue4 = Display_GetActiveMode();
+  integerValue4 = Display_GetMode();
   stackIntegerValue_14 = (*(int32_t *)(integerValue4 + 8) >> 1) + -0xee + *(int32_t *)(integerValue1 + 0x24);
   if (integerValue2 < *(int32_t *)(integerValue1 + 0x1254)) {
     integerValue2 = SlideBar_GetPos(*(uint32_t *)(integerValue1 + 0x13f4));
@@ -88,7 +88,7 @@ void ScrollListBox_Draw(float parameter1)
   }
   if (*(char *)(integerValue1 + 0x12a9) != '\0') {
     integerValue2 = *(int32_t *)(integerValue1 + 0x13f4);
-    integerValue3 = StatusScreen_GetEvent_004E7530();
+    integerValue3 = Screen_GetDrawEvent();
     (*(CodePointer *)(&globalData_00a96ae0)[integerValue3 * 0x180 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c)])(integerValue2);
   }
   MenuWindow_DrawEnd(*(uint32_t *)(integerValue1 + 0x13f8),0x3f000000,parameter1,

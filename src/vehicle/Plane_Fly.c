@@ -127,12 +127,12 @@ label_00433c73:
     if (*(float *)(integerValue5 + 4) <= floatValue3) {
       floatValue3 = *(float *)(integerValue5 + 4);
     }
-    Mat33_RotateX(&localValue_50,floatValue3);
+    Matrix_SetRotX(&localValue_50,floatValue3);
     localValue_68 = floatValue2 - localValue_68;
     if (*(float *)(integerValue5 + 4) <= localValue_68) {
       localValue_68 = *(float *)(integerValue5 + 4);
     }
-    Mat33_RotateX(&localValue_28,localValue_68);
+    Matrix_SetRotX(&localValue_28,localValue_68);
     floatValue3 = *(float *)(integerValue5 + 0x8c);
     floatValue2 = *(float *)(integerValue5 + 0x88);
     floatValue6 = *(float *)(integerValue5 + 0x84);
@@ -175,14 +175,14 @@ label_00433c73:
     localValue_3c = 0.0;
     localValue_50 = 0.0;
     localValue_48 = 0.0;
-    ForceAccumulator_Add(integerValue1,&localValue_50);
+    Body_AddForce(integerValue1,&localValue_50);
   }
   if (*(float *)((int32_t)parameter1 + 0x720) != 0.0) {
     localValue_50 = 0.0;
     localValue_4c = *(float *)(integerValue11 + 8) * *(float *)((int32_t)parameter1 + 0x720) * 44.600887;
     localValue_48 = 0.0;
     if (*(int32_t *)((int32_t)parameter1 + 0x1b8) == 0) {
-      Mat33_RotateZ(&localValue_28,
+      Matrix_SetRotZ(&localValue_28,
                     *(float *)(integerValue5 + 0x14) * *(float *)((int32_t)parameter1 + 0x72c) * 0.008726646);
       localValue_68 = localValue_28 * localValue_50 + localValue_24 * localValue_4c + localValue_20 * localValue_48;
       localValue_64 = localValue_1c * localValue_50 + localValue_18 * localValue_4c + localValue_14 * localValue_48;
@@ -194,7 +194,7 @@ label_00433c73:
     localValue_44 = 0.0;
     localValue_40 = 40960.0;
     localValue_3c = 0.0;
-    ForceAccumulator_Add(integerValue1,&localValue_50);
+    Body_AddForce(integerValue1,&localValue_50);
   }
   Plane_CheckWheels(parameter1);
   integerValue11 = PhysicsObj_IsResting(parameter1);
@@ -227,7 +227,7 @@ label_00433c73:
         }
         (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue13;
         globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        unsignedValue13 = MagicObj_GetEventId();
+        unsignedValue13 = MagicObj_GetMoveEvent();
         if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue13 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer15[7]] !=
             (CodePointer *)0x0) {
           (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue13 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer15[7]])

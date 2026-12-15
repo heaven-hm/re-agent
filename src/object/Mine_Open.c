@@ -27,27 +27,27 @@ void Mine_Open(void)
   uint8_t localValue_10 [4];
   uint8_t localValue_c [12];
 
-  unsignedValue1 = FX_TrailUpdate(0,0);
-  unsignedValue1 = TaskType_Register(&globalData_00540628,0x250,unsignedValue1);
+  unsignedValue1 = ExplodeObject_GetType(0,0);
+  unsignedValue1 = TaskType_New(&globalData_00540628,0x250,unsignedValue1);
   _globalData_005be3a0 = ((uint32_t)(((uint64_t)(globalData_005be3a0_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(unsignedValue1,0,Mine_LoadParameters);
+  QTask_RemoveEventCallback(unsignedValue1,0,Mine_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3a0) & 0xFFFFULL))),1,Mine_RunHandler);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3a0) & 0xFFFFULL))),2,Mine_DeleteHandler);
   unsignedValue1 = Param_GetTableEvent(Mine_GetParamTableHandler);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3a0) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Param_GetChangedEvent(Mine_ParamChangedHandler);
   QTask_RemoveEventCallback(_globalData_005be3a0 & 0xffff,unsignedValue1);
-  unsignedValue1 = Game_GetEvent0(Mine_Arm);
+  unsignedValue1 = Game_GetEvent0(Mine_ProximityHandler);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3a0) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = ComputerObject_GetEvent0(Mine_OnEvent);
+  unsignedValue1 = ComputerObject_GetEvent0(Mine_MapHandler);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3a0) & 0xFFFFULL))),unsignedValue1);
-  globalData_005be3a8 = Mem_Alloc8(0x40);
+  globalData_005be3a8 = QTaskList_New(0x40);
   unsignedValue1 = ExplodeObject_GetParams(2);
   globalData_005be39c = ParamTable_Extend(unsignedValue1);
   unsignedValue1 = Param_Real32(7,0);
-  Script_UndefinedParameterTy(globalData_005be39c,localValue_250,localValue_c,unsignedValue1);
+  ParamTable_Add(globalData_005be39c,localValue_250,localValue_c,unsignedValue1);
   unsignedValue1 = Param_Real32(7,0);
-  Script_UndefinedParameterTy(globalData_005be39c,localValue_250,localValue_10,unsignedValue1);
-  TaskType_Set(string_TASKTYPE_MINE_00540618,_globalData_005be3a0 & 0xffff);
+  ParamTable_Add(globalData_005be39c,localValue_250,localValue_10,unsignedValue1);
+  Script_RegisterConstant(string_TASKTYPE_MINE_00540618,_globalData_005be3a0 & 0xffff);
   return;
 }

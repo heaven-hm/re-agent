@@ -23,12 +23,12 @@ void Radio_Deactivate(int32_t parameter1)
   uint8_t stackArray_80 [128];
 
   if (*(char *)(parameter1 + 0x241) != '\0') {
-    unsignedValue1 = FX_TrailUpdate();
+    unsignedValue1 = ExplodeObject_GetType();
     integerValue2 = Level_GetDeactivateEvent();
     (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + integerValue2 * 0x180])(parameter1);
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isOn_0053b68c,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
     *(uint8_t *)(parameter1 + 0x241) = 0;
   }
   return;

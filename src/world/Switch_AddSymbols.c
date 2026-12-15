@@ -24,17 +24,17 @@ void Switch_AddSymbols(int32_t parameter1)
     *(uint8_t *)(parameter1 + 0x1cc) = 1;
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isOn_0053b68c,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x1c0);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x1c0);
     Game_DataSymbolLoad(stackArray_80,string_s_isLastOn_0053c734,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x1c1);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x1c1);
     Game_DataSymbolLoad(stackArray_80,string_s_isPressed_0053c724,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x1c4);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x1c4);
     Game_DataSymbolLoad(stackArray_80,string_s_isLastPressed_0053c710,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x1c5);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x1c5);
     Game_DataSymbolLoad(stackArray_80,string_s_isDestroyed_0053c2c0,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x1c2);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x1c2);
     Game_DataSymbolLoad(stackArray_80,string_s_isLastDestroyed_0053c6fc,stackArray_c0);
-    SymbolRegister_Bool8(stackArray_80,parameter1 + 0x1c3);
+    Script_RegisterBool8(stackArray_80,parameter1 + 0x1c3);
   }
   return;
 }

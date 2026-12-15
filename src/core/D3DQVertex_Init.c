@@ -19,7 +19,7 @@ void D3DQVertex_Init(void)
 {
   uint32_t unsignedValue1;
 
-  unsignedValue1 = Direct3D_GetRenderMode(globalData_00a84a54,AnimSpline_Invoke13);
+  unsignedValue1 = Direct3D_GetRenderMode(globalData_00a84a54,D3DQVertex_Strip);
   RenderMode_SetMethod(unsignedValue1);
   unsignedValue1 = Direct3D_GetRenderMode(globalData_0054e890,D3DQVertex_DrawStrip);
   RenderMode_SetMethod(unsignedValue1);

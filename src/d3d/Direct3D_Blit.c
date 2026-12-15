@@ -68,14 +68,14 @@ void Direct3D_Blit(int32_t parameter1)
   integerValue5 = (**(CodePointer **)(*(int32_t *)tStack_4b4.x + 0x54))(tStack_4b4.x);
   if (integerValue5 != 0) {
     Game_DataSymbolLoad(stackArray_408,string_Couldn_t_read_pixel_format_005422c4);
-    unsignedValue2 = DDERR_GENERIC(integerValue5);
+    unsignedValue2 = DDraw_GetErrorString(integerValue5);
     Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_408,unsignedValue2);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
   unsignedValue7 = (uint32_t)(*(int32_t *)(parameter1 + 0x18) * stackIntegerValue_430) >> 3;
-  Qhash_Init(1);
+  Mem_PushMode(1);
   shortPointer3 = (int16_t *)Mem_Alloc(*(int32_t *)(parameter1 + 0x1c) * unsignedValue7,4);
   shortPointer11 = shortPointer3;
   if (((((stackUnsignedValue_438 & 0x40) == 0) || (stackIntegerValue_430 != 0x20)) || (stackIntegerValue_42c != 0xff0000)) ||
@@ -117,7 +117,7 @@ void Direct3D_Blit(int32_t parameter1)
   integerValue5 = (**(CodePointer **)(*globalData_005ca10c + 0x18))(globalData_005ca10c,&stackUnsignedValue_484,&LStack_4b8,0);
   if (integerValue5 != 0) {
     Game_DataSymbolLoad(stackArray_418,string_Couldn_t_create_texture_surface_005422f0);
-    unsignedValue2 = DDERR_GENERIC(integerValue5);
+    unsignedValue2 = DDraw_GetErrorString(integerValue5);
     Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_418,unsignedValue2);
     do {
                     // WARNING: Do nothing block with infinite loop
@@ -150,6 +150,6 @@ void Direct3D_Blit(int32_t parameter1)
   (**(CodePointer **)(stackIntegerValue_434 + 0x14))(&stackIntegerValue_434,&tStack_4b4,unaffectedRegister,&stackUnsignedValue_4a4,0,0);
   (**(CodePointer **)(*pointerValue10 + 8))(pointerValue10);
   Mem_Free(shortPointer3);
-  Qhash_Reset();
+  Mem_PopMode();
   return;
 }

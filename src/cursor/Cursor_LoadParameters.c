@@ -34,9 +34,9 @@ void Cursor_LoadParameters(int32_t parameter1)
     }
     else {
       integerValue2 = *(int32_t *)(parameter1 + 0x24);
-      integerValue3 = Display_GetActiveMode();
+      integerValue3 = Display_GetMode();
       if (*(int32_t *)(integerValue3 + 4) + -1 < integerValue2) {
-        integerValue2 = Display_GetActiveMode();
+        integerValue2 = Display_GetMode();
         integerValue2 = *(int32_t *)(integerValue2 + 4) + -1;
       }
     }
@@ -46,9 +46,9 @@ void Cursor_LoadParameters(int32_t parameter1)
     }
     else {
       integerValue2 = *(int32_t *)(parameter1 + 0x28);
-      integerValue3 = Display_GetActiveMode();
+      integerValue3 = Display_GetMode();
       if (*(int32_t *)(integerValue3 + 8) + -1 < integerValue2) {
-        integerValue2 = Display_GetActiveMode();
+        integerValue2 = Display_GetMode();
         integerValue2 = *(int32_t *)(integerValue2 + 8) + -1;
       }
     }
@@ -63,9 +63,9 @@ void Cursor_LoadParameters(int32_t parameter1)
     }
     else {
       integerValue2 = *(int32_t *)(parameter1 + 0x24);
-      integerValue3 = Display_GetActiveMode();
+      integerValue3 = Display_GetMode();
       if (*(int32_t *)(integerValue3 + 4) + -1 < integerValue2) {
-        integerValue2 = Display_GetActiveMode();
+        integerValue2 = Display_GetMode();
         integerValue2 = *(int32_t *)(integerValue2 + 4) + -1;
       }
     }
@@ -75,9 +75,9 @@ void Cursor_LoadParameters(int32_t parameter1)
     }
     else {
       integerValue2 = *(int32_t *)(parameter1 + 0x28);
-      integerValue3 = Display_GetActiveMode();
+      integerValue3 = Display_GetMode();
       if (*(int32_t *)(integerValue3 + 8) + -1 < integerValue2) {
-        integerValue2 = Display_GetActiveMode();
+        integerValue2 = Display_GetMode();
         integerValue2 = *(int32_t *)(integerValue2 + 8) + -1;
       }
     }

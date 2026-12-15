@@ -19,14 +19,14 @@ void Offscreen_Init(void)
 {
   uint32_t unsignedValue1;
 
-  globalData_006e5bb8 = Sys_RendermodeFailedToCr(string_OffscreenBuffer_00543b00);
+  globalData_006e5bb8 = RenderMode_Create(string_OffscreenBuffer_00543b00);
   unsignedValue1 = Display_GetOpenMethod(Offscreen_Open);
   RenderMode_SetMethod(globalData_006e5bb8,unsignedValue1);
-  unsignedValue1 = Display_GetCloseMethod(AIGraph_LoadParameters);
+  unsignedValue1 = Display_GetCloseMethod(Task_Nothing);
   RenderMode_SetMethod(globalData_006e5bb8,unsignedValue1);
   unsignedValue1 = Display_GetClearMethod(Offscreen_Clear);
   RenderMode_SetMethod(globalData_006e5bb8,unsignedValue1);
-  unsignedValue1 = Display_GetSwapBuffersMethod(AIGraph_LoadParameters);
+  unsignedValue1 = Display_GetSwapBuffersMethod(Task_Nothing);
   RenderMode_SetMethod(globalData_006e5bb8,unsignedValue1);
   unsignedValue1 = Display_GetBlitPrim(Offscreen_Blit);
   RenderMode_SetMethod(globalData_006e5bb8,unsignedValue1);

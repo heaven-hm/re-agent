@@ -107,7 +107,7 @@ void BulletHole_Draw(int32_t parameter1,int32_t parameter2)
     *(uint8_t *)(parameter1 + 0xe138) = 0;
   }
   PolyList_SetPos(integerValue3,parameter2);
-  SoundSys_PlaySoundSample(integerValue3,parameter2 + 0x18);
+  SectorObject_SetMatrix(integerValue3,parameter2 + 0x18);
   (**(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(integerValue3 + 0x1c) * 4))(integerValue3,0);
   return;
 }

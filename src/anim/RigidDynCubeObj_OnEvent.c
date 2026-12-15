@@ -105,7 +105,7 @@ void RigidDynCubeObj_OnEvent(int32_t parameter1,uint32_t *parameter2)
         floatValue1 = *(float *)(parameter1 + 0x98);
       }
       localValue_198[0] = floatPointer9;
-      floatValue37 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+      floatValue37 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
       floatValue2 = (float)(floatValue37 * (long double)floatValue1);
       floatValue37 = (long double)*(double *)(parameter1 + 0x20) - floatValue37 * (long double)floatValue1;
       if ((((((floatValue37 <= (long double)*doublePointer4) || (floatValue37 <= (long double)*doublePointer5)) &&

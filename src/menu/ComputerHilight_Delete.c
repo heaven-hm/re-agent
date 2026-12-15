@@ -18,7 +18,7 @@
 void ComputerHilight_Delete(int32_t parameter1)
 {
   VarString_Free(parameter1 + 0x38);
-  DynObj_TryingToRemoveUnrigi(globalData_005bdc80,parameter1);
+  QTaskList_Remove(globalData_005bdc80,parameter1);
   if (*(int32_t *)(parameter1 + 0x88) != 0) {
     Mem_Free(*(int32_t *)(parameter1 + 0x88));
     *(uint32_t *)(parameter1 + 0x88) = 0;

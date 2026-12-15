@@ -53,7 +53,7 @@ void Mesh_SkinBones(float *parameter1)
   floatValue5 = *parameter1;
   integerValue4 = *(int32_t *)((int32_t)floatValue5 + 0x74);
   if ((integerValue4 != 0) &&
-     (stackIntegerValue_1cc = integerValue4, stackFloatValue_1bc = floatValue5, integerValue2 = Render_DrawLightmapMesh(floatValue5,stackArray_1d0),
+     (stackIntegerValue_1cc = integerValue4, stackFloatValue_1bc = floatValue5, integerValue2 = Mesh3D_ExcludeBone(floatValue5,stackArray_1d0),
      integerValue2 == 0)) {
     integerValue2 = Mesh3D_GetBoneMeshLOD(floatValue5);
     if (*(int32_t *)((int32_t)floatValue5 + 0xd4) == 0) {
@@ -85,7 +85,7 @@ void Mesh_SkinBones(float *parameter1)
       floatValue8 = (long double)Display_GetAspect();
       stackUnsignedValue_130 = 0;
       stackFloatValue_144 = (float)(floatValue8 * (long double)stackFloatValue_148);
-      Transcontext_SetActiveTransContext(stackArray_190);
+      TransContext_Select(stackArray_190);
       integerValue4 = stackIntegerValue_1cc;
     }
     integerValue4 = *(int32_t *)(*(int32_t *)(*(int32_t *)(integerValue4 + integerValue2 * 4) + 0xc) + 0xc);
@@ -111,7 +111,7 @@ void Mesh_SkinBones(float *parameter1)
     if (*(int32_t *)(integerValue4 + 0x20) == 1) {
       unsignedPointer6 = *(uint32_t **)(integerValue4 + 0x24);
       integerValue4 = unsignedPointer6[7];
-      integerValue2 = Bone_PaletteSkinner(unsignedPointer6,unaffectedRegister,(int32_t)floatValue5 + 0x68,integerValue2);
+      integerValue2 = BoneMesh_Skin(unsignedPointer6,unaffectedRegister,(int32_t)floatValue5 + 0x68,integerValue2);
       if (*(int32_t *)(globalData_00bcade8 + 4) != globalData_007205b0) {
         *(int32_t *)(globalData_00bcade8 + 4) = globalData_007205b0;
         (**(CodePointer **)(globalData_00bcade8 + 0x14 + globalData_007205b0 * 4))(0);
@@ -165,7 +165,7 @@ void Mesh_SkinBones(float *parameter1)
       }
     }
     if (*(int32_t *)((int32_t)floatValue5 + 0xd4) == 0) {
-      Transcontext_SetActiveTransContext(stackArray_b4);
+      TransContext_Select(stackArray_b4);
     }
   }
   return;

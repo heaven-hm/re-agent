@@ -23,6 +23,6 @@ uint32_t BoneObj_NewOrientationSource(uint32_t parameter1,uint32_t parameter2,ui
   unsignedValue1 = BoneObj_AllocBlendSource();
   unsignedValue2 = BoneObj_AllocOrientation();
   BoneObj_SetOrientation(unsignedValue2,parameter1,parameter2,parameter3);
-  BoneObj_SetBlendSource(unsignedValue1,0,PhysicsRigid_Invoke7,0,BoneObj_FreeOrientation,unsignedValue2);
+  BoneObj_SetBlendSource(unsignedValue1,0,BoneObj_GetOrientationCB,0,BoneObj_FreeOrientation,unsignedValue2);
   return unsignedValue1;
 }

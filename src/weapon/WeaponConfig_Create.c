@@ -17,6 +17,6 @@
 
 void WeaponConfig_Create(uint32_t parameter1)
 {
-  AIConfig_ApplyProfile(parameter1);
+  WeaponConfig_Clear(parameter1);
   return;
 }

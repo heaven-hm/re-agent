@@ -23,14 +23,14 @@ void GenericPhysicsMagicObj_Open(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = PhysicsMagicObj_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_GenericPhysicsMagicObj_0053c490,0x768,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_GenericPhysicsMagicObj_0053c490,0x768,unsignedValue1);
   _globalData_0053c46c = ((uint32_t)(((uint64_t)(globalData_0053c46c_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
-  QTask_TriggerEvent(unsignedValue1,1,GenericPhysicsMagicObj_LoadParameters);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c46c) & 0xFFFFULL))),2,GenericPhysicsMagicObj_Setup);
-  unsignedValue1 = Game_GetEvent9(GenericPhysicsMagicObj_Process);
+  QTask_TriggerEvent(unsignedValue1,1,GenericPhysicsMagicObj_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c46c) & 0xFFFFULL))),2,GenericPhysicsObj_Delete);
+  unsignedValue1 = Game_GetEvent9(GenericPhysicsMagicObj_Hit);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c46c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Game_GetEvent11(GenericPhysicsMagicObj_Update);
+  unsignedValue1 = Game_GetEvent11(GenericPhysicsObj_Explode);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c46c) & 0xFFFFULL))),unsignedValue1);
-  TaskType_Set(string_TASKTYPE_GENERICPHYSICSMAGICOBJ_0053c470,_globalData_0053c46c & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_GENERICPHYSICSMAGICOBJ_0053c470,_globalData_0053c46c & 0xffff);
   return;
 }

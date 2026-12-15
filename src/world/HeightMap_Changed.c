@@ -61,10 +61,10 @@ void HeightMap_Changed(int32_t parameter1)
   localValue_b0 = 0;
   localValue_ac = 0xc1c00000;
   if (*(char *)(parameter1 + 0xe0) == '\0') {
-    characterValue5 = QHash_ValueGet();
+    characterValue5 = Mem_GetMode();
     localValue_ec = (int32_t)characterValue5;
     if (localValue_ec == 0) {
-      QHash_ValueSet();
+      Mem_SetDefaultMode();
     }
     if (*(int32_t *)(parameter1 + 0xfc) != 0) {
       QTask_FindType(*(int32_t *)(parameter1 + 0xfc));
@@ -329,7 +329,7 @@ label_00507570:
         do {
           if (!byteValue4) {
             unsignedValue9 = Task_GetRootType(0);
-            unsignedValue9 = Object_Create(parameter1,unsignedValue9);
+            unsignedValue9 = Task_New(parameter1,unsignedValue9);
             *(uint32_t *)(parameter1 + 0xfc) = unsignedValue9;
             byteValue4 = true;
           }
@@ -348,7 +348,7 @@ label_00507570:
       while (localValue_b8 = doubleValue2 + localValue_b8, localValue_b8 < localValue_f8) {
         if (!byteValue4) {
           unsignedValue9 = Task_GetRootType(0);
-          unsignedValue9 = Object_Create(parameter1,unsignedValue9);
+          unsignedValue9 = Task_New(parameter1,unsignedValue9);
           *(uint32_t *)(parameter1 + 0xfc) = unsignedValue9;
           byteValue4 = true;
         }

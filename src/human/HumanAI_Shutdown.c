@@ -24,18 +24,18 @@ void HumanAI_Shutdown(void)
   QTaskList_Free(globalData_0058a9d4);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c920) & 0xFFFFULL))));
   if (globalData_0053c922 != -1) {
-    QTask_InitContext(globalData_0053c922);
+    TaskEvent_Free(globalData_0053c922);
   }
   if (globalData_0053c923 != -1) {
-    QTask_InitContext(globalData_0053c923);
+    TaskEvent_Free(globalData_0053c923);
   }
   if (globalData_0053c924 != -1) {
-    QTask_InitContext(globalData_0053c924);
+    TaskEvent_Free(globalData_0053c924);
   }
   unsignedPointer1 = &globalData_0057d844;
   do {
     if (*(char *)(unsignedPointer1 + -1) != '\0') {
-      Qtask_UpdateList(*unsignedPointer1);
+      TaskRef_Remove(*unsignedPointer1);
     }
     unsignedPointer1 = unsignedPointer1 + 0x4c;
   } while ((int32_t)unsignedPointer1 < 0x57e1c4);
@@ -44,7 +44,7 @@ void HumanAI_Shutdown(void)
   pointerValue2 = &globalData_0058a9f4;
   do {
     if (*pointerValue2 != 0) {
-      Qvm_Cleanup(*pointerValue2);
+      Script_Free(*pointerValue2);
     }
     pointerValue2 = pointerValue2 + 1;
   } while ((int32_t)pointerValue2 < 0x58aa18);

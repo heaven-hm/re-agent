@@ -24,9 +24,9 @@ void Profile_AdvanceMission(int32_t parameter1)
   integerValue1 = Mission_GetFirst();
   while ((integerValue1 != -1 && (integerValue1 != parameter1))) {
     integerValue2 = Mission_Find(integerValue1);
-    integerValue3 = Config_GetActivePlayerProfileRecord();
+    integerValue3 = Profile_GetActive();
     if (integerValue1 == *(int32_t *)(integerValue3 + 0x560)) {
-      integerValue1 = Config_GetActivePlayerProfileRecord();
+      integerValue1 = Profile_GetActive();
       *(int32_t *)(integerValue1 + 0x560) = parameter1;
     }
     integerValue1 = *(int32_t *)(integerValue2 + 0x4a4);

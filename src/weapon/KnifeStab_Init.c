@@ -21,10 +21,10 @@ void KnifeStab_Init(void)
   uint32_t unsignedValue2;
 
   unsignedValue2 = Vehicle_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_KnifeStab_0053fe9c,0x20,unsignedValue2);
+  unsignedValue1 = TaskType_New(string_KnifeStab_0053fe9c,0x20,unsignedValue2);
   _globalData_0053fe84 = ((uint32_t)(((uint64_t)(globalData_0053fe84_2) << 16) | ((uint64_t)(unsignedValue1) & 0xFFFFULL)));
-  unsignedValue2 = Weapon_GetFireEvent(PickupTrigger_InvokeUpdate);
+  unsignedValue2 = Weapon_GetFireEvent(KnifeStab_Fire);
   QTask_RemoveEventCallback(_globalData_0053fe84 & 0xffff,unsignedValue2);
-  TaskType_Set(string_TASKTYPE_KNIFESTAB_0053fe88,_globalData_0053fe84 & 0xffff);
+  Script_RegisterConstant(string_TASKTYPE_KNIFESTAB_0053fe88,_globalData_0053fe84 & 0xffff);
   return;
 }

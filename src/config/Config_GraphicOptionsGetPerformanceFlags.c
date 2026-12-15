@@ -23,9 +23,9 @@ void Config_GraphicOptionsGetPerformanceFlags(uint32_t *parameter1)
   double stackDoubleValue_10;
   uint8_t *stackUnsignedPointer_8;
 
-  integerValue1 = Config_GetActiveGraphicOptions();
+  integerValue1 = Config_GetGraphicOptions();
   stackArray_18[0] = *(uint32_t *)(integerValue1 + 0xc);
-  integerValue1 = Config_GetActiveGraphicOptions();
+  integerValue1 = Config_GetGraphicOptions();
   stackDoubleValue_10 = (double)*(int32_t *)(integerValue1 + 0xc);
   stackUnsignedPointer_8 = &globalData_00567c74;
   unsignedPointer2 = stackArray_18;

@@ -37,7 +37,7 @@ void HumanPlayer_JumpEnter(int32_t parameter1,int32_t parameter2)
     }
   }
   *(uint8_t *)(parameter2 + 0x33d) = 0;
-  Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
+  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
   Anim_SetSpeed(parameter2 + 0x68,0,0x3ecccccd);
   Sound_Play(*(uint32_t *)(parameter2 + 0x4ec),string_jump_1_00538d6c);
   stackFloatValue_c = *(float *)(parameter2 + 0x520);

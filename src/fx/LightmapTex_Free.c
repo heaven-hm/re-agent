@@ -19,12 +19,12 @@ void LightmapTex_Free(uint32_t *parameter1)
 {
   int32_t integerValue1;
 
-  Qhash_Init(1);
-  Struct_Clear36(parameter1);
+  Mem_PushMode(1);
+  Texture_Free(parameter1);
   for (integerValue1 = 9; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
     *parameter1 = 0;
     parameter1 = parameter1 + 1;
   }
-  Qhash_Reset();
+  Mem_PopMode();
   return;
 }

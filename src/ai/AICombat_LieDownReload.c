@@ -21,12 +21,12 @@ uint32_t AICombat_LieDownReload(int32_t parameter1)
   uint32_t unsignedValue2;
   int32_t aiStack_8 [2];
 
-  unsignedValue2 = Table_GetAt(*(int32_t *)(parameter1 + 0x14) + 0x4c4,0);
-  AnimSound_LoadParameters(parameter1,0xffffffff,string_LieDown_Reload_00541acc);
-  AI_WriteChannel(parameter1,2,0x3f800000);
+  unsignedValue2 = WeaponSlots_Get(*(int32_t *)(parameter1 + 0x14) + 0x4c4,0);
+  Debug_Log(parameter1,0xffffffff,string_LieDown_Reload_00541acc);
+  HumanAI_SetChannel(parameter1,2,0x3f800000);
   Weapon_GetAmmo(unsignedValue2,aiStack_8);
   if (aiStack_8[0] != 0) {
-    characterValue1 = Locomotion_GetState(parameter1,2);
+    characterValue1 = HumanAI_InPose(parameter1,2);
     if (characterValue1 != '\0') {
       return 1;
     }

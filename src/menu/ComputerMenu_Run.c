@@ -37,19 +37,19 @@ void ComputerMenu_Run(int32_t parameter1)
   integerValue9 = Computer_Get();
   integerValue9 = *(int32_t *)(integerValue9 + 0x14);
   unsignedValue12 = 0;
-  integerValue10 = Display_GetActiveMode();
+  integerValue10 = Display_GetMode();
   floatValue4 = (float)*(int32_t *)(integerValue10 + 4);
-  integerValue10 = Display_GetActiveMode();
+  integerValue10 = Display_GetMode();
   floatValue5 = (float)*(int32_t *)(integerValue10 + 8);
   characterValue8 = Game_IsPaused();
   if (characterValue8 == '\0') {
     if (*(int32_t *)(parameter1 + 0x38) != 0) {
-      QTask_CleanupTypes(parameter1);
-      AI_NoNewFunctionForMenu(*(uint32_t *)(parameter1 + 0x38));
+      Task_DeleteChildren(parameter1);
+      ComputerMenu_OpenScreen(*(uint32_t *)(parameter1 + 0x38));
       *(uint32_t *)(parameter1 + 0x38) = 0;
     }
     if (*(char *)(parameter1 + 0x2c) == '\0') {
-      integerValue10 = Config_GetActivePlayerProfileRecord();
+      integerValue10 = Profile_GetActive();
       floatValue1 = *(float *)(integerValue9 + 0x1b4);
       if (*(int32_t *)(integerValue10 + 0x538) != 0) {
         floatValue1 = floatValue1 * -1.0;

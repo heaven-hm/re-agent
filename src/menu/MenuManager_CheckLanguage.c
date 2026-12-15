@@ -30,7 +30,7 @@ void MenuManager_CheckLanguage(int32_t parameter1)
   integerValue3 = Profile_GetLanguage();
   *(int32_t *)(parameter1 + 0x27e4) = integerValue3;
   if (integerValue3 != integerValue1) {
-    Menu_FormatScreen(parameter1,1);
+    MenuManager_Refresh(parameter1,1);
   }
   return;
 }

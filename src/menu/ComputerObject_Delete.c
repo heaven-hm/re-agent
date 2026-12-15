@@ -17,6 +17,6 @@
 
 void ComputerObject_Delete(void)
 {
-  Render_CallbackNotFound(ComputerObject_Notify);
+  QCube_RemoveCallback(ComputerObject_Notify);
   return;
 }

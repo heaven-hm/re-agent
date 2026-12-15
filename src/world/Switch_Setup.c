@@ -78,7 +78,7 @@ void Switch_Setup(int32_t parameter1)
     else {
       integerValue5 = 4;
     }
-    unsignedValue6 = DynObj_Missing((integerValue5 + 0x17) * 0x10 + parameter1);
+    unsignedValue6 = VirModel_Find((integerValue5 + 0x17) * 0x10 + parameter1);
     RigidDynCubeObj_SetModel(parameter1,unsignedValue6);
     *(uint8_t *)(parameter1 + 0x1c1) = *(uint8_t *)(parameter1 + 0x1c0);
     *(uint8_t *)(parameter1 + 0x1c3) = *(uint8_t *)(parameter1 + 0x1c2);

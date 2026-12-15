@@ -107,7 +107,7 @@ label_00475751:
   }
   else {
     unsignedValue12 = Human_GetType();
-    characterValue10 = TaskType_IsDerivedFrom
+    characterValue10 = TaskType_IsA
                        (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(aiStack_c8[0] + 0x1c)) & 0xFFFFULL))),unsignedValue12);
     if (characterValue10 == '\0') goto label_00475751;
     byteValue7 = true;
@@ -118,7 +118,7 @@ label_00475787:
   }
   else {
     unsignedValue12 = Human_GetType();
-    characterValue10 = TaskType_IsDerivedFrom
+    characterValue10 = TaskType_IsA
                        (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(aiStack_c8[0] + 0x14) + 0x1c)) & 0xFFFFULL))),unsignedValue12);
     if (characterValue10 == '\0') goto label_00475787;
     byteValue8 = true;
@@ -133,7 +133,7 @@ label_004757d1:
       shortValue11 = Door_GetType();
       if (*(int16_t *)(aiStack_c8[0] + 0x1c) != shortValue11) {
         unsignedValue12 = Vehicle_GetType();
-        characterValue10 = TaskType_IsDerivedFrom
+        characterValue10 = TaskType_IsA
                            (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(aiStack_c8[0] + 0x1c)) & 0xFFFFULL))),unsignedValue12);
         if (characterValue10 == '\0') goto label_004757d1;
       }
@@ -147,14 +147,14 @@ label_004757d1:
       stackFloatValue_8c = stackFloatValue_8c * floatValue4;
       stackFloatValue_88 = stackFloatValue_88 * floatValue4;
     }
-    WeaponType_SetCategory(stackArray_28,&stackFloatValue_90);
+    Matrix_SetYAxis(stackArray_28,&stackFloatValue_90);
     floatPointer1 = (float *)lStack_d0 + 3;
     floatPointer2 = (float *)lStack_d0 + 2;
     floatPointer3 = (float *)lStack_d0 + 1;
     lStack_d0 = (int64_t)ROUND(*(float *)lStack_d0 * 30.0);
-    unsignedValue12 = Script_FormatString(stackArray_c0,stackArray_28,stackIntegerValue_d4 + 0x61c,(float *)lStack_d0,*floatPointer3,
+    unsignedValue12 = Level_GetDynamic(stackArray_c0,stackArray_28,stackIntegerValue_d4 + 0x61c,(float *)lStack_d0,*floatPointer3,
                                  *floatPointer2,*floatPointer1,parameter2[0x18]);
-    Mine_ProximityCreate(unsignedValue12);
+    Mine_New(unsignedValue12);
     if (0 < *(int32_t *)(parameter1 + 0x144)) {
       *(int32_t *)(parameter1 + 0x144) = *(int32_t *)(parameter1 + 0x144) + -1;
     }

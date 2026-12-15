@@ -20,7 +20,7 @@ void HumanAI_ClearMove(int32_t parameter1)
   HumanAI_ClearMoveQueue(parameter1);
   if (*(char *)(parameter1 + 0x3e4a) != '\0') {
     if (*(int32_t *)(parameter1 + 0x3e4c) != 0) {
-      Qtask_UpdateList(*(int32_t *)(parameter1 + 0x3e4c));
+      TaskRef_Remove(*(int32_t *)(parameter1 + 0x3e4c));
       *(uint32_t *)(parameter1 + 0x3e4c) = 0;
     }
     *(uint8_t *)(parameter1 + 0x3e4a) = 0;

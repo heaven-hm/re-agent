@@ -111,7 +111,7 @@ void SplinePath_UpdateLengths(int32_t parameter1)
         }
         do {
           localValue_9c = localValue_9c + localValue_8c;
-          unsignedPointer4 = (uint32_t *)SplinePathDynCubeObj_OnEvent(localValue_18,parameter1,localValue_94,localValue_9c);
+          unsignedPointer4 = (uint32_t *)SplinePath_GetPos(localValue_18,parameter1,localValue_94,localValue_9c);
           unsignedValue6 = unsignedValue8 & 1;
           integerValue7 = *pointerValue3;
           unsignedValue8 = unsignedValue8 + 1;
@@ -146,7 +146,7 @@ void SplinePath_UpdateLengths(int32_t parameter1)
         do {
           localValue_9c = (float)localValue_98 * 0.1;
           *(uint32_t *)(localValue_90 + *pointerValue3) = 0;
-          unsignedPointer4 = (uint32_t *)SplinePathDynCubeObj_OnEvent(localValue_48,parameter1,localValue_94,localValue_9c);
+          unsignedPointer4 = (uint32_t *)SplinePath_GetPos(localValue_48,parameter1,localValue_94,localValue_9c);
           unsignedPointer9 = unsignedPointer4;
           doublePointer10 = localValue_78;
           for (integerValue7 = 6; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
@@ -163,7 +163,7 @@ void SplinePath_UpdateLengths(int32_t parameter1)
           }
           do {
             localValue_9c = localValue_9c + 0.001;
-            unsignedPointer4 = (uint32_t *)SplinePathDynCubeObj_OnEvent(localValue_30,parameter1,localValue_94,localValue_9c);
+            unsignedPointer4 = (uint32_t *)SplinePath_GetPos(localValue_30,parameter1,localValue_94,localValue_9c);
             unsignedValue6 = unsignedValue8 & 1;
             integerValue7 = *pointerValue3;
             unsignedValue8 = unsignedValue8 + 1;

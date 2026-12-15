@@ -17,7 +17,7 @@
 
 void FlashTask_Delete(int32_t parameter1)
 {
-  SpriteParticleSystemDynCubeObj_Action
+  PointLightObj_Delete
             (*(uint32_t *)(parameter1 + 0x24),*(uint32_t *)(parameter1 + 0x20));
   return;
 }

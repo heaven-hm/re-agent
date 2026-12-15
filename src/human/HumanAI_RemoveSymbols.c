@@ -24,7 +24,7 @@ void HumanAI_RemoveSymbols(int32_t parameter1)
     Task_GetName(stackArray_c0,parameter1);
     *(uint8_t *)(parameter1 + 0x3ab8) = 0;
     Game_DataSymbolLoad(stackArray_80,string_s_isDetection_0053c590,stackArray_c0);
-    Game_DataSymbolRemoveThunk(stackArray_80);
+    Script_RemoveSymbol(stackArray_80);
   }
   return;
 }

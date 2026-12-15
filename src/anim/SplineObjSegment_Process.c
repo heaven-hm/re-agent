@@ -164,7 +164,7 @@ void SplineObjSegment_Process(int32_t parameter1,uint32_t *parameter2)
             byteValue32 = true;
             stackIntegerValue_518 = 0;
             apfStack_328[0] = floatPointer35;
-            floatValue45 = (long double)Vec3_Distance(localValue_448,localValue_470);
+            floatValue45 = (long double)Vec3d_Distance(localValue_448,localValue_470);
             if (stackCharacterValue_519 != '\0') {
               floatValue46 = (long double)*(double *)(localValue_494 + 2) - (long double)*(double *)(parameter1 + 0x20);
               floatValue47 = (long double)*(double *)(localValue_494 + 4) - (long double)*(double *)(parameter1 + 0x28);
@@ -611,7 +611,7 @@ label_004e2532:
                                    floatValue47 * (long double)*(float *)(parameter1 + 0x528) +
                                    floatValue45 * (long double)*(float *)(parameter1 + 0x520));
             apfStack_198[0] = floatPointer35;
-            floatValue45 = (long double)Vec3_Distance(localValue_448,localValue_470);
+            floatValue45 = (long double)Vec3d_Distance(localValue_448,localValue_470);
             if (stackCharacterValue_519 == '\0') {
               stackFloatValue_4e8 = stackFloatValue_4f4;
               stackFloatValue_4fc = floatValue7;
@@ -703,7 +703,7 @@ label_004e2f40:
                                                 stackFloatValue_4f8 * *(float *)(parameter1 + 0x8c) +
                                                 stackFloatValue_4f4 * *(float *)(parameter1 + 0x90) +
                                                (float)*(double *)(parameter1 + 0x30));
-                          floatValue45 = (long double)Vec3_Distance(localValue_448,&stackDoubleValue_358);
+                          floatValue45 = (long double)Vec3d_Distance(localValue_448,&stackDoubleValue_358);
                           stackUnsignedValue_480 = (double)floatValue45;
                           if ((localValue_494[0x16] == 0) || (stackUnsignedValue_480 < *(double *)(localValue_494 + 0x18))
                              ) {

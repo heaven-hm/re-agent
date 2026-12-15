@@ -38,7 +38,7 @@ void ExplodeMagicObj_Update(int32_t parameter1,uint32_t parameter2)
     else {
       floatValue1 = *(float *)(parameter1 + 0x98);
     }
-    floatValue2 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),1);
+    floatValue2 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),1);
     floatValue2 = (long double)Game_BlastFalloff(parameter2,parameter1,parameter1 + 0x20,
                                        (float)(floatValue2 * (long double)floatValue1));
     *(float *)(parameter1 + 0x13c) = (float)(floatValue2 + (long double)*(float *)(parameter1 + 0x13c));

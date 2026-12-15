@@ -36,7 +36,7 @@ uint32_t Regex_Search(int32_t *parameter1,uint32_t *parameter2,uint32_t paramete
   integerValue5 = 0;
   if (0 < (int32_t)(~unsignedValue4 - 1)) {
     do {
-      integerValue3 = Sys_AllocateMemory(&parameter7,parameter3,parameter4 + integerValue5,parameter5,parameter6,unsignedValue2);
+      integerValue3 = Regex_Run(&parameter7,parameter3,parameter4 + integerValue5,parameter5,parameter6,unsignedValue2);
       if (integerValue3 != 0) {
         if (parameter1 != (int32_t *)0x0) {
           *parameter1 = integerValue5;

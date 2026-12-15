@@ -52,7 +52,7 @@ void EditorMagicObj_Move(int32_t parameter1,int32_t parameter2)
   if (integerValue4 != 0) {
     stackIntegerValue_7c = (int32_t)(0 % (int64_t)integerValue4) + (int32_t)floatPointer5[1];
   }
-  Mat33_RotateZ(afStack_50,(float)stackIntegerValue_7c * *floatPointer5);
+  Matrix_SetRotZ(afStack_50,(float)stackIntegerValue_7c * *floatPointer5);
   afStack_78[0] =
        afStack_50[3] * *(float *)(parameter1 + 0x10c) +
        afStack_50[0] * *(float *)(parameter1 + 0x108) + stackFloatValue_38 * *(float *)(parameter1 + 0x110);

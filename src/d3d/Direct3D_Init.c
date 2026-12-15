@@ -21,10 +21,10 @@ void Direct3D_Init(void)
   int32_t integerValue2;
   uint32_t *unsignedPointer3;
 
-  globalData_005ca0e0 = Sys_RendermodeFailedToCr(string_Direct3D_005436a4);
+  globalData_005ca0e0 = RenderMode_Create(string_Direct3D_005436a4);
   unsignedValue1 = Display_GetOpenMethod(Direct3D_DisplayOpen);
   RenderMode_SetMethod(globalData_005ca0e0,unsignedValue1);
-  unsignedValue1 = Display_GetCloseMethod(AIGraph_LoadParameters);
+  unsignedValue1 = Display_GetCloseMethod(Task_Nothing);
   RenderMode_SetMethod(globalData_005ca0e0,unsignedValue1);
   unsignedValue1 = Display_GetSetModeMethod(Direct3D_SetMode);
   RenderMode_SetMethod(globalData_005ca0e0,unsignedValue1);
@@ -79,7 +79,7 @@ void Direct3D_Init(void)
   globalData_00bcadc4 = PtrList_New(10);
   globalData_00bcacec = PtrList_Add(globalData_00bcadc4,DisplayRender_ProcessCouldntsetrender);
   globalData_00bcade0 = PtrList_Add(globalData_00bcadc4,Direct3D_ClippingOff);
-  FX_FailedToRegisterWinp(Direct3D_WinProcCB);
-  Direct3D_AddRestoreCallback(DisplayRender_Invoke6);
+  AppMain_AddWinProcCallback(Direct3D_WinProcCB);
+  Direct3D_AddRestoreCallback(Direct3D_RestoreVertexBuffers);
   return;
 }

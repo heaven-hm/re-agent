@@ -32,9 +32,9 @@ void HandiCamFilter_Draw(int32_t parameter1)
   integerValue6 = SortRender_Add(HandiCamFilter_DrawPrim,0x10,*(uint32_t *)(parameter1 + 0x2c));
   *(uint32_t *)(integerValue6 + 4) = globalData_00935c08;
   *(int32_t *)(integerValue6 + 0xc) = parameter1;
-  characterValue5 = QHash_ValueGet();
+  characterValue5 = Mem_GetMode();
   if (characterValue5 == '\0') {
-    QHash_ValueSet();
+    Mem_SetDefaultMode();
   }
   stackIntegerValue_3c = (int32_t)(int64_t)ROUND(_globalData_00936038);
   integerValue6 = ((stackIntegerValue_3c / 0x18) / 0x3c) % 0x3c;
@@ -65,7 +65,7 @@ void HandiCamFilter_Draw(int32_t parameter1)
   floatValue3 = _globalData_00bcabc4 * 0.2 + (float)_globalData_0093602c + globalData_00bcabbc;
   floatValue2 = floatValue3 + ((float)integerValue7 / (float)integerValue8) * floatValue1;
   floatValue1 = floatValue4 + floatValue1;
-  Qsprite_Register4Az(integerValue6,floatValue4,floatValue2,floatValue1,floatValue2,floatValue4,floatValue3,floatValue1,floatValue3,0x43000000,0x43000000,
+  QVertex_DrawQuadEx(integerValue6,floatValue4,floatValue2,floatValue1,floatValue2,floatValue4,floatValue3,floatValue1,floatValue3,0x43000000,0x43000000,
                       0x43000000,*(uint32_t *)(parameter1 + 0x2c),stackUnsignedValue_44,0,0x10c0000,0);
   return;
 }

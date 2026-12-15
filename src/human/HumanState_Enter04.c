@@ -34,7 +34,7 @@ void HumanState_Enter04(int32_t parameter1,int32_t parameter2)
     unsignedValue4 = *(uint32_t *)(parameter1 + 0x10);
     unsignedValue5 = 0x3e4ccccd;
   }
-  Human_StateAnimation(parameter2,unsignedValue4,unsignedValue5);
+  Human_PlayAnimSlot(parameter2,unsignedValue4,unsignedValue5);
   switch(*(uint32_t *)(parameter1 + 0xc)) {
   case 5:
   case 6:

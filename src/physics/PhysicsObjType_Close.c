@@ -17,8 +17,8 @@
 
 void PhysicsObjType_Close(void)
 {
-  QTask_InitContext(globalData_0054dc30);
-  QTask_InitContext(globalData_0054dc31);
-  QTask_InitContext(globalData_0054dc32);
+  TaskEvent_Free(globalData_0054dc30);
+  TaskEvent_Free(globalData_0054dc31);
+  TaskEvent_Free(globalData_0054dc32);
   return;
 }

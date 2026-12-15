@@ -47,6 +47,6 @@ void GenericPhysicsObj_Explode(int32_t parameter1,int32_t parameter2)
   stackFloatValue_14 = stackFloatValue_14 * floatValue3;
   stackUnsignedValue_10 = (uint64_t)(uint32_t)(floatValue1 * floatValue3);
   stackUnsignedValue_8 = 0;
-  ForceAccumulator_Add(parameter1 + 0xf0,&stackFloatValue_18);
+  Body_AddForce(parameter1 + 0xf0,&stackFloatValue_18);
   return;
 }

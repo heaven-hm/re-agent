@@ -21,7 +21,7 @@ void Mem_Init(void)
   _globalData_00a960f8 = &globalData_00a960f0;
   _globalData_00a960f4 = 0;
   globalData_009422fc = 1;
-  QHash_ValueSet();
+  Mem_SetDefaultMode();
   globalData_00a960e0 = 0x10;
   return;
 }

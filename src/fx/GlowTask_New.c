@@ -17,6 +17,6 @@
 
 void GlowTask_New(uint32_t parameter1)
 {
-  Object_Create(parameter1,globalData_0054da50,0);
+  Task_New(parameter1,globalData_0054da50,0);
   return;
 }

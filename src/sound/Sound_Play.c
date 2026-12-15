@@ -46,12 +46,12 @@ uint32_t Sound_Play(uint32_t parameter1,char *parameter2)
       if (localValue_c != (int32_t *)0x0) {
         piStack_8 = localValue_c;
         stackUnsignedValue_4 = 0;
-        unsignedValue3 = Object_Create(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((int16_t)localValue_c[7]) & 0xFFFFULL))),&piStack_8);
+        unsignedValue3 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((int16_t)localValue_c[7]) & 0xFFFFULL))),&piStack_8);
         pointerValue5 = (int32_t *)localValue_c[2];
         if ((*pointerValue5 != 0) && (pointerValue5 != (int32_t *)0x0)) {
           while( true ) {
             piStack_8 = pointerValue5;
-            Object_Create(unsignedValue3,(int16_t)pointerValue5[7],&piStack_8);
+            Task_New(unsignedValue3,(int16_t)pointerValue5[7],&piStack_8);
             pointerValue5 = (int32_t *)*pointerValue5;
             if (pointerValue5 == (int32_t *)0x0) break;
             if (*pointerValue5 == 0) {

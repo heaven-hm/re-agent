@@ -50,10 +50,10 @@ void DynCubeNode_BuildMasks(uint32_t parameter1,int32_t *parameter2,uint32_t par
     localValue_1c = localValue_1c + 1;
   } while ((int32_t)unsignedValue4 < 8);
   if (parameter2[0xf] != 0) {
-    DynCubeObj_Action(parameter2[0xf]);
+    CellMask_Free(parameter2[0xf]);
   }
   if (*parameter2 == 0x100000) {
-    integerValue2 = DynCubeObj_OnEvent(0x100,parameter1,parameter3,parameter4,0x49800000);
+    integerValue2 = CellMask_Create(0x100,parameter1,parameter3,parameter4,0x49800000);
     parameter2[0xf] = integerValue2;
   }
   return;

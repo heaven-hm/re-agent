@@ -22,11 +22,11 @@ void MenuManager_RequestScreen(uint32_t *parameter1,int32_t parameter2,uint32_t 
   uint8_t **unsignedPointerPointer3;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  integerValue1 = Script_GetArg(parameter3,1);
+  integerValue1 = Script_GetArgInt(parameter3,1);
   if (integerValue1 != 0) {
-    Menu_UpdateLanguage(parameter2);
+    MenuManager_ApplyLanguage(parameter2);
   }
-  unsignedValue2 = Script_GetArg(parameter3,0);
+  unsignedValue2 = Script_GetArgInt(parameter3,0);
   *(uint32_t *)(parameter2 + 0x20) = unsignedValue2;
   *(uint32_t *)(parameter2 + 0x2c) = 0;
   *(uint32_t *)(parameter2 + 0x28) = 6;

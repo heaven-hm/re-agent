@@ -23,11 +23,11 @@ void Human_BlastHandler(int32_t parameter1,uint32_t parameter2)
   long double floatValue4;
 
   floatPointer1 = (float *)(parameter1 + 0x254);
-  characterValue2 = Human_IsActivePlayer(parameter1);
-  if (((characterValue2 == '\0') || (characterValue2 = Human_HitDamage(), characterValue2 == '\0')) &&
+  characterValue2 = Human_IsPlayer(parameter1);
+  if (((characterValue2 == '\0') || (characterValue2 = PlayerXPHit(), characterValue2 == '\0')) &&
      (*(char *)(parameter1 + 0xcf6) != '\0')) {
     *(uint32_t *)(parameter1 + 0x2e8) = 0xd;
-    Human_GetLimbDamageRecord(floatPointer1,0xd);
+    HumanDamage_GetZone(floatPointer1,0xd);
     floatValue4 = (long double)Game_BlastFalloff(parameter2,parameter1,parameter1 + 0x20,
                                        *(float *)(parameter1 + 0xa0) * 0.33333334,1);
     if (floatValue4 != (long double)0.0) {

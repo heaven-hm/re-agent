@@ -32,7 +32,7 @@ void RotatingObject_Changed(int32_t parameter1)
     unsignedPointer5 = unsignedPointer5 + 1;
     unsignedPointer6 = unsignedPointer6 + 1;
   }
-  unsignedValue3 = DynObj_Missing(parameter1 + 0x110);
+  unsignedValue3 = VirModel_Find(parameter1 + 0x110);
   RigidDynCubeObj_SetModel(parameter1,unsignedValue3);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
@@ -51,9 +51,9 @@ void RotatingObject_Changed(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue7 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue7 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue3 = Game_GetWorld(parameter1,parameter1 + 0x188,(float)(floatValue7 * (long double)floatValue1));
-  WorldObject_CommitTransform(unsignedValue3);
+  DynCube_Move(unsignedValue3);
   unsignedValue3 = *(uint32_t *)(parameter1 + 0x120);
   unsignedValue2 = *(uint32_t *)(parameter1 + 0x128);
   *(uint32_t *)(parameter1 + 0x13c) = unsignedValue3;
@@ -77,7 +77,7 @@ void RotatingObject_Changed(int32_t parameter1)
     if (integerValue4 != 0) {
       QTask_FindType(integerValue4);
     }
-    Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x1a0));
+    TaskRef_Remove(*(uint32_t *)(parameter1 + 0x1a0));
     *(uint32_t *)(parameter1 + 0x1a0) = 0;
   }
   integerValue4 = Sound_Play(parameter1,parameter1 + 0xf0);
@@ -85,6 +85,6 @@ void RotatingObject_Changed(int32_t parameter1)
     unsignedValue3 = TaskRef_Add(integerValue4);
     *(uint32_t *)(parameter1 + 0x1a0) = unsignedValue3;
   }
-  Script_Isexists(parameter1 + 0x1ac,parameter1);
+  VarString_Bind(parameter1 + 0x1ac,parameter1);
   return;
 }

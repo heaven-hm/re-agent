@@ -24,10 +24,10 @@ void AIFunction_SetAnimationInterval(uint32_t *parameter1,uint32_t parameter2,ui
   uint32_t stackUnsignedValue_20;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  floatValue4 = (long double)Profile_ValueSet(parameter3,0);
+  floatValue4 = (long double)Script_GetArgReal(parameter3,0);
   stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(floatValue4 * (long double)30.0);
   *(uint32_t *)(globalData_005bda58 + 0x3b58) = stackUnsignedValue_20;
-  floatValue4 = (long double)Profile_ValueSet(parameter3,1);
+  floatValue4 = (long double)Script_GetArgReal(parameter3,1);
   stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(floatValue4 * (long double)30.0);
   *(uint32_t *)(globalData_005bda58 + 0x3b5c) = stackUnsignedValue_20;
   unsignedValue1 = Game_GetRandom(*(uint32_t *)(globalData_005bda58 + 0x3b5c));

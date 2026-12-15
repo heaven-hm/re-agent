@@ -26,21 +26,21 @@ void AnimData_Parse(int32_t parameter1,int32_t *parameter2)
   int32_t stackIntegerValue_8;
 
   integerValue5 = *parameter2 + 1;
-  integerValue2 = Script_GetArg(parameter2[1],*parameter2);
+  integerValue2 = Script_GetArgInt(parameter2[1],*parameter2);
   integerValue4 = 0;
   *(int32_t *)(parameter1 + 0x20150) = integerValue2;
   if (0 < integerValue2) {
     floatPointer3 = (float *)(parameter1 + 0xf8);
     do {
-      characterValue1 = Script_GetArg(parameter2[1],integerValue5);
+      characterValue1 = Script_GetArgInt(parameter2[1],integerValue5);
       *(char *)(floatPointer3 + -1) = characterValue1;
       if (characterValue1 == ' ') {
-        floatValue6 = (long double)Profile_ValueSet(parameter2[1],integerValue5 + 1);
+        floatValue6 = (long double)Script_GetArgReal(parameter2[1],integerValue5 + 1);
         stackIntegerValue_8 = (int32_t)(int64_t)ROUND(floatValue6);
         floatValue6 = (long double)stackIntegerValue_8;
       }
       else {
-        floatValue6 = (long double)Profile_ValueSet(parameter2[1],integerValue5 + 1);
+        floatValue6 = (long double)Script_GetArgReal(parameter2[1],integerValue5 + 1);
       }
       integerValue5 = integerValue5 + 2;
       integerValue4 = integerValue4 + 1;

@@ -17,6 +17,6 @@
 
 void SkyTask_Render(int32_t parameter1)
 {
-  AnimSound_LoadParameters(*(uint32_t *)(parameter1 + 0x70),*(uint32_t *)(parameter1 + 0x6c));
+  Debug_Log(*(uint32_t *)(parameter1 + 0x70),*(uint32_t *)(parameter1 + 0x6c));
   return;
 }

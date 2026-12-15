@@ -17,8 +17,8 @@
 
 void Mission_Init(void)
 {
-  Game_DefineOptions(string_DefineMission_00540a44,DefineMission,0,0xffffffff);
-  TaskType_Set(string_MISSION_NEXT_MISSION_UNDEFINED_00540a24,0xffffffff);
-  FX_LocalMissions();
+  Script_RegisterFunction(string_DefineMission_00540a44,DefineMission,0,0xffffffff);
+  Script_RegisterConstant(string_MISSION_NEXT_MISSION_UNDEFINED_00540a24,0xffffffff);
+  Mission_LoadAll();
   return;
 }

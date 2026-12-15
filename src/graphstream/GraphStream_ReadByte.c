@@ -21,7 +21,7 @@ uint32_t GraphStream_ReadByte(int32_t parameter1,uint8_t *parameter2)
 
   integerValue1 = parameter1;
   File_Flush(*(uint32_t *)(parameter1 + 4));
-  Resource_Unpack(*(uint32_t *)(integerValue1 + 4),&parameter1,2);
+  File_Read(*(uint32_t *)(integerValue1 + 4),&parameter1,2);
   *parameter2 = igi_subpiece8((const void *)&(parameter1), 1);
   return 1;
 }

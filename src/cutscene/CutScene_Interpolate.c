@@ -223,7 +223,7 @@ label_004f5b93:
   localValue_80 = (*(float *)(integerValue8 + 0xdc) - *(float *)(integerValue3 + 0xdc)) * floatValue18 +
              *(float *)(integerValue3 + 0xdc);
 label_004f5c14:
-  Mat33_FromEulerAngles(localValue_b0,localValue_3c,(float)floatValue13,(float)floatValue14);
+  Matrix_SetEuler(localValue_b0,localValue_3c,(float)floatValue13,(float)floatValue14);
   if (-1 < *(int32_t *)(*(int32_t *)parameter2[1] + 0x8c)) {
     if ((parameter6 == '\0') && (*(char *)(*(int32_t *)parameter2[1] + 0x95) == '\0')) {
       integerValue8 = 6;
@@ -301,7 +301,7 @@ label_004f5c14:
                                         (long double)0.5340708));
   floatValue18 = (float)(((long double)0.5 - floatValue13) * (long double)floatValue1 * (long double)0.5340708);
   floatValue13 = (long double)Random_Float();
-  Mat33_FromEulerAngles
+  Matrix_SetEuler
             (&localValue_7c,(float)(((long double)0.5 - floatValue13) * (long double)floatValue1 * (long double)0.5340708),floatValue18
             );
   localValue_30[0] = localValue_7c * localValue_b0[0] + localValue_70 * localValue_b0[1] + localValue_64 * localValue_b0[2];
@@ -326,7 +326,7 @@ label_004f5c14:
   unsignedValue17 = 0;
   floatValue18 = localValue_34;
   unsignedValue7 = Screen_GetFrame();
-  Camera_SubmitFrame(globalData_00a76c7c,&localValue_54,localValue_b0,(float)floatValue15,0x3f800000,0x447a0000,unsignedValue7,
+  Camera_Set(globalData_00a76c7c,&localValue_54,localValue_b0,(float)floatValue15,0x3f800000,0x447a0000,unsignedValue7,
                      unsignedValue17,floatValue18,unsignedValue19);
   if (*(char *)(parameter1 + 0x26c) == '\0') {
     if ((globalData_00a76c80 != 0) && (parameter6 != '\0')) {
@@ -336,7 +336,7 @@ label_004f5c14:
       }
       integerValue8 = *(int32_t *)parameter2[1];
       if (*(int32_t *)(integerValue8 + 0xcc) == 1) {
-        unsignedValue7 = Camera_ApplyWideScreen
+        unsignedValue7 = LineFilter_New
                           (globalData_00a76c80,*(uint32_t *)(integerValue8 + 0xd4),*(uint32_t *)(integerValue8 + 0xd8),
                            *(uint32_t *)(integerValue8 + 0xdc),0x4419999a,1);
         *(uint32_t *)(parameter1 + 0x25c) = unsignedValue7;
@@ -350,7 +350,7 @@ label_004f5c14:
       }
       integerValue8 = *(int32_t *)parameter2[1];
       if ((*(int32_t *)(integerValue8 + 0xcc) == 2) || (*(int32_t *)(integerValue8 + 0xcc) == 3)) {
-        unsignedValue7 = Camera_UpdateViewCone
+        unsignedValue7 = BandFilter_New
                           (globalData_00a76c80,0x4419999a,*(uint32_t *)(integerValue8 + 0xd4),
                            *(uint32_t *)(integerValue8 + 0xd8),*(uint32_t *)(integerValue8 + 0xdc),0x3c,0x5a,
                            floatValue2);
@@ -378,11 +378,11 @@ label_004f5c14:
       }
     }
     else {
-      integerValue8 = Display_GetActiveMode();
+      integerValue8 = Display_GetMode();
       floatValue2 = (float)*(int32_t *)(integerValue8 + 8) + 1.0;
-      integerValue8 = Display_GetActiveMode();
+      integerValue8 = Display_GetMode();
       if (*(int32_t *)(parameter1 + 0x260) == 0) {
-        unsignedValue7 = Camera_ApplyPostProcess
+        unsignedValue7 = WideScreenFilter_New
                           (globalData_00a76c80,0,0,0,0x43cccccd,(float)*(int32_t *)(integerValue8 + 4) + 1.0,floatValue2,0,0,
                            (1.0 - floatValue1) * floatValue2 * 0.5 + 1.0);
         *(uint32_t *)(parameter1 + 0x260) = unsignedValue7;

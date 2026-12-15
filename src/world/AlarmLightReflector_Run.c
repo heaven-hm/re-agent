@@ -44,7 +44,7 @@ void AlarmLightReflector_Run(int32_t parameter1)
   if ((*(char *)(integerValue6 + 0x1a0) != '\0') && (*(char *)(integerValue6 + 0x1a1) == '\0')) {
     floatValue2 = *(float *)(parameter1 + 0x138) + 0.10471976;
     *(float *)(parameter1 + 0x138) = floatValue2;
-    Mat33_RotateX(afStack_50,floatValue2);
+    Matrix_SetRotX(afStack_50,floatValue2);
     floatValue2 = afStack_50[0] * *(float *)(parameter1 + 0x108) +
             stackFloatValue_38 * *(float *)(parameter1 + 0x110) + afStack_50[3] * *(float *)(parameter1 + 0x10c);
     stackFloatValue_24 = afStack_50[1] * *(float *)(parameter1 + 0x108) +

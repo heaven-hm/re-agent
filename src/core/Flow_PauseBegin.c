@@ -18,7 +18,7 @@
 void Flow_PauseBegin(void)
 {
   if (globalData_00567c80 == 0) {
-    globalData_00567c78 = Timer_Now();
+    globalData_00567c78 = Timer_GetMs();
   }
   globalData_00567c80 = globalData_00567c80 + 1;
   return;

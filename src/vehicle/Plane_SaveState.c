@@ -20,7 +20,7 @@ void Plane_SaveState(int32_t parameter1,int32_t *parameter2)
   int32_t integerValue1;
 
   integerValue1 = *parameter2;
-  Vehicle_LoadParameters(parameter1,parameter2);
+  Vehicle_SaveState(parameter1,parameter2);
   *(uint8_t *)(integerValue1 + 0x70) = *(uint8_t *)(parameter1 + 0x82c);
   *(uint8_t *)(integerValue1 + 0x71) = *(uint8_t *)(parameter1 + 0x82d);
   *(uint8_t *)(integerValue1 + 0x72) = *(uint8_t *)(parameter1 + 0x744);

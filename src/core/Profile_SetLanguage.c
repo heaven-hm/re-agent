@@ -19,7 +19,7 @@ void Profile_SetLanguage(uint32_t parameter1)
 {
   int32_t integerValue1;
 
-  integerValue1 = Config_GetActivePlayerProfileRecord();
+  integerValue1 = Profile_GetActive();
   *(uint32_t *)(integerValue1 + 4) = parameter1;
   Config_Apply();
   return;

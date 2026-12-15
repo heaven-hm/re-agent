@@ -21,7 +21,7 @@ void ParamExpression_Parse(uint32_t *parameter1,int32_t *parameter2)
   uint32_t unsignedValue2;
   char *codePointer3;
 
-  Script_TooFewParametersInLi(parameter2,1);
+  ParamCursor_Need(parameter2,1);
   unsignedValue2 = 0xffffffff;
   codePointer3 = (char *)*parameter1;
   do {

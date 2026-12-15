@@ -21,7 +21,7 @@ void BoneDynCubeObj_SetModel(int32_t parameter1,int32_t parameter2)
 
   if (parameter2 != 0) {
     *(int32_t *)(parameter1 + 0x74) = parameter2;
-    floatValue1 = (long double)Render_ComputeNormals(parameter2);
+    floatValue1 = (long double)VirModel_GetRadius(parameter2);
     *(float *)(parameter1 + 0xa0) = (float)floatValue1;
     return;
   }

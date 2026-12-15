@@ -20,7 +20,7 @@ void Graph_ClearNodes(int32_t parameter1,int32_t parameter2)
   int32_t integerValue1;
   int32_t integerValue2;
 
-  if ((*(int32_t *)(parameter1 + 0x6c) != 0) && (integerValue1 = Script_UndefinedGraphnodeda(parameter1), 0 < parameter2)
+  if ((*(int32_t *)(parameter1 + 0x6c) != 0) && (integerValue1 = Graph_GetNodeSize(parameter1), 0 < parameter2)
      ) {
     integerValue2 = 0;
     do {

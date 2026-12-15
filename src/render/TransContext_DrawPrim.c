@@ -17,6 +17,6 @@
 
 void TransContext_DrawPrim(int32_t parameter1)
 {
-  Transcontext_SetActiveTransContext(parameter1 + 0x10);
+  TransContext_Select(parameter1 + 0x10);
   return;
 }

@@ -19,7 +19,7 @@ void ParamEnum_ForEachConstant(uint32_t parameter1)
 {
   uint32_t unsignedValue1;
 
-  unsignedValue1 = Script_GetSymbolTable(PhysicsTerrain_Invoke3,parameter1);
+  unsignedValue1 = Script_GetSymbolTable(ParamEnum_VisitConstant,parameter1);
   DynObj_LinkDynamicCube(unsignedValue1);
   return;
 }

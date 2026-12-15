@@ -18,22 +18,22 @@
 void Human_RemoveRefs(int32_t parameter1)
 {
   if (*(int32_t *)(parameter1 + 0x768) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x768));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x768));
   }
   if (*(int32_t *)(parameter1 + 0x7b0) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x7b0));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x7b0));
   }
   if (*(int32_t *)(parameter1 + 0x7b4) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x7b4));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x7b4));
   }
   if (*(int32_t *)(parameter1 + 0x838) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x838));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x838));
   }
   if (*(int32_t *)(parameter1 + 0x83c) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x83c));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x83c));
   }
   if (*(int32_t *)(parameter1 + 0x840) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x840));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x840));
   }
   return;
 }

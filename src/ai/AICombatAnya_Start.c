@@ -18,7 +18,7 @@
 void AICombatAnya_Start(int32_t parameter1,int32_t parameter2)
 {
   Patrol_CombatStart(parameter1,parameter2);
-  *(CodePointer **)(parameter2 + 0x18) = AI_CombatFemaleWaitStand;
+  *(CodePointer **)(parameter2 + 0x18) = AICombatAnya_Enter;
   *(uint32_t *)(parameter1 + 0x3db0) = 0;
   *(uint32_t *)(parameter1 + 0x3db4) = 0;
   return;

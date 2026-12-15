@@ -40,7 +40,7 @@ bool Coll_LineOfSight(uint32_t parameter1,uint32_t parameter2,uint32_t parameter
   integerValue2 = 0;
   do {
     if ((((integerValue2 == 1) || (integerValue2 == 0)) || (integerValue2 == 4)) || (integerValue2 == 5)) {
-      unsignedValue1 = DynObj_InvalidDyncubetree(integerValue2);
+      unsignedValue1 = DynCubeTree_GetChildCount(integerValue2);
       if ((parameter7 & unsignedValue1) != 0) {
         DynCube_SendEventLines(parameter1,8,&localValue_8c,parameter2,parameter3,1,parameter6,integerValue2);
       }

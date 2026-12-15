@@ -20,6 +20,6 @@ void PhysicsObjType_Open(void)
   globalData_0054dc30 = QTask_UnableToAllocateEven(0);
   globalData_0054dc31 = QTask_UnableToAllocateEven(0);
   globalData_0054dc32 = QTask_UnableToAllocateEven(0);
-  Game_DefineOptions(string_DefinePhysicsObjType_0054dc34,DefinePhysicsObjType,0,0xffffffff);
+  Script_RegisterFunction(string_DefinePhysicsObjType_0054dc34,DefinePhysicsObjType,0,0xffffffff);
   return;
 }

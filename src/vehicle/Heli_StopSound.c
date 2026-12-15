@@ -24,7 +24,7 @@ void Heli_StopSound(int32_t parameter1)
     if (integerValue1 != 0) {
       Sound_Stop(integerValue1);
     }
-    Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x74c));
+    TaskRef_Remove(*(uint32_t *)(parameter1 + 0x74c));
     *(uint32_t *)(parameter1 + 0x74c) = 0;
   }
   return;

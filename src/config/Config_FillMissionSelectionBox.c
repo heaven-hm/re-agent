@@ -29,7 +29,7 @@ void Config_FillMissionSelectionBox(uint32_t *parameter1)
   while ((integerValue2 != -1 && (byteValue1))) {
     integerValue3 = Mission_Find(integerValue2);
     ScrollListBox_AddItem(integerValue3 + 4,integerValue2);
-    integerValue4 = Config_GetActivePlayerProfileRecord();
+    integerValue4 = Profile_GetActive();
     if (integerValue2 == *(int32_t *)(integerValue4 + 0x560)) {
       byteValue1 = false;
     }

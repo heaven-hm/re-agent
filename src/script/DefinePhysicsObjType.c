@@ -41,17 +41,17 @@ void DefinePhysicsObjType(uint32_t *parameter1,uint32_t parameter2,uint8_t *para
   integerValue9 = globalData_00a5efd8 * 0x2d8;
   unsignedPointer2 = (uint16_t *)(&globalData_00a5efe0 + integerValue9);
   *(uint32_t *)(&globalData_00a5f2b4 + integerValue9) = 0;
-  unsignedValue5 = Script_GetArg(parameter3,0);
+  unsignedValue5 = Script_GetArgInt(parameter3,0);
   *unsignedPointer2 = unsignedValue5;
-  unsignedValue6 = Script_GetArg(bytePointer4,1);
+  unsignedValue6 = Script_GetArgInt(bytePointer4,1);
   *(uint32_t *)(&globalData_00a5efe4 + integerValue9) = unsignedValue6;
-  floatValue15 = (long double)Profile_ValueSet(bytePointer4,2);
+  floatValue15 = (long double)Script_GetArgReal(bytePointer4,2);
   *(float *)(&globalData_00a5efe8 + integerValue9) = (float)floatValue15;
-  floatValue15 = (long double)Profile_ValueSet(bytePointer4,3);
+  floatValue15 = (long double)Script_GetArgReal(bytePointer4,3);
   *(float *)(&globalData_00a5efec + integerValue9) = (float)floatValue15;
-  floatValue15 = (long double)Profile_ValueSet(bytePointer4,4);
+  floatValue15 = (long double)Script_GetArgReal(bytePointer4,4);
   *(float *)(&globalData_00a5eff0 + integerValue9) = (float)floatValue15;
-  floatValue15 = (long double)Profile_ValueSet(bytePointer4,5);
+  floatValue15 = (long double)Script_GetArgReal(bytePointer4,5);
   *(float *)(&globalData_00a5eff4 + integerValue9) = (float)floatValue15;
   Script_GetArgString(bytePointer4,6,integerValue9 + 0xa5eff8,0x20);
   Script_GetArgString(bytePointer4,7,integerValue9 + 0xa5f018,0x100);
@@ -95,33 +95,33 @@ label_004ede0a:
     }
   }
   integerValue7 = 10;
-  integerValue8 = Script_GetArg(bytePointer4,9);
+  integerValue8 = Script_GetArgInt(bytePointer4,9);
   *(int32_t *)(&globalData_00a5f128 + integerValue9) = integerValue8;
   parameter3 = (uint8_t *)0x0;
   if (0 < integerValue8) {
     unsignedPointer11 = (uint32_t *)(&globalData_00a5f130 + integerValue9);
     do {
-      unsignedValue6 = Script_GetArg(bytePointer4,integerValue7);
+      unsignedValue6 = Script_GetArgInt(bytePointer4,integerValue7);
       unsignedPointer11[-1] = unsignedValue6;
-      unsignedValue6 = Script_GetArg(bytePointer4,integerValue7 + 1);
+      unsignedValue6 = Script_GetArgInt(bytePointer4,integerValue7 + 1);
       *unsignedPointer11 = unsignedValue6;
-      unsignedValue6 = Script_GetArg(bytePointer4,integerValue7 + 2);
+      unsignedValue6 = Script_GetArgInt(bytePointer4,integerValue7 + 2);
       unsignedPointer11[1] = unsignedValue6;
-      floatValue15 = (long double)Profile_ValueSet(bytePointer4,integerValue7 + 3);
+      floatValue15 = (long double)Script_GetArgReal(bytePointer4,integerValue7 + 3);
       unsignedPointer11[2] = (float)floatValue15;
       integerValue8 = integerValue7 + 5;
-      floatValue15 = (long double)Profile_ValueSet(bytePointer4,integerValue7 + 4);
+      floatValue15 = (long double)Script_GetArgReal(bytePointer4,integerValue7 + 4);
       unsignedPointer11[3] = (float)floatValue15;
       integerValue7 = integerValue7 + 6;
-      floatValue15 = (long double)Profile_ValueSet(bytePointer4,integerValue8);
+      floatValue15 = (long double)Script_GetArgReal(bytePointer4,integerValue8);
       unsignedPointer11[4] = (float)floatValue15;
       parameter3 = (uint8_t *)((int32_t)parameter3 + 1);
       unsignedPointer11 = unsignedPointer11 + 6;
     } while ((int32_t)parameter3 < *(int32_t *)(&globalData_00a5f128 + integerValue9));
   }
-  floatValue15 = (long double)Profile_ValueSet(bytePointer4,integerValue7);
+  floatValue15 = (long double)Script_GetArgReal(bytePointer4,integerValue7);
   *(float *)(&globalData_00a5f2ac + integerValue9) = (float)floatValue15;
-  floatValue15 = (long double)Profile_ValueSet(bytePointer4,integerValue7 + 1);
+  floatValue15 = (long double)Script_GetArgReal(bytePointer4,integerValue7 + 1);
   *(float *)(&globalData_00a5f2b0 + integerValue9) = (float)floatValue15;
   *(uint32_t *)(&globalData_00a5f2b4 + integerValue9) = 0;
   if ((CodePointer *)(&globalData_00a96ae0)[(_globalData_0054dc30 >> 8 & 0xff) * 0x180 + (uint32_t)*unsignedPointer2] != (CodePointer *)0x0) {

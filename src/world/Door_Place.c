@@ -50,8 +50,8 @@ void Door_Place(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue4 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue4 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue3 = Game_GetWorld(parameter1,&localValue_18,(float)(floatValue4 * (long double)floatValue1));
-  WorldObject_CommitTransform(unsignedValue3);
+  DynCube_Move(unsignedValue3);
   return;
 }

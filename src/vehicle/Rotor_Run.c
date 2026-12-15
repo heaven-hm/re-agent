@@ -63,7 +63,7 @@ void Rotor_Run(int32_t parameter1)
     stackUnsignedValue_18 = 0;
     stackFloatValue_14 = (float)(floatValue7 * (long double)floatValue4);
     stackFloatValue_10 = floatValue4;
-    ForceAccumulator_Add(integerValue1 + 0xf0,&stackUnsignedValue_18);
+    Body_AddForce(integerValue1 + 0xf0,&stackUnsignedValue_18);
   }
   if ((*(float *)(integerValue1 + 0x720) != 0.0) &&
      (((codePointer2[1] != '\0' || (*codePointer2 != '\0')) && (*(int32_t *)(integerValue1 + 0x1b8) == 0)))) {
@@ -81,7 +81,7 @@ void Rotor_Run(int32_t parameter1)
     else {
       stackFloatValue_30 = -(*(float *)(*(int32_t *)(integerValue1 + 0x1b4) + 8) * *(float *)(integerValue1 + 0x720) * 2.5);
     }
-    ForceAccumulator_Add(integerValue1 + 0xf0,&stackFloatValue_30);
+    Body_AddForce(integerValue1 + 0xf0,&stackFloatValue_30);
   }
   *(float *)(parameter1 + 0x138) =
        (float)*(int32_t *)(codePointer2 + 0xc) * *(float *)(codePointer2 + 8) * *(float *)(integerValue1 + 0x720) +

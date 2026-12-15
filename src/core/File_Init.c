@@ -28,7 +28,7 @@ void File_Init(void)
     unsignedPointer2 = unsignedPointer2 + 1;
   }
   igi_subpiece8((const void *)&(globalData_00943a18), 0) = 0;
-  Physics_Local();
+  LocalDevice_Register();
   _globalData_00943988 = 0;
   globalData_00943970 = &globalData_00943974;
   _globalData_00943978 = &globalData_00943970;

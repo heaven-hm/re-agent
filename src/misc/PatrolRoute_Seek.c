@@ -24,7 +24,7 @@ uint32_t * PatrolRoute_Seek(int32_t *parameter1,int32_t parameter2)
 
   unsignedPointer3 = (uint32_t *)(-(uint32_t)(**(int32_t **)(*parameter1 + 8) != 0) & (uint32_t)*(int32_t **)(*parameter1 + 8));
   for (integerValue4 = 0; (unsignedPointer3 != (uint32_t *)0x0 && (integerValue4 < parameter2)); integerValue4 = integerValue4 + 1) {
-    integerValue2 = PatrolPathCommand_Process(unsignedPointer3);
+    integerValue2 = PatrolPathCommand_GetType(unsignedPointer3);
     if (1 < integerValue2) {
       if (integerValue2 < 4) {
         parameter1[3] = (int32_t)unsignedPointer3;

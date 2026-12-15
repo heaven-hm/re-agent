@@ -24,11 +24,11 @@ void CreateTerrainTileMap(uint32_t *parameter1,uint32_t parameter2,uint32_t para
   uint8_t **unsignedPointerPointer5;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  integerValue3 = Script_GetArg(parameter3,0);
+  integerValue3 = Script_GetArgInt(parameter3,0);
   integerValue4 = 0;
   do {
     integerValue1 = integerValue4 + 1;
-    unsignedValue2 = Script_GetArg(parameter3,integerValue1);
+    unsignedValue2 = Script_GetArgInt(parameter3,integerValue1);
     (&globalData_00c30080)[integerValue4 + integerValue3 * 0x40] = unsignedValue2;
     integerValue4 = integerValue1;
   } while (integerValue1 < 0x40);

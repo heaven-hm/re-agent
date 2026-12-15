@@ -38,7 +38,7 @@ void SplinePathNode_UpdateMatrix(float parameter1)
   float localValue_10;
 
   integerValue2 = (int32_t)parameter1;
-  characterValue3 = Vec3_IsZero((double *)((int32_t)parameter1 + 0x78));
+  characterValue3 = Vec3d_IsZero((double *)((int32_t)parameter1 + 0x78));
   if (characterValue3 != '\0') {
     *(uint32_t *)((int32_t)parameter1 + 0x38) = 0x3f800000;
     *(uint32_t *)((int32_t)parameter1 + 0x3c) = 0;

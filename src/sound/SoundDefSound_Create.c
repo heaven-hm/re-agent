@@ -123,6 +123,6 @@ void SoundDefSound_Create(int32_t parameter1,int32_t *parameter2)
   if (*(char *)(parameter1 + 0xdd) == '\0') {
     Sound_AddTask(parameter1);
   }
-  SoundDefSound_Update_004E8DC0(parameter1);
+  SoundDefSound_Update(parameter1);
   return;
 }

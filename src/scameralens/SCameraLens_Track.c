@@ -102,7 +102,7 @@ void SCameraLens_Track(int32_t parameter1)
       doublePointer9 = (double *)((int32_t)doublePointer9 + 4);
       doublePointerPointer10 = doublePointerPointer10 + 1;
     }
-    floatValue11 = (long double)WeaponType_GetConfig();
+    floatValue11 = (long double)Vec3d_YawAngle();
     floatValue12 = floatValue11;
     if (floatValue11 < (long double)0.0) {
       floatValue12 = -floatValue11;

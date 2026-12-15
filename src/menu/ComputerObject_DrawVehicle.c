@@ -44,7 +44,7 @@ void ComputerObject_DrawVehicle(int32_t parameter1,int32_t parameter2)
       else {
         floatValue1 = *(float *)(parameter1 + 0x98);
       }
-      floatValue3 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+      floatValue3 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
       *(uint32_t *)(parameter2 + 0x1c) = 0;
       *(uint32_t *)(parameter2 + 0x20) = 1;
       *(float *)(parameter2 + 0x14) = (float)(floatValue3 * (long double)floatValue1);

@@ -31,7 +31,7 @@ void HumanPlayer_FlashbangHandler(int32_t parameter1,uint32_t *parameter2)
   stackDoubleValue_18 = *doublePointer1 - stackDoubleValue_30;
   stackDoubleValue_10 = doublePointer1[1] - stackDoubleValue_28;
   stackDoubleValue_8 = doublePointer1[2] - stackDoubleValue_20;
-  floatValue2 = (long double)Vec3_Length(&stackDoubleValue_18);
+  floatValue2 = (long double)Vec3d_Length(&stackDoubleValue_18);
   if (floatValue2 < (long double)102400.0) {
     *(uint32_t *)(parameter1 + 0xdc8) = 0x3f800000;
   }

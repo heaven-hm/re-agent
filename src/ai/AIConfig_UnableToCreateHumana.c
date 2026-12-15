@@ -28,8 +28,8 @@ void AIConfig_UnableToCreateHumana(int32_t parameter1)
   uint32_t localValue_8;
   uint32_t localValue_4;
 
-  unsignedValue1 = AIConfig_GetDetectionRange(0);
-  integerValue2 = Object_Create(parameter1,unsignedValue1);
+  unsignedValue1 = HumanAIConfig_GetType(0);
+  integerValue2 = Task_New(parameter1,unsignedValue1);
   if (integerValue2 == 0) {
     Warning_Show(string_Unable_to_create_HumanAIConfig_t_00538428);
     return;
@@ -41,7 +41,7 @@ void AIConfig_UnableToCreateHumana(int32_t parameter1)
     *unsignedPointer7 = 0;
     unsignedPointer7 = unsignedPointer7 + 1;
   }
-  integerValue4 = Config_Compile(integerValue2,string_LOCAL_common_ai_settings_qsc_00538408,0);
+  integerValue4 = Task_RunScript(integerValue2,string_LOCAL_common_ai_settings_qsc_00538408,0);
   if (integerValue4 == 0) {
     integerValue4 = 0;
     do {
@@ -49,8 +49,8 @@ void AIConfig_UnableToCreateHumana(int32_t parameter1)
       do {
         localValue_4 = AIType_GetName(integerValue4);
         localValue_8 = Config_GetDifficultyName(integerValue5);
-        unsignedValue1 = AIConfig_SetDifficulty(&localValue_8);
-        unsignedValue1 = Object_Create(integerValue2,unsignedValue1);
+        unsignedValue1 = HumanAIConfigItem_GetType(&localValue_8);
+        unsignedValue1 = Task_New(integerValue2,unsignedValue1);
         *unsignedPointer8 = unsignedValue1;
         integerValue5 = integerValue5 + 1;
         unsignedPointer8 = unsignedPointer8 + 1;
@@ -77,8 +77,8 @@ void AIConfig_UnableToCreateHumana(int32_t parameter1)
       if (*pointerValue6 == 0) {
         localValue_4 = AIType_GetName(parameter1);
         localValue_8 = Config_GetDifficultyName(integerValue4);
-        unsignedValue1 = AIConfig_SetDifficulty(&localValue_8);
-        integerValue5 = Object_Create(integerValue2,unsignedValue1);
+        unsignedValue1 = HumanAIConfigItem_GetType(&localValue_8);
+        integerValue5 = Task_New(integerValue2,unsignedValue1);
         *pointerValue6 = integerValue5;
         unsignedValue3 = Param_GetChangedEvent();
         (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue5 + 0x1c)])

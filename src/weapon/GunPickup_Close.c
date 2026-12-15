@@ -20,7 +20,7 @@ void GunPickup_Close(void)
   uint16_t extraOutputRegister;
 
   QTaskList_Free(globalData_005be2f8);
-  QTask_InitContext(globalData_0053fde0);
+  TaskEvent_Free(globalData_0053fde0);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2e0) & 0xFFFFULL))));
   return;
 }

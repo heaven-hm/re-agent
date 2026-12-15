@@ -53,7 +53,7 @@ void WaterMesh_CalcEnvUV(int32_t parameter1,float *parameter2,double *parameter3
     localValue_90 = *parameter3 - *(double *)(parameter1 + 0x4870);
     localValue_88 = parameter3[1] - *(double *)(parameter1 + 0x4878);
     localValue_80 = (parameter3[2] - *(double *)(parameter1 + 0x4880)) + 819200.0;
-    Vec3_Normalize(&localValue_90);
+    Vec3d_Normalize(&localValue_90);
     localValue_9c = (float)localValue_90;
     localValue_98 = (float)localValue_88;
     localValue_94 = (float)localValue_80;
@@ -64,7 +64,7 @@ void WaterMesh_CalcEnvUV(int32_t parameter1,float *parameter2,double *parameter3
     localValue_cc = localValue_cc - localValue_ac;
     localValue_c4 = localValue_c4 - localValue_a8;
     localValue_c8 = localValue_c8 - localValue_a0;
-    Mat33_FromEulerAngles(&localValue_78,localValue_cc,localValue_c4,localValue_c8);
+    Matrix_SetEuler(&localValue_78,localValue_cc,localValue_c4,localValue_c8);
     localValue_c0 = localValue_6c * parameter4[1] + localValue_60 * parameter4[2] + localValue_78 * *parameter4;
     localValue_bc = localValue_68 * parameter4[1] + localValue_5c * parameter4[2] + localValue_74 * *parameter4;
     localValue_b8 = localValue_64 * parameter4[1] + localValue_58 * parameter4[2] + localValue_70 * *parameter4;

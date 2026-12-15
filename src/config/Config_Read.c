@@ -19,18 +19,18 @@ void Config_Read(uint32_t parameter1)
 {
   int32_t integerValue1;
 
-  integerValue1 = Qvm_Load(parameter1);
+  integerValue1 = Script_Load(parameter1);
   if (integerValue1 == 0) {
-    Config_SaveGraphicOptions();
-    Config_SaveSoundOptions();
-    Config_NoD3DDriversWithHard();
+    Config_ResetProfiles();
+    Config_AddMissingKeys();
+    Config_FixDisplayModes();
     Config_Apply();
     return;
   }
-  Qvm_Execute(integerValue1);
-  Qvm_Cleanup(integerValue1);
-  Config_SaveSoundOptions();
-  Config_NoD3DDriversWithHard();
+  Script_Run(integerValue1);
+  Script_Free(integerValue1);
+  Config_AddMissingKeys();
+  Config_FixDisplayModes();
   Config_Apply();
   return;
 }

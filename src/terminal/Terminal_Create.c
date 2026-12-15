@@ -21,8 +21,8 @@ void Terminal_Create(int32_t parameter1,uint32_t parameter2)
   uint32_t unsignedValue2;
 
   unsignedValue1 = Game_GetTaskList0(parameter1);
-  DynObj_QtasklistIsFull(unsignedValue1);
-  unsignedValue2 = FX_TrailUpdate();
+  QTaskList_Add(unsignedValue1);
+  unsignedValue2 = ExplodeObject_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue2 & 0xffff])(parameter1,parameter2);
   ExplodeObject_Setup(parameter1,0x3f800000,0x3f000000,0x3f000000,0x3f800000,0,5,4,
                       string_explo_02_m_0053c690);

@@ -25,7 +25,7 @@ int32_t Rain_New(uint32_t parameter1,uint32_t parameter2,int32_t parameter3,floa
   uint32_t localValue_8;
   uint32_t localValue_4;
 
-  integerValue1 = Object_Create(0,globalData_00c311c0,0);
+  integerValue1 = Task_New(0,globalData_00c311c0,0);
   *(uint32_t *)(integerValue1 + 0xe3c) = 0;
   *(uint32_t *)(integerValue1 + 0x564c) = 0;
   DynCube_ListAdd(parameter1,integerValue1,0);

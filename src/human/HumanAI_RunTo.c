@@ -19,6 +19,6 @@ void HumanAI_RunTo(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,ui
 {
   *(uint32_t *)(parameter1 + 0x3ec8) = 0x40490fdb;
   *(uint32_t *)(parameter1 + 0x3ecc) = 0x40490fdb;
-  AI_ExpandRoute(parameter1,parameter2,parameter3,parameter4);
+  HumanAI_MoveTo(parameter1,parameter2,parameter3,parameter4);
   return;
 }

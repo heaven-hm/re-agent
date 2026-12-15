@@ -51,7 +51,7 @@ label_004fadf0:
       return;
     }
     if (((int32_t *)unsignedPointer2[2] != (int32_t *)0x0) && (*(int32_t *)unsignedPointer2[2] == parameter1)) {
-      Qtask_UpdateList(unsignedPointer2[2]);
+      TaskRef_Remove(unsignedPointer2[2]);
       List_Remove(unsignedPointer2);
       Mem_Free(unsignedPointer2);
       goto label_004fadf0;

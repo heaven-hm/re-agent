@@ -20,9 +20,9 @@ void Fence_Delete(int32_t parameter1)
   uint32_t unsignedValue1;
 
   unsignedValue1 = Game_GetTaskList0(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
+  QTaskList_Remove(unsignedValue1);
   unsignedValue1 = Game_GetTaskList1(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
+  QTaskList_Remove(unsignedValue1);
   unsignedValue1 = Game_GetWorld(parameter1);
   DynCube_Remove(unsignedValue1);
   VarString_Free(parameter1 + 0x120);

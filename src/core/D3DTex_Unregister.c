@@ -18,6 +18,6 @@
 void D3DTex_Unregister(void)
 {
   D3DTex_Shutdown();
-  AnimSound_LoadParameters();
+  Debug_Log();
   return;
 }

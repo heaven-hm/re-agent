@@ -17,6 +17,6 @@
 
 void SoundSysDef_Delete(uint32_t parameter1)
 {
-  DynObj_TryingToRemoveUnrigi(globalData_00a5e610,parameter1);
+  QTaskList_Remove(globalData_00a5e610,parameter1);
   return;
 }

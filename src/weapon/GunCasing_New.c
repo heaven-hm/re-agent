@@ -25,8 +25,8 @@ int32_t GunCasing_New(uint32_t parameter1,uint32_t *parameter2,uint32_t *paramet
   int32_t integerValue6;
   uint32_t *unsignedPointer7;
 
-  integerValue1 = Object_Create(parameter1,globalData_005be3c4,0);
-  unsignedValue2 = DynObj_Missing(parameter5);
+  integerValue1 = Task_New(parameter1,globalData_005be3c4,0);
+  unsignedValue2 = VirModel_Find(parameter5);
   RigidDynCubeObj_SetModel(integerValue1,unsignedValue2);
   unsignedPointer7 = (uint32_t *)(integerValue1 + 0x20);
   for (integerValue6 = 6; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
@@ -50,7 +50,7 @@ int32_t GunCasing_New(uint32_t parameter1,uint32_t *parameter2,uint32_t *paramet
   unsignedValue4 = Random_Int(unsignedValue2);
   unsignedValue2 = Game_GetRandom(5);
   unsignedValue5 = Random_Int(unsignedValue2);
-  Mat33_FromEulerAngles
+  Matrix_SetEuler
             (integerValue1 + 0xf4,(float)unsignedValue3 * 0.017453292,(float)unsignedValue4 * 0.017453292,
              (float)unsignedValue5 * 0.017453292);
   return integerValue1;

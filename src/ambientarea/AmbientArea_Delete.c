@@ -18,7 +18,7 @@
 void AmbientArea_Delete(int32_t parameter1)
 {
   if (*(int32_t *)(parameter1 + 0x1b8) != 0) {
-    Qtask_UpdateList(*(int32_t *)(parameter1 + 0x1b8));
+    TaskRef_Remove(*(int32_t *)(parameter1 + 0x1b8));
   }
   VarString_Free(parameter1 + 0x1bc);
   return;

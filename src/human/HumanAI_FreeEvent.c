@@ -19,11 +19,11 @@ void HumanAI_FreeEvent(int32_t parameter1,uint32_t *parameter2)
 {
   List_Remove(parameter2);
   if (parameter2[0xb] != 0) {
-    Qtask_UpdateList(parameter2[0xb]);
+    TaskRef_Remove(parameter2[0xb]);
     parameter2[0xb] = 0;
   }
   if (parameter2[10] != 0) {
-    Qtask_UpdateList(parameter2[10]);
+    TaskRef_Remove(parameter2[10]);
     parameter2[10] = 0;
   }
   parameter2[1] = 0;

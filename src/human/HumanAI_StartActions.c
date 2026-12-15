@@ -28,7 +28,7 @@ void HumanAI_StartActions(int32_t parameter1,int32_t parameter2)
 
   integerValue5 = parameter1;
   byteValue2 = false;
-  AI_CheckSector(parameter1);
+  HumanAI_PopActions(parameter1);
   unsignedPointer3 = *(uint32_t **)(parameter2 + 8);
   for (unsignedPointer4 = (uint32_t *)(*(uint32_t **)(parameter2 + 8))[1]; unsignedPointer4 != (uint32_t *)0x0;
       unsignedPointer4 = (uint32_t *)unsignedPointer4[1]) {

@@ -21,9 +21,9 @@ void Missile_Fire(uint32_t parameter1,uint32_t *parameter2)
   uint32_t unsignedValue2;
 
   integerValue1 = parameter2[8];
-  unsignedValue2 = Script_FormatString(*parameter2,parameter2[1],parameter2[2],parameter2[5],
+  unsignedValue2 = Level_GetDynamic(*parameter2,parameter2[1],parameter2[2],parameter2[5],
                               *(uint32_t *)(integerValue1 + 0x660),parameter2[6],parameter2[7],
                               *(uint32_t *)(integerValue1 + 0x6e0),integerValue1);
-  Menu_VirmodelSNotAvailabl(unsignedValue2);
+  Missile_New(unsignedValue2);
   return;
 }

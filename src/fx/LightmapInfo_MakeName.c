@@ -30,8 +30,8 @@ void LightmapInfo_MakeName(int32_t parameter1)
     Game_DataSymbolLoad(localValue_100,string_s_05d_0054f090,&globalPointer_globalData_0054f098,integerValue4);
     globalData_00a83b24 = localValue_100;
     globalData_00a83978 = 0;
-    unsignedValue2 = Light_Lightmaps(WeatherWaterSky_Invoke6,0);
-    Sys_IllegalDeviceNameInP(unsignedValue2);
+    unsignedValue2 = Lightmap_GetDir(WeatherWaterSky_Invoke6,0);
+    File_ScanDir(unsignedValue2);
     integerValue5 = 0;
     if (0 < globalData_00a83a08) {
       do {

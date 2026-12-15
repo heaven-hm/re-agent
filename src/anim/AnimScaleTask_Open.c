@@ -19,21 +19,21 @@ void AnimScaleTask_Open(void)
 {
   Unresolved_004A54A0();
   AnimTask_GetType();
-  globalData_0054f68c = TaskType_Register();
+  globalData_0054f68c = TaskType_New();
   QTask_RemoveEventCallback();
   QTask_TriggerEvent();
   globalData_00a84394 = ParamTable_New();
   Param_ObjectPos();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_Real32x9();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_Int32();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_String256();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   Param_Bool8();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   AnimData_GetType();
-  Script_UndefinedParameterTy();
+  ParamTable_Add();
   return;
 }

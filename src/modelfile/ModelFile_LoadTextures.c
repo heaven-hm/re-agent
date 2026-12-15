@@ -46,7 +46,7 @@ void ModelFile_LoadTextures(int32_t parameter1)
       do {
         *(uint32_t *)(*(int32_t *)(integerValue2 + 0x38) + 4 + integerValue6) = 0;
         Game_DataSymbolLoad(&globalData_00a4ec6c,string_LOCAL_textures_s_tex_00548320,pointerValue3);
-        Sys_SIsNotAValidTextureF
+        Texture_LoadFile
                   (*(int32_t *)(integerValue2 + 0x34) + parameter1,integerValue6 + *(int32_t *)(integerValue2 + 0x38),&globalData_00a4ec6c);
         unsignedValue5 = 0xffffffff;
         pointerValue7 = pointerValue3;

@@ -22,7 +22,7 @@ void AIFunction_SetSecondaryAlarmViewLength (uint32_t *parameter1,uint32_t param
   long double floatValue3;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  floatValue3 = (long double)Profile_ValueSet(parameter3,0);
+  floatValue3 = (long double)Script_GetArgReal(parameter3,0);
   stackArrayOfPointers_18[0] = (uint8_t *)0x1;
   *(double *)(globalData_005bda58 + 0xd8) = (double)(floatValue3 * (long double)4096.0);
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;

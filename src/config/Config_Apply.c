@@ -25,7 +25,7 @@ void Config_Apply(void)
   }
   Game_DataSymbolLoad(localValue_100,string_LOCAL_language_s_0053831c,
                       "ENGLISH" + *(int32_t *)(&globalData_00bc238c + globalData_00bc2384 * 0x564) * 0x10);
-  Script_RegisterNamespace(string_LANGUAGE_005382dc,localValue_100);
+  Alias_Set(string_LANGUAGE_005382dc,localValue_100);
   globalData_00537b90 = 1;
   floatValue1 = (long double)Profile_GetMusicVolume();
   floatValue1 = (long double)Profile_GetMusicVolume((float)floatValue1);

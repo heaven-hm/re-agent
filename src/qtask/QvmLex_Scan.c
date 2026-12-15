@@ -74,7 +74,7 @@ uint32_t QvmLex_Scan(int32_t parameter1,int32_t *parameter2)
   }
   do {
     pointerValue7 = pointerValue1;
-    integerValue2 = Sys_AllocateMemory(&localValue_4,0,*(uint32_t *)unsignedPointer4[1],pointerValue5 + 0x42,pointerValue5 + 0xa42,0);
+    integerValue2 = Regex_Run(&localValue_4,0,*(uint32_t *)unsignedPointer4[1],pointerValue5 + 0x42,pointerValue5 + 0xa42,0);
     if (((integerValue2 != 0) && ((int32_t)unsignedValue6 <= (int32_t)localValue_4)) &&
        (unsignedValue6 = localValue_4, parameter2 = pointerValue5, pointerValue5[0x1242] != 0)) break;
     pointerValue1 = (int32_t *)*pointerValue7;

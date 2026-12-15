@@ -19,7 +19,7 @@ void Wildcard_Find(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,u
 {
   uint8_t localValue_200 [512];
 
-  Sys_PopStack(localValue_200,parameter4);
-  Sys_DispatchOpcode(parameter1,parameter2,parameter3,localValue_200,parameter5,parameter6);
+  Wildcard_ToRegex(localValue_200,parameter4);
+  Regex_Find(parameter1,parameter2,parameter3,localValue_200,parameter5,parameter6);
   return;
 }

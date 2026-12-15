@@ -39,13 +39,13 @@ void Direct3DRender_Init(void)
   unsignedValue1 = Model_GetLoadMethod(Direct3DRender_LoadModel);
   unsignedValue1 = Direct3D_GetRenderMode(unsignedValue1);
   RenderMode_SetMethod(unsignedValue1);
-  unsignedValue1 = Model_GetUnloadMethod(DisplayRender_ProcessMeshformatnotsup);
+  unsignedValue1 = Model_GetUnloadMethod(Direct3DRender_UnloadModel);
   unsignedValue1 = Direct3D_GetRenderMode(unsignedValue1);
   RenderMode_SetMethod(unsignedValue1);
   unsignedValue1 = Model_GetInitMethod(Direct3DRender_InitModels);
   unsignedValue1 = Direct3D_GetRenderMode(unsignedValue1);
   RenderMode_SetMethod(unsignedValue1);
-  unsignedValue1 = Model_GetDeinitMethod(DisplayRender_InvokeSkinBones);
+  unsignedValue1 = Model_GetDeinitMethod(Direct3DRender_DeinitModels);
   unsignedValue1 = Direct3D_GetRenderMode(unsignedValue1);
   RenderMode_SetMethod(unsignedValue1);
   unsignedPointer2 = &globalData_00721560;

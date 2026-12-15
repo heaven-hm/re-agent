@@ -33,7 +33,7 @@ void ModelLODSettings_Changed(int32_t parameter1)
     integerValue3 = integerValue3 + 1;
     floatPointer4 = floatPointer4 + 1;
   } while (integerValue3 < 5);
-  integerValue3 = DynObj_Missing(parameter1 + 0x20);
+  integerValue3 = VirModel_Find(parameter1 + 0x20);
   if (integerValue3 != 0) {
     *(uint32_t *)(integerValue3 + 0x24) = 1;
     integerValue5 = 5;

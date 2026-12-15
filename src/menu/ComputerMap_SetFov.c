@@ -34,8 +34,8 @@ void ComputerMap_SetFov(int32_t parameter1,float parameter2)
     localValue_20 = 0x3f800000;
     localValue_1c = 0x3f800000;
     localValue_18 = 0;
-    Sound_EventTrigger(string_mapcomp_05_0053f7c4,1,&localValue_20);
-    Sound_EventTrigger(string_mapcomp_03_0053f7b8,1,&localValue_20);
+    Sound_PlayDefined(string_mapcomp_05_0053f7c4,1,&localValue_20);
+    Sound_PlayDefined(string_mapcomp_03_0053f7b8,1,&localValue_20);
   }
   return;
 }

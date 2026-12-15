@@ -28,6 +28,6 @@ void HumanAI_SendSimple(uint32_t parameter1,uint32_t parameter2,uint32_t paramet
   localValue_8 = 0;
   localValue_c = 0;
   localValue_14 = parameter3;
-  AI_TakeCover(parameter1,localValue_1c);
+  HumanAI_Send(parameter1,localValue_1c);
   return;
 }

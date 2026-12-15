@@ -51,10 +51,10 @@ void HumanAI_Update(int32_t parameter1)
     unsignedPointer5 = unsignedPointer5 + 1;
   }
   stackUnsignedValue_51 = 0;
-  parameter1 = DEBUG_KEYSENABLEINVALID(0x37);
+  parameter1 = Game_CheatKeyPressed(0x37);
   *(float *)(integerValue8 + 0x3cc0) = (float)parameter1;
   integerValue9 = *(int32_t *)(integerValue8 + 0x14);
-  unsignedPointer5 = (uint32_t *)Human_TransformBoneToWorld(stackArray_3c,integerValue9,0);
+  unsignedPointer5 = (uint32_t *)Human_GetBonePos(stackArray_3c,integerValue9,0);
   stackUnsignedValue_48 = *unsignedPointer5;
   stackUnsignedValue_44 = unsignedPointer5[1];
   stackFloatValue_40 = (float)unsignedPointer5[2];
@@ -93,13 +93,13 @@ void HumanAI_Update(int32_t parameter1)
       (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue10 + 0x1c)])
                 (integerValue10,&stackUnsignedValue_50);
     }
-    Env_WeaponNotInitialized(integerValue8);
+    HumanAI_FindWeapons(integerValue8);
     *(uint8_t *)(integerValue8 + 0x3d14) = 1;
     stackUnsignedValue_28 = 0;
     stackUnsignedValue_2c = 0;
     stackUnsignedValue_30 = 0;
     List_AddTail(integerValue8 + 0x6f0,&stackUnsignedValue_30);
-    HumanAI_EventDispatch(integerValue8,0,0xffffffff);
+    HumanAI_RunScript(integerValue8,0,0xffffffff);
     List_Remove(&stackUnsignedValue_30);
     goto label_0044fa32;
   }
@@ -127,7 +127,7 @@ void HumanAI_Update(int32_t parameter1)
     stackUnsignedValue_2c = 0;
     stackUnsignedValue_30 = 0;
     List_AddTail(integerValue8 + 0x708,&stackUnsignedValue_30);
-    HumanAI_EventDispatch(integerValue8,2,parameter1);
+    HumanAI_RunScript(integerValue8,2,parameter1);
     List_Remove(&stackUnsignedValue_30);
     unsignedValue2 = HumanAI_IsDead(integerValue8);
     *(uint8_t *)(integerValue8 + 0x3aba) = unsignedValue2;
@@ -171,7 +171,7 @@ void HumanAI_Update(int32_t parameter1)
     }
     *(uint8_t *)(integerValue8 + 0x3aa0) = 1;
     unsignedValue6 = Human_GetTeam(integerValue9);
-    Car_DetectionSweep(integerValue8 + 0x15f8,integerValue8 + 0x3a30,integerValue9,unsignedValue6);
+    AIDetector_Update(integerValue8 + 0x15f8,integerValue8 + 0x3a30,integerValue9,unsignedValue6);
     unsignedPointer5 = *(uint32_t **)(integerValue8 + 0x1610);
     for (unsignedPointer12 = (uint32_t *)**(uint32_t **)(integerValue8 + 0x1610); unsignedPointer12 != (uint32_t *)0x0;
         unsignedPointer12 = (uint32_t *)*unsignedPointer12) {
@@ -184,7 +184,7 @@ void HumanAI_Update(int32_t parameter1)
           stackUnsignedValue_1c = *(uint32_t *)unsignedPointer5[2];
           stackUnsignedValue_20 = DynCubeObj_GetPosition(*(uint32_t *)unsignedPointer5[2]);
           stackIntegerValue_24 = 0;
-          AI_TakeCover(integerValue8,&stackUnsignedValue_30);
+          HumanAI_Send(integerValue8,&stackUnsignedValue_30);
         }
       }
       unsignedPointer5 = unsignedPointer12;
@@ -201,7 +201,7 @@ void HumanAI_Update(int32_t parameter1)
         stackUnsignedValue_1c = *(uint32_t *)unsignedPointer5[2];
         stackUnsignedValue_20 = DynCubeObj_GetPosition(*(uint32_t *)unsignedPointer5[2]);
         stackIntegerValue_24 = 0;
-        AI_TakeCover(integerValue8,&stackUnsignedValue_30);
+        HumanAI_Send(integerValue8,&stackUnsignedValue_30);
       }
       unsignedPointer5 = unsignedPointer12;
     }
@@ -212,15 +212,15 @@ void HumanAI_Update(int32_t parameter1)
         *(uint32_t *)(integerValue8 + 0x3ac4) = 0xffffffff;
       }
       else {
-        characterValue3 = Env_ActivateEntity(integerValue10);
+        characterValue3 = AlarmControl_IsAlarm(integerValue10);
         if (characterValue3 == '\0') {
           characterValue3 = AlarmControl_IsLastAlarm(integerValue10);
           if (characterValue3 != '\0') {
-            AI_UpdateOrders(integerValue8,9,0);
+            HumanAI_SendSimple(integerValue8,9,0);
           }
         }
         else {
-          AI_UpdateOrders(integerValue8,8,0);
+          HumanAI_SendSimple(integerValue8,8,0);
           stackUnsignedValue_51 = 1;
         }
       }
@@ -228,7 +228,7 @@ void HumanAI_Update(int32_t parameter1)
     integerValue10 = *(int32_t *)(integerValue8 + 0x3b60);
     if ((-1 < integerValue10) && (*(int32_t *)(integerValue8 + 0x3b64) != 0)) {
       if (integerValue10 == 0) {
-        AI_UpdateOrders(integerValue8,3,0);
+        HumanAI_SendSimple(integerValue8,3,0);
         unsignedValue6 = Game_GetRandom(*(uint32_t *)(integerValue8 + 0x3b5c));
         integerValue10 = Random_Int(unsignedValue6);
         integerValue10 = integerValue10 + *(int32_t *)(integerValue8 + 0x3b58);
@@ -259,7 +259,7 @@ void HumanAI_Update(int32_t parameter1)
   }
 label_0044f9d2:
   *(uint8_t *)(integerValue8 + 0x3abb) = stackUnsignedValue_51;
-  integerValue10 = AI_AlertAllies(integerValue8);
+  integerValue10 = HumanAI_GetTopAction(integerValue8);
   if (integerValue10 == 0) {
     stackUnsignedValue_30 = 4;
     stackUnsignedValue_28 = 0;
@@ -268,12 +268,12 @@ label_0044f9d2:
     stackUnsignedValue_1c = 0;
     stackUnsignedValue_20 = 0;
     stackIntegerValue_24 = integerValue10;
-    AI_TakeCover(integerValue8,&stackUnsignedValue_30);
+    HumanAI_Send(integerValue8,&stackUnsignedValue_30);
   }
-  AnimSound_LoadParameters(integerValue8,0xffffffff,string_Events_d_0053dd6c,*(uint32_t *)(integerValue8 + 0x8e0));
+  Debug_Log(integerValue8,0xffffffff,string_Events_d_0053dd6c,*(uint32_t *)(integerValue8 + 0x8e0));
 label_0044fa32:
   HumanAI_ProcessEvents(integerValue8);
-  HumanAI_RunActions(integerValue8);
+  HumanAI_RunAction(integerValue8);
   characterValue3 = Human_IsActive(integerValue9);
   if (characterValue3 != '\0') {
     integerValue10 = *(int32_t *)(integerValue8 + 0x14);
@@ -306,7 +306,7 @@ label_0044fa32:
     if (*(int32_t *)(integerValue8 + 0x3e10) < 0) {
       shortValue4 = GuardGenerator_GetType();
       if (((*(int16_t *)(*(int32_t *)(integerValue9 + 0x14) + 0x1c) == shortValue4) || (*(int32_t *)(integerValue9 + 0x7c4) == -1))
-         || (integerValue8 = Frames_GetTaskCounter(), 1 < integerValue8 - *(int32_t *)(integerValue9 + 0x7c4))) {
+         || (integerValue8 = Flow_GetRenders(), 1 < integerValue8 - *(int32_t *)(integerValue9 + 0x7c4))) {
         parameter1 = Game_GetWorld();
         unsignedValue7 = World_GetEvent1();
         if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue9 + 0x1c)] !=

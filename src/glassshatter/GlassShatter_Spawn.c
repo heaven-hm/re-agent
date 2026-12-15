@@ -39,8 +39,8 @@ void GlassShatter_Spawn(int32_t *parameter1,float *parameter2,double *parameter3
   long double floatValue20;
 
   integerValue13 = *(int32_t *)(*(int32_t *)(*parameter1 + 0xc) + 0xc);
-  unsignedValue11 = Script_FormatString(globalData_0057c240,0);
-  integerValue12 = Object_Create(unsignedValue11);
+  unsignedValue11 = Level_GetDynamic(globalData_0057c240,0);
+  integerValue12 = Task_New(unsignedValue11);
   globalData_0057c244 = 0;
   pointerValue7 = *(int32_t **)(integerValue13 + 0x2c);
   if (*pointerValue7 != 0) {
@@ -143,7 +143,7 @@ void GlassShatter_Spawn(int32_t *parameter1,float *parameter2,double *parameter3
                            ,0);
     unsignedValue11 = PolyList_New(unsignedValue11);
     *(uint32_t *)(integerValue12 + 0x2b040) = unsignedValue11;
-    Env_GlassCrush1(parameter3);
+    GlassShatter_PlaySound(parameter3);
   }
   return;
 }

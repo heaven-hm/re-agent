@@ -85,7 +85,7 @@ uint32_t Movie_OpenFile(int32_t parameter1,uint32_t parameter2)
       *(uint32_t *)(parameter1 + 0xc) =
            (uint32_t)(*(int32_t *)(parameter1 + 0xc0) * 1000) /
            (*(uint32_t *)(parameter1 + 0xb8) / *(uint32_t *)(parameter1 + 0xb4));
-      Timer_Commit(0x3c);
+      Sound_SetUpdateRate(0x3c);
       Unresolved_004AF77C(*(uint32_t *)(parameter1 + 0x9c),0,0,&stackUnsignedValue_4ac);
       if (aiStack_4bc[0] != 0x28) {
         unsignedValue2 = Display_CreateSurface(&globalData_005c8e48);

@@ -67,7 +67,7 @@ void QTask_FindType(uint32_t *parameter1)
       integerValue8 = integerValue8 + 1;
     } while (integerValue8 < integerValue3);
   }
-  QTask_AllocateEvent(parameter1);
+  Task_Unlink(parameter1);
   if (*(char *)((int32_t)parameter1 + 0x1e) == '\0') {
     Mem_Free(parameter1);
   }

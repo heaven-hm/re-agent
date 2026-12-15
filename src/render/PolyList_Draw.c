@@ -122,7 +122,7 @@ void PolyList_Draw(int32_t parameter1)
   if ((pointerValue12 != (int32_t *)0x0) && (*pointerValue12 != 0)) {
     integerValue13 = *pointerValue12;
     stackDoublePointer_f8 = (double *)0x49ac00;
-    unsignedValue3 = QObj_OnEvent();
+    unsignedValue3 = QObj_GetEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue13 + 0x1c)] !=
         (CodePointer *)0x0) {
       stackDoublePointer_f8 = &stackDoubleValue_68;

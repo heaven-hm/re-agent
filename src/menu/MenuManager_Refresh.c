@@ -50,10 +50,10 @@ void MenuManager_Refresh(int32_t parameter1,int32_t parameter2)
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
         unsignedPointer5 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
       } while (unsignedPointer5 != (uint32_t *)0x0);
-      Menu_PlayMusic(parameter1,*(uint32_t *)(parameter1 + 0x30));
+      MenuManager_ArrangeWindow(parameter1,*(uint32_t *)(parameter1 + 0x30));
       return;
     }
   }
-  Menu_PlayMusic(parameter1,*(uint32_t *)(parameter1 + 0x30));
+  MenuManager_ArrangeWindow(parameter1,*(uint32_t *)(parameter1 + 0x30));
   return;
 }

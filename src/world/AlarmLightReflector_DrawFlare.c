@@ -39,7 +39,7 @@ void AlarmLightReflector_DrawFlare(float parameter1,float parameter2)
 
   floatValue2 = parameter1;
   integerValue1 = *(int32_t *)((int32_t)parameter1 + 0x130);
-  WeaponType_UpdateAnim(&localValue_18,parameter1,parameter2);
+  Model_GetPoint(&localValue_18,parameter1,parameter2);
   localValue_18 = localValue_18 + *(double *)((int32_t)floatValue2 + 0x20);
   localValue_10 = localValue_10 + *(double *)((int32_t)floatValue2 + 0x28);
   localValue_8 = localValue_8 + *(double *)((int32_t)floatValue2 + 0x30);
@@ -67,7 +67,7 @@ void AlarmLightReflector_DrawFlare(float parameter1,float parameter2)
       stackFloatValue_2c = parameter2;
       stackFloatValue_24 = stackFloatValue_34;
       localValue_20 = stackFloatValue_28;
-      Qsprite_Register4Az(globalData_0057bea4 + 0x18,stackFloatValue_34,stackFloatValue_28,parameter2,stackFloatValue_28,stackFloatValue_34,
+      QVertex_DrawQuadEx(globalData_0057bea4 + 0x18,stackFloatValue_34,stackFloatValue_28,parameter2,stackFloatValue_28,stackFloatValue_34,
                           stackFloatValue_38,parameter2,stackFloatValue_38,(float)((floatValue3 + floatValue3) * (long double)128.0),0,0,
                           parameter1,0x3f000000,0,0x1040008,0);
     }

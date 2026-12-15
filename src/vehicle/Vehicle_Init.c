@@ -17,8 +17,8 @@
 
 void Vehicle_Init(int32_t parameter1)
 {
-  PhysicsObj_Init_004FB5F0(parameter1);
-  CarGun_ConstructPath(parameter1);
+  PhysicsObj_Init(parameter1);
+  Vehicle_NewParts(parameter1);
   *(uint32_t *)(parameter1 + 0x724) = 0;
   *(uint32_t *)(parameter1 + 0x728) = 0;
   *(uint32_t *)(parameter1 + 0x72c) = 0;

@@ -44,7 +44,7 @@ void Direct3DRender_DrawSplineMesh(int32_t *parameter1)
   integerValue1 = *parameter1;
   integerValue6 = *(int32_t *)(integerValue1 + 0x6c);
   if (integerValue6 != 0) {
-    integerValue4 = Render_SkinBones(integerValue1,stackArray_8c);
+    integerValue4 = Mesh3D_ExcludeSpline(integerValue1,stackArray_8c);
     if (integerValue4 == 0) {
       integerValue4 = Render_DrawRigidMesh(integerValue1);
       if (integerValue4 != -1) {

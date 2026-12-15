@@ -69,7 +69,7 @@ void Car_WheelForce(float *parameter1,float *parameter2,float *parameter3,float 
   floatValue5 = localValue_50 * parameter2[6] + localValue_58 * *parameter2 + localValue_54 * parameter2[3];
   floatValue4 = localValue_58 * parameter2[1] + localValue_50 * parameter2[7] + localValue_54 * parameter2[4];
   floatValue3 = localValue_50 * parameter2[8] + localValue_58 * parameter2[2] + localValue_54 * parameter2[5];
-  Mat33_RotateZ(&localValue_28,parameter5);
+  Matrix_SetRotZ(&localValue_28,parameter5);
   floatValue6 = localValue_10 * floatValue5 + localValue_c * floatValue4 + localValue_8 * floatValue3;
   parameter6 = (localValue_28 * floatValue5 + localValue_24 * floatValue4 + localValue_20 * floatValue3) * parameter6;
   parameter7 = (localValue_1c * floatValue5 + localValue_18 * floatValue4 + localValue_14 * floatValue3) * parameter7;
@@ -91,6 +91,6 @@ void Car_WheelForce(float *parameter1,float *parameter2,float *parameter3,float 
   localValue_48 = localValue_6c;
   localValue_3c = parameter3[1];
   localValue_38 = parameter3[2];
-  ForceAccumulator_Add(parameter1,&localValue_4c);
+  Body_AddForce(parameter1,&localValue_4c);
   return;
 }

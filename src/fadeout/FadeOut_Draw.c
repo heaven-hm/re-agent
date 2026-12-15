@@ -50,7 +50,7 @@ void FadeOut_Draw(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,uin
       Draw_Rect((float)(int32_t)localValue_8,(float)integerValue3,(float)integerValue2,(float)integerValue4,(float)(parameter2 & 0xff),
                 (float)(parameter3 & 0xff),(float)(parameter4 & 0xff),8,0);
     }
-    AnimSound_LoadParameters();
+    Debug_Log();
   }
   return;
 }

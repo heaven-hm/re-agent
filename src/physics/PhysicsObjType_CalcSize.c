@@ -38,12 +38,12 @@ void PhysicsObjType_CalcSize(int32_t parameter1)
   localValue_128 = -1.7976931348623157e+308;
   localValue_120 = -1.7976931348623157e+308;
   localValue_118 = -1.7976931348623157e+308;
-  localValue_8c = DynObj_Missing(parameter1 + 0x138);
+  localValue_8c = VirModel_Find(parameter1 + 0x138);
   integerValue2 = 0;
   if (0 < *(int32_t *)(parameter1 + 0x148)) {
     unsignedPointer1 = (uint32_t *)(parameter1 + 0x14c);
     do {
-      Render_SetupLighting(&localValue_134,localValue_f8,*unsignedPointer1);
+      Mesh3D_GetVertex(&localValue_134,localValue_f8,*unsignedPointer1);
       if (localValue_134 < (float)localValue_110) {
         localValue_110 = (double)localValue_134;
       }

@@ -44,7 +44,7 @@ void MoveRigidObj_Apply(int32_t parameter1,int32_t parameter2,char parameter3)
                        floatValue4 * (float)*(double *)(integerValue2 + 0xf8));
     localValue_8 = (double)(floatValue3 * (float)*(double *)(integerValue1 + 0x100) +
                       floatValue4 * (float)*(double *)(integerValue2 + 0x100));
-    Mat33_FromEulerAngles
+    Matrix_SetEuler
               (parameter2 + 0x70,
                floatValue4 * *(float *)(parameter1 + 0x150 + unsignedValue5 * 4) +
                floatValue3 * *(float *)(parameter1 + 0x150 + localValue_20 * 4),
@@ -69,8 +69,8 @@ void MoveRigidObj_Apply(int32_t parameter1,int32_t parameter2,char parameter3)
     else {
       floatValue3 = *(float *)(parameter2 + 0x98);
     }
-    floatValue6 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter2 + 0x6c));
-    WorldObject_CommitTransform
+    floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter2 + 0x6c));
+    DynCube_Move
               (*(uint32_t *)(parameter2 + 0x68),parameter2,&localValue_18,(float)(floatValue6 * (long double)floatValue3));
     *(uint32_t *)(parameter1 + 0x1a8) = *(uint32_t *)(parameter1 + 0x1a0);
     *(uint32_t *)(parameter1 + 0x1ac) = *(uint32_t *)(parameter1 + 0x1a4);

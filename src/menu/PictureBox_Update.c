@@ -20,8 +20,8 @@ void PictureBox_Update(int32_t parameter1,uint32_t parameter2)
   uint32_t unsignedValue1;
   uint32_t unsignedValue2;
 
-  Script_Isexists(parameter1 + 0x95c,parameter1);
-  Script_Isexists(parameter1 + 0x9ac,parameter1);
+  VarString_Bind(parameter1 + 0x95c,parameter1);
+  VarString_Bind(parameter1 + 0x9ac,parameter1);
   unsignedValue1 = Param_GetChangedEvent();
   unsignedValue2 = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue1 & 0xff) * 0x180 + (unsignedValue2 & 0xffff)])(parameter1,parameter2);

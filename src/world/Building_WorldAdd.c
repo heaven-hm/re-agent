@@ -41,7 +41,7 @@ void Building_WorldAdd(int32_t parameter1,int32_t parameter2)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue6 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),8);
+  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),8);
   DynCube_Add(*(uint32_t *)(parameter2 + 4),parameter1,parameter1 + 0x1d8,(float)(floatValue6 * (long double)floatValue1));
   unsignedValue3 = World_GetEvent0();
   unsignedValue4 = SectorObject_GetType();

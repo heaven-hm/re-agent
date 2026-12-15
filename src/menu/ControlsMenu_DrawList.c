@@ -27,10 +27,10 @@ void ControlsMenu_DrawList(int32_t parameter1,float parameter2)
   uint32_t localValue_14;
   uint32_t localValue_10;
 
-  integerValue4 = Display_GetActiveMode();
+  integerValue4 = Display_GetMode();
   integerValue1 = *(int32_t *)(integerValue4 + 4);
   integerValue2 = *(int32_t *)(parameter1 + 0x20);
-  integerValue4 = Display_GetActiveMode();
+  integerValue4 = Display_GetMode();
   unsignedValue5 = *(uint32_t *)(parameter1 + 0x354);
   localValue_1c = (*(int32_t *)(integerValue4 + 8) >> 1) + -0xf0 + *(int32_t *)(parameter1 + 0x24);
   integerValue4 = unsignedValue5 + 10;

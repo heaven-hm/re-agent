@@ -22,7 +22,7 @@ void BulletHole_Close(void)
   Pool_Free(&globalData_005c1120);
   Pool_Free(&globalData_005c1108);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c1138) & 0xFFFFULL))));
-  QTask_InitContext(globalData_00540904);
+  TaskEvent_Free(globalData_00540904);
   globalData_00540904 = 0xff;
   return;
 }

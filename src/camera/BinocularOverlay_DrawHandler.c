@@ -31,6 +31,6 @@ void BinocularOverlay_DrawHandler(int32_t parameter1)
   *(uint32_t *)(parameter1 + 0x7c) = globalData_00bcaaf8;
   *(uint32_t *)(parameter1 + 0x80) = globalData_00bcaafc;
   *(uint32_t *)(parameter1 + 0x84) = globalData_00bcab00;
-  Weapon_WeaponsStringsBinocu(parameter1);
+  BinocularOverlay_Draw(parameter1);
   return;
 }

@@ -17,6 +17,6 @@
 
 void Script_RegisterInt(uint32_t parameter1,uint32_t parameter2)
 {
-  Q_TaskHashTableSet(parameter1,Script_IntValue,parameter2,4,0,1,1);
+  Script_RegisterSymbol(parameter1,Script_IntValue,parameter2,4,0,1,1);
   return;
 }

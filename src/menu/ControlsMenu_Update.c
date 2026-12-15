@@ -27,7 +27,7 @@ void ControlsMenu_Update(int32_t parameter1,uint32_t parameter2)
   int32_t *pointerValue8;
   uint32_t stackUnsignedValue_4;
 
-  integerValue1 = Config_ValidatePassword();
+  integerValue1 = Config_GetActionCount();
   if (0 < integerValue1) {
     pointerValue8 = (int32_t *)(parameter1 + 0x154);
     integerValue6 = integerValue1;
@@ -53,8 +53,8 @@ void ControlsMenu_Update(int32_t parameter1,uint32_t parameter2)
   if ((integerValue6 != 0) && (integerValue7 = 0, 0 < integerValue1)) {
     pointerValue8 = (int32_t *)(parameter1 + 0x154);
     do {
-      Config_Moveleft(integerValue7,0,&stackUnsignedValue_4);
-      unsignedValue2 = Menu_LocalSS(*(uint32_t *)(parameter1 + 0x44),stackUnsignedValue_4);
+      Config_GetAction(integerValue7,0,&stackUnsignedValue_4);
+      unsignedValue2 = MenuManager_GetString(*(uint32_t *)(parameter1 + 0x44),stackUnsignedValue_4);
       integerValue3 = Text_New(integerValue6,0,0,unsignedValue2);
       pointerValue8[-0x40] = integerValue3;
       *(uint32_t *)(integerValue3 + 0x20) = 0;

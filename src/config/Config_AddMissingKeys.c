@@ -28,15 +28,15 @@ void Config_AddMissingKeys(void)
   int32_t localValue_8;
   int32_t localValue_4;
 
-  integerValue2 = Config_ValidatePassword();
+  integerValue2 = Config_GetActionCount();
   localValue_4 = integerValue2;
-  integerValue3 = Config_SetResolution();
-  pointerValue4 = (int32_t *)Config_SetGamma();
+  integerValue3 = Profile_GetKeyCount();
+  pointerValue4 = (int32_t *)Profile_GetKeys();
   localValue_10 = 0;
   if (0 < integerValue2) {
     do {
       byteValue1 = false;
-      Config_Moveleft(localValue_10,&localValue_8,0);
+      Config_GetAction(localValue_10,&localValue_8,0);
       integerValue2 = 0;
       if (integerValue3 < 1) {
 label_0040590e:
@@ -74,6 +74,6 @@ label_0040594b:
       localValue_10 = localValue_10 + 1;
     } while (localValue_10 < localValue_4);
   }
-  Config_SetVolume(integerValue3);
+  Profile_SetKeyCount(integerValue3);
   return;
 }

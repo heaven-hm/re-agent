@@ -17,7 +17,7 @@
 
 void AIIdle_Update(uint32_t parameter1)
 {
-  AnimSound_LoadParameters(parameter1,0xffffffff,&globalData_00541ba4);
+  Debug_Log(parameter1,0xffffffff,&globalData_00541ba4);
   HumanAI_LevelAim(parameter1);
   return;
 }

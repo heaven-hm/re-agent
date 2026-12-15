@@ -18,11 +18,11 @@
 void HumanPlayer_BodyLeanEnter(int32_t parameter1,int32_t parameter2)
 {
   if (*(char *)(parameter2 + 0x33d) == '\0') {
-    Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0x3e4ccccd);
+    Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0x3e4ccccd);
     *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_BodyLeanRun;
     return;
   }
-  Human_StateAnimation(parameter2,0x13,0x3e4ccccd);
+  Human_PlayAnimSlot(parameter2,0x13,0x3e4ccccd);
   *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_BodyLeanRun;
   return;
 }

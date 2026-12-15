@@ -21,11 +21,11 @@ void ParamGraphEnvelope_Parse(float *parameter1,int32_t *parameter2)
   int32_t integerValue2;
   long double floatValue3;
 
-  Script_TooFewParametersInLi(parameter2,0xb);
+  ParamCursor_Need(parameter2,0xb);
   integerValue1 = *parameter2;
   integerValue2 = 0;
   do {
-    floatValue3 = (long double)Profile_ValueSet(parameter2[1],integerValue2 + integerValue1);
+    floatValue3 = (long double)Script_GetArgReal(parameter2[1],integerValue2 + integerValue1);
     *parameter1 = (float)floatValue3;
     parameter1 = parameter1 + 1;
     integerValue2 = integerValue2 + 1;

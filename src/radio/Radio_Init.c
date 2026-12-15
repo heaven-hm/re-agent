@@ -31,19 +31,19 @@ void Radio_Init(void)
   uint8_t localValue_54 [64];
   uint8_t localValue_14 [20];
 
-  unsignedValue1 = FX_TrailUpdate(0,0);
-  unsignedValue1 = TaskType_Register(string_Radio_0053c2f4,0x2e8,unsignedValue1);
+  unsignedValue1 = ExplodeObject_GetType(0,0);
+  unsignedValue1 = TaskType_New(string_Radio_0053c2f4,0x2e8,unsignedValue1);
   globalData_0053c2e0 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,ExplosionObj_InvokeTrailUpdate);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c2e0) & 0xFFFFULL))),1,Radio_LoadParameters);
+  QTask_RemoveEventCallback(unsignedValue1,0,Radio_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c2e0) & 0xFFFFULL))),1,Radio_Run);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c2e0) & 0xFFFFULL))),2,Radio_Delete);
-  unsignedValue1 = Param_GetTableEvent(ExplosionObj_Invoke8);
+  unsignedValue1 = Param_GetTableEvent(Radio_GetParams);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c2e0) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = Param_GetChangedEvent(Radio_Changed);
   QTask_RemoveEventCallback(globalData_0053c2e0,unsignedValue1);
-  unsignedValue1 = Level_GetActivateEvent(Radio_Setup);
+  unsignedValue1 = Level_GetActivateEvent(Radio_Activate);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c2e0) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Level_GetDeactivateEvent(Radio_Process);
+  unsignedValue1 = Level_GetDeactivateEvent(Radio_Deactivate);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053c2e0) & 0xFFFFULL))),unsignedValue1);
   unsignedValue1 = ComputerObject_GetEvent0(Terminal_MapHandler);
   QTask_RemoveEventCallback(globalData_0053c2e0,unsignedValue1);
@@ -55,14 +55,14 @@ void Radio_Init(void)
   do {
     Game_DataSymbolLoad(unsignedPointer3,string_Radio_sound_d_0053c2e4,integerValue4);
     unsignedValue1 = Param_String16(7,0);
-    Script_UndefinedParameterTy(globalData_0057bef8,localValue_2e8,unsignedPointer2,unsignedValue1);
+    ParamTable_Add(globalData_0057bef8,localValue_2e8,unsignedPointer2,unsignedValue1);
     unsignedPointer3 = unsignedPointer3 + 0xf;
     integerValue4 = integerValue4 + 1;
     unsignedPointer2 = unsignedPointer2 + 0x10;
   } while ((int32_t)unsignedPointer3 < 0x57bf38);
   unsignedValue1 = Param_String16(7,0);
-  Script_UndefinedParameterTy(globalData_0057bef8,localValue_2e8,localValue_14,unsignedValue1);
+  ParamTable_Add(globalData_0057bef8,localValue_2e8,localValue_14,unsignedValue1);
   unsignedValue1 = Param_VarString(7,0);
-  Script_UndefinedParameterTy(globalData_0057bef8,localValue_2e8,localValue_a4,unsignedValue1);
+  ParamTable_Add(globalData_0057bef8,localValue_2e8,localValue_a4,unsignedValue1);
   return;
 }

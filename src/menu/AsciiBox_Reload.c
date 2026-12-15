@@ -25,21 +25,21 @@ void AsciiBox_Reload(int32_t parameter1)
   uint32_t *unsignedPointer6;
 
   if (*(int32_t *)(parameter1 + 0xdc) != 0) {
-    Qhash_Init(1);
+    Mem_PushMode(1);
     Mem_Free(*(uint32_t *)(parameter1 + 0xdc));
     *(uint32_t *)(parameter1 + 0xdc) = 0;
-    Qhash_Reset();
+    Mem_PopMode();
   }
   *(uint32_t *)(parameter1 + 0xdc) = 0;
   *(uint32_t *)(parameter1 + 0xe4) = 0;
   if (((*(int32_t *)(parameter1 + 0x44) != 0) && (*(int32_t *)(parameter1 + 0xd4) != 0)) &&
      (integerValue2 = QFile_ReadWrite(parameter1 + 0x94,&globalData_0053b604), integerValue2 != 0)) {
     integerValue3 = File_GetSize(integerValue2);
-    Qhash_Init(1);
+    Mem_PushMode(1);
     unsignedValue4 = Mem_Alloc(integerValue3 + 2,4);
     *(uint32_t *)(parameter1 + 0xdc) = unsignedValue4;
-    Qhash_Reset();
-    Resource_Unpack(integerValue2,*(int32_t *)(parameter1 + 0xdc) + 1,integerValue3);
+    Mem_PopMode();
+    File_Read(integerValue2,*(int32_t *)(parameter1 + 0xdc) + 1,integerValue3);
     File_Close(integerValue2);
     *(uint8_t *)(*(int32_t *)(parameter1 + 0xdc) + 1 + integerValue3) = 0;
     **(uint8_t **)(parameter1 + 0xdc) = 0;

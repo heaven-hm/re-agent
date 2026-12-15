@@ -25,7 +25,7 @@ void MenuText_LoadParameters(int32_t parameter1)
     MenuWindow_HitTest(parameter1,*(uint32_t *)(parameter1 + 0x20),*(uint32_t *)(parameter1 + 0x24),
                        *(uint32_t *)(parameter1 + 0x28),*(uint32_t *)(parameter1 + 0x2c),0,0);
     if ((*(char *)(parameter1 + 0x49) != '\0') && (*(char *)(parameter1 + 0x48) == '\0')) {
-      menu_high(*(uint32_t *)(parameter1 + 0x44),parameter1);
+      MenuManager_FocusItem(*(uint32_t *)(parameter1 + 0x44),parameter1);
     }
     if (((*(char *)(parameter1 + 0x4b) != '\0') || (*(int32_t *)(parameter1 + 0x50) == -7)) &&
        (characterValue1 = VarString_HasExpr(parameter1 + 0x11c), characterValue1 != '\0')) {

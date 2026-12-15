@@ -28,7 +28,7 @@ void SkyDome_Restore(void)
     pointerValue2 = (int32_t *)*unsignedPointer1;
     (**(CodePointer **)(*pointerValue2 + 8))(pointerValue2);
     (**(CodePointer **)(*globalData_005ca110 + 0x14))(globalData_005ca110,stackArray_e + -6,unsignedPointer1,0);
-    Light_ComputeDirectional(integerValue3);
+    SkyDome_Fill(integerValue3);
   }
   return;
 }

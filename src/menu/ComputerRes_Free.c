@@ -59,9 +59,9 @@ void ComputerRes_Free(void)
   Sprite_Free(unsignedPointer1 + 0xa8);
   Sprite_Free(unsignedPointer1 + 0xae);
   Sprite_Free(unsignedPointer1 + 0xb4);
-  Heap_FreeEntry(unsignedPointer1[3]);
-  Heap_FreeEntry(unsignedPointer1[4]);
-  Heap_FreeEntry(unsignedPointer1[5]);
+  Sprite_Delete(unsignedPointer1[3]);
+  Sprite_Delete(unsignedPointer1[4]);
+  Sprite_Delete(unsignedPointer1[5]);
   Resource_Flush(unsignedPointer1[1]);
   Resource_Flush(unsignedPointer1[2]);
   Resource_Flush(*unsignedPointer1);

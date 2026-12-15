@@ -24,7 +24,7 @@ void ToggleBox_Activate(int32_t parameter1)
     *(uint8_t *)(parameter1 + 0xa8) = 1;
     Task_GetName(stackArray_c0,parameter1);
     Game_DataSymbolLoad(stackArray_80,string_s_isOn_0053b68c,stackArray_c0);
-    SymbolRegister_Int16(stackArray_80,parameter1 + 0xa4);
+    Script_RegisterInt(stackArray_80,parameter1 + 0xa4);
   }
   return;
 }

@@ -29,7 +29,7 @@ void ModelFile_LoadMeshes(int32_t parameter1)
   pointerValue2 = pointerValue2 + 1;
   if (0 < integerValue5) {
     do {
-      unsignedValue3 = DynObj_LocalModelsSMef(pointerValue2);
+      unsignedValue3 = Mesh_Load(pointerValue2);
       List_AddTail(parameter1 + 0x10,unsignedValue3);
       unsignedValue4 = 0xffffffff;
       pointerValue6 = pointerValue2;

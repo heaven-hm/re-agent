@@ -33,7 +33,7 @@ void AnimTask_Delete(int32_t parameter1)
     if (integerValue1 != 0) {
       QTask_FindType(integerValue1);
     }
-    Qtask_UpdateList(*(uint32_t *)(parameter1 + 0x20148));
+    TaskRef_Remove(*(uint32_t *)(parameter1 + 0x20148));
   }
   return;
 }

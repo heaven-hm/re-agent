@@ -28,7 +28,7 @@ void Graph_Grow(int32_t parameter1,int32_t parameter2)
 
   unsignedPointer2 = *(uint32_t **)(parameter1 + 0x6c);
   integerValue1 = *(int32_t *)(parameter1 + 0x58) + ((parameter2 - *(int32_t *)(parameter1 + 0x58)) / 100 + 1) * 100;
-  integerValue3 = Script_UndefinedGraphnodeda(parameter1);
+  integerValue3 = Graph_GetNodeSize(parameter1);
   unsignedValue4 = Mem_Alloc(integerValue3 * integerValue1,4);
   *(uint32_t *)(parameter1 + 0x6c) = unsignedValue4;
   Graph_ClearNodes(parameter1,integerValue1);

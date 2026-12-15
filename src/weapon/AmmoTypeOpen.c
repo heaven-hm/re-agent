@@ -17,7 +17,7 @@
 
 void AmmoTypeOpen(void)
 {
-  Game_DefineOptions(string_DefineAmmoType_005408d0,DefineAmmoType,0,0xffffffff);
-  Weapon_LocalAmmo();
+  Script_RegisterFunction(string_DefineAmmoType_005408d0,DefineAmmoType,0,0xffffffff);
+  AmmoType_LoadAll();
   return;
 }

@@ -86,7 +86,7 @@ void RadarDish_Run(int32_t parameter1)
     floatValue3 = *(float *)(parameter1 + 0x144) - 360.0;
     *(float *)(parameter1 + 0x144) = floatValue3;
   }
-  Mat33_RotateZ(&stackFloatValue_50,*(float *)(parameter1 + 0x144) * 0.017453292);
+  Matrix_SetRotZ(&stackFloatValue_50,*(float *)(parameter1 + 0x144) * 0.017453292);
   afStack_28[0] =
        stackFloatValue_50 * *(float *)(parameter1 + 0x148) +
        stackFloatValue_38 * *(float *)(parameter1 + 0x150) + stackFloatValue_44 * *(float *)(parameter1 + 0x14c);

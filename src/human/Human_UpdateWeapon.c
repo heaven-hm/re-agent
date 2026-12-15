@@ -51,7 +51,7 @@ void Human_UpdateWeapon(int32_t parameter1)
 
   integerValue1 = *(int32_t *)(parameter1 + 0x4ec);
   *(uint8_t *)(parameter1 + 0x4d3) = 0;
-  integerValue3 = Table_GetAt(parameter1 + 0x4c4,0);
+  integerValue3 = WeaponSlots_Get(parameter1 + 0x4c4,0);
   if (integerValue3 != 0) {
     integerValue4 = Weapon_GetType(integerValue3);
     HumanView_GetEye(&localValue_40,*(uint32_t *)(parameter1 + 0x4ec));

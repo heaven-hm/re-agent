@@ -41,9 +41,9 @@ void MenuWindow_DrawEnd(int32_t parameter1,float parameter2,float parameter3,int
   float localValue_44;
   float localValue_24 [9];
 
-  integerValue4 = Display_GetActiveMode();
+  integerValue4 = Display_GetMode();
   integerValue4 = (*(int32_t *)(integerValue4 + 4) >> 1) + -0x140 + *(int32_t *)(parameter1 + 0x20);
-  integerValue5 = Display_GetActiveMode();
+  integerValue5 = Display_GetMode();
   integerValue1 = *(int32_t *)(parameter1 + 0x28);
   integerValue7 = 4;
   integerValue5 = (*(int32_t *)(integerValue5 + 8) >> 1) + -0xf0 + *(int32_t *)(parameter1 + 0x24);

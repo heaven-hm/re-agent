@@ -30,12 +30,12 @@ uint32_t AICombat_ChooseEvade(int32_t parameter1,int32_t parameter2)
   unsignedValue4 = Game_GetRandom();
   floatValue8 = (long double)Random_Float(unsignedValue4);
   if (-1 < *(int32_t *)(parameter1 + 0x3df8)) {
-    integerValue5 = Frames_GetUpdateCounter();
+    integerValue5 = Flow_GetFrames();
     if (integerValue5 <= *(int32_t *)(parameter1 + 0x3df8)) {
       return 0xffffffff;
     }
   }
-  integerValue5 = Frames_GetUpdateCounter();
+  integerValue5 = Flow_GetFrames();
   *(int32_t *)(parameter1 + 0x3df8) = integerValue5 + 10;
   if (((*(int32_t *)(parameter1 + 0x8cc) == 0) && (*(int32_t *)(parameter1 + 0x8bc) == 0)) &&
      (*(int32_t *)(parameter1 + 0x8b8) == 0)) {

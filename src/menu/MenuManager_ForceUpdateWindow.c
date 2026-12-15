@@ -23,7 +23,7 @@ void MenuManager_ForceUpdateWindow(uint32_t *parameter1,uint32_t parameter2,uint
   uint8_t **unsignedPointerPointer4;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  unsignedValue1 = Script_GetArg(parameter3,0);
+  unsignedValue1 = Script_GetArgInt(parameter3,0);
   integerValue2 = Task_FindById(unsignedValue1);
   if (integerValue2 != 0) {
     integerValue3 = MenuWindow_GetLoadEvent();

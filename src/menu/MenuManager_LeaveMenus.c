@@ -24,8 +24,8 @@ void MenuManager_LeaveMenus(uint32_t *parameter1,int32_t parameter2,uint32_t par
   uint8_t **unsignedPointerPointer5;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  unsignedValue2 = Script_GetArg(parameter3,0);
-  integerValue3 = Script_GetArg(parameter3,1);
+  unsignedValue2 = Script_GetArgInt(parameter3,0);
+  integerValue3 = Script_GetArgInt(parameter3,1);
   characterValue1 = LevelFlow_IsFailed();
   integerValue4 = 6;
   if ((characterValue1 == '\0') || (integerValue3 != 9)) {

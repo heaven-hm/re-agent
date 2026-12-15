@@ -19,10 +19,10 @@ bool AICombat_KneelRollRight(int32_t parameter1)
 {
   char characterValue1;
 
-  AnimSound_LoadParameters(parameter1,0xffffffff,string_Kneel_Roll_right_00541a88);
-  AI_WriteChannel(parameter1,1,0x3f800000);
+  Debug_Log(parameter1,0xffffffff,string_Kneel_Roll_right_00541a88);
+  HumanAI_SetChannel(parameter1,1,0x3f800000);
   *(uint32_t *)(parameter1 + 0x3c80) = 0x3f800000;
   *(uint32_t *)(parameter1 + 0x3df4) = 0xffffffff;
-  characterValue1 = Locomotion_GetState(parameter1,1);
+  characterValue1 = HumanAI_InPose(parameter1,1);
   return characterValue1 != '\0';
 }

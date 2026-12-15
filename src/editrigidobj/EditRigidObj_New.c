@@ -26,7 +26,7 @@ int32_t EditRigidObj_New(uint32_t parameter1,char *parameter2,uint32_t *paramete
   uint32_t *unsignedPointer7;
   char *codePointer8;
 
-  integerValue2 = Object_Create(parameter1,globalData_0054e1ac,0);
+  integerValue2 = Task_New(parameter1,globalData_0054e1ac,0);
   unsignedPointer7 = (uint32_t *)(integerValue2 + 0xf0);
   for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
     *unsignedPointer7 = *parameter3;
@@ -67,6 +67,6 @@ int32_t EditRigidObj_New(uint32_t parameter1,char *parameter2,uint32_t *paramete
   *(uint32_t *)(integerValue2 + 0x14c) = *parameter6;
   *(uint32_t *)(integerValue2 + 0x150) = parameter6[1];
   *(uint32_t *)(integerValue2 + 0x154) = parameter6[2];
-  EditRigidObj_Update(integerValue2,0);
+  EditRigidObj_ParamsChanged(integerValue2,0);
   return integerValue2;
 }

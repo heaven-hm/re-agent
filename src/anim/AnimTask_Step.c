@@ -45,6 +45,6 @@ void AnimTask_Step(int32_t parameter1)
       floatValue1 = *(float *)(parameter1 + 0xec);
     }
   }
-  AnimTask_SendChannels(parameter1);
+  AnimTask_SendControl(parameter1);
   return;
 }

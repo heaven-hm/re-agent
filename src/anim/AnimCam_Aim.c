@@ -208,7 +208,7 @@ label_005294b0:
   stackFloatValue_84 = stackFloatValue_160;
   stackFloatValue_80 = localValue_13c[0];
   stackFloatValue_e8 = localValue_13c[1];
-  Mat33_RotateX(&stackFloatValue_e0,0xbfc90fdb);
+  Matrix_SetRotX(&stackFloatValue_e0,0xbfc90fdb);
   stackFloatValue_10c = stackFloatValue_80;
   stackFloatValue_114 = stackFloatValue_88;
   stackFloatValue_110 = stackFloatValue_84;

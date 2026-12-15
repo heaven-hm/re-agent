@@ -33,9 +33,9 @@ void Gun_DrawAmmoBar(int32_t parameter1,float parameter2)
   unsignedValue10 = 0;
   unsignedPointer1 = *(uint32_t **)(parameter1 + 300);
   parameter1 = 0;
-  integerValue5 = Display_GetActiveMode();
+  integerValue5 = Display_GetMode();
   integerValue5 = *(int32_t *)(integerValue5 + 4);
-  integerValue6 = Display_GetActiveMode();
+  integerValue6 = Display_GetMode();
   integerValue6 = *(int32_t *)(integerValue6 + 8);
   integerValue9 = *(int32_t *)(integerValue4 + 0x144);
   integerValue8 = *(int32_t *)(integerValue4 + 0x14);
@@ -65,7 +65,7 @@ void Gun_DrawAmmoBar(int32_t parameter1,float parameter2)
   floatValue2 = (floatValue2 - (float)integerValue5) - (float)integerValue6;
   integerValue5 = Sprite_Width(integerValue8);
   integerValue6 = Sprite_Height(integerValue8);
-  Qsprite_Register4Az(integerValue8,floatValue2,floatValue3,floatValue2,(float)integerValue6 + floatValue3,(float)integerValue5 + floatValue2,floatValue3,
+  QVertex_DrawQuadEx(integerValue8,floatValue2,floatValue3,floatValue2,(float)integerValue6 + floatValue3,(float)integerValue5 + floatValue2,floatValue3,
                       (float)integerValue5 + floatValue2,(float)integerValue6 + floatValue3,0x43000000,0x43000000,0x43000000,0,0
                       ,integerValue9,0,0);
   floatValue2 = parameter2;

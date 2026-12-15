@@ -46,7 +46,7 @@ void SlideBar_Setup(int32_t parameter1)
   *(int32_t *)(integerValue10 + 0x20) = integerValue7;
   *(int32_t *)(integerValue10 + 0x24) = integerValue11;
   unsignedValue6 = MenuWindow_GetType();
-  integerValue8 = StatusScreen_GetEvent_004E7530();
+  integerValue8 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue6 + integerValue8 * 0x180])(parameter1);
   if (characterValue2 == '\0') {
     integerValue11 = integerValue3 + 3 + *(int32_t *)(integerValue10 + 0x2c);
@@ -59,10 +59,10 @@ void SlideBar_Setup(int32_t parameter1)
     *(int32_t *)(integerValue9 + 0x24) = integerValue11;
   }
   integerValue10 = *(int32_t *)(parameter1 + 0x98);
-  integerValue9 = StatusScreen_GetEvent_004E7530();
+  integerValue9 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[integerValue9 * 0x180 + (uint32_t)*(uint16_t *)(integerValue10 + 0x1c)])(integerValue10);
   integerValue10 = *(int32_t *)(parameter1 + 0x9c);
-  integerValue9 = StatusScreen_GetEvent_004E7530();
+  integerValue9 = Screen_GetDrawEvent();
   (*(CodePointer *)(&globalData_00a96ae0)[integerValue9 * 0x180 + (uint32_t)*(uint16_t *)(integerValue10 + 0x1c)])(integerValue10);
   integerValue10 = *(int32_t *)(parameter1 + 0x94);
   if (integerValue10 != 0) {
@@ -80,9 +80,9 @@ void SlideBar_Setup(int32_t parameter1)
       parameter1 = 0;
       stackIntegerValue_8 = (int32_t)(int64_t)ROUND((double)(*pointerValue1 - integerValue10) * *(double *)(integerValue5 + 0xa0));
     }
-    integerValue10 = Display_GetActiveMode();
+    integerValue10 = Display_GetMode();
     integerValue10 = *(int32_t *)(integerValue10 + 4);
-    integerValue9 = Display_GetActiveMode();
+    integerValue9 = Display_GetMode();
     QVertex_DrawFrame(*(uint32_t *)(integerValue5 + 0x94),
                       (float)stackIntegerValue_8 + (float)((integerValue10 >> 1) + -0x140 + integerValue7),
                       (float)parameter1 + (float)(integerValue11 + -0xf0 + (*(int32_t *)(integerValue9 + 8) >> 1)),

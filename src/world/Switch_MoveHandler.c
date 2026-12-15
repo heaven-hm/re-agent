@@ -76,8 +76,8 @@ void Switch_MoveHandler(int32_t parameter1,int32_t *parameter2)
   else {
     floatValue2 = *(float *)(parameter1 + 0x98);
   }
-  floatValue11 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
-  WorldObject_CommitTransform
+  floatValue11 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  DynCube_Move
             (*(uint32_t *)(parameter1 + 0x68),parameter1,parameter1 + 0xf0,(float)(floatValue11 * (long double)floatValue2)
             );
   floatPointer3 = (float *)parameter2[1];

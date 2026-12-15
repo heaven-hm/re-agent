@@ -23,9 +23,9 @@ void Config_GameOptionsInputSetBloodEnabled (uint32_t *parameter1,uint32_t param
   uint8_t stackUnsignedValue_20;
   uint8_t *stackArrayOfPointers_18 [6];
 
-  floatValue3 = (long double)Profile_ValueSet(parameter3,0);
+  floatValue3 = (long double)Script_GetArgReal(parameter3,0);
   stackUnsignedValue_20 = (uint8_t)(int64_t)ROUND(floatValue3);
-  integerValue1 = Config_GetActivePlayerProfileRecord();
+  integerValue1 = Profile_GetActive();
   *(uint8_t *)(integerValue1 + 8) = stackUnsignedValue_20;
   stackArrayOfPointers_18[0] = (uint8_t *)0x0;
   stackArrayOfPointers_18[2] = (uint8_t *)0x0;

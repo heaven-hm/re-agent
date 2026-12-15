@@ -30,16 +30,16 @@ void MenuManager_Delete(int32_t parameter1)
     *(uint8_t *)(parameter1 + 0x26be) = 0;
   }
   MenuManager_Free(*(uint32_t *)(parameter1 + 0x27c8));
-  Menu_LocalMenusystemSound(parameter1);
+  MenuManager_FreeResources(parameter1);
   Scene_Free(parameter1 + 0x266c);
   unsignedValue3 = globalData_00bcadf8;
   unsignedValue2 = globalData_00bcadf4;
   unsignedValue1 = globalData_00bcadf0;
   if (-1 < *(int32_t *)(parameter1 + 0x26b8)) {
-    Display_SetBackgroundColourFn(0,0,0);
+    Display_SetClearColor(0,0,0);
     Display_Clear();
-    Display_SetBackgroundColourFn(unsignedValue1,unsignedValue2,unsignedValue3);
-    Frames_Set(*(uint32_t *)(parameter1 + 0x26b8));
+    Display_SetClearColor(unsignedValue1,unsignedValue2,unsignedValue3);
+    FramesSet(*(uint32_t *)(parameter1 + 0x26b8));
   }
   integerValue4 = Task_GetId(parameter1);
   if (-1 < integerValue4) {

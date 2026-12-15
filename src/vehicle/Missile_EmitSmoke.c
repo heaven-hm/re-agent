@@ -84,7 +84,7 @@ void Missile_EmitSmoke(int32_t parameter1)
                  (long double)localValue_40 * (long double)*(float *)(parameter1 + 0x90) + (long double)localValue_8;
       }
       else {
-        WeaponType_UpdateAnim(&localValue_18,parameter1,1);
+        Model_GetPoint(&localValue_18,parameter1,1);
         localValue_18 = localValue_18 + *(double *)(parameter1 + 0x20);
         localValue_10 = localValue_10 + *(double *)(parameter1 + 0x28);
         floatValue11 = (long double)localValue_8 + (long double)*(double *)(parameter1 + 0x30);

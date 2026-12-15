@@ -23,14 +23,14 @@ void Heli_Delete(int32_t parameter1)
   unsignedValue1 = Game_GetWorld(parameter1);
   DynCube_Remove(unsignedValue1);
   unsignedValue1 = Game_GetTaskList3(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
+  QTaskList_Remove(unsignedValue1);
   QTaskList_Free(*(uint32_t *)(parameter1 + 0x748));
   Heli_StopSound(parameter1);
   VarString_Free(parameter1 + 0x758);
   VarString_Free(parameter1 + 0x7a8);
   VarString_Free(parameter1 + 0x7f8);
   unsignedValue1 = Game_GetTaskList4(parameter1);
-  DynObj_TryingToRemoveUnrigi(unsignedValue1);
+  QTaskList_Remove(unsignedValue1);
   AIDetection_RemoveRefs(parameter1 + 0x8c0);
   return;
 }

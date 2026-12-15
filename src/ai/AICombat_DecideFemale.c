@@ -29,7 +29,7 @@ char AICombat_DecideFemale(int32_t *parameter1,int32_t parameter2)
   integerValue1 = parameter1[0xf79];
   integerValue6 = *(int32_t *)(parameter2 + 0x18);
   *(uint32_t *)(parameter2 + 0x18) = 0;
-  Combat_SetAimMode(parameter1[0xeaa],parameter1,0xffffffff);
+  AITarget_SetState(parameter1[0xeaa],parameter1,0xffffffff);
   if (pointerValue2[0xf7a] == -1) {
     unsignedValue5 = Graph_GetNode(pointerValue2[0xedb],pointerValue2[0xf8b],0x33333333,0x3fd33333,0);
     unsignedValue5 = DynCubeObj_GetPosition(pointerValue2[5],unsignedValue5);
@@ -43,7 +43,7 @@ char AICombat_DecideFemale(int32_t *parameter1,int32_t parameter2)
     *(int32_t *)(integerValue3 + 0x18) = integerValue6;
     if (0xf < integerValue6 % 0x1e) {
       parameter1 = (int32_t *)0x0;
-      FX_FindfreepositionStac(&parameter1,pointerValue2,0,5);
+      AICombat_FindCover(&parameter1,pointerValue2,0,5);
       if ((parameter1 != (int32_t *)0x0) && (*parameter1 != pointerValue2[0xf8b])) {
         *(uint8_t *)(pointerValue2 + 0xf7c) = 0;
         pointerValue2[0xf7a] = *parameter1;
@@ -55,12 +55,12 @@ char AICombat_DecideFemale(int32_t *parameter1,int32_t parameter2)
   }
   integerValue6 = HumanAI_GetGunAmmo(pointerValue2);
   if (integerValue6 == 0) {
-    Combat_SetAimMode(pointerValue2[0xeaa],pointerValue2,1);
+    AITarget_SetState(pointerValue2[0xeaa],pointerValue2,1);
     return '\0';
   }
   if (*(double *)(pointerValue2 + 0xf70) < *(double *)(integerValue3 + 8)) {
     parameter1 = (int32_t *)0x0;
-    FX_FindfreepositionStac(&parameter1,pointerValue2,1,5);
+    AICombat_FindCover(&parameter1,pointerValue2,1,5);
     if ((parameter1 != (int32_t *)0x0) && (*parameter1 != pointerValue2[0xf8b])) {
       pointerValue2[0xf7a] = *parameter1;
       return '\x05';
@@ -68,9 +68,9 @@ char AICombat_DecideFemale(int32_t *parameter1,int32_t parameter2)
   }
   integerValue6 = AITarget_CountState(pointerValue2[0xeaa],0);
   if (integerValue6 < 3) {
-    Combat_SetAimMode(pointerValue2[0xeaa],pointerValue2,0);
+    AITarget_SetState(pointerValue2[0xeaa],pointerValue2,0);
     return '\x02';
   }
-  Combat_SetAimMode(pointerValue2[0xeaa],pointerValue2,2);
+  AITarget_SetState(pointerValue2[0xeaa],pointerValue2,2);
   return '\x06';
 }

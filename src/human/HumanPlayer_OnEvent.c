@@ -41,7 +41,7 @@ void HumanPlayer_OnEvent(float parameter1,float *parameter2)
   if (*(char *)((int32_t)parameter1 + 0xcf6) == '\0') {
     return;
   }
-  pointerValue4 = (int32_t *)Config_GetActivePlayerProfileRecord();
+  pointerValue4 = (int32_t *)Profile_GetActive();
   if (pointerValue4 == (int32_t *)0x0) {
     Warning_Show(string_No_active_playerprofile_found_00538484);
     return;
@@ -58,13 +58,13 @@ void HumanPlayer_OnEvent(float parameter1,float *parameter2)
   integerValue7 = DynCubeObj_GetPosition(parameter1);
   integerValue8 = DynCubeObj_GetPosition(parameter2[1]);
   stackDoubleValue_20 = *(double *)(integerValue7 + 0x10) - *(double *)(integerValue8 + 0x10);
-  Vec3_Normalize(&stackDoubleValue_30);
+  Vec3d_Normalize(&stackDoubleValue_30);
   integerValue7 = 0xe;
   if (stackDoubleValue_30 * stackDoubleValue_18 + stackDoubleValue_28 * stackDoubleValue_10 + stackDoubleValue_20 * stackDoubleValue_8 < 0.0) {
     integerValue7 = 0xd;
   }
   *(int32_t *)((int32_t)parameter1 + 0x2e8) = integerValue7;
-  Human_GetLimbDamageRecord(floatPointer1,integerValue7);
+  HumanDamage_GetZone(floatPointer1,integerValue7);
   parameter1 = *(float *)((int32_t)parameter1 + 0x264 + integerValue7 * 8) * *parameter2;
   integerValue8 = *pointerValue4;
   if (integerValue8 == 0) {
@@ -78,7 +78,7 @@ void HumanPlayer_OnEvent(float parameter1,float *parameter2)
       Warning_Show(string_Difficulty_level_not_defined_d_005390cc,integerValue8);
     }
   }
-  characterValue3 = Human_HitDamage();
+  characterValue3 = PlayerXPHit();
   if (characterValue3 == '\0') {
     *(float *)(integerValue2 + 0x260 + integerValue7 * 8) = parameter1 + *(float *)(integerValue2 + 0x260 + integerValue7 * 8);
     *floatPointer1 = parameter1 + *floatPointer1;

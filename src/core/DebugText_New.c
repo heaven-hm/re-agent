@@ -22,7 +22,7 @@ uint32_t DebugText_New(uint32_t parameter1,char parameter2)
   uint32_t localValue_10;
   uint32_t localValue_c;
 
-  globalData_00a5ea70 = Object_Create(parameter1,globalData_00a5ea76,0);
+  globalData_00a5ea70 = Task_New(parameter1,globalData_00a5ea76,0);
   globalData_00a5ea75 = AppContext_GetDebugText();
   globalData_005488d8 = parameter2;
   if (parameter2 != '\0') {

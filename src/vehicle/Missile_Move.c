@@ -88,7 +88,7 @@ label_00428d8a:
   *(float *)(parameter1 + 0x72c) = floatValue4;
   if (((floatValue1 != 0.0) || (floatValue3 != 0.0)) || (floatValue4 != 0.0)) {
     floatValue3 = *(float *)(integerValue2 + 0x14);
-    Mat33_RotateX(&localValue_50,floatValue1 * *(float *)(integerValue2 + 4) * 0.017453292);
+    Matrix_SetRotX(&localValue_50,floatValue1 * *(float *)(integerValue2 + 4) * 0.017453292);
     floatPointer13 = (float *)(parameter1 + 0x70);
     localValue_28[0] = localValue_44 * *(float *)(parameter1 + 0x74) +
                   localValue_50 * *(float *)(parameter1 + 0x70) + localValue_38 * *(float *)(parameter1 + 0x78);
@@ -116,7 +116,7 @@ label_00428d8a:
       floatPointer10 = floatPointer10 + 1;
       floatPointer12 = floatPointer12 + 1;
     }
-    Mat33_RotateZ(&localValue_50,floatValue4 * floatValue3 * 0.017453292);
+    Matrix_SetRotZ(&localValue_50,floatValue4 * floatValue3 * 0.017453292);
     localValue_28[0] = localValue_44 * *(float *)(parameter1 + 0x74) +
                   localValue_50 * *floatPointer13 + localValue_38 * *(float *)(parameter1 + 0x78);
     localValue_28[1] = localValue_40 * *(float *)(parameter1 + 0x74) +
@@ -147,7 +147,7 @@ label_00428d8a:
     floatValue14 = (long double)Random_Float(&globalData_0057bc88);
     floatValue15 = (long double)Random_Float(&globalData_0057bc88);
     floatValue16 = (long double)Random_Float(&globalData_0057bc88);
-    Mat33_FromEulerAngles
+    Matrix_SetEuler
               (&localValue_50,(float)(((long double)0.5 - floatValue14) * (long double)0.1),
                (float)(((long double)0.7 - floatValue15) * (long double)0.1),
                (float)(((long double)0.3 - floatValue16) * (long double)0.1));
@@ -185,7 +185,7 @@ label_00428d8a:
     localValue_44 = 0.0;
     localValue_40 = 0.0;
     localValue_3c = 0.0;
-    ForceAccumulator_Add(parameter1 + 0xf0,&localValue_50);
+    Body_AddForce(parameter1 + 0xf0,&localValue_50);
   }
   floatValue1 = *(float *)(parameter1 + 0x864) - *(float *)(integerValue2 + 0x124);
   *(float *)(parameter1 + 0x864) = floatValue1;
@@ -236,7 +236,7 @@ label_00428d8a:
         }
         (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue8;
         globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        unsignedValue8 = MagicObj_GetEventId();
+        unsignedValue8 = MagicObj_GetMoveEvent();
         if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue8 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer11[7]] !=
             (CodePointer *)0x0) {
           (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue8 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer11[7]])

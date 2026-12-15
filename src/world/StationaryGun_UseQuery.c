@@ -22,7 +22,7 @@ void StationaryGun_UseQuery(int32_t parameter1,int32_t parameter2)
   double stackDoubleValue_8;
 
   if (*(char *)(parameter1 + 0x21c) == '\0') {
-    WeaponType_UpdateAnim(&stackDoubleValue_18,parameter1,0);
+    Model_GetPoint(&stackDoubleValue_18,parameter1,0);
     stackDoubleValue_18 = stackDoubleValue_18 + *(double *)(parameter1 + 0x20);
     stackDoubleValue_10 = stackDoubleValue_10 + *(double *)(parameter1 + 0x28);
     stackDoubleValue_8 = stackDoubleValue_8 + *(double *)(parameter1 + 0x30);

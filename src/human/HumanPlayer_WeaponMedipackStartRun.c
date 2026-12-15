@@ -23,9 +23,9 @@ void HumanPlayer_WeaponMedipackStartRun(int32_t parameter1,int32_t parameter2)
 
   integerValue1 = *(int32_t *)(parameter2 + 0x4ec);
   if ((*(uint8_t *)(parameter1 + 8) & 1) != 0) {
-    unsignedValue2 = Table_GetAt(parameter2 + 0x4c4,0);
+    unsignedValue2 = WeaponSlots_Get(parameter2 + 0x4c4,0);
     integerValue3 = Weapon_GetType(unsignedValue2);
-    Bones_PlayAnimation(integerValue1 + 0x68,0,*(uint32_t *)(integerValue3 + 0x688),1,0);
+    Anim_Play(integerValue1 + 0x68,0,*(uint32_t *)(integerValue3 + 0x688),1,0);
     *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_WeaponMedipackRun;
   }
   return;

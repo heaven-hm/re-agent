@@ -36,7 +36,7 @@ void Plane_ParamsChanged(int32_t parameter1)
   uint8_t stackArray_80 [128];
 
   codePointer1 = (char *)(parameter1 + 0x154);
-  integerValue5 = DynObj_Missing(codePointer1);
+  integerValue5 = VirModel_Find(codePointer1);
   Vehicle_DeleteParts(parameter1);
   if (integerValue5 == 0) {
     if ((*codePointer1 != '\0') && (*(char *)(parameter1 + 0x155) != '*')) {
@@ -109,9 +109,9 @@ label_004348ed:
   else {
     floatValue9 = *(float *)(parameter1 + 0x98);
   }
-  floatValue15 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue15 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue6 = Game_GetWorld(parameter1,parameter1 + 0x168,(float)(floatValue15 * (long double)floatValue9));
-  WorldObject_CommitTransform(unsignedValue6);
+  DynCube_Move(unsignedValue6);
   unsignedPointer11 = (uint32_t *)(parameter1 + 0x18c);
   unsignedPointer14 = (uint32_t *)(parameter1 + 0x70);
   for (integerValue5 = 10; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
@@ -119,7 +119,7 @@ label_004348ed:
     unsignedPointer11 = unsignedPointer11 + 1;
     unsignedPointer14 = unsignedPointer14 + 1;
   }
-  CarGun_ConstructPath(parameter1);
+  Vehicle_NewParts(parameter1);
   unsignedPointer12 = *(uint32_t **)(*(int32_t *)(parameter1 + 0xe8) + 8);
   if ((*unsignedPointer12 != 0) && (unsignedPointer12 != (uint32_t *)0x0)) {
     do {
@@ -141,6 +141,6 @@ label_004348ed:
       unsignedPointer12 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
     } while (unsignedPointer12 != (uint32_t *)0x0);
   }
-  Script_Isexists(parameter1 + 0x838,parameter1);
+  VarString_Bind(parameter1 + 0x838,parameter1);
   return;
 }

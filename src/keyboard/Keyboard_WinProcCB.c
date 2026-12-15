@@ -22,12 +22,12 @@ uint32_t Keyboard_WinProcCB (uint32_t parameter1,uint32_t parameter2,uint32_t pa
   switch(parameter2) {
   case 0x100:
   case 0x104:
-    integerValue1 = Display_OpenDevice(parameter3,parameter4);
+    integerValue1 = Keyboard_VKToDIK(parameter3,parameter4);
     *(uint8_t *)((int32_t)&globalData_00c28e80 + integerValue1) = 0x80;
     return 1;
   case 0x101:
   case 0x105:
-    integerValue1 = Display_OpenDevice(parameter3,parameter4);
+    integerValue1 = Keyboard_VKToDIK(parameter3,parameter4);
     *(uint8_t *)((int32_t)&globalData_00c28e80 + integerValue1) = 0;
   }
   return 1;

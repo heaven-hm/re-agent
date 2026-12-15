@@ -20,7 +20,7 @@ void ControlsMenu_Delete(int32_t parameter1)
   int32_t integerValue1;
   int32_t *pointerValue2;
 
-  integerValue1 = Config_ValidatePassword();
+  integerValue1 = Config_GetActionCount();
   if (0 < integerValue1) {
     pointerValue2 = (int32_t *)(parameter1 + 0x154);
     do {

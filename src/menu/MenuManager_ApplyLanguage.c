@@ -31,7 +31,7 @@ void MenuManager_ApplyLanguage(int32_t parameter1)
   }
   Profile_SetLanguage(*(uint32_t *)(parameter1 + 0x27e4));
   if (*(int32_t *)(parameter1 + 0x27e4) != integerValue2) {
-    Menu_FormatScreen(parameter1,1);
+    MenuManager_Refresh(parameter1,1);
   }
   return;
 }

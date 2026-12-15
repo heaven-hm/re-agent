@@ -23,7 +23,7 @@ void AIGraph_ParamsChanged(int32_t parameter1,uint32_t parameter2)
   integerValue1 = Task_GetId(parameter1);
   if (integerValue1 == -1) {
     unsignedValue2 = Level_CountTaskIds(parameter1);
-    Script_LevelqtaskidDAlready(unsignedValue2);
+    Level_SetTaskId(unsignedValue2);
   }
   if (100.0 < *(double *)(parameter1 + 0x80)) {
     *(double *)(parameter1 + 0x80) = *(double *)(parameter1 + 0x80) * 0.000244140625;
@@ -31,6 +31,6 @@ void AIGraph_ParamsChanged(int32_t parameter1,uint32_t parameter2)
   if (100.0 < *(double *)(parameter1 + 0x88)) {
     *(double *)(parameter1 + 0x88) = *(double *)(parameter1 + 0x88) * 0.000244140625;
   }
-  Graph_Update(parameter1,parameter2);
+  Graph_ParamsChanged(parameter1,parameter2);
   return;
 }

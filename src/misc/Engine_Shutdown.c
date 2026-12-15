@@ -17,9 +17,9 @@
 
 void Engine_Shutdown(void)
 {
-  AnimSound_LoadParameters();
-  AnimSound_LoadParameters();
-  AnimSound_LoadParameters();
+  Debug_Log();
+  Debug_Log();
+  Debug_Log();
   AnimTrigger_Shutdown();
   AnimTriggerEvent_Shutdown();
   EngineEvents_Shutdown();

@@ -58,14 +58,14 @@ void HumanAI_OnEvent(int32_t parameter1,int32_t *parameter2)
   if (unsignedValue7 == 0) goto label_004502c2;
   if ((unsignedValue7 & 2) != 0) {
     unsignedValue7 = unsignedValue7 & 0xfffffffd;
-    floatValue8 = (long double)Vec3_Distance(parameter2[4],parameter1 + 0x20);
+    floatValue8 = (long double)Vec3d_Distance(parameter2[4],parameter1 + 0x20);
     if ((long double)(float)parameter2[3] < floatValue8) {
       byteValue2 = false;
     }
   }
   if (((unsignedValue7 & 1) != 0) && (byteValue2)) {
     unsignedValue7 = unsignedValue7 & 0xfffffffe;
-    characterValue3 = AI_TestViewCones(parameter1 + 0x20,parameter2[4],*(uint8_t *)(parameter1 + 0x3abb));
+    characterValue3 = AIView_CanSee(parameter1 + 0x20,parameter2[4],*(uint8_t *)(parameter1 + 0x3abb));
     if (characterValue3 == '\0') {
       byteValue2 = false;
     }
@@ -74,7 +74,7 @@ void HumanAI_OnEvent(int32_t parameter1,int32_t *parameter2)
     unsignedValue7 = unsignedValue7 & 0xfffffffb;
     if (parameter2[6] != 0) {
       unsignedValue4 = Human_GetType();
-      characterValue3 = TaskType_IsDerivedFrom
+      characterValue3 = TaskType_IsA
                         (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(parameter2[6] + 0x1c)) & 0xFFFFULL))),unsignedValue4);
       if (characterValue3 != '\0') goto label_0045022f;
     }
@@ -115,7 +115,7 @@ label_0045022f:
     return;
   }
 label_004502c2:
-  integerValue6 = HumanAI_EventQueued(parameter1,parameter2);
+  integerValue6 = HumanAI_NewEvent(parameter1,parameter2);
   if (integerValue6 != 0) {
     List_AddTail(parameter1 + (integerValue1 * 3 + 0x1bc) * 4,integerValue6);
   }

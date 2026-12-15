@@ -44,7 +44,7 @@ void ControlsMenu_Run(int32_t parameter1)
       *(int32_t *)(parameter1 + 0x35c) = integerValue7;
       integerValue7 = *(int32_t *)(parameter1 + 0x154 + integerValue7 * 4);
       if (integerValue7 != 0) {
-        unsignedValue3 = Menu_LocalSS(*(uint32_t *)(parameter1 + 0x44),string_Select_a_key_or_button_0053b8d0);
+        unsignedValue3 = MenuManager_GetString(*(uint32_t *)(parameter1 + 0x44),string_Select_a_key_or_button_0053b8d0);
         Text_SetString(integerValue7,unsignedValue3);
       }
       MenuManager_Pause(*(uint32_t *)(parameter1 + 0x44));
@@ -56,14 +56,14 @@ void ControlsMenu_Run(int32_t parameter1)
   byteValue1 = false;
   stackUnsignedValue_24 = globalData_00c28f8c;
   if ((igi_subpiece8((const void *)&(globalData_00c28c62), 1) & 0x80) == 0) {
-    integerValue2 = Config_SetDifficulty();
+    integerValue2 = Config_GetKeyCount();
     integerValue7 = *(int32_t *)(parameter1 + 0x35c);
     integerValue6 = 0;
     stackIntegerValue_20 = integerValue7;
     if (integerValue2 < 1) goto label_00423743;
     do {
       if (byteValue1) goto label_004235ee;
-      KEY_ANGLE(integerValue6,&stackUnsignedValue_28,0);
+      Config_GetKey(integerValue6,&stackUnsignedValue_28,0);
       unsignedValue4 = (int32_t)stackUnsignedValue_28 >> 0x1e & 3;
       if (unsignedValue4 == 1) {
         if ((*(uint8_t *)((int32_t)&globalData_00c28c62 + (stackUnsignedValue_28 & 0x3fffffff)) & 0x80) != 0)
@@ -80,7 +80,7 @@ label_004235be:
     } while (integerValue6 < integerValue2);
     if (!byteValue1) goto label_00423743;
 label_004235ee:
-    integerValue2 = Config_ValidatePassword();
+    integerValue2 = Config_GetActionCount();
     unsignedValue4 = Random_Next(&globalData_0057bc48);
     Game_DataSymbolLoad(stackArray_14,string_menu_k0_1d_0053b65c,
                         (int32_t)((unsignedValue4 ^ (int32_t)unsignedValue4 >> 0x1f) - ((int32_t)unsignedValue4 >> 0x1f)) % 7 + 1);

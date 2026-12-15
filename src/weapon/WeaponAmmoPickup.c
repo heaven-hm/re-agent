@@ -19,7 +19,7 @@ void WeaponAmmoPickup(int32_t parameter1,uint32_t *parameter2)
 {
   if (*(char *)(parameter1 + 0xcf5) == '\0') {
     AmmoList_Add(parameter1 + 0x340,*parameter2,parameter2[1]);
-    Sound_EventTrigger(string_weaponpickup_1_0053f410,0,0);
+    Sound_PlayDefined(string_weaponpickup_1_0053f410,0,0);
   }
   return;
 }

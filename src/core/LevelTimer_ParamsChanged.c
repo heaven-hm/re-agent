@@ -42,7 +42,7 @@ void LevelTimer_ParamsChanged(int32_t parameter1,char *parameter2)
       unsignedPointer3 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
     } while (unsignedPointer3 != (uint32_t *)0x0);
   }
-  Script_Isexists(parameter1 + 0x6c,parameter1);
-  Script_Isexists(parameter1 + 0xbc,parameter1);
+  VarString_Bind(parameter1 + 0x6c,parameter1);
+  VarString_Bind(parameter1 + 0xbc,parameter1);
   return;
 }

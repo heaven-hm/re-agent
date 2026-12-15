@@ -25,7 +25,7 @@ void PhysicsObj_Open(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = RigidDynCubeObj_GetType(0,0);
-  globalData_00a774b0 = TaskType_Register(string_PhysicsObj_0054e4d0,0x720,unsignedValue1);
+  globalData_00a774b0 = TaskType_New(string_PhysicsObj_0054e4d0,0x720,unsignedValue1);
   globalData_0054e4cc = QTask_UnableToAllocateEven(0);
   globalData_0054e4cd = QTask_UnableToAllocateEven(0);
   globalData_0054e4ce = QTask_UnableToAllocateEven(0);
@@ -33,9 +33,9 @@ void PhysicsObj_Open(void)
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a774b0) & 0xFFFFULL))),2,PhysicsObj_DeleteHandler);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a774b0) & 0xFFFFULL))),1,PhysicsObj_RunHandler);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a774b0) & 0xFFFFULL))),0xc,Vehicle_CollFilter);
-  unsignedValue1 = PhysicsObj_GetMotionEvent(PhysicsObj_LoadParameters);
+  unsignedValue1 = PhysicsObj_GetMotionEvent(PhysicsObj_GetPointMotion);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a774b0) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = PhysicsObjType_GetFreeEvent(PhysicsObj_Setup);
+  unsignedValue1 = PhysicsObjType_GetFreeEvent(Rotor_FreeDef);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a774b0) & 0xFFFFULL))),unsignedValue1);
   _globalData_00a774b8 = 0;
   return;

@@ -31,7 +31,7 @@ void Grenade_FireHandler(uint32_t parameter1,int32_t *parameter2)
     )(*(int32_t *)(*parameter2 + 0x14),&parameter2);
     pointerValue3 = parameter2;
   }
-  unsignedValue2 = Script_FormatString(pointerValue1[1],pointerValue1[2],pointerValue1[3],pointerValue1[4],pointerValue1[8],pointerValue3);
-  Throwable_Create(unsignedValue2);
+  unsignedValue2 = Level_GetDynamic(pointerValue1[1],pointerValue1[2],pointerValue1[3],pointerValue1[4],pointerValue1[8],pointerValue3);
+  Grenade_Throw(unsignedValue2);
   return;
 }

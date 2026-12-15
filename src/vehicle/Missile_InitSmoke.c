@@ -50,7 +50,7 @@ void Missile_InitSmoke(int32_t parameter1)
                         0x1080000,0,
                         (*(float *)(integerValue1 + 0x130) / *(float *)(integerValue1 + 300) - 1.0) /
                         (*(float *)(parameter1 + 0x88c) * 30.0),0,2000,0);
-  unsignedValue2 = Script_FormatString(unsignedValue2);
+  unsignedValue2 = Level_GetDynamic(unsignedValue2);
   unsignedValue2 = Particle2D_New(unsignedValue2);
   *(uint32_t *)(parameter1 + 0x868) = unsignedValue2;
   Particle2D_SetAutoDelete(unsignedValue2,1);

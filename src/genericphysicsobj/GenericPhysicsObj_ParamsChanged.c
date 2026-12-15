@@ -40,7 +40,7 @@ void GenericPhysicsObj_ParamsChanged(int32_t parameter1)
     unsignedPointer8 = unsignedPointer8 + 1;
     unsignedPointer10 = unsignedPointer10 + 1;
   }
-  integerValue5 = DynObj_Missing(codePointer1);
+  integerValue5 = VirModel_Find(codePointer1);
   if (integerValue5 == 0) {
     if ((*codePointer1 != '\0') && (*(char *)(parameter1 + 0x155) != '*')) {
       Game_DataSymbolLoad(stackArray_80,string_Model_s_not_available_0053bcac,codePointer1);
@@ -96,8 +96,8 @@ void GenericPhysicsObj_ParamsChanged(int32_t parameter1)
   else {
     floatValue2 = *(float *)(parameter1 + 0x98);
   }
-  floatValue12 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c));
+  floatValue12 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
   unsignedValue4 = Game_GetWorld(parameter1,parameter1 + 0x168,(float)(floatValue12 * (long double)floatValue2));
-  WorldObject_CommitTransform(unsignedValue4);
+  DynCube_Move(unsignedValue4);
   return;
 }

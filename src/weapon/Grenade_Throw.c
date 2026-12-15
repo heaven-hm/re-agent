@@ -28,14 +28,14 @@ int32_t Grenade_Throw(uint32_t parameter1,int32_t parameter2,uint32_t parameter3
   long double floatValue7;
   int32_t localValue_8;
 
-  characterValue2 = QHash_ValueGet();
+  characterValue2 = Mem_GetMode();
   if (characterValue2 == '\0') {
-    QHash_ValueSet();
-    integerValue3 = Object_Create(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),0);
+    Mem_SetDefaultMode();
+    integerValue3 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),0);
     Mem_ClearMode();
   }
   else {
-    integerValue3 = Object_Create(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),0);
+    integerValue3 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054066c) & 0xFFFFULL))),0);
   }
   *(int32_t *)(integerValue3 + 0x730) = parameter6;
   if (parameter2 == 0) {
@@ -45,7 +45,7 @@ int32_t Grenade_Throw(uint32_t parameter1,int32_t parameter2,uint32_t parameter3
     unsignedValue4 = TaskRef_Add(parameter2);
     *(uint32_t *)(integerValue3 + 0x72c) = unsignedValue4;
   }
-  integerValue5 = DynObj_Missing(parameter6 + 0x61c);
+  integerValue5 = VirModel_Find(parameter6 + 0x61c);
   if (integerValue5 == 0) {
     Error_Show(string_VirModel_is_null_0054033c);
     do {
@@ -53,14 +53,14 @@ int32_t Grenade_Throw(uint32_t parameter1,int32_t parameter2,uint32_t parameter3
     } while( true );
   }
   RigidDynCubeObj_SetModel(integerValue3,integerValue5);
-  characterValue2 = QHash_ValueGet();
+  characterValue2 = Mem_GetMode();
   if (characterValue2 == '\0') {
-    QHash_ValueSet();
-    PhysicsObj_Init_004FB5F0(integerValue3);
+    Mem_SetDefaultMode();
+    PhysicsObj_Init(integerValue3);
     Mem_ClearMode();
   }
   else {
-    PhysicsObj_Init_004FB5F0(integerValue3);
+    PhysicsObj_Init(integerValue3);
   }
   integerValue5 = PhysicsObjType_Find(parameter6 + 0x61c);
   localValue_8 = (int32_t)(int64_t)ROUND(**(float **)(integerValue5 + 0x2d4) * -30.0);
@@ -85,9 +85,9 @@ int32_t Grenade_Throw(uint32_t parameter1,int32_t parameter2,uint32_t parameter3
   else {
     floatValue1 = *(float *)(integerValue3 + 0x98);
   }
-  floatValue7 = (long double)Render_ComputeNormals(*(uint32_t *)(integerValue3 + 0x6c));
+  floatValue7 = (long double)VirModel_GetRadius(*(uint32_t *)(integerValue3 + 0x6c));
   unsignedValue4 = Game_GetWorld(integerValue3,parameter3,(float)(floatValue7 * (long double)floatValue1));
-  WorldObject_CommitTransform(unsignedValue4);
+  DynCube_Move(unsignedValue4);
   PhysicsObj_SetPhysType(integerValue3,integerValue5);
   *(uint32_t *)(integerValue3 + 0x108) = *parameter5;
   *(uint32_t *)(integerValue3 + 0x10c) = parameter5[1];

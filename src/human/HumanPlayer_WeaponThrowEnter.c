@@ -24,9 +24,9 @@ void HumanPlayer_WeaponThrowEnter(int32_t parameter1,int32_t parameter2)
   uint32_t stackUnsignedValue_8;
 
   integerValue4 = *(int32_t *)(parameter2 + 0x4ec);
-  unsignedValue2 = Table_GetAt(parameter2 + 0x4c4,0);
+  unsignedValue2 = WeaponSlots_Get(parameter2 + 0x4c4,0);
   integerValue3 = Weapon_GetType(unsignedValue2);
-  Bones_PlayAnimation(integerValue4 + 0x68,0,*(uint32_t *)(integerValue3 + 0x684),0,0);
+  Anim_Play(integerValue4 + 0x68,0,*(uint32_t *)(integerValue3 + 0x684),0,0);
   integerValue4 = PhysicsObjType_Find(integerValue3 + 0x61c);
   floatValue1 = **(float **)(integerValue4 + 0x2d4);
   *(uint8_t *)(parameter2 + 0x4d8) = 0;
@@ -34,6 +34,6 @@ void HumanPlayer_WeaponThrowEnter(int32_t parameter1,int32_t parameter2)
   *(uint32_t *)(parameter2 + 0x4e4) = 0;
   stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(floatValue1 * 30.0);
   *(uint32_t *)(parameter2 + 0x4dc) = stackUnsignedValue_8;
-  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_GrenadeTick1;
+  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_WeaponThrowRun;
   return;
 }

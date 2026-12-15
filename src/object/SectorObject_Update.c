@@ -53,11 +53,11 @@ void SectorObject_Update(int32_t *parameter1)
       if (parameter1[0x52] != 0) {
         QTask_FindType(parameter1[0x52]);
       }
-      integerValue6 = CarGun_Create(0,parameter1);
+      integerValue6 = MagicObjContainer_New(0,parameter1);
       parameter1[0x3a] = integerValue6;
-      integerValue6 = CarGun_Create(0,parameter1);
+      integerValue6 = MagicObjContainer_New(0,parameter1);
       parameter1[0x52] = integerValue6;
-      Render_MagicObjectTypeSNotD(parameter1,parameter1);
+      Sector_CreateMagicObjs(parameter1,parameter1);
       SectorObject_CalcBounds(parameter1,parameter1 + 100,parameter1 + 0x67);
       parameter1[99] = 1;
     }
@@ -174,7 +174,7 @@ void SectorObject_Update(int32_t *parameter1)
               }
               (&globalData_00afa6e0)[integerValue6] = unsignedValue5;
               globalData_00afa7e0 = integerValue6 + 1;
-              unsignedValue5 = MagicObj_GetEventId();
+              unsignedValue5 = MagicObj_GetMoveEvent();
               if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer1[7]] !=
                   (CodePointer *)0x0) {
                 (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer1[7]])

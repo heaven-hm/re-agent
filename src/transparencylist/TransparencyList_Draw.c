@@ -25,7 +25,7 @@ void TransparencyList_Draw(int32_t *parameter1)
 
   localValue_4 = *(int32_t *)(*(int32_t *)((int32_t)parameter1 + 0xc) + 0x6c);
   integerValue4 = *(int32_t *)(*(int32_t *)((int32_t)parameter1 + 0xc) + 0x78);
-  crt_qsort(integerValue4,localValue_4,8,RenderLight_Invoke14);
+  crt_qsort(integerValue4,localValue_4,8,TransparencyList_Compare);
   if (localValue_4 < 1) {
     _globalData_00a84620 = 0;
     return;

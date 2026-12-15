@@ -17,9 +17,9 @@
 
 void QVertex_ShutdownDriver(void)
 {
-  AnimSound_LoadParameters();
-  AnimSound_LoadParameters();
-  AnimSound_LoadParameters();
+  Debug_Log();
+  Debug_Log();
+  Debug_Log();
   RenderMode_DeleteMethod(globalData_0054e890);
   return;
 }

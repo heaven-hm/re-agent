@@ -18,23 +18,23 @@
 void ViewModules_Shutdown(void)
 {
   CameraFilter_Close();
-  FlashTask_OnEvent();
-  SpriteParticleSystemDynCubeObj_Update();
+  FlashTask_Shutdown();
+  SpriteParticleSystem_Shutdown();
   ParticleSystem_Shutdown();
-  GlowTask_Update();
-  FadeOutEnd_Update();
-  SoundSys_LocalDebugFnt();
-  FreeCamera_OnEvent();
-  CameraControlTask_OnEvent();
-  TerraDrawTask_Update();
+  GlowTask_Shutdown();
+  FadeOut_Shutdown();
+  DebugText_Shutdown();
+  FreeCamera_Shutdown();
+  CameraControl_Shutdown();
+  TerraDraw_Shutdown();
   Viewport_Shutdown();
-  Screen_Update();
+  Screen_Shutdown();
   SoundDefTriggerOnce_Shutdown();
   SoundDefGraph_Shutdown();
   SoundDefSound_Shutdown();
   SoundDefGroup_Shutdown();
-  SoundSysMicrophone_OnEvent();
-  SoundSys_Definegroup();
-  SpriteParticleSystemDynCubeObj_Process();
+  SoundSysMicrophone_Shutdown();
+  SoundSys_Shutdown();
+  EngineModules_Shutdown();
   return;
 }

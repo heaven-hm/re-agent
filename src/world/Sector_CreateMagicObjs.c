@@ -325,7 +325,7 @@ label_004e06ff:
           bytePointer5 = bytePointer6 + 0x10;
           localValue_b0 = parameter2;
           localValue_138 = bytePointer5;
-          pointerValue7 = (int32_t *)DynObj_Missing(bytePointer5);
+          pointerValue7 = (int32_t *)VirModel_Find(bytePointer5);
           if (pointerValue7 == (int32_t *)0x0) {
             Warning_Show(string_Magic_object_model_s_not_foun_005486cc,bytePointer5);
           }
@@ -339,7 +339,7 @@ label_004e06ff:
               unsignedValue8 = ((uint32_t)(((uint64_t)((int16_t)((uint32_t)integerValue9 >> 0x10)) << 16) | ((uint64_t)((uint16_t)globalData_00548694) & 0xFFFFULL)));
               unsignedValue10 = *(uint32_t *)(parameter1 + 0x148);
             }
-            integerValue9 = Object_Create(unsignedValue10,unsignedValue8,&localValue_138);
+            integerValue9 = Task_New(unsignedValue10,unsignedValue8,&localValue_138);
             localValue_4 = *(uint32_t *)(bytePointer6 + 0x24);
             localValue_8c = *(uint32_t *)(parameter1 + 0x68);
             localValue_8 = parameter2;

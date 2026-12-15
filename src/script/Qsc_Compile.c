@@ -125,18 +125,18 @@ void Qsc_Compile(char *parameter1)
     *(uint8_t *)(unsignedPointer5 + 1) = globalData_0054728c;
     QScript_Cleanup(localValue_80);
     QScript_Cleanup(localValue_100);
-    integerValue2 = QScript_ParseAndAssemble(localValue_100,codePointer4);
+    integerValue2 = QscGen_Compile(localValue_100,codePointer4);
     if (integerValue2 == 0) {
-      integerValue2 = QScript_Assemble(localValue_80,localValue_100);
+      integerValue2 = QvmAsm_Assemble(localValue_80,localValue_100);
       if (integerValue2 == 0) {
         QScript_Cleanup(localValue_100);
-        Qvm_Cleanup(codePointer4);
+        Script_Free(codePointer4);
         return;
       }
       Script_Error(string_An_error_occured_when_compiling_f_00547240,parameter1);
       return;
     }
-    Qvm_Cleanup(codePointer4);
+    Script_Free(codePointer4);
     Script_Error(string_An_error_occured_when_compiling_f_00547240,parameter1);
   }
   return;

@@ -20,7 +20,7 @@ void BoneDynCubeObj_Init_004D9620(uint32_t parameter1,int32_t parameter2,int16_t
   long double floatValue1;
 
   DynCubeObj_ClearRenderData(parameter2);
-  Render_FailedToCreateBoneob(parameter2 + 0x68,(int32_t)parameter3);
+  BoneObj_Create(parameter2 + 0x68,(int32_t)parameter3);
   *(uint32_t *)(parameter2 + 0x74) = parameter4;
   *(uint32_t *)(parameter2 + 0x78) = 0x3f800000;
   *(uint32_t *)(parameter2 + 0x7c) = 0;
@@ -32,7 +32,7 @@ void BoneDynCubeObj_Init_004D9620(uint32_t parameter1,int32_t parameter2,int16_t
   *(uint32_t *)(parameter2 + 0x94) = 0;
   *(uint32_t *)(parameter2 + 0x98) = 0x3f800000;
   *(uint32_t *)(parameter2 + 0x9c) = 0;
-  floatValue1 = (long double)Render_ComputeNormals(parameter4);
+  floatValue1 = (long double)VirModel_GetRadius(parameter4);
   *(float *)(parameter2 + 0xa0) = (float)floatValue1;
   *(uint32_t *)(parameter2 + 0xa4) = 0x3f800000;
   *(uint32_t *)(parameter2 + 0xa8) = 0x3f800000;

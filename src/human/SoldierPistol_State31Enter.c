@@ -20,7 +20,7 @@ void SoldierPistol_State31Enter(int32_t parameter1,int32_t parameter2)
   *(uint8_t *)(parameter2 + 0x696) = 1;
   *(uint8_t *)(parameter2 + 0x33d) = 0;
   *(uint32_t *)(parameter2 + 0xd14) = 0;
-  Human_StateAnimation(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
+  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
   Human_DisableLook(parameter2);
   *(CodePointer **)(parameter1 + 0x14) = Soldier_AimHitRun;
   return;

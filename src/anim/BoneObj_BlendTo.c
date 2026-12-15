@@ -34,11 +34,11 @@ void BoneObj_BlendTo(int32_t parameter1,int32_t parameter2,float parameter3,uint
         pointerValue3[9] = 0;
         pointerValue3[10] = parameter2;
         integerValue4 = BoneObj_AllocBlendSource();
-        BoneObj_SetBlendSource(integerValue4,0,PhysicsRigid_Invoke8,0,0,parameter1);
+        BoneObj_SetBlendSource(integerValue4,0,BoneObj_ParentOrientationCB,0,0,parameter1);
         pointerValue3[8] = integerValue4;
       }
       else {
-        AIGraph_LoadParameters(pointerValue1);
+        Task_Nothing(pointerValue1);
         pointerValue3 = pointerValue1;
         if (pointerValue1[9] != -1) {
           pointerValue3 = (int32_t *)BoneObj_AllocBlendNode();
@@ -53,7 +53,7 @@ void BoneObj_BlendTo(int32_t parameter1,int32_t parameter2,float parameter3,uint
       pointerValue3[2] = 0;
       pointerValue3[3] = (int32_t)BoneObj_FadeWeightCB;
       pointerValue3[4] = (int32_t)BoneObj_FadeFreeCB;
-      pointerValue3[5] = (int32_t)PhysicsRigid_Invoke10;
+      pointerValue3[5] = (int32_t)BoneObj_FadeSelectCB;
       pointerValue3[6] = integerValue2;
       *(int32_t **)(parameter1 + 0x80) = pointerValue3;
       *(uint32_t *)(parameter1 + 4) = *(uint32_t *)(parameter1 + 4) | 0x10000;

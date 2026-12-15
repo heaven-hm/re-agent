@@ -21,9 +21,9 @@ void FlashTask_Init(void)
   uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(2,0);
-  unsignedValue1 = TaskType_Register(string_FlashTask_0054f7a4,0x88,unsignedValue1);
+  unsignedValue1 = TaskType_New(string_FlashTask_0054f7a4,0x88,unsignedValue1);
   globalData_0054f7a0 = (uint16_t)unsignedValue1;
-  QTask_TriggerEvent(unsignedValue1,2,RenderLight_InvokeAction);
+  QTask_TriggerEvent(unsignedValue1,2,FlashTask_Delete);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f7a0) & 0xFFFFULL))),1,FlashTask_LoadParameters);
   globalData_00a845ec = 1;
   return;

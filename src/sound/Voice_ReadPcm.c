@@ -18,7 +18,7 @@
 void Voice_ReadPcm(uint32_t parameter1,int32_t parameter2,int32_t parameter3,int32_t parameter4)
 {
   if (0 < parameter3) {
-    Resource_Unpack(*(uint32_t *)(parameter2 + 0x18),parameter1,parameter3 * parameter4);
+    File_Read(*(uint32_t *)(parameter2 + 0x18),parameter1,parameter3 * parameter4);
     File_Flush(*(uint32_t *)(parameter2 + 0x18));
   }
   return;

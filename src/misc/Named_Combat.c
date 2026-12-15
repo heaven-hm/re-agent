@@ -22,7 +22,7 @@ void Named_Combat(int32_t parameter1,int32_t parameter2)
   uint32_t unsignedValue3;
 
   integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  AnimSound_LoadParameters(parameter1,0xffffffff,string_Female_Combat_Stand_0054176c);
+  Debug_Log(parameter1,0xffffffff,string_Female_Combat_Stand_0054176c);
   AICombat_Update(parameter1,integerValue1 + 8);
   if (*(int32_t *)(parameter1 + 0x3de4) == 0) {
 switchTable_0048ad77_caseD_7:
@@ -30,13 +30,13 @@ switchTable_0048ad77_caseD_7:
     return;
   }
   if (*(CodePointer **)(parameter2 + 0x24) == (CodePointer *)0x0) {
-    characterValue2 = Locomotion_GetState(parameter1,0);
+    characterValue2 = HumanAI_InPose(parameter1,0);
     if (characterValue2 == '\0') {
-      characterValue2 = Locomotion_GetState(parameter1,3);
+      characterValue2 = HumanAI_InPose(parameter1,3);
       if (characterValue2 != '\0') {
-        AI_WriteChannel(parameter1,3,0xbf800000);
+        HumanAI_SetChannel(parameter1,3,0xbf800000);
       }
-      AnimSound_LoadParameters(parameter1,0xffffffff,string_Waiting_for_stand_state_00541754);
+      Debug_Log(parameter1,0xffffffff,string_Waiting_for_stand_state_00541754);
       return;
     }
     unsignedValue3 = AICombat_DecideFemale(parameter1,integerValue1 + 8);
@@ -45,30 +45,30 @@ switchTable_0048ad77_caseD_7:
       AIAction_SetStep(parameter1,parameter2,0,Combat_Reload);
       return;
     case 1:
-      AIAction_SetStep(parameter1,parameter2,0,FX_StandThrowingGrenade);
+      AIAction_SetStep(parameter1,parameter2,0,AICombat_StandThrowGrenade);
       return;
     case 2:
       HumanAI_GetTargetPos(parameter1 + 0x3e88,parameter1);
-      Combat_BeginBurst(parameter1,*(uint8_t *)(integerValue1 + 0x28));
+      AICombat_StartBurst(parameter1,*(uint8_t *)(integerValue1 + 0x28));
       *(uint8_t *)(integerValue1 + 0x28) = 0;
-      AIAction_SetStep(parameter1,parameter2,0,StandFire);
+      AIAction_SetStep(parameter1,parameter2,0,AICombat_StandFire);
       return;
     case 3:
-      AIAction_SetStep(parameter1,parameter2,0,CloseCombat);
+      AIAction_SetStep(parameter1,parameter2,0,AICombat_StandCloseCombat);
       return;
     case 4:
-      AIAction_SetStep(parameter1,parameter2,AI_CombatReposition,0);
+      AIAction_SetStep(parameter1,parameter2,AICombat_EnterReposition,0);
       return;
     case 5:
-      AIAction_SetStep(parameter1,parameter2,CombatFollow_Install,0);
+      AIAction_SetStep(parameter1,parameter2,AICombat_EnterFollow,0);
       return;
     case 6:
-      AIAction_SetStep(parameter1,parameter2,AI_CombatLookForTarget,0);
+      AIAction_SetStep(parameter1,parameter2,AICombat_EnterLookForTarget,0);
       return;
     case 7:
       goto switchTable_0048ad77_caseD_7;
     case 0xffffffff:
-      AnimSound_LoadParameters(parameter1,0xffffffff,string_Waiting_for_patrol_command_00541738);
+      Debug_Log(parameter1,0xffffffff,string_Waiting_for_patrol_command_00541738);
     }
   }
   else {

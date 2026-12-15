@@ -23,7 +23,7 @@ void SCameraLens_GetTargetPos(uint32_t *parameter1,int32_t parameter2)
   uint32_t *unsignedPointer4;
 
   unsignedValue2 = Human_GetType();
-  characterValue1 = TaskType_IsDerivedFrom(*(uint16_t *)(parameter2 + 0x1c),unsignedValue2);
+  characterValue1 = TaskType_IsA(*(uint16_t *)(parameter2 + 0x1c),unsignedValue2);
   if (characterValue1 != '\0') {
     Human_GetEyePos(parameter1,parameter2);
     return;

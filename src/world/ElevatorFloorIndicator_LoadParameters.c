@@ -32,7 +32,7 @@ void ElevatorFloorIndicator_LoadParameters(int32_t parameter1)
   stackUnsignedValue_c = 0;
   stackUnsignedValue_8 = 0;
   stackUnsignedValue_4 = 0;
-  RigidDynCubeObj_Init_004C5710(globalData_00a44344,parameter1,0);
+  RigidDynCubeObj_Init(globalData_00a44344,parameter1,0);
   if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
     floatValue1 = *(float *)(parameter1 + 0xa0);
   }
@@ -50,7 +50,7 @@ void ElevatorFloorIndicator_LoadParameters(int32_t parameter1)
   else {
     floatValue1 = *(float *)(parameter1 + 0x98);
   }
-  floatValue2 = (long double)Render_ComputeNormals(*(uint32_t *)(parameter1 + 0x6c),1);
+  floatValue2 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),1);
   DynCube_Add(globalData_00a44344,parameter1,&stackUnsignedValue_18,(float)(floatValue2 * (long double)floatValue1));
   *(uint32_t *)(parameter1 + 0x70) = 0x3f800000;
   *(uint32_t *)(parameter1 + 0x74) = 0;

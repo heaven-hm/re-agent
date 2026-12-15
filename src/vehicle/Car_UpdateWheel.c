@@ -71,7 +71,7 @@ void Car_UpdateWheel(int32_t parameter1,int32_t parameter2,int32_t parameter3)
       localValue_38 = floatValue9 * *(float *)(integerValue1 + 0x764) - floatValue6 * *(float *)(integerValue1 + 0x760);
     }
     if (*(char *)(integerValue3 + 0x261) != '\0') {
-      floatValue11 = (long double)Vehicle_InitPlane(parameter1,parameter3);
+      floatValue11 = (long double)Car_GetTrackFactor(parameter1,parameter3);
       floatValue10 = floatValue11 * (long double)(float)floatValue10;
     }
     floatValue10 = floatValue10 - (long double)floatValue4;
@@ -87,14 +87,14 @@ void Car_UpdateWheel(int32_t parameter1,int32_t parameter2,int32_t parameter3)
     localValue_38 = (float)((long double)floatValue5 * (long double)*(float *)(parameter1 + 0x84) +
                       floatValue10 * (long double)*(float *)(parameter1 + 0x90) +
                       (long double)floatValue4 * (long double)*(float *)(parameter1 + 0x78));
-    Mat33_RotateZ(&localValue_28,-localValue_54);
+    Matrix_SetRotZ(&localValue_28,-localValue_54);
     localValue_20 = localValue_20 * localValue_38;
     localValue_1c = localValue_1c * localValue_40;
     localValue_14 = localValue_14 * localValue_38;
     localValue_38 = localValue_c * localValue_3c + localValue_8 * localValue_38 + localValue_10 * localValue_40;
     localValue_40 = localValue_24 * localValue_3c + localValue_20 + localValue_28 * localValue_40;
     localValue_3c = localValue_18 * localValue_3c + localValue_14 + localValue_1c;
-    ForceAccumulator_Add(parameter1 + 0xf0,&localValue_40);
+    Body_AddForce(parameter1 + 0xf0,&localValue_40);
   }
   integerValue3 = parameter1 + parameter2 * 0x1c;
   if ((*(char *)(parameter1 + 0x75d + parameter2 * 0x1c) != '\0') && (-1 < parameter3)) {
@@ -108,7 +108,7 @@ void Car_UpdateWheel(int32_t parameter1,int32_t parameter2,int32_t parameter3)
       *(float *)(parameter1 + 0x720) = *(float *)(parameter1 + 0x720) * 0.95;
       parameter3 = unsignedValue8;
     }
-    Wheel_FrictionDrive(parameter1 + 0xf0,parameter1 + 0x70,integerValue3 + 0x76c,integerValue3 + 0x760,localValue_54,unsignedValue8,
+    Car_WheelForce(parameter1 + 0xf0,parameter1 + 0x70,integerValue3 + 0x76c,integerValue3 + 0x760,localValue_54,unsignedValue8,
                         parameter3,0x42a3d70a);
   }
   return;

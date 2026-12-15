@@ -35,6 +35,6 @@ void SkyDome_SetColors(uint32_t *parameter1,uint32_t *parameter2,uint32_t *param
   parameter1[0xf] = *parameter6;
   parameter1[0x10] = parameter6[1];
   parameter1[0x11] = parameter6[2];
-  Light_ComputeDirectional(parameter1);
+  SkyDome_Fill(parameter1);
   return;
 }

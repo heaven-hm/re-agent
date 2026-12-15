@@ -26,7 +26,7 @@ void HumanAI_RunAction(int32_t parameter1)
   unsignedPointer3 = (uint32_t *)**(uint32_t **)(parameter1 + 0x8fc);
   while( true ) {
     if (unsignedPointer3 == (uint32_t *)0x0) {
-      AnimSound_LoadParameters(parameter1,0xffffffff,string_No_items_on_actionstack_was_run_0053ddec);
+      Debug_Log(parameter1,0xffffffff,string_No_items_on_actionstack_was_run_0053ddec);
       return;
     }
     if (unsignedPointer2[6] != 0) break;
@@ -37,7 +37,7 @@ void HumanAI_RunAction(int32_t parameter1)
     unsignedPointer2 = unsignedPointer3;
     unsignedPointer3 = (uint32_t *)*unsignedPointer3;
   }
-  AnimSound_LoadParameters
+  Debug_Log
             (parameter1,0xffffffff,string_Action_pushed_by_s_0053ddd4,
              (&globalPointer_string_EVENT_CREATE_0053ca38)[*(int32_t *)(parameter1 + 0x81c + unsignedPointer2[2] * 4)]);
   (*(CodePointer *)unsignedPointer2[6])(parameter1,unsignedPointer2);

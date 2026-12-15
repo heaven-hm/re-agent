@@ -73,7 +73,7 @@ void WaterMesh_Draw(uint32_t parameter1)
   *(float *)(integerValue3 + 0x4a8c) =
        ((float)stackUnsignedValue_14 * *(float *)(integerValue3 + 0x4a84)) / (float)(int32_t)*(uint32_t *)(integerValue3 + 0x4aac);
   WaterMesh_UpdateWaves(integerValue3);
-  AnimSound_LoadParameters();
+  Debug_Log();
   Haze_GetVisible(integerValue3 + 0x4acc,integerValue3 + 0x4ad0);
   unsignedValue12 = *(uint32_t *)(integerValue3 + 0x4ab4);
   stackUnsignedValue_14 = (uint64_t)*(uint32_t *)(integerValue3 + 0x4a9c);

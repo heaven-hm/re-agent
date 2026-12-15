@@ -22,7 +22,7 @@ void BulletHole_Forward(int32_t parameter1,uint32_t parameter2)
 
   integerValue1 = *(int32_t *)(parameter1 + 0xe130);
   if (integerValue1 != 0) {
-    unsignedValue2 = QObj_OnEvent();
+    unsignedValue2 = QObj_GetEvent();
     if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)] !=
         (CodePointer *)0x0) {
       (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])

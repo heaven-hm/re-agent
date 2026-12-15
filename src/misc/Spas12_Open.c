@@ -22,11 +22,11 @@ void Spas12_Open(void)
   uint16_t extraOutputRegister;
 
   unsignedValue2 = Gun_GetType(0,0);
-  unsignedValue1 = TaskType_Register(string_GunSPAS12_00540388,0x1b0,unsignedValue2);
+  unsignedValue1 = TaskType_New(string_GunSPAS12_00540388,0x1b0,unsignedValue2);
   _globalData_005be350 = ((uint32_t)(((uint64_t)(globalData_005be350_2) << 16) | ((uint64_t)(unsignedValue1) & 0xFFFFULL)));
   unsignedValue2 = Human_GetEvent1(Spas12_Reload);
   QTask_RemoveEventCallback(_globalData_005be350 & 0xffff,unsignedValue2);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be350) & 0xFFFFULL))),0,GunDragunov_Init);
-  TaskType_Set(string_TASKTYPE_GUNSPAS12_00540374,_globalData_005be350 & 0xffff);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be350) & 0xFFFFULL))),0,Spas12_Create);
+  Script_RegisterConstant(string_TASKTYPE_GUNSPAS12_00540374,_globalData_005be350 & 0xffff);
   return;
 }

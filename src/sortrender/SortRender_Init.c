@@ -18,6 +18,6 @@
 void SortRender_Init(void)
 {
   globalData_00943e48 = Primitive_Register(string_SortRender_005471e0);
-  Primitive_SetHandler(globalData_00943e48,Qvm_Invoke18);
+  Primitive_SetHandler(globalData_00943e48,SortRender_Flush);
   return;
 }

@@ -55,12 +55,12 @@ int32_t AICombat_Update(int32_t parameter1,int32_t parameter2)
     HumanAI_GetTargetPos(*(int32_t *)(parameter1 + 0x3aa8) + 0x110,parameter1);
     if ((*(char *)(parameter2 + 0x21) == '\0') &&
        (shortValue1 = HumanPlayer_GetType(), *(int16_t *)(**(int32_t **)(integerValue2 + 8) + 0x1c) == shortValue1)) {
-      if ((globalData_005416cc == -1) || (integerValue3 = Frames_GetUpdateCounter(), 0x5a < integerValue3 - globalData_005416cc))
+      if ((globalData_005416cc == -1) || (integerValue3 = Flow_GetFrames(), 0x5a < integerValue3 - globalData_005416cc))
       {
         unsignedValue4 = Game_GetRandom(6);
         integerValue3 = Random_Int(unsignedValue4);
         Sound_Play(unsignedValue6,(&globalPointer_string_detected_01_005416d0)[integerValue3]);
-        globalData_005416cc = Frames_GetUpdateCounter();
+        globalData_005416cc = Flow_GetFrames();
       }
       *(uint8_t *)(parameter2 + 0x21) = 1;
     }
@@ -81,7 +81,7 @@ int32_t AICombat_Update(int32_t parameter1,int32_t parameter2)
   }
   *(int32_t *)(parameter1 + 0x3de4) = integerValue2;
   unsignedValue6 = DynCubeObj_GetPosition(unsignedValue6,*(int32_t *)(parameter1 + 0x3aa8) + 0x110);
-  floatValue7 = (long double)Vec3_Distance(unsignedValue6);
+  floatValue7 = (long double)Vec3d_Distance(unsignedValue6);
   *(double *)(parameter2 + 8) = (double)floatValue7;
   if (*(int32_t *)(parameter2 + 0x1c) == 0) {
     AICombat_AlertOthers(parameter1);

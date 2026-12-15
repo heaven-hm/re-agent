@@ -21,7 +21,7 @@ void ScreenGrab_Draw(int32_t parameter1)
 
   characterValue1 = ScreenGrab_IsActive();
   if (characterValue1 != '\0') {
-    SoundSys_LocalGrab(*(uint32_t *)(parameter1 + 0x20));
+    ScreenGrab_Save(*(uint32_t *)(parameter1 + 0x20));
   }
   return;
 }

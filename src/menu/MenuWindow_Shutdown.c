@@ -32,8 +32,8 @@ void MenuWindow_Shutdown(void)
   TaskEvent_Free2(globalData_0053b914);
   TaskEvent_Free2(globalData_0053b918);
   TaskEvent_Free2(globalData_0053b91c);
-  QTask_InitContext(globalData_0053b920);
-  QTask_InitContext(globalData_0053b921);
+  TaskEvent_Free(globalData_0053b920);
+  TaskEvent_Free(globalData_0053b921);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))));
   globalData_0053b90c = 0x181;
   return;

@@ -17,6 +17,6 @@
 
 uint32_t ControlsMenu_GetKeyValue(uint32_t parameter1)
 {
-  KEY_ANGLE(parameter1,&parameter1,0);
+  Config_GetKey(parameter1,&parameter1,0);
   return parameter1;
 }

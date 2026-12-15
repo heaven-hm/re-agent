@@ -68,7 +68,7 @@ void MagicObj_LoadDirEntry(uint32_t *parameter1)
       } while (characterValue1 != '\0');
       integerValue3 = Unresolved_004A5980(codePointer2 + ((~unsignedValue5 - 1) - (~unsignedValue4 - 1)),(char *)_Str2);
       if (integerValue3 == 0) {
-        Rigid_DyncubeObjRead(*parameter1);
+        RigidDynCubeObj_ParseConfigFile(*parameter1);
       }
     }
   }
