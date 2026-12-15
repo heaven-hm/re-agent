@@ -58,7 +58,7 @@ uint32_t * Crt_MemoryCopy(uint32_t * param1, uint32_t * param2, uint32_t param3)
         switch((uint32_t)uintPtr2 & 3) {
         case 1065353216u:
           param3 = uintValue1 & 3;
-          *(uint8_t *)((int32_t)uintPtr2 + 3) = *(uint8_t *)((int32_t)param2 + 3);
+          *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 3)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 3));
           param2 = (uint32_t *)((int32_t)param2 + -1);
           uintValue1 = uintValue1 >> 2;
           uintPtr2 = (uint32_t *)((int32_t)uintPtr2 - 1);
@@ -81,9 +81,9 @@ uint32_t * Crt_MemoryCopy(uint32_t * param1, uint32_t * param2, uint32_t param3)
           break;
         case 1073741824u:
           param3 = uintValue1 & 3;
-          *(uint8_t *)((int32_t)uintPtr2 + 3) = *(uint8_t *)((int32_t)param2 + 3);
+          *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 3)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 3));
           uintValue1 = uintValue1 >> 2;
-          *(uint8_t *)((int32_t)uintPtr2 + 2) = *(uint8_t *)((int32_t)param2 + 2);
+          *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 2)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 2));
           param2 = (uint32_t *)((int32_t)param2 + -2);
           uintPtr2 = (uint32_t *)((int32_t)uintPtr2 - 2);
           if (7 < uintValue1) {
@@ -105,10 +105,10 @@ uint32_t * Crt_MemoryCopy(uint32_t * param1, uint32_t * param2, uint32_t param3)
           break;
         case 1077936128u:
           param3 = uintValue1 & 3;
-          *(uint8_t *)((int32_t)uintPtr2 + 3) = *(uint8_t *)((int32_t)param2 + 3);
-          *(uint8_t *)((int32_t)uintPtr2 + 2) = *(uint8_t *)((int32_t)param2 + 2);
+          *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 3)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 3));
+          *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 2)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 2));
           uintValue1 = uintValue1 >> 2;
-          *(uint8_t *)((int32_t)uintPtr2 + 1) = *(uint8_t *)((int32_t)param2 + 1);
+          *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 1)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 1));
           param2 = (uint32_t *)((int32_t)param2 + -3);
           uintPtr2 = (uint32_t *)((int32_t)uintPtr2 - 3);
           if (7 < uintValue1) {
@@ -151,18 +151,18 @@ uint32_t * Crt_MemoryCopy(uint32_t * param1, uint32_t * param2, uint32_t param3)
     switch(igi_float_bits(param3)) {
     case 1065353216u:
 switchTable_004aa967_caseD_1:
-      *(uint8_t *)((int32_t)uintPtr2 + 3) = *(uint8_t *)((int32_t)param2 + 3);
+      *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 3)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 3));
       return param1;
     case 1073741824u:
 switchTable_004aa967_caseD_2:
-      *(uint8_t *)((int32_t)uintPtr2 + 3) = *(uint8_t *)((int32_t)param2 + 3);
-      *(uint8_t *)((int32_t)uintPtr2 + 2) = *(uint8_t *)((int32_t)param2 + 2);
+      *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 3)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 3));
+      *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 2)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 2));
       return param1;
     case 1077936128u:
 switchTable_004aa967_caseD_3:
-      *(uint8_t *)((int32_t)uintPtr2 + 3) = *(uint8_t *)((int32_t)param2 + 3);
-      *(uint8_t *)((int32_t)uintPtr2 + 2) = *(uint8_t *)((int32_t)param2 + 2);
-      *(uint8_t *)((int32_t)uintPtr2 + 1) = *(uint8_t *)((int32_t)param2 + 1);
+      *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 3)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 3));
+      *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 2)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 2));
+      *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 1)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 1));
       return param1;
     }
 switchTable_004aa967_caseD_0:
@@ -205,9 +205,9 @@ switchTable_004aa967_caseD_0:
       case 1065353216u:
         param3 = uintValue1 & 3;
         *(uint8_t *)param1 = *(uint8_t *)param2;
-        *(uint8_t *)((int32_t)param1 + 1) = *(uint8_t *)((int32_t)param2 + 1);
+        *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param1 + 1)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 1));
         uintValue1 = uintValue1 >> 2;
-        *(uint8_t *)((int32_t)param1 + 2) = *(uint8_t *)((int32_t)param2 + 2);
+        *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param1 + 2)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 2));
         param2 = (uint32_t *)((int32_t)param2 + 3);
         uintPtr2 = (uint32_t *)((int32_t)param1 + 3);
         if (7 < uintValue1) {
@@ -231,7 +231,7 @@ switchTable_004aa967_caseD_0:
         param3 = uintValue1 & 3;
         *(uint8_t *)param1 = *(uint8_t *)param2;
         uintValue1 = uintValue1 >> 2;
-        *(uint8_t *)((int32_t)param1 + 1) = *(uint8_t *)((int32_t)param2 + 1);
+        *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param1 + 1)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 1));
         param2 = (uint32_t *)((int32_t)param2 + 2);
         uintPtr2 = (uint32_t *)((int32_t)param1 + 2);
         if (7 < uintValue1) {
@@ -302,13 +302,13 @@ switchTable_004aa7e5_caseD_1:
   case 1073741824u:
 switchTable_004aa7e5_caseD_2:
     *(uint8_t *)uintPtr2 = *(uint8_t *)param2;
-    *(uint8_t *)((int32_t)uintPtr2 + 1) = *(uint8_t *)((int32_t)param2 + 1);
+    *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 1)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 1));
     return param1;
   case 1077936128u:
 switchTable_004aa7e5_caseD_3:
     *(uint8_t *)uintPtr2 = *(uint8_t *)param2;
-    *(uint8_t *)((int32_t)uintPtr2 + 1) = *(uint8_t *)((int32_t)param2 + 1);
-    *(uint8_t *)((int32_t)uintPtr2 + 2) = *(uint8_t *)((int32_t)param2 + 2);
+    *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 1)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 1));
+    *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 2)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 2));
     return param1;
   }
 switchTable_004aa7e5_caseD_0:

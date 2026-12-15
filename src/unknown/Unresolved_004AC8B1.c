@@ -22,7 +22,7 @@ uint32_t Unresolved_004AC8B1(int32_t param1, uint32_t * param2)
   param1 = param1 - (int32_t)param2;
   intValue1 = 3;
   do {
-    *(uint32_t *)(param1 + (int32_t)param2) = *param2;
+    *(uint32_t *)igi_ptr((uintptr_t)(param1 + (intptr_t)param2)) = *param2;
     param2 = param2 + 1;
     intValue1 = intValue1 + -1;
   } while (intValue1 != 0);

@@ -61,8 +61,8 @@ uint32_t PhysicsObj_SetPhysType(int32_t object, int32_t phys)
         *uintPtr6 = *(uint32_t *)(size + 0x150 + *(int32_t *)(intValue2 + 0x1b4));
         uintPtr6[2] = *(uint32_t *)(size + 0x158 + *(int32_t *)(intValue2 + 0x1b4));
         *(uint8_t *)(uintPtr6 + 6) = 1;
-        *(uint8_t *)((int32_t)uintPtr6 + 0x19) = 1;
-        *(uint8_t *)((int32_t)uintPtr6 + 0x1a) = 0;
+        *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr6 + 0x19)) = 1;
+        *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr6 + 0x1a)) = 0;
         uintPtr6[7] = *(uint32_t *)(size + 0x15c + *(int32_t *)(intValue2 + 0x1b4));
         uintPtr6[8] = *(uint32_t *)(size + 0x160 + *(int32_t *)(intValue2 + 0x1b4));
         uintPtr6[0xd] = 0;

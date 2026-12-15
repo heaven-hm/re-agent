@@ -107,7 +107,7 @@ label_004beb2e:
     if (string != (char *)0x0) {
       symbol = Script_FindSymbol(string,&virtualMachine);
       if (symbol != 0) {
-        if (*(int32_t *)((int32_t)virtualMachine + 8) == 0) {
+        if (*(int32_t *)igi_ptr((uintptr_t)((intptr_t)virtualMachine + 8)) == 0) {
           *(int32_t **)(ptrVal11[0x18] + uintValue6 * 4) = virtualMachine;
         }
         else {

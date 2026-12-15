@@ -23,7 +23,7 @@ uint32_t Human_DetectInfoHandler(int32_t human, uint32_t * message)
   *message = maskType;
   message[8] = *((uint32_t *)igi_ptr((uintptr_t)((human + 0xfc))));
   *((bool *)igi_ptr((uintptr_t)((message + 9)))) = *((char *)igi_ptr((uintptr_t)((human + 0xcf5)))) == '\0';
-  *(uint8_t *)((int32_t)message + 0x25) = *((uint8_t *)igi_ptr((uintptr_t)((human + 0xcf6))));
+  *(((uint8_t *)igi_ptr((uintptr_t)(message))) + 0x25) = *((uint8_t *)igi_ptr((uintptr_t)((human + 0xcf6))));
   Human_GetEyePos(message + 2,human);
   return 0;
 }

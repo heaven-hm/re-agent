@@ -29,12 +29,12 @@ uint32_t ComputerHilight_DrawOnMap(uint32_t * handle, int32_t quat)
   stackInt_8 = (int32_t)(int64_t)ROUND(floatValue5);
   if (stackInt_8 != 0) {
     intValue4 = 0;
-    *(uint32_t *)(quat + 0x18) = *(uint32_t *)((int32_t)handle + 0x290);
-    *(uint32_t *)(quat + 0x1c) = *(uint32_t *)((int32_t)handle + 0x2b4);
-    *(uint32_t *)(quat + 0x20) = *(uint32_t *)((int32_t)handle + 0x2d8);
+    *(uint32_t *)(quat + 0x18) = *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)handle + 0x290));
+    *(uint32_t *)(quat + 0x1c) = *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)handle + 0x2b4));
+    *(uint32_t *)(quat + 0x20) = *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)handle + 0x2d8));
     *(int32_t *)(quat + 0x24) = (int32_t)handle + 0x2dc;
     *(int32_t *)(quat + 0x28) = (int32_t)handle + 0x3dc;
-    if (0 < *(int32_t *)((int32_t)handle + 0x18c)) {
+    if (0 < *(int32_t *)igi_ptr((uintptr_t)((intptr_t)handle + 0x18c))) {
       handle = (uint32_t *)((int32_t)handle + 400);
       do {
         byId = Task_FindById(*handle);

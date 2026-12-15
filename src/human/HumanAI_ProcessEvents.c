@@ -29,14 +29,14 @@ uint32_t HumanAI_ProcessEvents(int32_t * aiState)
   intValue4 = (int32_t)aiState;
   localVar_4 = 0x18;
   localVar_5 = '\0';
-  if (*(int32_t *)((int32_t)aiState + 0x3c70) != 0) {
+  if (*(int32_t *)igi_ptr((uintptr_t)((intptr_t)aiState + 0x3c70)) != 0) {
     topAction = HumanAI_GetTopAction(aiState);
     if (topAction != 0) {
       topAction = HumanAI_GetTopAction(aiState);
       localVar_4 = *(int32_t *)(topAction + 8);
     }
     topAction = 0;
-    if (0 < *(int32_t *)((int32_t)aiState + 0x8dc)) {
+    if (0 < *(int32_t *)igi_ptr((uintptr_t)((intptr_t)aiState + 0x8dc))) {
       aiState = (int32_t *)((int32_t)aiState + 0x81c);
       do {
         intValue1 = *aiState;

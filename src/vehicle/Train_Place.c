@@ -62,7 +62,7 @@ uint32_t Train_Place(double task, int32_t quiet)
   double localVar_1e8;
 
   child = Task_FindChild(task,globalData_0057bcb8);
-  localVar_2b8 = (float *)(uintptr_t)(int64_t)((*(float *)((int32_t)task + 0x770) * 4096.0));
+  localVar_2b8 = (float *)(uintptr_t)(int64_t)((*(float *)igi_ptr((uintptr_t)((intptr_t)task + 0x770)) * 4096.0));
   localVar_2b4 = *(float *)(uintptr_t)(int64_t)(((int32_t)task + 0x774)) * 4096.0;
   if (*(char *)(uintptr_t)(int64_t)(((int32_t)task + 0x880)) == '\0') {
     localVar_264 = -*(float *)(uintptr_t)(int64_t)(((int32_t)task + 0x74c));
@@ -158,8 +158,8 @@ uint32_t Train_Place(double task, int32_t quiet)
       *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x8c)) = 0;
       *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0x94)) = 0;
     }
-    localVar_2ac = (float *)(uintptr_t)(int64_t)((igi_pointer_float(localVar_2b8) * *(float *)((int32_t)task + 0x80) +
-                         localVar_2b4 * *(float *)((int32_t)task + 0x84)));
+    localVar_2ac = (float *)(uintptr_t)(int64_t)((igi_pointer_float(localVar_2b8) * *(float *)igi_ptr((uintptr_t)((intptr_t)task + 0x80)) +
+                         localVar_2b4 * *(float *)igi_ptr((uintptr_t)((intptr_t)task + 0x84))));
     localVar_2a8 = localVar_2b4 * *(float *)(uintptr_t)(int64_t)(((int32_t)task + 0x90)) +
                 igi_pointer_float(localVar_2b8) * *(float *)(uintptr_t)(int64_t)(((int32_t)task + 0x8c));
     localVar_2a4 = (double)(localVar_2b4 * *(float *)(uintptr_t)(int64_t)(((int32_t)task + 0x78)) +
@@ -215,7 +215,7 @@ uint32_t Train_Place(double task, int32_t quiet)
     if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)task + 0xe8)) != 0) {
       localVar_2b0 = (int32_t)task + 0x20;
       localVar_2a8 = task;
-      uintPtr11 = *(uint32_t **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)task + 0xe8) + 8));
+      uintPtr11 = *(uint32_t **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)task + 0xe8)) + 8));
       localVar_2ac = floatPtr7;
       if (*uintPtr11 != 0) {
         while (uintPtr11 != (uint32_t *)0x0) {

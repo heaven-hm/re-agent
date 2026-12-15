@@ -42,10 +42,10 @@ uint32_t Unresolved_004AC8F3(uint32_t * param1, uint32_t param2)
   intValue4 = 8;
   do {
     if (intValue5 < intValue2) {
-      *(uint32_t *)(intValue4 + (int32_t)param1) = 0;
+      *(uint32_t *)igi_ptr((uintptr_t)(intValue4 + (intptr_t)param1)) = 0;
     }
     else {
-      *(uint32_t *)(intValue4 + (int32_t)param1) = *(uint32_t *)(intValue4 + intValue2 * -4 + (int32_t)param1);
+      *(uint32_t *)igi_ptr((uintptr_t)(intValue4 + (intptr_t)param1)) = *(uint32_t *)igi_ptr((uintptr_t)(intValue4 + intValue2 * -4 + (intptr_t)param1));
     }
     intValue5 = intValue5 + -1;
     intValue4 = intValue4 + -4;

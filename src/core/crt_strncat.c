@@ -101,7 +101,7 @@ label_00516a6a:
       }
       if ((uintValue4 & 0xff0000) == 0) {
         *((int16_t *)igi_ptr((uintptr_t)(uintPtr6))) = (int16_t)uintValue4;
-        *(uint8_t *)((int32_t)uintPtr6 + 2) = 0;
+        *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr6 + 2)) = 0;
         return destination;
       }
       if ((uintValue4 & 0xff000000) == 0) {

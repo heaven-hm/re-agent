@@ -26,7 +26,7 @@ uint32_t SectorObject_AddChildSpheres(int32_t * pool, int32_t task)
     while( true ) {
       intValue1 = *(int32_t *)(*(int32_t *)(*(int32_t *)ptrVal3[0x1b] + 0xc) + 0xc);
       uintPtr2 = (uint32_t *)(*(int32_t *)(pool[1] + pool[2] * 4) * pool[4] + *pool);
-      *(int32_t *)(pool[5] + (int32_t)uintPtr2) = pool[2];
+      *(int32_t *)igi_ptr((uintptr_t)(pool[5] + (intptr_t)uintPtr2)) = pool[2];
       pool[2] = pool[2] + 1;
       *uintPtr2 = *(uint32_t *)(intValue1 + 0x50);
       uintPtr2[1] = *(uint32_t *)(intValue1 + 0x54);

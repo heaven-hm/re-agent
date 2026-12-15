@@ -39,7 +39,7 @@ uint32_t Unresolved_004ABDB9(uint32_t param1)
         SetStdHandle(nStdHandle,(HANDLE)0x0);
       }
 label_004abe12:
-      *(uint32_t *)((&globalData_00c32440)[(int32_t)param1 >> 5] + intValue2) = 0xffffffff;
+      *(uint32_t *)igi_ptr((uintptr_t)((&globalData_00c32440)[(intptr_t)param1 >> 5] + intValue2)) = 0xffffffff;
       return 0;
     }
   }

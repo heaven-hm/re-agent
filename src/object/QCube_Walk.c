@@ -178,21 +178,21 @@ uint32_t QCube_Walk(int32_t weight)
   byteValue7 = false;
   intValue25 = 0;
   do {
-    *(uint32_t *)((int32_t)localVar_548 + intValue25) = 0xc0000000;
+    *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)localVar_548 + intValue25)) = 0xc0000000;
     if (byteValue7) {
-      *(uint32_t *)((int32_t)localVar_548 + intValue25) = 0x40000000;
+      *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)localVar_548 + intValue25)) = 0x40000000;
     }
-    *(uint32_t *)((int32_t)localVar_548 + intValue25 + 4) = 0xc0000000;
+    *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)localVar_548 + intValue25 + 4)) = 0xc0000000;
     if ((uintValue27 & 2) != 0) {
-      *(uint32_t *)((int32_t)localVar_548 + intValue25 + 4) = 0x40000000;
+      *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)localVar_548 + intValue25 + 4)) = 0x40000000;
     }
-    *(uint32_t *)((int32_t)localVar_548 + intValue25 + 8) = 0xc0000000;
+    *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)localVar_548 + intValue25 + 8)) = 0xc0000000;
     if ((uintValue27 & 4) != 0) {
-      *(uint32_t *)((int32_t)localVar_548 + intValue25 + 8) = 0x40000000;
+      *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)localVar_548 + intValue25 + 8)) = 0x40000000;
     }
-    floatValue5 = (float)*(int32_t *)((int32_t)localVar_548 + intValue25);
-    floatValue3 = (float)*(int32_t *)((int32_t)localVar_548 + intValue25 + 4);
-    floatValue6 = (float)*(int32_t *)((int32_t)localVar_548 + intValue25 + 8);
+    floatValue5 = (float)*(int32_t *)igi_ptr((uintptr_t)((intptr_t)localVar_548 + intValue25));
+    floatValue3 = (float)*(int32_t *)igi_ptr((uintptr_t)((intptr_t)localVar_548 + intValue25 + 4));
+    floatValue6 = (float)*(int32_t *)igi_ptr((uintptr_t)((intptr_t)localVar_548 + intValue25 + 8));
     entryOffset = intValue25 + 0xc;
     uintValue27 = uintValue27 + 1;
     byteValue7 = (bool)(byteValue7 ^ 1);

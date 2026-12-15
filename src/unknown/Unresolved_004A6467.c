@@ -38,7 +38,7 @@ uint32_t Unresolved_004A6467(void)
   for (; uintPtr2 < globalData_00c32440 + 0x40; uintPtr2 = uintPtr2 + 2) {
     *(uint8_t *)(uintPtr2 + 1) = 0;
     *uintPtr2 = 0xffffffff;
-    *(uint8_t *)((int32_t)uintPtr2 + 5) = 10;
+    *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 5)) = 10;
   }
   GetStartupInfoA(&localVar_44);
   if ((localVar_44.cbReserved2 != 0) && ((UINT *)(uintptr_t)(int64_t)(localVar_44.lpReserved2) != (UINT *)0x0)) {
@@ -62,7 +62,7 @@ uint32_t Unresolved_004A6467(void)
         for (; uintPtr3 < uintPtr1 + 0x40; uintPtr3 = uintPtr3 + 2) {
           *(uint8_t *)(uintPtr3 + 1) = 0;
           *uintPtr3 = 0xffffffff;
-          *(uint8_t *)((int32_t)uintPtr3 + 5) = 10;
+          *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr3 + 5)) = 10;
           uintPtr1 = (uint32_t *)*uintPtr2;
         }
         uintPtr2 = uintPtr2 + 1;

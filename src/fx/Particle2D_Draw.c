@@ -115,7 +115,7 @@ uint32_t Particle2D_Draw(double task)
   }
   if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xf0)) != 0) {
     do {
-      intValue7 = *(int32_t *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)floatValue6 + 0x6c) + stackInt_58 * 4));
+      intValue7 = *(int32_t *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)floatValue6 + 0x6c)) + stackInt_58 * 4));
       TransContext_Project(&stackFloat_48,&task,intValue7);
       if ((2048.0 < task) && (task < *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xe0)))) {
         stackFloat_20 = *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xbc));

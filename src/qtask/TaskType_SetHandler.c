@@ -32,7 +32,7 @@ uint32_t TaskType_SetHandler(uint32_t type, uint32_t slot, uint32_t callback)
   intValue1 = 0;
   uintPtr3 = &globalData_00af5ee8;
   do {
-    if (((*(char *)((int32_t)uintPtr3 + 0x1d) != '\0') && (*uintPtr3 == type)) &&
+    if (((*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr3 + 0x1d)) != '\0') && (*uintPtr3 == type)) &&
        ((&globalData_0054ff34)[intValue1 + entryOffset] == '\0')) {
       ((uint32_t (*)())TaskType_SetHandler)(intValue1,slot,callback);
     }

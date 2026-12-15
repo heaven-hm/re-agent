@@ -109,9 +109,9 @@ uint32_t Coll_VerticalHit(int32_t out, int32_t * count, double * param, uint32_t
   localVar_2d0 = localVar_2f0 ^ 0x40000000;
   byteValue6 = (uint8_t)localVar_2fc;
   stackBytes_180[depth] = uintValue3;
-  uintValue8 = *(uint32_t *)(&globalData_00548060 +
-                   ((((int32_t)localVar_2dc >> (byteValue6 & 0x1f) & 1U) << 1 |
-                    (int32_t)localVar_2d0 >> (byteValue6 & 0x1f) & 1U) + uintValue3 * 8) * 4) |
+  uintValue8 = *(uint32_t *)igi_ptr((uintptr_t)(&globalData_00548060 +
+                   ((((intptr_t)localVar_2dc >> (byteValue6 & 0x1f) & 1U) << 1 |
+                    (intptr_t)localVar_2d0 >> (byteValue6 & 0x1f) & 1U) + uintValue3 * 8) * 4)) |
           ((int32_t)localVar_2f8 >> (byteValue6 & 0x1f) & 1U) << 2;
   localVar_2f4 = 1 << ((uint8_t)uintValue8 & 0x1f);
   stackBytes_280[depth] = (int32_t)uintValue8 >> 2 & 1U ^ upVector;
@@ -136,10 +136,10 @@ uint32_t Coll_VerticalHit(int32_t out, int32_t * count, double * param, uint32_t
     do {
       if (0xf < intValue10) break;
       if (((globalData_00b97d20 != 0) && (localVar_308 != 0)) &&
-         ((localVar_308 = *(int32_t *)(localVar_308 + 0xc +
-                               ((int32_t)localVar_2c0 >> ((uint8_t)localVar_2f4 - 1 & 0x1f) & 4U |
-                                (int32_t)localVar_2c4 >> ((uint8_t)localVar_2f4 & 0x1f) & 2U |
-                               (int32_t)localVar_2f0 >> ((uint8_t)localVar_2fc & 0x1f) & 1U) * 4), localVar_308 != 0
+         ((localVar_308 = *(int32_t *)igi_ptr((uintptr_t)(localVar_308 + 0xc +
+                               ((intptr_t)localVar_2c0 >> ((uint8_t)localVar_2f4 - 1 & 0x1f) & 4U |
+                                (intptr_t)localVar_2c4 >> ((uint8_t)localVar_2f4 & 0x1f) & 2U |
+                               (intptr_t)localVar_2f0 >> ((uint8_t)localVar_2fc & 0x1f) & 1U) * 4)), localVar_308 != 0
           && ((*(uint8_t *)(localVar_308 + 0x38) & 0x80) != 0)))) {
         localVar_300 = *(int32_t *)(localVar_308 + 0x2c);
         do {
@@ -175,9 +175,9 @@ uint32_t Coll_VerticalHit(int32_t out, int32_t * count, double * param, uint32_t
       hitMaterial = (uint32_t)uintValue2 * 0x20 + localVar_2cc;
       aiStack_100[intValue10] = hitMaterial;
       aiStack_200[intValue10] = localVar_304;
-      uintValue8 = *(uint32_t *)(&globalData_00548060 +
-                       ((((int32_t)localVar_2dc >> (byteValue6 & 0x1f) & 1U) << 1 |
-                        (int32_t)localVar_2d0 >> (byteValue6 & 0x1f) & 1U) + uintValue3 * 8) * 4) |
+      uintValue8 = *(uint32_t *)igi_ptr((uintptr_t)(&globalData_00548060 +
+                       ((((intptr_t)localVar_2dc >> (byteValue6 & 0x1f) & 1U) << 1 |
+                        (intptr_t)localVar_2d0 >> (byteValue6 & 0x1f) & 1U) + uintValue3 * 8) * 4)) |
               ((int32_t)localVar_2f8 >> (byteValue6 & 0x1f) & 1U) << 2;
       byteValue6 = *(uint8_t *)(hitMaterial + 0x18);
       stackBytes_280[intValue10] = (int32_t)uintValue8 >> 2 & 1U ^ upVector;
@@ -262,9 +262,9 @@ label_004cb7f2:
       stackBytes_280[intValue10] = uintValue8;
       uintValue8 = uintValue8 ^ upVector;
       uintValue5 = (int32_t)localVar_2d0 >> ((uint8_t)localVar_2fc & 0x1f) & 1;
-      localVar_2f4 = *(int32_t *)(&globalData_00548060 +
-                          ((((int32_t)localVar_2dc >> ((uint8_t)localVar_2fc & 0x1f) & 1U | uintValue8 * 2) << 1 |
-                           uintValue5) + uintValue3 * 8) * 4);
+      localVar_2f4 = *(int32_t *)igi_ptr((uintptr_t)(&globalData_00548060 +
+                          ((((intptr_t)localVar_2dc >> ((uint8_t)localVar_2fc & 0x1f) & 1U | uintValue8 * 2) << 1 |
+                           uintValue5) + uintValue3 * 8) * 4));
       uintValue5 = (int32_t)localVar_2dc >> ((uint8_t)localVar_2f8 & 0x1f) & 2U | uintValue8 * 4 | uintValue5;
       if ((*(uint8_t *)(hitMaterial + 0x18) & (uint8_t)(1 << ((uint8_t)localVar_2f4 & 0x1f))) != 0) {
         intValue10 = intValue10 + 1;

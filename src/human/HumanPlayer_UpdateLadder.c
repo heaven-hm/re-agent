@@ -50,7 +50,7 @@ uint32_t HumanPlayer_UpdateLadder(double human)
     }
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x2f8)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x2fc));
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x2fc)) = 0x2f;
-    charPtr3 = *(CodePointer **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)floatValue1 + 0x2f0) + 0xbc));
+    charPtr3 = *(CodePointer **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)floatValue1 + 0x2f0)) + 0xbc));
   }
   else {
     if (*(char *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0xd7b)) == '\0') {
@@ -103,12 +103,12 @@ uint32_t HumanPlayer_UpdateLadder(double human)
     if (*(char *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0xd7b)) == '\0') {
       *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x2f8)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x2fc));
       *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x2fc)) = 0x25;
-      charPtr3 = *(CodePointer **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)floatValue1 + 0x2f0) + 0x94));
+      charPtr3 = *(CodePointer **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)floatValue1 + 0x2f0)) + 0x94));
     }
     else {
       *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x2f8)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x2fc));
       *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x2fc)) = 0x26;
-      charPtr3 = *(CodePointer **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)floatValue1 + 0x2f0) + 0x98));
+      charPtr3 = *(CodePointer **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)floatValue1 + 0x2f0)) + 0x98));
     }
   }
   *(CodePointer **)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x300)) = charPtr3;

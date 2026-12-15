@@ -133,7 +133,7 @@ uint32_t Direct3DRender_DrawSortedFaceGroup_Rigid(double * param)
                  *(float *)(param + 5) * *(float *)(intValue9 + 0x34) +
                  *(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x2c)) * *(float *)(intValue9 + 0x38);
     piStack_238 = (int32_t *)(uintptr_t)(int64_t)((*(float *)(param + 6) * *(float *)(intValue9 + 0x30) +
-                         *(float *)((int32_t)param + 0x34) * *(float *)(intValue9 + 0x34) +
+                         *(float *)igi_ptr((uintptr_t)((intptr_t)param + 0x34)) * *(float *)(intValue9 + 0x34) +
                          *(float *)(param + 7) * *(float *)(intValue9 + 0x38)));
     stackDouble_1f4 = (double)(*(float *)(param + 3) * *(float *)(intValue9 + 0x30) +
                           *(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x1c)) * *(float *)(intValue9 + 0x34) +

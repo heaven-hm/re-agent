@@ -150,8 +150,8 @@ uint32_t Coll_LeafPointInside(int16_t * leaf, double * base, double * param, uin
         floatValue7 = (float)(int32_t)*(char *)(uintptr_t)(int64_t)((entryOffset + (int32_t)floatValue10 + (int32_t)localVar_72c));
         intValue19 = ((int32_t)localVar_728 + 1 << ((uint8_t)localVar_71c & 0x1f)) + (int32_t)localVar_728 + 1 +
                  (int32_t)floatValue10 + 1;
-        floatValue9 = (float)(int32_t)*(char *)(intValue19 + -1 + (int32_t)localVar_72c);
-        intValue19 = (int32_t)*(char *)(intValue19 + (int32_t)localVar_72c);
+        floatValue9 = (float)(int32_t)*(char *)igi_ptr((uintptr_t)(intValue19 + -1 + (intptr_t)localVar_72c));
+        intValue19 = (int32_t)*(char *)igi_ptr((uintptr_t)(intValue19 + (intptr_t)localVar_72c));
         _local_728 = ((uint64_t)(((uint64_t)(stackFloat_724) << 32) | ((uint64_t)(intValue19) & 0xFFFFFFFFULL)));
         floatValue7 = ((float)(int32_t)*(char *)(uintptr_t)(int64_t)((entryOffset + (int32_t)floatValue10 + 1 + (int32_t)localVar_72c)) - floatValue7) * floatValue5 +
                 floatValue7;

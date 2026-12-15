@@ -39,7 +39,7 @@ uint32_t Wheel_Run(double weight)
   intValue2 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)weight + 0x130));
   type2 = Vehicle_GetType();
   charValue7 = TaskType_IsA
-                    (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)weight + 0x130) + 0x1c))) & 0xFFFFULL))),
+                    (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)weight + 0x130)) + 0x1c))) & 0xFFFFULL))),
                      type2);
   if (charValue7 != '\0') {
     if (*(char *)(uintptr_t)(int64_t)(((int32_t)weight + 0x150)) != '\0') {

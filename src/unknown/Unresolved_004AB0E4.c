@@ -135,17 +135,17 @@ int32_t * Unresolved_004AB0E4(uint32_t * param1)
     (ptrVal3 + intValue10 * 2)[1] = (int32_t)ptrVal13;
     *(int32_t **)(ptrVal13[1] + 8) = ptrVal13;
     if (ptrVal13[1] == ptrVal13[2]) {
-      charValue4 = *(char *)(intValue10 + 4 + (int32_t)ptrVal5);
+      charValue4 = *(char *)igi_ptr((uintptr_t)(intValue10 + 4 + (intptr_t)ptrVal5));
       byteValue7 = (uint8_t)intValue10;
       if (intValue10 < 0x20) {
-        *(char *)(intValue10 + 4 + (int32_t)ptrVal5) = charValue4 + '\x01';
+        *(char *)igi_ptr((uintptr_t)(intValue10 + 4 + (intptr_t)ptrVal5)) = charValue4 + '\x01';
         if (charValue4 == '\0') {
           *param1 = *param1 | 0x80000000U >> (byteValue7 & 0x1f);
         }
         ptrVal5[localVar_8 + 0x11] = ptrVal5[localVar_8 + 0x11] | 0x80000000U >> (byteValue7 & 0x1f);
       }
       else {
-        *(char *)(intValue10 + 4 + (int32_t)ptrVal5) = charValue4 + '\x01';
+        *(char *)igi_ptr((uintptr_t)(intValue10 + 4 + (intptr_t)ptrVal5)) = charValue4 + '\x01';
         if (charValue4 == '\0') {
           param1[1] = param1[1] | 0x80000000U >> (byteValue7 - 0x20 & 0x1f);
         }
@@ -155,12 +155,12 @@ int32_t * Unresolved_004AB0E4(uint32_t * param1)
   }
   if (intValue12 != 0) {
     *ptrVal13 = intValue12;
-    *(int32_t *)(intValue12 + -4 + (int32_t)ptrVal13) = intValue12;
+    *(int32_t *)igi_ptr((uintptr_t)(intValue12 + -4 + (intptr_t)ptrVal13)) = intValue12;
   }
 label_004ab3aa:
   ptrVal13 = (int32_t *)((int32_t)ptrVal13 + intValue12);
   *ptrVal13 = uintValue8 + 1;
-  *(uint32_t *)((int32_t)ptrVal13 + (uintValue8 - 4)) = uintValue8 + 1;
+  *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal13 + (uintValue8 - 4))) = uintValue8 + 1;
   intValue9 = *ptrVal3;
   *ptrVal3 = intValue9 + 1;
   if (((intValue9 == 0) && (param1 == globalData_00c321f0)) && (localVar_8 == globalData_00c321e8)) {

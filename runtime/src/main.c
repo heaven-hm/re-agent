@@ -200,6 +200,45 @@ uint32_t guest_call(Ctx *c, uint32_t fn, int nargs, const uint32_t *args)
     return ret;
 }
 
+/* guest_call for decompiled C callers: arguments that are host pointers (stack
+ * locals, malloc) cannot be truncated to 32 bits, so mirror the host region
+ * into guest stack space for the call and copy it back afterwards. */
+uint32_t guest_call_host(Ctx *c, uint32_t fn, int nargs, const uintptr_t *hargs)
+{
+    uint32_t args[16];
+    uintptr_t lo = (uintptr_t)-1, hi = 0, gbase = (uintptr_t)g_mem;
+    if (nargs > 16)
+        nargs = 16;
+    for (int i = 0; i < nargs; i++) {
+        uintptr_t v = hargs[i];
+        if (v >= 0x100000000ull && !(v >= gbase && v < gbase + 0x100000000ull)) {
+            if (v < lo) lo = v;
+            if (v > hi) hi = v;
+        }
+    }
+    uint32_t saved_esp = c->r[4], mirror = 0, size = 0;
+    if (hi) {
+        size = (uint32_t)(hi - lo) + 512u;
+        if (size > 0x10000u) size = 0x10000u;
+        mirror = (saved_esp - size - 16u) & ~15u;
+        memcpy(g_mem + mirror, (void *)lo, size);
+        c->r[4] = mirror;
+    }
+    for (int i = 0; i < nargs; i++) {
+        uintptr_t v = hargs[i];
+        if (hi && v >= lo && v <= hi)
+            args[i] = mirror + (uint32_t)(v - lo);
+        else
+            args[i] = (uint32_t)v;
+    }
+    uint32_t rv = guest_call(c, fn, nargs, args);
+    if (hi) {
+        memcpy((void *)lo, g_mem + mirror, size);
+        c->r[4] = saved_esp;
+    }
+    return rv;
+}
+
 /* ---- PE loader ---------------------------------------------------------- */
 
 static uint8_t *read_file(const char *path, size_t *size)
@@ -303,7 +342,10 @@ static void terrain_setting(void)
 
 int main(int argc, char **argv)
 {
-    const char *dir = getenv("IGI_DIR");
+    /* Game folder: argv[1], else $IGI_PATH, else legacy $IGI_DIR, else ".". */
+    const char *dir = getenv("IGI_PATH");
+    if (!dir || !*dir)
+        dir = getenv("IGI_DIR");
     if (argc > 1)
         dir = argv[1];
     if (!dir)

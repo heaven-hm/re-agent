@@ -31,8 +31,8 @@ uint32_t Human_ApplyLook(double human)
   if (*(char *)(uintptr_t)(int64_t)(((int32_t)human + 0x64c)) == '\0') {
     return 0;
   }
-  floatValue1 = *(float *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)human + 0x4ec) + 0x120));
-  floatValue2 = *(float *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)human + 0x4ec) + 300));
+  floatValue1 = *(float *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)human + 0x4ec)) + 0x120));
+  floatValue2 = *(float *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)human + 0x4ec)) + 300));
   if (floatValue1 != 0.0) {
     if (-0.95993114 <= floatValue1) {
       localVar_24 = floatValue1;

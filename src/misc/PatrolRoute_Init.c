@@ -24,7 +24,7 @@ uint32_t PatrolRoute_Init(uint32_t * result, uint32_t itemId, uint32_t start)
   *result = find;
   result[2] = 0;
   result[4] = 0;
-  *(uint8_t *)((int32_t)result + 0x15) = 1;
+  *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)result + 0x15)) = 1;
   *((uint8_t *)igi_ptr((uintptr_t)((result + 5)))) = 0;
   result[6] = 0xffffffff;
   find = PatrolRoute_Seek(result,start);

@@ -15,11 +15,21 @@
  */
 #include "script.h"
 
+extern uint32_t scratch_alloc(uint32_t size, uint32_t align);
+
 uint32_t SymbolTable_Lookup(uint32_t table, uint32_t * value, int32_t name)
 {
+  /* The entry out-parameter is written by retail code, so it must live in
+   * guest memory (a host stack address would be truncated to 32 bits). */
+  static uint32_t entrySlot;
+  uint32_t entry;
   char find;
 
-  find = SymbolTable_Find(table,&name,name);
+  if (entrySlot == 0) {
+    entrySlot = scratch_alloc(4, 4);
+  }
+  find = SymbolTable_Find(table,entrySlot,name);
+  entry = *((uint32_t *)igi_ptr((uintptr_t)entrySlot));
   if (find == '\0') {
     if (value != (uint32_t *)0x0) {
       *value = 0;
@@ -27,7 +37,7 @@ uint32_t SymbolTable_Lookup(uint32_t table, uint32_t * value, int32_t name)
     return 0;
   }
   if (value != (uint32_t *)0x0) {
-    *value = *((uint32_t *)igi_ptr((uintptr_t)((name + 0xc))));
+    *value = *((uint32_t *)igi_ptr((uintptr_t)((entry + 0xc))));
   }
-  return *((uint32_t *)igi_ptr((uintptr_t)((name + 8))));
+  return *((uint32_t *)igi_ptr((uintptr_t)((entry + 8))));
 }

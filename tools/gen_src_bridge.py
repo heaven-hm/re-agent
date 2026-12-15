@@ -510,6 +510,20 @@ def main() -> int:
             reject_reasons[reason] = reject_reasons.get(reason, 0) + 1
             catalog_files.append(p)
             continue
+        if re.search(r"\bstack[A-Z][A-Za-z0-9]*_[0-9a-f]+\b", body):
+            # Ghidra stack-frame pseudo-locals: the real frame layout (a struct
+            # passed to retail code) is lost, so the C cannot run natively.
+            reject_reasons["stack-frame-pseudo-locals"] = reject_reasons.get("stack-frame-pseudo-locals", 0) + 1
+            catalog_files.append(p)
+            continue
+        _lv = set(re.findall(r"\blocalVar_[0-9a-f]+\b", body))
+        _lv_arr = set(re.findall(r"\b(localVar_[0-9a-f]+)\s*\[", body))
+        if _lv_arr and (_lv - _lv_arr):
+            # A stack array next to scalar locals is usually one struct built on
+            # the retail stack; host locals are not laid out like that.
+            reject_reasons["stack-struct-locals"] = reject_reasons.get("stack-struct-locals", 0) + 1
+            catalog_files.append(p)
+            continue
         ok_bin, r_bin = us_func_is_cdecl_clean(funcs[addr], an)
         if not ok_bin:
             reject_reasons[r_bin] = reject_reasons.get(r_bin, 0) + 1
@@ -808,11 +822,11 @@ def main() -> int:
         # Note: verify_sources / natives.h uses permissive `Name()` declarations!
         if c_params:
             pdecl = ", ".join(f"uintptr_t a{i}" for i in range(len(c_params)))
-            arr_init = ", ".join(f"(uint32_t)a{i}" for i in range(len(c_params)))
+            arr_init = ", ".join(f"a{i}" for i in range(len(c_params)))
             lines.append(f"{ret_sig} {callee}({pdecl})")
             lines.append("{")
-            lines.append(f"    uint32_t args[{len(c_params)}] = {{ {arr_init} }};")
-            lines.append(f"    uint32_t rv = guest_call(rt_current_ctx(), 0x{c_addr:08X}u, {len(c_params)}, args);")
+            lines.append(f"    uintptr_t args[{len(c_params)}] = {{ {arr_init} }};")
+            lines.append(f"    uint32_t rv = guest_call_host(rt_current_ctx(), 0x{c_addr:08X}u, {len(c_params)}, args);")
         else:
             lines.append(f"{ret_sig} {callee}(void)")
             lines.append("{")

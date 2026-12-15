@@ -183,7 +183,7 @@ uint32_t SkyDome_Render(void)
   stackFloat_100 = (float)(floatValue1 * (long double)globalData_00bcabec);
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x2c))(globalData_005ca114,1,&stackFloat_114);
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x80))
-            (globalData_005ca114,4,*(uint32_t *)((int32_t)piStack_dc + 0x50),0,0x141,(int32_t)piStack_dc + 0x54,
+            (globalData_005ca114,4,*(uint32_t *)igi_ptr((uintptr_t)((intptr_t)piStack_dc + 0x50)),0,0x141,(int32_t)piStack_dc + 0x54,
              0x744,0);
   return 0;
 }

@@ -148,7 +148,7 @@ label_004ac495:
         Unresolved_004ABD42(uintValue3,hFile);
         intValue6 = (uintValue3 & 0x1f) * 8;
         igi_store_subpiece8((void *)&((__typeof__((const void *)&(param1))){(const void *)&(param1)}), 3, localVar_5 & 0x48);
-        *(uint8_t *)((&globalData_00c32440)[(int32_t)uintValue3 >> 5] + 4 + intValue6) = localVar_5 | 1;
+        *(uint8_t *)igi_ptr((uintptr_t)((&globalData_00c32440)[(intptr_t)uintValue3 >> 5] + 4 + intValue6)) = localVar_5 | 1;
         if ((((localVar_5 & 0x48) == 0) && ((localVar_5 & 0x80) != 0)) && ((param2 & 2) != 0)) {
           localVar_14 = Unresolved_004A6D7D(uintValue3,0xffffffff,2);
           if (localVar_14 == -1) {

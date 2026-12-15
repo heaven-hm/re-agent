@@ -23,7 +23,7 @@ uint32_t Unresolved_004ACC4D(uint32_t * param1, uint32_t * param2)
   int32_t intValue4;
   uint32_t localVar_8;
 
-  uintValue1 = *(uint16_t *)((int32_t)param2 + 6);
+  uintValue1 = *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 6));
   uintValue3 = (uintValue1 & 0x7ff0) >> 4;
   uintValue2 = *param2;
   localVar_8 = 0x80000000;

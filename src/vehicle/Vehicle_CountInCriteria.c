@@ -24,7 +24,7 @@ uint32_t Vehicle_CountInCriteria(uint32_t * message)
   if ((globalData_00a76c40 != (int32_t *)0x0) && (intValue2 = (*(uint32_t *)igi_ptr((uintptr_t)globalData_00a76c40)), 0 < intValue2)) {
     intValue3 = 8;
     do {
-      charValue1 = AreaActivate_Contains(*message,*(int32_t *)(intValue3 + (int32_t)globalData_00a76c40) + 0x20);
+      charValue1 = AreaActivate_Contains(*message,*(int32_t *)igi_ptr((uintptr_t)(intValue3 + (intptr_t)globalData_00a76c40)) + 0x20);
       if (charValue1 != '\0') {
         message[1] = message[1] + 1;
       }

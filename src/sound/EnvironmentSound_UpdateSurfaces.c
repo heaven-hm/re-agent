@@ -109,7 +109,7 @@ uint32_t EnvironmentSound_UpdateSurfaces(int32_t task)
                 }
                 localVar_45c = (double *)(uintptr_t)(int64_t)(((int32_t)localVar_45c + 1));
                 localVar_458 = localVar_458 + 3;
-                *(int32_t *)((int32_t)localVar_408 + intValue6) = *(int32_t *)((int32_t)localVar_408 + intValue6) + 1;
+                *(int32_t *)igi_ptr((uintptr_t)((intptr_t)localVar_408 + intValue6)) = *(int32_t *)igi_ptr((uintptr_t)((intptr_t)localVar_408 + intValue6)) + 1;
                 intValue6 = intValue6 + 4;
               }
               else {
@@ -122,7 +122,7 @@ uint32_t EnvironmentSound_UpdateSurfaces(int32_t task)
                 *doublePtr7 = *doublePtr7 * 0.5;
                 *doublePtr1 = *doublePtr1 * 0.5;
                 *doublePtr2 = *doublePtr2 * 0.5;
-                *(int32_t *)((int32_t)localVar_408 + intValue6) = *(int32_t *)((int32_t)localVar_408 + intValue6) + 1;
+                *(int32_t *)igi_ptr((uintptr_t)((intptr_t)localVar_408 + intValue6)) = *(int32_t *)igi_ptr((uintptr_t)((intptr_t)localVar_408 + intValue6)) + 1;
               }
             }
             ptrVal11 = ptrVal11 + 0x1c;

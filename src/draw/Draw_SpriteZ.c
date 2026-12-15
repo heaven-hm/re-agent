@@ -55,14 +55,14 @@ uint32_t Draw_SpriteZ(uint32_t * sheet, double coordX, double coordY, double res
   localVar_2c = group * 0.0078125;
   localVar_28 = valueB * 0.0078125;
   localVar_48 = (float)(int32_t)*(int16_t *)(uintPtr1 + 2) + coordX;
-  localVar_44 = (float)(int32_t)*(int16_t *)((int32_t)uintPtr1 + 10) + coordY;
+  localVar_44 = (float)(int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 10)) + coordY;
   localVar_24 = (float)(int32_t)*(int16_t *)(uintPtr1 + 3) + (float)(int32_t)*(int16_t *)(uintPtr1 + 2) + coordX;
   localVar_4c = &localVar_48;
   localVar_58 = unk4;
   localVar_5c = 0;
   localVar_54 = unk8;
   localVar_50 = 2;
-  localVar_20 = (float)(int32_t)*(int16_t *)((int32_t)uintPtr1 + 0xe) + (float)(int32_t)*(int16_t *)((int32_t)uintPtr1 + 10) +
+  localVar_20 = (float)(int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 0xe)) + (float)(int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 10)) +
              coordY;
   globalData_00a84a50 = *uintPtr1;
   globalData_00a84a58 = *sheet;

@@ -76,7 +76,7 @@ uint32_t WaterMesh_Subdivide(int32_t weight, double * num)
   do {
     uintValue7 = 0;
     do {
-      doublePtr1 = (double *)(uintptr_t)(int64_t)(((uintValue7 + ((int32_t)num + *(int32_t *)((int32_t)doublePtr4 + 0x1c) * 4 + localVar_34) * 4 + localVar_30
+      doublePtr1 = (double *)(uintptr_t)(int64_t)(((uintValue7 + ((int32_t)num + *(int32_t *)igi_ptr((uintptr_t)((intptr_t)doublePtr4 + 0x1c)) * 4 + localVar_34) * 4 + localVar_30
                 ) * 0x30 + 0xc40 + weight));
       *(double **)(uintptr_t)(int64_t)(((int32_t)doublePtr1 + 0x2c)) = doublePtr4;
       intValue2 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 0x1c));

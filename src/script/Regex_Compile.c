@@ -185,7 +185,7 @@ uint32_t Regex_Compile(int32_t * prog, int32_t * classes, uint32_t pattern)
             case '\0':
               goto switchTable_004afc77_caseD_0;
             default:
-              *(uint8_t *)((int32_t)localVar_b00 + (int32_t)localVar_a00[intValue3]) = 1;
+              *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)localVar_b00 + (intptr_t)localVar_a00[intValue3])) = 1;
               break;
             case 'N':
             case 'n':
@@ -203,7 +203,7 @@ uint32_t Regex_Compile(int32_t * prog, int32_t * classes, uint32_t pattern)
           else if (charValue2 == '/') {
             intValue3 = intValue9 + 1;
             intValue9 = intValue9 + 1;
-            *(uint8_t *)((int32_t)localVar_b00 + (int32_t)localVar_a00[intValue3]) = 1;
+            *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)localVar_b00 + (intptr_t)localVar_a00[intValue3])) = 1;
           }
           else if (localVar_a00[intValue9 + 1] == '-') {
             intValue3 = intValue9 + 2;
@@ -224,7 +224,7 @@ uint32_t Regex_Compile(int32_t * prog, int32_t * classes, uint32_t pattern)
             }
           }
           else {
-            *(uint8_t *)((int32_t)localVar_b00 + (int32_t)charValue2) = 1;
+            *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)localVar_b00 + (intptr_t)charValue2)) = 1;
           }
           intValue3 = intValue9 + 1;
           intValue9 = intValue9 + 1;
@@ -233,7 +233,7 @@ uint32_t Regex_Compile(int32_t * prog, int32_t * classes, uint32_t pattern)
         if (charValue1 == '~') {
           intValue3 = 0;
           do {
-            *(bool *)((int32_t)localVar_b00 + intValue3) = *(char *)((int32_t)localVar_b00 + intValue3) == '\0';
+            *(bool *)igi_ptr((uintptr_t)((intptr_t)localVar_b00 + intValue3)) = *(char *)igi_ptr((uintptr_t)((intptr_t)localVar_b00 + intValue3)) == '\0';
             intValue3 = intValue3 + 1;
           } while (intValue3 < 0x100);
         }

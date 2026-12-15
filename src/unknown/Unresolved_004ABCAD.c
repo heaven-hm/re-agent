@@ -39,7 +39,7 @@ int32_t Unresolved_004ABCAD(void)
         for (; uintPtr2 < uintPtr1 + 0x40; uintPtr2 = uintPtr2 + 2) {
           *(uint8_t *)(uintPtr2 + 1) = 0;
           *uintPtr2 = 0xffffffff;
-          *(uint8_t *)((int32_t)uintPtr2 + 5) = 10;
+          *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 5)) = 10;
           uintPtr1 = (uint32_t *)(&globalData_00c32440)[intValue6];
         }
         intValue4 = intValue6 << 5;

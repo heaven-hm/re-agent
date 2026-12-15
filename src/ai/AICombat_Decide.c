@@ -61,7 +61,7 @@ char AICombat_Decide(int32_t * aiState, int32_t cdDrive)
   if (gunAmmo == 0) {
     if ((((float)ptrVal2[0xf64] < (float)*(double *)(intValue3 + 8)) &&
         ((float)*(double *)(intValue3 + 8) < (float)ptrVal2[0xf65])) &&
-       (*(char *)((int32_t)ptrVal2 + 0x3dfd) != '\0')) {
+       (*(char *)igi_ptr((uintptr_t)((intptr_t)ptrVal2 + 0x3dfd)) != '\0')) {
       node = Game_GetRandom();
       floatValue7 = (long double)Random_Float(node);
       if (floatValue7 <= (long double)(float)ptrVal2[0xf62]) {
@@ -81,7 +81,7 @@ char AICombat_Decide(int32_t * aiState, int32_t cdDrive)
   }
   if (((float)ptrVal2[0xf64] < (float)*(double *)(intValue3 + 8)) &&
      (((float)*(double *)(intValue3 + 8) < (float)ptrVal2[0xf65] &&
-      (*(char *)((int32_t)ptrVal2 + 0x3dfd) != '\0')))) {
+      (*(char *)igi_ptr((uintptr_t)((intptr_t)ptrVal2 + 0x3dfd)) != '\0')))) {
     node = Game_GetRandom();
     floatValue7 = (long double)Random_Float(node);
     if (floatValue7 <= (long double)(float)ptrVal2[0xf63]) {

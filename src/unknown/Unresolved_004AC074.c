@@ -47,7 +47,7 @@ label_004ac093:
   uintValue4 = 0;
   uintPtr3 = (uint32_t *)0x546850;
   do {
-    intValue1 = *(int32_t *)((&globalData_00c32440)[(int32_t)uintValue4 >> 5] + (uintValue4 & 0x1f) * 8);
+    intValue1 = *(int32_t *)igi_ptr((uintptr_t)((&globalData_00c32440)[(intptr_t)uintValue4 >> 5] + (uintValue4 & 0x1f) * 8));
     if ((intValue1 == -1) || (intValue1 == 0)) {
       *uintPtr3 = 0xffffffff;
     }

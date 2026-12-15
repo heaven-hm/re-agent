@@ -25,11 +25,11 @@ uint32_t Afterburner_Run(double object)
   long double floatValue6;
 
   intValue3 = (int32_t)object;
-  if (*(float *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)object + 0x130) + 0x720)) <= 0.81) {
+  if (*(float *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)object + 0x130)) + 0x720)) <= 0.81) {
     floatValue2 = 0.0;
   }
   else {
-    floatValue2 = (*(float *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)object + 0x130) + 0x720)) - 0.81) * 2.2727273;
+    floatValue2 = (*(float *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)object + 0x130)) + 0x720)) - 0.81) * 2.2727273;
   }
   if (floatValue2 != *(float *)(uintptr_t)(int64_t)(((int32_t)object + 0x138))) {
     *(float *)(uintptr_t)(int64_t)(((int32_t)object + 0x138)) = floatValue2 * 0.01999998 + *(float *)(uintptr_t)(int64_t)(((int32_t)object + 0x138)) * 0.98;

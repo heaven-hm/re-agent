@@ -82,7 +82,7 @@ uint32_t AIStationaryGun_Run(int32_t group)
   if (ptrVal11 != (int32_t *)0x0) {
 label_0046f427:
     ptrVal4 = ptrVal11;
-    if ((*(char *)((int32_t)ptrVal9 + 0x29) == '\0') || (*(int32_t *)ptrVal9[2] == 0)) goto label_0046f436;
+    if ((*(char *)igi_ptr((uintptr_t)((intptr_t)ptrVal9 + 0x29)) == '\0') || (*(int32_t *)ptrVal9[2] == 0)) goto label_0046f436;
     stackUintPtr_7c = *(uint32_t **)ptrVal9[2];
     aiStack_90[4] = 0x46f44e;
     position = (double *)DynCubeObj_GetPosition();

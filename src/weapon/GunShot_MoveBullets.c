@@ -378,7 +378,7 @@ label_0047bddc:
               }
             }
           }
-          *(char *)((int32_t)uintPtr2 + 0x41) = localVar_705;
+          *(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 0x41)) = localVar_705;
           if ((**(int32_t **)(text + 0x6c) != 0) &&
              (*(int32_t *)(*(int32_t *)(**(int32_t **)(text + 0x6c) + 300) + 0x20) != 0)) {
             if ((*(int32_t *)(text + 0x98) < 1) ||

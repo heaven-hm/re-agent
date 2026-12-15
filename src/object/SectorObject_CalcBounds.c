@@ -46,10 +46,10 @@ uint32_t SectorObject_CalcBounds(double sectorObj, float * center, float * radiu
   int32_t localVar_4;
 
   if (((*(int32_t *)(uintptr_t)(int64_t)(((int32_t)sectorObj + 0x148)) == 0) ||
-      (ptrVal2 = *(int32_t **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)sectorObj + 0x148) + 8)), *ptrVal2 == 0)) ||
+      (ptrVal2 = *(int32_t **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)sectorObj + 0x148)) + 8)), *ptrVal2 == 0)) ||
      (ptrVal2 == (int32_t *)0x0)) {
     if (*(int32_t **)(uintptr_t)(int64_t)(((int32_t)sectorObj + 0x6c)) != (int32_t *)0x0) {
-      intValue3 = *(int32_t *)(uintptr_t)(int64_t)((*(int32_t *)(**(int32_t **)((int32_t)sectorObj + 0x6c) + 0xc) + 0xc));
+      intValue3 = *(int32_t *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)(**(int32_t **)((intptr_t)sectorObj + 0x6c) + 0xc)) + 0xc));
       *center = *(float *)(intValue3 + 0x50);
       center[1] = *(float *)(intValue3 + 0x54);
       center[2] = *(float *)(intValue3 + 0x58);
@@ -60,11 +60,11 @@ uint32_t SectorObject_CalcBounds(double sectorObj, float * center, float * radiu
   else {
     Pool_Init(&localVar_18,0x10,1000,0);
     if ((*(int32_t *)(uintptr_t)(int64_t)(((int32_t)sectorObj + 0x148)) != 0) &&
-       (ptrVal2 = *(int32_t **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)sectorObj + 0x148) + 8)), *ptrVal2 != 0)) {
+       (ptrVal2 = *(int32_t **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)sectorObj + 0x148)) + 8)), *ptrVal2 != 0)) {
       while (ptrVal2 != (int32_t *)0x0) {
         intValue3 = *(int32_t *)(*(int32_t *)(*(int32_t *)ptrVal2[0x1b] + 0xc) + 0xc);
         uintPtr13 = (uint32_t *)(localVar_14[localVar_10] * localVar_8 + localVar_18);
-        *(int32_t *)(localVar_4 + (int32_t)uintPtr13) = localVar_10;
+        *(int32_t *)igi_ptr((uintptr_t)(localVar_4 + (intptr_t)uintPtr13)) = localVar_10;
         localVar_10 = localVar_10 + 1;
         *uintPtr13 = *(uint32_t *)(intValue3 + 0x50);
         uintPtr13[1] = *(uint32_t *)(intValue3 + 0x54);

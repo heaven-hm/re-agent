@@ -47,7 +47,7 @@ uint32_t SCameraLens_Track(int32_t length)
   uintPtr6 = *(uint32_t **)(length + 0x1ac);
   for (uintPtr7 = (uint32_t *)**(uint32_t **)(length + 0x1ac); uintPtr7 != (uint32_t *)0x0;
       uintPtr7 = (uint32_t *)*uintPtr7) {
-    if (*(char *)((int32_t)uintPtr6 + 0x29) != '\0') {
+    if (*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr6 + 0x29)) != '\0') {
       stackCharPtr_50 = *(char **)uintPtr6[2];
       *(uint32_t *)(intValue3 + 0x164) = 1;
       break;
@@ -57,7 +57,7 @@ uint32_t SCameraLens_Track(int32_t length)
   uintPtr6 = *(uint32_t **)(length + 0x1a0);
   for (uintPtr7 = (uint32_t *)**(uint32_t **)(length + 0x1a0); uintPtr7 != (uint32_t *)0x0;
       uintPtr7 = (uint32_t *)*uintPtr7) {
-    if (*(char *)((int32_t)uintPtr6 + 0x29) != '\0') {
+    if (*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr6 + 0x29)) != '\0') {
       stackCharPtr_50 = *(char **)uintPtr6[2];
       *(uint32_t *)(intValue3 + 0x164) = 0;
       break;

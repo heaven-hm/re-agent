@@ -208,8 +208,8 @@ uint32_t DynCube_SendEventBox(int32_t task, uint32_t slot, uint32_t arg, double 
   localVar_4fc = localVar_4f4 + -1;
   do {
     uintPtr8 = *localVar_504;
-    if (*(char *)((int32_t)localVar_504 + 5) == '\0') {
-      if (*(char *)((int32_t)localVar_504 + 6) == '\0') {
+    if (*(char *)igi_ptr((uintptr_t)((intptr_t)localVar_504 + 5)) == '\0') {
+      if (*(char *)igi_ptr((uintptr_t)((intptr_t)localVar_504 + 6)) == '\0') {
         if (((uint16_t)uintPtr8[0xe] & localVar_4d4) != 0) {
           for (uintValue16 = uintPtr8[0xb]; uintValue16 != 0; uintValue16 = *(uint32_t *)(uintValue16 + 0x58)) {
             floatValue2 = *(float *)(uintValue16 + 0x44);
@@ -247,18 +247,18 @@ uint32_t DynCube_SendEventBox(int32_t task, uint32_t slot, uint32_t arg, double 
     else {
       byteValue7 = *(uint8_t *)(localVar_504 + 1);
       stackUintPtr_4f8 = (uint32_t *)uintPtr8[byteValue7 + 3];
-      byteValue11 = *(uint8_t *)((int32_t)localVar_504 + 5) ^ '\x01' << (byteValue7 & 0x1f);
-      *(uint8_t *)((int32_t)localVar_504 + 5) = byteValue11;
+      byteValue11 = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)localVar_504 + 5)) ^ '\x01' << (byteValue7 & 0x1f);
+      *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)localVar_504 + 5)) = byteValue11;
       if (byteValue11 != 0) {
         if ((byteValue11 & 0xf) == 0) {
           if ((byteValue11 & 0x30) == 0) {
-            byteValue11 = (*(uint8_t *)((int32_t)localVar_504 + 5) >> 6 & 1) + 6;
+            byteValue11 = (*(uint8_t *)igi_ptr((uintptr_t)((intptr_t)localVar_504 + 5)) >> 6 & 1) + 6;
             goto label_004c7c75;
           }
-          *(uint8_t *)(localVar_504 + 1) = (*(uint8_t *)((int32_t)localVar_504 + 5) >> 4 & 1) + 4;
+          *(uint8_t *)(localVar_504 + 1) = (*(uint8_t *)igi_ptr((uintptr_t)((intptr_t)localVar_504 + 5)) >> 4 & 1) + 4;
         }
         else if ((byteValue11 & 3) == 0) {
-          *(uint8_t *)(localVar_504 + 1) = (*(uint8_t *)((int32_t)localVar_504 + 5) >> 2 & 1) + 2;
+          *(uint8_t *)(localVar_504 + 1) = (*(uint8_t *)igi_ptr((uintptr_t)((intptr_t)localVar_504 + 5)) >> 2 & 1) + 2;
         }
         else {
           byteValue11 = byteValue11 & 1;
@@ -274,9 +274,9 @@ label_004c7c75:
       byteValue11 = (uint8_t)stackUintPtr_4f8[0xc];
       uintPtrPtr21 = localVar_504 + 5;
       *uintPtrPtr21 = stackUintPtr_4f8;
-      *(uint8_t *)((int32_t)localVar_504 + 0x19) = byteValue11;
-      if (*(char *)((int32_t)localVar_504 + 6) == '\0') {
-        *(uint8_t *)((int32_t)localVar_504 + 0x1a) = 0;
+      *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)localVar_504 + 0x19)) = byteValue11;
+      if (*(char *)igi_ptr((uintptr_t)((intptr_t)localVar_504 + 6)) == '\0') {
+        *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)localVar_504 + 0x1a)) = 0;
         if (byteValue11 != 0) {
           uintValue16 = (uint32_t)byteValue7;
           byteValue7 = (uint8_t)localVar_4f4;
@@ -376,7 +376,7 @@ label_004c804a:
               stackUintPtr_4f8 = stackUintPtr_4f8 + 1;
             } while ((int32_t)ptrVal22 < 0x548064);
           }
-          *(uint8_t *)((int32_t)localVar_504 + 0x19) = byteValue11;
+          *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)localVar_504 + 0x19)) = byteValue11;
           if (byteValue11 != 0) {
             if ((byteValue11 & 0xf) == 0) {
               if ((byteValue11 & 0x30) == 0) {
@@ -401,13 +401,13 @@ label_004c804a:
              (intValue17 <= (int32_t)((int32_t)uintPtr25 - localVar_510))) {
             if (((int32_t)((int32_t)localVar_504[9] + localVar_510) <= intValue14) &&
                (intValue19 <= (int32_t)((int32_t)localVar_504[9] - localVar_510))) {
-              *(uint8_t *)((int32_t)localVar_504 + 0x1a) = 1;
+              *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)localVar_504 + 0x1a)) = 1;
             }
           }
         }
       }
       else {
-        *(uint8_t *)((int32_t)localVar_504 + 0x1a) = 1;
+        *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)localVar_504 + 0x1a)) = 1;
         if (byteValue11 != 0) {
           if ((byteValue11 & 0xf) == 0) {
             if ((byteValue11 & 0x30) == 0) {

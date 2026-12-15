@@ -25,7 +25,7 @@ DWORD Unresolved_004A6D7D(uint32_t param1, LONG param2, DWORD param3)
 
   if (param1 < globalData_00c32540) {
     intValue4 = (param1 & 0x1f) * 8;
-    if ((*(uint8_t *)((&globalData_00c32440)[(int32_t)param1 >> 5] + 4 + intValue4) & 1) != 0) {
+    if ((*(uint8_t *)igi_ptr((uintptr_t)((&globalData_00c32440)[(intptr_t)param1 >> 5] + 4 + intValue4)) & 1) != 0) {
       hFile = (HANDLE)Unresolved_004ABE33(param1);
       if (hFile == (HANDLE)0xffffffff) {
         _globalData_00936064 = 9;

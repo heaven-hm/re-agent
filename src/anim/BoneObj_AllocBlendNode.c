@@ -20,7 +20,7 @@ uint32_t BoneObj_AllocBlendNode(void)
   uint32_t * uintPtr1;
 
   uintPtr1 = (uint32_t *)(*(int32_t *)(globalData_00a54664 + globalData_00a54668 * 4) * globalData_00a54670 + globalData_00a54660);
-  *(int32_t *)(globalData_00a54674 + (int32_t)uintPtr1) = globalData_00a54668;
+  *(int32_t *)igi_ptr((uintptr_t)(globalData_00a54674 + (intptr_t)uintPtr1)) = globalData_00a54668;
   globalData_00a54668 = globalData_00a54668 + 1;
   *uintPtr1 = 0;
   uintPtr1[7] = 0xffffffff;

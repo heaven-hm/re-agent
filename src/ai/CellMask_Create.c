@@ -40,7 +40,7 @@ int32_t CellMask_Create(uint32_t size, uint32_t tree, uint32_t unknownValue, dou
   alloc = (uint32_t *)Mem_Alloc(uintValue5 + 0xf,4);
   alloc[2] = size;
   ptrVal3 = (int32_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00b019e4 + globalData_00b019e8 * 4) * globalData_00b019f0 + globalData_00b019e0));
-  *(int32_t *)(globalData_00b019f4 + (int32_t)ptrVal3) = globalData_00b019e8;
+  *(int32_t *)igi_ptr((uintptr_t)(globalData_00b019f4 + (intptr_t)ptrVal3)) = globalData_00b019e8;
   globalData_00b019e8 = globalData_00b019e8 + 1;
   *alloc = ptrVal3;
   *ptrVal3 = (int32_t)alloc;

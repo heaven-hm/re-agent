@@ -21,7 +21,7 @@ uint32_t Unresolved_004A5DAA(void)
 
   uintValue1 = 0;
   if ((*(CodePointer **)((int32_t)ExceptionList + 4) == MathSys_Invoke7) &&
-     (*(int32_t *)((int32_t)ExceptionList + 8) == *(int32_t *)(*(int32_t *)((int32_t)ExceptionList + 0xc) + 0xc))) {
+     (*(int32_t *)igi_ptr((uintptr_t)((intptr_t)ExceptionList + 8)) == *(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)((intptr_t)ExceptionList + 0xc) + 0xc)))) {
     uintValue1 = 1;
   }
   return uintValue1;

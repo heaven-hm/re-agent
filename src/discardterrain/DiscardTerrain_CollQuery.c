@@ -29,7 +29,7 @@ uint32_t DiscardTerrain_CollQuery(int32_t deltaTime, int32_t * quat)
       if (((*(double *)(deltaTime + 0x108) < *doublePtr1 != *(double *)(deltaTime + 0x120) < *doublePtr1) &&
           (*(double *)(deltaTime + 0x110) < doublePtr1[1] != *(double *)(deltaTime + 0x128) < doublePtr1[1])) &&
          (*(double *)(deltaTime + 0x118) < doublePtr1[2] != *(double *)(deltaTime + 0x130) < doublePtr1[2])) {
-        *(uint8_t *)((int32_t)quat + intValue3 + 0xc) = 0;
+        *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)quat + intValue3 + 0xc)) = 0;
       }
       intValue3 = intValue3 + 1;
       intValue2 = intValue2 + 0x18;

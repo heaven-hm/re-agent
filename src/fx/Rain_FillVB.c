@@ -140,7 +140,7 @@ uint32_t Rain_FillVB(int32_t result)
         localVar_20[(int32_t)floatValue2] = (int32_t)floatPtr8;
         ptrVal7 = (int32_t *)(uintptr_t)(int64_t)((result + 0x6c + (int32_t)floatValue2 * 0x144));
         *(float *)(uintptr_t)(int64_t)((result + 0x70 +
-                  ((int32_t)floatValue2 * 0x51 + *(int32_t *)(result + 0x6c + (int32_t)floatValue2 * 0x144)) * 4)) =
+                  ((int32_t)floatValue2 * 0x51 + *(int32_t *)igi_ptr((uintptr_t)(result + 0x6c + (intptr_t)floatValue2 * 0x144))) * 4)) =
              floatPtr13[2];
         *ptrVal7 = *ptrVal7 + 1;
         intValue12 = intValue12 + 1;

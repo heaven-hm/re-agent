@@ -25,7 +25,7 @@ uint32_t Sprite_Init(uint32_t * text, uint32_t format, uint32_t coordX, uint32_t
   *text = palette;
   *(int16_t *)(text + 5) = (int16_t)nframes;
   text[3] = 0;
-  *(uint8_t *)((int32_t)text + 0x16) = format;
+  *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)text + 0x16)) = format;
   alloc = (uint32_t *)Mem_Alloc(uintValue2 * 4 + ntextures * 0x24,4);
   text[4] = ntextures;
   text[2] = alloc;

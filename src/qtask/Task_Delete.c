@@ -68,12 +68,12 @@ uint32_t Task_Delete(uint32_t * task)
     } while (entryOffset < intValue3);
   }
   Task_Unlink(task);
-  if (*(char *)((int32_t)task + 0x1e) == '\0') {
+  if (*(char *)igi_ptr((uintptr_t)((intptr_t)task + 0x1e)) == '\0') {
     Mem_Free(task);
   }
   else {
     entryOffset = (uint32_t)(uint16_t)task[7] * 0x30;
-    intValue3 = *(int32_t *)(*(int32_t *)(&globalData_00af5f00 + entryOffset) + (int32_t)task);
+    intValue3 = *(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)(&globalData_00af5f00 + entryOffset) + (intptr_t)task));
     *(int32_t *)(&globalData_00af5ef4 + entryOffset) = *(int32_t *)(&globalData_00af5ef4 + entryOffset) + -1;
     entryOffset = (uint32_t)(uint16_t)task[7] * 0x30;
     if (intValue3 != *(int32_t *)(&globalData_00af5ef4 + entryOffset)) {

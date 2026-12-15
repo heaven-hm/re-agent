@@ -29,7 +29,7 @@ uint32_t * TerrChunk_Get(int32_t coordX, int32_t coordY)
       if (globalData_00a7f880 != globalData_00a7f884) {
         uintPtr3 = (uint32_t *)
                  (*(int32_t *)(globalData_00a7f87c + globalData_00a7f880 * 4) * globalData_00a7f888 + globalData_00a7f878);
-        *(int32_t *)(globalData_00a7f88c + (int32_t)uintPtr3) = globalData_00a7f880;
+        *(int32_t *)igi_ptr((uintptr_t)(globalData_00a7f88c + (intptr_t)uintPtr3)) = globalData_00a7f880;
         globalData_00a7f880 = globalData_00a7f880 + 1;
         uintPtr3[0xbba] = 0;
         uintPtr3[0xbbb] = coordX;

@@ -99,10 +99,10 @@ uint32_t Direct3DRender_DrawSortedFaceGroup_Spline(double * param)
     piStack_dc = globalData_005ca114;
     stackUint_e0 = 0x49d235;
     (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))();
-    stackDouble_a4 = (double)(*(float *)(uintptr_t)(int64_t)((*(int32_t *)(*(int32_t *)(*(int32_t *)((int32_t)param + 0x1c) + 0xc) + 0xc) +
+    stackDouble_a4 = (double)(*(float *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)(*(int32_t *)((intptr_t)param + 0x1c) + 0xc) + 0xc)) +
                                    0x30)) + (float)*param);
     stackDoublePtr_f0 = &stackDouble_a4;
-    stackUint_ec = *(uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(*(int32_t *)(*(int32_t *)((int32_t)param + 0x1c) + 0xc) + 0xc) + 0x3c));
+    stackUint_ec = *(uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)(*(int32_t *)((intptr_t)param + 0x1c) + 0xc) + 0xc)) + 0x3c));
     piStack_f4 = (int32_t *)0x49d27b;
     Fog_SetRange();
   }
@@ -184,8 +184,8 @@ uint32_t Direct3DRender_DrawSortedFaceGroup_Spline(double * param)
   }
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x8c))
             (globalData_005ca114,0,
-             *(uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(*(int32_t *)(*(int32_t *)((int32_t)param + 0x1c) + 0x10) +
-                       (uint32_t)*(uint16_t *)(intValue2 + 0x10) * 4) + 0x20)));
+             *(uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)(*(int32_t *)((intptr_t)param + 0x1c) + 0x10) +
+                       (uint32_t)*(uint16_t *)(intValue2 + 0x10) * 4)) + 0x20)));
   (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x80))
             (globalData_005ca114,*uintPtr1,globalData_00bcad90,(uint32_t)*(uint16_t *)(intValue2 + 0x12) + intValue3,
              *(uint16_t *)(intValue2 + 0x14),intValue2 + 0x1c,*(uint16_t *)(intValue2 + 0xc),0);

@@ -63,7 +63,7 @@ uint32_t SectorObject_GetBounds(int32_t * sectorObj, float * center, float * rad
       if (ptrVal2 == (int32_t *)0x0) break;
       intValue3 = *(int32_t *)(*(int32_t *)(*(int32_t *)ptrVal2[0x1b] + 0xc) + 0xc);
       uintPtr13 = (uint32_t *)(localVar_14[localVar_10] * localVar_8 + localVar_18);
-      *(int32_t *)(localVar_4 + (int32_t)uintPtr13) = localVar_10;
+      *(int32_t *)igi_ptr((uintptr_t)(localVar_4 + (intptr_t)uintPtr13)) = localVar_10;
       localVar_10 = localVar_10 + 1;
       *uintPtr13 = *(uint32_t *)(intValue3 + 0x50);
       uintPtr13[1] = *(uint32_t *)(intValue3 + 0x54);

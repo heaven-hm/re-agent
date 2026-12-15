@@ -42,7 +42,7 @@ uint32_t Crt_SetJmp3(uint32_t * param1, int32_t param2, void * param3, uint32_t 
     param1[7] = 0xffffffff;
   }
   else if ((param2 == 0) || (param1[9] = param3, ptrVal1 = param3, param2 == 1)) {
-    param1[7] = *(uint32_t *)((int32_t)ptrVal1 + 0xc);
+    param1[7] = *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal1 + 0xc));
   }
   else {
     param1[7] = param4;

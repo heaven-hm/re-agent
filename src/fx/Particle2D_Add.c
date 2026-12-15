@@ -47,13 +47,13 @@ uint32_t Particle2D_Add(int32_t task, uint32_t * position, uint32_t * velocity, 
       uintValue3 = (uintValue3 - 1 | 0xfffffff0) + 1;
     }
     globalData_00a7a4dc = ((uint32_t)(((uint64_t)(igi_subpiece16((const void *)&(globalData_00a7a4dc), 2)) << 16) | ((uint64_t)((int16_t)uintValue3) & 0xFFFFULL)));
-    *(uint16_t *)((int32_t)uintPtr1 + 0x26) = delay;
+    *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 0x26)) = delay;
     uintPtr1[0xc] = level;
     uintPtr1[0xe] = angle;
     uintPtr1[0xf] = scale;
     uintPtr1[0xb] = spin;
     *(uint16_t *)(uintPtr1 + 10) = 0;
-    *(uint16_t *)((int32_t)uintPtr1 + 0x2a) = 0;
+    *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 0x2a)) = 0;
     if (frames != 0) {
       uintPtr1[0xd] = 1.0 / (float)frames;
       *(int32_t *)(task + 0xf0) = *(int32_t *)(task + 0xf0) + 1;

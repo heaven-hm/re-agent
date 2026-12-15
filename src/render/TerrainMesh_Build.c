@@ -457,7 +457,7 @@ label_00510a9d:
               uintValue52 = (int32_t)uintPtr30 - (int32_t)uintPtr28;
               uintPtr59 = (uint32_t *)
                         (*(int32_t *)(globalData_00b12c44 + globalData_00b12c48 * 4) * globalData_00b12c50 + globalData_00b12c40);
-              *(int32_t *)((int32_t)uintPtr59 + globalData_00b12c54) = globalData_00b12c48;
+              *(int32_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr59 + globalData_00b12c54)) = globalData_00b12c48;
               globalData_00b12c48 = globalData_00b12c48 + 1;
               *(uint32_t **)(intValue35 + 0x18) = uintPtr59;
               uintPtr55 = uintPtr28;
@@ -481,7 +481,7 @@ label_00510bba:
               uintValue52 = (int32_t)uintPtr30 - (int32_t)uintPtr28;
               uintPtr59 = (uint32_t *)
                         (*(int32_t *)(globalData_00b16cc4 + globalData_00b16cc8 * 4) * globalData_00b16cd0 + globalData_00b16cc0);
-              *(int32_t *)((int32_t)uintPtr59 + globalData_00b16cd4) = globalData_00b16cc8;
+              *(int32_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr59 + globalData_00b16cd4)) = globalData_00b16cc8;
               globalData_00b16cc8 = globalData_00b16cc8 + 1;
               *(uint32_t **)(intValue35 + 0x18) = uintPtr59;
               uintPtr55 = uintPtr28;
@@ -502,7 +502,7 @@ label_00510bba:
             }
             if (intValue39 == 0) {
               globalData_00b12b68 = globalData_00b12b68 + -1;
-              entryOffset = *(int32_t *)(globalData_00b12b74 + (int32_t)uintPtr28);
+              entryOffset = *(int32_t *)igi_ptr((uintptr_t)(globalData_00b12b74 + (intptr_t)uintPtr28));
               if (entryOffset != globalData_00b12b68) {
                 intValue45 = *(int32_t *)(globalData_00b12b64 + globalData_00b12b68 * 4) * globalData_00b12b70 + globalData_00b12b60;
                 uintValue6 = *(uint32_t *)(globalData_00b12b64 + entryOffset * 4);
@@ -517,7 +517,7 @@ label_00510ce2:
             }
             else if (intValue39 == 1) {
               globalData_00b12c48 = globalData_00b12c48 + -1;
-              entryOffset = *(int32_t *)(globalData_00b12c54 + (int32_t)uintPtr28);
+              entryOffset = *(int32_t *)igi_ptr((uintptr_t)(globalData_00b12c54 + (intptr_t)uintPtr28));
               if (entryOffset != globalData_00b12c48) {
                 intValue45 = *(int32_t *)(globalData_00b12c44 + globalData_00b12c48 * 4) * globalData_00b12c50 + globalData_00b12c40;
                 intValue39 = *(int32_t *)(intValue45 + globalData_00b12c54);
@@ -531,7 +531,7 @@ label_00510ce2:
             }
             else if (intValue39 == 2) {
               globalData_00b16cc8 = globalData_00b16cc8 + -1;
-              entryOffset = *(int32_t *)(globalData_00b16cd4 + (int32_t)uintPtr28);
+              entryOffset = *(int32_t *)igi_ptr((uintptr_t)(globalData_00b16cd4 + (intptr_t)uintPtr28));
               if (entryOffset != globalData_00b16cc8) {
                 intValue45 = *(int32_t *)(globalData_00b16cc4 + globalData_00b16cc8 * 4) * globalData_00b16cd0 + globalData_00b16cc0;
                 uintValue6 = *(uint32_t *)(globalData_00b16cc4 + entryOffset * 4);

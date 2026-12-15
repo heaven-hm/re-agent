@@ -69,7 +69,7 @@ uint32_t BinocularOverlay_DrawCompass(int32_t overlap)
     mode = 0;
     if ((uintValue6 & 0xf) == 0) {
       floatValue1 = 12.0;
-      mode = *(int32_t *)(overlap + 0x24 + ((int32_t)uintValue6 >> 4) * 4);
+      mode = *(int32_t *)igi_ptr((uintptr_t)(overlap + 0x24 + ((intptr_t)uintValue6 >> 4) * 4));
     }
     else if ((uintValue6 & 7) == 0) {
       floatValue1 = 8.0;

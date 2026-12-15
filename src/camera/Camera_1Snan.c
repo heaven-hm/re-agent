@@ -73,7 +73,7 @@ uint32_t Camera_1Snan(int32_t param1, uint32_t param2, uint32_t param3, int32_t 
 label_004ae141:
     *shortPtr2 = 0;
     *(uint8_t *)(shortPtr2 + 1) = 0x20;
-    *(uint8_t *)((int32_t)shortPtr2 + 3) = 1;
+    *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)shortPtr2 + 3)) = 1;
     *(uint8_t *)(shortPtr2 + 2) = 0x30;
   }
   else {
@@ -93,13 +93,13 @@ label_004ae1bf:
           charPtr10 = "1#IND";
         }
         Crt_StringCopy(param6 + 2,charPtr10);
-        *(uint8_t *)((int32_t)shortPtr2 + 3) = 5;
+        *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)shortPtr2 + 3)) = 5;
       }
       else {
         charPtr10 = "1#SNAN";
 label_004ae1c4:
         Crt_StringCopy(param6 + 2,charPtr10);
-        *(uint8_t *)((int32_t)shortPtr2 + 3) = 6;
+        *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)shortPtr2 + 3)) = 6;
       }
       localVar_8 = 0;
       goto label_004ae330;
@@ -165,7 +165,7 @@ label_004ae1c4:
     }
     shortPtr6 = shortPtr5 + -1;
     shortPtr1 = shortPtr2 + 2;
-    if ('4' < *(char *)((int32_t)shortPtr5 + -1)) {
+    if ('4' < *(char *)igi_ptr((uintptr_t)((intptr_t)shortPtr5 + -1))) {
       for (; shortPtr1 <= shortPtr6; shortPtr6 = (int16_t *)((int32_t)shortPtr6 + -1)) {
         if ((char)*shortPtr6 != '9') {
           if (shortPtr1 <= shortPtr6) goto label_004ae31c;
@@ -179,8 +179,8 @@ label_004ae31c:
       *(char *)shortPtr6 = (char)*shortPtr6 + '\x01';
 label_004ae31e:
       charValue3 = ((char)shortPtr6 - (char)shortPtr2) + -3;
-      *(char *)((int32_t)shortPtr2 + 3) = charValue3;
-      *(uint8_t *)(charValue3 + 4 + (int32_t)shortPtr2) = 0;
+      *(char *)igi_ptr((uintptr_t)((intptr_t)shortPtr2 + 3)) = charValue3;
+      *(uint8_t *)igi_ptr((uintptr_t)(charValue3 + 4 + (intptr_t)shortPtr2)) = 0;
       goto label_004ae330;
     }
     for (; shortPtr1 <= shortPtr6; shortPtr6 = (int16_t *)((int32_t)shortPtr6 + -1)) {
@@ -191,10 +191,10 @@ label_004ae31e:
     }
     *shortPtr2 = 0;
     *(uint8_t *)(shortPtr2 + 1) = 0x20;
-    *(uint8_t *)((int32_t)shortPtr2 + 3) = 1;
+    *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)shortPtr2 + 3)) = 1;
     *(char *)shortPtr1 = '0';
   }
-  *(uint8_t *)((int32_t)shortPtr2 + 5) = 0;
+  *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)shortPtr2 + 5)) = 0;
   localVar_8 = 1;
 label_004ae330:
   return localVar_8;

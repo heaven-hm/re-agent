@@ -18,7 +18,7 @@
 uint32_t DynCubeNode_Init(uint32_t weight, uint32_t * result, uint32_t unk04, uint32_t unk00, uint32_t index)
 {
   *(uint16_t *)(result + 0xe) = 0x8000;
-  *(uint16_t *)((int32_t)result + 0x3a) = 0x8000;
+  *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)result + 0x3a)) = 0x8000;
   *(uint8_t *)(result + 0xc) = 0;
   result[1] = unk04;
   *result = unk00;

@@ -184,7 +184,7 @@ uint32_t WeaponGun_InvokeFindType(int32_t param1, int32_t * param2)
   }
   intValue12 = Task_New(param1,((uint32_t)(((uint64_t)(uintValue15) << 16) | ((uint64_t)(globalData_005c1138) & 0xFFFFULL))),0);
   ptrVal8 = (int32_t *)(globalData_005c110c[globalData_005c1110] * globalData_005c1118 + globalData_005c1108);
-  *(int32_t *)(globalData_005c111c + (int32_t)ptrVal8) = globalData_005c1110;
+  *(int32_t *)igi_ptr((uintptr_t)(globalData_005c111c + (intptr_t)ptrVal8)) = globalData_005c1110;
   globalData_005c1110 = globalData_005c1110 + 1;
   *(int32_t **)(intValue12 + 0xe134) = ptrVal8;
   *ptrVal8 = intValue12;

@@ -215,7 +215,7 @@ label_00433c73:
     localVar_68 = (float)((int32_t)param + 0x20);
     localVar_64 = (float)((int32_t)param + 0x70);
     localVar_60 = param;
-    uintPtr15 = *(uint32_t **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)param + 0xe8) + 8));
+    uintPtr15 = *(uint32_t **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)param + 0xe8)) + 8));
     if (*uintPtr15 != 0) {
       while (uintPtr15 != (uint32_t *)0x0) {
         ptrVal9 = (int32_t *)*uintPtr15;
@@ -239,9 +239,9 @@ label_00433c73:
     }
   }
   if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x828)) != 0) {
-    *(uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)param + 0x828) + 4)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x720));
+    *(uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)param + 0x828)) + 4)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x720));
     localVar_68 = (float)(uint32_t)(0.01 < *(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x720)));
-    *(float *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)param + 0x828) + 8)) = (float)(int32_t)localVar_68;
+    *(float *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)param + 0x828)) + 8)) = (float)(int32_t)localVar_68;
   }
   localVar_68 = (float)((int32_t)param + 0x20);
   localVar_64 = (float)((int32_t)param + 0x70);

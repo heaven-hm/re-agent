@@ -29,7 +29,7 @@ int32_t Unresolved_004AD912(uint32_t param1, int32_t param2)
   Unresolved_004A54A0();
   intValue3 = 0;
   if ((param1 < globalData_00c32540) &&
-     ((*(uint8_t *)((&globalData_00c32440)[(int32_t)param1 >> 5] + 4 + (param1 & 0x1f) * 8) & 1) != 0)) {
+     ((*(uint8_t *)igi_ptr((uintptr_t)((&globalData_00c32440)[(intptr_t)param1 >> 5] + 4 + (param1 & 0x1f) * 8)) & 1) != 0)) {
     intValue1 = Unresolved_004A6D7D();
     if ((intValue1 != -1) && (intValue1 = Unresolved_004A6D7D(), intValue1 != -1)) {
       param2 = param2 - intValue1;
