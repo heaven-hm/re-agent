@@ -20,7 +20,6 @@ long double Unresolved_004A9AED(void)
   char inputRegister;
   int32_t unaffectedRegister;
   long double floatValue1;
-  unkbyte10 inputRegister;
 
   if (inputRegister == '\0') {
     floatValue1 = (long double)log2(inputRegister);

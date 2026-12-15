@@ -19,10 +19,6 @@ void EditVariable_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_e0 [32];
   uint8_t localValue_c0 [24];
   uint8_t localValue_a8 [80];

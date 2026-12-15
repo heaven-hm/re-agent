@@ -19,8 +19,6 @@ void ComputerObjective_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_538 [32];
   uint8_t localValue_518 [80];
   uint8_t localValue_4c8 [32];

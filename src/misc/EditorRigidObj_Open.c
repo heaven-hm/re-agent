@@ -19,11 +19,6 @@ void EditorRigidObj_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
   unsignedValue1 = TaskType_New(string_EditorRigidObj_0054e638,0x20,unsignedValue1);

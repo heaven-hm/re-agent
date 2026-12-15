@@ -22,7 +22,6 @@ int32_t DiscardTerrain_New(uint32_t parameter1,uint32_t *parameter2,uint32_t par
   int32_t integerValue2;
   uint32_t unsignedValue3;
   int32_t integerValue4;
-  uint16_t extraOutputRegister;
   uint32_t *unsignedPointer5;
 
   characterValue1 = Mem_GetMode();

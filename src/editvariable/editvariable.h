@@ -2,7 +2,7 @@
  * Project I.G.I. (2000) - editvariable module declarations.
  *
  * Generated from the retail executable; see src/natives.h for the
- * complete declaration list and symbols/names.tsv for addresses.
+ * complete declaration list and symbols/symbols.tsv for addresses.
  */
 #ifndef IGI_EDITVARIABLE_EDITVARIABLE_H
 #define IGI_EDITVARIABLE_EDITVARIABLE_H

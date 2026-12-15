@@ -20,12 +20,6 @@ void DeathZone_Open(void)
   uint8_t unsignedValue1;
   uint32_t unsignedValue2;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue2 = MagicObj_GetType(0,0);
   unsignedValue2 = TaskType_New(string_DeathZone_0053f514,0x138,unsignedValue2);

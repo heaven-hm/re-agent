@@ -19,10 +19,6 @@ void HeliWheel_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = MagicObj_GetType(0,0);
   unsignedValue1 = TaskType_New(string_HeliWheel_0053bb0c,0x140,unsignedValue1);

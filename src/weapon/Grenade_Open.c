@@ -20,12 +20,6 @@ void Grenade_Open(void)
   uint16_t unsignedValue1;
   uint32_t unsignedValue2;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue2 = PhysicsObj_GetType(0,0);
   unsignedValue1 = TaskType_New(string_Grenade_005406c4,0x738,unsignedValue2);

@@ -18,7 +18,6 @@
 void LightObj_Shutdown(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   Pool_Free(&globalData_00afa800);
   Pool_Free(&globalData_00afa820);

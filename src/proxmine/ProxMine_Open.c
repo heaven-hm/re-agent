@@ -19,10 +19,6 @@ void ProxMine_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = Gun_GetType(0,0);
   unsignedValue1 = TaskType_New(string_ProximityMine_00540554,0x1b0,unsignedValue1);

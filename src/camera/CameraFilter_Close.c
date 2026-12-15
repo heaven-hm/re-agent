@@ -18,9 +18,6 @@
 void CameraFilter_Close(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   Primitive_Unregister(globalData_00935c08);
   Primitive_Unregister(globalData_00935c0c);

@@ -19,9 +19,6 @@ void MenuLoader_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_124 [32];
   uint8_t localValue_104 [256];
   uint8_t localValue_4;

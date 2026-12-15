@@ -18,12 +18,6 @@
 void LightObj_Init(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   globalData_0054f800 = TaskType_New(string_PointlightDynCubeObj_0054f818,0x80,globalData_0054875c,0,0);
   globalData_0054f802 = TaskType_New(string_SpotlightDynCubeObj_0054f804,0x90,

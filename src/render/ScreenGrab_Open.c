@@ -19,9 +19,6 @@ void ScreenGrab_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_28 [32];
   uint8_t localValue_8 [4];
   uint8_t localValue_4 [4];

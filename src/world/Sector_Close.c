@@ -18,8 +18,6 @@
 void Sector_Close(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   Pool_Free(&globalData_00a5e318);
   Pool_Free(&globalData_00a5e338);

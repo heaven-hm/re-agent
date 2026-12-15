@@ -22,9 +22,7 @@ void Mesh_SkinBones(float *parameter1)
   int32_t integerValue3;
   int32_t integerValue4;
   uint32_t unaffectedRegister;
-  int32_t unaffectedRegister;
   float floatValue5;
-  int32_t unaffectedRegister;
   uint32_t *unsignedPointer6;
   uint32_t *unsignedPointer7;
   long double floatValue8;

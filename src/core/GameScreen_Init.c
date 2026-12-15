@@ -19,8 +19,6 @@ void GameScreen_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
   unsignedValue1 = TaskType_New(string_GameScreen_00540a80,0x28,unsignedValue1);

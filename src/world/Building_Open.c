@@ -19,10 +19,6 @@ void Building_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_1f0 [416];
   uint8_t localValue_50 [40];
   uint8_t localValue_28 [16];

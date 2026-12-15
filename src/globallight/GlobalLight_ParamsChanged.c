@@ -21,7 +21,6 @@ void GlobalLight_ParamsChanged(int32_t parameter1)
   uint32_t unsignedValue2;
   uint32_t inputRegister;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint16_t unsignedValue3;
 
   unsignedValue3 = (uint16_t)((uint32_t)inputRegister >> 0x10);

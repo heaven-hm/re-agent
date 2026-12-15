@@ -18,7 +18,6 @@
 void HumanAIConfig_Shutdown(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   QTaskList_Free(globalData_005690b0);
   QTaskList_Free(globalData_005690c8);

@@ -19,9 +19,6 @@ void Gear_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = MagicObj_GetType(0,0);
   unsignedValue1 = TaskType_New(&globalData_0053bfa4,0x140,unsignedValue1);

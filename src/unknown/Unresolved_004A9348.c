@@ -18,7 +18,6 @@
 uint32_t Unresolved_004A9348(void)
 {
   uint32_t inputRegister;
-  uint16_t inputRegister;
 
   if ((inputRegister & 0x3800) == 0) {
     Unresolved_004A9256();

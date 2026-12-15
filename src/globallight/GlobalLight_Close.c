@@ -18,7 +18,6 @@
 void GlobalLight_Close(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   QTaskList_Free(globalData_00a83f44);
   QTaskList_Free(globalData_00a84088);

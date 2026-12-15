@@ -19,9 +19,6 @@ void GunShot_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
   globalData_005be3ce = TaskType_New(string_GunShot_00540890,0xc38,unsignedValue1);

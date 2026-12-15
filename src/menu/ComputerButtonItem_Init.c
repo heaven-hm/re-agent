@@ -19,8 +19,6 @@ void ComputerButtonItem_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = MenuItem_GetType(0,0);
   unsignedValue1 = TaskType_New(string_ComputerButtonItem_0053fd70,0x94,unsignedValue1);

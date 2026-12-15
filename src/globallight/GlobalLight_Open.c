@@ -19,12 +19,6 @@ void GlobalLight_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   int32_t integerValue2;
   int32_t integerValue3;
   uint32_t localValue_1d8;

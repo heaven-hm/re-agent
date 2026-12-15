@@ -19,11 +19,6 @@ void MenuScreen_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_1a4 [84];
   uint8_t localValue_150 [72];
   uint8_t localValue_108 [4];

@@ -19,10 +19,6 @@ void AIStationaryGun_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = MagicObj_GetType(0,0);
   unsignedValue1 = TaskType_New(string_AIStationaryGun_0053fee0,0x1e8,unsignedValue1);

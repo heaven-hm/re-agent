@@ -22,12 +22,14 @@ python3 tools/verify_sources.py
 Expected result:
 
 ```
-files            5722
-named            5406
-unresolved        326
+files            5724
+symbols          5734
+named            5407
+unresolved        327
 modules           102
 addresses unique  ok
 names unique      ok
+calls resolved    ok
 headers present   ok
 ```
 
@@ -38,7 +40,7 @@ The check verifies that:
 - every module directory has a `<module>.h`,
 - every declared function has exactly one source file,
 - no address or name is used twice,
-- `symbols/names.tsv` and `symbols/symbols.tsv` agree.
+- every call to a recovered function resolves to a declaration in `src/natives.h`.
 
 ## 3. Re-derive the symbol table
 
@@ -46,7 +48,7 @@ The check verifies that:
 python3 tools/build_symbols.py \
     --catalog  IGINatives_VERIFIED.json \
     --natives  natives \
-    --reference names.tsv \
+    --reference reference_names.tsv \
     --verify   name_verification.json \
     --registrar registrar.json \
     --out      symbols
@@ -55,11 +57,10 @@ python3 tools/build_symbols.py \
 Expected summary:
 
 ```
-total     5732
-named     5406
-unresolved 326
+total     5734
+named     5407
+unresolved 327
 verified  4804
-modules    102
 ```
 
 ## 4. Re-run the decompiler
@@ -94,11 +95,11 @@ named after functions, so a regeneration only changes a file whose function chan
 
 | Metric | Expected |
 | --- | ---: |
-| Source files | 5,722 |
+| Source files | 5,724 |
 | Modules | 102 |
-| Lines of C | 305,332 |
-| Named functions | 5,406 |
-| Unresolved functions | 326 |
+| Lines of C | 304,297 |
+| Named functions | 5,407 |
+| Unresolved functions | 327 |
 | Verified names | 4,804 |
 
 A mismatch means either the binary, the catalog, or the name reference is not the one this

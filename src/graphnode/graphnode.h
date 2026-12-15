@@ -2,7 +2,7 @@
  * Project I.G.I. (2000) - graphnode module declarations.
  *
  * Generated from the retail executable; see src/natives.h for the
- * complete declaration list and symbols/names.tsv for addresses.
+ * complete declaration list and symbols/symbols.tsv for addresses.
  */
 #ifndef IGI_GRAPHNODE_GRAPHNODE_H
 #define IGI_GRAPHNODE_GRAPHNODE_H

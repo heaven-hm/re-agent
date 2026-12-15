@@ -18,17 +18,7 @@
 void RigidDynCubeObj_Open(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   globalData_00547f42 = TaskType_New(string_RigidDynCubeObj_00547f6c,0xf0,globalData_0054875c,0,0);
   igi_subpiece8((const void *)&(globalData_00547f3c), 0) = QTask_UnableToAllocateEven(0);

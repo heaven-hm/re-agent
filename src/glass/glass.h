@@ -2,7 +2,7 @@
  * Project I.G.I. (2000) - glass module declarations.
  *
  * Generated from the retail executable; see src/natives.h for the
- * complete declaration list and symbols/names.tsv for addresses.
+ * complete declaration list and symbols/symbols.tsv for addresses.
  */
 #ifndef IGI_GLASS_GLASS_H
 #define IGI_GLASS_GLASS_H

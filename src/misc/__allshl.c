@@ -18,8 +18,6 @@
 int64_t __allshl(void)
 {
   uint32_t inputRegister;
-  uint8_t inputRegister;
-  int32_t inputRegister;
 
   if (0x3f < inputRegister) {
     return 0;

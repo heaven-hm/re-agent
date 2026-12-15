@@ -23,7 +23,6 @@ int32_t GenericPhysicsObj_New (uint32_t parameter1,uint32_t *parameter2,uint32_t
   int32_t integerValue3;
   uint32_t unsignedValue4;
   uint32_t unsignedValue5;
-  uint16_t extraOutputRegister;
   char *codePointer6;
   uint32_t *unsignedPointer7;
   char *codePointer8;

@@ -19,7 +19,6 @@ void DebugText_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   globalData_00a5ebcc = 1;
   globalData_00a5ebd0 = TextWin_New(0,0x50,0x3c);

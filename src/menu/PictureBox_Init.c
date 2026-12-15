@@ -19,9 +19,6 @@ void PictureBox_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_9fc [40];
   uint8_t localValue_9d4 [4];
   uint8_t localValue_9d0 [2352];

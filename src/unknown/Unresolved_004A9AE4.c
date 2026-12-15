@@ -20,7 +20,6 @@ unkbyte10 Unresolved_004A9AE4(void)
   char inputRegister;
   int32_t unaffectedRegister;
   unkbyte10 Var1;
-  unkbyte10 inputRegister;
 
   if (inputRegister == '\0') {
     return inputRegister;

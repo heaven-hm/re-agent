@@ -18,7 +18,6 @@
 unkbyte10 Unresolved_004A9A25(void)
 {
   unkbyte10 inputRegister;
-  unkbyte10 inputRegister;
   unkbyte10 Var1;
 
   Var1 = fpatan(inputRegister,inputRegister);

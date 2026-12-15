@@ -19,7 +19,6 @@ long double Unresolved_004A8C37(void)
 {
   long double floatValue1;
   int32_t unaffectedRegister;
-  unkbyte10 inputRegister;
   long double floatValue2;
   long double inputRegister;
 

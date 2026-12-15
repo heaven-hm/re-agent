@@ -18,7 +18,6 @@
 void Gun_Close(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   QTaskList_Free(globalData_005be3c0);
   TaskEvent_Free(globalData_005407bc);

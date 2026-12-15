@@ -19,11 +19,6 @@ void ListBox_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_d38 [84];
   uint8_t localValue_ce4 [64];
   uint8_t localValue_ca4 [2904];

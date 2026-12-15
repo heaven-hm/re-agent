@@ -19,6 +19,62 @@ from pathlib import Path
 ADDRESS = re.compile(r"decompiled function ([0-9A-F]{8})")
 NAME = re.compile(r"^\s\*\sName\s+:\s(\S+)$", re.M)
 MODULE = re.compile(r"^\s\*\sModule\s+:\s(\S+)$", re.M)
+CALL = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
+KEYWORDS = {
+    "if", "for", "while", "switch", "return", "sizeof", "do", "else",
+    "case", "break", "continue", "goto", "default", "defined",
+}
+
+# Calls that leave the reconstructed image on purpose: the Windows DLLs the
+# executable imports, the CRT entry points, the x87 pseudo-intrinsics Ghidra
+# prints, and the compiler builtins. They have no function in this tree, and a
+# new name appearing here is a failure until it is classified.
+EXTERNAL_CALLS = {
+    # x87 pseudo-intrinsics and floating-point flags printed by Ghidra.
+    "ABS", "CARRY4", "NAN", "ROUND", "SQRT", "f2xm1", "fcos", "fpatan",
+    "fptan", "fscale", "fsin", "log2",
+    # Inline assembly that has no C body.
+    "call", "swi",
+    # Compiler builtins.
+    "builtin_memcpy", "builtin_strncpy",
+    # Imported ordinal and multimedia entry points.
+    "Ordinal_1", "mciSendCommandA",
+    "mixerClose", "mixerGetControlDetailsA", "mixerGetDevCapsA",
+    "mixerGetLineControlsA", "mixerGetLineInfoA", "mixerGetNumDevs",
+    "mixerOpen", "mixerSetControlDetails",
+    # KERNEL32.
+    "CloseHandle", "CompareFileTime", "CreateFileA", "CreateMutexA",
+    "DeleteFileA", "ExitProcess", "FindClose", "FindFirstFileA", "FindNextFileA",
+    "FlushFileBuffers", "FreeEnvironmentStringsA", "FreeEnvironmentStringsW",
+    "FreeLibrary", "GetACP", "GetCPInfo", "GetCommandLineA", "GetCurrentProcess",
+    "GetDriveTypeA", "GetEnvironmentStrings", "GetEnvironmentStringsW", "GetLocaleInfoA",
+    "GetEnvironmentVariableA", "GetFileTime", "GetFileType", "GetLastError",
+    "GetLocalTime", "GetModuleFileNameA", "GetModuleHandleA", "GetOEMCP",
+    "GetProcAddress", "GetStartupInfoA", "GetStdHandle", "GetStringTypeA",
+    "GetStringTypeW", "GetTickCount", "GetVersion", "GetVersionExA", "HeapAlloc",
+    "HeapCreate", "HeapDestroy", "HeapFree", "HeapReAlloc", "LCMapStringA",
+    "LCMapStringW", "LoadLibraryA", "MultiByteToWideChar", "OutputDebugStringA",
+    "QueryPerformanceCounter", "RaiseException", "ReadFile", "RtlUnwind",
+    "SetEndOfFile", "SetFilePointer", "SetHandleCount", "SetStdHandle",
+    "TerminateProcess", "UnhandledExceptionFilter", "VirtualAlloc", "VirtualFree",
+    "WideCharToMultiByte", "WriteFile",
+    # USER32 / GDI32.
+    "AdjustWindowRect", "ClientToScreen", "CreateICA", "CreateWindowExA",
+    "DebugBreak", "DefWindowProcA", "DeleteDC", "DispatchMessageA",
+    "GetClientRect", "GetDC", "GetDeviceCaps", "GetForegroundWindow",
+    "GetMessageA", "GetSystemMetrics", "GetWindowLongA", "InvalidateRect",
+    "LoadCursorA", "LoadIconA", "MessageBoxA", "PeekMessageA", "PostMessageA",
+    "PostQuitMessage", "RegisterClassA", "ReleaseDC", "SetFocus",
+    "ReleaseMutex", "SetForegroundWindow", "SetWindowPos", "SetWindowTextA", "ShowCursor",
+    "ShowWindow", "TranslateMessage", "UnregisterClassA", "UpdateWindow",
+    # COM, DirectDraw, DirectInput, and the VFW AVIFile API.
+    "CoCreateInstance", "CoInitialize", "CoUninitialize", "DirectDrawCreateEx",
+    "DirectDrawEnumerateExA", "DirectInputCreateA", "DirectInputCreateEx",
+    "AVIFileExit", "AVIFileGetStream", "AVIFileInfoA", "AVIFileInit",
+    "AVIFileOpenA", "AVIFileRelease", "AVIStreamInfoA", "AVIStreamRead",
+    "AVIStreamReadFormat", "AVIStreamRelease", "ICClose", "ICDecompress",
+    "ICLocate", "ICSendMessage",
+}
 
 
 def load_symbols(path: Path):
@@ -38,13 +94,17 @@ def main() -> int:
         print("no sources found under src/", file=sys.stderr)
         return 1
 
-    symbols = load_symbols(root / "symbols" / "names.tsv")
+    symbols = load_symbols(root / "symbols" / "symbols.tsv")
     declarations = (root / "src" / "natives.h").read_text()
+    declared = set(CALL.findall(declarations))
+    shared = (root / "src" / "igi.h").read_text()
+    declared |= set(re.findall(r"static inline [^(\n]*?\b([A-Za-z_]\w*)\s*\(", shared))
 
     failures = []
     seen_addresses = Counter()
     seen_names = Counter()
     modules = set()
+    unresolved_calls = Counter()
 
     for path in sources:
         text = path.read_text()
@@ -63,7 +123,7 @@ def main() -> int:
         modules.add(directory)
 
         if entry not in symbols:
-            failures.append(f"{path}: address {entry} not in symbols/names.tsv")
+            failures.append(f"{path}: address {entry} not in symbols/symbols.tsv")
             continue
         symbol = symbols[entry]
         if symbol["name"] != function:
@@ -77,6 +137,17 @@ def main() -> int:
         if not re.search(r"\b" + re.escape(function) + r"\s*\(", declarations):
             failures.append(f"{path}: missing declaration in src/natives.h")
 
+        # Every call must resolve to a recovered function or a known external.
+        body = text.split("#include", 1)[-1]
+        body = re.sub(r"/\*.*?\*/", " ", body, flags=re.S)
+        for match in CALL.finditer(body):
+            called = match.group(1)
+            if called in declared or called in KEYWORDS or called in EXTERNAL_CALLS:
+                continue
+            if called == function or path.stem.startswith(called + "_") or called.startswith(path.stem + "_"):
+                continue
+            unresolved_calls[called] += 1
+
     for entry, count in seen_addresses.items():
         if count > 1:
             failures.append(f"address {entry} used by {count} files")
@@ -88,6 +159,9 @@ def main() -> int:
         header = root / "src" / directory / f"{directory}.h"
         if not header.is_file():
             failures.append(f"missing module header {header}")
+
+    for called, count in unresolved_calls.most_common():
+        failures.append(f"call to {called} ({count} times) has no declaration and is not a known external")
 
     named = sum(1 for symbol in symbols.values() if not symbol["name"].startswith("Unresolved_"))
     unresolved = len(symbols) - named
@@ -101,6 +175,7 @@ def main() -> int:
     print(f"modules          {len(modules)}")
     print(f"addresses unique {'ok' if not any('used by' in f for f in failures) else 'FAILED'}")
     print(f"names unique     {'ok' if not any('name ' in f and 'used by' in f for f in failures) else 'FAILED'}")
+    print(f"calls resolved   {'ok' if not unresolved_calls else 'FAILED'}")
     print(f"headers present  {'ok' if not failures else 'FAILED'}")
 
     if failures:

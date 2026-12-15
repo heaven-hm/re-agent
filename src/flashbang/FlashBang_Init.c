@@ -19,7 +19,6 @@ void FlashBang_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   globalData_00540914 = QTask_UnableToAllocateEven(0);
   unsignedValue1 = Task_GetRootType(4,0);

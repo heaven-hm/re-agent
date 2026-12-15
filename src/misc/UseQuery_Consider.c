@@ -21,8 +21,6 @@ uint32_t UseQuery_Consider(int32_t parameter1,uint32_t parameter2,double *parame
   float floatValue2;
   uint16_t extraOutputRegister;
   uint32_t unsignedValue3;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint16_t unsignedValue4;
   int32_t integerValue5;
   double *doublePointer6;

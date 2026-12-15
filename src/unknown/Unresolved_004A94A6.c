@@ -21,10 +21,8 @@ uint32_t Unresolved_004A94A6(uint32_t parameter1,uint32_t parameter2,uint16_t pa
   int32_t integerValue1;
   long double floatValue2;
   long double floatValue3;
-  uint32_t inputRegister;
   uint16_t uStack00000020;
   uint16_t uStack00000022;
-  uint16_t inputRegister;
 
   if ((((((((uint32_t)(((uint64_t)(parameter3) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(parameter2), 2)) & 0xFFFFULL))) ^ 0x700) & 0x700) == 0) &&
        ((&globalData_005443fc)[(igi_subpiece16((const void *)&(parameter2), 2) & 0x7800) >> 0xb] != '\0')) && ((parameter3 & 0x7fff) != 0x7fff)

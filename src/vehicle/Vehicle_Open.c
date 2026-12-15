@@ -19,13 +19,6 @@ void Vehicle_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = PhysicsObj_GetType(0,0);
   unsignedValue1 = TaskType_New(string_Vehicle_0054e298,0x748,unsignedValue1);

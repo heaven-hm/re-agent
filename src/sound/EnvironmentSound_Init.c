@@ -19,8 +19,6 @@ void EnvironmentSound_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_5c [32];
   uint8_t localValue_3c;
   uint8_t localValue_3b;

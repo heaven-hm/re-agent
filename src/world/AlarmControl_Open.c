@@ -19,10 +19,6 @@ void AlarmControl_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_350 [684];
   uint8_t localValue_a4 [80];
   uint8_t localValue_54 [84];

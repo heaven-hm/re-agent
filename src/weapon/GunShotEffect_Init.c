@@ -20,7 +20,6 @@ void GunShotEffect_Init(void)
   uint16_t unsignedValue1;
   uint32_t unsignedValue2;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue2 = Task_GetRootType(0,0);
   unsignedValue1 = TaskType_New(string_GunShotEffect_0053c1cc,0x20,unsignedValue2);

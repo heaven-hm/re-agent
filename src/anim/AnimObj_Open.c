@@ -19,10 +19,6 @@ void AnimObj_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = RigidDynCubeObj_GetType(0,0);
   unsignedValue1 = TaskType_New(string_AnimRigidDynCubeObj_0054f678,0x158,unsignedValue1);

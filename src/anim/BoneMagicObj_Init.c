@@ -19,10 +19,6 @@ void BoneMagicObj_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = BoneDynCubeObj_GetType(0,0);
   unsignedValue1 = TaskType_New(string_BoneMagicObj_0054f864,0x130,unsignedValue1);

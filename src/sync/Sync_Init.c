@@ -19,7 +19,6 @@ void Sync_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
   globalData_00a7b298 = TaskType_New(&globalData_0054e834,0x994,unsignedValue1);

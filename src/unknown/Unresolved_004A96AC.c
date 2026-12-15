@@ -19,7 +19,6 @@ long double Unresolved_004A96AC(void)
 {
   long double inputRegister;
   long double floatValue1;
-  long double inputRegister;
 
   if (((uint32_t)((long double)inputRegister >> 0x30) & 0x7fff0000) != 0) {
     floatValue1 = (long double)Unresolved_004A94A6();

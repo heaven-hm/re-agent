@@ -2,7 +2,7 @@
  * Project I.G.I. (2000) - ladder module declarations.
  *
  * Generated from the retail executable; see src/natives.h for the
- * complete declaration list and symbols/names.tsv for addresses.
+ * complete declaration list and symbols/symbols.tsv for addresses.
  */
 #ifndef IGI_LADDER_LADDER_H
 #define IGI_LADDER_LADDER_H

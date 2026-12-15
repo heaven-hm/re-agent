@@ -19,10 +19,6 @@ void PhysicsObj_Open(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = RigidDynCubeObj_GetType(0,0);
   globalData_00a774b0 = TaskType_New(string_PhysicsObj_0054e4d0,0x720,unsignedValue1);

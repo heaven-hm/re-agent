@@ -19,7 +19,6 @@ void SoundSysMicrophone_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
   globalData_0054db68 = TaskType_New(string_SoundSysMicrophone_0054db6c,0x68,unsignedValue1);

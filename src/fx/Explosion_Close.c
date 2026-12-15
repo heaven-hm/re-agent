@@ -18,8 +18,6 @@
 void Explosion_Close(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   TaskType_Free(globalData_005c115c);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c1156) & 0xFFFFULL))));

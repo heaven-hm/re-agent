@@ -17,8 +17,6 @@
 
 long double Unresolved_004A56E4(void)
 {
-  uint16_t inputRegister;
-  long double inputRegister;
   long double inputRegister;
   long double extraOutputRegister;
 

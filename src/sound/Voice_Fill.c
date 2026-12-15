@@ -23,7 +23,6 @@ void Voice_Fill(int32_t parameter1,int32_t parameter2)
   int32_t integerValue4;
   int32_t integerValue5;
   int32_t unaffectedRegister;
-  int32_t unaffectedRegister;
   uint32_t *unsignedPointer6;
   uint8_t *unsignedPointer7;
   int32_t integerValue8;

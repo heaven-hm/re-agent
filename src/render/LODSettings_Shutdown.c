@@ -18,8 +18,6 @@
 void LODSettings_Shutdown(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   QTaskList_Free(globalData_00a5efcc);
   QTaskList_Free(globalData_00a5efc8);

@@ -21,8 +21,6 @@ int32_t Movie_Update(uint32_t *parameter1)
   char extraOutputRegister;
   uint32_t unsignedValue2;
   int32_t integerValue3;
-  uint3 extraOutputRegister;
-  uint3 extraOutputRegister;
   uint3 unsignedValue4;
   uint32_t unsignedValue5;
   uint8_t localValue_58 [88];

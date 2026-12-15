@@ -17,7 +17,7 @@ src/unknown/Unresolved_004A8CA0.c
 
 The file name is the C identifier of the function. Where two functions would collide, the
 address is appended (`BoneDynCubeObj_Init_004D9620.c`). Files are therefore stable under
-regeneration and easy to link back to `symbols/names.tsv`.
+regeneration and easy to link back to `symbols/symbols.tsv`.
 
 ## Modules
 
@@ -119,6 +119,6 @@ code, not the data segment.
 
 ## Unresolved functions
 
-326 functions have no name that the evidence supports. They are filed under `unknown/`
+327 functions have no name that the evidence supports. They are filed under `unknown/`
 as `Unresolved_<address>.c` and keep their complete body. Their calls to other functions
 still use resolved names, so they remain useful for understanding behaviour.

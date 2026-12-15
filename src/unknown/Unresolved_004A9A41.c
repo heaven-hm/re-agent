@@ -18,12 +18,9 @@
 void Unresolved_004A9A41(void)
 {
   uint8_t extraOutputRegister;
-  uint8_t extraOutputRegister;
   uint8_t byteValue1;
   int32_t unaffectedRegister;
   long double floatValue2;
-  unkbyte10 extraOutputRegister;
-  unkbyte10 extraOutputRegister;
   unkbyte10 Var3;
 
   *(uint8_t *)(unaffectedRegister + -0x90) = 0xfe;

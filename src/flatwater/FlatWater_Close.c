@@ -18,7 +18,6 @@
 void FlatWater_Close(void)
 {
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   QTaskList_Free(globalData_00ba2024);
   QTaskList_Free(globalData_00ba201c);

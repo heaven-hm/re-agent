@@ -23,7 +23,6 @@ int32_t Grenade_Throw(uint32_t parameter1,int32_t parameter2,uint32_t parameter3
   int32_t integerValue3;
   uint32_t unsignedValue4;
   int32_t integerValue5;
-  uint16_t extraOutputRegister;
   uint32_t *unsignedPointer6;
   long double floatValue7;
   int32_t localValue_8;

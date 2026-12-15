@@ -19,18 +19,6 @@ void TerrainLightMap_Init(void)
 {
   uint16_t extraOutputRegister;
   uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_110 [112];
   uint8_t localValue_a0 [72];
   uint8_t localValue_58 [8];

@@ -51,7 +51,7 @@ be used as a name reference:
 | SHA-256 | `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01` | `ae93669a027d30b5f3f6c311594d9676acd72788dd7283b359f328265f6c3289` |
 | Build date | 2000-11-23 | 2000-11-24 |
 | Menu wording | `Play I'm Going In` | `Play Project IGI` |
-| Function entries | 5,732 | 7,068 |
+| Function entries | 5,734 | 7,068 |
 | Shared function addresses | 5,387 | 5,387 |
 | Identical names at shared addresses | 5,129 | 5,129 |
 

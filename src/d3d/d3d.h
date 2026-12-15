@@ -2,7 +2,7 @@
  * Project I.G.I. (2000) - d3d module declarations.
  *
  * Generated from the retail executable; see src/natives.h for the
- * complete declaration list and symbols/names.tsv for addresses.
+ * complete declaration list and symbols/symbols.tsv for addresses.
  */
 #ifndef IGI_D3D_D3D_H
 #define IGI_D3D_D3D_H

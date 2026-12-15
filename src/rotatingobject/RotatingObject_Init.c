@@ -19,10 +19,6 @@ void RotatingObject_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
   uint8_t localValue_200 [240];
   uint8_t localValue_110 [32];
   uint8_t localValue_f0 [16];

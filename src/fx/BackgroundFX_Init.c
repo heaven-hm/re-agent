@@ -19,7 +19,6 @@ void BackgroundFX_Init(void)
 {
   uint32_t unsignedValue1;
   uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
 
   unsignedValue1 = Task_GetRootType(0,0);
   unsignedValue1 = TaskType_New(string_BackgroundFX_00539c18,0x24,unsignedValue1);
