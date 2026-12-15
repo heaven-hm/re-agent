@@ -146,3 +146,14 @@ code, not the data segment.
 327 functions have no name that the evidence supports. They are filed under `unknown/`
 as `Unresolved_<address>.c` and keep their complete body. Their calls to other functions
 still use resolved names, so they remain useful for understanding behaviour.
+
+
+## Native C integration pipeline
+
+`tools/gen_src_bridge.py` and `tools/abi_analysis.py` classify the recovered
+functions with CFG-based register dataflow, instruction-aware x87 detection, and
+narrow-stack-parameter analysis.  The generator writes
+`build/gen/src_native_rejections.json`, `src_native_coverage.json`, and
+`src_native_report.txt`, and emits per-function runtime instrumentation into
+`src_dispatch.c`.  See [NATIVE_PIPELINE.md](NATIVE_PIPELINE.md) for the rules,
+report schema, safety policy, and the standalone migration audit.

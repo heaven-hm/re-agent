@@ -57,5 +57,62 @@ class TestParamUsedAsPointer(unittest.TestCase):
         self.assertFalse(bridge.param_used_as_pointer(body, "list"))
 
 
+@unittest.skipIf(bridge is None, "gen_src_bridge dependencies (capstone) not installed")
+class TestSourceBodySafetyRules(unittest.TestCase):
+    ROW = {"gate": "PASS", "verification": "callgraph", "signature": "uint32_t f(int32_t task)"}
+    RET = "uint32_t"
+    PARAMS = [("int32_t", "task")]
+
+    def check(self, body: str, reason: str):
+        ev = {}
+        ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, ev)
+        self.assertFalse(ok, body)
+        self.assertEqual(got, reason)
+        return ev
+
+    def test_guest_pointer_wrapper_with_multiline_cast_is_allowed(self) -> None:
+        body = "{\n  int32_t v;\n  v = *((int32_t *)igi_ptr(\n      (uintptr_t)(task + 0x14)\n  ));\n  return v;\n}"
+        ev = {}
+        ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, ev)
+        self.assertTrue(ok, got)
+
+    def test_pointer_local_must_use_explicit_adapter(self) -> None:
+        ev = self.check("{\n  int32_t *p;\n  p = task + 4;\n  return 0;\n}", "implicit-int-to-ptr-assign")
+        self.assertIn("local", ev)
+
+    def test_pointer_local_with_adapter_is_allowed(self) -> None:
+        body = "{\n  int32_t *p;\n  p = (int32_t *)igi_ptr((uintptr_t)(task + 4));\n  return *p;\n}"
+        ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})
+        self.assertTrue(ok, got)
+
+    def test_multi_level_pointer_is_rejected(self) -> None:
+        ev = self.check("{\n  return **((int32_t **)igi_ptr((uintptr_t)task));\n}", "multi-level-ptr")
+        self.assertTrue(ev)
+
+    def test_host_width_type_is_rejected(self) -> None:
+        ev = self.check("{\n  size_t n;\n  n = 4;\n  return (uint32_t)n;\n}", "host-width-type")
+        self.assertEqual(ev.get("token"), "size_t")
+
+    def test_raw_uintptr_t_outside_adapter_is_rejected(self) -> None:
+        ev = self.check("{\n  uintptr_t a;\n  a = (uintptr_t)task;\n  return 0;\n}", "host-width-type")
+        self.assertEqual(ev.get("token"), "uintptr_t")
+
+    def test_indirect_call_is_rejected(self) -> None:
+        ev = self.check("{\n  (*fn)(task);\n  return 0;\n}", "indirect-call")
+        self.assertTrue(ev)
+
+    def test_untyped_global_arithmetic_is_rejected(self) -> None:
+        ev = self.check("{\n  return (uint32_t)(&globalData_00541658)[task];\n}", "untyped-global-arith")
+        self.assertEqual(ev.get("symbol"), "globalData_00541658")
+
+    def test_host_stack_address_is_rejected(self) -> None:
+        ev = self.check("{\n  int32_t localVar_4;\n  return use(&localVar_4);\n}", "takes-host-stack-addr")
+        self.assertIn("expression", ev)
+
+    def test_float_is_rejected(self) -> None:
+        ev = self.check("{\n  float f;\n  return 0;\n}", "uses-float-double")
+        self.assertEqual(ev.get("token"), "float")
+
+
 if __name__ == "__main__":
     unittest.main()

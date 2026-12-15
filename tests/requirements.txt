@@ -1,3 +1,4 @@
 unicorn>=2.0
 pefile
 pytest
+capstone>=5.0

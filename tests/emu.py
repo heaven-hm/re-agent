@@ -157,10 +157,15 @@ class Emu:
         if getattr(self, "_proc", None) and self._proc.poll() is None:
             try:
                 self._cmd("QUIT")
+                try:
+                    self._proc.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    pass
             except Exception:
                 pass
-            self._proc.terminate()
-            self._proc.wait(timeout=5)
+            if self._proc.poll() is None:
+                self._proc.terminate()
+                self._proc.wait(timeout=5)
 
     def __enter__(self) -> "Emu":
         return self
