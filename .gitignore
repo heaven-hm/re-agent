@@ -1,0 +1,41 @@
+# Build output
+build/
+build-*/
+out/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.exe
+*.pdb
+*.ilk
+
+# Decompiler exports and intermediate data
+decomp.jsonl
+*.jsonl
+modules.json
+name_verification.json
+ghidra-project/
+ghidra-project.lock
+ghidra-project.rep/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Game files must never be committed
+IGI.EXE
+LANGUAGE/
+*.res
+*.qvm
+*.qsc

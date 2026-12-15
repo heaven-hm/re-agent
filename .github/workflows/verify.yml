@@ -1,0 +1,21 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tree:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check tool syntax
+        run: python3 -m py_compile tools/build_symbols.py tools/generate_sources.py tools/verify_sources.py
+
+      - name: Check the reconstructed tree
+        run: python3 tools/verify_sources.py

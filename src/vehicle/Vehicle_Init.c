@@ -1,0 +1,33 @@
+/*
+ * Project I.G.I. (2000) - decompiled function 004F4680
+ *
+ * Name      : Vehicle_Init
+ * Module    : vehicle
+ * Signature : void Vehicle_Init(int32_t parameter1)
+ * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
+ * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Target    : IGI.EXE, US retail v1.0
+ * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ *
+ * Recovered with Ghidra 12.2 from the retail executable. The C below is a
+ * reading aid for the original machine code, not the original source.
+ * See docs/EVIDENCE.md for how each function was recovered and named.
+ */
+#include "vehicle.h"
+
+void Vehicle_Init(int32_t parameter1)
+{
+  PhysicsObj_Init_004FB5F0(parameter1);
+  CarGun_ConstructPath(parameter1);
+  *(uint32_t *)(parameter1 + 0x724) = 0;
+  *(uint32_t *)(parameter1 + 0x728) = 0;
+  *(uint32_t *)(parameter1 + 0x72c) = 0;
+  *(uint32_t *)(parameter1 + 0x720) = 0;
+  *(uint32_t *)(parameter1 + 0x734) = 0;
+  *(uint32_t *)(parameter1 + 0x738) = 0;
+  *(uint32_t *)(parameter1 + 0x73c) = 0;
+  *(uint32_t *)(parameter1 + 0x730) = 0;
+  *(uint8_t *)(parameter1 + 0x744) = 0;
+  *(uint8_t *)(parameter1 + 0x745) = 1;
+  return;
+}

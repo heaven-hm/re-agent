@@ -1,0 +1,38 @@
+/*
+ * Project I.G.I. (2000) - decompiled function 00509570
+ *
+ * Name      : AIGraph_Create
+ * Module    : ai
+ * Signature : void AIGraph_Create(int32_t parameter1,uint32_t parameter2)
+ * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
+ * Naming    : reference-verified-callgraph (callgraph)
+ * Target    : IGI.EXE, US retail v1.0
+ * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ *
+ * Recovered with Ghidra 12.2 from the retail executable. The C below is a
+ * reading aid for the original machine code, not the original source.
+ * See docs/EVIDENCE.md for how each function was recovered and named.
+ */
+#include "ai.h"
+
+void AIGraph_Create(int32_t parameter1,uint32_t parameter2)
+{
+  Graph_LoadParameters(parameter1,parameter2);
+  *(uint32_t *)(parameter1 + 0x80) = 0;
+  *(uint32_t *)(parameter1 + 0xa0) = 0;
+  *(uint32_t *)(parameter1 + 0x84) = 0x3ff00000;
+  *(uint32_t *)(parameter1 + 0xa4) = 0x3ff00000;
+  *(uint32_t *)(parameter1 + 0x88) = 0;
+  *(uint32_t *)(parameter1 + 0x90) = 0;
+  *(uint32_t *)(parameter1 + 0x98) = 0x33333333;
+  *(uint32_t *)(parameter1 + 0xa8) = 0x9999999a;
+  *(uint32_t *)(parameter1 + 0x8c) = 0x40000000;
+  *(uint32_t *)(parameter1 + 0x94) = 0x40080000;
+  *(uint32_t *)(parameter1 + 0x9c) = 0x3fd33333;
+  *(uint32_t *)(parameter1 + 0xac) = 0x3fa99999;
+  *(uint8_t *)(parameter1 + 0xbc) = 0;
+  *(uint32_t *)(parameter1 + 0xb0) = 0xffffffff;
+  *(uint32_t *)(parameter1 + 0xb4) = 0xffffffff;
+  *(uint32_t *)(parameter1 + 0xb8) = 0;
+  return;
+}

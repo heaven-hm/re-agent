@@ -1,0 +1,28 @@
+/*
+ * Project I.G.I. (2000) - decompiled function 00487EB0
+ *
+ * Name      : GuardGenerator_Create
+ * Module    : ai
+ * Signature : void GuardGenerator_Create(int32_t parameter1)
+ * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
+ * Naming    : reference-verified-callgraph (callgraph)
+ * Target    : IGI.EXE, US retail v1.0
+ * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
+ *
+ * Recovered with Ghidra 12.2 from the retail executable. The C below is a
+ * reading aid for the original machine code, not the original source.
+ * See docs/EVIDENCE.md for how each function was recovered and named.
+ */
+#include "ai.h"
+
+void GuardGenerator_Create(int32_t parameter1)
+{
+  VarString_Init(parameter1 + 0x20);
+  *(uint8_t *)(parameter1 + 0x70) = 0;
+  *(uint8_t *)(parameter1 + 0x71) = 0;
+  *(uint32_t *)(parameter1 + 0x74) = 0;
+  *(uint32_t *)(parameter1 + 0x78) = 0;
+  *(uint8_t *)(parameter1 + 0x72) = 0;
+  *(uint32_t *)(parameter1 + 0x7c) = 0;
+  return;
+}
