@@ -20,12 +20,12 @@ uint32_t AIPlaySound_Update(int32_t aiState, int32_t valueA)
   uint32_t dynamic;
   int32_t intValue2;
 
-  if (*(char *)(*(int32_t *)(valueA + 0x28) + 0x28) != '\0') {
-    Sound_Play(*(uint32_t *)(aiState + 0x14));
+  if (*((char *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((valueA + 0x28)))) + 0x28)))) != '\0') {
+    Sound_Play(*((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x14)))));
     HumanAI_EndAction(aiState,valueA);
     return 0;
   }
-  dynamic = Level_GetDynamic(*(int32_t *)(valueA + 0x28) + 8);
+  dynamic = Level_GetDynamic(*((int32_t *)igi_ptr((uintptr_t)((valueA + 0x28)))) + 8);
   intValue2 = Sound_Play(dynamic);
   if (intValue2 != 0) {
     Sound_SetPos(intValue2,aiState + 0x20);

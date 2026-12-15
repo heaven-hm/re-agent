@@ -17,10 +17,10 @@
 
 uint32_t EditRigidObj_Delete(int32_t object)
 {
-  if (*(int32_t *)(object + 0xe8) != 0) {
-    Task_Delete(*(int32_t *)(object + 0xe8));
+  if (*((int32_t *)igi_ptr((uintptr_t)((object + 0xe8)))) != 0) {
+    Task_Delete(*((int32_t *)igi_ptr((uintptr_t)((object + 0xe8)))));
   }
   Sector_RemoveObject(object);
-  DynCube_Remove(*(uint32_t *)(object + 0x68),object);
+  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x68)))),object);
   return 0;
 }

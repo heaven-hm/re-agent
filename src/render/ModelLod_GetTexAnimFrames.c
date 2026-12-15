@@ -17,5 +17,5 @@
 
 uint32_t ModelLod_GetTexAnimFrames(int32_t length, int32_t index)
 {
-  return *(uint32_t *)(*(int32_t *)(*(int32_t *)(length + 0xc) + 0x14) + index * 0x14);
+  return *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0xc)))) + 0x14)))) + index * 0x14))));
 }

@@ -17,7 +17,7 @@
 
 uint32_t MenuItem_MatchId(int32_t item, int32_t * text)
 {
-  if (*(int32_t *)(item + 0x38) == *text) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((item + 0x38)))) == *text) {
     text[1] = item;
   }
   return 0;

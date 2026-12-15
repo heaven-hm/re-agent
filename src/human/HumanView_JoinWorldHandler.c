@@ -17,7 +17,7 @@
 
 uint32_t HumanView_JoinWorldHandler(int32_t vector)
 {
-  if (*(char *)(vector + 0xd8) != '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((vector + 0xd8)))) != '\0') {
     HumanView_AddToWorld(vector);
   }
   return 0;

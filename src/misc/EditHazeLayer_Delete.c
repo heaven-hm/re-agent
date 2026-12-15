@@ -17,6 +17,6 @@
 
 uint32_t EditHazeLayer_Delete(int32_t entry)
 {
-  HazeLayer_Delete(*(uint32_t *)(entry + 0x20));
+  HazeLayer_Delete(*((uint32_t *)igi_ptr((uintptr_t)((entry + 0x20)))));
   return 0;
 }

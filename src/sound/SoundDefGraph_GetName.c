@@ -17,8 +17,8 @@
 
 uint32_t SoundDefGraph_GetName(int32_t text, uint32_t * out)
 {
-  if (*(char *)(text + 0x140) != '\0') {
-    *out = (char *)(text + 0x140);
+  if (*((char *)igi_ptr((uintptr_t)((text + 0x140)))) != '\0') {
+    *out = ((char *)igi_ptr((uintptr_t)((text + 0x140))));
   }
   return 0;
 }

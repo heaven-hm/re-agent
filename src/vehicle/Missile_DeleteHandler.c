@@ -20,14 +20,14 @@ uint32_t Missile_DeleteHandler(int32_t matrix)
   uint32_t world;
 
   Vehicle_Free(matrix);
-  if (*(int32_t *)(matrix + 0x858) != 0) {
-    TaskRef_Remove(*(int32_t *)(matrix + 0x858));
+  if (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x858)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x858)))));
   }
-  if (*(int32_t *)(matrix + 0x85c) != 0) {
-    TaskRef_Remove(*(int32_t *)(matrix + 0x85c));
+  if (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x85c)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x85c)))));
   }
-  if (*(int32_t *)(matrix + 0x860) != 0) {
-    TaskRef_Remove(*(int32_t *)(matrix + 0x860));
+  if (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x860)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x860)))));
   }
   world = Game_GetWorld(matrix);
   DynCube_Remove(world);

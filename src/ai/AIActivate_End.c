@@ -17,13 +17,13 @@
 
 uint32_t AIActivate_End(int32_t param1)
 {
-  if (*(int32_t *)(param1 + 0x3ab0) != 0) {
-    AIClaim_Release(*(int32_t *)(param1 + 0x3ab0));
-    *(uint32_t *)(param1 + 0x3ab0) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x3ab0)))) != 0) {
+    AIClaim_Release(*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x3ab0)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x3ab0)))) = 0;
   }
-  if (*(int32_t *)(param1 + 0x3ab4) != 0) {
-    AIClaim_Release(*(int32_t *)(param1 + 0x3ab4));
-    *(uint32_t *)(param1 + 0x3ab4) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x3ab4)))) != 0) {
+    AIClaim_Release(*((int32_t *)igi_ptr((uintptr_t)((param1 + 0x3ab4)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x3ab4)))) = 0;
   }
   return 0;
 }

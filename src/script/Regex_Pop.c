@@ -31,14 +31,14 @@ uint32_t Regex_Pop(int32_t stack, int32_t * top, uint32_t * state, uint32_t * po
   }
   else {
     intValue4 = intValue5 + -1;
-    uintValue6 = *(uint32_t *)(stack + 0xc + intValue4 * 0x14);
-    uintValue3 = *(uint32_t *)(stack + 8 + intValue4 * 0x14);
-    uintValue1 = *(uint32_t *)(stack + 4 + intValue4 * 0x14);
-    uintValue2 = *(uint32_t *)(stack + intValue4 * 0x14);
+    uintValue6 = *((uint32_t *)igi_ptr((uintptr_t)((stack + 0xc + intValue4 * 0x14))));
+    uintValue3 = *((uint32_t *)igi_ptr((uintptr_t)((stack + 8 + intValue4 * 0x14))));
+    uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((stack + 4 + intValue4 * 0x14))));
+    uintValue2 = *((uint32_t *)igi_ptr((uintptr_t)((stack + intValue4 * 0x14))));
     stack = stack + intValue4 * 0x14;
-    if (*(int32_t *)(stack + 0x10) != 0) {
-      *(int32_t *)(stack + 0x10) = *(int32_t *)(stack + 0x10) + -1;
-      *(int32_t *)(stack + 8) = *(int32_t *)(stack + 8) + -1;
+    if (*((int32_t *)igi_ptr((uintptr_t)((stack + 0x10)))) != 0) {
+      *((int32_t *)igi_ptr((uintptr_t)((stack + 0x10)))) = *((int32_t *)igi_ptr((uintptr_t)((stack + 0x10)))) + -1;
+      *((int32_t *)igi_ptr((uintptr_t)((stack + 8)))) = *((int32_t *)igi_ptr((uintptr_t)((stack + 8)))) + -1;
       intValue4 = intValue5;
     }
     if (position != (uint32_t *)0x0) {

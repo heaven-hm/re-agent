@@ -28,7 +28,7 @@ uint32_t Resource_Unload(int32_t name)
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  if ((*(int32_t *)(name + 0x24) != 3) && (*(int32_t *)(name + 0x24) != 1)) {
+  if ((*((int32_t *)igi_ptr((uintptr_t)((name + 0x24)))) != 3) && (*((int32_t *)igi_ptr((uintptr_t)((name + 0x24)))) != 1)) {
     Resource_Free(name);
   }
   return 0;

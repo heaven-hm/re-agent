@@ -20,16 +20,16 @@ uint32_t AIMoveToEvent_Update(uint32_t aiState, int32_t valueA)
   int32_t intValue1;
   char charValue2;
 
-  intValue1 = *(int32_t *)(valueA + 0x28);
-  if (*(char *)(intValue1 + 0x24) == '\0') {
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((valueA + 0x28))));
+  if (*((char *)igi_ptr((uintptr_t)((intValue1 + 0x24)))) == '\0') {
     HumanAI_SetWalk(aiState);
   }
   else {
     HumanAI_SetRun();
   }
   Debug_Log
-            (aiState,0xffffffff,string_Move_to_event_d_00541b30,*(uint32_t *)(intValue1 + 0x20));
-  charValue2 = HumanAI_RunTo(aiState,*(uint32_t *)(intValue1 + 0x20),intValue1 + 8,1);
+            (aiState,0xffffffff,string_Move_to_event_d_00541b30,*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))));
+  charValue2 = HumanAI_RunTo(aiState,*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))),intValue1 + 8,1);
   if (charValue2 != '\0') {
     HumanAI_EndAction(aiState,valueA);
   }

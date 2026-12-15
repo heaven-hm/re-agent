@@ -19,9 +19,9 @@ bool HumanAI_InPose(int32_t aiState, int32_t pose)
 {
   int32_t state;
 
-  state = Human_GetState(*(uint32_t *)(aiState + 0x14));
-  if (*(int32_t *)((&globalPointer_globalData_00541658)[*(int32_t *)(aiState + 0x3d38)] + pose * 4) == -1) {
+  state = Human_GetState(*((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x14)))));
+  if (*(int32_t *)((&globalPointer_globalData_00541658)[*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3d38))))] + pose * 4) == -1) {
     return false;
   }
-  return state == *(int32_t *)((&globalPointer_globalData_00541658)[*(int32_t *)(aiState + 0x3d38)] + pose * 4);
+  return state == *(int32_t *)((&globalPointer_globalData_00541658)[*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3d38))))] + pose * 4);
 }

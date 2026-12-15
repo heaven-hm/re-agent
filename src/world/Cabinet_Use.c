@@ -17,17 +17,17 @@
 
 uint32_t Cabinet_Use(int32_t count, int32_t arg)
 {
-  *(uint8_t *)(count + 0x11f) = 1;
-  *(uint32_t *)(count + 0x124) = *(uint32_t *)(globalData_00bc2360 + 0x68);
-  if (*(int32_t *)(arg + 0x24) == 0) {
-    *(uint8_t *)(count + 0x11c) = 1;
-    *(uint8_t *)(count + 0x11d) = 0;
-    *(uint8_t *)(count + 0x130) = 1;
+  *((uint8_t *)igi_ptr((uintptr_t)((count + 0x11f)))) = 1;
+  *((uint32_t *)igi_ptr((uintptr_t)((count + 0x124)))) = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x68))));
+  if (*((int32_t *)igi_ptr((uintptr_t)((arg + 0x24)))) == 0) {
+    *((uint8_t *)igi_ptr((uintptr_t)((count + 0x11c)))) = 1;
+    *((uint8_t *)igi_ptr((uintptr_t)((count + 0x11d)))) = 0;
+    *((uint8_t *)igi_ptr((uintptr_t)((count + 0x130)))) = 1;
   }
-  if (*(int32_t *)(arg + 0x24) == 1) {
-    *(uint8_t *)(count + 0x11d) = 1;
-    *(uint8_t *)(count + 0x11c) = 0;
-    *(uint8_t *)(count + 0x130) = 1;
+  if (*((int32_t *)igi_ptr((uintptr_t)((arg + 0x24)))) == 1) {
+    *((uint8_t *)igi_ptr((uintptr_t)((count + 0x11d)))) = 1;
+    *((uint8_t *)igi_ptr((uintptr_t)((count + 0x11c)))) = 0;
+    *((uint8_t *)igi_ptr((uintptr_t)((count + 0x130)))) = 1;
   }
   return 0;
 }

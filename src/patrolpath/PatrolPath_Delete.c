@@ -17,7 +17,7 @@
 
 uint32_t PatrolPath_Delete(int32_t param)
 {
-  if (*(char *)(param + 0x30) != '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((param + 0x30)))) != '\0') {
     List_Remove(param + 0x20);
   }
   return 0;

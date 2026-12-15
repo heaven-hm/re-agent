@@ -20,10 +20,10 @@ uint32_t HumanPlayer_Use34Update(int32_t stateMachine, int32_t human)
   uint32_t climbObject;
 
   climbObject = Human_GetClimbObject(human);
-  if ((*(uint8_t *)(stateMachine + 8) & 1) != 0) {
+  if ((*((uint8_t *)igi_ptr((uintptr_t)((stateMachine + 8)))) & 1) != 0) {
     Human_EnableCollision(human);
     Human_ClearExactMotion(human);
-    HumanView_UnlockPitch(*(uint32_t *)(human + 0x4ec));
+    HumanView_UnlockPitch(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x4ec)))));
     Human_UnfreezeView(human);
     Human_EndUse(human);
     Human_SetClimbObject(human,0);

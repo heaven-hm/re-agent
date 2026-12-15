@@ -17,6 +17,6 @@
 
 uint32_t ModelLod_SetTexAnimFrame(int32_t length, int32_t index, uint32_t frame)
 {
-  *(uint32_t *)(*(int32_t *)(*(int32_t *)(length + 0xc) + 0x14) + 4 + index * 0x14) = frame;
+  *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0xc)))) + 0x14)))) + 4 + index * 0x14)))) = frame;
   return 0;
 }

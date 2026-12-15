@@ -17,7 +17,7 @@
 
 uint32_t PhysicsMagicObj_Slot12(int32_t object, uint8_t * arg)
 {
-  if ((object == *(int32_t *)(arg + 4)) || (*(int32_t *)(object + 0x130) == *(int32_t *)(arg + 4))) {
+  if ((object == *((int32_t *)igi_ptr((uintptr_t)((arg + 4))))) || (*((int32_t *)igi_ptr((uintptr_t)((object + 0x130)))) == *((int32_t *)igi_ptr((uintptr_t)((arg + 4)))))) {
     *arg = 0;
     return 0;
   }

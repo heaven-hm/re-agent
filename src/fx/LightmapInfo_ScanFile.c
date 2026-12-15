@@ -19,7 +19,7 @@ uint32_t LightmapInfo_ScanFile(uint32_t * entry)
 {
   int32_t intValue1;
 
-  if (*(char *)(entry + 2) == '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((entry + 2)))) == '\0') {
     intValue1 = Crt_StringSearch(*entry,globalData_00a83b24);
     if (intValue1 != 0) {
       globalData_00a83978 = 1;

@@ -19,10 +19,10 @@ uint32_t FreeCamera_Run(int32_t count)
 {
   uint32_t frame;
 
-  if (*(char *)(count + 0x84) != '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((count + 0x84)))) != '\0') {
     frame = Screen_GetFrame(0,0,0);
-    Camera_Set(*(uint32_t *)(count + 0x88),count + 0x48,count + 0x20,
-                       *(uint32_t *)(count + 0x60),0x3f800000,0x42c80000,frame);
+    Camera_Set(*((uint32_t *)igi_ptr((uintptr_t)((count + 0x88)))),count + 0x48,count + 0x20,
+                       *((uint32_t *)igi_ptr((uintptr_t)((count + 0x60)))),0x3f800000,0x42c80000,frame);
   }
   return 0;
 }

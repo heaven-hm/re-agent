@@ -17,9 +17,9 @@
 
 uint32_t PushButton_AddToList(int32_t valueB, uint32_t list)
 {
-  if (*(int32_t *)(valueB + 0x78) != 0) {
-    *(int32_t *)(valueB + 0x74) = valueB;
-    Text_GetRect(*(int32_t *)(valueB + 0x78),valueB + 0x5c);
+  if (*((int32_t *)igi_ptr((uintptr_t)((valueB + 0x78)))) != 0) {
+    *((int32_t *)igi_ptr((uintptr_t)((valueB + 0x74)))) = valueB;
+    Text_GetRect(*((int32_t *)igi_ptr((uintptr_t)((valueB + 0x78)))),valueB + 0x5c);
     MenuItemTask_AddToList(list,valueB + 0x54);
   }
   return 0;

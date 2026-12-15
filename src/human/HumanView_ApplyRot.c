@@ -17,9 +17,9 @@
 
 uint32_t HumanView_ApplyRot(int32_t vector)
 {
-  if (*(char *)(vector + 0xda) != '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((vector + 0xda)))) != '\0') {
     BoneObj_Update(vector + 0x78,vector + 0x68);
-    *(uint8_t *)(vector + 0xda) = 0;
+    *((uint8_t *)igi_ptr((uintptr_t)((vector + 0xda)))) = 0;
   }
   return 0;
 }

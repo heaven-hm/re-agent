@@ -23,13 +23,13 @@ uint32_t M203_DeleteHandler(int32_t group)
   QTaskList_Remove(cutsceneList);
   cutsceneList = Game_GetWorld(group);
   DynCube_Remove(cutsceneList);
-  if (*(int32_t *)(group + 0x114) != 0) {
-    TaskRef_Remove(*(int32_t *)(group + 0x114));
-    *(uint32_t *)(group + 0x114) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((group + 0x114)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((group + 0x114)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((group + 0x114)))) = 0;
   }
-  if (*(int32_t *)(group + 0x118) != 0) {
-    TaskRef_Remove(*(int32_t *)(group + 0x118));
-    *(uint32_t *)(group + 0x118) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((group + 0x118)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((group + 0x118)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((group + 0x118)))) = 0;
   }
   return 0;
 }

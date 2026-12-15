@@ -17,8 +17,8 @@
 
 uint32_t DiscardTerrain_WorldAdd(int32_t deltaTime, int32_t arg)
 {
-  DynCube_Add(*(uint32_t *)(deltaTime + 0x68),deltaTime,deltaTime + 0xf0,0x45800000,4);
-  DynCube_MoveBox(*(uint32_t *)(arg + 4),deltaTime,deltaTime + 0x138,deltaTime + 0x108,
+  DynCube_Add(*((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x68)))),deltaTime,deltaTime + 0xf0,0x45800000,4);
+  DynCube_MoveBox(*((uint32_t *)igi_ptr((uintptr_t)((arg + 4)))),deltaTime,deltaTime + 0x138,deltaTime + 0x108,
                   deltaTime + 0x120);
   return 0;
 }

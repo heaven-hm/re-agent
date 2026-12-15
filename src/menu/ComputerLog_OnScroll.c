@@ -22,20 +22,20 @@ uint32_t ComputerLog_OnScroll(int32_t valueB, int32_t * itemId)
   uint8_t buttons;
 
   intValue2 = globalData_005bdd68;
-  if (*(int32_t *)(valueB + 0x38) == *itemId) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((valueB + 0x38)))) == *itemId) {
     buttons = ComputerMenu_GetButtons();
-    charValue1 = *(char *)(valueB + 0x80);
-    *(char *)(valueB + 0x81) = charValue1;
-    *(uint8_t *)(valueB + 0x80) = buttons & 0x10;
+    charValue1 = *((char *)igi_ptr((uintptr_t)((valueB + 0x80))));
+    *((char *)igi_ptr((uintptr_t)((valueB + 0x81)))) = charValue1;
+    *((uint8_t *)igi_ptr((uintptr_t)((valueB + 0x80)))) = buttons & 0x10;
     if ((buttons & 0x10) != 0) {
-      if (*(int32_t *)(valueB + 0x38) == 3) {
-        if ((*(char *)(valueB + 0x81) == '\0') && (0 < *(int32_t *)(intValue2 + 0x20))) {
-          *(int32_t *)(intValue2 + 0x20) = *(int32_t *)(intValue2 + 0x20) + -1;
+      if (*((int32_t *)igi_ptr((uintptr_t)((valueB + 0x38)))) == 3) {
+        if ((*((char *)igi_ptr((uintptr_t)((valueB + 0x81)))) == '\0') && (0 < *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x20)))))) {
+          *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x20)))) = *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x20)))) + -1;
         }
       }
-      else if (((*(int32_t *)(valueB + 0x38) == 4) && (charValue1 == '\0')) &&
-              (*(int32_t *)(intValue2 + 0x20) < globalData_005bdd6c + -0xf)) {
-        *(int32_t *)(intValue2 + 0x20) = *(int32_t *)(intValue2 + 0x20) + 1;
+      else if (((*((int32_t *)igi_ptr((uintptr_t)((valueB + 0x38)))) == 4) && (charValue1 == '\0')) &&
+              (*((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x20)))) < globalData_005bdd6c + -0xf)) {
+        *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x20)))) = *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x20)))) + 1;
         return 0;
       }
     }

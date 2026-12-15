@@ -17,23 +17,23 @@
 
 uint32_t Human_RemoveRefs(int32_t human)
 {
-  if (*(int32_t *)(human + 0x768) != 0) {
-    TaskRef_Remove(*(int32_t *)(human + 0x768));
+  if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x768)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((human + 0x768)))));
   }
-  if (*(int32_t *)(human + 0x7b0) != 0) {
-    TaskRef_Remove(*(int32_t *)(human + 0x7b0));
+  if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b0)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b0)))));
   }
-  if (*(int32_t *)(human + 0x7b4) != 0) {
-    TaskRef_Remove(*(int32_t *)(human + 0x7b4));
+  if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))));
   }
-  if (*(int32_t *)(human + 0x838) != 0) {
-    TaskRef_Remove(*(int32_t *)(human + 0x838));
+  if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x838)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((human + 0x838)))));
   }
-  if (*(int32_t *)(human + 0x83c) != 0) {
-    TaskRef_Remove(*(int32_t *)(human + 0x83c));
+  if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x83c)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((human + 0x83c)))));
   }
-  if (*(int32_t *)(human + 0x840) != 0) {
-    TaskRef_Remove(*(int32_t *)(human + 0x840));
+  if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x840)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((human + 0x840)))));
   }
   return 0;
 }

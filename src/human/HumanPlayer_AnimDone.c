@@ -17,5 +17,5 @@
 
 bool HumanPlayer_AnimDone(int32_t human)
 {
-  return (*(uint32_t *)(*(int32_t *)(*(int32_t *)(human + 0x4ec) + 0x70) + 4) & 0x100) != 0;
+  return (*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((human + 0x4ec)))) + 0x70)))) + 4)))) & 0x100) != 0;
 }

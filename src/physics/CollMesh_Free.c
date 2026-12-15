@@ -17,7 +17,7 @@
 
 uint32_t CollMesh_Free(int32_t matrix)
 {
-  Resource_Flush(*(uint32_t *)(matrix + 0x10));
+  Resource_Flush(*((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x10)))));
   List_Remove(matrix);
   Mem_Free(matrix);
   return 0;

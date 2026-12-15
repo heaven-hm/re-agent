@@ -21,32 +21,32 @@ uint32_t ConditionalSound_Play(int32_t section)
   int32_t intValue2;
 
   ConditionalSound_Stop(section);
-  if (*(char *)(section + 0xa8) != '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((section + 0xa8)))) != '\0') {
     hBucket = Sound_HashBucket(section + 0x70);
-    *(uint32_t *)(section + 0xb8) = hBucket;
+    *((uint32_t *)igi_ptr((uintptr_t)((section + 0xb8)))) = hBucket;
     hBucket = Sound_HashName(section + 0x70);
-    *(uint32_t *)(section + 0xbc) = hBucket;
-    *(uint32_t *)(section + 0xc0) = 0;
-    *(uint32_t *)(section + 0xc4) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)((section + 0xbc)))) = hBucket;
+    *((uint32_t *)igi_ptr((uintptr_t)((section + 0xc0)))) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)((section + 0xc4)))) = 0;
     SoundParams_Init(section + 200);
-    SoundHandle_Play((uint32_t *)(section + 0xb8));
-    *(uint8_t *)(section + 0x124) = 1;
-    *(uint8_t *)(section + 0xb2) = 1;
+    SoundHandle_Play(((uint32_t *)igi_ptr((uintptr_t)((section + 0xb8)))));
+    *((uint8_t *)igi_ptr((uintptr_t)((section + 0x124)))) = 1;
+    *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb2)))) = 1;
     return 0;
   }
   intValue2 = Sound_Play(section,section + 0x70);
   if (intValue2 != 0) {
     hBucket = TaskRef_Add(intValue2);
-    *(uint32_t *)(section + 0x120) = hBucket;
-    if (*(char *)(section + 0xb3) != '\0') {
+    *((uint32_t *)igi_ptr((uintptr_t)((section + 0x120)))) = hBucket;
+    if (*((char *)igi_ptr((uintptr_t)((section + 0xb3)))) != '\0') {
       Sound_SetGlobal(intValue2,1);
-      *(uint8_t *)(section + 0x124) = 1;
-      *(uint8_t *)(section + 0xb2) = 1;
+      *((uint8_t *)igi_ptr((uintptr_t)((section + 0x124)))) = 1;
+      *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb2)))) = 1;
       return 0;
     }
     Sound_SetPos(intValue2,section + 0x90);
-    *(uint8_t *)(section + 0x124) = 1;
-    *(uint8_t *)(section + 0xb2) = 1;
+    *((uint8_t *)igi_ptr((uintptr_t)((section + 0x124)))) = 1;
+    *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb2)))) = 1;
   }
   return 0;
 }

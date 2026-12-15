@@ -18,15 +18,15 @@
 uint32_t ComputerMap_OnStatus(int32_t map, int32_t state)
 {
   if (state == 0) {
-    ComputerObject_SetFlags(*(uint32_t *)(map + 0xa0),4);
+    ComputerObject_SetFlags(*((uint32_t *)igi_ptr((uintptr_t)((map + 0xa0)))),4);
   }
   else if (state != 1) {
     if (state == 2) {
-      ComputerObject_SetFlags(*(uint32_t *)(map + 0xa0),0x1f);
+      ComputerObject_SetFlags(*((uint32_t *)igi_ptr((uintptr_t)((map + 0xa0)))),0x1f);
       return 0;
     }
     return 0;
   }
-  ComputerObject_SetFlags(*(uint32_t *)(map + 0xa0),0x15);
+  ComputerObject_SetFlags(*((uint32_t *)igi_ptr((uintptr_t)((map + 0xa0)))),0x15);
   return 0;
 }

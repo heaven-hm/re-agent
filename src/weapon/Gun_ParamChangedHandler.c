@@ -20,27 +20,27 @@ uint32_t Gun_ParamChangedHandler(int32_t group)
   uint32_t byCaliber;
   int32_t find;
 
-  *(uint8_t *)(group + 0xf4) = 0;
-  *(int32_t *)(group + 0xf8) = (int32_t)*(int16_t *)(group + 0x124);
+  *((uint8_t *)igi_ptr((uintptr_t)((group + 0xf4)))) = 0;
+  *((int32_t *)igi_ptr((uintptr_t)((group + 0xf8)))) = (int32_t)*((int16_t *)igi_ptr((uintptr_t)((group + 0x124))));
   Mem_PushMode(1);
   byCaliber = Script_EvalExpr(group + 0x104);
-  *(uint32_t *)(group + 0x100) = byCaliber;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x100)))) = byCaliber;
   Mem_PopMode();
-  find = WeaponType_Find(*(uint32_t *)(group + 0x100));
-  *(int32_t *)(group + 0x128) = find;
+  find = WeaponType_Find(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x100)))));
+  *((int32_t *)igi_ptr((uintptr_t)((group + 0x128)))) = find;
   if (find == 0) {
-    *(uint32_t *)(group + 300) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)((group + 300)))) = 0;
     return 0;
   }
-  byCaliber = AmmoType_FindByCaliber(*(uint32_t *)(find + 0x63c));
-  *(uint32_t *)(group + 300) = byCaliber;
+  byCaliber = AmmoType_FindByCaliber(*((uint32_t *)igi_ptr((uintptr_t)((find + 0x63c)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 300)))) = byCaliber;
   find = VirModel_Find(find + 0x61c);
   if (find != 0) {
     RigidDynCubeObj_SetModel(group,find);
   }
-  if (*(int32_t *)(group + 0xe8) != 0) {
-    Task_DeleteChildren(*(int32_t *)(group + 0xe8));
+  if (*((int32_t *)igi_ptr((uintptr_t)((group + 0xe8)))) != 0) {
+    Task_DeleteChildren(*((int32_t *)igi_ptr((uintptr_t)((group + 0xe8)))));
   }
-  RigidDynCubeObj_CreateMagicObjs(*(uint32_t *)(group + 0xe8),group,group);
+  RigidDynCubeObj_CreateMagicObjs(*((uint32_t *)igi_ptr((uintptr_t)((group + 0xe8)))),group,group);
   return 0;
 }

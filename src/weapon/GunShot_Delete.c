@@ -19,13 +19,13 @@ uint32_t GunShot_Delete(int32_t text)
 {
   uint32_t world;
 
-  if (*(int32_t *)(text + 0x6c) != 0) {
-    TaskRef_Remove(*(int32_t *)(text + 0x6c));
-    *(uint32_t *)(text + 0x6c) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x6c)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((text + 0x6c)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((text + 0x6c)))) = 0;
   }
-  if (*(int32_t *)(text + 0x70) != 0) {
-    TaskRef_Remove(*(int32_t *)(text + 0x70));
-    *(uint32_t *)(text + 0x70) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x70)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((text + 0x70)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((text + 0x70)))) = 0;
   }
   world = Game_GetWorld(text,0);
   DynCube_ListRemove(world);

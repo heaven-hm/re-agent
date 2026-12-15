@@ -20,9 +20,9 @@ uint32_t GraphStream_PeekByte(uint32_t text)
   uint32_t uintValue1;
 
   uintValue1 = text;
-  File_Flush(*(uint32_t *)(text + 4));
-  File_Read(*(uint32_t *)(uintValue1 + 4),&text,1);
-  File_Flush(*(uint32_t *)(uintValue1 + 4));
-  File_Seek(*(uint32_t *)(uintValue1 + 4),0xffffffff,1);
+  File_Flush(*((uint32_t *)igi_ptr((uintptr_t)((text + 4)))));
+  File_Read(*((uint32_t *)igi_ptr((uintptr_t)((uintValue1 + 4)))),&text,1);
+  File_Flush(*((uint32_t *)igi_ptr((uintptr_t)((uintValue1 + 4)))));
+  File_Seek(*((uint32_t *)igi_ptr((uintptr_t)((uintValue1 + 4)))),0xffffffff,1);
   return text & 0xff;
 }

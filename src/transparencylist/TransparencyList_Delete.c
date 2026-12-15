@@ -17,10 +17,10 @@
 
 uint32_t TransparencyList_Delete(int32_t length)
 {
-  DynCube_ListRemove(*(uint32_t *)(length + 0x68),length,0xffffffff);
-  Mem_Free(*(uint32_t *)(length + 0x74));
-  *(uint32_t *)(length + 0x74) = 0;
-  Mem_Free(*(uint32_t *)(length + 0x78));
-  *(uint32_t *)(length + 0x78) = 0;
+  DynCube_ListRemove(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68)))),length,0xffffffff);
+  Mem_Free(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x74)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((length + 0x74)))) = 0;
+  Mem_Free(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x78)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((length + 0x78)))) = 0;
   return 0;
 }

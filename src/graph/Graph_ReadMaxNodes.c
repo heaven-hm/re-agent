@@ -22,17 +22,17 @@ uint32_t Graph_ReadMaxNodes(int32_t vector)
   uint32_t alloc;
 
   nodeSize = vector;
-  intValue1 = *(int32_t *)(vector + 4);
-  vector = *(int32_t *)(intValue1 + 0x58);
-  if (*(int32_t *)(intValue1 + 0x6c) != 0) {
-    Mem_Free(*(int32_t *)(intValue1 + 0x6c));
-    *(uint32_t *)(intValue1 + 0x6c) = 0;
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((vector + 4))));
+  vector = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x58))));
+  if (*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x6c)))) != 0) {
+    Mem_Free(*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x6c)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x6c)))) = 0;
   }
   GraphStream_ReadValue(nodeSize,&vector,0);
   nodeSize = Graph_GetNodeSize(intValue1);
   alloc = Mem_Alloc(nodeSize * vector,4);
-  *(uint32_t *)(intValue1 + 0x6c) = alloc;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x6c)))) = alloc;
   Graph_ClearNodes(intValue1,vector);
-  *(int32_t *)(intValue1 + 0x58) = vector;
+  *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x58)))) = vector;
   return 0;
 }

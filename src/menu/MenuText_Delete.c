@@ -17,9 +17,9 @@
 
 uint32_t MenuText_Delete(int32_t material)
 {
-  if (*(int32_t *)(material + 0x114) != 0) {
-    Text_Free(*(int32_t *)(material + 0x114));
-    *(uint32_t *)(material + 0x114) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((material + 0x114)))) != 0) {
+    Text_Free(*((int32_t *)igi_ptr((uintptr_t)((material + 0x114)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((material + 0x114)))) = 0;
   }
   VarString_Free(material + 0x11c);
   return 0;

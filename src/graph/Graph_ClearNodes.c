@@ -20,11 +20,11 @@ uint32_t Graph_ClearNodes(int32_t group, int32_t count)
   int32_t intValue1;
   int32_t intValue2;
 
-  if ((*(int32_t *)(group + 0x6c) != 0) && (intValue1 = Graph_GetNodeSize(group), 0 < count)
+  if ((*((int32_t *)igi_ptr((uintptr_t)((group + 0x6c)))) != 0) && (intValue1 = Graph_GetNodeSize(group), 0 < count)
      ) {
     intValue2 = 0;
     do {
-      *(uint32_t *)(intValue2 + *(int32_t *)(group + 0x6c)) = 0xffffffff;
+      *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + *((int32_t *)igi_ptr((uintptr_t)((group + 0x6c)))))))) = 0xffffffff;
       intValue2 = intValue2 + intValue1;
       count = count + -1;
     } while (count != 0);

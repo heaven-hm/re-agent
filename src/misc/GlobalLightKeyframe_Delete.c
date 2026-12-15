@@ -17,6 +17,6 @@
 
 uint32_t GlobalLightKeyframe_Delete(int32_t itemIndex)
 {
-  *(uint32_t *)(*(int32_t *)(itemIndex + 0x14) + 0x194) = 0xff7fffff;
+  *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((itemIndex + 0x14)))) + 0x194)))) = 0xff7fffff;
   return 0;
 }

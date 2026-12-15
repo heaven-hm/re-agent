@@ -17,6 +17,6 @@
 
 uint32_t SkyTask_Render(int32_t task)
 {
-  Debug_Log(*(uint32_t *)(task + 0x70),*(uint32_t *)(task + 0x6c));
+  Debug_Log(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x70)))),*((uint32_t *)igi_ptr((uintptr_t)((task + 0x6c)))));
   return 0;
 }

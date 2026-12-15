@@ -21,17 +21,17 @@ uint32_t Movie_ReadFrame(int32_t param1, uint32_t param2)
   uint32_t uintValue2;
 
   uintValue2 = 0;
-  uintValue1 = ImportThunk_AVIStreamRead(*(uint32_t *)(param1 + 0x9c),param2,1,
-                              *(uint32_t *)(param1 + 0x160),*(uint32_t *)(param1 + 0x140),0,0)
+  uintValue1 = ImportThunk_AVIStreamRead(*((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x9c)))),param2,1,
+                              *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x160)))),*((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x140)))),0,0)
   ;
   if (uintValue1 != 0) {
     return uintValue1 & 0xffffff00;
   }
-  uintValue1 = ImportThunk_ICDecompress(*(uint32_t *)(param1 + 0x15c),uintValue2,param1 + 300,
-                              *(uint32_t *)(param1 + 0x160),*(uint32_t *)(param1 + 0x154),
-                              *(uint32_t *)(param1 + 0x164));
+  uintValue1 = ImportThunk_ICDecompress(*((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x15c)))),uintValue2,param1 + 300,
+                              *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x160)))),*((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x154)))),
+                              *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x164)))));
   if (uintValue1 == 0) {
-    *(uint32_t *)(param1 + 0x1c) = param2;
+    *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x1c)))) = param2;
     return 1;
   }
   return uintValue1 & 0xffffff00;

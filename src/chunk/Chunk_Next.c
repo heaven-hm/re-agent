@@ -17,8 +17,8 @@
 
 int32_t Chunk_Next(int32_t count)
 {
-  if ((count == 0) || (*(int32_t *)(count + 0xc) == 0)) {
+  if ((count == 0) || (*((int32_t *)igi_ptr((uintptr_t)((count + 0xc)))) == 0)) {
     return 0;
   }
-  return *(int32_t *)(count + 0xc) + count;
+  return *((int32_t *)igi_ptr((uintptr_t)((count + 0xc)))) + count;
 }

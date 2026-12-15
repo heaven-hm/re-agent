@@ -22,10 +22,10 @@ uint32_t Sound_StopAll(void)
 
   intValue2 = globalData_00a5e5f4;
   while (intValue2 != 0) {
-    intValue1 = *(int32_t *)(intValue2 + 4);
-    if (*(int32_t *)(intValue2 + 0x1c) != 0) {
-      Voice_Stop(*(int32_t *)(intValue2 + 0x1c));
-      Voice_Free(*(uint32_t *)(intValue2 + 0x1c));
+    intValue1 = *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 4))));
+    if (*((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x1c)))) != 0) {
+      Voice_Stop(*((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x1c)))));
+      Voice_Free(*((uint32_t *)igi_ptr((uintptr_t)((intValue2 + 0x1c)))));
     }
     SoundInst_Unlink(intValue2,&globalData_00a5e5f4);
     SoundInst_Push(intValue2,&globalData_00a5e5ec);

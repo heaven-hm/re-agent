@@ -17,8 +17,8 @@
 
 uint32_t MenuItem_MatchFirst(uint32_t item, int32_t text)
 {
-  if (*(int32_t *)(text + 4) == 0) {
-    *(uint32_t *)(text + 4) = item;
+  if (*((int32_t *)igi_ptr((uintptr_t)((text + 4)))) == 0) {
+    *((uint32_t *)igi_ptr((uintptr_t)((text + 4)))) = item;
   }
   return 0;
 }

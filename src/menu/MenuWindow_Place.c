@@ -19,28 +19,28 @@ uint32_t MenuWindow_Place(int32_t weight, char * length)
 {
   int32_t intValue1;
 
-  intValue1 = *(int32_t *)(length + 0x14);
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((length + 0x14))));
   if (*length == '\0') {
-    if (*(int32_t *)(weight + 0x3c) == 1) {
-      *(int32_t *)(weight + 0x20) =
-           (*(int32_t *)(intValue1 + 0x28) - *(int32_t *)(weight + 0x28) >> 1) + *(int32_t *)(intValue1 + 0x20);
+    if (*((int32_t *)igi_ptr((uintptr_t)((weight + 0x3c)))) == 1) {
+      *((int32_t *)igi_ptr((uintptr_t)((weight + 0x20)))) =
+           (*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x28)))) - *((int32_t *)igi_ptr((uintptr_t)((weight + 0x28)))) >> 1) + *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20))));
     }
   }
   else {
-    *(uint32_t *)(weight + 0x20) = *(uint32_t *)(length + 4);
-    *(int32_t *)(length + 4) =
-         *(int32_t *)(length + 4) + *(int32_t *)(weight + 0x28) + *(int32_t *)(length + 0xc);
+    *((uint32_t *)igi_ptr((uintptr_t)((weight + 0x20)))) = *((uint32_t *)igi_ptr((uintptr_t)((length + 4))));
+    *((int32_t *)igi_ptr((uintptr_t)((length + 4)))) =
+         *((int32_t *)igi_ptr((uintptr_t)((length + 4)))) + *((int32_t *)igi_ptr((uintptr_t)((weight + 0x28)))) + *((int32_t *)igi_ptr((uintptr_t)((length + 0xc))));
   }
   if (length[1] != '\0') {
-    *(uint32_t *)(weight + 0x24) = *(uint32_t *)(length + 8);
-    intValue1 = *(int32_t *)(weight + 0x2c);
+    *((uint32_t *)igi_ptr((uintptr_t)((weight + 0x24)))) = *((uint32_t *)igi_ptr((uintptr_t)((length + 8))));
+    intValue1 = *((int32_t *)igi_ptr((uintptr_t)((weight + 0x2c))));
     length[2] = '\x01';
-    *(int32_t *)(length + 8) = *(int32_t *)(length + 8) + intValue1 + *(int32_t *)(length + 0x10);
+    *((int32_t *)igi_ptr((uintptr_t)((length + 8)))) = *((int32_t *)igi_ptr((uintptr_t)((length + 8)))) + intValue1 + *((int32_t *)igi_ptr((uintptr_t)((length + 0x10))));
     return 0;
   }
-  if (*(int32_t *)(weight + 0x40) == 1) {
-    *(int32_t *)(weight + 0x24) =
-         (*(int32_t *)(intValue1 + 0x2c) - *(int32_t *)(weight + 0x2c) >> 1) + *(int32_t *)(intValue1 + 0x24);
+  if (*((int32_t *)igi_ptr((uintptr_t)((weight + 0x40)))) == 1) {
+    *((int32_t *)igi_ptr((uintptr_t)((weight + 0x24)))) =
+         (*((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x2c)))) - *((int32_t *)igi_ptr((uintptr_t)((weight + 0x2c)))) >> 1) + *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x24))));
   }
   length[2] = '\x01';
   return 0;

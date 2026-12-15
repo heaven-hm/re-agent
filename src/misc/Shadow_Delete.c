@@ -17,6 +17,6 @@
 
 uint32_t Shadow_Delete(int32_t shader)
 {
-  Task_Delete(*(uint32_t *)(shader + 0x74));
+  Task_Delete(*((uint32_t *)igi_ptr((uintptr_t)((shader + 0x74)))));
   return 0;
 }

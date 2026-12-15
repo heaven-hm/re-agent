@@ -19,7 +19,7 @@ uint32_t BoneObj_GetRootMotion(uint32_t * position, uint32_t * rotation, int32_t
 {
   int32_t motion;
 
-  motion = *(int32_t *)(*(int32_t *)(object + 8) + 0x80);
+  motion = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 8)))) + 0x80))));
   if (motion == 0) {
     if (position != (uint32_t *)0x0) {
       *position = 0;

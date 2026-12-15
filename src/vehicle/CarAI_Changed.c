@@ -20,23 +20,23 @@ uint32_t CarAI_Changed(int32_t aiState)
   int16_t type;
   int32_t byId;
 
-  byId = Task_FindById(*(uint32_t *)(aiState + 0x28));
-  *(int32_t *)(aiState + 0x4c) = byId;
+  byId = Task_FindById(*((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x28)))));
+  *((int32_t *)igi_ptr((uintptr_t)((aiState + 0x4c)))) = byId;
   if (byId != 0) {
     type = Car_GetType();
-    if (*(int16_t *)(*(int32_t *)(aiState + 0x4c) + 0x1c) != type) {
-      *(uint32_t *)(aiState + 0x4c) = 0;
+    if (*((int16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x4c)))) + 0x1c)))) != type) {
+      *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x4c)))) = 0;
     }
   }
-  byId = Task_FindById(*(uint32_t *)(aiState + 0x20));
-  *(int32_t *)(aiState + 0x2c) = byId;
+  byId = Task_FindById(*((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x20)))));
+  *((int32_t *)igi_ptr((uintptr_t)((aiState + 0x2c)))) = byId;
   if (byId != 0) {
     type = AIGraph_GetType();
-    if (*(int16_t *)(*(int32_t *)(aiState + 0x2c) + 0x1c) != type) {
-      *(uint32_t *)(aiState + 0x2c) = 0;
+    if (*((int16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x2c)))) + 0x1c)))) != type) {
+      *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x2c)))) = 0;
     }
   }
-  if (*(int32_t *)(aiState + 0x4c) != 0) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x4c)))) != 0) {
     CarAI_SendControl(aiState,0,0,0,0);
   }
   return 0;

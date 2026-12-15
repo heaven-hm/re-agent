@@ -19,27 +19,27 @@ uint32_t DiscardTerrain_Create(int32_t deltaTime)
 {
   uint32_t find;
 
-  *(uint32_t *)(deltaTime + 0xf8) = 0;
-  *(uint32_t *)(deltaTime + 0x100) = 0;
-  *(uint32_t *)(deltaTime + 0x108) = 0;
-  *(uint32_t *)(deltaTime + 0xf0) = 0;
-  *(uint32_t *)(deltaTime + 0x110) = 0;
-  *(uint32_t *)(deltaTime + 0x118) = 0;
-  *(uint32_t *)(deltaTime + 0x120) = 0;
-  *(uint32_t *)(deltaTime + 0x128) = 0;
-  *(uint32_t *)(deltaTime + 0x130) = 0;
-  *(uint32_t *)(deltaTime + 0xf4) = 0;
-  *(uint32_t *)(deltaTime + 0xfc) = 0;
-  *(uint32_t *)(deltaTime + 0x104) = 0;
-  *(uint32_t *)(deltaTime + 0x10c) = 0;
-  *(uint32_t *)(deltaTime + 0x114) = 0;
-  *(uint32_t *)(deltaTime + 0x11c) = 0;
-  *(uint32_t *)(deltaTime + 0x124) = 0;
-  *(uint32_t *)(deltaTime + 300) = 0;
-  *(uint32_t *)(deltaTime + 0x134) = 0;
-  *(uint32_t *)(deltaTime + 0x150) = 10;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0xf8)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x100)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x108)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0xf0)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x110)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x118)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x120)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x128)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x130)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0xf4)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0xfc)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x104)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x10c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x114)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x11c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x124)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 300)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x134)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x150)))) = 10;
   find = VirModel_Find(string_johan_0053c918);
   RigidDynCubeObj_Init(globalData_00a44344,deltaTime,find);
-  DynCube_Add(*(uint32_t *)(deltaTime + 0x68),deltaTime,(uint32_t *)(deltaTime + 0xf0),0x45800000,4);
+  DynCube_Add(*((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0x68)))),deltaTime,((uint32_t *)igi_ptr((uintptr_t)((deltaTime + 0xf0)))),0x45800000,4);
   return 0;
 }

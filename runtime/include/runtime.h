@@ -80,6 +80,15 @@ extern const SrcFuncMeta g_src_active_meta[];
 extern const uint32_t g_src_active_meta_count;
 extern int g_igi_src_native;
 uint32_t src_ret_mask_for(uint32_t addr);
+
+/* Per-function runtime instrumentation generated in src_dispatch.c.
+ * Counters are allocated in the generated dispatch unit and are atomically
+ * updated only when IGI_NATIVE_STATS or IGI_RUNTIME_REPORT enables them. */
+int src_stats_enabled(void);
+void src_stats_record_mismatch(uint32_t addr);
+void src_stats_record_failure(uint32_t addr);
+void src_stats_write_report(const char *path);
+
 int difftest_main(Ctx *c);
 void difftest_on_fatal(const char *msg);
 

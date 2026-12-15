@@ -17,8 +17,8 @@
 
 uint32_t Qvm_OpPushW(int32_t * virtualMachine)
 {
-  if (*(char *)(*virtualMachine + virtualMachine[5]) == '\x04') {
-    Qvm_PushInt(virtualMachine,(int32_t)*(int16_t *)((char *)(*virtualMachine + virtualMachine[5]) + 1));
+  if (*((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))) == '\x04') {
+    Qvm_PushInt(virtualMachine,(int32_t)*(int16_t *)(((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))) + 1));
     virtualMachine[5] = virtualMachine[5] + 3;
     return 0;
   }

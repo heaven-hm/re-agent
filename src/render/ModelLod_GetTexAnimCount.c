@@ -17,5 +17,5 @@
 
 uint32_t ModelLod_GetTexAnimCount(int32_t length)
 {
-  return *(uint32_t *)(*(int32_t *)(length + 0xc) + 0x10);
+  return *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0xc)))) + 0x10))));
 }

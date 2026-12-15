@@ -17,7 +17,7 @@
 
 uint32_t AmmoPickup_Run(int32_t task)
 {
-  if (*(char *)(task + 0x109) != '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((task + 0x109)))) != '\0') {
     Task_Delete(task);
   }
   return 0;

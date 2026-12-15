@@ -21,15 +21,15 @@ uint32_t Particle2D_Remove(int32_t task, int32_t index)
   int32_t intValue2;
   uint32_t uintValue3;
 
-  intValue1 = *(int32_t *)(task + 0xf0);
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((task + 0xf0))));
   if (intValue1 != 0) {
     if (intValue1 + -1 != index) {
-      intValue2 = *(int32_t *)(task + 0x6c);
-      uintValue3 = *(uint32_t *)(intValue2 + index * 4);
-      *(uint32_t *)(intValue2 + index * 4) = *(uint32_t *)(intValue2 + -4 + intValue1 * 4);
-      *(uint32_t *)(*(int32_t *)(task + 0x6c) + -4 + *(int32_t *)(task + 0xf0) * 4) = uintValue3;
+      intValue2 = *((int32_t *)igi_ptr((uintptr_t)((task + 0x6c))));
+      uintValue3 = *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + index * 4))));
+      *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + index * 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((intValue2 + -4 + intValue1 * 4))));
+      *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((task + 0x6c)))) + -4 + *((int32_t *)igi_ptr((uintptr_t)((task + 0xf0)))) * 4)))) = uintValue3;
     }
-    *(int32_t *)(task + 0xf0) = *(int32_t *)(task + 0xf0) + -1;
+    *((int32_t *)igi_ptr((uintptr_t)((task + 0xf0)))) = *((int32_t *)igi_ptr((uintptr_t)((task + 0xf0)))) + -1;
   }
   return 0;
 }

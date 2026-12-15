@@ -17,9 +17,9 @@
 
 uint32_t Rotor_FreeDef(uint32_t unused, int32_t * def)
 {
-  if (*(int32_t *)(*def + 0x2d4) != 0) {
-    Mem_Free(*(int32_t *)(*def + 0x2d4));
-    *(uint32_t *)(*def + 0x2d4) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((*def + 0x2d4)))) != 0) {
+    Mem_Free(*((int32_t *)igi_ptr((uintptr_t)((*def + 0x2d4)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((*def + 0x2d4)))) = 0;
   }
   return 0;
 }

@@ -19,9 +19,9 @@ uint32_t Grenade_DeleteHandler(int32_t group)
 {
   uint32_t world;
 
-  if (*(int32_t *)(group + 0x72c) != 0) {
-    TaskRef_Remove(*(int32_t *)(group + 0x72c));
-    *(uint32_t *)(group + 0x72c) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((group + 0x72c)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((group + 0x72c)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((group + 0x72c)))) = 0;
   }
   PhysicsObj_Free(group);
   world = Game_GetWorld(group);

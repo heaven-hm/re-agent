@@ -17,7 +17,7 @@
 
 uint32_t OffscreenBufferSprite_Draw(int32_t text)
 {
-  if (*(int16_t *)(text + 0x42) == 0) {
+  if (*((int16_t *)igi_ptr((uintptr_t)((text + 0x42)))) == 0) {
     OffscreenBufferSprite_RenderRect(text);
     return 0;
   }

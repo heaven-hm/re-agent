@@ -17,7 +17,7 @@
 
 uint32_t FlatWater_Delete(int32_t weight)
 {
-  *(uint32_t *)(globalData_00a44344 + 0xdfc) = 0;
-  DynCube_ListRemove(*(uint32_t *)(weight + 0x68),weight,0xffffffff);
+  *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a44344 + 0xdfc)))) = 0;
+  DynCube_ListRemove(*((uint32_t *)igi_ptr((uintptr_t)((weight + 0x68)))),weight,0xffffffff);
   return 0;
 }

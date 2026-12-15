@@ -17,5 +17,5 @@
 
 uint32_t Game_IsPaused(void)
 {
-  return ((uint32_t)(((uint64_t)((int3)((uint32_t)globalData_0057babc >> 8)) << 8) | ((uint64_t)(*(uint8_t *)(globalData_0057babc + 0xe0)) & 0xFFULL)));
+  return ((uint32_t)(((uint64_t)((int3)((uint32_t)globalData_0057babc >> 8)) << 8) | ((uint64_t)(*((uint8_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0xe0))))) & 0xFFULL)));
 }

@@ -17,8 +17,8 @@
 
 uint32_t MenuManager_RefreshScreen(int32_t minimap)
 {
-  if (*(int32_t *)(minimap + 0x30) != 0) {
-    MenuManager_ArrangeWindow(minimap,*(int32_t *)(minimap + 0x30));
+  if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x30)))) != 0) {
+    MenuManager_ArrangeWindow(minimap,*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x30)))));
   }
   return 0;
 }

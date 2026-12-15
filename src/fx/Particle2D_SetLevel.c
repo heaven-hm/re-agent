@@ -21,12 +21,12 @@ uint32_t Particle2D_SetLevel(int32_t particleSystem, uint32_t level)
   int32_t intValue2;
 
   intValue2 = 0;
-  if (0 < *(int32_t *)(particleSystem + 0xf0)) {
+  if (0 < *((int32_t *)igi_ptr((uintptr_t)((particleSystem + 0xf0))))) {
     do {
       intValue1 = intValue2 * 4;
       intValue2 = intValue2 + 1;
-      *(uint32_t *)(*(int32_t *)(*(int32_t *)(particleSystem + 0x6c) + intValue1) + 0x30) = level;
-    } while (intValue2 < *(int32_t *)(particleSystem + 0xf0));
+      *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((particleSystem + 0x6c)))) + intValue1)))) + 0x30)))) = level;
+    } while (intValue2 < *((int32_t *)igi_ptr((uintptr_t)((particleSystem + 0xf0)))));
   }
   return 0;
 }

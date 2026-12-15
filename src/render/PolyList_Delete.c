@@ -17,11 +17,11 @@
 
 uint32_t PolyList_Delete(int32_t param)
 {
-  if (*(int32_t *)(param + 0xa8) != 0) {
-    DynCube_ListRemove(*(uint32_t *)(param + 0x68),param,0);
+  if (*((int32_t *)igi_ptr((uintptr_t)((param + 0xa8)))) != 0) {
+    DynCube_ListRemove(*((uint32_t *)igi_ptr((uintptr_t)((param + 0x68)))),param,0);
   }
-  if (*(int32_t *)(param + 0xb4) != 0) {
-    TaskRef_Remove(*(int32_t *)(param + 0xb4));
+  if (*((int32_t *)igi_ptr((uintptr_t)((param + 0xb4)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((param + 0xb4)))));
   }
   return 0;
 }

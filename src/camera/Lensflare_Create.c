@@ -17,18 +17,18 @@
 
 uint32_t Lensflare_Create(int32_t length)
 {
-  *(uint32_t *)(length + 0x68) = globalData_00a44344;
-  *(uint32_t *)(length + 0x74) = 0x3f800000;
-  *(uint32_t *)(length + 0x78) = 0x3f800000;
-  *(uint32_t *)(length + 0x7c) = 0x3f800000;
-  *(uint32_t *)(length + 0x80) = 0x3f800000;
-  *(uint32_t *)(length + 0x84) = 0xffffffff;
-  *(uint32_t *)(length + 0x6c) = 0;
-  *(uint32_t *)(length + 0x70) = 0;
-  *(uint32_t *)(length + 0x88) = 0;
-  *(uint32_t *)(length + 0x8c) = 0;
-  *(uint32_t *)(length + 0x90) = 0;
-  *(uint32_t *)(length + 0x94) = 0;
-  DynCube_ListAdd(*(uint32_t *)(length + 0x68),length,0);
+  *((uint32_t *)igi_ptr((uintptr_t)((length + 0x68)))) = globalData_00a44344;
+  *((uint32_t *)igi_ptr((uintptr_t)((length + 0x74)))) = 0x3f800000;
+  *((uint32_t *)igi_ptr((uintptr_t)((length + 0x78)))) = 0x3f800000;
+  *((uint32_t *)igi_ptr((uintptr_t)((length + 0x7c)))) = 0x3f800000;
+  *((uint32_t *)igi_ptr((uintptr_t)((length + 0x80)))) = 0x3f800000;
+  *((uint32_t *)igi_ptr((uintptr_t)((length + 0x84)))) = 0xffffffff;
+  *((uint32_t *)igi_ptr((uintptr_t)((length + 0x6c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((length + 0x70)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((length + 0x88)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((length + 0x8c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((length + 0x90)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((length + 0x94)))) = 0;
+  DynCube_ListAdd(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x68)))),length,0);
   return 0;
 }

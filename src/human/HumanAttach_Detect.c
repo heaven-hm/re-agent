@@ -17,9 +17,9 @@
 
 uint32_t HumanAttach_Detect(int32_t human, uint8_t * quat)
 {
-  if ((((*(int32_t *)(quat + 8) == human) || (*(int32_t *)(quat + 8) == *(int32_t *)(human + 0x14)))
-      || (*(int32_t *)(quat + 0xc) == human)) ||
-     (*(int32_t *)(quat + 0xc) == *(int32_t *)(human + 0x14))) {
+  if ((((*((int32_t *)igi_ptr((uintptr_t)((quat + 8)))) == human) || (*((int32_t *)igi_ptr((uintptr_t)((quat + 8)))) == *((int32_t *)igi_ptr((uintptr_t)((human + 0x14))))))
+      || (*((int32_t *)igi_ptr((uintptr_t)((quat + 0xc)))) == human)) ||
+     (*((int32_t *)igi_ptr((uintptr_t)((quat + 0xc)))) == *((int32_t *)igi_ptr((uintptr_t)((human + 0x14)))))) {
     *quat = 0;
     return 0;
   }

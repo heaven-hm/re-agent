@@ -17,8 +17,8 @@
 
 uint32_t Grid_Free(int32_t group)
 {
-  Mem_Free(*(uint32_t *)(group + 0xc));
-  *(uint32_t *)(group + 0xc) = 0;
+  Mem_Free(*((uint32_t *)igi_ptr((uintptr_t)((group + 0xc)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0xc)))) = 0;
   Mem_Free(group);
   return 0;
 }

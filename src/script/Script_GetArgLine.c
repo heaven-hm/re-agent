@@ -19,8 +19,8 @@ uint32_t Script_GetArgLine(int32_t args, int32_t index)
 {
   uint32_t argLine;
 
-  if (*(int32_t *)(args + 4) == 0) {
-    return *(uint32_t *)(*(int32_t *)(*(int32_t *)(args + 8) + index * 4) + 0x24);
+  if (*((int32_t *)igi_ptr((uintptr_t)((args + 4)))) == 0) {
+    return *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((args + 8)))) + index * 4)))) + 0x24))));
   }
   argLine = Qvm_GetArgLine(args,index);
   return argLine;

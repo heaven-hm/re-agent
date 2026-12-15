@@ -161,6 +161,41 @@ static unsigned diff_region(uint32_t base, uint32_t len, const uint8_t *oracle_b
     return diffs;
 }
 
+/* ---- callee fakes ---------------------------------------------------------
+ * FAKE <addr> <nargs> <pop_bytes> <ret> replaces an *active* src/ callee with a
+ * stub that logs its arguments and returns <ret>. Faking only reaches functions
+ * with an rt_src_ entry (they consult g_native_hook first). CALLS <phase> dumps
+ * the log of the retail (0) or src (1) run of the last DIFF. */
+#define MAX_FAKES 64
+#define MAX_CALLS 4096
+typedef struct { uint32_t addr, nargs, pop, ret; } FakeFn;
+typedef struct { uint8_t phase; uint32_t addr, nargs, args[8]; } FakeCall;
+static FakeFn fakes[MAX_FAKES];
+static unsigned n_fakes;
+static FakeCall calls[MAX_CALLS];
+static unsigned n_calls;
+static uint8_t g_phase;
+
+static int fake_hook(uint32_t fn, Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, uint64_t *ret)
+{
+    (void)c; (void)ecx; (void)eax;
+    for (unsigned i = 0; i < n_fakes; i++) {
+        if (fakes[i].addr != fn)
+            continue;
+        if (n_calls < MAX_CALLS) {
+            FakeCall *k = &calls[n_calls++];
+            k->phase = g_phase;
+            k->addr = fn;
+            k->nargs = fakes[i].nargs > 8 ? 8 : fakes[i].nargs;
+            for (uint32_t a = 0; a < k->nargs; a++)
+                k->args[a] = RD32(esp + 4u + 4u * a);
+        }
+        *ret = ((uint64_t)(esp + 4u + fakes[i].pop) << 32) | fakes[i].ret;
+        return 1;
+    }
+    return -1;
+}
+
 /* Run one differential comparison of `addr` with `nargs` 32-bit stack arguments.
  * Returns: 0 = identical, 1 = DIFFERENT, -1 = faulted on synthetic input. */
 static int run_one_diff(Ctx *c, uint32_t addr, uint32_t ret_mask, int nargs, const uint32_t *args,
@@ -202,6 +237,8 @@ static int run_one_diff(Ctx *c, uint32_t addr, uint32_t ret_mask, int nargs, con
     if (sig != 0) {
         fault_armed = 0;
         arm_watchdog_ms(0);
+        if (g_phase == 1)
+            src_stats_record_failure(addr);
         g_igi_src_native = saved_src_native;
         g_native_decline = saved_decline;
         *c = c_saved;
@@ -219,6 +256,7 @@ static int run_one_diff(Ctx *c, uint32_t addr, uint32_t ret_mask, int nargs, con
     *c = c_entry;
     g_igi_src_native = 0;
     g_native_decline = addr;
+    g_phase = 0;
     uint64_t r_oracle = rt_call_indirect(c, addr, esp, c->r[1], c->r[0]);
     Ctx c_oracle = *c;
     save_snap(&oracle_snap);
@@ -229,6 +267,7 @@ static int run_one_diff(Ctx *c, uint32_t addr, uint32_t ret_mask, int nargs, con
     *c = c_entry;
     g_igi_src_native = 1;
     g_native_decline = 0;
+    g_phase = 1;
     uint64_t r_src = rt_call_indirect(c, addr, esp, c->r[1], c->r[0]);
     Ctx c_src = *c;
 
@@ -300,6 +339,8 @@ static int run_one_diff(Ctx *c, uint32_t addr, uint32_t ret_mask, int nargs, con
 
     if (out_writes)
         *out_writes = writes;
+    if (diffs)
+        src_stats_record_mismatch(addr);
     return diffs ? 1 : 0;
 }
 
@@ -315,6 +356,7 @@ static int stdio_loop(Ctx *c)
 {
     char line[65536];
     setvbuf(stdout, NULL, _IONBF, 0);
+    g_native_hook = fake_hook;
     printf("READY active=%u compiled=%u\n", g_src_active_meta_count, g_guest_func_count);
     while (fgets(line, sizeof(line), stdin)) {
         char *nl = strpbrk(line, "\r\n");
@@ -393,7 +435,49 @@ static int stdio_loop(Ctx *c)
             printf("\n");
             continue;
         }
+        if (strncmp(line, "FAKE ", 5) == 0) {
+            char *p = line + 5;
+            FakeFn f;
+            f.addr = (uint32_t)strtoul(p, &p, 16);
+            f.nargs = (uint32_t)strtoul(p, &p, 0);
+            f.pop = (uint32_t)strtoul(p, &p, 0);
+            f.ret = (uint32_t)strtoul(p, NULL, 16);
+            if (n_fakes < MAX_FAKES) {
+                fakes[n_fakes++] = f;
+                printf("OK\n");
+            } else {
+                printf("ERR too_many_fakes\n");
+            }
+            continue;
+        }
+        if (strcmp(line, "UNFAKE") == 0) {
+            n_fakes = 0;
+            printf("OK\n");
+            continue;
+        }
+        if (strncmp(line, "CALLS ", 6) == 0) {
+            unsigned want = (unsigned)strtoul(line + 6, NULL, 0);
+            for (unsigned i = 0; i < n_calls; i++) {
+                if (calls[i].phase != want)
+                    continue;
+                printf("CALL %08X", calls[i].addr);
+                for (uint32_t a = 0; a < calls[i].nargs; a++)
+                    printf(" %08X", calls[i].args[a]);
+                printf("\n");
+            }
+            printf("END\n");
+            continue;
+        }
+        if (strncmp(line, "REPORT", 6) == 0 && (line[6] == ' ' || line[6] == '\0')) {
+            const char *path = line + 6;
+            while (*path == ' ')
+                path++;
+            src_stats_write_report(*path ? path : NULL);
+            printf("OK\n");
+            continue;
+        }
         if (strncmp(line, "DIFF ", 5) == 0) {
+            n_calls = 0;
             char *p = line + 5;
             uint32_t fn = (uint32_t)strtoul(p, &p, 16);
             uint32_t rmask = (uint32_t)strtoul(p, &p, 16);

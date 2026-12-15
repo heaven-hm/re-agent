@@ -17,11 +17,11 @@
 
 uint32_t TextBox_Delete(int32_t textBox)
 {
-  if (*(int32_t *)(textBox + 0x94) != 0) {
-    Text_Free(*(int32_t *)(textBox + 0x94));
-    *(uint32_t *)(textBox + 0x94) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((textBox + 0x94)))) != 0) {
+    Text_Free(*((int32_t *)igi_ptr((uintptr_t)((textBox + 0x94)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((textBox + 0x94)))) = 0;
   }
-  *(uint32_t *)(textBox + 0x21a0) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((textBox + 0x21a0)))) = 0;
   VarString_Free(textBox + 0x21a4);
   VarString_Free(textBox + 0x21f4);
   return 0;

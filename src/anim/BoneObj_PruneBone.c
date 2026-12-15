@@ -19,9 +19,9 @@ uint32_t BoneObj_PruneBone(int32_t bone)
 {
   uint32_t uintValue1;
 
-  if (*(int32_t *)(bone + 0x80) != 0) {
-    uintValue1 = BoneObj_PruneBlendNode(*(int32_t *)(bone + 0x80));
-    *(uint32_t *)(bone + 0x80) = uintValue1;
+  if (*((int32_t *)igi_ptr((uintptr_t)((bone + 0x80)))) != 0) {
+    uintValue1 = BoneObj_PruneBlendNode(*((int32_t *)igi_ptr((uintptr_t)((bone + 0x80)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((bone + 0x80)))) = uintValue1;
   }
   return 0;
 }

@@ -17,8 +17,8 @@
 
 uint32_t StationaryGun_Release(int32_t object)
 {
-  HumanView_ClearCamOverride(*(uint32_t *)(*(int32_t *)(object + 0x208) + 0x4ec));
-  *(uint32_t *)(object + 0x208) = 0;
-  *(uint8_t *)(object + 0x21c) = 0;
+  HumanView_ClearCamOverride(*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 0x208)))) + 0x4ec)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((object + 0x208)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((object + 0x21c)))) = 0;
   return 0;
 }

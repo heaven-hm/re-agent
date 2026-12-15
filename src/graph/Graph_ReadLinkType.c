@@ -20,7 +20,7 @@ uint32_t Graph_ReadLinkType(int32_t vector)
   uint32_t uintValue1;
 
   GraphStream_ReadValue(vector,&globalData_00a76d24,0);
-  uintValue1 = Graph_AddLink(*(uint32_t *)(vector + 4),globalData_00a77258,globalData_00a77254,globalData_00a76d24);
-  *(uint32_t *)(vector + 0xc) = uintValue1;
+  uintValue1 = Graph_AddLink(*((uint32_t *)igi_ptr((uintptr_t)((vector + 4)))),globalData_00a77258,globalData_00a77254,globalData_00a76d24);
+  *((uint32_t *)igi_ptr((uintptr_t)((vector + 0xc)))) = uintValue1;
   return 0;
 }

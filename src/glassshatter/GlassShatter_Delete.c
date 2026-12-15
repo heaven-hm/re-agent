@@ -17,6 +17,6 @@
 
 uint32_t GlassShatter_Delete(int32_t group)
 {
-  Task_Delete(*(uint32_t *)(group + 0x2b040));
+  Task_Delete(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x2b040)))));
   return 0;
 }

@@ -20,9 +20,9 @@ uint32_t Movie_SetFont(int32_t matrix, int32_t index, int32_t name)
   uint32_t uintValue1;
 
   if ((((-1 < index) && (index < 4)) && (name != 0)) &&
-     ((matrix != 0 && (*(int32_t *)(matrix + 0x1b8 + index * 4) == 0)))) {
+     ((matrix != 0 && (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x1b8 + index * 4)))) == 0)))) {
     uintValue1 = Sprite_New(name);
-    *(uint32_t *)(matrix + 0x1b8 + index * 4) = uintValue1;
+    *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0x1b8 + index * 4)))) = uintValue1;
   }
   return 0;
 }

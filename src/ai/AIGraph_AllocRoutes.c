@@ -21,14 +21,14 @@ uint32_t AIGraph_AllocRoutes(int32_t group)
   uint32_t alloc;
 
   Mem_PushMode(1);
-  if (*(int32_t *)(group + 0xb8) != 0) {
-    Mem_Free(*(int32_t *)(group + 0xb8));
-    *(uint32_t *)(group + 0xb8) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((group + 0xb8)))) != 0) {
+    Mem_Free(*((int32_t *)igi_ptr((uintptr_t)((group + 0xb8)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((group + 0xb8)))) = 0;
   }
-  intValue1 = *(int32_t *)(group + 0x58);
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((group + 0x58))));
   if (1 < intValue1) {
     alloc = Mem_Alloc(intValue1 * intValue1 * 8,4);
-    *(uint32_t *)(group + 0xb8) = alloc;
+    *((uint32_t *)igi_ptr((uintptr_t)((group + 0xb8)))) = alloc;
     AIGraph_ClearRoutes(group);
   }
   Mem_PopMode();

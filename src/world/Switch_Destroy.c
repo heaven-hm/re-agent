@@ -17,8 +17,8 @@
 
 uint32_t Switch_Destroy(int32_t text)
 {
-  if (*(char *)(text + 0x220) != '\0') {
-    *(uint8_t *)(text + 0x1c2) = 1;
+  if (*((char *)igi_ptr((uintptr_t)((text + 0x220)))) != '\0') {
+    *((uint8_t *)igi_ptr((uintptr_t)((text + 0x1c2)))) = 1;
   }
   return 0;
 }

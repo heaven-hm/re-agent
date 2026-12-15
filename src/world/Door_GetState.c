@@ -17,11 +17,11 @@
 
 int32_t Door_GetState(int32_t data)
 {
-  if (*(char *)(data + 0x199) != '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((data + 0x199)))) != '\0') {
     return 0;
   }
-  if (*(char *)(data + 0x19a) == '\0') {
-    return 3 - (uint32_t)(*(char *)(data + 0x290) != '\0');
+  if (*((char *)igi_ptr((uintptr_t)((data + 0x19a)))) == '\0') {
+    return 3 - (uint32_t)(*((char *)igi_ptr((uintptr_t)((data + 0x290)))) != '\0');
   }
   return 1;
 }

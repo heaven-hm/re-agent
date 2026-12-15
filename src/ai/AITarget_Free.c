@@ -17,8 +17,8 @@
 
 uint32_t AITarget_Free(int32_t task)
 {
-  TaskRef_Remove(*(uint32_t *)(task + 0xc));
-  *(uint8_t *)(task + 8) = 0;
+  TaskRef_Remove(*((uint32_t *)igi_ptr((uintptr_t)((task + 0xc)))));
+  *((uint8_t *)igi_ptr((uintptr_t)((task + 8)))) = 0;
   List_Remove(task);
   return 0;
 }

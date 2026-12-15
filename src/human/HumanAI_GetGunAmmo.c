@@ -20,7 +20,7 @@ uint32_t HumanAI_GetGunAmmo(int32_t aiState)
   int32_t get;
   uint32_t localVar_8 [2];
 
-  get = WeaponSlots_Get(*(int32_t *)(aiState + 0x14) + 0x4c4,0);
+  get = WeaponSlots_Get(*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x14)))) + 0x4c4,0);
   if (get == 0) {
     return 0;
   }

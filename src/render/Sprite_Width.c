@@ -17,5 +17,5 @@
 
 int32_t Sprite_Width(int32_t text)
 {
-  return (int32_t)*(int16_t *)(*(int32_t *)(text + 8) + 0xc + (uint32_t)*(uint16_t *)(text + 0x14) * 0x24);
+  return (int32_t)*((int16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((text + 8)))) + 0xc + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((text + 0x14)))) * 0x24))));
 }

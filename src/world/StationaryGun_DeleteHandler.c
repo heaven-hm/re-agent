@@ -21,6 +21,6 @@ uint32_t StationaryGun_DeleteHandler(int32_t object)
 
   taskList0 = Game_GetTaskList0(object);
   QTaskList_Remove(taskList0);
-  DynCube_Remove(*(uint32_t *)(object + 0x68),object);
+  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x68)))),object);
   return 0;
 }

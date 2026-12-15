@@ -17,7 +17,7 @@
 
 uint32_t TaskNote_Free(int32_t note)
 {
-  TaskRef_Remove(*(uint32_t *)(note + 8));
+  TaskRef_Remove(*((uint32_t *)igi_ptr((uintptr_t)((note + 8)))));
   List_Remove(note);
   Mem_Free(note);
   return 0;

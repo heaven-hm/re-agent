@@ -19,10 +19,10 @@ uint32_t AlarmLight_Destroy(int32_t alphaAngle)
 {
   uint32_t find;
 
-  if (*(char *)(alphaAngle + 0x1a1) == '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((alphaAngle + 0x1a1)))) == '\0') {
     Explosion_Spawn(alphaAngle + 0x20,1,0,0x3d4ccccd,0x45800000,0,0x45000000,5,2,0,string_1009_01_1_0053bc88,
                  alphaAngle + 0x180,0x15,2,0x46a00000,0);
-    *(uint8_t *)(alphaAngle + 0x1a1) = 1;
+    *((uint8_t *)igi_ptr((uintptr_t)((alphaAngle + 0x1a1)))) = 1;
     find = VirModel_Find(alphaAngle + 0x150);
     RigidDynCubeObj_SetModel(alphaAngle,find);
   }

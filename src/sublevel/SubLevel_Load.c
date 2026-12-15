@@ -20,7 +20,7 @@ uint32_t SubLevel_Load(int32_t text)
   int32_t open_004B1510;
 
   Task_DeleteChildren(text);
-  if (*(char *)(text + 0x20) != '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((text + 0x20)))) != '\0') {
     open_004B1510 = File_Open_004B1510(text + 0x20,&globalData_0053b604);
     if (open_004B1510 != 0) {
       File_Close(open_004B1510);

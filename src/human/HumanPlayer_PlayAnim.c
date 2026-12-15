@@ -17,6 +17,6 @@
 
 uint32_t HumanPlayer_PlayAnim(int32_t human, uint32_t anim, uint32_t loop, uint32_t blend)
 {
-  Anim_Play(*(int32_t *)(human + 0x4ec) + 0x68,0,anim,loop,blend);
+  Anim_Play(*((int32_t *)igi_ptr((uintptr_t)((human + 0x4ec)))) + 0x68,0,anim,loop,blend);
   return 0;
 }

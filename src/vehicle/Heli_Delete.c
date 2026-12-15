@@ -24,7 +24,7 @@ uint32_t Heli_Delete(int32_t handle)
   DynCube_Remove(world);
   world = Game_GetTaskList3(handle);
   QTaskList_Remove(world);
-  QTaskList_Free(*(uint32_t *)(handle + 0x748));
+  QTaskList_Free(*((uint32_t *)igi_ptr((uintptr_t)((handle + 0x748)))));
   Heli_StopSound(handle);
   VarString_Free(handle + 0x758);
   VarString_Free(handle + 0x7a8);

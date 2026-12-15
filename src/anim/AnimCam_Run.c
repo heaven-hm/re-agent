@@ -18,11 +18,11 @@
 uint32_t AnimCam_Run(int32_t count)
 {
   if ((globalData_00c28c9b & 0x80) != 0) {
-    *(uint8_t *)(count + 0x19f) = 0;
+    *((uint8_t *)igi_ptr((uintptr_t)((count + 0x19f)))) = 0;
   }
-  *(uint8_t *)(count + 0xd4) = 0;
-  if (*(char *)(count + 0x19f) != '\0') {
-    *(uint8_t *)(count + 0xd4) = 1;
+  *((uint8_t *)igi_ptr((uintptr_t)((count + 0xd4)))) = 0;
+  if (*((char *)igi_ptr((uintptr_t)((count + 0x19f)))) != '\0') {
+    *((uint8_t *)igi_ptr((uintptr_t)((count + 0xd4)))) = 1;
   }
   AnimCam_Update(count);
   return 0;

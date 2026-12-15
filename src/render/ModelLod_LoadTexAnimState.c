@@ -24,17 +24,17 @@ uint32_t ModelLod_LoadTexAnimState(int32_t length, uint32_t * input)
 
   if (input != (uint32_t *)0x0) {
     intValue4 = 0;
-    intValue2 = *(int32_t *)(length + 0xc);
-    if (0 < *(int32_t *)(intValue2 + 0x10)) {
+    intValue2 = *((int32_t *)igi_ptr((uintptr_t)((length + 0xc))));
+    if (0 < *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x10))))) {
       intValue3 = 0;
       do {
         uintValue1 = *input;
         intValue4 = intValue4 + 1;
         input = input + 1;
-        *(uint32_t *)(*(int32_t *)(intValue2 + 0x14) + 4 + intValue3) = uintValue1;
-        intValue2 = *(int32_t *)(length + 0xc);
+        *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x14)))) + 4 + intValue3)))) = uintValue1;
+        intValue2 = *((int32_t *)igi_ptr((uintptr_t)((length + 0xc))));
         intValue3 = intValue3 + 0x14;
-      } while (intValue4 < *(int32_t *)(intValue2 + 0x10));
+      } while (intValue4 < *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x10)))));
     }
   }
   return 0;

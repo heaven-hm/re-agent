@@ -17,8 +17,8 @@
 
 uint32_t ComputerButtonItem_Delete(int32_t item)
 {
-  if (*(int32_t *)(item + 0x84) != 0) {
-    Text_Free(*(int32_t *)(item + 0x84));
+  if (*((int32_t *)igi_ptr((uintptr_t)((item + 0x84)))) != 0) {
+    Text_Free(*((int32_t *)igi_ptr((uintptr_t)((item + 0x84)))));
   }
   return 0;
 }

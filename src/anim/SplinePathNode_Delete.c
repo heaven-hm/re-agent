@@ -17,6 +17,6 @@
 
 uint32_t SplinePathNode_Delete(int32_t num)
 {
-  SplinePath_RemoveNode(*(uint32_t *)(num + 0x14),num);
+  SplinePath_RemoveNode(*((uint32_t *)igi_ptr((uintptr_t)((num + 0x14)))),num);
   return 0;
 }

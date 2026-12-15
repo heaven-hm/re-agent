@@ -17,11 +17,11 @@
 
 uint32_t IntroScreen_Delete(int32_t text)
 {
-  if (*(int32_t *)(text + 0x30) != 0) {
-    Resource_Flush(*(int32_t *)(text + 0x30));
+  if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x30)))) != 0) {
+    Resource_Flush(*((int32_t *)igi_ptr((uintptr_t)((text + 0x30)))));
   }
-  if (*(int32_t *)(text + 0x2c) != 0) {
-    Movie_Close(*(int32_t *)(text + 0x2c));
+  if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x2c)))) != 0) {
+    Movie_Close(*((int32_t *)igi_ptr((uintptr_t)((text + 0x2c)))));
   }
   return 0;
 }

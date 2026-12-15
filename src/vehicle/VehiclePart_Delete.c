@@ -17,6 +17,6 @@
 
 uint32_t VehiclePart_Delete(int32_t param)
 {
-  DynCube_Remove(*(uint32_t *)(param + 0x68),param);
+  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((param + 0x68)))),param);
   return 0;
 }

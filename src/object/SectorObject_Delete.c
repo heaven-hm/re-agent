@@ -19,11 +19,11 @@ uint32_t SectorObject_Delete(int32_t sectorObj)
 {
   Sector_RemoveAllObjects(sectorObj);
   Pool_Free(sectorObj + 0x130);
-  if (*(int32_t *)(sectorObj + 0xe8) != 0) {
-    Task_Delete(*(int32_t *)(sectorObj + 0xe8));
+  if (*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0xe8)))) != 0) {
+    Task_Delete(*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0xe8)))));
   }
-  if (*(int32_t *)(sectorObj + 0x148) != 0) {
-    Task_Delete(*(int32_t *)(sectorObj + 0x148));
+  if (*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0x148)))) != 0) {
+    Task_Delete(*((int32_t *)igi_ptr((uintptr_t)((sectorObj + 0x148)))));
   }
   return 0;
 }

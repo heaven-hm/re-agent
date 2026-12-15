@@ -17,8 +17,8 @@
 
 uint32_t AIDetector_RemoveSlot(int32_t text)
 {
-  TaskRef_Remove(*(uint32_t *)(text + 8));
-  *(uint8_t *)(text + 0x2a) = 0;
+  TaskRef_Remove(*((uint32_t *)igi_ptr((uintptr_t)((text + 8)))));
+  *((uint8_t *)igi_ptr((uintptr_t)((text + 0x2a)))) = 0;
   List_Remove(text);
   return 0;
 }

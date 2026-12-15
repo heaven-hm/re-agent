@@ -22,7 +22,7 @@ uint32_t Plane_Delete(int32_t param)
   Vehicle_Free(param);
   world = Game_GetWorld(param);
   DynCube_Remove(world);
-  QTaskList_Free(*(uint32_t *)(param + 0x828));
+  QTaskList_Free(*((uint32_t *)igi_ptr((uintptr_t)((param + 0x828)))));
   VarString_Free(param + 0x838);
   Plane_StopSound(param);
   return 0;

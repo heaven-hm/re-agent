@@ -17,5 +17,5 @@
 
 int32_t ModelLod_GetAttach(int32_t length, int32_t index)
 {
-  return *(int32_t *)(*(int32_t *)(*(int32_t *)(length + 0xc) + 0xc) + 0x8c) + index * 0x44;
+  return *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0xc)))) + 0xc)))) + 0x8c)))) + index * 0x44;
 }

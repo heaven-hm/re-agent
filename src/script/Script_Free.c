@@ -17,12 +17,12 @@
 
 uint32_t Script_Free(int32_t text)
 {
-  if (*(int32_t *)(text + 0x8c) == 0) {
+  if (*((int32_t *)igi_ptr((uintptr_t)((text + 0x8c)))) == 0) {
     Resource_Unload(text);
     Mem_Free(text);
     return 0;
   }
-  Qvm_Free(*(int32_t *)(text + 0x8c));
+  Qvm_Free(*((int32_t *)igi_ptr((uintptr_t)((text + 0x8c)))));
   Mem_Free(text);
   return 0;
 }

@@ -31,6 +31,6 @@ uint32_t LocalDevice_Seek(uint32_t dev, int32_t filePtr, uint32_t offset, int32_
     }
     uintValue1 = 2;
   }
-  Crt_FileSeek(*(uint32_t *)(filePtr + 0x98),offset,uintValue1);
+  Crt_FileSeek(*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x98)))),offset,uintValue1);
   return 0;
 }

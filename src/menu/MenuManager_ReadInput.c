@@ -21,26 +21,26 @@ uint32_t MenuManager_ReadInput(int32_t minimap)
   uint32_t uintValue2;
   int32_t intValue3;
 
-  intValue3 = *(int32_t *)(minimap + 0xc0);
-  *(uint8_t *)(minimap + 0x27d0) = 0;
-  *(uint8_t *)(minimap + 0x27d1) = 0;
+  intValue3 = *((int32_t *)igi_ptr((uintptr_t)((minimap + 0xc0))));
+  *((uint8_t *)igi_ptr((uintptr_t)((minimap + 0x27d0)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((minimap + 0x27d1)))) = 0;
   if ((globalData_00c28f8c & 0x100) == 0) {
     if ((globalData_00c28f8c & 0x200) == 0) {
-      *(uint32_t *)(minimap + 0x27d4) = 0;
+      *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x27d4)))) = 0;
     }
     else {
-      *(uint32_t *)(minimap + 0x27d4) = 1;
+      *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x27d4)))) = 1;
     }
   }
   else {
-    *(uint32_t *)(minimap + 0x27d4) = 0xffffffff;
+    *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x27d4)))) = 0xffffffff;
   }
-  if (*(char *)(minimap + 0x26c2) != '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((minimap + 0x26c2)))) != '\0') {
     count = Keys_GetCount();
     while (count != 0) {
       uintValue2 = Keys_Pop();
-      if ((*(int32_t *)(minimap + 0x34) != 0) &&
-         (count = DialogWindow_IsHorizontal(*(int32_t *)(minimap + 0x34)), count != 0)) {
+      if ((*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x34)))) != 0) &&
+         (count = DialogWindow_IsHorizontal(*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x34))))), count != 0)) {
         switch(uintValue2) {
         case 0xfffffffc:
           uintValue2 = 0xfffffffe;
@@ -57,28 +57,28 @@ uint32_t MenuManager_ReadInput(int32_t minimap)
       }
       switch(uintValue2) {
       case 0xfffffff5:
-        *(uint8_t *)(minimap + 0x27d1) = 1;
+        *((uint8_t *)igi_ptr((uintptr_t)((minimap + 0x27d1)))) = 1;
         break;
       case 0xfffffff8:
-        *(uint8_t *)(minimap + 0x27d0) = 1;
+        *((uint8_t *)igi_ptr((uintptr_t)((minimap + 0x27d0)))) = 1;
         break;
       case 0xfffffff9:
       case 0xfffffffe:
       case 0xffffffff:
-        if (*(int32_t *)(minimap + 0x38) != 0) {
-          *(uint32_t *)(*(int32_t *)(minimap + 0x38) + 0x50) = uintValue2;
+        if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x38)))) != 0) {
+          *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x38)))) + 0x50)))) = uintValue2;
         }
         break;
       case 0xfffffffc:
         intValue3 = intValue3 + 1;
-        if (*(int32_t *)(minimap + 0xbc) <= intValue3) {
+        if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0xbc)))) <= intValue3) {
           intValue3 = 0;
         }
         goto label_00418651;
       case 0xfffffffd:
         intValue3 = intValue3 + -1;
         if (intValue3 < 0) {
-          intValue3 = *(int32_t *)(minimap + 0xbc) + -1;
+          intValue3 = *((int32_t *)igi_ptr((uintptr_t)((minimap + 0xbc)))) + -1;
         }
 label_00418651:
         MenuManager_SetFocus(minimap,intValue3);

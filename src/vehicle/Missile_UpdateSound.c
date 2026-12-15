@@ -17,8 +17,8 @@
 
 uint32_t Missile_UpdateSound(int32_t matrix)
 {
-  if (*(int32_t *)(matrix + 0x890) != 0) {
-    Sound_SetPos(*(int32_t *)(matrix + 0x890),matrix + 0x20);
+  if (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x890)))) != 0) {
+    Sound_SetPos(*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x890)))),matrix + 0x20);
   }
   return 0;
 }

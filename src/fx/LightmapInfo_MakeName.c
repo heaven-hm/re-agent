@@ -35,8 +35,8 @@ uint32_t LightmapInfo_MakeName(int32_t listItem)
     intValue5 = 0;
     if (0 < globalData_00a83a08) {
       do {
-        intValue3 = Crt_StringSearch(*(int32_t *)(*(int32_t *)(globalData_00a83a04 + intValue5 * 4) * globalData_00a83a10 +
-                                            globalData_00a83a00) + 0x78,localVar_100);
+        intValue3 = Crt_StringSearch(*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((globalData_00a83a04 + intValue5 * 4)))) * globalData_00a83a10 +
+                                            globalData_00a83a00)))) + 0x78,localVar_100);
         if (intValue3 != 0) {
           byteValue1 = true;
           break;

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import dataclasses
 import hashlib
+import json
 import os
 import struct
 import subprocess
@@ -100,7 +101,12 @@ def verify_retail_sha256(exe_path: Path) -> str:
 class Emu:
     """Persistent differential test session against `igi1` + `IGI.EXE`."""
 
-    def __init__(self, igi1_bin: Path | None = None, exe_path: Path | None = None) -> None:
+    def __init__(
+        self,
+        igi1_bin: Path | None = None,
+        exe_path: Path | None = None,
+        extra_env: dict[str, str] | None = None,
+    ) -> None:
         self.igi1_bin = igi1_bin or find_igi1_binary()
         self.exe_path = exe_path or find_retail_exe()
         verify_retail_sha256(self.exe_path)
@@ -110,6 +116,8 @@ class Emu:
         env["IGI_EXE"] = str(self.exe_path)
         env["IGI_HEADLESS"] = "1"
         env["IGI_DIFFTEST"] = "stdio"
+        if extra_env:
+            env.update(extra_env)
 
         self._proc = subprocess.Popen(
             [str(self.igi1_bin)],
@@ -244,6 +252,34 @@ class Emu:
             self.write(addr, bytes([value & 0xFF]))
             return value & 0xFF
         return self.read(addr, 1)[0]
+
+    def fake(self, addr: int, nargs: int = 0, pop: int = 0, ret: int = 0) -> None:
+        """Replace an active src/ callee with a logging stub (see runtime/src/difftest.c)."""
+        resp = self._cmd(f"FAKE {addr:08X} {nargs} {pop} {ret & 0xFFFFFFFF:08X}")
+        if resp != "OK":
+            raise RuntimeError(f"FAKE {addr:08X}: {resp}")
+
+    def unfake(self) -> None:
+        self._cmd("UNFAKE")
+
+    def calls(self, phase: int) -> list[tuple[int, list[int]]]:
+        """Faked-callee log of the last DIFF: phase 0 = retail run, 1 = src run."""
+        self._proc.stdin.write(f"CALLS {phase}\n")
+        self._proc.stdin.flush()
+        out = []
+        while True:
+            line = self._readline()
+            if line == "END":
+                return out
+            parts = line.split()
+            out.append((int(parts[1], 16), [int(x, 16) for x in parts[2:]]))
+
+    def report(self, path: str | Path) -> dict:
+        """Write the generated runtime coverage report and return its JSON contents."""
+        resp = self._cmd(f"REPORT {path}")
+        if resp != "OK":
+            raise RuntimeError(f"REPORT failed: {resp}")
+        return json.loads(Path(path).read_text())
 
     def diff(self, target: str | int | ActiveFunc, *args: int, ret_mask: int | None = None) -> DiffResult:
         if isinstance(target, ActiveFunc):

@@ -17,5 +17,5 @@
 
 int32_t AIGraph_GetRoute(int32_t group, int32_t from, int32_t targetOffset)
 {
-  return *(int32_t *)(group + 0xb8) + (*(int32_t *)(group + 0x58) * targetOffset + from) * 8;
+  return *((int32_t *)igi_ptr((uintptr_t)((group + 0xb8)))) + (*((int32_t *)igi_ptr((uintptr_t)((group + 0x58)))) * targetOffset + from) * 8;
 }

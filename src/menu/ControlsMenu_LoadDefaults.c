@@ -30,8 +30,8 @@ uint32_t ControlsMenu_LoadDefaults(uint32_t cameraMode)
     do {
       binding = ControlsMenu_FindBinding(intValue5);
       key = ControlsMenu_FindKey
-                        (*(uint32_t *)(defaultKeys + 4 + binding * 0xc),
-                         *(uint32_t *)(defaultKeys + 8 + binding * 0xc));
+                        (*((uint32_t *)igi_ptr((uintptr_t)((defaultKeys + 4 + binding * 0xc)))),
+                         *((uint32_t *)igi_ptr((uintptr_t)((defaultKeys + 8 + binding * 0xc)))));
       ControlsMenu_SetBinding(cameraMode,intValue5,key);
       intValue5 = intValue5 + 1;
     } while (intValue5 < actionCount);

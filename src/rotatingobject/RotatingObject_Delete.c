@@ -17,12 +17,12 @@
 
 uint32_t RotatingObject_Delete(int32_t task)
 {
-  DynCube_Remove(*(uint32_t *)(task + 0x68),task);
-  if (*(int32_t *)(task + 0x1a0) != 0) {
-    TaskRef_Remove(*(int32_t *)(task + 0x1a0));
+  DynCube_Remove(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x68)))),task);
+  if (*((int32_t *)igi_ptr((uintptr_t)((task + 0x1a0)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((task + 0x1a0)))));
   }
-  if (*(int32_t *)(task + 0x1a4) != 0) {
-    QTaskList_Free(*(int32_t *)(task + 0x1a4));
+  if (*((int32_t *)igi_ptr((uintptr_t)((task + 0x1a4)))) != 0) {
+    QTaskList_Free(*((int32_t *)igi_ptr((uintptr_t)((task + 0x1a4)))));
   }
   VarString_Free(task + 0x1ac);
   return 0;

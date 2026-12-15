@@ -17,12 +17,12 @@
 
 uint32_t Viewport_Delete(int32_t vector)
 {
-  QTaskList_Free(*(uint32_t *)(vector + 0xc4));
+  QTaskList_Free(*((uint32_t *)igi_ptr((uintptr_t)((vector + 0xc4)))));
   globalData_00a5ec60 = globalData_00a5ec60 + -1;
   if (globalData_00a5ec60 == 0) {
     Debug_Log();
   }
   Scene_Free(vector + 0x54);
-  ViewSlot_Free(*(uint32_t *)(vector + 0xac));
+  ViewSlot_Free(*((uint32_t *)igi_ptr((uintptr_t)((vector + 0xac)))));
   return 0;
 }

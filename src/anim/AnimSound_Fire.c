@@ -21,7 +21,7 @@ uint32_t AnimSound_Fire(uint32_t task, uint32_t * filePtr)
   int32_t intValue2;
 
   intValue2 = filePtr[1];
-  if (*(char *)(intValue2 + 0x20) == '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((intValue2 + 0x20)))) == '\0') {
     dynamic = Level_GetDynamic();
     intValue2 = Sound_Play(dynamic,intValue2);
     if (intValue2 != 0) {

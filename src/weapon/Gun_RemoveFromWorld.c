@@ -19,10 +19,10 @@ uint32_t Gun_RemoveFromWorld(int32_t group)
 {
   uint32_t world;
 
-  if (*(char *)(group + 0xf0) != '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((group + 0xf0)))) != '\0') {
     world = Game_GetWorld(group);
     DynCube_Remove(world);
-    *(uint8_t *)(group + 0xf0) = 0;
+    *((uint8_t *)igi_ptr((uintptr_t)((group + 0xf0)))) = 0;
   }
   return 0;
 }

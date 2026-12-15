@@ -17,8 +17,8 @@
 
 uint32_t Qvm_OpPushB(int32_t * virtualMachine)
 {
-  if (*(char *)(*virtualMachine + virtualMachine[5]) == '\x03') {
-    Qvm_PushInt(virtualMachine,(int32_t)((char *)(*virtualMachine + virtualMachine[5]))[1]);
+  if (*((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))) == '\x03') {
+    Qvm_PushInt(virtualMachine,(int32_t)(((char *)igi_ptr((uintptr_t)((*virtualMachine + virtualMachine[5])))))[1]);
     virtualMachine[5] = virtualMachine[5] + 2;
     return 0;
   }

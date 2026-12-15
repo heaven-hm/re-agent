@@ -19,6 +19,6 @@ uint32_t Sector_Delete(int32_t text)
 {
   Sector_RemoveAllObjects(text);
   Pool_Free(text + 0x130);
-  Task_Delete(*(uint32_t *)(text + 0xe8));
+  Task_Delete(*((uint32_t *)igi_ptr((uintptr_t)((text + 0xe8)))));
   return 0;
 }

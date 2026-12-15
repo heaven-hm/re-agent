@@ -17,8 +17,8 @@
 
 uint32_t PushButton_Draw(int32_t valueB)
 {
-  if (*(int32_t *)(valueB + 0x78) != 0) {
-    Text_DrawAlt(*(int32_t *)(valueB + 0x78));
+  if (*((int32_t *)igi_ptr((uintptr_t)((valueB + 0x78)))) != 0) {
+    Text_DrawAlt(*((int32_t *)igi_ptr((uintptr_t)((valueB + 0x78)))));
   }
   return 0;
 }

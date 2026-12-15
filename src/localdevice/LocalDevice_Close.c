@@ -17,7 +17,7 @@
 
 uint32_t LocalDevice_Close(uint32_t dev, int32_t filePtr)
 {
-  *(uint32_t *)(filePtr + 0xa8) = 0;
-  Crt_FileClose(*(uint32_t *)(filePtr + 0x98));
+  *((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0xa8)))) = 0;
+  Crt_FileClose(*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x98)))));
   return 0;
 }

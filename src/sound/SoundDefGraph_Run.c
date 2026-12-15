@@ -17,7 +17,7 @@
 
 uint32_t SoundDefGraph_Run(int32_t text)
 {
-  if (*(char *)(text + 0xd5) == '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((text + 0xd5)))) == '\0') {
     SoundDefGraph_Update(text);
     return 0;
   }

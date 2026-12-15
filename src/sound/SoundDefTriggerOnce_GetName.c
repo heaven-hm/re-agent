@@ -17,8 +17,8 @@
 
 uint32_t SoundDefTriggerOnce_GetName(int32_t text, uint32_t * out)
 {
-  if (*(char *)(text + 0xe3) != '\0') {
-    *out = (char *)(text + 0xe3);
+  if (*((char *)igi_ptr((uintptr_t)((text + 0xe3)))) != '\0') {
+    *out = ((char *)igi_ptr((uintptr_t)((text + 0xe3))));
   }
   return 0;
 }

@@ -18,8 +18,8 @@
 uint32_t Voice_ReadPcm(uint32_t destination, int32_t vector, int32_t frames, int32_t frameBytes)
 {
   if (0 < frames) {
-    File_Read(*(uint32_t *)(vector + 0x18),destination,frames * frameBytes);
-    File_Flush(*(uint32_t *)(vector + 0x18));
+    File_Read(*((uint32_t *)igi_ptr((uintptr_t)((vector + 0x18)))),destination,frames * frameBytes);
+    File_Flush(*((uint32_t *)igi_ptr((uintptr_t)((vector + 0x18)))));
   }
   return 0;
 }

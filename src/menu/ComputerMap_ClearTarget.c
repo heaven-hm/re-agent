@@ -17,9 +17,9 @@
 
 uint32_t ComputerMap_ClearTarget(int32_t map)
 {
-  if (*(int32_t *)(map + 0x90) != 0) {
-    TaskRef_Remove(*(int32_t *)(map + 0x90));
-    *(uint32_t *)(map + 0x90) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((map + 0x90)))) != 0) {
+    TaskRef_Remove(*((int32_t *)igi_ptr((uintptr_t)((map + 0x90)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((map + 0x90)))) = 0;
   }
   return 0;
 }

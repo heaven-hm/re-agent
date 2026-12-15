@@ -19,8 +19,8 @@ uint32_t HumanView_DeleteHandler(int32_t vector)
 {
   uint32_t world;
 
-  if (*(char *)(vector + 0xd9) != '\0') {
-    *(uint8_t *)(vector + 0xd9) = 0;
+  if (*((char *)igi_ptr((uintptr_t)((vector + 0xd9)))) != '\0') {
+    *((uint8_t *)igi_ptr((uintptr_t)((vector + 0xd9)))) = 0;
     BoneDynCubeObj_Deinit(vector);
     world = Game_GetWorld(vector);
     DynCube_Remove(world);

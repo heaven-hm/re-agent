@@ -18,6 +18,6 @@
 uint32_t HandiCamFilter_Delete(int32_t task)
 {
   Sprite_Free(task + 0x34);
-  Sprite_Delete(*(uint32_t *)(task + 0x30));
+  Sprite_Delete(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x30)))));
   return 0;
 }

@@ -27,11 +27,11 @@ uint32_t Computer_Destroy(int32_t task)
   if (get != 0) {
     Task_Delete(get);
   }
-  if (*(int32_t *)(task + 0x130) != 0) {
-    Task_Delete(*(int32_t *)(task + 0x130));
+  if (*((int32_t *)igi_ptr((uintptr_t)((task + 0x130)))) != 0) {
+    Task_Delete(*((int32_t *)igi_ptr((uintptr_t)((task + 0x130)))));
   }
   get = Game_Get();
-  world = GameScreen_GetView(*(uint32_t *)(get + 0x44));
+  world = GameScreen_GetView(*((uint32_t *)igi_ptr((uintptr_t)((get + 0x44)))));
   Viewport_SetDrawWorld(world,1);
   Viewport_SetList(world,0xffffffff,1);
   Viewport_SetList(world,0,1);
