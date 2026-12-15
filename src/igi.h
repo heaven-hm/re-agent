@@ -9,9 +9,15 @@
 #ifndef IGI_H
 #define IGI_H
 
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
+
+#include "win32.h"
+
+/* Address of an indirect call target in the retail image. */
+typedef void (*CodePointer)(void);
 
 #include "natives.h"
 

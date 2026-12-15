@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="Project IGI Decomp — reconstructed C11 from the US retail v1.0 executable">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111a2e"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1c2a44" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5ee0ff"/>
+      <stop offset="1" stop-color="#3aa0ff"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0b1220" stop-opacity="1"/>
+      <stop offset="0.28" stop-color="#0b1220" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="420" fill="url(#bg)"/>
+  <rect width="1280" height="420" fill="url(#grid)" opacity="0.55"/>
+  <rect y="0" width="1280" height="4" fill="url(#accent)"/>
+
+  <!-- right panel: disassembly columns -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#2f4468">
+    <text x="700" y="48">00401000  55 8B EC 83 EC 08 53 56 57</text>
+    <text x="700" y="70">00401008  E8 A3 1F 00 00 85 C0 74 0C</text>
+    <text x="700" y="92">00401010  C7 45 FC 01 00 00 00 EB 05</text>
+    <text x="700" y="114">00401018  8B 4D 08 51 E8 6C 12 00 00</text>
+    <text x="700" y="136">00401020  8B 45 0C 50 E8 91 22 00 00</text>
+    <text x="700" y="158">00401028  68 00 02 00 00 6A 00 E8 4D</text>
+    <text x="700" y="180">00401030  3C 00 00 83 C4 0C 33 C0 5F</text>
+    <text x="700" y="202">00401038  5E 5B 8B E5 5D C3 CC CC CC</text>
+    <text x="700" y="224">00401040  6A FF 68 88 70 54 00 68 14</text>
+    <text x="700" y="246">00401048  20 40 00 E8 9A 00 00 00 83</text>
+    <text x="700" y="268">00401050  C4 0C C3 CC CC CC CC CC CC</text>
+    <text x="700" y="290">00401058  53 8B 5C 24 08 8B 43 04 85</text>
+    <text x="700" y="312">00401060  C0 74 07 50 E8 C1 11 00 00</text>
+    <text x="700" y="334">00401068  8B 03 89 44 24 08 5B C3 CC</text>
+    <text x="700" y="356">00401070  E8 7B 00 00 00 5D C3 CC CC</text>
+    <text x="700" y="378">00401078  8B FF 55 8B EC 5D C3 CC CC</text>
+    <text x="700" y="400">00401080  C3 90 90 90 90 90 90 90 90</text>
+  </g>
+
+  <!-- call graph overlay -->
+  <g stroke="#2b6cb0" stroke-width="1.4" fill="none" opacity="0.8">
+    <path d="M948 84 L1044 120 L1120 92"/>
+    <path d="M1044 120 L1004 190 L1090 214"/>
+    <path d="M1120 92 L1120 178 L1090 214"/>
+    <path d="M1044 120 L1090 214"/>
+    <path d="M1004 190 L930 236"/>
+    <path d="M1090 214 L1160 268"/>
+    <path d="M1090 214 L1020 286"/>
+    <path d="M1160 268 L1200 330"/>
+    <path d="M1020 286 L1090 330"/>
+    <path d="M1090 330 L1160 360"/>
+  </g>
+  <g fill="#5ee0ff">
+    <circle cx="948" cy="84" r="4.5"/>
+    <circle cx="1044" cy="120" r="5.5" filter="url(#glow)"/>
+    <circle cx="1120" cy="92" r="4"/>
+    <circle cx="1004" cy="190" r="4"/>
+    <circle cx="1120" cy="178" r="3.5"/>
+    <circle cx="1090" cy="214" r="5" filter="url(#glow)"/>
+    <circle cx="930" cy="236" r="3.5"/>
+    <circle cx="1160" cy="268" r="4"/>
+    <circle cx="1020" cy="286" r="4"/>
+    <circle cx="1200" cy="330" r="3.5"/>
+    <circle cx="1090" cy="330" r="4.5"/>
+    <circle cx="1160" cy="360" r="3.5"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7fa6d8">
+    <text x="958" y="80">Game_Start</text>
+    <text x="1054" y="116">Flow_New</text>
+    <text x="1130" y="88">Modules_Open</text>
+    <text x="1098" y="232">Mem_Alloc</text>
+    <text x="1168" y="286">List_AddTail</text>
+  </g>
+
+  <rect x="0" y="0" width="820" height="420" fill="url(#fade)"/>
+
+  <!-- title block -->
+  <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="64" y="118" fill="#5ee0ff" font-size="14" font-weight="700" letter-spacing="4">DECOMPILATION RECONSTRUCTION</text>
+    <text x="62" y="196" fill="#f2f6ff" font-size="66" font-weight="800" letter-spacing="0.5">PROJECT IGI</text>
+    <text x="62" y="262" fill="#f2f6ff" font-size="66" font-weight="800" letter-spacing="0.5">DECOMP</text>
+    <rect x="66" y="290" width="132" height="4" rx="2" fill="url(#accent)"/>
+    <text x="66" y="336" fill="#9db4d4" font-size="19">Reconstructed C11 from the US retail v1.0 executable</text>
+    <text x="66" y="366" fill="#5f7fa6" font-size="15" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">5,724 functions · 102 modules · 5,734 symbols · GPL-2.0-or-later</text>
+  </g>
+</svg>
