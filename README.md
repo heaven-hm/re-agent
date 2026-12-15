@@ -4,14 +4,21 @@
 
 # Project IGI Decomp
 
-**A reconstruction of the US retail Project I.G.I.: I'm Going In (Innerloop Studios, 2000) executable as readable C11, one verified function at a time.**
+**A reconstruction of the US retail Project I.G.I.: I'm Going In (Innerloop Studios, 2000) executable as readable C11, with a portable runtime that plays the game on macOS, Linux and Windows.**
+
+![Project I.G.I. running on macOS](docs/media/igi-running.jpg)
 
 </div>
 
 > [!IMPORTANT]
-> **You need your own copy of the game.** This repository contains no game assets, no original code, and no game binaries. To follow the addresses in this tree you need the US retail v1.0 `IGI.EXE` (see [Target](#target)).
+> **You need your own copy of the game.** This repository contains no game assets, no original code, and no game binaries. To build or run anything you need the US retail v1.0 `IGI.EXE` from your own copy of the game (see [Target](#target)).
 
-This project reconstructs the code of the US retail `IGI.EXE` in C11, function by function, and checks every recovered name against the binary itself. It is a **static reconstruction**: the C is decompiler output normalised for reading and compilation, not the original vendor source. It builds a readable, host-compilable record of the game's code. Making that code run on current systems needs a portable host layer (see [The goal](#the-goal)).
+This repository has two parts:
+
+- **The reconstructed C11 catalog in `src/`.** One file per recovered function, 5,724 in total, with the evidence and name for each one checked against the US retail binary.
+- **The portable runtime in `runtime/`, `shim/` and `tools/recomp/`.** It recompiles your own `IGI.EXE` to C and runs the game on a host with SDL and OpenGL. It has no Windows dependency and no Vita code. This part is adapted from [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) (MIT); see [THIRD_PARTY_LICENSE_igi-recomp](THIRD_PARTY_LICENSE_igi-recomp).
+
+The running executable uses the recompiled code path. The `src/` tree is the readable, verified analysis record of the same binary, not the code linked into the executable. Both target the same US retail v1.0 `IGI.EXE`.
 
 | | |
 | --- | --- |
@@ -26,6 +33,7 @@ This project reconstructs the code of the US retail `IGI.EXE` in C11, function b
 | Still unresolved | **327** (5.7%) |
 | Modules | **102** |
 | Reconstructed C | **305,402 lines** |
+| Runnable build | **`build/igi-decomp`** on macOS, Linux and Windows (SDL + OpenGL) |
 
 ## Where this work started
 
@@ -37,36 +45,60 @@ That branch holds the per-address C exports, headers, evidence notes and catalog
 
 ## The goal
 
-**The US retail game as readable C11 that builds and runs on any operating system.** The target is a platform-independent US version: macOS, Linux and Windows, built with a C11 compiler, with SDL and a portable runtime for the parts the game expects from Windows. No Win32 API code is copied or reimplemented inside the recovered functions. The Windows/DirectX calls stay declared as an import boundary, and SDL-based host code answers them at run time.
+**The US retail game, readable in C11 and playable on any current system.** The target is a platform-independent US version: macOS, Linux and Windows, built with a C11 compiler, with SDL and a portable runtime for the parts the game expects from Windows. No Win32 API code is copied or reimplemented inside the recovered functions. The Windows/DirectX calls stay declared as an import boundary, and the portable host layer answers them at run time.
 
 Two rules keep the work honest:
 
 - **Names and methods from IGI-RE are used only when this binary agrees.** The EU v1.1 IGI-RE project ([neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE)) and its US address notes are a name and method reference. A name is adopted only when the call-graph check in `IGI.EXE` passes. No name is copied on address alone.
-- **The runtime approach follows igi-recomp.** [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) shows how to run IGI on macOS and other systems with SDL and portable shims. This project uses the same idea for its host layer, with its own C11 reconstruction as the game code.
-
-What is still open is in [docs/ROADMAP.md](docs/ROADMAP.md).
+- **The runtime follows igi-recomp.** [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) shows how to run IGI on macOS and other systems with SDL and portable shims. This project carries that desktop runtime and its recompiler, with the Vita parts removed.
 
 ## Status
 
 - **Done:** all 5,724 recovered functions are normalised C11 and every file passes a host C11 syntax check (`tools/check_compile.sh`, 0 failed files, 0 errors).
 - **Done:** the catalog, evidence levels and call-graph verification are reproducible from the tools in `tools/`.
-- **In progress:** a portable host layer to make the tree build into a runnable program with SDL, and the remaining data and ABI work a native run needs. The tree is not yet a playable game. See [Status and limitations](#status-and-limitations).
+- **Done:** `build/igi-decomp` builds from this repository and runs the US retail game on macOS to the main menu. The screenshot above was taken from that build. See [Running the game](#running-the-game).
+- **In progress:** the running executable uses the recompiled code path. Moving the reconstructed C11 tree in `src/` toward the native runtime is the next step.
 
-## What is in this repository
+## What you need
 
-- [`symbols/symbols.tsv`](symbols/symbols.tsv) — the address/name/evidence catalog for every recovered function.
-- [`src/`](src/) — one C file per function, grouped into 102 modules, plus `igi.h`, `win32.h`, `globals.h` and `natives.h`.
-- [`docs/`](docs/) — target identity, architecture, evidence, modules, verification and roadmap.
-- [`tools/`](tools/) — catalog builder, source generator, global generator, host compile check and Ghidra scripts.
-- [`assets/`](assets/) in the earlier research branch — per-address exports and evidence notes.
+- The **US retail v1.0** `IGI.EXE` (SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`) and its game folder. Other releases are not supported by this tree.
+- CMake 3.20 or later, Ninja and a C11 compiler.
+- Python 3 with `capstone` (used by the recompiler at configure time).
+- SDL2 and OpenGL. FFmpeg is optional and enables the AVI cutscenes.
+
+On macOS:
+
+```sh
+brew install cmake ninja sdl2 ffmpeg pkg-config
+pip3 install capstone
+```
+
+## Running the game
+
+```sh
+cmake -S . -B build -G Ninja -DIGI_EXE=/path/to/IGI/IGI.EXE -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel 8
+./build/igi-decomp /path/to/IGI
+```
+
+You can also set `IGI_PATH=/path/to/IGI` or put the game at `gamedata/pc/IGI.exe` and leave out `-DIGI_EXE`. The argument to `igi-decomp` is the game folder that holds `IGI.EXE` and its data files. The same commands work on Linux; on Windows use your C11 toolchain with SDL2.
+
+The main menu opens after the intro video. This is the US retail executable; the window title shows the frame rate.
 
 ## How the reconstruction works
 
-1. **Recover the functions.** Ghidra 12.2 analyses `IGI.EXE` and decompiles every function, including code reached only through pointer tables. Functions mode analysis misses are created at the addresses in the catalog and decompiled.
+1. **Recover the functions.** Ghidra 12.2 analyses `IGI.EXE` and decompiles every function, including code reached only through pointer tables. Functions that mode misses are created at the addresses in the catalog and decompiled.
 2. **Recover the names from the binary.** The script registrar table at `0x004B8890` gives 120 `(name, function pointer)` pairs that the binary itself states.
 3. **Resolve the remaining names by address.** A placeholder name is looked up in the reference symbol vocabulary for the other retail build.
 4. **Verify the name against the code.** A candidate is adopted only when the callee address sets in this binary and the candidate agree with Jaccard similarity at least 0.80. Names that fail or lack callee evidence keep a weaker evidence level.
 5. **Normalise the code.** Ghidra placeholder types become C11 fixed-width types, byte-helper pseudocode becomes inline helper calls, and identifiers are expanded to short readable names. Each file keeps a provenance header.
+
+## How the runtime works
+
+1. **Recompile the user's exe.** `tools/recomp/gen.py` disassembles `IGI.EXE` with Capstone and translates every function to C against a flat 32-bit guest memory image. It runs at configure time into `build/gen/`.
+2. **Run it in the runtime.** `runtime/` loads the executable image and runs the generated code, with x87 handling and the port's fixes and native replacements.
+3. **Answer the Windows boundary.** `shim/` supplies the part of Windows the game uses: kernel32/user32, DirectDraw/Direct3D 7 on OpenGL, DirectSound, DirectInput, AVI video and files. `shim/src/platform_sdl.c` and `render_gl.c` are the SDL/OpenGL desktop backend.
+4. **Load the game's data.** The runtime reads the game folder you pass on the command line. No game data is committed.
 
 ## Naming policy
 
@@ -150,6 +182,19 @@ src/
   natives.h                 declaration of every recovered function
   <module>/<module>.h       module header
   <module>/<Function>.c     one recovered function per file
+runtime/
+  include/, src/            portable runtime: loader, Ctx, x87, native helpers
+shim/
+  include/, src/            Win32/DirectDraw/Direct3D7/DirectInput/DirectSound/AVI
+                            boundary on SDL + OpenGL (desktop only)
+tools/
+  recomp/                   Capstone recompiler that turns IGI.EXE into C
+  build_symbols.py          builds symbols/ from a function catalog
+  generate_sources.py       turns decompiler output into src/
+  gen_globals.py            emits globals.h from how the code uses each symbol
+  verify_sources.py         consistency check for the whole tree
+  check_compile.sh          C11 host syntax check for every source file
+  ghidra/                   headless Ghidra scripts used for the export
 symbols/
   symbols.tsv               address, name, signature, module, evidence, origin
 docs/
@@ -159,24 +204,15 @@ docs/
   VERIFY.md                 how to check the tree against the binary
   MODULES.md                every module with per-module counts
   ROADMAP.md                what is still missing
-tools/
-  build_symbols.py          builds symbols/ from a function catalog
-  generate_sources.py       turns decompiler output into src/
-  gen_globals.py            emits globals.h from how the code uses each symbol
-  verify_sources.py         consistency check for the whole tree
-  check_compile.sh          C11 host syntax check for every source file
-  ghidra/                   headless Ghidra scripts used for the export
+  media/                    screenshots of the running game
+THIRD_PARTY_LICENSE_igi-recomp   MIT license of the runtime source
 ```
-
-A portable host layer (for SDL, the Win32/DirectDraw/DirectInput/DirectSound/AVIFile boundary and the runtime entry) is the next stage. It is not in the tree yet.
 
 ## Platform boundary
 
 The retail executable does not contain the Windows API. It imports it: `KERNEL32.dll`, `USER32.dll`, `GDI32.dll`, `DDRAW.dll`, `DINPUT.dll`, `DSOUND.dll`, `OLE32.dll`, `AVIFIL32.dll` and `WINMM.dll`. Each call in the recovered code is a jump through that table. Those libraries are Microsoft's; nothing here copies or redistributes them.
 
-`src/win32.h` gives that boundary C declarations so the tree type-checks on a host without `windows.h`. That is all it does: it declares the boundary, it does not implement it.
-
-The planned `platform/` layer replaces the boundary with new code backed by the C library, POSIX and SDL, following the design of igi-recomp. The layer is written as the portable runtime progresses. An import with no host code will refuse the call and log its name, arguments and caller address instead of returning an undefined result.
+`src/win32.h` gives that boundary C declarations so the reconstructed tree type-checks on a host without `windows.h`. `shim/` supplies the implemented boundary for the runtime with new portable code on top of the C library and SDL. No Microsoft implementation, header or binary is copied.
 
 ## Which build this is
 
@@ -204,24 +240,18 @@ A second retail build (EU v1.1, dated 24/11/2000, SHA-256 `ae93669a027d30b5f3f6c
 
 ## Building and checking
 
-The tree needs only a C11 compiler and Python 3 for the checks.
-
 ```sh
-# Host C11 syntax check for every recovered function.
+# Host C11 syntax check for every reconstructed function.
 tools/check_compile.sh
 
 # Catalog and tree consistency.
 python3 tools/verify_sources.py
-```
 
-CMake 3.20 or later exposes the same consistency check:
-
-```sh
-cmake -S . -B build
+# CMake target for the catalog consistency check.
 cmake --build build --target check
 ```
 
-The tree is not yet linked into a game executable; that is the platform-layer work in [docs/ROADMAP.md](docs/ROADMAP.md).
+The executable target is described in [Running the game](#running-the-game).
 
 ## Reproducing the export
 
@@ -252,20 +282,21 @@ The exact commands and expected counts are in [docs/VERIFY.md](docs/VERIFY.md).
 - **327 functions are unnamed.** They are filed as `unknown/Unresolved_<address>.c` and keep their full body so they can still be studied.
 - **602 names carry weaker evidence.** They are marked in `symbols/symbols.tsv`, so a reader can tell an asserted name from a plausible one.
 - **Types are approximate.** Ghidra infers types from use. Structures are still byte offsets, and x87 80-bit arithmetic appears as `long double` with helper calls.
-- **The tree is not a game yet.** It compiles for syntax on a host C11 compiler, but it has no data-segment initialisers, linker layout, entry point or host layer. Running it natively also needs the 32-bit pointer assumptions checked on 64-bit hosts.
-- **No Win32 API is included.** The imports are Microsoft's. The host layer is new portable code and is not a compatible reimplementation of Windows.
-- **Only static evidence is used.** Runtime parity has not been captured. Runtime verification is reported separately and stays unverified until there is a controlled capture from the same `IGI.EXE`.
+- **The running game uses recompiled code.** `build/igi-decomp` recompiles your `IGI.EXE` and runs it in the portable runtime. The `src/` catalog compiles for syntax on a host C11 compiler and is not yet the code linked into the game.
+- **The runtime is a port.** It follows igi-recomp and uses SDL/OpenGL. It is not a compatible reimplementation of Windows.
+- **Only static evidence is used for the catalog.** Runtime parity has not been captured against the original machine code. Runtime verification is reported separately and stays unverified until there is a controlled capture from the same `IGI.EXE`.
 
 ## Legal
 
-- **No game assets.** This repository holds reconstructed source, tools and documentation. It contains no models, textures, sounds, levels, scripts, movies or machine code from the game.
+- **No game assets.** This repository holds reconstructed source, runtime code, tools and documentation. It contains no models, textures, sounds, levels, scripts, movies or machine code from the game.
 - **Your own copy.** To check or run anything you need the game from your own copy. The project does not provide or point to game files.
-- **Not affiliated.** This is a fan project. It is not affiliated with, endorsed by or sponsored by Innerloop Studios, Eidos Interactive or any current owner of the game. Project I.G.I. and related names are trademarks of their respective owners.
+- **Not affiliated.** This fan project is not affiliated with, endorsed by or sponsored by Innerloop Studios, Eidos Interactive or any current owner of the game. Project I.G.I. and related names are trademarks of their respective owners.
+- **Third-party code.** The runtime, shim and recompiler are adapted from HenryKun55/igi-recomp under the MIT license (see [THIRD_PARTY_LICENSE_igi-recomp](THIRD_PARTY_LICENSE_igi-recomp)). This project's own source and tools are GPL-2.0-or-later.
 
 ## Thanks
 
+- HenryKun55's [igi-recomp](https://github.com/HenryKun55/igi-recomp) for the portable macOS runtime, SDL/OpenGL shims and x86-to-C recompiler; the `runtime/`, `shim/` and `tools/recomp/` folders are adapted from it.
 - The IGI-RE project ([slickdaddyy/IGI-RE](https://github.com/slickdaddyy/IGI-RE), [neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE)) for the reference name vocabulary and methods, used only where this binary verifies them.
-- HenryKun55's [igi-recomp](https://github.com/HenryKun55/igi-recomp) for showing how to run IGI on macOS and other systems with SDL and portable shims.
 - The Ghidra, Binary Ninja, SDL and C11 compiler projects this work stands on.
 
 ## License

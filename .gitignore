@@ -39,3 +39,9 @@ LANGUAGE/
 *.res
 *.qvm
 *.qsc
+
+/gamedata/
+/deps/
+*.log
+
+/.zed/
