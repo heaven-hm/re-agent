@@ -23,6 +23,16 @@ CALL = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
 KEYWORDS = {
     "if", "for", "while", "switch", "return", "sizeof", "do", "else",
     "case", "break", "continue", "goto", "default", "defined",
+    "__typeof__", "typeof",
+}
+
+# Type spellings that appear inside cast expressions such as
+# `((uint32_t (*)())Name)(...)`; the call pattern sees the outer parentheses.
+TYPE_NAMES = {
+    "void", "char", "short", "int", "long", "float", "double", "signed",
+    "unsigned", "bool", "uint8_t", "uint16_t", "uint32_t", "uint64_t",
+    "int8_t", "int16_t", "int32_t", "int64_t", "size_t", "uintptr_t",
+    "intptr_t", "CodePointer",
 }
 
 # Calls that leave the reconstructed image on purpose: the Windows DLLs the
@@ -97,8 +107,9 @@ def main() -> int:
     symbols = load_symbols(root / "symbols" / "symbols.tsv")
     declarations = (root / "src" / "natives.h").read_text()
     declared = set(CALL.findall(declarations))
-    shared = (root / "src" / "igi.h").read_text()
-    declared |= set(re.findall(r"static inline [^(\n]*?\b([A-Za-z_]\w*)\s*\(", shared))
+    for shared_name in ("igi.h", "win32.h"):
+        shared = (root / "src" / shared_name).read_text()
+        declared |= set(re.findall(r"static inline [^(\n]*?\b([A-Za-z_]\w*)\s*\(", shared))
 
     failures = []
     seen_addresses = Counter()
@@ -142,7 +153,7 @@ def main() -> int:
         body = re.sub(r"/\*.*?\*/", " ", body, flags=re.S)
         for match in CALL.finditer(body):
             called = match.group(1)
-            if called in declared or called in KEYWORDS or called in EXTERNAL_CALLS:
+            if called in declared or called in KEYWORDS or called in TYPE_NAMES or called in EXTERNAL_CALLS:
                 continue
             if called == function or path.stem.startswith(called + "_") or called.startswith(path.stem + "_"):
                 continue
@@ -173,8 +184,8 @@ def main() -> int:
     print(f"unresolved       {unresolved}")
     print(f"without body     {without_body}")
     print(f"modules          {len(modules)}")
-    print(f"addresses unique {'ok' if not any('used by' in f for f in failures) else 'FAILED'}")
-    print(f"names unique     {'ok' if not any('name ' in f and 'used by' in f for f in failures) else 'FAILED'}")
+    print(f"addresses unique {'ok' if not any('used by' in failure for failure in failures) else 'FAILED'}")
+    print(f"names unique     {'ok' if not any('name ' in failure and 'used by' in failure for failure in failures) else 'FAILED'}")
     print(f"calls resolved   {'ok' if not unresolved_calls else 'FAILED'}")
     print(f"headers present  {'ok' if not failures else 'FAILED'}")
 

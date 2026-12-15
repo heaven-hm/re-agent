@@ -18,6 +18,7 @@ Normalization applied to every body:
 import argparse
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -46,6 +47,7 @@ TYPE_MAP = {
     "float10": "long double",
     "code": "CodePointer",
     "unkuint10": "long double",
+    "DWORD_PTR": "uintptr_t",
 }
 
 TYPE_PHRASES = [
@@ -235,18 +237,27 @@ IGI_HEADER = """/*
  * prints its own placeholder types; the aliases below give them fixed-width
  * C11 names, and the helpers replace Ghidra's byte-manipulation pseudocode
  * with ordinary calls that can be read and checked.
+ *
+ * Compiles on any host: the Windows boundary lives in win32.h, the data
+ * symbols the code names live in globals.h, and platform/ supplies the
+ * imported functions at link time.
  */
 #ifndef IGI_H
 #define IGI_H
 
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <string.h>
 
-#include "natives.h"
+#include "win32.h"
 
 /* Address of an indirect call target in the retail image. */
-typedef void (*CodePointer)(void);
+typedef uint32_t (*CodePointer)();
+
+#include "globals.h"
+#include "natives.h"
 
 /* Read the 8-bit subpiece at byte offset 0..3 of a value. */
 static inline uint8_t igi_subpiece8(const void *base, unsigned offset) {
@@ -322,6 +333,55 @@ static inline long double concatExtended(uint32_t high, uint32_t low) {
     return result;
 }
 
+/* The decompiler prints `(float)pointer` where the target reinterprets the
+ * pointer's value as a floating-point number. */
+static inline float igi_pointer_float(const void *pointer) {
+    return (float)(uintptr_t)pointer;
+}
+
+static inline double igi_pointer_double(const void *pointer) {
+    return (double)(uintptr_t)pointer;
+}
+
+/* Read a pointer stored in the low 32 bits of a value. */
+static inline void *igi_read_pointer32(const void *base, unsigned offset) {
+    return (void *)(uintptr_t)igi_subpiece32(base, offset);
+}
+
+/* Reinterpret a float's bit pattern. */
+static inline uint32_t igi_float_bits(float value) {
+    uint32_t bits;
+    memcpy(&bits, &value, sizeof bits);
+    return bits;
+}
+
+/* Shift an x87 extended-precision value treated as a 128-bit bit string. */
+static inline uint64_t igi_extended_shift(long double value, unsigned shift) {
+    unsigned char bytes[16] = {0};
+    uint64_t low;
+    uint64_t high;
+    memcpy(bytes, &value, sizeof value < sizeof bytes ? sizeof value : sizeof bytes);
+    memcpy(&low, bytes, sizeof low);
+    memcpy(&high, bytes + sizeof low, sizeof high);
+    if (shift >= 64) {
+        return shift >= 128 ? 0 : high >> (shift - 64);
+    }
+    if (shift == 0) {
+        return low;
+    }
+    return (low >> shift) | (high << (64 - shift));
+}
+
+/* Copy the value of an expression into a byte array. */
+static inline void igi_assign_bytes(void *target, size_t targetSize,
+                                    const void *source, size_t sourceSize) {
+    size_t size = targetSize < sourceSize ? targetSize : sourceSize;
+    memcpy(target, source, size);
+    if (targetSize > size) {
+        memset((uint8_t *)target + size, 0, targetSize - size);
+    }
+}
+
 #endif
 """
 
@@ -350,6 +410,8 @@ def expand_identifier(name: str) -> str:
         if name.startswith(prefix):
             remainder = re.sub(r"[^0-9A-Za-z]", "", name[len(prefix):])
             return full + (remainder[:1].upper() + remainder[1:] if remainder else "Reg")
+    if name == "DWORD_PTR":
+        return name
     for prefix, full in DATA_PREFIXES:
         if name.startswith(prefix):
             remainder = name[len(prefix):].lstrip("_")
@@ -400,6 +462,8 @@ def normalize_types(text: str) -> str:
         lambda match: SINGLE_TYPES.get(match.group(0), match.group(0)),
         text,
     )
+    text = re.sub(r"\bFILE\b", "IGI_FILE", text)
+    text = re.sub(r"\bDWORD_PTR\b", "uintptr_t", text)
     return text.replace(sentinel, "long double")
 
 
@@ -493,7 +557,10 @@ def expand_subpieces(text: str) -> str:
         if helper is None or arguments is None:
             break
         value, offset, end = arguments
-        text = text[: match.start()] + f"{helper}((const void *)&({value}), {offset})" + text[end:]
+        address = "&(" + value + ")"
+        if not re.fullmatch(r"[A-Za-z_]\w*(?:\[[^\]]*\])?", value):
+            address = "&((__typeof__(" + value + ")){" + value + "})"
+        text = text[: match.start()] + f"{helper}((const void *){address}, {offset})" + text[end:]
     return text
 
 
@@ -536,14 +603,27 @@ def drop_forward_declaration(body: str) -> str:
 
 
 DECLARATION = re.compile(
-    r"^(?P<indent>\s+)(?P<type>[A-Za-z_][\w ]*?)(?P<pointer>\s*\*+)?"
-    r"\s+(?P<name>[A-Za-z_]\w*)(?P<array>\s*\[\d+\])?;$"
+    r"^(?P<indent>\s+)(?P<type>[A-Za-z_][\w ]*?)"
+    r"(?:(?P<pointer>\s*\*+)\s*|\s+)"
+    r"(?P<name>[A-Za-z_]\w*)(?P<array>\s*\[\d+\])?;$"
 )
 STATEMENT_WORDS = {"return", "if", "else", "while", "for", "switch", "case", "goto", "do"}
 
 
+STRUCT_TYPES = {
+    "POINT", "RECT", "MSG", "WNDCLASSA", "MIXERLINEA", "MIXERCONTROLA",
+    "MIXERCONTROLDETAILS", "MIXERCAPSA", "DEVMODEA", "LARGE_INTEGER",
+    "OVERLAPPED", "IID", "SECURITY_ATTRIBUTES", "SYSTEMTIME",
+    "WIN32_FIND_DATAA", "OSVERSIONINFOA", "STARTUPINFOA", "cpinfo",
+    "EXCEPTION_RECORD", "CONTEXT", "_EXCEPTION_POINTERS",
+}
+
+
 def declaration_width(ctype: str) -> int:
     """Size in bytes of a declared type, used to pick the widest duplicate."""
+    name = ctype.strip()
+    if any(name.lstrip("_") == kind or name.startswith("tag") for kind in STRUCT_TYPES):
+        return 6
     if "*" in ctype:
         return 4
     if "long double" in ctype:
@@ -567,7 +647,7 @@ def dedupe_declarations(body: str) -> str:
     and the narrower ones are dropped.
     """
     lines = body.splitlines()
-    start = next((i for i, line in enumerate(lines) if line.strip() == "{"), None)
+    start = next((line_index for line_index, line in enumerate(lines) if line.strip() == "{"), None)
     if start is None:
         return body
     block = []
@@ -601,7 +681,7 @@ def dedupe_declarations(body: str) -> str:
     for position, line in enumerate(lines):
         if position in kept:
             result.append(kept[position])
-        elif any(position == p for p, _ in block):
+        elif any(position == entry_position for entry_position, _ in block):
             continue
         else:
             result.append(line)
@@ -647,7 +727,7 @@ def render_natives_header(prototypes: dict) -> str:
         "",
     ]
     for name in sorted(prototypes):
-        lines.append(prototypes[name].rstrip(";") + ";")
+        lines.append(prototype_only(prototypes[name]) + ";")
     lines += ["", "#ifdef __cplusplus", "}", "#endif", "", "#endif", ""]
     return "\n".join(lines)
 
@@ -672,9 +752,605 @@ def render_module_header(module: str, prototypes: dict) -> str:
         "",
     ]
     for name in sorted(prototypes):
-        lines.append(prototypes[name].rstrip(";") + ";")
+        lines.append(prototype_only(prototypes[name]) + ";")
     lines += ["", "#ifdef __cplusplus", "}", "#endif", "", "#endif", ""]
     return "\n".join(lines)
+
+
+
+# Types that are changed by the default argument promotions. A declaration
+# without a prototype is only compatible with a definition whose parameter
+# types survive promotion, so those parameters are widened in the definition.
+PROMOTED = {
+    "char": "int32_t",
+    "signed char": "int32_t",
+    "unsigned char": "uint32_t",
+    "short": "int32_t",
+    "unsigned short": "uint32_t",
+    "int8_t": "int32_t",
+    "uint8_t": "uint32_t",
+    "int16_t": "int32_t",
+    "uint16_t": "uint32_t",
+    "bool": "int32_t",
+    "_Bool": "int32_t",
+    "float": "double",
+    "wchar_t": "uint32_t",
+    "WCHAR": "int32_t",
+    "CHAR": "int32_t",
+    "BYTE": "int32_t",
+    "WORD": "int32_t",
+    "sbyte": "int32_t",
+}
+
+PSEUDO_LOCAL = re.compile(
+    r"\b(register0x[0-9a-fA-F]+|unique0x[0-9a-fA-F]+|[iu]Ram[0-9a-fA-F]+"
+    r"|___d_[0-9a-fA-F]+|_arg[0-9]+|extraOutVar[0-9]*"
+    r"|_?[uifbs]Stack[0-9a-fA-F]+|_?tStack_[0-9a-fA-F]+"
+    r"|_local_[0-9a-fA-F]+|_stack[A-Za-z]*_[0-9a-fA-F]+)\b"
+)
+
+
+def split_top_level(text: str):
+    """Split on commas that are not inside parentheses or brackets."""
+    parts, depth, current = [], 0, []
+    for char in text:
+        if char in "([":
+            depth += 1
+        elif char in ")]":
+            depth -= 1
+        if char == "," and depth == 0:
+            parts.append("".join(current))
+            current = []
+        else:
+            current.append(char)
+    parts.append("".join(current))
+    return [part.strip() for part in parts if part.strip()]
+
+
+def promote_parameters(definition: str) -> str:
+    """Widen parameters that the default argument promotions would change."""
+    match = re.match(r"^(?P<ret>.*?\b)(?P<name>[A-Za-z_]\w*)\s*\((?P<params>.*)\)\s*$", definition)
+    if not match:
+        return definition
+    params = match.group("params").strip()
+    if not params or params == "void":
+        return definition
+    rewritten = []
+    for param in split_top_level(params):
+        if "*" in param or "[" in param:
+            rewritten.append(param)
+            continue
+        pieces = re.match(r"^(?P<type>.+?)\s+(?P<var>[A-Za-z_]\w*)$", param)
+        if not pieces:
+            rewritten.append(param)
+            continue
+        ctype = pieces.group("type").strip()
+        rewritten.append(f"{PROMOTED.get(ctype, ctype)} {pieces.group('var')}")
+    return f"{match.group('ret')}{match.group('name')}({', '.join(rewritten)})"
+
+
+def prototype_only(signature: str) -> str:
+    """Drop the parameter list: calls in the tree disagree with the recorded
+    arity often enough that the declarations have to stay permissive."""
+    return re.sub(r"\(.*\)\s*$", "()", signature.strip())
+
+
+def matching_paren(text: str, open_index: int) -> int:
+    """Index of the `)` that closes the `(` at open_index, or -1."""
+    depth = 0
+    for index in range(open_index, len(text)):
+        if text[index] == "(":
+            depth += 1
+        elif text[index] == ")":
+            depth -= 1
+            if depth == 0:
+                return index
+    return -1
+
+
+def rewrite_subpiece_stores(body: str) -> str:
+    """`igi_subpieceNN(...) = value;` is not assignable in C; write it.
+
+    Handles the plain call and `*(T *)igi_subpieceNN(...) = value`, which is
+    the same write through a cast pointer, and comma expressions where the
+    assignment is an operand of a wider expression.
+    """
+    stores = {
+        "8": "igi_store_subpiece8",
+        "16": "igi_store_subpiece16",
+        "32": "igi_store_subpiece32",
+        "64": "igi_store_subpiece64",
+        "80": "igi_store_subpiece80",
+    }
+    pattern = re.compile(r"\bigi_subpiece(8|16|32|64|80)\(")
+    position = 0
+    while True:
+        match = pattern.search(body, position)
+        if not match:
+            break
+        open_index = match.end() - 1
+        close_index = matching_paren(body, open_index)
+        if close_index < 0:
+            break
+        tail = body[close_index + 1:]
+        stripped = tail.lstrip()
+        if not stripped.startswith("=") or stripped.startswith("=="):
+            position = close_index + 1
+            continue
+        equals = close_index + 1 + (len(tail) - len(stripped)) + 1
+        depth = 0
+        end = equals
+        while end < len(body):
+            char = body[end]
+            if char in "([{":
+                depth += 1
+            elif char in ")]}":
+                if depth == 0:
+                    break
+                depth -= 1
+            elif char in ",;" and depth == 0:
+                break
+            end += 1
+        if end >= len(body) or body[end] not in ",;)]}":
+            position = close_index + 1
+            continue
+        arguments = split_top_level(body[open_index + 1:close_index])
+        if len(arguments) != 2:
+            position = close_index + 1
+            continue
+        target, offset = arguments
+        value = body[equals:end].strip()
+        start = match.start()
+        line_start = body.rfind("\n", 0, start) + 1
+        prefix = body[line_start:start]
+        cast = re.search(r"\*\s*\([^()]*\*\s*\)\s*$", prefix)
+        if cast:
+            start = line_start + cast.start()
+        address = "(void *)" + ("&(" + target + ")" if re.fullmatch(
+            r"[A-Za-z_]\w*(?:\[[^\]]*\])?", target) else
+            "&((__typeof__(" + target + ")){" + target + "})")
+        replacement = f"{stores[match.group(1)]}({address}, {offset}, {value})"
+        body = body[:start] + replacement + body[end:]
+        position = start + len(replacement)
+    return body
+
+
+def rewrite_nan(body: str) -> str:
+    """`NAN(x)` is the decompiler's unordered comparison, not a value."""
+    return re.sub(r"\bNAN\s*\(", "igi_nan_cmp(", body)
+
+
+def declare_pseudo_locals(body: str) -> str:
+    """Declare the register and stack names Ghidra prints without a declaration."""
+    lines = body.splitlines()
+    start = next((line_index for line_index, line in enumerate(lines) if line.strip() == "{"), None)
+    if start is None:
+        return body
+    declared = set()
+    for line in lines[start + 1:]:
+        stripped = line.strip()
+        if not stripped or stripped.startswith(("/*", "//")):
+            continue
+        if not stripped.endswith(";"):
+            break
+        match = DECLARATION.match(line)
+        if match:
+            declared.add(match.group("name"))
+            continue
+        loose = re.match(r"^\s*(?:[A-Za-z_]\w*[\s*]+)+([A-Za-z_]\w*)\s*(?:\[[^\]]*\])?\s*;$", line)
+        if loose:
+            declared.add(loose.group(1))
+            continue
+        break
+    seen = []
+    for match in PSEUDO_LOCAL.finditer(body):
+        name = match.group(1)
+        if name in declared or name in seen:
+            continue
+        seen.append(name)
+    if not seen:
+        return body
+    additions = [f"  uint32_t {name};" for name in seen]
+    return "\n".join(lines[: start + 1] + additions + lines[start + 1:])
+
+
+C_BASE_TYPES = {
+    "void", "char", "short", "int", "long", "float", "double", "bool", "_Bool",
+    "int8_t", "int16_t", "int32_t", "int64_t", "uint8_t", "uint16_t", "uint32_t",
+    "uint64_t", "size_t", "ssize_t", "intptr_t", "uintptr_t", "CodePointer",
+    "unkbyte10", "int3", "uint3", "unkint10", "sbyte", "FILE", "IGI_FILE",
+    "LPSTR", "LPCSTR", "LPWSTR", "LPCWSTR", "LPCH", "LPWCH", "LPBOOL", "LPWORD",
+    "LPDWORD", "PLONG", "LPLONG", "FARPROC", "LPUNKNOWN", "PVOID", "LPVOID",
+    "LPCVOID", "HWND", "HWND__", "HINSTANCE", "HMODULE", "HANDLE", "HDC",
+    "HGDIOBJ", "HICON", "HCURSOR", "HMENU", "HBRUSH", "HFONT", "HBITMAP",
+    "HMIXER", "HMIXEROBJ", "LPHMIXER", "BOOL", "DWORD", "WORD", "BYTE", "WCHAR",
+    "CHAR", "UINT", "LONG", "ULONG", "ATOM", "COLORREF", "LCID", "errno_t",
+    "MMRESULT", "MCIERROR", "HRESULT", "LRESULT", "WPARAM", "LPARAM",
+    "UINT_PTR", "ULONG_PTR", "LONG_PTR", "INT_PTR", "DWORD_PTR", "POINT",
+    "RECT", "MSG", "WNDCLASSA", "tagWNDCLASSA", "tagPOINT", "tagRECT",
+    "tagMSG", "LARGE_INTEGER", "OVERLAPPED", "IID", "SECURITY_ATTRIBUTES",
+    "_SECURITY_ATTRIBUTES", "SYSTEMTIME", "_SYSTEMTIME", "WIN32_FIND_DATAA",
+    "_WIN32_FIND_DATAA", "OSVERSIONINFOA", "STARTUPINFOA", "_STARTUPINFOA",
+    "cpinfo", "_cpinfo", "MIXERLINEA", "tagMIXERLINEA", "MIXERCONTROLA",
+    "tagMIXERCONTROLA", "MIXERLINECONTROLSA", "tagMIXERLINECONTROLSA",
+    "MIXERCONTROLDETAILS", "tMIXERCONTROLDETAILS", "MIXERCAPSA", "DEVMODEA",
+    "EXCEPTION_RECORD", "CONTEXT", "_EXCEPTION_POINTERS", "FILETIME",
+}
+
+
+def matching_bracket(text: str, index: int) -> int:
+    depth = 0
+    for pos in range(index, len(text)):
+        if text[pos] == "[":
+            depth += 1
+        elif text[pos] == "]":
+            depth -= 1
+            if depth == 0:
+                return pos
+    return -1
+
+
+def is_type_cast(text: str) -> bool:
+    cleaned = re.sub(r"\b(?:const|volatile|struct|union|enum|signed|unsigned)\b", " ", text)
+    words = re.findall(r"[A-Za-z_]\w*", cleaned)
+    if not words:
+        return False
+    if any(word not in C_BASE_TYPES for word in words):
+        return False
+    return not re.search(r"[^A-Za-z0-9_\s\*\[\]]", text)
+
+
+def skip_space(text: str, index: int) -> int:
+    while index < len(text) and text[index] in " \t\r\n":
+        index += 1
+    return index
+
+
+def parse_unary_end(text: str, index: int) -> int:
+    """End index of the unary expression starting at index, or index on failure."""
+    text_length = len(text)
+    index = skip_space(text, index)
+    if index >= text_length:
+        return index
+    char = text[index]
+    if char in "-+*&~!":
+        return parse_unary_end(text, index + 1)
+    if char == "(":
+        close = matching_paren(text, index)
+        if close < 0:
+            return index + 1
+        if is_type_cast(text[index + 1:close]):
+            after = skip_space(text, close + 1)
+            if after < text_length and text[after] not in ";,)]}=":
+                return parse_unary_end(text, after)
+        end = close + 1
+    else:
+        match = re.match(r"[A-Za-z_]\w*|0[xX][0-9a-fA-F]+|\d+(?:\.\d*)?(?:[eE][+-]?\d+)?", text[index:])
+        if not match:
+            return index + 1
+        end = index + match.end()
+    while True:
+        pos = skip_space(text, end)
+        if pos >= text_length:
+            break
+        if text[pos] == "(":
+            close = matching_paren(text, pos)
+            if close < 0:
+                break
+            end = close + 1
+            continue
+        if text[pos] == "[":
+            close = matching_bracket(text, pos)
+            if close < 0:
+                break
+            end = close + 1
+            continue
+        if text.startswith("->", pos) or text[pos] == ".":
+            match = re.match(r"(?:->|\.)\s*[A-Za-z_]\w*", text[pos:])
+            if match:
+                end = pos + match.end()
+                continue
+        break
+    return end
+
+
+def strip_outer_parens(text: str) -> str:
+    text = text.strip()
+    while text.startswith("("):
+        close = matching_paren(text, 0)
+        if close != len(text) - 1:
+            break
+        text = text[1:-1].strip()
+    return text
+
+
+def collect_declarations(body: str):
+    """Return name -> pointer depth, and the set of float-typed names."""
+    depths = {}
+    floats = set()
+    lines = body.splitlines()
+    start = next((line_index for line_index, line in enumerate(lines) if line.strip() == "{"), None)
+    if start is None:
+        return depths, floats
+    header = " ".join(line.strip() for line in lines[: start + 1])
+    match = re.search(r"\(([^()]*)\)\s*\{?\s*$", header)
+    if match:
+        for param in split_top_level(match.group(1)):
+            if param == "void":
+                continue
+            name_match = re.search(r"([A-Za-z_]\w*)\s*$", param)
+            if not name_match:
+                continue
+            name = name_match.group(1)
+            ctype = param[: name_match.start()]
+            stars = ctype.count("*")
+            is_array = "[" in ctype
+            depths[name] = stars + (1 if is_array else 0)
+            base = re.sub(r"[*\[\]\d]", " ", ctype)
+            if re.search(r"\b(?:float|double|long\s+double)\b", base):
+                floats.add(name)
+    index = start + 1
+    while index < len(lines):
+        line = lines[index]
+        stripped = line.strip()
+        if not stripped or stripped.startswith(("/*", "//")):
+            index += 1
+            continue
+        if not stripped.endswith(";"):
+            break
+        match = DECLARATION.match(line)
+        if not match or match.group("type").strip() in STATEMENT_WORDS:
+            break
+        name = match.group("name")
+        ctype = match.group("type") + (match.group("pointer") or "")
+        stars = ctype.count("*")
+        is_array = bool(match.group("array"))
+        depths[name] = stars + (1 if is_array else 0)
+        base = re.sub(r"[*\[\]\d]", " ", ctype)
+        if re.search(r"\b(?:float|double|long\s+double)\b", base):
+            floats.add(name)
+        index += 1
+    return depths, floats
+
+
+def expression_pointer_depth(expr: str, depths: dict):
+    text = strip_outer_parens(expr)
+    match = re.match(r"\(\s*([^()]*)\)\s*", text)
+    if match and is_type_cast(match.group(1)):
+        ctype = match.group(1)
+        if "*" in ctype:
+            return ctype.count("*")
+        return 0
+    if text.startswith("&"):
+        return 1
+    if text.startswith("*") and not text.startswith("**"):
+        inner = expression_pointer_depth(text[1:], depths)
+        if inner is None:
+            return None
+        return inner - 1 if inner > 0 else 0
+    if text.startswith("**"):
+        inner = expression_pointer_depth(text[2:], depths)
+        if inner is None:
+            return None
+        return max(0, inner - 2)
+    match = re.match(r"^([A-Za-z_]\w*)", text)
+    if not match:
+        return None
+    name = match.group(1)
+    if name not in depths:
+        return None
+    depth = depths[name]
+    rest = text[match.end():]
+    while rest:
+        rest = rest.lstrip()
+        if rest.startswith("["):
+            close = matching_bracket(rest, 0)
+            if close < 0:
+                break
+            depth = max(0, depth - 1)
+            rest = rest[close + 1:]
+        elif rest.startswith("("):
+            return None
+        elif rest.startswith("->") or rest.startswith("."):
+            member = re.match(r"(?:->|\.)\s*[A-Za-z_]\w*", rest)
+            if not member:
+                break
+            rest = rest[member.end():]
+            return None
+        else:
+            break
+    return depth
+
+
+def expression_is_float(expr: str, depths: dict, floats: set) -> bool:
+    depth = expression_pointer_depth(expr, depths)
+    if depth is not None and depth > 0:
+        return False
+    text = expr
+    if re.search(r"\b(?:igi_pointer_float|igi_pointer_double)\s*\(", text):
+        return True
+    if re.search(r"\(\s*(?:float|double|long\s+double)\s*\)", text):
+        return True
+    if re.search(r"\*\s*\(\s*(?:const\s+)?(?:float|double|long\s+double)\s*\*", text):
+        return True
+    if re.search(r"(?:\d+\.\d*|\.\d+|\d+[eE][+-]?\d+)", text):
+        return True
+    if re.search(r"\b(?:SQRT|ABS|ROUND|fsin|fcos|fptan|fpatan|fscale|f2xm1|log2|sinl|cosl|tanl|atan2l|sqrtl|fabsl)\s*\(", text):
+        return True
+    for token in re.findall(r"\b[A-Za-z_]\w*\b", text):
+        if token in floats:
+            return True
+    return False
+
+
+def rewrite_numeric_pointer_casts(body: str) -> str:
+    """Replace invalid pointer/floating-point casts with explicit helpers.
+
+    The decompiler reinterprets pointers as floats and floats as pointers.
+    Neither cast is legal C, so the pointer-to-float direction goes through the
+    value helper and the float-to-pointer direction through an integer.
+    """
+    depths, floats = collect_declarations(body)
+    if not depths and not floats:
+        return body
+
+    pattern = re.compile(r"\(\s*(float|double|long\s+double)\s*\)")
+    position = 0
+    while True:
+        match = pattern.search(body, position)
+        if not match:
+            break
+        operand_start = match.end()
+        operand_end = parse_unary_end(body, operand_start)
+        operand = body[operand_start:operand_end]
+        if operand and expression_pointer_depth(operand, depths) not in (None, 0):
+            helper = "igi_pointer_double" if match.group(1).replace(" ", "") != "float" else "igi_pointer_float"
+            replacement = f"({match.group(1)}){helper}({operand})" if match.group(1).replace(" ", "") == "longdouble" else f"{helper}({operand})"
+            if match.group(1).replace(" ", "") == "longdouble":
+                replacement = f"(long double)igi_pointer_double({operand})"
+            body = body[: match.start()] + replacement + body[operand_end:]
+            position = match.start() + len(replacement)
+            continue
+        position = match.end()
+
+    position = 0
+    while True:
+        open_index = body.find("(", position)
+        if open_index < 0:
+            break
+        close_index = matching_paren(body, open_index)
+        if close_index < 0:
+            break
+        content = body[open_index + 1:close_index]
+        if "*" in content and is_type_cast(content):
+            cast = body[open_index:close_index + 1]
+            operand_start = close_index + 1
+            operand_end = parse_unary_end(body, operand_start)
+            operand = body[operand_start:operand_end]
+            if operand.strip() and expression_is_float(operand, depths, floats):
+                replacement = f"{cast}(uintptr_t)(int64_t)({operand.strip()})"
+                body = body[:open_index] + replacement + body[operand_end:]
+                position = open_index + len(replacement)
+                continue
+        position = open_index + 1
+    return body
+
+
+def rewrite_extended_shifts(body: str) -> str:
+    """`(long double)x >> n` is a bit extraction, not a floating shift."""
+    pattern = re.compile(r"\(\s*long double\s*\)\s*([A-Za-z_]\w*)\s*>>\s*(0[xX][0-9a-fA-F]+|\d+)")
+    return pattern.sub(r"igi_extended_shift((long double)\1, \2)", body)
+
+
+def rewrite_array_assignments(body: str) -> str:
+    """`array = (type [count])value;` is a block copy; express it as bytes."""
+    pattern = re.compile(
+        r"^(\s*)([A-Za-z_]\w*)\s*=\s*\(\s*[A-Za-z_][\w\s]*?\[\s*\d+\s*\]\s*\)\s*(.+);\s*$",
+        re.M,
+    )
+
+    def replace(match):
+        target = match.group(2)
+        expr = match.group(3).strip()
+        return (
+            f"{match.group(1)}igi_assign_bytes((void *){target}, sizeof {target}, "
+            f"&(__typeof__({expr})){{ {expr} }}, sizeof({expr}));"
+        )
+
+    return pattern.sub(replace, body)
+
+
+def rewrite_float_switches(body: str) -> str:
+    """A switch over a float is an integer switch over its bit pattern."""
+    pattern = re.compile(r"\bswitch\s*\(")
+    case_pattern = re.compile(
+        r"\bcase\s+([-+]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?[fFlL]?)\s*:"
+    )
+    position = 0
+    while True:
+        match = pattern.search(body, position)
+        if not match:
+            break
+        open_paren = match.end() - 1
+        close_paren = matching_paren(body, open_paren)
+        if close_paren < 0:
+            break
+        brace = body.find("{", close_paren)
+        if brace < 0:
+            break
+        depth = 0
+        end = brace
+        while end < len(body):
+            if body[end] == "{":
+                depth += 1
+            elif body[end] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            end += 1
+        if end >= len(body):
+            break
+        block = body[brace:end + 1]
+        labels = case_pattern.findall(block)
+        if labels:
+            expr = body[open_paren + 1:close_paren].strip()
+            new_block = block
+            for literal in labels:
+                try:
+                    bits = struct.unpack("<I", struct.pack("<f", float(literal)))[0]
+                except (ValueError, OverflowError):
+                    continue
+                new_block = re.sub(
+                    r"\bcase\s+" + re.escape(literal) + r"\s*:",
+                    f"case {bits}u:",
+                    new_block,
+                )
+            new_switch = f"switch(igi_float_bits({expr}))"
+            replacement = new_switch + body[close_paren + 1:brace] + new_block
+            body = body[: match.start()] + replacement + body[end + 1:]
+            position = match.start() + len(new_switch)
+            continue
+        position = match.start() + 1
+    return body
+
+
+def upgrade_indexed_locals(body: str) -> str:
+    """A scalar local used as `name[index]` on the target is stack storage."""
+    lines = body.splitlines()
+    start = next((line_index for line_index, line in enumerate(lines) if line.strip() == "{"), None)
+    if start is None:
+        return body
+    index = start + 1
+    while index < len(lines):
+        line = lines[index]
+        stripped = line.strip()
+        if not stripped or stripped.startswith(("/*", "//")):
+            index += 1
+            continue
+        if not stripped.endswith(";"):
+            break
+        match = DECLARATION.match(line)
+        if not match or match.group("type").strip() in STATEMENT_WORDS:
+            break
+        scalar_types = {
+            "uint8_t", "int8_t", "uint16_t", "int16_t", "uint32_t", "int32_t",
+            "uint64_t", "int64_t", "char", "short", "int", "long", "float",
+            "double", "bool",
+        }
+        if match.group("type").strip() in scalar_types:
+            name = match.group("name")
+            if not match.group("pointer") and not match.group("array"):
+                rest = "\n".join(lines[index + 1:])
+                if re.search(r"\b" + re.escape(name) + r"\s*\[", rest):
+                    lines[index] = f"{match.group('indent')}{match.group('type').strip()} * {name};"
+        index += 1
+    return "\n".join(lines)
+
+
+def rewrite_pointer_reads(body: str) -> str:
+    """`(T *)*igi_subpiece32(...)` dereferences a pointer stored in a value."""
+    pattern = re.compile(r"(\(\s*[A-Za-z_][\w\s]*\*\s*\))\s*\*\s*igi_subpiece32\(")
+    return pattern.sub(r"\1igi_read_pointer32(", body)
 
 
 def main() -> int:
@@ -739,10 +1415,26 @@ def main() -> int:
 
         body = re.sub(r"\b[A-Za-z_]\w*\b", lambda match: expand_identifier(match.group(0)), body)
         body = expand_subpieces(body)
+        body = rewrite_pointer_reads(body)
+        body = rewrite_subpiece_stores(body)
+        body = rewrite_extended_shifts(body)
+        body = rewrite_array_assignments(body)
+        body = rewrite_nan(body)
+        body = rewrite_float_switches(body)
         body = dedupe_declarations(body)
+        body = upgrade_indexed_locals(body)
+        body = declare_pseudo_locals(body)
+        body = rewrite_numeric_pointer_casts(body)
 
         definition, _, remainder = body.partition("\n")
+        definition = promote_parameters(definition)
         signature = normalize_types(sanitize_signature(definition))
+        ret_type = signature.split(verified_name, 1)[0].strip() or "uint32_t"
+        remainder = re.sub(
+            r"\b" + re.escape(verified_name) + r"\s*\(",
+            f"(({ret_type} (*)()){verified_name})(",
+            remainder,
+        )
         if signature.endswith(")"):
             prototypes[verified_name] = signature
             module_prototypes.setdefault(derive_module(verified_name, prefix_counts), {})[verified_name] = signature
@@ -774,6 +1466,44 @@ def main() -> int:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(header + f'#include "{module}.h"\n\n' + text)
         written += 1
+
+    # The catalog records some functions as returning void while their callers
+    # use a result. Give those a value return type so the casts compile.
+    value_used = set()
+    files = {}
+    for path in src.glob("*/*.c"):
+        text = path.read_text()
+        files[path] = text
+        for line in text.splitlines():
+            stripped = line.strip()
+            if stripped.startswith(("*", "//", "/*")):
+                continue
+            for match in re.finditer(r"\b([A-Za-z_]\w*)\s*(?:\()|\b([A-Za-z_]\w*)\s*\)\s*\(", line):
+                name = match.group(1) or match.group(2)
+                if name not in prototypes:
+                    continue
+                if re.fullmatch(r"(?:\(void\)\s*)?[A-Za-z_]\w*\s*\(.*\)\s*;", stripped):
+                    continue
+                value_used.add(name)
+    promoted_return = {
+        name for name in value_used
+        if prototypes[name].startswith("void ") or prototypes[name].startswith("void *")
+    }
+    promoted_return = {name for name in promoted_return if prototypes[name].startswith("void ") and not prototypes[name].startswith("void *")}
+    for path, text in files.items():
+        changed = text
+        for name in promoted_return:
+            changed = changed.replace(f"* Signature : void {name}(", f"* Signature : uint32_t {name}(")
+            changed = re.sub(r"(?m)^void " + re.escape(name) + r"\(", f"uint32_t {name}(", changed, count=1)
+            changed = changed.replace(f"((void (*)()){name})", f"((uint32_t (*)()){name})")
+        if changed != text:
+            path.write_text(changed)
+    for name in promoted_return:
+        signature = prototypes[name]
+        prototypes[name] = "uint32_t " + signature[len("void "):]
+        for module, declarations in module_prototypes.items():
+            if name in declarations:
+                declarations[name] = prototypes[name]
 
     (out / "modules.json").write_text(json.dumps(module_of, indent=1) + "\n")
     (src / "natives.h").write_text(render_natives_header(prototypes))
