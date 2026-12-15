@@ -114,7 +114,8 @@ def scan_us_binary_widths(root: Path) -> dict[int, set[int]]:
 
 
 def declaration(name: str, assigned: bool, indexed: bool, called: bool = False,
-                byte_arith: bool = False, bin_widths: set[int] | None = None) -> str:
+                byte_arith: bool = False, bin_widths: set[int] | None = None,
+                max_span: int | None = None) -> str:
     kind = prefix_of(name)
     addr = parse_address(name)
     if addr is None:
@@ -141,6 +142,12 @@ def declaration(name: str, assigned: bool, indexed: bool, called: bool = False,
         elif bin_widths == {64}:
             base_scalar = "uint64_t"
             base_array = "uint64_t"
+        elif not name.startswith("_") and max_span == 1 and bin_widths and 8 in bin_widths:
+            base_scalar = "uint8_t"
+            base_array = "uint8_t"
+        elif not name.startswith("_") and max_span == 2 and bin_widths and 16 in bin_widths:
+            base_scalar = "uint16_t"
+            base_array = "uint16_t"
 
     if called:
         return f"#define {name} (*(CodePointer *)(g_mem + 0x{addr:08X}u))"
@@ -172,6 +179,11 @@ def main() -> int:
         "extern uint8_t *g_mem;",
         "",
     ]
+    sorted_addrs = sorted({a for n in names if (a := parse_address(n)) is not None})
+    next_gap = {
+        sorted_addrs[i]: sorted_addrs[i + 1] - sorted_addrs[i]
+        for i in range(len(sorted_addrs) - 1)
+    }
     for name in names:
         addr = parse_address(name)
         lines.append(
@@ -182,6 +194,7 @@ def main() -> int:
                 bool(called[name]),
                 bool(byte_arith[name]),
                 us_widths.get(addr) if addr is not None else None,
+                next_gap.get(addr) if addr is not None else None,
             )
         )
     lines += ["", "#endif", ""]

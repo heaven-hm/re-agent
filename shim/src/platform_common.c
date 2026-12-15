@@ -1,5 +1,4 @@
-/* Platform-independent input plumbing shared by the SDL and Vita backends. */
-#include "pad_input.h"
+/* Platform-independent input plumbing of the SDL backend. */
 #include "platform.h"
 #include "runtime.h"
 #include "shim.h"
@@ -58,9 +57,7 @@ void platform_key(uint8_t dik, int down)
 
 /* IGI_INPUT="ms:action,ms:action,...": scripted input for automated testing.
  * Actions: a DIK code in hex (tap), "mx+N"/"my+N" relative mouse motion, "lmb" click,
- * "pad+N"/"pad-N" press/release pad control N (hex, PadControl in pad_input.h) the
- * way the Vita's pad does (shim/src/pad_input.c), "key+K"/"key-K" hold/release DIK
- * code K (hex). */
+ * "key+K"/"key-K" hold/release DIK code K (hex). */
 void platform_scripted_input(void)
 {
     static const char *script;
@@ -69,26 +66,14 @@ void platform_scripted_input(void)
     if (!init) {
         init = 1;
         script = getenv("IGI_INPUT");
-#if defined(__vita__)
-        /* No environment on the Vita: read the script from a file. */
-        static char buf[4096];
-        FILE *f = fopen("ux0:data/igi/input.txt", "r");
-        if (f) {
-            size_t n = fread(buf, 1, sizeof(buf) - 1, f);
-            buf[n] = 0;
-            fclose(f);
-            script = buf;
-        }
-#endif
         t0 = win32_tick_count();
     }
-    pad_tick();
     static uint8_t release_dik;
     static int release_lmb;
     static Uint32 release_at;
     /* Nothing scripted (left): no clock query. Called on every message poll, at a
      * rate that follows real time, so a query here would make IGI_FAKE_CLOCK runs
-     * depend on real time (and costs a system call on the Vita). */
+     * depend on real time. */
     if ((!script || !*script) && !release_dik && !release_lmb)
         return;
     Uint32 now = win32_tick_count() - t0;
@@ -130,13 +115,9 @@ void platform_scripted_input(void)
             script = end ? end + 1 : NULL;
             continue;
         }
-        if ((!strncmp(buf, "pad", 3) || !strncmp(buf, "key", 3)) && (buf[3] == '+' || buf[3] == '-')) {
+        if (!strncmp(buf, "key", 3) && (buf[3] == '+' || buf[3] == '-')) {
             uint32_t v = (uint32_t)strtoul(buf + 4, NULL, 16);
-            if (buf[0] == 'p') {
-                pad_control((PadControl)v, buf[3] == '+');
-            } else {
-                pad_key((uint8_t)v, buf[3] == '+');
-            }
+            platform_key((uint8_t)v, buf[3] == '+');
             script = end ? end + 1 : NULL;
             continue;
         }

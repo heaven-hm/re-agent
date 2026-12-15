@@ -150,7 +150,7 @@ static void mix(void *userdata, Uint8 *stream, int len)
         if (!total)
             continue;
         /* 32.32 fixed-point position: no double math or float<->int
-         * conversions per sample (slow on the Vita's VFP). */
+         * conversions per sample (slow on the original's VFP). */
         const uint64_t step = ((uint64_t)b->freq << 32) / OUT_RATE;
         uint64_t pos = (uint64_t)(b->pos * 4294967296.0);
         const uint8_t *data = g_mem + b->mem;
@@ -222,8 +222,12 @@ static void mix(void *userdata, Uint8 *stream, int len)
         memset(stream, 0, (size_t)len);
 }
 
+extern int igi_is_headless(void);
+
 static int audio_open(void)
 {
+    if (igi_is_headless())
+        return 0;
     if (dev)
         return 1;
     SDL_AudioSpec want, have;
@@ -243,8 +247,8 @@ static int audio_open(void)
     return 1;
 }
 
-/* Stop (pause == 1) or resume (0) the SDL audio callback. Used by the Vita
- * suspend handler so the mixer stops feeding sceAudioOut while the system is
+/* Stop (pause == 1) or resume (0) the SDL audio callback. Used by the original
+ * suspend handler so the mixer stops feeding audio output while the system is
  * asleep or the app is in the background. No-op before the device is open. */
 void dsound_audio_pause(int pause)
 {

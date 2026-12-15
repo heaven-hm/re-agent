@@ -24,7 +24,6 @@
  * Version 1 (terrain only): "IGTD", 1, esp, eax, ecx, fcw, r[8], pages. */
 #include "native.h"
 
-#if !defined(__vita__)
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -39,6 +38,7 @@ static uint32_t check_fn, check_every = 1, check_calls;
 static unsigned check_left;
 static int checking;
 static uint8_t *snap, *res_native;
+static uint8_t heap_snap[MEM_STATE_SIZE];
 
 static void wr(FILE *f, uint32_t v)
 {
@@ -146,6 +146,7 @@ static int check(uint32_t fn, Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, 
     check_left--;
     Ctx c0 = *c;
     memcpy(snap + GUEST_NULL_GUARD, g_mem + GUEST_NULL_GUARD, CHECK_TOP - GUEST_NULL_GUARD);
+    mem_state_save(heap_snap);
     checking = 1;
     uint32_t saved_decline = g_native_decline;
     g_native_decline = 0;
@@ -153,6 +154,7 @@ static int check(uint32_t fn, Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, 
     Ctx cn = *c;
     memcpy(res_native + GUEST_NULL_GUARD, g_mem + GUEST_NULL_GUARD, CHECK_TOP - GUEST_NULL_GUARD);
     memcpy(g_mem + GUEST_NULL_GUARD, snap + GUEST_NULL_GUARD, CHECK_TOP - GUEST_NULL_GUARD);
+    mem_state_restore(heap_snap);
     *c = c0;
     g_native_decline = fn;
     uint64_t rr = rt_call_indirect(c, fn, esp, ecx, eax);
@@ -160,21 +162,26 @@ static int check(uint32_t fn, Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, 
     checking = 0;
 
     unsigned n = 0;
-    /* The native terrain renderer does not reproduce its 5 KiB of dead locals. */
-    uint32_t lo = fn == 0x00512C30u ? esp - 0x40000u : esp;
+    uint32_t rmask = src_ret_mask_for(fn);
+    /* Native and src/ C11 functions use the host C stack for their own locals,
+     * so skip the dead guest stack region [GUEST_STACK_BASE .. esp). */
     for (uint32_t a = GUEST_NULL_GUARD; a < CHECK_TOP; a += 4u) {
-        if (a == lo)
-            a = esp;
+        if (a == GUEST_STACK_BASE && esp > GUEST_STACK_BASE && esp <= GUEST_STACK_BASE + GUEST_STACK_SIZE) {
+            a = (esp & ~3u);
+            if (a >= CHECK_TOP)
+                break;
+        }
         if (memcmp(res_native + a, g_mem + a, 4) != 0 && n++ < 24)
             rt_log("check %08X: mem %08X native %08X recompiled %08X", fn, a, *(uint32_t *)(res_native + a), RD32(a));
     }
-    static const int regs[] = { 1, 2, 3, 5, 6, 7 };
+    static const int regs[] = { 3, 5, 6, 7 };   /* callee-saved: ebx, ebp, esi, edi */
     for (unsigned i = 0; i < sizeof(regs) / sizeof(regs[0]); i++)
         if (cn.r[regs[i]] != c->r[regs[i]] && n++ < 48)
             rt_log("check %08X: r%d native %08X recompiled %08X", fn, regs[i], cn.r[regs[i]], c->r[regs[i]]);
-    if (rn != rr && n++ < 48)
-        rt_log("check %08X: esp:eax native %016llX recompiled %016llX", fn, (unsigned long long)rn,
-               (unsigned long long)rr);
+    if ((rn >> 32) != (rr >> 32) && n++ < 48)
+        rt_log("check %08X: esp native %08X recompiled %08X", fn, (uint32_t)(rn >> 32), (uint32_t)(rr >> 32));
+    if ((((uint32_t)rn ^ (uint32_t)rr) & rmask) != 0u && n++ < 48)
+        rt_log("check %08X: eax(mask %08X) native %08X recompiled %08X", fn, rmask, (uint32_t)rn, (uint32_t)rr);
     if (cn.ftop != c->ftop && n++ < 48)
         rt_log("check %08X: x87 top native %u recompiled %u", fn, cn.ftop, c->ftop);
     /* Registers live at the entry (the function leaves them alone). */
@@ -250,8 +257,3 @@ void capture_init(void)
     g_native_hook = hook;
     rt_log("capture: calls of %08X to %s_N.bin, every %u after %u, up to %u", dump_fn, prefix, every, skip, count);
 }
-#else
-void capture_init(void)
-{
-}
-#endif

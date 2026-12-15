@@ -5,6 +5,7 @@
  * igi-recomp's registered shim imports on SDL2 + OpenGL.
  */
 #include "runtime.h"
+#include "../../src/win32_guest_remap.h"
 
 #include <math.h>
 #include <stdint.h>

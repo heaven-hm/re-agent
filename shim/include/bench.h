@@ -4,7 +4,7 @@
 
 #include <stdint.h>
 
-/* IGI_BENCH=<seconds> (desktop) or ux0:data/igi/bench.txt (Vita). */
+/* IGI_BENCH=<seconds> for a run. */
 int bench_enabled(void);
 /* Index of the measured frame being presented when the benchmark wants a screenshot
  * of it (second number in bench.txt, IGI_BENCH_SHOT on desktop: every N frames), else -1. */

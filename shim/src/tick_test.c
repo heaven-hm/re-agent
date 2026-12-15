@@ -28,7 +28,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#if !defined(__vita__)
 
 #define CLOCK_OBJ 0x00567C8Cu   /* game clock: +0x34 steps, +0x3C rate (Hz) */
 #define MAX_ITEMS 64
@@ -325,11 +324,3 @@ const char *tick_test_shot_due(void)
     return shot_name;
 }
 
-#else
-
-int tick_test_enabled(void) { return 0; }
-void tick_test_set_rate(uint32_t ret, uint32_t hz) { (void)ret; (void)hz; }
-void tick_test_scheduler(void) {}
-const char *tick_test_shot_due(void) { return NULL; }
-
-#endif

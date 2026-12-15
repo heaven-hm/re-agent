@@ -1157,7 +1157,7 @@ static void flush_batches(const Frame *f)
  *     come from a cache (fast_get_batch).
  * Speed is measured in ARM instructions (terrainbench.py run with two ELFs and
  * --exact 0 also checks that two builds of the fast version write the same
- * guest memory): Vita3K's speed emulation bills guest instructions.
+ * guest memory): 
  *
  * The guest's detail pass reads triangle flags it has overwritten itself (see
  * overlay_detail_flags). That is reproduced with the fast version's values, so
@@ -1217,7 +1217,7 @@ static uint32_t clip_overflow;
  * round to nearest); the scalar VFP code runs with the program's FPSCR. The fast
  * version switches the FPSCR's mode to the standard one for its own code, which
  * changes its scalar results only for denormal operands and NaN payloads (no
- * terrain data produces either). On the Vita this costs nothing; in Vita3K a
+ * terrain data produces either). On the original this costs nothing; in the original a
  * block whose FPSCR mode differs from the standard one writes the host FPCR
  * twice around every NEON float instruction, which made NEON code there several
  * times slower than its instruction count. Guest code (batch lookups that create

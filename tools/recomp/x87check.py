@@ -6,8 +6,8 @@ REF) with the same out-of-line code (copied from runtime/src/cpu.c). Both are
 compiled from one C file for
 
   host  this machine's compiler (the macOS build), and
-  arm   the vitasdk compiler with the Vita build's flags, linked with newlib's
-        libm (the library the Vita build uses), run in Unicorn ARM;
+  arm   the vitasdk compiler with the the original build's flags, linked with newlib's
+        libm (the library the the original build uses), run in Unicorn ARM;
 
 and compared on random and special operands in every rounding mode: random bit
 patterns, doubles of every magnitude, integers and halves plus or minus a few
@@ -229,14 +229,14 @@ int main(int argc, char **argv)
 #else
 /* Bare-metal ARM build: no C runtime. */
 int *__errno(void) { static int e; return &e; }
-/* newlib's memset and memcpy call these (system library on the Vita). */
-void *sceClibMemset(void *d, int v, unsigned n)
+/* newlib's memset and memcpy call these (system library on the the original). */
+void *rt_hle_memset(void *d, int v, unsigned n)
 {
     volatile unsigned char *p = d;
     while (n--) *p++ = (unsigned char)v;
     return d;
 }
-void *sceClibMemcpy(void *d, const void *s, unsigned n)
+void *rt_hle_memcpy(void *d, const void *s, unsigned n)
 {
     volatile unsigned char *p = d;
     const unsigned char *q = s;

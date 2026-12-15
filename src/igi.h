@@ -47,6 +47,12 @@ static inline uint32_t igi_addr(const void *pointer) {
 }
 
 #include "globals.h"
+#if defined(_WIN32)
+/* CRT routines reconstructed from the retail image keep their paths; rename the
+ * two that collide with the Windows C library declarations. */
+#define _fsopen igi_src_fsopen
+#define _output igi_src_output
+#endif
 #include "natives.h"
 
 /* Read the 8-bit subpiece at byte offset 0..3 of a value. */

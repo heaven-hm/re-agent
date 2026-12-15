@@ -372,7 +372,7 @@ static void soft_blit(Surface *dst, const Rect *dr, Surface *src, const Rect *sr
         return;
     }
     /* Source column per destination column, computed once per blit rather than
-     * per pixel (integer division is a library call on the Vita's CPU). -1 = clipped. */
+     * per pixel (integer division is a library call on the original's CPU). -1 = clipped. */
     static int32_t *col_src;
     static int32_t col_cap;
     if (dw > col_cap) {

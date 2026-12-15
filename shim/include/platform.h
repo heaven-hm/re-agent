@@ -8,9 +8,9 @@ void platform_init(void);
 void platform_create_window(int w, int h, const char *title);
 void platform_show_window(int show);
 void platform_set_title(const char *title);
-/* Stop audio before exiting; on the Vita this also ends the process. */
+/* Stop audio before exiting; on the original this also ends the process. */
 void platform_shutdown(void);
-/* Pause (1) or resume (0) the audio device (dsound.c). Used by the Vita suspend
+/* Pause (1) or resume (0) the audio device (dsound.c). Used by the original suspend
  * handler to stop feeding the audio hardware while the system is asleep. */
 void dsound_audio_pause(int pause);
 
@@ -36,13 +36,9 @@ void platform_pump(void);
 /* Renderer: step to the next live diagnostic mode. */
 void render_diag_cycle(void);
 int render_overlay_enabled(void);
-/* Draw the on-screen touch buttons (Vita onscreen_buttons=1); see render_backend.h. */
+/* Draw the on-screen touch buttons (onscreen_buttons=1); see render_backend.h. */
 struct ButtonsCmd;
 void render_onscreen_buttons(const struct ButtonsCmd *buttons);
-#if defined(__vita__)
-/* Draws the Vita on-screen touch buttons for this frame (no-op unless enabled). */
-void platform_vita_draw_overlays(void);
-#endif
 /* Block until at least one event is available, then pump. */
 void platform_wait(void);
 void platform_show_cursor(int show);

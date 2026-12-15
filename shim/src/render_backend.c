@@ -9,16 +9,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-#if defined(__APPLE__)
-#define GL_SILENCE_DEPRECATION
-#include <OpenGL/gl.h>
-#elif defined(__vita__)
-#include <vitaGL.h>
-#else
-#include <GL/gl.h>
-#endif
 /* Direct GL calls: this code is what the render thread runs. */
 #define RQ_NO_REDIRECT
+#include "gl_compat.h"
 #include "render_queue.h"
 #include "render_backend.h"
 
@@ -48,7 +41,7 @@ void bk_take_timing(uint64_t *state_us, uint64_t *gl_us)
 
 /* ---- GL state cache ------------------------------------------------------
  * D3D state is re-applied before every draw. Forwarding redundant calls is
- * cheap on desktop GL but on vitaGL most of them invalidate the generated
+ * cheap on desktop GL but on OpenGL most of them invalidate the generated
  * fixed-function shaders, so only real changes reach GL.
  */
 #define CACHE_SLOTS 128
@@ -215,13 +208,6 @@ static void c_alphafunc(GLenum f, GLfloat ref)
     float v[2] = { (float)f, ref };
     if (cache_set(0x30000004u, v, 2)) {
         (glAlphaFunc)(f, ref);
-#if defined(__vita__)
-        /* Audit experiment (diagnostic mode 8): refresh fragment uniforms through
-         * glUseProgram(0). Off by default: together with modes 9 and 10 it turned
-         * the terrain and sky white. */
-        if (B.diag == DIAG_USEPROGRAM)
-            glUseProgram(0);
-#endif
     }
 }
 
@@ -296,13 +282,9 @@ static void c_texenvfv(GLenum target, GLenum pname, const GLfloat *value)
 {
     stage_env_touched();
     if (cache_set(0x40000000u ^ ((uint32_t)(cur_unit - GL_TEXTURE0) << 20) ^ pname, value, 4)) {
-        GLfloat v[4];   /* vitaGL takes a non-const pointer */
+        GLfloat v[4];   /* OpenGL takes a non-const pointer */
         memcpy(v, value, sizeof(v));
         (glTexEnvfv)(target, pname, v);
-#if defined(__vita__)
-        if (B.diag == DIAG_USEPROGRAM)
-            glUseProgram(0);   /* refresh fragment uniforms (combiner scale/color) */
-#endif
     }
 }
 
@@ -345,7 +327,7 @@ static void c_fogfv(GLenum pname, const GLfloat *value)
 #define glFogf c_fogf
 #define glFogfv c_fogfv
 
-/* Viewport, depth range and matrices: vitaGL recomputes the MVP (and the normal
+/* Viewport, depth range and matrices: OpenGL recomputes the MVP (and the normal
  * matrix when lighting) and re-uploads the vertex uniforms after every load, so
  * identical reloads between draws are skipped. All matrix loads must go
  * through c_load_matrix (no glLoadIdentity/glOrtho/glMultMatrix elsewhere). */
@@ -379,8 +361,8 @@ static void c_depthrange(float n, float f)
     (glDepthRange)(n, f);
 }
 
-/* 4x4 matrices copied and compared inline: on the Vita memcpy and memset are
- * calls into SceLibKernel, several per draw otherwise. */
+/* 4x4 matrices copied and compared inline: on the original memcpy and memset are
+ * calls into libcKernel, several per draw otherwise. */
 typedef struct Mat4 {
     float m[16];
 } Mat4;
@@ -442,7 +424,7 @@ static void ortho_matrix(double l, double r, double b, double t, double n, doubl
 
 static const float identity_matrix[16] = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
 
-/* Current color (vitaGL re-uploads fragment uniforms on every change). GL leaves
+/* Current color (OpenGL re-uploads fragment uniforms on every change). GL leaves
  * the current color undefined after a draw with a color array, so such draws
  * reset the cache (color_cache_valid = 0). */
 static float color_cache[4];
@@ -462,7 +444,7 @@ static void c_color(float r, float g, float b, float a)
 #define glColor4f c_color
 
 /* Paint the area outside the game image black (glClear alone is not reliable
- * outside the viewport on vitaGL). */
+ * outside the viewport on OpenGL). */
 void bk_bars(const void *unused)
 {
     (void)unused;
@@ -508,7 +490,7 @@ void bk_init(const void *unused)
 
 /* Game pixel rectangle -> GL window rectangle (y up). Every 3D draw asks for the
  * same rectangle: the last result is kept (the 64-bit divisions are library
- * calls on the Vita). */
+ * calls on the original). */
 static void to_fb(int32_t x, int32_t y, int32_t w, int32_t h, GLint *ox, GLint *oy, GLsizei *ow, GLsizei *oh)
 {
     static int32_t key[10], out[4];
@@ -589,7 +571,7 @@ void bk_clear(const void *p)
         glClearDepth(c->z);
         glDepthMask(GL_TRUE);
     }
-    /* vitaGL emulates the scissor by drawing a full-screen quad that obeys the
+    /* OpenGL emulates the scissor by drawing a full-screen quad that obeys the
      * current depth state, so scissoring must never happen with depth writes on
      * unless depth is being cleared anyway, and is skipped for full clears. */
     for (uint32_t i = 0; i < c->n; i++) {
@@ -617,13 +599,6 @@ void bk_quad(const void *p)
     const QuadCmd *q = p;
     const int w = q->w, h = q->h;
     glBindTexture(GL_TEXTURE_2D, rq_tex_name(q->tex));
-#if defined(__vita__)
-    /* vitaGL's glTexSubImage2D writes in place while earlier draws of this frame are
-     * still queued on the GPU; a full glTexImage2D gets fresh storage. */
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, q->px);
-    blit_tex_w = w;
-    blit_tex_h = h;
-#else
     if (w != blit_tex_w || h != blit_tex_h) {
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, w, h, 0, GL_RGBA, GL_UNSIGNED_BYTE, q->px);
         blit_tex_w = w;
@@ -631,7 +606,6 @@ void bk_quad(const void *p)
     } else {
         glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, q->px);
     }
-#endif
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
@@ -772,7 +746,7 @@ static void setup_combiner(int alpha, uint32_t op, uint32_t a1, uint32_t a2)
         glTexEnvi(GL_TEXTURE_ENV, src2, (GLint)is);
         glTexEnvi(GL_TEXTURE_ENV, op2, GL_SRC_ALPHA);
     }
-    /* glTexEnvfv: vitaGL only marks the scale uniform dirty through the vector form. */
+    /* glTexEnvfv: OpenGL only marks the scale uniform dirty through the vector form. */
     if (B.diag == DIAG_USEPROGRAM) {
         const GLfloat scv[4] = { sc, sc, sc, sc };
         glTexEnvfv(GL_TEXTURE_ENV, scale, scv);
@@ -805,9 +779,7 @@ static int apply_stages(const DrawCmd *d)
         if (st->sampler) {
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, st->minf);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, st->magf);
-#if !defined(__vita__)
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, st->max_level);
-#endif
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, st->wrap_s);
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, st->wrap_t);
         }
@@ -846,15 +818,13 @@ void bk_sampler(const void *draw_stage)
     glBindTexture(GL_TEXTURE_2D, rq_tex_name(st->tex));
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, st->minf);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, st->magf);
-#if !defined(__vita__)
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, st->max_level);
-#endif
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, st->wrap_s);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, st->wrap_t);
 }
 
 /* Lighting inputs: the latest from the front end, and what was last sent to GL.
- * vitaGL re-uploads its uniforms (and transforms light positions) on every
+ * OpenGL re-uploads its uniforms (and transforms light positions) on every
  * glLight/glMaterial call, so the whole setup is skipped while they match. */
 static LightSnapshot light_in, light_snap;
 static int light_in_new, light_snap_valid;
@@ -892,22 +862,9 @@ static void apply_lights(void)
         glDisable(GL_NORMALIZE);
     /* Light positions are transformed by the modelview matrix current at glLight time. */
     c_load_matrix(GL_MODELVIEW, cur->view);
-#if defined(__vita__)
-    /* Lighting with no light still gives emissive + ambient * material in D3D and GL;
-     * vitaGL then skips lighting altogether (the vertex color shows instead, often
-     * white). A black directional light keeps its lighting path on. */
-    int any = 0;
-    for (int i = 0; i < MAX_LIGHTS; i++)
-        any |= cur->lights[i].enabled;
-    static const Light black_light = { .type = 3u, .dir = { 0.0f, 0.0f, 1.0f }, .enabled = 1 };
-#endif
     for (int i = 0; i < MAX_LIGHTS; i++) {
         const Light *l = &cur->lights[i];
         GLenum gl = GL_LIGHT0 + (GLenum)i;
-#if defined(__vita__)
-        if (!any && i == 0)
-            l = &black_light;
-#endif
         if (!l->enabled) {
             glDisable(gl);
             continue;
@@ -929,18 +886,6 @@ static void apply_lights(void)
             p[3] = 1.0f;
         }
         glLightfv(gl, GL_POSITION, p);
-#if defined(__vita__)
-        /* vitaGL takes attenuation only through glLightfv; it has no spot lights. */
-        /* Directional lights (and degenerate all-zero factors) get no attenuation;
-         * the slot may still hold a previous point light's factors. */
-        int unatt = l->type == 3u || (l->att0 == 0.0f && l->att1 == 0.0f && l->att2 == 0.0f);
-        GLfloat a0[4] = { unatt ? 1.0f : l->att0, 0, 0, 0 };
-        GLfloat a1[4] = { unatt ? 0.0f : l->att1, 0, 0, 0 };
-        GLfloat a2[4] = { unatt ? 0.0f : l->att2, 0, 0, 0 };
-        glLightfv(gl, GL_CONSTANT_ATTENUATION, a0);
-        glLightfv(gl, GL_LINEAR_ATTENUATION, a1);
-        glLightfv(gl, GL_QUADRATIC_ATTENUATION, a2);
-#else
         glLightf(gl, GL_CONSTANT_ATTENUATION, l->att0);
         glLightf(gl, GL_LINEAR_ATTENUATION, l->att1);
         glLightf(gl, GL_QUADRATIC_ATTENUATION, l->att2);
@@ -951,7 +896,6 @@ static void apply_lights(void)
         } else {
             glLightf(gl, GL_SPOT_CUTOFF, 180.0f);
         }
-#endif
     }
 }
 
@@ -963,7 +907,7 @@ static void apply_states_now(const DrawCmd *d);
 static void apply_states(const DrawCmd *d)
 {
     /* Two key buffers used in turn: the new key is written where the one before
-     * the last was (a copy of the key would be a SceLibc memcpy call). */
+     * the last was (a copy of the key would be a libc memcpy call). */
     enum { N = 26 };
     static uint32_t keys[2][N], changes_after;
     static int last, valid;
@@ -1065,32 +1009,21 @@ static void apply_states_now(const DrawCmd *d)
         memcpy(&end, &d->fogend, 4);
         memcpy(&dens, &d->fogdensity, 4);
         if (pretransformed || !mode) {
-#if defined(__vita__) && !defined(GL_FOG_COORDINATE_SOURCE)
-            /* The SDK's vitaGL has no fog coordinates: game-computed vertex fog is not drawn. */
-            glDisable(GL_FOG);
-#else
             /* Vertex fog computed by the game: the factor is in the specular alpha
              * (no factor in the vertices: no fog, like a factor of 1). */
             if (d->L.use_fog) {
                 glFogi(GL_FOG_COORDINATE_SOURCE, GL_FOG_COORDINATE);
-#if !defined(__vita__)
                 glFogi(GL_FOG_MODE, GL_LINEAR);
                 glFogf(GL_FOG_START, 1.0f);
                 glFogf(GL_FOG_END, 0.0f);
-#endif
-                /* The private vitaGL uses the coordinate as the fog factor whatever
+                /* The private OpenGL uses the coordinate as the fog factor whatever
                  * the mode and range (tools/vitagl), which then stay as they are. */
             } else {
-#if defined(__vita__)
-                glDisable(GL_FOG);
-#else
                 glFogi(GL_FOG_COORDINATE_SOURCE, GL_FOG_COORDINATE);
                 glFogi(GL_FOG_MODE, GL_LINEAR);
                 glFogf(GL_FOG_START, 1.0f);
                 glFogf(GL_FOG_END, 0.0f);
-#endif
             }
-#endif
         } else {
 #if defined(GL_FOG_COORDINATE_SOURCE)
             glFogi(GL_FOG_COORDINATE_SOURCE, GL_FRAGMENT_DEPTH);
@@ -1108,7 +1041,7 @@ static void apply_states_now(const DrawCmd *d)
         glEnable(GL_LIGHTING);
         apply_lights();
         /* D3D takes the material color from the vertex only when the vertex has
-         * one; otherwise the material's own colors apply. (vitaGL's color
+         * one; otherwise the material's own colors apply. (OpenGL's color
          * material without a color array came out black.) */
         static int color_material = -1;
         int want = light_snap.color_material && d->L.has_color;
@@ -1205,22 +1138,11 @@ void bk_draw(const void *cmd)
     const DrawArrays *A = &d->A;
     const uint32_t nv = d->nv, ni = d->ni;
     uint64_t t0 = bk_now();
-#if defined(__vita__)
-    /* The arena buffer objects point at this draw's data (no copy in vitaGL). */
-    if (A->vbo_data) {
-        glBindBuffer(GL_ARRAY_BUFFER, rq_buf_name(A->vbo));
-        vglBufferData(GL_ARRAY_BUFFER, A->vbo_data);
-    }
-    if (A->ibo_data) {
-        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, rq_buf_name(A->ibo));
-        vglBufferData(GL_ELEMENT_ARRAY_BUFFER, A->ibo_data);
-    }
-#endif
     apply_states(d);
     int stages = apply_stages(d);
     apply_transforms(d);
 
-    /* Pointers are offsets into A->vbo while it is bound (vitaGL and GL record
+    /* Pointers are offsets into A->vbo while it is bound (OpenGL and GL record
      * the binding with each pointer). */
     const GLuint vbo = A->vbo;
     const int st = A->stride;
@@ -1244,7 +1166,6 @@ void bk_draw(const void *cmd)
     } else {
         glDisableClientState(GL_NORMAL_ARRAY);
     }
-#if !defined(__vita__)
     if (L->use_fog) {
         glEnableClientState(GL_FOG_COORDINATE_ARRAY);
         if (ptr_changed(PTR_FOG, vbo, A->fog, 1, st))
@@ -1253,46 +1174,16 @@ void bk_draw(const void *cmd)
         glDisableClientState(GL_FOG_COORDINATE_ARRAY);
         glFogCoordf(1.0f);
     }
-#endif
     for (int s = 0; s < stages; s++) {
         glClientActiveTexture(GL_TEXTURE0 + (GLenum)s);
         if (s < L->stages && L->uv_src[s] >= 0) {
             glEnableClientState(GL_TEXTURE_COORD_ARRAY);
-#if defined(__vita__)
-            /* The fog coordinate rides along as uv0's third component (layout_init). */
-            const int uv_size = s == 0 && L->use_fog ? 3 : 2;
-#else
             const int uv_size = 2;
-#endif
             if (ptr_changed(PTR_TEX0 + s, vbo, A->uv[s], uv_size, st))
                 glTexCoordPointer(uv_size, GL_FLOAT, st, A->uv[s]);
         } else {
-#if defined(__vita__)
-            /* Audit experiment (diagnostic mode 9): zero texcoord array on units
-             * without texture coordinates. Off by default. */
-            if (B.diag != DIAG_ZERO_UV) {
-                glDisableClientState(GL_TEXTURE_COORD_ARRAY);
-                ptr_cache[PTR_TEX0 + s].size = -1;
-            } else {
-                static float *zero_uv;
-                static uint32_t zero_uv_cap;
-                if (nv > zero_uv_cap) {
-                    zero_uv_cap = nv + 1024u;
-                    free(zero_uv);
-                    zero_uv = calloc(zero_uv_cap, 8u);
-                }
-                if (vbo)
-                    glBindBuffer(GL_ARRAY_BUFFER, 0);
-                glEnableClientState(GL_TEXTURE_COORD_ARRAY);
-                glTexCoordPointer(2, GL_FLOAT, 0, zero_uv);
-                ptr_cache[PTR_TEX0 + s].size = -1;
-                if (vbo)
-                    glBindBuffer(GL_ARRAY_BUFFER, rq_buf_name(vbo));
-            }
-#else
             glDisableClientState(GL_TEXTURE_COORD_ARRAY);
             glMultiTexCoord2f(GL_TEXTURE0 + (GLenum)s, 0, 0);
-#endif
         }
     }
     glClientActiveTexture(GL_TEXTURE0);
@@ -1303,7 +1194,7 @@ void bk_draw(const void *cmd)
 
     if (!rq_on)
         PROF_HOST(PROF_H_GLDRAW);
-    /* The index range is known: glDrawRangeElements spares vitaGL a scan of the
+    /* The index range is known: glDrawRangeElements spares OpenGL a scan of the
      * indices for the highest one before copying the vertex arrays. */
     if (A->ibo) {
         if (!A->ibo_data)
@@ -1347,9 +1238,9 @@ static const uint16_t *glyph(char ch)
     return NULL;
 }
 
-/* Overlay quads as a vertex array (immediate mode is a call per vertex in vitaGL),
+/* Overlay quads as a vertex array (immediate mode is a call per vertex in OpenGL),
  * rebuilt only when the text changes. Each quad is two triangles: GL_TRIANGLES is
- * a native sceGxm primitive, unlike the emulated GL_QUADS (see bk_buttons). */
+ * a native OpenGL primitive, unlike the emulated GL_QUADS (see bk_buttons). */
 #define OVERLAY_MAX_VERTS 49152
 static float ov_verts[OVERLAY_MAX_VERTS * 2];
 static int ov_count;
@@ -1441,10 +1332,10 @@ void bk_overlay(const void *p)
  * border per button, and labels (bright glyphs). A separate vertex buffer keeps
  * the overlay's cached geometry intact.
  *
- * Each rectangle is two triangles (GL_TRIANGLES): unlike GL_QUADS, which vitaGL
+ * Each rectangle is two triangles (GL_TRIANGLES): unlike GL_QUADS, which OpenGL
  * emulates as a non-native primitive drawn through a shared, zero-based index
  * buffer (the `first` offset only shifts the vertex stream), GL_TRIANGLES maps
- * straight to a native sceGxm draw. On the real Vita the GL_QUADS path closed the
+ * straight to a native OpenGL draw. In the original the GL_QUADS path closed the
  * game when the buttons were enabled; the native triangle path draws them fine. */
 #define BTN_MAX_VERTS 4096
 static float btn_verts[BTN_MAX_VERTS * 2];

@@ -1,14 +1,12 @@
 # Project IGI Decomp
 #
-# Two things live here:
-#   * src/       - the reconstructed C11 function catalog (analysis side)
-#   * runtime/, shim/, tools/recomp/
-#                - the portable runtime that rebuilds and runs the user's own
-#                  US retail IGI.EXE on macOS, Linux and Windows.
+# Builds the cross-platform executable `igi1` (igi1 on macOS/Linux, igi1.exe on
+# Windows, and igi1.app on macOS) on top of the portable SDL2/OpenGL runtime
+# adapted from igi-recomp.
 #
-# The runtime is adapted from igi-recomp (MIT, HenryKun55); see
-# THIRD_PARTY_LICENSE_igi-recomp. It uses SDL and OpenGL only. No Vita code
-# is built.
+#   * src/                 reconstructed C11 functions (compiled into igi1)
+#   * runtime/, shim/      portable runtime and SDL2/OpenGL Win32 boundary
+#   * tools/recomp/        Capstone x86-to-C recompiler for IGI.EXE
 cmake_minimum_required(VERSION 3.20)
 project(igi_decomp C)
 
@@ -21,6 +19,7 @@ endif()
 # ---- locate the user's own US retail IGI.EXE ------------------------------
 if(NOT IGI_EXE)
     foreach(candidate
+            "$ENV{IGI_EXE}"
             "$ENV{IGI_PATH}/IGI.exe" "$ENV{IGI_PATH}/pc/IGI.exe"
             "$ENV{IGI_DIR}/IGI.exe" "$ENV{IGI_DIR}/pc/IGI.exe"
             "${CMAKE_SOURCE_DIR}/gamedata/IGI.exe"
@@ -38,7 +37,23 @@ if(NOT EXISTS "${IGI_EXE}")
         "to the game folder that contains IGI.EXE.")
 endif()
 
-set(IGI_PORT_VERSION "0.5.0")
+set(IGI_PORT_VERSION "0.6.0")
+
+# ---- compiler flags -------------------------------------------------------
+set(IGI_COMMON_FLAGS -O2 -fwrapv -fno-strict-aliasing -fsigned-char)
+if(MSVC)
+    set(IGI_SRC_CFLAGS)
+    set(IGI_COMMON_FLAGS)
+else()
+    set(IGI_SRC_CFLAGS -Wall ${IGI_COMMON_FLAGS}
+        -Wno-int-conversion -Wno-incompatible-pointer-types
+        -Wno-incompatible-function-pointer-types -Wno-unused-variable
+        -Wno-unused-but-set-variable -Wno-parentheses-equality
+        -Wno-return-type)
+    if(CMAKE_C_COMPILER_ID MATCHES "Clang")
+        list(APPEND IGI_SRC_CFLAGS -Wno-deprecated-non-prototype)
+    endif()
+endif()
 
 # ---- classify and bridge reconstructed src/ C11 functions ----------------
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
@@ -66,23 +81,18 @@ list(TRANSFORM ACTIVE_SRC_FILES PREPEND "${CMAKE_SOURCE_DIR}/")
 file(STRINGS "${GEN_DIR}/catalog_src_files.txt" CATALOG_SRC_FILES)
 list(TRANSFORM CATALOG_SRC_FILES PREPEND "${CMAKE_SOURCE_DIR}/")
 
-set(IGI_SRC_CFLAGS
-    -Wall -O2 -fwrapv -fno-strict-aliasing -fsigned-char
-    -Wno-int-conversion -Wno-incompatible-pointer-types
-    -Wno-incompatible-function-pointer-types -Wno-unused-variable
-    -Wno-unused-but-set-variable -Wno-parentheses-equality
-    -Wno-return-type)
-if(CMAKE_C_COMPILER_ID MATCHES "Clang")
-    list(APPEND IGI_SRC_CFLAGS -Wno-deprecated-non-prototype)
-endif()
-
 add_library(igi_src_active STATIC ${ACTIVE_SRC_FILES})
 target_include_directories(igi_src_active PRIVATE "${CMAKE_SOURCE_DIR}/src")
 target_compile_options(igi_src_active PRIVATE ${IGI_SRC_CFLAGS})
 
-add_library(igi_src_catalog STATIC ${CATALOG_SRC_FILES})
-target_include_directories(igi_src_catalog PRIVATE "${CMAKE_SOURCE_DIR}/src")
-target_compile_options(igi_src_catalog PRIVATE ${IGI_SRC_CFLAGS})
+# The catalog library type-checks every src/ file. Some 32-bit Windows hosts
+# reject a few decompiled locals that take a full 2 GiB stack frame, so on
+# 32-bit Windows the catalog is skipped (64-bit Windows builds all 5,724 files).
+if(NOT WIN32 OR CMAKE_SIZEOF_VOID_P EQUAL 8)
+    add_library(igi_src_catalog STATIC ${CATALOG_SRC_FILES})
+    target_include_directories(igi_src_catalog PRIVATE "${CMAKE_SOURCE_DIR}/src")
+    target_compile_options(igi_src_catalog PRIVATE ${IGI_SRC_CFLAGS})
+endif()
 
 # ---- recompile the user's executable to C --------------------------------
 set(IGI_PROBES "" CACHE STRING "Guest functions to instrument with rt_probe")
@@ -104,7 +114,7 @@ list(TRANSFORM GEN_FILES PREPEND "${GEN_DIR}/")
 
 add_library(igi_recomp STATIC ${GEN_FILES})
 target_include_directories(igi_recomp PUBLIC runtime/include "${GEN_DIR}")
-target_compile_options(igi_recomp PRIVATE -Wall -Wextra -O2 -fwrapv -fno-strict-aliasing -fsigned-char)
+target_compile_options(igi_recomp PRIVATE -Wall -Wextra ${IGI_COMMON_FLAGS})
 option(IGI_X87_FLOAT "Single-precision x87 registers in generated code (faster, inexact)" OFF)
 option(IGI_X87_CHECK "Check statically derived x87 stack effects at run time" OFF)
 if(IGI_X87_FLOAT)
@@ -117,42 +127,67 @@ endif()
 file(GLOB RUNTIME_SOURCES CONFIGURE_DEPENDS runtime/src/*.c)
 file(GLOB SHIM_SOURCES CONFIGURE_DEPENDS shim/src/*.c)
 
-add_executable(igi-decomp ${RUNTIME_SOURCES} ${SHIM_SOURCES} "${GEN_DIR}/src_dispatch.c")
-target_include_directories(igi-decomp PRIVATE runtime/include shim/include "${GEN_DIR}")
-target_compile_options(igi-decomp PRIVATE -Wall -Wextra -fwrapv -fno-strict-aliasing -fsigned-char)
-target_compile_definitions(igi-decomp PRIVATE IGI_PORT_VERSION="${IGI_PORT_VERSION}")
+# ---- the igi1 executable (igi1.exe on Windows, igi1.app on macOS) --------
+add_executable(igi1 ${RUNTIME_SOURCES} ${SHIM_SOURCES} "${GEN_DIR}/src_dispatch.c")
+target_include_directories(igi1 PRIVATE runtime/include shim/include "${GEN_DIR}")
+target_compile_options(igi1 PRIVATE -Wall -Wextra ${IGI_COMMON_FLAGS})
+target_compile_definitions(igi1 PRIVATE IGI_PORT_VERSION="${IGI_PORT_VERSION}")
 
 option(IGI_PROFILE "Build with the sampling profiler" OFF)
 if(IGI_PROFILE)
     target_compile_definitions(igi_recomp PUBLIC IGI_PROFILE)
-    target_compile_definitions(igi-decomp PRIVATE IGI_PROFILE)
+    target_compile_definitions(igi1 PRIVATE IGI_PROFILE)
 endif()
 
 find_package(SDL2 REQUIRED)
 find_package(OpenGL REQUIRED)
-target_link_libraries(igi-decomp PRIVATE igi_src_active igi_recomp SDL2::SDL2 OpenGL::GL m)
+target_link_libraries(igi1 PRIVATE igi_src_active igi_recomp SDL2::SDL2 OpenGL::GL)
+if(TARGET igi_src_catalog)
+    target_link_libraries(igi1 PRIVATE igi_src_catalog)
+endif()
 if(APPLE)
-    target_link_libraries(igi-decomp PRIVATE "-framework CoreFoundation")
+    target_link_libraries(igi1 PRIVATE "-framework CoreFoundation")
+elseif(WIN32)
+    # MinGW/MSVC: OpenGL is opengl32 (provided by OpenGL::GL).
 else()
-    target_link_libraries(igi-decomp PRIVATE pthread)
+    target_link_libraries(igi1 PRIVATE m pthread)
 endif()
 
-# AVI cutscenes use the system FFmpeg when it is present.
-find_package(PkgConfig)
-if(PKG_CONFIG_FOUND)
-    pkg_check_modules(AVCODEC IMPORTED_TARGET libavcodec libavutil)
+# AVI cutscenes use the target's FFmpeg when it is present.
+if(NOT CMAKE_CROSSCOMPILING OR DEFINED ENV{PKG_CONFIG_SYSROOT_DIR})
+    find_package(PkgConfig QUIET)
+    if(PKG_CONFIG_FOUND)
+        pkg_check_modules(AVCODEC QUIET IMPORTED_TARGET libavcodec libavutil)
+    endif()
 endif()
 if(AVCODEC_FOUND)
-    target_compile_definitions(igi-decomp PRIVATE IGI_HAVE_FFMPEG)
-    target_link_libraries(igi-decomp PRIVATE PkgConfig::AVCODEC)
+    target_compile_definitions(igi1 PRIVATE IGI_HAVE_FFMPEG)
+    target_link_libraries(igi1 PRIVATE PkgConfig::AVCODEC)
 else()
     message(STATUS "libavcodec not found: AVI cutscenes will be skipped")
 endif()
 
-# ---- static checks for the reconstructed catalog --------------------------
+# macOS app bundle (igi1.app) next to the igi1 binary.
+if(APPLE)
+    find_program(PYTHON3_EXE python3)
+    if(PYTHON3_EXE)
+        add_custom_command(TARGET igi1 POST_BUILD
+            COMMAND "${PYTHON3_EXE}" "${CMAKE_SOURCE_DIR}/tools/make_app.py"
+                    "$<TARGET_FILE:igi1>" "${CMAKE_BINARY_DIR}/igi1.app"
+            VERBATIM)
+    endif()
+endif()
+
+# ---- checks and differential tests ----------------------------------------
 if(Python3_Interpreter_FOUND)
     add_custom_target(check
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/verify_sources.py"
         WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+        VERBATIM)
+    add_custom_target(difftest
+        COMMAND "${Python3_EXECUTABLE}" -m unittest discover
+                -s "${CMAKE_CURRENT_SOURCE_DIR}/tests" -p "test_*.py" -v
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+        DEPENDS igi1
         VERBATIM)
 endif()

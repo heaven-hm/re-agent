@@ -1,6 +1,6 @@
 /* Hand-decompiled texture loading loops of IGI.exe (the mission load decodes
  * every texture into 32-bit ARGB, builds its mip levels and converts them to
- * the surface format; in Vita3K this was a third of the load's CPU time).
+ * the surface format; in the original this was a third of the load's CPU time).
  *
  *   0x00517B00  mip_halve      one mip level: 2x2 box filter of 32-bit ARGB
  *   0x00517C90  expand_1555    16-bit 1555 texels (a rectangle of them) to ARGB

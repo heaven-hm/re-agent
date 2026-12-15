@@ -131,16 +131,10 @@ void q_glTexSubImage2D(GLenum target, GLint level, GLint x, GLint y, GLsizei w, 
                        const void *pixels);
 /* Synchronous: waits for the render thread. */
 void q_glReadPixels(GLint x, GLint y, GLsizei w, GLsizei h, GLenum fmt, GLenum type, void *out);
-#if defined(__vita__)
-void q_glUseProgram(GLuint p);
-void q_vglBufferData(GLenum target, const void *data);
-void *q_vglForceAlloc(uint32_t size);
-#else
 void q_glLightf(GLenum light, GLenum pname, GLfloat v);
 void q_glFogCoordPointer(GLenum type, GLsizei stride, const void *p);
 void q_glFogCoordf(GLfloat f);
 void q_glMultiTexCoord2f(GLenum unit, GLfloat s, GLfloat t);
-#endif
 
 #ifndef RQ_NO_REDIRECT
 #define glEnable q_glEnable
@@ -200,16 +194,10 @@ void q_glMultiTexCoord2f(GLenum unit, GLfloat s, GLfloat t);
 #define glTexImage2D q_glTexImage2D
 #define glTexSubImage2D q_glTexSubImage2D
 #define glReadPixels q_glReadPixels
-#if defined(__vita__)
-#define glUseProgram q_glUseProgram
-#define vglBufferData q_vglBufferData
-#define vglForceAlloc q_vglForceAlloc
-#else
 #define glLightf q_glLightf
 #define glFogCoordPointer q_glFogCoordPointer
 #define glFogCoordf q_glFogCoordf
 #define glMultiTexCoord2f q_glMultiTexCoord2f
-#endif
 #endif
 
 #endif

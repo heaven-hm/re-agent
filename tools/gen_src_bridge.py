@@ -67,6 +67,23 @@ INT_TYPES = {
 }
 
 
+SAFE_SCALARS = {
+    "int8_t", "uint8_t", "int16_t", "uint16_t", "int32_t", "uint32_t",
+    "int64_t", "uint64_t", "char", "short", "int", "unsigned", "signed",
+    "bool", "_Bool", "BOOL", "DWORD", "WORD", "BYTE", "WCHAR", "CHAR",
+    "UINT", "LONG", "ULONG", "COLORREF", "ATOM", "LCID", "errno_t",
+    "MMRESULT", "MCIERROR", "HRESULT", "LRESULT", "WPARAM", "LPARAM", "sbyte",
+}
+
+SAFE_PTR_TYPEDEFS = {
+    "LPCSTR", "LPSTR", "LPCWSTR", "LPWSTR", "LPVOID", "PVOID", "LPCVOID",
+    "HWND", "HINSTANCE", "HMODULE", "HANDLE", "HDC", "HGDIOBJ", "HICON",
+    "HCURSOR", "HMENU", "HBRUSH", "HFONT", "HBITMAP", "HMIXER",
+    "HMIXEROBJ", "LPCH", "LPWCH", "LPBOOL", "LPWORD", "LPDWORD", "PLONG",
+    "LPLONG", "LPFILETIME", "LPPOINT", "LPRECT", "PLARGE_INTEGER", "PSYSTEMTIME",
+}
+
+
 def is_pointer_ctype(ctype: str) -> bool:
     t = re.sub(r"\b(?:const|volatile)\b", "", ctype).strip()
     return "*" in t or t in PTR_TYPES
@@ -74,11 +91,125 @@ def is_pointer_ctype(ctype: str) -> bool:
 
 def is_safe_scalar_or_ptr_ctype(ctype: str, allow_void: bool = False) -> bool:
     t = re.sub(r"\b(?:const|volatile)\b", "", ctype).strip()
-    if "*" in t:
-        return True
     if t == "void":
         return allow_void
-    return t in PTR_TYPES or t in INT_TYPES
+    if "*" in t:
+        if t.count("*") > 1:
+            return False
+        base = t.replace("*", "").strip()
+        return base == "void" or base in SAFE_SCALARS
+    return t in SAFE_SCALARS or t in SAFE_PTR_TYPEDEFS
+
+
+def canonical_abi_ctype(ctype: str) -> str:
+    t = re.sub(r"\b(?:const|volatile)\b", "", ctype).strip()
+    if t == "void":
+        return "void"
+    if is_pointer_ctype(t):
+        return "uintptr_t"
+    if t in ("bool", "_Bool"):
+        return "_Bool"
+    if t in ("uint8_t", "BYTE", "unsigned char"):
+        return "uint8_t"
+    if t in ("int8_t", "char", "CHAR", "sbyte", "signed char"):
+        return "int8_t"
+    if t in ("uint16_t", "WORD", "WCHAR", "ATOM", "unsigned short"):
+        return "uint16_t"
+    if t in ("int16_t", "short", "signed short"):
+        return "int16_t"
+    if t in ("uint64_t", "unsigned long long"):
+        return "uint64_t"
+    if t in ("int64_t", "long long"):
+        return "int64_t"
+    if t in ("int32_t", "int", "signed", "BOOL", "LONG", "errno_t", "HRESULT", "LRESULT", "LPARAM"):
+        return "int32_t"
+    return "uint32_t"
+
+
+def build_caller_reads_eax_set(funcs: dict, an: Analyzer) -> set[int]:
+    """Return the set of target addresses where at least one direct call site reads eax/ax/al/ah afterwards."""
+    live_targets: set[int] = set()
+    eax_regs = {"eax", "ax", "al", "ah"}
+    for fn in funcs.values():
+        addrs = sorted(fn.insns)
+        for idx, a in enumerate(addrs):
+            ins = fn.insns[a]
+            if ins.mnem != "call" or not ins.ops or ins.ops[0].type != 2:
+                continue
+            target = ins.ops[0].imm & 0xFFFFFFFF
+            # Scan up to 10 subsequent instructions in the same basic block
+            for next_a in addrs[idx + 1 : idx + 11]:
+                if next_a in fn.block_starts:
+                    break
+                nins = fn.insns[next_a]
+                if nins.mnem == "call":
+                    break
+                if nins.mnem in ("ret", "retn"):
+                    # Conservative: assume caller might forward eax unless caller itself is void
+                    break
+                try:
+                    r_read, r_write = nins.raw.regs_access()
+                except Exception:
+                    live_targets.add(target)
+                    break
+                rnames = {an.md.reg_name(r) for r in r_read}
+                wnames = {an.md.reg_name(r) for r in r_write}
+                if nins.mnem in ("xor", "sub") and len(nins.ops) == 2 and nins.ops[0].type == 1 and nins.ops[1].type == 1 and nins.ops[0].reg == nins.ops[1].reg:
+                    if an.md.reg_name(nins.ops[0].reg) in eax_regs:
+                        break
+                if rnames & eax_regs:
+                    live_targets.add(target)
+                    break
+                if wnames & eax_regs:
+                    break
+                if nins.mnem.startswith("j"):
+                    break
+    return live_targets
+
+
+def x86_zeros_eax_before_all_rets(fn) -> bool:
+    """True if every `ret` in `fn` is preceded in its block by an instruction that writes 0 or a result to eax/al/ax."""
+    addrs = sorted(fn.insns)
+    ret_indices = [i for i, a in enumerate(addrs) if fn.insns[a].mnem in ("ret", "retn")]
+    if not ret_indices:
+        return False
+    for ri in ret_indices:
+        zeroed = False
+        for pi in range(ri - 1, max(-1, ri - 8), -1):
+            a = addrs[pi]
+            ins = fn.insns[a]
+            t = ins.text
+            if ins.mnem in ("xor", "sub") and t.endswith("eax, eax"):
+                zeroed = True
+                break
+            if ins.mnem == "mov" and re.match(r"^mov\s+(?:eax|al|ax),\s*0(?:x0+)?$", t):
+                zeroed = True
+                break
+            if a in fn.block_starts or ins.mnem == "call" or ins.mnem.startswith("j"):
+                break
+        if not zeroed:
+            return False
+    return True
+
+
+def body_only_returns_zero(body: str) -> bool:
+    rets = re.findall(r"\breturn\b([^;]*);", body)
+    if not rets:
+        return True
+    return all(r.strip() in ("", "0", "0x0", "0u", "0U", "false", "NULL") for r in rets)
+
+
+def return_mask_for(ctype: str, fn_mask: str, is_inferred_void: bool = False) -> int:
+    if is_inferred_void:
+        return 0
+    c = canonical_abi_ctype(ctype)
+    if c == "void":
+        return 0
+    if c in ("_Bool", "uint8_t", "int8_t") or fn_mask == " & 0xFFu":
+        return 0xFF
+    if c in ("uint16_t", "int16_t") or fn_mask == " & 0xFFFFu":
+        return 0xFFFF
+    return 0xFFFFFFFF
 
 
 def us_func_is_stack_abi(fn, an: Analyzer) -> tuple[bool, str]:
@@ -158,8 +289,7 @@ def us_func_is_cdecl_clean(fn, an: Analyzer) -> tuple[bool, str]:
         if "fs:" in ins.text or "gs:" in ins.text:
             return False, "uses-seg"
         # Reject narrow stack parameter reads (caller may leave garbage in upper bits)
-        if ("byte ptr [esp" in ins.text or "word ptr [esp" in ins.text or
-                "byte ptr [ebp +" in ins.text or "word ptr [ebp +" in ins.text):
+        if re.search(r"\b(?:byte|word) ptr \[(?:esp|ebp\s*\+)", ins.text):
             return False, "narrow-stack-param"
     return True, "ok"
 
@@ -280,6 +410,12 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
         return False, "uses-float-double"
     if "(*(uint32_t *)" in body and "(*(" in body:
         pass
+    # Reject multi-level pointers or host-width-dependent C types in locals/casts
+    if re.search(r"\*\s*\*", body):
+        return False, "multi-level-ptr"
+    stripped_body = re.sub(r"igi_ptr\(\(uintptr_t\)", "", body)
+    if re.search(r"\b(?:long|size_t|ssize_t|intptr_t|uintptr_t|UINT_PTR|ULONG_PTR|LONG_PTR|INT_PTR|DWORD_PTR)\b", stripped_body):
+        return False, "host-width-type"
     # Reject indirect call `(*...)(...)`
     if re.search(r"\(\s*\*[^)]+\)\s*\(", body):
         return False, "indirect-call"
@@ -318,6 +454,8 @@ def main() -> int:
     an = Analyzer(args.exe)
     funcs, _ = an.run()
     funcs = {e: f for e, f in funcs.items() if not f.bad}
+    caller_reads_eax = build_caller_reads_eax_set(funcs, an)
+    inferred_void_addrs: set[int] = set()
     reserved = load_reserved_addresses()
 
     with (root / "symbols" / "symbols.tsv").open() as fh:
@@ -348,6 +486,14 @@ def main() -> int:
     active_entries: list[tuple[int, str, str, list[tuple[str, str]]]] = []
     reject_reasons: dict[str, int] = {}
 
+    exclusions: set[int] = set()
+    excl_path = root / "tools" / "difftest_exclusions.txt"
+    if excl_path.is_file():
+        for line in excl_path.read_text().splitlines():
+            line = line.split("#", 1)[0].strip()
+            if line:
+                exclusions.add(int(line, 16))
+
     for p in all_src_files:
         info = parsed_by_path.get(p)
         if not info:
@@ -355,6 +501,10 @@ def main() -> int:
             continue
         addr, ret_type, name, params, body, txt = info
         row = sym_by_addr.get(addr)
+        if addr in exclusions:
+            reject_reasons["difftest-excluded"] = reject_reasons.get("difftest-excluded", 0) + 1
+            catalog_files.append(p)
+            continue
         if not row or addr not in funcs or addr in reserved or (0x004A5000 <= addr < 0x004AF7B0):
             reason = "crt-or-reserved"
             reject_reasons[reason] = reject_reasons.get(reason, 0) + 1
@@ -370,6 +520,13 @@ def main() -> int:
             reject_reasons[r_src] = reject_reasons.get(r_src, 0) + 1
             catalog_files.append(p)
             continue
+
+        if ret_type != "void" and body_only_returns_zero(body) and not x86_zeros_eax_before_all_rets(funcs[addr]):
+            if addr in caller_reads_eax:
+                reject_reasons["misdecompiled-ret-eax"] = reject_reasons.get("misdecompiled-ret-eax", 0) + 1
+                catalog_files.append(p)
+                continue
+            inferred_void_addrs.add(addr)
 
         # Wrap integer-to-pointer casts with igi_ptr((uintptr_t)(...)) in active src files
         inc_pos = txt.find("#include ")
@@ -432,6 +589,16 @@ def main() -> int:
         for m in call_re.finditer(body):
             callee = m.group(1)
             if callee in active_set:
+                if callee in parsed_by_name:
+                    _, c_ret, c_params, _ = parsed_by_name[callee]
+                    if is_pointer_ctype(c_ret) or any(is_pointer_ctype(pt) for pt, _ in c_params):
+                        return False
+                    close = matching_paren(body, m.end() - 1)
+                    if close > 0:
+                        args_str = body[m.end() : close].strip()
+                        nargs = len(split_top_level(args_str)) if args_str else 0
+                        if nargs != len(c_params):
+                            return False
                 continue
             if callee in callee_unsafe:
                 return False
@@ -494,6 +661,7 @@ def main() -> int:
         "/* Generated by tools/gen_src_bridge.py - do not edit. */",
         '#include "recomp.h"',
         '#include "runtime.h"',
+        '#include "native.h"',
         "#include <stdlib.h>",
         "",
         "int g_igi_src_native = 1;",
@@ -537,7 +705,7 @@ def main() -> int:
         "",
         "static inline int src_should_run(uint32_t addr, const char *name)",
         "{",
-        "    if (!g_igi_src_native || addr == g_src_native_decline ||",
+        "    if (!g_igi_src_native || addr == g_src_native_decline || addr == g_native_decline ||",
         "        addr < g_src_native_range_lo || addr > g_src_native_range_hi) {",
         "        return 0;",
         "    }",
@@ -553,42 +721,83 @@ def main() -> int:
     ]
 
     for addr, name, ret_type, params in active_entries:
-        c_ret = "void" if ret_type == "void" else ("uintptr_t" if is_pointer_ctype(ret_type) else "uint32_t")
+        c_ret = canonical_abi_ctype(ret_type)
         c_params = ", ".join(
-            ("uintptr_t" if is_pointer_ctype(pt) else "uint32_t") + f" p{i}"
+            canonical_abi_ctype(pt) + f" p{i}"
             for i, (pt, _) in enumerate(params)
         ) or "void"
         lines.append(f"extern {c_ret} {name}({c_params});")
 
     lines.append("")
     for addr, name, ret_type, params in active_entries:
+        c_ret = canonical_abi_ctype(ret_type)
         lines.append(
             f"int rt_src_{addr:08X}(Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, uint64_t *ret)"
         )
         lines.append("{")
         lines.append("    (void)ecx; (void)eax;")
+        # Differential hook: IGI_NATIVE_CHECK / IGI_NATIVE_DUMP (runtime/src/capture.c)
+        lines.append(f"    if (__builtin_expect(g_native_hook != 0, 0)) {{ int hr_ = g_native_hook(0x{addr:08X}u, c, esp, ecx, eax, ret); if (hr_ >= 0) return hr_; }}")
         lines.append(f'    if (!src_should_run(0x{addr:08X}u, "{name}")) {{ return 0; }}')
         lines.append("    uint32_t saved_esp = c->r[4];")
         lines.append("    c->r[4] = esp;")
         call_args = []
         for i, (pt, _) in enumerate(params):
             arg_expr = f"RD32(esp + {4 + 4 * i}u)"
+            p_abi = canonical_abi_ctype(pt)
             if is_pointer_ctype(pt):
                 call_args.append(f"(uintptr_t)src_ptr({arg_expr})")
             else:
-                call_args.append(arg_expr)
+                call_args.append(f"({p_abi}){arg_expr}")
         call_str = f"{name}({', '.join(call_args)})"
-        if ret_type == "void":
+        if c_ret == "void":
             lines.append(f"    {call_str};")
-            lines.append("    uint32_t rv = 0u;")
+            lines.append("    uint32_t rv = eax;")
         elif is_pointer_ctype(ret_type):
             lines.append(f"    uint32_t rv = (uint32_t){call_str};")
+        elif c_ret in ("_Bool", "uint8_t", "int8_t"):
+            lines.append(f"    uint32_t rv = (uint32_t)(uint8_t){call_str};")
+        elif c_ret in ("uint16_t", "int16_t"):
+            lines.append(f"    uint32_t rv = (uint32_t)(uint16_t){call_str};")
         else:
             lines.append(f"    uint32_t rv = (uint32_t){call_str};")
         lines.append("    c->r[4] = saved_esp;")
         lines.append("    *ret = ((uint64_t)(esp + 4u) << 32) | rv;")
         lines.append("    return 1;")
         lines.append("}")
+
+    lines.append("")
+    lines.append("/* ---- Metadata table for differential testing (sorted by addr) ------- */")
+    lines.append("const SrcFuncMeta g_src_active_meta[] = {")
+    meta_rows = sorted(
+        zip(active_entries, active_files),
+        key=lambda item: item[0][0],
+    )
+    for (addr, name, ret_type, params), p_file in meta_rows:
+        fn_mask = detect_return_mask(funcs[addr]) if addr in funcs else ""
+        rmask = return_mask_for(ret_type, fn_mask, addr in inferred_void_addrs)
+        ptr_bits = 0
+        for i, (pt, _) in enumerate(params):
+            if is_pointer_ctype(pt):
+                ptr_bits |= (1 << i)
+        mod_name = p_file.parent.name
+        lines.append(
+            f'    {{ 0x{addr:08X}u, "{mod_name}", "{name}", 0x{rmask:08X}u, {len(params)}u, 0x{ptr_bits:02X}u }},'
+        )
+    lines.append("};")
+    lines.append(f"const uint32_t g_src_active_meta_count = {len(active_entries)}u;")
+    lines.append("")
+    lines.append("uint32_t src_ret_mask_for(uint32_t addr)")
+    lines.append("{")
+    lines.append("    uint32_t lo = 0, hi = g_src_active_meta_count;")
+    lines.append("    while (lo < hi) {")
+    lines.append("        uint32_t mid = lo + (hi - lo) / 2u;")
+    lines.append("        uint32_t a = g_src_active_meta[mid].addr;")
+    lines.append("        if (a == addr) return g_src_active_meta[mid].ret_mask;")
+    lines.append("        if (a < addr) lo = mid + 1u; else hi = mid;")
+    lines.append("    }")
+    lines.append("    return 0xFFFFFFFFu;")
+    lines.append("}")
 
     lines.append("")
     lines.append("/* ---- Non-active callees bridged back into guest_call ---------------- */")
