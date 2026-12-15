@@ -43,7 +43,14 @@ LANGUAGE/
 /gamedata/
 /deps/
 *.log
-
+.freebuff
+.gemini
+.claude
+.codex
 /.zed/
 
 /ghidra-project
+build
+build2
+out
+out2

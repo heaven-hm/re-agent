@@ -16,9 +16,9 @@
 This repository has two parts:
 
 - **The reconstructed C catalog in `src/`.** One file per recovered function, 5,724 in total, with full descriptive method, parameter, and local variable names verified against the US retail binary.
-- **The portable runtime in `runtime/`, `shim/` and `tools/recomp/`.** It builds all 5,724 `src/` C11 functions (`libigi_src_active.a` + `libigi_src_catalog.a`), recompiles your own `IGI.EXE` to C for functions not yet moved to direct native C11 dispatch, and runs the game on a host with SDL2 and OpenGL. It has no `<windows.h>` / Win32 dependency and no Vita code. This part is adapted from [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) (MIT); see [THIRD_PARTY_LICENSE_igi-recomp](THIRD_PARTY_LICENSE_igi-recomp).
+- **The portable runtime in `runtime/`, `shim/` and `tools/recomp/`.** It builds all 5,724 `src/` C11 functions (`libigi_src_active.a` + `libigi_src_catalog.a`), recompiles your own `IGI.EXE` to C for functions not yet moved to direct native C11 dispatch, and runs the game on a host with SDL2 and OpenGL. It has no `<windows.h>` / Win32 dependency. This part is adapted from [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) (MIT); see [THIRD_PARTY_LICENSE_igi-recomp](THIRD_PARTY_LICENSE_igi-recomp).
 
-Both the `src/` C11 tree and the runtime target the same US retail v1.0 `IGI.EXE`. ABI-verified `src/` functions (`552` active hooks by default, controllable with `IGI_SRC_NATIVE`) execute directly inside `build/igi-decomp` on top of the 4 GiB-aligned `g_mem` guest memory image and SDL2/OpenGL shims.
+Both the `src/` C11 tree and the runtime target the same US retail v1.0 `IGI.EXE`. ABI-verified `src/` functions (`1,215` active hooks by default, controllable with `IGI_SRC_NATIVE`) execute directly inside `build/igi1` (`igi1.app` on macOS, `igi1.exe` on Windows, `igi1` on Linux) on top of the 4 GiB-aligned `g_mem` guest memory image and SDL2/OpenGL shims.
 
 | | |
 | --- | --- |
@@ -33,7 +33,7 @@ Both the `src/` C11 tree and the runtime target the same US retail v1.0 `IGI.EXE
 | Still unresolved | **275** (4.8%) |
 | Modules | **102** |
 | Reconstructed C | **305,402 lines** |
-| Runnable build | **`build/igi-decomp`** on macOS, Linux and Windows (SDL + OpenGL) |
+| Runnable build | **`build/igi1`** (`igi1.app` on macOS, `igi1.exe` on Windows, `igi1` on Linux) |
 
 ## Where this work started
 
@@ -50,14 +50,15 @@ That branch holds the per-address C exports, headers, evidence notes and catalog
 Two rules keep the work honest:
 
 - **Names and methods from IGI-RE are used only when this binary agrees.** The EU v1.1 IGI-RE project ([neonixmoddingteam/IGI-RE](https://github.com/neonixmoddingteam/IGI-RE)) and its US address notes are a name and method reference. A name is adopted only when the call-graph check in `IGI.EXE` passes. No name is copied on address alone.
-- **The runtime follows igi-recomp.** [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) shows how to run IGI on macOS and other systems with SDL and portable shims. This project carries that desktop runtime and its recompiler, with the Vita parts removed.
+- **The runtime follows igi-recomp.** [HenryKun55/igi-recomp](https://github.com/HenryKun55/igi-recomp) shows how to run IGI on macOS and other systems with SDL and portable shims. This project carries that portable desktop runtime and its recompiler.
 
 ## Status
 
 - **Done:** all 5,724 recovered functions use full descriptive C11 identifiers (zero 1–2 char variables or raw Ghidra placeholders), have zero `<windows.h>` dependency, and compile cleanly with CMake and `tools/check_compile.sh` (0 failed files, 0 errors).
 - **Done:** the catalog, US multi-signal verification (`tools/resolve_us_names.py`), and consistency checks (`tools/verify_sources.py`) pass across all 5,724 files and 5,734 symbols.
-- **Done:** `build/igi-decomp` links `igi_src_active` (552 ABI-verified `src/` C11 functions), maps all 5,135 `src/globals.h` symbols onto 4 GiB-aligned `g_mem`, bridges external boundary imports to `igi-recomp`'s SDL2/OpenGL shims (`runtime/src/src_win32_bridge.c`), and runs the US retail game on macOS (`IGI_SRC_NATIVE=1`).
-- **In progress:** expanding direct native `src/` coverage from the 552 currently active C11 functions toward the remaining 5,172 functions compiled in `libigi_src_catalog.a` (x87, `__thiscall`, and struct-offset functions).
+- **Done:** `build/igi1` (`igi1.app` on macOS, `igi1.exe` on Windows, `igi1` on Linux) links `igi_src_active` (1,215 ABI-verified `src/` C11 functions) and `igi_src_catalog` (all 5,724 `src/` files), maps all 5,135 `src/globals.h` symbols onto 4 GiB-aligned `g_mem`, bridges external boundary imports to `igi-recomp`'s SDL2/OpenGL shims (`runtime/src/src_win32_bridge.c`), and runs the US retail game across macOS, Linux and Windows (`IGI_SRC_NATIVE=1`).
+- **Done:** IGI-RE-style differential testing (`tests/`, `cmake --build build --target difftest`) verifies all 1,215 active `src/` C11 functions and live headless engine startup against the US retail `IGI.EXE` oracle.
+- **In progress:** expanding direct native `src/` coverage from the 1,215 currently active C11 functions toward the remaining 4,509 functions compiled in `libigi_src_catalog.a` (x87, `__thiscall`, and indirect-call functions).
 
 ## What you need
 
@@ -78,10 +79,10 @@ pip3 install capstone
 ```sh
 cmake -S . -B build -G Ninja -DIGI_EXE=/path/to/IGI/IGI.EXE -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel 8
-./build/igi-decomp /path/to/IGI
+./build/igi1 /path/to/IGI
 ```
 
-You can also set `IGI_PATH=/path/to/IGI` or put the game at `gamedata/pc/IGI.exe` and leave out `-DIGI_EXE`. The argument to `igi-decomp` is the game folder that holds `IGI.EXE` and its data files. The same commands work on Linux; on Windows use your C11 toolchain with SDL2.
+You can also set `IGI_PATH=/path/to/IGI` or put the game at `gamedata/pc/IGI.exe` and leave out `-DIGI_EXE`. On macOS `build/igi1.app` is also produced alongside `build/igi1`; on Linux `build/igi1` is produced; on 64-bit Windows `build/igi1.exe` is produced (or cross-compiled via `-DCMAKE_TOOLCHAIN_FILE=cmake/x86_64-mingw.cmake`). The argument to `igi1` is the game folder that holds `IGI.EXE` and its data files.
 
 The main menu opens after the intro video. This is the US retail executable; the window title shows the frame rate.
 
@@ -249,6 +250,9 @@ python3 tools/verify_sources.py
 
 # CMake target for the catalog consistency check.
 cmake --build build --target check
+
+# Differential testing of active src/ C11 functions + live boot against US retail IGI.EXE.
+cmake --build build --target difftest
 ```
 
 The executable target is described in [Running the game](#running-the-game).
@@ -282,9 +286,9 @@ The exact commands and expected counts are in [docs/VERIFY.md](docs/VERIFY.md).
 - **275 functions are unnamed.** Mostly static CRT internals, filed as `unknown/Unresolved_<address>.c` with their full body so they can still be studied.
 - **240 names carry weaker evidence.** They are marked in `symbols/symbols.tsv` (`callgraph-weak`, `catalog-only`, `address-only`).
 - **Types are approximate.** Ghidra infers types from use. Structures are still byte offsets, and x87 80-bit arithmetic appears as `long double` with helper calls.
-- **Mixed `src/` C11 and recompiled execution.** All 5,724 `src/` files compile cleanly with C11 in CMake (`libigi_src_active.a` + `libigi_src_catalog.a`); 552 ABI-verified `src/` functions execute directly in `build/igi-decomp` (`IGI_SRC_NATIVE=1`), while the remaining functions execute via the recompiled code path and trampoline cleanly back and forth via `guest_call`.
+- **Mixed `src/` C11 and recompiled execution.** All 5,724 `src/` files compile cleanly with C11 in CMake (`libigi_src_active.a` + `libigi_src_catalog.a`); 1,215 ABI-verified `src/` functions execute directly in `build/igi1` (`IGI_SRC_NATIVE=1`), while the remaining functions execute via the recompiled code path and trampoline cleanly back and forth via `guest_call`.
 - **The runtime is a port.** It follows igi-recomp and uses SDL2/OpenGL. It has no `<windows.h>` / Win32 API implementation.
-- **Static + startup runtime verification.** Startup execution of the 552 active `src/` C11 functions is verified live on macOS alongside `IGI_SRC_NATIVE=0`; per-function differential capture across all 5,724 functions remains future work.
+- **Differential + live runtime verification.** All 1,215 active `src/` C11 functions and headless game startup are differentially verified against the US retail `IGI.EXE` (`cmake --build build --target difftest`, `runtime/src/difftest.c`, `tests/emu.py`).
 
 ## Legal
 

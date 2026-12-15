@@ -1,7 +1,7 @@
 /* SDL2 implementation of the platform layer (desktop). */
-#if !defined(__vita__)
 #include "platform.h"
 #include "bench.h"
+#include "gl_compat.h"
 #include "runtime.h"
 
 #include <SDL.h>
@@ -154,20 +154,22 @@ static uint32_t sdl_to_vk(SDL_Scancode s)
 
 void platform_init(void)
 {
-    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_EVENTS | SDL_INIT_TIMER) != 0)
+    Uint32 flags = igi_is_headless() ? (SDL_INIT_EVENTS | SDL_INIT_TIMER)
+                                     : (SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_EVENTS | SDL_INIT_TIMER);
+    if (SDL_Init(flags) != 0)
         rt_fatal(NULL, "SDL_Init: %s", SDL_GetError());
 }
 
 void platform_create_window(int w, int h, const char *title)
 {
-    if (window)
+    mode_w = w;
+    mode_h = h;
+    if (igi_is_headless() || window)
         return;
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 2);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 1);
     SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
     SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
-    mode_w = w;
-    mode_h = h;
     window = SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, w * 2, h * 2,
                               SDL_WINDOW_OPENGL | SDL_WINDOW_HIDDEN | SDL_WINDOW_ALLOW_HIGHDPI | SDL_WINDOW_RESIZABLE);
     if (!window)
@@ -193,6 +195,11 @@ void platform_set_title(const char *title)
 
 void platform_set_video_mode(int w, int h)
 {
+    if (igi_is_headless()) {
+        mode_w = w;
+        mode_h = h;
+        return;
+    }
     if (!window)
         platform_create_window(w, h, "Project IGI");
     if (w != mode_w || h != mode_h) {
@@ -205,6 +212,7 @@ void platform_set_video_mode(int w, int h)
         gl = SDL_GL_CreateContext(window);
         if (!gl)
             rt_fatal(NULL, "SDL_GL_CreateContext: %s", SDL_GetError());
+        gl_compat_init();
         const char *vs = getenv("IGI_VSYNC");
         SDL_GL_SetSwapInterval(vs && vs[0] == '0' ? 0 : 1);
     }
@@ -219,6 +227,11 @@ void platform_get_video_mode(int *w, int *h)
 
 void platform_get_drawable_size(int *w, int *h)
 {
+    if (igi_is_headless() || !window) {
+        *w = mode_w;
+        *h = mode_h;
+        return;
+    }
     SDL_GL_GetDrawableSize(window, w, h);
 }
 
@@ -246,17 +259,24 @@ void platform_swap(void)
         frames = 0;
         last = now;
     }
+    if (igi_is_headless() || !window)
+        return;
     SDL_GL_SwapWindow(window);
 }
 
 void platform_gl_init(void)
 {
+    if (igi_is_headless())
+        return;
     if (SDL_GL_MakeCurrent(window, gl) != 0)
         rt_fatal(NULL, "SDL_GL_MakeCurrent: %s", SDL_GetError());
+    gl_compat_init();
 }
 
 void platform_gl_release(void)
 {
+    if (igi_is_headless() || !window)
+        return;
     SDL_GL_MakeCurrent(window, NULL);
 }
 
@@ -297,7 +317,8 @@ void platform_shutdown(void)
 
 void platform_show_cursor(int show)
 {
-    SDL_ShowCursor(show ? SDL_ENABLE : SDL_DISABLE);
+    if (!igi_is_headless())
+        SDL_ShowCursor(show ? SDL_ENABLE : SDL_DISABLE);
 }
 
 /* ---- events ------------------------------------------------------------- */
@@ -401,7 +422,8 @@ void platform_pump(void)
         return;
     last_pump = now;
     if (atomic_load(&title_pending)) {
-        SDL_SetWindowTitle(window, pending_title);
+        if (window)
+            SDL_SetWindowTitle(window, pending_title);
         atomic_store(&title_pending, 0);
     }
     platform_scripted_input();
@@ -418,4 +440,3 @@ void platform_wait(void)
     platform_pump();
 }
 
-#endif

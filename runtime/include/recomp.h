@@ -3,7 +3,7 @@
  *
  * Guest memory is a flat byte array: guest address A lives at g_mem + A.
  * All accessors are unaligned-safe (memcpy) so the same code runs on arm64
- * and on the Vita's ARMv7.
+ * and on arm64.
  */
 #ifndef IGI_RECOMP_H
 #define IGI_RECOMP_H
@@ -361,14 +361,7 @@ RtStr rt_rep_movs_slow(uint8_t *gm, uint32_t df, uint32_t n, uint32_t si, uint32
 RtStr rt_rep_stos_slow(uint8_t *gm, uint32_t df, uint32_t n, uint32_t di, uint32_t v, uint32_t size);
 
 /* Up to this many bytes, forward copies and fills that are not small
- * constants run here (runtime/src/cpu.c) on the Vita instead of in SceLibc's
- * memmove and memset: a library call costs about 150 instructions in Vita3K and
- * its bytes are billed at 400 MB/s (memset 800 MB/s), more than the NEON loops
- * below (about 0.2 instructions a byte). rt_copy_fwd copies forward in 64- and
- * 16-byte steps, each loaded before it is stored, which equals an
- * element-by-element forward copy whenever the destination does not start
- * inside the source; rt_fill_fwd stores the 32-bit pattern v (b need not be a
- * multiple of 4: the tail gets v's low bytes, which is right for byte fills). */
+ * Forward copies and fills helper declarations (runtime/src/cpu.c). */
 #define RT_STR_INLINE_MAX 16384u
 void rt_copy_fwd(uint8_t *d, const uint8_t *s, uint32_t b);
 void rt_fill_fwd(uint8_t *d, uint32_t v, uint32_t b);
@@ -440,10 +433,6 @@ static inline __attribute__((always_inline)) RtStr rt_rep_movs(uint8_t *gm, uint
     } else if (size == 4 && n <= 8) {
         for (uint32_t i = 0; i < b; i += 4u)
             rt_st32(gm + di + i, rt_ld32(gm + si + i));
-#if defined(__vita__)
-    } else if (b <= RT_STR_INLINE_MAX) {
-        rt_copy_fwd(gm + di, gm + si, b);
-#endif
     } else {
         memmove(gm + di, gm + si, b);
     }
@@ -458,10 +447,6 @@ static inline __attribute__((always_inline)) RtStr rt_rep_stos(uint8_t *gm, uint
     uint32_t b = n * size;
     if (size == 4 && __builtin_constant_p(b) && b <= 64u) {
         rt_fill_small(gm + di, v, b);
-#if defined(__vita__)
-    } else if (b <= RT_STR_INLINE_MAX) {
-        rt_fill_fwd(gm + di, size == 1 ? (v & 0xFFu) * 0x01010101u : v, b);
-#endif
     } else if (size == 1 || v == 0) {
         memset(gm + di, (int)(v & 0xFFu), b);
     } else {
@@ -479,13 +464,6 @@ int rt_hle_memset(Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, uint64_t *re
 int rt_lang_count(Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, uint64_t *ret);
 int rt_lang_name(Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, uint64_t *ret);
 void igi_language_probe(Ctx *c, uint32_t func, uint32_t sp);   /* its entry hooks */
-/* The Vita options rows' script functions (runtime/src/vita_menu.c). */
-void vita_menu_probe(Ctx *c, uint32_t func, uint32_t sp);
-/* Pad keys in the controls screen (runtime/src/igi_controls.c), same convention. */
-int rt_controls_key_count(Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, uint64_t *ret);
-int rt_controls_key_entry(Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, uint64_t *ret);
-int rt_controls_text(Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, uint64_t *ret);
-int rt_controls_set_key(Ctx *c, uint32_t esp, uint32_t ecx, uint32_t eax, uint64_t *ret);
 
 /* Hand-decompiled game functions (runtime/src/native_*.c, NATIVE table in gen.py),
  * same convention. g_igi_native = 0 (IGI_NATIVE=0) makes them all decline. */
@@ -581,7 +559,7 @@ void rt_prof_flush(void);
 enum { PROF_H_DECODE = 0xFD000001u, PROF_H_NEARCLIP, PROF_H_PACK, PROF_H_BATCH, PROF_H_STATE, PROF_H_GLDRAW,
        PROF_H_TEXTURE, PROF_H_BLIT, PROF_H_MIX, PROF_H_INDEX, PROF_H_FILL, PROF_H_SOFTFILL,
        PROF_H_SOFTBLIT };
-/* Phases inside vitaGL's draw calls (private vitaGL built with PROF_HOOKS=1). */
+/* Render backend phase markers. */
 #define PROF_H_VGL 0xFD000020u
 #define PROF_SECTION(id) const uint32_t prof_hprev = rt_prof_cur; rt_prof_cur = (id)
 #define PROF_SECTION_END (rt_prof_cur = prof_hprev)

@@ -6,7 +6,6 @@
 #include "tick_test.h"
 #include "igi_fixes.h"
 #include "render.h"
-#include "vita_settings.h"
 
 #include <stdatomic.h>
 #include <stddef.h>
@@ -16,15 +15,7 @@
 #include <arm_neon.h>
 #endif
 
-#if defined(__APPLE__)
-#define GL_SILENCE_DEPRECATION
-#include <OpenGL/gl.h>
-#elif defined(__vita__)
-#include <vitaGL.h>
-#include <psp2/kernel/threadmgr.h>
-#else
-#include <GL/gl.h>
-#endif
+#include "gl_compat.h"
 /* Every gl* call below goes through the render thread's recorder. */
 #include "render_queue.h"
 #include "render_backend.h"
@@ -36,16 +27,14 @@ uint32_t g_light_serial;
 uint32_t g_frame_serial;
 static uint32_t perf_gpu_draws;   /* draws actually submitted to GL this frame */
 static void perf_frame_begin_swap(void);
-#if !defined(__vita__)
 static void onscreen_buttons_debug(void);
-#endif
 static void perf_swap(void);
 
 extern uint64_t win32_perf_counter(void);   /* microseconds */
 
 /* Timestamps for the per-section draw counters (DS/DT/DP/DG/DO on the overlay).
- * Each is a system call on the Vita and a draw takes several: off unless
- * IGI_FINE_TIMING=1 (desktop) or fine_timing=1 in igi.cfg (Vita). */
+ * Each is a system call on the the original and a draw takes several: off unless
+ * IGI_FINE_TIMING=1 (desktop) or fine_timing=1 in igi.cfg (the original). */
 static int fine_timing = -1;
 
 static uint64_t fine_now(void)
@@ -53,16 +42,6 @@ static uint64_t fine_now(void)
     if (fine_timing < 0) {
         const char *e = getenv("IGI_FINE_TIMING");
         fine_timing = e && e[0] == '1';
-#if defined(__vita__)
-        FILE *f = fopen("ux0:data/igi/igi.cfg", "r");
-        if (f) {
-            char buf[128];
-            while (fgets(buf, sizeof(buf), f))
-                if (strncmp(buf, "fine_timing=", 12) == 0)
-                    fine_timing = buf[12] == '1';
-            fclose(f);
-        }
-#endif
     }
     return fine_timing ? win32_perf_counter() : 0u;
 }
@@ -80,7 +59,7 @@ enum {
     PC_STATE_US,    /* apply_states + apply_stages + apply_transforms, texture uploads excluded */
     PC_TEX_US,      /* texture conversion + glTexImage2D */
     PC_PACK_US,     /* copying vertices into the per-attribute arrays */
-    PC_GL_US,       /* inside glDrawElements/glDrawArrays (vitaGL: shaders, uniforms, vertex copies) */
+    PC_GL_US,       /* inside glDrawElements/glDrawArrays (OpenGL: shaders, uniforms, vertex copies) */
     PC_2D_US,       /* 2D surface blits to the render target (outside D) */
     PC_TEX_N,       /* textures uploaded */
     PC_TEX_SKIP,    /* dirty textures whose pixels turned out unchanged (upload skipped) */
@@ -196,12 +175,12 @@ static int fb_w = 640, fb_h = 480;       /* drawable size in pixels */
 static int vp_x, vp_y, vp_w = 640, vp_h = 480;   /* game image inside the drawable (aspect kept) */
 
 /* Output framing: 1 = stretch to fill the display, 0 = keep 4:3 with black bars.
- * IGI_ASPECT=fill|keep on desktop, "aspect=fill|keep" in ux0:data/igi/igi.cfg on the Vita. */
+ * IGI_ASPECT=fill|keep on desktop, "aspect=fill|keep" in .igi.cfg on the the original. */
 static int aspect_fill = -1;
 
 /* Culling override for diagnosis: 0 normal, 1 off, 2 flipped (cull=off|flip). */
 static int cull_override;
-/* Live diagnostic mode (Vita: L+R+SELECT cycles it), shown on the overlay; diag_mode
+/* Live diagnostic mode (the original: L+R+SELECT cycles it), shown on the overlay; diag_mode
  * is declared above, the modes in render_backend.h. */
 static const char *const diag_names[DIAG_COUNT] = { "NORMAL", "NO BATCH", "NO CULL", "FLIP ZREMAP",
                                                      "NO 2D VERTS", "NO 3D VERTS", "DEPTH LEQUAL", "NO COMPACT",
@@ -229,42 +208,15 @@ void render_diag_cycle(void)
     rt_log("diagnostic mode %d: %s", diag_mode, diag_names[diag_mode]);
 }
 /* 1: remap D3D clip z [0,w] to GL [-w,w] (desktop GL). zremap=0 in igi.cfg disables it.
- * GXM clips z to [0,w] like D3D, so on the Vita the remap would clip away the
+ * GXM clips z to [0,w] like D3D, so on the the original the remap would clip away the
  * near half of the depth range: clip z stays in D3D form there and the depth
  * range is widened instead (see d3d_depth_range). */
-#if defined(__vita__)
-static int z_remap = 0;
-#else
 static int z_remap = 1;
-#endif
 
 static void load_aspect_setting(void)
 {
-    /* Aspect comes from the central settings store (vita_settings.c), which owns
-     * igi.cfg: keep = 4:3 with bars, fill = stretch to the display. IGI_ASPECT
-     * on the desktop still overrides it for quick tests. The diagnostic-only
-     * zremap/cull keys are read here from the file directly (they are not part
-     * of the options screen). */
-    aspect_fill = !vita_settings_aspect_keep();
     const char *v = getenv("IGI_ASPECT");
     const char *cv = getenv("IGI_CULL");
-#if defined(__vita__)
-    static char cline[128];
-    FILE *f = fopen("ux0:data/igi/igi.cfg", "r");
-    if (f) {
-        char buf[128];
-        while (fgets(buf, sizeof(buf), f)) {
-            if (strncmp(buf, "zremap=", 7) == 0) {
-                z_remap = buf[7] != '0';
-                rt_log("zremap=%d", z_remap);
-            } else if (strncmp(buf, "cull=", 5) == 0) {
-                memcpy(cline, buf, sizeof(cline));
-                cv = cline + 5;
-            }
-        }
-        fclose(f);
-    }
-#endif
     if (v)
         aspect_fill = strncmp(v, "fill", 4) == 0;
     if (cv)
@@ -338,17 +290,7 @@ static uint32_t *conv(size_t n)
     return conv_buf;
 }
 
-#if defined(__vita__) && defined(IGI_PROFILE)
-/* Phase markers inside a private vitaGL built with PROF_HOOKS=1 (absent otherwise). */
-extern volatile uint32_t *vgl_prof_slot __attribute__((weak));
-extern uint32_t vgl_prof_base __attribute__((weak));
-#endif
 
-#if defined(__vita__) && defined(IGI_PROFILE)
-/* vitaGL's phase markers while it runs on the render thread (not sampled): they
- * must not land in the game thread's rt_prof_cur. */
-static volatile uint32_t render_thread_prof;
-#endif
 
 /* The pack thread is on with the render thread unless pack_thread=0 (igi.cfg) or
  * IGI_PACK_THREAD=0. */
@@ -358,22 +300,9 @@ static int want_pack_thread(void)
     const char *e = getenv("IGI_PACK_THREAD");
     if (e)
         on = e[0] != '0';
-#if defined(__vita__)
-    FILE *f = fopen("ux0:data/igi/igi.cfg", "r");
-    if (f) {
-        char buf[128];
-        while (fgets(buf, sizeof(buf), f))
-            if (strncmp(buf, "pack_thread=", 12) == 0)
-                on = buf[12] != '0';
-        fclose(f);
-    }
-#endif
     return on;
 }
 
-#if defined(__vita__)
-static int arena_ready(void);
-#endif
 
 void render_init(int w, int h)
 {
@@ -386,20 +315,8 @@ void render_init(int w, int h)
         rt_log("pack thread: %s", g_pack_thread ? "on" : "off");
         const char *e = getenv("IGI_BATCH");
         batch_enabled = !(e && e[0] == '0');
-#if defined(__vita__)
-        /* The render thread only rotates the arena: its GPU memory and buffer
-         * names come from here. */
-        if (g_pack_thread)
-            arena_ready();
-#endif
     }
     pk_snap_valid = 0;
-#if defined(__vita__) && defined(IGI_PROFILE)
-    if (&vgl_prof_slot && &vgl_prof_base) {
-        vgl_prof_base = PROF_H_VGL;
-        vgl_prof_slot = rq_on ? &render_thread_prof : &rt_prof_cur;
-    }
-#endif
     rt_w = w;
     rt_h = h;
     update_letterbox();
@@ -459,9 +376,6 @@ void render_begin_frame(void)
     update_letterbox();
 }
 
-#if defined(__vita__)
-static int shot_hold = -1;   /* benchmark frame to hold on screen after its swap */
-#endif
 
 /* IGI_SHOT=N: save every Nth presented frame as shot_<frame>.bmp (debugging aid); the
  * benchmark's screenshots go to bench_shot_<measured frame>.bmp. */
@@ -477,26 +391,13 @@ static void maybe_screenshot(void)
     int forced = g_trace_next_frame == 2;
     int bench_shot = bench_shot_due();
     const char *tick_shot = tick_test_shot_due();
-#if defined(__vita__)
-    /* Vita3K does not write rendered frames back to guest memory (read backs come
-     * out black): the frame is held on screen instead for an external window
-     * capture (tools/bench_vita3k.sh with SHOT set). */
-    if (bench_shot >= 0) {
-        shot_hold = bench_shot;
-        bench_shot = -1;
-    }
-#endif
     if (!forced && bench_shot < 0 && !tick_shot && (every <= 0 || frame % (unsigned)every))
         return;
     uint8_t *px = malloc((size_t)fb_w * (size_t)fb_h * 4u);
     glPixelStorei(GL_PACK_ALIGNMENT, 4);
     glReadPixels(0, 0, fb_w, fb_h, GL_BGRA, GL_UNSIGNED_BYTE, px);
     char name[640];
-#if defined(__vita__)
-    const char *dir = "ux0:data/igi/";
-#else
     const char *dir = "";
-#endif
     if (tick_shot)
         snprintf(name, sizeof(name), "%s", tick_shot);
     else if (bench_shot >= 0)
@@ -542,9 +443,7 @@ void render_present(void)
     platform_scripted_input();   /* cutscenes present frames without pumping messages */
     igi_end_frame();
     draw_bars();
-#if !defined(__vita__)
     onscreen_buttons_debug();   /* IGI_ONSCREEN_BUTTONS=1: preview the layout (before the screenshot) */
-#endif
     maybe_screenshot();   /* before the trace state advances: saves the traced frame */
     if (g_trace_next_frame == 2) {
         g_trace_next_frame = 0;
@@ -553,25 +452,8 @@ void render_present(void)
         g_trace_next_frame = 2;
         rt_log("---- frame trace begin ----");
     }
-#if defined(__vita__)
-    platform_vita_draw_overlays();   /* on-screen touch buttons, if enabled */
-#endif
     perf_frame_begin_swap();
     perf_swap();
-#if defined(__vita__)
-    if (shot_hold >= 0) {
-        rq_sync();                       /* the render thread has swapped it */
-        sceKernelDelayThread(1000000);   /* until the frame is on screen */
-        /* A file of its own: Vita3K only writes igi.log out when it is closed. */
-        FILE *f = fopen("ux0:data/igi/bench_shot_now.txt", "w");
-        if (f) {
-            fprintf(f, "%d\n", shot_hold);
-            fclose(f);
-        }
-        sceKernelDelayThread(3000000);   /* while it is captured */
-        shot_hold = -1;
-    }
-#endif
     platform_pump();
     render_begin_frame();
 }
@@ -636,7 +518,7 @@ void render_fill(const Rect *r, uint32_t rgba)
 /* ---- textures ----------------------------------------------------------- */
 
 /* 16-bit formats convert through a 65536-entry table built once per format:
- * no per-pixel math (the Vita's CPU has no hardware divide). */
+ * no per-pixel math (the the original's CPU has no hardware divide). */
 typedef struct Lut16 {
     PixFmt pf;
     uint32_t *rgba;
@@ -729,13 +611,9 @@ enum {
     TEXP_HASH_OK = 4,   /* 1 if TEXP_HASH_* is valid */
 };
 
-/* vitaGL ignores the pixels of glTexImage2D levels > 0 and derives the whole
+/* OpenGL ignores the pixels of glTexImage2D levels > 0 and derives the whole
  * mip chain from level 0 on the GPU, so only level 0 is converted there. */
-#if defined(__vita__)
-#define UPLOAD_MIP_PIXELS 0
-#else
 #define UPLOAD_MIP_PIXELS 1
-#endif
 
 static Surface *next_mip(const Surface *m)
 {
@@ -842,15 +720,6 @@ static uint32_t texture_get(Surface *s)
                 changed = 1;
         }
     }
-#if defined(__vita__)
-    /* Audit experiment (diagnostic mode 10): level 0 only. It did not fix the
-     * see-through walls and is off by default. */
-    if (diag_mode == DIAG_LEVEL0) {
-        for (int i = 1; i < n; i++)
-            lv[i]->dirty = 0;
-        n = 1;
-    }
-#endif
     if (s->priv[0] != (uint32_t)(n - 1))
         changed = 1;
     if (!changed) {
@@ -886,7 +755,7 @@ static uint32_t texture_get(Surface *s)
         m->dirty = 0;
     }
 #if !UPLOAD_MIP_PIXELS
-    /* One call builds the whole chain (vitaGL regenerates every level below the
+    /* One call builds the whole chain (OpenGL regenerates every level below the
      * requested one, so level-by-level calls would redo the work n times). */
     if (n > 1)
         glTexImage2D(GL_TEXTURE_2D, n - 1, GL_RGBA, (GLsizei)lv[n - 1]->w, (GLsizei)lv[n - 1]->h, 0, GL_RGBA,
@@ -954,7 +823,7 @@ void render_blit(Surface *src, const Rect *sr, const Rect *dr, int use_ck)
 }
 
 /* rgba_to_pixel() through per-channel tables: no per-pixel divisions (the
- * Vita's CPU has no hardware divide). Same results. */
+ * the original's CPU has no hardware divide). Same results. */
 typedef struct PixelPacker {
     uint32_t r[256], g[256], b[256], a[256];
 } PixelPacker;
@@ -1044,7 +913,7 @@ static void send_lights(void)
     light_sent_serial = g_light_serial;
     const uint32_t *rs = g_rs.rs;
     LightSnapshot *cur = rq_begin_fast(bk_lights, sizeof(*cur));
-    rt_fill_small((uint8_t *)cur, 0, sizeof(*cur));   /* also clears padding for memcmp; no SceLibc memset */
+    rt_fill_small((uint8_t *)cur, 0, sizeof(*cur));   /* also clears padding for memcmp; no libcc memset */
     cur->ambient = rs[139];
     cur->color_material = rs[141] && rs[145] == 1u;
     cur->normalize = rs[143] != 0;
@@ -1135,9 +1004,9 @@ static void stages_for_draw(DrawStage *out)
  * the draw uses. Batched draws are packed when they are queued, so every
  * vertex is read once and never copied as a whole RVertex.
  *
- * On the Vita the arrays (and the batch index lists) are written directly into
+ * On the the original the arrays (and the batch index lists) are written directly into
  * GPU-mapped memory and drawn from there through buffer objects: with client
- * arrays vitaGL copies every enabled attribute and the indices again on each
+ * arrays OpenGL copies every enabled attribute and the indices again on each
  * draw.
  */
 /* Number of stages the backend enables for the current state (same rule as stages_for_draw). */
@@ -1186,14 +1055,7 @@ static void layout_init(Layout *L, int pretransformed, int has_normal, int has_c
         if (s < L->stages && (int)ci < ntex)
             L->uv_src[s] = ci < MAX_STAGES ? (int)ci : 0;
     }
-#if defined(__vita__)
-    /* vitaGL (tools/vitagl) reads the fog coordinate as a third texture coordinate
-     * of the first unit: it follows uv0 there, and needs that unit. */
-    L->use_fog &= L->uv_src[0] >= 0;
-    const int fog_after_uv0 = 1;
-#else
     const int fog_after_uv0 = 0;
-#endif
     uint32_t o = (uint32_t)L->pos_size * 4u;
     L->off_col = o;
     o += L->use_color ? 4u : 0u;
@@ -1235,88 +1097,11 @@ static int streams_recorded(void)
     return rq_on && !g_pack_thread;
 }
 
-#if defined(__vita__)
-/* GPU-mapped arena, one segment per frame in flight rotated with vitaGL's frame
- * counter like its own temporary pool, so a segment is rewritten only once the
- * GPU is done with it. A draw that does not fit falls back to client arrays.
- * With the render thread the game records up to one frame ahead of vitaGL:
- * one more segment, rotated with the frames presented here. */
-#define ARENA_SEGS 4u
-#define ARENA_VTX_BYTES (3u << 20)
-#define ARENA_IDX_BYTES (512u << 10)
-static uint8_t *arena_vtx[ARENA_SEGS];
-static uint16_t *arena_idx[ARENA_SEGS];
-static uint32_t arena_vpos, arena_ipos, arena_seg, arena_frame;
-static int arena_state;       /* 0 untried, 1 ready, -1 unavailable */
-static GLuint arena_vbo, arena_ibo;
-
-static uint32_t arena_segs(void)
-{
-    return rq_on ? ARENA_SEGS : 3u;
-}
-
-static uint32_t arena_frame_number(void)
-{
-    if (g_pack_thread)
-        return rs_frame;   /* the render thread writes the arena while it draws */
-    return rq_on ? g_frame_serial : vglGetFrameNumber();
-}
-
-static int arena_ready(void)
-{
-    if (arena_state == 0) {
-        arena_state = -1;
-        for (uint32_t s = 0; s < arena_segs(); s++) {
-            arena_vtx[s] = vglForceAlloc(ARENA_VTX_BYTES);
-            arena_idx[s] = vglForceAlloc(ARENA_IDX_BYTES);
-            if (!arena_vtx[s] || !arena_idx[s]) {
-                rt_log("render: no GPU memory for the vertex arena; using client arrays");
-                return 0;
-            }
-        }
-        glGenBuffers(1, &arena_vbo);
-        glGenBuffers(1, &arena_ibo);
-        arena_frame = arena_frame_number();
-        arena_seg = arena_frame % arena_segs();
-        arena_state = 1;
-    }
-    if (arena_state < 0)
-        return 0;
-    uint32_t f = arena_frame_number();
-    if (f != arena_frame) {
-        arena_frame = f;
-        arena_seg = f % arena_segs();
-        arena_vpos = arena_ipos = 0;
-    }
-    return 1;
-}
-#endif
 
 /* Opens storage for a draw or batch of this layout with room for at least
  * nv vertices and ni indices. */
 static void stream_begin(const Layout *L, uint32_t nv, uint32_t ni)
 {
-#if defined(__vita__)
-    if (arena_ready()) {
-        uint32_t vpos = (arena_vpos + 15u) & ~15u;
-        uint32_t vc = vpos < ARENA_VTX_BYTES ? (ARENA_VTX_BYTES - vpos) / L->stride : 0u;
-        uint32_t ic = (ARENA_IDX_BYTES - arena_ipos) / 2u;
-        if (vc >= nv && ic >= ni) {
-            vtx = arena_vtx[arena_seg] + vpos;
-            vtx_cap = vc < BATCH_MAX_V ? vc : BATCH_MAX_V;
-            idx_out = arena_idx[arena_seg] + arena_ipos / 2u;
-            idx_cap = ic < BATCH_MAX_I ? ic : BATCH_MAX_I;
-            arena_vpos = vpos;
-            vtx_gpu = 1;
-            return;
-        }
-        static int reported;
-        if (!reported) {
-            reported = 1;
-            rt_log("render: vertex arena full (frame %u); falling back to client arrays", arena_frame);
-        }
-    }
-#endif
     uint32_t vn = nv > BATCH_MAX_V ? nv : BATCH_MAX_V;
     uint32_t in = ni > BATCH_MAX_I ? ni : BATCH_MAX_I;
     if (streams_recorded()) {
@@ -1343,14 +1128,7 @@ static void stream_begin(const Layout *L, uint32_t nv, uint32_t ni)
 /* The draw of the open storage went to GL: its memory stays in use this frame. */
 static void stream_end(const Layout *L, uint32_t nv, uint32_t ni)
 {
-#if defined(__vita__)
-    if (vtx_gpu) {
-        arena_vpos += nv * L->stride;
-        arena_ipos += (ni * 2u + 3u) & ~3u;
-    }
-#else
     (void)ni;
-#endif
     if (!vtx_gpu && streams_recorded())
         rq_vtx_commit((size_t)nv * L->stride);
     vtx_gpu = 0;
@@ -1447,7 +1225,7 @@ static void submit_arrays(int prim, const Layout *L, uint32_t nv, const uint16_t
                           const DrawArrays *A);
 
 /* Per-draw structures are cleared and copied inline (rt_fill_small, rt_copy_small):
- * GCC would call memset and memcpy, which on the Vita are SceLibc imports. */
+ * GCC would call memset and memcpy, which on the the original are libcc imports. */
 _Static_assert(sizeof(DrawArrays) % 4u == 0 && sizeof(DrawArrays) <= 128u, "DrawArrays size");
 _Static_assert(sizeof(Layout) % 4u == 0 && sizeof(Layout) <= 128u, "Layout size");
 _Static_assert(sizeof(Light) % 4u == 0 && sizeof(Light) <= 128u, "Light size");
@@ -1459,18 +1237,6 @@ static void submit(int prim, const Layout *L, uint32_t nv, const uint16_t *idx, 
     rt_fill_small((uint8_t *)&A, 0, sizeof(A));
     A.stride = (int)L->stride;
     uintptr_t b = (uintptr_t)vtx;
-#if defined(__vita__)
-    if (vtx_gpu) {
-        /* The arena buffer objects point at this draw's data (no copy in vitaGL). */
-        A.vbo = arena_vbo;
-        A.vbo_data = vtx;
-        b = 0;
-        if (idx && idx == idx_out) {
-            A.ibo = arena_ibo;
-            A.ibo_data = idx_out;
-        }
-    }
-#endif
     A.pos = (const void *)b;
     A.col = (const void *)(b + L->off_col);
     A.nrm = (const void *)(b + L->off_nrm);
@@ -1716,7 +1482,7 @@ static int rhw_invisible(int prim, const RVertex *v, uint32_t nv)
 
 /* ---- draw batching --------------------------------------------------------
  * Consecutive triangle draws with identical render state are merged into one
- * indexed triangle list: on the Vita every draw costs a round of vitaGL/GXM
+ * indexed triangle list: on the the original every draw costs a round of OpenGL/GXM
  * state setup. IGI_BATCH=0 disables it.
  */
 static uint32_t batch_nv, batch_ni;
@@ -1728,7 +1494,7 @@ static int batch_active;
  * Per-frame averages over one second: total frame time, time spent submitting
  * draws to GL (D: render_draw plus batch flushes triggered elsewhere), time
  * blocked in the buffer swap, and the rest (game code), plus the counters in
- * pc_frame. Enabled by default on the Vita; IGI_OVERLAY=1 on desktop.
+ * pc_frame. Enabled by default on the the original; IGI_OVERLAY=1 on desktop.
  */
 static struct {
     uint64_t draw_us, swap_us, frame_start;
@@ -1800,189 +1566,12 @@ void render_flush(void)
 }
 
 /* ---- near-plane clipping ---------------------------------------------------
- * Vita3K clamps negative depth to 0 instead of clipping at the near plane, so
+ * the original clamps negative depth to 0 instead of clipping at the near plane, so
  * triangles that pass between the camera and the near plane came out in front
  * of everything (room interiors through walls, floors over floors). Triangles
  * crossing the D3D near plane (clip z = 0) are clipped here on the CPU; draws
  * entirely in front of it pass through untouched.
  */
-#if defined(__vita__)
-/* Bitwise equality and copy of 4x4 matrices, inline (no SceLibc calls). */
-static inline int mat16_equal(const float *a, const float *b)
-{
-    const uint32_t *x = (const uint32_t *)(const void *)a, *y = (const uint32_t *)(const void *)b;
-    uint32_t d = 0;
-    for (int i = 0; i < 16; i++)
-        d |= x[i] ^ y[i];
-    return d == 0;
-}
-
-static inline void mat16_copy(float *d, const float *s)
-{
-    uint32_t *x = (uint32_t *)(void *)d;
-    const uint32_t *y = (const uint32_t *)(const void *)s;
-    for (int i = 0; i < 16; i++)
-        x[i] = y[i];
-}
-
-/* Clip-space z of object-space vertices: z = x*c[0] + y*c[1] + z*c[2] + c[3], the
- * third column of world * view * proj. Every near-plane test of a draw needs it
- * and the transforms change between many draws: one shared copy, made again
- * when a state serial comes with other matrices, and only the 80 products that
- * column needs (the same arithmetic as mat_mul's, so the same values). */
-static const float *clip_z_column(void)
-{
-    static float c[4];
-    static uint32_t serial;
-    static int valid;
-    static float kw[16], kv[16], kp[16];   /* the matrices c was made from */
-    if (!valid || serial != cur_serial()) {
-        const float *w = g_rs.world, *v = g_rs.view, *p = g_rs.proj;
-        if (g_pack_thread) {
-            w = rs_cur.d.world;
-            v = rs_cur.d.view;
-            p = rs_cur.d.proj;
-        }
-        serial = cur_serial();
-        /* Most state changes leave the transforms as they were (a texture change). */
-        if (valid && mat16_equal(kw, w) && mat16_equal(kv, v) && mat16_equal(kp, p))
-            return c;
-        mat16_copy(kw, w);
-        mat16_copy(kv, v);
-        mat16_copy(kp, p);
-        for (int i = 0; i < 4; i++) {
-            float wv[4];
-            for (int j = 0; j < 4; j++)
-                wv[j] = w[i * 4 + 0] * v[0 * 4 + j] + w[i * 4 + 1] * v[1 * 4 + j] + w[i * 4 + 2] * v[2 * 4 + j] +
-                        w[i * 4 + 3] * v[3 * 4 + j];
-            c[i] = wv[0] * p[0 * 4 + 2] + wv[1] * p[1 * 4 + 2] + wv[2] * p[2 * 4 + 2] + wv[3] * p[3 * 4 + 2];
-        }
-        valid = 1;
-    }
-    return c;
-}
-
-static RVertex nc_lerp(const RVertex *a, const RVertex *b, float t)
-{
-    RVertex r;
-    const float *fa = &a->x, *fb = &b->x;
-    float *fr = &r.x;
-    for (int i = 0; i < 7; i++)   /* x y z w nx ny nz */
-        fr[i] = fa[i] + (fb[i] - fa[i]) * t;
-    for (int s = 0; s < MAX_STAGES; s++)
-        for (int k = 0; k < 2; k++)
-            r.uv[s][k] = a->uv[s][k] + (b->uv[s][k] - a->uv[s][k]) * t;
-    uint32_t c = 0, sp = 0;
-    for (int sh = 0; sh < 32; sh += 8) {
-        float ca = (float)((a->color >> sh) & 0xFFu), cb = (float)((b->color >> sh) & 0xFFu);
-        float sa = (float)((a->spec >> sh) & 0xFFu), sb = (float)((b->spec >> sh) & 0xFFu);
-        c |= (uint32_t)(ca + (cb - ca) * t + 0.5f) << sh;
-        sp |= (uint32_t)(sa + (sb - sa) * t + 0.5f) << sh;
-    }
-    r.color = c;
-    r.spec = sp;
-    return r;
-}
-
-/* Returns 1 when some vertex is behind the near plane, with the clipped triangles
- * as an indexed list: out_idx[0 .. *nidx) index the draw's vertices (below nv) and
- * the new vertices out_v[0 .. *nnew) (from nv on). Triangles in front keep their
- * vertices, so only the edges crossing the plane make new ones. */
-static int near_clip_impl(int prim, const RVertex *v, uint32_t nv, const uint16_t *idx, uint32_t ni, RVertex **out_v,
-                          uint32_t *nnew, const uint32_t **out_idx, uint32_t *nidx);
-
-static int near_clip(int prim, const RVertex *v, uint32_t nv, const uint16_t *idx, uint32_t ni, RVertex **out_v,
-                     uint32_t *nnew, const uint32_t **out_idx, uint32_t *nidx)
-{
-    PROF_RS(PROF_H_NEARCLIP);
-    int r = near_clip_impl(prim, v, nv, idx, ni, out_v, nnew, out_idx, nidx);
-    PROF_RS_END;
-    return r;
-}
-
-static int near_clip_impl(int prim, const RVertex *v, uint32_t nv, const uint16_t *idx, uint32_t ni, RVertex **out_v,
-                          uint32_t *nnew, const uint32_t **out_idx, uint32_t *nidx)
-{
-    static float *d;
-    static uint8_t *fr;   /* 1: vertex in front of the plane (d >= 0) */
-    static uint32_t d_cap;
-    static RVertex *ob;
-    static uint32_t *oi;
-    static uint32_t ob_cap, oi_cap;
-    if (nv > d_cap) {
-        d_cap = nv + 1024u;
-        d = realloc(d, d_cap * sizeof(float));
-        fr = realloc(fr, d_cap);
-    }
-    const float *m = clip_z_column();
-    int any = 0;
-    for (uint32_t i = 0; i < nv; i++) {
-        d[i] = v[i].x * m[0] + v[i].y * m[1] + v[i].z * m[2] + m[3];
-        fr[i] = d[i] >= 0.0f;
-        any |= d[i] < 0.0f;
-    }
-    if (!any)
-        return 0;
-    uint32_t n = idx ? ni : nv;
-    uint32_t tris = prim == PRIM_TRIANGLES ? n / 3u : (n >= 3u ? n - 2u : 0u);
-    if (tris * 2u > ob_cap) {   /* a clipped triangle makes at most 2 new vertices */
-        ob_cap = tris * 2u + 1024u;
-        ob = realloc(ob, ob_cap * sizeof(RVertex));
-    }
-    if (tris * 6u > oi_cap) {   /* and at most 2 triangles */
-        oi_cap = tris * 6u + 1024u;
-        oi = realloc(oi, oi_cap * sizeof(uint32_t));
-    }
-    uint32_t no = 0, nn = 0;
-    for (uint32_t t = 0; t < tris; t++) {
-        uint32_t k[3];
-        if (prim == PRIM_TRIANGLES) {
-            k[0] = t * 3u; k[1] = t * 3u + 1u; k[2] = t * 3u + 2u;
-        } else if (prim == PRIM_TRIANGLE_STRIP) {
-            k[0] = t; k[1] = (t & 1u) ? t + 2u : t + 1u; k[2] = (t & 1u) ? t + 1u : t + 2u;
-        } else {
-            k[0] = 0; k[1] = t + 1u; k[2] = t + 2u;
-        }
-        uint32_t vi[3];
-        for (int j = 0; j < 3; j++) {
-            vi[j] = idx ? idx[k[j]] : k[j];
-            if (vi[j] >= nv)
-                vi[j] = nv - 1u;
-        }
-        uint32_t f = fr[vi[0]] | (uint32_t)fr[vi[1]] << 1 | (uint32_t)fr[vi[2]] << 2;
-        if (f == 7u) {          /* in front: as is */
-            oi[no++] = vi[0];
-            oi[no++] = vi[1];
-            oi[no++] = vi[2];
-            continue;
-        }
-        if (f == 0u)            /* behind */
-            continue;
-        uint32_t poly[4];
-        int np = 0;
-        for (int j = 0; j < 3; j++) {
-            uint32_t a = vi[j], b = vi[(j + 1) % 3];
-            if (fr[a])
-                poly[np++] = a;
-            if (fr[a] != fr[b]) {
-                float da = d[a], db = d[b];
-                ob[nn] = nc_lerp(&v[a], &v[b], da / (da - db));
-                poly[np++] = nv + nn++;
-            }
-        }
-        for (int j = 1; j + 1 < np; j++) {
-            oi[no++] = poly[0];
-            oi[no++] = poly[j];
-            oi[no++] = poly[j + 1];
-        }
-    }
-    *out_v = ob;
-    *nnew = nn;
-    *out_idx = oi;
-    *nidx = no;
-    return 1;
-}
-#endif
 
 static void batch_draw_impl(int prim, const RVertex *v, uint32_t nv, const uint16_t *idx, uint32_t ni,
                             int pretransformed, int has_normal, int has_color, int has_spec, int ntex);
@@ -1999,22 +1588,6 @@ void render_set_bounds(const float *lo, const float *hi)
     }
 }
 
-#if defined(__vita__)
-/* True when the whole bounding box is in front of the near plane. */
-static int bounds_in_front(void)
-{
-    if (!bounds_valid)
-        return 0;
-    const float *m = clip_z_column();
-    for (int c = 0; c < 8; c++) {
-        float x = (c & 1) ? bounds_hi[0] : bounds_lo[0], y = (c & 2) ? bounds_hi[1] : bounds_lo[1];
-        float z = (c & 4) ? bounds_hi[2] : bounds_lo[2];
-        if (x * m[0] + y * m[1] + z * m[2] + m[3] < 0.0f)
-            return 0;
-    }
-    return 1;
-}
-#endif
 
 /* Appends `tris` triangles of a list/strip/fan (vertex numbers from `idx` if
  * set), offset by `base`, to the batch index list. */
@@ -2073,49 +1646,6 @@ static void batch_draw_impl(int prim, const RVertex *v, uint32_t nv, const uint1
     /* Vertices made by near-plane clipping, drawn after the draw's own (nex of them). */
     const RVertex *ex = NULL;
     uint32_t nex = 0;
-#if defined(__vita__)
-    if (!pretransformed && cur_diag() != DIAG_NO_NEARCLIP && !bounds_in_front() &&
-        (prim == PRIM_TRIANGLES || prim == PRIM_TRIANGLE_STRIP || prim == PRIM_TRIANGLE_FAN)) {
-        RVertex *cv;
-        const uint32_t *ci;
-        uint32_t cn, cni;
-        if (near_clip(prim, v, nv, idx, ni, &cv, &cn, &ci, &cni)) {
-            if (!cni)
-                return;
-            if (batch_enabled && cur_diag() != DIAG_NO_BATCH && nv + cn <= BATCH_MAX_V && cni <= BATCH_MAX_I &&
-                !cur_trace()) {
-                /* Indexed: the draw's vertices plus the new ones. */
-                static uint16_t *ci16;
-                static uint32_t ci16_cap;
-                if (cni > ci16_cap) {
-                    ci16_cap = cni + 1024u;
-                    ci16 = realloc(ci16, ci16_cap * sizeof(uint16_t));
-                }
-                for (uint32_t i = 0; i < cni; i++)
-                    ci16[i] = (uint16_t)ci[i];
-                ex = cv;
-                nex = cn;
-                idx = ci16;
-                ni = cni;
-            } else {
-                /* A plain triangle list, as the clipper's output used to be. */
-                static RVertex *flat;
-                static uint32_t flat_cap;
-                if (cni > flat_cap) {
-                    flat_cap = cni + 1024u;
-                    flat = realloc(flat, flat_cap * sizeof(RVertex));
-                }
-                for (uint32_t i = 0; i < cni; i++)
-                    flat[i] = ci[i] < nv ? v[ci[i]] : cv[ci[i] - nv];
-                v = flat;
-                nv = cni;
-                idx = NULL;
-                ni = 0;
-            }
-            prim = PRIM_TRIANGLES;
-        }
-    }
-#endif
     uint32_t n = idx ? ni : nv;
     int batchable = batch_enabled && cur_diag() != DIAG_NO_BATCH &&
                     (prim == PRIM_TRIANGLES || prim == PRIM_TRIANGLE_STRIP || prim == PRIM_TRIANGLE_FAN);
@@ -2152,7 +1682,7 @@ static void batch_draw_impl(int prim, const RVertex *v, uint32_t nv, const uint1
 /* ---- static vertex buffers in GPU memory ----------------------------------
  * Vertex buffers the game leaves unchanged are uploaded once to a GL buffer
  * object with every attribute they have; their draws then only send indices
- * (no decode, packing, index scan or per-draw vertex copy in vitaGL). Draws
+ * (no decode, packing, index scan or per-draw vertex copy in OpenGL). Draws
  * that could cross the near plane still take the CPU path (near_clip).
  */
 typedef struct VBGL {
@@ -2238,26 +1768,13 @@ static VBGL *vb_upload(void **slot, uint32_t gen, const RVertex *v, uint32_t cou
     return g;
 }
 
-#if defined(__vita__)
-/* True when every corner of the bounds is in front of the near plane (clip z >= 0). */
-static int vb_in_front(const VBGL *g)
-{
-    const float *m = clip_z_column();
-    for (int c = 0; c < 8; c++) {
-        float x = (c & 1) ? g->hi[0] : g->lo[0], y = (c & 2) ? g->hi[1] : g->lo[1], z = (c & 4) ? g->hi[2] : g->lo[2];
-        if (x * m[0] + y * m[1] + z * m[2] + m[3] < 0.0f)
-            return 0;
-    }
-    return 1;
-}
-#endif
 
 int render_draw_vb(void **slot, uint32_t gen, const RVertex *all, uint32_t count, uint32_t start, int prim,
                    uint32_t nv, const uint16_t *idx, uint32_t ni, int has_normal, int has_color, int has_spec,
                    int ntex)
 {
     /* Off by default: unbatched buffer-object draws raised the GPU draw count
-     * and cost more in vitaGL than the packing they saved (diagnostic mode 13).
+     * and cost more in OpenGL than the packing they saved (diagnostic mode 13).
      * Not with the pack thread (the game thread would draw past its batches). */
     if (g_pack_thread || cur_diag() != DIAG_VBO || cur_diag() == DIAG_ZERO_UV || cur_diag() == DIAG_NO_3D ||
         cur_diag() == DIAG_NO_COMPACT || cur_trace() || !nv || start + nv > count)
@@ -2269,17 +1786,9 @@ int render_draw_vb(void **slot, uint32_t gen, const RVertex *all, uint32_t count
     PROF_RS(PROF_H_TEXTURE);
     VBGL *g = vb_upload(slot, gen, all, count, has_normal, has_color, has_spec, ntex);
     PROF_RS_END;
-#if defined(__vita__)
-    if (cur_diag() != DIAG_NO_NEARCLIP && !vb_in_front(g))
-        return 0;
-#endif
     Layout L;
     layout_init(&L, 0, has_normal, has_color, has_spec, ntex);
     L.use_color = has_color;
-#if defined(__vita__)
-    if (L.use_fog)
-        return 0;   /* the fog coordinate must follow uv0 (layout_init): not in these arrays */
-#endif
     flush_local();
     uint64_t t0 = fine_now_fe();
     perf.draws++;
@@ -2329,7 +1838,7 @@ static void pack_guest_to(uint8_t *d0, const Layout *L, const GuestVerts *g, uin
     /* The terrain's layout (pre-transformed, colour, desktop fog factor, one
      * texture coordinate set): one pass over the vertices. */
     const uint32_t fog = L->use_fog ? 1u : 0u;
-    /* Fog factor before uv0 (desktop) or after it (Vita): word indices. */
+    /* Fog factor before uv0 (desktop) or after it (the original): word indices. */
     const uint32_t fi = L->off_fog / 4u, ui = L->off_uv[0] / 4u;
     int one_uv = L->uv_src[0] == 0 && g->uv_bytes[0] == 8u && (fog ? (fi == 5u && ui == 6u) || (ui == 5u && fi == 7u) : ui == 5u);
     for (int s = 1; s < MAX_STAGES; s++)
@@ -2490,22 +1999,6 @@ int render_draw_guest(int prim, const GuestVerts *g, uint32_t nv, const uint16_t
         if (max_rhw < 1e-6f)
             return 1;
     }
-#if defined(__vita__)
-    if (!g->pretransformed && cur_diag() != DIAG_NO_NEARCLIP) {
-        /* Any vertex behind the near plane: the general path clips on the CPU. */
-        PROF_RS(PROF_H_NEARCLIP);
-        const float *m = clip_z_column();
-        int behind = 0;
-        for (uint32_t i = 0; i < nv; i++) {
-            float x[3];
-            memcpy(x, g->base + (size_t)(g->src ? g->src[i] : i) * g->stride, 12);
-            behind |= x[0] * m[0] + x[1] * m[1] + x[2] * m[2] + m[3] < 0.0f;
-        }
-        PROF_RS_END;
-        if (behind)
-            return 0;
-    }
-#endif
     uint64_t t0 = fine_now_fe();
     PROF_RS(PROF_H_BATCH);
     if (tris) {
@@ -2548,12 +2041,10 @@ static struct {
     uint8_t *data;
     int valid;
 } dyn;
-#if !defined(__vita__)
 static uint8_t *dyn_heap;
 static size_t dyn_heap_bytes;
 static uint16_t *dyn_idx_heap;
 static uint32_t dyn_idx_cap;
-#endif
 
 static int layout_equal(const Layout *a, const Layout *b)
 {
@@ -2592,22 +2083,10 @@ static uint32_t copy_indices_max(uint16_t *d, const uint16_t *s, uint32_t n)
 static int dyn_prepare(uint32_t lock_id, uint32_t start, const GuestVerts *g, uint32_t nv, const Layout *L)
 {
     uint32_t frame = g_pack_thread ? rs_frame : g_frame_serial;
-#if defined(__vita__)
-    if (!arena_ready())
-        return 0;
-    frame = arena_frame;
-#endif
     if (dyn.valid && dyn.lock_id == lock_id && dyn.nv == nv && dyn.frame == frame && dyn.start == start &&
         layout_equal(&dyn.L, L))
         return 1;
     dyn.valid = 0;
-#if defined(__vita__)
-    uint32_t vpos = (arena_vpos + 15u) & ~15u;
-    if (vpos > ARENA_VTX_BYTES || (ARENA_VTX_BYTES - vpos) / L->stride < nv)
-        return 0;
-    dyn.data = arena_vtx[arena_seg] + vpos;
-    arena_vpos = vpos + nv * L->stride;
-#else
     if (streams_recorded()) {
         dyn.data = rq_data((size_t)nv * L->stride);
     } else {
@@ -2618,7 +2097,6 @@ static int dyn_prepare(uint32_t lock_id, uint32_t start, const GuestVerts *g, ui
         }
         dyn.data = dyn_heap;
     }
-#endif
     pack_guest_to(dyn.data, L, g, nv);
     PCR[PC_VERTS] += nv;
     dyn.lock_id = lock_id;
@@ -2667,21 +2145,12 @@ int render_draw_dynvb(uint32_t lock_id, uint32_t start, const GuestVerts *g, uin
         return 0;
     }
     uint16_t *ip;
-#if defined(__vita__)
-    uint32_t ibytes = (ni * 2u + 3u) & ~3u;
-    if (ibytes > ARENA_IDX_BYTES - arena_ipos) {
-        PROF_RS_END;
-        return 0;
-    }
-    ip = arena_idx[arena_seg] + arena_ipos / 2u;
-#else
     if (ni > dyn_idx_cap) {
         dyn_idx_cap = ni + 4096u;
         free(dyn_idx_heap);
         dyn_idx_heap = malloc(dyn_idx_cap * sizeof(uint16_t));
     }
     ip = dyn_idx_heap;
-#endif
     uint32_t tris = ni / 3u;
     if (!tris || copy_indices_max(ip, idx, tris * 3u) >= nv) {
         PROF_RS_END;
@@ -2691,14 +2160,6 @@ int render_draw_dynvb(uint32_t lock_id, uint32_t start, const GuestVerts *g, uin
     rt_fill_small((uint8_t *)&A, 0, sizeof(A));
     A.stride = (int)L.stride;
     uintptr_t b = (uintptr_t)dyn.data;
-#if defined(__vita__)
-    arena_ipos += ibytes;
-    A.vbo = arena_vbo;
-    A.ibo = arena_ibo;
-    A.vbo_data = dyn.data;
-    A.ibo_data = ip;
-    b = 0;
-#endif
     A.pos = (const void *)b;
     A.col = (const void *)(b + L.off_col);
     A.nrm = (const void *)(b + L.off_nrm);
@@ -3032,16 +2493,10 @@ int render_overlay_enabled(void)
     return perf.enabled > 0;
 }
 
-/* Re-read aspect and the performance overlay from the central settings store
- * (vita_settings.c) and apply them live: the in-game options screen calls this
- * when it changes one, so the display reflows and the overlay appears/vanishes
- * without a relaunch. */
 void render_apply_settings(void)
 {
-    vita_settings_init();
     load_aspect_setting();
     update_letterbox();
-    perf.enabled = vita_settings_overlay();
 }
 
 /* On-screen touch buttons: the platform layer builds the layout (in drawable
@@ -3054,10 +2509,9 @@ void render_onscreen_buttons(const ButtonsCmd *c)
     rq_exec(bk_buttons, c, sizeof(*c));
 }
 
-#if !defined(__vita__)
-/* Desktop debug (IGI_ONSCREEN_BUTTONS=1): draw the same button layout the Vita
+/* Desktop debug (IGI_ONSCREEN_BUTTONS=1): draw the same button layout the the original
  * uses, scaled to this drawable, so the overlay can be seen and screenshotted on
- * Mac. The Vita layout is authored in a 960x544 space; it is scaled uniformly to
+ * Mac. The the original layout is authored in a 960x544 space; it is scaled uniformly to
  * fit and anchored to the bottom, matching how it looks on the handheld. */
 static void onscreen_buttons_debug(void)
 {
@@ -3097,7 +2551,6 @@ static void onscreen_buttons_debug(void)
     }
     render_onscreen_buttons(&c);
 }
-#endif
 
 static void perf_frame_begin_swap(void)
 {
@@ -3105,7 +2558,7 @@ static void perf_frame_begin_swap(void)
         const char *e = getenv("IGI_OVERLAY");
         /* The overlay setting lives in the central store (igi.cfg overlay=);
          * IGI_OVERLAY=1 forces it on for a quick desktop test. */
-        perf.enabled = (e && e[0] == '1') || vita_settings_overlay();
+        perf.enabled = (e && e[0] == '1');
     }
     uint64_t now = win32_perf_counter();
     if (!perf.frame_start) {
@@ -3154,7 +2607,7 @@ static void perf_frame_begin_swap(void)
         }
         const float *a = perf.avg_pc;
         /* Once a second into igi.log, only while measuring: each log line is
-         * flushed to the memory card, which can stall the game on the Vita. */
+         * flushed to the memory card, which can stall the game on the the original. */
         if (perf.enabled || bench_enabled()) {
         rt_log("perf: %.1f fps, frame %.1f ms = game %.1f + draw %.1f + swap %.1f, %u draws -> %u gpu draws; "
                "render thread busy %.1f ms",

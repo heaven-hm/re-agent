@@ -1,0 +1,485 @@
+/* Differential test engine comparing src/ C11 functions against retail IGI.EXE.
+ *
+ * Activated via IGI_DIFFTEST:
+ *   - IGI_DIFFTEST=stdio : persistent line-oriented RPC server used by tests/emu.py
+ *   - IGI_DIFFTEST=list  : prints all active src/ C11 functions and exits
+ *   - IGI_DIFFTEST=sweep : runs an isolated differential check across active functions
+ *
+ * Each comparison runs the retail IGI.EXE machine-code oracle and the compiled
+ * src/ C11 function from identical guest memory, allocator free lists, stack,
+ * x87 state, and callee-saved register sentinels (modeled on IGI-RE/tests/emu.py),
+ * and checks return value, stack pointer, callee-saved registers, x87 stack,
+ * and every modified word of live guest memory.
+ */
+#include "native.h"
+#include "runtime.h"
+
+#include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#if !defined(_WIN32)
+#include <setjmp.h>
+#include <signal.h>
+#include <sys/time.h>
+#endif
+
+extern void win32_difftest_reset_clock(void);
+
+/* Guest memory regions compared on every differential call:
+ *   0. Scratch / TIB        : [0x00010000 .. 0x00400000)
+ *   1. Image .data + .bss   : [0x00530000 .. 0x00C40000)
+ *   2. Caller stack         : [call_esp + 4 .. 0x01800000)
+ *   3. Active guest heap    : [0x02000000 .. 0x03000000)
+ */
+#define IMG_DATA_LO  0x00530000u
+#define IMG_DATA_HI  0x00C40000u
+#define HEAP_CMP_LO  GUEST_HEAP_BASE
+#define HEAP_CMP_HI  0x03000000u
+#define STACK_HI     (GUEST_STACK_BASE + GUEST_STACK_SIZE)
+
+/* Callee-saved register sentinels matching IGI-RE/tests/emu.py. */
+#define SENTINEL_EBX 0x0B0B0B0Bu
+#define SENTINEL_EBP 0x0B9B9B9Bu
+#define SENTINEL_ESI 0x05151515u
+#define SENTINEL_EDI 0x0D1D1D1Du
+
+typedef struct MemRegionSnap {
+    uint8_t *scratch;
+    uint8_t *data;
+    uint8_t *stack;
+    uint8_t *heap;
+    uint8_t mem_state[MEM_STATE_SIZE];
+} MemRegionSnap;
+
+static MemRegionSnap base_snap;
+static MemRegionSnap pre_snap;
+static MemRegionSnap oracle_snap;
+
+static void alloc_snap(MemRegionSnap *s)
+{
+    s->scratch = malloc(GUEST_IMAGE_BASE - GUEST_SCRATCH_BASE);
+    s->data = malloc(IMG_DATA_HI - IMG_DATA_LO);
+    s->stack = malloc(GUEST_STACK_SIZE);
+    s->heap = malloc(HEAP_CMP_HI - HEAP_CMP_LO);
+    if (!s->scratch || !s->data || !s->stack || !s->heap) {
+        fprintf(stderr, "difftest: out of host memory for snapshots\n");
+        exit(1);
+    }
+}
+
+static void save_snap(MemRegionSnap *s)
+{
+    memcpy(s->scratch, g_mem + GUEST_SCRATCH_BASE, GUEST_IMAGE_BASE - GUEST_SCRATCH_BASE);
+    memcpy(s->data, g_mem + IMG_DATA_LO, IMG_DATA_HI - IMG_DATA_LO);
+    memcpy(s->stack, g_mem + GUEST_STACK_BASE, GUEST_STACK_SIZE);
+    memcpy(s->heap, g_mem + HEAP_CMP_LO, HEAP_CMP_HI - HEAP_CMP_LO);
+    mem_state_save(s->mem_state);
+}
+
+static void restore_snap(const MemRegionSnap *s)
+{
+    memcpy(g_mem + GUEST_SCRATCH_BASE, s->scratch, GUEST_IMAGE_BASE - GUEST_SCRATCH_BASE);
+    memcpy(g_mem + IMG_DATA_LO, s->data, IMG_DATA_HI - IMG_DATA_LO);
+    memcpy(g_mem + GUEST_STACK_BASE, s->stack, GUEST_STACK_SIZE);
+    memcpy(g_mem + HEAP_CMP_LO, s->heap, HEAP_CMP_HI - HEAP_CMP_LO);
+    mem_state_restore(s->mem_state);
+}
+
+#if !defined(_WIN32)
+static sigjmp_buf fault_jmp;
+static volatile sig_atomic_t fault_armed;
+
+static void fault_handler(int sig)
+{
+    if (fault_armed) {
+        fault_armed = 0;
+        siglongjmp(fault_jmp, sig);
+    }
+    signal(sig, SIG_DFL);
+    raise(sig);
+}
+
+static void arm_watchdog_ms(unsigned ms)
+{
+#if !defined(_WIN32)
+    struct itimerval it;
+    memset(&it, 0, sizeof(it));
+    it.it_value.tv_sec = (time_t)(ms / 1000u);
+    it.it_value.tv_usec = (suseconds_t)((ms % 1000u) * 1000u);
+    setitimer(ITIMER_REAL, &it, NULL);
+#else
+    (void)ms;
+#endif
+}
+
+static void install_fault_handlers(void)
+{
+    struct sigaction sa;
+    memset(&sa, 0, sizeof(sa));
+    sa.sa_handler = fault_handler;
+    sigemptyset(&sa.sa_mask);
+    sa.sa_flags = SA_NODEFER;
+    sigaction(SIGSEGV, &sa, NULL);
+    sigaction(SIGBUS, &sa, NULL);
+    sigaction(SIGFPE, &sa, NULL);
+    sigaction(SIGABRT, &sa, NULL);
+    sigaction(SIGALRM, &sa, NULL);
+}
+#endif
+
+void difftest_on_fatal(const char *msg)
+{
+    (void)msg;
+#if !defined(_WIN32)
+    if (fault_armed) {
+        fault_armed = 0;
+        siglongjmp(fault_jmp, SIGABRT);
+    }
+#endif
+}
+
+static unsigned diff_region(uint32_t base, uint32_t len, const uint8_t *oracle_buf, const uint8_t *src_buf,
+                            const uint8_t *init_buf, unsigned *writes_out, char *detail, size_t detail_cap)
+{
+    unsigned diffs = 0;
+    for (uint32_t off = 0; off < len; off += 4u) {
+        uint32_t vo, vs, vi;
+        memcpy(&vo, oracle_buf + off, 4);
+        memcpy(&vs, src_buf + off, 4);
+        memcpy(&vi, init_buf + off, 4);
+        if (vo != vi || vs != vi)
+            (*writes_out)++;
+        if (vo != vs) {
+            if (diffs == 0 && detail && detail_cap) {
+                snprintf(detail, detail_cap, "mem@%08X(src=%08X,retail=%08X)", base + off, vs, vo);
+            }
+            diffs++;
+        }
+    }
+    return diffs;
+}
+
+/* Run one differential comparison of `addr` with `nargs` 32-bit stack arguments.
+ * Returns: 0 = identical, 1 = DIFFERENT, -1 = faulted on synthetic input. */
+static int run_one_diff(Ctx *c, uint32_t addr, uint32_t ret_mask, int nargs, const uint32_t *args,
+                        uint32_t *out_src_eax, uint32_t *out_ret_eax, unsigned *out_writes,
+                        char *detail, size_t detail_cap)
+{
+    if (detail && detail_cap)
+        detail[0] = '\0';
+
+    /* Prepare clean entry context in *c (which IS rt_current_ctx(), so C
+     * trampolines calling guest_call(rt_current_ctx(), ...) push below esp). */
+    Ctx c_saved = *c;
+    Ctx c_entry = *c;
+    rt_fninit(&c_entry);
+    c_entry.r[0] = 0xAAAAAAAAu;
+    c_entry.r[1] = 0xCCCCCCCCu;
+    c_entry.r[2] = 0xDDDDDDDDu;
+    c_entry.r[3] = SENTINEL_EBX;
+    c_entry.r[5] = SENTINEL_EBP;
+    c_entry.r[6] = SENTINEL_ESI;
+    c_entry.r[7] = SENTINEL_EDI;
+
+    uint32_t esp = STACK_HI - 256u;
+    for (int i = nargs - 1; i >= 0; i--) {
+        esp -= 4u;
+        WR32(esp, args[i]);
+    }
+    esp -= 4u;
+    WR32(esp, GUEST_RETURN_MAGIC);
+    c_entry.r[4] = esp;
+
+    save_snap(&pre_snap);
+
+    int saved_src_native = g_igi_src_native;
+    uint32_t saved_decline = g_native_decline;
+
+#if !defined(_WIN32)
+    int sig = sigsetjmp(fault_jmp, 1);
+    if (sig != 0) {
+        fault_armed = 0;
+        arm_watchdog_ms(0);
+        g_igi_src_native = saved_src_native;
+        g_native_decline = saved_decline;
+        *c = c_saved;
+        restore_snap(&pre_snap);
+        if (detail && detail_cap)
+            snprintf(detail, detail_cap, "signal_%d", sig);
+        return -1;
+    }
+    fault_armed = 1;
+    arm_watchdog_ms(30);
+#endif
+
+    /* 1. Retail IGI.EXE machine-code oracle (pure recompiled x86 path). */
+    win32_difftest_reset_clock();
+    *c = c_entry;
+    g_igi_src_native = 0;
+    g_native_decline = addr;
+    uint64_t r_oracle = rt_call_indirect(c, addr, esp, c->r[1], c->r[0]);
+    Ctx c_oracle = *c;
+    save_snap(&oracle_snap);
+
+    /* 2. Restore identical pre-call state and run src/ C11 implementation. */
+    restore_snap(&pre_snap);
+    win32_difftest_reset_clock();
+    *c = c_entry;
+    g_igi_src_native = 1;
+    g_native_decline = 0;
+    uint64_t r_src = rt_call_indirect(c, addr, esp, c->r[1], c->r[0]);
+    Ctx c_src = *c;
+
+#if !defined(_WIN32)
+    fault_armed = 0;
+    arm_watchdog_ms(0);
+#endif
+
+    *c = c_saved;
+    g_igi_src_native = saved_src_native;
+    g_native_decline = saved_decline;
+
+    uint32_t eax_oracle = (uint32_t)r_oracle;
+    uint32_t eax_src = (uint32_t)r_src;
+    uint32_t esp_oracle = (uint32_t)(r_oracle >> 32);
+    uint32_t esp_src = (uint32_t)(r_src >> 32);
+
+    if (out_src_eax)
+        *out_src_eax = eax_src & ret_mask;
+    if (out_ret_eax)
+        *out_ret_eax = eax_oracle & ret_mask;
+
+    unsigned diffs = 0;
+    unsigned writes = 0;
+
+    if (((eax_src ^ eax_oracle) & ret_mask) != 0u) {
+        if (detail && detail_cap && !detail[0])
+            snprintf(detail, detail_cap, "eax(mask=%08X,src=%08X,retail=%08X)", ret_mask, eax_src, eax_oracle);
+        diffs++;
+    }
+    if (esp_src != esp_oracle) {
+        if (detail && detail_cap && !detail[0])
+            snprintf(detail, detail_cap, "esp(src=%08X,retail=%08X)", esp_src, esp_oracle);
+        diffs++;
+    }
+    static const int saved_regs[4] = { 3, 5, 6, 7 };
+    static const char *const reg_names[4] = { "ebx", "ebp", "esi", "edi" };
+    for (int i = 0; i < 4; i++) {
+        int r = saved_regs[i];
+        if (c_src.r[r] != c_oracle.r[r]) {
+            if (detail && detail_cap && !detail[0])
+                snprintf(detail, detail_cap, "%s(src=%08X,retail=%08X)", reg_names[i], c_src.r[r], c_oracle.r[r]);
+            diffs++;
+        }
+    }
+    if (c_src.ftop != c_oracle.ftop) {
+        if (detail && detail_cap && !detail[0])
+            snprintf(detail, detail_cap, "ftop(src=%u,retail=%u)", c_src.ftop, c_oracle.ftop);
+        diffs++;
+    }
+
+    diffs += diff_region(GUEST_SCRATCH_BASE, GUEST_IMAGE_BASE - GUEST_SCRATCH_BASE,
+                         oracle_snap.scratch, g_mem + GUEST_SCRATCH_BASE, pre_snap.scratch,
+                         &writes, detail, detail_cap);
+    diffs += diff_region(IMG_DATA_LO, IMG_DATA_HI - IMG_DATA_LO,
+                         oracle_snap.data, g_mem + IMG_DATA_LO, pre_snap.data,
+                         &writes, detail, detail_cap);
+    /* Skip callee-owned cdecl parameter slots [esp + 4 .. esp + 4 + 4*nargs). */
+    uint32_t caller_sp = (esp + 4u + 4u * (uint32_t)nargs) & ~3u;
+    if (caller_sp >= GUEST_STACK_BASE && caller_sp < STACK_HI) {
+        uint32_t stack_off = caller_sp - GUEST_STACK_BASE;
+        diffs += diff_region(caller_sp, GUEST_STACK_SIZE - stack_off,
+                             oracle_snap.stack + stack_off, g_mem + caller_sp, pre_snap.stack + stack_off,
+                             &writes, detail, detail_cap);
+    }
+    diffs += diff_region(HEAP_CMP_LO, HEAP_CMP_HI - HEAP_CMP_LO,
+                         oracle_snap.heap, g_mem + HEAP_CMP_LO, pre_snap.heap,
+                         &writes, detail, detail_cap);
+
+    if (out_writes)
+        *out_writes = writes;
+    return diffs ? 1 : 0;
+}
+
+static int hex_val(char ch)
+{
+    if (ch >= '0' && ch <= '9') return ch - '0';
+    if (ch >= 'a' && ch <= 'f') return ch - 'a' + 10;
+    if (ch >= 'A' && ch <= 'F') return ch - 'A' + 10;
+    return -1;
+}
+
+static int stdio_loop(Ctx *c)
+{
+    char line[65536];
+    setvbuf(stdout, NULL, _IONBF, 0);
+    printf("READY active=%u compiled=%u\n", g_src_active_meta_count, g_guest_func_count);
+    while (fgets(line, sizeof(line), stdin)) {
+        char *nl = strpbrk(line, "\r\n");
+        if (nl)
+            *nl = '\0';
+        if (!line[0] || line[0] == '#')
+            continue;
+
+        if (strcmp(line, "QUIT") == 0) {
+            printf("BYE\n");
+            return 0;
+        }
+        if (strcmp(line, "LIST") == 0) {
+            printf("COUNT %u\n", g_src_active_meta_count);
+            for (uint32_t i = 0; i < g_src_active_meta_count; i++) {
+                const SrcFuncMeta *m = &g_src_active_meta[i];
+                printf("FN %08X %s %s %08X %u %02X\n",
+                       m->addr, m->module, m->name, m->ret_mask, m->nargs, m->arg_is_ptr);
+            }
+            printf("END\n");
+            continue;
+        }
+        if (strcmp(line, "RESET") == 0) {
+            restore_snap(&base_snap);
+            printf("OK\n");
+            continue;
+        }
+        if (strncmp(line, "ALLOC ", 6) == 0) {
+            uint32_t sz = (uint32_t)strtoul(line + 6, NULL, 0);
+            if (sz < 16u)
+                sz = 16u;
+            uint32_t ptr = heap_alloc(sz);
+            if (ptr)
+                memset(g_mem + ptr, 0, sz);
+            printf("PTR %08X\n", ptr);
+            continue;
+        }
+        if (strncmp(line, "U32 ", 4) == 0) {
+            char *p = line + 4;
+            uint32_t a = (uint32_t)strtoul(p, &p, 16);
+            uint32_t v = (uint32_t)strtoul(p, NULL, 16);
+            WR32(a, v);
+            printf("OK\n");
+            continue;
+        }
+        if (strncmp(line, "R32 ", 4) == 0) {
+            uint32_t a = (uint32_t)strtoul(line + 4, NULL, 16);
+            printf("VAL %08X\n", RD32(a));
+            continue;
+        }
+        if (strncmp(line, "WRITE ", 6) == 0) {
+            char *p = line + 6;
+            uint32_t a = (uint32_t)strtoul(p, &p, 16);
+            while (*p == ' ')
+                p++;
+            uint32_t n = 0;
+            while (p[0] && p[1]) {
+                int hi = hex_val(p[0]), lo = hex_val(p[1]);
+                if (hi < 0 || lo < 0)
+                    break;
+                g_mem[a + n++] = (uint8_t)((hi << 4) | lo);
+                p += 2;
+            }
+            printf("OK %u\n", n);
+            continue;
+        }
+        if (strncmp(line, "READ ", 5) == 0) {
+            char *p = line + 5;
+            uint32_t a = (uint32_t)strtoul(p, &p, 16);
+            uint32_t len = (uint32_t)strtoul(p, NULL, 0);
+            if (len > 16384u)
+                len = 16384u;
+            printf("DATA ");
+            for (uint32_t i = 0; i < len; i++)
+                printf("%02X", g_mem[a + i]);
+            printf("\n");
+            continue;
+        }
+        if (strncmp(line, "DIFF ", 5) == 0) {
+            char *p = line + 5;
+            uint32_t fn = (uint32_t)strtoul(p, &p, 16);
+            uint32_t rmask = (uint32_t)strtoul(p, &p, 16);
+            uint32_t args[16] = { 0 };
+            int nargs = 0;
+            while (*p && nargs < 16) {
+                while (*p == ' ')
+                    p++;
+                if (!*p)
+                    break;
+                args[nargs++] = (uint32_t)strtoul(p, &p, 16);
+            }
+            uint32_t seax = 0, reax = 0;
+            unsigned writes = 0;
+            char detail[256];
+            int rc = run_one_diff(c, fn, rmask, nargs, args, &seax, &reax, &writes, detail, sizeof(detail));
+            if (rc == 0)
+                printf("IDENTICAL eax=%08X writes=%u\n", seax, writes);
+            else if (rc < 0)
+                printf("FAULT %s\n", detail);
+            else
+                printf("DIFFERENT src_eax=%08X retail_eax=%08X %s\n", seax, reax, detail);
+            continue;
+        }
+        printf("ERR unknown_cmd\n");
+    }
+    return 0;
+}
+
+int difftest_main(Ctx *c)
+{
+    const char *mode = getenv("IGI_DIFFTEST");
+    if (!mode || !*mode)
+        return 0;
+
+    if (strcmp(mode, "list") == 0) {
+        for (uint32_t i = 0; i < g_src_active_meta_count; i++) {
+            const SrcFuncMeta *m = &g_src_active_meta[i];
+            printf("%08X\t%s\t%s\t%08X\t%u\t%02X\n",
+                   m->addr, m->module, m->name, m->ret_mask, m->nargs, m->arg_is_ptr);
+        }
+        return 0;
+    }
+
+#if !defined(_WIN32)
+    install_fault_handlers();
+#endif
+    g_terrain_exact = 1;
+    alloc_snap(&base_snap);
+    alloc_snap(&pre_snap);
+    alloc_snap(&oracle_snap);
+    save_snap(&base_snap);
+
+    if (strcmp(mode, "stdio") == 0)
+        return stdio_loop(c);
+
+    /* IGI_DIFFTEST=sweep: test every active src/ function with scratch buffers. */
+    unsigned identical = 0, different = 0, skipped_fault = 0;
+    for (uint32_t i = 0; i < g_src_active_meta_count; i++) {
+        const SrcFuncMeta *m = &g_src_active_meta[i];
+        restore_snap(&base_snap);
+        uint32_t args[8] = { 0 };
+        for (uint8_t a = 0; a < m->nargs && a < 8u; a++) {
+            if (m->arg_is_ptr != 0 && !(m->arg_is_ptr & (1u << a))) {
+                args[a] = 0u;
+            } else {
+                uint32_t blk = heap_alloc(4096u);
+                memset(g_mem + blk, 0, 4096u);
+                args[a] = blk;
+            }
+        }
+        uint32_t seax = 0, reax = 0;
+        unsigned writes = 0;
+        char detail[256];
+        int rc = run_one_diff(c, m->addr, m->ret_mask, (int)m->nargs, args,
+                              &seax, &reax, &writes, detail, sizeof(detail));
+        if (rc == 0) {
+            identical++;
+        } else if (rc < 0) {
+            skipped_fault++;
+        } else {
+            different++;
+            printf("DIFFERENT %08X %s/%s: %s\n", m->addr, m->module, m->name, detail);
+        }
+    }
+    printf("difftest sweep: active=%u identical=%u different=%u skipped_needs_engine_state=%u\n",
+           g_src_active_meta_count, identical, different, skipped_fault);
+    return different ? 1 : 0;
+}

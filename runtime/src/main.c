@@ -1,6 +1,4 @@
 /* Loads IGI.exe into guest memory, wires imports to host thunks, and runs it. */
-#include "igi_controls.h"
-#include "igi_menu_patch.h"
 #include "native.h"
 #include "runtime.h"
 #include "tick_rate.h"
@@ -53,6 +51,7 @@ void rt_fatal(Ctx *c, const char *fmt, ...)
     va_start(ap, fmt);
     vsnprintf(msg, sizeof(msg), fmt, ap);
     va_end(ap);
+    difftest_on_fatal(msg);
     rt_log("FATAL: %s", msg);
     if (c) {
         rt_log("  eax=%08X ecx=%08X edx=%08X ebx=%08X", c->r[0], c->r[1], c->r[2], c->r[3]);
@@ -277,24 +276,10 @@ static void setup_tib(Ctx *c)
 extern void win32_init(int argc, char **argv);
 
 /* Hand-decompiled game functions (runtime/src/native_*.c) are on unless
- * IGI_NATIVE=0 (desktop) or native=0 in ux0:data/igi/igi.cfg (Vita); -FN turns off
- * only the function at guest address FN (hex). */
+ * IGI_NATIVE=0; -FN turns off only the function at guest address FN (hex). */
 static void native_setting(void)
 {
     const char *v = getenv("IGI_NATIVE");
-#if defined(__vita__)
-    static char line[64];
-    FILE *f = fopen("ux0:data/igi/igi.cfg", "r");
-    if (f) {
-        char buf[64];
-        while (fgets(buf, sizeof(buf), f))
-            if (strncmp(buf, "native=", 7) == 0) {
-                memcpy(line, buf + 7, sizeof(line) - 7);
-                v = line;
-            }
-        fclose(f);
-    }
-#endif
     if (v && v[0] == '-') {
         /* -FN (hex guest address): only that one runs the recompiled code (A/B timing). */
         g_native_decline = (uint32_t)strtoul(v + 1, NULL, 16);
@@ -307,23 +292,10 @@ static void native_setting(void)
 }
 
 /* Terrain renderer version: IGI_TERRAIN_EXACT=0|1 (desktop) or terrain_exact=0|1
- * in ux0:data/igi/igi.cfg (Vita); see runtime/src/native_terrain.c. */
+ * see runtime/src/native_terrain.c. */
 static void terrain_setting(void)
 {
     const char *v = getenv("IGI_TERRAIN_EXACT");
-#if defined(__vita__)
-    static char line[16];
-    FILE *f = fopen("ux0:data/igi/igi.cfg", "r");
-    if (f) {
-        char buf[64];
-        while (fgets(buf, sizeof(buf), f))
-            if (strncmp(buf, "terrain_exact=", 14) == 0) {
-                line[0] = buf[14];
-                v = line;
-            }
-        fclose(f);
-    }
-#endif
     if (v && *v)
         g_terrain_exact = v[0] != '0';
     rt_log("terrain renderer: %s", g_terrain_exact ? "bit-exact (double precision)" : "fast (single precision)");
@@ -334,15 +306,9 @@ int main(int argc, char **argv)
     const char *dir = getenv("IGI_DIR");
     if (argc > 1)
         dir = argv[1];
-#if defined(__vita__)
-    if (!dir)
-        dir = "ux0:data/igi/pc";
-    log_file = fopen("ux0:data/igi/igi.log", "w");
-#else
     if (!dir)
         dir = ".";
     log_file = fopen("igi.log", "w");
-#endif
     snprintf(g_game_dir, sizeof(g_game_dir), "%s", dir);
     if (log_file)
         setvbuf(log_file, NULL, _IONBF, 0);
@@ -354,12 +320,30 @@ int main(int argc, char **argv)
     src_native_init();
     terrain_setting();
     capture_init();
+    const char *difftest_mode = getenv("IGI_DIFFTEST");
+    if (difftest_mode && *difftest_mode) {
+#if defined(_WIN32)
+        _putenv("IGI_HEADLESS=1");
+#else
+        setenv("IGI_HEADLESS", "1", 1);
+#endif
+    }
+
     char exe[1100];
-    snprintf(exe, sizeof(exe), "%s/IGI.exe", g_game_dir);
+    const char *env_exe = getenv("IGI_EXE");
+    if (env_exe && *env_exe) {
+        snprintf(exe, sizeof(exe), "%s", env_exe);
+    } else {
+        snprintf(exe, sizeof(exe), "%s/IGI.exe", g_game_dir);
+        FILE *probe = fopen(exe, "rb");
+        if (probe) {
+            fclose(probe);
+        } else {
+            snprintf(exe, sizeof(exe), "%s/IGI.EXE", g_game_dir);
+        }
+    }
     uint32_t entry = load_exe(exe);
     tick_rate_init();
-    igi_menu_patch_init();   /* first run: add the Vita screen to the on-disk menus */
-    igi_controls_init();
     rt_log("loaded %s, entry %08X, %u functions, %u imports", exe, entry, g_guest_func_count, g_guest_import_count);
 
 #ifdef IGI_PROFILE
@@ -370,6 +354,9 @@ int main(int argc, char **argv)
     setup_tib(c);
     c->r[4] = GUEST_STACK_BASE + GUEST_STACK_SIZE - 64u;
     win32_init(argc, argv);
+
+    if (difftest_mode && *difftest_mode)
+        return difftest_main(c);
 
     c->r[4] -= 4u;
     WR32(c->r[4], GUEST_RETURN_MAGIC);

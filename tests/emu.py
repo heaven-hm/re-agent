@@ -1,0 +1,284 @@
+"""Differential test harness driving `igi1` (`src/` C11 vs retail `IGI.EXE`).
+
+Modeled on neonixmoddingteam/IGI-RE's `tests/emu.py`: runs the original retail
+`IGI.EXE` function and the reconstructed `src/` C11 function side-by-side from
+identical guest memory, stack, allocator free-list, x87, and callee-saved
+register state, and asserts bit-for-bit equivalence.
+"""
+from __future__ import annotations
+
+import dataclasses
+import hashlib
+import os
+import struct
+import subprocess
+from pathlib import Path
+
+RETAIL_US_SHA256 = "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+@dataclasses.dataclass(frozen=True)
+class ActiveFunc:
+    addr: int
+    module: str
+    name: str
+    ret_mask: int
+    nargs: int
+    arg_is_ptr: int
+
+
+@dataclasses.dataclass(frozen=True)
+class DiffResult:
+    status: str  # "IDENTICAL", "DIFFERENT", or "FAULT"
+    eax: int = 0
+    retail_eax: int = 0
+    writes: int = 0
+    detail: str = ""
+
+
+def find_igi1_binary() -> Path:
+    env_bin = os.environ.get("IGI1_BIN")
+    if env_bin and Path(env_bin).is_file():
+        return Path(env_bin).resolve()
+    candidates = [
+        REPO_ROOT / "build" / "igi1",
+        REPO_ROOT / "build" / "igi1.exe",
+        REPO_ROOT / "build" / "Release" / "igi1.exe",
+        REPO_ROOT / "build" / "RelWithDebInfo" / "igi1.exe",
+    ]
+    for cand in candidates:
+        if cand.is_file():
+            return cand.resolve()
+    raise FileNotFoundError(
+        "Built `igi1` binary not found in build/. Build the `igi1` target first."
+    )
+
+
+def find_retail_exe() -> Path:
+    candidates: list[Path] = []
+    for var in ("IGI_EXE",):
+        v = os.environ.get(var)
+        if v:
+            candidates.append(Path(v))
+    for var in ("IGI_DIR", "IGI_PATH"):
+        v = os.environ.get(var)
+        if v:
+            candidates.extend([Path(v) / "IGI.EXE", Path(v) / "IGI.exe", Path(v) / "pc" / "IGI.EXE"])
+    home = Path.home()
+    candidates.extend([
+        home / "Downloads" / "IGI" / "IGI.EXE",
+        home / "Downloads" / "IGI" / "IGI.exe",
+        REPO_ROOT / "gamedata" / "IGI.EXE",
+        REPO_ROOT / "gamedata" / "IGI.exe",
+        REPO_ROOT / "gamedata" / "pc" / "IGI.EXE",
+    ])
+    # Also inspect build/CMakeCache.txt for IGI_EXE:FILEPATH=...
+    cache = REPO_ROOT / "build" / "CMakeCache.txt"
+    if cache.is_file():
+        for line in cache.read_text(errors="replace").splitlines():
+            if line.startswith("IGI_EXE:FILEPATH="):
+                candidates.insert(0, Path(line.split("=", 1)[1].strip()))
+                break
+    for cand in candidates:
+        if cand.is_file():
+            return cand.resolve()
+    raise FileNotFoundError(
+        "US retail IGI.EXE not found (checked IGI_EXE, IGI_DIR, ~/Downloads/IGI/IGI.EXE, build/CMakeCache.txt)."
+    )
+
+
+def verify_retail_sha256(exe_path: Path) -> str:
+    digest = hashlib.sha256(exe_path.read_bytes()).hexdigest()
+    if digest != RETAIL_US_SHA256:
+        raise AssertionError(
+            f"{exe_path} SHA-256 {digest} does not match US retail v1.0 {RETAIL_US_SHA256}"
+        )
+    return digest
+
+
+class Emu:
+    """Persistent differential test session against `igi1` + `IGI.EXE`."""
+
+    def __init__(self, igi1_bin: Path | None = None, exe_path: Path | None = None) -> None:
+        self.igi1_bin = igi1_bin or find_igi1_binary()
+        self.exe_path = exe_path or find_retail_exe()
+        verify_retail_sha256(self.exe_path)
+
+        env = dict(os.environ)
+        env["IGI_DIR"] = str(self.exe_path.parent)
+        env["IGI_EXE"] = str(self.exe_path)
+        env["IGI_HEADLESS"] = "1"
+        env["IGI_DIFFTEST"] = "stdio"
+
+        self._proc = subprocess.Popen(
+            [str(self.igi1_bin)],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            bufsize=1,
+            env=env,
+        )
+        banner = self._readline()
+        if not banner.startswith("READY "):
+            stderr = self._proc.stderr.read() if self._proc.stderr else ""
+            raise RuntimeError(f"igi1 difftest server failed to start: {banner!r}\n{stderr}")
+        self._funcs_by_name: dict[str, ActiveFunc] = {}
+        self._funcs_by_addr: dict[int, ActiveFunc] = {}
+        for fn in self.list_active():
+            self._funcs_by_name[fn.name] = fn
+            self._funcs_by_addr[fn.addr] = fn
+
+    def _readline(self) -> str:
+        assert self._proc.stdout is not None
+        line = self._proc.stdout.readline()
+        if not line:
+            rc = self._proc.poll()
+            stderr = self._proc.stderr.read() if self._proc.stderr else ""
+            raise RuntimeError(f"igi1 difftest process exited unexpectedly (rc={rc}):\n{stderr}")
+        return line.rstrip("\r\n")
+
+    def _cmd(self, cmd: str) -> str:
+        assert self._proc.stdin is not None
+        self._proc.stdin.write(cmd + "\n")
+        self._proc.stdin.flush()
+        return self._readline()
+
+    def close(self) -> None:
+        if getattr(self, "_proc", None) and self._proc.poll() is None:
+            try:
+                self._cmd("QUIT")
+            except Exception:
+                pass
+            self._proc.terminate()
+            self._proc.wait(timeout=5)
+
+    def __enter__(self) -> "Emu":
+        return self
+
+    def __exit__(self, exc_type, exc, tb) -> None:
+        self.close()
+
+    def list_active(self) -> list[ActiveFunc]:
+        hdr = self._cmd("LIST")
+        if not hdr.startswith("COUNT "):
+            raise RuntimeError(f"Unexpected LIST header: {hdr}")
+        out: list[ActiveFunc] = []
+        while True:
+            line = self._readline()
+            if line == "END":
+                break
+            parts = line.split()
+            if len(parts) == 7 and parts[0] == "FN":
+                out.append(
+                    ActiveFunc(
+                        addr=int(parts[1], 16),
+                        module=parts[2],
+                        name=parts[3],
+                        ret_mask=int(parts[4], 16),
+                        nargs=int(parts[5]),
+                        arg_is_ptr=int(parts[6], 16),
+                    )
+                )
+        return out
+
+    def by_name(self, name: str) -> ActiveFunc:
+        if name not in self._funcs_by_name:
+            raise KeyError(f"{name} is not in the active src/ C11 table")
+        return self._funcs_by_name[name]
+
+    def has_func(self, name: str) -> bool:
+        return name in self._funcs_by_name
+
+    def reset(self) -> None:
+        resp = self._cmd("RESET")
+        if resp != "OK":
+            raise RuntimeError(f"RESET failed: {resp}")
+
+    def alloc(self, size: int = 256) -> int:
+        resp = self._cmd(f"ALLOC {size}")
+        if not resp.startswith("PTR "):
+            raise RuntimeError(f"ALLOC failed: {resp}")
+        addr = int(resp.split()[1], 16)
+        if addr == 0:
+            raise MemoryError(f"Guest heap exhausted allocating {size} bytes")
+        return addr
+
+    def write(self, addr: int, data: bytes) -> None:
+        if not data:
+            return
+        resp = self._cmd(f"WRITE {addr:08X} {data.hex()}")
+        if not resp.startswith("OK "):
+            raise RuntimeError(f"WRITE failed: {resp}")
+
+    def read(self, addr: int, length: int) -> bytes:
+        resp = self._cmd(f"READ {addr:08X} {length}")
+        if not resp.startswith("DATA "):
+            raise RuntimeError(f"READ failed: {resp}")
+        return bytes.fromhex(resp[5:].strip())
+
+    def write_cstr(self, text: str | bytes) -> int:
+        raw = text.encode("latin1") if isinstance(text, str) else text
+        buf = self.alloc(len(raw) + 16)
+        self.write(buf, raw + b"\x00")
+        return buf
+
+    def u32(self, addr: int, value: int | None = None) -> int:
+        if value is not None:
+            self._cmd(f"U32 {addr:08X} {value & 0xFFFFFFFF:08X}")
+            return value & 0xFFFFFFFF
+        resp = self._cmd(f"R32 {addr:08X}")
+        if not resp.startswith("VAL "):
+            raise RuntimeError(f"R32 failed: {resp}")
+        return int(resp.split()[1], 16)
+
+    def u16(self, addr: int, value: int | None = None) -> int:
+        if value is not None:
+            self.write(addr, struct.pack("<H", value & 0xFFFF))
+            return value & 0xFFFF
+        return struct.unpack("<H", self.read(addr, 2))[0]
+
+    def u8(self, addr: int, value: int | None = None) -> int:
+        if value is not None:
+            self.write(addr, bytes([value & 0xFF]))
+            return value & 0xFF
+        return self.read(addr, 1)[0]
+
+    def diff(self, target: str | int | ActiveFunc, *args: int, ret_mask: int | None = None) -> DiffResult:
+        if isinstance(target, ActiveFunc):
+            fn = target
+        elif isinstance(target, str):
+            fn = self.by_name(target)
+        else:
+            fn = self._funcs_by_addr.get(
+                target,
+                ActiveFunc(target, "raw", f"0x{target:08X}", 0xFFFFFFFF, len(args), 0),
+            )
+        mask = fn.ret_mask if ret_mask is None else ret_mask
+        arg_hex = " ".join(f"{(a & 0xFFFFFFFF):08X}" for a in args)
+        cmd = f"DIFF {fn.addr:08X} {mask:08X}" + (f" {arg_hex}" if arg_hex else "")
+        resp = self._cmd(cmd)
+        if resp.startswith("IDENTICAL "):
+            kv = dict(tok.split("=", 1) for tok in resp.split()[1:])
+            eax = int(kv["eax"], 16)
+            return DiffResult("IDENTICAL", eax=eax, retail_eax=eax, writes=int(kv["writes"]))
+        if resp.startswith("FAULT "):
+            return DiffResult("FAULT", detail=resp[6:])
+        if resp.startswith("DIFFERENT "):
+            parts = resp.split(maxsplit=3)
+            seax = int(parts[1].split("=", 1)[1], 16)
+            reax = int(parts[2].split("=", 1)[1], 16)
+            detail = parts[3] if len(parts) > 3 else ""
+            return DiffResult("DIFFERENT", eax=seax, retail_eax=reax, detail=detail)
+        raise RuntimeError(f"Unexpected DIFF response for {fn.name}: {resp}")
+
+    def check(self, target: str | int | ActiveFunc, *args: int, ret_mask: int | None = None) -> DiffResult:
+        res = self.diff(target, *args, ret_mask=ret_mask)
+        if res.status != "IDENTICAL":
+            label = target.name if isinstance(target, ActiveFunc) else str(target)
+            raise AssertionError(
+                f"Differential mismatch on {label}{args}: status={res.status} "
+                f"src_eax=0x{res.eax:08X} retail_eax=0x{res.retail_eax:08X} {res.detail}"
+            )
+        return res

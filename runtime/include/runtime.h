@@ -30,6 +30,12 @@ extern uint32_t g_guest_mem_size;
 void mem_init(void);
 uint32_t mem_heap_limit(void);
 
+/* Host-side allocator state (heap free lists, scratch pointer) for differential
+ * checks that run a guest function twice from the same guest memory image. */
+#define MEM_STATE_SIZE (16u + 64u * 4u)
+void mem_state_save(void *buf);
+void mem_state_restore(const void *buf);
+
 /* Scratch allocator for host-owned guest structures that live forever. */
 uint32_t scratch_alloc(uint32_t size, uint32_t align);
 uint32_t scratch_strdup(const char *s);
@@ -58,6 +64,23 @@ const char *thunk_name(uint32_t addr);
 uint32_t guest_call(Ctx *c, uint32_t fn, int nargs, const uint32_t *args);
 Ctx *rt_current_ctx(void);
 void src_native_init(void);
+
+/* Metadata for each active src/ C11 function, used by differential testing. */
+typedef struct SrcFuncMeta {
+    uint32_t addr;
+    const char *module;
+    const char *name;
+    uint32_t ret_mask;      /* 0 = void, 0xFF, 0xFFFF, 0xFFFFFFFF */
+    uint8_t nargs;
+    uint8_t arg_is_ptr;     /* bit i: parameter i is a pointer */
+} SrcFuncMeta;
+
+extern const SrcFuncMeta g_src_active_meta[];
+extern const uint32_t g_src_active_meta_count;
+extern int g_igi_src_native;
+uint32_t src_ret_mask_for(uint32_t addr);
+int difftest_main(Ctx *c);
+void difftest_on_fatal(const char *msg);
 
 /* Host pointer for a guest address. */
 static inline void *gptr(uint32_t a) { return a ? (void *)(g_mem + a) : NULL; }

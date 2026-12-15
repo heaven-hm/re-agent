@@ -435,7 +435,7 @@ SHIM(msvfw32, ICDecompress)
             }
             const uint32_t *rgba = codec_frame_rgba(&k->src);
             uint32_t pitch = (((uint32_t)w * bpp / 8u) + 3u) & ~3u;
-            /* No divisions per pixel: the Vita's Cortex-A9 has no hardware divide. */
+            /* No divisions per pixel: the original's Cortex-A9 has no hardware divide. */
             static int32_t xmap[2048];
             if (w > 2048)
                 w = 2048;

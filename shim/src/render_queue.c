@@ -11,49 +11,34 @@
 #include "platform.h"
 #include "runtime.h"
 
+#include <SDL.h>
 #include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
 
-#if defined(__APPLE__)
-#define GL_SILENCE_DEPRECATION
-#include <OpenGL/gl.h>
-#include <dispatch/dispatch.h>
-#include <pthread.h>
-#elif defined(__vita__)
-#include <vitaGL.h>
-#include <psp2/kernel/processmgr.h>
-#include <psp2/kernel/threadmgr.h>
-#else
-#include <GL/gl.h>
-#include <pthread.h>
-#include <semaphore.h>
-#endif
-
 #define RQ_NO_REDIRECT
+#include "gl_compat.h"
+#if defined(__APPLE__)
+#include <dispatch/dispatch.h>
+#endif
 #include "render_queue.h"
 
 int rq_on;
 
 /* ---- semaphores and the thread ------------------------------------------------ */
 
-#if defined(__vita__)
-typedef SceUID Sema;
-static void sema_init(Sema *s, const char *name) { *s = sceKernelCreateSema(name, 0, 0, 0x7FFFFFFF, NULL); }
-static void sema_signal(Sema *s) { sceKernelSignalSema(*s, 1); }
-static void sema_wait(Sema *s) { sceKernelWaitSema(*s, 1, NULL); }
-#elif defined(__APPLE__)
+#if defined(__APPLE__)
 typedef dispatch_semaphore_t Sema;
 static void sema_init(Sema *s, const char *name) { (void)name; *s = dispatch_semaphore_create(0); }
 static void sema_signal(Sema *s) { dispatch_semaphore_signal(*s); }
 static void sema_wait(Sema *s) { dispatch_semaphore_wait(*s, DISPATCH_TIME_FOREVER); }
 #else
-typedef sem_t Sema;
-static void sema_init(Sema *s, const char *name) { (void)name; sem_init(s, 0, 0); }
-static void sema_signal(Sema *s) { sem_post(s); }
-static void sema_wait(Sema *s) { while (sem_wait(s) != 0) {} }
+typedef SDL_sem *Sema;
+static void sema_init(Sema *s, const char *name) { (void)name; *s = SDL_CreateSemaphore(0); }
+static void sema_signal(Sema *s) { SDL_SemPost(*s); }
+static void sema_wait(Sema *s) { while (SDL_SemWait(*s) != 0) {} }
 #endif
 
 /* The game thread's wait: on macOS the main thread also runs the main queue,
@@ -260,13 +245,10 @@ extern uint64_t win32_perf_counter(void);
  * advances it per call, so calls from here would change the game's timing). */
 static uint64_t thread_clock_us(void)
 {
-#if defined(__vita__)
-    return sceKernelGetProcessTimeWide();
-#else
-    struct timespec t;
-    clock_gettime(CLOCK_MONOTONIC, &t);
-    return (uint64_t)t.tv_sec * 1000000ull + (uint64_t)t.tv_nsec / 1000ull;
-#endif
+    static uint64_t freq;
+    if (!freq)
+        freq = SDL_GetPerformanceFrequency();
+    return freq ? (SDL_GetPerformanceCounter() * 1000000ull) / freq : 0u;
 }
 static _Atomic int gl_ready;
 
@@ -320,7 +302,8 @@ static void render_loop(void)
                 notify_game();
                 return;
             }
-            h->fn(h + 1);
+            if (!igi_is_headless())
+                h->fn(h + 1);
             /* rq_passed: the game thread may reuse memory this command read. */
             atomic_store_explicit(&done_cmds, done, memory_order_release);
         }
@@ -328,24 +311,15 @@ static void render_loop(void)
     }
 }
 
-#if defined(__vita__)
-static SceUID render_tid;
-static int render_entry(SceSize args, void *argp)
-{
-    (void)args;
-    (void)argp;
-    render_loop();
-    return sceKernelExitThread(0);
-}
-#else
-static pthread_t render_tid;
-static void *render_entry(void *arg)
+static SDL_Thread *render_thr;
+static SDL_threadID render_tid;
+static int render_entry(void *arg)
 {
     (void)arg;
+    render_tid = SDL_ThreadID();
     render_loop();
-    return NULL;
+    return 0;
 }
-#endif
 
 /* 2 (debug): the game waits for every frame to be drawn before going on (same
  * command streams with single-thread timing, for comparing images). */
@@ -353,22 +327,14 @@ static int lockstep;
 
 static int want_thread(void)
 {
+    if (igi_is_headless())
+        return 1;
     int on = 1;
     const char *e = getenv("IGI_RENDER_THREAD");
     if (e) {
         on = e[0] != '0';
         lockstep = e[0] == '2';
     }
-#if defined(__vita__)
-    FILE *f = fopen("ux0:data/igi/igi.cfg", "r");
-    if (f) {
-        char buf[128];
-        while (fgets(buf, sizeof(buf), f))
-            if (strncmp(buf, "render_thread=", 14) == 0)
-                on = buf[14] != '0';
-        fclose(f);
-    }
-#endif
     return on;
 }
 
@@ -393,17 +359,9 @@ void rq_start(void)
     sema_init(&render_sema, "igi_rq_render");
     sema_init(&game_sema, "igi_rq_game");
     platform_gl_release();
-#if defined(__vita__)
-    /* The game on core 0, GL on core 1 (the profiler samples from core 2). */
-    sceKernelChangeThreadCpuAffinityMask(sceKernelGetThreadId(), SCE_KERNEL_CPU_MASK_USER_0);
-    render_tid = sceKernelCreateThread("igi_render", render_entry, 0x10000100, 1u << 20, 0,
-                                       SCE_KERNEL_CPU_MASK_USER_1, NULL);
-    if (render_tid < 0 || sceKernelStartThread(render_tid, 0, NULL) < 0)
-        rt_fatal(NULL, "render thread: cannot start (%08X)", (unsigned)render_tid);
-#else
-    if (pthread_create(&render_tid, NULL, render_entry, NULL) != 0)
+    render_thr = SDL_CreateThread(render_entry, "igi-render", NULL);
+    if (!render_thr)
         rt_fatal(NULL, "render thread: cannot start");
-#endif
     atomic_store(&game_waiting, 1);
     while (!atomic_load(&gl_ready))
         sema_wait_game(&game_sema);
@@ -444,21 +402,13 @@ void rq_shutdown(void)
     if (!rq_on)
         return;
     /* A fatal error on the render thread itself: it cannot wait for itself. */
-#if defined(__vita__)
-    if (sceKernelGetThreadId() == render_tid)
+    if (SDL_ThreadID() == render_tid)
         return;
-#else
-    if (pthread_equal(pthread_self(), render_tid))
-        return;
-#endif
     rq_cmd(cmd_exit, 0);
     publish();
     wait_for(&done_cmds, rq_rec_cmds);
-#if defined(__vita__)
-    sceKernelWaitThreadEnd(render_tid, NULL, NULL);
-#else
-    pthread_join(render_tid, NULL);
-#endif
+    SDL_WaitThread(render_thr, NULL);
+    render_thr = NULL;
     rq_on = 0;
     rt_log("render thread: stopped");
 }
@@ -745,15 +695,10 @@ Q4(glColorPointer, GLint, GLenum, GLsizei, const void *)
 Q3(glNormalPointer, GLenum, GLsizei, const void *)
 Q4(glTexCoordPointer, GLint, GLenum, GLsizei, const void *)
 Q3(glDrawArrays, GLenum, GLint, GLsizei)
-#if defined(__vita__)
-Q1(glUseProgram, GLuint)
-Q2(vglBufferData, GLenum, const void *)
-#else
 Q3(glLightf, GLenum, GLenum, GLfloat)
 Q3(glFogCoordPointer, GLenum, GLsizei, const void *)
 Q1(glFogCoordf, GLfloat)
 Q3(glMultiTexCoord2f, GLenum, GLfloat, GLfloat)
-#endif
 
 /* Indices: copied unless an element buffer is bound (then `indices` is an offset). */
 static GLuint rec_ibo;
@@ -1041,6 +986,11 @@ static void x_read_pixels(const void *p)
 
 void q_glReadPixels(GLint x, GLint y, GLsizei w, GLsizei h, GLenum fmt, GLenum type, void *out)
 {
+    if (igi_is_headless()) {
+        if (out && w > 0 && h > 0)
+            memset(out, 0, (size_t)w * (size_t)h * 4u);
+        return;
+    }
     if (!rq_on) {
         glReadPixels(x, y, w, h, fmt, type, out);
         return;
@@ -1056,27 +1006,3 @@ void q_glReadPixels(GLint x, GLint y, GLsizei w, GLsizei h, GLenum fmt, GLenum t
     rq_sync();
 }
 
-#if defined(__vita__)
-typedef struct {
-    uint32_t size;
-    void **out;
-} a_alloc;
-
-static void x_force_alloc(const void *p)
-{
-    const a_alloc *a = p;
-    *a->out = vglForceAlloc(a->size);
-}
-
-void *q_vglForceAlloc(uint32_t size)
-{
-    if (!rq_on)
-        return vglForceAlloc(size);
-    void *r = NULL;
-    a_alloc *a = rq_cmd(x_force_alloc, sizeof(*a));
-    a->size = size;
-    a->out = &r;
-    rq_sync();
-    return r;
-}
-#endif

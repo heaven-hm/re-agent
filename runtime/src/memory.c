@@ -4,10 +4,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#if defined(__vita__)
-#include <malloc.h>
-/* newlib heap: guest address space plus host allocations (textures live in vitaGL pools). */
-int _newlib_heap_size_user = 224 * 1024 * 1024;
+#if defined(_WIN32)
+_Static_assert(sizeof(void *) == 8, "igi1 requires a 64-bit host address space");
+typedef size_t SIZE_T;
+__declspec(dllimport) void *__stdcall VirtualAlloc(void *lpAddress, SIZE_T dwSize, uint32_t flAllocationType, uint32_t flProtect);
+__declspec(dllimport) int __stdcall VirtualFree(void *lpAddress, SIZE_T dwSize, uint32_t dwFreeType);
+__declspec(dllimport) uint32_t __stdcall GetLastError(void);
+#define MEM_COMMIT     0x00001000u
+#define MEM_RESERVE    0x00002000u
+#define MEM_RELEASE    0x00008000u
+#define PAGE_NOACCESS  0x01u
+#define PAGE_READWRITE 0x04u
 #else
 #include <sys/mman.h>
 #endif
@@ -16,16 +23,32 @@ uint32_t g_guest_mem_size;
 
 void mem_init(void)
 {
-#if defined(__vita__)
-    g_guest_mem_size = 0x0A000000u;   /* 160 MiB: image + 128 MiB guest heap */
-    g_mem = memalign(4096, g_guest_mem_size);
-    if (!g_mem) {
-        fprintf(stderr, "cannot allocate guest memory\n");
+    g_guest_mem_size = 0x40000000u;   /* 1 GiB, committed lazily by the OS */
+#if defined(_WIN32)
+    /* Reserve 8 GiB, find a 4 GiB-aligned base, release and re-reserve there. */
+    void *raw = VirtualAlloc(NULL, (SIZE_T)0x200000000ull, MEM_RESERVE, PAGE_NOACCESS);
+    if (!raw) {
+        fprintf(stderr, "VirtualAlloc guest space failed: %lu\n", (unsigned long)GetLastError());
         exit(1);
     }
-    memset(g_mem, 0, GUEST_HEAP_BASE);
+    uintptr_t aligned = ((uintptr_t)raw + 0xFFFFFFFFull) & ~(uintptr_t)0xFFFFFFFFull;
+    VirtualFree(raw, 0, MEM_RELEASE);
+    void *base = VirtualAlloc((void *)aligned, (SIZE_T)g_guest_mem_size, MEM_RESERVE, PAGE_NOACCESS);
+    if (!base) {
+        fprintf(stderr, "VirtualAlloc aligned guest space failed: %lu\n", (unsigned long)GetLastError());
+        exit(1);
+    }
+    g_mem = (uint8_t *)base;
+    if (VirtualAlloc(g_mem + GUEST_NULL_GUARD, g_guest_mem_size - GUEST_NULL_GUARD,
+                     MEM_COMMIT, PAGE_READWRITE) == NULL) {
+        fprintf(stderr, "VirtualAlloc commit guest space failed: %lu\n", (unsigned long)GetLastError());
+        exit(1);
+    }
+    if (((uintptr_t)g_mem & 0xFFFFFFFFull) != 0) {
+        fprintf(stderr, "guest memory is not 4 GiB aligned: %p\n", (void *)g_mem);
+        exit(1);
+    }
 #else
-    g_guest_mem_size = 0x40000000u;   /* 1 GiB, committed lazily by the OS */
     void *p = mmap(NULL, 0x200000000ull, PROT_NONE, MAP_PRIVATE | MAP_ANON, -1, 0);
     if (p == MAP_FAILED) {
         perror("mmap guest space");
@@ -56,6 +79,7 @@ void mem_init(void)
 }
 
 uint32_t mem_heap_limit(void) { return g_guest_mem_size; }
+
 
 /* ---- scratch ------------------------------------------------------------ */
 
@@ -216,4 +240,19 @@ uint32_t heap_realloc(uint32_t ptr, uint32_t size)
     memcpy(g_mem + n, g_mem + ptr, old);
     heap_free(ptr);
     return n;
+}
+
+/* ---- state snapshot for differential tests ------------------------------ */
+void mem_state_save(void *buf)
+{
+    uint32_t *w = (uint32_t *)buf;
+    w[0] = heap_start; w[1] = heap_end; w[2] = scratch_top; w[3] = 0;
+    memcpy(w + 4, bins, sizeof(bins));
+}
+
+void mem_state_restore(const void *buf)
+{
+    const uint32_t *w = (const uint32_t *)buf;
+    heap_start = w[0]; heap_end = w[1]; scratch_top = w[2];
+    memcpy(bins, w + 4, sizeof(bins));
 }

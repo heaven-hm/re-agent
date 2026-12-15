@@ -9,7 +9,7 @@
  *   - inclusive samples per guest function (on the shadow stack),
  *   - caller/callee pairs (which guest function the current code was called from),
  *   - call edges on the shadow stack (inclusive samples per caller -> callee: a call tree).
- * Results go to ux0:data/igi/profile.txt (Vita) or igi_profile.txt (desktop) every
+ * Results go to igi_profile.txt every
  * 10 seconds and at exit.
  *
  * Per-frame mode (rt_prof_reset(1)): samples wait in a buffer until the game thread
@@ -23,15 +23,9 @@ typedef int profile_translation_unit_is_not_empty;
 #include <stdio.h>
 #include <stdlib.h>
 
-#if defined(__vita__)
-#include <psp2/kernel/threadmgr.h>
-#include <psp2/kernel/cpu.h>
-#define PROFILE_PATH "ux0:data/igi/profile.txt"
-#else
 #include <pthread.h>
 #include <unistd.h>
 #define PROFILE_PATH "igi_profile.txt"
-#endif
 
 volatile uint32_t rt_prof_cur;
 volatile uint32_t rt_prof_depth;
@@ -179,7 +173,7 @@ static const char *name_of(uint32_t id, char *buf, size_t n)
     }
     static const char *const vgl[] = { "draw entry", "ffp mask", "ffp attribs", "vertex patch",
                                        "fragment/programs", "uniforms", "textures", "indices",
-                                       "sceGxmDraw", "vertex streams" };
+                                       "glDraw", "vertex streams" };
     if (id >= PROF_H_VGL && id < PROF_H_VGL + sizeof(vgl) / sizeof(vgl[0])) {
         snprintf(buf, n, "vgl %s", vgl[id - PROF_H_VGL]);
         return buf;
@@ -241,11 +235,7 @@ static void dump(void)
 static void sampler_loop(void)
 {
     for (;;) {
-#if defined(__vita__)
-        sceKernelDelayThread(SAMPLE_US);
-#else
         usleep(SAMPLE_US);
-#endif
         if (stopped)
             continue;
         if (reset_requested) {
@@ -266,22 +256,12 @@ static void sampler_loop(void)
     }
 }
 
-#if defined(__vita__)
-static int sampler_thread(SceSize args, void *argp)
-{
-    (void)args;
-    (void)argp;
-    sampler_loop();
-    return 0;
-}
-#else
 static void *sampler_thread(void *arg)
 {
     (void)arg;
     sampler_loop();
     return NULL;
 }
-#endif
 
 void rt_prof_reset(int per_frame_mode)
 {
@@ -301,28 +281,16 @@ void rt_prof_flush(void)
 {
     stopped = 1;
     /* Let a sample in progress finish before reading the maps. */
-#if defined(__vita__)
-    sceKernelDelayThread(2 * SAMPLE_US);
-#else
     usleep(2 * SAMPLE_US);
-#endif
     dump();
 }
 
 void rt_prof_start(void)
 {
     atexit(dump);
-#if defined(__vita__)
-    /* High priority on a core the game thread does not use. */
-    SceUID t = sceKernelCreateThread("igi_profiler", sampler_thread, 0x10000100 - 20, 0x4000, 0,
-                                     SCE_KERNEL_CPU_MASK_USER_2, NULL);
-    if (t >= 0)
-        sceKernelStartThread(t, 0, NULL);
-#else
     pthread_t t;
     if (pthread_create(&t, NULL, sampler_thread, NULL) == 0)
         pthread_detach(t);
-#endif
     rt_log("profiler: sampling every %u us into %s", SAMPLE_US, PROFILE_PATH);
 }
 

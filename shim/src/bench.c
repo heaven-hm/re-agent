@@ -1,7 +1,6 @@
 /* Automated in-game benchmark.
  *
- * Enabled by IGI_BENCH=<seconds> (desktop) or ux0:data/igi/bench.txt containing
- * the seconds (Vita). The game then drives itself from boot into mission 1,
+ * Enabled by IGI_BENCH=<seconds>. The game then drives itself from boot into mission 1,
  * reacting to the UI window state (igi_ui_state) rather than to fixed timings so
  * it works at any speed:
  *   intro videos    Esc until the main menu (state 2) shows,
@@ -11,14 +10,14 @@
  *   gameplay        once state 9 has held for a few seconds, a fixed camera and
  *                   movement pattern runs for the requested time while every
  *                   frame's timings are recorded.
- * The summary goes to bench_result.txt (ux0:data/igi/ on the Vita) and the log,
+ * The summary goes to bench_result.txt and the log,
  * then the process exits. With IGI_PROFILE the profile covers the measured part only.
  *
  * The current phase's name is kept in bench_phase.txt for external tools. With a
  * hold time (IGI_BENCH_HOLD=<seconds>, or a third number in bench.txt) the game
  * thread also sleeps that long, with "hold: <where>" in bench_phase.txt, when the main
  * menu shows, before the mission is started and when gameplay begins: the boot and the
- * mission load then stand apart in an external profiler (tools/profile_vita3k.sh).
+ * mission load then stand apart in an external profiler.
  *
  * Mission and views (render comparisons between platforms): a fourth number in
  * bench.txt (IGI_BENCH_MISSION) picks the mission from the list (1 = first), and a
@@ -39,7 +38,6 @@
  * (IGI_BENCH_SLOW_UPDATE=<ms>) makes the profile keep the frames whose update
  * steps took at least that long instead. */
 #include "bench.h"
-#include "igi_controls.h"
 #include "igi_fixes.h"
 #include "platform.h"
 #include "runtime.h"
@@ -50,20 +48,11 @@
 #include <string.h>
 #include <unistd.h>
 
-#if defined(__vita__)
-#define BENCH_CFG "ux0:data/igi/bench.txt"
-#define BENCH_RESULT "ux0:data/igi/bench_result.txt"
-#define BENCH_RUNNING "ux0:data/igi/bench_running.txt"
-#define BENCH_PHASE "ux0:data/igi/bench_phase.txt"
-#define BENCH_FRAMES "ux0:data/igi/bench_frames.csv"
-#define BENCH_PLATFORM "vita"
-#else
 #define BENCH_RESULT "bench_result.txt"
 #define BENCH_RUNNING "bench_running.txt"
 #define BENCH_PHASE "bench_phase.txt"
 #define BENCH_FRAMES "bench_frames.csv"
 #define BENCH_PLATFORM "desktop"
-#endif
 
 #define DIK_ESCAPE 0x01u
 #define DIK_RETURN 0x1Cu
@@ -138,26 +127,6 @@ int bench_enabled(void)
 {
     if (bench_secs < 0) {
         bench_secs = 0;
-#if defined(__vita__)
-        FILE *f = fopen(BENCH_CFG, "r");
-        if (f) {
-            char buf[32] = { 0 };
-            if (fgets(buf, sizeof(buf), f)) {
-                char *end;
-                bench_secs = (int)strtol(buf, &end, 10);
-                shot_every = (int)strtol(end, &end, 10);   /* optional second number */
-                hold_secs = (int)strtol(end, &end, 10);    /* and third */
-                int m = (int)strtol(end, &end, 10);
-                views = (int)strtol(end, &end, 10);
-                slow_ms = (int)strtol(end, &end, 10);
-                still = (int)strtol(end, &end, 10);
-                slow_update_ms = (int)strtol(end, &end, 10);
-                if (m > 0)
-                    mission = m;
-            }
-            fclose(f);
-        }
-#else
         const char *e = getenv("IGI_BENCH");
         if (e)
             bench_secs = atoi(e);
@@ -182,7 +151,6 @@ int bench_enabled(void)
         e = getenv("IGI_BENCH_SLOW");
         if (e)
             slow_ms = atoi(e);
-#endif
         if (bench_secs > 0)
             rt_log("bench: enabled, %d s of gameplay, mission %d, %d views", bench_secs, mission, views);
         else
@@ -251,12 +219,8 @@ static void set_forward(int on)
     static uint8_t key;
     if (on != moving_forward) {
         moving_forward = on;
-        if (on) {
-            /* With the pad's bindings, forward is a pad key (left stick up by default). */
-            key = igi_controls_pad_scheme() ? igi_controls_key_for(IGI_ACTION_MOVE_UP) : 0;
-            if (!key)
-                key = DIK_UP;
-        }
+        if (on)
+            key = DIK_UP;
         platform_key(key, on);
     }
 }
@@ -443,7 +407,7 @@ static void finish(uint64_t now)
 #ifdef IGI_PROFILE
     rt_prof_flush();
 #endif
-    platform_shutdown();   /* exits the process on the Vita */
+    platform_shutdown();
     exit(0);
 }
 
@@ -550,7 +514,7 @@ void bench_frame(uint64_t now, uint64_t frame_us, uint64_t draw_us, uint64_t swa
             run_start_us = now;
             set_phase(PH_RUN, now);
             /* Tells external tools (tools/profile_vita3k.sh) the measured part began:
-             * Vita3K only writes igi.log out when the game exits. */
+             * the original only writes igi.log out when the game exits. */
             FILE *f = fopen(BENCH_RUNNING, "w");
             if (f)
                 fclose(f);

@@ -15,6 +15,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "win32_guest_remap.h"
+
 /* ------------- scalar types -------------------------------------------- */
 
 typedef const char *LPCSTR;

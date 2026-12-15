@@ -1,4 +1,7 @@
 /* kernel32.dll: process, memory, file, time and locale APIs used by IGI.exe and its CRT. */
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
 #include "shim.h"
 #include "bench.h"
 
@@ -13,6 +16,10 @@
 #include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
+
+#ifndef O_BINARY
+#define O_BINARY 0
+#endif
 
 #define ERROR_FILE_NOT_FOUND 2u
 #define ERROR_PATH_NOT_FOUND 3u
@@ -428,7 +435,7 @@ SHIM(kernel32, CreateFileA)
     case 5: flags |= O_TRUNC; break;            /* TRUNCATE_EXISTING */
     default: break;
     }
-    int fd = open(path, flags, 0644);
+    int fd = open(path, flags | O_BINARY, 0644);
     if (fd < 0) {
         win32_set_last_error(errno == EEXIST ? ERROR_FILE_EXISTS :
                              errno == EACCES ? ERROR_ACCESS_DENIED : ERROR_FILE_NOT_FOUND);
@@ -450,7 +457,7 @@ SHIM(kernel32, CreateFileA)
  * in small ReadFile calls, and the AI graphs (graphs/graph*.dat) are parsed with
  * a seek, a size query (seek to the end and back) and a 512-byte read per item,
  * thousands of times per mission load. Each was a system call or more, slow on
- * the Vita. Reads go through a per-handle read-ahead buffer that stays valid
+ * Reads go through a per-handle read-ahead buffer that stays valid
  * across seeks: while it is active the file position the game sees is b->cur
  * (the descriptor's own position is only set again for a refill or a write),
  * and the file size for seeks from the end is asked once.
@@ -460,7 +467,7 @@ SHIM(kernel32, CreateFileA)
 /* ---- asynchronous read-ahead -----------------------------------------------
  * Sequential readers (the streamed music and ambience, level data) get the next
  * block read on an I/O thread while they consume the current one, so the game
- * thread doesn't wait for the memory card (it stalled frames on the Vita). */
+ * thread doesn't wait for the memory card (it stalled frames). */
 typedef struct Prefetch {
     volatile int state;   /* 0 idle, 1 queued/reading, 2 done */
     int fd;
@@ -478,6 +485,9 @@ static SDL_cond *pf_work, *pf_done;
 static int pf_thread(void *unused)
 {
     (void)unused;
+#if defined(_WIN32)
+    return 0;
+#else
     SDL_LockMutex(pf_lock);
     for (;;) {
         while (pf_head == pf_tail)
@@ -492,10 +502,15 @@ static int pf_thread(void *unused)
         SDL_CondBroadcast(pf_done);
     }
     return 0;
+#endif
 }
 
 static int pf_start(void)
 {
+#if defined(_WIN32)
+    (void)pf_thread;
+    return 0;
+#else
     static int started = -1;
     if (started < 0) {
         pf_lock = SDL_CreateMutex();
@@ -506,6 +521,7 @@ static int pf_start(void)
             rt_log("I/O read-ahead thread unavailable: reads stay synchronous");
     }
     return started;
+#endif
 }
 
 static void pf_request(Prefetch *p, int fd, off_t base)
@@ -920,12 +936,6 @@ SHIM(kernel32, FindClose)
 
 /* ---- time --------------------------------------------------------------- */
 
-#if defined(__vita__)
-#include <psp2/kernel/processmgr.h>
-static uint64_t t0_us;
-
-static uint64_t now_us(void) { return sceKernelGetProcessTimeWide(); }
-#else
 static uint64_t t0_us;
 
 /* IGI_FAKE_CLOCK=N (debug): the clock advances N microseconds per query instead
@@ -933,6 +943,13 @@ static uint64_t t0_us;
  * the same frames every time and screenshots of two builds can be compared. */
 static int fake_clock = -1;
 static uint64_t fake_us, fake_step;
+
+void win32_difftest_reset_clock(void)
+{
+    fake_clock = 1;
+    fake_step = 100u;
+    fake_us = t0_us + 5000000ull;
+}
 
 static uint64_t now_us(void)
 {
@@ -948,10 +965,9 @@ static uint64_t now_us(void)
     clock_gettime(CLOCK_MONOTONIC, &t);
     return (uint64_t)t.tv_sec * 1000000ull + (uint64_t)t.tv_nsec / 1000ull;
 }
-#endif
 
 /* Microseconds -> milliseconds without a 64-bit division (a library call on the
- * Vita's CPU; the game polls the tick count thousands of times per frame): only
+ * the CPU; the game polls the tick count thousands of times per frame): only
  * the 32-bit delta since the previous call is divided (by a constant). */
 static uint32_t us_to_ms(uint64_t us)
 {
@@ -1013,7 +1029,11 @@ SHIM(kernel32, GetLocalTime)
 {
     time_t now = time(NULL);
     struct tm tm;
+#if defined(_WIN32)
+    localtime_s(&tm, &now);
+#else
     localtime_r(&now, &tm);
+#endif
     uint32_t p = ARG(0);
     WR16(p + 0u, (uint32_t)tm.tm_year + 1900u);
     WR16(p + 2u, (uint32_t)tm.tm_mon + 1u);

@@ -54,16 +54,6 @@ uint32_t tick_game_hz(void)
         const char *e = getenv("IGI_GAME_HZ");
         if (e)
             game_hz = atoi(e);
-#if defined(__vita__)
-        FILE *f = fopen("ux0:data/igi/igi.cfg", "r");
-        if (f) {
-            char buf[128];
-            while (fgets(buf, sizeof(buf), f))
-                if (strncmp(buf, "game_hz=", 8) == 0)
-                    game_hz = atoi(buf + 8);
-            fclose(f);
-        }
-#endif
         /* Below 30 Hz is not supported: gates only skip steps, never repeat them. */
         if (game_hz <= (int)ORIGINAL_GAMEPLAY_HZ)
             game_hz = 0;

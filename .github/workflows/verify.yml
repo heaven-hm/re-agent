@@ -14,8 +14,48 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Check tool syntax
-        run: python3 -m py_compile tools/build_symbols.py tools/generate_sources.py tools/verify_sources.py
+      - name: Check tool and differential test syntax
+        run: |
+          python3 -m py_compile \
+            tools/build_symbols.py \
+            tools/generate_sources.py \
+            tools/gen_globals.py \
+            tools/gen_src_bridge.py \
+            tools/make_app.py \
+            tools/resolve_us_names.py \
+            tools/verify_sources.py \
+            tests/emu.py \
+            tests/test_active_catalog_parity.py \
+            tests/test_modules_igire_style.py \
+            tests/test_live_engine_boot.py
 
       - name: Check the reconstructed tree
         run: python3 tools/verify_sources.py
+
+  host-compile:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install SDL2 (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev libgl1-mesa-dev
+
+      - name: Install SDL2 (macOS)
+        if: runner.os == 'macOS'
+        run: brew install sdl2
+
+      - name: Compile-check runtime and shims
+        shell: bash
+        if: runner.os != 'Windows'
+        run: |
+          SDL_CFLAGS=$(sdl2-config --cflags)
+          mkdir -p /tmp/igi_gen
+          printf '#ifndef RECOMP_GEN_H\n#define RECOMP_GEN_H\n#include "recomp.h"\n#endif\n' > /tmp/igi_gen/recomp_gen.h
+          for f in runtime/src/*.c shim/src/*.c; do
+            cc -std=c11 -c -Iruntime/include -Ishim/include -I/tmp/igi_gen $SDL_CFLAGS "$f" -o /tmp/igi_gen/obj.o
+          done

@@ -18,7 +18,7 @@ typedef struct Layout {
     int pretransformed, has_normal, has_color, has_spec, ntex;   /* draw key */
     int pos_size;               /* 4: pre-transformed (x/w, y/w, z/w, 1/w); 3: object space */
     int use_color;
-    int use_fog;                /* game vertex fog taken from the specular alpha (Vita: right after uv0) */
+    int use_fog;                /* game vertex fog taken from the specular alpha (desktop: right after uv0) */
     int stages;                 /* texture stages the backend enables */
     int uv_src[MAX_STAGES];     /* RVertex uv set feeding each stage, -1 = none */
     uint32_t stride;            /* bytes per interleaved vertex */
@@ -27,7 +27,7 @@ typedef struct Layout {
 
 /* Where a draw's attributes live: client arrays (vbo 0) or offsets into a buffer
  * object; ibo: indices at offset 0 of that buffer object (idx ignored). On the
- * Vita, vbo_data/ibo_data (when set) are first given to the buffer objects with
+ * , vbo_data/ibo_data (when set) are first given to the buffer objects with
  * vglBufferData (the GPU arena). */
 typedef struct DrawArrays {
     GLuint vbo, ibo;
@@ -111,7 +111,7 @@ typedef struct OverlayCmd {
     char lines[OVERLAY_LINES][40];
 } OverlayCmd;
 
-/* On-screen touch buttons (Vita onscreen_buttons=1): semi-transparent rounded
+/* On-screen touch buttons (onscreen_buttons=1): semi-transparent rounded
  * rects with a one-letter label, given in drawable (fb) pixels with y down.
  * Drawn over the HUD in gameplay; the touch code hit-tests the same rectangles. */
 #define BUTTONS_MAX 8

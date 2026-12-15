@@ -282,7 +282,7 @@ static RVertex *decode(uint32_t fvf, const uint8_t *vb, uint32_t stride, const u
 static void guest_verts(uint32_t fvf, const uint8_t *base, uint32_t stride, const uint32_t *src, GuestVerts *g)
 {
     uint32_t pos = fvf & 0x0Eu;
-    rt_fill_small((uint8_t *)g, 0, sizeof(*g));   /* per draw: no SceLibc memset */
+    rt_fill_small((uint8_t *)g, 0, sizeof(*g));   /* per draw: no libc memset */
     g->base = base;
     g->stride = stride;
     g->src = src;
@@ -655,7 +655,7 @@ _Static_assert(offsetof(Light, diffuse) == 4u && offsetof(Light, specular) == 20
 void d3dd_set_light(uint32_t i, uint32_t p)
 {
     if (i < MAX_LIGHTS) {
-        /* D3DLIGHT7 is Light up to `enabled` (per object: no SceLibc memcpy). */
+        /* D3DLIGHT7 is Light up to `enabled` (per object: no libc memcpy). */
         Light *l = &g_rs.lights[i];
         if (words_differ(l, gptr(p), D3DLIGHT7_SIZE)) {
             render_state_changing();
@@ -1240,8 +1240,8 @@ static void pk_exec(const void *p)
     atomic_store(&d->busy, 0);
 }
 
-/* Copies up to RT_STR_INLINE_MAX bytes inline (non-overlapping): on the Vita
- * memcpy is a call into SceLibKernel, billed per call and per byte by Vita3K. */
+/* Copies up to RT_STR_INLINE_MAX bytes inline (non-overlapping): on the original
+ * memcpy is a call into libcKernel, billed per call and per byte by the original. */
 static void copy_bytes(uint8_t *d, const uint8_t *s, size_t n)
 {
     if (n > RT_STR_INLINE_MAX)

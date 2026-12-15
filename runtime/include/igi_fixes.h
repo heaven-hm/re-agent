@@ -20,7 +20,7 @@ uint32_t igi_ui_state(void);
  * which it moves only by the relative mouse motion from DirectInput (it ignores
  * the absolute position and WM_MOUSEMOVE); its tabs are clicked with that cursor.
  * The front touch panel must therefore drive it by relative motion, not by
- * jumping the cursor to the finger (shim/src/platform_vita.c). */
+ * jumping the cursor to the finger . */
 int igi_computer_active(void);
 
 /* The current menu screen's own mouse cursor (game-screen coordinates), when a
@@ -28,7 +28,7 @@ int igi_computer_active(void);
  * options, mission select, the controls screen) keep this cursor and move it
  * only by the relative DirectInput mouse motion, hit-testing every widget
  * against it. The front touch reads it and posts a relative delta to place it
- * exactly on the touched point, with no accumulated drift (platform_vita.c). */
+ * exactly on the touched point, with no accumulated drift. */
 int igi_menu_cursor(int32_t *x, int32_t *y);
 
 /* One focusable widget of the current menu window, with its screen rectangle
@@ -44,7 +44,7 @@ typedef struct IgiMenuWidget {
  * entries, returns the count and stores the window's current focus index in
  * *focus (may be NULL). 0 when no live menu window is up. The pad's D-pad walks
  * these to move the game's own menu cursor between items, exactly as the
- * controls screen walks its binding rows (shim/src/pad_input.c). */
+ * controls screen walks its binding rows (shim/src/platform_common.c). */
 int igi_menu_widgets(IgiMenuWidget *out, int max, int *focus);
 
 /* Press a focusable widget (one of the objects igi_menu_widgets returned) the way

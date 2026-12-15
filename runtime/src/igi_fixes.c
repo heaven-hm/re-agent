@@ -1,7 +1,6 @@
 /* Game-specific behaviour fixes applied through entry hooks (rt_probe) that the
  * recompiler inserts into the functions listed in tools/recomp/gen.py GAME_HOOKS. */
 #include "igi_fixes.h"
-#include "igi_controls.h"
 #include "bench.h"
 #include "runtime.h"
 #include "tick_rate.h"
@@ -34,7 +33,7 @@
 
 /* A menu window keeps its own mouse cursor at window+0x27CC (WINDOW_MOUSE):
  * +0xC x, +0x10 y, in game-screen coordinates (the same space as the widget
- * rects and the controls list, see runtime/src/igi_controls.c). The menu moves
+ * rects and the controls list, see runtime/src/igi_fixes.c). The menu moves
  * it only by the relative DirectInput mouse motion (window update 0x418415 adds
  * the read delta each frame; it ignores any absolute position), and every menu
  * widget is hit-tested against it by the shared 0x4248A0. So the front touch
@@ -55,7 +54,7 @@
  * +0x44; the shared hit-test FUN_004248A0 flags it hovered (+0x4b)/focused
  * (+0x4d) when the window cursor is inside that rect. So moving the window
  * cursor onto a widget's centre focuses it and a click there presses it -- the
- * port drives D-pad menu navigation this way (shim/src/pad_input.c). */
+ * port drives D-pad menu navigation this way (shim/src/platform_common.c). */
 #define WINDOW_WIDGETS 0x3Cu       /* inline array of widget object pointers */
 #define WINDOW_WIDGET_COUNT 0xBCu  /* number of focusable widgets */
 #define WINDOW_FOCUS_INDEX 0xC0u   /* index of the widget in focus */
@@ -84,7 +83,6 @@ int igi_skip_cutscene_2d(void)
 void igi_end_frame(void)
 {
     flushing_state = 0;
-    igi_controls_end_frame();
     if (++ui_frames > 2u)
         ui_state = IGI_UI_NONE;   /* no UI window drawn lately (videos, loading) */
     if (computer_frames <= COMPUTER_SEEN_FRAMES)
@@ -105,7 +103,7 @@ int igi_computer_active(void)
  * game-screen coordinates, when a menu screen is up (the last window rendered is
  * a live menu window, not gameplay, a cutscene or none). 1 on success. Used by
  * the front touch to move the cursor to the touched point by a relative delta
- * (shim/src/platform_vita.c), so a tap lands exactly where the finger is with no
+ * , so a tap lands exactly where the finger is with no
  * drift, whatever the resolution or aspect. */
 int igi_menu_cursor(int32_t *x, int32_t *y)
 {
@@ -121,7 +119,7 @@ int igi_menu_cursor(int32_t *x, int32_t *y)
  * fires when its command field (+0x50) is -7 on the next update (FUN_00421070
  * checks exactly that, and FUN_00418580 sets it when Enter/Space activates the
  * focused widget). The D-pad walks the window's widgets and presses the one it is
- * on this way (shim/src/pad_input.c), which is exact -- it needs no pixel-perfect
+ * on this way (shim/src/platform_common.c), which is exact -- it needs no pixel-perfect
  * cursor on a small button and so cannot land on the wrong one. `widget` must be
  * one of the objects igi_menu_widgets returned for the live window; 0 is ignored. */
 #define WIDGET_COMMAND 0x50u
@@ -143,7 +141,7 @@ void igi_menu_activate_widget(uint32_t widget)
 }
 
 /* The current menu window's focusable widgets and their screen rectangles, for
- * the pad's D-pad navigation (shim/src/pad_input.c). Fills up to `max` rects in
+ * the pad's D-pad navigation (shim/src/platform_common.c). Fills up to `max` rects in
  * document order (the window's own order, top to bottom on every stock screen),
  * returns the number of widgets, and reports the window's current focus index.
  * 0 when no menu window is up. A widget with a zero or negative size is skipped
@@ -182,7 +180,7 @@ int igi_menu_widgets(IgiMenuWidget *out, int max, int *focus)
 /* ---- saving the options ---------------------------------------------------
  * The game writes its settings (pc/config.qvm, via 0x405BD0 "LOCAL:config.qsc")
  * only at a normal exit; the options screens just change them in memory. On the
- * Vita the app is closed with the PS button, so settings were never kept. The
+ *  the app is closed with the PS button, so settings were never kept. The
  * port also saves whenever a menu screen is left: the window leaves state 2
  * (screen active) for 6 (main menu screen closing) or 14 (in-game menu switching
  * screens). At most once every two seconds. */
@@ -397,21 +395,10 @@ void rt_probe(Ctx *c, uint32_t func)
     case 0x0046AC30u:
         computer_frames = 0;   /* the map computer screen is updating */
         break;
-    case 0x004234E0u:
-        igi_controls_probe(c, func, sp);
-        return;   /* every frame of the controls screen */
-    case 0x00423DB0u:
-    case 0x00423EB0u:
-    case 0x004ED5E0u:
-        igi_controls_probe(c, func, sp);
-        break;
     case 0x004A53B3u:
     case 0x004B8810u:
         igi_language_probe(c, func, sp);
         return;   /* frequent: kept out of the probe log */
-    case 0x00402FF0u:
-        vita_menu_probe(c, func, sp);
-        break;   /* once at start-up: register the Vita options script functions */
     default:
         break;
     }
