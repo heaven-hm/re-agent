@@ -23,7 +23,7 @@ uint32_t HumanCamera_RemoveHuman(int32_t human)
   intValue2 = 0;
   uintPtr1 = &globalData_005c1188;
   do {
-    if (*(char *)((int32_t)uintPtr1 + 5) != '\0') {
+    if (*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 5)) != '\0') {
       if (*(int32_t *)*uintPtr1 == 0) {
         Error_Show(string_ERROR_IN_HUMANCAMERA_HUMANLIST_005409a0);
         do {

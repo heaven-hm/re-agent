@@ -71,10 +71,10 @@ uint32_t LightmapInfo_Changed(int32_t info)
     if ((ptrVal7 != (int32_t *)0x0) && (0 < *ptrVal7)) {
       intValue10 = 0;
       do {
-        intValue8 = *(int32_t *)(intValue10 + 0x18 + (int32_t)ptrVal7);
+        intValue8 = *(int32_t *)igi_ptr((uintptr_t)(intValue10 + 0x18 + (intptr_t)ptrVal7));
         if (intValue8 != 0) {
           Lightmaps_Free(intValue8);
-          *(uint32_t *)(intValue10 + 0x18 + (int32_t)ptrVal7) = 0;
+          *(uint32_t *)igi_ptr((uintptr_t)(intValue10 + 0x18 + (intptr_t)ptrVal7)) = 0;
         }
         ptrVal7 = *(int32_t **)(info + 0x88);
         lightmapsUsed = lightmapsUsed + 1;
@@ -111,28 +111,28 @@ uint32_t LightmapInfo_Changed(int32_t info)
           else {
             uintValue6 = 0;
           }
-          uintValue1 = *(uint32_t *)((int32_t)ptrVal7 + intValue10 + 0x30);
+          uintValue1 = *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal7 + intValue10 + 0x30));
           stackInt_c = 1 << ((uint8_t)uintValue1 & 0x1f);
-          intValue8 = Lightmap_BuildLod(*(uint32_t *)((int32_t)ptrVal7 + intValue10 + 0x1c),uintValue1,
+          intValue8 = Lightmap_BuildLod(*(uint32_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal7 + intValue10 + 0x1c)),uintValue1,
                                     (float)stackInt_c * *(float *)(info + 0x8c) * 4096.0,
                                     info + 0x78,stackInt_10,uintValue6,stackInt_18,
                                     *(uint32_t *)(info + 0x94));
           intValue9 = 0;
-          *(int32_t *)((int32_t)ptrVal7 + intValue10 + 0x18) = intValue8;
-          *(uint32_t *)((int32_t)ptrVal7 + intValue10 + 0x38) = 0;
+          *(int32_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal7 + intValue10 + 0x18)) = intValue8;
+          *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal7 + intValue10 + 0x38)) = 0;
           if ((intValue8 != 0) && (0 < *(int32_t *)(intValue8 + 0x2c))) {
             lightmapsUsed = 0;
             do {
               *(int32_t *)(info + 0xac) =
                    *(int32_t *)(info + 0xac) +
                    (int32_t)*(int16_t *)(lightmapsUsed + 0x66 + intValue8) * (int32_t)*(int16_t *)(lightmapsUsed + 100 + intValue8);
-              intValue8 = *(int32_t *)((int32_t)ptrVal7 + intValue10 + 0x18) + lightmapsUsed;
+              intValue8 = *(int32_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal7 + intValue10 + 0x18)) + lightmapsUsed;
               lightmapsUsed = lightmapsUsed + 0x2c;
               intValue9 = intValue9 + 1;
               *(int32_t *)(info + 0xa8) =
                    *(int32_t *)(info + 0xa8) +
                    (int32_t)*(int16_t *)(intValue8 + 0x66) * (int32_t)*(int16_t *)(intValue8 + 100);
-              intValue8 = *(int32_t *)((int32_t)ptrVal7 + intValue10 + 0x18);
+              intValue8 = *(int32_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal7 + intValue10 + 0x18));
             } while (intValue9 < *(int32_t *)(intValue8 + 0x2c));
             lightmapsUsed = stackInt_10;
           }

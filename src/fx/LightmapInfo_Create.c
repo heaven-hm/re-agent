@@ -30,7 +30,7 @@ uint32_t LightmapInfo_Create(int32_t listItem)
     }
   }
   ptrVal3 = (int32_t *)(*(int32_t *)(globalData_00a83a04 + globalData_00a83a08 * 4) * globalData_00a83a10 + globalData_00a83a00);
-  *(int32_t *)(globalData_00a83a14 + (int32_t)ptrVal3) = globalData_00a83a08;
+  *(int32_t *)igi_ptr((uintptr_t)(globalData_00a83a14 + (intptr_t)ptrVal3)) = globalData_00a83a08;
   globalData_00a83a08 = globalData_00a83a08 + 1;
   *(int32_t **)(listItem + 0x74) = ptrVal3;
   *ptrVal3 = listItem;

@@ -175,7 +175,7 @@ uint32_t HumanAI_Update(int32_t param1)
     bonePos = *(uint32_t **)(intValue8 + 0x1610);
     for (uintPtr12 = (uint32_t *)**(uint32_t **)(intValue8 + 0x1610); uintPtr12 != (uint32_t *)0x0;
         uintPtr12 = (uint32_t *)*uintPtr12) {
-      if (*(char *)((int32_t)bonePos + 0x29) != '\0') {
+      if (*(char *)igi_ptr((uintptr_t)((intptr_t)bonePos + 0x29)) != '\0') {
         if ((*(int32_t *)bonePos[2] != 0) && (dead2 = Human_IsDead(*(int32_t *)bonePos[2]), dead2 == '\0')) {
           stackUint_30 = 0x16;
           stackUint_28 = 0;
@@ -192,7 +192,7 @@ uint32_t HumanAI_Update(int32_t param1)
     bonePos = *(uint32_t **)(intValue8 + 0x161c);
     for (uintPtr12 = (uint32_t *)**(uint32_t **)(intValue8 + 0x161c); uintPtr12 != (uint32_t *)0x0;
         uintPtr12 = (uint32_t *)*uintPtr12) {
-      if (((*(char *)((int32_t)bonePos + 0x29) != '\0') && (*(int32_t *)bonePos[2] != 0)) &&
+      if (((*(char *)igi_ptr((uintptr_t)((intptr_t)bonePos + 0x29)) != '\0') && (*(int32_t *)bonePos[2] != 0)) &&
          (dead2 = Human_IsDead(*(int32_t *)bonePos[2]), dead2 != '\0')) {
         stackUint_30 = 0x17;
         stackUint_28 = 0;

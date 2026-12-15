@@ -32,7 +32,7 @@ int32_t Crt_DescriptorRead(uint32_t param1, char * param2, char * param3)
   if (param1 < globalData_00c32540) {
     intValue7 = (param1 & 0x1f) * 8;
     ptrVal1 = &globalData_00c32440 + ((int32_t)param1 >> 5);
-    byteValue4 = *(uint8_t *)((&globalData_00c32440)[(int32_t)param1 >> 5] + intValue7 + 4);
+    byteValue4 = *(uint8_t *)igi_ptr((uintptr_t)((&globalData_00c32440)[(intptr_t)param1 >> 5] + intValue7 + 4));
     if ((byteValue4 & 1) != 0) {
       localVar_c = (char *)0x0;
       if ((param3 == (char *)0x0) || ((byteValue4 & 2) != 0)) {
@@ -40,7 +40,7 @@ int32_t Crt_DescriptorRead(uint32_t param1, char * param2, char * param3)
       }
       charPtr8 = param2;
       if (((byteValue4 & 0x48) != 0) &&
-         (charValue3 = *(char *)((&globalData_00c32440)[(int32_t)param1 >> 5] + intValue7 + 5), charValue3 != '\n')) {
+         (charValue3 = *(char *)igi_ptr((uintptr_t)((&globalData_00c32440)[(intptr_t)param1 >> 5] + intValue7 + 5)), charValue3 != '\n')) {
         param3 = (char *)((int32_t)param3 - 1);
         *param2 = charValue3;
         charPtr8 = param2 + 1;

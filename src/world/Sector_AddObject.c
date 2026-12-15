@@ -44,7 +44,7 @@ uint32_t Sector_AddObject(uint32_t world, int32_t object, uint32_t position)
   ptrVal2[2] = localVar_24;
   ptrVal3 = (int32_t *)(*(int32_t *)(*(int32_t *)(localVar_28 + 0x134) + *(int32_t *)(localVar_28 + 0x138) * 4) *
                    *(int32_t *)(localVar_28 + 0x140) + *(int32_t *)(localVar_28 + 0x130));
-  *(int32_t *)(*(int32_t *)(localVar_28 + 0x144) + (int32_t)ptrVal3) = *(int32_t *)(localVar_28 + 0x138);
+  *(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)(localVar_28 + 0x144) + (intptr_t)ptrVal3)) = *(int32_t *)(localVar_28 + 0x138);
   *(int32_t *)(ptrVal2[1] + 0x138) = *(int32_t *)(ptrVal2[1] + 0x138) + 1;
   *ptrVal2 = (int32_t)ptrVal3;
   *ptrVal3 = object;

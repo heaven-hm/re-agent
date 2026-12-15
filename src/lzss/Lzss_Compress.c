@@ -36,7 +36,7 @@ uint32_t Lzss_Compress(uint32_t unused, int32_t length, uint32_t * source, uint3
   do {
     if (length == 0) break;
     length = length + -1;
-    *(uint8_t *)((int32_t)source + 1 + alloc2) = *stackUintPtr_10;
+    *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)source + 1 + alloc2)) = *stackUintPtr_10;
     stackUintPtr_10 = stackUintPtr_10 + 1;
     source = (uint32_t *)((int32_t)source + 1);
   } while ((int32_t)source < 0x82);

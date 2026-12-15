@@ -56,6 +56,6 @@ uint32_t Unresolved_004ADB32(char * param1, int32_t param2, uint32_t * param3)
     Unresolved_004ADAD7(uintPtr1);
     localVar_8 = localVar_8 + 0xffff;
   }
-  *(uint16_t *)((int32_t)uintPtr1 + 10) = (uint16_t)localVar_8;
+  *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 10)) = (uint16_t)localVar_8;
   return 0;
 }

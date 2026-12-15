@@ -56,7 +56,7 @@ uint32_t GunShot_AddBullet(int32_t text, int32_t * position, int32_t * direction
   ptrVal4[0xd] = (int32_t)(floatValue1 * 4096.0);
   ptrVal4[0xf] = intValue2;
   ptrVal4[0x11] = argValue6;
-  *(uint8_t *)((int32_t)ptrVal4 + 0x41) = 0;
+  *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal4 + 0x41)) = 0;
   ptrVal4[0xb] = type;
   ptrVal4[0xc] = argValue5;
   *(int32_t *)(text + 0x94) = *(int32_t *)(text + 0x94) + 1;

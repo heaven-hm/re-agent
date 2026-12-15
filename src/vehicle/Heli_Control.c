@@ -86,9 +86,9 @@ uint32_t Heli_Control(double handle, int32_t * arg)
     stackFloat_c = *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x180)) * *floatPtr1 +
                *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x74)) * *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x184)) +
                *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x78)) * *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x188));
-    stackFloatPtr_8 = (float *)(uintptr_t)(int64_t)((*(float *)((int32_t)handle + 0x7c) * *(float *)((int32_t)handle + 0x180) +
-                         *(float *)((int32_t)handle + 0x80) * *(float *)((int32_t)handle + 0x184) +
-                         *(float *)((int32_t)handle + 0x84) * *(float *)((int32_t)handle + 0x188)));
+    stackFloatPtr_8 = (float *)(uintptr_t)(int64_t)((*(float *)igi_ptr((uintptr_t)((intptr_t)handle + 0x7c)) * *(float *)igi_ptr((uintptr_t)((intptr_t)handle + 0x180)) +
+                         *(float *)igi_ptr((uintptr_t)((intptr_t)handle + 0x80)) * *(float *)igi_ptr((uintptr_t)((intptr_t)handle + 0x184)) +
+                         *(float *)igi_ptr((uintptr_t)((intptr_t)handle + 0x84)) * *(float *)igi_ptr((uintptr_t)((intptr_t)handle + 0x188))));
     stackFloat_4 = *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x88)) * *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x180)) +
                *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x8c)) * *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x184)) +
                *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x90)) * *(float *)(uintptr_t)(int64_t)(((int32_t)handle + 0x188));
@@ -99,7 +99,7 @@ uint32_t Heli_Control(double handle, int32_t * arg)
     if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)handle + 0xe8)) != 0) {
       stackFloat_c = (float)((int32_t)handle + 0x20);
       stackFloat_4 = handle;
-      uintPtr8 = *(uint32_t **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)handle + 0xe8) + 8));
+      uintPtr8 = *(uint32_t **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)handle + 0xe8)) + 8));
       stackFloatPtr_8 = floatPtr1;
       if ((*uintPtr8 != 0) && (uintPtr8 != (uint32_t *)0x0)) {
         do {

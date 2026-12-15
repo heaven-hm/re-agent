@@ -87,9 +87,9 @@ int32_t Sprite_Load(int32_t text, uint32_t name)
         uintPtr9 = (uint32_t *)(find2 + 0xc);
         do {
           Sprite_SetFrame(text,find,(int32_t)*(int16_t *)(uintPtr9 + 2),
-                          (int32_t)*(int16_t *)((int32_t)uintPtr9 + 10),(int32_t)*(int16_t *)(uintPtr9 + 3),
-                          (int32_t)*(int16_t *)((int32_t)uintPtr9 + 0x16),(int32_t)*(int16_t *)(uintPtr9 + 6),
-                          (int32_t)*(int16_t *)((int32_t)uintPtr9 + 0xe),uintPtr9[-3],uintPtr9[-2],uintPtr9[-1],
+                          (int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr9 + 10)),(int32_t)*(int16_t *)(uintPtr9 + 3),
+                          (int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr9 + 0x16)),(int32_t)*(int16_t *)(uintPtr9 + 6),
+                          (int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr9 + 0xe)),uintPtr9[-3],uintPtr9[-2],uintPtr9[-1],
                           *uintPtr9,uintPtr9[1]);
           find = find + 1;
           uintPtr9 = uintPtr9 + 10;

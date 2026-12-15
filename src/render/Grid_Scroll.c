@@ -28,7 +28,7 @@ uint32_t Grid_Scroll(uint32_t * group, int32_t num)
   uint32_t localVar_4;
 
   intValue2 = (int32_t)group;
-  uintValue5 = (uint32_t)*(int16_t *)((int32_t)group + 4);
+  uintValue5 = (uint32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)group + 4));
   uintPtr7 = (uint32_t *)((int32_t)group + 0x10);
   if (0 < num) {
     shortPtr1 = (int16_t *)((int32_t)group + 6);
@@ -44,7 +44,7 @@ uint32_t Grid_Scroll(uint32_t * group, int32_t num)
           uintPtr3 = uintPtr7;
           localVar_4 = uintValue5;
           do {
-            *(uint8_t *)uintPtr3 = *(uint8_t *)(((int32_t)group - (int32_t)uintPtr7) + (int32_t)uintPtr3);
+            *(uint8_t *)uintPtr3 = *(uint8_t *)igi_ptr((uintptr_t)(((intptr_t)group - (intptr_t)uintPtr7) + (intptr_t)uintPtr3));
             uintPtr3 = (uint32_t *)((int32_t)uintPtr3 + 1);
             localVar_4 = localVar_4 - 1;
           } while (localVar_4 != 0);

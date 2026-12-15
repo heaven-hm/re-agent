@@ -36,7 +36,7 @@ uint32_t Grid_Draw(int32_t * group, double coordX, double coordY, uint32_t resul
   if (*group == 0) {
     localVar_18 = 0;
     coordY = 0.0;
-    if (0 < *(int16_t *)((int32_t)group + 6)) {
+    if (0 < *(int16_t *)igi_ptr((uintptr_t)((intptr_t)group + 6))) {
       do {
         if ((flags & 0x80) == 0) {
           if ((flags & 0x100) == 0) {
@@ -64,7 +64,7 @@ uint32_t Grid_Draw(int32_t * group, double coordX, double coordY, uint32_t resul
         }
         localVar_20 = (float)intValue6 + localVar_20;
         localVar_18 = localVar_18 + 1;
-      } while (localVar_18 < *(int16_t *)((int32_t)ptrVal4 + 6));
+      } while (localVar_18 < *(int16_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal4 + 6)));
       return 0;
     }
   }
@@ -72,7 +72,7 @@ uint32_t Grid_Draw(int32_t * group, double coordX, double coordY, uint32_t resul
     intValue5 = Sprite_Advance(intValue2);
     localVar_18 = 0;
     coordY = 0.0;
-    if (0 < *(int16_t *)((int32_t)group + 6)) {
+    if (0 < *(int16_t *)igi_ptr((uintptr_t)((intptr_t)group + 6))) {
       do {
         if ((flags & 0x80) == 0) {
           if ((flags & 0x100) == 0) {
@@ -103,7 +103,7 @@ uint32_t Grid_Draw(int32_t * group, double coordX, double coordY, uint32_t resul
         }
         localVar_20 = (float)intValue6 + localVar_20;
         localVar_18 = localVar_18 + 1;
-      } while (localVar_18 < *(int16_t *)((int32_t)ptrVal4 + 6));
+      } while (localVar_18 < *(int16_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal4 + 6)));
     }
   }
   return 0;

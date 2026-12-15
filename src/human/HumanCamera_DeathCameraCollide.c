@@ -128,15 +128,15 @@ uint32_t HumanCamera_DeathCameraCollide(int32_t count, double dpitch, double dya
   intValue9 = 0;
   do {
     intValue7 = intValue9 + 0x18;
-    floatValue4 = localVar_458 * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x70) +
-            localVar_45c * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x78) +
-            localVar_454 * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x68);
-    floatValue5 = localVar_44c * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x70) +
-            localVar_450 * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x78) +
-            localVar_448 * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x68);
-    floatValue6 = localVar_440 * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x70) +
-            localVar_444 * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x78) +
-            localVar_43c * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x68);
+    floatValue4 = localVar_458 * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x70)) +
+            localVar_45c * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x78)) +
+            localVar_454 * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x68));
+    floatValue5 = localVar_44c * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x70)) +
+            localVar_450 * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x78)) +
+            localVar_448 * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x68));
+    floatValue6 = localVar_440 * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x70)) +
+            localVar_444 * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x78)) +
+            localVar_43c * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x68));
     localVar_418 = (double)(*(float *)(count + 0xb4) * floatValue4 +
                         *(float *)(count + 0xbc) * floatValue6 + *(float *)(count + 0xb8) * floatValue5);
     localVar_410 = (double)(*(float *)(count + 0xc0) * floatValue4 +
@@ -156,15 +156,15 @@ uint32_t HumanCamera_DeathCameraCollide(int32_t count, double dpitch, double dya
   intValue9 = 0;
   do {
     intValue7 = intValue9 + 0x18;
-    floatValue4 = localVar_45c * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x78) +
-            localVar_454 * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x68) +
-            localVar_458 * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x70);
-    floatValue5 = localVar_450 * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x78) +
-            localVar_448 * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x68) +
-            localVar_44c * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x70);
-    floatValue6 = localVar_444 * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x78) +
-            localVar_43c * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x68) +
-            localVar_440 * (float)*(double *)((int32_t)localVar_388 + intValue9 + -0x70);
+    floatValue4 = localVar_45c * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x78)) +
+            localVar_454 * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x68)) +
+            localVar_458 * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x70));
+    floatValue5 = localVar_450 * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x78)) +
+            localVar_448 * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x68)) +
+            localVar_44c * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x70));
+    floatValue6 = localVar_444 * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x78)) +
+            localVar_43c * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x68)) +
+            localVar_440 * (float)*(double *)igi_ptr((uintptr_t)((intptr_t)localVar_388 + intValue9 + -0x70));
     localVar_418 = (double)(*(float *)(count + 0xb4) * floatValue4 +
                         *(float *)(count + 0xbc) * floatValue6 + *(float *)(count + 0xb8) * floatValue5);
     localVar_410 = (double)(*(float *)(count + 0xc0) * floatValue4 +

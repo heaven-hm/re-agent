@@ -20,7 +20,7 @@ uint32_t Light_Add(uint32_t * direction, uint32_t * color, uint32_t * unk18, uin
   uint32_t * uintPtr1;
 
   uintPtr1 = (uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00b041e4 + globalData_00b041e8 * 4) * globalData_00b041f0 + globalData_00b041e0));
-  *(int32_t *)(globalData_00b041f4 + (int32_t)uintPtr1) = globalData_00b041e8;
+  *(int32_t *)igi_ptr((uintptr_t)(globalData_00b041f4 + (intptr_t)uintPtr1)) = globalData_00b041e8;
   globalData_00b041e8 = globalData_00b041e8 + 1;
   *uintPtr1 = *direction;
   uintPtr1[1] = direction[1];
@@ -32,6 +32,6 @@ uint32_t Light_Add(uint32_t * direction, uint32_t * color, uint32_t * unk18, uin
   uintPtr1[7] = unk18[1];
   uintPtr1[8] = unk18[2];
   *(uint8_t *)(uintPtr1 + 9) = unk24;
-  *(uint8_t *)((int32_t)uintPtr1 + 0x25) = enabled;
+  *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 0x25)) = enabled;
   return 0;
 }

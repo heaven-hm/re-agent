@@ -30,13 +30,13 @@ uint32_t * AIDetection_FindSeen(int32_t detection, int32_t task)
         if (uintPtr2 == (uint32_t *)0x0) {
           return (uint32_t *)0x0;
         }
-        if ((*(char *)((int32_t)uintPtr1 + 0x2a) != '\0') && (*(int32_t *)uintPtr1[2] == task)) break;
+        if ((*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 0x2a)) != '\0') && (*(int32_t *)uintPtr1[2] == task)) break;
         uintPtr1 = uintPtr2;
         uintPtr2 = (uint32_t *)*uintPtr2;
       }
       return uintPtr1;
     }
-    if ((*(char *)((int32_t)uintPtr1 + 0x2a) != '\0') && (*(int32_t *)uintPtr1[2] == task)) break;
+    if ((*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 0x2a)) != '\0') && (*(int32_t *)uintPtr1[2] == task)) break;
     uintPtr1 = uintPtr2;
     uintPtr2 = (uint32_t *)*uintPtr2;
   }

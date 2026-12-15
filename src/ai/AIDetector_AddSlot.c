@@ -30,8 +30,8 @@ uint32_t * AIDetector_AddSlot(int32_t data, uint32_t list, uint32_t task, int32_
   uintPtr2[6] = frames;
   uintPtr2[9] = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((uintPtr2 + 10)))) = 0;
-  *(uint8_t *)((int32_t)uintPtr2 + 0x29) = 0;
-  *(uint8_t *)((int32_t)uintPtr2 + 0x2a) = 1;
+  *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 0x29)) = 0;
+  *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 0x2a)) = 1;
   uintPtr2[1] = 0;
   *uintPtr2 = 0;
   List_AddTail(list,uintPtr2);

@@ -37,7 +37,7 @@ uint32_t Gun_ReloadHandler(int32_t group, int32_t * matrix)
   }
   else if ((*(int32_t *)(group + 0x1ac) == 1) && (player = HumanPlayer_AnimDone(intValue1), player != '\0'))
   {
-    Weapon_UseAmmo(group,*(uint8_t *)((int32_t)matrix + 0x21));
+    Weapon_UseAmmo(group,*(uint8_t *)igi_ptr((uintptr_t)((intptr_t)matrix + 0x21)));
     *(uint8_t *)(matrix + 8) = 1;
     *(uint32_t *)(group + 0x1ac) = 0;
   }

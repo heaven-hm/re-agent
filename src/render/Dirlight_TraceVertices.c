@@ -118,7 +118,7 @@ uint32_t Dirlight_TraceVertices(int32_t delta, int32_t * arg)
     uintPtr8 = alloc4;
     do {
       entryOffset = entryOffset + 1;
-      intValue2 = *(int32_t *)(stackInt_140 + 0x20 + (int32_t)ptrVal10);
+      intValue2 = *(int32_t *)igi_ptr((uintptr_t)(stackInt_140 + 0x20 + (intptr_t)ptrVal10));
       *uintPtr8 = *(uint32_t *)(intValue2 + 0xa4);
       *(uint32_t *)(intValue2 + 0xa4) = 0xffffffff;
       ptrVal10 = *(int32_t **)(index + 0x88);
@@ -356,8 +356,8 @@ label_00525e5d:
       stackFloatPtr_134 = (float *)stackUint_144;
       floatPtr15 = stackFloatPtr_124;
       do {
-        floatPtr19 = *(float **)(uintptr_t)(int64_t)((arg[3] + *(int32_t *)((int32_t)stackFloatPtr_130 + (int32_t)floatPtr15) * 4));
-        floatPtr3 = *(float **)(uintptr_t)(int64_t)((arg[5] + *(int32_t *)((int32_t)stackFloatPtr_130 + (int32_t)floatPtr15) * 4));
+        floatPtr19 = *(float **)(uintptr_t)(int64_t)((arg[3] + *(int32_t *)igi_ptr((uintptr_t)((intptr_t)stackFloatPtr_130 + (intptr_t)floatPtr15)) * 4));
+        floatPtr3 = *(float **)(uintptr_t)(int64_t)((arg[5] + *(int32_t *)igi_ptr((uintptr_t)((intptr_t)stackFloatPtr_130 + (intptr_t)floatPtr15)) * 4));
         if (0.0 < *floatPtr19) {
           floatPtr4 = *(float **)(*(int32_t *)(stackInt_114 + 0x88) + 0x24);
           floatValue17 = *(float *)(*(int32_t *)(arg[6] + 0x88) + 8);

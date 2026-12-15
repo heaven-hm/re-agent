@@ -22,7 +22,7 @@ uint32_t Unresolved_004ABD42(uint32_t param1, HANDLE param2)
 
   if (param1 < globalData_00c32540) {
     intValue1 = (param1 & 0x1f) * 8;
-    if (*(int32_t *)((&globalData_00c32440)[(int32_t)param1 >> 5] + intValue1) == -1) {
+    if (*(int32_t *)igi_ptr((uintptr_t)((&globalData_00c32440)[(intptr_t)param1 >> 5] + intValue1)) == -1) {
       if (globalData_00543e80 == 1) {
         if (param1 == 0) {
           nStdHandle = 0xfffffff6;

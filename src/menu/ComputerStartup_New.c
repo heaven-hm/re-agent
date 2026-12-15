@@ -43,7 +43,7 @@ int32_t ComputerStartup_New(int32_t parent, int32_t count, int32_t frames, uint3
     frames = frames - (int32_t)names;
     parent = count;
     do {
-      uintPtr4[-6] = *(uint32_t *)(frames + (int32_t)names);
+      uintPtr4[-6] = *(uint32_t *)igi_ptr((uintptr_t)(frames + (intptr_t)names));
       uintValue3 = Resource_Load(*names,0);
       *uintPtr4 = uintValue3;
       uintPtr4[6] = 0;

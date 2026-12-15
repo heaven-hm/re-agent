@@ -17,6 +17,8 @@
 
 uint8_t CellMask_Test(int32_t matrix, uint32_t coordX, int32_t coordY)
 {
-  return *(uint8_t *)(((int32_t)((coordY << ((uint8_t)*((uint32_t *)igi_ptr((uintptr_t)((matrix + 4)))) & 0x1f)) +
-                         (coordX & 0xfffffff8)) >> 3) + 0xc + matrix) >> ((uint8_t)coordX & 7) & 1;
+  uint32_t shift = *((uint32_t *)igi_ptr((uintptr_t)(uint32_t)(matrix + 4))) & 0x1f;
+  uint32_t byteOffset = (uint32_t)(((coordY << shift) + (coordX & 0xfffffff8)) >> 3);
+  uint8_t byteValue = *((uint8_t *)igi_ptr((uintptr_t)(uint32_t)(byteOffset + 0xc + (uint32_t)matrix)));
+  return (byteValue >> (coordX & 7)) & 1;
 }

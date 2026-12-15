@@ -22,7 +22,7 @@ uint32_t HumanCamera_SetHuman(int32_t count, int32_t human)
 
   intValue2 = 0;
   uintPtr1 = &globalData_005c1188;
-  while ((*(char *)((int32_t)uintPtr1 + 5) == '\0' || (*(int32_t *)*uintPtr1 != human))) {
+  while ((*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 5)) == '\0' || (*(int32_t *)*uintPtr1 != human))) {
     uintPtr1 = uintPtr1 + 2;
     intValue2 = intValue2 + 1;
     if (0x5c1587 < (int32_t)uintPtr1) {

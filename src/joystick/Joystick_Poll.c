@@ -71,7 +71,7 @@ uint32_t Joystick_Poll(void)
       *uintPtr2 = 0;
       uintValue4 = *uintPtr2;
       do {
-        uintValue4 = uintValue4 | (uint32_t)((*(uint8_t *)((int32_t)ptrVal8 + intValue1 + 0x30) & 0x80) == 0x80) <<
+        uintValue4 = uintValue4 | (uint32_t)((*(uint8_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal8 + intValue1 + 0x30)) & 0x80) == 0x80) <<
                         ((char)intValue1 + 4U & 0x1f);
         intValue1 = intValue1 + 1;
       } while (intValue1 < 0x20);
@@ -96,9 +96,9 @@ label_00509de3:
         *uintPtr2 = uintValue4;
       }
 label_00509dfa:
-      if (*(char *)((int32_t)uintPtr2 + -0x1b) != '\0') {
+      if (*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + -0x1b)) != '\0') {
         if (*uintPtr2 == 0) {
-          *(uint8_t *)((int32_t)uintPtr2 + -0x1b) = 0;
+          *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + -0x1b)) = 0;
         }
         *uintPtr2 = 0;
       }

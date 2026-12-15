@@ -94,7 +94,7 @@ uint32_t Plane_Control(double param, int32_t * arg)
     Plane_ResetControls(param);
     if (((*(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x180)) == 0.0) && (*(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x184)) == 0.0)) &&
        (*(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x188)) == 0.0)) {
-      floatValue7 = **(float **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)param + 0x1b4) + 0x2d4)) *
+      floatValue7 = **(float **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)param + 0x1b4)) + 0x2d4)) *
               *(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x720)) * 30.34074;
       floatValue3 = floatValue7 * *(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x74));
       floatValue2 = floatValue7 * *(float *)(uintptr_t)(int64_t)(((int32_t)param + 0x80));
@@ -114,7 +114,7 @@ uint32_t Plane_Control(double param, int32_t * arg)
     if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0xe8)) != 0) {
       stackUint_c = ((uint64_t)(((uint64_t)((uint32_t *)(uintptr_t)(int64_t)(((int32_t)param + 0x70))) << 32) | ((uint64_t)((int32_t)param + 0x20) & 0xFFFFFFFFULL)));
       stackFloat_4 = param;
-      uintPtr9 = *(uint32_t **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)param + 0xe8) + 8));
+      uintPtr9 = *(uint32_t **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)param + 0xe8)) + 8));
       if ((*uintPtr9 != 0) && (uintPtr9 != (uint32_t *)0x0)) {
         do {
           ptrVal1 = (int32_t *)*uintPtr9;

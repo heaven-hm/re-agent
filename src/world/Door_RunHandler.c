@@ -194,7 +194,7 @@ uint32_t Door_RunHandler(double data)
     *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)data + 0x199)) = 0;
   }
   if (stackInt_ac != 0) {
-    shortValue3 = *(int16_t *)(uintptr_t)(int64_t)((*(int32_t *)(*(int32_t *)(**(int32_t **)((int32_t)data + 0x6c) + 0xc) + 0xc) + 0x7c));
+    shortValue3 = *(int16_t *)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)(**(int32_t **)((intptr_t)data + 0x6c) + 0xc) + 0xc)) + 0x7c));
     Door_UpdateLocal(data);
     if (shortValue3 != 0) {
       Model_GetLocalPoint(&stackFloat_c4,data,1);
@@ -245,7 +245,7 @@ uint32_t Door_RunHandler(double data)
       stackFloat_b8 = (float)((int32_t)data + 0x20);
       stackFloat_b0 = data;
       stackFloat_b4 = (float)((int32_t)data + 0x70);
-      uintPtr9 = *(uint32_t **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)data + 0xe8) + 8));
+      uintPtr9 = *(uint32_t **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)data + 0xe8)) + 8));
       if ((*uintPtr9 != 0) && (uintPtr9 != (uint32_t *)0x0)) {
         do {
           ptrVal4 = (int32_t *)*uintPtr9;

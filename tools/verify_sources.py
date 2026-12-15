@@ -40,6 +40,8 @@ TYPE_NAMES = {
 # prints, and the compiler builtins. They have no function in this tree, and a
 # new name appearing here is a failure until it is classified.
 EXTERNAL_CALLS = {
+    # Runtime guest-memory allocator (runtime/src/memory.c).
+    "scratch_alloc",
     # x87 pseudo-intrinsics and floating-point flags printed by Ghidra.
     "ABS", "CARRY4", "NAN", "ROUND", "SQRT", "f2xm1", "fcos", "fpatan",
     "fptan", "fscale", "fsin", "log2",

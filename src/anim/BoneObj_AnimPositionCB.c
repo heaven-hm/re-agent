@@ -35,7 +35,7 @@ uint32_t BoneObj_AnimPositionCB(uint32_t * position, uint32_t * delta, double in
   float localVar_44;
 
   floatValue11 = inst;
-  ptrVal1 = *(int32_t **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)inst + 0xc) + 8));
+  ptrVal1 = *(int32_t **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)inst + 0xc)) + 8));
   intValue2 = *ptrVal1;
   uintPtr3 = (uint32_t *)ptrVal1[1];
   if (intValue2 == 1) {

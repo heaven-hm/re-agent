@@ -41,13 +41,13 @@ uint32_t DynCube_UpdateStart(int32_t * task, int32_t tree)
   int32_t localVar_8;
 
   intValue2 = (int32_t)task;
-  if (*(int32_t *)((int32_t)task + 0xe8 + tree * 4) == 0) {
+  if (*(int32_t *)igi_ptr((uintptr_t)((intptr_t)task + 0xe8 + tree * 4)) == 0) {
     ptrVal10 = *(int32_t **)((int32_t)task + 0x10 + tree * 4);
-    localVar_30 = (double)-*(int32_t *)((int32_t)task + 0xde0);
-    localVar_28 = (double)-*(int32_t *)((int32_t)task + 0xde4);
+    localVar_30 = (double)-*(int32_t *)igi_ptr((uintptr_t)((intptr_t)task + 0xde0));
+    localVar_28 = (double)-*(int32_t *)igi_ptr((uintptr_t)((intptr_t)task + 0xde4));
     localVar_18 = (uint32_t)*(uint8_t *)(ptrVal10 + 0xc);
     ptrVal5 = localVar_70;
-    localVar_20 = (double)-*(int32_t *)((int32_t)task + 0xde8);
+    localVar_20 = (double)-*(int32_t *)igi_ptr((uintptr_t)((intptr_t)task + 0xde8));
     ptrVal6 = ptrVal10;
     ptrVal9 = localVar_70;
     for (intValue4 = 0x10; intValue4 != 0; intValue4 = intValue4 + -1) {

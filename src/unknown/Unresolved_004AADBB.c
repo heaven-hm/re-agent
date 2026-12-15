@@ -40,14 +40,14 @@ uint32_t Unresolved_004AADBB(uint32_t * param1, int32_t param2)
   uintValue13 = *uintPtr12;
   localVar_8 = uintValue13 - 1;
   if ((localVar_8 & 1) == 0) {
-    uintValue6 = *(uint32_t *)(localVar_8 + (int32_t)uintPtr12);
+    uintValue6 = *(uint32_t *)igi_ptr((uintptr_t)(localVar_8 + (intptr_t)uintPtr12));
     uintValue7 = *(uint32_t *)(param2 + -8);
     if ((uintValue6 & 1) == 0) {
       uintValue9 = ((int32_t)uintValue6 >> 4) - 1;
       if (0x3f < uintValue9) {
         uintValue9 = 0x3f;
       }
-      if (*(int32_t *)((int32_t)uintPtr12 + uintValue13 + 3) == *(int32_t *)((int32_t)uintPtr12 + uintValue13 + 7)) {
+      if (*(int32_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr12 + uintValue13 + 3)) == *(int32_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr12 + uintValue13 + 7))) {
         if (uintValue9 < 0x20) {
           charPtr1 = (char *)(uintValue9 + 4 + uintValue5);
           uintValue9 = ~(0x80000000U >> ((uint8_t)uintValue9 & 0x1f));
@@ -70,10 +70,10 @@ uint32_t Unresolved_004AADBB(uint32_t * param1, int32_t param2)
         }
       }
       localVar_8 = localVar_8 + uintValue6;
-      *(uint32_t *)(*(int32_t *)((int32_t)uintPtr12 + uintValue13 + 7) + 4) =
-           *(uint32_t *)((int32_t)uintPtr12 + uintValue13 + 3);
-      *(uint32_t *)(*(int32_t *)((int32_t)uintPtr12 + uintValue13 + 3) + 8) =
-           *(uint32_t *)((int32_t)uintPtr12 + uintValue13 + 7);
+      *(uint32_t *)igi_ptr((uintptr_t)(*(int32_t *)((intptr_t)uintPtr12 + uintValue13 + 7) + 4)) =
+           *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr12 + uintValue13 + 3));
+      *(uint32_t *)igi_ptr((uintptr_t)(*(int32_t *)((intptr_t)uintPtr12 + uintValue13 + 3) + 8)) =
+           *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr12 + uintValue13 + 7));
     }
     uintPtr10 = (uint32_t *)(((int32_t)localVar_8 >> 4) + -1);
     if ((uint32_t *)0x3f < uintPtr10) {
@@ -126,8 +126,8 @@ uint32_t Unresolved_004AADBB(uint32_t * param1, int32_t param2)
       (ptrVal3 + (int32_t)uintPtr10 * 2)[1] = (int32_t)uintPtr12;
       *(uint32_t **)(uintPtr12[1] + 8) = uintPtr12;
       if (uintPtr12[1] == uintPtr12[2]) {
-        charValue4 = *(char *)((int32_t)uintPtr10 + uintValue5 + 4);
-        *(char *)((int32_t)uintPtr10 + uintValue5 + 4) = charValue4 + '\x01';
+        charValue4 = *(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr10 + uintValue5 + 4));
+        *(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr10 + uintValue5 + 4)) = charValue4 + '\x01';
         byteValue8 = (uint8_t)uintPtr10;
         if (uintPtr10 < (uint32_t *)0x20) {
           if (charValue4 == '\0') {
@@ -146,7 +146,7 @@ uint32_t Unresolved_004AADBB(uint32_t * param1, int32_t param2)
       }
     }
     *uintPtr12 = localVar_8;
-    *(uint32_t *)((localVar_8 - 4) + (int32_t)uintPtr12) = localVar_8;
+    *(uint32_t *)igi_ptr((uintptr_t)((localVar_8 - 4) + (intptr_t)uintPtr12)) = localVar_8;
     *ptrVal3 = *ptrVal3 + -1;
     if (*ptrVal3 == 0) {
       if (globalData_00c321f0 != (uint32_t *)0x0) {

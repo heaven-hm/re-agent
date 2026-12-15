@@ -30,7 +30,7 @@ uint32_t BoneObj_DeleteBlendSource(uint32_t * text)
   *text = 0;
   text[1] = 0;
   text[2] = 0;
-  intValue1 = *(int32_t *)(globalData_00a54604 + (int32_t)text);
+  intValue1 = *(int32_t *)igi_ptr((uintptr_t)(globalData_00a54604 + (intptr_t)text));
   globalData_00a545f8 = globalData_00a545f8 + -1;
   if (intValue1 != globalData_00a545f8) {
     intValue4 = *(int32_t *)(globalData_00a545f4 + globalData_00a545f8 * 4) * globalData_00a54600 + globalData_00a545f0;

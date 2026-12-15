@@ -50,14 +50,14 @@ uint32_t StatusMessageScreen_AddMessage(uint32_t * text, int32_t matrix)
   } while (intValue15 < 0x18);
   if (intValue15 != 0x18) {
     entryOffset = intValue15 * 0x102c;
-    *(uint8_t *)((int32_t)text + 0x40 + entryOffset) = 1;
+    *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)text + 0x40 + entryOffset)) = 1;
     font = TaskRef_Add(matrix);
-    *(uint32_t *)((int32_t)text + 0x20 + entryOffset) = font;
-    *(uint32_t *)((int32_t)text + 0x24 + entryOffset) = 0;
-    *(uint32_t *)((int32_t)text + 0x28 + entryOffset) = 0;
-    *(uint32_t *)((int32_t)text + 0x44 + entryOffset) = 0;
-    *(uint32_t *)((int32_t)text + 0x48 + entryOffset) = 0;
-    *(uint32_t *)((int32_t)text + 0x3c + entryOffset) = 0;
+    *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)text + 0x20 + entryOffset)) = font;
+    *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)text + 0x24 + entryOffset)) = 0;
+    *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)text + 0x28 + entryOffset)) = 0;
+    *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)text + 0x44 + entryOffset)) = 0;
+    *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)text + 0x48 + entryOffset)) = 0;
+    *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)text + 0x3c + entryOffset)) = 0;
     if (*(char *)(matrix + 0xb4) != '\0') {
       text = (uint32_t *)StatusScreen_GetPortraitNames();
       get = StatusScreen_Get();

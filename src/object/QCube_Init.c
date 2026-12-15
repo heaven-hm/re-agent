@@ -109,7 +109,7 @@ uint32_t QCube_Init(void)
         byteValue1 = -byteValue6;
         byteValue6 = ~byteValue6;
       }
-      *(uint8_t *)((int32_t)uintPtr11 + intValue8) = (byteValue1 + charValue2 & 3) + (byteValue6 & 4);
+      *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr11 + intValue8)) = (byteValue1 + charValue2 & 3) + (byteValue6 & 4);
       intValue8 = intValue8 + 1;
     } while (intValue8 < 8);
     uintPtr11 = uintPtr11 + 2;

@@ -157,7 +157,7 @@ uint32_t Movie_InitVideo(int32_t matrix)
       fullscreen = *(int32_t *)(matrix + 0x134) * unaffEBP;
       alloc[2] = fullscreen;
       modes = (uint32_t)unaffBX * fullscreen * alloc[1];
-      *(uint16_t *)((int32_t)alloc + 0xe) = unaffBX;
+      *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)alloc + 0xe)) = unaffBX;
       alloc[5] = (int32_t)(modes + (modes >> 0x1f & 7U)) >> 3;
       alloc[2] = -fullscreen;
       if ((unaffBX == 0x10) || (unaffBX == 0x20)) {

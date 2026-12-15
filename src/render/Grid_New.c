@@ -39,7 +39,7 @@ uint32_t * Grid_New(int32_t cols, int32_t rows, uint32_t text)
   fixed = Sprite_IsFixed(text);
   *alloc = (uint32_t)(fixed == 0);
   *(uint16_t *)(alloc + 1) = (uint16_t)cols;
-  *(int16_t *)((int32_t)alloc + 6) = (int16_t)rows;
+  *(int16_t *)igi_ptr((uintptr_t)((intptr_t)alloc + 6)) = (int16_t)rows;
   alloc[2] = text;
   alloc2 = Mem_Alloc(rows * 2,4);
   alloc[3] = alloc2;

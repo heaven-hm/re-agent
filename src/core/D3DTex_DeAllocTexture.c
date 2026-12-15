@@ -41,7 +41,7 @@ uint32_t D3DTex_DeAllocTexture(void)
       ptrVal3 = (int32_t *)(*ptrVal5 * globalData_00a7c138 + globalData_00a7c128);
       if (*ptrVal3 == unaffEBX) {
         globalData_00a7c130 = globalData_00a7c130 + -1;
-        intValue6 = *(int32_t *)(globalData_00a7c13c + (int32_t)ptrVal3);
+        intValue6 = *(int32_t *)igi_ptr((uintptr_t)(globalData_00a7c13c + (intptr_t)ptrVal3));
         if (intValue6 != globalData_00a7c130) {
           intValue1 = globalData_00a7c12c[intValue6];
           intValue4 = globalData_00a7c12c[globalData_00a7c130] * globalData_00a7c138 + globalData_00a7c128;

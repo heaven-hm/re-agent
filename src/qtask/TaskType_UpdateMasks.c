@@ -24,7 +24,7 @@ uint32_t TaskType_UpdateMasks(void)
   intValue3 = 0;
   uintPtr2 = &globalData_00af5f08;
   do {
-    if (*(char *)((int32_t)uintPtr2 + -3) != '\0') {
+    if (*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + -3)) != '\0') {
       mask = TaskType_GetMask(intValue3);
       *uintPtr2 = mask;
     }

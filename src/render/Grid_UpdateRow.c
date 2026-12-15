@@ -40,7 +40,7 @@ uint32_t Grid_UpdateRow(int32_t * group, int32_t row)
     if (0 < intValue9) {
       do {
         shortValue6 = shortValue7;
-        if (*(char *)((int32_t)group + intValue5 + intValue1) != '\0') {
+        if (*(char *)igi_ptr((uintptr_t)((intptr_t)group + intValue5 + intValue1)) != '\0') {
           shortValue6 = shortValue8 + shortValue4;
         }
         shortValue8 = shortValue8 + shortValue4;
@@ -57,7 +57,7 @@ uint32_t Grid_UpdateRow(int32_t * group, int32_t row)
     shortValue7 = 0;
     if (0 < intValue9) {
       do {
-        byteValue2 = *(uint8_t *)((int32_t)group + intValue5 + intValue1);
+        byteValue2 = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)group + intValue5 + intValue1));
         if (byteValue2 == 0) {
           shortValue8 = shortValue8 + shortValue4;
           shortValue6 = shortValue7;

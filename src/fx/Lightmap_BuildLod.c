@@ -209,14 +209,14 @@ uint32_t * Lightmap_BuildLod(int32_t param1, int32_t param2, uint32_t param3, ui
         shortValue2 = *shortPtr27;
         *(int16_t *)(uintPtr18 + 10) = shortValue2;
         shortValue3 = shortPtr27[1];
-        *(int16_t *)((int32_t)uintPtr18 + 0x2a) = shortValue3;
+        *(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr18 + 0x2a)) = shortValue3;
         localVar_464 = ptrVal16;
         localVar_404 = uintPtr18;
         dir = Mem_Alloc((int32_t)shortValue3 * (int32_t)shortValue2 * 4,4);
         alloc2 = 0;
         uintPtr18[9] = dir;
         localVar_4f0 = 0;
-        if (0 < *(int16_t *)((int32_t)uintPtr18 + 0x2a)) {
+        if (0 < *(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr18 + 0x2a))) {
           do {
             intValue24 = 0;
             if (0 < *(int16_t *)(uintPtr18 + 10)) {
@@ -227,32 +227,32 @@ uint32_t * Lightmap_BuildLod(int32_t param1, int32_t param2, uint32_t param3, ui
               } while (intValue24 < *(int16_t *)(uintPtr18 + 10));
             }
             localVar_4f0 = localVar_4f0 + 1;
-          } while (localVar_4f0 < *(int16_t *)((int32_t)uintPtr18 + 0x2a));
+          } while (localVar_4f0 < *(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr18 + 0x2a)));
         }
         LightmapTex_Alloc(uintPtr18);
         if (ptrVal16 != (int32_t *)0x0) {
-          alloc2 = Mem_Alloc((int32_t)*(int16_t *)((int32_t)uintPtr18 + 0x2a) * (int32_t)*(int16_t *)(uintPtr18 + 10) *
+          alloc2 = Mem_Alloc((int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr18 + 0x2a)) * (int32_t)*(int16_t *)(uintPtr18 + 10) *
                              0xc,4);
           ptrVal16[2] = alloc2;
-          alloc2 = Mem_Alloc((int32_t)*(int16_t *)((int32_t)uintPtr18 + 0x2a) * (int32_t)*(int16_t *)(uintPtr18 + 10) *
+          alloc2 = Mem_Alloc((int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr18 + 0x2a)) * (int32_t)*(int16_t *)(uintPtr18 + 10) *
                              0xc,4);
           ptrVal16[3] = alloc2;
-          alloc2 = Mem_Alloc((int32_t)*(int16_t *)((int32_t)uintPtr18 + 0x2a) * (int32_t)*(int16_t *)(uintPtr18 + 10) *
+          alloc2 = Mem_Alloc((int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr18 + 0x2a)) * (int32_t)*(int16_t *)(uintPtr18 + 10) *
                              4,4);
           ptrVal16[4] = alloc2;
-          alloc2 = Mem_Alloc((int32_t)*(int16_t *)((int32_t)uintPtr18 + 0x2a) * (int32_t)*(int16_t *)(uintPtr18 + 10) *
+          alloc2 = Mem_Alloc((int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr18 + 0x2a)) * (int32_t)*(int16_t *)(uintPtr18 + 10) *
                              4,4);
           ptrVal16[9] = alloc2;
-          alloc2 = Mem_Alloc((int32_t)*(int16_t *)((int32_t)uintPtr18 + 0x2a) * (int32_t)*(int16_t *)(uintPtr18 + 10) *
+          alloc2 = Mem_Alloc((int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr18 + 0x2a)) * (int32_t)*(int16_t *)(uintPtr18 + 10) *
                              0xc,4);
           *ptrVal16 = alloc2;
-          alloc2 = Mem_Alloc((int32_t)*(int16_t *)((int32_t)uintPtr18 + 0x2a) * (int32_t)*(int16_t *)(uintPtr18 + 10) *
+          alloc2 = Mem_Alloc((int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr18 + 0x2a)) * (int32_t)*(int16_t *)(uintPtr18 + 10) *
                              0xc,4);
           ptrVal16[1] = alloc2;
-          alloc2 = Mem_Alloc((int32_t)*(int16_t *)((int32_t)uintPtr18 + 0x2a) * (int32_t)*(int16_t *)(uintPtr18 + 10),4)
+          alloc2 = Mem_Alloc((int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr18 + 0x2a)) * (int32_t)*(int16_t *)(uintPtr18 + 10),4)
           ;
           ptrVal16[5] = alloc2;
-          alloc2 = Mem_Alloc((int32_t)*(int16_t *)((int32_t)uintPtr18 + 0x2a) * (int32_t)*(int16_t *)(uintPtr18 + 10),4)
+          alloc2 = Mem_Alloc((int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr18 + 0x2a)) * (int32_t)*(int16_t *)(uintPtr18 + 10),4)
           ;
           ptrVal16[6] = alloc2;
           ptrVal16[7] = globalData_00a83b4c;
@@ -260,7 +260,7 @@ uint32_t * Lightmap_BuildLod(int32_t param1, int32_t param2, uint32_t param3, ui
           ptrVal16[8] = 0;
           localVar_4f0 = 0;
           localVar_494 = 0;
-          if (0 < *(int16_t *)((int32_t)uintPtr18 + 0x2a)) {
+          if (0 < *(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr18 + 0x2a))) {
 label_005240ce:
             localVar_520 = (int32_t)*(int16_t *)(uintPtr18 + 10);
             localVar_518 = 0;
@@ -276,9 +276,9 @@ label_00524105:
               localVar_48c = 0;
               localVar_520 = 0;
               localVar_444 = 3.4028235e+38;
-              floatValue7 = localVar_418 / (float)(int32_t)*(int16_t *)((int32_t)uintPtr18 + 0x2a);
+              floatValue7 = localVar_418 / (float)(int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr18 + 0x2a));
               floatValue6 = (float)localVar_518 / floatValue6;
-              floatValue8 = localVar_434 / (float)(int32_t)*(int16_t *)((int32_t)uintPtr18 + 0x2a);
+              floatValue8 = localVar_434 / (float)(int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr18 + 0x2a));
               localVar_4d8 = (floatValue6 + floatValue4) * 0.5;
               localVar_4d4 = (floatValue8 + floatValue7) * 0.5;
               *(uint32_t *)(ptrVal16[4] + alloc2 * 4) = 0;
@@ -757,6 +757,6 @@ code_r0x0052518b:
   alloc = localVar_468;
 label_00525196:
   localVar_4f0 = localVar_4f0 + 1;
-  if (*(int16_t *)((int32_t)uintPtr18 + 0x2a) <= localVar_4f0) goto label_005251a7;
+  if (*(int16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr18 + 0x2a)) <= localVar_4f0) goto label_005251a7;
   goto label_005240ce;
 }

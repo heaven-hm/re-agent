@@ -30,7 +30,7 @@ uint32_t Unresolved_004A6AB9(uint32_t param1)
     return 0xffffffff;
   }
   intValue5 = (param1 & 0x1f) * 8;
-  if ((*(uint8_t *)((&globalData_00c32440)[(int32_t)param1 >> 5] + 4 + intValue5) & 1) == 0) {
+  if ((*(uint8_t *)igi_ptr((uintptr_t)((&globalData_00c32440)[(intptr_t)param1 >> 5] + 4 + intValue5)) & 1) == 0) {
     _globalData_00936064 = 9;
     globalData_00936068 = 0;
     return 0xffffffff;
@@ -53,7 +53,7 @@ label_004a6b32:
   DVar4 = 0;
 label_004a6b34:
   Unresolved_004ABDB9(param1);
-  *(uint8_t *)((&globalData_00c32440)[(int32_t)param1 >> 5] + 4 + intValue5) = 0;
+  *(uint8_t *)igi_ptr((uintptr_t)((&globalData_00c32440)[(intptr_t)param1 >> 5] + 4 + intValue5)) = 0;
   if (DVar4 == 0) {
     return 0;
   }

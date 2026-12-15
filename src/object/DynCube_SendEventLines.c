@@ -305,9 +305,9 @@ uint32_t DynCube_SendEventLines(double param1, uint32_t param2, uint64_t param3,
   iStack00000038 = param6 - 1;
   inStack00000188 = byteValue23 ^ 1;
   do {
-    if (*(char *)((int32_t)piStack0000002c + 5) == '\0') {
+    if (*(char *)igi_ptr((uintptr_t)((intptr_t)piStack0000002c + 5)) == '\0') {
       intValue37 = *piStack0000002c;
-      if (*(char *)((int32_t)piStack0000002c + 6) == '\0') {
+      if (*(char *)igi_ptr((uintptr_t)((intptr_t)piStack0000002c + 6)) == '\0') {
         if ((*(uint16_t *)(intValue37 + 0x38) & uStack00000048) != 0) {
           for (intValue37 = *(int32_t *)(intValue37 + 0x2c); intValue37 != 0; intValue37 = *(int32_t *)(intValue37 + 0x58)) {
             floatValue3 = *(float *)(intValue37 + 0x44);
@@ -344,18 +344,18 @@ uint32_t DynCube_SendEventLines(double param1, uint32_t param2, uint64_t param3,
     else {
       byteValue23 = *(uint8_t *)(piStack0000002c + 1);
       intValue37 = *(int32_t *)(*piStack0000002c + 0xc + (uint32_t)byteValue23 * 4);
-      byteValue24 = *(uint8_t *)((int32_t)piStack0000002c + 5) ^ '\x01' << (byteValue23 & 0x1f);
-      *(uint8_t *)((int32_t)piStack0000002c + 5) = byteValue24;
+      byteValue24 = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)piStack0000002c + 5)) ^ '\x01' << (byteValue23 & 0x1f);
+      *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)piStack0000002c + 5)) = byteValue24;
       if (byteValue24 != 0) {
         if ((byteValue24 & 0xf) == 0) {
           if ((byteValue24 & 0x30) == 0) {
-            byteValue24 = (*(uint8_t *)((int32_t)piStack0000002c + 5) >> 6 & 1) + 6;
+            byteValue24 = (*(uint8_t *)igi_ptr((uintptr_t)((intptr_t)piStack0000002c + 5)) >> 6 & 1) + 6;
             goto label_004c8943;
           }
-          *(uint8_t *)(piStack0000002c + 1) = (*(uint8_t *)((int32_t)piStack0000002c + 5) >> 4 & 1) + 4;
+          *(uint8_t *)(piStack0000002c + 1) = (*(uint8_t *)igi_ptr((uintptr_t)((intptr_t)piStack0000002c + 5)) >> 4 & 1) + 4;
         }
         else if ((byteValue24 & 3) == 0) {
-          *(uint8_t *)(piStack0000002c + 1) = (*(uint8_t *)((int32_t)piStack0000002c + 5) >> 2 & 1) + 2;
+          *(uint8_t *)(piStack0000002c + 1) = (*(uint8_t *)igi_ptr((uintptr_t)((intptr_t)piStack0000002c + 5)) >> 2 & 1) + 2;
         }
         else {
           byteValue24 = byteValue24 & 1;
@@ -371,9 +371,9 @@ label_004c8943:
       stackByte_5 = *(uint8_t *)(intValue37 + 0x30);
       ptrVal36 = piStack0000002c + 5;
       *ptrVal36 = intValue37;
-      *(uint8_t *)((int32_t)piStack0000002c + 0x19) = stackByte_5;
-      if (*(char *)((int32_t)piStack0000002c + 6) == '\0') {
-        *(uint8_t *)((int32_t)piStack0000002c + 0x1a) = 0;
+      *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)piStack0000002c + 0x19)) = stackByte_5;
+      if (*(char *)igi_ptr((uintptr_t)((intptr_t)piStack0000002c + 6)) == '\0') {
+        *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)piStack0000002c + 0x1a)) = 0;
         if (stackByte_5 != 0) {
           uStack000000b4 = (uint32_t)byteValue23;
           byteValue23 = (uint8_t)param6;
@@ -493,7 +493,7 @@ label_004c8d33:
             param7 = param7 + 1;
             ptrVal39 = ptrVal39 + 1;
           } while ((int32_t)ptrVal44 < 0x548064);
-          *(uint8_t *)((int32_t)piStack0000002c + 0x19) = stackByte_5;
+          *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)piStack0000002c + 0x19)) = stackByte_5;
           if (stackByte_5 != 0) {
             if ((stackByte_5 & 0xf) == 0) {
               if ((stackByte_5 & 0x30) == 0) {
@@ -515,7 +515,7 @@ label_004c8d33:
         }
       }
       else {
-        *(uint8_t *)((int32_t)piStack0000002c + 0x1a) = 1;
+        *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)piStack0000002c + 0x1a)) = 1;
         if (stackByte_5 != 0) {
           if ((stackByte_5 & 0xf) == 0) {
             if ((stackByte_5 & 0x30) == 0) {

@@ -37,7 +37,7 @@ uint32_t Unresolved_004AA3DD(void)
   if (BVar2 == 1) {
     uintValue3 = 0;
     do {
-      *(char *)((int32_t)localVar_118 + uintValue3) = (char)uintValue3;
+      *(char *)igi_ptr((uintptr_t)((intptr_t)localVar_118 + uintValue3)) = (char)uintValue3;
       uintValue3 = uintValue3 + 1;
     } while (uintValue3 < 0x100);
     igi_store_subpiece8((void *)&((__typeof__((const void *)&(localVar_118[0]))){(const void *)&(localVar_118[0])}), 0, 0x20);

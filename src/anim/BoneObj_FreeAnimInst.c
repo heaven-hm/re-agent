@@ -27,7 +27,7 @@ uint32_t BoneObj_FreeAnimInst(int32_t inst)
   ptrVal1 = *(int32_t **)(inst + 0x30);
   if (ptrVal1 != (int32_t *)0x0) {
     entryOffset = *ptrVal1 * 0x28;
-    intValue2 = *(int32_t *)(*(int32_t *)(&globalData_00a5390c + entryOffset) + (int32_t)ptrVal1);
+    intValue2 = *(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)(&globalData_00a5390c + entryOffset) + (intptr_t)ptrVal1));
     *(int32_t *)(&globalData_00a53900 + entryOffset) = *(int32_t *)(&globalData_00a53900 + entryOffset) + -1;
     entryOffset = **(int32_t **)(inst + 0x30) * 0x28;
     if (intValue2 != *(int32_t *)(&globalData_00a53900 + entryOffset)) {

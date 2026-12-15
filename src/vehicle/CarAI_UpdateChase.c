@@ -50,7 +50,7 @@ uint32_t CarAI_UpdateChase(int32_t aiState)
       *(int32_t *)(aiState + 0x78) = *(int32_t *)(aiState + 0x78) + -1;
       return 1;
     }
-    if ((*(char *)((int32_t)uintPtr2 + 0x29) != '\0') && (*(int32_t *)uintPtr2[2] != 0)) break;
+    if ((*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 0x29)) != '\0') && (*(int32_t *)uintPtr2[2] != 0)) break;
     uintPtr2 = uintPtr3;
     uintPtr3 = (uint32_t *)*uintPtr3;
   }

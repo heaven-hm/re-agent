@@ -48,9 +48,9 @@ int32_t TexRes_Load(uint32_t file, int32_t tex, int32_t max, uint32_t argValue4)
           return 0;
         }
         uintValue4 = Chunk_Data(intValue1,file);
-        intValue5 = (uint32_t)*(uint16_t *)((int32_t)uintPtr3 + 0x16) * (uint32_t)*(uint16_t *)((int32_t)uintPtr3 + 0x12);
+        intValue5 = (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr3 + 0x16)) * (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr3 + 0x12));
         Texture_Create(tex,argValue4,(int32_t)(intValue5 + (intValue5 >> 0x1f & 7U)) >> 3,
-                       *(uint16_t *)((int32_t)uintPtr3 + 0xe),*(uint16_t *)(uintPtr3 + 4),*uintPtr3,
+                       *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr3 + 0xe)),*(uint16_t *)(uintPtr3 + 4),*uintPtr3,
                        *(uint16_t *)(uintPtr3 + 3),uintPtr3[1],uintValue4);
         intValue5 = localVar_4 + 1;
         tex = tex + 0x24;

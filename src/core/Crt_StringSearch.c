@@ -107,7 +107,7 @@ uint32_t * Crt_StringSearch(uint32_t * param1, char * param2)
       if (charPtr8[2] == '\0') {
         return uintPtr10;
       }
-      if (*(char *)((int32_t)uintPtr4 + 2) != charPtr8[2]) break;
+      if (*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr4 + 2)) != charPtr8[2]) break;
       charPtr1 = charPtr8 + 3;
       if (*charPtr1 == '\0') {
         return uintPtr10;

@@ -30,8 +30,8 @@ uint32_t DynCube_Insert(int32_t task, uint32_t * node, int32_t object, uint32_t 
   *(uint16_t *)(node + 0xe) = uintValue2;
   *(uint32_t *)(task + 0xe8 + node[0xd] * 4) = 0;
   while (uintValue3 != size) {
-    *(uint16_t *)((int32_t)node + 0x3a) =
-         *(uint16_t *)((int32_t)node + 0x3a) | *(uint16_t *)(object + 0x5c);
+    *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)node + 0x3a)) =
+         *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)node + 0x3a)) | *(uint16_t *)(object + 0x5c);
     uintValue4 = (uint32_t)((coordX & uintValue3) != 0);
     if ((coordY & uintValue3) != 0) {
       uintValue4 = uintValue4 | 2;

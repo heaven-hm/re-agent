@@ -53,15 +53,15 @@ int32_t QscGen_Compile(uint32_t path, int32_t script)
     uintPtr6[2] = 0x20202020;
     uintPtr6[3] = 0x20202020;
     *(uint16_t *)(uintPtr6 + 4) = 0x2020;
-    *(uint8_t *)((int32_t)uintPtr6 + 0x12) = 0x20;
-    *(uint8_t *)((int32_t)uintPtr6 + 0x13) = 0;
+    *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr6 + 0x12)) = 0x20;
+    *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr6 + 0x13)) = 0;
     if ((char)localVar_864 != '\0') {
       uintPtr5 = &localVar_864;
       charPtr4 = (char *)((int32_t)uintPtr6 + 0xb);
       charValue2 = (char)localVar_864;
       do {
         *charPtr4 = charValue2;
-        charValue2 = *(char *)((int32_t)uintPtr5 + 1);
+        charValue2 = *(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr5 + 1));
         charPtr4 = charPtr4 + 1;
         uintPtr5 = (uint32_t *)((int32_t)uintPtr5 + 1);
       } while (charValue2 != '\0');

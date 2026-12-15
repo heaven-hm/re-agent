@@ -37,7 +37,7 @@ int32_t Movie_Update(uint32_t * matrix)
   }
   if (matrix[0x56] != 0) {
     playing = Voice_IsPlaying(matrix[0x56]);
-    *(char *)((int32_t)matrix + 0x29) = playing;
+    *(char *)igi_ptr((uintptr_t)((intptr_t)matrix + 0x29)) = playing;
     if (playing == '\0') {
       Voice_Stop(matrix[0x56]);
       Voice_Free(matrix[0x56]);
@@ -92,7 +92,7 @@ int32_t Movie_Update(uint32_t * matrix)
     *(uint8_t *)(matrix + 10) = 0;
   }
   uintValue4 = (uint3)(uintValue2 >> 8);
-  if ((*(char *)((int32_t)matrix + 0x29) == '\0') && ((char)matrix[10] == '\0')) {
+  if ((*(char *)igi_ptr((uintptr_t)((intptr_t)matrix + 0x29)) == '\0') && ((char)matrix[10] == '\0')) {
 label_00490e80:
     return (uint32_t)uintValue4 << 8;
   }

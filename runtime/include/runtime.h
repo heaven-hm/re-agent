@@ -62,6 +62,7 @@ const char *thunk_name(uint32_t addr);
 
 /* Call guest code from the host (stdcall or cdecl; stack is restored either way). */
 uint32_t guest_call(Ctx *c, uint32_t fn, int nargs, const uint32_t *args);
+uint32_t guest_call_host(Ctx *c, uint32_t fn, int nargs, const uintptr_t *hargs);
 Ctx *rt_current_ctx(void);
 void src_native_init(void);
 

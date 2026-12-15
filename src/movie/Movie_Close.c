@@ -23,7 +23,7 @@ uint32_t Movie_Close(uint32_t * matrix)
   uint32_t * uintPtr4;
 
   uintPtr4 = matrix;
-  if (*(char *)((int32_t)matrix + 0x2a) != '\0') {
+  if (*(char *)igi_ptr((uintptr_t)((intptr_t)matrix + 0x2a)) != '\0') {
     AppMain_RemoveWinProcCallback(Movie_WinProcCB);
   }
   if (*(char *)(matrix + 0x5a) != '\0') {
@@ -58,7 +58,7 @@ uint32_t Movie_Close(uint32_t * matrix)
     } while (intValue2 != 0);
     Scene_Free(uintPtr4 + 0x5b);
   }
-  if ((uintPtr4[0x56] != 0) && (*(char *)((int32_t)uintPtr4 + 0x29) != '\0')) {
+  if ((uintPtr4[0x56] != 0) && (*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr4 + 0x29)) != '\0')) {
     Voice_Stop(uintPtr4[0x56]);
     Voice_Free(uintPtr4[0x56]);
   }

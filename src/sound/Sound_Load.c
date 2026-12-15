@@ -121,7 +121,7 @@ uint32_t Sound_Load(char * name)
       break;
     case 1077936128u:
       find = alloc[8];
-      alloc2 = Mem_Alloc((uint32_t)((int32_t)*(int16_t *)(alloc + 6) * (int32_t)*(int16_t *)((int32_t)alloc + 0x16) *
+      alloc2 = Mem_Alloc((uint32_t)((int32_t)*(int16_t *)(alloc + 6) * (int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)alloc + 0x16)) *
                               find) >> 3,4);
       alloc[0xb] = alloc2;
       if (alloc2 == 0) {
@@ -137,9 +137,9 @@ uint32_t Sound_Load(char * name)
       localVar_58 = 1;
       localVar_56 = *(uint16_t *)(alloc + 6);
       localVar_54 = alloc[7];
-      find = (int32_t)*(int16_t *)(alloc + 6) * (int32_t)*(int16_t *)((int32_t)alloc + 0x16);
+      find = (int32_t)*(int16_t *)(alloc + 6) * (int32_t)*(int16_t *)igi_ptr((uintptr_t)((intptr_t)alloc + 0x16));
       uintValue8 = (int32_t)(find + (find >> 0x1f & 7U)) >> 3;
-      _local_4c = ((uint32_t)(((uint64_t)(*(uint16_t *)((int32_t)alloc + 0x16)) << 16) | ((uint64_t)((int16_t)uintValue8) & 0xFFFFULL)));
+      _local_4c = ((uint32_t)(((uint64_t)(*(uint16_t *)igi_ptr((uintptr_t)((intptr_t)alloc + 0x16))) << 16) | ((uint64_t)((int16_t)uintValue8) & 0xFFFFULL)));
       uintValue8 = uintValue8 & 0xffff;
       localVar_50 = uintValue8 * localVar_54;
       ptrVal2 = localVar_24;

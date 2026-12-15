@@ -69,7 +69,7 @@ label_004aa668:
           }
           if ((uintValue4 & 0xff0000) == 0) {
             *(int16_t *)uintPtr5 = (int16_t)uintValue4;
-            *(uint8_t *)((int32_t)uintPtr5 + 2) = 0;
+            *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr5 + 2)) = 0;
             return param1;
           }
           if ((uintValue4 & 0xff000000) == 0) {

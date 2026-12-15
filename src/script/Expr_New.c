@@ -168,18 +168,18 @@ uint32_t * Expr_New(int32_t type, char * data, int32_t line, int32_t prev)
     alloc[3] = 0;
     break;
   case 1088421888u:
-    *(uint8_t *)((int32_t)alloc + 1) = 0x1d;
+    *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)alloc + 1)) = 0x1d;
     uintValue2 = Expr_Precedence(0x1d);
-    *(uint8_t *)((int32_t)alloc + 2) = uintValue2;
+    *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)alloc + 2)) = uintValue2;
   case 1082130432u:
   case 1086324736u:
     alloc[2] = data;
     return alloc;
   case 1090519040u:
     charValue1 = *data;
-    *(char *)((int32_t)alloc + 1) = charValue1;
+    *(char *)igi_ptr((uintptr_t)((intptr_t)alloc + 1)) = charValue1;
     uintValue2 = Expr_Precedence((int32_t)charValue1);
-    *(uint8_t *)((int32_t)alloc + 2) = uintValue2;
+    *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)alloc + 2)) = uintValue2;
     return alloc;
   default:
     Error_Show(string_Script_Internal_Error_Illegal_e_005476b4);

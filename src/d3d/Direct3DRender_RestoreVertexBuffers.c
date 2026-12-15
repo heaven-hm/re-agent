@@ -42,7 +42,7 @@ uint32_t Direct3DRender_RestoreVertexBuffers(void)
           uintPtr2 = (uint32_t *)*uintPtr2) {
         intValue4 = (**(CodePointer **)(**(int32_t **)uintPtr1[4] + 0xc))(*(int32_t **)uintPtr1[4],0x20,&stackInt_4,0);
         if (intValue4 == 0) {
-          uintValue5 = (uint32_t)*(uint16_t *)((int32_t)uintPtr1 + 0xe) * uintPtr7[5];
+          uintValue5 = (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 0xe)) * uintPtr7[5];
           uintPtr8 = (uint32_t *)uintPtr1[5];
           uintPtr9 = (uint32_t *)((uint32_t)*(uint16_t *)(uintPtr1 + 3) * uintPtr7[5] + stackInt_4);
           for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {

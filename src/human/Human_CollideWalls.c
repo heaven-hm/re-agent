@@ -153,12 +153,12 @@ uint32_t Human_CollideWalls(int32_t human, double * from, double * targetOffset,
     bonePos = 0;
     do {
       intValue10 = bonePos + 0x18;
-      *(double *)((int32_t)localVar_1c0 + bonePos + -0x54) =
-           *(double *)((int32_t)localVar_1c0 + bonePos + -0x54) + *from;
-      *(double *)((int32_t)localVar_1c0 + bonePos + -0x4c) =
-           *(double *)((int32_t)localVar_1c0 + bonePos + -0x4c) + from[1];
-      *(double *)((int32_t)localVar_1c0 + bonePos + -0x44) =
-           from[2] + *(double *)((int32_t)localVar_1c0 + bonePos + -0x44);
+      *(double *)igi_ptr((uintptr_t)((intptr_t)localVar_1c0 + bonePos + -0x54)) =
+           *(double *)igi_ptr((uintptr_t)((intptr_t)localVar_1c0 + bonePos + -0x54)) + *from;
+      *(double *)igi_ptr((uintptr_t)((intptr_t)localVar_1c0 + bonePos + -0x4c)) =
+           *(double *)igi_ptr((uintptr_t)((intptr_t)localVar_1c0 + bonePos + -0x4c)) + from[1];
+      *(double *)igi_ptr((uintptr_t)((intptr_t)localVar_1c0 + bonePos + -0x44)) =
+           from[2] + *(double *)igi_ptr((uintptr_t)((intptr_t)localVar_1c0 + bonePos + -0x44));
       *(double *)(uintptr_t)(int64_t)(((int32_t)localVar_1a0 + bonePos)) = *(double *)(uintptr_t)(int64_t)(((int32_t)localVar_1a0 + bonePos)) + *from;
       *(double *)(uintptr_t)(int64_t)(((int32_t)localVar_1a0 + bonePos + 8)) = *(double *)(uintptr_t)(int64_t)(((int32_t)localVar_1a0 + bonePos + 8)) + from[1]
       ;

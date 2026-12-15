@@ -257,7 +257,7 @@ uint32_t Direct3DRender_DrawRigidMesh(int32_t * prim)
           uintPtr12 = uintPtr11;
         }
         if (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)stackFloatPtr_218 + 0xe)) == 0xffff) break;
-        stackFloatPtr_218 = (float *)(uintptr_t)(int64_t)(((int32_t)stackFloatPtr_218 + *(uint16_t *)((int32_t)stackFloatPtr_218 + 0xe) + 0x1c));
+        stackFloatPtr_218 = (float *)(uintptr_t)(int64_t)(((int32_t)stackFloatPtr_218 + *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)stackFloatPtr_218 + 0xe)) + 0x1c));
       }
     }
   }
@@ -346,7 +346,7 @@ uint32_t Direct3DRender_DrawRigidMesh(int32_t * prim)
             }
           }
           if (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)floatPtr10 + 0xe)) == 0xffff) break;
-          floatPtr10 = (float *)(uintptr_t)(int64_t)((*(uint16_t *)((int32_t)floatPtr10 + 0xe) + 0x20 + (int32_t)floatPtr10));
+          floatPtr10 = (float *)(uintptr_t)(int64_t)((*(uint16_t *)igi_ptr((uintptr_t)((intptr_t)floatPtr10 + 0xe)) + 0x20 + (int32_t)floatPtr10));
         }
         goto label_0049eb17;
       }
@@ -442,7 +442,7 @@ uint32_t Direct3DRender_DrawRigidMesh(int32_t * prim)
           uintValue18 = uintValue14;
         }
         if (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)floatPtr10 + 0xe)) == 0xffff) break;
-        floatPtr10 = (float *)(uintptr_t)(int64_t)((*(uint16_t *)((int32_t)floatPtr10 + 0xe) + 0x20 + (int32_t)floatPtr10));
+        floatPtr10 = (float *)(uintptr_t)(int64_t)((*(uint16_t *)igi_ptr((uintptr_t)((intptr_t)floatPtr10 + 0xe)) + 0x20 + (int32_t)floatPtr10));
       }
     }
   }

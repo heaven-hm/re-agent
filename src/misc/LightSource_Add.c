@@ -20,7 +20,7 @@ uint32_t LightSource_Add(uint32_t light)
   uint32_t * uintPtr1;
 
   uintPtr1 = (uint32_t *)(*(int32_t *)(globalData_00a83cfc + globalData_00a83d00 * 4) * globalData_00a83d08 + globalData_00a83cf8);
-  *(int32_t *)(globalData_00a83d0c + (int32_t)uintPtr1) = globalData_00a83d00;
+  *(int32_t *)igi_ptr((uintptr_t)(globalData_00a83d0c + (intptr_t)uintPtr1)) = globalData_00a83d00;
   globalData_00a83d00 = globalData_00a83d00 + 1;
   *uintPtr1 = light;
   return 0;

@@ -21,7 +21,7 @@ uint32_t TaskType_ResetAll(void)
 
   uintPtr1 = &globalData_00af5ee0;
   do {
-    *(uint8_t *)((int32_t)uintPtr1 + 0x25) = 0;
+    *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 0x25)) = 0;
     *uintPtr1 = 0;
     uintPtr1 = uintPtr1 + 0xc;
   } while ((int32_t)uintPtr1 < 0xafa6e0);

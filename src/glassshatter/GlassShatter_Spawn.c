@@ -125,7 +125,7 @@ uint32_t GlassShatter_Spawn(int32_t * model, float * direction, double * positio
     if (0 < *ptrVal7) {
       do {
         intValue13 = ptrVal7[4] + (int32_t)model * 8;
-        floatPtr14 = (float *)((uint32_t)*(uint16_t *)(ptrVal7[4] + (int32_t)model * 8) * 0x10 + ptrVal7[5]);
+        floatPtr14 = (float *)((uint32_t)*(uint16_t *)igi_ptr((uintptr_t)(ptrVal7[4] + (intptr_t)model * 8)) * 0x10 + ptrVal7[5]);
         floatPtr16 = (float *)((uint32_t)*(uint16_t *)(intValue13 + 2) * 0x10 + ptrVal7[5]);
         floatPtr18 = (float *)((uint32_t)*(uint16_t *)(intValue13 + 4) * 0x10 + ptrVal7[5]);
         if (-((floatPtr16[2] - floatPtr14[2]) * (*floatPtr18 - *floatPtr14) -

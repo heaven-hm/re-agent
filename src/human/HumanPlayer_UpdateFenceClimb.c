@@ -112,7 +112,7 @@ uint32_t HumanPlayer_UpdateFenceClimb(double human)
     HumanPlayer_SetFlagD44(floatValue4);
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x2f8)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x2fc));
     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x2fc)) = 0x29;
-    charPtr2 = *(CodePointer **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)floatValue4 + 0x2f0) + 0xa4));
+    charPtr2 = *(CodePointer **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)floatValue4 + 0x2f0)) + 0xa4));
     *(CodePointer **)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x300)) = charPtr2;
     (*charPtr2)((int32_t)floatValue4 + 0x2ec,floatValue4);
     return 0;
@@ -141,7 +141,7 @@ uint32_t HumanPlayer_UpdateFenceClimb(double human)
     if ((*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x2f4)) & 0x20000) != 0) {
       *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x2f8)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x2fc));
       *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x2fc)) = 0x2f;
-      charPtr2 = *(CodePointer **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)floatValue4 + 0x2f0) + 0xbc));
+      charPtr2 = *(CodePointer **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)floatValue4 + 0x2f0)) + 0xbc));
       *(CodePointer **)(uintptr_t)(int64_t)(((int32_t)floatValue4 + 0x300)) = charPtr2;
       (*charPtr2)((int32_t)floatValue4 + 0x2ec,floatValue4);
       return 0;

@@ -18,8 +18,8 @@
 uint32_t Unresolved_004ABE33(uint32_t param1)
 {
   if ((param1 < globalData_00c32540) &&
-     ((*(uint8_t *)((&globalData_00c32440)[(int32_t)param1 >> 5] + 4 + (param1 & 0x1f) * 8) & 1) != 0)) {
-    return *(uint32_t *)((&globalData_00c32440)[(int32_t)param1 >> 5] + (param1 & 0x1f) * 8);
+     ((*(uint8_t *)igi_ptr((uintptr_t)((&globalData_00c32440)[(intptr_t)param1 >> 5] + 4 + (param1 & 0x1f) * 8)) & 1) != 0)) {
+    return *(uint32_t *)igi_ptr((uintptr_t)((&globalData_00c32440)[(intptr_t)param1 >> 5] + (param1 & 0x1f) * 8));
   }
   globalData_00936068 = 0;
   _globalData_00936064 = 9;

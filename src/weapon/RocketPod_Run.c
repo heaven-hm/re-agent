@@ -56,7 +56,7 @@ uint32_t RocketPod_Run(int32_t param)
     uintPtr13 = *(uint32_t **)(intValue3 + 0x8d8);
     for (uintPtr7 = (uint32_t *)*uintPtr13; uintPtr7 != (uint32_t *)0x0;
         uintPtr7 = (uint32_t *)*uintPtr7) {
-      if ((*(char *)((int32_t)uintPtr13 + 0x29) != '\0') &&
+      if ((*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr13 + 0x29)) != '\0') &&
          (stackUintPtr_a4 = *(uint8_t **)uintPtr13[2], stackUintPtr_a4 != (uint8_t *)0x0)) {
         random = (char *)0x427ad6;
         position = (double *)DynCubeObj_GetPosition();

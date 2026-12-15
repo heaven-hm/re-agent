@@ -139,7 +139,7 @@ label_004a826a:
     else {
       if (uintValue4 != 2) {
         if (uintValue4 == 3) {
-          *(uint8_t *)((int32_t)uintPtr1 + 1) = *(uint8_t *)((int32_t)uintPtr1 + 1) | 0xc;
+          *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 1)) = *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr1 + 1)) | 0xc;
         }
         goto label_004a833f;
       }

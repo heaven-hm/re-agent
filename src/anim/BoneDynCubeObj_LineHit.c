@@ -125,10 +125,10 @@ uint32_t BoneDynCubeObj_LineHit(double object, uint32_t * quat)
       entryOffset2 = ptrVal35[1];
       if (((*(uint8_t *)(quat + 3) == 0xff) ||
           ((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)
-                   [(uint32_t)*(uint8_t *)(quat + 3) * 0x180 + (uint32_t)*(uint16_t *)((int32_t)object + 0x1c)])
+                   [(uint32_t)*(uint8_t *)(quat + 3) * 0x180 + (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)((intptr_t)object + 0x1c))])
            == (CodePointer *)0x0)) ||
          ((*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)
-                    [(uint32_t)*(uint8_t *)(quat + 3) * 0x180 + (uint32_t)*(uint16_t *)((int32_t)object + 0x1c)]))
+                    [(uint32_t)*(uint8_t *)(quat + 3) * 0x180 + (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)((intptr_t)object + 0x1c))]))
                     (), *(char *)quat[4] != '\0')) {
         floatValue40 = -NAN;
         if (0 < entryOffset2) {

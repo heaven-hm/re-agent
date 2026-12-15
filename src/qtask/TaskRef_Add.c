@@ -20,7 +20,7 @@ uint32_t TaskRef_Add(int32_t task)
   int32_t * ptrVal1;
 
   ptrVal1 = (int32_t *)(*(int32_t *)(globalData_00567c3c + globalData_00567c40 * 4) * globalData_00567c48 + globalData_00567c38);
-  *(int32_t *)(globalData_00567c4c + (int32_t)ptrVal1) = globalData_00567c40;
+  *(int32_t *)igi_ptr((uintptr_t)(globalData_00567c4c + (intptr_t)ptrVal1)) = globalData_00567c40;
   globalData_00567c40 = globalData_00567c40 + 1;
   *ptrVal1 = task;
   *(int32_t *)(task + 0x18) = *(int32_t *)(task + 0x18) + 1;

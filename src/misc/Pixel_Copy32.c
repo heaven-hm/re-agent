@@ -52,7 +52,7 @@ uint32_t Pixel_Copy32(uint32_t * destination, int32_t width, int32_t height, int
         uintPtr3 = destination;
         do {
           if ((intValue5 < pitch) && (intValue6 < rows)) {
-            uintValue4 = *(uint32_t *)(((int32_t)rect - (int32_t)destination) + (int32_t)uintPtr3);
+            uintValue4 = *(uint32_t *)igi_ptr((uintptr_t)(((intptr_t)rect - (intptr_t)destination) + (intptr_t)uintPtr3));
           }
           else {
             uintValue4 = 0;

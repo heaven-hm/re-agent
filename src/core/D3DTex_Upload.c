@@ -285,7 +285,7 @@ uint32_t D3DTex_Upload(int32_t * destination, int32_t width, int32_t height, uin
           } while (localVar_14 != 0);
           localVar_14 = 0;
         }
-        uintValue1 = *(uint16_t *)((int32_t)uintPtr17 + -2);
+        uintValue1 = *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr17 + -2));
         if (srcW < width) {
           for (uintValue12 = (uint32_t)(width - srcW) >> 1; uintValue12 != 0; uintValue12 = uintValue12 - 1) {
             *uintPtr17 = ((uint32_t)(((uint64_t)(uintValue1) << 16) | ((uint64_t)(uintValue1) & 0xFFFFULL)));
@@ -323,7 +323,7 @@ uint32_t D3DTex_Upload(int32_t * destination, int32_t width, int32_t height, uin
           } while (localVar_14 != 0);
           localVar_14 = 0;
         }
-        uintValue1 = *(uint16_t *)((int32_t)uintPtr17 + -2);
+        uintValue1 = *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr17 + -2));
         if (srcW < width) {
           for (uintValue12 = (uint32_t)(width - srcW) >> 1; uintValue12 != 0; uintValue12 = uintValue12 - 1) {
             *uintPtr17 = ((uint32_t)(((uint64_t)(uintValue1) << 16) | ((uint64_t)(uintValue1) & 0xFFFFULL)));

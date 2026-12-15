@@ -91,10 +91,10 @@ uint32_t BoneDynCubeObj_CollLine(double object, uint32_t * quat)
       localVar_8 = (float)ptrVal12[1];
       if ((*(uint8_t *)(quat + 2) == 0xff) ||
          (((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)
-                   [(uint32_t)*(uint8_t *)(quat + 2) * 0x180 + (uint32_t)*(uint16_t *)((int32_t)object + 0x1c)])
+                   [(uint32_t)*(uint8_t *)(quat + 2) * 0x180 + (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)((intptr_t)object + 0x1c))])
            == (CodePointer *)0x0 ||
           ((*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)
-                     [(uint32_t)*(uint8_t *)(quat + 2) * 0x180 + (uint32_t)*(uint16_t *)((int32_t)object + 0x1c)])
+                     [(uint32_t)*(uint8_t *)(quat + 2) * 0x180 + (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)((intptr_t)object + 0x1c))])
            )(), *(char *)quat[3] != '\0')))) {
         floatValue28 = -NAN;
         floatValue31 = object;
@@ -348,7 +348,7 @@ label_004d9471:
                             *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue24 + 0x18)) = 0;
                             return 0;
                           }
-                          floatPtr34 = *(float **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)floatValue24 + 0x10) + 0xd3c + uintValue26 * 4));
+                          floatPtr34 = *(float **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)floatValue24 + 0x10)) + 0xd3c + uintValue26 * 4));
                           if (fStack00000088 < 0.0) {
                             *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue24 + 0x18)) =
                                  *floatPtr34 * *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue24 + 0x18));

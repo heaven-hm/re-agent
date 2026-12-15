@@ -36,13 +36,13 @@ uint32_t * Task_Alloc(uint32_t parent, uint32_t type)
     alloc = (uint32_t *)
              (*(int32_t *)(*(int32_t *)(&globalData_00af5ef0 + entryOffset) + intValue1 * 4) *
               *(int32_t *)(&globalData_00af5efc + entryOffset) + *(int32_t *)(&globalData_00af5eec + entryOffset));
-    *(int32_t *)(*(int32_t *)(&globalData_00af5f00 + entryOffset) + (int32_t)alloc) = intValue1;
+    *(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)(&globalData_00af5f00 + entryOffset) + (intptr_t)alloc)) = intValue1;
     *(int32_t *)(&globalData_00af5ef4 + entryOffset) = *(int32_t *)(&globalData_00af5ef4 + entryOffset) + 1;
   }
   alloc[1] = 0;
   *alloc = 0;
   alloc[5] = parent;
-  *(uint8_t *)((int32_t)alloc + 0x1e) = uintValue2;
+  *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)alloc + 0x1e)) = uintValue2;
   *(uint16_t *)(alloc + 7) = type;
   alloc[6] = 0;
   alloc[2] = alloc + 3;

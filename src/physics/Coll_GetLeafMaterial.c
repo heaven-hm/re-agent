@@ -65,9 +65,9 @@ uint32_t Coll_GetLeafMaterial(int32_t * count, double * param, int32_t depth)
   uintValue16 = uintValue15 ^ 0x40000000;
   uintValue13 = uintValue12 ^ 0x40000000;
   byteValue4 = (uint8_t)intValue10;
-  uintValue17 = *(uint32_t *)(&globalData_00548060 +
-                    ((((int32_t)uintValue7 >> (byteValue4 & 0x1f) & 1U) << 1 | (int32_t)uintValue13 >> (byteValue4 & 0x1f) & 1U)
-                    + uintValue3 * 8) * 4) | ((int32_t)uintValue16 >> (byteValue4 & 0x1f) & 1U) << 2;
+  uintValue17 = *(uint32_t *)igi_ptr((uintptr_t)(&globalData_00548060 +
+                    ((((intptr_t)uintValue7 >> (byteValue4 & 0x1f) & 1U) << 1 | (intptr_t)uintValue13 >> (byteValue4 & 0x1f) & 1U)
+                    + uintValue3 * 8) * 4)) | ((int32_t)uintValue16 >> (byteValue4 & 0x1f) & 1U) << 2;
   byteValue4 = *(uint8_t *)(intValue14 + 0x18) & (uint8_t)(1 << ((uint8_t)uintValue17 & 0x1f));
   for (; (byteValue4 != 0 && (depth < 0x10)); depth = depth + 1) {
     uintValue2 = (uint32_t)*(uint8_t *)(uintValue17 + 0x10 + intValue14);
@@ -85,9 +85,9 @@ uint32_t Coll_GetLeafMaterial(int32_t * count, double * param, int32_t depth)
     intValue10 = intValue10 + -1;
     byteValue4 = (uint8_t)intValue10;
     uintValue17 = ((int32_t)uintValue16 >> (byteValue4 & 0x1f) & 1U) << 2 |
-             *(uint32_t *)(&globalData_00548060 +
-                      ((((int32_t)uintValue7 >> (byteValue4 & 0x1f) & 1U) << 1 |
-                       (int32_t)uintValue13 >> (byteValue4 & 0x1f) & 1U) + uintValue3 * 8) * 4);
+             *(uint32_t *)igi_ptr((uintptr_t)(&globalData_00548060 +
+                      ((((intptr_t)uintValue7 >> (byteValue4 & 0x1f) & 1U) << 1 |
+                       (intptr_t)uintValue13 >> (byteValue4 & 0x1f) & 1U) + uintValue3 * 8) * 4));
     byteValue4 = *(uint8_t *)(intValue14 + 0x18) & (uint8_t)(1 << ((uint8_t)uintValue17 & 0x1f));
   }
   intValue1 = count[7];

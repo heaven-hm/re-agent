@@ -272,7 +272,7 @@ uint32_t RigidDynCubeObj_NearZHandler(int32_t object, int32_t arg)
               } while (stackInt_98 < (int32_t)(*(uint16_t *)(stackFloatPtr_9c + 3) / 3));
             }
             if (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)stackFloatPtr_9c + 0xe)) == 0xffff) break;
-            stackFloatPtr_9c = (float *)(uintptr_t)(int64_t)(((int32_t)stackFloatPtr_9c + *(uint16_t *)((int32_t)stackFloatPtr_9c + 0xe) + 0x1c));
+            stackFloatPtr_9c = (float *)(uintptr_t)(int64_t)(((int32_t)stackFloatPtr_9c + *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)stackFloatPtr_9c + 0xe)) + 0x1c));
           }
         }
         *(float *)(arg + 8) = stackFloat_a0;
@@ -409,7 +409,7 @@ uint32_t RigidDynCubeObj_NearZHandler(int32_t object, int32_t arg)
               } while (stackInt_98 < (int32_t)(*(uint16_t *)(floatPtr13 + 3) / 3));
             }
             if (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)floatPtr13 + 0xe)) == 0xffff) break;
-            stackFloatPtr_9c = (float *)(uintptr_t)(int64_t)(((int32_t)floatPtr13 + *(uint16_t *)((int32_t)floatPtr13 + 0xe) + 0x20));
+            stackFloatPtr_9c = (float *)(uintptr_t)(int64_t)(((int32_t)floatPtr13 + *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)floatPtr13 + 0xe)) + 0x20));
           }
         }
         *(float *)(arg + 8) = stackFloat_a0;

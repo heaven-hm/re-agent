@@ -34,7 +34,7 @@ uint32_t Lzss_ReplaceNode(int32_t tree, int32_t old, int32_t new)
   uintPtr3 = (uint32_t *)(tree + new * 6);
   *uintPtr3 = *uintPtr1;
   *(uint16_t *)(uintPtr3 + 1) = *(uint16_t *)(uintPtr1 + 1);
-  *(int16_t *)(tree + *(int16_t *)((int32_t)uintPtr3 + 2) * 6) = new;
+  *(int16_t *)igi_ptr((uintptr_t)(tree + *(int16_t *)((intptr_t)uintPtr3 + 2) * 6)) = new;
   *(int16_t *)(tree + *(int16_t *)(uintPtr3 + 1) * 6) = new;
   *(uint16_t *)uintPtr1 = 0;
   return 0;

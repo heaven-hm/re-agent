@@ -56,7 +56,7 @@ uint32_t Qvm_GetArg(int32_t * out, int32_t size, int32_t args, int32_t index, in
       intValue4 = Qvm_PopString(intValue4,&localVar_c,localVar_4,3);
       if (intValue4 == 0) goto label_004bcbd2;
       Crt_StringCopyBounded((char *)out,localVar_c,size - 1);
-      *(char *)((int32_t)out + size + -1) = '\0';
+      *(char *)igi_ptr((uintptr_t)((intptr_t)out + size + -1)) = '\0';
     }
     uintValue5 = 1;
   }

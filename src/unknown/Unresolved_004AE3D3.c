@@ -52,9 +52,9 @@ uint32_t Unresolved_004AE3D3(int32_t * param1, int32_t * param2)
   localVar_20 = 0;
   stackUint_1e = 0;
   stackByte_1d = 0;
-  uintValue6 = *(uint16_t *)((int32_t)param1 + 10) & 0x7fff;
-  uintValue8 = *(uint16_t *)((int32_t)param2 + 10) & 0x7fff;
-  uintValue9 = (*(uint16_t *)((int32_t)param2 + 10) ^ *(uint16_t *)((int32_t)param1 + 10)) & 0x8000;
+  uintValue6 = *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)param1 + 10)) & 0x7fff;
+  uintValue8 = *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 10)) & 0x7fff;
+  uintValue9 = (*(uint16_t *)igi_ptr((uintptr_t)((intptr_t)param2 + 10)) ^ *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)param1 + 10))) & 0x8000;
   uintValue3 = uintValue8 + uintValue6;
   if (((uintValue6 < 0x7fff) && (uintValue8 < 0x7fff)) && (uintValue3 < 0xbffe)) {
     if (uintValue3 < 0x3fc0) {
@@ -157,10 +157,10 @@ label_004ae52a:
       if (0x7ffe < (uint16_t)param1) goto label_004ae5d3;
       uintValue6 = (uint16_t)param1 | uintValue9;
       *(uint16_t *)ptrVal4 = stackUint_26;
-      *(uint32_t *)((int32_t)ptrVal4 + 2) = ((uint32_t)(((uint64_t)(stackUint_22) << 16) | ((uint64_t)(localVar_24) & 0xFFFFULL)));
-      *(uint32_t *)((int32_t)ptrVal4 + 6) = ((uint32_t)(((uint64_t)(stackByte_1d) << 24) | ((uint64_t)(((uint32_t)(((uint64_t)(stackUint_1e) << 16) | ((uint64_t)(localVar_20) & 0xFFFFULL)))) & 0xFFFFFFULL)));
+      *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal4 + 2)) = ((uint32_t)(((uint64_t)(stackUint_22) << 16) | ((uint64_t)(localVar_24) & 0xFFFFULL)));
+      *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal4 + 6)) = ((uint32_t)(((uint64_t)(stackByte_1d) << 24) | ((uint64_t)(((uint32_t)(((uint64_t)(stackUint_1e) << 16) | ((uint64_t)(localVar_20) & 0xFFFFULL)))) & 0xFFFFFFULL)));
     }
-    *(uint16_t *)((int32_t)ptrVal4 + 10) = uintValue6;
+    *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal4 + 10)) = uintValue6;
   }
   else {
 label_004ae5d3:

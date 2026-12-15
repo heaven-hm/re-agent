@@ -43,7 +43,7 @@ uint32_t SymbolTable_Add(int32_t * table, char * name, uint32_t value)
   } while (find != '\0');
   name = ((char *)igi_ptr((uintptr_t)(Mem_Alloc(~uintValue4 + 0x10,4))));
   *(uint32_t **)((int32_t)name + 8) = (uint32_t *)((int32_t)name + 0x10);
-  *(uint32_t *)((int32_t)name + 0xc) = value;
+  *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)name + 0xc)) = value;
   uintValue4 = 0xffffffff;
   charPtr6 = charPtr1;
   do {
@@ -67,9 +67,9 @@ uint32_t SymbolTable_Add(int32_t * table, char * name, uint32_t value)
     charPtr6 = charPtr6 + 1;
     charPtr7 = charPtr7 + 1;
   }
-  *(uint32_t *)((int32_t)name + 4) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)name + 4)) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)(name))) = 0;
   intValue3 = SymbolTable_Hash(charPtr1,table[1]);
   List_AddHead(*table + intValue3 * 0xc,name);
-  return *(uint32_t *)((int32_t)name + 8);
+  return *(uint32_t *)igi_ptr((uintptr_t)((intptr_t)name + 8));
 }

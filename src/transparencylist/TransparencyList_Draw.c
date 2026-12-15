@@ -23,8 +23,8 @@ uint32_t TransparencyList_Draw(int32_t * num)
   int32_t intValue4;
   int32_t localVar_4;
 
-  localVar_4 = *(int32_t *)(*(int32_t *)((int32_t)num + 0xc) + 0x6c);
-  intValue4 = *(int32_t *)(*(int32_t *)((int32_t)num + 0xc) + 0x78);
+  localVar_4 = *(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)((intptr_t)num + 0xc) + 0x6c));
+  intValue4 = *(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)((intptr_t)num + 0xc) + 0x78));
   crt_qsort(intValue4,localVar_4,8,TransparencyList_Compare);
   if (localVar_4 < 1) {
     _globalData_00a84620 = 0;

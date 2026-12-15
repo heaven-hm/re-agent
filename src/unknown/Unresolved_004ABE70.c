@@ -22,7 +22,7 @@ uint32_t Unresolved_004ABE70(uint32_t param1)
   DWORD DVar2;
 
   if ((param1 < globalData_00c32540) &&
-     ((*(uint8_t *)((&globalData_00c32440)[(int32_t)param1 >> 5] + 4 + (param1 & 0x1f) * 8) & 1) != 0)) {
+     ((*(uint8_t *)igi_ptr((uintptr_t)((&globalData_00c32440)[(intptr_t)param1 >> 5] + 4 + (param1 & 0x1f) * 8)) & 1) != 0)) {
     hFile = (HANDLE)Unresolved_004ABE33(param1);
     BVar1 = FlushFileBuffers(hFile);
     if (BVar1 == 0) {

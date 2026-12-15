@@ -24,7 +24,7 @@ uint32_t Unresolved_004A6612(uint32_t * param1)
   moduleHandle = GetModuleHandleA((LPCSTR)0x0);
   if (((int16_t)moduleHandle->unused == 0x5a4d) && (intValue1 = moduleHandle[0xf].unused, intValue1 != 0)) {
     *(uint8_t *)param1 = *(uint8_t *)((int32_t)&moduleHandle[6].unused + intValue1 + 2);
-    *(uint8_t *)((int32_t)param1 + 1) = *(uint8_t *)((int32_t)&moduleHandle[6].unused + intValue1 + 3);
+    *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)param1 + 1)) = *(uint8_t *)((int32_t)&moduleHandle[6].unused + intValue1 + 3);
   }
   return 0;
 }

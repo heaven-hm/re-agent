@@ -43,7 +43,7 @@ uint32_t AIDetector_Update(int32_t data, uint32_t view, int32_t self, int32_t te
     intValue4 = intValue5;
     do {
       intValue7 = intValue4 + 0x30;
-      intValue3 = *(int32_t *)(localVar_30 + (int32_t)globalData_005c8ac0);
+      intValue3 = *(int32_t *)igi_ptr((uintptr_t)(localVar_30 + (intptr_t)globalData_005c8ac0));
       if (intValue3 == self) {
         charValue1 = *(char *)(intValue4 + 0x5a);
 joined_r0x0048989e:

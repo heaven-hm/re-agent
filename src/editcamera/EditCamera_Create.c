@@ -55,7 +55,7 @@ uint32_t EditCamera_Create(int32_t errorCode)
     uintPtr3 = uintPtr3 + 1;
   }
   *((uint16_t *)igi_ptr((uintptr_t)(uintPtr3))) = *((uint16_t *)igi_ptr((uintptr_t)(charPtr2)));
-  *(char *)((int32_t)uintPtr3 + 2) = charPtr2[2];
+  *(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr3 + 2)) = charPtr2[2];
   *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0xcc)))) = 0;
   return 0;
 }

@@ -36,7 +36,7 @@ uint32_t MenuFrame_Run(int32_t modelFile)
         charValue2 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((int16_t)ptrVal1[7]) & 0xFFFFULL))),type);
         if (charValue2 != '\0') {
           ptrVal1[0x14] = *(int32_t *)(modelFile + 0x50);
-          *(uint8_t *)((int32_t)ptrVal1 + 0x4d) = *(uint8_t *)(modelFile + 0x4d);
+          *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)ptrVal1 + 0x4d)) = *(uint8_t *)(modelFile + 0x4d);
         }
         ptrVal1 = (int32_t *)*ptrVal1;
         if ((ptrVal1 == (int32_t *)0x0) || (*ptrVal1 == 0)) break;

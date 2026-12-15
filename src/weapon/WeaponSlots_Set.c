@@ -40,6 +40,6 @@ uint32_t WeaponSlots_Set(int32_t slots, uint8_t * index, int32_t weight)
     deselectEvent = Weapon_GetSelectEvent();
     (*(CodePointer *)(&globalData_00a96ae0)[deselectEvent * 0x180 + (uint32_t)*(uint16_t *)(get + 0x1c)])(get);
   }
-  *(int32_t *)(slots + (int32_t)uintPtr1 * 4) = get;
+  *(int32_t *)igi_ptr((uintptr_t)(slots + (intptr_t)uintPtr1 * 4)) = get;
   return 0;
 }

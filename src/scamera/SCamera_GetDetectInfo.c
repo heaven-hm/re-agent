@@ -27,7 +27,7 @@ uint32_t SCamera_GetDetectInfo(int32_t count, uint32_t * out)
   *out = detectMask;
   out[8] = 1;
   charValue1 = *(char *)(count + 0x170);
-  *(uint8_t *)((int32_t)out + 0x25) = 1;
+  *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)out + 0x25)) = 1;
   *(bool *)(out + 9) = charValue1 == '\0';
   uintPtr4 = (uint32_t *)(count + 0x20);
   uintPtr5 = out + 2;
