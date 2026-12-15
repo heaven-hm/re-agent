@@ -3,7 +3,7 @@
  *
  * Name      : WideScreenFilter_New
  * Module    : misc
- * Signature : void WideScreenFilter_New (uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9,uint32_t parameter10)
+ * Signature : void WideScreenFilter_New (uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,uint32_t arg10)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "misc.h"
 
-void WideScreenFilter_New (uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9,uint32_t parameter10)
+void WideScreenFilter_New (uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,uint32_t arg10)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = Task_New(parameter1,globalData_00543d4e,0);
-  *(uint32_t *)(integerValue1 + 0x20) = parameter2;
-  *(uint32_t *)(integerValue1 + 0x24) = parameter3;
-  *(uint32_t *)(integerValue1 + 0x28) = parameter4;
-  *(uint32_t *)(integerValue1 + 0x2c) = parameter5;
-  *(uint32_t *)(integerValue1 + 0x30) = parameter6;
-  *(uint32_t *)(integerValue1 + 0x34) = parameter7;
-  *(uint32_t *)(integerValue1 + 0x38) = parameter8;
-  *(uint32_t *)(integerValue1 + 0x3c) = parameter9;
-  *(uint32_t *)(integerValue1 + 0x40) = parameter10;
+  iVal1 = Task_New(arg1,globalData_00543d4e,0);
+  *(uint32_t *)(iVal1 + 0x20) = arg2;
+  *(uint32_t *)(iVal1 + 0x24) = arg3;
+  *(uint32_t *)(iVal1 + 0x28) = arg4;
+  *(uint32_t *)(iVal1 + 0x2c) = arg5;
+  *(uint32_t *)(iVal1 + 0x30) = arg6;
+  *(uint32_t *)(iVal1 + 0x34) = arg7;
+  *(uint32_t *)(iVal1 + 0x38) = arg8;
+  *(uint32_t *)(iVal1 + 0x3c) = arg9;
+  *(uint32_t *)(iVal1 + 0x40) = arg10;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SoundSysDef_Create
  * Module    : sound
- * Signature : void SoundSysDef_Create(int32_t parameter1,char *parameter2)
+ * Signature : void SoundSysDef_Create(int32_t arg1,char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "sound.h"
 
-void SoundSysDef_Create(int32_t parameter1,char *parameter2)
+void SoundSysDef_Create(int32_t arg1,char *arg2)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  char *codePointer5;
-  char *codePointer6;
+  char cVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  char *cPtr5;
+  char *cPtr6;
 
-  unsignedValue3 = 0xffffffff;
-  codePointer5 = parameter2;
+  uVal3 = 0xffffffff;
+  cPtr5 = arg2;
   do {
-    codePointer6 = codePointer5;
-    if (unsignedValue3 == 0) break;
-    unsignedValue3 = unsignedValue3 - 1;
-    codePointer6 = codePointer5 + 1;
-    characterValue1 = *codePointer5;
-    codePointer5 = codePointer6;
-  } while (characterValue1 != '\0');
-  unsignedValue3 = ~unsignedValue3;
-  codePointer5 = codePointer6 + -unsignedValue3;
-  codePointer6 = (char *)(parameter1 + 0x20);
-  for (unsignedValue4 = unsignedValue3 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *(uint32_t *)codePointer6 = *(uint32_t *)codePointer5;
-    codePointer5 = codePointer5 + 4;
-    codePointer6 = codePointer6 + 4;
+    cPtr6 = cPtr5;
+    if (uVal3 == 0) break;
+    uVal3 = uVal3 - 1;
+    cPtr6 = cPtr5 + 1;
+    cVal1 = *cPtr5;
+    cPtr5 = cPtr6;
+  } while (cVal1 != '\0');
+  uVal3 = ~uVal3;
+  cPtr5 = cPtr6 + -uVal3;
+  cPtr6 = (char *)(arg1 + 0x20);
+  for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *(uint32_t *)cPtr6 = *(uint32_t *)cPtr5;
+    cPtr5 = cPtr5 + 4;
+    cPtr6 = cPtr6 + 4;
   }
-  for (unsignedValue3 = unsignedValue3 & 3; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-    *codePointer6 = *codePointer5;
-    codePointer5 = codePointer5 + 1;
-    codePointer6 = codePointer6 + 1;
+  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
+    *cPtr6 = *cPtr5;
+    cPtr5 = cPtr5 + 1;
+    cPtr6 = cPtr6 + 1;
   }
-  QTaskList_Add(globalData_00a5e610,parameter1);
-  Script_SetSymbolContext(string_DefineGroup_00548858,parameter1);
-  Script_SetSymbolContext(string_DefineSound_0054884c,parameter1);
-  Script_SetSymbolContext(string_DefineGraph_00548840,parameter1);
-  Script_SetSymbolContext(string_DefineTriggerOnce_0054882c,parameter1);
-  integerValue2 = Script_Load(parameter2);
-  if (integerValue2 != 0) {
-    Script_Run(integerValue2);
-    Script_Free(integerValue2);
+  QTaskList_Add(globalData_00a5e610,arg1);
+  Script_SetSymbolContext(string_DefineGroup_00548858,arg1);
+  Script_SetSymbolContext(string_DefineSound_0054884c,arg1);
+  Script_SetSymbolContext(string_DefineGraph_00548840,arg1);
+  Script_SetSymbolContext(string_DefineTriggerOnce_0054882c,arg1);
+  iVal2 = Script_Load(arg2);
+  if (iVal2 != 0) {
+    Script_Run(iVal2);
+    Script_Free(iVal2);
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_Delete
  * Module    : menu
- * Signature : void StatusMessageScreen_Delete(uint32_t parameter1)
+ * Signature : void StatusMessageScreen_Delete(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "menu.h"
 
-void StatusMessageScreen_Delete(uint32_t parameter1)
+void StatusMessageScreen_Delete(uint32_t arg1)
 {
-  StatusMessageScreen_Clear(parameter1);
+  StatusMessageScreen_Clear(arg1);
   return;
 }

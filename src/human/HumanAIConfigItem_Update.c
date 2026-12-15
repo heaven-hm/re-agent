@@ -3,7 +3,7 @@
  *
  * Name      : HumanAIConfigItem_Update
  * Module    : human
- * Signature : void HumanAIConfigItem_Update(int32_t parameter1)
+ * Signature : void HumanAIConfigItem_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "human.h"
 
-void HumanAIConfigItem_Update(int32_t parameter1)
+void HumanAIConfigItem_Update(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Script_EvalExpr(parameter1 + 0x128);
-  *(uint32_t *)(parameter1 + 0x24) = unsignedValue1;
-  unsignedValue1 = Script_EvalExpr(parameter1 + 0x28);
-  *(uint32_t *)(parameter1 + 0x20) = unsignedValue1;
-  HumanAIConfigItem_UpdateName(parameter1);
+  uVal1 = Script_EvalExpr(arg1 + 0x128);
+  *(uint32_t *)(arg1 + 0x24) = uVal1;
+  uVal1 = Script_EvalExpr(arg1 + 0x28);
+  *(uint32_t *)(arg1 + 0x20) = uVal1;
+  HumanAIConfigItem_UpdateName(arg1);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsMagicObj_Create
  * Module    : physics
- * Signature : void PhysicsMagicObj_Create(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void PhysicsMagicObj_Create(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,67 +15,67 @@
  */
 #include "physics.h"
 
-void PhysicsMagicObj_Create(int32_t parameter1,uint32_t *parameter2)
+void PhysicsMagicObj_Create(int32_t arg1,uint32_t *arg2)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t *unsignedPointer5;
-  long double floatValue6;
+  float fVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t *uPtr4;
+  uint32_t *uPtr5;
+  long double fVal6;
 
-  integerValue2 = VirModel_Find(*parameter2);
-  if (integerValue2 == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*parameter2);
+  iVal2 = VirModel_Find(*arg2);
+  if (iVal2 == 0) {
+    Error_Show(string_VirModel_s_not_available_0053badc,*arg2);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  RigidDynCubeObj_Init(parameter2[1],parameter1,integerValue2);
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  RigidDynCubeObj_Init(arg2[1],arg1,iVal2);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
-  DynCube_Add(parameter2[1],parameter1,parameter2 + 2,(float)(floatValue6 * (long double)floatValue1));
-  unsignedPointer4 = parameter2 + 0xe;
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x70);
-  for (integerValue2 = 10; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer5 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),2);
+  DynCube_Add(arg2[1],arg1,arg2 + 2,(float)(fVal6 * (long double)fVal1));
+  uPtr4 = arg2 + 0xe;
+  uPtr5 = (uint32_t *)(arg1 + 0x70);
+  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr5 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr5 = uPtr5 + 1;
   }
-  unsignedPointer4 = parameter2 + 8;
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x720);
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer5 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  uPtr4 = arg2 + 8;
+  uPtr5 = (uint32_t *)(arg1 + 0x720);
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr5 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr5 = uPtr5 + 1;
   }
-  unsignedPointer4 = parameter2 + 0x18;
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x738);
-  for (integerValue2 = 10; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer5 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  uPtr4 = arg2 + 0x18;
+  uPtr5 = (uint32_t *)(arg1 + 0x738);
+  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr5 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr5 = uPtr5 + 1;
   }
-  *(uint32_t *)(parameter1 + 0x760) = parameter2[0x22];
-  PhysicsObj_Init(parameter1);
-  unsignedValue3 = PhysicsObjType_Find(*parameter2);
-  PhysicsObj_SetPhysType(parameter1,unsignedValue3);
-  RigidDynCubeObj_CreateMagicObjs(parameter1,parameter1,parameter2[0x22]);
+  *(uint32_t *)(arg1 + 0x760) = arg2[0x22];
+  PhysicsObj_Init(arg1);
+  uVal3 = PhysicsObjType_Find(*arg2);
+  PhysicsObj_SetPhysType(arg1,uVal3);
+  RigidDynCubeObj_CreateMagicObjs(arg1,arg1,arg2[0x22]);
   return;
 }

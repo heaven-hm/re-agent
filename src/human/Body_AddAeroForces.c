@@ -3,7 +3,7 @@
  *
  * Name      : Body_AddAeroForces
  * Module    : human
- * Signature : void Body_AddAeroForces(int32_t parameter1,int32_t parameter2,float parameter3,uint32_t parameter4,float *parameter5, float *parameter6)
+ * Signature : void Body_AddAeroForces(int32_t arg1,int32_t arg2,float arg3,uint32_t arg4,float *arg5, float *arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,65 +15,65 @@
  */
 #include "human.h"
 
-void Body_AddAeroForces(int32_t parameter1,int32_t parameter2,float parameter3,uint32_t parameter4,float *parameter5, float *parameter6)
+void Body_AddAeroForces(int32_t arg1,int32_t arg2,float arg3,uint32_t arg4,float *arg5, float *arg6)
 {
-  float floatValue1;
-  float *floatPointer2;
-  long double floatValue3;
-  float localValue_3c;
-  float localValue_38;
-  float localValue_34;
-  float localValue_30;
-  float localValue_2c;
-  float localValue_28;
-  float localValue_24;
-  float localValue_20;
-  float localValue_1c;
-  float localValue_18;
-  float localValue_14;
-  float localValue_10;
-  float localValue_c;
-  float localValue_8;
-  float localValue_4;
+  float fVal1;
+  float *fPtr2;
+  long double fVal3;
+  float local_3c;
+  float local_38;
+  float local_34;
+  float local_30;
+  float local_2c;
+  float local_28;
+  float local_24;
+  float local_20;
+  float local_1c;
+  float local_18;
+  float local_14;
+  float local_10;
+  float local_c;
+  float local_8;
+  float local_4;
 
-  localValue_3c = *parameter5 * *parameter6 + parameter5[3] * parameter6[1] + parameter5[6] * parameter6[2];
-  localValue_38 = parameter5[4] * parameter6[1] + parameter5[1] * *parameter6 + parameter5[7] * parameter6[2];
-  localValue_34 = parameter5[5] * parameter6[1] + parameter5[2] * *parameter6 + parameter5[8] * parameter6[2];
-  localValue_24 = localValue_3c;
-  localValue_20 = localValue_38;
-  localValue_1c = localValue_34;
-  floatValue3 = (long double)Vec3_FastLength(&localValue_3c);
-  floatValue1 = (float)(floatValue3 * floatValue3 * (long double)parameter3);
-  if (0.0 < floatValue1) {
-    localValue_1c = localValue_34;
-    localValue_24 = localValue_3c;
-    localValue_20 = localValue_38;
-    if (((localValue_3c != 0.0) || (localValue_38 != 0.0)) || (localValue_34 != 0.0)) {
-      localValue_1c = 1.0 / SQRT(localValue_34 * localValue_34 + localValue_38 * localValue_38 + localValue_3c * localValue_3c);
-      localValue_24 = localValue_3c * localValue_1c;
-      localValue_20 = localValue_38 * localValue_1c;
-      localValue_1c = localValue_34 * localValue_1c;
+  local_3c = *arg5 * *arg6 + arg5[3] * arg6[1] + arg5[6] * arg6[2];
+  local_38 = arg5[4] * arg6[1] + arg5[1] * *arg6 + arg5[7] * arg6[2];
+  local_34 = arg5[5] * arg6[1] + arg5[2] * *arg6 + arg5[8] * arg6[2];
+  local_24 = local_3c;
+  local_20 = local_38;
+  local_1c = local_34;
+  fVal3 = (long double)Vec3_FastLength(&local_3c);
+  fVal1 = (float)(fVal3 * fVal3 * (long double)arg3);
+  if (0.0 < fVal1) {
+    local_1c = local_34;
+    local_24 = local_3c;
+    local_20 = local_38;
+    if (((local_3c != 0.0) || (local_38 != 0.0)) || (local_34 != 0.0)) {
+      local_1c = 1.0 / SQRT(local_34 * local_34 + local_38 * local_38 + local_3c * local_3c);
+      local_24 = local_3c * local_1c;
+      local_20 = local_38 * local_1c;
+      local_1c = local_34 * local_1c;
     }
-    if (0 < parameter2) {
-      floatPointer2 = (float *)(parameter1 + 0xc);
+    if (0 < arg2) {
+      fPtr2 = (float *)(arg1 + 0xc);
       do {
-        if (0.0 < floatPointer2[-3]) {
-          localValue_c = floatPointer2[1];
-          localValue_8 = floatPointer2[2];
-          localValue_4 = floatPointer2[3];
-          localValue_28 = (localValue_24 * floatPointer2[-2] + localValue_1c * *floatPointer2 + localValue_20 * floatPointer2[-1]) *
-                     floatPointer2[-3] * floatValue1;
-          localValue_30 = floatPointer2[-2] * localValue_28;
-          localValue_2c = floatPointer2[-1] * localValue_28;
-          localValue_28 = *floatPointer2 * localValue_28;
-          localValue_18 = localValue_30;
-          localValue_14 = localValue_2c;
-          localValue_10 = localValue_28;
-          Body_AddForce(parameter4,&localValue_18);
+        if (0.0 < fPtr2[-3]) {
+          local_c = fPtr2[1];
+          local_8 = fPtr2[2];
+          local_4 = fPtr2[3];
+          local_28 = (local_24 * fPtr2[-2] + local_1c * *fPtr2 + local_20 * fPtr2[-1]) *
+                     fPtr2[-3] * fVal1;
+          local_30 = fPtr2[-2] * local_28;
+          local_2c = fPtr2[-1] * local_28;
+          local_28 = *fPtr2 * local_28;
+          local_18 = local_30;
+          local_14 = local_2c;
+          local_10 = local_28;
+          Body_AddForce(arg4,&local_18);
         }
-        floatPointer2 = floatPointer2 + 7;
-        parameter2 = parameter2 + -1;
-      } while (parameter2 != 0);
+        fPtr2 = fPtr2 + 7;
+        arg2 = arg2 + -1;
+      } while (arg2 != 0);
     }
   }
   return;

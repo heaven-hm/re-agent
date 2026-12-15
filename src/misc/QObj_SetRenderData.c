@@ -3,7 +3,7 @@
  *
  * Name      : QObj_SetRenderData
  * Module    : misc
- * Signature : void QObj_SetRenderData(int32_t parameter1,uint32_t parameter2)
+ * Signature : void QObj_SetRenderData(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "misc.h"
 
-void QObj_SetRenderData(int32_t parameter1,uint32_t parameter2)
+void QObj_SetRenderData(int32_t arg1,uint32_t arg2)
 {
-  *(uint32_t *)(parameter1 + 0x48) = parameter2;
+  *(uint32_t *)(arg1 + 0x48) = arg2;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Config_WriteGame
  * Module    : config
- * Signature : void Config_WriteGame(uint32_t parameter1,int32_t parameter2)
+ * Signature : void Config_WriteGame(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "config.h"
 
-void Config_WriteGame(uint32_t parameter1,int32_t parameter2)
+void Config_WriteGame(uint32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  char *codePointer3;
-  int32_t integerValue4;
-  uint8_t localValue_100 [256];
+  int32_t iVal1;
+  int32_t iVal2;
+  char *cPtr3;
+  int32_t iVal4;
+  uint8_t local_100 [256];
 
-  parameter2 = parameter2 * 0x564;
-  integerValue1 = Game_DataSymbolLoad(localValue_100,string_s_s_00538380,"GOGameLang",
-                              "ENGLISH" + *(int32_t *)(&globalData_00bc238c + parameter2) * 0x10);
-  integerValue2 = Game_DataSymbolLoad(localValue_100 + integerValue1,string_s_s_00538380,"GOGameDiff",
-                              &globalData_0053337c + *(int32_t *)(&globalData_00bc2388 + parameter2) * 0x10);
-  codePointer3 = &globalData_00538378;
-  if ((&globalData_00bc2390)[parameter2] == '\0') {
-    codePointer3 = string_FALSE_00538370;
+  arg2 = arg2 * 0x564;
+  iVal1 = Game_DataSymbolLoad(local_100,string_s_s_00538380,"GOGameLang",
+                              "ENGLISH" + *(int32_t *)(&globalData_00bc238c + arg2) * 0x10);
+  iVal2 = Game_DataSymbolLoad(local_100 + iVal1,string_s_s_00538380,"GOGameDiff",
+                              &globalData_0053337c + *(int32_t *)(&globalData_00bc2388 + arg2) * 0x10);
+  cPtr3 = &globalData_00538378;
+  if ((&globalData_00bc2390)[arg2] == '\0') {
+    cPtr3 = string_FALSE_00538370;
   }
-  integerValue4 = Game_DataSymbolLoad(localValue_100 + integerValue1 + integerValue2,string_s_s_00538380,"GOIsBlood",codePointer3);
-  File_Write(parameter1,localValue_100,integerValue1 + integerValue2 + integerValue4);
+  iVal4 = Game_DataSymbolLoad(local_100 + iVal1 + iVal2,string_s_s_00538380,"GOIsBlood",cPtr3);
+  File_Write(arg1,local_100,iVal1 + iVal2 + iVal4);
   return;
 }

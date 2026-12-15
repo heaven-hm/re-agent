@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_ReadBlob
  * Module    : graphstream
- * Signature : uint32_t GraphStream_ReadBlob(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : uint32_t GraphStream_ReadBlob(int32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_ReadBlob(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+uint32_t GraphStream_ReadBlob(int32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
-  uint8_t localValue_4 [4];
+  int32_t iVal1;
+  uint8_t local_4 [4];
 
-  integerValue1 = parameter1;
-  GraphStream_ReadByte(parameter1,&parameter1);
-  GraphStream_ReadInt(integerValue1,localValue_4);
-  File_Flush(*(uint32_t *)(integerValue1 + 4));
-  File_Read(*(uint32_t *)(integerValue1 + 4),parameter2,parameter3);
+  iVal1 = arg1;
+  GraphStream_ReadByte(arg1,&arg1);
+  GraphStream_ReadInt(iVal1,local_4);
+  File_Flush(*(uint32_t *)(iVal1 + 4));
+  File_Read(*(uint32_t *)(iVal1 + 4),arg2,arg3);
   return 1;
 }

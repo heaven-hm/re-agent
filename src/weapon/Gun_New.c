@@ -3,7 +3,7 @@
  *
  * Name      : Gun_New
  * Module    : weapon
- * Signature : int32_t Gun_New(uint32_t parameter1,uint16_t parameter2,uint32_t parameter3,uint32_t parameter4, uint8_t parameter5)
+ * Signature : int32_t Gun_New(uint32_t arg1,uint16_t arg2,uint32_t arg3,uint32_t arg4, uint8_t arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "weapon.h"
 
-int32_t Gun_New(uint32_t parameter1,uint16_t parameter2,uint32_t parameter3,uint32_t parameter4, uint8_t parameter5)
+int32_t Gun_New(uint32_t arg1,uint16_t arg2,uint32_t arg3,uint32_t arg4, uint8_t arg5)
 {
-  uint16_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
+  uint16_t uVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
 
   Mem_PushMode(1);
-  integerValue2 = WeaponType_Find(parameter3);
-  if (integerValue2 == 0) {
-    Warning_Show(string_EUnknown_weapon_type_d_005407e7 + 1,parameter3);
-    unsignedValue1 = globalData_005be3c6;
+  iVal2 = WeaponType_Find(arg3);
+  if (iVal2 == 0) {
+    Warning_Show(string_EUnknown_weapon_type_d_005407e7 + 1,arg3);
+    uVal1 = globalData_005be3c6;
   }
   else {
-    unsignedValue1 = *(uint16_t *)(integerValue2 + 0x6d8);
+    uVal1 = *(uint16_t *)(iVal2 + 0x6d8);
   }
-  integerValue2 = Task_New(parameter1,unsignedValue1,0);
-  *(uint8_t *)(integerValue2 + 0xf1) = parameter5;
-  *(uint16_t *)(integerValue2 + 0x124) = parameter2;
-  Game_DataSymbolLoad(integerValue2 + 0x104,&globalData_0053fde4,parameter3);
-  unsignedValue3 = Param_GetChangedEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c)] !=
+  iVal2 = Task_New(arg1,uVal1,0);
+  *(uint8_t *)(iVal2 + 0xf1) = arg5;
+  *(uint16_t *)(iVal2 + 0x124) = arg2;
+  Game_DataSymbolLoad(iVal2 + 0x104,&globalData_0053fde4,arg3);
+  uVal3 = Param_GetChangedEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c)])(integerValue2,0);
+    (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)])(iVal2,0);
   }
-  *(uint32_t *)(integerValue2 + 0x144) = parameter4;
+  *(uint32_t *)(iVal2 + 0x144) = arg4;
   Mem_PopMode();
-  return integerValue2;
+  return iVal2;
 }

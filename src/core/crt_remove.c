@@ -3,7 +3,7 @@
  *
  * Name      : crt_remove
  * Module    : core
- * Signature : uint32_t crt_remove(LPCSTR parameter1)
+ * Signature : uint32_t crt_remove(LPCSTR arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "core.h"
 
-uint32_t crt_remove(LPCSTR parameter1)
+uint32_t crt_remove(LPCSTR arg1)
 {
   BOOL BVar1;
   DWORD DVar2;
 
-  BVar1 = DeleteFileA(parameter1);
+  BVar1 = DeleteFileA(arg1);
   if (BVar1 == 0) {
     DVar2 = GetLastError();
   }

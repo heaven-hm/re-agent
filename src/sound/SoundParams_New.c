@@ -3,7 +3,7 @@
  *
  * Name      : SoundParams_New
  * Module    : sound
- * Signature : int32_t * SoundParams_New(int32_t parameter1)
+ * Signature : int32_t * SoundParams_New(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "sound.h"
 
-int32_t * SoundParams_New(int32_t parameter1)
+int32_t * SoundParams_New(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  int32_t *pointerValue2;
+  int32_t *ptrVal1;
+  int32_t *ptrVal2;
 
   Mem_PushMode(1);
-  pointerValue1 = (int32_t *)Mem_Alloc(parameter1 * 4 + 4,4);
+  ptrVal1 = (int32_t *)Mem_Alloc(arg1 * 4 + 4,4);
   Mem_PopMode();
-  if ((pointerValue1 == (int32_t *)0x0) || (*pointerValue1 = parameter1, parameter1 < 1)) {
-    return pointerValue1;
+  if ((ptrVal1 == (int32_t *)0x0) || (*ptrVal1 = arg1, arg1 < 1)) {
+    return ptrVal1;
   }
-  pointerValue2 = pointerValue1;
-  for (; pointerValue2 = pointerValue2 + 1, parameter1 != 0; parameter1 = parameter1 + -1) {
-    *pointerValue2 = 0;
+  ptrVal2 = ptrVal1;
+  for (; ptrVal2 = ptrVal2 + 1, arg1 != 0; arg1 = arg1 + -1) {
+    *ptrVal2 = 0;
   }
-  return pointerValue1;
+  return ptrVal1;
 }

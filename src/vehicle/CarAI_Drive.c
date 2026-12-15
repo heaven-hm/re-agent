@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_Drive
  * Module    : vehicle
- * Signature : void CarAI_Drive(int32_t parameter1)
+ * Signature : void CarAI_Drive(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,71 +15,71 @@
  */
 #include "vehicle.h"
 
-void CarAI_Drive(int32_t parameter1)
+void CarAI_Drive(int32_t arg1)
 {
-  double *doublePointer1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
-  long double floatValue4;
+  double *dPtr1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
+  long double fVal4;
   int32_t aiStack_58 [2];
-  float *stackFloatPointer_50;
-  int32_t stackIntegerValue_4c;
-  int32_t stackIntegerValue_48;
-  int32_t stackIntegerValue_44;
-  double localValue_30;
-  double localValue_28;
-  double localValue_20;
-  double localValue_18;
-  double localValue_10;
-  double localValue_8;
+  float *stackFPtr_50;
+  int32_t stackI_4c;
+  int32_t stackI_48;
+  int32_t stackI_44;
+  double local_30;
+  double local_28;
+  double local_20;
+  double local_18;
+  double local_10;
+  double local_8;
 
-  stackIntegerValue_44 = parameter1;
-  stackIntegerValue_48 = 0x426151;
-  floatValue4 = (long double)CarAI_GetSpeed();
-  *(float *)(parameter1 + 100) = (float)floatValue4;
-  stackIntegerValue_4c = parameter1 + 0x60;
-  stackIntegerValue_48 = parameter1;
+  stackI_44 = arg1;
+  stackI_48 = 0x426151;
+  fVal4 = (long double)CarAI_GetSpeed();
+  *(float *)(arg1 + 100) = (float)fVal4;
+  stackI_4c = arg1 + 0x60;
+  stackI_48 = arg1;
   aiStack_58[1] = 0x426162;
-  stackFloatPointer_50 = (float *)(parameter1 + 0x58);
+  stackFPtr_50 = (float *)(arg1 + 0x58);
   CarAI_GetPedals();
-  aiStack_58[1] = parameter1;
+  aiStack_58[1] = arg1;
   aiStack_58[0] = 0x426168;
-  doublePointer1 = (double *)CarAI_GetCarPos();
-  aiStack_58[0] = *(int32_t *)(parameter1 + 0x68);
-  integerValue2 = *(int32_t *)(parameter1 + 0x4c);
-  Graph_GetNodePos(&localValue_30);
-  localValue_30 = localValue_30 - *doublePointer1;
-  localValue_28 = localValue_28 - doublePointer1[1];
-  localValue_20 = localValue_20 - doublePointer1[2];
-  localValue_18 = (double)*(float *)(integerValue2 + 0x70) * localValue_30 +
-             (double)*(float *)(integerValue2 + 0x7c) * localValue_28 +
-             (double)*(float *)(integerValue2 + 0x88) * localValue_20;
-  localValue_10 = (double)*(float *)(integerValue2 + 0x74) * localValue_30 +
-             (double)*(float *)(integerValue2 + 0x80) * localValue_28 +
-             (double)*(float *)(integerValue2 + 0x8c) * localValue_20;
-  localValue_8 = (double)*(float *)(integerValue2 + 0x78) * localValue_30 +
-            (double)*(float *)(integerValue2 + 0x84) * localValue_28 +
-            (double)*(float *)(integerValue2 + 0x90) * localValue_20;
-  doublePointer1 = &localValue_18;
-  pointerValue3 = aiStack_58;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *pointerValue3 = *(uint32_t *)doublePointer1;
-    doublePointer1 = (double *)((int32_t)doublePointer1 + 4);
-    pointerValue3 = pointerValue3 + 1;
+  dPtr1 = (double *)CarAI_GetCarPos();
+  aiStack_58[0] = *(int32_t *)(arg1 + 0x68);
+  iVal2 = *(int32_t *)(arg1 + 0x4c);
+  Graph_GetNodePos(&local_30);
+  local_30 = local_30 - *dPtr1;
+  local_28 = local_28 - dPtr1[1];
+  local_20 = local_20 - dPtr1[2];
+  local_18 = (double)*(float *)(iVal2 + 0x70) * local_30 +
+             (double)*(float *)(iVal2 + 0x7c) * local_28 +
+             (double)*(float *)(iVal2 + 0x88) * local_20;
+  local_10 = (double)*(float *)(iVal2 + 0x74) * local_30 +
+             (double)*(float *)(iVal2 + 0x80) * local_28 +
+             (double)*(float *)(iVal2 + 0x8c) * local_20;
+  local_8 = (double)*(float *)(iVal2 + 0x78) * local_30 +
+            (double)*(float *)(iVal2 + 0x84) * local_28 +
+            (double)*(float *)(iVal2 + 0x90) * local_20;
+  dPtr1 = &local_18;
+  ptrVal3 = aiStack_58;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *ptrVal3 = *(uint32_t *)dPtr1;
+    dPtr1 = (double *)((int32_t)dPtr1 + 4);
+    ptrVal3 = ptrVal3 + 1;
   }
-  floatValue4 = (long double)Vec3d_YawAngle();
-  if (floatValue4 <= (long double)0.17453294) {
-    if (-0.17453294 <= (float)floatValue4) {
-      *(float *)(parameter1 + 0x5c) = (float)floatValue4 * -1.9098593;
+  fVal4 = (long double)Vec3d_YawAngle();
+  if (fVal4 <= (long double)0.17453294) {
+    if (-0.17453294 <= (float)fVal4) {
+      *(float *)(arg1 + 0x5c) = (float)fVal4 * -1.9098593;
     }
     else {
-      *(uint32_t *)(parameter1 + 0x5c) = 0x3f800000;
+      *(uint32_t *)(arg1 + 0x5c) = 0x3f800000;
     }
   }
   else {
-    *(uint32_t *)(parameter1 + 0x5c) = 0xbf800000;
+    *(uint32_t *)(arg1 + 0x5c) = 0xbf800000;
   }
-  *(float *)(parameter1 + 0x5c) =
-       ((1.0 - *(float *)(parameter1 + 0x58)) * 0.95 + 0.05) * *(float *)(parameter1 + 0x5c);
+  *(float *)(arg1 + 0x5c) =
+       ((1.0 - *(float *)(arg1 + 0x58)) * 0.95 + 0.05) * *(float *)(arg1 + 0x5c);
   return;
 }

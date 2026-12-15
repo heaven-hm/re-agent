@@ -17,7 +17,8 @@
 
 void SoundSys_Shutdown(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
 
   QTaskList_Free(globalData_00a5e60c);
   QTaskList_Free(globalData_00a5e610);
@@ -57,8 +58,8 @@ void SoundSys_Shutdown(void)
     TaskEvent_Free2(globalData_0054881c);
   }
   TaskType_Free(globalData_00548808);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054880e) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054880a) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054880e) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054880a) & 0xFFFFULL))));
   Script_UnregisterSymbol(string_DefineGroup_00548858);
   Script_UnregisterSymbol(string_DefineSound_0054884c);
   Script_UnregisterSymbol(string_DefineGraph_00548840);

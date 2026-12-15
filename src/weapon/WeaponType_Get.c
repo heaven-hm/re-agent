@@ -3,7 +3,7 @@
  *
  * Name      : WeaponType_Get
  * Module    : weapon
- * Signature : uint32_t * WeaponType_Get(int32_t parameter1)
+ * Signature : uint32_t * WeaponType_Get(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-uint32_t * WeaponType_Get(int32_t parameter1)
+uint32_t * WeaponType_Get(int32_t arg1)
 {
-  return &globalData_0056e258 + parameter1 * 0x1ba;
+  return &globalData_0056e258 + arg1 * 0x1ba;
 }

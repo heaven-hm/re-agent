@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_GetPos
  * Module    : anim
- * Signature : void SplinePath_GetPos(uint32_t *parameter1,int32_t parameter2,int32_t parameter3,float parameter4)
+ * Signature : void SplinePath_GetPos(uint32_t *arg1,int32_t arg2,int32_t arg3,float arg4)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "anim.h"
 
-void SplinePath_GetPos(uint32_t *parameter1,int32_t parameter2,int32_t parameter3,float parameter4)
+void SplinePath_GetPos(uint32_t *arg1,int32_t arg2,int32_t arg3,float arg4)
 {
-  int32_t integerValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  int32_t integerValue6;
-  double *doublePointer7;
-  double localValue_18;
-  double localValue_10;
-  double localValue_8;
+  int32_t iVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  int32_t iVal6;
+  double *dPtr7;
+  double local_18;
+  double local_10;
+  double local_8;
 
-  floatValue2 = parameter4 * parameter4;
-  floatValue4 = floatValue2 * parameter4;
-  integerValue6 = *(int32_t *)(parameter2 + 0x68 + parameter3 * 4);
-  integerValue1 = *(int32_t *)(parameter2 + 0x6c + parameter3 * 4);
-  parameter4 = (floatValue4 - (floatValue2 + floatValue2)) + parameter4;
-  floatValue5 = ((floatValue4 + floatValue4) - floatValue2 * 3.0) + 1.0;
-  floatValue3 = floatValue4 - floatValue2;
-  floatValue2 = floatValue4 * -2.0 + floatValue2 * 3.0;
-  localValue_18 = (double)(parameter4 * (float)*(double *)(integerValue6 + 0x78) +
-                     floatValue5 * (float)*(double *)(integerValue6 + 0x20) +
-                     floatValue3 * (float)*(double *)(integerValue1 + 0x78) +
-                     floatValue2 * (float)*(double *)(integerValue1 + 0x20));
-  localValue_10 = (double)(parameter4 * (float)*(double *)(integerValue6 + 0x80) +
-                     floatValue5 * (float)*(double *)(integerValue6 + 0x28) +
-                     floatValue3 * (float)*(double *)(integerValue1 + 0x80) +
-                     floatValue2 * (float)*(double *)(integerValue1 + 0x28));
-  localValue_8 = (double)(parameter4 * (float)*(double *)(integerValue6 + 0x88) +
-                    floatValue5 * (float)*(double *)(integerValue6 + 0x30) +
-                    floatValue3 * (float)*(double *)(integerValue1 + 0x88) +
-                    floatValue2 * (float)*(double *)(integerValue1 + 0x30));
-  doublePointer7 = &localValue_18;
-  for (integerValue6 = 6; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-    *parameter1 = *(uint32_t *)doublePointer7;
-    doublePointer7 = (double *)((int32_t)doublePointer7 + 4);
-    parameter1 = parameter1 + 1;
+  fVal2 = arg4 * arg4;
+  fVal4 = fVal2 * arg4;
+  iVal6 = *(int32_t *)(arg2 + 0x68 + arg3 * 4);
+  iVal1 = *(int32_t *)(arg2 + 0x6c + arg3 * 4);
+  arg4 = (fVal4 - (fVal2 + fVal2)) + arg4;
+  fVal5 = ((fVal4 + fVal4) - fVal2 * 3.0) + 1.0;
+  fVal3 = fVal4 - fVal2;
+  fVal2 = fVal4 * -2.0 + fVal2 * 3.0;
+  local_18 = (double)(arg4 * (float)*(double *)(iVal6 + 0x78) +
+                     fVal5 * (float)*(double *)(iVal6 + 0x20) +
+                     fVal3 * (float)*(double *)(iVal1 + 0x78) +
+                     fVal2 * (float)*(double *)(iVal1 + 0x20));
+  local_10 = (double)(arg4 * (float)*(double *)(iVal6 + 0x80) +
+                     fVal5 * (float)*(double *)(iVal6 + 0x28) +
+                     fVal3 * (float)*(double *)(iVal1 + 0x80) +
+                     fVal2 * (float)*(double *)(iVal1 + 0x28));
+  local_8 = (double)(arg4 * (float)*(double *)(iVal6 + 0x88) +
+                    fVal5 * (float)*(double *)(iVal6 + 0x30) +
+                    fVal3 * (float)*(double *)(iVal1 + 0x88) +
+                    fVal2 * (float)*(double *)(iVal1 + 0x30));
+  dPtr7 = &local_18;
+  for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
+    *arg1 = *(uint32_t *)dPtr7;
+    dPtr7 = (double *)((int32_t)dPtr7 + 4);
+    arg1 = arg1 + 1;
   }
   return;
 }

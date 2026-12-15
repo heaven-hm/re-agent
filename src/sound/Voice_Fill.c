@@ -3,7 +3,7 @@
  *
  * Name      : Voice_Fill
  * Module    : sound
- * Signature : void Voice_Fill(int32_t parameter1,int32_t parameter2)
+ * Signature : void Voice_Fill(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,113 +15,114 @@
  */
 #include "sound.h"
 
-void Voice_Fill(int32_t parameter1,int32_t parameter2)
+void Voice_Fill(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  int32_t unaffectedRegister;
-  uint32_t *unsignedPointer6;
-  uint8_t *unsignedPointer7;
-  int32_t integerValue8;
-  uint32_t unsignedValue9;
-  uint8_t localValue_8 [4];
-  uint8_t localValue_4 [4];
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  int32_t unaffESI;
+  int32_t unaffEDI;
+  uint32_t *uPtr6;
+  uint8_t *uPtr7;
+  int32_t iVal8;
+  uint32_t uVal9;
+  uint8_t local_8 [4];
+  uint8_t local_4 [4];
 
-  integerValue1 = (int32_t)*(int16_t *)(*(int32_t *)(parameter1 + 0xc) + 0x18) *
-          (int32_t)*(int16_t *)(*(int32_t *)(parameter1 + 0xc) + 0x16);
-  integerValue1 = (int32_t)(integerValue1 + (integerValue1 >> 0x1f & 7U)) >> 3;
-  if (*(int32_t *)(parameter1 + 0x3c) != 2) {
-    unsignedValue9 = 0;
-    unsignedPointer7 = localValue_4;
-    integerValue8 = 0;
-    integerValue2 = (**(CodePointer **)(**(int32_t **)(parameter1 + 0x10) + 0x2c))
-                      (*(int32_t **)(parameter1 + 0x10),0,0,localValue_8,unsignedPointer7,0,0,2);
-    if (integerValue2 != 0) {
-      *(uint32_t *)(parameter1 + 0x3c) = 0xffffffff;
+  iVal1 = (int32_t)*(int16_t *)(*(int32_t *)(arg1 + 0xc) + 0x18) *
+          (int32_t)*(int16_t *)(*(int32_t *)(arg1 + 0xc) + 0x16);
+  iVal1 = (int32_t)(iVal1 + (iVal1 >> 0x1f & 7U)) >> 3;
+  if (*(int32_t *)(arg1 + 0x3c) != 2) {
+    uVal9 = 0;
+    uPtr7 = local_4;
+    iVal8 = 0;
+    iVal2 = (**(CodePointer **)(**(int32_t **)(arg1 + 0x10) + 0x2c))
+                      (*(int32_t **)(arg1 + 0x10),0,0,local_8,uPtr7,0,0,2);
+    if (iVal2 != 0) {
+      *(uint32_t *)(arg1 + 0x3c) = 0xffffffff;
       return;
     }
-    while (parameter2 != 0) {
-      if (unaffectedRegister < 0) {
-        integerValue2 = 0;
+    while (arg2 != 0) {
+      if (unaffEDI < 0) {
+        iVal2 = 0;
       }
       else {
-        integerValue2 = unaffectedRegister - *(int32_t *)(parameter1 + 0x28);
-        if (unaffectedRegister <= integerValue2) {
-          integerValue2 = unaffectedRegister;
+        iVal2 = unaffESI - *(int32_t *)(arg1 + 0x28);
+        if (unaffEDI <= iVal2) {
+          iVal2 = unaffEDI;
         }
       }
-      unsignedPointer6 = (uint32_t *)(*(int32_t *)(parameter1 + 0x28) * integerValue1 + integerValue8);
-      if (unsignedPointer7 == (uint8_t *)0x0) {
-        if (integerValue2 < 0) {
-          integerValue2 = 0;
+      uPtr6 = (uint32_t *)(*(int32_t *)(arg1 + 0x28) * iVal1 + iVal8);
+      if (uPtr7 == (uint8_t *)0x0) {
+        if (iVal2 < 0) {
+          iVal2 = 0;
         }
         else {
-          integerValue4 = *(int32_t *)(*(int32_t *)(parameter1 + 0xc) + 0x20) - *(int32_t *)(parameter1 + 0x24);
-          if (integerValue4 < integerValue2) {
-            integerValue2 = integerValue4;
+          iVal4 = *(int32_t *)(*(int32_t *)(arg1 + 0xc) + 0x20) - *(int32_t *)(arg1 + 0x24);
+          if (iVal4 < iVal2) {
+            iVal2 = iVal4;
           }
-          if (integerValue2 != 0) {
-            if (*(int16_t *)(*(int32_t *)(parameter1 + 0xc) + 0x14) == 2) {
+          if (iVal2 != 0) {
+            if (*(int16_t *)(*(int32_t *)(arg1 + 0xc) + 0x14) == 2) {
               Voice_ReadAdpcm();
             }
             else {
-              Voice_ReadPcm(unsignedPointer6,parameter1,integerValue2,integerValue1);
+              Voice_ReadPcm(uPtr6,arg1,iVal2,iVal1);
             }
           }
         }
-        *(int32_t *)(parameter1 + 0x24) = *(int32_t *)(parameter1 + 0x24) + integerValue2;
+        *(int32_t *)(arg1 + 0x24) = *(int32_t *)(arg1 + 0x24) + iVal2;
       }
       else {
-        for (unsignedValue3 = (uint32_t)(integerValue2 * integerValue1) >> 2; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-          *unsignedPointer6 = 0;
-          unsignedPointer6 = unsignedPointer6 + 1;
+        for (uVal3 = (uint32_t)(iVal2 * iVal1) >> 2; uVal3 != 0; uVal3 = uVal3 - 1) {
+          *uPtr6 = 0;
+          uPtr6 = uPtr6 + 1;
         }
-        for (unsignedValue3 = integerValue2 * integerValue1 & 3; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-          *(uint8_t *)unsignedPointer6 = 0;
-          unsignedPointer6 = (uint32_t *)((int32_t)unsignedPointer6 + 1);
+        for (uVal3 = iVal2 * iVal1 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
+          *(uint8_t *)uPtr6 = 0;
+          uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
         }
       }
-      integerValue4 = *(int32_t *)(parameter1 + 0x28) + integerValue2;
-      *(int32_t *)(parameter1 + 0x28) = integerValue4;
-      if (unaffectedRegister <= integerValue4) {
-        *(uint32_t *)(parameter1 + 0x28) = 0;
+      iVal4 = *(int32_t *)(arg1 + 0x28) + iVal2;
+      *(int32_t *)(arg1 + 0x28) = iVal4;
+      if (unaffESI <= iVal4) {
+        *(uint32_t *)(arg1 + 0x28) = 0;
       }
-      if (*(int32_t *)(*(int32_t *)(parameter1 + 0xc) + 0x20) <= *(int32_t *)(parameter1 + 0x24)) {
-        if ((*(uint8_t *)(parameter1 + 8) & 0x10) == 0) {
-          if (unsignedPointer7 == (uint8_t *)0x0) {
-            unsignedPointer7 = (uint8_t *)0x1;
-            integerValue4 = (globalData_0054391c * 4000) / 1000 + globalData_00c28c5c;
-            *(int32_t *)(parameter1 + 0x2c) = integerValue4;
-            integerValue5 = *(int32_t *)(parameter1 + 0x20) - integerValue4;
-            if (integerValue5 < 0) {
-              *(int32_t *)(parameter1 + 0x30) = integerValue4 - *(int32_t *)(parameter1 + 0x20);
+      if (*(int32_t *)(*(int32_t *)(arg1 + 0xc) + 0x20) <= *(int32_t *)(arg1 + 0x24)) {
+        if ((*(uint8_t *)(arg1 + 8) & 0x10) == 0) {
+          if (uPtr7 == (uint8_t *)0x0) {
+            uPtr7 = (uint8_t *)0x1;
+            iVal4 = (globalData_0054391c * 4000) / 1000 + globalData_00c28c5c;
+            *(int32_t *)(arg1 + 0x2c) = iVal4;
+            iVal5 = *(int32_t *)(arg1 + 0x20) - iVal4;
+            if (iVal5 < 0) {
+              *(int32_t *)(arg1 + 0x30) = iVal4 - *(int32_t *)(arg1 + 0x20);
             }
             else {
-              *(int32_t *)(parameter1 + 0x30) = integerValue5;
+              *(int32_t *)(arg1 + 0x30) = iVal5;
             }
           }
         }
         else {
-          File_Seek(*(uint32_t *)(parameter1 + 0x18),0x14,0);
-          File_Flush(*(uint32_t *)(parameter1 + 0x18));
-          *(uint32_t *)(parameter1 + 0x24) = 0;
-          Adpcm_Init(parameter1 + 0x40,(int32_t)*(int16_t *)(*(int32_t *)(parameter1 + 0xc) + 0x18));
+          File_Seek(*(uint32_t *)(arg1 + 0x18),0x14,0);
+          File_Flush(*(uint32_t *)(arg1 + 0x18));
+          *(uint32_t *)(arg1 + 0x24) = 0;
+          Adpcm_Init(arg1 + 0x40,(int32_t)*(int16_t *)(*(int32_t *)(arg1 + 0xc) + 0x18));
         }
       }
-      unaffectedRegister = unaffectedRegister - integerValue2;
-      parameter2 = unaffectedRegister;
+      unaffEDI = unaffEDI - iVal2;
+      arg2 = unaffEDI;
     }
-    integerValue2 = 0;
-    integerValue1 = (**(CodePointer **)(**(int32_t **)(parameter1 + 0x10) + 0x4c))
-                      (*(int32_t **)(parameter1 + 0x10),integerValue8,unsignedValue9,0);
-    if (integerValue1 != 0) {
-      *(uint32_t *)(parameter1 + 0x3c) = 0xffffffff;
+    iVal2 = 0;
+    iVal1 = (**(CodePointer **)(**(int32_t **)(arg1 + 0x10) + 0x4c))
+                      (*(int32_t **)(arg1 + 0x10),iVal8,uVal9,0);
+    if (iVal1 != 0) {
+      *(uint32_t *)(arg1 + 0x3c) = 0xffffffff;
       return;
     }
-    *(uint32_t *)(parameter1 + 0x3c) = (uint32_t)(integerValue2 != 0);
+    *(uint32_t *)(arg1 + 0x3c) = (uint32_t)(iVal2 != 0);
   }
   return;
 }

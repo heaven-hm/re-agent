@@ -18,15 +18,15 @@
 void CD_Open(void)
 {
   MCIERROR MVar1;
-  uint8_t localValue_14 [4];
-  uint32_t localValue_10;
-  char *localValue_c;
+  uint8_t local_14 [4];
+  uint32_t local_10;
+  char *local_c;
 
-  localValue_c = string_cdaudio_005439e4;
-  MVar1 = mciSendCommandA(0,0x803,0x2000,(dwordData_PTR)localValue_14);
+  local_c = string_cdaudio_005439e4;
+  MVar1 = mciSendCommandA(0,0x803,0x2000,(dwordData_PTR)local_14);
   if (MVar1 == 0) {
     globalData_006840e8 = 1;
-    globalData_005ca130 = localValue_10;
+    globalData_005ca130 = local_10;
     globalData_005ca188 = 0;
     globalData_00676ab4 = 0;
   }

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC12D
  * Module    : unknown
- * Signature : int32_t Unresolved_004AC12D(uint32_t parameter1,char *parameter2,char *parameter3)
+ * Signature : int32_t Unresolved_004AC12D(uint32_t arg1,char *arg2,char *arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004AC12D(uint32_t parameter1,char *parameter2,char *parameter3)
+int32_t Unresolved_004AC12D(uint32_t arg1,char *arg2,char *arg3)
 {
-  int32_t *pointerValue1;
-  uint8_t *bytePointer2;
-  char characterValue3;
-  uint8_t byteValue4;
+  int32_t *ptrVal1;
+  uint8_t *bPtr2;
+  char cVal3;
+  uint8_t bVal4;
   BOOL BVar5;
   DWORD DVar6;
-  int32_t integerValue7;
-  char *codePointer8;
-  DWORD localValue_10;
-  char *localValue_c;
-  char localValue_5;
+  int32_t iVal7;
+  char *cPtr8;
+  DWORD local_10;
+  char *local_c;
+  char local_5;
 
-  if (parameter1 < globalData_00c32540) {
-    integerValue7 = (parameter1 & 0x1f) * 8;
-    pointerValue1 = &globalData_00c32440 + ((int32_t)parameter1 >> 5);
-    byteValue4 = *(uint8_t *)((&globalData_00c32440)[(int32_t)parameter1 >> 5] + integerValue7 + 4);
-    if ((byteValue4 & 1) != 0) {
-      localValue_c = (char *)0x0;
-      if ((parameter3 == (char *)0x0) || ((byteValue4 & 2) != 0)) {
+  if (arg1 < globalData_00c32540) {
+    iVal7 = (arg1 & 0x1f) * 8;
+    ptrVal1 = &globalData_00c32440 + ((int32_t)arg1 >> 5);
+    bVal4 = *(uint8_t *)((&globalData_00c32440)[(int32_t)arg1 >> 5] + iVal7 + 4);
+    if ((bVal4 & 1) != 0) {
+      local_c = (char *)0x0;
+      if ((arg3 == (char *)0x0) || ((bVal4 & 2) != 0)) {
         return 0;
       }
-      codePointer8 = parameter2;
-      if (((byteValue4 & 0x48) != 0) &&
-         (characterValue3 = *(char *)((&globalData_00c32440)[(int32_t)parameter1 >> 5] + integerValue7 + 5), characterValue3 != '\n')) {
-        parameter3 = (char *)((int32_t)parameter3 - 1);
-        *parameter2 = characterValue3;
-        codePointer8 = parameter2 + 1;
-        localValue_c = (char *)0x1;
-        *(uint8_t *)(*pointerValue1 + 5 + integerValue7) = 10;
+      cPtr8 = arg2;
+      if (((bVal4 & 0x48) != 0) &&
+         (cVal3 = *(char *)((&globalData_00c32440)[(int32_t)arg1 >> 5] + iVal7 + 5), cVal3 != '\n')) {
+        arg3 = (char *)((int32_t)arg3 - 1);
+        *arg2 = cVal3;
+        cPtr8 = arg2 + 1;
+        local_c = (char *)0x1;
+        *(uint8_t *)(*ptrVal1 + 5 + iVal7) = 10;
       }
-      BVar5 = ReadFile(*(HANDLE *)(*pointerValue1 + integerValue7),codePointer8,(DWORD)parameter3,&localValue_10,
+      BVar5 = ReadFile(*(HANDLE *)(*ptrVal1 + iVal7),cPtr8,(DWORD)arg3,&local_10,
                        (LPOVERLAPPED)0x0);
       if (BVar5 == 0) {
         DVar6 = GetLastError();
@@ -62,77 +62,77 @@ int32_t Unresolved_004AC12D(uint32_t parameter1,char *parameter2,char *parameter
         Unresolved_004ABC46(DVar6);
         return -1;
       }
-      localValue_c = (char *)((int32_t)localValue_c + localValue_10);
-      byteValue4 = *(uint8_t *)(*pointerValue1 + 4 + integerValue7);
-      if ((byteValue4 & 0x80) != 0) {
-        if ((localValue_10 == 0) || (*parameter2 != '\n')) {
-          byteValue4 = byteValue4 & 0xfb;
+      local_c = (char *)((int32_t)local_c + local_10);
+      bVal4 = *(uint8_t *)(*ptrVal1 + 4 + iVal7);
+      if ((bVal4 & 0x80) != 0) {
+        if ((local_10 == 0) || (*arg2 != '\n')) {
+          bVal4 = bVal4 & 0xfb;
         }
         else {
-          byteValue4 = byteValue4 | 4;
+          bVal4 = bVal4 | 4;
         }
-        *(uint8_t *)(*pointerValue1 + 4 + integerValue7) = byteValue4;
-        parameter3 = parameter2;
-        localValue_c = parameter2 + (int32_t)localValue_c;
-        codePointer8 = parameter2;
-        if (parameter2 < localValue_c) {
+        *(uint8_t *)(*ptrVal1 + 4 + iVal7) = bVal4;
+        arg3 = arg2;
+        local_c = arg2 + (int32_t)local_c;
+        cPtr8 = arg2;
+        if (arg2 < local_c) {
           do {
-            characterValue3 = *parameter3;
-            if (characterValue3 == '\x1a') {
-              bytePointer2 = (uint8_t *)(*pointerValue1 + 4 + integerValue7);
-              byteValue4 = *bytePointer2;
-              if ((byteValue4 & 0x40) == 0) {
-                *bytePointer2 = byteValue4 | 2;
+            cVal3 = *arg3;
+            if (cVal3 == '\x1a') {
+              bPtr2 = (uint8_t *)(*ptrVal1 + 4 + iVal7);
+              bVal4 = *bPtr2;
+              if ((bVal4 & 0x40) == 0) {
+                *bPtr2 = bVal4 | 2;
               }
               break;
             }
-            if (characterValue3 == '\r') {
-              if (parameter3 < localValue_c + -1) {
-                if (parameter3[1] == '\n') {
-                  parameter3 = parameter3 + 2;
+            if (cVal3 == '\r') {
+              if (arg3 < local_c + -1) {
+                if (arg3[1] == '\n') {
+                  arg3 = arg3 + 2;
                   goto label_004ac2c3;
                 }
-                *codePointer8 = '\r';
-                codePointer8 = codePointer8 + 1;
-                parameter3 = parameter3 + 1;
+                *cPtr8 = '\r';
+                cPtr8 = cPtr8 + 1;
+                arg3 = arg3 + 1;
               }
               else {
-                parameter3 = parameter3 + 1;
-                BVar5 = ReadFile(*(HANDLE *)(*pointerValue1 + integerValue7),&localValue_5,1,&localValue_10,(LPOVERLAPPED)0x0
+                arg3 = arg3 + 1;
+                BVar5 = ReadFile(*(HANDLE *)(*ptrVal1 + iVal7),&local_5,1,&local_10,(LPOVERLAPPED)0x0
                                 );
-                if (((BVar5 == 0) && (DVar6 = GetLastError(), DVar6 != 0)) || (localValue_10 == 0)) {
+                if (((BVar5 == 0) && (DVar6 = GetLastError(), DVar6 != 0)) || (local_10 == 0)) {
 label_004ac2dd:
-                  *codePointer8 = '\r';
+                  *cPtr8 = '\r';
 label_004ac2e0:
-                  codePointer8 = codePointer8 + 1;
+                  cPtr8 = cPtr8 + 1;
                 }
-                else if ((*(uint8_t *)(*pointerValue1 + 4 + integerValue7) & 0x48) == 0) {
-                  if ((codePointer8 == parameter2) && (localValue_5 == '\n')) {
+                else if ((*(uint8_t *)(*ptrVal1 + 4 + iVal7) & 0x48) == 0) {
+                  if ((cPtr8 == arg2) && (local_5 == '\n')) {
 label_004ac2c3:
-                    *codePointer8 = '\n';
+                    *cPtr8 = '\n';
                     goto label_004ac2e0;
                   }
-                  Unresolved_004A6D7D(parameter1,0xffffffff,1);
-                  if (localValue_5 != '\n') goto label_004ac2dd;
+                  Unresolved_004A6D7D(arg1,0xffffffff,1);
+                  if (local_5 != '\n') goto label_004ac2dd;
                 }
                 else {
-                  if (localValue_5 == '\n') goto label_004ac2c3;
-                  *codePointer8 = '\r';
-                  codePointer8 = codePointer8 + 1;
-                  *(char *)(*pointerValue1 + 5 + integerValue7) = localValue_5;
+                  if (local_5 == '\n') goto label_004ac2c3;
+                  *cPtr8 = '\r';
+                  cPtr8 = cPtr8 + 1;
+                  *(char *)(*ptrVal1 + 5 + iVal7) = local_5;
                 }
               }
             }
             else {
-              *codePointer8 = characterValue3;
-              codePointer8 = codePointer8 + 1;
-              parameter3 = parameter3 + 1;
+              *cPtr8 = cVal3;
+              cPtr8 = cPtr8 + 1;
+              arg3 = arg3 + 1;
             }
-          } while (parameter3 < localValue_c);
+          } while (arg3 < local_c);
         }
-        localValue_c = (char *)((int32_t)codePointer8 - (int32_t)parameter2);
+        local_c = (char *)((int32_t)cPtr8 - (int32_t)arg2);
       }
-      return (int32_t)localValue_c;
+      return (int32_t)local_c;
     }
   }
   globalData_00936068 = 0;

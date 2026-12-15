@@ -3,7 +3,7 @@
  *
  * Name      : crt_fread
  * Module    : core
- * Signature : uint32_t crt_fread(uint8_t *parameter1,uint32_t parameter2,uint32_t parameter3,int32_t *parameter4)
+ * Signature : uint32_t crt_fread(uint8_t *arg1,uint32_t arg2,uint32_t arg3,int32_t *arg4)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,70 +15,70 @@
  */
 #include "core.h"
 
-uint32_t crt_fread(uint8_t *parameter1,uint32_t parameter2,uint32_t parameter3,int32_t *parameter4)
+uint32_t crt_fread(uint8_t *arg1,uint32_t arg2,uint32_t arg3,int32_t *arg4)
 {
-  int32_t *pointerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint8_t *unsignedPointer4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
+  int32_t *ptrVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint8_t *uPtr4;
+  uint32_t uVal5;
+  uint32_t uVal6;
 
-  pointerValue1 = parameter4;
-  unsignedValue5 = parameter2 * parameter3;
-  if (unsignedValue5 == 0) {
+  ptrVal1 = arg4;
+  uVal5 = arg2 * arg3;
+  if (uVal5 == 0) {
     return 0;
   }
-  unsignedPointer4 = parameter1;
-  parameter1 = (uint8_t *)unsignedValue5;
-  if ((*(uint16_t *)(parameter4 + 3) & 0x10c) == 0) {
-    parameter4 = (int32_t *)0x1000;
+  uPtr4 = arg1;
+  arg1 = (uint8_t *)uVal5;
+  if ((*(uint16_t *)(arg4 + 3) & 0x10c) == 0) {
+    arg4 = (int32_t *)0x1000;
   }
   else {
-    parameter4 = (int32_t *)parameter4[6];
+    arg4 = (int32_t *)arg4[6];
   }
   do {
-    if (((*(uint16_t *)(pointerValue1 + 3) & 0x10c) == 0) || (unsignedValue2 = pointerValue1[1], unsignedValue2 == 0)) {
-      if (parameter1 < parameter4) {
-        integerValue3 = Unresolved_004A6CA4(pointerValue1);
-        if (integerValue3 == -1) goto label_00516d6d;
-        *unsignedPointer4 = (char)integerValue3;
-        parameter4 = (int32_t *)pointerValue1[6];
-        unsignedPointer4 = unsignedPointer4 + 1;
-        parameter1 = (uint8_t *)((int32_t)parameter1 - 1);
+    if (((*(uint16_t *)(ptrVal1 + 3) & 0x10c) == 0) || (uVal2 = ptrVal1[1], uVal2 == 0)) {
+      if (arg1 < arg4) {
+        iVal3 = Unresolved_004A6CA4(ptrVal1);
+        if (iVal3 == -1) goto label_00516d6d;
+        *uPtr4 = (char)iVal3;
+        arg4 = (int32_t *)ptrVal1[6];
+        uPtr4 = uPtr4 + 1;
+        arg1 = (uint8_t *)((int32_t)arg1 - 1);
       }
       else {
-        unsignedValue2 = (uint32_t)parameter1;
-        if (parameter4 != (int32_t *)0x0) {
-          unsignedValue2 = (int32_t)parameter1 - (uint32_t)parameter1 % (uint32_t)parameter4;
+        uVal2 = (uint32_t)arg1;
+        if (arg4 != (int32_t *)0x0) {
+          uVal2 = (int32_t)arg1 - (uint32_t)arg1 % (uint32_t)arg4;
         }
-        integerValue3 = Unresolved_004AC12D(pointerValue1[4],unsignedPointer4,unsignedValue2);
-        if (integerValue3 == 0) {
-          pointerValue1[3] = pointerValue1[3] | 0x10;
+        iVal3 = Unresolved_004AC12D(ptrVal1[4],uPtr4,uVal2);
+        if (iVal3 == 0) {
+          ptrVal1[3] = ptrVal1[3] | 0x10;
 label_00516d6d:
-          return (unsignedValue5 - (int32_t)parameter1) / parameter2;
+          return (uVal5 - (int32_t)arg1) / arg2;
         }
-        if (integerValue3 == -1) {
-          pointerValue1[3] = pointerValue1[3] | 0x20;
+        if (iVal3 == -1) {
+          ptrVal1[3] = ptrVal1[3] | 0x20;
           goto label_00516d6d;
         }
-        parameter1 = (uint8_t *)((int32_t)parameter1 - integerValue3);
-        unsignedPointer4 = unsignedPointer4 + integerValue3;
+        arg1 = (uint8_t *)((int32_t)arg1 - iVal3);
+        uPtr4 = uPtr4 + iVal3;
       }
     }
     else {
-      unsignedValue6 = (uint32_t)parameter1;
-      if (unsignedValue2 <= parameter1) {
-        unsignedValue6 = unsignedValue2;
+      uVal6 = (uint32_t)arg1;
+      if (uVal2 <= arg1) {
+        uVal6 = uVal2;
       }
-      Unresolved_004AA7B0(unsignedPointer4,*pointerValue1,unsignedValue6);
-      parameter1 = (uint8_t *)((int32_t)parameter1 - unsignedValue6);
-      pointerValue1[1] = pointerValue1[1] - unsignedValue6;
-      *pointerValue1 = *pointerValue1 + unsignedValue6;
-      unsignedPointer4 = unsignedPointer4 + unsignedValue6;
+      Unresolved_004AA7B0(uPtr4,*ptrVal1,uVal6);
+      arg1 = (uint8_t *)((int32_t)arg1 - uVal6);
+      ptrVal1[1] = ptrVal1[1] - uVal6;
+      *ptrVal1 = *ptrVal1 + uVal6;
+      uPtr4 = uPtr4 + uVal6;
     }
-    if (parameter1 == (uint8_t *)0x0) {
-      return parameter3;
+    if (arg1 == (uint8_t *)0x0) {
+      return arg3;
     }
   } while( true );
 }

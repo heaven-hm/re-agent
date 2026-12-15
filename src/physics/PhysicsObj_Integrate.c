@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_Integrate
  * Module    : physics
- * Signature : uint32_t PhysicsObj_Integrate(int32_t parameter1,float parameter2,float parameter3,float parameter4)
+ * Signature : uint32_t PhysicsObj_Integrate(int32_t arg1,float arg2,float arg3,float arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObj_Integrate(int32_t parameter1,float parameter2,float parameter3,float parameter4)
+uint32_t PhysicsObj_Integrate(int32_t arg1,float arg2,float arg3,float arg4)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  float localValue_18;
-  float localValue_14;
-  float localValue_10;
-  uint32_t localValue_c;
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  float local_18;
+  float local_14;
+  float local_10;
+  uint32_t local_c;
+  uint32_t local_8;
+  uint32_t local_4;
 
-  localValue_c = 0;
-  localValue_8 = 0;
-  localValue_4 = 0;
-  integerValue1 = parameter1 + 0xf0;
-  localValue_10 = -(parameter2 * *(float *)(*(int32_t *)(parameter1 + 0x1b4) + 8));
-  localValue_18 = localValue_10 * *(float *)(parameter1 + 0x88);
-  localValue_14 = localValue_10 * *(float *)(parameter1 + 0x8c);
-  localValue_10 = localValue_10 * *(float *)(parameter1 + 0x90);
-  Body_AddForce(integerValue1,&localValue_18);
-  unsignedValue2 = Body_Integrate(integerValue1,parameter1 + 0x70);
-  *(float *)(parameter1 + 0x120) = *(float *)(parameter1 + 0x120) * parameter4;
-  *(float *)(parameter1 + 0x124) = *(float *)(parameter1 + 0x124) * parameter4;
-  *(float *)(parameter1 + 0x128) = *(float *)(parameter1 + 0x128) * parameter4;
-  *(float *)(parameter1 + 0x108) = *(float *)(parameter1 + 0x108) * parameter3;
-  *(float *)(parameter1 + 0x10c) = *(float *)(parameter1 + 0x10c) * parameter3;
-  *(float *)(parameter1 + 0x110) = *(float *)(parameter1 + 0x110) * parameter3;
-  Body_Update(integerValue1);
-  return unsignedValue2;
+  local_c = 0;
+  local_8 = 0;
+  local_4 = 0;
+  iVal1 = arg1 + 0xf0;
+  local_10 = -(arg2 * *(float *)(*(int32_t *)(arg1 + 0x1b4) + 8));
+  local_18 = local_10 * *(float *)(arg1 + 0x88);
+  local_14 = local_10 * *(float *)(arg1 + 0x8c);
+  local_10 = local_10 * *(float *)(arg1 + 0x90);
+  Body_AddForce(iVal1,&local_18);
+  uVal2 = Body_Integrate(iVal1,arg1 + 0x70);
+  *(float *)(arg1 + 0x120) = *(float *)(arg1 + 0x120) * arg4;
+  *(float *)(arg1 + 0x124) = *(float *)(arg1 + 0x124) * arg4;
+  *(float *)(arg1 + 0x128) = *(float *)(arg1 + 0x128) * arg4;
+  *(float *)(arg1 + 0x108) = *(float *)(arg1 + 0x108) * arg3;
+  *(float *)(arg1 + 0x10c) = *(float *)(arg1 + 0x10c) * arg3;
+  *(float *)(arg1 + 0x110) = *(float *)(arg1 + 0x110) * arg3;
+  Body_Update(iVal1);
+  return uVal2;
 }

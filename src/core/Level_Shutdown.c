@@ -17,26 +17,26 @@
 
 void Level_Shutdown(void)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  int32_t *pointerValue3;
-  uint32_t *unsignedPointer4;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint16_t extraOutVar02;
+  uint16_t extraOutVar03;
+  int32_t *ptrVal3;
+  uint32_t *uPtr4;
 
-  unsignedPointer4 = &globalData_00a70ca8;
+  uPtr4 = &globalData_00a70ca8;
   do {
-    unsignedPointer1 = (uint32_t *)*unsignedPointer4;
-    for (unsignedPointer2 = *(uint32_t **)*unsignedPointer4; unsignedPointer2 != (uint32_t *)0x0;
-        unsignedPointer2 = (uint32_t *)*unsignedPointer2) {
-      TaskNote_Free(unsignedPointer1);
-      unsignedPointer1 = unsignedPointer2;
+    uPtr1 = (uint32_t *)*uPtr4;
+    for (uPtr2 = *(uint32_t **)*uPtr4; uPtr2 != (uint32_t *)0x0;
+        uPtr2 = (uint32_t *)*uPtr2) {
+      TaskNote_Free(uPtr1);
+      uPtr1 = uPtr2;
     }
-    unsignedPointer4 = unsignedPointer4 + 3;
-  } while ((int32_t)unsignedPointer4 < 0xa7186c);
+    uPtr4 = uPtr4 + 3;
+  } while ((int32_t)uPtr4 < 0xa7186c);
   ParamType_Free(globalData_00a70c70);
   ParamType_Free(globalData_00a70c8c);
   ParamType_Free(globalData_00a75898);
@@ -73,18 +73,18 @@ void Level_Shutdown(void)
   globalData_0054dda8 = 0xff;
   globalData_0054ddac = 0xff;
   globalData_0054ddb0 = 0xff;
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054dd0e) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054dd10) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054dd12) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054dd14) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054dd0c) & 0xFFFFULL))));
-  pointerValue3 = &globalData_00a71890;
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054dd0e) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054dd10) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054dd12) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054dd14) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054dd0c) & 0xFFFFULL))));
+  ptrVal3 = &globalData_00a71890;
   do {
-    if (*pointerValue3 != 0) {
-      TaskRef_Remove(*pointerValue3);
-      *pointerValue3 = 0;
+    if (*ptrVal3 != 0) {
+      TaskRef_Remove(*ptrVal3);
+      *ptrVal3 = 0;
     }
-    pointerValue3 = pointerValue3 + 1;
-  } while ((int32_t)pointerValue3 < 0xa75890);
+    ptrVal3 = ptrVal3 + 1;
+  } while ((int32_t)ptrVal3 < 0xa75890);
   return;
 }

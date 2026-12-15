@@ -3,7 +3,7 @@
  *
  * Name      : Resource_GetTime
  * Module    : core
- * Signature : uint32_t Resource_GetTime(uint32_t *parameter1,int32_t parameter2)
+ * Signature : uint32_t Resource_GetTime(uint32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "core.h"
 
-uint32_t Resource_GetTime(uint32_t *parameter1,int32_t parameter2)
+uint32_t Resource_GetTime(uint32_t *arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
 
-  integerValue1 = parameter2;
-  integerValue2 = Resource_IsLoaded(parameter2,&parameter2);
-  if (integerValue2 == 0) {
-    unsignedValue3 = File_GetTime(parameter1,integerValue1);
-    return unsignedValue3;
+  iVal1 = arg2;
+  iVal2 = Resource_IsLoaded(arg2,&arg2);
+  if (iVal2 == 0) {
+    uVal3 = File_GetTime(arg1,iVal1);
+    return uVal3;
   }
-  *parameter1 = *(uint32_t *)(parameter2 + 0x23c);
-  parameter1[1] = *(uint32_t *)(parameter2 + 0x240);
+  *arg1 = *(uint32_t *)(arg2 + 0x23c);
+  arg1[1] = *(uint32_t *)(arg2 + 0x240);
   return 0;
 }

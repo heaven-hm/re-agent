@@ -3,7 +3,7 @@
  *
  * Name      : Sector_FloodPortals
  * Module    : world
- * Signature : void Sector_FloodPortals(int32_t *parameter1,float *parameter2,float *parameter3,int32_t parameter4)
+ * Signature : void Sector_FloodPortals(int32_t *arg1,float *arg2,float *arg3,int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,80 +15,80 @@
  */
 #include "world.h"
 
-void Sector_FloodPortals(int32_t *parameter1,float *parameter2,float *parameter3,int32_t parameter4)
+void Sector_FloodPortals(int32_t *arg1,float *arg2,float *arg3,int32_t arg4)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t *pointerValue4;
-  int32_t integerValue5;
-  int32_t *pointerValue6;
-  int32_t integerValue7;
-  int32_t integerValue8;
-  int32_t localValue_24;
-  int32_t localValue_20;
-  float localValue_10;
-  float localValue_c;
-  float localValue_8;
-  float localValue_4;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t *ptrVal4;
+  int32_t iVal5;
+  int32_t *ptrVal6;
+  int32_t iVal7;
+  int32_t iVal8;
+  int32_t local_24;
+  int32_t local_20;
+  float local_10;
+  float local_c;
+  float local_8;
+  float local_4;
 
-  integerValue1 = *(int32_t *)(*(int32_t *)(*(int32_t *)(parameter1[0x1b] + parameter4 * 4) + 0xc) + 0xc);
-  localValue_24 = 0;
-  if (0 < *(int16_t *)(integerValue1 + 0x84)) {
-    localValue_20 = 0;
+  iVal1 = *(int32_t *)(*(int32_t *)(*(int32_t *)(arg1[0x1b] + arg4 * 4) + 0xc) + 0xc);
+  local_24 = 0;
+  if (0 < *(int16_t *)(iVal1 + 0x84)) {
+    local_20 = 0;
     do {
-      integerValue2 = *(int32_t *)(*(int32_t *)(integerValue1 + 0x98) + 0x10 + localValue_20);
-      integerValue5 = Portal_GetScreenRect(parameter1,parameter4,localValue_24,parameter2,parameter3,&localValue_8,&localValue_10);
-      if (integerValue5 != 0) {
-        if (localValue_8 <= *parameter2) {
-          localValue_8 = *parameter2;
+      iVal2 = *(int32_t *)(*(int32_t *)(iVal1 + 0x98) + 0x10 + local_20);
+      iVal5 = Portal_GetScreenRect(arg1,arg4,local_24,arg2,arg3,&local_8,&local_10);
+      if (iVal5 != 0) {
+        if (local_8 <= *arg2) {
+          local_8 = *arg2;
         }
-        if (localValue_4 <= parameter2[1]) {
-          localValue_4 = parameter2[1];
+        if (local_4 <= arg2[1]) {
+          local_4 = arg2[1];
         }
-        if (*parameter3 <= localValue_10) {
-          localValue_10 = *parameter3;
+        if (*arg3 <= local_10) {
+          local_10 = *arg3;
         }
-        pointerValue6 = globalData_00a5e354;
-        pointerValue4 = globalData_00a5e354;
-        if (parameter3[1] <= localValue_c) {
-          localValue_c = parameter3[1];
+        ptrVal6 = globalData_00a5e354;
+        ptrVal4 = globalData_00a5e354;
+        if (arg3[1] <= local_c) {
+          local_c = arg3[1];
         }
         do {
-          if (pointerValue4 == (int32_t *)0x0) break;
-          if (pointerValue4 != parameter1) {
-            integerValue5 = ModelObj_GetLOD(pointerValue4);
-            if (integerValue5 != -1) {
-              integerValue7 = 0;
-              integerValue3 = *(int32_t *)(*(int32_t *)(*(int32_t *)(pointerValue4[0x1b] + integerValue5 * 4) + 0xc) + 0xc);
-              if (0 < *(int16_t *)(integerValue3 + 0x84)) {
-                integerValue8 = 0;
+          if (ptrVal4 == (int32_t *)0x0) break;
+          if (ptrVal4 != arg1) {
+            iVal5 = ModelObj_GetLOD(ptrVal4);
+            if (iVal5 != -1) {
+              iVal7 = 0;
+              iVal3 = *(int32_t *)(*(int32_t *)(*(int32_t *)(ptrVal4[0x1b] + iVal5 * 4) + 0xc) + 0xc);
+              if (0 < *(int16_t *)(iVal3 + 0x84)) {
+                iVal8 = 0;
                 do {
-                  if (*(int32_t *)(*(int32_t *)(integerValue3 + 0x98) + 0x10 + integerValue8) == integerValue2) {
-                    Sector_AddVisible(pointerValue4,&localValue_8,&localValue_10,integerValue5);
+                  if (*(int32_t *)(*(int32_t *)(iVal3 + 0x98) + 0x10 + iVal8) == iVal2) {
+                    Sector_AddVisible(ptrVal4,&local_8,&local_10,iVal5);
                   }
-                  integerValue7 = integerValue7 + 1;
-                  integerValue8 = integerValue8 + 0x14;
-                } while (integerValue7 < *(int16_t *)(integerValue3 + 0x84));
+                  iVal7 = iVal7 + 1;
+                  iVal8 = iVal8 + 0x14;
+                } while (iVal7 < *(int16_t *)(iVal3 + 0x84));
               }
             }
-            pointerValue6 = globalData_00a5e354;
+            ptrVal6 = globalData_00a5e354;
           }
-          if (pointerValue4 == pointerValue6) {
-            if (pointerValue4[0x52] == 0) break;
-            pointerValue4 = *(int32_t **)(pointerValue4[0x52] + 8);
-            integerValue5 = *pointerValue4;
+          if (ptrVal4 == ptrVal6) {
+            if (ptrVal4[0x52] == 0) break;
+            ptrVal4 = *(int32_t **)(ptrVal4[0x52] + 8);
+            iVal5 = *ptrVal4;
           }
           else {
-            pointerValue4 = (int32_t *)*pointerValue4;
-            if (pointerValue4 == (int32_t *)0x0) break;
-            integerValue5 = *pointerValue4;
+            ptrVal4 = (int32_t *)*ptrVal4;
+            if (ptrVal4 == (int32_t *)0x0) break;
+            iVal5 = *ptrVal4;
           }
-        } while (integerValue5 != 0);
+        } while (iVal5 != 0);
       }
-      localValue_20 = localValue_20 + 0x14;
-      localValue_24 = localValue_24 + 1;
-    } while (localValue_24 < *(int16_t *)(integerValue1 + 0x84));
+      local_20 = local_20 + 0x14;
+      local_24 = local_24 + 1;
+    } while (local_24 < *(int16_t *)(iVal1 + 0x84));
   }
   return;
 }

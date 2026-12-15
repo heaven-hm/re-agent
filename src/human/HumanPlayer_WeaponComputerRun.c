@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponComputerRun
  * Module    : human
- * Signature : void HumanPlayer_WeaponComputerRun(int32_t parameter1,int32_t parameter2)
+ * Signature : void HumanPlayer_WeaponComputerRun(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "human.h"
 
-void HumanPlayer_WeaponComputerRun(int32_t parameter1,int32_t parameter2)
+void HumanPlayer_WeaponComputerRun(int32_t arg1,int32_t arg2)
 {
-  uint32_t unsignedValue1;
-  CodePointer *codePointer2;
+  uint32_t uVal1;
+  CodePointer *cPtr2;
 
-  if (*(int32_t *)(parameter2 + 0x2fc) != 0x2d) {
-    *(uint8_t *)(parameter2 + 0x4d0) = 1;
-    unsignedValue1 = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 1;
-    *(uint32_t *)(parameter1 + 0xc) = unsignedValue1;
-    codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 4);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer2;
-    (*codePointer2)(parameter1,parameter2);
+  if (*(int32_t *)(arg2 + 0x2fc) != 0x2d) {
+    *(uint8_t *)(arg2 + 0x4d0) = 1;
+    uVal1 = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 1;
+    *(uint32_t *)(arg1 + 0xc) = uVal1;
+    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 4);
+    *(CodePointer **)(arg1 + 0x14) = cPtr2;
+    (*cPtr2)(arg1,arg2);
   }
   return;
 }

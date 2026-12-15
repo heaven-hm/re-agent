@@ -3,7 +3,7 @@
  *
  * Name      : Smoke_Move
  * Module    : fx
- * Signature : void Smoke_Move(int32_t parameter1,int32_t *parameter2)
+ * Signature : void Smoke_Move(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "fx.h"
 
-void Smoke_Move(int32_t parameter1,int32_t *parameter2)
+void Smoke_Move(int32_t arg1,int32_t *arg2)
 {
-  double *doublePointer1;
-  float *floatPointer2;
-  int32_t integerValue3;
-  double *doublePointer4;
-  double *doublePointer5;
-  double localValue_20;
-  double localValue_18;
-  double localValue_10;
+  double *dPtr1;
+  float *fPtr2;
+  int32_t iVal3;
+  double *dPtr4;
+  double *dPtr5;
+  double local_20;
+  double local_18;
+  double local_10;
 
-  floatPointer2 = (float *)parameter2[1];
-  doublePointer1 = (double *)(parameter1 + 0x40);
-  localValue_20 = (double)(*floatPointer2 * (float)*(double *)(parameter1 + 0x130) +
-                     floatPointer2[1] * (float)*(double *)(parameter1 + 0x138) +
-                     floatPointer2[2] * (float)*(double *)(parameter1 + 0x140));
-  localValue_18 = (double)(floatPointer2[3] * (float)*(double *)(parameter1 + 0x130) +
-                     floatPointer2[4] * (float)*(double *)(parameter1 + 0x138) +
-                     floatPointer2[5] * (float)*(double *)(parameter1 + 0x140));
-  localValue_10 = (double)(floatPointer2[6] * (float)*(double *)(parameter1 + 0x130) +
-                     floatPointer2[7] * (float)*(double *)(parameter1 + 0x138) +
-                     floatPointer2[8] * (float)*(double *)(parameter1 + 0x140));
-  doublePointer4 = &localValue_20;
-  doublePointer5 = doublePointer1;
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *(uint32_t *)doublePointer5 = *(uint32_t *)doublePointer4;
-    doublePointer4 = (double *)((int32_t)doublePointer4 + 4);
-    doublePointer5 = (double *)((int32_t)doublePointer5 + 4);
+  fPtr2 = (float *)arg2[1];
+  dPtr1 = (double *)(arg1 + 0x40);
+  local_20 = (double)(*fPtr2 * (float)*(double *)(arg1 + 0x130) +
+                     fPtr2[1] * (float)*(double *)(arg1 + 0x138) +
+                     fPtr2[2] * (float)*(double *)(arg1 + 0x140));
+  local_18 = (double)(fPtr2[3] * (float)*(double *)(arg1 + 0x130) +
+                     fPtr2[4] * (float)*(double *)(arg1 + 0x138) +
+                     fPtr2[5] * (float)*(double *)(arg1 + 0x140));
+  local_10 = (double)(fPtr2[6] * (float)*(double *)(arg1 + 0x130) +
+                     fPtr2[7] * (float)*(double *)(arg1 + 0x138) +
+                     fPtr2[8] * (float)*(double *)(arg1 + 0x140));
+  dPtr4 = &local_20;
+  dPtr5 = dPtr1;
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *(uint32_t *)dPtr5 = *(uint32_t *)dPtr4;
+    dPtr4 = (double *)((int32_t)dPtr4 + 4);
+    dPtr5 = (double *)((int32_t)dPtr5 + 4);
   }
-  *doublePointer1 = *(double *)*parameter2 + *doublePointer1;
-  *(double *)(parameter1 + 0x48) = *(double *)(*parameter2 + 8) + *(double *)(parameter1 + 0x48);
-  *(double *)(parameter1 + 0x50) = *(double *)(*parameter2 + 0x10) + *(double *)(parameter1 + 0x50);
+  *dPtr1 = *(double *)*arg2 + *dPtr1;
+  *(double *)(arg1 + 0x48) = *(double *)(*arg2 + 8) + *(double *)(arg1 + 0x48);
+  *(double *)(arg1 + 0x50) = *(double *)(*arg2 + 0x10) + *(double *)(arg1 + 0x50);
   return;
 }

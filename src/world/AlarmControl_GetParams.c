@@ -3,7 +3,7 @@
  *
  * Name      : AlarmControl_GetParams
  * Module    : world
- * Signature : void AlarmControl_GetParams(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void AlarmControl_GetParams(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "world.h"
 
-void AlarmControl_GetParams(uint32_t parameter1,uint32_t *parameter2)
+void AlarmControl_GetParams(uint32_t arg1,uint32_t *arg2)
 {
-  *parameter2 = globalData_0057c168;
+  *arg2 = globalData_0057c168;
   return;
 }

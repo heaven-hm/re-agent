@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_Update
  * Module    : menu
- * Signature : void TextBox_Update(int32_t parameter1)
+ * Signature : void TextBox_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "menu.h"
 
-void TextBox_Update(int32_t parameter1)
+void TextBox_Update(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  char characterValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  uint32_t *unsignedPointer6;
-  int32_t integerValue7;
+  int32_t *ptrVal1;
+  char cVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  uint32_t *uPtr6;
+  int32_t iVal7;
 
-  *(uint32_t *)(parameter1 + 0x219c) = 0;
-  globalData_0057bba0 = parameter1;
-  characterValue2 = VarString_HasExpr(parameter1 + 0x21a4);
-  if (characterValue2 != '\0') {
-    VarString_EvalReal(parameter1 + 0x21a4,parameter1);
+  *(uint32_t *)(arg1 + 0x219c) = 0;
+  globalData_0057bba0 = arg1;
+  cVal2 = VarString_HasExpr(arg1 + 0x21a4);
+  if (cVal2 != '\0') {
+    VarString_EvalReal(arg1 + 0x21a4,arg1);
   }
   globalData_0057bba0 = 0;
-  integerValue5 = 0;
-  integerValue7 = parameter1 + 0x9c;
-  if (0 < *(int32_t *)(parameter1 + 0x21a0)) {
+  iVal5 = 0;
+  iVal7 = arg1 + 0x9c;
+  if (0 < *(int32_t *)(arg1 + 0x21a0)) {
     do {
-      unsignedValue3 = MenuManager_GetString(*(uint32_t *)(parameter1 + 0x44),integerValue7);
-      *(uint32_t *)(integerValue7 + 0x104) = unsignedValue3;
-      integerValue7 = integerValue7 + 0x108;
-      integerValue5 = integerValue5 + 1;
-    } while (integerValue5 < *(int32_t *)(parameter1 + 0x21a0));
+      uVal3 = MenuManager_GetString(*(uint32_t *)(arg1 + 0x44),iVal7);
+      *(uint32_t *)(iVal7 + 0x104) = uVal3;
+      iVal7 = iVal7 + 0x108;
+      iVal5 = iVal5 + 1;
+    } while (iVal5 < *(int32_t *)(arg1 + 0x21a0));
   }
-  unsignedPointer6 = *(uint32_t **)(parameter1 + 8);
-  if ((*unsignedPointer6 != 0) && (unsignedPointer6 != (uint32_t *)0x0)) {
+  uPtr6 = *(uint32_t **)(arg1 + 8);
+  if ((*uPtr6 != 0) && (uPtr6 != (uint32_t *)0x0)) {
     do {
-      pointerValue1 = (int32_t *)*unsignedPointer6;
-      if (pointerValue1 == (int32_t *)0x0) {
-        unsignedValue4 = 0;
+      ptrVal1 = (int32_t *)*uPtr6;
+      if (ptrVal1 == (int32_t *)0x0) {
+        uVal4 = 0;
       }
       else {
-        unsignedValue4 = -(uint32_t)(*pointerValue1 != 0) & (uint32_t)pointerValue1;
+        uVal4 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue4;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal4;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      integerValue7 = MenuWindow_GetLoadEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[integerValue7 * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]] != (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[integerValue7 * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]])(unsignedPointer6);
+      iVal7 = MenuWindow_GetLoadEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[iVal7 * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] != (CodePointer *)0x0) {
+        (*(CodePointer *)(&globalData_00a96ae0)[iVal7 * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])(uPtr6);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      unsignedPointer6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-    } while (unsignedPointer6 != (uint32_t *)0x0);
+      uPtr6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+    } while (uPtr6 != (uint32_t *)0x0);
   }
   return;
 }

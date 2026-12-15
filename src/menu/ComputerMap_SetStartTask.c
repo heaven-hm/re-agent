@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_SetStartTask
  * Module    : menu
- * Signature : void ComputerMap_SetStartTask(uint32_t parameter1)
+ * Signature : void ComputerMap_SetStartTask(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "menu.h"
 
-void ComputerMap_SetStartTask(uint32_t parameter1)
+void ComputerMap_SetStartTask(uint32_t arg1)
 {
-  _globalData_005bdd9c = parameter1;
+  _globalData_005bdd9c = arg1;
   return;
 }

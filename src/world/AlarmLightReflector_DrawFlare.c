@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLightReflector_DrawFlare
  * Module    : world
- * Signature : void AlarmLightReflector_DrawFlare(float parameter1,float parameter2)
+ * Signature : void AlarmLightReflector_DrawFlare(float arg1,float arg2)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,61 +15,61 @@
  */
 #include "world.h"
 
-void AlarmLightReflector_DrawFlare(float parameter1,float parameter2)
+void AlarmLightReflector_DrawFlare(float arg1,float arg2)
 {
-  int32_t integerValue1;
-  float floatValue2;
-  long double floatValue3;
-  float localValue_4c;
-  float localValue_48;
-  float localValue_44;
-  float stackFloatValue_40;
-  float stackFloatValue_3c;
-  float stackFloatValue_38;
-  float stackFloatValue_34;
-  float stackFloatValue_30;
-  float stackFloatValue_2c;
-  float stackFloatValue_28;
-  float stackFloatValue_24;
-  float localValue_20;
-  float localValue_1c;
-  double localValue_18;
-  double localValue_10;
-  double localValue_8;
+  int32_t iVal1;
+  float fVal2;
+  long double fVal3;
+  float local_4c;
+  float local_48;
+  float local_44;
+  float stackF_40;
+  float stackF_3c;
+  float stackF_38;
+  float stackF_34;
+  float stackF_30;
+  float stackF_2c;
+  float stackF_28;
+  float stackF_24;
+  float local_20;
+  float local_1c;
+  double local_18;
+  double local_10;
+  double local_8;
 
-  floatValue2 = parameter1;
-  integerValue1 = *(int32_t *)((int32_t)parameter1 + 0x130);
-  Model_GetPoint(&localValue_18,parameter1,parameter2);
-  localValue_18 = localValue_18 + *(double *)((int32_t)floatValue2 + 0x20);
-  localValue_10 = localValue_10 + *(double *)((int32_t)floatValue2 + 0x28);
-  localValue_8 = localValue_8 + *(double *)((int32_t)floatValue2 + 0x30);
-  localValue_20 = *(float *)(integerValue1 + 0x118);
-  localValue_1c = *(float *)(integerValue1 + 0x124);
-  if (0.0 < (_globalData_00bcab08 - *(double *)(integerValue1 + 0x20)) * (double)*(float *)(integerValue1 + 0x10c) +
-            (_globalData_00bcab10 - *(double *)(integerValue1 + 0x28)) * (double)localValue_20 +
-            (_globalData_00bcab18 - *(double *)(integerValue1 + 0x30)) * (double)localValue_1c) {
-    TransContext_Project(&localValue_44,&parameter1,&localValue_18);
-    if (0.0 < parameter1) {
-      localValue_4c = 6144.0;
-      localValue_48 = 6144.0;
-      TransContext_ScaleSize(&localValue_4c,&localValue_4c,parameter1);
-      floatValue3 = (long double)Unresolved_004A56DA();
-      floatValue3 = floatValue3 * (long double)0.31830987 - (long double)0.5;
-      if (floatValue3 < (long double)0.0) {
-        floatValue3 = -floatValue3;
+  fVal2 = arg1;
+  iVal1 = *(int32_t *)((int32_t)arg1 + 0x130);
+  Model_GetPoint(&local_18,arg1,arg2);
+  local_18 = local_18 + *(double *)((int32_t)fVal2 + 0x20);
+  local_10 = local_10 + *(double *)((int32_t)fVal2 + 0x28);
+  local_8 = local_8 + *(double *)((int32_t)fVal2 + 0x30);
+  local_20 = *(float *)(iVal1 + 0x118);
+  local_1c = *(float *)(iVal1 + 0x124);
+  if (0.0 < (_globalData_00bcab08 - *(double *)(iVal1 + 0x20)) * (double)*(float *)(iVal1 + 0x10c) +
+            (_globalData_00bcab10 - *(double *)(iVal1 + 0x28)) * (double)local_20 +
+            (_globalData_00bcab18 - *(double *)(iVal1 + 0x30)) * (double)local_1c) {
+    TransContext_Project(&local_44,&arg1,&local_18);
+    if (0.0 < arg1) {
+      local_4c = 6144.0;
+      local_48 = 6144.0;
+      TransContext_ScaleSize(&local_4c,&local_4c,arg1);
+      fVal3 = (long double)Unresolved_004A56DA();
+      fVal3 = fVal3 * (long double)0.31830987 - (long double)0.5;
+      if (fVal3 < (long double)0.0) {
+        fVal3 = -fVal3;
       }
-      stackFloatValue_34 = localValue_44 - localValue_4c;
-      stackFloatValue_28 = stackFloatValue_40 - localValue_48;
-      parameter2 = localValue_44 + localValue_4c;
-      stackFloatValue_38 = stackFloatValue_40 + localValue_48;
-      stackFloatValue_3c = parameter2;
-      stackFloatValue_30 = stackFloatValue_38;
-      stackFloatValue_2c = parameter2;
-      stackFloatValue_24 = stackFloatValue_34;
-      localValue_20 = stackFloatValue_28;
-      QVertex_DrawQuadEx(globalData_0057bea4 + 0x18,stackFloatValue_34,stackFloatValue_28,parameter2,stackFloatValue_28,stackFloatValue_34,
-                          stackFloatValue_38,parameter2,stackFloatValue_38,(float)((floatValue3 + floatValue3) * (long double)128.0),0,0,
-                          parameter1,0x3f000000,0,0x1040008,0);
+      stackF_34 = local_44 - local_4c;
+      stackF_28 = stackF_40 - local_48;
+      arg2 = local_44 + local_4c;
+      stackF_38 = stackF_40 + local_48;
+      stackF_3c = arg2;
+      stackF_30 = stackF_38;
+      stackF_2c = arg2;
+      stackF_24 = stackF_34;
+      local_20 = stackF_28;
+      QVertex_DrawQuadEx(globalData_0057bea4 + 0x18,stackF_34,stackF_28,arg2,stackF_28,stackF_34,
+                          stackF_38,arg2,stackF_38,(float)((fVal3 + fVal3) * (long double)128.0),0,0,
+                          arg1,0x3f000000,0,0x1040008,0);
     }
   }
   return;

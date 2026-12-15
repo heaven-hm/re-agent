@@ -3,7 +3,7 @@
  *
  * Name      : Vec2d_Normalize
  * Module    : core
- * Signature : void Vec2d_Normalize(double *parameter1)
+ * Signature : void Vec2d_Normalize(double *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "core.h"
 
-void Vec2d_Normalize(double *parameter1)
+void Vec2d_Normalize(double *arg1)
 {
-  long double floatValue1;
+  long double fVal1;
 
-  floatValue1 = (long double)Vec2d_Length(parameter1);
-  *parameter1 = (double)(((long double)1.0 / floatValue1) * (long double)*parameter1);
-  parameter1[1] = (double)(((long double)1.0 / floatValue1) * (long double)parameter1[1]);
+  fVal1 = (long double)Vec2d_Length(arg1);
+  *arg1 = (double)(((long double)1.0 / fVal1) * (long double)*arg1);
+  arg1[1] = (double)(((long double)1.0 / fVal1) * (long double)arg1[1]);
   return;
 }

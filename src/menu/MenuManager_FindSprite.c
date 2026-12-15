@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_FindSprite
  * Module    : menu
- * Signature : int32_t MenuManager_FindSprite(int32_t parameter1,char *parameter2)
+ * Signature : int32_t MenuManager_FindSprite(int32_t arg1,char *arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "menu.h"
 
-int32_t MenuManager_FindSprite(int32_t parameter1,char *parameter2)
+int32_t MenuManager_FindSprite(int32_t arg1,char *arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
   char *_Str2;
 
-  integerValue2 = 0;
-  if (0 < *(int16_t *)(parameter1 + 0x2664)) {
-    _Str2 = (char *)(parameter1 + 0x7e4);
+  iVal2 = 0;
+  if (0 < *(int16_t *)(arg1 + 0x2664)) {
+    _Str2 = (char *)(arg1 + 0x7e4);
     do {
-      integerValue1 = Unresolved_004A5980(parameter2,_Str2);
-      if (integerValue1 == 0) {
-        return parameter1 + 0x824 + integerValue2 * 0x58;
+      iVal1 = Unresolved_004A5980(arg2,_Str2);
+      if (iVal1 == 0) {
+        return arg1 + 0x824 + iVal2 * 0x58;
       }
-      integerValue2 = integerValue2 + 1;
+      iVal2 = iVal2 + 1;
       _Str2 = _Str2 + 0x58;
-    } while (integerValue2 < *(int16_t *)(parameter1 + 0x2664));
+    } while (iVal2 < *(int16_t *)(arg1 + 0x2664));
   }
   return 0;
 }

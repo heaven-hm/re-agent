@@ -3,7 +3,7 @@
  *
  * Name      : Iff_ParseList
  * Module    : iff
- * Signature : uint32_t * Iff_ParseList(uint32_t *parameter1,int32_t parameter2,uint32_t parameter3)
+ * Signature : uint32_t * Iff_ParseList(uint32_t *arg1,int32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "iff.h"
 
-uint32_t * Iff_ParseList(uint32_t *parameter1,int32_t parameter2,uint32_t parameter3)
+uint32_t * Iff_ParseList(uint32_t *arg1,int32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  uint32_t *unsignedPointer6;
-  uint32_t *localValue_4;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  uint32_t *uPtr6;
+  uint32_t *local_4;
 
-  unsignedValue5 = 0;
-  localValue_4 = (uint32_t *)0x0;
-  unsignedPointer6 = parameter1;
-  while ((int32_t)unsignedValue5 < parameter2) {
-    integerValue2 = Iff_ReadLong(unsignedValue5 + (int32_t)parameter1);
-    if (localValue_4 == (uint32_t *)0x0) {
-      unsignedPointer3 = (uint32_t *)Mem_Alloc(0x20,4);
-      localValue_4 = unsignedPointer3;
+  uVal5 = 0;
+  local_4 = (uint32_t *)0x0;
+  uPtr6 = arg1;
+  while ((int32_t)uVal5 < arg2) {
+    iVal2 = Iff_ReadLong(uVal5 + (int32_t)arg1);
+    if (local_4 == (uint32_t *)0x0) {
+      uPtr3 = (uint32_t *)Mem_Alloc(0x20,4);
+      local_4 = uPtr3;
     }
     else {
-      unsignedPointer3 = (uint32_t *)Mem_Alloc(0x20,4);
-      *unsignedPointer6 = unsignedPointer3;
+      uPtr3 = (uint32_t *)Mem_Alloc(0x20,4);
+      *uPtr6 = uPtr3;
     }
-    *unsignedPointer3 = 0;
-    unsignedPointer3[2] = 0;
-    unsignedPointer3[4] = integerValue2;
-    unsignedPointer3[5] = 0;
-    unsignedValue4 = Iff_ReadLong(unsignedValue5 + 4 + (int32_t)parameter1);
-    unsignedPointer3[6] = unsignedValue4;
-    integerValue1 = unsignedValue5 + 8 + (int32_t)parameter1;
-    unsignedPointer3[7] = integerValue1;
-    unsignedPointer3[1] = parameter3;
-    unsignedPointer3[3] = 0;
-    if (integerValue2 == 0x464f524d) {
-      unsignedValue4 = Iff_ReadLong(integerValue1);
-      unsignedPointer3[5] = unsignedValue4;
-      unsignedValue4 = Iff_ParseList(unsignedValue5 + 0xc + (int32_t)parameter1,unsignedPointer3[6] + -4,unsignedPointer3);
-      unsignedPointer3[2] = unsignedValue4;
+    *uPtr3 = 0;
+    uPtr3[2] = 0;
+    uPtr3[4] = iVal2;
+    uPtr3[5] = 0;
+    uVal4 = Iff_ReadLong(uVal5 + 4 + (int32_t)arg1);
+    uPtr3[6] = uVal4;
+    iVal1 = uVal5 + 8 + (int32_t)arg1;
+    uPtr3[7] = iVal1;
+    uPtr3[1] = arg3;
+    uPtr3[3] = 0;
+    if (iVal2 == 0x464f524d) {
+      uVal4 = Iff_ReadLong(iVal1);
+      uPtr3[5] = uVal4;
+      uVal4 = Iff_ParseList(uVal5 + 0xc + (int32_t)arg1,uPtr3[6] + -4,uPtr3);
+      uPtr3[2] = uVal4;
     }
-    unsignedValue5 = unsignedValue5 + 8 + unsignedPointer3[6];
-    unsignedPointer6 = unsignedPointer3;
-    if ((unsignedValue5 & 1) != 0) {
-      unsignedValue5 = unsignedValue5 + 1;
+    uVal5 = uVal5 + 8 + uPtr3[6];
+    uPtr6 = uPtr3;
+    if ((uVal5 & 1) != 0) {
+      uVal5 = uVal5 + 1;
     }
   }
-  return localValue_4;
+  return local_4;
 }

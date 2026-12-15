@@ -3,7 +3,7 @@
  *
  * Name      : ParamQTaskNote_Copy
  * Module    : script
- * Signature : void ParamQTaskNote_Copy(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void ParamQTaskNote_Copy(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "script.h"
 
-void ParamQTaskNote_Copy(uint32_t parameter1,uint32_t *parameter2)
+void ParamQTaskNote_Copy(uint32_t arg1,uint32_t *arg2)
 {
-  char characterValue1;
-  char *codePointer2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  char *codePointer5;
+  char cVal1;
+  char *cPtr2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  char *cPtr5;
 
-  codePointer2 = (char *)TaskNote_GetText(parameter1);
-  unsignedValue3 = 0xffffffff;
+  cPtr2 = (char *)TaskNote_GetText(arg1);
+  uVal3 = 0xffffffff;
   do {
-    codePointer5 = codePointer2;
-    if (unsignedValue3 == 0) break;
-    unsignedValue3 = unsignedValue3 - 1;
-    codePointer5 = codePointer2 + 1;
-    characterValue1 = *codePointer2;
-    codePointer2 = codePointer5;
-  } while (characterValue1 != '\0');
-  unsignedValue3 = ~unsignedValue3;
-  codePointer2 = codePointer5 + -unsignedValue3;
-  codePointer5 = (char *)*parameter2;
-  for (unsignedValue4 = unsignedValue3 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *(uint32_t *)codePointer5 = *(uint32_t *)codePointer2;
-    codePointer2 = codePointer2 + 4;
-    codePointer5 = codePointer5 + 4;
+    cPtr5 = cPtr2;
+    if (uVal3 == 0) break;
+    uVal3 = uVal3 - 1;
+    cPtr5 = cPtr2 + 1;
+    cVal1 = *cPtr2;
+    cPtr2 = cPtr5;
+  } while (cVal1 != '\0');
+  uVal3 = ~uVal3;
+  cPtr2 = cPtr5 + -uVal3;
+  cPtr5 = (char *)*arg2;
+  for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *(uint32_t *)cPtr5 = *(uint32_t *)cPtr2;
+    cPtr2 = cPtr2 + 4;
+    cPtr5 = cPtr5 + 4;
   }
-  for (unsignedValue3 = unsignedValue3 & 3; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-    *codePointer5 = *codePointer2;
-    codePointer2 = codePointer2 + 1;
-    codePointer5 = codePointer5 + 1;
+  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
+    *cPtr5 = *cPtr2;
+    cPtr2 = cPtr2 + 1;
+    cPtr5 = cPtr5 + 1;
   }
   return;
 }

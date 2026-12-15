@@ -3,7 +3,7 @@
  *
  * Name      : Mat33_ToEulerAngles
  * Module    : misc
- * Signature : void Mat33_ToEulerAngles(float *parameter1,float *parameter2,float *parameter3,float *parameter4)
+ * Signature : void Mat33_ToEulerAngles(float *arg1,float *arg2,float *arg3,float *arg4)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,124 +15,124 @@
  */
 #include "misc.h"
 
-void Mat33_ToEulerAngles(float *parameter1,float *parameter2,float *parameter3,float *parameter4)
+void Mat33_ToEulerAngles(float *arg1,float *arg2,float *arg3,float *arg4)
 {
-  long double floatValue1;
-  long double floatValue2;
-  double localValue_18;
-  double localValue_10;
+  long double fVal1;
+  long double fVal2;
+  double local_18;
+  double local_10;
 
-  floatValue1 = SQRT((long double)*parameter1 * (long double)*parameter1 + (long double)parameter1[3] * (long double)parameter1[3]);
-  if (floatValue1 <= (long double)0.0001) {
-    floatValue2 = -(long double)parameter1[5];
-    if (parameter1[4] == 0.0) {
-      if (floatValue2 == (long double)0.0) {
+  fVal1 = SQRT((long double)*arg1 * (long double)*arg1 + (long double)arg1[3] * (long double)arg1[3]);
+  if (fVal1 <= (long double)0.0001) {
+    fVal2 = -(long double)arg1[5];
+    if (arg1[4] == 0.0) {
+      if (fVal2 == (long double)0.0) {
         Error_Show(string_Atan2_undefined_in_origo_00547098);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
-      if ((long double)0.0 <= floatValue2) {
-        floatValue2 = (long double)1.0;
+      if ((long double)0.0 <= fVal2) {
+        fVal2 = (long double)1.0;
       }
       else {
-        floatValue2 = (long double)-1.0;
+        fVal2 = (long double)-1.0;
       }
-      floatValue2 = floatValue2 * (long double)1.5707963267948972;
+      fVal2 = fVal2 * (long double)1.5707963267948972;
     }
     else {
-      floatValue2 = (long double)fpatan(floatValue2,(long double)parameter1[4]);
+      fVal2 = (long double)fpatan(fVal2,(long double)arg1[4]);
     }
-    localValue_10 = (double)floatValue2;
-    if (floatValue1 == (long double)0.0) {
-      if (-parameter1[6] == 0.0) {
+    local_10 = (double)fVal2;
+    if (fVal1 == (long double)0.0) {
+      if (-arg1[6] == 0.0) {
         Error_Show(string_Atan2_undefined_in_origo_00547098);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
-      if (0.0 <= -parameter1[6]) {
-        floatValue1 = (long double)1.0;
+      if (0.0 <= -arg1[6]) {
+        fVal1 = (long double)1.0;
       }
       else {
-        floatValue1 = (long double)-1.0;
+        fVal1 = (long double)-1.0;
       }
-      floatValue1 = floatValue1 * (long double)1.5707963267948972;
+      fVal1 = fVal1 * (long double)1.5707963267948972;
     }
     else {
-      floatValue1 = (long double)fpatan(-(long double)parameter1[6],floatValue1);
+      fVal1 = (long double)fpatan(-(long double)arg1[6],fVal1);
     }
-    localValue_18 = 0.0;
+    local_18 = 0.0;
   }
   else {
-    if (parameter1[8] == 0.0) {
-      if ((long double)parameter1[7] == (long double)0.0) {
+    if (arg1[8] == 0.0) {
+      if ((long double)arg1[7] == (long double)0.0) {
         Error_Show(string_Atan2_undefined_in_origo_00547098);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
-      if (0.0 <= parameter1[7]) {
-        floatValue2 = (long double)1.0;
+      if (0.0 <= arg1[7]) {
+        fVal2 = (long double)1.0;
       }
       else {
-        floatValue2 = (long double)-1.0;
+        fVal2 = (long double)-1.0;
       }
-      floatValue2 = floatValue2 * (long double)1.5707963267948972;
+      fVal2 = fVal2 * (long double)1.5707963267948972;
     }
     else {
-      floatValue2 = (long double)fpatan((long double)parameter1[7],(long double)parameter1[8]);
+      fVal2 = (long double)fpatan((long double)arg1[7],(long double)arg1[8]);
     }
-    localValue_10 = (double)floatValue2;
-    if (floatValue1 == (long double)0.0) {
-      if (-parameter1[6] == 0.0) {
+    local_10 = (double)fVal2;
+    if (fVal1 == (long double)0.0) {
+      if (-arg1[6] == 0.0) {
         Error_Show(string_Atan2_undefined_in_origo_00547098);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
-      if (0.0 <= -parameter1[6]) {
-        floatValue1 = (long double)1.0;
+      if (0.0 <= -arg1[6]) {
+        fVal1 = (long double)1.0;
       }
       else {
-        floatValue1 = (long double)-1.0;
+        fVal1 = (long double)-1.0;
       }
-      floatValue1 = floatValue1 * (long double)1.5707963267948972;
+      fVal1 = fVal1 * (long double)1.5707963267948972;
     }
     else {
-      floatValue1 = (long double)fpatan(-(long double)parameter1[6],floatValue1);
+      fVal1 = (long double)fpatan(-(long double)arg1[6],fVal1);
     }
-    if (*parameter1 == 0.0) {
-      if ((long double)parameter1[3] == (long double)0.0) {
+    if (*arg1 == 0.0) {
+      if ((long double)arg1[3] == (long double)0.0) {
         Error_Show(string_Atan2_undefined_in_origo_00547098);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
-      if (0.0 <= parameter1[3]) {
-        localValue_18 = 1.5707963267948972;
+      if (0.0 <= arg1[3]) {
+        local_18 = 1.5707963267948972;
       }
       else {
-        localValue_18 = -1.5707963267948972;
+        local_18 = -1.5707963267948972;
       }
     }
     else {
-      floatValue2 = (long double)fpatan((long double)parameter1[3],(long double)*parameter1);
-      localValue_18 = (double)floatValue2;
+      fVal2 = (long double)fpatan((long double)arg1[3],(long double)*arg1);
+      local_18 = (double)fVal2;
     }
   }
-  floatValue2 = (long double)localValue_10;
-  if (floatValue2 < (long double)0.0) {
-    floatValue2 = floatValue2 + (long double)6.283185307179589;
+  fVal2 = (long double)local_10;
+  if (fVal2 < (long double)0.0) {
+    fVal2 = fVal2 + (long double)6.283185307179589;
   }
-  if (floatValue1 < (long double)0.0) {
-    floatValue1 = floatValue1 + (long double)6.283185307179589;
+  if (fVal1 < (long double)0.0) {
+    fVal1 = fVal1 + (long double)6.283185307179589;
   }
-  if (localValue_18 < 0.0) {
-    localValue_18 = localValue_18 + 6.283185307179589;
+  if (local_18 < 0.0) {
+    local_18 = local_18 + 6.283185307179589;
   }
-  *parameter2 = (float)floatValue2;
-  *parameter3 = (float)floatValue1;
-  *parameter4 = (float)localValue_18;
+  *arg2 = (float)fVal2;
+  *arg3 = (float)fVal1;
+  *arg4 = (float)local_18;
   return;
 }

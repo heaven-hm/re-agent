@@ -17,9 +17,9 @@
 
 void StatusMessage_Close(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   QTaskList_Free(globalData_005c8a38);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00540a8c) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00540a8c) & 0xFFFFULL))));
   return;
 }

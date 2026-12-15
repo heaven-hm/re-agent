@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Destroy
  * Module    : world
- * Signature : void AlarmLight_Destroy(int32_t parameter1)
+ * Signature : void AlarmLight_Destroy(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "world.h"
 
-void AlarmLight_Destroy(int32_t parameter1)
+void AlarmLight_Destroy(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  if (*(char *)(parameter1 + 0x1a1) == '\0') {
-    Explosion_Spawn(parameter1 + 0x20,1,0,0x3d4ccccd,0x45800000,0,0x45000000,5,2,0,string_1009_01_1_0053bc88,
-                 parameter1 + 0x180,0x15,2,0x46a00000,0);
-    *(uint8_t *)(parameter1 + 0x1a1) = 1;
-    unsignedValue1 = VirModel_Find(parameter1 + 0x150);
-    RigidDynCubeObj_SetModel(parameter1,unsignedValue1);
+  if (*(char *)(arg1 + 0x1a1) == '\0') {
+    Explosion_Spawn(arg1 + 0x20,1,0,0x3d4ccccd,0x45800000,0,0x45000000,5,2,0,string_1009_01_1_0053bc88,
+                 arg1 + 0x180,0x15,2,0x46a00000,0);
+    *(uint8_t *)(arg1 + 0x1a1) = 1;
+    uVal1 = VirModel_Find(arg1 + 0x150);
+    RigidDynCubeObj_SetModel(arg1,uVal1);
   }
   return;
 }

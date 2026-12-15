@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_BodyComputerRun
  * Module    : human
- * Signature : void HumanPlayer_BodyComputerRun(int32_t parameter1,int32_t parameter2)
+ * Signature : void HumanPlayer_BodyComputerRun(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "human.h"
 
-void HumanPlayer_BodyComputerRun(int32_t parameter1,int32_t parameter2)
+void HumanPlayer_BodyComputerRun(int32_t arg1,int32_t arg2)
 {
-  uint32_t unsignedValue1;
-  CodePointer *codePointer2;
+  uint32_t uVal1;
+  CodePointer *cPtr2;
 
-  unsignedValue1 = *(uint32_t *)(parameter1 + 8);
-  if (((*(float *)(parameter2 + 0x230) != 0.0) && (*(float *)(parameter2 + 400) == 0.0)) ||
-     ((unsignedValue1 & 0x20000) != 0)) {
+  uVal1 = *(uint32_t *)(arg1 + 8);
+  if (((*(float *)(arg2 + 0x230) != 0.0) && (*(float *)(arg2 + 400) == 0.0)) ||
+     ((uVal1 & 0x20000) != 0)) {
     Computer_Delete();
-    HumanView_UnlockPitch(*(uint32_t *)(parameter2 + 0x4ec));
-    Human_UnfreezeView(parameter2);
-    *(uint32_t *)(parameter2 + 0x670) = 0;
-    *(uint32_t *)(parameter2 + 0x674) = 0;
-    *(uint32_t *)(parameter2 + 0x678) = 0;
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    if ((unsignedValue1 & 0x20000) != 0) {
-      *(uint32_t *)(parameter1 + 0x10) = 0x2f;
-      codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0xbc);
-      *(CodePointer **)(parameter1 + 0x14) = codePointer2;
-      (*codePointer2)(parameter1,parameter2);
+    HumanView_UnlockPitch(*(uint32_t *)(arg2 + 0x4ec));
+    Human_UnfreezeView(arg2);
+    *(uint32_t *)(arg2 + 0x670) = 0;
+    *(uint32_t *)(arg2 + 0x674) = 0;
+    *(uint32_t *)(arg2 + 0x678) = 0;
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    if ((uVal1 & 0x20000) != 0) {
+      *(uint32_t *)(arg1 + 0x10) = 0x2f;
+      cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0xbc);
+      *(CodePointer **)(arg1 + 0x14) = cPtr2;
+      (*cPtr2)(arg1,arg2);
       return;
     }
-    *(uint32_t *)(parameter1 + 0x10) = 0;
-    codePointer2 = (CodePointer *)**(uint32_t **)(parameter1 + 4);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer2;
-    (*codePointer2)(parameter1,parameter2);
+    *(uint32_t *)(arg1 + 0x10) = 0;
+    cPtr2 = (CodePointer *)**(uint32_t **)(arg1 + 4);
+    *(CodePointer **)(arg1 + 0x14) = cPtr2;
+    (*cPtr2)(arg1,arg2);
   }
   return;
 }

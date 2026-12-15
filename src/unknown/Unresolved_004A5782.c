@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5782
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A5782(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+ * Signature : uint32_t Unresolved_004A5782(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,106 +15,115 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A5782(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+uint32_t Unresolved_004A5782(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
 {
-  uint32_t inputRegister;
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  bool byteValue3;
-  long double extraOutputRegister;
-  long double floatValue4;
-  long double floatValue5;
-  uint8_t localValue_78 [20];
-  uint32_t stackUnsignedValue_64;
-  uint8_t stackArray_e [10];
-  int16_t localValue_4;
-  uint16_t stackUnsignedValue_2;
+  uint32_t inEAX;
+  uint32_t uVal1;
+  char extraOutCL;
+  uint32_t extraOutECX;
+  int32_t extraOutECX00;
+  int32_t iVal2;
+  int32_t extraOutECX01;
+  bool bVal3;
+  int16_t inFPUControlWord;
+  long double extraOutST0;
+  long double fVal4;
+  long double extraOutST1;
+  long double extraOutST100;
+  long double extraOutST101;
+  long double fVal5;
+  unkbyte10 inST7;
+  uint8_t local_78 [20];
+  uint32_t stackU_64;
+  uint8_t stackArr_e [10];
+  int16_t local_4;
+  uint16_t stackU_2;
 
-  _localValue_4 = ((uint32_t)(((uint64_t)((int16_t)(inputRegister >> 0x10)) << 16) | ((uint64_t)(inputRegister) & 0xFFFFULL)));
-  unsignedValue1 = inputRegister;
-  if (inputRegister != 0x27f) {
-    igi_subpiece32((const void *)&(stackArray_e), 6) = 0x4a5796;
-    inputRegister = Unresolved_004A9CB5();
-    unsignedValue1 = extraOutputRegister;
+  _local_4 = ((uint32_t)(((uint64_t)((int16_t)(inEAX >> 0x10)) << 16) | ((uint64_t)(inFPUControlWord) & 0xFFFFULL)));
+  uVal1 = inEAX;
+  if (inFPUControlWord != 0x27f) {
+    igi_subpiece32((const void *)&(stackArr_e), 6) = 0x4a5796;
+    inEAX = Unresolved_004A9CB5();
+    uVal1 = extraOutECX;
   }
-  byteValue3 = (unsignedValue1 & 0x7ff00000) == 0x7ff00000;
-  if (byteValue3) {
-    if ((inputRegister & 0xfffff) == 0 && parameter3 == 0) {
-      igi_subpiece32((const void *)&(stackArray_e), 6) = 0x4a585f;
-      floatValue4 = (long double)Unresolved_004A9CE5();
-      integerValue2 = extraOutputRegister;
-      floatValue5 = extraOutputRegister;
+  bVal3 = (uVal1 & 0x7ff00000) == 0x7ff00000;
+  if (bVal3) {
+    if ((inEAX & 0xfffff) == 0 && arg3 == 0) {
+      igi_subpiece32((const void *)&(stackArr_e), 6) = 0x4a585f;
+      fVal4 = (long double)Unresolved_004A9CE5();
+      iVal2 = extraOutECX01;
+      fVal5 = extraOutST101;
       goto label_004a585f;
     }
-    igi_subpiece32((const void *)&(stackArray_e), 6) = 0x4a5822;
-    floatValue4 = (long double)Unresolved_004A9CE5();
-    if ((parameter4 & 0x80000) == 0) {
-      integerValue2 = extraOutputRegister + 1;
-      floatValue5 = extraOutputRegister;
+    igi_subpiece32((const void *)&(stackArr_e), 6) = 0x4a5822;
+    fVal4 = (long double)Unresolved_004A9CE5();
+    if ((arg4 & 0x80000) == 0) {
+      iVal2 = extraOutECX00 + 1;
+      fVal5 = extraOutST100;
       goto label_004a585f;
     }
 label_004a582c:
-    unsignedValue1 = 1;
+    uVal1 = 1;
   }
   else {
-    igi_subpiece32((const void *)&(stackArray_e), 6) = 0x4a57b1;
-    unsignedValue1 = Unresolved_004A9CE5();
-    if (!byteValue3) {
-      if (((unsignedValue1 & 0x7ff00000) != 0) || ((parameter2 & 0xfffff) != 0 || parameter1 != 0)) {
-        floatValue4 = extraOutputRegister;
-        if ((parameter2 & 0x80000000) != 0) {
-          igi_subpiece32((const void *)&(stackArray_e), 6) = 0x4a5937;
-          floatValue4 = (long double)Unresolved_004A5955();
-          floatValue4 = -floatValue4;
-          if (extraOutputRegister == '\0') {
-            unsignedValue1 = 1;
+    igi_subpiece32((const void *)&(stackArr_e), 6) = 0x4a57b1;
+    uVal1 = Unresolved_004A9CE5();
+    if (!bVal3) {
+      if (((uVal1 & 0x7ff00000) != 0) || ((arg2 & 0xfffff) != 0 || arg1 != 0)) {
+        fVal4 = extraOutST0;
+        if ((arg2 & 0x80000000) != 0) {
+          igi_subpiece32((const void *)&(stackArr_e), 6) = 0x4a5937;
+          fVal4 = (long double)Unresolved_004A5955();
+          fVal4 = -fVal4;
+          if (extraOutCL == '\0') {
+            uVal1 = 1;
             goto label_004a57fa;
           }
         }
-        log2(floatValue4);
-        igi_subpiece32((const void *)&(stackArray_e), 6) = 0x4a57d6;
-        unsignedValue1 = Unresolved_004A9CA0();
+        log2(fVal4);
+        igi_subpiece32((const void *)&(stackArr_e), 6) = 0x4a57d6;
+        uVal1 = Unresolved_004A9CA0();
         if (globalData_00936058 == 0) {
-          unsignedValue1 = Unresolved_004A9D89();
-          return unsignedValue1;
+          uVal1 = Unresolved_004A9D89();
+          return uVal1;
         }
-        return unsignedValue1;
+        return uVal1;
       }
-      if ((parameter4 & 0x7ff00000) == 0) {
-        return parameter4 & 0xfffff | parameter3;
+      if ((arg4 & 0x7ff00000) == 0) {
+        return arg4 & 0xfffff | arg3;
       }
-      igi_subpiece32((const void *)&(stackArray_e), 6) = 0x4a58dd;
-      unsignedValue1 = Unresolved_004A5955();
-      if ((parameter4 & 0x80000000) == 0) {
-        return unsignedValue1;
+      igi_subpiece32((const void *)&(stackArr_e), 6) = 0x4a58dd;
+      uVal1 = Unresolved_004A5955();
+      if ((arg4 & 0x80000000) == 0) {
+        return uVal1;
       }
-      unsignedValue1 = 2;
+      uVal1 = 2;
       goto label_004a57fa;
     }
-    integerValue2 = 0;
-    floatValue4 = extraOutputRegister;
-    floatValue5 = extraOutputRegister;
+    iVal2 = 0;
+    fVal4 = extraOutST0;
+    fVal5 = extraOutST1;
 label_004a585f:
-    if (((parameter2 & 0x7ff00000) == 0x7ff00000) && ((parameter2 & 0xfffff) != 0 || parameter1 != 0)) {
-      if ((parameter2 & 0x80000) != 0) goto label_004a582c;
+    if (((arg2 & 0x7ff00000) == 0x7ff00000) && ((arg2 & 0xfffff) != 0 || arg1 != 0)) {
+      if ((arg2 & 0x80000) != 0) goto label_004a582c;
     }
-    else if (integerValue2 == 0) {
-      stackUnsignedValue_64 = 0x4a588d;
-      stackArray_e = (uint8_t  [10])inputRegister;
-      integerValue2 = Unresolved_004A9E2C((double)floatValue4,(double)floatValue5,localValue_78);
-      if (integerValue2 == 0) {
+    else if (iVal2 == 0) {
+      stackU_64 = 0x4a588d;
+      stackArr_e = (uint8_t  [10])inST7;
+      iVal2 = Unresolved_004A9E2C((double)fVal4,(double)fVal5,local_78);
+      if (iVal2 == 0) {
         return 0;
       }
-      unsignedValue1 = 1;
+      uVal1 = 1;
       goto label_004a57fa;
     }
-    unsignedValue1 = 7;
+    uVal1 = 7;
   }
 label_004a57fa:
   if (globalData_00936058 == 0) {
-    igi_subpiece32((const void *)&(stackArray_e), 6) = 0x4a5817;
-    unsignedValue1 = Unresolved_004A9C40();
-    return unsignedValue1;
+    igi_subpiece32((const void *)&(stackArr_e), 6) = 0x4a5817;
+    uVal1 = Unresolved_004A9C40();
+    return uVal1;
   }
-  return unsignedValue1;
+  return uVal1;
 }

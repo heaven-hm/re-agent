@@ -3,7 +3,7 @@
  *
  * Name      : Voice_Free
  * Module    : sound
- * Signature : void Voice_Free(int32_t parameter1)
+ * Signature : void Voice_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "sound.h"
 
-void Voice_Free(int32_t parameter1)
+void Voice_Free(int32_t arg1)
 {
   if (globalData_006840e9 != '\0') {
-    (**(CodePointer **)(**(int32_t **)(parameter1 + 0x10) + 8))(*(int32_t **)(parameter1 + 0x10));
-    if ((*(uint8_t *)(parameter1 + 8) & 4) != 0) {
-      (**(CodePointer **)(**(int32_t **)(parameter1 + 0x14) + 8))(*(int32_t **)(parameter1 + 0x14));
+    (**(CodePointer **)(**(int32_t **)(arg1 + 0x10) + 8))(*(int32_t **)(arg1 + 0x10));
+    if ((*(uint8_t *)(arg1 + 8) & 4) != 0) {
+      (**(CodePointer **)(**(int32_t **)(arg1 + 0x14) + 8))(*(int32_t **)(arg1 + 0x14));
     }
-    if (*(int32_t *)(parameter1 + 0x18) != 0) {
-      File_Close(*(int32_t *)(parameter1 + 0x18));
-      *(uint32_t *)(parameter1 + 0x18) = 0;
+    if (*(int32_t *)(arg1 + 0x18) != 0) {
+      File_Close(*(int32_t *)(arg1 + 0x18));
+      *(uint32_t *)(arg1 + 0x18) = 0;
     }
-    Voice_Unlink(parameter1,&globalData_006840f4);
-    Sound_ListPush(parameter1,&globalData_006840f8);
+    Voice_Unlink(arg1,&globalData_006840f4);
+    Sound_ListPush(arg1,&globalData_006840f8);
   }
   return;
 }

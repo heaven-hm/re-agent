@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A8611
  * Module    : unknown
- * Signature : void Unresolved_004A8611(int32_t parameter1)
+ * Signature : void Unresolved_004A8611(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A8611(int32_t parameter1)
+void Unresolved_004A8611(int32_t arg1)
 {
-  if (parameter1 == 1) {
+  if (arg1 == 1) {
     _globalData_00936064 = 0x21;
   }
-  else if ((1 < parameter1) && (parameter1 < 4)) {
+  else if ((1 < arg1) && (arg1 < 4)) {
     _globalData_00936064 = 0x22;
     return;
   }

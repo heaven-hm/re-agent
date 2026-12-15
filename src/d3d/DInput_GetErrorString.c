@@ -3,7 +3,7 @@
  *
  * Name      : DInput_GetErrorString
  * Module    : d3d
- * Signature : char * DInput_GetErrorString(int32_t parameter1)
+ * Signature : char * DInput_GetErrorString(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "d3d.h"
 
-char * DInput_GetErrorString(int32_t parameter1)
+char * DInput_GetErrorString(int32_t arg1)
 {
-  if (parameter1 < -0x7ffbfdf6) {
-    if (parameter1 == -0x7ffbfdf7) {
+  if (arg1 < -0x7ffbfdf6) {
+    if (arg1 == -0x7ffbfdf7) {
       return string_DIERR_UNPLUGGED_00542004;
     }
-    if (parameter1 < -0x7ffbfdfd) {
-      if (parameter1 == -0x7ffbfdfe) {
+    if (arg1 < -0x7ffbfdfd) {
+      if (arg1 == -0x7ffbfdfe) {
         return string_DIERR_MOREDATA_00542098;
       }
-      if (parameter1 < -0x7ffbfeef) {
-        if (parameter1 == -0x7ffbfef0) {
+      if (arg1 < -0x7ffbfeef) {
+        if (arg1 == -0x7ffbfef0) {
           return string_DIERR_NOAGGREGATION_005420e8;
         }
-        if (parameter1 == -0x7fffbfff) {
+        if (arg1 == -0x7fffbfff) {
           return string_DIERR_UNSUPPORTED_005420fc;
         }
-        if (parameter1 == -0x7fffbffe) {
+        if (arg1 == -0x7fffbffe) {
           return string_DIERR_NOINTERFACE_00542110;
         }
-        if (parameter1 == -0x7fffbffb) {
+        if (arg1 == -0x7fffbffb) {
           return string_DIERR_GENERIC_00542124;
         }
       }
       else {
-        if (parameter1 == -0x7ffbfeac) {
+        if (arg1 == -0x7ffbfeac) {
           return string_DIERR_DEVICENOTREG_005420a8;
         }
-        if (parameter1 == -0x7ffbfe00) {
+        if (arg1 == -0x7ffbfe00) {
           return string_DIERR_INSUFFICIENTPRIVS_005420bc;
         }
-        if (parameter1 == -0x7ffbfdff) {
+        if (arg1 == -0x7ffbfdff) {
           return string_DIERR_DEVICEFULL_005420d4;
         }
       }
     }
     else {
-      switch(parameter1) {
+      switch(arg1) {
       case -0x7ffbfdfd:
         return string_DIERR_NOTDOWNLOADED_00542084;
       case -0x7ffbfdfc:
@@ -68,52 +68,52 @@ char * DInput_GetErrorString(int32_t parameter1)
       }
     }
   }
-  else if (parameter1 < -0x7ff8ffe1) {
-    if (parameter1 == -0x7ff8ffe2) {
+  else if (arg1 < -0x7ff8ffe1) {
+    if (arg1 == -0x7ff8ffe2) {
       return string_DIERR_INPUTLOST_00541f78;
     }
-    if (parameter1 < -0x7ff8fff3) {
-      if (parameter1 == -0x7ff8fff4) {
+    if (arg1 < -0x7ff8fff3) {
+      if (arg1 == -0x7ff8fff4) {
         return string_DIERR_NOTACQUIRED_00541fb4;
       }
-      if (parameter1 == -0x7ffbfdf6) {
+      if (arg1 == -0x7ffbfdf6) {
         return string_DIERR_REPORTFULL_00541fc8;
       }
-      if (parameter1 == -0x7ff8fffe) {
+      if (arg1 == -0x7ff8fffe) {
         return string_DIERR_NOTFOUND_00541fdc;
       }
-      if (parameter1 == -0x7ff8fffb) {
+      if (arg1 == -0x7ff8fffb) {
         return string_DIERR_OTHERAPPHASPRIO_00541fec;
       }
     }
     else {
-      if (parameter1 == -0x7ff8fff2) {
+      if (arg1 == -0x7ff8fff2) {
         return string_DIERR_OUTOFMEMORY_00541f88;
       }
-      if (parameter1 == -0x7ff8ffeb) {
+      if (arg1 == -0x7ff8ffeb) {
         return string_DIERR_NOTINITIALIZED_00541f9c;
       }
     }
   }
-  else if (parameter1 < -0x7ff8fb81) {
-    if (parameter1 == -0x7ff8fb82) {
+  else if (arg1 < -0x7ff8fb81) {
+    if (arg1 == -0x7ff8fb82) {
       return string_DIERR_OLDDIRECTINPUTVERSION_00541f24;
     }
-    if (parameter1 == -0x7ff8ffa9) {
+    if (arg1 == -0x7ff8ffa9) {
       return string_DIERR_INVALIDPARAM_00541f40;
     }
-    if (parameter1 == -0x7ff8ff89) {
+    if (arg1 == -0x7ff8ff89) {
       return string_DIERR_BADDRIVERVER_00541f54;
     }
-    if (parameter1 == -0x7ff8ff56) {
+    if (arg1 == -0x7ff8ff56) {
       return string_DIERR_ACQUIRED_00541f68;
     }
   }
   else {
-    if (parameter1 == -0x7ff8fb7f) {
+    if (arg1 == -0x7ff8fb7f) {
       return string_DIERR_BETADIRECTINPUTVERSION_00541ed8;
     }
-    if (parameter1 == -0x7ff8fb21) {
+    if (arg1 == -0x7ff8fb21) {
       return string_DIERR_ALREADYINITIALIZED_00541ef8;
     }
   }

@@ -3,7 +3,7 @@
  *
  * Name      : LODSettings_Create
  * Module    : render
- * Signature : void LODSettings_Create(int32_t parameter1)
+ * Signature : void LODSettings_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "render.h"
 
-void LODSettings_Create(int32_t parameter1)
+void LODSettings_Create(int32_t arg1)
 {
-  *(uint32_t *)(parameter1 + 0x20) = 0;
-  *(uint32_t *)(parameter1 + 0x24) = 0;
-  *(uint32_t *)(parameter1 + 0x28) = 0;
-  *(uint32_t *)(parameter1 + 0x2c) = 0;
-  *(uint32_t *)(parameter1 + 0x30) = 0;
-  *(uint32_t *)(parameter1 + 0x34) = 0;
-  *(uint32_t *)(parameter1 + 0x38) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x3c) = 0x40800000;
+  *(uint32_t *)(arg1 + 0x20) = 0;
+  *(uint32_t *)(arg1 + 0x24) = 0;
+  *(uint32_t *)(arg1 + 0x28) = 0;
+  *(uint32_t *)(arg1 + 0x2c) = 0;
+  *(uint32_t *)(arg1 + 0x30) = 0;
+  *(uint32_t *)(arg1 + 0x34) = 0;
+  *(uint32_t *)(arg1 + 0x38) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x3c) = 0x40800000;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Text_SetString
  * Module    : menu
- * Signature : void Text_SetString(uint32_t *parameter1,uint32_t parameter2)
+ * Signature : void Text_SetString(uint32_t *arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void Text_SetString(uint32_t *parameter1,uint32_t parameter2)
+void Text_SetString(uint32_t *arg1,uint32_t arg2)
 {
-  Grid_Clear(*parameter1);
-  Grid_Print(*parameter1,parameter2,0,0);
+  Grid_Clear(*arg1);
+  Grid_Print(*arg1,arg2,0,0);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Fragment_New
  * Module    : misc
- * Signature : int32_t Fragment_New(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,int32_t parameter4,float parameter5)
+ * Signature : int32_t Fragment_New(int32_t arg1,uint32_t arg2,uint32_t arg3,int32_t arg4,float arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "misc.h"
 
-int32_t Fragment_New(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,int32_t parameter4,float parameter5)
+int32_t Fragment_New(int32_t arg1,uint32_t arg2,uint32_t arg3,int32_t arg4,float arg5)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  long double floatValue4;
-  uint8_t localValue_28 [40];
+  float fVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  long double fVal4;
+  uint8_t local_28 [40];
 
-  unsignedValue2 = Game_GetRandom();
-  floatValue4 = (long double)Random_Float(unsignedValue2);
-  unsignedValue2 = Game_GetRandom((float)(floatValue4 * (long double)0.03141593));
-  floatValue4 = (long double)Random_Float(unsignedValue2);
-  unsignedValue2 = Game_GetRandom((float)(floatValue4 * (long double)0.03141593));
-  floatValue4 = (long double)Random_Float(unsignedValue2);
-  Matrix_SetEuler(localValue_28,(float)(floatValue4 * (long double)0.03141593));
-  integerValue3 = SimpointObjContainer_Add
-                    (*(uint32_t *)(parameter1 + 0x80),globalData_005c1156,parameter2,localValue_28,parameter3);
-  floatValue1 = parameter5 * 0.00048828125;
-  unsignedValue2 = *(uint32_t *)(*(int32_t *)(parameter1 + 0x80) + 0x20);
-  *(float *)(integerValue3 + 0x110) = floatValue1;
-  *(float *)(integerValue3 + 0x98) = floatValue1;
-  *(float *)(integerValue3 + 0x9c) = floatValue1;
-  *(float *)(integerValue3 + 0xa0) = floatValue1;
-  *(uint32_t *)(integerValue3 + 0x100) = unsignedValue2;
-  *(uint32_t *)(integerValue3 + 0x108) = 0;
-  *(uint32_t *)(integerValue3 + 0x10c) = 0;
-  *(int32_t *)(integerValue3 + 0x104) = parameter4;
-  if (parameter4 != 0) {
-    Fragment_InitSmoke(integerValue3,parameter5 + parameter5);
+  uVal2 = Game_GetRandom();
+  fVal4 = (long double)Random_Float(uVal2);
+  uVal2 = Game_GetRandom((float)(fVal4 * (long double)0.03141593));
+  fVal4 = (long double)Random_Float(uVal2);
+  uVal2 = Game_GetRandom((float)(fVal4 * (long double)0.03141593));
+  fVal4 = (long double)Random_Float(uVal2);
+  Matrix_SetEuler(local_28,(float)(fVal4 * (long double)0.03141593));
+  iVal3 = SimpointObjContainer_Add
+                    (*(uint32_t *)(arg1 + 0x80),globalData_005c1156,arg2,local_28,arg3);
+  fVal1 = arg5 * 0.00048828125;
+  uVal2 = *(uint32_t *)(*(int32_t *)(arg1 + 0x80) + 0x20);
+  *(float *)(iVal3 + 0x110) = fVal1;
+  *(float *)(iVal3 + 0x98) = fVal1;
+  *(float *)(iVal3 + 0x9c) = fVal1;
+  *(float *)(iVal3 + 0xa0) = fVal1;
+  *(uint32_t *)(iVal3 + 0x100) = uVal2;
+  *(uint32_t *)(iVal3 + 0x108) = 0;
+  *(uint32_t *)(iVal3 + 0x10c) = 0;
+  *(int32_t *)(iVal3 + 0x104) = arg4;
+  if (arg4 != 0) {
+    Fragment_InitSmoke(iVal3,arg5 + arg5);
   }
-  return integerValue3;
+  return iVal3;
 }

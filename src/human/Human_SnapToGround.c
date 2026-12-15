@@ -3,7 +3,7 @@
  *
  * Name      : Human_SnapToGround
  * Module    : human
- * Signature : void Human_SnapToGround(int32_t parameter1)
+ * Signature : void Human_SnapToGround(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "human.h"
 
-void Human_SnapToGround(int32_t parameter1)
+void Human_SnapToGround(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
-  uint32_t localValue_24;
-  uint32_t localValue_20;
-  uint32_t localValue_1c;
-  uint32_t localValue_18 [6];
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
+  uint32_t local_24;
+  uint32_t local_20;
+  uint32_t local_1c;
+  uint32_t local_18 [6];
 
-  unsignedPointer2 = (uint32_t *)(parameter1 + 0x20);
-  unsignedPointer3 = localValue_18;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer3 = *unsignedPointer2;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  uPtr2 = (uint32_t *)(arg1 + 0x20);
+  uPtr3 = local_18;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr3 = *uPtr2;
+    uPtr2 = uPtr2 + 1;
+    uPtr3 = uPtr3 + 1;
   }
-  localValue_24 = 0;
-  localValue_20 = 0;
-  localValue_1c = 0;
-  Human_ProbeGround(parameter1,localValue_18,localValue_18,&localValue_24,parameter1 + 0x2f4,0x4a7a0000);
-  Human_SetPosition(parameter1,localValue_18);
+  local_24 = 0;
+  local_20 = 0;
+  local_1c = 0;
+  Human_ProbeGround(arg1,local_18,local_18,&local_24,arg1 + 0x2f4,0x4a7a0000);
+  Human_SetPosition(arg1,local_18);
   return;
 }

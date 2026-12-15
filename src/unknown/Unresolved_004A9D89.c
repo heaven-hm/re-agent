@@ -17,22 +17,24 @@
 
 void Unresolved_004A9D89(void)
 {
-  long double inputRegister;
-  uint16_t unaffectedRegister;
-  uint32_t stackUnsignedValue_4;
+  int32_t inEDX;
+  uint16_t inFPUStatusWord;
+  long double inST0;
+  uint16_t unaffRetaddr;
+  uint32_t stackU_4;
 
-  stackUnsignedValue_4 = (uint32_t)((uint64_t)(double)inputRegister >> 0x20);
-  if (((uint64_t)(double)inputRegister & 0x7ff0000000000000) == 0) {
-    fscale(inputRegister,(long double)1536.0);
+  stackU_4 = (uint32_t)((uint64_t)(double)inST0 >> 0x20);
+  if (((uint64_t)(double)inST0 & 0x7ff0000000000000) == 0) {
+    fscale(inST0,(long double)1536.0);
   }
-  else if ((stackUnsignedValue_4 & 0x7ff00000) == 0x7ff00000) {
-    fscale(inputRegister,(long double)-1536.0);
+  else if ((stackU_4 & 0x7ff00000) == 0x7ff00000) {
+    fscale(inST0,(long double)-1536.0);
   }
-  else if (((unaffectedRegister == 0x27f) || ((unaffectedRegister & 0x20) != 0)) ||
-          ((inputRegister & 0x20) == 0)) {
+  else if (((unaffRetaddr == 0x27f) || ((unaffRetaddr & 0x20) != 0)) ||
+          ((inFPUStatusWord & 0x20) == 0)) {
     return;
   }
-  if (inputRegister == 0x1d) {
+  if (inEDX == 0x1d) {
     Unresolved_004A9C40();
     return;
   }

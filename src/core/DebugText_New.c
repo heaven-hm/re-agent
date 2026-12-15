@@ -3,7 +3,7 @@
  *
  * Name      : DebugText_New
  * Module    : core
- * Signature : uint32_t DebugText_New(uint32_t parameter1,char parameter2)
+ * Signature : uint32_t DebugText_New(uint32_t arg1,char arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "core.h"
 
-uint32_t DebugText_New(uint32_t parameter1,char parameter2)
+uint32_t DebugText_New(uint32_t arg1,char arg2)
 {
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  uint32_t local_c;
 
-  globalData_00a5ea70 = Task_New(parameter1,globalData_00a5ea76,0);
+  globalData_00a5ea70 = Task_New(arg1,globalData_00a5ea76,0);
   globalData_00a5ea75 = AppContext_GetDebugText();
-  globalData_005488d8 = parameter2;
-  if (parameter2 != '\0') {
-    localValue_18 = 0;
-    localValue_14 = 0;
-    localValue_10 = 0;
-    localValue_c = 0;
+  globalData_005488d8 = arg2;
+  if (arg2 != '\0') {
+    local_18 = 0;
+    local_14 = 0;
+    local_10 = 0;
+    local_c = 0;
     Scene_Init(&globalData_00a5eb80,1);
-    Scene_SetRect(&globalData_00a5eb80,&localValue_18);
+    Scene_SetRect(&globalData_00a5eb80,&local_18);
   }
   return globalData_00a5ea70;
 }

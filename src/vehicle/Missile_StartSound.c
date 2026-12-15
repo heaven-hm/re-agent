@@ -3,7 +3,7 @@
  *
  * Name      : Missile_StartSound
  * Module    : vehicle
- * Signature : void Missile_StartSound(int32_t parameter1)
+ * Signature : void Missile_StartSound(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "vehicle.h"
 
-void Missile_StartSound(int32_t parameter1)
+void Missile_StartSound(int32_t arg1)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = Sound_Play(parameter1,*(int32_t *)(*(int32_t *)(parameter1 + 0x1b4) + 0x2d4) + 0x23c);
-  *(int32_t *)(parameter1 + 0x890) = integerValue1;
-  if (integerValue1 != 0) {
-    Sound_SetPos(integerValue1,parameter1 + 0x20);
+  iVal1 = Sound_Play(arg1,*(int32_t *)(*(int32_t *)(arg1 + 0x1b4) + 0x2d4) + 0x23c);
+  *(int32_t *)(arg1 + 0x890) = iVal1;
+  if (iVal1 != 0) {
+    Sound_SetPos(iVal1,arg1 + 0x20);
   }
   return;
 }

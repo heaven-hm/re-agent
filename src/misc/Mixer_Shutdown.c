@@ -17,27 +17,27 @@
 
 void Mixer_Shutdown(void)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
+  uint32_t *uPtr1;
+  int32_t iVal2;
 
-  integerValue2 = 0;
+  iVal2 = 0;
   if (0 < globalData_005ca150) {
-    unsignedPointer1 = &globalData_006771b0;
+    uPtr1 = &globalData_006771b0;
     do {
-      if (unsignedPointer1[-0xd6] != 0) {
-        if (unsignedPointer1[-0xc9] != 0) {
-          if ((unsignedPointer1[-0x9f] != 0) && (unsignedPointer1[-0x4b] != 0)) {
-            Mixer_SetVolume(unsignedPointer1[-0xd6],unsignedPointer1 + -0x9f,unsignedPointer1 + -0x4b,unsignedPointer1[-1],*unsignedPointer1);
+      if (uPtr1[-0xd6] != 0) {
+        if (uPtr1[-0xc9] != 0) {
+          if ((uPtr1[-0x9f] != 0) && (uPtr1[-0x4b] != 0)) {
+            Mixer_SetVolume(uPtr1[-0xd6],uPtr1 + -0x9f,uPtr1 + -0x4b,uPtr1[-1],*uPtr1);
           }
-          if (unsignedPointer1[-0x75] != 0) {
-            Mixer_SetVolume(unsignedPointer1[-0xd6],unsignedPointer1 + -0x75,unsignedPointer1 + -0x26,unsignedPointer1[1],unsignedPointer1[2]);
+          if (uPtr1[-0x75] != 0) {
+            Mixer_SetVolume(uPtr1[-0xd6],uPtr1 + -0x75,uPtr1 + -0x26,uPtr1[1],uPtr1[2]);
           }
         }
-        mixerClose((HMIXER)unsignedPointer1[-0xd6]);
+        mixerClose((HMIXER)uPtr1[-0xd6]);
       }
-      integerValue2 = integerValue2 + 1;
-      unsignedPointer1 = unsignedPointer1 + 0xd9;
-    } while (integerValue2 < globalData_005ca150);
+      iVal2 = iVal2 + 1;
+      uPtr1 = uPtr1 + 0xd9;
+    } while (iVal2 < globalData_005ca150);
   }
   return;
 }

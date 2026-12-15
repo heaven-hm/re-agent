@@ -3,7 +3,7 @@
  *
  * Name      : Mine_RunHandler
  * Module    : object
- * Signature : void Mine_RunHandler(int32_t parameter1)
+ * Signature : void Mine_RunHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "object.h"
 
-void Mine_RunHandler(int32_t parameter1)
+void Mine_RunHandler(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = ExplodeObject_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue1 & 0xffff) * 4))(parameter1);
-  if (*(int32_t *)(parameter1 + 0x238) != 0) {
-    *(int32_t *)(parameter1 + 0x238) = *(int32_t *)(parameter1 + 0x238) + -1;
+  uVal1 = ExplodeObject_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (uVal1 & 0xffff) * 4))(arg1);
+  if (*(int32_t *)(arg1 + 0x238) != 0) {
+    *(int32_t *)(arg1 + 0x238) = *(int32_t *)(arg1 + 0x238) + -1;
   }
-  if (*(char *)(parameter1 + 0x248) != '\0') {
-    if (*(int32_t *)(parameter1 + 0x23c) == 0) {
-      *(uint8_t *)(parameter1 + 0x1e4) = 1;
+  if (*(char *)(arg1 + 0x248) != '\0') {
+    if (*(int32_t *)(arg1 + 0x23c) == 0) {
+      *(uint8_t *)(arg1 + 0x1e4) = 1;
     }
     else {
-      *(int32_t *)(parameter1 + 0x23c) = *(int32_t *)(parameter1 + 0x23c) + -1;
+      *(int32_t *)(arg1 + 0x23c) = *(int32_t *)(arg1 + 0x23c) + -1;
     }
   }
-  if (*(char *)(parameter1 + 400) != '\0') {
-    QTask_FindType(parameter1);
+  if (*(char *)(arg1 + 400) != '\0') {
+    QTask_FindType(arg1);
   }
   return;
 }

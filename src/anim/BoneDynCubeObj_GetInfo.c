@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_GetInfo
  * Module    : anim
- * Signature : void BoneDynCubeObj_GetInfo(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void BoneDynCubeObj_GetInfo(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "anim.h"
 
-void BoneDynCubeObj_GetInfo(int32_t parameter1,uint32_t *parameter2)
+void BoneDynCubeObj_GetInfo(int32_t arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
 
-  unsignedPointer2 = (uint32_t *)(parameter1 + 0x20);
-  unsignedPointer3 = parameter2;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer3 = *unsignedPointer2;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  uPtr2 = (uint32_t *)(arg1 + 0x20);
+  uPtr3 = arg2;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr3 = *uPtr2;
+    uPtr2 = uPtr2 + 1;
+    uPtr3 = uPtr3 + 1;
   }
-  parameter2[6] = 0;
-  parameter2[7] = 0;
-  parameter2[8] = 0;
-  unsignedPointer2 = (uint32_t *)(parameter1 + 0x78);
-  unsignedPointer3 = parameter2 + 9;
-  for (integerValue1 = 10; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer3 = *unsignedPointer2;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  arg2[6] = 0;
+  arg2[7] = 0;
+  arg2[8] = 0;
+  uPtr2 = (uint32_t *)(arg1 + 0x78);
+  uPtr3 = arg2 + 9;
+  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr3 = *uPtr2;
+    uPtr2 = uPtr2 + 1;
+    uPtr3 = uPtr3 + 1;
   }
-  parameter2[0x13] = *(uint32_t *)(parameter1 + 0xa0);
-  unsignedPointer2 = (uint32_t *)parameter2[0x14];
-  if (unsignedPointer2 != (uint32_t *)0x0) {
-    *unsignedPointer2 = globalData_0054862c;
-    unsignedPointer2[1] = globalData_00548630;
-    unsignedPointer2[2] = globalPointer_globalData_00548634;
+  arg2[0x13] = *(uint32_t *)(arg1 + 0xa0);
+  uPtr2 = (uint32_t *)arg2[0x14];
+  if (uPtr2 != (uint32_t *)0x0) {
+    *uPtr2 = globalData_0054862c;
+    uPtr2[1] = globalData_00548630;
+    uPtr2[2] = globalPointer_globalData_00548634;
   }
   return;
 }

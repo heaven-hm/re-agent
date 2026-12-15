@@ -3,7 +3,7 @@
  *
  * Name      : Device_Register
  * Module    : device
- * Signature : void Device_Register(uint32_t parameter1,CodePointer *parameter2)
+ * Signature : void Device_Register(uint32_t arg1,CodePointer *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "device.h"
 
-void Device_Register(uint32_t parameter1,CodePointer *parameter2)
+void Device_Register(uint32_t arg1,CodePointer *arg2)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = (*parameter2)(parameter1);
-  if (integerValue1 != 0) {
-    *(uint32_t *)(&globalData_00943708 + integerValue1 * 0x8c) = 1;
+  iVal1 = (*arg2)(arg1);
+  if (iVal1 != 0) {
+    *(uint32_t *)(&globalData_00943708 + iVal1 * 0x8c) = 1;
   }
   return;
 }

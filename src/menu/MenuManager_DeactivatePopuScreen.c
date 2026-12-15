@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_DeactivatePopuScreen
  * Module    : menu
- * Signature : void MenuManager_DeactivatePopuScreen(uint32_t *parameter1,int32_t parameter2)
+ * Signature : void MenuManager_DeactivatePopuScreen(uint32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "menu.h"
 
-void MenuManager_DeactivatePopuScreen(uint32_t *parameter1,int32_t parameter2)
+void MenuManager_DeactivatePopuScreen(uint32_t *arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint8_t **unsignedPointerPointer2;
-  uint8_t *stackArrayOfPointers_18 [6];
+  int32_t iVal1;
+  uint8_t **uPtrPtr2;
+  uint8_t *stackPtrArr_18 [6];
 
-  *(uint32_t *)(parameter2 + 0x28) = 8;
-  *(uint32_t *)(parameter2 + 0x2c) = 0xf;
-  stackArrayOfPointers_18[0] = (uint8_t *)0x1;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x3ff00000;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer2 = stackArrayOfPointers_18;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter1 = *unsignedPointerPointer2;
-    unsignedPointerPointer2 = unsignedPointerPointer2 + 1;
-    parameter1 = parameter1 + 1;
+  *(uint32_t *)(arg2 + 0x28) = 8;
+  *(uint32_t *)(arg2 + 0x2c) = 0xf;
+  stackPtrArr_18[0] = (uint8_t *)0x1;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x3ff00000;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr2 = stackPtrArr_18;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg1 = *uPtrPtr2;
+    uPtrPtr2 = uPtrPtr2 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

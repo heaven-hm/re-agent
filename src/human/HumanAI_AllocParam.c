@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_AllocParam
  * Module    : human
- * Signature : int32_t * HumanAI_AllocParam(int32_t parameter1)
+ * Signature : int32_t * HumanAI_AllocParam(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "human.h"
 
-int32_t * HumanAI_AllocParam(int32_t parameter1)
+int32_t * HumanAI_AllocParam(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  int32_t *pointerValue2;
+  int32_t *ptrVal1;
+  int32_t *ptrVal2;
 
-  pointerValue1 = *(int32_t **)(parameter1 + 0x1508);
-  pointerValue2 = (int32_t *)0x0;
-  if (*pointerValue1 != 0) {
-    List_Remove(pointerValue1);
-    pointerValue2 = pointerValue1;
+  ptrVal1 = *(int32_t **)(arg1 + 0x1508);
+  ptrVal2 = (int32_t *)0x0;
+  if (*ptrVal1 != 0) {
+    List_Remove(ptrVal1);
+    ptrVal2 = ptrVal1;
   }
-  return pointerValue2;
+  return ptrVal2;
 }

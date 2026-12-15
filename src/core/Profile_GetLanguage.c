@@ -17,8 +17,8 @@
 
 uint32_t Profile_GetLanguage(void)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = Profile_GetActive();
-  return *(uint32_t *)(integerValue1 + 4);
+  iVal1 = Profile_GetActive();
+  return *(uint32_t *)(iVal1 + 4);
 }

@@ -17,10 +17,10 @@
 
 void CellMask_Init(void)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Task_GetRootType();
-  globalData_00a5e408 = QTask_UnableToAllocateEven(unsignedValue1);
+  uVal1 = Task_GetRootType();
+  globalData_00a5e408 = QTask_UnableToAllocateEven(uVal1);
   Pool_Init(&globalData_00b019e0,4,1000,0);
   return;
 }

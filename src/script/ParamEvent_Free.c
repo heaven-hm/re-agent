@@ -3,7 +3,7 @@
  *
  * Name      : ParamEvent_Free
  * Module    : script
- * Signature : void ParamEvent_Free(char parameter1)
+ * Signature : void ParamEvent_Free(char arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "script.h"
 
-void ParamEvent_Free(char parameter1)
+void ParamEvent_Free(char arg1)
 {
-  (&globalData_00a758c8)[parameter1] = 0;
+  (&globalData_00a758c8)[arg1] = 0;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AeroPart_Init
  * Module    : misc
- * Signature : void AeroPart_Init(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,float parameter6,float parameter7,float parameter8)
+ * Signature : void AeroPart_Init(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,float arg6,float arg7,float arg8)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "misc.h"
 
-void AeroPart_Init(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,float parameter6,float parameter7,float parameter8)
+void AeroPart_Init(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,float arg6,float arg7,float arg8)
 {
-  float localValue_c;
-  float localValue_8;
-  float localValue_4;
+  float local_c;
+  float local_8;
+  float local_4;
 
-  localValue_c = parameter6;
-  localValue_8 = parameter7;
-  localValue_4 = parameter8;
-  if (((parameter6 != 0.0) || (parameter7 != 0.0)) || (parameter8 != 0.0)) {
-    localValue_4 = 1.0 / SQRT(parameter8 * parameter8 + parameter7 * parameter7 + parameter6 * parameter6);
-    localValue_c = parameter6 * localValue_4;
-    localValue_8 = parameter7 * localValue_4;
-    localValue_4 = parameter8 * localValue_4;
+  local_c = arg6;
+  local_8 = arg7;
+  local_4 = arg8;
+  if (((arg6 != 0.0) || (arg7 != 0.0)) || (arg8 != 0.0)) {
+    local_4 = 1.0 / SQRT(arg8 * arg8 + arg7 * arg7 + arg6 * arg6);
+    local_c = arg6 * local_4;
+    local_8 = arg7 * local_4;
+    local_4 = arg8 * local_4;
   }
-  parameter1[1] = localValue_c;
-  parameter1[2] = localValue_8;
-  parameter1[3] = localValue_4;
-  parameter1[4] = parameter3;
-  parameter1[5] = parameter4;
-  parameter1[6] = parameter5;
-  *parameter1 = parameter2;
+  arg1[1] = local_c;
+  arg1[2] = local_8;
+  arg1[3] = local_4;
+  arg1[4] = arg3;
+  arg1[5] = arg4;
+  arg1[6] = arg5;
+  *arg1 = arg2;
   return;
 }

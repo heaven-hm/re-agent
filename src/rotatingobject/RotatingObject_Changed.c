@@ -3,7 +3,7 @@
  *
  * Name      : RotatingObject_Changed
  * Module    : rotatingobject
- * Signature : void RotatingObject_Changed(int32_t parameter1)
+ * Signature : void RotatingObject_Changed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,76 +15,76 @@
  */
 #include "rotatingobject.h"
 
-void RotatingObject_Changed(int32_t parameter1)
+void RotatingObject_Changed(int32_t arg1)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t *unsignedPointer5;
-  uint32_t *unsignedPointer6;
-  long double floatValue7;
+  float fVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint32_t *uPtr5;
+  uint32_t *uPtr6;
+  long double fVal7;
 
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x70);
-  unsignedPointer6 = (uint32_t *)(parameter1 + 0x160);
-  for (integerValue4 = 10; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *unsignedPointer6 = *unsignedPointer5;
-    unsignedPointer5 = unsignedPointer5 + 1;
-    unsignedPointer6 = unsignedPointer6 + 1;
+  uPtr5 = (uint32_t *)(arg1 + 0x70);
+  uPtr6 = (uint32_t *)(arg1 + 0x160);
+  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *uPtr6 = *uPtr5;
+    uPtr5 = uPtr5 + 1;
+    uPtr6 = uPtr6 + 1;
   }
-  unsignedValue3 = VirModel_Find(parameter1 + 0x110);
-  RigidDynCubeObj_SetModel(parameter1,unsignedValue3);
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  uVal3 = VirModel_Find(arg1 + 0x110);
+  RigidDynCubeObj_SetModel(arg1,uVal3);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue7 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
-  unsignedValue3 = Game_GetWorld(parameter1,parameter1 + 0x188,(float)(floatValue7 * (long double)floatValue1));
-  DynCube_Move(unsignedValue3);
-  unsignedValue3 = *(uint32_t *)(parameter1 + 0x120);
-  unsignedValue2 = *(uint32_t *)(parameter1 + 0x128);
-  *(uint32_t *)(parameter1 + 0x13c) = unsignedValue3;
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x160);
-  unsignedPointer6 = (uint32_t *)(parameter1 + 0x70);
-  for (integerValue4 = 10; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *unsignedPointer6 = *unsignedPointer5;
-    unsignedPointer5 = unsignedPointer5 + 1;
-    unsignedPointer6 = unsignedPointer6 + 1;
+  fVal7 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
+  uVal3 = Game_GetWorld(arg1,arg1 + 0x188,(float)(fVal7 * (long double)fVal1));
+  DynCube_Move(uVal3);
+  uVal3 = *(uint32_t *)(arg1 + 0x120);
+  uVal2 = *(uint32_t *)(arg1 + 0x128);
+  *(uint32_t *)(arg1 + 0x13c) = uVal3;
+  uPtr5 = (uint32_t *)(arg1 + 0x160);
+  uPtr6 = (uint32_t *)(arg1 + 0x70);
+  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *uPtr6 = *uPtr5;
+    uPtr5 = uPtr5 + 1;
+    uPtr6 = uPtr6 + 1;
   }
-  *(uint32_t *)(parameter1 + 0x148) = unsignedValue3;
-  *(uint32_t *)(parameter1 + 0x140) = *(uint32_t *)(parameter1 + 0x124);
-  *(uint32_t *)(parameter1 + 0x144) = unsignedValue2;
-  *(uint32_t *)(parameter1 + 0x14c) = *(uint32_t *)(parameter1 + 0x124);
-  *(uint32_t *)(parameter1 + 0x150) = unsignedValue2;
-  *(uint32_t *)(parameter1 + 0x154) = 0;
-  *(uint32_t *)(parameter1 + 0x158) = 0;
-  *(uint32_t *)(parameter1 + 0x15c) = 0;
-  if (*(int32_t **)(parameter1 + 0x1a0) != (int32_t *)0x0) {
-    integerValue4 = **(int32_t **)(parameter1 + 0x1a0);
-    if (integerValue4 != 0) {
-      QTask_FindType(integerValue4);
+  *(uint32_t *)(arg1 + 0x148) = uVal3;
+  *(uint32_t *)(arg1 + 0x140) = *(uint32_t *)(arg1 + 0x124);
+  *(uint32_t *)(arg1 + 0x144) = uVal2;
+  *(uint32_t *)(arg1 + 0x14c) = *(uint32_t *)(arg1 + 0x124);
+  *(uint32_t *)(arg1 + 0x150) = uVal2;
+  *(uint32_t *)(arg1 + 0x154) = 0;
+  *(uint32_t *)(arg1 + 0x158) = 0;
+  *(uint32_t *)(arg1 + 0x15c) = 0;
+  if (*(int32_t **)(arg1 + 0x1a0) != (int32_t *)0x0) {
+    iVal4 = **(int32_t **)(arg1 + 0x1a0);
+    if (iVal4 != 0) {
+      QTask_FindType(iVal4);
     }
-    TaskRef_Remove(*(uint32_t *)(parameter1 + 0x1a0));
-    *(uint32_t *)(parameter1 + 0x1a0) = 0;
+    TaskRef_Remove(*(uint32_t *)(arg1 + 0x1a0));
+    *(uint32_t *)(arg1 + 0x1a0) = 0;
   }
-  integerValue4 = Sound_Play(parameter1,parameter1 + 0xf0);
-  if (integerValue4 != 0) {
-    unsignedValue3 = TaskRef_Add(integerValue4);
-    *(uint32_t *)(parameter1 + 0x1a0) = unsignedValue3;
+  iVal4 = Sound_Play(arg1,arg1 + 0xf0);
+  if (iVal4 != 0) {
+    uVal3 = TaskRef_Add(iVal4);
+    *(uint32_t *)(arg1 + 0x1a0) = uVal3;
   }
-  VarString_Bind(parameter1 + 0x1ac,parameter1);
+  VarString_Bind(arg1 + 0x1ac,arg1);
   return;
 }

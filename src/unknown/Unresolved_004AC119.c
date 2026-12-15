@@ -17,33 +17,33 @@
 
 int32_t Unresolved_004AC119(void)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
 
-  integerValue1 = Unresolved_004A6C2E();
+  iVal1 = Unresolved_004A6C2E();
   if (globalData_009360a4 == '\0') {
-    return integerValue1;
+    return iVal1;
   }
-  integerValue3 = 0;
-  integerValue1 = 3;
+  iVal3 = 0;
+  iVal1 = 3;
   if (3 < globalData_00c321e0) {
     do {
-      integerValue2 = *(int32_t *)(globalData_00c311dc + integerValue1 * 4);
-      if (integerValue2 != 0) {
-        if ((*(uint8_t *)(integerValue2 + 0xc) & 0x83) != 0) {
-          integerValue2 = Unresolved_004A5234(integerValue2);
-          if (integerValue2 != -1) {
-            integerValue3 = integerValue3 + 1;
+      iVal2 = *(int32_t *)(globalData_00c311dc + iVal1 * 4);
+      if (iVal2 != 0) {
+        if ((*(uint8_t *)(iVal2 + 0xc) & 0x83) != 0) {
+          iVal2 = Unresolved_004A5234(iVal2);
+          if (iVal2 != -1) {
+            iVal3 = iVal3 + 1;
           }
         }
-        if (0x13 < integerValue1) {
-          crt_free(*(uint32_t *)(globalData_00c311dc + integerValue1 * 4));
-          *(uint32_t *)(globalData_00c311dc + integerValue1 * 4) = 0;
+        if (0x13 < iVal1) {
+          crt_free(*(uint32_t *)(globalData_00c311dc + iVal1 * 4));
+          *(uint32_t *)(globalData_00c311dc + iVal1 * 4) = 0;
         }
       }
-      integerValue1 = integerValue1 + 1;
-    } while (integerValue1 < globalData_00c321e0);
+      iVal1 = iVal1 + 1;
+    } while (iVal1 < globalData_00c321e0);
   }
-  return integerValue3;
+  return iVal3;
 }

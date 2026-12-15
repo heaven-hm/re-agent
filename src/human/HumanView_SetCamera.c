@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_SetCamera
  * Module    : human
- * Signature : void HumanView_SetCamera(int32_t parameter1,uint32_t *parameter2,uint32_t *parameter3)
+ * Signature : void HumanView_SetCamera(int32_t arg1,uint32_t *arg2,uint32_t *arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "human.h"
 
-void HumanView_SetCamera(int32_t parameter1,uint32_t *parameter2,uint32_t *parameter3)
+void HumanView_SetCamera(int32_t arg1,uint32_t *arg2,uint32_t *arg3)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
+  int32_t iVal1;
+  uint32_t *uPtr2;
 
-  *(uint8_t *)(parameter1 + 0x13a) = 1;
-  unsignedPointer2 = (uint32_t *)(parameter1 + 0x140);
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = *parameter2;
-    parameter2 = parameter2 + 1;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  *(uint8_t *)(arg1 + 0x13a) = 1;
+  uPtr2 = (uint32_t *)(arg1 + 0x140);
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = *arg2;
+    arg2 = arg2 + 1;
+    uPtr2 = uPtr2 + 1;
   }
-  unsignedPointer2 = (uint32_t *)(parameter1 + 0x158);
-  for (integerValue1 = 10; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = *parameter3;
-    parameter3 = parameter3 + 1;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  uPtr2 = (uint32_t *)(arg1 + 0x158);
+  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = *arg3;
+    arg3 = arg3 + 1;
+    uPtr2 = uPtr2 + 1;
   }
   return;
 }

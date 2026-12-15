@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_GetAnimationToPlay
  * Module    : ai
- * Signature : void AIFunction_GetAnimationToPlay(int32_t *parameter1)
+ * Signature : void AIFunction_GetAnimationToPlay(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,89 +15,89 @@
  */
 #include "ai.h"
 
-void AIFunction_GetAnimationToPlay(int32_t *parameter1)
+void AIFunction_GetAnimationToPlay(int32_t *arg1)
 {
-  double doubleValue1;
-  double *doublePointer2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  int32_t *pointerValue6;
-  long double floatValue7;
-  int32_t localValue_20 [2];
-  double localValue_18;
-  uint8_t *localValue_10;
+  double dVal1;
+  double *dPtr2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  int32_t *ptrVal6;
+  long double fVal7;
+  int32_t local_20 [2];
+  double local_18;
+  uint8_t *local_10;
 
-  integerValue4 = *(int32_t *)(globalData_005bda58 + 0x3b64);
-  if (integerValue4 < 1) {
+  iVal4 = *(int32_t *)(globalData_005bda58 + 0x3b64);
+  if (iVal4 < 1) {
     Warning_Show(string_No_animation_entries_defined_0053dab0);
-    localValue_20[0] = -1;
-    localValue_18 = -1.0;
-    localValue_10 = &globalData_00567c74;
-    pointerValue6 = localValue_20;
-    for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-      *parameter1 = *pointerValue6;
-      pointerValue6 = pointerValue6 + 1;
-      parameter1 = parameter1 + 1;
+    local_20[0] = -1;
+    local_18 = -1.0;
+    local_10 = &globalData_00567c74;
+    ptrVal6 = local_20;
+    for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+      *arg1 = *ptrVal6;
+      ptrVal6 = ptrVal6 + 1;
+      arg1 = arg1 + 1;
     }
     return;
   }
-  doubleValue1 = 0.0;
-  if (0 < integerValue4) {
-    doublePointer2 = (double *)(globalData_005bda58 + 0x3b10);
-    integerValue5 = integerValue4;
+  dVal1 = 0.0;
+  if (0 < iVal4) {
+    dPtr2 = (double *)(globalData_005bda58 + 0x3b10);
+    iVal5 = iVal4;
     do {
-      doubleValue1 = doubleValue1 + *doublePointer2;
-      doublePointer2 = doublePointer2 + 2;
-      integerValue5 = integerValue5 + -1;
-    } while (integerValue5 != 0);
-    if (0.01 <= doubleValue1) {
-      unsignedValue3 = Game_GetRandom();
-      floatValue7 = (long double)Random_Float(unsignedValue3);
-      floatValue7 = floatValue7 * (long double)doubleValue1;
-      integerValue4 = 0;
+      dVal1 = dVal1 + *dPtr2;
+      dPtr2 = dPtr2 + 2;
+      iVal5 = iVal5 + -1;
+    } while (iVal5 != 0);
+    if (0.01 <= dVal1) {
+      uVal3 = Game_GetRandom();
+      fVal7 = (long double)Random_Float(uVal3);
+      fVal7 = fVal7 * (long double)dVal1;
+      iVal4 = 0;
       if (0 < *(int32_t *)(globalData_005bda58 + 0x3b64)) {
-        doublePointer2 = (double *)(globalData_005bda58 + 0x3b10);
+        dPtr2 = (double *)(globalData_005bda58 + 0x3b10);
         do {
-          floatValue7 = floatValue7 - (long double)*doublePointer2;
-          if (floatValue7 <= (long double)0.0) {
-            localValue_20[0] = *(int32_t *)(integerValue4 * 0x10 + 0x3b08 + globalData_005bda58);
-            localValue_10 = &globalData_00567c74;
-            localValue_18 = (double)localValue_20[0];
-            pointerValue6 = localValue_20;
-            for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-              *parameter1 = *pointerValue6;
-              pointerValue6 = pointerValue6 + 1;
-              parameter1 = parameter1 + 1;
+          fVal7 = fVal7 - (long double)*dPtr2;
+          if (fVal7 <= (long double)0.0) {
+            local_20[0] = *(int32_t *)(iVal4 * 0x10 + 0x3b08 + globalData_005bda58);
+            local_10 = &globalData_00567c74;
+            local_18 = (double)local_20[0];
+            ptrVal6 = local_20;
+            for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+              *arg1 = *ptrVal6;
+              ptrVal6 = ptrVal6 + 1;
+              arg1 = arg1 + 1;
             }
             return;
           }
-          integerValue4 = integerValue4 + 1;
-          doublePointer2 = doublePointer2 + 2;
-        } while (integerValue4 < *(int32_t *)(globalData_005bda58 + 0x3b64));
+          iVal4 = iVal4 + 1;
+          dPtr2 = dPtr2 + 2;
+        } while (iVal4 < *(int32_t *)(globalData_005bda58 + 0x3b64));
       }
-      localValue_20[0] = *(int32_t *)(integerValue4 * 0x10 + 0x3af8 + globalData_005bda58);
-      localValue_10 = &globalData_00567c74;
-      localValue_18 = (double)localValue_20[0];
-      pointerValue6 = localValue_20;
-      for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-        *parameter1 = *pointerValue6;
-        pointerValue6 = pointerValue6 + 1;
-        parameter1 = parameter1 + 1;
+      local_20[0] = *(int32_t *)(iVal4 * 0x10 + 0x3af8 + globalData_005bda58);
+      local_10 = &globalData_00567c74;
+      local_18 = (double)local_20[0];
+      ptrVal6 = local_20;
+      for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+        *arg1 = *ptrVal6;
+        ptrVal6 = ptrVal6 + 1;
+        arg1 = arg1 + 1;
       }
       return;
     }
   }
-  unsignedValue3 = Game_GetRandom(integerValue4);
-  integerValue4 = Random_Int(unsignedValue3);
-  localValue_10 = &globalData_00567c74;
-  localValue_20[0] = *(int32_t *)(integerValue4 * 0x10 + 0x3b08 + globalData_005bda58);
-  localValue_18 = (double)localValue_20[0];
-  pointerValue6 = localValue_20;
-  for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *parameter1 = *pointerValue6;
-    pointerValue6 = pointerValue6 + 1;
-    parameter1 = parameter1 + 1;
+  uVal3 = Game_GetRandom(iVal4);
+  iVal4 = Random_Int(uVal3);
+  local_10 = &globalData_00567c74;
+  local_20[0] = *(int32_t *)(iVal4 * 0x10 + 0x3b08 + globalData_005bda58);
+  local_18 = (double)local_20[0];
+  ptrVal6 = local_20;
+  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *arg1 = *ptrVal6;
+    ptrVal6 = ptrVal6 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : IntroScreen_Create
  * Module    : introscreen
- * Signature : void IntroScreen_Create(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void IntroScreen_Create(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "introscreen.h"
 
-void IntroScreen_Create(int32_t parameter1,uint32_t *parameter2)
+void IntroScreen_Create(int32_t arg1,uint32_t *arg2)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  uint32_t uVal3;
 
-  integerValue2 = Resource_Exists(string_LANGUAGE_movies_res_005394d8);
-  if (integerValue2 == 0) {
-    *(uint32_t *)(parameter1 + 0x30) = 0;
+  iVal2 = Resource_Exists(string_LANGUAGE_movies_res_005394d8);
+  if (iVal2 == 0) {
+    *(uint32_t *)(arg1 + 0x30) = 0;
   }
   else {
-    unsignedValue3 = Resource_Load(string_LANGUAGE_movies_res_005394d8,0);
-    *(uint32_t *)(parameter1 + 0x30) = unsignedValue3;
+    uVal3 = Resource_Load(string_LANGUAGE_movies_res_005394d8,0);
+    *(uint32_t *)(arg1 + 0x30) = uVal3;
   }
-  integerValue2 = Profile_GetActive();
-  if (integerValue2 != 0) {
-    Display_SetPreferredDevice(integerValue2 + 0x11f,integerValue2 + 0x1f);
+  iVal2 = Profile_GetActive();
+  if (iVal2 != 0) {
+    Display_SetPreferredDevice(iVal2 + 0x11f,iVal2 + 0x1f);
   }
-  *(uint32_t *)(parameter1 + 0x24) = 0;
-  *(uint32_t *)(parameter1 + 0x20) = *parameter2;
-  *(uint8_t *)(parameter1 + 0x34) = *(uint8_t *)(parameter2 + 2);
-  unsignedPointer1 = (uint32_t *)parameter2[1];
-  *(uint32_t **)(parameter1 + 0x28) = unsignedPointer1;
-  unsignedValue3 = *unsignedPointer1;
-  *(uint32_t *)(parameter1 + 0x24) = 1;
-  unsignedValue3 = Movie_Open(unsignedValue3,IntroScreen_LoadSubtitles,0);
-  *(uint32_t *)(parameter1 + 0x2c) = unsignedValue3;
+  *(uint32_t *)(arg1 + 0x24) = 0;
+  *(uint32_t *)(arg1 + 0x20) = *arg2;
+  *(uint8_t *)(arg1 + 0x34) = *(uint8_t *)(arg2 + 2);
+  uPtr1 = (uint32_t *)arg2[1];
+  *(uint32_t **)(arg1 + 0x28) = uPtr1;
+  uVal3 = *uPtr1;
+  *(uint32_t *)(arg1 + 0x24) = 1;
+  uVal3 = Movie_Open(uVal3,IntroScreen_LoadSubtitles,0);
+  *(uint32_t *)(arg1 + 0x2c) = uVal3;
   return;
 }

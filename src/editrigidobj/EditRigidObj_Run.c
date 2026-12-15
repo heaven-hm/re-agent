@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObj_Run
  * Module    : editrigidobj
- * Signature : void EditRigidObj_Run(int32_t parameter1)
+ * Signature : void EditRigidObj_Run(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 3/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "editrigidobj.h"
 
-void EditRigidObj_Run(int32_t parameter1)
+void EditRigidObj_Run(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  uint32_t unsignedValue3;
-  uint32_t *unsignedPointer4;
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  uint32_t uVal3;
+  uint32_t *uPtr4;
 
-  integerValue1 = *(int32_t *)(parameter1 + 0xe8);
-  if (integerValue1 != 0) {
-    (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c) * 4))(integerValue1);
+  iVal1 = *(int32_t *)(arg1 + 0xe8);
+  if (iVal1 != 0) {
+    (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c) * 4))(iVal1);
   }
-  unsignedPointer4 = *(uint32_t **)(parameter1 + 8);
-  if ((*unsignedPointer4 != 0) && (unsignedPointer4 != (uint32_t *)0x0)) {
+  uPtr4 = *(uint32_t **)(arg1 + 8);
+  if ((*uPtr4 != 0) && (uPtr4 != (uint32_t *)0x0)) {
     do {
-      pointerValue2 = (int32_t *)*unsignedPointer4;
-      if (pointerValue2 == (int32_t *)0x0) {
-        unsignedValue3 = 0;
+      ptrVal2 = (int32_t *)*uPtr4;
+      if (ptrVal2 == (int32_t *)0x0) {
+        uVal3 = 0;
       }
       else {
-        unsignedValue3 = -(uint32_t)(*pointerValue2 != 0) & (uint32_t)pointerValue2;
+        uVal3 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer4[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer4[7] * 4))(unsignedPointer4);
+      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr4[7] * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr4[7] * 4))(uPtr4);
       }
-      unsignedPointer4 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      uPtr4 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (unsignedPointer4 != (uint32_t *)0x0);
+    } while (uPtr4 != (uint32_t *)0x0);
   }
   return;
 }

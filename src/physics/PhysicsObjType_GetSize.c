@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObjType_GetSize
  * Module    : physics
- * Signature : int32_t PhysicsObjType_GetSize(int32_t parameter1)
+ * Signature : int32_t PhysicsObjType_GetSize(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "physics.h"
 
-int32_t PhysicsObjType_GetSize(int32_t parameter1)
+int32_t PhysicsObjType_GetSize(int32_t arg1)
 {
-  if (((*(float *)(parameter1 + 0xc) == 0.0) || (*(float *)(parameter1 + 0x10) == 0.0)) ||
-     (*(float *)(parameter1 + 0x14) == 0.0)) {
-    PhysicsObjType_CalcSize(parameter1);
+  if (((*(float *)(arg1 + 0xc) == 0.0) || (*(float *)(arg1 + 0x10) == 0.0)) ||
+     (*(float *)(arg1 + 0x14) == 0.0)) {
+    PhysicsObjType_CalcSize(arg1);
   }
-  return parameter1 + 0xc;
+  return arg1 + 0xc;
 }

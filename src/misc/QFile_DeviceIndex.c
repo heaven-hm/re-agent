@@ -3,7 +3,7 @@
  *
  * Name      : QFile_DeviceIndex
  * Module    : misc
- * Signature : int32_t QFile_DeviceIndex(char *parameter1)
+ * Signature : int32_t QFile_DeviceIndex(char *arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "misc.h"
 
-int32_t QFile_DeviceIndex(char *parameter1)
+int32_t QFile_DeviceIndex(char *arg1)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
+  char cVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
   char *_Str1;
-  char *codePointer5;
+  char *cPtr5;
 
-  integerValue4 = 1;
+  iVal4 = 1;
   _Str1 = &globalData_009437b8;
   do {
     if (*(int32_t *)(_Str1 + -0x24) != 0) {
-      unsignedValue3 = 0xffffffff;
-      codePointer5 = _Str1;
+      uVal3 = 0xffffffff;
+      cPtr5 = _Str1;
       do {
-        if (unsignedValue3 == 0) break;
-        unsignedValue3 = unsignedValue3 - 1;
-        characterValue1 = *codePointer5;
-        codePointer5 = codePointer5 + 1;
-      } while (characterValue1 != '\0');
-      integerValue2 = Unresolved_004AAD10(_Str1,parameter1,~unsignedValue3 - 1);
-      if (integerValue2 == 0) {
-        return integerValue4;
+        if (uVal3 == 0) break;
+        uVal3 = uVal3 - 1;
+        cVal1 = *cPtr5;
+        cPtr5 = cPtr5 + 1;
+      } while (cVal1 != '\0');
+      iVal2 = Unresolved_004AAD10(_Str1,arg1,~uVal3 - 1);
+      if (iVal2 == 0) {
+        return iVal4;
       }
     }
     _Str1 = _Str1 + 0x8c;
-    integerValue4 = integerValue4 + 1;
+    iVal4 = iVal4 + 1;
     if (0x9439e7 < (int32_t)_Str1) {
       return 0;
     }

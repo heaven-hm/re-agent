@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_AllocDrops
  * Module    : fx
- * Signature : void RainObj_AllocDrops(int32_t parameter1)
+ * Signature : void RainObj_AllocDrops(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "fx.h"
 
-void RainObj_AllocDrops(int32_t parameter1)
+void RainObj_AllocDrops(int32_t arg1)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t *pointerValue4;
-  int32_t integerValue5;
+  char cVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t *ptrVal4;
+  int32_t iVal5;
 
-  characterValue1 = Mem_GetMode();
-  if (characterValue1 == '\0') {
+  cVal1 = Mem_GetMode();
+  if (cVal1 == '\0') {
     Mem_SetDefaultMode();
   }
-  unsignedValue2 = Mem_Alloc(800,4);
-  *(uint32_t *)(parameter1 + 0x2b48) = unsignedValue2;
-  if (characterValue1 == '\0') {
+  uVal2 = Mem_Alloc(800,4);
+  *(uint32_t *)(arg1 + 0x2b48) = uVal2;
+  if (cVal1 == '\0') {
     Mem_ClearMode();
   }
-  integerValue3 = 0;
-  pointerValue4 = (int32_t *)(parameter1 + 0x2b4c);
+  iVal3 = 0;
+  ptrVal4 = (int32_t *)(arg1 + 0x2b4c);
   do {
-    integerValue5 = *(int32_t *)(parameter1 + 0x2b48) + integerValue3;
-    integerValue3 = integerValue3 + 0x28;
-    *pointerValue4 = integerValue5;
-    pointerValue4 = pointerValue4 + 1;
-  } while (integerValue3 < 800);
+    iVal5 = *(int32_t *)(arg1 + 0x2b48) + iVal3;
+    iVal3 = iVal3 + 0x28;
+    *ptrVal4 = iVal5;
+    ptrVal4 = ptrVal4 + 1;
+  } while (iVal3 < 800);
   globalData_00a76c9c = globalData_00a76c9c + 800;
   return;
 }

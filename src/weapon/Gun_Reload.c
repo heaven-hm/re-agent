@@ -3,7 +3,7 @@
  *
  * Name      : Gun_Reload
  * Module    : weapon
- * Signature : void Gun_Reload(int32_t parameter1,char *parameter2)
+ * Signature : void Gun_Reload(int32_t arg1,char *arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "weapon.h"
 
-void Gun_Reload(int32_t parameter1,char *parameter2)
+void Gun_Reload(int32_t arg1,char *arg2)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  int32_t iVal6;
 
-  integerValue3 = parameter1;
-  integerValue6 = *(int32_t *)(parameter1 + 0x128);
-  unsignedPointer1 = *(uint32_t **)(parameter1 + 300);
-  parameter1 = 0;
-  if (*parameter2 != '\0') {
-    *(uint32_t *)(integerValue3 + 0x144) = *(uint32_t *)(integerValue6 + 0x648);
+  iVal3 = arg1;
+  iVal6 = *(int32_t *)(arg1 + 0x128);
+  uPtr1 = *(uint32_t **)(arg1 + 300);
+  arg1 = 0;
+  if (*arg2 != '\0') {
+    *(uint32_t *)(iVal3 + 0x144) = *(uint32_t *)(iVal6 + 0x648);
     return;
   }
-  integerValue5 = *(int32_t *)(integerValue3 + 0x14);
-  unsignedValue4 = AmmoList_GetEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue5 + 0x1c)] !=
+  iVal5 = *(int32_t *)(iVal3 + 0x14);
+  uVal4 = AmmoList_GetEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal5 + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue5 + 0x1c)])
-              (integerValue5,&parameter1);
+    (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal5 + 0x1c)])
+              (iVal5,&arg1);
   }
-  integerValue5 = AmmoList_Find(parameter1,*unsignedPointer1);
-  if ((integerValue5 != 0) && (integerValue2 = *(int32_t *)(integerValue5 + 4), integerValue2 != 0)) {
-    integerValue6 = *(int32_t *)(integerValue6 + 0x648) - *(int32_t *)(integerValue3 + 0x144);
-    if (integerValue6 != 0) {
-      if (integerValue6 <= integerValue2) {
-        *(int32_t *)(integerValue5 + 4) = integerValue2 - integerValue6;
-        *(int32_t *)(integerValue3 + 0x144) = *(int32_t *)(integerValue3 + 0x144) + integerValue6;
+  iVal5 = AmmoList_Find(arg1,*uPtr1);
+  if ((iVal5 != 0) && (iVal2 = *(int32_t *)(iVal5 + 4), iVal2 != 0)) {
+    iVal6 = *(int32_t *)(iVal6 + 0x648) - *(int32_t *)(iVal3 + 0x144);
+    if (iVal6 != 0) {
+      if (iVal6 <= iVal2) {
+        *(int32_t *)(iVal5 + 4) = iVal2 - iVal6;
+        *(int32_t *)(iVal3 + 0x144) = *(int32_t *)(iVal3 + 0x144) + iVal6;
         return;
       }
-      *(int32_t *)(integerValue3 + 0x144) = *(int32_t *)(integerValue3 + 0x144) + integerValue2;
-      *(uint32_t *)(integerValue5 + 4) = 0;
+      *(int32_t *)(iVal3 + 0x144) = *(int32_t *)(iVal3 + 0x144) + iVal2;
+      *(uint32_t *)(iVal5 + 4) = 0;
     }
   }
   return;

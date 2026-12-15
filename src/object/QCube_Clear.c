@@ -17,14 +17,14 @@
 
 void QCube_Clear(void)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
-  unsignedPointer1 = &globalData_00b04358;
+  uPtr1 = &globalData_00b04358;
   do {
-    unsignedPointer1[-2] = 0xffffffff;
-    *unsignedPointer1 = 0;
-    unsignedPointer1 = unsignedPointer1 + 7;
-  } while ((int32_t)unsignedPointer1 < 0xb12358);
+    uPtr1[-2] = 0xffffffff;
+    *uPtr1 = 0;
+    uPtr1 = uPtr1 + 7;
+  } while ((int32_t)uPtr1 < 0xb12358);
   Pool_Free(&globalData_00b12b60);
   Pool_Free(&globalData_00b12c40);
   Pool_Free(&globalData_00b16cc0);

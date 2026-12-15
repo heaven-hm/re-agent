@@ -3,7 +3,7 @@
  *
  * Name      : Fragment_InitSmoke
  * Module    : misc
- * Signature : void Fragment_InitSmoke(int32_t parameter1,float parameter2)
+ * Signature : void Fragment_InitSmoke(int32_t arg1,float arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "misc.h"
 
-void Fragment_InitSmoke(int32_t parameter1,float parameter2)
+void Fragment_InitSmoke(int32_t arg1,float arg2)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  float localValue_20;
-  float localValue_1c;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  float fVal1;
+  uint32_t uVal2;
+  float local_20;
+  float local_1c;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  uint32_t local_c;
+  uint32_t local_8;
+  uint32_t local_4;
 
-  localValue_20 = parameter2 * 0.5;
-  localValue_c = 0;
-  localValue_8 = 0;
-  localValue_4 = 0x3f8eb90c;
-  floatValue1 = *(float *)(parameter1 + 0x110) * 15.0;
-  localValue_18 = 0x414b3333;
-  localValue_14 = 0x414b3333;
-  localValue_10 = 0x414b3333;
-  localValue_1c = localValue_20;
-  if (*(int32_t *)(parameter1 + 0x104) == 2) {
-    floatValue1 = 1.0 / floatValue1;
-    unsignedValue2 = Game_GetWorld(globalData_005c1158 + 0x18,&localValue_c,&localValue_18,&localValue_20,0x49480000,8,0,floatValue1,0,
+  local_20 = arg2 * 0.5;
+  local_c = 0;
+  local_8 = 0;
+  local_4 = 0x3f8eb90c;
+  fVal1 = *(float *)(arg1 + 0x110) * 15.0;
+  local_18 = 0x414b3333;
+  local_14 = 0x414b3333;
+  local_10 = 0x414b3333;
+  local_1c = local_20;
+  if (*(int32_t *)(arg1 + 0x104) == 2) {
+    fVal1 = 1.0 / fVal1;
+    uVal2 = Game_GetWorld(globalData_005c1158 + 0x18,&local_c,&local_18,&local_20,0x49480000,8,0,fVal1,0,
                           200,0);
-    unsignedValue2 = Particle2D_New(parameter1,unsignedValue2);
-    *(uint32_t *)(parameter1 + 0x108) = unsignedValue2;
-    Particle2D_SetAutoDelete(unsignedValue2,0);
-    unsignedValue2 = Game_GetWorld(globalData_005c1160 + 0x18,&localValue_c,&localValue_18,&localValue_20,0x49480000,0x10,0,floatValue1,0
+    uVal2 = Particle2D_New(arg1,uVal2);
+    *(uint32_t *)(arg1 + 0x108) = uVal2;
+    Particle2D_SetAutoDelete(uVal2,0);
+    uVal2 = Game_GetWorld(globalData_005c1160 + 0x18,&local_c,&local_18,&local_20,0x49480000,0x10,0,fVal1,0
                           ,200,0);
-    unsignedValue2 = Level_GetDynamic(unsignedValue2);
-    unsignedValue2 = Particle2D_New(unsignedValue2);
-    *(uint32_t *)(parameter1 + 0x10c) = unsignedValue2;
-    Particle2D_SetAutoDelete(unsignedValue2,0);
+    uVal2 = Level_GetDynamic(uVal2);
+    uVal2 = Particle2D_New(uVal2);
+    *(uint32_t *)(arg1 + 0x10c) = uVal2;
+    Particle2D_SetAutoDelete(uVal2,0);
     return;
   }
-  if (*(int32_t *)(parameter1 + 0x104) == 1) {
-    unsignedValue2 = Game_GetWorld(globalData_005c1160 + 0x18,&localValue_c,&localValue_18,&localValue_20,0x49480000,8,0,
-                          1.0 / floatValue1,0,200,0);
-    unsignedValue2 = Level_GetDynamic(unsignedValue2);
-    unsignedValue2 = Particle2D_New(unsignedValue2);
-    *(uint32_t *)(parameter1 + 0x10c) = unsignedValue2;
-    Particle2D_SetAutoDelete(unsignedValue2,0);
+  if (*(int32_t *)(arg1 + 0x104) == 1) {
+    uVal2 = Game_GetWorld(globalData_005c1160 + 0x18,&local_c,&local_18,&local_20,0x49480000,8,0,
+                          1.0 / fVal1,0,200,0);
+    uVal2 = Level_GetDynamic(uVal2);
+    uVal2 = Particle2D_New(uVal2);
+    *(uint32_t *)(arg1 + 0x10c) = uVal2;
+    Particle2D_SetAutoDelete(uVal2,0);
     return;
   }
   return;

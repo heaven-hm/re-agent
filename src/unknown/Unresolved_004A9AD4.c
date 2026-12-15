@@ -17,8 +17,8 @@
 
 unkbyte10 Unresolved_004A9AD4(void)
 {
-  int32_t unaffectedRegister;
+  int32_t unaffEBP;
 
-  *(uint8_t *)(unaffectedRegister + -0x90) = 2;
+  *(uint8_t *)(unaffEBP + -0x90) = 2;
   return _globalData_0054454a;
 }

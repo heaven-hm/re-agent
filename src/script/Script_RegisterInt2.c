@@ -3,7 +3,7 @@
  *
  * Name      : Script_RegisterInt2
  * Module    : script
- * Signature : void Script_RegisterInt2(uint32_t parameter1,uint32_t parameter2)
+ * Signature : void Script_RegisterInt2(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "script.h"
 
-void Script_RegisterInt2(uint32_t parameter1,uint32_t parameter2)
+void Script_RegisterInt2(uint32_t arg1,uint32_t arg2)
 {
-  Script_RegisterSymbol(parameter1,Script_IntValue,parameter2,4,0,1,1);
+  Script_RegisterSymbol(arg1,Script_IntValue,arg2,4,0,1,1);
   return;
 }

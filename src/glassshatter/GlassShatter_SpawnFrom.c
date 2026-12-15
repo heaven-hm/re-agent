@@ -3,7 +3,7 @@
  *
  * Name      : GlassShatter_SpawnFrom
  * Module    : glassshatter
- * Signature : void GlassShatter_SpawnFrom (int32_t *parameter1,float *parameter2,double *parameter3,double *parameter4,uint32_t parameter5, float parameter6)
+ * Signature : void GlassShatter_SpawnFrom (int32_t *arg1,float *arg2,double *arg3,double *arg4,uint32_t arg5, float arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "glassshatter.h"
 
-void GlassShatter_SpawnFrom (int32_t *parameter1,float *parameter2,double *parameter3,double *parameter4,uint32_t parameter5, float parameter6)
+void GlassShatter_SpawnFrom (int32_t *arg1,float *arg2,double *arg3,double *arg4,uint32_t arg5, float arg6)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  int32_t *pointerValue8;
-  float floatValue9;
-  float floatValue10;
-  uint32_t unsignedValue11;
-  int32_t integerValue12;
-  int32_t integerValue13;
-  float *floatPointer14;
-  double *doublePointer15;
-  float *floatPointer16;
-  uint32_t *unsignedPointer17;
-  float *floatPointer18;
-  long double floatValue19;
-  int32_t localValue_28;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  float fVal6;
+  float fVal7;
+  int32_t *ptrVal8;
+  float fVal9;
+  float fVal10;
+  uint32_t uVal11;
+  int32_t iVal12;
+  int32_t iVal13;
+  float *fPtr14;
+  double *dPtr15;
+  float *fPtr16;
+  uint32_t *uPtr17;
+  float *fPtr18;
+  long double fVal19;
+  int32_t local_28;
 
-  integerValue13 = *(int32_t *)(*(int32_t *)(*parameter1 + 0xc) + 0xc);
-  unsignedValue11 = Level_GetDynamic(globalData_0057c240,0);
-  integerValue12 = Task_New(unsignedValue11);
+  iVal13 = *(int32_t *)(*(int32_t *)(*arg1 + 0xc) + 0xc);
+  uVal11 = Level_GetDynamic(globalData_0057c240,0);
+  iVal12 = Task_New(uVal11);
   globalData_0057c244 = 1;
-  pointerValue8 = *(int32_t **)(integerValue13 + 0x2c);
-  if (*pointerValue8 != 0) {
-    *(float *)(integerValue12 + 0x6c) = (float)((long double)*parameter3 - (long double)*parameter4);
-    *(float *)(integerValue12 + 0x70) = (float)((long double)parameter3[1] - (long double)parameter4[1]);
-    floatValue19 = (long double)parameter3[2] - (long double)parameter4[2];
-    *(float *)(integerValue12 + 0x74) = (float)floatValue19;
-    floatValue1 = (float)SQRT(floatValue19 * floatValue19 +
-                        (long double)*(float *)(integerValue12 + 0x70) * (long double)*(float *)(integerValue12 + 0x70) +
-                        (long double)*(float *)(integerValue12 + 0x6c) * (long double)*(float *)(integerValue12 + 0x6c));
-    if (0.0 <= floatValue1) {
-      if (floatValue1 <= 1.0) {
-        _globalData_0057c23c = floatValue1;
+  ptrVal8 = *(int32_t **)(iVal13 + 0x2c);
+  if (*ptrVal8 != 0) {
+    *(float *)(iVal12 + 0x6c) = (float)((long double)*arg3 - (long double)*arg4);
+    *(float *)(iVal12 + 0x70) = (float)((long double)arg3[1] - (long double)arg4[1]);
+    fVal19 = (long double)arg3[2] - (long double)arg4[2];
+    *(float *)(iVal12 + 0x74) = (float)fVal19;
+    fVal1 = (float)SQRT(fVal19 * fVal19 +
+                        (long double)*(float *)(iVal12 + 0x70) * (long double)*(float *)(iVal12 + 0x70) +
+                        (long double)*(float *)(iVal12 + 0x6c) * (long double)*(float *)(iVal12 + 0x6c));
+    if (0.0 <= fVal1) {
+      if (fVal1 <= 1.0) {
+        _globalData_0057c23c = fVal1;
       }
       else {
         _globalData_0057c23c = 1.0;
@@ -62,85 +62,85 @@ void GlassShatter_SpawnFrom (int32_t *parameter1,float *parameter2,double *param
     else {
       _globalData_0057c23c = 0.0;
     }
-    _globalData_0057c23c = _globalData_0057c23c * parameter6;
-    floatValue1 = _globalData_0057c23c / floatValue1;
-    floatValue10 = floatValue1 * *(float *)(integerValue12 + 0x6c);
-    *(float *)(integerValue12 + 0x6c) = floatValue10;
-    floatValue9 = floatValue1 * *(float *)(integerValue12 + 0x70);
-    *(float *)(integerValue12 + 0x70) = floatValue9;
-    floatValue1 = floatValue1 * *(float *)(integerValue12 + 0x74);
-    *(float *)(integerValue12 + 0x74) = floatValue1;
-    floatValue2 = parameter2[1];
-    floatValue3 = parameter2[7];
-    floatValue4 = parameter2[4];
-    floatValue5 = parameter2[8];
-    floatValue6 = parameter2[5];
-    floatValue7 = parameter2[2];
-    *(float *)(integerValue12 + 0x6c) = floatValue9 * parameter2[3] + floatValue1 * parameter2[6] + floatValue10 * *parameter2;
-    *(float *)(integerValue12 + 0x70) = floatValue9 * floatValue4 + floatValue1 * floatValue3 + floatValue10 * floatValue2;
-    *(float *)(integerValue12 + 0x74) = floatValue10 * floatValue7 + floatValue9 * floatValue6 + floatValue1 * floatValue5;
-    doublePointer15 = parameter3;
-    unsignedPointer17 = (uint32_t *)(integerValue12 + 0x78);
-    for (integerValue13 = 6; integerValue13 != 0; integerValue13 = integerValue13 + -1) {
-      *unsignedPointer17 = *(uint32_t *)doublePointer15;
-      doublePointer15 = (double *)((int32_t)doublePointer15 + 4);
-      unsignedPointer17 = unsignedPointer17 + 1;
+    _globalData_0057c23c = _globalData_0057c23c * arg6;
+    fVal1 = _globalData_0057c23c / fVal1;
+    fVal10 = fVal1 * *(float *)(iVal12 + 0x6c);
+    *(float *)(iVal12 + 0x6c) = fVal10;
+    fVal9 = fVal1 * *(float *)(iVal12 + 0x70);
+    *(float *)(iVal12 + 0x70) = fVal9;
+    fVal1 = fVal1 * *(float *)(iVal12 + 0x74);
+    *(float *)(iVal12 + 0x74) = fVal1;
+    fVal2 = arg2[1];
+    fVal3 = arg2[7];
+    fVal4 = arg2[4];
+    fVal5 = arg2[8];
+    fVal6 = arg2[5];
+    fVal7 = arg2[2];
+    *(float *)(iVal12 + 0x6c) = fVal9 * arg2[3] + fVal1 * arg2[6] + fVal10 * *arg2;
+    *(float *)(iVal12 + 0x70) = fVal9 * fVal4 + fVal1 * fVal3 + fVal10 * fVal2;
+    *(float *)(iVal12 + 0x74) = fVal10 * fVal7 + fVal9 * fVal6 + fVal1 * fVal5;
+    dPtr15 = arg3;
+    uPtr17 = (uint32_t *)(iVal12 + 0x78);
+    for (iVal13 = 6; iVal13 != 0; iVal13 = iVal13 + -1) {
+      *uPtr17 = *(uint32_t *)dPtr15;
+      dPtr15 = (double *)((int32_t)dPtr15 + 4);
+      uPtr17 = uPtr17 + 1;
     }
-    floatPointer14 = parameter2;
-    floatPointer16 = (float *)(integerValue12 + 0x90);
-    for (integerValue13 = 10; integerValue13 != 0; integerValue13 = integerValue13 + -1) {
-      *floatPointer16 = *floatPointer14;
-      floatPointer14 = floatPointer14 + 1;
-      floatPointer16 = floatPointer16 + 1;
+    fPtr14 = arg2;
+    fPtr16 = (float *)(iVal12 + 0x90);
+    for (iVal13 = 10; iVal13 != 0; iVal13 = iVal13 + -1) {
+      *fPtr16 = *fPtr14;
+      fPtr14 = fPtr14 + 1;
+      fPtr16 = fPtr16 + 1;
     }
-    *(int32_t **)(integerValue12 + 0x68) = parameter1;
-    *(uint32_t *)(integerValue12 + 0xbc) = 0x1e;
-    _globalData_0057c270 = (float)((long double)*parameter4 - (long double)*parameter3);
-    _globalData_0057c274 = (float)((long double)parameter4[1] - (long double)parameter3[1]);
-    _globalData_0057c278 = (float)((long double)parameter4[2] - (long double)parameter3[2]);
-    floatValue1 = _globalData_0057c278 * parameter2[6];
-    floatValue2 = _globalData_0057c270 * parameter2[1];
-    floatValue3 = _globalData_0057c278 * parameter2[7];
-    localValue_28 = 0;
+    *(int32_t **)(iVal12 + 0x68) = arg1;
+    *(uint32_t *)(iVal12 + 0xbc) = 0x1e;
+    _globalData_0057c270 = (float)((long double)*arg4 - (long double)*arg3);
+    _globalData_0057c274 = (float)((long double)arg4[1] - (long double)arg3[1]);
+    _globalData_0057c278 = (float)((long double)arg4[2] - (long double)arg3[2]);
+    fVal1 = _globalData_0057c278 * arg2[6];
+    fVal2 = _globalData_0057c270 * arg2[1];
+    fVal3 = _globalData_0057c278 * arg2[7];
+    local_28 = 0;
     _globalData_0057c278 =
-         _globalData_0057c274 * parameter2[5] + _globalData_0057c278 * parameter2[8] + _globalData_0057c270 * parameter2[2];
+         _globalData_0057c274 * arg2[5] + _globalData_0057c278 * arg2[8] + _globalData_0057c270 * arg2[2];
     globalData_0057c228 = string_333_333_333_GlassShatter_0053c8f0;
-    globalData_0057c27c = integerValue12 + 0xc0;
-    globalData_0057c25c = integerValue12;
-    globalData_0057c26c = integerValue12 + 0x177c0;
-    _globalData_0057c270 = _globalData_0057c274 * parameter2[3] + floatValue1 + _globalData_0057c270 * *parameter2;
-    _globalData_0057c274 = _globalData_0057c274 * parameter2[4] + floatValue3 + floatValue2;
-    *(uint32_t *)(integerValue12 + 0xb8) = 0;
-    if (0 < *pointerValue8) {
+    globalData_0057c27c = iVal12 + 0xc0;
+    globalData_0057c25c = iVal12;
+    globalData_0057c26c = iVal12 + 0x177c0;
+    _globalData_0057c270 = _globalData_0057c274 * arg2[3] + fVal1 + _globalData_0057c270 * *arg2;
+    _globalData_0057c274 = _globalData_0057c274 * arg2[4] + fVal3 + fVal2;
+    *(uint32_t *)(iVal12 + 0xb8) = 0;
+    if (0 < *ptrVal8) {
       do {
-        integerValue13 = pointerValue8[4] + localValue_28 * 8;
-        floatPointer14 = (float *)((uint32_t)*(uint16_t *)(pointerValue8[4] + localValue_28 * 8) * 0x10 + pointerValue8[5]);
-        floatPointer16 = (float *)((uint32_t)*(uint16_t *)(integerValue13 + 2) * 0x10 + pointerValue8[5]);
-        floatPointer18 = (float *)((uint32_t)*(uint16_t *)(integerValue13 + 4) * 0x10 + pointerValue8[5]);
-        if (((long double)*parameter3 - (long double)*parameter4) *
-            (long double)(float)(((long double)floatPointer16[2] - (long double)floatPointer14[2]) *
-                             ((long double)floatPointer18[1] - (long double)floatPointer14[1]) -
-                            (long double)(floatPointer16[1] - floatPointer14[1]) *
-                            ((long double)floatPointer18[2] - (long double)floatPointer14[2])) +
-            ((long double)parameter3[1] - (long double)parameter4[1]) *
-            (long double)(float)-(((long double)floatPointer16[2] - (long double)floatPointer14[2]) *
-                              ((long double)*floatPointer18 - (long double)*floatPointer14) -
-                             (long double)(*floatPointer16 - *floatPointer14) *
-                             ((long double)floatPointer18[2] - (long double)floatPointer14[2])) +
-            ((long double)parameter3[2] - (long double)parameter4[2]) *
-            ((long double)(floatPointer16[1] - floatPointer14[1]) * ((long double)*floatPointer18 - (long double)*floatPointer14) -
-            (long double)(*floatPointer16 - *floatPointer14) * ((long double)floatPointer18[1] - (long double)floatPointer14[1])) <
+        iVal13 = ptrVal8[4] + local_28 * 8;
+        fPtr14 = (float *)((uint32_t)*(uint16_t *)(ptrVal8[4] + local_28 * 8) * 0x10 + ptrVal8[5]);
+        fPtr16 = (float *)((uint32_t)*(uint16_t *)(iVal13 + 2) * 0x10 + ptrVal8[5]);
+        fPtr18 = (float *)((uint32_t)*(uint16_t *)(iVal13 + 4) * 0x10 + ptrVal8[5]);
+        if (((long double)*arg3 - (long double)*arg4) *
+            (long double)(float)(((long double)fPtr16[2] - (long double)fPtr14[2]) *
+                             ((long double)fPtr18[1] - (long double)fPtr14[1]) -
+                            (long double)(fPtr16[1] - fPtr14[1]) *
+                            ((long double)fPtr18[2] - (long double)fPtr14[2])) +
+            ((long double)arg3[1] - (long double)arg4[1]) *
+            (long double)(float)-(((long double)fPtr16[2] - (long double)fPtr14[2]) *
+                              ((long double)*fPtr18 - (long double)*fPtr14) -
+                             (long double)(*fPtr16 - *fPtr14) *
+                             ((long double)fPtr18[2] - (long double)fPtr14[2])) +
+            ((long double)arg3[2] - (long double)arg4[2]) *
+            ((long double)(fPtr16[1] - fPtr14[1]) * ((long double)*fPtr18 - (long double)*fPtr14) -
+            (long double)(*fPtr16 - *fPtr14) * ((long double)fPtr18[1] - (long double)fPtr14[1])) <
             (long double)0.0) {
-          GlassShatter_AddTri(floatPointer14,floatPointer16,floatPointer18);
+          GlassShatter_AddTri(fPtr14,fPtr16,fPtr18);
         }
-        localValue_28 = localValue_28 + 1;
-      } while (localValue_28 < *pointerValue8);
+        local_28 = local_28 + 1;
+      } while (local_28 < *ptrVal8);
     }
-    unsignedValue11 = Game_GetWorld(0,parameter3,parameter2,integerValue12 + 0x177c0,*(uint32_t *)(integerValue12 + 0xb8),0,1,0,0
+    uVal11 = Game_GetWorld(0,arg3,arg2,iVal12 + 0x177c0,*(uint32_t *)(iVal12 + 0xb8),0,1,0,0
                            ,0);
-    unsignedValue11 = PolyList_New(unsignedValue11);
-    *(uint32_t *)(integerValue12 + 0x2b040) = unsignedValue11;
-    GlassShatter_PlaySound(parameter3);
+    uVal11 = PolyList_New(uVal11);
+    *(uint32_t *)(iVal12 + 0x2b040) = uVal11;
+    GlassShatter_PlaySound(arg3);
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_DeleteHandler
  * Module    : human
- * Signature : void HumanView_DeleteHandler(int32_t parameter1)
+ * Signature : void HumanView_DeleteHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "human.h"
 
-void HumanView_DeleteHandler(int32_t parameter1)
+void HumanView_DeleteHandler(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  if (*(char *)(parameter1 + 0xd9) != '\0') {
-    *(uint8_t *)(parameter1 + 0xd9) = 0;
-    BoneDynCubeObj_Deinit(parameter1);
-    unsignedValue1 = Game_GetWorld(parameter1);
-    DynCube_Remove(unsignedValue1);
+  if (*(char *)(arg1 + 0xd9) != '\0') {
+    *(uint8_t *)(arg1 + 0xd9) = 0;
+    BoneDynCubeObj_Deinit(arg1);
+    uVal1 = Game_GetWorld(arg1);
+    DynCube_Remove(uVal1);
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Qsc_Compile
  * Module    : script
- * Signature : void Qsc_Compile(char *parameter1)
+ * Signature : void Qsc_Compile(char *arg1)
  * Evidence  : CFG gate PASS, structural score 0.778, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,129 +15,129 @@
  */
 #include "script.h"
 
-void Qsc_Compile(char *parameter1)
+void Qsc_Compile(char *arg1)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  char *codePointer4;
-  uint32_t *unsignedPointer5;
-  uint32_t unsignedValue6;
-  uint32_t unsignedValue7;
-  char *codePointer8;
-  char *codePointer9;
-  uint32_t localValue_104;
-  char localValue_100 [128];
-  char localValue_80 [128];
+  char cVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  char *cPtr4;
+  uint32_t *uPtr5;
+  uint32_t uVal6;
+  uint32_t uVal7;
+  char *cPtr8;
+  char *cPtr9;
+  uint32_t local_104;
+  char local_100 [128];
+  char local_80 [128];
 
-  integerValue2 = Resource_Exists(parameter1);
-  if (integerValue2 != 0) {
-    unsignedValue3 = Resource_Load(parameter1,&localValue_104);
-    codePointer4 = (char *)Mem_Alloc(0x94,4);
-    codePointer8 = codePointer4;
-    for (integerValue2 = 0x25; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-      codePointer8[0] = '\0';
-      codePointer8[1] = '\0';
-      codePointer8[2] = '\0';
-      codePointer8[3] = '\0';
-      codePointer8 = codePointer8 + 4;
+  iVal2 = Resource_Exists(arg1);
+  if (iVal2 != 0) {
+    uVal3 = Resource_Load(arg1,&local_104);
+    cPtr4 = (char *)Mem_Alloc(0x94,4);
+    cPtr8 = cPtr4;
+    for (iVal2 = 0x25; iVal2 != 0; iVal2 = iVal2 + -1) {
+      cPtr8[0] = '\0';
+      cPtr8[1] = '\0';
+      cPtr8[2] = '\0';
+      cPtr8[3] = '\0';
+      cPtr8 = cPtr8 + 4;
     }
-    *(uint32_t *)(codePointer4 + 0x80) = unsignedValue3;
-    *(uint32_t *)(codePointer4 + 0x84) = localValue_104;
-    unsignedValue6 = 0xffffffff;
-    codePointer4[0x88] = '\0';
-    codePointer4[0x89] = '\0';
-    codePointer4[0x8a] = '\0';
-    codePointer4[0x8b] = '\0';
-    codePointer8 = parameter1;
+    *(uint32_t *)(cPtr4 + 0x80) = uVal3;
+    *(uint32_t *)(cPtr4 + 0x84) = local_104;
+    uVal6 = 0xffffffff;
+    cPtr4[0x88] = '\0';
+    cPtr4[0x89] = '\0';
+    cPtr4[0x8a] = '\0';
+    cPtr4[0x8b] = '\0';
+    cPtr8 = arg1;
     do {
-      codePointer9 = codePointer8;
-      if (unsignedValue6 == 0) break;
-      unsignedValue6 = unsignedValue6 - 1;
-      codePointer9 = codePointer8 + 1;
-      characterValue1 = *codePointer8;
-      codePointer8 = codePointer9;
-    } while (characterValue1 != '\0');
-    unsignedValue6 = ~unsignedValue6;
-    codePointer8 = codePointer9 + -unsignedValue6;
-    codePointer9 = codePointer4;
-    for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-      *(uint32_t *)codePointer9 = *(uint32_t *)codePointer8;
-      codePointer8 = codePointer8 + 4;
-      codePointer9 = codePointer9 + 4;
+      cPtr9 = cPtr8;
+      if (uVal6 == 0) break;
+      uVal6 = uVal6 - 1;
+      cPtr9 = cPtr8 + 1;
+      cVal1 = *cPtr8;
+      cPtr8 = cPtr9;
+    } while (cVal1 != '\0');
+    uVal6 = ~uVal6;
+    cPtr8 = cPtr9 + -uVal6;
+    cPtr9 = cPtr4;
+    for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+      *(uint32_t *)cPtr9 = *(uint32_t *)cPtr8;
+      cPtr8 = cPtr8 + 4;
+      cPtr9 = cPtr9 + 4;
     }
-    for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-      *codePointer9 = *codePointer8;
-      codePointer8 = codePointer8 + 1;
-      codePointer9 = codePointer9 + 1;
+    for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+      *cPtr9 = *cPtr8;
+      cPtr8 = cPtr8 + 1;
+      cPtr9 = cPtr9 + 1;
     }
-    unsignedValue6 = 0xffffffff;
-    codePointer8 = parameter1;
+    uVal6 = 0xffffffff;
+    cPtr8 = arg1;
     do {
-      codePointer9 = codePointer8;
-      if (unsignedValue6 == 0) break;
-      unsignedValue6 = unsignedValue6 - 1;
-      codePointer9 = codePointer8 + 1;
-      characterValue1 = *codePointer8;
-      codePointer8 = codePointer9;
-    } while (characterValue1 != '\0');
-    unsignedValue6 = ~unsignedValue6;
-    codePointer8 = codePointer9 + -unsignedValue6;
-    codePointer9 = localValue_80;
-    for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-      *(uint32_t *)codePointer9 = *(uint32_t *)codePointer8;
-      codePointer8 = codePointer8 + 4;
-      codePointer9 = codePointer9 + 4;
+      cPtr9 = cPtr8;
+      if (uVal6 == 0) break;
+      uVal6 = uVal6 - 1;
+      cPtr9 = cPtr8 + 1;
+      cVal1 = *cPtr8;
+      cPtr8 = cPtr9;
+    } while (cVal1 != '\0');
+    uVal6 = ~uVal6;
+    cPtr8 = cPtr9 + -uVal6;
+    cPtr9 = local_80;
+    for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+      *(uint32_t *)cPtr9 = *(uint32_t *)cPtr8;
+      cPtr8 = cPtr8 + 4;
+      cPtr9 = cPtr9 + 4;
     }
-    for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-      *codePointer9 = *codePointer8;
-      codePointer8 = codePointer8 + 1;
-      codePointer9 = codePointer9 + 1;
+    for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+      *cPtr9 = *cPtr8;
+      cPtr8 = cPtr8 + 1;
+      cPtr9 = cPtr9 + 1;
     }
-    unsignedPointer5 = (uint32_t *)Path_GetExtension(0,0,localValue_80);
-    *unsignedPointer5 = globalData_00547290;
-    *(uint8_t *)(unsignedPointer5 + 1) = globalData_00547294;
-    unsignedValue6 = 0xffffffff;
-    codePointer8 = parameter1;
+    uPtr5 = (uint32_t *)Path_GetExtension(0,0,local_80);
+    *uPtr5 = globalData_00547290;
+    *(uint8_t *)(uPtr5 + 1) = globalData_00547294;
+    uVal6 = 0xffffffff;
+    cPtr8 = arg1;
     do {
-      codePointer9 = codePointer8;
-      if (unsignedValue6 == 0) break;
-      unsignedValue6 = unsignedValue6 - 1;
-      codePointer9 = codePointer8 + 1;
-      characterValue1 = *codePointer8;
-      codePointer8 = codePointer9;
-    } while (characterValue1 != '\0');
-    unsignedValue6 = ~unsignedValue6;
-    codePointer8 = codePointer9 + -unsignedValue6;
-    codePointer9 = localValue_100;
-    for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-      *(uint32_t *)codePointer9 = *(uint32_t *)codePointer8;
-      codePointer8 = codePointer8 + 4;
-      codePointer9 = codePointer9 + 4;
+      cPtr9 = cPtr8;
+      if (uVal6 == 0) break;
+      uVal6 = uVal6 - 1;
+      cPtr9 = cPtr8 + 1;
+      cVal1 = *cPtr8;
+      cPtr8 = cPtr9;
+    } while (cVal1 != '\0');
+    uVal6 = ~uVal6;
+    cPtr8 = cPtr9 + -uVal6;
+    cPtr9 = local_100;
+    for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+      *(uint32_t *)cPtr9 = *(uint32_t *)cPtr8;
+      cPtr8 = cPtr8 + 4;
+      cPtr9 = cPtr9 + 4;
     }
-    for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-      *codePointer9 = *codePointer8;
-      codePointer8 = codePointer8 + 1;
-      codePointer9 = codePointer9 + 1;
+    for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+      *cPtr9 = *cPtr8;
+      cPtr8 = cPtr8 + 1;
+      cPtr9 = cPtr9 + 1;
     }
-    unsignedPointer5 = (uint32_t *)Path_GetExtension(0,0,localValue_100);
-    *unsignedPointer5 = globalData_00547288;
-    *(uint8_t *)(unsignedPointer5 + 1) = globalData_0054728c;
-    QScript_Cleanup(localValue_80);
-    QScript_Cleanup(localValue_100);
-    integerValue2 = QscGen_Compile(localValue_100,codePointer4);
-    if (integerValue2 == 0) {
-      integerValue2 = QvmAsm_Assemble(localValue_80,localValue_100);
-      if (integerValue2 == 0) {
-        QScript_Cleanup(localValue_100);
-        Script_Free(codePointer4);
+    uPtr5 = (uint32_t *)Path_GetExtension(0,0,local_100);
+    *uPtr5 = globalData_00547288;
+    *(uint8_t *)(uPtr5 + 1) = globalData_0054728c;
+    QScript_Cleanup(local_80);
+    QScript_Cleanup(local_100);
+    iVal2 = QscGen_Compile(local_100,cPtr4);
+    if (iVal2 == 0) {
+      iVal2 = QvmAsm_Assemble(local_80,local_100);
+      if (iVal2 == 0) {
+        QScript_Cleanup(local_100);
+        Script_Free(cPtr4);
         return;
       }
-      Script_Error(string_An_error_occured_when_compiling_f_00547240,parameter1);
+      Script_Error(string_An_error_occured_when_compiling_f_00547240,arg1);
       return;
     }
-    Script_Free(codePointer4);
-    Script_Error(string_An_error_occured_when_compiling_f_00547240,parameter1);
+    Script_Free(cPtr4);
+    Script_Error(string_An_error_occured_when_compiling_f_00547240,arg1);
   }
   return;
 }

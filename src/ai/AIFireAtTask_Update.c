@@ -3,7 +3,7 @@
  *
  * Name      : AIFireAtTask_Update
  * Module    : ai
- * Signature : void AIFireAtTask_Update(int32_t parameter1,int32_t parameter2)
+ * Signature : void AIFireAtTask_Update(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.4, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,73 +15,73 @@
  */
 #include "ai.h"
 
-void AIFireAtTask_Update(int32_t parameter1,int32_t parameter2)
+void AIFireAtTask_Update(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  char characterValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint16_t extraOutputRegister;
-  uint32_t *unsignedPointer5;
-  uint32_t *unsignedPointer6;
+  int32_t iVal1;
+  char cVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint16_t extraOutVar;
+  uint32_t *uPtr5;
+  uint32_t *uPtr6;
   int32_t aiStack_8 [2];
 
-  integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  unsignedPointer5 = (uint32_t *)(integerValue1 + 8);
-  integerValue3 = WeaponSlots_Get(*(int32_t *)(parameter1 + 0x14) + 0x4c4,0);
+  iVal1 = *(int32_t *)(arg2 + 0x28);
+  uPtr5 = (uint32_t *)(iVal1 + 8);
+  iVal3 = WeaponSlots_Get(*(int32_t *)(arg1 + 0x14) + 0x4c4,0);
   Debug_Log
-            (parameter1,0xffffffff,string_Fire_At_Task_d_d_00541d2c,*unsignedPointer5,
-             *(uint32_t *)(integerValue1 + 0xc));
-  integerValue4 = *(int32_t *)(integerValue1 + 0xc);
-  *(int32_t *)(integerValue1 + 0xc) = integerValue4 + -1;
-  if ((integerValue4 < 0) || (integerValue3 == 0)) {
-    HumanAI_EndAction(parameter1,parameter2);
+            (arg1,0xffffffff,string_Fire_At_Task_d_d_00541d2c,*uPtr5,
+             *(uint32_t *)(iVal1 + 0xc));
+  iVal4 = *(int32_t *)(iVal1 + 0xc);
+  *(int32_t *)(iVal1 + 0xc) = iVal4 + -1;
+  if ((iVal4 < 0) || (iVal3 == 0)) {
+    HumanAI_EndAction(arg1,arg2);
   }
   else {
-    Weapon_GetAmmo(integerValue3,aiStack_8);
+    Weapon_GetAmmo(iVal3,aiStack_8);
     if (aiStack_8[0] == 0) {
-      if (*(char *)(integerValue1 + 0x18) != '\0') {
-        *(uint32_t *)(parameter1 + 0x3c94) = 0x3f800000;
+      if (*(char *)(iVal1 + 0x18) != '\0') {
+        *(uint32_t *)(arg1 + 0x3c94) = 0x3f800000;
         return;
       }
-      Weapon_UseAmmo(integerValue3,1);
-      *(uint8_t *)(integerValue1 + 0x19) = 0;
+      Weapon_UseAmmo(iVal3,1);
+      *(uint8_t *)(iVal1 + 0x19) = 0;
     }
-    integerValue4 = Task_FindById(*unsignedPointer5);
-    if (integerValue4 == 0) {
-      Warning_Show(string_HumanAI_FireAtTask_task_id_00541cfc,*unsignedPointer5);
-      HumanAI_EndAction(parameter1,parameter2);
+    iVal4 = Task_FindById(*uPtr5);
+    if (iVal4 == 0) {
+      Warning_Show(string_HumanAI_FireAtTask_task_id_00541cfc,*uPtr5);
+      HumanAI_EndAction(arg1,arg2);
       return;
     }
-    characterValue2 = TaskType_IsA
-                      (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(integerValue4 + 0x1c)) & 0xFFFFULL))),globalData_00548638);
-    if (characterValue2 == '\0') {
+    cVal2 = TaskType_IsA
+                      (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(iVal4 + 0x1c)) & 0xFFFFULL))),globalData_00548638);
+    if (cVal2 == '\0') {
       Warning_Show(string_FireAtTask_target_not_based_on_q_00541ccc);
-      HumanAI_EndAction(parameter1,parameter2);
+      HumanAI_EndAction(arg1,arg2);
       return;
     }
-    unsignedPointer5 = (uint32_t *)(integerValue4 + 0x20);
-    unsignedPointer6 = (uint32_t *)(parameter1 + 0x3e88);
-    for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-      *unsignedPointer6 = *unsignedPointer5;
-      unsignedPointer5 = unsignedPointer5 + 1;
-      unsignedPointer6 = unsignedPointer6 + 1;
+    uPtr5 = (uint32_t *)(iVal4 + 0x20);
+    uPtr6 = (uint32_t *)(arg1 + 0x3e88);
+    for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+      *uPtr6 = *uPtr5;
+      uPtr5 = uPtr5 + 1;
+      uPtr6 = uPtr6 + 1;
     }
-    if (*(char *)(integerValue1 + 0x19) == '\0') {
-      AICombat_StartBurst(parameter1,0);
-      *(uint8_t *)(integerValue1 + 0x19) = 1;
-      if (*(char *)(integerValue1 + 0x19) == '\0') {
+    if (*(char *)(iVal1 + 0x19) == '\0') {
+      AICombat_StartBurst(arg1,0);
+      *(uint8_t *)(iVal1 + 0x19) = 1;
+      if (*(char *)(iVal1 + 0x19) == '\0') {
         return;
       }
     }
-    if (-1 < *(int32_t *)(integerValue1 + 0x14)) {
-      *(int32_t *)(integerValue1 + 0x14) = *(int32_t *)(integerValue1 + 0x14) + -1;
+    if (-1 < *(int32_t *)(iVal1 + 0x14)) {
+      *(int32_t *)(iVal1 + 0x14) = *(int32_t *)(iVal1 + 0x14) + -1;
       return;
     }
-    characterValue2 = AICombat_Fire(parameter1);
-    if (characterValue2 != '\0') {
-      *(uint8_t *)(integerValue1 + 0x19) = 0;
-      *(uint32_t *)(integerValue1 + 0x14) = *(uint32_t *)(integerValue1 + 0x10);
+    cVal2 = AICombat_Fire(arg1);
+    if (cVal2 != '\0') {
+      *(uint8_t *)(iVal1 + 0x19) = 0;
+      *(uint32_t *)(iVal1 + 0x14) = *(uint32_t *)(iVal1 + 0x10);
       return;
     }
   }

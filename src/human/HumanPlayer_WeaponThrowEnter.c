@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponThrowEnter
  * Module    : human
- * Signature : void HumanPlayer_WeaponThrowEnter(int32_t parameter1,int32_t parameter2)
+ * Signature : void HumanPlayer_WeaponThrowEnter(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "human.h"
 
-void HumanPlayer_WeaponThrowEnter(int32_t parameter1,int32_t parameter2)
+void HumanPlayer_WeaponThrowEnter(int32_t arg1,int32_t arg2)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint32_t stackUnsignedValue_8;
+  float fVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint32_t stackU_8;
 
-  integerValue4 = *(int32_t *)(parameter2 + 0x4ec);
-  unsignedValue2 = WeaponSlots_Get(parameter2 + 0x4c4,0);
-  integerValue3 = Weapon_GetType(unsignedValue2);
-  Anim_Play(integerValue4 + 0x68,0,*(uint32_t *)(integerValue3 + 0x684),0,0);
-  integerValue4 = PhysicsObjType_Find(integerValue3 + 0x61c);
-  floatValue1 = **(float **)(integerValue4 + 0x2d4);
-  *(uint8_t *)(parameter2 + 0x4d8) = 0;
-  *(uint32_t *)(parameter2 + 0x4e0) = 0;
-  *(uint32_t *)(parameter2 + 0x4e4) = 0;
-  stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(floatValue1 * 30.0);
-  *(uint32_t *)(parameter2 + 0x4dc) = stackUnsignedValue_8;
-  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_WeaponThrowRun;
+  iVal4 = *(int32_t *)(arg2 + 0x4ec);
+  uVal2 = WeaponSlots_Get(arg2 + 0x4c4,0);
+  iVal3 = Weapon_GetType(uVal2);
+  Anim_Play(iVal4 + 0x68,0,*(uint32_t *)(iVal3 + 0x684),0,0);
+  iVal4 = PhysicsObjType_Find(iVal3 + 0x61c);
+  fVal1 = **(float **)(iVal4 + 0x2d4);
+  *(uint8_t *)(arg2 + 0x4d8) = 0;
+  *(uint32_t *)(arg2 + 0x4e0) = 0;
+  *(uint32_t *)(arg2 + 0x4e4) = 0;
+  stackU_8 = (uint32_t)(int64_t)ROUND(fVal1 * 30.0);
+  *(uint32_t *)(arg2 + 0x4dc) = stackU_8;
+  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_WeaponThrowRun;
   return;
 }

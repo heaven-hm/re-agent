@@ -17,10 +17,10 @@
 
 void DisplayRender_Invoke24(void)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = AppContext_IsDebugged();
-  if (integerValue1 != 0) {
+  iVal1 = AppContext_IsDebugged();
+  if (iVal1 != 0) {
     DebugBreak();
   }
   Unresolved_004A5AD5(1);

@@ -3,7 +3,7 @@
  *
  * Name      : Water_SetTint
  * Module    : fx
- * Signature : void Water_SetTint(uint32_t *parameter1)
+ * Signature : void Water_SetTint(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void Water_SetTint(uint32_t *parameter1)
+void Water_SetTint(uint32_t *arg1)
 {
-  globalData_00ba2030 = *parameter1;
-  globalData_00ba2034 = parameter1[1];
-  globalData_00ba2038 = parameter1[2];
+  globalData_00ba2030 = *arg1;
+  globalData_00ba2034 = arg1[1];
+  globalData_00ba2038 = arg1[2];
   return;
 }

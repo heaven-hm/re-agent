@@ -3,7 +3,7 @@
  *
  * Name      : Physics_CouldnTGetSurfacedes
  * Module    : physics
- * Signature : void Physics_CouldnTGetSurfacedes (int32_t *parameter1,int32_t parameter2,int32_t parameter3,uint32_t *parameter4,int32_t parameter5,uint32_t *parameter6)
+ * Signature : void Physics_CouldnTGetSurfacedes (int32_t *arg1,int32_t arg2,int32_t arg3,uint32_t *arg4,int32_t arg5,uint32_t *arg6)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,346 +15,346 @@
  */
 #include "physics.h"
 
-void Physics_CouldnTGetSurfacedes (int32_t *parameter1,int32_t parameter2,int32_t parameter3,uint32_t *parameter4,int32_t parameter5,uint32_t *parameter6)
+void Physics_CouldnTGetSurfacedes (int32_t *arg1,int32_t arg2,int32_t arg3,uint32_t *arg4,int32_t arg5,uint32_t *arg6)
 {
-  uint16_t unsignedValue1;
-  uint8_t byteValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint8_t byteValue5;
-  uint8_t byteValue11;
-  uint8_t byteValue10;
-  uint8_t byteValue9;
-  uint8_t byteValue8;
-  uint8_t byteValue7;
-  uint8_t byteValue6;
-  uint32_t unsignedValue12;
-  int32_t integerValue13;
-  uint32_t *unsignedPointer14;
-  int32_t *pointerValue15;
-  uint32_t *unsignedPointer16;
-  uint32_t *unsignedPointer17;
-  uint32_t *unsignedPointer18;
-  uint8_t localValue_530 [1024];
-  int32_t localValue_130 [4];
-  int32_t localValue_120;
-  uint32_t *localValue_10c;
-  uint32_t localValue_e8 [8];
-  uint32_t localValue_c8;
-  uint32_t localValue_b4 [18];
-  uint32_t localValue_6c;
-  uint8_t localValue_68;
-  int32_t localValue_60;
-  uint32_t localValue_5c;
-  uint32_t localValue_58;
-  uint32_t localValue_54;
-  uint32_t localValue_50;
-  uint32_t *localValue_38;
-  int32_t localValue_34;
-  int32_t localValue_30;
-  int32_t localValue_2c;
-  int32_t localValue_28;
-  uint32_t *localValue_24;
-  uint32_t *localValue_20;
-  int32_t localValue_1c;
-  int32_t localValue_18;
-  int32_t localValue_14;
-  int32_t localValue_10;
-  int32_t localValue_c;
-  int32_t *localValue_8;
+  uint16_t uVal1;
+  uint8_t bVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint8_t bVal5;
+  uint8_t bVal11;
+  uint8_t bVal10;
+  uint8_t bVal9;
+  uint8_t bVal8;
+  uint8_t bVal7;
+  uint8_t bVal6;
+  uint32_t uVal12;
+  int32_t iVal13;
+  uint32_t *uPtr14;
+  int32_t *ptrVal15;
+  uint32_t *uPtr16;
+  uint32_t *uPtr17;
+  uint32_t *uPtr18;
+  uint8_t local_530 [1024];
+  int32_t local_130 [4];
+  int32_t local_120;
+  uint32_t *local_10c;
+  uint32_t local_e8 [8];
+  uint32_t local_c8;
+  uint32_t local_b4 [18];
+  uint32_t local_6c;
+  uint8_t local_68;
+  int32_t local_60;
+  uint32_t local_5c;
+  uint32_t local_58;
+  uint32_t local_54;
+  uint32_t local_50;
+  uint32_t *local_38;
+  int32_t local_34;
+  int32_t local_30;
+  int32_t local_2c;
+  int32_t local_28;
+  uint32_t *local_24;
+  uint32_t *local_20;
+  int32_t local_1c;
+  int32_t local_18;
+  int32_t local_14;
+  int32_t local_10;
+  int32_t local_c;
+  int32_t *local_8;
 
-  localValue_b4[0] = 0x7c;
-  integerValue3 = (**(CodePointer **)(*parameter1 + 0x58))(parameter1,localValue_b4);
-  if (integerValue3 != 0) {
-    Game_DataSymbolLoad(localValue_530,string_Couldn_t_get_surfacedesc_0054eb20);
-    unsignedValue4 = DDraw_GetErrorString(integerValue3);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,localValue_530,unsignedValue4);
+  local_b4[0] = 0x7c;
+  iVal3 = (**(CodePointer **)(*arg1 + 0x58))(arg1,local_b4);
+  if (iVal3 != 0) {
+    Game_DataSymbolLoad(local_530,string_Couldn_t_get_surfacedesc_0054eb20);
+    uVal4 = DDraw_GetErrorString(iVal3);
+    Error_Show(string_s_DirectX_error_message_s_005422a4,local_530,uVal4);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  pointerValue15 = localValue_130;
-  for (integerValue3 = 0x1f; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *pointerValue15 = 0;
-    pointerValue15 = pointerValue15 + 1;
+  ptrVal15 = local_130;
+  for (iVal3 = 0x1f; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *ptrVal15 = 0;
+    ptrVal15 = ptrVal15 + 1;
   }
-  localValue_130[0] = 0x7c;
-  localValue_130[2] = parameter3;
-  localValue_130[1] = 0x1007;
-  localValue_130[3] = parameter2;
-  localValue_c8 = 0x1800;
-  unsignedPointer14 = &localValue_6c;
-  unsignedPointer16 = localValue_e8;
-  for (integerValue3 = 8; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer16 = *unsignedPointer14;
-    unsignedPointer14 = unsignedPointer14 + 1;
-    unsignedPointer16 = unsignedPointer16 + 1;
+  local_130[0] = 0x7c;
+  local_130[2] = arg3;
+  local_130[1] = 0x1007;
+  local_130[3] = arg2;
+  local_c8 = 0x1800;
+  uPtr14 = &local_6c;
+  uPtr16 = local_e8;
+  for (iVal3 = 8; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr16 = *uPtr14;
+    uPtr14 = uPtr14 + 1;
+    uPtr16 = uPtr16 + 1;
   }
-  integerValue3 = (**(CodePointer **)(*globalData_005ca10c + 0x18))(globalData_005ca10c,localValue_130,&localValue_8,0);
-  if (integerValue3 != 0) {
-    Game_DataSymbolLoad(localValue_530,string_Couldn_t_create_surface_0054eb08);
-    unsignedValue4 = DDraw_GetErrorString(integerValue3);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,localValue_530,unsignedValue4);
+  iVal3 = (**(CodePointer **)(*globalData_005ca10c + 0x18))(globalData_005ca10c,local_130,&local_8,0);
+  if (iVal3 != 0) {
+    Game_DataSymbolLoad(local_530,string_Couldn_t_create_surface_0054eb08);
+    uVal4 = DDraw_GetErrorString(iVal3);
+    Error_Show(string_s_DirectX_error_message_s_005422a4,local_530,uVal4);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  integerValue3 = (**(CodePointer **)(*localValue_8 + 100))(localValue_8,0,localValue_130,1,0);
-  if (integerValue3 != 0) {
-    Game_DataSymbolLoad(localValue_530,string_Couldn_t_lock_surface_0054eaf0);
-    unsignedValue4 = DDraw_GetErrorString(integerValue3);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,localValue_530,unsignedValue4);
+  iVal3 = (**(CodePointer **)(*local_8 + 100))(local_8,0,local_130,1,0);
+  if (iVal3 != 0) {
+    Game_DataSymbolLoad(local_530,string_Couldn_t_lock_surface_0054eaf0);
+    uVal4 = DDraw_GetErrorString(iVal3);
+    Error_Show(string_s_DirectX_error_message_s_005422a4,local_530,uVal4);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  localValue_38 = localValue_10c;
-  if (localValue_50 == 0) {
-    localValue_34 = 0;
-    localValue_10 = 0;
+  local_38 = local_10c;
+  if (local_50 == 0) {
+    local_34 = 0;
+    local_10 = 0;
   }
   else {
-    localValue_34 = 0;
-    if (localValue_50 != 0) {
-      for (; (localValue_50 >> localValue_34 & 1) == 0; localValue_34 = localValue_34 + 1) {
+    local_34 = 0;
+    if (local_50 != 0) {
+      for (; (local_50 >> local_34 & 1) == 0; local_34 = local_34 + 1) {
       }
     }
-    integerValue3 = 0x1f;
-    if (localValue_50 != 0) {
-      for (; localValue_50 >> integerValue3 == 0; integerValue3 = integerValue3 + -1) {
+    iVal3 = 0x1f;
+    if (local_50 != 0) {
+      for (; local_50 >> iVal3 == 0; iVal3 = iVal3 + -1) {
       }
     }
-    localValue_10 = (integerValue3 - localValue_34) + 1;
+    local_10 = (iVal3 - local_34) + 1;
   }
-  localValue_30 = 0;
-  if (localValue_5c != 0) {
-    for (; (localValue_5c >> localValue_30 & 1) == 0; localValue_30 = localValue_30 + 1) {
+  local_30 = 0;
+  if (local_5c != 0) {
+    for (; (local_5c >> local_30 & 1) == 0; local_30 = local_30 + 1) {
     }
   }
-  localValue_2c = 0;
-  if (localValue_58 != 0) {
-    for (; (localValue_58 >> localValue_2c & 1) == 0; localValue_2c = localValue_2c + 1) {
+  local_2c = 0;
+  if (local_58 != 0) {
+    for (; (local_58 >> local_2c & 1) == 0; local_2c = local_2c + 1) {
     }
   }
-  localValue_28 = 0;
-  if (localValue_54 != 0) {
-    for (; (localValue_54 >> localValue_28 & 1) == 0; localValue_28 = localValue_28 + 1) {
+  local_28 = 0;
+  if (local_54 != 0) {
+    for (; (local_54 >> local_28 & 1) == 0; local_28 = local_28 + 1) {
     }
   }
-  integerValue3 = 0x1f;
-  if (localValue_5c != 0) {
-    for (; localValue_5c >> integerValue3 == 0; integerValue3 = integerValue3 + -1) {
+  iVal3 = 0x1f;
+  if (local_5c != 0) {
+    for (; local_5c >> iVal3 == 0; iVal3 = iVal3 + -1) {
     }
   }
-  integerValue13 = 0x1f;
-  if (localValue_58 != 0) {
-    for (; localValue_58 >> integerValue13 == 0; integerValue13 = integerValue13 + -1) {
+  iVal13 = 0x1f;
+  if (local_58 != 0) {
+    for (; local_58 >> iVal13 == 0; iVal13 = iVal13 + -1) {
     }
   }
-  localValue_c = 0x1f;
-  if (localValue_54 != 0) {
-    for (; localValue_54 >> localValue_c == 0; localValue_c = localValue_c + -1) {
+  local_c = 0x1f;
+  if (local_54 != 0) {
+    for (; local_54 >> local_c == 0; local_c = local_c + -1) {
     }
   }
-  localValue_10 = 0x20 - localValue_10;
-  localValue_1c = (localValue_2c - integerValue13) + 0xf;
-  byteValue2 = (uint8_t)localValue_30;
-  localValue_18 = (localValue_28 - localValue_c) + 7;
-  byteValue5 = (byteValue2 - (char)integerValue3) + 0x17;
-  if ((localValue_68 & 0x40) == 0) {
+  local_10 = 0x20 - local_10;
+  local_1c = (local_2c - iVal13) + 0xf;
+  bVal2 = (uint8_t)local_30;
+  local_18 = (local_28 - local_c) + 7;
+  bVal5 = (bVal2 - (char)iVal3) + 0x17;
+  if ((local_68 & 0x40) == 0) {
     Error_Show(string_Invalid_texture_format_0054ead8);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  byteValue6 = (uint8_t)localValue_18;
-  byteValue7 = (uint8_t)localValue_28;
-  byteValue8 = (uint8_t)localValue_1c;
-  byteValue9 = (uint8_t)localValue_2c;
-  byteValue10 = (uint8_t)localValue_10;
-  byteValue11 = (uint8_t)localValue_34;
-  if (localValue_60 == 0x20) {
-    if ((((localValue_5c == 0xff0000) && (localValue_58 == 0xff00)) && (localValue_54 == 0xff)) &&
-       (((parameter5 == parameter2 && (parameter6 == (uint32_t *)parameter3)) && (localValue_120 == parameter2 * 4)))) {
-      for (unsignedValue12 = parameter2 * parameter3 & 0x3fffffff; unsignedValue12 != 0; unsignedValue12 = unsignedValue12 - 1) {
-        *localValue_10c = *parameter4;
-        parameter4 = parameter4 + 1;
-        localValue_10c = localValue_10c + 1;
+  bVal6 = (uint8_t)local_18;
+  bVal7 = (uint8_t)local_28;
+  bVal8 = (uint8_t)local_1c;
+  bVal9 = (uint8_t)local_2c;
+  bVal10 = (uint8_t)local_10;
+  bVal11 = (uint8_t)local_34;
+  if (local_60 == 0x20) {
+    if ((((local_5c == 0xff0000) && (local_58 == 0xff00)) && (local_54 == 0xff)) &&
+       (((arg5 == arg2 && (arg6 == (uint32_t *)arg3)) && (local_120 == arg2 * 4)))) {
+      for (uVal12 = arg2 * arg3 & 0x3fffffff; uVal12 != 0; uVal12 = uVal12 - 1) {
+        *local_10c = *arg4;
+        arg4 = arg4 + 1;
+        local_10c = local_10c + 1;
       }
-      for (integerValue3 = 0; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-        *(char *)localValue_10c = (char)*parameter4;
-        parameter4 = (uint32_t *)((int32_t)parameter4 + 1);
-        localValue_10c = (uint32_t *)((int32_t)localValue_10c + 1);
+      for (iVal3 = 0; iVal3 != 0; iVal3 = iVal3 + -1) {
+        *(char *)local_10c = (char)*arg4;
+        arg4 = (uint32_t *)((int32_t)arg4 + 1);
+        local_10c = (uint32_t *)((int32_t)local_10c + 1);
       }
     }
     else {
-      localValue_c = 0;
-      if (0 < (int32_t)parameter6) {
-        localValue_24 = parameter4;
+      local_c = 0;
+      if (0 < (int32_t)arg6) {
+        local_24 = arg4;
         do {
-          localValue_20 = localValue_24;
-          unsignedPointer17 = (uint32_t *)(localValue_c * localValue_120 + (int32_t)localValue_10c);
-          if (0 < parameter5) {
-            unsignedPointer18 = unsignedPointer17;
-            localValue_14 = parameter5;
+          local_20 = local_24;
+          uPtr17 = (uint32_t *)(local_c * local_120 + (int32_t)local_10c);
+          if (0 < arg5) {
+            uPtr18 = uPtr17;
+            local_14 = arg5;
             do {
-              unsignedPointer17 = unsignedPointer18 + 1;
-              unsignedValue12 = *localValue_20;
-              *unsignedPointer18 = ((unsignedValue12 & 0xff) >> (byteValue6 & 0x1f)) << (byteValue7 & 0x1f) |
-                         ((unsignedValue12 & 0xff0000) >> (byteValue5 & 0x1f)) << (byteValue2 & 0x1f) |
-                         ((unsignedValue12 & 0xff00) >> (byteValue8 & 0x1f)) << (byteValue9 & 0x1f) |
-                         ((unsignedValue12 & 0xff000000) >> (byteValue10 & 0x1f)) << (byteValue11 & 0x1f);
-              localValue_20 = localValue_20 + 1;
-              localValue_14 = localValue_14 + -1;
-              unsignedPointer18 = unsignedPointer17;
-            } while (localValue_14 != 0);
-            localValue_14 = 0;
+              uPtr17 = uPtr18 + 1;
+              uVal12 = *local_20;
+              *uPtr18 = ((uVal12 & 0xff) >> (bVal6 & 0x1f)) << (bVal7 & 0x1f) |
+                         ((uVal12 & 0xff0000) >> (bVal5 & 0x1f)) << (bVal2 & 0x1f) |
+                         ((uVal12 & 0xff00) >> (bVal8 & 0x1f)) << (bVal9 & 0x1f) |
+                         ((uVal12 & 0xff000000) >> (bVal10 & 0x1f)) << (bVal11 & 0x1f);
+              local_20 = local_20 + 1;
+              local_14 = local_14 + -1;
+              uPtr18 = uPtr17;
+            } while (local_14 != 0);
+            local_14 = 0;
           }
-          unsignedValue12 = unsignedPointer17[-1];
-          if (parameter5 < parameter2) {
-            for (integerValue3 = parameter2 - parameter5; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-              *unsignedPointer17 = unsignedValue12;
-              unsignedPointer17 = unsignedPointer17 + 1;
+          uVal12 = uPtr17[-1];
+          if (arg5 < arg2) {
+            for (iVal3 = arg2 - arg5; iVal3 != 0; iVal3 = iVal3 + -1) {
+              *uPtr17 = uVal12;
+              uPtr17 = uPtr17 + 1;
             }
           }
-          localValue_c = localValue_c + 1;
-          localValue_24 = localValue_24 + parameter5;
-        } while (localValue_c < (int32_t)parameter6);
+          local_c = local_c + 1;
+          local_24 = local_24 + arg5;
+        } while (local_c < (int32_t)arg6);
       }
-      localValue_c = (int32_t)parameter6;
-      if ((int32_t)parameter6 < parameter3) {
-        integerValue3 = (int32_t)parameter6 + -1;
+      local_c = (int32_t)arg6;
+      if ((int32_t)arg6 < arg3) {
+        iVal3 = (int32_t)arg6 + -1;
         do {
-          unsignedPointer17 = (uint32_t *)(localValue_c * localValue_120 + (int32_t)localValue_10c);
-          if (0 < parameter5) {
-            unsignedPointer18 = unsignedPointer17;
-            parameter6 = parameter4 + integerValue3 * parameter5;
-            localValue_14 = parameter5;
+          uPtr17 = (uint32_t *)(local_c * local_120 + (int32_t)local_10c);
+          if (0 < arg5) {
+            uPtr18 = uPtr17;
+            arg6 = arg4 + iVal3 * arg5;
+            local_14 = arg5;
             do {
-              unsignedPointer17 = unsignedPointer18 + 1;
-              unsignedValue12 = *parameter6;
-              *unsignedPointer18 = ((unsignedValue12 & 0xff) >> (byteValue6 & 0x1f)) << (byteValue7 & 0x1f) |
-                         ((unsignedValue12 & 0xff0000) >> (byteValue5 & 0x1f)) << (byteValue2 & 0x1f) |
-                         ((unsignedValue12 & 0xff00) >> (byteValue8 & 0x1f)) << (byteValue9 & 0x1f) |
-                         ((unsignedValue12 & 0xff000000) >> (byteValue10 & 0x1f)) << (byteValue11 & 0x1f);
-              parameter6 = parameter6 + 1;
-              localValue_14 = localValue_14 + -1;
-              unsignedPointer18 = unsignedPointer17;
-            } while (localValue_14 != 0);
-            localValue_14 = 0;
+              uPtr17 = uPtr18 + 1;
+              uVal12 = *arg6;
+              *uPtr18 = ((uVal12 & 0xff) >> (bVal6 & 0x1f)) << (bVal7 & 0x1f) |
+                         ((uVal12 & 0xff0000) >> (bVal5 & 0x1f)) << (bVal2 & 0x1f) |
+                         ((uVal12 & 0xff00) >> (bVal8 & 0x1f)) << (bVal9 & 0x1f) |
+                         ((uVal12 & 0xff000000) >> (bVal10 & 0x1f)) << (bVal11 & 0x1f);
+              arg6 = arg6 + 1;
+              local_14 = local_14 + -1;
+              uPtr18 = uPtr17;
+            } while (local_14 != 0);
+            local_14 = 0;
           }
-          unsignedValue12 = unsignedPointer17[-1];
-          if (parameter5 < parameter2) {
-            for (integerValue13 = parameter2 - parameter5; integerValue13 != 0; integerValue13 = integerValue13 + -1) {
-              *unsignedPointer17 = unsignedValue12;
-              unsignedPointer17 = unsignedPointer17 + 1;
+          uVal12 = uPtr17[-1];
+          if (arg5 < arg2) {
+            for (iVal13 = arg2 - arg5; iVal13 != 0; iVal13 = iVal13 + -1) {
+              *uPtr17 = uVal12;
+              uPtr17 = uPtr17 + 1;
             }
           }
-          localValue_c = localValue_c + 1;
-        } while (localValue_c < parameter3);
+          local_c = local_c + 1;
+        } while (local_c < arg3);
       }
     }
   }
   else {
-    if (localValue_60 != 0x10) {
+    if (local_60 != 0x10) {
       Error_Show(string_Invalid_texture_format_0054ead8);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    localValue_c = 0;
-    if (0 < (int32_t)parameter6) {
-      localValue_20 = parameter4;
+    local_c = 0;
+    if (0 < (int32_t)arg6) {
+      local_20 = arg4;
       do {
-        localValue_24 = localValue_20;
-        unsignedPointer17 = (uint32_t *)(localValue_c * localValue_120 + (int32_t)localValue_10c);
-        if (0 < parameter5) {
-          unsignedPointer18 = unsignedPointer17;
-          localValue_14 = parameter5;
+        local_24 = local_20;
+        uPtr17 = (uint32_t *)(local_c * local_120 + (int32_t)local_10c);
+        if (0 < arg5) {
+          uPtr18 = uPtr17;
+          local_14 = arg5;
           do {
-            unsignedPointer17 = (uint32_t *)((int32_t)unsignedPointer18 + 2);
-            unsignedValue12 = *localValue_24;
-            *(uint16_t *)unsignedPointer18 =
-                 (uint16_t)(((unsignedValue12 & 0xff) >> (byteValue6 & 0x1f)) << (byteValue7 & 0x1f)) |
-                 (uint16_t)(((unsignedValue12 & 0xff0000) >> (byteValue5 & 0x1f)) << (byteValue2 & 0x1f)) |
-                 (uint16_t)(((unsignedValue12 & 0xff00) >> (byteValue8 & 0x1f)) << (byteValue9 & 0x1f)) |
-                 (uint16_t)(((unsignedValue12 & 0xff000000) >> (byteValue10 & 0x1f)) << (byteValue11 & 0x1f));
-            localValue_24 = localValue_24 + 1;
-            localValue_14 = localValue_14 + -1;
-            unsignedPointer18 = unsignedPointer17;
-          } while (localValue_14 != 0);
-          localValue_14 = 0;
+            uPtr17 = (uint32_t *)((int32_t)uPtr18 + 2);
+            uVal12 = *local_24;
+            *(uint16_t *)uPtr18 =
+                 (uint16_t)(((uVal12 & 0xff) >> (bVal6 & 0x1f)) << (bVal7 & 0x1f)) |
+                 (uint16_t)(((uVal12 & 0xff0000) >> (bVal5 & 0x1f)) << (bVal2 & 0x1f)) |
+                 (uint16_t)(((uVal12 & 0xff00) >> (bVal8 & 0x1f)) << (bVal9 & 0x1f)) |
+                 (uint16_t)(((uVal12 & 0xff000000) >> (bVal10 & 0x1f)) << (bVal11 & 0x1f));
+            local_24 = local_24 + 1;
+            local_14 = local_14 + -1;
+            uPtr18 = uPtr17;
+          } while (local_14 != 0);
+          local_14 = 0;
         }
-        unsignedValue1 = *(uint16_t *)((int32_t)unsignedPointer17 + -2);
-        if (parameter5 < parameter2) {
-          for (unsignedValue12 = (uint32_t)(parameter2 - parameter5) >> 1; unsignedValue12 != 0; unsignedValue12 = unsignedValue12 - 1) {
-            *unsignedPointer17 = ((uint32_t)(((uint64_t)(unsignedValue1) << 16) | ((uint64_t)(unsignedValue1) & 0xFFFFULL)));
-            unsignedPointer17 = unsignedPointer17 + 1;
+        uVal1 = *(uint16_t *)((int32_t)uPtr17 + -2);
+        if (arg5 < arg2) {
+          for (uVal12 = (uint32_t)(arg2 - arg5) >> 1; uVal12 != 0; uVal12 = uVal12 - 1) {
+            *uPtr17 = ((uint32_t)(((uint64_t)(uVal1) << 16) | ((uint64_t)(uVal1) & 0xFFFFULL)));
+            uPtr17 = uPtr17 + 1;
           }
-          for (unsignedValue12 = (uint32_t)((parameter2 - parameter5 & 1U) != 0); unsignedValue12 != 0; unsignedValue12 = unsignedValue12 - 1) {
-            *(uint16_t *)unsignedPointer17 = unsignedValue1;
-            unsignedPointer17 = (uint32_t *)((int32_t)unsignedPointer17 + 2);
+          for (uVal12 = (uint32_t)((arg2 - arg5 & 1U) != 0); uVal12 != 0; uVal12 = uVal12 - 1) {
+            *(uint16_t *)uPtr17 = uVal1;
+            uPtr17 = (uint32_t *)((int32_t)uPtr17 + 2);
           }
         }
-        localValue_c = localValue_c + 1;
-        localValue_20 = localValue_20 + parameter5;
-      } while (localValue_c < (int32_t)parameter6);
+        local_c = local_c + 1;
+        local_20 = local_20 + arg5;
+      } while (local_c < (int32_t)arg6);
     }
-    localValue_c = (int32_t)parameter6;
-    if ((int32_t)parameter6 < parameter3) {
-      integerValue3 = (int32_t)parameter6 + -1;
+    local_c = (int32_t)arg6;
+    if ((int32_t)arg6 < arg3) {
+      iVal3 = (int32_t)arg6 + -1;
       do {
-        unsignedPointer17 = (uint32_t *)(localValue_c * localValue_120 + (int32_t)localValue_10c);
-        if (0 < parameter5) {
-          unsignedPointer18 = unsignedPointer17;
-          parameter6 = parameter4 + integerValue3 * parameter5;
-          localValue_14 = parameter5;
+        uPtr17 = (uint32_t *)(local_c * local_120 + (int32_t)local_10c);
+        if (0 < arg5) {
+          uPtr18 = uPtr17;
+          arg6 = arg4 + iVal3 * arg5;
+          local_14 = arg5;
           do {
-            unsignedPointer17 = (uint32_t *)((int32_t)unsignedPointer18 + 2);
-            unsignedValue12 = *parameter6;
-            *(uint16_t *)unsignedPointer18 =
-                 (uint16_t)(((unsignedValue12 & 0xff) >> (byteValue6 & 0x1f)) << (byteValue7 & 0x1f)) |
-                 (uint16_t)(((unsignedValue12 & 0xff0000) >> (byteValue5 & 0x1f)) << (byteValue2 & 0x1f)) |
-                 (uint16_t)(((unsignedValue12 & 0xff00) >> (byteValue8 & 0x1f)) << (byteValue9 & 0x1f)) |
-                 (uint16_t)(((unsignedValue12 & 0xff000000) >> (byteValue10 & 0x1f)) << (byteValue11 & 0x1f));
-            parameter6 = parameter6 + 1;
-            localValue_14 = localValue_14 + -1;
-            unsignedPointer18 = unsignedPointer17;
-          } while (localValue_14 != 0);
-          localValue_14 = 0;
+            uPtr17 = (uint32_t *)((int32_t)uPtr18 + 2);
+            uVal12 = *arg6;
+            *(uint16_t *)uPtr18 =
+                 (uint16_t)(((uVal12 & 0xff) >> (bVal6 & 0x1f)) << (bVal7 & 0x1f)) |
+                 (uint16_t)(((uVal12 & 0xff0000) >> (bVal5 & 0x1f)) << (bVal2 & 0x1f)) |
+                 (uint16_t)(((uVal12 & 0xff00) >> (bVal8 & 0x1f)) << (bVal9 & 0x1f)) |
+                 (uint16_t)(((uVal12 & 0xff000000) >> (bVal10 & 0x1f)) << (bVal11 & 0x1f));
+            arg6 = arg6 + 1;
+            local_14 = local_14 + -1;
+            uPtr18 = uPtr17;
+          } while (local_14 != 0);
+          local_14 = 0;
         }
-        unsignedValue1 = *(uint16_t *)((int32_t)unsignedPointer17 + -2);
-        if (parameter5 < parameter2) {
-          for (unsignedValue12 = (uint32_t)(parameter2 - parameter5) >> 1; unsignedValue12 != 0; unsignedValue12 = unsignedValue12 - 1) {
-            *unsignedPointer17 = ((uint32_t)(((uint64_t)(unsignedValue1) << 16) | ((uint64_t)(unsignedValue1) & 0xFFFFULL)));
-            unsignedPointer17 = unsignedPointer17 + 1;
+        uVal1 = *(uint16_t *)((int32_t)uPtr17 + -2);
+        if (arg5 < arg2) {
+          for (uVal12 = (uint32_t)(arg2 - arg5) >> 1; uVal12 != 0; uVal12 = uVal12 - 1) {
+            *uPtr17 = ((uint32_t)(((uint64_t)(uVal1) << 16) | ((uint64_t)(uVal1) & 0xFFFFULL)));
+            uPtr17 = uPtr17 + 1;
           }
-          for (unsignedValue12 = (uint32_t)((parameter2 - parameter5 & 1U) != 0); unsignedValue12 != 0; unsignedValue12 = unsignedValue12 - 1) {
-            *(uint16_t *)unsignedPointer17 = unsignedValue1;
-            unsignedPointer17 = (uint32_t *)((int32_t)unsignedPointer17 + 2);
+          for (uVal12 = (uint32_t)((arg2 - arg5 & 1U) != 0); uVal12 != 0; uVal12 = uVal12 - 1) {
+            *(uint16_t *)uPtr17 = uVal1;
+            uPtr17 = (uint32_t *)((int32_t)uPtr17 + 2);
           }
         }
-        localValue_c = localValue_c + 1;
-      } while (localValue_c < parameter3);
+        local_c = local_c + 1;
+      } while (local_c < arg3);
     }
   }
-  integerValue3 = (**(CodePointer **)(*localValue_8 + 0x80))(localValue_8,0);
-  if (integerValue3 != 0) {
-    Game_DataSymbolLoad(localValue_530,string_Couldn_t_unlock_surface_0054eac0);
-    unsignedValue4 = DDraw_GetErrorString(integerValue3);
-    Error_Show(string_s_DirectX_error_message_s_005422a4,localValue_530,unsignedValue4);
+  iVal3 = (**(CodePointer **)(*local_8 + 0x80))(local_8,0);
+  if (iVal3 != 0) {
+    Game_DataSymbolLoad(local_530,string_Couldn_t_unlock_surface_0054eac0);
+    uVal4 = DDraw_GetErrorString(iVal3);
+    Error_Show(string_s_DirectX_error_message_s_005422a4,local_530,uVal4);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  integerValue3 = (**(CodePointer **)(*parameter1 + 0x14))(parameter1,0,localValue_8,0,0x1000000,0);
-  if (integerValue3 == 0) {
-    (**(CodePointer **)(*localValue_8 + 8))(localValue_8);
+  iVal3 = (**(CodePointer **)(*arg1 + 0x14))(arg1,0,local_8,0,0x1000000,0);
+  if (iVal3 == 0) {
+    (**(CodePointer **)(*local_8 + 8))(local_8);
     return;
   }
-  Game_DataSymbolLoad(localValue_530,string_Couldn_t_blit_surface_0054eaa8);
-  unsignedValue4 = DDraw_GetErrorString(integerValue3);
-  Error_Show(string_s_DirectX_error_message_s_005422a4,localValue_530,unsignedValue4);
+  Game_DataSymbolLoad(local_530,string_Couldn_t_blit_surface_0054eaa8);
+  uVal4 = DDraw_GetErrorString(iVal3);
+  Error_Show(string_s_DirectX_error_message_s_005422a4,local_530,uVal4);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

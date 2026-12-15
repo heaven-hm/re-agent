@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Changed
  * Module    : menu
- * Signature : void ScrollListBox_Changed(int32_t parameter1,uint32_t parameter2)
+ * Signature : void ScrollListBox_Changed(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "menu.h"
 
-void ScrollListBox_Changed(int32_t parameter1,uint32_t parameter2)
+void ScrollListBox_Changed(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
 
-  integerValue1 = MenuManager_FindFont(*(uint32_t *)(parameter1 + 0x44),parameter1 + 0x125c);
-  if (*(int32_t *)(parameter1 + 0x12ac) != 0) {
-    Text_Free(*(int32_t *)(parameter1 + 0x12ac));
-    *(uint32_t *)(parameter1 + 0x12ac) = 0;
+  iVal1 = MenuManager_FindFont(*(uint32_t *)(arg1 + 0x44),arg1 + 0x125c);
+  if (*(int32_t *)(arg1 + 0x12ac) != 0) {
+    Text_Free(*(int32_t *)(arg1 + 0x12ac));
+    *(uint32_t *)(arg1 + 0x12ac) = 0;
   }
-  if (integerValue1 != 0) {
-    integerValue1 = Text_New(integerValue1,0,0,string_ABCDEFGHIJKLMNOPQRSTUVWXYZ012345_0053b5b0);
-    *(int32_t *)(parameter1 + 0x12ac) = integerValue1;
-    *(uint32_t *)(integerValue1 + 0x20) = 0;
-    integerValue1 = Text_GetHeight(*(uint32_t *)(parameter1 + 0x12ac));
-    *(int32_t *)(parameter1 + 0x13f0) = integerValue1 + 1;
+  if (iVal1 != 0) {
+    iVal1 = Text_New(iVal1,0,0,string_ABCDEFGHIJKLMNOPQRSTUVWXYZ012345_0053b5b0);
+    *(int32_t *)(arg1 + 0x12ac) = iVal1;
+    *(uint32_t *)(iVal1 + 0x20) = 0;
+    iVal1 = Text_GetHeight(*(uint32_t *)(arg1 + 0x12ac));
+    *(int32_t *)(arg1 + 0x13f0) = iVal1 + 1;
   }
-  *(uint8_t *)(parameter1 + 0x12a9) = 0;
-  *(uint32_t *)(*(int32_t *)(parameter1 + 0x13f8) + 0x28) = *(uint32_t *)(parameter1 + 0x28);
-  *(uint32_t *)(*(int32_t *)(parameter1 + 0x13f8) + 0x2c) = *(uint32_t *)(parameter1 + 0x2c);
-  *(uint32_t *)(*(int32_t *)(parameter1 + 0x13f8) + 0x20) = *(uint32_t *)(parameter1 + 0x20);
-  *(uint32_t *)(*(int32_t *)(parameter1 + 0x13f8) + 0x24) = *(uint32_t *)(parameter1 + 0x24);
-  VarString_Bind(parameter1 + 0x12b0,parameter1);
-  VarString_Bind(parameter1 + 0x1300,parameter1);
-  VarString_Bind(parameter1 + 0x1350,parameter1);
-  VarString_Bind(parameter1 + 0x13a0,parameter1);
-  integerValue1 = *(int32_t *)(parameter1 + 0x13f4);
-  unsignedValue2 = Param_GetChangedEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])
-            (integerValue1,parameter2);
-  unsignedValue2 = Param_GetChangedEvent();
-  unsignedValue3 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (unsignedValue3 & 0xffff)])(parameter1,parameter2);
+  *(uint8_t *)(arg1 + 0x12a9) = 0;
+  *(uint32_t *)(*(int32_t *)(arg1 + 0x13f8) + 0x28) = *(uint32_t *)(arg1 + 0x28);
+  *(uint32_t *)(*(int32_t *)(arg1 + 0x13f8) + 0x2c) = *(uint32_t *)(arg1 + 0x2c);
+  *(uint32_t *)(*(int32_t *)(arg1 + 0x13f8) + 0x20) = *(uint32_t *)(arg1 + 0x20);
+  *(uint32_t *)(*(int32_t *)(arg1 + 0x13f8) + 0x24) = *(uint32_t *)(arg1 + 0x24);
+  VarString_Bind(arg1 + 0x12b0,arg1);
+  VarString_Bind(arg1 + 0x1300,arg1);
+  VarString_Bind(arg1 + 0x1350,arg1);
+  VarString_Bind(arg1 + 0x13a0,arg1);
+  iVal1 = *(int32_t *)(arg1 + 0x13f4);
+  uVal2 = Param_GetChangedEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
+            (iVal1,arg2);
+  uVal2 = Param_GetChangedEvent();
+  uVal3 = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uVal3 & 0xffff)])(arg1,arg2);
   return;
 }

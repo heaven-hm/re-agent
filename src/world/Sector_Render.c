@@ -3,7 +3,7 @@
  *
  * Name      : Sector_Render
  * Module    : world
- * Signature : void Sector_Render(int32_t parameter1)
+ * Signature : void Sector_Render(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,78 +15,78 @@
  */
 #include "world.h"
 
-void Sector_Render(int32_t parameter1)
+void Sector_Render(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  int32_t *pointerValue5;
-  uint32_t *unsignedPointer6;
-  int32_t stackIntegerValue_54;
-  uint32_t stackUnsignedValue_50;
-  uint32_t stackUnsignedValue_4c;
-  uint32_t stackUnsignedValue_48;
-  uint32_t stackUnsignedValue_44;
-  uint32_t stackArray_40 [6];
-  uint32_t stackArray_28 [10];
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  int32_t *ptrVal5;
+  uint32_t *uPtr6;
+  int32_t stackI_54;
+  uint32_t stackU_50;
+  uint32_t stackU_4c;
+  uint32_t stackU_48;
+  uint32_t stackU_44;
+  uint32_t stackArr_40 [6];
+  uint32_t stackArr_28 [10];
 
-  stackUnsignedValue_50 = globalData_00a5e35c;
-  stackIntegerValue_54 = parameter1;
-  stackUnsignedValue_4c = globalData_00a5e334;
-  stackUnsignedValue_48 = globalData_00a5e330;
-  stackUnsignedValue_44 = globalData_00a5e310;
-  integerValue1 = Mesh3D_GetDrawRigidMethod();
-  (*(CodePointer *)(&globalData_00a94e84)[integerValue1])(&stackIntegerValue_54);
-  integerValue1 = *(int32_t *)(parameter1 + 0xe8);
-  unsignedPointer4 = (uint32_t *)(parameter1 + 0x20);
-  unsignedPointer6 = stackArray_40;
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer6 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer6 = unsignedPointer6 + 1;
+  stackU_50 = globalData_00a5e35c;
+  stackI_54 = arg1;
+  stackU_4c = globalData_00a5e334;
+  stackU_48 = globalData_00a5e330;
+  stackU_44 = globalData_00a5e310;
+  iVal1 = Mesh3D_GetDrawRigidMethod();
+  (*(CodePointer *)(&globalData_00a94e84)[iVal1])(&stackI_54);
+  iVal1 = *(int32_t *)(arg1 + 0xe8);
+  uPtr4 = (uint32_t *)(arg1 + 0x20);
+  uPtr6 = stackArr_40;
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr6 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr6 = uPtr6 + 1;
   }
-  unsignedPointer4 = (uint32_t *)(parameter1 + 0x70);
-  unsignedPointer6 = stackArray_28;
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer6 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer6 = unsignedPointer6 + 1;
+  uPtr4 = (uint32_t *)(arg1 + 0x70);
+  uPtr6 = stackArr_28;
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr6 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr6 = uPtr6 + 1;
   }
-  pointerValue5 = *(int32_t **)(integerValue1 + 8);
-  if ((*pointerValue5 != 0) && (pointerValue5 != (int32_t *)0x0)) {
+  ptrVal5 = *(int32_t **)(iVal1 + 8);
+  if ((*ptrVal5 != 0) && (ptrVal5 != (int32_t *)0x0)) {
     while( true ) {
-      unsignedValue2 = RigidDynCubeObj_GetEvent2();
-      (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(pointerValue5 + 7)])
-                (pointerValue5,stackArray_40);
-      pointerValue5 = (int32_t *)*pointerValue5;
-      if (pointerValue5 == (int32_t *)0x0) break;
-      if ((*pointerValue5 == 0) || (pointerValue5 == (int32_t *)0x0)) break;
+      uVal2 = RigidDynCubeObj_GetEvent2();
+      (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(ptrVal5 + 7)])
+                (ptrVal5,stackArr_40);
+      ptrVal5 = (int32_t *)*ptrVal5;
+      if (ptrVal5 == (int32_t *)0x0) break;
+      if ((*ptrVal5 == 0) || (ptrVal5 == (int32_t *)0x0)) break;
     }
   }
-  pointerValue5 = *(int32_t **)(parameter1 + 8);
-  if (*pointerValue5 != 0) {
-    while (pointerValue5 != (int32_t *)0x0) {
-      unsignedValue2 = RigidDynCubeObj_GetEvent2();
-      if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(pointerValue5 + 7)] !=
+  ptrVal5 = *(int32_t **)(arg1 + 8);
+  if (*ptrVal5 != 0) {
+    while (ptrVal5 != (int32_t *)0x0) {
+      uVal2 = RigidDynCubeObj_GetEvent2();
+      if ((CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(ptrVal5 + 7)] !=
           (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(pointerValue5 + 7)])
-                  (pointerValue5,stackArray_40);
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(ptrVal5 + 7)])
+                  (ptrVal5,stackArr_40);
       }
-      pointerValue5 = (int32_t *)*pointerValue5;
-      if ((pointerValue5 == (int32_t *)0x0) || (*pointerValue5 == 0)) break;
+      ptrVal5 = (int32_t *)*ptrVal5;
+      if ((ptrVal5 == (int32_t *)0x0) || (*ptrVal5 == 0)) break;
     }
   }
-  integerValue1 = 0;
-  if (0 < *(int32_t *)(parameter1 + 0x138)) {
+  iVal1 = 0;
+  if (0 < *(int32_t *)(arg1 + 0x138)) {
     do {
-      integerValue3 = *(int32_t *)(*(int32_t *)(*(int32_t *)(parameter1 + 0x134) + integerValue1 * 4) * *(int32_t *)(parameter1 + 0x140) +
-                      *(int32_t *)(parameter1 + 0x130));
-      if (*(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(integerValue3 + 0x1c) * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(integerValue3 + 0x1c) * 4))(integerValue3,0);
+      iVal3 = *(int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0x134) + iVal1 * 4) * *(int32_t *)(arg1 + 0x140) +
+                      *(int32_t *)(arg1 + 0x130));
+      if (*(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c) * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c) * 4))(iVal3,0);
       }
-      integerValue1 = integerValue1 + 1;
-    } while (integerValue1 < *(int32_t *)(parameter1 + 0x138));
+      iVal1 = iVal1 + 1;
+    } while (iVal1 < *(int32_t *)(arg1 + 0x138));
   }
   return;
 }

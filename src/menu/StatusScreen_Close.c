@@ -17,11 +17,11 @@
 
 void StatusScreen_Close(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   TaskEvent_Free(globalData_00540b5c);
   globalData_00540b5c = 0xff;
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c8a74) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c8a74) & 0xFFFFULL))));
   Alias_Remove(string_STATUSSCREEN_00540d04);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PatrolPath_Changed
  * Module    : patrolpath
- * Signature : void PatrolPath_Changed(int32_t parameter1)
+ * Signature : void PatrolPath_Changed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "patrolpath.h"
 
-void PatrolPath_Changed(int32_t parameter1)
+void PatrolPath_Changed(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  int32_t iVal1;
+  uint32_t uVal2;
 
-  integerValue1 = Task_GetId(parameter1);
-  unsignedValue2 = PatrolPath_CountCommands(parameter1);
-  *(uint32_t *)(parameter1 + 0x2c) = unsignedValue2;
-  if (integerValue1 != -1) {
-    if (*(char *)(parameter1 + 0x30) != '\0') {
-      List_Remove((uint32_t *)(parameter1 + 0x20));
-      *(uint32_t *)(parameter1 + 0x20) = 0;
-      *(uint32_t *)(parameter1 + 0x24) = 0;
+  iVal1 = Task_GetId(arg1);
+  uVal2 = PatrolPath_CountCommands(arg1);
+  *(uint32_t *)(arg1 + 0x2c) = uVal2;
+  if (iVal1 != -1) {
+    if (*(char *)(arg1 + 0x30) != '\0') {
+      List_Remove((uint32_t *)(arg1 + 0x20));
+      *(uint32_t *)(arg1 + 0x20) = 0;
+      *(uint32_t *)(arg1 + 0x24) = 0;
     }
-    *(int32_t *)(parameter1 + 0x28) = integerValue1;
-    List_AddTail(&globalData_005bda70,parameter1 + 0x20);
-    *(uint8_t *)(parameter1 + 0x30) = 1;
+    *(int32_t *)(arg1 + 0x28) = iVal1;
+    List_AddTail(&globalData_005bda70,arg1 + 0x20);
+    *(uint8_t *)(arg1 + 0x30) = 1;
   }
   return;
 }

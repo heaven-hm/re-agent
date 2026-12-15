@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_ExcludeBone
  * Module    : render
- * Signature : void Mesh3D_ExcludeBone(int32_t parameter1,uint32_t parameter2)
+ * Signature : void Mesh3D_ExcludeBone(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "render.h"
 
-void Mesh3D_ExcludeBone(int32_t parameter1,uint32_t parameter2)
+void Mesh3D_ExcludeBone(int32_t arg1,uint32_t arg2)
 {
-  long double floatValue1;
-  long double floatValue2;
-  long double floatValue3;
-  float localValue_c;
-  float localValue_8;
-  float localValue_4;
+  long double fVal1;
+  long double fVal2;
+  long double fVal3;
+  float local_c;
+  float local_8;
+  float local_4;
 
-  floatValue1 = (long double)*(double *)(parameter1 + 0x20) - (long double)_globalData_00bcab08;
-  floatValue2 = (long double)*(double *)(parameter1 + 0x28) - (long double)_globalData_00bcab10;
-  floatValue3 = (long double)*(double *)(parameter1 + 0x30) - (long double)_globalData_00bcab18;
-  localValue_c = (float)((long double)globalData_00bcaae0 * floatValue1 +
-                   (long double)globalData_00bcaae4 * floatValue2 + (long double)_globalData_00bcaae8 * floatValue3);
-  localValue_8 = (float)((long double)_globalData_00bcaaec * floatValue1 +
-                   (long double)_globalData_00bcaaf0 * floatValue2 + (long double)_globalData_00bcaaf4 * floatValue3);
-  localValue_4 = (float)((long double)globalData_00bcaaf8 * floatValue1 +
-                   (long double)globalData_00bcaafc * floatValue2 + (long double)globalData_00bcab00 * floatValue3);
-  Mesh3D_Exclude(&localValue_c,*(float *)(*(int32_t *)(*(int32_t *)(**(int32_t **)(parameter1 + 0x74) + 0xc) + 0xc)
-                                         + 0x3c) * 1.41,parameter2);
+  fVal1 = (long double)*(double *)(arg1 + 0x20) - (long double)_globalData_00bcab08;
+  fVal2 = (long double)*(double *)(arg1 + 0x28) - (long double)_globalData_00bcab10;
+  fVal3 = (long double)*(double *)(arg1 + 0x30) - (long double)_globalData_00bcab18;
+  local_c = (float)((long double)globalData_00bcaae0 * fVal1 +
+                   (long double)globalData_00bcaae4 * fVal2 + (long double)_globalData_00bcaae8 * fVal3);
+  local_8 = (float)((long double)_globalData_00bcaaec * fVal1 +
+                   (long double)_globalData_00bcaaf0 * fVal2 + (long double)_globalData_00bcaaf4 * fVal3);
+  local_4 = (float)((long double)globalData_00bcaaf8 * fVal1 +
+                   (long double)globalData_00bcaafc * fVal2 + (long double)globalData_00bcab00 * fVal3);
+  Mesh3D_Exclude(&local_c,*(float *)(*(int32_t *)(*(int32_t *)(**(int32_t **)(arg1 + 0x74) + 0xc) + 0xc)
+                                         + 0x3c) * 1.41,arg2);
   return;
 }

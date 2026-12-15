@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_StringWidth
  * Module    : render
- * Signature : int32_t Sprite_StringWidth(int32_t parameter1,char *parameter2)
+ * Signature : int32_t Sprite_StringWidth(int32_t arg1,char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "render.h"
 
-int32_t Sprite_StringWidth(int32_t parameter1,char *parameter2)
+int32_t Sprite_StringWidth(int32_t arg1,char *arg2)
 {
-  char characterValue1;
-  char *codePointer2;
-  uint8_t byteValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  int32_t integerValue7;
+  char cVal1;
+  char *cPtr2;
+  uint8_t bVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
+  int32_t iVal7;
 
-  codePointer2 = parameter2;
-  unsignedValue6 = 0xffffffff;
+  cPtr2 = arg2;
+  uVal6 = 0xffffffff;
   do {
-    if (unsignedValue6 == 0) break;
-    unsignedValue6 = unsignedValue6 - 1;
-    characterValue1 = *parameter2;
-    parameter2 = parameter2 + 1;
-  } while (characterValue1 != '\0');
-  integerValue4 = Sprite_Advance(parameter1);
-  integerValue5 = 0;
-  integerValue7 = 0;
-  parameter2 = (char *)0x0;
-  if (0 < (int32_t)(~unsignedValue6 - 1)) {
+    if (uVal6 == 0) break;
+    uVal6 = uVal6 - 1;
+    cVal1 = *arg2;
+    arg2 = arg2 + 1;
+  } while (cVal1 != '\0');
+  iVal4 = Sprite_Advance(arg1);
+  iVal5 = 0;
+  iVal7 = 0;
+  arg2 = (char *)0x0;
+  if (0 < (int32_t)(~uVal6 - 1)) {
     do {
-      byteValue3 = Grid_Get(*(uint32_t *)(parameter1 + 0xc),codePointer2[integerValue7],0);
-      if (byteValue3 == 0) {
-        integerValue5 = integerValue4;
+      bVal3 = Grid_Get(*(uint32_t *)(arg1 + 0xc),cPtr2[iVal7],0);
+      if (bVal3 == 0) {
+        iVal5 = iVal4;
       }
       else {
-        integerValue5 = (int32_t)*(int16_t *)(*(int32_t *)(parameter1 + 8) + -0x14 + (uint32_t)byteValue3 * 0x24);
+        iVal5 = (int32_t)*(int16_t *)(*(int32_t *)(arg1 + 8) + -0x14 + (uint32_t)bVal3 * 0x24);
       }
-      integerValue5 = (int32_t)parameter2 + integerValue5;
-      integerValue7 = integerValue7 + 1;
-      parameter2 = (char *)integerValue5;
-    } while (integerValue7 < (int32_t)(~unsignedValue6 - 1));
+      iVal5 = (int32_t)arg2 + iVal5;
+      iVal7 = iVal7 + 1;
+      arg2 = (char *)iVal5;
+    } while (iVal7 < (int32_t)(~uVal6 - 1));
   }
-  return integerValue5;
+  return iVal5;
 }

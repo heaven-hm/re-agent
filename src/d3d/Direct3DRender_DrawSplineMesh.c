@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_DrawSplineMesh
  * Module    : d3d
- * Signature : void Direct3DRender_DrawSplineMesh(int32_t *parameter1)
+ * Signature : void Direct3DRender_DrawSplineMesh(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,64 +15,64 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_DrawSplineMesh(int32_t *parameter1)
+void Direct3DRender_DrawSplineMesh(int32_t *arg1)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t *unsignedPointer5;
-  int32_t unaffectedRegister;
-  int32_t integerValue6;
-  int32_t unaffectedRegister;
-  uint32_t *unsignedPointer7;
-  uint32_t *unsignedPointer8;
-  uint8_t *unsignedPointer9;
-  uint8_t stackArray_8c [8];
-  float stackFloatValue_84;
-  float stackFloatValue_80;
-  float stackFloatValue_7c;
-  int32_t stackIntegerValue_78;
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint32_t *uPtr5;
+  int32_t unaffEBX;
+  int32_t iVal6;
+  int32_t unaffESI;
+  uint32_t *uPtr7;
+  uint32_t *uPtr8;
+  uint8_t *uPtr9;
+  uint8_t stackArr_8c [8];
+  float stackF_84;
+  float stackF_80;
+  float stackF_7c;
+  int32_t stackI_78;
   float afStack_74 [5];
-  uint32_t stackUnsignedValue_60;
-  uint32_t stackUnsignedValue_5c;
-  uint32_t stackUnsignedValue_58;
-  float stackFloatValue_54;
-  float stackFloatValue_50;
-  uint8_t stackArray_40 [64];
+  uint32_t stackU_60;
+  uint32_t stackU_5c;
+  uint32_t stackU_58;
+  float stackF_54;
+  float stackF_50;
+  uint8_t stackArr_40 [64];
 
-  integerValue1 = *parameter1;
-  integerValue6 = *(int32_t *)(integerValue1 + 0x6c);
-  if (integerValue6 != 0) {
-    integerValue4 = Mesh3D_ExcludeSpline(integerValue1,stackArray_8c);
-    if (integerValue4 == 0) {
-      integerValue4 = Render_DrawRigidMesh(integerValue1);
-      if (integerValue4 != -1) {
-        integerValue6 = *(int32_t *)(*(int32_t *)(*(int32_t *)(integerValue6 + integerValue4 * 4) + 0xc) + 0xc);
-        stackFloatValue_84 = globalData_00bcabec *
-                    (float)((long double)*(double *)(integerValue1 + 0x20) - (long double)_globalData_00bcab08);
-        stackFloatValue_50 = 0.0;
-        stackFloatValue_80 = globalData_00bcabec *
-                    (float)((long double)*(double *)(integerValue1 + 0x28) - (long double)_globalData_00bcab10);
-        stackFloatValue_7c = (float)((long double)globalData_00bcabec *
-                           ((long double)*(double *)(integerValue1 + 0x30) - (long double)_globalData_00bcab18));
+  iVal1 = *arg1;
+  iVal6 = *(int32_t *)(iVal1 + 0x6c);
+  if (iVal6 != 0) {
+    iVal4 = Mesh3D_ExcludeSpline(iVal1,stackArr_8c);
+    if (iVal4 == 0) {
+      iVal4 = Render_DrawRigidMesh(iVal1);
+      if (iVal4 != -1) {
+        iVal6 = *(int32_t *)(*(int32_t *)(*(int32_t *)(iVal6 + iVal4 * 4) + 0xc) + 0xc);
+        stackF_84 = globalData_00bcabec *
+                    (float)((long double)*(double *)(iVal1 + 0x20) - (long double)_globalData_00bcab08);
+        stackF_50 = 0.0;
+        stackF_80 = globalData_00bcabec *
+                    (float)((long double)*(double *)(iVal1 + 0x28) - (long double)_globalData_00bcab10);
+        stackF_7c = (float)((long double)globalData_00bcabec *
+                           ((long double)*(double *)(iVal1 + 0x30) - (long double)_globalData_00bcab18));
         afStack_74[0] = globalData_00bcabec;
         afStack_74[1] = 0.0;
         afStack_74[2] = 0.0;
         afStack_74[3] = 0.0;
         afStack_74[4] = globalData_00bcabec;
-        stackUnsignedValue_60 = 0;
-        stackUnsignedValue_5c = 0;
-        stackUnsignedValue_58 = 0;
-        stackFloatValue_54 = globalData_00bcabec;
-        stackIntegerValue_78 = integerValue6;
-        Direct3D_MakeMatrix(stackArray_40,afStack_74,&stackFloatValue_84);
-        unsignedPointer9 = stackArray_40;
-        (**(CodePointer **)(*globalData_005ca114 + 0x2c))(globalData_005ca114,1,unsignedPointer9);
-        if (*(int32_t *)(integerValue6 + 0x20) == 0) {
-          unsignedPointer2 = *(uint32_t **)(integerValue6 + 0x24);
-          integerValue6 = unsignedPointer2[5];
-          Direct3DRender_FillSplineVB(unsignedPointer2,integerValue1);
+        stackU_60 = 0;
+        stackU_5c = 0;
+        stackU_58 = 0;
+        stackF_54 = globalData_00bcabec;
+        stackI_78 = iVal6;
+        Direct3D_MakeMatrix(stackArr_40,afStack_74,&stackF_84);
+        uPtr9 = stackArr_40;
+        (**(CodePointer **)(*globalData_005ca114 + 0x2c))(globalData_005ca114,1,uPtr9);
+        if (*(int32_t *)(iVal6 + 0x20) == 0) {
+          uPtr2 = *(uint32_t **)(iVal6 + 0x24);
+          iVal6 = uPtr2[5];
+          Direct3DRender_FillSplineVB(uPtr2,iVal1);
           if (*(int32_t *)(globalData_00bcade8 + 4) != globalData_007205b0) {
             *(int32_t *)(globalData_00bcade8 + 4) = globalData_007205b0;
             (**(CodePointer **)(globalData_00bcade8 + 0x14 + globalData_007205b0 * 4))(0);
@@ -85,32 +85,32 @@ void Direct3DRender_DrawSplineMesh(int32_t *parameter1)
             *(int32_t *)(globalData_00bcadac + 4) = globalData_007234b8;
             (**(CodePointer **)(globalData_00bcadac + 0x14 + globalData_007234b8 * 4))(0);
           }
-          integerValue4 = globalData_00bcade0;
-          if (unaffectedRegister == 0) {
-            integerValue4 = globalData_00bcacec;
+          iVal4 = globalData_00bcade0;
+          if (unaffEBX == 0) {
+            iVal4 = globalData_00bcacec;
           }
-          if (*(int32_t *)(globalData_00bcadc4 + 4) != integerValue4) {
-            integerValue4 = globalData_00bcacec;
-            if (unaffectedRegister != 0) {
-              integerValue4 = globalData_00bcade0;
+          if (*(int32_t *)(globalData_00bcadc4 + 4) != iVal4) {
+            iVal4 = globalData_00bcacec;
+            if (unaffEBX != 0) {
+              iVal4 = globalData_00bcade0;
             }
-            *(int32_t *)(globalData_00bcadc4 + 4) = integerValue4;
-            integerValue4 = globalData_00bcade0;
-            if (unaffectedRegister == 0) {
-              integerValue4 = globalData_00bcacec;
+            *(int32_t *)(globalData_00bcadc4 + 4) = iVal4;
+            iVal4 = globalData_00bcade0;
+            if (unaffEBX == 0) {
+              iVal4 = globalData_00bcacec;
             }
-            (**(CodePointer **)(globalData_00bcadc4 + 0x14 + integerValue4 * 4))(0);
+            (**(CodePointer **)(globalData_00bcadc4 + 0x14 + iVal4 * 4))(0);
           }
           while( true ) {
-            if (*(int16_t *)(integerValue6 + 0x16) == 0) {
-              Direct3DRender_SetObjectFog(integerValue1,stackFloatValue_84);
-              if (*(uint16_t *)(integerValue6 + 0x10) == 0xffff) {
-                integerValue4 = 1;
+            if (*(int16_t *)(iVal6 + 0x16) == 0) {
+              Direct3DRender_SetObjectFog(iVal1,stackF_84);
+              if (*(uint16_t *)(iVal6 + 0x10) == 0xffff) {
+                iVal4 = 1;
                 (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,1,3);
                 (**(CodePointer **)(*globalData_005ca114 + 0x8c))(globalData_005ca114,0,0);
                 (**(CodePointer **)(*globalData_005ca114 + 0x80))
-                          (globalData_005ca114,*unsignedPointer2,globalData_00bcad90,(uint32_t)*(uint16_t *)(integerValue6 + 0x12) + integerValue4
-                           ,*(uint16_t *)(integerValue6 + 0x14),integerValue6 + 0x1c,*(uint16_t *)(integerValue6 + 0xc),
+                          (globalData_005ca114,*uPtr2,globalData_00bcad90,(uint32_t)*(uint16_t *)(iVal6 + 0x12) + iVal4
+                           ,*(uint16_t *)(iVal6 + 0x14),iVal6 + 0x1c,*(uint16_t *)(iVal6 + 0xc),
                            0);
                 (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,1,4);
               }
@@ -118,39 +118,39 @@ void Direct3DRender_DrawSplineMesh(int32_t *parameter1)
                 (**(CodePointer **)(*globalData_005ca114 + 0x8c))
                           (globalData_005ca114,0,
                            *(uint32_t *)
-                            (*(int32_t *)(*(int32_t *)(unaffectedRegister + 0x10) +
-                                     (uint32_t)*(uint16_t *)(integerValue6 + 0x10) * 4) + 0x20));
+                            (*(int32_t *)(*(int32_t *)(unaffESI + 0x10) +
+                                     (uint32_t)*(uint16_t *)(iVal6 + 0x10) * 4) + 0x20));
                 (**(CodePointer **)(*globalData_005ca114 + 0x80))
-                          (globalData_005ca114,*unsignedPointer2,globalData_00bcad90,unsignedPointer9 + *(uint16_t *)(integerValue6 + 0x12),
-                           *(uint16_t *)(integerValue6 + 0x14),integerValue6 + 0x1c,*(uint16_t *)(integerValue6 + 0xc),0
+                          (globalData_005ca114,*uPtr2,globalData_00bcad90,uPtr9 + *(uint16_t *)(iVal6 + 0x12),
+                           *(uint16_t *)(iVal6 + 0x14),iVal6 + 0x1c,*(uint16_t *)(iVal6 + 0xc),0
                           );
               }
             }
             else {
-              stackFloatValue_50 = (float)((long double)globalData_00bcaaf8 *
-                                  ((long double)*(double *)(integerValue1 + 0x20) - (long double)_globalData_00bcab08) +
+              stackF_50 = (float)((long double)globalData_00bcaaf8 *
+                                  ((long double)*(double *)(iVal1 + 0x20) - (long double)_globalData_00bcab08) +
                                  (long double)globalData_00bcaafc *
-                                 ((long double)*(double *)(integerValue1 + 0x28) - (long double)_globalData_00bcab10) +
+                                 ((long double)*(double *)(iVal1 + 0x28) - (long double)_globalData_00bcab10) +
                                  (long double)globalData_00bcab00 *
-                                 ((long double)*(double *)(integerValue1 + 0x30) - (long double)_globalData_00bcab18));
-              unsignedPointer5 = (uint32_t *)
-                       SortRender_Add(Direct3DRender_DrawSortedFaceGroup_Spline,0x30,stackFloatValue_50);
-              unsignedPointer7 = (uint32_t *)(integerValue1 + 0x20);
-              unsignedPointer8 = unsignedPointer5;
-              for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-                *unsignedPointer8 = *unsignedPointer7;
-                unsignedPointer7 = unsignedPointer7 + 1;
-                unsignedPointer8 = unsignedPointer8 + 1;
+                                 ((long double)*(double *)(iVal1 + 0x30) - (long double)_globalData_00bcab18));
+              uPtr5 = (uint32_t *)
+                       SortRender_Add(Direct3DRender_DrawSortedFaceGroup_Spline,0x30,stackF_50);
+              uPtr7 = (uint32_t *)(iVal1 + 0x20);
+              uPtr8 = uPtr5;
+              for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+                *uPtr8 = *uPtr7;
+                uPtr7 = uPtr7 + 1;
+                uPtr8 = uPtr8 + 1;
               }
-              unsignedValue3 = *(uint32_t *)(integerValue1 + 0xd8);
-              unsignedPointer5[7] = unaffectedRegister;
-              unsignedPointer5[6] = unsignedValue3;
-              unsignedPointer5[8] = unsignedPointer2;
-              unsignedPointer5[9] = integerValue6;
-              unsignedPointer5[10] = integerValue1;
+              uVal3 = *(uint32_t *)(iVal1 + 0xd8);
+              uPtr5[7] = unaffESI;
+              uPtr5[6] = uVal3;
+              uPtr5[8] = uPtr2;
+              uPtr5[9] = iVal6;
+              uPtr5[10] = iVal1;
             }
-            if (*(uint16_t *)(integerValue6 + 0xe) == 0xffff) break;
-            integerValue6 = integerValue6 + 0x1c + (uint32_t)*(uint16_t *)(integerValue6 + 0xe);
+            if (*(uint16_t *)(iVal6 + 0xe) == 0xffff) break;
+            iVal6 = iVal6 + 0x1c + (uint32_t)*(uint16_t *)(iVal6 + 0xe);
           }
         }
       }

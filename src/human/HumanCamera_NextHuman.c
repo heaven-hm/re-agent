@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_NextHuman
  * Module    : human
- * Signature : void HumanCamera_NextHuman(int32_t parameter1)
+ * Signature : void HumanCamera_NextHuman(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "human.h"
 
-void HumanCamera_NextHuman(int32_t parameter1)
+void HumanCamera_NextHuman(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
 
-  integerValue1 = *(int32_t *)(parameter1 + 0x118);
-  unsignedValue2 = integerValue1 + 1;
-  integerValue4 = 0;
-  *(uint32_t *)(parameter1 + 0x118) = unsignedValue2;
+  iVal1 = *(int32_t *)(arg1 + 0x118);
+  uVal2 = iVal1 + 1;
+  iVal4 = 0;
+  *(uint32_t *)(arg1 + 0x118) = uVal2;
   while( true ) {
-    unsignedValue3 = unsignedValue2 & 0x8000007f;
-    if ((int32_t)unsignedValue3 < 0) {
-      unsignedValue3 = (unsignedValue3 - 1 | 0xffffff80) + 1;
+    uVal3 = uVal2 & 0x8000007f;
+    if ((int32_t)uVal3 < 0) {
+      uVal3 = (uVal3 - 1 | 0xffffff80) + 1;
     }
-    if ((&globalData_005c118d)[unsignedValue3 * 8] != '\0') break;
-    integerValue4 = integerValue4 + 1;
-    unsignedValue2 = unsignedValue2 + 1;
-    if (0x7f < integerValue4) {
-      *(int32_t *)(parameter1 + 0x118) = integerValue1;
+    if ((&globalData_005c118d)[uVal3 * 8] != '\0') break;
+    iVal4 = iVal4 + 1;
+    uVal2 = uVal2 + 1;
+    if (0x7f < iVal4) {
+      *(int32_t *)(arg1 + 0x118) = iVal1;
       return;
     }
   }
-  if (*(int32_t *)(&globalData_005c1188)[unsignedValue3 * 2] != 0) {
-    *(int32_t **)(parameter1 + 0x68) = (int32_t *)(&globalData_005c1188)[unsignedValue3 * 2];
-    *(uint32_t *)(parameter1 + 0x118) = unsignedValue3;
+  if (*(int32_t *)(&globalData_005c1188)[uVal3 * 2] != 0) {
+    *(int32_t **)(arg1 + 0x68) = (int32_t *)(&globalData_005c1188)[uVal3 * 2];
+    *(uint32_t *)(arg1 + 0x118) = uVal3;
     return;
   }
   Error_Show(string_ERROR_IN_HUMANCAMERA_HUMANLIST_005409a0);

@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ReadMaxNodes
  * Module    : graph
- * Signature : void Graph_ReadMaxNodes(int32_t parameter1)
+ * Signature : void Graph_ReadMaxNodes(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "graph.h"
 
-void Graph_ReadMaxNodes(int32_t parameter1)
+void Graph_ReadMaxNodes(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
 
-  integerValue2 = parameter1;
-  integerValue1 = *(int32_t *)(parameter1 + 4);
-  parameter1 = *(int32_t *)(integerValue1 + 0x58);
-  if (*(int32_t *)(integerValue1 + 0x6c) != 0) {
-    Mem_Free(*(int32_t *)(integerValue1 + 0x6c));
-    *(uint32_t *)(integerValue1 + 0x6c) = 0;
+  iVal2 = arg1;
+  iVal1 = *(int32_t *)(arg1 + 4);
+  arg1 = *(int32_t *)(iVal1 + 0x58);
+  if (*(int32_t *)(iVal1 + 0x6c) != 0) {
+    Mem_Free(*(int32_t *)(iVal1 + 0x6c));
+    *(uint32_t *)(iVal1 + 0x6c) = 0;
   }
-  GraphStream_ReadValue(integerValue2,&parameter1,0);
-  integerValue2 = Graph_GetNodeSize(integerValue1);
-  unsignedValue3 = Mem_Alloc(integerValue2 * parameter1,4);
-  *(uint32_t *)(integerValue1 + 0x6c) = unsignedValue3;
-  Graph_ClearNodes(integerValue1,parameter1);
-  *(int32_t *)(integerValue1 + 0x58) = parameter1;
+  GraphStream_ReadValue(iVal2,&arg1,0);
+  iVal2 = Graph_GetNodeSize(iVal1);
+  uVal3 = Mem_Alloc(iVal2 * arg1,4);
+  *(uint32_t *)(iVal1 + 0x6c) = uVal3;
+  Graph_ClearNodes(iVal1,arg1);
+  *(int32_t *)(iVal1 + 0x58) = arg1;
   return;
 }

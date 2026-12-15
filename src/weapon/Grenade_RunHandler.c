@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_RunHandler
  * Module    : weapon
- * Signature : void Grenade_RunHandler(int32_t parameter1)
+ * Signature : void Grenade_RunHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,90 +15,90 @@
  */
 #include "weapon.h"
 
-void Grenade_RunHandler(int32_t parameter1)
+void Grenade_RunHandler(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  int32_t *pointerValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  uint32_t *unsignedPointer7;
-  float floatValue8;
-  float floatValue9;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  int32_t *ptrVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  uint32_t *uPtr7;
+  float fVal8;
+  float fVal9;
   int32_t aiStack_80 [2];
-  uint8_t stackArray_78 [4];
-  int32_t stackIntegerValue_74;
-  uint8_t stackArray_70 [112];
+  uint8_t stackArr_78 [4];
+  int32_t stackI_74;
+  uint8_t stackArr_70 [112];
 
-  integerValue2 = *(int32_t *)(*(int32_t *)(parameter1 + 0x1b4) + 0x2d4);
-  aiStack_80[0] = *(int32_t *)(parameter1 + 0x720);
+  iVal2 = *(int32_t *)(*(int32_t *)(arg1 + 0x1b4) + 0x2d4);
+  aiStack_80[0] = *(int32_t *)(arg1 + 0x720);
   if (aiStack_80[0] != 0) {
-    *(int32_t *)(parameter1 + 0x720) = aiStack_80[0] + -1;
-    Grenade_UpdatePhysics(parameter1);
-    Grenade_UpdateBounce(parameter1);
-    unsignedPointer7 = *(uint32_t **)(parameter1 + 8);
-    if ((*unsignedPointer7 != 0) && (unsignedPointer7 != (uint32_t *)0x0)) {
+    *(int32_t *)(arg1 + 0x720) = aiStack_80[0] + -1;
+    Grenade_UpdatePhysics(arg1);
+    Grenade_UpdateBounce(arg1);
+    uPtr7 = *(uint32_t **)(arg1 + 8);
+    if ((*uPtr7 != 0) && (uPtr7 != (uint32_t *)0x0)) {
       do {
-        pointerValue4 = (int32_t *)*unsignedPointer7;
-        if (pointerValue4 == (int32_t *)0x0) {
-          unsignedValue6 = 0;
+        ptrVal4 = (int32_t *)*uPtr7;
+        if (ptrVal4 == (int32_t *)0x0) {
+          uVal6 = 0;
         }
         else {
-          unsignedValue6 = -(uint32_t)(*pointerValue4 != 0) & (uint32_t)pointerValue4;
+          uVal6 = -(uint32_t)(*ptrVal4 != 0) & (uint32_t)ptrVal4;
         }
-        (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue6;
+        (&globalData_00afa6e0)[globalData_00afa7e0] = uVal6;
         globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer7[7] * 4) != (CodePointer *)0x0) {
-          (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer7[7] * 4))(unsignedPointer7);
+        if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr7[7] * 4) != (CodePointer *)0x0) {
+          (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr7[7] * 4))(uPtr7);
         }
-        unsignedPointer7 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+        uPtr7 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      } while (unsignedPointer7 != (uint32_t *)0x0);
+      } while (uPtr7 != (uint32_t *)0x0);
     }
     return;
   }
-  stackIntegerValue_74 = parameter1;
+  stackI_74 = arg1;
   aiStack_80[1] = 0xc0a00000;
-  integerValue1 = parameter1 + 0x20;
-  unsignedValue5 = Game_GetEvent13(stackArray_78,0xffffffff);
-  unsignedValue5 = Game_GetWorld(stackArray_70,integerValue1,1,aiStack_80,unsignedValue5);
-  Coll_DropPoints(unsignedValue5);
-  if ((*(int32_t *)(parameter1 + 0x730) == 0) ||
-     (unsignedPointer3 = *(uint32_t **)(*(int32_t *)(parameter1 + 0x730) + 0x6e0), unsignedPointer3 == (uint32_t *)0x0)) {
-    integerValue2 = *(int32_t *)(integerValue2 + 4);
-    if (integerValue2 != 0) {
-      if (integerValue2 == 1) {
-        floatValue9 = 40960.0;
-        floatValue8 = 20480.0;
+  iVal1 = arg1 + 0x20;
+  uVal5 = Game_GetEvent13(stackArr_78,0xffffffff);
+  uVal5 = Game_GetWorld(stackArr_70,iVal1,1,aiStack_80,uVal5);
+  Coll_DropPoints(uVal5);
+  if ((*(int32_t *)(arg1 + 0x730) == 0) ||
+     (uPtr3 = *(uint32_t **)(*(int32_t *)(arg1 + 0x730) + 0x6e0), uPtr3 == (uint32_t *)0x0)) {
+    iVal2 = *(int32_t *)(iVal2 + 4);
+    if (iVal2 != 0) {
+      if (iVal2 == 1) {
+        fVal9 = 40960.0;
+        fVal8 = 20480.0;
         goto label_00476b6a;
       }
       goto label_00476c20;
     }
-    floatValue9 = 0.0;
-    floatValue8 = 20480.0;
-    unsignedValue5 = 0x3f800000;
+    fVal9 = 0.0;
+    fVal8 = 20480.0;
+    uVal5 = 0x3f800000;
   }
   else {
-    integerValue2 = *(int32_t *)(integerValue2 + 4);
-    if (integerValue2 != 0) {
-      if (integerValue2 == 1) {
-        floatValue9 = (float)unsignedPointer3[2] * 4096.0;
-        floatValue8 = (float)unsignedPointer3[1] * 4096.0;
+    iVal2 = *(int32_t *)(iVal2 + 4);
+    if (iVal2 != 0) {
+      if (iVal2 == 1) {
+        fVal9 = (float)uPtr3[2] * 4096.0;
+        fVal8 = (float)uPtr3[1] * 4096.0;
 label_00476b6a:
-        FlashBang_Explode(integerValue1,stackArray_70,floatValue8,floatValue9);
-        QTask_FindType(parameter1);
+        FlashBang_Explode(iVal1,stackArr_70,fVal8,fVal9);
+        QTask_FindType(arg1);
         return;
       }
       goto label_00476c20;
     }
-    floatValue9 = (float)unsignedPointer3[2] * 4096.0;
-    floatValue8 = (float)unsignedPointer3[1] * 4096.0;
-    unsignedValue5 = *unsignedPointer3;
+    fVal9 = (float)uPtr3[2] * 4096.0;
+    fVal8 = (float)uPtr3[1] * 4096.0;
+    uVal5 = *uPtr3;
   }
-  Explosion_Spawn(integerValue1,1,1,unsignedValue5,floatValue8,floatValue9,0x45c00000,3,1,stackArray_70,string_1009_01_1_0053bc88,
+  Explosion_Spawn(iVal1,1,1,uVal5,fVal8,fVal9,0x45c00000,3,1,stackArr_70,string_1009_01_1_0053bc88,
                string_explo_02_m_0053c690,0x15,2,0x47200000,0);
 label_00476c20:
-  QTask_FindType(parameter1);
+  QTask_FindType(arg1);
   return;
 }

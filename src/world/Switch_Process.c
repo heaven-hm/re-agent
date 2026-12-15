@@ -3,7 +3,7 @@
  *
  * Name      : Switch_Process
  * Module    : world
- * Signature : void Switch_Process(int32_t parameter1)
+ * Signature : void Switch_Process(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "world.h"
 
-void Switch_Process(int32_t parameter1)
+void Switch_Process(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
+  uint32_t uVal1;
+  int32_t iVal2;
 
-  unsignedValue1 = Game_GetTaskList0(parameter1);
-  QTaskList_Remove(unsignedValue1);
-  integerValue2 = Task_GetId(parameter1);
-  if (-1 < integerValue2) {
-    integerValue2 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])(parameter1);
+  uVal1 = Game_GetTaskList0(arg1);
+  QTaskList_Remove(uVal1);
+  iVal2 = Task_GetId(arg1);
+  if (-1 < iVal2) {
+    iVal2 = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
     }
   }
-  VarString_Free(parameter1 + 0x1d0);
-  Sector_RemoveObject(parameter1);
-  DynCube_Remove(*(uint32_t *)(parameter1 + 0x68),parameter1);
+  VarString_Free(arg1 + 0x1d0);
+  Sector_RemoveObject(arg1);
+  DynCube_Remove(*(uint32_t *)(arg1 + 0x68),arg1);
   return;
 }

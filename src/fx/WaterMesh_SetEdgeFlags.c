@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_SetEdgeFlags
  * Module    : fx
- * Signature : void WaterMesh_SetEdgeFlags(int32_t parameter1,int32_t parameter2,int32_t parameter3,int32_t parameter4)
+ * Signature : void WaterMesh_SetEdgeFlags(int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,122 +15,122 @@
  */
 #include "fx.h"
 
-void WaterMesh_SetEdgeFlags(int32_t parameter1,int32_t parameter2,int32_t parameter3,int32_t parameter4)
+void WaterMesh_SetEdgeFlags(int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  double *doublePointer4;
-  double *doublePointer5;
-  uint32_t unsignedValue6;
-  uint32_t unsignedValue7;
-  bool byteValue8;
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  double *dPtr4;
+  double *dPtr5;
+  uint32_t uVal6;
+  uint32_t uVal7;
+  bool bVal8;
 
-  unsignedValue6 = 0;
-  if (*(uint32_t *)(parameter1 + 0x4abc) <= parameter2 + 1U) {
-    *(uint32_t *)((parameter4 + (parameter3 + parameter2 * 4) * 4) * 0x30 + 0xc58 + parameter1) = 0;
+  uVal6 = 0;
+  if (*(uint32_t *)(arg1 + 0x4abc) <= arg2 + 1U) {
+    *(uint32_t *)((arg4 + (arg3 + arg2 * 4) * 4) * 0x30 + 0xc58 + arg1) = 0;
     return;
   }
-  if ((0 < parameter3) &&
-     (integerValue1 = (parameter4 + (parameter3 + parameter2 * 4) * 4) * 0x30, integerValue3 = integerValue1 + 0xb80 + parameter1,
-     *(int32_t *)(integerValue1 + 0xba8 + parameter1) != 0)) {
-    unsignedValue7 = 0;
-    unsignedValue6 = 0x10;
-    doublePointer4 = (double *)(parameter2 * 0x300 + 0x1188 + parameter1);
+  if ((0 < arg3) &&
+     (iVal1 = (arg4 + (arg3 + arg2 * 4) * 4) * 0x30, iVal3 = iVal1 + 0xb80 + arg1,
+     *(int32_t *)(iVal1 + 0xba8 + arg1) != 0)) {
+    uVal7 = 0;
+    uVal6 = 0x10;
+    dPtr4 = (double *)(arg2 * 0x300 + 0x1188 + arg1);
     do {
-      if (((*(int32_t *)(doublePointer4 + 4) != 0) && (*(double *)(integerValue3 + 8) <= *doublePointer4)) &&
-         (*doublePointer4 < (double)*(uint32_t *)(integerValue3 + 0x20) + *(double *)(integerValue3 + 8))) {
-        unsignedValue2 = unsignedValue7 & 0x80000001;
-        byteValue8 = unsignedValue2 == 0;
-        if ((int32_t)unsignedValue2 < 0) {
-          byteValue8 = (unsignedValue2 - 1 | 0xfffffffe) == 0xffffffff;
+      if (((*(int32_t *)(dPtr4 + 4) != 0) && (*(double *)(iVal3 + 8) <= *dPtr4)) &&
+         (*dPtr4 < (double)*(uint32_t *)(iVal3 + 0x20) + *(double *)(iVal3 + 8))) {
+        uVal2 = uVal7 & 0x80000001;
+        bVal8 = uVal2 == 0;
+        if ((int32_t)uVal2 < 0) {
+          bVal8 = (uVal2 - 1 | 0xfffffffe) == 0xffffffff;
         }
-        if (byteValue8) {
-          unsignedValue6 = unsignedValue6 | 0x20;
+        if (bVal8) {
+          uVal6 = uVal6 | 0x20;
         }
         else {
-          unsignedValue6 = (uint32_t)((uint16_t)(((uint64_t)(1) << 8) | ((uint64_t)((char)unsignedValue6) & 0xFFULL)));
+          uVal6 = (uint32_t)((uint16_t)(((uint64_t)(1) << 8) | ((uint64_t)((char)uVal6) & 0xFFULL)));
         }
       }
-      unsignedValue7 = unsignedValue7 + 1;
-      doublePointer4 = doublePointer4 + 6;
-    } while ((int32_t)unsignedValue7 < 4);
+      uVal7 = uVal7 + 1;
+      dPtr4 = dPtr4 + 6;
+    } while ((int32_t)uVal7 < 4);
   }
-  if ((0 < parameter4) &&
-     (integerValue3 = (parameter4 + (parameter3 + parameter2 * 4) * 4) * 0x30,
-     doublePointer4 = (double *)(integerValue3 + 0xc10 + parameter1), *(int32_t *)(integerValue3 + 0xc38 + parameter1) != 0)) {
-    unsignedValue6 = unsignedValue6 | 4;
-    unsignedValue7 = 0;
-    doublePointer5 = (double *)(parameter2 * 0x300 + 0xfd0 + parameter1);
+  if ((0 < arg4) &&
+     (iVal3 = (arg4 + (arg3 + arg2 * 4) * 4) * 0x30,
+     dPtr4 = (double *)(iVal3 + 0xc10 + arg1), *(int32_t *)(iVal3 + 0xc38 + arg1) != 0)) {
+    uVal6 = uVal6 | 4;
+    uVal7 = 0;
+    dPtr5 = (double *)(arg2 * 0x300 + 0xfd0 + arg1);
     do {
-      if (((*(int32_t *)(doublePointer5 + 5) != 0) && (*doublePointer4 <= *doublePointer5)) &&
-         (*doublePointer5 < (double)*(uint32_t *)(doublePointer4 + 4) + *doublePointer4)) {
-        unsignedValue2 = unsignedValue7 & 0x80000001;
-        byteValue8 = unsignedValue2 == 0;
-        if ((int32_t)unsignedValue2 < 0) {
-          byteValue8 = (unsignedValue2 - 1 | 0xfffffffe) == 0xffffffff;
+      if (((*(int32_t *)(dPtr5 + 5) != 0) && (*dPtr4 <= *dPtr5)) &&
+         (*dPtr5 < (double)*(uint32_t *)(dPtr4 + 4) + *dPtr4)) {
+        uVal2 = uVal7 & 0x80000001;
+        bVal8 = uVal2 == 0;
+        if ((int32_t)uVal2 < 0) {
+          bVal8 = (uVal2 - 1 | 0xfffffffe) == 0xffffffff;
         }
-        if (byteValue8) {
-          unsignedValue6 = unsignedValue6 | 0x80;
+        if (bVal8) {
+          uVal6 = uVal6 | 0x80;
         }
         else {
-          unsignedValue6 = unsignedValue6 | 0x100;
+          uVal6 = uVal6 | 0x100;
         }
       }
-      unsignedValue7 = unsignedValue7 + 1;
-      doublePointer5 = doublePointer5 + 0x18;
-    } while ((int32_t)unsignedValue7 < 4);
+      uVal7 = uVal7 + 1;
+      dPtr5 = dPtr5 + 0x18;
+    } while ((int32_t)uVal7 < 4);
   }
-  if ((parameter3 < 3) &&
-     (integerValue1 = (parameter4 + (parameter3 + parameter2 * 4) * 4) * 0x30, integerValue3 = integerValue1 + 0xd00 + parameter1,
-     *(int32_t *)(integerValue1 + 0xd28 + parameter1) != 0)) {
-    unsignedValue6 = unsignedValue6 | 8;
-    unsignedValue7 = 0;
-    doublePointer4 = (double *)(parameter2 * 0x300 + 0xf48 + parameter1);
+  if ((arg3 < 3) &&
+     (iVal1 = (arg4 + (arg3 + arg2 * 4) * 4) * 0x30, iVal3 = iVal1 + 0xd00 + arg1,
+     *(int32_t *)(iVal1 + 0xd28 + arg1) != 0)) {
+    uVal6 = uVal6 | 8;
+    uVal7 = 0;
+    dPtr4 = (double *)(arg2 * 0x300 + 0xf48 + arg1);
     do {
-      if (((*(int32_t *)(doublePointer4 + 4) != 0) && (*(double *)(integerValue3 + 8) <= *doublePointer4)) &&
-         (*doublePointer4 < (double)*(uint32_t *)(integerValue3 + 0x20) + *(double *)(integerValue3 + 8))) {
-        unsignedValue2 = unsignedValue7 & 0x80000001;
-        byteValue8 = unsignedValue2 == 0;
-        if ((int32_t)unsignedValue2 < 0) {
-          byteValue8 = (unsignedValue2 - 1 | 0xfffffffe) == 0xffffffff;
+      if (((*(int32_t *)(dPtr4 + 4) != 0) && (*(double *)(iVal3 + 8) <= *dPtr4)) &&
+         (*dPtr4 < (double)*(uint32_t *)(iVal3 + 0x20) + *(double *)(iVal3 + 8))) {
+        uVal2 = uVal7 & 0x80000001;
+        bVal8 = uVal2 == 0;
+        if ((int32_t)uVal2 < 0) {
+          bVal8 = (uVal2 - 1 | 0xfffffffe) == 0xffffffff;
         }
-        if (byteValue8) {
-          unsignedValue6 = unsignedValue6 | 0x40;
+        if (bVal8) {
+          uVal6 = uVal6 | 0x40;
         }
         else {
-          unsignedValue6 = unsignedValue6 | 0x80;
+          uVal6 = uVal6 | 0x80;
         }
       }
-      unsignedValue7 = unsignedValue7 + 1;
-      doublePointer4 = doublePointer4 + 6;
-    } while ((int32_t)unsignedValue7 < 4);
+      uVal7 = uVal7 + 1;
+      dPtr4 = dPtr4 + 6;
+    } while ((int32_t)uVal7 < 4);
   }
-  if ((parameter4 < 3) &&
-     (integerValue3 = (parameter4 + (parameter3 + parameter2 * 4) * 4) * 0x30,
-     doublePointer4 = (double *)(integerValue3 + 0xc70 + parameter1), *(int32_t *)(integerValue3 + 0xc98 + parameter1) != 0)) {
-    unsignedValue6 = unsignedValue6 | 2;
-    unsignedValue7 = 0;
-    doublePointer5 = (double *)(parameter2 * 0x300 + 0xf40 + parameter1);
+  if ((arg4 < 3) &&
+     (iVal3 = (arg4 + (arg3 + arg2 * 4) * 4) * 0x30,
+     dPtr4 = (double *)(iVal3 + 0xc70 + arg1), *(int32_t *)(iVal3 + 0xc98 + arg1) != 0)) {
+    uVal6 = uVal6 | 2;
+    uVal7 = 0;
+    dPtr5 = (double *)(arg2 * 0x300 + 0xf40 + arg1);
     do {
-      if (((*(int32_t *)(doublePointer5 + 5) != 0) && (*doublePointer4 <= *doublePointer5)) &&
-         (*doublePointer5 < (double)*(uint32_t *)(doublePointer4 + 4) + *doublePointer4)) {
-        unsignedValue2 = unsignedValue7 & 0x80000001;
-        byteValue8 = unsignedValue2 == 0;
-        if ((int32_t)unsignedValue2 < 0) {
-          byteValue8 = (unsignedValue2 - 1 | 0xfffffffe) == 0xffffffff;
+      if (((*(int32_t *)(dPtr5 + 5) != 0) && (*dPtr4 <= *dPtr5)) &&
+         (*dPtr5 < (double)*(uint32_t *)(dPtr4 + 4) + *dPtr4)) {
+        uVal2 = uVal7 & 0x80000001;
+        bVal8 = uVal2 == 0;
+        if ((int32_t)uVal2 < 0) {
+          bVal8 = (uVal2 - 1 | 0xfffffffe) == 0xffffffff;
         }
-        if (byteValue8) {
-          unsignedValue6 = unsignedValue6 | 0x40;
+        if (bVal8) {
+          uVal6 = uVal6 | 0x40;
         }
         else {
-          unsignedValue6 = unsignedValue6 | 0x20;
+          uVal6 = uVal6 | 0x20;
         }
       }
-      unsignedValue7 = unsignedValue7 + 1;
-      doublePointer5 = doublePointer5 + 0x18;
-    } while ((int32_t)unsignedValue7 < 4);
+      uVal7 = uVal7 + 1;
+      dPtr5 = dPtr5 + 0x18;
+    } while ((int32_t)uVal7 < 4);
   }
-  *(uint32_t *)((parameter4 + (parameter3 + parameter2 * 4) * 4) * 0x30 + 0xc58 + parameter1) = unsignedValue6;
+  *(uint32_t *)((arg4 + (arg3 + arg2 * 4) * 4) * 0x30 + 0xc58 + arg1) = uVal6;
   return;
 }

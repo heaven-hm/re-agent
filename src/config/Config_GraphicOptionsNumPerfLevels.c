@@ -3,7 +3,7 @@
  *
  * Name      : Config_GraphicOptionsNumPerfLevels
  * Module    : config
- * Signature : void Config_GraphicOptionsNumPerfLevels(uint32_t *parameter1)
+ * Signature : void Config_GraphicOptionsNumPerfLevels(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "config.h"
 
-void Config_GraphicOptionsNumPerfLevels(uint32_t *parameter1)
+void Config_GraphicOptionsNumPerfLevels(uint32_t *arg1)
 {
-  int32_t integerValue1;
-  uint8_t **unsignedPointerPointer2;
-  uint8_t *stackArrayOfPointers_18 [6];
+  int32_t iVal1;
+  uint8_t **uPtrPtr2;
+  uint8_t *stackPtrArr_18 [6];
 
-  stackArrayOfPointers_18[0] = (uint8_t *)0x7;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x401c0000;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer2 = stackArrayOfPointers_18;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter1 = *unsignedPointerPointer2;
-    unsignedPointerPointer2 = unsignedPointerPointer2 + 1;
-    parameter1 = parameter1 + 1;
+  stackPtrArr_18[0] = (uint8_t *)0x7;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x401c0000;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr2 = stackPtrArr_18;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg1 = *uPtrPtr2;
+    uPtrPtr2 = uPtrPtr2 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PlaceExplosiveTBA_CheckAim
  * Module    : placeexplosivetba
- * Signature : void PlaceExplosiveTBA_CheckAim(int32_t parameter1,int32_t parameter2)
+ * Signature : void PlaceExplosiveTBA_CheckAim(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,126 +15,126 @@
  */
 #include "placeexplosivetba.h"
 
-void PlaceExplosiveTBA_CheckAim(int32_t parameter1,int32_t parameter2)
+void PlaceExplosiveTBA_CheckAim(int32_t arg1,int32_t arg2)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  double *doublePointer3;
-  double *doublePointer4;
-  double **doublePointerPointer5;
-  long double floatValue6;
-  long double floatValue7;
+  float fVal1;
+  int32_t iVal2;
+  double *dPtr3;
+  double *dPtr4;
+  double **dPtrPtr5;
+  long double fVal6;
+  long double fVal7;
   double *apdStack_70 [4];
-  int32_t stackIntegerValue_60;
-  uint32_t stackUnsignedValue_5c;
-  double stackDoubleValue_48;
-  double stackDoubleValue_40;
-  double stackDoubleValue_38;
-  double stackDoubleValue_30;
-  double stackDoubleValue_28;
-  double stackDoubleValue_20;
-  double stackDoubleValue_18;
-  double stackDoubleValue_10;
-  double stackDoubleValue_8;
+  int32_t stackI_60;
+  uint32_t stackU_5c;
+  double stackD_48;
+  double stackD_40;
+  double stackD_38;
+  double stackD_30;
+  double stackD_28;
+  double stackD_20;
+  double stackD_18;
+  double stackD_10;
+  double stackD_8;
 
-  if (*(char *)(parameter1 + 0x240) != '\0') {
-    stackUnsignedValue_5c = 1;
-    apdStack_70[3] = &stackDoubleValue_30;
-    stackIntegerValue_60 = parameter1;
+  if (*(char *)(arg1 + 0x240) != '\0') {
+    stackU_5c = 1;
+    apdStack_70[3] = &stackD_30;
+    stackI_60 = arg1;
     apdStack_70[2] = (double *)0x438a06;
     Model_GetPoint();
-    stackDoubleValue_30 = stackDoubleValue_30 + *(double *)(parameter1 + 0x20);
-    apdStack_70[2] = &stackDoubleValue_48;
-    stackDoubleValue_28 = stackDoubleValue_28 + *(double *)(parameter1 + 0x28);
-    stackDoubleValue_20 = stackDoubleValue_20 + *(double *)(parameter1 + 0x30);
-    stackDoubleValue_48 = stackDoubleValue_30 - *(double *)(parameter2 + 8);
-    stackDoubleValue_40 = stackDoubleValue_28 - *(double *)(parameter2 + 0x10);
-    stackDoubleValue_38 = stackDoubleValue_20 - *(double *)(parameter2 + 0x18);
+    stackD_30 = stackD_30 + *(double *)(arg1 + 0x20);
+    apdStack_70[2] = &stackD_48;
+    stackD_28 = stackD_28 + *(double *)(arg1 + 0x28);
+    stackD_20 = stackD_20 + *(double *)(arg1 + 0x30);
+    stackD_48 = stackD_30 - *(double *)(arg2 + 8);
+    stackD_40 = stackD_28 - *(double *)(arg2 + 0x10);
+    stackD_38 = stackD_20 - *(double *)(arg2 + 0x18);
     apdStack_70[1] = (double *)0x438a56;
-    floatValue6 = (long double)Vec3d_Length();
-    if ((floatValue6 < (long double)*(float *)(parameter1 + 0x2a8) * (long double)4096.0) &&
-       (*(int32_t *)(parameter2 + 0x80) == 0)) {
-      stackDoubleValue_18 = (double)(*(float *)(parameter2 + 0x20) * (float)stackDoubleValue_48 +
-                          *(float *)(parameter2 + 0x2c) * (float)stackDoubleValue_40 +
-                          *(float *)(parameter2 + 0x38) * (float)stackDoubleValue_38);
-      floatValue1 = *(float *)(parameter2 + 0x24) * (float)stackDoubleValue_48 +
-              *(float *)(parameter2 + 0x30) * (float)stackDoubleValue_40 +
-              *(float *)(parameter2 + 0x3c) * (float)stackDoubleValue_38;
-      stackDoubleValue_10 = (double)floatValue1;
-      stackDoubleValue_8 = (double)(*(float *)(parameter2 + 0x28) * (float)stackDoubleValue_48 +
-                         *(float *)(parameter2 + 0x34) * (float)stackDoubleValue_40 +
-                         *(float *)(parameter2 + 0x40) * (float)stackDoubleValue_38);
-      doublePointer3 = &stackDoubleValue_18;
-      doublePointer4 = &stackDoubleValue_48;
-      for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-        *(uint32_t *)doublePointer4 = *(uint32_t *)doublePointer3;
-        doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
-        doublePointer4 = (double *)((int32_t)doublePointer4 + 4);
+    fVal6 = (long double)Vec3d_Length();
+    if ((fVal6 < (long double)*(float *)(arg1 + 0x2a8) * (long double)4096.0) &&
+       (*(int32_t *)(arg2 + 0x80) == 0)) {
+      stackD_18 = (double)(*(float *)(arg2 + 0x20) * (float)stackD_48 +
+                          *(float *)(arg2 + 0x2c) * (float)stackD_40 +
+                          *(float *)(arg2 + 0x38) * (float)stackD_38);
+      fVal1 = *(float *)(arg2 + 0x24) * (float)stackD_48 +
+              *(float *)(arg2 + 0x30) * (float)stackD_40 +
+              *(float *)(arg2 + 0x3c) * (float)stackD_38;
+      stackD_10 = (double)fVal1;
+      stackD_8 = (double)(*(float *)(arg2 + 0x28) * (float)stackD_48 +
+                         *(float *)(arg2 + 0x34) * (float)stackD_40 +
+                         *(float *)(arg2 + 0x40) * (float)stackD_38);
+      dPtr3 = &stackD_18;
+      dPtr4 = &stackD_48;
+      for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+        *(uint32_t *)dPtr4 = *(uint32_t *)dPtr3;
+        dPtr3 = (double *)((int32_t)dPtr3 + 4);
+        dPtr4 = (double *)((int32_t)dPtr4 + 4);
       }
-      if (0.0 < floatValue1) {
-        doublePointer3 = &stackDoubleValue_18;
-        doublePointerPointer5 = apdStack_70;
-        for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-          *doublePointerPointer5 = (double *)*(uint32_t *)doublePointer3;
-          doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
-          doublePointerPointer5 = doublePointerPointer5 + 1;
+      if (0.0 < fVal1) {
+        dPtr3 = &stackD_18;
+        dPtrPtr5 = apdStack_70;
+        for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+          *dPtrPtr5 = (double *)*(uint32_t *)dPtr3;
+          dPtr3 = (double *)((int32_t)dPtr3 + 4);
+          dPtrPtr5 = dPtrPtr5 + 1;
         }
-        floatValue6 = (long double)Vec3d_PitchAngle();
-        if ((long double)0.0 <= floatValue6) {
-          doublePointer3 = &stackDoubleValue_48;
-          doublePointerPointer5 = apdStack_70;
-          for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-            *doublePointerPointer5 = (double *)*(uint32_t *)doublePointer3;
-            doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
-            doublePointerPointer5 = doublePointerPointer5 + 1;
+        fVal6 = (long double)Vec3d_PitchAngle();
+        if ((long double)0.0 <= fVal6) {
+          dPtr3 = &stackD_48;
+          dPtrPtr5 = apdStack_70;
+          for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+            *dPtrPtr5 = (double *)*(uint32_t *)dPtr3;
+            dPtr3 = (double *)((int32_t)dPtr3 + 4);
+            dPtrPtr5 = dPtrPtr5 + 1;
           }
-          floatValue6 = (long double)Vec3d_PitchAngle();
+          fVal6 = (long double)Vec3d_PitchAngle();
         }
         else {
-          doublePointer3 = &stackDoubleValue_48;
-          doublePointerPointer5 = apdStack_70;
-          for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-            *doublePointerPointer5 = (double *)*(uint32_t *)doublePointer3;
-            doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
-            doublePointerPointer5 = doublePointerPointer5 + 1;
+          dPtr3 = &stackD_48;
+          dPtrPtr5 = apdStack_70;
+          for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+            *dPtrPtr5 = (double *)*(uint32_t *)dPtr3;
+            dPtr3 = (double *)((int32_t)dPtr3 + 4);
+            dPtrPtr5 = dPtrPtr5 + 1;
           }
-          floatValue6 = (long double)Vec3d_PitchAngle();
-          floatValue6 = -floatValue6;
+          fVal6 = (long double)Vec3d_PitchAngle();
+          fVal6 = -fVal6;
         }
-        doublePointer3 = &stackDoubleValue_48;
-        doublePointerPointer5 = apdStack_70;
-        for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-          *doublePointerPointer5 = (double *)*(uint32_t *)doublePointer3;
-          doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
-          doublePointerPointer5 = doublePointerPointer5 + 1;
+        dPtr3 = &stackD_48;
+        dPtrPtr5 = apdStack_70;
+        for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+          *dPtrPtr5 = (double *)*(uint32_t *)dPtr3;
+          dPtr3 = (double *)((int32_t)dPtr3 + 4);
+          dPtrPtr5 = dPtrPtr5 + 1;
         }
-        floatValue7 = (long double)Vec3d_YawAngle();
-        if ((long double)0.0 <= floatValue7) {
-          doublePointer3 = &stackDoubleValue_48;
-          doublePointerPointer5 = apdStack_70;
-          for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-            *doublePointerPointer5 = (double *)*(uint32_t *)doublePointer3;
-            doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
-            doublePointerPointer5 = doublePointerPointer5 + 1;
+        fVal7 = (long double)Vec3d_YawAngle();
+        if ((long double)0.0 <= fVal7) {
+          dPtr3 = &stackD_48;
+          dPtrPtr5 = apdStack_70;
+          for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+            *dPtrPtr5 = (double *)*(uint32_t *)dPtr3;
+            dPtr3 = (double *)((int32_t)dPtr3 + 4);
+            dPtrPtr5 = dPtrPtr5 + 1;
           }
-          floatValue7 = (long double)Vec3d_YawAngle();
+          fVal7 = (long double)Vec3d_YawAngle();
         }
         else {
-          doublePointer3 = &stackDoubleValue_48;
-          doublePointerPointer5 = apdStack_70;
-          for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-            *doublePointerPointer5 = (double *)*(uint32_t *)doublePointer3;
-            doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
-            doublePointerPointer5 = doublePointerPointer5 + 1;
+          dPtr3 = &stackD_48;
+          dPtrPtr5 = apdStack_70;
+          for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+            *dPtrPtr5 = (double *)*(uint32_t *)dPtr3;
+            dPtr3 = (double *)((int32_t)dPtr3 + 4);
+            dPtrPtr5 = dPtrPtr5 + 1;
           }
-          floatValue7 = (long double)Vec3d_YawAngle();
-          floatValue7 = -floatValue7;
+          fVal7 = (long double)Vec3d_YawAngle();
+          fVal7 = -fVal7;
         }
-        if (((float)floatValue6 < *(float *)(parameter2 + 0x70)) &&
-           (floatValue7 < (long double)*(float *)(parameter2 + 0x74))) {
-          *(int32_t *)(parameter2 + 0x80) = parameter1;
-          *(float *)(parameter2 + 0x74) = (float)floatValue7;
-          *(float *)(parameter2 + 0x70) = (float)floatValue6;
+        if (((float)fVal6 < *(float *)(arg2 + 0x70)) &&
+           (fVal7 < (long double)*(float *)(arg2 + 0x74))) {
+          *(int32_t *)(arg2 + 0x80) = arg1;
+          *(float *)(arg2 + 0x74) = (float)fVal7;
+          *(float *)(arg2 + 0x70) = (float)fVal6;
           return;
         }
       }

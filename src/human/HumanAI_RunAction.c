@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_RunAction
  * Module    : human
- * Signature : void HumanAI_RunAction(int32_t parameter1)
+ * Signature : void HumanAI_RunAction(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "human.h"
 
-void HumanAI_RunAction(int32_t parameter1)
+void HumanAI_RunAction(int32_t arg1)
 {
-  bool byteValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
+  bool bVal1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
 
-  byteValue1 = false;
-  unsignedPointer2 = *(uint32_t **)(parameter1 + 0x8fc);
-  unsignedPointer3 = (uint32_t *)**(uint32_t **)(parameter1 + 0x8fc);
+  bVal1 = false;
+  uPtr2 = *(uint32_t **)(arg1 + 0x8fc);
+  uPtr3 = (uint32_t *)**(uint32_t **)(arg1 + 0x8fc);
   while( true ) {
-    if (unsignedPointer3 == (uint32_t *)0x0) {
-      Debug_Log(parameter1,0xffffffff,string_No_items_on_actionstack_was_run_0053ddec);
+    if (uPtr3 == (uint32_t *)0x0) {
+      Debug_Log(arg1,0xffffffff,string_No_items_on_actionstack_was_run_0053ddec);
       return;
     }
-    if (unsignedPointer2[6] != 0) break;
-    if ((unsignedPointer2[3] != 0) && (!byteValue1)) {
-      byteValue1 = true;
-      unsignedPointer2[3] = unsignedPointer2[3] + -1;
+    if (uPtr2[6] != 0) break;
+    if ((uPtr2[3] != 0) && (!bVal1)) {
+      bVal1 = true;
+      uPtr2[3] = uPtr2[3] + -1;
     }
-    unsignedPointer2 = unsignedPointer3;
-    unsignedPointer3 = (uint32_t *)*unsignedPointer3;
+    uPtr2 = uPtr3;
+    uPtr3 = (uint32_t *)*uPtr3;
   }
   Debug_Log
-            (parameter1,0xffffffff,string_Action_pushed_by_s_0053ddd4,
-             (&globalPointer_string_EVENT_CREATE_0053ca38)[*(int32_t *)(parameter1 + 0x81c + unsignedPointer2[2] * 4)]);
-  (*(CodePointer *)unsignedPointer2[6])(parameter1,unsignedPointer2);
+            (arg1,0xffffffff,string_Action_pushed_by_s_0053ddd4,
+             (&globalPointer_string_EVENT_CREATE_0053ca38)[*(int32_t *)(arg1 + 0x81c + uPtr2[2] * 4)]);
+  (*(CodePointer *)uPtr2[6])(arg1,uPtr2);
   return;
 }

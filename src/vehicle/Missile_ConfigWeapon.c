@@ -3,7 +3,7 @@
  *
  * Name      : Missile_ConfigWeapon
  * Module    : vehicle
- * Signature : void Missile_ConfigWeapon(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void Missile_ConfigWeapon(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "vehicle.h"
 
-void Missile_ConfigWeapon(uint32_t parameter1,uint32_t *parameter2)
+void Missile_ConfigWeapon(uint32_t arg1,uint32_t *arg2)
 {
-  char characterValue1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  char *codePointer7;
-  char *codePointer8;
-  uint32_t stackArray_10 [2];
-  uint32_t stackUnsignedValue_8;
-  uint32_t stackUnsignedValue_4;
+  char cVal1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  char *cPtr7;
+  char *cPtr8;
+  uint32_t stackArr_10 [2];
+  uint32_t stackU_8;
+  uint32_t stackU_4;
 
-  if (*(int32_t *)(parameter2[1] + 0x6e4) != 0) {
-    Mem_Free(*(int32_t *)(parameter2[1] + 0x6e4));
-    *(uint32_t *)(parameter2[1] + 0x6e4) = 0;
+  if (*(int32_t *)(arg2[1] + 0x6e4) != 0) {
+    Mem_Free(*(int32_t *)(arg2[1] + 0x6e4));
+    *(uint32_t *)(arg2[1] + 0x6e4) = 0;
   }
-  stackArray_10[0] = globalData_0053bcd8;
-  stackArray_10[1] = globalData_0053bcdc;
-  stackUnsignedValue_8 = ((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(stackUnsignedValue_8), 1)) << 8) | ((uint64_t)(globalData_0053bce0) & 0xFFULL)));
-  integerValue3 = TagItem_Find(*parameter2,string_Missile_Model_0053bcc8);
-  if (integerValue3 == 0) {
-    integerValue3 = TagItem_AddString16(*parameter2,string_Missile_Model_0053bcc8,stackArray_10);
+  stackArr_10[0] = globalData_0053bcd8;
+  stackArr_10[1] = globalData_0053bcdc;
+  stackU_8 = ((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(stackU_8), 1)) << 8) | ((uint64_t)(globalData_0053bce0) & 0xFFULL)));
+  iVal3 = TagItem_Find(*arg2,string_Missile_Model_0053bcc8);
+  if (iVal3 == 0) {
+    iVal3 = TagItem_AddString16(*arg2,string_Missile_Model_0053bcc8,stackArr_10);
   }
-  unsignedValue5 = 0xffffffff;
-  codePointer7 = (char *)(integerValue3 + 0x124);
+  uVal5 = 0xffffffff;
+  cPtr7 = (char *)(iVal3 + 0x124);
   do {
-    codePointer8 = codePointer7;
-    if (unsignedValue5 == 0) break;
-    unsignedValue5 = unsignedValue5 - 1;
-    codePointer8 = codePointer7 + 1;
-    characterValue1 = *codePointer7;
-    codePointer7 = codePointer8;
-  } while (characterValue1 != '\0');
-  unsignedValue5 = ~unsignedValue5;
-  codePointer7 = codePointer8 + -unsignedValue5;
-  codePointer8 = (char *)stackArray_10;
-  for (unsignedValue6 = unsignedValue5 >> 2; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-    *(uint32_t *)codePointer8 = *(uint32_t *)codePointer7;
-    codePointer7 = codePointer7 + 4;
-    codePointer8 = codePointer8 + 4;
+    cPtr8 = cPtr7;
+    if (uVal5 == 0) break;
+    uVal5 = uVal5 - 1;
+    cPtr8 = cPtr7 + 1;
+    cVal1 = *cPtr7;
+    cPtr7 = cPtr8;
+  } while (cVal1 != '\0');
+  uVal5 = ~uVal5;
+  cPtr7 = cPtr8 + -uVal5;
+  cPtr8 = (char *)stackArr_10;
+  for (uVal6 = uVal5 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
+    *(uint32_t *)cPtr8 = *(uint32_t *)cPtr7;
+    cPtr7 = cPtr7 + 4;
+    cPtr8 = cPtr8 + 4;
   }
-  for (unsignedValue5 = unsignedValue5 & 3; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-    *codePointer8 = *codePointer7;
-    codePointer7 = codePointer7 + 1;
-    codePointer8 = codePointer8 + 1;
+  for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
+    *cPtr8 = *cPtr7;
+    cPtr7 = cPtr7 + 1;
+    cPtr8 = cPtr8 + 1;
   }
-  unsignedValue4 = Mem_Alloc(0x10,4);
-  *(uint32_t *)(parameter2[1] + 0x6e4) = unsignedValue4;
-  unsignedPointer2 = *(uint32_t **)(parameter2[1] + 0x6e4);
-  *unsignedPointer2 = stackArray_10[0];
-  unsignedPointer2[1] = stackArray_10[1];
-  unsignedPointer2[2] = stackUnsignedValue_8;
-  unsignedPointer2[3] = stackUnsignedValue_4;
+  uVal4 = Mem_Alloc(0x10,4);
+  *(uint32_t *)(arg2[1] + 0x6e4) = uVal4;
+  uPtr2 = *(uint32_t **)(arg2[1] + 0x6e4);
+  *uPtr2 = stackArr_10[0];
+  uPtr2[1] = stackArr_10[1];
+  uPtr2[2] = stackU_8;
+  uPtr2[3] = stackU_4;
   return;
 }

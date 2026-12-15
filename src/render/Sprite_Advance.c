@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_Advance
  * Module    : render
- * Signature : int32_t Sprite_Advance(int32_t parameter1)
+ * Signature : int32_t Sprite_Advance(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-int32_t Sprite_Advance(int32_t parameter1)
+int32_t Sprite_Advance(int32_t arg1)
 {
-  return (int32_t)*(int16_t *)(*(int32_t *)(parameter1 + 8) + 0x10 + (uint32_t)*(uint16_t *)(parameter1 + 0x14) * 0x24);
+  return (int32_t)*(int16_t *)(*(int32_t *)(arg1 + 8) + 0x10 + (uint32_t)*(uint16_t *)(arg1 + 0x14) * 0x24);
 }

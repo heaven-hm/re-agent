@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_MountRun
  * Module    : human
- * Signature : void Soldier_MountRun(int32_t parameter1,int32_t parameter2)
+ * Signature : void Soldier_MountRun(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "human.h"
 
-void Soldier_MountRun(int32_t parameter1,int32_t parameter2)
+void Soldier_MountRun(int32_t arg1,int32_t arg2)
 {
-  CodePointer *codePointer1;
-  uint32_t unsignedValue2;
+  CodePointer *cPtr1;
+  uint32_t uVal2;
 
-  unsignedValue2 = Human_GetClimbObject(parameter2);
-  if (((*(float *)(parameter2 + 0x210) != 0.0) && (*(float *)(parameter2 + 0x170) == 0.0)) ||
-     ((*(uint32_t *)(parameter1 + 8) & 0x20000) != 0)) {
-    HumanView_UnlockPitch(*(uint32_t *)(parameter2 + 0x4ec));
-    Human_UnfreezeView(parameter2);
-    StationaryGun_Release(unsignedValue2);
-    Human_EndUse(parameter2);
-    Human_SetClimbObject(parameter2,0);
-    Human_ClearPlatform(parameter2);
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 0;
-    codePointer1 = (CodePointer *)**(uint32_t **)(parameter1 + 4);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer1;
-    (*codePointer1)(parameter1,parameter2);
+  uVal2 = Human_GetClimbObject(arg2);
+  if (((*(float *)(arg2 + 0x210) != 0.0) && (*(float *)(arg2 + 0x170) == 0.0)) ||
+     ((*(uint32_t *)(arg1 + 8) & 0x20000) != 0)) {
+    HumanView_UnlockPitch(*(uint32_t *)(arg2 + 0x4ec));
+    Human_UnfreezeView(arg2);
+    StationaryGun_Release(uVal2);
+    Human_EndUse(arg2);
+    Human_SetClimbObject(arg2,0);
+    Human_ClearPlatform(arg2);
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 0;
+    cPtr1 = (CodePointer *)**(uint32_t **)(arg1 + 4);
+    *(CodePointer **)(arg1 + 0x14) = cPtr1;
+    (*cPtr1)(arg1,arg2);
   }
   return;
 }

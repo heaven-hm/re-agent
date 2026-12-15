@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_FindFormat
  * Module    : core
- * Signature : void D3DTex_FindFormat(int32_t *parameter1,uint32_t parameter2,uint32_t parameter3,float parameter4)
+ * Signature : void D3DTex_FindFormat(int32_t *arg1,uint32_t arg2,uint32_t arg3,float arg4)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,77 +15,77 @@
  */
 #include "core.h"
 
-void D3DTex_FindFormat(int32_t *parameter1,uint32_t parameter2,uint32_t parameter3,float parameter4)
+void D3DTex_FindFormat(int32_t *arg1,uint32_t arg2,uint32_t arg3,float arg4)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
-  int32_t integerValue4;
+  int32_t *ptrVal1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
+  int32_t iVal4;
 
-  pointerValue3 = (int32_t *)0x0;
-  if ((parameter4 <= 0.2) || ((parameter3 & 0x20000000) != 0)) {
-    if ((parameter4 <= 0.0) || ((parameter3 & 0x20000000) != 0)) {
-      integerValue2 = -1;
+  ptrVal3 = (int32_t *)0x0;
+  if ((arg4 <= 0.2) || ((arg3 & 0x20000000) != 0)) {
+    if ((arg4 <= 0.0) || ((arg3 & 0x20000000) != 0)) {
+      iVal2 = -1;
       if (0 < globalData_00a7cebc) {
-        pointerValue1 = &globalData_00a7c180;
-        integerValue4 = globalData_00a7cebc;
+        ptrVal1 = &globalData_00a7c180;
+        iVal4 = globalData_00a7cebc;
         do {
-          if (integerValue2 < *pointerValue1) {
-            pointerValue3 = pointerValue1 + -0x10;
-            integerValue2 = *pointerValue1;
+          if (iVal2 < *ptrVal1) {
+            ptrVal3 = ptrVal1 + -0x10;
+            iVal2 = *ptrVal1;
           }
-          pointerValue1 = pointerValue1 + 0x11;
-          integerValue4 = integerValue4 + -1;
-        } while (integerValue4 != 0);
+          ptrVal1 = ptrVal1 + 0x11;
+          iVal4 = iVal4 + -1;
+        } while (iVal4 != 0);
       }
     }
     else {
-      integerValue2 = -1;
+      iVal2 = -1;
       if (0 < globalData_00a7cebc) {
-        pointerValue1 = &globalData_00a7c180;
-        integerValue4 = globalData_00a7cebc;
+        ptrVal1 = &globalData_00a7c180;
+        iVal4 = globalData_00a7cebc;
         do {
-          if ((integerValue2 < *pointerValue1) && (pointerValue1[-4] != 0)) {
-            pointerValue3 = pointerValue1 + -0x10;
-            integerValue2 = *pointerValue1;
+          if ((iVal2 < *ptrVal1) && (ptrVal1[-4] != 0)) {
+            ptrVal3 = ptrVal1 + -0x10;
+            iVal2 = *ptrVal1;
           }
-          pointerValue1 = pointerValue1 + 0x11;
-          integerValue4 = integerValue4 + -1;
-        } while (integerValue4 != 0);
-        for (integerValue2 = 8; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-          *parameter1 = *pointerValue3;
-          pointerValue3 = pointerValue3 + 1;
-          parameter1 = parameter1 + 1;
+          ptrVal1 = ptrVal1 + 0x11;
+          iVal4 = iVal4 + -1;
+        } while (iVal4 != 0);
+        for (iVal2 = 8; iVal2 != 0; iVal2 = iVal2 + -1) {
+          *arg1 = *ptrVal3;
+          ptrVal3 = ptrVal3 + 1;
+          arg1 = arg1 + 1;
         }
         return;
       }
     }
   }
   else {
-    integerValue2 = -1;
+    iVal2 = -1;
     if (0 < globalData_00a7cebc) {
-      pointerValue1 = &globalData_00a7c170;
-      integerValue4 = globalData_00a7cebc;
+      ptrVal1 = &globalData_00a7c170;
+      iVal4 = globalData_00a7cebc;
       do {
-        if (integerValue2 < *pointerValue1) {
-          pointerValue3 = pointerValue1 + -0xc;
-          integerValue2 = *pointerValue1;
+        if (iVal2 < *ptrVal1) {
+          ptrVal3 = ptrVal1 + -0xc;
+          iVal2 = *ptrVal1;
         }
-        pointerValue1 = pointerValue1 + 0x11;
-        integerValue4 = integerValue4 + -1;
-      } while (integerValue4 != 0);
-      for (integerValue2 = 8; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-        *parameter1 = *pointerValue3;
-        pointerValue3 = pointerValue3 + 1;
-        parameter1 = parameter1 + 1;
+        ptrVal1 = ptrVal1 + 0x11;
+        iVal4 = iVal4 + -1;
+      } while (iVal4 != 0);
+      for (iVal2 = 8; iVal2 != 0; iVal2 = iVal2 + -1) {
+        *arg1 = *ptrVal3;
+        ptrVal3 = ptrVal3 + 1;
+        arg1 = arg1 + 1;
       }
       return;
     }
   }
-  for (integerValue2 = 8; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *parameter1 = *pointerValue3;
-    pointerValue3 = pointerValue3 + 1;
-    parameter1 = parameter1 + 1;
+  for (iVal2 = 8; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *arg1 = *ptrVal3;
+    ptrVal3 = ptrVal3 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

@@ -17,10 +17,10 @@
 
 void MenuItemTask_Close(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   TaskEvent_Free(globalData_0054e70a);
   TaskEvent_Free(globalData_0054e70b);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e708) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e708) & 0xFFFFULL))));
   return;
 }

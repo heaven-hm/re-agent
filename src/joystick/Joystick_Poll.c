@@ -17,108 +17,108 @@
 
 void Joystick_Poll(void)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unaffectedRegister;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t *unsignedPointer5;
-  uint32_t *unsignedPointer6;
-  uint32_t *unsignedPointer7;
-  int32_t *pointerValue8;
-  int32_t *localValue_8;
-  int32_t localValue_4;
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  uint32_t *unaffEBX;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t *uPtr5;
+  uint32_t *uPtr6;
+  uint32_t *uPtr7;
+  int32_t *ptrVal8;
+  int32_t *local_8;
+  int32_t local_4;
 
-  integerValue3 = 0;
-  localValue_4 = 0;
+  iVal3 = 0;
+  local_4 = 0;
   if (0 < globalData_00a7b638) {
-    localValue_8 = &globalData_00a7b4e0;
+    local_8 = &globalData_00a7b4e0;
     do {
-      pointerValue8 = (int32_t *)*localValue_8;
-      if (pointerValue8 != (int32_t *)0x0) {
-        unsignedPointer7 = (uint32_t *)((int32_t)&globalData_00a7b2f0 + integerValue3);
-        unsignedPointer5 = unsignedPointer7;
-        unsignedPointer6 = (uint32_t *)((int32_t)&globalData_00a7b4f8 + integerValue3);
-        for (integerValue1 = 0x14; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-          *unsignedPointer6 = *unsignedPointer5;
-          unsignedPointer5 = unsignedPointer5 + 1;
-          unsignedPointer6 = unsignedPointer6 + 1;
+      ptrVal8 = (int32_t *)*local_8;
+      if (ptrVal8 != (int32_t *)0x0) {
+        uPtr7 = (uint32_t *)((int32_t)&globalData_00a7b2f0 + iVal3);
+        uPtr5 = uPtr7;
+        uPtr6 = (uint32_t *)((int32_t)&globalData_00a7b4f8 + iVal3);
+        for (iVal1 = 0x14; iVal1 != 0; iVal1 = iVal1 + -1) {
+          *uPtr6 = *uPtr5;
+          uPtr5 = uPtr5 + 1;
+          uPtr6 = uPtr6 + 1;
         }
-        (**(CodePointer **)(*pointerValue8 + 100))(pointerValue8);
-        integerValue1 = (**(CodePointer **)(*(int32_t *)*unaffectedRegister + 0x24))((int32_t *)*unaffectedRegister,0x50,unsignedPointer7);
-        if (integerValue1 < 0) {
-          if (integerValue1 == -0x7ff8ffe2) {
-            Joystick_Acquire(localValue_4);
+        (**(CodePointer **)(*ptrVal8 + 100))(ptrVal8);
+        iVal1 = (**(CodePointer **)(*(int32_t *)*unaffEBX + 0x24))((int32_t *)*unaffEBX,0x50,uPtr7);
+        if (iVal1 < 0) {
+          if (iVal1 == -0x7ff8ffe2) {
+            Joystick_Acquire(local_4);
           }
-          for (integerValue1 = 0x14; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-            *unsignedPointer7 = 0;
-            unsignedPointer7 = unsignedPointer7 + 1;
+          for (iVal1 = 0x14; iVal1 != 0; iVal1 = iVal1 + -1) {
+            *uPtr7 = 0;
+            uPtr7 = uPtr7 + 1;
           }
         }
       }
-      localValue_4 = localValue_4 + 1;
-      localValue_8 = localValue_8 + 1;
-      integerValue3 = integerValue3 + 0x50;
-    } while (localValue_4 < globalData_00a7b638);
+      local_4 = local_4 + 1;
+      local_8 = local_8 + 1;
+      iVal3 = iVal3 + 0x50;
+    } while (local_4 < globalData_00a7b638);
   }
   if (0 < globalData_00a7b638) {
-    unsignedPointer2 = &globalData_00bcaa20;
-    integerValue3 = globalData_00a7b638;
-    pointerValue8 = &globalData_00a7b2f0;
+    uPtr2 = &globalData_00bcaa20;
+    iVal3 = globalData_00a7b638;
+    ptrVal8 = &globalData_00a7b2f0;
     do {
-      integerValue1 = 0;
-      unsignedPointer2[1] = *unsignedPointer2;
-      *unsignedPointer2 = 0;
-      unsignedValue4 = *unsignedPointer2;
+      iVal1 = 0;
+      uPtr2[1] = *uPtr2;
+      *uPtr2 = 0;
+      uVal4 = *uPtr2;
       do {
-        unsignedValue4 = unsignedValue4 | (uint32_t)((*(uint8_t *)((int32_t)pointerValue8 + integerValue1 + 0x30) & 0x80) == 0x80) <<
-                        ((char)integerValue1 + 4U & 0x1f);
-        integerValue1 = integerValue1 + 1;
-      } while (integerValue1 < 0x20);
-      *unsignedPointer2 = unsignedValue4;
-      if ((char)unsignedPointer2[-7] != '\0') {
-        if (*pointerValue8 < 0) {
-          unsignedValue4 = unsignedValue4 | 1;
+        uVal4 = uVal4 | (uint32_t)((*(uint8_t *)((int32_t)ptrVal8 + iVal1 + 0x30) & 0x80) == 0x80) <<
+                        ((char)iVal1 + 4U & 0x1f);
+        iVal1 = iVal1 + 1;
+      } while (iVal1 < 0x20);
+      *uPtr2 = uVal4;
+      if ((char)uPtr2[-7] != '\0') {
+        if (*ptrVal8 < 0) {
+          uVal4 = uVal4 | 1;
 label_00509de3:
-          *unsignedPointer2 = unsignedValue4;
+          *uPtr2 = uVal4;
         }
-        else if (0 < *pointerValue8) {
-          unsignedValue4 = *unsignedPointer2 | 2;
+        else if (0 < *ptrVal8) {
+          uVal4 = *uPtr2 | 2;
           goto label_00509de3;
         }
-        if (pointerValue8[1] < 0) {
-          unsignedValue4 = *unsignedPointer2 | 4;
+        if (ptrVal8[1] < 0) {
+          uVal4 = *uPtr2 | 4;
         }
         else {
-          if (pointerValue8[1] < 1) goto label_00509dfa;
-          unsignedValue4 = *unsignedPointer2 | 8;
+          if (ptrVal8[1] < 1) goto label_00509dfa;
+          uVal4 = *uPtr2 | 8;
         }
-        *unsignedPointer2 = unsignedValue4;
+        *uPtr2 = uVal4;
       }
 label_00509dfa:
-      if (*(char *)((int32_t)unsignedPointer2 + -0x1b) != '\0') {
-        if (*unsignedPointer2 == 0) {
-          *(uint8_t *)((int32_t)unsignedPointer2 + -0x1b) = 0;
+      if (*(char *)((int32_t)uPtr2 + -0x1b) != '\0') {
+        if (*uPtr2 == 0) {
+          *(uint8_t *)((int32_t)uPtr2 + -0x1b) = 0;
         }
-        *unsignedPointer2 = 0;
+        *uPtr2 = 0;
       }
-      integerValue1 = pointerValue8[5];
-      unsignedPointer2[-6] = (uint32_t)((float)*pointerValue8 * 0.0078125);
-      unsignedPointer2[-5] = (uint32_t)((float)pointerValue8[1] * 0.0078125);
-      if ((float)integerValue1 <= 0.0) {
-        unsignedPointer2[-2] = (uint32_t)-((float)integerValue1 * 0.0078125);
-        unsignedPointer2[-1] = 0;
+      iVal1 = ptrVal8[5];
+      uPtr2[-6] = (uint32_t)((float)*ptrVal8 * 0.0078125);
+      uPtr2[-5] = (uint32_t)((float)ptrVal8[1] * 0.0078125);
+      if ((float)iVal1 <= 0.0) {
+        uPtr2[-2] = (uint32_t)-((float)iVal1 * 0.0078125);
+        uPtr2[-1] = 0;
       }
       else {
-        unsignedPointer2[-2] = 0;
-        unsignedPointer2[-1] = (uint32_t)((float)integerValue1 * 0.0078125);
+        uPtr2[-2] = 0;
+        uPtr2[-1] = (uint32_t)((float)iVal1 * 0.0078125);
       }
-      integerValue3 = integerValue3 + -1;
-      unsignedPointer2[-4] = (uint32_t)(float)pointerValue8[6];
-      unsignedPointer2[-3] = (uint32_t)(float)pointerValue8[7];
-      unsignedPointer2 = unsignedPointer2 + 10;
-      pointerValue8 = pointerValue8 + 0x14;
-    } while (integerValue3 != 0);
+      iVal3 = iVal3 + -1;
+      uPtr2[-4] = (uint32_t)(float)ptrVal8[6];
+      uPtr2[-3] = (uint32_t)(float)ptrVal8[7];
+      uPtr2 = uPtr2 + 10;
+      ptrVal8 = ptrVal8 + 0x14;
+    } while (iVal3 != 0);
   }
   return;
 }

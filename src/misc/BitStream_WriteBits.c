@@ -3,7 +3,7 @@
  *
  * Name      : BitStream_WriteBits
  * Module    : misc
- * Signature : void BitStream_WriteBits(int32_t *parameter1,uint32_t parameter2,char parameter3)
+ * Signature : void BitStream_WriteBits(int32_t *arg1,uint32_t arg2,char arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "misc.h"
 
-void BitStream_WriteBits(int32_t *parameter1,uint32_t parameter2,char parameter3)
+void BitStream_WriteBits(int32_t *arg1,uint32_t arg2,char arg3)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  int32_t iVal1;
+  uint32_t uVal2;
 
-  for (unsignedValue2 = 1 << (parameter3 - 1U & 0x1f); unsignedValue2 != 0; unsignedValue2 = unsignedValue2 >> 1) {
-    if ((parameter2 & unsignedValue2) != 0) {
-      parameter1[2] = parameter1[2] | parameter1[1];
+  for (uVal2 = 1 << (arg3 - 1U & 0x1f); uVal2 != 0; uVal2 = uVal2 >> 1) {
+    if ((arg2 & uVal2) != 0) {
+      arg1[2] = arg1[2] | arg1[1];
     }
-    integerValue1 = parameter1[1];
-    parameter1[1] = integerValue1 >> 1;
-    if (integerValue1 >> 1 == 0) {
-      *(char *)*parameter1 = (char)parameter1[2];
-      parameter1[2] = 0;
-      *parameter1 = *parameter1 + 1;
-      parameter1[1] = 0x80;
+    iVal1 = arg1[1];
+    arg1[1] = iVal1 >> 1;
+    if (iVal1 >> 1 == 0) {
+      *(char *)*arg1 = (char)arg1[2];
+      arg1[2] = 0;
+      *arg1 = *arg1 + 1;
+      arg1[1] = 0x80;
     }
   }
   return;

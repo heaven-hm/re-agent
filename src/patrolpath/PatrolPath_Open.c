@@ -17,30 +17,32 @@
 
 void PatrolPath_Open(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  uint8_t **unsignedPointerPointer2;
-  int32_t integerValue3;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint8_t **uPtrPtr2;
+  int32_t iVal3;
 
   globalData_005bda70 = &globalData_005bda74;
   _globalData_005bda78 = &globalData_005bda70;
   _globalData_005bda74 = 0;
-  unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_New(string_PatrolPath_0053e3d0,0x34,unsignedValue1);
-  globalData_0053e29c = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,PatrolPath_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053e29c) & 0xFFFFULL))),2,PatrolPath_Delete);
-  unsignedValue1 = Param_GetTableEvent(PatrolPath_GetParams);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053e29c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(PatrolPath_Changed);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053e29c) & 0xFFFFULL))),unsignedValue1);
+  uVal1 = Task_GetRootType(0,0);
+  uVal1 = TaskType_New(string_PatrolPath_0053e3d0,0x34,uVal1);
+  globalData_0053e29c = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,0,PatrolPath_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053e29c) & 0xFFFFULL))),2,PatrolPath_Delete);
+  uVal1 = Param_GetTableEvent(PatrolPath_GetParams);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053e29c) & 0xFFFFULL))),uVal1);
+  uVal1 = Param_GetChangedEvent(PatrolPath_Changed);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053e29c) & 0xFFFFULL))),uVal1);
   globalData_005bda7c = 0;
-  integerValue3 = 0;
-  unsignedPointerPointer2 = &globalPointer_string_PATROLPATHCOMMAND_NONE_0053e2a0;
+  iVal3 = 0;
+  uPtrPtr2 = &globalPointer_string_PATROLPATHCOMMAND_NONE_0053e2a0;
   do {
-    Script_RegisterConstant(*unsignedPointerPointer2,integerValue3 + -1);
-    unsignedPointerPointer2 = unsignedPointerPointer2 + 1;
-    integerValue3 = integerValue3 + 1;
-  } while ((int32_t)unsignedPointerPointer2 < 0x53e2c8);
+    Script_RegisterConstant(*uPtrPtr2,iVal3 + -1);
+    uPtrPtr2 = uPtrPtr2 + 1;
+    iVal3 = iVal3 + 1;
+  } while ((int32_t)uPtrPtr2 < 0x53e2c8);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Create
  * Module    : world
- * Signature : void AlarmLight_Create(int32_t parameter1)
+ * Signature : void AlarmLight_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,81 +15,81 @@
  */
 #include "world.h"
 
-void AlarmLight_Create(int32_t parameter1)
+void AlarmLight_Create(int32_t arg1)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  uint8_t *unsignedPointer3;
-  int32_t integerValue4;
-  uint32_t *unsignedPointer5;
-  uint32_t *unsignedPointer6;
-  long double floatValue7;
+  float fVal1;
+  uint32_t uVal2;
+  uint8_t *uPtr3;
+  int32_t iVal4;
+  uint32_t *uPtr5;
+  uint32_t *uPtr6;
+  long double fVal7;
 
-  RigidDynCubeObj_Init(globalData_00a44344,parameter1,0);
-  *(uint32_t *)(parameter1 + 0xf8) = 0;
-  *(uint32_t *)(parameter1 + 0x100) = 0;
-  *(uint32_t *)(parameter1 + 0xf0) = 0;
-  *(uint32_t *)(parameter1 + 0xf4) = 0;
-  *(uint32_t *)(parameter1 + 0xfc) = 0;
-  *(uint32_t *)(parameter1 + 0x104) = 0;
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  RigidDynCubeObj_Init(globalData_00a44344,arg1,0);
+  *(uint32_t *)(arg1 + 0xf8) = 0;
+  *(uint32_t *)(arg1 + 0x100) = 0;
+  *(uint32_t *)(arg1 + 0xf0) = 0;
+  *(uint32_t *)(arg1 + 0xf4) = 0;
+  *(uint32_t *)(arg1 + 0xfc) = 0;
+  *(uint32_t *)(arg1 + 0x104) = 0;
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue7 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),1);
-  DynCube_Add(globalData_00a44344,parameter1,(uint32_t *)(parameter1 + 0xf0),(float)(floatValue7 * (long double)floatValue1));
-  unsignedValue2 = DynCubeObj_GetPosition(parameter1);
-  Sector_AddObject(*(uint32_t *)(parameter1 + 0x68),parameter1,unsignedValue2);
-  *(uint32_t *)(parameter1 + 0x108) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x10c) = 0;
-  *(uint32_t *)(parameter1 + 0x110) = 0;
-  *(uint32_t *)(parameter1 + 0x114) = 0;
-  *(uint32_t *)(parameter1 + 0x118) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x11c) = 0;
-  *(uint32_t *)(parameter1 + 0x120) = 0;
-  *(uint32_t *)(parameter1 + 0x124) = 0;
-  *(uint32_t *)(parameter1 + 0x128) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 300) = 0;
-  unsignedPointer3 = (uint8_t *)(parameter1 + 0x130);
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x108);
-  unsignedPointer6 = (uint32_t *)(parameter1 + 0x70);
-  for (integerValue4 = 10; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *unsignedPointer6 = *unsignedPointer5;
-    unsignedPointer5 = unsignedPointer5 + 1;
-    unsignedPointer6 = unsignedPointer6 + 1;
+  fVal7 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),1);
+  DynCube_Add(globalData_00a44344,arg1,(uint32_t *)(arg1 + 0xf0),(float)(fVal7 * (long double)fVal1));
+  uVal2 = DynCubeObj_GetPosition(arg1);
+  Sector_AddObject(*(uint32_t *)(arg1 + 0x68),arg1,uVal2);
+  *(uint32_t *)(arg1 + 0x108) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x10c) = 0;
+  *(uint32_t *)(arg1 + 0x110) = 0;
+  *(uint32_t *)(arg1 + 0x114) = 0;
+  *(uint32_t *)(arg1 + 0x118) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x11c) = 0;
+  *(uint32_t *)(arg1 + 0x120) = 0;
+  *(uint32_t *)(arg1 + 0x124) = 0;
+  *(uint32_t *)(arg1 + 0x128) = 0x3f800000;
+  *(uint32_t *)(arg1 + 300) = 0;
+  uPtr3 = (uint8_t *)(arg1 + 0x130);
+  uPtr5 = (uint32_t *)(arg1 + 0x108);
+  uPtr6 = (uint32_t *)(arg1 + 0x70);
+  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *uPtr6 = *uPtr5;
+    uPtr5 = uPtr5 + 1;
+    uPtr6 = uPtr6 + 1;
   }
-  integerValue4 = 3;
+  iVal4 = 3;
   do {
-    *unsignedPointer3 = 0;
-    unsignedPointer3 = unsignedPointer3 + 0x10;
-    integerValue4 = integerValue4 + -1;
-  } while (integerValue4 != 0);
-  unsignedPointer3 = (uint8_t *)(parameter1 + 0x160);
-  integerValue4 = 2;
+    *uPtr3 = 0;
+    uPtr3 = uPtr3 + 0x10;
+    iVal4 = iVal4 + -1;
+  } while (iVal4 != 0);
+  uPtr3 = (uint8_t *)(arg1 + 0x160);
+  iVal4 = 2;
   do {
-    *unsignedPointer3 = 0;
-    unsignedPointer3 = unsignedPointer3 + 0x20;
-    integerValue4 = integerValue4 + -1;
-  } while (integerValue4 != 0);
-  *(uint8_t *)(parameter1 + 0x1a0) = 0;
-  *(uint8_t *)(parameter1 + 0x1a1) = 0;
-  *(uint8_t *)(parameter1 + 0x1a2) = 0;
-  VarString_Init(parameter1 + 0x1a4);
-  *(uint32_t *)(parameter1 + 500) = 0;
-  unsignedValue2 = Game_GetTaskList3(parameter1);
-  QTaskList_Add(unsignedValue2);
+    *uPtr3 = 0;
+    uPtr3 = uPtr3 + 0x20;
+    iVal4 = iVal4 + -1;
+  } while (iVal4 != 0);
+  *(uint8_t *)(arg1 + 0x1a0) = 0;
+  *(uint8_t *)(arg1 + 0x1a1) = 0;
+  *(uint8_t *)(arg1 + 0x1a2) = 0;
+  VarString_Init(arg1 + 0x1a4);
+  *(uint32_t *)(arg1 + 500) = 0;
+  uVal2 = Game_GetTaskList3(arg1);
+  QTaskList_Add(uVal2);
   return;
 }

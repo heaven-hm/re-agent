@@ -17,20 +17,20 @@
 
 void DisplayRender_ProcessCouldntwaitforvb(void)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t stackUnsignedValue_40c;
-  uint32_t stackUnsignedValue_408;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t stackU_40c;
+  uint32_t stackU_408;
 
-  stackUnsignedValue_408 = 0;
-  stackUnsignedValue_40c = 4;
-  integerValue1 = (**(CodePointer **)(*globalData_005ca10c + 0x58))(globalData_005ca10c);
-  if (integerValue1 == 0) {
+  stackU_408 = 0;
+  stackU_40c = 4;
+  iVal1 = (**(CodePointer **)(*globalData_005ca10c + 0x58))(globalData_005ca10c);
+  if (iVal1 == 0) {
     return;
   }
-  Game_DataSymbolLoad(&stackUnsignedValue_40c,string_Couldn_t_wait_for_vblank_00542520);
-  unsignedValue2 = DDraw_GetErrorString(integerValue1);
-  Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUnsignedValue_40c,unsignedValue2);
+  Game_DataSymbolLoad(&stackU_40c,string_Couldn_t_wait_for_vblank_00542520);
+  uVal2 = DDraw_GetErrorString(iVal1);
+  Error_Show(string_s_DirectX_error_message_s_005422a4,&stackU_40c,uVal2);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

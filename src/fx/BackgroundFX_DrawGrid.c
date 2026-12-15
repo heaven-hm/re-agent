@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_DrawGrid
  * Module    : fx
- * Signature : void BackgroundFX_DrawGrid(int32_t *parameter1,float *parameter2)
+ * Signature : void BackgroundFX_DrawGrid(int32_t *arg1,float *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,85 +15,85 @@
  */
 #include "fx.h"
 
-void BackgroundFX_DrawGrid(int32_t *parameter1,float *parameter2)
+void BackgroundFX_DrawGrid(int32_t *arg1,float *arg2)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  uint32_t *unsignedPointer7;
-  int32_t integerValue8;
-  int32_t integerValue9;
-  float localValue_84;
-  float localValue_80;
-  uint32_t localValue_5c;
-  uint32_t localValue_58;
-  uint32_t localValue_54;
-  uint32_t localValue_50;
-  float *localValue_4c;
-  float localValue_48;
-  float localValue_44;
-  uint32_t localValue_2c [2];
-  float localValue_24;
-  float localValue_20;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  float fVal6;
+  uint32_t *uPtr7;
+  int32_t iVal8;
+  int32_t iVal9;
+  float local_84;
+  float local_80;
+  uint32_t local_5c;
+  uint32_t local_58;
+  uint32_t local_54;
+  uint32_t local_50;
+  float *local_4c;
+  float local_48;
+  float local_44;
+  uint32_t local_2c [2];
+  float local_24;
+  float local_20;
 
-  unsignedPointer7 = localValue_2c;
-  integerValue8 = 2;
-  integerValue9 = 0;
+  uPtr7 = local_2c;
+  iVal8 = 2;
+  iVal9 = 0;
   do {
-    unsignedPointer7[-1] = 0;
-    *unsignedPointer7 = 0x3f800000;
-    unsignedPointer7[1] = 0;
-    unsignedPointer7[-2] = 0x3d99999a;
-    unsignedPointer7[-4] = 0;
-    unsignedPointer7[-3] = 0;
-    unsignedPointer7[-5] = 0x3f800000;
-    unsignedPointer7 = unsignedPointer7 + 9;
-    integerValue8 = integerValue8 + -1;
-  } while (integerValue8 != 0);
-  localValue_4c = &localValue_48;
-  integerValue8 = 0;
-  localValue_58 = 0x80000;
-  localValue_5c = 1;
-  localValue_54 = 0;
-  localValue_50 = 2;
-  floatValue2 = (float)parameter1[4] * *parameter2;
-  floatValue3 = (float)parameter1[4] * parameter2[1];
-  floatValue4 = (float)parameter1[5] * parameter2[2];
-  floatValue5 = (float)parameter1[5] * parameter2[3];
-  floatValue1 = ((float)parameter1[3] * parameter2[2] + (float)parameter1[2] * *parameter2 + parameter2[4]) -
-          (floatValue4 + floatValue2) * 0.5;
-  floatValue6 = ((float)parameter1[2] * parameter2[1] + (float)parameter1[3] * parameter2[3] + parameter2[5]) -
-          (floatValue5 + floatValue3) * 0.5;
-  localValue_84 = floatValue6;
-  localValue_80 = floatValue1;
-  if (-1 < *parameter1) {
+    uPtr7[-1] = 0;
+    *uPtr7 = 0x3f800000;
+    uPtr7[1] = 0;
+    uPtr7[-2] = 0x3d99999a;
+    uPtr7[-4] = 0;
+    uPtr7[-3] = 0;
+    uPtr7[-5] = 0x3f800000;
+    uPtr7 = uPtr7 + 9;
+    iVal8 = iVal8 + -1;
+  } while (iVal8 != 0);
+  local_4c = &local_48;
+  iVal8 = 0;
+  local_58 = 0x80000;
+  local_5c = 1;
+  local_54 = 0;
+  local_50 = 2;
+  fVal2 = (float)arg1[4] * *arg2;
+  fVal3 = (float)arg1[4] * arg2[1];
+  fVal4 = (float)arg1[5] * arg2[2];
+  fVal5 = (float)arg1[5] * arg2[3];
+  fVal1 = ((float)arg1[3] * arg2[2] + (float)arg1[2] * *arg2 + arg2[4]) -
+          (fVal4 + fVal2) * 0.5;
+  fVal6 = ((float)arg1[2] * arg2[1] + (float)arg1[3] * arg2[3] + arg2[5]) -
+          (fVal5 + fVal3) * 0.5;
+  local_84 = fVal6;
+  local_80 = fVal1;
+  if (-1 < *arg1) {
     do {
-      localValue_24 = localValue_80 + floatValue2;
-      localValue_48 = localValue_80;
-      localValue_44 = localValue_84;
-      localValue_20 = localValue_84 + floatValue3;
-      localValue_80 = floatValue4 * 0.05 + localValue_80;
-      localValue_84 = floatValue5 * 0.05 + localValue_84;
-      (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&localValue_5c);
-      integerValue8 = integerValue8 + 1;
-    } while (integerValue8 <= *parameter1);
+      local_24 = local_80 + fVal2;
+      local_48 = local_80;
+      local_44 = local_84;
+      local_20 = local_84 + fVal3;
+      local_80 = fVal4 * 0.05 + local_80;
+      local_84 = fVal5 * 0.05 + local_84;
+      (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_5c);
+      iVal8 = iVal8 + 1;
+    } while (iVal8 <= *arg1);
   }
-  localValue_84 = floatValue6;
-  localValue_80 = floatValue1;
-  if (-1 < parameter1[1]) {
+  local_84 = fVal6;
+  local_80 = fVal1;
+  if (-1 < arg1[1]) {
     do {
-      localValue_24 = localValue_80 + floatValue4;
-      localValue_48 = localValue_80;
-      localValue_44 = localValue_84;
-      localValue_20 = localValue_84 + floatValue5;
-      localValue_80 = floatValue2 * 0.05 + localValue_80;
-      localValue_84 = floatValue3 * 0.05 + localValue_84;
-      (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&localValue_5c);
-      integerValue9 = integerValue9 + 1;
-    } while (integerValue9 <= parameter1[1]);
+      local_24 = local_80 + fVal4;
+      local_48 = local_80;
+      local_44 = local_84;
+      local_20 = local_84 + fVal5;
+      local_80 = fVal2 * 0.05 + local_80;
+      local_84 = fVal3 * 0.05 + local_84;
+      (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_5c);
+      iVal9 = iVal9 + 1;
+    } while (iVal9 <= arg1[1]);
   }
   return;
 }

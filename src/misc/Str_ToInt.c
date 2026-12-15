@@ -3,7 +3,7 @@
  *
  * Name      : Str_ToInt
  * Module    : misc
- * Signature : int32_t Str_ToInt(char *parameter1)
+ * Signature : int32_t Str_ToInt(char *arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "misc.h"
 
-int32_t Str_ToInt(char *parameter1)
+int32_t Str_ToInt(char *arg1)
 {
-  uint8_t byteValue1;
-  int32_t integerValue2;
+  uint8_t bVal1;
+  int32_t iVal2;
 
-  if (*parameter1 != '$') {
-    if ((*parameter1 != '0') || ((parameter1[1] != 'x' && (parameter1[1] != 'X')))) {
-      integerValue2 = Unresolved_004A5490(parameter1);
-      return integerValue2;
+  if (*arg1 != '$') {
+    if ((*arg1 != '0') || ((arg1[1] != 'x' && (arg1[1] != 'X')))) {
+      iVal2 = Unresolved_004A5490(arg1);
+      return iVal2;
     }
-    parameter1 = parameter1 + 1;
+    arg1 = arg1 + 1;
   }
-  integerValue2 = 0;
-  byteValue1 = parameter1[1];
-  while (byteValue1 != 0) {
-    if ((char)byteValue1 < ':') {
-      integerValue2 = integerValue2 * 0x10 + (byteValue1 & 0xf);
+  iVal2 = 0;
+  bVal1 = arg1[1];
+  while (bVal1 != 0) {
+    if ((char)bVal1 < ':') {
+      iVal2 = iVal2 * 0x10 + (bVal1 & 0xf);
     }
     else {
-      integerValue2 = integerValue2 * 0x10 + 9 + (byteValue1 & 0xf);
+      iVal2 = iVal2 * 0x10 + 9 + (bVal1 & 0xf);
     }
-    byteValue1 = parameter1[2];
-    parameter1 = parameter1 + 1;
+    bVal1 = arg1[2];
+    arg1 = arg1 + 1;
   }
-  return integerValue2;
+  return iVal2;
 }

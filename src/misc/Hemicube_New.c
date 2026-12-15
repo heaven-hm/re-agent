@@ -3,7 +3,7 @@
  *
  * Name      : Hemicube_New
  * Module    : misc
- * Signature : int32_t * Hemicube_New(int32_t parameter1)
+ * Signature : int32_t * Hemicube_New(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,98 +15,98 @@
  */
 #include "misc.h"
 
-int32_t * Hemicube_New(int32_t parameter1)
+int32_t * Hemicube_New(int32_t arg1)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  int32_t *pointerValue5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  int32_t integerValue8;
-  int32_t *pointerValue9;
-  int32_t localValue_8;
-  int32_t localValue_4;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  int32_t *ptrVal5;
+  int32_t iVal6;
+  int32_t iVal7;
+  int32_t iVal8;
+  int32_t *ptrVal9;
+  int32_t local_8;
+  int32_t local_4;
 
   Mem_PushMode(1);
-  pointerValue5 = (int32_t *)Mem_Alloc(0xec,4);
-  integerValue8 = parameter1 * parameter1 * 4;
-  *pointerValue5 = parameter1;
-  pointerValue5[1] = parameter1 >> 1;
-  integerValue6 = Mem_Alloc(integerValue8,4);
-  pointerValue5[2] = integerValue6;
-  integerValue6 = Mem_Alloc(integerValue8,4);
-  pointerValue5[7] = integerValue6;
-  integerValue6 = Mem_Alloc(integerValue8,4);
-  integerValue8 = (parameter1 >> 1) * parameter1 * 4;
-  pointerValue5[0xc] = integerValue6;
-  integerValue6 = Mem_Alloc(integerValue8,4);
-  pointerValue5[0xd] = integerValue6;
-  pointerValue9 = pointerValue5 + 8;
-  integerValue6 = 4;
+  ptrVal5 = (int32_t *)Mem_Alloc(0xec,4);
+  iVal8 = arg1 * arg1 * 4;
+  *ptrVal5 = arg1;
+  ptrVal5[1] = arg1 >> 1;
+  iVal6 = Mem_Alloc(iVal8,4);
+  ptrVal5[2] = iVal6;
+  iVal6 = Mem_Alloc(iVal8,4);
+  ptrVal5[7] = iVal6;
+  iVal6 = Mem_Alloc(iVal8,4);
+  iVal8 = (arg1 >> 1) * arg1 * 4;
+  ptrVal5[0xc] = iVal6;
+  iVal6 = Mem_Alloc(iVal8,4);
+  ptrVal5[0xd] = iVal6;
+  ptrVal9 = ptrVal5 + 8;
+  iVal6 = 4;
   do {
-    integerValue7 = Mem_Alloc(integerValue8,4);
-    pointerValue9[-5] = integerValue7;
-    integerValue7 = Mem_Alloc(integerValue8,4);
-    *pointerValue9 = integerValue7;
-    pointerValue9 = pointerValue9 + 1;
-    integerValue6 = integerValue6 + -1;
-  } while (integerValue6 != 0);
-  parameter1 = *pointerValue5;
-  localValue_4 = 0;
-  if (0 < parameter1) {
+    iVal7 = Mem_Alloc(iVal8,4);
+    ptrVal9[-5] = iVal7;
+    iVal7 = Mem_Alloc(iVal8,4);
+    *ptrVal9 = iVal7;
+    ptrVal9 = ptrVal9 + 1;
+    iVal6 = iVal6 + -1;
+  } while (iVal6 != 0);
+  arg1 = *ptrVal5;
+  local_4 = 0;
+  if (0 < arg1) {
     do {
-      localValue_8 = 0;
-      if (0 < parameter1) {
+      local_8 = 0;
+      if (0 < arg1) {
         do {
-          floatValue1 = (float)parameter1 * 0.5;
-          floatValue2 = (((float)localValue_8 - floatValue1) + 0.5) / floatValue1;
-          floatValue1 = (((float)localValue_4 - floatValue1) + 0.5) / floatValue1;
-          floatValue3 = 2.0 / (float)parameter1;
-          floatValue1 = floatValue2 * floatValue2 + floatValue1 * floatValue1 + 1.0;
-          floatValue1 = floatValue3 * floatValue3 * (1.0 / (floatValue1 * floatValue1 * 3.1415927));
-          *(float *)(pointerValue5[0xc] + (parameter1 * localValue_4 + localValue_8) * 4) = floatValue1;
-          if (_globalData_00a83b40 <= floatValue1) {
-            _globalData_00a83b40 = floatValue1;
+          fVal1 = (float)arg1 * 0.5;
+          fVal2 = (((float)local_8 - fVal1) + 0.5) / fVal1;
+          fVal1 = (((float)local_4 - fVal1) + 0.5) / fVal1;
+          fVal3 = 2.0 / (float)arg1;
+          fVal1 = fVal2 * fVal2 + fVal1 * fVal1 + 1.0;
+          fVal1 = fVal3 * fVal3 * (1.0 / (fVal1 * fVal1 * 3.1415927));
+          *(float *)(ptrVal5[0xc] + (arg1 * local_4 + local_8) * 4) = fVal1;
+          if (_globalData_00a83b40 <= fVal1) {
+            _globalData_00a83b40 = fVal1;
           }
-          parameter1 = *pointerValue5;
-          localValue_8 = localValue_8 + 1;
-        } while (localValue_8 < parameter1);
+          arg1 = *ptrVal5;
+          local_8 = local_8 + 1;
+        } while (local_8 < arg1);
       }
-      parameter1 = *pointerValue5;
-      localValue_4 = localValue_4 + 1;
-    } while (localValue_4 < parameter1);
+      arg1 = *ptrVal5;
+      local_4 = local_4 + 1;
+    } while (local_4 < arg1);
   }
-  parameter1 = *pointerValue5;
-  localValue_4 = 0;
-  if (0 < parameter1 / 2) {
+  arg1 = *ptrVal5;
+  local_4 = 0;
+  if (0 < arg1 / 2) {
     do {
-      localValue_8 = 0;
-      if (0 < parameter1) {
+      local_8 = 0;
+      if (0 < arg1) {
         do {
-          floatValue1 = (float)parameter1 * 0.5;
-          floatValue2 = (((float)localValue_8 - floatValue1) + 0.5) / floatValue1;
-          floatValue1 = (((float)localValue_4 - floatValue1) + 0.5) / floatValue1;
-          floatValue3 = 2.0 / (float)parameter1;
-          floatValue4 = floatValue1;
-          if (floatValue1 < 0.0) {
-            floatValue4 = -floatValue1;
+          fVal1 = (float)arg1 * 0.5;
+          fVal2 = (((float)local_8 - fVal1) + 0.5) / fVal1;
+          fVal1 = (((float)local_4 - fVal1) + 0.5) / fVal1;
+          fVal3 = 2.0 / (float)arg1;
+          fVal4 = fVal1;
+          if (fVal1 < 0.0) {
+            fVal4 = -fVal1;
           }
-          floatValue1 = floatValue2 * floatValue2 + floatValue1 * floatValue1 + 1.0;
-          floatValue1 = (floatValue4 / (floatValue1 * floatValue1 * 3.1415927)) * floatValue3 * floatValue3;
-          *(float *)(pointerValue5[0xd] + (parameter1 * localValue_4 + localValue_8) * 4) = floatValue1;
-          if (_globalData_00a83b2c <= floatValue1) {
-            _globalData_00a83b2c = floatValue1;
+          fVal1 = fVal2 * fVal2 + fVal1 * fVal1 + 1.0;
+          fVal1 = (fVal4 / (fVal1 * fVal1 * 3.1415927)) * fVal3 * fVal3;
+          *(float *)(ptrVal5[0xd] + (arg1 * local_4 + local_8) * 4) = fVal1;
+          if (_globalData_00a83b2c <= fVal1) {
+            _globalData_00a83b2c = fVal1;
           }
-          parameter1 = *pointerValue5;
-          localValue_8 = localValue_8 + 1;
-        } while (localValue_8 < parameter1);
+          arg1 = *ptrVal5;
+          local_8 = local_8 + 1;
+        } while (local_8 < arg1);
       }
-      parameter1 = *pointerValue5;
-      localValue_4 = localValue_4 + 1;
-    } while (localValue_4 < parameter1 / 2);
+      arg1 = *ptrVal5;
+      local_4 = local_4 + 1;
+    } while (local_4 < arg1 / 2);
   }
   Mem_PopMode();
-  return pointerValue5;
+  return ptrVal5;
 }

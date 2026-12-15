@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_WriteFloat
  * Module    : script
- * Signature : void QscGen_WriteFloat(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void QscGen_WriteFloat(uint32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "script.h"
 
-void QscGen_WriteFloat(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+void QscGen_WriteFloat(uint32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  char *codePointer3;
-  char localValue_100 [256];
+  char cVal1;
+  uint32_t uVal2;
+  char *cPtr3;
+  char local_100 [256];
 
-  Game_DataSymbolLoad(localValue_100,&globalData_00547a60,parameter2,parameter3);
-  unsignedValue2 = 0xffffffff;
-  codePointer3 = localValue_100;
+  Game_DataSymbolLoad(local_100,&globalData_00547a60,arg2,arg3);
+  uVal2 = 0xffffffff;
+  cPtr3 = local_100;
   do {
-    if (unsignedValue2 == 0) break;
-    unsignedValue2 = unsignedValue2 - 1;
-    characterValue1 = *codePointer3;
-    codePointer3 = codePointer3 + 1;
-  } while (characterValue1 != '\0');
-  File_Write(parameter1,localValue_100,~unsignedValue2 - 1);
+    if (uVal2 == 0) break;
+    uVal2 = uVal2 - 1;
+    cVal1 = *cPtr3;
+    cPtr3 = cPtr3 + 1;
+  } while (cVal1 != '\0');
+  File_Write(arg1,local_100,~uVal2 - 1);
   return;
 }

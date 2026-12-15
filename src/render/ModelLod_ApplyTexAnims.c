@@ -3,7 +3,7 @@
  *
  * Name      : ModelLod_ApplyTexAnims
  * Module    : render
- * Signature : void ModelLod_ApplyTexAnims(int32_t parameter1)
+ * Signature : void ModelLod_ApplyTexAnims(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "render.h"
 
-void ModelLod_ApplyTexAnims(int32_t parameter1)
+void ModelLod_ApplyTexAnims(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
+  int32_t *ptrVal1;
+  int32_t iVal2;
 
-  integerValue2 = *(int32_t *)(*(int32_t *)(parameter1 + 0xc) + 0x10);
-  if ((integerValue2 != 0) && (0 < integerValue2)) {
-    pointerValue1 = (int32_t *)(*(int32_t *)(*(int32_t *)(parameter1 + 0xc) + 0x14) + 4);
+  iVal2 = *(int32_t *)(*(int32_t *)(arg1 + 0xc) + 0x10);
+  if ((iVal2 != 0) && (0 < iVal2)) {
+    ptrVal1 = (int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0xc) + 0x14) + 4);
     do {
-      integerValue2 = integerValue2 + -1;
-      pointerValue1[2] = *(int32_t *)(*(int32_t *)(parameter1 + 0x10) + pointerValue1[1] * 4);
-      *(uint32_t *)(*(int32_t *)(parameter1 + 0x10) + pointerValue1[1] * 4) =
-           *(uint32_t *)(*(int32_t *)(parameter1 + 0x10) + *pointerValue1 * 4);
-      pointerValue1 = pointerValue1 + 5;
-    } while (integerValue2 != 0);
+      iVal2 = iVal2 + -1;
+      ptrVal1[2] = *(int32_t *)(*(int32_t *)(arg1 + 0x10) + ptrVal1[1] * 4);
+      *(uint32_t *)(*(int32_t *)(arg1 + 0x10) + ptrVal1[1] * 4) =
+           *(uint32_t *)(*(int32_t *)(arg1 + 0x10) + *ptrVal1 * 4);
+      ptrVal1 = ptrVal1 + 5;
+    } while (iVal2 != 0);
   }
   return;
 }

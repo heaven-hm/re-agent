@@ -3,7 +3,7 @@
  *
  * Name      : Ladder_GetUseKind
  * Module    : ladder
- * Signature : void Ladder_GetUseKind(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void Ladder_GetUseKind(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "ladder.h"
 
-void Ladder_GetUseKind(uint32_t parameter1,uint32_t *parameter2)
+void Ladder_GetUseKind(uint32_t arg1,uint32_t *arg2)
 {
-  *parameter2 = 10;
+  *arg2 = 10;
   return;
 }

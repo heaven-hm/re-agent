@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_SetVisible
  * Module    : menu
- * Signature : void TextWin_SetVisible(int32_t parameter1,char parameter2)
+ * Signature : void TextWin_SetVisible(int32_t arg1,char arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "menu.h"
 
-void TextWin_SetVisible(int32_t parameter1,char parameter2)
+void TextWin_SetVisible(int32_t arg1,char arg2)
 {
-  *(int32_t *)(parameter1 + 4) = (int32_t)parameter2;
+  *(int32_t *)(arg1 + 4) = (int32_t)arg2;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Camera_Set
  * Module    : camera
- * Signature : void Camera_Set(uint32_t *parameter1,uint32_t *parameter2,uint32_t *parameter3, uint32_t parameter4,uint32_t parameter5,float parameter6,int32_t parameter7, uint32_t parameter8,uint32_t parameter9,uint32_t parameter10)
+ * Signature : void Camera_Set(uint32_t *arg1,uint32_t *arg2,uint32_t *arg3, uint32_t arg4,uint32_t arg5,float arg6,int32_t arg7, uint32_t arg8,uint32_t arg9,uint32_t arg10)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,57 +15,57 @@
  */
 #include "camera.h"
 
-void Camera_Set(uint32_t *parameter1,uint32_t *parameter2,uint32_t *parameter3, uint32_t parameter4,uint32_t parameter5,float parameter6,int32_t parameter7, uint32_t parameter8,uint32_t parameter9,uint32_t parameter10)
+void Camera_Set(uint32_t *arg1,uint32_t *arg2,uint32_t *arg3, uint32_t arg4,uint32_t arg5,float arg6,int32_t arg7, uint32_t arg8,uint32_t arg9,uint32_t arg10)
 {
-  uint16_t unsignedValue1;
-  CodePointer *codePointer2;
-  int32_t *pointerValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  uint32_t *unsignedPointer8;
+  uint16_t uVal1;
+  CodePointer *cPtr2;
+  int32_t *ptrVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  int32_t iVal7;
+  uint32_t *uPtr8;
 
-  parameter1[0x14] = parameter1[0x14] + 1;
-  if ((int32_t)parameter1[0x13] < parameter7) {
-    parameter1[0x13] = parameter7;
-    parameter1[0x12] = 0xbf800000;
+  arg1[0x14] = arg1[0x14] + 1;
+  if ((int32_t)arg1[0x13] < arg7) {
+    arg1[0x13] = arg7;
+    arg1[0x12] = 0xbf800000;
   }
-  if ((float)parameter1[0x12] <= parameter6) {
-    unsignedPointer8 = parameter1 + 10;
-    for (integerValue6 = 6; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-      *unsignedPointer8 = *parameter2;
-      parameter2 = parameter2 + 1;
-      unsignedPointer8 = unsignedPointer8 + 1;
+  if ((float)arg1[0x12] <= arg6) {
+    uPtr8 = arg1 + 10;
+    for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
+      *uPtr8 = *arg2;
+      arg2 = arg2 + 1;
+      uPtr8 = uPtr8 + 1;
     }
-    unsignedPointer8 = parameter1;
-    for (integerValue6 = 10; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-      *unsignedPointer8 = *parameter3;
-      parameter3 = parameter3 + 1;
-      unsignedPointer8 = unsignedPointer8 + 1;
+    uPtr8 = arg1;
+    for (iVal6 = 10; iVal6 != 0; iVal6 = iVal6 + -1) {
+      *uPtr8 = *arg3;
+      arg3 = arg3 + 1;
+      uPtr8 = uPtr8 + 1;
     }
-    parameter1[0x10] = parameter4;
-    parameter1[0x11] = parameter5;
-    parameter1[0x15] = parameter8;
-    parameter1[0x16] = parameter9;
-    parameter1[0x17] = parameter10;
-    parameter1[0x12] = parameter6;
-    parameter6 = (float)parameter10;
-    integerValue6 = 0;
-    pointerValue3 = (int32_t *)Camera_GetListeners();
-    if (0 < *pointerValue3) {
-      integerValue7 = 8;
+    arg1[0x10] = arg4;
+    arg1[0x11] = arg5;
+    arg1[0x15] = arg8;
+    arg1[0x16] = arg9;
+    arg1[0x17] = arg10;
+    arg1[0x12] = arg6;
+    arg6 = (float)arg10;
+    iVal6 = 0;
+    ptrVal3 = (int32_t *)Camera_GetListeners();
+    if (0 < *ptrVal3) {
+      iVal7 = 8;
       do {
-        integerValue4 = Camera_GetListeners();
-        unsignedValue1 = *(uint16_t *)(*(int32_t *)(integerValue4 + integerValue7) + 0x1c);
-        unsignedValue5 = Camera_GetChangedEvent();
-        codePointer2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + (unsignedValue5 & 0xff) * 0x180];
-        integerValue4 = Camera_GetListeners(&parameter6);
-        (*codePointer2)(*(uint32_t *)(integerValue4 + integerValue7));
-        integerValue6 = integerValue6 + 1;
-        integerValue7 = integerValue7 + 4;
-        pointerValue3 = (int32_t *)Camera_GetListeners();
-      } while (integerValue6 < *pointerValue3);
+        iVal4 = Camera_GetListeners();
+        uVal1 = *(uint16_t *)(*(int32_t *)(iVal4 + iVal7) + 0x1c);
+        uVal5 = Camera_GetChangedEvent();
+        cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal5 & 0xff) * 0x180];
+        iVal4 = Camera_GetListeners(&arg6);
+        (*cPtr2)(*(uint32_t *)(iVal4 + iVal7));
+        iVal6 = iVal6 + 1;
+        iVal7 = iVal7 + 4;
+        ptrVal3 = (int32_t *)Camera_GetListeners();
+      } while (iVal6 < *ptrVal3);
     }
   }
   return;

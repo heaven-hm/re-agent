@@ -3,7 +3,7 @@
  *
  * Name      : Scene_Init
  * Module    : render
- * Signature : void Scene_Init(int32_t parameter1,int32_t parameter2)
+ * Signature : void Scene_Init(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "render.h"
 
-void Scene_Init(int32_t parameter1,int32_t parameter2)
+void Scene_Init(int32_t arg1,int32_t arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
+  uint32_t uVal1;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  uint32_t local_c;
 
-  *(uint32_t *)(parameter1 + 8) = 0xffffffff;
-  localValue_18 = 0;
-  localValue_14 = 0;
-  localValue_10 = 0;
-  localValue_c = 0;
-  Scene_SetRect(parameter1,&localValue_18);
-  *(int32_t *)(parameter1 + 0x40) = parameter2;
-  unsignedValue1 = Mem_Alloc(parameter2 * 0xc,4);
-  *(uint32_t *)(parameter1 + 0x44) = unsignedValue1;
-  unsignedValue1 = Mem_Alloc(0xc,4);
-  *(uint32_t *)(parameter1 + 0x48) = unsignedValue1;
-  RenderQueue_Init(*(uint32_t *)(parameter1 + 0x44),parameter2);
-  RenderQueue_Init(*(uint32_t *)(parameter1 + 0x48),1);
+  *(uint32_t *)(arg1 + 8) = 0xffffffff;
+  local_18 = 0;
+  local_14 = 0;
+  local_10 = 0;
+  local_c = 0;
+  Scene_SetRect(arg1,&local_18);
+  *(int32_t *)(arg1 + 0x40) = arg2;
+  uVal1 = Mem_Alloc(arg2 * 0xc,4);
+  *(uint32_t *)(arg1 + 0x44) = uVal1;
+  uVal1 = Mem_Alloc(0xc,4);
+  *(uint32_t *)(arg1 + 0x48) = uVal1;
+  RenderQueue_Init(*(uint32_t *)(arg1 + 0x44),arg2);
+  RenderQueue_Init(*(uint32_t *)(arg1 + 0x48),1);
   return;
 }

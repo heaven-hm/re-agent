@@ -3,7 +3,7 @@
  *
  * Name      : Named_Combat
  * Module    : misc
- * Signature : void Named_Combat(int32_t parameter1,int32_t parameter2)
+ * Signature : void Named_Combat(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.778, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "misc.h"
 
-void Named_Combat(int32_t parameter1,int32_t parameter2)
+void Named_Combat(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  char characterValue2;
-  uint32_t unsignedValue3;
+  int32_t iVal1;
+  char cVal2;
+  uint32_t uVal3;
 
-  integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  Debug_Log(parameter1,0xffffffff,string_Female_Combat_Stand_0054176c);
-  AICombat_Update(parameter1,integerValue1 + 8);
-  if (*(int32_t *)(parameter1 + 0x3de4) == 0) {
+  iVal1 = *(int32_t *)(arg2 + 0x28);
+  Debug_Log(arg1,0xffffffff,string_Female_Combat_Stand_0054176c);
+  AICombat_Update(arg1,iVal1 + 8);
+  if (*(int32_t *)(arg1 + 0x3de4) == 0) {
 switchTable_0048ad77_caseD_7:
-    HumanAI_EndAction(parameter1,parameter2);
+    HumanAI_EndAction(arg1,arg2);
     return;
   }
-  if (*(CodePointer **)(parameter2 + 0x24) == (CodePointer *)0x0) {
-    characterValue2 = HumanAI_InPose(parameter1,0);
-    if (characterValue2 == '\0') {
-      characterValue2 = HumanAI_InPose(parameter1,3);
-      if (characterValue2 != '\0') {
-        HumanAI_SetChannel(parameter1,3,0xbf800000);
+  if (*(CodePointer **)(arg2 + 0x24) == (CodePointer *)0x0) {
+    cVal2 = HumanAI_InPose(arg1,0);
+    if (cVal2 == '\0') {
+      cVal2 = HumanAI_InPose(arg1,3);
+      if (cVal2 != '\0') {
+        HumanAI_SetChannel(arg1,3,0xbf800000);
       }
-      Debug_Log(parameter1,0xffffffff,string_Waiting_for_stand_state_00541754);
+      Debug_Log(arg1,0xffffffff,string_Waiting_for_stand_state_00541754);
       return;
     }
-    unsignedValue3 = AICombat_DecideFemale(parameter1,integerValue1 + 8);
-    switch(unsignedValue3) {
+    uVal3 = AICombat_DecideFemale(arg1,iVal1 + 8);
+    switch(uVal3) {
     case 0:
-      AIAction_SetStep(parameter1,parameter2,0,Combat_Reload);
+      AIAction_SetStep(arg1,arg2,0,Combat_Reload);
       return;
     case 1:
-      AIAction_SetStep(parameter1,parameter2,0,AICombat_StandThrowGrenade);
+      AIAction_SetStep(arg1,arg2,0,AICombat_StandThrowGrenade);
       return;
     case 2:
-      HumanAI_GetTargetPos(parameter1 + 0x3e88,parameter1);
-      AICombat_StartBurst(parameter1,*(uint8_t *)(integerValue1 + 0x28));
-      *(uint8_t *)(integerValue1 + 0x28) = 0;
-      AIAction_SetStep(parameter1,parameter2,0,AICombat_StandFire);
+      HumanAI_GetTargetPos(arg1 + 0x3e88,arg1);
+      AICombat_StartBurst(arg1,*(uint8_t *)(iVal1 + 0x28));
+      *(uint8_t *)(iVal1 + 0x28) = 0;
+      AIAction_SetStep(arg1,arg2,0,AICombat_StandFire);
       return;
     case 3:
-      AIAction_SetStep(parameter1,parameter2,0,AICombat_StandCloseCombat);
+      AIAction_SetStep(arg1,arg2,0,AICombat_StandCloseCombat);
       return;
     case 4:
-      AIAction_SetStep(parameter1,parameter2,AICombat_EnterReposition,0);
+      AIAction_SetStep(arg1,arg2,AICombat_EnterReposition,0);
       return;
     case 5:
-      AIAction_SetStep(parameter1,parameter2,AICombat_EnterFollow,0);
+      AIAction_SetStep(arg1,arg2,AICombat_EnterFollow,0);
       return;
     case 6:
-      AIAction_SetStep(parameter1,parameter2,AICombat_EnterLookForTarget,0);
+      AIAction_SetStep(arg1,arg2,AICombat_EnterLookForTarget,0);
       return;
     case 7:
       goto switchTable_0048ad77_caseD_7;
     case 0xffffffff:
-      Debug_Log(parameter1,0xffffffff,string_Waiting_for_patrol_command_00541738);
+      Debug_Log(arg1,0xffffffff,string_Waiting_for_patrol_command_00541738);
     }
   }
   else {
-    characterValue2 = (**(CodePointer **)(parameter2 + 0x24))(parameter1,parameter2);
-    if (characterValue2 != '\0') {
-      *(uint32_t *)(parameter2 + 0x24) = 0;
+    cVal2 = (**(CodePointer **)(arg2 + 0x24))(arg1,arg2);
+    if (cVal2 != '\0') {
+      *(uint32_t *)(arg2 + 0x24) = 0;
       return;
     }
   }

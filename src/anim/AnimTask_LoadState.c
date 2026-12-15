@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_LoadState
  * Module    : anim
- * Signature : void AnimTask_LoadState(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void AnimTask_LoadState(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "anim.h"
 
-void AnimTask_LoadState(int32_t parameter1,uint32_t *parameter2)
+void AnimTask_LoadState(int32_t arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t *unsignedPointer5;
-  uint32_t *stackUnsignedPointer_8;
-  uint32_t stackUnsignedValue_4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  uint32_t *uPtr5;
+  uint32_t *stackUPtr_8;
+  uint32_t stackU_4;
 
-  integerValue1 = Task_FindById(*(uint32_t *)(parameter1 + 0x2014c));
-  stackUnsignedValue_4 = parameter2[1];
-  stackUnsignedPointer_8 = (uint32_t *)*parameter2 + 0x3a;
-  unsignedPointer4 = (uint32_t *)*parameter2;
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x6c);
-  for (integerValue3 = 0x3a; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer5 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  iVal1 = Task_FindById(*(uint32_t *)(arg1 + 0x2014c));
+  stackU_4 = arg2[1];
+  stackUPtr_8 = (uint32_t *)*arg2 + 0x3a;
+  uPtr4 = (uint32_t *)*arg2;
+  uPtr5 = (uint32_t *)(arg1 + 0x6c);
+  for (iVal3 = 0x3a; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr5 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr5 = uPtr5 + 1;
   }
-  *(uint32_t *)(parameter1 + 0x20154) = parameter2[1];
-  if (integerValue1 != 0) {
-    unsignedValue2 = Vehicle_GetLoadEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)] !=
+  *(uint32_t *)(arg1 + 0x20154) = arg2[1];
+  if (iVal1 != 0) {
+    uVal2 = Vehicle_GetLoadEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)] !=
         (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])
-                (integerValue1,&stackUnsignedPointer_8);
+      (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
+                (iVal1,&stackUPtr_8);
     }
   }
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : Weapon_CycleFireMode
  * Module    : weapon
- * Signature : void Weapon_CycleFireMode(float *parameter1,uint32_t parameter2)
+ * Signature : void Weapon_CycleFireMode(float *arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,40 +15,40 @@
  */
 #include "weapon.h"
 
-void Weapon_CycleFireMode(float *parameter1,uint32_t parameter2)
+void Weapon_CycleFireMode(float *arg1,uint32_t arg2)
 {
-  float floatValue1;
-  long double floatValue2;
-  float localValue_8;
+  float fVal1;
+  long double fVal2;
+  float local_8;
 
-  if (0.0 < *parameter1) {
-    floatValue1 = *parameter1 - parameter1[2];
-    if (0.0 <= floatValue1) {
-      if (1.0 < floatValue1) {
-        floatValue1 = 1.0;
+  if (0.0 < *arg1) {
+    fVal1 = *arg1 - arg1[2];
+    if (0.0 <= fVal1) {
+      if (1.0 < fVal1) {
+        fVal1 = 1.0;
       }
     }
     else {
-      floatValue1 = 0.0;
+      fVal1 = 0.0;
     }
-    *parameter1 = floatValue1;
+    *arg1 = fVal1;
   }
-  if (0 < (int32_t)parameter1[3]) {
-    parameter1[3] = (float)((int32_t)parameter1[3] + -1);
+  if (0 < (int32_t)arg1[3]) {
+    arg1[3] = (float)((int32_t)arg1[3] + -1);
     return;
   }
-  floatValue2 = (long double)Random_Float(parameter2);
-  if (floatValue2 <= (long double)*parameter1) {
-    floatValue2 = (long double)*parameter1;
+  fVal2 = (long double)Random_Float(arg2);
+  if (fVal2 <= (long double)*arg1) {
+    fVal2 = (long double)*arg1;
   }
   else {
-    floatValue2 = (long double)Random_Float(parameter2);
+    fVal2 = (long double)Random_Float(arg2);
   }
-  *parameter1 = (float)floatValue2;
-  floatValue2 = (long double)Random_Float(parameter2);
-  localValue_8 = (float)(int64_t)ROUND((floatValue2 + (long double)1.0) * (long double)(int32_t)parameter1[4] * (long double)0.5)
+  *arg1 = (float)fVal2;
+  fVal2 = (long double)Random_Float(arg2);
+  local_8 = (float)(int64_t)ROUND((fVal2 + (long double)1.0) * (long double)(int32_t)arg1[4] * (long double)0.5)
   ;
-  parameter1[3] = localValue_8;
-  parameter1[3] = (float)((int32_t)localValue_8 + -1);
+  arg1[3] = local_8;
+  arg1[3] = (float)((int32_t)local_8 + -1);
   return;
 }

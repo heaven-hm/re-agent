@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_PlayRicochet
  * Module    : weapon
- * Signature : void GunShot_PlayRicochet(uint32_t parameter1)
+ * Signature : void GunShot_PlayRicochet(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "weapon.h"
 
-void GunShot_PlayRicochet(uint32_t parameter1)
+void GunShot_PlayRicochet(uint32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
 
   if (globalData_00540834 != -1) {
-    integerValue1 = Flow_GetFrames();
-    if (integerValue1 - globalData_00540834 < 0) {
-      integerValue1 = Flow_GetFrames();
-      integerValue2 = globalData_00540834;
+    iVal1 = Flow_GetFrames();
+    if (iVal1 - globalData_00540834 < 0) {
+      iVal1 = Flow_GetFrames();
+      iVal2 = globalData_00540834;
     }
     else {
-      integerValue2 = Flow_GetFrames();
-      integerValue1 = globalData_00540834;
+      iVal2 = Flow_GetFrames();
+      iVal1 = globalData_00540834;
     }
-    if (integerValue2 - integerValue1 <= globalData_005be3d4) {
+    if (iVal2 - iVal1 <= globalData_005be3d4) {
       return;
     }
   }
-  unsignedValue3 = Game_GetRandom(4);
-  integerValue1 = Random_Int(unsignedValue3);
-  unsignedValue3 = Level_GetDynamic((&globalPointer_string_riccochet_1_0054083c)[integerValue1]);
-  integerValue1 = Sound_Play(unsignedValue3);
-  if (integerValue1 != 0) {
-    Sound_SetPos(integerValue1,parameter1);
+  uVal3 = Game_GetRandom(4);
+  iVal1 = Random_Int(uVal3);
+  uVal3 = Level_GetDynamic((&globalPointer_string_riccochet_1_0054083c)[iVal1]);
+  iVal1 = Sound_Play(uVal3);
+  if (iVal1 != 0) {
+    Sound_SetPos(iVal1,arg1);
   }
   globalData_00540834 = Flow_GetFrames();
-  unsignedValue3 = Game_GetRandom(6);
-  integerValue1 = Random_Int(unsignedValue3);
-  globalData_005be3d4 = integerValue1 + 6;
+  uVal3 = Game_GetRandom(6);
+  iVal1 = Random_Int(uVal3);
+  globalData_005be3d4 = iVal1 + 6;
   return;
 }

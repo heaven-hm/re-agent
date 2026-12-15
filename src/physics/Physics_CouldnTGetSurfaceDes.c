@@ -3,7 +3,7 @@
  *
  * Name      : Physics_CouldnTGetSurfaceDes
  * Module    : physics
- * Signature : int32_t Physics_CouldnTGetSurfaceDes(int32_t *parameter1)
+ * Signature : int32_t Physics_CouldnTGetSurfaceDes(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "physics.h"
 
-int32_t Physics_CouldnTGetSurfaceDes(int32_t *parameter1)
+int32_t Physics_CouldnTGetSurfaceDes(int32_t *arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint8_t stackArray_48a [14];
-  int32_t localValue_47c;
-  int32_t stackIntegerValue_478;
-  uint32_t stackUnsignedValue_430;
-  uint8_t stackArray_408 [8];
-  uint8_t stackArray_400 [1020];
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint8_t stackArr_48a [14];
+  int32_t local_47c;
+  int32_t stackI_478;
+  uint32_t stackU_430;
+  uint8_t stackArr_408 [8];
+  uint8_t stackArr_400 [1020];
   int32_t *piStack_4;
 
-  integerValue3 = 0;
+  iVal3 = 0;
   do {
-    if (parameter1 == (int32_t *)0x0) {
-      return integerValue3;
+    if (arg1 == (int32_t *)0x0) {
+      return iVal3;
     }
-    localValue_47c = 0x7c;
-    integerValue1 = (**(CodePointer **)(*parameter1 + 0x58))(parameter1,&localValue_47c);
-    if (integerValue1 != 0) {
-      Game_DataSymbolLoad(stackArray_408,string_Couldn_t_get_surface_description_0054ea08);
-      unsignedValue2 = DDraw_GetErrorString(integerValue1);
-      Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_408,unsignedValue2);
+    local_47c = 0x7c;
+    iVal1 = (**(CodePointer **)(*arg1 + 0x58))(arg1,&local_47c);
+    if (iVal1 != 0) {
+      Game_DataSymbolLoad(stackArr_408,string_Couldn_t_get_surface_description_0054ea08);
+      uVal2 = DDraw_GetErrorString(iVal1);
+      Error_Show(string_s_DirectX_error_message_s_005422a4,stackArr_408,uVal2);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    integerValue3 = integerValue3 + (stackUnsignedValue_430 >> 3) * localValue_47c * stackIntegerValue_478;
-    integerValue1 = (**(CodePointer **)(*piStack_4 + 0x30))(piStack_4,stackArray_48a + -10,&piStack_4);
-    if (integerValue1 == -0x7789ff01) {
-      return integerValue3;
+    iVal3 = iVal3 + (stackU_430 >> 3) * local_47c * stackI_478;
+    iVal1 = (**(CodePointer **)(*piStack_4 + 0x30))(piStack_4,stackArr_48a + -10,&piStack_4);
+    if (iVal1 == -0x7789ff01) {
+      return iVal3;
     }
-  } while (integerValue1 == 0);
-  Game_DataSymbolLoad(stackArray_400,string_Couldn_t_get_attached_surface_0054e9e8);
-  unsignedValue2 = DDraw_GetErrorString(integerValue1);
-  Error_Show(string_s_DirectX_error_message_s_005422a4,stackArray_400,unsignedValue2);
+  } while (iVal1 == 0);
+  Game_DataSymbolLoad(stackArr_400,string_Couldn_t_get_attached_surface_0054e9e8);
+  uVal2 = DDraw_GetErrorString(iVal1);
+  Error_Show(string_s_DirectX_error_message_s_005422a4,stackArr_400,uVal2);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

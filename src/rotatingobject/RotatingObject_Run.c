@@ -3,7 +3,7 @@
  *
  * Name      : RotatingObject_Run
  * Module    : rotatingobject
- * Signature : void RotatingObject_Run(int32_t parameter1)
+ * Signature : void RotatingObject_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,162 +15,162 @@
  */
 #include "rotatingobject.h"
 
-void RotatingObject_Run(int32_t parameter1)
+void RotatingObject_Run(int32_t arg1)
 {
-  int32_t integerValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  char characterValue5;
-  int32_t integerValue6;
-  float *floatPointer7;
-  float *floatPointer8;
-  long double floatValue9;
-  char stackCharacterValue_58;
-  float stackFloatValue_50;
-  float stackFloatValue_4c;
-  float stackFloatValue_48;
-  float stackFloatValue_44;
-  float stackFloatValue_40;
-  float stackFloatValue_3c;
-  float stackFloatValue_38;
-  float stackFloatValue_34;
-  float stackFloatValue_30;
-  int32_t stackIntegerValue_2c;
+  int32_t iVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  char cVal5;
+  int32_t iVal6;
+  float *fPtr7;
+  float *fPtr8;
+  long double fVal9;
+  char stackC_58;
+  float stackF_50;
+  float stackF_4c;
+  float stackF_48;
+  float stackF_44;
+  float stackF_40;
+  float stackF_3c;
+  float stackF_38;
+  float stackF_34;
+  float stackF_30;
+  int32_t stackI_2c;
   float afStack_28 [4];
-  float stackFloatValue_18;
-  float stackFloatValue_14;
-  float stackFloatValue_10;
-  float stackFloatValue_c;
-  float stackFloatValue_8;
-  int32_t stackIntegerValue_4;
+  float stackF_18;
+  float stackF_14;
+  float stackF_10;
+  float stackF_c;
+  float stackF_8;
+  int32_t stackI_4;
 
-  characterValue5 = VarString_HasExpr(parameter1 + 0x1ac);
-  if (characterValue5 == '\0') {
+  cVal5 = VarString_HasExpr(arg1 + 0x1ac);
+  if (cVal5 == '\0') {
 label_004390c5:
-    if (*(char *)(parameter1 + 0x1a8) == '\0') goto label_004390df;
+    if (*(char *)(arg1 + 0x1a8) == '\0') goto label_004390df;
   }
   else {
-    floatValue9 = (long double)VarString_EvalReal(parameter1 + 0x1ac,parameter1);
-    stackCharacterValue_58 = (char)(int64_t)ROUND(floatValue9);
-    if (stackCharacterValue_58 != '\0') goto label_004390c5;
+    fVal9 = (long double)VarString_EvalReal(arg1 + 0x1ac,arg1);
+    stackC_58 = (char)(int64_t)ROUND(fVal9);
+    if (stackC_58 != '\0') goto label_004390c5;
   }
-  *(uint32_t *)(parameter1 + 0x13c) = 0;
-  *(uint32_t *)(parameter1 + 0x140) = 0;
-  *(uint32_t *)(parameter1 + 0x144) = 0;
+  *(uint32_t *)(arg1 + 0x13c) = 0;
+  *(uint32_t *)(arg1 + 0x140) = 0;
+  *(uint32_t *)(arg1 + 0x144) = 0;
 label_004390df:
-  if (*(float *)(parameter1 + 0x148) != *(float *)(parameter1 + 0x13c)) {
-    if (*(float *)(parameter1 + 0x13c) <= *(float *)(parameter1 + 0x148)) {
-      if ((*(float *)(parameter1 + 0x13c) < *(float *)(parameter1 + 0x148)) &&
-         (floatValue2 = *(float *)(parameter1 + 0x148) - *(float *)(parameter1 + 300) * 0.033333335,
-         *(float *)(parameter1 + 0x148) = floatValue2, floatValue2 < *(float *)(parameter1 + 0x13c))) {
-        *(uint32_t *)(parameter1 + 0x148) = *(uint32_t *)(parameter1 + 0x13c);
+  if (*(float *)(arg1 + 0x148) != *(float *)(arg1 + 0x13c)) {
+    if (*(float *)(arg1 + 0x13c) <= *(float *)(arg1 + 0x148)) {
+      if ((*(float *)(arg1 + 0x13c) < *(float *)(arg1 + 0x148)) &&
+         (fVal2 = *(float *)(arg1 + 0x148) - *(float *)(arg1 + 300) * 0.033333335,
+         *(float *)(arg1 + 0x148) = fVal2, fVal2 < *(float *)(arg1 + 0x13c))) {
+        *(uint32_t *)(arg1 + 0x148) = *(uint32_t *)(arg1 + 0x13c);
       }
     }
     else {
-      floatValue2 = *(float *)(parameter1 + 300) * 0.033333335 + *(float *)(parameter1 + 0x148);
-      *(float *)(parameter1 + 0x148) = floatValue2;
-      if (*(float *)(parameter1 + 0x13c) < floatValue2) {
-        *(uint32_t *)(parameter1 + 0x148) = *(uint32_t *)(parameter1 + 0x13c);
+      fVal2 = *(float *)(arg1 + 300) * 0.033333335 + *(float *)(arg1 + 0x148);
+      *(float *)(arg1 + 0x148) = fVal2;
+      if (*(float *)(arg1 + 0x13c) < fVal2) {
+        *(uint32_t *)(arg1 + 0x148) = *(uint32_t *)(arg1 + 0x13c);
       }
     }
   }
-  if (*(float *)(parameter1 + 0x14c) != *(float *)(parameter1 + 0x140)) {
-    if (*(float *)(parameter1 + 0x140) <= *(float *)(parameter1 + 0x14c)) {
-      if ((*(float *)(parameter1 + 0x140) < *(float *)(parameter1 + 0x14c)) &&
-         (floatValue2 = *(float *)(parameter1 + 0x14c) - *(float *)(parameter1 + 0x130) * 0.033333335,
-         *(float *)(parameter1 + 0x14c) = floatValue2, floatValue2 < *(float *)(parameter1 + 0x140))) {
-        *(uint32_t *)(parameter1 + 0x14c) = *(uint32_t *)(parameter1 + 0x140);
-      }
-    }
-    else {
-      floatValue2 = *(float *)(parameter1 + 0x130) * 0.033333335 + *(float *)(parameter1 + 0x14c);
-      *(float *)(parameter1 + 0x14c) = floatValue2;
-      if (*(float *)(parameter1 + 0x140) < floatValue2) {
-        *(uint32_t *)(parameter1 + 0x14c) = *(uint32_t *)(parameter1 + 0x140);
-      }
-    }
-  }
-  if (*(float *)(parameter1 + 0x150) != *(float *)(parameter1 + 0x144)) {
-    if (*(float *)(parameter1 + 0x144) <= *(float *)(parameter1 + 0x150)) {
-      if ((*(float *)(parameter1 + 0x144) < *(float *)(parameter1 + 0x150)) &&
-         (floatValue2 = *(float *)(parameter1 + 0x150) - *(float *)(parameter1 + 0x134) * 0.033333335,
-         *(float *)(parameter1 + 0x150) = floatValue2, floatValue2 < *(float *)(parameter1 + 0x144))) {
-        *(uint32_t *)(parameter1 + 0x150) = *(uint32_t *)(parameter1 + 0x144);
+  if (*(float *)(arg1 + 0x14c) != *(float *)(arg1 + 0x140)) {
+    if (*(float *)(arg1 + 0x140) <= *(float *)(arg1 + 0x14c)) {
+      if ((*(float *)(arg1 + 0x140) < *(float *)(arg1 + 0x14c)) &&
+         (fVal2 = *(float *)(arg1 + 0x14c) - *(float *)(arg1 + 0x130) * 0.033333335,
+         *(float *)(arg1 + 0x14c) = fVal2, fVal2 < *(float *)(arg1 + 0x140))) {
+        *(uint32_t *)(arg1 + 0x14c) = *(uint32_t *)(arg1 + 0x140);
       }
     }
     else {
-      floatValue2 = *(float *)(parameter1 + 0x134) * 0.033333335 + *(float *)(parameter1 + 0x150);
-      *(float *)(parameter1 + 0x150) = floatValue2;
-      if (*(float *)(parameter1 + 0x144) < floatValue2) {
-        *(uint32_t *)(parameter1 + 0x150) = *(uint32_t *)(parameter1 + 0x144);
+      fVal2 = *(float *)(arg1 + 0x130) * 0.033333335 + *(float *)(arg1 + 0x14c);
+      *(float *)(arg1 + 0x14c) = fVal2;
+      if (*(float *)(arg1 + 0x140) < fVal2) {
+        *(uint32_t *)(arg1 + 0x14c) = *(uint32_t *)(arg1 + 0x140);
       }
     }
   }
-  floatValue2 = *(float *)(parameter1 + 0x148) * 0.033333335 + *(float *)(parameter1 + 0x154);
-  *(float *)(parameter1 + 0x154) = floatValue2;
-  floatValue3 = *(float *)(parameter1 + 0x14c) * 0.033333335 + *(float *)(parameter1 + 0x158);
-  *(float *)(parameter1 + 0x158) = floatValue3;
-  floatValue4 = *(float *)(parameter1 + 0x150) * 0.033333335 + *(float *)(parameter1 + 0x15c);
-  *(float *)(parameter1 + 0x15c) = floatValue4;
-  while (360.0 <= floatValue2) {
-    floatValue2 = *(float *)(parameter1 + 0x154) - 360.0;
-    *(float *)(parameter1 + 0x154) = floatValue2;
+  if (*(float *)(arg1 + 0x150) != *(float *)(arg1 + 0x144)) {
+    if (*(float *)(arg1 + 0x144) <= *(float *)(arg1 + 0x150)) {
+      if ((*(float *)(arg1 + 0x144) < *(float *)(arg1 + 0x150)) &&
+         (fVal2 = *(float *)(arg1 + 0x150) - *(float *)(arg1 + 0x134) * 0.033333335,
+         *(float *)(arg1 + 0x150) = fVal2, fVal2 < *(float *)(arg1 + 0x144))) {
+        *(uint32_t *)(arg1 + 0x150) = *(uint32_t *)(arg1 + 0x144);
+      }
+    }
+    else {
+      fVal2 = *(float *)(arg1 + 0x134) * 0.033333335 + *(float *)(arg1 + 0x150);
+      *(float *)(arg1 + 0x150) = fVal2;
+      if (*(float *)(arg1 + 0x144) < fVal2) {
+        *(uint32_t *)(arg1 + 0x150) = *(uint32_t *)(arg1 + 0x144);
+      }
+    }
   }
-  while (360.0 <= floatValue3) {
-    floatValue3 = *(float *)(parameter1 + 0x158) - 360.0;
-    *(float *)(parameter1 + 0x158) = floatValue3;
+  fVal2 = *(float *)(arg1 + 0x148) * 0.033333335 + *(float *)(arg1 + 0x154);
+  *(float *)(arg1 + 0x154) = fVal2;
+  fVal3 = *(float *)(arg1 + 0x14c) * 0.033333335 + *(float *)(arg1 + 0x158);
+  *(float *)(arg1 + 0x158) = fVal3;
+  fVal4 = *(float *)(arg1 + 0x150) * 0.033333335 + *(float *)(arg1 + 0x15c);
+  *(float *)(arg1 + 0x15c) = fVal4;
+  while (360.0 <= fVal2) {
+    fVal2 = *(float *)(arg1 + 0x154) - 360.0;
+    *(float *)(arg1 + 0x154) = fVal2;
   }
-  while (360.0 <= floatValue4) {
-    floatValue4 = *(float *)(parameter1 + 0x15c) - 360.0;
-    *(float *)(parameter1 + 0x15c) = floatValue4;
+  while (360.0 <= fVal3) {
+    fVal3 = *(float *)(arg1 + 0x158) - 360.0;
+    *(float *)(arg1 + 0x158) = fVal3;
+  }
+  while (360.0 <= fVal4) {
+    fVal4 = *(float *)(arg1 + 0x15c) - 360.0;
+    *(float *)(arg1 + 0x15c) = fVal4;
   }
   Matrix_SetEuler
-            (&stackFloatValue_50,*(float *)(parameter1 + 0x154) * 0.017453292,
-             *(float *)(parameter1 + 0x158) * 0.017453292,*(float *)(parameter1 + 0x15c) * 0.017453292);
+            (&stackF_50,*(float *)(arg1 + 0x154) * 0.017453292,
+             *(float *)(arg1 + 0x158) * 0.017453292,*(float *)(arg1 + 0x15c) * 0.017453292);
   afStack_28[0] =
-       stackFloatValue_50 * *(float *)(parameter1 + 0x160) +
-       stackFloatValue_38 * *(float *)(parameter1 + 0x168) + stackFloatValue_44 * *(float *)(parameter1 + 0x164);
+       stackF_50 * *(float *)(arg1 + 0x160) +
+       stackF_38 * *(float *)(arg1 + 0x168) + stackF_44 * *(float *)(arg1 + 0x164);
   afStack_28[1] =
-       stackFloatValue_4c * *(float *)(parameter1 + 0x160) +
-       stackFloatValue_34 * *(float *)(parameter1 + 0x168) + stackFloatValue_40 * *(float *)(parameter1 + 0x164);
+       stackF_4c * *(float *)(arg1 + 0x160) +
+       stackF_34 * *(float *)(arg1 + 0x168) + stackF_40 * *(float *)(arg1 + 0x164);
   afStack_28[2] =
-       stackFloatValue_48 * *(float *)(parameter1 + 0x160) +
-       stackFloatValue_30 * *(float *)(parameter1 + 0x168) + stackFloatValue_3c * *(float *)(parameter1 + 0x164);
+       stackF_48 * *(float *)(arg1 + 0x160) +
+       stackF_30 * *(float *)(arg1 + 0x168) + stackF_3c * *(float *)(arg1 + 0x164);
   afStack_28[3] =
-       stackFloatValue_44 * *(float *)(parameter1 + 0x170) +
-       stackFloatValue_50 * *(float *)(parameter1 + 0x16c) + stackFloatValue_38 * *(float *)(parameter1 + 0x174);
-  stackFloatValue_18 = stackFloatValue_40 * *(float *)(parameter1 + 0x170) +
-              stackFloatValue_4c * *(float *)(parameter1 + 0x16c) + stackFloatValue_34 * *(float *)(parameter1 + 0x174);
-  stackFloatValue_14 = stackFloatValue_3c * *(float *)(parameter1 + 0x170) +
-              stackFloatValue_48 * *(float *)(parameter1 + 0x16c) + stackFloatValue_30 * *(float *)(parameter1 + 0x174);
-  stackIntegerValue_4 = *(int32_t *)(parameter1 + 0x184) + 1 + stackIntegerValue_2c;
-  integerValue1 = *(int32_t *)(parameter1 + 0x1a4);
-  stackFloatValue_10 = stackFloatValue_50 * *(float *)(parameter1 + 0x178) +
-              stackFloatValue_38 * *(float *)(parameter1 + 0x180) + stackFloatValue_44 * *(float *)(parameter1 + 0x17c);
-  stackFloatValue_c = stackFloatValue_4c * *(float *)(parameter1 + 0x178) +
-             stackFloatValue_34 * *(float *)(parameter1 + 0x180) + stackFloatValue_40 * *(float *)(parameter1 + 0x17c);
-  stackFloatValue_8 = stackFloatValue_48 * *(float *)(parameter1 + 0x178) +
-             stackFloatValue_30 * *(float *)(parameter1 + 0x180) + stackFloatValue_3c * *(float *)(parameter1 + 0x17c);
-  floatPointer7 = afStack_28;
-  floatPointer8 = (float *)(parameter1 + 0x70);
-  for (integerValue6 = 10; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-    *floatPointer8 = *floatPointer7;
-    floatPointer7 = floatPointer7 + 1;
-    floatPointer8 = floatPointer8 + 1;
+       stackF_44 * *(float *)(arg1 + 0x170) +
+       stackF_50 * *(float *)(arg1 + 0x16c) + stackF_38 * *(float *)(arg1 + 0x174);
+  stackF_18 = stackF_40 * *(float *)(arg1 + 0x170) +
+              stackF_4c * *(float *)(arg1 + 0x16c) + stackF_34 * *(float *)(arg1 + 0x174);
+  stackF_14 = stackF_3c * *(float *)(arg1 + 0x170) +
+              stackF_48 * *(float *)(arg1 + 0x16c) + stackF_30 * *(float *)(arg1 + 0x174);
+  stackI_4 = *(int32_t *)(arg1 + 0x184) + 1 + stackI_2c;
+  iVal1 = *(int32_t *)(arg1 + 0x1a4);
+  stackF_10 = stackF_50 * *(float *)(arg1 + 0x178) +
+              stackF_38 * *(float *)(arg1 + 0x180) + stackF_44 * *(float *)(arg1 + 0x17c);
+  stackF_c = stackF_4c * *(float *)(arg1 + 0x178) +
+             stackF_34 * *(float *)(arg1 + 0x180) + stackF_40 * *(float *)(arg1 + 0x17c);
+  stackF_8 = stackF_48 * *(float *)(arg1 + 0x178) +
+             stackF_30 * *(float *)(arg1 + 0x180) + stackF_3c * *(float *)(arg1 + 0x17c);
+  fPtr7 = afStack_28;
+  fPtr8 = (float *)(arg1 + 0x70);
+  for (iVal6 = 10; iVal6 != 0; iVal6 = iVal6 + -1) {
+    *fPtr8 = *fPtr7;
+    fPtr7 = fPtr7 + 1;
+    fPtr8 = fPtr8 + 1;
   }
-  if (integerValue1 != 0) {
-    *(float *)(integerValue1 + 4) =
-         *(float *)(parameter1 + 0x14c) / *(float *)(parameter1 + 0x124) +
-         *(float *)(parameter1 + 0x148) / *(float *)(parameter1 + 0x120) +
-         *(float *)(parameter1 + 0x150) / *(float *)(parameter1 + 0x128);
-    integerValue1 = *(int32_t *)(parameter1 + 0x1a4);
-    if (*(float *)(integerValue1 + 4) < 0.0) {
-      *(uint32_t *)(integerValue1 + 4) = 0;
+  if (iVal1 != 0) {
+    *(float *)(iVal1 + 4) =
+         *(float *)(arg1 + 0x14c) / *(float *)(arg1 + 0x124) +
+         *(float *)(arg1 + 0x148) / *(float *)(arg1 + 0x120) +
+         *(float *)(arg1 + 0x150) / *(float *)(arg1 + 0x128);
+    iVal1 = *(int32_t *)(arg1 + 0x1a4);
+    if (*(float *)(iVal1 + 4) < 0.0) {
+      *(uint32_t *)(iVal1 + 4) = 0;
       return;
     }
-    if (1.0 < *(float *)(integerValue1 + 4)) {
-      *(uint32_t *)(integerValue1 + 4) = 0x3f800000;
+    if (1.0 < *(float *)(iVal1 + 4)) {
+      *(uint32_t *)(iVal1 + 4) = 0x3f800000;
     }
   }
   return;

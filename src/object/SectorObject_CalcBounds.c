@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_CalcBounds
  * Module    : object
- * Signature : void SectorObject_CalcBounds(float parameter1,float *parameter2,float *parameter3)
+ * Signature : void SectorObject_CalcBounds(float arg1,float *arg2,float *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,195 +15,195 @@
  */
 #include "object.h"
 
-void SectorObject_CalcBounds(float parameter1,float *parameter2,float *parameter3)
+void SectorObject_CalcBounds(float arg1,float *arg2,float *arg3)
 {
-  float floatValue1;
-  int32_t *pointerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  float floatValue6;
-  float floatValue7;
-  float floatValue8;
-  float floatValue9;
-  float floatValue10;
-  float floatValue11;
-  float floatValue12;
-  uint32_t *unsignedPointer13;
-  float *floatPointer14;
-  float *floatPointer15;
-  float *floatPointer16;
-  float *floatPointer17;
-  int32_t integerValue18;
-  int32_t *localValue_58;
-  int32_t localValue_54;
-  int32_t *localValue_50;
-  int32_t localValue_4c;
-  int32_t localValue_18;
-  int32_t *localValue_14;
-  int32_t localValue_10;
-  int32_t localValue_8;
-  int32_t localValue_4;
+  float fVal1;
+  int32_t *ptrVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  float fVal6;
+  float fVal7;
+  float fVal8;
+  float fVal9;
+  float fVal10;
+  float fVal11;
+  float fVal12;
+  uint32_t *uPtr13;
+  float *fPtr14;
+  float *fPtr15;
+  float *fPtr16;
+  float *fPtr17;
+  int32_t iVal18;
+  int32_t *local_58;
+  int32_t local_54;
+  int32_t *local_50;
+  int32_t local_4c;
+  int32_t local_18;
+  int32_t *local_14;
+  int32_t local_10;
+  int32_t local_8;
+  int32_t local_4;
 
-  if (((*(int32_t *)((int32_t)parameter1 + 0x148) == 0) ||
-      (pointerValue2 = *(int32_t **)(*(int32_t *)((int32_t)parameter1 + 0x148) + 8), *pointerValue2 == 0)) ||
-     (pointerValue2 == (int32_t *)0x0)) {
-    if (*(int32_t **)((int32_t)parameter1 + 0x6c) != (int32_t *)0x0) {
-      integerValue3 = *(int32_t *)(*(int32_t *)(**(int32_t **)((int32_t)parameter1 + 0x6c) + 0xc) + 0xc);
-      *parameter2 = *(float *)(integerValue3 + 0x50);
-      parameter2[1] = *(float *)(integerValue3 + 0x54);
-      parameter2[2] = *(float *)(integerValue3 + 0x58);
-      *parameter3 = *(float *)(integerValue3 + 0x5c);
+  if (((*(int32_t *)((int32_t)arg1 + 0x148) == 0) ||
+      (ptrVal2 = *(int32_t **)(*(int32_t *)((int32_t)arg1 + 0x148) + 8), *ptrVal2 == 0)) ||
+     (ptrVal2 == (int32_t *)0x0)) {
+    if (*(int32_t **)((int32_t)arg1 + 0x6c) != (int32_t *)0x0) {
+      iVal3 = *(int32_t *)(*(int32_t *)(**(int32_t **)((int32_t)arg1 + 0x6c) + 0xc) + 0xc);
+      *arg2 = *(float *)(iVal3 + 0x50);
+      arg2[1] = *(float *)(iVal3 + 0x54);
+      arg2[2] = *(float *)(iVal3 + 0x58);
+      *arg3 = *(float *)(iVal3 + 0x5c);
       return;
     }
   }
   else {
-    Pool_Init(&localValue_18,0x10,1000,0);
-    if ((*(int32_t *)((int32_t)parameter1 + 0x148) != 0) &&
-       (pointerValue2 = *(int32_t **)(*(int32_t *)((int32_t)parameter1 + 0x148) + 8), *pointerValue2 != 0)) {
-      while (pointerValue2 != (int32_t *)0x0) {
-        integerValue3 = *(int32_t *)(*(int32_t *)(*(int32_t *)pointerValue2[0x1b] + 0xc) + 0xc);
-        unsignedPointer13 = (uint32_t *)(localValue_14[localValue_10] * localValue_8 + localValue_18);
-        *(int32_t *)(localValue_4 + (int32_t)unsignedPointer13) = localValue_10;
-        localValue_10 = localValue_10 + 1;
-        *unsignedPointer13 = *(uint32_t *)(integerValue3 + 0x50);
-        unsignedPointer13[1] = *(uint32_t *)(integerValue3 + 0x54);
-        unsignedPointer13[2] = *(uint32_t *)(integerValue3 + 0x58);
-        unsignedPointer13[3] = *(uint32_t *)(integerValue3 + 0x5c);
-        if (pointerValue2[0x3a] != 0) {
-          SectorObject_AddChildSpheres(&localValue_18,pointerValue2[0x3a]);
+    Pool_Init(&local_18,0x10,1000,0);
+    if ((*(int32_t *)((int32_t)arg1 + 0x148) != 0) &&
+       (ptrVal2 = *(int32_t **)(*(int32_t *)((int32_t)arg1 + 0x148) + 8), *ptrVal2 != 0)) {
+      while (ptrVal2 != (int32_t *)0x0) {
+        iVal3 = *(int32_t *)(*(int32_t *)(*(int32_t *)ptrVal2[0x1b] + 0xc) + 0xc);
+        uPtr13 = (uint32_t *)(local_14[local_10] * local_8 + local_18);
+        *(int32_t *)(local_4 + (int32_t)uPtr13) = local_10;
+        local_10 = local_10 + 1;
+        *uPtr13 = *(uint32_t *)(iVal3 + 0x50);
+        uPtr13[1] = *(uint32_t *)(iVal3 + 0x54);
+        uPtr13[2] = *(uint32_t *)(iVal3 + 0x58);
+        uPtr13[3] = *(uint32_t *)(iVal3 + 0x5c);
+        if (ptrVal2[0x3a] != 0) {
+          SectorObject_AddChildSpheres(&local_18,ptrVal2[0x3a]);
         }
-        pointerValue2 = (int32_t *)*pointerValue2;
-        if ((pointerValue2 == (int32_t *)0x0) || (*pointerValue2 == 0)) break;
+        ptrVal2 = (int32_t *)*ptrVal2;
+        if ((ptrVal2 == (int32_t *)0x0) || (*ptrVal2 == 0)) break;
       }
     }
-    if (1 < localValue_10) {
-      floatPointer14 = parameter2;
-      floatPointer17 = parameter2;
+    if (1 < local_10) {
+      fPtr14 = arg2;
+      fPtr17 = arg2;
       do {
-        parameter1 = 3.4028235e+38;
-        localValue_54 = 0;
-        if (localValue_10 < 1) {
+        arg1 = 3.4028235e+38;
+        local_54 = 0;
+        if (local_10 < 1) {
 label_004df752:
-          if (floatPointer14[3] <= parameter1 + floatPointer17[3]) {
-            if (floatPointer17[3] <= parameter1 + floatPointer14[3]) {
-              floatValue1 = *floatPointer17 - *floatPointer14;
-              floatValue6 = floatPointer17[1] - floatPointer14[1];
-              floatValue7 = floatPointer17[2] - floatPointer14[2];
-              floatValue8 = SQRT(floatValue7 * floatValue7 + floatValue6 * floatValue6 + floatValue1 * floatValue1);
-              floatValue9 = floatPointer14[3] / floatValue8;
-              floatValue11 = -(floatValue1 * floatValue9) + *floatPointer14;
-              floatValue12 = -(floatValue6 * floatValue9) + floatPointer14[1];
-              floatValue10 = -(floatValue9 * floatValue7) + floatPointer14[2];
-              floatValue8 = floatPointer17[3] / floatValue8;
-              floatValue9 = floatValue1 * floatValue8 + *floatPointer17;
-              floatValue6 = floatValue6 * floatValue8 + floatPointer17[1];
-              floatValue1 = floatValue8 * floatValue7 + floatPointer17[2];
-              floatValue11 = (floatValue9 - floatValue11) * 0.5 + floatValue11;
-              *floatPointer14 = floatValue11;
-              floatValue12 = (floatValue6 - floatValue12) * 0.5 + floatValue12;
-              floatPointer14[1] = floatValue12;
-              floatValue10 = (floatValue1 - floatValue10) * 0.5 + floatValue10;
-              floatValue1 = floatValue1 - floatValue10;
-              floatPointer14[2] = floatValue10;
-              floatValue6 = floatValue6 - floatValue12;
-              floatValue9 = floatValue9 - floatValue11;
-              floatPointer14[3] = SQRT(floatValue1 * floatValue1 + floatValue6 * floatValue6 + floatValue9 * floatValue9);
-              integerValue3 = *(int32_t *)(localValue_4 + (int32_t)floatPointer17);
-              if (integerValue3 != localValue_10 + -1) {
-                integerValue18 = localValue_14[localValue_10 + -1] * localValue_8 + localValue_18;
-                integerValue4 = localValue_14[integerValue3];
-                integerValue5 = *(int32_t *)(integerValue18 + localValue_4);
-                localValue_14[integerValue3] = localValue_14[integerValue5];
-                localValue_14[integerValue5] = integerValue4;
-                *(int32_t *)(integerValue18 + localValue_4) = integerValue3;
+          if (fPtr14[3] <= arg1 + fPtr17[3]) {
+            if (fPtr17[3] <= arg1 + fPtr14[3]) {
+              fVal1 = *fPtr17 - *fPtr14;
+              fVal6 = fPtr17[1] - fPtr14[1];
+              fVal7 = fPtr17[2] - fPtr14[2];
+              fVal8 = SQRT(fVal7 * fVal7 + fVal6 * fVal6 + fVal1 * fVal1);
+              fVal9 = fPtr14[3] / fVal8;
+              fVal11 = -(fVal1 * fVal9) + *fPtr14;
+              fVal12 = -(fVal6 * fVal9) + fPtr14[1];
+              fVal10 = -(fVal9 * fVal7) + fPtr14[2];
+              fVal8 = fPtr17[3] / fVal8;
+              fVal9 = fVal1 * fVal8 + *fPtr17;
+              fVal6 = fVal6 * fVal8 + fPtr17[1];
+              fVal1 = fVal8 * fVal7 + fPtr17[2];
+              fVal11 = (fVal9 - fVal11) * 0.5 + fVal11;
+              *fPtr14 = fVal11;
+              fVal12 = (fVal6 - fVal12) * 0.5 + fVal12;
+              fPtr14[1] = fVal12;
+              fVal10 = (fVal1 - fVal10) * 0.5 + fVal10;
+              fVal1 = fVal1 - fVal10;
+              fPtr14[2] = fVal10;
+              fVal6 = fVal6 - fVal12;
+              fVal9 = fVal9 - fVal11;
+              fPtr14[3] = SQRT(fVal1 * fVal1 + fVal6 * fVal6 + fVal9 * fVal9);
+              iVal3 = *(int32_t *)(local_4 + (int32_t)fPtr17);
+              if (iVal3 != local_10 + -1) {
+                iVal18 = local_14[local_10 + -1] * local_8 + local_18;
+                iVal4 = local_14[iVal3];
+                iVal5 = *(int32_t *)(iVal18 + local_4);
+                local_14[iVal3] = local_14[iVal5];
+                local_14[iVal5] = iVal4;
+                *(int32_t *)(iVal18 + local_4) = iVal3;
               }
             }
             else {
-              integerValue3 = *(int32_t *)((int32_t)floatPointer14 + localValue_4);
-              if (integerValue3 != localValue_10 + -1) {
-                integerValue18 = localValue_14[localValue_10 + -1] * localValue_8 + localValue_18;
-                integerValue4 = localValue_14[integerValue3];
-                integerValue5 = *(int32_t *)(integerValue18 + localValue_4);
-                localValue_14[integerValue3] = localValue_14[integerValue5];
-                localValue_14[integerValue5] = integerValue4;
-                *(int32_t *)(integerValue18 + localValue_4) = integerValue3;
+              iVal3 = *(int32_t *)((int32_t)fPtr14 + local_4);
+              if (iVal3 != local_10 + -1) {
+                iVal18 = local_14[local_10 + -1] * local_8 + local_18;
+                iVal4 = local_14[iVal3];
+                iVal5 = *(int32_t *)(iVal18 + local_4);
+                local_14[iVal3] = local_14[iVal5];
+                local_14[iVal5] = iVal4;
+                *(int32_t *)(iVal18 + local_4) = iVal3;
               }
             }
           }
           else {
-            integerValue3 = *(int32_t *)(localValue_4 + (int32_t)floatPointer17);
-            if (integerValue3 != localValue_10 + -1) {
-              integerValue4 = localValue_14[integerValue3];
-              integerValue18 = localValue_14[localValue_10 + -1] * localValue_8 + localValue_18;
-              integerValue5 = *(int32_t *)(integerValue18 + localValue_4);
-              localValue_14[integerValue3] = localValue_14[integerValue5];
-              localValue_14[integerValue5] = integerValue4;
-              *(int32_t *)(integerValue18 + localValue_4) = integerValue3;
+            iVal3 = *(int32_t *)(local_4 + (int32_t)fPtr17);
+            if (iVal3 != local_10 + -1) {
+              iVal4 = local_14[iVal3];
+              iVal18 = local_14[local_10 + -1] * local_8 + local_18;
+              iVal5 = *(int32_t *)(iVal18 + local_4);
+              local_14[iVal3] = local_14[iVal5];
+              local_14[iVal5] = iVal4;
+              *(int32_t *)(iVal18 + local_4) = iVal3;
             }
           }
         }
         else {
-          localValue_50 = localValue_14;
+          local_50 = local_14;
           do {
-            localValue_4c = 0;
-            localValue_58 = localValue_14;
+            local_4c = 0;
+            local_58 = local_14;
             do {
-              if (localValue_54 != localValue_4c) {
-                floatPointer15 = (float *)(*localValue_50 * localValue_8 + localValue_18);
-                floatPointer16 = (float *)(*localValue_58 * localValue_8 + localValue_18);
-                floatValue1 = SQRT((floatPointer16[2] - floatPointer15[2]) * (floatPointer16[2] - floatPointer15[2]) +
-                             (floatPointer16[1] - floatPointer15[1]) * (floatPointer16[1] - floatPointer15[1]) +
-                             (*floatPointer16 - *floatPointer15) * (*floatPointer16 - *floatPointer15));
-                if (floatValue1 < parameter1) {
-                  floatPointer14 = floatPointer15;
-                  floatPointer17 = floatPointer16;
-                  parameter1 = floatValue1;
+              if (local_54 != local_4c) {
+                fPtr15 = (float *)(*local_50 * local_8 + local_18);
+                fPtr16 = (float *)(*local_58 * local_8 + local_18);
+                fVal1 = SQRT((fPtr16[2] - fPtr15[2]) * (fPtr16[2] - fPtr15[2]) +
+                             (fPtr16[1] - fPtr15[1]) * (fPtr16[1] - fPtr15[1]) +
+                             (*fPtr16 - *fPtr15) * (*fPtr16 - *fPtr15));
+                if (fVal1 < arg1) {
+                  fPtr14 = fPtr15;
+                  fPtr17 = fPtr16;
+                  arg1 = fVal1;
                 }
               }
-              localValue_4c = localValue_4c + 1;
-              localValue_58 = localValue_58 + 1;
-            } while (localValue_4c < localValue_10);
-            localValue_54 = localValue_54 + 1;
-            localValue_50 = localValue_50 + 1;
-          } while (localValue_54 < localValue_10);
-          if (parameter1 != 0.0) goto label_004df752;
-          if (floatPointer14[3] <= floatPointer17[3]) {
-            floatValue1 = floatPointer17[3];
+              local_4c = local_4c + 1;
+              local_58 = local_58 + 1;
+            } while (local_4c < local_10);
+            local_54 = local_54 + 1;
+            local_50 = local_50 + 1;
+          } while (local_54 < local_10);
+          if (arg1 != 0.0) goto label_004df752;
+          if (fPtr14[3] <= fPtr17[3]) {
+            fVal1 = fPtr17[3];
           }
           else {
-            floatValue1 = floatPointer14[3];
+            fVal1 = fPtr14[3];
           }
-          floatPointer14[3] = floatValue1;
-          integerValue3 = *(int32_t *)(localValue_4 + (int32_t)floatPointer17);
-          if (integerValue3 != localValue_10 + -1) {
-            integerValue18 = localValue_14[localValue_10 + -1] * localValue_8 + localValue_18;
-            integerValue4 = localValue_14[integerValue3];
-            integerValue5 = *(int32_t *)(integerValue18 + localValue_4);
-            localValue_14[integerValue3] = localValue_14[integerValue5];
-            localValue_14[integerValue5] = integerValue4;
-            *(int32_t *)(integerValue18 + localValue_4) = integerValue3;
+          fPtr14[3] = fVal1;
+          iVal3 = *(int32_t *)(local_4 + (int32_t)fPtr17);
+          if (iVal3 != local_10 + -1) {
+            iVal18 = local_14[local_10 + -1] * local_8 + local_18;
+            iVal4 = local_14[iVal3];
+            iVal5 = *(int32_t *)(iVal18 + local_4);
+            local_14[iVal3] = local_14[iVal5];
+            local_14[iVal5] = iVal4;
+            *(int32_t *)(iVal18 + local_4) = iVal3;
           }
         }
-        localValue_10 = localValue_10 + -1;
-      } while (1 < localValue_10);
+        local_10 = local_10 + -1;
+      } while (1 < local_10);
     }
-    floatPointer14 = (float *)(*localValue_14 * localValue_8 + localValue_18);
-    localValue_10 = localValue_10 + -1;
-    *parameter2 = *floatPointer14;
-    parameter2[1] = floatPointer14[1];
-    parameter2[2] = floatPointer14[2];
-    *parameter3 = floatPointer14[3];
-    integerValue3 = *(int32_t *)((int32_t)floatPointer14 + localValue_4);
-    if (integerValue3 != localValue_10) {
-      localValue_18 = localValue_14[localValue_10] * localValue_8 + localValue_18;
-      integerValue4 = localValue_14[integerValue3];
-      integerValue5 = *(int32_t *)(localValue_18 + localValue_4);
-      localValue_14[integerValue3] = localValue_14[integerValue5];
-      localValue_14[integerValue5] = integerValue4;
-      *(int32_t *)(localValue_18 + localValue_4) = integerValue3;
+    fPtr14 = (float *)(*local_14 * local_8 + local_18);
+    local_10 = local_10 + -1;
+    *arg2 = *fPtr14;
+    arg2[1] = fPtr14[1];
+    arg2[2] = fPtr14[2];
+    *arg3 = fPtr14[3];
+    iVal3 = *(int32_t *)((int32_t)fPtr14 + local_4);
+    if (iVal3 != local_10) {
+      local_18 = local_14[local_10] * local_8 + local_18;
+      iVal4 = local_14[iVal3];
+      iVal5 = *(int32_t *)(local_18 + local_4);
+      local_14[iVal3] = local_14[iVal5];
+      local_14[iVal5] = iVal4;
+      *(int32_t *)(local_18 + local_4) = iVal3;
     }
-    Pool_Free(&localValue_18);
+    Pool_Free(&local_18);
   }
   return;
 }

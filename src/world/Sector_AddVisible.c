@@ -3,7 +3,7 @@
  *
  * Name      : Sector_AddVisible
  * Module    : world
- * Signature : void Sector_AddVisible(float parameter1,float *parameter2,float *parameter3,float parameter4)
+ * Signature : void Sector_AddVisible(float arg1,float *arg2,float *arg3,float arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,62 +15,62 @@
  */
 #include "world.h"
 
-void Sector_AddVisible(float parameter1,float *parameter2,float *parameter3,float parameter4)
+void Sector_AddVisible(float arg1,float *arg2,float *arg3,float arg4)
 {
-  float floatValue1;
-  int32_t *pointerValue2;
-  float *floatPointer3;
-  int32_t integerValue4;
+  float fVal1;
+  int32_t *ptrVal2;
+  float *fPtr3;
+  int32_t iVal4;
 
-  integerValue4 = 0;
+  iVal4 = 0;
   if (0 < globalData_00a5e340) {
-    pointerValue2 = globalData_00a5e33c;
+    ptrVal2 = globalData_00a5e33c;
     do {
-      floatPointer3 = (float *)(*pointerValue2 * globalData_00a5e348 + globalData_00a5e338);
-      if (floatPointer3[6] == parameter1) {
-        if (*parameter2 <= *floatPointer3) {
-          floatValue1 = *parameter2;
+      fPtr3 = (float *)(*ptrVal2 * globalData_00a5e348 + globalData_00a5e338);
+      if (fPtr3[6] == arg1) {
+        if (*arg2 <= *fPtr3) {
+          fVal1 = *arg2;
         }
         else {
-          floatValue1 = *floatPointer3;
+          fVal1 = *fPtr3;
         }
-        *floatPointer3 = floatValue1;
-        if (parameter2[1] <= floatPointer3[1]) {
-          floatValue1 = parameter2[1];
-        }
-        else {
-          floatValue1 = floatPointer3[1];
-        }
-        floatPointer3[1] = floatValue1;
-        if (floatPointer3[2] <= *parameter3) {
-          floatValue1 = *parameter3;
+        *fPtr3 = fVal1;
+        if (arg2[1] <= fPtr3[1]) {
+          fVal1 = arg2[1];
         }
         else {
-          floatValue1 = floatPointer3[2];
+          fVal1 = fPtr3[1];
         }
-        floatPointer3[2] = floatValue1;
-        if (parameter3[1] < floatPointer3[3]) {
-          floatPointer3[3] = floatPointer3[3];
+        fPtr3[1] = fVal1;
+        if (fPtr3[2] <= *arg3) {
+          fVal1 = *arg3;
+        }
+        else {
+          fVal1 = fPtr3[2];
+        }
+        fPtr3[2] = fVal1;
+        if (arg3[1] < fPtr3[3]) {
+          fPtr3[3] = fPtr3[3];
           return;
         }
-        floatPointer3[3] = parameter3[1];
+        fPtr3[3] = arg3[1];
         return;
       }
-      integerValue4 = integerValue4 + 1;
-      pointerValue2 = pointerValue2 + 1;
-    } while (integerValue4 < globalData_00a5e340);
+      iVal4 = iVal4 + 1;
+      ptrVal2 = ptrVal2 + 1;
+    } while (iVal4 < globalData_00a5e340);
   }
-  floatPointer3 = (float *)(globalData_00a5e33c[globalData_00a5e340] * globalData_00a5e348 + globalData_00a5e338);
-  *(int32_t *)(globalData_00a5e34c + (int32_t)floatPointer3) = globalData_00a5e340;
+  fPtr3 = (float *)(globalData_00a5e33c[globalData_00a5e340] * globalData_00a5e348 + globalData_00a5e338);
+  *(int32_t *)(globalData_00a5e34c + (int32_t)fPtr3) = globalData_00a5e340;
   globalData_00a5e340 = globalData_00a5e340 + 1;
-  floatPointer3[6] = parameter1;
-  floatPointer3[5] = parameter4;
-  *floatPointer3 = *parameter2;
-  floatPointer3[1] = parameter2[1];
-  floatPointer3[2] = *parameter3;
-  floatPointer3[3] = parameter3[1];
-  floatPointer3[4] = (float)(globalData_00a5e358 + 1);
-  floatPointer3[7] = 0.0;
-  Sector_FloodPortals(parameter1,parameter2,parameter3,parameter4);
+  fPtr3[6] = arg1;
+  fPtr3[5] = arg4;
+  *fPtr3 = *arg2;
+  fPtr3[1] = arg2[1];
+  fPtr3[2] = *arg3;
+  fPtr3[3] = arg3[1];
+  fPtr3[4] = (float)(globalData_00a5e358 + 1);
+  fPtr3[7] = 0.0;
+  Sector_FloodPortals(arg1,arg2,arg3,arg4);
   return;
 }

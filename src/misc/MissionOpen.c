@@ -3,7 +3,7 @@
  *
  * Name      : MissionOpen
  * Module    : misc
- * Signature : void MissionOpen(uint32_t *parameter1)
+ * Signature : void MissionOpen(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,62 +15,62 @@
  */
 #include "misc.h"
 
-void MissionOpen(uint32_t *parameter1)
+void MissionOpen(uint32_t *arg1)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  char *codePointer5;
-  char *codePointer6;
+  char cVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  char *cPtr5;
+  char *cPtr6;
   char acStack_104 [260];
 
-  if (*(char *)(parameter1 + 2) == '\0') {
-    unsignedValue3 = 0xffffffff;
-    codePointer6 = (char *)*parameter1;
+  if (*(char *)(arg1 + 2) == '\0') {
+    uVal3 = 0xffffffff;
+    cPtr6 = (char *)*arg1;
     do {
-      codePointer5 = codePointer6;
-      if (unsignedValue3 == 0) break;
-      unsignedValue3 = unsignedValue3 - 1;
-      codePointer5 = codePointer6 + 1;
-      characterValue1 = *codePointer6;
-      codePointer6 = codePointer5;
-    } while (characterValue1 != '\0');
-    unsignedValue3 = ~unsignedValue3;
-    codePointer6 = codePointer5 + -unsignedValue3;
-    codePointer5 = acStack_104;
-    for (unsignedValue4 = unsignedValue3 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-      *(uint32_t *)codePointer5 = *(uint32_t *)codePointer6;
-      codePointer6 = codePointer6 + 4;
-      codePointer5 = codePointer5 + 4;
+      cPtr5 = cPtr6;
+      if (uVal3 == 0) break;
+      uVal3 = uVal3 - 1;
+      cPtr5 = cPtr6 + 1;
+      cVal1 = *cPtr6;
+      cPtr6 = cPtr5;
+    } while (cVal1 != '\0');
+    uVal3 = ~uVal3;
+    cPtr6 = cPtr5 + -uVal3;
+    cPtr5 = acStack_104;
+    for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+      *(uint32_t *)cPtr5 = *(uint32_t *)cPtr6;
+      cPtr6 = cPtr6 + 4;
+      cPtr5 = cPtr5 + 4;
     }
-    for (unsignedValue3 = unsignedValue3 & 3; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-      *codePointer5 = *codePointer6;
-      codePointer6 = codePointer6 + 1;
-      codePointer5 = codePointer5 + 1;
+    for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
+      *cPtr5 = *cPtr6;
+      cPtr6 = cPtr6 + 1;
+      cPtr5 = cPtr5 + 1;
     }
     crt_strlwr(acStack_104);
-    integerValue2 = AppContext_GetQvmOnly();
-    codePointer6 = string_mission_qvm_00540a18;
-    if (integerValue2 == 0) {
-      codePointer6 = string_mission_qsc_00540a0c;
+    iVal2 = AppContext_GetQvmOnly();
+    cPtr6 = string_mission_qvm_00540a18;
+    if (iVal2 == 0) {
+      cPtr6 = string_mission_qsc_00540a0c;
     }
-    integerValue2 = Wildcard_Find(0,0,0,codePointer6,acStack_104,1);
-    if (integerValue2 != 0) {
-      integerValue2 = Script_Load(*parameter1);
-      if (integerValue2 != 0) {
-        Script_Run(integerValue2);
-        Script_Free(integerValue2);
+    iVal2 = Wildcard_Find(0,0,0,cPtr6,acStack_104,1);
+    if (iVal2 != 0) {
+      iVal2 = Script_Load(*arg1);
+      if (iVal2 != 0) {
+        Script_Run(iVal2);
+        Script_Free(iVal2);
         return;
       }
-      Error_Show(string_Mission_Open_Couldn_t_load_sc_005409e0,codePointer6);
+      Error_Show(string_Mission_Open_Couldn_t_load_sc_005409e0,cPtr6);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
   }
   else {
-    File_ScanDir(*parameter1,MissionOpen,0);
+    File_ScanDir(*arg1,MissionOpen,0);
   }
   return;
 }

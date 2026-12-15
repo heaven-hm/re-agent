@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_LoadMeshes
  * Module    : modelfile
- * Signature : void ModelFile_LoadMeshes(int32_t parameter1)
+ * Signature : void ModelFile_LoadMeshes(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "modelfile.h"
 
-void ModelFile_LoadMeshes(int32_t parameter1)
+void ModelFile_LoadMeshes(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  int32_t *pointerValue6;
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  int32_t *ptrVal6;
 
-  pointerValue2 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(parameter1 + 8),0x4d4f4453,0);
-  integerValue5 = *pointerValue2;
-  pointerValue2 = pointerValue2 + 1;
-  if (0 < integerValue5) {
+  ptrVal2 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(arg1 + 8),0x4d4f4453,0);
+  iVal5 = *ptrVal2;
+  ptrVal2 = ptrVal2 + 1;
+  if (0 < iVal5) {
     do {
-      unsignedValue3 = Mesh_Load(pointerValue2);
-      List_AddTail(parameter1 + 0x10,unsignedValue3);
-      unsignedValue4 = 0xffffffff;
-      pointerValue6 = pointerValue2;
+      uVal3 = Mesh_Load(ptrVal2);
+      List_AddTail(arg1 + 0x10,uVal3);
+      uVal4 = 0xffffffff;
+      ptrVal6 = ptrVal2;
       do {
-        if (unsignedValue4 == 0) break;
-        unsignedValue4 = unsignedValue4 - 1;
-        integerValue1 = *pointerValue6;
-        pointerValue6 = (int32_t *)((int32_t)pointerValue6 + 1);
-      } while ((char)integerValue1 != '\0');
-      integerValue5 = integerValue5 + -1;
-      pointerValue2 = (int32_t *)((int32_t)pointerValue2 + ~unsignedValue4);
-    } while (integerValue5 != 0);
+        if (uVal4 == 0) break;
+        uVal4 = uVal4 - 1;
+        iVal1 = *ptrVal6;
+        ptrVal6 = (int32_t *)((int32_t)ptrVal6 + 1);
+      } while ((char)iVal1 != '\0');
+      iVal5 = iVal5 + -1;
+      ptrVal2 = (int32_t *)((int32_t)ptrVal2 + ~uVal4);
+    } while (iVal5 != 0);
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SoundParams_Init
  * Module    : sound
- * Signature : void SoundParams_Init(int32_t parameter1)
+ * Signature : void SoundParams_Init(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "sound.h"
 
-void SoundParams_Init(int32_t parameter1)
+void SoundParams_Init(int32_t arg1)
 {
-  SoundParams_InitBasic(parameter1);
-  *(uint32_t *)(parameter1 + 0x20) = 0;
-  *(uint32_t *)(parameter1 + 0x28) = 0;
-  *(uint32_t *)(parameter1 + 0x30) = 0;
-  *(uint32_t *)(parameter1 + 0x38) = 0;
-  *(uint32_t *)(parameter1 + 0x40) = 0;
-  *(uint32_t *)(parameter1 + 0x48) = 0;
-  *(uint32_t *)(parameter1 + 0x24) = 0;
-  *(uint32_t *)(parameter1 + 0x2c) = 0;
-  *(uint32_t *)(parameter1 + 0x34) = 0;
-  *(uint32_t *)(parameter1 + 0x3c) = 0;
-  *(uint32_t *)(parameter1 + 0x44) = 0;
-  *(uint32_t *)(parameter1 + 0x4c) = 0;
-  *(uint32_t *)(parameter1 + 0x50) = 0;
+  SoundParams_InitBasic(arg1);
+  *(uint32_t *)(arg1 + 0x20) = 0;
+  *(uint32_t *)(arg1 + 0x28) = 0;
+  *(uint32_t *)(arg1 + 0x30) = 0;
+  *(uint32_t *)(arg1 + 0x38) = 0;
+  *(uint32_t *)(arg1 + 0x40) = 0;
+  *(uint32_t *)(arg1 + 0x48) = 0;
+  *(uint32_t *)(arg1 + 0x24) = 0;
+  *(uint32_t *)(arg1 + 0x2c) = 0;
+  *(uint32_t *)(arg1 + 0x34) = 0;
+  *(uint32_t *)(arg1 + 0x3c) = 0;
+  *(uint32_t *)(arg1 + 0x44) = 0;
+  *(uint32_t *)(arg1 + 0x4c) = 0;
+  *(uint32_t *)(arg1 + 0x50) = 0;
   return;
 }

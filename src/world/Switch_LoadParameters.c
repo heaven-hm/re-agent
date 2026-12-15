@@ -3,7 +3,7 @@
  *
  * Name      : Switch_LoadParameters
  * Module    : world
- * Signature : void Switch_LoadParameters(int32_t parameter1)
+ * Signature : void Switch_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,86 +15,86 @@
  */
 #include "world.h"
 
-void Switch_LoadParameters(int32_t parameter1)
+void Switch_LoadParameters(int32_t arg1)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  uint8_t *unsignedPointer3;
-  int32_t integerValue4;
-  long double floatValue5;
-  uint32_t stackUnsignedValue_18;
-  uint32_t stackUnsignedValue_14;
-  uint32_t stackUnsignedValue_10;
-  uint32_t stackUnsignedValue_c;
-  uint32_t stackUnsignedValue_8;
-  uint32_t stackUnsignedValue_4;
+  float fVal1;
+  uint32_t uVal2;
+  uint8_t *uPtr3;
+  int32_t iVal4;
+  long double fVal5;
+  uint32_t stackU_18;
+  uint32_t stackU_14;
+  uint32_t stackU_10;
+  uint32_t stackU_c;
+  uint32_t stackU_8;
+  uint32_t stackU_4;
 
-  stackUnsignedValue_18 = 0;
-  stackUnsignedValue_14 = 0;
-  stackUnsignedValue_10 = 0;
-  stackUnsignedValue_c = 0;
-  stackUnsignedValue_8 = 0;
-  stackUnsignedValue_4 = 0;
-  unsignedValue2 = Game_GetTaskList0(parameter1);
-  QTaskList_Add(unsignedValue2);
-  RigidDynCubeObj_Init(globalData_00a44344,parameter1,0);
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  stackU_18 = 0;
+  stackU_14 = 0;
+  stackU_10 = 0;
+  stackU_c = 0;
+  stackU_8 = 0;
+  stackU_4 = 0;
+  uVal2 = Game_GetTaskList0(arg1);
+  QTaskList_Add(uVal2);
+  RigidDynCubeObj_Init(globalData_00a44344,arg1,0);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue5 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),1);
-  DynCube_Add(globalData_00a44344,parameter1,&stackUnsignedValue_18,(float)(floatValue5 * (long double)floatValue1));
-  unsignedValue2 = DynCubeObj_GetPosition(parameter1);
-  Sector_AddObject(*(uint32_t *)(parameter1 + 0x68),parameter1,unsignedValue2);
-  *(uint32_t *)(parameter1 + 0x70) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x80) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x90) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x108) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x118) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x128) = 0x3f800000;
-  *(uint32_t *)(parameter1 + 0x74) = 0;
-  *(uint32_t *)(parameter1 + 0x78) = 0;
-  *(uint32_t *)(parameter1 + 0x7c) = 0;
-  *(uint32_t *)(parameter1 + 0x84) = 0;
-  *(uint32_t *)(parameter1 + 0x88) = 0;
-  *(uint32_t *)(parameter1 + 0x8c) = 0;
-  *(uint32_t *)(parameter1 + 0x94) = 0;
-  *(uint32_t *)(parameter1 + 0x10c) = 0;
-  *(uint32_t *)(parameter1 + 0x110) = 0;
-  *(uint32_t *)(parameter1 + 0x114) = 0;
-  *(uint32_t *)(parameter1 + 0x11c) = 0;
-  *(uint32_t *)(parameter1 + 0x120) = 0;
-  *(uint32_t *)(parameter1 + 0x124) = 0;
-  *(uint32_t *)(parameter1 + 300) = 0;
-  unsignedPointer3 = (uint8_t *)(parameter1 + 0x170);
-  integerValue4 = 5;
+  fVal5 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),1);
+  DynCube_Add(globalData_00a44344,arg1,&stackU_18,(float)(fVal5 * (long double)fVal1));
+  uVal2 = DynCubeObj_GetPosition(arg1);
+  Sector_AddObject(*(uint32_t *)(arg1 + 0x68),arg1,uVal2);
+  *(uint32_t *)(arg1 + 0x70) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x80) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x90) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x108) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x118) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x128) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x74) = 0;
+  *(uint32_t *)(arg1 + 0x78) = 0;
+  *(uint32_t *)(arg1 + 0x7c) = 0;
+  *(uint32_t *)(arg1 + 0x84) = 0;
+  *(uint32_t *)(arg1 + 0x88) = 0;
+  *(uint32_t *)(arg1 + 0x8c) = 0;
+  *(uint32_t *)(arg1 + 0x94) = 0;
+  *(uint32_t *)(arg1 + 0x10c) = 0;
+  *(uint32_t *)(arg1 + 0x110) = 0;
+  *(uint32_t *)(arg1 + 0x114) = 0;
+  *(uint32_t *)(arg1 + 0x11c) = 0;
+  *(uint32_t *)(arg1 + 0x120) = 0;
+  *(uint32_t *)(arg1 + 0x124) = 0;
+  *(uint32_t *)(arg1 + 300) = 0;
+  uPtr3 = (uint8_t *)(arg1 + 0x170);
+  iVal4 = 5;
   do {
-    *unsignedPointer3 = 0;
-    unsignedPointer3 = unsignedPointer3 + 0x10;
-    integerValue4 = integerValue4 + -1;
-  } while (integerValue4 != 0);
-  *(uint8_t *)(parameter1 + 0x1c0) = 1;
-  *(uint8_t *)(parameter1 + 0x1c2) = 0;
-  *(uint8_t *)(parameter1 + 0x1c4) = 0;
-  *(uint8_t *)(parameter1 + 0x1c1) = 1;
-  *(uint8_t *)(parameter1 + 0x1c3) = 0;
-  *(uint8_t *)(parameter1 + 0x1c5) = 0;
-  *(uint32_t *)(parameter1 + 0x1c8) = 0;
-  *(uint8_t *)(parameter1 + 0x1cc) = 0;
-  *(uint8_t *)(parameter1 + 0x220) = 1;
-  VarString_Init(parameter1 + 0x1d0);
+    *uPtr3 = 0;
+    uPtr3 = uPtr3 + 0x10;
+    iVal4 = iVal4 + -1;
+  } while (iVal4 != 0);
+  *(uint8_t *)(arg1 + 0x1c0) = 1;
+  *(uint8_t *)(arg1 + 0x1c2) = 0;
+  *(uint8_t *)(arg1 + 0x1c4) = 0;
+  *(uint8_t *)(arg1 + 0x1c1) = 1;
+  *(uint8_t *)(arg1 + 0x1c3) = 0;
+  *(uint8_t *)(arg1 + 0x1c5) = 0;
+  *(uint32_t *)(arg1 + 0x1c8) = 0;
+  *(uint8_t *)(arg1 + 0x1cc) = 0;
+  *(uint8_t *)(arg1 + 0x220) = 1;
+  VarString_Init(arg1 + 0x1d0);
   return;
 }

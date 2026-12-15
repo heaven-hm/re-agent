@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_FreeLightmaps
  * Module    : object
- * Signature : void SectorObject_FreeLightmaps(int32_t *parameter1,int32_t *parameter2)
+ * Signature : void SectorObject_FreeLightmaps(int32_t *arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "object.h"
 
-void SectorObject_FreeLightmaps(int32_t *parameter1,int32_t *parameter2)
+void SectorObject_FreeLightmaps(int32_t *arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
+  int32_t iVal1;
+  int32_t *ptrVal2;
 
-  if (*parameter2 != 0) {
-    Mem_Free(*parameter2);
+  if (*arg2 != 0) {
+    Mem_Free(*arg2);
   }
-  SectorObject_ClearRigidRefs(-(uint32_t)(*(int32_t *)parameter1[2] != 0) & (uint32_t)parameter1[2]);
-  integerValue1 = parameter1[0x1b];
-  pointerValue2 = parameter1;
-  while ((integerValue1 != 0 && (pointerValue2 != (int32_t *)0x0))) {
-    pointerValue2[0x37] = 0;
+  SectorObject_ClearRigidRefs(-(uint32_t)(*(int32_t *)arg1[2] != 0) & (uint32_t)arg1[2]);
+  iVal1 = arg1[0x1b];
+  ptrVal2 = arg1;
+  while ((iVal1 != 0 && (ptrVal2 != (int32_t *)0x0))) {
+    ptrVal2[0x37] = 0;
     SectorObject_ClearMagicRefs
-              (-(uint32_t)(**(int32_t **)(pointerValue2[0x3a] + 8) != 0) & (uint32_t)*(int32_t **)(pointerValue2[0x3a] + 8));
-    if (pointerValue2 == parameter1) {
-      if (pointerValue2[0x52] == 0) {
+              (-(uint32_t)(**(int32_t **)(ptrVal2[0x3a] + 8) != 0) & (uint32_t)*(int32_t **)(ptrVal2[0x3a] + 8));
+    if (ptrVal2 == arg1) {
+      if (ptrVal2[0x52] == 0) {
         return;
       }
-      pointerValue2 = *(int32_t **)(pointerValue2[0x52] + 8);
-      integerValue1 = *pointerValue2;
+      ptrVal2 = *(int32_t **)(ptrVal2[0x52] + 8);
+      iVal1 = *ptrVal2;
     }
     else {
-      pointerValue2 = (int32_t *)*pointerValue2;
-      if (pointerValue2 == (int32_t *)0x0) {
+      ptrVal2 = (int32_t *)*ptrVal2;
+      if (ptrVal2 == (int32_t *)0x0) {
         return;
       }
-      integerValue1 = *pointerValue2;
+      iVal1 = *ptrVal2;
     }
   }
   return;

@@ -17,100 +17,100 @@
 
 char * crt_strncat(char *_Dest,char *_Source,size_t _Count)
 {
-  uint8_t byteValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  uint32_t *unsignedPointer5;
-  uint32_t *unsignedPointer6;
+  uint8_t bVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  uint32_t *uPtr5;
+  uint32_t *uPtr6;
 
-  unsignedPointer5 = (uint32_t *)_Dest;
+  uPtr5 = (uint32_t *)_Dest;
   if (_Count == 0) {
     return _Dest;
   }
   do {
-    if (((uint32_t)unsignedPointer5 & 3) == 0) goto label_005169da;
-    unsignedValue4 = *unsignedPointer5;
-    unsignedPointer5 = (uint32_t *)((int32_t)unsignedPointer5 + 1);
-  } while ((uint8_t)unsignedValue4 != 0);
+    if (((uint32_t)uPtr5 & 3) == 0) goto label_005169da;
+    uVal4 = *uPtr5;
+    uPtr5 = (uint32_t *)((int32_t)uPtr5 + 1);
+  } while ((uint8_t)uVal4 != 0);
   goto label_00516a0b;
   while( true ) {
-    if ((unsignedValue4 & 0xff0000) == 0) {
-      unsignedPointer6 = (uint32_t *)((int32_t)unsignedPointer6 + 2);
+    if ((uVal4 & 0xff0000) == 0) {
+      uPtr6 = (uint32_t *)((int32_t)uPtr6 + 2);
       goto label_00516a1b;
     }
-    if ((unsignedValue4 & 0xff000000) == 0) break;
+    if ((uVal4 & 0xff000000) == 0) break;
 label_005169da:
     do {
-      unsignedPointer6 = unsignedPointer5;
-      unsignedPointer5 = unsignedPointer6 + 1;
-    } while (((*unsignedPointer6 ^ 0xffffffff ^ *unsignedPointer6 + 0x7efefeff) & 0x81010100) == 0);
-    unsignedValue4 = *unsignedPointer6;
-    if ((char)unsignedValue4 == '\0') goto label_00516a1b;
-    if ((char)(unsignedValue4 >> 8) == '\0') {
-      unsignedPointer6 = (uint32_t *)((int32_t)unsignedPointer6 + 1);
+      uPtr6 = uPtr5;
+      uPtr5 = uPtr6 + 1;
+    } while (((*uPtr6 ^ 0xffffffff ^ *uPtr6 + 0x7efefeff) & 0x81010100) == 0);
+    uVal4 = *uPtr6;
+    if ((char)uVal4 == '\0') goto label_00516a1b;
+    if ((char)(uVal4 >> 8) == '\0') {
+      uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
       goto label_00516a1b;
     }
   }
 label_00516a0b:
-  unsignedPointer6 = (uint32_t *)((int32_t)unsignedPointer5 + -1);
+  uPtr6 = (uint32_t *)((int32_t)uPtr5 + -1);
 label_00516a1b:
   if (((uint32_t)_Source & 3) == 0) {
-    unsignedValue3 = _Count >> 2;
+    uVal3 = _Count >> 2;
   }
   else {
     do {
-      byteValue1 = (uint8_t)*(uint32_t *)_Source;
-      unsignedValue4 = (uint32_t)byteValue1;
+      bVal1 = (uint8_t)*(uint32_t *)_Source;
+      uVal4 = (uint32_t)bVal1;
       _Source = (char *)((int32_t)_Source + 1);
-      if (byteValue1 == 0) goto label_00516a6a;
-      *(uint8_t *)unsignedPointer6 = byteValue1;
-      unsignedPointer6 = (uint32_t *)((int32_t)unsignedPointer6 + 1);
+      if (bVal1 == 0) goto label_00516a6a;
+      *(uint8_t *)uPtr6 = bVal1;
+      uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
       _Count = _Count - 1;
       if (_Count == 0) goto label_00516a60;
     } while (((uint32_t)_Source & 3) != 0);
-    unsignedValue3 = _Count >> 2;
+    uVal3 = _Count >> 2;
   }
   do {
-    if (unsignedValue3 == 0) {
-      for (unsignedValue4 = _Count & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-        unsignedValue3 = *(uint32_t *)_Source;
+    if (uVal3 == 0) {
+      for (uVal4 = _Count & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+        uVal3 = *(uint32_t *)_Source;
         _Source = (char *)((int32_t)_Source + 1);
-        *(uint8_t *)unsignedPointer6 = (uint8_t)unsignedValue3;
-        unsignedPointer6 = (uint32_t *)((int32_t)unsignedPointer6 + 1);
-        if ((uint8_t)unsignedValue3 == 0) {
+        *(uint8_t *)uPtr6 = (uint8_t)uVal3;
+        uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
+        if ((uint8_t)uVal3 == 0) {
           return _Dest;
         }
       }
 label_00516a60:
-      *(uint8_t *)unsignedPointer6 = 0;
+      *(uint8_t *)uPtr6 = 0;
       return _Dest;
     }
-    unsignedValue2 = *(uint32_t *)_Source;
-    unsignedValue4 = *(uint32_t *)_Source;
+    uVal2 = *(uint32_t *)_Source;
+    uVal4 = *(uint32_t *)_Source;
     _Source = (char *)((int32_t)_Source + 4);
-    if (((unsignedValue2 ^ 0xffffffff ^ unsignedValue2 + 0x7efefeff) & 0x81010100) != 0) {
-      if ((char)unsignedValue4 == '\0') {
+    if (((uVal2 ^ 0xffffffff ^ uVal2 + 0x7efefeff) & 0x81010100) != 0) {
+      if ((char)uVal4 == '\0') {
 label_00516a6a:
-        *(uint8_t *)unsignedPointer6 = (uint8_t)unsignedValue4;
+        *(uint8_t *)uPtr6 = (uint8_t)uVal4;
         return _Dest;
       }
-      if ((char)(unsignedValue4 >> 8) == '\0') {
-        *(int16_t *)unsignedPointer6 = (int16_t)unsignedValue4;
+      if ((char)(uVal4 >> 8) == '\0') {
+        *(int16_t *)uPtr6 = (int16_t)uVal4;
         return _Dest;
       }
-      if ((unsignedValue4 & 0xff0000) == 0) {
-        *(int16_t *)unsignedPointer6 = (int16_t)unsignedValue4;
-        *(uint8_t *)((int32_t)unsignedPointer6 + 2) = 0;
+      if ((uVal4 & 0xff0000) == 0) {
+        *(int16_t *)uPtr6 = (int16_t)uVal4;
+        *(uint8_t *)((int32_t)uPtr6 + 2) = 0;
         return _Dest;
       }
-      if ((unsignedValue4 & 0xff000000) == 0) {
-        *unsignedPointer6 = unsignedValue4;
+      if ((uVal4 & 0xff000000) == 0) {
+        *uPtr6 = uVal4;
         return _Dest;
       }
     }
-    *unsignedPointer6 = unsignedValue4;
-    unsignedPointer6 = unsignedPointer6 + 1;
-    unsignedValue3 = unsignedValue3 - 1;
+    *uPtr6 = uVal4;
+    uPtr6 = uPtr6 + 1;
+    uVal3 = uVal3 - 1;
   } while( true );
 }

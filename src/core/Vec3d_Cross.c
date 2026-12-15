@@ -3,7 +3,7 @@
  *
  * Name      : Vec3d_Cross
  * Module    : core
- * Signature : void Vec3d_Cross(uint32_t *parameter1,double *parameter2,double *parameter3)
+ * Signature : void Vec3d_Cross(uint32_t *arg1,double *arg2,double *arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "core.h"
 
-void Vec3d_Cross(uint32_t *parameter1,double *parameter2,double *parameter3)
+void Vec3d_Cross(uint32_t *arg1,double *arg2,double *arg3)
 {
-  int32_t integerValue1;
-  double *doublePointer2;
-  double localValue_18;
-  double localValue_10;
-  double localValue_8;
+  int32_t iVal1;
+  double *dPtr2;
+  double local_18;
+  double local_10;
+  double local_8;
 
-  localValue_18 = parameter3[2] * parameter2[1] - parameter2[2] * parameter3[1];
-  localValue_10 = -(parameter3[2] * *parameter2 - parameter2[2] * *parameter3);
-  localValue_8 = *parameter2 * parameter3[1] - *parameter3 * parameter2[1];
-  doublePointer2 = &localValue_18;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter1 = *(uint32_t *)doublePointer2;
-    doublePointer2 = (double *)((int32_t)doublePointer2 + 4);
-    parameter1 = parameter1 + 1;
+  local_18 = arg3[2] * arg2[1] - arg2[2] * arg3[1];
+  local_10 = -(arg3[2] * *arg2 - arg2[2] * *arg3);
+  local_8 = *arg2 * arg3[1] - *arg3 * arg2[1];
+  dPtr2 = &local_18;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg1 = *(uint32_t *)dPtr2;
+    dPtr2 = (double *)((int32_t)dPtr2 + 4);
+    arg1 = arg1 + 1;
   }
   return;
 }

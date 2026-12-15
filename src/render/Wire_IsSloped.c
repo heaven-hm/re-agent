@@ -3,7 +3,7 @@
  *
  * Name      : Wire_IsSloped
  * Module    : render
- * Signature : int32_t Wire_IsSloped(float parameter1)
+ * Signature : int32_t Wire_IsSloped(float arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "render.h"
 
-int32_t Wire_IsSloped(float parameter1)
+int32_t Wire_IsSloped(float arg1)
 {
-  uint16_t extraOutputRegister;
-  uint3 unsignedValue1;
-  uint8_t localValue_30 [4];
-  uint8_t localValue_2c [4];
-  uint8_t localValue_28 [40];
+  uint16_t extraOutVar;
+  uint3 uVal1;
+  uint8_t local_30 [4];
+  uint8_t local_2c [4];
+  uint8_t local_28 [40];
 
-  Wire_GetMatrix(localValue_28,parameter1);
-  Mat33_ToEulerAngles(localValue_28,&parameter1,localValue_2c,localValue_30);
-  if (parameter1 < 0.0) {
-    parameter1 = -parameter1;
+  Wire_GetMatrix(local_28,arg1);
+  Mat33_ToEulerAngles(local_28,&arg1,local_2c,local_30);
+  if (arg1 < 0.0) {
+    arg1 = -arg1;
   }
-  unsignedValue1 = (uint3)(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((uint16_t)(parameter1 < 0.034906585) << 8 | (uint16_t)NAN(parameter1) << 10 |
-                           (uint16_t)(parameter1 == 0.034906585) << 0xe) & 0xFFFFULL))) >> 8);
-  if (parameter1 < 0.034906585 || (parameter1 == 0.034906585) != 0) {
-    return (uint32_t)unsignedValue1 << 8;
+  uVal1 = (uint3)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((uint16_t)(arg1 < 0.034906585) << 8 | (uint16_t)NAN(arg1) << 10 |
+                           (uint16_t)(arg1 == 0.034906585) << 0xe) & 0xFFFFULL))) >> 8);
+  if (arg1 < 0.034906585 || (arg1 == 0.034906585) != 0) {
+    return (uint32_t)uVal1 << 8;
   }
-  return ((uint32_t)(((uint64_t)(unsignedValue1) << 8) | ((uint64_t)(1) & 0xFFULL)));
+  return ((uint32_t)(((uint64_t)(uVal1) << 8) | ((uint64_t)(1) & 0xFFULL)));
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_Update
  * Module    : ai
- * Signature : int32_t AICombat_Update(int32_t parameter1,int32_t parameter2)
+ * Signature : int32_t AICombat_Update(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,78 +15,78 @@
  */
 #include "ai.h"
 
-int32_t AICombat_Update(int32_t parameter1,int32_t parameter2)
+int32_t AICombat_Update(int32_t arg1,int32_t arg2)
 {
-  int16_t shortValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  int32_t *pointerValue5;
-  uint32_t unsignedValue6;
-  long double floatValue7;
+  int16_t sVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  int32_t *ptrVal5;
+  uint32_t uVal6;
+  long double fVal7;
 
-  unsignedValue6 = *(uint32_t *)(parameter1 + 0x14);
-  *(uint32_t *)(parameter1 + 0x3de4) = 0;
-  if (*(int32_t *)(parameter1 + 0x3aa8) == 0) {
+  uVal6 = *(uint32_t *)(arg1 + 0x14);
+  *(uint32_t *)(arg1 + 0x3de4) = 0;
+  if (*(int32_t *)(arg1 + 0x3aa8) == 0) {
     return 0;
   }
-  integerValue2 = HumanAI_CanSeeTarget(parameter1);
-  if (integerValue2 == 0) {
+  iVal2 = HumanAI_CanSeeTarget(arg1);
+  if (iVal2 == 0) {
     return 0;
   }
-  if (**(int32_t **)(integerValue2 + 8) == 0) {
+  if (**(int32_t **)(iVal2 + 8) == 0) {
     return 0;
   }
-  integerValue3 = Human_IsDead(**(int32_t **)(integerValue2 + 8));
-  if ((char)integerValue3 != '\0') {
-    return integerValue3;
+  iVal3 = Human_IsDead(**(int32_t **)(iVal2 + 8));
+  if ((char)iVal3 != '\0') {
+    return iVal3;
   }
-  if (*(char *)(integerValue2 + 0x29) == '\0') {
-    if (((((((*(int32_t *)(parameter1 + 0x890) != 0) || (*(int32_t *)(parameter1 + 0x8a4) != 0)) ||
-           (*(int32_t *)(parameter1 + 0x8a8) != 0)) ||
-          ((*(int32_t *)(parameter1 + 0x8ac) != 0 || (*(int32_t *)(parameter1 + 0x8b0) != 0)))) ||
-         ((*(int32_t *)(parameter1 + 0x8b4) != 0 ||
-          ((*(int32_t *)(parameter1 + 0x8bc) != 0 || (*(int32_t *)(parameter1 + 0x8c4) != 0)))))) ||
-        (*(int32_t *)(parameter1 + 0x8cc) != 0)) || (*(int32_t *)(parameter1 + 0x8b8) != 0)) {
-      HumanAI_GetTargetPos(*(int32_t *)(parameter1 + 0x3aa8) + 0x110,parameter1);
+  if (*(char *)(iVal2 + 0x29) == '\0') {
+    if (((((((*(int32_t *)(arg1 + 0x890) != 0) || (*(int32_t *)(arg1 + 0x8a4) != 0)) ||
+           (*(int32_t *)(arg1 + 0x8a8) != 0)) ||
+          ((*(int32_t *)(arg1 + 0x8ac) != 0 || (*(int32_t *)(arg1 + 0x8b0) != 0)))) ||
+         ((*(int32_t *)(arg1 + 0x8b4) != 0 ||
+          ((*(int32_t *)(arg1 + 0x8bc) != 0 || (*(int32_t *)(arg1 + 0x8c4) != 0)))))) ||
+        (*(int32_t *)(arg1 + 0x8cc) != 0)) || (*(int32_t *)(arg1 + 0x8b8) != 0)) {
+      HumanAI_GetTargetPos(*(int32_t *)(arg1 + 0x3aa8) + 0x110,arg1);
     }
   }
   else {
-    HumanAI_GetTargetPos(*(int32_t *)(parameter1 + 0x3aa8) + 0x110,parameter1);
-    if ((*(char *)(parameter2 + 0x21) == '\0') &&
-       (shortValue1 = HumanPlayer_GetType(), *(int16_t *)(**(int32_t **)(integerValue2 + 8) + 0x1c) == shortValue1)) {
-      if ((globalData_005416cc == -1) || (integerValue3 = Flow_GetFrames(), 0x5a < integerValue3 - globalData_005416cc))
+    HumanAI_GetTargetPos(*(int32_t *)(arg1 + 0x3aa8) + 0x110,arg1);
+    if ((*(char *)(arg2 + 0x21) == '\0') &&
+       (sVal1 = HumanPlayer_GetType(), *(int16_t *)(**(int32_t **)(iVal2 + 8) + 0x1c) == sVal1)) {
+      if ((globalData_005416cc == -1) || (iVal3 = Flow_GetFrames(), 0x5a < iVal3 - globalData_005416cc))
       {
-        unsignedValue4 = Game_GetRandom(6);
-        integerValue3 = Random_Int(unsignedValue4);
-        Sound_Play(unsignedValue6,(&globalPointer_string_detected_01_005416d0)[integerValue3]);
+        uVal4 = Game_GetRandom(6);
+        iVal3 = Random_Int(uVal4);
+        Sound_Play(uVal6,(&globalPointer_string_detected_01_005416d0)[iVal3]);
         globalData_005416cc = Flow_GetFrames();
       }
-      *(uint8_t *)(parameter2 + 0x21) = 1;
+      *(uint8_t *)(arg2 + 0x21) = 1;
     }
   }
-  pointerValue5 = (int32_t *)HumanMonitor_FindTargetNode(parameter1);
-  if (pointerValue5 == (int32_t *)0x0) {
-    *(uint32_t *)(parameter1 + 0x3dec) = 0xffffffff;
+  ptrVal5 = (int32_t *)HumanMonitor_FindTargetNode(arg1);
+  if (ptrVal5 == (int32_t *)0x0) {
+    *(uint32_t *)(arg1 + 0x3dec) = 0xffffffff;
   }
   else {
-    integerValue3 = *pointerValue5;
-    if (*(int32_t *)(parameter1 + 0x3dec) == -1) {
-      *(int32_t *)(parameter1 + 0x3dec) = integerValue3;
+    iVal3 = *ptrVal5;
+    if (*(int32_t *)(arg1 + 0x3dec) == -1) {
+      *(int32_t *)(arg1 + 0x3dec) = iVal3;
     }
-    else if (*(int32_t *)(parameter1 + 0x3dec) != integerValue3) {
-      *(int32_t *)(parameter1 + 0x3dec) = integerValue3;
-      *(uint8_t *)(parameter1 + 0x3df0) = 1;
+    else if (*(int32_t *)(arg1 + 0x3dec) != iVal3) {
+      *(int32_t *)(arg1 + 0x3dec) = iVal3;
+      *(uint8_t *)(arg1 + 0x3df0) = 1;
     }
   }
-  *(int32_t *)(parameter1 + 0x3de4) = integerValue2;
-  unsignedValue6 = DynCubeObj_GetPosition(unsignedValue6,*(int32_t *)(parameter1 + 0x3aa8) + 0x110);
-  floatValue7 = (long double)Vec3d_Distance(unsignedValue6);
-  *(double *)(parameter2 + 8) = (double)floatValue7;
-  if (*(int32_t *)(parameter2 + 0x1c) == 0) {
-    AICombat_AlertOthers(parameter1);
+  *(int32_t *)(arg1 + 0x3de4) = iVal2;
+  uVal6 = DynCubeObj_GetPosition(uVal6,*(int32_t *)(arg1 + 0x3aa8) + 0x110);
+  fVal7 = (long double)Vec3d_Distance(uVal6);
+  *(double *)(arg2 + 8) = (double)fVal7;
+  if (*(int32_t *)(arg2 + 0x1c) == 0) {
+    AICombat_AlertOthers(arg1);
   }
-  integerValue2 = *(int32_t *)(parameter2 + 0x1c) + 1;
-  *(int32_t *)(parameter2 + 0x1c) = integerValue2 % 0x14;
-  return integerValue2 / 0x14;
+  iVal2 = *(int32_t *)(arg2 + 0x1c) + 1;
+  *(int32_t *)(arg2 + 0x1c) = iVal2 % 0x14;
+  return iVal2 / 0x14;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AI_AimThrow
  * Module    : ai
- * Signature : void AI_AimThrow(uint32_t *parameter1,float *parameter2,int32_t parameter3,double *parameter4,float parameter5)
+ * Signature : void AI_AimThrow(uint32_t *arg1,float *arg2,int32_t arg3,double *arg4,float arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,91 +15,91 @@
  */
 #include "ai.h"
 
-void AI_AimThrow(uint32_t *parameter1,float *parameter2,int32_t parameter3,double *parameter4,float parameter5)
+void AI_AimThrow(uint32_t *arg1,float *arg2,int32_t arg3,double *arg4,float arg5)
 {
-  int32_t integerValue1;
-  uint64_t *unsignedPointer2;
-  double **doublePointerPointer3;
-  long double floatValue4;
+  int32_t iVal1;
+  uint64_t *uPtr2;
+  double **dPtrPtr3;
+  long double fVal4;
   double *apdStack_8c [5];
-  int32_t stackIntegerValue_78;
-  double localValue_68;
-  double localValue_60;
-  double localValue_58;
-  uint64_t localValue_50;
-  uint64_t localValue_48;
-  uint64_t localValue_40;
-  float localValue_38;
-  float localValue_34;
-  float localValue_30;
-  int32_t localValue_2c;
-  float localValue_28;
-  float localValue_24;
-  float localValue_20;
-  float localValue_1c;
-  float localValue_18;
-  float localValue_14;
-  float localValue_10;
-  float localValue_c;
-  float localValue_8;
-  int32_t localValue_4;
+  int32_t stackI_78;
+  double local_68;
+  double local_60;
+  double local_58;
+  uint64_t local_50;
+  uint64_t local_48;
+  uint64_t local_40;
+  float local_38;
+  float local_34;
+  float local_30;
+  int32_t local_2c;
+  float local_28;
+  float local_24;
+  float local_20;
+  float local_1c;
+  float local_18;
+  float local_14;
+  float local_10;
+  float local_c;
+  float local_8;
+  int32_t local_4;
 
-  parameter5 = parameter5 * 30.0;
-  apdStack_8c[4] = &localValue_68;
-  stackIntegerValue_78 = parameter3;
+  arg5 = arg5 * 30.0;
+  apdStack_8c[4] = &local_68;
+  stackI_78 = arg3;
   apdStack_8c[3] = (double *)0x452956;
   HumanAI_GetTargetPos();
-  localValue_68 = localValue_68 - *parameter4;
-  localValue_60 = localValue_60 - parameter4[1];
-  localValue_58 = localValue_58 - parameter4[2];
-  localValue_50 = (double)*(float *)(parameter3 + 0x68) * localValue_58 +
-             (double)*(float *)(parameter3 + 0x5c) * localValue_60 +
-             (double)*(float *)(parameter3 + 0x50) * localValue_68;
-  localValue_48 = (double)*(float *)(parameter3 + 0x54) * localValue_68 +
-             (double)*(float *)(parameter3 + 0x6c) * localValue_58 +
-             (double)*(float *)(parameter3 + 0x60) * localValue_60;
-  localValue_40 = (double)*(float *)(parameter3 + 0x58) * localValue_68 +
-             (double)*(float *)(parameter3 + 0x70) * localValue_58 +
-             (double)*(float *)(parameter3 + 100) * localValue_60;
-  unsignedPointer2 = &localValue_50;
-  doublePointerPointer3 = apdStack_8c;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *doublePointerPointer3 = (double *)*(uint32_t *)unsignedPointer2;
-    unsignedPointer2 = (uint64_t *)((int32_t)unsignedPointer2 + 4);
-    doublePointerPointer3 = doublePointerPointer3 + 1;
+  local_68 = local_68 - *arg4;
+  local_60 = local_60 - arg4[1];
+  local_58 = local_58 - arg4[2];
+  local_50 = (double)*(float *)(arg3 + 0x68) * local_58 +
+             (double)*(float *)(arg3 + 0x5c) * local_60 +
+             (double)*(float *)(arg3 + 0x50) * local_68;
+  local_48 = (double)*(float *)(arg3 + 0x54) * local_68 +
+             (double)*(float *)(arg3 + 0x6c) * local_58 +
+             (double)*(float *)(arg3 + 0x60) * local_60;
+  local_40 = (double)*(float *)(arg3 + 0x58) * local_68 +
+             (double)*(float *)(arg3 + 0x70) * local_58 +
+             (double)*(float *)(arg3 + 100) * local_60;
+  uPtr2 = &local_50;
+  dPtrPtr3 = apdStack_8c;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *dPtrPtr3 = (double *)*(uint32_t *)uPtr2;
+    uPtr2 = (uint64_t *)((int32_t)uPtr2 + 4);
+    dPtrPtr3 = dPtrPtr3 + 1;
   }
-  floatValue4 = (long double)Vec3d_PitchAngle();
-  Matrix_SetRotX(&localValue_28,(float)floatValue4);
-  localValue_50 = (double)((uint64_t)(((uint64_t)(localValue_18 * *(float *)(parameter3 + 0x54) +
-                              localValue_c * *(float *)(parameter3 + 0x58) +
-                              localValue_24 * *(float *)(parameter3 + 0x50)) << 32) | ((uint64_t)(localValue_1c * *(float *)(parameter3 + 0x54) +
-                              localValue_10 * *(float *)(parameter3 + 0x58) +
-                              localValue_28 * *(float *)(parameter3 + 0x50)) & 0xFFFFFFFFULL)));
-  localValue_2c = *(int32_t *)(parameter3 + 0x74) + 1 + localValue_4;
-  localValue_48 = (double)((uint64_t)(((uint64_t)(localValue_28 * *(float *)(parameter3 + 0x5c) +
-                              localValue_1c * *(float *)(parameter3 + 0x60) +
-                              localValue_10 * *(float *)(parameter3 + 100)) << 32) | ((uint64_t)(localValue_14 * *(float *)(parameter3 + 0x54) +
-                              localValue_8 * *(float *)(parameter3 + 0x58) +
-                              localValue_20 * *(float *)(parameter3 + 0x50)) & 0xFFFFFFFFULL)));
-  localValue_40 = (double)((uint64_t)(((uint64_t)(localValue_20 * *(float *)(parameter3 + 0x5c) +
-                              localValue_14 * *(float *)(parameter3 + 0x60) +
-                              localValue_8 * *(float *)(parameter3 + 100)) << 32) | ((uint64_t)(localValue_24 * *(float *)(parameter3 + 0x5c) +
-                              localValue_18 * *(float *)(parameter3 + 0x60) +
-                              localValue_c * *(float *)(parameter3 + 100)) & 0xFFFFFFFFULL)));
-  localValue_38 = localValue_28 * *(float *)(parameter3 + 0x68) +
-             localValue_1c * *(float *)(parameter3 + 0x6c) + localValue_10 * *(float *)(parameter3 + 0x70);
-  localValue_34 = localValue_24 * *(float *)(parameter3 + 0x68) +
-             localValue_18 * *(float *)(parameter3 + 0x6c) + localValue_c * *(float *)(parameter3 + 0x70);
-  localValue_30 = localValue_20 * *(float *)(parameter3 + 0x68) +
-             localValue_14 * *(float *)(parameter3 + 0x6c) + localValue_8 * *(float *)(parameter3 + 0x70);
-  unsignedPointer2 = &localValue_50;
-  for (integerValue1 = 10; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter1 = *(uint32_t *)unsignedPointer2;
-    unsignedPointer2 = (uint64_t *)((int32_t)unsignedPointer2 + 4);
-    parameter1 = parameter1 + 1;
+  fVal4 = (long double)Vec3d_PitchAngle();
+  Matrix_SetRotX(&local_28,(float)fVal4);
+  local_50 = (double)((uint64_t)(((uint64_t)(local_18 * *(float *)(arg3 + 0x54) +
+                              local_c * *(float *)(arg3 + 0x58) +
+                              local_24 * *(float *)(arg3 + 0x50)) << 32) | ((uint64_t)(local_1c * *(float *)(arg3 + 0x54) +
+                              local_10 * *(float *)(arg3 + 0x58) +
+                              local_28 * *(float *)(arg3 + 0x50)) & 0xFFFFFFFFULL)));
+  local_2c = *(int32_t *)(arg3 + 0x74) + 1 + local_4;
+  local_48 = (double)((uint64_t)(((uint64_t)(local_28 * *(float *)(arg3 + 0x5c) +
+                              local_1c * *(float *)(arg3 + 0x60) +
+                              local_10 * *(float *)(arg3 + 100)) << 32) | ((uint64_t)(local_14 * *(float *)(arg3 + 0x54) +
+                              local_8 * *(float *)(arg3 + 0x58) +
+                              local_20 * *(float *)(arg3 + 0x50)) & 0xFFFFFFFFULL)));
+  local_40 = (double)((uint64_t)(((uint64_t)(local_20 * *(float *)(arg3 + 0x5c) +
+                              local_14 * *(float *)(arg3 + 0x60) +
+                              local_8 * *(float *)(arg3 + 100)) << 32) | ((uint64_t)(local_24 * *(float *)(arg3 + 0x5c) +
+                              local_18 * *(float *)(arg3 + 0x60) +
+                              local_c * *(float *)(arg3 + 100)) & 0xFFFFFFFFULL)));
+  local_38 = local_28 * *(float *)(arg3 + 0x68) +
+             local_1c * *(float *)(arg3 + 0x6c) + local_10 * *(float *)(arg3 + 0x70);
+  local_34 = local_24 * *(float *)(arg3 + 0x68) +
+             local_18 * *(float *)(arg3 + 0x6c) + local_c * *(float *)(arg3 + 0x70);
+  local_30 = local_20 * *(float *)(arg3 + 0x68) +
+             local_14 * *(float *)(arg3 + 0x6c) + local_8 * *(float *)(arg3 + 0x70);
+  uPtr2 = &local_50;
+  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg1 = *(uint32_t *)uPtr2;
+    uPtr2 = (uint64_t *)((int32_t)uPtr2 + 4);
+    arg1 = arg1 + 1;
   }
-  *parameter2 = (float)(((long double)localValue_68 * (long double)1.1) / (long double)parameter5);
-  parameter2[1] = (float)(localValue_60 * 1.1) / parameter5;
-  parameter2[2] = parameter5 * 22.300444 + (float)(localValue_58 * 1.1) / parameter5;
+  *arg2 = (float)(((long double)local_68 * (long double)1.1) / (long double)arg5);
+  arg2[1] = (float)(local_60 * 1.1) / arg5;
+  arg2[2] = arg5 * 22.300444 + (float)(local_58 * 1.1) / arg5;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5234
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A5234(FILE *parameter1)
+ * Signature : uint32_t Unresolved_004A5234(FILE *arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A5234(FILE *parameter1)
+uint32_t Unresolved_004A5234(FILE *arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  int32_t iVal1;
+  uint32_t uVal2;
 
-  unsignedValue2 = 0xffffffff;
-  if ((parameter1->_flag & 0x40U) == 0) {
-    if ((parameter1->_flag & 0x83U) != 0) {
-      unsignedValue2 = Unresolved_004A6BD2(parameter1);
-      Unresolved_004A6B6C(parameter1);
-      integerValue1 = Unresolved_004A6AB9(parameter1->_file);
-      if (integerValue1 < 0) {
-        unsignedValue2 = 0xffffffff;
+  uVal2 = 0xffffffff;
+  if ((arg1->_flag & 0x40U) == 0) {
+    if ((arg1->_flag & 0x83U) != 0) {
+      uVal2 = Unresolved_004A6BD2(arg1);
+      Unresolved_004A6B6C(arg1);
+      iVal1 = Unresolved_004A6AB9(arg1->_file);
+      if (iVal1 < 0) {
+        uVal2 = 0xffffffff;
       }
-      else if (parameter1->_tmpfname != (char *)0x0) {
-        crt_free(parameter1->_tmpfname);
-        parameter1->_tmpfname = (char *)0x0;
+      else if (arg1->_tmpfname != (char *)0x0) {
+        crt_free(arg1->_tmpfname);
+        arg1->_tmpfname = (char *)0x0;
       }
     }
   }
   else {
-    unsignedValue2 = 0xffffffff;
+    uVal2 = 0xffffffff;
   }
-  parameter1->_flag = 0;
-  return unsignedValue2;
+  arg1->_flag = 0;
+  return uVal2;
 }

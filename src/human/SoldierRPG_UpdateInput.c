@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_UpdateInput
  * Module    : human
- * Signature : void SoldierRPG_UpdateInput(int32_t parameter1,int32_t parameter2)
+ * Signature : void SoldierRPG_UpdateInput(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,55 +15,55 @@
  */
 #include "human.h"
 
-void SoldierRPG_UpdateInput(int32_t parameter1,int32_t parameter2)
+void SoldierRPG_UpdateInput(int32_t arg1,int32_t arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  uint32_t stackUnsignedValue_8;
+  uint32_t uVal1;
+  uint32_t uVal2;
+  uint32_t stackU_8;
 
-  unsignedValue1 = *(uint32_t *)(*(int32_t *)(parameter2 + 0x70) + 4);
-  unsignedValue2 = *(uint32_t *)(parameter1 + 8) & 0xffe3e01c;
-  if ((unsignedValue1 & 0x100) != 0) {
-    unsignedValue2 = unsignedValue2 | 1;
+  uVal1 = *(uint32_t *)(*(int32_t *)(arg2 + 0x70) + 4);
+  uVal2 = *(uint32_t *)(arg1 + 8) & 0xffe3e01c;
+  if ((uVal1 & 0x100) != 0) {
+    uVal2 = uVal2 | 1;
   }
-  if ((unsignedValue1 & 0x10000) != 0) {
-    unsignedValue2 = unsignedValue2 | 2;
+  if ((uVal1 & 0x10000) != 0) {
+    uVal2 = uVal2 | 2;
   }
-  if (*(char *)(parameter2 + 0xd00) != '\0') {
-    unsignedValue2 = unsignedValue2 | 0x40000;
+  if (*(char *)(arg2 + 0xd00) != '\0') {
+    uVal2 = uVal2 | 0x40000;
   }
-  if (*(float *)(parameter2 + 0x1b8) != 0.0) {
-    unsignedValue2 = unsignedValue2 | 0x20;
+  if (*(float *)(arg2 + 0x1b8) != 0.0) {
+    uVal2 = uVal2 | 0x20;
   }
-  if (*(float *)(parameter2 + 0x1bc) != 0.0) {
-    unsignedValue2 = unsignedValue2 | 0x40;
+  if (*(float *)(arg2 + 0x1bc) != 0.0) {
+    uVal2 = uVal2 | 0x40;
   }
-  if (*(float *)(parameter2 + 0x1c0) != 0.0) {
-    unsignedValue2 = unsignedValue2 | 0x80;
+  if (*(float *)(arg2 + 0x1c0) != 0.0) {
+    uVal2 = uVal2 | 0x80;
   }
-  if (*(float *)(parameter2 + 0x1c4) != 0.0) {
-    unsignedValue2 = unsignedValue2 | 0x100;
+  if (*(float *)(arg2 + 0x1c4) != 0.0) {
+    uVal2 = uVal2 | 0x100;
   }
-  if (*(float *)(parameter2 + 0x1c8) != 0.0) {
-    unsignedValue2 = unsignedValue2 | 0x200;
+  if (*(float *)(arg2 + 0x1c8) != 0.0) {
+    uVal2 = uVal2 | 0x200;
   }
-  if (*(float *)(parameter2 + 0x1cc) != 0.0) {
-    unsignedValue2 = unsignedValue2 | 0x400;
+  if (*(float *)(arg2 + 0x1cc) != 0.0) {
+    uVal2 = uVal2 | 0x400;
   }
-  if (*(float *)(parameter2 + 0x1d0) != 0.0) {
-    unsignedValue2 = unsignedValue2 | 0x800;
+  if (*(float *)(arg2 + 0x1d0) != 0.0) {
+    uVal2 = uVal2 | 0x800;
   }
-  if (*(float *)(parameter2 + 0x1d4) != 0.0) {
-    unsignedValue2 = unsignedValue2 | 0x1000;
+  if (*(float *)(arg2 + 0x1d4) != 0.0) {
+    uVal2 = uVal2 | 0x1000;
   }
-  if (*(float *)(parameter2 + 0x204) != 0.0) {
-    unsignedValue2 = unsignedValue2 | 0x80000;
+  if (*(float *)(arg2 + 0x204) != 0.0) {
+    uVal2 = uVal2 | 0x80000;
   }
-  if (*(float *)(parameter2 + 0x208) != 0.0) {
-    stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(*(float *)(parameter2 + 0x208));
-    unsignedValue2 = unsignedValue2 | 0x100000;
-    *(uint32_t *)(parameter2 + 0xd04) = stackUnsignedValue_8;
+  if (*(float *)(arg2 + 0x208) != 0.0) {
+    stackU_8 = (uint32_t)(int64_t)ROUND(*(float *)(arg2 + 0x208));
+    uVal2 = uVal2 | 0x100000;
+    *(uint32_t *)(arg2 + 0xd04) = stackU_8;
   }
-  *(uint32_t *)(parameter1 + 8) = unsignedValue2;
+  *(uint32_t *)(arg1 + 8) = uVal2;
   return;
 }

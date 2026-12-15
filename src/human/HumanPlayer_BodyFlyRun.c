@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_BodyFlyRun
  * Module    : human
- * Signature : void HumanPlayer_BodyFlyRun(int32_t parameter1,int32_t parameter2)
+ * Signature : void HumanPlayer_BodyFlyRun(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,84 +15,84 @@
  */
 #include "human.h"
 
-void HumanPlayer_BodyFlyRun(int32_t parameter1,int32_t parameter2)
+void HumanPlayer_BodyFlyRun(int32_t arg1,int32_t arg2)
 {
-  uint32_t unsignedValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  uint32_t *unsignedPointer7;
-  uint64_t *unsignedPointer8;
-  float stackFloatValue_48;
-  float stackFloatValue_44;
-  uint64_t stackUnsignedValue_40;
-  double stackDoubleValue_38;
-  double stackDoubleValue_30;
-  float stackFloatValue_28;
-  float stackFloatValue_24;
-  float stackFloatValue_1c;
-  float stackFloatValue_18;
-  float stackFloatValue_10;
-  float stackFloatValue_c;
+  uint32_t uVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  uint32_t *uPtr7;
+  uint64_t *uPtr8;
+  float stackF_48;
+  float stackF_44;
+  uint64_t stackU_40;
+  double stackD_38;
+  double stackD_30;
+  float stackF_28;
+  float stackF_24;
+  float stackF_1c;
+  float stackF_18;
+  float stackF_10;
+  float stackF_c;
 
-  HumanView_GetMatrix(&stackFloatValue_28,*(uint32_t *)(parameter2 + 0x4ec));
-  unsignedValue1 = *(uint32_t *)(parameter1 + 8);
-  stackFloatValue_48 = 0.0;
-  stackFloatValue_44 = 0.0;
-  floatValue2 = 0.0;
-  if ((unsignedValue1 & 0x80) != 0) {
-    stackFloatValue_48 = stackFloatValue_18;
-    stackFloatValue_44 = stackFloatValue_c;
-    floatValue2 = stackFloatValue_24;
+  HumanView_GetMatrix(&stackF_28,*(uint32_t *)(arg2 + 0x4ec));
+  uVal1 = *(uint32_t *)(arg1 + 8);
+  stackF_48 = 0.0;
+  stackF_44 = 0.0;
+  fVal2 = 0.0;
+  if ((uVal1 & 0x80) != 0) {
+    stackF_48 = stackF_18;
+    stackF_44 = stackF_c;
+    fVal2 = stackF_24;
   }
-  if ((unsignedValue1 & 0x100) != 0) {
-    stackUnsignedValue_40 = (double)((uint64_t)(((uint64_t)(-stackFloatValue_18) << 32) | ((uint64_t)((uint32_t)stackUnsignedValue_40) & 0xFFFFFFFFULL)));
-    stackDoubleValue_38 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackDoubleValue_38), 4)) << 32) | ((uint64_t)(-stackFloatValue_c) & 0xFFFFFFFFULL)));
-    floatValue2 = -stackFloatValue_24 + floatValue2;
-    stackFloatValue_48 = -stackFloatValue_18 + stackFloatValue_48;
-    stackFloatValue_44 = -stackFloatValue_c + stackFloatValue_44;
+  if ((uVal1 & 0x100) != 0) {
+    stackU_40 = (double)((uint64_t)(((uint64_t)(-stackF_18) << 32) | ((uint64_t)((uint32_t)stackU_40) & 0xFFFFFFFFULL)));
+    stackD_38 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackD_38), 4)) << 32) | ((uint64_t)(-stackF_c) & 0xFFFFFFFFULL)));
+    fVal2 = -stackF_24 + fVal2;
+    stackF_48 = -stackF_18 + stackF_48;
+    stackF_44 = -stackF_c + stackF_44;
   }
-  if ((unsignedValue1 & 0x40) != 0) {
-    floatValue2 = floatValue2 + stackFloatValue_28;
-    stackFloatValue_48 = stackFloatValue_1c + stackFloatValue_48;
-    stackFloatValue_44 = stackFloatValue_10 + stackFloatValue_44;
+  if ((uVal1 & 0x40) != 0) {
+    fVal2 = fVal2 + stackF_28;
+    stackF_48 = stackF_1c + stackF_48;
+    stackF_44 = stackF_10 + stackF_44;
   }
-  if ((unsignedValue1 & 0x20) != 0) {
-    stackUnsignedValue_40 = (double)((uint64_t)(((uint64_t)(-stackFloatValue_1c) << 32) | ((uint64_t)((uint32_t)stackUnsignedValue_40) & 0xFFFFFFFFULL)));
-    stackDoubleValue_38 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackDoubleValue_38), 4)) << 32) | ((uint64_t)(-stackFloatValue_10) & 0xFFFFFFFFULL)));
-    floatValue2 = -stackFloatValue_28 + floatValue2;
-    stackFloatValue_48 = -stackFloatValue_1c + stackFloatValue_48;
-    stackFloatValue_44 = -stackFloatValue_10 + stackFloatValue_44;
+  if ((uVal1 & 0x20) != 0) {
+    stackU_40 = (double)((uint64_t)(((uint64_t)(-stackF_1c) << 32) | ((uint64_t)((uint32_t)stackU_40) & 0xFFFFFFFFULL)));
+    stackD_38 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackD_38), 4)) << 32) | ((uint64_t)(-stackF_10) & 0xFFFFFFFFULL)));
+    fVal2 = -stackF_28 + fVal2;
+    stackF_48 = -stackF_1c + stackF_48;
+    stackF_44 = -stackF_10 + stackF_44;
   }
-  if ((unsignedValue1 & 0x7000) == 0) {
-    floatValue3 = 1.0;
+  if ((uVal1 & 0x7000) == 0) {
+    fVal3 = 1.0;
   }
   else {
-    floatValue3 = 10.0;
+    fVal3 = 10.0;
   }
-  if (((floatValue2 == 0.0) && (stackFloatValue_48 == 0.0)) && (stackFloatValue_44 == 0.0)) {
+  if (((fVal2 == 0.0) && (stackF_48 == 0.0)) && (stackF_44 == 0.0)) {
     return;
   }
-  unsignedPointer7 = (uint32_t *)(parameter2 + 0x20);
-  unsignedPointer8 = &stackUnsignedValue_40;
-  for (integerValue6 = 6; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-    *(uint32_t *)unsignedPointer8 = *unsignedPointer7;
-    unsignedPointer7 = unsignedPointer7 + 1;
-    unsignedPointer8 = (uint64_t *)((int32_t)unsignedPointer8 + 4);
+  uPtr7 = (uint32_t *)(arg2 + 0x20);
+  uPtr8 = &stackU_40;
+  for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
+    *(uint32_t *)uPtr8 = *uPtr7;
+    uPtr7 = uPtr7 + 1;
+    uPtr8 = (uint64_t *)((int32_t)uPtr8 + 4);
   }
-  if (((floatValue2 != 0.0) || (stackFloatValue_48 != 0.0)) || (stackFloatValue_44 != 0.0)) {
-    floatValue4 = 1.0 / SQRT(stackFloatValue_44 * stackFloatValue_44 + stackFloatValue_48 * stackFloatValue_48 + floatValue2 * floatValue2);
-    floatValue2 = floatValue2 * floatValue4;
-    stackFloatValue_48 = stackFloatValue_48 * floatValue4;
-    stackFloatValue_44 = stackFloatValue_44 * floatValue4;
+  if (((fVal2 != 0.0) || (stackF_48 != 0.0)) || (stackF_44 != 0.0)) {
+    fVal4 = 1.0 / SQRT(stackF_44 * stackF_44 + stackF_48 * stackF_48 + fVal2 * fVal2);
+    fVal2 = fVal2 * fVal4;
+    stackF_48 = stackF_48 * fVal4;
+    stackF_44 = stackF_44 * fVal4;
   }
-  floatValue3 = floatValue3 * 1638.4;
-  stackUnsignedValue_40 = (double)(floatValue3 * floatValue2 + (float)stackUnsignedValue_40);
-  stackDoubleValue_38 = (double)(floatValue3 * stackFloatValue_48 + (float)stackDoubleValue_38);
-  stackDoubleValue_30 = (double)(floatValue3 * stackFloatValue_44 + (float)stackDoubleValue_30);
-  unsignedValue5 = Game_GetWorld(parameter2,&stackUnsignedValue_40,*(uint32_t *)(parameter2 + 0xa0));
-  DynCube_Move(unsignedValue5);
+  fVal3 = fVal3 * 1638.4;
+  stackU_40 = (double)(fVal3 * fVal2 + (float)stackU_40);
+  stackD_38 = (double)(fVal3 * stackF_48 + (float)stackD_38);
+  stackD_30 = (double)(fVal3 * stackF_44 + (float)stackD_30);
+  uVal5 = Game_GetWorld(arg2,&stackU_40,*(uint32_t *)(arg2 + 0xa0));
+  DynCube_Move(uVal5);
   return;
 }

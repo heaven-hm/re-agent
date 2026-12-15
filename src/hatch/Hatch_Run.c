@@ -3,7 +3,7 @@
  *
  * Name      : Hatch_Run
  * Module    : hatch
- * Signature : void Hatch_Run(int32_t parameter1)
+ * Signature : void Hatch_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,53 +15,53 @@
  */
 #include "hatch.h"
 
-void Hatch_Run(int32_t parameter1)
+void Hatch_Run(int32_t arg1)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  bool byteValue3;
-  float floatValue4;
+  float fVal1;
+  int32_t iVal2;
+  bool bVal3;
+  float fVal4;
 
-  integerValue2 = *(int32_t *)(parameter1 + 0x130);
-  floatValue4 = **(float **)(parameter1 + 0x138) * 0.017453292;
-  if ((*(char *)(integerValue2 + 0x82d) == '\0') && (*(char *)(integerValue2 + 0x832) == '\0')) {
-    floatValue1 = floatValue4 * 0.029999971 + *(float *)(parameter1 + 0x13c) * 0.97;
+  iVal2 = *(int32_t *)(arg1 + 0x130);
+  fVal4 = **(float **)(arg1 + 0x138) * 0.017453292;
+  if ((*(char *)(iVal2 + 0x82d) == '\0') && (*(char *)(iVal2 + 0x832) == '\0')) {
+    fVal1 = fVal4 * 0.029999971 + *(float *)(arg1 + 0x13c) * 0.97;
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x13c) * 0.97;
+    fVal1 = *(float *)(arg1 + 0x13c) * 0.97;
   }
-  *(float *)(parameter1 + 0x13c) = floatValue1;
-  floatValue1 = *(float *)(parameter1 + 0x13c);
-  if (*(float *)(parameter1 + 0x13c) < 0.0) {
-    floatValue1 = -floatValue1;
+  *(float *)(arg1 + 0x13c) = fVal1;
+  fVal1 = *(float *)(arg1 + 0x13c);
+  if (*(float *)(arg1 + 0x13c) < 0.0) {
+    fVal1 = -fVal1;
   }
-  if (floatValue1 < 0.1) {
-    *(uint8_t *)(integerValue2 + 0x833) = 1;
+  if (fVal1 < 0.1) {
+    *(uint8_t *)(iVal2 + 0x833) = 1;
     return;
   }
-  floatValue1 = *(float *)(parameter1 + 0x13c);
-  if (*(float *)(parameter1 + 0x13c) < 0.0) {
-    floatValue1 = -floatValue1;
+  fVal1 = *(float *)(arg1 + 0x13c);
+  if (*(float *)(arg1 + 0x13c) < 0.0) {
+    fVal1 = -fVal1;
   }
-  byteValue3 = *(float *)(parameter1 + 0x13c) < 0.0;
-  if (0.0 <= floatValue4 - floatValue1) {
-    floatValue1 = *(float *)(parameter1 + 0x13c);
-    if (byteValue3) {
-      floatValue1 = -floatValue1;
+  bVal3 = *(float *)(arg1 + 0x13c) < 0.0;
+  if (0.0 <= fVal4 - fVal1) {
+    fVal1 = *(float *)(arg1 + 0x13c);
+    if (bVal3) {
+      fVal1 = -fVal1;
     }
-    floatValue4 = floatValue4 - floatValue1;
+    fVal4 = fVal4 - fVal1;
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x13c);
-    if (byteValue3) {
-      floatValue1 = -floatValue1;
+    fVal1 = *(float *)(arg1 + 0x13c);
+    if (bVal3) {
+      fVal1 = -fVal1;
     }
-    floatValue4 = -(floatValue4 - floatValue1);
+    fVal4 = -(fVal4 - fVal1);
   }
-  if (floatValue4 < 0.1) {
-    *(uint8_t *)(integerValue2 + 0x833) = 0;
+  if (fVal4 < 0.1) {
+    *(uint8_t *)(iVal2 + 0x833) = 0;
     return;
   }
-  *(uint8_t *)(integerValue2 + 0x833) = 0xff;
+  *(uint8_t *)(iVal2 + 0x833) = 0xff;
   return;
 }

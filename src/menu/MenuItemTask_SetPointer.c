@@ -3,7 +3,7 @@
  *
  * Name      : MenuItemTask_SetPointer
  * Module    : menu
- * Signature : void MenuItemTask_SetPointer(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void MenuItemTask_SetPointer(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "menu.h"
 
-void MenuItemTask_SetPointer(int32_t parameter1,uint32_t *parameter2)
+void MenuItemTask_SetPointer(int32_t arg1,uint32_t *arg2)
 {
-  *(uint32_t *)(parameter1 + 0x38) = *(uint32_t *)(parameter1 + 0x2c);
-  *(uint32_t *)(parameter1 + 0x3c) = *(uint32_t *)(parameter1 + 0x30);
-  *(uint32_t *)(parameter1 + 0x40) = *(uint32_t *)(parameter1 + 0x34);
-  *(uint32_t *)(parameter1 + 0x2c) = *parameter2;
-  *(uint32_t *)(parameter1 + 0x30) = parameter2[1];
-  *(uint32_t *)(parameter1 + 0x34) = parameter2[2];
+  *(uint32_t *)(arg1 + 0x38) = *(uint32_t *)(arg1 + 0x2c);
+  *(uint32_t *)(arg1 + 0x3c) = *(uint32_t *)(arg1 + 0x30);
+  *(uint32_t *)(arg1 + 0x40) = *(uint32_t *)(arg1 + 0x34);
+  *(uint32_t *)(arg1 + 0x2c) = *arg2;
+  *(uint32_t *)(arg1 + 0x30) = arg2[1];
+  *(uint32_t *)(arg1 + 0x34) = arg2[2];
   return;
 }

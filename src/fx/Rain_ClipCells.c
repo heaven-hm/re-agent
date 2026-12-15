@@ -3,7 +3,7 @@
  *
  * Name      : Rain_ClipCells
  * Module    : fx
- * Signature : void Rain_ClipCells(int32_t parameter1,double parameter2)
+ * Signature : void Rain_ClipCells(int32_t arg1,double arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,136 +15,136 @@
  */
 #include "fx.h"
 
-void Rain_ClipCells(int32_t parameter1,double parameter2)
+void Rain_ClipCells(int32_t arg1,double arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  uint32_t unsignedValue7;
-  double *doublePointer8;
-  double *doublePointer9;
-  long double floatValue10;
-  long double floatValue11;
-  long double floatValue12;
-  int32_t localValue_5c;
-  float localValue_58;
-  float localValue_54;
-  float localValue_50;
-  float localValue_4c;
-  float localValue_48;
-  float localValue_44;
-  float localValue_40;
-  float localValue_3c;
-  float localValue_38;
-  float localValue_34;
-  float localValue_30;
-  float localValue_2c;
-  float localValue_28;
-  float localValue_24;
-  uint32_t localValue_18;
-  uint32_t stackUnsignedValue_14;
-  double localValue_10;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
+  uint32_t uVal7;
+  double *dPtr8;
+  double *dPtr9;
+  long double fVal10;
+  long double fVal11;
+  long double fVal12;
+  int32_t local_5c;
+  float local_58;
+  float local_54;
+  float local_50;
+  float local_4c;
+  float local_48;
+  float local_44;
+  float local_40;
+  float local_3c;
+  float local_38;
+  float local_34;
+  float local_30;
+  float local_2c;
+  float local_28;
+  float local_24;
+  uint32_t local_18;
+  uint32_t stackU_14;
+  double local_10;
 
-  doublePointer8 = (double *)
-           ((*(int32_t *)(parameter1 + 0x5644) + 0x8b + *(int32_t *)(parameter1 + 0x5640) * 0x18) * 0x20 + parameter1
+  dPtr8 = (double *)
+           ((*(int32_t *)(arg1 + 0x5644) + 0x8b + *(int32_t *)(arg1 + 0x5640) * 0x18) * 0x20 + arg1
            );
-  integerValue1 = Display_GetMode();
-  integerValue1 = *(int32_t *)(integerValue1 + 4);
-  integerValue2 = Display_GetMode();
-  integerValue2 = *(int32_t *)(integerValue2 + 8);
-  localValue_5c = 10;
+  iVal1 = Display_GetMode();
+  iVal1 = *(int32_t *)(iVal1 + 4);
+  iVal2 = Display_GetMode();
+  iVal2 = *(int32_t *)(iVal2 + 8);
+  local_5c = 10;
   do {
-    integerValue5 = 10;
+    iVal5 = 10;
     do {
-      doublePointer9 = doublePointer8;
-      unsignedValue6 = 0x1f;
-      if ((*(uint8_t *)((int32_t)doublePointer9 + 0x1c) & 0x20) != 0) {
-        localValue_18 = *(uint32_t *)(doublePointer9 + 1);
-        stackUnsignedValue_14 = *(uint32_t *)((int32_t)doublePointer9 + 0xc);
-        floatValue10 = (long double)*doublePointer9 - (long double)_globalData_00bcab08;
-        floatValue11 = (long double)doublePointer9[1] - (long double)_globalData_00bcab10;
-        floatValue12 = (long double)parameter2 - (long double)_globalData_00bcab18;
-        localValue_50 = (float)((long double)globalData_00bcaae0 * floatValue10 +
-                          (long double)globalData_00bcaae4 * floatValue11 + (long double)_globalData_00bcaae8 * floatValue12);
-        localValue_4c = (float)((long double)_globalData_00bcaaec * floatValue10 +
-                          (long double)_globalData_00bcaaf0 * floatValue11 + (long double)_globalData_00bcaaf4 * floatValue12);
-        floatValue10 = (long double)globalData_00bcaaf8 * floatValue10 +
-                 (long double)globalData_00bcaafc * floatValue11 + (long double)globalData_00bcab00 * floatValue12;
-        localValue_48 = (float)floatValue10;
-        localValue_2c = localValue_50;
-        localValue_28 = localValue_4c;
-        localValue_24 = localValue_48;
-        if (floatValue10 <= (long double)0.0) {
-          unsignedValue7 = 0xfffffffe;
-          if (localValue_50 <= 0.0) {
-            unsignedValue7 = 0xfffffffb;
+      dPtr9 = dPtr8;
+      uVal6 = 0x1f;
+      if ((*(uint8_t *)((int32_t)dPtr9 + 0x1c) & 0x20) != 0) {
+        local_18 = *(uint32_t *)(dPtr9 + 1);
+        stackU_14 = *(uint32_t *)((int32_t)dPtr9 + 0xc);
+        fVal10 = (long double)*dPtr9 - (long double)_globalData_00bcab08;
+        fVal11 = (long double)dPtr9[1] - (long double)_globalData_00bcab10;
+        fVal12 = (long double)arg2 - (long double)_globalData_00bcab18;
+        local_50 = (float)((long double)globalData_00bcaae0 * fVal10 +
+                          (long double)globalData_00bcaae4 * fVal11 + (long double)_globalData_00bcaae8 * fVal12);
+        local_4c = (float)((long double)_globalData_00bcaaec * fVal10 +
+                          (long double)_globalData_00bcaaf0 * fVal11 + (long double)_globalData_00bcaaf4 * fVal12);
+        fVal10 = (long double)globalData_00bcaaf8 * fVal10 +
+                 (long double)globalData_00bcaafc * fVal11 + (long double)globalData_00bcab00 * fVal12;
+        local_48 = (float)fVal10;
+        local_2c = local_50;
+        local_28 = local_4c;
+        local_24 = local_48;
+        if (fVal10 <= (long double)0.0) {
+          uVal7 = 0xfffffffe;
+          if (local_50 <= 0.0) {
+            uVal7 = 0xfffffffb;
           }
-          unsignedValue7 = unsignedValue7 & 0x3f;
-          unsignedValue3 = 0xfffffffd;
-          if (localValue_4c <= 0.0) {
-            unsignedValue3 = 0xfffffff7;
+          uVal7 = uVal7 & 0x3f;
+          uVal3 = 0xfffffffd;
+          if (local_4c <= 0.0) {
+            uVal3 = 0xfffffff7;
           }
         }
         else {
-          TransContext_ProjectView(&localValue_58,&localValue_2c);
-          unsignedValue7 = ~(uint32_t)(0.0 < localValue_58) & 0x3f & ~((uint32_t)(0.0 < localValue_54) * 2) &
-                  ~((uint32_t)(localValue_58 < (float)integerValue1) * 4);
-          if ((float)integerValue2 <= localValue_54) {
-            unsignedValue3 = 0xffffffef;
+          TransContext_ProjectView(&local_58,&local_2c);
+          uVal7 = ~(uint32_t)(0.0 < local_58) & 0x3f & ~((uint32_t)(0.0 < local_54) * 2) &
+                  ~((uint32_t)(local_58 < (float)iVal1) * 4);
+          if ((float)iVal2 <= local_54) {
+            uVal3 = 0xffffffef;
           }
           else {
-            unsignedValue3 = 0xffffffe7;
+            uVal3 = 0xffffffe7;
           }
         }
-        localValue_10 = parameter2 + 73728.0;
-        localValue_18 = *(uint32_t *)(doublePointer9 + 1);
-        stackUnsignedValue_14 = *(uint32_t *)((int32_t)doublePointer9 + 0xc);
-        floatValue10 = (long double)*doublePointer9 - (long double)_globalData_00bcab08;
-        floatValue11 = (long double)doublePointer9[1] - (long double)_globalData_00bcab10;
-        floatValue12 = (long double)localValue_10 - (long double)_globalData_00bcab18;
-        localValue_44 = (float)(floatValue10 * (long double)globalData_00bcaae0 +
-                          floatValue11 * (long double)globalData_00bcaae4 + floatValue12 * (long double)_globalData_00bcaae8);
-        localValue_40 = (float)(floatValue10 * (long double)_globalData_00bcaaec +
-                          floatValue11 * (long double)_globalData_00bcaaf0 + floatValue12 * (long double)_globalData_00bcaaf4);
-        floatValue10 = floatValue10 * (long double)globalData_00bcaaf8 +
-                 floatValue11 * (long double)globalData_00bcaafc + floatValue12 * (long double)globalData_00bcab00;
-        localValue_3c = (float)floatValue10;
-        localValue_38 = localValue_44;
-        localValue_34 = localValue_40;
-        localValue_30 = localValue_3c;
-        if (floatValue10 <= (long double)0.0) {
-          unsignedValue4 = 0xfffffffe;
-          if (localValue_44 <= 0.0) {
-            unsignedValue4 = 0xfffffffb;
+        local_10 = arg2 + 73728.0;
+        local_18 = *(uint32_t *)(dPtr9 + 1);
+        stackU_14 = *(uint32_t *)((int32_t)dPtr9 + 0xc);
+        fVal10 = (long double)*dPtr9 - (long double)_globalData_00bcab08;
+        fVal11 = (long double)dPtr9[1] - (long double)_globalData_00bcab10;
+        fVal12 = (long double)local_10 - (long double)_globalData_00bcab18;
+        local_44 = (float)(fVal10 * (long double)globalData_00bcaae0 +
+                          fVal11 * (long double)globalData_00bcaae4 + fVal12 * (long double)_globalData_00bcaae8);
+        local_40 = (float)(fVal10 * (long double)_globalData_00bcaaec +
+                          fVal11 * (long double)_globalData_00bcaaf0 + fVal12 * (long double)_globalData_00bcaaf4);
+        fVal10 = fVal10 * (long double)globalData_00bcaaf8 +
+                 fVal11 * (long double)globalData_00bcaafc + fVal12 * (long double)globalData_00bcab00;
+        local_3c = (float)fVal10;
+        local_38 = local_44;
+        local_34 = local_40;
+        local_30 = local_3c;
+        if (fVal10 <= (long double)0.0) {
+          uVal4 = 0xfffffffe;
+          if (local_44 <= 0.0) {
+            uVal4 = 0xfffffffb;
           }
-          unsignedValue6 = 0xfffffffd;
-          if (localValue_40 <= 0.0) {
-            unsignedValue6 = 0xfffffff7;
+          uVal6 = 0xfffffffd;
+          if (local_40 <= 0.0) {
+            uVal6 = 0xfffffff7;
           }
-          unsignedValue6 = unsignedValue7 & unsignedValue3 & unsignedValue4 & unsignedValue6;
+          uVal6 = uVal7 & uVal3 & uVal4 & uVal6;
         }
         else {
-          TransContext_ProjectView(&localValue_58,&localValue_38);
-          unsignedValue6 = unsignedValue7 & unsignedValue3 & ~(uint32_t)(0.0 < localValue_58) & ~((uint32_t)(0.0 < localValue_54) * 2) &
-                  ~((uint32_t)(localValue_58 < (float)integerValue1) << 2);
-          if ((float)integerValue2 <= localValue_54) {
-            unsignedValue6 = unsignedValue6 & 0xffffffef;
+          TransContext_ProjectView(&local_58,&local_38);
+          uVal6 = uVal7 & uVal3 & ~(uint32_t)(0.0 < local_58) & ~((uint32_t)(0.0 < local_54) * 2) &
+                  ~((uint32_t)(local_58 < (float)iVal1) << 2);
+          if ((float)iVal2 <= local_54) {
+            uVal6 = uVal6 & 0xffffffef;
           }
           else {
-            unsignedValue6 = unsignedValue6 & 0xffffffe7;
+            uVal6 = uVal6 & 0xffffffe7;
           }
         }
-        *(float *)(doublePointer9 + 3) = (localValue_30 + localValue_24) * 0.5;
+        *(float *)(dPtr9 + 3) = (local_30 + local_24) * 0.5;
       }
-      *(uint32_t *)((int32_t)doublePointer9 + 0x1c) = unsignedValue6;
-      integerValue5 = integerValue5 + -1;
-      doublePointer8 = doublePointer9 + 4;
-    } while (integerValue5 != 0);
-    doublePointer8 = doublePointer9 + 0x3c;
-    localValue_5c = localValue_5c + -1;
-  } while (localValue_5c != 0);
+      *(uint32_t *)((int32_t)dPtr9 + 0x1c) = uVal6;
+      iVal5 = iVal5 + -1;
+      dPtr8 = dPtr9 + 4;
+    } while (iVal5 != 0);
+    dPtr8 = dPtr9 + 0x3c;
+    local_5c = local_5c + -1;
+  } while (local_5c != 0);
   return;
 }

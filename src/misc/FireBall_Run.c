@@ -3,7 +3,7 @@
  *
  * Name      : FireBall_Run
  * Module    : misc
- * Signature : void FireBall_Run(int32_t parameter1)
+ * Signature : void FireBall_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "misc.h"
 
-void FireBall_Run(int32_t parameter1)
+void FireBall_Run(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t stackIntegerValue_8;
+  int32_t iVal1;
+  int32_t stackI_8;
 
-  if (0 < *(int32_t *)(parameter1 + 0xfc)) {
-    *(int32_t *)(parameter1 + 0xfc) = *(int32_t *)(parameter1 + 0xfc) + -1;
+  if (0 < *(int32_t *)(arg1 + 0xfc)) {
+    *(int32_t *)(arg1 + 0xfc) = *(int32_t *)(arg1 + 0xfc) + -1;
     return;
   }
-  integerValue1 = ModelLod_GetTexAnimCount(**(uint32_t **)(parameter1 + 0x6c));
-  if (integerValue1 == 0) {
-    *(uint32_t *)(parameter1 + 0xf0) = 0xffffffff;
+  iVal1 = ModelLod_GetTexAnimCount(**(uint32_t **)(arg1 + 0x6c));
+  if (iVal1 == 0) {
+    *(uint32_t *)(arg1 + 0xf0) = 0xffffffff;
   }
   else {
-    integerValue1 = ModelLod_GetTexAnimFrames(**(uint32_t **)(parameter1 + 0x6c),0);
-    stackIntegerValue_8 = (int32_t)(int64_t)
-                    ROUND(((long double)(*(int32_t *)(parameter1 + 0xf8) - *(int32_t *)(parameter1 + 0xf4)) /
-                          (long double)*(int32_t *)(parameter1 + 0x108)) * (long double)integerValue1);
-    *(int32_t *)(parameter1 + 0xf0) = stackIntegerValue_8 % integerValue1;
+    iVal1 = ModelLod_GetTexAnimFrames(**(uint32_t **)(arg1 + 0x6c),0);
+    stackI_8 = (int32_t)(int64_t)
+                    ROUND(((long double)(*(int32_t *)(arg1 + 0xf8) - *(int32_t *)(arg1 + 0xf4)) /
+                          (long double)*(int32_t *)(arg1 + 0x108)) * (long double)iVal1);
+    *(int32_t *)(arg1 + 0xf0) = stackI_8 % iVal1;
   }
-  if (*(int32_t *)(parameter1 + 0xf4) == 0) {
-    QTask_FindType(parameter1);
+  if (*(int32_t *)(arg1 + 0xf4) == 0) {
+    QTask_FindType(arg1);
     return;
   }
-  *(int32_t *)(parameter1 + 0xf4) = *(int32_t *)(parameter1 + 0xf4) + -1;
+  *(int32_t *)(arg1 + 0xf4) = *(int32_t *)(arg1 + 0xf4) + -1;
   return;
 }

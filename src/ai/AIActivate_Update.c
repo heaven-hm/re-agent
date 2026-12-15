@@ -3,7 +3,7 @@
  *
  * Name      : AIActivate_Update
  * Module    : ai
- * Signature : void AIActivate_Update(uint32_t parameter1,int32_t parameter2)
+ * Signature : void AIActivate_Update(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "ai.h"
 
-void AIActivate_Update(uint32_t parameter1,int32_t parameter2)
+void AIActivate_Update(uint32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  char characterValue2;
+  int32_t iVal1;
+  char cVal2;
 
-  if (*(char *)(*(int32_t *)(parameter2 + 0x28) + 0x14) == '\0') {
-    HumanAI_SetWalk(parameter1);
+  if (*(char *)(*(int32_t *)(arg2 + 0x28) + 0x14) == '\0') {
+    HumanAI_SetWalk(arg1);
   }
   else {
     HumanAI_SetRun();
   }
-  integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  if (*(int32_t *)(integerValue1 + 0xc) == -1) {
-    if (*(int32_t *)(integerValue1 + 0x10) != -1) {
-      if (*(int32_t *)(integerValue1 + 0x10) == -1) {
+  iVal1 = *(int32_t *)(arg2 + 0x28);
+  if (*(int32_t *)(iVal1 + 0xc) == -1) {
+    if (*(int32_t *)(iVal1 + 0x10) != -1) {
+      if (*(int32_t *)(iVal1 + 0x10) == -1) {
         return;
       }
-      characterValue2 = HumanAI_RunTo(parameter1,*(int32_t *)(integerValue1 + 0x10),0,0);
-      if (characterValue2 == '\0') {
+      cVal2 = HumanAI_RunTo(arg1,*(int32_t *)(iVal1 + 0x10),0,0);
+      if (cVal2 == '\0') {
         return;
       }
-      *(uint32_t *)(*(int32_t *)(parameter2 + 0x28) + 0x10) = 0xffffffff;
+      *(uint32_t *)(*(int32_t *)(arg2 + 0x28) + 0x10) = 0xffffffff;
     }
-    HumanAI_EndAction(parameter1,parameter2);
+    HumanAI_EndAction(arg1,arg2);
   }
   else {
-    characterValue2 = HumanAI_RunTo(parameter1,*(int32_t *)(integerValue1 + 0xc),0,0);
-    if (characterValue2 != '\0') {
-      HumanAI_SetChannel(parameter1,4,(float)*(int32_t *)(*(int32_t *)(parameter2 + 0x28) + 8));
-      *(uint32_t *)(*(int32_t *)(parameter2 + 0x28) + 0xc) = 0xffffffff;
+    cVal2 = HumanAI_RunTo(arg1,*(int32_t *)(iVal1 + 0xc),0,0);
+    if (cVal2 != '\0') {
+      HumanAI_SetChannel(arg1,4,(float)*(int32_t *)(*(int32_t *)(arg2 + 0x28) + 8));
+      *(uint32_t *)(*(int32_t *)(arg2 + 0x28) + 0xc) = 0xffffffff;
       return;
     }
   }

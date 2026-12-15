@@ -3,7 +3,7 @@
  *
  * Name      : Car_Explode
  * Module    : vehicle
- * Signature : void Car_Explode(int32_t parameter1)
+ * Signature : void Car_Explode(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "vehicle.h"
 
-void Car_Explode(int32_t parameter1)
+void Car_Explode(int32_t arg1)
 {
-  *(uint8_t *)(parameter1 + 0x91c) = 1;
+  *(uint8_t *)(arg1 + 0x91c) = 1;
   return;
 }

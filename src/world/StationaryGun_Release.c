@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Release
  * Module    : world
- * Signature : void StationaryGun_Release(int32_t parameter1)
+ * Signature : void StationaryGun_Release(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void StationaryGun_Release(int32_t parameter1)
+void StationaryGun_Release(int32_t arg1)
 {
-  HumanView_ClearCamOverride(*(uint32_t *)(*(int32_t *)(parameter1 + 0x208) + 0x4ec));
-  *(uint32_t *)(parameter1 + 0x208) = 0;
-  *(uint8_t *)(parameter1 + 0x21c) = 0;
+  HumanView_ClearCamOverride(*(uint32_t *)(*(int32_t *)(arg1 + 0x208) + 0x4ec));
+  *(uint32_t *)(arg1 + 0x208) = 0;
+  *(uint8_t *)(arg1 + 0x21c) = 0;
   return;
 }

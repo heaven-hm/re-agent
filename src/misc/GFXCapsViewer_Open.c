@@ -17,10 +17,10 @@
 
 void GFXCapsViewer_Open(void)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
   globalData_00ba2028 = TaskType_New(string_GFXCapsViewer_0054ed2c,0x20,0x181,0,0);
-  unsignedValue1 = Level_GetDebugInfoEvent(GFXCapsViewer_GetCaps);
-  QTask_RemoveEventCallback(globalData_00ba2028,unsignedValue1);
+  uVal1 = Level_GetDebugInfoEvent(GFXCapsViewer_GetCaps);
+  QTask_RemoveEventCallback(globalData_00ba2028,uVal1);
   return;
 }

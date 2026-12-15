@@ -3,7 +3,7 @@
  *
  * Name      : FadeOut_SetRect
  * Module    : fadeout
- * Signature : void FadeOut_SetRect(int32_t parameter1)
+ * Signature : void FadeOut_SetRect(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "fadeout.h"
 
-void FadeOut_SetRect(int32_t parameter1)
+void FadeOut_SetRect(int32_t arg1)
 {
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  uint32_t local_c;
 
-  localValue_18 = globalData_00bcabb8;
-  localValue_14 = globalData_00bcabbc;
-  localValue_10 = _globalData_00bcabc0;
-  localValue_c = _globalData_00bcabc4;
-  Scene_SetRect(parameter1 + 0x30,&localValue_18);
+  local_18 = globalData_00bcabb8;
+  local_14 = globalData_00bcabbc;
+  local_10 = _globalData_00bcabc0;
+  local_c = _globalData_00bcabc4;
+  Scene_SetRect(arg1 + 0x30,&local_18);
   return;
 }

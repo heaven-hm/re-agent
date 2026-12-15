@@ -3,7 +3,7 @@
  *
  * Name      : MovieSubtitle_RegisterFont
  * Module    : misc
- * Signature : void MovieSubtitle_RegisterFont(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void MovieSubtitle_RegisterFont(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "misc.h"
 
-void MovieSubtitle_RegisterFont(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void MovieSubtitle_RegisterFont(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint8_t **unsignedPointerPointer3;
-  uint8_t *stackArrayOfPointers_418 [6];
-  uint8_t stackArray_400 [1024];
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint8_t **uPtrPtr3;
+  uint8_t *stackPtrArr_418 [6];
+  uint8_t stackArr_400 [1024];
 
-  unsignedValue1 = Script_GetArgInt(parameter3,0);
-  Script_GetArgString(parameter3,1,stackArray_400,0x400);
-  Movie_SetFont(parameter2,unsignedValue1,stackArray_400);
-  stackArrayOfPointers_418[0] = (uint8_t *)0x2;
-  stackArrayOfPointers_418[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_418[3] = (uint8_t *)0x40000000;
-  stackArrayOfPointers_418[4] = &globalData_00567c74;
-  unsignedPointerPointer3 = stackArrayOfPointers_418;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *parameter1 = *unsignedPointerPointer3;
-    unsignedPointerPointer3 = unsignedPointerPointer3 + 1;
-    parameter1 = parameter1 + 1;
+  uVal1 = Script_GetArgInt(arg3,0);
+  Script_GetArgString(arg3,1,stackArr_400,0x400);
+  Movie_SetFont(arg2,uVal1,stackArr_400);
+  stackPtrArr_418[0] = (uint8_t *)0x2;
+  stackPtrArr_418[2] = (uint8_t *)0x0;
+  stackPtrArr_418[3] = (uint8_t *)0x40000000;
+  stackPtrArr_418[4] = &globalData_00567c74;
+  uPtrPtr3 = stackPtrArr_418;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *arg1 = *uPtrPtr3;
+    uPtrPtr3 = uPtrPtr3 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Scroll
  * Module    : render
- * Signature : void Grid_Scroll(uint32_t *parameter1,int32_t parameter2)
+ * Signature : void Grid_Scroll(uint32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,64 +15,64 @@
  */
 #include "render.h"
 
-void Grid_Scroll(uint32_t *parameter1,int32_t parameter2)
+void Grid_Scroll(uint32_t *arg1,int32_t arg2)
 {
-  int16_t *shortPointer1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  uint32_t *unsignedPointer7;
-  int32_t localValue_8;
-  uint32_t localValue_4;
+  int16_t *sPtr1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  uint32_t *uPtr7;
+  int32_t local_8;
+  uint32_t local_4;
 
-  integerValue2 = (int32_t)parameter1;
-  unsignedValue5 = (uint32_t)*(int16_t *)((int32_t)parameter1 + 4);
-  unsignedPointer7 = (uint32_t *)((int32_t)parameter1 + 0x10);
-  if (0 < parameter2) {
-    shortPointer1 = (int16_t *)((int32_t)parameter1 + 6);
-    integerValue6 = 0;
-    parameter1 = unsignedPointer7;
-    if (0 < *shortPointer1 - parameter2) {
-      localValue_8 = parameter2 * 2;
-      parameter1 = (uint32_t *)(unsignedValue5 * parameter2 + (int32_t)unsignedPointer7);
+  iVal2 = (int32_t)arg1;
+  uVal5 = (uint32_t)*(int16_t *)((int32_t)arg1 + 4);
+  uPtr7 = (uint32_t *)((int32_t)arg1 + 0x10);
+  if (0 < arg2) {
+    sPtr1 = (int16_t *)((int32_t)arg1 + 6);
+    iVal6 = 0;
+    arg1 = uPtr7;
+    if (0 < *sPtr1 - arg2) {
+      local_8 = arg2 * 2;
+      arg1 = (uint32_t *)(uVal5 * arg2 + (int32_t)uPtr7);
       do {
-        *(uint16_t *)(*(int32_t *)(integerValue2 + 0xc) + integerValue6 * 2) =
-             *(uint16_t *)(localValue_8 + *(int32_t *)(integerValue2 + 0xc));
-        if (0 < (int32_t)unsignedValue5) {
-          unsignedPointer3 = unsignedPointer7;
-          localValue_4 = unsignedValue5;
+        *(uint16_t *)(*(int32_t *)(iVal2 + 0xc) + iVal6 * 2) =
+             *(uint16_t *)(local_8 + *(int32_t *)(iVal2 + 0xc));
+        if (0 < (int32_t)uVal5) {
+          uPtr3 = uPtr7;
+          local_4 = uVal5;
           do {
-            *(uint8_t *)unsignedPointer3 = *(uint8_t *)(((int32_t)parameter1 - (int32_t)unsignedPointer7) + (int32_t)unsignedPointer3);
-            unsignedPointer3 = (uint32_t *)((int32_t)unsignedPointer3 + 1);
-            localValue_4 = localValue_4 - 1;
-          } while (localValue_4 != 0);
+            *(uint8_t *)uPtr3 = *(uint8_t *)(((int32_t)arg1 - (int32_t)uPtr7) + (int32_t)uPtr3);
+            uPtr3 = (uint32_t *)((int32_t)uPtr3 + 1);
+            local_4 = local_4 - 1;
+          } while (local_4 != 0);
         }
-        unsignedPointer7 = (uint32_t *)((int32_t)unsignedPointer7 + unsignedValue5);
-        parameter1 = (uint32_t *)((int32_t)parameter1 + unsignedValue5);
-        integerValue6 = integerValue6 + 1;
-        localValue_8 = localValue_8 + 2;
-      } while (integerValue6 < *(int16_t *)(integerValue2 + 6) - parameter2);
-      parameter1 = unsignedPointer7;
+        uPtr7 = (uint32_t *)((int32_t)uPtr7 + uVal5);
+        arg1 = (uint32_t *)((int32_t)arg1 + uVal5);
+        iVal6 = iVal6 + 1;
+        local_8 = local_8 + 2;
+      } while (iVal6 < *(int16_t *)(iVal2 + 6) - arg2);
+      arg1 = uPtr7;
     }
-    if (integerValue6 < *(int16_t *)(integerValue2 + 6)) {
+    if (iVal6 < *(int16_t *)(iVal2 + 6)) {
       do {
-        *(uint16_t *)(*(int32_t *)(integerValue2 + 0xc) + integerValue6 * 2) = 0;
-        if (0 < (int32_t)unsignedValue5) {
-          unsignedPointer7 = parameter1;
-          for (unsignedValue4 = unsignedValue5 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-            *unsignedPointer7 = 0;
-            unsignedPointer7 = unsignedPointer7 + 1;
+        *(uint16_t *)(*(int32_t *)(iVal2 + 0xc) + iVal6 * 2) = 0;
+        if (0 < (int32_t)uVal5) {
+          uPtr7 = arg1;
+          for (uVal4 = uVal5 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+            *uPtr7 = 0;
+            uPtr7 = uPtr7 + 1;
           }
-          for (unsignedValue4 = unsignedValue5 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-            *(uint8_t *)unsignedPointer7 = 0;
-            unsignedPointer7 = (uint32_t *)((int32_t)unsignedPointer7 + 1);
+          for (uVal4 = uVal5 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+            *(uint8_t *)uPtr7 = 0;
+            uPtr7 = (uint32_t *)((int32_t)uPtr7 + 1);
           }
         }
-        parameter1 = (uint32_t *)((int32_t)parameter1 + unsignedValue5);
-        integerValue6 = integerValue6 + 1;
-      } while (integerValue6 < *(int16_t *)(integerValue2 + 6));
+        arg1 = (uint32_t *)((int32_t)arg1 + uVal5);
+        iVal6 = iVal6 + 1;
+      } while (iVal6 < *(int16_t *)(iVal2 + 6));
     }
   }
   return;

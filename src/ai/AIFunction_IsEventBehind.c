@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_IsEventBehind
  * Module    : ai
- * Signature : void AIFunction_IsEventBehind(uint32_t *parameter1)
+ * Signature : void AIFunction_IsEventBehind(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,48 +15,48 @@
  */
 #include "ai.h"
 
-void AIFunction_IsEventBehind(uint32_t *parameter1)
+void AIFunction_IsEventBehind(uint32_t *arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
-  uint8_t **unsignedPointerPointer4;
-  uint8_t *localValue_20 [7];
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
+  uint8_t **uPtrPtr4;
+  uint8_t *local_20 [7];
 
-  unsignedPointer1 = (uint32_t *)*globalData_005bda60;
-  unsignedPointer2 = *(uint32_t **)*globalData_005bda60;
+  uPtr1 = (uint32_t *)*globalData_005bda60;
+  uPtr2 = *(uint32_t **)*globalData_005bda60;
   while( true ) {
-    if (unsignedPointer2 == (uint32_t *)0x0) {
-      localValue_20[0] = (uint8_t *)0x0;
-      localValue_20[2] = (uint8_t *)0x0;
-      localValue_20[3] = (uint8_t *)0x0;
-      localValue_20[4] = &globalData_00567c74;
-      unsignedPointerPointer4 = localValue_20;
-      for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-        *parameter1 = *unsignedPointerPointer4;
-        unsignedPointerPointer4 = unsignedPointerPointer4 + 1;
-        parameter1 = parameter1 + 1;
+    if (uPtr2 == (uint32_t *)0x0) {
+      local_20[0] = (uint8_t *)0x0;
+      local_20[2] = (uint8_t *)0x0;
+      local_20[3] = (uint8_t *)0x0;
+      local_20[4] = &globalData_00567c74;
+      uPtrPtr4 = local_20;
+      for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+        *arg1 = *uPtrPtr4;
+        uPtrPtr4 = uPtrPtr4 + 1;
+        arg1 = arg1 + 1;
       }
       return;
     }
     if ((double)*(float *)(globalData_005bda58 + 0x88) *
-        (*(double *)(unsignedPointer1 + 6) - *(double *)(globalData_005bda58 + 0x40)) +
+        (*(double *)(uPtr1 + 6) - *(double *)(globalData_005bda58 + 0x40)) +
         (double)*(float *)(globalData_005bda58 + 0x7c) *
-        (*(double *)(unsignedPointer1 + 4) - *(double *)(globalData_005bda58 + 0x38)) +
+        (*(double *)(uPtr1 + 4) - *(double *)(globalData_005bda58 + 0x38)) +
         (double)*(float *)(globalData_005bda58 + 0x94) *
-        (*(double *)(unsignedPointer1 + 8) - *(double *)(globalData_005bda58 + 0x48)) < 0.0) break;
-    unsignedPointer1 = unsignedPointer2;
-    unsignedPointer2 = (uint32_t *)*unsignedPointer2;
+        (*(double *)(uPtr1 + 8) - *(double *)(globalData_005bda58 + 0x48)) < 0.0) break;
+    uPtr1 = uPtr2;
+    uPtr2 = (uint32_t *)*uPtr2;
   }
-  localValue_20[0] = (uint8_t *)0x1;
-  localValue_20[2] = (uint8_t *)0x0;
-  localValue_20[3] = (uint8_t *)0x3ff00000;
-  localValue_20[4] = &globalData_00567c74;
-  unsignedPointerPointer4 = localValue_20;
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *parameter1 = *unsignedPointerPointer4;
-    unsignedPointerPointer4 = unsignedPointerPointer4 + 1;
-    parameter1 = parameter1 + 1;
+  local_20[0] = (uint8_t *)0x1;
+  local_20[2] = (uint8_t *)0x0;
+  local_20[3] = (uint8_t *)0x3ff00000;
+  local_20[4] = &globalData_00567c74;
+  uPtrPtr4 = local_20;
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *arg1 = *uPtrPtr4;
+    uPtrPtr4 = uPtrPtr4 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : CameraBase_Create
  * Module    : camera
- * Signature : void CameraBase_Create(uint32_t parameter1)
+ * Signature : void CameraBase_Create(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "camera.h"
 
-void CameraBase_Create(uint32_t parameter1)
+void CameraBase_Create(uint32_t arg1)
 {
-  _globalData_00a758b8 = parameter1;
+  _globalData_00a758b8 = arg1;
   return;
 }

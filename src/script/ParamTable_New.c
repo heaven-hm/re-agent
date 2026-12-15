@@ -3,7 +3,7 @@
  *
  * Name      : ParamTable_New
  * Module    : script
- * Signature : void ParamTable_New(int32_t parameter1)
+ * Signature : void ParamTable_New(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "script.h"
 
-void ParamTable_New(int32_t parameter1)
+void ParamTable_New(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
-  unsignedPointer1 = (uint32_t *)Mem_Alloc(parameter1 * 0x10 + 0xc,4);
-  unsignedPointer1[1] = parameter1;
-  *unsignedPointer1 = 0;
-  unsignedPointer1[2] = unsignedPointer1 + 3;
+  uPtr1 = (uint32_t *)Mem_Alloc(arg1 * 0x10 + 0xc,4);
+  uPtr1[1] = arg1;
+  *uPtr1 = 0;
+  uPtr1[2] = uPtr1 + 3;
   return;
 }

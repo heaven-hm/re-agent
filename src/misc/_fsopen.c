@@ -3,7 +3,7 @@
  *
  * Name      : _fsopen
  * Module    : misc
- * Signature : void _fsopen(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void _fsopen(uint32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "misc.h"
 
-void _fsopen(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+void _fsopen(uint32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = Unresolved_004A70DF();
-  if (integerValue1 == 0) {
+  iVal1 = Unresolved_004A70DF();
+  if (iVal1 == 0) {
     return;
   }
-  Unresolved_004A6F6F(parameter1,parameter2,parameter3,integerValue1);
+  Unresolved_004A6F6F(arg1,arg2,arg3,iVal1);
   return;
 }

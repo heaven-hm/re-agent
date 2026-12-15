@@ -3,7 +3,7 @@
  *
  * Name      : Human_GunshotHandler
  * Module    : human
- * Signature : void Human_GunshotHandler(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void Human_GunshotHandler(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,88 +15,88 @@
  */
 #include "human.h"
 
-void Human_GunshotHandler(int32_t parameter1,uint32_t *parameter2)
+void Human_GunshotHandler(int32_t arg1,uint32_t *arg2)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  uint8_t *unsignedPointer5;
-  int32_t integerValue6;
-  uint32_t *unsignedPointer7;
-  int32_t stackIntegerValue_338;
-  uint32_t stackUnsignedValue_334;
-  uint32_t stackUnsignedValue_330;
-  uint32_t stackUnsignedValue_32c;
-  uint32_t stackUnsignedValue_328;
-  uint8_t *stackUnsignedPointer_324;
-  uint32_t stackUnsignedValue_320;
-  int32_t stackIntegerValue_31c;
-  uint32_t stackArray_318 [6];
-  uint8_t stackArray_300 [768];
+  char cVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  uint8_t *uPtr5;
+  int32_t iVal6;
+  uint32_t *uPtr7;
+  int32_t stackI_338;
+  uint32_t stackU_334;
+  uint32_t stackU_330;
+  uint32_t stackU_32c;
+  uint32_t stackU_328;
+  uint8_t *stackUPtr_324;
+  uint32_t stackU_320;
+  int32_t stackI_31c;
+  uint32_t stackArr_318 [6];
+  uint8_t stackArr_300 [768];
 
-  if ((int32_t *)parameter2[2] != (int32_t *)0x0) {
-    integerValue3 = *(int32_t *)parameter2[2];
-    integerValue6 = 1;
-    if (integerValue3 == parameter1) {
+  if ((int32_t *)arg2[2] != (int32_t *)0x0) {
+    iVal3 = *(int32_t *)arg2[2];
+    iVal6 = 1;
+    if (iVal3 == arg1) {
       return;
     }
-    if (integerValue3 != 0) {
-      unsignedValue2 = Human_GetType();
-      characterValue1 = TaskType_IsA(*(uint16_t *)(integerValue3 + 0x1c),unsignedValue2);
-      if (characterValue1 != '\0') {
-        integerValue6 = *(int32_t *)(integerValue3 + 0xfc);
+    if (iVal3 != 0) {
+      uVal2 = Human_GetType();
+      cVal1 = TaskType_IsA(*(uint16_t *)(iVal3 + 0x1c),uVal2);
+      if (cVal1 != '\0') {
+        iVal6 = *(int32_t *)(iVal3 + 0xfc);
       }
     }
-    if (*(int32_t *)(parameter1 + 0xfc) == integerValue6) {
+    if (*(int32_t *)(arg1 + 0xfc) == iVal6) {
       return;
     }
   }
-  unsignedValue2 = *parameter2;
-  unsignedPointer4 = (uint32_t *)(parameter1 + 0x20);
-  unsignedPointer7 = stackArray_318;
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer7 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer7 = unsignedPointer7 + 1;
+  uVal2 = *arg2;
+  uPtr4 = (uint32_t *)(arg1 + 0x20);
+  uPtr7 = stackArr_318;
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr7 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr7 = uPtr7 + 1;
   }
-  stackIntegerValue_338 = GunShot_FindNear(stackArray_300,0x20,unsignedValue2,stackArray_318);
-  if (0 < stackIntegerValue_338) {
-    unsignedPointer5 = stackArray_300;
+  stackI_338 = GunShot_FindNear(stackArr_300,0x20,uVal2,stackArr_318);
+  if (0 < stackI_338) {
+    uPtr5 = stackArr_300;
     do {
-      characterValue1 = Human_IsPlayer(parameter1);
-      if (characterValue1 == '\0') {
-        stackUnsignedValue_320 = *parameter2;
-        stackUnsignedValue_334 = 0x14;
-        stackUnsignedValue_330 = 1;
-        stackUnsignedValue_32c = 0x46;
-        stackUnsignedValue_328 = 0x46000000;
-        stackUnsignedPointer_324 = unsignedPointer5;
-        if ((int32_t *)parameter2[2] == (int32_t *)0x0) {
-          stackIntegerValue_31c = 0;
+      cVal1 = Human_IsPlayer(arg1);
+      if (cVal1 == '\0') {
+        stackU_320 = *arg2;
+        stackU_334 = 0x14;
+        stackU_330 = 1;
+        stackU_32c = 0x46;
+        stackU_328 = 0x46000000;
+        stackUPtr_324 = uPtr5;
+        if ((int32_t *)arg2[2] == (int32_t *)0x0) {
+          stackI_31c = 0;
         }
         else {
-          stackIntegerValue_31c = *(int32_t *)parameter2[2];
-          if (stackIntegerValue_31c != 0) {
-            stackUnsignedValue_330 = Human_GetTeam(stackIntegerValue_31c);
+          stackI_31c = *(int32_t *)arg2[2];
+          if (stackI_31c != 0) {
+            stackU_330 = Human_GetTeam(stackI_31c);
           }
         }
-        HumanAI_Broadcast(&stackUnsignedValue_334);
+        HumanAI_Broadcast(&stackU_334);
       }
       else {
-        integerValue3 = Flow_GetFrames();
-        if (*(int32_t *)(parameter1 + 0x848) < integerValue3) {
-          integerValue3 = Sound_Play(parameter1,string_gunshotmiss_0053f420);
-          if (integerValue3 != 0) {
-            Sound_SetPos(integerValue3,unsignedPointer5);
+        iVal3 = Flow_GetFrames();
+        if (*(int32_t *)(arg1 + 0x848) < iVal3) {
+          iVal3 = Sound_Play(arg1,string_gunshotmiss_0053f420);
+          if (iVal3 != 0) {
+            Sound_SetPos(iVal3,uPtr5);
           }
-          integerValue3 = Flow_GetFrames();
-          *(int32_t *)(parameter1 + 0x848) = integerValue3 + 5;
+          iVal3 = Flow_GetFrames();
+          *(int32_t *)(arg1 + 0x848) = iVal3 + 5;
         }
       }
-      unsignedPointer5 = unsignedPointer5 + 0x18;
-      stackIntegerValue_338 = stackIntegerValue_338 + -1;
-    } while (stackIntegerValue_338 != 0);
+      uPtr5 = uPtr5 + 0x18;
+      stackI_338 = stackI_338 + -1;
+    } while (stackI_338 != 0);
   }
   return;
 }

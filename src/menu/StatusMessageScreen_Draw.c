@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_Draw
  * Module    : menu
- * Signature : void StatusMessageScreen_Draw(int32_t parameter1)
+ * Signature : void StatusMessageScreen_Draw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "menu.h"
 
-void StatusMessageScreen_Draw(int32_t parameter1)
+void StatusMessageScreen_Draw(int32_t arg1)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  char *codePointer4;
-  int32_t integerValue5;
-  float stackFloatValue_10;
+  float fVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  char *cPtr4;
+  int32_t iVal5;
+  float stackF_10;
 
   Game_Get();
   Game_Get();
-  integerValue2 = Display_GetMode();
-  integerValue2 = *(int32_t *)(integerValue2 + 4);
-  integerValue3 = Display_GetMode();
-  integerValue3 = *(int32_t *)(integerValue3 + 8);
-  integerValue5 = 0;
-  floatValue1 = (float)integerValue2 * 0.015625;
-  codePointer4 = (char *)(parameter1 + 0x40);
-  stackFloatValue_10 = (float)integerValue3 * 0.020833334;
+  iVal2 = Display_GetMode();
+  iVal2 = *(int32_t *)(iVal2 + 4);
+  iVal3 = Display_GetMode();
+  iVal3 = *(int32_t *)(iVal3 + 8);
+  iVal5 = 0;
+  fVal1 = (float)iVal2 * 0.015625;
+  cPtr4 = (char *)(arg1 + 0x40);
+  stackF_10 = (float)iVal3 * 0.020833334;
   do {
-    if (*codePointer4 != '\0') {
-      integerValue2 = StatusMessageScreen_GetMessage(parameter1,integerValue5);
-      if (*(char *)(integerValue2 + 0x1c6) == '\0') {
-        StatusMessageScreen_DrawLine(parameter1,integerValue5,floatValue1,stackFloatValue_10);
+    if (*cPtr4 != '\0') {
+      iVal2 = StatusMessageScreen_GetMessage(arg1,iVal5);
+      if (*(char *)(iVal2 + 0x1c6) == '\0') {
+        StatusMessageScreen_DrawLine(arg1,iVal5,fVal1,stackF_10);
       }
       else {
-        StatusMessageScreen_DrawPlainLine(parameter1,integerValue5,floatValue1,(float)integerValue3 * 0.8645833);
+        StatusMessageScreen_DrawPlainLine(arg1,iVal5,fVal1,(float)iVal3 * 0.8645833);
       }
-      stackFloatValue_10 = stackFloatValue_10 + 42.0;
+      stackF_10 = stackF_10 + 42.0;
     }
-    integerValue5 = integerValue5 + 1;
-    codePointer4 = codePointer4 + 0x102c;
-  } while (integerValue5 < 0x18);
+    iVal5 = iVal5 + 1;
+    cPtr4 = cPtr4 + 0x102c;
+  } while (iVal5 < 0x18);
   return;
 }

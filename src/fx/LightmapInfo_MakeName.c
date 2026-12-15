@@ -3,7 +3,7 @@
  *
  * Name      : LightmapInfo_MakeName
  * Module    : fx
- * Signature : void LightmapInfo_MakeName(int32_t parameter1)
+ * Signature : void LightmapInfo_MakeName(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "fx.h"
 
-void LightmapInfo_MakeName(int32_t parameter1)
+void LightmapInfo_MakeName(int32_t arg1)
 {
-  bool byteValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  uint8_t localValue_100 [256];
+  bool bVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  uint8_t local_100 [256];
 
-  integerValue4 = 0;
+  iVal4 = 0;
   do {
-    byteValue1 = false;
-    Game_DataSymbolLoad(localValue_100,string_s_05d_0054f090,&globalPointer_globalData_0054f098,integerValue4);
-    globalData_00a83b24 = localValue_100;
+    bVal1 = false;
+    Game_DataSymbolLoad(local_100,string_s_05d_0054f090,&globalPointer_globalData_0054f098,iVal4);
+    globalData_00a83b24 = local_100;
     globalData_00a83978 = 0;
-    unsignedValue2 = Lightmap_GetDir(WeatherWaterSky_Invoke6,0);
-    File_ScanDir(unsignedValue2);
-    integerValue5 = 0;
+    uVal2 = Lightmap_GetDir(WeatherWaterSky_Invoke6,0);
+    File_ScanDir(uVal2);
+    iVal5 = 0;
     if (0 < globalData_00a83a08) {
       do {
-        integerValue3 = Unresolved_004A5BB0(*(int32_t *)(*(int32_t *)(globalData_00a83a04 + integerValue5 * 4) * globalData_00a83a10 +
-                                            globalData_00a83a00) + 0x78,localValue_100);
-        if (integerValue3 != 0) {
-          byteValue1 = true;
+        iVal3 = Unresolved_004A5BB0(*(int32_t *)(*(int32_t *)(globalData_00a83a04 + iVal5 * 4) * globalData_00a83a10 +
+                                            globalData_00a83a00) + 0x78,local_100);
+        if (iVal3 != 0) {
+          bVal1 = true;
           break;
         }
-        integerValue5 = integerValue5 + 1;
-      } while (integerValue5 < globalData_00a83a08);
+        iVal5 = iVal5 + 1;
+      } while (iVal5 < globalData_00a83a08);
     }
-    if ((globalData_00a83978 == 0) && (!byteValue1)) {
-      Game_DataSymbolLoad(parameter1 + 0x78,string_s_05d_0054f090,&globalPointer_globalData_0054f098,integerValue4);
+    if ((globalData_00a83978 == 0) && (!bVal1)) {
+      Game_DataSymbolLoad(arg1 + 0x78,string_s_05d_0054f090,&globalPointer_globalData_0054f098,iVal4);
       return;
     }
-    integerValue4 = integerValue4 + 1;
+    iVal4 = iVal4 + 1;
   } while( true );
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PopSymbol
  * Module    : qtask
- * Signature : uint32_t Qvm_PopSymbol(char *parameter1,uint32_t parameter2)
+ * Signature : uint32_t Qvm_PopSymbol(char *arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,57 +15,57 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_PopSymbol(char *parameter1,uint32_t parameter2)
+uint32_t Qvm_PopSymbol(char *arg1,uint32_t arg2)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  char *codePointer6;
-  char *codePointer7;
-  uint8_t localValue_4 [4];
+  char cVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  char *cPtr6;
+  char *cPtr7;
+  uint8_t local_4 [4];
 
-  codePointer7 = parameter1;
-  integerValue3 = *(int32_t *)(*(int32_t *)(parameter1 + 0x28) + *(int32_t *)(parameter1 + 0x1c) * 4);
-  if (integerValue3 == 6) {
-    unsignedValue2 = Qvm_Pop(parameter1,parameter2,0,0);
-    return unsignedValue2;
+  cPtr7 = arg1;
+  iVal3 = *(int32_t *)(*(int32_t *)(arg1 + 0x28) + *(int32_t *)(arg1 + 0x1c) * 4);
+  if (iVal3 == 6) {
+    uVal2 = Qvm_Pop(arg1,arg2,0,0);
+    return uVal2;
   }
-  if (integerValue3 == 4) {
-    Qvm_PopString(parameter1,&parameter1,localValue_4,4);
-    integerValue3 = Script_FindSymbol(parameter1,parameter2);
-    if (integerValue3 != 0) {
+  if (iVal3 == 4) {
+    Qvm_PopString(arg1,&arg1,local_4,4);
+    iVal3 = Script_FindSymbol(arg1,arg2);
+    if (iVal3 != 0) {
       return 1;
     }
-    unsignedValue2 = *(uint32_t *)(codePointer7 + 0x14);
-    codePointer7[0x20] = '\a';
-    codePointer7[0x21] = '\0';
-    codePointer7[0x22] = '\0';
-    codePointer7[0x23] = '\0';
-    *(uint32_t *)(codePointer7 + 0x10) = unsignedValue2;
-    Qvm_PushString(codePointer7,parameter1,4);
-    unsignedValue4 = 0xffffffff;
+    uVal2 = *(uint32_t *)(cPtr7 + 0x14);
+    cPtr7[0x20] = '\a';
+    cPtr7[0x21] = '\0';
+    cPtr7[0x22] = '\0';
+    cPtr7[0x23] = '\0';
+    *(uint32_t *)(cPtr7 + 0x10) = uVal2;
+    Qvm_PushString(cPtr7,arg1,4);
+    uVal4 = 0xffffffff;
     do {
-      codePointer6 = parameter1;
-      if (unsignedValue4 == 0) break;
-      unsignedValue4 = unsignedValue4 - 1;
-      codePointer6 = parameter1 + 1;
-      characterValue1 = *parameter1;
-      parameter1 = codePointer6;
-    } while (characterValue1 != '\0');
-    unsignedValue4 = ~unsignedValue4;
-    codePointer6 = codePointer6 + -unsignedValue4;
-    codePointer7 = codePointer7 + 0x68;
-    for (unsignedValue5 = unsignedValue4 >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-      *(uint32_t *)codePointer7 = *(uint32_t *)codePointer6;
-      codePointer6 = codePointer6 + 4;
-      codePointer7 = codePointer7 + 4;
+      cPtr6 = arg1;
+      if (uVal4 == 0) break;
+      uVal4 = uVal4 - 1;
+      cPtr6 = arg1 + 1;
+      cVal1 = *arg1;
+      arg1 = cPtr6;
+    } while (cVal1 != '\0');
+    uVal4 = ~uVal4;
+    cPtr6 = cPtr6 + -uVal4;
+    cPtr7 = cPtr7 + 0x68;
+    for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+      *(uint32_t *)cPtr7 = *(uint32_t *)cPtr6;
+      cPtr6 = cPtr6 + 4;
+      cPtr7 = cPtr7 + 4;
     }
-    for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-      *codePointer7 = *codePointer6;
-      codePointer6 = codePointer6 + 1;
-      codePointer7 = codePointer7 + 1;
+    for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+      *cPtr7 = *cPtr6;
+      cPtr6 = cPtr6 + 1;
+      cPtr7 = cPtr7 + 1;
     }
   }
   return 0;

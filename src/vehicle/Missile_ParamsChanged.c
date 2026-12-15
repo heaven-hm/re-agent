@@ -3,7 +3,7 @@
  *
  * Name      : Missile_ParamsChanged
  * Module    : vehicle
- * Signature : void Missile_ParamsChanged(int32_t parameter1)
+ * Signature : void Missile_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,112 +15,112 @@
  */
 #include "vehicle.h"
 
-void Missile_ParamsChanged(int32_t parameter1)
+void Missile_ParamsChanged(int32_t arg1)
 {
-  char *codePointer1;
-  float floatValue2;
-  char characterValue3;
-  int32_t *pointerValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  int32_t integerValue7;
-  uint32_t unsignedValue8;
-  uint32_t *unsignedPointer9;
-  char *codePointer10;
-  uint32_t *unsignedPointer11;
-  uint32_t *unsignedPointer12;
-  char *codePointer13;
-  long double floatValue14;
+  char *cPtr1;
+  float fVal2;
+  char cVal3;
+  int32_t *ptrVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  int32_t iVal7;
+  uint32_t uVal8;
+  uint32_t *uPtr9;
+  char *cPtr10;
+  uint32_t *uPtr11;
+  uint32_t *uPtr12;
+  char *cPtr13;
+  long double fVal14;
   char acStack_100 [128];
-  uint8_t stackArray_80 [128];
+  uint8_t stackArr_80 [128];
 
-  codePointer1 = (char *)(parameter1 + 0x154);
-  unsignedPointer9 = (uint32_t *)(parameter1 + 0x70);
-  unsignedPointer12 = (uint32_t *)(parameter1 + 0x18c);
-  for (integerValue7 = 10; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-    *unsignedPointer12 = *unsignedPointer9;
-    unsignedPointer9 = unsignedPointer9 + 1;
-    unsignedPointer12 = unsignedPointer12 + 1;
+  cPtr1 = (char *)(arg1 + 0x154);
+  uPtr9 = (uint32_t *)(arg1 + 0x70);
+  uPtr12 = (uint32_t *)(arg1 + 0x18c);
+  for (iVal7 = 10; iVal7 != 0; iVal7 = iVal7 + -1) {
+    *uPtr12 = *uPtr9;
+    uPtr9 = uPtr9 + 1;
+    uPtr12 = uPtr12 + 1;
   }
-  integerValue7 = VirModel_Find(codePointer1);
-  Vehicle_DeleteParts(parameter1);
-  if (integerValue7 == 0) {
-    if ((*codePointer1 != '\0') && (*(char *)(parameter1 + 0x155) != '*')) {
-      Game_DataSymbolLoad(stackArray_80,string_Model_s_not_available_0053bcac,codePointer1);
-      unsignedValue6 = 0xffffffff;
-      codePointer10 = codePointer1;
+  iVal7 = VirModel_Find(cPtr1);
+  Vehicle_DeleteParts(arg1);
+  if (iVal7 == 0) {
+    if ((*cPtr1 != '\0') && (*(char *)(arg1 + 0x155) != '*')) {
+      Game_DataSymbolLoad(stackArr_80,string_Model_s_not_available_0053bcac,cPtr1);
+      uVal6 = 0xffffffff;
+      cPtr10 = cPtr1;
       do {
-        codePointer13 = codePointer10;
-        if (unsignedValue6 == 0) break;
-        unsignedValue6 = unsignedValue6 - 1;
-        codePointer13 = codePointer10 + 1;
-        characterValue3 = *codePointer10;
-        codePointer10 = codePointer13;
-      } while (characterValue3 != '\0');
-      unsignedValue6 = ~unsignedValue6;
-      codePointer10 = codePointer13 + -unsignedValue6;
-      codePointer13 = acStack_100;
-      for (unsignedValue8 = unsignedValue6 >> 2; unsignedValue8 != 0; unsignedValue8 = unsignedValue8 - 1) {
-        *(uint32_t *)codePointer13 = *(uint32_t *)codePointer10;
-        codePointer10 = codePointer10 + 4;
-        codePointer13 = codePointer13 + 4;
+        cPtr13 = cPtr10;
+        if (uVal6 == 0) break;
+        uVal6 = uVal6 - 1;
+        cPtr13 = cPtr10 + 1;
+        cVal3 = *cPtr10;
+        cPtr10 = cPtr13;
+      } while (cVal3 != '\0');
+      uVal6 = ~uVal6;
+      cPtr10 = cPtr13 + -uVal6;
+      cPtr13 = acStack_100;
+      for (uVal8 = uVal6 >> 2; uVal8 != 0; uVal8 = uVal8 - 1) {
+        *(uint32_t *)cPtr13 = *(uint32_t *)cPtr10;
+        cPtr10 = cPtr10 + 4;
+        cPtr13 = cPtr13 + 4;
       }
-      for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-        *codePointer13 = *codePointer10;
-        codePointer10 = codePointer10 + 1;
-        codePointer13 = codePointer13 + 1;
+      for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+        *cPtr13 = *cPtr10;
+        cPtr10 = cPtr10 + 1;
+        cPtr13 = cPtr13 + 1;
       }
-      Game_DataSymbolLoad(codePointer1,string_s_0053bca0,acStack_100);
+      Game_DataSymbolLoad(cPtr1,string_s_0053bca0,acStack_100);
     }
   }
   else {
-    RigidDynCubeObj_SetModel(parameter1,integerValue7);
-    unsignedValue5 = PhysicsObjType_Find(codePointer1);
-    PhysicsObj_SetPhysType(parameter1,unsignedValue5);
+    RigidDynCubeObj_SetModel(arg1,iVal7);
+    uVal5 = PhysicsObjType_Find(cPtr1);
+    PhysicsObj_SetPhysType(arg1,uVal5);
   }
-  *(uint32_t *)(parameter1 + 0x730) = *(uint32_t *)(parameter1 + 0x740);
-  *(uint32_t *)(parameter1 + 0x720) = *(uint32_t *)(parameter1 + 0x740);
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue2 = *(float *)(parameter1 + 0xa0);
+  *(uint32_t *)(arg1 + 0x730) = *(uint32_t *)(arg1 + 0x740);
+  *(uint32_t *)(arg1 + 0x720) = *(uint32_t *)(arg1 + 0x740);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal2 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue2 = *(float *)(parameter1 + 0x9c);
+    fVal2 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue2) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue2 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal2) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal2 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue2 = *(float *)(parameter1 + 0x9c);
+      fVal2 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue2 = *(float *)(parameter1 + 0x98);
+    fVal2 = *(float *)(arg1 + 0x98);
   }
-  floatValue14 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
-  unsignedValue5 = Game_GetWorld(parameter1,parameter1 + 0x168,(float)(floatValue14 * (long double)floatValue2));
-  DynCube_Move(unsignedValue5);
-  Vehicle_NewParts(parameter1);
-  unsignedPointer11 = *(uint32_t **)(*(int32_t *)(parameter1 + 0xe8) + 8);
-  if ((*unsignedPointer11 != 0) && (unsignedPointer11 != (uint32_t *)0x0)) {
+  fVal14 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
+  uVal5 = Game_GetWorld(arg1,arg1 + 0x168,(float)(fVal14 * (long double)fVal2));
+  DynCube_Move(uVal5);
+  Vehicle_NewParts(arg1);
+  uPtr11 = *(uint32_t **)(*(int32_t *)(arg1 + 0xe8) + 8);
+  if ((*uPtr11 != 0) && (uPtr11 != (uint32_t *)0x0)) {
     do {
-      pointerValue4 = (int32_t *)*unsignedPointer11;
-      if (pointerValue4 == (int32_t *)0x0) {
-        unsignedValue6 = 0;
+      ptrVal4 = (int32_t *)*uPtr11;
+      if (ptrVal4 == (int32_t *)0x0) {
+        uVal6 = 0;
       }
       else {
-        unsignedValue6 = -(uint32_t)(*pointerValue4 != 0) & (uint32_t)pointerValue4;
+        uVal6 = -(uint32_t)(*ptrVal4 != 0) & (uint32_t)ptrVal4;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue6;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal6;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      unsignedValue6 = Param_GetChangedEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue6 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer11[7]] != (CodePointer *)0x0)
+      uVal6 = Param_GetChangedEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr11[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue6 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer11[7]])(unsignedPointer11,0);
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr11[7]])(uPtr11,0);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      unsignedPointer11 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-    } while (unsignedPointer11 != (uint32_t *)0x0);
+      uPtr11 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+    } while (uPtr11 != (uint32_t *)0x0);
   }
   return;
 }

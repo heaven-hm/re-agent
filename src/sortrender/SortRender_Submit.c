@@ -3,7 +3,7 @@
  *
  * Name      : SortRender_Submit
  * Module    : sortrender
- * Signature : void SortRender_Submit(uint32_t parameter1)
+ * Signature : void SortRender_Submit(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "sortrender.h"
 
-void SortRender_Submit(uint32_t parameter1)
+void SortRender_Submit(uint32_t arg1)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = Frame_Alloc(0x10);
-  *(uint32_t *)(integerValue1 + 4) = globalData_00943e48;
-  *(uint32_t *)(integerValue1 + 0xc) = parameter1;
-  RenderQueue_Add(0,integerValue1);
+  iVal1 = Frame_Alloc(0x10);
+  *(uint32_t *)(iVal1 + 4) = globalData_00943e48;
+  *(uint32_t *)(iVal1 + 0xc) = arg1;
+  RenderQueue_Add(0,iVal1);
   globalData_00a43e50 = 0;
   globalData_00a84a4c = 0;
   return;

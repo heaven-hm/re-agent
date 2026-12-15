@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_Changed
  * Module    : menu
- * Signature : void TextBox_Changed(int32_t parameter1,uint32_t parameter2)
+ * Signature : void TextBox_Changed(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "menu.h"
 
-void TextBox_Changed(int32_t parameter1,uint32_t parameter2)
+void TextBox_Changed(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
 
-  VarString_Bind(parameter1 + 0x21a4,parameter1);
-  VarString_Bind(parameter1 + 0x21f4,parameter1);
-  if (*(int32_t *)(parameter1 + 0x94) != 0) {
-    Text_Free(*(int32_t *)(parameter1 + 0x94));
-    *(uint32_t *)(parameter1 + 0x94) = 0;
+  VarString_Bind(arg1 + 0x21a4,arg1);
+  VarString_Bind(arg1 + 0x21f4,arg1);
+  if (*(int32_t *)(arg1 + 0x94) != 0) {
+    Text_Free(*(int32_t *)(arg1 + 0x94));
+    *(uint32_t *)(arg1 + 0x94) = 0;
   }
-  if (*(int32_t *)(parameter1 + 0x44) != 0) {
-    integerValue1 = MenuManager_FindFont(*(int32_t *)(parameter1 + 0x44),parameter1 + 0x54);
-    *(int32_t *)(parameter1 + 0x98) = integerValue1;
-    if (integerValue1 != 0) {
-      integerValue1 = Text_New(integerValue1,0,0,&globalData_00567c74);
-      *(int32_t *)(parameter1 + 0x94) = integerValue1;
-      *(uint32_t *)(integerValue1 + 0x20) = 0;
+  if (*(int32_t *)(arg1 + 0x44) != 0) {
+    iVal1 = MenuManager_FindFont(*(int32_t *)(arg1 + 0x44),arg1 + 0x54);
+    *(int32_t *)(arg1 + 0x98) = iVal1;
+    if (iVal1 != 0) {
+      iVal1 = Text_New(iVal1,0,0,&globalData_00567c74);
+      *(int32_t *)(arg1 + 0x94) = iVal1;
+      *(uint32_t *)(iVal1 + 0x20) = 0;
     }
   }
-  unsignedValue2 = Param_GetChangedEvent();
-  unsignedValue3 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (unsignedValue3 & 0xffff)])(parameter1,parameter2);
+  uVal2 = Param_GetChangedEvent();
+  uVal3 = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uVal3 & 0xffff)])(arg1,arg2);
   return;
 }

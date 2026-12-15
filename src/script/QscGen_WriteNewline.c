@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_WriteNewline
  * Module    : script
- * Signature : void QscGen_WriteNewline(uint32_t parameter1)
+ * Signature : void QscGen_WriteNewline(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "script.h"
 
-void QscGen_WriteNewline(uint32_t parameter1)
+void QscGen_WriteNewline(uint32_t arg1)
 {
-  File_Write(parameter1,&globalData_00546db4,1);
+  File_Write(arg1,&globalData_00546db4,1);
   return;
 }

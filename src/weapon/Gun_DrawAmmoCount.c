@@ -3,7 +3,7 @@
  *
  * Name      : Gun_DrawAmmoCount
  * Module    : weapon
- * Signature : void Gun_DrawAmmoCount(int32_t parameter1,int32_t parameter2)
+ * Signature : void Gun_DrawAmmoCount(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "weapon.h"
 
-void Gun_DrawAmmoCount(int32_t parameter1,int32_t parameter2)
+void Gun_DrawAmmoCount(int32_t arg1,int32_t arg2)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  uint8_t stackArray_10 [16];
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
+  uint8_t stackArr_10 [16];
 
-  integerValue5 = parameter1;
-  unsignedValue6 = 0;
-  parameter1 = 0;
-  unsignedPointer1 = *(uint32_t **)(integerValue5 + 300);
-  integerValue2 = Display_GetMode();
-  integerValue2 = *(int32_t *)(integerValue2 + 4);
-  integerValue3 = Display_GetMode();
-  integerValue3 = *(int32_t *)(integerValue3 + 8);
-  integerValue5 = *(int32_t *)(integerValue5 + 0x14);
-  unsignedValue4 = AmmoList_GetEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue5 + 0x1c)] !=
+  iVal5 = arg1;
+  uVal6 = 0;
+  arg1 = 0;
+  uPtr1 = *(uint32_t **)(iVal5 + 300);
+  iVal2 = Display_GetMode();
+  iVal2 = *(int32_t *)(iVal2 + 4);
+  iVal3 = Display_GetMode();
+  iVal3 = *(int32_t *)(iVal3 + 8);
+  iVal5 = *(int32_t *)(iVal5 + 0x14);
+  uVal4 = AmmoList_GetEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal5 + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue5 + 0x1c)])
-              (integerValue5,&parameter1);
+    (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal5 + 0x1c)])
+              (iVal5,&arg1);
   }
-  integerValue5 = AmmoList_Find(parameter1,*unsignedPointer1);
-  if (integerValue5 != 0) {
-    unsignedValue6 = *(uint32_t *)(integerValue5 + 4);
+  iVal5 = AmmoList_Find(arg1,*uPtr1);
+  if (iVal5 != 0) {
+    uVal6 = *(uint32_t *)(iVal5 + 4);
   }
-  Game_DataSymbolLoad(stackArray_10,&globalData_00540464,unsignedValue6);
-  integerValue5 = parameter2;
-  Text_SetString(*(uint32_t *)(parameter2 + 0x4e0),stackArray_10);
-  parameter2 = Text_GetWidth(*(uint32_t *)(integerValue5 + 0x4e0));
-  *(float *)(*(int32_t *)(integerValue5 + 0x4e0) + 4) = ((float)integerValue2 * 0.984375 - 4.0) - (float)parameter2;
-  *(float *)(*(int32_t *)(integerValue5 + 0x4e0) + 8) = (float)integerValue3 * 0.8958333 + 4.0;
-  Text_DrawAlt(*(uint32_t *)(integerValue5 + 0x4e0));
+  Game_DataSymbolLoad(stackArr_10,&globalData_00540464,uVal6);
+  iVal5 = arg2;
+  Text_SetString(*(uint32_t *)(arg2 + 0x4e0),stackArr_10);
+  arg2 = Text_GetWidth(*(uint32_t *)(iVal5 + 0x4e0));
+  *(float *)(*(int32_t *)(iVal5 + 0x4e0) + 4) = ((float)iVal2 * 0.984375 - 4.0) - (float)arg2;
+  *(float *)(*(int32_t *)(iVal5 + 0x4e0) + 8) = (float)iVal3 * 0.8958333 + 4.0;
+  Text_DrawAlt(*(uint32_t *)(iVal5 + 0x4e0));
   return;
 }

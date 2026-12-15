@@ -3,7 +3,7 @@
  *
  * Name      : AIRunPanicking_Check
  * Module    : ai
- * Signature : uint32_t AIRunPanicking_Check(uint32_t parameter1,uint32_t *parameter2,int32_t parameter3)
+ * Signature : uint32_t AIRunPanicking_Check(uint32_t arg1,uint32_t *arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "ai.h"
 
-uint32_t AIRunPanicking_Check(uint32_t parameter1,uint32_t *parameter2,int32_t parameter3)
+uint32_t AIRunPanicking_Check(uint32_t arg1,uint32_t *arg2,int32_t arg3)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  uint32_t unsignedValue2;
-  long double floatValue3;
-  long double floatValue4;
-  uint8_t stackArray_18 [24];
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint32_t uVal2;
+  long double fVal3;
+  long double fVal4;
+  uint8_t stackArr_18 [24];
 
-  Graph_GetNodePos(stackArray_18,parameter2);
-  floatValue3 = (long double)Vec3d_Distance(parameter3,stackArray_18);
-  floatValue4 = (long double)*(double *)(parameter3 + 0x18) * (long double)4096.0;
-  unsignedValue2 = ((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((uint16_t)(floatValue4 < floatValue3) << 8 | (uint16_t)(NAN(floatValue4) || NAN(floatValue3)) << 10 |
-                   (uint16_t)(floatValue4 == floatValue3) << 0xe) & 0xFFFFULL)));
-  if (floatValue4 < floatValue3) {
-    unsignedValue2 = AICombat_TryNode(parameter1,parameter2,0,0);
-    if ((char)unsignedValue2 != '\0') {
-      unsignedValue1 = *parameter2;
-      *(uint32_t *)(parameter3 + 0x20) = unsignedValue1;
-      return ((uint32_t)(((uint64_t)((int3)((uint32_t)unsignedValue1 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+  Graph_GetNodePos(stackArr_18,arg2);
+  fVal3 = (long double)Vec3d_Distance(arg3,stackArr_18);
+  fVal4 = (long double)*(double *)(arg3 + 0x18) * (long double)4096.0;
+  uVal2 = ((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((uint16_t)(fVal4 < fVal3) << 8 | (uint16_t)(NAN(fVal4) || NAN(fVal3)) << 10 |
+                   (uint16_t)(fVal4 == fVal3) << 0xe) & 0xFFFFULL)));
+  if (fVal4 < fVal3) {
+    uVal2 = AICombat_TryNode(arg1,arg2,0,0);
+    if ((char)uVal2 != '\0') {
+      uVal1 = *arg2;
+      *(uint32_t *)(arg3 + 0x20) = uVal1;
+      return ((uint32_t)(((uint64_t)((int3)((uint32_t)uVal1 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
     }
   }
-  return unsignedValue2 & 0xffffff00;
+  return uVal2 & 0xffffff00;
 }

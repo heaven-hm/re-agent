@@ -3,7 +3,7 @@
  *
  * Name      : SortRender_Add
  * Module    : sortrender
- * Signature : int32_t SortRender_Add(int32_t parameter1,int32_t parameter2,int32_t parameter3)
+ * Signature : int32_t SortRender_Add(int32_t arg1,int32_t arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "sortrender.h"
 
-int32_t SortRender_Add(int32_t parameter1,int32_t parameter2,int32_t parameter3)
+int32_t SortRender_Add(int32_t arg1,int32_t arg2,int32_t arg3)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
+  int32_t *ptrVal1;
+  int32_t iVal2;
 
-  pointerValue1 = globalData_00a43e50;
-  integerValue2 = *globalData_00a43e50;
-  *globalData_00a43e50 = integerValue2 + 1;
-  pointerValue1 = pointerValue1 + integerValue2 * 3 + 2;
-  pointerValue1[1] = (int32_t)(&globalData_00943e4c + globalData_00a43e54);
-  globalData_00a43e54 = globalData_00a43e54 + parameter2;
-  *pointerValue1 = parameter1;
-  pointerValue1[2] = parameter3;
-  return pointerValue1[1];
+  ptrVal1 = globalData_00a43e50;
+  iVal2 = *globalData_00a43e50;
+  *globalData_00a43e50 = iVal2 + 1;
+  ptrVal1 = ptrVal1 + iVal2 * 3 + 2;
+  ptrVal1[1] = (int32_t)(&globalData_00943e4c + globalData_00a43e54);
+  globalData_00a43e54 = globalData_00a43e54 + arg2;
+  *ptrVal1 = arg1;
+  ptrVal1[2] = arg3;
+  return ptrVal1[1];
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_Changed
  * Module    : menu
- * Signature : void SlideBar_Changed(int32_t parameter1,uint32_t parameter2)
+ * Signature : void SlideBar_Changed(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,152 +15,152 @@
  */
 #include "menu.h"
 
-void SlideBar_Changed(int32_t parameter1,uint32_t parameter2)
+void SlideBar_Changed(int32_t arg1,uint32_t arg2)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  char characterValue5;
-  uint32_t unsignedValue6;
-  int32_t integerValue7;
-  uint32_t unsignedValue8;
-  uint32_t unsignedValue9;
-  char *codePointer10;
-  int32_t integerValue11;
-  char *codePointer12;
-  long double floatValue13;
+  int32_t *ptrVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  char cVal5;
+  uint32_t uVal6;
+  int32_t iVal7;
+  uint32_t uVal8;
+  uint32_t uVal9;
+  char *cPtr10;
+  int32_t iVal11;
+  char *cPtr12;
+  long double fVal13;
   char acStack_40 [64];
 
-  integerValue4 = parameter1;
-  integerValue2 = *(int32_t *)(parameter1 + 0x9c);
-  integerValue3 = *(int32_t *)(parameter1 + 0x98);
-  VarString_Bind(parameter1 + 0xb8,parameter1);
-  VarString_Bind(parameter1 + 0x108,parameter1);
-  VarString_Bind(parameter1 + 0x158,parameter1);
-  integerValue11 = parameter1 + 0x1a8;
-  VarString_Bind(integerValue11,parameter1);
-  VarString_Bind(parameter1 + 0x1f8,parameter1);
-  characterValue5 = VarString_HasExpr(integerValue11);
-  if (characterValue5 == '\0') {
-    *(uint32_t *)(parameter1 + 0xa8) = 0x3d4ccccd;
+  iVal4 = arg1;
+  iVal2 = *(int32_t *)(arg1 + 0x9c);
+  iVal3 = *(int32_t *)(arg1 + 0x98);
+  VarString_Bind(arg1 + 0xb8,arg1);
+  VarString_Bind(arg1 + 0x108,arg1);
+  VarString_Bind(arg1 + 0x158,arg1);
+  iVal11 = arg1 + 0x1a8;
+  VarString_Bind(iVal11,arg1);
+  VarString_Bind(arg1 + 0x1f8,arg1);
+  cVal5 = VarString_HasExpr(iVal11);
+  if (cVal5 == '\0') {
+    *(uint32_t *)(arg1 + 0xa8) = 0x3d4ccccd;
   }
   else {
-    floatValue13 = (long double)VarString_EvalReal(integerValue11,parameter1);
-    *(float *)(parameter1 + 0xa8) = (float)floatValue13;
+    fVal13 = (long double)VarString_EvalReal(iVal11,arg1);
+    *(float *)(arg1 + 0xa8) = (float)fVal13;
   }
-  if (*(int32_t *)(parameter1 + 0x44) != 0) {
-    integerValue11 = parameter1 + 0x54;
-    Game_DataSymbolLoad(acStack_40,string_s_1_spr_0053b6ac,integerValue11);
-    unsignedValue8 = 0xffffffff;
-    codePointer10 = acStack_40;
+  if (*(int32_t *)(arg1 + 0x44) != 0) {
+    iVal11 = arg1 + 0x54;
+    Game_DataSymbolLoad(acStack_40,string_s_1_spr_0053b6ac,iVal11);
+    uVal8 = 0xffffffff;
+    cPtr10 = acStack_40;
     do {
-      codePointer12 = codePointer10;
-      if (unsignedValue8 == 0) break;
-      unsignedValue8 = unsignedValue8 - 1;
-      codePointer12 = codePointer10 + 1;
-      characterValue5 = *codePointer10;
-      codePointer10 = codePointer12;
-    } while (characterValue5 != '\0');
-    unsignedValue8 = ~unsignedValue8;
-    codePointer10 = codePointer12 + -unsignedValue8;
-    codePointer12 = (char *)(*(int32_t *)(parameter1 + 0x98) + 0x54);
-    for (unsignedValue9 = unsignedValue8 >> 2; unsignedValue9 != 0; unsignedValue9 = unsignedValue9 - 1) {
-      *(uint32_t *)codePointer12 = *(uint32_t *)codePointer10;
-      codePointer10 = codePointer10 + 4;
-      codePointer12 = codePointer12 + 4;
+      cPtr12 = cPtr10;
+      if (uVal8 == 0) break;
+      uVal8 = uVal8 - 1;
+      cPtr12 = cPtr10 + 1;
+      cVal5 = *cPtr10;
+      cPtr10 = cPtr12;
+    } while (cVal5 != '\0');
+    uVal8 = ~uVal8;
+    cPtr10 = cPtr12 + -uVal8;
+    cPtr12 = (char *)(*(int32_t *)(arg1 + 0x98) + 0x54);
+    for (uVal9 = uVal8 >> 2; uVal9 != 0; uVal9 = uVal9 - 1) {
+      *(uint32_t *)cPtr12 = *(uint32_t *)cPtr10;
+      cPtr10 = cPtr10 + 4;
+      cPtr12 = cPtr12 + 4;
     }
-    for (unsignedValue8 = unsignedValue8 & 3; unsignedValue8 != 0; unsignedValue8 = unsignedValue8 - 1) {
-      *codePointer12 = *codePointer10;
-      codePointer10 = codePointer10 + 1;
-      codePointer12 = codePointer12 + 1;
+    for (uVal8 = uVal8 & 3; uVal8 != 0; uVal8 = uVal8 - 1) {
+      *cPtr12 = *cPtr10;
+      cPtr10 = cPtr10 + 1;
+      cPtr12 = cPtr12 + 1;
     }
-    Game_DataSymbolLoad(acStack_40,string_s_2_spr_0053b6a0,integerValue11);
-    unsignedValue8 = 0xffffffff;
-    codePointer10 = acStack_40;
+    Game_DataSymbolLoad(acStack_40,string_s_2_spr_0053b6a0,iVal11);
+    uVal8 = 0xffffffff;
+    cPtr10 = acStack_40;
     do {
-      codePointer12 = codePointer10;
-      if (unsignedValue8 == 0) break;
-      unsignedValue8 = unsignedValue8 - 1;
-      codePointer12 = codePointer10 + 1;
-      characterValue5 = *codePointer10;
-      codePointer10 = codePointer12;
-    } while (characterValue5 != '\0');
-    unsignedValue8 = ~unsignedValue8;
-    codePointer10 = codePointer12 + -unsignedValue8;
-    codePointer12 = (char *)(*(int32_t *)(parameter1 + 0x9c) + 0x54);
-    for (unsignedValue9 = unsignedValue8 >> 2; unsignedValue9 != 0; unsignedValue9 = unsignedValue9 - 1) {
-      *(uint32_t *)codePointer12 = *(uint32_t *)codePointer10;
-      codePointer10 = codePointer10 + 4;
-      codePointer12 = codePointer12 + 4;
+      cPtr12 = cPtr10;
+      if (uVal8 == 0) break;
+      uVal8 = uVal8 - 1;
+      cPtr12 = cPtr10 + 1;
+      cVal5 = *cPtr10;
+      cPtr10 = cPtr12;
+    } while (cVal5 != '\0');
+    uVal8 = ~uVal8;
+    cPtr10 = cPtr12 + -uVal8;
+    cPtr12 = (char *)(*(int32_t *)(arg1 + 0x9c) + 0x54);
+    for (uVal9 = uVal8 >> 2; uVal9 != 0; uVal9 = uVal9 - 1) {
+      *(uint32_t *)cPtr12 = *(uint32_t *)cPtr10;
+      cPtr10 = cPtr10 + 4;
+      cPtr12 = cPtr12 + 4;
     }
-    for (unsignedValue8 = unsignedValue8 & 3; unsignedValue8 != 0; unsignedValue8 = unsignedValue8 - 1) {
-      *codePointer12 = *codePointer10;
-      codePointer10 = codePointer10 + 1;
-      codePointer12 = codePointer12 + 1;
+    for (uVal8 = uVal8 & 3; uVal8 != 0; uVal8 = uVal8 - 1) {
+      *cPtr12 = *cPtr10;
+      cPtr10 = cPtr10 + 1;
+      cPtr12 = cPtr12 + 1;
     }
-    Game_DataSymbolLoad(acStack_40,string_s_3_spr_0053b6cc,integerValue11);
-    unsignedValue6 = MenuManager_FindSprite(*(uint32_t *)(parameter1 + 0x44),acStack_40);
-    *(uint32_t *)(parameter1 + 0x94) = unsignedValue6;
+    Game_DataSymbolLoad(acStack_40,string_s_3_spr_0053b6cc,iVal11);
+    uVal6 = MenuManager_FindSprite(*(uint32_t *)(arg1 + 0x44),acStack_40);
+    *(uint32_t *)(arg1 + 0x94) = uVal6;
   }
-  integerValue11 = *(int32_t *)(parameter1 + 0x98);
-  unsignedValue8 = Param_GetChangedEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue11 + 0x1c)])
-            (integerValue11,parameter2);
-  integerValue11 = *(int32_t *)(parameter1 + 0x9c);
-  unsignedValue8 = Param_GetChangedEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue11 + 0x1c)])
-            (integerValue11,parameter2);
-  codePointer10 = (char *)(parameter1 + 0xb4);
-  pointerValue1 = (int32_t *)(parameter1 + 0xac);
-  integerValue11 = 4;
-  parameter1 = 4;
-  if (*codePointer10 == '\0') {
-    parameter1 = *pointerValue1 + *(int32_t *)(integerValue2 + 0x2c) + 6 + *(int32_t *)(integerValue3 + 0x2c);
-    if (*(int32_t *)(integerValue4 + 0x94) != 0) {
-      integerValue11 = *(int32_t *)(integerValue3 + 0x28);
-      if (*(int32_t *)(integerValue3 + 0x28) <= *(int32_t *)(integerValue2 + 0x28)) {
-        integerValue11 = *(int32_t *)(integerValue2 + 0x28);
+  iVal11 = *(int32_t *)(arg1 + 0x98);
+  uVal8 = Param_GetChangedEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal11 + 0x1c)])
+            (iVal11,arg2);
+  iVal11 = *(int32_t *)(arg1 + 0x9c);
+  uVal8 = Param_GetChangedEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal11 + 0x1c)])
+            (iVal11,arg2);
+  cPtr10 = (char *)(arg1 + 0xb4);
+  ptrVal1 = (int32_t *)(arg1 + 0xac);
+  iVal11 = 4;
+  arg1 = 4;
+  if (*cPtr10 == '\0') {
+    arg1 = *ptrVal1 + *(int32_t *)(iVal2 + 0x2c) + 6 + *(int32_t *)(iVal3 + 0x2c);
+    if (*(int32_t *)(iVal4 + 0x94) != 0) {
+      iVal11 = *(int32_t *)(iVal3 + 0x28);
+      if (*(int32_t *)(iVal3 + 0x28) <= *(int32_t *)(iVal2 + 0x28)) {
+        iVal11 = *(int32_t *)(iVal2 + 0x28);
       }
-      integerValue7 = Sprite_Width(*(int32_t *)(integerValue4 + 0x94));
-      if (integerValue7 < integerValue11) {
-        integerValue11 = *(int32_t *)(integerValue2 + 0x28);
-        if (integerValue11 < *(int32_t *)(integerValue3 + 0x28)) {
-          integerValue11 = *(int32_t *)(integerValue3 + 0x28);
+      iVal7 = Sprite_Width(*(int32_t *)(iVal4 + 0x94));
+      if (iVal7 < iVal11) {
+        iVal11 = *(int32_t *)(iVal2 + 0x28);
+        if (iVal11 < *(int32_t *)(iVal3 + 0x28)) {
+          iVal11 = *(int32_t *)(iVal3 + 0x28);
         }
       }
       else {
-        integerValue11 = Sprite_Width(*(uint32_t *)(integerValue4 + 0x94));
+        iVal11 = Sprite_Width(*(uint32_t *)(iVal4 + 0x94));
       }
-      integerValue11 = integerValue11 + 4;
+      iVal11 = iVal11 + 4;
     }
   }
   else {
-    integerValue11 = *pointerValue1 + *(int32_t *)(integerValue2 + 0x28) + 6 + *(int32_t *)(integerValue3 + 0x28);
-    if (*(int32_t *)(integerValue4 + 0x94) != 0) {
-      parameter1 = *(int32_t *)(integerValue3 + 0x2c);
-      if (*(int32_t *)(integerValue3 + 0x2c) <= *(int32_t *)(integerValue2 + 0x2c)) {
-        parameter1 = *(int32_t *)(integerValue2 + 0x2c);
+    iVal11 = *ptrVal1 + *(int32_t *)(iVal2 + 0x28) + 6 + *(int32_t *)(iVal3 + 0x28);
+    if (*(int32_t *)(iVal4 + 0x94) != 0) {
+      arg1 = *(int32_t *)(iVal3 + 0x2c);
+      if (*(int32_t *)(iVal3 + 0x2c) <= *(int32_t *)(iVal2 + 0x2c)) {
+        arg1 = *(int32_t *)(iVal2 + 0x2c);
       }
-      integerValue7 = Sprite_Height(*(int32_t *)(integerValue4 + 0x94));
-      if (integerValue7 < parameter1) {
-        if (*(int32_t *)(integerValue2 + 0x2c) < *(int32_t *)(integerValue3 + 0x2c)) {
-          parameter1 = *(int32_t *)(integerValue3 + 0x2c) + 4;
+      iVal7 = Sprite_Height(*(int32_t *)(iVal4 + 0x94));
+      if (iVal7 < arg1) {
+        if (*(int32_t *)(iVal2 + 0x2c) < *(int32_t *)(iVal3 + 0x2c)) {
+          arg1 = *(int32_t *)(iVal3 + 0x2c) + 4;
         }
         else {
-          parameter1 = *(int32_t *)(integerValue2 + 0x2c) + 4;
+          arg1 = *(int32_t *)(iVal2 + 0x2c) + 4;
         }
       }
       else {
-        parameter1 = Sprite_Height(*(uint32_t *)(integerValue4 + 0x94));
-        parameter1 = parameter1 + 4;
+        arg1 = Sprite_Height(*(uint32_t *)(iVal4 + 0x94));
+        arg1 = arg1 + 4;
       }
     }
   }
-  *(int32_t *)(integerValue4 + 0x28) = integerValue11;
-  *(int32_t *)(integerValue4 + 0x2c) = parameter1;
-  unsignedValue8 = Param_GetChangedEvent();
-  unsignedValue9 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue8 & 0xff) * 0x180 + (unsignedValue9 & 0xffff)])(integerValue4,parameter2);
+  *(int32_t *)(iVal4 + 0x28) = iVal11;
+  *(int32_t *)(iVal4 + 0x2c) = arg1;
+  uVal8 = Param_GetChangedEvent();
+  uVal9 = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal8 & 0xff) * 0x180 + (uVal9 & 0xffff)])(iVal4,arg2);
   return;
 }

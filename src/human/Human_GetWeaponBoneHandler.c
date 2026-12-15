@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetWeaponBoneHandler
  * Module    : human
- * Signature : void Human_GetWeaponBoneHandler(int32_t parameter1,int32_t *parameter2)
+ * Signature : void Human_GetWeaponBoneHandler(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "human.h"
 
-void Human_GetWeaponBoneHandler(int32_t parameter1,int32_t *parameter2)
+void Human_GetWeaponBoneHandler(int32_t arg1,int32_t *arg2)
 {
-  float floatValue1;
-  float floatValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t *pointerValue5;
-  int32_t *pointerValue6;
+  float fVal1;
+  float fVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t *ptrVal5;
+  int32_t *ptrVal6;
 
-  integerValue4 = *(int32_t *)(parameter1 + 0x4ec);
-  if ((*parameter2 == 0) || (*(char *)(integerValue4 + 0xd9) == '\0')) {
-    integerValue4 = *(int32_t *)(parameter1 + 0x70);
-    floatValue1 = *(float *)(integerValue4 + 0xb74);
-    floatValue2 = *(float *)(integerValue4 + 0xb78);
-    *(double *)(parameter2 + 2) =
-         (double)(*(float *)(integerValue4 + 0xb70) + (float)*(double *)(parameter1 + 0x20));
-    *(double *)(parameter2 + 4) = (double)(floatValue1 + (float)*(double *)(parameter1 + 0x28));
-    *(double *)(parameter2 + 6) = (double)(floatValue2 + (float)*(double *)(parameter1 + 0x30));
-    pointerValue5 = (int32_t *)(*(int32_t *)(parameter1 + 0x70) + 0xb7c);
-    pointerValue6 = parameter2 + 8;
-    for (integerValue4 = 10; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-      *pointerValue6 = *pointerValue5;
-      pointerValue5 = pointerValue5 + 1;
-      pointerValue6 = pointerValue6 + 1;
+  iVal4 = *(int32_t *)(arg1 + 0x4ec);
+  if ((*arg2 == 0) || (*(char *)(iVal4 + 0xd9) == '\0')) {
+    iVal4 = *(int32_t *)(arg1 + 0x70);
+    fVal1 = *(float *)(iVal4 + 0xb74);
+    fVal2 = *(float *)(iVal4 + 0xb78);
+    *(double *)(arg2 + 2) =
+         (double)(*(float *)(iVal4 + 0xb70) + (float)*(double *)(arg1 + 0x20));
+    *(double *)(arg2 + 4) = (double)(fVal1 + (float)*(double *)(arg1 + 0x28));
+    *(double *)(arg2 + 6) = (double)(fVal2 + (float)*(double *)(arg1 + 0x30));
+    ptrVal5 = (int32_t *)(*(int32_t *)(arg1 + 0x70) + 0xb7c);
+    ptrVal6 = arg2 + 8;
+    for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
+      *ptrVal6 = *ptrVal5;
+      ptrVal5 = ptrVal5 + 1;
+      ptrVal6 = ptrVal6 + 1;
     }
-    *parameter2 = 0;
+    *arg2 = 0;
     return;
   }
-  integerValue3 = *(int32_t *)(integerValue4 + 0x70);
-  floatValue1 = *(float *)(integerValue3 + 0x1a8);
-  floatValue2 = *(float *)(integerValue3 + 0x1ac);
-  *(double *)(parameter2 + 2) = (double)(*(float *)(integerValue3 + 0x1a4) + (float)*(double *)(integerValue4 + 0x20));
-  *(double *)(parameter2 + 4) = (double)(floatValue1 + (float)*(double *)(integerValue4 + 0x28));
-  *(double *)(parameter2 + 6) = (double)(floatValue2 + (float)*(double *)(integerValue4 + 0x30));
-  pointerValue5 = (int32_t *)(*(int32_t *)(integerValue4 + 0x70) + 0x1b0);
-  pointerValue6 = parameter2 + 8;
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *pointerValue6 = *pointerValue5;
-    pointerValue5 = pointerValue5 + 1;
-    pointerValue6 = pointerValue6 + 1;
+  iVal3 = *(int32_t *)(iVal4 + 0x70);
+  fVal1 = *(float *)(iVal3 + 0x1a8);
+  fVal2 = *(float *)(iVal3 + 0x1ac);
+  *(double *)(arg2 + 2) = (double)(*(float *)(iVal3 + 0x1a4) + (float)*(double *)(iVal4 + 0x20));
+  *(double *)(arg2 + 4) = (double)(fVal1 + (float)*(double *)(iVal4 + 0x28));
+  *(double *)(arg2 + 6) = (double)(fVal2 + (float)*(double *)(iVal4 + 0x30));
+  ptrVal5 = (int32_t *)(*(int32_t *)(iVal4 + 0x70) + 0x1b0);
+  ptrVal6 = arg2 + 8;
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *ptrVal6 = *ptrVal5;
+    ptrVal5 = ptrVal5 + 1;
+    ptrVal6 = ptrVal6 + 1;
   }
   return;
 }

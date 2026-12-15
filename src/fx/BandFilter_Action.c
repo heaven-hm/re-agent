@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_Action
  * Module    : fx
- * Signature : void BandFilter_Action(float parameter1)
+ * Signature : void BandFilter_Action(float arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "fx.h"
 
-void BandFilter_Action(float parameter1)
+void BandFilter_Action(float arg1)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  char characterValue6;
-  int32_t integerValue7;
-  int32_t stackIntegerValue_3c;
-  uint8_t stackArray_34 [52];
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  char cVal6;
+  int32_t iVal7;
+  int32_t stackI_3c;
+  uint8_t stackArr_34 [52];
 
-  integerValue5 = (int32_t)parameter1;
-  integerValue7 = SortRender_Add(BandFilter_DrawPrim,0x10,*(uint32_t *)((int32_t)parameter1 + 0x20));
-  unsignedValue4 = globalData_00935c0c;
-  *(float *)(integerValue7 + 0xc) = parameter1;
-  *(uint32_t *)(integerValue7 + 4) = unsignedValue4;
-  if (*(float *)((int32_t)parameter1 + 0x28) != 0.0) {
-    characterValue6 = Mem_GetMode();
-    if (characterValue6 == '\0') {
+  iVal5 = (int32_t)arg1;
+  iVal7 = SortRender_Add(BandFilter_DrawPrim,0x10,*(uint32_t *)((int32_t)arg1 + 0x20));
+  uVal4 = globalData_00935c0c;
+  *(float *)(iVal7 + 0xc) = arg1;
+  *(uint32_t *)(iVal7 + 4) = uVal4;
+  if (*(float *)((int32_t)arg1 + 0x28) != 0.0) {
+    cVal6 = Mem_GetMode();
+    if (cVal6 == '\0') {
       Mem_SetDefaultMode();
     }
-    Game_DataSymbolLoad(stackArray_34,string_CAMERA_d_00543e50,*(uint32_t *)((int32_t)parameter1 + 0x60));
-    integerValue7 = Text_New(*(uint32_t *)((int32_t)parameter1 + 0x70),
+    Game_DataSymbolLoad(stackArr_34,string_CAMERA_d_00543e50,*(uint32_t *)((int32_t)arg1 + 0x60));
+    iVal7 = Text_New(*(uint32_t *)((int32_t)arg1 + 0x70),
                      _globalData_00bcabc0 * _globalData_0093603c + _globalData_00936044 + globalData_00bcabb8,
-                     _globalData_00bcabc4 * _globalData_00936040 + _globalData_00936048 + globalData_00bcabbc,stackArray_34);
-    *(uint32_t *)(integerValue7 + 0x14) = 0x42c80000;
-    *(uint32_t *)(integerValue7 + 0x18) = 0x42c80000;
-    *(uint32_t *)(integerValue7 + 0x1c) = 0x42c80000;
-    *(uint32_t *)(integerValue7 + 0x24) = *(uint32_t *)(integerValue7 + 0x24) | 0x40000;
-    *(uint32_t *)(integerValue7 + 0xc) = *(uint32_t *)((int32_t)parameter1 + 0x20);
-    Text_DrawAlt(integerValue7);
-    Text_Free(integerValue7);
-    if (characterValue6 == '\0') {
+                     _globalData_00bcabc4 * _globalData_00936040 + _globalData_00936048 + globalData_00bcabbc,stackArr_34);
+    *(uint32_t *)(iVal7 + 0x14) = 0x42c80000;
+    *(uint32_t *)(iVal7 + 0x18) = 0x42c80000;
+    *(uint32_t *)(iVal7 + 0x1c) = 0x42c80000;
+    *(uint32_t *)(iVal7 + 0x24) = *(uint32_t *)(iVal7 + 0x24) | 0x40000;
+    *(uint32_t *)(iVal7 + 0xc) = *(uint32_t *)((int32_t)arg1 + 0x20);
+    Text_DrawAlt(iVal7);
+    Text_Free(iVal7);
+    if (cVal6 == '\0') {
       Mem_ClearMode();
     }
   }
-  if (*(float *)((int32_t)parameter1 + 0x28) == 0.0) {
-    if (*(float *)((int32_t)parameter1 + 0x20) <= globalData_00bcadc0) {
-      parameter1 = globalData_00bcadc0;
+  if (*(float *)((int32_t)arg1 + 0x28) == 0.0) {
+    if (*(float *)((int32_t)arg1 + 0x20) <= globalData_00bcadc0) {
+      arg1 = globalData_00bcadc0;
     }
     else {
-      parameter1 = *(float *)((int32_t)parameter1 + 0x20);
+      arg1 = *(float *)((int32_t)arg1 + 0x20);
     }
-    stackIntegerValue_3c = (int32_t)(int64_t)ROUND(_globalData_00bcabc4);
-    floatValue1 = (float)stackIntegerValue_3c;
-    stackIntegerValue_3c = (int32_t)(int64_t)ROUND(_globalData_00bcabc0);
-    floatValue2 = (float)stackIntegerValue_3c;
-    stackIntegerValue_3c = (int32_t)(int64_t)ROUND(globalData_00bcabbc);
-    floatValue3 = (float)stackIntegerValue_3c;
-    stackIntegerValue_3c = (int32_t)(int64_t)ROUND(globalData_00bcabb8);
-    Draw_RectZ((float)stackIntegerValue_3c,floatValue3,floatValue2,floatValue1,*(float *)(integerValue5 + 100) * 128.0,
-               *(float *)(integerValue5 + 0x68) * 128.0,*(float *)(integerValue5 + 0x6c) * 128.0,0x80000000,0,
-               parameter1);
+    stackI_3c = (int32_t)(int64_t)ROUND(_globalData_00bcabc4);
+    fVal1 = (float)stackI_3c;
+    stackI_3c = (int32_t)(int64_t)ROUND(_globalData_00bcabc0);
+    fVal2 = (float)stackI_3c;
+    stackI_3c = (int32_t)(int64_t)ROUND(globalData_00bcabbc);
+    fVal3 = (float)stackI_3c;
+    stackI_3c = (int32_t)(int64_t)ROUND(globalData_00bcabb8);
+    Draw_RectZ((float)stackI_3c,fVal3,fVal2,fVal1,*(float *)(iVal5 + 100) * 128.0,
+               *(float *)(iVal5 + 0x68) * 128.0,*(float *)(iVal5 + 0x6c) * 128.0,0x80000000,0,
+               arg1);
   }
   return;
 }

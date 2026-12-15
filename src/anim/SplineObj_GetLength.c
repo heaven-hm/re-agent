@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_GetLength
  * Module    : anim
- * Signature : long double SplineObj_GetLength(float parameter1)
+ * Signature : long double SplineObj_GetLength(float arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "anim.h"
 
-long double SplineObj_GetLength(float parameter1)
+long double SplineObj_GetLength(float arg1)
 {
-  int32_t integerValue1;
-  uint16_t extraOutputRegister;
+  int32_t iVal1;
+  uint16_t extraOutVar;
 
-  integerValue1 = Task_FindById(parameter1);
-  parameter1 = 0.0;
-  if (integerValue1 == 0) {
+  iVal1 = Task_FindById(arg1);
+  arg1 = 0.0;
+  if (iVal1 == 0) {
     return (long double)0.0;
   }
-  for (integerValue1 = Task_FindChild(integerValue1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))); integerValue1 != 0;
-      integerValue1 = Task_FindNext(integerValue1,globalData_00a7a620)) {
-    if (*(int32_t *)(integerValue1 + 0xf0) != 0) {
-      parameter1 = parameter1 + *(float *)(*(int32_t *)(integerValue1 + 0xf0) + 0xf8);
+  for (iVal1 = Task_FindChild(iVal1,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))); iVal1 != 0;
+      iVal1 = Task_FindNext(iVal1,globalData_00a7a620)) {
+    if (*(int32_t *)(iVal1 + 0xf0) != 0) {
+      arg1 = arg1 + *(float *)(*(int32_t *)(iVal1 + 0xf0) + 0xf8);
     }
   }
-  return (long double)parameter1;
+  return (long double)arg1;
 }

@@ -17,16 +17,17 @@
 
 long double Unresolved_004A9964(void)
 {
-  long double inputRegister;
-  long double floatValue1;
+  long double inST0;
+  long double fVal1;
+  long double inST1;
 
-  if (((uint32_t)((long double)inputRegister >> 0x30) & 0x7fff0000) != 0) {
-    floatValue1 = (long double)Unresolved_004A975E();
-    return floatValue1;
+  if (((uint32_t)((long double)inST1 >> 0x30) & 0x7fff0000) != 0) {
+    fVal1 = (long double)Unresolved_004A975E();
+    return fVal1;
   }
-  if (igi_subpiece80((const void *)&(inputRegister), 0) == 0 && (int32_t)((long double)inputRegister >> 0x20) == 0) {
-    return inputRegister - (long double)(unkint10)(inputRegister / inputRegister) * inputRegister;
+  if (igi_subpiece80((const void *)&(inST1), 0) == 0 && (int32_t)((long double)inST1 >> 0x20) == 0) {
+    return inST0 - (long double)(unkint10)(inST0 / inST1) * inST1;
   }
-  floatValue1 = (long double)Unresolved_004A975E(inputRegister * (long double)_globalData_00544414);
-  return floatValue1;
+  fVal1 = (long double)Unresolved_004A975E(inST1 * (long double)_globalData_00544414);
+  return fVal1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_Run
  * Module    : vehicle
- * Signature : void CarAI_Run(uint32_t *parameter1)
+ * Signature : void CarAI_Run(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,90 +15,90 @@
  */
 #include "vehicle.h"
 
-void CarAI_Run(uint32_t *parameter1)
+void CarAI_Run(uint32_t *arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
 
-  unsignedPointer2 = parameter1;
-  if ((*(char *)(parameter1 + 0x15) == '\0') && (parameter1[9] != -1)) {
-    PatrolRoute_Init(parameter1 + 0xc,parameter1[9],0);
-    *(uint8_t *)(unsignedPointer2 + 0x15) = 1;
+  uPtr2 = arg1;
+  if ((*(char *)(arg1 + 0x15) == '\0') && (arg1[9] != -1)) {
+    PatrolRoute_Init(arg1 + 0xc,arg1[9],0);
+    *(uint8_t *)(uPtr2 + 0x15) = 1;
   }
-  if (((unsignedPointer2[0x13] != 0) && (unsignedPointer2[0xb] != 0)) && (unsignedPointer1 = unsignedPointer2 + 0xc, unsignedPointer2[0xc] != 0)) {
-    integerValue3 = CarAI_UpdateChase(unsignedPointer2);
-    if (integerValue3 == 0) {
-      unsignedValue4 = PatrolRoute_Current(unsignedPointer1);
-      integerValue3 = PatrolPathCommand_GetType(unsignedValue4);
-      if ((integerValue3 == 2) || (integerValue3 == 3)) {
-        unsignedValue6 = GameScreen_GetView(unsignedValue4);
-        integerValue3 = CarAI_IsNear(unsignedPointer2,unsignedValue6);
-        if (integerValue3 == 0) {
-          unsignedValue4 = GameScreen_GetView(unsignedValue4,unsignedPointer2);
-          unsignedValue4 = CarAI_GetCarPos(unsignedPointer2,unsignedPointer2[0xb],unsignedValue4);
-          unsignedValue4 = CarAI_NextNode(unsignedValue4);
-          unsignedPointer2[0x1a] = unsignedValue4;
-          unsignedPointer2[0x1b] = unsignedPointer2[0x20];
-          unsignedPointer2[0x1c] = 0;
-          CarAI_Drive(unsignedPointer2);
+  if (((uPtr2[0x13] != 0) && (uPtr2[0xb] != 0)) && (uPtr1 = uPtr2 + 0xc, uPtr2[0xc] != 0)) {
+    iVal3 = CarAI_UpdateChase(uPtr2);
+    if (iVal3 == 0) {
+      uVal4 = PatrolRoute_Current(uPtr1);
+      iVal3 = PatrolPathCommand_GetType(uVal4);
+      if ((iVal3 == 2) || (iVal3 == 3)) {
+        uVal6 = GameScreen_GetView(uVal4);
+        iVal3 = CarAI_IsNear(uPtr2,uVal6);
+        if (iVal3 == 0) {
+          uVal4 = GameScreen_GetView(uVal4,uPtr2);
+          uVal4 = CarAI_GetCarPos(uPtr2,uPtr2[0xb],uVal4);
+          uVal4 = CarAI_NextNode(uVal4);
+          uPtr2[0x1a] = uVal4;
+          uPtr2[0x1b] = uPtr2[0x20];
+          uPtr2[0x1c] = 0;
+          CarAI_Drive(uPtr2);
         }
         else {
-          PatrolRoute_Advance(unsignedPointer1);
+          PatrolRoute_Advance(uPtr1);
         }
       }
-      else if (integerValue3 == 1) {
-        unsignedPointer2[0x1b] = 0;
-        integerValue3 = unsignedPointer2[0x1f];
-        unsignedPointer2[0x1c] = 0x3f800000;
-        integerValue5 = GameScreen_GetView(unsignedValue4);
-        unsignedPointer2[0x1f] = integerValue3 + 1;
-        if (integerValue5 < integerValue3) {
-          PatrolRoute_Advance(unsignedPointer1);
-          unsignedPointer2[0x1f] = 0;
+      else if (iVal3 == 1) {
+        uPtr2[0x1b] = 0;
+        iVal3 = uPtr2[0x1f];
+        uPtr2[0x1c] = 0x3f800000;
+        iVal5 = GameScreen_GetView(uVal4);
+        uPtr2[0x1f] = iVal3 + 1;
+        if (iVal5 < iVal3) {
+          PatrolRoute_Advance(uPtr1);
+          uPtr2[0x1f] = 0;
         }
       }
-      else if ((integerValue3 == 6) || (integerValue3 == 7)) {
-        unsignedPointer2[0x1b] = 0;
-        unsignedPointer2[0x1c] = 0x3f800000;
-        unsignedPointer2[0x18] = 0x3f800000;
-        unsignedPointer2[0x19] = 0;
-        unsignedPointer2[0x17] = 0;
+      else if ((iVal3 == 6) || (iVal3 == 7)) {
+        uPtr2[0x1b] = 0;
+        uPtr2[0x1c] = 0x3f800000;
+        uPtr2[0x18] = 0x3f800000;
+        uPtr2[0x19] = 0;
+        uPtr2[0x17] = 0;
       }
-      else if (integerValue3 == 8) {
-        parameter1 = (uint32_t *)GameScreen_GetView(unsignedValue4);
-        unsignedPointer2[0x1c] = 0;
-        unsignedPointer2[0x20] = (float)(int32_t)parameter1;
-        PatrolRoute_Advance(unsignedPointer1);
+      else if (iVal3 == 8) {
+        arg1 = (uint32_t *)GameScreen_GetView(uVal4);
+        uPtr2[0x1c] = 0;
+        uPtr2[0x20] = (float)(int32_t)arg1;
+        PatrolRoute_Advance(uPtr1);
       }
       else {
-        Warning_Show(string_Command_not_supported_by_CARAI_0053ba98,integerValue3);
-        PatrolRoute_Advance(unsignedPointer1);
+        Warning_Show(string_Command_not_supported_by_CARAI_0053ba98,iVal3);
+        PatrolRoute_Advance(uPtr1);
       }
     }
     else {
-      unsignedValue4 = DynCubeObj_GetPosition(unsignedPointer2[0x1d]);
-      AIGraph_FindNearest(&parameter1,unsignedPointer2[0xb],unsignedValue4);
-      integerValue3 = CarAI_IsNear(unsignedPointer2,*parameter1);
-      if (integerValue3 == 0) {
-        unsignedValue4 = CarAI_GetCarPos(unsignedPointer2,unsignedPointer2[0xb],*parameter1,unsignedPointer2);
-        unsignedValue4 = CarAI_NextNode(unsignedValue4);
-        unsignedPointer2[0x1a] = unsignedValue4;
-        unsignedPointer2[0x1b] = 0x41a00000;
-        unsignedPointer2[0x1c] = 0;
-        CarAI_Chase(unsignedPointer2);
+      uVal4 = DynCubeObj_GetPosition(uPtr2[0x1d]);
+      AIGraph_FindNearest(&arg1,uPtr2[0xb],uVal4);
+      iVal3 = CarAI_IsNear(uPtr2,*arg1);
+      if (iVal3 == 0) {
+        uVal4 = CarAI_GetCarPos(uPtr2,uPtr2[0xb],*arg1,uPtr2);
+        uVal4 = CarAI_NextNode(uVal4);
+        uPtr2[0x1a] = uVal4;
+        uPtr2[0x1b] = 0x41a00000;
+        uPtr2[0x1c] = 0;
+        CarAI_Chase(uPtr2);
       }
       else {
-        unsignedPointer2[0x1b] = 0;
-        unsignedPointer2[0x1c] = 0x3f800000;
-        CarAI_Chase(unsignedPointer2);
+        uPtr2[0x1b] = 0;
+        uPtr2[0x1c] = 0x3f800000;
+        CarAI_Chase(uPtr2);
       }
     }
-    CarAI_SendControl(unsignedPointer2,unsignedPointer2[0x14],unsignedPointer2[0x16],unsignedPointer2[0x17],unsignedPointer2[0x18]);
-    unsignedPointer2[0x14] = unsignedPointer2[0x14] + 1;
+    CarAI_SendControl(uPtr2,uPtr2[0x14],uPtr2[0x16],uPtr2[0x17],uPtr2[0x18]);
+    uPtr2[0x14] = uPtr2[0x14] + 1;
   }
   return;
 }

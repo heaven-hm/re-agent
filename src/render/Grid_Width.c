@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Width
  * Module    : render
- * Signature : void Grid_Width(int32_t parameter1)
+ * Signature : void Grid_Width(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "render.h"
 
-void Grid_Width(int32_t parameter1)
+void Grid_Width(int32_t arg1)
 {
-  int16_t shortValue1;
-  int32_t integerValue2;
-  int16_t *shortPointer3;
+  int16_t sVal1;
+  int32_t iVal2;
+  int16_t *sPtr3;
 
-  shortValue1 = 0;
-  integerValue2 = (int32_t)*(int16_t *)(parameter1 + 6);
-  if (0 < integerValue2) {
-    shortPointer3 = *(int16_t **)(parameter1 + 0xc);
+  sVal1 = 0;
+  iVal2 = (int32_t)*(int16_t *)(arg1 + 6);
+  if (0 < iVal2) {
+    sPtr3 = *(int16_t **)(arg1 + 0xc);
     do {
-      if (shortValue1 < *shortPointer3) {
-        shortValue1 = *shortPointer3;
+      if (sVal1 < *sPtr3) {
+        sVal1 = *sPtr3;
       }
-      shortPointer3 = shortPointer3 + 1;
-      integerValue2 = integerValue2 + -1;
-    } while (integerValue2 != 0);
+      sPtr3 = sPtr3 + 1;
+      iVal2 = iVal2 + -1;
+    } while (iVal2 != 0);
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : TagItem_OnChanged
  * Module    : tagitem
- * Signature : void TagItem_OnChanged(int32_t parameter1)
+ * Signature : void TagItem_OnChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "tagitem.h"
 
-void TagItem_OnChanged(int32_t parameter1)
+void TagItem_OnChanged(int32_t arg1)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = *(int32_t *)(parameter1 + 0x14);
-  if (integerValue1 != 0) {
-    if ((CodePointer *)(&globalData_00a96ae0)[(_globalData_00a7a4f4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)] !=
+  iVal1 = *(int32_t *)(arg1 + 0x14);
+  if (iVal1 != 0) {
+    if ((CodePointer *)(&globalData_00a96ae0)[(_globalData_00a7a4f4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)] !=
         (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(_globalData_00a7a4f4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])
-                (integerValue1,parameter1);
+      (*(CodePointer *)(&globalData_00a96ae0)[(_globalData_00a7a4f4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
+                (iVal1,arg1);
     }
   }
   return;

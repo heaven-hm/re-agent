@@ -3,7 +3,7 @@
  *
  * Name      : FlashBang_Run
  * Module    : flashbang
- * Signature : void FlashBang_Run(int32_t parameter1)
+ * Signature : void FlashBang_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,69 +15,69 @@
  */
 #include "flashbang.h"
 
-void FlashBang_Run(int32_t parameter1)
+void FlashBang_Run(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t *unsignedPointer5;
-  uint32_t *unsignedPointer6;
-  long double floatValue7;
-  long double floatValue8;
-  uint32_t stackUnsignedValue_40;
-  uint32_t stackUnsignedValue_3c;
-  float stackFloatValue_38;
-  uint32_t stackArray_34 [6];
-  uint32_t stackUnsignedValue_1c;
-  uint32_t stackUnsignedValue_18;
-  uint32_t stackUnsignedValue_14;
-  uint32_t stackUnsignedValue_10;
-  uint32_t *stackUnsignedPointer_c;
-  int32_t stackIntegerValue_8;
-  uint32_t stackUnsignedValue_4;
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint32_t *uPtr5;
+  uint32_t *uPtr6;
+  long double fVal7;
+  long double fVal8;
+  uint32_t stackU_40;
+  uint32_t stackU_3c;
+  float stackF_38;
+  uint32_t stackArr_34 [6];
+  uint32_t stackU_1c;
+  uint32_t stackU_18;
+  uint32_t stackU_14;
+  uint32_t stackU_10;
+  uint32_t *stackUPtr_c;
+  int32_t stackI_8;
+  uint32_t stackU_4;
 
-  integerValue2 = parameter1;
-  unsignedPointer1 = (uint32_t *)(parameter1 + 0x20);
-  parameter1 = 3;
+  iVal2 = arg1;
+  uPtr1 = (uint32_t *)(arg1 + 0x20);
+  arg1 = 3;
   do {
-    stackUnsignedValue_40 = 0;
-    unsignedPointer5 = unsignedPointer1;
-    unsignedPointer6 = stackArray_34;
-    for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-      *unsignedPointer6 = *unsignedPointer5;
-      unsignedPointer5 = unsignedPointer5 + 1;
-      unsignedPointer6 = unsignedPointer6 + 1;
+    stackU_40 = 0;
+    uPtr5 = uPtr1;
+    uPtr6 = stackArr_34;
+    for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+      *uPtr6 = *uPtr5;
+      uPtr5 = uPtr5 + 1;
+      uPtr6 = uPtr6 + 1;
     }
-    stackUnsignedValue_3c = 0;
-    stackFloatValue_38 = 0.0;
-    unsignedValue3 = Game_GetRandom();
-    floatValue7 = (long double)Random_Float(unsignedValue3);
-    stackFloatValue_38 = (float)((floatValue7 + (long double)1.0) * (long double)1.5 * (long double)4.096e+06 *
+    stackU_3c = 0;
+    stackF_38 = 0.0;
+    uVal3 = Game_GetRandom();
+    fVal7 = (long double)Random_Float(uVal3);
+    stackF_38 = (float)((fVal7 + (long double)1.0) * (long double)1.5 * (long double)4.096e+06 *
                        (long double)9.259259e-06);
-    unsignedValue3 = Game_GetRandom();
-    floatValue7 = (long double)Random_Float(unsignedValue3);
-    unsignedValue3 = Game_GetRandom();
-    floatValue8 = (long double)Random_Float(unsignedValue3);
-    Particle2D_Add(*(uint32_t *)(integerValue2 + 0x38),stackArray_34,&stackUnsignedValue_40,
-                   (float)((floatValue7 + (long double)1.0) * (long double)0.25),
-                   (float)(((floatValue8 - (long double)0.5) + (floatValue8 - (long double)0.5)) * (long double)0.043633234
+    uVal3 = Game_GetRandom();
+    fVal7 = (long double)Random_Float(uVal3);
+    uVal3 = Game_GetRandom();
+    fVal8 = (long double)Random_Float(uVal3);
+    Particle2D_Add(*(uint32_t *)(iVal2 + 0x38),stackArr_34,&stackU_40,
+                   (float)((fVal7 + (long double)1.0) * (long double)0.25),
+                   (float)(((fVal8 - (long double)0.5) + (fVal8 - (long double)0.5)) * (long double)0.043633234
                           + (long double)0.020362176),0,0x3f800000,0x5a,0x1e);
-    parameter1 = parameter1 + -1;
-  } while (parameter1 != 0);
-  unsignedValue3 = Level_GetDynamic(string_explo_flash_00540930);
-  integerValue4 = Sound_Play(unsignedValue3);
-  if (integerValue4 != 0) {
-    Sound_SetPos(integerValue4,unsignedPointer1);
+    arg1 = arg1 + -1;
+  } while (arg1 != 0);
+  uVal3 = Level_GetDynamic(string_explo_flash_00540930);
+  iVal4 = Sound_Play(uVal3);
+  if (iVal4 != 0) {
+    Sound_SetPos(iVal4,uPtr1);
   }
-  stackUnsignedValue_1c = 0x13;
-  stackUnsignedValue_18 = 0xffffffff;
-  stackUnsignedValue_14 = 3;
-  stackUnsignedValue_10 = 0x47200000;
-  stackUnsignedValue_4 = 0;
-  stackIntegerValue_8 = integerValue2;
-  stackUnsignedPointer_c = unsignedPointer1;
-  HumanAI_Broadcast(&stackUnsignedValue_1c);
-  QTask_FindType(integerValue2);
+  stackU_1c = 0x13;
+  stackU_18 = 0xffffffff;
+  stackU_14 = 3;
+  stackU_10 = 0x47200000;
+  stackU_4 = 0;
+  stackI_8 = iVal2;
+  stackUPtr_c = uPtr1;
+  HumanAI_Broadcast(&stackU_1c);
+  QTask_FindType(iVal2);
   return;
 }

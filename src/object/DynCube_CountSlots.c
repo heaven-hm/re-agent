@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_CountSlots
  * Module    : object
- * Signature : void DynCube_CountSlots(int32_t parameter1,int32_t parameter2)
+ * Signature : void DynCube_CountSlots(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "object.h"
 
-void DynCube_CountSlots(int32_t parameter1,int32_t parameter2)
+void DynCube_CountSlots(int32_t arg1,int32_t arg2)
 {
-  int16_t *shortPointer1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t *pointerValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
+  int16_t *sPtr1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t *ptrVal4;
+  int32_t iVal5;
+  int32_t iVal6;
 
-  pointerValue4 = (int32_t *)(parameter2 + 0xc);
-  integerValue6 = 8;
+  ptrVal4 = (int32_t *)(arg2 + 0xc);
+  iVal6 = 8;
   do {
-    if (*pointerValue4 != 0) {
-      DynCube_CountSlots(parameter1,*pointerValue4);
+    if (*ptrVal4 != 0) {
+      DynCube_CountSlots(arg1,*ptrVal4);
     }
-    pointerValue4 = pointerValue4 + 1;
-    integerValue6 = integerValue6 + -1;
-  } while (integerValue6 != 0);
-  for (integerValue6 = *(int32_t *)(parameter2 + 0x2c); integerValue6 != 0; integerValue6 = *(int32_t *)(integerValue6 + 0x58)) {
-    integerValue2 = 0;
-    integerValue5 = 0;
-    integerValue3 = 0xfe;
+    ptrVal4 = ptrVal4 + 1;
+    iVal6 = iVal6 + -1;
+  } while (iVal6 != 0);
+  for (iVal6 = *(int32_t *)(arg2 + 0x2c); iVal6 != 0; iVal6 = *(int32_t *)(iVal6 + 0x58)) {
+    iVal2 = 0;
+    iVal5 = 0;
+    iVal3 = 0xfe;
     do {
-      shortPointer1 = (int16_t *)(parameter1 + 0x118 + (integerValue2 + *(int32_t *)(parameter2 + 0x34) * 0xfe) * 2);
-      *shortPointer1 = *shortPointer1 + (uint16_t)((&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(integerValue6 + 0x1c) + integerValue5] != 0);
-      integerValue2 = integerValue2 + 1;
-      integerValue5 = integerValue5 + 0x180;
-      integerValue3 = integerValue3 + -1;
-    } while (integerValue3 != 0);
+      sPtr1 = (int16_t *)(arg1 + 0x118 + (iVal2 + *(int32_t *)(arg2 + 0x34) * 0xfe) * 2);
+      *sPtr1 = *sPtr1 + (uint16_t)((&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(iVal6 + 0x1c) + iVal5] != 0);
+      iVal2 = iVal2 + 1;
+      iVal5 = iVal5 + 0x180;
+      iVal3 = iVal3 + -1;
+    } while (iVal3 != 0);
   }
   return;
 }

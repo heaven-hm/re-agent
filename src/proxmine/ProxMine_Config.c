@@ -3,7 +3,7 @@
  *
  * Name      : ProxMine_Config
  * Module    : proxmine
- * Signature : void ProxMine_Config(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void ProxMine_Config(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "proxmine.h"
 
-void ProxMine_Config(uint32_t parameter1,uint32_t *parameter2)
+void ProxMine_Config(uint32_t arg1,uint32_t *arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  uint32_t *unsignedPointer5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  int32_t integerValue8;
-  int32_t integerValue9;
-  uint32_t unsignedValue10;
+  uint32_t uVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  uint32_t *uPtr5;
+  int32_t iVal6;
+  int32_t iVal7;
+  int32_t iVal8;
+  int32_t iVal9;
+  uint32_t uVal10;
 
-  if (*(int32_t *)(parameter2[1] + 0x6e4) != 0) {
-    Mem_Free(*(int32_t *)(parameter2[1] + 0x6e4));
-    *(uint32_t *)(parameter2[1] + 0x6e4) = 0;
+  if (*(int32_t *)(arg2[1] + 0x6e4) != 0) {
+    Mem_Free(*(int32_t *)(arg2[1] + 0x6e4));
+    *(uint32_t *)(arg2[1] + 0x6e4) = 0;
   }
-  integerValue6 = TagItem_Find(*parameter2,string_Proximitymine_Time_before_armi_005405e8);
-  if (integerValue6 == 0) {
-    integerValue6 = TagItem_AddReal32(*parameter2,string_Proximitymine_Time_before_armi_005405e8,0x40000000);
+  iVal6 = TagItem_Find(*arg2,string_Proximitymine_Time_before_armi_005405e8);
+  if (iVal6 == 0) {
+    iVal6 = TagItem_AddReal32(*arg2,string_Proximitymine_Time_before_armi_005405e8,0x40000000);
   }
-  integerValue7 = TagItem_Find(*parameter2,string_Proximitymine_Countdown_time_005405bc);
-  if (integerValue7 == 0) {
-    integerValue7 = TagItem_AddReal32(*parameter2,string_Proximitymine_Countdown_time_005405bc,0x3f000000);
+  iVal7 = TagItem_Find(*arg2,string_Proximitymine_Countdown_time_005405bc);
+  if (iVal7 == 0) {
+    iVal7 = TagItem_AddReal32(*arg2,string_Proximitymine_Countdown_time_005405bc,0x3f000000);
   }
-  integerValue8 = TagItem_Find(*parameter2,string_Proximitymine_Activate_radius_00540590);
-  if (integerValue8 == 0) {
-    integerValue8 = TagItem_AddReal32(*parameter2,string_Proximitymine_Activate_radius_00540590,0x3fc00000);
+  iVal8 = TagItem_Find(*arg2,string_Proximitymine_Activate_radius_00540590);
+  if (iVal8 == 0) {
+    iVal8 = TagItem_AddReal32(*arg2,string_Proximitymine_Activate_radius_00540590,0x3fc00000);
   }
-  integerValue9 = TagItem_Find(*parameter2,string_Proximitymine_Explosion_radius_00540564);
-  if (integerValue9 == 0) {
-    integerValue9 = TagItem_AddReal32(*parameter2,string_Proximitymine_Explosion_radius_00540564,0x40400000);
+  iVal9 = TagItem_Find(*arg2,string_Proximitymine_Explosion_radius_00540564);
+  if (iVal9 == 0) {
+    iVal9 = TagItem_AddReal32(*arg2,string_Proximitymine_Explosion_radius_00540564,0x40400000);
   }
-  unsignedValue1 = *(uint32_t *)(integerValue6 + 0x124);
-  unsignedValue2 = *(uint32_t *)(integerValue7 + 0x124);
-  unsignedValue3 = *(uint32_t *)(integerValue8 + 0x124);
-  unsignedValue4 = *(uint32_t *)(integerValue9 + 0x124);
-  unsignedValue10 = Mem_Alloc(0x10,4);
-  *(uint32_t *)(parameter2[1] + 0x6e4) = unsignedValue10;
-  unsignedPointer5 = *(uint32_t **)(parameter2[1] + 0x6e4);
-  *unsignedPointer5 = unsignedValue1;
-  unsignedPointer5[1] = unsignedValue2;
-  unsignedPointer5[2] = unsignedValue3;
-  unsignedPointer5[3] = unsignedValue4;
+  uVal1 = *(uint32_t *)(iVal6 + 0x124);
+  uVal2 = *(uint32_t *)(iVal7 + 0x124);
+  uVal3 = *(uint32_t *)(iVal8 + 0x124);
+  uVal4 = *(uint32_t *)(iVal9 + 0x124);
+  uVal10 = Mem_Alloc(0x10,4);
+  *(uint32_t *)(arg2[1] + 0x6e4) = uVal10;
+  uPtr5 = *(uint32_t **)(arg2[1] + 0x6e4);
+  *uPtr5 = uVal1;
+  uPtr5[1] = uVal2;
+  uPtr5[2] = uVal3;
+  uPtr5[3] = uVal4;
   return;
 }

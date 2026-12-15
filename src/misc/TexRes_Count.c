@@ -3,7 +3,7 @@
  *
  * Name      : TexRes_Count
  * Module    : misc
- * Signature : int32_t TexRes_Count(uint32_t parameter1)
+ * Signature : int32_t TexRes_Count(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "misc.h"
 
-int32_t TexRes_Count(uint32_t parameter1)
+int32_t TexRes_Count(uint32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
 
-  integerValue3 = 0;
-  integerValue1 = Chunk_FirstChild(parameter1);
+  iVal3 = 0;
+  iVal1 = Chunk_FirstChild(arg1);
   do {
-    if (integerValue1 == 0) {
-      return integerValue3;
+    if (iVal1 == 0) {
+      return iVal3;
     }
-    integerValue2 = Chunk_Id(integerValue1);
-    if (integerValue2 == 0x48584554) {
-      integerValue1 = Chunk_Next(integerValue1);
-      if (((integerValue1 == 0) || (integerValue2 = Chunk_Id(integerValue1), integerValue2 != 0x59444f42)) ||
-         (integerValue2 = Chunk_Data(integerValue1,parameter1), integerValue2 == 0)) {
+    iVal2 = Chunk_Id(iVal1);
+    if (iVal2 == 0x48584554) {
+      iVal1 = Chunk_Next(iVal1);
+      if (((iVal1 == 0) || (iVal2 = Chunk_Id(iVal1), iVal2 != 0x59444f42)) ||
+         (iVal2 = Chunk_Data(iVal1,arg1), iVal2 == 0)) {
         return 0;
       }
-      integerValue3 = integerValue3 + 1;
+      iVal3 = iVal3 + 1;
     }
-    integerValue1 = Chunk_Next(integerValue1);
+    iVal1 = Chunk_Next(iVal1);
   } while( true );
 }

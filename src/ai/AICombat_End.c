@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_End
  * Module    : ai
- * Signature : void AICombat_End(int32_t parameter1)
+ * Signature : void AICombat_End(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "ai.h"
 
-void AICombat_End(int32_t parameter1)
+void AICombat_End(int32_t arg1)
 {
-  char characterValue1;
+  char cVal1;
 
-  if (*(int32_t *)(parameter1 + 0x3aa8) != 0) {
-    AITarget_Remove(*(int32_t *)(parameter1 + 0x3aa8),parameter1,*(uint8_t *)(parameter1 + 0x3aba));
-    AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0xffffffff);
-    *(uint32_t *)(parameter1 + 0x3aa8) = 0;
+  if (*(int32_t *)(arg1 + 0x3aa8) != 0) {
+    AITarget_Remove(*(int32_t *)(arg1 + 0x3aa8),arg1,*(uint8_t *)(arg1 + 0x3aba));
+    AITarget_SetState(*(uint32_t *)(arg1 + 0x3aa8),arg1,0xffffffff);
+    *(uint32_t *)(arg1 + 0x3aa8) = 0;
   }
-  characterValue1 = HumanAI_InPose(parameter1,4);
-  if (characterValue1 != '\0') {
-    HumanAI_SetChannel(parameter1,4,0x3f800000);
+  cVal1 = HumanAI_InPose(arg1,4);
+  if (cVal1 != '\0') {
+    HumanAI_SetChannel(arg1,4,0x3f800000);
   }
   return;
 }

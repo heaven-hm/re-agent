@@ -3,7 +3,7 @@
  *
  * Name      : SortRender_Flush
  * Module    : sortrender
- * Signature : void SortRender_Flush(int32_t parameter1)
+ * Signature : void SortRender_Flush(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "sortrender.h"
 
-void SortRender_Flush(int32_t parameter1)
+void SortRender_Flush(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
+  int32_t *ptrVal1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
 
-  pointerValue1 = *(int32_t **)(parameter1 + 0xc);
-  if (*pointerValue1 == 0) {
+  ptrVal1 = *(int32_t **)(arg1 + 0xc);
+  if (*ptrVal1 == 0) {
     globalData_00a43e54 = 0;
     return;
   }
-  pointerValue3 = pointerValue1 + 2;
-  SortRender_Sort(pointerValue3,*pointerValue1);
-  integerValue2 = 0;
-  if (0 < *pointerValue1) {
+  ptrVal3 = ptrVal1 + 2;
+  SortRender_Sort(ptrVal3,*ptrVal1);
+  iVal2 = 0;
+  if (0 < *ptrVal1) {
     do {
-      (*(CodePointer *)*pointerValue3)(pointerValue3[1]);
-      integerValue2 = integerValue2 + 1;
-      pointerValue3 = pointerValue3 + 3;
-    } while (integerValue2 < *pointerValue1);
+      (*(CodePointer *)*ptrVal3)(ptrVal3[1]);
+      iVal2 = iVal2 + 1;
+      ptrVal3 = ptrVal3 + 3;
+    } while (iVal2 < *ptrVal1);
   }
-  *pointerValue1 = 0;
+  *ptrVal1 = 0;
   globalData_00a43e54 = 0;
   return;
 }

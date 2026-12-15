@@ -3,7 +3,7 @@
  *
  * Name      : Script_Bool8Value
  * Module    : script
- * Signature : void Script_Bool8Value(int32_t *parameter1,char *parameter2)
+ * Signature : void Script_Bool8Value(int32_t *arg1,char *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "script.h"
 
-void Script_Bool8Value(int32_t *parameter1,char *parameter2)
+void Script_Bool8Value(int32_t *arg1,char *arg2)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
+  int32_t iVal1;
+  int32_t *ptrVal2;
   int32_t aiStack_18 [2];
-  double stackDoubleValue_10;
-  uint8_t *stackUnsignedPointer_8;
+  double stackD_10;
+  uint8_t *stackUPtr_8;
 
-  aiStack_18[0] = (int32_t)*parameter2;
-  stackUnsignedPointer_8 = &globalData_00567c74;
-  stackDoubleValue_10 = (double)(int32_t)*parameter2;
-  pointerValue2 = aiStack_18;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter1 = *pointerValue2;
-    pointerValue2 = pointerValue2 + 1;
-    parameter1 = parameter1 + 1;
+  aiStack_18[0] = (int32_t)*arg2;
+  stackUPtr_8 = &globalData_00567c74;
+  stackD_10 = (double)(int32_t)*arg2;
+  ptrVal2 = aiStack_18;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg1 = *ptrVal2;
+    ptrVal2 = ptrVal2 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

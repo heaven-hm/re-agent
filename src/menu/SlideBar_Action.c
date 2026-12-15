@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_Action
  * Module    : menu
- * Signature : void SlideBar_Action(int32_t parameter1)
+ * Signature : void SlideBar_Action(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,54 +15,54 @@
  */
 #include "menu.h"
 
-void SlideBar_Action(int32_t parameter1)
+void SlideBar_Action(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  char characterValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t *unsignedPointer5;
-  long double floatValue6;
-  uint32_t stackUnsignedValue_8;
+  int32_t *ptrVal1;
+  char cVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint32_t *uPtr5;
+  long double fVal6;
+  uint32_t stackU_8;
 
-  characterValue2 = VarString_HasExpr(parameter1 + 0x1f8);
-  if (characterValue2 != '\0') {
-    floatValue6 = (long double)VarString_EvalReal(parameter1 + 0x1f8,parameter1);
-    stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(floatValue6);
-    *(uint32_t *)(parameter1 + 0x248) = stackUnsignedValue_8;
+  cVal2 = VarString_HasExpr(arg1 + 0x1f8);
+  if (cVal2 != '\0') {
+    fVal6 = (long double)VarString_EvalReal(arg1 + 0x1f8,arg1);
+    stackU_8 = (uint32_t)(int64_t)ROUND(fVal6);
+    *(uint32_t *)(arg1 + 0x248) = stackU_8;
   }
-  integerValue4 = parameter1 + 0xb8;
-  characterValue2 = VarString_HasExpr(integerValue4);
-  if (characterValue2 != '\0') {
-    if (*(int32_t *)(parameter1 + 0x248) == 0) {
-      floatValue6 = (long double)VarString_EvalReal(integerValue4,parameter1);
-      *(double *)(parameter1 + 0xa0) = (double)floatValue6;
+  iVal4 = arg1 + 0xb8;
+  cVal2 = VarString_HasExpr(iVal4);
+  if (cVal2 != '\0') {
+    if (*(int32_t *)(arg1 + 0x248) == 0) {
+      fVal6 = (long double)VarString_EvalReal(iVal4,arg1);
+      *(double *)(arg1 + 0xa0) = (double)fVal6;
     }
     else {
-      floatValue6 = (long double)VarString_EvalReal(integerValue4,parameter1);
-      stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(floatValue6);
-      SlideBar_SetPos(parameter1,stackUnsignedValue_8);
+      fVal6 = (long double)VarString_EvalReal(iVal4,arg1);
+      stackU_8 = (uint32_t)(int64_t)ROUND(fVal6);
+      SlideBar_SetPos(arg1,stackU_8);
     }
   }
-  unsignedPointer5 = *(uint32_t **)(parameter1 + 8);
-  if ((*unsignedPointer5 != 0) && (unsignedPointer5 != (uint32_t *)0x0)) {
+  uPtr5 = *(uint32_t **)(arg1 + 8);
+  if ((*uPtr5 != 0) && (uPtr5 != (uint32_t *)0x0)) {
     do {
-      pointerValue1 = (int32_t *)*unsignedPointer5;
-      if (pointerValue1 == (int32_t *)0x0) {
-        unsignedValue3 = 0;
+      ptrVal1 = (int32_t *)*uPtr5;
+      if (ptrVal1 == (int32_t *)0x0) {
+        uVal3 = 0;
       }
       else {
-        unsignedValue3 = -(uint32_t)(*pointerValue1 != 0) & (uint32_t)pointerValue1;
+        uVal3 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      integerValue4 = MenuWindow_GetLoadEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[integerValue4 * 0x180 + (uint32_t)(uint16_t)unsignedPointer5[7]] != (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[integerValue4 * 0x180 + (uint32_t)(uint16_t)unsignedPointer5[7]])(unsignedPointer5);
+      iVal4 = MenuWindow_GetLoadEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)(uint16_t)uPtr5[7]] != (CodePointer *)0x0) {
+        (*(CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)(uint16_t)uPtr5[7]])(uPtr5);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      unsignedPointer5 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-    } while (unsignedPointer5 != (uint32_t *)0x0);
+      uPtr5 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+    } while (uPtr5 != (uint32_t *)0x0);
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_DieEnter
  * Module    : human
- * Signature : void SoldierPistol_DieEnter(int32_t parameter1,int32_t parameter2)
+ * Signature : void SoldierPistol_DieEnter(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.267, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "human.h"
 
-void SoldierPistol_DieEnter(int32_t parameter1,int32_t parameter2)
+void SoldierPistol_DieEnter(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  char characterValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
-  uint32_t unsignedValue7;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  char cVal4;
+  int32_t iVal5;
+  int32_t iVal6;
+  uint32_t uVal7;
   int32_t aiStack_8 [2];
 
-  integerValue3 = parameter2;
-  integerValue2 = *(int32_t *)(parameter2 + 0x800);
-  integerValue1 = parameter2 + 0x4c4;
-  integerValue6 = parameter2 + 0x254;
+  iVal3 = arg2;
+  iVal2 = *(int32_t *)(arg2 + 0x800);
+  iVal1 = arg2 + 0x4c4;
+  iVal6 = arg2 + 0x254;
   aiStack_8[0] = 0x1a;
   aiStack_8[1] = 0x18;
-  parameter2 = -1;
-  integerValue5 = WeaponSlots_Get(integerValue1,0);
-  if (integerValue5 != 0) {
-    Weapon_Drop(integerValue5);
-    WeaponSlots_Set(integerValue1,0,0);
+  arg2 = -1;
+  iVal5 = WeaponSlots_Get(iVal1,0);
+  if (iVal5 != 0) {
+    Weapon_Drop(iVal5);
+    WeaponSlots_Set(iVal1,0,0);
   }
-  Weapon_DeleteAll(integerValue3);
-  *(uint8_t *)(integerValue3 + 0x33d) = 0;
-  *(uint8_t *)(integerValue3 + 0x696) = 1;
-  integerValue1 = *(int32_t *)(integerValue3 + 0x2e8);
-  integerValue6 = HumanDamage_GetZone(integerValue6,integerValue1);
-  if ((integerValue2 == 0) || (integerValue2 = *(int32_t *)(integerValue2 + 0x3ad0), integerValue2 == -1)) {
-    unsignedValue7 = Game_GetRandom(2);
-    integerValue5 = Random_Int(unsignedValue7);
-    integerValue2 = *(int32_t *)(integerValue3 + 0xd1c);
-    if (-1 < integerValue2) {
-      if (integerValue2 < 2) {
-        characterValue4 = Soldier_TurnToHit(integerValue3,integerValue3 + 0xd20);
-        parameter2 = 0x1c - (uint32_t)(characterValue4 != '\0');
+  Weapon_DeleteAll(iVal3);
+  *(uint8_t *)(iVal3 + 0x33d) = 0;
+  *(uint8_t *)(iVal3 + 0x696) = 1;
+  iVal1 = *(int32_t *)(iVal3 + 0x2e8);
+  iVal6 = HumanDamage_GetZone(iVal6,iVal1);
+  if ((iVal2 == 0) || (iVal2 = *(int32_t *)(iVal2 + 0x3ad0), iVal2 == -1)) {
+    uVal7 = Game_GetRandom(2);
+    iVal5 = Random_Int(uVal7);
+    iVal2 = *(int32_t *)(iVal3 + 0xd1c);
+    if (-1 < iVal2) {
+      if (iVal2 < 2) {
+        cVal4 = Soldier_TurnToHit(iVal3,iVal3 + 0xd20);
+        arg2 = 0x1c - (uint32_t)(cVal4 != '\0');
       }
-      else if (integerValue2 == 2) {
-        if ((integerValue1 == 0xf) || (integerValue1 == 0x10)) {
-          parameter2 = *(int32_t *)(integerValue6 + 8 + integerValue5 * 4);
+      else if (iVal2 == 2) {
+        if ((iVal1 == 0xf) || (iVal1 == 0x10)) {
+          arg2 = *(int32_t *)(iVal6 + 8 + iVal5 * 4);
         }
         else {
-          parameter2 = aiStack_8[integerValue5];
+          arg2 = aiStack_8[iVal5];
         }
       }
     }
   }
   else {
-    parameter2 = integerValue2;
+    arg2 = iVal2;
   }
-  Anim_Play(integerValue3 + 0x68,0,parameter2,0,0);
-  Soldier_GetDeathVelocity(integerValue3 + 0xd38,integerValue3,*(uint32_t *)(integerValue3 + 0xcf8),parameter2);
-  HumanViewCam(integerValue3,3);
-  HumanView_LockPitch(*(uint32_t *)(integerValue3 + 0x4ec));
-  Human_FreezeView(integerValue3);
-  Human_Say(integerValue3,string_ai_death_0053e640,4);
-  Human_DisableLook(integerValue3);
-  *(CodePointer **)(parameter1 + 0x14) = SoldierPistol_DieUpdate;
+  Anim_Play(iVal3 + 0x68,0,arg2,0,0);
+  Soldier_GetDeathVelocity(iVal3 + 0xd38,iVal3,*(uint32_t *)(iVal3 + 0xcf8),arg2);
+  HumanViewCam(iVal3,3);
+  HumanView_LockPitch(*(uint32_t *)(iVal3 + 0x4ec));
+  Human_FreezeView(iVal3);
+  Human_Say(iVal3,string_ai_death_0053e640,4);
+  Human_DisableLook(iVal3);
+  *(CodePointer **)(arg1 + 0x14) = SoldierPistol_DieUpdate;
   return;
 }

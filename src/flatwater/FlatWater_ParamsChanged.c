@@ -3,7 +3,7 @@
  *
  * Name      : FlatWater_ParamsChanged
  * Module    : flatwater
- * Signature : void FlatWater_ParamsChanged(int32_t parameter1)
+ * Signature : void FlatWater_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,67 +15,67 @@
  */
 #include "flatwater.h"
 
-void FlatWater_ParamsChanged(int32_t parameter1)
+void FlatWater_ParamsChanged(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  float floatValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
+  uint32_t uVal1;
+  float fVal2;
+  int32_t iVal3;
+  int32_t iVal4;
 
-  integerValue4 = 0;
-  _globalData_00ba2000 = *(uint32_t *)(parameter1 + 0x70);
-  _globalData_00ba2004 = *(uint32_t *)(parameter1 + 0x74);
+  iVal4 = 0;
+  _globalData_00ba2000 = *(uint32_t *)(arg1 + 0x70);
+  _globalData_00ba2004 = *(uint32_t *)(arg1 + 0x74);
   _globalData_00ba2008 = 0.0;
   _globalData_00ba200c = 0.0;
   _globalData_00ba2010 = 0.0;
-  integerValue3 = Task_FindChild(parameter1,globalData_00ba2018);
-  if (integerValue3 != 0) {
+  iVal3 = Task_FindChild(arg1,globalData_00ba2018);
+  if (iVal3 != 0) {
     do {
-      _globalData_00ba2008 = _globalData_00ba2008 + *(float *)(integerValue3 + 0x260);
-      integerValue4 = integerValue4 + 1;
-      _globalData_00ba200c = _globalData_00ba200c + *(float *)(integerValue3 + 0x264);
-      _globalData_00ba2010 = _globalData_00ba2010 + *(float *)(integerValue3 + 0x268);
-      integerValue3 = Task_FindNext(integerValue3,globalData_00ba2018);
-    } while (integerValue3 != 0);
-    if (0 < integerValue4) {
-      floatValue2 = 1.0 / (float)integerValue4;
-      _globalData_00ba2008 = floatValue2 * _globalData_00ba2008;
-      _globalData_00ba200c = floatValue2 * _globalData_00ba200c;
-      _globalData_00ba2010 = floatValue2 * _globalData_00ba2010;
+      _globalData_00ba2008 = _globalData_00ba2008 + *(float *)(iVal3 + 0x260);
+      iVal4 = iVal4 + 1;
+      _globalData_00ba200c = _globalData_00ba200c + *(float *)(iVal3 + 0x264);
+      _globalData_00ba2010 = _globalData_00ba2010 + *(float *)(iVal3 + 0x268);
+      iVal3 = Task_FindNext(iVal3,globalData_00ba2018);
+    } while (iVal3 != 0);
+    if (0 < iVal4) {
+      fVal2 = 1.0 / (float)iVal4;
+      _globalData_00ba2008 = fVal2 * _globalData_00ba2008;
+      _globalData_00ba200c = fVal2 * _globalData_00ba200c;
+      _globalData_00ba2010 = fVal2 * _globalData_00ba2010;
     }
   }
-  if (0.0 <= *(float *)(parameter1 + 0x80)) {
-    if (*(float *)(parameter1 + 0x80) <= 1.0) {
-      unsignedValue1 = *(uint32_t *)(parameter1 + 0x80);
+  if (0.0 <= *(float *)(arg1 + 0x80)) {
+    if (*(float *)(arg1 + 0x80) <= 1.0) {
+      uVal1 = *(uint32_t *)(arg1 + 0x80);
     }
     else {
-      unsignedValue1 = 0x3f800000;
+      uVal1 = 0x3f800000;
     }
   }
   else {
-    unsignedValue1 = 0;
+    uVal1 = 0;
   }
-  *(uint32_t *)(parameter1 + 0x80) = unsignedValue1;
-  if (0.0 <= *(float *)(parameter1 + 0x84)) {
-    if (*(float *)(parameter1 + 0x84) <= 1.0) {
-      unsignedValue1 = *(uint32_t *)(parameter1 + 0x84);
+  *(uint32_t *)(arg1 + 0x80) = uVal1;
+  if (0.0 <= *(float *)(arg1 + 0x84)) {
+    if (*(float *)(arg1 + 0x84) <= 1.0) {
+      uVal1 = *(uint32_t *)(arg1 + 0x84);
     }
     else {
-      unsignedValue1 = 0x3f800000;
+      uVal1 = 0x3f800000;
     }
   }
   else {
-    unsignedValue1 = 0;
+    uVal1 = 0;
   }
-  *(uint32_t *)(parameter1 + 0x84) = unsignedValue1;
-  if (*(float *)(parameter1 + 0x88) < 0.0) {
-    *(uint32_t *)(parameter1 + 0x88) = 0;
+  *(uint32_t *)(arg1 + 0x84) = uVal1;
+  if (*(float *)(arg1 + 0x88) < 0.0) {
+    *(uint32_t *)(arg1 + 0x88) = 0;
     return;
   }
-  if (1.0 < *(float *)(parameter1 + 0x88)) {
-    *(uint32_t *)(parameter1 + 0x88) = 0x3f800000;
+  if (1.0 < *(float *)(arg1 + 0x88)) {
+    *(uint32_t *)(arg1 + 0x88) = 0x3f800000;
     return;
   }
-  *(uint32_t *)(parameter1 + 0x88) = *(uint32_t *)(parameter1 + 0x88);
+  *(uint32_t *)(arg1 + 0x88) = *(uint32_t *)(arg1 + 0x88);
   return;
 }

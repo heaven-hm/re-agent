@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_Create
  * Module    : ai
- * Signature : int32_t CellMask_Create(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,double *parameter4, float parameter5)
+ * Signature : int32_t CellMask_Create(uint32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4, float arg5)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "ai.h"
 
-int32_t CellMask_Create(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,double *parameter4, float parameter5)
+int32_t CellMask_Create(uint32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4, float arg5)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  int32_t *pointerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  uint32_t *unsignedPointer6;
-  double localValue_44;
-  double localValue_3c;
-  uint32_t localValue_34;
-  uint32_t localValue_30;
-  double localValue_2c;
-  double localValue_24;
-  uint32_t localValue_1c;
-  uint32_t localValue_18;
-  uint32_t *localValue_14;
-  uint32_t localValue_10;
-  double *localValue_c;
-  float localValue_8;
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  int32_t *ptrVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  uint32_t *uPtr6;
+  double local_44;
+  double local_3c;
+  uint32_t local_34;
+  uint32_t local_30;
+  double local_2c;
+  double local_24;
+  uint32_t local_1c;
+  uint32_t local_18;
+  uint32_t *local_14;
+  uint32_t local_10;
+  double *local_c;
+  float local_8;
 
-  unsignedValue5 = (int32_t)(parameter1 * parameter1 + ((int32_t)(parameter1 * parameter1) >> 0x1f & 7U)) >> 3;
-  unsignedPointer2 = (uint32_t *)Mem_Alloc(unsignedValue5 + 0xf,4);
-  unsignedPointer2[2] = parameter1;
-  pointerValue3 = (int32_t *)(*(int32_t *)(globalData_00b019e4 + globalData_00b019e8 * 4) * globalData_00b019f0 + globalData_00b019e0);
-  *(int32_t *)(globalData_00b019f4 + (int32_t)pointerValue3) = globalData_00b019e8;
+  uVal5 = (int32_t)(arg1 * arg1 + ((int32_t)(arg1 * arg1) >> 0x1f & 7U)) >> 3;
+  uPtr2 = (uint32_t *)Mem_Alloc(uVal5 + 0xf,4);
+  uPtr2[2] = arg1;
+  ptrVal3 = (int32_t *)(*(int32_t *)(globalData_00b019e4 + globalData_00b019e8 * 4) * globalData_00b019f0 + globalData_00b019e0);
+  *(int32_t *)(globalData_00b019f4 + (int32_t)ptrVal3) = globalData_00b019e8;
   globalData_00b019e8 = globalData_00b019e8 + 1;
-  *unsignedPointer2 = pointerValue3;
-  *pointerValue3 = (int32_t)unsignedPointer2;
-  integerValue1 = 0;
-  if (parameter1 != 0) {
-    for (; (parameter1 >> integerValue1 & 1) == 0; integerValue1 = integerValue1 + 1) {
+  *uPtr2 = ptrVal3;
+  *ptrVal3 = (int32_t)uPtr2;
+  iVal1 = 0;
+  if (arg1 != 0) {
+    for (; (arg1 >> iVal1 & 1) == 0; iVal1 = iVal1 + 1) {
     }
   }
-  unsignedPointer2[1] = integerValue1;
-  if (0 < (int32_t)unsignedValue5) {
-    unsignedPointer6 = unsignedPointer2 + 3;
-    for (unsignedValue4 = unsignedValue5 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-      *unsignedPointer6 = 0;
-      unsignedPointer6 = unsignedPointer6 + 1;
+  uPtr2[1] = iVal1;
+  if (0 < (int32_t)uVal5) {
+    uPtr6 = uPtr2 + 3;
+    for (uVal4 = uVal5 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+      *uPtr6 = 0;
+      uPtr6 = uPtr6 + 1;
     }
-    for (unsignedValue5 = unsignedValue5 & 3; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-      *(uint8_t *)unsignedPointer6 = 0;
-      unsignedPointer6 = (uint32_t *)((int32_t)unsignedPointer6 + 1);
+    for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
+      *(uint8_t *)uPtr6 = 0;
+      uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
     }
   }
-  localValue_c = parameter4;
-  localValue_44 = (double)((float)*parameter4 - parameter5);
-  localValue_34 = 0;
-  localValue_3c = (double)((float)parameter4[1] - parameter5);
-  localValue_30 = 0xc1d00000;
-  localValue_1c = 0;
-  localValue_18 = 0x41d00000;
-  localValue_10 = parameter1;
-  localValue_2c = (double)(parameter5 + (float)*parameter4);
-  localValue_8 = parameter5;
-  localValue_24 = (double)(parameter5 + (float)parameter4[1]);
-  localValue_14 = unsignedPointer2;
+  local_c = arg4;
+  local_44 = (double)((float)*arg4 - arg5);
+  local_34 = 0;
+  local_3c = (double)((float)arg4[1] - arg5);
+  local_30 = 0xc1d00000;
+  local_1c = 0;
+  local_18 = 0x41d00000;
+  local_10 = arg1;
+  local_2c = (double)(arg5 + (float)*arg4);
+  local_8 = arg5;
+  local_24 = (double)(arg5 + (float)arg4[1]);
+  local_14 = uPtr2;
   DynCube_SendEventBox
-            (parameter2,((uint32_t)(((uint64_t)((int3)((uint32_t)&localValue_2c >> 8)) << 8) | ((uint64_t)(globalData_00a5e408) & 0xFFULL))),&localValue_14,&localValue_44,
-             &localValue_2c,0x20000000,parameter3);
-  return (int32_t)unsignedPointer2;
+            (arg2,((uint32_t)(((uint64_t)((int3)((uint32_t)&local_2c >> 8)) << 8) | ((uint64_t)(globalData_00a5e408) & 0xFFULL))),&local_14,&local_44,
+             &local_2c,0x20000000,arg3);
+  return (int32_t)uPtr2;
 }

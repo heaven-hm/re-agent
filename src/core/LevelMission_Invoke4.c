@@ -3,7 +3,7 @@
  *
  * Name      : LevelMission_Invoke4
  * Module    : core
- * Signature : void LevelMission_Invoke4(uint32_t parameter1)
+ * Signature : void LevelMission_Invoke4(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void LevelMission_Invoke4(uint32_t parameter1)
+void LevelMission_Invoke4(uint32_t arg1)
 {
-  globalData_00539560 = Unresolved_004A5490(parameter1);
+  globalData_00539560 = Unresolved_004A5490(arg1);
   AppContext_SetPlayIntro(0);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ExplosionSmoke_Emit
  * Module    : fx
- * Signature : uint32_t ExplosionSmoke_Emit(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7)
+ * Signature : uint32_t ExplosionSmoke_Emit(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,40 +15,40 @@
  */
 #include "fx.h"
 
-uint32_t ExplosionSmoke_Emit(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7)
+uint32_t ExplosionSmoke_Emit(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  long double floatValue3;
-  uint32_t localValue_24;
-  uint32_t localValue_20;
-  uint32_t localValue_1c;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  uint32_t uVal1;
+  uint32_t uVal2;
+  long double fVal3;
+  uint32_t local_24;
+  uint32_t local_20;
+  uint32_t local_1c;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  uint32_t local_c;
+  uint32_t local_8;
+  uint32_t local_4;
 
-  localValue_18 = 0;
-  localValue_14 = 0;
-  localValue_10 = 0x400eb90c;
-  localValue_24 = 0x414b3333;
-  localValue_20 = 0x414b3333;
-  localValue_1c = 0x414b3333;
-  unsignedValue1 = Game_GetWorld(globalData_005c1160 + 0x18,&localValue_18,&localValue_24,parameter3,0x49480000,parameter2,0,parameter4
+  local_18 = 0;
+  local_14 = 0;
+  local_10 = 0x400eb90c;
+  local_24 = 0x414b3333;
+  local_20 = 0x414b3333;
+  local_1c = 0x414b3333;
+  uVal1 = Game_GetWorld(globalData_005c1160 + 0x18,&local_18,&local_24,arg3,0x49480000,arg2,0,arg4
                         ,0,1,0);
-  unsignedValue1 = Level_GetDynamic(unsignedValue1);
-  unsignedValue1 = Particle2D_New(unsignedValue1);
-  Particle2D_SetAutoDelete(unsignedValue1,1);
-  localValue_c = 0;
-  localValue_8 = 0;
-  localValue_4 = 0x3f800000;
-  unsignedValue2 = Game_GetRandom(0x3f800000,parameter5,parameter6);
-  floatValue3 = (long double)Random_Float(unsignedValue2);
-  unsignedValue2 = Game_GetRandom((float)(floatValue3 * (long double)6.2831855));
-  floatValue3 = (long double)Random_Float(unsignedValue2);
-  Particle2D_Add(unsignedValue1,parameter1 + 0x28,&localValue_c,parameter7,
-                 (float)(((long double)0.5 - floatValue3) * (long double)0.018849557));
-  return unsignedValue1;
+  uVal1 = Level_GetDynamic(uVal1);
+  uVal1 = Particle2D_New(uVal1);
+  Particle2D_SetAutoDelete(uVal1,1);
+  local_c = 0;
+  local_8 = 0;
+  local_4 = 0x3f800000;
+  uVal2 = Game_GetRandom(0x3f800000,arg5,arg6);
+  fVal3 = (long double)Random_Float(uVal2);
+  uVal2 = Game_GetRandom((float)(fVal3 * (long double)6.2831855));
+  fVal3 = (long double)Random_Float(uVal2);
+  Particle2D_Add(uVal1,arg1 + 0x28,&local_c,arg7,
+                 (float)(((long double)0.5 - fVal3) * (long double)0.018849557));
+  return uVal1;
 }

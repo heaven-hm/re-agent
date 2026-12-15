@@ -3,7 +3,7 @@
  *
  * Name      : BulletHole_Forward
  * Module    : fx
- * Signature : void BulletHole_Forward(int32_t parameter1,uint32_t parameter2)
+ * Signature : void BulletHole_Forward(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "fx.h"
 
-void BulletHole_Forward(int32_t parameter1,uint32_t parameter2)
+void BulletHole_Forward(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  int32_t iVal1;
+  uint32_t uVal2;
 
-  integerValue1 = *(int32_t *)(parameter1 + 0xe130);
-  if (integerValue1 != 0) {
-    unsignedValue2 = QObj_GetEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)] !=
+  iVal1 = *(int32_t *)(arg1 + 0xe130);
+  if (iVal1 != 0) {
+    uVal2 = QObj_GetEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)] !=
         (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])
-                (integerValue1,parameter2);
+      (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
+                (iVal1,arg2);
     }
   }
   return;

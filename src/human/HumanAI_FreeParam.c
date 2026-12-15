@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_FreeParam
  * Module    : human
- * Signature : void HumanAI_FreeParam(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void HumanAI_FreeParam(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanAI_FreeParam(int32_t parameter1,uint32_t *parameter2)
+void HumanAI_FreeParam(int32_t arg1,uint32_t *arg2)
 {
-  parameter2[1] = 0;
-  *parameter2 = 0;
-  List_AddTail(parameter1 + 0x1508,parameter2);
+  arg2[1] = 0;
+  *arg2 = 0;
+  List_AddTail(arg1 + 0x1508,arg2);
   return;
 }

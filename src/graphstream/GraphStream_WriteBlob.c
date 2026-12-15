@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_WriteBlob
  * Module    : graphstream
- * Signature : uint32_t GraphStream_WriteBlob(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : uint32_t GraphStream_WriteBlob(int32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_WriteBlob(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+uint32_t GraphStream_WriteBlob(int32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  GraphStream_WriteUByte(parameter1,10);
-  GraphStream_WriteInt(parameter1,parameter3);
-  File_Flush(*(uint32_t *)(parameter1 + 4));
-  File_Write(*(uint32_t *)(parameter1 + 4),parameter2,parameter3);
+  GraphStream_WriteUByte(arg1,10);
+  GraphStream_WriteInt(arg1,arg3);
+  File_Flush(*(uint32_t *)(arg1 + 4));
+  File_Write(*(uint32_t *)(arg1 + 4),arg2,arg3);
   return 1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_NewMoveItem
  * Module    : human
- * Signature : int32_t * HumanAI_NewMoveItem(int32_t parameter1)
+ * Signature : int32_t * HumanAI_NewMoveItem(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "human.h"
 
-int32_t * HumanAI_NewMoveItem(int32_t parameter1)
+int32_t * HumanAI_NewMoveItem(int32_t arg1)
 {
-  int32_t *pointerValue1;
+  int32_t *ptrVal1;
 
-  pointerValue1 = globalData_0058a9c8;
+  ptrVal1 = globalData_0058a9c8;
   if (*globalData_0058a9c8 == 0) {
     return (int32_t *)0x0;
   }
   List_Remove(globalData_0058a9c8);
-  pointerValue1[1] = 0;
-  *pointerValue1 = 0;
-  List_AddTail(parameter1 + 0xe0,pointerValue1);
-  return pointerValue1;
+  ptrVal1[1] = 0;
+  *ptrVal1 = 0;
+  List_AddTail(arg1 + 0xe0,ptrVal1);
+  return ptrVal1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Car_Reset
  * Module    : vehicle
- * Signature : void Car_Reset(int32_t parameter1)
+ * Signature : void Car_Reset(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,70 +15,70 @@
  */
 #include "vehicle.h"
 
-void Car_Reset(int32_t parameter1)
+void Car_Reset(int32_t arg1)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  long double floatValue3;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  float fVal1;
+  uint32_t uVal2;
+  long double fVal3;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  uint32_t local_c;
+  uint32_t local_8;
+  uint32_t local_4;
 
-  localValue_18 = 0;
-  localValue_14 = 0;
-  localValue_10 = 0;
-  localValue_c = 0;
-  localValue_8 = 0;
-  localValue_4 = 0;
-  unsignedValue2 = Game_GetWorld(parameter1,0);
-  RigidDynCubeObj_Init(unsignedValue2);
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  local_18 = 0;
+  local_14 = 0;
+  local_10 = 0;
+  local_c = 0;
+  local_8 = 0;
+  local_4 = 0;
+  uVal2 = Game_GetWorld(arg1,0);
+  RigidDynCubeObj_Init(uVal2);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue3 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
-  unsignedValue2 = Game_GetWorld(parameter1,&localValue_18,(float)(floatValue3 * (long double)floatValue1));
-  DynCube_Add(unsignedValue2);
-  unsignedValue2 = SoundParams_New(3);
-  *(uint32_t *)(parameter1 + 0x74c) = unsignedValue2;
-  *(uint32_t *)(parameter1 + 0x748) = 0;
-  *(uint8_t *)(parameter1 + 0x154) = 0;
-  *(uint32_t *)(parameter1 + 0x754) = 0;
-  *(uint32_t *)(parameter1 + 0x750) = 0;
-  *(uint32_t *)(parameter1 + 0x758) = 0;
-  Vehicle_Init(parameter1);
-  *(uint32_t *)(parameter1 + 0x740) = 0;
-  *(uint8_t *)(parameter1 + 0x91d) = 0;
-  *(uint32_t *)(parameter1 + 0x924) = 0xffffffff;
-  unsignedValue2 = Game_GetTaskList4(parameter1);
-  QTaskList_Add(unsignedValue2);
-  *(uint8_t *)(parameter1 + 0x91c) = 0;
-  *(uint8_t *)(parameter1 + 0x2ed5) = 0;
-  *(uint32_t *)(parameter1 + 0x920) = 0xffffffff;
-  VarString_Init(parameter1 + 0x928);
-  VarString_Init(parameter1 + 0x978);
-  VarString_Init(parameter1 + 0x9c8);
-  *(uint32_t *)(parameter1 + 0x2ec0) = 0x43340000;
-  *(uint32_t *)(parameter1 + 0x2ec4) = 0x43b40000;
-  *(uint32_t *)(parameter1 + 0x2ec8) = 0x41f00000;
-  *(uint8_t *)(parameter1 + 0x2ecc) = 1;
-  *(uint32_t *)(parameter1 + 0x2ed0) = 0;
-  *(uint8_t *)(parameter1 + 0x2ed4) = 0;
+  fVal3 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),2);
+  uVal2 = Game_GetWorld(arg1,&local_18,(float)(fVal3 * (long double)fVal1));
+  DynCube_Add(uVal2);
+  uVal2 = SoundParams_New(3);
+  *(uint32_t *)(arg1 + 0x74c) = uVal2;
+  *(uint32_t *)(arg1 + 0x748) = 0;
+  *(uint8_t *)(arg1 + 0x154) = 0;
+  *(uint32_t *)(arg1 + 0x754) = 0;
+  *(uint32_t *)(arg1 + 0x750) = 0;
+  *(uint32_t *)(arg1 + 0x758) = 0;
+  Vehicle_Init(arg1);
+  *(uint32_t *)(arg1 + 0x740) = 0;
+  *(uint8_t *)(arg1 + 0x91d) = 0;
+  *(uint32_t *)(arg1 + 0x924) = 0xffffffff;
+  uVal2 = Game_GetTaskList4(arg1);
+  QTaskList_Add(uVal2);
+  *(uint8_t *)(arg1 + 0x91c) = 0;
+  *(uint8_t *)(arg1 + 0x2ed5) = 0;
+  *(uint32_t *)(arg1 + 0x920) = 0xffffffff;
+  VarString_Init(arg1 + 0x928);
+  VarString_Init(arg1 + 0x978);
+  VarString_Init(arg1 + 0x9c8);
+  *(uint32_t *)(arg1 + 0x2ec0) = 0x43340000;
+  *(uint32_t *)(arg1 + 0x2ec4) = 0x43b40000;
+  *(uint32_t *)(arg1 + 0x2ec8) = 0x41f00000;
+  *(uint8_t *)(arg1 + 0x2ecc) = 1;
+  *(uint32_t *)(arg1 + 0x2ed0) = 0;
+  *(uint8_t *)(arg1 + 0x2ed4) = 0;
   return;
 }

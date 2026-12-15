@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObjType_CalcSize
  * Module    : physics
- * Signature : void PhysicsObjType_CalcSize(int32_t parameter1)
+ * Signature : void PhysicsObjType_CalcSize(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,71 +15,71 @@
  */
 #include "physics.h"
 
-void PhysicsObjType_CalcSize(int32_t parameter1)
+void PhysicsObjType_CalcSize(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  long double floatValue3;
-  float localValue_134;
-  float localValue_130;
-  float localValue_12c;
-  double localValue_128;
-  double localValue_120;
-  double localValue_118;
-  double localValue_110;
-  double localValue_108;
-  double localValue_100;
-  uint8_t localValue_f8 [108];
-  uint32_t localValue_8c;
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  long double fVal3;
+  float local_134;
+  float local_130;
+  float local_12c;
+  double local_128;
+  double local_120;
+  double local_118;
+  double local_110;
+  double local_108;
+  double local_100;
+  uint8_t local_f8 [108];
+  uint32_t local_8c;
 
-  localValue_110 = 1.7976931348623157e+308;
-  localValue_108 = 1.7976931348623157e+308;
-  localValue_100 = 1.7976931348623157e+308;
-  localValue_128 = -1.7976931348623157e+308;
-  localValue_120 = -1.7976931348623157e+308;
-  localValue_118 = -1.7976931348623157e+308;
-  localValue_8c = VirModel_Find(parameter1 + 0x138);
-  integerValue2 = 0;
-  if (0 < *(int32_t *)(parameter1 + 0x148)) {
-    unsignedPointer1 = (uint32_t *)(parameter1 + 0x14c);
+  local_110 = 1.7976931348623157e+308;
+  local_108 = 1.7976931348623157e+308;
+  local_100 = 1.7976931348623157e+308;
+  local_128 = -1.7976931348623157e+308;
+  local_120 = -1.7976931348623157e+308;
+  local_118 = -1.7976931348623157e+308;
+  local_8c = VirModel_Find(arg1 + 0x138);
+  iVal2 = 0;
+  if (0 < *(int32_t *)(arg1 + 0x148)) {
+    uPtr1 = (uint32_t *)(arg1 + 0x14c);
     do {
-      Mesh3D_GetVertex(&localValue_134,localValue_f8,*unsignedPointer1);
-      if (localValue_134 < (float)localValue_110) {
-        localValue_110 = (double)localValue_134;
+      Mesh3D_GetVertex(&local_134,local_f8,*uPtr1);
+      if (local_134 < (float)local_110) {
+        local_110 = (double)local_134;
       }
-      if (localValue_130 < (float)localValue_108) {
-        localValue_108 = (double)localValue_130;
+      if (local_130 < (float)local_108) {
+        local_108 = (double)local_130;
       }
-      if (localValue_12c < (float)localValue_100) {
-        localValue_100 = (double)localValue_12c;
+      if (local_12c < (float)local_100) {
+        local_100 = (double)local_12c;
       }
-      if ((float)localValue_128 < localValue_134) {
-        localValue_128 = (double)localValue_134;
+      if ((float)local_128 < local_134) {
+        local_128 = (double)local_134;
       }
-      if ((float)localValue_120 < localValue_130) {
-        localValue_120 = (double)localValue_130;
+      if ((float)local_120 < local_130) {
+        local_120 = (double)local_130;
       }
-      if ((float)localValue_118 < localValue_12c) {
-        localValue_118 = (double)localValue_12c;
+      if ((float)local_118 < local_12c) {
+        local_118 = (double)local_12c;
       }
-      integerValue2 = integerValue2 + 1;
-      unsignedPointer1 = unsignedPointer1 + 6;
-    } while (integerValue2 < *(int32_t *)(parameter1 + 0x148));
+      iVal2 = iVal2 + 1;
+      uPtr1 = uPtr1 + 6;
+    } while (iVal2 < *(int32_t *)(arg1 + 0x148));
   }
-  floatValue3 = (long double)localValue_128 - (long double)localValue_110;
-  if (floatValue3 < (long double)0.0) {
-    floatValue3 = -floatValue3;
+  fVal3 = (long double)local_128 - (long double)local_110;
+  if (fVal3 < (long double)0.0) {
+    fVal3 = -fVal3;
   }
-  *(float *)(parameter1 + 0xc) = (float)floatValue3;
-  floatValue3 = (long double)localValue_120 - (long double)localValue_108;
-  if (floatValue3 < (long double)0.0) {
-    floatValue3 = -floatValue3;
+  *(float *)(arg1 + 0xc) = (float)fVal3;
+  fVal3 = (long double)local_120 - (long double)local_108;
+  if (fVal3 < (long double)0.0) {
+    fVal3 = -fVal3;
   }
-  *(float *)(parameter1 + 0x10) = (float)floatValue3;
-  floatValue3 = (long double)localValue_118 - (long double)localValue_100;
-  if (floatValue3 < (long double)0.0) {
-    floatValue3 = -floatValue3;
+  *(float *)(arg1 + 0x10) = (float)fVal3;
+  fVal3 = (long double)local_118 - (long double)local_100;
+  if (fVal3 < (long double)0.0) {
+    fVal3 = -fVal3;
   }
-  *(float *)(parameter1 + 0x14) = (float)floatValue3;
+  *(float *)(arg1 + 0x14) = (float)fVal3;
   return;
 }

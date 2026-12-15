@@ -3,7 +3,7 @@
  *
  * Name      : Keyboard_VKToDIK
  * Module    : keyboard
- * Signature : uint32_t Keyboard_VKToDIK(uint32_t parameter1,uint32_t parameter2)
+ * Signature : uint32_t Keyboard_VKToDIK(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "keyboard.h"
 
-uint32_t Keyboard_VKToDIK(uint32_t parameter1,uint32_t parameter2)
+uint32_t Keyboard_VKToDIK(uint32_t arg1,uint32_t arg2)
 {
-  switch(parameter1) {
+  switch(arg1) {
   case 0x11:
   case 0x12:
-    return (int32_t)((int32_t)parameter2 >> 1 & 0x800000U | parameter2 & 0x7f0000) >> 0x10;
+    return (int32_t)((int32_t)arg2 >> 1 & 0x800000U | arg2 & 0x7f0000) >> 0x10;
   default:
-    return (int32_t)parameter2 >> 0x10 & 0x7f;
+    return (int32_t)arg2 >> 0x10 & 0x7f;
   case 0x21:
     return 0xc9;
   case 0x22:

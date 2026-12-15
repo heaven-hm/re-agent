@@ -3,7 +3,7 @@
  *
  * Name      : Sound_Upload
  * Module    : sound
- * Signature : bool Sound_Upload(int32_t parameter1,int32_t *parameter2,char parameter3)
+ * Signature : bool Sound_Upload(int32_t arg1,int32_t *arg2,char arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,76 +15,76 @@
  */
 #include "sound.h"
 
-bool Sound_Upload(int32_t parameter1,int32_t *parameter2,char parameter3)
+bool Sound_Upload(int32_t arg1,int32_t *arg2,char arg3)
 {
-  int16_t *shortPointer1;
-  int16_t *shortPointer2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  uint32_t unaffectedRegister;
-  uint32_t *unsignedPointer7;
-  int32_t *pointerValue8;
-  uint32_t *unsignedPointer9;
-  uint32_t *unsignedPointer10;
-  uint32_t *unsignedPointer11;
-  int32_t *pointerValue12;
-  uint8_t localValue_8 [4];
-  uint32_t localValue_4;
+  int16_t *sPtr1;
+  int16_t *sPtr2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  uint32_t unaffESI;
+  uint32_t *uPtr7;
+  int32_t *ptrVal8;
+  uint32_t *uPtr9;
+  uint32_t *uPtr10;
+  uint32_t *uPtr11;
+  int32_t *ptrVal12;
+  uint8_t local_8 [4];
+  uint32_t local_4;
 
-  integerValue3 = (int32_t)parameter2;
-  shortPointer1 = (int16_t *)((int32_t)parameter2 + 0x18);
-  shortPointer2 = (int16_t *)((int32_t)parameter2 + 0x16);
-  pointerValue8 = (int32_t *)((int32_t)parameter2 + 0x20);
-  parameter2 = *(int32_t **)((int32_t)parameter2 + 0x24);
-  unsignedValue6 = (uint32_t)((int32_t)*shortPointer1 * (int32_t)*shortPointer2 * *pointerValue8) >> 3;
-  if (parameter1 != 0) {
-    parameter2 = *(int32_t **)(parameter1 + 0x10);
+  iVal3 = (int32_t)arg2;
+  sPtr1 = (int16_t *)((int32_t)arg2 + 0x18);
+  sPtr2 = (int16_t *)((int32_t)arg2 + 0x16);
+  ptrVal8 = (int32_t *)((int32_t)arg2 + 0x20);
+  arg2 = *(int32_t **)((int32_t)arg2 + 0x24);
+  uVal6 = (uint32_t)((int32_t)*sPtr1 * (int32_t)*sPtr2 * *ptrVal8) >> 3;
+  if (arg1 != 0) {
+    arg2 = *(int32_t **)(arg1 + 0x10);
   }
-  pointerValue8 = parameter2;
-  if (parameter3 != '\0') {
-    integerValue3 = (**(CodePointer **)(*parameter2 + 0x50))(parameter2);
-    return integerValue3 == 0;
+  ptrVal8 = arg2;
+  if (arg3 != '\0') {
+    iVal3 = (**(CodePointer **)(*arg2 + 0x50))(arg2);
+    return iVal3 == 0;
   }
-  pointerValue12 = (int32_t *)0x0;
-  unsignedPointer11 = (uint32_t *)&parameter3;
-  unsignedPointer10 = &localValue_4;
-  integerValue4 = (**(CodePointer **)(*parameter2 + 0x2c))(parameter2,0,unsignedValue6,unsignedPointer10,unsignedPointer11,localValue_8);
-  if (integerValue4 == 0) {
-    if ((int32_t)unsignedValue6 <= (int32_t)unaffectedRegister) {
-      unsignedPointer7 = *(uint32_t **)(integerValue3 + 0x2c);
-      unsignedPointer9 = unsignedPointer11;
-      for (unsignedValue5 = unaffectedRegister >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-        *unsignedPointer9 = *unsignedPointer7;
-        unsignedPointer7 = unsignedPointer7 + 1;
-        unsignedPointer9 = unsignedPointer9 + 1;
+  ptrVal12 = (int32_t *)0x0;
+  uPtr11 = (uint32_t *)&arg3;
+  uPtr10 = &local_4;
+  iVal4 = (**(CodePointer **)(*arg2 + 0x2c))(arg2,0,uVal6,uPtr10,uPtr11,local_8);
+  if (iVal4 == 0) {
+    if ((int32_t)uVal6 <= (int32_t)unaffESI) {
+      uPtr7 = *(uint32_t **)(iVal3 + 0x2c);
+      uPtr9 = uPtr11;
+      for (uVal5 = unaffESI >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+        *uPtr9 = *uPtr7;
+        uPtr7 = uPtr7 + 1;
+        uPtr9 = uPtr9 + 1;
       }
-      for (unsignedValue5 = unaffectedRegister & 3; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-        *(uint8_t *)unsignedPointer9 = *(uint8_t *)unsignedPointer7;
-        unsignedPointer7 = (uint32_t *)((int32_t)unsignedPointer7 + 1);
-        unsignedPointer9 = (uint32_t *)((int32_t)unsignedPointer9 + 1);
+      for (uVal5 = unaffESI & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
+        *(uint8_t *)uPtr9 = *(uint8_t *)uPtr7;
+        uPtr7 = (uint32_t *)((int32_t)uPtr7 + 1);
+        uPtr9 = (uint32_t *)((int32_t)uPtr9 + 1);
       }
-      unsignedValue6 = unsignedValue6 - unaffectedRegister;
-      pointerValue8 = pointerValue12;
+      uVal6 = uVal6 - unaffESI;
+      ptrVal8 = ptrVal12;
     }
-    if ((0 < (int32_t)unsignedValue6) && ((int32_t)unsignedValue6 <= (int32_t)&parameter1)) {
-      unsignedPointer7 = (uint32_t *)(*(int32_t *)(integerValue3 + 0x2c) + unaffectedRegister);
-      unsignedPointer9 = unsignedPointer10;
-      for (unsignedValue6 = (uint32_t)&parameter1 >> 2; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-        *unsignedPointer9 = *unsignedPointer7;
-        unsignedPointer7 = unsignedPointer7 + 1;
-        unsignedPointer9 = unsignedPointer9 + 1;
+    if ((0 < (int32_t)uVal6) && ((int32_t)uVal6 <= (int32_t)&arg1)) {
+      uPtr7 = (uint32_t *)(*(int32_t *)(iVal3 + 0x2c) + unaffESI);
+      uPtr9 = uPtr10;
+      for (uVal6 = (uint32_t)&arg1 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
+        *uPtr9 = *uPtr7;
+        uPtr7 = uPtr7 + 1;
+        uPtr9 = uPtr9 + 1;
       }
-      for (integerValue3 = 0; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-        *(uint8_t *)unsignedPointer9 = *(uint8_t *)unsignedPointer7;
-        unsignedPointer7 = (uint32_t *)((int32_t)unsignedPointer7 + 1);
-        unsignedPointer9 = (uint32_t *)((int32_t)unsignedPointer9 + 1);
+      for (iVal3 = 0; iVal3 != 0; iVal3 = iVal3 + -1) {
+        *(uint8_t *)uPtr9 = *(uint8_t *)uPtr7;
+        uPtr7 = (uint32_t *)((int32_t)uPtr7 + 1);
+        uPtr9 = (uint32_t *)((int32_t)uPtr9 + 1);
       }
-      pointerValue8 = pointerValue12;
+      ptrVal8 = ptrVal12;
     }
-    integerValue3 = (**(CodePointer **)(*pointerValue8 + 0x4c))(pointerValue8,unsignedPointer11,unaffectedRegister,unsignedPointer10,&parameter1);
-    if (integerValue3 == 0) {
+    iVal3 = (**(CodePointer **)(*ptrVal8 + 0x4c))(ptrVal8,uPtr11,unaffESI,uPtr10,&arg1);
+    if (iVal3 == 0) {
       return true;
     }
   }

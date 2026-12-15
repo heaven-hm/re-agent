@@ -3,7 +3,7 @@
  *
  * Name      : Lex_ReadToken
  * Module    : script
- * Signature : uint32_t Lex_ReadToken(int32_t parameter1,int32_t *parameter2,uint8_t *parameter3,int32_t parameter4)
+ * Signature : uint32_t Lex_ReadToken(int32_t arg1,int32_t *arg2,uint8_t *arg3,int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,183 +15,183 @@
  */
 #include "script.h"
 
-uint32_t Lex_ReadToken(int32_t parameter1,int32_t *parameter2,uint8_t *parameter3,int32_t parameter4)
+uint32_t Lex_ReadToken(int32_t arg1,int32_t *arg2,uint8_t *arg3,int32_t arg4)
 {
-  bool byteValue1;
-  bool byteValue2;
-  bool byteValue3;
-  uint8_t byteValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
-  uint8_t byteValue7;
-  char characterValue8;
-  int32_t integerValue9;
-  int32_t integerValue10;
-  int32_t integerValue11;
-  uint32_t localValue_8;
+  bool bVal1;
+  bool bVal2;
+  bool bVal3;
+  uint8_t bVal4;
+  int32_t iVal5;
+  int32_t iVal6;
+  uint8_t bVal7;
+  char cVal8;
+  int32_t iVal9;
+  int32_t iVal10;
+  int32_t iVal11;
+  uint32_t local_8;
 
-  byteValue3 = false;
-  integerValue5 = 0;
-  integerValue9 = 0;
-  if (parameter4 == 0) {
+  bVal3 = false;
+  iVal5 = 0;
+  iVal9 = 0;
+  if (arg4 == 0) {
     return 0;
   }
-  localValue_8 = 0;
-  for (; (((characterValue8 = *(char *)(integerValue5 + parameter1), characterValue8 == ' ' || (characterValue8 == '\t')) || (characterValue8 == '\n'))
-         || (characterValue8 == '\r')); integerValue5 = integerValue5 + 1) {
+  local_8 = 0;
+  for (; (((cVal8 = *(char *)(iVal5 + arg1), cVal8 == ' ' || (cVal8 == '\t')) || (cVal8 == '\n'))
+         || (cVal8 == '\r')); iVal5 = iVal5 + 1) {
   }
-  characterValue8 = *(char *)(integerValue5 + parameter1);
-  if (characterValue8 == '\"') {
-    byteValue4 = *(uint8_t *)(integerValue5 + 1 + parameter1);
-    while (integerValue6 = integerValue5 + 1, byteValue4 != 0x22) {
-      if (byteValue4 == 0) {
+  cVal8 = *(char *)(iVal5 + arg1);
+  if (cVal8 == '\"') {
+    bVal4 = *(uint8_t *)(iVal5 + 1 + arg1);
+    while (iVal6 = iVal5 + 1, bVal4 != 0x22) {
+      if (bVal4 == 0) {
         return 0;
       }
-      if (byteValue4 != 0x5c) goto switchTable_005172d8_caseD_59;
-      byteValue4 = *(uint8_t *)(integerValue5 + 2 + parameter1);
-      integerValue6 = integerValue5 + 2;
-      switch(byteValue4) {
+      if (bVal4 != 0x5c) goto switchTable_005172d8_caseD_59;
+      bVal4 = *(uint8_t *)(iVal5 + 2 + arg1);
+      iVal6 = iVal5 + 2;
+      switch(bVal4) {
       case 0x58:
       case 0x78:
-        byteValue4 = *(uint8_t *)(integerValue5 + 3 + parameter1);
-        if ((char)byteValue4 < ':') {
-          byteValue4 = byteValue4 << 4;
+        bVal4 = *(uint8_t *)(iVal5 + 3 + arg1);
+        if ((char)bVal4 < ':') {
+          bVal4 = bVal4 << 4;
         }
         else {
-          byteValue4 = ((byteValue4 & 0xf) + 9) * '\x10';
+          bVal4 = ((bVal4 & 0xf) + 9) * '\x10';
         }
-        byteValue7 = *(uint8_t *)(integerValue5 + 4 + parameter1);
-        integerValue6 = integerValue5 + 4;
-        if ((char)byteValue7 < ':') {
-          byteValue7 = byteValue7 & 0xf;
+        bVal7 = *(uint8_t *)(iVal5 + 4 + arg1);
+        iVal6 = iVal5 + 4;
+        if ((char)bVal7 < ':') {
+          bVal7 = bVal7 & 0xf;
         }
         else {
-          byteValue7 = (byteValue7 & 0xf) + 9;
+          bVal7 = (bVal7 & 0xf) + 9;
         }
-        byteValue4 = byteValue4 | byteValue7;
+        bVal4 = bVal4 | bVal7;
       default:
 switchTable_005172d8_caseD_59:
-        parameter3[integerValue9] = byteValue4;
+        arg3[iVal9] = bVal4;
         break;
       case 0x62:
-        parameter3[integerValue9] = 8;
+        arg3[iVal9] = 8;
         break;
       case 0x6e:
-        parameter3[integerValue9] = 10;
+        arg3[iVal9] = 10;
         break;
       case 0x72:
-        parameter3[integerValue9] = 0xd;
+        arg3[iVal9] = 0xd;
         break;
       case 0x74:
-        parameter3[integerValue9] = 9;
+        arg3[iVal9] = 9;
       }
-      integerValue9 = integerValue9 + 1;
-      integerValue5 = integerValue6;
-      byteValue4 = *(uint8_t *)(integerValue6 + 1 + parameter1);
+      iVal9 = iVal9 + 1;
+      iVal5 = iVal6;
+      bVal4 = *(uint8_t *)(iVal6 + 1 + arg1);
     }
-    localValue_8 = 1;
-    integerValue5 = integerValue5 + 2;
+    local_8 = 1;
+    iVal5 = iVal5 + 2;
 label_00517339:
-    parameter3[integerValue9] = 0;
-    if (parameter2 != (int32_t *)0x0) {
-      *parameter2 = integerValue5 + parameter1;
+    arg3[iVal9] = 0;
+    if (arg2 != (int32_t *)0x0) {
+      *arg2 = iVal5 + arg1;
     }
-    return localValue_8;
+    return local_8;
   }
-  byteValue1 = false;
-  byteValue2 = false;
-  if ((characterValue8 < '0') || ('9' < characterValue8)) {
-    if (characterValue8 == '$') {
-      integerValue9 = 1;
-      integerValue5 = integerValue5 + 1;
-      parameter4 = parameter4 + -1;
-      byteValue2 = true;
-      byteValue1 = true;
-      *parameter3 = 0x24;
-      if (parameter4 == 0) {
+  bVal1 = false;
+  bVal2 = false;
+  if ((cVal8 < '0') || ('9' < cVal8)) {
+    if (cVal8 == '$') {
+      iVal9 = 1;
+      iVal5 = iVal5 + 1;
+      arg4 = arg4 + -1;
+      bVal2 = true;
+      bVal1 = true;
+      *arg3 = 0x24;
+      if (arg4 == 0) {
         return 0;
       }
     }
   }
   else {
-    byteValue2 = true;
-    if ((characterValue8 == '0') && ((characterValue8 = *(char *)(integerValue5 + 1 + parameter1), characterValue8 == 'x' || (characterValue8 == 'X')))
+    bVal2 = true;
+    if ((cVal8 == '0') && ((cVal8 = *(char *)(iVal5 + 1 + arg1), cVal8 == 'x' || (cVal8 == 'X')))
        ) {
-      integerValue9 = integerValue5 + 1;
-      byteValue1 = true;
-      *parameter3 = 0x30;
-      if (parameter4 == 1) {
+      iVal9 = iVal5 + 1;
+      bVal1 = true;
+      *arg3 = 0x30;
+      if (arg4 == 1) {
         return 0;
       }
-      integerValue5 = integerValue5 + 2;
-      parameter4 = parameter4 + -2;
-      parameter3[1] = *(uint8_t *)(integerValue9 + parameter1);
-      integerValue9 = 2;
-      if (parameter4 == 0) {
+      iVal5 = iVal5 + 2;
+      arg4 = arg4 + -2;
+      arg3[1] = *(uint8_t *)(iVal9 + arg1);
+      iVal9 = 2;
+      if (arg4 == 0) {
         return 0;
       }
     }
-    byteValue3 = false;
+    bVal3 = false;
   }
   do {
-    if (byteValue1) {
-      characterValue8 = *(char *)(integerValue5 + parameter1);
-      if ((((characterValue8 < '0') || ('9' < characterValue8)) && ((characterValue8 < 'a' || ('f' < characterValue8)))) &&
-         ((characterValue8 < 'A' || ('F' < characterValue8)))) goto label_00517339;
+    if (bVal1) {
+      cVal8 = *(char *)(iVal5 + arg1);
+      if ((((cVal8 < '0') || ('9' < cVal8)) && ((cVal8 < 'a' || ('f' < cVal8)))) &&
+         ((cVal8 < 'A' || ('F' < cVal8)))) goto label_00517339;
     }
     else {
-      characterValue8 = *(char *)(integerValue5 + parameter1);
-      if (byteValue2) {
-        integerValue6 = integerValue5;
-        integerValue10 = integerValue9;
-        integerValue11 = parameter4;
-        if (characterValue8 == '.') {
-          parameter3[integerValue9] = 0x2e;
-          integerValue10 = integerValue9 + 1;
-          integerValue6 = integerValue5 + 1;
-          integerValue11 = parameter4 + -1;
-          if (integerValue11 == 0) {
+      cVal8 = *(char *)(iVal5 + arg1);
+      if (bVal2) {
+        iVal6 = iVal5;
+        iVal10 = iVal9;
+        iVal11 = arg4;
+        if (cVal8 == '.') {
+          arg3[iVal9] = 0x2e;
+          iVal10 = iVal9 + 1;
+          iVal6 = iVal5 + 1;
+          iVal11 = arg4 + -1;
+          if (iVal11 == 0) {
             return 0;
           }
         }
-        characterValue8 = *(char *)(integerValue6 + parameter1);
-        integerValue5 = integerValue6;
-        integerValue9 = integerValue10;
-        if ((characterValue8 == 'e') || (parameter4 = integerValue11, characterValue8 == 'E')) {
-          if (byteValue3) goto label_00517339;
-          parameter3[integerValue10] = characterValue8;
-          integerValue9 = integerValue10 + 1;
-          integerValue5 = integerValue6 + 1;
-          parameter4 = integerValue11 + -1;
-          if (parameter4 == 0) {
+        cVal8 = *(char *)(iVal6 + arg1);
+        iVal5 = iVal6;
+        iVal9 = iVal10;
+        if ((cVal8 == 'e') || (arg4 = iVal11, cVal8 == 'E')) {
+          if (bVal3) goto label_00517339;
+          arg3[iVal10] = cVal8;
+          iVal9 = iVal10 + 1;
+          iVal5 = iVal6 + 1;
+          arg4 = iVal11 + -1;
+          if (arg4 == 0) {
             return 0;
           }
-          characterValue8 = *(char *)(integerValue5 + parameter1);
-          if ((characterValue8 == '+') || (characterValue8 == '-')) {
-            parameter3[integerValue9] = characterValue8;
-            integerValue9 = integerValue10 + 2;
-            integerValue5 = integerValue6 + 2;
-            parameter4 = integerValue11 + -2;
-            if (parameter4 == 0) {
+          cVal8 = *(char *)(iVal5 + arg1);
+          if ((cVal8 == '+') || (cVal8 == '-')) {
+            arg3[iVal9] = cVal8;
+            iVal9 = iVal10 + 2;
+            iVal5 = iVal6 + 2;
+            arg4 = iVal11 + -2;
+            if (arg4 == 0) {
               return 0;
             }
           }
-          byteValue3 = true;
+          bVal3 = true;
         }
-        characterValue8 = *(char *)(integerValue5 + parameter1);
-        if ((characterValue8 < '0') || ('9' < characterValue8)) goto label_00517339;
+        cVal8 = *(char *)(iVal5 + arg1);
+        if ((cVal8 < '0') || ('9' < cVal8)) goto label_00517339;
       }
-      else if ((((characterValue8 < '0') || ('9' < characterValue8)) && ((characterValue8 < 'a' || ('z' < characterValue8)))) &&
-              ((((characterValue8 < 'A' || ('Z' < characterValue8)) && (characterValue8 != '_')) && (characterValue8 != '.'))))
+      else if ((((cVal8 < '0') || ('9' < cVal8)) && ((cVal8 < 'a' || ('z' < cVal8)))) &&
+              ((((cVal8 < 'A' || ('Z' < cVal8)) && (cVal8 != '_')) && (cVal8 != '.'))))
       goto label_00517339;
     }
-    parameter3[integerValue9] = characterValue8;
-    integerValue9 = integerValue9 + 1;
-    integerValue5 = integerValue5 + 1;
-    parameter4 = parameter4 + -1;
-    if (parameter4 == 0) {
+    arg3[iVal9] = cVal8;
+    iVal9 = iVal9 + 1;
+    iVal5 = iVal5 + 1;
+    arg4 = arg4 + -1;
+    if (arg4 == 0) {
       return 0;
     }
-    localValue_8 = 1;
+    local_8 = 1;
   } while( true );
 }

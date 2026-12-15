@@ -3,7 +3,7 @@
  *
  * Name      : Gun_ReadZoomArg
  * Module    : weapon
- * Signature : void Gun_ReadZoomArg(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void Gun_ReadZoomArg(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "weapon.h"
 
-void Gun_ReadZoomArg(uint32_t parameter1,uint32_t *parameter2)
+void Gun_ReadZoomArg(uint32_t arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
-  float *floatPointer2;
-  int32_t integerValue3;
-  long double floatValue4;
+  int32_t iVal1;
+  float *fPtr2;
+  int32_t iVal3;
+  long double fVal4;
 
-  integerValue1 = parameter2[2];
-  floatPointer2 = (float *)*parameter2;
-  integerValue3 = Script_GetArgInt(parameter2[1],integerValue1);
-  floatValue4 = (long double)fptan((long double)(integerValue3 / 2) * (long double)0.017453292);
-  *floatPointer2 = (float)floatValue4;
-  parameter2[2] = integerValue1 + 1;
+  iVal1 = arg2[2];
+  fPtr2 = (float *)*arg2;
+  iVal3 = Script_GetArgInt(arg2[1],iVal1);
+  fVal4 = (long double)fptan((long double)(iVal3 / 2) * (long double)0.017453292);
+  *fPtr2 = (float)fVal4;
+  arg2[2] = iVal1 + 1;
   return;
 }

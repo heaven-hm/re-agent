@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_CanSeeTarget
  * Module    : human
- * Signature : uint32_t HumanAI_CanSeeTarget(int32_t parameter1)
+ * Signature : uint32_t HumanAI_CanSeeTarget(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_CanSeeTarget(int32_t parameter1)
+uint32_t HumanAI_CanSeeTarget(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  int32_t iVal1;
+  uint32_t uVal2;
 
-  integerValue1 = **(int32_t **)(*(int32_t *)(parameter1 + 0x3aa8) + 0xc);
-  if (integerValue1 == 0) {
+  iVal1 = **(int32_t **)(*(int32_t *)(arg1 + 0x3aa8) + 0xc);
+  if (iVal1 == 0) {
     return 0;
   }
-  unsignedValue2 = AIDetection_FindSeen(parameter1 + 0x15f8,integerValue1);
-  return unsignedValue2;
+  uVal2 = AIDetection_FindSeen(arg1 + 0x15f8,iVal1);
+  return uVal2;
 }

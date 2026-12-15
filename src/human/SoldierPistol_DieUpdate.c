@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_DieUpdate
  * Module    : human
- * Signature : void SoldierPistol_DieUpdate(int32_t parameter1,int32_t parameter2)
+ * Signature : void SoldierPistol_DieUpdate(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "human.h"
 
-void SoldierPistol_DieUpdate(int32_t parameter1,int32_t parameter2)
+void SoldierPistol_DieUpdate(int32_t arg1,int32_t arg2)
 {
-  *(double *)(parameter2 + 0x20) = *(double *)(parameter2 + 0xd38) + *(double *)(parameter2 + 0x20);
-  *(double *)(parameter2 + 0x28) = *(double *)(parameter2 + 0xd40) + *(double *)(parameter2 + 0x28);
-  *(double *)(parameter2 + 0x30) = *(double *)(parameter2 + 0xd48) + *(double *)(parameter2 + 0x30);
-  if ((*(uint8_t *)(parameter1 + 8) & 1) != 0) {
-    *(CodePointer **)(parameter1 + 0x14) = Human_DeadRun;
+  *(double *)(arg2 + 0x20) = *(double *)(arg2 + 0xd38) + *(double *)(arg2 + 0x20);
+  *(double *)(arg2 + 0x28) = *(double *)(arg2 + 0xd40) + *(double *)(arg2 + 0x28);
+  *(double *)(arg2 + 0x30) = *(double *)(arg2 + 0xd48) + *(double *)(arg2 + 0x30);
+  if ((*(uint8_t *)(arg1 + 8) & 1) != 0) {
+    *(CodePointer **)(arg1 + 0x14) = Human_DeadRun;
   }
   return;
 }

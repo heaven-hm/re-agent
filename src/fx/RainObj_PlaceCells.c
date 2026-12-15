@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_PlaceCells
  * Module    : fx
- * Signature : void RainObj_PlaceCells(int32_t parameter1)
+ * Signature : void RainObj_PlaceCells(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,55 +15,55 @@
  */
 #include "fx.h"
 
-void RainObj_PlaceCells(int32_t parameter1)
+void RainObj_PlaceCells(int32_t arg1)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  double *doublePointer4;
-  double *doublePointer5;
-  int32_t integerValue6;
-  uint32_t *unsignedPointer7;
-  int32_t localValue_38;
-  int32_t localValue_34;
-  int32_t localValue_30;
-  double localValue_20;
-  double localValue_18;
-  double localValue_10;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  double *dPtr4;
+  double *dPtr5;
+  int32_t iVal6;
+  uint32_t *uPtr7;
+  int32_t local_38;
+  int32_t local_34;
+  int32_t local_30;
+  double local_20;
+  double local_18;
+  double local_10;
 
-  floatValue1 = *(float *)(parameter1 + 0x2c7c);
-  floatValue3 = *(float *)(parameter1 + 0x2c7c);
-  unsignedPointer7 = (uint32_t *)(parameter1 + 0x2c08);
-  doublePointer4 = &localValue_20;
-  for (integerValue6 = 6; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-    *(uint32_t *)doublePointer4 = *unsignedPointer7;
-    unsignedPointer7 = unsignedPointer7 + 1;
-    doublePointer4 = (double *)((int32_t)doublePointer4 + 4);
+  fVal1 = *(float *)(arg1 + 0x2c7c);
+  fVal3 = *(float *)(arg1 + 0x2c7c);
+  uPtr7 = (uint32_t *)(arg1 + 0x2c08);
+  dPtr4 = &local_20;
+  for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
+    *(uint32_t *)dPtr4 = *uPtr7;
+    uPtr7 = uPtr7 + 1;
+    dPtr4 = (double *)((int32_t)dPtr4 + 4);
   }
-  localValue_38 = 0;
-  doublePointer4 = (double *)(parameter1 + 0x78);
+  local_38 = 0;
+  dPtr4 = (double *)(arg1 + 0x78);
   do {
-    localValue_30 = 0;
+    local_30 = 0;
     do {
-      localValue_34 = 0;
-      doublePointer5 = doublePointer4;
+      local_34 = 0;
+      dPtr5 = dPtr4;
       do {
-        integerValue6 = localValue_34 + 1;
-        doublePointer4 = doublePointer5 + 4;
-        doublePointer5[-2] = (double)((float)localValue_38 * *(float *)(parameter1 + 0x2c7c) +
-                             ((float)localValue_20 - floatValue1 * 3.0));
-        doublePointer5[-1] = (double)((float)localValue_30 * *(float *)(parameter1 + 0x2c7c) +
-                             ((float)localValue_18 - floatValue3 * 3.0));
-        floatValue2 = *(float *)(parameter1 + 0x2c7c);
-        *(uint32_t *)((int32_t)doublePointer5 + 0xc) = 1;
-        *(uint32_t *)(doublePointer5 + 1) = 0;
-        *doublePointer5 = (double)((float)localValue_34 * floatValue2 + ((float)localValue_10 - floatValue3 * 3.0));
-        doublePointer5 = doublePointer4;
-        localValue_34 = integerValue6;
-      } while (integerValue6 < 7);
-      localValue_30 = localValue_30 + 1;
-    } while (localValue_30 < 7);
-    localValue_38 = localValue_38 + 1;
-  } while (localValue_38 < 7);
+        iVal6 = local_34 + 1;
+        dPtr4 = dPtr5 + 4;
+        dPtr5[-2] = (double)((float)local_38 * *(float *)(arg1 + 0x2c7c) +
+                             ((float)local_20 - fVal1 * 3.0));
+        dPtr5[-1] = (double)((float)local_30 * *(float *)(arg1 + 0x2c7c) +
+                             ((float)local_18 - fVal3 * 3.0));
+        fVal2 = *(float *)(arg1 + 0x2c7c);
+        *(uint32_t *)((int32_t)dPtr5 + 0xc) = 1;
+        *(uint32_t *)(dPtr5 + 1) = 0;
+        *dPtr5 = (double)((float)local_34 * fVal2 + ((float)local_10 - fVal3 * 3.0));
+        dPtr5 = dPtr4;
+        local_34 = iVal6;
+      } while (iVal6 < 7);
+      local_30 = local_30 + 1;
+    } while (local_30 < 7);
+    local_38 = local_38 + 1;
+  } while (local_38 < 7);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : QvmDis_OpPushF
  * Module    : qtask
- * Signature : void QvmDis_OpPushF(uint32_t *parameter1,int32_t *parameter2)
+ * Signature : void QvmDis_OpPushF(uint32_t *arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "qtask.h"
 
-void QvmDis_OpPushF(uint32_t *parameter1,int32_t *parameter2)
+void QvmDis_OpPushF(uint32_t *arg1,int32_t *arg2)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  char *codePointer3;
+  char cVal1;
+  uint32_t uVal2;
+  char *cPtr3;
   char acStack_20 [32];
 
-  Game_DataSymbolLoad(acStack_20,&globalData_00547eb0,(double)*(float *)(*parameter2 + 1 + parameter1[2]));
-  unsignedValue2 = 0xffffffff;
-  codePointer3 = acStack_20;
+  Game_DataSymbolLoad(acStack_20,&globalData_00547eb0,(double)*(float *)(*arg2 + 1 + arg1[2]));
+  uVal2 = 0xffffffff;
+  cPtr3 = acStack_20;
   do {
-    if (unsignedValue2 == 0) break;
-    unsignedValue2 = unsignedValue2 - 1;
-    characterValue1 = *codePointer3;
-    codePointer3 = codePointer3 + 1;
-  } while (characterValue1 != '\0');
-  File_Write(*parameter1,acStack_20,~unsignedValue2 - 1);
-  parameter1[2] = parameter1[2] + 5;
+    if (uVal2 == 0) break;
+    uVal2 = uVal2 - 1;
+    cVal1 = *cPtr3;
+    cPtr3 = cPtr3 + 1;
+  } while (cVal1 != '\0');
+  File_Write(*arg1,acStack_20,~uVal2 - 1);
+  arg1[2] = arg1[2] + 5;
   return;
 }

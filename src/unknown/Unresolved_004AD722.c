@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AD722
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AD722(uint32_t parameter1)
+ * Signature : uint32_t Unresolved_004AD722(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AD722(uint32_t parameter1)
+uint32_t Unresolved_004AD722(uint32_t arg1)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
   if (globalData_00936254 != (CodePointer *)0x0) {
-    integerValue1 = (*globalData_00936254)(parameter1);
-    if (integerValue1 != 0) {
+    iVal1 = (*globalData_00936254)(arg1);
+    if (iVal1 != 0) {
       return 1;
     }
   }

@@ -17,27 +17,32 @@
 
 void Glass_Open(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint16_t extraOutVar02;
+  uint16_t extraOutVar03;
+  uint16_t extraOutVar04;
 
-  unsignedValue1 = MagicObj_GetType(0,0);
-  unsignedValue1 = TaskType_New(string_Glass_0053c878,0x148,unsignedValue1);
-  _globalData_0057c220 = ((uint32_t)(((uint64_t)(globalData_0057c220_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(unsignedValue1,0,Glass_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),1,Glass_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),2,Glass_Delete);
-  unsignedValue1 = RigidDynCubeObj_GetEvent0(Task_Nothing);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = RigidDynCubeObj_GetEvent1(RocketPod_GetArgSize);
-  QTask_RemoveEventCallback(_globalData_0057c220 & 0xffff,unsignedValue1);
-  unsignedValue1 = Game_GetEvent9(Glass_Hit);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Game_GetEvent11(Glass_Blast);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = PhysicsObj_GetHitEvent(Glass_Touch);
-  QTask_RemoveEventCallback(_globalData_0057c220 & 0xffff,unsignedValue1);
-  unsignedValue1 = AIDetection_GetEvent0(Task_FalseHandler);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),unsignedValue1);
+  uVal1 = MagicObj_GetType(0,0);
+  uVal1 = TaskType_New(string_Glass_0053c878,0x148,uVal1);
+  _globalData_0057c220 = ((uint32_t)(((uint64_t)(globalData_0057c220_2) << 16) | ((uint64_t)((int16_t)uVal1) & 0xFFFFULL)));
+  QTask_RemoveEventCallback(uVal1,0,Glass_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),1,Glass_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),2,Glass_Delete);
+  uVal1 = RigidDynCubeObj_GetEvent0(Task_Nothing);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),uVal1);
+  uVal1 = RigidDynCubeObj_GetEvent1(RocketPod_GetArgSize);
+  QTask_RemoveEventCallback(_globalData_0057c220 & 0xffff,uVal1);
+  uVal1 = Game_GetEvent9(Glass_Hit);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),uVal1);
+  uVal1 = Game_GetEvent11(Glass_Blast);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),uVal1);
+  uVal1 = PhysicsObj_GetHitEvent(Glass_Touch);
+  QTask_RemoveEventCallback(_globalData_0057c220 & 0xffff,uVal1);
+  uVal1 = AIDetection_GetEvent0(Task_FalseHandler);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057c220) & 0xFFFFULL))),uVal1);
   Script_RegisterConstant(string_TASKTYPE_GLASS_0053c868,_globalData_0057c220 & 0xffff);
   return;
 }

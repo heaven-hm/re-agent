@@ -3,7 +3,7 @@
  *
  * Name      : Car_UpdateDetector
  * Module    : vehicle
- * Signature : void Car_UpdateDetector(int32_t parameter1)
+ * Signature : void Car_UpdateDetector(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "vehicle.h"
 
-void Car_UpdateDetector(int32_t parameter1)
+void Car_UpdateDetector(int32_t arg1)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t *unsignedPointer5;
-  long double floatValue6;
-  char localValue_8;
+  char cVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  uint32_t *uPtr5;
+  long double fVal6;
+  char local_8;
 
-  characterValue1 = VarString_HasExpr(parameter1 + 0x978);
-  if (characterValue1 != '\0') {
-    characterValue1 = *(char *)(parameter1 + 0x91d);
-    floatValue6 = (long double)VarString_EvalReal(parameter1 + 0x978,parameter1);
-    localValue_8 = (char)(int64_t)ROUND(floatValue6);
-    *(char *)(parameter1 + 0x91d) = localValue_8;
-    if (localValue_8 != '\0') {
-      unsignedPointer4 = (uint32_t *)(parameter1 + 0x20);
-      unsignedPointer5 = (uint32_t *)(parameter1 + 0xa18);
-      for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-        *unsignedPointer5 = *unsignedPointer4;
-        unsignedPointer4 = unsignedPointer4 + 1;
-        unsignedPointer5 = unsignedPointer5 + 1;
+  cVal1 = VarString_HasExpr(arg1 + 0x978);
+  if (cVal1 != '\0') {
+    cVal1 = *(char *)(arg1 + 0x91d);
+    fVal6 = (long double)VarString_EvalReal(arg1 + 0x978,arg1);
+    local_8 = (char)(int64_t)ROUND(fVal6);
+    *(char *)(arg1 + 0x91d) = local_8;
+    if (local_8 != '\0') {
+      uPtr4 = (uint32_t *)(arg1 + 0x20);
+      uPtr5 = (uint32_t *)(arg1 + 0xa18);
+      for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+        *uPtr5 = *uPtr4;
+        uPtr4 = uPtr4 + 1;
+        uPtr5 = uPtr5 + 1;
       }
-      *(double *)(parameter1 + 0xa28) = *(double *)(parameter1 + 0xa28) + 8192.0;
-      unsignedPointer4 = (uint32_t *)(parameter1 + 0x70);
-      unsignedPointer5 = (uint32_t *)(parameter1 + 0xa30);
-      for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-        *unsignedPointer5 = *unsignedPointer4;
-        unsignedPointer4 = unsignedPointer4 + 1;
-        unsignedPointer5 = unsignedPointer5 + 1;
+      *(double *)(arg1 + 0xa28) = *(double *)(arg1 + 0xa28) + 8192.0;
+      uPtr4 = (uint32_t *)(arg1 + 0x70);
+      uPtr5 = (uint32_t *)(arg1 + 0xa30);
+      for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+        *uPtr5 = *uPtr4;
+        uPtr4 = uPtr4 + 1;
+        uPtr5 = uPtr5 + 1;
       }
-      *(uint8_t *)(parameter1 + 0xa88) = 0;
-      AIDetector_Update(parameter1 + 0xa90,(uint32_t *)(parameter1 + 0xa18),parameter1,1);
+      *(uint8_t *)(arg1 + 0xa88) = 0;
+      AIDetector_Update(arg1 + 0xa90,(uint32_t *)(arg1 + 0xa18),arg1,1);
     }
-    if ((*(char *)(parameter1 + 0x91d) == '\0') && (characterValue1 != '\0')) {
-      AIDetection_RemoveRefs(parameter1 + 0xa90);
-      unsignedValue2 = Human_GetMaskType(4,8);
-      AIDetector_Init(parameter1 + 0xa90,1,4,unsignedValue2);
+    if ((*(char *)(arg1 + 0x91d) == '\0') && (cVal1 != '\0')) {
+      AIDetection_RemoveRefs(arg1 + 0xa90);
+      uVal2 = Human_GetMaskType(4,8);
+      AIDetector_Init(arg1 + 0xa90,1,4,uVal2);
     }
   }
   return;

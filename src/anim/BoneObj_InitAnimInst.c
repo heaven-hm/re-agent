@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_InitAnimInst
  * Module    : anim
- * Signature : void BoneObj_InitAnimInst (uint32_t *parameter1,uint32_t *parameter2,uint32_t parameter3,int32_t parameter4,uint32_t parameter5, uint32_t parameter6)
+ * Signature : void BoneObj_InitAnimInst (uint32_t *arg1,uint32_t *arg2,uint32_t arg3,int32_t arg4,uint32_t arg5, uint32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "anim.h"
 
-void BoneObj_InitAnimInst (uint32_t *parameter1,uint32_t *parameter2,uint32_t parameter3,int32_t parameter4,uint32_t parameter5, uint32_t parameter6)
+void BoneObj_InitAnimInst (uint32_t *arg1,uint32_t *arg2,uint32_t arg3,int32_t arg4,uint32_t arg5, uint32_t arg6)
 {
-  uint32_t *unsignedPointer1;
-  int32_t *pointerValue2;
-  float floatValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
+  uint32_t *uPtr1;
+  int32_t *ptrVal2;
+  float fVal3;
+  int32_t iVal4;
+  int32_t iVal5;
 
-  integerValue4 = parameter4 * 0x28;
-  if (*(int32_t *)(&globalData_00a53910 + integerValue4) == 0) {
-    parameter1[0xc] = 0;
+  iVal4 = arg4 * 0x28;
+  if (*(int32_t *)(&globalData_00a53910 + iVal4) == 0) {
+    arg1[0xc] = 0;
   }
   else {
-    integerValue5 = *(int32_t *)(*(int32_t *)(&globalData_00a538fc + integerValue4) + *(int32_t *)(&globalData_00a53900 + integerValue4) * 4) *
-            *(int32_t *)(&globalData_00a53908 + integerValue4) + *(int32_t *)(&globalData_00a538f8 + integerValue4);
-    *(int32_t *)(*(int32_t *)(&globalData_00a5390c + integerValue4) + integerValue5) = *(int32_t *)(&globalData_00a53900 + integerValue4);
-    *(int32_t *)(&globalData_00a53900 + integerValue4) = *(int32_t *)(&globalData_00a53900 + integerValue4) + 1;
-    parameter1[0xc] = integerValue5;
-    *(int32_t *)(integerValue5 + 0xc) = integerValue5 + 0x10;
-    *(int32_t *)parameter1[0xc] = parameter4;
-    *(uint32_t *)(parameter1[0xc] + 4) = 0;
-    *(uint32_t *)(parameter1[0xc] + 8) = 0;
-    integerValue4 = (&globalData_00a542f0)[parameter4 * 3];
-    integerValue5 = 0;
-    if (0 < integerValue4) {
+    iVal5 = *(int32_t *)(*(int32_t *)(&globalData_00a538fc + iVal4) + *(int32_t *)(&globalData_00a53900 + iVal4) * 4) *
+            *(int32_t *)(&globalData_00a53908 + iVal4) + *(int32_t *)(&globalData_00a538f8 + iVal4);
+    *(int32_t *)(*(int32_t *)(&globalData_00a5390c + iVal4) + iVal5) = *(int32_t *)(&globalData_00a53900 + iVal4);
+    *(int32_t *)(&globalData_00a53900 + iVal4) = *(int32_t *)(&globalData_00a53900 + iVal4) + 1;
+    arg1[0xc] = iVal5;
+    *(int32_t *)(iVal5 + 0xc) = iVal5 + 0x10;
+    *(int32_t *)arg1[0xc] = arg4;
+    *(uint32_t *)(arg1[0xc] + 4) = 0;
+    *(uint32_t *)(arg1[0xc] + 8) = 0;
+    iVal4 = (&globalData_00a542f0)[arg4 * 3];
+    iVal5 = 0;
+    if (0 < iVal4) {
       do {
-        integerValue5 = integerValue5 + 1;
-        *(uint32_t *)(*(int32_t *)(parameter1[0xc] + 0xc) + -4 + integerValue5 * 4) = 0;
-      } while (integerValue5 < integerValue4);
+        iVal5 = iVal5 + 1;
+        *(uint32_t *)(*(int32_t *)(arg1[0xc] + 0xc) + -4 + iVal5 * 4) = 0;
+      } while (iVal5 < iVal4);
     }
   }
-  *parameter1 = parameter5;
-  parameter1[1] = parameter6;
-  parameter1[3] = parameter2;
-  parameter1[7] = 0;
-  parameter1[8] = 0;
-  parameter1[9] = 0;
-  parameter1[2] = parameter3;
-  pointerValue2 = (int32_t *)parameter2[2];
-  if ((parameter3 & 2) == 0) {
-    unsignedPointer1 = (uint32_t *)pointerValue2[1];
-    parameter1[4] = *unsignedPointer1;
-    parameter1[5] = unsignedPointer1[1];
-    parameter1[6] = unsignedPointer1[2];
-    floatValue3 = globalData_00a54658;
-    parameter1[0xb] = 0;
-    parameter1[10] = floatValue3;
+  *arg1 = arg5;
+  arg1[1] = arg6;
+  arg1[3] = arg2;
+  arg1[7] = 0;
+  arg1[8] = 0;
+  arg1[9] = 0;
+  arg1[2] = arg3;
+  ptrVal2 = (int32_t *)arg2[2];
+  if ((arg3 & 2) == 0) {
+    uPtr1 = (uint32_t *)ptrVal2[1];
+    arg1[4] = *uPtr1;
+    arg1[5] = uPtr1[1];
+    arg1[6] = uPtr1[2];
+    fVal3 = globalData_00a54658;
+    arg1[0xb] = 0;
+    arg1[10] = fVal3;
     return;
   }
-  unsignedPointer1 = (uint32_t *)(pointerValue2[1] + -0x28 + *pointerValue2 * 0x28);
-  parameter1[4] = *unsignedPointer1;
-  parameter1[5] = unsignedPointer1[1];
-  parameter1[6] = unsignedPointer1[2];
-  parameter1[10] = -globalData_00a54658;
-  parameter1[0xb] = *parameter2;
+  uPtr1 = (uint32_t *)(ptrVal2[1] + -0x28 + *ptrVal2 * 0x28);
+  arg1[4] = *uPtr1;
+  arg1[5] = uPtr1[1];
+  arg1[6] = uPtr1[2];
+  arg1[10] = -globalData_00a54658;
+  arg1[0xb] = *arg2;
   return;
 }

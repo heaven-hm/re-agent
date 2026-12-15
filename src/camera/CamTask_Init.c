@@ -17,9 +17,9 @@
 
 void CamTask_Init(void)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  globalData_0054f768 = TaskType_New(string_CamTask_0054f76c,0x88,unsignedValue1);
+  uVal1 = Task_GetRootType(0,0);
+  globalData_0054f768 = TaskType_New(string_CamTask_0054f76c,0x88,uVal1);
   return;
 }

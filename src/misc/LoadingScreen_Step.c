@@ -3,7 +3,7 @@
  *
  * Name      : LoadingScreen_Step
  * Module    : misc
- * Signature : void LoadingScreen_Step(int32_t *parameter1,int32_t parameter2)
+ * Signature : void LoadingScreen_Step(int32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "misc.h"
 
-void LoadingScreen_Step(int32_t *parameter1,int32_t parameter2)
+void LoadingScreen_Step(int32_t *arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  int32_t *pointerValue5;
-  int32_t localValue_28 [4];
-  int32_t localValue_18;
-  int32_t localValue_14;
-  int32_t localValue_10;
-  int32_t localValue_c;
-  int32_t localValue_8;
-  uint32_t localValue_4;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  int32_t *ptrVal5;
+  int32_t local_28 [4];
+  int32_t local_18;
+  int32_t local_14;
+  int32_t local_10;
+  int32_t local_c;
+  int32_t local_8;
+  uint32_t local_4;
 
-  integerValue1 = parameter1[1];
-  parameter1[1] = integerValue1 + parameter2;
-  integerValue1 = (parameter1[4] * (integerValue1 + parameter2)) / *parameter1;
-  integerValue3 = 0;
-  if (0 < parameter1[5]) {
+  iVal1 = arg1[1];
+  arg1[1] = iVal1 + arg2;
+  iVal1 = (arg1[4] * (iVal1 + arg2)) / *arg1;
+  iVal3 = 0;
+  if (0 < arg1[5]) {
     do {
-      if (0 < integerValue1) {
-        unsignedPointer4 = (uint32_t *)(parameter1[6] + parameter1[4] * integerValue3 * 4);
-        for (integerValue2 = integerValue1; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-          *unsignedPointer4 = 0xff00;
-          unsignedPointer4 = unsignedPointer4 + 1;
+      if (0 < iVal1) {
+        uPtr4 = (uint32_t *)(arg1[6] + arg1[4] * iVal3 * 4);
+        for (iVal2 = iVal1; iVal2 != 0; iVal2 = iVal2 + -1) {
+          *uPtr4 = 0xff00;
+          uPtr4 = uPtr4 + 1;
         }
       }
-      integerValue3 = integerValue3 + 1;
-    } while (integerValue3 < parameter1[5]);
+      iVal3 = iVal3 + 1;
+    } while (iVal3 < arg1[5]);
   }
-  pointerValue5 = localValue_28;
-  for (integerValue1 = 10; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *pointerValue5 = 0;
-    pointerValue5 = pointerValue5 + 1;
+  ptrVal5 = local_28;
+  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *ptrVal5 = 0;
+    ptrVal5 = ptrVal5 + 1;
   }
-  localValue_28[1] = Display_GetBlitPrim();
-  localValue_8 = parameter1[6];
-  localValue_10 = parameter1[4];
-  localValue_18 = parameter1[2];
-  localValue_28[3] = localValue_10 * 4;
-  localValue_c = parameter1[5];
-  localValue_14 = parameter1[3];
-  localValue_4 = 1;
-  Display_DrawPrimitive(localValue_28);
+  local_28[1] = Display_GetBlitPrim();
+  local_8 = arg1[6];
+  local_10 = arg1[4];
+  local_18 = arg1[2];
+  local_28[3] = local_10 * 4;
+  local_c = arg1[5];
+  local_14 = arg1[3];
+  local_4 = 1;
+  Display_DrawPrimitive(local_28);
   return;
 }

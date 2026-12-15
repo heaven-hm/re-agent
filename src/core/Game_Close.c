@@ -17,7 +17,7 @@
 
 void Game_Close(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   TaskEvent_Free(globalData_0053954d);
   TaskEvent_Free(globalData_00539547);
@@ -34,7 +34,7 @@ void Game_Close(void)
   TaskEvent_Free(globalData_00539541);
   TaskEvent_Free(globalData_00539540);
   TaskEvent_Free(globalData_0053954e);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057b1a2) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057b1a2) & 0xFFFFULL))));
   QTaskList_Free(globalData_0057ba9c);
   QTaskList_Free(globalData_0057baa0);
   QTaskList_Free(globalData_0057baa4);

@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjContainer_Add
  * Module    : misc
- * Signature : int32_t SimpointObjContainer_Add (int32_t parameter1,uint32_t parameter2,uint32_t *parameter3,uint32_t *parameter4, uint32_t *parameter5)
+ * Signature : int32_t SimpointObjContainer_Add (int32_t arg1,uint32_t arg2,uint32_t *arg3,uint32_t *arg4, uint32_t *arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "misc.h"
 
-int32_t SimpointObjContainer_Add (int32_t parameter1,uint32_t parameter2,uint32_t *parameter3,uint32_t *parameter4, uint32_t *parameter5)
+int32_t SimpointObjContainer_Add (int32_t arg1,uint32_t arg2,uint32_t *arg3,uint32_t *arg4, uint32_t *arg5)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
 
-  integerValue1 = Task_New(parameter1,parameter2,0);
-  integerValue2 = VirModel_Find(parameter1 + 0x24);
-  if (integerValue2 == 0) {
+  iVal1 = Task_New(arg1,arg2,0);
+  iVal2 = VirModel_Find(arg1 + 0x24);
+  if (iVal2 == 0) {
     Error_Show(string_VirModel_is_null_0054033c);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  RigidDynCubeObj_SetModel(integerValue1,integerValue2);
-  unsignedPointer3 = (uint32_t *)(integerValue1 + 0x20);
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer3 = *parameter3;
-    parameter3 = parameter3 + 1;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  RigidDynCubeObj_SetModel(iVal1,iVal2);
+  uPtr3 = (uint32_t *)(iVal1 + 0x20);
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr3 = *arg3;
+    arg3 = arg3 + 1;
+    uPtr3 = uPtr3 + 1;
   }
-  unsignedPointer3 = (uint32_t *)(integerValue1 + 0x70);
-  for (integerValue2 = 10; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer3 = *parameter4;
-    parameter4 = parameter4 + 1;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  uPtr3 = (uint32_t *)(iVal1 + 0x70);
+  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr3 = *arg4;
+    arg4 = arg4 + 1;
+    uPtr3 = uPtr3 + 1;
   }
-  *(uint32_t *)(integerValue1 + 0xf0) = *parameter5;
-  *(uint32_t *)(integerValue1 + 0xf4) = parameter5[1];
-  *(uint32_t *)(integerValue1 + 0xf8) = parameter5[2];
-  *(uint32_t *)(integerValue1 + 0xfc) = *(uint32_t *)(parameter1 + 0x20);
-  return integerValue1;
+  *(uint32_t *)(iVal1 + 0xf0) = *arg5;
+  *(uint32_t *)(iVal1 + 0xf4) = arg5[1];
+  *(uint32_t *)(iVal1 + 0xf8) = arg5[2];
+  *(uint32_t *)(iVal1 + 0xfc) = *(uint32_t *)(arg1 + 0x20);
+  return iVal1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_NewParts
  * Module    : vehicle
- * Signature : void Vehicle_NewParts(int32_t parameter1)
+ * Signature : void Vehicle_NewParts(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "vehicle.h"
 
-void Vehicle_NewParts(int32_t parameter1)
+void Vehicle_NewParts(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = MagicObjContainer_New(0,parameter1);
-  *(uint32_t *)(parameter1 + 0xe8) = unsignedValue1;
-  RigidDynCubeObj_CreateMagicObjs(unsignedValue1,parameter1,parameter1);
+  uVal1 = MagicObjContainer_New(0,arg1);
+  *(uint32_t *)(arg1 + 0xe8) = uVal1;
+  RigidDynCubeObj_CreateMagicObjs(uVal1,arg1,arg1);
   return;
 }

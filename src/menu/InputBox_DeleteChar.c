@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_DeleteChar
  * Module    : menu
- * Signature : void InputBox_DeleteChar(int32_t parameter1,int32_t parameter2)
+ * Signature : void InputBox_DeleteChar(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "menu.h"
 
-void InputBox_DeleteChar(int32_t parameter1,int32_t parameter2)
+void InputBox_DeleteChar(int32_t arg1,int32_t arg2)
 {
-  char *codePointer1;
-  char characterValue2;
-  uint8_t *unsignedPointer3;
+  char *cPtr1;
+  char cVal2;
+  uint8_t *uPtr3;
 
-  unsignedPointer3 = (uint8_t *)(parameter1 + 0x54 + parameter2);
-  characterValue2 = *(char *)(parameter1 + 0x54 + parameter2);
-  while (characterValue2 != '\0') {
-    *unsignedPointer3 = unsignedPointer3[1];
-    codePointer1 = unsignedPointer3 + 1;
-    unsignedPointer3 = unsignedPointer3 + 1;
-    characterValue2 = *codePointer1;
+  uPtr3 = (uint8_t *)(arg1 + 0x54 + arg2);
+  cVal2 = *(char *)(arg1 + 0x54 + arg2);
+  while (cVal2 != '\0') {
+    *uPtr3 = uPtr3[1];
+    cPtr1 = uPtr3 + 1;
+    uPtr3 = uPtr3 + 1;
+    cVal2 = *cPtr1;
   }
-  *(int32_t *)(parameter1 + 0x1a0) = parameter2;
+  *(int32_t *)(arg1 + 0x1a0) = arg2;
   Sound_PlayName(string_menu_k01_0053b650,0,0);
   return;
 }

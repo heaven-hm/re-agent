@@ -3,7 +3,7 @@
  *
  * Name      : Missile_InitSmoke
  * Module    : vehicle
- * Signature : void Missile_InitSmoke(int32_t parameter1)
+ * Signature : void Missile_InitSmoke(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "vehicle.h"
 
-void Missile_InitSmoke(int32_t parameter1)
+void Missile_InitSmoke(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t localValue_20;
-  uint32_t localValue_1c;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t local_20;
+  uint32_t local_1c;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  uint32_t local_c;
+  uint32_t local_8;
+  uint32_t local_4;
 
-  integerValue1 = *(int32_t *)(*(int32_t *)(parameter1 + 0x1b4) + 0x2d4);
-  *(uint32_t *)(parameter1 + 0x86c) = 0x3dcccccd;
-  *(uint32_t *)(parameter1 + 0x870) = 0x3dcccccd;
-  *(uint32_t *)(parameter1 + 0x874) = 0x3dcccccd;
-  *(uint32_t *)(parameter1 + 0x880) = *(uint32_t *)(integerValue1 + 0x134);
-  localValue_20 = *(uint32_t *)(integerValue1 + 300);
-  *(uint32_t *)(parameter1 + 0x884) = localValue_20;
-  *(uint32_t *)(parameter1 + 0x888) = 0;
-  unsignedValue2 = *(uint32_t *)(integerValue1 + 0x138);
-  *(uint32_t *)(parameter1 + 0x87c) = 0x49fa0000;
-  *(uint32_t *)(parameter1 + 0x88c) = unsignedValue2;
-  localValue_c = 0;
-  localValue_8 = 0;
-  localValue_4 = 0x3cb2674f;
-  localValue_18 = 0x414b3333;
-  localValue_14 = 0x414b3333;
-  localValue_10 = 0x414b3333;
-  localValue_1c = localValue_20;
-  unsignedValue2 = Game_GetWorld(*(int32_t *)(integerValue1 + 0x24c) + 0x18,&localValue_c,&localValue_18,&localValue_20,0x49fa0000,
+  iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0x1b4) + 0x2d4);
+  *(uint32_t *)(arg1 + 0x86c) = 0x3dcccccd;
+  *(uint32_t *)(arg1 + 0x870) = 0x3dcccccd;
+  *(uint32_t *)(arg1 + 0x874) = 0x3dcccccd;
+  *(uint32_t *)(arg1 + 0x880) = *(uint32_t *)(iVal1 + 0x134);
+  local_20 = *(uint32_t *)(iVal1 + 300);
+  *(uint32_t *)(arg1 + 0x884) = local_20;
+  *(uint32_t *)(arg1 + 0x888) = 0;
+  uVal2 = *(uint32_t *)(iVal1 + 0x138);
+  *(uint32_t *)(arg1 + 0x87c) = 0x49fa0000;
+  *(uint32_t *)(arg1 + 0x88c) = uVal2;
+  local_c = 0;
+  local_8 = 0;
+  local_4 = 0x3cb2674f;
+  local_18 = 0x414b3333;
+  local_14 = 0x414b3333;
+  local_10 = 0x414b3333;
+  local_1c = local_20;
+  uVal2 = Game_GetWorld(*(int32_t *)(iVal1 + 0x24c) + 0x18,&local_c,&local_18,&local_20,0x49fa0000,
                         0x1080000,0,
-                        (*(float *)(integerValue1 + 0x130) / *(float *)(integerValue1 + 300) - 1.0) /
-                        (*(float *)(parameter1 + 0x88c) * 30.0),0,2000,0);
-  unsignedValue2 = Level_GetDynamic(unsignedValue2);
-  unsignedValue2 = Particle2D_New(unsignedValue2);
-  *(uint32_t *)(parameter1 + 0x868) = unsignedValue2;
-  Particle2D_SetAutoDelete(unsignedValue2,1);
-  *(uint32_t *)(parameter1 + 0x878) = 0;
+                        (*(float *)(iVal1 + 0x130) / *(float *)(iVal1 + 300) - 1.0) /
+                        (*(float *)(arg1 + 0x88c) * 30.0),0,2000,0);
+  uVal2 = Level_GetDynamic(uVal2);
+  uVal2 = Particle2D_New(uVal2);
+  *(uint32_t *)(arg1 + 0x868) = uVal2;
+  Particle2D_SetAutoDelete(uVal2,1);
+  *(uint32_t *)(arg1 + 0x878) = 0;
   return;
 }

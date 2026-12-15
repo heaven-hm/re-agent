@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_RenderHandler
  * Module    : fx
- * Signature : void RainObj_RenderHandler(int32_t parameter1)
+ * Signature : void RainObj_RenderHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,87 +15,87 @@
  */
 #include "fx.h"
 
-void RainObj_RenderHandler(int32_t parameter1)
+void RainObj_RenderHandler(int32_t arg1)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  int32_t integerValue4;
-  uint32_t *unsignedPointer5;
-  double *doublePointer6;
-  uint32_t *unsignedPointer7;
-  uint32_t stackArray_28 [6];
-  uint32_t stackUnsignedValue_10;
-  uint32_t stackUnsignedValue_c;
-  uint32_t stackUnsignedValue_8;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  int32_t iVal4;
+  uint32_t *uPtr5;
+  double *dPtr6;
+  uint32_t *uPtr7;
+  uint32_t stackArr_28 [6];
+  uint32_t stackU_10;
+  uint32_t stackU_c;
+  uint32_t stackU_8;
 
   Level_IsRunning();
-  if (*(double *)(parameter1 + 0x2c08) != 0.0) {
-    *(float *)(parameter1 + 0x2c54) =
-         (float)((long double)_globalData_00bcab08 - (long double)*(double *)(parameter1 + 0x2c08));
-    *(float *)(parameter1 + 0x2c58) =
-         (float)((long double)_globalData_00bcab10 - (long double)*(double *)(parameter1 + 0x2c10));
-    *(float *)(parameter1 + 0x2c5c) =
-         (float)((long double)_globalData_00bcab18 - (long double)*(double *)(parameter1 + 0x2c18));
-    if (-20480.0 <= *(float *)(parameter1 + 0x2c54)) {
-      if (*(float *)(parameter1 + 0x2c54) <= 20480.0) {
-        floatValue1 = *(float *)(parameter1 + 0x2c54);
+  if (*(double *)(arg1 + 0x2c08) != 0.0) {
+    *(float *)(arg1 + 0x2c54) =
+         (float)((long double)_globalData_00bcab08 - (long double)*(double *)(arg1 + 0x2c08));
+    *(float *)(arg1 + 0x2c58) =
+         (float)((long double)_globalData_00bcab10 - (long double)*(double *)(arg1 + 0x2c10));
+    *(float *)(arg1 + 0x2c5c) =
+         (float)((long double)_globalData_00bcab18 - (long double)*(double *)(arg1 + 0x2c18));
+    if (-20480.0 <= *(float *)(arg1 + 0x2c54)) {
+      if (*(float *)(arg1 + 0x2c54) <= 20480.0) {
+        fVal1 = *(float *)(arg1 + 0x2c54);
       }
       else {
-        floatValue1 = 20480.0;
+        fVal1 = 20480.0;
       }
     }
     else {
-      floatValue1 = -20480.0;
+      fVal1 = -20480.0;
     }
-    *(float *)(parameter1 + 0x2c54) = floatValue1;
-    if (-20480.0 <= *(float *)(parameter1 + 0x2c58)) {
-      if (*(float *)(parameter1 + 0x2c58) <= 20480.0) {
-        floatValue2 = *(float *)(parameter1 + 0x2c58);
+    *(float *)(arg1 + 0x2c54) = fVal1;
+    if (-20480.0 <= *(float *)(arg1 + 0x2c58)) {
+      if (*(float *)(arg1 + 0x2c58) <= 20480.0) {
+        fVal2 = *(float *)(arg1 + 0x2c58);
       }
       else {
-        floatValue2 = 20480.0;
+        fVal2 = 20480.0;
       }
     }
     else {
-      floatValue2 = -20480.0;
+      fVal2 = -20480.0;
     }
-    *(float *)(parameter1 + 0x2c58) = floatValue2;
-    if (-20480.0 <= *(float *)(parameter1 + 0x2c5c)) {
-      if (*(float *)(parameter1 + 0x2c5c) <= 20480.0) {
-        floatValue3 = *(float *)(parameter1 + 0x2c5c);
+    *(float *)(arg1 + 0x2c58) = fVal2;
+    if (-20480.0 <= *(float *)(arg1 + 0x2c5c)) {
+      if (*(float *)(arg1 + 0x2c5c) <= 20480.0) {
+        fVal3 = *(float *)(arg1 + 0x2c5c);
       }
       else {
-        floatValue3 = 20480.0;
+        fVal3 = 20480.0;
       }
     }
     else {
-      floatValue3 = -20480.0;
+      fVal3 = -20480.0;
     }
-    *(float *)(parameter1 + 0x2c54) = floatValue1 * 0.5;
-    *(float *)(parameter1 + 0x2c58) = floatValue2 * 0.5;
-    *(float *)(parameter1 + 0x2c5c) = floatValue3 * 0.5;
+    *(float *)(arg1 + 0x2c54) = fVal1 * 0.5;
+    *(float *)(arg1 + 0x2c58) = fVal2 * 0.5;
+    *(float *)(arg1 + 0x2c5c) = fVal3 * 0.5;
   }
-  unsignedPointer5 = &globalData_00bcab08;
-  doublePointer6 = (double *)(parameter1 + 0x2c08);
-  for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *(uint32_t *)doublePointer6 = *unsignedPointer5;
-    unsignedPointer5 = unsignedPointer5 + 1;
-    doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
+  uPtr5 = &globalData_00bcab08;
+  dPtr6 = (double *)(arg1 + 0x2c08);
+  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *(uint32_t *)dPtr6 = *uPtr5;
+    uPtr5 = uPtr5 + 1;
+    dPtr6 = (double *)((int32_t)dPtr6 + 4);
   }
-  unsignedPointer5 = &globalData_00bcaae0;
-  unsignedPointer7 = stackArray_28;
-  for (integerValue4 = 10; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *unsignedPointer7 = *unsignedPointer5;
-    unsignedPointer5 = unsignedPointer5 + 1;
-    unsignedPointer7 = unsignedPointer7 + 1;
+  uPtr5 = &globalData_00bcaae0;
+  uPtr7 = stackArr_28;
+  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *uPtr7 = *uPtr5;
+    uPtr5 = uPtr5 + 1;
+    uPtr7 = uPtr7 + 1;
   }
-  *(uint32_t *)(parameter1 + 0x2c48) = stackUnsignedValue_10;
-  *(uint32_t *)(parameter1 + 0x2c4c) = stackUnsignedValue_c;
-  *(uint32_t *)(parameter1 + 0x2c50) = stackUnsignedValue_8;
-  RainObj_UpdateCells(parameter1);
-  if (*(int32_t *)(parameter1 + 0x2cac) != 0) {
-    RainObj_QueueDraw(parameter1);
+  *(uint32_t *)(arg1 + 0x2c48) = stackU_10;
+  *(uint32_t *)(arg1 + 0x2c4c) = stackU_c;
+  *(uint32_t *)(arg1 + 0x2c50) = stackU_8;
+  RainObj_UpdateCells(arg1);
+  if (*(int32_t *)(arg1 + 0x2cac) != 0) {
+    RainObj_QueueDraw(arg1);
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_New
  * Module    : menu
- * Signature : void MenuWindow_New(uint32_t parameter1,uint32_t parameter2)
+ * Signature : void MenuWindow_New(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void MenuWindow_New(uint32_t parameter1,uint32_t parameter2)
+void MenuWindow_New(uint32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = MenuWindow_GetType(parameter2);
-  Task_New(parameter1,unsignedValue1);
+  uVal1 = MenuWindow_GetType(arg2);
+  Task_New(arg1,uVal1);
   return;
 }

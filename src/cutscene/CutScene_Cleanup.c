@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_Cleanup
  * Module    : cutscene
- * Signature : void CutScene_Cleanup(int32_t parameter1)
+ * Signature : void CutScene_Cleanup(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "cutscene.h"
 
-void CutScene_Cleanup(int32_t parameter1)
+void CutScene_Cleanup(int32_t arg1)
 {
-  if (*(int32_t *)(parameter1 + 0x260) != 0) {
-    QTask_FindType(*(int32_t *)(parameter1 + 0x260));
-    *(uint32_t *)(parameter1 + 0x260) = 0;
+  if (*(int32_t *)(arg1 + 0x260) != 0) {
+    QTask_FindType(*(int32_t *)(arg1 + 0x260));
+    *(uint32_t *)(arg1 + 0x260) = 0;
   }
-  if (*(int32_t *)(parameter1 + 0x25c) != 0) {
-    QTask_FindType(*(int32_t *)(parameter1 + 0x25c));
-    *(uint32_t *)(parameter1 + 0x25c) = 0;
+  if (*(int32_t *)(arg1 + 0x25c) != 0) {
+    QTask_FindType(*(int32_t *)(arg1 + 0x25c));
+    *(uint32_t *)(arg1 + 0x25c) = 0;
   }
-  if (*(int32_t *)(parameter1 + 0x264) != 0) {
-    QTask_FindType(*(int32_t *)(parameter1 + 0x264));
-    *(uint32_t *)(parameter1 + 0x264) = 0;
+  if (*(int32_t *)(arg1 + 0x264) != 0) {
+    QTask_FindType(*(int32_t *)(arg1 + 0x264));
+    *(uint32_t *)(arg1 + 0x264) = 0;
   }
-  if (*(int32_t *)(parameter1 + 0x268) != 0) {
-    QTask_FindType(*(int32_t *)(parameter1 + 0x268));
-    *(uint32_t *)(parameter1 + 0x268) = 0;
+  if (*(int32_t *)(arg1 + 0x268) != 0) {
+    QTask_FindType(*(int32_t *)(arg1 + 0x268));
+    *(uint32_t *)(arg1 + 0x268) = 0;
   }
   return;
 }

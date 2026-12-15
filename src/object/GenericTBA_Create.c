@@ -3,7 +3,7 @@
  *
  * Name      : GenericTBA_Create
  * Module    : object
- * Signature : void GenericTBA_Create(int32_t parameter1,uint32_t parameter2)
+ * Signature : void GenericTBA_Create(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "object.h"
 
-void GenericTBA_Create(int32_t parameter1,uint32_t parameter2)
+void GenericTBA_Create(int32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
+  uint32_t uVal1;
+  uint32_t uVal2;
 
-  unsignedValue1 = Game_GetTaskList0(parameter1);
-  QTaskList_Add(unsignedValue1);
-  unsignedValue2 = ExplodeObject_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue2 & 0xffff])(parameter1,parameter2);
-  ExplodeObject_Setup(parameter1,0x3f800000,0x3f000000,0x3f000000,0x3f800000,0,5,4,
+  uVal1 = Game_GetTaskList0(arg1);
+  QTaskList_Add(uVal1);
+  uVal2 = ExplodeObject_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[uVal2 & 0xffff])(arg1,arg2);
+  ExplodeObject_Setup(arg1,0x3f800000,0x3f000000,0x3f000000,0x3f800000,0,5,4,
                       string_explo_02_m_0053c690);
-  *(uint8_t *)(parameter1 + 0x238) = 0;
-  *(uint32_t *)(parameter1 + 0x24c) = 0x40800000;
-  *(uint16_t *)(parameter1 + 0x24a) = 0xffff;
-  *(uint32_t *)(parameter1 + 0x250) = 0;
-  *(uint8_t *)(parameter1 + 0x239) = 0;
-  *(uint8_t *)(parameter1 + 0x23a) = 0;
-  *(uint32_t *)(parameter1 + 0x23c) = 0;
-  *(uint8_t *)(parameter1 + 0x240) = 1;
-  *(uint8_t *)(parameter1 + 0x241) = 0;
-  *(uint8_t *)(parameter1 + 0x242) = 0;
-  *(uint32_t *)(parameter1 + 0x244) = 0;
-  *(uint8_t *)(parameter1 + 0x248) = 0;
-  VarString_Init(parameter1 + 600);
+  *(uint8_t *)(arg1 + 0x238) = 0;
+  *(uint32_t *)(arg1 + 0x24c) = 0x40800000;
+  *(uint16_t *)(arg1 + 0x24a) = 0xffff;
+  *(uint32_t *)(arg1 + 0x250) = 0;
+  *(uint8_t *)(arg1 + 0x239) = 0;
+  *(uint8_t *)(arg1 + 0x23a) = 0;
+  *(uint32_t *)(arg1 + 0x23c) = 0;
+  *(uint8_t *)(arg1 + 0x240) = 1;
+  *(uint8_t *)(arg1 + 0x241) = 0;
+  *(uint8_t *)(arg1 + 0x242) = 0;
+  *(uint32_t *)(arg1 + 0x244) = 0;
+  *(uint8_t *)(arg1 + 0x248) = 0;
+  VarString_Init(arg1 + 600);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : DateTime_Format
  * Module    : datetime
- * Signature : int32_t DateTime_Format(uint32_t parameter1,char *parameter2,uint32_t parameter3,int32_t parameter4,int32_t parameter5, int32_t parameter6)
+ * Signature : int32_t DateTime_Format(uint32_t arg1,char *arg2,uint32_t arg3,int32_t arg4,int32_t arg5, int32_t arg6)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,124 +15,124 @@
  */
 #include "datetime.h"
 
-int32_t DateTime_Format(uint32_t parameter1,char *parameter2,uint32_t parameter3,int32_t parameter4,int32_t parameter5, int32_t parameter6)
+int32_t DateTime_Format(uint32_t arg1,char *arg2,uint32_t arg3,int32_t arg4,int32_t arg5, int32_t arg6)
 {
-  char characterValue1;
-  bool byteValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  char *codePointer7;
-  char *codePointer8;
-  char *codePointer9;
+  char cVal1;
+  bool bVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  char *cPtr7;
+  char *cPtr8;
+  char *cPtr9;
 
-  integerValue6 = 0;
-  *parameter2 = '\0';
-  if ((parameter5 == 0) && (parameter6 == 0)) {
-    byteValue2 = false;
+  iVal6 = 0;
+  *arg2 = '\0';
+  if ((arg5 == 0) && (arg6 == 0)) {
+    bVal2 = false;
   }
   else {
-    byteValue2 = true;
+    bVal2 = true;
   }
-  if (parameter4 != 0) {
-    integerValue6 = DateTime_FormatDate(parameter1,parameter2,parameter3);
-    if (byteValue2) {
-      unsignedValue3 = 0xffffffff;
-      codePointer7 = &globalData_0054f730;
+  if (arg4 != 0) {
+    iVal6 = DateTime_FormatDate(arg1,arg2,arg3);
+    if (bVal2) {
+      uVal3 = 0xffffffff;
+      cPtr7 = &globalData_0054f730;
       do {
-        codePointer9 = codePointer7;
-        if (unsignedValue3 == 0) break;
-        unsignedValue3 = unsignedValue3 - 1;
-        codePointer9 = codePointer7 + 1;
-        characterValue1 = *codePointer7;
-        codePointer7 = codePointer9;
-      } while (characterValue1 != '\0');
-      unsignedValue3 = ~unsignedValue3;
-      integerValue4 = -1;
-      codePointer7 = parameter2;
+        cPtr9 = cPtr7;
+        if (uVal3 == 0) break;
+        uVal3 = uVal3 - 1;
+        cPtr9 = cPtr7 + 1;
+        cVal1 = *cPtr7;
+        cPtr7 = cPtr9;
+      } while (cVal1 != '\0');
+      uVal3 = ~uVal3;
+      iVal4 = -1;
+      cPtr7 = arg2;
       do {
-        codePointer8 = codePointer7;
-        if (integerValue4 == 0) break;
-        integerValue4 = integerValue4 + -1;
-        codePointer8 = codePointer7 + 1;
-        characterValue1 = *codePointer7;
-        codePointer7 = codePointer8;
-      } while (characterValue1 != '\0');
-      codePointer7 = codePointer9 + -unsignedValue3;
-      codePointer9 = codePointer8 + -1;
-      for (unsignedValue5 = unsignedValue3 >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-        *(uint32_t *)codePointer9 = *(uint32_t *)codePointer7;
-        codePointer7 = codePointer7 + 4;
-        codePointer9 = codePointer9 + 4;
+        cPtr8 = cPtr7;
+        if (iVal4 == 0) break;
+        iVal4 = iVal4 + -1;
+        cPtr8 = cPtr7 + 1;
+        cVal1 = *cPtr7;
+        cPtr7 = cPtr8;
+      } while (cVal1 != '\0');
+      cPtr7 = cPtr9 + -uVal3;
+      cPtr9 = cPtr8 + -1;
+      for (uVal5 = uVal3 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+        *(uint32_t *)cPtr9 = *(uint32_t *)cPtr7;
+        cPtr7 = cPtr7 + 4;
+        cPtr9 = cPtr9 + 4;
       }
-      integerValue6 = integerValue6 + 1;
-      for (unsignedValue3 = unsignedValue3 & 3; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-        *codePointer9 = *codePointer7;
-        codePointer7 = codePointer7 + 1;
-        codePointer9 = codePointer9 + 1;
+      iVal6 = iVal6 + 1;
+      for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
+        *cPtr9 = *cPtr7;
+        cPtr7 = cPtr7 + 1;
+        cPtr9 = cPtr9 + 1;
       }
     }
-    unsignedValue3 = 0xffffffff;
-    codePointer7 = parameter2;
+    uVal3 = 0xffffffff;
+    cPtr7 = arg2;
     do {
-      if (unsignedValue3 == 0) break;
-      unsignedValue3 = unsignedValue3 - 1;
-      characterValue1 = *codePointer7;
-      codePointer7 = codePointer7 + 1;
-    } while (characterValue1 != '\0');
-    parameter2 = parameter2 + (~unsignedValue3 - 1);
-    integerValue4 = DateTime_FormatTime(parameter1,parameter2,parameter3);
-    integerValue6 = integerValue6 + integerValue4;
-    if (parameter6 != 0) {
-      unsignedValue3 = 0xffffffff;
-      codePointer7 = &globalData_0054f730;
+      if (uVal3 == 0) break;
+      uVal3 = uVal3 - 1;
+      cVal1 = *cPtr7;
+      cPtr7 = cPtr7 + 1;
+    } while (cVal1 != '\0');
+    arg2 = arg2 + (~uVal3 - 1);
+    iVal4 = DateTime_FormatTime(arg1,arg2,arg3);
+    iVal6 = iVal6 + iVal4;
+    if (arg6 != 0) {
+      uVal3 = 0xffffffff;
+      cPtr7 = &globalData_0054f730;
       do {
-        codePointer9 = codePointer7;
-        if (unsignedValue3 == 0) break;
-        unsignedValue3 = unsignedValue3 - 1;
-        codePointer9 = codePointer7 + 1;
-        characterValue1 = *codePointer7;
-        codePointer7 = codePointer9;
-      } while (characterValue1 != '\0');
-      unsignedValue3 = ~unsignedValue3;
-      integerValue4 = -1;
-      codePointer7 = parameter2;
+        cPtr9 = cPtr7;
+        if (uVal3 == 0) break;
+        uVal3 = uVal3 - 1;
+        cPtr9 = cPtr7 + 1;
+        cVal1 = *cPtr7;
+        cPtr7 = cPtr9;
+      } while (cVal1 != '\0');
+      uVal3 = ~uVal3;
+      iVal4 = -1;
+      cPtr7 = arg2;
       do {
-        codePointer8 = codePointer7;
-        if (integerValue4 == 0) break;
-        integerValue4 = integerValue4 + -1;
-        codePointer8 = codePointer7 + 1;
-        characterValue1 = *codePointer7;
-        codePointer7 = codePointer8;
-      } while (characterValue1 != '\0');
-      codePointer7 = codePointer9 + -unsignedValue3;
-      codePointer9 = codePointer8 + -1;
-      for (unsignedValue5 = unsignedValue3 >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-        *(uint32_t *)codePointer9 = *(uint32_t *)codePointer7;
-        codePointer7 = codePointer7 + 4;
-        codePointer9 = codePointer9 + 4;
+        cPtr8 = cPtr7;
+        if (iVal4 == 0) break;
+        iVal4 = iVal4 + -1;
+        cPtr8 = cPtr7 + 1;
+        cVal1 = *cPtr7;
+        cPtr7 = cPtr8;
+      } while (cVal1 != '\0');
+      cPtr7 = cPtr9 + -uVal3;
+      cPtr9 = cPtr8 + -1;
+      for (uVal5 = uVal3 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+        *(uint32_t *)cPtr9 = *(uint32_t *)cPtr7;
+        cPtr7 = cPtr7 + 4;
+        cPtr9 = cPtr9 + 4;
       }
-      integerValue6 = integerValue6 + 1;
-      for (unsignedValue3 = unsignedValue3 & 3; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-        *codePointer9 = *codePointer7;
-        codePointer7 = codePointer7 + 1;
-        codePointer9 = codePointer9 + 1;
+      iVal6 = iVal6 + 1;
+      for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
+        *cPtr9 = *cPtr7;
+        cPtr7 = cPtr7 + 1;
+        cPtr9 = cPtr9 + 1;
       }
     }
-    unsignedValue3 = 0xffffffff;
-    codePointer7 = parameter2;
+    uVal3 = 0xffffffff;
+    cPtr7 = arg2;
     do {
-      if (unsignedValue3 == 0) break;
-      unsignedValue3 = unsignedValue3 - 1;
-      characterValue1 = *codePointer7;
-      codePointer7 = codePointer7 + 1;
-    } while (characterValue1 != '\0');
-    parameter2 = parameter2 + (~unsignedValue3 - 1);
+      if (uVal3 == 0) break;
+      uVal3 = uVal3 - 1;
+      cVal1 = *cPtr7;
+      cPtr7 = cPtr7 + 1;
+    } while (cVal1 != '\0');
+    arg2 = arg2 + (~uVal3 - 1);
   }
-  if (parameter6 != 0) {
-    integerValue4 = DateTime_FormatMs(parameter1,parameter2,parameter3);
-    integerValue6 = integerValue6 + integerValue4;
+  if (arg6 != 0) {
+    iVal4 = DateTime_FormatMs(arg1,arg2,arg3);
+    iVal6 = iVal6 + iVal4;
   }
-  return integerValue6;
+  return iVal6;
 }

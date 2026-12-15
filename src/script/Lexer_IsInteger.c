@@ -3,7 +3,7 @@
  *
  * Name      : Lexer_IsInteger
  * Module    : script
- * Signature : uint32_t Lexer_IsInteger(int32_t parameter1)
+ * Signature : uint32_t Lexer_IsInteger(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "script.h"
 
-uint32_t Lexer_IsInteger(int32_t parameter1)
+uint32_t Lexer_IsInteger(int32_t arg1)
 {
-  char characterValue1;
-  char *codePointer2;
+  char cVal1;
+  char *cPtr2;
 
-  codePointer2 = *(char **)(parameter1 + 0x14);
-  characterValue1 = *codePointer2;
+  cPtr2 = *(char **)(arg1 + 0x14);
+  cVal1 = *cPtr2;
   while( true ) {
-    if (characterValue1 == '\0') {
+    if (cVal1 == '\0') {
       return 1;
     }
-    if (((characterValue1 == '.') || (characterValue1 == 'e')) || (characterValue1 == 'E')) break;
-    characterValue1 = codePointer2[1];
-    codePointer2 = codePointer2 + 1;
+    if (((cVal1 == '.') || (cVal1 == 'e')) || (cVal1 == 'E')) break;
+    cVal1 = cPtr2[1];
+    cPtr2 = cPtr2 + 1;
   }
   return 0;
 }

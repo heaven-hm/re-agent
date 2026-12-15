@@ -17,17 +17,17 @@
 
 void Direct3DRender_InitModels(void)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
+  int32_t *ptrVal1;
+  int32_t iVal2;
 
-  integerValue2 = 0;
-  pointerValue1 = &globalData_00721564;
+  iVal2 = 0;
+  ptrVal1 = &globalData_00721564;
   do {
-    if (*pointerValue1 != 0) {
-      MeshBatch_Flush(integerValue2);
+    if (*ptrVal1 != 0) {
+      MeshBatch_Flush(iVal2);
     }
-    pointerValue1 = pointerValue1 + 0x3ea;
-    integerValue2 = integerValue2 + 1;
-  } while ((int32_t)pointerValue1 < 0x72445c);
+    ptrVal1 = ptrVal1 + 0x3ea;
+    iVal2 = iVal2 + 1;
+  } while ((int32_t)ptrVal1 < 0x72445c);
   return;
 }

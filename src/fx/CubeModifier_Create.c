@@ -3,7 +3,7 @@
  *
  * Name      : CubeModifier_Create
  * Module    : fx
- * Signature : void CubeModifier_Create(int32_t parameter1)
+ * Signature : void CubeModifier_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "fx.h"
 
-void CubeModifier_Create(int32_t parameter1)
+void CubeModifier_Create(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  uint32_t unsignedValue2;
-  uint32_t *unsignedPointer3;
-  int32_t integerValue4;
+  int32_t *ptrVal1;
+  uint32_t uVal2;
+  uint32_t *uPtr3;
+  int32_t iVal4;
 
-  unsignedValue2 = globalData_00a44344;
-  *(uint32_t *)(parameter1 + 0x28) = 0;
-  *(uint32_t *)(parameter1 + 0x30) = 0;
-  *(uint32_t *)(parameter1 + 0x38) = 0;
-  *(uint32_t *)(parameter1 + 0x40) = 0;
-  *(uint32_t *)(parameter1 + 0x48) = 0;
-  *(uint32_t *)(parameter1 + 0x50) = 0;
-  *(uint32_t *)(parameter1 + 0x58) = 0;
-  *(uint32_t *)(parameter1 + 0x60) = 0;
-  *(uint32_t *)(parameter1 + 0x68) = 0;
-  integerValue4 = 0;
-  *(uint32_t *)(parameter1 + 0x20) = unsignedValue2;
-  *(uint32_t *)(parameter1 + 0x2c) = 0;
-  *(uint32_t *)(parameter1 + 0x34) = 0;
-  *(uint32_t *)(parameter1 + 0x3c) = 0;
-  *(uint32_t *)(parameter1 + 0x44) = 0;
-  *(uint32_t *)(parameter1 + 0x4c) = 0;
-  *(uint32_t *)(parameter1 + 0x54) = 0;
-  *(uint32_t *)(parameter1 + 0x5c) = 0;
-  *(uint32_t *)(parameter1 + 100) = 0;
-  *(uint32_t *)(parameter1 + 0x6c) = 0;
-  *(uint32_t *)(parameter1 + 0x70) = 10;
-  Game_DataSymbolLoad(parameter1 + 0x74,&globalData_00567c74);
+  uVal2 = globalData_00a44344;
+  *(uint32_t *)(arg1 + 0x28) = 0;
+  *(uint32_t *)(arg1 + 0x30) = 0;
+  *(uint32_t *)(arg1 + 0x38) = 0;
+  *(uint32_t *)(arg1 + 0x40) = 0;
+  *(uint32_t *)(arg1 + 0x48) = 0;
+  *(uint32_t *)(arg1 + 0x50) = 0;
+  *(uint32_t *)(arg1 + 0x58) = 0;
+  *(uint32_t *)(arg1 + 0x60) = 0;
+  *(uint32_t *)(arg1 + 0x68) = 0;
+  iVal4 = 0;
+  *(uint32_t *)(arg1 + 0x20) = uVal2;
+  *(uint32_t *)(arg1 + 0x2c) = 0;
+  *(uint32_t *)(arg1 + 0x34) = 0;
+  *(uint32_t *)(arg1 + 0x3c) = 0;
+  *(uint32_t *)(arg1 + 0x44) = 0;
+  *(uint32_t *)(arg1 + 0x4c) = 0;
+  *(uint32_t *)(arg1 + 0x54) = 0;
+  *(uint32_t *)(arg1 + 0x5c) = 0;
+  *(uint32_t *)(arg1 + 100) = 0;
+  *(uint32_t *)(arg1 + 0x6c) = 0;
+  *(uint32_t *)(arg1 + 0x70) = 10;
+  Game_DataSymbolLoad(arg1 + 0x74,&globalData_00567c74);
   if (globalData_00a843ac != 0) {
-    unsignedPointer3 = &globalData_00a843ac;
+    uPtr3 = &globalData_00a843ac;
     do {
-      pointerValue1 = unsignedPointer3 + 1;
-      unsignedPointer3 = unsignedPointer3 + 1;
-      integerValue4 = integerValue4 + 1;
-    } while (*pointerValue1 != 0);
+      ptrVal1 = uPtr3 + 1;
+      uPtr3 = uPtr3 + 1;
+      iVal4 = iVal4 + 1;
+    } while (*ptrVal1 != 0);
   }
-  (&globalData_00a843ac)[integerValue4] = parameter1;
+  (&globalData_00a843ac)[iVal4] = arg1;
   return;
 }

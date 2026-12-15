@@ -3,7 +3,7 @@
  *
  * Name      : Vec3d_YawAngle
  * Module    : core
- * Signature : long double Vec3d_YawAngle(double parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : long double Vec3d_YawAngle(double arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "core.h"
 
-long double Vec3d_YawAngle(double parameter1,uint32_t parameter2,uint32_t parameter3)
+long double Vec3d_YawAngle(double arg1,uint32_t arg2,uint32_t arg3)
 {
-  char characterValue1;
-  long double floatValue2;
+  char cVal1;
+  long double fVal2;
   uint32_t uStack00000014;
   uint32_t uStack00000018;
 
   uStack00000014 = 0;
   uStack00000018 = 0;
-  characterValue1 = Vec3d_IsZero(&parameter1);
-  if (characterValue1 != '\0') {
+  cVal1 = Vec3d_IsZero(&arg1);
+  if (cVal1 != '\0') {
     return (long double)0.0;
   }
-  Vec3d_Normalize(&parameter1);
-  floatValue2 = (long double)Math_ACos(parameter2,parameter3);
-  if (0.0 < parameter1) {
-    floatValue2 = -floatValue2;
+  Vec3d_Normalize(&arg1);
+  fVal2 = (long double)Math_ACos(arg2,arg3);
+  if (0.0 < arg1) {
+    fVal2 = -fVal2;
   }
-  return floatValue2;
+  return fVal2;
 }

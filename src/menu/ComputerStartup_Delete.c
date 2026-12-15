@@ -3,7 +3,7 @@
  *
  * Name      : ComputerStartup_Delete
  * Module    : menu
- * Signature : void ComputerStartup_Delete(int32_t parameter1)
+ * Signature : void ComputerStartup_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-void ComputerStartup_Delete(int32_t parameter1)
+void ComputerStartup_Delete(int32_t arg1)
 {
-  Sprite_Delete(*(uint32_t *)(parameter1 + 0x8c));
-  (**(CodePointer **)(**(int32_t **)(parameter1 + 0x88) + 8))(*(int32_t **)(parameter1 + 0x88));
+  Sprite_Delete(*(uint32_t *)(arg1 + 0x8c));
+  (**(CodePointer **)(**(int32_t **)(arg1 + 0x88) + 8))(*(int32_t **)(arg1 + 0x88));
   return;
 }

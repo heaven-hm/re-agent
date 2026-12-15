@@ -3,7 +3,7 @@
  *
  * Name      : Glow_InstanceHandler
  * Module    : fx
- * Signature : void Glow_InstanceHandler(int32_t parameter1)
+ * Signature : void Glow_InstanceHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,93 +15,93 @@
  */
 #include "fx.h"
 
-void Glow_InstanceHandler(int32_t parameter1)
+void Glow_InstanceHandler(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  float stackFloatValue_20;
-  float stackFloatValue_1c;
-  float stackFloatValue_18;
-  uint32_t stackUnsignedValue_14;
-  float stackFloatValue_c;
-  float stackFloatValue_8;
-  float stackFloatValue_4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  float stackF_20;
+  float stackF_1c;
+  float stackF_18;
+  uint32_t stackU_14;
+  float stackF_c;
+  float stackF_8;
+  float stackF_4;
 
-  integerValue1 = parameter1;
-  integerValue4 = 0;
-  integerValue3 = 0;
-  stackFloatValue_20 = 0.0;
-  stackFloatValue_1c = 0.0;
-  stackFloatValue_18 = 0.0;
+  iVal1 = arg1;
+  iVal4 = 0;
+  iVal3 = 0;
+  stackF_20 = 0.0;
+  stackF_1c = 0.0;
+  stackF_18 = 0.0;
   if (globalData_00bcab38 == 0) {
     globalData_00b015a8 = globalData_00b015a8 + -1;
-    integerValue1 = *(int32_t *)(*(int32_t *)(parameter1 + 0x24) + globalData_00b015b4);
-    if (integerValue1 != globalData_00b015a8) {
-      integerValue4 = *(int32_t *)(globalData_00b015a4 + globalData_00b015a8 * 4) * globalData_00b015b0 + globalData_00b015a0;
-      unsignedValue2 = *(uint32_t *)(globalData_00b015a4 + integerValue1 * 4);
-      integerValue3 = *(int32_t *)(globalData_00b015b4 + integerValue4);
-      *(uint32_t *)(globalData_00b015a4 + integerValue1 * 4) = *(uint32_t *)(globalData_00b015a4 + integerValue3 * 4);
-      *(uint32_t *)(globalData_00b015a4 + integerValue3 * 4) = unsignedValue2;
-      *(int32_t *)(globalData_00b015b4 + integerValue4) = integerValue1;
+    iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0x24) + globalData_00b015b4);
+    if (iVal1 != globalData_00b015a8) {
+      iVal4 = *(int32_t *)(globalData_00b015a4 + globalData_00b015a8 * 4) * globalData_00b015b0 + globalData_00b015a0;
+      uVal2 = *(uint32_t *)(globalData_00b015a4 + iVal1 * 4);
+      iVal3 = *(int32_t *)(globalData_00b015b4 + iVal4);
+      *(uint32_t *)(globalData_00b015a4 + iVal1 * 4) = *(uint32_t *)(globalData_00b015a4 + iVal3 * 4);
+      *(uint32_t *)(globalData_00b015a4 + iVal3 * 4) = uVal2;
+      *(int32_t *)(globalData_00b015b4 + iVal4) = iVal1;
       return;
     }
   }
   else {
-    integerValue5 = *(int32_t *)(globalData_00b015a4 + globalData_00b015a8 * 4) * globalData_00b015b0 + globalData_00b015a0;
-    *(int32_t *)(globalData_00b015b4 + integerValue5) = globalData_00b015a8;
+    iVal5 = *(int32_t *)(globalData_00b015a4 + globalData_00b015a8 * 4) * globalData_00b015b0 + globalData_00b015a0;
+    *(int32_t *)(globalData_00b015b4 + iVal5) = globalData_00b015a8;
     globalData_00b015a8 = globalData_00b015a8 + 1;
-    stackUnsignedValue_14 = (uint32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x14) - 16.0);
-    unsignedValue2 = stackUnsignedValue_14;
-    stackUnsignedValue_14 = (uint32_t)(int64_t)ROUND(*(float *)(parameter1 + 0x10) - 16.0);
-    Task_Nothing(integerValue5,stackUnsignedValue_14,unsignedValue2,0x20,0x20);
-    parameter1 = -0x10;
-    stackFloatValue_4 = stackFloatValue_20;
+    stackU_14 = (uint32_t)(int64_t)ROUND(*(float *)(arg1 + 0x14) - 16.0);
+    uVal2 = stackU_14;
+    stackU_14 = (uint32_t)(int64_t)ROUND(*(float *)(arg1 + 0x10) - 16.0);
+    Task_Nothing(iVal5,stackU_14,uVal2,0x20,0x20);
+    arg1 = -0x10;
+    stackF_4 = stackF_20;
     do {
-      stackFloatValue_20 = -NAN;
+      stackF_20 = -NAN;
       do {
-        if (((&globalData_00a7dc64)[integerValue4] != '\0') &&
-           (*(int16_t *)(integerValue5 + integerValue3 * 2) == *(int16_t *)(*(int32_t *)(integerValue1 + 0x24) + integerValue3 * 2))) {
-          stackFloatValue_4 = stackFloatValue_4 + 1.0;
-          stackFloatValue_1c = (float)(int32_t)stackFloatValue_20 + stackFloatValue_1c;
-          stackFloatValue_18 = stackFloatValue_18 + (float)parameter1;
+        if (((&globalData_00a7dc64)[iVal4] != '\0') &&
+           (*(int16_t *)(iVal5 + iVal3 * 2) == *(int16_t *)(*(int32_t *)(iVal1 + 0x24) + iVal3 * 2))) {
+          stackF_4 = stackF_4 + 1.0;
+          stackF_1c = (float)(int32_t)stackF_20 + stackF_1c;
+          stackF_18 = stackF_18 + (float)arg1;
         }
-        integerValue3 = integerValue3 + 1;
-        integerValue4 = integerValue4 + 1;
-        stackFloatValue_20 = (float)((int32_t)stackFloatValue_20 + 1);
-      } while ((int32_t)stackFloatValue_20 < 0x10);
-      parameter1 = parameter1 + 1;
-    } while (parameter1 < 0x10);
-    if (stackFloatValue_4 != 0.0) {
-      *(float *)(integerValue1 + 0x10) = stackFloatValue_1c / stackFloatValue_4 + *(float *)(integerValue1 + 0x10);
-      *(float *)(integerValue1 + 0x14) = stackFloatValue_18 / stackFloatValue_4 + *(float *)(integerValue1 + 0x14);
+        iVal3 = iVal3 + 1;
+        iVal4 = iVal4 + 1;
+        stackF_20 = (float)((int32_t)stackF_20 + 1);
+      } while ((int32_t)stackF_20 < 0x10);
+      arg1 = arg1 + 1;
+    } while (arg1 < 0x10);
+    if (stackF_4 != 0.0) {
+      *(float *)(iVal1 + 0x10) = stackF_1c / stackF_4 + *(float *)(iVal1 + 0x10);
+      *(float *)(iVal1 + 0x14) = stackF_18 / stackF_4 + *(float *)(iVal1 + 0x14);
     }
-    stackFloatValue_4 = stackFloatValue_4 * 0.0009765625;
-    stackFloatValue_c = stackFloatValue_4 * *(float *)(integerValue1 + 0x18);
-    stackFloatValue_8 = stackFloatValue_4 * *(float *)(integerValue1 + 0x1c);
-    stackFloatValue_4 = stackFloatValue_4 * *(float *)(integerValue1 + 0x20);
-    LensFlare_Draw(*(uint32_t *)(integerValue1 + 0xc),integerValue1 + 0x10,&stackFloatValue_c);
+    stackF_4 = stackF_4 * 0.0009765625;
+    stackF_c = stackF_4 * *(float *)(iVal1 + 0x18);
+    stackF_8 = stackF_4 * *(float *)(iVal1 + 0x1c);
+    stackF_4 = stackF_4 * *(float *)(iVal1 + 0x20);
+    LensFlare_Draw(*(uint32_t *)(iVal1 + 0xc),iVal1 + 0x10,&stackF_c);
     globalData_00b015a8 = globalData_00b015a8 + -1;
-    integerValue3 = *(int32_t *)(globalData_00b015b4 + integerValue5);
-    if (integerValue3 != globalData_00b015a8) {
-      integerValue5 = *(int32_t *)(globalData_00b015a4 + globalData_00b015a8 * 4) * globalData_00b015b0 + globalData_00b015a0;
-      unsignedValue2 = *(uint32_t *)(globalData_00b015a4 + integerValue3 * 4);
-      integerValue4 = *(int32_t *)(globalData_00b015b4 + integerValue5);
-      *(uint32_t *)(globalData_00b015a4 + integerValue3 * 4) = *(uint32_t *)(globalData_00b015a4 + integerValue4 * 4);
-      *(uint32_t *)(globalData_00b015a4 + integerValue4 * 4) = unsignedValue2;
-      *(int32_t *)(globalData_00b015b4 + integerValue5) = integerValue3;
+    iVal3 = *(int32_t *)(globalData_00b015b4 + iVal5);
+    if (iVal3 != globalData_00b015a8) {
+      iVal5 = *(int32_t *)(globalData_00b015a4 + globalData_00b015a8 * 4) * globalData_00b015b0 + globalData_00b015a0;
+      uVal2 = *(uint32_t *)(globalData_00b015a4 + iVal3 * 4);
+      iVal4 = *(int32_t *)(globalData_00b015b4 + iVal5);
+      *(uint32_t *)(globalData_00b015a4 + iVal3 * 4) = *(uint32_t *)(globalData_00b015a4 + iVal4 * 4);
+      *(uint32_t *)(globalData_00b015a4 + iVal4 * 4) = uVal2;
+      *(int32_t *)(globalData_00b015b4 + iVal5) = iVal3;
     }
     globalData_00b015a8 = globalData_00b015a8 + -1;
-    integerValue1 = *(int32_t *)(*(int32_t *)(integerValue1 + 0x24) + globalData_00b015b4);
-    if (integerValue1 != globalData_00b015a8) {
-      integerValue4 = *(int32_t *)(globalData_00b015a4 + globalData_00b015a8 * 4) * globalData_00b015b0 + globalData_00b015a0;
-      unsignedValue2 = *(uint32_t *)(globalData_00b015a4 + integerValue1 * 4);
-      integerValue3 = *(int32_t *)(globalData_00b015b4 + integerValue4);
-      *(uint32_t *)(globalData_00b015a4 + integerValue1 * 4) = *(uint32_t *)(globalData_00b015a4 + integerValue3 * 4);
-      *(uint32_t *)(globalData_00b015a4 + integerValue3 * 4) = unsignedValue2;
-      *(int32_t *)(globalData_00b015b4 + integerValue4) = integerValue1;
+    iVal1 = *(int32_t *)(*(int32_t *)(iVal1 + 0x24) + globalData_00b015b4);
+    if (iVal1 != globalData_00b015a8) {
+      iVal4 = *(int32_t *)(globalData_00b015a4 + globalData_00b015a8 * 4) * globalData_00b015b0 + globalData_00b015a0;
+      uVal2 = *(uint32_t *)(globalData_00b015a4 + iVal1 * 4);
+      iVal3 = *(int32_t *)(globalData_00b015b4 + iVal4);
+      *(uint32_t *)(globalData_00b015a4 + iVal1 * 4) = *(uint32_t *)(globalData_00b015a4 + iVal3 * 4);
+      *(uint32_t *)(globalData_00b015a4 + iVal3 * 4) = uVal2;
+      *(int32_t *)(globalData_00b015b4 + iVal4) = iVal1;
     }
   }
   return;

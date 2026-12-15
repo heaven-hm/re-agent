@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_SetLevel
  * Module    : fx
- * Signature : void Particle2D_SetLevel(int32_t parameter1,uint32_t parameter2)
+ * Signature : void Particle2D_SetLevel(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "fx.h"
 
-void Particle2D_SetLevel(int32_t parameter1,uint32_t parameter2)
+void Particle2D_SetLevel(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  integerValue2 = 0;
-  if (0 < *(int32_t *)(parameter1 + 0xf0)) {
+  iVal2 = 0;
+  if (0 < *(int32_t *)(arg1 + 0xf0)) {
     do {
-      integerValue1 = integerValue2 * 4;
-      integerValue2 = integerValue2 + 1;
-      *(uint32_t *)(*(int32_t *)(*(int32_t *)(parameter1 + 0x6c) + integerValue1) + 0x30) = parameter2;
-    } while (integerValue2 < *(int32_t *)(parameter1 + 0xf0));
+      iVal1 = iVal2 * 4;
+      iVal2 = iVal2 + 1;
+      *(uint32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0x6c) + iVal1) + 0x30) = arg2;
+    } while (iVal2 < *(int32_t *)(arg1 + 0xf0));
   }
   return;
 }

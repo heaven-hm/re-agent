@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_HitTest
  * Module    : menu
- * Signature : void MenuWindow_HitTest(int32_t parameter1,int32_t parameter2,int32_t parameter3,int32_t parameter4,int32_t parameter5, uint32_t *parameter6,uint32_t *parameter7)
+ * Signature : void MenuWindow_HitTest(int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,int32_t arg5, uint32_t *arg6,uint32_t *arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,64 +15,64 @@
  */
 #include "menu.h"
 
-void MenuWindow_HitTest(int32_t parameter1,int32_t parameter2,int32_t parameter3,int32_t parameter4,int32_t parameter5, uint32_t *parameter6,uint32_t *parameter7)
+void MenuWindow_HitTest(int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,int32_t arg5, uint32_t *arg6,uint32_t *arg7)
 {
-  bool byteValue1;
-  uint8_t unsignedValue2;
-  char *codePointer3;
-  char characterValue4;
-  uint8_t unsignedValue5;
-  uint8_t unsignedValue6;
+  bool bVal1;
+  uint8_t uVal2;
+  char *cPtr3;
+  char cVal4;
+  uint8_t uVal5;
+  uint8_t uVal6;
 
-  if (*(int32_t *)(parameter1 + 0x44) == 0) {
-    codePointer3 = (char *)0x0;
+  if (*(int32_t *)(arg1 + 0x44) == 0) {
+    cPtr3 = (char *)0x0;
   }
   else {
-    codePointer3 = (char *)MenuManager_GetInput(*(int32_t *)(parameter1 + 0x44));
+    cPtr3 = (char *)MenuManager_GetInput(*(int32_t *)(arg1 + 0x44));
   }
-  if (parameter2 < *(int32_t *)(codePointer3 + 0xc)) {
-    if (((parameter3 < *(int32_t *)(codePointer3 + 0x10)) && (*(int32_t *)(codePointer3 + 0xc) < parameter2 + parameter4)) &&
-       (*(int32_t *)(codePointer3 + 0x10) < parameter3 + parameter5)) {
-      byteValue1 = true;
+  if (arg2 < *(int32_t *)(cPtr3 + 0xc)) {
+    if (((arg3 < *(int32_t *)(cPtr3 + 0x10)) && (*(int32_t *)(cPtr3 + 0xc) < arg2 + arg4)) &&
+       (*(int32_t *)(cPtr3 + 0x10) < arg3 + arg5)) {
+      bVal1 = true;
       goto label_004248ee;
     }
   }
-  byteValue1 = false;
+  bVal1 = false;
 label_004248ee:
-  if (((*codePointer3 != '\0') && (*(char *)(parameter1 + 0x4a) != '\0')) || ((codePointer3[1] != '\0' && (byteValue1)))
+  if (((*cPtr3 != '\0') && (*(char *)(arg1 + 0x4a) != '\0')) || ((cPtr3[1] != '\0' && (bVal1)))
      ) {
-    characterValue4 = '\x01';
+    cVal4 = '\x01';
   }
   else {
-    characterValue4 = '\0';
+    cVal4 = '\0';
   }
-  if (((*(char *)(parameter1 + 0x4a) == '\0') || (codePointer3[2] == '\0')) || (!byteValue1)) {
-    unsignedValue2 = 0;
-  }
-  else {
-    unsignedValue2 = 1;
-  }
-  if (((*codePointer3 == '\0') || (characterValue4 != '\0')) && (byteValue1)) {
-    unsignedValue6 = 1;
+  if (((*(char *)(arg1 + 0x4a) == '\0') || (cPtr3[2] == '\0')) || (!bVal1)) {
+    uVal2 = 0;
   }
   else {
-    unsignedValue6 = 0;
+    uVal2 = 1;
   }
-  *(char *)(parameter1 + 0x4a) = characterValue4;
-  if ((*(char *)(parameter1 + 0x49) == '\0') && (codePointer3[3] == '\0')) {
-    unsignedValue5 = 0;
+  if (((*cPtr3 == '\0') || (cVal4 != '\0')) && (bVal1)) {
+    uVal6 = 1;
   }
   else {
-    unsignedValue5 = 1;
+    uVal6 = 0;
   }
-  *(uint8_t *)(parameter1 + 0x48) = unsignedValue5;
-  *(uint8_t *)(parameter1 + 0x49) = unsignedValue6;
-  *(uint8_t *)(parameter1 + 0x4b) = unsignedValue2;
-  if (parameter6 != (uint32_t *)0x0) {
-    *parameter6 = *(uint32_t *)(codePointer3 + 0xc);
+  *(char *)(arg1 + 0x4a) = cVal4;
+  if ((*(char *)(arg1 + 0x49) == '\0') && (cPtr3[3] == '\0')) {
+    uVal5 = 0;
   }
-  if (parameter7 != (uint32_t *)0x0) {
-    *parameter7 = *(uint32_t *)(codePointer3 + 0x10);
+  else {
+    uVal5 = 1;
+  }
+  *(uint8_t *)(arg1 + 0x48) = uVal5;
+  *(uint8_t *)(arg1 + 0x49) = uVal6;
+  *(uint8_t *)(arg1 + 0x4b) = uVal2;
+  if (arg6 != (uint32_t *)0x0) {
+    *arg6 = *(uint32_t *)(cPtr3 + 0xc);
+  }
+  if (arg7 != (uint32_t *)0x0) {
+    *arg7 = *(uint32_t *)(cPtr3 + 0x10);
   }
   return;
 }

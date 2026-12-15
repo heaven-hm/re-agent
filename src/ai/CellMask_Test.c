@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_Test
  * Module    : ai
- * Signature : uint8_t CellMask_Test(int32_t parameter1,uint32_t parameter2,int32_t parameter3)
+ * Signature : uint8_t CellMask_Test(int32_t arg1,uint32_t arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "ai.h"
 
-uint8_t CellMask_Test(int32_t parameter1,uint32_t parameter2,int32_t parameter3)
+uint8_t CellMask_Test(int32_t arg1,uint32_t arg2,int32_t arg3)
 {
-  return *(uint8_t *)(((int32_t)((parameter3 << ((uint8_t)*(uint32_t *)(parameter1 + 4) & 0x1f)) +
-                         (parameter2 & 0xfffffff8)) >> 3) + 0xc + parameter1) >> ((uint8_t)parameter2 & 7) & 1;
+  return *(uint8_t *)(((int32_t)((arg3 << ((uint8_t)*(uint32_t *)(arg1 + 4) & 0x1f)) +
+                         (arg2 & 0xfffffff8)) >> 3) + 0xc + arg1) >> ((uint8_t)arg2 & 7) & 1;
 }

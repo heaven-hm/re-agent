@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObj_Run
  * Module    : simpointobj
- * Signature : void SimpointObj_Run(int32_t parameter1)
+ * Signature : void SimpointObj_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "simpointobj.h"
 
-void SimpointObj_Run(int32_t parameter1)
+void SimpointObj_Run(int32_t arg1)
 {
-  if (*(int32_t *)(parameter1 + 0xfc) < 1) {
-    QTask_FindType(parameter1);
+  if (*(int32_t *)(arg1 + 0xfc) < 1) {
+    QTask_FindType(arg1);
     return;
   }
-  *(int32_t *)(parameter1 + 0xfc) = *(int32_t *)(parameter1 + 0xfc) + -1;
+  *(int32_t *)(arg1 + 0xfc) = *(int32_t *)(arg1 + 0xfc) + -1;
   return;
 }

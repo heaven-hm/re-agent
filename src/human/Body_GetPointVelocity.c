@@ -3,7 +3,7 @@
  *
  * Name      : Body_GetPointVelocity
  * Module    : human
- * Signature : void Body_GetPointVelocity(float *parameter1,int32_t parameter2,float *parameter3)
+ * Signature : void Body_GetPointVelocity(float *arg1,int32_t arg2,float *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "human.h"
 
-void Body_GetPointVelocity(float *parameter1,int32_t parameter2,float *parameter3)
+void Body_GetPointVelocity(float *arg1,int32_t arg2,float *arg3)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  float floatValue8;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  float fVal6;
+  float fVal7;
+  float fVal8;
 
-  floatValue1 = parameter3[2];
-  floatValue2 = *(float *)(parameter2 + 0x48);
-  floatValue3 = *(float *)(parameter2 + 0x50);
-  floatValue4 = *parameter3;
-  floatValue5 = *(float *)(parameter2 + 0x48);
-  floatValue6 = parameter3[1];
-  floatValue7 = *parameter3;
-  floatValue8 = *(float *)(parameter2 + 0x4c);
-  *parameter1 = parameter3[2] * *(float *)(parameter2 + 0x4c) - *(float *)(parameter2 + 0x50) * parameter3[1];
-  parameter1[1] = -(floatValue1 * floatValue2 - floatValue3 * floatValue4);
-  parameter1[2] = floatValue5 * floatValue6 - floatValue7 * floatValue8;
-  *parameter1 = *(float *)(parameter2 + 0x18) + *parameter1;
-  parameter1[1] = *(float *)(parameter2 + 0x1c) + parameter1[1];
-  parameter1[2] = *(float *)(parameter2 + 0x20) + parameter1[2];
+  fVal1 = arg3[2];
+  fVal2 = *(float *)(arg2 + 0x48);
+  fVal3 = *(float *)(arg2 + 0x50);
+  fVal4 = *arg3;
+  fVal5 = *(float *)(arg2 + 0x48);
+  fVal6 = arg3[1];
+  fVal7 = *arg3;
+  fVal8 = *(float *)(arg2 + 0x4c);
+  *arg1 = arg3[2] * *(float *)(arg2 + 0x4c) - *(float *)(arg2 + 0x50) * arg3[1];
+  arg1[1] = -(fVal1 * fVal2 - fVal3 * fVal4);
+  arg1[2] = fVal5 * fVal6 - fVal7 * fVal8;
+  *arg1 = *(float *)(arg2 + 0x18) + *arg1;
+  arg1[1] = *(float *)(arg2 + 0x1c) + arg1[1];
+  arg1[2] = *(float *)(arg2 + 0x20) + arg1[2];
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_Process
  * Module    : render
- * Signature : void Dirlight_Process(int32_t parameter1)
+ * Signature : void Dirlight_Process(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "render.h"
 
-void Dirlight_Process(int32_t parameter1)
+void Dirlight_Process(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint64_t unsignedValue3;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint64_t uVal3;
 
-  *(uint32_t *)(parameter1 + 0x5c) = 0xff7fffff;
-  *(uint32_t *)(parameter1 + 0x54) = 0x7f7fffff;
-  *(uint32_t *)(parameter1 + 0x58) = 0xff7fffff;
-  unsignedValue3 = Task_FindChild(parameter1,((uint32_t)(((uint64_t)(0xff7f) << 16) | ((uint64_t)(globalData_00a83d4c) & 0xFFFFULL))));
-  while (unsignedValue2 = (uint32_t)((uint64_t)unsignedValue3 >> 0x20), integerValue1 = (int32_t)unsignedValue3, integerValue1 != 0) {
-    if (*(float *)(parameter1 + 0x58) < *(float *)(integerValue1 + 0x50)) {
-      unsignedValue2 = *(uint32_t *)(integerValue1 + 0x50);
-      *(uint32_t *)(parameter1 + 0x58) = unsignedValue2;
+  *(uint32_t *)(arg1 + 0x5c) = 0xff7fffff;
+  *(uint32_t *)(arg1 + 0x54) = 0x7f7fffff;
+  *(uint32_t *)(arg1 + 0x58) = 0xff7fffff;
+  uVal3 = Task_FindChild(arg1,((uint32_t)(((uint64_t)(0xff7f) << 16) | ((uint64_t)(globalData_00a83d4c) & 0xFFFFULL))));
+  while (uVal2 = (uint32_t)((uint64_t)uVal3 >> 0x20), iVal1 = (int32_t)uVal3, iVal1 != 0) {
+    if (*(float *)(arg1 + 0x58) < *(float *)(iVal1 + 0x50)) {
+      uVal2 = *(uint32_t *)(iVal1 + 0x50);
+      *(uint32_t *)(arg1 + 0x58) = uVal2;
     }
-    if (*(float *)(integerValue1 + 0x50) < *(float *)(parameter1 + 0x54)) {
-      *(uint32_t *)(parameter1 + 0x54) = *(uint32_t *)(integerValue1 + 0x50);
+    if (*(float *)(iVal1 + 0x50) < *(float *)(arg1 + 0x54)) {
+      *(uint32_t *)(arg1 + 0x54) = *(uint32_t *)(iVal1 + 0x50);
     }
-    unsignedValue3 = Task_FindNext(integerValue1,((uint32_t)(((uint64_t)((int16_t)((uint32_t)unsignedValue2 >> 0x10)) << 16) | ((uint64_t)(globalData_00a83d4c) & 0xFFFFULL))));
+    uVal3 = Task_FindNext(iVal1,((uint32_t)(((uint64_t)((int16_t)((uint32_t)uVal2 >> 0x10)) << 16) | ((uint64_t)(globalData_00a83d4c) & 0xFFFFULL))));
   }
   Dirlight_SetTime(0);
   return;

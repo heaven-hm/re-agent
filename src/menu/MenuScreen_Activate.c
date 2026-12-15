@@ -3,7 +3,7 @@
  *
  * Name      : MenuScreen_Activate
  * Module    : menu
- * Signature : void MenuScreen_Activate(int32_t parameter1)
+ * Signature : void MenuScreen_Activate(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "menu.h"
 
-void MenuScreen_Activate(int32_t parameter1)
+void MenuScreen_Activate(int32_t arg1)
 {
-  uint8_t stackArray_100 [128];
-  uint8_t stackArray_80 [128];
+  uint8_t stackArr_100 [128];
+  uint8_t stackArr_80 [128];
 
-  if (*(int32_t *)(parameter1 + 0x1a0) == 0) {
-    *(uint32_t *)(parameter1 + 0x1a0) = 1;
-    Task_GetName(stackArray_100,parameter1);
-    Game_DataSymbolLoad(stackArray_80,string_s_nUserData_0053b828,stackArray_100);
-    Script_RegisterInt2(stackArray_80,parameter1 + 0x19c);
+  if (*(int32_t *)(arg1 + 0x1a0) == 0) {
+    *(uint32_t *)(arg1 + 0x1a0) = 1;
+    Task_GetName(stackArr_100,arg1);
+    Game_DataSymbolLoad(stackArr_80,string_s_nUserData_0053b828,stackArr_100);
+    Script_RegisterInt2(stackArr_80,arg1 + 0x19c);
   }
   return;
 }

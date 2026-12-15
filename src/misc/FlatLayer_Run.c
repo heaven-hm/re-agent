@@ -3,7 +3,7 @@
  *
  * Name      : FlatLayer_Run
  * Module    : misc
- * Signature : void FlatLayer_Run(int32_t parameter1)
+ * Signature : void FlatLayer_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "misc.h"
 
-void FlatLayer_Run(int32_t parameter1)
+void FlatLayer_Run(int32_t arg1)
 {
-  float floatValue1;
-  float floatValue2;
+  float fVal1;
+  float fVal2;
 
-  floatValue1 = *(float *)(parameter1 + 0x24c) + *(float *)(parameter1 + 0x254);
-  *(float *)(parameter1 + 0x254) = floatValue1;
-  floatValue2 = *(float *)(parameter1 + 0x250) + *(float *)(parameter1 + 600);
-  *(float *)(parameter1 + 600) = floatValue2;
-  while (1.0 < floatValue1) {
-    floatValue1 = *(float *)(parameter1 + 0x254) - 1.0;
-    *(float *)(parameter1 + 0x254) = floatValue1;
+  fVal1 = *(float *)(arg1 + 0x24c) + *(float *)(arg1 + 0x254);
+  *(float *)(arg1 + 0x254) = fVal1;
+  fVal2 = *(float *)(arg1 + 0x250) + *(float *)(arg1 + 600);
+  *(float *)(arg1 + 600) = fVal2;
+  while (1.0 < fVal1) {
+    fVal1 = *(float *)(arg1 + 0x254) - 1.0;
+    *(float *)(arg1 + 0x254) = fVal1;
   }
-  while (1.0 < floatValue2) {
-    floatValue2 = *(float *)(parameter1 + 600) - 1.0;
-    *(float *)(parameter1 + 600) = floatValue2;
+  while (1.0 < fVal2) {
+    fVal2 = *(float *)(arg1 + 600) - 1.0;
+    *(float *)(arg1 + 600) = fVal2;
   }
-  floatValue1 = *(float *)(parameter1 + 0x254);
-  while (floatValue1 < 0.0) {
-    floatValue1 = *(float *)(parameter1 + 0x254) + 1.0;
-    *(float *)(parameter1 + 0x254) = floatValue1;
+  fVal1 = *(float *)(arg1 + 0x254);
+  while (fVal1 < 0.0) {
+    fVal1 = *(float *)(arg1 + 0x254) + 1.0;
+    *(float *)(arg1 + 0x254) = fVal1;
   }
-  floatValue1 = *(float *)(parameter1 + 600);
-  while (floatValue1 < 0.0) {
-    floatValue1 = *(float *)(parameter1 + 600) + 1.0;
-    *(float *)(parameter1 + 600) = floatValue1;
+  fVal1 = *(float *)(arg1 + 600);
+  while (fVal1 < 0.0) {
+    fVal1 = *(float *)(arg1 + 600) + 1.0;
+    *(float *)(arg1 + 600) = fVal1;
   }
   return;
 }

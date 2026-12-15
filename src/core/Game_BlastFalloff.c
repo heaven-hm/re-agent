@@ -3,7 +3,7 @@
  *
  * Name      : Game_BlastFalloff
  * Module    : core
- * Signature : long double Game_BlastFalloff(int32_t parameter1,uint32_t parameter2,double *parameter3,float parameter4)
+ * Signature : long double Game_BlastFalloff(int32_t arg1,uint32_t arg2,double *arg3,float arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "core.h"
 
-long double Game_BlastFalloff(int32_t parameter1,uint32_t parameter2,double *parameter3,float parameter4)
+long double Game_BlastFalloff(int32_t arg1,uint32_t arg2,double *arg3,float arg4)
 {
-  float floatValue1;
-  double *doublePointer2;
-  long double floatValue3;
-  double localValue_18;
-  double localValue_10;
-  double localValue_8;
+  float fVal1;
+  double *dPtr2;
+  long double fVal3;
+  double local_18;
+  double local_10;
+  double local_8;
 
-  doublePointer2 = *(double **)(parameter1 + 4);
-  localValue_18 = *doublePointer2 - *parameter3;
-  localValue_10 = doublePointer2[1] - parameter3[1];
-  localValue_8 = doublePointer2[2] - parameter3[2];
-  floatValue3 = (long double)Vec3d_Length(&localValue_18);
-  floatValue3 = (floatValue3 - (long double)parameter4) - (long double)*(float *)(parameter1 + 0xc);
-  floatValue1 = (float)floatValue3;
-  if (floatValue3 < (long double)0.0) {
-    return (long double)*(float *)(parameter1 + 8);
+  dPtr2 = *(double **)(arg1 + 4);
+  local_18 = *dPtr2 - *arg3;
+  local_10 = dPtr2[1] - arg3[1];
+  local_8 = dPtr2[2] - arg3[2];
+  fVal3 = (long double)Vec3d_Length(&local_18);
+  fVal3 = (fVal3 - (long double)arg4) - (long double)*(float *)(arg1 + 0xc);
+  fVal1 = (float)fVal3;
+  if (fVal3 < (long double)0.0) {
+    return (long double)*(float *)(arg1 + 8);
   }
-  if (floatValue1 < *(float *)(parameter1 + 0x10)) {
-    return (((long double)*(float *)(parameter1 + 0x10) - (long double)floatValue1) *
-           (long double)*(float *)(parameter1 + 8)) / (long double)*(float *)(parameter1 + 0x10);
+  if (fVal1 < *(float *)(arg1 + 0x10)) {
+    return (((long double)*(float *)(arg1 + 0x10) - (long double)fVal1) *
+           (long double)*(float *)(arg1 + 8)) / (long double)*(float *)(arg1 + 0x10);
   }
   return (long double)0.0;
 }

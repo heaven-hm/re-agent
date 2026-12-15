@@ -3,7 +3,7 @@
  *
  * Name      : GuardTemplate_Spawn
  * Module    : ai
- * Signature : void GuardTemplate_Spawn(int32_t parameter1,int32_t parameter2)
+ * Signature : void GuardTemplate_Spawn(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "ai.h"
 
-void GuardTemplate_Spawn(int32_t parameter1,int32_t parameter2)
+void GuardTemplate_Spawn(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
-  int32_t integerValue4;
-  int32_t *pointerValue5;
-  uint32_t unsignedValue6;
-  int32_t integerValue7;
-  int32_t integerValue8;
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
+  int32_t iVal4;
+  int32_t *ptrVal5;
+  uint32_t uVal6;
+  int32_t iVal7;
+  int32_t iVal8;
 
-  integerValue4 = Task_New(parameter2,*(uint16_t *)(parameter1 + 0x1c),0);
-  if (0 < *(int32_t *)(parameter1 + 0x20)) {
-    Level_SetTaskId(*(int32_t *)(parameter1 + 0x20),integerValue4);
+  iVal4 = Task_New(arg2,*(uint16_t *)(arg1 + 0x1c),0);
+  if (0 < *(int32_t *)(arg1 + 0x20)) {
+    Level_SetTaskId(*(int32_t *)(arg1 + 0x20),iVal4);
   }
-  pointerValue5 = *(int32_t **)(parameter1 + 0x24);
-  integerValue8 = 0;
-  if (0 < *pointerValue5) {
-    integerValue7 = 0;
+  ptrVal5 = *(int32_t **)(arg1 + 0x24);
+  iVal8 = 0;
+  if (0 < *ptrVal5) {
+    iVal7 = 0;
     do {
-      integerValue1 = pointerValue5[2];
-      parameter2 = *(int32_t *)(integerValue1 + integerValue7) + integerValue4;
-      unsignedValue6 = ParamOp_Copy(&parameter2);
-      ParamType_Call(*(uint32_t *)(*(int32_t *)(parameter1 + 0x28) + integerValue8 * 4),
-                     ((int32_t *)(integerValue1 + integerValue7))[1],unsignedValue6);
-      pointerValue5 = *(int32_t **)(parameter1 + 0x24);
-      integerValue8 = integerValue8 + 1;
-      integerValue7 = integerValue7 + 0x10;
-    } while (integerValue8 < *pointerValue5);
+      iVal1 = ptrVal5[2];
+      arg2 = *(int32_t *)(iVal1 + iVal7) + iVal4;
+      uVal6 = ParamOp_Copy(&arg2);
+      ParamType_Call(*(uint32_t *)(*(int32_t *)(arg1 + 0x28) + iVal8 * 4),
+                     ((int32_t *)(iVal1 + iVal7))[1],uVal6);
+      ptrVal5 = *(int32_t **)(arg1 + 0x24);
+      iVal8 = iVal8 + 1;
+      iVal7 = iVal7 + 0x10;
+    } while (iVal8 < *ptrVal5);
   }
-  integerValue8 = List_Count((uint32_t *)(parameter1 + 8));
-  if (integerValue8 != 0) {
-    unsignedPointer2 = *(uint32_t **)(parameter1 + 8);
-    for (unsignedPointer3 = (uint32_t *)*unsignedPointer2; unsignedPointer3 != (uint32_t *)0x0; unsignedPointer3 = (uint32_t *)*unsignedPointer3
+  iVal8 = List_Count((uint32_t *)(arg1 + 8));
+  if (iVal8 != 0) {
+    uPtr2 = *(uint32_t **)(arg1 + 8);
+    for (uPtr3 = (uint32_t *)*uPtr2; uPtr3 != (uint32_t *)0x0; uPtr3 = (uint32_t *)*uPtr3
         ) {
-      GuardTemplate_Spawn(unsignedPointer2,integerValue4);
-      unsignedPointer2 = unsignedPointer3;
+      GuardTemplate_Spawn(uPtr2,iVal4);
+      uPtr2 = uPtr3;
     }
   }
   return;

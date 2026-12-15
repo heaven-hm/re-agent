@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Run
  * Module    : physics
- * Signature : void MoveRigidObj_Run(int32_t parameter1)
+ * Signature : void MoveRigidObj_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "physics.h"
 
-void MoveRigidObj_Run(int32_t parameter1)
+void MoveRigidObj_Run(int32_t arg1)
 {
-  double doubleValue1;
-  int32_t *pointerValue2;
-  char characterValue3;
-  uint32_t unsignedValue4;
-  uint32_t *unsignedPointer5;
-  long double floatValue6;
+  double dVal1;
+  int32_t *ptrVal2;
+  char cVal3;
+  uint32_t uVal4;
+  uint32_t *uPtr5;
+  long double fVal6;
 
-  unsignedPointer5 = *(uint32_t **)(parameter1 + 8);
-  if ((*unsignedPointer5 != 0) && (unsignedPointer5 != (uint32_t *)0x0)) {
+  uPtr5 = *(uint32_t **)(arg1 + 8);
+  if ((*uPtr5 != 0) && (uPtr5 != (uint32_t *)0x0)) {
     do {
-      pointerValue2 = (int32_t *)*unsignedPointer5;
-      if (pointerValue2 == (int32_t *)0x0) {
-        unsignedValue4 = 0;
+      ptrVal2 = (int32_t *)*uPtr5;
+      if (ptrVal2 == (int32_t *)0x0) {
+        uVal4 = 0;
       }
       else {
-        unsignedValue4 = -(uint32_t)(*pointerValue2 != 0) & (uint32_t)pointerValue2;
+        uVal4 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue4;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal4;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer5[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer5[7] * 4))(unsignedPointer5);
+      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr5[7] * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr5[7] * 4))(uPtr5);
       }
-      unsignedPointer5 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      uPtr5 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (unsignedPointer5 != (uint32_t *)0x0);
+    } while (uPtr5 != (uint32_t *)0x0);
   }
-  characterValue3 = VarString_HasExpr(parameter1 + 0x1b4);
-  if (characterValue3 != '\0') {
-    floatValue6 = (long double)VarString_EvalReal(parameter1 + 0x1b4,parameter1);
-    *(double *)(parameter1 + 0x1a0) = (double)floatValue6;
+  cVal3 = VarString_HasExpr(arg1 + 0x1b4);
+  if (cVal3 != '\0') {
+    fVal6 = (long double)VarString_EvalReal(arg1 + 0x1b4,arg1);
+    *(double *)(arg1 + 0x1a0) = (double)fVal6;
   }
-  doubleValue1 = *(double *)(parameter1 + 0x1a0);
-  while (doubleValue1 < 0.0) {
-    doubleValue1 = *(double *)(parameter1 + 0x1a0) + 2.0;
-    *(double *)(parameter1 + 0x1a0) = doubleValue1;
+  dVal1 = *(double *)(arg1 + 0x1a0);
+  while (dVal1 < 0.0) {
+    dVal1 = *(double *)(arg1 + 0x1a0) + 2.0;
+    *(double *)(arg1 + 0x1a0) = dVal1;
   }
-  doubleValue1 = *(double *)(parameter1 + 0x1a0);
-  while (1.0 < doubleValue1) {
-    doubleValue1 = *(double *)(parameter1 + 0x1a0) - 1.0;
-    *(double *)(parameter1 + 0x1a0) = doubleValue1;
+  dVal1 = *(double *)(arg1 + 0x1a0);
+  while (1.0 < dVal1) {
+    dVal1 = *(double *)(arg1 + 0x1a0) - 1.0;
+    *(double *)(arg1 + 0x1a0) = dVal1;
   }
-  MoveRigidObj_Apply(parameter1,parameter1,0);
+  MoveRigidObj_Apply(arg1,arg1,0);
   return;
 }

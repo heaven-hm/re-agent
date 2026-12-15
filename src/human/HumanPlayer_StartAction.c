@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_StartAction
  * Module    : human
- * Signature : void HumanPlayer_StartAction(int32_t parameter1,uint32_t parameter2)
+ * Signature : void HumanPlayer_StartAction(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,106 +15,106 @@
  */
 #include "human.h"
 
-void HumanPlayer_StartAction(int32_t parameter1,uint32_t parameter2)
+void HumanPlayer_StartAction(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  CodePointer *codePointer2;
-  char characterValue3;
-  uint32_t unsignedValue4;
+  int32_t iVal1;
+  CodePointer *cPtr2;
+  char cVal3;
+  uint32_t uVal4;
 
-  integerValue1 = parameter1 + 0x2ec;
-  unsignedValue4 = Human_GetAttached(parameter1);
-  Human_SetClimbObject(parameter1,unsignedValue4);
-  Human_BeginUse(parameter1);
-  *(uint32_t *)(parameter1 + 0x7bc) = 0;
-  switch(parameter2) {
+  iVal1 = arg1 + 0x2ec;
+  uVal4 = Human_GetAttached(arg1);
+  Human_SetClimbObject(arg1,uVal4);
+  Human_BeginUse(arg1);
+  *(uint32_t *)(arg1 + 0x7bc) = 0;
+  switch(arg2) {
   case 1:
-    unsignedValue4 = Human_GetClimbObject(parameter1);
-    Human_MarkDelete(unsignedValue4);
+    uVal4 = Human_GetClimbObject(arg1);
+    Human_MarkDelete(uVal4);
     goto label_0040cd8c;
   case 2:
-    unsignedValue4 = Human_GetClimbObject(parameter1);
-    Switch_Press(unsignedValue4);
+    uVal4 = Human_GetClimbObject(arg1);
+    Switch_Press(uVal4);
 label_0040cd8c:
-    Human_EndUse(parameter1);
-    Human_SetClimbObject(parameter1,0);
+    Human_EndUse(arg1);
+    Human_SetClimbObject(arg1,0);
     return;
   case 3:
-    unsignedValue4 = Human_GetClimbObject(parameter1);
-    characterValue3 = Door_IsLocked(unsignedValue4);
-    if (characterValue3 == '\0') {
+    uVal4 = Human_GetClimbObject(arg1);
+    cVal3 = Door_IsLocked(uVal4);
+    if (cVal3 == '\0') {
       Door_Toggle();
-      HumanPlayer_PicklockNoise(unsignedValue4,parameter1);
-      Human_EndUse(parameter1);
-      Human_SetClimbObject(parameter1,0);
+      HumanPlayer_PicklockNoise(uVal4,arg1);
+      Human_EndUse(arg1);
+      Human_SetClimbObject(arg1,0);
       return;
     }
-    characterValue3 = Door_IsLocked(unsignedValue4);
-    if ((characterValue3 != '\0') && (characterValue3 = Door_IsPickable(unsignedValue4), characterValue3 != '\0')) {
-      *(uint32_t *)(parameter1 + 0x2f8) = *(uint32_t *)(parameter1 + 0x2fc);
-      *(uint32_t *)(parameter1 + 0x2fc) = 0x1e;
-      codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 0x2f0) + 0x78);
-      *(CodePointer **)(parameter1 + 0x300) = codePointer2;
-      (*codePointer2)(integerValue1,parameter1);
+    cVal3 = Door_IsLocked(uVal4);
+    if ((cVal3 != '\0') && (cVal3 = Door_IsPickable(uVal4), cVal3 != '\0')) {
+      *(uint32_t *)(arg1 + 0x2f8) = *(uint32_t *)(arg1 + 0x2fc);
+      *(uint32_t *)(arg1 + 0x2fc) = 0x1e;
+      cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 0x2f0) + 0x78);
+      *(CodePointer **)(arg1 + 0x300) = cPtr2;
+      (*cPtr2)(iVal1,arg1);
       return;
     }
     break;
   case 4:
-    *(uint32_t *)(parameter1 + 0x2f8) = *(uint32_t *)(parameter1 + 0x2fc);
-    *(uint32_t *)(parameter1 + 0x2fc) = 0x1f;
-    codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 0x2f0) + 0x7c);
-    *(CodePointer **)(parameter1 + 0x300) = codePointer2;
-    (*codePointer2)(integerValue1,parameter1);
+    *(uint32_t *)(arg1 + 0x2f8) = *(uint32_t *)(arg1 + 0x2fc);
+    *(uint32_t *)(arg1 + 0x2fc) = 0x1f;
+    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 0x2f0) + 0x7c);
+    *(CodePointer **)(arg1 + 0x300) = cPtr2;
+    (*cPtr2)(iVal1,arg1);
     return;
   case 5:
-    *(uint32_t *)(parameter1 + 0x2f8) = *(uint32_t *)(parameter1 + 0x2fc);
-    *(uint32_t *)(parameter1 + 0x2fc) = 0x20;
-    codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 0x2f0) + 0x80);
-    *(CodePointer **)(parameter1 + 0x300) = codePointer2;
-    (*codePointer2)(integerValue1,parameter1);
+    *(uint32_t *)(arg1 + 0x2f8) = *(uint32_t *)(arg1 + 0x2fc);
+    *(uint32_t *)(arg1 + 0x2fc) = 0x20;
+    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 0x2f0) + 0x80);
+    *(CodePointer **)(arg1 + 0x300) = cPtr2;
+    (*cPtr2)(iVal1,arg1);
     return;
   case 6:
-    *(uint32_t *)(parameter1 + 0x2f8) = *(uint32_t *)(parameter1 + 0x2fc);
-    *(uint32_t *)(parameter1 + 0x2fc) = 0x21;
-    codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 0x2f0) + 0x84);
-    *(CodePointer **)(parameter1 + 0x300) = codePointer2;
-    (*codePointer2)(integerValue1,parameter1);
+    *(uint32_t *)(arg1 + 0x2f8) = *(uint32_t *)(arg1 + 0x2fc);
+    *(uint32_t *)(arg1 + 0x2fc) = 0x21;
+    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 0x2f0) + 0x84);
+    *(CodePointer **)(arg1 + 0x300) = cPtr2;
+    (*cPtr2)(iVal1,arg1);
     return;
   case 7:
-    *(uint32_t *)(parameter1 + 0x2f8) = *(uint32_t *)(parameter1 + 0x2fc);
-    *(uint32_t *)(parameter1 + 0x2fc) = 0x22;
-    codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 0x2f0) + 0x88);
-    *(CodePointer **)(parameter1 + 0x300) = codePointer2;
-    (*codePointer2)(integerValue1,parameter1);
+    *(uint32_t *)(arg1 + 0x2f8) = *(uint32_t *)(arg1 + 0x2fc);
+    *(uint32_t *)(arg1 + 0x2fc) = 0x22;
+    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 0x2f0) + 0x88);
+    *(CodePointer **)(arg1 + 0x300) = cPtr2;
+    (*cPtr2)(iVal1,arg1);
     return;
   case 9:
-    unsignedValue4 = Human_GetClimbObject(parameter1);
-    characterValue3 = Wire_IsSloped(unsignedValue4);
-    if (characterValue3 == '\0') {
-      *(uint8_t *)(parameter1 + 0xd93) = 1;
+    uVal4 = Human_GetClimbObject(arg1);
+    cVal3 = Wire_IsSloped(uVal4);
+    if (cVal3 == '\0') {
+      *(uint8_t *)(arg1 + 0xd93) = 1;
       return;
     }
-    *(uint8_t *)(parameter1 + 0xda0) = 1;
+    *(uint8_t *)(arg1 + 0xda0) = 1;
     return;
   case 10:
-    *(uint8_t *)(parameter1 + 0xd78) = 1;
+    *(uint8_t *)(arg1 + 0xd78) = 1;
     return;
   case 0xb:
-    *(uint8_t *)(parameter1 + 0xd90) = 1;
+    *(uint8_t *)(arg1 + 0xd90) = 1;
     break;
   case 0xc:
-    *(uint32_t *)(parameter1 + 0x2f8) = *(uint32_t *)(parameter1 + 0x2fc);
-    *(uint32_t *)(parameter1 + 0x2fc) = 0x23;
-    codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 0x2f0) + 0x8c);
-    *(CodePointer **)(parameter1 + 0x300) = codePointer2;
-    (*codePointer2)(integerValue1,parameter1);
+    *(uint32_t *)(arg1 + 0x2f8) = *(uint32_t *)(arg1 + 0x2fc);
+    *(uint32_t *)(arg1 + 0x2fc) = 0x23;
+    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 0x2f0) + 0x8c);
+    *(CodePointer **)(arg1 + 0x300) = cPtr2;
+    (*cPtr2)(iVal1,arg1);
     return;
   case 0xd:
-    *(uint32_t *)(parameter1 + 0x2f8) = *(uint32_t *)(parameter1 + 0x2fc);
-    *(uint32_t *)(parameter1 + 0x2fc) = 0x24;
-    codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 0x2f0) + 0x90);
-    *(CodePointer **)(parameter1 + 0x300) = codePointer2;
-    (*codePointer2)(integerValue1,parameter1);
+    *(uint32_t *)(arg1 + 0x2f8) = *(uint32_t *)(arg1 + 0x2fc);
+    *(uint32_t *)(arg1 + 0x2fc) = 0x24;
+    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 0x2f0) + 0x90);
+    *(CodePointer **)(arg1 + 0x300) = cPtr2;
+    (*cPtr2)(iVal1,arg1);
     return;
   }
   return;

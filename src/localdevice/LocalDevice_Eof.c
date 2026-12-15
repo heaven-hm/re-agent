@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Eof
  * Module    : localdevice
- * Signature : bool LocalDevice_Eof(uint32_t parameter1,uint32_t parameter2)
+ * Signature : bool LocalDevice_Eof(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "localdevice.h"
 
-bool LocalDevice_Eof(uint32_t parameter1,uint32_t parameter2)
+bool LocalDevice_Eof(uint32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  integerValue1 = LocalDevice_Tell(parameter1,parameter2);
-  integerValue2 = LocalDevice_Size(parameter1,parameter2);
-  return integerValue2 <= integerValue1;
+  iVal1 = LocalDevice_Tell(arg1,arg2);
+  iVal2 = LocalDevice_Size(arg1,arg2);
+  return iVal2 <= iVal1;
 }

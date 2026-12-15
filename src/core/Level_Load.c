@@ -3,7 +3,7 @@
  *
  * Name      : Level_Load
  * Module    : core
- * Signature : void Level_Load(uint32_t parameter1,int32_t parameter2)
+ * Signature : void Level_Load(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "core.h"
 
-void Level_Load(uint32_t parameter1,int32_t parameter2)
+void Level_Load(uint32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t inputRegister;
-  int32_t *pointerValue3;
-  uint32_t stackUnsignedValue_4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t inECX;
+  int32_t *ptrVal3;
+  uint32_t stackU_4;
 
-  pointerValue3 = &globalData_00a71890;
-  stackUnsignedValue_4 = inputRegister;
+  ptrVal3 = &globalData_00a71890;
+  stackU_4 = inECX;
   do {
-    if (*pointerValue3 != 0) {
-      TaskRef_Remove(*pointerValue3);
-      *pointerValue3 = 0;
+    if (*ptrVal3 != 0) {
+      TaskRef_Remove(*ptrVal3);
+      *ptrVal3 = 0;
     }
-    pointerValue3 = pointerValue3 + 1;
-  } while ((int32_t)pointerValue3 < 0xa75890);
+    ptrVal3 = ptrVal3 + 1;
+  } while ((int32_t)ptrVal3 < 0xa75890);
   Script_SetSymbolContext(string_Task_New_00539abc,globalData_00a758a4);
-  integerValue1 = Script_Load(parameter1);
-  if (integerValue1 != 0) {
-    ScriptInit(parameter1,1,0,0);
-    Script_Run(integerValue1);
-    Script_Free(integerValue1);
-    stackUnsignedValue_4 = ((uint32_t)(((uint64_t)(1) << 24) | ((uint64_t)((uint32_t)stackUnsignedValue_4) & 0xFFFFFFULL)));
-    unsignedValue2 = Param_GetChangedEvent((int32_t)&stackUnsignedValue_4 + 3);
-    Task_Broadcast(globalData_00a758a4,unsignedValue2);
+  iVal1 = Script_Load(arg1);
+  if (iVal1 != 0) {
+    ScriptInit(arg1,1,0,0);
+    Script_Run(iVal1);
+    Script_Free(iVal1);
+    stackU_4 = ((uint32_t)(((uint64_t)(1) << 24) | ((uint64_t)((uint32_t)stackU_4) & 0xFFFFFFULL)));
+    uVal2 = Param_GetChangedEvent((int32_t)&stackU_4 + 3);
+    Task_Broadcast(globalData_00a758a4,uVal2);
     *(uint32_t *)(globalData_00a758a4 + 0x24) = 0;
     *(uint32_t *)(globalData_00a758a4 + 0x28) = 0;
-    *(int32_t *)(globalData_00a758a4 + 0x2c) = parameter2;
-    *(int32_t *)(globalData_00a758a4 + 0x30) = (int32_t)(1000 / (int64_t)parameter2);
+    *(int32_t *)(globalData_00a758a4 + 0x2c) = arg2;
+    *(int32_t *)(globalData_00a758a4 + 0x30) = (int32_t)(1000 / (int64_t)arg2);
     return;
   }
-  Error_Show(string_Level_Load_Couldn_t_load_scri_0054e068,parameter1);
+  Error_Show(string_Level_Load_Couldn_t_load_scri_0054e068,arg1);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

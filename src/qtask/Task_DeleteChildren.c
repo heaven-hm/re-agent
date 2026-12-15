@@ -3,7 +3,7 @@
  *
  * Name      : Task_DeleteChildren
  * Module    : qtask
- * Signature : void Task_DeleteChildren(int32_t parameter1)
+ * Signature : void Task_DeleteChildren(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "qtask.h"
 
-void Task_DeleteChildren(int32_t parameter1)
+void Task_DeleteChildren(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  int32_t *pointerValue2;
-  uint32_t *unsignedPointer3;
+  uint32_t *uPtr1;
+  int32_t *ptrVal2;
+  uint32_t *uPtr3;
 
-  unsignedPointer1 = *(uint32_t **)(parameter1 + 8);
-  if (*unsignedPointer1 != 0) {
-    while (unsignedPointer1 != (uint32_t *)0x0) {
-      pointerValue2 = (int32_t *)*unsignedPointer1;
-      if (pointerValue2 == (int32_t *)0x0) {
-        unsignedPointer3 = (uint32_t *)0x0;
+  uPtr1 = *(uint32_t **)(arg1 + 8);
+  if (*uPtr1 != 0) {
+    while (uPtr1 != (uint32_t *)0x0) {
+      ptrVal2 = (int32_t *)*uPtr1;
+      if (ptrVal2 == (int32_t *)0x0) {
+        uPtr3 = (uint32_t *)0x0;
       }
       else {
-        unsignedPointer3 = (uint32_t *)(-(uint32_t)(*pointerValue2 != 0) & (uint32_t)pointerValue2);
+        uPtr3 = (uint32_t *)(-(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2);
       }
-      QTask_FindType(unsignedPointer1);
-      unsignedPointer1 = unsignedPointer3;
+      QTask_FindType(uPtr1);
+      uPtr1 = uPtr3;
     }
   }
   return;

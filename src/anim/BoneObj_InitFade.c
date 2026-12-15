@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_InitFade
  * Module    : anim
- * Signature : void BoneObj_InitFade(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void BoneObj_InitFade(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-void BoneObj_InitFade(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void BoneObj_InitFade(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  *parameter1 = 0;
-  parameter1[1] = parameter2;
-  parameter1[2] = 0x3f800000;
-  parameter1[3] = parameter3;
+  *arg1 = 0;
+  arg1[1] = arg2;
+  arg1[2] = 0x3f800000;
+  arg1[3] = arg3;
   return;
 }

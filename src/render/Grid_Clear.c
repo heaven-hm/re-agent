@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Clear
  * Module    : render
- * Signature : void Grid_Clear(int32_t parameter1)
+ * Signature : void Grid_Clear(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "render.h"
 
-void Grid_Clear(int32_t parameter1)
+void Grid_Clear(int32_t arg1)
 {
-  int16_t shortValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t *unsignedPointer5;
+  int16_t sVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t *uPtr5;
 
-  shortValue1 = *(int16_t *)(parameter1 + 6);
-  unsignedPointer5 = *(uint32_t **)(parameter1 + 0xc);
-  for (unsignedValue2 = ((int32_t)shortValue1 & 0x7fffffffU) >> 1; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-    *unsignedPointer5 = 0;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  sVal1 = *(int16_t *)(arg1 + 6);
+  uPtr5 = *(uint32_t **)(arg1 + 0xc);
+  for (uVal2 = ((int32_t)sVal1 & 0x7fffffffU) >> 1; uVal2 != 0; uVal2 = uVal2 - 1) {
+    *uPtr5 = 0;
+    uPtr5 = uPtr5 + 1;
   }
-  for (integerValue3 = ((int32_t)shortValue1 & 1U) << 1; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *(uint8_t *)unsignedPointer5 = 0;
-    unsignedPointer5 = (uint32_t *)((int32_t)unsignedPointer5 + 1);
+  for (iVal3 = ((int32_t)sVal1 & 1U) << 1; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *(uint8_t *)uPtr5 = 0;
+    uPtr5 = (uint32_t *)((int32_t)uPtr5 + 1);
   }
-  unsignedValue4 = (int32_t)*(int16_t *)(parameter1 + 4) * (int32_t)*(int16_t *)(parameter1 + 6);
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x10);
-  for (unsignedValue2 = unsignedValue4 >> 2; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-    *unsignedPointer5 = 0;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  uVal4 = (int32_t)*(int16_t *)(arg1 + 4) * (int32_t)*(int16_t *)(arg1 + 6);
+  uPtr5 = (uint32_t *)(arg1 + 0x10);
+  for (uVal2 = uVal4 >> 2; uVal2 != 0; uVal2 = uVal2 - 1) {
+    *uPtr5 = 0;
+    uPtr5 = uPtr5 + 1;
   }
-  for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *(uint8_t *)unsignedPointer5 = 0;
-    unsignedPointer5 = (uint32_t *)((int32_t)unsignedPointer5 + 1);
+  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *(uint8_t *)uPtr5 = 0;
+    uPtr5 = (uint32_t *)((int32_t)uPtr5 + 1);
   }
   return;
 }

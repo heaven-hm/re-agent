@@ -3,7 +3,7 @@
  *
  * Name      : VirModel_InitLods
  * Module    : virmodel
- * Signature : void VirModel_InitLods(int32_t *parameter1)
+ * Signature : void VirModel_InitLods(int32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 0.5, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,83 +15,83 @@
  */
 #include "virmodel.h"
 
-void VirModel_InitLods(int32_t *parameter1)
+void VirModel_InitLods(int32_t *arg1)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  int32_t *pointerValue5;
-  uint16_t *unsignedPointer6;
-  char *codePointer7;
-  int32_t integerValue8;
-  int32_t *pointerValue9;
-  char *codePointer10;
+  char cVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  int32_t *ptrVal5;
+  uint16_t *uPtr6;
+  char *cPtr7;
+  int32_t iVal8;
+  int32_t *ptrVal9;
+  char *cPtr10;
   char acStackY_bc [128];
-  uint32_t localValue_24;
-  char localValue_20 [32];
+  uint32_t local_24;
+  char local_20 [32];
 
-  unsignedValue3 = 0xffffffff;
-  parameter1[9] = 0;
-  pointerValue5 = parameter1 + 5;
+  uVal3 = 0xffffffff;
+  arg1[9] = 0;
+  ptrVal5 = arg1 + 5;
   do {
-    pointerValue9 = pointerValue5;
-    if (unsignedValue3 == 0) break;
-    unsignedValue3 = unsignedValue3 - 1;
-    pointerValue9 = (int32_t *)((int32_t)pointerValue5 + 1);
-    integerValue8 = *pointerValue5;
-    pointerValue5 = pointerValue9;
-  } while ((char)integerValue8 != '\0');
-  unsignedValue3 = ~unsignedValue3;
-  codePointer7 = (char *)((int32_t)pointerValue9 - unsignedValue3);
-  codePointer10 = localValue_20;
-  for (unsignedValue4 = unsignedValue3 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *(uint32_t *)codePointer10 = *(uint32_t *)codePointer7;
-    codePointer7 = codePointer7 + 4;
-    codePointer10 = codePointer10 + 4;
+    ptrVal9 = ptrVal5;
+    if (uVal3 == 0) break;
+    uVal3 = uVal3 - 1;
+    ptrVal9 = (int32_t *)((int32_t)ptrVal5 + 1);
+    iVal8 = *ptrVal5;
+    ptrVal5 = ptrVal9;
+  } while ((char)iVal8 != '\0');
+  uVal3 = ~uVal3;
+  cPtr7 = (char *)((int32_t)ptrVal9 - uVal3);
+  cPtr10 = local_20;
+  for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *(uint32_t *)cPtr10 = *(uint32_t *)cPtr7;
+    cPtr7 = cPtr7 + 4;
+    cPtr10 = cPtr10 + 4;
   }
-  for (unsignedValue3 = unsignedValue3 & 3; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-    *codePointer10 = *codePointer7;
-    codePointer7 = codePointer7 + 1;
-    codePointer10 = codePointer10 + 1;
+  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
+    *cPtr10 = *cPtr7;
+    cPtr7 = cPtr7 + 1;
+    cPtr10 = cPtr10 + 1;
   }
-  Unresolved_004A5BB0(localValue_20,string_johan_0053c918);
-  localValue_24 = 0;
-  integerValue8 = 1;
-  unsignedPointer6 = (uint16_t *)((int32_t)parameter1 + 0x3e);
-  pointerValue5 = parameter1;
+  Unresolved_004A5BB0(local_20,string_johan_0053c918);
+  local_24 = 0;
+  iVal8 = 1;
+  uPtr6 = (uint16_t *)((int32_t)arg1 + 0x3e);
+  ptrVal5 = arg1;
   do {
-    *unsignedPointer6 = (int16_t)(100 / (int64_t)(integerValue8 * integerValue8));
-    integerValue2 = ModelLod_Find(localValue_20);
-    *pointerValue5 = integerValue2;
-    if (integerValue2 == 0) {
-      *(uint16_t *)(parameter1 + 0xf) = (uint16_t)localValue_24;
+    *uPtr6 = (int16_t)(100 / (int64_t)(iVal8 * iVal8));
+    iVal2 = ModelLod_Find(local_20);
+    *ptrVal5 = iVal2;
+    if (iVal2 == 0) {
+      *(uint16_t *)(arg1 + 0xf) = (uint16_t)local_24;
       return;
     }
-    unsignedValue3 = 0xffffffff;
-    unsignedPointer6 = unsignedPointer6 + 1;
-    codePointer7 = localValue_20;
+    uVal3 = 0xffffffff;
+    uPtr6 = uPtr6 + 1;
+    cPtr7 = local_20;
     do {
-      if (unsignedValue3 == 0) break;
-      unsignedValue3 = unsignedValue3 - 1;
-      characterValue1 = *codePointer7;
-      codePointer7 = codePointer7 + 1;
-    } while (characterValue1 != '\0');
-    pointerValue5 = pointerValue5 + 1;
-    unsignedValue4 = 0xffffffff;
-    codePointer7 = localValue_20;
+      if (uVal3 == 0) break;
+      uVal3 = uVal3 - 1;
+      cVal1 = *cPtr7;
+      cPtr7 = cPtr7 + 1;
+    } while (cVal1 != '\0');
+    ptrVal5 = ptrVal5 + 1;
+    uVal4 = 0xffffffff;
+    cPtr7 = local_20;
     do {
-      if (unsignedValue4 == 0) break;
-      unsignedValue4 = unsignedValue4 - 1;
-      characterValue1 = *codePointer7;
-      codePointer7 = codePointer7 + 1;
-    } while (characterValue1 != '\0');
-    integerValue2 = localValue_24 + 1;
-    integerValue8 = integerValue8 + 1;
-    localValue_24 = integerValue2;
-    localValue_20[~unsignedValue4 - 2] = localValue_20[~unsignedValue3 - 2] + '\x01';
-    if (5 < integerValue8) {
-      *(int16_t *)(parameter1 + 0xf) = (int16_t)integerValue2;
+      if (uVal4 == 0) break;
+      uVal4 = uVal4 - 1;
+      cVal1 = *cPtr7;
+      cPtr7 = cPtr7 + 1;
+    } while (cVal1 != '\0');
+    iVal2 = local_24 + 1;
+    iVal8 = iVal8 + 1;
+    local_24 = iVal2;
+    local_20[~uVal4 - 2] = local_20[~uVal3 - 2] + '\x01';
+    if (5 < iVal8) {
+      *(int16_t *)(arg1 + 0xf) = (int16_t)iVal2;
       return;
     }
   } while( true );

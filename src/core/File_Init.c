@@ -17,15 +17,15 @@
 
 void File_Init(void)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
+  int32_t iVal1;
+  uint32_t *uPtr2;
 
   Alias_Clear();
   globalData_0094396c = 1;
-  unsignedPointer2 = &globalData_009436b0;
-  for (integerValue1 = 0xaf; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = 0;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  uPtr2 = &globalData_009436b0;
+  for (iVal1 = 0xaf; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = 0;
+    uPtr2 = uPtr2 + 1;
   }
   igi_subpiece8((const void *)&(globalData_00943a18), 0) = 0;
   LocalDevice_Register();

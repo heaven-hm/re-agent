@@ -17,9 +17,9 @@
 
 long double Unresolved_004A9B81(void)
 {
-  char inputRegister;
+  char inCL;
 
-  if (inputRegister == '\0') {
+  if (inCL == '\0') {
     return _globalData_00544540;
   }
   return (long double)0;

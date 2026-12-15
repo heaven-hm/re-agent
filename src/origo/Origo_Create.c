@@ -3,7 +3,7 @@
  *
  * Name      : Origo_Create
  * Module    : origo
- * Signature : void Origo_Create(int32_t parameter1)
+ * Signature : void Origo_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "origo.h"
 
-void Origo_Create(int32_t parameter1)
+void Origo_Create(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  *(uint32_t *)(parameter1 + 0xf0) = globalData_00a44344;
-  *(uint32_t *)(parameter1 + 0xf8) = 0;
-  *(uint32_t *)(parameter1 + 0x100) = 0;
-  *(uint32_t *)(parameter1 + 0x108) = 0;
-  *(uint32_t *)(parameter1 + 0xfc) = 0;
-  *(uint32_t *)(parameter1 + 0x104) = 0;
-  *(uint32_t *)(parameter1 + 0x10c) = 0;
-  *(uint32_t *)(parameter1 + 0x128) = 0;
-  unsignedValue1 = VirModel_Find(string_johan_0053c918);
-  RigidDynCubeObj_Init(*(uint32_t *)(parameter1 + 0xf0),parameter1,unsignedValue1);
-  DynCube_Add(*(uint32_t *)(parameter1 + 0xf0),parameter1,(uint32_t *)(parameter1 + 0xf8),0x45800000,1);
+  *(uint32_t *)(arg1 + 0xf0) = globalData_00a44344;
+  *(uint32_t *)(arg1 + 0xf8) = 0;
+  *(uint32_t *)(arg1 + 0x100) = 0;
+  *(uint32_t *)(arg1 + 0x108) = 0;
+  *(uint32_t *)(arg1 + 0xfc) = 0;
+  *(uint32_t *)(arg1 + 0x104) = 0;
+  *(uint32_t *)(arg1 + 0x10c) = 0;
+  *(uint32_t *)(arg1 + 0x128) = 0;
+  uVal1 = VirModel_Find(string_johan_0053c918);
+  RigidDynCubeObj_Init(*(uint32_t *)(arg1 + 0xf0),arg1,uVal1);
+  DynCube_Add(*(uint32_t *)(arg1 + 0xf0),arg1,(uint32_t *)(arg1 + 0xf8),0x45800000,1);
   return;
 }

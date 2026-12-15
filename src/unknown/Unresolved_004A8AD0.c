@@ -17,30 +17,31 @@
 
 void Unresolved_004A8AD0(void)
 {
-  long double floatValue1;
-  uint8_t byteValue2;
-  uint16_t unsignedValue3;
-  int32_t unaffectedRegister;
-  long double inputRegister;
+  long double fVal1;
+  uint8_t bVal2;
+  int32_t inEDX;
+  uint16_t uVal3;
+  int32_t unaffEBP;
+  long double inST0;
 
-  if (*(char *)(inputRegister + 0xe) == '\x05') {
-    unsignedValue3 = (uint16_t)
-            ((uint32_t)(((uint64_t)((uint3)((uint8_t)((uint16_t)*(uint16_t *)(unaffectedRegister + -0xa4) >> 8) & 0xfe | 2)) << 8) | ((uint64_t)(0x3f) & 0xFFULL)));
+  if (*(char *)(inEDX + 0xe) == '\x05') {
+    uVal3 = (uint16_t)
+            ((uint32_t)(((uint64_t)((uint3)((uint8_t)((uint16_t)*(uint16_t *)(unaffEBP + -0xa4) >> 8) & 0xfe | 2)) << 8) | ((uint64_t)(0x3f) & 0xFFULL)));
   }
   else {
-    unsignedValue3 = 0x133f;
+    uVal3 = 0x133f;
   }
-  *(uint16_t *)(unaffectedRegister + -0xa2) = unsignedValue3;
-  floatValue1 = (long double)0;
-  *(int32_t *)(unaffectedRegister + -0x94) = inputRegister;
-  *(uint16_t *)(unaffectedRegister + -0xa0) =
-       (uint16_t)NAN(inputRegister) << 8 | (uint16_t)(inputRegister < floatValue1) << 9 | (uint16_t)(inputRegister != floatValue1) << 10 |
-       (uint16_t)(inputRegister == floatValue1) << 0xe;
-  *(uint8_t *)(unaffectedRegister + -0x90) = 0;
-  byteValue2 = (char)(*(char *)(unaffectedRegister + -0x9f) << 1) >> 1;
+  *(uint16_t *)(unaffEBP + -0xa2) = uVal3;
+  fVal1 = (long double)0;
+  *(int32_t *)(unaffEBP + -0x94) = inEDX;
+  *(uint16_t *)(unaffEBP + -0xa0) =
+       (uint16_t)NAN(inST0) << 8 | (uint16_t)(inST0 < fVal1) << 9 | (uint16_t)(inST0 != fVal1) << 10 |
+       (uint16_t)(inST0 == fVal1) << 0xe;
+  *(uint8_t *)(unaffEBP + -0x90) = 0;
+  bVal2 = (char)(*(char *)(unaffEBP + -0x9f) << 1) >> 1;
                     // WARNING: Could not recover jumptable at 0x004a8b35. Too many branches
                     // WARNING: Treating indirect jump as call
-  (**(CodePointer **)(inputRegister + (char)(&globalData_005443cd)[(uint8_t)((byteValue2 & 7) << 1 | (char)byteValue2 < '\0')] + 0x10)
+  (**(CodePointer **)(inEDX + (char)(&globalData_005443cd)[(uint8_t)((bVal2 & 7) << 1 | (char)bVal2 < '\0')] + 0x10)
   )();
   return;
 }

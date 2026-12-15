@@ -3,7 +3,7 @@
  *
  * Name      : TaskEvent_Alloc2
  * Module    : qtask
- * Signature : void TaskEvent_Alloc2(uint16_t parameter1)
+ * Signature : void TaskEvent_Alloc2(uint16_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "qtask.h"
 
-void TaskEvent_Alloc2(uint16_t parameter1)
+void TaskEvent_Alloc2(uint16_t arg1)
 {
-  int32_t integerValue1;
-  char *codePointer2;
+  int32_t iVal1;
+  char *cPtr2;
 
-  integerValue1 = 0x20;
-  codePointer2 = &globalData_0054f9f2;
+  iVal1 = 0x20;
+  cPtr2 = &globalData_0054f9f2;
   do {
-    if (*codePointer2 == '\0') {
-      integerValue1 = integerValue1 * 6;
-      (&globalData_0054f932)[integerValue1] = 1;
-      *(uint16_t *)(&globalData_0054f930 + integerValue1) = parameter1;
-      (&globalData_0054f933)[integerValue1] = 0;
+    if (*cPtr2 == '\0') {
+      iVal1 = iVal1 * 6;
+      (&globalData_0054f932)[iVal1] = 1;
+      *(uint16_t *)(&globalData_0054f930 + iVal1) = arg1;
+      (&globalData_0054f933)[iVal1] = 0;
       return;
     }
-    codePointer2 = codePointer2 + 6;
-    integerValue1 = integerValue1 + 1;
-  } while ((int32_t)codePointer2 < 0x54ff26);
+    cPtr2 = cPtr2 + 6;
+    iVal1 = iVal1 + 1;
+  } while ((int32_t)cPtr2 < 0x54ff26);
   Error_Show(string_Unable_to_allocate_event_005361a8);
   do {
                     // WARNING: Do nothing block with infinite loop

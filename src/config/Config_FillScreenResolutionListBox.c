@@ -3,7 +3,7 @@
  *
  * Name      : Config_FillScreenResolutionListBox
  * Module    : config
- * Signature : void Config_FillScreenResolutionListBox(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void Config_FillScreenResolutionListBox(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "config.h"
 
-void Config_FillScreenResolutionListBox(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void Config_FillScreenResolutionListBox(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint8_t **unsignedPointerPointer4;
-  uint8_t *stackArrayOfPointers_118 [6];
-  uint8_t stackArray_100 [256];
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint8_t **uPtrPtr4;
+  uint8_t *stackPtrArr_118 [6];
+  uint8_t stackArr_100 [256];
 
-  integerValue1 = Script_GetArgInt(parameter3,0);
-  integerValue2 = 0;
-  unsignedPointer3 = (uint32_t *)(&globalData_00567d98 + integerValue1 * 0x404);
-  if (0 < (int32_t)(&globalData_00568098)[integerValue1 * 0x101]) {
+  iVal1 = Script_GetArgInt(arg3,0);
+  iVal2 = 0;
+  uPtr3 = (uint32_t *)(&globalData_00567d98 + iVal1 * 0x404);
+  if (0 < (int32_t)(&globalData_00568098)[iVal1 * 0x101]) {
     do {
-      Game_DataSymbolLoad(stackArray_100,string_dx_dx_d_005382cc,*unsignedPointer3,unsignedPointer3[1],unsignedPointer3[2]);
-      ListBox_AddItem(stackArray_100,(unsignedPointer3[2] << 0xd | *unsignedPointer3) << 0xd | unsignedPointer3[1]);
-      unsignedPointer3 = unsignedPointer3 + 3;
-      integerValue2 = integerValue2 + 1;
-    } while (integerValue2 < (int32_t)(&globalData_00568098)[integerValue1 * 0x101]);
+      Game_DataSymbolLoad(stackArr_100,string_dx_dx_d_005382cc,*uPtr3,uPtr3[1],uPtr3[2]);
+      ListBox_AddItem(stackArr_100,(uPtr3[2] << 0xd | *uPtr3) << 0xd | uPtr3[1]);
+      uPtr3 = uPtr3 + 3;
+      iVal2 = iVal2 + 1;
+    } while (iVal2 < (int32_t)(&globalData_00568098)[iVal1 * 0x101]);
   }
-  stackArrayOfPointers_118[0] = (uint8_t *)0x0;
-  stackArrayOfPointers_118[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_118[3] = (uint8_t *)0x0;
-  stackArrayOfPointers_118[4] = &globalData_00567c74;
-  unsignedPointerPointer4 = stackArrayOfPointers_118;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter1 = *unsignedPointerPointer4;
-    unsignedPointerPointer4 = unsignedPointerPointer4 + 1;
-    parameter1 = parameter1 + 1;
+  stackPtrArr_118[0] = (uint8_t *)0x0;
+  stackPtrArr_118[2] = (uint8_t *)0x0;
+  stackPtrArr_118[3] = (uint8_t *)0x0;
+  stackPtrArr_118[4] = &globalData_00567c74;
+  uPtrPtr4 = stackPtrArr_118;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg1 = *uPtrPtr4;
+    uPtrPtr4 = uPtrPtr4 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

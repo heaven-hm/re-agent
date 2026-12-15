@@ -3,7 +3,7 @@
  *
  * Name      : AmmoPickup_Setup
  * Module    : weapon
- * Signature : void AmmoPickup_Setup(int32_t parameter1)
+ * Signature : void AmmoPickup_Setup(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "weapon.h"
 
-void AmmoPickup_Setup(int32_t parameter1)
+void AmmoPickup_Setup(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
+  uint32_t uVal1;
+  int32_t iVal2;
 
-  unsignedValue1 = Game_GetTaskList2(parameter1);
-  QTaskList_Remove(unsignedValue1);
-  Sector_RemoveObject(parameter1);
-  unsignedValue1 = Game_GetWorld(parameter1);
-  DynCube_Remove(unsignedValue1);
-  integerValue2 = Task_GetId(parameter1);
-  if (-1 < integerValue2) {
-    integerValue2 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])(parameter1);
+  uVal1 = Game_GetTaskList2(arg1);
+  QTaskList_Remove(uVal1);
+  Sector_RemoveObject(arg1);
+  uVal1 = Game_GetWorld(arg1);
+  DynCube_Remove(uVal1);
+  iVal2 = Task_GetId(arg1);
+  if (-1 < iVal2) {
+    iVal2 = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
     }
   }
   return;

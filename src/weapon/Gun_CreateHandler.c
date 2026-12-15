@@ -3,7 +3,7 @@
  *
  * Name      : Gun_CreateHandler
  * Module    : weapon
- * Signature : void Gun_CreateHandler(int32_t parameter1)
+ * Signature : void Gun_CreateHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "weapon.h"
 
-void Gun_CreateHandler(int32_t parameter1)
+void Gun_CreateHandler(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Camera_GetListeners(parameter1);
-  QTaskList_Add(unsignedValue1);
-  unsignedValue1 = Game_GetWorld(parameter1,0);
-  RigidDynCubeObj_Init(unsignedValue1);
-  *(uint8_t *)(parameter1 + 0xf1) = 1;
-  *(uint32_t *)(parameter1 + 0x100) = 0;
-  *(uint16_t *)(parameter1 + 0x124) = 0;
-  *(uint8_t *)(parameter1 + 0x104) = 0;
-  Gun_Reset(parameter1);
-  *(uint8_t *)(parameter1 + 0xfc) = 0;
-  *(uint32_t *)(parameter1 + 0x144) = 0xfffffffe;
-  *(uint32_t *)(parameter1 + 0x138) = 0xffffffff;
-  *(uint32_t *)(parameter1 + 0x194) = 0;
-  *(uint32_t *)(parameter1 + 400) = 0;
-  *(uint32_t *)(parameter1 + 0x128) = 0;
-  *(uint32_t *)(parameter1 + 300) = 0;
-  unsignedValue1 = Level_GetDynamic(parameter1,*(uint32_t *)(parameter1 + 0x14));
-  unsignedValue1 = GunShot_New(unsignedValue1);
-  unsignedValue1 = TaskRef_Add(unsignedValue1);
-  *(uint32_t *)(parameter1 + 0x130) = unsignedValue1;
-  unsignedValue1 = MagicObjContainer_New(0,parameter1);
-  *(uint32_t *)(parameter1 + 0xe8) = unsignedValue1;
+  uVal1 = Camera_GetListeners(arg1);
+  QTaskList_Add(uVal1);
+  uVal1 = Game_GetWorld(arg1,0);
+  RigidDynCubeObj_Init(uVal1);
+  *(uint8_t *)(arg1 + 0xf1) = 1;
+  *(uint32_t *)(arg1 + 0x100) = 0;
+  *(uint16_t *)(arg1 + 0x124) = 0;
+  *(uint8_t *)(arg1 + 0x104) = 0;
+  Gun_Reset(arg1);
+  *(uint8_t *)(arg1 + 0xfc) = 0;
+  *(uint32_t *)(arg1 + 0x144) = 0xfffffffe;
+  *(uint32_t *)(arg1 + 0x138) = 0xffffffff;
+  *(uint32_t *)(arg1 + 0x194) = 0;
+  *(uint32_t *)(arg1 + 400) = 0;
+  *(uint32_t *)(arg1 + 0x128) = 0;
+  *(uint32_t *)(arg1 + 300) = 0;
+  uVal1 = Level_GetDynamic(arg1,*(uint32_t *)(arg1 + 0x14));
+  uVal1 = GunShot_New(uVal1);
+  uVal1 = TaskRef_Add(uVal1);
+  *(uint32_t *)(arg1 + 0x130) = uVal1;
+  uVal1 = MagicObjContainer_New(0,arg1);
+  *(uint32_t *)(arg1 + 0xe8) = uVal1;
   return;
 }

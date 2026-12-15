@@ -3,7 +3,7 @@
  *
  * Name      : Heli_Control
  * Module    : vehicle
- * Signature : void Heli_Control(float parameter1,int32_t *parameter2)
+ * Signature : void Heli_Control(float arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.909, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,118 +15,118 @@
  */
 #include "vehicle.h"
 
-void Heli_Control(float parameter1,int32_t *parameter2)
+void Heli_Control(float arg1,int32_t *arg2)
 {
-  float *floatPointer1;
-  float floatValue2;
-  int32_t *pointerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  float *floatPointer7;
-  uint32_t *unsignedPointer8;
-  float *floatPointer9;
-  long double floatValue10;
-  float stackFloatValue_c;
-  float *stackFloatPointer_8;
-  float stackFloatValue_4;
+  float *fPtr1;
+  float fVal2;
+  int32_t *ptrVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  float *fPtr7;
+  uint32_t *uPtr8;
+  float *fPtr9;
+  long double fVal10;
+  float stackF_c;
+  float *stackFPtr_8;
+  float stackF_4;
 
-  if (*(int32_t *)(parameter2[1] + 0xc) != -0x40800000) {
-    *(uint32_t *)((int32_t)parameter1 + 0x730) = *(uint32_t *)(parameter2[1] + 0xc);
+  if (*(int32_t *)(arg2[1] + 0xc) != -0x40800000) {
+    *(uint32_t *)((int32_t)arg1 + 0x730) = *(uint32_t *)(arg2[1] + 0xc);
   }
-  *(uint32_t *)((int32_t)parameter1 + 0x734) = *(uint32_t *)parameter2[1];
-  *(uint32_t *)((int32_t)parameter1 + 0x738) = *(uint32_t *)(parameter2[1] + 4);
-  *(uint32_t *)((int32_t)parameter1 + 0x73c) = *(uint32_t *)(parameter2[1] + 8);
-  if (*parameter2 == 0) {
-    if (*(float *)((int32_t)parameter1 + 0x9c) <= *(float *)((int32_t)parameter1 + 0xa0)) {
-      floatValue2 = *(float *)((int32_t)parameter1 + 0xa0);
+  *(uint32_t *)((int32_t)arg1 + 0x734) = *(uint32_t *)arg2[1];
+  *(uint32_t *)((int32_t)arg1 + 0x738) = *(uint32_t *)(arg2[1] + 4);
+  *(uint32_t *)((int32_t)arg1 + 0x73c) = *(uint32_t *)(arg2[1] + 8);
+  if (*arg2 == 0) {
+    if (*(float *)((int32_t)arg1 + 0x9c) <= *(float *)((int32_t)arg1 + 0xa0)) {
+      fVal2 = *(float *)((int32_t)arg1 + 0xa0);
     }
     else {
-      floatValue2 = *(float *)((int32_t)parameter1 + 0x9c);
+      fVal2 = *(float *)((int32_t)arg1 + 0x9c);
     }
-    if (*(float *)((int32_t)parameter1 + 0x98) <= floatValue2) {
-      if (*(float *)((int32_t)parameter1 + 0x9c) <= *(float *)((int32_t)parameter1 + 0xa0)) {
-        floatValue2 = *(float *)((int32_t)parameter1 + 0xa0);
+    if (*(float *)((int32_t)arg1 + 0x98) <= fVal2) {
+      if (*(float *)((int32_t)arg1 + 0x9c) <= *(float *)((int32_t)arg1 + 0xa0)) {
+        fVal2 = *(float *)((int32_t)arg1 + 0xa0);
       }
       else {
-        floatValue2 = *(float *)((int32_t)parameter1 + 0x9c);
+        fVal2 = *(float *)((int32_t)arg1 + 0x9c);
       }
     }
     else {
-      floatValue2 = *(float *)((int32_t)parameter1 + 0x98);
+      fVal2 = *(float *)((int32_t)arg1 + 0x98);
     }
-    floatValue10 = (long double)VirModel_GetRadius(*(uint32_t *)((int32_t)parameter1 + 0x6c));
-    unsignedValue4 = Game_GetWorld(parameter1,(int32_t)parameter1 + 0x168,(float)(floatValue10 * (long double)floatValue2));
-    DynCube_Move(unsignedValue4);
-    *(uint32_t *)(parameter2[1] + 0xc) = 0xbf800000;
-    *(uint32_t *)(parameter2[1] + 0x10) = 0xc0000000;
-    *(uint32_t *)parameter2[1] = 0;
-    *(uint32_t *)(parameter2[1] + 4) = 0;
-    *(uint32_t *)(parameter2[1] + 8) = 0;
-    floatPointer1 = (float *)((int32_t)parameter1 + 0x70);
-    floatPointer7 = (float *)((int32_t)parameter1 + 0x18c);
-    floatPointer9 = floatPointer1;
-    for (integerValue6 = 10; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-      *floatPointer9 = *floatPointer7;
-      floatPointer7 = floatPointer7 + 1;
-      floatPointer9 = floatPointer9 + 1;
+    fVal10 = (long double)VirModel_GetRadius(*(uint32_t *)((int32_t)arg1 + 0x6c));
+    uVal4 = Game_GetWorld(arg1,(int32_t)arg1 + 0x168,(float)(fVal10 * (long double)fVal2));
+    DynCube_Move(uVal4);
+    *(uint32_t *)(arg2[1] + 0xc) = 0xbf800000;
+    *(uint32_t *)(arg2[1] + 0x10) = 0xc0000000;
+    *(uint32_t *)arg2[1] = 0;
+    *(uint32_t *)(arg2[1] + 4) = 0;
+    *(uint32_t *)(arg2[1] + 8) = 0;
+    fPtr1 = (float *)((int32_t)arg1 + 0x70);
+    fPtr7 = (float *)((int32_t)arg1 + 0x18c);
+    fPtr9 = fPtr1;
+    for (iVal6 = 10; iVal6 != 0; iVal6 = iVal6 + -1) {
+      *fPtr9 = *fPtr7;
+      fPtr7 = fPtr7 + 1;
+      fPtr9 = fPtr9 + 1;
     }
-    PhysicsObj_SetPhysType(parameter1,*(uint32_t *)((int32_t)parameter1 + 0x1b4));
-    Vehicle_ResetControls(parameter1);
-    *(uint32_t *)((int32_t)parameter1 + 0x720) = *(uint32_t *)((int32_t)parameter1 + 0x740);
-    *(uint32_t *)((int32_t)parameter1 + 0x730) = *(uint32_t *)((int32_t)parameter1 + 0x740);
-    *(uint32_t *)((int32_t)parameter1 + 0x724) = 0;
-    *(uint32_t *)((int32_t)parameter1 + 0x728) = 0;
-    *(uint32_t *)((int32_t)parameter1 + 0x72c) = 0;
-    *(uint32_t *)((int32_t)parameter1 + 0x734) = 0;
-    *(uint32_t *)((int32_t)parameter1 + 0x738) = 0;
-    *(uint32_t *)((int32_t)parameter1 + 0x73c) = 0;
-    Vehicle_DeleteParts(parameter1);
-    Vehicle_NewParts(parameter1);
-    stackFloatValue_c = *(float *)((int32_t)parameter1 + 0x180) * *floatPointer1 +
-               *(float *)((int32_t)parameter1 + 0x74) * *(float *)((int32_t)parameter1 + 0x184) +
-               *(float *)((int32_t)parameter1 + 0x78) * *(float *)((int32_t)parameter1 + 0x188);
-    stackFloatPointer_8 = (float *)(*(float *)((int32_t)parameter1 + 0x7c) * *(float *)((int32_t)parameter1 + 0x180) +
-                         *(float *)((int32_t)parameter1 + 0x80) * *(float *)((int32_t)parameter1 + 0x184) +
-                         *(float *)((int32_t)parameter1 + 0x84) * *(float *)((int32_t)parameter1 + 0x188));
-    stackFloatValue_4 = *(float *)((int32_t)parameter1 + 0x88) * *(float *)((int32_t)parameter1 + 0x180) +
-               *(float *)((int32_t)parameter1 + 0x8c) * *(float *)((int32_t)parameter1 + 0x184) +
-               *(float *)((int32_t)parameter1 + 0x90) * *(float *)((int32_t)parameter1 + 0x188);
-    *(float *)((int32_t)parameter1 + 0x108) = stackFloatValue_c;
-    *(float **)((int32_t)parameter1 + 0x10c) = stackFloatPointer_8;
-    *(float *)((int32_t)parameter1 + 0x110) = stackFloatValue_4;
-    Body_Update((int32_t)parameter1 + 0xf0);
-    if (*(int32_t *)((int32_t)parameter1 + 0xe8) != 0) {
-      stackFloatValue_c = (float)((int32_t)parameter1 + 0x20);
-      stackFloatValue_4 = parameter1;
-      unsignedPointer8 = *(uint32_t **)(*(int32_t *)((int32_t)parameter1 + 0xe8) + 8);
-      stackFloatPointer_8 = floatPointer1;
-      if ((*unsignedPointer8 != 0) && (unsignedPointer8 != (uint32_t *)0x0)) {
+    PhysicsObj_SetPhysType(arg1,*(uint32_t *)((int32_t)arg1 + 0x1b4));
+    Vehicle_ResetControls(arg1);
+    *(uint32_t *)((int32_t)arg1 + 0x720) = *(uint32_t *)((int32_t)arg1 + 0x740);
+    *(uint32_t *)((int32_t)arg1 + 0x730) = *(uint32_t *)((int32_t)arg1 + 0x740);
+    *(uint32_t *)((int32_t)arg1 + 0x724) = 0;
+    *(uint32_t *)((int32_t)arg1 + 0x728) = 0;
+    *(uint32_t *)((int32_t)arg1 + 0x72c) = 0;
+    *(uint32_t *)((int32_t)arg1 + 0x734) = 0;
+    *(uint32_t *)((int32_t)arg1 + 0x738) = 0;
+    *(uint32_t *)((int32_t)arg1 + 0x73c) = 0;
+    Vehicle_DeleteParts(arg1);
+    Vehicle_NewParts(arg1);
+    stackF_c = *(float *)((int32_t)arg1 + 0x180) * *fPtr1 +
+               *(float *)((int32_t)arg1 + 0x74) * *(float *)((int32_t)arg1 + 0x184) +
+               *(float *)((int32_t)arg1 + 0x78) * *(float *)((int32_t)arg1 + 0x188);
+    stackFPtr_8 = (float *)(*(float *)((int32_t)arg1 + 0x7c) * *(float *)((int32_t)arg1 + 0x180) +
+                         *(float *)((int32_t)arg1 + 0x80) * *(float *)((int32_t)arg1 + 0x184) +
+                         *(float *)((int32_t)arg1 + 0x84) * *(float *)((int32_t)arg1 + 0x188));
+    stackF_4 = *(float *)((int32_t)arg1 + 0x88) * *(float *)((int32_t)arg1 + 0x180) +
+               *(float *)((int32_t)arg1 + 0x8c) * *(float *)((int32_t)arg1 + 0x184) +
+               *(float *)((int32_t)arg1 + 0x90) * *(float *)((int32_t)arg1 + 0x188);
+    *(float *)((int32_t)arg1 + 0x108) = stackF_c;
+    *(float **)((int32_t)arg1 + 0x10c) = stackFPtr_8;
+    *(float *)((int32_t)arg1 + 0x110) = stackF_4;
+    Body_Update((int32_t)arg1 + 0xf0);
+    if (*(int32_t *)((int32_t)arg1 + 0xe8) != 0) {
+      stackF_c = (float)((int32_t)arg1 + 0x20);
+      stackF_4 = arg1;
+      uPtr8 = *(uint32_t **)(*(int32_t *)((int32_t)arg1 + 0xe8) + 8);
+      stackFPtr_8 = fPtr1;
+      if ((*uPtr8 != 0) && (uPtr8 != (uint32_t *)0x0)) {
         do {
-          pointerValue3 = (int32_t *)*unsignedPointer8;
-          if (pointerValue3 == (int32_t *)0x0) {
-            unsignedValue5 = 0;
+          ptrVal3 = (int32_t *)*uPtr8;
+          if (ptrVal3 == (int32_t *)0x0) {
+            uVal5 = 0;
           }
           else {
-            unsignedValue5 = -(uint32_t)(*pointerValue3 != 0) & (uint32_t)pointerValue3;
+            uVal5 = -(uint32_t)(*ptrVal3 != 0) & (uint32_t)ptrVal3;
           }
-          (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue5;
+          (&globalData_00afa6e0)[globalData_00afa7e0] = uVal5;
           globalData_00afa7e0 = globalData_00afa7e0 + 1;
-          unsignedValue5 = MagicObj_GetMoveEvent();
-          if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer8[7]] !=
+          uVal5 = MagicObj_GetMoveEvent();
+          if ((CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr8[7]] !=
               (CodePointer *)0x0) {
-            (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer8[7]])
-                      (unsignedPointer8,&stackFloatValue_c);
+            (*(CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr8[7]])
+                      (uPtr8,&stackF_c);
           }
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
-          unsignedPointer8 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-        } while (unsignedPointer8 != (uint32_t *)0x0);
+          uPtr8 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+        } while (uPtr8 != (uint32_t *)0x0);
       }
     }
   }
-  if (0 < *parameter2) {
-    Vehicle_RunParts(parameter1);
-    Heli_Move(parameter1);
+  if (0 < *arg2) {
+    Vehicle_RunParts(arg1);
+    Heli_Move(arg1);
   }
   return;
 }

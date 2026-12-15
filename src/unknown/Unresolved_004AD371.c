@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AD371
  * Module    : unknown
- * Signature : void Unresolved_004AD371(int32_t parameter1,int32_t *parameter2,uint16_t *parameter3)
+ * Signature : void Unresolved_004AD371(int32_t arg1,int32_t *arg2,uint16_t *arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,54 +15,54 @@
  */
 #include "unknown.h"
 
-void Unresolved_004AD371(int32_t parameter1,int32_t *parameter2,uint16_t *parameter3)
+void Unresolved_004AD371(int32_t arg1,int32_t *arg2,uint16_t *arg3)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint8_t localValue_5c [40];
-  uint64_t localValue_34;
-  uint32_t localValue_24;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint8_t local_5c [40];
+  uint64_t local_34;
+  uint32_t local_24;
 
-  parameter3 = (uint16_t *)(uint32_t)*parameter3;
-  integerValue1 = *parameter2;
-  if (integerValue1 == 1) {
+  arg3 = (uint16_t *)(uint32_t)*arg3;
+  iVal1 = *arg2;
+  if (iVal1 == 1) {
 label_004ad3b6:
-    unsignedValue2 = 8;
+    uVal2 = 8;
   }
-  else if (integerValue1 == 2) {
-    unsignedValue2 = 4;
+  else if (iVal1 == 2) {
+    uVal2 = 4;
   }
-  else if (integerValue1 == 3) {
-    unsignedValue2 = 0x11;
+  else if (iVal1 == 3) {
+    uVal2 = 0x11;
   }
-  else if (integerValue1 == 4) {
-    unsignedValue2 = 0x12;
+  else if (iVal1 == 4) {
+    uVal2 = 0x12;
   }
   else {
-    if (integerValue1 == 5) goto label_004ad3b6;
-    if (integerValue1 == 7) {
-      *parameter2 = 1;
+    if (iVal1 == 5) goto label_004ad3b6;
+    if (iVal1 == 7) {
+      *arg2 = 1;
       goto label_004ad40c;
     }
-    if (integerValue1 != 8) goto label_004ad40c;
-    unsignedValue2 = 0x10;
+    if (iVal1 != 8) goto label_004ad40c;
+    uVal2 = 0x10;
   }
-  integerValue1 = Unresolved_004A8372(unsignedValue2,parameter2 + 6,parameter3);
-  if (integerValue1 == 0) {
-    if (((parameter1 == 0x10) || (parameter1 == 0x16)) || (parameter1 == 0x1d)) {
-      localValue_34 = *(uint64_t *)(parameter2 + 4);
-      localValue_24 = localValue_24 & 0xffffffe3 | 3;
+  iVal1 = Unresolved_004A8372(uVal2,arg2 + 6,arg3);
+  if (iVal1 == 0) {
+    if (((arg1 == 0x10) || (arg1 == 0x16)) || (arg1 == 0x1d)) {
+      local_34 = *(uint64_t *)(arg2 + 4);
+      local_24 = local_24 & 0xffffffe3 | 3;
     }
     else {
-      localValue_24 = localValue_24 & 0xfffffffe;
+      local_24 = local_24 & 0xfffffffe;
     }
-    Unresolved_004A80BF(localValue_5c,&parameter3,unsignedValue2,parameter1,parameter2 + 2,parameter2 + 6);
+    Unresolved_004A80BF(local_5c,&arg3,uVal2,arg1,arg2 + 2,arg2 + 6);
   }
 label_004ad40c:
-  Unresolved_004A87FC(parameter3,0xffff);
-  if (((*parameter2 == 8) || (globalData_00546af0 != 0)) || (integerValue1 = Unresolved_004AD36E(parameter2), integerValue1 == 0)
+  Unresolved_004A87FC(arg3,0xffff);
+  if (((*arg2 == 8) || (globalData_00546af0 != 0)) || (iVal1 = Unresolved_004AD36E(arg2), iVal1 == 0)
      ) {
-    Unresolved_004A8611(*parameter2);
+    Unresolved_004A8611(*arg2);
     return;
   }
   return;

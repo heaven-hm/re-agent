@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_Draw
  * Module    : fx
- * Signature : void RainObj_Draw(int32_t parameter1)
+ * Signature : void RainObj_Draw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "fx.h"
 
-void RainObj_Draw(int32_t parameter1)
+void RainObj_Draw(int32_t arg1)
 {
-  int32_t integerValue1;
-  float *floatPointer2;
-  uint32_t *unsignedPointer3;
-  double *doublePointer4;
-  int32_t localValue_58;
-  int32_t localValue_54;
-  int32_t localValue_50;
-  int32_t localValue_4c;
-  float localValue_44;
-  float localValue_40;
-  float localValue_3c;
-  double localValue_38;
-  double localValue_30;
-  double localValue_28;
-  double localValue_20;
-  double localValue_18;
-  double localValue_10;
+  int32_t iVal1;
+  float *fPtr2;
+  uint32_t *uPtr3;
+  double *dPtr4;
+  int32_t local_58;
+  int32_t local_54;
+  int32_t local_50;
+  int32_t local_4c;
+  float local_44;
+  float local_40;
+  float local_3c;
+  double local_38;
+  double local_30;
+  double local_28;
+  double local_20;
+  double local_18;
+  double local_10;
 
-  integerValue1 = *(int32_t *)(parameter1 + 0xc);
-  localValue_4c = 7;
-  localValue_44 = *(float *)(integerValue1 + 0x2c60) * 0.007874016;
-  doublePointer4 = (double *)(integerValue1 + 0x70);
-  localValue_40 = *(float *)(integerValue1 + 0x2c64) * 0.007874016;
-  localValue_3c = *(float *)(integerValue1 + 0x2c68) * 0.007874016;
+  iVal1 = *(int32_t *)(arg1 + 0xc);
+  local_4c = 7;
+  local_44 = *(float *)(iVal1 + 0x2c60) * 0.007874016;
+  dPtr4 = (double *)(iVal1 + 0x70);
+  local_40 = *(float *)(iVal1 + 0x2c64) * 0.007874016;
+  local_3c = *(float *)(iVal1 + 0x2c68) * 0.007874016;
   do {
-    localValue_50 = 7;
+    local_50 = 7;
     do {
-      localValue_54 = 7;
+      local_54 = 7;
       do {
-        if ((*(int32_t *)((int32_t)doublePointer4 + 0x14) != 0) && (localValue_58 = 0, 0 < *(int32_t *)(integerValue1 + 0x2ca8))) {
-          unsignedPointer3 = (uint32_t *)(integerValue1 + 0x2b4c);
+        if ((*(int32_t *)((int32_t)dPtr4 + 0x14) != 0) && (local_58 = 0, 0 < *(int32_t *)(iVal1 + 0x2ca8))) {
+          uPtr3 = (uint32_t *)(iVal1 + 0x2b4c);
           do {
-            floatPointer2 = (float *)*unsignedPointer3;
-            localValue_20 = (double)(*floatPointer2 + (float)doublePointer4[-1]);
-            localValue_18 = (double)floatPointer2[1] + *doublePointer4;
-            localValue_10 = (double)(floatPointer2[2] + (float)doublePointer4[1]);
-            localValue_38 = (double)((floatPointer2[6] + *floatPointer2 + (float)doublePointer4[-1]) -
-                               *(float *)(integerValue1 + 0x2c54));
-            localValue_30 = (double)((floatPointer2[7] + (float)((double)floatPointer2[1] + *doublePointer4)) -
-                               *(float *)(integerValue1 + 0x2c58));
-            localValue_28 = (double)((floatPointer2[8] + floatPointer2[2] + (float)doublePointer4[1]) -
-                               *(float *)(integerValue1 + 0x2c5c));
+            fPtr2 = (float *)*uPtr3;
+            local_20 = (double)(*fPtr2 + (float)dPtr4[-1]);
+            local_18 = (double)fPtr2[1] + *dPtr4;
+            local_10 = (double)(fPtr2[2] + (float)dPtr4[1]);
+            local_38 = (double)((fPtr2[6] + *fPtr2 + (float)dPtr4[-1]) -
+                               *(float *)(iVal1 + 0x2c54));
+            local_30 = (double)((fPtr2[7] + (float)((double)fPtr2[1] + *dPtr4)) -
+                               *(float *)(iVal1 + 0x2c58));
+            local_28 = (double)((fPtr2[8] + fPtr2[2] + (float)dPtr4[1]) -
+                               *(float *)(iVal1 + 0x2c5c));
             SoundSys_LoadSoundDef
-                      (&localValue_20,&localValue_38,&localValue_44,0,&localValue_44,floatPointer2[9] * *(float *)(doublePointer4 + 2))
+                      (&local_20,&local_38,&local_44,0,&local_44,fPtr2[9] * *(float *)(dPtr4 + 2))
             ;
-            localValue_58 = localValue_58 + 1;
-            unsignedPointer3 = unsignedPointer3 + 1;
-          } while (localValue_58 < *(int32_t *)(integerValue1 + 0x2ca8));
+            local_58 = local_58 + 1;
+            uPtr3 = uPtr3 + 1;
+          } while (local_58 < *(int32_t *)(iVal1 + 0x2ca8));
         }
-        doublePointer4 = doublePointer4 + 4;
-        localValue_54 = localValue_54 + -1;
-      } while (localValue_54 != 0);
-      localValue_50 = localValue_50 + -1;
-    } while (localValue_50 != 0);
-    localValue_4c = localValue_4c + -1;
-  } while (localValue_4c != 0);
+        dPtr4 = dPtr4 + 4;
+        local_54 = local_54 + -1;
+      } while (local_54 != 0);
+      local_50 = local_50 + -1;
+    } while (local_50 != 0);
+    local_4c = local_4c + -1;
+  } while (local_4c != 0);
   return;
 }

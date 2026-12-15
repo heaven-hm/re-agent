@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_SetObjectFog
  * Module    : d3d
- * Signature : void Direct3DRender_SetObjectFog(int32_t parameter1,int32_t parameter2)
+ * Signature : void Direct3DRender_SetObjectFog(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_SetObjectFog(int32_t parameter1,int32_t parameter2)
+void Direct3DRender_SetObjectFog(int32_t arg1,int32_t arg2)
 {
-  double localValue_18;
-  double localValue_10;
-  double localValue_8;
+  double local_18;
+  double local_10;
+  double local_8;
 
-  localValue_18 = (double)(*(float *)(parameter1 + 0x70) * *(float *)(parameter2 + 0x30) +
-                      *(float *)(parameter1 + 0x74) * *(float *)(parameter2 + 0x34) +
-                      *(float *)(parameter1 + 0x78) * *(float *)(parameter2 + 0x38) +
-                     (float)*(double *)(parameter1 + 0x20));
-  localValue_10 = (double)(*(float *)(parameter1 + 0x7c) * *(float *)(parameter2 + 0x30) +
-                      *(float *)(parameter1 + 0x80) * *(float *)(parameter2 + 0x34) +
-                      *(float *)(parameter1 + 0x84) * *(float *)(parameter2 + 0x38) +
-                     (float)*(double *)(parameter1 + 0x28));
-  localValue_8 = (double)(*(float *)(parameter1 + 0x88) * *(float *)(parameter2 + 0x30) +
-                     *(float *)(parameter1 + 0x8c) * *(float *)(parameter2 + 0x34) +
-                     *(float *)(parameter1 + 0x90) * *(float *)(parameter2 + 0x38) +
-                    (float)*(double *)(parameter1 + 0x30));
-  Fog_SetRange(&localValue_18,*(uint32_t *)(parameter2 + 0x3c));
+  local_18 = (double)(*(float *)(arg1 + 0x70) * *(float *)(arg2 + 0x30) +
+                      *(float *)(arg1 + 0x74) * *(float *)(arg2 + 0x34) +
+                      *(float *)(arg1 + 0x78) * *(float *)(arg2 + 0x38) +
+                     (float)*(double *)(arg1 + 0x20));
+  local_10 = (double)(*(float *)(arg1 + 0x7c) * *(float *)(arg2 + 0x30) +
+                      *(float *)(arg1 + 0x80) * *(float *)(arg2 + 0x34) +
+                      *(float *)(arg1 + 0x84) * *(float *)(arg2 + 0x38) +
+                     (float)*(double *)(arg1 + 0x28));
+  local_8 = (double)(*(float *)(arg1 + 0x88) * *(float *)(arg2 + 0x30) +
+                     *(float *)(arg1 + 0x8c) * *(float *)(arg2 + 0x34) +
+                     *(float *)(arg1 + 0x90) * *(float *)(arg2 + 0x38) +
+                    (float)*(double *)(arg1 + 0x30));
+  Fog_SetRange(&local_18,*(uint32_t *)(arg2 + 0x3c));
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_Create
  * Module    : vehicle
- * Signature : void CarAI_Create(int32_t parameter1)
+ * Signature : void CarAI_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "vehicle.h"
 
-void CarAI_Create(int32_t parameter1)
+void CarAI_Create(int32_t arg1)
 {
-  *(uint32_t *)(parameter1 + 0x28) = 0xffffffff;
-  *(uint32_t *)(parameter1 + 0x20) = 0xffffffff;
-  *(uint32_t *)(parameter1 + 0x24) = 0xffffffff;
-  *(uint32_t *)(parameter1 + 0x2c) = 0;
-  *(uint32_t *)(parameter1 + 0x4c) = 0;
-  *(uint32_t *)(parameter1 + 0x50) = 0;
-  *(uint32_t *)(parameter1 + 0x30) = 0;
-  *(uint8_t *)(parameter1 + 0x54) = 0;
-  *(uint32_t *)(parameter1 + 0x58) = 0;
-  *(uint32_t *)(parameter1 + 0x5c) = 0;
-  *(uint32_t *)(parameter1 + 0x60) = 0;
-  *(uint32_t *)(parameter1 + 100) = 0;
-  *(uint32_t *)(parameter1 + 0x68) = 0;
-  *(uint32_t *)(parameter1 + 0x70) = 0;
-  *(uint32_t *)(parameter1 + 0x78) = 0;
-  *(uint32_t *)(parameter1 + 0x74) = 0;
-  *(uint32_t *)(parameter1 + 0x7c) = 0;
-  *(uint32_t *)(parameter1 + 0x80) = 0;
+  *(uint32_t *)(arg1 + 0x28) = 0xffffffff;
+  *(uint32_t *)(arg1 + 0x20) = 0xffffffff;
+  *(uint32_t *)(arg1 + 0x24) = 0xffffffff;
+  *(uint32_t *)(arg1 + 0x2c) = 0;
+  *(uint32_t *)(arg1 + 0x4c) = 0;
+  *(uint32_t *)(arg1 + 0x50) = 0;
+  *(uint32_t *)(arg1 + 0x30) = 0;
+  *(uint8_t *)(arg1 + 0x54) = 0;
+  *(uint32_t *)(arg1 + 0x58) = 0;
+  *(uint32_t *)(arg1 + 0x5c) = 0;
+  *(uint32_t *)(arg1 + 0x60) = 0;
+  *(uint32_t *)(arg1 + 100) = 0;
+  *(uint32_t *)(arg1 + 0x68) = 0;
+  *(uint32_t *)(arg1 + 0x70) = 0;
+  *(uint32_t *)(arg1 + 0x78) = 0;
+  *(uint32_t *)(arg1 + 0x74) = 0;
+  *(uint32_t *)(arg1 + 0x7c) = 0;
+  *(uint32_t *)(arg1 + 0x80) = 0;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Attach
  * Module    : world
- * Signature : void StationaryGun_Attach(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void StationaryGun_Attach(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "world.h"
 
-void StationaryGun_Attach(int32_t parameter1,uint32_t *parameter2)
+void StationaryGun_Attach(int32_t arg1,uint32_t *arg2)
 {
-  if (parameter2[0x11] == 0) {
-    *(uint32_t *)(parameter1 + 0x208) = *parameter2;
-    *(uint8_t *)(parameter1 + 0x21c) = 1;
+  if (arg2[0x11] == 0) {
+    *(uint32_t *)(arg1 + 0x208) = *arg2;
+    *(uint8_t *)(arg1 + 0x21c) = 1;
     return;
   }
-  *(uint8_t *)(parameter1 + 0x21c) = 1;
+  *(uint8_t *)(arg1 + 0x21c) = 1;
   return;
 }

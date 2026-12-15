@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Use35Update
  * Module    : human
- * Signature : void HumanPlayer_Use35Update(int32_t parameter1,int32_t parameter2)
+ * Signature : void HumanPlayer_Use35Update(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.182, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,42 +15,42 @@
  */
 #include "human.h"
 
-void HumanPlayer_Use35Update(int32_t parameter1,int32_t parameter2)
+void HumanPlayer_Use35Update(int32_t arg1,int32_t arg2)
 {
-  CodePointer *codePointer1;
-  bool byteValue2;
-  uint32_t unsignedValue3;
-  bool byteValue4;
+  CodePointer *cPtr1;
+  bool bVal2;
+  uint32_t uVal3;
+  bool bVal4;
 
-  unsignedValue3 = Human_GetClimbObject(parameter2);
-  byteValue2 = *(float *)(parameter2 + 0x1d4) != 0.0;
-  byteValue4 = (*(uint32_t *)(parameter1 + 8) & 0x20000) == 0;
-  if (*(int32_t *)(parameter2 + 0xd64) < *(int32_t *)(parameter2 + 0xd60)) {
-    *(int32_t *)(parameter2 + 0xd64) = *(int32_t *)(parameter2 + 0xd64) + 1;
+  uVal3 = Human_GetClimbObject(arg2);
+  bVal2 = *(float *)(arg2 + 0x1d4) != 0.0;
+  bVal4 = (*(uint32_t *)(arg1 + 8) & 0x20000) == 0;
+  if (*(int32_t *)(arg2 + 0xd64) < *(int32_t *)(arg2 + 0xd60)) {
+    *(int32_t *)(arg2 + 0xd64) = *(int32_t *)(arg2 + 0xd64) + 1;
   }
-  if (*(int32_t *)(parameter2 + 0xd64) == *(int32_t *)(parameter2 + 0xd60)) {
-    if (byteValue4 && byteValue2) {
-      Terminal_SetHacked(unsignedValue3);
+  if (*(int32_t *)(arg2 + 0xd64) == *(int32_t *)(arg2 + 0xd60)) {
+    if (bVal4 && bVal2) {
+      Terminal_SetHacked(uVal3);
     }
   }
-  else if (byteValue4 && byteValue2) {
+  else if (bVal4 && bVal2) {
     return;
   }
-  HumanPlayer_ClearFlagD44(parameter2);
-  HumanView_UnlockPitch(*(uint32_t *)(parameter2 + 0x4ec));
-  Human_UnfreezeView(parameter2);
-  Human_EndUse(parameter2);
-  Human_SetClimbObject(parameter2,0);
-  HumanViewCam(parameter2,1);
-  HumanPlayer_ClearFlagD68(parameter2);
-  Human_ClearExactMotion(parameter2);
-  if (*(int32_t *)(parameter2 + 0xd70) != 0) {
-    Sound_Stop(*(int32_t *)(parameter2 + 0xd70));
+  HumanPlayer_ClearFlagD44(arg2);
+  HumanView_UnlockPitch(*(uint32_t *)(arg2 + 0x4ec));
+  Human_UnfreezeView(arg2);
+  Human_EndUse(arg2);
+  Human_SetClimbObject(arg2,0);
+  HumanViewCam(arg2,1);
+  HumanPlayer_ClearFlagD68(arg2);
+  Human_ClearExactMotion(arg2);
+  if (*(int32_t *)(arg2 + 0xd70) != 0) {
+    Sound_Stop(*(int32_t *)(arg2 + 0xd70));
   }
-  *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-  *(uint32_t *)(parameter1 + 0x10) = 0;
-  codePointer1 = (CodePointer *)**(uint32_t **)(parameter1 + 4);
-  *(CodePointer **)(parameter1 + 0x14) = codePointer1;
-  (*codePointer1)(parameter1,parameter2);
+  *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+  *(uint32_t *)(arg1 + 0x10) = 0;
+  cPtr1 = (CodePointer *)**(uint32_t **)(arg1 + 4);
+  *(CodePointer **)(arg1 + 0x14) = cPtr1;
+  (*cPtr1)(arg1,arg2);
   return;
 }

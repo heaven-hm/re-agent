@@ -3,7 +3,7 @@
  *
  * Name      : AlarmControl_Create
  * Module    : world
- * Signature : void AlarmControl_Create(int32_t parameter1,uint32_t parameter2)
+ * Signature : void AlarmControl_Create(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "world.h"
 
-void AlarmControl_Create(int32_t parameter1,uint32_t parameter2)
+void AlarmControl_Create(int32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Terminal_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue1 & 0xffff])(parameter1,parameter2);
-  *(uint8_t *)(parameter1 + 0x2a0) = 0;
-  *(uint8_t *)(parameter1 + 0x2a1) = 0;
-  *(uint8_t *)(parameter1 + 0x2a2) = 0;
-  *(uint32_t *)(parameter1 + 0x2a4) = 0xffffd8f0;
-  *(uint8_t *)(parameter1 + 0x2a8) = 0;
-  VarString_Init(parameter1 + 0x2ac);
-  VarString_Init(parameter1 + 0x2fc);
+  uVal1 = Terminal_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[uVal1 & 0xffff])(arg1,arg2);
+  *(uint8_t *)(arg1 + 0x2a0) = 0;
+  *(uint8_t *)(arg1 + 0x2a1) = 0;
+  *(uint8_t *)(arg1 + 0x2a2) = 0;
+  *(uint32_t *)(arg1 + 0x2a4) = 0xffffd8f0;
+  *(uint8_t *)(arg1 + 0x2a8) = 0;
+  VarString_Init(arg1 + 0x2ac);
+  VarString_Init(arg1 + 0x2fc);
   return;
 }

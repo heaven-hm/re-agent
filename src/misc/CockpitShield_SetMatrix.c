@@ -3,7 +3,7 @@
  *
  * Name      : CockpitShield_SetMatrix
  * Module    : misc
- * Signature : void CockpitShield_SetMatrix(int32_t parameter1,float *parameter2)
+ * Signature : void CockpitShield_SetMatrix(int32_t arg1,float *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "misc.h"
 
-void CockpitShield_SetMatrix(int32_t parameter1,float *parameter2)
+void CockpitShield_SetMatrix(int32_t arg1,float *arg2)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  int32_t integerValue4;
-  float *floatPointer5;
-  float *floatPointer6;
-  float localValue_50 [4];
-  float localValue_40;
-  float localValue_3c;
-  float localValue_38;
-  float localValue_34;
-  float localValue_30;
-  int32_t localValue_2c;
-  float localValue_24;
-  float localValue_20;
-  float localValue_18;
-  float localValue_14;
-  float localValue_c;
-  float localValue_8;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  int32_t iVal4;
+  float *fPtr5;
+  float *fPtr6;
+  float local_50 [4];
+  float local_40;
+  float local_3c;
+  float local_38;
+  float local_34;
+  float local_30;
+  int32_t local_2c;
+  float local_24;
+  float local_20;
+  float local_18;
+  float local_14;
+  float local_c;
+  float local_8;
 
-  Matrix_SetRotX(localValue_50,*(uint32_t *)(parameter1 + 0x13c));
-  floatValue1 = localValue_50[0] * *(float *)(parameter1 + 0x108) +
-          localValue_50[3] * *(float *)(parameter1 + 0x10c) + localValue_38 * *(float *)(parameter1 + 0x110);
-  localValue_24 = localValue_50[1] * *(float *)(parameter1 + 0x108) +
-             localValue_40 * *(float *)(parameter1 + 0x10c) + localValue_34 * *(float *)(parameter1 + 0x110);
-  localValue_20 = localValue_50[2] * *(float *)(parameter1 + 0x108) +
-             localValue_3c * *(float *)(parameter1 + 0x10c) + localValue_30 * *(float *)(parameter1 + 0x110);
-  floatValue2 = localValue_50[3] * *(float *)(parameter1 + 0x118) +
-          localValue_38 * *(float *)(parameter1 + 0x11c) + localValue_50[0] * *(float *)(parameter1 + 0x114);
-  localValue_18 = localValue_40 * *(float *)(parameter1 + 0x118) +
-             localValue_34 * *(float *)(parameter1 + 0x11c) + localValue_50[1] * *(float *)(parameter1 + 0x114);
-  localValue_14 = localValue_3c * *(float *)(parameter1 + 0x118) +
-             localValue_30 * *(float *)(parameter1 + 0x11c) + localValue_50[2] * *(float *)(parameter1 + 0x114);
-  floatValue3 = localValue_50[3] * *(float *)(parameter1 + 0x124) +
-          localValue_38 * *(float *)(parameter1 + 0x128) + localValue_50[0] * *(float *)(parameter1 + 0x120);
-  localValue_c = localValue_40 * *(float *)(parameter1 + 0x124) +
-            localValue_34 * *(float *)(parameter1 + 0x128) + localValue_50[1] * *(float *)(parameter1 + 0x120);
-  localValue_8 = localValue_3c * *(float *)(parameter1 + 0x124) +
-            localValue_30 * *(float *)(parameter1 + 0x128) + localValue_50[2] * *(float *)(parameter1 + 0x120);
-  localValue_50[0] = floatValue1 * *parameter2 + floatValue2 * parameter2[1] + floatValue3 * parameter2[2];
-  localValue_50[1] = localValue_24 * *parameter2 + localValue_18 * parameter2[1] + localValue_c * parameter2[2];
-  localValue_50[2] = localValue_20 * *parameter2 + localValue_14 * parameter2[1] + localValue_8 * parameter2[2];
-  localValue_50[3] = floatValue1 * parameter2[3] + floatValue2 * parameter2[4] + floatValue3 * parameter2[5];
-  localValue_40 = localValue_24 * parameter2[3] + localValue_18 * parameter2[4] + localValue_c * parameter2[5];
-  localValue_3c = localValue_20 * parameter2[3] + localValue_14 * parameter2[4] + localValue_8 * parameter2[5];
-  localValue_38 = floatValue2 * parameter2[7] + floatValue3 * parameter2[8] + floatValue1 * parameter2[6];
-  localValue_34 = localValue_18 * parameter2[7] + localValue_c * parameter2[8] + localValue_24 * parameter2[6];
-  localValue_2c = (int32_t)parameter2[9] + *(int32_t *)(parameter1 + 300) + 2 + localValue_2c;
-  localValue_30 = localValue_14 * parameter2[7] + localValue_8 * parameter2[8] + localValue_20 * parameter2[6];
-  floatPointer5 = localValue_50;
-  floatPointer6 = (float *)(parameter1 + 0x70);
-  for (integerValue4 = 10; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *floatPointer6 = *floatPointer5;
-    floatPointer5 = floatPointer5 + 1;
-    floatPointer6 = floatPointer6 + 1;
+  Matrix_SetRotX(local_50,*(uint32_t *)(arg1 + 0x13c));
+  fVal1 = local_50[0] * *(float *)(arg1 + 0x108) +
+          local_50[3] * *(float *)(arg1 + 0x10c) + local_38 * *(float *)(arg1 + 0x110);
+  local_24 = local_50[1] * *(float *)(arg1 + 0x108) +
+             local_40 * *(float *)(arg1 + 0x10c) + local_34 * *(float *)(arg1 + 0x110);
+  local_20 = local_50[2] * *(float *)(arg1 + 0x108) +
+             local_3c * *(float *)(arg1 + 0x10c) + local_30 * *(float *)(arg1 + 0x110);
+  fVal2 = local_50[3] * *(float *)(arg1 + 0x118) +
+          local_38 * *(float *)(arg1 + 0x11c) + local_50[0] * *(float *)(arg1 + 0x114);
+  local_18 = local_40 * *(float *)(arg1 + 0x118) +
+             local_34 * *(float *)(arg1 + 0x11c) + local_50[1] * *(float *)(arg1 + 0x114);
+  local_14 = local_3c * *(float *)(arg1 + 0x118) +
+             local_30 * *(float *)(arg1 + 0x11c) + local_50[2] * *(float *)(arg1 + 0x114);
+  fVal3 = local_50[3] * *(float *)(arg1 + 0x124) +
+          local_38 * *(float *)(arg1 + 0x128) + local_50[0] * *(float *)(arg1 + 0x120);
+  local_c = local_40 * *(float *)(arg1 + 0x124) +
+            local_34 * *(float *)(arg1 + 0x128) + local_50[1] * *(float *)(arg1 + 0x120);
+  local_8 = local_3c * *(float *)(arg1 + 0x124) +
+            local_30 * *(float *)(arg1 + 0x128) + local_50[2] * *(float *)(arg1 + 0x120);
+  local_50[0] = fVal1 * *arg2 + fVal2 * arg2[1] + fVal3 * arg2[2];
+  local_50[1] = local_24 * *arg2 + local_18 * arg2[1] + local_c * arg2[2];
+  local_50[2] = local_20 * *arg2 + local_14 * arg2[1] + local_8 * arg2[2];
+  local_50[3] = fVal1 * arg2[3] + fVal2 * arg2[4] + fVal3 * arg2[5];
+  local_40 = local_24 * arg2[3] + local_18 * arg2[4] + local_c * arg2[5];
+  local_3c = local_20 * arg2[3] + local_14 * arg2[4] + local_8 * arg2[5];
+  local_38 = fVal2 * arg2[7] + fVal3 * arg2[8] + fVal1 * arg2[6];
+  local_34 = local_18 * arg2[7] + local_c * arg2[8] + local_24 * arg2[6];
+  local_2c = (int32_t)arg2[9] + *(int32_t *)(arg1 + 300) + 2 + local_2c;
+  local_30 = local_14 * arg2[7] + local_8 * arg2[8] + local_20 * arg2[6];
+  fPtr5 = local_50;
+  fPtr6 = (float *)(arg1 + 0x70);
+  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *fPtr6 = *fPtr5;
+    fPtr5 = fPtr5 + 1;
+    fPtr6 = fPtr6 + 1;
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PushButton_AddToList
  * Module    : misc
- * Signature : void PushButton_AddToList(int32_t parameter1,uint32_t parameter2)
+ * Signature : void PushButton_AddToList(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "misc.h"
 
-void PushButton_AddToList(int32_t parameter1,uint32_t parameter2)
+void PushButton_AddToList(int32_t arg1,uint32_t arg2)
 {
-  if (*(int32_t *)(parameter1 + 0x78) != 0) {
-    *(int32_t *)(parameter1 + 0x74) = parameter1;
-    Text_GetRect(*(int32_t *)(parameter1 + 0x78),parameter1 + 0x5c);
-    MenuItemTask_AddToList(parameter2,parameter1 + 0x54);
+  if (*(int32_t *)(arg1 + 0x78) != 0) {
+    *(int32_t *)(arg1 + 0x74) = arg1;
+    Text_GetRect(*(int32_t *)(arg1 + 0x78),arg1 + 0x5c);
+    MenuItemTask_AddToList(arg2,arg1 + 0x54);
   }
   return;
 }

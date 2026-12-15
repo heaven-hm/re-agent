@@ -3,7 +3,7 @@
  *
  * Name      : RainEffect_Changed
  * Module    : fx
- * Signature : void RainEffect_Changed(int32_t parameter1)
+ * Signature : void RainEffect_Changed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "fx.h"
 
-void RainEffect_Changed(int32_t parameter1)
+void RainEffect_Changed(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  if (*(float *)(parameter1 + 0x30) == *(float *)(parameter1 + 0x34)) {
-    if (*(int32_t *)(parameter1 + 0x20) != 0) {
-      unsignedValue1 = Game_GetWorld();
-      Rain_Free(*(uint32_t *)(parameter1 + 0x20),unsignedValue1);
-      *(uint32_t *)(parameter1 + 0x20) = 0;
+  if (*(float *)(arg1 + 0x30) == *(float *)(arg1 + 0x34)) {
+    if (*(int32_t *)(arg1 + 0x20) != 0) {
+      uVal1 = Game_GetWorld();
+      Rain_Free(*(uint32_t *)(arg1 + 0x20),uVal1);
+      *(uint32_t *)(arg1 + 0x20) = 0;
       goto label_00436a82;
     }
   }
   else {
 label_00436a82:
-    if (*(int32_t *)(parameter1 + 0x20) != 0) goto label_00436ac3;
+    if (*(int32_t *)(arg1 + 0x20) != 0) goto label_00436ac3;
   }
-  unsignedValue1 = Game_GetWorld(globalData_0057bd80 + 0x18,(int32_t)*(char *)(parameter1 + 0x24),
-                        *(float *)(parameter1 + 0x28) * 4096.0,*(float *)(parameter1 + 0x2c) * 4096.0);
-  unsignedValue1 = Rain_New(unsignedValue1);
-  *(uint32_t *)(parameter1 + 0x20) = unsignedValue1;
+  uVal1 = Game_GetWorld(globalData_0057bd80 + 0x18,(int32_t)*(char *)(arg1 + 0x24),
+                        *(float *)(arg1 + 0x28) * 4096.0,*(float *)(arg1 + 0x2c) * 4096.0);
+  uVal1 = Rain_New(uVal1);
+  *(uint32_t *)(arg1 + 0x20) = uVal1;
 label_00436ac3:
-  Rain_SetAlpha(*(uint32_t *)(parameter1 + 0x20),*(uint32_t *)(parameter1 + 0x30));
-  *(uint32_t *)(parameter1 + 0x34) = *(uint32_t *)(parameter1 + 0x30);
-  VarString_Bind(parameter1 + 0x38,parameter1);
+  Rain_SetAlpha(*(uint32_t *)(arg1 + 0x20),*(uint32_t *)(arg1 + 0x30));
+  *(uint32_t *)(arg1 + 0x34) = *(uint32_t *)(arg1 + 0x30);
+  VarString_Bind(arg1 + 0x38,arg1);
   return;
 }

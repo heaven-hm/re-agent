@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_Load
  * Module    : modelfile
- * Signature : uint32_t * ModelFile_Load(uint32_t parameter1)
+ * Signature : uint32_t * ModelFile_Load(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "modelfile.h"
 
-uint32_t * ModelFile_Load(uint32_t parameter1)
+uint32_t * ModelFile_Load(uint32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t unsignedValue2;
-  uint8_t localValue_40 [64];
+  uint32_t *uPtr1;
+  uint32_t uVal2;
+  uint8_t local_40 [64];
 
-  unsignedPointer1 = (uint32_t *)Mem_Alloc(0x4c,4);
-  unsignedPointer1[1] = 0;
-  *unsignedPointer1 = 0;
-  unsignedPointer1[0x12] = 0;
-  List_AddTail(&globalData_00a4ec60,unsignedPointer1);
-  unsignedPointer1[6] = unsignedPointer1 + 4;
-  unsignedPointer1[4] = unsignedPointer1 + 5;
-  unsignedPointer1[5] = 0;
-  unsignedPointer1[0xc] = unsignedPointer1 + 10;
-  unsignedPointer1[8] = 0;
-  unsignedPointer1[10] = unsignedPointer1 + 0xb;
-  unsignedPointer1[0xb] = 0;
-  unsignedPointer1[7] = unsignedPointer1 + 8;
-  unsignedPointer1[9] = unsignedPointer1 + 7;
-  Game_DataSymbolLoad(localValue_40,string_s_s_mtp_00548264,&globalData_00a4ed6c,parameter1);
-  unsignedValue2 = Resource_Load(localValue_40,0);
-  unsignedPointer1[2] = unsignedValue2;
-  ModelFile_Setup(unsignedPointer1,parameter1,1);
+  uPtr1 = (uint32_t *)Mem_Alloc(0x4c,4);
+  uPtr1[1] = 0;
+  *uPtr1 = 0;
+  uPtr1[0x12] = 0;
+  List_AddTail(&globalData_00a4ec60,uPtr1);
+  uPtr1[6] = uPtr1 + 4;
+  uPtr1[4] = uPtr1 + 5;
+  uPtr1[5] = 0;
+  uPtr1[0xc] = uPtr1 + 10;
+  uPtr1[8] = 0;
+  uPtr1[10] = uPtr1 + 0xb;
+  uPtr1[0xb] = 0;
+  uPtr1[7] = uPtr1 + 8;
+  uPtr1[9] = uPtr1 + 7;
+  Game_DataSymbolLoad(local_40,string_s_s_mtp_00548264,&globalData_00a4ed6c,arg1);
+  uVal2 = Resource_Load(local_40,0);
+  uPtr1[2] = uVal2;
+  ModelFile_Setup(uPtr1,arg1,1);
   VirModel_InitAllLods();
-  return unsignedPointer1;
+  return uPtr1;
 }

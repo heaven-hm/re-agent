@@ -17,16 +17,16 @@
 
 uint32_t Keys_Pop(void)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = 0;
+  uVal1 = 0;
   if (globalData_005c8ba4 != 0) {
-    unsignedValue1 = *(uint32_t *)(&globalData_005c8b20 + globalData_005c8ba0 * 4);
+    uVal1 = *(uint32_t *)(&globalData_005c8b20 + globalData_005c8ba0 * 4);
     globalData_005c8ba0 = globalData_005c8ba0 + 1;
     if (globalData_005c8ba0 == 0x20) {
       globalData_005c8ba0 = 0;
     }
     globalData_005c8ba4 = globalData_005c8ba4 + -1;
   }
-  return unsignedValue1;
+  return uVal1;
 }

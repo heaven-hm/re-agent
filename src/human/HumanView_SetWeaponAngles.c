@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_SetWeaponAngles
  * Module    : human
- * Signature : void HumanView_SetWeaponAngles(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void HumanView_SetWeaponAngles(int32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void HumanView_SetWeaponAngles(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+void HumanView_SetWeaponAngles(int32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  *(uint32_t *)(parameter1 + 0x1d0) = parameter2;
-  *(uint32_t *)(parameter1 + 0x1dc) = parameter3;
-  *(uint32_t *)(parameter1 + 0x1cc) = parameter2;
-  *(uint32_t *)(parameter1 + 0x1d8) = parameter3;
+  *(uint32_t *)(arg1 + 0x1d0) = arg2;
+  *(uint32_t *)(arg1 + 0x1dc) = arg3;
+  *(uint32_t *)(arg1 + 0x1cc) = arg2;
+  *(uint32_t *)(arg1 + 0x1d8) = arg3;
   return;
 }

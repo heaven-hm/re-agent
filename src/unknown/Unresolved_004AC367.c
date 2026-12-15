@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC367
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AC367(LPCSTR parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+ * Signature : uint32_t Unresolved_004AC367(LPCSTR arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,162 +15,162 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AC367(LPCSTR parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+uint32_t Unresolved_004AC367(LPCSTR arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
 {
-  uint8_t *bytePointer1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
+  uint8_t *bPtr1;
+  uint32_t uVal2;
+  uint32_t uVal3;
   HANDLE hFile;
   DWORD DVar4;
-  int32_t integerValue5;
-  int32_t integerValue6;
-  bool byteValue7;
-  _SECURITY_ATTRIBUTES localValue_20;
-  DWORD localValue_14;
-  DWORD localValue_10;
-  DWORD localValue_c;
-  uint8_t localValue_5;
+  int32_t iVal5;
+  int32_t iVal6;
+  bool bVal7;
+  _SECURITY_ATTRIBUTES local_20;
+  DWORD local_14;
+  DWORD local_10;
+  DWORD local_c;
+  uint8_t local_5;
 
-  byteValue7 = (parameter2 & 0x80) == 0;
-  localValue_20.nLength = 0xc;
-  localValue_20.lpSecurityDescriptor = (LPVOID)0x0;
-  if (byteValue7) {
-    localValue_5 = 0;
+  bVal7 = (arg2 & 0x80) == 0;
+  local_20.nLength = 0xc;
+  local_20.lpSecurityDescriptor = (LPVOID)0x0;
+  if (bVal7) {
+    local_5 = 0;
   }
   else {
-    localValue_5 = 0x10;
+    local_5 = 0x10;
   }
-  localValue_20.bInheritHandle = (BOOL)byteValue7;
-  if (((parameter2 & 0x8000) == 0) && (((parameter2 & 0x4000) != 0 || (globalData_00936258 != 0x8000)))) {
-    localValue_5 = localValue_5 | 0x80;
+  local_20.bInheritHandle = (BOOL)bVal7;
+  if (((arg2 & 0x8000) == 0) && (((arg2 & 0x4000) != 0 || (globalData_00936258 != 0x8000)))) {
+    local_5 = local_5 | 0x80;
   }
-  unsignedValue2 = parameter2 & 3;
-  if (unsignedValue2 == 0) {
-    localValue_10 = 0x80000000;
+  uVal2 = arg2 & 3;
+  if (uVal2 == 0) {
+    local_10 = 0x80000000;
   }
-  else if (unsignedValue2 == 1) {
-    localValue_10 = 0x40000000;
+  else if (uVal2 == 1) {
+    local_10 = 0x40000000;
   }
   else {
-    if (unsignedValue2 != 2) {
+    if (uVal2 != 2) {
       _globalData_00936064 = 0x16;
       globalData_00936068 = 0;
       return 0xffffffff;
     }
-    localValue_10 = 0xc0000000;
+    local_10 = 0xc0000000;
   }
-  if (parameter3 == 0x10) {
-    localValue_14 = 0;
+  if (arg3 == 0x10) {
+    local_14 = 0;
   }
-  else if (parameter3 == 0x20) {
-    localValue_14 = 1;
+  else if (arg3 == 0x20) {
+    local_14 = 1;
   }
-  else if (parameter3 == 0x30) {
-    localValue_14 = 2;
+  else if (arg3 == 0x30) {
+    local_14 = 2;
   }
   else {
-    if (parameter3 != 0x40) {
+    if (arg3 != 0x40) {
       _globalData_00936064 = 0x16;
       globalData_00936068 = 0;
       return 0xffffffff;
     }
-    localValue_14 = 3;
+    local_14 = 3;
   }
-  unsignedValue2 = parameter2 & 0x700;
-  if (unsignedValue2 < 0x401) {
-    if ((unsignedValue2 == 0x400) || (unsignedValue2 == 0)) {
-      localValue_c = 3;
+  uVal2 = arg2 & 0x700;
+  if (uVal2 < 0x401) {
+    if ((uVal2 == 0x400) || (uVal2 == 0)) {
+      local_c = 3;
     }
-    else if (unsignedValue2 == 0x100) {
-      localValue_c = 4;
+    else if (uVal2 == 0x100) {
+      local_c = 4;
     }
     else {
-      if (unsignedValue2 == 0x200) goto label_004ac485;
-      if (unsignedValue2 != 0x300) {
+      if (uVal2 == 0x200) goto label_004ac485;
+      if (uVal2 != 0x300) {
         _globalData_00936064 = 0x16;
         globalData_00936068 = 0;
         return 0xffffffff;
       }
-      localValue_c = 2;
+      local_c = 2;
     }
   }
   else {
-    if (unsignedValue2 != 0x500) {
-      if (unsignedValue2 == 0x600) {
+    if (uVal2 != 0x500) {
+      if (uVal2 == 0x600) {
 label_004ac485:
-        localValue_c = 5;
+        local_c = 5;
         goto label_004ac495;
       }
-      if (unsignedValue2 != 0x700) {
+      if (uVal2 != 0x700) {
         _globalData_00936064 = 0x16;
         globalData_00936068 = 0;
         return 0xffffffff;
       }
     }
-    localValue_c = 1;
+    local_c = 1;
   }
 label_004ac495:
-  unsignedValue2 = 0x80;
-  if (((parameter2 & 0x100) != 0) && ((~globalData_0093606c & parameter4 & 0x80) == 0)) {
-    unsignedValue2 = 1;
+  uVal2 = 0x80;
+  if (((arg2 & 0x100) != 0) && ((~globalData_0093606c & arg4 & 0x80) == 0)) {
+    uVal2 = 1;
   }
-  if ((parameter2 & 0x40) != 0) {
-    unsignedValue2 = unsignedValue2 | 0x4000000;
-    localValue_10 = ((uint32_t)(((uint64_t)(igi_subpiece8((const void *)&(localValue_10), 3)) << 24) | ((uint64_t)(0x10000) & 0xFFFFFFULL)));
+  if ((arg2 & 0x40) != 0) {
+    uVal2 = uVal2 | 0x4000000;
+    local_10 = ((uint32_t)(((uint64_t)(igi_subpiece8((const void *)&(local_10), 3)) << 24) | ((uint64_t)(0x10000) & 0xFFFFFFULL)));
   }
-  if ((parameter2 & 0x1000) != 0) {
-    unsignedValue2 = unsignedValue2 | 0x100;
+  if ((arg2 & 0x1000) != 0) {
+    uVal2 = uVal2 | 0x100;
   }
-  if ((parameter2 & 0x20) == 0) {
-    if ((parameter2 & 0x10) != 0) {
-      unsignedValue2 = unsignedValue2 | 0x10000000;
+  if ((arg2 & 0x20) == 0) {
+    if ((arg2 & 0x10) != 0) {
+      uVal2 = uVal2 | 0x10000000;
     }
   }
   else {
-    unsignedValue2 = unsignedValue2 | 0x8000000;
+    uVal2 = uVal2 | 0x8000000;
   }
-  unsignedValue3 = Unresolved_004ABCAD();
-  if (unsignedValue3 == 0xffffffff) {
+  uVal3 = Unresolved_004ABCAD();
+  if (uVal3 == 0xffffffff) {
     globalData_00936068 = 0;
     _globalData_00936064 = 0x18;
   }
   else {
-    hFile = CreateFileA(parameter1,localValue_10,localValue_14,&localValue_20,localValue_c,unsignedValue2,(HANDLE)0x0);
+    hFile = CreateFileA(arg1,local_10,local_14,&local_20,local_c,uVal2,(HANDLE)0x0);
     if (hFile != (HANDLE)0xffffffff) {
       DVar4 = GetFileType(hFile);
       if (DVar4 != 0) {
         if (DVar4 == 2) {
-          localValue_5 = localValue_5 | 0x40;
+          local_5 = local_5 | 0x40;
         }
         else if (DVar4 == 3) {
-          localValue_5 = localValue_5 | 8;
+          local_5 = local_5 | 8;
         }
-        Unresolved_004ABD42(unsignedValue3,hFile);
-        integerValue6 = (unsignedValue3 & 0x1f) * 8;
-        igi_subpiece8((const void *)&(parameter1), 3) = localValue_5 & 0x48;
-        *(uint8_t *)((&globalData_00c32440)[(int32_t)unsignedValue3 >> 5] + 4 + integerValue6) = localValue_5 | 1;
-        if ((((localValue_5 & 0x48) == 0) && ((localValue_5 & 0x80) != 0)) && ((parameter2 & 2) != 0)) {
-          localValue_14 = Unresolved_004A6D7D(unsignedValue3,0xffffffff,2);
-          if (localValue_14 == -1) {
+        Unresolved_004ABD42(uVal3,hFile);
+        iVal6 = (uVal3 & 0x1f) * 8;
+        igi_subpiece8((const void *)&(arg1), 3) = local_5 & 0x48;
+        *(uint8_t *)((&globalData_00c32440)[(int32_t)uVal3 >> 5] + 4 + iVal6) = local_5 | 1;
+        if ((((local_5 & 0x48) == 0) && ((local_5 & 0x80) != 0)) && ((arg2 & 2) != 0)) {
+          local_14 = Unresolved_004A6D7D(uVal3,0xffffffff,2);
+          if (local_14 == -1) {
             if (globalData_00936068 != 0x83) {
 label_004ac5f6:
-              Unresolved_004A6AB9(unsignedValue3);
+              Unresolved_004A6AB9(uVal3);
               return 0xffffffff;
             }
           }
           else {
-            parameter3 = parameter3 & 0xffffff;
-            integerValue5 = Unresolved_004AC12D(unsignedValue3,(int32_t)&parameter3 + 3,1);
-            if ((((integerValue5 == 0) && (igi_subpiece8((const void *)&(parameter3), 3) == '\x1a')) &&
-                (integerValue5 = Unresolved_004AD912(unsignedValue3,localValue_14), integerValue5 == -1)) ||
-               (integerValue5 = Unresolved_004A6D7D(unsignedValue3,0,0), integerValue5 == -1)) goto label_004ac5f6;
+            arg3 = arg3 & 0xffffff;
+            iVal5 = Unresolved_004AC12D(uVal3,(int32_t)&arg3 + 3,1);
+            if ((((iVal5 == 0) && (igi_subpiece8((const void *)&(arg3), 3) == '\x1a')) &&
+                (iVal5 = Unresolved_004AD912(uVal3,local_14), iVal5 == -1)) ||
+               (iVal5 = Unresolved_004A6D7D(uVal3,0,0), iVal5 == -1)) goto label_004ac5f6;
           }
         }
-        if ((igi_subpiece8((const void *)&(parameter1), 3) == 0) && ((parameter2 & 8) != 0)) {
-          bytePointer1 = (uint8_t *)((&globalData_00c32440)[(int32_t)unsignedValue3 >> 5] + 4 + integerValue6);
-          *bytePointer1 = *bytePointer1 | 0x20;
+        if ((igi_subpiece8((const void *)&(arg1), 3) == 0) && ((arg2 & 8) != 0)) {
+          bPtr1 = (uint8_t *)((&globalData_00c32440)[(int32_t)uVal3 >> 5] + 4 + iVal6);
+          *bPtr1 = *bPtr1 | 0x20;
         }
-        return unsignedValue3;
+        return uVal3;
       }
       CloseHandle(hFile);
     }

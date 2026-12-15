@@ -17,8 +17,8 @@
 
 uint32_t Unresolved_004A9491(void)
 {
-  uint32_t inputRegister;
+  uint32_t inEAX;
 
   Unresolved_004A8CA0();
-  return inputRegister;
+  return inEAX;
 }

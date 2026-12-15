@@ -114,7 +114,7 @@ These artifacts are visible in the sources and are expected:
   appears as `igi_subpiece*` helper calls.
 - **Overlapping functions.** Ten catalog entries share code with a neighbour; they have no
   separate body in this tree.
-- **Struct offsets.** Structures are still byte offsets (`*(uint32_t *)(parameter1 + 0x76c)`)
+- **Struct offsets.** Structures are still byte offsets (`*(uint32_t *)(arg1 + 0x76c)`)
   until a layout is recovered.
 
 ## 8. Reproducing these numbers

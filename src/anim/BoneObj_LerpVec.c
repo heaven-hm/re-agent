@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_LerpVec
  * Module    : anim
- * Signature : void BoneObj_LerpVec(float *parameter1,float *parameter2,float *parameter3,float parameter4)
+ * Signature : void BoneObj_LerpVec(float *arg1,float *arg2,float *arg3,float arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "anim.h"
 
-void BoneObj_LerpVec(float *parameter1,float *parameter2,float *parameter3,float parameter4)
+void BoneObj_LerpVec(float *arg1,float *arg2,float *arg3,float arg4)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
 
-  floatValue1 = parameter2[1];
-  floatValue2 = parameter3[1];
-  floatValue3 = parameter2[2];
-  floatValue4 = parameter3[2];
-  *parameter1 = (*parameter2 - *parameter3) * parameter4 + *parameter3;
-  parameter1[1] = (floatValue1 - floatValue2) * parameter4 + parameter3[1];
-  parameter1[2] = (floatValue3 - floatValue4) * parameter4 + parameter3[2];
+  fVal1 = arg2[1];
+  fVal2 = arg3[1];
+  fVal3 = arg2[2];
+  fVal4 = arg3[2];
+  *arg1 = (*arg2 - *arg3) * arg4 + *arg3;
+  arg1[1] = (fVal1 - fVal2) * arg4 + arg3[1];
+  arg1[2] = (fVal3 - fVal4) * arg4 + arg3[2];
   return;
 }

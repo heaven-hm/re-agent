@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_Clear
  * Module    : menu
- * Signature : void TextWin_Clear(int32_t *parameter1)
+ * Signature : void TextWin_Clear(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void TextWin_Clear(int32_t *parameter1)
+void TextWin_Clear(int32_t *arg1)
 {
-  if (*parameter1 != 0) {
-    Grid_Clear(*parameter1);
-    TextWin_SetCursor(parameter1,0,0);
+  if (*arg1 != 0) {
+    Grid_Clear(*arg1);
+    TextWin_SetCursor(arg1,0,0);
   }
   return;
 }

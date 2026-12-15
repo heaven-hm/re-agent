@@ -17,28 +17,28 @@
 
 void WeaponType_Close(void)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
+  int32_t *ptrVal1;
+  int32_t iVal2;
 
   ParamEnum_Free(&globalData_0056e248);
   ParamEnum_Free(&globalData_0056e238);
   ParamEnum_Free(&globalData_0056e218);
   ParamEnum_Free(&globalData_0056e228);
-  integerValue2 = 0;
+  iVal2 = 0;
   if (0 < globalData_0057b18c) {
-    pointerValue1 = &globalData_0056e938;
+    ptrVal1 = &globalData_0056e938;
     do {
-      if (pointerValue1[1] != 0) {
-        Mem_Free(pointerValue1[1]);
-        pointerValue1[1] = 0;
+      if (ptrVal1[1] != 0) {
+        Mem_Free(ptrVal1[1]);
+        ptrVal1[1] = 0;
       }
-      if (*pointerValue1 != 0) {
-        Mem_Free(*pointerValue1);
-        *pointerValue1 = 0;
+      if (*ptrVal1 != 0) {
+        Mem_Free(*ptrVal1);
+        *ptrVal1 = 0;
       }
-      integerValue2 = integerValue2 + 1;
-      pointerValue1 = pointerValue1 + 0x1ba;
-    } while (integerValue2 < globalData_0057b18c);
+      iVal2 = iVal2 + 1;
+      ptrVal1 = ptrVal1 + 0x1ba;
+    } while (iVal2 < globalData_0057b18c);
   }
   TaskEvent_Free((uint8_t)globalData_005391ac);
   TaskEvent_Free(igi_subpiece8((const void *)&(globalData_005391ac), 1));

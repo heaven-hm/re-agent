@@ -17,11 +17,11 @@
 
 void Display_Clear(void)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
   if (globalData_005ca02d != '\0') {
-    integerValue1 = Display_GetClearMethod();
-    (*(CodePointer *)(&globalData_00a94e84)[integerValue1])(0);
+    iVal1 = Display_GetClearMethod();
+    (*(CodePointer *)(&globalData_00a94e84)[iVal1])(0);
   }
   return;
 }

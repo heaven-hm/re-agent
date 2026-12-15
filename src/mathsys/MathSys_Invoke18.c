@@ -17,17 +17,18 @@
 
 long double MathSys_Invoke18(void)
 {
-  int32_t integerValue1;
-  int32_t unaffectedRegister;
-  long double inputRegister;
+  int32_t iVal1;
+  int32_t unaffEBP;
+  long double inST0;
+  long double inST1;
   double adStack_78 [2];
-  uint32_t stackUnsignedValue_64;
+  uint32_t stackU_64;
 
-  stackUnsignedValue_64 = 0x4a9c15;
-  integerValue1 = Unresolved_004A9E2C((double)inputRegister,(double)inputRegister,adStack_78);
-  if (integerValue1 == 0) {
+  stackU_64 = 0x4a9c15;
+  iVal1 = Unresolved_004A9E2C((double)inST1,(double)inST0,adStack_78);
+  if (iVal1 == 0) {
     return (long double)adStack_78[0];
   }
-  *(uint8_t *)(unaffectedRegister + -0x90) = 1;
+  *(uint8_t *)(unaffEBP + -0x90) = 1;
   return (long double)adStack_78[0];
 }

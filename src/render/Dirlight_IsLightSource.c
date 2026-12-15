@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_IsLightSource
  * Module    : render
- * Signature : void Dirlight_IsLightSource(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void Dirlight_IsLightSource(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "render.h"
 
-void Dirlight_IsLightSource(uint32_t parameter1,uint32_t *parameter2)
+void Dirlight_IsLightSource(uint32_t arg1,uint32_t *arg2)
 {
-  *parameter2 = 1;
+  *arg2 = 1;
   return;
 }

@@ -17,27 +17,28 @@
 
 void StatusScreen_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  int32_t integerValue2;
-  uint8_t **unsignedPointerPointer3;
-  uint32_t *unsignedPointer4;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  int32_t iVal2;
+  uint16_t extraOutVar00;
+  uint8_t **uPtrPtr3;
+  uint32_t *uPtr4;
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  globalData_005c8a74 = TaskType_New(string_StatusScreen_00540d30,0x4f0,unsignedValue1);
+  uVal1 = Task_GetRootType(0,0);
+  globalData_005c8a74 = TaskType_New(string_StatusScreen_00540d30,0x4f0,uVal1);
   globalData_00540b5c = QTask_UnableToAllocateEven(0x181);
   QTask_RemoveEventCallback(globalData_005c8a74,0,StatusScreen_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c8a74) & 0xFFFFULL))),1,StatusScreen_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c8a74) & 0xFFFFULL))),2,StatusScreen_Delete);
-  unsignedValue1 = Screen_GetDrawEvent(StatusScreen_Draw);
-  QTask_TriggerEvent(globalData_005c8a74,unsignedValue1);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c8a74) & 0xFFFFULL))),1,StatusScreen_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005c8a74) & 0xFFFFULL))),2,StatusScreen_Delete);
+  uVal1 = Screen_GetDrawEvent(StatusScreen_Draw);
+  QTask_TriggerEvent(globalData_005c8a74,uVal1);
   Alias_Set(string_STATUSSCREEN_00540d04,string_LOCAL_screens_game_status_00540d14);
-  unsignedPointerPointer3 = &globalPointer_string_STATUSSCREEN_action_searchcab_sp_00540b70;
-  unsignedPointer4 = &globalData_005c8a4c;
-  for (integerValue2 = 10; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer4 = *unsignedPointerPointer3;
-    unsignedPointerPointer3 = unsignedPointerPointer3 + 1;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  uPtrPtr3 = &globalPointer_string_STATUSSCREEN_action_searchcab_sp_00540b70;
+  uPtr4 = &globalData_005c8a4c;
+  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr4 = *uPtrPtr3;
+    uPtrPtr3 = uPtrPtr3 + 1;
+    uPtr4 = uPtr4 + 1;
   }
   return;
 }

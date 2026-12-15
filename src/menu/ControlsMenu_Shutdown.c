@@ -17,11 +17,11 @@
 
 void ControlsMenu_Shutdown(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   Script_UnregisterSymbol(string_ControlsMenu_ConvertFloatFromOff_0053b89c);
   Script_UnregisterSymbol(string_ControlsMenu_ConvertOffsetFromFl_0053b878);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))));
   globalData_0053b874 = 0x181;
   return;
 }

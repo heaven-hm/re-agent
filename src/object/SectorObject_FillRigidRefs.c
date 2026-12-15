@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_FillRigidRefs
  * Module    : object
- * Signature : void SectorObject_FillRigidRefs(int32_t *parameter1,int32_t parameter2,int32_t *parameter3)
+ * Signature : void SectorObject_FillRigidRefs(int32_t *arg1,int32_t arg2,int32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,59 +15,59 @@
  */
 #include "object.h"
 
-void SectorObject_FillRigidRefs(int32_t *parameter1,int32_t parameter2,int32_t *parameter3)
+void SectorObject_FillRigidRefs(int32_t *arg1,int32_t arg2,int32_t *arg3)
 {
-  int32_t *pointerValue1;
-  int32_t *pointerValue2;
-  char characterValue3;
-  uint32_t unsignedValue4;
-  uint16_t extraOutputRegister;
-  int32_t integerValue5;
+  int32_t *ptrVal1;
+  int32_t *ptrVal2;
+  char cVal3;
+  uint32_t uVal4;
+  uint16_t extraOutVar;
+  int32_t iVal5;
 
-  pointerValue2 = parameter3;
+  ptrVal2 = arg3;
   while( true ) {
-    if (pointerValue2 == (int32_t *)0x0) {
+    if (ptrVal2 == (int32_t *)0x0) {
       return;
     }
-    unsignedValue4 = SectorObject_GetType();
-    characterValue3 = TaskType_IsA((int16_t)pointerValue2[7],unsignedValue4);
-    if (characterValue3 == '\0') {
-      unsignedValue4 = RigidDynCubeObj_GetType();
-      characterValue3 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((int16_t)pointerValue2[7]) & 0xFFFFULL))),unsignedValue4);
-      if (characterValue3 != '\0') {
-        pointerValue1 = (int32_t *)pointerValue2[0x1b];
-        if ((pointerValue1 != (int32_t *)0x0) &&
-           (*(int32_t *)(*(int32_t *)(*(int32_t *)(*pointerValue1 + 0xc) + 0xc) + 0x20) == 3)) {
-          integerValue5 = 0;
-          pointerValue2[0x37] = parameter2 + 0x18 + *parameter1 * 0x24;
-          if (0 < (int16_t)pointerValue1[0xf]) {
-            parameter3 = pointerValue1;
+    uVal4 = SectorObject_GetType();
+    cVal3 = TaskType_IsA((int16_t)ptrVal2[7],uVal4);
+    if (cVal3 == '\0') {
+      uVal4 = RigidDynCubeObj_GetType();
+      cVal3 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((int16_t)ptrVal2[7]) & 0xFFFFULL))),uVal4);
+      if (cVal3 != '\0') {
+        ptrVal1 = (int32_t *)ptrVal2[0x1b];
+        if ((ptrVal1 != (int32_t *)0x0) &&
+           (*(int32_t *)(*(int32_t *)(*(int32_t *)(*ptrVal1 + 0xc) + 0xc) + 0x20) == 3)) {
+          iVal5 = 0;
+          ptrVal2[0x37] = arg2 + 0x18 + *arg1 * 0x24;
+          if (0 < (int16_t)ptrVal1[0xf]) {
+            arg3 = ptrVal1;
             do {
-              *(uint32_t *)(parameter2 + 0x18 + *parameter1 * 0x24) = 0;
-              *(int32_t **)(parameter2 + 0x20 + *parameter1 * 0x24) = pointerValue2;
-              *(int32_t **)(parameter2 + (*parameter1 + 1) * 0x24) = pointerValue2 + 0x1c;
-              *(int32_t **)(parameter2 + 0x28 + *parameter1 * 0x24) = pointerValue2 + 8;
-              *(int32_t *)(parameter2 + 0x2c + *parameter1 * 0x24) = pointerValue2[0x36];
-              *(int32_t *)(parameter2 + 0x30 + *parameter1 * 0x24) = integerValue5;
-              *(int32_t *)(parameter2 + 0x34 + *parameter1 * 0x24) = (int32_t)(int16_t)pointerValue1[0xf];
-              *(int32_t *)(parameter2 + 0x1c + *parameter1 * 0x24) = *parameter3;
-              *(uint32_t *)(parameter2 + 0x38 + *parameter1 * 0x24) = 0;
-              integerValue5 = integerValue5 + 1;
-              *parameter1 = *parameter1 + 1;
-              parameter3 = parameter3 + 1;
-            } while (integerValue5 < (int16_t)pointerValue1[0xf]);
+              *(uint32_t *)(arg2 + 0x18 + *arg1 * 0x24) = 0;
+              *(int32_t **)(arg2 + 0x20 + *arg1 * 0x24) = ptrVal2;
+              *(int32_t **)(arg2 + (*arg1 + 1) * 0x24) = ptrVal2 + 0x1c;
+              *(int32_t **)(arg2 + 0x28 + *arg1 * 0x24) = ptrVal2 + 8;
+              *(int32_t *)(arg2 + 0x2c + *arg1 * 0x24) = ptrVal2[0x36];
+              *(int32_t *)(arg2 + 0x30 + *arg1 * 0x24) = iVal5;
+              *(int32_t *)(arg2 + 0x34 + *arg1 * 0x24) = (int32_t)(int16_t)ptrVal1[0xf];
+              *(int32_t *)(arg2 + 0x1c + *arg1 * 0x24) = *arg3;
+              *(uint32_t *)(arg2 + 0x38 + *arg1 * 0x24) = 0;
+              iVal5 = iVal5 + 1;
+              *arg1 = *arg1 + 1;
+              arg3 = arg3 + 1;
+            } while (iVal5 < (int16_t)ptrVal1[0xf]);
           }
         }
-        if (pointerValue2[0x3a] != 0) {
-          pointerValue1 = *(int32_t **)(pointerValue2[0x3a] + 8);
-          SectorObject_FillRigidRefs(parameter1,parameter2,-(uint32_t)(*pointerValue1 != 0) & (uint32_t)pointerValue1);
+        if (ptrVal2[0x3a] != 0) {
+          ptrVal1 = *(int32_t **)(ptrVal2[0x3a] + 8);
+          SectorObject_FillRigidRefs(arg1,arg2,-(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1);
         }
       }
-      SectorObject_FillRigidRefs(parameter1,parameter2,-(uint32_t)(*(int32_t *)pointerValue2[2] != 0) & (uint32_t)pointerValue2[2]);
+      SectorObject_FillRigidRefs(arg1,arg2,-(uint32_t)(*(int32_t *)ptrVal2[2] != 0) & (uint32_t)ptrVal2[2]);
     }
-    pointerValue2 = (int32_t *)*pointerValue2;
-    if (pointerValue2 == (int32_t *)0x0) break;
-    if (*pointerValue2 == 0) {
+    ptrVal2 = (int32_t *)*ptrVal2;
+    if (ptrVal2 == (int32_t *)0x0) break;
+    if (*ptrVal2 == 0) {
       return;
     }
   }

@@ -3,7 +3,7 @@
  *
  * Name      : AIKickGrenade_Update
  * Module    : ai
- * Signature : void AIKickGrenade_Update(uint32_t parameter1)
+ * Signature : void AIKickGrenade_Update(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "ai.h"
 
-void AIKickGrenade_Update(uint32_t parameter1)
+void AIKickGrenade_Update(uint32_t arg1)
 {
-  Debug_Log(parameter1,0xffffffff,string_Kick_grenade_00541b60);
+  Debug_Log(arg1,0xffffffff,string_Kick_grenade_00541b60);
   return;
 }

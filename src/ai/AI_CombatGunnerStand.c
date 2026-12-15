@@ -3,7 +3,7 @@
  *
  * Name      : AI_CombatGunnerStand
  * Module    : ai
- * Signature : void AI_CombatGunnerStand(int32_t parameter1,int32_t parameter2)
+ * Signature : void AI_CombatGunnerStand(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "ai.h"
 
-void AI_CombatGunnerStand(int32_t parameter1,int32_t parameter2)
+void AI_CombatGunnerStand(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t *unsignedPointer4;
-  uint32_t unsignedValue5;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t *uPtr4;
+  uint32_t uVal5;
 
-  integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  *(CodePointer **)(parameter2 + 0x18) = AICombatGunner_Stand;
-  *(CodePointer **)(parameter2 + 0x20) = AICombat_End;
-  *(uint32_t *)(parameter1 + 0x3dd4) = *(uint32_t *)(parameter1 + 0x3d44);
-  *(uint32_t *)(parameter1 + 0x3dd0) = 0xffffffff;
-  *(uint32_t *)(parameter1 + 0x3dd8) = 0xffffffff;
-  unsignedPointer3 = (uint32_t *)**(uint32_t **)(integerValue1 + 8);
-  unsignedPointer4 = *(uint32_t **)**(uint32_t **)(integerValue1 + 8);
+  iVal1 = *(int32_t *)(arg2 + 0x28);
+  *(CodePointer **)(arg2 + 0x18) = AICombatGunner_Stand;
+  *(CodePointer **)(arg2 + 0x20) = AICombat_End;
+  *(uint32_t *)(arg1 + 0x3dd4) = *(uint32_t *)(arg1 + 0x3d44);
+  *(uint32_t *)(arg1 + 0x3dd0) = 0xffffffff;
+  *(uint32_t *)(arg1 + 0x3dd8) = 0xffffffff;
+  uPtr3 = (uint32_t *)**(uint32_t **)(iVal1 + 8);
+  uPtr4 = *(uint32_t **)**(uint32_t **)(iVal1 + 8);
   do {
-    if (unsignedPointer4 == (uint32_t *)0x0) {
+    if (uPtr4 == (uint32_t *)0x0) {
 label_0048d328:
-      *(uint32_t *)(integerValue1 + 0x1c) = 0x1e;
-      *(uint32_t *)(integerValue1 + 8) = 0;
-      *(uint32_t *)(integerValue1 + 0x20) = 0;
+      *(uint32_t *)(iVal1 + 0x1c) = 0x1e;
+      *(uint32_t *)(iVal1 + 8) = 0;
+      *(uint32_t *)(iVal1 + 0x20) = 0;
       return;
     }
-    if (((int32_t *)unsignedPointer3[0xb] != (int32_t *)0x0) && (integerValue2 = *(int32_t *)unsignedPointer3[0xb], integerValue2 != 0)) {
-      unsignedValue5 = AITarget_Add(parameter1,integerValue2);
-      *(uint32_t *)(parameter1 + 0x3aa8) = unsignedValue5;
+    if (((int32_t *)uPtr3[0xb] != (int32_t *)0x0) && (iVal2 = *(int32_t *)uPtr3[0xb], iVal2 != 0)) {
+      uVal5 = AITarget_Add(arg1,iVal2);
+      *(uint32_t *)(arg1 + 0x3aa8) = uVal5;
       goto label_0048d328;
     }
-    unsignedPointer3 = unsignedPointer4;
-    unsignedPointer4 = (uint32_t *)*unsignedPointer4;
+    uPtr3 = uPtr4;
+    uPtr4 = (uint32_t *)*uPtr4;
   } while( true );
 }

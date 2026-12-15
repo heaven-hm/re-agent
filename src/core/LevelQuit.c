@@ -17,11 +17,11 @@
 
 void LevelQuit(void)
 {
-  char characterValue1;
-  int32_t integerValue2;
+  char cVal1;
+  int32_t iVal2;
 
-  characterValue1 = Mem_GetMode();
-  if (characterValue1 == '\0') {
+  cVal1 = Mem_GetMode();
+  if (cVal1 == '\0') {
     Mem_SetDefaultMode();
   }
   Sound_StopAll();
@@ -37,10 +37,10 @@ void LevelQuit(void)
   Resource_Flush(*(uint32_t *)(globalData_0057babc + 0xec));
   ComputerRes_Free();
   StatusMessages_Free();
-  integerValue2 = Model_GetDeinitMethod();
-  if ((&globalData_00a94e84)[integerValue2] != 0) {
-    integerValue2 = Model_GetDeinitMethod();
-    (*(CodePointer *)(&globalData_00a94e84)[integerValue2])(0);
+  iVal2 = Model_GetDeinitMethod();
+  if ((&globalData_00a94e84)[iVal2] != 0) {
+    iVal2 = Model_GetDeinitMethod();
+    (*(CodePointer *)(&globalData_00a94e84)[iVal2])(0);
   }
   Level_FreeModels();
   SoundFree(string_MISSION_sounds_00539728);

@@ -3,7 +3,7 @@
  *
  * Name      : AppMain_WinProc
  * Module    : core
- * Signature : LRESULT AppMain_WinProc(HWND parameter1,uint32_t parameter2,WPARAM parameter3,LPARAM parameter4)
+ * Signature : LRESULT AppMain_WinProc(HWND arg1,uint32_t arg2,WPARAM arg3,LPARAM arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "core.h"
 
-LRESULT AppMain_WinProc(HWND parameter1,uint32_t parameter2,WPARAM parameter3,LPARAM parameter4)
+LRESULT AppMain_WinProc(HWND arg1,uint32_t arg2,WPARAM arg3,LPARAM arg4)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
-  int32_t integerValue4;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
+  int32_t iVal4;
   LRESULT LVar5;
   HWND hWnd;
   UINT Msg;
@@ -28,24 +28,24 @@ LRESULT AppMain_WinProc(HWND parameter1,uint32_t parameter2,WPARAM parameter3,LP
   LPARAM lParam;
 
   if (globalData_005c8de8 != '\0') {
-    unsignedPointer3 = (uint32_t *)*globalData_005c8df0;
-    unsignedPointer2 = globalData_005c8df0;
-    while (unsignedPointer1 = unsignedPointer3, unsignedPointer1 != (uint32_t *)0x0) {
-      integerValue4 = (*(CodePointer *)unsignedPointer2[2])(parameter1,parameter2,parameter3,parameter4);
-      if (integerValue4 == 0) {
+    uPtr3 = (uint32_t *)*globalData_005c8df0;
+    uPtr2 = globalData_005c8df0;
+    while (uPtr1 = uPtr3, uPtr1 != (uint32_t *)0x0) {
+      iVal4 = (*(CodePointer *)uPtr2[2])(arg1,arg2,arg3,arg4);
+      if (iVal4 == 0) {
         return 0;
       }
-      unsignedPointer2 = unsignedPointer1;
-      unsignedPointer3 = (uint32_t *)*unsignedPointer1;
+      uPtr2 = uPtr1;
+      uPtr3 = (uint32_t *)*uPtr1;
     }
   }
-  if (parameter2 < 0x1d) {
-    if (parameter2 == 0x1c) {
+  if (arg2 < 0x1d) {
+    if (arg2 == 0x1c) {
       FPU_SetTruncate();
       return 0;
     }
-    if (parameter2 != 1) {
-      if (parameter2 == 2) {
+    if (arg2 != 1) {
+      if (arg2 == 2) {
         globalData_005c8de8 = 0;
         ShowCursor(1);
         Game_Shutdown();
@@ -53,12 +53,12 @@ LRESULT AppMain_WinProc(HWND parameter1,uint32_t parameter2,WPARAM parameter3,LP
         return 0;
       }
 label_0048fa04:
-      LVar5 = DefWindowProcA(parameter1,parameter2,parameter3,parameter4);
+      LVar5 = DefWindowProcA(arg1,arg2,arg3,arg4);
       return LVar5;
     }
   }
-  else if (parameter2 == 0x104) {
-    if (parameter3 == 0x73) {
+  else if (arg2 == 0x104) {
+    if (arg3 == 0x73) {
       if (globalData_005c8e04 != 0) {
         lParam = 0;
         wParam = 0;
@@ -68,13 +68,13 @@ label_0048fa04:
         return 0;
       }
     }
-    else if (parameter3 == 0x12) {
+    else if (arg3 == 0x12) {
       globalData_005c8e04 = 1;
     }
   }
   else {
-    if (parameter2 != 0x105) goto label_0048fa04;
-    if (parameter3 == 0x12) {
+    if (arg2 != 0x105) goto label_0048fa04;
+    if (arg3 == 0x12) {
       globalData_005c8e04 = 0;
       return 0;
     }

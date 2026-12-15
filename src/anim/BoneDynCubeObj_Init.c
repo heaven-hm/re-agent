@@ -17,20 +17,26 @@
 
 void BoneDynCubeObj_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint16_t extraOutVar02;
+  uint16_t extraOutVar03;
+  uint16_t extraOutVar04;
+  uint16_t extraOutVar05;
 
-  unsignedValue1 = TaskType_New(string_BoneDynCubeObj_0054861c,0xd8,globalData_0054875c,0,0);
-  globalData_00548618 = (uint16_t)unsignedValue1;
-  globalData_0054861a = QTask_UnableToAllocateEven(unsignedValue1);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548618) & 0xFFFFULL))),4,BoneDynCubeObj_LoadParameters);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548618) & 0xFFFFULL))),7,BoneDynCubeObj_GetInfo)
+  uVal1 = TaskType_New(string_BoneDynCubeObj_0054861c,0xd8,globalData_0054875c,0,0);
+  globalData_00548618 = (uint16_t)uVal1;
+  globalData_0054861a = QTask_UnableToAllocateEven(uVal1);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00548618) & 0xFFFFULL))),4,BoneDynCubeObj_LoadParameters);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_00548618) & 0xFFFFULL))),7,BoneDynCubeObj_GetInfo)
   ;
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548618) & 0xFFFFULL))),9,BoneDynCubeObj_Setup);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548618) & 0xFFFFULL))),8,BoneDynCubeObj_Process);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548618) & 0xFFFFULL))),globalData_0054861a,Vehicle_CollFilter);
-  unsignedValue1 = World_GetEvent0(BoneDynCubeObj_ActivateHandler);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548618) & 0xFFFFULL))),unsignedValue1);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00548618) & 0xFFFFULL))),6,BoneDynCubeObj_MoveHandler);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00548618) & 0xFFFFULL))),9,BoneDynCubeObj_Setup);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00548618) & 0xFFFFULL))),8,BoneDynCubeObj_Process);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00548618) & 0xFFFFULL))),globalData_0054861a,Vehicle_CollFilter);
+  uVal1 = World_GetEvent0(BoneDynCubeObj_ActivateHandler);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00548618) & 0xFFFFULL))),uVal1);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_00548618) & 0xFFFFULL))),6,BoneDynCubeObj_MoveHandler);
   return;
 }

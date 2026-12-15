@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_Clear
  * Module    : menu
- * Signature : void StatusMessageScreen_Clear(int32_t parameter1)
+ * Signature : void StatusMessageScreen_Clear(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "menu.h"
 
-void StatusMessageScreen_Clear(int32_t parameter1)
+void StatusMessageScreen_Clear(int32_t arg1)
 {
-  int32_t integerValue1;
-  char *codePointer2;
+  int32_t iVal1;
+  char *cPtr2;
 
-  integerValue1 = 0;
-  codePointer2 = (char *)(parameter1 + 0x40);
+  iVal1 = 0;
+  cPtr2 = (char *)(arg1 + 0x40);
   do {
-    if (*codePointer2 != '\0') {
-      StatusMessageScreen_RemoveLine(parameter1,integerValue1);
+    if (*cPtr2 != '\0') {
+      StatusMessageScreen_RemoveLine(arg1,iVal1);
     }
-    integerValue1 = integerValue1 + 1;
-    codePointer2 = codePointer2 + 0x102c;
-  } while (integerValue1 < 0x18);
+    iVal1 = iVal1 + 1;
+    cPtr2 = cPtr2 + 0x102c;
+  } while (iVal1 < 0x18);
   return;
 }

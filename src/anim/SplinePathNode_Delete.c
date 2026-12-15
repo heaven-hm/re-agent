@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathNode_Delete
  * Module    : anim
- * Signature : void SplinePathNode_Delete(int32_t parameter1)
+ * Signature : void SplinePathNode_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "anim.h"
 
-void SplinePathNode_Delete(int32_t parameter1)
+void SplinePathNode_Delete(int32_t arg1)
 {
-  SplinePath_RemoveNode(*(uint32_t *)(parameter1 + 0x14),parameter1);
+  SplinePath_RemoveNode(*(uint32_t *)(arg1 + 0x14),arg1);
   return;
 }

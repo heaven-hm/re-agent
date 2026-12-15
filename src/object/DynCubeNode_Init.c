@@ -3,7 +3,7 @@
  *
  * Name      : DynCubeNode_Init
  * Module    : object
- * Signature : void DynCubeNode_Init(uint32_t parameter1,uint32_t *parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5)
+ * Signature : void DynCubeNode_Init(uint32_t arg1,uint32_t *arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "object.h"
 
-void DynCubeNode_Init(uint32_t parameter1,uint32_t *parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5)
+void DynCubeNode_Init(uint32_t arg1,uint32_t *arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5)
 {
-  *(uint16_t *)(parameter2 + 0xe) = 0x8000;
-  *(uint16_t *)((int32_t)parameter2 + 0x3a) = 0x8000;
-  *(uint8_t *)(parameter2 + 0xc) = 0;
-  parameter2[1] = parameter3;
-  *parameter2 = parameter4;
-  parameter2[2] = 0;
-  parameter2[3] = 0;
-  parameter2[4] = 0;
-  parameter2[5] = 0;
-  parameter2[6] = 0;
-  parameter2[7] = 0;
-  parameter2[8] = 0;
-  parameter2[9] = 0;
-  parameter2[10] = 0;
-  parameter2[0xb] = 0;
-  parameter2[0xd] = parameter5;
-  parameter2[0xf] = 0;
+  *(uint16_t *)(arg2 + 0xe) = 0x8000;
+  *(uint16_t *)((int32_t)arg2 + 0x3a) = 0x8000;
+  *(uint8_t *)(arg2 + 0xc) = 0;
+  arg2[1] = arg3;
+  *arg2 = arg4;
+  arg2[2] = 0;
+  arg2[3] = 0;
+  arg2[4] = 0;
+  arg2[5] = 0;
+  arg2[6] = 0;
+  arg2[7] = 0;
+  arg2[8] = 0;
+  arg2[9] = 0;
+  arg2[10] = 0;
+  arg2[0xb] = 0;
+  arg2[0xd] = arg5;
+  arg2[0xf] = 0;
   return;
 }

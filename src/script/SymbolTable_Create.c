@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Create
  * Module    : script
- * Signature : int32_t * SymbolTable_Create(int32_t parameter1)
+ * Signature : int32_t * SymbolTable_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "script.h"
 
-int32_t * SymbolTable_Create(int32_t parameter1)
+int32_t * SymbolTable_Create(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
+  int32_t *ptrVal1;
+  int32_t iVal2;
+  int32_t iVal3;
 
-  pointerValue1 = (int32_t *)Mem_Alloc(8,4);
-  pointerValue1[1] = parameter1;
-  integerValue2 = Mem_Alloc(parameter1 * 0xc,4);
-  *pointerValue1 = integerValue2;
-  if (parameter1 == 0) {
-    return pointerValue1;
+  ptrVal1 = (int32_t *)Mem_Alloc(8,4);
+  ptrVal1[1] = arg1;
+  iVal2 = Mem_Alloc(arg1 * 0xc,4);
+  *ptrVal1 = iVal2;
+  if (arg1 == 0) {
+    return ptrVal1;
   }
-  integerValue2 = 0;
+  iVal2 = 0;
   do {
-    *(int32_t *)(*pointerValue1 + integerValue2) = (int32_t)((int32_t *)(*pointerValue1 + integerValue2) + 1);
-    integerValue3 = *pointerValue1 + integerValue2;
-    integerValue2 = integerValue2 + 0xc;
-    parameter1 = parameter1 + -1;
-    *(int32_t *)(integerValue3 + 8) = integerValue3;
-    *(uint32_t *)(*pointerValue1 + -8 + integerValue2) = 0;
-  } while (parameter1 != 0);
-  return pointerValue1;
+    *(int32_t *)(*ptrVal1 + iVal2) = (int32_t)((int32_t *)(*ptrVal1 + iVal2) + 1);
+    iVal3 = *ptrVal1 + iVal2;
+    iVal2 = iVal2 + 0xc;
+    arg1 = arg1 + -1;
+    *(int32_t *)(iVal3 + 8) = iVal3;
+    *(uint32_t *)(*ptrVal1 + -8 + iVal2) = 0;
+  } while (arg1 != 0);
+  return ptrVal1;
 }

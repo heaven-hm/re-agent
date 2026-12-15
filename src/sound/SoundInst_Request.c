@@ -3,7 +3,7 @@
  *
  * Name      : SoundInst_Request
  * Module    : sound
- * Signature : void SoundInst_Request(int32_t parameter1,uint32_t parameter2,int32_t parameter3,uint32_t parameter4,float *parameter5)
+ * Signature : void SoundInst_Request(int32_t arg1,uint32_t arg2,int32_t arg3,uint32_t arg4,float *arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,103 +15,103 @@
  */
 #include "sound.h"
 
-void SoundInst_Request(int32_t parameter1,uint32_t parameter2,int32_t parameter3,uint32_t parameter4,float *parameter5)
+void SoundInst_Request(int32_t arg1,uint32_t arg2,int32_t arg3,uint32_t arg4,float *arg5)
 {
-  float *floatPointer1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  float *floatPointer5;
+  float *fPtr1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  float *fPtr5;
 
-  integerValue3 = globalData_00a5e5ec;
-  integerValue4 = 0;
-  integerValue2 = globalData_00a5e5f4;
+  iVal3 = globalData_00a5e5ec;
+  iVal4 = 0;
+  iVal2 = globalData_00a5e5f4;
   do {
-    if (integerValue2 == 0) {
+    if (iVal2 == 0) {
 label_004e6ddd:
       if (globalData_00a5e5ec != 0) {
-        floatPointer1 = (float *)(globalData_00a5e5ec + 0x20);
-        if (parameter5 == (float *)0x0) {
-          SoundParams_Init(floatPointer1);
+        fPtr1 = (float *)(globalData_00a5e5ec + 0x20);
+        if (arg5 == (float *)0x0) {
+          SoundParams_Init(fPtr1);
         }
         else {
-          floatPointer5 = floatPointer1;
-          for (integerValue2 = 0x16; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-            *floatPointer5 = *parameter5;
-            parameter5 = parameter5 + 1;
-            floatPointer5 = floatPointer5 + 1;
+          fPtr5 = fPtr1;
+          for (iVal2 = 0x16; iVal2 != 0; iVal2 = iVal2 + -1) {
+            *fPtr5 = *arg5;
+            arg5 = arg5 + 1;
+            fPtr5 = fPtr5 + 1;
           }
         }
         if (globalData_00a5e60b == '\0') {
-          integerValue4 = Voice_Play(parameter2,parameter3,parameter4,floatPointer1);
-          if (integerValue4 == 0) {
+          iVal4 = Voice_Play(arg2,arg3,arg4,fPtr1);
+          if (iVal4 == 0) {
             if (globalData_00a5e60b == '\0') {
               return;
             }
           }
-          else if (*floatPointer1 == 0.0) {
-            Voice_Stop(integerValue4);
-            Voice_Free(integerValue4);
+          else if (*fPtr1 == 0.0) {
+            Voice_Stop(iVal4);
+            Voice_Free(iVal4);
             return;
           }
         }
-        *(int32_t *)(integerValue3 + 0x1c) = integerValue4;
-        *(uint32_t *)(integerValue3 + 0xc) = parameter2;
-        *(int32_t *)(integerValue3 + 0x10) = parameter3;
-        *(uint32_t *)(integerValue3 + 8) = parameter4;
-        *(int32_t *)(integerValue3 + 0x14) = parameter1;
-        *(uint32_t *)(integerValue3 + 0x18) = 0;
-        SoundInst_Unlink(integerValue3,&globalData_00a5e5ec);
-        SoundInst_Push(integerValue3,&globalData_00a5e5f4);
+        *(int32_t *)(iVal3 + 0x1c) = iVal4;
+        *(uint32_t *)(iVal3 + 0xc) = arg2;
+        *(int32_t *)(iVal3 + 0x10) = arg3;
+        *(uint32_t *)(iVal3 + 8) = arg4;
+        *(int32_t *)(iVal3 + 0x14) = arg1;
+        *(uint32_t *)(iVal3 + 0x18) = 0;
+        SoundInst_Unlink(iVal3,&globalData_00a5e5ec);
+        SoundInst_Push(iVal3,&globalData_00a5e5f4);
       }
       return;
     }
-    if ((*(int32_t *)(integerValue2 + 0x10) == parameter3) && (*(int32_t *)(integerValue2 + 0x14) == parameter1)) {
-      if (integerValue2 != 0) {
-        *(uint32_t *)(integerValue2 + 0x18) = 0;
-        floatPointer1 = (float *)(integerValue2 + 0x20);
-        if (parameter5 == (float *)0x0) {
-          SoundParams_Init(floatPointer1);
+    if ((*(int32_t *)(iVal2 + 0x10) == arg3) && (*(int32_t *)(iVal2 + 0x14) == arg1)) {
+      if (iVal2 != 0) {
+        *(uint32_t *)(iVal2 + 0x18) = 0;
+        fPtr1 = (float *)(iVal2 + 0x20);
+        if (arg5 == (float *)0x0) {
+          SoundParams_Init(fPtr1);
         }
         else {
-          floatPointer5 = floatPointer1;
-          for (integerValue3 = 0x16; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-            *floatPointer5 = *parameter5;
-            parameter5 = parameter5 + 1;
-            floatPointer5 = floatPointer5 + 1;
+          fPtr5 = fPtr1;
+          for (iVal3 = 0x16; iVal3 != 0; iVal3 = iVal3 + -1) {
+            *fPtr5 = *arg5;
+            arg5 = arg5 + 1;
+            fPtr5 = fPtr5 + 1;
           }
         }
-        if (*(int32_t *)(integerValue2 + 0x1c) == 0) {
+        if (*(int32_t *)(iVal2 + 0x1c) == 0) {
           if (globalData_00a5e60b == '\0') {
-            integerValue3 = Voice_Play(parameter2,parameter3,parameter4,floatPointer1);
-            if (integerValue3 == 0) goto label_004e6ed4;
-            if (*floatPointer1 == 0.0) {
-              Voice_Stop(integerValue3);
-              Voice_Free(integerValue3);
-              SoundInst_Unlink(integerValue2,&globalData_00a5e5f4);
-              SoundInst_Push(integerValue2,&globalData_00a5e5ec);
+            iVal3 = Voice_Play(arg2,arg3,arg4,fPtr1);
+            if (iVal3 == 0) goto label_004e6ed4;
+            if (*fPtr1 == 0.0) {
+              Voice_Stop(iVal3);
+              Voice_Free(iVal3);
+              SoundInst_Unlink(iVal2,&globalData_00a5e5f4);
+              SoundInst_Push(iVal2,&globalData_00a5e5ec);
               return;
             }
-            *(int32_t *)(integerValue2 + 0x1c) = integerValue3;
+            *(int32_t *)(iVal2 + 0x1c) = iVal3;
           }
         }
         else {
-          Voice_SetParams(*(int32_t *)(integerValue2 + 0x1c),floatPointer1);
+          Voice_SetParams(*(int32_t *)(iVal2 + 0x1c),fPtr1);
         }
-        if (*floatPointer1 != 0.0) {
+        if (*fPtr1 != 0.0) {
           return;
         }
-        if (*(int32_t *)(integerValue2 + 0x1c) != 0) {
-          Voice_Stop(*(int32_t *)(integerValue2 + 0x1c));
-          Voice_Free(*(uint32_t *)(integerValue2 + 0x1c));
+        if (*(int32_t *)(iVal2 + 0x1c) != 0) {
+          Voice_Stop(*(int32_t *)(iVal2 + 0x1c));
+          Voice_Free(*(uint32_t *)(iVal2 + 0x1c));
         }
 label_004e6ed4:
-        SoundInst_Unlink(integerValue2,&globalData_00a5e5f4);
-        SoundInst_Push(integerValue2,&globalData_00a5e5ec);
+        SoundInst_Unlink(iVal2,&globalData_00a5e5f4);
+        SoundInst_Push(iVal2,&globalData_00a5e5ec);
         return;
       }
       goto label_004e6ddd;
     }
-    integerValue2 = *(int32_t *)(integerValue2 + 4);
+    iVal2 = *(int32_t *)(iVal2 + 4);
   } while( true );
 }

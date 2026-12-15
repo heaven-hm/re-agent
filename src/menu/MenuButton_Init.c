@@ -17,25 +17,27 @@
 
 void MenuButton_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  uint8_t localValue_98 [84];
-  uint8_t localValue_44 [68];
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint8_t local_98 [84];
+  uint8_t local_44 [68];
 
-  unsignedValue1 = MenuWindow_GetType(0,0);
-  unsignedValue1 = TaskType_New(string_MenuButton_0053b7f4,0x98,unsignedValue1);
-  globalData_0053b7f0 = (uint16_t)unsignedValue1;
-  QTask_TriggerEvent(unsignedValue1,1,MenuButton_Run);
-  unsignedValue1 = Screen_GetDrawEvent(MenuButton_LoadParameters);
-  QTask_TriggerEvent(globalData_0053b7f0,unsignedValue1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b7f0) & 0xFFFFULL))),2,Task_Nothing);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b7f0) & 0xFFFFULL))),0,MenuButton_Create);
-  unsignedValue1 = Param_GetTableEvent(MenuButton_GetParams);
-  QTask_RemoveEventCallback(globalData_0053b7f0,unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(MenuButton_Changed);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b7f0) & 0xFFFFULL))),unsignedValue1);
+  uVal1 = MenuWindow_GetType(0,0);
+  uVal1 = TaskType_New(string_MenuButton_0053b7f4,0x98,uVal1);
+  globalData_0053b7f0 = (uint16_t)uVal1;
+  QTask_TriggerEvent(uVal1,1,MenuButton_Run);
+  uVal1 = Screen_GetDrawEvent(MenuButton_LoadParameters);
+  QTask_TriggerEvent(globalData_0053b7f0,uVal1);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b7f0) & 0xFFFFULL))),2,Task_Nothing);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053b7f0) & 0xFFFFULL))),0,MenuButton_Create);
+  uVal1 = Param_GetTableEvent(MenuButton_GetParams);
+  QTask_RemoveEventCallback(globalData_0053b7f0,uVal1);
+  uVal1 = Param_GetChangedEvent(MenuButton_Changed);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053b7f0) & 0xFFFFULL))),uVal1);
   globalData_0057bbfc = ParamTable_New(1);
-  unsignedValue1 = Param_String32(7,0);
-  ParamTable_Add(globalData_0057bbfc,localValue_98,localValue_44,unsignedValue1);
+  uVal1 = Param_String32(7,0);
+  ParamTable_Add(globalData_0057bbfc,local_98,local_44,uVal1);
   return;
 }

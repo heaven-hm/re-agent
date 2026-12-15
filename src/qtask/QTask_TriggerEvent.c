@@ -3,7 +3,7 @@
  *
  * Name      : QTask_TriggerEvent
  * Module    : qtask
- * Signature : void QTask_TriggerEvent(uint16_t parameter1,int32_t parameter2,uint32_t parameter3)
+ * Signature : void QTask_TriggerEvent(uint16_t arg1,int32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "qtask.h"
 
-void QTask_TriggerEvent(uint16_t parameter1,int32_t parameter2,uint32_t parameter3)
+void QTask_TriggerEvent(uint16_t arg1,int32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
-  uint16_t *unsignedPointer2;
-  bool byteValue3;
+  int32_t iVal1;
+  uint16_t *uPtr2;
+  bool bVal3;
 
   globalData_00567c70 = globalData_00567c70 + 1;
   globalData_00536148 = globalData_00536148 + 1;
-  integerValue1 = (uint32_t)parameter1 + parameter2 * 0x180;
-  byteValue3 = globalData_00567c70 == 1;
-  (&globalData_00a96ae0)[integerValue1] = parameter3;
-  (&globalData_0054ff34)[integerValue1] = byteValue3;
-  integerValue1 = 0;
-  unsignedPointer2 = &globalData_00af5ee8;
+  iVal1 = (uint32_t)arg1 + arg2 * 0x180;
+  bVal3 = globalData_00567c70 == 1;
+  (&globalData_00a96ae0)[iVal1] = arg3;
+  (&globalData_0054ff34)[iVal1] = bVal3;
+  iVal1 = 0;
+  uPtr2 = &globalData_00af5ee8;
   do {
-    if (((*(char *)((int32_t)unsignedPointer2 + 0x1d) != '\0') && (*unsignedPointer2 == parameter1)) &&
-       ((&globalData_0054ff34)[integerValue1 + parameter2 * 0x180] == '\0')) {
-      QTask_TriggerEvent(integerValue1,parameter2,parameter3);
+    if (((*(char *)((int32_t)uPtr2 + 0x1d) != '\0') && (*uPtr2 == arg1)) &&
+       ((&globalData_0054ff34)[iVal1 + arg2 * 0x180] == '\0')) {
+      QTask_TriggerEvent(iVal1,arg2,arg3);
     }
-    unsignedPointer2 = unsignedPointer2 + 0x18;
-    integerValue1 = integerValue1 + 1;
-  } while ((int32_t)unsignedPointer2 < 0xafa6e8);
+    uPtr2 = uPtr2 + 0x18;
+    iVal1 = iVal1 + 1;
+  } while ((int32_t)uPtr2 < 0xafa6e8);
   TaskType_UpdateMasks();
   globalData_00567c70 = globalData_00567c70 + -1;
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : Block_Free
  * Module    : misc
- * Signature : void Block_Free(int32_t parameter1)
+ * Signature : void Block_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "misc.h"
 
-void Block_Free(int32_t parameter1)
+void Block_Free(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
-  int32_t *pointerValue4;
-  int32_t *pointerValue5;
+  int32_t *ptrVal1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
+  int32_t *ptrVal4;
+  int32_t *ptrVal5;
 
-  if (parameter1 != 0) {
-    switch(*(uint32_t *)(parameter1 + 8)) {
+  if (arg1 != 0) {
+    switch(*(uint32_t *)(arg1 + 8)) {
     case 1:
-      pointerValue5 = (int32_t *)**(int32_t **)(parameter1 + 0xc);
-      pointerValue4 = *(int32_t **)(parameter1 + 0xc);
-      if (pointerValue5 != (int32_t *)0x0) {
+      ptrVal5 = (int32_t *)**(int32_t **)(arg1 + 0xc);
+      ptrVal4 = *(int32_t **)(arg1 + 0xc);
+      if (ptrVal5 != (int32_t *)0x0) {
         do {
-          List_Remove(pointerValue4);
-          Block_Free(pointerValue4);
-          pointerValue1 = (int32_t *)*pointerValue5;
-          pointerValue4 = pointerValue5;
-          pointerValue5 = pointerValue1;
-        } while (pointerValue1 != (int32_t *)0x0);
-        Mem_Free(parameter1);
+          List_Remove(ptrVal4);
+          Block_Free(ptrVal4);
+          ptrVal1 = (int32_t *)*ptrVal5;
+          ptrVal4 = ptrVal5;
+          ptrVal5 = ptrVal1;
+        } while (ptrVal1 != (int32_t *)0x0);
+        Mem_Free(arg1);
         return;
       }
       break;
     case 2:
-      Expr_Free(*(uint32_t *)(parameter1 + 0xc));
-      Block_Free(*(uint32_t *)(parameter1 + 0x10));
-      unsignedPointer2 = *(uint32_t **)(parameter1 + 0x14);
-      for (unsignedPointer3 = (uint32_t *)**(uint32_t **)(parameter1 + 0x14); unsignedPointer3 != (uint32_t *)0x0;
-          unsignedPointer3 = (uint32_t *)*unsignedPointer3) {
-        Expr_Free(unsignedPointer2[3]);
-        Block_Free(unsignedPointer2[4]);
-        List_Remove(unsignedPointer2);
-        Mem_Free(unsignedPointer2);
-        unsignedPointer2 = unsignedPointer3;
+      Expr_Free(*(uint32_t *)(arg1 + 0xc));
+      Block_Free(*(uint32_t *)(arg1 + 0x10));
+      uPtr2 = *(uint32_t **)(arg1 + 0x14);
+      for (uPtr3 = (uint32_t *)**(uint32_t **)(arg1 + 0x14); uPtr3 != (uint32_t *)0x0;
+          uPtr3 = (uint32_t *)*uPtr3) {
+        Expr_Free(uPtr2[3]);
+        Block_Free(uPtr2[4]);
+        List_Remove(uPtr2);
+        Mem_Free(uPtr2);
+        uPtr2 = uPtr3;
       }
-      if (*(int32_t *)(parameter1 + 0x20) != 0) {
-        Block_Free(*(int32_t *)(parameter1 + 0x20));
+      if (*(int32_t *)(arg1 + 0x20) != 0) {
+        Block_Free(*(int32_t *)(arg1 + 0x20));
       }
       break;
     default:
@@ -62,37 +62,37 @@ void Block_Free(int32_t parameter1)
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     case 4:
-      Expr_Free(*(uint32_t *)(parameter1 + 0xc));
-      Block_Free(*(uint32_t *)(parameter1 + 0x10));
-      Mem_Free(parameter1);
+      Expr_Free(*(uint32_t *)(arg1 + 0xc));
+      Block_Free(*(uint32_t *)(arg1 + 0x10));
+      Mem_Free(arg1);
       return;
     case 5:
-      Expr_Free(*(uint32_t *)(parameter1 + 0xc));
-      Block_Free(*(uint32_t *)(parameter1 + 0x10));
-      Mem_Free(parameter1);
+      Expr_Free(*(uint32_t *)(arg1 + 0xc));
+      Block_Free(*(uint32_t *)(arg1 + 0x10));
+      Mem_Free(arg1);
       return;
     case 6:
-      if (*(int32_t *)(parameter1 + 0xc) != 0) {
-        Expr_Free(*(int32_t *)(parameter1 + 0xc));
+      if (*(int32_t *)(arg1 + 0xc) != 0) {
+        Expr_Free(*(int32_t *)(arg1 + 0xc));
       }
-      if (*(int32_t *)(parameter1 + 0x10) != 0) {
-        Expr_Free(*(int32_t *)(parameter1 + 0x10));
+      if (*(int32_t *)(arg1 + 0x10) != 0) {
+        Expr_Free(*(int32_t *)(arg1 + 0x10));
       }
-      Block_Free(*(uint32_t *)(parameter1 + 0x18));
-      if (*(int32_t *)(parameter1 + 0x14) != 0) {
-        Expr_Free(*(int32_t *)(parameter1 + 0x14));
-        Mem_Free(parameter1);
+      Block_Free(*(uint32_t *)(arg1 + 0x18));
+      if (*(int32_t *)(arg1 + 0x14) != 0) {
+        Expr_Free(*(int32_t *)(arg1 + 0x14));
+        Mem_Free(arg1);
         return;
       }
       break;
     case 7:
-      if (*(int32_t *)(parameter1 + 0xc) != 0) {
-        Expr_Free(*(int32_t *)(parameter1 + 0xc));
-        Mem_Free(parameter1);
+      if (*(int32_t *)(arg1 + 0xc) != 0) {
+        Expr_Free(*(int32_t *)(arg1 + 0xc));
+        Mem_Free(arg1);
         return;
       }
     }
-    Mem_Free(parameter1);
+    Mem_Free(arg1);
   }
   return;
 }

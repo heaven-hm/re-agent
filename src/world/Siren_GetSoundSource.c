@@ -3,7 +3,7 @@
  *
  * Name      : Siren_GetSoundSource
  * Module    : world
- * Signature : void Siren_GetSoundSource(int32_t parameter1,int32_t *parameter2)
+ * Signature : void Siren_GetSoundSource(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void Siren_GetSoundSource(int32_t parameter1,int32_t *parameter2)
+void Siren_GetSoundSource(int32_t arg1,int32_t *arg2)
 {
-  *parameter2 = parameter1 + 0x20;
-  parameter2[1] = parameter1 + 0x70;
-  parameter2[2] = 0;
+  *arg2 = arg1 + 0x20;
+  arg2[1] = arg1 + 0x70;
+  arg2[2] = 0;
   return;
 }

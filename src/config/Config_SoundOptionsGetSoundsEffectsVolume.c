@@ -3,7 +3,7 @@
  *
  * Name      : Config_SoundOptionsGetSoundsEffectsVolume
  * Module    : config
- * Signature : void Config_SoundOptionsGetSoundsEffectsVolume(uint32_t *parameter1)
+ * Signature : void Config_SoundOptionsGetSoundsEffectsVolume(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "config.h"
 
-void Config_SoundOptionsGetSoundsEffectsVolume(uint32_t *parameter1)
+void Config_SoundOptionsGetSoundsEffectsVolume(uint32_t *arg1)
 {
-  float *floatPointer1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t stackUnsignedValue_20;
-  uint32_t stackArray_18 [2];
-  double stackDoubleValue_10;
-  uint8_t *stackUnsignedPointer_8;
+  float *fPtr1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t stackU_20;
+  uint32_t stackArr_18 [2];
+  double stackD_10;
+  uint8_t *stackUPtr_8;
 
-  floatPointer1 = (float *)Config_GetSoundOptions();
-  stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(*floatPointer1);
-  stackArray_18[0] = stackUnsignedValue_20;
-  floatPointer1 = (float *)Config_GetSoundOptions();
-  stackUnsignedPointer_8 = &globalData_00567c74;
-  stackDoubleValue_10 = (double)*floatPointer1;
-  unsignedPointer3 = stackArray_18;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *parameter1 = *unsignedPointer3;
-    unsignedPointer3 = unsignedPointer3 + 1;
-    parameter1 = parameter1 + 1;
+  fPtr1 = (float *)Config_GetSoundOptions();
+  stackU_20 = (uint32_t)(int64_t)ROUND(*fPtr1);
+  stackArr_18[0] = stackU_20;
+  fPtr1 = (float *)Config_GetSoundOptions();
+  stackUPtr_8 = &globalData_00567c74;
+  stackD_10 = (double)*fPtr1;
+  uPtr3 = stackArr_18;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *arg1 = *uPtr3;
+    uPtr3 = uPtr3 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

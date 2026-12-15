@@ -3,7 +3,7 @@
  *
  * Name      : KnifeStab_Try
  * Module    : weapon
- * Signature : uint32_t KnifeStab_Try(uint32_t *parameter1,uint32_t parameter2)
+ * Signature : uint32_t KnifeStab_Try(uint32_t *arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,99 +15,99 @@
  */
 #include "weapon.h"
 
-uint32_t KnifeStab_Try(uint32_t *parameter1,uint32_t parameter2)
+uint32_t KnifeStab_Try(uint32_t *arg1,uint32_t arg2)
 {
-  float floatValue1;
-  char characterValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  uint16_t extraOutputRegister;
-  uint32_t *unsignedPointer6;
-  double *doublePointer7;
-  int32_t **pointerpointerValue8;
-  int32_t *localValue_108 [2];
-  uint64_t localValue_100;
-  double localValue_f8;
-  int32_t localValue_f0;
-  uint32_t localValue_ec;
-  uint32_t localValue_e8;
-  uint32_t localValue_e4;
-  uint32_t localValue_e0;
-  uint32_t localValue_dc;
-  uint32_t localValue_d8;
-  float localValue_d4;
-  float localValue_d0;
-  float localValue_cc;
-  double localValue_c8;
-  double localValue_c0;
-  double localValue_b8;
-  uint8_t localValue_b0 [4];
-  float localValue_ac;
-  float localValue_a0;
-  float localValue_94;
-  double localValue_88;
-  double localValue_80;
-  double localValue_78;
-  int32_t localValue_70 [22];
-  int32_t localValue_18;
+  float fVal1;
+  char cVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  uint16_t extraOutVar;
+  uint32_t *uPtr6;
+  double *dPtr7;
+  int32_t **ptrptrVal8;
+  int32_t *local_108 [2];
+  uint64_t local_100;
+  double local_f8;
+  int32_t local_f0;
+  uint32_t local_ec;
+  uint32_t local_e8;
+  uint32_t local_e4;
+  uint32_t local_e0;
+  uint32_t local_dc;
+  uint32_t local_d8;
+  float local_d4;
+  float local_d0;
+  float local_cc;
+  double local_c8;
+  double local_c0;
+  double local_b8;
+  uint8_t local_b0 [4];
+  float local_ac;
+  float local_a0;
+  float local_94;
+  double local_88;
+  double local_80;
+  double local_78;
+  int32_t local_70 [22];
+  int32_t local_18;
 
-  localValue_e8 = 0;
-  localValue_e4 = 0;
-  localValue_e0 = 0;
-  localValue_dc = 0;
-  localValue_d8 = 0;
-  Matrix_RotateZ(localValue_b0,parameter1[5],parameter2);
-  localValue_d4 = localValue_ac;
-  localValue_100 = (double)localValue_a0 * 8192.0;
-  unsignedPointer6 = (uint32_t *)parameter1[2];
-  doublePointer7 = &localValue_c8;
-  for (integerValue5 = 6; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-    *(uint32_t *)doublePointer7 = *unsignedPointer6;
-    unsignedPointer6 = unsignedPointer6 + 1;
-    doublePointer7 = (double *)((int32_t)doublePointer7 + 4);
+  local_e8 = 0;
+  local_e4 = 0;
+  local_e0 = 0;
+  local_dc = 0;
+  local_d8 = 0;
+  Matrix_RotateZ(local_b0,arg1[5],arg2);
+  local_d4 = local_ac;
+  local_100 = (double)local_a0 * 8192.0;
+  uPtr6 = (uint32_t *)arg1[2];
+  dPtr7 = &local_c8;
+  for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
+    *(uint32_t *)dPtr7 = *uPtr6;
+    uPtr6 = uPtr6 + 1;
+    dPtr7 = (double *)((int32_t)dPtr7 + 4);
   }
-  localValue_f8 = (double)localValue_94 * 8192.0;
-  localValue_e0 = parameter1[1];
-  localValue_cc = localValue_94;
-  localValue_88 = (double)((float)localValue_c8 + localValue_ac * 8192.0);
-  localValue_d0 = localValue_a0;
-  localValue_dc = *parameter1;
-  localValue_80 = localValue_c0 + localValue_100;
-  localValue_e4 = 0;
-  localValue_78 = localValue_b8 + localValue_f8;
-  localValue_d8 = 0x3f800000;
-  unsignedValue3 = Game_GetEvent7(&localValue_e8,0xffffffff);
-  unsignedValue3 = Game_GetWorld(localValue_70,&localValue_c8,&localValue_88,1,unsignedValue3);
-  Coll_Lines(unsignedValue3);
-  floatValue1 = localValue_d4;
-  if (localValue_18 != 0) {
-    pointerpointerValue8 = localValue_108;
-    for (integerValue5 = 8; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-      *pointerpointerValue8 = (int32_t *)0x0;
-      pointerpointerValue8 = pointerpointerValue8 + 1;
+  local_f8 = (double)local_94 * 8192.0;
+  local_e0 = arg1[1];
+  local_cc = local_94;
+  local_88 = (double)((float)local_c8 + local_ac * 8192.0);
+  local_d0 = local_a0;
+  local_dc = *arg1;
+  local_80 = local_c0 + local_100;
+  local_e4 = 0;
+  local_78 = local_b8 + local_f8;
+  local_d8 = 0x3f800000;
+  uVal3 = Game_GetEvent7(&local_e8,0xffffffff);
+  uVal3 = Game_GetWorld(local_70,&local_c8,&local_88,1,uVal3);
+  Coll_Lines(uVal3);
+  fVal1 = local_d4;
+  if (local_18 != 0) {
+    ptrptrVal8 = local_108;
+    for (iVal5 = 8; iVal5 != 0; iVal5 = iVal5 + -1) {
+      *ptrptrVal8 = (int32_t *)0x0;
+      ptrptrVal8 = ptrptrVal8 + 1;
     }
-    localValue_108[0] = localValue_70;
-    localValue_f0 = parameter1[8];
-    localValue_100 = (double)((uint64_t)(((uint64_t)(localValue_d0) << 32) | ((uint64_t)(floatValue1) & 0xFFFFFFFFULL)));
-    localValue_f8 = (double)(uint64_t)(uint32_t)localValue_cc;
-    localValue_108[1] = *(int32_t **)(localValue_f0 + 0x654);
-    localValue_ec = parameter1[9];
-    if (localValue_70[0] != 0) {
-      unsignedValue4 = Game_GetEvent9();
-      if ((&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(localValue_70[0] + 0x1c)] != 0) {
-        unsignedValue3 = Human_GetType();
-        characterValue2 = TaskType_IsA
-                          (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(localValue_70[0] + 0x1c)) & 0xFFFFULL))),unsignedValue3);
-        if ((characterValue2 != '\0') && (*(int32_t *)(localValue_70[0] + 0x800) != 0)) {
-          integerValue5 = AI_HasTarget(*(int32_t *)(localValue_70[0] + 0x800));
-          if (integerValue5 == 0) {
-            localValue_108[1] = (int32_t *)0x447a0000;
+    local_108[0] = local_70;
+    local_f0 = arg1[8];
+    local_100 = (double)((uint64_t)(((uint64_t)(local_d0) << 32) | ((uint64_t)(fVal1) & 0xFFFFFFFFULL)));
+    local_f8 = (double)(uint64_t)(uint32_t)local_cc;
+    local_108[1] = *(int32_t **)(local_f0 + 0x654);
+    local_ec = arg1[9];
+    if (local_70[0] != 0) {
+      uVal4 = Game_GetEvent9();
+      if ((&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(local_70[0] + 0x1c)] != 0) {
+        uVal3 = Human_GetType();
+        cVal2 = TaskType_IsA
+                          (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(local_70[0] + 0x1c)) & 0xFFFFULL))),uVal3);
+        if ((cVal2 != '\0') && (*(int32_t *)(local_70[0] + 0x800) != 0)) {
+          iVal5 = AI_HasTarget(*(int32_t *)(local_70[0] + 0x800));
+          if (iVal5 == 0) {
+            local_108[1] = (int32_t *)0x447a0000;
           }
         }
-        unsignedValue4 = Game_GetEvent9();
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(localValue_70[0] + 0x1c)])
-                  (localValue_70[0],localValue_108);
+        uVal4 = Game_GetEvent9();
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(local_70[0] + 0x1c)])
+                  (local_70[0],local_108);
         return 1;
       }
     }

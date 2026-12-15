@@ -3,7 +3,7 @@
  *
  * Name      : Config_GraphicOptionsGetResolution
  * Module    : config
- * Signature : void Config_GraphicOptionsGetResolution(uint32_t *parameter1,uint32_t parameter2,int32_t parameter3)
+ * Signature : void Config_GraphicOptionsGetResolution(uint32_t *arg1,uint32_t arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "config.h"
 
-void Config_GraphicOptionsGetResolution(uint32_t *parameter1,uint32_t parameter2,int32_t parameter3)
+void Config_GraphicOptionsGetResolution(uint32_t *arg1,uint32_t arg2,int32_t arg3)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  int32_t integerValue7;
-  uint32_t unsignedValue8;
-  uint32_t unsignedValue9;
-  uint32_t unsignedValue10;
-  uint32_t *unsignedPointer11;
-  uint32_t *unsignedPointer12;
-  int32_t integerValue13;
-  uint32_t stackArray_18 [2];
-  double stackDoubleValue_10;
-  uint8_t *stackUnsignedPointer_8;
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  int32_t iVal7;
+  uint32_t uVal8;
+  uint32_t uVal9;
+  uint32_t uVal10;
+  uint32_t *uPtr11;
+  uint32_t *uPtr12;
+  int32_t iVal13;
+  uint32_t stackArr_18 [2];
+  double stackD_10;
+  uint8_t *stackUPtr_8;
 
-  integerValue1 = Script_GetArgInt(parameter3,0);
-  pointerValue2 = (int32_t *)Config_GetGraphicOptions();
-  integerValue7 = *pointerValue2;
-  integerValue3 = Config_GetGraphicOptions();
-  integerValue3 = *(int32_t *)(integerValue3 + 4);
-  integerValue4 = Config_GetGraphicOptions();
-  unsignedPointer11 = (uint32_t *)0x0;
-  integerValue13 = 0x7fffffff;
-  unsignedPointer12 = (uint32_t *)(&globalData_00567d98 + integerValue1 * 0x404);
-  parameter3 = (&globalData_00568098)[integerValue1 * 0x101];
-  if (0 < parameter3) {
+  iVal1 = Script_GetArgInt(arg3,0);
+  ptrVal2 = (int32_t *)Config_GetGraphicOptions();
+  iVal7 = *ptrVal2;
+  iVal3 = Config_GetGraphicOptions();
+  iVal3 = *(int32_t *)(iVal3 + 4);
+  iVal4 = Config_GetGraphicOptions();
+  uPtr11 = (uint32_t *)0x0;
+  iVal13 = 0x7fffffff;
+  uPtr12 = (uint32_t *)(&globalData_00567d98 + iVal1 * 0x404);
+  arg3 = (&globalData_00568098)[iVal1 * 0x101];
+  if (0 < arg3) {
     do {
-      unsignedValue5 = unsignedPointer12[1] - integerValue3;
-      unsignedValue8 = (int32_t)unsignedValue5 >> 0x1f;
-      unsignedValue9 = (int32_t)(*unsignedPointer12 - integerValue7) >> 0x1f;
-      unsignedValue6 = unsignedPointer12[2] - *(int32_t *)(integerValue4 + 8);
-      unsignedValue10 = (int32_t)unsignedValue6 >> 0x1f;
-      integerValue1 = ((unsignedValue5 ^ unsignedValue8) - unsignedValue8) * ((*unsignedPointer12 - integerValue7 ^ unsignedValue9) - unsignedValue9) +
-              ((unsignedValue6 ^ unsignedValue10) - unsignedValue10) * 0x1000000;
-      if (integerValue1 < integerValue13) {
-        unsignedPointer11 = unsignedPointer12;
-        integerValue13 = integerValue1;
+      uVal5 = uPtr12[1] - iVal3;
+      uVal8 = (int32_t)uVal5 >> 0x1f;
+      uVal9 = (int32_t)(*uPtr12 - iVal7) >> 0x1f;
+      uVal6 = uPtr12[2] - *(int32_t *)(iVal4 + 8);
+      uVal10 = (int32_t)uVal6 >> 0x1f;
+      iVal1 = ((uVal5 ^ uVal8) - uVal8) * ((*uPtr12 - iVal7 ^ uVal9) - uVal9) +
+              ((uVal6 ^ uVal10) - uVal10) * 0x1000000;
+      if (iVal1 < iVal13) {
+        uPtr11 = uPtr12;
+        iVal13 = iVal1;
       }
-      unsignedPointer12 = unsignedPointer12 + 3;
-      parameter3 = parameter3 + -1;
-    } while (parameter3 != 0);
+      uPtr12 = uPtr12 + 3;
+      arg3 = arg3 + -1;
+    } while (arg3 != 0);
   }
-  stackUnsignedPointer_8 = &globalData_00567c74;
-  stackArray_18[0] = (unsignedPointer11[2] << 0xd | *unsignedPointer11) << 0xd | unsignedPointer11[1];
-  stackDoubleValue_10 = (double)(int32_t)stackArray_18[0];
-  unsignedPointer12 = stackArray_18;
-  for (integerValue7 = 6; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-    *parameter1 = *unsignedPointer12;
-    unsignedPointer12 = unsignedPointer12 + 1;
-    parameter1 = parameter1 + 1;
+  stackUPtr_8 = &globalData_00567c74;
+  stackArr_18[0] = (uPtr11[2] << 0xd | *uPtr11) << 0xd | uPtr11[1];
+  stackD_10 = (double)(int32_t)stackArr_18[0];
+  uPtr12 = stackArr_18;
+  for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
+    *arg1 = *uPtr12;
+    uPtr12 = uPtr12 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

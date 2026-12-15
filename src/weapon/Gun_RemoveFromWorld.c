@@ -3,7 +3,7 @@
  *
  * Name      : Gun_RemoveFromWorld
  * Module    : weapon
- * Signature : void Gun_RemoveFromWorld(int32_t parameter1)
+ * Signature : void Gun_RemoveFromWorld(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "weapon.h"
 
-void Gun_RemoveFromWorld(int32_t parameter1)
+void Gun_RemoveFromWorld(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  if (*(char *)(parameter1 + 0xf0) != '\0') {
-    unsignedValue1 = Game_GetWorld(parameter1);
-    DynCube_Remove(unsignedValue1);
-    *(uint8_t *)(parameter1 + 0xf0) = 0;
+  if (*(char *)(arg1 + 0xf0) != '\0') {
+    uVal1 = Game_GetWorld(arg1);
+    DynCube_Remove(uVal1);
+    *(uint8_t *)(arg1 + 0xf0) = 0;
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : File_FindLoaded
  * Module    : core
- * Signature : void File_FindLoaded(int32_t parameter1)
+ * Signature : void File_FindLoaded(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "core.h"
 
-void File_FindLoaded(int32_t parameter1)
+void File_FindLoaded(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
 
-  unsignedPointer3 = (uint32_t *)*globalData_00943970;
-  unsignedPointer2 = globalData_00943970;
+  uPtr3 = (uint32_t *)*globalData_00943970;
+  uPtr2 = globalData_00943970;
   while( true ) {
-    unsignedPointer1 = unsignedPointer3;
-    if (unsignedPointer1 == (uint32_t *)0x0) {
-      Error_Show(string_No_files_loaded_at_address_p_00546f70,parameter1);
+    uPtr1 = uPtr3;
+    if (uPtr1 == (uint32_t *)0x0) {
+      Error_Show(string_No_files_loaded_at_address_p_00546f70,arg1);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    if (unsignedPointer2[6] == parameter1) break;
-    unsignedPointer3 = (uint32_t *)*unsignedPointer1;
-    unsignedPointer2 = unsignedPointer1;
+    if (uPtr2[6] == arg1) break;
+    uPtr3 = (uint32_t *)*uPtr1;
+    uPtr2 = uPtr1;
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Weapon_DeleteAll
  * Module    : weapon
- * Signature : void Weapon_DeleteAll(int32_t parameter1)
+ * Signature : void Weapon_DeleteAll(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "weapon.h"
 
-void Weapon_DeleteAll(int32_t parameter1)
+void Weapon_DeleteAll(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
+  int32_t *ptrVal1;
+  int32_t iVal2;
+  int32_t iVal3;
 
-  integerValue3 = parameter1;
-  pointerValue1 = *(int32_t **)(parameter1 + 8);
-  integerValue2 = *pointerValue1;
+  iVal3 = arg1;
+  ptrVal1 = *(int32_t **)(arg1 + 8);
+  iVal2 = *ptrVal1;
   do {
-    if (integerValue2 == 0) {
+    if (iVal2 == 0) {
       return;
     }
     while( true ) {
-      if (pointerValue1 == (int32_t *)0x0) {
+      if (ptrVal1 == (int32_t *)0x0) {
         return;
       }
-      parameter1 = 0;
-      if (((CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00a76c03 * 0x180 + (uint32_t)*(uint16_t *)(pointerValue1 + 7)] !=
+      arg1 = 0;
+      if (((CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00a76c03 * 0x180 + (uint32_t)*(uint16_t *)(ptrVal1 + 7)] !=
            (CodePointer *)0x0) &&
-         ((*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00a76c03 * 0x180 + (uint32_t)*(uint16_t *)(pointerValue1 + 7)])
-                    (pointerValue1,&parameter1), parameter1 != 0)) break;
-      pointerValue1 = (int32_t *)*pointerValue1;
-      if (pointerValue1 == (int32_t *)0x0) {
+         ((*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00a76c03 * 0x180 + (uint32_t)*(uint16_t *)(ptrVal1 + 7)])
+                    (ptrVal1,&arg1), arg1 != 0)) break;
+      ptrVal1 = (int32_t *)*ptrVal1;
+      if (ptrVal1 == (int32_t *)0x0) {
         return;
       }
-      if (*pointerValue1 == 0) {
+      if (*ptrVal1 == 0) {
         return;
       }
     }
-    QTask_FindType(pointerValue1);
-    pointerValue1 = *(int32_t **)(integerValue3 + 8);
-    integerValue2 = *pointerValue1;
+    QTask_FindType(ptrVal1);
+    ptrVal1 = *(int32_t **)(iVal3 + 8);
+    iVal2 = *ptrVal1;
   } while( true );
 }

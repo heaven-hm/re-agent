@@ -3,7 +3,7 @@
  *
  * Name      : PushButton_Draw
  * Module    : misc
- * Signature : void PushButton_Draw(int32_t parameter1)
+ * Signature : void PushButton_Draw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void PushButton_Draw(int32_t parameter1)
+void PushButton_Draw(int32_t arg1)
 {
-  if (*(int32_t *)(parameter1 + 0x78) != 0) {
-    Text_DrawAlt(*(int32_t *)(parameter1 + 0x78));
+  if (*(int32_t *)(arg1 + 0x78) != 0) {
+    Text_DrawAlt(*(int32_t *)(arg1 + 0x78));
   }
   return;
 }

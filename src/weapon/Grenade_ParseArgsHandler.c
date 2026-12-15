@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_ParseArgsHandler
  * Module    : weapon
- * Signature : void Grenade_ParseArgsHandler(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void Grenade_ParseArgsHandler(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "weapon.h"
 
-void Grenade_ParseArgsHandler(uint32_t parameter1,uint32_t *parameter2)
+void Grenade_ParseArgsHandler(uint32_t arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  float *floatPointer3;
-  float floatValue4;
-  long double floatValue5;
+  int32_t iVal1;
+  uint32_t uVal2;
+  float *fPtr3;
+  float fVal4;
+  long double fVal5;
 
-  integerValue1 = parameter2[2];
-  unsignedValue2 = parameter2[1];
-  floatPointer3 = (float *)*parameter2;
-  floatValue5 = (long double)Script_GetArgReal(unsignedValue2,integerValue1);
-  *floatPointer3 = (float)floatValue5;
-  floatValue4 = (float)Script_GetArgInt(unsignedValue2,integerValue1 + 1);
-  floatPointer3[1] = floatValue4;
+  iVal1 = arg2[2];
+  uVal2 = arg2[1];
+  fPtr3 = (float *)*arg2;
+  fVal5 = (long double)Script_GetArgReal(uVal2,iVal1);
+  *fPtr3 = (float)fVal5;
+  fVal4 = (float)Script_GetArgInt(uVal2,iVal1 + 1);
+  fPtr3[1] = fVal4;
   return;
 }

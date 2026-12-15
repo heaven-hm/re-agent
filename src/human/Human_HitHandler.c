@@ -3,7 +3,7 @@
  *
  * Name      : Human_HitHandler
  * Module    : human
- * Signature : void Human_HitHandler(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void Human_HitHandler(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "human.h"
 
-void Human_HitHandler(int32_t parameter1,uint32_t *parameter2)
+void Human_HitHandler(int32_t arg1,uint32_t *arg2)
 {
-  float *floatPointer1;
-  float floatValue2;
-  char characterValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
+  float *fPtr1;
+  float fVal2;
+  char cVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
 
-  floatPointer1 = (float *)(parameter1 + 0x254);
-  Human_Bleed(parameter1,parameter2 + 2,*parameter2);
-  characterValue3 = Human_IsPlayer(parameter1);
-  if ((characterValue3 != '\0') && (characterValue3 = PlayerXPHit(), characterValue3 != '\0')) {
+  fPtr1 = (float *)(arg1 + 0x254);
+  Human_Bleed(arg1,arg2 + 2,*arg2);
+  cVal3 = Human_IsPlayer(arg1);
+  if ((cVal3 != '\0') && (cVal3 = PlayerXPHit(), cVal3 != '\0')) {
     return;
   }
-  if (*(char *)(parameter1 + 0xcf6) != '\0') {
-    integerValue4 = Human_GetHitZone(parameter1,parameter2);
-    *(int32_t *)(parameter1 + 0x2e8) = integerValue4;
-    HumanDamage_GetZone(floatPointer1,integerValue4);
-    floatValue2 = *(float *)(parameter1 + 0x264 + integerValue4 * 8) * (float)parameter2[1];
-    *(float *)(parameter1 + 0x260 + integerValue4 * 8) = floatValue2 + *(float *)(parameter1 + 0x260 + integerValue4 * 8);
-    floatValue2 = floatValue2 + *floatPointer1;
-    *floatPointer1 = floatValue2;
-    unsignedValue5 = *(uint32_t *)(parameter1 + 0x2f4);
-    if (*(float *)(parameter1 + 600) <= floatValue2) {
-      unsignedValue5 = unsignedValue5 | 0x20000;
-      *(uint8_t *)(parameter1 + 0xcf5) = 1;
+  if (*(char *)(arg1 + 0xcf6) != '\0') {
+    iVal4 = Human_GetHitZone(arg1,arg2);
+    *(int32_t *)(arg1 + 0x2e8) = iVal4;
+    HumanDamage_GetZone(fPtr1,iVal4);
+    fVal2 = *(float *)(arg1 + 0x264 + iVal4 * 8) * (float)arg2[1];
+    *(float *)(arg1 + 0x260 + iVal4 * 8) = fVal2 + *(float *)(arg1 + 0x260 + iVal4 * 8);
+    fVal2 = fVal2 + *fPtr1;
+    *fPtr1 = fVal2;
+    uVal5 = *(uint32_t *)(arg1 + 0x2f4);
+    if (*(float *)(arg1 + 600) <= fVal2) {
+      uVal5 = uVal5 | 0x20000;
+      *(uint8_t *)(arg1 + 0xcf5) = 1;
     }
-    *(uint32_t *)(parameter1 + 0x2f4) = unsignedValue5;
+    *(uint32_t *)(arg1 + 0x2f4) = uVal5;
   }
   return;
 }

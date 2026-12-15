@@ -3,7 +3,7 @@
  *
  * Name      : Input_SamplePlayerFrame
  * Module    : misc
- * Signature : void Input_SamplePlayerFrame(float *parameter1)
+ * Signature : void Input_SamplePlayerFrame(float *arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,74 +15,74 @@
  */
 #include "misc.h"
 
-void Input_SamplePlayerFrame(float *parameter1)
+void Input_SamplePlayerFrame(float *arg1)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  float *floatPointer5;
+  float fVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  float *fPtr5;
 
-  integerValue3 = Profile_GetActive();
-  floatPointer5 = parameter1;
-  for (integerValue4 = 0x28; unsignedValue2 = globalData_00bc210c, integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *floatPointer5 = 0.0;
-    floatPointer5 = floatPointer5 + 1;
+  iVal3 = Profile_GetActive();
+  fPtr5 = arg1;
+  for (iVal4 = 0x28; uVal2 = globalData_00bc210c, iVal4 != 0; iVal4 = iVal4 + -1) {
+    *fPtr5 = 0.0;
+    fPtr5 = fPtr5 + 1;
   }
-  *parameter1 = globalData_00bc20f4;
-  parameter1[1] = globalData_00bc20f8;
-  parameter1[2] = (float)(unsignedValue2 & 1);
-  parameter1[3] = (float)(unsignedValue2 & 2);
-  parameter1[4] = (float)(unsignedValue2 & 4);
-  parameter1[5] = (float)(unsignedValue2 & 8);
-  if (*(int32_t *)(integerValue3 + 0x538) != 0) {
-    parameter1[1] = -parameter1[1];
+  *arg1 = globalData_00bc20f4;
+  arg1[1] = globalData_00bc20f8;
+  arg1[2] = (float)(uVal2 & 1);
+  arg1[3] = (float)(uVal2 & 2);
+  arg1[4] = (float)(uVal2 & 4);
+  arg1[5] = (float)(uVal2 & 8);
+  if (*(int32_t *)(iVal3 + 0x538) != 0) {
+    arg1[1] = -arg1[1];
   }
-  floatValue1 = *(float *)(integerValue3 + 0x53c);
-  if (0.05 <= floatValue1) {
-    if (1.0 < floatValue1) {
-      floatValue1 = 1.0;
+  fVal1 = *(float *)(iVal3 + 0x53c);
+  if (0.05 <= fVal1) {
+    if (1.0 < fVal1) {
+      fVal1 = 1.0;
     }
   }
   else {
-    floatValue1 = 0.05;
+    fVal1 = 0.05;
   }
-  *parameter1 = floatValue1 * *parameter1;
-  parameter1[1] = floatValue1 * parameter1[1];
-  parameter1[6] = (float)(unsignedValue2 & 0x100);
-  parameter1[7] = (float)(unsignedValue2 & 0x4000);
-  parameter1[8] = (float)(unsignedValue2 & 0x200);
-  parameter1[9] = (float)(unsignedValue2 & 0x400);
-  parameter1[10] = (float)(unsignedValue2 & 0x800);
-  parameter1[0xb] = (float)(unsignedValue2 & 0x1000);
-  parameter1[0xc] = (float)(unsignedValue2 & 0x8000);
-  integerValue3 = HumanPlayerInput_GetWeaponSelect();
-  parameter1[0xd] = (float)integerValue3;
-  parameter1[0xe] = (float)(unsignedValue2 & 0x100000);
-  parameter1[0xf] = (float)(unsignedValue2 & 0x200000);
-  parameter1[0x14] = (float)(unsignedValue2 & 0x40000);
-  parameter1[0x15] = (float)(unsignedValue2 & 0x2000);
-  parameter1[0x16] = (float)(unsignedValue2 & 0x80000);
-  parameter1[0x17] = (float)(unsignedValue2 & 0x400000);
-  parameter1[0x18] = (float)(unsignedValue2 & 0x800000);
-  parameter1[0x19] = (float)(unsignedValue2 & 0x1000000);
-  parameter1[0x1a] = (float)(unsignedValue2 & 0x2000000);
-  parameter1[0x1b] = (float)(unsignedValue2 & 0x4000000);
-  parameter1[0x1c] = (float)(unsignedValue2 & 0x8000000);
-  parameter1[0x1d] = (float)(unsignedValue2 & 0x10000000);
-  parameter1[0x1e] = (float)(unsignedValue2 & 0x20000000);
-  parameter1[0x1f] = (float)(unsignedValue2 & 0x40000000);
-  parameter1[0x22] = (float)(unsignedValue2 & 0x10000);
-  parameter1[0x20] = (float)(unsignedValue2 & 0x20000);
-  integerValue3 = Game_CheatKeyDown(0x4e);
-  parameter1[0x10] = (float)integerValue3;
-  integerValue3 = Game_CheatKeyDown(0x4a);
-  parameter1[0x11] = (float)integerValue3;
-  integerValue3 = Game_CheatKeyPressed(0x9c);
-  parameter1[0x12] = (float)integerValue3;
-  integerValue3 = Game_CheatKeyPressed(0x37);
-  parameter1[0x13] = (float)integerValue3;
-  integerValue3 = Game_CheatKeyPressed(0x21);
-  parameter1[0x21] = (float)integerValue3;
+  *arg1 = fVal1 * *arg1;
+  arg1[1] = fVal1 * arg1[1];
+  arg1[6] = (float)(uVal2 & 0x100);
+  arg1[7] = (float)(uVal2 & 0x4000);
+  arg1[8] = (float)(uVal2 & 0x200);
+  arg1[9] = (float)(uVal2 & 0x400);
+  arg1[10] = (float)(uVal2 & 0x800);
+  arg1[0xb] = (float)(uVal2 & 0x1000);
+  arg1[0xc] = (float)(uVal2 & 0x8000);
+  iVal3 = HumanPlayerInput_GetWeaponSelect();
+  arg1[0xd] = (float)iVal3;
+  arg1[0xe] = (float)(uVal2 & 0x100000);
+  arg1[0xf] = (float)(uVal2 & 0x200000);
+  arg1[0x14] = (float)(uVal2 & 0x40000);
+  arg1[0x15] = (float)(uVal2 & 0x2000);
+  arg1[0x16] = (float)(uVal2 & 0x80000);
+  arg1[0x17] = (float)(uVal2 & 0x400000);
+  arg1[0x18] = (float)(uVal2 & 0x800000);
+  arg1[0x19] = (float)(uVal2 & 0x1000000);
+  arg1[0x1a] = (float)(uVal2 & 0x2000000);
+  arg1[0x1b] = (float)(uVal2 & 0x4000000);
+  arg1[0x1c] = (float)(uVal2 & 0x8000000);
+  arg1[0x1d] = (float)(uVal2 & 0x10000000);
+  arg1[0x1e] = (float)(uVal2 & 0x20000000);
+  arg1[0x1f] = (float)(uVal2 & 0x40000000);
+  arg1[0x22] = (float)(uVal2 & 0x10000);
+  arg1[0x20] = (float)(uVal2 & 0x20000);
+  iVal3 = Game_CheatKeyDown(0x4e);
+  arg1[0x10] = (float)iVal3;
+  iVal3 = Game_CheatKeyDown(0x4a);
+  arg1[0x11] = (float)iVal3;
+  iVal3 = Game_CheatKeyPressed(0x9c);
+  arg1[0x12] = (float)iVal3;
+  iVal3 = Game_CheatKeyPressed(0x37);
+  arg1[0x13] = (float)iVal3;
+  iVal3 = Game_CheatKeyPressed(0x21);
+  arg1[0x21] = (float)iVal3;
   return;
 }

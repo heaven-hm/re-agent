@@ -3,7 +3,7 @@
  *
  * Name      : Body_Update
  * Module    : human
- * Signature : void Body_Update(int32_t parameter1)
+ * Signature : void Body_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "human.h"
 
-void Body_Update(int32_t parameter1)
+void Body_Update(int32_t arg1)
 {
-  float floatValue1;
-  long double floatValue2;
-  float localValue_c;
-  float localValue_8;
-  float localValue_4;
+  float fVal1;
+  long double fVal2;
+  float local_c;
+  float local_8;
+  float local_4;
 
-  localValue_c = *(float *)(parameter1 + 0x18);
-  localValue_8 = *(float *)(parameter1 + 0x1c);
-  localValue_4 = *(float *)(parameter1 + 0x20);
-  floatValue2 = (long double)Vec3_FastLength(&localValue_c);
-  *(float *)(parameter1 + 8) = (float)floatValue2;
-  if (floatValue2 <= (long double)0.0) {
-    localValue_c = 0.0;
-    localValue_8 = 0.0;
-    localValue_4 = 0.0;
+  local_c = *(float *)(arg1 + 0x18);
+  local_8 = *(float *)(arg1 + 0x1c);
+  local_4 = *(float *)(arg1 + 0x20);
+  fVal2 = (long double)Vec3_FastLength(&local_c);
+  *(float *)(arg1 + 8) = (float)fVal2;
+  if (fVal2 <= (long double)0.0) {
+    local_c = 0.0;
+    local_8 = 0.0;
+    local_4 = 0.0;
   }
-  else if (((localValue_c != 0.0) || (localValue_8 != 0.0)) || (localValue_4 != 0.0)) {
-    floatValue1 = 1.0 / SQRT(localValue_4 * localValue_4 + localValue_8 * localValue_8 + localValue_c * localValue_c);
-    localValue_c = localValue_c * floatValue1;
-    localValue_8 = localValue_8 * floatValue1;
-    localValue_4 = localValue_4 * floatValue1;
+  else if (((local_c != 0.0) || (local_8 != 0.0)) || (local_4 != 0.0)) {
+    fVal1 = 1.0 / SQRT(local_4 * local_4 + local_8 * local_8 + local_c * local_c);
+    local_c = local_c * fVal1;
+    local_8 = local_8 * fVal1;
+    local_4 = local_4 * fVal1;
   }
-  *(float *)(parameter1 + 0x24) = localValue_c;
-  *(float *)(parameter1 + 0x28) = localValue_8;
-  *(float *)(parameter1 + 0x2c) = localValue_4;
+  *(float *)(arg1 + 0x24) = local_c;
+  *(float *)(arg1 + 0x28) = local_8;
+  *(float *)(arg1 + 0x2c) = local_4;
   return;
 }

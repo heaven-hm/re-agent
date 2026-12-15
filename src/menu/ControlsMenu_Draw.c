@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Draw
  * Module    : menu
- * Signature : void ControlsMenu_Draw(float parameter1)
+ * Signature : void ControlsMenu_Draw(float arg1)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "menu.h"
 
-void ControlsMenu_Draw(float parameter1)
+void ControlsMenu_Draw(float arg1)
 {
-  int32_t integerValue1;
-  uint16_t unsignedValue2;
-  int32_t integerValue3;
+  int32_t iVal1;
+  uint16_t uVal2;
+  int32_t iVal3;
 
-  integerValue1 = (int32_t)parameter1;
-  integerValue3 = MenuManager_GetFade(*(uint32_t *)((int32_t)parameter1 + 0x44));
-  parameter1 = (float)(integerValue3 + -8) * 0.125;
-  if (parameter1 <= 0.0) {
-    parameter1 = 0.0;
+  iVal1 = (int32_t)arg1;
+  iVal3 = MenuManager_GetFade(*(uint32_t *)((int32_t)arg1 + 0x44));
+  arg1 = (float)(iVal3 + -8) * 0.125;
+  if (arg1 <= 0.0) {
+    arg1 = 0.0;
   }
-  unsignedValue2 = MenuWindow_GetType();
-  integerValue3 = Screen_GetDrawEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue2 + integerValue3 * 0x180])(integerValue1);
-  ControlsMenu_DrawFrame(integerValue1,parameter1);
-  ControlsMenu_DrawList(integerValue1,parameter1);
+  uVal2 = MenuWindow_GetType();
+  iVal3 = Screen_GetDrawEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal2 + iVal3 * 0x180])(iVal1);
+  ControlsMenu_DrawFrame(iVal1,arg1);
+  ControlsMenu_DrawList(iVal1,arg1);
   return;
 }

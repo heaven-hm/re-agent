@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_AlertOthers
  * Module    : ai
- * Signature : void AICombat_AlertOthers(int32_t parameter1)
+ * Signature : void AICombat_AlertOthers(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "ai.h"
 
-void AICombat_AlertOthers(int32_t parameter1)
+void AICombat_AlertOthers(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t localValue_1c;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  uint32_t uVal1;
+  uint32_t local_1c;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  uint32_t local_c;
+  uint32_t local_8;
+  uint32_t local_4;
 
-  localValue_1c = 5;
-  localValue_14 = 0x26;
-  localValue_10 = 0x46e00000;
-  unsignedValue1 = *(uint32_t *)(parameter1 + 0x14);
-  localValue_18 = Human_GetTeam(unsignedValue1);
-  localValue_c = DynCubeObj_GetPosition(unsignedValue1);
-  localValue_4 = **(uint32_t **)(*(int32_t *)(parameter1 + 0x3de4) + 8);
-  localValue_8 = unsignedValue1;
-  HumanAI_Broadcast(&localValue_1c);
+  local_1c = 5;
+  local_14 = 0x26;
+  local_10 = 0x46e00000;
+  uVal1 = *(uint32_t *)(arg1 + 0x14);
+  local_18 = Human_GetTeam(uVal1);
+  local_c = DynCubeObj_GetPosition(uVal1);
+  local_4 = **(uint32_t **)(*(int32_t *)(arg1 + 0x3de4) + 8);
+  local_8 = uVal1;
+  HumanAI_Broadcast(&local_1c);
   return;
 }

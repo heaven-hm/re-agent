@@ -3,7 +3,7 @@
  *
  * Name      : Iff_FindForm
  * Module    : iff
- * Signature : uint32_t * Iff_FindForm(uint32_t *parameter1,int32_t parameter2)
+ * Signature : uint32_t * Iff_FindForm(uint32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "iff.h"
 
-uint32_t * Iff_FindForm(uint32_t *parameter1,int32_t parameter2)
+uint32_t * Iff_FindForm(uint32_t *arg1,int32_t arg2)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
   do {
-    if (parameter1 == (uint32_t *)0x0) {
+    if (arg1 == (uint32_t *)0x0) {
       return (uint32_t *)0x0;
     }
-    if (parameter1[4] == 0x464f524d) {
-      if (parameter1[5] == parameter2) {
-        return parameter1;
+    if (arg1[4] == 0x464f524d) {
+      if (arg1[5] == arg2) {
+        return arg1;
       }
-      if ((parameter1[2] != 0) &&
-         (unsignedPointer1 = (uint32_t *)Iff_FindForm(parameter1[2],parameter2), unsignedPointer1 != (uint32_t *)0x0)) {
-        return unsignedPointer1;
+      if ((arg1[2] != 0) &&
+         (uPtr1 = (uint32_t *)Iff_FindForm(arg1[2],arg2), uPtr1 != (uint32_t *)0x0)) {
+        return uPtr1;
       }
     }
-    else if (parameter1[5] == parameter2) {
-      return parameter1;
+    else if (arg1[5] == arg2) {
+      return arg1;
     }
-    parameter1 = (uint32_t *)*parameter1;
+    arg1 = (uint32_t *)*arg1;
   } while( true );
 }

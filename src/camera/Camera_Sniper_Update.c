@@ -3,7 +3,7 @@
  *
  * Name      : Camera_Sniper_Update
  * Module    : camera
- * Signature : void Camera_Sniper_Update(int32_t parameter1)
+ * Signature : void Camera_Sniper_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "camera.h"
 
-void Camera_Sniper_Update(int32_t parameter1)
+void Camera_Sniper_Update(int32_t arg1)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
+  float fVal1;
+  int32_t iVal2;
+  int32_t iVal3;
 
-  integerValue2 = Profile_GetActive();
-  if (*(float *)(parameter1 + 0x114) <= *(float *)(parameter1 + 0x110)) {
-    if ((*(float *)(parameter1 + 0x114) < *(float *)(parameter1 + 0x110)) &&
-       (floatValue1 = *(float *)(parameter1 + 0x110) - 341.33334, *(float *)(parameter1 + 0x110) = floatValue1,
-       floatValue1 < *(float *)(parameter1 + 0x114))) {
-      *(uint32_t *)(parameter1 + 0x110) = *(uint32_t *)(parameter1 + 0x114);
+  iVal2 = Profile_GetActive();
+  if (*(float *)(arg1 + 0x114) <= *(float *)(arg1 + 0x110)) {
+    if ((*(float *)(arg1 + 0x114) < *(float *)(arg1 + 0x110)) &&
+       (fVal1 = *(float *)(arg1 + 0x110) - 341.33334, *(float *)(arg1 + 0x110) = fVal1,
+       fVal1 < *(float *)(arg1 + 0x114))) {
+      *(uint32_t *)(arg1 + 0x110) = *(uint32_t *)(arg1 + 0x114);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x110) + 341.33334;
-    *(float *)(parameter1 + 0x110) = floatValue1;
-    if (*(float *)(parameter1 + 0x114) < floatValue1) {
-      *(uint32_t *)(parameter1 + 0x110) = *(uint32_t *)(parameter1 + 0x114);
+    fVal1 = *(float *)(arg1 + 0x110) + 341.33334;
+    *(float *)(arg1 + 0x110) = fVal1;
+    if (*(float *)(arg1 + 0x114) < fVal1) {
+      *(uint32_t *)(arg1 + 0x110) = *(uint32_t *)(arg1 + 0x114);
     }
   }
-  integerValue3 = Game_CheatKeyDown(0x49);
-  if (integerValue3 != 0) {
-    *(float *)(parameter1 + 0x114) = *(float *)(parameter1 + 0x114) - 512.0;
+  iVal3 = Game_CheatKeyDown(0x49);
+  if (iVal3 != 0) {
+    *(float *)(arg1 + 0x114) = *(float *)(arg1 + 0x114) - 512.0;
   }
-  integerValue3 = Game_CheatKeyDown(0x51);
-  if (integerValue3 != 0) {
-    *(float *)(parameter1 + 0x114) = *(float *)(parameter1 + 0x114) + 512.0;
+  iVal3 = Game_CheatKeyDown(0x51);
+  if (iVal3 != 0) {
+    *(float *)(arg1 + 0x114) = *(float *)(arg1 + 0x114) + 512.0;
   }
-  floatValue1 = globalData_00bc20f8;
-  if (*(int32_t *)(integerValue2 + 0x538) != 0) {
-    floatValue1 = -globalData_00bc20f8;
+  fVal1 = globalData_00bc20f8;
+  if (*(int32_t *)(iVal2 + 0x538) != 0) {
+    fVal1 = -globalData_00bc20f8;
   }
-  floatValue1 = floatValue1 * 0.69813174 + *(float *)(parameter1 + 0x108);
-  *(float *)(parameter1 + 0x108) = floatValue1;
-  if (-1.3089969 <= floatValue1) {
-    if (1.3089969 < floatValue1) {
-      *(uint32_t *)(parameter1 + 0x108) = 0x3fa78d36;
+  fVal1 = fVal1 * 0.69813174 + *(float *)(arg1 + 0x108);
+  *(float *)(arg1 + 0x108) = fVal1;
+  if (-1.3089969 <= fVal1) {
+    if (1.3089969 < fVal1) {
+      *(uint32_t *)(arg1 + 0x108) = 0x3fa78d36;
     }
   }
   else {
-    *(uint32_t *)(parameter1 + 0x108) = 0xbfa78d36;
+    *(uint32_t *)(arg1 + 0x108) = 0xbfa78d36;
   }
-  *(float *)(parameter1 + 0x10c) = globalData_00bc20f4 * -0.69813174 + *(float *)(parameter1 + 0x10c);
+  *(float *)(arg1 + 0x10c) = globalData_00bc20f4 * -0.69813174 + *(float *)(arg1 + 0x10c);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Mp5sd_Use
  * Module    : mp
- * Signature : void Mp5sd_Use(int32_t parameter1,float parameter2)
+ * Signature : void Mp5sd_Use(int32_t arg1,float arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "mp.h"
 
-void Mp5sd_Use(int32_t parameter1,float parameter2)
+void Mp5sd_Use(int32_t arg1,float arg2)
 {
-  float floatValue1;
-  float floatValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  float *floatPointer5;
-  bool byteValue6;
-  uint32_t unsignedValue7;
-  uint32_t unsignedValue8;
-  long double floatValue9;
+  float fVal1;
+  float fVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  float *fPtr5;
+  bool bVal6;
+  uint32_t uVal7;
+  uint32_t uVal8;
+  long double fVal9;
 
-  integerValue3 = *(int32_t *)((int32_t)parameter2 + 0x2c);
-  integerValue4 = *(int32_t *)(integerValue3 + 0x4ec);
-  floatPointer5 = *(float **)(*(int32_t *)(parameter1 + 0x128) + 0x6e4);
-  unsignedValue7 = Human_GetEvent0();
-  unsignedValue8 = Gun_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (unsignedValue8 & 0xffff)])(parameter1,parameter2);
-  if (*(int32_t *)((int32_t)parameter2 + 0x14) == 0) {
-    floatValue9 = (long double)fptan((long double)0.7853981852531433);
-    *(float *)(integerValue4 + 0x1e4) = (float)floatValue9;
-    floatValue9 = (long double)fptan((long double)0.5235987901687622);
-    *(float *)(integerValue4 + 0x1e8) = (float)floatValue9;
-    *(uint32_t *)(parameter1 + 0x1b0) = 0;
+  iVal3 = *(int32_t *)((int32_t)arg2 + 0x2c);
+  iVal4 = *(int32_t *)(iVal3 + 0x4ec);
+  fPtr5 = *(float **)(*(int32_t *)(arg1 + 0x128) + 0x6e4);
+  uVal7 = Human_GetEvent0();
+  uVal8 = Gun_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uVal8 & 0xffff)])(arg1,arg2);
+  if (*(int32_t *)((int32_t)arg2 + 0x14) == 0) {
+    fVal9 = (long double)fptan((long double)0.7853981852531433);
+    *(float *)(iVal4 + 0x1e4) = (float)fVal9;
+    fVal9 = (long double)fptan((long double)0.5235987901687622);
+    *(float *)(iVal4 + 0x1e8) = (float)fVal9;
+    *(uint32_t *)(arg1 + 0x1b0) = 0;
     return;
   }
-  floatValue1 = *(float *)(integerValue4 + 0x1e4);
-  parameter2 = *(float *)(integerValue4 + 0x1e8);
-  byteValue6 = *(float *)(integerValue3 + 0x1cc) != 0.0;
-  if (*(int32_t *)(parameter1 + 0x1b0) == 0) {
-    if ((byteValue6) && (*(float *)(integerValue3 + 300) == 0.0)) {
-      *(uint32_t *)(parameter1 + 0x1b0) = 1;
+  fVal1 = *(float *)(iVal4 + 0x1e4);
+  arg2 = *(float *)(iVal4 + 0x1e8);
+  bVal6 = *(float *)(iVal3 + 0x1cc) != 0.0;
+  if (*(int32_t *)(arg1 + 0x1b0) == 0) {
+    if ((bVal6) && (*(float *)(iVal3 + 300) == 0.0)) {
+      *(uint32_t *)(arg1 + 0x1b0) = 1;
     }
-    floatValue9 = (long double)fptan((long double)0.7853981852531433);
-    floatValue2 = (float)floatValue9;
-    if (floatValue1 < floatValue2) {
-      floatValue1 = floatValue1 * 1.25;
-      parameter2 = parameter2 * 1.25;
+    fVal9 = (long double)fptan((long double)0.7853981852531433);
+    fVal2 = (float)fVal9;
+    if (fVal1 < fVal2) {
+      fVal1 = fVal1 * 1.25;
+      arg2 = arg2 * 1.25;
     }
-    if (floatValue1 <= floatValue2) goto label_00473c2d;
-    floatValue9 = (long double)fptan((long double)0.5235987901687622);
-    floatValue1 = floatValue2;
+    if (fVal1 <= fVal2) goto label_00473c2d;
+    fVal9 = (long double)fptan((long double)0.5235987901687622);
+    fVal1 = fVal2;
   }
   else {
-    if ((byteValue6) && (*(float *)(integerValue3 + 300) == 0.0)) {
-      *(uint32_t *)(parameter1 + 0x1b0) = 0;
+    if ((bVal6) && (*(float *)(iVal3 + 300) == 0.0)) {
+      *(uint32_t *)(arg1 + 0x1b0) = 0;
     }
-    if (floatValue1 <= *floatPointer5) goto label_00473c2d;
-    floatValue9 = (long double)parameter2 * (long double)0.8;
-    floatValue1 = floatValue1 * 0.8;
+    if (fVal1 <= *fPtr5) goto label_00473c2d;
+    fVal9 = (long double)arg2 * (long double)0.8;
+    fVal1 = fVal1 * 0.8;
   }
-  parameter2 = (float)floatValue9;
+  arg2 = (float)fVal9;
 label_00473c2d:
-  *(float *)(integerValue4 + 0x1e4) = floatValue1;
-  *(float *)(integerValue4 + 0x1e8) = parameter2;
+  *(float *)(iVal4 + 0x1e4) = fVal1;
+  *(float *)(iVal4 + 0x1e8) = arg2;
   return;
 }

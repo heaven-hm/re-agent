@@ -3,7 +3,7 @@
  *
  * Name      : Tga_WriteHeader
  * Module    : core
- * Signature : void Tga_WriteHeader(int32_t parameter1,uint8_t *parameter2,uint16_t parameter3,uint16_t parameter4)
+ * Signature : void Tga_WriteHeader(int32_t arg1,uint8_t *arg2,uint16_t arg3,uint16_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "core.h"
 
-void Tga_WriteHeader(int32_t parameter1,uint8_t *parameter2,uint16_t parameter3,uint16_t parameter4)
+void Tga_WriteHeader(int32_t arg1,uint8_t *arg2,uint16_t arg3,uint16_t arg4)
 {
-  *(uint16_t *)(parameter2 + 0xc) = parameter3;
-  *(uint16_t *)(parameter2 + 0xe) = parameter4;
-  *parameter2 = 0;
-  parameter2[1] = 0;
-  parameter2[2] = 2;
-  parameter2[3] = 0;
-  parameter2[4] = 0;
-  parameter2[5] = 0;
-  parameter2[6] = 0;
-  parameter2[7] = 0;
-  *(uint16_t *)(parameter2 + 8) = 0;
-  *(uint16_t *)(parameter2 + 10) = 0;
-  parameter2[0x10] = 0x18;
-  parameter2[0x11] = 0x20;
-  if (parameter1 != 0) {
-    File_Write(parameter1,parameter2,0x12);
+  *(uint16_t *)(arg2 + 0xc) = arg3;
+  *(uint16_t *)(arg2 + 0xe) = arg4;
+  *arg2 = 0;
+  arg2[1] = 0;
+  arg2[2] = 2;
+  arg2[3] = 0;
+  arg2[4] = 0;
+  arg2[5] = 0;
+  arg2[6] = 0;
+  arg2[7] = 0;
+  *(uint16_t *)(arg2 + 8) = 0;
+  *(uint16_t *)(arg2 + 10) = 0;
+  arg2[0x10] = 0x18;
+  arg2[0x11] = 0x20;
+  if (arg1 != 0) {
+    File_Write(arg1,arg2,0x12);
   }
   return;
 }

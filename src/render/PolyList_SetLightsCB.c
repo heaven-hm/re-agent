@@ -17,59 +17,59 @@
 
 void PolyList_SetLightsCB(void)
 {
-  float *floatPointer1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  int32_t *pointerValue7;
-  uint32_t stackArray_ac [4];
-  uint32_t stackUnsignedValue_9c;
-  uint32_t stackUnsignedValue_98;
-  uint32_t stackUnsignedValue_94;
+  float *fPtr1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  int32_t *ptrVal7;
+  uint32_t stackArr_ac [4];
+  uint32_t stackU_9c;
+  uint32_t stackU_98;
+  uint32_t stackU_94;
   float afStack_68 [16];
-  float stackFloatValue_28;
-  float stackFloatValue_24;
-  float stackFloatValue_20;
+  float stackF_28;
+  float stackF_24;
+  float stackF_20;
 
-  integerValue3 = 0;
-  floatPointer1 = afStack_68;
-  for (integerValue2 = 0x1a; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *floatPointer1 = 0.0;
-    floatPointer1 = floatPointer1 + 1;
+  iVal3 = 0;
+  fPtr1 = afStack_68;
+  for (iVal2 = 0x1a; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *fPtr1 = 0.0;
+    fPtr1 = fPtr1 + 1;
   }
   if (0 < globalData_00b041e8) {
     do {
       afStack_68[0] = 4.2039e-45;
-      integerValue2 = *(int32_t *)(globalData_00b041e4 + integerValue3 * 4) * globalData_00b041f0;
-      afStack_68[1] = globalData_00bcabec * *(float *)(integerValue2 + 0xc + globalData_00b041e0);
-      afStack_68[2] = globalData_00bcabec * *(float *)(integerValue2 + 0x10 + globalData_00b041e0);
-      floatPointer1 = (float *)(integerValue2 + globalData_00b041e0);
-      afStack_68[3] = globalData_00bcabec * floatPointer1[5];
-      stackFloatValue_28 = -*floatPointer1;
-      stackFloatValue_24 = -floatPointer1[1];
-      stackFloatValue_20 = -floatPointer1[2];
-      (**(CodePointer **)(*globalData_005ca114 + 0x48))(globalData_005ca114,integerValue3,afStack_68);
-      (**(CodePointer **)(*globalData_005ca114 + 0xb0))(globalData_005ca114,integerValue3,1);
-      integerValue3 = integerValue3 + 1;
-    } while (integerValue3 < globalData_00b041e8);
+      iVal2 = *(int32_t *)(globalData_00b041e4 + iVal3 * 4) * globalData_00b041f0;
+      afStack_68[1] = globalData_00bcabec * *(float *)(iVal2 + 0xc + globalData_00b041e0);
+      afStack_68[2] = globalData_00bcabec * *(float *)(iVal2 + 0x10 + globalData_00b041e0);
+      fPtr1 = (float *)(iVal2 + globalData_00b041e0);
+      afStack_68[3] = globalData_00bcabec * fPtr1[5];
+      stackF_28 = -*fPtr1;
+      stackF_24 = -fPtr1[1];
+      stackF_20 = -fPtr1[2];
+      (**(CodePointer **)(*globalData_005ca114 + 0x48))(globalData_005ca114,iVal3,afStack_68);
+      (**(CodePointer **)(*globalData_005ca114 + 0xb0))(globalData_005ca114,iVal3,1);
+      iVal3 = iVal3 + 1;
+    } while (iVal3 < globalData_00b041e8);
   }
-  unsignedPointer4 = stackArray_ac;
-  for (integerValue2 = 0x11; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer4 = 0;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  uPtr4 = stackArr_ac;
+  for (iVal2 = 0x11; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr4 = 0;
+    uPtr4 = uPtr4 + 1;
   }
-  unsignedPointer4 = stackArray_ac;
-  stackArray_ac[0] = 0x3f800000;
-  stackArray_ac[1] = 0x3f800000;
-  stackArray_ac[2] = 0x3f800000;
-  stackUnsignedValue_9c = 0x3f800000;
-  stackUnsignedValue_98 = 0x3f800000;
-  stackUnsignedValue_94 = 0x3f800000;
-  pointerValue7 = globalData_005ca114;
+  uPtr4 = stackArr_ac;
+  stackArr_ac[0] = 0x3f800000;
+  stackArr_ac[1] = 0x3f800000;
+  stackArr_ac[2] = 0x3f800000;
+  stackU_9c = 0x3f800000;
+  stackU_98 = 0x3f800000;
+  stackU_94 = 0x3f800000;
+  ptrVal7 = globalData_005ca114;
   (**(CodePointer **)(*globalData_005ca114 + 0x40))();
-  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x88,1,pointerValue7,unsignedPointer4);
+  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x88,1,ptrVal7,uPtr4);
   (**(CodePointer **)(*globalData_005ca114 + 0x50))
             (globalData_005ca114,0x22,
              (int32_t)(int64_t)ROUND(globalData_00b818f4 * 255.0) +
@@ -78,11 +78,11 @@ void PolyList_SetLightsCB(void)
   (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x26,globalData_00b46d04);
   (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x23,0);
   (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x8c,3);
-  unsignedValue5 = 0x1c;
-  unsignedValue6 = globalData_005470b4;
-  pointerValue7 = globalData_005ca114;
+  uVal5 = 0x1c;
+  uVal6 = globalData_005470b4;
+  ptrVal7 = globalData_005ca114;
   (**(CodePointer **)(*globalData_005ca114 + 0x50))();
-  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x1d,0,pointerValue7,unsignedValue5,unsignedValue6);
+  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x1d,0,ptrVal7,uVal5,uVal6);
   (**(CodePointer **)(*globalData_005ca114 + 0x50))
             (globalData_005ca114,0x8b,
              ((int32_t)(int64_t)ROUND(globalData_00b818ac * 255.0) << 8 |

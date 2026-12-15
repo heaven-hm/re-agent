@@ -3,7 +3,7 @@
  *
  * Name      : Door_CheckUse
  * Module    : world
- * Signature : void Door_CheckUse(int32_t parameter1,int32_t parameter2)
+ * Signature : void Door_CheckUse(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,56 +15,56 @@
  */
 #include "world.h"
 
-void Door_CheckUse(int32_t parameter1,int32_t parameter2)
+void Door_CheckUse(int32_t arg1,int32_t arg2)
 {
-  double doubleValue1;
-  double doubleValue2;
-  double doubleValue3;
-  char characterValue4;
-  double stackDoubleValue_48;
-  double stackDoubleValue_40;
-  double stackDoubleValue_38;
-  double stackDoubleValue_30;
-  double stackDoubleValue_20;
-  double stackDoubleValue_10;
-  double stackDoubleValue_8;
+  double dVal1;
+  double dVal2;
+  double dVal3;
+  char cVal4;
+  double stackD_48;
+  double stackD_40;
+  double stackD_38;
+  double stackD_30;
+  double stackD_20;
+  double stackD_10;
+  double stackD_8;
 
-  characterValue4 = Door_IsLocked(parameter1);
-  if (characterValue4 != '\0') {
-    characterValue4 = Door_IsLocked(parameter1);
-    if (characterValue4 == '\0') {
+  cVal4 = Door_IsLocked(arg1);
+  if (cVal4 != '\0') {
+    cVal4 = Door_IsLocked(arg1);
+    if (cVal4 == '\0') {
       return;
     }
-    characterValue4 = Door_IsPickable(parameter1);
-    if (characterValue4 == '\0') {
+    cVal4 = Door_IsPickable(arg1);
+    if (cVal4 == '\0') {
       return;
     }
   }
-  Model_GetPoint(&stackDoubleValue_48,parameter1,0);
-  stackDoubleValue_48 = stackDoubleValue_48 + *(double *)(parameter1 + 0x20);
-  stackDoubleValue_40 = stackDoubleValue_40 + *(double *)(parameter1 + 0x28);
-  stackDoubleValue_38 = stackDoubleValue_38 + *(double *)(parameter1 + 0x30);
-  doubleValue1 = *(double *)(parameter2 + 8) - stackDoubleValue_48;
-  doubleValue3 = *(double *)(parameter2 + 0x10) - stackDoubleValue_40;
-  doubleValue2 = *(double *)(parameter2 + 0x18) - stackDoubleValue_38;
-  stackDoubleValue_30 = (double)*(float *)(parameter1 + 0x70) * doubleValue1 +
-              (double)*(float *)(parameter1 + 0x88) * doubleValue2 +
-              (double)*(float *)(parameter1 + 0x7c) * doubleValue3;
-  stackDoubleValue_20 = (double)*(float *)(parameter1 + 0x78) * doubleValue1 +
-              (double)*(float *)(parameter1 + 0x90) * doubleValue2 +
-              (double)*(float *)(parameter1 + 0x84) * doubleValue3;
-  if ((((-4096.0 < stackDoubleValue_30) && (stackDoubleValue_30 < 1843.2)) && (-4096.0 < stackDoubleValue_20)) &&
-     (stackDoubleValue_20 < 4096.0)) {
-    UseQuery_Consider(parameter2,parameter1,&stackDoubleValue_48);
-    stackDoubleValue_10 = (double)(*(float *)(parameter1 + 0x7c) * (float)stackDoubleValue_30 +
-                        *(float *)(parameter1 + 0x84) * (float)stackDoubleValue_20);
-    stackDoubleValue_8 = (double)(*(float *)(parameter1 + 0x88) * (float)stackDoubleValue_30 +
-                       *(float *)(parameter1 + 0x90) * (float)stackDoubleValue_20);
-    stackDoubleValue_48 = (double)(*(float *)(parameter1 + 0x70) * (float)stackDoubleValue_30 +
-                         *(float *)(parameter1 + 0x78) * (float)stackDoubleValue_20 + (float)stackDoubleValue_48);
-    stackDoubleValue_40 = stackDoubleValue_10 + stackDoubleValue_40;
-    stackDoubleValue_38 = stackDoubleValue_8 + stackDoubleValue_38;
-    UseQuery_Consider(parameter2,parameter1,&stackDoubleValue_48);
+  Model_GetPoint(&stackD_48,arg1,0);
+  stackD_48 = stackD_48 + *(double *)(arg1 + 0x20);
+  stackD_40 = stackD_40 + *(double *)(arg1 + 0x28);
+  stackD_38 = stackD_38 + *(double *)(arg1 + 0x30);
+  dVal1 = *(double *)(arg2 + 8) - stackD_48;
+  dVal3 = *(double *)(arg2 + 0x10) - stackD_40;
+  dVal2 = *(double *)(arg2 + 0x18) - stackD_38;
+  stackD_30 = (double)*(float *)(arg1 + 0x70) * dVal1 +
+              (double)*(float *)(arg1 + 0x88) * dVal2 +
+              (double)*(float *)(arg1 + 0x7c) * dVal3;
+  stackD_20 = (double)*(float *)(arg1 + 0x78) * dVal1 +
+              (double)*(float *)(arg1 + 0x90) * dVal2 +
+              (double)*(float *)(arg1 + 0x84) * dVal3;
+  if ((((-4096.0 < stackD_30) && (stackD_30 < 1843.2)) && (-4096.0 < stackD_20)) &&
+     (stackD_20 < 4096.0)) {
+    UseQuery_Consider(arg2,arg1,&stackD_48);
+    stackD_10 = (double)(*(float *)(arg1 + 0x7c) * (float)stackD_30 +
+                        *(float *)(arg1 + 0x84) * (float)stackD_20);
+    stackD_8 = (double)(*(float *)(arg1 + 0x88) * (float)stackD_30 +
+                       *(float *)(arg1 + 0x90) * (float)stackD_20);
+    stackD_48 = (double)(*(float *)(arg1 + 0x70) * (float)stackD_30 +
+                         *(float *)(arg1 + 0x78) * (float)stackD_20 + (float)stackD_48);
+    stackD_40 = stackD_10 + stackD_40;
+    stackD_38 = stackD_8 + stackD_38;
+    UseQuery_Consider(arg2,arg1,&stackD_48);
   }
   return;
 }

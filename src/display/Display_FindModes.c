@@ -3,7 +3,7 @@
  *
  * Name      : Display_FindModes
  * Module    : display
- * Signature : int32_t Display_FindModes(int32_t parameter1,uint8_t parameter2,CodePointer *parameter3)
+ * Signature : int32_t Display_FindModes(int32_t arg1,uint8_t arg2,CodePointer *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "display.h"
 
-int32_t Display_FindModes(int32_t parameter1,uint8_t parameter2,CodePointer *parameter3)
+int32_t Display_FindModes(int32_t arg1,uint8_t arg2,CodePointer *arg3)
 {
-  bool byteValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t *pointerValue4;
-  int32_t localValue_4;
+  bool bVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t *ptrVal4;
+  int32_t local_4;
 
-  integerValue2 = 0;
-  integerValue3 = 0;
-  localValue_4 = 0;
+  iVal2 = 0;
+  iVal3 = 0;
+  local_4 = 0;
   if (globalData_00c10384 < 1) {
     return 0;
   }
-  pointerValue4 = &globalData_00bcae28;
+  ptrVal4 = &globalData_00bcae28;
   do {
-    byteValue1 = true;
-    if (parameter1 == 0) {
+    bVal1 = true;
+    if (arg1 == 0) {
 label_004919ec:
-      if (parameter3 != (CodePointer *)0x0) {
-        (*parameter3)(pointerValue4 + -2);
-        integerValue2 = localValue_4;
+      if (arg3 != (CodePointer *)0x0) {
+        (*arg3)(ptrVal4 + -2);
+        iVal2 = local_4;
       }
-      integerValue2 = integerValue2 + 1;
-      localValue_4 = integerValue2;
+      iVal2 = iVal2 + 1;
+      local_4 = iVal2;
     }
     else {
-      if (((parameter2 & 1) != 0) && (*(int32_t *)(parameter1 + 4) != pointerValue4[-1])) {
-        byteValue1 = false;
+      if (((arg2 & 1) != 0) && (*(int32_t *)(arg1 + 4) != ptrVal4[-1])) {
+        bVal1 = false;
       }
-      if (((parameter2 & 2) != 0) && (*(int32_t *)(parameter1 + 8) != *pointerValue4)) {
-        byteValue1 = false;
+      if (((arg2 & 2) != 0) && (*(int32_t *)(arg1 + 8) != *ptrVal4)) {
+        bVal1 = false;
       }
-      if (((parameter2 & 4) != 0) && (*(int32_t *)(parameter1 + 0x10) != pointerValue4[2])) {
-        byteValue1 = false;
+      if (((arg2 & 4) != 0) && (*(int32_t *)(arg1 + 0x10) != ptrVal4[2])) {
+        bVal1 = false;
       }
-      if ((((parameter2 & 8) == 0) || (*(int32_t *)(parameter1 + 0x18) == pointerValue4[4])) && (byteValue1))
+      if ((((arg2 & 8) == 0) || (*(int32_t *)(arg1 + 0x18) == ptrVal4[4])) && (bVal1))
       goto label_004919ec;
     }
-    integerValue3 = integerValue3 + 1;
-    pointerValue4 = pointerValue4 + 0x47;
-    if (globalData_00c10384 <= integerValue3) {
-      return integerValue2;
+    iVal3 = iVal3 + 1;
+    ptrVal4 = ptrVal4 + 0x47;
+    if (globalData_00c10384 <= iVal3) {
+      return iVal2;
     }
   } while( true );
 }

@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_DrawLine
  * Module    : menu
- * Signature : void StatusMessageScreen_DrawLine(int32_t parameter1,int32_t parameter2,float parameter3,float parameter4)
+ * Signature : void StatusMessageScreen_DrawLine(int32_t arg1,int32_t arg2,float arg3,float arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,42 +15,42 @@
  */
 #include "menu.h"
 
-void StatusMessageScreen_DrawLine(int32_t parameter1,int32_t parameter2,float parameter3,float parameter4)
+void StatusMessageScreen_DrawLine(int32_t arg1,int32_t arg2,float arg3,float arg4)
 {
-  float floatValue1;
-  float floatValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t *pointerValue5;
+  float fVal1;
+  float fVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t *ptrVal5;
 
-  floatValue2 = parameter4;
-  floatValue1 = parameter3;
+  fVal2 = arg4;
+  fVal1 = arg3;
   Display_GetMode();
   Display_GetMode();
-  integerValue4 = parameter1 + parameter2 * 0x102c;
-  integerValue3 = *(int32_t *)(parameter1 + 0x3c + parameter2 * 0x102c);
-  if ((integerValue3 != 0) && (9 < *(int32_t *)(integerValue4 + 0x24))) {
-    Draw_Sprite(integerValue3,parameter3,parameter4,0x43000000,0x43000000,0x43000000,0,0,0);
+  iVal4 = arg1 + arg2 * 0x102c;
+  iVal3 = *(int32_t *)(arg1 + 0x3c + arg2 * 0x102c);
+  if ((iVal3 != 0) && (9 < *(int32_t *)(iVal4 + 0x24))) {
+    Draw_Sprite(iVal3,arg3,arg4,0x43000000,0x43000000,0x43000000,0,0,0);
   }
-  if (*(int32_t *)(integerValue4 + 0x3c) != 0) {
-    integerValue3 = Sprite_Width(*(int32_t *)(integerValue4 + 0x3c));
-    parameter3 = (float)integerValue3 + parameter3;
+  if (*(int32_t *)(iVal4 + 0x3c) != 0) {
+    iVal3 = Sprite_Width(*(int32_t *)(iVal4 + 0x3c));
+    arg3 = (float)iVal3 + arg3;
   }
-  pointerValue5 = (int32_t *)(integerValue4 + 0x30);
-  integerValue4 = 3;
-  parameter4 = parameter4 + 2.0;
+  ptrVal5 = (int32_t *)(iVal4 + 0x30);
+  iVal4 = 3;
+  arg4 = arg4 + 2.0;
   do {
-    *(uint32_t *)(*pointerValue5 + 0x14) = 0;
-    *(uint32_t *)(*pointerValue5 + 0x18) = 0x42f00000;
-    *(uint32_t *)(*pointerValue5 + 0x1c) = 0;
-    *(float *)(*pointerValue5 + 4) = parameter3 + 3.0;
-    *(float *)(*pointerValue5 + 8) = parameter4;
-    Text_DrawAlt(*pointerValue5);
-    integerValue3 = Text_GetHeight(*pointerValue5);
-    pointerValue5 = pointerValue5 + 1;
-    integerValue4 = integerValue4 + -1;
-    parameter4 = (float)integerValue3 + parameter4;
-  } while (integerValue4 != 0);
-  StatusMessageScreen_DrawBox(parameter1,parameter2,floatValue1,floatValue2,0);
+    *(uint32_t *)(*ptrVal5 + 0x14) = 0;
+    *(uint32_t *)(*ptrVal5 + 0x18) = 0x42f00000;
+    *(uint32_t *)(*ptrVal5 + 0x1c) = 0;
+    *(float *)(*ptrVal5 + 4) = arg3 + 3.0;
+    *(float *)(*ptrVal5 + 8) = arg4;
+    Text_DrawAlt(*ptrVal5);
+    iVal3 = Text_GetHeight(*ptrVal5);
+    ptrVal5 = ptrVal5 + 1;
+    iVal4 = iVal4 + -1;
+    arg4 = (float)iVal3 + arg4;
+  } while (iVal4 != 0);
+  StatusMessageScreen_DrawBox(arg1,arg2,fVal1,fVal2,0);
   return;
 }

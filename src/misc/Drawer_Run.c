@@ -3,7 +3,7 @@
  *
  * Name      : Drawer_Run
  * Module    : misc
- * Signature : void Drawer_Run(int32_t parameter1)
+ * Signature : void Drawer_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,65 +15,65 @@
  */
 #include "misc.h"
 
-void Drawer_Run(int32_t parameter1)
+void Drawer_Run(int32_t arg1)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  long double floatValue4;
-  double stackDoubleValue_18;
-  double stackDoubleValue_10;
-  double stackDoubleValue_8;
+  float fVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  long double fVal4;
+  double stackD_18;
+  double stackD_10;
+  double stackD_8;
 
-  integerValue2 = *(int32_t *)(parameter1 + 0x130);
-  if ((*(char *)(integerValue2 + 0x11c) != '\0') &&
-     (floatValue1 = *(float *)(parameter1 + 0x154) + 153.6, *(float *)(parameter1 + 0x154) = floatValue1,
-     1843.2 < floatValue1)) {
-    *(uint32_t *)(parameter1 + 0x154) = 0x44e66666;
-    *(uint8_t *)(integerValue2 + 0x130) = 0;
+  iVal2 = *(int32_t *)(arg1 + 0x130);
+  if ((*(char *)(iVal2 + 0x11c) != '\0') &&
+     (fVal1 = *(float *)(arg1 + 0x154) + 153.6, *(float *)(arg1 + 0x154) = fVal1,
+     1843.2 < fVal1)) {
+    *(uint32_t *)(arg1 + 0x154) = 0x44e66666;
+    *(uint8_t *)(iVal2 + 0x130) = 0;
   }
-  if ((*(char *)(integerValue2 + 0x11d) != '\0') &&
-     (floatValue1 = *(float *)(parameter1 + 0x154) - 102.4, *(float *)(parameter1 + 0x154) = floatValue1, floatValue1 < 0.0)
+  if ((*(char *)(iVal2 + 0x11d) != '\0') &&
+     (fVal1 = *(float *)(arg1 + 0x154) - 102.4, *(float *)(arg1 + 0x154) = fVal1, fVal1 < 0.0)
      ) {
-    *(uint32_t *)(parameter1 + 0x154) = 0;
-    *(uint8_t *)(integerValue2 + 0x130) = 0;
+    *(uint32_t *)(arg1 + 0x154) = 0;
+    *(uint8_t *)(iVal2 + 0x130) = 0;
   }
-  if (*(char *)(integerValue2 + 0x11e) != '\0') {
-    *(uint32_t *)(parameter1 + 0x154) = 0;
-    *(uint8_t *)(integerValue2 + 0x11e) = 0;
-    *(uint8_t *)(integerValue2 + 0x130) = 0;
+  if (*(char *)(iVal2 + 0x11e) != '\0') {
+    *(uint32_t *)(arg1 + 0x154) = 0;
+    *(uint8_t *)(iVal2 + 0x11e) = 0;
+    *(uint8_t *)(iVal2 + 0x130) = 0;
   }
-  stackDoubleValue_18 = (double)(*(float *)(parameter1 + 0x70) * *(float *)(parameter1 + 0x150) +
-                       *(float *)(parameter1 + 0x74) * *(float *)(parameter1 + 0x154) +
-                       *(float *)(parameter1 + 0x78) * *(float *)(parameter1 + 0x158) +
-                      (float)*(double *)(parameter1 + 0x138));
-  stackDoubleValue_10 = (double)(*(float *)(parameter1 + 0x7c) * *(float *)(parameter1 + 0x150) +
-                       *(float *)(parameter1 + 0x80) * *(float *)(parameter1 + 0x154) +
-                       *(float *)(parameter1 + 0x84) * *(float *)(parameter1 + 0x158) +
-                      (float)*(double *)(parameter1 + 0x140));
-  stackDoubleValue_8 = (double)(*(float *)(parameter1 + 0x88) * *(float *)(parameter1 + 0x150) +
-                      *(float *)(parameter1 + 0x8c) * *(float *)(parameter1 + 0x154) +
-                      *(float *)(parameter1 + 0x90) * *(float *)(parameter1 + 0x158) +
-                     (float)*(double *)(parameter1 + 0x148));
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  stackD_18 = (double)(*(float *)(arg1 + 0x70) * *(float *)(arg1 + 0x150) +
+                       *(float *)(arg1 + 0x74) * *(float *)(arg1 + 0x154) +
+                       *(float *)(arg1 + 0x78) * *(float *)(arg1 + 0x158) +
+                      (float)*(double *)(arg1 + 0x138));
+  stackD_10 = (double)(*(float *)(arg1 + 0x7c) * *(float *)(arg1 + 0x150) +
+                       *(float *)(arg1 + 0x80) * *(float *)(arg1 + 0x154) +
+                       *(float *)(arg1 + 0x84) * *(float *)(arg1 + 0x158) +
+                      (float)*(double *)(arg1 + 0x140));
+  stackD_8 = (double)(*(float *)(arg1 + 0x88) * *(float *)(arg1 + 0x150) +
+                      *(float *)(arg1 + 0x8c) * *(float *)(arg1 + 0x154) +
+                      *(float *)(arg1 + 0x90) * *(float *)(arg1 + 0x158) +
+                     (float)*(double *)(arg1 + 0x148));
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue4 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
-  unsignedValue3 = Game_GetWorld(parameter1,&stackDoubleValue_18,(float)(floatValue4 * (long double)floatValue1));
-  DynCube_Move(unsignedValue3);
+  fVal4 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
+  uVal3 = Game_GetWorld(arg1,&stackD_18,(float)(fVal4 * (long double)fVal1));
+  DynCube_Move(uVal3);
   return;
 }

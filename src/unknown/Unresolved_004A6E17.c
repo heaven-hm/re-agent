@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A6E17
  * Module    : unknown
- * Signature : int32_t Unresolved_004A6E17(char *parameter1)
+ * Signature : int32_t Unresolved_004A6E17(char *arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,93 +15,93 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004A6E17(char *parameter1)
+int32_t Unresolved_004A6E17(char *arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  uint8_t byteValue3;
-  uint32_t *unsignedPointer4;
-  char *codePointer5;
-  int32_t integerValue6;
-  char *codePointer7;
-  char *codePointer8;
-  int32_t integerValue9;
-  int32_t localValue_c;
-  int32_t localValue_8;
+  uint32_t uVal1;
+  uint32_t uVal2;
+  uint8_t bVal3;
+  uint32_t *uPtr4;
+  char *cPtr5;
+  int32_t iVal6;
+  char *cPtr7;
+  char *cPtr8;
+  int32_t iVal9;
+  int32_t local_c;
+  int32_t local_8;
 
-  unsignedPointer4 = (uint32_t *)parameter1;
-  unsignedValue1 = *(uint32_t *)((int32_t)parameter1 + 0x10);
-  if (*(int32_t *)((int32_t)parameter1 + 4) < 0) {
-    *(uint32_t *)((int32_t)parameter1 + 4) = 0;
+  uPtr4 = (uint32_t *)arg1;
+  uVal1 = *(uint32_t *)((int32_t)arg1 + 0x10);
+  if (*(int32_t *)((int32_t)arg1 + 4) < 0) {
+    *(uint32_t *)((int32_t)arg1 + 4) = 0;
   }
-  localValue_8 = Unresolved_004A6D7D(unsignedValue1,0,1);
-  if (localValue_8 < 0) {
+  local_8 = Unresolved_004A6D7D(uVal1,0,1);
+  if (local_8 < 0) {
 label_004a6ea1:
-    localValue_c = -1;
+    local_c = -1;
   }
   else {
-    unsignedValue2 = *(uint32_t *)((int32_t)parameter1 + 0xc);
-    if ((unsignedValue2 & 0x108) == 0) {
-      return localValue_8 - *(int32_t *)((int32_t)parameter1 + 4);
+    uVal2 = *(uint32_t *)((int32_t)arg1 + 0xc);
+    if ((uVal2 & 0x108) == 0) {
+      return local_8 - *(int32_t *)((int32_t)arg1 + 4);
     }
-    codePointer5 = *(char **)parameter1;
-    codePointer7 = *(char **)((int32_t)parameter1 + 8);
-    localValue_c = (int32_t)codePointer5 - (int32_t)codePointer7;
-    if ((unsignedValue2 & 3) == 0) {
-      if ((unsignedValue2 & 0x80) == 0) {
+    cPtr5 = *(char **)arg1;
+    cPtr7 = *(char **)((int32_t)arg1 + 8);
+    local_c = (int32_t)cPtr5 - (int32_t)cPtr7;
+    if ((uVal2 & 3) == 0) {
+      if ((uVal2 & 0x80) == 0) {
         _globalData_00936064 = 0x16;
         goto label_004a6ea1;
       }
     }
-    else if ((*(uint8_t *)((&globalData_00c32440)[(int32_t)unsignedValue1 >> 5] + 4 + (unsignedValue1 & 0x1f) * 8) & 0x80) != 0) {
-      for (codePointer8 = codePointer7; codePointer8 < codePointer5; codePointer8 = codePointer8 + 1) {
-        if (*codePointer8 == '\n') {
-          localValue_c = localValue_c + 1;
+    else if ((*(uint8_t *)((&globalData_00c32440)[(int32_t)uVal1 >> 5] + 4 + (uVal1 & 0x1f) * 8) & 0x80) != 0) {
+      for (cPtr8 = cPtr7; cPtr8 < cPtr5; cPtr8 = cPtr8 + 1) {
+        if (*cPtr8 == '\n') {
+          local_c = local_c + 1;
         }
       }
     }
-    if (localValue_8 != 0) {
-      if ((*(uint8_t *)((int32_t)parameter1 + 0xc) & 1) != 0) {
-        if (*(int32_t *)((int32_t)parameter1 + 4) == 0) {
-          localValue_c = 0;
+    if (local_8 != 0) {
+      if ((*(uint8_t *)((int32_t)arg1 + 0xc) & 1) != 0) {
+        if (*(int32_t *)((int32_t)arg1 + 4) == 0) {
+          local_c = 0;
         }
         else {
-          codePointer5 = codePointer5 + (*(int32_t *)((int32_t)parameter1 + 4) - (int32_t)codePointer7);
-          integerValue9 = (unsignedValue1 & 0x1f) * 8;
-          if ((*(uint8_t *)(integerValue9 + 4 + (&globalData_00c32440)[(int32_t)unsignedValue1 >> 5]) & 0x80) != 0) {
-            integerValue6 = Unresolved_004A6D7D(unsignedValue1,0,2);
-            if (integerValue6 == localValue_8) {
-              codePointer7 = *(char **)((int32_t)parameter1 + 8);
-              codePointer8 = codePointer7 + (int32_t)codePointer5;
-              parameter1 = codePointer5;
-              for (; codePointer7 < codePointer8; codePointer7 = codePointer7 + 1) {
-                if (*codePointer7 == '\n') {
-                  parameter1 = parameter1 + 1;
+          cPtr5 = cPtr5 + (*(int32_t *)((int32_t)arg1 + 4) - (int32_t)cPtr7);
+          iVal9 = (uVal1 & 0x1f) * 8;
+          if ((*(uint8_t *)(iVal9 + 4 + (&globalData_00c32440)[(int32_t)uVal1 >> 5]) & 0x80) != 0) {
+            iVal6 = Unresolved_004A6D7D(uVal1,0,2);
+            if (iVal6 == local_8) {
+              cPtr7 = *(char **)((int32_t)arg1 + 8);
+              cPtr8 = cPtr7 + (int32_t)cPtr5;
+              arg1 = cPtr5;
+              for (; cPtr7 < cPtr8; cPtr7 = cPtr7 + 1) {
+                if (*cPtr7 == '\n') {
+                  arg1 = arg1 + 1;
                 }
               }
-              byteValue3 = *(uint8_t *)((int32_t)unsignedPointer4 + 0xd) & 0x20;
+              bVal3 = *(uint8_t *)((int32_t)uPtr4 + 0xd) & 0x20;
             }
             else {
-              Unresolved_004A6D7D(unsignedValue1,localValue_8,0);
-              codePointer7 = (char *)0x200;
-              if ((((char *)0x200 < codePointer5) || ((*(uint32_t *)((int32_t)parameter1 + 0xc) & 8) == 0)) ||
-                 ((*(uint32_t *)((int32_t)parameter1 + 0xc) & 0x400) != 0)) {
-                codePointer7 = *(char **)((int32_t)parameter1 + 0x18);
+              Unresolved_004A6D7D(uVal1,local_8,0);
+              cPtr7 = (char *)0x200;
+              if ((((char *)0x200 < cPtr5) || ((*(uint32_t *)((int32_t)arg1 + 0xc) & 8) == 0)) ||
+                 ((*(uint32_t *)((int32_t)arg1 + 0xc) & 0x400) != 0)) {
+                cPtr7 = *(char **)((int32_t)arg1 + 0x18);
               }
-              byteValue3 = *(uint8_t *)(integerValue9 + 4 + (&globalData_00c32440)[(int32_t)unsignedValue1 >> 5]) & 4;
-              parameter1 = codePointer7;
+              bVal3 = *(uint8_t *)(iVal9 + 4 + (&globalData_00c32440)[(int32_t)uVal1 >> 5]) & 4;
+              arg1 = cPtr7;
             }
-            codePointer5 = parameter1;
-            if (byteValue3 != 0) {
-              codePointer5 = parameter1 + 1;
+            cPtr5 = arg1;
+            if (bVal3 != 0) {
+              cPtr5 = arg1 + 1;
             }
           }
-          parameter1 = codePointer5;
-          localValue_8 = localValue_8 - (int32_t)parameter1;
+          arg1 = cPtr5;
+          local_8 = local_8 - (int32_t)arg1;
         }
       }
-      localValue_c = localValue_c + localValue_8;
+      local_c = local_c + local_8;
     }
   }
-  return localValue_c;
+  return local_c;
 }

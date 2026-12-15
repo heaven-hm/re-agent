@@ -3,7 +3,7 @@
  *
  * Name      : Wire_ParamsChanged
  * Module    : render
- * Signature : void Wire_ParamsChanged(int32_t parameter1)
+ * Signature : void Wire_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "render.h"
 
-void Wire_ParamsChanged(int32_t parameter1)
+void Wire_ParamsChanged(int32_t arg1)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t *unsignedPointer5;
-  long double floatValue6;
-  float stackFloatValue_64;
-  float stackFloatValue_60;
-  float stackFloatValue_5c;
-  double stackDoubleValue_58;
-  double stackDoubleValue_50;
-  double stackDoubleValue_48;
-  double stackDoubleValue_40;
-  double stackDoubleValue_38;
-  double stackDoubleValue_30;
-  uint32_t stackArray_28 [10];
+  float fVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  uint32_t *uPtr5;
+  long double fVal6;
+  float stackF_64;
+  float stackF_60;
+  float stackF_5c;
+  double stackD_58;
+  double stackD_50;
+  double stackD_48;
+  double stackD_40;
+  double stackD_38;
+  double stackD_30;
+  uint32_t stackArr_28 [10];
 
-  stackDoubleValue_58 = *(double *)(parameter1 + 0x108) - *(double *)(parameter1 + 0xf0);
-  stackDoubleValue_50 = *(double *)(parameter1 + 0x110) - *(double *)(parameter1 + 0xf8);
-  stackDoubleValue_48 = *(double *)(parameter1 + 0x118) - *(double *)(parameter1 + 0x100);
-  floatValue6 = (long double)Vec3d_Length(&stackDoubleValue_58);
-  Vec3d_Normalize(&stackDoubleValue_58);
-  stackFloatValue_64 = (float)stackDoubleValue_58;
-  stackFloatValue_60 = (float)stackDoubleValue_50;
-  stackFloatValue_5c = (float)stackDoubleValue_48;
-  Matrix_SetYAxis(stackArray_28,&stackFloatValue_64);
-  unsignedPointer4 = stackArray_28;
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x70);
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer5 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  stackD_58 = *(double *)(arg1 + 0x108) - *(double *)(arg1 + 0xf0);
+  stackD_50 = *(double *)(arg1 + 0x110) - *(double *)(arg1 + 0xf8);
+  stackD_48 = *(double *)(arg1 + 0x118) - *(double *)(arg1 + 0x100);
+  fVal6 = (long double)Vec3d_Length(&stackD_58);
+  Vec3d_Normalize(&stackD_58);
+  stackF_64 = (float)stackD_58;
+  stackF_60 = (float)stackD_50;
+  stackF_5c = (float)stackD_48;
+  Matrix_SetYAxis(stackArr_28,&stackF_64);
+  uPtr4 = stackArr_28;
+  uPtr5 = (uint32_t *)(arg1 + 0x70);
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr5 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr5 = uPtr5 + 1;
   }
-  *(float *)(parameter1 + 0x9c) = (float)((long double)(double)floatValue6 * (long double)0.000244140625);
-  unsignedValue2 = VirModel_Find(parameter1 + 0x120);
-  RigidDynCubeObj_SetModel(parameter1,unsignedValue2);
-  stackDoubleValue_40 = (*(double *)(parameter1 + 0x108) + *(double *)(parameter1 + 0xf0)) * 0.5;
-  stackDoubleValue_38 = (*(double *)(parameter1 + 0xf8) + *(double *)(parameter1 + 0x110)) * 0.5;
-  stackDoubleValue_30 = (*(double *)(parameter1 + 0x100) + *(double *)(parameter1 + 0x118)) * 0.5;
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  *(float *)(arg1 + 0x9c) = (float)((long double)(double)fVal6 * (long double)0.000244140625);
+  uVal2 = VirModel_Find(arg1 + 0x120);
+  RigidDynCubeObj_SetModel(arg1,uVal2);
+  stackD_40 = (*(double *)(arg1 + 0x108) + *(double *)(arg1 + 0xf0)) * 0.5;
+  stackD_38 = (*(double *)(arg1 + 0xf8) + *(double *)(arg1 + 0x110)) * 0.5;
+  stackD_30 = (*(double *)(arg1 + 0x100) + *(double *)(arg1 + 0x118)) * 0.5;
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
   DynCube_Move
-            (*(uint32_t *)(parameter1 + 0x68),parameter1,&stackDoubleValue_40,(float)(floatValue6 * (long double)floatValue1));
+            (*(uint32_t *)(arg1 + 0x68),arg1,&stackD_40,(float)(fVal6 * (long double)fVal1));
   return;
 }

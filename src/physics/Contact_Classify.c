@@ -3,7 +3,7 @@
  *
  * Name      : Contact_Classify
  * Module    : physics
- * Signature : uint32_t Contact_Classify(float *parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, float *parameter5)
+ * Signature : uint32_t Contact_Classify(float *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, float *arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "physics.h"
 
-uint32_t Contact_Classify(float *parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, float *parameter5)
+uint32_t Contact_Classify(float *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, float *arg5)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  float localValue_c;
-  float localValue_8;
-  float localValue_4;
+  float fVal1;
+  uint32_t uVal2;
+  float local_c;
+  float local_8;
+  float local_4;
 
-  Body_GetPointVelocity(&localValue_c,parameter2,parameter3);
-  floatValue1 = localValue_c * *parameter1 + localValue_8 * parameter1[1] + localValue_4 * parameter1[2];
-  *parameter5 = floatValue1;
-  if (1.0 < floatValue1) {
+  Body_GetPointVelocity(&local_c,arg2,arg3);
+  fVal1 = local_c * *arg1 + local_8 * arg1[1] + local_4 * arg1[2];
+  *arg5 = fVal1;
+  if (1.0 < fVal1) {
     return 0;
   }
-  unsignedValue2 = 1;
-  if (floatValue1 <= -1.0) {
-    unsignedValue2 = 2;
+  uVal2 = 1;
+  if (fVal1 <= -1.0) {
+    uVal2 = 2;
   }
-  return unsignedValue2;
+  return uVal2;
 }

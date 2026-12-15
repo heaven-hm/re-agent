@@ -3,7 +3,7 @@
  *
  * Name      : BitStream_ReadBit
  * Module    : misc
- * Signature : bool BitStream_ReadBit(uint32_t *parameter1)
+ * Signature : bool BitStream_ReadBit(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "misc.h"
 
-bool BitStream_ReadBit(uint32_t *parameter1)
+bool BitStream_ReadBit(uint32_t *arg1)
 {
-  uint8_t byteValue1;
-  uint32_t unsignedValue2;
+  uint8_t bVal1;
+  uint32_t uVal2;
 
-  unsignedValue2 = parameter1[1];
-  if (unsignedValue2 == 0x80) {
-    byteValue1 = *(uint8_t *)*parameter1;
-    *parameter1 = (uint8_t *)*parameter1 + 1;
-    parameter1[2] = (uint32_t)byteValue1;
+  uVal2 = arg1[1];
+  if (uVal2 == 0x80) {
+    bVal1 = *(uint8_t *)*arg1;
+    *arg1 = (uint8_t *)*arg1 + 1;
+    arg1[2] = (uint32_t)bVal1;
   }
-  parameter1[1] = (int32_t)unsignedValue2 >> 1;
-  if ((int32_t)unsignedValue2 >> 1 == 0) {
-    parameter1[1] = 0x80;
+  arg1[1] = (int32_t)uVal2 >> 1;
+  if ((int32_t)uVal2 >> 1 == 0) {
+    arg1[1] = 0x80;
   }
-  return (parameter1[2] & unsignedValue2) != 0;
+  return (arg1[2] & uVal2) != 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Expr_Assign
  * Module    : script
- * Signature : void Expr_Assign(uint32_t parameter1,int32_t parameter2)
+ * Signature : void Expr_Assign(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "script.h"
 
-void Expr_Assign(uint32_t parameter1,int32_t parameter2)
+void Expr_Assign(uint32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint8_t unsignedValue2;
-  uint16_t unsignedValue3;
+  int32_t iVal1;
+  uint8_t uVal2;
+  uint16_t uVal3;
   size_t _Count;
   char *_Source;
-  uint32_t unsignedValue4;
-  long double floatValue5;
-  uint8_t localValue_800 [2048];
+  uint32_t uVal4;
+  long double fVal5;
+  uint8_t local_800 [2048];
 
-  integerValue1 = *(int32_t *)(parameter2 + 4);
-  if (integerValue1 == 1) {
-    if (*(int32_t *)(parameter2 + 0xc) != 1) {
-      if (*(int32_t *)(parameter2 + 0xc) == 2) {
-        unsignedValue3 = Expr_EvalInt(parameter1);
-        **(uint16_t **)(parameter2 + 0x18) = unsignedValue3;
+  iVal1 = *(int32_t *)(arg2 + 4);
+  if (iVal1 == 1) {
+    if (*(int32_t *)(arg2 + 0xc) != 1) {
+      if (*(int32_t *)(arg2 + 0xc) == 2) {
+        uVal3 = Expr_EvalInt(arg1);
+        **(uint16_t **)(arg2 + 0x18) = uVal3;
         return;
       }
-      unsignedValue4 = Expr_EvalInt(parameter1);
-      **(uint32_t **)(parameter2 + 0x18) = unsignedValue4;
+      uVal4 = Expr_EvalInt(arg1);
+      **(uint32_t **)(arg2 + 0x18) = uVal4;
       return;
     }
-    unsignedValue2 = Expr_EvalInt(parameter1);
-    **(uint8_t **)(parameter2 + 0x18) = unsignedValue2;
+    uVal2 = Expr_EvalInt(arg1);
+    **(uint8_t **)(arg2 + 0x18) = uVal2;
   }
   else {
-    if (integerValue1 == 2) {
-      floatValue5 = (long double)Expr_EvalReal(parameter1);
-      **(double **)(parameter2 + 0x18) = (double)floatValue5;
+    if (iVal1 == 2) {
+      fVal5 = (long double)Expr_EvalReal(arg1);
+      **(double **)(arg2 + 0x18) = (double)fVal5;
       return;
     }
-    if (integerValue1 == 3) {
-      _Count = *(int32_t *)(parameter2 + 0xc) - 1;
-      _Source = (char *)Sys_SyntaxErrorInStringE(parameter1,localValue_800,0x800);
-      Unresolved_004A5500(*(char **)(parameter2 + 0x18),_Source,_Count);
-      *(uint8_t *)(*(int32_t *)(parameter2 + 0x18) + -1 + *(int32_t *)(parameter2 + 0xc)) = 0;
+    if (iVal1 == 3) {
+      _Count = *(int32_t *)(arg2 + 0xc) - 1;
+      _Source = (char *)Sys_SyntaxErrorInStringE(arg1,local_800,0x800);
+      Unresolved_004A5500(*(char **)(arg2 + 0x18),_Source,_Count);
+      *(uint8_t *)(*(int32_t *)(arg2 + 0x18) + -1 + *(int32_t *)(arg2 + 0xc)) = 0;
       return;
     }
   }

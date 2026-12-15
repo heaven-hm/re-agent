@@ -3,7 +3,7 @@
  *
  * Name      : WideScreenFilter_Draw
  * Module    : misc
- * Signature : void WideScreenFilter_Draw(int32_t parameter1)
+ * Signature : void WideScreenFilter_Draw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "misc.h"
 
-void WideScreenFilter_Draw(int32_t parameter1)
+void WideScreenFilter_Draw(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint8_t stackArray_24 [12];
-  uint32_t stackUnsignedValue_18;
-  uint32_t stackUnsignedValue_14;
-  uint32_t stackUnsignedValue_10;
-  uint32_t stackUnsignedValue_c;
+  int32_t iVal1;
+  uint8_t stackArr_24 [12];
+  uint32_t stackU_18;
+  uint32_t stackU_14;
+  uint32_t stackU_10;
+  uint32_t stackU_c;
 
-  integerValue1 = Frame_Alloc(0x10);
-  *(uint32_t *)(integerValue1 + 4) = globalData_00936018;
-  *(int32_t *)(integerValue1 + 0xc) = parameter1;
-  RenderQueue_Add(0,integerValue1);
-  stackUnsignedValue_14 = *(uint32_t *)(parameter1 + 0x3c);
-  stackUnsignedValue_18 = *(uint32_t *)(parameter1 + 0x38);
-  stackUnsignedValue_10 = *(uint32_t *)(parameter1 + 0x30);
-  stackUnsignedValue_c = *(uint32_t *)(parameter1 + 0x34);
-  Scene_QueueClipWindow(stackArray_24,0);
+  iVal1 = Frame_Alloc(0x10);
+  *(uint32_t *)(iVal1 + 4) = globalData_00936018;
+  *(int32_t *)(iVal1 + 0xc) = arg1;
+  RenderQueue_Add(0,iVal1);
+  stackU_14 = *(uint32_t *)(arg1 + 0x3c);
+  stackU_18 = *(uint32_t *)(arg1 + 0x38);
+  stackU_10 = *(uint32_t *)(arg1 + 0x30);
+  stackU_c = *(uint32_t *)(arg1 + 0x34);
+  Scene_QueueClipWindow(stackArr_24,0);
   return;
 }

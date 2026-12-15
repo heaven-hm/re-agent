@@ -3,7 +3,7 @@
  *
  * Name      : AITarget_Remove
  * Module    : ai
- * Signature : void AITarget_Remove(int32_t parameter1,int32_t parameter2,char parameter3)
+ * Signature : void AITarget_Remove(int32_t arg1,int32_t arg2,char arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "ai.h"
 
-void AITarget_Remove(int32_t parameter1,int32_t parameter2,char parameter3)
+void AITarget_Remove(int32_t arg1,int32_t arg2,char arg3)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
 
-  integerValue1 = *(int32_t *)(parameter1 + 0x128);
-  if (integerValue1 == 1) {
-    *(uint32_t *)(parameter1 + 0x128) = 0;
-    AITarget_Free(parameter1);
+  iVal1 = *(int32_t *)(arg1 + 0x128);
+  if (iVal1 == 1) {
+    *(uint32_t *)(arg1 + 0x128) = 0;
+    AITarget_Free(arg1);
     return;
   }
-  integerValue2 = 0;
-  if (0 < integerValue1) {
-    pointerValue3 = (int32_t *)(parameter1 + 0x10);
-    while (*pointerValue3 != *(int32_t *)(parameter2 + 0x14)) {
-      integerValue2 = integerValue2 + 1;
-      pointerValue3 = pointerValue3 + 1;
-      if (integerValue1 <= integerValue2) {
+  iVal2 = 0;
+  if (0 < iVal1) {
+    ptrVal3 = (int32_t *)(arg1 + 0x10);
+    while (*ptrVal3 != *(int32_t *)(arg2 + 0x14)) {
+      iVal2 = iVal2 + 1;
+      ptrVal3 = ptrVal3 + 1;
+      if (iVal1 <= iVal2) {
         return;
       }
     }
-    *(int32_t *)(parameter1 + 0x128) = integerValue1 + -1;
-    *(uint32_t *)(parameter1 + 0x10 + integerValue2 * 4) = *(uint32_t *)(parameter1 + 0x10 + (integerValue1 + -1) * 4)
+    *(int32_t *)(arg1 + 0x128) = iVal1 + -1;
+    *(uint32_t *)(arg1 + 0x10 + iVal2 * 4) = *(uint32_t *)(arg1 + 0x10 + (iVal1 + -1) * 4)
     ;
-    *(uint32_t *)(parameter1 + 0x90 + integerValue2 * 4) =
-         *(uint32_t *)(parameter1 + 0x90 + *(int32_t *)(parameter1 + 0x128) * 4);
-    if (parameter3 != '\0') {
-      *(int32_t *)(parameter1 + 300) = *(int32_t *)(parameter1 + 300) + 1;
+    *(uint32_t *)(arg1 + 0x90 + iVal2 * 4) =
+         *(uint32_t *)(arg1 + 0x90 + *(int32_t *)(arg1 + 0x128) * 4);
+    if (arg3 != '\0') {
+      *(int32_t *)(arg1 + 300) = *(int32_t *)(arg1 + 300) + 1;
     }
   }
   return;

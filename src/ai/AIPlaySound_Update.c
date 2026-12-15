@@ -3,7 +3,7 @@
  *
  * Name      : AIPlaySound_Update
  * Module    : ai
- * Signature : void AIPlaySound_Update(int32_t parameter1,int32_t parameter2)
+ * Signature : void AIPlaySound_Update(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "ai.h"
 
-void AIPlaySound_Update(int32_t parameter1,int32_t parameter2)
+void AIPlaySound_Update(int32_t arg1,int32_t arg2)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
+  uint32_t uVal1;
+  int32_t iVal2;
 
-  if (*(char *)(*(int32_t *)(parameter2 + 0x28) + 0x28) != '\0') {
-    Sound_Play(*(uint32_t *)(parameter1 + 0x14));
-    HumanAI_EndAction(parameter1,parameter2);
+  if (*(char *)(*(int32_t *)(arg2 + 0x28) + 0x28) != '\0') {
+    Sound_Play(*(uint32_t *)(arg1 + 0x14));
+    HumanAI_EndAction(arg1,arg2);
     return;
   }
-  unsignedValue1 = Level_GetDynamic(*(int32_t *)(parameter2 + 0x28) + 8);
-  integerValue2 = Sound_Play(unsignedValue1);
-  if (integerValue2 != 0) {
-    Sound_SetPos(integerValue2,parameter1 + 0x20);
+  uVal1 = Level_GetDynamic(*(int32_t *)(arg2 + 0x28) + 8);
+  iVal2 = Sound_Play(uVal1);
+  if (iVal2 != 0) {
+    Sound_SetPos(iVal2,arg1 + 0x20);
   }
-  HumanAI_EndAction(parameter1,parameter2);
+  HumanAI_EndAction(arg1,arg2);
   return;
 }

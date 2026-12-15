@@ -3,7 +3,7 @@
  *
  * Name      : Anim_GetPosKey
  * Module    : anim
- * Signature : void Anim_GetPosKey(uint32_t *parameter1,uint32_t *parameter2,int32_t *parameter3,int32_t parameter4,int32_t parameter5)
+ * Signature : void Anim_GetPosKey(uint32_t *arg1,uint32_t *arg2,int32_t *arg3,int32_t arg4,int32_t arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "anim.h"
 
-void Anim_GetPosKey(uint32_t *parameter1,uint32_t *parameter2,int32_t *parameter3,int32_t parameter4,int32_t parameter5)
+void Anim_GetPosKey(uint32_t *arg1,uint32_t *arg2,int32_t *arg3,int32_t arg4,int32_t arg5)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
+  uint32_t *uPtr1;
+  int32_t iVal2;
 
-  integerValue2 = *(int32_t *)((&globalData_00a538f4)[*parameter3 * 10] + parameter4 * 4);
-  if (parameter1 != (uint32_t *)0x0) {
-    unsignedPointer1 = (uint32_t *)(*(int32_t *)(*(int32_t *)(integerValue2 + 8) + 4) + parameter5 * 0x28);
-    *parameter1 = *unsignedPointer1;
-    parameter1[1] = unsignedPointer1[1];
-    parameter1[2] = unsignedPointer1[2];
+  iVal2 = *(int32_t *)((&globalData_00a538f4)[*arg3 * 10] + arg4 * 4);
+  if (arg1 != (uint32_t *)0x0) {
+    uPtr1 = (uint32_t *)(*(int32_t *)(*(int32_t *)(iVal2 + 8) + 4) + arg5 * 0x28);
+    *arg1 = *uPtr1;
+    arg1[1] = uPtr1[1];
+    arg1[2] = uPtr1[2];
   }
-  if (parameter2 != (uint32_t *)0x0) {
-    *parameter2 = *(uint32_t *)(*(int32_t *)(*(int32_t *)(integerValue2 + 8) + 4) + 0xc + parameter5 * 0x28);
+  if (arg2 != (uint32_t *)0x0) {
+    *arg2 = *(uint32_t *)(*(int32_t *)(*(int32_t *)(iVal2 + 8) + 4) + 0xc + arg5 * 0x28);
   }
   return;
 }

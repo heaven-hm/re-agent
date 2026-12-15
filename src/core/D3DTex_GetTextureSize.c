@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_GetTextureSize
  * Module    : core
- * Signature : void D3DTex_GetTextureSize(uint32_t *parameter1)
+ * Signature : void D3DTex_GetTextureSize(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,68 +15,68 @@
  */
 #include "core.h"
 
-void D3DTex_GetTextureSize(uint32_t *parameter1)
+void D3DTex_GetTextureSize(uint32_t *arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  uint32_t localValue_c;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  uint32_t local_c;
 
-  localValue_c = globalData_00bcac90;
+  local_c = globalData_00bcac90;
   if (0xff < globalData_00bcac90) {
-    localValue_c = 0x100;
+    local_c = 0x100;
   }
-  unsignedValue4 = *parameter1;
-  unsignedValue5 = parameter1[1];
-  if ((~(unsignedValue4 - 1) & unsignedValue4) != unsignedValue4) {
-    integerValue1 = 0x1f;
-    if (unsignedValue4 != 0) {
-      for (; unsignedValue4 >> integerValue1 == 0; integerValue1 = integerValue1 + -1) {
+  uVal4 = *arg1;
+  uVal5 = arg1[1];
+  if ((~(uVal4 - 1) & uVal4) != uVal4) {
+    iVal1 = 0x1f;
+    if (uVal4 != 0) {
+      for (; uVal4 >> iVal1 == 0; iVal1 = iVal1 + -1) {
       }
     }
-    unsignedValue4 = 1 << ((char)integerValue1 + 1U & 0x1f);
+    uVal4 = 1 << ((char)iVal1 + 1U & 0x1f);
   }
-  if ((~(unsignedValue5 - 1) & unsignedValue5) != unsignedValue5) {
-    integerValue1 = 0x1f;
-    if (unsignedValue5 != 0) {
-      for (; unsignedValue5 >> integerValue1 == 0; integerValue1 = integerValue1 + -1) {
+  if ((~(uVal5 - 1) & uVal5) != uVal5) {
+    iVal1 = 0x1f;
+    if (uVal5 != 0) {
+      for (; uVal5 >> iVal1 == 0; iVal1 = iVal1 + -1) {
       }
     }
-    unsignedValue5 = 1 << ((char)integerValue1 + 1U & 0x1f);
+    uVal5 = 1 << ((char)iVal1 + 1U & 0x1f);
   }
-  unsignedValue2 = globalData_00bcac7c;
+  uVal2 = globalData_00bcac7c;
   if (globalData_00bcac7c < 2) {
-    unsignedValue2 = 1;
+    uVal2 = 1;
   }
-  unsignedValue3 = globalData_00bcac80;
+  uVal3 = globalData_00bcac80;
   if (globalData_00bcac80 < 2) {
-    unsignedValue3 = 1;
+    uVal3 = 1;
   }
-  if (unsignedValue4 < unsignedValue2) {
-    unsignedValue4 = unsignedValue2;
+  if (uVal4 < uVal2) {
+    uVal4 = uVal2;
   }
-  else if (globalData_00bcac84 < unsignedValue4) {
-    unsignedValue4 = globalData_00bcac84;
+  else if (globalData_00bcac84 < uVal4) {
+    uVal4 = globalData_00bcac84;
   }
-  if (unsignedValue5 < unsignedValue3) {
-    unsignedValue5 = unsignedValue3;
+  if (uVal5 < uVal3) {
+    uVal5 = uVal3;
   }
-  else if (globalData_00bcac88 < unsignedValue5) {
-    unsignedValue5 = globalData_00bcac88;
+  else if (globalData_00bcac88 < uVal5) {
+    uVal5 = globalData_00bcac88;
   }
-  if (unsignedValue5 < unsignedValue4) {
-    if ((localValue_c < unsignedValue4 / unsignedValue5) && (localValue_c != 0)) {
-      parameter1[3] = ((unsignedValue4 / unsignedValue5) * unsignedValue5) / localValue_c;
-      parameter1[2] = unsignedValue4;
+  if (uVal5 < uVal4) {
+    if ((local_c < uVal4 / uVal5) && (local_c != 0)) {
+      arg1[3] = ((uVal4 / uVal5) * uVal5) / local_c;
+      arg1[2] = uVal4;
       return;
     }
   }
-  else if ((localValue_c < unsignedValue5 / unsignedValue4) && (localValue_c != 0)) {
-    unsignedValue4 = ((unsignedValue5 / unsignedValue4) * unsignedValue4) / localValue_c;
+  else if ((local_c < uVal5 / uVal4) && (local_c != 0)) {
+    uVal4 = ((uVal5 / uVal4) * uVal4) / local_c;
   }
-  parameter1[3] = unsignedValue5;
-  parameter1[2] = unsignedValue4;
+  arg1[3] = uVal5;
+  arg1[2] = uVal4;
   return;
 }

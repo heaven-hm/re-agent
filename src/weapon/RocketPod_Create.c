@@ -3,7 +3,7 @@
  *
  * Name      : RocketPod_Create
  * Module    : weapon
- * Signature : void RocketPod_Create(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void RocketPod_Create(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,69 +15,69 @@
  */
 #include "weapon.h"
 
-void RocketPod_Create(int32_t parameter1,uint32_t *parameter2)
+void RocketPod_Create(int32_t arg1,uint32_t *arg2)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t *unsignedPointer5;
-  uint32_t *unsignedPointer6;
-  long double floatValue7;
+  float fVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint32_t *uPtr5;
+  uint32_t *uPtr6;
+  long double fVal7;
 
-  integerValue2 = VirModel_Find(*parameter2);
-  if (integerValue2 == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*parameter2);
+  iVal2 = VirModel_Find(*arg2);
+  if (iVal2 == 0) {
+    Error_Show(string_VirModel_s_not_available_0053badc,*arg2);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  unsignedPointer5 = parameter2 + 8;
-  unsignedPointer6 = (uint32_t *)(parameter1 + 0xf0);
-  for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *unsignedPointer6 = *unsignedPointer5;
-    unsignedPointer5 = unsignedPointer5 + 1;
-    unsignedPointer6 = unsignedPointer6 + 1;
+  uPtr5 = arg2 + 8;
+  uPtr6 = (uint32_t *)(arg1 + 0xf0);
+  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *uPtr6 = *uPtr5;
+    uPtr5 = uPtr5 + 1;
+    uPtr6 = uPtr6 + 1;
   }
-  unsignedPointer5 = parameter2 + 0x18;
-  unsignedPointer6 = (uint32_t *)(parameter1 + 0x108);
-  for (integerValue4 = 10; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *unsignedPointer6 = *unsignedPointer5;
-    unsignedPointer5 = unsignedPointer5 + 1;
-    unsignedPointer6 = unsignedPointer6 + 1;
+  uPtr5 = arg2 + 0x18;
+  uPtr6 = (uint32_t *)(arg1 + 0x108);
+  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *uPtr6 = *uPtr5;
+    uPtr5 = uPtr5 + 1;
+    uPtr6 = uPtr6 + 1;
   }
-  RigidDynCubeObj_Init(parameter2[1],parameter1,integerValue2);
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  RigidDynCubeObj_Init(arg2[1],arg1,iVal2);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue7 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
-  DynCube_Add(parameter2[1],parameter1,parameter2 + 2,(float)(floatValue7 * (long double)floatValue1));
-  unsignedPointer5 = parameter2 + 0xe;
-  unsignedPointer6 = (uint32_t *)(parameter1 + 0x70);
-  for (integerValue2 = 10; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer6 = *unsignedPointer5;
-    unsignedPointer5 = unsignedPointer5 + 1;
-    unsignedPointer6 = unsignedPointer6 + 1;
+  fVal7 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),2);
+  DynCube_Add(arg2[1],arg1,arg2 + 2,(float)(fVal7 * (long double)fVal1));
+  uPtr5 = arg2 + 0xe;
+  uPtr6 = (uint32_t *)(arg1 + 0x70);
+  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr6 = *uPtr5;
+    uPtr5 = uPtr5 + 1;
+    uPtr6 = uPtr6 + 1;
   }
-  unsignedPointer5 = (uint32_t *)parameter2[0x23];
-  *(uint32_t **)(parameter1 + 0x138) = unsignedPointer5;
-  *(uint32_t *)(parameter1 + 0x130) = parameter2[0x22];
-  unsignedValue3 = Game_GetRandom(*unsignedPointer5);
-  unsignedValue3 = Random_Int(unsignedValue3);
-  *(uint32_t *)(parameter1 + 0x13c) = unsignedValue3;
+  uPtr5 = (uint32_t *)arg2[0x23];
+  *(uint32_t **)(arg1 + 0x138) = uPtr5;
+  *(uint32_t *)(arg1 + 0x130) = arg2[0x22];
+  uVal3 = Game_GetRandom(*uPtr5);
+  uVal3 = Random_Int(uVal3);
+  *(uint32_t *)(arg1 + 0x13c) = uVal3;
   return;
 }

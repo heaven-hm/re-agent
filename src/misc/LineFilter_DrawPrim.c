@@ -3,7 +3,7 @@
  *
  * Name      : LineFilter_DrawPrim
  * Module    : misc
- * Signature : void LineFilter_DrawPrim(int32_t parameter1)
+ * Signature : void LineFilter_DrawPrim(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-void LineFilter_DrawPrim(int32_t parameter1)
+void LineFilter_DrawPrim(int32_t arg1)
 {
   if ((CodePointer *)(&globalData_00a94e84)[globalData_00936010] != (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a94e84)[globalData_00936010])(*(uint32_t *)(parameter1 + 0xc));
+    (*(CodePointer *)(&globalData_00a94e84)[globalData_00936010])(*(uint32_t *)(arg1 + 0xc));
   }
   return;
 }

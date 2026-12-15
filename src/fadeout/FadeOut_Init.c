@@ -17,18 +17,19 @@
 
 void FadeOut_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  globalData_00a5ec70 = TaskType_New(string_FadeOutStart_0054da40,0x7c,unsignedValue1);
-  unsignedValue1 = Task_GetRootType(0,0);
-  globalData_00a5ec78 = TaskType_New(string_FadeOutEnd_0054da34,0x7c,unsignedValue1);
+  uVal1 = Task_GetRootType(0,0);
+  globalData_00a5ec70 = TaskType_New(string_FadeOutStart_0054da40,0x7c,uVal1);
+  uVal1 = Task_GetRootType(0,0);
+  globalData_00a5ec78 = TaskType_New(string_FadeOutEnd_0054da34,0x7c,uVal1);
   QTask_TriggerEvent(globalData_00a5ec70,2,FadeOutStart_Delete);
-  unsignedValue1 = Screen_GetDrawEvent(FadeOutStart_Draw);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5ec70) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Screen_GetDrawEvent(FadeOutEnd_Draw);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5ec78) & 0xFFFFULL))),unsignedValue1);
+  uVal1 = Screen_GetDrawEvent(FadeOutStart_Draw);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5ec70) & 0xFFFFULL))),uVal1);
+  uVal1 = Screen_GetDrawEvent(FadeOutEnd_Draw);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a5ec78) & 0xFFFFULL))),uVal1);
   globalData_00a5ec74 = 0;
   return;
 }

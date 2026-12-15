@@ -17,7 +17,8 @@
 
 void Gun_Close(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
 
   QTaskList_Free(globalData_005be3c0);
   TaskEvent_Free(globalData_005407bc);
@@ -25,7 +26,7 @@ void Gun_Close(void)
   TaskEvent_Free(globalData_005407ba);
   TaskEvent_Free(globalData_005407b9);
   TaskEvent_Free(globalData_005407b8);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3c4) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3c6) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be3c4) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be3c6) & 0xFFFFULL))));
   return;
 }

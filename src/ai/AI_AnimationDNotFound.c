@@ -3,7 +3,7 @@
  *
  * Name      : AI_AnimationDNotFound
  * Module    : ai
- * Signature : void AI_AnimationDNotFound(int32_t parameter1,int32_t parameter2)
+ * Signature : void AI_AnimationDNotFound(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "ai.h"
 
-void AI_AnimationDNotFound(int32_t parameter1,int32_t parameter2)
+void AI_AnimationDNotFound(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  *(uint8_t *)(parameter2 + 0x33d) = 0;
-  *(uint8_t *)(parameter2 + 0x696) = 0;
-  if (*(int32_t *)(parameter2 + 0xcfc) == -1) {
-    Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
-    *(CodePointer **)(parameter1 + 0x14) = SoldierFemale_StandUpdate;
+  *(uint8_t *)(arg2 + 0x33d) = 0;
+  *(uint8_t *)(arg2 + 0x696) = 0;
+  if (*(int32_t *)(arg2 + 0xcfc) == -1) {
+    Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0);
+    *(CodePointer **)(arg1 + 0x14) = SoldierFemale_StandUpdate;
     return;
   }
-  integerValue1 = Anim_Exists(parameter2 + 0x68,0,*(int32_t *)(parameter2 + 0xcfc));
-  if (integerValue1 == 0) {
-    Warning_Show(string_Animation_d_not_found_0053e628,*(uint32_t *)(parameter2 + 0xcfc));
-    Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
-    *(CodePointer **)(parameter1 + 0x14) = SoldierFemale_StandUpdate;
+  iVal1 = Anim_Exists(arg2 + 0x68,0,*(int32_t *)(arg2 + 0xcfc));
+  if (iVal1 == 0) {
+    Warning_Show(string_Animation_d_not_found_0053e628,*(uint32_t *)(arg2 + 0xcfc));
+    Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0);
+    *(CodePointer **)(arg1 + 0x14) = SoldierFemale_StandUpdate;
     return;
   }
-  Anim_Play(parameter2 + 0x68,0,*(uint32_t *)(parameter2 + 0xcfc),0,0);
-  *(CodePointer **)(parameter1 + 0x14) = SoldierFemale_StandUpdate;
+  Anim_Play(arg2 + 0x68,0,*(uint32_t *)(arg2 + 0xcfc),0,0);
+  *(CodePointer **)(arg1 + 0x14) = SoldierFemale_StandUpdate;
   return;
 }

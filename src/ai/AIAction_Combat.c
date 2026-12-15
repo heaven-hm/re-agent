@@ -3,7 +3,7 @@
  *
  * Name      : AIAction_Combat
  * Module    : ai
- * Signature : void AIAction_Combat(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void AIAction_Combat(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "ai.h"
 
-void AIAction_Combat(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void AIAction_Combat(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint8_t **unsignedPointerPointer4;
-  CodePointer *codePointer5;
-  uint8_t *stackArrayOfPointers_18 [6];
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint8_t **uPtrPtr4;
+  CodePointer *cPtr5;
+  uint8_t *stackPtrArr_18 [6];
 
-  integerValue2 = HumanAI_AllocParam(globalData_005bda58);
-  unsignedValue3 = Script_GetArgInt(parameter3,0);
-  unsignedValue1 = globalData_005bda60;
-  *(uint8_t *)(integerValue2 + 0x28) = 1;
-  *(uint32_t *)(integerValue2 + 8) = unsignedValue1;
-  *(uint8_t *)(integerValue2 + 0x29) = 0;
-  *(uint32_t *)(integerValue2 + 0x24) = 0;
+  iVal2 = HumanAI_AllocParam(globalData_005bda58);
+  uVal3 = Script_GetArgInt(arg3,0);
+  uVal1 = globalData_005bda60;
+  *(uint8_t *)(iVal2 + 0x28) = 1;
+  *(uint32_t *)(iVal2 + 8) = uVal1;
+  *(uint8_t *)(iVal2 + 0x29) = 0;
+  *(uint32_t *)(iVal2 + 0x24) = 0;
   switch(*(uint32_t *)(globalData_005bda58 + 0x3d38)) {
   case 0:
-    codePointer5 = AI_CombatRPGStand;
+    cPtr5 = AI_CombatRPGStand;
     break;
   case 1:
-    codePointer5 = AI_CombatGunnerStand;
+    cPtr5 = AI_CombatGunnerStand;
     break;
   case 2:
   case 5:
@@ -50,11 +50,11 @@ void AIAction_Combat(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter
   case 0x1a:
   case 0x1b:
   case 0x1c:
-    codePointer5 = Guard_CombatStart;
+    cPtr5 = Guard_CombatStart;
     break;
   case 3:
   case 4:
-    codePointer5 = AICombatAnya_Start;
+    cPtr5 = AICombatAnya_Start;
     break;
   default:
     goto switchTable_0044d1b2_caseD_6;
@@ -70,19 +70,19 @@ void AIAction_Combat(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter
   case 0x17:
   case 0x18:
   case 0x19:
-    codePointer5 = Patrol_CombatStart;
+    cPtr5 = Patrol_CombatStart;
   }
-  HumanAI_PushAction(codePointer5,integerValue2,unsignedValue3);
+  HumanAI_PushAction(cPtr5,iVal2,uVal3);
 switchTable_0044d1b2_caseD_6:
-  stackArrayOfPointers_18[0] = (uint8_t *)0x1;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x3ff00000;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer4 = stackArrayOfPointers_18;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *parameter1 = *unsignedPointerPointer4;
-    unsignedPointerPointer4 = unsignedPointerPointer4 + 1;
-    parameter1 = parameter1 + 1;
+  stackPtrArr_18[0] = (uint8_t *)0x1;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x3ff00000;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr4 = stackPtrArr_18;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *arg1 = *uPtrPtr4;
+    uPtrPtr4 = uPtrPtr4 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AIDetection_RemoveRefs
  * Module    : ai
- * Signature : void AIDetection_RemoveRefs(int32_t parameter1)
+ * Signature : void AIDetection_RemoveRefs(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "ai.h"
 
-void AIDetection_RemoveRefs(int32_t parameter1)
+void AIDetection_RemoveRefs(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
 
-  unsignedPointer1 = *(uint32_t **)(parameter1 + 0x18);
-  for (unsignedPointer2 = (uint32_t *)**(uint32_t **)(parameter1 + 0x18); unsignedPointer2 != (uint32_t *)0x0;
-      unsignedPointer2 = (uint32_t *)*unsignedPointer2) {
-    TaskRef_Remove(unsignedPointer1[2]);
-    unsignedPointer1 = unsignedPointer2;
+  uPtr1 = *(uint32_t **)(arg1 + 0x18);
+  for (uPtr2 = (uint32_t *)**(uint32_t **)(arg1 + 0x18); uPtr2 != (uint32_t *)0x0;
+      uPtr2 = (uint32_t *)*uPtr2) {
+    TaskRef_Remove(uPtr1[2]);
+    uPtr1 = uPtr2;
   }
-  unsignedPointer1 = *(uint32_t **)(parameter1 + 0x24);
-  for (unsignedPointer2 = (uint32_t *)**(uint32_t **)(parameter1 + 0x24); unsignedPointer2 != (uint32_t *)0x0;
-      unsignedPointer2 = (uint32_t *)*unsignedPointer2) {
-    TaskRef_Remove(unsignedPointer1[2]);
-    unsignedPointer1 = unsignedPointer2;
+  uPtr1 = *(uint32_t **)(arg1 + 0x24);
+  for (uPtr2 = (uint32_t *)**(uint32_t **)(arg1 + 0x24); uPtr2 != (uint32_t *)0x0;
+      uPtr2 = (uint32_t *)*uPtr2) {
+    TaskRef_Remove(uPtr1[2]);
+    uPtr1 = uPtr2;
   }
   return;
 }

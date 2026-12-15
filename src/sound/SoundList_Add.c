@@ -3,7 +3,7 @@
  *
  * Name      : SoundList_Add
  * Module    : sound
- * Signature : void SoundList_Add(int32_t parameter1,int32_t parameter2,uint32_t parameter3,int32_t parameter4)
+ * Signature : void SoundList_Add(int32_t arg1,int32_t arg2,uint32_t arg3,int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "sound.h"
 
-void SoundList_Add(int32_t parameter1,int32_t parameter2,uint32_t parameter3,int32_t parameter4)
+void SoundList_Add(int32_t arg1,int32_t arg2,uint32_t arg3,int32_t arg4)
 {
-  List_AddTail(parameter1 + parameter2 * 0xc,parameter4);
-  *(int32_t *)(parameter4 + 8) = parameter2;
-  *(uint32_t *)(parameter4 + 0xc) = parameter3;
+  List_AddTail(arg1 + arg2 * 0xc,arg4);
+  *(int32_t *)(arg4 + 8) = arg2;
+  *(uint32_t *)(arg4 + 0xc) = arg3;
   return;
 }

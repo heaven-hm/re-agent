@@ -3,7 +3,7 @@
  *
  * Name      : Missile_SteerBallistic
  * Module    : vehicle
- * Signature : void Missile_SteerBallistic(int32_t parameter1,double *parameter2)
+ * Signature : void Missile_SteerBallistic(int32_t arg1,double *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "vehicle.h"
 
-void Missile_SteerBallistic(int32_t parameter1,double *parameter2)
+void Missile_SteerBallistic(int32_t arg1,double *arg2)
 {
-  int32_t integerValue1;
-  double *doublePointer2;
-  long double floatValue3;
-  double localValue_18;
-  double localValue_10;
-  double localValue_8;
+  int32_t iVal1;
+  double *dPtr2;
+  long double fVal3;
+  double local_18;
+  double local_10;
+  double local_8;
 
-  localValue_18 = *parameter2 - *(double *)(parameter1 + 0x20);
-  localValue_10 = parameter2[1] - *(double *)(parameter1 + 0x28);
-  localValue_8 = parameter2[2] - *(double *)(parameter1 + 0x30);
-  floatValue3 = (long double)Vec3d_Length(&localValue_18);
-  doublePointer2 = &localValue_18;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *(uint32_t *)doublePointer2 = *(uint32_t *)parameter2;
-    parameter2 = (double *)((int32_t)parameter2 + 4);
-    doublePointer2 = (double *)((int32_t)doublePointer2 + 4);
+  local_18 = *arg2 - *(double *)(arg1 + 0x20);
+  local_10 = arg2[1] - *(double *)(arg1 + 0x28);
+  local_8 = arg2[2] - *(double *)(arg1 + 0x30);
+  fVal3 = (long double)Vec3d_Length(&local_18);
+  dPtr2 = &local_18;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *(uint32_t *)dPtr2 = *(uint32_t *)arg2;
+    arg2 = (double *)((int32_t)arg2 + 4);
+    dPtr2 = (double *)((int32_t)dPtr2 + 4);
   }
-  localValue_8 = (double)(floatValue3 * (long double)0.125 + (long double)localValue_8);
-  Missile_SteerTo(parameter1,&localValue_18);
+  local_8 = (double)(fVal3 * (long double)0.125 + (long double)local_8);
+  Missile_SteerTo(arg1,&local_18);
   return;
 }

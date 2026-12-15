@@ -3,7 +3,7 @@
  *
  * Name      : Bone_Init
  * Module    : anim
- * Signature : void Bone_Init(uint32_t *parameter1,int32_t parameter2)
+ * Signature : void Bone_Init(uint32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "anim.h"
 
-void Bone_Init(uint32_t *parameter1,int32_t parameter2)
+void Bone_Init(uint32_t *arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
+  int32_t iVal1;
+  uint32_t *uPtr2;
 
-  unsignedPointer2 = parameter1;
-  for (integerValue1 = 0x21; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = 0;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  uPtr2 = arg1;
+  for (iVal1 = 0x21; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = 0;
+    uPtr2 = uPtr2 + 1;
   }
-  parameter1[0x1e] = 0;
-  parameter1[0x1d] = parameter2;
-  parameter1[0x1f] = *(uint32_t *)(parameter2 + 0x78);
-  *(uint32_t **)(parameter2 + 0x78) = parameter1;
+  arg1[0x1e] = 0;
+  arg1[0x1d] = arg2;
+  arg1[0x1f] = *(uint32_t *)(arg2 + 0x78);
+  *(uint32_t **)(arg2 + 0x78) = arg1;
   return;
 }

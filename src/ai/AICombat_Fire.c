@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_Fire
  * Module    : ai
- * Signature : uint32_t AICombat_Fire(int32_t parameter1)
+ * Signature : uint32_t AICombat_Fire(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,90 +15,90 @@
  */
 #include "ai.h"
 
-uint32_t AICombat_Fire(int32_t parameter1)
+uint32_t AICombat_Fire(int32_t arg1)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t *unsignedPointer5;
-  double *doublePointer6;
-  long double extraOutputRegister;
-  int32_t localValue_40 [2];
-  uint32_t localValue_38;
-  double localValue_30;
-  double localValue_28;
-  double localValue_20;
-  double localValue_18;
-  double localValue_10;
-  double localValue_8;
+  char cVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint32_t *uPtr5;
+  double *dPtr6;
+  long double extraOutST0;
+  int32_t local_40 [2];
+  uint32_t local_38;
+  double local_30;
+  double local_28;
+  double local_20;
+  double local_18;
+  double local_10;
+  double local_8;
 
-  integerValue4 = *(int32_t *)(parameter1 + 0x14);
-  characterValue1 = HumanAI_InPose(parameter1,4);
-  if (characterValue1 == '\0') {
-    unsignedValue2 = WeaponSlots_Get(integerValue4 + 0x4c4,0);
+  iVal4 = *(int32_t *)(arg1 + 0x14);
+  cVal1 = HumanAI_InPose(arg1,4);
+  if (cVal1 == '\0') {
+    uVal2 = WeaponSlots_Get(iVal4 + 0x4c4,0);
   }
   else {
-    integerValue4 = **(int32_t **)(integerValue4 + 0x7b4);
-    StationaryGun_GetMuzzle(integerValue4,parameter1 + 0x38,parameter1 + 0x78);
-    unsignedValue2 = WeaponSlots_Get(integerValue4 + 0x20c,0);
+    iVal4 = **(int32_t **)(iVal4 + 0x7b4);
+    StationaryGun_GetMuzzle(iVal4,arg1 + 0x38,arg1 + 0x78);
+    uVal2 = WeaponSlots_Get(iVal4 + 0x20c,0);
   }
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x3e88);
-  doublePointer6 = &localValue_18;
-  for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *(uint32_t *)doublePointer6 = *unsignedPointer5;
-    unsignedPointer5 = unsignedPointer5 + 1;
-    doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
+  uPtr5 = (uint32_t *)(arg1 + 0x3e88);
+  dPtr6 = &local_18;
+  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *(uint32_t *)dPtr6 = *uPtr5;
+    uPtr5 = uPtr5 + 1;
+    dPtr6 = (double *)((int32_t)dPtr6 + 4);
   }
-  localValue_30 = localValue_18 - *(double *)(parameter1 + 0x3e70);
-  localValue_28 = localValue_10 - *(double *)(parameter1 + 0x3e78);
-  doublePointer6 = (double *)(parameter1 + 0x3e70);
-  localValue_20 = localValue_8 - *(double *)(parameter1 + 16000);
-  characterValue1 = Vec3d_IsZero(&localValue_30);
-  if (characterValue1 == '\0') {
-    localValue_30 = localValue_30 * *(double *)(parameter1 + 0x3dc8);
-    localValue_28 = localValue_28 * *(double *)(parameter1 + 0x3dc8);
-    localValue_20 = localValue_20 * *(double *)(parameter1 + 0x3dc8);
-    *doublePointer6 = localValue_30 + *doublePointer6;
-    *(double *)(parameter1 + 0x3e78) = localValue_28 + *(double *)(parameter1 + 0x3e78);
-    *(double *)(parameter1 + 16000) = localValue_20 + *(double *)(parameter1 + 16000);
+  local_30 = local_18 - *(double *)(arg1 + 0x3e70);
+  local_28 = local_10 - *(double *)(arg1 + 0x3e78);
+  dPtr6 = (double *)(arg1 + 0x3e70);
+  local_20 = local_8 - *(double *)(arg1 + 16000);
+  cVal1 = Vec3d_IsZero(&local_30);
+  if (cVal1 == '\0') {
+    local_30 = local_30 * *(double *)(arg1 + 0x3dc8);
+    local_28 = local_28 * *(double *)(arg1 + 0x3dc8);
+    local_20 = local_20 * *(double *)(arg1 + 0x3dc8);
+    *dPtr6 = local_30 + *dPtr6;
+    *(double *)(arg1 + 0x3e78) = local_28 + *(double *)(arg1 + 0x3e78);
+    *(double *)(arg1 + 16000) = local_20 + *(double *)(arg1 + 16000);
   }
-  integerValue4 = Weapon_GetType(unsignedValue2);
-  Weapon_GetAmmo(unsignedValue2,localValue_40);
-  unsignedValue3 = *(uint32_t *)(integerValue4 + 0x610);
-  if ((-1 < (int32_t)unsignedValue3) && ((int32_t)unsignedValue3 < 3)) {
-    if ((*(int32_t *)(parameter1 + 0x3e54) == 0) || (localValue_40[0] == 0)) {
-      integerValue4 = *(int32_t *)(parameter1 + 0x3e50) + 1;
-      *(int32_t *)(parameter1 + 0x3e50) = integerValue4;
-      return ((uint32_t)(((uint64_t)((int3)((uint32_t)integerValue4 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+  iVal4 = Weapon_GetType(uVal2);
+  Weapon_GetAmmo(uVal2,local_40);
+  uVal3 = *(uint32_t *)(iVal4 + 0x610);
+  if ((-1 < (int32_t)uVal3) && ((int32_t)uVal3 < 3)) {
+    if ((*(int32_t *)(arg1 + 0x3e54) == 0) || (local_40[0] == 0)) {
+      iVal4 = *(int32_t *)(arg1 + 0x3e50) + 1;
+      *(int32_t *)(arg1 + 0x3e50) = iVal4;
+      return ((uint32_t)(((uint64_t)((int3)((uint32_t)iVal4 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
     }
-    HumanAI_SetChannel(parameter1,6,0x3f800000);
-    integerValue4 = *(int32_t *)(integerValue4 + 0x64c);
-    if (localValue_40[0] != *(int32_t *)(parameter1 + 0x3e58)) {
-      *(int32_t *)(parameter1 + 0x3e58) = localValue_40[0];
-      *(int32_t *)(parameter1 + 0x3e54) = *(int32_t *)(parameter1 + 0x3e54) + -1;
-      if (integerValue4 == 1) {
-        unsignedValue2 = Game_GetRandom();
-        unsignedValue3 = Random_Float(unsignedValue2);
-        localValue_38 = (uint32_t)
+    HumanAI_SetChannel(arg1,6,0x3f800000);
+    iVal4 = *(int32_t *)(iVal4 + 0x64c);
+    if (local_40[0] != *(int32_t *)(arg1 + 0x3e58)) {
+      *(int32_t *)(arg1 + 0x3e58) = local_40[0];
+      *(int32_t *)(arg1 + 0x3e54) = *(int32_t *)(arg1 + 0x3e54) + -1;
+      if (iVal4 == 1) {
+        uVal2 = Game_GetRandom();
+        uVal3 = Random_Float(uVal2);
+        local_38 = (uint32_t)
                    (int64_t)
-                   ROUND((extraOutputRegister * (long double)*(float *)(parameter1 + 0x3d84) +
-                         (long double)*(float *)(parameter1 + 0x3d80)) * (long double)30.0);
-        *(uint32_t *)(parameter1 + 0x3e60) = localValue_38;
+                   ROUND((extraOutST0 * (long double)*(float *)(arg1 + 0x3d84) +
+                         (long double)*(float *)(arg1 + 0x3d80)) * (long double)30.0);
+        *(uint32_t *)(arg1 + 0x3e60) = local_38;
         goto label_0048dada;
       }
-      *(uint32_t *)(parameter1 + 0x3e60) = 0;
+      *(uint32_t *)(arg1 + 0x3e60) = 0;
     }
-    unsignedValue3 = HumanAI_FaceTo(parameter1,doublePointer6,0x3d0efa35,0);
-    if ((char)unsignedValue3 != '\0') {
-      if (*(int32_t *)(parameter1 + 0x3e60) == 0) {
-        *(uint32_t *)(parameter1 + 0x3c8c) = 0x3f800000;
+    uVal3 = HumanAI_FaceTo(arg1,dPtr6,0x3d0efa35,0);
+    if ((char)uVal3 != '\0') {
+      if (*(int32_t *)(arg1 + 0x3e60) == 0) {
+        *(uint32_t *)(arg1 + 0x3c8c) = 0x3f800000;
         return 0;
       }
-      unsignedValue3 = *(int32_t *)(parameter1 + 0x3e60) - 1;
-      *(uint32_t *)(parameter1 + 0x3e60) = unsignedValue3;
+      uVal3 = *(int32_t *)(arg1 + 0x3e60) - 1;
+      *(uint32_t *)(arg1 + 0x3e60) = uVal3;
     }
   }
 label_0048dada:
-  return unsignedValue3 & 0xffffff00;
+  return uVal3 & 0xffffff00;
 }

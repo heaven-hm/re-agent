@@ -3,7 +3,7 @@
  *
  * Name      : Heli_ParseConfig
  * Module    : vehicle
- * Signature : void Heli_ParseConfig(int32_t parameter1,int32_t *parameter2,uint32_t *parameter3)
+ * Signature : void Heli_ParseConfig(int32_t arg1,int32_t *arg2,uint32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "vehicle.h"
 
-void Heli_ParseConfig(int32_t parameter1,int32_t *parameter2,uint32_t *parameter3)
+void Heli_ParseConfig(int32_t arg1,int32_t *arg2,uint32_t *arg3)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
 
-  unsignedValue1 = parameter3;
-  Vehicle_ParseConfig(parameter1,parameter2,parameter3);
-  integerValue2 = *parameter2;
-  *parameter2 = integerValue2 + 1;
-  integerValue2 = Script_GetArgInt(parameter3,integerValue2);
-  integerValue4 = 0;
-  *(int32_t *)(parameter1 + 0x118) = integerValue2;
-  if (0 < integerValue2) {
-    parameter3 = (uint32_t *)(parameter1 + 0x11c);
+  uVal1 = arg3;
+  Vehicle_ParseConfig(arg1,arg2,arg3);
+  iVal2 = *arg2;
+  *arg2 = iVal2 + 1;
+  iVal2 = Script_GetArgInt(arg3,iVal2);
+  iVal4 = 0;
+  *(int32_t *)(arg1 + 0x118) = iVal2;
+  if (0 < iVal2) {
+    arg3 = (uint32_t *)(arg1 + 0x11c);
     do {
-      integerValue2 = *parameter2;
-      *parameter2 = integerValue2 + 1;
-      unsignedValue3 = Script_GetArgInt(unsignedValue1,integerValue2);
-      integerValue4 = integerValue4 + 1;
-      *parameter3 = unsignedValue3;
-      parameter3 = parameter3 + 1;
-    } while (integerValue4 < *(int32_t *)(parameter1 + 0x118));
+      iVal2 = *arg2;
+      *arg2 = iVal2 + 1;
+      uVal3 = Script_GetArgInt(uVal1,iVal2);
+      iVal4 = iVal4 + 1;
+      *arg3 = uVal3;
+      arg3 = arg3 + 1;
+    } while (iVal4 < *(int32_t *)(arg1 + 0x118));
   }
-  integerValue2 = *parameter2;
-  *parameter2 = integerValue2 + 1;
-  integerValue2 = Script_GetArgInt(unsignedValue1,integerValue2);
-  integerValue4 = 0;
-  *(int32_t *)(parameter1 + 0x150) = integerValue2;
-  if (0 < integerValue2) {
-    parameter3 = (uint32_t *)(parameter1 + 0x128);
+  iVal2 = *arg2;
+  *arg2 = iVal2 + 1;
+  iVal2 = Script_GetArgInt(uVal1,iVal2);
+  iVal4 = 0;
+  *(int32_t *)(arg1 + 0x150) = iVal2;
+  if (0 < iVal2) {
+    arg3 = (uint32_t *)(arg1 + 0x128);
     do {
-      integerValue2 = *parameter2;
-      *parameter2 = integerValue2 + 1;
-      unsignedValue3 = Script_GetArgInt(unsignedValue1,integerValue2);
-      integerValue4 = integerValue4 + 1;
-      *parameter3 = unsignedValue3;
-      parameter3 = parameter3 + 1;
-    } while (integerValue4 < *(int32_t *)(parameter1 + 0x150));
+      iVal2 = *arg2;
+      *arg2 = iVal2 + 1;
+      uVal3 = Script_GetArgInt(uVal1,iVal2);
+      iVal4 = iVal4 + 1;
+      *arg3 = uVal3;
+      arg3 = arg3 + 1;
+    } while (iVal4 < *(int32_t *)(arg1 + 0x150));
   }
   return;
 }

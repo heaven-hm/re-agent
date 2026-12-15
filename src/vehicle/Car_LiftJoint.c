@@ -3,7 +3,7 @@
  *
  * Name      : Car_LiftJoint
  * Module    : vehicle
- * Signature : void Car_LiftJoint(int32_t parameter1,int32_t parameter2,float parameter3,float parameter4)
+ * Signature : void Car_LiftJoint(int32_t arg1,int32_t arg2,float arg3,float arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "vehicle.h"
 
-void Car_LiftJoint(int32_t parameter1,int32_t parameter2,float parameter3,float parameter4)
+void Car_LiftJoint(int32_t arg1,int32_t arg2,float arg3,float arg4)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  float floatValue3;
-  uint8_t localValue_c [8];
-  float localValue_4;
+  int32_t iVal1;
+  int32_t iVal2;
+  float fVal3;
+  uint8_t local_c [8];
+  float local_4;
 
-  integerValue1 = parameter1 + 0x1c8 + parameter2 * 0x38;
-  integerValue2 = *(int32_t *)(*(int32_t *)(parameter1 + 0x1b4) + 0x2d4);
-  Model_GetLocalPoint(localValue_c,parameter1,
-                      *(uint32_t *)(*(int32_t *)(parameter1 + 0x1b4) + 0x14c + parameter2 * 0x18));
-  floatValue3 = localValue_4 - *(float *)(integerValue1 + 8);
-  if (floatValue3 < 0.0) {
-    floatValue3 = -floatValue3;
+  iVal1 = arg1 + 0x1c8 + arg2 * 0x38;
+  iVal2 = *(int32_t *)(*(int32_t *)(arg1 + 0x1b4) + 0x2d4);
+  Model_GetLocalPoint(local_c,arg1,
+                      *(uint32_t *)(*(int32_t *)(arg1 + 0x1b4) + 0x14c + arg2 * 0x18));
+  fVal3 = local_4 - *(float *)(iVal1 + 8);
+  if (fVal3 < 0.0) {
+    fVal3 = -fVal3;
   }
-  if (floatValue3 + 0.001 < parameter4 + *(float *)(integerValue2 + 0x25c)) {
-    localValue_4 = localValue_4 + parameter4;
-    floatValue3 = localValue_4 - *(float *)(integerValue2 + 0x25c);
-    if (floatValue3 <= *(float *)(integerValue1 + 8)) {
-      if (floatValue3 < *(float *)(integerValue1 + 8)) {
-        parameter3 = *(float *)(integerValue1 + 8) - parameter3;
-        *(float *)(integerValue1 + 8) = parameter3;
-        localValue_4 = localValue_4 - *(float *)(integerValue2 + 0x25c);
-        if (parameter3 < localValue_4) {
-          *(float *)(integerValue1 + 8) = localValue_4;
+  if (fVal3 + 0.001 < arg4 + *(float *)(iVal2 + 0x25c)) {
+    local_4 = local_4 + arg4;
+    fVal3 = local_4 - *(float *)(iVal2 + 0x25c);
+    if (fVal3 <= *(float *)(iVal1 + 8)) {
+      if (fVal3 < *(float *)(iVal1 + 8)) {
+        arg3 = *(float *)(iVal1 + 8) - arg3;
+        *(float *)(iVal1 + 8) = arg3;
+        local_4 = local_4 - *(float *)(iVal2 + 0x25c);
+        if (arg3 < local_4) {
+          *(float *)(iVal1 + 8) = local_4;
         }
       }
     }
     else {
-      parameter3 = parameter3 + *(float *)(integerValue1 + 8);
-      *(float *)(integerValue1 + 8) = parameter3;
-      localValue_4 = localValue_4 - *(float *)(integerValue2 + 0x25c);
-      if (localValue_4 < parameter3) {
-        *(float *)(integerValue1 + 8) = localValue_4;
-        *(uint8_t *)(parameter1 + 0x690) = 1;
+      arg3 = arg3 + *(float *)(iVal1 + 8);
+      *(float *)(iVal1 + 8) = arg3;
+      local_4 = local_4 - *(float *)(iVal2 + 0x25c);
+      if (local_4 < arg3) {
+        *(float *)(iVal1 + 8) = local_4;
+        *(uint8_t *)(arg1 + 0x690) = 1;
         return;
       }
     }
-    *(uint8_t *)(parameter1 + 0x690) = 1;
+    *(uint8_t *)(arg1 + 0x690) = 1;
   }
   return;
 }

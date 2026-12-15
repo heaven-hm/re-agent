@@ -3,7 +3,7 @@
  *
  * Name      : SpotLightObj_GetInfo
  * Module    : misc
- * Signature : void SpotLightObj_GetInfo(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void SpotLightObj_GetInfo(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "misc.h"
 
-void SpotLightObj_GetInfo(int32_t parameter1,uint32_t *parameter2)
+void SpotLightObj_GetInfo(int32_t arg1,uint32_t *arg2)
 {
-  char *codePointer1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t *unsignedPointer4;
+  char *cPtr1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t *uPtr4;
 
-  unsignedPointer3 = (uint32_t *)(parameter1 + 0x20);
-  unsignedPointer4 = parameter2;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer4 = *unsignedPointer3;
-    unsignedPointer3 = unsignedPointer3 + 1;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  uPtr3 = (uint32_t *)(arg1 + 0x20);
+  uPtr4 = arg2;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr4 = *uPtr3;
+    uPtr3 = uPtr3 + 1;
+    uPtr4 = uPtr4 + 1;
   }
-  parameter2[6] = 0;
-  parameter2[7] = 0;
-  parameter2[8] = 0;
-  parameter2[9] = 0x3f800000;
-  parameter2[10] = 0;
-  parameter2[0xb] = 0;
-  parameter2[0xc] = 0;
-  parameter2[0xd] = 0x3f800000;
-  parameter2[0xe] = 0;
-  parameter2[0xf] = 0;
-  parameter2[0x10] = 0;
-  parameter2[0x11] = 0x3f800000;
-  parameter2[0x12] = 0;
-  parameter2[0x13] = *(uint32_t *)(parameter1 + 0x74);
-  codePointer1 = (char *)parameter2[0x14];
-  if (codePointer1 != (char *)0x0) {
-    *(uint32_t *)codePointer1 = igi_subpiece32((const void *)&(string_Spotlight_0054f83c), 0);
-    *(uint32_t *)(codePointer1 + 4) = igi_subpiece32((const void *)&(string_Spotlight_0054f83c), 4);
-    *(uint16_t *)(codePointer1 + 8) = igi_subpiece16((const void *)&(string_Spotlight_0054f83c), 8);
+  arg2[6] = 0;
+  arg2[7] = 0;
+  arg2[8] = 0;
+  arg2[9] = 0x3f800000;
+  arg2[10] = 0;
+  arg2[0xb] = 0;
+  arg2[0xc] = 0;
+  arg2[0xd] = 0x3f800000;
+  arg2[0xe] = 0;
+  arg2[0xf] = 0;
+  arg2[0x10] = 0;
+  arg2[0x11] = 0x3f800000;
+  arg2[0x12] = 0;
+  arg2[0x13] = *(uint32_t *)(arg1 + 0x74);
+  cPtr1 = (char *)arg2[0x14];
+  if (cPtr1 != (char *)0x0) {
+    *(uint32_t *)cPtr1 = igi_subpiece32((const void *)&(string_Spotlight_0054f83c), 0);
+    *(uint32_t *)(cPtr1 + 4) = igi_subpiece32((const void *)&(string_Spotlight_0054f83c), 4);
+    *(uint16_t *)(cPtr1 + 8) = igi_subpiece16((const void *)&(string_Spotlight_0054f83c), 8);
   }
   return;
 }

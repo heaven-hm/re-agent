@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Create
  * Module    : physics
- * Signature : void MoveRigidObj_Create(int32_t parameter1)
+ * Signature : void MoveRigidObj_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,79 +15,79 @@
  */
 #include "physics.h"
 
-void MoveRigidObj_Create(int32_t parameter1)
+void MoveRigidObj_Create(int32_t arg1)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t *unsignedPointer4;
-  int32_t integerValue5;
-  long double floatValue6;
-  uint32_t localValue_20;
-  uint32_t localValue_1c;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
+  float fVal1;
+  uint32_t uVal2;
+  uint32_t *uPtr3;
+  uint32_t *uPtr4;
+  int32_t iVal5;
+  long double fVal6;
+  uint32_t local_20;
+  uint32_t local_1c;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  uint32_t local_c;
 
-  *(uint32_t *)(parameter1 + 0x1a8) = 0;
-  localValue_20 = 0;
-  localValue_1c = 0;
-  localValue_18 = 0;
-  localValue_14 = 0;
-  localValue_10 = 0;
-  localValue_c = 0;
-  *(uint32_t *)(parameter1 + 0x1ac) = 0xbff00000;
-  unsignedValue2 = MagicObjContainer_New(0,parameter1);
-  *(uint32_t *)(parameter1 + 0xe8) = unsignedValue2;
-  *(uint8_t *)(parameter1 + 0x180) = 0;
-  VarString_Init(parameter1 + 0x1b4);
-  RigidDynCubeObj_Init(globalData_00a44344,parameter1,0);
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  *(uint32_t *)(arg1 + 0x1a8) = 0;
+  local_20 = 0;
+  local_1c = 0;
+  local_18 = 0;
+  local_14 = 0;
+  local_10 = 0;
+  local_c = 0;
+  *(uint32_t *)(arg1 + 0x1ac) = 0xbff00000;
+  uVal2 = MagicObjContainer_New(0,arg1);
+  *(uint32_t *)(arg1 + 0xe8) = uVal2;
+  *(uint8_t *)(arg1 + 0x180) = 0;
+  VarString_Init(arg1 + 0x1b4);
+  RigidDynCubeObj_Init(globalData_00a44344,arg1,0);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
-  DynCube_Add(globalData_00a44344,parameter1,&localValue_20,(float)(floatValue6 * (long double)floatValue1));
-  unsignedPointer4 = (uint32_t *)(parameter1 + 0x158);
-  unsignedPointer3 = (uint32_t *)(parameter1 + 0xf8);
-  integerValue5 = 2;
+  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),2);
+  DynCube_Add(globalData_00a44344,arg1,&local_20,(float)(fVal6 * (long double)fVal1));
+  uPtr4 = (uint32_t *)(arg1 + 0x158);
+  uPtr3 = (uint32_t *)(arg1 + 0xf8);
+  iVal5 = 2;
   do {
-    unsignedPointer3[-2] = 0;
-    unsignedPointer3[-1] = 0;
-    *unsignedPointer3 = 0;
-    unsignedPointer3[1] = 0;
-    unsignedPointer3[2] = 0;
-    unsignedPointer3[3] = 0;
-    unsignedPointer4[-2] = 0;
-    *unsignedPointer4 = 0;
-    unsignedPointer4[2] = 0;
-    unsignedPointer3[10] = 0;
-    unsignedPointer3[0xb] = 0;
-    unsignedPointer3[0xc] = 0;
-    unsignedPointer3[0xd] = 0;
-    unsignedPointer3[0xe] = 0;
-    unsignedPointer3[0xf] = 0;
-    unsignedPointer4[4] = 0xbf800000;
-    unsignedPointer4[6] = 0xbf800000;
-    unsignedPointer4[8] = 0xbf800000;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer3 = unsignedPointer3 + 6;
-    integerValue5 = integerValue5 + -1;
-  } while (integerValue5 != 0);
-  *(uint8_t *)(parameter1 + 0x204) = 0;
+    uPtr3[-2] = 0;
+    uPtr3[-1] = 0;
+    *uPtr3 = 0;
+    uPtr3[1] = 0;
+    uPtr3[2] = 0;
+    uPtr3[3] = 0;
+    uPtr4[-2] = 0;
+    *uPtr4 = 0;
+    uPtr4[2] = 0;
+    uPtr3[10] = 0;
+    uPtr3[0xb] = 0;
+    uPtr3[0xc] = 0;
+    uPtr3[0xd] = 0;
+    uPtr3[0xe] = 0;
+    uPtr3[0xf] = 0;
+    uPtr4[4] = 0xbf800000;
+    uPtr4[6] = 0xbf800000;
+    uPtr4[8] = 0xbf800000;
+    uPtr4 = uPtr4 + 1;
+    uPtr3 = uPtr3 + 6;
+    iVal5 = iVal5 + -1;
+  } while (iVal5 != 0);
+  *(uint8_t *)(arg1 + 0x204) = 0;
   return;
 }

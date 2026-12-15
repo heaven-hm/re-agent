@@ -17,34 +17,34 @@
 
 void Scene_DrawAll(void)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t *unsignedPointer5;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  uint32_t *uPtr5;
 
   TransContext_Invalidate();
-  unsignedPointer4 = (uint32_t *)*globalData_00684100;
-  unsignedPointer2 = globalData_00684100;
-  while (unsignedPointer1 = unsignedPointer4, unsignedPointer1 != (uint32_t *)0x0) {
-    unsignedPointer4 = unsignedPointer2;
-    unsignedPointer5 = &globalData_00bcaba0;
-    for (integerValue3 = 0x13; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-      *unsignedPointer5 = *unsignedPointer4;
-      unsignedPointer4 = unsignedPointer4 + 1;
-      unsignedPointer5 = unsignedPointer5 + 1;
+  uPtr4 = (uint32_t *)*globalData_00684100;
+  uPtr2 = globalData_00684100;
+  while (uPtr1 = uPtr4, uPtr1 != (uint32_t *)0x0) {
+    uPtr4 = uPtr2;
+    uPtr5 = &globalData_00bcaba0;
+    for (iVal3 = 0x13; iVal3 != 0; iVal3 = iVal3 + -1) {
+      *uPtr5 = *uPtr4;
+      uPtr4 = uPtr4 + 1;
+      uPtr5 = uPtr5 + 1;
     }
-    if (unsignedPointer2[2] != -1) {
-      RenderMode_Push(unsignedPointer2[2]);
+    if (uPtr2[2] != -1) {
+      RenderMode_Push(uPtr2[2]);
     }
-    Primitive_Draw(unsignedPointer2 + 3);
-    RenderQueue_Draw(unsignedPointer2[0x11] + -0xc + unsignedPointer2[0x10] * 0xc);
-    RenderQueue_Init(unsignedPointer2[0x11],unsignedPointer2[0x10]);
-    if (unsignedPointer2[2] != -1) {
+    Primitive_Draw(uPtr2 + 3);
+    RenderQueue_Draw(uPtr2[0x11] + -0xc + uPtr2[0x10] * 0xc);
+    RenderQueue_Init(uPtr2[0x11],uPtr2[0x10]);
+    if (uPtr2[2] != -1) {
       RenderMode_Pop();
     }
-    unsignedPointer2 = unsignedPointer1;
-    unsignedPointer4 = (uint32_t *)*unsignedPointer1;
+    uPtr2 = uPtr1;
+    uPtr4 = (uint32_t *)*uPtr1;
   }
   globalData_00684100 = (uint32_t *)&globalData_00684104;
   _globalData_00684108 = &globalData_00684100;

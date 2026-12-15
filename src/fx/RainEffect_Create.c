@@ -3,7 +3,7 @@
  *
  * Name      : RainEffect_Create
  * Module    : fx
- * Signature : void RainEffect_Create(int32_t parameter1)
+ * Signature : void RainEffect_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "fx.h"
 
-void RainEffect_Create(int32_t parameter1)
+void RainEffect_Create(int32_t arg1)
 {
-  *(uint32_t *)(parameter1 + 0x20) = 0;
-  *(uint8_t *)(parameter1 + 0x24) = 1;
-  *(uint32_t *)(parameter1 + 0x28) = 0x42480000;
-  *(uint32_t *)(parameter1 + 0x2c) = 0x41a00000;
-  *(uint32_t *)(parameter1 + 0x30) = 0x3ea00000;
-  *(uint32_t *)(parameter1 + 0x34) = 0x3ea00000;
-  VarString_Init(parameter1 + 0x38);
+  *(uint32_t *)(arg1 + 0x20) = 0;
+  *(uint8_t *)(arg1 + 0x24) = 1;
+  *(uint32_t *)(arg1 + 0x28) = 0x42480000;
+  *(uint32_t *)(arg1 + 0x2c) = 0x41a00000;
+  *(uint32_t *)(arg1 + 0x30) = 0x3ea00000;
+  *(uint32_t *)(arg1 + 0x34) = 0x3ea00000;
+  VarString_Init(arg1 + 0x38);
   return;
 }

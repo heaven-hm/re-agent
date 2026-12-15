@@ -3,7 +3,7 @@
  *
  * Name      : Quat_SlerpPrepare
  * Module    : misc
- * Signature : void Quat_SlerpPrepare(uint8_t *parameter1,float *parameter2,float *parameter3,uint32_t parameter4, uint32_t parameter5)
+ * Signature : void Quat_SlerpPrepare(uint8_t *arg1,float *arg2,float *arg3,uint32_t arg4, uint32_t arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "misc.h"
 
-void Quat_SlerpPrepare(uint8_t *parameter1,float *parameter2,float *parameter3,uint32_t parameter4, uint32_t parameter5)
+void Quat_SlerpPrepare(uint8_t *arg1,float *arg2,float *arg3,uint32_t arg4, uint32_t arg5)
 {
-  float floatValue1;
-  long double floatValue2;
+  float fVal1;
+  long double fVal2;
 
-  *parameter1 = 0;
-  floatValue2 = (long double)Quat_Dot(parameter4,parameter5);
-  floatValue1 = (float)floatValue2;
-  if (floatValue2 < (long double)0.0) {
-    if (-1e-08 <= floatValue1) {
-      parameter1 = (uint8_t *)0x0;
-      floatValue1 = (float)parameter1;
+  *arg1 = 0;
+  fVal2 = (long double)Quat_Dot(arg4,arg5);
+  fVal1 = (float)fVal2;
+  if (fVal2 < (long double)0.0) {
+    if (-1e-08 <= fVal1) {
+      arg1 = (uint8_t *)0x0;
+      fVal1 = (float)arg1;
     }
     else {
-      *parameter1 = 1;
-      floatValue1 = -floatValue1;
+      *arg1 = 1;
+      fVal1 = -fVal1;
     }
   }
-  parameter1 = (uint8_t *)floatValue1;
-  floatValue2 = (long double)Math_ACosF(parameter1);
-  *parameter2 = (float)floatValue2;
-  if (floatValue2 == (long double)0.0) {
-    *parameter3 = 1.0;
+  arg1 = (uint8_t *)fVal1;
+  fVal2 = (long double)Math_ACosF(arg1);
+  *arg2 = (float)fVal2;
+  if (fVal2 == (long double)0.0) {
+    *arg3 = 1.0;
     return;
   }
-  floatValue2 = (long double)fsin(floatValue2);
-  *parameter3 = (float)((long double)1.0 / floatValue2);
+  fVal2 = (long double)fsin(fVal2);
+  *arg3 = (float)((long double)1.0 / fVal2);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_Draw
  * Module    : camera
- * Signature : void BinocularOverlay_Draw(int32_t parameter1)
+ * Signature : void BinocularOverlay_Draw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.818, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,176 +15,176 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_Draw(int32_t parameter1)
+void BinocularOverlay_Draw(int32_t arg1)
 {
-  float floatValue1;
-  double doubleValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  int32_t integerValue8;
-  int32_t integerValue9;
-  uint32_t unsignedValue10;
-  char *codePointer11;
-  int32_t integerValue12;
-  uint8_t *unsignedPointer13;
-  uint32_t *unsignedPointer14;
-  double *doublePointer15;
-  int32_t integerValue16;
-  char *codePointer17;
-  int32_t integerValue18;
-  uint32_t unsignedValue19;
-  uint8_t *unsignedPointer20;
-  int32_t integerValue21;
-  float localValue_164;
-  double localValue_15c;
-  double localValue_13c;
-  double localValue_134;
-  double localValue_12c;
-  uint8_t localValue_124 [4];
-  uint8_t localValue_120 [4];
-  int32_t localValue_11c;
-  int32_t localValue_118;
-  uint32_t localValue_114;
-  uint32_t localValue_110;
-  uint8_t localValue_10c [4];
-  double localValue_108;
-  double localValue_100;
-  double localValue_f8;
-  uint8_t localValue_f0 [88];
-  int32_t localValue_98;
-  double localValue_90;
-  uint8_t localValue_80 [128];
+  float fVal1;
+  double dVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  float fVal6;
+  float fVal7;
+  int32_t iVal8;
+  int32_t iVal9;
+  uint32_t uVal10;
+  char *cPtr11;
+  int32_t iVal12;
+  uint8_t *uPtr13;
+  uint32_t *uPtr14;
+  double *dPtr15;
+  int32_t iVal16;
+  char *cPtr17;
+  int32_t iVal18;
+  uint32_t uVal19;
+  uint8_t *uPtr20;
+  int32_t iVal21;
+  float local_164;
+  double local_15c;
+  double local_13c;
+  double local_134;
+  double local_12c;
+  uint8_t local_124 [4];
+  uint8_t local_120 [4];
+  int32_t local_11c;
+  int32_t local_118;
+  uint32_t local_114;
+  uint32_t local_110;
+  uint8_t local_10c [4];
+  double local_108;
+  double local_100;
+  double local_f8;
+  uint8_t local_f0 [88];
+  int32_t local_98;
+  double local_90;
+  uint8_t local_80 [128];
 
-  integerValue8 = Display_GetMode();
-  integerValue8 = *(int32_t *)(integerValue8 + 4);
-  integerValue9 = Display_GetMode();
-  integerValue9 = *(int32_t *)(integerValue9 + 8);
-  localValue_11c = parameter1;
-  localValue_118 = *(int32_t *)(parameter1 + 0x14);
-  floatValue1 = *(float *)(parameter1 + 0x7c);
-  localValue_114 = *(uint32_t *)(localValue_118 + 0x14);
-  unsignedPointer14 = (uint32_t *)(parameter1 + 0x60);
-  doublePointer15 = &localValue_108;
-  for (integerValue12 = 6; integerValue12 != 0; integerValue12 = integerValue12 + -1) {
-    *(uint32_t *)doublePointer15 = *unsignedPointer14;
-    unsignedPointer14 = unsignedPointer14 + 1;
-    doublePointer15 = (double *)((int32_t)doublePointer15 + 4);
+  iVal8 = Display_GetMode();
+  iVal8 = *(int32_t *)(iVal8 + 4);
+  iVal9 = Display_GetMode();
+  iVal9 = *(int32_t *)(iVal9 + 8);
+  local_11c = arg1;
+  local_118 = *(int32_t *)(arg1 + 0x14);
+  fVal1 = *(float *)(arg1 + 0x7c);
+  local_114 = *(uint32_t *)(local_118 + 0x14);
+  uPtr14 = (uint32_t *)(arg1 + 0x60);
+  dPtr15 = &local_108;
+  for (iVal12 = 6; iVal12 != 0; iVal12 = iVal12 + -1) {
+    *(uint32_t *)dPtr15 = *uPtr14;
+    uPtr14 = uPtr14 + 1;
+    dPtr15 = (double *)((int32_t)dPtr15 + 4);
   }
-  localValue_13c = (double)floatValue1;
-  localValue_134 = (double)*(float *)(parameter1 + 0x80);
-  localValue_12c = (double)*(float *)(parameter1 + 0x84);
-  localValue_110 = 0x3f800000;
-  integerValue12 = AppContext_IsUSA();
-  if (integerValue12 == 0) {
-    doubleValue2 = 1000.0;
-  }
-  else {
-    doubleValue2 = 914.4000000000001;
-  }
-  localValue_13c = doubleValue2 * localValue_13c * 4096.0;
-  integerValue12 = AppContext_IsUSA();
-  if (integerValue12 == 0) {
-    doubleValue2 = 1000.0;
+  local_13c = (double)fVal1;
+  local_134 = (double)*(float *)(arg1 + 0x80);
+  local_12c = (double)*(float *)(arg1 + 0x84);
+  local_110 = 0x3f800000;
+  iVal12 = AppContext_IsUSA();
+  if (iVal12 == 0) {
+    dVal2 = 1000.0;
   }
   else {
-    doubleValue2 = 914.4000000000001;
+    dVal2 = 914.4000000000001;
   }
-  localValue_134 = doubleValue2 * localValue_134 * 4096.0;
-  integerValue12 = AppContext_IsUSA();
-  if (integerValue12 == 0) {
-    doubleValue2 = 1000.0;
-  }
-  else {
-    doubleValue2 = 914.4000000000001;
-  }
-  unsignedPointer20 = localValue_120;
-  unsignedValue19 = 0xffffffff;
-  localValue_13c = localValue_108 + localValue_13c;
-  localValue_134 = localValue_100 + localValue_134;
-  localValue_12c = localValue_f8 + doubleValue2 * localValue_12c * 4096.0;
-  unsignedValue10 = Game_GetEvent7();
-  unsignedValue10 = Game_GetWorld(localValue_f0,&localValue_108,&localValue_13c,1,unsignedValue10,unsignedPointer20,unsignedValue19);
-  Coll_Lines(unsignedValue10);
-  integerValue12 = Resource_Find(string_weapons_strings_Binoculars_range_005402d8);
-  if (integerValue12 == 0) {
-    codePointer11 = string_RANGE_005402d0;
+  local_13c = dVal2 * local_13c * 4096.0;
+  iVal12 = AppContext_IsUSA();
+  if (iVal12 == 0) {
+    dVal2 = 1000.0;
   }
   else {
-    codePointer11 = (char *)Resource_Load();
+    dVal2 = 914.4000000000001;
   }
-  if (localValue_98 == 0) {
-    integerValue12 = AppContext_IsUSA();
-    unsignedPointer13 = &globalData_005402cc;
-    if (integerValue12 == 0) {
-      unsignedPointer13 = &globalData_005402c8;
+  local_134 = dVal2 * local_134 * 4096.0;
+  iVal12 = AppContext_IsUSA();
+  if (iVal12 == 0) {
+    dVal2 = 1000.0;
+  }
+  else {
+    dVal2 = 914.4000000000001;
+  }
+  uPtr20 = local_120;
+  uVal19 = 0xffffffff;
+  local_13c = local_108 + local_13c;
+  local_134 = local_100 + local_134;
+  local_12c = local_f8 + dVal2 * local_12c * 4096.0;
+  uVal10 = Game_GetEvent7();
+  uVal10 = Game_GetWorld(local_f0,&local_108,&local_13c,1,uVal10,uPtr20,uVal19);
+  Coll_Lines(uVal10);
+  iVal12 = Resource_Find(string_weapons_strings_Binoculars_range_005402d8);
+  if (iVal12 == 0) {
+    cPtr11 = string_RANGE_005402d0;
+  }
+  else {
+    cPtr11 = (char *)Resource_Load();
+  }
+  if (local_98 == 0) {
+    iVal12 = AppContext_IsUSA();
+    uPtr13 = &globalData_005402cc;
+    if (iVal12 == 0) {
+      uPtr13 = &globalData_005402c8;
     }
-    integerValue12 = AppContext_IsUSA(unsignedPointer13);
-    localValue_15c = (double)((-(uint32_t)(integerValue12 != 0) & 2000) + 1000);
-    codePointer17 = string_s_0_f_s_005402b0;
+    iVal12 = AppContext_IsUSA(uPtr13);
+    local_15c = (double)((-(uint32_t)(iVal12 != 0) & 2000) + 1000);
+    cPtr17 = string_s_0_f_s_005402b0;
   }
   else {
-    localValue_15c = localValue_90 * 0.000244140625;
-    integerValue12 = AppContext_IsUSA();
-    unsignedPointer13 = &globalData_005402cc;
-    if (integerValue12 == 0) {
-      unsignedPointer13 = &globalData_005402c8;
+    local_15c = local_90 * 0.000244140625;
+    iVal12 = AppContext_IsUSA();
+    uPtr13 = &globalData_005402cc;
+    if (iVal12 == 0) {
+      uPtr13 = &globalData_005402c8;
     }
-    integerValue12 = AppContext_IsUSA();
-    if (integerValue12 != 0) {
-      localValue_15c = localValue_15c * 3.280839895;
+    iVal12 = AppContext_IsUSA();
+    if (iVal12 != 0) {
+      local_15c = local_15c * 3.280839895;
     }
-    codePointer17 = string_s_0_f_s_005402bc;
+    cPtr17 = string_s_0_f_s_005402bc;
   }
-  Game_DataSymbolLoad(localValue_80,codePointer17,codePointer11,localValue_15c,unsignedPointer13);
-  unsignedValue10 = *(uint32_t *)(parameter1 + 0x20);
-  unsignedPointer20 = localValue_80;
+  Game_DataSymbolLoad(local_80,cPtr17,cPtr11,local_15c,uPtr13);
+  uVal10 = *(uint32_t *)(arg1 + 0x20);
+  uPtr20 = local_80;
   Text_SetString();
-  floatValue1 = (float)integerValue8;
-  *(float *)(*(int32_t *)(parameter1 + 0x20) + 4) = floatValue1 * 0.378125;
-  floatValue3 = (float)integerValue9;
-  integerValue12 = Text_GetHeight(*(uint32_t *)(parameter1 + 0x20),unsignedValue10,unsignedPointer20);
-  *(float *)(*(int32_t *)(parameter1 + 0x20) + 8) = floatValue3 * 0.55 - (float)integerValue12;
-  Text_DrawAlt(*(uint32_t *)(parameter1 + 0x20));
-  Vec3_ToAngles(parameter1 + 0x7c,localValue_124,localValue_10c);
-  BinocularOverlay_DrawCompass(parameter1);
-  localValue_164 = floatValue1 * 0.125;
-  integerValue12 = parameter1 + 0x2b54;
-  integerValue16 = 0xc;
-  floatValue4 = floatValue1 * 0.1875 * 0.083333336;
+  fVal1 = (float)iVal8;
+  *(float *)(*(int32_t *)(arg1 + 0x20) + 4) = fVal1 * 0.378125;
+  fVal3 = (float)iVal9;
+  iVal12 = Text_GetHeight(*(uint32_t *)(arg1 + 0x20),uVal10,uPtr20);
+  *(float *)(*(int32_t *)(arg1 + 0x20) + 8) = fVal3 * 0.55 - (float)iVal12;
+  Text_DrawAlt(*(uint32_t *)(arg1 + 0x20));
+  Vec3_ToAngles(arg1 + 0x7c,local_124,local_10c);
+  BinocularOverlay_DrawCompass(arg1);
+  local_164 = fVal1 * 0.125;
+  iVal12 = arg1 + 0x2b54;
+  iVal16 = 0xc;
+  fVal4 = fVal1 * 0.1875 * 0.083333336;
   do {
-    integerValue21 = parameter1 + 0x138;
-    integerValue18 = integerValue12;
+    iVal21 = arg1 + 0x138;
+    iVal18 = iVal12;
     Weapon_CycleFireMode();
-    VUMeter_Draw(integerValue12,localValue_164,floatValue3 * 0.7625,floatValue4 - floatValue1 * 0.009375,floatValue3 * 0.125,0,0,
-                     integerValue18,integerValue21);
-    localValue_164 = floatValue4 + localValue_164;
-    integerValue12 = integerValue12 + 0x14;
-    integerValue16 = integerValue16 + -1;
-  } while (integerValue16 != 0);
-  integerValue12 = Sprite_Width(globalData_005be344 + 0x18);
-  floatValue4 = floatValue1 / (float)integerValue12;
-  floatValue5 = floatValue3 + floatValue4;
-  floatValue6 = floatValue1 * 0.5;
-  floatValue7 = -floatValue4;
-  QVertex_DrawQuad(globalData_005be344 + 0x18,floatValue7,floatValue7,floatValue6,floatValue7,floatValue7,floatValue5,floatValue6,floatValue5,0x43000000,
+    VUMeter_Draw(iVal12,local_164,fVal3 * 0.7625,fVal4 - fVal1 * 0.009375,fVal3 * 0.125,0,0,
+                     iVal18,iVal21);
+    local_164 = fVal4 + local_164;
+    iVal12 = iVal12 + 0x14;
+    iVal16 = iVal16 + -1;
+  } while (iVal16 != 0);
+  iVal12 = Sprite_Width(globalData_005be344 + 0x18);
+  fVal4 = fVal1 / (float)iVal12;
+  fVal5 = fVal3 + fVal4;
+  fVal6 = fVal1 * 0.5;
+  fVal7 = -fVal4;
+  QVertex_DrawQuad(globalData_005be344 + 0x18,fVal7,fVal7,fVal6,fVal7,fVal7,fVal5,fVal6,fVal5,0x43000000,
                    0x43000000,0x43000000,0,0x1000000,0);
-  QVertex_DrawQuad(globalData_005be344 + 0x18,floatValue1 + floatValue4,floatValue7,floatValue6,floatValue7,floatValue1 + floatValue4,floatValue5,floatValue6,
-                   floatValue5,0x43000000,0x43000000,0x43000000,0,0x1000000,0);
-  floatValue4 = (float)(integerValue9 / 2);
-  floatValue5 = (float)(integerValue8 / 2);
+  QVertex_DrawQuad(globalData_005be344 + 0x18,fVal1 + fVal4,fVal7,fVal6,fVal7,fVal1 + fVal4,fVal5,fVal6,
+                   fVal5,0x43000000,0x43000000,0x43000000,0,0x1000000,0);
+  fVal4 = (float)(iVal9 / 2);
+  fVal5 = (float)(iVal8 / 2);
   QVertex_DrawPolyline
-            (&globalData_00534070,4,floatValue5 - floatValue1 * 0.09375,floatValue4,0x3f800000,0,0x42c80000,0,0x3f000000,0,
-             floatValue1 * 0.015625,floatValue3 * 0.020833334,0x80000,0);
+            (&globalData_00534070,4,fVal5 - fVal1 * 0.09375,fVal4,0x3f800000,0,0x42c80000,0,0x3f000000,0,
+             fVal1 * 0.015625,fVal3 * 0.020833334,0x80000,0);
   QVertex_DrawPolyline
-            (&globalData_00534070,4,floatValue1 * 0.09375 + floatValue5,floatValue4,0x3f800000,0,0x42c80000,0,0x3f000000,0,
-             floatValue1 * -0.015625,floatValue3 * -0.020833334,0x80000,0);
-  QVertex_DrawLine(0,floatValue4,0x3f800000,floatValue1,floatValue4,0x3f800000,0,0x42000000,0,0,0x42000000,0,
+            (&globalData_00534070,4,fVal1 * 0.09375 + fVal5,fVal4,0x3f800000,0,0x42c80000,0,0x3f000000,0,
+             fVal1 * -0.015625,fVal3 * -0.020833334,0x80000,0);
+  QVertex_DrawLine(0,fVal4,0x3f800000,fVal1,fVal4,0x3f800000,0,0x42000000,0,0,0x42000000,0,
                    0x3f000000,0x80000,0);
-  QVertex_DrawLine(floatValue5,0,0x3f800000,floatValue5,floatValue3,0x3f800000,0,0x42000000,0,0,0x42000000,0,
+  QVertex_DrawLine(fVal5,0,0x3f800000,fVal5,fVal3,0x3f800000,0,0x42000000,0,0,0x42000000,0,
                    0x3f000000,0x80000,0);
-  BinocularOverlay_TrackMovement(parameter1);
+  BinocularOverlay_TrackMovement(arg1);
   return;
 }

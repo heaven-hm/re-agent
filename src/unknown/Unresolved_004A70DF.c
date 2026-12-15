@@ -17,41 +17,41 @@
 
 uint32_t * Unresolved_004A70DF(void)
 {
-  int32_t integerValue1;
-  void *pointerValue2;
-  uint32_t *unsignedPointer3;
-  int32_t *pointerValue4;
+  int32_t iVal1;
+  void *ptrVal2;
+  uint32_t *uPtr3;
+  int32_t *ptrVal4;
 
-  integerValue1 = 0;
+  iVal1 = 0;
   if (0 < globalData_00c321e0) {
-    pointerValue4 = globalData_00c311dc;
+    ptrVal4 = globalData_00c311dc;
     do {
-      if (*pointerValue4 == 0) {
-        pointerValue2 = Unresolved_004AA670(0x20);
-        globalData_00c311dc[integerValue1] = (int32_t)pointerValue2;
-        unsignedPointer3 = (uint32_t *)globalData_00c311dc[integerValue1];
-        if (unsignedPointer3 == (uint32_t *)0x0) {
+      if (*ptrVal4 == 0) {
+        ptrVal2 = Unresolved_004AA670(0x20);
+        globalData_00c311dc[iVal1] = (int32_t)ptrVal2;
+        uPtr3 = (uint32_t *)globalData_00c311dc[iVal1];
+        if (uPtr3 == (uint32_t *)0x0) {
           return (uint32_t *)0x0;
         }
 label_004a713a:
-        if (unsignedPointer3 == (uint32_t *)0x0) {
+        if (uPtr3 == (uint32_t *)0x0) {
           return (uint32_t *)0x0;
         }
-        unsignedPointer3[4] = 0xffffffff;
-        unsignedPointer3[1] = 0;
-        unsignedPointer3[3] = 0;
-        unsignedPointer3[2] = 0;
-        *unsignedPointer3 = 0;
-        unsignedPointer3[7] = 0;
-        return unsignedPointer3;
+        uPtr3[4] = 0xffffffff;
+        uPtr3[1] = 0;
+        uPtr3[3] = 0;
+        uPtr3[2] = 0;
+        *uPtr3 = 0;
+        uPtr3[7] = 0;
+        return uPtr3;
       }
-      if ((*(uint8_t *)(*pointerValue4 + 0xc) & 0x83) == 0) {
-        unsignedPointer3 = (uint32_t *)globalData_00c311dc[integerValue1];
+      if ((*(uint8_t *)(*ptrVal4 + 0xc) & 0x83) == 0) {
+        uPtr3 = (uint32_t *)globalData_00c311dc[iVal1];
         goto label_004a713a;
       }
-      integerValue1 = integerValue1 + 1;
-      pointerValue4 = pointerValue4 + 1;
-    } while (integerValue1 < globalData_00c321e0);
+      iVal1 = iVal1 + 1;
+      ptrVal4 = ptrVal4 + 1;
+    } while (iVal1 < globalData_00c321e0);
   }
   return (uint32_t *)0x0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_Create
  * Module    : ai
- * Signature : void AIGraph_Create(int32_t parameter1,uint32_t parameter2)
+ * Signature : void AIGraph_Create(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "ai.h"
 
-void AIGraph_Create(int32_t parameter1,uint32_t parameter2)
+void AIGraph_Create(int32_t arg1,uint32_t arg2)
 {
-  Graph_Create(parameter1,parameter2);
-  *(uint32_t *)(parameter1 + 0x80) = 0;
-  *(uint32_t *)(parameter1 + 0xa0) = 0;
-  *(uint32_t *)(parameter1 + 0x84) = 0x3ff00000;
-  *(uint32_t *)(parameter1 + 0xa4) = 0x3ff00000;
-  *(uint32_t *)(parameter1 + 0x88) = 0;
-  *(uint32_t *)(parameter1 + 0x90) = 0;
-  *(uint32_t *)(parameter1 + 0x98) = 0x33333333;
-  *(uint32_t *)(parameter1 + 0xa8) = 0x9999999a;
-  *(uint32_t *)(parameter1 + 0x8c) = 0x40000000;
-  *(uint32_t *)(parameter1 + 0x94) = 0x40080000;
-  *(uint32_t *)(parameter1 + 0x9c) = 0x3fd33333;
-  *(uint32_t *)(parameter1 + 0xac) = 0x3fa99999;
-  *(uint8_t *)(parameter1 + 0xbc) = 0;
-  *(uint32_t *)(parameter1 + 0xb0) = 0xffffffff;
-  *(uint32_t *)(parameter1 + 0xb4) = 0xffffffff;
-  *(uint32_t *)(parameter1 + 0xb8) = 0;
+  Graph_Create(arg1,arg2);
+  *(uint32_t *)(arg1 + 0x80) = 0;
+  *(uint32_t *)(arg1 + 0xa0) = 0;
+  *(uint32_t *)(arg1 + 0x84) = 0x3ff00000;
+  *(uint32_t *)(arg1 + 0xa4) = 0x3ff00000;
+  *(uint32_t *)(arg1 + 0x88) = 0;
+  *(uint32_t *)(arg1 + 0x90) = 0;
+  *(uint32_t *)(arg1 + 0x98) = 0x33333333;
+  *(uint32_t *)(arg1 + 0xa8) = 0x9999999a;
+  *(uint32_t *)(arg1 + 0x8c) = 0x40000000;
+  *(uint32_t *)(arg1 + 0x94) = 0x40080000;
+  *(uint32_t *)(arg1 + 0x9c) = 0x3fd33333;
+  *(uint32_t *)(arg1 + 0xac) = 0x3fa99999;
+  *(uint8_t *)(arg1 + 0xbc) = 0;
+  *(uint32_t *)(arg1 + 0xb0) = 0xffffffff;
+  *(uint32_t *)(arg1 + 0xb4) = 0xffffffff;
+  *(uint32_t *)(arg1 + 0xb8) = 0;
   return;
 }

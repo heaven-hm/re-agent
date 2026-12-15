@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_LoadDefaults
  * Module    : menu
- * Signature : void ControlsMenu_LoadDefaults(uint32_t parameter1)
+ * Signature : void ControlsMenu_LoadDefaults(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "menu.h"
 
-void ControlsMenu_LoadDefaults(uint32_t parameter1)
+void ControlsMenu_LoadDefaults(uint32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
 
-  integerValue1 = Config_GetDefaultKeys();
-  integerValue2 = Config_GetActionCount();
-  integerValue5 = 0;
-  if (0 < integerValue2) {
+  iVal1 = Config_GetDefaultKeys();
+  iVal2 = Config_GetActionCount();
+  iVal5 = 0;
+  if (0 < iVal2) {
     do {
-      integerValue3 = ControlsMenu_FindBinding(integerValue5);
-      unsignedValue4 = ControlsMenu_FindKey
-                        (*(uint32_t *)(integerValue1 + 4 + integerValue3 * 0xc),
-                         *(uint32_t *)(integerValue1 + 8 + integerValue3 * 0xc));
-      ControlsMenu_SetBinding(parameter1,integerValue5,unsignedValue4);
-      integerValue5 = integerValue5 + 1;
-    } while (integerValue5 < integerValue2);
+      iVal3 = ControlsMenu_FindBinding(iVal5);
+      uVal4 = ControlsMenu_FindKey
+                        (*(uint32_t *)(iVal1 + 4 + iVal3 * 0xc),
+                         *(uint32_t *)(iVal1 + 8 + iVal3 * 0xc));
+      ControlsMenu_SetBinding(arg1,iVal5,uVal4);
+      iVal5 = iVal5 + 1;
+    } while (iVal5 < iVal2);
   }
   return;
 }

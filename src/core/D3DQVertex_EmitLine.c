@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_EmitLine
  * Module    : core
- * Signature : void D3DQVertex_EmitLine(int32_t *parameter1,int32_t *parameter2)
+ * Signature : void D3DQVertex_EmitLine(int32_t *arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "core.h"
 
-void D3DQVertex_EmitLine(int32_t *parameter1,int32_t *parameter2)
+void D3DQVertex_EmitLine(int32_t *arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  if (*parameter2 == 0) {
-    *parameter2 = 1;
-    integerValue1 = 0;
+  if (*arg2 == 0) {
+    *arg2 = 1;
+    iVal1 = 0;
     do {
-      *(uint32_t *)(integerValue1 + parameter2[4]) = *(uint32_t *)*parameter1;
-      *(uint32_t *)(integerValue1 + 4 + parameter2[4]) = *(uint32_t *)(*parameter1 + 4);
-      *(float *)(integerValue1 + 8 + parameter2[4]) = 1.0 / *(float *)(*parameter1 + 8);
-      *(float *)(parameter2[4] + integerValue1 + 0xc) =
-           *(float *)(*parameter1 + 0xc) * *(float *)(parameter2[4] + integerValue1 + 8);
-      *(float *)(parameter2[4] + integerValue1 + 0x10) =
-           *(float *)(*parameter1 + 0x10) * *(float *)(parameter2[4] + integerValue1 + 8);
-      *(float *)(parameter2[4] + integerValue1 + 0x14) =
-           *(float *)(*parameter1 + 0x14) * *(float *)(parameter2[4] + integerValue1 + 8);
-      *(float *)(parameter2[4] + integerValue1 + 0x18) =
-           *(float *)(*parameter1 + 0x18) * *(float *)(parameter2[4] + integerValue1 + 8);
-      *(float *)(parameter2[4] + integerValue1 + 0x1c) =
-           *(float *)(*parameter1 + 0x1c) * *(float *)(parameter2[4] + integerValue1 + 8);
-      integerValue2 = parameter2[4] + integerValue1;
-      integerValue1 = integerValue1 + 0x24;
-      *(float *)(integerValue2 + 0x20) = *(float *)(*parameter1 + 0x20) * *(float *)(integerValue2 + 8);
-      parameter1 = parameter1 + 1;
-    } while (integerValue1 < 0x48);
-    D3DQVertex_Emit(parameter2);
+      *(uint32_t *)(iVal1 + arg2[4]) = *(uint32_t *)*arg1;
+      *(uint32_t *)(iVal1 + 4 + arg2[4]) = *(uint32_t *)(*arg1 + 4);
+      *(float *)(iVal1 + 8 + arg2[4]) = 1.0 / *(float *)(*arg1 + 8);
+      *(float *)(arg2[4] + iVal1 + 0xc) =
+           *(float *)(*arg1 + 0xc) * *(float *)(arg2[4] + iVal1 + 8);
+      *(float *)(arg2[4] + iVal1 + 0x10) =
+           *(float *)(*arg1 + 0x10) * *(float *)(arg2[4] + iVal1 + 8);
+      *(float *)(arg2[4] + iVal1 + 0x14) =
+           *(float *)(*arg1 + 0x14) * *(float *)(arg2[4] + iVal1 + 8);
+      *(float *)(arg2[4] + iVal1 + 0x18) =
+           *(float *)(*arg1 + 0x18) * *(float *)(arg2[4] + iVal1 + 8);
+      *(float *)(arg2[4] + iVal1 + 0x1c) =
+           *(float *)(*arg1 + 0x1c) * *(float *)(arg2[4] + iVal1 + 8);
+      iVal2 = arg2[4] + iVal1;
+      iVal1 = iVal1 + 0x24;
+      *(float *)(iVal2 + 0x20) = *(float *)(*arg1 + 0x20) * *(float *)(iVal2 + 8);
+      arg1 = arg1 + 1;
+    } while (iVal1 < 0x48);
+    D3DQVertex_Emit(arg2);
   }
   return;
 }

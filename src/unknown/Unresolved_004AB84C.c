@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AB84C
  * Module    : unknown
- * Signature : void Unresolved_004AB84C(int32_t parameter1,int32_t parameter2,uint8_t *parameter3)
+ * Signature : void Unresolved_004AB84C(int32_t arg1,int32_t arg2,uint8_t *arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "unknown.h"
 
-void Unresolved_004AB84C(int32_t parameter1,int32_t parameter2,uint8_t *parameter3)
+void Unresolved_004AB84C(int32_t arg1,int32_t arg2,uint8_t *arg3)
 {
-  int32_t *pointerValue1;
+  int32_t *ptrVal1;
 
-  pointerValue1 = (int32_t *)(parameter1 + 0x18 + (parameter2 - *(int32_t *)(parameter1 + 0x10) >> 0xc) * 8);
-  *pointerValue1 = *pointerValue1 + (uint32_t)*parameter3;
-  *parameter3 = 0;
-  pointerValue1[1] = 0xf1;
-  if ((*pointerValue1 == 0xf0) && (globalData_00936200 = globalData_00936200 + 1, globalData_00936200 == 0x20)) {
+  ptrVal1 = (int32_t *)(arg1 + 0x18 + (arg2 - *(int32_t *)(arg1 + 0x10) >> 0xc) * 8);
+  *ptrVal1 = *ptrVal1 + (uint32_t)*arg3;
+  *arg3 = 0;
+  ptrVal1[1] = 0xf1;
+  if ((*ptrVal1 == 0xf0) && (globalData_00936200 = globalData_00936200 + 1, globalData_00936200 == 0x20)) {
     Unresolved_004AB733(0x10);
   }
   return;

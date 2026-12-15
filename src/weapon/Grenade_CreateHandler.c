@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_CreateHandler
  * Module    : weapon
- * Signature : void Grenade_CreateHandler(int32_t parameter1)
+ * Signature : void Grenade_CreateHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "weapon.h"
 
-void Grenade_CreateHandler(int32_t parameter1)
+void Grenade_CreateHandler(int32_t arg1)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  long double floatValue3;
-  uint32_t stackUnsignedValue_18;
-  uint32_t stackUnsignedValue_14;
-  uint32_t stackUnsignedValue_10;
-  uint32_t stackUnsignedValue_c;
-  uint32_t stackUnsignedValue_8;
-  uint32_t stackUnsignedValue_4;
+  float fVal1;
+  uint32_t uVal2;
+  long double fVal3;
+  uint32_t stackU_18;
+  uint32_t stackU_14;
+  uint32_t stackU_10;
+  uint32_t stackU_c;
+  uint32_t stackU_8;
+  uint32_t stackU_4;
 
-  stackUnsignedValue_18 = 0;
-  stackUnsignedValue_14 = 0;
-  stackUnsignedValue_10 = 0;
-  stackUnsignedValue_c = 0;
-  stackUnsignedValue_8 = 0;
-  stackUnsignedValue_4 = 0;
-  *(uint8_t *)(parameter1 + 0x728) = 0;
-  unsignedValue2 = Flow_GetFrames();
-  *(uint32_t *)(parameter1 + 0x724) = unsignedValue2;
-  *(uint32_t *)(parameter1 + 0x72c) = 0;
-  *(uint32_t *)(parameter1 + 0x730) = 0;
-  unsignedValue2 = Game_GetWorld(parameter1,0);
-  RigidDynCubeObj_Init(unsignedValue2);
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  stackU_18 = 0;
+  stackU_14 = 0;
+  stackU_10 = 0;
+  stackU_c = 0;
+  stackU_8 = 0;
+  stackU_4 = 0;
+  *(uint8_t *)(arg1 + 0x728) = 0;
+  uVal2 = Flow_GetFrames();
+  *(uint32_t *)(arg1 + 0x724) = uVal2;
+  *(uint32_t *)(arg1 + 0x72c) = 0;
+  *(uint32_t *)(arg1 + 0x730) = 0;
+  uVal2 = Game_GetWorld(arg1,0);
+  RigidDynCubeObj_Init(uVal2);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue3 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),2);
-  unsignedValue2 = Game_GetWorld(parameter1,&stackUnsignedValue_18,(float)(floatValue3 * (long double)floatValue1));
-  DynCube_Add(unsignedValue2);
-  unsignedValue2 = Game_GetCutsceneList(parameter1);
-  QTaskList_Add(unsignedValue2);
+  fVal3 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),2);
+  uVal2 = Game_GetWorld(arg1,&stackU_18,(float)(fVal3 * (long double)fVal1));
+  DynCube_Add(uVal2);
+  uVal2 = Game_GetCutsceneList(arg1);
+  QTaskList_Add(uVal2);
   return;
 }

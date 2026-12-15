@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_PeekByte
  * Module    : graphstream
- * Signature : uint32_t GraphStream_PeekByte(uint32_t parameter1)
+ * Signature : uint32_t GraphStream_PeekByte(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_PeekByte(uint32_t parameter1)
+uint32_t GraphStream_PeekByte(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = parameter1;
-  File_Flush(*(uint32_t *)(parameter1 + 4));
-  File_Read(*(uint32_t *)(unsignedValue1 + 4),&parameter1,1);
-  File_Flush(*(uint32_t *)(unsignedValue1 + 4));
-  File_Seek(*(uint32_t *)(unsignedValue1 + 4),0xffffffff,1);
-  return parameter1 & 0xff;
+  uVal1 = arg1;
+  File_Flush(*(uint32_t *)(arg1 + 4));
+  File_Read(*(uint32_t *)(uVal1 + 4),&arg1,1);
+  File_Flush(*(uint32_t *)(uVal1 + 4));
+  File_Seek(*(uint32_t *)(uVal1 + 4),0xffffffff,1);
+  return arg1 & 0xff;
 }

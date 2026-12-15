@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ABE70
  * Module    : unknown
- * Signature : uint32_t Unresolved_004ABE70(uint32_t parameter1)
+ * Signature : uint32_t Unresolved_004ABE70(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004ABE70(uint32_t parameter1)
+uint32_t Unresolved_004ABE70(uint32_t arg1)
 {
   HANDLE hFile;
   BOOL BVar1;
   DWORD DVar2;
 
-  if ((parameter1 < globalData_00c32540) &&
-     ((*(uint8_t *)((&globalData_00c32440)[(int32_t)parameter1 >> 5] + 4 + (parameter1 & 0x1f) * 8) & 1) != 0)) {
-    hFile = (HANDLE)Unresolved_004ABE33(parameter1);
+  if ((arg1 < globalData_00c32540) &&
+     ((*(uint8_t *)((&globalData_00c32440)[(int32_t)arg1 >> 5] + 4 + (arg1 & 0x1f) * 8) & 1) != 0)) {
+    hFile = (HANDLE)Unresolved_004ABE33(arg1);
     BVar1 = FlushFileBuffers(hFile);
     if (BVar1 == 0) {
       DVar2 = GetLastError();

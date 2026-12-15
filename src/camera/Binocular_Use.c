@@ -3,7 +3,7 @@
  *
  * Name      : Binocular_Use
  * Module    : camera
- * Signature : void Binocular_Use(int32_t parameter1,int32_t parameter2)
+ * Signature : void Binocular_Use(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,115 +15,115 @@
  */
 #include "camera.h"
 
-void Binocular_Use(int32_t parameter1,int32_t parameter2)
+void Binocular_Use(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  int32_t *pointerValue3;
-  float floatValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  uint32_t unsignedValue7;
-  int32_t integerValue8;
-  uint32_t *unsignedPointer9;
-  uint32_t *unsignedPointer10;
-  uint32_t *unsignedPointer11;
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  int32_t *ptrVal3;
+  float fVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
+  uint32_t uVal7;
+  int32_t iVal8;
+  uint32_t *uPtr9;
+  uint32_t *uPtr10;
+  uint32_t *uPtr11;
 
-  integerValue5 = *(int32_t *)(parameter2 + 0x2c);
-  unsignedPointer9 = *(uint32_t **)(parameter1 + 8);
-  integerValue1 = *(int32_t *)(integerValue5 + 0x4ec);
-  unsignedPointer2 = *(uint32_t **)(*(int32_t *)(parameter1 + 0x128) + 0x6e4);
-  if ((*unsignedPointer9 != 0) && (unsignedPointer9 != (uint32_t *)0x0)) {
+  iVal5 = *(int32_t *)(arg2 + 0x2c);
+  uPtr9 = *(uint32_t **)(arg1 + 8);
+  iVal1 = *(int32_t *)(iVal5 + 0x4ec);
+  uPtr2 = *(uint32_t **)(*(int32_t *)(arg1 + 0x128) + 0x6e4);
+  if ((*uPtr9 != 0) && (uPtr9 != (uint32_t *)0x0)) {
     do {
-      pointerValue3 = (int32_t *)*unsignedPointer9;
-      if (pointerValue3 == (int32_t *)0x0) {
-        unsignedValue7 = 0;
+      ptrVal3 = (int32_t *)*uPtr9;
+      if (ptrVal3 == (int32_t *)0x0) {
+        uVal7 = 0;
       }
       else {
-        unsignedValue7 = -(uint32_t)(*pointerValue3 != 0) & (uint32_t)pointerValue3;
+        uVal7 = -(uint32_t)(*ptrVal3 != 0) & (uint32_t)ptrVal3;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue7;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal7;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      unsignedValue7 = Human_GetEvent0();
-      (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer9[7]])(unsignedPointer9,parameter2);
+      uVal7 = Human_GetEvent0();
+      (*(CodePointer *)(&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr9[7]])(uPtr9,arg2);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      unsignedPointer9 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-    } while (unsignedPointer9 != (uint32_t *)0x0);
+      uPtr9 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+    } while (uPtr9 != (uint32_t *)0x0);
   }
-  if (*(char *)(integerValue5 + 0xcf5) != '\0') {
-    *(uint32_t *)(parameter1 + 0x1b0) = 0;
-    *(uint32_t *)(parameter1 + 0x1b8) = 0;
+  if (*(char *)(iVal5 + 0xcf5) != '\0') {
+    *(uint32_t *)(arg1 + 0x1b0) = 0;
+    *(uint32_t *)(arg1 + 0x1b8) = 0;
     return;
   }
-  if ((*(int32_t *)(parameter2 + 0x14) == 0) || (*(int32_t *)(parameter1 + 0x1b8) != 0)) {
+  if ((*(int32_t *)(arg2 + 0x14) == 0) || (*(int32_t *)(arg1 + 0x1b8) != 0)) {
 label_00470b9f:
-    *(uint32_t *)(parameter1 + 0x1b8) = 0;
+    *(uint32_t *)(arg1 + 0x1b8) = 0;
     return;
   }
-  if (*(uint32_t **)(parameter2 + 4) != (uint32_t *)0x0) {
-    unsignedPointer10 = *(uint32_t **)(parameter2 + 4);
-    unsignedPointer11 = (uint32_t *)(parameter1 + 0x150);
-    for (integerValue8 = 6; integerValue8 != 0; integerValue8 = integerValue8 + -1) {
-      *unsignedPointer11 = *unsignedPointer10;
-      unsignedPointer10 = unsignedPointer10 + 1;
-      unsignedPointer11 = unsignedPointer11 + 1;
+  if (*(uint32_t **)(arg2 + 4) != (uint32_t *)0x0) {
+    uPtr10 = *(uint32_t **)(arg2 + 4);
+    uPtr11 = (uint32_t *)(arg1 + 0x150);
+    for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
+      *uPtr11 = *uPtr10;
+      uPtr10 = uPtr10 + 1;
+      uPtr11 = uPtr11 + 1;
     }
   }
-  if (*(int32_t *)(parameter2 + 8) == 0) {
-    *(uint32_t *)(parameter1 + 0x168) = *(uint32_t *)(parameter1 + 0x74);
-    *(uint32_t *)(parameter1 + 0x16c) = *(uint32_t *)(parameter1 + 0x80);
-    *(uint32_t *)(parameter1 + 0x170) = *(uint32_t *)(parameter1 + 0x8c);
+  if (*(int32_t *)(arg2 + 8) == 0) {
+    *(uint32_t *)(arg1 + 0x168) = *(uint32_t *)(arg1 + 0x74);
+    *(uint32_t *)(arg1 + 0x16c) = *(uint32_t *)(arg1 + 0x80);
+    *(uint32_t *)(arg1 + 0x170) = *(uint32_t *)(arg1 + 0x8c);
   }
   else {
-    *(uint32_t *)(parameter1 + 0x168) = *(uint32_t *)(*(int32_t *)(parameter2 + 8) + 4);
-    *(uint32_t *)(parameter1 + 0x16c) = *(uint32_t *)(*(int32_t *)(parameter2 + 8) + 0x10);
-    *(uint32_t *)(parameter1 + 0x170) = *(uint32_t *)(*(int32_t *)(parameter2 + 8) + 0x1c);
+    *(uint32_t *)(arg1 + 0x168) = *(uint32_t *)(*(int32_t *)(arg2 + 8) + 4);
+    *(uint32_t *)(arg1 + 0x16c) = *(uint32_t *)(*(int32_t *)(arg2 + 8) + 0x10);
+    *(uint32_t *)(arg1 + 0x170) = *(uint32_t *)(*(int32_t *)(arg2 + 8) + 0x1c);
   }
-  if (*(int32_t *)(parameter1 + 0x1b0) == 0) {
-    HumanView_SetZoomed(*(uint32_t *)(integerValue5 + 0x4ec));
-    *(uint32_t *)(integerValue1 + 0x1e4) = *unsignedPointer2;
-    *(uint32_t *)(parameter1 + 0x1b4) = 0;
-    *(uint32_t *)(parameter1 + 0x1b0) = 1;
-    *(uint32_t *)(parameter1 + 0x1bc) = 0;
+  if (*(int32_t *)(arg1 + 0x1b0) == 0) {
+    HumanView_SetZoomed(*(uint32_t *)(iVal5 + 0x4ec));
+    *(uint32_t *)(iVal1 + 0x1e4) = *uPtr2;
+    *(uint32_t *)(arg1 + 0x1b4) = 0;
+    *(uint32_t *)(arg1 + 0x1b0) = 1;
+    *(uint32_t *)(arg1 + 0x1bc) = 0;
     goto label_00470b9f;
   }
-  if ((*(float *)(integerValue5 + 0x1cc) == 0.0) && (*(float *)(integerValue5 + 300) != 0.0)) {
-    *(uint32_t *)(parameter1 + 0x1bc) = (uint32_t)(*(int32_t *)(parameter1 + 0x1bc) == 0);
+  if ((*(float *)(iVal5 + 0x1cc) == 0.0) && (*(float *)(iVal5 + 300) != 0.0)) {
+    *(uint32_t *)(arg1 + 0x1bc) = (uint32_t)(*(int32_t *)(arg1 + 0x1bc) == 0);
   }
-  if (((*(float *)(integerValue5 + 0x1cc) == 0.0) || (*(float *)(integerValue5 + 300) != 0.0)) ||
-     (*(int32_t *)(parameter1 + 0x1bc) == 0)) {
-    if ((*(float *)(integerValue5 + 0x1e8) == 0.0) &&
-       ((*(float *)(integerValue5 + 0x1cc) == 0.0 || (*(int32_t *)(parameter1 + 0x1bc) != 0)))) {
-      if ((*(float *)(integerValue5 + 0x1ec) != 0.0) && (*(float *)(integerValue1 + 0x1e4) < (float)unsignedPointer2[2])) {
-        floatValue4 = *(float *)(integerValue1 + 0x1e4) * 1.04;
+  if (((*(float *)(iVal5 + 0x1cc) == 0.0) || (*(float *)(iVal5 + 300) != 0.0)) ||
+     (*(int32_t *)(arg1 + 0x1bc) == 0)) {
+    if ((*(float *)(iVal5 + 0x1e8) == 0.0) &&
+       ((*(float *)(iVal5 + 0x1cc) == 0.0 || (*(int32_t *)(arg1 + 0x1bc) != 0)))) {
+      if ((*(float *)(iVal5 + 0x1ec) != 0.0) && (*(float *)(iVal1 + 0x1e4) < (float)uPtr2[2])) {
+        fVal4 = *(float *)(iVal1 + 0x1e4) * 1.04;
         goto label_00470ae3;
       }
     }
-    else if ((float)unsignedPointer2[1] < *(float *)(integerValue1 + 0x1e4)) {
-      floatValue4 = *(float *)(integerValue1 + 0x1e4) * 0.96;
+    else if ((float)uPtr2[1] < *(float *)(iVal1 + 0x1e4)) {
+      fVal4 = *(float *)(iVal1 + 0x1e4) * 0.96;
 label_00470ae3:
-      *(float *)(integerValue1 + 0x1e4) = floatValue4;
-      if ((*(int32_t **)(parameter1 + 0x1c4) == (int32_t *)0x0) || (**(int32_t **)(parameter1 + 0x1c4) == 0)) {
-        Binocular_StopSound(parameter1);
-        integerValue5 = Sound_Play(integerValue5,string_bin_zoom_1_0053ff78);
-        if (integerValue5 == 0) {
-          *(uint32_t *)(parameter1 + 0x1b8) = 0;
+      *(float *)(iVal1 + 0x1e4) = fVal4;
+      if ((*(int32_t **)(arg1 + 0x1c4) == (int32_t *)0x0) || (**(int32_t **)(arg1 + 0x1c4) == 0)) {
+        Binocular_StopSound(arg1);
+        iVal5 = Sound_Play(iVal5,string_bin_zoom_1_0053ff78);
+        if (iVal5 == 0) {
+          *(uint32_t *)(arg1 + 0x1b8) = 0;
           return;
         }
-        unsignedValue6 = TaskRef_Add(integerValue5);
-        *(uint32_t *)(parameter1 + 0x1b8) = 0;
-        *(uint32_t *)(parameter1 + 0x1c4) = unsignedValue6;
+        uVal6 = TaskRef_Add(iVal5);
+        *(uint32_t *)(arg1 + 0x1b8) = 0;
+        *(uint32_t *)(arg1 + 0x1c4) = uVal6;
         return;
       }
       goto label_00470a62;
     }
   }
   else {
-    *(uint32_t *)(integerValue1 + 0x1e4) = *unsignedPointer2;
-    Binocular_StopSound(parameter1);
+    *(uint32_t *)(iVal1 + 0x1e4) = *uPtr2;
+    Binocular_StopSound(arg1);
   }
-  Binocular_StopSound(parameter1);
+  Binocular_StopSound(arg1);
 label_00470a62:
-  *(uint32_t *)(parameter1 + 0x1b8) = 0;
+  *(uint32_t *)(arg1 + 0x1b8) = 0;
   return;
 }

@@ -17,10 +17,11 @@
 
 void GunParts_Close(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
 
   TaskType_Free(globalData_00540750);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(_globalData_0054074e) & 0xFFFFULL))));
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054074c) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(_globalData_0054074e) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054074c) & 0xFFFFULL))));
   return;
 }

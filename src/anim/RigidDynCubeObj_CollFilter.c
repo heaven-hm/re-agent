@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_CollFilter
  * Module    : anim
- * Signature : void RigidDynCubeObj_CollFilter(int32_t parameter1,int32_t parameter2)
+ * Signature : void RigidDynCubeObj_CollFilter(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "anim.h"
 
-void RigidDynCubeObj_CollFilter(int32_t parameter1,int32_t parameter2)
+void RigidDynCubeObj_CollFilter(int32_t arg1,int32_t arg2)
 {
-  *(bool *)parameter2 = parameter1 != *(int32_t *)(parameter2 + 4);
+  *(bool *)arg2 = arg1 != *(int32_t *)(arg2 + 4);
   return;
 }

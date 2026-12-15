@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC8F3
  * Module    : unknown
- * Signature : void Unresolved_004AC8F3(uint32_t *parameter1,uint32_t parameter2)
+ * Signature : void Unresolved_004AC8F3(uint32_t *arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,40 +15,40 @@
  */
 #include "unknown.h"
 
-void Unresolved_004AC8F3(uint32_t *parameter1,uint32_t parameter2)
+void Unresolved_004AC8F3(uint32_t *arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint8_t byteValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  uint32_t *unsignedPointer6;
-  int32_t localValue_8;
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint8_t bVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  uint32_t *uPtr6;
+  int32_t local_8;
 
-  localValue_8 = 3;
-  integerValue2 = (int32_t)parameter2 / 0x20;
-  integerValue5 = (int32_t)parameter2 % 0x20;
-  parameter2 = 0;
-  byteValue3 = (uint8_t)integerValue5;
-  unsignedPointer6 = parameter1;
+  local_8 = 3;
+  iVal2 = (int32_t)arg2 / 0x20;
+  iVal5 = (int32_t)arg2 % 0x20;
+  arg2 = 0;
+  bVal3 = (uint8_t)iVal5;
+  uPtr6 = arg1;
   do {
-    unsignedValue1 = *unsignedPointer6;
-    *unsignedPointer6 = unsignedValue1 >> (byteValue3 & 0x1f) | parameter2;
-    unsignedPointer6 = unsignedPointer6 + 1;
-    parameter2 = (unsignedValue1 & ~(-1 << (byteValue3 & 0x1f))) << (0x20 - byteValue3 & 0x1f);
-    localValue_8 = localValue_8 + -1;
-  } while (localValue_8 != 0);
-  integerValue5 = 2;
-  integerValue4 = 8;
+    uVal1 = *uPtr6;
+    *uPtr6 = uVal1 >> (bVal3 & 0x1f) | arg2;
+    uPtr6 = uPtr6 + 1;
+    arg2 = (uVal1 & ~(-1 << (bVal3 & 0x1f))) << (0x20 - bVal3 & 0x1f);
+    local_8 = local_8 + -1;
+  } while (local_8 != 0);
+  iVal5 = 2;
+  iVal4 = 8;
   do {
-    if (integerValue5 < integerValue2) {
-      *(uint32_t *)(integerValue4 + (int32_t)parameter1) = 0;
+    if (iVal5 < iVal2) {
+      *(uint32_t *)(iVal4 + (int32_t)arg1) = 0;
     }
     else {
-      *(uint32_t *)(integerValue4 + (int32_t)parameter1) = *(uint32_t *)(integerValue4 + integerValue2 * -4 + (int32_t)parameter1);
+      *(uint32_t *)(iVal4 + (int32_t)arg1) = *(uint32_t *)(iVal4 + iVal2 * -4 + (int32_t)arg1);
     }
-    integerValue5 = integerValue5 + -1;
-    integerValue4 = integerValue4 + -4;
-  } while (-1 < integerValue4);
+    iVal5 = iVal5 + -1;
+    iVal4 = iVal4 + -4;
+  } while (-1 < iVal4);
   return;
 }

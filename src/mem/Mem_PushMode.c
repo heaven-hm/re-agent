@@ -3,7 +3,7 @@
  *
  * Name      : Mem_PushMode
  * Module    : mem
- * Signature : void Mem_PushMode(uint8_t parameter1)
+ * Signature : void Mem_PushMode(uint8_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "mem.h"
 
-void Mem_PushMode(uint8_t parameter1)
+void Mem_PushMode(uint8_t arg1)
 {
-  int32_t integerValue1;
-  uint8_t unsignedValue2;
+  int32_t iVal1;
+  uint8_t uVal2;
 
-  unsignedValue2 = globalData_009422fd;
-  globalData_009422fd = parameter1;
-  integerValue1 = globalData_00a960e0 + 3;
+  uVal2 = globalData_009422fd;
+  globalData_009422fd = arg1;
+  iVal1 = globalData_00a960e0 + 3;
   globalData_00a960e0 = globalData_00a960e0 + -1;
-  *(uint8_t *)((int32_t)&globalData_009422e4 + integerValue1) = unsignedValue2;
+  *(uint8_t *)((int32_t)&globalData_009422e4 + iVal1) = uVal2;
   return;
 }

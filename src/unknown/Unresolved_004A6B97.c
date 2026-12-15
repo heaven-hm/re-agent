@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A6B97
  * Module    : unknown
- * Signature : int32_t Unresolved_004A6B97(int32_t parameter1)
+ * Signature : int32_t Unresolved_004A6B97(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004A6B97(int32_t parameter1)
+int32_t Unresolved_004A6B97(int32_t arg1)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  if (parameter1 == 0) {
-    integerValue1 = Unresolved_004A6C37(0);
-    return integerValue1;
+  if (arg1 == 0) {
+    iVal1 = Unresolved_004A6C37(0);
+    return iVal1;
   }
-  integerValue1 = Unresolved_004A6BD2(parameter1);
-  if (integerValue1 != 0) {
+  iVal1 = Unresolved_004A6BD2(arg1);
+  if (iVal1 != 0) {
     return -1;
   }
-  if ((*(uint8_t *)(parameter1 + 0xd) & 0x40) == 0) {
+  if ((*(uint8_t *)(arg1 + 0xd) & 0x40) == 0) {
     return 0;
   }
-  integerValue1 = Unresolved_004ABE70(*(uint32_t *)(parameter1 + 0x10));
-  return -(uint32_t)(integerValue1 != 0);
+  iVal1 = Unresolved_004ABE70(*(uint32_t *)(arg1 + 0x10));
+  return -(uint32_t)(iVal1 != 0);
 }

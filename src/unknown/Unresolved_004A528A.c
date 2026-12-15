@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A528A
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A528A(uint32_t *parameter1)
+ * Signature : uint32_t Unresolved_004A528A(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A528A(uint32_t *parameter1)
+uint32_t Unresolved_004A528A(uint32_t *arg1)
 {
-  int32_t *pointerValue1;
-  uint8_t byteValue2;
-  uint32_t unsignedValue3;
+  int32_t *ptrVal1;
+  uint8_t bVal2;
+  uint32_t uVal3;
 
-  pointerValue1 = parameter1 + 1;
-  *pointerValue1 = *pointerValue1 + -1;
-  if (*pointerValue1 < 0) {
-    unsignedValue3 = Unresolved_004A6CA4(parameter1);
-    return unsignedValue3;
+  ptrVal1 = arg1 + 1;
+  *ptrVal1 = *ptrVal1 + -1;
+  if (*ptrVal1 < 0) {
+    uVal3 = Unresolved_004A6CA4(arg1);
+    return uVal3;
   }
-  byteValue2 = *(uint8_t *)*parameter1;
-  *parameter1 = (uint8_t *)*parameter1 + 1;
-  return (uint32_t)byteValue2;
+  bVal2 = *(uint8_t *)*arg1;
+  *arg1 = (uint8_t *)*arg1 + 1;
+  return (uint32_t)bVal2;
 }

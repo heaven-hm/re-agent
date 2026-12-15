@@ -3,7 +3,7 @@
  *
  * Name      : AddAmmo_Changed
  * Module    : addammo
- * Signature : void AddAmmo_Changed(int32_t parameter1)
+ * Signature : void AddAmmo_Changed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "addammo.h"
 
-void AddAmmo_Changed(int32_t parameter1)
+void AddAmmo_Changed(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
   Mem_PushMode(1);
-  unsignedValue1 = Script_EvalExpr(parameter1 + 0x24);
-  *(uint32_t *)(parameter1 + 0x20) = unsignedValue1;
+  uVal1 = Script_EvalExpr(arg1 + 0x24);
+  *(uint32_t *)(arg1 + 0x20) = uVal1;
   Mem_PopMode();
   return;
 }

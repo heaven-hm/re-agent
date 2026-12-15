@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_SaveState
  * Module    : anim
- * Signature : void AnimTask_SaveState(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void AnimTask_SaveState(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "anim.h"
 
-void AnimTask_SaveState(int32_t parameter1,uint32_t *parameter2)
+void AnimTask_SaveState(int32_t arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t **unsignedPointerPointer5;
-  uint32_t *unsignedPointer6;
-  uint32_t *stackArrayOfPointers_14 [5];
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  uint32_t **uPtrPtr5;
+  uint32_t *uPtr6;
+  uint32_t *stackPtrArr_14 [5];
 
-  integerValue1 = Task_FindById(*(uint32_t *)(parameter1 + 0x2014c));
-  unsignedPointer6 = (uint32_t *)*parameter2;
-  unsignedPointerPointer5 = stackArrayOfPointers_14;
-  for (integerValue3 = 5; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointerPointer5 = (uint32_t *)*parameter2;
-    parameter2 = parameter2 + 1;
-    unsignedPointerPointer5 = unsignedPointerPointer5 + 1;
+  iVal1 = Task_FindById(*(uint32_t *)(arg1 + 0x2014c));
+  uPtr6 = (uint32_t *)*arg2;
+  uPtrPtr5 = stackPtrArr_14;
+  for (iVal3 = 5; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtrPtr5 = (uint32_t *)*arg2;
+    arg2 = arg2 + 1;
+    uPtrPtr5 = uPtrPtr5 + 1;
   }
-  stackArrayOfPointers_14[0] = unsignedPointer6 + 0x3a;
-  unsignedPointer4 = (uint32_t *)(parameter1 + 0x6c);
-  for (integerValue3 = 0x3a; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer6 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer6 = unsignedPointer6 + 1;
+  stackPtrArr_14[0] = uPtr6 + 0x3a;
+  uPtr4 = (uint32_t *)(arg1 + 0x6c);
+  for (iVal3 = 0x3a; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr6 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr6 = uPtr6 + 1;
   }
-  if (integerValue1 != 0) {
-    unsignedValue2 = Vehicle_GetSaveEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)] !=
+  if (iVal1 != 0) {
+    uVal2 = Vehicle_GetSaveEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)] !=
         (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])
-                (integerValue1,stackArrayOfPointers_14);
+      (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
+                (iVal1,stackPtrArr_14);
     }
   }
   return;

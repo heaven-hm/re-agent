@@ -3,7 +3,7 @@
  *
  * Name      : ParamString256_Parse
  * Module    : script
- * Signature : void ParamString256_Parse(uint32_t parameter1,int32_t *parameter2)
+ * Signature : void ParamString256_Parse(uint32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void ParamString256_Parse(uint32_t parameter1,int32_t *parameter2)
+void ParamString256_Parse(uint32_t arg1,int32_t *arg2)
 {
-  ParamCursor_Need(parameter2,1);
-  Script_GetArgString(parameter2[1],*parameter2,parameter1,0x100);
-  *parameter2 = *parameter2 + 1;
+  ParamCursor_Need(arg2,1);
+  Script_GetArgString(arg2[1],*arg2,arg1,0x100);
+  *arg2 = *arg2 + 1;
   return;
 }

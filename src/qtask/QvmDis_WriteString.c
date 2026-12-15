@@ -3,7 +3,7 @@
  *
  * Name      : QvmDis_WriteString
  * Module    : qtask
- * Signature : void QvmDis_WriteString(uint32_t parameter1,char *parameter2)
+ * Signature : void QvmDis_WriteString(uint32_t arg1,char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "qtask.h"
 
-void QvmDis_WriteString(uint32_t parameter1,char *parameter2)
+void QvmDis_WriteString(uint32_t arg1,char *arg2)
 {
-  char characterValue1;
-  char *codePointer2;
-  uint32_t unsignedValue3;
+  char cVal1;
+  char *cPtr2;
+  uint32_t uVal3;
 
-  File_Write(parameter1,&globalData_00547a5c,1);
-  characterValue1 = *parameter2;
-  while (characterValue1 != '\0') {
-    switch(*parameter2) {
+  File_Write(arg1,&globalData_00547a5c,1);
+  cVal1 = *arg2;
+  while (cVal1 != '\0') {
+    switch(*arg2) {
     case '\t':
     case '\n':
     case '\r':
-      unsignedValue3 = 2;
-      codePointer2 = &globalData_00547a58;
+      uVal3 = 2;
+      cPtr2 = &globalData_00547a58;
       break;
     default:
-      unsignedValue3 = 1;
-      codePointer2 = parameter2;
+      uVal3 = 1;
+      cPtr2 = arg2;
       break;
     case '\"':
-      unsignedValue3 = 2;
-      codePointer2 = &globalData_00547a54;
+      uVal3 = 2;
+      cPtr2 = &globalData_00547a54;
     }
-    File_Write(parameter1,codePointer2,unsignedValue3);
-    codePointer2 = parameter2 + 1;
-    parameter2 = parameter2 + 1;
-    characterValue1 = *codePointer2;
+    File_Write(arg1,cPtr2,uVal3);
+    cPtr2 = arg2 + 1;
+    arg2 = arg2 + 1;
+    cVal1 = *cPtr2;
   }
-  File_Write(parameter1,&globalData_00547a5c,1);
+  File_Write(arg1,&globalData_00547a5c,1);
   return;
 }

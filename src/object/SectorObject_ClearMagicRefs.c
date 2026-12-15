@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_ClearMagicRefs
  * Module    : object
- * Signature : void SectorObject_ClearMagicRefs(int32_t *parameter1)
+ * Signature : void SectorObject_ClearMagicRefs(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "object.h"
 
-void SectorObject_ClearMagicRefs(int32_t *parameter1)
+void SectorObject_ClearMagicRefs(int32_t *arg1)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
+  char cVal1;
+  uint32_t uVal2;
 
   while( true ) {
-    if (parameter1 == (int32_t *)0x0) {
+    if (arg1 == (int32_t *)0x0) {
       return;
     }
-    unsignedValue2 = MagicObj_GetType();
-    characterValue1 = TaskType_IsA((int16_t)parameter1[7],unsignedValue2);
-    if (characterValue1 != '\0') {
-      parameter1[0x37] = 0;
-      SectorObject_ClearMagicRefs(-(uint32_t)(*(int32_t *)parameter1[2] != 0) & (uint32_t)parameter1[2]);
+    uVal2 = MagicObj_GetType();
+    cVal1 = TaskType_IsA((int16_t)arg1[7],uVal2);
+    if (cVal1 != '\0') {
+      arg1[0x37] = 0;
+      SectorObject_ClearMagicRefs(-(uint32_t)(*(int32_t *)arg1[2] != 0) & (uint32_t)arg1[2]);
     }
-    parameter1 = (int32_t *)*parameter1;
-    if (parameter1 == (int32_t *)0x0) break;
-    if (*parameter1 == 0) {
+    arg1 = (int32_t *)*arg1;
+    if (arg1 == (int32_t *)0x0) break;
+    if (*arg1 == 0) {
       return;
     }
   }

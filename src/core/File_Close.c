@@ -3,7 +3,7 @@
  *
  * Name      : File_Close
  * Module    : core
- * Signature : void File_Close(int32_t *parameter1)
+ * Signature : void File_Close(int32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "core.h"
 
-void File_Close(int32_t *parameter1)
+void File_Close(int32_t *arg1)
 {
-  if (parameter1 == (int32_t *)&globalData_00943980) {
+  if (arg1 == (int32_t *)&globalData_00943980) {
     _globalData_00943988 = 0;
     return;
   }
-  (**(CodePointer **)(&globalData_009436bc + *parameter1 * 0x8c))(*parameter1,parameter1);
+  (**(CodePointer **)(&globalData_009436bc + *arg1 * 0x8c))(*arg1,arg1);
   return;
 }

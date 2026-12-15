@@ -3,7 +3,7 @@
  *
  * Name      : crt_acos87_core
  * Module    : core
- * Signature : long double crt_acos87_core(int32_t parameter1,uint32_t parameter2)
+ * Signature : long double crt_acos87_core(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,49 @@
  */
 #include "core.h"
 
-long double crt_acos87_core(int32_t parameter1,uint32_t parameter2)
+long double crt_acos87_core(int32_t arg1,uint32_t arg2)
 {
-  long double inputRegister;
-  long double extraOutputRegister;
-  long double floatValue1;
+  uint32_t inEAX;
+  bool inZF;
+  int16_t inFPUControlWord;
+  long double inST0;
+  long double extraOutST0;
+  long double fVal1;
 
-  if (inputRegister) {
-    if (((inputRegister & 0xfffff) == 0) && (parameter1 == 0)) {
+  if (inZF) {
+    if (((inEAX & 0xfffff) == 0) && (arg1 == 0)) {
 label_005168af:
-      floatValue1 = _globalData_005443b0;
+      fVal1 = _globalData_005443b0;
     }
     else {
-      floatValue1 = (long double)Unresolved_004A9CCC();
+      fVal1 = (long double)Unresolved_004A9CCC();
     }
     if (globalData_00936058 == 0) {
-      floatValue1 = (long double)Unresolved_004A9C57();
-      return floatValue1;
+      fVal1 = (long double)Unresolved_004A9C57();
+      return fVal1;
     }
   }
   else {
-    if (inputRegister != 0x27f) {
-      inputRegister = Unresolved_004A9CB5();
-      inputRegister = extraOutputRegister;
+    if (inFPUControlWord != 0x27f) {
+      inEAX = Unresolved_004A9CB5();
+      inST0 = extraOutST0;
     }
-    if (inputRegister < 0x3ff00000) {
-      floatValue1 = (long double)fpatan(SQRT(((long double)1 - inputRegister) * ((long double)1 + inputRegister)),inputRegister);
+    if (inEAX < 0x3ff00000) {
+      fVal1 = (long double)fpatan(SQRT(((long double)1 - inST0) * ((long double)1 + inST0)),inST0);
     }
     else {
-      if ((0x3ff00000 < inputRegister) || ((parameter2 & 0xfffff) != 0 || parameter1 != 0)) goto label_005168af;
-      if ((parameter2 & 0x80000000) == 0) {
-        floatValue1 = (long double)0;
+      if ((0x3ff00000 < inEAX) || ((arg2 & 0xfffff) != 0 || arg1 != 0)) goto label_005168af;
+      if ((arg2 & 0x80000000) == 0) {
+        fVal1 = (long double)0;
       }
       else {
-        floatValue1 = (long double)3.141592653589793;
+        fVal1 = (long double)3.141592653589793;
       }
     }
     if (globalData_00936058 == 0) {
-      floatValue1 = (long double)__math_exit();
-      return floatValue1;
+      fVal1 = (long double)__math_exit();
+      return fVal1;
     }
   }
-  return floatValue1;
+  return fVal1;
 }

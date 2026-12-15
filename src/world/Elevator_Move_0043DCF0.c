@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_Move_0043DCF0
  * Module    : world
- * Signature : void Elevator_Move_0043DCF0(int32_t parameter1)
+ * Signature : void Elevator_Move_0043DCF0(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog+disambiguated (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "world.h"
 
-void Elevator_Move_0043DCF0(int32_t parameter1)
+void Elevator_Move_0043DCF0(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  if (*(int32_t *)(parameter1 + 0x63c) != 0) {
-    Sound_Stop(*(int32_t *)(parameter1 + 0x63c));
-    *(uint32_t *)(parameter1 + 0x63c) = 0;
+  if (*(int32_t *)(arg1 + 0x63c) != 0) {
+    Sound_Stop(*(int32_t *)(arg1 + 0x63c));
+    *(uint32_t *)(arg1 + 0x63c) = 0;
   }
-  integerValue1 = Task_GetId(parameter1);
-  if (-1 < integerValue1) {
-    integerValue1 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[integerValue1 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[integerValue1 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])(parameter1);
+  iVal1 = Task_GetId(arg1);
+  if (-1 < iVal1) {
+    iVal1 = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
     }
   }
-  integerValue1 = parameter1 + 0x1c4;
-  integerValue2 = 10;
+  iVal1 = arg1 + 0x1c4;
+  iVal2 = 10;
   do {
-    VarString_Free(integerValue1);
-    integerValue1 = integerValue1 + 0x50;
-    integerValue2 = integerValue2 + -1;
-  } while (integerValue2 != 0);
-  VarString_Free(parameter1 + 0x534);
-  VarString_Free(parameter1 + 0x4e4);
-  VarString_Free(parameter1 + 0x584);
-  DynCube_Remove(*(uint32_t *)(parameter1 + 0x68),parameter1);
+    VarString_Free(iVal1);
+    iVal1 = iVal1 + 0x50;
+    iVal2 = iVal2 + -1;
+  } while (iVal2 != 0);
+  VarString_Free(arg1 + 0x534);
+  VarString_Free(arg1 + 0x4e4);
+  VarString_Free(arg1 + 0x584);
+  DynCube_Remove(*(uint32_t *)(arg1 + 0x68),arg1);
   return;
 }

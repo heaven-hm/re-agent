@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_LevelAim
  * Module    : human
- * Signature : void HumanAI_LevelAim(float parameter1)
+ * Signature : void HumanAI_LevelAim(float arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "human.h"
 
-void HumanAI_LevelAim(float parameter1)
+void HumanAI_LevelAim(float arg1)
 {
-  float floatValue1;
-  float floatValue2;
-  int32_t integerValue3;
-  long double floatValue4;
+  float fVal1;
+  float fVal2;
+  int32_t iVal3;
+  long double fVal4;
 
-  integerValue3 = (int32_t)parameter1;
-  floatValue4 = (long double)AIView_GetPitch();
-  floatValue1 = (float)floatValue4;
-  floatValue2 = -*(float *)((int32_t)parameter1 + 0x3ec8);
-  if (floatValue2 <= floatValue1) {
-    if (floatValue1 <= *(float *)((int32_t)parameter1 + 0x3ec8)) goto label_00451437;
-    floatValue2 = *(float *)((int32_t)parameter1 + 0x3ec8);
+  iVal3 = (int32_t)arg1;
+  fVal4 = (long double)AIView_GetPitch();
+  fVal1 = (float)fVal4;
+  fVal2 = -*(float *)((int32_t)arg1 + 0x3ec8);
+  if (fVal2 <= fVal1) {
+    if (fVal1 <= *(float *)((int32_t)arg1 + 0x3ec8)) goto label_00451437;
+    fVal2 = *(float *)((int32_t)arg1 + 0x3ec8);
   }
-  floatValue1 = floatValue2;
+  fVal1 = fVal2;
 label_00451437:
-  parameter1 = floatValue1;
-  Debug_Log(integerValue3,0xffffffff,string_A_f_CA_f_0053deac,(double)floatValue4,(double)parameter1);
-  *(float *)(integerValue3 + 0x3c78) = parameter1 * 0.31830987;
+  arg1 = fVal1;
+  Debug_Log(iVal3,0xffffffff,string_A_f_CA_f_0053deac,(double)fVal4,(double)arg1);
+  *(float *)(iVal3 + 0x3c78) = arg1 * 0.31830987;
   return;
 }

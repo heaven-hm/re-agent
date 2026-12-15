@@ -17,11 +17,11 @@
 
 void Screen_Shutdown(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   TaskEvent_Free2(globalData_005488c8);
   globalData_005488c8 = 0xff;
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a5e618) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e618) & 0xFFFFULL))));
   globalData_00a5ea66 = 0;
   return;
 }

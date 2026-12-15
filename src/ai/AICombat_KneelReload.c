@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_KneelReload
  * Module    : ai
- * Signature : uint32_t AICombat_KneelReload(int32_t parameter1)
+ * Signature : uint32_t AICombat_KneelReload(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "ai.h"
 
-uint32_t AICombat_KneelReload(int32_t parameter1)
+uint32_t AICombat_KneelReload(int32_t arg1)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
+  char cVal1;
+  uint32_t uVal2;
   int32_t aiStack_8 [2];
 
-  unsignedValue2 = WeaponSlots_Get(*(int32_t *)(parameter1 + 0x14) + 0x4c4,0);
-  Debug_Log(parameter1,0xffffffff,string_Kneel_Reload_00541aac);
-  HumanAI_SetChannel(parameter1,1,0x3f800000);
-  Weapon_GetAmmo(unsignedValue2,aiStack_8);
+  uVal2 = WeaponSlots_Get(*(int32_t *)(arg1 + 0x14) + 0x4c4,0);
+  Debug_Log(arg1,0xffffffff,string_Kneel_Reload_00541aac);
+  HumanAI_SetChannel(arg1,1,0x3f800000);
+  Weapon_GetAmmo(uVal2,aiStack_8);
   if (aiStack_8[0] != 0) {
-    characterValue1 = HumanAI_InPose(parameter1,1);
-    if (characterValue1 != '\0') {
-      *(uint8_t *)(parameter1 + 0x3df1) = *(uint8_t *)(parameter1 + 0x3df1) ^ 1;
+    cVal1 = HumanAI_InPose(arg1,1);
+    if (cVal1 != '\0') {
+      *(uint8_t *)(arg1 + 0x3df1) = *(uint8_t *)(arg1 + 0x3df1) ^ 1;
       return 1;
     }
   }
-  *(uint32_t *)(parameter1 + 0x3c8c) = 0;
-  if (*(char *)(parameter1 + 0x3df1) == '\0') {
-    Weapon_UseAmmo(unsignedValue2,1);
+  *(uint32_t *)(arg1 + 0x3c8c) = 0;
+  if (*(char *)(arg1 + 0x3df1) == '\0') {
+    Weapon_UseAmmo(uVal2,1);
     return 0;
   }
-  *(uint32_t *)(parameter1 + 0x3c94) = 0x3f800000;
+  *(uint32_t *)(arg1 + 0x3c94) = 0x3f800000;
   return 0;
 }

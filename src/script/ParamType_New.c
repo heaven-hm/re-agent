@@ -3,7 +3,7 @@
  *
  * Name      : ParamType_New
  * Module    : script
- * Signature : void ParamType_New(uint32_t parameter1,int32_t parameter2)
+ * Signature : void ParamType_New(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "script.h"
 
-void ParamType_New(uint32_t parameter1,int32_t parameter2)
+void ParamType_New(uint32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t *unsignedPointer5;
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  uint32_t *uPtr5;
 
-  integerValue1 = 0;
-  pointerValue2 = &globalData_00a75928;
+  iVal1 = 0;
+  ptrVal2 = &globalData_00a75928;
   do {
-    if (*pointerValue2 == 0) {
-      if (parameter2 != -1) {
-        unsignedPointer4 = &globalData_00a758e0 + parameter2 * 0x13;
-        unsignedPointer5 = &globalData_00a758e0 + integerValue1 * 0x13;
-        for (integerValue3 = 0x13; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-          *unsignedPointer5 = *unsignedPointer4;
-          unsignedPointer4 = unsignedPointer4 + 1;
-          unsignedPointer5 = unsignedPointer5 + 1;
+    if (*ptrVal2 == 0) {
+      if (arg2 != -1) {
+        uPtr4 = &globalData_00a758e0 + arg2 * 0x13;
+        uPtr5 = &globalData_00a758e0 + iVal1 * 0x13;
+        for (iVal3 = 0x13; iVal3 != 0; iVal3 = iVal3 + -1) {
+          *uPtr5 = *uPtr4;
+          uPtr4 = uPtr4 + 1;
+          uPtr5 = uPtr5 + 1;
         }
       }
-      (&globalData_00a75928)[integerValue1 * 0x13] = 1;
-      (&globalData_00a758e0)[integerValue1 * 0x13] = parameter1;
-      (&globalData_00a758e4)[integerValue1 * 0x13] = parameter2;
+      (&globalData_00a75928)[iVal1 * 0x13] = 1;
+      (&globalData_00a758e0)[iVal1 * 0x13] = arg1;
+      (&globalData_00a758e4)[iVal1 * 0x13] = arg2;
       return;
     }
-    pointerValue2 = pointerValue2 + 0x13;
-    integerValue1 = integerValue1 + 1;
-  } while ((int32_t)pointerValue2 < 0xa76c28);
+    ptrVal2 = ptrVal2 + 0x13;
+    iVal1 = iVal1 + 1;
+  } while ((int32_t)ptrVal2 < 0xa76c28);
   Error_Show(string_Unable_to_allocate_parameter_typ_0054e0ec);
   do {
                     // WARNING: Do nothing block with infinite loop

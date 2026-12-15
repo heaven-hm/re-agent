@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_FindFreeAction
  * Module    : human
- * Signature : void HumanAI_FindFreeAction(int32_t parameter1)
+ * Signature : void HumanAI_FindFreeAction(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "human.h"
 
-void HumanAI_FindFreeAction(int32_t parameter1)
+void HumanAI_FindFreeAction(int32_t arg1)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = 0;
-  parameter1 = parameter1 + 0x908;
+  iVal1 = 0;
+  arg1 = arg1 + 0x908;
   do {
-    if (*(char *)(parameter1 + 0x2c) == '\0') {
+    if (*(char *)(arg1 + 0x2c) == '\0') {
       return;
     }
-    integerValue1 = integerValue1 + 1;
-    parameter1 = parameter1 + 0x30;
-  } while (integerValue1 < 0x20);
+    iVal1 = iVal1 + 1;
+    arg1 = arg1 + 0x30;
+  } while (iVal1 < 0x20);
   Error_Show(string_ActionStack_full_0053de98);
   do {
                     // WARNING: Do nothing block with infinite loop

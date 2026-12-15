@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_BodyComputerEnter
  * Module    : human
- * Signature : void HumanPlayer_BodyComputerEnter(int32_t parameter1,int32_t parameter2)
+ * Signature : void HumanPlayer_BodyComputerEnter(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "human.h"
 
-void HumanPlayer_BodyComputerEnter(int32_t parameter1,int32_t parameter2)
+void HumanPlayer_BodyComputerEnter(int32_t arg1,int32_t arg2)
 {
-  *(uint8_t *)(parameter2 + 0x33d) = 1;
-  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0x3e4ccccd);
-  HumanPlayer_RequestWeaponAnim(parameter2,4);
-  HumanView_LockPitch(*(uint32_t *)(parameter2 + 0x4ec));
-  Human_FreezeView(parameter2);
-  Computer_New(parameter2);
-  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_BodyComputerRun;
+  *(uint8_t *)(arg2 + 0x33d) = 1;
+  Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0x3e4ccccd);
+  HumanPlayer_RequestWeaponAnim(arg2,4);
+  HumanView_LockPitch(*(uint32_t *)(arg2 + 0x4ec));
+  Human_FreezeView(arg2);
+  Computer_New(arg2);
+  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_BodyComputerRun;
   return;
 }

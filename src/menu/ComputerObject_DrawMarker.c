@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_DrawMarker
  * Module    : menu
- * Signature : void ComputerObject_DrawMarker(uint32_t *parameter1)
+ * Signature : void ComputerObject_DrawMarker(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,61 +15,61 @@
  */
 #include "menu.h"
 
-void ComputerObject_DrawMarker(uint32_t *parameter1)
+void ComputerObject_DrawMarker(uint32_t *arg1)
 {
-  int32_t integerValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  int32_t integerValue5;
-  double *doublePointer6;
-  double *doublePointer7;
-  float *floatPointer8;
-  uint32_t *unsignedPointer9;
-  float localValue_34;
-  uint8_t localValue_30 [4];
-  uint8_t localValue_2c [4];
-  float localValue_28;
-  float localValue_24;
-  uint32_t localValue_20;
-  uint32_t localValue_1c;
-  float localValue_18;
-  float localValue_14;
-  float localValue_10;
-  float localValue_c;
-  float localValue_8;
-  float localValue_4;
+  int32_t iVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  int32_t iVal5;
+  double *dPtr6;
+  double *dPtr7;
+  float *fPtr8;
+  uint32_t *uPtr9;
+  float local_34;
+  uint8_t local_30 [4];
+  uint8_t local_2c [4];
+  float local_28;
+  float local_24;
+  uint32_t local_20;
+  uint32_t local_1c;
+  float local_18;
+  float local_14;
+  float local_10;
+  float local_c;
+  float local_8;
+  float local_4;
 
-  unsignedPointer9 = parameter1;
-  integerValue5 = parameter1[7];
-  if (integerValue5 != -1) {
-    parameter1 = (uint32_t *)parameter1[5];
-    if ((float)parameter1 < 3072.0) {
-      parameter1 = (uint32_t *)0x45400000;
+  uPtr9 = arg1;
+  iVal5 = arg1[7];
+  if (iVal5 != -1) {
+    arg1 = (uint32_t *)arg1[5];
+    if ((float)arg1 < 3072.0) {
+      arg1 = (uint32_t *)0x45400000;
     }
-    doublePointer6 = (double *)unsignedPointer9[3];
-    doublePointer7 = (double *)*unsignedPointer9;
-    floatValue2 = (float)((long double)*doublePointer6 - (long double)*doublePointer7);
-    floatValue3 = (float)((long double)doublePointer6[1] - (long double)doublePointer7[1]);
-    floatValue4 = (float)((long double)doublePointer6[2] - (long double)doublePointer7[2]);
-    floatPointer8 = (float *)unsignedPointer9[1];
-    localValue_18 = floatValue2 * *floatPointer8 + floatValue3 * floatPointer8[3] + floatValue4 * floatPointer8[6];
-    localValue_14 = floatValue2 * floatPointer8[1] + floatValue3 * floatPointer8[4] + floatValue4 * floatPointer8[7];
-    localValue_10 = floatValue2 * floatPointer8[2] + floatValue3 * floatPointer8[5] + floatValue4 * floatPointer8[8];
-    integerValue1 = unsignedPointer9[8] * 0xc;
-    localValue_c = localValue_18;
-    localValue_8 = localValue_14;
-    localValue_4 = localValue_10;
-    ComputerObject_Project(&localValue_18,&localValue_c,unsignedPointer9);
-    localValue_28 = (float)parameter1;
-    localValue_24 = (float)parameter1;
-    TransContext_ScaleSize(&localValue_20,&localValue_28,localValue_4);
-    Mat33_ToEulerAngles(unsignedPointer9[4],localValue_2c,localValue_30,&localValue_34);
+    dPtr6 = (double *)uPtr9[3];
+    dPtr7 = (double *)*uPtr9;
+    fVal2 = (float)((long double)*dPtr6 - (long double)*dPtr7);
+    fVal3 = (float)((long double)dPtr6[1] - (long double)dPtr7[1]);
+    fVal4 = (float)((long double)dPtr6[2] - (long double)dPtr7[2]);
+    fPtr8 = (float *)uPtr9[1];
+    local_18 = fVal2 * *fPtr8 + fVal3 * fPtr8[3] + fVal4 * fPtr8[6];
+    local_14 = fVal2 * fPtr8[1] + fVal3 * fPtr8[4] + fVal4 * fPtr8[7];
+    local_10 = fVal2 * fPtr8[2] + fVal3 * fPtr8[5] + fVal4 * fPtr8[8];
+    iVal1 = uPtr9[8] * 0xc;
+    local_c = local_18;
+    local_8 = local_14;
+    local_4 = local_10;
+    ComputerObject_Project(&local_18,&local_c,uPtr9);
+    local_28 = (float)arg1;
+    local_24 = (float)arg1;
+    TransContext_ScaleSize(&local_20,&local_28,local_4);
+    Mat33_ToEulerAngles(uPtr9[4],local_2c,local_30,&local_34);
     QVertex_DrawPolyline
-              ((&globalPointer_globalData_0053f5f0)[integerValue5 * 2],*(uint32_t *)(&globalData_0053f5f4 + integerValue5 * 8),localValue_18,
-               localValue_14,0x44051eb8,*(uint32_t *)(&globalData_0053f608 + integerValue1),
-               *(uint32_t *)(&globalData_0053f60c + integerValue1),*(uint32_t *)(&globalData_0053f610 + integerValue1),
-               0x3f400000,-localValue_34,localValue_20,localValue_1c,0x400c0000,0xffffffff);
+              ((&globalPointer_globalData_0053f5f0)[iVal5 * 2],*(uint32_t *)(&globalData_0053f5f4 + iVal5 * 8),local_18,
+               local_14,0x44051eb8,*(uint32_t *)(&globalData_0053f608 + iVal1),
+               *(uint32_t *)(&globalData_0053f60c + iVal1),*(uint32_t *)(&globalData_0053f610 + iVal1),
+               0x3f400000,-local_34,local_20,local_1c,0x400c0000,0xffffffff);
   }
   return;
 }

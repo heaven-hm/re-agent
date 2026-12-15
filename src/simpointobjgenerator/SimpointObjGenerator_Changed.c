@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjGenerator_Changed
  * Module    : simpointobjgenerator
- * Signature : void SimpointObjGenerator_Changed(int32_t parameter1)
+ * Signature : void SimpointObjGenerator_Changed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,48 +15,48 @@
  */
 #include "simpointobjgenerator.h"
 
-void SimpointObjGenerator_Changed(int32_t parameter1)
+void SimpointObjGenerator_Changed(int32_t arg1)
 {
-  char *codePointer1;
-  char characterValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  char *codePointer6;
-  char *codePointer7;
+  char *cPtr1;
+  char cVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  char *cPtr6;
+  char *cPtr7;
   char acStack_100 [128];
-  uint8_t stackArray_80 [128];
+  uint8_t stackArr_80 [128];
 
-  codePointer1 = (char *)(parameter1 + 0xf4);
-  integerValue3 = VirModel_Find(codePointer1);
-  if (((integerValue3 == 0) && (codePointer1 != (char *)0x0)) && (*(char *)(parameter1 + 0xf5) != '*')) {
-    Game_DataSymbolLoad(stackArray_80,string_Model_s_not_available_0053bcac,codePointer1);
-    unsignedValue4 = 0xffffffff;
-    codePointer6 = codePointer1;
+  cPtr1 = (char *)(arg1 + 0xf4);
+  iVal3 = VirModel_Find(cPtr1);
+  if (((iVal3 == 0) && (cPtr1 != (char *)0x0)) && (*(char *)(arg1 + 0xf5) != '*')) {
+    Game_DataSymbolLoad(stackArr_80,string_Model_s_not_available_0053bcac,cPtr1);
+    uVal4 = 0xffffffff;
+    cPtr6 = cPtr1;
     do {
-      codePointer7 = codePointer6;
-      if (unsignedValue4 == 0) break;
-      unsignedValue4 = unsignedValue4 - 1;
-      codePointer7 = codePointer6 + 1;
-      characterValue2 = *codePointer6;
-      codePointer6 = codePointer7;
-    } while (characterValue2 != '\0');
-    unsignedValue4 = ~unsignedValue4;
-    codePointer6 = codePointer7 + -unsignedValue4;
-    codePointer7 = acStack_100;
-    for (unsignedValue5 = unsignedValue4 >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-      *(uint32_t *)codePointer7 = *(uint32_t *)codePointer6;
-      codePointer6 = codePointer6 + 4;
-      codePointer7 = codePointer7 + 4;
+      cPtr7 = cPtr6;
+      if (uVal4 == 0) break;
+      uVal4 = uVal4 - 1;
+      cPtr7 = cPtr6 + 1;
+      cVal2 = *cPtr6;
+      cPtr6 = cPtr7;
+    } while (cVal2 != '\0');
+    uVal4 = ~uVal4;
+    cPtr6 = cPtr7 + -uVal4;
+    cPtr7 = acStack_100;
+    for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+      *(uint32_t *)cPtr7 = *(uint32_t *)cPtr6;
+      cPtr6 = cPtr6 + 4;
+      cPtr7 = cPtr7 + 4;
     }
-    for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-      *codePointer7 = *codePointer6;
-      codePointer6 = codePointer6 + 1;
-      codePointer7 = codePointer7 + 1;
+    for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+      *cPtr7 = *cPtr6;
+      cPtr6 = cPtr6 + 1;
+      cPtr7 = cPtr7 + 1;
     }
-    Game_DataSymbolLoad(codePointer1,string_s_0053bca0,acStack_100);
+    Game_DataSymbolLoad(cPtr1,string_s_0053bca0,acStack_100);
   }
-  RigidDynCubeObj_SetModel(parameter1,integerValue3);
-  *(uint32_t *)(parameter1 + 0xf0) = 0;
+  RigidDynCubeObj_SetModel(arg1,iVal3);
+  *(uint32_t *)(arg1 + 0xf0) = 0;
   return;
 }

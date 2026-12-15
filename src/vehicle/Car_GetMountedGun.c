@@ -3,7 +3,7 @@
  *
  * Name      : Car_GetMountedGun
  * Module    : vehicle
- * Signature : void Car_GetMountedGun(int32_t parameter1)
+ * Signature : void Car_GetMountedGun(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "vehicle.h"
 
-void Car_GetMountedGun(int32_t parameter1)
+void Car_GetMountedGun(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
+  uint32_t uVal1;
+  uint32_t uVal2;
 
-  unsignedValue1 = *(uint32_t *)(parameter1 + 0xe8);
-  unsignedValue2 = StationaryGun_GetType();
-  Task_FindChild(unsignedValue1,unsignedValue2);
+  uVal1 = *(uint32_t *)(arg1 + 0xe8);
+  uVal2 = StationaryGun_GetType();
+  Task_FindChild(uVal1,uVal2);
   return;
 }

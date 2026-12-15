@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Action
  * Module    : human
- * Signature : void HumanPlayer_Action(int32_t parameter1)
+ * Signature : void HumanPlayer_Action(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "human.h"
 
-void HumanPlayer_Action(int32_t parameter1)
+void HumanPlayer_Action(int32_t arg1)
 {
-  float *floatPointer1;
-  float floatValue2;
-  char characterValue3;
-  uint32_t unsignedValue4;
-  long double floatValue5;
+  float *fPtr1;
+  float fVal2;
+  char cVal3;
+  uint32_t uVal4;
+  long double fVal5;
 
-  floatPointer1 = (float *)(parameter1 + 0x254);
-  characterValue3 = PlayerXPHit();
-  if ((characterValue3 == '\0') && (*(int32_t *)(parameter1 + 0xde0) == 0)) {
-    *(uint32_t *)(parameter1 + 0x2e8) = 0xd;
-    HumanDamage_GetZone(floatPointer1,0xd);
-    floatValue2 = _globalData_0056e208;
-    *(uint32_t *)(parameter1 + 0xde0) = 0x2d;
-    floatValue2 = floatValue2 * *(float *)(parameter1 + 0x2cc);
-    *(float *)(parameter1 + 0x2c8) = floatValue2 + *(float *)(parameter1 + 0x2c8);
-    *floatPointer1 = floatValue2 + *floatPointer1;
-    HumanView_Shake(*(uint32_t *)(parameter1 + 0x4ec),0x434ccccd,0x3c567750,0x2d);
-    unsignedValue4 = Game_GetRandom();
-    floatValue5 = (long double)Random_Float(unsignedValue4);
-    *(float *)(parameter1 + 0xdcc) = (float)((floatValue5 + (long double)1.0) * (long double)0.4);
-    unsignedValue4 = Game_GetRandom();
-    floatValue5 = (long double)Random_Float(unsignedValue4);
-    *(float *)(parameter1 + 0xdd0) = (float)((floatValue5 + (long double)1.0) * (long double)0.4);
-    unsignedValue4 = Game_GetRandom();
-    floatValue5 = (long double)Random_Float(unsignedValue4);
-    *(float *)(parameter1 + 0xdd4) = (float)((floatValue5 + (long double)1.0) * (long double)0.4);
-    unsignedValue4 = Game_GetRandom();
-    floatValue5 = (long double)Random_Float(unsignedValue4);
-    *(float *)(parameter1 + 0xdd8) = (float)((floatValue5 + (long double)1.0) * (long double)0.4);
-    if (*floatPointer1 < *(float *)(parameter1 + 600)) {
-      Sound_Play(*(uint32_t *)(parameter1 + 0x4ec),string_elfence_spark1_00539114);
+  fPtr1 = (float *)(arg1 + 0x254);
+  cVal3 = PlayerXPHit();
+  if ((cVal3 == '\0') && (*(int32_t *)(arg1 + 0xde0) == 0)) {
+    *(uint32_t *)(arg1 + 0x2e8) = 0xd;
+    HumanDamage_GetZone(fPtr1,0xd);
+    fVal2 = _globalData_0056e208;
+    *(uint32_t *)(arg1 + 0xde0) = 0x2d;
+    fVal2 = fVal2 * *(float *)(arg1 + 0x2cc);
+    *(float *)(arg1 + 0x2c8) = fVal2 + *(float *)(arg1 + 0x2c8);
+    *fPtr1 = fVal2 + *fPtr1;
+    HumanView_Shake(*(uint32_t *)(arg1 + 0x4ec),0x434ccccd,0x3c567750,0x2d);
+    uVal4 = Game_GetRandom();
+    fVal5 = (long double)Random_Float(uVal4);
+    *(float *)(arg1 + 0xdcc) = (float)((fVal5 + (long double)1.0) * (long double)0.4);
+    uVal4 = Game_GetRandom();
+    fVal5 = (long double)Random_Float(uVal4);
+    *(float *)(arg1 + 0xdd0) = (float)((fVal5 + (long double)1.0) * (long double)0.4);
+    uVal4 = Game_GetRandom();
+    fVal5 = (long double)Random_Float(uVal4);
+    *(float *)(arg1 + 0xdd4) = (float)((fVal5 + (long double)1.0) * (long double)0.4);
+    uVal4 = Game_GetRandom();
+    fVal5 = (long double)Random_Float(uVal4);
+    *(float *)(arg1 + 0xdd8) = (float)((fVal5 + (long double)1.0) * (long double)0.4);
+    if (*fPtr1 < *(float *)(arg1 + 600)) {
+      Sound_Play(*(uint32_t *)(arg1 + 0x4ec),string_elfence_spark1_00539114);
     }
   }
   return;

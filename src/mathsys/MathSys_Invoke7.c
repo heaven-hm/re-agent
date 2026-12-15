@@ -3,7 +3,7 @@
  *
  * Name      : MathSys_Invoke7
  * Module    : mathsys
- * Signature : uint32_t MathSys_Invoke7(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t *parameter4)
+ * Signature : uint32_t MathSys_Invoke7(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t *arg4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "mathsys.h"
 
-uint32_t MathSys_Invoke7(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t *parameter4)
+uint32_t MathSys_Invoke7(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t *arg4)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = 1;
-  if ((*(uint32_t *)(parameter1 + 4) & 6) != 0) {
-    *parameter4 = parameter2;
-    unsignedValue1 = 3;
+  uVal1 = 1;
+  if ((*(uint32_t *)(arg1 + 4) & 6) != 0) {
+    *arg4 = arg2;
+    uVal1 = 3;
   }
-  return unsignedValue1;
+  return uVal1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Switch_Press
  * Module    : world
- * Signature : void Switch_Press(int32_t parameter1)
+ * Signature : void Switch_Press(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "world.h"
 
-void Switch_Press(int32_t parameter1)
+void Switch_Press(int32_t arg1)
 {
-  uint8_t unsignedValue1;
+  uint8_t uVal1;
 
-  unsignedValue1 = *(uint8_t *)(parameter1 + 0x1c4);
-  *(uint8_t *)(parameter1 + 0x1c4) = 1;
-  *(uint8_t *)(parameter1 + 0x1c5) = unsignedValue1;
-  *(uint32_t *)(parameter1 + 0x1c8) = *(uint32_t *)(globalData_00bc2360 + 0x68);
+  uVal1 = *(uint8_t *)(arg1 + 0x1c4);
+  *(uint8_t *)(arg1 + 0x1c4) = 1;
+  *(uint8_t *)(arg1 + 0x1c5) = uVal1;
+  *(uint32_t *)(arg1 + 0x1c8) = *(uint32_t *)(globalData_00bc2360 + 0x68);
   return;
 }

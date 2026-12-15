@@ -3,7 +3,7 @@
  *
  * Name      : GuardGenerator_Activate
  * Module    : ai
- * Signature : void GuardGenerator_Activate(int32_t parameter1)
+ * Signature : void GuardGenerator_Activate(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "ai.h"
 
-void GuardGenerator_Activate(int32_t parameter1)
+void GuardGenerator_Activate(int32_t arg1)
 {
-  uint8_t stackArray_c0 [64];
-  uint8_t stackArray_80 [128];
+  uint8_t stackArr_c0 [64];
+  uint8_t stackArr_80 [128];
 
-  if (*(char *)(parameter1 + 0x71) == '\0') {
-    *(uint8_t *)(parameter1 + 0x71) = 1;
-    Task_GetName(stackArray_c0,parameter1);
-    Game_DataSymbolLoad(stackArray_80,string_s_isOn_0053b68c,stackArray_c0);
-    Script_RegisterBool8(stackArray_80,parameter1 + 0x70);
-    Game_DataSymbolLoad(stackArray_80,string_s_isSpawned_005410b4,stackArray_c0);
-    Script_RegisterBool8(stackArray_80,parameter1 + 0x72);
-    Game_DataSymbolLoad(stackArray_80,string_s_nSpawns_005410a8,stackArray_c0);
-    Script_RegisterInt2(stackArray_80,parameter1 + 0x74);
+  if (*(char *)(arg1 + 0x71) == '\0') {
+    *(uint8_t *)(arg1 + 0x71) = 1;
+    Task_GetName(stackArr_c0,arg1);
+    Game_DataSymbolLoad(stackArr_80,string_s_isOn_0053b68c,stackArr_c0);
+    Script_RegisterBool8(stackArr_80,arg1 + 0x70);
+    Game_DataSymbolLoad(stackArr_80,string_s_isSpawned_005410b4,stackArr_c0);
+    Script_RegisterBool8(stackArr_80,arg1 + 0x72);
+    Game_DataSymbolLoad(stackArr_80,string_s_nSpawns_005410a8,stackArr_c0);
+    Script_RegisterInt2(stackArr_80,arg1 + 0x74);
   }
   return;
 }

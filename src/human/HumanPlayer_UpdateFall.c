@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_UpdateFall
  * Module    : human
- * Signature : void HumanPlayer_UpdateFall(int32_t parameter1)
+ * Signature : void HumanPlayer_UpdateFall(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,99 +15,99 @@
  */
 #include "human.h"
 
-void HumanPlayer_UpdateFall(int32_t parameter1)
+void HumanPlayer_UpdateFall(int32_t arg1)
 {
-  float *floatPointer1;
-  float floatValue2;
-  float floatValue3;
-  char characterValue4;
-  char *codePointer5;
-  float localValue_54;
-  uint32_t localValue_3c;
-  uint32_t localValue_38;
-  uint32_t localValue_34;
-  uint32_t localValue_30;
-  uint32_t localValue_2c;
-  int32_t localValue_28;
-  int32_t localValue_24;
-  uint8_t localValue_20 [32];
+  float *fPtr1;
+  float fVal2;
+  float fVal3;
+  char cVal4;
+  char *cPtr5;
+  float local_54;
+  uint32_t local_3c;
+  uint32_t local_38;
+  uint32_t local_34;
+  uint32_t local_30;
+  uint32_t local_2c;
+  int32_t local_28;
+  int32_t local_24;
+  uint8_t local_20 [32];
 
-  localValue_54 = 0.0;
-  floatValue2 = *(float *)(parameter1 + 0x66c) - 84.74169;
-  floatPointer1 = (float *)(parameter1 + 0x254);
-  *(float *)(parameter1 + 0x66c) = floatValue2;
-  if (*(float *)(parameter1 + 0x1b8) != 0.0) {
-    localValue_54 = -_globalData_0056e1f4;
+  local_54 = 0.0;
+  fVal2 = *(float *)(arg1 + 0x66c) - 84.74169;
+  fPtr1 = (float *)(arg1 + 0x254);
+  *(float *)(arg1 + 0x66c) = fVal2;
+  if (*(float *)(arg1 + 0x1b8) != 0.0) {
+    local_54 = -_globalData_0056e1f4;
   }
-  if (*(float *)(parameter1 + 0x1bc) != 0.0) {
-    localValue_54 = _globalData_0056e1f4 + localValue_54;
+  if (*(float *)(arg1 + 0x1bc) != 0.0) {
+    local_54 = _globalData_0056e1f4 + local_54;
   }
-  floatValue3 = 0.0;
-  if (*(float *)(parameter1 + 0x1c0) != 0.0) {
-    floatValue3 = _globalData_0056e1f4;
+  fVal3 = 0.0;
+  if (*(float *)(arg1 + 0x1c0) != 0.0) {
+    fVal3 = _globalData_0056e1f4;
   }
-  if (*(float *)(parameter1 + 0x1c4) != 0.0) {
-    floatValue3 = floatValue3 - _globalData_0056e1f4;
+  if (*(float *)(arg1 + 0x1c4) != 0.0) {
+    fVal3 = fVal3 - _globalData_0056e1f4;
   }
-  *(float *)(parameter1 + 0x664) =
-       localValue_54 * *(float *)(parameter1 + 0x78) + floatValue3 * *(float *)(parameter1 + 0x7c) +
-       *(float *)(parameter1 + 0x664);
-  *(float *)(parameter1 + 0x668) =
-       localValue_54 * *(float *)(parameter1 + 0x84) + floatValue3 * *(float *)(parameter1 + 0x88) +
-       *(float *)(parameter1 + 0x668);
-  floatValue2 = floatValue2 + localValue_54 * *(float *)(parameter1 + 0x90) + floatValue3 * *(float *)(parameter1 + 0x94);
-  *(float *)(parameter1 + 0x66c) = floatValue2;
-  if ((*(uint8_t *)(parameter1 + 0x2f4) & 4) == 0) {
+  *(float *)(arg1 + 0x664) =
+       local_54 * *(float *)(arg1 + 0x78) + fVal3 * *(float *)(arg1 + 0x7c) +
+       *(float *)(arg1 + 0x664);
+  *(float *)(arg1 + 0x668) =
+       local_54 * *(float *)(arg1 + 0x84) + fVal3 * *(float *)(arg1 + 0x88) +
+       *(float *)(arg1 + 0x668);
+  fVal2 = fVal2 + local_54 * *(float *)(arg1 + 0x90) + fVal3 * *(float *)(arg1 + 0x94);
+  *(float *)(arg1 + 0x66c) = fVal2;
+  if ((*(uint8_t *)(arg1 + 0x2f4) & 4) == 0) {
     return;
   }
-  if (floatValue2 < 0.0) {
-    floatValue2 = -floatValue2;
+  if (fVal2 < 0.0) {
+    fVal2 = -fVal2;
   }
-  floatValue2 = floatValue2 * 0.00024414062 * 30.0;
-  floatValue3 = floatValue2 * 0.125;
-  if (0.0 <= floatValue3) {
-    if (1.0 < floatValue3) {
-      floatValue3 = 1.0;
+  fVal2 = fVal2 * 0.00024414062 * 30.0;
+  fVal3 = fVal2 * 0.125;
+  if (0.0 <= fVal3) {
+    if (1.0 < fVal3) {
+      fVal3 = 1.0;
     }
   }
   else {
-    floatValue3 = 0.0;
+    fVal3 = 0.0;
   }
-  HumanView_SetDip(*(uint32_t *)(parameter1 + 0x4ec),floatValue3 * -1024.0);
-  floatValue2 = floatValue2 - 14.0;
-  localValue_30 = 0x46a00000;
-  if (0.0 < floatValue2) {
-    *(uint32_t *)(parameter1 + 0x2e8) = 0xd;
-    HumanDamage_GetZone(floatPointer1,0xd);
-    floatValue2 = floatValue2 * 0.07692308 * *(float *)(parameter1 + 600);
-    characterValue4 = PlayerXPHit();
-    if (characterValue4 == '\0') {
-      *(float *)(parameter1 + 0x2c8) = floatValue2 + *(float *)(parameter1 + 0x2c8);
-      *floatPointer1 = floatValue2 + *floatPointer1;
+  HumanView_SetDip(*(uint32_t *)(arg1 + 0x4ec),fVal3 * -1024.0);
+  fVal2 = fVal2 - 14.0;
+  local_30 = 0x46a00000;
+  if (0.0 < fVal2) {
+    *(uint32_t *)(arg1 + 0x2e8) = 0xd;
+    HumanDamage_GetZone(fPtr1,0xd);
+    fVal2 = fVal2 * 0.07692308 * *(float *)(arg1 + 600);
+    cVal4 = PlayerXPHit();
+    if (cVal4 == '\0') {
+      *(float *)(arg1 + 0x2c8) = fVal2 + *(float *)(arg1 + 0x2c8);
+      *fPtr1 = fVal2 + *fPtr1;
     }
-    if (floatValue2 != 0.0) {
-      if (*(float *)(parameter1 + 600) * 0.1 <= floatValue2) {
-        if (*(float *)(parameter1 + 600) * 0.2 <= floatValue2) {
-          codePointer5 = string_player_fall_3_00538d3c;
+    if (fVal2 != 0.0) {
+      if (*(float *)(arg1 + 600) * 0.1 <= fVal2) {
+        if (*(float *)(arg1 + 600) * 0.2 <= fVal2) {
+          cPtr5 = string_player_fall_3_00538d3c;
         }
         else {
-          codePointer5 = string_player_fall_2_00538d4c;
+          cPtr5 = string_player_fall_2_00538d4c;
         }
       }
       else {
-        codePointer5 = string_player_fall_1_00538d5c;
+        cPtr5 = string_player_fall_1_00538d5c;
       }
-      Game_DataSymbolLoad(localValue_20,codePointer5);
-      Sound_Play(*(uint32_t *)(parameter1 + 0x4ec),localValue_20);
-      localValue_30 = 0x47200000;
+      Game_DataSymbolLoad(local_20,cPtr5);
+      Sound_Play(*(uint32_t *)(arg1 + 0x4ec),local_20);
+      local_30 = 0x47200000;
     }
   }
-  localValue_38 = *(uint32_t *)(parameter1 + 0xfc);
-  localValue_3c = 0xb;
-  localValue_34 = 0x46;
-  localValue_2c = DynCubeObj_GetPosition(parameter1);
-  localValue_28 = parameter1;
-  localValue_24 = parameter1;
-  HumanAI_Broadcast(&localValue_3c);
+  local_38 = *(uint32_t *)(arg1 + 0xfc);
+  local_3c = 0xb;
+  local_34 = 0x46;
+  local_2c = DynCubeObj_GetPosition(arg1);
+  local_28 = arg1;
+  local_24 = arg1;
+  HumanAI_Broadcast(&local_3c);
   return;
 }

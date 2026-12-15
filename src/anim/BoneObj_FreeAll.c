@@ -17,13 +17,13 @@
 
 void BoneObj_FreeAll(void)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = 0;
+  iVal1 = 0;
   do {
-    BoneObj_FreeAnims(integerValue1);
-    BoneObj_FreeSkeleton(integerValue1);
-    integerValue1 = integerValue1 + 1;
-  } while (integerValue1 < 0x40);
+    BoneObj_FreeAnims(iVal1);
+    BoneObj_FreeSkeleton(iVal1);
+    iVal1 = iVal1 + 1;
+  } while (iVal1 < 0x40);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_LoadTexture
  * Module    : render
- * Signature : void Sprite_LoadTexture(uint32_t *parameter1,int32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9)
+ * Signature : void Sprite_LoadTexture(uint32_t *arg1,int32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void Sprite_LoadTexture(uint32_t *parameter1,int32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9)
+void Sprite_LoadTexture(uint32_t *arg1,int32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9)
 {
-  Texture_Create(parameter1[1] + parameter2 * 0x24,*parameter1,parameter4,parameter5,parameter6,parameter7,parameter8,
-                 parameter9,parameter3);
+  Texture_Create(arg1[1] + arg2 * 0x24,*arg1,arg4,arg5,arg6,arg7,arg8,
+                 arg9,arg3);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : World_LoadTextures
  * Module    : world
- * Signature : void World_LoadTextures(int32_t parameter1,char *parameter2)
+ * Signature : void World_LoadTextures(int32_t arg1,char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,232 +15,232 @@
  */
 #include "world.h"
 
-void World_LoadTextures(int32_t parameter1,char *parameter2)
+void World_LoadTextures(int32_t arg1,char *arg2)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  int32_t *pointerValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  uint32_t unsignedValue7;
-  int32_t integerValue8;
-  int32_t *pointerValue9;
-  char *codePointer10;
-  char *codePointer11;
-  char *codePointer12;
-  int32_t localValue_484;
-  char localValue_480 [128];
-  int32_t localValue_400 [256];
+  char cVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  int32_t *ptrVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
+  uint32_t uVal7;
+  int32_t iVal8;
+  int32_t *ptrVal9;
+  char *cPtr10;
+  char *cPtr11;
+  char *cPtr12;
+  int32_t local_484;
+  char local_480 [128];
+  int32_t local_400 [256];
 
-  unsignedValue6 = 0xffffffff;
-  codePointer10 = parameter2;
+  uVal6 = 0xffffffff;
+  cPtr10 = arg2;
   do {
-    codePointer12 = codePointer10;
-    if (unsignedValue6 == 0) break;
-    unsignedValue6 = unsignedValue6 - 1;
-    codePointer12 = codePointer10 + 1;
-    characterValue1 = *codePointer10;
-    codePointer10 = codePointer12;
-  } while (characterValue1 != '\0');
-  unsignedValue6 = ~unsignedValue6;
-  codePointer10 = codePointer12 + -unsignedValue6;
-  codePointer12 = (char *)&globalData_00b97c20;
-  for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-    *(uint32_t *)codePointer12 = *(uint32_t *)codePointer10;
-    codePointer10 = codePointer10 + 4;
-    codePointer12 = codePointer12 + 4;
+    cPtr12 = cPtr10;
+    if (uVal6 == 0) break;
+    uVal6 = uVal6 - 1;
+    cPtr12 = cPtr10 + 1;
+    cVal1 = *cPtr10;
+    cPtr10 = cPtr12;
+  } while (cVal1 != '\0');
+  uVal6 = ~uVal6;
+  cPtr10 = cPtr12 + -uVal6;
+  cPtr12 = (char *)&globalData_00b97c20;
+  for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+    *(uint32_t *)cPtr12 = *(uint32_t *)cPtr10;
+    cPtr10 = cPtr10 + 4;
+    cPtr12 = cPtr12 + 4;
   }
-  for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-    *codePointer12 = *codePointer10;
-    codePointer10 = codePointer10 + 1;
-    codePointer12 = codePointer12 + 1;
+  for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+    *cPtr12 = *cPtr10;
+    cPtr10 = cPtr10 + 1;
+    cPtr12 = cPtr12 + 1;
   }
-  unsignedValue6 = 0xffffffff;
-  codePointer10 = parameter2;
+  uVal6 = 0xffffffff;
+  cPtr10 = arg2;
   do {
-    codePointer12 = codePointer10;
-    if (unsignedValue6 == 0) break;
-    unsignedValue6 = unsignedValue6 - 1;
-    codePointer12 = codePointer10 + 1;
-    characterValue1 = *codePointer10;
-    codePointer10 = codePointer12;
-  } while (characterValue1 != '\0');
-  unsignedValue6 = ~unsignedValue6;
-  codePointer10 = codePointer12 + -unsignedValue6;
-  codePointer12 = localValue_480;
-  for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-    *(uint32_t *)codePointer12 = *(uint32_t *)codePointer10;
-    codePointer10 = codePointer10 + 4;
-    codePointer12 = codePointer12 + 4;
+    cPtr12 = cPtr10;
+    if (uVal6 == 0) break;
+    uVal6 = uVal6 - 1;
+    cPtr12 = cPtr10 + 1;
+    cVal1 = *cPtr10;
+    cPtr10 = cPtr12;
+  } while (cVal1 != '\0');
+  uVal6 = ~uVal6;
+  cPtr10 = cPtr12 + -uVal6;
+  cPtr12 = local_480;
+  for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+    *(uint32_t *)cPtr12 = *(uint32_t *)cPtr10;
+    cPtr10 = cPtr10 + 4;
+    cPtr12 = cPtr12 + 4;
   }
-  for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-    *codePointer12 = *codePointer10;
-    codePointer10 = codePointer10 + 1;
-    codePointer12 = codePointer12 + 1;
+  for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+    *cPtr12 = *cPtr10;
+    cPtr10 = cPtr10 + 1;
+    cPtr12 = cPtr12 + 1;
   }
-  unsignedValue6 = 0xffffffff;
-  codePointer10 = &globalData_00548194;
+  uVal6 = 0xffffffff;
+  cPtr10 = &globalData_00548194;
   do {
-    codePointer12 = codePointer10;
-    if (unsignedValue6 == 0) break;
-    unsignedValue6 = unsignedValue6 - 1;
-    codePointer12 = codePointer10 + 1;
-    characterValue1 = *codePointer10;
-    codePointer10 = codePointer12;
-  } while (characterValue1 != '\0');
-  unsignedValue6 = ~unsignedValue6;
-  integerValue8 = -1;
-  codePointer10 = localValue_480;
+    cPtr12 = cPtr10;
+    if (uVal6 == 0) break;
+    uVal6 = uVal6 - 1;
+    cPtr12 = cPtr10 + 1;
+    cVal1 = *cPtr10;
+    cPtr10 = cPtr12;
+  } while (cVal1 != '\0');
+  uVal6 = ~uVal6;
+  iVal8 = -1;
+  cPtr10 = local_480;
   do {
-    codePointer11 = codePointer10;
-    if (integerValue8 == 0) break;
-    integerValue8 = integerValue8 + -1;
-    codePointer11 = codePointer10 + 1;
-    characterValue1 = *codePointer10;
-    codePointer10 = codePointer11;
-  } while (characterValue1 != '\0');
-  codePointer10 = codePointer12 + -unsignedValue6;
-  codePointer12 = codePointer11 + -1;
-  for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-    *(uint32_t *)codePointer12 = *(uint32_t *)codePointer10;
-    codePointer10 = codePointer10 + 4;
-    codePointer12 = codePointer12 + 4;
+    cPtr11 = cPtr10;
+    if (iVal8 == 0) break;
+    iVal8 = iVal8 + -1;
+    cPtr11 = cPtr10 + 1;
+    cVal1 = *cPtr10;
+    cPtr10 = cPtr11;
+  } while (cVal1 != '\0');
+  cPtr10 = cPtr12 + -uVal6;
+  cPtr12 = cPtr11 + -1;
+  for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+    *(uint32_t *)cPtr12 = *(uint32_t *)cPtr10;
+    cPtr10 = cPtr10 + 4;
+    cPtr12 = cPtr12 + 4;
   }
-  for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-    *codePointer12 = *codePointer10;
-    codePointer10 = codePointer10 + 1;
-    codePointer12 = codePointer12 + 1;
+  for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+    *cPtr12 = *cPtr10;
+    cPtr10 = cPtr10 + 1;
+    cPtr12 = cPtr12 + 1;
   }
-  integerValue8 = Texture_GetTMUs();
-  if (1 < integerValue8) {
+  iVal8 = Texture_GetTMUs();
+  if (1 < iVal8) {
     Texture_SetActiveTMU(0);
   }
-  unsignedValue3 = Terrain_TextureFileNotOfRequ(localValue_480);
-  *(uint32_t *)(parameter1 + 0xdbc) = unsignedValue3;
-  integerValue8 = Texture_GetTMUs();
-  if (1 < integerValue8) {
+  uVal3 = Terrain_TextureFileNotOfRequ(local_480);
+  *(uint32_t *)(arg1 + 0xdbc) = uVal3;
+  iVal8 = Texture_GetTMUs();
+  if (1 < iVal8) {
     Texture_SetActiveTMU(0xffffffff);
   }
-  integerValue8 = 0;
-  pointerValue4 = localValue_400;
+  iVal8 = 0;
+  ptrVal4 = local_400;
   do {
-    *pointerValue4 = integerValue8 << 0x10;
-    integerValue8 = integerValue8 + 1;
-    pointerValue4 = pointerValue4 + 1;
-  } while (integerValue8 < 0x100);
-  unsignedValue3 = Mem_Alloc(0xc,4);
-  *(uint32_t *)(parameter1 + 0xdf4) = unsignedValue3;
-  Palette_Create(unsignedValue3,localValue_400,1);
-  integerValue8 = AppContext_GetTerrainLightmapsUsed();
-  if (integerValue8 != 0) {
-    unsignedValue6 = 0xffffffff;
+    *ptrVal4 = iVal8 << 0x10;
+    iVal8 = iVal8 + 1;
+    ptrVal4 = ptrVal4 + 1;
+  } while (iVal8 < 0x100);
+  uVal3 = Mem_Alloc(0xc,4);
+  *(uint32_t *)(arg1 + 0xdf4) = uVal3;
+  Palette_Create(uVal3,local_400,1);
+  iVal8 = AppContext_GetTerrainLightmapsUsed();
+  if (iVal8 != 0) {
+    uVal6 = 0xffffffff;
     do {
-      codePointer10 = parameter2;
-      if (unsignedValue6 == 0) break;
-      unsignedValue6 = unsignedValue6 - 1;
-      codePointer10 = parameter2 + 1;
-      characterValue1 = *parameter2;
-      parameter2 = codePointer10;
-    } while (characterValue1 != '\0');
-    unsignedValue6 = ~unsignedValue6;
-    codePointer10 = codePointer10 + -unsignedValue6;
-    codePointer12 = localValue_480;
-    for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-      *(uint32_t *)codePointer12 = *(uint32_t *)codePointer10;
-      codePointer10 = codePointer10 + 4;
-      codePointer12 = codePointer12 + 4;
+      cPtr10 = arg2;
+      if (uVal6 == 0) break;
+      uVal6 = uVal6 - 1;
+      cPtr10 = arg2 + 1;
+      cVal1 = *arg2;
+      arg2 = cPtr10;
+    } while (cVal1 != '\0');
+    uVal6 = ~uVal6;
+    cPtr10 = cPtr10 + -uVal6;
+    cPtr12 = local_480;
+    for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+      *(uint32_t *)cPtr12 = *(uint32_t *)cPtr10;
+      cPtr10 = cPtr10 + 4;
+      cPtr12 = cPtr12 + 4;
     }
-    for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-      *codePointer12 = *codePointer10;
-      codePointer10 = codePointer10 + 1;
-      codePointer12 = codePointer12 + 1;
+    for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+      *cPtr12 = *cPtr10;
+      cPtr10 = cPtr10 + 1;
+      cPtr12 = cPtr12 + 1;
     }
-    unsignedValue6 = 0xffffffff;
-    codePointer10 = &globalData_0054818c;
+    uVal6 = 0xffffffff;
+    cPtr10 = &globalData_0054818c;
     do {
-      codePointer12 = codePointer10;
-      if (unsignedValue6 == 0) break;
-      unsignedValue6 = unsignedValue6 - 1;
-      codePointer12 = codePointer10 + 1;
-      characterValue1 = *codePointer10;
-      codePointer10 = codePointer12;
-    } while (characterValue1 != '\0');
-    unsignedValue6 = ~unsignedValue6;
-    integerValue8 = -1;
-    codePointer10 = localValue_480;
+      cPtr12 = cPtr10;
+      if (uVal6 == 0) break;
+      uVal6 = uVal6 - 1;
+      cPtr12 = cPtr10 + 1;
+      cVal1 = *cPtr10;
+      cPtr10 = cPtr12;
+    } while (cVal1 != '\0');
+    uVal6 = ~uVal6;
+    iVal8 = -1;
+    cPtr10 = local_480;
     do {
-      codePointer11 = codePointer10;
-      if (integerValue8 == 0) break;
-      integerValue8 = integerValue8 + -1;
-      codePointer11 = codePointer10 + 1;
-      characterValue1 = *codePointer10;
-      codePointer10 = codePointer11;
-    } while (characterValue1 != '\0');
-    codePointer10 = codePointer12 + -unsignedValue6;
-    codePointer12 = codePointer11 + -1;
-    for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-      *(uint32_t *)codePointer12 = *(uint32_t *)codePointer10;
-      codePointer10 = codePointer10 + 4;
-      codePointer12 = codePointer12 + 4;
+      cPtr11 = cPtr10;
+      if (iVal8 == 0) break;
+      iVal8 = iVal8 + -1;
+      cPtr11 = cPtr10 + 1;
+      cVal1 = *cPtr10;
+      cPtr10 = cPtr11;
+    } while (cVal1 != '\0');
+    cPtr10 = cPtr12 + -uVal6;
+    cPtr12 = cPtr11 + -1;
+    for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+      *(uint32_t *)cPtr12 = *(uint32_t *)cPtr10;
+      cPtr10 = cPtr10 + 4;
+      cPtr12 = cPtr12 + 4;
     }
-    for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-      *codePointer12 = *codePointer10;
-      codePointer10 = codePointer10 + 1;
-      codePointer12 = codePointer12 + 1;
+    for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+      *cPtr12 = *cPtr10;
+      cPtr10 = cPtr10 + 1;
+      cPtr12 = cPtr12 + 1;
     }
-    unsignedValue6 = 0xffffffff;
-    codePointer10 = localValue_480;
+    uVal6 = 0xffffffff;
+    cPtr10 = local_480;
     do {
-      codePointer12 = codePointer10;
-      if (unsignedValue6 == 0) break;
-      unsignedValue6 = unsignedValue6 - 1;
-      codePointer12 = codePointer10 + 1;
-      characterValue1 = *codePointer10;
-      codePointer10 = codePointer12;
-    } while (characterValue1 != '\0');
-    unsignedValue6 = ~unsignedValue6;
-    codePointer10 = codePointer12 + -unsignedValue6;
-    codePointer12 = (char *)(parameter1 + 0xe00);
-    for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-      *(uint32_t *)codePointer12 = *(uint32_t *)codePointer10;
-      codePointer10 = codePointer10 + 4;
-      codePointer12 = codePointer12 + 4;
+      cPtr12 = cPtr10;
+      if (uVal6 == 0) break;
+      uVal6 = uVal6 - 1;
+      cPtr12 = cPtr10 + 1;
+      cVal1 = *cPtr10;
+      cPtr10 = cPtr12;
+    } while (cVal1 != '\0');
+    uVal6 = ~uVal6;
+    cPtr10 = cPtr12 + -uVal6;
+    cPtr12 = (char *)(arg1 + 0xe00);
+    for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+      *(uint32_t *)cPtr12 = *(uint32_t *)cPtr10;
+      cPtr10 = cPtr10 + 4;
+      cPtr12 = cPtr12 + 4;
     }
-    for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-      *codePointer12 = *codePointer10;
-      codePointer10 = codePointer10 + 1;
-      codePointer12 = codePointer12 + 1;
+    for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+      *cPtr12 = *cPtr10;
+      cPtr10 = cPtr10 + 1;
+      cPtr12 = cPtr12 + 1;
     }
-    integerValue8 = Resource_Exists(localValue_480);
-    if (integerValue8 != 0) {
-      pointerValue4 = (int32_t *)Resource_Load(localValue_480,&localValue_484);
-      *(int32_t **)(parameter1 + 0xdf8) = pointerValue4;
-      if ((pointerValue4 != (int32_t *)0x0) && (integerValue8 = 0, 0 < localValue_484)) {
-        pointerValue9 = &globalData_00b81b20;
+    iVal8 = Resource_Exists(local_480);
+    if (iVal8 != 0) {
+      ptrVal4 = (int32_t *)Resource_Load(local_480,&local_484);
+      *(int32_t **)(arg1 + 0xdf8) = ptrVal4;
+      if ((ptrVal4 != (int32_t *)0x0) && (iVal8 = 0, 0 < local_484)) {
+        ptrVal9 = &globalData_00b81b20;
         do {
-          integerValue2 = *pointerValue4;
-          pointerValue4 = pointerValue4 + 1;
-          if (integerValue2 != 0) {
-            integerValue5 = Texture_GetTMUs();
-            if (1 < integerValue5) {
+          iVal2 = *ptrVal4;
+          ptrVal4 = ptrVal4 + 1;
+          if (iVal2 != 0) {
+            iVal5 = Texture_GetTMUs();
+            if (1 < iVal5) {
               Texture_SetActiveTMU(1);
             }
-            Texture_Create(pointerValue9 + 2,*(uint32_t *)(parameter1 + 0xdf4),integerValue2,integerValue2,integerValue2,1,0,
-                           0x20000000,pointerValue4);
-            integerValue5 = Texture_GetTMUs();
-            if (1 < integerValue5) {
+            Texture_Create(ptrVal9 + 2,*(uint32_t *)(arg1 + 0xdf4),iVal2,iVal2,iVal2,1,0,
+                           0x20000000,ptrVal4);
+            iVal5 = Texture_GetTMUs();
+            if (1 < iVal5) {
               Texture_SetActiveTMU(0xffffffff);
             }
-            *pointerValue9 = integerValue2;
-            pointerValue9[1] = (int32_t)pointerValue4;
+            *ptrVal9 = iVal2;
+            ptrVal9[1] = (int32_t)ptrVal4;
           }
-          pointerValue9 = pointerValue9 + 0xb;
-          pointerValue4 = (int32_t *)((int32_t)pointerValue4 + integerValue2 * integerValue2);
-          integerValue8 = integerValue8 + 4 + integerValue2 * integerValue2;
-        } while (integerValue8 < localValue_484);
+          ptrVal9 = ptrVal9 + 0xb;
+          ptrVal4 = (int32_t *)((int32_t)ptrVal4 + iVal2 * iVal2);
+          iVal8 = iVal8 + 4 + iVal2 * iVal2;
+        } while (iVal8 < local_484);
       }
-      Resource_Unload(localValue_480);
+      Resource_Unload(local_480);
     }
   }
   return;

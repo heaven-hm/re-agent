@@ -3,7 +3,7 @@
  *
  * Name      : Task_Unlink
  * Module    : qtask
- * Signature : void Task_Unlink(int32_t parameter1)
+ * Signature : void Task_Unlink(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-void Task_Unlink(int32_t parameter1)
+void Task_Unlink(int32_t arg1)
 {
-  if (*(int32_t *)(parameter1 + 0x14) != 0) {
-    List_Remove(parameter1);
+  if (*(int32_t *)(arg1 + 0x14) != 0) {
+    List_Remove(arg1);
   }
   return;
 }

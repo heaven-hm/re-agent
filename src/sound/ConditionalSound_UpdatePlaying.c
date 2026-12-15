@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_UpdatePlaying
  * Module    : sound
- * Signature : void ConditionalSound_UpdatePlaying(int32_t parameter1)
+ * Signature : void ConditionalSound_UpdatePlaying(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "sound.h"
 
-void ConditionalSound_UpdatePlaying(int32_t parameter1)
+void ConditionalSound_UpdatePlaying(int32_t arg1)
 {
-  char characterValue1;
+  char cVal1;
 
-  if (*(char *)(parameter1 + 0xa8) == '\0') {
-    if (*(int32_t **)(parameter1 + 0x120) != (int32_t *)0x0) {
-      if (**(int32_t **)(parameter1 + 0x120) != 0) {
-        *(uint8_t *)(parameter1 + 0xb2) = 1;
+  if (*(char *)(arg1 + 0xa8) == '\0') {
+    if (*(int32_t **)(arg1 + 0x120) != (int32_t *)0x0) {
+      if (**(int32_t **)(arg1 + 0x120) != 0) {
+        *(uint8_t *)(arg1 + 0xb2) = 1;
         return;
       }
-      *(uint8_t *)(parameter1 + 0xb2) = 0;
+      *(uint8_t *)(arg1 + 0xb2) = 0;
     }
   }
   else {
-    characterValue1 = SoundHandle_IsPlaying(parameter1 + 0xb8);
-    *(char *)(parameter1 + 0xb2) = characterValue1;
-    if (characterValue1 != '\0') {
-      SoundHandle_Play(parameter1 + 0xb8);
+    cVal1 = SoundHandle_IsPlaying(arg1 + 0xb8);
+    *(char *)(arg1 + 0xb2) = cVal1;
+    if (cVal1 != '\0') {
+      SoundHandle_Play(arg1 + 0xb8);
       return;
     }
   }

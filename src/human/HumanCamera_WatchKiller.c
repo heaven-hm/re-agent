@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_WatchKiller
  * Module    : human
- * Signature : void HumanCamera_WatchKiller(int32_t parameter1)
+ * Signature : void HumanCamera_WatchKiller(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,141 +15,141 @@
  */
 #include "human.h"
 
-void HumanCamera_WatchKiller(int32_t parameter1)
+void HumanCamera_WatchKiller(int32_t arg1)
 {
-  long double floatValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint32_t *unsignedPointer5;
-  double *doublePointer6;
-  uint64_t *unsignedPointer7;
-  long double floatValue8;
-  float localValue_138;
-  float localValue_134;
-  float localValue_130;
-  float localValue_12c;
-  float localValue_128;
-  float localValue_124;
-  float localValue_120;
-  float localValue_11c;
-  float localValue_118;
-  int32_t localValue_114;
-  float localValue_110;
-  float localValue_10c;
-  float localValue_108;
-  float localValue_104;
-  float localValue_100;
-  float localValue_fc;
-  float localValue_f8;
-  float localValue_f4;
-  float localValue_f0;
-  int32_t localValue_ec;
-  uint64_t localValue_e8;
-  uint64_t localValue_e0;
-  uint64_t localValue_d8;
-  float localValue_d0;
-  float localValue_cc;
-  float localValue_c8;
-  int32_t localValue_c4;
-  double localValue_c0;
-  double localValue_b8;
-  double localValue_b0;
-  double localValue_a8;
-  double localValue_a0;
-  double localValue_98;
-  double localValue_90;
-  double localValue_88;
-  double localValue_80;
-  uint8_t localValue_78 [4];
-  int32_t localValue_74;
-  uint8_t localValue_70 [8];
-  uint32_t localValue_68 [20];
-  int32_t localValue_18;
+  long double fVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint32_t *uPtr5;
+  double *dPtr6;
+  uint64_t *uPtr7;
+  long double fVal8;
+  float local_138;
+  float local_134;
+  float local_130;
+  float local_12c;
+  float local_128;
+  float local_124;
+  float local_120;
+  float local_11c;
+  float local_118;
+  int32_t local_114;
+  float local_110;
+  float local_10c;
+  float local_108;
+  float local_104;
+  float local_100;
+  float local_fc;
+  float local_f8;
+  float local_f4;
+  float local_f0;
+  int32_t local_ec;
+  uint64_t local_e8;
+  uint64_t local_e0;
+  uint64_t local_d8;
+  float local_d0;
+  float local_cc;
+  float local_c8;
+  int32_t local_c4;
+  double local_c0;
+  double local_b8;
+  double local_b0;
+  double local_a8;
+  double local_a0;
+  double local_98;
+  double local_90;
+  double local_88;
+  double local_80;
+  uint8_t local_78 [4];
+  int32_t local_74;
+  uint8_t local_70 [8];
+  uint32_t local_68 [20];
+  int32_t local_18;
 
-  integerValue4 = **(int32_t **)(parameter1 + 0x68);
-  unsignedPointer5 = (uint32_t *)(integerValue4 + 0x20);
-  unsignedPointer7 = &localValue_e8;
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *(uint32_t *)unsignedPointer7 = *unsignedPointer5;
-    unsignedPointer5 = unsignedPointer5 + 1;
-    unsignedPointer7 = (uint64_t *)((int32_t)unsignedPointer7 + 4);
+  iVal4 = **(int32_t **)(arg1 + 0x68);
+  uPtr5 = (uint32_t *)(iVal4 + 0x20);
+  uPtr7 = &local_e8;
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *(uint32_t *)uPtr7 = *uPtr5;
+    uPtr5 = uPtr5 + 1;
+    uPtr7 = (uint64_t *)((int32_t)uPtr7 + 4);
   }
-  unsignedPointer5 = (uint32_t *)(**(int32_t **)(integerValue4 + 0xde8) + 0x20);
-  doublePointer6 = &localValue_90;
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *(uint32_t *)doublePointer6 = *unsignedPointer5;
-    unsignedPointer5 = unsignedPointer5 + 1;
-    doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
+  uPtr5 = (uint32_t *)(**(int32_t **)(iVal4 + 0xde8) + 0x20);
+  dPtr6 = &local_90;
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *(uint32_t *)dPtr6 = *uPtr5;
+    uPtr5 = uPtr5 + 1;
+    dPtr6 = (double *)((int32_t)dPtr6 + 4);
   }
-  localValue_80 = localValue_80 + 4096.0;
-  unsignedPointer7 = &localValue_e8;
-  doublePointer6 = &localValue_a8;
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *(uint32_t *)doublePointer6 = *(uint32_t *)unsignedPointer7;
-    unsignedPointer7 = (uint64_t *)((int32_t)unsignedPointer7 + 4);
-    doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
+  local_80 = local_80 + 4096.0;
+  uPtr7 = &local_e8;
+  dPtr6 = &local_a8;
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *(uint32_t *)dPtr6 = *(uint32_t *)uPtr7;
+    uPtr7 = (uint64_t *)((int32_t)uPtr7 + 4);
+    dPtr6 = (double *)((int32_t)dPtr6 + 4);
   }
-  localValue_c0 = localValue_90 - localValue_e8;
-  localValue_b8 = localValue_88 - localValue_e0;
-  localValue_b0 = localValue_80 - localValue_d8;
-  localValue_98 = localValue_d8 + 4096.0;
-  floatValue8 = (long double)Vec3d_Length(&localValue_c0);
-  if ((long double)0.0 < floatValue8) {
-    floatValue8 = (long double)10240.0 / floatValue8;
-    localValue_c0 = (double)(floatValue8 * (long double)localValue_c0);
-    localValue_b8 = (double)(floatValue8 * (long double)localValue_b8);
-    floatValue1 = (long double)localValue_b0;
-    localValue_b0 = (double)(floatValue8 * floatValue1);
-    localValue_e8 = localValue_a8 - localValue_c0;
-    localValue_e0 = localValue_a0 - localValue_b8;
-    localValue_d8 = (double)((long double)localValue_98 - floatValue8 * floatValue1);
-    localValue_74 = integerValue4;
-    unsignedValue2 = Game_GetEvent8(localValue_78,0xffffffff);
-    unsignedValue2 = Game_GetWorld(localValue_70,&localValue_a8,&localValue_e8,1,unsignedValue2);
-    Coll_Lines(unsignedValue2);
-    integerValue4 = 6;
-    if (localValue_18 == 0) {
-      unsignedPointer7 = &localValue_e8;
-      doublePointer6 = &localValue_a8;
-      for (; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-        *(uint32_t *)doublePointer6 = *(uint32_t *)unsignedPointer7;
-        unsignedPointer7 = (uint64_t *)((int32_t)unsignedPointer7 + 4);
-        doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
+  local_c0 = local_90 - local_e8;
+  local_b8 = local_88 - local_e0;
+  local_b0 = local_80 - local_d8;
+  local_98 = local_d8 + 4096.0;
+  fVal8 = (long double)Vec3d_Length(&local_c0);
+  if ((long double)0.0 < fVal8) {
+    fVal8 = (long double)10240.0 / fVal8;
+    local_c0 = (double)(fVal8 * (long double)local_c0);
+    local_b8 = (double)(fVal8 * (long double)local_b8);
+    fVal1 = (long double)local_b0;
+    local_b0 = (double)(fVal8 * fVal1);
+    local_e8 = local_a8 - local_c0;
+    local_e0 = local_a0 - local_b8;
+    local_d8 = (double)((long double)local_98 - fVal8 * fVal1);
+    local_74 = iVal4;
+    uVal2 = Game_GetEvent8(local_78,0xffffffff);
+    uVal2 = Game_GetWorld(local_70,&local_a8,&local_e8,1,uVal2);
+    Coll_Lines(uVal2);
+    iVal4 = 6;
+    if (local_18 == 0) {
+      uPtr7 = &local_e8;
+      dPtr6 = &local_a8;
+      for (; iVal4 != 0; iVal4 = iVal4 + -1) {
+        *(uint32_t *)dPtr6 = *(uint32_t *)uPtr7;
+        uPtr7 = (uint64_t *)((int32_t)uPtr7 + 4);
+        dPtr6 = (double *)((int32_t)dPtr6 + 4);
       }
     }
     else {
-      unsignedPointer5 = localValue_68;
-      doublePointer6 = &localValue_a8;
-      for (; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-        *(uint32_t *)doublePointer6 = *unsignedPointer5;
-        unsignedPointer5 = unsignedPointer5 + 1;
-        doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
+      uPtr5 = local_68;
+      dPtr6 = &local_a8;
+      for (; iVal4 != 0; iVal4 = iVal4 + -1) {
+        *(uint32_t *)dPtr6 = *uPtr5;
+        uPtr5 = uPtr5 + 1;
+        dPtr6 = (double *)((int32_t)dPtr6 + 4);
       }
     }
   }
-  HumanCamera_LookAt(&localValue_138,&localValue_a8,&localValue_90);
-  doublePointer6 = &localValue_a8;
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x20);
-  for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *unsignedPointer5 = *(uint32_t *)doublePointer6;
-    doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
-    unsignedPointer5 = unsignedPointer5 + 1;
+  HumanCamera_LookAt(&local_138,&local_a8,&local_90);
+  dPtr6 = &local_a8;
+  uPtr5 = (uint32_t *)(arg1 + 0x20);
+  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *uPtr5 = *(uint32_t *)dPtr6;
+    dPtr6 = (double *)((int32_t)dPtr6 + 4);
+    uPtr5 = uPtr5 + 1;
   }
-  Matrix_SetRotX(&localValue_110,0xbfc90fdb);
-  localValue_e8 = (double)((uint64_t)(((uint64_t)(localValue_10c * localValue_138 + localValue_100 * localValue_134 + localValue_f4 * localValue_130) << 32) | ((uint64_t)(localValue_110 * localValue_138 + localValue_104 * localValue_134 + localValue_f8 * localValue_130) & 0xFFFFFFFFULL)));
-  localValue_e0 = (double)((uint64_t)(((uint64_t)(localValue_12c * localValue_110 + localValue_128 * localValue_104 + localValue_124 * localValue_f8) << 32) | ((uint64_t)(localValue_108 * localValue_138 + localValue_fc * localValue_134 + localValue_f0 * localValue_130) & 0xFFFFFFFFULL)));
-  localValue_d8 = (double)((uint64_t)(((uint64_t)(localValue_12c * localValue_108 + localValue_128 * localValue_fc + localValue_124 * localValue_f0) << 32) | ((uint64_t)(localValue_12c * localValue_10c + localValue_128 * localValue_100 + localValue_124 * localValue_f4) & 0xFFFFFFFFULL)));
-  localValue_c4 = localValue_ec + 1 + localValue_114;
-  localValue_d0 = localValue_120 * localValue_110 + localValue_11c * localValue_104 + localValue_118 * localValue_f8;
-  localValue_cc = localValue_120 * localValue_10c + localValue_11c * localValue_100 + localValue_118 * localValue_f4;
-  localValue_c8 = localValue_120 * localValue_108 + localValue_11c * localValue_fc + localValue_118 * localValue_f0;
-  unsignedPointer7 = &localValue_e8;
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x38);
-  for (integerValue4 = 10; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *unsignedPointer5 = *(uint32_t *)unsignedPointer7;
-    unsignedPointer7 = (uint64_t *)((int32_t)unsignedPointer7 + 4);
-    unsignedPointer5 = unsignedPointer5 + 1;
+  Matrix_SetRotX(&local_110,0xbfc90fdb);
+  local_e8 = (double)((uint64_t)(((uint64_t)(local_10c * local_138 + local_100 * local_134 + local_f4 * local_130) << 32) | ((uint64_t)(local_110 * local_138 + local_104 * local_134 + local_f8 * local_130) & 0xFFFFFFFFULL)));
+  local_e0 = (double)((uint64_t)(((uint64_t)(local_12c * local_110 + local_128 * local_104 + local_124 * local_f8) << 32) | ((uint64_t)(local_108 * local_138 + local_fc * local_134 + local_f0 * local_130) & 0xFFFFFFFFULL)));
+  local_d8 = (double)((uint64_t)(((uint64_t)(local_12c * local_108 + local_128 * local_fc + local_124 * local_f0) << 32) | ((uint64_t)(local_12c * local_10c + local_128 * local_100 + local_124 * local_f4) & 0xFFFFFFFFULL)));
+  local_c4 = local_ec + 1 + local_114;
+  local_d0 = local_120 * local_110 + local_11c * local_104 + local_118 * local_f8;
+  local_cc = local_120 * local_10c + local_11c * local_100 + local_118 * local_f4;
+  local_c8 = local_120 * local_108 + local_11c * local_fc + local_118 * local_f0;
+  uPtr7 = &local_e8;
+  uPtr5 = (uint32_t *)(arg1 + 0x38);
+  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *uPtr5 = *(uint32_t *)uPtr7;
+    uPtr7 = (uint64_t *)((int32_t)uPtr7 + 4);
+    uPtr5 = uPtr5 + 1;
   }
   return;
 }

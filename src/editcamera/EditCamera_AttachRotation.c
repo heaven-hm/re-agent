@@ -3,7 +3,7 @@
  *
  * Name      : EditCamera_AttachRotation
  * Module    : editcamera
- * Signature : void EditCamera_AttachRotation(double *parameter1,float *parameter2,uint32_t parameter3)
+ * Signature : void EditCamera_AttachRotation(double *arg1,float *arg2,uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,77 +15,77 @@
  */
 #include "editcamera.h"
 
-void EditCamera_AttachRotation(double *parameter1,float *parameter2,uint32_t parameter3)
+void EditCamera_AttachRotation(double *arg1,float *arg2,uint32_t arg3)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  int32_t integerValue4;
-  long double floatValue5;
-  long double floatValue6;
-  float stackFloatValue_90;
-  float stackFloatValue_8c;
-  float stackFloatValue_88;
-  float stackFloatValue_84;
-  float stackFloatValue_70;
-  float stackFloatValue_6c;
-  double localValue_58;
-  double stackDoubleValue_50;
-  double stackDoubleValue_48;
-  uint32_t localValue_8;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  int32_t iVal4;
+  long double fVal5;
+  long double fVal6;
+  float stackF_90;
+  float stackF_8c;
+  float stackF_88;
+  float stackF_84;
+  float stackF_70;
+  float stackF_6c;
+  double local_58;
+  double stackD_50;
+  double stackD_48;
+  uint32_t local_8;
 
-  integerValue4 = Task_FindById(parameter3);
-  if (integerValue4 == 0) {
+  iVal4 = Task_FindById(arg3);
+  if (iVal4 == 0) {
     return;
   }
-  if (*(int32_t *)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(integerValue4 + 0x1c) * 4) == 0) {
+  if (*(int32_t *)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(iVal4 + 0x1c) * 4) == 0) {
     return;
   }
-  localValue_8 = 0;
-  (**(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(integerValue4 + 0x1c) * 4))(integerValue4,&localValue_58);
-  floatValue5 = (long double)localValue_58 - (long double)*parameter1;
-  stackFloatValue_90 = (float)(stackDoubleValue_50 - parameter1[1]);
-  stackFloatValue_8c = (float)(stackDoubleValue_48 - parameter1[2]);
-  if (floatValue5 == (long double)0.0) {
-    if ((stackFloatValue_90 == 0.0) && (stackFloatValue_8c == 0.0)) {
-      floatValue5 = (long double)1.0;
+  local_8 = 0;
+  (**(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(iVal4 + 0x1c) * 4))(iVal4,&local_58);
+  fVal5 = (long double)local_58 - (long double)*arg1;
+  stackF_90 = (float)(stackD_50 - arg1[1]);
+  stackF_8c = (float)(stackD_48 - arg1[2]);
+  if (fVal5 == (long double)0.0) {
+    if ((stackF_90 == 0.0) && (stackF_8c == 0.0)) {
+      fVal5 = (long double)1.0;
       goto label_00508743;
     }
-    if ((stackFloatValue_90 == 0.0) && (stackFloatValue_8c == 0.0)) goto label_00508743;
+    if ((stackF_90 == 0.0) && (stackF_8c == 0.0)) goto label_00508743;
   }
-  floatValue6 = (long double)1.0 /
-          SQRT((long double)stackFloatValue_8c * (long double)stackFloatValue_8c +
-               (long double)stackFloatValue_90 * (long double)stackFloatValue_90 + floatValue5 * floatValue5);
-  floatValue5 = floatValue5 * floatValue6;
-  stackFloatValue_90 = (float)((long double)stackFloatValue_90 * floatValue6);
-  stackFloatValue_8c = (float)((long double)stackFloatValue_8c * floatValue6);
+  fVal6 = (long double)1.0 /
+          SQRT((long double)stackF_8c * (long double)stackF_8c +
+               (long double)stackF_90 * (long double)stackF_90 + fVal5 * fVal5);
+  fVal5 = fVal5 * fVal6;
+  stackF_90 = (float)((long double)stackF_90 * fVal6);
+  stackF_8c = (float)((long double)stackF_8c * fVal6);
 label_00508743:
-  floatValue2 = 0.0;
-  stackFloatValue_70 = (float)((long double)stackFloatValue_90 - (long double)0.0);
-  stackFloatValue_6c = (float)-(floatValue5 - (long double)0.0);
-  stackFloatValue_88 = stackFloatValue_6c * stackFloatValue_8c - stackFloatValue_90 * 0.0;
-  stackFloatValue_84 = (float)-((long double)stackFloatValue_70 * (long double)stackFloatValue_8c - (long double)0.0 * floatValue5);
-  floatValue1 = (float)((long double)stackFloatValue_70 * (long double)stackFloatValue_90 - (long double)stackFloatValue_6c * floatValue5);
-  if ((stackFloatValue_70 != 0.0) || (stackFloatValue_6c != 0.0)) {
-    floatValue2 = 1.0 / SQRT(stackFloatValue_70 * stackFloatValue_70 + stackFloatValue_6c * stackFloatValue_6c + 0.0);
-    stackFloatValue_70 = stackFloatValue_70 * floatValue2;
-    stackFloatValue_6c = stackFloatValue_6c * floatValue2;
-    floatValue2 = floatValue2 * 0.0;
+  fVal2 = 0.0;
+  stackF_70 = (float)((long double)stackF_90 - (long double)0.0);
+  stackF_6c = (float)-(fVal5 - (long double)0.0);
+  stackF_88 = stackF_6c * stackF_8c - stackF_90 * 0.0;
+  stackF_84 = (float)-((long double)stackF_70 * (long double)stackF_8c - (long double)0.0 * fVal5);
+  fVal1 = (float)((long double)stackF_70 * (long double)stackF_90 - (long double)stackF_6c * fVal5);
+  if ((stackF_70 != 0.0) || (stackF_6c != 0.0)) {
+    fVal2 = 1.0 / SQRT(stackF_70 * stackF_70 + stackF_6c * stackF_6c + 0.0);
+    stackF_70 = stackF_70 * fVal2;
+    stackF_6c = stackF_6c * fVal2;
+    fVal2 = fVal2 * 0.0;
   }
-  if (((stackFloatValue_88 != 0.0) || (stackFloatValue_84 != 0.0)) || (floatValue1 != 0.0)) {
-    floatValue3 = 1.0 / SQRT(floatValue1 * floatValue1 + stackFloatValue_84 * stackFloatValue_84 + stackFloatValue_88 * stackFloatValue_88);
-    stackFloatValue_88 = stackFloatValue_88 * floatValue3;
-    stackFloatValue_84 = stackFloatValue_84 * floatValue3;
-    floatValue1 = floatValue3 * floatValue1;
+  if (((stackF_88 != 0.0) || (stackF_84 != 0.0)) || (fVal1 != 0.0)) {
+    fVal3 = 1.0 / SQRT(fVal1 * fVal1 + stackF_84 * stackF_84 + stackF_88 * stackF_88);
+    stackF_88 = stackF_88 * fVal3;
+    stackF_84 = stackF_84 * fVal3;
+    fVal1 = fVal3 * fVal1;
   }
-  parameter2[5] = stackFloatValue_90;
-  parameter2[8] = stackFloatValue_8c;
-  *parameter2 = stackFloatValue_70;
-  parameter2[3] = stackFloatValue_6c;
-  parameter2[6] = floatValue2;
-  parameter2[1] = stackFloatValue_88 * -1.0;
-  parameter2[4] = stackFloatValue_84 * -1.0;
-  parameter2[2] = (float)floatValue5;
-  parameter2[7] = floatValue1 * -1.0;
+  arg2[5] = stackF_90;
+  arg2[8] = stackF_8c;
+  *arg2 = stackF_70;
+  arg2[3] = stackF_6c;
+  arg2[6] = fVal2;
+  arg2[1] = stackF_88 * -1.0;
+  arg2[4] = stackF_84 * -1.0;
+  arg2[2] = (float)fVal5;
+  arg2[7] = fVal1 * -1.0;
   return;
 }

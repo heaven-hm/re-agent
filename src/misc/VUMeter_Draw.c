@@ -3,7 +3,7 @@
  *
  * Name      : VUMeter_Draw
  * Module    : misc
- * Signature : void VUMeter_Draw(float *parameter1,float parameter2,float parameter3,float parameter4,float parameter5, float parameter6,int32_t parameter7)
+ * Signature : void VUMeter_Draw(float *arg1,float arg2,float arg3,float arg4,float arg5, float arg6,int32_t arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "misc.h"
 
-void VUMeter_Draw(float *parameter1,float parameter2,float parameter3,float parameter4,float parameter5, float parameter6,int32_t parameter7)
+void VUMeter_Draw(float *arg1,float arg2,float arg3,float arg4,float arg5, float arg6,int32_t arg7)
 {
-  float *floatPointer1;
-  float localValue_4;
+  float *fPtr1;
+  float local_4;
 
-  floatPointer1 = parameter1;
-  if (parameter6 == 0.0) {
-    localValue_4 = parameter4;
-    if (parameter7 == 0) {
-      parameter6 = (1.0 - *parameter1) * parameter5 + parameter3;
-      parameter1 = (float *)(parameter5 * *parameter1);
+  fPtr1 = arg1;
+  if (arg6 == 0.0) {
+    local_4 = arg4;
+    if (arg7 == 0) {
+      arg6 = (1.0 - *arg1) * arg5 + arg3;
+      arg1 = (float *)(arg5 * *arg1);
     }
     else {
-      parameter6 = parameter3;
-      parameter1 = (float *)(parameter5 * *parameter1);
+      arg6 = arg3;
+      arg1 = (float *)(arg5 * *arg1);
     }
   }
   else {
-    parameter6 = parameter3;
-    parameter1 = (float *)parameter5;
-    localValue_4 = parameter4 * *floatPointer1;
-    if (parameter7 == 0) {
+    arg6 = arg3;
+    arg1 = (float *)arg5;
+    local_4 = arg4 * *fPtr1;
+    if (arg7 == 0) {
     }
     else {
-      parameter2 = (1.0 - *floatPointer1) * parameter4 + parameter3;
+      arg2 = (1.0 - *fPtr1) * arg4 + arg3;
     }
   }
-  Draw_RectA(parameter2,parameter6,localValue_4,parameter1,*floatPointer1 * 64.0,0x42800000,0,0x3f000000,0x80000,0);
+  Draw_RectA(arg2,arg6,local_4,arg1,*fPtr1 * 64.0,0x42800000,0,0x3f000000,0x80000,0);
   return;
 }

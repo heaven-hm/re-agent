@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_AddItem
  * Module    : menu
- * Signature : void TextBox_AddItem(char *parameter1,int32_t parameter2)
+ * Signature : void TextBox_AddItem(char *arg1,int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,54 +15,54 @@
  */
 #include "menu.h"
 
-void TextBox_AddItem(char *parameter1,int32_t parameter2)
+void TextBox_AddItem(char *arg1,int32_t arg2)
 {
-  int32_t *pointerValue1;
-  char characterValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  int32_t *pointerValue7;
-  char *codePointer8;
-  char *codePointer9;
+  int32_t *ptrVal1;
+  char cVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  int32_t *ptrVal7;
+  char *cPtr8;
+  char *cPtr9;
 
-  integerValue3 = *(int32_t *)(globalData_0057bba0 + 0x21a0);
-  pointerValue1 = (int32_t *)(globalData_0057bba0 + 0x21a0);
-  codePointer9 = (char *)(globalData_0057bba0 + 0x9c + integerValue3 * 0x108);
-  integerValue4 = 0;
-  if (0 < integerValue3) {
-    pointerValue7 = (int32_t *)(globalData_0057bba0 + 0x19c);
+  iVal3 = *(int32_t *)(globalData_0057bba0 + 0x21a0);
+  ptrVal1 = (int32_t *)(globalData_0057bba0 + 0x21a0);
+  cPtr9 = (char *)(globalData_0057bba0 + 0x9c + iVal3 * 0x108);
+  iVal4 = 0;
+  if (0 < iVal3) {
+    ptrVal7 = (int32_t *)(globalData_0057bba0 + 0x19c);
     do {
-      if (*pointerValue7 == parameter2) {
+      if (*ptrVal7 == arg2) {
         return;
       }
-      integerValue4 = integerValue4 + 1;
-      pointerValue7 = pointerValue7 + 0x42;
-    } while (integerValue4 < integerValue3);
+      iVal4 = iVal4 + 1;
+      ptrVal7 = ptrVal7 + 0x42;
+    } while (iVal4 < iVal3);
   }
-  unsignedValue5 = 0xffffffff;
-  *(int32_t *)(codePointer9 + 0x100) = parameter2;
+  uVal5 = 0xffffffff;
+  *(int32_t *)(cPtr9 + 0x100) = arg2;
   do {
-    codePointer8 = parameter1;
-    if (unsignedValue5 == 0) break;
-    unsignedValue5 = unsignedValue5 - 1;
-    codePointer8 = parameter1 + 1;
-    characterValue2 = *parameter1;
-    parameter1 = codePointer8;
-  } while (characterValue2 != '\0');
-  unsignedValue5 = ~unsignedValue5;
-  codePointer8 = codePointer8 + -unsignedValue5;
-  for (unsignedValue6 = unsignedValue5 >> 2; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-    *(uint32_t *)codePointer9 = *(uint32_t *)codePointer8;
-    codePointer8 = codePointer8 + 4;
-    codePointer9 = codePointer9 + 4;
+    cPtr8 = arg1;
+    if (uVal5 == 0) break;
+    uVal5 = uVal5 - 1;
+    cPtr8 = arg1 + 1;
+    cVal2 = *arg1;
+    arg1 = cPtr8;
+  } while (cVal2 != '\0');
+  uVal5 = ~uVal5;
+  cPtr8 = cPtr8 + -uVal5;
+  for (uVal6 = uVal5 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
+    *(uint32_t *)cPtr9 = *(uint32_t *)cPtr8;
+    cPtr8 = cPtr8 + 4;
+    cPtr9 = cPtr9 + 4;
   }
-  for (unsignedValue5 = unsignedValue5 & 3; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-    *codePointer9 = *codePointer8;
-    codePointer8 = codePointer8 + 1;
-    codePointer9 = codePointer9 + 1;
+  for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
+    *cPtr9 = *cPtr8;
+    cPtr8 = cPtr8 + 1;
+    cPtr9 = cPtr9 + 1;
   }
-  *pointerValue1 = *pointerValue1 + 1;
+  *ptrVal1 = *ptrVal1 + 1;
   return;
 }

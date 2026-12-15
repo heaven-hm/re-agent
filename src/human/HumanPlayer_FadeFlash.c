@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_FadeFlash
  * Module    : human
- * Signature : void HumanPlayer_FadeFlash(int32_t parameter1)
+ * Signature : void HumanPlayer_FadeFlash(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "human.h"
 
-void HumanPlayer_FadeFlash(int32_t parameter1)
+void HumanPlayer_FadeFlash(int32_t arg1)
 {
-  float floatValue1;
+  float fVal1;
 
-  if (*(float *)(parameter1 + 0xddc) != 0.0) {
-    if (*(float *)(parameter1 + 0xddc) <= 1.0) {
-      floatValue1 = *(float *)(parameter1 + 0xddc) - 0.016666668;
+  if (*(float *)(arg1 + 0xddc) != 0.0) {
+    if (*(float *)(arg1 + 0xddc) <= 1.0) {
+      fVal1 = *(float *)(arg1 + 0xddc) - 0.016666668;
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0xddc) - 0.011111111;
+      fVal1 = *(float *)(arg1 + 0xddc) - 0.011111111;
     }
-    *(float *)(parameter1 + 0xddc) = floatValue1;
-    if (*(float *)(parameter1 + 0xddc) < 0.0) {
-      *(uint32_t *)(parameter1 + 0xddc) = 0;
+    *(float *)(arg1 + 0xddc) = fVal1;
+    if (*(float *)(arg1 + 0xddc) < 0.0) {
+      *(uint32_t *)(arg1 + 0xddc) = 0;
     }
   }
   return;

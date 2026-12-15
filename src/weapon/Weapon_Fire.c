@@ -3,7 +3,7 @@
  *
  * Name      : Weapon_Fire
  * Module    : weapon
- * Signature : void Weapon_Fire(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,int32_t parameter7,uint32_t parameter8, uint32_t parameter9)
+ * Signature : void Weapon_Fire(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,int32_t arg7,uint32_t arg8, uint32_t arg9)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "weapon.h"
 
-void Weapon_Fire(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,int32_t parameter7,uint32_t parameter8, uint32_t parameter9)
+void Weapon_Fire(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,int32_t arg7,uint32_t arg8, uint32_t arg9)
 {
-  uint32_t localValue_30;
-  uint32_t localValue_2c;
-  uint32_t localValue_28;
-  uint32_t localValue_24;
-  uint32_t localValue_20;
-  uint32_t localValue_1c;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  int32_t localValue_10;
-  uint32_t localValue_c;
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  uint32_t local_30;
+  uint32_t local_2c;
+  uint32_t local_28;
+  uint32_t local_24;
+  uint32_t local_20;
+  uint32_t local_1c;
+  uint32_t local_18;
+  uint32_t local_14;
+  int32_t local_10;
+  uint32_t local_c;
+  uint32_t local_8;
+  uint32_t local_4;
 
-  if (*(int32_t *)(parameter7 + 0x6d4) != 0x181) {
-    localValue_30 = parameter1;
-    localValue_28 = parameter3;
-    localValue_20 = parameter5;
-    localValue_c = parameter8;
-    localValue_2c = parameter2;
-    localValue_4 = parameter9;
-    localValue_24 = parameter4;
-    localValue_1c = parameter6;
-    localValue_8 = *(uint32_t *)(parameter7 + 0x6e0);
-    localValue_10 = parameter7;
-    localValue_14 = 0;
-    localValue_18 = 0;
-    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)igi_subpiece8((const void *)&(globalData_005391ac), 2) * 0x180 + (uint32_t)*(uint16_t *)(parameter7 + 0x6d4)]
-    )(0,&localValue_30);
+  if (*(int32_t *)(arg7 + 0x6d4) != 0x181) {
+    local_30 = arg1;
+    local_28 = arg3;
+    local_20 = arg5;
+    local_c = arg8;
+    local_2c = arg2;
+    local_4 = arg9;
+    local_24 = arg4;
+    local_1c = arg6;
+    local_8 = *(uint32_t *)(arg7 + 0x6e0);
+    local_10 = arg7;
+    local_14 = 0;
+    local_18 = 0;
+    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)igi_subpiece8((const void *)&(globalData_005391ac), 2) * 0x180 + (uint32_t)*(uint16_t *)(arg7 + 0x6d4)]
+    )(0,&local_30);
   }
   return;
 }

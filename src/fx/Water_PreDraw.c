@@ -3,7 +3,7 @@
  *
  * Name      : Water_PreDraw
  * Module    : fx
- * Signature : void Water_PreDraw(int32_t parameter1)
+ * Signature : void Water_PreDraw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "fx.h"
 
-void Water_PreDraw(int32_t parameter1)
+void Water_PreDraw(int32_t arg1)
 {
-  float *floatPointer1;
-  uint32_t unsignedValue2;
+  float *fPtr1;
+  uint32_t uVal2;
 
   Level_IsRunning();
-  floatPointer1 = (float *)(parameter1 + 0x4b4c);
-  *floatPointer1 = globalData_00b818a0;
-  *(uint32_t *)(parameter1 + 0x4b50) = globalData_00b818a4;
-  *(uint32_t *)(parameter1 + 0x4b54) = globalData_00b818a8;
-  *(uint32_t *)(parameter1 + 0x4b58) = globalData_00ba2030;
-  *(uint32_t *)(parameter1 + 0x4b5c) = globalData_00ba2034;
-  unsignedValue2 = globalData_00ba2038;
-  *floatPointer1 = *floatPointer1 * 0.5;
-  *(uint32_t *)(parameter1 + 0x4b60) = unsignedValue2;
-  *(float *)(parameter1 + 0x4b50) = *(float *)(parameter1 + 0x4b50) * 0.5;
-  *(float *)(parameter1 + 0x4b54) = *(float *)(parameter1 + 0x4b54) * 0.5;
-  _globalData_00ba2040 = (double)*(float *)(parameter1 + 0x4c1c);
+  fPtr1 = (float *)(arg1 + 0x4b4c);
+  *fPtr1 = globalData_00b818a0;
+  *(uint32_t *)(arg1 + 0x4b50) = globalData_00b818a4;
+  *(uint32_t *)(arg1 + 0x4b54) = globalData_00b818a8;
+  *(uint32_t *)(arg1 + 0x4b58) = globalData_00ba2030;
+  *(uint32_t *)(arg1 + 0x4b5c) = globalData_00ba2034;
+  uVal2 = globalData_00ba2038;
+  *fPtr1 = *fPtr1 * 0.5;
+  *(uint32_t *)(arg1 + 0x4b60) = uVal2;
+  *(float *)(arg1 + 0x4b50) = *(float *)(arg1 + 0x4b50) * 0.5;
+  *(float *)(arg1 + 0x4b54) = *(float *)(arg1 + 0x4b54) * 0.5;
+  _globalData_00ba2040 = (double)*(float *)(arg1 + 0x4c1c);
   *(uint8_t **)(globalData_00a44344 + 0xdfc) = &globalData_00ba2040;
   globalData_00a81020 = globalData_00a81020 + 1;
-  *(int32_t *)(&globalData_00a80308 + globalData_00a81020 * 4) = parameter1;
+  *(int32_t *)(&globalData_00a80308 + globalData_00a81020 * 4) = arg1;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_Activate
  * Module    : world
- * Signature : void Elevator_Activate(int32_t parameter1)
+ * Signature : void Elevator_Activate(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "world.h"
 
-void Elevator_Activate(int32_t parameter1)
+void Elevator_Activate(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint8_t stackArray_c0 [64];
-  uint8_t stackArray_80 [128];
+  int32_t iVal1;
+  int32_t iVal2;
+  uint8_t stackArr_c0 [64];
+  uint8_t stackArr_80 [128];
 
-  if (*(char *)(parameter1 + 0x1c0) == '\0') {
-    *(uint8_t *)(parameter1 + 0x1c0) = 1;
-    Task_GetName(stackArray_c0,parameter1);
-    Game_DataSymbolLoad(stackArray_80,string_s_vFloor_0053c460,stackArray_c0);
-    Script_RegisterReal(stackArray_80,parameter1 + 0x1a0);
-    Game_DataSymbolLoad(stackArray_80,string_s_vLastFloor_0053c450,stackArray_c0);
-    Script_RegisterReal(stackArray_80,parameter1 + 0x1a8);
-    integerValue2 = 0;
-    integerValue1 = parameter1 + 0x1b0;
+  if (*(char *)(arg1 + 0x1c0) == '\0') {
+    *(uint8_t *)(arg1 + 0x1c0) = 1;
+    Task_GetName(stackArr_c0,arg1);
+    Game_DataSymbolLoad(stackArr_80,string_s_vFloor_0053c460,stackArr_c0);
+    Script_RegisterReal(stackArr_80,arg1 + 0x1a0);
+    Game_DataSymbolLoad(stackArr_80,string_s_vLastFloor_0053c450,stackArr_c0);
+    Script_RegisterReal(stackArr_80,arg1 + 0x1a8);
+    iVal2 = 0;
+    iVal1 = arg1 + 0x1b0;
     do {
-      Game_DataSymbolLoad(stackArray_80,string_s_isWantedFloor_d_0053c43c,stackArray_c0,integerValue2);
-      Script_RegisterBool8(stackArray_80,integerValue1);
-      integerValue2 = integerValue2 + 1;
-      integerValue1 = integerValue1 + 1;
-    } while (integerValue2 < 10);
-    Game_DataSymbolLoad(stackArray_80,string_s_nInactive_0053c42c,stackArray_c0);
-    Script_RegisterInt(stackArray_80,parameter1 + 0x1bc);
-    Game_DataSymbolLoad(stackArray_80,string_s_nWantedFloor_0053c41c,stackArray_c0);
-    Script_RegisterInt(stackArray_80,parameter1 + 0x19c);
-    Game_DataSymbolLoad(stackArray_80,string_s_isMoving_0053c410,stackArray_c0);
-    Script_RegisterBool8(stackArray_80,parameter1 + 0x5d6);
-    Game_DataSymbolLoad(stackArray_80,string_s_isStart_0053c404,stackArray_c0);
-    Script_RegisterBool8(stackArray_80,parameter1 + 0x5d7);
-    Game_DataSymbolLoad(stackArray_80,string_s_isStop_0053c3f8,stackArray_c0);
-    Script_RegisterBool8(stackArray_80,parameter1 + 0x5d8);
+      Game_DataSymbolLoad(stackArr_80,string_s_isWantedFloor_d_0053c43c,stackArr_c0,iVal2);
+      Script_RegisterBool8(stackArr_80,iVal1);
+      iVal2 = iVal2 + 1;
+      iVal1 = iVal1 + 1;
+    } while (iVal2 < 10);
+    Game_DataSymbolLoad(stackArr_80,string_s_nInactive_0053c42c,stackArr_c0);
+    Script_RegisterInt(stackArr_80,arg1 + 0x1bc);
+    Game_DataSymbolLoad(stackArr_80,string_s_nWantedFloor_0053c41c,stackArr_c0);
+    Script_RegisterInt(stackArr_80,arg1 + 0x19c);
+    Game_DataSymbolLoad(stackArr_80,string_s_isMoving_0053c410,stackArr_c0);
+    Script_RegisterBool8(stackArr_80,arg1 + 0x5d6);
+    Game_DataSymbolLoad(stackArr_80,string_s_isStart_0053c404,stackArr_c0);
+    Script_RegisterBool8(stackArr_80,arg1 + 0x5d7);
+    Game_DataSymbolLoad(stackArr_80,string_s_isStop_0053c3f8,stackArr_c0);
+    Script_RegisterBool8(stackArr_80,arg1 + 0x5d8);
   }
   return;
 }

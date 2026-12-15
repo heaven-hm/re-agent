@@ -3,7 +3,7 @@
  *
  * Name      : PointLightObj_Delete
  * Module    : misc
- * Signature : void PointLightObj_Delete(uint32_t parameter1,int32_t parameter2)
+ * Signature : void PointLightObj_Delete(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "misc.h"
 
-void PointLightObj_Delete(uint32_t parameter1,int32_t parameter2)
+void PointLightObj_Delete(uint32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
 
-  DynCube_Remove(parameter1,parameter2);
-  integerValue1 = *(int32_t *)(*(int32_t *)(parameter2 + 0x78) + globalData_00afa814);
+  DynCube_Remove(arg1,arg2);
+  iVal1 = *(int32_t *)(*(int32_t *)(arg2 + 0x78) + globalData_00afa814);
   globalData_00afa808 = globalData_00afa808 + -1;
-  if (integerValue1 != globalData_00afa808) {
-    integerValue4 = *(int32_t *)(globalData_00afa804 + globalData_00afa808 * 4) * globalData_00afa810 + globalData_00afa800;
-    unsignedValue2 = *(uint32_t *)(globalData_00afa804 + integerValue1 * 4);
-    integerValue3 = *(int32_t *)(globalData_00afa814 + integerValue4);
-    *(uint32_t *)(globalData_00afa804 + integerValue1 * 4) = *(uint32_t *)(globalData_00afa804 + integerValue3 * 4);
-    *(uint32_t *)(globalData_00afa804 + integerValue3 * 4) = unsignedValue2;
-    *(int32_t *)(globalData_00afa814 + integerValue4) = integerValue1;
+  if (iVal1 != globalData_00afa808) {
+    iVal4 = *(int32_t *)(globalData_00afa804 + globalData_00afa808 * 4) * globalData_00afa810 + globalData_00afa800;
+    uVal2 = *(uint32_t *)(globalData_00afa804 + iVal1 * 4);
+    iVal3 = *(int32_t *)(globalData_00afa814 + iVal4);
+    *(uint32_t *)(globalData_00afa804 + iVal1 * 4) = *(uint32_t *)(globalData_00afa804 + iVal3 * 4);
+    *(uint32_t *)(globalData_00afa804 + iVal3 * 4) = uVal2;
+    *(int32_t *)(globalData_00afa814 + iVal4) = iVal1;
   }
-  QTask_FindType(parameter2);
+  QTask_FindType(arg2);
   return;
 }

@@ -17,63 +17,63 @@
 
 void Config_AddMissingKeys(void)
 {
-  bool byteValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t *pointerValue4;
-  int32_t *pointerValue5;
-  int32_t *pointerValue6;
-  int32_t *pointerValue7;
-  int32_t localValue_10;
-  int32_t localValue_8;
-  int32_t localValue_4;
+  bool bVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t *ptrVal4;
+  int32_t *ptrVal5;
+  int32_t *ptrVal6;
+  int32_t *ptrVal7;
+  int32_t local_10;
+  int32_t local_8;
+  int32_t local_4;
 
-  integerValue2 = Config_GetActionCount();
-  localValue_4 = integerValue2;
-  integerValue3 = Profile_GetKeyCount();
-  pointerValue4 = (int32_t *)Profile_GetKeys();
-  localValue_10 = 0;
-  if (0 < integerValue2) {
+  iVal2 = Config_GetActionCount();
+  local_4 = iVal2;
+  iVal3 = Profile_GetKeyCount();
+  ptrVal4 = (int32_t *)Profile_GetKeys();
+  local_10 = 0;
+  if (0 < iVal2) {
     do {
-      byteValue1 = false;
-      Config_GetAction(localValue_10,&localValue_8,0);
-      integerValue2 = 0;
-      if (integerValue3 < 1) {
+      bVal1 = false;
+      Config_GetAction(local_10,&local_8,0);
+      iVal2 = 0;
+      if (iVal3 < 1) {
 label_0040590e:
-        byteValue1 = false;
-        pointerValue5 = &globalData_00536410;
-        pointerValue6 = pointerValue4 + integerValue3 * 3;
+        bVal1 = false;
+        ptrVal5 = &globalData_00536410;
+        ptrVal6 = ptrVal4 + iVal3 * 3;
         do {
-          if (byteValue1) break;
-          pointerValue7 = pointerValue6;
-          if (*pointerValue5 == localValue_8) {
-            integerValue3 = integerValue3 + 1;
-            pointerValue7 = pointerValue6 + 3;
-            *pointerValue6 = *pointerValue5;
-            pointerValue6[1] = pointerValue5[1];
-            pointerValue6[2] = pointerValue5[2];
-            byteValue1 = true;
+          if (bVal1) break;
+          ptrVal7 = ptrVal6;
+          if (*ptrVal5 == local_8) {
+            iVal3 = iVal3 + 1;
+            ptrVal7 = ptrVal6 + 3;
+            *ptrVal6 = *ptrVal5;
+            ptrVal6[1] = ptrVal5[1];
+            ptrVal6[2] = ptrVal5[2];
+            bVal1 = true;
           }
-          pointerValue5 = pointerValue5 + 3;
-          pointerValue6 = pointerValue7;
-        } while (pointerValue5 < &globalData_00536554);
+          ptrVal5 = ptrVal5 + 3;
+          ptrVal6 = ptrVal7;
+        } while (ptrVal5 < &globalData_00536554);
       }
       else {
-        pointerValue6 = pointerValue4;
+        ptrVal6 = ptrVal4;
         do {
-          if (byteValue1) goto label_0040594b;
-          if (*pointerValue6 == localValue_8) {
-            byteValue1 = true;
+          if (bVal1) goto label_0040594b;
+          if (*ptrVal6 == local_8) {
+            bVal1 = true;
           }
-          integerValue2 = integerValue2 + 1;
-          pointerValue6 = pointerValue6 + 3;
-        } while (integerValue2 < integerValue3);
-        if (!byteValue1) goto label_0040590e;
+          iVal2 = iVal2 + 1;
+          ptrVal6 = ptrVal6 + 3;
+        } while (iVal2 < iVal3);
+        if (!bVal1) goto label_0040590e;
       }
 label_0040594b:
-      localValue_10 = localValue_10 + 1;
-    } while (localValue_10 < localValue_4);
+      local_10 = local_10 + 1;
+    } while (local_10 < local_4);
   }
-  Profile_SetKeyCount(integerValue3);
+  Profile_SetKeyCount(iVal3);
   return;
 }

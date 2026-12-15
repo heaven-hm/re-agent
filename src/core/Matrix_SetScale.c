@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_SetScale
  * Module    : core
- * Signature : void Matrix_SetScale(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+ * Signature : void Matrix_SetScale(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "core.h"
 
-void Matrix_SetScale(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+void Matrix_SetScale(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
 {
-  parameter1[4] = parameter3;
-  *parameter1 = parameter2;
-  parameter1[8] = parameter4;
-  parameter1[1] = 0;
-  parameter1[2] = 0;
-  parameter1[3] = 0;
-  parameter1[5] = 0;
-  parameter1[6] = 0;
-  parameter1[7] = 0;
-  parameter1[9] = 0;
+  arg1[4] = arg3;
+  *arg1 = arg2;
+  arg1[8] = arg4;
+  arg1[1] = 0;
+  arg1[2] = 0;
+  arg1[3] = 0;
+  arg1[5] = 0;
+  arg1[6] = 0;
+  arg1[7] = 0;
+  arg1[9] = 0;
   return;
 }

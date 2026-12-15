@@ -3,7 +3,7 @@
  *
  * Name      : Computer_Create
  * Module    : menu
- * Signature : void Computer_Create(int32_t parameter1)
+ * Signature : void Computer_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,88 +15,88 @@
  */
 #include "menu.h"
 
-void Computer_Create(int32_t parameter1)
+void Computer_Create(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  long double floatValue3;
-  uint32_t stackUnsignedValue_40;
-  uint32_t stackUnsignedValue_3c;
-  uint32_t stackUnsignedValue_38;
-  uint32_t stackUnsignedValue_34;
-  uint32_t stackUnsignedValue_30;
-  uint32_t stackUnsignedValue_2c;
-  uint32_t stackUnsignedValue_28;
-  uint32_t stackUnsignedValue_24;
-  uint32_t stackUnsignedValue_20;
-  uint32_t stackUnsignedValue_1c;
-  uint32_t stackUnsignedValue_18;
-  uint32_t stackUnsignedValue_14;
-  uint32_t stackUnsignedValue_10;
-  uint32_t stackUnsignedValue_c;
-  uint32_t stackUnsignedValue_8;
-  uint32_t stackUnsignedValue_4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  long double fVal3;
+  uint32_t stackU_40;
+  uint32_t stackU_3c;
+  uint32_t stackU_38;
+  uint32_t stackU_34;
+  uint32_t stackU_30;
+  uint32_t stackU_2c;
+  uint32_t stackU_28;
+  uint32_t stackU_24;
+  uint32_t stackU_20;
+  uint32_t stackU_1c;
+  uint32_t stackU_18;
+  uint32_t stackU_14;
+  uint32_t stackU_10;
+  uint32_t stackU_c;
+  uint32_t stackU_8;
+  uint32_t stackU_4;
 
-  stackUnsignedValue_40 = 0;
-  stackUnsignedValue_3c = 0;
-  stackUnsignedValue_38 = 0;
-  stackUnsignedValue_34 = 0;
-  stackUnsignedValue_30 = 0;
-  stackUnsignedValue_2c = 0;
-  globalData_005be2cc = parameter1;
-  integerValue1 = Computer_IsMapEnabled();
-  if (integerValue1 == 0) {
-    unsignedValue2 = 0;
+  stackU_40 = 0;
+  stackU_3c = 0;
+  stackU_38 = 0;
+  stackU_34 = 0;
+  stackU_30 = 0;
+  stackU_2c = 0;
+  globalData_005be2cc = arg1;
+  iVal1 = Computer_IsMapEnabled();
+  if (iVal1 == 0) {
+    uVal2 = 0;
   }
   else {
-    unsignedValue2 = VirModel_Find(string_mapcomputer_0053fdac);
+    uVal2 = VirModel_Find(string_mapcomputer_0053fdac);
   }
-  unsignedValue2 = Game_GetWorld(parameter1,unsignedValue2);
-  RigidDynCubeObj_Init(unsignedValue2);
-  unsignedValue2 = Game_GetWorld(parameter1,1);
-  DynCube_ListAdd(unsignedValue2);
-  integerValue1 = parameter1 + 0x138;
-  *(uint32_t *)(parameter1 + 0x130) = 0;
-  Camera_Init(integerValue1);
-  stackUnsignedValue_28 = 0x3f800000;
-  stackUnsignedValue_24 = 0;
-  stackUnsignedValue_20 = 0;
-  stackUnsignedValue_1c = 0;
-  stackUnsignedValue_18 = 0x3f800000;
-  stackUnsignedValue_14 = 0;
-  stackUnsignedValue_10 = 0;
-  stackUnsignedValue_c = 0;
-  stackUnsignedValue_8 = 0x3f800000;
-  stackUnsignedValue_4 = 0;
-  floatValue3 = (long double)LevelFlow_GetHour(0);
-  unsignedValue2 = Screen_GetFrame(parameter1,(float)floatValue3);
-  floatValue3 = (long double)fptan((long double)0.7853981852531433);
-  Camera_Set(integerValue1,&stackUnsignedValue_40,&stackUnsignedValue_28,(float)floatValue3,0x3f800000,0x43960000,unsignedValue2);
-  unsignedValue2 = Game_GetWorld(integerValue1,0,0,0,0,0x3f800000);
-  integerValue1 = Game_Get(0,0,0x3f800000,0x3f800000,unsignedValue2);
-  unsignedValue2 = Viewport_New(*(uint32_t *)(integerValue1 + 0x44));
-  *(uint32_t *)(parameter1 + 0x130) = unsignedValue2;
-  integerValue1 = Game_Get();
-  unsignedValue2 = GameScreen_GetView(*(uint32_t *)(integerValue1 + 0x44));
-  Task_MoveAfter(*(uint32_t *)(parameter1 + 0x130),unsignedValue2);
-  unsignedValue2 = Game_GetWorld();
-  TerraDrawTask_New(*(uint32_t *)(parameter1 + 0x130),unsignedValue2);
-  Viewport_SetList(*(uint32_t *)(parameter1 + 0x130),1,0);
-  Viewport_SetDrawWorld(*(uint32_t *)(parameter1 + 0x130),0);
-  Viewport_SetList(*(uint32_t *)(parameter1 + 0x130),0,0);
-  Viewport_SetFog(*(uint32_t *)(parameter1 + 0x130),0);
+  uVal2 = Game_GetWorld(arg1,uVal2);
+  RigidDynCubeObj_Init(uVal2);
+  uVal2 = Game_GetWorld(arg1,1);
+  DynCube_ListAdd(uVal2);
+  iVal1 = arg1 + 0x138;
+  *(uint32_t *)(arg1 + 0x130) = 0;
+  Camera_Init(iVal1);
+  stackU_28 = 0x3f800000;
+  stackU_24 = 0;
+  stackU_20 = 0;
+  stackU_1c = 0;
+  stackU_18 = 0x3f800000;
+  stackU_14 = 0;
+  stackU_10 = 0;
+  stackU_c = 0;
+  stackU_8 = 0x3f800000;
+  stackU_4 = 0;
+  fVal3 = (long double)LevelFlow_GetHour(0);
+  uVal2 = Screen_GetFrame(arg1,(float)fVal3);
+  fVal3 = (long double)fptan((long double)0.7853981852531433);
+  Camera_Set(iVal1,&stackU_40,&stackU_28,(float)fVal3,0x3f800000,0x43960000,uVal2);
+  uVal2 = Game_GetWorld(iVal1,0,0,0,0,0x3f800000);
+  iVal1 = Game_Get(0,0,0x3f800000,0x3f800000,uVal2);
+  uVal2 = Viewport_New(*(uint32_t *)(iVal1 + 0x44));
+  *(uint32_t *)(arg1 + 0x130) = uVal2;
+  iVal1 = Game_Get();
+  uVal2 = GameScreen_GetView(*(uint32_t *)(iVal1 + 0x44));
+  Task_MoveAfter(*(uint32_t *)(arg1 + 0x130),uVal2);
+  uVal2 = Game_GetWorld();
+  TerraDrawTask_New(*(uint32_t *)(arg1 + 0x130),uVal2);
+  Viewport_SetList(*(uint32_t *)(arg1 + 0x130),1,0);
+  Viewport_SetDrawWorld(*(uint32_t *)(arg1 + 0x130),0);
+  Viewport_SetList(*(uint32_t *)(arg1 + 0x130),0,0);
+  Viewport_SetFog(*(uint32_t *)(arg1 + 0x130),0);
   globalData_0053fd9c = Rain_IsEnabled();
   Rain_Enable(0);
-  integerValue1 = Game_Get();
-  unsignedValue2 = GameScreen_GetView(*(uint32_t *)(integerValue1 + 0x44));
-  Viewport_SetDrawWorld(unsignedValue2,0);
-  Viewport_SetList(unsignedValue2,0xffffffff,0);
-  Viewport_SetList(unsignedValue2,0,0);
+  iVal1 = Game_Get();
+  uVal2 = GameScreen_GetView(*(uint32_t *)(iVal1 + 0x44));
+  Viewport_SetDrawWorld(uVal2,0);
+  Viewport_SetList(uVal2,0xffffffff,0);
+  Viewport_SetList(uVal2,0,0);
   ComputerMap_ResetZoom();
-  integerValue1 = Computer_Get();
-  ComputerMap_SetStartTask(*(uint32_t *)(integerValue1 + 0x14));
-  integerValue1 = Computer_IsMapEnabled();
-  if (integerValue1 == 0) {
+  iVal1 = Computer_Get();
+  ComputerMap_SetStartTask(*(uint32_t *)(iVal1 + 0x14));
+  iVal1 = Computer_IsMapEnabled();
+  if (iVal1 == 0) {
     ComputerMenu_OpenScreen(2);
     return;
   }

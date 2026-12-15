@@ -3,7 +3,7 @@
  *
  * Name      : Human_StopWeaponAnim
  * Module    : human
- * Signature : void Human_StopWeaponAnim(int32_t parameter1,uint32_t parameter2)
+ * Signature : void Human_StopWeaponAnim(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "human.h"
 
-void Human_StopWeaponAnim(int32_t parameter1,uint32_t parameter2)
+void Human_StopWeaponAnim(int32_t arg1,uint32_t arg2)
 {
-  Anim_FadeOut(parameter1 + 0x68,1,parameter2);
+  Anim_FadeOut(arg1 + 0x68,1,arg2);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_LoadAnims
  * Module    : modelfile
- * Signature : void ModelFile_LoadAnims(int32_t parameter1)
+ * Signature : void ModelFile_LoadAnims(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,55 +15,55 @@
  */
 #include "modelfile.h"
 
-void ModelFile_LoadAnims(int32_t parameter1)
+void ModelFile_LoadAnims(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  int32_t *pointerValue5;
-  uint8_t localValue_40 [64];
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  int32_t *ptrVal5;
+  uint8_t local_40 [64];
 
-  pointerValue2 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(parameter1 + 8),0x42414e4d,0);
-  if (pointerValue2 != (int32_t *)0x0) {
-    integerValue4 = *pointerValue2;
-    pointerValue2 = pointerValue2 + 1;
+  ptrVal2 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(arg1 + 8),0x42414e4d,0);
+  if (ptrVal2 != (int32_t *)0x0) {
+    iVal4 = *ptrVal2;
+    ptrVal2 = ptrVal2 + 1;
     if ((char)globalData_00a4edf8 == '\0') {
-      if (0 < integerValue4) {
+      if (0 < iVal4) {
         do {
-          Game_DataSymbolLoad(localValue_40,string_sanims_s_iff_0054834c,&globalData_00a4ed6c,pointerValue2);
-          BoneObj_Load(localValue_40);
-          unsignedValue3 = 0xffffffff;
-          pointerValue5 = pointerValue2;
+          Game_DataSymbolLoad(local_40,string_sanims_s_iff_0054834c,&globalData_00a4ed6c,ptrVal2);
+          BoneObj_Load(local_40);
+          uVal3 = 0xffffffff;
+          ptrVal5 = ptrVal2;
           do {
-            if (unsignedValue3 == 0) break;
-            unsignedValue3 = unsignedValue3 - 1;
-            integerValue1 = *pointerValue5;
-            pointerValue5 = (int32_t *)((int32_t)pointerValue5 + 1);
-          } while ((char)integerValue1 != '\0');
-          integerValue4 = integerValue4 + -1;
-          pointerValue2 = (int32_t *)((int32_t)pointerValue2 + ~unsignedValue3);
-          if (integerValue4 == 0) {
+            if (uVal3 == 0) break;
+            uVal3 = uVal3 - 1;
+            iVal1 = *ptrVal5;
+            ptrVal5 = (int32_t *)((int32_t)ptrVal5 + 1);
+          } while ((char)iVal1 != '\0');
+          iVal4 = iVal4 + -1;
+          ptrVal2 = (int32_t *)((int32_t)ptrVal2 + ~uVal3);
+          if (iVal4 == 0) {
             return;
           }
         } while( true );
       }
     }
-    else if (0 < integerValue4) {
+    else if (0 < iVal4) {
       do {
-        Game_DataSymbolLoad(localValue_40,string_sanims_s_iff_0054834c,&globalData_00a4edf8,pointerValue2);
-        BoneObj_Load(localValue_40);
-        unsignedValue3 = 0xffffffff;
-        pointerValue5 = pointerValue2;
+        Game_DataSymbolLoad(local_40,string_sanims_s_iff_0054834c,&globalData_00a4edf8,ptrVal2);
+        BoneObj_Load(local_40);
+        uVal3 = 0xffffffff;
+        ptrVal5 = ptrVal2;
         do {
-          if (unsignedValue3 == 0) break;
-          unsignedValue3 = unsignedValue3 - 1;
-          integerValue1 = *pointerValue5;
-          pointerValue5 = (int32_t *)((int32_t)pointerValue5 + 1);
-        } while ((char)integerValue1 != '\0');
-        integerValue4 = integerValue4 + -1;
-        pointerValue2 = (int32_t *)((int32_t)pointerValue2 + ~unsignedValue3);
-      } while (integerValue4 != 0);
+          if (uVal3 == 0) break;
+          uVal3 = uVal3 - 1;
+          iVal1 = *ptrVal5;
+          ptrVal5 = (int32_t *)((int32_t)ptrVal5 + 1);
+        } while ((char)iVal1 != '\0');
+        iVal4 = iVal4 + -1;
+        ptrVal2 = (int32_t *)((int32_t)ptrVal2 + ~uVal3);
+      } while (iVal4 != 0);
     }
   }
   return;

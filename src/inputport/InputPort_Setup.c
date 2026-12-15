@@ -3,7 +3,7 @@
  *
  * Name      : InputPort_Setup
  * Module    : inputport
- * Signature : void InputPort_Setup(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9,uint32_t parameter10,uint32_t parameter11,uint32_t parameter12, uint32_t parameter13,uint32_t parameter14,uint32_t parameter15,uint32_t parameter16 )
+ * Signature : void InputPort_Setup(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,uint32_t arg10,uint32_t arg11,uint32_t arg12, uint32_t arg13,uint32_t arg14,uint32_t arg15,uint32_t arg16 )
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "inputport.h"
 
-void InputPort_Setup(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9,uint32_t parameter10,uint32_t parameter11,uint32_t parameter12, uint32_t parameter13,uint32_t parameter14,uint32_t parameter15,uint32_t parameter16 )
+void InputPort_Setup(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,uint32_t arg10,uint32_t arg11,uint32_t arg12, uint32_t arg13,uint32_t arg14,uint32_t arg15,uint32_t arg16 )
 {
-  parameter1 = parameter1 * 0xb0;
-  *(uint32_t *)(&globalData_00bc20a4 + parameter1) = parameter2;
-  *(uint32_t *)(&globalData_00bc20a8 + parameter1) = parameter3;
-  *(uint32_t *)(&globalData_00bc20ac + parameter1) = parameter4;
-  *(uint32_t *)(&globalData_00bc20b0 + parameter1) = 0;
-  *(uint32_t *)(&globalData_00bc20b4 + parameter1) = 0;
-  *(uint32_t *)(&globalData_00bc20b8 + parameter1) = 0;
-  *(uint32_t *)(&globalData_00bc20c0 + parameter1) = parameter5;
-  *(uint32_t *)(&globalData_00bc20c4 + parameter1) = parameter5;
-  *(uint32_t *)(&globalData_00bc20c8 + parameter1) = parameter11;
-  *(uint32_t *)(&globalData_00bc20cc + parameter1) = parameter14;
-  *(uint32_t *)(&globalData_00bc20d0 + parameter1) = parameter6;
-  *(uint32_t *)(&globalData_00bc20d4 + parameter1) = parameter9;
-  *(uint32_t *)(&globalData_00bc20d8 + parameter1) = parameter12;
-  *(uint32_t *)(&globalData_00bc20dc + parameter1) = parameter15;
-  *(uint32_t *)(&globalData_00bc20e0 + parameter1) = parameter7;
-  *(uint32_t *)(&globalData_00bc20e4 + parameter1) = parameter10;
-  *(uint32_t *)(&globalData_00bc20e8 + parameter1) = parameter13;
-  *(uint32_t *)(&globalData_00bc20ec + parameter1) = parameter16;
-  Controller_Setup(&globalData_00bc20f0 + parameter1,InputPort_InputHandler);
+  arg1 = arg1 * 0xb0;
+  *(uint32_t *)(&globalData_00bc20a4 + arg1) = arg2;
+  *(uint32_t *)(&globalData_00bc20a8 + arg1) = arg3;
+  *(uint32_t *)(&globalData_00bc20ac + arg1) = arg4;
+  *(uint32_t *)(&globalData_00bc20b0 + arg1) = 0;
+  *(uint32_t *)(&globalData_00bc20b4 + arg1) = 0;
+  *(uint32_t *)(&globalData_00bc20b8 + arg1) = 0;
+  *(uint32_t *)(&globalData_00bc20c0 + arg1) = arg5;
+  *(uint32_t *)(&globalData_00bc20c4 + arg1) = arg5;
+  *(uint32_t *)(&globalData_00bc20c8 + arg1) = arg11;
+  *(uint32_t *)(&globalData_00bc20cc + arg1) = arg14;
+  *(uint32_t *)(&globalData_00bc20d0 + arg1) = arg6;
+  *(uint32_t *)(&globalData_00bc20d4 + arg1) = arg9;
+  *(uint32_t *)(&globalData_00bc20d8 + arg1) = arg12;
+  *(uint32_t *)(&globalData_00bc20dc + arg1) = arg15;
+  *(uint32_t *)(&globalData_00bc20e0 + arg1) = arg7;
+  *(uint32_t *)(&globalData_00bc20e4 + arg1) = arg10;
+  *(uint32_t *)(&globalData_00bc20e8 + arg1) = arg13;
+  *(uint32_t *)(&globalData_00bc20ec + arg1) = arg16;
+  Controller_Setup(&globalData_00bc20f0 + arg1,InputPort_InputHandler);
   return;
 }

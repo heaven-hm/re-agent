@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_FallUpdate
  * Module    : human
- * Signature : void HumanPlayer_FallUpdate(int32_t parameter1,int32_t parameter2)
+ * Signature : void HumanPlayer_FallUpdate(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "human.h"
 
-void HumanPlayer_FallUpdate(int32_t parameter1,int32_t parameter2)
+void HumanPlayer_FallUpdate(int32_t arg1,int32_t arg2)
 {
-  CodePointer *codePointer1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
+  CodePointer *cPtr1;
+  uint32_t uVal2;
+  int32_t iVal3;
 
-  HumanPlayer_UpdateFall(parameter2);
-  if ((*(uint8_t *)(parameter1 + 8) & 4) != 0) {
-    if (*(int32_t *)(parameter2 + 0x6ec) != 0) {
-      unsignedValue2 = Level_GetDynamic(*(int32_t *)(parameter2 + 0x6ec) + 0x114);
-      integerValue3 = Sound_Play(unsignedValue2);
-      if (integerValue3 != 0) {
-        Sound_SetPos(integerValue3,parameter2 + 0x6a8);
+  HumanPlayer_UpdateFall(arg2);
+  if ((*(uint8_t *)(arg1 + 8) & 4) != 0) {
+    if (*(int32_t *)(arg2 + 0x6ec) != 0) {
+      uVal2 = Level_GetDynamic(*(int32_t *)(arg2 + 0x6ec) + 0x114);
+      iVal3 = Sound_Play(uVal2);
+      if (iVal3 != 0) {
+        Sound_SetPos(iVal3,arg2 + 0x6a8);
       }
     }
-    *(uint32_t *)(parameter2 + 0x664) = 0;
-    *(uint32_t *)(parameter2 + 0x668) = 0;
-    *(uint32_t *)(parameter2 + 0x66c) = 0;
-    *(uint32_t *)(parameter2 + 0x670) = 0;
-    *(uint32_t *)(parameter2 + 0x674) = 0;
-    *(uint32_t *)(parameter2 + 0x678) = 0;
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 0;
-    codePointer1 = (CodePointer *)**(uint32_t **)(parameter1 + 4);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer1;
-    (*codePointer1)(parameter1,parameter2);
+    *(uint32_t *)(arg2 + 0x664) = 0;
+    *(uint32_t *)(arg2 + 0x668) = 0;
+    *(uint32_t *)(arg2 + 0x66c) = 0;
+    *(uint32_t *)(arg2 + 0x670) = 0;
+    *(uint32_t *)(arg2 + 0x674) = 0;
+    *(uint32_t *)(arg2 + 0x678) = 0;
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 0;
+    cPtr1 = (CodePointer *)**(uint32_t **)(arg1 + 4);
+    *(CodePointer **)(arg1 + 0x14) = cPtr1;
+    (*cPtr1)(arg1,arg2);
   }
   return;
 }

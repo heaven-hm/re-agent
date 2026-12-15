@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_Delete
  * Module    : menu
- * Signature : void TypeWriterBox_Delete(int32_t parameter1)
+ * Signature : void TypeWriterBox_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "menu.h"
 
-void TypeWriterBox_Delete(int32_t parameter1)
+void TypeWriterBox_Delete(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
+  int32_t *ptrVal1;
+  int32_t iVal2;
 
-  pointerValue1 = (int32_t *)(parameter1 + 0x78);
-  integerValue2 = 4;
+  ptrVal1 = (int32_t *)(arg1 + 0x78);
+  iVal2 = 4;
   do {
-    if (*pointerValue1 != 0) {
-      Text_Free(*pointerValue1);
+    if (*ptrVal1 != 0) {
+      Text_Free(*ptrVal1);
     }
-    pointerValue1 = pointerValue1 + 1;
-    integerValue2 = integerValue2 + -1;
-  } while (integerValue2 != 0);
-  integerValue2 = Level_GetDeactivateEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])(parameter1);
+    ptrVal1 = ptrVal1 + 1;
+    iVal2 = iVal2 + -1;
+  } while (iVal2 != 0);
+  iVal2 = Level_GetDeactivateEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
   return;
 }

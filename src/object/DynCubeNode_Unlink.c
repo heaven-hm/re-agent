@@ -3,7 +3,7 @@
  *
  * Name      : DynCubeNode_Unlink
  * Module    : object
- * Signature : void DynCubeNode_Unlink(int32_t parameter1,int32_t parameter2)
+ * Signature : void DynCubeNode_Unlink(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "object.h"
 
-void DynCubeNode_Unlink(int32_t parameter1,int32_t parameter2)
+void DynCubeNode_Unlink(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  integerValue1 = *(int32_t *)(parameter2 + 0x58);
-  if (parameter2 == *(int32_t *)(parameter1 + 0x2c)) {
-    *(int32_t *)(parameter1 + 0x2c) = integerValue1;
-    if (integerValue1 != 0) {
-      *(uint32_t *)(integerValue1 + 0x54) = 0;
+  iVal1 = *(int32_t *)(arg2 + 0x58);
+  if (arg2 == *(int32_t *)(arg1 + 0x2c)) {
+    *(int32_t *)(arg1 + 0x2c) = iVal1;
+    if (iVal1 != 0) {
+      *(uint32_t *)(iVal1 + 0x54) = 0;
       return;
     }
   }
   else {
-    integerValue2 = *(int32_t *)(parameter2 + 0x54);
-    if (integerValue1 != 0) {
-      *(int32_t *)(integerValue1 + 0x54) = integerValue2;
+    iVal2 = *(int32_t *)(arg2 + 0x54);
+    if (iVal1 != 0) {
+      *(int32_t *)(iVal1 + 0x54) = iVal2;
     }
-    if (integerValue2 != 0) {
-      *(int32_t *)(integerValue2 + 0x58) = integerValue1;
+    if (iVal2 != 0) {
+      *(int32_t *)(iVal2 + 0x58) = iVal1;
     }
   }
   return;

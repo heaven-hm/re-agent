@@ -17,18 +17,19 @@
 
 void ComputerStartup_Open(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  globalData_0053f520 = TaskType_New(string_ComputerStartup_0053f540,0x90,unsignedValue1);
-  unsignedValue1 = Screen_GetDrawEvent(ComputerStartup_Draw);
-  QTask_TriggerEvent(globalData_0053f520,unsignedValue1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053f520) & 0xFFFFULL))),1,ComputerStartup_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053f520) & 0xFFFFULL))),2,ComputerStartup_Delete);
+  uVal1 = Task_GetRootType(0,0);
+  globalData_0053f520 = TaskType_New(string_ComputerStartup_0053f540,0x90,uVal1);
+  uVal1 = Screen_GetDrawEvent(ComputerStartup_Draw);
+  QTask_TriggerEvent(globalData_0053f520,uVal1);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f520) & 0xFFFFULL))),1,ComputerStartup_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053f520) & 0xFFFFULL))),2,ComputerStartup_Delete);
   globalData_005bdc54 = RenderMode_CreateMethod(string_ComputerStartup_0053f540);
-  unsignedValue1 = Direct3D_GetRenderMode(globalData_005bdc54,ComputerStartup_Render);
-  RenderMode_SetMethod(unsignedValue1);
+  uVal1 = Direct3D_GetRenderMode(globalData_005bdc54,ComputerStartup_Render);
+  RenderMode_SetMethod(uVal1);
   globalData_005bdc50 = Primitive_Register(string_ComputerStartup_0053f540);
   Primitive_SetHandler(globalData_005bdc50,ComputerStartup_SortDraw);
   return;

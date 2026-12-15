@@ -3,7 +3,7 @@
  *
  * Name      : UseQuery_Consider
  * Module    : misc
- * Signature : uint32_t UseQuery_Consider(int32_t parameter1,uint32_t parameter2,double *parameter3)
+ * Signature : uint32_t UseQuery_Consider(int32_t arg1,uint32_t arg2,double *arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,136 +15,138 @@
  */
 #include "misc.h"
 
-uint32_t UseQuery_Consider(int32_t parameter1,uint32_t parameter2,double *parameter3)
+uint32_t UseQuery_Consider(int32_t arg1,uint32_t arg2,double *arg3)
 {
-  float floatValue1;
-  float floatValue2;
-  uint16_t extraOutputRegister;
-  uint32_t unsignedValue3;
-  uint16_t unsignedValue4;
-  int32_t integerValue5;
-  double *doublePointer6;
-  double *doublePointer7;
-  uint32_t *unsignedPointer8;
-  long double floatValue9;
-  long double floatValue10;
-  uint32_t stackArray_54 [4];
-  uint32_t stackUnsignedValue_44;
-  double *stackDoublePointer_40;
-  double localValue_30;
-  double localValue_28;
-  double localValue_20;
-  double localValue_18;
-  double localValue_10;
-  double localValue_8;
+  float fVal1;
+  float fVal2;
+  uint16_t extraOutVar;
+  uint32_t uVal3;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint16_t uVal4;
+  int32_t iVal5;
+  double *dPtr6;
+  double *dPtr7;
+  uint32_t *uPtr8;
+  long double fVal9;
+  long double fVal10;
+  uint32_t stackArr_54 [4];
+  uint32_t stackU_44;
+  double *stackDPtr_40;
+  double local_30;
+  double local_28;
+  double local_20;
+  double local_18;
+  double local_10;
+  double local_8;
 
-  localValue_30 = *parameter3 - *(double *)(parameter1 + 8);
-  localValue_28 = parameter3[1] - *(double *)(parameter1 + 0x10);
-  localValue_20 = parameter3[2] - *(double *)(parameter1 + 0x18);
-  stackDoublePointer_40 = &localValue_30;
-  stackUnsignedValue_44 = 0x416b05;
-  floatValue9 = (long double)Vec3d_Length();
-  floatValue10 = (long double)*(double *)(parameter1 + 0x78);
-  unsignedValue3 = ((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((uint16_t)(floatValue9 < floatValue10) << 8 | (uint16_t)(NAN(floatValue9) || NAN(floatValue10)) << 10 |
-                   (uint16_t)(floatValue9 == floatValue10) << 0xe) & 0xFFFFULL)));
-  if (floatValue9 < floatValue10) {
-    localValue_18 = (double)(*(float *)(parameter1 + 0x20) * (float)localValue_30 +
-                       *(float *)(parameter1 + 0x2c) * (float)localValue_28 +
-                       *(float *)(parameter1 + 0x38) * (float)localValue_20);
-    floatValue1 = *(float *)(parameter1 + 0x24) * (float)localValue_30 +
-            *(float *)(parameter1 + 0x30) * (float)localValue_28 +
-            *(float *)(parameter1 + 0x3c) * (float)localValue_20;
-    localValue_10 = (double)floatValue1;
-    localValue_8 = (double)(*(float *)(parameter1 + 0x28) * (float)localValue_30 +
-                      *(float *)(parameter1 + 0x34) * (float)localValue_28 +
-                      *(float *)(parameter1 + 0x40) * (float)localValue_20);
-    doublePointer6 = &localValue_18;
-    doublePointer7 = &localValue_30;
-    for (integerValue5 = 6; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-      *(uint32_t *)doublePointer7 = *(uint32_t *)doublePointer6;
-      doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
-      doublePointer7 = (double *)((int32_t)doublePointer7 + 4);
+  local_30 = *arg3 - *(double *)(arg1 + 8);
+  local_28 = arg3[1] - *(double *)(arg1 + 0x10);
+  local_20 = arg3[2] - *(double *)(arg1 + 0x18);
+  stackDPtr_40 = &local_30;
+  stackU_44 = 0x416b05;
+  fVal9 = (long double)Vec3d_Length();
+  fVal10 = (long double)*(double *)(arg1 + 0x78);
+  uVal3 = ((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((uint16_t)(fVal9 < fVal10) << 8 | (uint16_t)(NAN(fVal9) || NAN(fVal10)) << 10 |
+                   (uint16_t)(fVal9 == fVal10) << 0xe) & 0xFFFFULL)));
+  if (fVal9 < fVal10) {
+    local_18 = (double)(*(float *)(arg1 + 0x20) * (float)local_30 +
+                       *(float *)(arg1 + 0x2c) * (float)local_28 +
+                       *(float *)(arg1 + 0x38) * (float)local_20);
+    fVal1 = *(float *)(arg1 + 0x24) * (float)local_30 +
+            *(float *)(arg1 + 0x30) * (float)local_28 +
+            *(float *)(arg1 + 0x3c) * (float)local_20;
+    local_10 = (double)fVal1;
+    local_8 = (double)(*(float *)(arg1 + 0x28) * (float)local_30 +
+                      *(float *)(arg1 + 0x34) * (float)local_28 +
+                      *(float *)(arg1 + 0x40) * (float)local_20);
+    dPtr6 = &local_18;
+    dPtr7 = &local_30;
+    for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
+      *(uint32_t *)dPtr7 = *(uint32_t *)dPtr6;
+      dPtr6 = (double *)((int32_t)dPtr6 + 4);
+      dPtr7 = (double *)((int32_t)dPtr7 + 4);
     }
-    unsignedValue3 = ((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((uint16_t)(floatValue1 < 0.0) << 8 | (uint16_t)NAN(floatValue1) << 10 |
-                     (uint16_t)(floatValue1 == 0.0) << 0xe) & 0xFFFFULL)));
-    if (floatValue1 >= 0.0 && (floatValue1 == 0.0) == 0) {
-      doublePointer6 = &localValue_18;
-      unsignedPointer8 = stackArray_54;
-      for (integerValue5 = 6; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-        *unsignedPointer8 = *(uint32_t *)doublePointer6;
-        doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
-        unsignedPointer8 = unsignedPointer8 + 1;
+    uVal3 = ((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((uint16_t)(fVal1 < 0.0) << 8 | (uint16_t)NAN(fVal1) << 10 |
+                     (uint16_t)(fVal1 == 0.0) << 0xe) & 0xFFFFULL)));
+    if (fVal1 >= 0.0 && (fVal1 == 0.0) == 0) {
+      dPtr6 = &local_18;
+      uPtr8 = stackArr_54;
+      for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
+        *uPtr8 = *(uint32_t *)dPtr6;
+        dPtr6 = (double *)((int32_t)dPtr6 + 4);
+        uPtr8 = uPtr8 + 1;
       }
-      floatValue10 = (long double)Vec3d_PitchAngle();
-      if ((long double)0.0 <= floatValue10) {
-        doublePointer6 = &localValue_30;
-        unsignedPointer8 = stackArray_54;
-        for (integerValue5 = 6; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-          *unsignedPointer8 = *(uint32_t *)doublePointer6;
-          doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
-          unsignedPointer8 = unsignedPointer8 + 1;
+      fVal10 = (long double)Vec3d_PitchAngle();
+      if ((long double)0.0 <= fVal10) {
+        dPtr6 = &local_30;
+        uPtr8 = stackArr_54;
+        for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
+          *uPtr8 = *(uint32_t *)dPtr6;
+          dPtr6 = (double *)((int32_t)dPtr6 + 4);
+          uPtr8 = uPtr8 + 1;
         }
-        floatValue10 = (long double)Vec3d_PitchAngle();
+        fVal10 = (long double)Vec3d_PitchAngle();
       }
       else {
-        doublePointer6 = &localValue_30;
-        unsignedPointer8 = stackArray_54;
-        for (integerValue5 = 6; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-          *unsignedPointer8 = *(uint32_t *)doublePointer6;
-          doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
-          unsignedPointer8 = unsignedPointer8 + 1;
+        dPtr6 = &local_30;
+        uPtr8 = stackArr_54;
+        for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
+          *uPtr8 = *(uint32_t *)dPtr6;
+          dPtr6 = (double *)((int32_t)dPtr6 + 4);
+          uPtr8 = uPtr8 + 1;
         }
-        floatValue10 = (long double)Vec3d_PitchAngle();
-        floatValue10 = -floatValue10;
+        fVal10 = (long double)Vec3d_PitchAngle();
+        fVal10 = -fVal10;
       }
-      floatValue1 = (float)floatValue10;
-      doublePointer6 = &localValue_30;
-      unsignedPointer8 = stackArray_54;
-      for (integerValue5 = 6; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-        *unsignedPointer8 = *(uint32_t *)doublePointer6;
-        doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
-        unsignedPointer8 = unsignedPointer8 + 1;
+      fVal1 = (float)fVal10;
+      dPtr6 = &local_30;
+      uPtr8 = stackArr_54;
+      for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
+        *uPtr8 = *(uint32_t *)dPtr6;
+        dPtr6 = (double *)((int32_t)dPtr6 + 4);
+        uPtr8 = uPtr8 + 1;
       }
-      floatValue10 = (long double)Vec3d_YawAngle();
-      if ((long double)0.0 <= floatValue10) {
-        doublePointer6 = &localValue_30;
-        unsignedPointer8 = stackArray_54;
-        for (integerValue5 = 6; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-          *unsignedPointer8 = *(uint32_t *)doublePointer6;
-          doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
-          unsignedPointer8 = unsignedPointer8 + 1;
+      fVal10 = (long double)Vec3d_YawAngle();
+      if ((long double)0.0 <= fVal10) {
+        dPtr6 = &local_30;
+        uPtr8 = stackArr_54;
+        for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
+          *uPtr8 = *(uint32_t *)dPtr6;
+          dPtr6 = (double *)((int32_t)dPtr6 + 4);
+          uPtr8 = uPtr8 + 1;
         }
-        floatValue10 = (long double)Vec3d_YawAngle();
-        unsignedValue4 = extraOutputRegister;
+        fVal10 = (long double)Vec3d_YawAngle();
+        uVal4 = extraOutVar01;
       }
       else {
-        doublePointer6 = &localValue_30;
-        unsignedPointer8 = stackArray_54;
-        for (integerValue5 = 6; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-          *unsignedPointer8 = *(uint32_t *)doublePointer6;
-          doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
-          unsignedPointer8 = unsignedPointer8 + 1;
+        dPtr6 = &local_30;
+        uPtr8 = stackArr_54;
+        for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
+          *uPtr8 = *(uint32_t *)dPtr6;
+          dPtr6 = (double *)((int32_t)dPtr6 + 4);
+          uPtr8 = uPtr8 + 1;
         }
-        floatValue10 = (long double)Vec3d_YawAngle();
-        floatValue10 = -floatValue10;
-        unsignedValue4 = extraOutputRegister;
+        fVal10 = (long double)Vec3d_YawAngle();
+        fVal10 = -fVal10;
+        uVal4 = extraOutVar00;
       }
-      floatValue2 = *(float *)(parameter1 + 0x70);
-      unsignedValue3 = ((uint32_t)(((uint64_t)(unsignedValue4) << 16) | ((uint64_t)((uint16_t)(floatValue1 < floatValue2) << 8 | (uint16_t)(NAN(floatValue1) || NAN(floatValue2)) << 10
-                             | (uint16_t)(floatValue1 == floatValue2) << 0xe) & 0xFFFFULL)));
-      if (floatValue1 < floatValue2) {
-        floatValue9 = (long double)*(float *)(parameter1 + 0x74);
-        unsignedValue3 = ((uint32_t)(((uint64_t)(unsignedValue4) << 16) | ((uint64_t)((uint16_t)(floatValue10 < floatValue9) << 8 |
-                               (uint16_t)(NAN(floatValue10) || NAN(floatValue9)) << 10 |
-                               (uint16_t)(floatValue10 == floatValue9) << 0xe) & 0xFFFFULL)));
-        if (floatValue10 < floatValue9) {
-          *(float *)(parameter1 + 0x74) = (float)floatValue10;
-          *(float *)(parameter1 + 0x70) = floatValue1;
-          *(uint32_t *)(parameter1 + 0x80) = parameter2;
-          return ((uint32_t)(((uint64_t)((int3)((uint32_t)unsignedValue3 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+      fVal2 = *(float *)(arg1 + 0x70);
+      uVal3 = ((uint32_t)(((uint64_t)(uVal4) << 16) | ((uint64_t)((uint16_t)(fVal1 < fVal2) << 8 | (uint16_t)(NAN(fVal1) || NAN(fVal2)) << 10
+                             | (uint16_t)(fVal1 == fVal2) << 0xe) & 0xFFFFULL)));
+      if (fVal1 < fVal2) {
+        fVal9 = (long double)*(float *)(arg1 + 0x74);
+        uVal3 = ((uint32_t)(((uint64_t)(uVal4) << 16) | ((uint64_t)((uint16_t)(fVal10 < fVal9) << 8 |
+                               (uint16_t)(NAN(fVal10) || NAN(fVal9)) << 10 |
+                               (uint16_t)(fVal10 == fVal9) << 0xe) & 0xFFFFULL)));
+        if (fVal10 < fVal9) {
+          *(float *)(arg1 + 0x74) = (float)fVal10;
+          *(float *)(arg1 + 0x70) = fVal1;
+          *(uint32_t *)(arg1 + 0x80) = arg2;
+          return ((uint32_t)(((uint64_t)((int3)((uint32_t)uVal3 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
         }
       }
     }
   }
-  return unsignedValue3;
+  return uVal3;
 }

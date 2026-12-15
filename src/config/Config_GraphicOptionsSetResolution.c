@@ -3,7 +3,7 @@
  *
  * Name      : Config_GraphicOptionsSetResolution
  * Module    : config
- * Signature : void Config_GraphicOptionsSetResolution(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void Config_GraphicOptionsSetResolution(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "config.h"
 
-void Config_GraphicOptionsSetResolution(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void Config_GraphicOptionsSetResolution(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint8_t **unsignedPointerPointer4;
-  uint8_t *stackArrayOfPointers_18 [6];
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint8_t **uPtrPtr4;
+  uint8_t *stackPtrArr_18 [6];
 
-  unsignedValue1 = Script_GetArgInt(parameter3,0);
-  integerValue2 = Config_GetGraphicOptions();
-  *(uint32_t *)(integerValue2 + 8) = (int32_t)unsignedValue1 >> 0x1a & 0x3f;
-  unsignedPointer3 = (uint32_t *)Config_GetGraphicOptions();
-  *unsignedPointer3 = (int32_t)unsignedValue1 >> 0xd & 0x1fff;
-  integerValue2 = Config_GetGraphicOptions();
-  *(uint32_t *)(integerValue2 + 4) = unsignedValue1 & 0x1fff;
-  stackArrayOfPointers_18[0] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer4 = stackArrayOfPointers_18;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *parameter1 = *unsignedPointerPointer4;
-    unsignedPointerPointer4 = unsignedPointerPointer4 + 1;
-    parameter1 = parameter1 + 1;
+  uVal1 = Script_GetArgInt(arg3,0);
+  iVal2 = Config_GetGraphicOptions();
+  *(uint32_t *)(iVal2 + 8) = (int32_t)uVal1 >> 0x1a & 0x3f;
+  uPtr3 = (uint32_t *)Config_GetGraphicOptions();
+  *uPtr3 = (int32_t)uVal1 >> 0xd & 0x1fff;
+  iVal2 = Config_GetGraphicOptions();
+  *(uint32_t *)(iVal2 + 4) = uVal1 & 0x1fff;
+  stackPtrArr_18[0] = (uint8_t *)0x0;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x0;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr4 = stackPtrArr_18;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *arg1 = *uPtrPtr4;
+    uPtrPtr4 = uPtrPtr4 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

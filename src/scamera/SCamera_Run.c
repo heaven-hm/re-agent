@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_Run
  * Module    : scamera
- * Signature : void SCamera_Run(int32_t parameter1)
+ * Signature : void SCamera_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "scamera.h"
 
-void SCamera_Run(int32_t parameter1)
+void SCamera_Run(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  char characterValue2;
-  uint32_t unsignedValue3;
-  uint32_t *unsignedPointer4;
-  long double floatValue5;
-  uint8_t stackUnsignedValue_8;
+  int32_t *ptrVal1;
+  char cVal2;
+  uint32_t uVal3;
+  uint32_t *uPtr4;
+  long double fVal5;
+  uint8_t stackU_8;
 
-  unsignedPointer4 = *(uint32_t **)(parameter1 + 8);
-  if ((*unsignedPointer4 != 0) && (unsignedPointer4 != (uint32_t *)0x0)) {
+  uPtr4 = *(uint32_t **)(arg1 + 8);
+  if ((*uPtr4 != 0) && (uPtr4 != (uint32_t *)0x0)) {
     do {
-      pointerValue1 = (int32_t *)*unsignedPointer4;
-      if (pointerValue1 == (int32_t *)0x0) {
-        unsignedValue3 = 0;
+      ptrVal1 = (int32_t *)*uPtr4;
+      if (ptrVal1 == (int32_t *)0x0) {
+        uVal3 = 0;
       }
       else {
-        unsignedValue3 = -(uint32_t)(*pointerValue1 != 0) & (uint32_t)pointerValue1;
+        uVal3 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer4[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer4[7] * 4))(unsignedPointer4);
+      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr4[7] * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr4[7] * 4))(uPtr4);
       }
-      unsignedPointer4 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      uPtr4 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (unsignedPointer4 != (uint32_t *)0x0);
+    } while (uPtr4 != (uint32_t *)0x0);
   }
-  if (*(char *)(parameter1 + 0x170) == '\0') {
-    characterValue2 = VarString_HasExpr(parameter1 + 0x174);
-    if (characterValue2 != '\0') {
-      floatValue5 = (long double)VarString_EvalReal(parameter1 + 0x174,parameter1);
-      stackUnsignedValue_8 = (uint8_t)(int64_t)ROUND(floatValue5);
-      *(uint8_t *)(parameter1 + 0x168) = stackUnsignedValue_8;
+  if (*(char *)(arg1 + 0x170) == '\0') {
+    cVal2 = VarString_HasExpr(arg1 + 0x174);
+    if (cVal2 != '\0') {
+      fVal5 = (long double)VarString_EvalReal(arg1 + 0x174,arg1);
+      stackU_8 = (uint8_t)(int64_t)ROUND(fVal5);
+      *(uint8_t *)(arg1 + 0x168) = stackU_8;
       return;
     }
   }
   else {
-    *(uint8_t *)(parameter1 + 0x168) = 0;
+    *(uint8_t *)(arg1 + 0x168) = 0;
   }
   return;
 }

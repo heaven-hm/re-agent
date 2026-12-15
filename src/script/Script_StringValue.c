@@ -3,7 +3,7 @@
  *
  * Name      : Script_StringValue
  * Module    : script
- * Signature : void Script_StringValue(uint32_t *parameter1,uint32_t parameter2)
+ * Signature : void Script_StringValue(uint32_t *arg1,uint32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "script.h"
 
-void Script_StringValue(uint32_t *parameter1,uint32_t parameter2)
+void Script_StringValue(uint32_t *arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t stackArray_18 [6];
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  uint32_t stackArr_18 [6];
 
-  stackArray_18[4] = parameter2;
-  stackArray_18[0] = 0;
-  stackArray_18[2] = 0;
-  stackArray_18[3] = 0;
-  unsignedPointer2 = stackArray_18;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter1 = *unsignedPointer2;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    parameter1 = parameter1 + 1;
+  stackArr_18[4] = arg2;
+  stackArr_18[0] = 0;
+  stackArr_18[2] = 0;
+  stackArr_18[3] = 0;
+  uPtr2 = stackArr_18;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg1 = *uPtr2;
+    uPtr2 = uPtr2 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

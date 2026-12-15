@@ -3,7 +3,7 @@
  *
  * Name      : Computer_Destroy
  * Module    : menu
- * Signature : void Computer_Destroy(int32_t parameter1)
+ * Signature : void Computer_Destroy(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "menu.h"
 
-void Computer_Destroy(int32_t parameter1)
+void Computer_Destroy(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  int32_t iVal1;
+  uint32_t uVal2;
 
-  integerValue1 = ComputerMenu_Get();
-  unsignedValue2 = Game_GetWorld(parameter1,1);
-  DynCube_ListRemove(unsignedValue2);
+  iVal1 = ComputerMenu_Get();
+  uVal2 = Game_GetWorld(arg1,1);
+  DynCube_ListRemove(uVal2);
   globalData_005be2cc = 0;
-  if (integerValue1 != 0) {
-    QTask_FindType(integerValue1);
+  if (iVal1 != 0) {
+    QTask_FindType(iVal1);
   }
-  if (*(int32_t *)(parameter1 + 0x130) != 0) {
-    QTask_FindType(*(int32_t *)(parameter1 + 0x130));
+  if (*(int32_t *)(arg1 + 0x130) != 0) {
+    QTask_FindType(*(int32_t *)(arg1 + 0x130));
   }
-  integerValue1 = Game_Get();
-  unsignedValue2 = GameScreen_GetView(*(uint32_t *)(integerValue1 + 0x44));
-  Viewport_SetDrawWorld(unsignedValue2,1);
-  Viewport_SetList(unsignedValue2,0xffffffff,1);
-  Viewport_SetList(unsignedValue2,0,1);
+  iVal1 = Game_Get();
+  uVal2 = GameScreen_GetView(*(uint32_t *)(iVal1 + 0x44));
+  Viewport_SetDrawWorld(uVal2,1);
+  Viewport_SetList(uVal2,0xffffffff,1);
+  Viewport_SetList(uVal2,0,1);
   Rain_Enable(globalData_0053fd9c);
   return;
 }

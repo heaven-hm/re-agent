@@ -3,7 +3,7 @@
  *
  * Name      : ComputerHilight_DrawOnMap
  * Module    : menu
- * Signature : void ComputerHilight_DrawOnMap(uint32_t *parameter1,int32_t parameter2)
+ * Signature : void ComputerHilight_DrawOnMap(uint32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,40 +15,40 @@
  */
 #include "menu.h"
 
-void ComputerHilight_DrawOnMap(uint32_t *parameter1,int32_t parameter2)
+void ComputerHilight_DrawOnMap(uint32_t *arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  long double floatValue5;
-  int32_t stackIntegerValue_8;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  long double fVal5;
+  int32_t stackI_8;
 
-  integerValue1 = (int32_t)parameter1;
-  floatValue5 = (long double)VarString_EvalReal((int32_t)parameter1 + 0x38,parameter1);
-  stackIntegerValue_8 = (int32_t)(int64_t)ROUND(floatValue5);
-  if (stackIntegerValue_8 != 0) {
-    integerValue4 = 0;
-    *(uint32_t *)(parameter2 + 0x18) = *(uint32_t *)((int32_t)parameter1 + 0x290);
-    *(uint32_t *)(parameter2 + 0x1c) = *(uint32_t *)((int32_t)parameter1 + 0x2b4);
-    *(uint32_t *)(parameter2 + 0x20) = *(uint32_t *)((int32_t)parameter1 + 0x2d8);
-    *(int32_t *)(parameter2 + 0x24) = (int32_t)parameter1 + 0x2dc;
-    *(int32_t *)(parameter2 + 0x28) = (int32_t)parameter1 + 0x3dc;
-    if (0 < *(int32_t *)((int32_t)parameter1 + 0x18c)) {
-      parameter1 = (uint32_t *)((int32_t)parameter1 + 400);
+  iVal1 = (int32_t)arg1;
+  fVal5 = (long double)VarString_EvalReal((int32_t)arg1 + 0x38,arg1);
+  stackI_8 = (int32_t)(int64_t)ROUND(fVal5);
+  if (stackI_8 != 0) {
+    iVal4 = 0;
+    *(uint32_t *)(arg2 + 0x18) = *(uint32_t *)((int32_t)arg1 + 0x290);
+    *(uint32_t *)(arg2 + 0x1c) = *(uint32_t *)((int32_t)arg1 + 0x2b4);
+    *(uint32_t *)(arg2 + 0x20) = *(uint32_t *)((int32_t)arg1 + 0x2d8);
+    *(int32_t *)(arg2 + 0x24) = (int32_t)arg1 + 0x2dc;
+    *(int32_t *)(arg2 + 0x28) = (int32_t)arg1 + 0x3dc;
+    if (0 < *(int32_t *)((int32_t)arg1 + 0x18c)) {
+      arg1 = (uint32_t *)((int32_t)arg1 + 400);
       do {
-        integerValue2 = Task_FindById(*parameter1);
-        if (integerValue2 != 0) {
-          unsignedValue3 = ComputerObject_GetEvent0();
-          if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c)] !=
+        iVal2 = Task_FindById(*arg1);
+        if (iVal2 != 0) {
+          uVal3 = ComputerObject_GetEvent0();
+          if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)] !=
               (CodePointer *)0x0) {
-            (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c)])
-                      (integerValue2,parameter2);
+            (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)])
+                      (iVal2,arg2);
           }
         }
-        integerValue4 = integerValue4 + 1;
-        parameter1 = parameter1 + 1;
-      } while (integerValue4 < *(int32_t *)(integerValue1 + 0x18c));
+        iVal4 = iVal4 + 1;
+        arg1 = arg1 + 1;
+      } while (iVal4 < *(int32_t *)(iVal1 + 0x18c));
     }
   }
   return;

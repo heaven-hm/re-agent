@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC786
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AC786(int32_t parameter1,int32_t parameter2)
+ * Signature : uint32_t Unresolved_004AC786(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AC786(int32_t parameter1,int32_t parameter2)
+uint32_t Unresolved_004AC786(int32_t arg1,int32_t arg2)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
+  int32_t *ptrVal1;
+  int32_t iVal2;
 
-  if ((*(uint32_t *)(parameter1 + (parameter2 / 0x20) * 4) & ~(-1 << (0x1fU - (char)(parameter2 % 0x20) & 0x1f)))
+  if ((*(uint32_t *)(arg1 + (arg2 / 0x20) * 4) & ~(-1 << (0x1fU - (char)(arg2 % 0x20) & 0x1f)))
       != 0) {
     return 0;
   }
-  integerValue2 = parameter2 / 0x20 + 1;
-  if (integerValue2 < 3) {
-    pointerValue1 = (int32_t *)(parameter1 + integerValue2 * 4);
+  iVal2 = arg2 / 0x20 + 1;
+  if (iVal2 < 3) {
+    ptrVal1 = (int32_t *)(arg1 + iVal2 * 4);
     do {
-      if (*pointerValue1 != 0) {
+      if (*ptrVal1 != 0) {
         return 0;
       }
-      integerValue2 = integerValue2 + 1;
-      pointerValue1 = pointerValue1 + 1;
-    } while (integerValue2 < 3);
+      iVal2 = iVal2 + 1;
+      ptrVal1 = ptrVal1 + 1;
+    } while (iVal2 < 3);
   }
   return 1;
 }

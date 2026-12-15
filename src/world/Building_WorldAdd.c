@@ -3,7 +3,7 @@
  *
  * Name      : Building_WorldAdd
  * Module    : world
- * Signature : void Building_WorldAdd(int32_t parameter1,int32_t parameter2)
+ * Signature : void Building_WorldAdd(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "world.h"
 
-void Building_WorldAdd(int32_t parameter1,int32_t parameter2)
+void Building_WorldAdd(int32_t arg1,int32_t arg2)
 {
-  float floatValue1;
-  int32_t *pointerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  uint32_t *unsignedPointer5;
-  long double floatValue6;
+  float fVal1;
+  int32_t *ptrVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  uint32_t *uPtr5;
+  long double fVal6;
 
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),8);
-  DynCube_Add(*(uint32_t *)(parameter2 + 4),parameter1,parameter1 + 0x1d8,(float)(floatValue6 * (long double)floatValue1));
-  unsignedValue3 = World_GetEvent0();
-  unsignedValue4 = SectorObject_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (unsignedValue4 & 0xffff)])(parameter1,parameter2);
-  unsignedPointer5 = *(uint32_t **)(parameter1 + 8);
-  if ((*unsignedPointer5 != 0) && (unsignedPointer5 != (uint32_t *)0x0)) {
+  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),8);
+  DynCube_Add(*(uint32_t *)(arg2 + 4),arg1,arg1 + 0x1d8,(float)(fVal6 * (long double)fVal1));
+  uVal3 = World_GetEvent0();
+  uVal4 = SectorObject_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uVal4 & 0xffff)])(arg1,arg2);
+  uPtr5 = *(uint32_t **)(arg1 + 8);
+  if ((*uPtr5 != 0) && (uPtr5 != (uint32_t *)0x0)) {
     do {
-      pointerValue2 = (int32_t *)*unsignedPointer5;
-      if (pointerValue2 == (int32_t *)0x0) {
-        unsignedValue3 = 0;
+      ptrVal2 = (int32_t *)*uPtr5;
+      if (ptrVal2 == (int32_t *)0x0) {
+        uVal3 = 0;
       }
       else {
-        unsignedValue3 = -(uint32_t)(*pointerValue2 != 0) & (uint32_t)pointerValue2;
+        uVal3 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      unsignedValue3 = World_GetEvent0();
-      if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer5[7]] != (CodePointer *)0x0)
+      uVal3 = World_GetEvent0();
+      if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr5[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer5[7]])(unsignedPointer5,parameter2)
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr5[7]])(uPtr5,arg2)
         ;
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      unsignedPointer5 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-    } while (unsignedPointer5 != (uint32_t *)0x0);
+      uPtr5 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+    } while (uPtr5 != (uint32_t *)0x0);
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Gun_DrawAmmoClip
  * Module    : weapon
- * Signature : void Gun_DrawAmmoClip(int32_t parameter1,int32_t parameter2)
+ * Signature : void Gun_DrawAmmoClip(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.778, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,74 +15,74 @@
  */
 #include "weapon.h"
 
-void Gun_DrawAmmoClip(int32_t parameter1,int32_t parameter2)
+void Gun_DrawAmmoClip(int32_t arg1,int32_t arg2)
 {
-  uint32_t *unsignedPointer1;
-  float floatValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  uint32_t localValue_24;
-  int32_t *localValue_20;
-  int32_t localValue_1c;
-  int32_t localValue_18;
-  float localValue_14;
-  uint8_t stackArray_10 [16];
+  uint32_t *uPtr1;
+  float fVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  int32_t iVal6;
+  int32_t iVal7;
+  uint32_t local_24;
+  int32_t *local_20;
+  int32_t local_1c;
+  int32_t local_18;
+  float local_14;
+  uint8_t stackArr_10 [16];
 
-  integerValue6 = parameter1;
-  localValue_20 = *(int32_t **)(parameter1 + 0x128);
-  unsignedPointer1 = *(uint32_t **)(parameter1 + 300);
-  localValue_24 = 0;
-  parameter1 = 0;
-  integerValue3 = Display_GetMode();
-  localValue_18 = *(int32_t *)(integerValue3 + 4);
-  integerValue3 = Display_GetMode();
-  localValue_14 = *(float *)(integerValue3 + 8);
-  integerValue3 = *(int32_t *)(integerValue6 + 0x144);
-  integerValue5 = *(int32_t *)(integerValue6 + 0x14);
-  localValue_1c = integerValue3;
-  unsignedValue4 = AmmoList_GetEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue5 + 0x1c)] !=
+  iVal6 = arg1;
+  local_20 = *(int32_t **)(arg1 + 0x128);
+  uPtr1 = *(uint32_t **)(arg1 + 300);
+  local_24 = 0;
+  arg1 = 0;
+  iVal3 = Display_GetMode();
+  local_18 = *(int32_t *)(iVal3 + 4);
+  iVal3 = Display_GetMode();
+  local_14 = *(float *)(iVal3 + 8);
+  iVal3 = *(int32_t *)(iVal6 + 0x144);
+  iVal5 = *(int32_t *)(iVal6 + 0x14);
+  local_1c = iVal3;
+  uVal4 = AmmoList_GetEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal5 + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue5 + 0x1c)])
-              (integerValue5,&localValue_24);
+    (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal5 + 0x1c)])
+              (iVal5,&local_24);
   }
-  integerValue5 = AmmoList_Find(localValue_24,*unsignedPointer1);
-  if (integerValue5 != 0) {
-    parameter1 = *(int32_t *)(integerValue5 + 4);
+  iVal5 = AmmoList_Find(local_24,*uPtr1);
+  if (iVal5 != 0) {
+    arg1 = *(int32_t *)(iVal5 + 4);
   }
-  integerValue3 = 0x3c - (integerValue3 * 0x3c) / localValue_20[0x192];
-  if (integerValue3 < 0) {
-    integerValue3 = 0;
+  iVal3 = 0x3c - (iVal3 * 0x3c) / local_20[0x192];
+  if (iVal3 < 0) {
+    iVal3 = 0;
   }
-  if (*localValue_20 == 0xc) {
-    integerValue3 = 0;
-    integerValue5 = parameter2 + 0xd4;
-    if (localValue_1c == 0) {
-      integerValue5 = 0;
+  if (*local_20 == 0xc) {
+    iVal3 = 0;
+    iVal5 = arg2 + 0xd4;
+    if (local_1c == 0) {
+      iVal5 = 0;
     }
-    if (*(int32_t *)(integerValue6 + 0x144) != 0) {
-      parameter1 = parameter1 + 1;
+    if (*(int32_t *)(iVal6 + 0x144) != 0) {
+      arg1 = arg1 + 1;
     }
   }
   else {
-    integerValue5 = parameter2 + 0xec;
+    iVal5 = arg2 + 0xec;
   }
-  Game_DataSymbolLoad(stackArray_10,&globalData_00540464,parameter1);
-  Text_SetString(*(uint32_t *)(parameter2 + 0x4e0),stackArray_10);
-  floatValue2 = (float)localValue_18 * 0.984375 - 4.0;
-  integerValue6 = Text_GetWidth(*(uint32_t *)(parameter2 + 0x4e0));
-  *(float *)(*(int32_t *)(parameter2 + 0x4e0) + 4) = floatValue2 - (float)integerValue6;
-  localValue_14 = (float)(int32_t)localValue_14 * 0.8958333 + 4.0;
-  *(float *)(*(int32_t *)(parameter2 + 0x4e0) + 8) = localValue_14;
-  Text_DrawAlt(*(uint32_t *)(parameter2 + 0x4e0));
-  if (integerValue5 != 0) {
-    integerValue6 = Sprite_Width(integerValue5);
-    integerValue7 = Text_GetWidth(*(uint32_t *)(parameter2 + 0x4e0));
-    Draw_Sprite(integerValue5,((floatValue2 - 8.0) - (float)integerValue6) - (float)integerValue7,localValue_14,0x43000000,0x43000000,
-                0x43000000,integerValue3,0,0);
+  Game_DataSymbolLoad(stackArr_10,&globalData_00540464,arg1);
+  Text_SetString(*(uint32_t *)(arg2 + 0x4e0),stackArr_10);
+  fVal2 = (float)local_18 * 0.984375 - 4.0;
+  iVal6 = Text_GetWidth(*(uint32_t *)(arg2 + 0x4e0));
+  *(float *)(*(int32_t *)(arg2 + 0x4e0) + 4) = fVal2 - (float)iVal6;
+  local_14 = (float)(int32_t)local_14 * 0.8958333 + 4.0;
+  *(float *)(*(int32_t *)(arg2 + 0x4e0) + 8) = local_14;
+  Text_DrawAlt(*(uint32_t *)(arg2 + 0x4e0));
+  if (iVal5 != 0) {
+    iVal6 = Sprite_Width(iVal5);
+    iVal7 = Text_GetWidth(*(uint32_t *)(arg2 + 0x4e0));
+    Draw_Sprite(iVal5,((fVal2 - 8.0) - (float)iVal6) - (float)iVal7,local_14,0x43000000,0x43000000,
+                0x43000000,iVal3,0,0);
   }
   return;
 }

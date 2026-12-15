@@ -3,7 +3,7 @@
  *
  * Name      : MenuFrame_DrawColumn
  * Module    : menu
- * Signature : void MenuFrame_DrawColumn(int32_t parameter1,int32_t parameter2,int32_t parameter3,int32_t parameter4,int32_t parameter5,int32_t parameter6)
+ * Signature : void MenuFrame_DrawColumn(int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,int32_t arg5,int32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "menu.h"
 
-void MenuFrame_DrawColumn(int32_t parameter1,int32_t parameter2,int32_t parameter3,int32_t parameter4,int32_t parameter5,int32_t parameter6)
+void MenuFrame_DrawColumn(int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,int32_t arg5,int32_t arg6)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  integerValue1 = *(int32_t *)(parameter1 + 0x94 + parameter5 * 4);
-  if (integerValue1 != 0) {
-    integerValue1 = Sprite_Height(integerValue1);
-    parameter4 = parameter4 / integerValue1;
-    if (parameter6 != 0) {
-      integerValue2 = Sprite_Width(*(uint32_t *)(parameter1 + 0x94 + parameter5 * 4));
-      parameter2 = parameter2 - integerValue2;
+  iVal1 = *(int32_t *)(arg1 + 0x94 + arg5 * 4);
+  if (iVal1 != 0) {
+    iVal1 = Sprite_Height(iVal1);
+    arg4 = arg4 / iVal1;
+    if (arg6 != 0) {
+      iVal2 = Sprite_Width(*(uint32_t *)(arg1 + 0x94 + arg5 * 4));
+      arg2 = arg2 - iVal2;
     }
-    if (0 < parameter4) {
+    if (0 < arg4) {
       do {
-        Draw_Sprite(*(uint32_t *)(parameter1 + 0x94 + parameter5 * 4),(float)parameter2,(float)parameter3,
+        Draw_Sprite(*(uint32_t *)(arg1 + 0x94 + arg5 * 4),(float)arg2,(float)arg3,
                     0x43000000,0x43000000,0x43000000,0,0,0xffffffff);
-        parameter3 = parameter3 + integerValue1;
-        parameter4 = parameter4 + -1;
-      } while (parameter4 != 0);
+        arg3 = arg3 + iVal1;
+        arg4 = arg4 + -1;
+      } while (arg4 != 0);
     }
   }
   return;

@@ -17,12 +17,12 @@
 
 void D3DQVertex_Init(void)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Direct3D_GetRenderMode(globalData_00a84a54,D3DQVertex_Strip);
-  RenderMode_SetMethod(unsignedValue1);
-  unsignedValue1 = Direct3D_GetRenderMode(globalData_0054e890,D3DQVertex_DrawStrip);
-  RenderMode_SetMethod(unsignedValue1);
+  uVal1 = Direct3D_GetRenderMode(globalData_00a84a54,D3DQVertex_Strip);
+  RenderMode_SetMethod(uVal1);
+  uVal1 = Direct3D_GetRenderMode(globalData_0054e890,D3DQVertex_DrawStrip);
+  RenderMode_SetMethod(uVal1);
   globalData_00a7da00 = 0xffffffff;
   globalData_00a7da04 = 0;
   globalData_00a7ced8 = PtrList_Add(globalData_00bcade8,D3DQVertex_SetTextureStates);

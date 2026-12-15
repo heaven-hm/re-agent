@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetHitZone
  * Module    : human
- * Signature : int32_t Human_GetHitZone(int32_t parameter1,int32_t *parameter2)
+ * Signature : int32_t Human_GetHitZone(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,73 +15,73 @@
  */
 #include "human.h"
 
-int32_t Human_GetHitZone(int32_t parameter1,int32_t *parameter2)
+int32_t Human_GetHitZone(int32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  int32_t integerValue6;
-  long double floatValue7;
-  uint64_t localValue_30;
-  double localValue_28;
-  double localValue_20;
-  double localValue_18;
-  double localValue_10;
-  double localValue_8;
+  int32_t iVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  int32_t iVal6;
+  long double fVal7;
+  uint64_t local_30;
+  double local_28;
+  double local_20;
+  double local_18;
+  double local_10;
+  double local_8;
 
-  floatValue3 = -(float)parameter2[3];
-  localValue_28 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localValue_28), 4)) << 32) | ((uint64_t)(parameter2[4]) & 0xFFFFFFFFULL)));
-  floatValue2 = -(float)parameter2[4];
-  floatValue5 = -(float)parameter2[2] * *(float *)(parameter1 + 0x78) +
-          floatValue3 * *(float *)(parameter1 + 0x84) + floatValue2 * *(float *)(parameter1 + 0x90);
-  localValue_30 = (double)((uint64_t)(((uint64_t)(parameter2[3]) << 32) | ((uint64_t)(floatValue5) & 0xFFFFFFFFULL)));
-  floatValue2 = -(float)parameter2[2] * *(float *)(parameter1 + 0x7c) +
-          floatValue3 * *(float *)(parameter1 + 0x88) + floatValue2 * *(float *)(parameter1 + 0x94);
-  if (*(int32_t *)(*parameter2 + 0x44) < 0x1e) {
-    integerValue6 = *(int32_t *)(&globalData_005412a4 + *(int32_t *)(*parameter2 + 0x44) * 4);
-    if (integerValue6 != 0xc) goto label_00489d6d;
+  fVal3 = -(float)arg2[3];
+  local_28 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_28), 4)) << 32) | ((uint64_t)(arg2[4]) & 0xFFFFFFFFULL)));
+  fVal2 = -(float)arg2[4];
+  fVal5 = -(float)arg2[2] * *(float *)(arg1 + 0x78) +
+          fVal3 * *(float *)(arg1 + 0x84) + fVal2 * *(float *)(arg1 + 0x90);
+  local_30 = (double)((uint64_t)(((uint64_t)(arg2[3]) << 32) | ((uint64_t)(fVal5) & 0xFFFFFFFFULL)));
+  fVal2 = -(float)arg2[2] * *(float *)(arg1 + 0x7c) +
+          fVal3 * *(float *)(arg1 + 0x88) + fVal2 * *(float *)(arg1 + 0x94);
+  if (*(int32_t *)(*arg2 + 0x44) < 0x1e) {
+    iVal6 = *(int32_t *)(&globalData_005412a4 + *(int32_t *)(*arg2 + 0x44) * 4);
+    if (iVal6 != 0xc) goto label_00489d6d;
   }
   else {
-    integerValue6 = 0xc;
+    iVal6 = 0xc;
   }
-  if (floatValue2 <= 0.0) {
-    floatValue3 = floatValue2;
-    if (floatValue2 < 0.0) {
-      floatValue3 = -floatValue2;
+  if (fVal2 <= 0.0) {
+    fVal3 = fVal2;
+    if (fVal2 < 0.0) {
+      fVal3 = -fVal2;
     }
-    floatValue4 = floatValue5;
-    if (floatValue5 < 0.0) {
-      floatValue4 = -floatValue5;
+    fVal4 = fVal5;
+    if (fVal5 < 0.0) {
+      fVal4 = -fVal5;
     }
-    if (floatValue4 < floatValue3) {
-      integerValue6 = 0xe;
+    if (fVal4 < fVal3) {
+      iVal6 = 0xe;
     }
   }
-  if (floatValue2 < 0.0) {
-    return integerValue6;
+  if (fVal2 < 0.0) {
+    return iVal6;
   }
-  if (floatValue5 < 0.0) {
-    floatValue5 = -floatValue5;
+  if (fVal5 < 0.0) {
+    fVal5 = -fVal5;
   }
-  if (floatValue5 < floatValue2) {
-    integerValue6 = 0xd;
+  if (fVal5 < fVal2) {
+    iVal6 = 0xd;
   }
 label_00489d6d:
-  if (0.0 <= floatValue2) {
-    Model_GetBonePoint(&localValue_30,parameter1,4,string_000_01_1_0054131c);
-    localValue_30 = localValue_30 + *(double *)(parameter1 + 0x20);
-    integerValue1 = *parameter2;
-    localValue_28 = localValue_28 + *(double *)(parameter1 + 0x28);
-    localValue_20 = localValue_20 + *(double *)(parameter1 + 0x30);
-    localValue_18 = *(double *)(integerValue1 + 8) - localValue_30;
-    localValue_10 = *(double *)(integerValue1 + 0x10) - localValue_28;
-    localValue_8 = *(double *)(integerValue1 + 0x18) - localValue_20;
-    floatValue7 = (long double)Vec3d_Length(&localValue_18);
-    if (floatValue7 < (long double)614.4) {
+  if (0.0 <= fVal2) {
+    Model_GetBonePoint(&local_30,arg1,4,string_000_01_1_0054131c);
+    local_30 = local_30 + *(double *)(arg1 + 0x20);
+    iVal1 = *arg2;
+    local_28 = local_28 + *(double *)(arg1 + 0x28);
+    local_20 = local_20 + *(double *)(arg1 + 0x30);
+    local_18 = *(double *)(iVal1 + 8) - local_30;
+    local_10 = *(double *)(iVal1 + 0x10) - local_28;
+    local_8 = *(double *)(iVal1 + 0x18) - local_20;
+    fVal7 = (long double)Vec3d_Length(&local_18);
+    if (fVal7 < (long double)614.4) {
       return 0xf;
     }
   }
-  return integerValue6;
+  return iVal6;
 }

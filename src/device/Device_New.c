@@ -17,10 +17,10 @@
 
 int32_t Device_New(void)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = globalData_0094396c;
+  iVal1 = globalData_0094396c;
   *(int32_t *)(&globalData_00943704 + globalData_0094396c * 0x8c) = globalData_0094396c;
   globalData_0094396c = globalData_0094396c + 1;
-  return integerValue1;
+  return iVal1;
 }

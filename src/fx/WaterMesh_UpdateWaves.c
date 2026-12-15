@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_UpdateWaves
  * Module    : fx
- * Signature : uint32_t WaterMesh_UpdateWaves(int32_t parameter1)
+ * Signature : uint32_t WaterMesh_UpdateWaves(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "fx.h"
 
-uint32_t WaterMesh_UpdateWaves(int32_t parameter1)
+uint32_t WaterMesh_UpdateWaves(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  double *doublePointer5;
-  double *doublePointer6;
-  int32_t integerValue7;
-  int32_t integerValue8;
-  long double floatValue9;
-  long double floatValue10;
-  long double floatValue11;
-  uint64_t localValue_8;
+  uint32_t uVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  double *dPtr5;
+  double *dPtr6;
+  int32_t iVal7;
+  int32_t iVal8;
+  long double fVal9;
+  long double fVal10;
+  long double fVal11;
+  uint64_t local_8;
 
-  integerValue3 = parameter1;
-  unsignedValue1 = *(uint32_t *)(parameter1 + 0x4ab0);
-  integerValue7 = 1;
-  doublePointer5 = (double *)(parameter1 + 0x48c0);
-  igi_subpiece32((const void *)&(localValue_8), 0) = (uint32_t)(int64_t)ROUND((float)unsignedValue1 * 0.703);
-  unsignedValue4 = (uint32_t)localValue_8;
-  floatValue9 = (long double)(int32_t)(uint32_t)localValue_8;
+  iVal3 = arg1;
+  uVal1 = *(uint32_t *)(arg1 + 0x4ab0);
+  iVal7 = 1;
+  dPtr5 = (double *)(arg1 + 0x48c0);
+  igi_subpiece32((const void *)&(local_8), 0) = (uint32_t)(int64_t)ROUND((float)uVal1 * 0.703);
+  uVal4 = (uint32_t)local_8;
+  fVal9 = (long double)(int32_t)(uint32_t)local_8;
   do {
-    integerValue8 = 5;
-    doublePointer6 = doublePointer5;
-    parameter1 = integerValue7;
+    iVal8 = 5;
+    dPtr6 = dPtr5;
+    arg1 = iVal7;
     do {
-      unsignedValue2 = *(uint32_t *)(integerValue3 + 0x4aa8);
-      floatValue10 = (long double)parameter1;
-      doublePointer5 = doublePointer6 + 2;
-      localValue_8 = (uint64_t)(unsignedValue2 % unsignedValue1);
-      parameter1 = parameter1 + integerValue7;
-      integerValue8 = integerValue8 + -1;
-      floatValue11 = (long double)fsin(floatValue10 * (long double)0.5 +
-                             ((long double)localValue_8 / (long double)(int32_t)unsignedValue1) * (long double)6.283185307179586);
-      doublePointer6[-1] = (double)(floatValue11 * (long double)*(float *)(integerValue3 + 0x4a88));
-      floatValue10 = (long double)fsin(floatValue10 * (long double)0.5 +
-                             ((long double)((unsignedValue2 + 0xbd) % unsignedValue4) / floatValue9) *
+      uVal2 = *(uint32_t *)(iVal3 + 0x4aa8);
+      fVal10 = (long double)arg1;
+      dPtr5 = dPtr6 + 2;
+      local_8 = (uint64_t)(uVal2 % uVal1);
+      arg1 = arg1 + iVal7;
+      iVal8 = iVal8 + -1;
+      fVal11 = (long double)fsin(fVal10 * (long double)0.5 +
+                             ((long double)local_8 / (long double)(int32_t)uVal1) * (long double)6.283185307179586);
+      dPtr6[-1] = (double)(fVal11 * (long double)*(float *)(iVal3 + 0x4a88));
+      fVal10 = (long double)fsin(fVal10 * (long double)0.5 +
+                             ((long double)((uVal2 + 0xbd) % uVal4) / fVal9) *
                              (long double)6.283185307179586);
-      *doublePointer6 = (double)(floatValue10 * (long double)*(float *)(integerValue3 + 0x4a88));
-      doublePointer6 = doublePointer5;
-    } while (integerValue8 != 0);
-    integerValue7 = integerValue7 + 1;
-  } while (integerValue7 < 6);
-  return unsignedValue2 / unsignedValue1;
+      *dPtr6 = (double)(fVal10 * (long double)*(float *)(iVal3 + 0x4a88));
+      dPtr6 = dPtr5;
+    } while (iVal8 != 0);
+    iVal7 = iVal7 + 1;
+  } while (iVal7 < 6);
+  return uVal2 / uVal1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AreaActivate_Delete
  * Module    : world
- * Signature : void AreaActivate_Delete(int32_t parameter1)
+ * Signature : void AreaActivate_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "world.h"
 
-void AreaActivate_Delete(int32_t parameter1)
+void AreaActivate_Delete(int32_t arg1)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = Task_GetId(parameter1);
-  if (-1 < integerValue1) {
-    integerValue1 = Level_GetDeactivateEvent();
-    (*(CodePointer *)(&globalData_00a96ae0)[integerValue1 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])(parameter1);
+  iVal1 = Task_GetId(arg1);
+  if (-1 < iVal1) {
+    iVal1 = Level_GetDeactivateEvent();
+    (*(CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
   }
-  if (*(int32_t *)(parameter1 + 0xb0) != 0) {
-    Mem_Free(*(int32_t *)(parameter1 + 0xb0));
-    *(uint32_t *)(parameter1 + 0xb0) = 0;
+  if (*(int32_t *)(arg1 + 0xb0) != 0) {
+    Mem_Free(*(int32_t *)(arg1 + 0xb0));
+    *(uint32_t *)(arg1 + 0xb0) = 0;
   }
   return;
 }

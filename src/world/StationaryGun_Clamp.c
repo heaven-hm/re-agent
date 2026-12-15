@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Clamp
  * Module    : world
- * Signature : void StationaryGun_Clamp(int32_t parameter1)
+ * Signature : void StationaryGun_Clamp(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "world.h"
 
-void StationaryGun_Clamp(int32_t parameter1)
+void StationaryGun_Clamp(int32_t arg1)
 {
-  float floatValue1;
-  float floatValue2;
+  float fVal1;
+  float fVal2;
 
-  floatValue1 = *(float *)(parameter1 + 0x1e4) * 0.017453292;
-  if (floatValue1 <= *(float *)(parameter1 + 0x1f8)) {
-    floatValue1 = *(float *)(parameter1 + 0x1e0) * 0.017453292;
-    if (floatValue1 < *(float *)(parameter1 + 0x1f8)) {
-      *(float *)(parameter1 + 0x1f8) = floatValue1;
+  fVal1 = *(float *)(arg1 + 0x1e4) * 0.017453292;
+  if (fVal1 <= *(float *)(arg1 + 0x1f8)) {
+    fVal1 = *(float *)(arg1 + 0x1e0) * 0.017453292;
+    if (fVal1 < *(float *)(arg1 + 0x1f8)) {
+      *(float *)(arg1 + 0x1f8) = fVal1;
     }
   }
   else {
-    *(float *)(parameter1 + 0x1f8) = floatValue1;
+    *(float *)(arg1 + 0x1f8) = fVal1;
   }
-  floatValue1 = *(float *)(parameter1 + 0x1e8) * 0.017453292;
-  if (floatValue1 < 6.2831855) {
-    floatValue2 = -*(float *)(parameter1 + 0x1e8) * 0.017453292;
-    if (*(float *)(parameter1 + 0x1fc) < floatValue2) {
-      *(float *)(parameter1 + 0x1fc) = floatValue2;
+  fVal1 = *(float *)(arg1 + 0x1e8) * 0.017453292;
+  if (fVal1 < 6.2831855) {
+    fVal2 = -*(float *)(arg1 + 0x1e8) * 0.017453292;
+    if (*(float *)(arg1 + 0x1fc) < fVal2) {
+      *(float *)(arg1 + 0x1fc) = fVal2;
       return;
     }
-    if (floatValue1 < *(float *)(parameter1 + 0x1fc)) {
-      *(float *)(parameter1 + 0x1fc) = floatValue1;
+    if (fVal1 < *(float *)(arg1 + 0x1fc)) {
+      *(float *)(arg1 + 0x1fc) = fVal1;
     }
   }
   return;

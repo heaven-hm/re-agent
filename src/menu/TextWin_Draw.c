@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_Draw
  * Module    : menu
- * Signature : void TextWin_Draw(int32_t *parameter1)
+ * Signature : void TextWin_Draw(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void TextWin_Draw(int32_t *parameter1)
+void TextWin_Draw(int32_t *arg1)
 {
-  if ((parameter1[1] != 0) && (*parameter1 != 0)) {
-    Grid_Draw(*parameter1,(float)parameter1[2],(float)parameter1[3],0x43000000,0x43000000,0x43000000,
-              0x3f800000,0x3f800000,0,parameter1[8]);
+  if ((arg1[1] != 0) && (*arg1 != 0)) {
+    Grid_Draw(*arg1,(float)arg1[2],(float)arg1[3],0x43000000,0x43000000,0x43000000,
+              0x3f800000,0x3f800000,0,arg1[8]);
   }
   return;
 }

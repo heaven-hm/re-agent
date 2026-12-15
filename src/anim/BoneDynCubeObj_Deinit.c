@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_Deinit
  * Module    : anim
- * Signature : void BoneDynCubeObj_Deinit(int32_t parameter1)
+ * Signature : void BoneDynCubeObj_Deinit(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "anim.h"
 
-void BoneDynCubeObj_Deinit(int32_t parameter1)
+void BoneDynCubeObj_Deinit(int32_t arg1)
 {
-  BoneObj_Free(parameter1 + 0x68);
+  BoneObj_Free(arg1 + 0x68);
   return;
 }

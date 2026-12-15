@@ -3,7 +3,7 @@
  *
  * Name      : crt_free
  * Module    : core
- * Signature : void crt_free(LPVOID parameter1)
+ * Signature : void crt_free(LPVOID arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "core.h"
 
-void crt_free(LPVOID parameter1)
+void crt_free(LPVOID arg1)
 {
   LPVOID lpMem;
-  int32_t integerValue1;
-  uint32_t localValue_8;
+  int32_t iVal1;
+  uint32_t local_8;
 
-  lpMem = parameter1;
-  if (parameter1 != (LPVOID)0x0) {
+  lpMem = arg1;
+  if (arg1 != (LPVOID)0x0) {
     if (globalData_00c3242c == 3) {
-      integerValue1 = Unresolved_004AAD90(parameter1);
-      if (integerValue1 != 0) {
-        Unresolved_004AADBB(integerValue1);
+      iVal1 = Unresolved_004AAD90(arg1);
+      if (iVal1 != 0) {
+        Unresolved_004AADBB(iVal1);
         return;
       }
     }
     else if ((globalData_00c3242c == 2) &&
-            (integerValue1 = Unresolved_004AB7F5(parameter1,&localValue_8,&parameter1), integerValue1 != 0)) {
-      Unresolved_004AB84C(localValue_8,parameter1,integerValue1);
+            (iVal1 = Unresolved_004AB7F5(arg1,&local_8,&arg1), iVal1 != 0)) {
+      Unresolved_004AB84C(local_8,arg1,iVal1);
       return;
     }
     HeapFree(globalData_00c32428,0,lpMem);

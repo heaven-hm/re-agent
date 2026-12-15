@@ -3,7 +3,7 @@
  *
  * Name      : Rain_Free
  * Module    : fx
- * Signature : void Rain_Free(int32_t parameter1)
+ * Signature : void Rain_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "fx.h"
 
-void Rain_Free(int32_t parameter1)
+void Rain_Free(int32_t arg1)
 {
   globalData_006e5bd0 = 0;
-  (**(CodePointer **)(**(int32_t **)(parameter1 + 0x56cc) + 8))(*(int32_t **)(parameter1 + 0x56cc));
-  DynCube_ListRemove(parameter1,parameter1,0);
-  QTask_FindType(parameter1);
+  (**(CodePointer **)(**(int32_t **)(arg1 + 0x56cc) + 8))(*(int32_t **)(arg1 + 0x56cc));
+  DynCube_ListRemove(arg1,arg1,0);
+  QTask_FindType(arg1);
   return;
 }

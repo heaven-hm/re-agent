@@ -3,7 +3,7 @@
  *
  * Name      : Spas12_Create
  * Module    : misc
- * Signature : void Spas12_Create(int32_t parameter1)
+ * Signature : void Spas12_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "misc.h"
 
-void Spas12_Create(int32_t parameter1)
+void Spas12_Create(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Gun_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue1 & 0xffff])(parameter1,0);
-  *(uint32_t *)(parameter1 + 0x104) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 0);
-  *(uint32_t *)(parameter1 + 0x108) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 4);
-  *(uint32_t *)(parameter1 + 0x10c) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 8);
-  *(uint32_t *)(parameter1 + 0x110) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 12);
-  *(char *)(parameter1 + 0x114) = string_WEAPON_ID_SPAS12_00540394[0x10];
+  uVal1 = Gun_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[uVal1 & 0xffff])(arg1,0);
+  *(uint32_t *)(arg1 + 0x104) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 0);
+  *(uint32_t *)(arg1 + 0x108) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 4);
+  *(uint32_t *)(arg1 + 0x10c) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 8);
+  *(uint32_t *)(arg1 + 0x110) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 12);
+  *(char *)(arg1 + 0x114) = string_WEAPON_ID_SPAS12_00540394[0x10];
   return;
 }

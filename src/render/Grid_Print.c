@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Print
  * Module    : render
- * Signature : void Grid_Print(int32_t parameter1,uint8_t *parameter2,int32_t parameter3,int32_t parameter4)
+ * Signature : void Grid_Print(int32_t arg1,uint8_t *arg2,int32_t arg3,int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "render.h"
 
-void Grid_Print(int32_t parameter1,uint8_t *parameter2,int32_t parameter3,int32_t parameter4)
+void Grid_Print(int32_t arg1,uint8_t *arg2,int32_t arg3,int32_t arg4)
 {
-  int32_t integerValue1;
-  uint8_t *unsignedPointer2;
-  uint8_t byteValue3;
+  int32_t iVal1;
+  uint8_t *uPtr2;
+  uint8_t bVal3;
 
-  integerValue1 = *(int32_t *)(*(int32_t *)(parameter1 + 8) + 0xc);
-  byteValue3 = *parameter2;
-  if (byteValue3 != 0) {
-    unsignedPointer2 = (uint8_t *)(parameter1 + 0x10 + *(int16_t *)(parameter1 + 4) * parameter4 + parameter3);
+  iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 8) + 0xc);
+  bVal3 = *arg2;
+  if (bVal3 != 0) {
+    uPtr2 = (uint8_t *)(arg1 + 0x10 + *(int16_t *)(arg1 + 4) * arg4 + arg3);
     do {
-      parameter2 = parameter2 + 1;
-      *unsignedPointer2 = *(uint8_t *)((uint32_t)byteValue3 + integerValue1 + 0x10);
-      byteValue3 = *parameter2;
-      unsignedPointer2 = unsignedPointer2 + 1;
-    } while (byteValue3 != 0);
+      arg2 = arg2 + 1;
+      *uPtr2 = *(uint8_t *)((uint32_t)bVal3 + iVal1 + 0x10);
+      bVal3 = *arg2;
+      uPtr2 = uPtr2 + 1;
+    } while (bVal3 != 0);
   }
-  Grid_UpdateRow(parameter1,parameter4);
+  Grid_UpdateRow(arg1,arg4);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : NodeCriteria_Unregister
  * Module    : misc
- * Signature : void NodeCriteria_Unregister(uint32_t parameter1)
+ * Signature : void NodeCriteria_Unregister(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "misc.h"
 
-void NodeCriteria_Unregister(uint32_t parameter1)
+void NodeCriteria_Unregister(uint32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint8_t byteValue2;
+  uint32_t *uPtr1;
+  uint8_t bVal2;
 
-  byteValue2 = 0;
-  unsignedPointer1 = &globalData_00a800fc;
+  bVal2 = 0;
+  uPtr1 = &globalData_00a800fc;
   do {
-    if ((parameter1 & 1 << (byteValue2 & 0x1f)) != 0) {
-      Script_UnregisterSymbol(*unsignedPointer1);
-      *(uint8_t *)(unsignedPointer1 + -1) = 0;
-      *unsignedPointer1 = 0;
+    if ((arg1 & 1 << (bVal2 & 0x1f)) != 0) {
+      Script_UnregisterSymbol(*uPtr1);
+      *(uint8_t *)(uPtr1 + -1) = 0;
+      *uPtr1 = 0;
     }
-    unsignedPointer1 = unsignedPointer1 + 2;
-    byteValue2 = byteValue2 + 1;
-  } while ((int32_t)unsignedPointer1 < 0xa801fc);
+    uPtr1 = uPtr1 + 2;
+    bVal2 = bVal2 + 1;
+  } while ((int32_t)uPtr1 < 0xa801fc);
   return;
 }

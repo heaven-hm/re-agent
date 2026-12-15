@@ -3,7 +3,7 @@
  *
  * Name      : Sound_GetDuration
  * Module    : sound
- * Signature : long double Sound_GetDuration(uint32_t parameter1,uint32_t parameter2)
+ * Signature : long double Sound_GetDuration(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "sound.h"
 
-long double Sound_GetDuration(uint32_t parameter1,uint32_t parameter2)
+long double Sound_GetDuration(uint32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
   if (globalData_006840e9 == '\0') {
     return (long double)0.0;
   }
-  integerValue1 = Sound_Find(parameter1,parameter2);
-  if (integerValue1 == 0) {
+  iVal1 = Sound_Find(arg1,arg2);
+  if (iVal1 == 0) {
     return (long double)0.0;
   }
-  return (long double)*(uint32_t *)(integerValue1 + 0x20) / (long double)*(int32_t *)(integerValue1 + 0x1c);
+  return (long double)*(uint32_t *)(iVal1 + 0x20) / (long double)*(int32_t *)(iVal1 + 0x1c);
 }

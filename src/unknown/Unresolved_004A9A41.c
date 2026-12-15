@@ -17,29 +17,32 @@
 
 void Unresolved_004A9A41(void)
 {
-  uint8_t extraOutputRegister;
-  uint8_t byteValue1;
-  int32_t unaffectedRegister;
-  long double floatValue2;
+  uint8_t extraOutDL;
+  uint8_t extraOutDL00;
+  uint8_t bVal1;
+  int32_t unaffEBP;
+  long double fVal2;
+  unkbyte10 extraOutST1;
+  unkbyte10 extraOutST100;
   unkbyte10 Var3;
 
-  *(uint8_t *)(unaffectedRegister + -0x90) = 0xfe;
-  floatValue2 = (long double)Unresolved_004A9B8E();
-  floatValue2 = (long double)1 + floatValue2;
-  byteValue1 = extraOutputRegister;
-  Var3 = extraOutputRegister;
-  if ((*(uint8_t *)(unaffectedRegister + -0x9f) & 1) != 0) {
+  *(uint8_t *)(unaffEBP + -0x90) = 0xfe;
+  fVal2 = (long double)Unresolved_004A9B8E();
+  fVal2 = (long double)1 + fVal2;
+  bVal1 = extraOutDL;
+  Var3 = extraOutST1;
+  if ((*(uint8_t *)(unaffEBP + -0x9f) & 1) != 0) {
     if (globalData_0093605c == 1) {
-      floatValue2 = (long double)Unresolved_004A9491();
-      byteValue1 = extraOutputRegister;
-      Var3 = extraOutputRegister;
+      fVal2 = (long double)Unresolved_004A9491();
+      bVal1 = extraOutDL00;
+      Var3 = extraOutST100;
     }
     else {
-      floatValue2 = (long double)1 / floatValue2;
+      fVal2 = (long double)1 / fVal2;
     }
   }
-  if ((byteValue1 & 0x40) == 0) {
-    fscale(floatValue2,Var3);
+  if ((bVal1 & 0x40) == 0) {
+    fscale(fVal2,Var3);
   }
   Unresolved_004A8BC8();
   return;

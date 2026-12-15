@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Detect
  * Module    : world
- * Signature : void StationaryGun_Detect(int32_t parameter1,uint8_t *parameter2)
+ * Signature : void StationaryGun_Detect(int32_t arg1,uint8_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "world.h"
 
-void StationaryGun_Detect(int32_t parameter1,uint8_t *parameter2)
+void StationaryGun_Detect(int32_t arg1,uint8_t *arg2)
 {
-  if ((((*(int32_t *)(parameter2 + 8) == parameter1) || (*(int32_t *)(parameter2 + 8) == *(int32_t *)(parameter1 + 0x208)))
-      || (*(int32_t *)(parameter2 + 0xc) == parameter1)) ||
-     (*(int32_t *)(parameter2 + 0xc) == *(int32_t *)(parameter1 + 0x208))) {
-    *parameter2 = 0;
+  if ((((*(int32_t *)(arg2 + 8) == arg1) || (*(int32_t *)(arg2 + 8) == *(int32_t *)(arg1 + 0x208)))
+      || (*(int32_t *)(arg2 + 0xc) == arg1)) ||
+     (*(int32_t *)(arg2 + 0xc) == *(int32_t *)(arg1 + 0x208))) {
+    *arg2 = 0;
     return;
   }
-  *parameter2 = 1;
+  *arg2 = 1;
   return;
 }

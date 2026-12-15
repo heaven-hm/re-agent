@@ -3,7 +3,7 @@
  *
  * Name      : Plane_GetInputInfo
  * Module    : vehicle
- * Signature : void Plane_GetInputInfo(uint32_t parameter1,int32_t *parameter2)
+ * Signature : void Plane_GetInputInfo(uint32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "vehicle.h"
 
-void Plane_GetInputInfo(uint32_t parameter1,int32_t *parameter2)
+void Plane_GetInputInfo(uint32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = *parameter2;
-  if ((integerValue1 < 0) || (9 < integerValue1)) {
-    parameter2[1] = 0;
+  iVal1 = *arg2;
+  if ((iVal1 < 0) || (9 < iVal1)) {
+    arg2[1] = 0;
     return;
   }
-  parameter2[1] = (int32_t)(&globalPointer_string_dAlpha_0053bef0 + integerValue1 * 4);
+  arg2[1] = (int32_t)(&globalPointer_string_dAlpha_0053bef0 + iVal1 * 4);
   return;
 }

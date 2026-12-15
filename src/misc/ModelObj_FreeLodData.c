@@ -3,7 +3,7 @@
  *
  * Name      : ModelObj_FreeLodData
  * Module    : misc
- * Signature : void ModelObj_FreeLodData(int32_t *parameter1)
+ * Signature : void ModelObj_FreeLodData(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "misc.h"
 
-void ModelObj_FreeLodData(int32_t *parameter1)
+void ModelObj_FreeLodData(int32_t *arg1)
 {
-  char characterValue1;
-  int32_t integerValue2;
+  char cVal1;
+  int32_t iVal2;
 
-  characterValue1 = Mem_GetMode();
-  if (characterValue1 == '\0') {
+  cVal1 = Mem_GetMode();
+  if (cVal1 == '\0') {
     Mem_SetDefaultMode();
   }
-  integerValue2 = 5;
+  iVal2 = 5;
   do {
-    if (*parameter1 != 0) {
-      Mem_Free(*parameter1);
-      *parameter1 = 0;
+    if (*arg1 != 0) {
+      Mem_Free(*arg1);
+      *arg1 = 0;
     }
-    parameter1 = parameter1 + 1;
-    integerValue2 = integerValue2 + -1;
-  } while (integerValue2 != 0);
-  if (characterValue1 == '\0') {
+    arg1 = arg1 + 1;
+    iVal2 = iVal2 + -1;
+  } while (iVal2 != 0);
+  if (cVal1 == '\0') {
     Mem_ClearMode();
     return;
   }

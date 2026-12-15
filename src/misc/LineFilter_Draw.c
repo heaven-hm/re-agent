@@ -3,7 +3,7 @@
  *
  * Name      : LineFilter_Draw
  * Module    : misc
- * Signature : void LineFilter_Draw(int32_t parameter1)
+ * Signature : void LineFilter_Draw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "misc.h"
 
-void LineFilter_Draw(int32_t parameter1)
+void LineFilter_Draw(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint8_t stackArray_10 [4];
-  uint32_t stackUnsignedValue_c;
-  int32_t stackIntegerValue_4;
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint8_t stackArr_10 [4];
+  uint32_t stackU_c;
+  int32_t stackI_4;
 
-  if (*(int32_t *)(parameter1 + 0x34) == 0) {
-    stackUnsignedValue_c = globalData_00936014;
-    stackIntegerValue_4 = parameter1;
-    LineFilter_DrawPrim(stackArray_10);
+  if (*(int32_t *)(arg1 + 0x34) == 0) {
+    stackU_c = globalData_00936014;
+    stackI_4 = arg1;
+    LineFilter_DrawPrim(stackArr_10);
     return;
   }
-  integerValue2 = SortRender_Add(LineFilter_DrawPrim,0x10,*(uint32_t *)(parameter1 + 0x2c));
-  unsignedValue1 = globalData_00936014;
-  *(int32_t *)(integerValue2 + 0xc) = parameter1;
-  *(uint32_t *)(integerValue2 + 4) = unsignedValue1;
+  iVal2 = SortRender_Add(LineFilter_DrawPrim,0x10,*(uint32_t *)(arg1 + 0x2c));
+  uVal1 = globalData_00936014;
+  *(int32_t *)(iVal2 + 0xc) = arg1;
+  *(uint32_t *)(iVal2 + 4) = uVal1;
   return;
 }

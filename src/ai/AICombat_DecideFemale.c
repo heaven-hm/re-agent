@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_DecideFemale
  * Module    : ai
- * Signature : char AICombat_DecideFemale(int32_t *parameter1,int32_t parameter2)
+ * Signature : char AICombat_DecideFemale(int32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.286, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,62 +15,62 @@
  */
 #include "ai.h"
 
-char AICombat_DecideFemale(int32_t *parameter1,int32_t parameter2)
+char AICombat_DecideFemale(int32_t *arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  int32_t integerValue3;
-  char characterValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  int32_t iVal3;
+  char cVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
 
-  integerValue3 = parameter2;
-  pointerValue2 = parameter1;
-  integerValue1 = parameter1[0xf79];
-  integerValue6 = *(int32_t *)(parameter2 + 0x18);
-  *(uint32_t *)(parameter2 + 0x18) = 0;
-  AITarget_SetState(parameter1[0xeaa],parameter1,0xffffffff);
-  if (pointerValue2[0xf7a] == -1) {
-    unsignedValue5 = Graph_GetNode(pointerValue2[0xedb],pointerValue2[0xf8b],0x33333333,0x3fd33333,0);
-    unsignedValue5 = DynCubeObj_GetPosition(pointerValue2[5],unsignedValue5);
-    characterValue4 = Graph_IsInNode(unsignedValue5);
-    if (characterValue4 == '\0') {
+  iVal3 = arg2;
+  ptrVal2 = arg1;
+  iVal1 = arg1[0xf79];
+  iVal6 = *(int32_t *)(arg2 + 0x18);
+  *(uint32_t *)(arg2 + 0x18) = 0;
+  AITarget_SetState(arg1[0xeaa],arg1,0xffffffff);
+  if (ptrVal2[0xf7a] == -1) {
+    uVal5 = Graph_GetNode(ptrVal2[0xedb],ptrVal2[0xf8b],0x33333333,0x3fd33333,0);
+    uVal5 = DynCubeObj_GetPosition(ptrVal2[5],uVal5);
+    cVal4 = Graph_IsInNode(uVal5);
+    if (cVal4 == '\0') {
       return '\x04';
     }
   }
-  if (*(char *)(integerValue1 + 0x29) == '\0') {
-    integerValue6 = integerValue6 + 1;
-    *(int32_t *)(integerValue3 + 0x18) = integerValue6;
-    if (0xf < integerValue6 % 0x1e) {
-      parameter1 = (int32_t *)0x0;
-      AICombat_FindCover(&parameter1,pointerValue2,0,5);
-      if ((parameter1 != (int32_t *)0x0) && (*parameter1 != pointerValue2[0xf8b])) {
-        *(uint8_t *)(pointerValue2 + 0xf7c) = 0;
-        pointerValue2[0xf7a] = *parameter1;
-        *(uint32_t *)(integerValue3 + 0x18) = 0;
+  if (*(char *)(iVal1 + 0x29) == '\0') {
+    iVal6 = iVal6 + 1;
+    *(int32_t *)(iVal3 + 0x18) = iVal6;
+    if (0xf < iVal6 % 0x1e) {
+      arg1 = (int32_t *)0x0;
+      AICombat_FindCover(&arg1,ptrVal2,0,5);
+      if ((arg1 != (int32_t *)0x0) && (*arg1 != ptrVal2[0xf8b])) {
+        *(uint8_t *)(ptrVal2 + 0xf7c) = 0;
+        ptrVal2[0xf7a] = *arg1;
+        *(uint32_t *)(iVal3 + 0x18) = 0;
         return '\x05';
       }
     }
-    return (pointerValue2[0xf54] < *(int32_t *)(integerValue3 + 0x18)) + '\x06';
+    return (ptrVal2[0xf54] < *(int32_t *)(iVal3 + 0x18)) + '\x06';
   }
-  integerValue6 = HumanAI_GetGunAmmo(pointerValue2);
-  if (integerValue6 == 0) {
-    AITarget_SetState(pointerValue2[0xeaa],pointerValue2,1);
+  iVal6 = HumanAI_GetGunAmmo(ptrVal2);
+  if (iVal6 == 0) {
+    AITarget_SetState(ptrVal2[0xeaa],ptrVal2,1);
     return '\0';
   }
-  if (*(double *)(pointerValue2 + 0xf70) < *(double *)(integerValue3 + 8)) {
-    parameter1 = (int32_t *)0x0;
-    AICombat_FindCover(&parameter1,pointerValue2,1,5);
-    if ((parameter1 != (int32_t *)0x0) && (*parameter1 != pointerValue2[0xf8b])) {
-      pointerValue2[0xf7a] = *parameter1;
+  if (*(double *)(ptrVal2 + 0xf70) < *(double *)(iVal3 + 8)) {
+    arg1 = (int32_t *)0x0;
+    AICombat_FindCover(&arg1,ptrVal2,1,5);
+    if ((arg1 != (int32_t *)0x0) && (*arg1 != ptrVal2[0xf8b])) {
+      ptrVal2[0xf7a] = *arg1;
       return '\x05';
     }
   }
-  integerValue6 = AITarget_CountState(pointerValue2[0xeaa],0);
-  if (integerValue6 < 3) {
-    AITarget_SetState(pointerValue2[0xeaa],pointerValue2,0);
+  iVal6 = AITarget_CountState(ptrVal2[0xeaa],0);
+  if (iVal6 < 3) {
+    AITarget_SetState(ptrVal2[0xeaa],ptrVal2,0);
     return '\x02';
   }
-  AITarget_SetState(pointerValue2[0xeaa],pointerValue2,2);
+  AITarget_SetState(ptrVal2[0xeaa],ptrVal2,2);
   return '\x06';
 }

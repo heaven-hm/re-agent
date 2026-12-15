@@ -3,7 +3,7 @@
  *
  * Name      : AIAction_PlaySound
  * Module    : ai
- * Signature : void AIAction_PlaySound(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void AIAction_PlaySound(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "ai.h"
 
-void AIAction_PlaySound(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void AIAction_PlaySound(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint8_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint8_t **unsignedPointerPointer4;
-  uint8_t *stackArrayOfPointers_18 [6];
+  uint8_t uVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint8_t **uPtrPtr4;
+  uint8_t *stackPtrArr_18 [6];
 
-  integerValue2 = HumanAI_AllocParam(globalData_005bda58);
-  Script_GetArgString(parameter3,0,integerValue2 + 8,0x20);
-  unsignedValue1 = Script_GetArgInt(parameter3,1);
-  *(uint8_t *)(integerValue2 + 0x28) = unsignedValue1;
-  unsignedValue3 = Script_GetArgInt(parameter3,2);
-  HumanAI_PushAction(AIPlaySound_Start,integerValue2,unsignedValue3);
-  stackArrayOfPointers_18[0] = (uint8_t *)0x3;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x40080000;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer4 = stackArrayOfPointers_18;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *parameter1 = *unsignedPointerPointer4;
-    unsignedPointerPointer4 = unsignedPointerPointer4 + 1;
-    parameter1 = parameter1 + 1;
+  iVal2 = HumanAI_AllocParam(globalData_005bda58);
+  Script_GetArgString(arg3,0,iVal2 + 8,0x20);
+  uVal1 = Script_GetArgInt(arg3,1);
+  *(uint8_t *)(iVal2 + 0x28) = uVal1;
+  uVal3 = Script_GetArgInt(arg3,2);
+  HumanAI_PushAction(AIPlaySound_Start,iVal2,uVal3);
+  stackPtrArr_18[0] = (uint8_t *)0x3;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x40080000;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr4 = stackPtrArr_18;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *arg1 = *uPtrPtr4;
+    uPtrPtr4 = uPtrPtr4 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

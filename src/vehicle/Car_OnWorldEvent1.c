@@ -3,7 +3,7 @@
  *
  * Name      : Car_OnWorldEvent1
  * Module    : vehicle
- * Signature : void Car_OnWorldEvent1(int32_t parameter1,uint32_t parameter2)
+ * Signature : void Car_OnWorldEvent1(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "vehicle.h"
 
-void Car_OnWorldEvent1(int32_t parameter1,uint32_t parameter2)
+void Car_OnWorldEvent1(int32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
+  uint32_t uVal1;
+  uint32_t uVal2;
 
-  if (*(char *)(parameter1 + 0x2ed5) == '\0') {
-    unsignedValue1 = World_GetEvent1();
-    unsignedValue2 = Vehicle_GetType();
-    (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue1 & 0xff) * 0x180 + (unsignedValue2 & 0xffff)])(parameter1,parameter2);
-    if (*(int32_t *)(parameter1 + 0x748) != 0) {
-      QTask_FindType(*(int32_t *)(parameter1 + 0x748));
-      *(uint32_t *)(parameter1 + 0x748) = 0;
+  if (*(char *)(arg1 + 0x2ed5) == '\0') {
+    uVal1 = World_GetEvent1();
+    uVal2 = Vehicle_GetType();
+    (*(CodePointer *)(&globalData_00a96ae0)[(uVal1 & 0xff) * 0x180 + (uVal2 & 0xffff)])(arg1,arg2);
+    if (*(int32_t *)(arg1 + 0x748) != 0) {
+      QTask_FindType(*(int32_t *)(arg1 + 0x748));
+      *(uint32_t *)(arg1 + 0x748) = 0;
     }
   }
   return;

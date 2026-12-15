@@ -17,10 +17,10 @@
 
 void AnimTask_Open(void)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = EditorRigidObj_GetType(0,0);
-  globalData_0054e1d8 = TaskType_New(string_AnimTask_0054e1f4,0x20160,unsignedValue1);
+  uVal1 = EditorRigidObj_GetType(0,0);
+  globalData_0054e1d8 = TaskType_New(string_AnimTask_0054e1f4,0x20160,uVal1);
   globalData_0054e1da = QTask_UnableToAllocateEven(0);
   globalData_0054e1db = QTask_UnableToAllocateEven(0);
   globalData_0054e1dc = QTask_UnableToAllocateEven(0);
@@ -29,17 +29,17 @@ void AnimTask_Open(void)
   globalData_0054e1df = QTask_UnableToAllocateEven(0);
   globalData_0054e1e0 = QTask_UnableToAllocateEven(0);
   globalData_0054e1e4 = ParamType_New(string_AnimData_0054e1e8,0xffffffff);
-  unsignedValue1 = ParamOp_Parse(AnimData_Parse);
-  ParamType_SetOp(globalData_0054e1e4,unsignedValue1);
-  unsignedValue1 = ParamOp_Format(Task_Nothing);
-  ParamType_SetOp(globalData_0054e1e4,unsignedValue1);
-  unsignedValue1 = ParamOp_Copy(AnimData_Copy);
-  ParamType_SetOp(globalData_0054e1e4,unsignedValue1);
-  unsignedValue1 = ParamOp_Paste(AnimData_Paste);
-  ParamType_SetOp(globalData_0054e1e4,unsignedValue1);
-  unsignedValue1 = ParamOp_Size(AnimData_GetSize);
-  ParamType_SetOp(globalData_0054e1e4,unsignedValue1);
-  unsignedValue1 = ParamOp_ArgCount(AnimData_ArgCount);
-  ParamType_SetOp(globalData_0054e1e4,unsignedValue1);
+  uVal1 = ParamOp_Parse(AnimData_Parse);
+  ParamType_SetOp(globalData_0054e1e4,uVal1);
+  uVal1 = ParamOp_Format(Task_Nothing);
+  ParamType_SetOp(globalData_0054e1e4,uVal1);
+  uVal1 = ParamOp_Copy(AnimData_Copy);
+  ParamType_SetOp(globalData_0054e1e4,uVal1);
+  uVal1 = ParamOp_Paste(AnimData_Paste);
+  ParamType_SetOp(globalData_0054e1e4,uVal1);
+  uVal1 = ParamOp_Size(AnimData_GetSize);
+  ParamType_SetOp(globalData_0054e1e4,uVal1);
+  uVal1 = ParamOp_ArgCount(AnimData_ArgCount);
+  ParamType_SetOp(globalData_0054e1e4,uVal1);
   return;
 }

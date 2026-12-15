@@ -3,7 +3,7 @@
  *
  * Name      : MipMapControl_ParamsChanged
  * Module    : misc
- * Signature : void MipMapControl_ParamsChanged(int32_t parameter1)
+ * Signature : void MipMapControl_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "misc.h"
 
-void MipMapControl_ParamsChanged(int32_t parameter1)
+void MipMapControl_ParamsChanged(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t stackUnsignedValue_410;
-  uint32_t stackUnsignedValue_40c;
-  uint32_t stackUnsignedValue_408;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t stackU_410;
+  uint32_t stackU_40c;
+  uint32_t stackU_408;
 
-  stackUnsignedValue_408 = 0x51ee1c;
-  integerValue1 = Direct3D_GetRenderMode();
-  stackUnsignedValue_408 = 0x51ee23;
-  integerValue2 = RenderMode_GetCurrent();
-  if (integerValue2 == integerValue1) {
-    stackUnsignedValue_408 = *(uint32_t *)(parameter1 + 0x20);
-    stackUnsignedValue_40c = 0x13;
-    stackUnsignedValue_410 = 0;
-    integerValue1 = (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114);
-    if (integerValue1 != 0) {
-      Game_DataSymbolLoad(&stackUnsignedValue_410,string_Couldn_t_set_texturestagestate_0054ef38);
-      unsignedValue3 = DDraw_GetErrorString(integerValue1);
-      Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUnsignedValue_410,unsignedValue3);
+  stackU_408 = 0x51ee1c;
+  iVal1 = Direct3D_GetRenderMode();
+  stackU_408 = 0x51ee23;
+  iVal2 = RenderMode_GetCurrent();
+  if (iVal2 == iVal1) {
+    stackU_408 = *(uint32_t *)(arg1 + 0x20);
+    stackU_40c = 0x13;
+    stackU_410 = 0;
+    iVal1 = (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114);
+    if (iVal1 != 0) {
+      Game_DataSymbolLoad(&stackU_410,string_Couldn_t_set_texturestagestate_0054ef38);
+      uVal3 = DDraw_GetErrorString(iVal1);
+      Error_Show(string_s_DirectX_error_message_s_005422a4,&stackU_410,uVal3);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );

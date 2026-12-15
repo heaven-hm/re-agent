@@ -17,23 +17,23 @@
 
 void RenderMode_Init(void)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
+  int32_t iVal1;
+  uint32_t *uPtr2;
 
-  unsignedPointer2 = &globalData_00a950a0;
-  for (integerValue1 = 0x410; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = 0;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  uPtr2 = &globalData_00a950a0;
+  for (iVal1 = 0x410; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = 0;
+    uPtr2 = uPtr2 + 1;
   }
-  unsignedPointer2 = &globalData_00a94e80;
-  for (integerValue1 = 0x82; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = 0;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  uPtr2 = &globalData_00a94e80;
+  for (iVal1 = 0x82; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = 0;
+    uPtr2 = uPtr2 + 1;
   }
-  unsignedPointer2 = &globalData_00a94a80;
-  for (integerValue1 = 0x100; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = 0;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  uPtr2 = &globalData_00a94a80;
+  for (iVal1 = 0x100; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = 0;
+    uPtr2 = uPtr2 + 1;
   }
   globalData_00942304 = 8;
   globalData_00a94a64 = 0xffffffff;

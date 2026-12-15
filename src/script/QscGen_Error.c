@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_Error
  * Module    : script
- * Signature : void QscGen_Error(uint32_t parameter1,uint8_t parameter2)
+ * Signature : void QscGen_Error(uint32_t arg1,uint8_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "script.h"
 
-void QscGen_Error(uint32_t parameter1,uint8_t parameter2)
+void QscGen_Error(uint32_t arg1,uint8_t arg2)
 {
-  uint8_t localValue_400 [1024];
+  uint8_t local_400 [1024];
 
-  String_VFormat(localValue_400,parameter1,&parameter2);
+  String_VFormat(local_400,arg1,&arg2);
   globalData_00a442c8 = globalData_00a442c8 + 1;
   if (globalData_00a442c4 != (CodePointer *)0x0) {
-    (*globalData_00a442c4)(localValue_400,globalData_00a442b4);
+    (*globalData_00a442c4)(local_400,globalData_00a442b4);
     return;
   }
-  Error_Show(localValue_400);
+  Error_Show(local_400);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

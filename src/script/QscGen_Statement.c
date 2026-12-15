@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_Statement
  * Module    : script
- * Signature : void QscGen_Statement(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void QscGen_Statement(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,74 +15,74 @@
  */
 #include "script.h"
 
-void QscGen_Statement(uint32_t parameter1,uint32_t *parameter2)
+void QscGen_Statement(uint32_t arg1,uint32_t *arg2)
 {
-  int32_t *pointerValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
-  uint32_t *unsignedPointer4;
-  uint32_t *unsignedPointer5;
-  int32_t *pointerValue6;
-  int32_t *pointerValue7;
-  uint8_t localValue_40 [64];
+  int32_t *ptrVal1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
+  uint32_t *uPtr4;
+  uint32_t *uPtr5;
+  int32_t *ptrVal6;
+  int32_t *ptrVal7;
+  uint8_t local_40 [64];
 
-  switch(parameter2[2]) {
+  switch(arg2[2]) {
   case 1:
-    pointerValue7 = (int32_t *)parameter2[3];
-    pointerValue1 = (int32_t *)*pointerValue7;
-    if ((int32_t *)*pointerValue7 != (int32_t *)0x0) {
+    ptrVal7 = (int32_t *)arg2[3];
+    ptrVal1 = (int32_t *)*ptrVal7;
+    if ((int32_t *)*ptrVal7 != (int32_t *)0x0) {
       do {
-        pointerValue6 = pointerValue1;
-        QscGen_Statement(parameter1,pointerValue7);
-        pointerValue1 = (int32_t *)*pointerValue6;
-        pointerValue7 = pointerValue6;
-      } while (pointerValue1 != (int32_t *)0x0);
+        ptrVal6 = ptrVal1;
+        QscGen_Statement(arg1,ptrVal7);
+        ptrVal1 = (int32_t *)*ptrVal6;
+        ptrVal7 = ptrVal6;
+      } while (ptrVal1 != (int32_t *)0x0);
       return;
     }
     break;
   case 2:
-    QscGen_Expression(parameter1,parameter2[3]);
-    QscGen_WriteOpcode(0x15,parameter1);
-    QscGen_MakeLabel(localValue_40,&globalData_005479f0,parameter2);
-    QscGen_WriteText(parameter1,localValue_40);
-    QscGen_WriteNewline(parameter1);
-    QscGen_Statement(parameter1,parameter2[4]);
-    QscGen_WriteOpcode(0x14,parameter1);
-    QscGen_MakeLabel(localValue_40,&globalData_005479ec,parameter2);
-    QscGen_WriteText(parameter1,localValue_40);
-    QscGen_WriteNewline(parameter1);
-    unsignedPointer5 = (uint32_t *)parameter2[5];
-    unsignedPointer4 = parameter2;
-    for (unsignedPointer3 = *(uint32_t **)parameter2[5]; unsignedPointer2 = unsignedPointer5, unsignedPointer3 != (uint32_t *)0x0;
-        unsignedPointer3 = (uint32_t *)*unsignedPointer3) {
-      QscGen_MakeLabel(localValue_40,&globalData_005479f0,unsignedPointer4);
-      QscGen_WriteText(parameter1,localValue_40);
-      QscGen_WriteText(parameter1,&globalData_005479e8);
-      QscGen_WriteNewline(parameter1);
-      QscGen_Expression(parameter1,unsignedPointer2[3]);
-      QscGen_WriteOpcode(0x15,parameter1);
-      QscGen_MakeLabel(localValue_40,&globalData_005479f0,unsignedPointer2);
-      QscGen_WriteText(parameter1,localValue_40);
-      QscGen_WriteNewline(parameter1);
-      QscGen_Statement(parameter1,unsignedPointer2[4]);
-      QscGen_WriteOpcode(0x14,parameter1);
-      QscGen_MakeLabel(localValue_40,&globalData_005479ec,parameter2);
-      QscGen_WriteText(parameter1,localValue_40);
-      QscGen_WriteNewline(parameter1);
-      unsignedPointer5 = unsignedPointer3;
-      unsignedPointer4 = unsignedPointer2;
+    QscGen_Expression(arg1,arg2[3]);
+    QscGen_WriteOpcode(0x15,arg1);
+    QscGen_MakeLabel(local_40,&globalData_005479f0,arg2);
+    QscGen_WriteText(arg1,local_40);
+    QscGen_WriteNewline(arg1);
+    QscGen_Statement(arg1,arg2[4]);
+    QscGen_WriteOpcode(0x14,arg1);
+    QscGen_MakeLabel(local_40,&globalData_005479ec,arg2);
+    QscGen_WriteText(arg1,local_40);
+    QscGen_WriteNewline(arg1);
+    uPtr5 = (uint32_t *)arg2[5];
+    uPtr4 = arg2;
+    for (uPtr3 = *(uint32_t **)arg2[5]; uPtr2 = uPtr5, uPtr3 != (uint32_t *)0x0;
+        uPtr3 = (uint32_t *)*uPtr3) {
+      QscGen_MakeLabel(local_40,&globalData_005479f0,uPtr4);
+      QscGen_WriteText(arg1,local_40);
+      QscGen_WriteText(arg1,&globalData_005479e8);
+      QscGen_WriteNewline(arg1);
+      QscGen_Expression(arg1,uPtr2[3]);
+      QscGen_WriteOpcode(0x15,arg1);
+      QscGen_MakeLabel(local_40,&globalData_005479f0,uPtr2);
+      QscGen_WriteText(arg1,local_40);
+      QscGen_WriteNewline(arg1);
+      QscGen_Statement(arg1,uPtr2[4]);
+      QscGen_WriteOpcode(0x14,arg1);
+      QscGen_MakeLabel(local_40,&globalData_005479ec,arg2);
+      QscGen_WriteText(arg1,local_40);
+      QscGen_WriteNewline(arg1);
+      uPtr5 = uPtr3;
+      uPtr4 = uPtr2;
     }
-    QscGen_MakeLabel(localValue_40,&globalData_005479f0,unsignedPointer4);
-    QscGen_WriteText(parameter1,localValue_40);
-    QscGen_WriteText(parameter1,&globalData_005479e8);
-    QscGen_WriteNewline(parameter1);
-    if (parameter2[8] != 0) {
-      QscGen_Statement(parameter1,parameter2[8]);
+    QscGen_MakeLabel(local_40,&globalData_005479f0,uPtr4);
+    QscGen_WriteText(arg1,local_40);
+    QscGen_WriteText(arg1,&globalData_005479e8);
+    QscGen_WriteNewline(arg1);
+    if (arg2[8] != 0) {
+      QscGen_Statement(arg1,arg2[8]);
     }
-    QscGen_MakeLabel(localValue_40,&globalData_005479ec,parameter2);
-    QscGen_WriteText(parameter1,localValue_40);
-    QscGen_WriteText(parameter1,&globalData_005479e8);
-    QscGen_WriteNewline(parameter1);
+    QscGen_MakeLabel(local_40,&globalData_005479ec,arg2);
+    QscGen_WriteText(arg1,local_40);
+    QscGen_WriteText(arg1,&globalData_005479e8);
+    QscGen_WriteNewline(arg1);
     return;
   default:
     Error_Show(string_Internal_error_Unknown_statemen_005479b0);
@@ -90,30 +90,30 @@ void QscGen_Statement(uint32_t parameter1,uint32_t *parameter2)
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   case 4:
-    QscGen_MakeLabel(localValue_40,&globalData_005479e4,parameter2);
-    QscGen_WriteText(parameter1,localValue_40);
-    QscGen_WriteText(parameter1,&globalData_005479e8);
-    QscGen_WriteNewline(parameter1);
-    QscGen_Expression(parameter1,parameter2[3]);
-    QscGen_WriteOpcode(0x15,parameter1);
-    QscGen_MakeLabel(localValue_40,&globalData_005479e0,parameter2);
-    QscGen_WriteText(parameter1,localValue_40);
-    QscGen_WriteNewline(parameter1);
-    QscGen_Statement(parameter1,parameter2[4]);
-    QscGen_WriteOpcode(0x14,parameter1);
-    QscGen_MakeLabel(localValue_40,&globalData_005479e4,parameter2);
-    QscGen_WriteText(parameter1,localValue_40);
-    QscGen_WriteNewline(parameter1);
-    QscGen_MakeLabel(localValue_40,&globalData_005479e0,parameter2);
-    QscGen_WriteText(parameter1,localValue_40);
-    QscGen_WriteText(parameter1,&globalData_005479e8);
-    QscGen_WriteNewline(parameter1);
+    QscGen_MakeLabel(local_40,&globalData_005479e4,arg2);
+    QscGen_WriteText(arg1,local_40);
+    QscGen_WriteText(arg1,&globalData_005479e8);
+    QscGen_WriteNewline(arg1);
+    QscGen_Expression(arg1,arg2[3]);
+    QscGen_WriteOpcode(0x15,arg1);
+    QscGen_MakeLabel(local_40,&globalData_005479e0,arg2);
+    QscGen_WriteText(arg1,local_40);
+    QscGen_WriteNewline(arg1);
+    QscGen_Statement(arg1,arg2[4]);
+    QscGen_WriteOpcode(0x14,arg1);
+    QscGen_MakeLabel(local_40,&globalData_005479e4,arg2);
+    QscGen_WriteText(arg1,local_40);
+    QscGen_WriteNewline(arg1);
+    QscGen_MakeLabel(local_40,&globalData_005479e0,arg2);
+    QscGen_WriteText(arg1,local_40);
+    QscGen_WriteText(arg1,&globalData_005479e8);
+    QscGen_WriteNewline(arg1);
     return;
   case 7:
-    if (parameter2[3] != 0) {
-      QscGen_Expression(parameter1,parameter2[3]);
-      QscGen_WriteOpcode(0x12,parameter1);
-      QscGen_WriteNewline(parameter1);
+    if (arg2[3] != 0) {
+      QscGen_Expression(arg1,arg2[3]);
+      QscGen_WriteOpcode(0x12,arg1);
+      QscGen_WriteNewline(arg1);
     }
   }
   return;

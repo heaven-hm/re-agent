@@ -3,7 +3,7 @@
  *
  * Name      : SortRender_Sort
  * Module    : sortrender
- * Signature : void SortRender_Sort(uint32_t *parameter1,int32_t parameter2)
+ * Signature : void SortRender_Sort(uint32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,94 +15,94 @@
  */
 #include "sortrender.h"
 
-void SortRender_Sort(uint32_t *parameter1,int32_t parameter2)
+void SortRender_Sort(uint32_t *arg1,int32_t arg2)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t unsignedValue4;
-  uint8_t byteValue5;
-  int32_t integerValue6;
-  uint32_t unsignedValue7;
-  int32_t integerValue8;
-  uint32_t *unsignedPointer9;
-  int32_t *pointerValue10;
-  uint32_t *unsignedPointer11;
-  int32_t integerValue12;
-  int32_t localValue_1018 [256];
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t uVal4;
+  uint8_t bVal5;
+  int32_t iVal6;
+  uint32_t uVal7;
+  int32_t iVal8;
+  uint32_t *uPtr9;
+  int32_t *ptrVal10;
+  uint32_t *uPtr11;
+  int32_t iVal12;
+  int32_t local_1018 [256];
   int32_t aiStack_c18 [256];
   int32_t aiStack_818 [256];
   int32_t aiStack_418 [256];
-  uint32_t *localValue_18;
-  int32_t localValue_14;
+  uint32_t *local_18;
+  int32_t local_14;
 
   Unresolved_004A54A0();
-  pointerValue10 = localValue_1018;
-  for (integerValue6 = 0x400; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-    *pointerValue10 = 0;
-    pointerValue10 = pointerValue10 + 1;
+  ptrVal10 = local_1018;
+  for (iVal6 = 0x400; iVal6 != 0; iVal6 = iVal6 + -1) {
+    *ptrVal10 = 0;
+    ptrVal10 = ptrVal10 + 1;
   }
-  if (0 < parameter2) {
-    unsignedPointer9 = parameter1 + 2;
-    integerValue6 = parameter2;
+  if (0 < arg2) {
+    uPtr9 = arg1 + 2;
+    iVal6 = arg2;
     do {
-      unsignedValue4 = *unsignedPointer9;
-      if ((unsignedValue4 & 0x80000000) == 0) {
-        unsignedValue4 = unsignedValue4 ^ 0x7fffffff;
+      uVal4 = *uPtr9;
+      if ((uVal4 & 0x80000000) == 0) {
+        uVal4 = uVal4 ^ 0x7fffffff;
       }
-      *unsignedPointer9 = unsignedValue4;
-      unsignedPointer9 = unsignedPointer9 + 3;
-      localValue_1018[unsignedValue4 & 0xff] = localValue_1018[unsignedValue4 & 0xff] + 1;
-      unsignedValue7 = unsignedValue4 >> 8 & 0xff;
-      aiStack_c18[unsignedValue7] = aiStack_c18[unsignedValue7] + 1;
-      unsignedValue7 = unsignedValue4 >> 0x10 & 0xff;
-      aiStack_818[unsignedValue7] = aiStack_818[unsignedValue7] + 1;
-      integerValue6 = integerValue6 + -1;
-      aiStack_418[unsignedValue4 >> 0x18] = aiStack_418[unsignedValue4 >> 0x18] + 1;
-    } while (integerValue6 != 0);
+      *uPtr9 = uVal4;
+      uPtr9 = uPtr9 + 3;
+      local_1018[uVal4 & 0xff] = local_1018[uVal4 & 0xff] + 1;
+      uVal7 = uVal4 >> 8 & 0xff;
+      aiStack_c18[uVal7] = aiStack_c18[uVal7] + 1;
+      uVal7 = uVal4 >> 0x10 & 0xff;
+      aiStack_818[uVal7] = aiStack_818[uVal7] + 1;
+      iVal6 = iVal6 + -1;
+      aiStack_418[uVal4 >> 0x18] = aiStack_418[uVal4 >> 0x18] + 1;
+    } while (iVal6 != 0);
   }
-  pointerValue10 = localValue_1018;
-  integerValue6 = 4;
+  ptrVal10 = local_1018;
+  iVal6 = 4;
   do {
-    integerValue12 = 0x100;
-    integerValue8 = 0;
+    iVal12 = 0x100;
+    iVal8 = 0;
     do {
-      integerValue2 = *pointerValue10;
-      *pointerValue10 = integerValue8;
-      pointerValue10 = pointerValue10 + 1;
-      integerValue12 = integerValue12 + -1;
-      integerValue8 = integerValue8 + integerValue2;
-    } while (integerValue12 != 0);
-    integerValue6 = integerValue6 + -1;
-  } while (integerValue6 != 0);
-  localValue_14 = 0x4b7230;
+      iVal2 = *ptrVal10;
+      *ptrVal10 = iVal8;
+      ptrVal10 = ptrVal10 + 1;
+      iVal12 = iVal12 + -1;
+      iVal8 = iVal8 + iVal2;
+    } while (iVal12 != 0);
+    iVal6 = iVal6 + -1;
+  } while (iVal6 != 0);
+  local_14 = 0x4b7230;
   Unresolved_004A54A0();
-  localValue_18 = aiStack_418 + 0x102;
-  pointerValue10 = localValue_1018;
-  byteValue5 = 0;
-  localValue_14 = 4;
+  local_18 = aiStack_418 + 0x102;
+  ptrVal10 = local_1018;
+  bVal5 = 0;
+  local_14 = 4;
   do {
-    unsignedPointer3 = localValue_18;
-    if (0 < parameter2) {
-      unsignedPointer11 = parameter1;
-      integerValue6 = parameter2;
+    uPtr3 = local_18;
+    if (0 < arg2) {
+      uPtr11 = arg1;
+      iVal6 = arg2;
       while( true ) {
-        unsignedValue4 = (int32_t)unsignedPointer11[2] >> (byteValue5 & 0x1f) & 0xff;
-        unsignedPointer1 = localValue_18 + pointerValue10[unsignedValue4] * 3;
-        *unsignedPointer1 = *unsignedPointer11;
-        unsignedPointer1[1] = unsignedPointer11[1];
-        unsignedPointer1[2] = unsignedPointer11[2];
-        pointerValue10[unsignedValue4] = pointerValue10[unsignedValue4] + 1;
-        integerValue6 = integerValue6 + -1;
-        if (integerValue6 == 0) break;
-        unsignedPointer11 = unsignedPointer11 + 3;
+        uVal4 = (int32_t)uPtr11[2] >> (bVal5 & 0x1f) & 0xff;
+        uPtr1 = local_18 + ptrVal10[uVal4] * 3;
+        *uPtr1 = *uPtr11;
+        uPtr1[1] = uPtr11[1];
+        uPtr1[2] = uPtr11[2];
+        ptrVal10[uVal4] = ptrVal10[uVal4] + 1;
+        iVal6 = iVal6 + -1;
+        if (iVal6 == 0) break;
+        uPtr11 = uPtr11 + 3;
       }
     }
-    pointerValue10 = pointerValue10 + 0x100;
-    byteValue5 = byteValue5 + 8;
-    localValue_14 = localValue_14 + -1;
-    localValue_18 = parameter1;
-    parameter1 = unsignedPointer3;
-  } while (localValue_14 != 0);
+    ptrVal10 = ptrVal10 + 0x100;
+    bVal5 = bVal5 + 8;
+    local_14 = local_14 + -1;
+    local_18 = arg1;
+    arg1 = uPtr3;
+  } while (local_14 != 0);
   return;
 }

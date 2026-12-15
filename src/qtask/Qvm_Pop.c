@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_Pop
  * Module    : qtask
- * Signature : uint32_t Qvm_Pop(int32_t parameter1,int32_t *parameter2,int32_t *parameter3,uint32_t *parameter4)
+ * Signature : uint32_t Qvm_Pop(int32_t arg1,int32_t *arg2,int32_t *arg3,uint32_t *arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_Pop(int32_t parameter1,int32_t *parameter2,int32_t *parameter3,uint32_t *parameter4)
+uint32_t Qvm_Pop(int32_t arg1,int32_t *arg2,int32_t *arg3,uint32_t *arg4)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  if (parameter4 != (uint32_t *)0x0) {
-    *parameter4 = *(uint32_t *)(*(int32_t *)(parameter1 + 0x28) + *(int32_t *)(parameter1 + 0x1c) * 4);
+  if (arg4 != (uint32_t *)0x0) {
+    *arg4 = *(uint32_t *)(*(int32_t *)(arg1 + 0x28) + *(int32_t *)(arg1 + 0x1c) * 4);
   }
-  integerValue2 = *(int32_t *)(*(int32_t *)(parameter1 + 0x28) + *(int32_t *)(parameter1 + 0x1c) * 4);
-  if (((integerValue2 == 1) || (integerValue2 == 2)) || (integerValue2 == 5)) {
+  iVal2 = *(int32_t *)(*(int32_t *)(arg1 + 0x28) + *(int32_t *)(arg1 + 0x1c) * 4);
+  if (((iVal2 == 1) || (iVal2 == 2)) || (iVal2 == 5)) {
 label_004bcd14:
-    if (parameter2 != (int32_t *)0x0) {
-      *parameter2 = *(int32_t *)(*(int32_t *)(parameter1 + 0x24) + *(int32_t *)(parameter1 + 0x18) * 4);
+    if (arg2 != (int32_t *)0x0) {
+      *arg2 = *(int32_t *)(*(int32_t *)(arg1 + 0x24) + *(int32_t *)(arg1 + 0x18) * 4);
     }
-    integerValue1 = 4;
-    *(int32_t *)(parameter1 + 0x1c) = *(int32_t *)(parameter1 + 0x1c) + 1;
-    integerValue2 = *(int32_t *)(parameter1 + 0x18) + 1;
+    iVal1 = 4;
+    *(int32_t *)(arg1 + 0x1c) = *(int32_t *)(arg1 + 0x1c) + 1;
+    iVal2 = *(int32_t *)(arg1 + 0x18) + 1;
   }
   else {
-    if ((integerValue2 != 3) && (integerValue2 != 4)) {
-      if (integerValue2 == 6) goto label_004bcd14;
-      if (integerValue2 != 7) {
+    if ((iVal2 != 3) && (iVal2 != 4)) {
+      if (iVal2 == 6) goto label_004bcd14;
+      if (iVal2 != 7) {
         Error_Show(string_Unknown_data_type_00547ab4);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
     }
-    if (parameter2 != (int32_t *)0x0) {
-      *parameter2 = *(int32_t *)(parameter1 + 0x24) + 4 + *(int32_t *)(parameter1 + 0x18) * 4;
+    if (arg2 != (int32_t *)0x0) {
+      *arg2 = *(int32_t *)(arg1 + 0x24) + 4 + *(int32_t *)(arg1 + 0x18) * 4;
     }
-    integerValue2 = *(int32_t *)(parameter1 + 0x18);
-    integerValue1 = *(int32_t *)(*(int32_t *)(parameter1 + 0x24) + integerValue2 * 4) + 1;
-    *(int32_t *)(parameter1 + 0x1c) = *(int32_t *)(parameter1 + 0x1c) + 1;
-    integerValue2 = integerValue2 + 1 + *(int32_t *)(*(int32_t *)(parameter1 + 0x24) + integerValue2 * 4);
+    iVal2 = *(int32_t *)(arg1 + 0x18);
+    iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0x24) + iVal2 * 4) + 1;
+    *(int32_t *)(arg1 + 0x1c) = *(int32_t *)(arg1 + 0x1c) + 1;
+    iVal2 = iVal2 + 1 + *(int32_t *)(*(int32_t *)(arg1 + 0x24) + iVal2 * 4);
   }
-  *(int32_t *)(parameter1 + 0x18) = integerValue2;
-  if (parameter3 != (int32_t *)0x0) {
-    *parameter3 = integerValue1;
+  *(int32_t *)(arg1 + 0x18) = iVal2;
+  if (arg3 != (int32_t *)0x0) {
+    *arg3 = iVal1;
   }
   return 1;
 }

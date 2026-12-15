@@ -3,7 +3,7 @@
  *
  * Name      : Coll_SendEvent
  * Module    : physics
- * Signature : void Coll_SendEvent(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,double *parameter4,uint32_t parameter5, int32_t parameter6)
+ * Signature : void Coll_SendEvent(int32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4,uint32_t arg5, int32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,116 +15,116 @@
  */
 #include "physics.h"
 
-void Coll_SendEvent(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,double *parameter4,uint32_t parameter5, int32_t parameter6)
+void Coll_SendEvent(int32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4,uint32_t arg5, int32_t arg6)
 {
-  double doubleValue1;
-  float floatValue2;
-  double doubleValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  uint8_t byteValue7;
-  int32_t integerValue8;
-  int32_t integerValue9;
-  uint32_t unsignedValue10;
-  double *doublePointer11;
-  uint32_t unsignedValue12;
-  uint32_t *unsignedPointer13;
-  uint32_t unsignedValue14;
-  uint32_t unsignedValue15;
-  double *doublePointer16;
-  uint32_t *localValue_60;
-  int32_t localValue_5c;
-  uint32_t localValue_54;
-  uint64_t localValue_4c;
-  double localValue_38;
-  double localValue_30;
-  double stackDoubleValue_28;
-  double localValue_20;
-  double localValue_18;
-  double localValue_10;
+  double dVal1;
+  float fVal2;
+  double dVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
+  uint8_t bVal7;
+  int32_t iVal8;
+  int32_t iVal9;
+  uint32_t uVal10;
+  double *dPtr11;
+  uint32_t uVal12;
+  uint32_t *uPtr13;
+  uint32_t uVal14;
+  uint32_t uVal15;
+  double *dPtr16;
+  uint32_t *local_60;
+  int32_t local_5c;
+  uint32_t local_54;
+  uint64_t local_4c;
+  double local_38;
+  double local_30;
+  double stackD_28;
+  double local_20;
+  double local_18;
+  double local_10;
 
-  DynCube_UpdateSlotCounts(parameter1,parameter6);
-  if (*(int16_t *)(parameter1 + 0x118 + ((parameter2 & 0xff) + parameter6 * 0xfe) * 2) == 0) {
+  DynCube_UpdateSlotCounts(arg1,arg6);
+  if (*(int16_t *)(arg1 + 0x118 + ((arg2 & 0xff) + arg6 * 0xfe) * 2) == 0) {
     return;
   }
-  DynCube_UpdateStart(parameter1,parameter6);
-  doubleValue1 = *parameter4;
-  doublePointer11 = parameter4;
-  doublePointer16 = &localValue_20;
-  for (integerValue8 = 6; integerValue8 != 0; integerValue8 = integerValue8 + -1) {
-    *(uint32_t *)doublePointer16 = *(uint32_t *)doublePointer11;
-    doublePointer11 = (double *)((int32_t)doublePointer11 + 4);
-    doublePointer16 = (double *)((int32_t)doublePointer16 + 4);
+  DynCube_UpdateStart(arg1,arg6);
+  dVal1 = *arg4;
+  dPtr11 = arg4;
+  dPtr16 = &local_20;
+  for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
+    *(uint32_t *)dPtr16 = *(uint32_t *)dPtr11;
+    dPtr11 = (double *)((int32_t)dPtr11 + 4);
+    dPtr16 = (double *)((int32_t)dPtr16 + 4);
   }
-  igi_subpiece32((const void *)&(localValue_4c), 0) = (int32_t)(int64_t)ROUND(doubleValue1);
-  integerValue5 = (int32_t)localValue_4c;
-  integerValue8 = *(int32_t *)(parameter1 + 0xde0);
-  igi_subpiece32((const void *)&(localValue_4c), 0) = (int32_t)(int64_t)ROUND(parameter4[1]);
-  unsignedValue10 = (int32_t)localValue_4c + *(int32_t *)(parameter1 + 0xde4);
-  igi_subpiece32((const void *)&(localValue_4c), 0) = (int32_t)(int64_t)ROUND(parameter4[2]);
-  unsignedValue12 = (int32_t)localValue_4c + *(int32_t *)(parameter1 + 0xde8);
-  localValue_60 = *(uint32_t **)(parameter1 + 0x28 + parameter6 * 4);
-  localValue_5c = *(int32_t *)(parameter1 + 0xd0 + parameter6 * 4);
-  unsignedPointer13 = (uint32_t *)(parameter1 + 0x40 + parameter6 * 0x18);
-  doublePointer11 = &localValue_38;
-  for (integerValue9 = 6; integerValue9 != 0; integerValue9 = integerValue9 + -1) {
-    *(uint32_t *)doublePointer11 = *unsignedPointer13;
-    unsignedPointer13 = unsignedPointer13 + 1;
-    doublePointer11 = (double *)((int32_t)doublePointer11 + 4);
+  igi_subpiece32((const void *)&(local_4c), 0) = (int32_t)(int64_t)ROUND(dVal1);
+  iVal5 = (int32_t)local_4c;
+  iVal8 = *(int32_t *)(arg1 + 0xde0);
+  igi_subpiece32((const void *)&(local_4c), 0) = (int32_t)(int64_t)ROUND(arg4[1]);
+  uVal10 = (int32_t)local_4c + *(int32_t *)(arg1 + 0xde4);
+  igi_subpiece32((const void *)&(local_4c), 0) = (int32_t)(int64_t)ROUND(arg4[2]);
+  uVal12 = (int32_t)local_4c + *(int32_t *)(arg1 + 0xde8);
+  local_60 = *(uint32_t **)(arg1 + 0x28 + arg6 * 4);
+  local_5c = *(int32_t *)(arg1 + 0xd0 + arg6 * 4);
+  uPtr13 = (uint32_t *)(arg1 + 0x40 + arg6 * 0x18);
+  dPtr11 = &local_38;
+  for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
+    *(uint32_t *)dPtr11 = *uPtr13;
+    uPtr13 = uPtr13 + 1;
+    dPtr11 = (double *)((int32_t)dPtr11 + 4);
   }
   while( true ) {
-    unsignedValue6 = localValue_60[0xf];
-    if (unsignedValue6 != 0) {
-      localValue_4c = (uint64_t)*localValue_60;
-      doubleValue1 = (double)localValue_4c;
-      doubleValue3 = ((double)*(int32_t *)(unsignedValue6 + 8) * 0.5) / doubleValue1;
-      localValue_54 = (uint32_t)(int64_t)ROUND(doubleValue3 * (doubleValue1 + (*parameter4 - localValue_38)));
-      unsignedValue4 = localValue_54;
-      localValue_54 = (uint32_t)(int64_t)ROUND(doubleValue3 * (doubleValue1 + (parameter4[1] - localValue_30)));
-      integerValue9 = CellMask_Test(unsignedValue6,unsignedValue4,localValue_54);
-      if (integerValue9 == 0) {
+    uVal6 = local_60[0xf];
+    if (uVal6 != 0) {
+      local_4c = (uint64_t)*local_60;
+      dVal1 = (double)local_4c;
+      dVal3 = ((double)*(int32_t *)(uVal6 + 8) * 0.5) / dVal1;
+      local_54 = (uint32_t)(int64_t)ROUND(dVal3 * (dVal1 + (*arg4 - local_38)));
+      uVal4 = local_54;
+      local_54 = (uint32_t)(int64_t)ROUND(dVal3 * (dVal1 + (arg4[1] - local_30)));
+      iVal9 = CellMask_Test(uVal6,uVal4,local_54);
+      if (iVal9 == 0) {
         return;
       }
     }
-    unsignedValue6 = localValue_60[0xb];
-    if (unsignedValue6 != 0) {
+    uVal6 = local_60[0xb];
+    if (uVal6 != 0) {
       do {
-        if ((((((CodePointer *)(&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(unsignedValue6 + 0x1c) + (parameter2 & 0xff) * 0x180]
+        if ((((((CodePointer *)(&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(uVal6 + 0x1c) + (arg2 & 0xff) * 0x180]
                 != (CodePointer *)0x0) &&
-              (floatValue2 = *(float *)(unsignedValue6 + 0x44),
-              (float)*(double *)(unsignedValue6 + 0x20) - floatValue2 <= (float)localValue_20)) &&
-             ((float)localValue_20 <= floatValue2 + (float)*(double *)(unsignedValue6 + 0x20))) &&
-            (((float)*(double *)(unsignedValue6 + 0x28) - floatValue2 <= (float)localValue_18 &&
-             ((float)localValue_18 <= floatValue2 + (float)*(double *)(unsignedValue6 + 0x28))))) &&
-           (((float)*(double *)(unsignedValue6 + 0x30) - floatValue2 <= (float)localValue_10 &&
-            (((float)localValue_10 <= floatValue2 + (float)*(double *)(unsignedValue6 + 0x30) &&
-             ((*(uint32_t *)(&globalData_00af5f0c + (uint32_t)*(uint16_t *)(unsignedValue6 + 0x1c) * 0x30) & parameter5) != 0))))
+              (fVal2 = *(float *)(uVal6 + 0x44),
+              (float)*(double *)(uVal6 + 0x20) - fVal2 <= (float)local_20)) &&
+             ((float)local_20 <= fVal2 + (float)*(double *)(uVal6 + 0x20))) &&
+            (((float)*(double *)(uVal6 + 0x28) - fVal2 <= (float)local_18 &&
+             ((float)local_18 <= fVal2 + (float)*(double *)(uVal6 + 0x28))))) &&
+           (((float)*(double *)(uVal6 + 0x30) - fVal2 <= (float)local_10 &&
+            (((float)local_10 <= fVal2 + (float)*(double *)(uVal6 + 0x30) &&
+             ((*(uint32_t *)(&globalData_00af5f0c + (uint32_t)*(uint16_t *)(uVal6 + 0x1c) * 0x30) & arg5) != 0))))
            )) {
-          (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(unsignedValue6 + 0x1c) + (parameter2 & 0xff) * 0x180])
-                    (unsignedValue6,parameter3);
+          (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(uVal6 + 0x1c) + (arg2 & 0xff) * 0x180])
+                    (uVal6,arg3);
         }
-        unsignedValue6 = *(uint32_t *)(unsignedValue6 + 0x58);
-      } while (unsignedValue6 != 0);
+        uVal6 = *(uint32_t *)(uVal6 + 0x58);
+      } while (uVal6 != 0);
     }
-    byteValue7 = (uint8_t)localValue_5c;
-    unsignedValue14 = unsignedValue10 >> (byteValue7 & 0x1f) & 1;
-    unsignedValue15 = (uint32_t)(integerValue5 + integerValue8) >> (byteValue7 & 0x1f) & 1;
-    unsignedValue6 = ((unsignedValue12 >> (byteValue7 & 0x1f) & 1) << 1 | unsignedValue14) << 1 | unsignedValue15;
-    localValue_60 = (uint32_t *)localValue_60[unsignedValue6 + 3];
-    if (localValue_60 == (uint32_t *)0x0) break;
-    localValue_5c = localValue_5c + -1;
-    if (localValue_5c == 0x1d) {
-      unsignedValue6 = ~unsignedValue6;
-      localValue_38 = (double)(int32_t)((unsignedValue6 & 1) * 0x40000000 + -0x20000000) + localValue_38;
-      localValue_30 = (double)(int32_t)((unsignedValue6 & 2) * 0x20000000 + -0x20000000) + localValue_30;
-      stackDoubleValue_28 = (double)(int32_t)(((unsignedValue6 & 4) - 2) * 0x10000000) + stackDoubleValue_28;
+    bVal7 = (uint8_t)local_5c;
+    uVal14 = uVal10 >> (bVal7 & 0x1f) & 1;
+    uVal15 = (uint32_t)(iVal5 + iVal8) >> (bVal7 & 0x1f) & 1;
+    uVal6 = ((uVal12 >> (bVal7 & 0x1f) & 1) << 1 | uVal14) << 1 | uVal15;
+    local_60 = (uint32_t *)local_60[uVal6 + 3];
+    if (local_60 == (uint32_t *)0x0) break;
+    local_5c = local_5c + -1;
+    if (local_5c == 0x1d) {
+      uVal6 = ~uVal6;
+      local_38 = (double)(int32_t)((uVal6 & 1) * 0x40000000 + -0x20000000) + local_38;
+      local_30 = (double)(int32_t)((uVal6 & 2) * 0x20000000 + -0x20000000) + local_30;
+      stackD_28 = (double)(int32_t)(((uVal6 & 4) - 2) * 0x10000000) + stackD_28;
     }
     else {
-      byteValue7 = (uint8_t)localValue_5c;
-      localValue_38 = (double)(int32_t)(unsignedValue15 * 2 + -1 << (byteValue7 & 0x1f)) + localValue_38;
-      localValue_30 = (double)(int32_t)(unsignedValue14 * 2 + -1 << (byteValue7 & 0x1f)) + localValue_30;
-      stackDoubleValue_28 = (double)(int32_t)(((int32_t)unsignedValue6 >> 1 & 2U) - 1 << (byteValue7 & 0x1f)) + stackDoubleValue_28;
+      bVal7 = (uint8_t)local_5c;
+      local_38 = (double)(int32_t)(uVal15 * 2 + -1 << (bVal7 & 0x1f)) + local_38;
+      local_30 = (double)(int32_t)(uVal14 * 2 + -1 << (bVal7 & 0x1f)) + local_30;
+      stackD_28 = (double)(int32_t)(((int32_t)uVal6 >> 1 & 2U) - 1 << (bVal7 & 0x1f)) + stackD_28;
     }
   }
   return;

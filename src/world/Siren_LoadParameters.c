@@ -3,7 +3,7 @@
  *
  * Name      : Siren_LoadParameters
  * Module    : world
- * Signature : void Siren_LoadParameters(int32_t parameter1)
+ * Signature : void Siren_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "world.h"
 
-void Siren_LoadParameters(int32_t parameter1)
+void Siren_LoadParameters(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  long double floatValue3;
-  char stackCharacterValue_8;
+  uint32_t uVal1;
+  uint32_t uVal2;
+  long double fVal3;
+  char stackC_8;
 
-  unsignedValue1 = ExplodeObject_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue1 & 0xffff) * 4))(parameter1);
-  *(uint8_t *)(parameter1 + 0x2d1) = *(uint8_t *)(parameter1 + 0x2d0);
-  floatValue3 = (long double)VarString_EvalReal(parameter1 + 0x278,parameter1);
-  stackCharacterValue_8 = (char)(int64_t)ROUND(floatValue3);
-  *(char *)(parameter1 + 0x2d0) = stackCharacterValue_8;
-  if (((stackCharacterValue_8 == '\0') && (*(char *)(parameter1 + 400) == '\0')) && (*(int32_t *)(parameter1 + 0x2c8) != 0)
+  uVal1 = ExplodeObject_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (uVal1 & 0xffff) * 4))(arg1);
+  *(uint8_t *)(arg1 + 0x2d1) = *(uint8_t *)(arg1 + 0x2d0);
+  fVal3 = (long double)VarString_EvalReal(arg1 + 0x278,arg1);
+  stackC_8 = (char)(int64_t)ROUND(fVal3);
+  *(char *)(arg1 + 0x2d0) = stackC_8;
+  if (((stackC_8 == '\0') && (*(char *)(arg1 + 400) == '\0')) && (*(int32_t *)(arg1 + 0x2c8) != 0)
      ) {
-    Sound_Stop(*(int32_t *)(parameter1 + 0x2c8));
-    *(uint32_t *)(parameter1 + 0x2c8) = 0;
+    Sound_Stop(*(int32_t *)(arg1 + 0x2c8));
+    *(uint32_t *)(arg1 + 0x2c8) = 0;
   }
-  if (*(char *)(parameter1 + 0x2d0) == '\0') {
-    if ((*(char *)(parameter1 + 400) != '\0') && (*(int32_t *)(parameter1 + 0x2cc) != 0)) {
-      Sound_Stop(*(int32_t *)(parameter1 + 0x2cc));
-      *(uint32_t *)(parameter1 + 0x2cc) = 0;
+  if (*(char *)(arg1 + 0x2d0) == '\0') {
+    if ((*(char *)(arg1 + 400) != '\0') && (*(int32_t *)(arg1 + 0x2cc) != 0)) {
+      Sound_Stop(*(int32_t *)(arg1 + 0x2cc));
+      *(uint32_t *)(arg1 + 0x2cc) = 0;
     }
-    if (*(char *)(parameter1 + 0x2d0) == '\0') {
+    if (*(char *)(arg1 + 0x2d0) == '\0') {
       return;
     }
   }
-  if ((*(char *)(parameter1 + 400) == '\0') && (*(int32_t *)(parameter1 + 0x2c8) == 0)) {
-    unsignedValue2 = Sound_Play(parameter1,parameter1 + 0x238);
-    *(uint32_t *)(parameter1 + 0x2c8) = unsignedValue2;
+  if ((*(char *)(arg1 + 400) == '\0') && (*(int32_t *)(arg1 + 0x2c8) == 0)) {
+    uVal2 = Sound_Play(arg1,arg1 + 0x238);
+    *(uint32_t *)(arg1 + 0x2c8) = uVal2;
   }
-  if ((*(char *)(parameter1 + 0x2d0) != '\0') && (*(char *)(parameter1 + 400) != '\0')) {
-    if (*(int32_t *)(parameter1 + 0x2c8) != 0) {
-      Sound_Stop(*(int32_t *)(parameter1 + 0x2c8));
-      *(uint32_t *)(parameter1 + 0x2c8) = 0;
+  if ((*(char *)(arg1 + 0x2d0) != '\0') && (*(char *)(arg1 + 400) != '\0')) {
+    if (*(int32_t *)(arg1 + 0x2c8) != 0) {
+      Sound_Stop(*(int32_t *)(arg1 + 0x2c8));
+      *(uint32_t *)(arg1 + 0x2c8) = 0;
     }
-    if (*(int32_t *)(parameter1 + 0x2cc) == 0) {
-      unsignedValue2 = Sound_Play(parameter1,parameter1 + 600);
-      *(uint32_t *)(parameter1 + 0x2cc) = unsignedValue2;
+    if (*(int32_t *)(arg1 + 0x2cc) == 0) {
+      uVal2 = Sound_Play(arg1,arg1 + 600);
+      *(uint32_t *)(arg1 + 0x2cc) = uVal2;
     }
   }
   return;

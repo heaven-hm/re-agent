@@ -3,7 +3,7 @@
  *
  * Name      : Graph_AddNode
  * Module    : graph
- * Signature : int32_t * Graph_AddNode (int32_t parameter1,int32_t parameter2,int32_t *parameter3,int32_t parameter4,float parameter5,int32_t parameter6, char *parameter7)
+ * Signature : int32_t * Graph_AddNode (int32_t arg1,int32_t arg2,int32_t *arg3,int32_t arg4,float arg5,int32_t arg6, char *arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,81 +15,81 @@
  */
 #include "graph.h"
 
-int32_t * Graph_AddNode (int32_t parameter1,int32_t parameter2,int32_t *parameter3,int32_t parameter4,float parameter5,int32_t parameter6, char *parameter7)
+int32_t * Graph_AddNode (int32_t arg1,int32_t arg2,int32_t *arg3,int32_t arg4,float arg5,int32_t arg6, char *arg7)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  int32_t *pointerValue6;
-  int32_t *pointerValue7;
-  char *codePointer8;
-  int32_t *pointerValue9;
+  char cVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  int32_t *ptrVal6;
+  int32_t *ptrVal7;
+  char *cPtr8;
+  int32_t *ptrVal9;
 
-  if (999 < parameter2) {
+  if (999 < arg2) {
     return (int32_t *)0x0;
   }
-  if (*(int32_t *)(parameter1 + 0x58) <= parameter2) {
-    Graph_Grow(parameter1,parameter2);
+  if (*(int32_t *)(arg1 + 0x58) <= arg2) {
+    Graph_Grow(arg1,arg2);
   }
-  integerValue2 = Graph_GetNode(parameter1,parameter2);
-  if (integerValue2 != 0) {
+  iVal2 = Graph_GetNode(arg1,arg2);
+  if (iVal2 != 0) {
     Error_Show(string_GRAPHNODE_ID_ALREADY_USED_0054e3ac);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  integerValue3 = Graph_GetNodeSize(parameter1);
-  integerValue2 = *(int32_t *)(parameter1 + 0x6c);
-  *(float *)(integerValue3 * parameter2 + 0x28 + integerValue2) = parameter5 + parameter5;
-  pointerValue6 = (int32_t *)(integerValue3 * parameter2 + integerValue2);
-  pointerValue6[9] = (int32_t)parameter5;
-  pointerValue6[8] = parameter4;
-  unsignedValue4 = 0xffffffff;
-  *pointerValue6 = parameter2;
-  pointerValue6[0xb] = -1;
+  iVal3 = Graph_GetNodeSize(arg1);
+  iVal2 = *(int32_t *)(arg1 + 0x6c);
+  *(float *)(iVal3 * arg2 + 0x28 + iVal2) = arg5 + arg5;
+  ptrVal6 = (int32_t *)(iVal3 * arg2 + iVal2);
+  ptrVal6[9] = (int32_t)arg5;
+  ptrVal6[8] = arg4;
+  uVal4 = 0xffffffff;
+  *ptrVal6 = arg2;
+  ptrVal6[0xb] = -1;
   do {
-    codePointer8 = parameter7;
-    if (unsignedValue4 == 0) break;
-    unsignedValue4 = unsignedValue4 - 1;
-    codePointer8 = parameter7 + 1;
-    characterValue1 = *parameter7;
-    parameter7 = codePointer8;
-  } while (characterValue1 != '\0');
-  unsignedValue4 = ~unsignedValue4;
-  pointerValue7 = (int32_t *)(codePointer8 + -unsignedValue4);
-  pointerValue9 = pointerValue6 + 0xd;
-  for (unsignedValue5 = unsignedValue4 >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-    *pointerValue9 = *pointerValue7;
-    pointerValue7 = pointerValue7 + 1;
-    pointerValue9 = pointerValue9 + 1;
+    cPtr8 = arg7;
+    if (uVal4 == 0) break;
+    uVal4 = uVal4 - 1;
+    cPtr8 = arg7 + 1;
+    cVal1 = *arg7;
+    arg7 = cPtr8;
+  } while (cVal1 != '\0');
+  uVal4 = ~uVal4;
+  ptrVal7 = (int32_t *)(cPtr8 + -uVal4);
+  ptrVal9 = ptrVal6 + 0xd;
+  for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+    *ptrVal9 = *ptrVal7;
+    ptrVal7 = ptrVal7 + 1;
+    ptrVal9 = ptrVal9 + 1;
   }
-  for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *(char *)pointerValue9 = (char)*pointerValue7;
-    pointerValue7 = (int32_t *)((int32_t)pointerValue7 + 1);
-    pointerValue9 = (int32_t *)((int32_t)pointerValue9 + 1);
+  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *(char *)ptrVal9 = (char)*ptrVal7;
+    ptrVal7 = (int32_t *)((int32_t)ptrVal7 + 1);
+    ptrVal9 = (int32_t *)((int32_t)ptrVal9 + 1);
   }
-  pointerValue7 = pointerValue6 + 2;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *pointerValue7 = *parameter3;
-    parameter3 = parameter3 + 1;
-    pointerValue7 = pointerValue7 + 1;
+  ptrVal7 = ptrVal6 + 2;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *ptrVal7 = *arg3;
+    arg3 = arg3 + 1;
+    ptrVal7 = ptrVal7 + 1;
   }
-  pointerValue6[0x4d] = parameter1;
-  integerValue2 = Script_EvalExpr(pointerValue6 + 0xd);
-  pointerValue6[0xc] = integerValue2;
-  pointerValue6[0x4e] = parameter6;
-  pointerValue7 = pointerValue6 + 0x4f;
-  for (integerValue2 = 0x40; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *pointerValue7 = 0;
-    pointerValue7 = pointerValue7 + 1;
+  ptrVal6[0x4d] = arg1;
+  iVal2 = Script_EvalExpr(ptrVal6 + 0xd);
+  ptrVal6[0xc] = iVal2;
+  ptrVal6[0x4e] = arg6;
+  ptrVal7 = ptrVal6 + 0x4f;
+  for (iVal2 = 0x40; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *ptrVal7 = 0;
+    ptrVal7 = ptrVal7 + 1;
   }
-  if ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054e36f * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)] !=
+  if ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054e36f * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054e36f * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])
-              (parameter1,pointerValue6);
+    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054e36f * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
+              (arg1,ptrVal6);
   }
-  *(int32_t *)(parameter1 + 0x5c) = *(int32_t *)(parameter1 + 0x5c) + 1;
-  return pointerValue6;
+  *(int32_t *)(arg1 + 0x5c) = *(int32_t *)(arg1 + 0x5c) + 1;
+  return ptrVal6;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_GetRandomValue
  * Module    : ai
- * Signature : void AIFunction_GetRandomValue(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void AIFunction_GetRandomValue(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "ai.h"
 
-void AIFunction_GetRandomValue(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void AIFunction_GetRandomValue(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  long double floatValue4;
-  long double floatValue5;
-  uint32_t stackUnsignedValue_20;
-  uint32_t stackArray_18 [2];
-  double stackDoubleValue_10;
-  uint8_t *stackUnsignedPointer_8;
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  long double fVal4;
+  long double fVal5;
+  uint32_t stackU_20;
+  uint32_t stackArr_18 [2];
+  double stackD_10;
+  uint8_t *stackUPtr_8;
 
-  floatValue4 = (long double)Script_GetArgReal(parameter3,0);
-  unsignedValue1 = Game_GetRandom();
-  floatValue5 = (long double)Random_Float(unsignedValue1);
-  stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(floatValue5 * (long double)(float)floatValue4);
-  stackUnsignedPointer_8 = &globalData_00567c74;
-  stackArray_18[0] = stackUnsignedValue_20;
-  stackDoubleValue_10 = (double)(floatValue5 * (long double)(float)floatValue4);
-  unsignedPointer3 = stackArray_18;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *parameter1 = *unsignedPointer3;
-    unsignedPointer3 = unsignedPointer3 + 1;
-    parameter1 = parameter1 + 1;
+  fVal4 = (long double)Script_GetArgReal(arg3,0);
+  uVal1 = Game_GetRandom();
+  fVal5 = (long double)Random_Float(uVal1);
+  stackU_20 = (uint32_t)(int64_t)ROUND(fVal5 * (long double)(float)fVal4);
+  stackUPtr_8 = &globalData_00567c74;
+  stackArr_18[0] = stackU_20;
+  stackD_10 = (double)(fVal5 * (long double)(float)fVal4);
+  uPtr3 = stackArr_18;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *arg1 = *uPtr3;
+    uPtr3 = uPtr3 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

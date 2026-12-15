@@ -3,7 +3,7 @@
  *
  * Name      : GlassShatter_Run
  * Module    : glassshatter
- * Signature : void GlassShatter_Run(int32_t parameter1)
+ * Signature : void GlassShatter_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,169 +15,169 @@
  */
 #include "glassshatter.h"
 
-void GlassShatter_Run(int32_t parameter1)
+void GlassShatter_Run(int32_t arg1)
 {
-  float *floatPointer1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  float floatValue8;
-  float floatValue9;
-  float floatValue10;
-  float floatValue11;
-  float floatValue12;
-  float floatValue13;
-  float floatValue14;
-  float floatValue15;
-  float floatValue16;
-  float floatValue17;
-  float floatValue18;
-  float floatValue19;
-  float floatValue20;
-  float floatValue21;
-  float floatValue22;
-  float floatValue23;
-  float floatValue24;
-  float floatValue25;
-  float floatValue26;
-  float floatValue27;
-  float floatValue28;
-  float floatValue29;
-  float floatValue30;
-  float floatValue31;
-  float floatValue32;
-  float floatValue33;
-  float floatValue34;
-  float floatValue35;
-  float floatValue36;
-  float floatValue37;
-  float floatValue38;
-  float floatValue39;
-  float floatValue40;
-  float floatValue41;
-  float floatValue42;
-  float floatValue43;
-  float floatValue44;
-  float floatValue45;
-  float floatValue46;
-  float floatValue47;
-  float floatValue48;
-  float floatValue49;
-  int32_t integerValue50;
-  float *floatPointer51;
-  int32_t integerValue52;
-  int32_t integerValue53;
-  float *floatPointer54;
+  float *fPtr1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  float fVal6;
+  float fVal7;
+  float fVal8;
+  float fVal9;
+  float fVal10;
+  float fVal11;
+  float fVal12;
+  float fVal13;
+  float fVal14;
+  float fVal15;
+  float fVal16;
+  float fVal17;
+  float fVal18;
+  float fVal19;
+  float fVal20;
+  float fVal21;
+  float fVal22;
+  float fVal23;
+  float fVal24;
+  float fVal25;
+  float fVal26;
+  float fVal27;
+  float fVal28;
+  float fVal29;
+  float fVal30;
+  float fVal31;
+  float fVal32;
+  float fVal33;
+  float fVal34;
+  float fVal35;
+  float fVal36;
+  float fVal37;
+  float fVal38;
+  float fVal39;
+  float fVal40;
+  float fVal41;
+  float fVal42;
+  float fVal43;
+  float fVal44;
+  float fVal45;
+  float fVal46;
+  float fVal47;
+  float fVal48;
+  float fVal49;
+  int32_t iVal50;
+  float *fPtr51;
+  int32_t iVal52;
+  int32_t iVal53;
+  float *fPtr54;
 
-  integerValue52 = 0;
-  floatValue2 = *(float *)(parameter1 + 0xa8);
-  floatValue3 = *(float *)(parameter1 + 0xac);
-  floatValue4 = *(float *)(parameter1 + 0xb0);
-  globalData_0057c248 = (float)*(int32_t *)(parameter1 + 0xbc) * 0.033333335;
-  integerValue50 = *(int32_t *)(parameter1 + 0x2b040);
-  if (0 < *(int32_t *)(integerValue50 + 0x9c)) {
-    integerValue53 = 0;
+  iVal52 = 0;
+  fVal2 = *(float *)(arg1 + 0xa8);
+  fVal3 = *(float *)(arg1 + 0xac);
+  fVal4 = *(float *)(arg1 + 0xb0);
+  globalData_0057c248 = (float)*(int32_t *)(arg1 + 0xbc) * 0.033333335;
+  iVal50 = *(int32_t *)(arg1 + 0x2b040);
+  if (0 < *(int32_t *)(iVal50 + 0x9c)) {
+    iVal53 = 0;
     do {
-      integerValue50 = *(int32_t *)(integerValue50 + 0x6c) + integerValue53;
-      integerValue52 = integerValue52 + 1;
-      integerValue53 = integerValue53 + 0x50;
-      *(float *)(integerValue50 + 0x30) = globalData_0057c248;
-      *(float *)(integerValue50 + 0x34) = globalData_0057c248;
-      *(float *)(integerValue50 + 0x38) = globalData_0057c248;
-      integerValue50 = *(int32_t *)(parameter1 + 0x2b040);
-    } while (integerValue52 < *(int32_t *)(integerValue50 + 0x9c));
+      iVal50 = *(int32_t *)(iVal50 + 0x6c) + iVal53;
+      iVal52 = iVal52 + 1;
+      iVal53 = iVal53 + 0x50;
+      *(float *)(iVal50 + 0x30) = globalData_0057c248;
+      *(float *)(iVal50 + 0x34) = globalData_0057c248;
+      *(float *)(iVal50 + 0x38) = globalData_0057c248;
+      iVal50 = *(int32_t *)(arg1 + 0x2b040);
+    } while (iVal52 < *(int32_t *)(iVal50 + 0x9c));
   }
-  integerValue50 = 0;
-  if (0 < *(int32_t *)(parameter1 + 0xb8)) {
-    floatPointer51 = (float *)(parameter1 + 0xd8);
-    floatPointer54 = (float *)(parameter1 + 0x17800);
+  iVal50 = 0;
+  if (0 < *(int32_t *)(arg1 + 0xb8)) {
+    fPtr51 = (float *)(arg1 + 0xd8);
+    fPtr54 = (float *)(arg1 + 0x17800);
     do {
-      if (floatPointer51[0x11] != 0.0) {
-        floatValue41 = floatPointer51[3] - *floatPointer51;
-        floatValue42 = floatPointer51[4] - floatPointer51[1];
-        floatValue43 = floatPointer51[5] - floatPointer51[2];
-        floatValue44 = floatPointer51[6] - *floatPointer51;
-        floatValue45 = floatPointer51[7] - floatPointer51[1];
-        integerValue52 = (int32_t)floatPointer51[0xc] * 0x28;
-        floatPointer1 = (float *)(&globalData_0057c280 + integerValue52);
-        floatValue46 = floatPointer51[8] - floatPointer51[2];
-        floatValue47 = floatPointer51[9] - *floatPointer51;
-        floatValue48 = floatPointer51[10] - floatPointer51[1];
-        floatValue49 = floatPointer51[0xb] - floatPointer51[2];
-        floatValue5 = *(float *)(&globalData_0057c288 + integerValue52);
-        floatValue6 = *(float *)(&globalData_0057c284 + integerValue52);
-        floatValue7 = *floatPointer1;
-        floatValue8 = *(float *)(&globalData_0057c28c + integerValue52);
-        floatValue9 = *(float *)(&globalData_0057c294 + integerValue52);
-        floatValue10 = *(float *)(&globalData_0057c290 + integerValue52);
-        floatValue11 = *(float *)(&globalData_0057c298 + integerValue52);
-        floatValue12 = *(float *)(&globalData_0057c2a0 + integerValue52);
-        floatValue13 = *(float *)(&globalData_0057c29c + integerValue52);
-        floatValue14 = *(float *)(&globalData_0057c288 + integerValue52);
-        floatValue15 = *(float *)(&globalData_0057c284 + integerValue52);
-        floatValue16 = *floatPointer1;
-        floatValue17 = *(float *)(&globalData_0057c28c + integerValue52);
-        floatValue18 = *(float *)(&globalData_0057c294 + integerValue52);
-        floatValue19 = *(float *)(&globalData_0057c290 + integerValue52);
-        floatValue20 = *(float *)(&globalData_0057c298 + integerValue52);
-        floatValue21 = *(float *)(&globalData_0057c2a0 + integerValue52);
-        floatValue22 = *(float *)(&globalData_0057c29c + integerValue52);
-        floatValue23 = *(float *)(&globalData_0057c288 + integerValue52);
-        floatValue24 = *(float *)(&globalData_0057c284 + integerValue52);
-        floatValue25 = *floatPointer1;
-        floatValue26 = *(float *)(&globalData_0057c28c + integerValue52);
-        floatValue27 = *(float *)(&globalData_0057c294 + integerValue52);
-        floatValue28 = *(float *)(&globalData_0057c290 + integerValue52);
-        floatValue29 = *(float *)(&globalData_0057c298 + integerValue52);
-        floatValue30 = *(float *)(&globalData_0057c2a0 + integerValue52);
-        floatValue31 = *(float *)(&globalData_0057c29c + integerValue52);
-        floatValue32 = *(float *)(&globalData_0057c290 + integerValue52);
-        floatValue33 = *(float *)(&globalData_0057c294 + integerValue52);
-        floatValue34 = floatPointer54[-1];
-        floatValue35 = *(float *)(&globalData_0057c28c + integerValue52);
-        floatValue36 = *floatPointer54;
-        floatValue37 = *(float *)(&globalData_0057c29c + integerValue52);
-        floatValue38 = *(float *)(&globalData_0057c298 + integerValue52);
-        floatValue39 = floatPointer54[-1];
-        floatValue40 = *(float *)(&globalData_0057c2a0 + integerValue52);
-        floatPointer54[-1] = *floatPointer54 * *(float *)(&globalData_0057c284 + integerValue52) +
-                      floatPointer54[-1] * *floatPointer1 + *(float *)(&globalData_0057c288 + integerValue52) * floatPointer54[1];
-        *floatPointer54 = floatValue34 * floatValue35 + floatPointer54[1] * floatValue33 + *floatPointer54 * floatValue32;
-        floatPointer54[1] = floatPointer54[1] * floatValue40 + floatValue38 * floatValue39 + floatValue36 * floatValue37;
-        floatValue32 = floatPointer51[0xd] + *floatPointer51;
-        floatPointer51[-3] = floatPointer51[-6];
-        *floatPointer51 = floatValue32;
-        floatValue33 = floatPointer51[0xe] + floatPointer51[1];
-        floatPointer51[-2] = floatPointer51[-5];
-        floatPointer51[-1] = floatPointer51[-4];
-        floatPointer51[1] = floatValue33;
-        floatValue34 = floatPointer51[0xf] + floatPointer51[2];
-        floatPointer51[2] = floatValue34;
-        floatPointer51[3] = floatValue32 + floatValue41 * floatValue7 + floatValue42 * floatValue6 + floatValue43 * floatValue5;
-        floatPointer51[4] = floatValue33 + floatValue42 * floatValue10 + floatValue43 * floatValue9 + floatValue41 * floatValue8;
-        floatPointer51[5] = floatValue34 + floatValue42 * floatValue13 + floatValue43 * floatValue12 + floatValue41 * floatValue11;
-        floatPointer51[6] = floatValue32 + floatValue44 * floatValue16 + floatValue45 * floatValue15 + floatValue46 * floatValue14;
-        floatPointer51[7] = floatValue33 + floatValue45 * floatValue19 + floatValue46 * floatValue18 + floatValue44 * floatValue17;
-        floatPointer51[8] = floatValue34 + floatValue45 * floatValue22 + floatValue46 * floatValue21 + floatValue44 * floatValue20;
-        floatPointer51[9] = floatValue32 + floatValue47 * floatValue25 + floatValue48 * floatValue24 + floatValue49 * floatValue23;
-        floatPointer51[10] = floatValue33 + floatValue48 * floatValue28 + floatValue49 * floatValue27 + floatValue47 * floatValue26;
-        floatPointer51[0xb] = floatValue34 + floatValue48 * floatValue31 + floatValue49 * floatValue30 + floatValue47 * floatValue29;
-        floatPointer51[0xd] = floatValue2 * -44.600887 + floatPointer51[0xd];
-        floatPointer51[0xe] = floatValue3 * -44.600887 + floatPointer51[0xe];
-        floatPointer51[0xf] = floatValue4 * -44.600887 + floatPointer51[0xf];
+      if (fPtr51[0x11] != 0.0) {
+        fVal41 = fPtr51[3] - *fPtr51;
+        fVal42 = fPtr51[4] - fPtr51[1];
+        fVal43 = fPtr51[5] - fPtr51[2];
+        fVal44 = fPtr51[6] - *fPtr51;
+        fVal45 = fPtr51[7] - fPtr51[1];
+        iVal52 = (int32_t)fPtr51[0xc] * 0x28;
+        fPtr1 = (float *)(&globalData_0057c280 + iVal52);
+        fVal46 = fPtr51[8] - fPtr51[2];
+        fVal47 = fPtr51[9] - *fPtr51;
+        fVal48 = fPtr51[10] - fPtr51[1];
+        fVal49 = fPtr51[0xb] - fPtr51[2];
+        fVal5 = *(float *)(&globalData_0057c288 + iVal52);
+        fVal6 = *(float *)(&globalData_0057c284 + iVal52);
+        fVal7 = *fPtr1;
+        fVal8 = *(float *)(&globalData_0057c28c + iVal52);
+        fVal9 = *(float *)(&globalData_0057c294 + iVal52);
+        fVal10 = *(float *)(&globalData_0057c290 + iVal52);
+        fVal11 = *(float *)(&globalData_0057c298 + iVal52);
+        fVal12 = *(float *)(&globalData_0057c2a0 + iVal52);
+        fVal13 = *(float *)(&globalData_0057c29c + iVal52);
+        fVal14 = *(float *)(&globalData_0057c288 + iVal52);
+        fVal15 = *(float *)(&globalData_0057c284 + iVal52);
+        fVal16 = *fPtr1;
+        fVal17 = *(float *)(&globalData_0057c28c + iVal52);
+        fVal18 = *(float *)(&globalData_0057c294 + iVal52);
+        fVal19 = *(float *)(&globalData_0057c290 + iVal52);
+        fVal20 = *(float *)(&globalData_0057c298 + iVal52);
+        fVal21 = *(float *)(&globalData_0057c2a0 + iVal52);
+        fVal22 = *(float *)(&globalData_0057c29c + iVal52);
+        fVal23 = *(float *)(&globalData_0057c288 + iVal52);
+        fVal24 = *(float *)(&globalData_0057c284 + iVal52);
+        fVal25 = *fPtr1;
+        fVal26 = *(float *)(&globalData_0057c28c + iVal52);
+        fVal27 = *(float *)(&globalData_0057c294 + iVal52);
+        fVal28 = *(float *)(&globalData_0057c290 + iVal52);
+        fVal29 = *(float *)(&globalData_0057c298 + iVal52);
+        fVal30 = *(float *)(&globalData_0057c2a0 + iVal52);
+        fVal31 = *(float *)(&globalData_0057c29c + iVal52);
+        fVal32 = *(float *)(&globalData_0057c290 + iVal52);
+        fVal33 = *(float *)(&globalData_0057c294 + iVal52);
+        fVal34 = fPtr54[-1];
+        fVal35 = *(float *)(&globalData_0057c28c + iVal52);
+        fVal36 = *fPtr54;
+        fVal37 = *(float *)(&globalData_0057c29c + iVal52);
+        fVal38 = *(float *)(&globalData_0057c298 + iVal52);
+        fVal39 = fPtr54[-1];
+        fVal40 = *(float *)(&globalData_0057c2a0 + iVal52);
+        fPtr54[-1] = *fPtr54 * *(float *)(&globalData_0057c284 + iVal52) +
+                      fPtr54[-1] * *fPtr1 + *(float *)(&globalData_0057c288 + iVal52) * fPtr54[1];
+        *fPtr54 = fVal34 * fVal35 + fPtr54[1] * fVal33 + *fPtr54 * fVal32;
+        fPtr54[1] = fPtr54[1] * fVal40 + fVal38 * fVal39 + fVal36 * fVal37;
+        fVal32 = fPtr51[0xd] + *fPtr51;
+        fPtr51[-3] = fPtr51[-6];
+        *fPtr51 = fVal32;
+        fVal33 = fPtr51[0xe] + fPtr51[1];
+        fPtr51[-2] = fPtr51[-5];
+        fPtr51[-1] = fPtr51[-4];
+        fPtr51[1] = fVal33;
+        fVal34 = fPtr51[0xf] + fPtr51[2];
+        fPtr51[2] = fVal34;
+        fPtr51[3] = fVal32 + fVal41 * fVal7 + fVal42 * fVal6 + fVal43 * fVal5;
+        fPtr51[4] = fVal33 + fVal42 * fVal10 + fVal43 * fVal9 + fVal41 * fVal8;
+        fPtr51[5] = fVal34 + fVal42 * fVal13 + fVal43 * fVal12 + fVal41 * fVal11;
+        fPtr51[6] = fVal32 + fVal44 * fVal16 + fVal45 * fVal15 + fVal46 * fVal14;
+        fPtr51[7] = fVal33 + fVal45 * fVal19 + fVal46 * fVal18 + fVal44 * fVal17;
+        fPtr51[8] = fVal34 + fVal45 * fVal22 + fVal46 * fVal21 + fVal44 * fVal20;
+        fPtr51[9] = fVal32 + fVal47 * fVal25 + fVal48 * fVal24 + fVal49 * fVal23;
+        fPtr51[10] = fVal33 + fVal48 * fVal28 + fVal49 * fVal27 + fVal47 * fVal26;
+        fPtr51[0xb] = fVal34 + fVal48 * fVal31 + fVal49 * fVal30 + fVal47 * fVal29;
+        fPtr51[0xd] = fVal2 * -44.600887 + fPtr51[0xd];
+        fPtr51[0xe] = fVal3 * -44.600887 + fPtr51[0xe];
+        fPtr51[0xf] = fVal4 * -44.600887 + fPtr51[0xf];
       }
-      integerValue50 = integerValue50 + 1;
-      floatPointer51 = floatPointer51 + 0x18;
-      floatPointer54 = floatPointer54 + 0x14;
-    } while (integerValue50 < *(int32_t *)(parameter1 + 0xb8));
+      iVal50 = iVal50 + 1;
+      fPtr51 = fPtr51 + 0x18;
+      fPtr54 = fPtr54 + 0x14;
+    } while (iVal50 < *(int32_t *)(arg1 + 0xb8));
   }
-  integerValue50 = *(int32_t *)(parameter1 + 0xbc) + -1;
-  *(int32_t *)(parameter1 + 0xbc) = integerValue50;
-  if (integerValue50 == 0) {
-    QTask_FindType(parameter1);
+  iVal50 = *(int32_t *)(arg1 + 0xbc) + -1;
+  *(int32_t *)(arg1 + 0xbc) = iVal50;
+  if (iVal50 == 0) {
+    QTask_FindType(arg1);
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ParamBool8_Copy
  * Module    : script
- * Signature : void ParamBool8_Copy(uint8_t *parameter1,uint32_t *parameter2)
+ * Signature : void ParamBool8_Copy(uint8_t *arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "script.h"
 
-void ParamBool8_Copy(uint8_t *parameter1,uint32_t *parameter2)
+void ParamBool8_Copy(uint8_t *arg1,uint32_t *arg2)
 {
-  *(uint8_t *)*parameter2 = *parameter1;
+  *(uint8_t *)*arg2 = *arg1;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : TextureModifier_Leave
  * Module    : render
- * Signature : void TextureModifier_Leave(int32_t parameter1)
+ * Signature : void TextureModifier_Leave(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "render.h"
 
-void TextureModifier_Leave(int32_t parameter1)
+void TextureModifier_Leave(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  if (*(int32_t *)(parameter1 + 0xdc) != 0) {
-    integerValue1 = globalData_00b97df8 + -1;
-    integerValue2 = globalData_00b97df8 + -5;
+  if (*(int32_t *)(arg1 + 0xdc) != 0) {
+    iVal1 = globalData_00b97df8 + -1;
+    iVal2 = globalData_00b97df8 + -5;
     globalData_00ba5060 = globalData_00ba5060 >> 8;
-    globalData_00b97df8 = integerValue1;
-    if (-1 < integerValue2) {
-      globalData_00ba5060 = globalData_00ba5060 | *(int32_t *)(&globalData_00b97da0 + integerValue2 * 4) * 0x1000000 + 1U;
+    globalData_00b97df8 = iVal1;
+    if (-1 < iVal2) {
+      globalData_00ba5060 = globalData_00ba5060 | *(int32_t *)(&globalData_00b97da0 + iVal2 * 4) * 0x1000000 + 1U;
     }
   }
   return;

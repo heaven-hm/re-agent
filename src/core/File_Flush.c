@@ -3,7 +3,7 @@
  *
  * Name      : File_Flush
  * Module    : core
- * Signature : void File_Flush(int32_t *parameter1)
+ * Signature : void File_Flush(int32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "core.h"
 
-void File_Flush(int32_t *parameter1)
+void File_Flush(int32_t *arg1)
 {
-  (**(CodePointer **)(&globalData_009436e4 + *parameter1 * 0x8c))(*parameter1,parameter1,0);
+  (**(CodePointer **)(&globalData_009436e4 + *arg1 * 0x8c))(*arg1,arg1,0);
   return;
 }

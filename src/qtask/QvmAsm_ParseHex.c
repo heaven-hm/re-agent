@@ -3,7 +3,7 @@
  *
  * Name      : QvmAsm_ParseHex
  * Module    : qtask
- * Signature : uint32_t QvmAsm_ParseHex(char *parameter1)
+ * Signature : uint32_t QvmAsm_ParseHex(char *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "qtask.h"
 
-uint32_t QvmAsm_ParseHex(char *parameter1)
+uint32_t QvmAsm_ParseHex(char *arg1)
 {
-  char *codePointer1;
-  char characterValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
+  char *cPtr1;
+  char cVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
 
-  unsignedValue3 = 0;
-  characterValue2 = *parameter1;
-  while (characterValue2 != '\0') {
-    integerValue4 = (int32_t)characterValue2;
-    if ((integerValue4 < 0x30) || (0x39 < integerValue4)) {
-      if ((integerValue4 < 0x41) || (0x46 < integerValue4)) {
-        unsignedValue5 = integerValue4 - 0x57;
+  uVal3 = 0;
+  cVal2 = *arg1;
+  while (cVal2 != '\0') {
+    iVal4 = (int32_t)cVal2;
+    if ((iVal4 < 0x30) || (0x39 < iVal4)) {
+      if ((iVal4 < 0x41) || (0x46 < iVal4)) {
+        uVal5 = iVal4 - 0x57;
       }
       else {
-        unsignedValue5 = integerValue4 - 0x37;
+        uVal5 = iVal4 - 0x37;
       }
     }
     else {
-      unsignedValue5 = integerValue4 - 0x30;
+      uVal5 = iVal4 - 0x30;
     }
-    unsignedValue3 = unsignedValue3 << 4 | unsignedValue5;
-    codePointer1 = parameter1 + 1;
-    parameter1 = parameter1 + 1;
-    characterValue2 = *codePointer1;
+    uVal3 = uVal3 << 4 | uVal5;
+    cPtr1 = arg1 + 1;
+    arg1 = arg1 + 1;
+    cVal2 = *cPtr1;
   }
-  return unsignedValue3;
+  return uVal3;
 }

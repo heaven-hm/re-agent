@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_FadeIn
  * Module    : anim
- * Signature : void BoneObj_FadeIn(int32_t parameter1,int32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+ * Signature : void BoneObj_FadeIn(int32_t arg1,int32_t arg2,uint32_t arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 0.571, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "anim.h"
 
-void BoneObj_FadeIn(int32_t parameter1,int32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+void BoneObj_FadeIn(int32_t arg1,int32_t arg2,uint32_t arg3,uint32_t arg4)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
-  int32_t integerValue4;
+  int32_t *ptrVal1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
+  int32_t iVal4;
 
-  pointerValue1 = *(int32_t **)(parameter1 + 0x80);
-  integerValue2 = BoneObj_AllocFade();
-  BoneObj_InitFade(integerValue2,parameter3,parameter4);
-  if (pointerValue1 == (int32_t *)0x0) {
-    pointerValue3 = (int32_t *)BoneObj_AllocBlendNode();
-    pointerValue3[7] = 1;
-    pointerValue3[9] = 1;
-    pointerValue3[10] = parameter2;
-    integerValue4 = BoneObj_AllocBlendSource();
-    BoneObj_SetBlendSource(integerValue4,0,BoneObj_ParentOrientationCB,0,0,parameter1);
-    pointerValue3[8] = integerValue4;
+  ptrVal1 = *(int32_t **)(arg1 + 0x80);
+  iVal2 = BoneObj_AllocFade();
+  BoneObj_InitFade(iVal2,arg3,arg4);
+  if (ptrVal1 == (int32_t *)0x0) {
+    ptrVal3 = (int32_t *)BoneObj_AllocBlendNode();
+    ptrVal3[7] = 1;
+    ptrVal3[9] = 1;
+    ptrVal3[10] = arg2;
+    iVal4 = BoneObj_AllocBlendSource();
+    BoneObj_SetBlendSource(iVal4,0,BoneObj_ParentOrientationCB,0,0,arg1);
+    ptrVal3[8] = iVal4;
   }
   else {
-    Task_Nothing(pointerValue1);
-    pointerValue3 = pointerValue1;
-    if (pointerValue1[9] != -1) {
-      pointerValue3 = (int32_t *)BoneObj_AllocBlendNode();
-      *pointerValue1 = (int32_t)pointerValue3;
-      pointerValue3[8] = (int32_t)pointerValue1;
-      pointerValue3[7] = 0;
+    Task_Nothing(ptrVal1);
+    ptrVal3 = ptrVal1;
+    if (ptrVal1[9] != -1) {
+      ptrVal3 = (int32_t *)BoneObj_AllocBlendNode();
+      *ptrVal1 = (int32_t)ptrVal3;
+      ptrVal3[8] = (int32_t)ptrVal1;
+      ptrVal3[7] = 0;
     }
-    pointerValue3[9] = 1;
-    pointerValue3[10] = parameter2;
+    ptrVal3[9] = 1;
+    ptrVal3[10] = arg2;
   }
-  pointerValue3[1] = 0;
-  pointerValue3[2] = 0;
-  pointerValue3[3] = (int32_t)BoneObj_FadeWeightCB;
-  pointerValue3[4] = (int32_t)BoneObj_FadeFreeCB;
-  pointerValue3[5] = (int32_t)BoneObj_FadeSelectCB;
-  pointerValue3[6] = integerValue2;
-  *(int32_t **)(parameter1 + 0x80) = pointerValue3;
-  *(uint32_t *)(parameter1 + 4) = *(uint32_t *)(parameter1 + 4) | 0x10000;
+  ptrVal3[1] = 0;
+  ptrVal3[2] = 0;
+  ptrVal3[3] = (int32_t)BoneObj_FadeWeightCB;
+  ptrVal3[4] = (int32_t)BoneObj_FadeFreeCB;
+  ptrVal3[5] = (int32_t)BoneObj_FadeSelectCB;
+  ptrVal3[6] = iVal2;
+  *(int32_t **)(arg1 + 0x80) = ptrVal3;
+  *(uint32_t *)(arg1 + 4) = *(uint32_t *)(arg1 + 4) | 0x10000;
   return;
 }

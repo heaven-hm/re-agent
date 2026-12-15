@@ -3,7 +3,7 @@
  *
  * Name      : Scene_SetRect
  * Module    : render
- * Signature : void Scene_SetRect(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void Scene_SetRect(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "render.h"
 
-void Scene_SetRect(int32_t parameter1,uint32_t *parameter2)
+void Scene_SetRect(int32_t arg1,uint32_t *arg2)
 {
-  uint32_t unsignedValue1;
-  float localValue_10;
-  float localValue_c;
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  uint32_t uVal1;
+  float local_10;
+  float local_c;
+  uint32_t local_8;
+  uint32_t local_4;
 
-  *(uint32_t *)(parameter1 + 0x18) = *parameter2;
-  *(uint32_t *)(parameter1 + 0x1c) = parameter2[1];
-  *(uint32_t *)(parameter1 + 0x20) = parameter2[2];
-  *(uint32_t *)(parameter1 + 0x24) = parameter2[3];
-  *(float *)(parameter1 + 0x28) = (float)parameter2[2] * 0.5;
-  *(float *)(parameter1 + 0x2c) = (float)parameter2[3] * 0.5;
-  unsignedValue1 = Display_GetClipWindowPrim();
-  localValue_8 = *(uint32_t *)(parameter1 + 0x18);
-  localValue_4 = *(uint32_t *)(parameter1 + 0x1c);
-  localValue_10 = *(float *)(parameter1 + 0x20) + *(float *)(parameter1 + 0x18);
-  *(uint32_t *)(parameter1 + 0x10) = unsignedValue1;
-  localValue_c = *(float *)(parameter1 + 0x24) + *(float *)(parameter1 + 0x1c);
-  Scene_SetBounds(parameter1,&localValue_8,&localValue_10);
+  *(uint32_t *)(arg1 + 0x18) = *arg2;
+  *(uint32_t *)(arg1 + 0x1c) = arg2[1];
+  *(uint32_t *)(arg1 + 0x20) = arg2[2];
+  *(uint32_t *)(arg1 + 0x24) = arg2[3];
+  *(float *)(arg1 + 0x28) = (float)arg2[2] * 0.5;
+  *(float *)(arg1 + 0x2c) = (float)arg2[3] * 0.5;
+  uVal1 = Display_GetClipWindowPrim();
+  local_8 = *(uint32_t *)(arg1 + 0x18);
+  local_4 = *(uint32_t *)(arg1 + 0x1c);
+  local_10 = *(float *)(arg1 + 0x20) + *(float *)(arg1 + 0x18);
+  *(uint32_t *)(arg1 + 0x10) = uVal1;
+  local_c = *(float *)(arg1 + 0x24) + *(float *)(arg1 + 0x1c);
+  Scene_SetBounds(arg1,&local_8,&local_10);
   return;
 }

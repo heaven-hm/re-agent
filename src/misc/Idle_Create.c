@@ -3,7 +3,7 @@
  *
  * Name      : Idle_Create
  * Module    : misc
- * Signature : void Idle_Create(uint32_t parameter1)
+ * Signature : void Idle_Create(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "misc.h"
 
-void Idle_Create(uint32_t parameter1)
+void Idle_Create(uint32_t arg1)
 {
-  _globalData_00a758b4 = parameter1;
+  _globalData_00a758b4 = arg1;
   return;
 }

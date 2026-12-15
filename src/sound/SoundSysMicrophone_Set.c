@@ -3,7 +3,7 @@
  *
  * Name      : SoundSysMicrophone_Set
  * Module    : sound
- * Signature : void SoundSysMicrophone_Set(int32_t parameter1,uint32_t *parameter2,uint32_t *parameter3)
+ * Signature : void SoundSysMicrophone_Set(int32_t arg1,uint32_t *arg2,uint32_t *arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "sound.h"
 
-void SoundSysMicrophone_Set(int32_t parameter1,uint32_t *parameter2,uint32_t *parameter3)
+void SoundSysMicrophone_Set(int32_t arg1,uint32_t *arg2,uint32_t *arg3)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  uint32_t local_c;
+  uint32_t local_8;
+  uint32_t local_4;
 
-  localValue_18 = 0;
-  unsignedPointer2 = parameter2;
-  unsignedPointer3 = (uint32_t *)(parameter1 + 0x20);
-  for (integerValue1 = 10; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer3 = *unsignedPointer2;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  local_18 = 0;
+  uPtr2 = arg2;
+  uPtr3 = (uint32_t *)(arg1 + 0x20);
+  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr3 = *uPtr2;
+    uPtr2 = uPtr2 + 1;
+    uPtr3 = uPtr3 + 1;
   }
-  unsignedPointer2 = parameter3;
-  unsignedPointer3 = (uint32_t *)(parameter1 + 0x48);
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer3 = *unsignedPointer2;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  uPtr2 = arg3;
+  uPtr3 = (uint32_t *)(arg1 + 0x48);
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr3 = *uPtr2;
+    uPtr2 = uPtr2 + 1;
+    uPtr3 = uPtr3 + 1;
   }
-  localValue_14 = 0;
-  localValue_10 = 0;
-  localValue_c = 0;
-  localValue_8 = 0;
-  localValue_4 = 0;
-  Sound_SetListener(parameter2,parameter3,&localValue_18);
+  local_14 = 0;
+  local_10 = 0;
+  local_c = 0;
+  local_8 = 0;
+  local_4 = 0;
+  Sound_SetListener(arg2,arg3,&local_18);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Grid_UpdateRow
  * Module    : render
- * Signature : void Grid_UpdateRow(int32_t *parameter1,int32_t parameter2)
+ * Signature : void Grid_UpdateRow(int32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,62 +15,62 @@
  */
 #include "render.h"
 
-void Grid_UpdateRow(int32_t *parameter1,int32_t parameter2)
+void Grid_UpdateRow(int32_t *arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint8_t byteValue2;
-  int32_t integerValue3;
-  int16_t shortValue4;
-  int32_t integerValue5;
-  int16_t shortValue6;
-  int16_t shortValue7;
-  int16_t shortValue8;
-  int32_t integerValue9;
+  int32_t iVal1;
+  uint8_t bVal2;
+  int32_t iVal3;
+  int16_t sVal4;
+  int32_t iVal5;
+  int16_t sVal6;
+  int16_t sVal7;
+  int16_t sVal8;
+  int32_t iVal9;
 
-  integerValue5 = parameter1[2];
-  integerValue9 = (int32_t)(int16_t)parameter1[1];
-  integerValue3 = *(int32_t *)(integerValue5 + 8);
-  shortValue8 = 0;
-  integerValue1 = integerValue9 * parameter2 + 0x10;
-  shortValue6 = 0;
-  if (*parameter1 == 0) {
-    shortValue4 = Sprite_Width(integerValue5);
-    integerValue5 = 0;
-    shortValue7 = 0;
-    if (0 < integerValue9) {
+  iVal5 = arg1[2];
+  iVal9 = (int32_t)(int16_t)arg1[1];
+  iVal3 = *(int32_t *)(iVal5 + 8);
+  sVal8 = 0;
+  iVal1 = iVal9 * arg2 + 0x10;
+  sVal6 = 0;
+  if (*arg1 == 0) {
+    sVal4 = Sprite_Width(iVal5);
+    iVal5 = 0;
+    sVal7 = 0;
+    if (0 < iVal9) {
       do {
-        shortValue6 = shortValue7;
-        if (*(char *)((int32_t)parameter1 + integerValue5 + integerValue1) != '\0') {
-          shortValue6 = shortValue8 + shortValue4;
+        sVal6 = sVal7;
+        if (*(char *)((int32_t)arg1 + iVal5 + iVal1) != '\0') {
+          sVal6 = sVal8 + sVal4;
         }
-        shortValue8 = shortValue8 + shortValue4;
-        integerValue5 = integerValue5 + 1;
-        shortValue7 = shortValue6;
-      } while (integerValue5 < integerValue9);
+        sVal8 = sVal8 + sVal4;
+        iVal5 = iVal5 + 1;
+        sVal7 = sVal6;
+      } while (iVal5 < iVal9);
     }
-    *(int16_t *)(parameter1[3] + parameter2 * 2) = shortValue6;
+    *(int16_t *)(arg1[3] + arg2 * 2) = sVal6;
     return;
   }
-  if (*parameter1 == 1) {
-    shortValue4 = Sprite_Advance(integerValue5);
-    integerValue5 = 0;
-    shortValue7 = 0;
-    if (0 < integerValue9) {
+  if (*arg1 == 1) {
+    sVal4 = Sprite_Advance(iVal5);
+    iVal5 = 0;
+    sVal7 = 0;
+    if (0 < iVal9) {
       do {
-        byteValue2 = *(uint8_t *)((int32_t)parameter1 + integerValue5 + integerValue1);
-        if (byteValue2 == 0) {
-          shortValue8 = shortValue8 + shortValue4;
-          shortValue6 = shortValue7;
+        bVal2 = *(uint8_t *)((int32_t)arg1 + iVal5 + iVal1);
+        if (bVal2 == 0) {
+          sVal8 = sVal8 + sVal4;
+          sVal6 = sVal7;
         }
         else {
-          shortValue8 = shortValue8 + *(int16_t *)(integerValue3 + -0x14 + (uint32_t)byteValue2 * 0x24);
-          shortValue6 = shortValue8;
+          sVal8 = sVal8 + *(int16_t *)(iVal3 + -0x14 + (uint32_t)bVal2 * 0x24);
+          sVal6 = sVal8;
         }
-        integerValue5 = integerValue5 + 1;
-        shortValue7 = shortValue6;
-      } while (integerValue5 < integerValue9);
+        iVal5 = iVal5 + 1;
+        sVal7 = sVal6;
+      } while (iVal5 < iVal9);
     }
-    *(int16_t *)(parameter1[3] + parameter2 * 2) = shortValue6;
+    *(int16_t *)(arg1[3] + arg2 * 2) = sVal6;
   }
   return;
 }

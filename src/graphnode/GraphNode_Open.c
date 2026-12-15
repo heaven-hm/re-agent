@@ -17,36 +17,36 @@
 
 void GraphNode_Open(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  uint32_t *unsignedPointer2;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint16_t extraOutputRegister;
-  uint8_t localValue_118 [56];
-  uint8_t localValue_e0 [224];
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint32_t *uPtr2;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint16_t extraOutVar02;
+  uint8_t local_118 [56];
+  uint8_t local_e0 [224];
 
-  unsignedValue1 = EditorRigidObj_GetType(0,0);
-  unsignedValue1 = TaskType_New(string_GraphNode_0054ed0c,0x118,unsignedValue1);
-  globalData_0054ec9c = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,GraphNode_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),1,GraphNode_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),2,GraphNode_Delete);
-  unsignedValue1 = Param_GetChangedEvent(GraphNode_ParamsChanged);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetTableEvent(GraphNode_GetParamTable);
-  QTask_RemoveEventCallback(globalData_0054ec9c,unsignedValue1);
-  unsignedValue1 = Graph_GetUnusedEvent1(Task_Nothing);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),unsignedValue1);
+  uVal1 = EditorRigidObj_GetType(0,0);
+  uVal1 = TaskType_New(string_GraphNode_0054ed0c,0x118,uVal1);
+  globalData_0054ec9c = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,0,GraphNode_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),1,GraphNode_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),2,GraphNode_Delete);
+  uVal1 = Param_GetChangedEvent(GraphNode_ParamsChanged);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),uVal1);
+  uVal1 = Param_GetTableEvent(GraphNode_GetParamTable);
+  QTask_RemoveEventCallback(globalData_0054ec9c,uVal1);
+  uVal1 = Graph_GetUnusedEvent1(Task_Nothing);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL))),uVal1);
   _globalData_00a800f0 = VirModel_Add(string_1703_01_1_0054ed00);
-  unsignedPointer2 = &globalData_00a800fc;
+  uPtr2 = &globalData_00a800fc;
   do {
-    *(uint8_t *)(unsignedPointer2 + -1) = 0;
-    *unsignedPointer2 = 0;
-    unsignedPointer2 = unsignedPointer2 + 2;
-  } while ((int32_t)unsignedPointer2 < 0xa801fc);
+    *(uint8_t *)(uPtr2 + -1) = 0;
+    *uPtr2 = 0;
+    uPtr2 = uPtr2 + 2;
+  } while ((int32_t)uPtr2 < 0xa801fc);
   globalData_00a801fc = ParamTable_New(1);
-  unsignedValue1 = Param_Int32(2,0);
-  ParamTable_Add(globalData_00a801fc,localValue_118,localValue_e0,unsignedValue1);
+  uVal1 = Param_Int32(2,0);
+  ParamTable_Add(globalData_00a801fc,local_118,local_e0,uVal1);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PatrolPathCommand_SetName
  * Module    : patrolpathcommand
- * Signature : void PatrolPathCommand_SetName(int32_t parameter1)
+ * Signature : void PatrolPathCommand_SetName(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "patrolpathcommand.h"
 
-void PatrolPathCommand_SetName(int32_t parameter1)
+void PatrolPathCommand_SetName(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint8_t localValue_400 [1024];
+  int32_t iVal1;
+  uint8_t local_400 [1024];
 
-  integerValue1 = *(int32_t *)(parameter1 + 0x20);
-  if ((((integerValue1 == -1) || (integerValue1 == 6)) || (integerValue1 == 7)) || (integerValue1 == 4)) {
-    Game_DataSymbolLoad(localValue_400,(&globalPointer_string_Play_animation_parameter_is_pre_0053dfd8)[integerValue1 * 2]);
+  iVal1 = *(int32_t *)(arg1 + 0x20);
+  if ((((iVal1 == -1) || (iVal1 == 6)) || (iVal1 == 7)) || (iVal1 == 4)) {
+    Game_DataSymbolLoad(local_400,(&globalPointer_string_Play_animation_parameter_is_pre_0053dfd8)[iVal1 * 2]);
   }
   else {
-    Game_DataSymbolLoad(localValue_400,(&globalPointer_string_Plays_predefined_animation_d_0053dfdc)[integerValue1 * 2],
-                        *(uint32_t *)(parameter1 + 0x24));
+    Game_DataSymbolLoad(local_400,(&globalPointer_string_Plays_predefined_animation_d_0053dfdc)[iVal1 * 2],
+                        *(uint32_t *)(arg1 + 0x24));
   }
-  Debug_Log(parameter1,localValue_400);
+  Debug_Log(arg1,local_400);
   return;
 }

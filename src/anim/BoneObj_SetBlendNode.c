@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_SetBlendNode
  * Module    : anim
- * Signature : void BoneObj_SetBlendNode (uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9,uint32_t parameter10,uint32_t parameter11,uint32_t parameter12)
+ * Signature : void BoneObj_SetBlendNode (uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,uint32_t arg10,uint32_t arg11,uint32_t arg12)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "anim.h"
 
-void BoneObj_SetBlendNode (uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9,uint32_t parameter10,uint32_t parameter11,uint32_t parameter12)
+void BoneObj_SetBlendNode (uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,uint32_t arg10,uint32_t arg11,uint32_t arg12)
 {
-  *parameter1 = parameter2;
-  parameter1[7] = parameter3;
-  parameter1[8] = parameter4;
-  parameter1[9] = parameter5;
-  parameter1[10] = parameter6;
-  parameter1[1] = parameter7;
-  parameter1[2] = parameter8;
-  parameter1[3] = parameter9;
-  parameter1[4] = parameter10;
-  parameter1[5] = parameter11;
-  parameter1[6] = parameter12;
+  *arg1 = arg2;
+  arg1[7] = arg3;
+  arg1[8] = arg4;
+  arg1[9] = arg5;
+  arg1[10] = arg6;
+  arg1[1] = arg7;
+  arg1[2] = arg8;
+  arg1[3] = arg9;
+  arg1[4] = arg10;
+  arg1[5] = arg11;
+  arg1[6] = arg12;
   return;
 }

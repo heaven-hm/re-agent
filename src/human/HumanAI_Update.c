@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_Update
  * Module    : human
- * Signature : void HumanAI_Update(int32_t parameter1)
+ * Signature : void HumanAI_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.872, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,310 +15,310 @@
  */
 #include "human.h"
 
-void HumanAI_Update(int32_t parameter1)
+void HumanAI_Update(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint8_t unsignedValue2;
-  char characterValue3;
-  int16_t shortValue4;
-  uint32_t *unsignedPointer5;
-  uint32_t unsignedValue6;
-  uint32_t unsignedValue7;
-  int32_t integerValue8;
-  int32_t integerValue9;
-  int32_t integerValue10;
-  int32_t *pointerValue11;
-  uint32_t *unsignedPointer12;
-  uint8_t stackUnsignedValue_51;
-  uint32_t stackUnsignedValue_50;
-  int32_t stackIntegerValue_4c;
-  uint32_t stackUnsignedValue_48;
-  uint32_t stackUnsignedValue_44;
-  float stackFloatValue_40;
-  uint8_t stackArray_3c [12];
-  uint32_t stackUnsignedValue_30;
-  uint32_t stackUnsignedValue_2c;
-  uint32_t stackUnsignedValue_28;
-  int32_t stackIntegerValue_24;
-  uint32_t stackUnsignedValue_20;
-  uint32_t stackUnsignedValue_1c;
-  uint32_t stackUnsignedValue_18;
+  uint32_t uVal1;
+  uint8_t uVal2;
+  char cVal3;
+  int16_t sVal4;
+  uint32_t *uPtr5;
+  uint32_t uVal6;
+  uint32_t uVal7;
+  int32_t iVal8;
+  int32_t iVal9;
+  int32_t iVal10;
+  int32_t *ptrVal11;
+  uint32_t *uPtr12;
+  uint8_t stackU_51;
+  uint32_t stackU_50;
+  int32_t stackI_4c;
+  uint32_t stackU_48;
+  uint32_t stackU_44;
+  float stackF_40;
+  uint8_t stackArr_3c [12];
+  uint32_t stackU_30;
+  uint32_t stackU_2c;
+  uint32_t stackU_28;
+  int32_t stackI_24;
+  uint32_t stackU_20;
+  uint32_t stackU_1c;
+  uint32_t stackU_18;
 
-  integerValue8 = parameter1;
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x3c74);
-  for (integerValue9 = 0x28; integerValue9 != 0; integerValue9 = integerValue9 + -1) {
-    *unsignedPointer5 = 0;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  iVal8 = arg1;
+  uPtr5 = (uint32_t *)(arg1 + 0x3c74);
+  for (iVal9 = 0x28; iVal9 != 0; iVal9 = iVal9 + -1) {
+    *uPtr5 = 0;
+    uPtr5 = uPtr5 + 1;
   }
-  stackUnsignedValue_51 = 0;
-  parameter1 = Game_CheatKeyPressed(0x37);
-  *(float *)(integerValue8 + 0x3cc0) = (float)parameter1;
-  integerValue9 = *(int32_t *)(integerValue8 + 0x14);
-  unsignedPointer5 = (uint32_t *)Human_GetBonePos(stackArray_3c,integerValue9,0);
-  stackUnsignedValue_48 = *unsignedPointer5;
-  stackUnsignedValue_44 = unsignedPointer5[1];
-  stackFloatValue_40 = (float)unsignedPointer5[2];
-  *(uint32_t *)(integerValue8 + 0x20) = *(uint32_t *)(integerValue9 + 0x20);
-  *(uint32_t *)(integerValue8 + 0x24) = *(uint32_t *)(integerValue9 + 0x24);
-  *(uint32_t *)(integerValue8 + 0x28) = *(uint32_t *)(integerValue9 + 0x28);
-  *(uint32_t *)(integerValue8 + 0x2c) = *(uint32_t *)(integerValue9 + 0x2c);
-  *(double *)(integerValue8 + 0x30) = (double)((float)*(double *)(integerValue9 + 0x30) - stackFloatValue_40);
-  unsignedPointer5 = (uint32_t *)(integerValue9 + 0x78);
-  unsignedPointer12 = (uint32_t *)(integerValue8 + 0x50);
-  for (integerValue10 = 10; integerValue10 != 0; integerValue10 = integerValue10 + -1) {
-    *unsignedPointer12 = *unsignedPointer5;
-    unsignedPointer5 = unsignedPointer5 + 1;
-    unsignedPointer12 = unsignedPointer12 + 1;
+  stackU_51 = 0;
+  arg1 = Game_CheatKeyPressed(0x37);
+  *(float *)(iVal8 + 0x3cc0) = (float)arg1;
+  iVal9 = *(int32_t *)(iVal8 + 0x14);
+  uPtr5 = (uint32_t *)Human_GetBonePos(stackArr_3c,iVal9,0);
+  stackU_48 = *uPtr5;
+  stackU_44 = uPtr5[1];
+  stackF_40 = (float)uPtr5[2];
+  *(uint32_t *)(iVal8 + 0x20) = *(uint32_t *)(iVal9 + 0x20);
+  *(uint32_t *)(iVal8 + 0x24) = *(uint32_t *)(iVal9 + 0x24);
+  *(uint32_t *)(iVal8 + 0x28) = *(uint32_t *)(iVal9 + 0x28);
+  *(uint32_t *)(iVal8 + 0x2c) = *(uint32_t *)(iVal9 + 0x2c);
+  *(double *)(iVal8 + 0x30) = (double)((float)*(double *)(iVal9 + 0x30) - stackF_40);
+  uPtr5 = (uint32_t *)(iVal9 + 0x78);
+  uPtr12 = (uint32_t *)(iVal8 + 0x50);
+  for (iVal10 = 10; iVal10 != 0; iVal10 = iVal10 + -1) {
+    *uPtr12 = *uPtr5;
+    uPtr5 = uPtr5 + 1;
+    uPtr12 = uPtr12 + 1;
   }
-  HumanView_GetEye(integerValue8 + 0x38,*(uint32_t *)(integerValue9 + 0x4ec));
-  HumanView_GetMatrix(integerValue8 + 0x78,*(uint32_t *)(integerValue9 + 0x4ec));
-  HumanView_SetTarget(*(uint32_t *)(integerValue9 + 0x4ec),0,0);
-  if (*(int32_t *)(integerValue8 + 0x3c70) == 0) {
-    unsignedValue6 = Task_GetId(integerValue8);
-    Warning_Show(string_No_AI_script_in_HumanAI_d_0053dd94,unsignedValue6);
+  HumanView_GetEye(iVal8 + 0x38,*(uint32_t *)(iVal9 + 0x4ec));
+  HumanView_GetMatrix(iVal8 + 0x78,*(uint32_t *)(iVal9 + 0x4ec));
+  HumanView_SetTarget(*(uint32_t *)(iVal9 + 0x4ec),0,0);
+  if (*(int32_t *)(iVal8 + 0x3c70) == 0) {
+    uVal6 = Task_GetId(iVal8);
+    Warning_Show(string_No_AI_script_in_HumanAI_d_0053dd94,uVal6);
     return;
   }
-  if (*(int32_t *)(integerValue8 + 0x3b6c) == 0) {
-    unsignedValue6 = Task_GetId(integerValue8);
-    Warning_Show(string_No_AI_graph_in_HumanAI_d_0053dd78,unsignedValue6);
+  if (*(int32_t *)(iVal8 + 0x3b6c) == 0) {
+    uVal6 = Task_GetId(iVal8);
+    Warning_Show(string_No_AI_graph_in_HumanAI_d_0053dd78,uVal6);
     return;
   }
-  if (*(char *)(integerValue8 + 0x3d14) == '\0') {
-    integerValue10 = *(int32_t *)(integerValue8 + 0x14);
-    stackIntegerValue_4c = integerValue8 + 0x3c74;
-    stackUnsignedValue_50 = 0xffffffff;
-    unsignedValue7 = Vehicle_GetControlEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue10 + 0x1c)] !=
+  if (*(char *)(iVal8 + 0x3d14) == '\0') {
+    iVal10 = *(int32_t *)(iVal8 + 0x14);
+    stackI_4c = iVal8 + 0x3c74;
+    stackU_50 = 0xffffffff;
+    uVal7 = Vehicle_GetControlEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal10 + 0x1c)] !=
         (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue10 + 0x1c)])
-                (integerValue10,&stackUnsignedValue_50);
+      (*(CodePointer *)(&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal10 + 0x1c)])
+                (iVal10,&stackU_50);
     }
-    HumanAI_FindWeapons(integerValue8);
-    *(uint8_t *)(integerValue8 + 0x3d14) = 1;
-    stackUnsignedValue_28 = 0;
-    stackUnsignedValue_2c = 0;
-    stackUnsignedValue_30 = 0;
-    List_AddTail(integerValue8 + 0x6f0,&stackUnsignedValue_30);
-    HumanAI_RunScript(integerValue8,0,0xffffffff);
-    List_Remove(&stackUnsignedValue_30);
+    HumanAI_FindWeapons(iVal8);
+    *(uint8_t *)(iVal8 + 0x3d14) = 1;
+    stackU_28 = 0;
+    stackU_2c = 0;
+    stackU_30 = 0;
+    List_AddTail(iVal8 + 0x6f0,&stackU_30);
+    HumanAI_RunScript(iVal8,0,0xffffffff);
+    List_Remove(&stackU_30);
     goto label_0044fa32;
   }
-  characterValue3 = HumanAI_IsDead(integerValue8);
-  if ((characterValue3 != '\0') && (*(char *)(integerValue8 + 0x3aba) == '\0')) {
-    parameter1 = -1;
-    unsignedPointer5 = *(uint32_t **)(integerValue8 + 0x8fc);
-    for (unsignedPointer12 = (uint32_t *)**(uint32_t **)(integerValue8 + 0x8fc); unsignedPointer12 != (uint32_t *)0x0;
-        unsignedPointer12 = (uint32_t *)*unsignedPointer12) {
-      HumanAI_EndAction(integerValue8,unsignedPointer5);
-      unsignedPointer5 = unsignedPointer12;
+  cVal3 = HumanAI_IsDead(iVal8);
+  if ((cVal3 != '\0') && (*(char *)(iVal8 + 0x3aba) == '\0')) {
+    arg1 = -1;
+    uPtr5 = *(uint32_t **)(iVal8 + 0x8fc);
+    for (uPtr12 = (uint32_t *)**(uint32_t **)(iVal8 + 0x8fc); uPtr12 != (uint32_t *)0x0;
+        uPtr12 = (uint32_t *)*uPtr12) {
+      HumanAI_EndAction(iVal8,uPtr5);
+      uPtr5 = uPtr12;
     }
-    integerValue10 = 0;
-    if (0 < *(int32_t *)(integerValue8 + 0x8dc)) {
-      pointerValue11 = (int32_t *)(integerValue8 + 0x81c);
+    iVal10 = 0;
+    if (0 < *(int32_t *)(iVal8 + 0x8dc)) {
+      ptrVal11 = (int32_t *)(iVal8 + 0x81c);
       do {
-        if (*pointerValue11 == 2) {
-          parameter1 = integerValue10;
+        if (*ptrVal11 == 2) {
+          arg1 = iVal10;
         }
-        integerValue10 = integerValue10 + 1;
-        pointerValue11 = pointerValue11 + 1;
-      } while (integerValue10 < *(int32_t *)(integerValue8 + 0x8dc));
+        iVal10 = iVal10 + 1;
+        ptrVal11 = ptrVal11 + 1;
+      } while (iVal10 < *(int32_t *)(iVal8 + 0x8dc));
     }
-    stackUnsignedValue_28 = 2;
-    stackUnsignedValue_2c = 0;
-    stackUnsignedValue_30 = 0;
-    List_AddTail(integerValue8 + 0x708,&stackUnsignedValue_30);
-    HumanAI_RunScript(integerValue8,2,parameter1);
-    List_Remove(&stackUnsignedValue_30);
-    unsignedValue2 = HumanAI_IsDead(integerValue8);
-    *(uint8_t *)(integerValue8 + 0x3aba) = unsignedValue2;
+    stackU_28 = 2;
+    stackU_2c = 0;
+    stackU_30 = 0;
+    List_AddTail(iVal8 + 0x708,&stackU_30);
+    HumanAI_RunScript(iVal8,2,arg1);
+    List_Remove(&stackU_30);
+    uVal2 = HumanAI_IsDead(iVal8);
+    *(uint8_t *)(iVal8 + 0x3aba) = uVal2;
   }
-  characterValue3 = HumanAI_IsDead(integerValue8);
-  if (characterValue3 == '\0') {
-    unsignedValue6 = *(uint32_t *)(integerValue8 + 0xa0);
-    *(double *)(integerValue8 + 0x3a30) =
-         (double)(*(float *)(*(int32_t *)(integerValue9 + 0x70) + 0x2ac) + (float)*(double *)(integerValue9 + 0x20));
-    *(double *)(integerValue8 + 0x3a38) =
-         (double)(*(float *)(*(int32_t *)(integerValue9 + 0x70) + 0x2b0) + (float)*(double *)(integerValue9 + 0x28));
-    unsignedValue1 = *(uint32_t *)(integerValue8 + 0xa8);
-    *(double *)(integerValue8 + 0x3a40) =
-         (double)(*(float *)(*(int32_t *)(integerValue9 + 0x70) + 0x2b4) + (float)*(double *)(integerValue9 + 0x30));
-    unsignedPointer5 = (uint32_t *)(*(int32_t *)(integerValue9 + 0x70) + 0x2b8);
-    unsignedPointer12 = (uint32_t *)(integerValue8 + 0x3a48);
-    for (integerValue10 = 10; integerValue10 != 0; integerValue10 = integerValue10 + -1) {
-      *unsignedPointer12 = *unsignedPointer5;
-      unsignedPointer5 = unsignedPointer5 + 1;
-      unsignedPointer12 = unsignedPointer12 + 1;
+  cVal3 = HumanAI_IsDead(iVal8);
+  if (cVal3 == '\0') {
+    uVal6 = *(uint32_t *)(iVal8 + 0xa0);
+    *(double *)(iVal8 + 0x3a30) =
+         (double)(*(float *)(*(int32_t *)(iVal9 + 0x70) + 0x2ac) + (float)*(double *)(iVal9 + 0x20));
+    *(double *)(iVal8 + 0x3a38) =
+         (double)(*(float *)(*(int32_t *)(iVal9 + 0x70) + 0x2b0) + (float)*(double *)(iVal9 + 0x28));
+    uVal1 = *(uint32_t *)(iVal8 + 0xa8);
+    *(double *)(iVal8 + 0x3a40) =
+         (double)(*(float *)(*(int32_t *)(iVal9 + 0x70) + 0x2b4) + (float)*(double *)(iVal9 + 0x30));
+    uPtr5 = (uint32_t *)(*(int32_t *)(iVal9 + 0x70) + 0x2b8);
+    uPtr12 = (uint32_t *)(iVal8 + 0x3a48);
+    for (iVal10 = 10; iVal10 != 0; iVal10 = iVal10 + -1) {
+      *uPtr12 = *uPtr5;
+      uPtr5 = uPtr5 + 1;
+      uPtr12 = uPtr12 + 1;
     }
-    *(uint32_t *)(integerValue8 + 0x3a70) = unsignedValue6;
-    *(uint32_t *)(integerValue8 + 0x3a78) = unsignedValue1;
-    *(uint32_t *)(integerValue8 + 0x3a7c) = *(uint32_t *)(integerValue8 + 0xac);
-    *(uint32_t *)(integerValue8 + 0x3a74) = *(uint32_t *)(integerValue8 + 0xa4);
-    *(uint32_t *)(integerValue8 + 0x3a90) = *(uint32_t *)(integerValue8 + 200);
-    *(uint32_t *)(integerValue8 + 0x3a88) = *(uint32_t *)(integerValue8 + 0xc0);
-    *(uint32_t *)(integerValue8 + 0x3a8c) = *(uint32_t *)(integerValue8 + 0xc4);
-    *(uint32_t *)(integerValue8 + 0x3a94) = *(uint32_t *)(integerValue8 + 0xcc);
-    if (*(char *)(integerValue8 + 0x3abb) == '\0') {
-      *(uint32_t *)(integerValue8 + 0x3a80) = *(uint32_t *)(integerValue8 + 0xb0);
-      *(uint32_t *)(integerValue8 + 15000) = *(uint32_t *)(integerValue8 + 0xd0);
-      *(uint32_t *)(integerValue8 + 0x3a84) = *(uint32_t *)(integerValue8 + 0xb4);
-      *(uint32_t *)(integerValue8 + 0x3a9c) = *(uint32_t *)(integerValue8 + 0xd4);
+    *(uint32_t *)(iVal8 + 0x3a70) = uVal6;
+    *(uint32_t *)(iVal8 + 0x3a78) = uVal1;
+    *(uint32_t *)(iVal8 + 0x3a7c) = *(uint32_t *)(iVal8 + 0xac);
+    *(uint32_t *)(iVal8 + 0x3a74) = *(uint32_t *)(iVal8 + 0xa4);
+    *(uint32_t *)(iVal8 + 0x3a90) = *(uint32_t *)(iVal8 + 200);
+    *(uint32_t *)(iVal8 + 0x3a88) = *(uint32_t *)(iVal8 + 0xc0);
+    *(uint32_t *)(iVal8 + 0x3a8c) = *(uint32_t *)(iVal8 + 0xc4);
+    *(uint32_t *)(iVal8 + 0x3a94) = *(uint32_t *)(iVal8 + 0xcc);
+    if (*(char *)(iVal8 + 0x3abb) == '\0') {
+      *(uint32_t *)(iVal8 + 0x3a80) = *(uint32_t *)(iVal8 + 0xb0);
+      *(uint32_t *)(iVal8 + 15000) = *(uint32_t *)(iVal8 + 0xd0);
+      *(uint32_t *)(iVal8 + 0x3a84) = *(uint32_t *)(iVal8 + 0xb4);
+      *(uint32_t *)(iVal8 + 0x3a9c) = *(uint32_t *)(iVal8 + 0xd4);
     }
     else {
-      *(uint32_t *)(integerValue8 + 0x3a80) = *(uint32_t *)(integerValue8 + 0xb8);
-      *(uint32_t *)(integerValue8 + 15000) = *(uint32_t *)(integerValue8 + 0xd8);
-      *(uint32_t *)(integerValue8 + 0x3a84) = *(uint32_t *)(integerValue8 + 0xbc);
-      *(uint32_t *)(integerValue8 + 0x3a9c) = *(uint32_t *)(integerValue8 + 0xdc);
+      *(uint32_t *)(iVal8 + 0x3a80) = *(uint32_t *)(iVal8 + 0xb8);
+      *(uint32_t *)(iVal8 + 15000) = *(uint32_t *)(iVal8 + 0xd8);
+      *(uint32_t *)(iVal8 + 0x3a84) = *(uint32_t *)(iVal8 + 0xbc);
+      *(uint32_t *)(iVal8 + 0x3a9c) = *(uint32_t *)(iVal8 + 0xdc);
     }
-    *(uint8_t *)(integerValue8 + 0x3aa0) = 1;
-    unsignedValue6 = Human_GetTeam(integerValue9);
-    AIDetector_Update(integerValue8 + 0x15f8,integerValue8 + 0x3a30,integerValue9,unsignedValue6);
-    unsignedPointer5 = *(uint32_t **)(integerValue8 + 0x1610);
-    for (unsignedPointer12 = (uint32_t *)**(uint32_t **)(integerValue8 + 0x1610); unsignedPointer12 != (uint32_t *)0x0;
-        unsignedPointer12 = (uint32_t *)*unsignedPointer12) {
-      if (*(char *)((int32_t)unsignedPointer5 + 0x29) != '\0') {
-        if ((*(int32_t *)unsignedPointer5[2] != 0) && (characterValue3 = Human_IsDead(*(int32_t *)unsignedPointer5[2]), characterValue3 == '\0')) {
-          stackUnsignedValue_30 = 0x16;
-          stackUnsignedValue_28 = 0;
-          stackUnsignedValue_2c = Human_GetTeam(*(uint32_t *)unsignedPointer5[2]);
-          stackUnsignedValue_18 = *(uint32_t *)unsignedPointer5[2];
-          stackUnsignedValue_1c = *(uint32_t *)unsignedPointer5[2];
-          stackUnsignedValue_20 = DynCubeObj_GetPosition(*(uint32_t *)unsignedPointer5[2]);
-          stackIntegerValue_24 = 0;
-          HumanAI_Send(integerValue8,&stackUnsignedValue_30);
+    *(uint8_t *)(iVal8 + 0x3aa0) = 1;
+    uVal6 = Human_GetTeam(iVal9);
+    AIDetector_Update(iVal8 + 0x15f8,iVal8 + 0x3a30,iVal9,uVal6);
+    uPtr5 = *(uint32_t **)(iVal8 + 0x1610);
+    for (uPtr12 = (uint32_t *)**(uint32_t **)(iVal8 + 0x1610); uPtr12 != (uint32_t *)0x0;
+        uPtr12 = (uint32_t *)*uPtr12) {
+      if (*(char *)((int32_t)uPtr5 + 0x29) != '\0') {
+        if ((*(int32_t *)uPtr5[2] != 0) && (cVal3 = Human_IsDead(*(int32_t *)uPtr5[2]), cVal3 == '\0')) {
+          stackU_30 = 0x16;
+          stackU_28 = 0;
+          stackU_2c = Human_GetTeam(*(uint32_t *)uPtr5[2]);
+          stackU_18 = *(uint32_t *)uPtr5[2];
+          stackU_1c = *(uint32_t *)uPtr5[2];
+          stackU_20 = DynCubeObj_GetPosition(*(uint32_t *)uPtr5[2]);
+          stackI_24 = 0;
+          HumanAI_Send(iVal8,&stackU_30);
         }
       }
-      unsignedPointer5 = unsignedPointer12;
+      uPtr5 = uPtr12;
     }
-    unsignedPointer5 = *(uint32_t **)(integerValue8 + 0x161c);
-    for (unsignedPointer12 = (uint32_t *)**(uint32_t **)(integerValue8 + 0x161c); unsignedPointer12 != (uint32_t *)0x0;
-        unsignedPointer12 = (uint32_t *)*unsignedPointer12) {
-      if (((*(char *)((int32_t)unsignedPointer5 + 0x29) != '\0') && (*(int32_t *)unsignedPointer5[2] != 0)) &&
-         (characterValue3 = Human_IsDead(*(int32_t *)unsignedPointer5[2]), characterValue3 != '\0')) {
-        stackUnsignedValue_30 = 0x17;
-        stackUnsignedValue_28 = 0;
-        stackUnsignedValue_2c = Human_GetTeam(*(uint32_t *)unsignedPointer5[2]);
-        stackUnsignedValue_18 = *(uint32_t *)unsignedPointer5[2];
-        stackUnsignedValue_1c = *(uint32_t *)unsignedPointer5[2];
-        stackUnsignedValue_20 = DynCubeObj_GetPosition(*(uint32_t *)unsignedPointer5[2]);
-        stackIntegerValue_24 = 0;
-        HumanAI_Send(integerValue8,&stackUnsignedValue_30);
+    uPtr5 = *(uint32_t **)(iVal8 + 0x161c);
+    for (uPtr12 = (uint32_t *)**(uint32_t **)(iVal8 + 0x161c); uPtr12 != (uint32_t *)0x0;
+        uPtr12 = (uint32_t *)*uPtr12) {
+      if (((*(char *)((int32_t)uPtr5 + 0x29) != '\0') && (*(int32_t *)uPtr5[2] != 0)) &&
+         (cVal3 = Human_IsDead(*(int32_t *)uPtr5[2]), cVal3 != '\0')) {
+        stackU_30 = 0x17;
+        stackU_28 = 0;
+        stackU_2c = Human_GetTeam(*(uint32_t *)uPtr5[2]);
+        stackU_18 = *(uint32_t *)uPtr5[2];
+        stackU_1c = *(uint32_t *)uPtr5[2];
+        stackU_20 = DynCubeObj_GetPosition(*(uint32_t *)uPtr5[2]);
+        stackI_24 = 0;
+        HumanAI_Send(iVal8,&stackU_30);
       }
-      unsignedPointer5 = unsignedPointer12;
+      uPtr5 = uPtr12;
     }
-    if (*(int32_t *)(integerValue8 + 0x3ac4) != -1) {
-      integerValue10 = Task_FindById(*(int32_t *)(integerValue8 + 0x3ac4));
-      if (integerValue10 == 0) {
-        Warning_Show(string_AlarmControl_ID_d_not_defined_0053da00,*(uint32_t *)(integerValue8 + 0x3ac4));
-        *(uint32_t *)(integerValue8 + 0x3ac4) = 0xffffffff;
+    if (*(int32_t *)(iVal8 + 0x3ac4) != -1) {
+      iVal10 = Task_FindById(*(int32_t *)(iVal8 + 0x3ac4));
+      if (iVal10 == 0) {
+        Warning_Show(string_AlarmControl_ID_d_not_defined_0053da00,*(uint32_t *)(iVal8 + 0x3ac4));
+        *(uint32_t *)(iVal8 + 0x3ac4) = 0xffffffff;
       }
       else {
-        characterValue3 = AlarmControl_IsAlarm(integerValue10);
-        if (characterValue3 == '\0') {
-          characterValue3 = AlarmControl_IsLastAlarm(integerValue10);
-          if (characterValue3 != '\0') {
-            HumanAI_SendSimple(integerValue8,9,0);
+        cVal3 = AlarmControl_IsAlarm(iVal10);
+        if (cVal3 == '\0') {
+          cVal3 = AlarmControl_IsLastAlarm(iVal10);
+          if (cVal3 != '\0') {
+            HumanAI_SendSimple(iVal8,9,0);
           }
         }
         else {
-          HumanAI_SendSimple(integerValue8,8,0);
-          stackUnsignedValue_51 = 1;
+          HumanAI_SendSimple(iVal8,8,0);
+          stackU_51 = 1;
         }
       }
     }
-    integerValue10 = *(int32_t *)(integerValue8 + 0x3b60);
-    if ((-1 < integerValue10) && (*(int32_t *)(integerValue8 + 0x3b64) != 0)) {
-      if (integerValue10 == 0) {
-        HumanAI_SendSimple(integerValue8,3,0);
-        unsignedValue6 = Game_GetRandom(*(uint32_t *)(integerValue8 + 0x3b5c));
-        integerValue10 = Random_Int(unsignedValue6);
-        integerValue10 = integerValue10 + *(int32_t *)(integerValue8 + 0x3b58);
+    iVal10 = *(int32_t *)(iVal8 + 0x3b60);
+    if ((-1 < iVal10) && (*(int32_t *)(iVal8 + 0x3b64) != 0)) {
+      if (iVal10 == 0) {
+        HumanAI_SendSimple(iVal8,3,0);
+        uVal6 = Game_GetRandom(*(uint32_t *)(iVal8 + 0x3b5c));
+        iVal10 = Random_Int(uVal6);
+        iVal10 = iVal10 + *(int32_t *)(iVal8 + 0x3b58);
       }
       else {
-        integerValue10 = integerValue10 + -1;
+        iVal10 = iVal10 + -1;
       }
-      *(int32_t *)(integerValue8 + 0x3b60) = integerValue10;
+      *(int32_t *)(iVal8 + 0x3b60) = iVal10;
     }
   }
-  integerValue10 = *(int32_t *)(integerValue8 + 0x3aa8);
-  if (integerValue10 != 0) {
-    if (**(int32_t **)(integerValue10 + 0xc) == 0) {
-      unsignedValue2 = *(uint8_t *)(integerValue8 + 0x3aba);
+  iVal10 = *(int32_t *)(iVal8 + 0x3aa8);
+  if (iVal10 != 0) {
+    if (**(int32_t **)(iVal10 + 0xc) == 0) {
+      uVal2 = *(uint8_t *)(iVal8 + 0x3aba);
     }
     else {
-      integerValue10 = AIDetection_FindSeen(integerValue8 + 0x15f8,**(int32_t **)(integerValue10 + 0xc));
-      *(int32_t *)(integerValue8 + 0x3aac) = integerValue10;
-      if (integerValue10 != 0) {
-        stackUnsignedValue_51 = 1;
+      iVal10 = AIDetection_FindSeen(iVal8 + 0x15f8,**(int32_t **)(iVal10 + 0xc));
+      *(int32_t *)(iVal8 + 0x3aac) = iVal10;
+      if (iVal10 != 0) {
+        stackU_51 = 1;
         goto label_0044f9d2;
       }
-      unsignedValue2 = *(uint8_t *)(integerValue8 + 0x3aba);
-      integerValue10 = *(int32_t *)(integerValue8 + 0x3aa8);
+      uVal2 = *(uint8_t *)(iVal8 + 0x3aba);
+      iVal10 = *(int32_t *)(iVal8 + 0x3aa8);
     }
-    AITarget_Remove(integerValue10,integerValue8,unsignedValue2);
-    *(uint32_t *)(integerValue8 + 0x3aa8) = 0;
+    AITarget_Remove(iVal10,iVal8,uVal2);
+    *(uint32_t *)(iVal8 + 0x3aa8) = 0;
   }
 label_0044f9d2:
-  *(uint8_t *)(integerValue8 + 0x3abb) = stackUnsignedValue_51;
-  integerValue10 = HumanAI_GetTopAction(integerValue8);
-  if (integerValue10 == 0) {
-    stackUnsignedValue_30 = 4;
-    stackUnsignedValue_28 = 0;
-    stackUnsignedValue_2c = 0xffffffff;
-    stackUnsignedValue_18 = 0;
-    stackUnsignedValue_1c = 0;
-    stackUnsignedValue_20 = 0;
-    stackIntegerValue_24 = integerValue10;
-    HumanAI_Send(integerValue8,&stackUnsignedValue_30);
+  *(uint8_t *)(iVal8 + 0x3abb) = stackU_51;
+  iVal10 = HumanAI_GetTopAction(iVal8);
+  if (iVal10 == 0) {
+    stackU_30 = 4;
+    stackU_28 = 0;
+    stackU_2c = 0xffffffff;
+    stackU_18 = 0;
+    stackU_1c = 0;
+    stackU_20 = 0;
+    stackI_24 = iVal10;
+    HumanAI_Send(iVal8,&stackU_30);
   }
-  Debug_Log(integerValue8,0xffffffff,string_Events_d_0053dd6c,*(uint32_t *)(integerValue8 + 0x8e0));
+  Debug_Log(iVal8,0xffffffff,string_Events_d_0053dd6c,*(uint32_t *)(iVal8 + 0x8e0));
 label_0044fa32:
-  HumanAI_ProcessEvents(integerValue8);
-  HumanAI_RunAction(integerValue8);
-  characterValue3 = Human_IsActive(integerValue9);
-  if (characterValue3 != '\0') {
-    integerValue10 = *(int32_t *)(integerValue8 + 0x14);
-    stackIntegerValue_4c = integerValue8 + 0x3c74;
-    stackUnsignedValue_50 = 0xffffffff;
-    unsignedValue7 = Vehicle_GetControlEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue10 + 0x1c)] !=
+  HumanAI_ProcessEvents(iVal8);
+  HumanAI_RunAction(iVal8);
+  cVal3 = Human_IsActive(iVal9);
+  if (cVal3 != '\0') {
+    iVal10 = *(int32_t *)(iVal8 + 0x14);
+    stackI_4c = iVal8 + 0x3c74;
+    stackU_50 = 0xffffffff;
+    uVal7 = Vehicle_GetControlEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal10 + 0x1c)] !=
         (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue10 + 0x1c)])
-                (integerValue10,&stackUnsignedValue_50);
+      (*(CodePointer *)(&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal10 + 0x1c)])
+                (iVal10,&stackU_50);
     }
   }
-  characterValue3 = HumanAI_IsDead(integerValue8);
-  if (((characterValue3 != '\0') && (characterValue3 = Human_IsActive(integerValue9), characterValue3 != '\0')) &&
-     (*(char *)(integerValue9 + 0x33c) != '\0')) {
-    HumanAI_ClearMove(integerValue8);
-    if (*(int32_t *)(integerValue8 + 0x3ab0) != 0) {
-      AIClaim_Release(*(int32_t *)(integerValue8 + 0x3ab0));
-      *(uint32_t *)(integerValue8 + 0x3ab0) = 0;
+  cVal3 = HumanAI_IsDead(iVal8);
+  if (((cVal3 != '\0') && (cVal3 = Human_IsActive(iVal9), cVal3 != '\0')) &&
+     (*(char *)(iVal9 + 0x33c) != '\0')) {
+    HumanAI_ClearMove(iVal8);
+    if (*(int32_t *)(iVal8 + 0x3ab0) != 0) {
+      AIClaim_Release(*(int32_t *)(iVal8 + 0x3ab0));
+      *(uint32_t *)(iVal8 + 0x3ab0) = 0;
     }
-    if (*(int32_t *)(integerValue8 + 0x3ab4) != 0) {
-      AIClaim_Release(*(int32_t *)(integerValue8 + 0x3ab4));
-      *(uint32_t *)(integerValue8 + 0x3ab4) = 0;
+    if (*(int32_t *)(iVal8 + 0x3ab4) != 0) {
+      AIClaim_Release(*(int32_t *)(iVal8 + 0x3ab4));
+      *(uint32_t *)(iVal8 + 0x3ab4) = 0;
     }
-    if (*(int32_t *)(integerValue8 + 0x3ea0) != 0) {
-      NodeGrid_Release(*(int32_t *)(integerValue8 + 0x3ea0),*(uint32_t *)(integerValue8 + 0x3ea4),
-                       *(uint32_t *)(integerValue8 + 0x3ea4));
-      *(uint32_t *)(integerValue8 + 0x3ea0) = 0;
+    if (*(int32_t *)(iVal8 + 0x3ea0) != 0) {
+      NodeGrid_Release(*(int32_t *)(iVal8 + 0x3ea0),*(uint32_t *)(iVal8 + 0x3ea4),
+                       *(uint32_t *)(iVal8 + 0x3ea4));
+      *(uint32_t *)(iVal8 + 0x3ea0) = 0;
     }
-    if (*(int32_t *)(integerValue8 + 0x3e10) < 0) {
-      shortValue4 = GuardGenerator_GetType();
-      if (((*(int16_t *)(*(int32_t *)(integerValue9 + 0x14) + 0x1c) == shortValue4) || (*(int32_t *)(integerValue9 + 0x7c4) == -1))
-         || (integerValue8 = Flow_GetRenders(), 1 < integerValue8 - *(int32_t *)(integerValue9 + 0x7c4))) {
-        parameter1 = Game_GetWorld();
-        unsignedValue7 = World_GetEvent1();
-        if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue9 + 0x1c)] !=
+    if (*(int32_t *)(iVal8 + 0x3e10) < 0) {
+      sVal4 = GuardGenerator_GetType();
+      if (((*(int16_t *)(*(int32_t *)(iVal9 + 0x14) + 0x1c) == sVal4) || (*(int32_t *)(iVal9 + 0x7c4) == -1))
+         || (iVal8 = Flow_GetRenders(), 1 < iVal8 - *(int32_t *)(iVal9 + 0x7c4))) {
+        arg1 = Game_GetWorld();
+        uVal7 = World_GetEvent1();
+        if ((CodePointer *)(&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal9 + 0x1c)] !=
             (CodePointer *)0x0) {
-          (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue9 + 0x1c)])
-                    (integerValue9,&parameter1);
+          (*(CodePointer *)(&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal9 + 0x1c)])
+                    (iVal9,&arg1);
           return;
         }
       }
     }
     else {
-      *(int32_t *)(integerValue8 + 0x3e10) = *(int32_t *)(integerValue8 + 0x3e10) + -1;
+      *(int32_t *)(iVal8 + 0x3e10) = *(int32_t *)(iVal8 + 0x3e10) + -1;
     }
   }
   return;

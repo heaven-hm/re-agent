@@ -3,7 +3,7 @@
  *
  * Name      : Lexer_IsNumber
  * Module    : script
- * Signature : uint32_t Lexer_IsNumber(int32_t parameter1)
+ * Signature : uint32_t Lexer_IsNumber(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "script.h"
 
-uint32_t Lexer_IsNumber(int32_t parameter1)
+uint32_t Lexer_IsNumber(int32_t arg1)
 {
-  char characterValue1;
-  char characterValue2;
-  char *codePointer3;
+  char cVal1;
+  char cVal2;
+  char *cPtr3;
 
-  codePointer3 = *(char **)(parameter1 + 0x14);
-  characterValue1 = *codePointer3;
-  if (('/' < characterValue1) && (characterValue1 < ':')) {
+  cPtr3 = *(char **)(arg1 + 0x14);
+  cVal1 = *cPtr3;
+  if (('/' < cVal1) && (cVal1 < ':')) {
     return 1;
   }
-  if ((characterValue1 == '$') &&
-     ((((characterValue2 = codePointer3[1], '/' < characterValue2 && (characterValue2 < ':')) || (('`' < characterValue2 && (characterValue2 < 'g')))) ||
-      (('@' < characterValue2 && (characterValue2 < 'G')))))) {
+  if ((cVal1 == '$') &&
+     ((((cVal2 = cPtr3[1], '/' < cVal2 && (cVal2 < ':')) || (('`' < cVal2 && (cVal2 < 'g')))) ||
+      (('@' < cVal2 && (cVal2 < 'G')))))) {
     return 1;
   }
-  if (((characterValue1 == '0') && (codePointer3[1] == 'x')) || (codePointer3[1] == 'X')) {
+  if (((cVal1 == '0') && (cPtr3[1] == 'x')) || (cPtr3[1] == 'X')) {
     return 1;
   }
   return 0;

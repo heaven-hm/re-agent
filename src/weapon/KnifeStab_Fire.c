@@ -3,7 +3,7 @@
  *
  * Name      : KnifeStab_Fire
  * Module    : weapon
- * Signature : void KnifeStab_Fire(uint32_t parameter1,uint32_t parameter2)
+ * Signature : void KnifeStab_Fire(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "weapon.h"
 
-void KnifeStab_Fire(uint32_t parameter1,uint32_t parameter2)
+void KnifeStab_Fire(uint32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  float stackFloatValue_4;
+  int32_t iVal1;
+  int32_t iVal2;
+  float stackF_4;
 
-  stackFloatValue_4 = -0.2617994;
-  integerValue2 = 0;
+  stackF_4 = -0.2617994;
+  iVal2 = 0;
   do {
-    integerValue1 = KnifeStab_Try(parameter2,stackFloatValue_4);
-    if (integerValue1 != 0) {
+    iVal1 = KnifeStab_Try(arg2,stackF_4);
+    if (iVal1 != 0) {
       return;
     }
-    stackFloatValue_4 = stackFloatValue_4 + 0.17453294;
-    integerValue2 = integerValue2 + 1;
-  } while (integerValue2 < 3);
+    stackF_4 = stackF_4 + 0.17453294;
+    iVal2 = iVal2 + 1;
+  } while (iVal2 < 3);
   return;
 }

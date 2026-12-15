@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_FindWeapons
  * Module    : human
- * Signature : void HumanAI_FindWeapons(int32_t parameter1)
+ * Signature : void HumanAI_FindWeapons(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,53 +15,53 @@
  */
 #include "human.h"
 
-void HumanAI_FindWeapons(int32_t parameter1)
+void HumanAI_FindWeapons(int32_t arg1)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
-  char characterValue4;
-  uint32_t unsignedValue5;
-  uint32_t *unsignedPointer6;
-  int32_t integerValue7;
-  uint32_t localValue_8;
+  float fVal1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
+  char cVal4;
+  uint32_t uVal5;
+  uint32_t *uPtr6;
+  int32_t iVal7;
+  uint32_t local_8;
 
-  integerValue2 = *(int32_t *)(parameter1 + 0x14);
-  pointerValue3 = *(int32_t **)(integerValue2 + 8);
-  if (*pointerValue3 != 0) {
-    while (pointerValue3 != (int32_t *)0x0) {
-      unsignedValue5 = Gun_GetType();
-      characterValue4 = TaskType_IsA((int16_t)pointerValue3[7],unsignedValue5);
-      if (characterValue4 != '\0') {
-        unsignedPointer6 = (uint32_t *)Weapon_GetType(pointerValue3);
-        if (unsignedPointer6 == (uint32_t *)0x0) {
-          unsignedValue5 = Task_GetId(integerValue2);
-          Warning_Show(string_Weapon_not_initialized_human_0053ddb0,unsignedValue5);
+  iVal2 = *(int32_t *)(arg1 + 0x14);
+  ptrVal3 = *(int32_t **)(iVal2 + 8);
+  if (*ptrVal3 != 0) {
+    while (ptrVal3 != (int32_t *)0x0) {
+      uVal5 = Gun_GetType();
+      cVal4 = TaskType_IsA((int16_t)ptrVal3[7],uVal5);
+      if (cVal4 != '\0') {
+        uPtr6 = (uint32_t *)Weapon_GetType(ptrVal3);
+        if (uPtr6 == (uint32_t *)0x0) {
+          uVal5 = Task_GetId(iVal2);
+          Warning_Show(string_Weapon_not_initialized_human_0053ddb0,uVal5);
         }
         else {
-          integerValue7 = unsignedPointer6[0x184];
-          if (-1 < integerValue7) {
-            if (integerValue7 < 3) {
-              *(uint8_t *)(parameter1 + 0x3dfc) = 1;
-              *(uint32_t *)(parameter1 + 0x3e00) = *unsignedPointer6;
-              WeaponSlots_Set(integerValue2 + 0x4c4,0,pointerValue3);
+          iVal7 = uPtr6[0x184];
+          if (-1 < iVal7) {
+            if (iVal7 < 3) {
+              *(uint8_t *)(arg1 + 0x3dfc) = 1;
+              *(uint32_t *)(arg1 + 0x3e00) = *uPtr6;
+              WeaponSlots_Set(iVal2 + 0x4c4,0,ptrVal3);
             }
-            else if (integerValue7 == 4) {
-              integerValue7 = PhysicsObjType_Find(unsignedPointer6 + 0x187);
-              floatValue1 = **(float **)(integerValue7 + 0x2d4);
-              *(uint8_t *)(parameter1 + 0x3dfd) = 1;
-              localValue_8 = (uint32_t)(int64_t)ROUND(floatValue1 * 30.0);
-              *(uint32_t *)(parameter1 + 0x3e08) = localValue_8;
-              *(uint32_t *)(parameter1 + 0x3e04) = *unsignedPointer6;
+            else if (iVal7 == 4) {
+              iVal7 = PhysicsObjType_Find(uPtr6 + 0x187);
+              fVal1 = **(float **)(iVal7 + 0x2d4);
+              *(uint8_t *)(arg1 + 0x3dfd) = 1;
+              local_8 = (uint32_t)(int64_t)ROUND(fVal1 * 30.0);
+              *(uint32_t *)(arg1 + 0x3e08) = local_8;
+              *(uint32_t *)(arg1 + 0x3e04) = *uPtr6;
             }
           }
         }
       }
-      pointerValue3 = (int32_t *)*pointerValue3;
-      if (pointerValue3 == (int32_t *)0x0) {
+      ptrVal3 = (int32_t *)*ptrVal3;
+      if (ptrVal3 == (int32_t *)0x0) {
         return;
       }
-      if (*pointerValue3 == 0) {
+      if (*ptrVal3 == 0) {
         return;
       }
     }

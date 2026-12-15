@@ -3,7 +3,7 @@
  *
  * Name      : ProxMine_Move
  * Module    : proxmine
- * Signature : void ProxMine_Move(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void ProxMine_Move(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "proxmine.h"
 
-void ProxMine_Move(int32_t parameter1,uint32_t *parameter2)
+void ProxMine_Move(int32_t arg1,uint32_t *arg2)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t *unsignedPointer5;
-  long double floatValue6;
+  float fVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  uint32_t *uPtr5;
+  long double fVal6;
 
-  if (*(char *)(parameter1 + 0xf0) == '\0') {
-    unsignedPointer4 = (uint32_t *)*parameter2;
-    unsignedPointer5 = (uint32_t *)(parameter1 + 0x20);
-    for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-      *unsignedPointer5 = *unsignedPointer4;
-      unsignedPointer4 = unsignedPointer4 + 1;
-      unsignedPointer5 = unsignedPointer5 + 1;
+  if (*(char *)(arg1 + 0xf0) == '\0') {
+    uPtr4 = (uint32_t *)*arg2;
+    uPtr5 = (uint32_t *)(arg1 + 0x20);
+    for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+      *uPtr5 = *uPtr4;
+      uPtr4 = uPtr4 + 1;
+      uPtr5 = uPtr5 + 1;
     }
-    unsignedPointer4 = (uint32_t *)parameter2[1];
-    unsignedPointer5 = (uint32_t *)(parameter1 + 0x70);
-    for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-      *unsignedPointer5 = *unsignedPointer4;
-      unsignedPointer4 = unsignedPointer4 + 1;
-      unsignedPointer5 = unsignedPointer5 + 1;
+    uPtr4 = (uint32_t *)arg2[1];
+    uPtr5 = (uint32_t *)(arg1 + 0x70);
+    for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+      *uPtr5 = *uPtr4;
+      uPtr4 = uPtr4 + 1;
+      uPtr5 = uPtr5 + 1;
     }
     return;
   }
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
-  unsignedValue2 = Game_GetWorld(parameter1,*parameter2,(float)(floatValue6 * (long double)floatValue1));
-  DynCube_Move(unsignedValue2);
-  unsignedPointer4 = (uint32_t *)parameter2[1];
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x70);
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer5 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
+  uVal2 = Game_GetWorld(arg1,*arg2,(float)(fVal6 * (long double)fVal1));
+  DynCube_Move(uVal2);
+  uPtr4 = (uint32_t *)arg2[1];
+  uPtr5 = (uint32_t *)(arg1 + 0x70);
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr5 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr5 = uPtr5 + 1;
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Human_RemoveRefs
  * Module    : human
- * Signature : void Human_RemoveRefs(int32_t parameter1)
+ * Signature : void Human_RemoveRefs(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "human.h"
 
-void Human_RemoveRefs(int32_t parameter1)
+void Human_RemoveRefs(int32_t arg1)
 {
-  if (*(int32_t *)(parameter1 + 0x768) != 0) {
-    TaskRef_Remove(*(int32_t *)(parameter1 + 0x768));
+  if (*(int32_t *)(arg1 + 0x768) != 0) {
+    TaskRef_Remove(*(int32_t *)(arg1 + 0x768));
   }
-  if (*(int32_t *)(parameter1 + 0x7b0) != 0) {
-    TaskRef_Remove(*(int32_t *)(parameter1 + 0x7b0));
+  if (*(int32_t *)(arg1 + 0x7b0) != 0) {
+    TaskRef_Remove(*(int32_t *)(arg1 + 0x7b0));
   }
-  if (*(int32_t *)(parameter1 + 0x7b4) != 0) {
-    TaskRef_Remove(*(int32_t *)(parameter1 + 0x7b4));
+  if (*(int32_t *)(arg1 + 0x7b4) != 0) {
+    TaskRef_Remove(*(int32_t *)(arg1 + 0x7b4));
   }
-  if (*(int32_t *)(parameter1 + 0x838) != 0) {
-    TaskRef_Remove(*(int32_t *)(parameter1 + 0x838));
+  if (*(int32_t *)(arg1 + 0x838) != 0) {
+    TaskRef_Remove(*(int32_t *)(arg1 + 0x838));
   }
-  if (*(int32_t *)(parameter1 + 0x83c) != 0) {
-    TaskRef_Remove(*(int32_t *)(parameter1 + 0x83c));
+  if (*(int32_t *)(arg1 + 0x83c) != 0) {
+    TaskRef_Remove(*(int32_t *)(arg1 + 0x83c));
   }
-  if (*(int32_t *)(parameter1 + 0x840) != 0) {
-    TaskRef_Remove(*(int32_t *)(parameter1 + 0x840));
+  if (*(int32_t *)(arg1 + 0x840) != 0) {
+    TaskRef_Remove(*(int32_t *)(arg1 + 0x840));
   }
   return;
 }

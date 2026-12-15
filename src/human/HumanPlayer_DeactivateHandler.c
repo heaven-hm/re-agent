@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_DeactivateHandler
  * Module    : human
- * Signature : void HumanPlayer_DeactivateHandler(int32_t parameter1,uint32_t parameter2)
+ * Signature : void HumanPlayer_DeactivateHandler(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "human.h"
 
-void HumanPlayer_DeactivateHandler(int32_t parameter1,uint32_t parameter2)
+void HumanPlayer_DeactivateHandler(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
 
-  integerValue1 = Computer_Get();
-  if (integerValue1 != 0) {
+  iVal1 = Computer_Get();
+  if (iVal1 != 0) {
     Computer_Delete();
   }
-  if (*(char *)(parameter1 + 0xcf6) != '\0') {
-    *(uint8_t *)(parameter1 + 0xcf6) = 0;
-    unsignedValue2 = World_GetEvent1();
-    unsignedValue3 = BoneDynCubeObj_GetType();
-    (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue2 & 0xff) * 0x180 + (unsignedValue3 & 0xffff)])(parameter1,parameter2);
+  if (*(char *)(arg1 + 0xcf6) != '\0') {
+    *(uint8_t *)(arg1 + 0xcf6) = 0;
+    uVal2 = World_GetEvent1();
+    uVal3 = BoneDynCubeObj_GetType();
+    (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uVal3 & 0xffff)])(arg1,arg2);
   }
   return;
 }

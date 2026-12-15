@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_ReadKeys
  * Module    : anim
- * Signature : void AnimCam_ReadKeys(uint32_t parameter1,int32_t *parameter2)
+ * Signature : void AnimCam_ReadKeys(uint32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "anim.h"
 
-void AnimCam_ReadKeys(uint32_t parameter1,int32_t *parameter2)
+void AnimCam_ReadKeys(uint32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  integerValue1 = 0;
+  iVal1 = 0;
   do {
-    integerValue2 = integerValue1 + 4;
-    *(uint32_t *)(integerValue1 + *parameter2) = 0xc479c000;
-    integerValue1 = integerValue2;
-  } while (integerValue2 < 0x58);
-  AnimCam_ReadSelectKeys(parameter1,parameter1,parameter2);
-  AnimCam_ReadModeKeys(parameter1,parameter2);
-  AnimCam_DrawInfo(parameter1,parameter2);
+    iVal2 = iVal1 + 4;
+    *(uint32_t *)(iVal1 + *arg2) = 0xc479c000;
+    iVal1 = iVal2;
+  } while (iVal2 < 0x58);
+  AnimCam_ReadSelectKeys(arg1,arg1,arg2);
+  AnimCam_ReadModeKeys(arg1,arg2);
+  AnimCam_DrawInfo(arg1,arg2);
   return;
 }

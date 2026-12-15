@@ -3,7 +3,7 @@
  *
  * Name      : Human_LinesHitBounds
  * Module    : human
- * Signature : uint32_t Human_LinesHitBounds(int32_t parameter1,double *parameter2,double *parameter3,int32_t parameter4)
+ * Signature : uint32_t Human_LinesHitBounds(int32_t arg1,double *arg2,double *arg3,int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,78 +15,78 @@
  */
 #include "human.h"
 
-uint32_t Human_LinesHitBounds(int32_t parameter1,double *parameter2,double *parameter3,int32_t parameter4)
+uint32_t Human_LinesHitBounds(int32_t arg1,double *arg2,double *arg3,int32_t arg4)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  float floatValue8;
-  float floatValue9;
-  float floatValue10;
-  float floatValue11;
-  float floatValue12;
-  float floatValue13;
-  float floatValue14;
-  int32_t integerValue15;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  float fVal6;
+  float fVal7;
+  float fVal8;
+  float fVal9;
+  float fVal10;
+  float fVal11;
+  float fVal12;
+  float fVal13;
+  float fVal14;
+  int32_t iVal15;
 
-  integerValue15 = 0;
-  if (0 < parameter4) {
-    floatValue7 = *(float *)(parameter1 + 0xa0);
+  iVal15 = 0;
+  if (0 < arg4) {
+    fVal7 = *(float *)(arg1 + 0xa0);
     do {
-      floatValue1 = (float)((long double)*parameter2 - (long double)*(double *)(parameter1 + 0x20));
-      floatValue2 = (float)((long double)parameter2[1] - (long double)*(double *)(parameter1 + 0x28));
-      floatValue3 = (float)((long double)parameter2[2] - (long double)*(double *)(parameter1 + 0x30));
-      floatValue13 = (float)((long double)*parameter3 - (long double)*(double *)(parameter1 + 0x20));
-      floatValue14 = (float)((long double)parameter3[1] - (long double)*(double *)(parameter1 + 0x28));
-      floatValue4 = (float)((long double)parameter3[2] - (long double)*(double *)(parameter1 + 0x30));
-      if (floatValue13 <= floatValue1) {
-        floatValue8 = floatValue13;
+      fVal1 = (float)((long double)*arg2 - (long double)*(double *)(arg1 + 0x20));
+      fVal2 = (float)((long double)arg2[1] - (long double)*(double *)(arg1 + 0x28));
+      fVal3 = (float)((long double)arg2[2] - (long double)*(double *)(arg1 + 0x30));
+      fVal13 = (float)((long double)*arg3 - (long double)*(double *)(arg1 + 0x20));
+      fVal14 = (float)((long double)arg3[1] - (long double)*(double *)(arg1 + 0x28));
+      fVal4 = (float)((long double)arg3[2] - (long double)*(double *)(arg1 + 0x30));
+      if (fVal13 <= fVal1) {
+        fVal8 = fVal13;
       }
       else {
-        floatValue8 = floatValue1;
+        fVal8 = fVal1;
       }
-      floatValue10 = floatValue2;
-      if (floatValue14 <= floatValue2) {
-        floatValue10 = floatValue14;
+      fVal10 = fVal2;
+      if (fVal14 <= fVal2) {
+        fVal10 = fVal14;
       }
-      floatValue11 = floatValue3;
-      if (floatValue4 <= floatValue3) {
-        floatValue11 = floatValue4;
+      fVal11 = fVal3;
+      if (fVal4 <= fVal3) {
+        fVal11 = fVal4;
       }
-      floatValue12 = floatValue1;
-      if (floatValue1 <= floatValue13) {
-        floatValue12 = floatValue13;
+      fVal12 = fVal1;
+      if (fVal1 <= fVal13) {
+        fVal12 = fVal13;
       }
-      floatValue13 = floatValue2;
-      if (floatValue2 <= floatValue14) {
-        floatValue13 = floatValue14;
+      fVal13 = fVal2;
+      if (fVal2 <= fVal14) {
+        fVal13 = fVal14;
       }
-      floatValue14 = floatValue3;
-      if (floatValue3 <= floatValue4) {
-        floatValue14 = floatValue4;
+      fVal14 = fVal3;
+      if (fVal3 <= fVal4) {
+        fVal14 = fVal4;
       }
-      floatValue4 = (float)((long double)*parameter3 - (long double)*parameter2);
-      floatValue5 = (float)((long double)parameter3[1] - (long double)parameter2[1]);
-      floatValue6 = (float)((long double)parameter3[2] - (long double)parameter2[2]);
-      floatValue1 = -floatValue1;
-      floatValue2 = -floatValue2;
-      floatValue3 = -floatValue3;
-      floatValue9 = floatValue1 * floatValue4 + floatValue2 * floatValue5 + floatValue3 * floatValue6;
-      if (((((floatValue3 * floatValue3 + floatValue2 * floatValue2 + floatValue1 * floatValue1) -
-             floatValue9 * floatValue9 * (1.0 / (floatValue6 * floatValue6 + floatValue5 * floatValue5 + floatValue4 * floatValue4)) <=
-             floatValue7 * floatValue7) && (floatValue8 <= floatValue7)) && (floatValue10 <= floatValue7)) &&
-         (((floatValue11 <= floatValue7 && (floatValue1 = -floatValue7, floatValue1 <= floatValue12)) &&
-          ((floatValue1 <= floatValue13 && (floatValue1 <= floatValue14)))))) {
+      fVal4 = (float)((long double)*arg3 - (long double)*arg2);
+      fVal5 = (float)((long double)arg3[1] - (long double)arg2[1]);
+      fVal6 = (float)((long double)arg3[2] - (long double)arg2[2]);
+      fVal1 = -fVal1;
+      fVal2 = -fVal2;
+      fVal3 = -fVal3;
+      fVal9 = fVal1 * fVal4 + fVal2 * fVal5 + fVal3 * fVal6;
+      if (((((fVal3 * fVal3 + fVal2 * fVal2 + fVal1 * fVal1) -
+             fVal9 * fVal9 * (1.0 / (fVal6 * fVal6 + fVal5 * fVal5 + fVal4 * fVal4)) <=
+             fVal7 * fVal7) && (fVal8 <= fVal7)) && (fVal10 <= fVal7)) &&
+         (((fVal11 <= fVal7 && (fVal1 = -fVal7, fVal1 <= fVal12)) &&
+          ((fVal1 <= fVal13 && (fVal1 <= fVal14)))))) {
         return 1;
       }
-      parameter2 = parameter2 + 3;
-      parameter3 = parameter3 + 3;
-      integerValue15 = integerValue15 + 1;
-    } while (integerValue15 < parameter4);
+      arg2 = arg2 + 3;
+      arg3 = arg3 + 3;
+      iVal15 = iVal15 + 1;
+    } while (iVal15 < arg4);
   }
   return 0;
 }

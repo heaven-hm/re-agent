@@ -3,7 +3,7 @@
  *
  * Name      : PtrList_New
  * Module    : misc
- * Signature : void PtrList_New(int32_t parameter1)
+ * Signature : void PtrList_New(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "misc.h"
 
-void PtrList_New(int32_t parameter1)
+void PtrList_New(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
-  unsignedPointer1 = (uint32_t *)Mem_Alloc(parameter1 * 4 + 0x14,4);
-  unsignedPointer1[3] = parameter1;
-  unsignedPointer1[1] = 0xffffffff;
-  unsignedPointer1[2] = 0;
-  *unsignedPointer1 = 0xabcdabcd;
-  unsignedPointer1[4] = 0xdcbadcba;
+  uPtr1 = (uint32_t *)Mem_Alloc(arg1 * 4 + 0x14,4);
+  uPtr1[3] = arg1;
+  uPtr1[1] = 0xffffffff;
+  uPtr1[2] = 0;
+  *uPtr1 = 0xabcdabcd;
+  uPtr1[4] = 0xdcbadcba;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_FocusItem
  * Module    : menu
- * Signature : void MenuManager_FocusItem(int32_t parameter1,int32_t parameter2)
+ * Signature : void MenuManager_FocusItem(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "menu.h"
 
-void MenuManager_FocusItem(int32_t parameter1,int32_t parameter2)
+void MenuManager_FocusItem(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
+  int32_t iVal1;
+  int32_t *ptrVal2;
 
-  integerValue1 = 0;
-  if (0 < *(int32_t *)(parameter1 + 0xbc)) {
-    pointerValue2 = (int32_t *)(parameter1 + 0x3c);
-    while (*pointerValue2 != parameter2) {
-      integerValue1 = integerValue1 + 1;
-      pointerValue2 = pointerValue2 + 1;
-      if (*(int32_t *)(parameter1 + 0xbc) <= integerValue1) {
+  iVal1 = 0;
+  if (0 < *(int32_t *)(arg1 + 0xbc)) {
+    ptrVal2 = (int32_t *)(arg1 + 0x3c);
+    while (*ptrVal2 != arg2) {
+      iVal1 = iVal1 + 1;
+      ptrVal2 = ptrVal2 + 1;
+      if (*(int32_t *)(arg1 + 0xbc) <= iVal1) {
         return;
       }
     }
-    if (*(int32_t *)(parameter1 + 0xc0) != integerValue1) {
-      MenuManager_SetFocus(parameter1,integerValue1);
+    if (*(int32_t *)(arg1 + 0xc0) != iVal1) {
+      MenuManager_SetFocus(arg1,iVal1);
       Sound_PlayName(string_menu_high_00539a70,0,0);
     }
   }

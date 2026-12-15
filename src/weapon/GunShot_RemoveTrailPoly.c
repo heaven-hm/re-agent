@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_RemoveTrailPoly
  * Module    : weapon
- * Signature : void GunShot_RemoveTrailPoly(int32_t parameter1,int32_t parameter2)
+ * Signature : void GunShot_RemoveTrailPoly(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "weapon.h"
 
-void GunShot_RemoveTrailPoly(int32_t parameter1,int32_t parameter2)
+void GunShot_RemoveTrailPoly(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t *pointerValue4;
-  uint32_t *unsignedPointer5;
-  int32_t integerValue6;
-  uint32_t *unsignedPointer7;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t *ptrVal4;
+  uint32_t *uPtr5;
+  int32_t iVal6;
+  uint32_t *uPtr7;
 
-  integerValue3 = *(int32_t *)(parameter1 + 0x900 + parameter2 * 4);
-  integerValue1 = *(int32_t *)(parameter1 + 0x914);
-  integerValue2 = *(int32_t *)(integerValue3 + 0xbc);
-  *(uint32_t *)(integerValue3 + 0xc0) = 0;
-  integerValue6 = *(int32_t *)(integerValue1 + 0x9c) + -1;
-  *(int32_t *)(integerValue1 + 0x9c) = integerValue6;
-  unsignedPointer5 = (uint32_t *)(integerValue6 * 0x50 + 0x918 + parameter1);
-  unsignedPointer7 = (uint32_t *)(integerValue2 * 0x50 + 0x918 + parameter1);
-  for (integerValue3 = 0x14; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer7 = *unsignedPointer5;
-    unsignedPointer5 = unsignedPointer5 + 1;
-    unsignedPointer7 = unsignedPointer7 + 1;
+  iVal3 = *(int32_t *)(arg1 + 0x900 + arg2 * 4);
+  iVal1 = *(int32_t *)(arg1 + 0x914);
+  iVal2 = *(int32_t *)(iVal3 + 0xbc);
+  *(uint32_t *)(iVal3 + 0xc0) = 0;
+  iVal6 = *(int32_t *)(iVal1 + 0x9c) + -1;
+  *(int32_t *)(iVal1 + 0x9c) = iVal6;
+  uPtr5 = (uint32_t *)(iVal6 * 0x50 + 0x918 + arg1);
+  uPtr7 = (uint32_t *)(iVal2 * 0x50 + 0x918 + arg1);
+  for (iVal3 = 0x14; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr7 = *uPtr5;
+    uPtr5 = uPtr5 + 1;
+    uPtr7 = uPtr7 + 1;
   }
-  integerValue3 = 0;
-  if (0 < *(int32_t *)(parameter1 + 0x9c)) {
-    pointerValue4 = (int32_t *)(parameter1 + 0x900);
-    while ((*(int32_t *)(*pointerValue4 + 0xc0) == 0 || (*(int32_t *)(*pointerValue4 + 0xbc) != *(int32_t *)(integerValue1 + 0x9c))))
+  iVal3 = 0;
+  if (0 < *(int32_t *)(arg1 + 0x9c)) {
+    ptrVal4 = (int32_t *)(arg1 + 0x900);
+    while ((*(int32_t *)(*ptrVal4 + 0xc0) == 0 || (*(int32_t *)(*ptrVal4 + 0xbc) != *(int32_t *)(iVal1 + 0x9c))))
     {
-      integerValue3 = integerValue3 + 1;
-      pointerValue4 = pointerValue4 + 1;
-      if (*(int32_t *)(parameter1 + 0x9c) <= integerValue3) {
+      iVal3 = iVal3 + 1;
+      ptrVal4 = ptrVal4 + 1;
+      if (*(int32_t *)(arg1 + 0x9c) <= iVal3) {
         return;
       }
     }
-    *(int32_t *)(*(int32_t *)(parameter1 + 0x900 + integerValue3 * 4) + 0xbc) = integerValue2;
+    *(int32_t *)(*(int32_t *)(arg1 + 0x900 + iVal3 * 4) + 0xbc) = iVal2;
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : TexRes_Load
  * Module    : misc
- * Signature : int32_t TexRes_Load(uint32_t parameter1,int32_t parameter2,int32_t parameter3,uint32_t parameter4)
+ * Signature : int32_t TexRes_Load(uint32_t arg1,int32_t arg2,int32_t arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "misc.h"
 
-int32_t TexRes_Load(uint32_t parameter1,int32_t parameter2,int32_t parameter3,uint32_t parameter4)
+int32_t TexRes_Load(uint32_t arg1,int32_t arg2,int32_t arg3,uint32_t arg4)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  int32_t localValue_4;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  int32_t local_4;
 
-  integerValue5 = 0;
-  localValue_4 = 0;
-  integerValue1 = Chunk_FirstChild(parameter1);
-  if (integerValue1 != 0) {
+  iVal5 = 0;
+  local_4 = 0;
+  iVal1 = Chunk_FirstChild(arg1);
+  if (iVal1 != 0) {
     do {
-      if (parameter3 <= integerValue5) {
-        return integerValue5;
+      if (arg3 <= iVal5) {
+        return iVal5;
       }
-      integerValue2 = Chunk_Id(integerValue1);
-      if (integerValue2 == 0x48584554) {
-        unsignedPointer3 = (uint32_t *)Chunk_Data(integerValue1,parameter1);
-        integerValue1 = Chunk_Next(integerValue1);
-        if ((unsignedPointer3 == (uint32_t *)0x0) || (integerValue1 == 0)) {
+      iVal2 = Chunk_Id(iVal1);
+      if (iVal2 == 0x48584554) {
+        uPtr3 = (uint32_t *)Chunk_Data(iVal1,arg1);
+        iVal1 = Chunk_Next(iVal1);
+        if ((uPtr3 == (uint32_t *)0x0) || (iVal1 == 0)) {
           return 0;
         }
-        integerValue5 = Chunk_Id(integerValue1);
-        if (integerValue5 != 0x59444f42) {
+        iVal5 = Chunk_Id(iVal1);
+        if (iVal5 != 0x59444f42) {
           return 0;
         }
-        integerValue5 = Chunk_Data(integerValue1,parameter1);
-        if (integerValue5 == 0) {
+        iVal5 = Chunk_Data(iVal1,arg1);
+        if (iVal5 == 0) {
           return 0;
         }
-        unsignedValue4 = Chunk_Data(integerValue1,parameter1);
-        integerValue5 = (uint32_t)*(uint16_t *)((int32_t)unsignedPointer3 + 0x16) * (uint32_t)*(uint16_t *)((int32_t)unsignedPointer3 + 0x12);
-        Texture_Create(parameter2,parameter4,(int32_t)(integerValue5 + (integerValue5 >> 0x1f & 7U)) >> 3,
-                       *(uint16_t *)((int32_t)unsignedPointer3 + 0xe),*(uint16_t *)(unsignedPointer3 + 4),*unsignedPointer3,
-                       *(uint16_t *)(unsignedPointer3 + 3),unsignedPointer3[1],unsignedValue4);
-        integerValue5 = localValue_4 + 1;
-        parameter2 = parameter2 + 0x24;
-        localValue_4 = integerValue5;
+        uVal4 = Chunk_Data(iVal1,arg1);
+        iVal5 = (uint32_t)*(uint16_t *)((int32_t)uPtr3 + 0x16) * (uint32_t)*(uint16_t *)((int32_t)uPtr3 + 0x12);
+        Texture_Create(arg2,arg4,(int32_t)(iVal5 + (iVal5 >> 0x1f & 7U)) >> 3,
+                       *(uint16_t *)((int32_t)uPtr3 + 0xe),*(uint16_t *)(uPtr3 + 4),*uPtr3,
+                       *(uint16_t *)(uPtr3 + 3),uPtr3[1],uVal4);
+        iVal5 = local_4 + 1;
+        arg2 = arg2 + 0x24;
+        local_4 = iVal5;
       }
-      integerValue1 = Chunk_Next(integerValue1);
-    } while (integerValue1 != 0);
+      iVal1 = Chunk_Next(iVal1);
+    } while (iVal1 != 0);
   }
-  return integerValue5;
+  return iVal5;
 }

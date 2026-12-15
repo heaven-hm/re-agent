@@ -17,17 +17,17 @@
 
 void Unresolved_004AC074(void)
 {
-  int32_t integerValue1;
-  uint8_t **unsignedPointerPointer2;
-  uint32_t *unsignedPointer3;
-  uint32_t unsignedValue4;
+  int32_t iVal1;
+  uint8_t **uPtrPtr2;
+  uint32_t *uPtr3;
+  uint32_t uVal4;
 
-  integerValue1 = 0x14;
+  iVal1 = 0x14;
   if (globalData_00c321e0 == 0) {
-    integerValue1 = 0x200;
+    iVal1 = 0x200;
   }
   else if (0x13 < globalData_00c321e0) goto label_004ac093;
-  globalData_00c321e0 = integerValue1;
+  globalData_00c321e0 = iVal1;
 label_004ac093:
   globalData_00c311dc = Unresolved_004AD809(globalData_00c321e0,4);
   if (globalData_00c311dc == 0) {
@@ -37,22 +37,22 @@ label_004ac093:
       Unresolved_004A51EB(0x1a);
     }
   }
-  integerValue1 = 0;
-  unsignedPointerPointer2 = &globalPointer_globalData_00546840;
+  iVal1 = 0;
+  uPtrPtr2 = &globalPointer_globalData_00546840;
   do {
-    *(uint8_t ***)(integerValue1 + globalData_00c311dc) = unsignedPointerPointer2;
-    unsignedPointerPointer2 = unsignedPointerPointer2 + 8;
-    integerValue1 = integerValue1 + 4;
-  } while ((int32_t)unsignedPointerPointer2 < 0x546ac0);
-  unsignedValue4 = 0;
-  unsignedPointer3 = (uint32_t *)0x546850;
+    *(uint8_t ***)(iVal1 + globalData_00c311dc) = uPtrPtr2;
+    uPtrPtr2 = uPtrPtr2 + 8;
+    iVal1 = iVal1 + 4;
+  } while ((int32_t)uPtrPtr2 < 0x546ac0);
+  uVal4 = 0;
+  uPtr3 = (uint32_t *)0x546850;
   do {
-    integerValue1 = *(int32_t *)((&globalData_00c32440)[(int32_t)unsignedValue4 >> 5] + (unsignedValue4 & 0x1f) * 8);
-    if ((integerValue1 == -1) || (integerValue1 == 0)) {
-      *unsignedPointer3 = 0xffffffff;
+    iVal1 = *(int32_t *)((&globalData_00c32440)[(int32_t)uVal4 >> 5] + (uVal4 & 0x1f) * 8);
+    if ((iVal1 == -1) || (iVal1 == 0)) {
+      *uPtr3 = 0xffffffff;
     }
-    unsignedPointer3 = unsignedPointer3 + 8;
-    unsignedValue4 = unsignedValue4 + 1;
-  } while ((int32_t)unsignedPointer3 < 0x5468b0);
+    uPtr3 = uPtr3 + 8;
+    uVal4 = uVal4 + 1;
+  } while ((int32_t)uPtr3 < 0x5468b0);
   return;
 }

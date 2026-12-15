@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Clear
  * Module    : menu
- * Signature : void ScrollListBox_Clear(int32_t parameter1)
+ * Signature : void ScrollListBox_Clear(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "menu.h"
 
-void ScrollListBox_Clear(int32_t parameter1)
+void ScrollListBox_Clear(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
+  uint32_t *uPtr1;
+  int32_t iVal2;
 
-  integerValue2 = 0x40;
-  unsignedPointer1 = (uint32_t *)(parameter1 + 0x54);
+  iVal2 = 0x40;
+  uPtr1 = (uint32_t *)(arg1 + 0x54);
   do {
-    *(uint8_t *)(unsignedPointer1 + 1) = 0;
-    *unsignedPointer1 = 0;
-    unsignedPointer1 = unsignedPointer1 + 0x12;
-    integerValue2 = integerValue2 + -1;
-  } while (integerValue2 != 0);
-  *(uint32_t *)(parameter1 + 0x1254) = 0;
-  *(uint32_t *)(parameter1 + 0x129c) = 0;
-  *(uint32_t *)(parameter1 + 0x12a0) = 0;
+    *(uint8_t *)(uPtr1 + 1) = 0;
+    *uPtr1 = 0;
+    uPtr1 = uPtr1 + 0x12;
+    iVal2 = iVal2 + -1;
+  } while (iVal2 != 0);
+  *(uint32_t *)(arg1 + 0x1254) = 0;
+  *(uint32_t *)(arg1 + 0x129c) = 0;
+  *(uint32_t *)(arg1 + 0x12a0) = 0;
   return;
 }

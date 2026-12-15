@@ -3,7 +3,7 @@
  *
  * Name      : ListBox_Changed
  * Module    : menu
- * Signature : void ListBox_Changed(int32_t parameter1,uint32_t parameter2)
+ * Signature : void ListBox_Changed(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,105 +15,105 @@
  */
 #include "menu.h"
 
-void ListBox_Changed(int32_t parameter1,uint32_t parameter2)
+void ListBox_Changed(int32_t arg1,uint32_t arg2)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  uint32_t unsignedValue7;
-  char *codePointer8;
-  char *codePointer9;
+  char cVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
+  uint32_t uVal7;
+  char *cPtr8;
+  char *cPtr9;
   char acStack_40 [64];
 
-  integerValue2 = *(int32_t *)(parameter1 + 0xd8);
-  integerValue3 = *(int32_t *)(parameter1 + 0xd4);
-  integerValue4 = MenuManager_FindFont(*(uint32_t *)(parameter1 + 0x44),parameter1 + 0x94);
-  if (*(int32_t *)(parameter1 + 0xbf4) != 0) {
-    Text_Free(*(int32_t *)(parameter1 + 0xbf4));
-    *(uint32_t *)(parameter1 + 0xbf4) = 0;
+  iVal2 = *(int32_t *)(arg1 + 0xd8);
+  iVal3 = *(int32_t *)(arg1 + 0xd4);
+  iVal4 = MenuManager_FindFont(*(uint32_t *)(arg1 + 0x44),arg1 + 0x94);
+  if (*(int32_t *)(arg1 + 0xbf4) != 0) {
+    Text_Free(*(int32_t *)(arg1 + 0xbf4));
+    *(uint32_t *)(arg1 + 0xbf4) = 0;
   }
-  if (integerValue4 != 0) {
-    integerValue4 = Text_New(integerValue4,0,0,&globalData_00567c74);
-    *(int32_t *)(parameter1 + 0xbf4) = integerValue4;
-    *(uint32_t *)(integerValue4 + 0x20) = 0;
+  if (iVal4 != 0) {
+    iVal4 = Text_New(iVal4,0,0,&globalData_00567c74);
+    *(int32_t *)(arg1 + 0xbf4) = iVal4;
+    *(uint32_t *)(iVal4 + 0x20) = 0;
   }
-  VarString_Bind(parameter1 + 0xbf8,parameter1);
-  VarString_Bind(parameter1 + 0xc48,parameter1);
-  VarString_Bind(parameter1 + 0xc98,parameter1);
-  VarString_Bind(parameter1 + 0xce8,parameter1);
-  if (*(int32_t *)(parameter1 + 0x44) != 0) {
-    Game_DataSymbolLoad(acStack_40,string_s_1_spr_0053b6ac,parameter1 + 0x54);
-    unsignedValue6 = 0xffffffff;
-    codePointer8 = acStack_40;
+  VarString_Bind(arg1 + 0xbf8,arg1);
+  VarString_Bind(arg1 + 0xc48,arg1);
+  VarString_Bind(arg1 + 0xc98,arg1);
+  VarString_Bind(arg1 + 0xce8,arg1);
+  if (*(int32_t *)(arg1 + 0x44) != 0) {
+    Game_DataSymbolLoad(acStack_40,string_s_1_spr_0053b6ac,arg1 + 0x54);
+    uVal6 = 0xffffffff;
+    cPtr8 = acStack_40;
     do {
-      codePointer9 = codePointer8;
-      if (unsignedValue6 == 0) break;
-      unsignedValue6 = unsignedValue6 - 1;
-      codePointer9 = codePointer8 + 1;
-      characterValue1 = *codePointer8;
-      codePointer8 = codePointer9;
-    } while (characterValue1 != '\0');
-    unsignedValue6 = ~unsignedValue6;
-    codePointer8 = codePointer9 + -unsignedValue6;
-    codePointer9 = (char *)(*(int32_t *)(parameter1 + 0xd4) + 0x54);
-    for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-      *(uint32_t *)codePointer9 = *(uint32_t *)codePointer8;
-      codePointer8 = codePointer8 + 4;
-      codePointer9 = codePointer9 + 4;
+      cPtr9 = cPtr8;
+      if (uVal6 == 0) break;
+      uVal6 = uVal6 - 1;
+      cPtr9 = cPtr8 + 1;
+      cVal1 = *cPtr8;
+      cPtr8 = cPtr9;
+    } while (cVal1 != '\0');
+    uVal6 = ~uVal6;
+    cPtr8 = cPtr9 + -uVal6;
+    cPtr9 = (char *)(*(int32_t *)(arg1 + 0xd4) + 0x54);
+    for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+      *(uint32_t *)cPtr9 = *(uint32_t *)cPtr8;
+      cPtr8 = cPtr8 + 4;
+      cPtr9 = cPtr9 + 4;
     }
-    for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-      *codePointer9 = *codePointer8;
-      codePointer8 = codePointer8 + 1;
-      codePointer9 = codePointer9 + 1;
+    for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+      *cPtr9 = *cPtr8;
+      cPtr8 = cPtr8 + 1;
+      cPtr9 = cPtr9 + 1;
     }
-    Game_DataSymbolLoad(acStack_40,string_s_2_spr_0053b6a0,parameter1 + 0x54);
-    unsignedValue6 = 0xffffffff;
-    codePointer8 = acStack_40;
+    Game_DataSymbolLoad(acStack_40,string_s_2_spr_0053b6a0,arg1 + 0x54);
+    uVal6 = 0xffffffff;
+    cPtr8 = acStack_40;
     do {
-      codePointer9 = codePointer8;
-      if (unsignedValue6 == 0) break;
-      unsignedValue6 = unsignedValue6 - 1;
-      codePointer9 = codePointer8 + 1;
-      characterValue1 = *codePointer8;
-      codePointer8 = codePointer9;
-    } while (characterValue1 != '\0');
-    unsignedValue6 = ~unsignedValue6;
-    codePointer8 = codePointer9 + -unsignedValue6;
-    codePointer9 = (char *)(*(int32_t *)(parameter1 + 0xd8) + 0x54);
-    for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-      *(uint32_t *)codePointer9 = *(uint32_t *)codePointer8;
-      codePointer8 = codePointer8 + 4;
-      codePointer9 = codePointer9 + 4;
+      cPtr9 = cPtr8;
+      if (uVal6 == 0) break;
+      uVal6 = uVal6 - 1;
+      cPtr9 = cPtr8 + 1;
+      cVal1 = *cPtr8;
+      cPtr8 = cPtr9;
+    } while (cVal1 != '\0');
+    uVal6 = ~uVal6;
+    cPtr8 = cPtr9 + -uVal6;
+    cPtr9 = (char *)(*(int32_t *)(arg1 + 0xd8) + 0x54);
+    for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+      *(uint32_t *)cPtr9 = *(uint32_t *)cPtr8;
+      cPtr8 = cPtr8 + 4;
+      cPtr9 = cPtr9 + 4;
     }
-    for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-      *codePointer9 = *codePointer8;
-      codePointer8 = codePointer8 + 1;
-      codePointer9 = codePointer9 + 1;
+    for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+      *cPtr9 = *cPtr8;
+      cPtr8 = cPtr8 + 1;
+      cPtr9 = cPtr9 + 1;
     }
   }
-  *(uint32_t *)(*(int32_t *)(parameter1 + 0xd4) + 0x44) = *(uint32_t *)(parameter1 + 0x44);
-  *(uint32_t *)(*(int32_t *)(parameter1 + 0xd8) + 0x44) = *(uint32_t *)(parameter1 + 0x44);
-  integerValue4 = *(int32_t *)(parameter1 + 0xd4);
-  unsignedValue6 = Param_GetChangedEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue4 + 0x1c)])
-            (integerValue4,parameter2);
-  integerValue4 = *(int32_t *)(parameter1 + 0xd8);
-  unsignedValue6 = Param_GetChangedEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue4 + 0x1c)])
-            (integerValue4,parameter2);
-  integerValue4 = *(int32_t *)(integerValue2 + 0x2c);
-  integerValue5 = *(int32_t *)(integerValue3 + 0x2c);
-  if (integerValue5 <= integerValue4) {
-    integerValue5 = integerValue4;
+  *(uint32_t *)(*(int32_t *)(arg1 + 0xd4) + 0x44) = *(uint32_t *)(arg1 + 0x44);
+  *(uint32_t *)(*(int32_t *)(arg1 + 0xd8) + 0x44) = *(uint32_t *)(arg1 + 0x44);
+  iVal4 = *(int32_t *)(arg1 + 0xd4);
+  uVal6 = Param_GetChangedEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal4 + 0x1c)])
+            (iVal4,arg2);
+  iVal4 = *(int32_t *)(arg1 + 0xd8);
+  uVal6 = Param_GetChangedEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal4 + 0x1c)])
+            (iVal4,arg2);
+  iVal4 = *(int32_t *)(iVal2 + 0x2c);
+  iVal5 = *(int32_t *)(iVal3 + 0x2c);
+  if (iVal5 <= iVal4) {
+    iVal5 = iVal4;
   }
-  *(int32_t *)(parameter1 + 0x28) =
-       *(int32_t *)(parameter1 + 0xbec) + *(int32_t *)(integerValue2 + 0x28) + 6 + *(int32_t *)(integerValue3 + 0x28);
-  *(int32_t *)(parameter1 + 0x2c) = integerValue5 + 4;
-  unsignedValue6 = Param_GetChangedEvent();
-  unsignedValue7 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue6 & 0xff) * 0x180 + (unsignedValue7 & 0xffff)])(parameter1,parameter2);
+  *(int32_t *)(arg1 + 0x28) =
+       *(int32_t *)(arg1 + 0xbec) + *(int32_t *)(iVal2 + 0x28) + 6 + *(int32_t *)(iVal3 + 0x28);
+  *(int32_t *)(arg1 + 0x2c) = iVal5 + 4;
+  uVal6 = Param_GetChangedEvent();
+  uVal7 = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uVal7 & 0xffff)])(arg1,arg2);
   return;
 }

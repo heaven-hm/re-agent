@@ -17,155 +17,155 @@
 
 void QCube_Init(void)
 {
-  uint8_t byteValue1;
-  char characterValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  uint8_t byteValue6;
-  int32_t integerValue7;
-  int32_t integerValue8;
-  uint8_t *unsignedPointer9;
-  uint32_t unsignedValue10;
-  uint32_t *unsignedPointer11;
-  uint32_t unsignedValue12;
-  int32_t integerValue13;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
+  uint8_t bVal1;
+  char cVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  uint8_t bVal6;
+  int32_t iVal7;
+  int32_t iVal8;
+  uint8_t *uPtr9;
+  uint32_t uVal10;
+  uint32_t *uPtr11;
+  uint32_t uVal12;
+  int32_t iVal13;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
 
   globalData_00b16c98 = Mem_Alloc(16000,4);
-  localValue_10 = 0;
+  local_10 = 0;
   do {
-    byteValue6 = 0;
-    localValue_18 = -1;
-    unsignedValue4 = localValue_10 & 3;
+    bVal6 = 0;
+    local_18 = -1;
+    uVal4 = local_10 & 3;
     do {
-      integerValue8 = -1;
-      localValue_14 = 1;
+      iVal8 = -1;
+      local_14 = 1;
       do {
-        integerValue7 = -1;
-        integerValue13 = 1;
+        iVal7 = -1;
+        iVal13 = 1;
         do {
-          integerValue3 = integerValue7;
-          if ((localValue_10 & 4) != 0) {
-            integerValue3 = integerValue13;
+          iVal3 = iVal7;
+          if ((local_10 & 4) != 0) {
+            iVal3 = iVal13;
           }
-          if (unsignedValue4 == 1) {
-            unsignedValue12 = localValue_14;
-            unsignedValue10 = integerValue3;
+          if (uVal4 == 1) {
+            uVal12 = local_14;
+            uVal10 = iVal3;
           }
-          else if (unsignedValue4 == 2) {
-            unsignedValue12 = -integerValue3;
-            unsignedValue10 = localValue_14;
+          else if (uVal4 == 2) {
+            uVal12 = -iVal3;
+            uVal10 = local_14;
           }
           else {
-            unsignedValue12 = integerValue3;
-            unsignedValue10 = integerValue8;
-            if (unsignedValue4 == 3) {
-              unsignedValue10 = -integerValue3;
-              unsignedValue12 = integerValue8;
+            uVal12 = iVal3;
+            uVal10 = iVal8;
+            if (uVal4 == 3) {
+              uVal10 = -iVal3;
+              uVal12 = iVal8;
             }
           }
-          unsignedValue5 = (uint32_t)((int32_t)unsignedValue12 < 0);
-          if (0 < (int32_t)unsignedValue12) {
-            unsignedValue5 = unsignedValue5 | 2;
+          uVal5 = (uint32_t)((int32_t)uVal12 < 0);
+          if (0 < (int32_t)uVal12) {
+            uVal5 = uVal5 | 2;
           }
-          if ((int32_t)unsignedValue10 < 0) {
-            unsignedValue5 = unsignedValue5 | 4;
+          if ((int32_t)uVal10 < 0) {
+            uVal5 = uVal5 | 4;
           }
-          if (0 < (int32_t)unsignedValue10) {
-            unsignedValue5 = unsignedValue5 | 8;
+          if (0 < (int32_t)uVal10) {
+            uVal5 = uVal5 | 8;
           }
-          if ((int32_t)localValue_18 < 0) {
-            unsignedValue5 = unsignedValue5 | 0x10;
+          if ((int32_t)local_18 < 0) {
+            uVal5 = uVal5 | 0x10;
           }
-          if (0 < (int32_t)localValue_18) {
-            unsignedValue5 = unsignedValue5 | 0x20;
+          if (0 < (int32_t)local_18) {
+            uVal5 = uVal5 | 0x20;
           }
-          byteValue1 = byteValue6 & 0x1f;
-          byteValue6 = byteValue6 + 1;
-          integerValue7 = integerValue7 + 1;
-          integerValue13 = integerValue13 + -1;
-          *(int32_t *)(&globalData_00a50ffc + (localValue_10 * 0x40 + unsignedValue5) * 4) = 1 << byteValue1;
-        } while (-2 < integerValue13);
-        integerValue8 = integerValue8 + 1;
-        localValue_14 = localValue_14 + -1;
-      } while (-2 < (int32_t)localValue_14);
-      localValue_18 = localValue_18 + 1;
-    } while ((int32_t)localValue_18 < 2);
-    localValue_10 = localValue_10 + 1;
-  } while ((int32_t)localValue_10 < 8);
-  characterValue2 = '\0';
-  unsignedPointer11 = &globalData_00b12be0;
+          bVal1 = bVal6 & 0x1f;
+          bVal6 = bVal6 + 1;
+          iVal7 = iVal7 + 1;
+          iVal13 = iVal13 + -1;
+          *(int32_t *)(&globalData_00a50ffc + (local_10 * 0x40 + uVal5) * 4) = 1 << bVal1;
+        } while (-2 < iVal13);
+        iVal8 = iVal8 + 1;
+        local_14 = local_14 + -1;
+      } while (-2 < (int32_t)local_14);
+      local_18 = local_18 + 1;
+    } while ((int32_t)local_18 < 2);
+    local_10 = local_10 + 1;
+  } while ((int32_t)local_10 < 8);
+  cVal2 = '\0';
+  uPtr11 = &globalData_00b12be0;
   do {
-    integerValue8 = 0;
+    iVal8 = 0;
     do {
-      byteValue6 = (uint8_t)integerValue8;
-      if ((int32_t)unsignedPointer11 < 0xb12c00) {
-        byteValue1 = byteValue6;
+      bVal6 = (uint8_t)iVal8;
+      if ((int32_t)uPtr11 < 0xb12c00) {
+        bVal1 = bVal6;
       }
       else {
-        byteValue1 = -byteValue6;
-        byteValue6 = ~byteValue6;
+        bVal1 = -bVal6;
+        bVal6 = ~bVal6;
       }
-      *(uint8_t *)((int32_t)unsignedPointer11 + integerValue8) = (byteValue1 + characterValue2 & 3) + (byteValue6 & 4);
-      integerValue8 = integerValue8 + 1;
-    } while (integerValue8 < 8);
-    unsignedPointer11 = unsignedPointer11 + 2;
-    characterValue2 = characterValue2 + '\x01';
-  } while ((int32_t)unsignedPointer11 < 0xb12c20);
-  integerValue8 = 0;
-  unsignedPointer9 = &globalData_00b12340;
+      *(uint8_t *)((int32_t)uPtr11 + iVal8) = (bVal1 + cVal2 & 3) + (bVal6 & 4);
+      iVal8 = iVal8 + 1;
+    } while (iVal8 < 8);
+    uPtr11 = uPtr11 + 2;
+    cVal2 = cVal2 + '\x01';
+  } while ((int32_t)uPtr11 < 0xb12c20);
+  iVal8 = 0;
+  uPtr9 = &globalData_00b12340;
   do {
-    unsignedValue4 = 0;
+    uVal4 = 0;
     do {
-      unsignedValue12 = 0;
-      integerValue7 = 0;
+      uVal12 = 0;
+      iVal7 = 0;
       do {
-        if ((unsignedValue4 & 1 << ((uint8_t)integerValue7 & 0x1f)) != 0) {
-          unsignedValue12 = unsignedValue12 | 1 << ((uint8_t)*(uint32_t *)(&globalData_00548060 + (integerValue8 + integerValue7) * 4) & 0x1f)
+        if ((uVal4 & 1 << ((uint8_t)iVal7 & 0x1f)) != 0) {
+          uVal12 = uVal12 | 1 << ((uint8_t)*(uint32_t *)(&globalData_00548060 + (iVal8 + iVal7) * 4) & 0x1f)
           ;
         }
-        integerValue7 = integerValue7 + 1;
-      } while (integerValue7 < 8);
-      unsignedPointer9[unsignedValue12] = (char)unsignedValue4;
-      unsignedValue4 = unsignedValue4 + 1;
-    } while ((int32_t)unsignedValue4 < 0x100);
-    unsignedPointer9 = unsignedPointer9 + 0x100;
-    integerValue8 = integerValue8 + 8;
-  } while ((int32_t)unsignedPointer9 < 0xb12b40);
-  integerValue8 = 0;
-  localValue_18 = 0;
+        iVal7 = iVal7 + 1;
+      } while (iVal7 < 8);
+      uPtr9[uVal12] = (char)uVal4;
+      uVal4 = uVal4 + 1;
+    } while ((int32_t)uVal4 < 0x100);
+    uPtr9 = uPtr9 + 0x100;
+    iVal8 = iVal8 + 8;
+  } while ((int32_t)uPtr9 < 0xb12b40);
+  iVal8 = 0;
+  local_18 = 0;
   do {
-    localValue_14 = 0;
+    local_14 = 0;
     do {
-      unsignedValue4 = 0;
+      uVal4 = 0;
       do {
-        (&globalData_00a4ef14)[integerValue8] = 0;
-        unsignedValue12 = 0;
+        (&globalData_00a4ef14)[iVal8] = 0;
+        uVal12 = 0;
         do {
-          if ((((unsignedValue4 == 1) || ((int32_t)unsignedValue4 >> 1 == (unsignedValue12 & 1))) &&
-              ((localValue_14 == 1 || (localValue_14 == (unsignedValue12 & 2))))) &&
-             ((localValue_18 == 1 || (localValue_18 * 2 == (unsignedValue12 & 4))))) {
-            characterValue2 = '\x01';
+          if ((((uVal4 == 1) || ((int32_t)uVal4 >> 1 == (uVal12 & 1))) &&
+              ((local_14 == 1 || (local_14 == (uVal12 & 2))))) &&
+             ((local_18 == 1 || (local_18 * 2 == (uVal12 & 4))))) {
+            cVal2 = '\x01';
           }
           else {
-            characterValue2 = '\0';
+            cVal2 = '\0';
           }
-          (&globalData_00a4ef14)[integerValue8] = (&globalData_00a4ef14)[integerValue8] | characterValue2 << ((uint8_t)unsignedValue12 & 0x1f);
-          unsignedValue12 = unsignedValue12 + 1;
-        } while ((int32_t)unsignedValue12 < 8);
-        if ((((unsignedValue4 & 1) == 0) && ((localValue_14 & 1) == 0)) && ((localValue_18 & 1) == 0)) {
-          (&globalData_00a4ef14)[integerValue8] = 0;
+          (&globalData_00a4ef14)[iVal8] = (&globalData_00a4ef14)[iVal8] | cVal2 << ((uint8_t)uVal12 & 0x1f);
+          uVal12 = uVal12 + 1;
+        } while ((int32_t)uVal12 < 8);
+        if ((((uVal4 & 1) == 0) && ((local_14 & 1) == 0)) && ((local_18 & 1) == 0)) {
+          (&globalData_00a4ef14)[iVal8] = 0;
         }
-        integerValue8 = integerValue8 + 1;
-        unsignedValue4 = unsignedValue4 + 1;
-      } while ((int32_t)unsignedValue4 < 3);
-      localValue_14 = localValue_14 + 1;
-    } while ((int32_t)localValue_14 < 3);
-    localValue_18 = localValue_18 + 1;
-  } while ((int32_t)localValue_18 < 3);
+        iVal8 = iVal8 + 1;
+        uVal4 = uVal4 + 1;
+      } while ((int32_t)uVal4 < 3);
+      local_14 = local_14 + 1;
+    } while ((int32_t)local_14 < 3);
+    local_18 = local_18 + 1;
+  } while ((int32_t)local_18 < 3);
   TaskEvent_Set(0,0xf);
   TaskEvent_Set(0,0x10);
   TaskEvent_Set(0,0x11);

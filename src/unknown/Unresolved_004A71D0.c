@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A71D0
  * Module    : unknown
- * Signature : void Unresolved_004A71D0(char *parameter1)
+ * Signature : void Unresolved_004A71D0(char *arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A71D0(char *parameter1)
+void Unresolved_004A71D0(char *arg1)
 {
-  char characterValue1;
-  char characterValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
+  char cVal1;
+  char cVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
 
-  integerValue3 = Unresolved_004A9FC1((int32_t)*parameter1);
-  if (integerValue3 != 0x65) {
+  iVal3 = Unresolved_004A9FC1((int32_t)*arg1);
+  if (iVal3 != 0x65) {
     do {
-      parameter1 = parameter1 + 1;
+      arg1 = arg1 + 1;
       if (globalData_0054427c < 2) {
-        unsignedValue4 = (uint8_t)globalPointer_globalData_00544070[*parameter1 * 2] & 4;
+        uVal4 = (uint8_t)globalPointer_globalData_00544070[*arg1 * 2] & 4;
       }
       else {
-        unsignedValue4 = Unresolved_004A7F2A((int32_t)*parameter1,4);
+        uVal4 = Unresolved_004A7F2A((int32_t)*arg1,4);
       }
-    } while (unsignedValue4 != 0);
+    } while (uVal4 != 0);
   }
-  characterValue2 = *parameter1;
-  *parameter1 = globalData_00544280;
+  cVal2 = *arg1;
+  *arg1 = globalData_00544280;
   do {
-    parameter1 = parameter1 + 1;
-    characterValue1 = *parameter1;
-    *parameter1 = characterValue2;
-    characterValue2 = characterValue1;
-  } while (*parameter1 != '\0');
+    arg1 = arg1 + 1;
+    cVal1 = *arg1;
+    *arg1 = cVal2;
+    cVal2 = cVal1;
+  } while (*arg1 != '\0');
   return;
 }

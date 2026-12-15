@@ -3,7 +3,7 @@
  *
  * Name      : Game_AddTexture
  * Module    : core
- * Signature : uint8_t * Game_AddTexture(uint8_t *parameter1)
+ * Signature : uint8_t * Game_AddTexture(uint8_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,70 +15,70 @@
  */
 #include "core.h"
 
-uint8_t * Game_AddTexture(uint8_t *parameter1)
+uint8_t * Game_AddTexture(uint8_t *arg1)
 {
-  uint8_t byteValue1;
-  uint8_t *bytePointer2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  uint8_t *bytePointer7;
-  uint8_t *bytePointer8;
-  bool byteValue9;
+  uint8_t bVal1;
+  uint8_t *bPtr2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  uint8_t *bPtr7;
+  uint8_t *bPtr8;
+  bool bVal9;
 
-  integerValue6 = 0;
+  iVal6 = 0;
   if (0 < globalData_0057bab4) {
-    bytePointer8 = (uint8_t *)&globalData_0057b5e8;
+    bPtr8 = (uint8_t *)&globalData_0057b5e8;
     do {
-      bytePointer2 = bytePointer8;
-      bytePointer7 = parameter1;
+      bPtr2 = bPtr8;
+      bPtr7 = arg1;
       do {
-        byteValue1 = *bytePointer2;
-        byteValue9 = byteValue1 < *bytePointer7;
-        if (byteValue1 != *bytePointer7) {
+        bVal1 = *bPtr2;
+        bVal9 = bVal1 < *bPtr7;
+        if (bVal1 != *bPtr7) {
 label_0041696f:
-          integerValue3 = (1 - (uint32_t)byteValue9) - (uint32_t)(byteValue9 != 0);
+          iVal3 = (1 - (uint32_t)bVal9) - (uint32_t)(bVal9 != 0);
           goto label_00416974;
         }
-        if (byteValue1 == 0) break;
-        byteValue1 = bytePointer2[1];
-        byteValue9 = byteValue1 < bytePointer7[1];
-        if (byteValue1 != bytePointer7[1]) goto label_0041696f;
-        bytePointer2 = bytePointer2 + 2;
-        bytePointer7 = bytePointer7 + 2;
-      } while (byteValue1 != 0);
-      integerValue3 = 0;
+        if (bVal1 == 0) break;
+        bVal1 = bPtr2[1];
+        bVal9 = bVal1 < bPtr7[1];
+        if (bVal1 != bPtr7[1]) goto label_0041696f;
+        bPtr2 = bPtr2 + 2;
+        bPtr7 = bPtr7 + 2;
+      } while (bVal1 != 0);
+      iVal3 = 0;
 label_00416974:
-      if (integerValue3 == 0) {
-        return bytePointer8;
+      if (iVal3 == 0) {
+        return bPtr8;
       }
-      integerValue6 = integerValue6 + 1;
-      bytePointer8 = bytePointer8 + 0x3c;
-    } while (integerValue6 < globalData_0057bab4);
+      iVal6 = iVal6 + 1;
+      bPtr8 = bPtr8 + 0x3c;
+    } while (iVal6 < globalData_0057bab4);
   }
-  unsignedValue4 = 0xffffffff;
+  uVal4 = 0xffffffff;
   do {
-    bytePointer8 = parameter1;
-    if (unsignedValue4 == 0) break;
-    unsignedValue4 = unsignedValue4 - 1;
-    bytePointer8 = parameter1 + 1;
-    byteValue1 = *parameter1;
-    parameter1 = bytePointer8;
-  } while (byteValue1 != 0);
-  unsignedValue4 = ~unsignedValue4;
-  bytePointer8 = bytePointer8 + -unsignedValue4;
-  bytePointer2 = (uint8_t *)(&globalData_0057b5e8 + integerValue6 * 0xf);
-  for (unsignedValue5 = unsignedValue4 >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-    *(uint32_t *)bytePointer2 = *(uint32_t *)bytePointer8;
-    bytePointer8 = bytePointer8 + 4;
-    bytePointer2 = bytePointer2 + 4;
+    bPtr8 = arg1;
+    if (uVal4 == 0) break;
+    uVal4 = uVal4 - 1;
+    bPtr8 = arg1 + 1;
+    bVal1 = *arg1;
+    arg1 = bPtr8;
+  } while (bVal1 != 0);
+  uVal4 = ~uVal4;
+  bPtr8 = bPtr8 + -uVal4;
+  bPtr2 = (uint8_t *)(&globalData_0057b5e8 + iVal6 * 0xf);
+  for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+    *(uint32_t *)bPtr2 = *(uint32_t *)bPtr8;
+    bPtr8 = bPtr8 + 4;
+    bPtr2 = bPtr2 + 4;
   }
-  for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *bytePointer2 = *bytePointer8;
-    bytePointer8 = bytePointer8 + 1;
-    bytePointer2 = bytePointer2 + 1;
+  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *bPtr2 = *bPtr8;
+    bPtr8 = bPtr8 + 1;
+    bPtr2 = bPtr2 + 1;
   }
   globalData_0057bab4 = globalData_0057bab4 + 1;
-  return (uint8_t *)(&globalData_0057b5e8 + integerValue6 * 0xf);
+  return (uint8_t *)(&globalData_0057b5e8 + iVal6 * 0xf);
 }

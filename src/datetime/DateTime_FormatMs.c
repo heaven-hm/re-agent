@@ -3,7 +3,7 @@
  *
  * Name      : DateTime_FormatMs
  * Module    : datetime
- * Signature : void DateTime_FormatMs(int32_t parameter1,uint32_t parameter2)
+ * Signature : void DateTime_FormatMs(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "datetime.h"
 
-void DateTime_FormatMs(int32_t parameter1,uint32_t parameter2)
+void DateTime_FormatMs(int32_t arg1,uint32_t arg2)
 {
-  Game_DataSymbolLoad(parameter2,&globalData_0054f754,*(uint32_t *)(parameter1 + 0x18));
+  Game_DataSymbolLoad(arg2,&globalData_0054f754,*(uint32_t *)(arg1 + 0x18));
   return;
 }

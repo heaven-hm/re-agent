@@ -3,7 +3,7 @@
  *
  * Name      : AIRunToNode_Update
  * Module    : ai
- * Signature : void AIRunToNode_Update(int32_t parameter1,int32_t parameter2)
+ * Signature : void AIRunToNode_Update(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "ai.h"
 
-void AIRunToNode_Update(int32_t parameter1,int32_t parameter2)
+void AIRunToNode_Update(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  char characterValue3;
+  int32_t iVal1;
+  uint32_t uVal2;
+  char cVal3;
 
-  integerValue1 = *(int32_t *)(parameter2 + 0x28);
+  iVal1 = *(int32_t *)(arg2 + 0x28);
   Debug_Log
-            (parameter1,0xffffffff,string_Run_To_Node_d_00541ca0,*(uint32_t *)(integerValue1 + 8));
-  HumanAI_SetRun(parameter1);
-  unsignedValue2 = *(uint32_t *)(integerValue1 + 8);
-  *(uint32_t *)(parameter1 + 0x3e30) = unsignedValue2;
-  characterValue3 = HumanAI_RunTo(parameter1,unsignedValue2,0,1);
-  if (characterValue3 != '\0') {
-    HumanAI_EndAction(parameter1,parameter2);
+            (arg1,0xffffffff,string_Run_To_Node_d_00541ca0,*(uint32_t *)(iVal1 + 8));
+  HumanAI_SetRun(arg1);
+  uVal2 = *(uint32_t *)(iVal1 + 8);
+  *(uint32_t *)(arg1 + 0x3e30) = uVal2;
+  cVal3 = HumanAI_RunTo(arg1,uVal2,0,1);
+  if (cVal3 != '\0') {
+    HumanAI_EndAction(arg1,arg2);
   }
   return;
 }

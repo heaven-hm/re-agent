@@ -17,72 +17,72 @@
 
 void QCube_FlushCache(void)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t *pointerValue5;
-  int32_t localValue_4;
+  uint32_t uVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t *ptrVal5;
+  int32_t local_4;
 
-  localValue_4 = 0;
-  pointerValue5 = &globalData_00b04358;
+  local_4 = 0;
+  ptrVal5 = &globalData_00b04358;
   do {
-    integerValue4 = *pointerValue5;
-    if (integerValue4 != 0) {
-      integerValue3 = pointerValue5[-1];
-      if (integerValue3 == 0) {
-        integerValue4 = *(int32_t *)(integerValue4 + globalData_00b12b74);
+    iVal4 = *ptrVal5;
+    if (iVal4 != 0) {
+      iVal3 = ptrVal5[-1];
+      if (iVal3 == 0) {
+        iVal4 = *(int32_t *)(iVal4 + globalData_00b12b74);
         globalData_00b12b68 = globalData_00b12b68 + -1;
-        if (integerValue4 != globalData_00b12b68) {
-          integerValue2 = *(int32_t *)(globalData_00b12b64 + globalData_00b12b68 * 4) * globalData_00b12b70 + globalData_00b12b60;
-          unsignedValue1 = *(uint32_t *)(globalData_00b12b64 + integerValue4 * 4);
-          integerValue3 = *(int32_t *)(globalData_00b12b74 + integerValue2);
-          *(uint32_t *)(globalData_00b12b64 + integerValue4 * 4) = *(uint32_t *)(globalData_00b12b64 + integerValue3 * 4);
-          *(uint32_t *)(globalData_00b12b64 + integerValue3 * 4) = unsignedValue1;
-          integerValue3 = globalData_00b12b74;
+        if (iVal4 != globalData_00b12b68) {
+          iVal2 = *(int32_t *)(globalData_00b12b64 + globalData_00b12b68 * 4) * globalData_00b12b70 + globalData_00b12b60;
+          uVal1 = *(uint32_t *)(globalData_00b12b64 + iVal4 * 4);
+          iVal3 = *(int32_t *)(globalData_00b12b74 + iVal2);
+          *(uint32_t *)(globalData_00b12b64 + iVal4 * 4) = *(uint32_t *)(globalData_00b12b64 + iVal3 * 4);
+          *(uint32_t *)(globalData_00b12b64 + iVal3 * 4) = uVal1;
+          iVal3 = globalData_00b12b74;
           goto label_004d2b3d;
         }
       }
-      else if (integerValue3 == 1) {
-        integerValue4 = *(int32_t *)(integerValue4 + globalData_00b12c54);
+      else if (iVal3 == 1) {
+        iVal4 = *(int32_t *)(iVal4 + globalData_00b12c54);
         globalData_00b12c48 = globalData_00b12c48 + -1;
-        if (integerValue4 != globalData_00b12c48) {
-          integerValue2 = *(int32_t *)(globalData_00b12c44 + globalData_00b12c48 * 4) * globalData_00b12c50 + globalData_00b12c40;
-          unsignedValue1 = *(uint32_t *)(globalData_00b12c44 + integerValue4 * 4);
-          integerValue3 = *(int32_t *)(globalData_00b12c54 + integerValue2);
-          *(uint32_t *)(globalData_00b12c44 + integerValue4 * 4) = *(uint32_t *)(globalData_00b12c44 + integerValue3 * 4);
-          *(uint32_t *)(globalData_00b12c44 + integerValue3 * 4) = unsignedValue1;
-          integerValue3 = globalData_00b12c54;
+        if (iVal4 != globalData_00b12c48) {
+          iVal2 = *(int32_t *)(globalData_00b12c44 + globalData_00b12c48 * 4) * globalData_00b12c50 + globalData_00b12c40;
+          uVal1 = *(uint32_t *)(globalData_00b12c44 + iVal4 * 4);
+          iVal3 = *(int32_t *)(globalData_00b12c54 + iVal2);
+          *(uint32_t *)(globalData_00b12c44 + iVal4 * 4) = *(uint32_t *)(globalData_00b12c44 + iVal3 * 4);
+          *(uint32_t *)(globalData_00b12c44 + iVal3 * 4) = uVal1;
+          iVal3 = globalData_00b12c54;
 label_004d2b3d:
-          *(int32_t *)(integerValue3 + integerValue2) = integerValue4;
+          *(int32_t *)(iVal3 + iVal2) = iVal4;
         }
       }
       else {
-        if (integerValue3 != 2) {
+        if (iVal3 != 2) {
           Error_Show(string_Illegal_alloc_info_00548450);
           do {
                     // WARNING: Do nothing block with infinite loop
           } while( true );
         }
-        integerValue4 = *(int32_t *)(integerValue4 + globalData_00b16cd4);
+        iVal4 = *(int32_t *)(iVal4 + globalData_00b16cd4);
         globalData_00b16cc8 = globalData_00b16cc8 + -1;
-        if (integerValue4 != globalData_00b16cc8) {
-          integerValue2 = *(int32_t *)(globalData_00b16cc4 + globalData_00b16cc8 * 4) * globalData_00b16cd0 + globalData_00b16cc0;
-          unsignedValue1 = *(uint32_t *)(globalData_00b16cc4 + integerValue4 * 4);
-          integerValue3 = *(int32_t *)(globalData_00b16cd4 + integerValue2);
-          *(uint32_t *)(globalData_00b16cc4 + integerValue4 * 4) = *(uint32_t *)(globalData_00b16cc4 + integerValue3 * 4);
-          *(uint32_t *)(globalData_00b16cc4 + integerValue3 * 4) = unsignedValue1;
-          integerValue3 = globalData_00b16cd4;
+        if (iVal4 != globalData_00b16cc8) {
+          iVal2 = *(int32_t *)(globalData_00b16cc4 + globalData_00b16cc8 * 4) * globalData_00b16cd0 + globalData_00b16cc0;
+          uVal1 = *(uint32_t *)(globalData_00b16cc4 + iVal4 * 4);
+          iVal3 = *(int32_t *)(globalData_00b16cd4 + iVal2);
+          *(uint32_t *)(globalData_00b16cc4 + iVal4 * 4) = *(uint32_t *)(globalData_00b16cc4 + iVal3 * 4);
+          *(uint32_t *)(globalData_00b16cc4 + iVal3 * 4) = uVal1;
+          iVal3 = globalData_00b16cd4;
           goto label_004d2b3d;
         }
       }
-      *pointerValue5 = 0;
-      *pointerValue5 = 0;
+      *ptrVal5 = 0;
+      *ptrVal5 = 0;
     }
-    pointerValue5[-2] = -1;
-    localValue_4 = localValue_4 + 1;
-    pointerValue5 = pointerValue5 + 7;
-    if (0x7ff < localValue_4) {
+    ptrVal5[-2] = -1;
+    local_4 = local_4 + 1;
+    ptrVal5 = ptrVal5 + 7;
+    if (0x7ff < local_4) {
       return;
     }
   } while( true );

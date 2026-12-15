@@ -3,7 +3,7 @@
  *
  * Name      : Task_BroadcastType
  * Module    : qtask
- * Signature : void Task_BroadcastType(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+ * Signature : void Task_BroadcastType(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "qtask.h"
 
-void Task_BroadcastType(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+void Task_BroadcastType(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
 {
-  uint32_t *unsignedPointer1;
-  int32_t *pointerValue2;
-  uint32_t unsignedValue3;
+  uint32_t *uPtr1;
+  int32_t *ptrVal2;
+  uint32_t uVal3;
 
-  (&globalData_00afa6e0)[globalData_00afa7e0] = parameter1;
+  (&globalData_00afa6e0)[globalData_00afa7e0] = arg1;
   globalData_00afa7e0 = globalData_00afa7e0 + 1;
-  if ((*(uint16_t *)(parameter1 + 0x1c) == (uint16_t)parameter3) &&
-     ((CodePointer *)(&globalData_00a96ae0)[(parameter2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)] !=
+  if ((*(uint16_t *)(arg1 + 0x1c) == (uint16_t)arg3) &&
+     ((CodePointer *)(&globalData_00a96ae0)[(arg2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] !=
       (CodePointer *)0x0)) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(parameter2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])
-              (parameter1,parameter4);
+    (*(CodePointer *)(&globalData_00a96ae0)[(arg2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
+              (arg1,arg4);
   }
-  if ((parameter1 == *(int32_t *)(&globalData_00afa6dc + globalData_00afa7e0 * 4)) &&
-     (unsignedPointer1 = *(uint32_t **)(parameter1 + 8), *unsignedPointer1 != 0)) {
-    while (unsignedPointer1 != (uint32_t *)0x0) {
-      pointerValue2 = (int32_t *)*unsignedPointer1;
-      if (pointerValue2 == (int32_t *)0x0) {
-        unsignedValue3 = 0;
+  if ((arg1 == *(int32_t *)(&globalData_00afa6dc + globalData_00afa7e0 * 4)) &&
+     (uPtr1 = *(uint32_t **)(arg1 + 8), *uPtr1 != 0)) {
+    while (uPtr1 != (uint32_t *)0x0) {
+      ptrVal2 = (int32_t *)*uPtr1;
+      if (ptrVal2 == (int32_t *)0x0) {
+        uVal3 = 0;
       }
       else {
-        unsignedValue3 = -(uint32_t)(*pointerValue2 != 0) & (uint32_t)pointerValue2;
+        uVal3 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      Task_BroadcastType(unsignedPointer1,parameter2,parameter3,parameter4);
+      Task_BroadcastType(uPtr1,arg2,arg3,arg4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      unsignedPointer1 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr1 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
     }
   }
   globalData_00afa7e0 = globalData_00afa7e0 + -1;

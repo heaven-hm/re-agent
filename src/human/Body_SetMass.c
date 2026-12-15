@@ -3,7 +3,7 @@
  *
  * Name      : Body_SetMass
  * Module    : human
- * Signature : void Body_SetMass(float *parameter1,float parameter2,float parameter3,float parameter4,float parameter5)
+ * Signature : void Body_SetMass(float *arg1,float arg2,float arg3,float arg4,float arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "human.h"
 
-void Body_SetMass(float *parameter1,float parameter2,float parameter3,float parameter4,float parameter5)
+void Body_SetMass(float *arg1,float arg2,float arg3,float arg4,float arg5)
 {
-  *parameter1 = parameter2;
-  parameter1[3] = 1.0 / parameter3;
-  parameter1[4] = 1.0 / parameter4;
-  parameter1[5] = 1.0 / parameter5;
-  parameter1[1] = 1.0 / parameter2;
-  Body_Reset(parameter1);
+  *arg1 = arg2;
+  arg1[3] = 1.0 / arg3;
+  arg1[4] = 1.0 / arg4;
+  arg1[5] = 1.0 / arg5;
+  arg1[1] = 1.0 / arg2;
+  Body_Reset(arg1);
   return;
 }

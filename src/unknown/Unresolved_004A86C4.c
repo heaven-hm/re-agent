@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A86C4
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A86C4(int32_t parameter1,uint32_t parameter2)
+ * Signature : uint32_t Unresolved_004A86C4(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A86C4(int32_t parameter1,uint32_t parameter2)
+uint32_t Unresolved_004A86C4(int32_t arg1,uint32_t arg2)
 {
-  uint32_t stackUnsignedValue_8;
+  uint32_t stackU_8;
 
-  if (parameter2 == 0x7ff00000) {
-    if (parameter1 == 0) {
+  if (arg2 == 0x7ff00000) {
+    if (arg1 == 0) {
       return 1;
     }
   }
-  else if ((parameter2 == 0xfff00000) && (parameter1 == 0)) {
+  else if ((arg2 == 0xfff00000) && (arg1 == 0)) {
     return 2;
   }
-  if ((igi_subpiece16((const void *)&(parameter2), 2) & 0x7ff8) == 0x7ff8) {
-    stackUnsignedValue_8 = 3;
+  if ((igi_subpiece16((const void *)&(arg2), 2) & 0x7ff8) == 0x7ff8) {
+    stackU_8 = 3;
   }
   else {
-    if (((igi_subpiece16((const void *)&(parameter2), 2) & 0x7ff8) != 0x7ff0) || (((parameter2 & 0x7ffff) == 0 && (parameter1 == 0)))) {
+    if (((igi_subpiece16((const void *)&(arg2), 2) & 0x7ff8) != 0x7ff0) || (((arg2 & 0x7ffff) == 0 && (arg1 == 0)))) {
       return 0;
     }
-    stackUnsignedValue_8 = 4;
+    stackU_8 = 4;
   }
-  return stackUnsignedValue_8;
+  return stackU_8;
 }

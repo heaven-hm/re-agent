@@ -17,14 +17,14 @@
 
 void Task_InitSystem(void)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
 
-  unsignedPointer3 = &globalData_00afa6e0;
-  for (integerValue2 = 0x40; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer3 = 0;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  uPtr3 = &globalData_00afa6e0;
+  for (iVal2 = 0x40; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr3 = 0;
+    uPtr3 = uPtr3 + 1;
   }
   globalData_00afa7e0 = 0;
   _globalData_0054f92c = 0;
@@ -34,25 +34,25 @@ void Task_InitSystem(void)
   _globalData_0054ff28 = 0xffffffff;
   _globalData_0054ff2c = 0xffffffff;
   _globalData_0054ff30 = 0xffffffff;
-  unsignedPointer3 = &globalData_00a969e0;
-  for (integerValue2 = 0x3f; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer3 = 0xffffffff;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  uPtr3 = &globalData_00a969e0;
+  for (iVal2 = 0x3f; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr3 = 0xffffffff;
+    uPtr3 = uPtr3 + 1;
   }
-  *(uint16_t *)unsignedPointer3 = 0xffff;
+  *(uint16_t *)uPtr3 = 0xffff;
   globalData_0054f928 = TaskType_New(string_QTask_00536164,0x20,0x181,0,0);
-  unsignedValue1 = Task_GetRootType(0);
-  TaskEvent_Set(unsignedValue1);
-  unsignedValue1 = Task_GetRootType(1);
-  TaskEvent_Set2(unsignedValue1);
-  unsignedValue1 = Task_GetRootType(2);
-  TaskEvent_Set2(unsignedValue1);
-  unsignedValue1 = Task_GetRootType(3);
-  TaskEvent_Set2(unsignedValue1);
-  unsignedPointer3 = &globalData_00a96ae0;
-  for (integerValue2 = 0x17d00; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer3 = 0;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  uVal1 = Task_GetRootType(0);
+  TaskEvent_Set(uVal1);
+  uVal1 = Task_GetRootType(1);
+  TaskEvent_Set2(uVal1);
+  uVal1 = Task_GetRootType(2);
+  TaskEvent_Set2(uVal1);
+  uVal1 = Task_GetRootType(3);
+  TaskEvent_Set2(uVal1);
+  uPtr3 = &globalData_00a96ae0;
+  for (iVal2 = 0x17d00; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr3 = 0;
+    uPtr3 = uPtr3 + 1;
   }
   Pool_Init(&globalData_00567c38,4,0x17b0,0);
   Script_RegisterConstant(string_QTASK_TYPE_UNDEFINED_0053614c,0x181);

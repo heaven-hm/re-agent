@@ -3,7 +3,7 @@
  *
  * Name      : Weapon_Move
  * Module    : weapon
- * Signature : void Weapon_Move(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void Weapon_Move(int32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "weapon.h"
 
-void Weapon_Move(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+void Weapon_Move(int32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  uint32_t local_8;
+  uint32_t local_4;
 
-  localValue_8 = parameter2;
-  localValue_4 = parameter3;
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00a76c09 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])
-            (parameter1,&localValue_8);
+  local_8 = arg2;
+  local_4 = arg3;
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00a76c09 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
+            (arg1,&local_8);
   return;
 }

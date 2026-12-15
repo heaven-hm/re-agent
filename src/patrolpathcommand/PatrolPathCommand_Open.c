@@ -17,24 +17,24 @@
 
 void PatrolPathCommand_Open(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  uint8_t localValue_28 [32];
-  uint8_t localValue_8 [4];
-  uint8_t localValue_4 [4];
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint8_t local_28 [32];
+  uint8_t local_8 [4];
+  uint8_t local_4 [4];
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_New(string_PatrolPathCommand_0053e288,0x28,unsignedValue1);
-  globalData_0053dfcc = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,PatrolPathCommand_Create);
-  unsignedValue1 = Param_GetTableEvent(PatrolPathCommand_GetParams);
-  QTask_RemoveEventCallback(globalData_0053dfcc,unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(PatrolPathCommand_Changed);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053dfcc) & 0xFFFFULL))),unsignedValue1);
+  uVal1 = Task_GetRootType(0,0);
+  uVal1 = TaskType_New(string_PatrolPathCommand_0053e288,0x28,uVal1);
+  globalData_0053dfcc = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,0,PatrolPathCommand_Create);
+  uVal1 = Param_GetTableEvent(PatrolPathCommand_GetParams);
+  QTask_RemoveEventCallback(globalData_0053dfcc,uVal1);
+  uVal1 = Param_GetChangedEvent(PatrolPathCommand_Changed);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053dfcc) & 0xFFFFULL))),uVal1);
   globalData_005bda68 = ParamTable_New(2);
-  unsignedValue1 = Param_Int32(7,0);
-  ParamTable_Add(globalData_005bda68,localValue_28,localValue_8,unsignedValue1);
-  unsignedValue1 = Param_Int32(7,0);
-  ParamTable_Add(globalData_005bda68,localValue_28,localValue_4,unsignedValue1);
+  uVal1 = Param_Int32(7,0);
+  ParamTable_Add(globalData_005bda68,local_28,local_8,uVal1);
+  uVal1 = Param_Int32(7,0);
+  ParamTable_Add(globalData_005bda68,local_28,local_4,uVal1);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Gun_GetShotSourceHandler
  * Module    : weapon
- * Signature : void Gun_GetShotSourceHandler(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void Gun_GetShotSourceHandler(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void Gun_GetShotSourceHandler(int32_t parameter1,uint32_t *parameter2)
+void Gun_GetShotSourceHandler(int32_t arg1,uint32_t *arg2)
 {
-  *parameter2 = **(uint32_t **)(parameter1 + 0x130);
-  parameter2[1] = parameter1 + 0x178;
+  *arg2 = **(uint32_t **)(arg1 + 0x130);
+  arg2[1] = arg1 + 0x178;
   return;
 }

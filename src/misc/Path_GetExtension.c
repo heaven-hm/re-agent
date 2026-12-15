@@ -3,7 +3,7 @@
  *
  * Name      : Path_GetExtension
  * Module    : misc
- * Signature : char * Path_GetExtension(char *parameter1,int32_t parameter2,char *parameter3)
+ * Signature : char * Path_GetExtension(char *arg1,int32_t arg2,char *arg3)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "misc.h"
 
-char * Path_GetExtension(char *parameter1,int32_t parameter2,char *parameter3)
+char * Path_GetExtension(char *arg1,int32_t arg2,char *arg3)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  char *codePointer3;
+  char cVal1;
+  uint32_t uVal2;
+  char *cPtr3;
 
-  unsignedValue2 = 0xffffffff;
-  codePointer3 = parameter3;
+  uVal2 = 0xffffffff;
+  cPtr3 = arg3;
   do {
-    if (unsignedValue2 == 0) break;
-    unsignedValue2 = unsignedValue2 - 1;
-    characterValue1 = *codePointer3;
-    codePointer3 = codePointer3 + 1;
-  } while (characterValue1 != '\0');
-  unsignedValue2 = ~unsignedValue2;
+    if (uVal2 == 0) break;
+    uVal2 = uVal2 - 1;
+    cVal1 = *cPtr3;
+    cPtr3 = cPtr3 + 1;
+  } while (cVal1 != '\0');
+  uVal2 = ~uVal2;
   do {
-    unsignedValue2 = unsignedValue2 - 1;
-    if (unsignedValue2 == 0) break;
-  } while (parameter3[unsignedValue2] != '.');
-  parameter3 = parameter3 + unsignedValue2;
-  if (parameter1 == (char *)0x0) {
-    return parameter3;
+    uVal2 = uVal2 - 1;
+    if (uVal2 == 0) break;
+  } while (arg3[uVal2] != '.');
+  arg3 = arg3 + uVal2;
+  if (arg1 == (char *)0x0) {
+    return arg3;
   }
-  Unresolved_004A5500(parameter1,parameter3,parameter2 - 1);
-  parameter1[parameter2 + -1] = '\0';
-  return parameter3;
+  Unresolved_004A5500(arg1,arg3,arg2 - 1);
+  arg1[arg2 + -1] = '\0';
+  return arg3;
 }

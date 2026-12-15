@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_Find
  * Module    : sound
- * Signature : void SoundDefSound_Find(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void SoundDefSound_Find(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "sound.h"
 
-void SoundDefSound_Find(int32_t parameter1,uint32_t *parameter2)
+void SoundDefSound_Find(int32_t arg1,uint32_t *arg2)
 {
-  uint8_t byteValue1;
-  uint8_t *bytePointer2;
-  int32_t integerValue3;
-  uint8_t *bytePointer4;
-  bool byteValue5;
+  uint8_t bVal1;
+  uint8_t *bPtr2;
+  int32_t iVal3;
+  uint8_t *bPtr4;
+  bool bVal5;
 
-  if (parameter2[1] == 0) {
-    bytePointer2 = (uint8_t *)*parameter2;
-    bytePointer4 = (uint8_t *)(parameter1 + 0xdf);
+  if (arg2[1] == 0) {
+    bPtr2 = (uint8_t *)*arg2;
+    bPtr4 = (uint8_t *)(arg1 + 0xdf);
     do {
-      byteValue1 = *bytePointer2;
-      byteValue5 = byteValue1 < *bytePointer4;
-      if (byteValue1 != *bytePointer4) {
+      bVal1 = *bPtr2;
+      bVal5 = bVal1 < *bPtr4;
+      if (bVal1 != *bPtr4) {
 label_004e8ae3:
-        integerValue3 = (1 - (uint32_t)byteValue5) - (uint32_t)(byteValue5 != 0);
+        iVal3 = (1 - (uint32_t)bVal5) - (uint32_t)(bVal5 != 0);
         goto label_004e8ae8;
       }
-      if (byteValue1 == 0) break;
-      byteValue1 = bytePointer2[1];
-      byteValue5 = byteValue1 < bytePointer4[1];
-      if (byteValue1 != bytePointer4[1]) goto label_004e8ae3;
-      bytePointer2 = bytePointer2 + 2;
-      bytePointer4 = bytePointer4 + 2;
-    } while (byteValue1 != 0);
-    integerValue3 = 0;
+      if (bVal1 == 0) break;
+      bVal1 = bPtr2[1];
+      bVal5 = bVal1 < bPtr4[1];
+      if (bVal1 != bPtr4[1]) goto label_004e8ae3;
+      bPtr2 = bPtr2 + 2;
+      bPtr4 = bPtr4 + 2;
+    } while (bVal1 != 0);
+    iVal3 = 0;
 label_004e8ae8:
-    if (integerValue3 == 0) {
-      parameter2[1] = parameter1;
+    if (iVal3 == 0) {
+      arg2[1] = arg1;
     }
   }
   return;

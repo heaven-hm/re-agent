@@ -3,7 +3,7 @@
  *
  * Name      : Lexer_Unget
  * Module    : script
- * Signature : void Lexer_Unget(uint32_t parameter1,int32_t parameter2)
+ * Signature : void Lexer_Unget(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,55 +15,55 @@
  */
 #include "script.h"
 
-void Lexer_Unget(uint32_t parameter1,int32_t parameter2)
+void Lexer_Unget(uint32_t arg1,int32_t arg2)
 {
-  char characterValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  char *codePointer5;
-  char *codePointer6;
+  char cVal1;
+  uint32_t *uPtr2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  char *cPtr5;
+  char *cPtr6;
 
-  unsignedValue3 = 0xffffffff;
-  codePointer5 = *(char **)(parameter2 + 0x14);
+  uVal3 = 0xffffffff;
+  cPtr5 = *(char **)(arg2 + 0x14);
   do {
-    if (unsignedValue3 == 0) break;
-    unsignedValue3 = unsignedValue3 - 1;
-    characterValue1 = *codePointer5;
-    codePointer5 = codePointer5 + 1;
-  } while (characterValue1 != '\0');
-  unsignedPointer2 = (uint32_t *)Mem_Alloc(~unsignedValue3 + 0x28,4);
-  unsignedPointer2[1] = 0;
-  *unsignedPointer2 = 0;
-  unsignedPointer2[4] = unsignedPointer2 + 10;
-  unsignedPointer2[2] = *(uint32_t *)(parameter2 + 0xc);
-  unsignedPointer2[3] = *(uint32_t *)(parameter2 + 0x10);
-  unsignedPointer2[8] = *(uint32_t *)(parameter2 + 0x20);
-  unsignedPointer2[6] = *(uint32_t *)(parameter2 + 0x18);
-  unsignedPointer2[7] = *(uint32_t *)(parameter2 + 0x1c);
-  unsignedValue3 = 0xffffffff;
-  codePointer5 = *(char **)(parameter2 + 0x14);
+    if (uVal3 == 0) break;
+    uVal3 = uVal3 - 1;
+    cVal1 = *cPtr5;
+    cPtr5 = cPtr5 + 1;
+  } while (cVal1 != '\0');
+  uPtr2 = (uint32_t *)Mem_Alloc(~uVal3 + 0x28,4);
+  uPtr2[1] = 0;
+  *uPtr2 = 0;
+  uPtr2[4] = uPtr2 + 10;
+  uPtr2[2] = *(uint32_t *)(arg2 + 0xc);
+  uPtr2[3] = *(uint32_t *)(arg2 + 0x10);
+  uPtr2[8] = *(uint32_t *)(arg2 + 0x20);
+  uPtr2[6] = *(uint32_t *)(arg2 + 0x18);
+  uPtr2[7] = *(uint32_t *)(arg2 + 0x1c);
+  uVal3 = 0xffffffff;
+  cPtr5 = *(char **)(arg2 + 0x14);
   do {
-    codePointer6 = codePointer5;
-    if (unsignedValue3 == 0) break;
-    unsignedValue3 = unsignedValue3 - 1;
-    codePointer6 = codePointer5 + 1;
-    characterValue1 = *codePointer5;
-    codePointer5 = codePointer6;
-  } while (characterValue1 != '\0');
-  unsignedValue3 = ~unsignedValue3;
-  codePointer5 = codePointer6 + -unsignedValue3;
-  codePointer6 = (char *)(unsignedPointer2 + 10);
-  for (unsignedValue4 = unsignedValue3 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *(uint32_t *)codePointer6 = *(uint32_t *)codePointer5;
-    codePointer5 = codePointer5 + 4;
-    codePointer6 = codePointer6 + 4;
+    cPtr6 = cPtr5;
+    if (uVal3 == 0) break;
+    uVal3 = uVal3 - 1;
+    cPtr6 = cPtr5 + 1;
+    cVal1 = *cPtr5;
+    cPtr5 = cPtr6;
+  } while (cVal1 != '\0');
+  uVal3 = ~uVal3;
+  cPtr5 = cPtr6 + -uVal3;
+  cPtr6 = (char *)(uPtr2 + 10);
+  for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *(uint32_t *)cPtr6 = *(uint32_t *)cPtr5;
+    cPtr5 = cPtr5 + 4;
+    cPtr6 = cPtr6 + 4;
   }
-  for (unsignedValue3 = unsignedValue3 & 3; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-    *codePointer6 = *codePointer5;
-    codePointer5 = codePointer5 + 1;
-    codePointer6 = codePointer6 + 1;
+  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
+    *cPtr6 = *cPtr5;
+    cPtr5 = cPtr5 + 1;
+    cPtr6 = cPtr6 + 1;
   }
-  List_AddTail(parameter1,unsignedPointer2);
+  List_AddTail(arg1,uPtr2);
   return;
 }

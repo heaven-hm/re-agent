@@ -3,7 +3,7 @@
  *
  * Name      : Fence_Use
  * Module    : world
- * Signature : void Fence_Use(int32_t parameter1,int32_t parameter2)
+ * Signature : void Fence_Use(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,57 +15,57 @@
  */
 #include "world.h"
 
-void Fence_Use(int32_t parameter1,int32_t parameter2)
+void Fence_Use(int32_t arg1,int32_t arg2)
 {
-  double doubleValue1;
-  double doubleValue2;
-  double doubleValue3;
-  long double floatValue4;
-  float stackFloatValue_48;
-  float stackFloatValue_44;
-  float stackFloatValue_40;
-  uint32_t stackUnsignedValue_3c;
-  uint32_t stackUnsignedValue_38;
-  uint32_t stackUnsignedValue_34;
+  double dVal1;
+  double dVal2;
+  double dVal3;
+  long double fVal4;
+  float stackF_48;
+  float stackF_44;
+  float stackF_40;
+  uint32_t stackU_3c;
+  uint32_t stackU_38;
+  uint32_t stackU_34;
   float afStack_30 [3];
   float afStack_24 [3];
-  double stackDoubleValue_18;
-  double stackDoubleValue_10;
+  double stackD_18;
+  double stackD_10;
 
-  if (*(char *)(parameter1 + 0x11c) == '\0') {
-    doubleValue1 = *(double *)(parameter2 + 8) - *(double *)(parameter1 + 0x20);
-    doubleValue3 = *(double *)(parameter2 + 0x10) - *(double *)(parameter1 + 0x28);
-    doubleValue2 = *(double *)(parameter2 + 0x18) - *(double *)(parameter1 + 0x30);
-    stackDoubleValue_18 = (double)*(float *)(parameter1 + 0x70) * doubleValue1 +
-                (double)*(float *)(parameter1 + 0x7c) * doubleValue3 +
-                (double)*(float *)(parameter1 + 0x88) * doubleValue2;
-    stackDoubleValue_10 = (double)*(float *)(parameter1 + 0x74) * doubleValue1 +
-                (double)*(float *)(parameter1 + 0x8c) * doubleValue2 +
-                (double)*(float *)(parameter1 + 0x80) * doubleValue3;
-    Model_GetLocalPoint(afStack_30,parameter1,0);
-    Model_GetLocalPoint(afStack_24,parameter1,1);
-    doubleValue1 = stackDoubleValue_10;
-    if (stackDoubleValue_10 < 0.0) {
-      doubleValue1 = -stackDoubleValue_10;
+  if (*(char *)(arg1 + 0x11c) == '\0') {
+    dVal1 = *(double *)(arg2 + 8) - *(double *)(arg1 + 0x20);
+    dVal3 = *(double *)(arg2 + 0x10) - *(double *)(arg1 + 0x28);
+    dVal2 = *(double *)(arg2 + 0x18) - *(double *)(arg1 + 0x30);
+    stackD_18 = (double)*(float *)(arg1 + 0x70) * dVal1 +
+                (double)*(float *)(arg1 + 0x7c) * dVal3 +
+                (double)*(float *)(arg1 + 0x88) * dVal2;
+    stackD_10 = (double)*(float *)(arg1 + 0x74) * dVal1 +
+                (double)*(float *)(arg1 + 0x8c) * dVal2 +
+                (double)*(float *)(arg1 + 0x80) * dVal3;
+    Model_GetLocalPoint(afStack_30,arg1,0);
+    Model_GetLocalPoint(afStack_24,arg1,1);
+    dVal1 = stackD_10;
+    if (stackD_10 < 0.0) {
+      dVal1 = -stackD_10;
     }
-    if (((doubleValue1 < *(double *)(parameter2 + 0x78)) && (afStack_30[0] < (float)stackDoubleValue_18)) &&
-       ((float)stackDoubleValue_18 < afStack_24[0])) {
-      stackUnsignedValue_38 = *(uint32_t *)(parameter2 + 0x30);
-      stackUnsignedValue_3c = *(uint32_t *)(parameter2 + 0x24);
-      stackUnsignedValue_34 = *(uint32_t *)(parameter2 + 0x3c);
-      stackFloatValue_44 = *(float *)(parameter1 + 0x80);
-      stackFloatValue_48 = *(float *)(parameter1 + 0x74);
-      stackFloatValue_40 = *(float *)(parameter1 + 0x8c);
-      if (0.0 < stackDoubleValue_10) {
-        stackFloatValue_48 = -stackFloatValue_48;
-        stackFloatValue_44 = -stackFloatValue_44;
-        stackFloatValue_40 = -stackFloatValue_40;
+    if (((dVal1 < *(double *)(arg2 + 0x78)) && (afStack_30[0] < (float)stackD_18)) &&
+       ((float)stackD_18 < afStack_24[0])) {
+      stackU_38 = *(uint32_t *)(arg2 + 0x30);
+      stackU_3c = *(uint32_t *)(arg2 + 0x24);
+      stackU_34 = *(uint32_t *)(arg2 + 0x3c);
+      stackF_44 = *(float *)(arg1 + 0x80);
+      stackF_48 = *(float *)(arg1 + 0x74);
+      stackF_40 = *(float *)(arg1 + 0x8c);
+      if (0.0 < stackD_10) {
+        stackF_48 = -stackF_48;
+        stackF_44 = -stackF_44;
+        stackF_40 = -stackF_40;
       }
-      floatValue4 = (long double)Vec3_Angle(&stackUnsignedValue_3c,&stackFloatValue_48);
-      if (floatValue4 < (long double)1.0471976) {
-        *(uint32_t *)(parameter2 + 0x70) = 0;
-        *(uint32_t *)(parameter2 + 0x74) = 0;
-        *(int32_t *)(parameter2 + 0x80) = parameter1;
+      fVal4 = (long double)Vec3_Angle(&stackU_3c,&stackF_48);
+      if (fVal4 < (long double)1.0471976) {
+        *(uint32_t *)(arg2 + 0x70) = 0;
+        *(uint32_t *)(arg2 + 0x74) = 0;
+        *(int32_t *)(arg2 + 0x80) = arg1;
       }
     }
   }

@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_FreeResources
  * Module    : menu
- * Signature : void MenuManager_FreeResources(int32_t parameter1)
+ * Signature : void MenuManager_FreeResources(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,75 +15,75 @@
  */
 #include "menu.h"
 
-void MenuManager_FreeResources(int32_t parameter1)
+void MenuManager_FreeResources(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
 
-  integerValue3 = 0;
-  if (0 < *(int16_t *)(parameter1 + 0x2664)) {
-    integerValue1 = parameter1 + 0x824;
+  iVal3 = 0;
+  if (0 < *(int16_t *)(arg1 + 0x2664)) {
+    iVal1 = arg1 + 0x824;
     do {
-      Sprite_Free(integerValue1);
-      integerValue3 = integerValue3 + 1;
-      integerValue1 = integerValue1 + 0x58;
-    } while (integerValue3 < *(int16_t *)(parameter1 + 0x2664));
+      Sprite_Free(iVal1);
+      iVal3 = iVal3 + 1;
+      iVal1 = iVal1 + 0x58;
+    } while (iVal3 < *(int16_t *)(arg1 + 0x2664));
   }
-  integerValue3 = 0;
-  if (0 < *(int16_t *)(parameter1 + 0x2668)) {
-    unsignedPointer2 = (uint32_t *)(parameter1 + 0x1e24);
+  iVal3 = 0;
+  if (0 < *(int16_t *)(arg1 + 0x2668)) {
+    uPtr2 = (uint32_t *)(arg1 + 0x1e24);
     do {
-      Text_Delete(*unsignedPointer2);
-      integerValue3 = integerValue3 + 1;
-      unsignedPointer2 = unsignedPointer2 + 0x11;
-    } while (integerValue3 < *(int16_t *)(parameter1 + 0x2668));
+      Text_Delete(*uPtr2);
+      iVal3 = iVal3 + 1;
+      uPtr2 = uPtr2 + 0x11;
+    } while (iVal3 < *(int16_t *)(arg1 + 0x2668));
   }
-  integerValue3 = 0;
-  if (0 < *(int16_t *)(parameter1 + 0x2666)) {
-    integerValue1 = parameter1 + 0x2a4;
+  iVal3 = 0;
+  if (0 < *(int16_t *)(arg1 + 0x2666)) {
+    iVal1 = arg1 + 0x2a4;
     do {
-      Sprite_Free(integerValue1);
-      integerValue3 = integerValue3 + 1;
-      integerValue1 = integerValue1 + 0x58;
-    } while (integerValue3 < *(int16_t *)(parameter1 + 0x2666));
+      Sprite_Free(iVal1);
+      iVal3 = iVal3 + 1;
+      iVal1 = iVal1 + 0x58;
+    } while (iVal3 < *(int16_t *)(arg1 + 0x2666));
   }
-  integerValue3 = *(int32_t *)(parameter1 + 0x260);
-  while (integerValue3 != 0) {
-    integerValue1 = *(int32_t *)(integerValue3 + 0x84);
+  iVal3 = *(int32_t *)(arg1 + 0x260);
+  while (iVal3 != 0) {
+    iVal1 = *(int32_t *)(iVal3 + 0x84);
     Mem_PushMode(1);
-    Mem_Free(integerValue3);
+    Mem_Free(iVal3);
     Mem_PopMode();
-    integerValue3 = integerValue1;
+    iVal3 = iVal1;
   }
-  *(uint16_t *)(parameter1 + 0x2664) = 0;
-  *(uint16_t *)(parameter1 + 0x2668) = 0;
-  *(uint16_t *)(parameter1 + 0x2666) = 0;
-  *(uint32_t *)(parameter1 + 0x260) = 0;
-  if (*(char *)(parameter1 + 0x26bf) != '\0') {
+  *(uint16_t *)(arg1 + 0x2664) = 0;
+  *(uint16_t *)(arg1 + 0x2668) = 0;
+  *(uint16_t *)(arg1 + 0x2666) = 0;
+  *(uint32_t *)(arg1 + 0x260) = 0;
+  if (*(char *)(arg1 + 0x26bf) != '\0') {
     Mem_PushMode(1);
     Sound_FreeResource(string_LOCAL_menusystem_sound_sounds_re_005399c8);
-    *(uint8_t *)(parameter1 + 0x26bf) = 0;
+    *(uint8_t *)(arg1 + 0x26bf) = 0;
     Mem_PopMode();
   }
-  if (*(int32_t *)(parameter1 + 0x1d4) != 0) {
-    Resource_Flush(*(int32_t *)(parameter1 + 0x1d4));
-    *(uint32_t *)(parameter1 + 0x1d4) = 0;
+  if (*(int32_t *)(arg1 + 0x1d4) != 0) {
+    Resource_Flush(*(int32_t *)(arg1 + 0x1d4));
+    *(uint32_t *)(arg1 + 0x1d4) = 0;
   }
-  if (*(int32_t *)(parameter1 + 0x1d8) != 0) {
-    Resource_Flush(*(int32_t *)(parameter1 + 0x1d8));
-    *(uint32_t *)(parameter1 + 0x1d8) = 0;
+  if (*(int32_t *)(arg1 + 0x1d8) != 0) {
+    Resource_Flush(*(int32_t *)(arg1 + 0x1d8));
+    *(uint32_t *)(arg1 + 0x1d8) = 0;
   }
-  integerValue3 = 0;
-  if (0 < *(int32_t *)(parameter1 + 0x25c)) {
-    unsignedPointer2 = (uint32_t *)(parameter1 + 0x1dc);
+  iVal3 = 0;
+  if (0 < *(int32_t *)(arg1 + 0x25c)) {
+    uPtr2 = (uint32_t *)(arg1 + 0x1dc);
     do {
-      Resource_Flush(*unsignedPointer2);
-      *unsignedPointer2 = 0;
-      integerValue3 = integerValue3 + 1;
-      unsignedPointer2 = unsignedPointer2 + 1;
-    } while (integerValue3 < *(int32_t *)(parameter1 + 0x25c));
+      Resource_Flush(*uPtr2);
+      *uPtr2 = 0;
+      iVal3 = iVal3 + 1;
+      uPtr2 = uPtr2 + 1;
+    } while (iVal3 < *(int32_t *)(arg1 + 0x25c));
   }
-  *(uint32_t *)(parameter1 + 0x25c) = 0;
+  *(uint32_t *)(arg1 + 0x25c) = 0;
   return;
 }

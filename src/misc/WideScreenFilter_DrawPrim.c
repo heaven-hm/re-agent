@@ -3,7 +3,7 @@
  *
  * Name      : WideScreenFilter_DrawPrim
  * Module    : misc
- * Signature : void WideScreenFilter_DrawPrim(int32_t parameter1)
+ * Signature : void WideScreenFilter_DrawPrim(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "misc.h"
 
-void WideScreenFilter_DrawPrim(int32_t parameter1)
+void WideScreenFilter_DrawPrim(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t stackUnsignedValue_18;
-  uint32_t stackUnsignedValue_14;
-  uint32_t stackUnsignedValue_10;
-  uint32_t stackUnsignedValue_c;
+  int32_t iVal1;
+  uint32_t stackU_18;
+  uint32_t stackU_14;
+  uint32_t stackU_10;
+  uint32_t stackU_c;
 
-  integerValue1 = *(int32_t *)(parameter1 + 0xc);
-  stackUnsignedValue_18 = *(uint32_t *)(integerValue1 + 0x38);
-  stackUnsignedValue_14 = *(uint32_t *)(integerValue1 + 0x3c);
-  stackUnsignedValue_10 = *(uint32_t *)(integerValue1 + 0x30);
-  stackUnsignedValue_c = *(uint32_t *)(integerValue1 + 0x34);
-  Scene_SetRect(&globalData_00bcaba0,&stackUnsignedValue_18);
-  Draw_RectZ(*(uint32_t *)(integerValue1 + 0x38),
-             (*(float *)(integerValue1 + 0x3c) + *(float *)(integerValue1 + 0x34)) - *(float *)(integerValue1 + 0x40),
-             *(uint32_t *)(integerValue1 + 0x30),*(uint32_t *)(integerValue1 + 0x40),
-             *(uint32_t *)(integerValue1 + 0x20),*(uint32_t *)(integerValue1 + 0x24),
-             *(uint32_t *)(integerValue1 + 0x28),0,0xffffffff,0x3f800000);
-  Draw_RectZ(*(uint32_t *)(integerValue1 + 0x38),*(uint32_t *)(integerValue1 + 0x3c),
-             *(uint32_t *)(integerValue1 + 0x30),*(uint32_t *)(integerValue1 + 0x40),
-             *(uint32_t *)(integerValue1 + 0x20),*(uint32_t *)(integerValue1 + 0x24),
-             *(uint32_t *)(integerValue1 + 0x28),0,0xffffffff,0x3f800000);
+  iVal1 = *(int32_t *)(arg1 + 0xc);
+  stackU_18 = *(uint32_t *)(iVal1 + 0x38);
+  stackU_14 = *(uint32_t *)(iVal1 + 0x3c);
+  stackU_10 = *(uint32_t *)(iVal1 + 0x30);
+  stackU_c = *(uint32_t *)(iVal1 + 0x34);
+  Scene_SetRect(&globalData_00bcaba0,&stackU_18);
+  Draw_RectZ(*(uint32_t *)(iVal1 + 0x38),
+             (*(float *)(iVal1 + 0x3c) + *(float *)(iVal1 + 0x34)) - *(float *)(iVal1 + 0x40),
+             *(uint32_t *)(iVal1 + 0x30),*(uint32_t *)(iVal1 + 0x40),
+             *(uint32_t *)(iVal1 + 0x20),*(uint32_t *)(iVal1 + 0x24),
+             *(uint32_t *)(iVal1 + 0x28),0,0xffffffff,0x3f800000);
+  Draw_RectZ(*(uint32_t *)(iVal1 + 0x38),*(uint32_t *)(iVal1 + 0x3c),
+             *(uint32_t *)(iVal1 + 0x30),*(uint32_t *)(iVal1 + 0x40),
+             *(uint32_t *)(iVal1 + 0x20),*(uint32_t *)(iVal1 + 0x24),
+             *(uint32_t *)(iVal1 + 0x28),0,0xffffffff,0x3f800000);
   return;
 }

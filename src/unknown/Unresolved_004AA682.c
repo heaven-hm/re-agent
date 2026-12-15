@@ -17,20 +17,20 @@
 
 void * Unresolved_004AA682(size_t _Size,int32_t _NhFlag)
 {
-  void *pointerValue1;
-  int32_t integerValue2;
+  void *ptrVal1;
+  int32_t iVal2;
 
   if (_Size < 0xffffffe1) {
     do {
-      pointerValue1 = (void *)Unresolved_004AA6AE(_Size);
-      if (pointerValue1 != (void *)0x0) {
-        return pointerValue1;
+      ptrVal1 = (void *)Unresolved_004AA6AE(_Size);
+      if (ptrVal1 != (void *)0x0) {
+        return ptrVal1;
       }
       if (_NhFlag == 0) {
         return (void *)0x0;
       }
-      integerValue2 = Unresolved_004AD722(_Size);
-    } while (integerValue2 != 0);
+      iVal2 = Unresolved_004AD722(_Size);
+    } while (iVal2 != 0);
   }
   return (void *)0x0;
 }

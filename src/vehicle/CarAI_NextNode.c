@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_NextNode
  * Module    : vehicle
- * Signature : int32_t * CarAI_NextNode(int32_t *parameter1,uint32_t parameter2,int32_t parameter3,int32_t parameter4)
+ * Signature : int32_t * CarAI_NextNode(int32_t *arg1,uint32_t arg2,int32_t arg3,int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "vehicle.h"
 
-int32_t * CarAI_NextNode(int32_t *parameter1,uint32_t parameter2,int32_t parameter3,int32_t parameter4)
+int32_t * CarAI_NextNode(int32_t *arg1,uint32_t arg2,int32_t arg3,int32_t arg4)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  int32_t *pointerValue4;
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  int32_t *ptrVal4;
 
-  unsignedValue1 = parameter2;
-  AIGraph_FindNearest(&parameter1,parameter2,parameter1);
-  integerValue2 = parameter3;
-  if (parameter1 != (int32_t *)0x0) {
-    if (*parameter1 != parameter3) {
-      unsignedPointer3 = (uint32_t *)AIGraph_GetStep(unsignedValue1,*parameter1,parameter3);
-      if (unsignedPointer3 != (uint32_t *)0x0) {
-        pointerValue4 = (int32_t *)Graph_GetNode(unsignedValue1,*unsignedPointer3);
-        return pointerValue4;
+  uVal1 = arg2;
+  AIGraph_FindNearest(&arg1,arg2,arg1);
+  iVal2 = arg3;
+  if (arg1 != (int32_t *)0x0) {
+    if (*arg1 != arg3) {
+      uPtr3 = (uint32_t *)AIGraph_GetStep(uVal1,*arg1,arg3);
+      if (uPtr3 != (uint32_t *)0x0) {
+        ptrVal4 = (int32_t *)Graph_GetNode(uVal1,*uPtr3);
+        return ptrVal4;
       }
-      Warning_Show(string_CarAI_Error_in_graph_d_No_lin_0053ba54,*(uint32_t *)(parameter4 + 0x20),
-                   *parameter1,integerValue2);
+      Warning_Show(string_CarAI_Error_in_graph_d_No_lin_0053ba54,*(uint32_t *)(arg4 + 0x20),
+                   *arg1,iVal2);
     }
   }
-  return parameter1;
+  return arg1;
 }

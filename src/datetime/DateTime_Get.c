@@ -3,7 +3,7 @@
  *
  * Name      : DateTime_Get
  * Module    : datetime
- * Signature : void DateTime_Get(uint32_t *parameter1)
+ * Signature : void DateTime_Get(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "datetime.h"
 
-void DateTime_Get(uint32_t *parameter1)
+void DateTime_Get(uint32_t *arg1)
 {
-  _SYSTEMTIME localValue_14;
+  _SYSTEMTIME local_14;
 
-  GetLocalTime(&localValue_14);
-  *parameter1 = (uint32_t)localValue_14.wYear;
-  parameter1[1] = (uint32_t)localValue_14.wMonth;
-  parameter1[2] = (uint32_t)localValue_14.wDay;
-  parameter1[3] = (uint32_t)localValue_14.wHour;
-  parameter1[4] = (uint32_t)localValue_14.wMinute;
-  parameter1[5] = (uint32_t)localValue_14.wSecond;
-  parameter1[6] = (uint32_t)localValue_14.wMilliseconds;
+  GetLocalTime(&local_14);
+  *arg1 = (uint32_t)local_14.wYear;
+  arg1[1] = (uint32_t)local_14.wMonth;
+  arg1[2] = (uint32_t)local_14.wDay;
+  arg1[3] = (uint32_t)local_14.wHour;
+  arg1[4] = (uint32_t)local_14.wMinute;
+  arg1[5] = (uint32_t)local_14.wSecond;
+  arg1[6] = (uint32_t)local_14.wMilliseconds;
   return;
 }

@@ -17,12 +17,13 @@
 
 void Game_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
 
   AppMain_ParseCmdLineArgs(string_Level_00539688,LevelMission_Invoke4);
-  unsignedValue1 = Task_GetRootType(0,0);
-  globalData_0057b1a2 = TaskType_New(&globalData_00539680,0x158,unsignedValue1);
+  uVal1 = Task_GetRootType(0,0);
+  globalData_0057b1a2 = TaskType_New(&globalData_00539680,0x158,uVal1);
   globalData_00539540 = QTask_UnableToAllocateEven(0);
   globalData_00539541 = QTask_UnableToAllocateEven(0);
   globalData_00539542 = QTask_UnableToAllocateEven(0);
@@ -39,8 +40,8 @@ void Game_Init(void)
   globalData_0053954d = QTask_UnableToAllocateEven(0);
   globalData_0053954e = QTask_UnableToAllocateEven(0);
   QTask_RemoveEventCallback(globalData_0057b1a2,0,LevelStart);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057b1a2) & 0xFFFFULL))),1,Game_Setup);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0057b1a2) & 0xFFFFULL))),2,LevelQuit);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057b1a2) & 0xFFFFULL))),1,Game_Setup);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057b1a2) & 0xFFFFULL))),2,LevelQuit);
   globalData_0057ba9c = QTaskList_New(0x200);
   globalData_0057baa0 = QTaskList_New(0x40);
   globalData_0057baa4 = QTaskList_New(0x100);

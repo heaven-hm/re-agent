@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjWaypoint_GetDebugText
  * Module    : anim
- * Signature : void SplineObjWaypoint_GetDebugText(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void SplineObjWaypoint_GetDebugText(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "anim.h"
 
-void SplineObjWaypoint_GetDebugText(int32_t parameter1,uint32_t *parameter2)
+void SplineObjWaypoint_GetDebugText(int32_t arg1,uint32_t *arg2)
 {
-  if (*(int32_t *)(parameter1 + 0xf0) != 0) {
+  if (*(int32_t *)(arg1 + 0xf0) != 0) {
     Game_DataSymbolLoad(&globalData_00a7a50c,string_Segment_length_f_meter_0054e618,
-                        (double)(*(float *)(*(int32_t *)(parameter1 + 0xf0) + 0xf8) * 0.00024414062));
+                        (double)(*(float *)(*(int32_t *)(arg1 + 0xf0) + 0xf8) * 0.00024414062));
     Game_DataSymbolLoad(&globalData_00a7a50c,string_sModel_length_f_meter_0054e5fc,&globalData_00a7a50c,
-                        (double)((*(float *)(*(int32_t *)(parameter1 + 0xf0) + 0x100) -
-                                 *(float *)(*(int32_t *)(parameter1 + 0xf0) + 0xfc)) * 0.00024414062));
-    *parameter2 = &globalData_00a7a50c;
+                        (double)((*(float *)(*(int32_t *)(arg1 + 0xf0) + 0x100) -
+                                 *(float *)(*(int32_t *)(arg1 + 0xf0) + 0xfc)) * 0.00024414062));
+    *arg2 = &globalData_00a7a50c;
   }
   return;
 }

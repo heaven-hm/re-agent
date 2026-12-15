@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_GetKeyValue
  * Module    : menu
- * Signature : uint32_t ControlsMenu_GetKeyValue(uint32_t parameter1)
+ * Signature : uint32_t ControlsMenu_GetKeyValue(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_GetKeyValue(uint32_t parameter1)
+uint32_t ControlsMenu_GetKeyValue(uint32_t arg1)
 {
-  Config_GetKey(parameter1,&parameter1,0);
-  return parameter1;
+  Config_GetKey(arg1,&arg1,0);
+  return arg1;
 }

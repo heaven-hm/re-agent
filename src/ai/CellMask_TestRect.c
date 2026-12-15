@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_TestRect
  * Module    : ai
- * Signature : uint32_t CellMask_TestRect(int32_t parameter1,float parameter2,float parameter3,float parameter4,float parameter5)
+ * Signature : uint32_t CellMask_TestRect(int32_t arg1,float arg2,float arg3,float arg4,float arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "ai.h"
 
-uint32_t CellMask_TestRect(int32_t parameter1,float parameter2,float parameter3,float parameter4,float parameter5)
+uint32_t CellMask_TestRect(int32_t arg1,float arg2,float arg3,float arg4,float arg5)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  uint32_t localValue_8;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
+  uint32_t local_8;
 
-  localValue_8 = (uint32_t)(int64_t)ROUND(parameter2);
-  unsignedValue6 = localValue_8;
-  integerValue1 = *(int32_t *)(parameter1 + 8);
-  localValue_8 = (uint32_t)(int64_t)ROUND(parameter3);
-  unsignedValue2 = localValue_8;
-  localValue_8 = (uint32_t)(int64_t)ROUND(parameter2 + parameter4);
-  integerValue5 = (localValue_8 - unsignedValue6) + 1;
-  localValue_8 = (uint32_t)(int64_t)ROUND(parameter3 + parameter5);
-  integerValue4 = (localValue_8 - unsignedValue2) + 1;
-  if ((int32_t)unsignedValue6 < integerValue1) {
-    if ((int32_t)unsignedValue6 < 0) {
-      integerValue5 = integerValue5 + unsignedValue6;
-      if (integerValue5 < 1) {
+  local_8 = (uint32_t)(int64_t)ROUND(arg2);
+  uVal6 = local_8;
+  iVal1 = *(int32_t *)(arg1 + 8);
+  local_8 = (uint32_t)(int64_t)ROUND(arg3);
+  uVal2 = local_8;
+  local_8 = (uint32_t)(int64_t)ROUND(arg2 + arg4);
+  iVal5 = (local_8 - uVal6) + 1;
+  local_8 = (uint32_t)(int64_t)ROUND(arg3 + arg5);
+  iVal4 = (local_8 - uVal2) + 1;
+  if ((int32_t)uVal6 < iVal1) {
+    if ((int32_t)uVal6 < 0) {
+      iVal5 = iVal5 + uVal6;
+      if (iVal5 < 1) {
         return 0;
       }
-      unsignedValue6 = 0;
+      uVal6 = 0;
     }
-    if ((int32_t)unsignedValue2 < integerValue1) {
-      if ((int32_t)unsignedValue2 < 0) {
-        integerValue4 = integerValue4 + unsignedValue2;
-        if (integerValue4 < 1) {
+    if ((int32_t)uVal2 < iVal1) {
+      if ((int32_t)uVal2 < 0) {
+        iVal4 = iVal4 + uVal2;
+        if (iVal4 < 1) {
           return 0;
         }
-        unsignedValue2 = 0;
+        uVal2 = 0;
       }
-      if (integerValue1 < (int32_t)(integerValue5 + unsignedValue6)) {
-        integerValue5 = integerValue1 - unsignedValue6;
+      if (iVal1 < (int32_t)(iVal5 + uVal6)) {
+        iVal5 = iVal1 - uVal6;
       }
-      if (integerValue1 < (int32_t)(integerValue4 + unsignedValue2)) {
-        integerValue4 = integerValue1 - unsignedValue2;
+      if (iVal1 < (int32_t)(iVal4 + uVal2)) {
+        iVal4 = iVal1 - uVal2;
       }
-      if ((int32_t)unsignedValue2 < (int32_t)(integerValue4 + unsignedValue2)) {
-        parameter2 = (float)unsignedValue2;
+      if ((int32_t)uVal2 < (int32_t)(iVal4 + uVal2)) {
+        arg2 = (float)uVal2;
         do {
-          if ((int32_t)unsignedValue6 < (int32_t)(integerValue5 + unsignedValue6)) {
-            unsignedValue3 = unsignedValue6;
+          if ((int32_t)uVal6 < (int32_t)(iVal5 + uVal6)) {
+            uVal3 = uVal6;
             do {
-              if ((*(uint8_t *)(((int32_t)((unsignedValue3 & 0xfffffff8) +
-                                   ((int32_t)parameter2 << ((uint8_t)*(uint32_t *)(parameter1 + 4) & 0x1f))) >>
-                             3) + 0xc + parameter1) >> ((uint8_t)unsignedValue3 & 7) & 1) != 0) {
+              if ((*(uint8_t *)(((int32_t)((uVal3 & 0xfffffff8) +
+                                   ((int32_t)arg2 << ((uint8_t)*(uint32_t *)(arg1 + 4) & 0x1f))) >>
+                             3) + 0xc + arg1) >> ((uint8_t)uVal3 & 7) & 1) != 0) {
                 return 1;
               }
-              unsignedValue3 = unsignedValue3 + 1;
-            } while ((int32_t)unsignedValue3 < (int32_t)(integerValue5 + unsignedValue6));
+              uVal3 = uVal3 + 1;
+            } while ((int32_t)uVal3 < (int32_t)(iVal5 + uVal6));
           }
-          parameter2 = (float)((int32_t)parameter2 + 1);
-        } while ((int32_t)parameter2 < (int32_t)(integerValue4 + unsignedValue2));
+          arg2 = (float)((int32_t)arg2 + 1);
+        } while ((int32_t)arg2 < (int32_t)(iVal4 + uVal2));
       }
     }
   }

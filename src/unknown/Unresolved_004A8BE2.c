@@ -17,14 +17,14 @@
 
 long double Unresolved_004A8BE2(void)
 {
-  int32_t unaffectedRegister;
-  unkbyte10 inputRegister;
+  int32_t unaffEBP;
+  unkbyte10 inST0;
 
-  *(unkbyte10 *)(unaffectedRegister + -0x9e) = inputRegister;
-  if ((*(uint8_t *)(unaffectedRegister + -0x97) & 0x40) == 0) {
-    *(uint8_t *)(unaffectedRegister + -0x90) = 1;
-    return *(long double *)(unaffectedRegister + -0x9e) + (long double)_globalData_005443c4;
+  *(unkbyte10 *)(unaffEBP + -0x9e) = inST0;
+  if ((*(uint8_t *)(unaffEBP + -0x97) & 0x40) == 0) {
+    *(uint8_t *)(unaffEBP + -0x90) = 1;
+    return *(long double *)(unaffEBP + -0x9e) + (long double)_globalData_005443c4;
   }
-  *(uint8_t *)(unaffectedRegister + -0x90) = 7;
-  return *(long double *)(unaffectedRegister + -0x9e);
+  *(uint8_t *)(unaffEBP + -0x90) = 7;
+  return *(long double *)(unaffEBP + -0x9e);
 }

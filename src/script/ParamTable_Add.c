@@ -3,7 +3,7 @@
  *
  * Name      : ParamTable_Add
  * Module    : script
- * Signature : void ParamTable_Add (int32_t *parameter1,int32_t parameter2,int32_t parameter3,int32_t parameter4,uint8_t parameter5, uint32_t parameter6)
+ * Signature : void ParamTable_Add (int32_t *arg1,int32_t arg2,int32_t arg3,int32_t arg4,uint8_t arg5, uint32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "script.h"
 
-void ParamTable_Add (int32_t *parameter1,int32_t parameter2,int32_t parameter3,int32_t parameter4,uint8_t parameter5, uint32_t parameter6)
+void ParamTable_Add (int32_t *arg1,int32_t arg2,int32_t arg3,int32_t arg4,uint8_t arg5, uint32_t arg6)
 {
-  if (parameter4 != -1) {
-    *(int32_t *)(*parameter1 * 0x10 + parameter1[2]) = parameter3 - parameter2;
-    *(int32_t *)(*parameter1 * 0x10 + 4 + parameter1[2]) = parameter4;
-    *(uint32_t *)(*parameter1 * 0x10 + 8 + parameter1[2]) = parameter6;
-    *(uint8_t *)(*parameter1 * 0x10 + 0xc + parameter1[2]) = parameter5;
-    *parameter1 = *parameter1 + 1;
+  if (arg4 != -1) {
+    *(int32_t *)(*arg1 * 0x10 + arg1[2]) = arg3 - arg2;
+    *(int32_t *)(*arg1 * 0x10 + 4 + arg1[2]) = arg4;
+    *(uint32_t *)(*arg1 * 0x10 + 8 + arg1[2]) = arg6;
+    *(uint8_t *)(*arg1 * 0x10 + 0xc + arg1[2]) = arg5;
+    *arg1 = *arg1 + 1;
     return;
   }
   Error_Show(string_Undefined_parameter_type_0054e110);

@@ -17,9 +17,9 @@
 
 void Unresolved_004A5955(void)
 {
-  long double inputRegister;
+  long double inST0;
 
-  if (ROUND(inputRegister) == inputRegister) {
+  if (ROUND(inST0) == inST0) {
     return;
   }
   return;

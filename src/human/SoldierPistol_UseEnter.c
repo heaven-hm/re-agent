@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_UseEnter
  * Module    : human
- * Signature : void SoldierPistol_UseEnter(int32_t parameter1,float parameter2)
+ * Signature : void SoldierPistol_UseEnter(int32_t arg1,float arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "human.h"
 
-void SoldierPistol_UseEnter(int32_t parameter1,float parameter2)
+void SoldierPistol_UseEnter(int32_t arg1,float arg2)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  uint8_t stackArray_60 [4];
-  uint8_t stackArray_5c [4];
-  double stackDoubleValue_58;
-  double stackDoubleValue_50;
-  uint32_t stackUnsignedValue_48;
-  uint32_t stackUnsignedValue_44;
-  double stackDoubleValue_38;
-  uint8_t stackArray_28 [4];
-  float stackFloatValue_24;
-  float stackFloatValue_18;
+  float fVal1;
+  uint32_t uVal2;
+  uint8_t stackArr_60 [4];
+  uint8_t stackArr_5c [4];
+  double stackD_58;
+  double stackD_50;
+  uint32_t stackU_48;
+  uint32_t stackU_44;
+  double stackD_38;
+  uint8_t stackArr_28 [4];
+  float stackF_24;
+  float stackF_18;
 
-  floatValue1 = parameter2;
-  unsignedValue2 = Human_GetClimbObject(parameter2);
-  *(uint8_t *)((int32_t)floatValue1 + 0x696) = 0;
-  Obj_GetUsePoint(unsignedValue2,&stackDoubleValue_58,stackArray_28);
-  stackUnsignedValue_48 = *(uint32_t *)((int32_t)floatValue1 + 0x30);
-  stackUnsignedValue_44 = *(uint32_t *)((int32_t)floatValue1 + 0x34);
-  stackDoubleValue_38 = (double)(stackFloatValue_18 * 2867.2);
-  stackDoubleValue_58 = (double)(stackFloatValue_24 * 2867.2 + (float)stackDoubleValue_58);
-  stackDoubleValue_50 = stackDoubleValue_38 + stackDoubleValue_50;
-  Human_SetPosition(floatValue1,&stackDoubleValue_58);
-  Mat33_ToEulerAngles(stackArray_28,stackArray_5c,stackArray_60,&parameter2);
-  parameter2 = parameter2 + 3.1415927;
-  Human_SetYaw(floatValue1,parameter2);
-  Human_PlayAnim(floatValue1,0x27,0,0);
-  HumanView_ClearAngles(*(uint32_t *)((int32_t)floatValue1 + 0x4ec));
-  HumanView_LockPitch(*(uint32_t *)((int32_t)floatValue1 + 0x4ec));
-  Human_FreezeView(floatValue1);
-  Human_SetPlatform(floatValue1,unsignedValue2);
-  *(CodePointer **)(parameter1 + 0x14) = Soldier_MountRun;
+  fVal1 = arg2;
+  uVal2 = Human_GetClimbObject(arg2);
+  *(uint8_t *)((int32_t)fVal1 + 0x696) = 0;
+  Obj_GetUsePoint(uVal2,&stackD_58,stackArr_28);
+  stackU_48 = *(uint32_t *)((int32_t)fVal1 + 0x30);
+  stackU_44 = *(uint32_t *)((int32_t)fVal1 + 0x34);
+  stackD_38 = (double)(stackF_18 * 2867.2);
+  stackD_58 = (double)(stackF_24 * 2867.2 + (float)stackD_58);
+  stackD_50 = stackD_38 + stackD_50;
+  Human_SetPosition(fVal1,&stackD_58);
+  Mat33_ToEulerAngles(stackArr_28,stackArr_5c,stackArr_60,&arg2);
+  arg2 = arg2 + 3.1415927;
+  Human_SetYaw(fVal1,arg2);
+  Human_PlayAnim(fVal1,0x27,0,0);
+  HumanView_ClearAngles(*(uint32_t *)((int32_t)fVal1 + 0x4ec));
+  HumanView_LockPitch(*(uint32_t *)((int32_t)fVal1 + 0x4ec));
+  Human_FreezeView(fVal1);
+  Human_SetPlatform(fVal1,uVal2);
+  *(CodePointer **)(arg1 + 0x14) = Soldier_MountRun;
   return;
 }

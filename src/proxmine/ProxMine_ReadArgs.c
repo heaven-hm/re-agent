@@ -3,7 +3,7 @@
  *
  * Name      : ProxMine_ReadArgs
  * Module    : proxmine
- * Signature : void ProxMine_ReadArgs(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void ProxMine_ReadArgs(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "proxmine.h"
 
-void ProxMine_ReadArgs(uint32_t parameter1,uint32_t *parameter2)
+void ProxMine_ReadArgs(uint32_t arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
-  float *floatPointer2;
-  long double floatValue3;
+  int32_t iVal1;
+  float *fPtr2;
+  long double fVal3;
 
-  integerValue1 = parameter2[2];
-  floatPointer2 = (float *)*parameter2;
-  floatValue3 = (long double)Script_GetArgReal(parameter2[1],integerValue1);
-  *floatPointer2 = (float)floatValue3;
-  floatValue3 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 1);
-  floatPointer2[1] = (float)floatValue3;
-  floatValue3 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 2);
-  floatPointer2[2] = (float)floatValue3;
-  floatValue3 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 3);
-  floatPointer2[3] = (float)floatValue3;
-  parameter2[2] = integerValue1 + 4;
+  iVal1 = arg2[2];
+  fPtr2 = (float *)*arg2;
+  fVal3 = (long double)Script_GetArgReal(arg2[1],iVal1);
+  *fPtr2 = (float)fVal3;
+  fVal3 = (long double)Script_GetArgReal(arg2[1],iVal1 + 1);
+  fPtr2[1] = (float)fVal3;
+  fVal3 = (long double)Script_GetArgReal(arg2[1],iVal1 + 2);
+  fPtr2[2] = (float)fVal3;
+  fVal3 = (long double)Script_GetArgReal(arg2[1],iVal1 + 3);
+  fPtr2[3] = (float)fVal3;
+  arg2[2] = iVal1 + 4;
   return;
 }

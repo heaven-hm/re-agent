@@ -3,7 +3,7 @@
  *
  * Name      : File_AddLoaded
  * Module    : core
- * Signature : uint32_t * File_AddLoaded(char *parameter1)
+ * Signature : uint32_t * File_AddLoaded(char *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,56 +15,56 @@
  */
 #include "core.h"
 
-uint32_t * File_AddLoaded(char *parameter1)
+uint32_t * File_AddLoaded(char *arg1)
 {
-  char characterValue1;
-  uint32_t *unsignedPointer2;
-  uint32_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  char *codePointer6;
-  uint32_t *unsignedPointer7;
-  char *codePointer8;
+  char cVal1;
+  uint32_t *uPtr2;
+  uint32_t uVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  char *cPtr6;
+  uint32_t *uPtr7;
+  char *cPtr8;
 
-  unsignedValue3 = 0xffffffff;
-  codePointer6 = parameter1;
+  uVal3 = 0xffffffff;
+  cPtr6 = arg1;
   do {
-    if (unsignedValue3 == 0) break;
-    unsignedValue3 = unsignedValue3 - 1;
-    characterValue1 = *codePointer6;
-    codePointer6 = codePointer6 + 1;
-  } while (characterValue1 != '\0');
-  unsignedPointer2 = (uint32_t *)Mem_Alloc(~unsignedValue3 + 0x1c,4);
-  unsignedPointer7 = unsignedPointer2;
-  for (integerValue4 = 7; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *unsignedPointer7 = 0;
-    unsignedPointer7 = unsignedPointer7 + 1;
+    if (uVal3 == 0) break;
+    uVal3 = uVal3 - 1;
+    cVal1 = *cPtr6;
+    cPtr6 = cPtr6 + 1;
+  } while (cVal1 != '\0');
+  uPtr2 = (uint32_t *)Mem_Alloc(~uVal3 + 0x1c,4);
+  uPtr7 = uPtr2;
+  for (iVal4 = 7; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *uPtr7 = 0;
+    uPtr7 = uPtr7 + 1;
   }
-  unsignedPointer2[1] = 0;
-  *unsignedPointer2 = 0;
-  List_AddTail(&globalData_00943970,unsignedPointer2);
-  unsignedValue3 = 0xffffffff;
-  unsignedPointer2[2] = unsignedPointer2 + 7;
+  uPtr2[1] = 0;
+  *uPtr2 = 0;
+  List_AddTail(&globalData_00943970,uPtr2);
+  uVal3 = 0xffffffff;
+  uPtr2[2] = uPtr2 + 7;
   do {
-    codePointer6 = parameter1;
-    if (unsignedValue3 == 0) break;
-    unsignedValue3 = unsignedValue3 - 1;
-    codePointer6 = parameter1 + 1;
-    characterValue1 = *parameter1;
-    parameter1 = codePointer6;
-  } while (characterValue1 != '\0');
-  unsignedValue3 = ~unsignedValue3;
-  codePointer6 = codePointer6 + -unsignedValue3;
-  codePointer8 = (char *)(unsignedPointer2 + 7);
-  for (unsignedValue5 = unsignedValue3 >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-    *(uint32_t *)codePointer8 = *(uint32_t *)codePointer6;
-    codePointer6 = codePointer6 + 4;
-    codePointer8 = codePointer8 + 4;
+    cPtr6 = arg1;
+    if (uVal3 == 0) break;
+    uVal3 = uVal3 - 1;
+    cPtr6 = arg1 + 1;
+    cVal1 = *arg1;
+    arg1 = cPtr6;
+  } while (cVal1 != '\0');
+  uVal3 = ~uVal3;
+  cPtr6 = cPtr6 + -uVal3;
+  cPtr8 = (char *)(uPtr2 + 7);
+  for (uVal5 = uVal3 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+    *(uint32_t *)cPtr8 = *(uint32_t *)cPtr6;
+    cPtr6 = cPtr6 + 4;
+    cPtr8 = cPtr8 + 4;
   }
-  for (unsignedValue3 = unsignedValue3 & 3; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-    *codePointer8 = *codePointer6;
-    codePointer6 = codePointer6 + 1;
-    codePointer8 = codePointer8 + 1;
+  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
+    *cPtr8 = *cPtr6;
+    cPtr6 = cPtr6 + 1;
+    cPtr8 = cPtr8 + 1;
   }
-  return unsignedPointer2;
+  return uPtr2;
 }

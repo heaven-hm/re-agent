@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Update
  * Module    : menu
- * Signature : void ControlsMenu_Update(int32_t parameter1,uint32_t parameter2)
+ * Signature : void ControlsMenu_Update(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "menu.h"
 
-void ControlsMenu_Update(int32_t parameter1,uint32_t parameter2)
+void ControlsMenu_Update(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  int32_t *pointerValue8;
-  uint32_t stackUnsignedValue_4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  int32_t iVal7;
+  int32_t *ptrVal8;
+  uint32_t stackU_4;
 
-  integerValue1 = Config_GetActionCount();
-  if (0 < integerValue1) {
-    pointerValue8 = (int32_t *)(parameter1 + 0x154);
-    integerValue6 = integerValue1;
+  iVal1 = Config_GetActionCount();
+  if (0 < iVal1) {
+    ptrVal8 = (int32_t *)(arg1 + 0x154);
+    iVal6 = iVal1;
     do {
-      if (pointerValue8[-0x40] != 0) {
-        Text_Free(pointerValue8[-0x40]);
-        pointerValue8[-0x40] = 0;
+      if (ptrVal8[-0x40] != 0) {
+        Text_Free(ptrVal8[-0x40]);
+        ptrVal8[-0x40] = 0;
       }
-      if (*pointerValue8 != 0) {
-        Text_Free(*pointerValue8);
-        *pointerValue8 = 0;
+      if (*ptrVal8 != 0) {
+        Text_Free(*ptrVal8);
+        *ptrVal8 = 0;
       }
-      pointerValue8 = pointerValue8 + 1;
-      integerValue6 = integerValue6 + -1;
-    } while (integerValue6 != 0);
+      ptrVal8 = ptrVal8 + 1;
+      iVal6 = iVal6 + -1;
+    } while (iVal6 != 0);
   }
-  if (*(int32_t *)(parameter1 + 0x44) == 0) {
-    integerValue6 = parameter1;
+  if (*(int32_t *)(arg1 + 0x44) == 0) {
+    iVal6 = arg1;
   }
   else {
-    integerValue6 = MenuManager_FindFont(*(int32_t *)(parameter1 + 0x44),string_font1_fnt_0053b574);
+    iVal6 = MenuManager_FindFont(*(int32_t *)(arg1 + 0x44),string_font1_fnt_0053b574);
   }
-  if ((integerValue6 != 0) && (integerValue7 = 0, 0 < integerValue1)) {
-    pointerValue8 = (int32_t *)(parameter1 + 0x154);
+  if ((iVal6 != 0) && (iVal7 = 0, 0 < iVal1)) {
+    ptrVal8 = (int32_t *)(arg1 + 0x154);
     do {
-      Config_GetAction(integerValue7,0,&stackUnsignedValue_4);
-      unsignedValue2 = MenuManager_GetString(*(uint32_t *)(parameter1 + 0x44),stackUnsignedValue_4);
-      integerValue3 = Text_New(integerValue6,0,0,unsignedValue2);
-      pointerValue8[-0x40] = integerValue3;
-      *(uint32_t *)(integerValue3 + 0x20) = 0;
-      integerValue3 = Text_New(integerValue6,0,0,&globalData_00567c74);
-      *pointerValue8 = integerValue3;
-      *(uint32_t *)(integerValue3 + 0x20) = 0;
-      integerValue7 = integerValue7 + 1;
-      pointerValue8 = pointerValue8 + 1;
-    } while (integerValue7 < integerValue1);
+      Config_GetAction(iVal7,0,&stackU_4);
+      uVal2 = MenuManager_GetString(*(uint32_t *)(arg1 + 0x44),stackU_4);
+      iVal3 = Text_New(iVal6,0,0,uVal2);
+      ptrVal8[-0x40] = iVal3;
+      *(uint32_t *)(iVal3 + 0x20) = 0;
+      iVal3 = Text_New(iVal6,0,0,&globalData_00567c74);
+      *ptrVal8 = iVal3;
+      *(uint32_t *)(iVal3 + 0x20) = 0;
+      iVal7 = iVal7 + 1;
+      ptrVal8 = ptrVal8 + 1;
+    } while (iVal7 < iVal1);
   }
-  unsignedValue4 = Param_GetChangedEvent();
-  unsignedValue5 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (unsignedValue5 & 0xffff)])(parameter1,parameter2);
+  uVal4 = Param_GetChangedEvent();
+  uVal5 = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uVal5 & 0xffff)])(arg1,arg2);
   return;
 }

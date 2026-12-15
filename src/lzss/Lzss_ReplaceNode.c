@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_ReplaceNode
  * Module    : lzss
- * Signature : void Lzss_ReplaceNode(int32_t parameter1,int16_t parameter2,int16_t parameter3)
+ * Signature : void Lzss_ReplaceNode(int32_t arg1,int16_t arg2,int16_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "lzss.h"
 
-void Lzss_ReplaceNode(int32_t parameter1,int16_t parameter2,int16_t parameter3)
+void Lzss_ReplaceNode(int32_t arg1,int16_t arg2,int16_t arg3)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  int32_t integerValue4;
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  int32_t iVal4;
 
-  unsignedPointer1 = (uint32_t *)(parameter1 + parameter2 * 6);
-  integerValue4 = (int32_t)*(int16_t *)(parameter1 + parameter2 * 6);
-  integerValue2 = parameter1 + integerValue4 * 6;
-  if (*(int16_t *)(parameter1 + 2 + integerValue4 * 6) == parameter2) {
-    *(int16_t *)(integerValue2 + 2) = parameter3;
+  uPtr1 = (uint32_t *)(arg1 + arg2 * 6);
+  iVal4 = (int32_t)*(int16_t *)(arg1 + arg2 * 6);
+  iVal2 = arg1 + iVal4 * 6;
+  if (*(int16_t *)(arg1 + 2 + iVal4 * 6) == arg2) {
+    *(int16_t *)(iVal2 + 2) = arg3;
   }
   else {
-    *(int16_t *)(integerValue2 + 4) = parameter3;
+    *(int16_t *)(iVal2 + 4) = arg3;
   }
-  unsignedPointer3 = (uint32_t *)(parameter1 + parameter3 * 6);
-  *unsignedPointer3 = *unsignedPointer1;
-  *(uint16_t *)(unsignedPointer3 + 1) = *(uint16_t *)(unsignedPointer1 + 1);
-  *(int16_t *)(parameter1 + *(int16_t *)((int32_t)unsignedPointer3 + 2) * 6) = parameter3;
-  *(int16_t *)(parameter1 + *(int16_t *)(unsignedPointer3 + 1) * 6) = parameter3;
-  *(uint16_t *)unsignedPointer1 = 0;
+  uPtr3 = (uint32_t *)(arg1 + arg3 * 6);
+  *uPtr3 = *uPtr1;
+  *(uint16_t *)(uPtr3 + 1) = *(uint16_t *)(uPtr1 + 1);
+  *(int16_t *)(arg1 + *(int16_t *)((int32_t)uPtr3 + 2) * 6) = arg3;
+  *(int16_t *)(arg1 + *(int16_t *)(uPtr3 + 1) * 6) = arg3;
+  *(uint16_t *)uPtr1 = 0;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AIView_GetPitch
  * Module    : ai
- * Signature : long double AIView_GetPitch(int32_t parameter1)
+ * Signature : long double AIView_GetPitch(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "ai.h"
 
-long double AIView_GetPitch(int32_t parameter1)
+long double AIView_GetPitch(int32_t arg1)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  char characterValue4;
-  int32_t integerValue5;
-  double *doublePointer6;
-  double *doublePointer7;
-  long double floatValue8;
-  double localValue_18;
-  uint64_t localValue_10;
-  double localValue_8;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  char cVal4;
+  int32_t iVal5;
+  double *dPtr6;
+  double *dPtr7;
+  long double fVal8;
+  double local_18;
+  uint64_t local_10;
+  double local_8;
 
-  floatValue1 = *(float *)(parameter1 + 0x34);
-  floatValue2 = *(float *)(parameter1 + 0x40);
-  floatValue3 = *(float *)(parameter1 + 0x4c);
-  localValue_18 = (double)(*(float *)(parameter1 + 0x58) * floatValue1 +
-                     *(float *)(parameter1 + 100) * floatValue2 + *(float *)(parameter1 + 0x70) * floatValue3);
-  localValue_10 = (double)(*(float *)(parameter1 + 0x5c) * floatValue1 +
-                     *(float *)(parameter1 + 0x68) * floatValue2 + *(float *)(parameter1 + 0x74) * floatValue3);
-  localValue_8 = (double)(*(float *)(parameter1 + 0x60) * floatValue1 +
-                    *(float *)(parameter1 + 0x6c) * floatValue2 + *(float *)(parameter1 + 0x78) * floatValue3);
-  doublePointer6 = &localValue_18;
-  doublePointer7 = &localValue_18;
-  for (integerValue5 = 6; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-    *(uint32_t *)doublePointer7 = *(uint32_t *)doublePointer6;
-    doublePointer6 = (double *)((int32_t)doublePointer6 + 4);
-    doublePointer7 = (double *)((int32_t)doublePointer7 + 4);
+  fVal1 = *(float *)(arg1 + 0x34);
+  fVal2 = *(float *)(arg1 + 0x40);
+  fVal3 = *(float *)(arg1 + 0x4c);
+  local_18 = (double)(*(float *)(arg1 + 0x58) * fVal1 +
+                     *(float *)(arg1 + 100) * fVal2 + *(float *)(arg1 + 0x70) * fVal3);
+  local_10 = (double)(*(float *)(arg1 + 0x5c) * fVal1 +
+                     *(float *)(arg1 + 0x68) * fVal2 + *(float *)(arg1 + 0x74) * fVal3);
+  local_8 = (double)(*(float *)(arg1 + 0x60) * fVal1 +
+                    *(float *)(arg1 + 0x6c) * fVal2 + *(float *)(arg1 + 0x78) * fVal3);
+  dPtr6 = &local_18;
+  dPtr7 = &local_18;
+  for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
+    *(uint32_t *)dPtr7 = *(uint32_t *)dPtr6;
+    dPtr6 = (double *)((int32_t)dPtr6 + 4);
+    dPtr7 = (double *)((int32_t)dPtr7 + 4);
   }
-  localValue_18 = 0.0;
-  characterValue4 = Vec3d_IsZero(&localValue_18);
-  if (characterValue4 == '\0') {
-    Vec3d_Normalize(&localValue_18);
+  local_18 = 0.0;
+  cVal4 = Vec3d_IsZero(&local_18);
+  if (cVal4 == '\0') {
+    Vec3d_Normalize(&local_18);
   }
-  floatValue8 = (long double)Math_ACos((uint32_t)localValue_10,igi_subpiece32((const void *)&(localValue_10), 4));
-  if (localValue_8 < 0.0) {
-    floatValue8 = -floatValue8;
+  fVal8 = (long double)Math_ACos((uint32_t)local_10,igi_subpiece32((const void *)&(local_10), 4));
+  if (local_8 < 0.0) {
+    fVal8 = -fVal8;
   }
-  return floatValue8;
+  return fVal8;
 }

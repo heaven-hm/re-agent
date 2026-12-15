@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_UpdatePhysics
  * Module    : weapon
- * Signature : void Grenade_UpdatePhysics(int32_t parameter1)
+ * Signature : void Grenade_UpdatePhysics(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "weapon.h"
 
-void Grenade_UpdatePhysics(int32_t parameter1)
+void Grenade_UpdatePhysics(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint8_t localValue_14 [4];
-  int32_t localValue_10;
-  float localValue_c;
-  float localValue_8;
-  float localValue_4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint8_t local_14 [4];
+  int32_t local_10;
+  float local_c;
+  float local_8;
+  float local_4;
 
-  integerValue1 = PhysicsObj_IsResting(parameter1);
-  if (integerValue1 == 0) {
-    localValue_10 = parameter1;
-    unsignedValue2 = Game_GetEvent8(localValue_14);
-    unsignedValue2 = Game_GetWorld(unsignedValue2);
-    PhysicsObj_Collide(parameter1,0x4232674f,0x3f800000,0x3f6b851f,unsignedValue2);
-    if (*(int32_t *)(parameter1 + 0x1b8) == 0) {
-      localValue_c = *(float *)(parameter1 + 0x108) * 0.985;
-      localValue_8 = *(float *)(parameter1 + 0x10c) * 0.985;
-      *(float *)(parameter1 + 0x108) = localValue_c;
-      localValue_4 = *(float *)(parameter1 + 0x110) * 0.985;
-      *(float *)(parameter1 + 0x10c) = localValue_8;
-      *(float *)(parameter1 + 0x110) = localValue_4;
-      Body_Update(parameter1 + 0xf0);
+  iVal1 = PhysicsObj_IsResting(arg1);
+  if (iVal1 == 0) {
+    local_10 = arg1;
+    uVal2 = Game_GetEvent8(local_14);
+    uVal2 = Game_GetWorld(uVal2);
+    PhysicsObj_Collide(arg1,0x4232674f,0x3f800000,0x3f6b851f,uVal2);
+    if (*(int32_t *)(arg1 + 0x1b8) == 0) {
+      local_c = *(float *)(arg1 + 0x108) * 0.985;
+      local_8 = *(float *)(arg1 + 0x10c) * 0.985;
+      *(float *)(arg1 + 0x108) = local_c;
+      local_4 = *(float *)(arg1 + 0x110) * 0.985;
+      *(float *)(arg1 + 0x10c) = local_8;
+      *(float *)(arg1 + 0x110) = local_4;
+      Body_Update(arg1 + 0xf0);
     }
   }
   return;

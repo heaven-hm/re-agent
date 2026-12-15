@@ -3,7 +3,7 @@
  *
  * Name      : Gun_ReloadHandler
  * Module    : weapon
- * Signature : void Gun_ReloadHandler(int32_t parameter1,int32_t *parameter2)
+ * Signature : void Gun_ReloadHandler(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,53 +15,53 @@
  */
 #include "weapon.h"
 
-void Gun_ReloadHandler(int32_t parameter1,int32_t *parameter2)
+void Gun_ReloadHandler(int32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  char characterValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  uint32_t *unsignedPointer6;
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  char cVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  uint32_t *uPtr6;
 
-  integerValue1 = *parameter2;
-  unsignedValue4 = WeaponSlots_Get(integerValue1 + 0x4c4,0);
-  Weapon_GetType(unsignedValue4);
-  *(uint8_t *)(parameter2 + 8) = 0;
-  if (*(int32_t *)(parameter1 + 0x1ac) == 0) {
-    characterValue3 = Human_IsPlayer(integerValue1);
-    if (characterValue3 != '\0') {
-      HumanPlayer_SetWeaponAnim(integerValue1,7);
+  iVal1 = *arg2;
+  uVal4 = WeaponSlots_Get(iVal1 + 0x4c4,0);
+  Weapon_GetType(uVal4);
+  *(uint8_t *)(arg2 + 8) = 0;
+  if (*(int32_t *)(arg1 + 0x1ac) == 0) {
+    cVal3 = Human_IsPlayer(iVal1);
+    if (cVal3 != '\0') {
+      HumanPlayer_SetWeaponAnim(iVal1,7);
     }
-    *(uint32_t *)(parameter1 + 0x1ac) = 1;
+    *(uint32_t *)(arg1 + 0x1ac) = 1;
   }
-  else if ((*(int32_t *)(parameter1 + 0x1ac) == 1) && (characterValue3 = HumanPlayer_AnimDone(integerValue1), characterValue3 != '\0'))
+  else if ((*(int32_t *)(arg1 + 0x1ac) == 1) && (cVal3 = HumanPlayer_AnimDone(iVal1), cVal3 != '\0'))
   {
-    Weapon_UseAmmo(parameter1,*(uint8_t *)((int32_t)parameter2 + 0x21));
-    *(uint8_t *)(parameter2 + 8) = 1;
-    *(uint32_t *)(parameter1 + 0x1ac) = 0;
+    Weapon_UseAmmo(arg1,*(uint8_t *)((int32_t)arg2 + 0x21));
+    *(uint8_t *)(arg2 + 8) = 1;
+    *(uint32_t *)(arg1 + 0x1ac) = 0;
   }
-  unsignedPointer6 = *(uint32_t **)(*(int32_t *)(parameter1 + 0xe8) + 8);
-  if ((*unsignedPointer6 != 0) && (unsignedPointer6 != (uint32_t *)0x0)) {
+  uPtr6 = *(uint32_t **)(*(int32_t *)(arg1 + 0xe8) + 8);
+  if ((*uPtr6 != 0) && (uPtr6 != (uint32_t *)0x0)) {
     do {
-      pointerValue2 = (int32_t *)*unsignedPointer6;
-      if (pointerValue2 == (int32_t *)0x0) {
-        unsignedValue5 = 0;
+      ptrVal2 = (int32_t *)*uPtr6;
+      if (ptrVal2 == (int32_t *)0x0) {
+        uVal5 = 0;
       }
       else {
-        unsignedValue5 = -(uint32_t)(*pointerValue2 != 0) & (uint32_t)pointerValue2;
+        uVal5 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue5;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal5;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      unsignedValue5 = Human_GetEvent1();
-      if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]] != (CodePointer *)0x0)
+      uVal5 = Human_GetEvent1();
+      if ((CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]])(unsignedPointer6,parameter2)
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])(uPtr6,arg2)
         ;
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      unsignedPointer6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-    } while (unsignedPointer6 != (uint32_t *)0x0);
+      uPtr6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+    } while (uPtr6 != (uint32_t *)0x0);
   }
   return;
 }

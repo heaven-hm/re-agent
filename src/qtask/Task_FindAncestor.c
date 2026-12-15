@@ -3,7 +3,7 @@
  *
  * Name      : Task_FindAncestor
  * Module    : qtask
- * Signature : int32_t Task_FindAncestor(int32_t parameter1,uint32_t parameter2)
+ * Signature : int32_t Task_FindAncestor(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "qtask.h"
 
-int32_t Task_FindAncestor(int32_t parameter1,uint32_t parameter2)
+int32_t Task_FindAncestor(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  char characterValue2;
+  int32_t iVal1;
+  char cVal2;
 
-  integerValue1 = *(int32_t *)(parameter1 + 0x14);
-  while ((integerValue1 != 0 &&
-         (characterValue2 = TaskType_IsA(*(uint16_t *)(integerValue1 + 0x1c),parameter2), characterValue2 == '\0'))) {
-    integerValue1 = *(int32_t *)(integerValue1 + 0x14);
+  iVal1 = *(int32_t *)(arg1 + 0x14);
+  while ((iVal1 != 0 &&
+         (cVal2 = TaskType_IsA(*(uint16_t *)(iVal1 + 0x1c),arg2), cVal2 == '\0'))) {
+    iVal1 = *(int32_t *)(iVal1 + 0x14);
   }
-  return integerValue1;
+  return iVal1;
 }

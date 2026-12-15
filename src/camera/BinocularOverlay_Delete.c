@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_Delete
  * Module    : camera
- * Signature : void BinocularOverlay_Delete(int32_t parameter1)
+ * Signature : void BinocularOverlay_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_Delete(int32_t parameter1)
+void BinocularOverlay_Delete(int32_t arg1)
 {
-  Text_Free(*(uint32_t *)(parameter1 + 0x20));
-  Text_Free(*(uint32_t *)(parameter1 + 0x34));
-  Text_Free(*(uint32_t *)(parameter1 + 0x24));
-  Text_Free(*(uint32_t *)(parameter1 + 0x28));
-  Text_Free(*(uint32_t *)(parameter1 + 0x2c));
-  Text_Free(*(uint32_t *)(parameter1 + 0x30));
+  Text_Free(*(uint32_t *)(arg1 + 0x20));
+  Text_Free(*(uint32_t *)(arg1 + 0x34));
+  Text_Free(*(uint32_t *)(arg1 + 0x24));
+  Text_Free(*(uint32_t *)(arg1 + 0x28));
+  Text_Free(*(uint32_t *)(arg1 + 0x2c));
+  Text_Free(*(uint32_t *)(arg1 + 0x30));
   return;
 }

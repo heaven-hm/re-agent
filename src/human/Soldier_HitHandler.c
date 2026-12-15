@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_HitHandler
  * Module    : human
- * Signature : void Soldier_HitHandler(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void Soldier_HitHandler(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,77 +15,77 @@
  */
 #include "human.h"
 
-void Soldier_HitHandler(uint32_t parameter1,uint32_t *parameter2)
+void Soldier_HitHandler(uint32_t arg1,uint32_t *arg2)
 {
-  float *floatPointer1;
-  char characterValue2;
-  uint32_t unsignedValue3;
-  float floatValue4;
-  int32_t integerValue5;
-  uint32_t *unsignedPointer6;
-  int32_t integerValue7;
-  uint8_t stackArray_34 [24];
-  uint32_t stackUnsignedValue_1c;
-  uint32_t stackUnsignedValue_18;
-  uint32_t stackUnsignedValue_14;
-  uint8_t *stackUnsignedPointer_c;
-  uint32_t stackUnsignedValue_8;
-  uint32_t stackUnsignedValue_4;
+  float *fPtr1;
+  char cVal2;
+  uint32_t uVal3;
+  float fVal4;
+  int32_t iVal5;
+  uint32_t *uPtr6;
+  int32_t iVal7;
+  uint8_t stackArr_34 [24];
+  uint32_t stackU_1c;
+  uint32_t stackU_18;
+  uint32_t stackU_14;
+  uint8_t *stackUPtr_c;
+  uint32_t stackU_8;
+  uint32_t stackU_4;
 
-  unsignedPointer6 = parameter2;
-  integerValue5 = parameter1;
-  characterValue2 = '\0';
-  integerValue7 = *(int32_t *)(parameter1 + 0x800);
-  floatPointer1 = (float *)(parameter1 + 0x254);
-  if ((integerValue7 == 0) || (characterValue2 = *(char *)(integerValue7 + 0x3abd), *(char *)(integerValue7 + 0x3abc) == '\0')) {
-    integerValue7 = Human_GetHitZone(parameter1,parameter2);
-    *(int32_t *)(parameter1 + 0x2e8) = integerValue7;
-    HumanDamage_GetZone(floatPointer1,integerValue7);
-    if (((integerValue7 == 0xf) || (integerValue7 == 0x10)) && (characterValue2 != '\0')) {
-      parameter2 = (uint32_t *)parameter2[1];
+  uPtr6 = arg2;
+  iVal5 = arg1;
+  cVal2 = '\0';
+  iVal7 = *(int32_t *)(arg1 + 0x800);
+  fPtr1 = (float *)(arg1 + 0x254);
+  if ((iVal7 == 0) || (cVal2 = *(char *)(iVal7 + 0x3abd), *(char *)(iVal7 + 0x3abc) == '\0')) {
+    iVal7 = Human_GetHitZone(arg1,arg2);
+    *(int32_t *)(arg1 + 0x2e8) = iVal7;
+    HumanDamage_GetZone(fPtr1,iVal7);
+    if (((iVal7 == 0xf) || (iVal7 == 0x10)) && (cVal2 != '\0')) {
+      arg2 = (uint32_t *)arg2[1];
     }
     else {
-      parameter2 = (uint32_t *)(*(float *)(parameter1 + 0x264 + integerValue7 * 8) * (float)parameter2[1]);
+      arg2 = (uint32_t *)(*(float *)(arg1 + 0x264 + iVal7 * 8) * (float)arg2[1]);
     }
-    *(float *)(parameter1 + 0x260 + integerValue7 * 8) =
-         (float)parameter2 + *(float *)(parameter1 + 0x260 + integerValue7 * 8);
-    *floatPointer1 = (float)parameter2 + *floatPointer1;
-    Human_Bleed(parameter1,unsignedPointer6 + 2,*unsignedPointer6);
-    floatValue4 = (float)parameter2 + *(float *)(parameter1 + 0xd08);
-    unsignedValue3 = *(uint32_t *)(parameter1 + 0x2f4);
-    *(float *)(parameter1 + 0xd08) = floatValue4;
-    if (*(float *)(parameter1 + 600) <= *floatPointer1) {
-      *(double *)(parameter1 + 0xd20) = (double)(float)unsignedPointer6[2];
-      *(double *)(parameter1 + 0xd28) = (double)(float)unsignedPointer6[3];
-      *(double *)(parameter1 + 0xd30) = (double)(float)unsignedPointer6[4];
-      if (*(int32_t *)(unsignedPointer6[6] + 0x610) == 2) {
-        *(uint32_t *)(parameter1 + 0xd1c) = 1;
+    *(float *)(arg1 + 0x260 + iVal7 * 8) =
+         (float)arg2 + *(float *)(arg1 + 0x260 + iVal7 * 8);
+    *fPtr1 = (float)arg2 + *fPtr1;
+    Human_Bleed(arg1,uPtr6 + 2,*uPtr6);
+    fVal4 = (float)arg2 + *(float *)(arg1 + 0xd08);
+    uVal3 = *(uint32_t *)(arg1 + 0x2f4);
+    *(float *)(arg1 + 0xd08) = fVal4;
+    if (*(float *)(arg1 + 600) <= *fPtr1) {
+      *(double *)(arg1 + 0xd20) = (double)(float)uPtr6[2];
+      *(double *)(arg1 + 0xd28) = (double)(float)uPtr6[3];
+      *(double *)(arg1 + 0xd30) = (double)(float)uPtr6[4];
+      if (*(int32_t *)(uPtr6[6] + 0x610) == 2) {
+        *(uint32_t *)(arg1 + 0xd1c) = 1;
       }
       else {
-        *(uint32_t *)(parameter1 + 0xd1c) = 2;
+        *(uint32_t *)(arg1 + 0xd1c) = 2;
       }
-      *(uint8_t *)(parameter1 + 0xcf5) = 1;
-      parameter1 = unsignedValue3 | 0x20000;
+      *(uint8_t *)(arg1 + 0xcf5) = 1;
+      arg1 = uVal3 | 0x20000;
     }
     else {
-      if (*(float *)(parameter1 + 0xd04) < floatValue4) {
-        *(uint32_t *)(parameter1 + 0xd08) = 0;
-        unsignedValue3 = unsignedValue3 | 0x10000;
+      if (*(float *)(arg1 + 0xd04) < fVal4) {
+        *(uint32_t *)(arg1 + 0xd08) = 0;
+        uVal3 = uVal3 | 0x10000;
       }
-      parameter1 = unsignedValue3;
-      Human_SayTimed(integerValue5,string_ai_hit_0053e690,3);
-      if (*(int32_t *)(unsignedPointer6[6] + 0x610) == 3) {
-        Sound_Play(integerValue5,string_stab_01_0053f2f0);
+      arg1 = uVal3;
+      Human_SayTimed(iVal5,string_ai_hit_0053e690,3);
+      if (*(int32_t *)(uPtr6[6] + 0x610) == 3) {
+        Sound_Play(iVal5,string_stab_01_0053f2f0);
       }
     }
-    *(uint32_t *)(integerValue5 + 0x2f4) = parameter1;
+    *(uint32_t *)(iVal5 + 0x2f4) = arg1;
   }
-  stackUnsignedValue_8 = unsignedPointer6[5];
-  stackUnsignedPointer_c = stackArray_34;
-  stackUnsignedValue_1c = 0xf;
-  stackUnsignedValue_18 = 1;
-  stackUnsignedValue_14 = 0;
-  stackUnsignedValue_4 = stackUnsignedValue_8;
-  HumanAI_Send(*(uint32_t *)(integerValue5 + 0x800),&stackUnsignedValue_1c);
+  stackU_8 = uPtr6[5];
+  stackUPtr_c = stackArr_34;
+  stackU_1c = 0xf;
+  stackU_18 = 1;
+  stackU_14 = 0;
+  stackU_4 = stackU_8;
+  HumanAI_Send(*(uint32_t *)(iVal5 + 0x800),&stackU_1c);
   return;
 }

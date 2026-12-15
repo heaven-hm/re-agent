@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_CountRigidLods
  * Module    : object
- * Signature : void SectorObject_CountRigidLods(int32_t *parameter1,int32_t *parameter2)
+ * Signature : void SectorObject_CountRigidLods(int32_t *arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "object.h"
 
-void SectorObject_CountRigidLods(int32_t *parameter1,int32_t *parameter2)
+void SectorObject_CountRigidLods(int32_t *arg1,int32_t *arg2)
 {
-  int32_t *pointerValue1;
-  char characterValue2;
-  uint32_t unsignedValue3;
-  uint16_t extraOutputRegister;
+  int32_t *ptrVal1;
+  char cVal2;
+  uint32_t uVal3;
+  uint16_t extraOutVar;
 
   while( true ) {
-    if (parameter2 == (int32_t *)0x0) {
+    if (arg2 == (int32_t *)0x0) {
       return;
     }
-    unsignedValue3 = SectorObject_GetType();
-    characterValue2 = TaskType_IsA((int16_t)parameter2[7],unsignedValue3);
-    if (characterValue2 == '\0') {
-      unsignedValue3 = RigidDynCubeObj_GetType();
-      characterValue2 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((int16_t)parameter2[7]) & 0xFFFFULL))),unsignedValue3);
-      if (characterValue2 != '\0') {
-        pointerValue1 = (int32_t *)parameter2[0x1b];
-        if ((pointerValue1 != (int32_t *)0x0) &&
-           (*(int32_t *)(*(int32_t *)(*(int32_t *)(*pointerValue1 + 0xc) + 0xc) + 0x20) == 3)) {
-          *parameter1 = *parameter1 + (int32_t)(int16_t)pointerValue1[0xf];
+    uVal3 = SectorObject_GetType();
+    cVal2 = TaskType_IsA((int16_t)arg2[7],uVal3);
+    if (cVal2 == '\0') {
+      uVal3 = RigidDynCubeObj_GetType();
+      cVal2 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((int16_t)arg2[7]) & 0xFFFFULL))),uVal3);
+      if (cVal2 != '\0') {
+        ptrVal1 = (int32_t *)arg2[0x1b];
+        if ((ptrVal1 != (int32_t *)0x0) &&
+           (*(int32_t *)(*(int32_t *)(*(int32_t *)(*ptrVal1 + 0xc) + 0xc) + 0x20) == 3)) {
+          *arg1 = *arg1 + (int32_t)(int16_t)ptrVal1[0xf];
         }
-        if (parameter2[0x3a] != 0) {
-          pointerValue1 = *(int32_t **)(parameter2[0x3a] + 8);
-          SectorObject_CountRigidLods(parameter1,-(uint32_t)(*pointerValue1 != 0) & (uint32_t)pointerValue1);
+        if (arg2[0x3a] != 0) {
+          ptrVal1 = *(int32_t **)(arg2[0x3a] + 8);
+          SectorObject_CountRigidLods(arg1,-(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1);
         }
       }
-      SectorObject_CountRigidLods(parameter1,-(uint32_t)(*(int32_t *)parameter2[2] != 0) & (uint32_t)parameter2[2]);
+      SectorObject_CountRigidLods(arg1,-(uint32_t)(*(int32_t *)arg2[2] != 0) & (uint32_t)arg2[2]);
     }
-    parameter2 = (int32_t *)*parameter2;
-    if (parameter2 == (int32_t *)0x0) break;
-    if (*parameter2 == 0) {
+    arg2 = (int32_t *)*arg2;
+    if (arg2 == (int32_t *)0x0) break;
+    if (*arg2 == 0) {
       return;
     }
   }

@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Run
  * Module    : menu
- * Signature : void ControlsMenu_Run(int32_t parameter1)
+ * Signature : void ControlsMenu_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.933, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,104 +15,104 @@
  */
 #include "menu.h"
 
-void ControlsMenu_Run(int32_t parameter1)
+void ControlsMenu_Run(int32_t arg1)
 {
-  bool byteValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  uint32_t *unsignedPointer5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  uint32_t stackUnsignedValue_28;
-  uint32_t stackUnsignedValue_24;
-  int32_t stackIntegerValue_20;
-  int32_t stackIntegerValue_1c;
-  uint8_t stackArray_18 [4];
-  uint8_t stackArray_14 [20];
+  bool bVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  uint32_t *uPtr5;
+  int32_t iVal6;
+  int32_t iVal7;
+  uint32_t stackU_28;
+  uint32_t stackU_24;
+  int32_t stackI_20;
+  int32_t stackI_1c;
+  uint8_t stackArr_18 [4];
+  uint8_t stackArr_14 [20];
 
-  if (*(char *)(parameter1 + 0x35a) != '\0') {
-    ControlsMenu_LoadDefaults(parameter1);
-    *(uint8_t *)(parameter1 + 0x35a) = 0;
+  if (*(char *)(arg1 + 0x35a) != '\0') {
+    ControlsMenu_LoadDefaults(arg1);
+    *(uint8_t *)(arg1 + 0x35a) = 0;
   }
-  if (*(char *)(parameter1 + 0x359) == '\0') {
-    MenuWindow_HitTest(parameter1,*(uint32_t *)(parameter1 + 0x20),*(uint32_t *)(parameter1 + 0x24),
-                       *(uint32_t *)(parameter1 + 0x28),*(uint32_t *)(parameter1 + 0x2c),stackArray_18,
-                       &stackIntegerValue_1c);
-    if (*(char *)(parameter1 + 0x4b) != '\0') {
-      integerValue7 = (stackIntegerValue_1c - *(int32_t *)(parameter1 + 0x24)) / 0x14 + *(int32_t *)(parameter1 + 0x354);
-      *(int32_t *)(parameter1 + 0x35c) = integerValue7;
-      integerValue7 = *(int32_t *)(parameter1 + 0x154 + integerValue7 * 4);
-      if (integerValue7 != 0) {
-        unsignedValue3 = MenuManager_GetString(*(uint32_t *)(parameter1 + 0x44),string_Select_a_key_or_button_0053b8d0);
-        Text_SetString(integerValue7,unsignedValue3);
+  if (*(char *)(arg1 + 0x359) == '\0') {
+    MenuWindow_HitTest(arg1,*(uint32_t *)(arg1 + 0x20),*(uint32_t *)(arg1 + 0x24),
+                       *(uint32_t *)(arg1 + 0x28),*(uint32_t *)(arg1 + 0x2c),stackArr_18,
+                       &stackI_1c);
+    if (*(char *)(arg1 + 0x4b) != '\0') {
+      iVal7 = (stackI_1c - *(int32_t *)(arg1 + 0x24)) / 0x14 + *(int32_t *)(arg1 + 0x354);
+      *(int32_t *)(arg1 + 0x35c) = iVal7;
+      iVal7 = *(int32_t *)(arg1 + 0x154 + iVal7 * 4);
+      if (iVal7 != 0) {
+        uVal3 = MenuManager_GetString(*(uint32_t *)(arg1 + 0x44),string_Select_a_key_or_button_0053b8d0);
+        Text_SetString(iVal7,uVal3);
       }
-      MenuManager_Pause(*(uint32_t *)(parameter1 + 0x44));
-      *(uint8_t *)(parameter1 + 0x359) = 1;
+      MenuManager_Pause(*(uint32_t *)(arg1 + 0x44));
+      *(uint8_t *)(arg1 + 0x359) = 1;
       Sound_PlayName(string_menu_sel2_0053b5d8,0,0);
     }
     goto label_00423743;
   }
-  byteValue1 = false;
-  stackUnsignedValue_24 = globalData_00c28f8c;
+  bVal1 = false;
+  stackU_24 = globalData_00c28f8c;
   if ((igi_subpiece8((const void *)&(globalData_00c28c62), 1) & 0x80) == 0) {
-    integerValue2 = Config_GetKeyCount();
-    integerValue7 = *(int32_t *)(parameter1 + 0x35c);
-    integerValue6 = 0;
-    stackIntegerValue_20 = integerValue7;
-    if (integerValue2 < 1) goto label_00423743;
+    iVal2 = Config_GetKeyCount();
+    iVal7 = *(int32_t *)(arg1 + 0x35c);
+    iVal6 = 0;
+    stackI_20 = iVal7;
+    if (iVal2 < 1) goto label_00423743;
     do {
-      if (byteValue1) goto label_004235ee;
-      Config_GetKey(integerValue6,&stackUnsignedValue_28,0);
-      unsignedValue4 = (int32_t)stackUnsignedValue_28 >> 0x1e & 3;
-      if (unsignedValue4 == 1) {
-        if ((*(uint8_t *)((int32_t)&globalData_00c28c62 + (stackUnsignedValue_28 & 0x3fffffff)) & 0x80) != 0)
+      if (bVal1) goto label_004235ee;
+      Config_GetKey(iVal6,&stackU_28,0);
+      uVal4 = (int32_t)stackU_28 >> 0x1e & 3;
+      if (uVal4 == 1) {
+        if ((*(uint8_t *)((int32_t)&globalData_00c28c62 + (stackU_28 & 0x3fffffff)) & 0x80) != 0)
         goto label_004235be;
       }
-      else if ((unsignedValue4 == 3) && (stackUnsignedValue_24 == (stackUnsignedValue_28 & 0x3fffffff))) {
+      else if ((uVal4 == 3) && (stackU_24 == (stackU_28 & 0x3fffffff))) {
 label_004235be:
-        byteValue1 = true;
+        bVal1 = true;
       }
-      if (((stackUnsignedValue_28 & 0x3fffffff) == 0xdb) || ((stackUnsignedValue_28 & 0x3fffffff) == 0xdc)) {
-        byteValue1 = false;
+      if (((stackU_28 & 0x3fffffff) == 0xdb) || ((stackU_28 & 0x3fffffff) == 0xdc)) {
+        bVal1 = false;
       }
-      integerValue6 = integerValue6 + 1;
-    } while (integerValue6 < integerValue2);
-    if (!byteValue1) goto label_00423743;
+      iVal6 = iVal6 + 1;
+    } while (iVal6 < iVal2);
+    if (!bVal1) goto label_00423743;
 label_004235ee:
-    integerValue2 = Config_GetActionCount();
-    unsignedValue4 = Random_Next(&globalData_0057bc48);
-    Game_DataSymbolLoad(stackArray_14,string_menu_k0_1d_0053b65c,
-                        (int32_t)((unsignedValue4 ^ (int32_t)unsignedValue4 >> 0x1f) - ((int32_t)unsignedValue4 >> 0x1f)) % 7 + 1);
-    Sound_PlayName(stackArray_14,0,0);
-    stackUnsignedValue_28 = *(uint32_t *)(parameter1 + 0x254 + integerValue7 * 4);
-    stackUnsignedValue_24 = integerValue6 - 1;
-    ControlsMenu_SetBinding(parameter1,integerValue7,stackUnsignedValue_24);
-    integerValue7 = 0;
-    if (0 < integerValue2) {
-      unsignedPointer5 = (uint32_t *)(parameter1 + 0x254);
+    iVal2 = Config_GetActionCount();
+    uVal4 = Random_Next(&globalData_0057bc48);
+    Game_DataSymbolLoad(stackArr_14,string_menu_k0_1d_0053b65c,
+                        (int32_t)((uVal4 ^ (int32_t)uVal4 >> 0x1f) - ((int32_t)uVal4 >> 0x1f)) % 7 + 1);
+    Sound_PlayName(stackArr_14,0,0);
+    stackU_28 = *(uint32_t *)(arg1 + 0x254 + iVal7 * 4);
+    stackU_24 = iVal6 - 1;
+    ControlsMenu_SetBinding(arg1,iVal7,stackU_24);
+    iVal7 = 0;
+    if (0 < iVal2) {
+      uPtr5 = (uint32_t *)(arg1 + 0x254);
       do {
-        if ((stackIntegerValue_20 != integerValue7) && (*unsignedPointer5 == stackUnsignedValue_24)) {
-          ControlsMenu_SetBinding(parameter1,integerValue7,stackUnsignedValue_28);
+        if ((stackI_20 != iVal7) && (*uPtr5 == stackU_24)) {
+          ControlsMenu_SetBinding(arg1,iVal7,stackU_28);
         }
-        integerValue7 = integerValue7 + 1;
-        unsignedPointer5 = unsignedPointer5 + 1;
-      } while (integerValue7 < integerValue2);
+        iVal7 = iVal7 + 1;
+        uPtr5 = uPtr5 + 1;
+      } while (iVal7 < iVal2);
     }
-    if (!byteValue1) goto label_00423743;
+    if (!bVal1) goto label_00423743;
   }
   else {
     ControlsMenu_SetBinding
-              (parameter1,*(int32_t *)(parameter1 + 0x35c),
-               *(uint32_t *)(parameter1 + 0x254 + *(int32_t *)(parameter1 + 0x35c) * 4));
+              (arg1,*(int32_t *)(arg1 + 0x35c),
+               *(uint32_t *)(arg1 + 0x254 + *(int32_t *)(arg1 + 0x35c) * 4));
     Sound_PlayName(string_menu_cancel_0053b8e8,0,0);
   }
   Keys_Clear();
-  MenuManager_Resume(*(uint32_t *)(parameter1 + 0x44));
-  *(uint8_t *)(parameter1 + 0x359) = 0;
-  *(uint32_t *)(parameter1 + 0x35c) = 0xffffffff;
+  MenuManager_Resume(*(uint32_t *)(arg1 + 0x44));
+  *(uint8_t *)(arg1 + 0x359) = 0;
+  *(uint32_t *)(arg1 + 0x35c) = 0xffffffff;
 label_00423743:
-  unsignedValue4 = MenuWindow_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue4 & 0xffff) * 4))(parameter1);
+  uVal4 = MenuWindow_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (uVal4 & 0xffff) * 4))(arg1);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_Run
  * Module    : fx
- * Signature : void BandFilter_Run(int32_t parameter1)
+ * Signature : void BandFilter_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "fx.h"
 
-void BandFilter_Run(int32_t parameter1)
+void BandFilter_Run(int32_t arg1)
 {
-  float floatValue1;
-  float floatValue2;
-  long double floatValue3;
-  uint32_t stackUnsignedValue_8;
+  float fVal1;
+  float fVal2;
+  long double fVal3;
+  uint32_t stackU_8;
 
-  floatValue2 = -4.0 / (float)*(int32_t *)(parameter1 + 0x54);
-  floatValue1 = -*(float *)(parameter1 + 0x24);
-  if (-*(float *)(parameter1 + 0x24) <= floatValue2) {
-    floatValue1 = floatValue2;
+  fVal2 = -4.0 / (float)*(int32_t *)(arg1 + 0x54);
+  fVal1 = -*(float *)(arg1 + 0x24);
+  if (-*(float *)(arg1 + 0x24) <= fVal2) {
+    fVal1 = fVal2;
   }
-  *(float *)(parameter1 + 0x24) = floatValue1 + *(float *)(parameter1 + 0x24);
-  if (*(int32_t *)(parameter1 + 0x50) < *(int32_t *)(parameter1 + 0x54)) {
-    *(int32_t *)(parameter1 + 0x50) = *(int32_t *)(parameter1 + 0x50) + 1;
+  *(float *)(arg1 + 0x24) = fVal1 + *(float *)(arg1 + 0x24);
+  if (*(int32_t *)(arg1 + 0x50) < *(int32_t *)(arg1 + 0x54)) {
+    *(int32_t *)(arg1 + 0x50) = *(int32_t *)(arg1 + 0x50) + 1;
   }
   else {
-    *(uint32_t *)(parameter1 + 0x50) = 0;
+    *(uint32_t *)(arg1 + 0x50) = 0;
   }
-  if (*(int32_t *)(parameter1 + 0x58) < *(int32_t *)(parameter1 + 0x5c)) {
-    *(int32_t *)(parameter1 + 0x58) = *(int32_t *)(parameter1 + 0x58) + 1;
+  if (*(int32_t *)(arg1 + 0x58) < *(int32_t *)(arg1 + 0x5c)) {
+    *(int32_t *)(arg1 + 0x58) = *(int32_t *)(arg1 + 0x58) + 1;
     return;
   }
-  floatValue3 = (long double)Random_Float(&globalData_00935bf0);
-  stackUnsignedValue_8 = (uint32_t)(int64_t)ROUND(floatValue3 * (long double)*(int32_t *)(parameter1 + 0x5c) * (long double)0.7);
-  *(uint32_t *)(parameter1 + 0x58) = stackUnsignedValue_8;
-  floatValue3 = (long double)Random_Float(&globalData_00935bf0);
-  *(float *)(parameter1 + 0x24) = (float)(floatValue3 * (long double)*(float *)(parameter1 + 0x28));
+  fVal3 = (long double)Random_Float(&globalData_00935bf0);
+  stackU_8 = (uint32_t)(int64_t)ROUND(fVal3 * (long double)*(int32_t *)(arg1 + 0x5c) * (long double)0.7);
+  *(uint32_t *)(arg1 + 0x58) = stackU_8;
+  fVal3 = (long double)Random_Float(&globalData_00935bf0);
+  *(float *)(arg1 + 0x24) = (float)(fVal3 * (long double)*(float *)(arg1 + 0x28));
   return;
 }

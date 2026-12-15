@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_DeleteBlendNode
  * Module    : anim
- * Signature : void BoneObj_DeleteBlendNode(int32_t parameter1)
+ * Signature : void BoneObj_DeleteBlendNode(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "anim.h"
 
-void BoneObj_DeleteBlendNode(int32_t parameter1)
+void BoneObj_DeleteBlendNode(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  int32_t *pointerValue4;
-  int32_t integerValue5;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  int32_t *ptrVal4;
+  int32_t iVal5;
 
-  if (*(int32_t *)(parameter1 + 0x10) == 0) {
-    pointerValue4 = (int32_t *)BoneObj_GetBlendBranch(parameter1,0);
-    if (*pointerValue4 != -1) {
-      Render_BoneobjDeleteblendno(parameter1,0);
+  if (*(int32_t *)(arg1 + 0x10) == 0) {
+    ptrVal4 = (int32_t *)BoneObj_GetBlendBranch(arg1,0);
+    if (*ptrVal4 != -1) {
+      Render_BoneobjDeleteblendno(arg1,0);
     }
-    pointerValue4 = (int32_t *)BoneObj_GetBlendBranch(parameter1,1);
-    if (*pointerValue4 != -1) {
-      Render_BoneobjDeleteblendno(parameter1,1);
+    ptrVal4 = (int32_t *)BoneObj_GetBlendBranch(arg1,1);
+    if (*ptrVal4 != -1) {
+      Render_BoneobjDeleteblendno(arg1,1);
     }
   }
   else {
-    BoneObj_ReleaseBlendNodeData(parameter1);
-    Render_BoneobjDeleteblendno(parameter1,0);
-    Render_BoneobjDeleteblendno(parameter1,1);
+    BoneObj_ReleaseBlendNodeData(arg1);
+    Render_BoneobjDeleteblendno(arg1,0);
+    Render_BoneobjDeleteblendno(arg1,1);
   }
   globalData_00a54668 = globalData_00a54668 + -1;
-  integerValue1 = *(int32_t *)(globalData_00a54674 + parameter1);
-  if (integerValue1 != globalData_00a54668) {
-    integerValue5 = *(int32_t *)(globalData_00a54664 + globalData_00a54668 * 4) * globalData_00a54670 + globalData_00a54660;
-    integerValue2 = *(int32_t *)(globalData_00a54674 + integerValue5);
-    unsignedValue3 = *(uint32_t *)(globalData_00a54664 + integerValue1 * 4);
-    *(uint32_t *)(globalData_00a54664 + integerValue1 * 4) = *(uint32_t *)(globalData_00a54664 + integerValue2 * 4);
-    *(uint32_t *)(globalData_00a54664 + integerValue2 * 4) = unsignedValue3;
-    *(int32_t *)(globalData_00a54674 + integerValue5) = integerValue1;
+  iVal1 = *(int32_t *)(globalData_00a54674 + arg1);
+  if (iVal1 != globalData_00a54668) {
+    iVal5 = *(int32_t *)(globalData_00a54664 + globalData_00a54668 * 4) * globalData_00a54670 + globalData_00a54660;
+    iVal2 = *(int32_t *)(globalData_00a54674 + iVal5);
+    uVal3 = *(uint32_t *)(globalData_00a54664 + iVal1 * 4);
+    *(uint32_t *)(globalData_00a54664 + iVal1 * 4) = *(uint32_t *)(globalData_00a54664 + iVal2 * 4);
+    *(uint32_t *)(globalData_00a54664 + iVal2 * 4) = uVal3;
+    *(int32_t *)(globalData_00a54674 + iVal5) = iVal1;
   }
   return;
 }

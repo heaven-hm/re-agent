@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_FreeEvents
  * Module    : human
- * Signature : void HumanAI_FreeEvents(int32_t parameter1)
+ * Signature : void HumanAI_FreeEvents(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "human.h"
 
-void HumanAI_FreeEvents(int32_t parameter1)
+void HumanAI_FreeEvents(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
-  int32_t integerValue4;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
+  int32_t iVal4;
 
-  integerValue4 = 0x18;
-  unsignedPointer3 = (uint32_t *)(parameter1 + 0x6f0);
+  iVal4 = 0x18;
+  uPtr3 = (uint32_t *)(arg1 + 0x6f0);
   do {
-    unsignedPointer1 = (uint32_t *)*unsignedPointer3;
-    for (unsignedPointer2 = *(uint32_t **)*unsignedPointer3; unsignedPointer2 != (uint32_t *)0x0;
-        unsignedPointer2 = (uint32_t *)*unsignedPointer2) {
-      HumanAI_FreeEvent(parameter1,unsignedPointer1);
-      unsignedPointer1 = unsignedPointer2;
+    uPtr1 = (uint32_t *)*uPtr3;
+    for (uPtr2 = *(uint32_t **)*uPtr3; uPtr2 != (uint32_t *)0x0;
+        uPtr2 = (uint32_t *)*uPtr2) {
+      HumanAI_FreeEvent(arg1,uPtr1);
+      uPtr1 = uPtr2;
     }
-    unsignedPointer3 = unsignedPointer3 + 3;
-    integerValue4 = integerValue4 + -1;
-  } while (integerValue4 != 0);
-  *(uint32_t *)(parameter1 + 0x8e0) = 0;
+    uPtr3 = uPtr3 + 3;
+    iVal4 = iVal4 + -1;
+  } while (iVal4 != 0);
+  *(uint32_t *)(arg1 + 0x8e0) = 0;
   return;
 }

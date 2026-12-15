@@ -3,7 +3,7 @@
  *
  * Name      : EnvironmentSound_Create
  * Module    : sound
- * Signature : void EnvironmentSound_Create(int32_t parameter1)
+ * Signature : void EnvironmentSound_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "sound.h"
 
-void EnvironmentSound_Create(int32_t parameter1)
+void EnvironmentSound_Create(int32_t arg1)
 {
-  char characterValue1;
+  char cVal1;
 
-  *(uint8_t *)(parameter1 + 0x20) = 0;
-  *(uint8_t *)(parameter1 + 0x21) = 0;
-  *(uint8_t *)(parameter1 + 0x22) = 0;
-  *(uint8_t *)(parameter1 + 0x23) = 0;
-  *(uint32_t *)(parameter1 + 0x24) = igi_subpiece32((const void *)&(string_rain_2_0053c0b8), 0);
-  *(uint16_t *)(parameter1 + 0x28) = igi_subpiece16((const void *)&(string_rain_2_0053c0b8), 4);
-  characterValue1 = string_rain_2_0053c0b8[6];
-  *(uint32_t *)(parameter1 + 0x38) = 0;
-  *(char *)(parameter1 + 0x2a) = characterValue1;
-  EnvironmentSound_Reset(parameter1);
+  *(uint8_t *)(arg1 + 0x20) = 0;
+  *(uint8_t *)(arg1 + 0x21) = 0;
+  *(uint8_t *)(arg1 + 0x22) = 0;
+  *(uint8_t *)(arg1 + 0x23) = 0;
+  *(uint32_t *)(arg1 + 0x24) = igi_subpiece32((const void *)&(string_rain_2_0053c0b8), 0);
+  *(uint16_t *)(arg1 + 0x28) = igi_subpiece16((const void *)&(string_rain_2_0053c0b8), 4);
+  cVal1 = string_rain_2_0053c0b8[6];
+  *(uint32_t *)(arg1 + 0x38) = 0;
+  *(char *)(arg1 + 0x2a) = cVal1;
+  EnvironmentSound_Reset(arg1);
   return;
 }

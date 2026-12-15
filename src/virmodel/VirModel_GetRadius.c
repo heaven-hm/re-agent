@@ -3,7 +3,7 @@
  *
  * Name      : VirModel_GetRadius
  * Module    : virmodel
- * Signature : long double VirModel_GetRadius(int32_t *parameter1)
+ * Signature : long double VirModel_GetRadius(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "virmodel.h"
 
-long double VirModel_GetRadius(int32_t *parameter1)
+long double VirModel_GetRadius(int32_t *arg1)
 {
-  if ((parameter1 == (int32_t *)0x0) || (*parameter1 == 0)) {
+  if ((arg1 == (int32_t *)0x0) || (*arg1 == 0)) {
     return (long double)1.0;
   }
-  return (long double)*(float *)(*(int32_t *)(*(int32_t *)(*parameter1 + 0xc) + 0xc) + 0x78);
+  return (long double)*(float *)(*(int32_t *)(*(int32_t *)(*arg1 + 0xc) + 0xc) + 0x78);
 }

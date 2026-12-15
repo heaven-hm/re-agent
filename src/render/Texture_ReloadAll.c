@@ -17,12 +17,12 @@
 
 void Texture_ReloadAll(void)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = Texture_GetReloadId();
-  if ((&globalData_00a94e84)[integerValue1] != 0) {
-    integerValue1 = Texture_GetReloadId();
-    (*(CodePointer *)(&globalData_00a94e84)[integerValue1])(0);
+  iVal1 = Texture_GetReloadId();
+  if ((&globalData_00a94e84)[iVal1] != 0) {
+    iVal1 = Texture_GetReloadId();
+    (*(CodePointer *)(&globalData_00a94e84)[iVal1])(0);
   }
   return;
 }

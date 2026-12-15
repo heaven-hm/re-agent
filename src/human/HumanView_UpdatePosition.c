@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_UpdatePosition
  * Module    : human
- * Signature : void HumanView_UpdatePosition(int32_t parameter1)
+ * Signature : void HumanView_UpdatePosition(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "human.h"
 
-void HumanView_UpdatePosition(int32_t parameter1)
+void HumanView_UpdatePosition(int32_t arg1)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  uint32_t unsignedValue4;
-  double localValue_18;
-  double localValue_10;
-  double localValue_8;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  uint32_t uVal4;
+  double local_18;
+  double local_10;
+  double local_8;
 
-  if (*(char *)(parameter1 + 0xd9) != '\0') {
-    HumanView_GetEye(&localValue_18,parameter1);
-    floatValue1 = *(float *)(parameter1 + 0x1f0);
-    floatValue2 = *(float *)(parameter1 + 500);
-    floatValue3 = *(float *)(parameter1 + 0x1f8);
-    localValue_18 = (double)(floatValue1 * *(float *)(parameter1 + 0x78) +
-                        floatValue2 * *(float *)(parameter1 + 0x7c) + floatValue3 * *(float *)(parameter1 + 0x80) +
-                       (float)localValue_18);
-    localValue_10 = (double)(floatValue1 * *(float *)(parameter1 + 0x84) +
-                        floatValue2 * *(float *)(parameter1 + 0x88) + floatValue3 * *(float *)(parameter1 + 0x8c) +
-                       (float)localValue_10);
-    localValue_8 = (double)(floatValue1 * *(float *)(parameter1 + 0x90) +
-                       floatValue2 * *(float *)(parameter1 + 0x94) + floatValue3 * *(float *)(parameter1 + 0x98) +
-                      (float)localValue_8);
-    unsignedValue4 = Game_GetWorld(parameter1,&localValue_18,*(uint32_t *)(parameter1 + 0xa0));
-    DynCube_Move(unsignedValue4);
+  if (*(char *)(arg1 + 0xd9) != '\0') {
+    HumanView_GetEye(&local_18,arg1);
+    fVal1 = *(float *)(arg1 + 0x1f0);
+    fVal2 = *(float *)(arg1 + 500);
+    fVal3 = *(float *)(arg1 + 0x1f8);
+    local_18 = (double)(fVal1 * *(float *)(arg1 + 0x78) +
+                        fVal2 * *(float *)(arg1 + 0x7c) + fVal3 * *(float *)(arg1 + 0x80) +
+                       (float)local_18);
+    local_10 = (double)(fVal1 * *(float *)(arg1 + 0x84) +
+                        fVal2 * *(float *)(arg1 + 0x88) + fVal3 * *(float *)(arg1 + 0x8c) +
+                       (float)local_10);
+    local_8 = (double)(fVal1 * *(float *)(arg1 + 0x90) +
+                       fVal2 * *(float *)(arg1 + 0x94) + fVal3 * *(float *)(arg1 + 0x98) +
+                      (float)local_8);
+    uVal4 = Game_GetWorld(arg1,&local_18,*(uint32_t *)(arg1 + 0xa0));
+    DynCube_Move(uVal4);
   }
   return;
 }

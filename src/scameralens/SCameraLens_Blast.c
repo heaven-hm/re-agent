@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_Blast
  * Module    : scameralens
- * Signature : void SCameraLens_Blast(int32_t parameter1,uint32_t parameter2)
+ * Signature : void SCameraLens_Blast(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "scameralens.h"
 
-void SCameraLens_Blast(int32_t parameter1,uint32_t parameter2)
+void SCameraLens_Blast(int32_t arg1,uint32_t arg2)
 {
-  float floatValue1;
-  long double floatValue2;
+  float fVal1;
+  long double fVal2;
 
-  if (*(char *)(*(int32_t *)(parameter1 + 0x25d0) + 0x170) == '\0') {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(char *)(*(int32_t *)(arg1 + 0x25d0) + 0x170) == '\0') {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
-    if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-      if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-        floatValue1 = *(float *)(parameter1 + 0xa0);
+    if (*(float *)(arg1 + 0x98) <= fVal1) {
+      if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+        fVal1 = *(float *)(arg1 + 0xa0);
       }
       else {
-        floatValue1 = *(float *)(parameter1 + 0x9c);
+        fVal1 = *(float *)(arg1 + 0x9c);
       }
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x98);
+      fVal1 = *(float *)(arg1 + 0x98);
     }
-    floatValue2 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),1);
-    floatValue2 = (long double)Game_BlastFalloff(parameter2,parameter1,parameter1 + 0x20,
-                                       (float)(floatValue2 * (long double)floatValue1));
-    floatValue2 = floatValue2 + (long double)*(float *)(parameter1 + 0x104);
-    *(float *)(parameter1 + 0x104) = (float)floatValue2;
-    if ((long double)*(float *)(parameter1 + 0x108) <= floatValue2) {
-      *(uint8_t *)(parameter1 + 0x25cc) = 1;
+    fVal2 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),1);
+    fVal2 = (long double)Game_BlastFalloff(arg2,arg1,arg1 + 0x20,
+                                       (float)(fVal2 * (long double)fVal1));
+    fVal2 = fVal2 + (long double)*(float *)(arg1 + 0x104);
+    *(float *)(arg1 + 0x104) = (float)fVal2;
+    if ((long double)*(float *)(arg1 + 0x108) <= fVal2) {
+      *(uint8_t *)(arg1 + 0x25cc) = 1;
     }
   }
   return;

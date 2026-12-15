@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Stop
  * Module    : sound
- * Signature : void ConditionalSound_Stop(int32_t parameter1)
+ * Signature : void ConditionalSound_Stop(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "sound.h"
 
-void ConditionalSound_Stop(int32_t parameter1)
+void ConditionalSound_Stop(int32_t arg1)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  if (*(int32_t **)(parameter1 + 0x120) != (int32_t *)0x0) {
-    integerValue1 = **(int32_t **)(parameter1 + 0x120);
-    if (integerValue1 != 0) {
-      QTask_FindType(integerValue1);
+  if (*(int32_t **)(arg1 + 0x120) != (int32_t *)0x0) {
+    iVal1 = **(int32_t **)(arg1 + 0x120);
+    if (iVal1 != 0) {
+      QTask_FindType(iVal1);
     }
-    TaskRef_Remove(*(uint32_t *)(parameter1 + 0x120));
-    *(uint32_t *)(parameter1 + 0x120) = 0;
-    *(uint8_t *)(parameter1 + 0xb2) = 0;
+    TaskRef_Remove(*(uint32_t *)(arg1 + 0x120));
+    *(uint32_t *)(arg1 + 0x120) = 0;
+    *(uint8_t *)(arg1 + 0xb2) = 0;
   }
   return;
 }

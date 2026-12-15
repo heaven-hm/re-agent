@@ -3,7 +3,7 @@
  *
  * Name      : AnimSound_Fire
  * Module    : anim
- * Signature : void AnimSound_Fire(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void AnimSound_Fire(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "anim.h"
 
-void AnimSound_Fire(uint32_t parameter1,uint32_t *parameter2)
+void AnimSound_Fire(uint32_t arg1,uint32_t *arg2)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
+  uint32_t uVal1;
+  int32_t iVal2;
 
-  integerValue2 = parameter2[1];
-  if (*(char *)(integerValue2 + 0x20) == '\0') {
-    unsignedValue1 = Level_GetDynamic();
-    integerValue2 = Sound_Play(unsignedValue1,integerValue2);
-    if (integerValue2 != 0) {
-      Sound_SetPos(integerValue2,parameter2[2]);
+  iVal2 = arg2[1];
+  if (*(char *)(iVal2 + 0x20) == '\0') {
+    uVal1 = Level_GetDynamic();
+    iVal2 = Sound_Play(uVal1,iVal2);
+    if (iVal2 != 0) {
+      Sound_SetPos(iVal2,arg2[2]);
       return;
     }
   }
   else {
-    Sound_Play(*parameter2,integerValue2);
+    Sound_Play(*arg2,iVal2);
   }
   return;
 }

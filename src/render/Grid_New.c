@@ -3,7 +3,7 @@
  *
  * Name      : Grid_New
  * Module    : render
- * Signature : uint32_t * Grid_New(int32_t parameter1,int32_t parameter2,uint32_t parameter3)
+ * Signature : uint32_t * Grid_New(int32_t arg1,int32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,51 +15,51 @@
  */
 #include "render.h"
 
-uint32_t * Grid_New(int32_t parameter1,int32_t parameter2,uint32_t parameter3)
+uint32_t * Grid_New(int32_t arg1,int32_t arg2,uint32_t arg3)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  uint32_t *unsignedPointer6;
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  uint32_t *uPtr6;
 
-  unsignedValue5 = parameter1 * parameter2;
-  unsignedValue4 = unsignedValue5 + 0x13;
-  unsignedPointer1 = (uint32_t *)Mem_Alloc(unsignedValue4,4);
-  unsignedPointer6 = unsignedPointer1;
-  for (unsignedValue3 = unsignedValue4 >> 2; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-    *unsignedPointer6 = 0;
-    unsignedPointer6 = unsignedPointer6 + 1;
+  uVal5 = arg1 * arg2;
+  uVal4 = uVal5 + 0x13;
+  uPtr1 = (uint32_t *)Mem_Alloc(uVal4,4);
+  uPtr6 = uPtr1;
+  for (uVal3 = uVal4 >> 2; uVal3 != 0; uVal3 = uVal3 - 1) {
+    *uPtr6 = 0;
+    uPtr6 = uPtr6 + 1;
   }
-  for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *(uint8_t *)unsignedPointer6 = 0;
-    unsignedPointer6 = (uint32_t *)((int32_t)unsignedPointer6 + 1);
+  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *(uint8_t *)uPtr6 = 0;
+    uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
   }
-  integerValue2 = Sprite_IsFixed(parameter3);
-  *unsignedPointer1 = (uint32_t)(integerValue2 == 0);
-  *(uint16_t *)(unsignedPointer1 + 1) = (uint16_t)parameter1;
-  *(int16_t *)((int32_t)unsignedPointer1 + 6) = (int16_t)parameter2;
-  unsignedPointer1[2] = parameter3;
-  unsignedValue4 = Mem_Alloc(parameter2 * 2,4);
-  unsignedPointer1[3] = unsignedValue4;
-  integerValue2 = 0;
-  if (0 < parameter2) {
+  iVal2 = Sprite_IsFixed(arg3);
+  *uPtr1 = (uint32_t)(iVal2 == 0);
+  *(uint16_t *)(uPtr1 + 1) = (uint16_t)arg1;
+  *(int16_t *)((int32_t)uPtr1 + 6) = (int16_t)arg2;
+  uPtr1[2] = arg3;
+  uVal4 = Mem_Alloc(arg2 * 2,4);
+  uPtr1[3] = uVal4;
+  iVal2 = 0;
+  if (0 < arg2) {
     do {
-      integerValue2 = integerValue2 + 1;
-      *(uint16_t *)((unsignedPointer1[3] - 2) + integerValue2 * 2) = 0;
-    } while (integerValue2 < parameter2);
+      iVal2 = iVal2 + 1;
+      *(uint16_t *)((uPtr1[3] - 2) + iVal2 * 2) = 0;
+    } while (iVal2 < arg2);
   }
-  if (0 < (int32_t)unsignedValue5) {
-    unsignedPointer6 = unsignedPointer1 + 4;
-    for (unsignedValue4 = unsignedValue5 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-      *unsignedPointer6 = 0;
-      unsignedPointer6 = unsignedPointer6 + 1;
+  if (0 < (int32_t)uVal5) {
+    uPtr6 = uPtr1 + 4;
+    for (uVal4 = uVal5 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+      *uPtr6 = 0;
+      uPtr6 = uPtr6 + 1;
     }
-    for (unsignedValue5 = unsignedValue5 & 3; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-      *(uint8_t *)unsignedPointer6 = 0;
-      unsignedPointer6 = (uint32_t *)((int32_t)unsignedPointer6 + 1);
+    for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
+      *(uint8_t *)uPtr6 = 0;
+      uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
     }
   }
-  return unsignedPointer1;
+  return uPtr1;
 }

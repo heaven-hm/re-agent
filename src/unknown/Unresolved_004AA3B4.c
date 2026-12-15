@@ -17,15 +17,15 @@
 
 void Unresolved_004AA3B4(void)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
+  int32_t iVal1;
+  uint32_t *uPtr2;
 
-  unsignedPointer2 = &globalData_00c32320;
-  for (integerValue1 = 0x40; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *unsignedPointer2 = 0;
-    unsignedPointer2 = unsignedPointer2 + 1;
+  uPtr2 = &globalData_00c32320;
+  for (iVal1 = 0x40; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *uPtr2 = 0;
+    uPtr2 = uPtr2 + 1;
   }
-  *(uint8_t *)unsignedPointer2 = 0;
+  *(uint8_t *)uPtr2 = 0;
   globalData_00c32200 = 0;
   globalData_00c3221c = 0;
   globalData_00c32424 = 0;

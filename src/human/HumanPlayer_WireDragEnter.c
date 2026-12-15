@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WireDragEnter
  * Module    : human
- * Signature : void HumanPlayer_WireDragEnter(int32_t parameter1,int32_t parameter2)
+ * Signature : void HumanPlayer_WireDragEnter(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "human.h"
 
-void HumanPlayer_WireDragEnter(int32_t parameter1,int32_t parameter2)
+void HumanPlayer_WireDragEnter(int32_t arg1,int32_t arg2)
 {
-  *(uint8_t *)(parameter2 + 0x33d) = 0;
-  Human_PlayAnimSlot(parameter2,*(uint32_t *)(parameter1 + 0x10),0);
-  HumanPlayer_SetWeaponAnim(parameter2,0);
-  *(uint32_t *)(parameter2 + 0xd98) = 0xbf800000;
-  *(CodePointer **)(parameter1 + 0x14) = HumanPlayer_WireDragUpdate;
+  *(uint8_t *)(arg2 + 0x33d) = 0;
+  Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0);
+  HumanPlayer_SetWeaponAnim(arg2,0);
+  *(uint32_t *)(arg2 + 0xd98) = 0xbf800000;
+  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_WireDragUpdate;
   return;
 }

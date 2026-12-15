@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_ParamChangedHandler
  * Module    : fx
- * Signature : void RainObj_ParamChangedHandler(int32_t parameter1)
+ * Signature : void RainObj_ParamChangedHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,51 +15,51 @@
  */
 #include "fx.h"
 
-void RainObj_ParamChangedHandler(int32_t parameter1)
+void RainObj_ParamChangedHandler(int32_t arg1)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t *unsignedPointer5;
-  uint32_t stackArray_18 [6];
+  float fVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  uint32_t *uPtr5;
+  uint32_t stackArr_18 [6];
 
-  floatValue1 = *(float *)(parameter1 + 0x2c98);
-  integerValue2 = *(int32_t *)(parameter1 + 0x2cb0);
-  stackArray_18[0] = 0;
-  stackArray_18[1] = 0;
-  stackArray_18[2] = 0;
-  stackArray_18[3] = 0;
-  stackArray_18[4] = 0;
-  stackArray_18[5] = 0;
-  unsignedPointer4 = stackArray_18;
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x2c08);
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer5 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  fVal1 = *(float *)(arg1 + 0x2c98);
+  iVal2 = *(int32_t *)(arg1 + 0x2cb0);
+  stackArr_18[0] = 0;
+  stackArr_18[1] = 0;
+  stackArr_18[2] = 0;
+  stackArr_18[3] = 0;
+  stackArr_18[4] = 0;
+  stackArr_18[5] = 0;
+  uPtr4 = stackArr_18;
+  uPtr5 = (uint32_t *)(arg1 + 0x2c08);
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr5 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr5 = uPtr5 + 1;
   }
-  *(float *)(parameter1 + 0x2c7c) = floatValue1 * 4096.0 * 0.14285715;
-  *(uint32_t *)(parameter1 + 0x2c60) = 0x42d00000;
-  *(uint32_t *)(parameter1 + 0x2c64) = 0x42e00000;
-  *(uint32_t *)(parameter1 + 0x2c68) = 0x42fe0000;
-  *(uint32_t *)(parameter1 + 0x2c8c) = 0x3e20d97c;
-  *(uint32_t *)(parameter1 + 0x2c90) = 0x45aaaaab;
-  *(uint32_t *)(parameter1 + 0x2c80) = 0x3fc00000;
-  *(uint32_t *)(parameter1 + 0x2c88) = 0x40000000;
-  if (integerValue2 == 0) {
-    RainObj_AllocDrops(parameter1);
-    if (*(int32_t *)(parameter1 + 0x2cb0) == 0) goto label_004f7fde;
+  *(float *)(arg1 + 0x2c7c) = fVal1 * 4096.0 * 0.14285715;
+  *(uint32_t *)(arg1 + 0x2c60) = 0x42d00000;
+  *(uint32_t *)(arg1 + 0x2c64) = 0x42e00000;
+  *(uint32_t *)(arg1 + 0x2c68) = 0x42fe0000;
+  *(uint32_t *)(arg1 + 0x2c8c) = 0x3e20d97c;
+  *(uint32_t *)(arg1 + 0x2c90) = 0x45aaaaab;
+  *(uint32_t *)(arg1 + 0x2c80) = 0x3fc00000;
+  *(uint32_t *)(arg1 + 0x2c88) = 0x40000000;
+  if (iVal2 == 0) {
+    RainObj_AllocDrops(arg1);
+    if (*(int32_t *)(arg1 + 0x2cb0) == 0) goto label_004f7fde;
   }
-  DynCube_ListRemove(globalData_00a44344,parameter1,0);
-  *(uint32_t *)(parameter1 + 0x2cb0) = 0;
+  DynCube_ListRemove(globalData_00a44344,arg1,0);
+  *(uint32_t *)(arg1 + 0x2cb0) = 0;
 label_004f7fde:
-  DynCubeObj_ClearRenderData(parameter1);
-  DynCube_ListAdd(globalData_00a44344,parameter1,0);
-  *(uint32_t *)(parameter1 + 0x2cb0) = 1;
+  DynCubeObj_ClearRenderData(arg1);
+  DynCube_ListAdd(globalData_00a44344,arg1,0);
+  *(uint32_t *)(arg1 + 0x2cb0) = 1;
   globalData_00a76c9c = globalData_00a76c9c + 0x4290;
-  VarString_Bind(parameter1 + 0x2cb8,parameter1);
-  RainObj_PlaceCells(parameter1);
-  *(uint32_t *)(parameter1 + 0x2d08) = 0;
+  VarString_Bind(arg1 + 0x2cb8,arg1);
+  RainObj_PlaceCells(arg1);
+  *(uint32_t *)(arg1 + 0x2d08) = 0;
   return;
 }

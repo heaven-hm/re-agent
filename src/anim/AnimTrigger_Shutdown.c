@@ -17,20 +17,20 @@
 
 void AnimTrigger_Shutdown(void)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
+  int32_t *ptrVal1;
+  int32_t iVal2;
 
-  integerValue2 = 0;
+  iVal2 = 0;
   if (0 < globalData_00a5ef84) {
-    pointerValue1 = &globalData_00a5ec88;
+    ptrVal1 = &globalData_00a5ec88;
     do {
-      if (*pointerValue1 != 0) {
-        Mem_Free(*pointerValue1);
-        *pointerValue1 = 0;
+      if (*ptrVal1 != 0) {
+        Mem_Free(*ptrVal1);
+        *ptrVal1 = 0;
       }
-      integerValue2 = integerValue2 + 1;
-      pointerValue1 = pointerValue1 + 3;
-    } while (integerValue2 < globalData_00a5ef84);
+      iVal2 = iVal2 + 1;
+      ptrVal1 = ptrVal1 + 3;
+    } while (iVal2 < globalData_00a5ef84);
   }
   TaskEvent_Free(((uint32_t)(((uint64_t)((int3)((uint32_t)globalData_00a5ef84 >> 8)) << 8) | ((uint64_t)(globalData_0054db80) & 0xFFULL))));
   globalData_0054db80 = 0xff;

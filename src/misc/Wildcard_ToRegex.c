@@ -3,7 +3,7 @@
  *
  * Name      : Wildcard_ToRegex
  * Module    : misc
- * Signature : void Wildcard_ToRegex(uint8_t *parameter1,char *parameter2)
+ * Signature : void Wildcard_ToRegex(uint8_t *arg1,char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "misc.h"
 
-void Wildcard_ToRegex(uint8_t *parameter1,char *parameter2)
+void Wildcard_ToRegex(uint8_t *arg1,char *arg2)
 {
-  char characterValue1;
-  int32_t integerValue2;
+  char cVal1;
+  int32_t iVal2;
 
-  integerValue2 = 1;
-  *parameter1 = 0x5e;
-  characterValue1 = *parameter2;
+  iVal2 = 1;
+  *arg1 = 0x5e;
+  cVal1 = *arg2;
   do {
-    if (characterValue1 == '\0') {
-      parameter1[integerValue2] = 0x24;
-      parameter1[integerValue2 + 1] = 0;
+    if (cVal1 == '\0') {
+      arg1[iVal2] = 0x24;
+      arg1[iVal2 + 1] = 0;
       return;
     }
-    switch(*parameter2) {
+    switch(*arg2) {
     case '$':
     case '(':
     case ')':
     case '^':
-      parameter1[integerValue2] = 0x2f;
-      parameter1[integerValue2 + 1] = *parameter2;
-      integerValue2 = integerValue2 + 2;
-      parameter2 = parameter2 + 1;
+      arg1[iVal2] = 0x2f;
+      arg1[iVal2 + 1] = *arg2;
+      iVal2 = iVal2 + 2;
+      arg2 = arg2 + 1;
       goto label_004b0953;
     case '*':
-      parameter1[integerValue2] = 0x2e;
-      integerValue2 = integerValue2 + 1;
-      parameter1[integerValue2] = 0x2a;
+      arg1[iVal2] = 0x2e;
+      iVal2 = iVal2 + 1;
+      arg1[iVal2] = 0x2a;
       break;
     case '.':
-      parameter1[integerValue2] = 0x2f;
-      integerValue2 = integerValue2 + 1;
+      arg1[iVal2] = 0x2f;
+      iVal2 = iVal2 + 1;
     case '?':
-      parameter1[integerValue2] = 0x2e;
+      arg1[iVal2] = 0x2e;
       break;
     case '/':
     case '\\':
-      parameter1[integerValue2] = *parameter2;
-      integerValue2 = integerValue2 + 1;
-      parameter2 = parameter2 + 1;
+      arg1[iVal2] = *arg2;
+      iVal2 = iVal2 + 1;
+      arg2 = arg2 + 1;
     default:
-      parameter1[integerValue2] = *parameter2;
+      arg1[iVal2] = *arg2;
     }
-    integerValue2 = integerValue2 + 1;
+    iVal2 = iVal2 + 1;
 label_004b0953:
-    characterValue1 = parameter2[1];
-    parameter2 = parameter2 + 1;
+    cVal1 = arg2[1];
+    arg2 = arg2 + 1;
   } while( true );
 }

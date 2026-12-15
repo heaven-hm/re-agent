@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_AddFormat
  * Module    : core
- * Signature : uint32_t D3DTex_AddFormat(uint32_t *parameter1)
+ * Signature : uint32_t D3DTex_AddFormat(uint32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,91 +15,91 @@
  */
 #include "core.h"
 
-uint32_t D3DTex_AddFormat(uint32_t *parameter1)
+uint32_t D3DTex_AddFormat(uint32_t *arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  uint32_t *unsignedPointer6;
-  uint32_t *unsignedPointer7;
-  int32_t integerValue8;
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  uint32_t *uPtr6;
+  uint32_t *uPtr7;
+  int32_t iVal8;
 
-  integerValue3 = globalData_00a7cebc;
-  if ((((0x10 < (uint32_t)parameter1[3]) || ((parameter1[1] & 0x40) == 0)) || (integerValue4 = 0, parameter1[4] == 0)) ||
-     (((parameter1[5] == 0 || (parameter1[6] == 0)) || ((parameter1[1] & 0xffffffbe) != 0)))) {
+  iVal3 = globalData_00a7cebc;
+  if ((((0x10 < (uint32_t)arg1[3]) || ((arg1[1] & 0x40) == 0)) || (iVal4 = 0, arg1[4] == 0)) ||
+     (((arg1[5] == 0 || (arg1[6] == 0)) || ((arg1[1] & 0xffffffbe) != 0)))) {
     return 1;
   }
-  integerValue1 = globalData_00a7cebc * 0x44;
-  unsignedPointer6 = parameter1;
-  unsignedPointer7 = &globalData_00a7c140 + globalData_00a7cebc * 0x11;
+  iVal1 = globalData_00a7cebc * 0x44;
+  uPtr6 = arg1;
+  uPtr7 = &globalData_00a7c140 + globalData_00a7cebc * 0x11;
   globalData_00a7cebc = globalData_00a7cebc + 1;
-  for (integerValue5 = 8; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-    *unsignedPointer7 = *unsignedPointer6;
-    unsignedPointer6 = unsignedPointer6 + 1;
-    unsignedPointer7 = unsignedPointer7 + 1;
+  for (iVal5 = 8; iVal5 != 0; iVal5 = iVal5 + -1) {
+    *uPtr7 = *uPtr6;
+    uPtr6 = uPtr6 + 1;
+    uPtr7 = uPtr7 + 1;
   }
-  unsignedValue2 = parameter1[7];
-  if (unsignedValue2 == 0) {
-    *(uint32_t *)(&globalData_00a7c160 + integerValue1) = 0;
+  uVal2 = arg1[7];
+  if (uVal2 == 0) {
+    *(uint32_t *)(&globalData_00a7c160 + iVal1) = 0;
   }
   else {
-    integerValue4 = 0;
-    if (unsignedValue2 != 0) {
-      for (; (unsignedValue2 >> integerValue4 & 1) == 0; integerValue4 = integerValue4 + 1) {
+    iVal4 = 0;
+    if (uVal2 != 0) {
+      for (; (uVal2 >> iVal4 & 1) == 0; iVal4 = iVal4 + 1) {
       }
     }
-    *(int32_t *)(&globalData_00a7c160 + integerValue1) = integerValue4;
-    integerValue4 = 0x1f;
-    if (parameter1[7] != 0) {
-      for (; (uint32_t)parameter1[7] >> integerValue4 == 0; integerValue4 = integerValue4 + -1) {
+    *(int32_t *)(&globalData_00a7c160 + iVal1) = iVal4;
+    iVal4 = 0x1f;
+    if (arg1[7] != 0) {
+      for (; (uint32_t)arg1[7] >> iVal4 == 0; iVal4 = iVal4 + -1) {
       }
     }
-    integerValue4 = (integerValue4 - *(int32_t *)(&globalData_00a7c160 + integerValue1)) + 1;
+    iVal4 = (iVal4 - *(int32_t *)(&globalData_00a7c160 + iVal1)) + 1;
   }
-  (&globalData_00a7c170)[integerValue3 * 0x11] = integerValue4;
-  integerValue4 = 0;
-  if (parameter1[4] != 0) {
-    for (; ((uint32_t)parameter1[4] >> integerValue4 & 1) == 0; integerValue4 = integerValue4 + 1) {
+  (&globalData_00a7c170)[iVal3 * 0x11] = iVal4;
+  iVal4 = 0;
+  if (arg1[4] != 0) {
+    for (; ((uint32_t)arg1[4] >> iVal4 & 1) == 0; iVal4 = iVal4 + 1) {
     }
   }
-  *(int32_t *)(&globalData_00a7c164 + integerValue1) = integerValue4;
-  integerValue4 = 0;
-  if (parameter1[5] != 0) {
-    for (; ((uint32_t)parameter1[5] >> integerValue4 & 1) == 0; integerValue4 = integerValue4 + 1) {
+  *(int32_t *)(&globalData_00a7c164 + iVal1) = iVal4;
+  iVal4 = 0;
+  if (arg1[5] != 0) {
+    for (; ((uint32_t)arg1[5] >> iVal4 & 1) == 0; iVal4 = iVal4 + 1) {
     }
   }
-  *(int32_t *)(&globalData_00a7c168 + integerValue1) = integerValue4;
-  integerValue4 = 0;
-  if (parameter1[6] != 0) {
-    for (; ((uint32_t)parameter1[6] >> integerValue4 & 1) == 0; integerValue4 = integerValue4 + 1) {
+  *(int32_t *)(&globalData_00a7c168 + iVal1) = iVal4;
+  iVal4 = 0;
+  if (arg1[6] != 0) {
+    for (; ((uint32_t)arg1[6] >> iVal4 & 1) == 0; iVal4 = iVal4 + 1) {
     }
   }
-  *(int32_t *)(&globalData_00a7c16c + integerValue1) = integerValue4;
-  integerValue4 = 0x1f;
-  if (parameter1[4] != 0) {
-    for (; (uint32_t)parameter1[4] >> integerValue4 == 0; integerValue4 = integerValue4 + -1) {
+  *(int32_t *)(&globalData_00a7c16c + iVal1) = iVal4;
+  iVal4 = 0x1f;
+  if (arg1[4] != 0) {
+    for (; (uint32_t)arg1[4] >> iVal4 == 0; iVal4 = iVal4 + -1) {
     }
   }
-  *(int32_t *)(&globalData_00a7c174 + integerValue1) = integerValue4;
-  integerValue4 = 0x1f;
-  if (parameter1[5] != 0) {
-    for (; (uint32_t)parameter1[5] >> integerValue4 == 0; integerValue4 = integerValue4 + -1) {
+  *(int32_t *)(&globalData_00a7c174 + iVal1) = iVal4;
+  iVal4 = 0x1f;
+  if (arg1[5] != 0) {
+    for (; (uint32_t)arg1[5] >> iVal4 == 0; iVal4 = iVal4 + -1) {
     }
   }
-  *(int32_t *)(&globalData_00a7c178 + integerValue1) = integerValue4;
-  integerValue4 = 0x1f;
-  if (parameter1[6] != 0) {
-    for (; (uint32_t)parameter1[6] >> integerValue4 == 0; integerValue4 = integerValue4 + -1) {
+  *(int32_t *)(&globalData_00a7c178 + iVal1) = iVal4;
+  iVal4 = 0x1f;
+  if (arg1[6] != 0) {
+    for (; (uint32_t)arg1[6] >> iVal4 == 0; iVal4 = iVal4 + -1) {
     }
   }
-  integerValue8 = *(int32_t *)(&globalData_00a7c174 + integerValue1) + (1 - *(int32_t *)(&globalData_00a7c164 + integerValue1));
-  *(int32_t *)(&globalData_00a7c174 + integerValue1) = integerValue8;
-  integerValue5 = *(int32_t *)(&globalData_00a7c178 + integerValue1) + (1 - *(int32_t *)(&globalData_00a7c168 + integerValue1));
-  integerValue4 = (integerValue4 - *(int32_t *)(&globalData_00a7c16c + integerValue1)) + 1;
-  *(int32_t *)(&globalData_00a7c17c + integerValue1) = integerValue4;
-  *(int32_t *)(&globalData_00a7c178 + integerValue1) = integerValue5;
-  (&globalData_00a7c180)[integerValue3 * 0x11] = integerValue4 + integerValue5 + integerValue8;
+  iVal8 = *(int32_t *)(&globalData_00a7c174 + iVal1) + (1 - *(int32_t *)(&globalData_00a7c164 + iVal1));
+  *(int32_t *)(&globalData_00a7c174 + iVal1) = iVal8;
+  iVal5 = *(int32_t *)(&globalData_00a7c178 + iVal1) + (1 - *(int32_t *)(&globalData_00a7c168 + iVal1));
+  iVal4 = (iVal4 - *(int32_t *)(&globalData_00a7c16c + iVal1)) + 1;
+  *(int32_t *)(&globalData_00a7c17c + iVal1) = iVal4;
+  *(int32_t *)(&globalData_00a7c178 + iVal1) = iVal5;
+  (&globalData_00a7c180)[iVal3 * 0x11] = iVal4 + iVal5 + iVal8;
   return 1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_Changed
  * Module    : menu
- * Signature : void InputBox_Changed(int32_t parameter1,uint32_t parameter2)
+ * Signature : void InputBox_Changed(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "menu.h"
 
-void InputBox_Changed(int32_t parameter1,uint32_t parameter2)
+void InputBox_Changed(int32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
+  uint32_t uVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
 
-  VarString_Bind(parameter1 + 0xa4,parameter1);
-  VarString_Bind(parameter1 + 0xf4,parameter1);
-  VarString_Bind(parameter1 + 0x144,parameter1);
-  if (*(int32_t *)(parameter1 + 0x19c) != 0) {
-    Text_Free(*(int32_t *)(parameter1 + 0x19c));
-    *(uint32_t *)(parameter1 + 0x19c) = 0;
+  VarString_Bind(arg1 + 0xa4,arg1);
+  VarString_Bind(arg1 + 0xf4,arg1);
+  VarString_Bind(arg1 + 0x144,arg1);
+  if (*(int32_t *)(arg1 + 0x19c) != 0) {
+    Text_Free(*(int32_t *)(arg1 + 0x19c));
+    *(uint32_t *)(arg1 + 0x19c) = 0;
   }
-  unsignedValue1 = Param_GetChangedEvent();
-  unsignedValue2 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue1 & 0xff) * 0x180 + (unsignedValue2 & 0xffff)])(parameter1,parameter2);
-  integerValue3 = MenuManager_FindFont(*(uint32_t *)(parameter1 + 0x44),string_font1_fnt_0053b574);
-  *(int32_t *)(parameter1 + 0x198) = integerValue3;
-  if (integerValue3 != 0) {
-    unsignedValue4 = Text_New(integerValue3,0,0,&globalData_00567c74);
-    *(uint32_t *)(parameter1 + 0x19c) = unsignedValue4;
+  uVal1 = Param_GetChangedEvent();
+  uVal2 = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal1 & 0xff) * 0x180 + (uVal2 & 0xffff)])(arg1,arg2);
+  iVal3 = MenuManager_FindFont(*(uint32_t *)(arg1 + 0x44),string_font1_fnt_0053b574);
+  *(int32_t *)(arg1 + 0x198) = iVal3;
+  if (iVal3 != 0) {
+    uVal4 = Text_New(iVal3,0,0,&globalData_00567c74);
+    *(uint32_t *)(arg1 + 0x19c) = uVal4;
   }
   return;
 }

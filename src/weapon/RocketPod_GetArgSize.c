@@ -3,7 +3,7 @@
  *
  * Name      : RocketPod_GetArgSize
  * Module    : weapon
- * Signature : void RocketPod_GetArgSize(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void RocketPod_GetArgSize(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "weapon.h"
 
-void RocketPod_GetArgSize(uint32_t parameter1,uint32_t *parameter2)
+void RocketPod_GetArgSize(uint32_t arg1,uint32_t *arg2)
 {
-  *parameter2 = 4;
+  *arg2 = 4;
   return;
 }

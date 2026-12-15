@@ -3,7 +3,7 @@
  *
  * Name      : WeatherWaterSky_Invoke6
  * Module    : fx
- * Signature : void WeatherWaterSky_Invoke6(uint32_t *parameter1)
+ * Signature : void WeatherWaterSky_Invoke6(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-void WeatherWaterSky_Invoke6(uint32_t *parameter1)
+void WeatherWaterSky_Invoke6(uint32_t *arg1)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  if (*(char *)(parameter1 + 2) == '\0') {
-    integerValue1 = Unresolved_004A5BB0(*parameter1,globalData_00a83b24);
-    if (integerValue1 != 0) {
+  if (*(char *)(arg1 + 2) == '\0') {
+    iVal1 = Unresolved_004A5BB0(*arg1,globalData_00a83b24);
+    if (iVal1 != 0) {
       globalData_00a83978 = 1;
     }
   }

@@ -3,7 +3,7 @@
  *
  * Name      : SoundList_Find
  * Module    : sound
- * Signature : uint32_t * SoundList_Find(int32_t parameter1,int32_t parameter2,int32_t parameter3)
+ * Signature : uint32_t * SoundList_Find(int32_t arg1,int32_t arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "sound.h"
 
-uint32_t * SoundList_Find(int32_t parameter1,int32_t parameter2,int32_t parameter3)
+uint32_t * SoundList_Find(int32_t arg1,int32_t arg2,int32_t arg3)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
 
-  unsignedPointer1 = *(uint32_t **)(parameter1 + parameter2 * 0xc);
-  unsignedPointer2 = (uint32_t *)*unsignedPointer1;
+  uPtr1 = *(uint32_t **)(arg1 + arg2 * 0xc);
+  uPtr2 = (uint32_t *)*uPtr1;
   while( true ) {
-    if (unsignedPointer2 == (uint32_t *)0x0) {
+    if (uPtr2 == (uint32_t *)0x0) {
       return (uint32_t *)0x0;
     }
-    if (unsignedPointer1[3] == parameter3) break;
-    unsignedPointer1 = unsignedPointer2;
-    unsignedPointer2 = (uint32_t *)*unsignedPointer2;
+    if (uPtr1[3] == arg3) break;
+    uPtr1 = uPtr2;
+    uPtr2 = (uint32_t *)*uPtr2;
   }
-  return unsignedPointer1;
+  return uPtr1;
 }

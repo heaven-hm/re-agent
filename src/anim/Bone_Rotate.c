@@ -3,7 +3,7 @@
  *
  * Name      : Bone_Rotate
  * Module    : anim
- * Signature : void Bone_Rotate(int32_t parameter1,float *parameter2,int32_t parameter3,int32_t parameter4,int32_t parameter5)
+ * Signature : void Bone_Rotate(int32_t arg1,float *arg2,int32_t arg3,int32_t arg4,int32_t arg5)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,151 +15,151 @@
  */
 #include "anim.h"
 
-void Bone_Rotate(int32_t parameter1,float *parameter2,int32_t parameter3,int32_t parameter4,int32_t parameter5)
+void Bone_Rotate(int32_t arg1,float *arg2,int32_t arg3,int32_t arg4,int32_t arg5)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  float floatValue8;
-  float floatValue9;
-  float floatValue10;
-  float floatValue11;
-  float floatValue12;
-  float floatValue13;
-  float floatValue14;
-  int32_t integerValue15;
-  int32_t integerValue16;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  float fVal6;
+  float fVal7;
+  float fVal8;
+  float fVal9;
+  float fVal10;
+  float fVal11;
+  float fVal12;
+  float fVal13;
+  float fVal14;
+  int32_t iVal15;
+  int32_t iVal16;
 
-  integerValue16 = *(int32_t *)(parameter1 + 0x74);
-  if (parameter3 < parameter4) {
-    floatValue1 = *(float *)(parameter1 + 0x50);
-    floatValue2 = *(float *)(parameter1 + 0x54);
-    floatValue3 = parameter2[2];
-    floatValue4 = parameter2[1];
-    floatValue5 = parameter2[3];
-    floatValue6 = *parameter2;
-    floatValue7 = *(float *)(parameter1 + 0x4c);
-    floatValue8 = parameter2[1];
-    floatValue9 = parameter2[2];
-    floatValue10 = (*(float *)(parameter1 + 0x50) + *(float *)(parameter1 + 0x4c)) * (*parameter2 + parameter2[2]);
-    floatValue14 = (parameter2[3] + parameter2[1]) * (*(float *)(parameter1 + 0x58) - *(float *)(parameter1 + 0x54));
-    floatValue11 = (*(float *)(parameter1 + 0x58) + *(float *)(parameter1 + 0x54)) * (parameter2[3] - parameter2[1]);
-    floatValue12 = floatValue11 + floatValue14 + floatValue10;
-    floatValue13 = ((parameter2[2] - *parameter2) * (*(float *)(parameter1 + 0x4c) - *(float *)(parameter1 + 0x50)) +
-             floatValue12) * 0.5;
-    *(float *)(parameter1 + 0x4c) =
-         ((parameter2[3] + *parameter2) * (*(float *)(parameter1 + 0x58) + *(float *)(parameter1 + 0x4c)) +
-         floatValue13) - floatValue12;
-    floatValue11 = (floatValue13 + (*(float *)(parameter1 + 0x54) + *(float *)(parameter1 + 0x50)) * (floatValue5 - floatValue6))
-             - floatValue11;
-    *(float *)(parameter1 + 0x50) = floatValue11;
-    floatValue14 = (floatValue13 + (floatValue8 + floatValue9) * (*(float *)(parameter1 + 0x58) - floatValue7)) - floatValue14;
-    *(float *)(parameter1 + 0x54) = floatValue14;
-    floatValue10 = ((floatValue3 - floatValue4) * (floatValue1 - floatValue2) + floatValue13) - floatValue10;
-    *(float *)(parameter1 + 0x58) = floatValue10;
-    integerValue15 = *(int32_t *)(parameter1 + 0x5c) + (int32_t)parameter2[4] + 1;
-    *(int32_t *)(parameter1 + 0x5c) = integerValue15;
-    if (1000 < integerValue15) {
-      *(uint32_t *)(parameter1 + 0x5c) = 0;
-      floatValue1 = 1.0 / SQRT(*(float *)(parameter1 + 0x4c) * *(float *)(parameter1 + 0x4c) +
-                         floatValue11 * floatValue11 + floatValue14 * floatValue14 + floatValue10 * floatValue10);
-      *(float *)(parameter1 + 0x4c) = *(float *)(parameter1 + 0x4c) * floatValue1;
-      *(float *)(parameter1 + 0x50) = floatValue11 * floatValue1;
-      *(float *)(parameter1 + 0x54) = floatValue14 * floatValue1;
-      *(float *)(parameter1 + 0x58) = floatValue10 * floatValue1;
+  iVal16 = *(int32_t *)(arg1 + 0x74);
+  if (arg3 < arg4) {
+    fVal1 = *(float *)(arg1 + 0x50);
+    fVal2 = *(float *)(arg1 + 0x54);
+    fVal3 = arg2[2];
+    fVal4 = arg2[1];
+    fVal5 = arg2[3];
+    fVal6 = *arg2;
+    fVal7 = *(float *)(arg1 + 0x4c);
+    fVal8 = arg2[1];
+    fVal9 = arg2[2];
+    fVal10 = (*(float *)(arg1 + 0x50) + *(float *)(arg1 + 0x4c)) * (*arg2 + arg2[2]);
+    fVal14 = (arg2[3] + arg2[1]) * (*(float *)(arg1 + 0x58) - *(float *)(arg1 + 0x54));
+    fVal11 = (*(float *)(arg1 + 0x58) + *(float *)(arg1 + 0x54)) * (arg2[3] - arg2[1]);
+    fVal12 = fVal11 + fVal14 + fVal10;
+    fVal13 = ((arg2[2] - *arg2) * (*(float *)(arg1 + 0x4c) - *(float *)(arg1 + 0x50)) +
+             fVal12) * 0.5;
+    *(float *)(arg1 + 0x4c) =
+         ((arg2[3] + *arg2) * (*(float *)(arg1 + 0x58) + *(float *)(arg1 + 0x4c)) +
+         fVal13) - fVal12;
+    fVal11 = (fVal13 + (*(float *)(arg1 + 0x54) + *(float *)(arg1 + 0x50)) * (fVal5 - fVal6))
+             - fVal11;
+    *(float *)(arg1 + 0x50) = fVal11;
+    fVal14 = (fVal13 + (fVal8 + fVal9) * (*(float *)(arg1 + 0x58) - fVal7)) - fVal14;
+    *(float *)(arg1 + 0x54) = fVal14;
+    fVal10 = ((fVal3 - fVal4) * (fVal1 - fVal2) + fVal13) - fVal10;
+    *(float *)(arg1 + 0x58) = fVal10;
+    iVal15 = *(int32_t *)(arg1 + 0x5c) + (int32_t)arg2[4] + 1;
+    *(int32_t *)(arg1 + 0x5c) = iVal15;
+    if (1000 < iVal15) {
+      *(uint32_t *)(arg1 + 0x5c) = 0;
+      fVal1 = 1.0 / SQRT(*(float *)(arg1 + 0x4c) * *(float *)(arg1 + 0x4c) +
+                         fVal11 * fVal11 + fVal14 * fVal14 + fVal10 * fVal10);
+      *(float *)(arg1 + 0x4c) = *(float *)(arg1 + 0x4c) * fVal1;
+      *(float *)(arg1 + 0x50) = fVal11 * fVal1;
+      *(float *)(arg1 + 0x54) = fVal14 * fVal1;
+      *(float *)(arg1 + 0x58) = fVal10 * fVal1;
     }
-    if (integerValue16 != 0) {
-      floatValue2 = -*(float *)(integerValue16 + 0x4c);
-      floatValue8 = -*(float *)(integerValue16 + 0x50);
-      floatValue9 = -*(float *)(integerValue16 + 0x54);
-      floatValue1 = *(float *)(integerValue16 + 0x58);
-      integerValue15 = *(int32_t *)(integerValue16 + 0x5c);
-      floatValue4 = (*(float *)(parameter1 + 0x50) + *(float *)(parameter1 + 0x4c)) * (floatValue9 + floatValue2);
-      floatValue7 = (floatValue1 + floatValue8) * (*(float *)(parameter1 + 0x58) - *(float *)(parameter1 + 0x54));
-      floatValue3 = (floatValue1 - floatValue8) * (*(float *)(parameter1 + 0x58) + *(float *)(parameter1 + 0x54));
-      floatValue5 = floatValue3 + floatValue7 + floatValue4;
-      floatValue6 = ((*(float *)(parameter1 + 0x4c) - *(float *)(parameter1 + 0x50)) * (floatValue9 - floatValue2) + floatValue5)
+    if (iVal16 != 0) {
+      fVal2 = -*(float *)(iVal16 + 0x4c);
+      fVal8 = -*(float *)(iVal16 + 0x50);
+      fVal9 = -*(float *)(iVal16 + 0x54);
+      fVal1 = *(float *)(iVal16 + 0x58);
+      iVal15 = *(int32_t *)(iVal16 + 0x5c);
+      fVal4 = (*(float *)(arg1 + 0x50) + *(float *)(arg1 + 0x4c)) * (fVal9 + fVal2);
+      fVal7 = (fVal1 + fVal8) * (*(float *)(arg1 + 0x58) - *(float *)(arg1 + 0x54));
+      fVal3 = (fVal1 - fVal8) * (*(float *)(arg1 + 0x58) + *(float *)(arg1 + 0x54));
+      fVal5 = fVal3 + fVal7 + fVal4;
+      fVal6 = ((*(float *)(arg1 + 0x4c) - *(float *)(arg1 + 0x50)) * (fVal9 - fVal2) + fVal5)
               * 0.5;
-      floatValue5 = ((floatValue1 + floatValue2) * (*(float *)(parameter1 + 0x58) + *(float *)(parameter1 + 0x4c)) + floatValue6)
-              - floatValue5;
-      *(float *)(parameter1 + 0x60) = floatValue5;
-      floatValue3 = ((floatValue1 - floatValue2) * (*(float *)(parameter1 + 0x54) + *(float *)(parameter1 + 0x50)) + floatValue6)
-              - floatValue3;
-      *(float *)(parameter1 + 100) = floatValue3;
-      floatValue7 = ((floatValue9 + floatValue8) * (*(float *)(parameter1 + 0x58) - *(float *)(parameter1 + 0x4c)) + floatValue6)
-              - floatValue7;
-      *(float *)(parameter1 + 0x68) = floatValue7;
-      integerValue15 = *(int32_t *)(parameter1 + 0x5c) + 1 + integerValue15;
-      *(int32_t *)(parameter1 + 0x70) = integerValue15;
-      floatValue4 = ((floatValue9 - floatValue8) * (*(float *)(parameter1 + 0x50) - *(float *)(parameter1 + 0x54)) + floatValue6)
-              - floatValue4;
-      *(float *)(parameter1 + 0x6c) = floatValue4;
-      if (1000 < integerValue15) {
-        *(uint32_t *)(parameter1 + 0x70) = 0;
-        floatValue1 = 1.0 / SQRT(floatValue5 * floatValue5 + floatValue3 * floatValue3 + floatValue7 * floatValue7 + floatValue4 * floatValue4);
-        *(float *)(parameter1 + 0x60) = floatValue5 * floatValue1;
-        *(float *)(parameter1 + 100) = floatValue3 * floatValue1;
-        *(float *)(parameter1 + 0x68) = floatValue7 * floatValue1;
-        *(float *)(parameter1 + 0x6c) = floatValue4 * floatValue1;
+      fVal5 = ((fVal1 + fVal2) * (*(float *)(arg1 + 0x58) + *(float *)(arg1 + 0x4c)) + fVal6)
+              - fVal5;
+      *(float *)(arg1 + 0x60) = fVal5;
+      fVal3 = ((fVal1 - fVal2) * (*(float *)(arg1 + 0x54) + *(float *)(arg1 + 0x50)) + fVal6)
+              - fVal3;
+      *(float *)(arg1 + 100) = fVal3;
+      fVal7 = ((fVal9 + fVal8) * (*(float *)(arg1 + 0x58) - *(float *)(arg1 + 0x4c)) + fVal6)
+              - fVal7;
+      *(float *)(arg1 + 0x68) = fVal7;
+      iVal15 = *(int32_t *)(arg1 + 0x5c) + 1 + iVal15;
+      *(int32_t *)(arg1 + 0x70) = iVal15;
+      fVal4 = ((fVal9 - fVal8) * (*(float *)(arg1 + 0x50) - *(float *)(arg1 + 0x54)) + fVal6)
+              - fVal4;
+      *(float *)(arg1 + 0x6c) = fVal4;
+      if (1000 < iVal15) {
+        *(uint32_t *)(arg1 + 0x70) = 0;
+        fVal1 = 1.0 / SQRT(fVal5 * fVal5 + fVal3 * fVal3 + fVal7 * fVal7 + fVal4 * fVal4);
+        *(float *)(arg1 + 0x60) = fVal5 * fVal1;
+        *(float *)(arg1 + 100) = fVal3 * fVal1;
+        *(float *)(arg1 + 0x68) = fVal7 * fVal1;
+        *(float *)(arg1 + 0x6c) = fVal4 * fVal1;
       }
     }
-    floatValue1 = *(float *)(parameter1 + 0x4c) * *(float *)(parameter1 + 0x4c);
-    *(uint32_t *)(parameter1 + 0x48) = *(uint32_t *)(parameter1 + 0x5c);
-    floatValue2 = *(float *)(parameter1 + 0x50) * *(float *)(parameter1 + 0x4c);
-    floatValue2 = floatValue2 + floatValue2;
-    floatValue4 = *(float *)(parameter1 + 0x54) * *(float *)(parameter1 + 0x4c);
-    floatValue4 = floatValue4 + floatValue4;
-    floatValue5 = *(float *)(parameter1 + 0x58) * *(float *)(parameter1 + 0x4c);
-    floatValue5 = floatValue5 + floatValue5;
-    floatValue6 = *(float *)(parameter1 + 0x50) * *(float *)(parameter1 + 0x50);
-    floatValue6 = floatValue6 + floatValue6;
-    floatValue7 = *(float *)(parameter1 + 0x54) * *(float *)(parameter1 + 0x50);
-    floatValue7 = floatValue7 + floatValue7;
-    floatValue8 = *(float *)(parameter1 + 0x58) * *(float *)(parameter1 + 0x50);
-    floatValue8 = floatValue8 + floatValue8;
-    floatValue9 = *(float *)(parameter1 + 0x54) * *(float *)(parameter1 + 0x54);
-    floatValue9 = floatValue9 + floatValue9;
-    floatValue3 = *(float *)(parameter1 + 0x58) * *(float *)(parameter1 + 0x54);
-    floatValue3 = floatValue3 + floatValue3;
-    *(float *)(parameter1 + 0x24) = (1.0 - floatValue6) - floatValue9;
-    *(float *)(parameter1 + 0x28) = floatValue2 - floatValue3;
-    *(float *)(parameter1 + 0x2c) = floatValue8 + floatValue4;
-    *(float *)(parameter1 + 0x30) = floatValue3 + floatValue2;
-    floatValue1 = 1.0 - (floatValue1 + floatValue1);
-    *(float *)(parameter1 + 0x34) = floatValue1 - floatValue9;
-    *(float *)(parameter1 + 0x38) = floatValue7 - floatValue5;
-    *(float *)(parameter1 + 0x3c) = floatValue4 - floatValue8;
-    *(float *)(parameter1 + 0x40) = floatValue7 + floatValue5;
-    *(float *)(parameter1 + 0x44) = floatValue1 - floatValue6;
+    fVal1 = *(float *)(arg1 + 0x4c) * *(float *)(arg1 + 0x4c);
+    *(uint32_t *)(arg1 + 0x48) = *(uint32_t *)(arg1 + 0x5c);
+    fVal2 = *(float *)(arg1 + 0x50) * *(float *)(arg1 + 0x4c);
+    fVal2 = fVal2 + fVal2;
+    fVal4 = *(float *)(arg1 + 0x54) * *(float *)(arg1 + 0x4c);
+    fVal4 = fVal4 + fVal4;
+    fVal5 = *(float *)(arg1 + 0x58) * *(float *)(arg1 + 0x4c);
+    fVal5 = fVal5 + fVal5;
+    fVal6 = *(float *)(arg1 + 0x50) * *(float *)(arg1 + 0x50);
+    fVal6 = fVal6 + fVal6;
+    fVal7 = *(float *)(arg1 + 0x54) * *(float *)(arg1 + 0x50);
+    fVal7 = fVal7 + fVal7;
+    fVal8 = *(float *)(arg1 + 0x58) * *(float *)(arg1 + 0x50);
+    fVal8 = fVal8 + fVal8;
+    fVal9 = *(float *)(arg1 + 0x54) * *(float *)(arg1 + 0x54);
+    fVal9 = fVal9 + fVal9;
+    fVal3 = *(float *)(arg1 + 0x58) * *(float *)(arg1 + 0x54);
+    fVal3 = fVal3 + fVal3;
+    *(float *)(arg1 + 0x24) = (1.0 - fVal6) - fVal9;
+    *(float *)(arg1 + 0x28) = fVal2 - fVal3;
+    *(float *)(arg1 + 0x2c) = fVal8 + fVal4;
+    *(float *)(arg1 + 0x30) = fVal3 + fVal2;
+    fVal1 = 1.0 - (fVal1 + fVal1);
+    *(float *)(arg1 + 0x34) = fVal1 - fVal9;
+    *(float *)(arg1 + 0x38) = fVal7 - fVal5;
+    *(float *)(arg1 + 0x3c) = fVal4 - fVal8;
+    *(float *)(arg1 + 0x40) = fVal7 + fVal5;
+    *(float *)(arg1 + 0x44) = fVal1 - fVal6;
   }
-  if (parameter3 < parameter5) {
-    floatValue1 = *(float *)(integerValue16 + 0x38);
-    floatValue2 = *(float *)(integerValue16 + 0x34);
-    floatValue3 = *(float *)(integerValue16 + 0x30);
-    floatValue4 = *(float *)(integerValue16 + 0x44);
-    floatValue5 = *(float *)(integerValue16 + 0x40);
-    floatValue6 = *(float *)(integerValue16 + 0x3c);
-    floatValue7 = *(float *)(integerValue16 + 0x1c);
-    floatValue8 = *(float *)(integerValue16 + 0x20);
-    *(float *)(parameter1 + 0x18) =
-         *(float *)(integerValue16 + 0x24) * *(float *)(parameter1 + 8) +
-         *(float *)(integerValue16 + 0x28) * *(float *)(parameter1 + 0xc) +
-         *(float *)(integerValue16 + 0x2c) * *(float *)(parameter1 + 0x10) + *(float *)(integerValue16 + 0x18);
-    *(float *)(parameter1 + 0x1c) =
-         floatValue3 * *(float *)(parameter1 + 8) +
-         floatValue2 * *(float *)(parameter1 + 0xc) + floatValue1 * *(float *)(parameter1 + 0x10) + floatValue7;
-    *(float *)(parameter1 + 0x20) =
-         floatValue6 * *(float *)(parameter1 + 8) +
-         floatValue5 * *(float *)(parameter1 + 0xc) + floatValue4 * *(float *)(parameter1 + 0x10) + floatValue8;
-    if ((parameter3 < parameter5 + -1) && (integerValue16 = *(int32_t *)(parameter1 + 0x78), integerValue16 != 0)) {
+  if (arg3 < arg5) {
+    fVal1 = *(float *)(iVal16 + 0x38);
+    fVal2 = *(float *)(iVal16 + 0x34);
+    fVal3 = *(float *)(iVal16 + 0x30);
+    fVal4 = *(float *)(iVal16 + 0x44);
+    fVal5 = *(float *)(iVal16 + 0x40);
+    fVal6 = *(float *)(iVal16 + 0x3c);
+    fVal7 = *(float *)(iVal16 + 0x1c);
+    fVal8 = *(float *)(iVal16 + 0x20);
+    *(float *)(arg1 + 0x18) =
+         *(float *)(iVal16 + 0x24) * *(float *)(arg1 + 8) +
+         *(float *)(iVal16 + 0x28) * *(float *)(arg1 + 0xc) +
+         *(float *)(iVal16 + 0x2c) * *(float *)(arg1 + 0x10) + *(float *)(iVal16 + 0x18);
+    *(float *)(arg1 + 0x1c) =
+         fVal3 * *(float *)(arg1 + 8) +
+         fVal2 * *(float *)(arg1 + 0xc) + fVal1 * *(float *)(arg1 + 0x10) + fVal7;
+    *(float *)(arg1 + 0x20) =
+         fVal6 * *(float *)(arg1 + 8) +
+         fVal5 * *(float *)(arg1 + 0xc) + fVal4 * *(float *)(arg1 + 0x10) + fVal8;
+    if ((arg3 < arg5 + -1) && (iVal16 = *(int32_t *)(arg1 + 0x78), iVal16 != 0)) {
       do {
-        Bone_Rotate(integerValue16,parameter2,parameter3 + 1,parameter4,parameter5);
-        integerValue16 = *(int32_t *)(integerValue16 + 0x7c);
-      } while (integerValue16 != 0);
+        Bone_Rotate(iVal16,arg2,arg3 + 1,arg4,arg5);
+        iVal16 = *(int32_t *)(iVal16 + 0x7c);
+      } while (iVal16 != 0);
     }
   }
   return;

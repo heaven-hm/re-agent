@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_DrawWrapped
  * Module    : menu
- * Signature : int32_t TextBox_DrawWrapped(int32_t parameter1,int32_t parameter2,uint32_t parameter3,int32_t parameter4,uint32_t parameter5, char *parameter6,uint32_t parameter7,int32_t parameter8,uint32_t parameter9)
+ * Signature : int32_t TextBox_DrawWrapped(int32_t arg1,int32_t arg2,uint32_t arg3,int32_t arg4,uint32_t arg5, char *arg6,uint32_t arg7,int32_t arg8,uint32_t arg9)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,122 +15,122 @@
  */
 #include "menu.h"
 
-int32_t TextBox_DrawWrapped(int32_t parameter1,int32_t parameter2,uint32_t parameter3,int32_t parameter4,uint32_t parameter5, char *parameter6,uint32_t parameter7,int32_t parameter8,uint32_t parameter9)
+int32_t TextBox_DrawWrapped(int32_t arg1,int32_t arg2,uint32_t arg3,int32_t arg4,uint32_t arg5, char *arg6,uint32_t arg7,int32_t arg8,uint32_t arg9)
 {
-  char characterValue1;
-  bool byteValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  int32_t integerValue7;
-  char *codePointer8;
-  char *codePointer9;
-  char *codePointer10;
-  int32_t localValue_20c;
-  int32_t localValue_208;
-  char localValue_200 [256];
-  char localValue_100 [256];
+  char cVal1;
+  bool bVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
+  int32_t iVal7;
+  char *cPtr8;
+  char *cPtr9;
+  char *cPtr10;
+  int32_t local_20c;
+  int32_t local_208;
+  char local_200 [256];
+  char local_100 [256];
 
-  localValue_20c = parameter1;
-  localValue_208 = parameter2;
-  byteValue2 = false;
-  localValue_100[0] = '\0';
-  *(uint32_t *)(parameter8 + 0x24) = *(uint32_t *)(parameter8 + 0x24) | 0x80000;
-  *(uint32_t *)(parameter8 + 0x10) = parameter9;
-  integerValue7 = parameter4;
+  local_20c = arg1;
+  local_208 = arg2;
+  bVal2 = false;
+  local_100[0] = '\0';
+  *(uint32_t *)(arg8 + 0x24) = *(uint32_t *)(arg8 + 0x24) | 0x80000;
+  *(uint32_t *)(arg8 + 0x10) = arg9;
+  iVal7 = arg4;
   do {
-    integerValue3 = 0;
-    localValue_200[0] = '\0';
+    iVal3 = 0;
+    local_200[0] = '\0';
     while( true ) {
-      characterValue1 = *parameter6;
-      parameter6 = parameter6 + 1;
-      if (characterValue1 == '\0') break;
-      if (characterValue1 == ' ') {
-        localValue_200[integerValue3] = ' ';
-        localValue_200[integerValue3 + 1] = '\0';
+      cVal1 = *arg6;
+      arg6 = arg6 + 1;
+      if (cVal1 == '\0') break;
+      if (cVal1 == ' ') {
+        local_200[iVal3] = ' ';
+        local_200[iVal3 + 1] = '\0';
         goto label_0041b043;
       }
-      localValue_200[integerValue3] = characterValue1;
-      integerValue3 = integerValue3 + 1;
+      local_200[iVal3] = cVal1;
+      iVal3 = iVal3 + 1;
     }
-    byteValue2 = true;
-    localValue_200[integerValue3] = '\0';
+    bVal2 = true;
+    local_200[iVal3] = '\0';
 label_0041b043:
-    integerValue3 = Sprite_StringWidth(parameter7,localValue_200);
-    if (integerValue3 < integerValue7) {
-      unsignedValue4 = 0xffffffff;
-      integerValue7 = integerValue7 - integerValue3;
-      codePointer8 = localValue_200;
+    iVal3 = Sprite_StringWidth(arg7,local_200);
+    if (iVal3 < iVal7) {
+      uVal4 = 0xffffffff;
+      iVal7 = iVal7 - iVal3;
+      cPtr8 = local_200;
       do {
-        codePointer10 = codePointer8;
-        if (unsignedValue4 == 0) break;
-        unsignedValue4 = unsignedValue4 - 1;
-        codePointer10 = codePointer8 + 1;
-        characterValue1 = *codePointer8;
-        codePointer8 = codePointer10;
-      } while (characterValue1 != '\0');
-      unsignedValue4 = ~unsignedValue4;
-      integerValue5 = -1;
-      codePointer8 = localValue_100;
+        cPtr10 = cPtr8;
+        if (uVal4 == 0) break;
+        uVal4 = uVal4 - 1;
+        cPtr10 = cPtr8 + 1;
+        cVal1 = *cPtr8;
+        cPtr8 = cPtr10;
+      } while (cVal1 != '\0');
+      uVal4 = ~uVal4;
+      iVal5 = -1;
+      cPtr8 = local_100;
       do {
-        codePointer9 = codePointer8;
-        if (integerValue5 == 0) break;
-        integerValue5 = integerValue5 + -1;
-        codePointer9 = codePointer8 + 1;
-        characterValue1 = *codePointer8;
-        codePointer8 = codePointer9;
-      } while (characterValue1 != '\0');
-      codePointer8 = codePointer10 + -unsignedValue4;
-      codePointer10 = codePointer9 + -1;
-      for (unsignedValue6 = unsignedValue4 >> 2; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-        *(uint32_t *)codePointer10 = *(uint32_t *)codePointer8;
-        codePointer8 = codePointer8 + 4;
-        codePointer10 = codePointer10 + 4;
+        cPtr9 = cPtr8;
+        if (iVal5 == 0) break;
+        iVal5 = iVal5 + -1;
+        cPtr9 = cPtr8 + 1;
+        cVal1 = *cPtr8;
+        cPtr8 = cPtr9;
+      } while (cVal1 != '\0');
+      cPtr8 = cPtr10 + -uVal4;
+      cPtr10 = cPtr9 + -1;
+      for (uVal6 = uVal4 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
+        *(uint32_t *)cPtr10 = *(uint32_t *)cPtr8;
+        cPtr8 = cPtr8 + 4;
+        cPtr10 = cPtr10 + 4;
       }
-      for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-        *codePointer10 = *codePointer8;
-        codePointer8 = codePointer8 + 1;
-        codePointer10 = codePointer10 + 1;
+      for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+        *cPtr10 = *cPtr8;
+        cPtr8 = cPtr8 + 1;
+        cPtr10 = cPtr10 + 1;
       }
     }
     else {
-      localValue_20c = parameter1;
-      integerValue7 = Sprite_GetHeight(parameter7,localValue_100);
-      unsignedValue4 = 0xffffffff;
-      localValue_208 = localValue_208 + integerValue7;
-      codePointer8 = localValue_200;
+      local_20c = arg1;
+      iVal7 = Sprite_GetHeight(arg7,local_100);
+      uVal4 = 0xffffffff;
+      local_208 = local_208 + iVal7;
+      cPtr8 = local_200;
       do {
-        codePointer10 = codePointer8;
-        if (unsignedValue4 == 0) break;
-        unsignedValue4 = unsignedValue4 - 1;
-        codePointer10 = codePointer8 + 1;
-        characterValue1 = *codePointer8;
-        codePointer8 = codePointer10;
-      } while (characterValue1 != '\0');
-      unsignedValue4 = ~unsignedValue4;
-      codePointer8 = codePointer10 + -unsignedValue4;
-      codePointer10 = localValue_100;
-      for (unsignedValue6 = unsignedValue4 >> 2; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-        *(uint32_t *)codePointer10 = *(uint32_t *)codePointer8;
-        codePointer8 = codePointer8 + 4;
-        codePointer10 = codePointer10 + 4;
+        cPtr10 = cPtr8;
+        if (uVal4 == 0) break;
+        uVal4 = uVal4 - 1;
+        cPtr10 = cPtr8 + 1;
+        cVal1 = *cPtr8;
+        cPtr8 = cPtr10;
+      } while (cVal1 != '\0');
+      uVal4 = ~uVal4;
+      cPtr8 = cPtr10 + -uVal4;
+      cPtr10 = local_100;
+      for (uVal6 = uVal4 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
+        *(uint32_t *)cPtr10 = *(uint32_t *)cPtr8;
+        cPtr8 = cPtr8 + 4;
+        cPtr10 = cPtr10 + 4;
       }
-      integerValue7 = parameter4 - integerValue3;
-      for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-        *codePointer10 = *codePointer8;
-        codePointer8 = codePointer8 + 1;
-        codePointer10 = codePointer10 + 1;
+      iVal7 = arg4 - iVal3;
+      for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+        *cPtr10 = *cPtr8;
+        cPtr8 = cPtr8 + 1;
+        cPtr10 = cPtr10 + 1;
       }
     }
-    Text_SetString(parameter8,localValue_200);
-    *(float *)(parameter8 + 4) = (float)localValue_20c;
-    *(float *)(parameter8 + 8) = (float)localValue_208;
-    Text_DrawAlt(parameter8);
-    localValue_20c = localValue_20c + integerValue3;
-    if (byteValue2) {
-      integerValue7 = Sprite_GetHeight(parameter7,localValue_100);
-      return integerValue7 + localValue_208;
+    Text_SetString(arg8,local_200);
+    *(float *)(arg8 + 4) = (float)local_20c;
+    *(float *)(arg8 + 8) = (float)local_208;
+    Text_DrawAlt(arg8);
+    local_20c = local_20c + iVal3;
+    if (bVal2) {
+      iVal7 = Sprite_GetHeight(arg7,local_100);
+      return iVal7 + local_208;
     }
   } while( true );
 }

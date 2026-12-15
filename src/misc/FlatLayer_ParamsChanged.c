@@ -3,7 +3,7 @@
  *
  * Name      : FlatLayer_ParamsChanged
  * Module    : misc
- * Signature : void FlatLayer_ParamsChanged(int32_t parameter1)
+ * Signature : void FlatLayer_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,92 +15,92 @@
  */
 #include "misc.h"
 
-void FlatLayer_ParamsChanged(int32_t parameter1)
+void FlatLayer_ParamsChanged(int32_t arg1)
 {
-  char *codePointer1;
-  uint32_t unsignedValue2;
-  char characterValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  char *codePointer7;
-  uint8_t stackArray_200 [512];
+  char *cPtr1;
+  uint32_t uVal2;
+  char cVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  char *cPtr7;
+  uint8_t stackArr_200 [512];
 
-  if (0.0 <= *(float *)(parameter1 + 0x260)) {
-    if (*(float *)(parameter1 + 0x260) <= 1.0) {
-      unsignedValue2 = *(uint32_t *)(parameter1 + 0x260);
+  if (0.0 <= *(float *)(arg1 + 0x260)) {
+    if (*(float *)(arg1 + 0x260) <= 1.0) {
+      uVal2 = *(uint32_t *)(arg1 + 0x260);
     }
     else {
-      unsignedValue2 = 0x3f800000;
+      uVal2 = 0x3f800000;
     }
   }
   else {
-    unsignedValue2 = 0;
+    uVal2 = 0;
   }
-  *(uint32_t *)(parameter1 + 0x260) = unsignedValue2;
-  if (0.0 <= *(float *)(parameter1 + 0x264)) {
-    if (*(float *)(parameter1 + 0x264) <= 1.0) {
-      unsignedValue2 = *(uint32_t *)(parameter1 + 0x264);
+  *(uint32_t *)(arg1 + 0x260) = uVal2;
+  if (0.0 <= *(float *)(arg1 + 0x264)) {
+    if (*(float *)(arg1 + 0x264) <= 1.0) {
+      uVal2 = *(uint32_t *)(arg1 + 0x264);
     }
     else {
-      unsignedValue2 = 0x3f800000;
+      uVal2 = 0x3f800000;
     }
   }
   else {
-    unsignedValue2 = 0;
+    uVal2 = 0;
   }
-  *(uint32_t *)(parameter1 + 0x264) = unsignedValue2;
-  if (0.0 <= *(float *)(parameter1 + 0x268)) {
-    if (*(float *)(parameter1 + 0x268) <= 1.0) {
-      unsignedValue2 = *(uint32_t *)(parameter1 + 0x268);
+  *(uint32_t *)(arg1 + 0x264) = uVal2;
+  if (0.0 <= *(float *)(arg1 + 0x268)) {
+    if (*(float *)(arg1 + 0x268) <= 1.0) {
+      uVal2 = *(uint32_t *)(arg1 + 0x268);
     }
     else {
-      unsignedValue2 = 0x3f800000;
+      uVal2 = 0x3f800000;
     }
   }
   else {
-    unsignedValue2 = 0;
+    uVal2 = 0;
   }
-  *(uint32_t *)(parameter1 + 0x268) = unsignedValue2;
-  codePointer1 = (char *)(parameter1 + 0x148);
-  Game_DataSymbolLoad(stackArray_200,string_LOCAL_s_s_0054eea4,&globalData_00567c74,codePointer1);
-  if (*codePointer1 != '\0') {
-    integerValue4 = Unresolved_004A5BB0((char *)(parameter1 + 0x48),codePointer1);
-    if (integerValue4 != 0) {
-      unsignedValue5 = 0xffffffff;
-      codePointer7 = (char *)(parameter1 + 0x48);
+  *(uint32_t *)(arg1 + 0x268) = uVal2;
+  cPtr1 = (char *)(arg1 + 0x148);
+  Game_DataSymbolLoad(stackArr_200,string_LOCAL_s_s_0054eea4,&globalData_00567c74,cPtr1);
+  if (*cPtr1 != '\0') {
+    iVal4 = Unresolved_004A5BB0((char *)(arg1 + 0x48),cPtr1);
+    if (iVal4 != 0) {
+      uVal5 = 0xffffffff;
+      cPtr7 = (char *)(arg1 + 0x48);
       do {
-        if (unsignedValue5 == 0) break;
-        unsignedValue5 = unsignedValue5 - 1;
-        characterValue3 = *codePointer7;
-        codePointer7 = codePointer7 + 1;
-      } while (characterValue3 != '\0');
-      unsignedValue6 = 0xffffffff;
-      codePointer7 = codePointer1;
+        if (uVal5 == 0) break;
+        uVal5 = uVal5 - 1;
+        cVal3 = *cPtr7;
+        cPtr7 = cPtr7 + 1;
+      } while (cVal3 != '\0');
+      uVal6 = 0xffffffff;
+      cPtr7 = cPtr1;
       do {
-        if (unsignedValue6 == 0) break;
-        unsignedValue6 = unsignedValue6 - 1;
-        characterValue3 = *codePointer7;
-        codePointer7 = codePointer7 + 1;
-      } while (characterValue3 != '\0');
-      if (~unsignedValue6 - 1 == ~unsignedValue5 - 1) goto label_0051dd80;
+        if (uVal6 == 0) break;
+        uVal6 = uVal6 - 1;
+        cVal3 = *cPtr7;
+        cPtr7 = cPtr7 + 1;
+      } while (cVal3 != '\0');
+      if (~uVal6 - 1 == ~uVal5 - 1) goto label_0051dd80;
     }
-    integerValue4 = Unresolved_004A5BB0(codePointer1,string_File_not_found_0054ee94);
-    if (integerValue4 == 0) {
-      integerValue4 = Resource_Exists(stackArray_200);
-      if (integerValue4 != 0) {
-        if (*(int32_t *)(parameter1 + 0x44) != 0) {
-          Texture_Free(parameter1 + 0x20);
-          *(uint32_t *)(parameter1 + 0x44) = 0;
+    iVal4 = Unresolved_004A5BB0(cPtr1,string_File_not_found_0054ee94);
+    if (iVal4 == 0) {
+      iVal4 = Resource_Exists(stackArr_200);
+      if (iVal4 != 0) {
+        if (*(int32_t *)(arg1 + 0x44) != 0) {
+          Texture_Free(arg1 + 0x20);
+          *(uint32_t *)(arg1 + 0x44) = 0;
         }
-        Texture_LoadFile(parameter1 + 0x20,0,stackArray_200);
-        *(uint32_t *)(parameter1 + 0x44) = 1;
+        Texture_LoadFile(arg1 + 0x20,0,stackArr_200);
+        *(uint32_t *)(arg1 + 0x44) = 1;
         goto label_0051dd80;
       }
     }
-    Game_DataSymbolLoad(codePointer1,string_File_not_found_0054ee94);
+    Game_DataSymbolLoad(cPtr1,string_File_not_found_0054ee94);
   }
 label_0051dd80:
-  Game_DataSymbolLoad(parameter1 + 0x48,codePointer1);
+  Game_DataSymbolLoad(arg1 + 0x48,cPtr1);
   return;
 }

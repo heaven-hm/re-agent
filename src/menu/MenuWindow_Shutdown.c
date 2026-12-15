@@ -17,7 +17,7 @@
 
 void MenuWindow_Shutdown(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   Script_UnregisterSymbol(string_LINEUPMODE_NONE_0053b9dc);
   Script_UnregisterSymbol(string_LINEUPMODE_VERT_TOP_0053b9c8);
@@ -34,7 +34,7 @@ void MenuWindow_Shutdown(void)
   TaskEvent_Free2(globalData_0053b91c);
   TaskEvent_Free(globalData_0053b920);
   TaskEvent_Free(globalData_0053b921);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b90c) & 0xFFFFULL))));
   globalData_0053b90c = 0x181;
   return;
 }

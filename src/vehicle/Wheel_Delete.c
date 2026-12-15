@@ -3,7 +3,7 @@
  *
  * Name      : Wheel_Delete
  * Module    : vehicle
- * Signature : void Wheel_Delete(int32_t parameter1)
+ * Signature : void Wheel_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "vehicle.h"
 
-void Wheel_Delete(int32_t parameter1)
+void Wheel_Delete(int32_t arg1)
 {
-  int32_t integerValue1;
-  int16_t shortValue2;
+  int32_t iVal1;
+  int16_t sVal2;
 
-  integerValue1 = *(int32_t *)(parameter1 + 0x130);
-  shortValue2 = Car_GetType();
-  if (*(int16_t *)(integerValue1 + 0x1c) == shortValue2) {
-    *(int32_t *)(integerValue1 + 0x750) = *(int32_t *)(integerValue1 + 0x750) + -1;
-    *(uint8_t *)(integerValue1 + 0x75c + *(int32_t *)(parameter1 + 0x148) * 0x1c) = 0;
+  iVal1 = *(int32_t *)(arg1 + 0x130);
+  sVal2 = Car_GetType();
+  if (*(int16_t *)(iVal1 + 0x1c) == sVal2) {
+    *(int32_t *)(iVal1 + 0x750) = *(int32_t *)(iVal1 + 0x750) + -1;
+    *(uint8_t *)(iVal1 + 0x75c + *(int32_t *)(arg1 + 0x148) * 0x1c) = 0;
   }
-  DynCube_Remove(*(uint32_t *)(parameter1 + 0x68),parameter1);
+  DynCube_Remove(*(uint32_t *)(arg1 + 0x68),arg1);
   return;
 }

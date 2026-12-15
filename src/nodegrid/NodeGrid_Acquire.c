@@ -3,7 +3,7 @@
  *
  * Name      : NodeGrid_Acquire
  * Module    : nodegrid
- * Signature : int32_t * NodeGrid_Acquire(int32_t parameter1,int32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+ * Signature : int32_t * NodeGrid_Acquire(int32_t arg1,int32_t arg2,uint32_t arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 0.4, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "nodegrid.h"
 
-int32_t * NodeGrid_Acquire(int32_t parameter1,int32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+int32_t * NodeGrid_Acquire(int32_t arg1,int32_t arg2,uint32_t arg3,uint32_t arg4)
 {
-  int32_t *pointerValue1;
-  int32_t *pointerValue2;
-  int32_t integerValue3;
-  int32_t localValue_8;
+  int32_t *ptrVal1;
+  int32_t *ptrVal2;
+  int32_t iVal3;
+  int32_t local_8;
 
-  pointerValue2 = (int32_t *)NodeGrid_Find(*(uint32_t *)(parameter1 + 0x50),parameter2);
-  pointerValue1 = globalData_0058a9e8;
-  if (pointerValue2 != (int32_t *)0x0) {
+  ptrVal2 = (int32_t *)NodeGrid_Find(*(uint32_t *)(arg1 + 0x50),arg2);
+  ptrVal1 = globalData_0058a9e8;
+  if (ptrVal2 != (int32_t *)0x0) {
 label_00452cf9:
-    pointerValue2[4] = pointerValue2[4] + 1;
-    NodeGrid_Stamp(pointerValue2,parameter3,parameter4,1);
-    return pointerValue2;
+    ptrVal2[4] = ptrVal2[4] + 1;
+    NodeGrid_Stamp(ptrVal2,arg3,arg4,1);
+    return ptrVal2;
   }
   if (*globalData_0058a9e8 != 0) {
     List_Remove(globalData_0058a9e8);
-    pointerValue1[1] = 0;
-    *pointerValue1 = 0;
-    List_AddTail(&globalData_0057d768,pointerValue1);
-    integerValue3 = Graph_GetNode(parameter1,parameter2);
-    pointerValue1[4] = 0;
-    pointerValue1[2] = *(int32_t *)(parameter1 + 0x50);
-    pointerValue1[3] = parameter2;
-    localValue_8 = (int32_t)(int64_t)ROUND(*(float *)(integerValue3 + 0x28) * 0.5);
-    pointerValue1[5] = localValue_8;
-    localValue_8 = (int32_t)(int64_t)ROUND(*(float *)(integerValue3 + 0x28) * 0.5);
-    pointerValue1[6] = localValue_8;
-    pointerValue2 = pointerValue1;
-    if (pointerValue1 != (int32_t *)0x0) goto label_00452cf9;
+    ptrVal1[1] = 0;
+    *ptrVal1 = 0;
+    List_AddTail(&globalData_0057d768,ptrVal1);
+    iVal3 = Graph_GetNode(arg1,arg2);
+    ptrVal1[4] = 0;
+    ptrVal1[2] = *(int32_t *)(arg1 + 0x50);
+    ptrVal1[3] = arg2;
+    local_8 = (int32_t)(int64_t)ROUND(*(float *)(iVal3 + 0x28) * 0.5);
+    ptrVal1[5] = local_8;
+    local_8 = (int32_t)(int64_t)ROUND(*(float *)(iVal3 + 0x28) * 0.5);
+    ptrVal1[6] = local_8;
+    ptrVal2 = ptrVal1;
+    if (ptrVal1 != (int32_t *)0x0) goto label_00452cf9;
   }
   return (int32_t *)0x0;
 }

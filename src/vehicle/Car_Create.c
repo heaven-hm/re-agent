@@ -3,7 +3,7 @@
  *
  * Name      : Car_Create
  * Module    : vehicle
- * Signature : void Car_Create(uint32_t parameter1)
+ * Signature : void Car_Create(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "vehicle.h"
 
-void Car_Create(uint32_t parameter1)
+void Car_Create(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  Car_Reset(parameter1);
-  unsignedValue1 = Game_GetTaskList3(parameter1);
-  QTaskList_Add(unsignedValue1);
+  Car_Reset(arg1);
+  uVal1 = Game_GetTaskList3(arg1);
+  QTaskList_Add(uVal1);
   return;
 }

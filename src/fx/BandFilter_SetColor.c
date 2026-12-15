@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_SetColor
  * Module    : fx
- * Signature : void BandFilter_SetColor(int32_t parameter1,float parameter2,float parameter3,float parameter4)
+ * Signature : void BandFilter_SetColor(int32_t arg1,float arg2,float arg3,float arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "fx.h"
 
-void BandFilter_SetColor(int32_t parameter1,float parameter2,float parameter3,float parameter4)
+void BandFilter_SetColor(int32_t arg1,float arg2,float arg3,float arg4)
 {
-  if (0.0 <= parameter2) {
-    if (1.0 < parameter2) {
-      parameter2 = 1.0;
+  if (0.0 <= arg2) {
+    if (1.0 < arg2) {
+      arg2 = 1.0;
     }
   }
   else {
-    parameter2 = 0.0;
+    arg2 = 0.0;
   }
-  *(float *)(parameter1 + 100) = parameter2;
-  if (0.0 <= parameter3) {
-    if (1.0 < parameter3) {
-      parameter3 = 1.0;
+  *(float *)(arg1 + 100) = arg2;
+  if (0.0 <= arg3) {
+    if (1.0 < arg3) {
+      arg3 = 1.0;
     }
   }
   else {
-    parameter3 = 0.0;
+    arg3 = 0.0;
   }
-  *(float *)(parameter1 + 0x68) = parameter3;
-  if (0.0 <= parameter4) {
-    if (parameter4 <= 1.0) {
-      *(float *)(parameter1 + 0x6c) = parameter4;
+  *(float *)(arg1 + 0x68) = arg3;
+  if (0.0 <= arg4) {
+    if (arg4 <= 1.0) {
+      *(float *)(arg1 + 0x6c) = arg4;
       return;
     }
-    *(uint32_t *)(parameter1 + 0x6c) = 0x3f800000;
+    *(uint32_t *)(arg1 + 0x6c) = 0x3f800000;
     return;
   }
-  *(uint32_t *)(parameter1 + 0x6c) = 0;
+  *(uint32_t *)(arg1 + 0x6c) = 0;
   return;
 }

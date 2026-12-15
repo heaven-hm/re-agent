@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjective_Create
  * Module    : menu
- * Signature : void ComputerObjective_Create(int32_t parameter1)
+ * Signature : void ComputerObjective_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "menu.h"
 
-void ComputerObjective_Create(int32_t parameter1)
+void ComputerObjective_Create(int32_t arg1)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  VarString_Init(parameter1 + 0x20);
-  parameter1 = parameter1 + 0x94;
-  integerValue1 = 6;
+  VarString_Init(arg1 + 0x20);
+  arg1 = arg1 + 0x94;
+  iVal1 = 6;
   do {
-    *(uint8_t *)(parameter1 + -0x24) = 0;
-    *(uint32_t *)(parameter1 + -4) = 0xffffffff;
-    VarString_Init(parameter1);
-    VarString_Init(parameter1 + 0x50);
-    *(uint32_t *)(parameter1 + 0xa0) = 0;
-    *(uint32_t *)(parameter1 + 0xa4) = 0;
-    parameter1 = parameter1 + 0xcc;
-    integerValue1 = integerValue1 + -1;
-  } while (integerValue1 != 0);
+    *(uint8_t *)(arg1 + -0x24) = 0;
+    *(uint32_t *)(arg1 + -4) = 0xffffffff;
+    VarString_Init(arg1);
+    VarString_Init(arg1 + 0x50);
+    *(uint32_t *)(arg1 + 0xa0) = 0;
+    *(uint32_t *)(arg1 + 0xa4) = 0;
+    arg1 = arg1 + 0xcc;
+    iVal1 = iVal1 + -1;
+  } while (iVal1 != 0);
   return;
 }

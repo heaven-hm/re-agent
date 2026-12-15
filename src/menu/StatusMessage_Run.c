@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessage_Run
  * Module    : menu
- * Signature : void StatusMessage_Run(int32_t parameter1)
+ * Signature : void StatusMessage_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "menu.h"
 
-void StatusMessage_Run(int32_t parameter1)
+void StatusMessage_Run(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  char characterValue2;
-  int32_t integerValue3;
-  long double floatValue4;
+  uint32_t uVal1;
+  char cVal2;
+  int32_t iVal3;
+  long double fVal4;
 
-  if (*(char *)(parameter1 + 0x1d6) != '\0') {
-    *(int32_t *)(parameter1 + 0x1d0) = *(int32_t *)(parameter1 + 0x1d0) + 1;
+  if (*(char *)(arg1 + 0x1d6) != '\0') {
+    *(int32_t *)(arg1 + 0x1d0) = *(int32_t *)(arg1 + 0x1d0) + 1;
   }
-  if ((((*(char *)(parameter1 + 0x1c4) == '\0') || (*(char *)(parameter1 + 0x1d4) == '\0')) ||
-      (*(char *)(parameter1 + 0x1c5) != '\0')) &&
-     (*(int32_t *)(parameter1 + 0x1c8) + 0xd2 < *(int32_t *)(globalData_00bc2360 + 0x68))) {
-    if ((*(char *)(parameter1 + 0x1c5) != '\0') && (*(char *)(parameter1 + 0x1d4) != '\0')) {
-      QTask_FindType(parameter1);
+  if ((((*(char *)(arg1 + 0x1c4) == '\0') || (*(char *)(arg1 + 0x1d4) == '\0')) ||
+      (*(char *)(arg1 + 0x1c5) != '\0')) &&
+     (*(int32_t *)(arg1 + 0x1c8) + 0xd2 < *(int32_t *)(globalData_00bc2360 + 0x68))) {
+    if ((*(char *)(arg1 + 0x1c5) != '\0') && (*(char *)(arg1 + 0x1d4) != '\0')) {
+      QTask_FindType(arg1);
       return;
     }
-    characterValue2 = VarString_HasExpr(parameter1 + 0x60);
-    if ((characterValue2 != '\0') || (*(char *)(parameter1 + 0x1c5) != '\0')) {
-      if ((*(char *)(parameter1 + 0x1c5) == '\0') &&
-         (floatValue4 = (long double)VarString_EvalReal(parameter1 + 0x60,parameter1), floatValue4 == (long double)0.0)) {
+    cVal2 = VarString_HasExpr(arg1 + 0x60);
+    if ((cVal2 != '\0') || (*(char *)(arg1 + 0x1c5) != '\0')) {
+      if ((*(char *)(arg1 + 0x1c5) == '\0') &&
+         (fVal4 = (long double)VarString_EvalReal(arg1 + 0x60,arg1), fVal4 == (long double)0.0)) {
         return;
       }
-      integerValue3 = StatusScreen_Get(parameter1);
-      StatusMessageScreen_AddMessage(*(uint32_t *)(integerValue3 + 0x4e4));
-      unsignedValue1 = *(uint32_t *)(globalData_00bc2360 + 0x68);
-      *(uint8_t *)(parameter1 + 0x1d4) = 1;
-      *(uint32_t *)(parameter1 + 0x1c8) = unsignedValue1;
+      iVal3 = StatusScreen_Get(arg1);
+      StatusMessageScreen_AddMessage(*(uint32_t *)(iVal3 + 0x4e4));
+      uVal1 = *(uint32_t *)(globalData_00bc2360 + 0x68);
+      *(uint8_t *)(arg1 + 0x1d4) = 1;
+      *(uint32_t *)(arg1 + 0x1c8) = uVal1;
     }
   }
   return;

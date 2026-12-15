@@ -3,7 +3,7 @@
  *
  * Name      : Task_BroadcastChildren
  * Module    : qtask
- * Signature : void Task_BroadcastChildren(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void Task_BroadcastChildren(int32_t arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "qtask.h"
 
-void Task_BroadcastChildren(int32_t parameter1,uint32_t parameter2,uint32_t parameter3)
+void Task_BroadcastChildren(int32_t arg1,uint32_t arg2,uint32_t arg3)
 {
-  int32_t *pointerValue1;
+  int32_t *ptrVal1;
 
-  pointerValue1 = *(int32_t **)(parameter1 + 8);
-  if ((*pointerValue1 != 0) && (pointerValue1 != (int32_t *)0x0)) {
+  ptrVal1 = *(int32_t **)(arg1 + 8);
+  if ((*ptrVal1 != 0) && (ptrVal1 != (int32_t *)0x0)) {
     while( true ) {
-      Task_Broadcast(pointerValue1,parameter2,parameter3);
-      pointerValue1 = (int32_t *)*pointerValue1;
-      if (pointerValue1 == (int32_t *)0x0) break;
-      if (*pointerValue1 == 0) {
+      Task_Broadcast(ptrVal1,arg2,arg3);
+      ptrVal1 = (int32_t *)*ptrVal1;
+      if (ptrVal1 == (int32_t *)0x0) break;
+      if (*ptrVal1 == 0) {
         return;
       }
-      if (pointerValue1 == (int32_t *)0x0) {
+      if (ptrVal1 == (int32_t *)0x0) {
         return;
       }
     }

@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_Update
  * Module    : sound
- * Signature : void SoundDefGraph_Update(int32_t parameter1)
+ * Signature : void SoundDefGraph_Update(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,182 +15,182 @@
  */
 #include "sound.h"
 
-void SoundDefGraph_Update(int32_t parameter1)
+void SoundDefGraph_Update(int32_t arg1)
 {
-  double *doublePointer1;
-  float floatValue2;
-  float floatValue3;
-  uint8_t byteValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  int32_t integerValue7;
-  uint32_t unsignedValue8;
-  double *doublePointer9;
-  uint8_t *bytePointer10;
-  uint8_t *bytePointer11;
-  uint32_t *unsignedPointer12;
-  double *doublePointer13;
-  uint8_t *bytePointer14;
-  uint32_t *unsignedPointer15;
-  bool byteValue16;
-  long double floatValue17;
-  double *localValue_2c;
-  float *localValue_28;
-  int32_t localValue_24;
-  double stackDoubleValue_20;
-  double stackDoubleValue_18;
-  double stackDoubleValue_10;
+  double *dPtr1;
+  float fVal2;
+  float fVal3;
+  uint8_t bVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  int32_t iVal7;
+  uint32_t uVal8;
+  double *dPtr9;
+  uint8_t *bPtr10;
+  uint8_t *bPtr11;
+  uint32_t *uPtr12;
+  double *dPtr13;
+  uint8_t *bPtr14;
+  uint32_t *uPtr15;
+  bool bVal16;
+  long double fVal17;
+  double *local_2c;
+  float *local_28;
+  int32_t local_24;
+  double stackD_20;
+  double stackD_18;
+  double stackD_10;
 
-  localValue_2c = (double *)0x0;
-  localValue_28 = (float *)0x0;
-  integerValue7 = *(int32_t *)(parameter1 + 0x14);
-  localValue_24 = 0;
-  unsignedValue5 = Sound_GetInfoEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue7 + 0x1c)] !=
+  local_2c = (double *)0x0;
+  local_28 = (float *)0x0;
+  iVal7 = *(int32_t *)(arg1 + 0x14);
+  local_24 = 0;
+  uVal5 = Sound_GetInfoEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal7 + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue7 + 0x1c)])
-              (integerValue7,&localValue_2c);
+    (*(CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal7 + 0x1c)])
+              (iVal7,&local_2c);
   }
-  SoundParams_Init(parameter1 + 0x30);
-  doublePointer1 = (double *)(parameter1 + 0x88);
-  unsignedPointer12 = (uint32_t *)(parameter1 + 0xa0);
-  doublePointer9 = doublePointer1;
-  for (integerValue7 = 6; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-    *(uint32_t *)doublePointer9 = *unsignedPointer12;
-    unsignedPointer12 = unsignedPointer12 + 1;
-    doublePointer9 = (double *)((int32_t)doublePointer9 + 4);
+  SoundParams_Init(arg1 + 0x30);
+  dPtr1 = (double *)(arg1 + 0x88);
+  uPtr12 = (uint32_t *)(arg1 + 0xa0);
+  dPtr9 = dPtr1;
+  for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
+    *(uint32_t *)dPtr9 = *uPtr12;
+    uPtr12 = uPtr12 + 1;
+    dPtr9 = (double *)((int32_t)dPtr9 + 4);
   }
-  if (localValue_28 != (float *)0x0) {
-    stackDoubleValue_20 = (double)(*localValue_28 * (float)*doublePointer1 +
-                        localValue_28[2] * (float)*(double *)(parameter1 + 0x98) +
-                        localValue_28[1] * (float)*(double *)(parameter1 + 0x90));
-    stackDoubleValue_18 = (double)(localValue_28[3] * (float)*doublePointer1 +
-                        localValue_28[5] * (float)*(double *)(parameter1 + 0x98) +
-                        localValue_28[4] * (float)*(double *)(parameter1 + 0x90));
-    stackDoubleValue_10 = (double)(localValue_28[6] * (float)*doublePointer1 +
-                        localValue_28[8] * (float)*(double *)(parameter1 + 0x98) +
-                        localValue_28[7] * (float)*(double *)(parameter1 + 0x90));
-    doublePointer9 = &stackDoubleValue_20;
-    doublePointer13 = doublePointer1;
-    for (integerValue7 = 6; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-      *(uint32_t *)doublePointer13 = *(uint32_t *)doublePointer9;
-      doublePointer9 = (double *)((int32_t)doublePointer9 + 4);
-      doublePointer13 = (double *)((int32_t)doublePointer13 + 4);
+  if (local_28 != (float *)0x0) {
+    stackD_20 = (double)(*local_28 * (float)*dPtr1 +
+                        local_28[2] * (float)*(double *)(arg1 + 0x98) +
+                        local_28[1] * (float)*(double *)(arg1 + 0x90));
+    stackD_18 = (double)(local_28[3] * (float)*dPtr1 +
+                        local_28[5] * (float)*(double *)(arg1 + 0x98) +
+                        local_28[4] * (float)*(double *)(arg1 + 0x90));
+    stackD_10 = (double)(local_28[6] * (float)*dPtr1 +
+                        local_28[8] * (float)*(double *)(arg1 + 0x98) +
+                        local_28[7] * (float)*(double *)(arg1 + 0x90));
+    dPtr9 = &stackD_20;
+    dPtr13 = dPtr1;
+    for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
+      *(uint32_t *)dPtr13 = *(uint32_t *)dPtr9;
+      dPtr9 = (double *)((int32_t)dPtr9 + 4);
+      dPtr13 = (double *)((int32_t)dPtr13 + 4);
     }
   }
-  if (localValue_2c != (double *)0x0) {
-    *doublePointer1 = *localValue_2c + *doublePointer1;
-    *(double *)(parameter1 + 0x90) = localValue_2c[1] + *(double *)(parameter1 + 0x90);
-    *(double *)(parameter1 + 0x98) = localValue_2c[2] + *(double *)(parameter1 + 0x98);
+  if (local_2c != (double *)0x0) {
+    *dPtr1 = *local_2c + *dPtr1;
+    *(double *)(arg1 + 0x90) = local_2c[1] + *(double *)(arg1 + 0x90);
+    *(double *)(arg1 + 0x98) = local_2c[2] + *(double *)(arg1 + 0x98);
   }
-  if (localValue_24 != 0) {
-    if (*(int32_t *)(parameter1 + 0xd8) != -1) {
-      floatValue2 = *(float *)(localValue_24 + 4 + *(int32_t *)(parameter1 + 0xd8) * 4);
-      if (floatValue2 < 0.0) {
-        *(uint32_t *)(parameter1 + 0x30) = 0;
+  if (local_24 != 0) {
+    if (*(int32_t *)(arg1 + 0xd8) != -1) {
+      fVal2 = *(float *)(local_24 + 4 + *(int32_t *)(arg1 + 0xd8) * 4);
+      if (fVal2 < 0.0) {
+        *(uint32_t *)(arg1 + 0x30) = 0;
       }
       else {
-        SoundGraph_Eval(parameter1 + 0x30,parameter1 + 0xe8,floatValue2);
+        SoundGraph_Eval(arg1 + 0x30,arg1 + 0xe8,fVal2);
       }
     }
-    if (*(int32_t *)(parameter1 + 0xdc) != -1) {
-      SoundGraph_Eval(parameter1 + 0x34,parameter1 + 0x114,
-                      *(uint32_t *)(localValue_24 + 4 + *(int32_t *)(parameter1 + 0xdc) * 4));
+    if (*(int32_t *)(arg1 + 0xdc) != -1) {
+      SoundGraph_Eval(arg1 + 0x34,arg1 + 0x114,
+                      *(uint32_t *)(local_24 + 4 + *(int32_t *)(arg1 + 0xdc) * 4));
     }
-    if (*(int32_t *)(parameter1 + 0xe0) != -1) {
-      *(float *)(parameter1 + 0x34) =
-           *(float *)(localValue_24 + 4 + *(int32_t *)(parameter1 + 0xe0) * 4) + *(float *)(parameter1 + 0x34);
+    if (*(int32_t *)(arg1 + 0xe0) != -1) {
+      *(float *)(arg1 + 0x34) =
+           *(float *)(local_24 + 4 + *(int32_t *)(arg1 + 0xe0) * 4) + *(float *)(arg1 + 0x34);
     }
-    if ((*(int32_t *)(parameter1 + 0xe4) != -1) &&
-       (bytePointer11 = *(uint8_t **)(localValue_24 + 4 + *(int32_t *)(parameter1 + 0xe4) * 4), bytePointer11 != (uint8_t *)0x0))
+    if ((*(int32_t *)(arg1 + 0xe4) != -1) &&
+       (bPtr11 = *(uint8_t **)(local_24 + 4 + *(int32_t *)(arg1 + 0xe4) * 4), bPtr11 != (uint8_t *)0x0))
     {
-      bytePointer14 = (uint8_t *)(parameter1 + 0x160);
-      bytePointer10 = bytePointer11;
+      bPtr14 = (uint8_t *)(arg1 + 0x160);
+      bPtr10 = bPtr11;
       do {
-        byteValue4 = *bytePointer10;
-        byteValue16 = byteValue4 < *bytePointer14;
-        if (byteValue4 != *bytePointer14) {
+        bVal4 = *bPtr10;
+        bVal16 = bVal4 < *bPtr14;
+        if (bVal4 != *bPtr14) {
 label_004eb090:
-          integerValue7 = (1 - (uint32_t)byteValue16) - (uint32_t)(byteValue16 != 0);
+          iVal7 = (1 - (uint32_t)bVal16) - (uint32_t)(bVal16 != 0);
           goto label_004eb095;
         }
-        if (byteValue4 == 0) break;
-        byteValue4 = bytePointer10[1];
-        byteValue16 = byteValue4 < bytePointer14[1];
-        if (byteValue4 != bytePointer14[1]) goto label_004eb090;
-        bytePointer10 = bytePointer10 + 2;
-        bytePointer14 = bytePointer14 + 2;
-      } while (byteValue4 != 0);
-      integerValue7 = 0;
+        if (bVal4 == 0) break;
+        bVal4 = bPtr10[1];
+        bVal16 = bVal4 < bPtr14[1];
+        if (bVal4 != bPtr14[1]) goto label_004eb090;
+        bPtr10 = bPtr10 + 2;
+        bPtr14 = bPtr14 + 2;
+      } while (bVal4 != 0);
+      iVal7 = 0;
 label_004eb095:
-      if (integerValue7 != 0) {
-        unsignedValue5 = 0xffffffff;
+      if (iVal7 != 0) {
+        uVal5 = 0xffffffff;
         do {
-          bytePointer14 = bytePointer11;
-          if (unsignedValue5 == 0) break;
-          unsignedValue5 = unsignedValue5 - 1;
-          bytePointer14 = bytePointer11 + 1;
-          byteValue4 = *bytePointer11;
-          bytePointer11 = bytePointer14;
-        } while (byteValue4 != 0);
-        unsignedValue5 = ~unsignedValue5;
-        bytePointer11 = bytePointer14 + -unsignedValue5;
-        bytePointer14 = (uint8_t *)(parameter1 + 0x160);
-        for (unsignedValue8 = unsignedValue5 >> 2; unsignedValue8 != 0; unsignedValue8 = unsignedValue8 - 1) {
-          *(uint32_t *)bytePointer14 = *(uint32_t *)bytePointer11;
-          bytePointer11 = bytePointer11 + 4;
-          bytePointer14 = bytePointer14 + 4;
+          bPtr14 = bPtr11;
+          if (uVal5 == 0) break;
+          uVal5 = uVal5 - 1;
+          bPtr14 = bPtr11 + 1;
+          bVal4 = *bPtr11;
+          bPtr11 = bPtr14;
+        } while (bVal4 != 0);
+        uVal5 = ~uVal5;
+        bPtr11 = bPtr14 + -uVal5;
+        bPtr14 = (uint8_t *)(arg1 + 0x160);
+        for (uVal8 = uVal5 >> 2; uVal8 != 0; uVal8 = uVal8 - 1) {
+          *(uint32_t *)bPtr14 = *(uint32_t *)bPtr11;
+          bPtr11 = bPtr11 + 4;
+          bPtr14 = bPtr14 + 4;
         }
-        for (unsignedValue5 = unsignedValue5 & 3; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-          *bytePointer14 = *bytePointer11;
-          bytePointer11 = bytePointer11 + 1;
-          bytePointer14 = bytePointer14 + 1;
+        for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
+          *bPtr14 = *bPtr11;
+          bPtr11 = bPtr11 + 1;
+          bPtr14 = bPtr14 + 1;
         }
-        unsignedValue6 = Sound_HashBucket((uint8_t *)(parameter1 + 0x160));
-        *(uint32_t *)(parameter1 + 0x180) = unsignedValue6;
-        unsignedValue6 = Sound_HashName(parameter1 + 0x160);
-        *(uint32_t *)(parameter1 + 0x184) = unsignedValue6;
-        *(uint32_t *)(parameter1 + 0x28) = 0;
+        uVal6 = Sound_HashBucket((uint8_t *)(arg1 + 0x160));
+        *(uint32_t *)(arg1 + 0x180) = uVal6;
+        uVal6 = Sound_HashName(arg1 + 0x160);
+        *(uint32_t *)(arg1 + 0x184) = uVal6;
+        *(uint32_t *)(arg1 + 0x28) = 0;
       }
     }
   }
-  if (0.0 <= *(float *)(parameter1 + 0xb8)) {
-    if (1.0 <= *(float *)(parameter1 + 0xb8)) {
-      *(uint32_t *)(parameter1 + 0xb8) = 0x3f800000;
+  if (0.0 <= *(float *)(arg1 + 0xb8)) {
+    if (1.0 <= *(float *)(arg1 + 0xb8)) {
+      *(uint32_t *)(arg1 + 0xb8) = 0x3f800000;
     }
   }
   else {
-    *(uint32_t *)(parameter1 + 0xb8) = 0;
+    *(uint32_t *)(arg1 + 0xb8) = 0;
   }
-  if (0.0 <= *(float *)(parameter1 + 0xbc)) {
-    if (1.0 < *(float *)(parameter1 + 0xbc)) {
-      *(uint32_t *)(parameter1 + 0xbc) = 0x3f800000;
+  if (0.0 <= *(float *)(arg1 + 0xbc)) {
+    if (1.0 < *(float *)(arg1 + 0xbc)) {
+      *(uint32_t *)(arg1 + 0xbc) = 0x3f800000;
     }
   }
   else {
-    *(uint32_t *)(parameter1 + 0xbc) = 0;
+    *(uint32_t *)(arg1 + 0xbc) = 0;
   }
-  *(uint32_t *)(parameter1 + 0x68) = 0;
-  *(uint32_t *)(parameter1 + 0x70) = 0;
-  *(uint32_t *)(parameter1 + 0x78) = 0;
-  *(uint32_t *)(parameter1 + 0x6c) = 0;
-  *(uint32_t *)(parameter1 + 0x74) = 0;
-  *(uint32_t *)(parameter1 + 0x7c) = 0;
-  *(float *)(parameter1 + 0x30) =
-       *(float *)(parameter1 + 0xbc) * *(float *)(parameter1 + 0xb8) * *(float *)(parameter1 + 0x30);
-  floatValue2 = *(float *)(parameter1 + 0xc0);
-  floatValue3 = *(float *)(parameter1 + 0x34);
-  unsignedPointer12 = (uint32_t *)(parameter1 + 0x88);
-  unsignedPointer15 = (uint32_t *)(parameter1 + 0x50);
-  for (integerValue7 = 6; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-    *unsignedPointer15 = *unsignedPointer12;
-    unsignedPointer12 = unsignedPointer12 + 1;
-    unsignedPointer15 = unsignedPointer15 + 1;
+  *(uint32_t *)(arg1 + 0x68) = 0;
+  *(uint32_t *)(arg1 + 0x70) = 0;
+  *(uint32_t *)(arg1 + 0x78) = 0;
+  *(uint32_t *)(arg1 + 0x6c) = 0;
+  *(uint32_t *)(arg1 + 0x74) = 0;
+  *(uint32_t *)(arg1 + 0x7c) = 0;
+  *(float *)(arg1 + 0x30) =
+       *(float *)(arg1 + 0xbc) * *(float *)(arg1 + 0xb8) * *(float *)(arg1 + 0x30);
+  fVal2 = *(float *)(arg1 + 0xc0);
+  fVal3 = *(float *)(arg1 + 0x34);
+  uPtr12 = (uint32_t *)(arg1 + 0x88);
+  uPtr15 = (uint32_t *)(arg1 + 0x50);
+  for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
+    *uPtr15 = *uPtr12;
+    uPtr12 = uPtr12 + 1;
+    uPtr15 = uPtr15 + 1;
   }
-  *(float *)(parameter1 + 0x34) = floatValue2 * floatValue3;
-  *(double *)(parameter1 + 0x40) = (double)*(float *)(parameter1 + 200);
-  *(double *)(parameter1 + 0x48) = (double)*(float *)(parameter1 + 0xcc);
-  floatValue17 = (long double)SoundParams_ClampVolume(parameter1 + 0x30);
-  *(float *)(parameter1 + 0xd0) = (float)floatValue17;
+  *(float *)(arg1 + 0x34) = fVal2 * fVal3;
+  *(double *)(arg1 + 0x40) = (double)*(float *)(arg1 + 200);
+  *(double *)(arg1 + 0x48) = (double)*(float *)(arg1 + 0xcc);
+  fVal17 = (long double)SoundParams_ClampVolume(arg1 + 0x30);
+  *(float *)(arg1 + 0xd0) = (float)fVal17;
   return;
 }

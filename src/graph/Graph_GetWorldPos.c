@@ -3,7 +3,7 @@
  *
  * Name      : Graph_GetWorldPos
  * Module    : graph
- * Signature : void Graph_GetWorldPos(double *parameter1,int32_t parameter2)
+ * Signature : void Graph_GetWorldPos(double *arg1,int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "graph.h"
 
-void Graph_GetWorldPos(double *parameter1,int32_t parameter2)
+void Graph_GetWorldPos(double *arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  double *doublePointer3;
-  uint32_t *unsignedPointer4;
-  double *doublePointer5;
-  double localValue_20;
-  double localValue_18;
-  double localValue_10;
+  int32_t iVal1;
+  int32_t iVal2;
+  double *dPtr3;
+  uint32_t *uPtr4;
+  double *dPtr5;
+  double local_20;
+  double local_18;
+  double local_10;
 
-  if (*(char *)(parameter2 + 100) == '\0') {
-    unsignedPointer4 = (uint32_t *)(parameter2 + 0x20);
-    for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-      *(uint32_t *)parameter1 = *unsignedPointer4;
-      unsignedPointer4 = unsignedPointer4 + 1;
-      parameter1 = (double *)((int32_t)parameter1 + 4);
+  if (*(char *)(arg2 + 100) == '\0') {
+    uPtr4 = (uint32_t *)(arg2 + 0x20);
+    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+      *(uint32_t *)arg1 = *uPtr4;
+      uPtr4 = uPtr4 + 1;
+      arg1 = (double *)((int32_t)arg1 + 4);
     }
     return;
   }
-  integerValue2 = *(int32_t *)(parameter2 + 0x14);
-  unsignedPointer4 = (uint32_t *)(parameter2 + 0x20);
-  doublePointer3 = parameter1;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *(uint32_t *)doublePointer3 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
+  iVal2 = *(int32_t *)(arg2 + 0x14);
+  uPtr4 = (uint32_t *)(arg2 + 0x20);
+  dPtr3 = arg1;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *(uint32_t *)dPtr3 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    dPtr3 = (double *)((int32_t)dPtr3 + 4);
   }
-  localValue_20 = (double)(*(float *)(integerValue2 + 0x70) * (float)*parameter1 +
-                     *(float *)(integerValue2 + 0x74) * (float)parameter1[1] +
-                     *(float *)(integerValue2 + 0x78) * (float)parameter1[2]);
-  localValue_18 = (double)(*(float *)(integerValue2 + 0x7c) * (float)*parameter1 +
-                     *(float *)(integerValue2 + 0x80) * (float)parameter1[1] +
-                     *(float *)(integerValue2 + 0x84) * (float)parameter1[2]);
-  localValue_10 = (double)(*(float *)(integerValue2 + 0x88) * (float)*parameter1 +
-                     *(float *)(integerValue2 + 0x8c) * (float)parameter1[1] +
-                     *(float *)(integerValue2 + 0x90) * (float)parameter1[2]);
-  doublePointer3 = &localValue_20;
-  doublePointer5 = parameter1;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *(uint32_t *)doublePointer5 = *(uint32_t *)doublePointer3;
-    doublePointer3 = (double *)((int32_t)doublePointer3 + 4);
-    doublePointer5 = (double *)((int32_t)doublePointer5 + 4);
+  local_20 = (double)(*(float *)(iVal2 + 0x70) * (float)*arg1 +
+                     *(float *)(iVal2 + 0x74) * (float)arg1[1] +
+                     *(float *)(iVal2 + 0x78) * (float)arg1[2]);
+  local_18 = (double)(*(float *)(iVal2 + 0x7c) * (float)*arg1 +
+                     *(float *)(iVal2 + 0x80) * (float)arg1[1] +
+                     *(float *)(iVal2 + 0x84) * (float)arg1[2]);
+  local_10 = (double)(*(float *)(iVal2 + 0x88) * (float)*arg1 +
+                     *(float *)(iVal2 + 0x8c) * (float)arg1[1] +
+                     *(float *)(iVal2 + 0x90) * (float)arg1[2]);
+  dPtr3 = &local_20;
+  dPtr5 = arg1;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *(uint32_t *)dPtr5 = *(uint32_t *)dPtr3;
+    dPtr3 = (double *)((int32_t)dPtr3 + 4);
+    dPtr5 = (double *)((int32_t)dPtr5 + 4);
   }
-  *parameter1 = *(double *)(integerValue2 + 0x20) + *parameter1;
-  parameter1[1] = *(double *)(integerValue2 + 0x28) + parameter1[1];
-  parameter1[2] = *(double *)(integerValue2 + 0x30) + parameter1[2];
+  *arg1 = *(double *)(iVal2 + 0x20) + *arg1;
+  arg1[1] = *(double *)(iVal2 + 0x28) + arg1[1];
+  arg1[2] = *(double *)(iVal2 + 0x30) + arg1[2];
   return;
 }

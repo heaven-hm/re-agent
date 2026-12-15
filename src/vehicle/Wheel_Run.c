@@ -3,7 +3,7 @@
  *
  * Name      : Wheel_Run
  * Module    : vehicle
- * Signature : void Wheel_Run(float parameter1)
+ * Signature : void Wheel_Run(float arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,111 +15,111 @@
  */
 #include "vehicle.h"
 
-void Wheel_Run(float parameter1)
+void Wheel_Run(float arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
-  char characterValue7;
-  int16_t shortValue8;
-  uint32_t unsignedValue9;
-  uint32_t unsignedValue10;
-  uint16_t extraOutputRegister;
-  int32_t integerValue11;
-  uint32_t *unsignedPointer12;
-  long double floatValue13;
-  float stackFloatValue_c;
-  float stackFloatValue_8;
-  float stackFloatValue_4;
+  int32_t *ptrVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  int32_t iVal6;
+  char cVal7;
+  int16_t sVal8;
+  uint32_t uVal9;
+  uint32_t uVal10;
+  uint16_t extraOutVar;
+  int32_t iVal11;
+  uint32_t *uPtr12;
+  long double fVal13;
+  float stackF_c;
+  float stackF_8;
+  float stackF_4;
 
-  integerValue6 = (int32_t)parameter1;
-  integerValue2 = *(int32_t *)((int32_t)parameter1 + 0x130);
-  unsignedValue9 = Vehicle_GetType();
-  characterValue7 = TaskType_IsA
-                    (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)((int32_t)parameter1 + 0x130) + 0x1c)) & 0xFFFFULL))),
-                     unsignedValue9);
-  if (characterValue7 != '\0') {
-    if (*(char *)((int32_t)parameter1 + 0x150) != '\0') {
-      QTask_FindType(parameter1);
+  iVal6 = (int32_t)arg1;
+  iVal2 = *(int32_t *)((int32_t)arg1 + 0x130);
+  uVal9 = Vehicle_GetType();
+  cVal7 = TaskType_IsA
+                    (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)((int32_t)arg1 + 0x130) + 0x1c)) & 0xFFFFULL))),
+                     uVal9);
+  if (cVal7 != '\0') {
+    if (*(char *)((int32_t)arg1 + 0x150) != '\0') {
+      QTask_FindType(arg1);
       return;
     }
-    integerValue3 = *(int32_t *)((int32_t)parameter1 + 0x130);
-    shortValue8 = Car_GetType();
-    if (*(int16_t *)(integerValue3 + 0x1c) == shortValue8) {
-      pointerValue1 = (int32_t *)((int32_t)parameter1 + 0x14c);
-      parameter1 = 0.0;
-      integerValue4 = *(int32_t *)(*pointerValue1 + 0x2d4);
-      integerValue5 = *(int32_t *)(*(int32_t *)(integerValue3 + 0x1b4) + 0x2d4);
-      integerValue11 = *(int32_t *)(integerValue5 + 0x124 + *(int32_t *)(integerValue6 + 0x148) * 0x14);
-      if (integerValue11 < 0) {
-        integerValue11 = -10 - integerValue11;
+    iVal3 = *(int32_t *)((int32_t)arg1 + 0x130);
+    sVal8 = Car_GetType();
+    if (*(int16_t *)(iVal3 + 0x1c) == sVal8) {
+      ptrVal1 = (int32_t *)((int32_t)arg1 + 0x14c);
+      arg1 = 0.0;
+      iVal4 = *(int32_t *)(*ptrVal1 + 0x2d4);
+      iVal5 = *(int32_t *)(*(int32_t *)(iVal3 + 0x1b4) + 0x2d4);
+      iVal11 = *(int32_t *)(iVal5 + 0x124 + *(int32_t *)(iVal6 + 0x148) * 0x14);
+      if (iVal11 < 0) {
+        iVal11 = -10 - iVal11;
       }
-      if (*(char *)(integerValue3 + 0x1d6 + integerValue11 * 0x38) == '\0') {
-        if (*(char *)(integerValue5 + *(int32_t *)(integerValue6 + 0x148) * 0x14 + 0x11d) != '\0') {
-          parameter1 = ((*(float *)(integerValue2 + 0x720) * 44.600887 *
-                     *(float *)(*(int32_t *)(*(int32_t *)(integerValue2 + 0x1b4) + 0x2d4) + 0x1c)) /
-                    (float)*(int32_t *)(integerValue3 + 0x758)) * 0.6;
+      if (*(char *)(iVal3 + 0x1d6 + iVal11 * 0x38) == '\0') {
+        if (*(char *)(iVal5 + *(int32_t *)(iVal6 + 0x148) * 0x14 + 0x11d) != '\0') {
+          arg1 = ((*(float *)(iVal2 + 0x720) * 44.600887 *
+                     *(float *)(*(int32_t *)(*(int32_t *)(iVal2 + 0x1b4) + 0x2d4) + 0x1c)) /
+                    (float)*(int32_t *)(iVal3 + 0x758)) * 0.6;
         }
       }
       else {
-        Body_GetPointVelocity(&stackFloatValue_c,integerValue3 + 0xf0,integerValue3 + integerValue11 * 0x38 + 0x1c8);
-        parameter1 = SQRT(stackFloatValue_4 * stackFloatValue_4 + stackFloatValue_8 * stackFloatValue_8 + stackFloatValue_c * stackFloatValue_c);
-        if (parameter1 < 40.96) {
-          parameter1 = 0.0;
+        Body_GetPointVelocity(&stackF_c,iVal3 + 0xf0,iVal3 + iVal11 * 0x38 + 0x1c8);
+        arg1 = SQRT(stackF_4 * stackF_4 + stackF_8 * stackF_8 + stackF_c * stackF_c);
+        if (arg1 < 40.96) {
+          arg1 = 0.0;
         }
       }
-      if (*(char *)(integerValue5 + 0x261) != '\0') {
-        floatValue13 = (long double)Car_GetTrackFactor(integerValue3,integerValue11);
-        parameter1 = (float)(floatValue13 * (long double)parameter1);
+      if (*(char *)(iVal5 + 0x261) != '\0') {
+        fVal13 = (long double)Car_GetTrackFactor(iVal3,iVal11);
+        arg1 = (float)(fVal13 * (long double)arg1);
       }
-      integerValue5 = integerValue5 + *(int32_t *)(integerValue6 + 0x148) * 0x14;
-      *(float *)(integerValue6 + 0x138) =
-           *(float *)(integerValue6 + 0x138) * 0.7 +
-           (parameter1 / (*(float *)(integerValue4 + 0x2e8) * 6.2831855)) * 6.2831855 * 0.3;
-      if (*(char *)(integerValue5 + 0x11c) != '\0') {
-        *(float *)(integerValue6 + 0x144) =
-             -(*(float *)(integerValue5 + 0x120) * *(float *)(integerValue2 + 0x72c) * 0.017453292);
+      iVal5 = iVal5 + *(int32_t *)(iVal6 + 0x148) * 0x14;
+      *(float *)(iVal6 + 0x138) =
+           *(float *)(iVal6 + 0x138) * 0.7 +
+           (arg1 / (*(float *)(iVal4 + 0x2e8) * 6.2831855)) * 6.2831855 * 0.3;
+      if (*(char *)(iVal5 + 0x11c) != '\0') {
+        *(float *)(iVal6 + 0x144) =
+             -(*(float *)(iVal5 + 0x120) * *(float *)(iVal2 + 0x72c) * 0.017453292);
       }
-      if ((*(float *)(integerValue6 + 0x13c) != 0.0) && (-1 < *(int32_t *)(integerValue5 + 0x124))) {
-        integerValue4 = *(int32_t *)(*(int32_t *)(integerValue6 + 0x14c) + 0x2d4);
+      if ((*(float *)(iVal6 + 0x13c) != 0.0) && (-1 < *(int32_t *)(iVal5 + 0x124))) {
+        iVal4 = *(int32_t *)(*(int32_t *)(iVal6 + 0x14c) + 0x2d4);
         Car_LiftJoint
-                  (integerValue3,*(int32_t *)(integerValue5 + 0x124),
-                   *(float *)(integerValue6 + 0x13c) * *(float *)(integerValue4 + 0x2ec),
-                   *(uint32_t *)(integerValue4 + 0x2ec));
+                  (iVal3,*(int32_t *)(iVal5 + 0x124),
+                   *(float *)(iVal6 + 0x13c) * *(float *)(iVal4 + 0x2ec),
+                   *(uint32_t *)(iVal4 + 0x2ec));
       }
     }
     else {
-      *(uint32_t *)((int32_t)parameter1 + 0x138) = *(uint32_t *)(integerValue2 + 0x720);
+      *(uint32_t *)((int32_t)arg1 + 0x138) = *(uint32_t *)(iVal2 + 0x720);
     }
-    if (*(char *)(integerValue2 + 0x744) != '\0') {
-      *(uint32_t *)(integerValue6 + 0x138) = 0;
+    if (*(char *)(iVal2 + 0x744) != '\0') {
+      *(uint32_t *)(iVal6 + 0x138) = 0;
     }
-    if (*(float *)(integerValue6 + 0x13c) != 0.0) {
-      *(uint32_t *)(integerValue6 + 0x138) = 0;
-      *(uint32_t *)(integerValue6 + 0x140) = 0;
+    if (*(float *)(iVal6 + 0x13c) != 0.0) {
+      *(uint32_t *)(iVal6 + 0x138) = 0;
+      *(uint32_t *)(iVal6 + 0x140) = 0;
     }
-    *(float *)(integerValue6 + 0x140) = *(float *)(integerValue6 + 0x140) - *(float *)(integerValue6 + 0x138);
-    unsignedPointer12 = *(uint32_t **)(integerValue6 + 8);
-    if ((*unsignedPointer12 != 0) && (unsignedPointer12 != (uint32_t *)0x0)) {
+    *(float *)(iVal6 + 0x140) = *(float *)(iVal6 + 0x140) - *(float *)(iVal6 + 0x138);
+    uPtr12 = *(uint32_t **)(iVal6 + 8);
+    if ((*uPtr12 != 0) && (uPtr12 != (uint32_t *)0x0)) {
       do {
-        pointerValue1 = (int32_t *)*unsignedPointer12;
-        if (pointerValue1 == (int32_t *)0x0) {
-          unsignedValue10 = 0;
+        ptrVal1 = (int32_t *)*uPtr12;
+        if (ptrVal1 == (int32_t *)0x0) {
+          uVal10 = 0;
         }
         else {
-          unsignedValue10 = -(uint32_t)(*pointerValue1 != 0) & (uint32_t)pointerValue1;
+          uVal10 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
         }
-        (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue10;
+        (&globalData_00afa6e0)[globalData_00afa7e0] = uVal10;
         globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer12[7] * 4) != (CodePointer *)0x0) {
-          (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer12[7] * 4))(unsignedPointer12);
+        if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr12[7] * 4) != (CodePointer *)0x0) {
+          (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr12[7] * 4))(uPtr12);
         }
-        unsignedPointer12 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+        uPtr12 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      } while (unsignedPointer12 != (uint32_t *)0x0);
+      } while (uPtr12 != (uint32_t *)0x0);
     }
   }
   return;

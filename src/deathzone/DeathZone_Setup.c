@@ -3,7 +3,7 @@
  *
  * Name      : DeathZone_Setup
  * Module    : deathzone
- * Signature : void DeathZone_Setup(int32_t parameter1)
+ * Signature : void DeathZone_Setup(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,78 +15,78 @@
  */
 #include "deathzone.h"
 
-void DeathZone_Setup(int32_t parameter1)
+void DeathZone_Setup(int32_t arg1)
 {
-  uint16_t unsignedValue1;
-  CodePointer *codePointer2;
-  char characterValue3;
-  int16_t shortValue4;
-  uint32_t unsignedValue5;
-  int32_t *pointerValue6;
-  int32_t integerValue7;
-  uint32_t unsignedValue8;
-  uint16_t extraOutputRegister;
-  int32_t integerValue9;
-  int32_t integerValue10;
-  int32_t stackIntegerValue_8;
-  int32_t stackIntegerValue_4;
+  uint16_t uVal1;
+  CodePointer *cPtr2;
+  char cVal3;
+  int16_t sVal4;
+  uint32_t uVal5;
+  int32_t *ptrVal6;
+  int32_t iVal7;
+  uint32_t uVal8;
+  uint16_t extraOutVar;
+  int32_t iVal9;
+  int32_t iVal10;
+  int32_t stackI_8;
+  int32_t stackI_4;
 
-  if (*(int32_t *)(parameter1 + 0x130) != 0) {
-    unsignedValue5 = Vehicle_GetType();
-    characterValue3 = TaskType_IsA
-                      (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(parameter1 + 0x130) + 0x1c)) & 0xFFFFULL))),
-                       unsignedValue5);
-    if (characterValue3 != '\0') {
-      integerValue10 = *(int32_t *)(parameter1 + 0x130);
-      shortValue4 = Train_GetType();
-      if (*(int16_t *)(integerValue10 + 0x1c) == shortValue4) {
-        integerValue9 = *(int32_t *)(integerValue10 + 0x14);
-        shortValue4 = Train_GetType();
-        if (*(int16_t *)(integerValue9 + 0x1c) == shortValue4) {
-          integerValue10 = integerValue9;
+  if (*(int32_t *)(arg1 + 0x130) != 0) {
+    uVal5 = Vehicle_GetType();
+    cVal3 = TaskType_IsA
+                      (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(arg1 + 0x130) + 0x1c)) & 0xFFFFULL))),
+                       uVal5);
+    if (cVal3 != '\0') {
+      iVal10 = *(int32_t *)(arg1 + 0x130);
+      sVal4 = Train_GetType();
+      if (*(int16_t *)(iVal10 + 0x1c) == sVal4) {
+        iVal9 = *(int32_t *)(iVal10 + 0x14);
+        sVal4 = Train_GetType();
+        if (*(int16_t *)(iVal9 + 0x1c) == sVal4) {
+          iVal10 = iVal9;
         }
-        stackIntegerValue_4 = integerValue10 + 0x108;
-        if (*(float *)(integerValue10 + 0x108) != 0.0) {
-          stackIntegerValue_8 = parameter1;
-          integerValue10 = 0;
-          pointerValue6 = (int32_t *)Human_GetList();
-          if (0 < *pointerValue6) {
-            integerValue9 = 8;
+        stackI_4 = iVal10 + 0x108;
+        if (*(float *)(iVal10 + 0x108) != 0.0) {
+          stackI_8 = arg1;
+          iVal10 = 0;
+          ptrVal6 = (int32_t *)Human_GetList();
+          if (0 < *ptrVal6) {
+            iVal9 = 8;
             do {
-              integerValue7 = Human_GetList();
-              unsignedValue1 = *(uint16_t *)(*(int32_t *)(integerValue7 + integerValue9) + 0x1c);
-              unsignedValue8 = DeathZone_GetEvent();
-              codePointer2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + (unsignedValue8 & 0xff) * 0x180];
-              integerValue7 = Human_GetList(&stackIntegerValue_8);
-              (*codePointer2)(*(uint32_t *)(integerValue7 + integerValue9));
-              integerValue10 = integerValue10 + 1;
-              integerValue9 = integerValue9 + 4;
-              pointerValue6 = (int32_t *)Human_GetList();
-            } while (integerValue10 < *pointerValue6);
+              iVal7 = Human_GetList();
+              uVal1 = *(uint16_t *)(*(int32_t *)(iVal7 + iVal9) + 0x1c);
+              uVal8 = DeathZone_GetEvent();
+              cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal8 & 0xff) * 0x180];
+              iVal7 = Human_GetList(&stackI_8);
+              (*cPtr2)(*(uint32_t *)(iVal7 + iVal9));
+              iVal10 = iVal10 + 1;
+              iVal9 = iVal9 + 4;
+              ptrVal6 = (int32_t *)Human_GetList();
+            } while (iVal10 < *ptrVal6);
             return;
           }
         }
       }
       else {
-        integerValue9 = PhysicsObj_IsResting(integerValue10);
-        if (integerValue9 == 0) {
-          stackIntegerValue_4 = integerValue10 + 0x108;
-          stackIntegerValue_8 = parameter1;
-          integerValue10 = 0;
-          pointerValue6 = (int32_t *)Human_GetList();
-          if (0 < *pointerValue6) {
-            integerValue9 = 8;
+        iVal9 = PhysicsObj_IsResting(iVal10);
+        if (iVal9 == 0) {
+          stackI_4 = iVal10 + 0x108;
+          stackI_8 = arg1;
+          iVal10 = 0;
+          ptrVal6 = (int32_t *)Human_GetList();
+          if (0 < *ptrVal6) {
+            iVal9 = 8;
             do {
-              integerValue7 = Human_GetList();
-              unsignedValue1 = *(uint16_t *)(*(int32_t *)(integerValue7 + integerValue9) + 0x1c);
-              unsignedValue8 = DeathZone_GetEvent();
-              codePointer2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + (unsignedValue8 & 0xff) * 0x180];
-              integerValue7 = Human_GetList(&stackIntegerValue_8);
-              (*codePointer2)(*(uint32_t *)(integerValue7 + integerValue9));
-              integerValue10 = integerValue10 + 1;
-              integerValue9 = integerValue9 + 4;
-              pointerValue6 = (int32_t *)Human_GetList();
-            } while (integerValue10 < *pointerValue6);
+              iVal7 = Human_GetList();
+              uVal1 = *(uint16_t *)(*(int32_t *)(iVal7 + iVal9) + 0x1c);
+              uVal8 = DeathZone_GetEvent();
+              cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal8 & 0xff) * 0x180];
+              iVal7 = Human_GetList(&stackI_8);
+              (*cPtr2)(*(uint32_t *)(iVal7 + iVal9));
+              iVal10 = iVal10 + 1;
+              iVal9 = iVal9 + 4;
+              ptrVal6 = (int32_t *)Human_GetList();
+            } while (iVal10 < *ptrVal6);
           }
         }
       }

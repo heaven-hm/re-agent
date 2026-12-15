@@ -3,7 +3,7 @@
  *
  * Name      : Game_DeleteTasksOfType
  * Module    : core
- * Signature : void Game_DeleteTasksOfType(int32_t parameter1)
+ * Signature : void Game_DeleteTasksOfType(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "core.h"
 
-void Game_DeleteTasksOfType(int32_t parameter1)
+void Game_DeleteTasksOfType(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  uint32_t *unsignedPointer2;
-  int16_t shortValue3;
-  uint32_t *unsignedPointer4;
+  int32_t *ptrVal1;
+  uint32_t *uPtr2;
+  int16_t sVal3;
+  uint32_t *uPtr4;
 
-  unsignedPointer2 = *(uint32_t **)(parameter1 + 8);
-  if (**(uint32_t **)(parameter1 + 8) != 0) {
-    while (unsignedPointer2 != (uint32_t *)0x0) {
-      pointerValue1 = (int32_t *)*unsignedPointer2;
-      if (pointerValue1 == (int32_t *)0x0) {
-        unsignedPointer4 = (uint32_t *)0x0;
+  uPtr2 = *(uint32_t **)(arg1 + 8);
+  if (**(uint32_t **)(arg1 + 8) != 0) {
+    while (uPtr2 != (uint32_t *)0x0) {
+      ptrVal1 = (int32_t *)*uPtr2;
+      if (ptrVal1 == (int32_t *)0x0) {
+        uPtr4 = (uint32_t *)0x0;
       }
       else {
-        unsignedPointer4 = (uint32_t *)(-(uint32_t)(*pointerValue1 != 0) & (uint32_t)pointerValue1);
+        uPtr4 = (uint32_t *)(-(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1);
       }
-      shortValue3 = TerrainLightMap_GetType();
-      if ((int16_t)unsignedPointer2[7] == shortValue3) {
+      sVal3 = TerrainLightMap_GetType();
+      if ((int16_t)uPtr2[7] == sVal3) {
         QTask_FindType();
-        unsignedPointer2 = unsignedPointer4;
+        uPtr2 = uPtr4;
       }
       else {
-        Game_DeleteTasksOfType(unsignedPointer2);
-        unsignedPointer2 = unsignedPointer4;
+        Game_DeleteTasksOfType(uPtr2);
+        uPtr2 = uPtr4;
       }
     }
   }

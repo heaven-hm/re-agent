@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_SendPosition
  * Module    : human
- * Signature : void HumanPlayer_SendPosition(int32_t parameter1)
+ * Signature : void HumanPlayer_SendPosition(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "human.h"
 
-void HumanPlayer_SendPosition(int32_t parameter1)
+void HumanPlayer_SendPosition(int32_t arg1)
 {
-  uint16_t unsignedValue1;
-  CodePointer *codePointer2;
-  char characterValue3;
-  int32_t *pointerValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  int32_t integerValue7;
-  uint32_t *unsignedPointer8;
-  int32_t integerValue9;
-  uint32_t *unsignedPointer10;
-  int32_t localValue_20 [2];
-  uint32_t localValue_18 [6];
+  uint16_t uVal1;
+  CodePointer *cPtr2;
+  char cVal3;
+  int32_t *ptrVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
+  int32_t iVal7;
+  uint32_t *uPtr8;
+  int32_t iVal9;
+  uint32_t *uPtr10;
+  int32_t local_20 [2];
+  uint32_t local_18 [6];
 
-  characterValue3 = Human_IsDead(parameter1);
-  if (characterValue3 == '\0') {
-    localValue_20[0] = parameter1;
-    unsignedPointer8 = (uint32_t *)(parameter1 + 0x20);
-    unsignedPointer10 = localValue_18;
-    for (integerValue7 = 6; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-      *unsignedPointer10 = *unsignedPointer8;
-      unsignedPointer8 = unsignedPointer8 + 1;
-      unsignedPointer10 = unsignedPointer10 + 1;
+  cVal3 = Human_IsDead(arg1);
+  if (cVal3 == '\0') {
+    local_20[0] = arg1;
+    uPtr8 = (uint32_t *)(arg1 + 0x20);
+    uPtr10 = local_18;
+    for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
+      *uPtr10 = *uPtr8;
+      uPtr8 = uPtr8 + 1;
+      uPtr10 = uPtr10 + 1;
     }
-    integerValue7 = 0;
-    pointerValue4 = (int32_t *)Game_GetTaskList2();
-    if (0 < *pointerValue4) {
-      integerValue9 = 8;
+    iVal7 = 0;
+    ptrVal4 = (int32_t *)Game_GetTaskList2();
+    if (0 < *ptrVal4) {
+      iVal9 = 8;
       do {
-        integerValue5 = Game_GetTaskList2();
-        unsignedValue1 = *(uint16_t *)(*(int32_t *)(integerValue5 + integerValue9) + 0x1c);
-        unsignedValue6 = Game_GetEvent1();
-        codePointer2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)unsignedValue1 + (unsignedValue6 & 0xff) * 0x180];
-        integerValue5 = Game_GetTaskList2(localValue_20);
-        (*codePointer2)(*(uint32_t *)(integerValue5 + integerValue9));
-        integerValue7 = integerValue7 + 1;
-        integerValue9 = integerValue9 + 4;
-        pointerValue4 = (int32_t *)Game_GetTaskList2();
-      } while (integerValue7 < *pointerValue4);
+        iVal5 = Game_GetTaskList2();
+        uVal1 = *(uint16_t *)(*(int32_t *)(iVal5 + iVal9) + 0x1c);
+        uVal6 = Game_GetEvent1();
+        cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal6 & 0xff) * 0x180];
+        iVal5 = Game_GetTaskList2(local_20);
+        (*cPtr2)(*(uint32_t *)(iVal5 + iVal9));
+        iVal7 = iVal7 + 1;
+        iVal9 = iVal9 + 4;
+        ptrVal4 = (int32_t *)Game_GetTaskList2();
+      } while (iVal7 < *ptrVal4);
     }
   }
   return;

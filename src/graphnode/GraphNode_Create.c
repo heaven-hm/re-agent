@@ -3,7 +3,7 @@
  *
  * Name      : GraphNode_Create
  * Module    : graphnode
- * Signature : void GraphNode_Create(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void GraphNode_Create(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "graphnode.h"
 
-void GraphNode_Create(int32_t parameter1,uint32_t *parameter2)
+void GraphNode_Create(int32_t arg1,uint32_t *arg2)
 {
-  *(uint32_t *)(parameter1 + 0x38) = *parameter2;
-  *(uint32_t *)(parameter1 + 0x44) = globalData_00a44344;
-  *(uint8_t *)(parameter1 + 0x3c) = 0;
+  *(uint32_t *)(arg1 + 0x38) = *arg2;
+  *(uint32_t *)(arg1 + 0x44) = globalData_00a44344;
+  *(uint8_t *)(arg1 + 0x3c) = 0;
   return;
 }

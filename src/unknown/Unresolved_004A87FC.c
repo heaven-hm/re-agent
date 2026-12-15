@@ -17,7 +17,7 @@
 
 int32_t Unresolved_004A87FC(void)
 {
-  int16_t inputRegister;
+  int16_t inFPUControlWord;
 
-  return (int32_t)inputRegister;
+  return (int32_t)inFPUControlWord;
 }

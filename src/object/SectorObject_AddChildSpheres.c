@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_AddChildSpheres
  * Module    : object
- * Signature : void SectorObject_AddChildSpheres(int32_t *parameter1,int32_t parameter2)
+ * Signature : void SectorObject_AddChildSpheres(int32_t *arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "object.h"
 
-void SectorObject_AddChildSpheres(int32_t *parameter1,int32_t parameter2)
+void SectorObject_AddChildSpheres(int32_t *arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
-  int32_t *pointerValue3;
+  int32_t iVal1;
+  uint32_t *uPtr2;
+  int32_t *ptrVal3;
 
-  pointerValue3 = *(int32_t **)(parameter2 + 8);
-  if ((*pointerValue3 != 0) && (pointerValue3 != (int32_t *)0x0)) {
+  ptrVal3 = *(int32_t **)(arg2 + 8);
+  if ((*ptrVal3 != 0) && (ptrVal3 != (int32_t *)0x0)) {
     while( true ) {
-      integerValue1 = *(int32_t *)(*(int32_t *)(*(int32_t *)pointerValue3[0x1b] + 0xc) + 0xc);
-      unsignedPointer2 = (uint32_t *)(*(int32_t *)(parameter1[1] + parameter1[2] * 4) * parameter1[4] + *parameter1);
-      *(int32_t *)(parameter1[5] + (int32_t)unsignedPointer2) = parameter1[2];
-      parameter1[2] = parameter1[2] + 1;
-      *unsignedPointer2 = *(uint32_t *)(integerValue1 + 0x50);
-      unsignedPointer2[1] = *(uint32_t *)(integerValue1 + 0x54);
-      unsignedPointer2[2] = *(uint32_t *)(integerValue1 + 0x58);
-      unsignedPointer2[3] = *(uint32_t *)(integerValue1 + 0x5c);
-      SectorObject_AddChildSpheres(parameter1,pointerValue3);
-      pointerValue3 = (int32_t *)*pointerValue3;
-      if (pointerValue3 == (int32_t *)0x0) break;
-      if (*pointerValue3 == 0) {
+      iVal1 = *(int32_t *)(*(int32_t *)(*(int32_t *)ptrVal3[0x1b] + 0xc) + 0xc);
+      uPtr2 = (uint32_t *)(*(int32_t *)(arg1[1] + arg1[2] * 4) * arg1[4] + *arg1);
+      *(int32_t *)(arg1[5] + (int32_t)uPtr2) = arg1[2];
+      arg1[2] = arg1[2] + 1;
+      *uPtr2 = *(uint32_t *)(iVal1 + 0x50);
+      uPtr2[1] = *(uint32_t *)(iVal1 + 0x54);
+      uPtr2[2] = *(uint32_t *)(iVal1 + 0x58);
+      uPtr2[3] = *(uint32_t *)(iVal1 + 0x5c);
+      SectorObject_AddChildSpheres(arg1,ptrVal3);
+      ptrVal3 = (int32_t *)*ptrVal3;
+      if (ptrVal3 == (int32_t *)0x0) break;
+      if (*ptrVal3 == 0) {
         return;
       }
-      if (pointerValue3 == (int32_t *)0x0) {
+      if (ptrVal3 == (int32_t *)0x0) {
         return;
       }
     }

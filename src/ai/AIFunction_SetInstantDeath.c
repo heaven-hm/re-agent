@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_SetInstantDeath
  * Module    : ai
- * Signature : void AIFunction_SetInstantDeath(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void AIFunction_SetInstantDeath(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "ai.h"
 
-void AIFunction_SetInstantDeath(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void AIFunction_SetInstantDeath(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  uint8_t **unsignedPointerPointer3;
-  uint8_t *stackArrayOfPointers_18 [6];
+  char cVal1;
+  int32_t iVal2;
+  uint8_t **uPtrPtr3;
+  uint8_t *stackPtrArr_18 [6];
 
-  characterValue1 = Script_GetArgInt(parameter3,0);
-  *(bool *)(globalData_005bda58 + 0x3abd) = characterValue1 == '\0';
-  stackArrayOfPointers_18[0] = (uint8_t *)0x1;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x3ff00000;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer3 = stackArrayOfPointers_18;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *parameter1 = *unsignedPointerPointer3;
-    unsignedPointerPointer3 = unsignedPointerPointer3 + 1;
-    parameter1 = parameter1 + 1;
+  cVal1 = Script_GetArgInt(arg3,0);
+  *(bool *)(globalData_005bda58 + 0x3abd) = cVal1 == '\0';
+  stackPtrArr_18[0] = (uint8_t *)0x1;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x3ff00000;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr3 = stackPtrArr_18;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *arg1 = *uPtrPtr3;
+    uPtrPtr3 = uPtrPtr3 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

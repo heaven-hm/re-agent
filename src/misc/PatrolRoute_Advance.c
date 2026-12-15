@@ -3,7 +3,7 @@
  *
  * Name      : PatrolRoute_Advance
  * Module    : misc
- * Signature : int32_t PatrolRoute_Advance(int32_t parameter1)
+ * Signature : int32_t PatrolRoute_Advance(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "misc.h"
 
-int32_t PatrolRoute_Advance(int32_t parameter1)
+int32_t PatrolRoute_Advance(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
+  uint32_t uVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
 
-  integerValue2 = PatrolRoute_Next(parameter1);
-  integerValue4 = integerValue2;
-  if (integerValue2 != 0) {
-    integerValue3 = PatrolPathCommand_GetType(integerValue2);
-    if (integerValue3 == 6) {
-      if (integerValue2 == *(int32_t *)(parameter1 + 8)) {
+  iVal2 = PatrolRoute_Next(arg1);
+  iVal4 = iVal2;
+  if (iVal2 != 0) {
+    iVal3 = PatrolPathCommand_GetType(iVal2);
+    if (iVal3 == 6) {
+      if (iVal2 == *(int32_t *)(arg1 + 8)) {
         return 0;
       }
-      *(int32_t *)(parameter1 + 4) = integerValue2;
-      *(int32_t *)(parameter1 + 8) = integerValue2;
-      integerValue4 = PatrolRoute_Next(parameter1);
-      if (integerValue4 == integerValue2) {
+      *(int32_t *)(arg1 + 4) = iVal2;
+      *(int32_t *)(arg1 + 8) = iVal2;
+      iVal4 = PatrolRoute_Next(arg1);
+      if (iVal4 == iVal2) {
         return 0;
       }
-      if (integerValue4 == 0) {
+      if (iVal4 == 0) {
         return 0;
       }
-      integerValue3 = PatrolPathCommand_GetType(integerValue4);
+      iVal3 = PatrolPathCommand_GetType(iVal4);
     }
-    if (1 < integerValue3) {
-      if (integerValue3 < 4) {
-        unsignedValue1 = *(uint32_t *)(parameter1 + 0xc);
-        *(int32_t *)(parameter1 + 0xc) = integerValue4;
-        *(uint32_t *)(parameter1 + 0x10) = unsignedValue1;
+    if (1 < iVal3) {
+      if (iVal3 < 4) {
+        uVal1 = *(uint32_t *)(arg1 + 0xc);
+        *(int32_t *)(arg1 + 0xc) = iVal4;
+        *(uint32_t *)(arg1 + 0x10) = uVal1;
       }
-      else if (integerValue3 == 6) {
+      else if (iVal3 == 6) {
         Error_Show(string_END_command_following_END_comman_0053e3dc);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
     }
-    *(int32_t *)(parameter1 + 4) = integerValue4;
+    *(int32_t *)(arg1 + 4) = iVal4;
   }
-  return integerValue4;
+  return iVal4;
 }

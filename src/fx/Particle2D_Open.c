@@ -17,19 +17,23 @@
 
 void Particle2D_Open(void)
 {
-  uint16_t extraOutputRegister;
-  uint32_t unsignedValue1;
+  uint16_t extraOutVar;
+  uint32_t uVal1;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint16_t extraOutVar02;
+  uint16_t extraOutVar03;
 
   globalData_0054e568 = TaskType_New(string_Particle2DDynCubeObjTask_0054e56c,0x100,globalData_0054875c,0x19,0);
   globalData_0054e56a = QTask_UnableToAllocateEven(0);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),0,Particle2D_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),1,
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),0,Particle2D_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),1,
                      Particle2D_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),2,Particle2D_Delete);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),2,Particle2D_Delete);
   QTask_RemoveEventCallback
-            (((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),4,Particle2D_Draw);
-  unsignedValue1 = World_GetEvent0(Particle2D_AddToWorld);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),unsignedValue1);
+            (((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),4,Particle2D_Draw);
+  uVal1 = World_GetEvent0(Particle2D_AddToWorld);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL))),uVal1);
   Random_Init(&globalData_00a7a4c0);
   Random_Seed(&globalData_00a7a4c0,0x12332153);
   globalData_00a7a4d0 = 0;

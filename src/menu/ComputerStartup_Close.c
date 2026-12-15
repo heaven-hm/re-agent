@@ -17,10 +17,10 @@
 
 void ComputerStartup_Close(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   Primitive_Unregister(globalData_005bdc50);
   RenderMode_DeleteMethod(globalData_005bdc54);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0053f520) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f520) & 0xFFFFULL))));
   return;
 }

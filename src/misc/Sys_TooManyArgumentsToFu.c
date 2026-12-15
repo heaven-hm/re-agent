@@ -3,7 +3,7 @@
  *
  * Name      : Sys_TooManyArgumentsToFu
  * Module    : misc
- * Signature : int32_t * Sys_TooManyArgumentsToFu(int32_t parameter1,int32_t parameter2)
+ * Signature : int32_t * Sys_TooManyArgumentsToFu(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,191 +15,191 @@
  */
 #include "misc.h"
 
-int32_t * Sys_TooManyArgumentsToFu(int32_t parameter1,int32_t parameter2)
+int32_t * Sys_TooManyArgumentsToFu(int32_t arg1,int32_t arg2)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t *unsignedPointer4;
-  int32_t *pointerValue5;
-  uint32_t unsignedValue6;
-  int32_t integerValue7;
-  uint32_t *unsignedPointer8;
-  uint32_t *unsignedPointer9;
-  char *codePointer10;
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t *uPtr4;
+  int32_t *ptrVal5;
+  uint32_t uVal6;
+  int32_t iVal7;
+  uint32_t *uPtr8;
+  uint32_t *uPtr9;
+  char *cPtr10;
 
-  unsignedPointer1 = (uint32_t *)Mem_Alloc(globalData_00a969c0 * 4,4);
-  if ((parameter2 != 0) && (*(int32_t *)(parameter2 + 0xc) != -1)) {
-    integerValue7 = 0;
-    unsignedPointer8 = unsignedPointer1;
-    if (0 < *(int32_t *)(parameter2 + 0xc)) {
+  uPtr1 = (uint32_t *)Mem_Alloc(globalData_00a969c0 * 4,4);
+  if ((arg2 != 0) && (*(int32_t *)(arg2 + 0xc) != -1)) {
+    iVal7 = 0;
+    uPtr8 = uPtr1;
+    if (0 < *(int32_t *)(arg2 + 0xc)) {
       do {
-        integerValue2 = Lexer_Next(parameter1,parameter1 + 8);
-        if (integerValue2 == 0) {
-          unsignedValue3 = Lexer_LineText(parameter1);
-          unsignedValue3 = Lexer_TextLine(parameter1,unsignedValue3);
-          codePointer10 = string_Parse_error_missing_in_lin_00547658;
+        iVal2 = Lexer_Next(arg1,arg1 + 8);
+        if (iVal2 == 0) {
+          uVal3 = Lexer_LineText(arg1);
+          uVal3 = Lexer_TextLine(arg1,uVal3);
+          cPtr10 = string_Parse_error_missing_in_lin_00547658;
 label_004ba732:
-          Script_Error(codePointer10,unsignedValue3);
+          Script_Error(cPtr10,uVal3);
 label_004ba73a:
-          if (0 < integerValue7) {
-            unsignedPointer8 = unsignedPointer1;
+          if (0 < iVal7) {
+            uPtr8 = uPtr1;
             do {
-              Expr_Free(*unsignedPointer8);
-              unsignedPointer8 = unsignedPointer8 + 1;
-              integerValue7 = integerValue7 + -1;
-            } while (integerValue7 != 0);
+              Expr_Free(*uPtr8);
+              uPtr8 = uPtr8 + 1;
+              iVal7 = iVal7 + -1;
+            } while (iVal7 != 0);
           }
-          Mem_Free(unsignedPointer1);
+          Mem_Free(uPtr1);
           return (int32_t *)0x0;
         }
-        integerValue2 = Expr_ParseTokens(parameter1,unsignedPointer8,0,1);
-        if (integerValue2 == 0) goto label_004ba73a;
-        if ((*(int32_t *)(parameter1 + 0x18) != 0x18) && (integerValue7 < *(int32_t *)(parameter2 + 0xc) + -1)) {
-          unsignedValue3 = Lexer_LineText(parameter1);
-          unsignedValue3 = Lexer_TextLine(parameter1,unsignedValue3);
-          codePointer10 = string_Too_few_arguments_to_functions_i_00547628;
+        iVal2 = Expr_ParseTokens(arg1,uPtr8,0,1);
+        if (iVal2 == 0) goto label_004ba73a;
+        if ((*(int32_t *)(arg1 + 0x18) != 0x18) && (iVal7 < *(int32_t *)(arg2 + 0xc) + -1)) {
+          uVal3 = Lexer_LineText(arg1);
+          uVal3 = Lexer_TextLine(arg1,uVal3);
+          cPtr10 = string_Too_few_arguments_to_functions_i_00547628;
           goto label_004ba732;
         }
-        integerValue7 = integerValue7 + 1;
-        unsignedPointer8 = unsignedPointer8 + 1;
-      } while (integerValue7 < *(int32_t *)(parameter2 + 0xc));
+        iVal7 = iVal7 + 1;
+        uPtr8 = uPtr8 + 1;
+      } while (iVal7 < *(int32_t *)(arg2 + 0xc));
     }
-    if (*(int32_t *)(parameter2 + 0xc) != 0) {
-      if (*(int32_t *)(parameter1 + 0x18) == 0x18) {
-        unsignedValue3 = Lexer_LineText(parameter1);
-        unsignedValue3 = Lexer_TextLine(parameter1,unsignedValue3);
-        Script_Error(string_Too_many_arguments_to_function_i_00547684,unsignedValue3);
-        Mem_Free(unsignedPointer1);
+    if (*(int32_t *)(arg2 + 0xc) != 0) {
+      if (*(int32_t *)(arg1 + 0x18) == 0x18) {
+        uVal3 = Lexer_LineText(arg1);
+        uVal3 = Lexer_TextLine(arg1,uVal3);
+        Script_Error(string_Too_many_arguments_to_function_i_00547684,uVal3);
+        Mem_Free(uPtr1);
         return (int32_t *)0x0;
       }
-      if (*(int32_t *)(parameter1 + 0x18) != 0x16) {
-        unsignedValue3 = Lexer_LineText(parameter1);
-        unsignedValue3 = Lexer_TextLine(parameter1,unsignedValue3);
-        Script_Error(string_Syntax_error_in_line_d_s_00547590,unsignedValue3);
-        Mem_Free(unsignedPointer1);
+      if (*(int32_t *)(arg1 + 0x18) != 0x16) {
+        uVal3 = Lexer_LineText(arg1);
+        uVal3 = Lexer_TextLine(arg1,uVal3);
+        Script_Error(string_Syntax_error_in_line_d_s_00547590,uVal3);
+        Mem_Free(uPtr1);
         return (int32_t *)0x0;
       }
-      unsignedPointer4 = (uint32_t *)Mem_Alloc(*(int32_t *)(parameter2 + 0xc) * 4 + 4,4);
-      unsignedPointer8 = unsignedPointer4;
-      for (unsignedValue6 = *(int32_t *)(parameter2 + 0xc) * 4 + 4U >> 2; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-        *unsignedPointer8 = 0;
-        unsignedPointer8 = unsignedPointer8 + 1;
+      uPtr4 = (uint32_t *)Mem_Alloc(*(int32_t *)(arg2 + 0xc) * 4 + 4,4);
+      uPtr8 = uPtr4;
+      for (uVal6 = *(int32_t *)(arg2 + 0xc) * 4 + 4U >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
+        *uPtr8 = 0;
+        uPtr8 = uPtr8 + 1;
       }
-      for (integerValue7 = 0; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-        *(uint8_t *)unsignedPointer8 = 0;
-        unsignedPointer8 = (uint32_t *)((int32_t)unsignedPointer8 + 1);
+      for (iVal7 = 0; iVal7 != 0; iVal7 = iVal7 + -1) {
+        *(uint8_t *)uPtr8 = 0;
+        uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
       }
-      unsignedPointer8 = unsignedPointer1;
-      unsignedPointer9 = unsignedPointer4;
-      for (unsignedValue6 = *(uint32_t *)(parameter2 + 0xc) & 0x3fffffff; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-        *unsignedPointer9 = *unsignedPointer8;
-        unsignedPointer8 = unsignedPointer8 + 1;
-        unsignedPointer9 = unsignedPointer9 + 1;
+      uPtr8 = uPtr1;
+      uPtr9 = uPtr4;
+      for (uVal6 = *(uint32_t *)(arg2 + 0xc) & 0x3fffffff; uVal6 != 0; uVal6 = uVal6 - 1) {
+        *uPtr9 = *uPtr8;
+        uPtr8 = uPtr8 + 1;
+        uPtr9 = uPtr9 + 1;
       }
-      for (integerValue7 = 0; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-        *(uint8_t *)unsignedPointer9 = *(uint8_t *)unsignedPointer8;
-        unsignedPointer8 = (uint32_t *)((int32_t)unsignedPointer8 + 1);
-        unsignedPointer9 = (uint32_t *)((int32_t)unsignedPointer9 + 1);
+      for (iVal7 = 0; iVal7 != 0; iVal7 = iVal7 + -1) {
+        *(uint8_t *)uPtr9 = *(uint8_t *)uPtr8;
+        uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
+        uPtr9 = (uint32_t *)((int32_t)uPtr9 + 1);
       }
-      Mem_Free(unsignedPointer1);
-      pointerValue5 = (int32_t *)Mem_Alloc(0xc,4);
-      pointerValue5[2] = (int32_t)unsignedPointer4;
-      pointerValue5[1] = 0;
-      *pointerValue5 = *(int32_t *)(parameter2 + 0xc);
-      return pointerValue5;
+      Mem_Free(uPtr1);
+      ptrVal5 = (int32_t *)Mem_Alloc(0xc,4);
+      ptrVal5[2] = (int32_t)uPtr4;
+      ptrVal5[1] = 0;
+      *ptrVal5 = *(int32_t *)(arg2 + 0xc);
+      return ptrVal5;
     }
-    integerValue7 = Lexer_Next(parameter1,parameter1 + 8);
-    if (integerValue7 != 0) {
-      if (*(int32_t *)(parameter1 + 0x18) == 0x16) {
-        Mem_Free(unsignedPointer1);
-        pointerValue5 = (int32_t *)Mem_Alloc(0xc,4);
-        pointerValue5[2] = 0;
-        pointerValue5[1] = 0;
-        *pointerValue5 = 0;
-        return pointerValue5;
+    iVal7 = Lexer_Next(arg1,arg1 + 8);
+    if (iVal7 != 0) {
+      if (*(int32_t *)(arg1 + 0x18) == 0x16) {
+        Mem_Free(uPtr1);
+        ptrVal5 = (int32_t *)Mem_Alloc(0xc,4);
+        ptrVal5[2] = 0;
+        ptrVal5[1] = 0;
+        *ptrVal5 = 0;
+        return ptrVal5;
       }
-      unsignedValue3 = Lexer_LineText(parameter1);
-      unsignedValue3 = Lexer_TextLine(parameter1,unsignedValue3);
-      Script_Error(string_Too_many_arguments_to_function_i_00547684,unsignedValue3);
-      Mem_Free(unsignedPointer1);
+      uVal3 = Lexer_LineText(arg1);
+      uVal3 = Lexer_TextLine(arg1,uVal3);
+      Script_Error(string_Too_many_arguments_to_function_i_00547684,uVal3);
+      Mem_Free(uPtr1);
       return (int32_t *)0x0;
     }
 label_004ba5c2:
-    Mem_Free(unsignedPointer1);
+    Mem_Free(uPtr1);
     return (int32_t *)0x0;
   }
-  integerValue7 = 0;
+  iVal7 = 0;
   if (0 < globalData_00a969c0) {
-    unsignedPointer8 = unsignedPointer1;
+    uPtr8 = uPtr1;
     do {
-      *unsignedPointer8 = 0;
-      integerValue2 = Lexer_Next(parameter1,parameter1 + 8);
-      if (integerValue2 == 0) {
-        unsignedValue3 = Lexer_LineText(parameter1);
-        unsignedValue3 = Lexer_TextLine(parameter1,unsignedValue3);
-        Script_Error(string_Parse_error_missing_in_lin_00547658,unsignedValue3);
-        if (0 < integerValue7) {
-          unsignedPointer8 = unsignedPointer1;
+      *uPtr8 = 0;
+      iVal2 = Lexer_Next(arg1,arg1 + 8);
+      if (iVal2 == 0) {
+        uVal3 = Lexer_LineText(arg1);
+        uVal3 = Lexer_TextLine(arg1,uVal3);
+        Script_Error(string_Parse_error_missing_in_lin_00547658,uVal3);
+        if (0 < iVal7) {
+          uPtr8 = uPtr1;
           do {
-            Expr_Free(*unsignedPointer8);
-            unsignedPointer8 = unsignedPointer8 + 1;
-            integerValue7 = integerValue7 + -1;
-          } while (integerValue7 != 0);
+            Expr_Free(*uPtr8);
+            uPtr8 = uPtr8 + 1;
+            iVal7 = iVal7 + -1;
+          } while (iVal7 != 0);
         }
         goto label_004ba5c2;
       }
-      if (*(int32_t *)(parameter1 + 0x18) == 0x16) {
+      if (*(int32_t *)(arg1 + 0x18) == 0x16) {
 label_004ba553:
-        if (integerValue7 < globalData_00a969c0) {
-          if (*(int32_t *)(parameter1 + 0x18) != 0x16) {
-            unsignedValue3 = Lexer_LineText(parameter1);
-            unsignedValue3 = Lexer_TextLine(parameter1,unsignedValue3);
-            Script_Error(string_Syntax_error_in_line_d_s_00547590,unsignedValue3);
-            Mem_Free(unsignedPointer1);
+        if (iVal7 < globalData_00a969c0) {
+          if (*(int32_t *)(arg1 + 0x18) != 0x16) {
+            uVal3 = Lexer_LineText(arg1);
+            uVal3 = Lexer_TextLine(arg1,uVal3);
+            Script_Error(string_Syntax_error_in_line_d_s_00547590,uVal3);
+            Mem_Free(uPtr1);
             return (int32_t *)0x0;
           }
-          unsignedValue6 = integerValue7 * 4 + 4;
-          unsignedPointer4 = (uint32_t *)Mem_Alloc(unsignedValue6,4);
-          unsignedPointer8 = unsignedPointer4;
-          for (unsignedValue6 = unsignedValue6 >> 2; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-            *unsignedPointer8 = 0;
-            unsignedPointer8 = unsignedPointer8 + 1;
+          uVal6 = iVal7 * 4 + 4;
+          uPtr4 = (uint32_t *)Mem_Alloc(uVal6,4);
+          uPtr8 = uPtr4;
+          for (uVal6 = uVal6 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
+            *uPtr8 = 0;
+            uPtr8 = uPtr8 + 1;
           }
-          for (integerValue2 = 0; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-            *(uint8_t *)unsignedPointer8 = 0;
-            unsignedPointer8 = (uint32_t *)((int32_t)unsignedPointer8 + 1);
+          for (iVal2 = 0; iVal2 != 0; iVal2 = iVal2 + -1) {
+            *(uint8_t *)uPtr8 = 0;
+            uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
           }
-          if (integerValue7 != 0) {
-            unsignedPointer8 = unsignedPointer1;
-            unsignedPointer9 = unsignedPointer4;
-            for (integerValue2 = integerValue7; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-              *unsignedPointer9 = *unsignedPointer8;
-              unsignedPointer8 = unsignedPointer8 + 1;
-              unsignedPointer9 = unsignedPointer9 + 1;
+          if (iVal7 != 0) {
+            uPtr8 = uPtr1;
+            uPtr9 = uPtr4;
+            for (iVal2 = iVal7; iVal2 != 0; iVal2 = iVal2 + -1) {
+              *uPtr9 = *uPtr8;
+              uPtr8 = uPtr8 + 1;
+              uPtr9 = uPtr9 + 1;
             }
           }
-          Mem_Free(unsignedPointer1);
-          pointerValue5 = (int32_t *)Mem_Alloc(0xc,4);
-          pointerValue5[2] = (int32_t)unsignedPointer4;
-          *pointerValue5 = integerValue7;
-          pointerValue5[1] = 0;
-          return pointerValue5;
+          Mem_Free(uPtr1);
+          ptrVal5 = (int32_t *)Mem_Alloc(0xc,4);
+          ptrVal5[2] = (int32_t)uPtr4;
+          *ptrVal5 = iVal7;
+          ptrVal5[1] = 0;
+          return ptrVal5;
         }
         break;
       }
-      integerValue2 = Expr_ParseTokens(parameter1,unsignedPointer8,0,1);
-      if ((integerValue2 != 0) && (*(int32_t *)(parameter1 + 0x18) != 0x18)) {
-        integerValue7 = integerValue7 + 1;
+      iVal2 = Expr_ParseTokens(arg1,uPtr8,0,1);
+      if ((iVal2 != 0) && (*(int32_t *)(arg1 + 0x18) != 0x18)) {
+        iVal7 = iVal7 + 1;
         goto label_004ba553;
       }
-      integerValue7 = integerValue7 + 1;
-      unsignedPointer8 = unsignedPointer8 + 1;
-    } while (integerValue7 < globalData_00a969c0);
+      iVal7 = iVal7 + 1;
+      uPtr8 = uPtr8 + 1;
+    } while (iVal7 < globalData_00a969c0);
   }
-  unsignedValue3 = Lexer_LineText(parameter1);
-  unsignedValue3 = Lexer_TextLine(parameter1,unsignedValue3);
-  Script_Error(string_Too_many_arguments_to_function_i_00547684,unsignedValue3);
-  Mem_Free(unsignedPointer1);
+  uVal3 = Lexer_LineText(arg1);
+  uVal3 = Lexer_TextLine(arg1,uVal3);
+  Script_Error(string_Too_many_arguments_to_function_i_00547684,uVal3);
+  Mem_Free(uPtr1);
   return (int32_t *)0x0;
 }

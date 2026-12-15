@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_ReadModeKeys
  * Module    : anim
- * Signature : void AnimCam_ReadModeKeys(int32_t parameter1,int32_t *parameter2)
+ * Signature : void AnimCam_ReadModeKeys(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,97 +15,97 @@
  */
 #include "anim.h"
 
-void AnimCam_ReadModeKeys(int32_t parameter1,int32_t *parameter2)
+void AnimCam_ReadModeKeys(int32_t arg1,int32_t *arg2)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  double localValue_90;
-  double localValue_88;
-  double localValue_80;
-  double localValue_60;
-  double stackDoubleValue_58;
-  double stackDoubleValue_50;
-  float stackFloatValue_3c;
-  float stackFloatValue_38;
-  float stackFloatValue_30;
-  float stackFloatValue_2c;
-  float stackFloatValue_24;
-  float stackFloatValue_20;
-  uint32_t localValue_10;
+  float fVal1;
+  int32_t iVal2;
+  double local_90;
+  double local_88;
+  double local_80;
+  double local_60;
+  double stackD_58;
+  double stackD_50;
+  float stackF_3c;
+  float stackF_38;
+  float stackF_30;
+  float stackF_2c;
+  float stackF_24;
+  float stackF_20;
+  uint32_t local_10;
 
   if (((globalData_00c28c83 & 0x80) == 0) || ((globalData_00c28d83 & 0x80) != 0)) goto label_00529dd9;
-  if (*(int32_t *)(parameter1 + 0x1bc) < 0) {
+  if (*(int32_t *)(arg1 + 0x1bc) < 0) {
 label_00529d45:
-    floatValue1 = (float)localValue_80;
+    fVal1 = (float)local_80;
   }
   else {
-    integerValue2 = Task_FindById(*(int32_t *)(parameter1 + 0x1bc));
-    if (integerValue2 == 0) goto label_00529d45;
-    localValue_10 = 0;
-    if (*(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c) * 4) == (CodePointer *)0x0)
+    iVal2 = Task_FindById(*(int32_t *)(arg1 + 0x1bc));
+    if (iVal2 == 0) goto label_00529d45;
+    local_10 = 0;
+    if (*(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c) * 4) == (CodePointer *)0x0)
     goto label_00529d45;
-    (**(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(integerValue2 + 0x1c) * 4))(integerValue2,&localValue_60);
-    localValue_90 = (double)((float)localValue_60 + stackFloatValue_3c * 40960.0 + stackFloatValue_38 * 204800.0);
-    localValue_88 = stackDoubleValue_58 + (double)stackFloatValue_30 * 40960.0 + (double)stackFloatValue_2c * 204800.0;
-    floatValue1 = (float)stackDoubleValue_50 + stackFloatValue_24 * 40960.0 + stackFloatValue_20 * 204800.0;
+    (**(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c) * 4))(iVal2,&local_60);
+    local_90 = (double)((float)local_60 + stackF_3c * 40960.0 + stackF_38 * 204800.0);
+    local_88 = stackD_58 + (double)stackF_30 * 40960.0 + (double)stackF_2c * 204800.0;
+    fVal1 = (float)stackD_50 + stackF_24 * 40960.0 + stackF_20 * 204800.0;
   }
-  *(uint32_t *)*parameter2 = 0x40000000;
-  *(uint32_t *)(*parameter2 + 4) = 0xbf800000;
-  *(float *)(*parameter2 + 8) = (float)*(int32_t *)(parameter1 + 0x1bc);
-  *(float *)(*parameter2 + 0xc) = (float)localValue_90;
-  *(float *)(*parameter2 + 0x10) = (float)localValue_88;
-  *(float *)(*parameter2 + 0x14) = floatValue1;
-  *(float *)(*parameter2 + 0x18) = (float)*(double *)(parameter1 + 0x1d8);
-  *(float *)(*parameter2 + 0x1c) = (float)*(double *)(parameter1 + 0x1e0);
-  *(float *)(*parameter2 + 0x20) = (float)*(double *)(parameter1 + 0x1e8);
-  *(float *)(*parameter2 + 0x48) = (float)(int32_t)*(char *)(parameter1 + 0x214);
-  *(float *)(*parameter2 + 0x4c) = (float)(int32_t)*(char *)(parameter1 + 0x215);
-  *(float *)(*parameter2 + 0x50) = (float)(int32_t)*(char *)(parameter1 + 0x216);
+  *(uint32_t *)*arg2 = 0x40000000;
+  *(uint32_t *)(*arg2 + 4) = 0xbf800000;
+  *(float *)(*arg2 + 8) = (float)*(int32_t *)(arg1 + 0x1bc);
+  *(float *)(*arg2 + 0xc) = (float)local_90;
+  *(float *)(*arg2 + 0x10) = (float)local_88;
+  *(float *)(*arg2 + 0x14) = fVal1;
+  *(float *)(*arg2 + 0x18) = (float)*(double *)(arg1 + 0x1d8);
+  *(float *)(*arg2 + 0x1c) = (float)*(double *)(arg1 + 0x1e0);
+  *(float *)(*arg2 + 0x20) = (float)*(double *)(arg1 + 0x1e8);
+  *(float *)(*arg2 + 0x48) = (float)(int32_t)*(char *)(arg1 + 0x214);
+  *(float *)(*arg2 + 0x4c) = (float)(int32_t)*(char *)(arg1 + 0x215);
+  *(float *)(*arg2 + 0x50) = (float)(int32_t)*(char *)(arg1 + 0x216);
 label_00529dd9:
   if (((globalData_00c28c90 & 0x80) != 0) && ((globalData_00c28d90 & 0x80) == 0)) {
-    *(uint32_t *)*parameter2 = 0x3f800000;
-    *(float *)(*parameter2 + 4) = (float)*(int32_t *)(parameter1 + 0x1b8);
-    *(float *)(*parameter2 + 8) = (float)*(int32_t *)(parameter1 + 0x1bc);
-    *(float *)(*parameter2 + 0xc) = (float)*(double *)(parameter1 + 0x1c0);
-    *(float *)(*parameter2 + 0x10) = (float)*(double *)(parameter1 + 0x1c8);
-    *(float *)(*parameter2 + 0x14) = (float)*(double *)(parameter1 + 0x1d0);
-    *(float *)(*parameter2 + 0x18) = (float)*(double *)(parameter1 + 0x1d8);
-    *(float *)(*parameter2 + 0x1c) = (float)*(double *)(parameter1 + 0x1e0);
-    *(float *)(*parameter2 + 0x20) = (float)*(double *)(parameter1 + 0x1e8);
-    *(float *)(*parameter2 + 0x48) = (float)(int32_t)*(char *)(parameter1 + 0x214);
-    *(float *)(*parameter2 + 0x4c) = (float)(int32_t)*(char *)(parameter1 + 0x215);
-    *(float *)(*parameter2 + 0x50) = (float)(int32_t)*(char *)(parameter1 + 0x216);
+    *(uint32_t *)*arg2 = 0x3f800000;
+    *(float *)(*arg2 + 4) = (float)*(int32_t *)(arg1 + 0x1b8);
+    *(float *)(*arg2 + 8) = (float)*(int32_t *)(arg1 + 0x1bc);
+    *(float *)(*arg2 + 0xc) = (float)*(double *)(arg1 + 0x1c0);
+    *(float *)(*arg2 + 0x10) = (float)*(double *)(arg1 + 0x1c8);
+    *(float *)(*arg2 + 0x14) = (float)*(double *)(arg1 + 0x1d0);
+    *(float *)(*arg2 + 0x18) = (float)*(double *)(arg1 + 0x1d8);
+    *(float *)(*arg2 + 0x1c) = (float)*(double *)(arg1 + 0x1e0);
+    *(float *)(*arg2 + 0x20) = (float)*(double *)(arg1 + 0x1e8);
+    *(float *)(*arg2 + 0x48) = (float)(int32_t)*(char *)(arg1 + 0x214);
+    *(float *)(*arg2 + 0x4c) = (float)(int32_t)*(char *)(arg1 + 0x215);
+    *(float *)(*arg2 + 0x50) = (float)(int32_t)*(char *)(arg1 + 0x216);
   }
   if (((globalData_00c28c80 & 0x80) != 0) && ((globalData_00c28d80 & 0x80) == 0)) {
-    *(uint32_t *)*parameter2 = 0x40000000;
-    *(float *)(*parameter2 + 4) = (float)*(int32_t *)(parameter1 + 0x1b8);
-    *(float *)(*parameter2 + 8) = (float)*(int32_t *)(parameter1 + 0x1bc);
-    *(float *)(*parameter2 + 0xc) = (float)*(double *)(parameter1 + 0x1c0);
-    *(float *)(*parameter2 + 0x10) = (float)*(double *)(parameter1 + 0x1c8);
-    *(float *)(*parameter2 + 0x14) = (float)*(double *)(parameter1 + 0x1d0);
-    *(float *)(*parameter2 + 0x18) = (float)*(double *)(parameter1 + 0x1d8);
-    *(float *)(*parameter2 + 0x1c) = (float)*(double *)(parameter1 + 0x1e0);
-    *(float *)(*parameter2 + 0x20) = (float)*(double *)(parameter1 + 0x1e8);
-    *(float *)(*parameter2 + 0x48) = (float)(int32_t)*(char *)(parameter1 + 0x214);
-    *(float *)(*parameter2 + 0x4c) = (float)(int32_t)*(char *)(parameter1 + 0x215);
-    *(float *)(*parameter2 + 0x50) = (float)(int32_t)*(char *)(parameter1 + 0x216);
+    *(uint32_t *)*arg2 = 0x40000000;
+    *(float *)(*arg2 + 4) = (float)*(int32_t *)(arg1 + 0x1b8);
+    *(float *)(*arg2 + 8) = (float)*(int32_t *)(arg1 + 0x1bc);
+    *(float *)(*arg2 + 0xc) = (float)*(double *)(arg1 + 0x1c0);
+    *(float *)(*arg2 + 0x10) = (float)*(double *)(arg1 + 0x1c8);
+    *(float *)(*arg2 + 0x14) = (float)*(double *)(arg1 + 0x1d0);
+    *(float *)(*arg2 + 0x18) = (float)*(double *)(arg1 + 0x1d8);
+    *(float *)(*arg2 + 0x1c) = (float)*(double *)(arg1 + 0x1e0);
+    *(float *)(*arg2 + 0x20) = (float)*(double *)(arg1 + 0x1e8);
+    *(float *)(*arg2 + 0x48) = (float)(int32_t)*(char *)(arg1 + 0x214);
+    *(float *)(*arg2 + 0x4c) = (float)(int32_t)*(char *)(arg1 + 0x215);
+    *(float *)(*arg2 + 0x50) = (float)(int32_t)*(char *)(arg1 + 0x216);
   }
   if (((globalData_00c28c75 & 0x80) != 0) && ((globalData_00c28d75 & 0x80) == 0)) {
-    *(uint32_t *)*parameter2 = 0x40400000;
-    *(float *)(*parameter2 + 4) = (float)*(int32_t *)(parameter1 + 0x1b8);
-    *(float *)(*parameter2 + 8) = (float)*(int32_t *)(parameter1 + 0x1bc);
-    *(float *)(*parameter2 + 0xc) = (float)*(double *)(parameter1 + 0x1c0);
-    *(float *)(*parameter2 + 0x10) = (float)*(double *)(parameter1 + 0x1c8);
-    *(float *)(*parameter2 + 0x14) = (float)*(double *)(parameter1 + 0x1d0);
-    *(float *)(*parameter2 + 0x18) = (float)*(double *)(parameter1 + 0x1d8);
-    *(float *)(*parameter2 + 0x1c) = (float)*(double *)(parameter1 + 0x1e0);
-    *(float *)(*parameter2 + 0x20) = (float)*(double *)(parameter1 + 0x1e8);
-    *(float *)(*parameter2 + 0x48) = (float)(int32_t)*(char *)(parameter1 + 0x214);
-    *(float *)(*parameter2 + 0x4c) = (float)(int32_t)*(char *)(parameter1 + 0x215);
-    *(float *)(*parameter2 + 0x50) = (float)(int32_t)*(char *)(parameter1 + 0x216);
+    *(uint32_t *)*arg2 = 0x40400000;
+    *(float *)(*arg2 + 4) = (float)*(int32_t *)(arg1 + 0x1b8);
+    *(float *)(*arg2 + 8) = (float)*(int32_t *)(arg1 + 0x1bc);
+    *(float *)(*arg2 + 0xc) = (float)*(double *)(arg1 + 0x1c0);
+    *(float *)(*arg2 + 0x10) = (float)*(double *)(arg1 + 0x1c8);
+    *(float *)(*arg2 + 0x14) = (float)*(double *)(arg1 + 0x1d0);
+    *(float *)(*arg2 + 0x18) = (float)*(double *)(arg1 + 0x1d8);
+    *(float *)(*arg2 + 0x1c) = (float)*(double *)(arg1 + 0x1e0);
+    *(float *)(*arg2 + 0x20) = (float)*(double *)(arg1 + 0x1e8);
+    *(float *)(*arg2 + 0x48) = (float)(int32_t)*(char *)(arg1 + 0x214);
+    *(float *)(*arg2 + 0x4c) = (float)(int32_t)*(char *)(arg1 + 0x215);
+    *(float *)(*arg2 + 0x50) = (float)(int32_t)*(char *)(arg1 + 0x216);
   }
   if ((globalData_00c28c74 & 0x80) != 0) {
-    *(uint32_t *)*parameter2 = 0x40800000;
+    *(uint32_t *)*arg2 = 0x40800000;
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Vec3_RayPlane
  * Module    : core
- * Signature : uint32_t Vec3_RayPlane(float *parameter1,float *parameter2,float *parameter3,float *parameter4)
+ * Signature : uint32_t Vec3_RayPlane(float *arg1,float *arg2,float *arg3,float *arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "core.h"
 
-uint32_t Vec3_RayPlane(float *parameter1,float *parameter2,float *parameter3,float *parameter4)
+uint32_t Vec3_RayPlane(float *arg1,float *arg2,float *arg3,float *arg4)
 {
-  float floatValue1;
+  float fVal1;
 
-  floatValue1 = parameter4[2] * parameter3[2] + *parameter3 * *parameter4 + parameter3[1] * parameter4[1];
-  if ((floatValue1 <= 1e-05) && (-1e-05 <= floatValue1)) {
-    *parameter1 = 0.0;
-    parameter1[1] = 0.0;
-    parameter1[2] = 0.0;
+  fVal1 = arg4[2] * arg3[2] + *arg3 * *arg4 + arg3[1] * arg4[1];
+  if ((fVal1 <= 1e-05) && (-1e-05 <= fVal1)) {
+    *arg1 = 0.0;
+    arg1[1] = 0.0;
+    arg1[2] = 0.0;
     return 0;
   }
-  floatValue1 = (parameter2[1] * parameter4[1] + *parameter2 * *parameter4 + parameter2[2] * parameter4[2]) / floatValue1;
-  *parameter1 = *parameter2 - floatValue1 * *parameter3;
-  parameter1[1] = parameter2[1] - floatValue1 * parameter3[1];
-  parameter1[2] = parameter2[2] - floatValue1 * parameter3[2];
+  fVal1 = (arg2[1] * arg4[1] + *arg2 * *arg4 + arg2[2] * arg4[2]) / fVal1;
+  *arg1 = *arg2 - fVal1 * *arg3;
+  arg1[1] = arg2[1] - fVal1 * arg3[1];
+  arg1[2] = arg2[2] - fVal1 * arg3[2];
   return 1;
 }

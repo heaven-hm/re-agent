@@ -17,10 +17,10 @@
 
 void SpriteParticleSystem_Init(void)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = ParticleSystem_GetType(0,0);
-  globalData_00a84608 = TaskType_New(string_SpriteParticleSystemDynCubeObj_0054f7e0,0xd8,unsignedValue1);
+  uVal1 = ParticleSystem_GetType(0,0);
+  globalData_00a84608 = TaskType_New(string_SpriteParticleSystemDynCubeObj_0054f7e0,0xd8,uVal1);
   _globalData_00a84610 = 1;
   return;
 }

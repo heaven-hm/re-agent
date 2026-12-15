@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_Search
  * Module    : ai
- * Signature : uint32_t AIGraph_Search(uint8_t parameter1)
+ * Signature : uint32_t AIGraph_Search(uint8_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "ai.h"
 
-uint32_t AIGraph_Search(uint8_t parameter1)
+uint32_t AIGraph_Search(uint8_t arg1)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
-  int32_t *pointerValue7;
-  int32_t *pointerValue8;
-  uint32_t *unsignedPointer9;
-  int32_t integerValue10;
-  int32_t *inputRegister;
-  int32_t inputRegister;
-  CodePointer *inputRegister;
+  char cVal1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  int32_t iVal6;
+  int32_t *ptrVal7;
+  int32_t *ptrVal8;
+  uint32_t *uPtr9;
+  int32_t iVal10;
+  int32_t *inStack0000140c;
+  int32_t inStack00001410;
+  CodePointer *inStack00001414;
   int32_t aiStack_7ffffffc [536870907];
 
   Unresolved_004A54A0();
-  pointerValue7 = (int32_t *)((int32_t)register0x00000010 + 0x404);
-  integerValue10 = 0;
-  if ((inputRegister != (int32_t *)0x0) && (inputRegister != (CodePointer *)0x0)) {
-    integerValue2 = *inputRegister;
-    integerValue6 = 1;
-    unsignedPointer9 = (uint32_t *)register0x00000010;
-    for (integerValue4 = 0x100; unsignedPointer9 = unsignedPointer9 + 1, integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-      *unsignedPointer9 = 0;
+  ptrVal7 = (int32_t *)((int32_t)register0x00000010 + 0x404);
+  iVal10 = 0;
+  if ((inStack0000140c != (int32_t *)0x0) && (inStack00001414 != (CodePointer *)0x0)) {
+    iVal2 = *inStack0000140c;
+    iVal6 = 1;
+    uPtr9 = (uint32_t *)register0x00000010;
+    for (iVal4 = 0x100; uPtr9 = uPtr9 + 1, iVal4 != 0; iVal4 = iVal4 + -1) {
+      *uPtr9 = 0;
     }
-    (&parameter1)[integerValue2] = 1;
-    while (integerValue2 != -1) {
-      integerValue2 = Graph_GetNode();
-      characterValue1 = (*inputRegister)();
-      if (characterValue1 != '\0') {
+    (&arg1)[iVal2] = 1;
+    while (iVal2 != -1) {
+      iVal2 = Graph_GetNode();
+      cVal1 = (*inStack00001414)();
+      if (cVal1 != '\0') {
         return 1;
       }
-      integerValue4 = 0;
-      pointerValue3 = (int32_t *)((int32_t)register0x00000010 + integerValue6 * 4 + 0x404);
-      pointerValue8 = (int32_t *)(integerValue2 + 0x13c);
+      iVal4 = 0;
+      ptrVal3 = (int32_t *)((int32_t)register0x00000010 + iVal6 * 4 + 0x404);
+      ptrVal8 = (int32_t *)(iVal2 + 0x13c);
       do {
-        if (inputRegister <= integerValue10) break;
-        integerValue2 = *pointerValue8;
-        if (integerValue2 != 0) {
-          integerValue5 = *(int32_t *)(integerValue2 + 8);
-          if (*pointerValue7 == integerValue5) {
-            integerValue5 = *(int32_t *)(integerValue2 + 0xc);
+        if (inStack00001410 <= iVal10) break;
+        iVal2 = *ptrVal8;
+        if (iVal2 != 0) {
+          iVal5 = *(int32_t *)(iVal2 + 8);
+          if (*ptrVal7 == iVal5) {
+            iVal5 = *(int32_t *)(iVal2 + 0xc);
           }
-          if ((&parameter1)[integerValue5] == '\0') {
-            (&parameter1)[integerValue5] = 1;
-            *pointerValue3 = integerValue5;
-            integerValue6 = integerValue6 + 1;
-            pointerValue3 = pointerValue3 + 1;
-            integerValue10 = integerValue10 + 1;
-            *pointerValue3 = -1;
+          if ((&arg1)[iVal5] == '\0') {
+            (&arg1)[iVal5] = 1;
+            *ptrVal3 = iVal5;
+            iVal6 = iVal6 + 1;
+            ptrVal3 = ptrVal3 + 1;
+            iVal10 = iVal10 + 1;
+            *ptrVal3 = -1;
           }
         }
-        integerValue4 = integerValue4 + 1;
-        pointerValue8 = pointerValue8 + 1;
-      } while (integerValue4 < 0x40);
-      pointerValue3 = pointerValue7 + 1;
-      pointerValue7 = pointerValue7 + 1;
-      integerValue2 = *pointerValue3;
+        iVal4 = iVal4 + 1;
+        ptrVal8 = ptrVal8 + 1;
+      } while (iVal4 < 0x40);
+      ptrVal3 = ptrVal7 + 1;
+      ptrVal7 = ptrVal7 + 1;
+      iVal2 = *ptrVal3;
     }
   }
   return 0;

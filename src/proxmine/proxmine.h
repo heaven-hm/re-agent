@@ -2,7 +2,7 @@
  * Project I.G.I. (2000) - proxmine module declarations.
  *
  * Generated from the retail executable; see src/natives.h for the
- * complete declaration list and symbols/symbols.tsv for addresses.
+ * complete declaration list and symbols/names.tsv for addresses.
  */
 #ifndef IGI_PROXMINE_PROXMINE_H
 #define IGI_PROXMINE_PROXMINE_H
@@ -14,12 +14,12 @@ extern "C" {
 #endif
 
 void ProxMine_Close(void);
-void ProxMine_Config(uint32_t parameter1,uint32_t *parameter2);
-void ProxMine_Create(int32_t parameter1,uint32_t parameter2);
-void ProxMine_Move(int32_t parameter1,uint32_t *parameter2);
+void ProxMine_Config(uint32_t arg1,uint32_t *arg2);
+void ProxMine_Create(int32_t arg1,uint32_t arg2);
+void ProxMine_Move(int32_t arg1,uint32_t *arg2);
 void ProxMine_Open(void);
-void ProxMine_ReadArgs(uint32_t parameter1,uint32_t *parameter2);
-void ProxMine_Use(int32_t parameter1,char *parameter2);
+void ProxMine_ReadArgs(uint32_t arg1,uint32_t *arg2);
+void ProxMine_Use(int32_t arg1,char *arg2);
 
 #ifdef __cplusplus
 }

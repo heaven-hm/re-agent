@@ -3,7 +3,7 @@
  *
  * Name      : Hemicube_ClipTriangle
  * Module    : misc
- * Signature : void Hemicube_ClipTriangle (uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9,uint32_t parameter10,float parameter11,float parameter12,float parameter13, float parameter14,float *parameter15,uint32_t *parameter16,uint32_t *parameter17, float *parameter18,uint32_t *parameter19,uint32_t *parameter20,uint32_t parameter21)
+ * Signature : void Hemicube_ClipTriangle (uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,uint32_t arg10,float arg11,float arg12,float arg13, float arg14,float *arg15,uint32_t *arg16,uint32_t *arg17, float *arg18,uint32_t *arg19,uint32_t *arg20,uint32_t arg21)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,182 +15,182 @@
  */
 #include "misc.h"
 
-void Hemicube_ClipTriangle (uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9,uint32_t parameter10,float parameter11,float parameter12,float parameter13, float parameter14,float *parameter15,uint32_t *parameter16,uint32_t *parameter17, float *parameter18,uint32_t *parameter19,uint32_t *parameter20,uint32_t parameter21)
+void Hemicube_ClipTriangle (uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,uint32_t arg10,float arg11,float arg12,float arg13, float arg14,float *arg15,uint32_t *arg16,uint32_t *arg17, float *arg18,uint32_t *arg19,uint32_t *arg20,uint32_t arg21)
 {
-  float *floatPointer1;
-  float *floatPointer2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float *floatPointer6;
-  float *floatPointer7;
-  uint32_t *unsignedPointer8;
-  float *floatPointer9;
-  float *floatPointer10;
-  int32_t integerValue11;
-  int32_t integerValue12;
-  int32_t integerValue13;
-  int32_t localValue_68;
-  uint32_t localValue_64 [3];
-  float localValue_58 [5];
-  uint32_t localValue_44;
-  float localValue_40;
-  float localValue_3c;
-  float localValue_38 [4];
-  uint32_t localValue_28;
-  uint32_t localValue_24;
-  uint32_t localValue_20;
-  uint32_t localValue_1c;
-  uint32_t localValue_18;
-  float localValue_14;
-  float localValue_10;
-  float localValue_c;
+  float *fPtr1;
+  float *fPtr2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  float *fPtr6;
+  float *fPtr7;
+  uint32_t *uPtr8;
+  float *fPtr9;
+  float *fPtr10;
+  int32_t iVal11;
+  int32_t iVal12;
+  int32_t iVal13;
+  int32_t local_68;
+  uint32_t local_64 [3];
+  float local_58 [5];
+  uint32_t local_44;
+  float local_40;
+  float local_3c;
+  float local_38 [4];
+  uint32_t local_28;
+  uint32_t local_24;
+  uint32_t local_20;
+  uint32_t local_1c;
+  uint32_t local_18;
+  float local_14;
+  float local_10;
+  float local_c;
 
-  if (((0.0 <= parameter15[2]) && (0.0 <= (float)parameter16[2])) && (0.0 <= (float)parameter17[2])) {
+  if (((0.0 <= arg15[2]) && (0.0 <= (float)arg16[2])) && (0.0 <= (float)arg17[2])) {
     Hemicube_DrawTriangle
-              (parameter1,parameter2,parameter3,parameter4,parameter5,parameter6,parameter7,parameter8,parameter9,parameter10,
-               parameter15,parameter16,parameter17,parameter18,parameter19,parameter20,parameter21);
+              (arg1,arg2,arg3,arg4,arg5,arg6,arg7,arg8,arg9,arg10,
+               arg15,arg16,arg17,arg18,arg19,arg20,arg21);
     return;
   }
-  localValue_38[0] = *parameter15;
-  localValue_38[1] = parameter15[1];
-  localValue_38[2] = parameter15[2];
-  localValue_38[3] = (float)*parameter16;
-  localValue_28 = parameter16[1];
-  localValue_24 = parameter16[2];
-  localValue_20 = *parameter17;
-  localValue_1c = parameter17[1];
-  localValue_18 = parameter17[2];
-  integerValue12 = 3;
-  localValue_58[1] = parameter18[1];
-  localValue_58[0] = *parameter18;
-  localValue_58[2] = (float)*parameter19;
-  localValue_58[3] = (float)parameter19[1];
-  localValue_58[4] = (float)*parameter20;
-  localValue_44 = parameter20[1];
-  unsignedPointer8 = localValue_64;
-  floatPointer7 = localValue_38 + 2;
+  local_38[0] = *arg15;
+  local_38[1] = arg15[1];
+  local_38[2] = arg15[2];
+  local_38[3] = (float)*arg16;
+  local_28 = arg16[1];
+  local_24 = arg16[2];
+  local_20 = *arg17;
+  local_1c = arg17[1];
+  local_18 = arg17[2];
+  iVal12 = 3;
+  local_58[1] = arg18[1];
+  local_58[0] = *arg18;
+  local_58[2] = (float)*arg19;
+  local_58[3] = (float)arg19[1];
+  local_58[4] = (float)*arg20;
+  local_44 = arg20[1];
+  uPtr8 = local_64;
+  fPtr7 = local_38 + 2;
   do {
-    *unsignedPointer8 = (uint32_t)(*floatPointer7 <= 0.0);
-    floatPointer7 = floatPointer7 + 3;
-    unsignedPointer8 = unsignedPointer8 + 1;
-    integerValue12 = integerValue12 + -1;
-  } while (integerValue12 != 0);
-  integerValue12 = localValue_64[1] + localValue_64[2] + localValue_64[0];
-  if (integerValue12 != 3) {
-    if (integerValue12 == 2) {
-      integerValue12 = 0;
-      unsignedPointer8 = localValue_64;
+    *uPtr8 = (uint32_t)(*fPtr7 <= 0.0);
+    fPtr7 = fPtr7 + 3;
+    uPtr8 = uPtr8 + 1;
+    iVal12 = iVal12 + -1;
+  } while (iVal12 != 0);
+  iVal12 = local_64[1] + local_64[2] + local_64[0];
+  if (iVal12 != 3) {
+    if (iVal12 == 2) {
+      iVal12 = 0;
+      uPtr8 = local_64;
       do {
-        if (*unsignedPointer8 == 0) goto label_00521ac5;
-        integerValue12 = integerValue12 + 1;
-        unsignedPointer8 = unsignedPointer8 + 1;
-      } while (integerValue12 < 3);
-      integerValue12 = localValue_68;
+        if (*uPtr8 == 0) goto label_00521ac5;
+        iVal12 = iVal12 + 1;
+        uPtr8 = uPtr8 + 1;
+      } while (iVal12 < 3);
+      iVal12 = local_68;
 label_00521ac5:
-      integerValue13 = 0;
-      floatPointer7 = localValue_58;
-      floatPointer6 = localValue_38 + 2;
+      iVal13 = 0;
+      fPtr7 = local_58;
+      fPtr6 = local_38 + 2;
       do {
-        if (integerValue13 != integerValue12) {
-          floatValue3 = *floatPointer6;
-          *floatPointer6 = floatValue3 + 4.096;
-          floatValue4 = localValue_38[integerValue12 * 3 + 2];
-          floatValue5 = localValue_38[integerValue12 * 3 + 2];
-          *floatPointer6 = 4.096;
-          floatValue3 = (4.096 - floatValue4) / ((floatValue3 + 4.096) - floatValue5);
-          floatPointer6[-2] = (floatPointer6[-2] - localValue_38[integerValue12 * 3]) * floatValue3 + localValue_38[integerValue12 * 3];
-          floatPointer6[-1] = (floatPointer6[-1] - localValue_38[integerValue12 * 3 + 1]) * floatValue3 + localValue_38[integerValue12 * 3 + 1];
-          *floatPointer7 = (*floatPointer7 - localValue_58[integerValue12 * 2]) * floatValue3 + localValue_58[integerValue12 * 2];
-          floatPointer7[1] = (floatPointer7[1] - localValue_58[integerValue12 * 2 + 1]) * floatValue3 + localValue_58[integerValue12 * 2 + 1];
+        if (iVal13 != iVal12) {
+          fVal3 = *fPtr6;
+          *fPtr6 = fVal3 + 4.096;
+          fVal4 = local_38[iVal12 * 3 + 2];
+          fVal5 = local_38[iVal12 * 3 + 2];
+          *fPtr6 = 4.096;
+          fVal3 = (4.096 - fVal4) / ((fVal3 + 4.096) - fVal5);
+          fPtr6[-2] = (fPtr6[-2] - local_38[iVal12 * 3]) * fVal3 + local_38[iVal12 * 3];
+          fPtr6[-1] = (fPtr6[-1] - local_38[iVal12 * 3 + 1]) * fVal3 + local_38[iVal12 * 3 + 1];
+          *fPtr7 = (*fPtr7 - local_58[iVal12 * 2]) * fVal3 + local_58[iVal12 * 2];
+          fPtr7[1] = (fPtr7[1] - local_58[iVal12 * 2 + 1]) * fVal3 + local_58[iVal12 * 2 + 1];
         }
-        integerValue13 = integerValue13 + 1;
-        floatPointer6 = floatPointer6 + 3;
-        floatPointer7 = floatPointer7 + 2;
-      } while (integerValue13 < 3);
-      integerValue12 = 3;
-      floatPointer7 = localValue_38 + 1;
-      floatPointer6 = localValue_58;
+        iVal13 = iVal13 + 1;
+        fPtr6 = fPtr6 + 3;
+        fPtr7 = fPtr7 + 2;
+      } while (iVal13 < 3);
+      iVal12 = 3;
+      fPtr7 = local_38 + 1;
+      fPtr6 = local_58;
       do {
-        floatValue3 = 1.0 / floatPointer7[1];
-        integerValue12 = integerValue12 + -1;
-        floatPointer7[1] = floatValue3;
-        floatPointer7[-1] = floatValue3 * floatPointer7[-1] * parameter13 + parameter11;
-        *floatPointer7 = floatValue3 * *floatPointer7 * parameter14 + parameter12;
-        *floatPointer6 = floatValue3 * *floatPointer6;
-        floatPointer6[1] = floatValue3 * floatPointer6[1];
-        floatPointer7 = floatPointer7 + 3;
-        floatPointer6 = floatPointer6 + 2;
-      } while (integerValue12 != 0);
+        fVal3 = 1.0 / fPtr7[1];
+        iVal12 = iVal12 + -1;
+        fPtr7[1] = fVal3;
+        fPtr7[-1] = fVal3 * fPtr7[-1] * arg13 + arg11;
+        *fPtr7 = fVal3 * *fPtr7 * arg14 + arg12;
+        *fPtr6 = fVal3 * *fPtr6;
+        fPtr6[1] = fVal3 * fPtr6[1];
+        fPtr7 = fPtr7 + 3;
+        fPtr6 = fPtr6 + 2;
+      } while (iVal12 != 0);
       Hemicube_DrawTriangle
-                (parameter1,parameter2,parameter3,parameter4,parameter5,parameter6,parameter7,parameter8,parameter9,parameter10,
-                 localValue_38,localValue_38 + 3,&localValue_20,localValue_58,localValue_58 + 2,localValue_58 + 4,parameter21);
+                (arg1,arg2,arg3,arg4,arg5,arg6,arg7,arg8,arg9,arg10,
+                 local_38,local_38 + 3,&local_20,local_58,local_58 + 2,local_58 + 4,arg21);
       return;
     }
-    unsignedPointer8 = localValue_64;
-    integerValue12 = 0;
+    uPtr8 = local_64;
+    iVal12 = 0;
     do {
-      if (*unsignedPointer8 != 0) {
-        integerValue13 = integerValue12;
+      if (*uPtr8 != 0) {
+        iVal13 = iVal12;
         goto label_00521c0f;
       }
-      integerValue13 = integerValue12 + 1;
-      unsignedPointer8 = unsignedPointer8 + 1;
-      integerValue12 = integerValue13;
-    } while (integerValue13 < 3);
-    integerValue12 = localValue_68;
+      iVal13 = iVal12 + 1;
+      uPtr8 = uPtr8 + 1;
+      iVal12 = iVal13;
+    } while (iVal13 < 3);
+    iVal12 = local_68;
 label_00521c0f:
-    integerValue11 = (integerValue13 + 1) % 3;
-    integerValue13 = (integerValue13 + 2) % 3;
-    floatPointer7 = localValue_58 + integerValue12 * 2;
-    floatPointer6 = localValue_38 + integerValue12 * 3;
-    floatPointer1 = localValue_58 + integerValue13 * 2;
-    localValue_14 = *floatPointer6;
-    floatPointer2 = localValue_38 + integerValue13 * 3;
-    localValue_10 = localValue_38[integerValue12 * 3 + 1];
-    localValue_40 = *floatPointer7;
-    localValue_c = localValue_38[integerValue12 * 3 + 2];
-    floatValue3 = localValue_38[integerValue12 * 3 + 2];
-    localValue_3c = localValue_58[integerValue12 * 2 + 1];
-    localValue_38[integerValue12 * 3 + 2] = floatValue3 + 4.096;
-    floatValue4 = localValue_38[integerValue11 * 3 + 2];
-    floatValue5 = localValue_38[integerValue11 * 3 + 2];
-    localValue_38[integerValue12 * 3 + 2] = 4.096;
-    floatValue3 = (4.096 - floatValue4) / ((floatValue3 + 4.096) - floatValue5);
-    *floatPointer6 = (*floatPointer6 - localValue_38[integerValue11 * 3]) * floatValue3 + localValue_38[integerValue11 * 3];
-    localValue_38[integerValue12 * 3 + 1] =
-         (localValue_38[integerValue12 * 3 + 1] - localValue_38[integerValue11 * 3 + 1]) * floatValue3 + localValue_38[integerValue11 * 3 + 1];
-    *floatPointer7 = (*floatPointer7 - localValue_58[integerValue11 * 2]) * floatValue3 + localValue_58[integerValue11 * 2];
-    localValue_58[integerValue12 * 2 + 1] =
-         (localValue_58[integerValue12 * 2 + 1] - localValue_58[integerValue11 * 2 + 1]) * floatValue3 + localValue_58[integerValue11 * 2 + 1];
-    floatValue3 = localValue_c + 4.096;
-    localValue_c = floatValue3;
-    localValue_c = 4.096;
-    floatValue3 = (4.096 - localValue_38[integerValue13 * 3 + 2]) / (floatValue3 - localValue_38[integerValue13 * 3 + 2]);
-    integerValue12 = 4;
-    localValue_14 = (localValue_14 - *floatPointer2) * floatValue3 + *floatPointer2;
-    localValue_10 = (localValue_10 - localValue_38[integerValue13 * 3 + 1]) * floatValue3 + localValue_38[integerValue13 * 3 + 1];
-    localValue_40 = (localValue_40 - *floatPointer1) * floatValue3 + *floatPointer1;
-    localValue_3c = (localValue_3c - localValue_58[integerValue13 * 2 + 1]) * floatValue3 + localValue_58[integerValue13 * 2 + 1];
-    floatPointer9 = localValue_38 + 1;
-    floatPointer10 = localValue_58;
+    iVal11 = (iVal13 + 1) % 3;
+    iVal13 = (iVal13 + 2) % 3;
+    fPtr7 = local_58 + iVal12 * 2;
+    fPtr6 = local_38 + iVal12 * 3;
+    fPtr1 = local_58 + iVal13 * 2;
+    local_14 = *fPtr6;
+    fPtr2 = local_38 + iVal13 * 3;
+    local_10 = local_38[iVal12 * 3 + 1];
+    local_40 = *fPtr7;
+    local_c = local_38[iVal12 * 3 + 2];
+    fVal3 = local_38[iVal12 * 3 + 2];
+    local_3c = local_58[iVal12 * 2 + 1];
+    local_38[iVal12 * 3 + 2] = fVal3 + 4.096;
+    fVal4 = local_38[iVal11 * 3 + 2];
+    fVal5 = local_38[iVal11 * 3 + 2];
+    local_38[iVal12 * 3 + 2] = 4.096;
+    fVal3 = (4.096 - fVal4) / ((fVal3 + 4.096) - fVal5);
+    *fPtr6 = (*fPtr6 - local_38[iVal11 * 3]) * fVal3 + local_38[iVal11 * 3];
+    local_38[iVal12 * 3 + 1] =
+         (local_38[iVal12 * 3 + 1] - local_38[iVal11 * 3 + 1]) * fVal3 + local_38[iVal11 * 3 + 1];
+    *fPtr7 = (*fPtr7 - local_58[iVal11 * 2]) * fVal3 + local_58[iVal11 * 2];
+    local_58[iVal12 * 2 + 1] =
+         (local_58[iVal12 * 2 + 1] - local_58[iVal11 * 2 + 1]) * fVal3 + local_58[iVal11 * 2 + 1];
+    fVal3 = local_c + 4.096;
+    local_c = fVal3;
+    local_c = 4.096;
+    fVal3 = (4.096 - local_38[iVal13 * 3 + 2]) / (fVal3 - local_38[iVal13 * 3 + 2]);
+    iVal12 = 4;
+    local_14 = (local_14 - *fPtr2) * fVal3 + *fPtr2;
+    local_10 = (local_10 - local_38[iVal13 * 3 + 1]) * fVal3 + local_38[iVal13 * 3 + 1];
+    local_40 = (local_40 - *fPtr1) * fVal3 + *fPtr1;
+    local_3c = (local_3c - local_58[iVal13 * 2 + 1]) * fVal3 + local_58[iVal13 * 2 + 1];
+    fPtr9 = local_38 + 1;
+    fPtr10 = local_58;
     do {
-      floatValue3 = 1.0 / floatPointer9[1];
-      integerValue12 = integerValue12 + -1;
-      floatPointer9[1] = floatValue3;
-      floatPointer9[-1] = floatValue3 * floatPointer9[-1] * parameter13 + parameter11;
-      *floatPointer9 = floatValue3 * *floatPointer9 * parameter14 + parameter12;
-      *floatPointer10 = floatValue3 * *floatPointer10;
-      floatPointer10[1] = floatValue3 * floatPointer10[1];
-      floatPointer9 = floatPointer9 + 3;
-      floatPointer10 = floatPointer10 + 2;
-    } while (integerValue12 != 0);
+      fVal3 = 1.0 / fPtr9[1];
+      iVal12 = iVal12 + -1;
+      fPtr9[1] = fVal3;
+      fPtr9[-1] = fVal3 * fPtr9[-1] * arg13 + arg11;
+      *fPtr9 = fVal3 * *fPtr9 * arg14 + arg12;
+      *fPtr10 = fVal3 * *fPtr10;
+      fPtr10[1] = fVal3 * fPtr10[1];
+      fPtr9 = fPtr9 + 3;
+      fPtr10 = fPtr10 + 2;
+    } while (iVal12 != 0);
     Hemicube_DrawTriangle
-              (parameter1,parameter2,parameter3,parameter4,parameter5,parameter6,parameter7,parameter8,parameter9,parameter10,
-               localValue_38,localValue_38 + 3,&localValue_20,localValue_58,localValue_58 + 2,localValue_58 + 4,parameter21);
+              (arg1,arg2,arg3,arg4,arg5,arg6,arg7,arg8,arg9,arg10,
+               local_38,local_38 + 3,&local_20,local_58,local_58 + 2,local_58 + 4,arg21);
     Hemicube_DrawTriangle
-              (parameter1,parameter2,parameter3,parameter4,parameter5,parameter6,parameter7,parameter8,parameter9,parameter10,
-               floatPointer2,floatPointer6,&localValue_14,floatPointer1,floatPointer7,&localValue_40,parameter21);
+              (arg1,arg2,arg3,arg4,arg5,arg6,arg7,arg8,arg9,arg10,
+               fPtr2,fPtr6,&local_14,fPtr1,fPtr7,&local_40,arg21);
   }
   return;
 }

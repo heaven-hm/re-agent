@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_RemoveNode
  * Module    : anim
- * Signature : void SplinePath_RemoveNode(int32_t parameter1,int32_t parameter2)
+ * Signature : void SplinePath_RemoveNode(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "anim.h"
 
-void SplinePath_RemoveNode(int32_t parameter1,int32_t parameter2)
+void SplinePath_RemoveNode(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  int32_t *pointerValue4;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  int32_t *ptrVal4;
 
-  integerValue2 = 0;
-  integerValue1 = *(int32_t *)(parameter1 + 0x1f8);
-  if (0 < integerValue1) {
-    pointerValue4 = (int32_t *)(parameter1 + 0x68);
-    while (*pointerValue4 != parameter2) {
-      integerValue2 = integerValue2 + 1;
-      pointerValue4 = pointerValue4 + 1;
-      if (integerValue1 <= integerValue2) {
+  iVal2 = 0;
+  iVal1 = *(int32_t *)(arg1 + 0x1f8);
+  if (0 < iVal1) {
+    ptrVal4 = (int32_t *)(arg1 + 0x68);
+    while (*ptrVal4 != arg2) {
+      iVal2 = iVal2 + 1;
+      ptrVal4 = ptrVal4 + 1;
+      if (iVal1 <= iVal2) {
         return;
       }
     }
-    if (integerValue2 < integerValue1 + -1) {
-      unsignedPointer3 = (uint32_t *)(parameter1 + 0x68 + integerValue2 * 4);
+    if (iVal2 < iVal1 + -1) {
+      uPtr3 = (uint32_t *)(arg1 + 0x68 + iVal2 * 4);
       do {
-        integerValue2 = integerValue2 + 1;
-        *unsignedPointer3 = unsignedPointer3[1];
-        unsignedPointer3 = unsignedPointer3 + 1;
-      } while (integerValue2 < *(int32_t *)(parameter1 + 0x1f8) + -1);
+        iVal2 = iVal2 + 1;
+        *uPtr3 = uPtr3[1];
+        uPtr3 = uPtr3 + 1;
+      } while (iVal2 < *(int32_t *)(arg1 + 0x1f8) + -1);
     }
-    *(uint32_t *)(parameter1 + 100 + *(int32_t *)(parameter1 + 0x1f8) * 4) = 0;
-    *(int32_t *)(parameter1 + 0x1f8) = *(int32_t *)(parameter1 + 0x1f8) + -1;
-    SplinePath_UpdateLengths(parameter1);
+    *(uint32_t *)(arg1 + 100 + *(int32_t *)(arg1 + 0x1f8) * 4) = 0;
+    *(int32_t *)(arg1 + 0x1f8) = *(int32_t *)(arg1 + 0x1f8) + -1;
+    SplinePath_UpdateLengths(arg1);
   }
   return;
 }

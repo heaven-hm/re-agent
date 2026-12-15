@@ -3,7 +3,7 @@
  *
  * Name      : Game_EnablePlayerInput
  * Module    : core
- * Signature : void Game_EnablePlayerInput(uint32_t *parameter1)
+ * Signature : void Game_EnablePlayerInput(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "core.h"
 
-void Game_EnablePlayerInput(uint32_t *parameter1)
+void Game_EnablePlayerInput(uint32_t *arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint8_t **unsignedPointerPointer3;
-  uint8_t *stackArrayOfPointers_18 [6];
+  int32_t iVal1;
+  int32_t iVal2;
+  uint8_t **uPtrPtr3;
+  uint8_t *stackPtrArr_18 [6];
 
-  integerValue2 = 0;
+  iVal2 = 0;
   do {
-    integerValue1 = Game_GetPlayer(integerValue2);
-    if (integerValue1 != 0) {
-      Human_UnlockInput(integerValue1);
+    iVal1 = Game_GetPlayer(iVal2);
+    if (iVal1 != 0) {
+      Human_UnlockInput(iVal1);
     }
-    integerValue2 = integerValue2 + 1;
-  } while (integerValue2 < 4);
-  stackArrayOfPointers_18[0] = (uint8_t *)0x1;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x3ff00000;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer3 = stackArrayOfPointers_18;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *parameter1 = *unsignedPointerPointer3;
-    unsignedPointerPointer3 = unsignedPointerPointer3 + 1;
-    parameter1 = parameter1 + 1;
+    iVal2 = iVal2 + 1;
+  } while (iVal2 < 4);
+  stackPtrArr_18[0] = (uint8_t *)0x1;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x3ff00000;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr3 = stackPtrArr_18;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *arg1 = *uPtrPtr3;
+    uPtrPtr3 = uPtrPtr3 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

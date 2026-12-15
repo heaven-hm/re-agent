@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_State22Update
  * Module    : human
- * Signature : void SoldierPistol_State22Update(int32_t parameter1,int32_t parameter2)
+ * Signature : void SoldierPistol_State22Update(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "human.h"
 
-void SoldierPistol_State22Update(int32_t parameter1,int32_t parameter2)
+void SoldierPistol_State22Update(int32_t arg1,int32_t arg2)
 {
-  uint32_t unsignedValue1;
-  CodePointer *codePointer2;
+  uint32_t uVal1;
+  CodePointer *cPtr2;
 
-  unsignedValue1 = *(uint32_t *)(parameter1 + 8);
-  if ((unsignedValue1 & 4) == 0) {
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 0x1d;
-    codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0x74);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer2;
-    (*codePointer2)(parameter1,parameter2);
+  uVal1 = *(uint32_t *)(arg1 + 8);
+  if ((uVal1 & 4) == 0) {
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 0x1d;
+    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x74);
+    *(CodePointer **)(arg1 + 0x14) = cPtr2;
+    (*cPtr2)(arg1,arg2);
     return;
   }
-  if ((unsignedValue1 & 0x10000) != 0) {
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 0x1e;
-    codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0x78);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer2;
-    (*codePointer2)(parameter1,parameter2);
+  if ((uVal1 & 0x10000) != 0) {
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 0x1e;
+    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x78);
+    *(CodePointer **)(arg1 + 0x14) = cPtr2;
+    (*cPtr2)(arg1,arg2);
     return;
   }
-  if ((unsignedValue1 & 0x20000) != 0) {
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    *(uint32_t *)(parameter1 + 0x10) = 0x21;
-    codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0x84);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer2;
-    (*codePointer2)(parameter1,parameter2);
+  if ((uVal1 & 0x20000) != 0) {
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    *(uint32_t *)(arg1 + 0x10) = 0x21;
+    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x84);
+    *(CodePointer **)(arg1 + 0x14) = cPtr2;
+    (*cPtr2)(arg1,arg2);
     return;
   }
-  if (*(float *)(parameter2 + 0x1c8) != 0.0) {
-    *(uint8_t *)(parameter2 + 0x4d1) = 1;
+  if (*(float *)(arg2 + 0x1c8) != 0.0) {
+    *(uint8_t *)(arg2 + 0x4d1) = 1;
   }
-  if (((unsignedValue1 & 1) != 0) && ((unsignedValue1 & 0x200) == 0)) {
-    *(uint32_t *)(parameter1 + 0xc) = *(uint32_t *)(parameter1 + 0x10);
-    if ((unsignedValue1 & 0x2000000) != 0) {
-      *(uint32_t *)(parameter1 + 0x10) = 0x18;
-      codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0x60);
-      *(CodePointer **)(parameter1 + 0x14) = codePointer2;
-      (*codePointer2)(parameter1,parameter2);
+  if (((uVal1 & 1) != 0) && ((uVal1 & 0x200) == 0)) {
+    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
+    if ((uVal1 & 0x2000000) != 0) {
+      *(uint32_t *)(arg1 + 0x10) = 0x18;
+      cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x60);
+      *(CodePointer **)(arg1 + 0x14) = cPtr2;
+      (*cPtr2)(arg1,arg2);
       return;
     }
-    *(uint32_t *)(parameter1 + 0x10) = 0x13;
-    codePointer2 = *(CodePointer **)(*(int32_t *)(parameter1 + 4) + 0x4c);
-    *(CodePointer **)(parameter1 + 0x14) = codePointer2;
-    (*codePointer2)(parameter1,parameter2);
+    *(uint32_t *)(arg1 + 0x10) = 0x13;
+    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x4c);
+    *(CodePointer **)(arg1 + 0x14) = cPtr2;
+    (*cPtr2)(arg1,arg2);
   }
   return;
 }

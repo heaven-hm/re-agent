@@ -3,7 +3,7 @@
  *
  * Name      : AnimSound_Parse
  * Module    : anim
- * Signature : void AnimSound_Parse(uint32_t parameter1,int32_t *parameter2)
+ * Signature : void AnimSound_Parse(uint32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "anim.h"
 
-void AnimSound_Parse(uint32_t parameter1,int32_t *parameter2)
+void AnimSound_Parse(uint32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint8_t unsignedValue3;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint8_t uVal3;
 
-  integerValue1 = *parameter2;
-  integerValue2 = parameter2[2];
-  Script_GetArgString(parameter2[1],integerValue2,integerValue1,0x20);
-  unsignedValue3 = Script_GetArgInt(parameter2[1],integerValue2 + 1);
-  *(uint8_t *)(integerValue1 + 0x20) = unsignedValue3;
+  iVal1 = *arg2;
+  iVal2 = arg2[2];
+  Script_GetArgString(arg2[1],iVal2,iVal1,0x20);
+  uVal3 = Script_GetArgInt(arg2[1],iVal2 + 1);
+  *(uint8_t *)(iVal1 + 0x20) = uVal3;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ReadLinkType
  * Module    : graph
- * Signature : void Graph_ReadLinkType(int32_t parameter1)
+ * Signature : void Graph_ReadLinkType(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "graph.h"
 
-void Graph_ReadLinkType(int32_t parameter1)
+void Graph_ReadLinkType(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  GraphStream_ReadValue(parameter1,&globalData_00a76d24,0);
-  unsignedValue1 = Graph_AddLink(*(uint32_t *)(parameter1 + 4),globalData_00a77258,globalData_00a77254,globalData_00a76d24);
-  *(uint32_t *)(parameter1 + 0xc) = unsignedValue1;
+  GraphStream_ReadValue(arg1,&globalData_00a76d24,0);
+  uVal1 = Graph_AddLink(*(uint32_t *)(arg1 + 4),globalData_00a77258,globalData_00a77254,globalData_00a76d24);
+  *(uint32_t *)(arg1 + 0xc) = uVal1;
   return;
 }

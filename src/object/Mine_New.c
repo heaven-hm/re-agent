@@ -3,7 +3,7 @@
  *
  * Name      : Mine_New
  * Module    : object
- * Signature : int32_t Mine_New (uint32_t parameter1,uint32_t *parameter2,uint32_t *parameter3,char *parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint8_t parameter9)
+ * Signature : int32_t Mine_New (uint32_t arg1,uint32_t *arg2,uint32_t *arg3,char *arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint8_t arg9)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "object.h"
 
-int32_t Mine_New (uint32_t parameter1,uint32_t *parameter2,uint32_t *parameter3,char *parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint8_t parameter9)
+int32_t Mine_New (uint32_t arg1,uint32_t *arg2,uint32_t *arg3,char *arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint8_t arg9)
 {
-  char characterValue1;
-  uint16_t extraOutputRegister;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  char *codePointer6;
-  uint32_t *unsignedPointer7;
-  char *codePointer8;
+  char cVal1;
+  uint16_t extraOutVar;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  char *cPtr6;
+  uint32_t *uPtr7;
+  char *cPtr8;
 
   Mem_PushMode(1);
-  integerValue2 = Task_New(parameter1,((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be3a0) & 0xFFFFULL))),0);
-  unsignedPointer7 = (uint32_t *)(integerValue2 + 0xf0);
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer7 = *parameter2;
-    parameter2 = parameter2 + 1;
-    unsignedPointer7 = unsignedPointer7 + 1;
+  iVal2 = Task_New(arg1,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be3a0) & 0xFFFFULL))),0);
+  uPtr7 = (uint32_t *)(iVal2 + 0xf0);
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr7 = *arg2;
+    arg2 = arg2 + 1;
+    uPtr7 = uPtr7 + 1;
   }
-  unsignedPointer7 = (uint32_t *)(integerValue2 + 0x108);
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer7 = *parameter3;
-    parameter3 = parameter3 + 1;
-    unsignedPointer7 = unsignedPointer7 + 1;
+  uPtr7 = (uint32_t *)(iVal2 + 0x108);
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr7 = *arg3;
+    arg3 = arg3 + 1;
+    uPtr7 = uPtr7 + 1;
   }
-  unsignedValue4 = 0xffffffff;
+  uVal4 = 0xffffffff;
   do {
-    codePointer6 = parameter4;
-    if (unsignedValue4 == 0) break;
-    unsignedValue4 = unsignedValue4 - 1;
-    codePointer6 = parameter4 + 1;
-    characterValue1 = *parameter4;
-    parameter4 = codePointer6;
-  } while (characterValue1 != '\0');
-  unsignedValue4 = ~unsignedValue4;
-  codePointer6 = codePointer6 + -unsignedValue4;
-  codePointer8 = (char *)(integerValue2 + 0x170);
-  for (unsignedValue5 = unsignedValue4 >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-    *(uint32_t *)codePointer8 = *(uint32_t *)codePointer6;
-    codePointer6 = codePointer6 + 4;
-    codePointer8 = codePointer8 + 4;
+    cPtr6 = arg4;
+    if (uVal4 == 0) break;
+    uVal4 = uVal4 - 1;
+    cPtr6 = arg4 + 1;
+    cVal1 = *arg4;
+    arg4 = cPtr6;
+  } while (cVal1 != '\0');
+  uVal4 = ~uVal4;
+  cPtr6 = cPtr6 + -uVal4;
+  cPtr8 = (char *)(iVal2 + 0x170);
+  for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+    *(uint32_t *)cPtr8 = *(uint32_t *)cPtr6;
+    cPtr6 = cPtr6 + 4;
+    cPtr8 = cPtr8 + 4;
   }
-  for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *codePointer8 = *codePointer6;
-    codePointer6 = codePointer6 + 1;
-    codePointer8 = codePointer8 + 1;
+  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *cPtr8 = *cPtr6;
+    cPtr6 = cPtr6 + 1;
+    cPtr8 = cPtr8 + 1;
   }
-  *(uint32_t *)(integerValue2 + 0x240) = parameter6;
-  *(uint32_t *)(integerValue2 + 0x238) = parameter5;
-  *(uint32_t *)(integerValue2 + 0x244) = parameter7;
-  *(uint8_t *)(integerValue2 + 0x249) = parameter9;
-  ExplodeObject_Setup(integerValue2,0x3f800000,parameter8,0,0x3f800000,0,5,1,string_explo_proxy_0054063c);
-  Mine_ParamChangedHandler(integerValue2,0);
+  *(uint32_t *)(iVal2 + 0x240) = arg6;
+  *(uint32_t *)(iVal2 + 0x238) = arg5;
+  *(uint32_t *)(iVal2 + 0x244) = arg7;
+  *(uint8_t *)(iVal2 + 0x249) = arg9;
+  ExplodeObject_Setup(iVal2,0x3f800000,arg8,0,0x3f800000,0,5,1,string_explo_proxy_0054063c);
+  Mine_ParamChangedHandler(iVal2,0);
   Mem_PopMode();
-  return integerValue2;
+  return iVal2;
 }

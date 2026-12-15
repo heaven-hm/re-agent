@@ -3,7 +3,7 @@
  *
  * Name      : TransparencyList_Compare
  * Module    : transparencylist
- * Signature : uint32_t TransparencyList_Compare(float *parameter1,float *parameter2)
+ * Signature : uint32_t TransparencyList_Compare(float *arg1,float *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "transparencylist.h"
 
-uint32_t TransparencyList_Compare(float *parameter1,float *parameter2)
+uint32_t TransparencyList_Compare(float *arg1,float *arg2)
 {
-  if (*parameter2 < *parameter1) {
+  if (*arg2 < *arg1) {
     return 0xffffffff;
   }
-  if (*parameter1 < *parameter2) {
+  if (*arg1 < *arg2) {
     return 1;
   }
   return 0;

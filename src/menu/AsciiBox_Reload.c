@@ -3,7 +3,7 @@
  *
  * Name      : AsciiBox_Reload
  * Module    : menu
- * Signature : void AsciiBox_Reload(int32_t parameter1)
+ * Signature : void AsciiBox_Reload(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,59 +15,59 @@
  */
 #include "menu.h"
 
-void AsciiBox_Reload(int32_t parameter1)
+void AsciiBox_Reload(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  uint32_t *unsignedPointer6;
+  int32_t *ptrVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  uint32_t *uPtr6;
 
-  if (*(int32_t *)(parameter1 + 0xdc) != 0) {
+  if (*(int32_t *)(arg1 + 0xdc) != 0) {
     Mem_PushMode(1);
-    Mem_Free(*(uint32_t *)(parameter1 + 0xdc));
-    *(uint32_t *)(parameter1 + 0xdc) = 0;
+    Mem_Free(*(uint32_t *)(arg1 + 0xdc));
+    *(uint32_t *)(arg1 + 0xdc) = 0;
     Mem_PopMode();
   }
-  *(uint32_t *)(parameter1 + 0xdc) = 0;
-  *(uint32_t *)(parameter1 + 0xe4) = 0;
-  if (((*(int32_t *)(parameter1 + 0x44) != 0) && (*(int32_t *)(parameter1 + 0xd4) != 0)) &&
-     (integerValue2 = QFile_ReadWrite(parameter1 + 0x94,&globalData_0053b604), integerValue2 != 0)) {
-    integerValue3 = File_GetSize(integerValue2);
+  *(uint32_t *)(arg1 + 0xdc) = 0;
+  *(uint32_t *)(arg1 + 0xe4) = 0;
+  if (((*(int32_t *)(arg1 + 0x44) != 0) && (*(int32_t *)(arg1 + 0xd4) != 0)) &&
+     (iVal2 = QFile_ReadWrite(arg1 + 0x94,&globalData_0053b604), iVal2 != 0)) {
+    iVal3 = File_GetSize(iVal2);
     Mem_PushMode(1);
-    unsignedValue4 = Mem_Alloc(integerValue3 + 2,4);
-    *(uint32_t *)(parameter1 + 0xdc) = unsignedValue4;
+    uVal4 = Mem_Alloc(iVal3 + 2,4);
+    *(uint32_t *)(arg1 + 0xdc) = uVal4;
     Mem_PopMode();
-    File_Read(integerValue2,*(int32_t *)(parameter1 + 0xdc) + 1,integerValue3);
-    File_Close(integerValue2);
-    *(uint8_t *)(*(int32_t *)(parameter1 + 0xdc) + 1 + integerValue3) = 0;
-    **(uint8_t **)(parameter1 + 0xdc) = 0;
-    unsignedValue4 = AsciiBox_Wrap(*(uint32_t *)(parameter1 + 0xd8),*(uint32_t *)(parameter1 + 0xd4),
-                          *(int32_t *)(parameter1 + 0xdc) + 1,*(int32_t *)(parameter1 + 0x28) + -0x1c);
-    *(uint32_t *)(parameter1 + 0xe4) = unsignedValue4;
+    File_Read(iVal2,*(int32_t *)(arg1 + 0xdc) + 1,iVal3);
+    File_Close(iVal2);
+    *(uint8_t *)(*(int32_t *)(arg1 + 0xdc) + 1 + iVal3) = 0;
+    **(uint8_t **)(arg1 + 0xdc) = 0;
+    uVal4 = AsciiBox_Wrap(*(uint32_t *)(arg1 + 0xd8),*(uint32_t *)(arg1 + 0xd4),
+                          *(int32_t *)(arg1 + 0xdc) + 1,*(int32_t *)(arg1 + 0x28) + -0x1c);
+    *(uint32_t *)(arg1 + 0xe4) = uVal4;
   }
-  *(uint32_t *)(parameter1 + 0xe8) = 0;
-  *(int32_t *)(parameter1 + 0xe0) = *(int32_t *)(parameter1 + 0xdc) + 1;
-  unsignedPointer6 = *(uint32_t **)(parameter1 + 8);
-  if ((*unsignedPointer6 != 0) && (unsignedPointer6 != (uint32_t *)0x0)) {
+  *(uint32_t *)(arg1 + 0xe8) = 0;
+  *(int32_t *)(arg1 + 0xe0) = *(int32_t *)(arg1 + 0xdc) + 1;
+  uPtr6 = *(uint32_t **)(arg1 + 8);
+  if ((*uPtr6 != 0) && (uPtr6 != (uint32_t *)0x0)) {
     do {
-      pointerValue1 = (int32_t *)*unsignedPointer6;
-      if (pointerValue1 == (int32_t *)0x0) {
-        unsignedValue5 = 0;
+      ptrVal1 = (int32_t *)*uPtr6;
+      if (ptrVal1 == (int32_t *)0x0) {
+        uVal5 = 0;
       }
       else {
-        unsignedValue5 = -(uint32_t)(*pointerValue1 != 0) & (uint32_t)pointerValue1;
+        uVal5 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue5;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal5;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      integerValue2 = MenuWindow_GetUpdateTextEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]] != (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)(uint16_t)unsignedPointer6[7]])(unsignedPointer6);
+      iVal2 = MenuWindow_GetUpdateTextEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] != (CodePointer *)0x0) {
+        (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])(uPtr6);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      unsignedPointer6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-    } while (unsignedPointer6 != (uint32_t *)0x0);
+      uPtr6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+    } while (uPtr6 != (uint32_t *)0x0);
   }
   return;
 }

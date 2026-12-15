@@ -17,17 +17,17 @@
 
 void Unresolved_004A507C(int32_t *_Buf,int32_t _Value)
 {
-  void *pointerValue1;
-  int32_t integerValue2;
+  void *ptrVal1;
+  int32_t iVal2;
 
-  pointerValue1 = (void *)_Buf[6];
-  if (pointerValue1 != ExceptionList) {
-    Unresolved_004A5D00(pointerValue1);
+  ptrVal1 = (void *)_Buf[6];
+  if (ptrVal1 != ExceptionList) {
+    Unresolved_004A5D00(ptrVal1);
   }
-  if (pointerValue1 != (void *)0x0) {
-    integerValue2 = Unresolved_004A5DEE(_Buf + 8);
-    if ((integerValue2 == 0) || (_Buf[8] != 0x56433230)) {
-      Unresolved_004A5D42(pointerValue1,_Buf[7]);
+  if (ptrVal1 != (void *)0x0) {
+    iVal2 = Unresolved_004A5DEE(_Buf + 8);
+    if ((iVal2 == 0) || (_Buf[8] != 0x56433230)) {
+      Unresolved_004A5D42(ptrVal1,_Buf[7]);
     }
     else if ((CodePointer *)_Buf[9] != (CodePointer *)0x0) {
       (*(CodePointer *)_Buf[9])(_Buf);

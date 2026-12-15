@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_GetMask
  * Module    : qtask
- * Signature : uint32_t TaskType_GetMask(uint32_t parameter1)
+ * Signature : uint32_t TaskType_GetMask(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "qtask.h"
 
-uint32_t TaskType_GetMask(uint32_t parameter1)
+uint32_t TaskType_GetMask(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
+  uint32_t uVal1;
+  int32_t iVal2;
+  int32_t iVal3;
 
-  unsignedValue1 = 0;
-  integerValue2 = 0;
+  uVal1 = 0;
+  iVal2 = 0;
   do {
-    if ((&globalData_0054ff24)[integerValue2] != 0xff) {
-      integerValue3 = (uint32_t)(uint8_t)(&globalData_0054ff24)[integerValue2] * 0x180 + (parameter1 & 0xffff);
-      unsignedValue1 = unsignedValue1 | ((uint32_t)(((uint64_t)((int16_t)((uint32_t)integerValue3 >> 0x10)) << 16) | ((uint64_t)((int16_t)((&globalData_00a96ae0)[integerValue3] != 0)) & 0xFFFFULL))) <<
-                      ((uint8_t)integerValue2 & 0x1f);
+    if ((&globalData_0054ff24)[iVal2] != 0xff) {
+      iVal3 = (uint32_t)(uint8_t)(&globalData_0054ff24)[iVal2] * 0x180 + (arg1 & 0xffff);
+      uVal1 = uVal1 | ((uint32_t)(((uint64_t)((int16_t)((uint32_t)iVal3 >> 0x10)) << 16) | ((uint64_t)((int16_t)((&globalData_00a96ae0)[iVal3] != 0)) & 0xFFFFULL))) <<
+                      ((uint8_t)iVal2 & 0x1f);
     }
-    integerValue2 = integerValue2 + 1;
-  } while (integerValue2 < 0x10);
-  return unsignedValue1 | 0x8000;
+    iVal2 = iVal2 + 1;
+  } while (iVal2 < 0x10);
+  return uVal1 | 0x8000;
 }

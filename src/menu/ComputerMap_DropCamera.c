@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_DropCamera
  * Module    : menu
- * Signature : void ComputerMap_DropCamera(uint32_t parameter1)
+ * Signature : void ComputerMap_DropCamera(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "menu.h"
 
-void ComputerMap_DropCamera(uint32_t parameter1)
+void ComputerMap_DropCamera(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t localValue_78;
-  uint32_t localValue_74;
-  uint8_t localValue_70 [8];
-  uint8_t localValue_68 [80];
-  int32_t localValue_18;
+  uint32_t uVal1;
+  uint32_t local_78;
+  uint32_t local_74;
+  uint8_t local_70 [8];
+  uint8_t local_68 [80];
+  int32_t local_18;
 
-  localValue_78 = 0;
-  localValue_74 = 0xc13c2000;
-  unsignedValue1 = Game_GetWorld(localValue_70,&globalData_005bdd78,1,&localValue_78,0xff,0,0x80000000);
-  Coll_DropPointsMat(unsignedValue1);
-  if (localValue_18 != 0) {
-    ComputerMap_LookAt(parameter1,localValue_68);
+  local_78 = 0;
+  local_74 = 0xc13c2000;
+  uVal1 = Game_GetWorld(local_70,&globalData_005bdd78,1,&local_78,0xff,0,0x80000000);
+  Coll_DropPointsMat(uVal1);
+  if (local_18 != 0) {
+    ComputerMap_LookAt(arg1,local_68);
   }
   return;
 }

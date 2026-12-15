@@ -17,27 +17,27 @@
 
 void DisplayRender_ProcessCouldntclearscre(void)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t stackUnsignedValue_41c;
-  uint32_t stackUnsignedValue_418;
-  uint32_t stackUnsignedValue_414;
-  int32_t stackIntegerValue_410;
-  uint32_t stackUnsignedValue_40c;
-  uint32_t stackUnsignedValue_408;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t stackU_41c;
+  uint32_t stackU_418;
+  uint32_t stackU_414;
+  int32_t stackI_410;
+  uint32_t stackU_40c;
+  uint32_t stackU_408;
 
   if (globalData_005ca114 != (int32_t *)0x0) {
-    stackUnsignedValue_408 = 0;
-    stackIntegerValue_410 = (globalData_00bcadf0 * 0x100 + globalData_00bcadf4) * 0x100 + globalData_00bcadf8;
-    stackUnsignedValue_40c = 0x3f800000;
-    stackUnsignedValue_414 = 3;
-    stackUnsignedValue_418 = 0;
-    stackUnsignedValue_41c = 0;
-    integerValue1 = (**(CodePointer **)(*globalData_005ca114 + 0x28))(globalData_005ca114);
-    if (integerValue1 != 0) {
-      Game_DataSymbolLoad(&stackUnsignedValue_41c,string_Couldn_t_clear_screen_0054253c);
-      unsignedValue2 = DDraw_GetErrorString(integerValue1);
-      Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUnsignedValue_41c,unsignedValue2);
+    stackU_408 = 0;
+    stackI_410 = (globalData_00bcadf0 * 0x100 + globalData_00bcadf4) * 0x100 + globalData_00bcadf8;
+    stackU_40c = 0x3f800000;
+    stackU_414 = 3;
+    stackU_418 = 0;
+    stackU_41c = 0;
+    iVal1 = (**(CodePointer **)(*globalData_005ca114 + 0x28))(globalData_005ca114);
+    if (iVal1 != 0) {
+      Game_DataSymbolLoad(&stackU_41c,string_Couldn_t_clear_screen_0054253c);
+      uVal2 = DDraw_GetErrorString(iVal1);
+      Error_Show(string_s_DirectX_error_message_s_005422a4,&stackU_41c,uVal2);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );

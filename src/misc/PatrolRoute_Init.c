@@ -3,7 +3,7 @@
  *
  * Name      : PatrolRoute_Init
  * Module    : misc
- * Signature : void PatrolRoute_Init(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void PatrolRoute_Init(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "misc.h"
 
-void PatrolRoute_Init(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void PatrolRoute_Init(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
+  uint32_t uVal1;
+  int32_t iVal2;
 
-  unsignedValue1 = PatrolPath_Find(parameter2);
-  *parameter1 = unsignedValue1;
-  parameter1[2] = 0;
-  parameter1[4] = 0;
-  *(uint8_t *)((int32_t)parameter1 + 0x15) = 1;
-  *(uint8_t *)(parameter1 + 5) = 0;
-  parameter1[6] = 0xffffffff;
-  unsignedValue1 = PatrolRoute_Seek(parameter1,parameter3);
-  parameter1[1] = unsignedValue1;
-  integerValue2 = PatrolPathCommand_GetType(unsignedValue1);
-  if (integerValue2 == 6) {
-    unsignedValue1 = PatrolRoute_Next(parameter1);
-    parameter1[1] = unsignedValue1;
+  uVal1 = PatrolPath_Find(arg2);
+  *arg1 = uVal1;
+  arg1[2] = 0;
+  arg1[4] = 0;
+  *(uint8_t *)((int32_t)arg1 + 0x15) = 1;
+  *(uint8_t *)(arg1 + 5) = 0;
+  arg1[6] = 0xffffffff;
+  uVal1 = PatrolRoute_Seek(arg1,arg3);
+  arg1[1] = uVal1;
+  iVal2 = PatrolPathCommand_GetType(uVal1);
+  if (iVal2 == 6) {
+    uVal1 = PatrolRoute_Next(arg1);
+    arg1[1] = uVal1;
   }
   return;
 }

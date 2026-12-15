@@ -3,7 +3,7 @@
  *
  * Name      : CubeModifier_Changed
  * Module    : fx
- * Signature : void CubeModifier_Changed(int32_t parameter1)
+ * Signature : void CubeModifier_Changed(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,48 +15,48 @@
  */
 #include "fx.h"
 
-void CubeModifier_Changed(int32_t parameter1)
+void CubeModifier_Changed(int32_t arg1)
 {
-  double doubleValue1;
-  double doubleValue2;
-  double doubleValue3;
-  double doubleValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  uint32_t unsignedValue7;
-  int32_t integerValue8;
-  uint32_t unsignedValue9;
-  uint32_t *unsignedPointer10;
-  double *doublePointer11;
-  uint32_t stackUnsignedValue_38;
-  double stackDoubleValue_30;
-  double stackDoubleValue_28;
-  double stackDoubleValue_20;
+  double dVal1;
+  double dVal2;
+  double dVal3;
+  double dVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
+  uint32_t uVal7;
+  int32_t iVal8;
+  uint32_t uVal9;
+  uint32_t *uPtr10;
+  double *dPtr11;
+  uint32_t stackU_38;
+  double stackD_30;
+  double stackD_28;
+  double stackD_20;
 
-  integerValue8 = 0x40000000 >> ((uint8_t)*(uint32_t *)(parameter1 + 0x70) & 0x1f);
-  unsignedPointer10 = (uint32_t *)(parameter1 + 0x28);
-  doublePointer11 = &stackDoubleValue_30;
-  for (integerValue5 = 6; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-    *(uint32_t *)doublePointer11 = *unsignedPointer10;
-    unsignedPointer10 = unsignedPointer10 + 1;
-    doublePointer11 = (double *)((int32_t)doublePointer11 + 4);
+  iVal8 = 0x40000000 >> ((uint8_t)*(uint32_t *)(arg1 + 0x70) & 0x1f);
+  uPtr10 = (uint32_t *)(arg1 + 0x28);
+  dPtr11 = &stackD_30;
+  for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
+    *(uint32_t *)dPtr11 = *uPtr10;
+    uPtr10 = uPtr10 + 1;
+    dPtr11 = (double *)((int32_t)dPtr11 + 4);
   }
-  integerValue5 = *(int32_t *)(parameter1 + 0x20);
-  doubleValue3 = (double)*(int32_t *)(integerValue5 + 0xde0);
-  doubleValue1 = (double)*(int32_t *)(integerValue5 + 0xde4);
-  unsignedValue9 = integerValue8 * -2;
-  doubleValue2 = (double)*(int32_t *)(integerValue5 + 0xde8);
-  stackUnsignedValue_38 = (uint32_t)(int64_t)ROUND(stackDoubleValue_30 + doubleValue3);
-  unsignedValue6 = stackUnsignedValue_38 & unsignedValue9;
-  stackUnsignedValue_38 = (uint32_t)(int64_t)ROUND(stackDoubleValue_28 + doubleValue1);
-  unsignedValue7 = stackUnsignedValue_38 & unsignedValue9;
-  stackUnsignedValue_38 = (uint32_t)(int64_t)ROUND(stackDoubleValue_20 + doubleValue2);
-  doubleValue4 = (double)(integerValue8 * 2);
-  *(double *)(parameter1 + 0x40) = (double)(int32_t)unsignedValue6 - doubleValue3;
-  *(double *)(parameter1 + 0x48) = (double)(int32_t)unsignedValue7 - doubleValue1;
-  *(double *)(parameter1 + 0x50) = (double)(int32_t)(stackUnsignedValue_38 & unsignedValue9) - doubleValue2;
-  *(double *)(parameter1 + 0x58) = (doubleValue4 + (double)(int32_t)unsignedValue6) - doubleValue3;
-  *(double *)(parameter1 + 0x60) = (doubleValue4 + (double)(int32_t)unsignedValue7) - doubleValue1;
-  *(double *)(parameter1 + 0x68) = (doubleValue4 + (double)(int32_t)(stackUnsignedValue_38 & unsignedValue9)) - doubleValue2;
+  iVal5 = *(int32_t *)(arg1 + 0x20);
+  dVal3 = (double)*(int32_t *)(iVal5 + 0xde0);
+  dVal1 = (double)*(int32_t *)(iVal5 + 0xde4);
+  uVal9 = iVal8 * -2;
+  dVal2 = (double)*(int32_t *)(iVal5 + 0xde8);
+  stackU_38 = (uint32_t)(int64_t)ROUND(stackD_30 + dVal3);
+  uVal6 = stackU_38 & uVal9;
+  stackU_38 = (uint32_t)(int64_t)ROUND(stackD_28 + dVal1);
+  uVal7 = stackU_38 & uVal9;
+  stackU_38 = (uint32_t)(int64_t)ROUND(stackD_20 + dVal2);
+  dVal4 = (double)(iVal8 * 2);
+  *(double *)(arg1 + 0x40) = (double)(int32_t)uVal6 - dVal3;
+  *(double *)(arg1 + 0x48) = (double)(int32_t)uVal7 - dVal1;
+  *(double *)(arg1 + 0x50) = (double)(int32_t)(stackU_38 & uVal9) - dVal2;
+  *(double *)(arg1 + 0x58) = (dVal4 + (double)(int32_t)uVal6) - dVal3;
+  *(double *)(arg1 + 0x60) = (dVal4 + (double)(int32_t)uVal7) - dVal1;
+  *(double *)(arg1 + 0x68) = (dVal4 + (double)(int32_t)(stackU_38 & uVal9)) - dVal2;
   return;
 }

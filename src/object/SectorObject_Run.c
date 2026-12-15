@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_Run
  * Module    : object
- * Signature : void SectorObject_Run(int32_t parameter1)
+ * Signature : void SectorObject_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,102 +15,102 @@
  */
 #include "object.h"
 
-void SectorObject_Run(int32_t parameter1)
+void SectorObject_Run(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  int32_t *pointerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t *unsignedPointer5;
+  int32_t *ptrVal1;
+  int32_t *ptrVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t *uPtr5;
 
-  unsignedPointer5 = *(uint32_t **)(parameter1 + 8);
-  if ((*unsignedPointer5 != 0) && (unsignedPointer5 != (uint32_t *)0x0)) {
+  uPtr5 = *(uint32_t **)(arg1 + 8);
+  if ((*uPtr5 != 0) && (uPtr5 != (uint32_t *)0x0)) {
     do {
-      pointerValue1 = (int32_t *)*unsignedPointer5;
-      if (pointerValue1 == (int32_t *)0x0) {
-        unsignedValue4 = 0;
+      ptrVal1 = (int32_t *)*uPtr5;
+      if (ptrVal1 == (int32_t *)0x0) {
+        uVal4 = 0;
       }
       else {
-        unsignedValue4 = -(uint32_t)(*pointerValue1 != 0) & (uint32_t)pointerValue1;
+        uVal4 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue4;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal4;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer5[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer5[7] * 4))(unsignedPointer5);
+      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr5[7] * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr5[7] * 4))(uPtr5);
       }
-      unsignedPointer5 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      uPtr5 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (unsignedPointer5 != (uint32_t *)0x0);
+    } while (uPtr5 != (uint32_t *)0x0);
   }
-  if ((*(int32_t *)(parameter1 + 0xe8) != 0) &&
-     (unsignedPointer5 = *(uint32_t **)(*(int32_t *)(parameter1 + 0xe8) + 8), *unsignedPointer5 != 0)) {
-    while (unsignedPointer5 != (uint32_t *)0x0) {
-      pointerValue1 = (int32_t *)*unsignedPointer5;
-      if (pointerValue1 == (int32_t *)0x0) {
-        unsignedValue4 = 0;
+  if ((*(int32_t *)(arg1 + 0xe8) != 0) &&
+     (uPtr5 = *(uint32_t **)(*(int32_t *)(arg1 + 0xe8) + 8), *uPtr5 != 0)) {
+    while (uPtr5 != (uint32_t *)0x0) {
+      ptrVal1 = (int32_t *)*uPtr5;
+      if (ptrVal1 == (int32_t *)0x0) {
+        uVal4 = 0;
       }
       else {
-        unsignedValue4 = -(uint32_t)(*pointerValue1 != 0) & (uint32_t)pointerValue1;
+        uVal4 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue4;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal4;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer5[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer5[7] * 4))(unsignedPointer5);
+      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr5[7] * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr5[7] * 4))(uPtr5);
       }
-      integerValue3 = globalData_00afa7e0 * 4;
+      iVal3 = globalData_00afa7e0 * 4;
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      unsignedPointer5 = *(uint32_t **)(&globalData_00afa6dc + integerValue3);
+      uPtr5 = *(uint32_t **)(&globalData_00afa6dc + iVal3);
     }
   }
-  if ((*(int32_t *)(parameter1 + 0x6c) != 0) && (*(int32_t *)(parameter1 + 0x148) != 0)) {
-    pointerValue1 = *(int32_t **)(*(int32_t *)(parameter1 + 0x148) + 8);
-    integerValue3 = globalData_00afa7e0;
-    if (*pointerValue1 != 0) {
-      while (pointerValue1 != (int32_t *)0x0) {
-        unsignedPointer5 = (uint32_t *)pointerValue1[2];
-        if (*unsignedPointer5 != 0) {
-          while (unsignedPointer5 != (uint32_t *)0x0) {
-            pointerValue2 = (int32_t *)*unsignedPointer5;
-            if (pointerValue2 == (int32_t *)0x0) {
-              unsignedValue4 = 0;
+  if ((*(int32_t *)(arg1 + 0x6c) != 0) && (*(int32_t *)(arg1 + 0x148) != 0)) {
+    ptrVal1 = *(int32_t **)(*(int32_t *)(arg1 + 0x148) + 8);
+    iVal3 = globalData_00afa7e0;
+    if (*ptrVal1 != 0) {
+      while (ptrVal1 != (int32_t *)0x0) {
+        uPtr5 = (uint32_t *)ptrVal1[2];
+        if (*uPtr5 != 0) {
+          while (uPtr5 != (uint32_t *)0x0) {
+            ptrVal2 = (int32_t *)*uPtr5;
+            if (ptrVal2 == (int32_t *)0x0) {
+              uVal4 = 0;
             }
             else {
-              unsignedValue4 = -(uint32_t)(*pointerValue2 != 0) & (uint32_t)pointerValue2;
+              uVal4 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
             }
-            (&globalData_00afa6e0)[integerValue3] = unsignedValue4;
-            globalData_00afa7e0 = integerValue3 + 1;
-            if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer5[7] * 4) != (CodePointer *)0x0) {
-              (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer5[7] * 4))(unsignedPointer5);
+            (&globalData_00afa6e0)[iVal3] = uVal4;
+            globalData_00afa7e0 = iVal3 + 1;
+            if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr5[7] * 4) != (CodePointer *)0x0) {
+              (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr5[7] * 4))(uPtr5);
             }
-            integerValue3 = globalData_00afa7e0 + -1;
-            unsignedPointer5 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
-            globalData_00afa7e0 = integerValue3;
+            iVal3 = globalData_00afa7e0 + -1;
+            uPtr5 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+            globalData_00afa7e0 = iVal3;
           }
         }
-        if ((pointerValue1[0x3a] != 0) && (unsignedPointer5 = *(uint32_t **)(pointerValue1[0x3a] + 8), *unsignedPointer5 != 0)) {
-          while (unsignedPointer5 != (uint32_t *)0x0) {
-            pointerValue2 = (int32_t *)*unsignedPointer5;
-            if (pointerValue2 == (int32_t *)0x0) {
-              unsignedValue4 = 0;
+        if ((ptrVal1[0x3a] != 0) && (uPtr5 = *(uint32_t **)(ptrVal1[0x3a] + 8), *uPtr5 != 0)) {
+          while (uPtr5 != (uint32_t *)0x0) {
+            ptrVal2 = (int32_t *)*uPtr5;
+            if (ptrVal2 == (int32_t *)0x0) {
+              uVal4 = 0;
             }
             else {
-              unsignedValue4 = -(uint32_t)(*pointerValue2 != 0) & (uint32_t)pointerValue2;
+              uVal4 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
             }
-            (&globalData_00afa6e0)[integerValue3] = unsignedValue4;
-            globalData_00afa7e0 = integerValue3 + 1;
-            if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer5[7] * 4) != (CodePointer *)0x0) {
-              (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)unsignedPointer5[7] * 4))(unsignedPointer5);
+            (&globalData_00afa6e0)[iVal3] = uVal4;
+            globalData_00afa7e0 = iVal3 + 1;
+            if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr5[7] * 4) != (CodePointer *)0x0) {
+              (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr5[7] * 4))(uPtr5);
             }
-            integerValue3 = globalData_00afa7e0 + -1;
-            unsignedPointer5 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
-            globalData_00afa7e0 = integerValue3;
+            iVal3 = globalData_00afa7e0 + -1;
+            uPtr5 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+            globalData_00afa7e0 = iVal3;
           }
         }
-        pointerValue1 = (int32_t *)*pointerValue1;
-        if (pointerValue1 == (int32_t *)0x0) {
+        ptrVal1 = (int32_t *)*ptrVal1;
+        if (ptrVal1 == (int32_t *)0x0) {
           return;
         }
-        if (*pointerValue1 == 0) {
+        if (*ptrVal1 == 0) {
           return;
         }
       }

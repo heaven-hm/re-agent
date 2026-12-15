@@ -17,17 +17,23 @@
 
 void LightObj_Init(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint16_t extraOutVar02;
+  uint16_t extraOutVar03;
+  uint16_t extraOutVar04;
+  uint16_t extraOutVar05;
 
   globalData_0054f800 = TaskType_New(string_PointlightDynCubeObj_0054f818,0x80,globalData_0054875c,0,0);
   globalData_0054f802 = TaskType_New(string_SpotlightDynCubeObj_0054f804,0x90,
-                                   ((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054875c) & 0xFFFFULL))),0,0);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f800) & 0xFFFFULL))),4,PointLightObj_Push);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f800) & 0xFFFFULL))),5,LightObj_Pop);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f800) & 0xFFFFULL))),7,PointLightObj_GetInfo);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f802) & 0xFFFFULL))),4,SpotLightObj_Push);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f802) & 0xFFFFULL))),5,LightObj_Pop);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f802) & 0xFFFFULL))),7,SpotLightObj_GetInfo);
+                                   ((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054875c) & 0xFFFFULL))),0,0);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0054f800) & 0xFFFFULL))),4,PointLightObj_Push);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f800) & 0xFFFFULL))),5,LightObj_Pop);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054f800) & 0xFFFFULL))),7,PointLightObj_GetInfo);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0054f802) & 0xFFFFULL))),4,SpotLightObj_Push);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054f802) & 0xFFFFULL))),5,LightObj_Pop);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054f802) & 0xFFFFULL))),7,SpotLightObj_GetInfo);
   Pool_Init(&globalData_00afa800,4,10,4);
   Pool_Init(&globalData_00afa820,4,10,4);
   return;

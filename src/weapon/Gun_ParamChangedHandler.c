@@ -3,7 +3,7 @@
  *
  * Name      : Gun_ParamChangedHandler
  * Module    : weapon
- * Signature : void Gun_ParamChangedHandler(int32_t parameter1)
+ * Signature : void Gun_ParamChangedHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "weapon.h"
 
-void Gun_ParamChangedHandler(int32_t parameter1)
+void Gun_ParamChangedHandler(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
+  uint32_t uVal1;
+  int32_t iVal2;
 
-  *(uint8_t *)(parameter1 + 0xf4) = 0;
-  *(int32_t *)(parameter1 + 0xf8) = (int32_t)*(int16_t *)(parameter1 + 0x124);
+  *(uint8_t *)(arg1 + 0xf4) = 0;
+  *(int32_t *)(arg1 + 0xf8) = (int32_t)*(int16_t *)(arg1 + 0x124);
   Mem_PushMode(1);
-  unsignedValue1 = Script_EvalExpr(parameter1 + 0x104);
-  *(uint32_t *)(parameter1 + 0x100) = unsignedValue1;
+  uVal1 = Script_EvalExpr(arg1 + 0x104);
+  *(uint32_t *)(arg1 + 0x100) = uVal1;
   Mem_PopMode();
-  integerValue2 = WeaponType_Find(*(uint32_t *)(parameter1 + 0x100));
-  *(int32_t *)(parameter1 + 0x128) = integerValue2;
-  if (integerValue2 == 0) {
-    *(uint32_t *)(parameter1 + 300) = 0;
+  iVal2 = WeaponType_Find(*(uint32_t *)(arg1 + 0x100));
+  *(int32_t *)(arg1 + 0x128) = iVal2;
+  if (iVal2 == 0) {
+    *(uint32_t *)(arg1 + 300) = 0;
     return;
   }
-  unsignedValue1 = AmmoType_FindByCaliber(*(uint32_t *)(integerValue2 + 0x63c));
-  *(uint32_t *)(parameter1 + 300) = unsignedValue1;
-  integerValue2 = VirModel_Find(integerValue2 + 0x61c);
-  if (integerValue2 != 0) {
-    RigidDynCubeObj_SetModel(parameter1,integerValue2);
+  uVal1 = AmmoType_FindByCaliber(*(uint32_t *)(iVal2 + 0x63c));
+  *(uint32_t *)(arg1 + 300) = uVal1;
+  iVal2 = VirModel_Find(iVal2 + 0x61c);
+  if (iVal2 != 0) {
+    RigidDynCubeObj_SetModel(arg1,iVal2);
   }
-  if (*(int32_t *)(parameter1 + 0xe8) != 0) {
-    Task_DeleteChildren(*(int32_t *)(parameter1 + 0xe8));
+  if (*(int32_t *)(arg1 + 0xe8) != 0) {
+    Task_DeleteChildren(*(int32_t *)(arg1 + 0xe8));
   }
-  RigidDynCubeObj_CreateMagicObjs(*(uint32_t *)(parameter1 + 0xe8),parameter1,parameter1);
+  RigidDynCubeObj_CreateMagicObjs(*(uint32_t *)(arg1 + 0xe8),arg1,arg1);
   return;
 }

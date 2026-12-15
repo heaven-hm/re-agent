@@ -31,7 +31,7 @@ structure recovery:
 
 - group offsets that are always accessed together,
 - infer field widths from the access sizes,
-- replace `*(uint32_t *)(parameter1 + 0x76c)` with a named field.
+- replace `*(uint32_t *)(arg1 + 0x76c)` with a named field.
 
 The `human` module is the best starting point: its 666 functions share a small number of
 object layouts.

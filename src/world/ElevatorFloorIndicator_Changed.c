@@ -3,7 +3,7 @@
  *
  * Name      : ElevatorFloorIndicator_Changed
  * Module    : world
- * Signature : void ElevatorFloorIndicator_Changed(int32_t parameter1)
+ * Signature : void ElevatorFloorIndicator_Changed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "world.h"
 
-void ElevatorFloorIndicator_Changed(int32_t parameter1)
+void ElevatorFloorIndicator_Changed(int32_t arg1)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t *unsignedPointer5;
-  long double floatValue6;
+  float fVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  uint32_t *uPtr5;
+  long double fVal6;
 
-  unsignedValue2 = VirModel_Find(parameter1 + 0x180);
-  RigidDynCubeObj_SetModel(parameter1,unsignedValue2);
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  uVal2 = VirModel_Find(arg1 + 0x180);
+  RigidDynCubeObj_SetModel(arg1,uVal2);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
   DynCube_Move
-            (*(uint32_t *)(parameter1 + 0x68),parameter1,parameter1 + 0xf0,(float)(floatValue6 * (long double)floatValue1))
+            (*(uint32_t *)(arg1 + 0x68),arg1,arg1 + 0xf0,(float)(fVal6 * (long double)fVal1))
   ;
-  unsignedPointer4 = (uint32_t *)(parameter1 + 0x108);
-  unsignedPointer5 = (uint32_t *)(parameter1 + 0x70);
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer5 = *unsignedPointer4;
-    unsignedPointer4 = unsignedPointer4 + 1;
-    unsignedPointer5 = unsignedPointer5 + 1;
+  uPtr4 = (uint32_t *)(arg1 + 0x108);
+  uPtr5 = (uint32_t *)(arg1 + 0x70);
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr5 = *uPtr4;
+    uPtr4 = uPtr4 + 1;
+    uPtr5 = uPtr5 + 1;
   }
-  Switch_UpdateLocal(parameter1);
-  VarString_Bind(parameter1 + 0x1a4,parameter1);
-  VarString_Bind(parameter1 + 500,parameter1);
+  Switch_UpdateLocal(arg1);
+  VarString_Bind(arg1 + 0x1a4,arg1);
+  VarString_Bind(arg1 + 500,arg1);
   return;
 }

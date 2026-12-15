@@ -3,7 +3,7 @@
  *
  * Name      : Water_TestPoints
  * Module    : fx
- * Signature : void Water_TestPoints(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void Water_TestPoints(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "fx.h"
 
-void Water_TestPoints(int32_t parameter1,uint32_t *parameter2)
+void Water_TestPoints(int32_t arg1,uint32_t *arg2)
 {
-  double *doublePointer1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
+  double *dPtr1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
 
-  integerValue2 = 0;
-  unsignedPointer3 = (uint32_t *)parameter2[2];
-  doublePointer1 = (double *)*parameter2;
-  if (0 < (int32_t)parameter2[1]) {
+  iVal2 = 0;
+  uPtr3 = (uint32_t *)arg2[2];
+  dPtr1 = (double *)*arg2;
+  if (0 < (int32_t)arg2[1]) {
     do {
-      if ((((*(double *)(parameter1 + 0x4be8) <= *doublePointer1) && (*doublePointer1 <= *(double *)(parameter1 + 0x4c00))
-           ) && (*(double *)(parameter1 + 0x4bf0) <= doublePointer1[1])) &&
-         ((doublePointer1[1] <= *(double *)(parameter1 + 0x4c08) &&
-          ((float)doublePointer1[2] < *(float *)(parameter1 + 0x4b78) * 0.5 + *(float *)(parameter1 + 0x4b8c)))))
+      if ((((*(double *)(arg1 + 0x4be8) <= *dPtr1) && (*dPtr1 <= *(double *)(arg1 + 0x4c00))
+           ) && (*(double *)(arg1 + 0x4bf0) <= dPtr1[1])) &&
+         ((dPtr1[1] <= *(double *)(arg1 + 0x4c08) &&
+          ((float)dPtr1[2] < *(float *)(arg1 + 0x4b78) * 0.5 + *(float *)(arg1 + 0x4b8c)))))
       {
-        *unsignedPointer3 = *(uint32_t *)(globalData_00a44344 + 0xd64);
+        *uPtr3 = *(uint32_t *)(globalData_00a44344 + 0xd64);
       }
-      doublePointer1 = doublePointer1 + 3;
-      unsignedPointer3 = unsignedPointer3 + 1;
-      integerValue2 = integerValue2 + 1;
-    } while (integerValue2 < (int32_t)parameter2[1]);
+      dPtr1 = dPtr1 + 3;
+      uPtr3 = uPtr3 + 1;
+      iVal2 = iVal2 + 1;
+    } while (iVal2 < (int32_t)arg2[1]);
   }
   return;
 }

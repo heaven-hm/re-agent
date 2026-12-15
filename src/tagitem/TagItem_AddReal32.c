@@ -3,7 +3,7 @@
  *
  * Name      : TagItem_AddReal32
  * Module    : tagitem
- * Signature : int32_t TagItem_AddReal32(uint32_t parameter1,char *parameter2,uint32_t parameter3)
+ * Signature : int32_t TagItem_AddReal32(uint32_t arg1,char *arg2,uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,40 +15,40 @@
  */
 #include "tagitem.h"
 
-int32_t TagItem_AddReal32(uint32_t parameter1,char *parameter2,uint32_t parameter3)
+int32_t TagItem_AddReal32(uint32_t arg1,char *arg2,uint32_t arg3)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  char *codePointer5;
-  char *codePointer6;
+  char cVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  char *cPtr5;
+  char *cPtr6;
 
-  integerValue2 = Task_New(parameter1,globalData_00a7a4e0,0);
-  unsignedValue3 = 0xffffffff;
-  codePointer5 = parameter2;
+  iVal2 = Task_New(arg1,globalData_00a7a4e0,0);
+  uVal3 = 0xffffffff;
+  cPtr5 = arg2;
   do {
-    codePointer6 = codePointer5;
-    if (unsignedValue3 == 0) break;
-    unsignedValue3 = unsignedValue3 - 1;
-    codePointer6 = codePointer5 + 1;
-    characterValue1 = *codePointer5;
-    codePointer5 = codePointer6;
-  } while (characterValue1 != '\0');
-  unsignedValue3 = ~unsignedValue3;
-  codePointer5 = codePointer6 + -unsignedValue3;
-  codePointer6 = (char *)(integerValue2 + 0x20);
-  for (unsignedValue4 = unsignedValue3 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *(uint32_t *)codePointer6 = *(uint32_t *)codePointer5;
-    codePointer5 = codePointer5 + 4;
-    codePointer6 = codePointer6 + 4;
+    cPtr6 = cPtr5;
+    if (uVal3 == 0) break;
+    uVal3 = uVal3 - 1;
+    cPtr6 = cPtr5 + 1;
+    cVal1 = *cPtr5;
+    cPtr5 = cPtr6;
+  } while (cVal1 != '\0');
+  uVal3 = ~uVal3;
+  cPtr5 = cPtr6 + -uVal3;
+  cPtr6 = (char *)(iVal2 + 0x20);
+  for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *(uint32_t *)cPtr6 = *(uint32_t *)cPtr5;
+    cPtr5 = cPtr5 + 4;
+    cPtr6 = cPtr6 + 4;
   }
-  for (unsignedValue3 = unsignedValue3 & 3; unsignedValue3 != 0; unsignedValue3 = unsignedValue3 - 1) {
-    *codePointer6 = *codePointer5;
-    codePointer5 = codePointer5 + 1;
-    codePointer6 = codePointer6 + 1;
+  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
+    *cPtr6 = *cPtr5;
+    cPtr5 = cPtr5 + 1;
+    cPtr6 = cPtr6 + 1;
   }
-  *(uint32_t *)(integerValue2 + 0x124) = parameter3;
-  Debug_Log(integerValue2,parameter2);
-  return integerValue2;
+  *(uint32_t *)(iVal2 + 0x124) = arg3;
+  Debug_Log(iVal2,arg2);
+  return iVal2;
 }

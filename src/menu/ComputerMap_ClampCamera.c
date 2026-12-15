@@ -17,33 +17,33 @@
 
 void ComputerMap_ClampCamera(void)
 {
-  double doubleValue1;
-  double doubleValue2;
-  double doubleValue3;
-  double *doublePointer4;
-  double localValue_18;
+  double dVal1;
+  double dVal2;
+  double dVal3;
+  double *dPtr4;
+  double local_18;
 
-  doublePointer4 = (double *)ComputerLimit_Get();
-  if (doublePointer4 != (double *)0x0) {
-    doubleValue1 = (double)(*(float *)(doublePointer4 + 3) * 0.5 * 4096.0);
-    doubleValue3 = -doubleValue1;
-    localValue_18 = _globalData_005bdd78 - *doublePointer4;
-    if (_globalData_005bdd78 - *doublePointer4 < doubleValue3) {
-      localValue_18 = doubleValue3;
+  dPtr4 = (double *)ComputerLimit_Get();
+  if (dPtr4 != (double *)0x0) {
+    dVal1 = (double)(*(float *)(dPtr4 + 3) * 0.5 * 4096.0);
+    dVal3 = -dVal1;
+    local_18 = _globalData_005bdd78 - *dPtr4;
+    if (_globalData_005bdd78 - *dPtr4 < dVal3) {
+      local_18 = dVal3;
     }
-    if (doubleValue1 < localValue_18) {
-      localValue_18 = doubleValue1;
+    if (dVal1 < local_18) {
+      local_18 = dVal1;
     }
-    doubleValue2 = _globalData_005bdd80 - doublePointer4[1];
-    if (_globalData_005bdd80 - doublePointer4[1] < doubleValue3) {
-      doubleValue2 = doubleValue3;
+    dVal2 = _globalData_005bdd80 - dPtr4[1];
+    if (_globalData_005bdd80 - dPtr4[1] < dVal3) {
+      dVal2 = dVal3;
     }
-    if (doubleValue1 < doubleValue2) {
-      doubleValue2 = doubleValue1;
+    if (dVal1 < dVal2) {
+      dVal2 = dVal1;
     }
-    _globalData_005bdd78 = localValue_18 + *doublePointer4;
-    _globalData_005bdd80 = doubleValue2 + doublePointer4[1];
-    _globalData_005bdd88 = (_globalData_005bdd88 - doublePointer4[2]) + doublePointer4[2];
+    _globalData_005bdd78 = local_18 + *dPtr4;
+    _globalData_005bdd80 = dVal2 + dPtr4[1];
+    _globalData_005bdd88 = (_globalData_005bdd88 - dPtr4[2]) + dPtr4[2];
   }
   return;
 }

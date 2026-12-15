@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_InvokeQtasklistIsFull
  * Module    : human
- * Signature : void HumanAI_InvokeQtasklistIsFull(int32_t parameter1)
+ * Signature : void HumanAI_InvokeQtasklistIsFull(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,70 +15,70 @@
  */
 #include "human.h"
 
-void HumanAI_InvokeQtasklistIsFull(int32_t parameter1)
+void HumanAI_InvokeQtasklistIsFull(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t *unsignedPointer2;
-  uint8_t *unsignedPointer3;
-  int32_t integerValue4;
+  uint32_t uVal1;
+  uint32_t *uPtr2;
+  uint8_t *uPtr3;
+  int32_t iVal4;
 
-  QTaskList_Add(globalData_005bdc24,parameter1);
-  AIDetection_Add(parameter1);
-  unsignedValue1 = Game_GetTaskList3(parameter1);
-  QTaskList_Add(unsignedValue1);
-  HumanCamera_AddHuman(parameter1);
-  Human_Reset(parameter1);
-  *(uint32_t *)(parameter1 + 0xe0) = 0;
-  *(uint32_t *)(parameter1 + 0xe8) = 0;
-  *(uint32_t *)(parameter1 + 0xf0) = 0;
-  *(uint32_t *)(parameter1 + 0xe4) = 0;
-  *(uint32_t *)(parameter1 + 0xec) = 0;
-  *(uint32_t *)(parameter1 + 0xf4) = 0;
-  *(uint32_t *)(parameter1 + 0xf8) = 0;
-  *(uint8_t *)(parameter1 + 0x100) = 0;
-  *(uint32_t *)(parameter1 + 0xfc) = 0xffffffff;
-  WeaponSlots_Init(parameter1 + 0x4c4);
-  *(uint8_t *)(parameter1 + 0x4d1) = 0;
-  *(uint8_t *)(parameter1 + 0x4d2) = 0;
-  *(uint8_t *)(parameter1 + 0x4d3) = 0;
-  *(uint8_t *)(parameter1 + 0x4d0) = 1;
-  *(uint32_t *)(parameter1 + 0x4d4) = 0x3f800000;
-  unsignedValue1 = HumanView_New(parameter1);
-  *(uint32_t *)(parameter1 + 0x4ec) = unsignedValue1;
-  unsignedValue1 = Shadow_New
-                    (parameter1,parameter1 + 2000,parameter1 + 0x7e8,(uint32_t *)(parameter1 + 0x7ec),
-                     parameter1 + 0x7f0,parameter1 + 0x7f4,0x4a7a0000,0x44e66666,globalData_005bdb0c + 0x18);
-  *(uint32_t *)(parameter1 + 0x808) = 0;
-  *(uint32_t *)(parameter1 + 0x810) = 0;
-  *(uint32_t *)(parameter1 + 0x818) = 0;
-  *(uint32_t *)(parameter1 + 0x820) = 0;
-  *(uint32_t *)(parameter1 + 0x828) = 0;
-  *(uint32_t *)(parameter1 + 0x830) = 0;
-  *(uint32_t *)(parameter1 + 0x7cc) = unsignedValue1;
-  *(uint32_t *)(parameter1 + 0x7e8) = 1;
-  *(uint32_t *)(parameter1 + 0x7ec) = 0;
-  *(uint32_t *)(parameter1 + 0x800) = 0;
-  *(uint32_t *)(parameter1 + 0x80c) = 0;
-  *(uint32_t *)(parameter1 + 0x814) = 0;
-  *(uint32_t *)(parameter1 + 0x81c) = 0;
-  *(uint32_t *)(parameter1 + 0x824) = 0;
-  *(uint32_t *)(parameter1 + 0x82c) = 0;
-  *(uint32_t *)(parameter1 + 0x834) = 0;
-  unsignedValue1 = Game_CountHuman();
-  *(uint32_t *)(parameter1 + 0x7c0) = unsignedValue1;
-  *(uint32_t *)(parameter1 + 0x7c4) = 0xffffffff;
-  *(uint8_t *)(parameter1 + 0x7c8) = 0;
-  *(uint8_t *)(parameter1 + 0xcf4) = 0;
-  *(uint32_t *)(parameter1 + 0x850) = 0;
-  unsignedPointer2 = (uint32_t *)(parameter1 + 0x854);
-  unsignedPointer3 = (uint8_t *)(parameter1 + 0x8d4);
-  integerValue4 = 0x20;
+  QTaskList_Add(globalData_005bdc24,arg1);
+  AIDetection_Add(arg1);
+  uVal1 = Game_GetTaskList3(arg1);
+  QTaskList_Add(uVal1);
+  HumanCamera_AddHuman(arg1);
+  Human_Reset(arg1);
+  *(uint32_t *)(arg1 + 0xe0) = 0;
+  *(uint32_t *)(arg1 + 0xe8) = 0;
+  *(uint32_t *)(arg1 + 0xf0) = 0;
+  *(uint32_t *)(arg1 + 0xe4) = 0;
+  *(uint32_t *)(arg1 + 0xec) = 0;
+  *(uint32_t *)(arg1 + 0xf4) = 0;
+  *(uint32_t *)(arg1 + 0xf8) = 0;
+  *(uint8_t *)(arg1 + 0x100) = 0;
+  *(uint32_t *)(arg1 + 0xfc) = 0xffffffff;
+  WeaponSlots_Init(arg1 + 0x4c4);
+  *(uint8_t *)(arg1 + 0x4d1) = 0;
+  *(uint8_t *)(arg1 + 0x4d2) = 0;
+  *(uint8_t *)(arg1 + 0x4d3) = 0;
+  *(uint8_t *)(arg1 + 0x4d0) = 1;
+  *(uint32_t *)(arg1 + 0x4d4) = 0x3f800000;
+  uVal1 = HumanView_New(arg1);
+  *(uint32_t *)(arg1 + 0x4ec) = uVal1;
+  uVal1 = Shadow_New
+                    (arg1,arg1 + 2000,arg1 + 0x7e8,(uint32_t *)(arg1 + 0x7ec),
+                     arg1 + 0x7f0,arg1 + 0x7f4,0x4a7a0000,0x44e66666,globalData_005bdb0c + 0x18);
+  *(uint32_t *)(arg1 + 0x808) = 0;
+  *(uint32_t *)(arg1 + 0x810) = 0;
+  *(uint32_t *)(arg1 + 0x818) = 0;
+  *(uint32_t *)(arg1 + 0x820) = 0;
+  *(uint32_t *)(arg1 + 0x828) = 0;
+  *(uint32_t *)(arg1 + 0x830) = 0;
+  *(uint32_t *)(arg1 + 0x7cc) = uVal1;
+  *(uint32_t *)(arg1 + 0x7e8) = 1;
+  *(uint32_t *)(arg1 + 0x7ec) = 0;
+  *(uint32_t *)(arg1 + 0x800) = 0;
+  *(uint32_t *)(arg1 + 0x80c) = 0;
+  *(uint32_t *)(arg1 + 0x814) = 0;
+  *(uint32_t *)(arg1 + 0x81c) = 0;
+  *(uint32_t *)(arg1 + 0x824) = 0;
+  *(uint32_t *)(arg1 + 0x82c) = 0;
+  *(uint32_t *)(arg1 + 0x834) = 0;
+  uVal1 = Game_CountHuman();
+  *(uint32_t *)(arg1 + 0x7c0) = uVal1;
+  *(uint32_t *)(arg1 + 0x7c4) = 0xffffffff;
+  *(uint8_t *)(arg1 + 0x7c8) = 0;
+  *(uint8_t *)(arg1 + 0xcf4) = 0;
+  *(uint32_t *)(arg1 + 0x850) = 0;
+  uPtr2 = (uint32_t *)(arg1 + 0x854);
+  uPtr3 = (uint8_t *)(arg1 + 0x8d4);
+  iVal4 = 0x20;
   do {
-    *unsignedPointer3 = 0;
-    *unsignedPointer2 = 0;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    unsignedPointer3 = unsignedPointer3 + 0x21;
-    integerValue4 = integerValue4 + -1;
-  } while (integerValue4 != 0);
+    *uPtr3 = 0;
+    *uPtr2 = 0;
+    uPtr2 = uPtr2 + 1;
+    uPtr3 = uPtr3 + 0x21;
+    iVal4 = iVal4 + -1;
+  } while (iVal4 != 0);
   return;
 }

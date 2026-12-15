@@ -3,7 +3,7 @@
  *
  * Name      : FadeOutStart_Draw
  * Module    : misc
- * Signature : void FadeOutStart_Draw(int32_t parameter1)
+ * Signature : void FadeOutStart_Draw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "misc.h"
 
-void FadeOutStart_Draw(int32_t parameter1)
+void FadeOutStart_Draw(int32_t arg1)
 {
-  globalData_00a5ec74 = parameter1;
-  *(uint32_t *)(parameter1 + 0x2c) = 0xff;
+  globalData_00a5ec74 = arg1;
+  *(uint32_t *)(arg1 + 0x2c) = 0xff;
   *(uint32_t *)(globalData_00a5ec74 + 0x20) = 0;
   *(uint32_t *)(globalData_00a5ec74 + 0x24) = 0;
   *(uint32_t *)(globalData_00a5ec74 + 0x28) = 0;
-  FadeOut_SetRect(parameter1);
+  FadeOut_SetRect(arg1);
   return;
 }

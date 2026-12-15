@@ -17,93 +17,93 @@
 
 int32_t Camera_MsvcrtHeapSelect(void)
 {
-  char characterValue1;
+  char cVal1;
   BOOL BVar2;
   DWORD DVar3;
-  int32_t integerValue4;
-  char *codePointer5;
-  uint8_t unaffectedRegister;
-  char localValue_1230 [4240];
-  char localValue_1a0 [260];
-  DWORD localValue_9c;
-  uint32_t localValue_98;
-  DWORD localValue_8c;
+  int32_t iVal4;
+  char *cPtr5;
+  uint8_t unaffBL;
+  char local_1230 [4240];
+  char local_1a0 [260];
+  DWORD local_9c;
+  uint32_t local_98;
+  DWORD local_8c;
   CHAR aCStackY_18 [4];
 
   Unresolved_004A54A0();
-  localValue_9c = 0x94;
-  BVar2 = GetVersionExA((LPOSVERSIONINFOA)&localValue_9c);
-  if (((BVar2 == 0) || (localValue_8c != 2)) || (localValue_98 < 5)) {
+  local_9c = 0x94;
+  BVar2 = GetVersionExA((LPOSVERSIONINFOA)&local_9c);
+  if (((BVar2 == 0) || (local_8c != 2)) || (local_98 < 5)) {
     aCStackY_18[0] = -0x67;
     aCStackY_18[1] = 'f';
     aCStackY_18[2] = 'J';
     aCStackY_18[3] = '\0';
-    DVar3 = GetEnvironmentVariableA("__MSVCRT_HEAP_SELECT",localValue_1230,0x1090);
+    DVar3 = GetEnvironmentVariableA("__MSVCRT_HEAP_SELECT",local_1230,0x1090);
     if (DVar3 != 0) {
-      codePointer5 = localValue_1230;
-      while (localValue_1230[0] != '\0') {
-        characterValue1 = *codePointer5;
-        if (('`' < characterValue1) && (characterValue1 < '{')) {
-          *codePointer5 = characterValue1 + -0x20;
+      cPtr5 = local_1230;
+      while (local_1230[0] != '\0') {
+        cVal1 = *cPtr5;
+        if (('`' < cVal1) && (cVal1 < '{')) {
+          *cPtr5 = cVal1 + -0x20;
         }
-        codePointer5 = codePointer5 + 1;
-        localValue_1230[0] = *codePointer5;
+        cPtr5 = cPtr5 + 1;
+        local_1230[0] = *cPtr5;
       }
       aCStackY_18[0] = -0x29;
       aCStackY_18[1] = 'f';
       aCStackY_18[2] = 'J';
       aCStackY_18[3] = '\0';
-      integerValue4 = Unresolved_004AAD10("__GLOBAL_HEAP_SELECTED",localValue_1230,0x16);
-      if (integerValue4 == 0) {
-        codePointer5 = localValue_1230;
+      iVal4 = Unresolved_004AAD10("__GLOBAL_HEAP_SELECTED",local_1230,0x16);
+      if (iVal4 == 0) {
+        cPtr5 = local_1230;
       }
       else {
         aCStackY_18[0] = -7;
         aCStackY_18[1] = 'f';
         aCStackY_18[2] = 'J';
         aCStackY_18[3] = '\0';
-        GetModuleFileNameA((HMODULE)0x0,localValue_1a0,0x104);
-        codePointer5 = localValue_1a0;
-        while (localValue_1a0[0] != '\0') {
-          characterValue1 = *codePointer5;
-          if (('`' < characterValue1) && (characterValue1 < '{')) {
-            *codePointer5 = characterValue1 + -0x20;
+        GetModuleFileNameA((HMODULE)0x0,local_1a0,0x104);
+        cPtr5 = local_1a0;
+        while (local_1a0[0] != '\0') {
+          cVal1 = *cPtr5;
+          if (('`' < cVal1) && (cVal1 < '{')) {
+            *cPtr5 = cVal1 + -0x20;
           }
-          codePointer5 = codePointer5 + 1;
-          localValue_1a0[0] = *codePointer5;
+          cPtr5 = cPtr5 + 1;
+          local_1a0[0] = *cPtr5;
         }
-        codePointer5 = (char *)Unresolved_004A5BB0();
+        cPtr5 = (char *)Unresolved_004A5BB0();
       }
-      if ((codePointer5 != (char *)0x0) && (integerValue4 = Unresolved_004AA0A0(), integerValue4 != 0)) {
-        codePointer5 = (char *)(integerValue4 + 1);
-        characterValue1 = *codePointer5;
-        while (characterValue1 != '\0') {
-          if (*codePointer5 == ';') {
-            *codePointer5 = '\0';
+      if ((cPtr5 != (char *)0x0) && (iVal4 = Unresolved_004AA0A0(), iVal4 != 0)) {
+        cPtr5 = (char *)(iVal4 + 1);
+        cVal1 = *cPtr5;
+        while (cVal1 != '\0') {
+          if (*cPtr5 == ';') {
+            *cPtr5 = '\0';
           }
           else {
-            codePointer5 = codePointer5 + 1;
+            cPtr5 = cPtr5 + 1;
           }
-          characterValue1 = *codePointer5;
+          cVal1 = *cPtr5;
         }
         builtin_memcpy(aCStackY_18,"_gJ",4);
-        integerValue4 = Unresolved_004AAAE5();
-        if (integerValue4 == 2) {
+        iVal4 = Unresolved_004AAAE5();
+        if (iVal4 == 2) {
           return 2;
         }
-        if (integerValue4 == 3) {
+        if (iVal4 == 3) {
           return 3;
         }
-        if (integerValue4 == 1) {
+        if (iVal4 == 1) {
           return 1;
         }
       }
     }
     Unresolved_004A6612();
-    integerValue4 = 3 - (uint32_t)(unaffectedRegister < 6);
+    iVal4 = 3 - (uint32_t)(unaffBL < 6);
   }
   else {
-    integerValue4 = 1;
+    iVal4 = 1;
   }
-  return integerValue4;
+  return iVal4;
 }

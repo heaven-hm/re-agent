@@ -3,7 +3,7 @@
  *
  * Name      : Sound_PlayName
  * Module    : sound
- * Signature : void Sound_PlayName(uint32_t parameter1,uint32_t parameter2,uint32_t *parameter3)
+ * Signature : void Sound_PlayName(uint32_t arg1,uint32_t arg2,uint32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "sound.h"
 
-void Sound_PlayName(uint32_t parameter1,uint32_t parameter2,uint32_t *parameter3)
+void Sound_PlayName(uint32_t arg1,uint32_t arg2,uint32_t *arg3)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
-  uint32_t localValue_58 [22];
+  uint32_t uVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
+  uint32_t local_58 [22];
 
   if (globalData_00a5e60a == '\0') {
-    unsignedValue1 = Sound_HashBucket(parameter1);
-    unsignedValue2 = Sound_HashName(parameter1);
-    if (parameter3 == (uint32_t *)0x0) {
-      SoundParams_Init(localValue_58);
+    uVal1 = Sound_HashBucket(arg1);
+    uVal2 = Sound_HashName(arg1);
+    if (arg3 == (uint32_t *)0x0) {
+      SoundParams_Init(local_58);
     }
     else {
-      unsignedPointer4 = localValue_58;
-      for (integerValue3 = 8; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-        *unsignedPointer4 = *parameter3;
-        parameter3 = parameter3 + 1;
-        unsignedPointer4 = unsignedPointer4 + 1;
+      uPtr4 = local_58;
+      for (iVal3 = 8; iVal3 != 0; iVal3 = iVal3 + -1) {
+        *uPtr4 = *arg3;
+        arg3 = arg3 + 1;
+        uPtr4 = uPtr4 + 1;
       }
     }
-    integerValue3 = globalData_00a5e5f8;
+    iVal3 = globalData_00a5e5f8;
     globalData_00a5e5f8 = globalData_00a5e5f8 + 1;
-    SoundInst_Request(integerValue3,unsignedValue1,unsignedValue2,parameter2 | 1,localValue_58);
+    SoundInst_Request(iVal3,uVal1,uVal2,arg2 | 1,local_58);
   }
   return;
 }

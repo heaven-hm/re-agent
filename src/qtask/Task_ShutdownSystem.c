@@ -17,14 +17,14 @@
 
 void Task_ShutdownSystem(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   Pool_Free(&globalData_00567c38);
   TaskEvent_Free(0);
   TaskEvent_Free(1);
   TaskEvent_Free(2);
   TaskEvent_Free(3);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054f928) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f928) & 0xFFFFULL))));
   TaskType_WarnLeaks();
   TaskEvent_WarnLeaks();
   return;

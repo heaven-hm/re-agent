@@ -3,7 +3,7 @@
  *
  * Name      : Human_DeleteHandler
  * Module    : human
- * Signature : void Human_DeleteHandler(int32_t parameter1)
+ * Signature : void Human_DeleteHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "human.h"
 
-void Human_DeleteHandler(int32_t parameter1)
+void Human_DeleteHandler(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
+  uint32_t uVal1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
 
-  unsignedValue1 = Game_GetTaskList3(parameter1);
-  QTaskList_Remove(unsignedValue1);
-  QTaskList_Remove(globalData_005bdc24,parameter1);
-  AIDetection_Remove(parameter1);
-  HumanCamera_RemoveHuman(parameter1);
-  Human_RemoveRefs(parameter1);
-  pointerValue3 = (int32_t *)(parameter1 + 0x854);
-  integerValue2 = 0x20;
+  uVal1 = Game_GetTaskList3(arg1);
+  QTaskList_Remove(uVal1);
+  QTaskList_Remove(globalData_005bdc24,arg1);
+  AIDetection_Remove(arg1);
+  HumanCamera_RemoveHuman(arg1);
+  Human_RemoveRefs(arg1);
+  ptrVal3 = (int32_t *)(arg1 + 0x854);
+  iVal2 = 0x20;
   do {
-    if (*pointerValue3 != 0) {
-      Text_Free(*pointerValue3);
+    if (*ptrVal3 != 0) {
+      Text_Free(*ptrVal3);
     }
-    pointerValue3 = pointerValue3 + 1;
-    integerValue2 = integerValue2 + -1;
-  } while (integerValue2 != 0);
-  integerValue2 = Task_GetId(parameter1);
-  if (-1 < integerValue2) {
-    integerValue2 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[integerValue2 * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])(parameter1);
+    ptrVal3 = ptrVal3 + 1;
+    iVal2 = iVal2 + -1;
+  } while (iVal2 != 0);
+  iVal2 = Task_GetId(arg1);
+  if (-1 < iVal2) {
+    iVal2 = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
     }
   }
   return;

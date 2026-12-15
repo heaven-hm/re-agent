@@ -3,7 +3,7 @@
  *
  * Name      : GunCasing_New
  * Module    : weapon
- * Signature : int32_t GunCasing_New(uint32_t parameter1,uint32_t *parameter2,uint32_t *parameter3,uint32_t *parameter4, uint32_t parameter5)
+ * Signature : int32_t GunCasing_New(uint32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t *arg4, uint32_t arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "weapon.h"
 
-int32_t GunCasing_New(uint32_t parameter1,uint32_t *parameter2,uint32_t *parameter3,uint32_t *parameter4, uint32_t parameter5)
+int32_t GunCasing_New(uint32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t *arg4, uint32_t arg5)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  uint32_t *unsignedPointer7;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  uint32_t *uPtr7;
 
-  integerValue1 = Task_New(parameter1,globalData_005be3c4,0);
-  unsignedValue2 = VirModel_Find(parameter5);
-  RigidDynCubeObj_SetModel(integerValue1,unsignedValue2);
-  unsignedPointer7 = (uint32_t *)(integerValue1 + 0x20);
-  for (integerValue6 = 6; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-    *unsignedPointer7 = *parameter2;
-    parameter2 = parameter2 + 1;
-    unsignedPointer7 = unsignedPointer7 + 1;
+  iVal1 = Task_New(arg1,globalData_005be3c4,0);
+  uVal2 = VirModel_Find(arg5);
+  RigidDynCubeObj_SetModel(iVal1,uVal2);
+  uPtr7 = (uint32_t *)(iVal1 + 0x20);
+  for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
+    *uPtr7 = *arg2;
+    arg2 = arg2 + 1;
+    uPtr7 = uPtr7 + 1;
   }
-  *(uint32_t *)(integerValue1 + 0x11c) = *parameter3;
-  *(uint32_t *)(integerValue1 + 0x120) = parameter3[1];
-  *(uint32_t *)(integerValue1 + 0x124) = parameter3[2];
-  unsignedPointer7 = (uint32_t *)(integerValue1 + 0x70);
-  for (integerValue6 = 10; integerValue6 != 0; integerValue6 = integerValue6 + -1) {
-    *unsignedPointer7 = *parameter4;
-    parameter4 = parameter4 + 1;
-    unsignedPointer7 = unsignedPointer7 + 1;
+  *(uint32_t *)(iVal1 + 0x11c) = *arg3;
+  *(uint32_t *)(iVal1 + 0x120) = arg3[1];
+  *(uint32_t *)(iVal1 + 0x124) = arg3[2];
+  uPtr7 = (uint32_t *)(iVal1 + 0x70);
+  for (iVal6 = 10; iVal6 != 0; iVal6 = iVal6 + -1) {
+    *uPtr7 = *arg4;
+    arg4 = arg4 + 1;
+    uPtr7 = uPtr7 + 1;
   }
-  *(uint32_t *)(integerValue1 + 0xf0) = 0x13;
-  unsignedValue2 = Game_GetRandom(2);
-  unsignedValue3 = Random_Int(unsignedValue2);
-  unsignedValue2 = Game_GetRandom(5);
-  unsignedValue4 = Random_Int(unsignedValue2);
-  unsignedValue2 = Game_GetRandom(5);
-  unsignedValue5 = Random_Int(unsignedValue2);
+  *(uint32_t *)(iVal1 + 0xf0) = 0x13;
+  uVal2 = Game_GetRandom(2);
+  uVal3 = Random_Int(uVal2);
+  uVal2 = Game_GetRandom(5);
+  uVal4 = Random_Int(uVal2);
+  uVal2 = Game_GetRandom(5);
+  uVal5 = Random_Int(uVal2);
   Matrix_SetEuler
-            (integerValue1 + 0xf4,(float)unsignedValue3 * 0.017453292,(float)unsignedValue4 * 0.017453292,
-             (float)unsignedValue5 * 0.017453292);
-  return integerValue1;
+            (iVal1 + 0xf4,(float)uVal3 * 0.017453292,(float)uVal4 * 0.017453292,
+             (float)uVal5 * 0.017453292);
+  return iVal1;
 }

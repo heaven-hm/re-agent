@@ -3,7 +3,7 @@
  *
  * Name      : GOPlayer
  * Module    : misc
- * Signature : void GOPlayer(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void GOPlayer(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "misc.h"
 
-void GOPlayer(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void GOPlayer(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  uint8_t **unsignedPointerPointer3;
-  uint8_t *stackArrayOfPointers_18 [6];
+  uint32_t uVal1;
+  int32_t iVal2;
+  uint8_t **uPtrPtr3;
+  uint8_t *stackPtrArr_18 [6];
 
   globalData_00bc2380 = globalData_00bc2380 + 1;
   *(uint32_t *)(&globalData_00bc2358 + globalData_00bc2380 * 0x564) = 0;
-  unsignedValue1 = Mission_GetFirst();
-  (&globalData_00bc2384)[globalData_00bc2380 * 0x159] = unsignedValue1;
-  Script_GetArgString(parameter3,0,&globalData_00bc2364 + globalData_00bc2380 * 0x159,0x20);
-  stackArrayOfPointers_18[0] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer3 = stackArrayOfPointers_18;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *parameter1 = *unsignedPointerPointer3;
-    unsignedPointerPointer3 = unsignedPointerPointer3 + 1;
-    parameter1 = parameter1 + 1;
+  uVal1 = Mission_GetFirst();
+  (&globalData_00bc2384)[globalData_00bc2380 * 0x159] = uVal1;
+  Script_GetArgString(arg3,0,&globalData_00bc2364 + globalData_00bc2380 * 0x159,0x20);
+  stackPtrArr_18[0] = (uint8_t *)0x0;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x0;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr3 = stackPtrArr_18;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *arg1 = *uPtrPtr3;
+    uPtrPtr3 = uPtrPtr3 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

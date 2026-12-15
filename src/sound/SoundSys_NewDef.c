@@ -3,7 +3,7 @@
  *
  * Name      : SoundSys_NewDef
  * Module    : sound
- * Signature : void SoundSys_NewDef(uint32_t parameter1,uint32_t parameter2)
+ * Signature : void SoundSys_NewDef(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "sound.h"
 
-void SoundSys_NewDef(uint32_t parameter1,uint32_t parameter2)
+void SoundSys_NewDef(uint32_t arg1,uint32_t arg2)
 {
-  Task_New(parameter1,globalData_0054880c,parameter2);
+  Task_New(arg1,globalData_0054880c,arg2);
   return;
 }

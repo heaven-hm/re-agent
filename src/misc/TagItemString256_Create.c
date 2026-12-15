@@ -3,7 +3,7 @@
  *
  * Name      : TagItemString256_Create
  * Module    : misc
- * Signature : void TagItemString256_Create(int32_t parameter1)
+ * Signature : void TagItemString256_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "misc.h"
 
-void TagItemString256_Create(int32_t parameter1)
+void TagItemString256_Create(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Param_String256();
-  TagItem_SetParamType(parameter1,unsignedValue1);
-  *(uint8_t *)(parameter1 + 0x124) = 0;
+  uVal1 = Param_String256();
+  TagItem_SetParamType(arg1,uVal1);
+  *(uint8_t *)(arg1 + 0x124) = 0;
   return;
 }

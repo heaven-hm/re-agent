@@ -3,7 +3,7 @@
  *
  * Name      : GameScreen_Create
  * Module    : core
- * Signature : void GameScreen_Create(int32_t parameter1)
+ * Signature : void GameScreen_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "core.h"
 
-void GameScreen_Create(int32_t parameter1)
+void GameScreen_Create(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  uint32_t stackUnsignedValue_10;
-  uint32_t stackUnsignedValue_c;
-  uint32_t stackUnsignedValue_8;
-  uint32_t stackUnsignedValue_4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  uint32_t stackU_10;
+  uint32_t stackU_c;
+  uint32_t stackU_8;
+  uint32_t stackU_4;
 
   if (globalData_005c8e00 == '\0') {
-    stackUnsignedValue_10 = 0x3f800000;
-    stackUnsignedValue_c = 0x3f800000;
-    stackUnsignedValue_8 = 0;
-    stackUnsignedValue_4 = 0;
+    stackU_10 = 0x3f800000;
+    stackU_c = 0x3f800000;
+    stackU_8 = 0;
+    stackU_4 = 0;
   }
   else {
-    stackUnsignedValue_10 = 0x3f333333;
-    stackUnsignedValue_c = 0x3f333333;
-    stackUnsignedValue_8 = 0x3e99999a;
-    stackUnsignedValue_4 = 0x3e99999a;
+    stackU_10 = 0x3f333333;
+    stackU_c = 0x3f333333;
+    stackU_8 = 0x3e99999a;
+    stackU_4 = 0x3e99999a;
   }
-  integerValue1 = Game_Get(0,0,0,0,0x3f800000);
-  unsignedValue2 = Game_GetWorld(integerValue1 + 0x60);
-  unsignedValue2 = Viewport_New(parameter1,stackUnsignedValue_4,stackUnsignedValue_8,stackUnsignedValue_c,stackUnsignedValue_10,unsignedValue2);
-  *(uint32_t *)(parameter1 + 0x24) = unsignedValue2;
-  FadeOutStart_New(unsignedValue2);
-  unsignedValue3 = Game_GetWorld();
-  TerraDrawTask_New(unsignedValue2,unsignedValue3);
-  GlowTask_New(unsignedValue2);
-  FadeOutEnd_New(unsignedValue2);
-  _globalData_005c8a20 = StatusScreen_New(parameter1);
-  DebugText_New(parameter1,1);
+  iVal1 = Game_Get(0,0,0,0,0x3f800000);
+  uVal2 = Game_GetWorld(iVal1 + 0x60);
+  uVal2 = Viewport_New(arg1,stackU_4,stackU_8,stackU_c,stackU_10,uVal2);
+  *(uint32_t *)(arg1 + 0x24) = uVal2;
+  FadeOutStart_New(uVal2);
+  uVal3 = Game_GetWorld();
+  TerraDrawTask_New(uVal2,uVal3);
+  GlowTask_New(uVal2);
+  FadeOutEnd_New(uVal2);
+  _globalData_005c8a20 = StatusScreen_New(arg1);
+  DebugText_New(arg1,1);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_Init
  * Module    : vehicle
- * Signature : void Vehicle_Init(int32_t parameter1)
+ * Signature : void Vehicle_Init(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "vehicle.h"
 
-void Vehicle_Init(int32_t parameter1)
+void Vehicle_Init(int32_t arg1)
 {
-  PhysicsObj_Init(parameter1);
-  Vehicle_NewParts(parameter1);
-  *(uint32_t *)(parameter1 + 0x724) = 0;
-  *(uint32_t *)(parameter1 + 0x728) = 0;
-  *(uint32_t *)(parameter1 + 0x72c) = 0;
-  *(uint32_t *)(parameter1 + 0x720) = 0;
-  *(uint32_t *)(parameter1 + 0x734) = 0;
-  *(uint32_t *)(parameter1 + 0x738) = 0;
-  *(uint32_t *)(parameter1 + 0x73c) = 0;
-  *(uint32_t *)(parameter1 + 0x730) = 0;
-  *(uint8_t *)(parameter1 + 0x744) = 0;
-  *(uint8_t *)(parameter1 + 0x745) = 1;
+  PhysicsObj_Init(arg1);
+  Vehicle_NewParts(arg1);
+  *(uint32_t *)(arg1 + 0x724) = 0;
+  *(uint32_t *)(arg1 + 0x728) = 0;
+  *(uint32_t *)(arg1 + 0x72c) = 0;
+  *(uint32_t *)(arg1 + 0x720) = 0;
+  *(uint32_t *)(arg1 + 0x734) = 0;
+  *(uint32_t *)(arg1 + 0x738) = 0;
+  *(uint32_t *)(arg1 + 0x73c) = 0;
+  *(uint32_t *)(arg1 + 0x730) = 0;
+  *(uint8_t *)(arg1 + 0x744) = 0;
+  *(uint8_t *)(arg1 + 0x745) = 1;
   return;
 }

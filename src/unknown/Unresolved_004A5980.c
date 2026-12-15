@@ -17,51 +17,51 @@
 
 int32_t Unresolved_004A5980(char *_Str1,char *_Str2)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  uint8_t byteValue3;
-  uint8_t byteValue4;
-  uint8_t byteValue5;
-  char characterValue6;
-  int32_t integerValue7;
+  char cVal1;
+  uint32_t uVal2;
+  uint8_t bVal3;
+  uint8_t bVal4;
+  uint8_t bVal5;
+  char cVal6;
+  int32_t iVal7;
 
   if (globalData_009361e4 == 0) {
-    byteValue5 = 0xff;
+    bVal5 = 0xff;
     do {
       do {
-        characterValue6 = '\0';
-        if (byteValue5 == 0) goto label_004a59ce;
-        byteValue5 = *_Str2;
+        cVal6 = '\0';
+        if (bVal5 == 0) goto label_004a59ce;
+        bVal5 = *_Str2;
         _Str2 = _Str2 + 1;
-        byteValue4 = *_Str1;
+        bVal4 = *_Str1;
         _Str1 = _Str1 + 1;
-      } while (byteValue4 == byteValue5);
-      byteValue3 = byteValue5 + 0xbf + (-((uint8_t)(byteValue5 + 0xbf) < 0x1a) & 0x20U) + 0x41;
-      byteValue4 = byteValue4 + 0xbf;
-      byteValue5 = byteValue4 + (-(byteValue4 < 0x1a) & 0x20U) + 0x41;
-    } while (byteValue5 == byteValue3);
-    characterValue6 = (byteValue5 < byteValue3) * -2 + '\x01';
+      } while (bVal4 == bVal5);
+      bVal3 = bVal5 + 0xbf + (-((uint8_t)(bVal5 + 0xbf) < 0x1a) & 0x20U) + 0x41;
+      bVal4 = bVal4 + 0xbf;
+      bVal5 = bVal4 + (-(bVal4 < 0x1a) & 0x20U) + 0x41;
+    } while (bVal5 == bVal3);
+    cVal6 = (bVal5 < bVal3) * -2 + '\x01';
 label_004a59ce:
-    integerValue7 = (int32_t)characterValue6;
+    iVal7 = (int32_t)cVal6;
   }
   else {
-    integerValue7 = 0xff;
+    iVal7 = 0xff;
     do {
       do {
-        if ((char)integerValue7 == '\0') {
-          return integerValue7;
+        if ((char)iVal7 == '\0') {
+          return iVal7;
         }
-        characterValue6 = *_Str2;
-        integerValue7 = ((uint32_t)(((uint64_t)((int3)((uint32_t)integerValue7 >> 8)) << 8) | ((uint64_t)(characterValue6) & 0xFFULL)));
+        cVal6 = *_Str2;
+        iVal7 = ((uint32_t)(((uint64_t)((int3)((uint32_t)iVal7 >> 8)) << 8) | ((uint64_t)(cVal6) & 0xFFULL)));
         _Str2 = _Str2 + 1;
-        characterValue1 = *_Str1;
+        cVal1 = *_Str1;
         _Str1 = _Str1 + 1;
-      } while (characterValue6 == characterValue1);
-      byteValue5 = Unresolved_004A9FC1(characterValue1,integerValue7);
-      integerValue7 = Unresolved_004A9FC1();
-    } while (byteValue5 == (uint8_t)integerValue7);
-    unsignedValue2 = (uint32_t)(byteValue5 < (uint8_t)integerValue7);
-    integerValue7 = (1 - unsignedValue2) - (uint32_t)(unsignedValue2 != 0);
+      } while (cVal6 == cVal1);
+      bVal5 = Unresolved_004A9FC1(cVal1,iVal7);
+      iVal7 = Unresolved_004A9FC1();
+    } while (bVal5 == (uint8_t)iVal7);
+    uVal2 = (uint32_t)(bVal5 < (uint8_t)iVal7);
+    iVal7 = (1 - uVal2) - (uint32_t)(uVal2 != 0);
   }
-  return integerValue7;
+  return iVal7;
 }

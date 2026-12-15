@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_Cleanup
  * Module    : anim
- * Signature : void RigidDynCubeObj_Cleanup (int32_t parameter1,uint32_t *parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,float parameter6,float parameter7,float parameter8,float parameter9, float parameter10,float parameter11,float parameter12,float parameter13,float parameter14, uint8_t parameter15,float parameter16)
+ * Signature : void RigidDynCubeObj_Cleanup (int32_t arg1,uint32_t *arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,float arg6,float arg7,float arg8,float arg9, float arg10,float arg11,float arg12,float arg13,float arg14, uint8_t arg15,float arg16)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,99 +15,99 @@
  */
 #include "anim.h"
 
-void RigidDynCubeObj_Cleanup (int32_t parameter1,uint32_t *parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5,float parameter6,float parameter7,float parameter8,float parameter9, float parameter10,float parameter11,float parameter12,float parameter13,float parameter14, uint8_t parameter15,float parameter16)
+void RigidDynCubeObj_Cleanup (int32_t arg1,uint32_t *arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,float arg6,float arg7,float arg8,float arg9, float arg10,float arg11,float arg12,float arg13,float arg14, uint8_t arg15,float arg16)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  int32_t integerValue4;
-  double *doublePointer5;
-  float floatValue6;
-  float floatValue7;
-  float floatValue8;
-  int32_t integerValue9;
-  uint32_t unsignedValue10;
-  float *floatPointer11;
-  float *floatPointer12;
-  int32_t integerValue13;
-  int32_t integerValue14;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  int32_t iVal4;
+  double *dPtr5;
+  float fVal6;
+  float fVal7;
+  float fVal8;
+  int32_t iVal9;
+  uint32_t uVal10;
+  float *fPtr11;
+  float *fPtr12;
+  int32_t iVal13;
+  int32_t iVal14;
   int32_t *piStack_8;
 
   Unresolved_004A54A0();
-  integerValue9 = parameter1;
-  parameter1 = 1;
-  if (*(int32_t *)(integerValue9 + 0x6c) != 0) {
-    unsignedValue10 = DynCubeObj_GetMaskVisibleEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue10 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue9 + 0x1c)] !=
+  iVal9 = arg1;
+  arg1 = 1;
+  if (*(int32_t *)(iVal9 + 0x6c) != 0) {
+    uVal10 = DynCubeObj_GetMaskVisibleEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[(uVal10 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal9 + 0x1c)] !=
         (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue10 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue9 + 0x1c)])
-                (integerValue9,&parameter1);
+      (*(CodePointer *)(&globalData_00a96ae0)[(uVal10 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal9 + 0x1c)])
+                (iVal9,&arg1);
     }
-    if (parameter1 != 0) {
-      unsignedPointer3 = *(uint32_t **)(integerValue9 + 0x20);
-      parameter3 = *(uint32_t *)(integerValue9 + 0x24);
-      parameter4 = *(uint32_t *)(integerValue9 + 0x28);
-      parameter5 = *(uint32_t *)(integerValue9 + 0x2c);
-      integerValue14 = 2;
-      piStack_8 = (int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(integerValue9 + 0x6c) +
-                                                             *(int32_t *)(integerValue9 + 0xa4) * 4) + 0xc) +
+    if (arg1 != 0) {
+      uPtr3 = *(uint32_t **)(iVal9 + 0x20);
+      arg3 = *(uint32_t *)(iVal9 + 0x24);
+      arg4 = *(uint32_t *)(iVal9 + 0x28);
+      arg5 = *(uint32_t *)(iVal9 + 0x2c);
+      iVal14 = 2;
+      piStack_8 = (int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(iVal9 + 0x6c) +
+                                                             *(int32_t *)(iVal9 + 0xa4) * 4) + 0xc) +
                                            0xc) + 0x2c) + 4);
-      parameter2 = unsignedPointer3;
+      arg2 = uPtr3;
       do {
-        integerValue13 = *piStack_8;
-        if (0 < integerValue13) {
-          floatPointer11 = &parameter16;
-          floatPointer12 = (float *)piStack_8[4];
+        iVal13 = *piStack_8;
+        if (0 < iVal13) {
+          fPtr11 = &arg16;
+          fPtr12 = (float *)piStack_8[4];
           do {
-            parameter8 = *floatPointer12;
-            parameter9 = floatPointer12[1];
-            floatValue6 = parameter8 * *(float *)(integerValue9 + 0x98);
-            parameter10 = floatPointer12[2];
-            floatValue8 = parameter9 * *(float *)(integerValue9 + 0x9c);
-            floatValue7 = parameter10 * *(float *)(integerValue9 + 0xa0);
-            integerValue13 = integerValue13 + -1;
-            floatPointer11[-1] = floatValue8 * *(float *)(integerValue9 + 0x74) +
-                          floatValue6 * *(float *)(integerValue9 + 0x70) + floatValue7 * *(float *)(integerValue9 + 0x78);
-            *floatPointer11 = floatValue8 * *(float *)(integerValue9 + 0x80) +
-                       floatValue6 * *(float *)(integerValue9 + 0x7c) + floatValue7 * *(float *)(integerValue9 + 0x84);
-            floatPointer11 = floatPointer11 + 2;
-            floatPointer12 = floatPointer12 + 4;
-          } while (integerValue13 != 0);
+            arg8 = *fPtr12;
+            arg9 = fPtr12[1];
+            fVal6 = arg8 * *(float *)(iVal9 + 0x98);
+            arg10 = fPtr12[2];
+            fVal8 = arg9 * *(float *)(iVal9 + 0x9c);
+            fVal7 = arg10 * *(float *)(iVal9 + 0xa0);
+            iVal13 = iVal13 + -1;
+            fPtr11[-1] = fVal8 * *(float *)(iVal9 + 0x74) +
+                          fVal6 * *(float *)(iVal9 + 0x70) + fVal7 * *(float *)(iVal9 + 0x78);
+            *fPtr11 = fVal8 * *(float *)(iVal9 + 0x80) +
+                       fVal6 * *(float *)(iVal9 + 0x7c) + fVal7 * *(float *)(iVal9 + 0x84);
+            fPtr11 = fPtr11 + 2;
+            fPtr12 = fPtr12 + 4;
+          } while (iVal13 != 0);
         }
-        integerValue13 = 0;
+        iVal13 = 0;
         if (0 < piStack_8[-1]) {
           do {
-            integerValue4 = piStack_8[3];
-            integerValue1 = (uint32_t)*(uint16_t *)(integerValue4 + integerValue13 * 8) * 8;
-            parameter7 = ((float)(int32_t)unsignedPointer3[1] * 0.5) / (float)unsignedPointer3[3];
-            integerValue2 = (uint32_t)*(uint16_t *)(integerValue4 + 2 + integerValue13 * 8) * 8;
-            doublePointer5 = (double *)unsignedPointer3[2];
-            integerValue4 = (uint32_t)*(uint16_t *)(integerValue4 + integerValue13 * 8 + 4) * 8;
-            parameter13 = parameter7 * (((*(float *)(&parameter15 + integerValue1) +
-                                   (float)(double)((uint64_t)(((uint64_t)(parameter3) << 32) | ((uint64_t)(parameter2) & 0xFFFFFFFFULL)))) - (float)*doublePointer5) +
-                                 (float)unsignedPointer3[3]);
-            parameter14 = parameter7 * (((*(float *)((int32_t)&parameter16 + integerValue1) +
-                                   (float)(double)((uint64_t)(((uint64_t)(parameter5) << 32) | ((uint64_t)(parameter4) & 0xFFFFFFFFULL)))) - (float)doublePointer5[1]) +
-                                 (float)unsignedPointer3[3]);
-            parameter11 = parameter7 * (((*(float *)(&parameter15 + integerValue2) +
-                                   (float)(double)((uint64_t)(((uint64_t)(parameter3) << 32) | ((uint64_t)(parameter2) & 0xFFFFFFFFULL)))) - (float)*doublePointer5) +
-                                 (float)unsignedPointer3[3]);
-            parameter12 = parameter7 * (((*(float *)((int32_t)&parameter16 + integerValue2) +
-                                   (float)(double)((uint64_t)(((uint64_t)(parameter5) << 32) | ((uint64_t)(parameter4) & 0xFFFFFFFFULL)))) - (float)doublePointer5[1]) +
-                                 (float)unsignedPointer3[3]);
-            parameter6 = parameter7 * (((*(float *)(&parameter15 + integerValue4) +
-                                  (float)(double)((uint64_t)(((uint64_t)(parameter3) << 32) | ((uint64_t)(parameter2) & 0xFFFFFFFFULL)))) - (float)*doublePointer5) +
-                                (float)unsignedPointer3[3]);
-            parameter7 = parameter7 * (((*(float *)((int32_t)&parameter16 + integerValue4) +
-                                  (float)(double)((uint64_t)(((uint64_t)(parameter5) << 32) | ((uint64_t)(parameter4) & 0xFFFFFFFFULL)))) - (float)doublePointer5[1]) +
-                                (float)unsignedPointer3[3]);
-            CellMask_FillTriangle(*unsignedPointer3,parameter13,parameter14,parameter11,parameter12,parameter6,parameter7);
-            integerValue13 = integerValue13 + 1;
-          } while (integerValue13 < piStack_8[-1]);
+            iVal4 = piStack_8[3];
+            iVal1 = (uint32_t)*(uint16_t *)(iVal4 + iVal13 * 8) * 8;
+            arg7 = ((float)(int32_t)uPtr3[1] * 0.5) / (float)uPtr3[3];
+            iVal2 = (uint32_t)*(uint16_t *)(iVal4 + 2 + iVal13 * 8) * 8;
+            dPtr5 = (double *)uPtr3[2];
+            iVal4 = (uint32_t)*(uint16_t *)(iVal4 + iVal13 * 8 + 4) * 8;
+            arg13 = arg7 * (((*(float *)(&arg15 + iVal1) +
+                                   (float)(double)((uint64_t)(((uint64_t)(arg3) << 32) | ((uint64_t)(arg2) & 0xFFFFFFFFULL)))) - (float)*dPtr5) +
+                                 (float)uPtr3[3]);
+            arg14 = arg7 * (((*(float *)((int32_t)&arg16 + iVal1) +
+                                   (float)(double)((uint64_t)(((uint64_t)(arg5) << 32) | ((uint64_t)(arg4) & 0xFFFFFFFFULL)))) - (float)dPtr5[1]) +
+                                 (float)uPtr3[3]);
+            arg11 = arg7 * (((*(float *)(&arg15 + iVal2) +
+                                   (float)(double)((uint64_t)(((uint64_t)(arg3) << 32) | ((uint64_t)(arg2) & 0xFFFFFFFFULL)))) - (float)*dPtr5) +
+                                 (float)uPtr3[3]);
+            arg12 = arg7 * (((*(float *)((int32_t)&arg16 + iVal2) +
+                                   (float)(double)((uint64_t)(((uint64_t)(arg5) << 32) | ((uint64_t)(arg4) & 0xFFFFFFFFULL)))) - (float)dPtr5[1]) +
+                                 (float)uPtr3[3]);
+            arg6 = arg7 * (((*(float *)(&arg15 + iVal4) +
+                                  (float)(double)((uint64_t)(((uint64_t)(arg3) << 32) | ((uint64_t)(arg2) & 0xFFFFFFFFULL)))) - (float)*dPtr5) +
+                                (float)uPtr3[3]);
+            arg7 = arg7 * (((*(float *)((int32_t)&arg16 + iVal4) +
+                                  (float)(double)((uint64_t)(((uint64_t)(arg5) << 32) | ((uint64_t)(arg4) & 0xFFFFFFFFULL)))) - (float)dPtr5[1]) +
+                                (float)uPtr3[3]);
+            CellMask_FillTriangle(*uPtr3,arg13,arg14,arg11,arg12,arg6,arg7);
+            iVal13 = iVal13 + 1;
+          } while (iVal13 < piStack_8[-1]);
         }
         piStack_8 = piStack_8 + 8;
-        integerValue14 = integerValue14 + -1;
-      } while (integerValue14 != 0);
+        iVal14 = iVal14 + -1;
+      } while (iVal14 != 0);
     }
   }
   return;

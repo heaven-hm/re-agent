@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_ConvertFloatFromOffset
  * Module    : menu
- * Signature : void ControlsMenu_ConvertFloatFromOffset(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void ControlsMenu_ConvertFloatFromOffset(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "menu.h"
 
-void ControlsMenu_ConvertFloatFromOffset(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void ControlsMenu_ConvertFloatFromOffset(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t stackUnsignedValue_20;
-  uint32_t stackArray_18 [2];
-  double stackDoubleValue_10;
-  uint8_t *stackUnsignedPointer_8;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t stackU_20;
+  uint32_t stackArr_18 [2];
+  double stackD_10;
+  uint8_t *stackUPtr_8;
 
-  integerValue1 = Script_GetArgInt(parameter3,0);
-  integerValue2 = Config_GetActionCount();
-  stackDoubleValue_10 = (double)integerValue1 / (double)(integerValue2 + -10);
-  stackUnsignedPointer_8 = &globalData_00567c74;
-  stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(stackDoubleValue_10);
-  stackArray_18[0] = stackUnsignedValue_20;
-  unsignedPointer3 = stackArray_18;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter1 = *unsignedPointer3;
-    unsignedPointer3 = unsignedPointer3 + 1;
-    parameter1 = parameter1 + 1;
+  iVal1 = Script_GetArgInt(arg3,0);
+  iVal2 = Config_GetActionCount();
+  stackD_10 = (double)iVal1 / (double)(iVal2 + -10);
+  stackUPtr_8 = &globalData_00567c74;
+  stackU_20 = (uint32_t)(int64_t)ROUND(stackD_10);
+  stackArr_18[0] = stackU_20;
+  uPtr3 = stackArr_18;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg1 = *uPtr3;
+    uPtr3 = uPtr3 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

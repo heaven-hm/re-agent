@@ -3,7 +3,7 @@
  *
  * Name      : TransContext_Queue
  * Module    : render
- * Signature : void TransContext_Queue(uint32_t *parameter1)
+ * Signature : void TransContext_Queue(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "render.h"
 
-void TransContext_Queue(uint32_t *parameter1)
+void TransContext_Queue(uint32_t *arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
 
-  integerValue1 = Frame_Alloc(0xb8);
-  *(uint32_t *)(integerValue1 + 4) = globalData_00543a68;
-  unsignedPointer3 = (uint32_t *)(integerValue1 + 0x10);
-  for (integerValue2 = 0x2a; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer3 = *parameter1;
-    parameter1 = parameter1 + 1;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  iVal1 = Frame_Alloc(0xb8);
+  *(uint32_t *)(iVal1 + 4) = globalData_00543a68;
+  uPtr3 = (uint32_t *)(iVal1 + 0x10);
+  for (iVal2 = 0x2a; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr3 = *arg1;
+    arg1 = arg1 + 1;
+    uPtr3 = uPtr3 + 1;
   }
-  RenderQueue_Add(globalData_00bcabe0 + -1,integerValue1);
+  RenderQueue_Add(globalData_00bcabe0 + -1,iVal1);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Human_PlayWeaponAnim
  * Module    : human
- * Signature : void Human_PlayWeaponAnim(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+ * Signature : void Human_PlayWeaponAnim(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "human.h"
 
-void Human_PlayWeaponAnim(int32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+void Human_PlayWeaponAnim(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
 {
-  Anim_PlayOriented(parameter1 + 0x68,1,5,parameter1 + 0x650,parameter2,parameter3,parameter4);
+  Anim_PlayOriented(arg1 + 0x68,1,5,arg1 + 0x650,arg2,arg3,arg4);
   return;
 }

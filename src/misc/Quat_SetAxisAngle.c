@@ -3,7 +3,7 @@
  *
  * Name      : Quat_SetAxisAngle
  * Module    : misc
- * Signature : void Quat_SetAxisAngle(float *parameter1,float *parameter2,float parameter3)
+ * Signature : void Quat_SetAxisAngle(float *arg1,float *arg2,float arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "misc.h"
 
-void Quat_SetAxisAngle(float *parameter1,float *parameter2,float parameter3)
+void Quat_SetAxisAngle(float *arg1,float *arg2,float arg3)
 {
-  float floatValue1;
-  long double floatValue2;
+  float fVal1;
+  long double fVal2;
 
-  floatValue2 = (long double)fsin((long double)parameter3 * (long double)0.5);
-  *parameter1 = (float)(floatValue2 * (long double)*parameter2);
-  parameter1[1] = (float)(floatValue2 * (long double)parameter2[1]);
-  floatValue1 = parameter2[2];
-  parameter1[4] = 0.0;
-  parameter1[2] = (float)(floatValue2 * (long double)floatValue1);
-  floatValue2 = (long double)fcos((long double)parameter3 * (long double)0.5);
-  parameter1[3] = (float)floatValue2;
+  fVal2 = (long double)fsin((long double)arg3 * (long double)0.5);
+  *arg1 = (float)(fVal2 * (long double)*arg2);
+  arg1[1] = (float)(fVal2 * (long double)arg2[1]);
+  fVal1 = arg2[2];
+  arg1[4] = 0.0;
+  arg1[2] = (float)(fVal2 * (long double)fVal1);
+  fVal2 = (long double)fcos((long double)arg3 * (long double)0.5);
+  arg1[3] = (float)fVal2;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AISetCombat_End
  * Module    : ai
- * Signature : void AISetCombat_End(uint32_t parameter1,int32_t parameter2)
+ * Signature : void AISetCombat_End(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "ai.h"
 
-void AISetCombat_End(uint32_t parameter1,int32_t parameter2)
+void AISetCombat_End(uint32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  integerValue2 = *(int32_t *)(integerValue1 + 0x24);
-  if (integerValue2 != 0) {
-    TaskRef_Remove(integerValue2);
+  iVal1 = *(int32_t *)(arg2 + 0x28);
+  iVal2 = *(int32_t *)(iVal1 + 0x24);
+  if (iVal2 != 0) {
+    TaskRef_Remove(iVal2);
   }
-  integerValue1 = *(int32_t *)(integerValue1 + 0x20);
-  if (integerValue1 != 0) {
-    TaskRef_Remove(integerValue1);
+  iVal1 = *(int32_t *)(iVal1 + 0x20);
+  if (iVal1 != 0) {
+    TaskRef_Remove(iVal1);
   }
   return;
 }

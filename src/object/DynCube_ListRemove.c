@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_ListRemove
  * Module    : object
- * Signature : void DynCube_ListRemove(int32_t parameter1,int32_t parameter2,int32_t parameter3)
+ * Signature : void DynCube_ListRemove(int32_t arg1,int32_t arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "object.h"
 
-void DynCube_ListRemove(int32_t parameter1,int32_t parameter2,int32_t parameter3)
+void DynCube_ListRemove(int32_t arg1,int32_t arg2,int32_t arg3)
 {
-  if (*(int32_t *)(parameter2 + 0x54) == 0) {
-    if (parameter3 == -1) {
-      *(uint32_t *)(parameter1 + 0xd18) = *(uint32_t *)(parameter2 + 0x58);
+  if (*(int32_t *)(arg2 + 0x54) == 0) {
+    if (arg3 == -1) {
+      *(uint32_t *)(arg1 + 0xd18) = *(uint32_t *)(arg2 + 0x58);
     }
     else {
-      *(uint32_t *)(parameter1 + 0xd1c + parameter3 * 4) = *(uint32_t *)(parameter2 + 0x58);
+      *(uint32_t *)(arg1 + 0xd1c + arg3 * 4) = *(uint32_t *)(arg2 + 0x58);
     }
   }
   else {
-    *(uint32_t *)(*(int32_t *)(parameter2 + 0x54) + 0x58) = *(uint32_t *)(parameter2 + 0x58);
+    *(uint32_t *)(*(int32_t *)(arg2 + 0x54) + 0x58) = *(uint32_t *)(arg2 + 0x58);
   }
-  if (*(int32_t *)(parameter2 + 0x58) != 0) {
-    *(uint32_t *)(*(int32_t *)(parameter2 + 0x58) + 0x54) = *(uint32_t *)(parameter2 + 0x54);
+  if (*(int32_t *)(arg2 + 0x58) != 0) {
+    *(uint32_t *)(*(int32_t *)(arg2 + 0x58) + 0x54) = *(uint32_t *)(arg2 + 0x54);
   }
   return;
 }

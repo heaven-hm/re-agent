@@ -3,7 +3,7 @@
  *
  * Name      : Human_NearClipHandler
  * Module    : human
- * Signature : void Human_NearClipHandler(int32_t parameter1,uint32_t parameter2)
+ * Signature : void Human_NearClipHandler(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "human.h"
 
-void Human_NearClipHandler(int32_t parameter1,uint32_t parameter2)
+void Human_NearClipHandler(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  uint32_t stackArray_48 [2];
-  uint8_t stackArray_40 [24];
-  uint8_t stackArray_28 [40];
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  uint32_t stackArr_48 [2];
+  uint8_t stackArr_40 [24];
+  uint8_t stackArr_28 [40];
 
-  integerValue1 = Game_Get();
-  integerValue1 = *(int32_t *)(integerValue1 + 0x5c);
-  integerValue2 = Viewport_GetCurrentCamera();
-  if (((*(int32_t *)(integerValue2 + 0x54) != integerValue1) || (**(int32_t **)(integerValue1 + 0x68) != parameter1)) ||
-     (*(int32_t *)(integerValue1 + 0xe8) != 1)) {
-    Human_WakeIfVisible(parameter1);
-    unsignedValue3 = QCube_GetNearClipEvent();
-    unsignedValue4 = BoneDynCubeObj_GetType();
-    (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (unsignedValue4 & 0xffff)])(parameter1,parameter2);
-    integerValue1 = WeaponSlots_Get(parameter1 + 0x4c4,0);
-    if (integerValue1 != 0) {
-      stackArray_48[0] = 0;
-      unsignedValue3 = Gun_GetEvent2();
-      (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])
-                (parameter1,stackArray_48);
-      Weapon_Move(integerValue1,stackArray_40,stackArray_28);
-      unsignedValue3 = QCube_GetNearClipEvent();
-      unsignedValue4 = RigidDynCubeObj_GetType();
-      (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (unsignedValue4 & 0xffff)])(integerValue1,parameter2);
+  iVal1 = Game_Get();
+  iVal1 = *(int32_t *)(iVal1 + 0x5c);
+  iVal2 = Viewport_GetCurrentCamera();
+  if (((*(int32_t *)(iVal2 + 0x54) != iVal1) || (**(int32_t **)(iVal1 + 0x68) != arg1)) ||
+     (*(int32_t *)(iVal1 + 0xe8) != 1)) {
+    Human_WakeIfVisible(arg1);
+    uVal3 = QCube_GetNearClipEvent();
+    uVal4 = BoneDynCubeObj_GetType();
+    (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uVal4 & 0xffff)])(arg1,arg2);
+    iVal1 = WeaponSlots_Get(arg1 + 0x4c4,0);
+    if (iVal1 != 0) {
+      stackArr_48[0] = 0;
+      uVal3 = Gun_GetEvent2();
+      (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
+                (arg1,stackArr_48);
+      Weapon_Move(iVal1,stackArr_40,stackArr_28);
+      uVal3 = QCube_GetNearClipEvent();
+      uVal4 = RigidDynCubeObj_GetType();
+      (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uVal4 & 0xffff)])(iVal1,arg2);
     }
   }
   return;

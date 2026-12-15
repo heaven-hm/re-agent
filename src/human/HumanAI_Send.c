@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_Send
  * Module    : human
- * Signature : void HumanAI_Send(int32_t parameter1,uint32_t parameter2)
+ * Signature : void HumanAI_Send(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "human.h"
 
-void HumanAI_Send(int32_t parameter1,uint32_t parameter2)
+void HumanAI_Send(int32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = HumanAI_GetEventSlot();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue1 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(parameter1 + 0x1c)])
-            (parameter1,parameter2);
+  uVal1 = HumanAI_GetEventSlot();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal1 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
+            (arg1,arg2);
   return;
 }

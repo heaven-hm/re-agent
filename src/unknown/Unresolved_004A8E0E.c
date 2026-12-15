@@ -17,10 +17,10 @@
 
 void Unresolved_004A8E0E(void)
 {
-  CodePointer *codePointer1;
+  CodePointer *cPtr1;
 
-  codePointer1 = (CodePointer *)swi(6);
-  (*codePointer1)();
+  cPtr1 = (CodePointer *)swi(6);
+  (*cPtr1)();
   Unresolved_004A8CA0();
   return;
 }

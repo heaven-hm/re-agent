@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMenu_OpenScreen
  * Module    : menu
- * Signature : void ComputerMenu_OpenScreen(int32_t parameter1)
+ * Signature : void ComputerMenu_OpenScreen(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "menu.h"
 
-void ComputerMenu_OpenScreen(int32_t parameter1)
+void ComputerMenu_OpenScreen(int32_t arg1)
 {
-  uint16_t extraOutputRegister;
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  uint16_t extraOutVar;
+  int32_t iVal1;
+  uint32_t uVal2;
 
   Mem_PushMode(1);
   if (globalData_005be2b0 == 0) {
-    integerValue1 = Game_Get(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),0);
-    unsignedValue2 = GameScreen_GetView(*(uint32_t *)(integerValue1 + 0x44));
-    Task_New(unsignedValue2);
+    iVal1 = Game_Get(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),0);
+    uVal2 = GameScreen_GetView(*(uint32_t *)(iVal1 + 0x44));
+    Task_New(uVal2);
   }
-  if (parameter1 == 1) {
+  if (arg1 == 1) {
     ComputerMap_New(globalData_005be2b0);
   }
-  else if (parameter1 == 2) {
+  else if (arg1 == 2) {
     ComputerObjectives_New(globalData_005be2b0);
   }
   else {
-    if (parameter1 != 3) {
+    if (arg1 != 3) {
       Error_Show(string_No_New_function_for_menu_0053fa18);
       do {
                     // WARNING: Do nothing block with infinite loop

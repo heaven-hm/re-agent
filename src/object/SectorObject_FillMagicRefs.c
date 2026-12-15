@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_FillMagicRefs
  * Module    : object
- * Signature : void SectorObject_FillMagicRefs(int32_t *parameter1,int32_t parameter2,int32_t *parameter3,uint32_t parameter4)
+ * Signature : void SectorObject_FillMagicRefs(int32_t *arg1,int32_t arg2,int32_t *arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "object.h"
 
-void SectorObject_FillMagicRefs(int32_t *parameter1,int32_t parameter2,int32_t *parameter3,uint32_t parameter4)
+void SectorObject_FillMagicRefs(int32_t *arg1,int32_t arg2,int32_t *arg3,uint32_t arg4)
 {
-  uint32_t *unsignedPointer1;
-  int32_t *pointerValue2;
-  char characterValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
+  uint32_t *uPtr1;
+  int32_t *ptrVal2;
+  char cVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
 
-  pointerValue2 = parameter3;
+  ptrVal2 = arg3;
   while( true ) {
-    if (pointerValue2 == (int32_t *)0x0) {
+    if (ptrVal2 == (int32_t *)0x0) {
       return;
     }
-    unsignedPointer1 = (uint32_t *)pointerValue2[0x1b];
-    unsignedValue4 = MagicObj_GetType();
-    characterValue3 = TaskType_IsA((int16_t)pointerValue2[7],unsignedValue4);
-    if (((characterValue3 != '\0') && ((int32_t *)pointerValue2[0x1b] != (int32_t *)0x0)) &&
-       (*(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)pointerValue2[0x1b] + 0xc) + 0xc) + 0x20) == 3)) {
-      integerValue5 = 0;
-      pointerValue2[0x37] = parameter2 + 0x18 + *parameter1 * 0x24;
-      if (0 < *(int16_t *)(unsignedPointer1 + 0xf)) {
-        parameter3 = unsignedPointer1;
+    uPtr1 = (uint32_t *)ptrVal2[0x1b];
+    uVal4 = MagicObj_GetType();
+    cVal3 = TaskType_IsA((int16_t)ptrVal2[7],uVal4);
+    if (((cVal3 != '\0') && ((int32_t *)ptrVal2[0x1b] != (int32_t *)0x0)) &&
+       (*(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)ptrVal2[0x1b] + 0xc) + 0xc) + 0x20) == 3)) {
+      iVal5 = 0;
+      ptrVal2[0x37] = arg2 + 0x18 + *arg1 * 0x24;
+      if (0 < *(int16_t *)(uPtr1 + 0xf)) {
+        arg3 = uPtr1;
         do {
-          *(uint32_t *)(parameter2 + 0x18 + *parameter1 * 0x24) = 0;
-          *(int32_t **)(parameter2 + 0x20 + *parameter1 * 0x24) = pointerValue2;
-          *(int32_t **)(parameter2 + (*parameter1 + 1) * 0x24) = pointerValue2 + 0x1c;
-          *(int32_t **)(parameter2 + 0x28 + *parameter1 * 0x24) = pointerValue2 + 8;
-          *(int32_t *)(parameter2 + 0x2c + *parameter1 * 0x24) = pointerValue2[0x36];
-          *(int32_t *)(parameter2 + 0x30 + *parameter1 * 0x24) = integerValue5;
-          *(int32_t *)(parameter2 + 0x34 + *parameter1 * 0x24) = (int32_t)*(int16_t *)(unsignedPointer1 + 0xf);
-          *(int32_t *)(parameter2 + 0x1c + *parameter1 * 0x24) = *parameter3;
-          *(uint32_t *)(parameter2 + 0x38 + *parameter1 * 0x24) = 0;
-          integerValue5 = integerValue5 + 1;
-          *parameter1 = *parameter1 + 1;
-          parameter3 = parameter3 + 1;
-        } while (integerValue5 < *(int16_t *)(unsignedPointer1 + 0xf));
+          *(uint32_t *)(arg2 + 0x18 + *arg1 * 0x24) = 0;
+          *(int32_t **)(arg2 + 0x20 + *arg1 * 0x24) = ptrVal2;
+          *(int32_t **)(arg2 + (*arg1 + 1) * 0x24) = ptrVal2 + 0x1c;
+          *(int32_t **)(arg2 + 0x28 + *arg1 * 0x24) = ptrVal2 + 8;
+          *(int32_t *)(arg2 + 0x2c + *arg1 * 0x24) = ptrVal2[0x36];
+          *(int32_t *)(arg2 + 0x30 + *arg1 * 0x24) = iVal5;
+          *(int32_t *)(arg2 + 0x34 + *arg1 * 0x24) = (int32_t)*(int16_t *)(uPtr1 + 0xf);
+          *(int32_t *)(arg2 + 0x1c + *arg1 * 0x24) = *arg3;
+          *(uint32_t *)(arg2 + 0x38 + *arg1 * 0x24) = 0;
+          iVal5 = iVal5 + 1;
+          *arg1 = *arg1 + 1;
+          arg3 = arg3 + 1;
+        } while (iVal5 < *(int16_t *)(uPtr1 + 0xf));
       }
       SectorObject_FillMagicRefs
-                (parameter1,parameter2,-(uint32_t)(*(int32_t *)pointerValue2[2] != 0) & (uint32_t)pointerValue2[2],parameter4);
+                (arg1,arg2,-(uint32_t)(*(int32_t *)ptrVal2[2] != 0) & (uint32_t)ptrVal2[2],arg4);
     }
-    pointerValue2 = (int32_t *)*pointerValue2;
-    if (pointerValue2 == (int32_t *)0x0) break;
-    if (*pointerValue2 == 0) {
+    ptrVal2 = (int32_t *)*ptrVal2;
+    if (ptrVal2 == (int32_t *)0x0) break;
+    if (*ptrVal2 == 0) {
       return;
     }
   }

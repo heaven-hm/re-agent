@@ -17,13 +17,13 @@
 
 void DynObj_ParseConfigFile(void)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = 0;
+  iVal1 = 0;
   do {
-    Qvm_SetHandler(integerValue1,3,QvmDis_OpPlain);
-    integerValue1 = integerValue1 + 1;
-  } while (integerValue1 < 0x31);
+    Qvm_SetHandler(iVal1,3,QvmDis_OpPlain);
+    iVal1 = iVal1 + 1;
+  } while (iVal1 < 0x31);
   Qvm_SetHandler(2,3,QvmDis_OpPush);
   Qvm_SetHandler(3,3,Qvm_InvokeDataSymbolLoad);
   Qvm_SetHandler(4,3,QvmDis_OpPushW);

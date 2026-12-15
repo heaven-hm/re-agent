@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_CollectKeys
  * Module    : cutscene
- * Signature : void CutScene_CollectKeys(int32_t parameter1,int32_t *parameter2,int32_t parameter3,float *parameter4,float parameter5)
+ * Signature : void CutScene_CollectKeys(int32_t arg1,int32_t *arg2,int32_t arg3,float *arg4,float arg5)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "cutscene.h"
 
-void CutScene_CollectKeys(int32_t parameter1,int32_t *parameter2,int32_t parameter3,float *parameter4,float parameter5)
+void CutScene_CollectKeys(int32_t arg1,int32_t *arg2,int32_t arg3,float *arg4,float arg5)
 {
-  int16_t shortValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
+  int16_t sVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
 
-  shortValue1 = EditCamera_GetType();
-  if (*(int16_t *)(parameter3 + 0x1c) == shortValue1) {
+  sVal1 = EditCamera_GetType();
+  if (*(int16_t *)(arg3 + 0x1c) == sVal1) {
     do {
-      *(int32_t *)(parameter1 + *parameter2 * 8) = parameter3;
-      *(float *)(parameter1 + 4 + *parameter2 * 8) = *parameter4;
-      *parameter4 = parameter5 * *(float *)(parameter3 + 0x38) + *parameter4;
-      *parameter2 = *parameter2 + 1;
-      unsignedValue2 = EditCamera_GetType();
-      integerValue3 = Task_FindChild(parameter3,unsignedValue2);
-      if (integerValue3 != 0) {
-        CutScene_CollectKeys(parameter1,parameter2,integerValue3,parameter4,parameter5);
+      *(int32_t *)(arg1 + *arg2 * 8) = arg3;
+      *(float *)(arg1 + 4 + *arg2 * 8) = *arg4;
+      *arg4 = arg5 * *(float *)(arg3 + 0x38) + *arg4;
+      *arg2 = *arg2 + 1;
+      uVal2 = EditCamera_GetType();
+      iVal3 = Task_FindChild(arg3,uVal2);
+      if (iVal3 != 0) {
+        CutScene_CollectKeys(arg1,arg2,iVal3,arg4,arg5);
       }
-      unsignedValue2 = EditCamera_GetType();
-      parameter3 = Task_FindNext(parameter3,unsignedValue2);
-    } while ((parameter3 != 0) && (shortValue1 = EditCamera_GetType(), *(int16_t *)(parameter3 + 0x1c) == shortValue1));
+      uVal2 = EditCamera_GetType();
+      arg3 = Task_FindNext(arg3,uVal2);
+    } while ((arg3 != 0) && (sVal1 = EditCamera_GetType(), *(int16_t *)(arg3 + 0x1c) == sVal1));
   }
   return;
 }

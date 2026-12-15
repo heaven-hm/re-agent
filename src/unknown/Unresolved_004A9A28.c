@@ -17,8 +17,8 @@
 
 long double Unresolved_004A9A28(void)
 {
-  unkbyte10 inputRegister;
+  unkbyte10 inST0;
 
-  fptan(inputRegister);
+  fptan(inST0);
   return (long double)1;
 }

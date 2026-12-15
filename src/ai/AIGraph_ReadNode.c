@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_ReadNode
  * Module    : ai
- * Signature : void AIGraph_ReadNode(uint32_t parameter1,int32_t parameter2)
+ * Signature : void AIGraph_ReadNode(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "ai.h"
 
-void AIGraph_ReadNode(uint32_t parameter1,int32_t parameter2)
+void AIGraph_ReadNode(uint32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t stackIntegerValue_8;
-  uint8_t stackArray_4 [4];
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t stackI_8;
+  uint8_t stackArr_4 [4];
 
-  integerValue1 = parameter2;
-  GraphStream_ReadInt(*(uint32_t *)(parameter2 + 4),&parameter2);
-  integerValue2 = 0;
-  if (0 < parameter2) {
+  iVal1 = arg2;
+  GraphStream_ReadInt(*(uint32_t *)(arg2 + 4),&arg2);
+  iVal2 = 0;
+  if (0 < arg2) {
     do {
-      GraphStream_ReadInt(*(uint32_t *)(integerValue1 + 4),stackArray_4);
-      GraphStream_ReadInt(*(uint32_t *)(integerValue1 + 4),stackArray_4);
-      integerValue2 = integerValue2 + 1;
-    } while (integerValue2 < parameter2);
+      GraphStream_ReadInt(*(uint32_t *)(iVal1 + 4),stackArr_4);
+      GraphStream_ReadInt(*(uint32_t *)(iVal1 + 4),stackArr_4);
+      iVal2 = iVal2 + 1;
+    } while (iVal2 < arg2);
   }
-  GraphStream_ReadInt(*(uint32_t *)(integerValue1 + 4),&stackIntegerValue_8);
-  integerValue2 = 0;
-  if (0 < stackIntegerValue_8) {
+  GraphStream_ReadInt(*(uint32_t *)(iVal1 + 4),&stackI_8);
+  iVal2 = 0;
+  if (0 < stackI_8) {
     do {
-      GraphStream_ReadInt(*(uint32_t *)(integerValue1 + 4),stackArray_4);
-      GraphStream_ReadInt(*(uint32_t *)(integerValue1 + 4),stackArray_4);
-      integerValue2 = integerValue2 + 1;
-    } while (integerValue2 < stackIntegerValue_8);
+      GraphStream_ReadInt(*(uint32_t *)(iVal1 + 4),stackArr_4);
+      GraphStream_ReadInt(*(uint32_t *)(iVal1 + 4),stackArr_4);
+      iVal2 = iVal2 + 1;
+    } while (iVal2 < stackI_8);
   }
   return;
 }

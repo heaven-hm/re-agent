@@ -3,7 +3,7 @@
  *
  * Name      : Human_MoveOnPlatform
  * Module    : human
- * Signature : void Human_MoveOnPlatform(int32_t parameter1)
+ * Signature : void Human_MoveOnPlatform(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,61 +15,61 @@
  */
 #include "human.h"
 
-void Human_MoveOnPlatform(int32_t parameter1)
+void Human_MoveOnPlatform(int32_t arg1)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  int32_t integerValue4;
-  float floatValue5;
-  float floatValue6;
-  uint32_t unsignedValue7;
-  int32_t integerValue8;
-  double *doublePointer9;
-  double *doublePointer10;
-  double localValue_30;
-  double localValue_28;
-  double localValue_20;
-  double localValue_18;
-  double localValue_10;
-  double localValue_8;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  int32_t iVal4;
+  float fVal5;
+  float fVal6;
+  uint32_t uVal7;
+  int32_t iVal8;
+  double *dPtr9;
+  double *dPtr10;
+  double local_30;
+  double local_28;
+  double local_20;
+  double local_18;
+  double local_10;
+  double local_8;
 
-  integerValue4 = *(int32_t *)(parameter1 + 0x76c);
-  floatValue1 = *(float *)(integerValue4 + 0x80);
-  floatValue2 = *(float *)(integerValue4 + 0x74);
-  floatValue3 = *(float *)(integerValue4 + 0x8c);
-  floatValue6 = *(float *)(parameter1 + 0x528) * *(float *)(integerValue4 + 0x90) +
-          *(float *)(integerValue4 + 0x78) * *(float *)(parameter1 + 0x520) +
-          *(float *)(parameter1 + 0x524) * *(float *)(integerValue4 + 0x84);
-  localValue_28 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localValue_28), 4)) << 32) | ((uint64_t)(floatValue6) & 0xFFFFFFFFULL)));
-  floatValue5 = *(float *)(parameter1 + 0x528) * *(float *)(integerValue4 + 0x88) +
-          *(float *)(parameter1 + 0x524) * *(float *)(integerValue4 + 0x7c) +
-          *(float *)(integerValue4 + 0x70) * *(float *)(parameter1 + 0x520) +
-          (float)*(double *)(parameter1 + 0x770);
-  *(double *)(parameter1 + 0x770) = (double)floatValue5;
-  floatValue1 = floatValue3 * *(float *)(parameter1 + 0x528) +
-          floatValue2 * *(float *)(parameter1 + 0x520) + *(float *)(parameter1 + 0x524) * floatValue1 +
-          (float)*(double *)(parameter1 + 0x778);
-  *(double *)(parameter1 + 0x778) = (double)floatValue1;
-  floatValue6 = floatValue6 + (float)*(double *)(parameter1 + 0x780);
-  *(double *)(parameter1 + 0x780) = (double)floatValue6;
-  localValue_18 = (double)(*(float *)(integerValue4 + 0x78) * floatValue6 +
-                     *(float *)(integerValue4 + 0x70) * floatValue5 + *(float *)(integerValue4 + 0x74) * floatValue1);
-  localValue_10 = (double)(*(float *)(integerValue4 + 0x80) * floatValue1 +
-                     *(float *)(integerValue4 + 0x7c) * floatValue5 + *(float *)(integerValue4 + 0x84) * floatValue6);
-  localValue_8 = (double)(*(float *)(integerValue4 + 0x8c) * floatValue1 +
-                    *(float *)(integerValue4 + 0x88) * floatValue5 + *(float *)(integerValue4 + 0x90) * floatValue6);
-  doublePointer9 = &localValue_18;
-  doublePointer10 = &localValue_30;
-  for (integerValue8 = 6; integerValue8 != 0; integerValue8 = integerValue8 + -1) {
-    *(uint32_t *)doublePointer10 = *(uint32_t *)doublePointer9;
-    doublePointer9 = (double *)((int32_t)doublePointer9 + 4);
-    doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
+  iVal4 = *(int32_t *)(arg1 + 0x76c);
+  fVal1 = *(float *)(iVal4 + 0x80);
+  fVal2 = *(float *)(iVal4 + 0x74);
+  fVal3 = *(float *)(iVal4 + 0x8c);
+  fVal6 = *(float *)(arg1 + 0x528) * *(float *)(iVal4 + 0x90) +
+          *(float *)(iVal4 + 0x78) * *(float *)(arg1 + 0x520) +
+          *(float *)(arg1 + 0x524) * *(float *)(iVal4 + 0x84);
+  local_28 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_28), 4)) << 32) | ((uint64_t)(fVal6) & 0xFFFFFFFFULL)));
+  fVal5 = *(float *)(arg1 + 0x528) * *(float *)(iVal4 + 0x88) +
+          *(float *)(arg1 + 0x524) * *(float *)(iVal4 + 0x7c) +
+          *(float *)(iVal4 + 0x70) * *(float *)(arg1 + 0x520) +
+          (float)*(double *)(arg1 + 0x770);
+  *(double *)(arg1 + 0x770) = (double)fVal5;
+  fVal1 = fVal3 * *(float *)(arg1 + 0x528) +
+          fVal2 * *(float *)(arg1 + 0x520) + *(float *)(arg1 + 0x524) * fVal1 +
+          (float)*(double *)(arg1 + 0x778);
+  *(double *)(arg1 + 0x778) = (double)fVal1;
+  fVal6 = fVal6 + (float)*(double *)(arg1 + 0x780);
+  *(double *)(arg1 + 0x780) = (double)fVal6;
+  local_18 = (double)(*(float *)(iVal4 + 0x78) * fVal6 +
+                     *(float *)(iVal4 + 0x70) * fVal5 + *(float *)(iVal4 + 0x74) * fVal1);
+  local_10 = (double)(*(float *)(iVal4 + 0x80) * fVal1 +
+                     *(float *)(iVal4 + 0x7c) * fVal5 + *(float *)(iVal4 + 0x84) * fVal6);
+  local_8 = (double)(*(float *)(iVal4 + 0x8c) * fVal1 +
+                    *(float *)(iVal4 + 0x88) * fVal5 + *(float *)(iVal4 + 0x90) * fVal6);
+  dPtr9 = &local_18;
+  dPtr10 = &local_30;
+  for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
+    *(uint32_t *)dPtr10 = *(uint32_t *)dPtr9;
+    dPtr9 = (double *)((int32_t)dPtr9 + 4);
+    dPtr10 = (double *)((int32_t)dPtr10 + 4);
   }
-  localValue_30 = localValue_18 + *(double *)(integerValue4 + 0x20);
-  localValue_28 = localValue_28 + *(double *)(integerValue4 + 0x28);
-  localValue_20 = localValue_20 + *(double *)(integerValue4 + 0x30);
-  unsignedValue7 = Game_GetWorld(parameter1,&localValue_30,*(uint32_t *)(parameter1 + 0xa0));
-  DynCube_Move(unsignedValue7);
+  local_30 = local_18 + *(double *)(iVal4 + 0x20);
+  local_28 = local_28 + *(double *)(iVal4 + 0x28);
+  local_20 = local_20 + *(double *)(iVal4 + 0x30);
+  uVal7 = Game_GetWorld(arg1,&local_30,*(uint32_t *)(arg1 + 0xa0));
+  DynCube_Move(uVal7);
   return;
 }

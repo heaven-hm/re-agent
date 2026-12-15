@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetOrientationCB
  * Module    : anim
- * Signature : uint32_t BoneObj_GetOrientationCB(float *parameter1,float *parameter2,float *parameter3)
+ * Signature : uint32_t BoneObj_GetOrientationCB(float *arg1,float *arg2,float *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,233 +15,233 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_GetOrientationCB(float *parameter1,float *parameter2,float *parameter3)
+uint32_t BoneObj_GetOrientationCB(float *arg1,float *arg2,float *arg3)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  float floatValue8;
-  float floatValue9;
-  float floatValue10;
-  float floatValue11;
-  float floatValue12;
-  float floatValue13;
-  float floatValue14;
-  float floatValue15;
-  float floatValue16;
-  float *floatPointer17;
-  int32_t integerValue18;
-  float floatValue19;
-  float *floatPointer20;
-  float *floatPointer21;
-  float *floatPointer22;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  float fVal6;
+  float fVal7;
+  float fVal8;
+  float fVal9;
+  float fVal10;
+  float fVal11;
+  float fVal12;
+  float fVal13;
+  float fVal14;
+  float fVal15;
+  float fVal16;
+  float *fPtr17;
+  int32_t iVal18;
+  float fVal19;
+  float *fPtr20;
+  float *fPtr21;
+  float *fPtr22;
   float afStack_14 [4];
-  float stackFloatValue_4;
+  float stackF_4;
 
-  floatPointer17 = parameter3;
-  if (*parameter2 != *parameter3) {
+  fPtr17 = arg3;
+  if (*arg2 != *arg3) {
     return 0xffffffff;
   }
-  floatValue19 = parameter2[0x1d];
-  parameter2[1] = (float)((uint32_t)parameter2[1] | 0x40000);
-  floatPointer20 = parameter3 + 2;
-  BoneObj_GetRoot(0,&parameter3);
-  switch(floatPointer17[1]) {
+  fVal19 = arg2[0x1d];
+  arg2[1] = (float)((uint32_t)arg2[1] | 0x40000);
+  fPtr20 = arg3 + 2;
+  BoneObj_GetRoot(0,&arg3);
+  switch(fPtr17[1]) {
   case 0.0:
-    if (floatValue19 == 0.0) {
-      floatValue2 = *parameter3;
-      floatValue1 = parameter3[1];
-      afStack_14[3] = parameter3[3];
-      floatValue19 = parameter3[4];
-      afStack_14[2] = parameter3[2];
+    if (fVal19 == 0.0) {
+      fVal2 = *arg3;
+      fVal1 = arg3[1];
+      afStack_14[3] = arg3[3];
+      fVal19 = arg3[4];
+      afStack_14[2] = arg3[2];
     }
     else {
-      floatValue2 = *(float *)((int32_t)floatValue19 + 0x4c);
-      floatValue1 = *(float *)((int32_t)floatValue19 + 0x50);
-      afStack_14[3] = *(float *)((int32_t)floatValue19 + 0x58);
-      afStack_14[2] = *(float *)((int32_t)floatValue19 + 0x54);
-      floatValue19 = *(float *)((int32_t)floatValue19 + 0x5c);
+      fVal2 = *(float *)((int32_t)fVal19 + 0x4c);
+      fVal1 = *(float *)((int32_t)fVal19 + 0x50);
+      afStack_14[3] = *(float *)((int32_t)fVal19 + 0x58);
+      afStack_14[2] = *(float *)((int32_t)fVal19 + 0x54);
+      fVal19 = *(float *)((int32_t)fVal19 + 0x5c);
     }
     afStack_14[2] = -afStack_14[2];
-    floatValue1 = -floatValue1;
-    floatValue2 = -floatValue2;
-    floatValue3 = floatPointer17[3];
-    floatValue4 = floatPointer17[4];
-    floatValue5 = floatPointer17[4];
-    floatValue6 = floatPointer17[3];
-    floatValue7 = floatPointer17[5];
-    floatValue8 = *floatPointer20;
-    floatValue11 = (afStack_14[2] + floatValue2) * (*floatPointer20 + floatPointer17[3]);
-    floatValue13 = (afStack_14[3] + floatValue1) * (floatPointer17[5] - floatPointer17[4]);
-    floatValue12 = (floatPointer17[4] + floatPointer17[5]) * (afStack_14[3] - floatValue1);
-    floatValue10 = floatValue12 + floatValue13 + floatValue11;
-    floatValue9 = ((afStack_14[2] - floatValue2) * (*floatPointer20 - floatPointer17[3]) + floatValue10) * 0.5;
-    *parameter1 = ((afStack_14[3] + floatValue2) * (*floatPointer20 + floatPointer17[5]) + floatValue9) - floatValue10;
-    floatValue12 = (floatValue9 + (floatValue5 + floatValue6) * (afStack_14[3] - floatValue2)) - floatValue12;
-    parameter1[1] = floatValue12;
-    floatValue13 = (floatValue9 + (afStack_14[2] + floatValue1) * (floatValue7 - floatValue8)) - floatValue13;
-    parameter1[2] = floatValue13;
-    floatValue11 = (floatValue9 + (afStack_14[2] - floatValue1) * (floatValue3 - floatValue4)) - floatValue11;
-    parameter1[3] = floatValue11;
-    floatValue19 = (float)((int32_t)floatPointer17[6] + 1 + (int32_t)floatValue19);
-    parameter1[4] = floatValue19;
-    if (1000 < (int32_t)floatValue19) {
-      parameter1[4] = 0.0;
-      floatValue19 = 1.0 / SQRT(floatValue12 * floatValue12 + floatValue13 * floatValue13 + floatValue11 * floatValue11 + *parameter1 * *parameter1)
+    fVal1 = -fVal1;
+    fVal2 = -fVal2;
+    fVal3 = fPtr17[3];
+    fVal4 = fPtr17[4];
+    fVal5 = fPtr17[4];
+    fVal6 = fPtr17[3];
+    fVal7 = fPtr17[5];
+    fVal8 = *fPtr20;
+    fVal11 = (afStack_14[2] + fVal2) * (*fPtr20 + fPtr17[3]);
+    fVal13 = (afStack_14[3] + fVal1) * (fPtr17[5] - fPtr17[4]);
+    fVal12 = (fPtr17[4] + fPtr17[5]) * (afStack_14[3] - fVal1);
+    fVal10 = fVal12 + fVal13 + fVal11;
+    fVal9 = ((afStack_14[2] - fVal2) * (*fPtr20 - fPtr17[3]) + fVal10) * 0.5;
+    *arg1 = ((afStack_14[3] + fVal2) * (*fPtr20 + fPtr17[5]) + fVal9) - fVal10;
+    fVal12 = (fVal9 + (fVal5 + fVal6) * (afStack_14[3] - fVal2)) - fVal12;
+    arg1[1] = fVal12;
+    fVal13 = (fVal9 + (afStack_14[2] + fVal1) * (fVal7 - fVal8)) - fVal13;
+    arg1[2] = fVal13;
+    fVal11 = (fVal9 + (afStack_14[2] - fVal1) * (fVal3 - fVal4)) - fVal11;
+    arg1[3] = fVal11;
+    fVal19 = (float)((int32_t)fPtr17[6] + 1 + (int32_t)fVal19);
+    arg1[4] = fVal19;
+    if (1000 < (int32_t)fVal19) {
+      arg1[4] = 0.0;
+      fVal19 = 1.0 / SQRT(fVal12 * fVal12 + fVal13 * fVal13 + fVal11 * fVal11 + *arg1 * *arg1)
       ;
-      *parameter1 = *parameter1 * floatValue19;
-      parameter1[1] = floatValue12 * floatValue19;
-      parameter1[2] = floatValue13 * floatValue19;
-      parameter1[3] = floatValue11 * floatValue19;
+      *arg1 = *arg1 * fVal19;
+      arg1[1] = fVal12 * fVal19;
+      arg1[2] = fVal13 * fVal19;
+      arg1[3] = fVal11 * fVal19;
       return 0;
     }
     break;
   case 1.4013e-45:
-    for (integerValue18 = 5; integerValue18 != 0; integerValue18 = integerValue18 + -1) {
-      *parameter1 = *floatPointer20;
-      floatPointer20 = floatPointer20 + 1;
-      parameter1 = parameter1 + 1;
+    for (iVal18 = 5; iVal18 != 0; iVal18 = iVal18 + -1) {
+      *arg1 = *fPtr20;
+      fPtr20 = fPtr20 + 1;
+      arg1 = arg1 + 1;
     }
     return 0;
   case 2.8026e-45:
-    if (floatValue19 == 0.0) {
-      for (integerValue18 = 5; integerValue18 != 0; integerValue18 = integerValue18 + -1) {
-        *parameter1 = *floatPointer20;
-        floatPointer20 = floatPointer20 + 1;
-        parameter1 = parameter1 + 1;
+    if (fVal19 == 0.0) {
+      for (iVal18 = 5; iVal18 != 0; iVal18 = iVal18 + -1) {
+        *arg1 = *fPtr20;
+        fPtr20 = fPtr20 + 1;
+        arg1 = arg1 + 1;
       }
       return 0;
     }
-    floatValue7 = -*(float *)((int32_t)floatValue19 + 0x4c);
-    floatValue11 = -*(float *)((int32_t)floatValue19 + 0x50);
-    floatValue14 = -*(float *)((int32_t)floatValue19 + 0x54);
-    floatValue1 = floatPointer17[3];
-    floatValue2 = floatPointer17[4];
-    floatValue6 = *(float *)((int32_t)floatValue19 + 0x58);
-    integerValue18 = *(int32_t *)((int32_t)floatValue19 + 0x5c);
-    floatValue19 = floatPointer17[4];
-    floatValue3 = floatPointer17[3];
-    floatValue4 = floatPointer17[5];
-    floatValue5 = *floatPointer20;
-    floatValue10 = (floatValue14 + floatValue7) * (*floatPointer20 + floatPointer17[3]);
-    floatValue13 = (floatValue6 + floatValue11) * (floatPointer17[5] - floatPointer17[4]);
-    floatValue12 = (floatPointer17[4] + floatPointer17[5]) * (floatValue6 - floatValue11);
-    floatValue9 = floatValue12 + floatValue13 + floatValue10;
-    floatValue8 = ((floatValue14 - floatValue7) * (*floatPointer20 - floatPointer17[3]) + floatValue9) * 0.5;
-    *parameter1 = ((floatValue6 + floatValue7) * (*floatPointer20 + floatPointer17[5]) + floatValue8) - floatValue9;
-    floatValue12 = (floatValue8 + (floatValue19 + floatValue3) * (floatValue6 - floatValue7)) - floatValue12;
-    parameter1[1] = floatValue12;
-    floatValue13 = (floatValue8 + (floatValue14 + floatValue11) * (floatValue4 - floatValue5)) - floatValue13;
-    parameter1[2] = floatValue13;
-    floatValue10 = (floatValue8 + (floatValue14 - floatValue11) * (floatValue1 - floatValue2)) - floatValue10;
-    parameter1[3] = floatValue10;
-    floatValue19 = (float)((int32_t)floatPointer17[6] + 1 + integerValue18);
-    parameter1[4] = floatValue19;
-    if (1000 < (int32_t)floatValue19) {
-      parameter1[4] = 0.0;
-      floatValue19 = 1.0 / SQRT(*parameter1 * *parameter1 + floatValue12 * floatValue12 + floatValue13 * floatValue13 + floatValue10 * floatValue10)
+    fVal7 = -*(float *)((int32_t)fVal19 + 0x4c);
+    fVal11 = -*(float *)((int32_t)fVal19 + 0x50);
+    fVal14 = -*(float *)((int32_t)fVal19 + 0x54);
+    fVal1 = fPtr17[3];
+    fVal2 = fPtr17[4];
+    fVal6 = *(float *)((int32_t)fVal19 + 0x58);
+    iVal18 = *(int32_t *)((int32_t)fVal19 + 0x5c);
+    fVal19 = fPtr17[4];
+    fVal3 = fPtr17[3];
+    fVal4 = fPtr17[5];
+    fVal5 = *fPtr20;
+    fVal10 = (fVal14 + fVal7) * (*fPtr20 + fPtr17[3]);
+    fVal13 = (fVal6 + fVal11) * (fPtr17[5] - fPtr17[4]);
+    fVal12 = (fPtr17[4] + fPtr17[5]) * (fVal6 - fVal11);
+    fVal9 = fVal12 + fVal13 + fVal10;
+    fVal8 = ((fVal14 - fVal7) * (*fPtr20 - fPtr17[3]) + fVal9) * 0.5;
+    *arg1 = ((fVal6 + fVal7) * (*fPtr20 + fPtr17[5]) + fVal8) - fVal9;
+    fVal12 = (fVal8 + (fVal19 + fVal3) * (fVal6 - fVal7)) - fVal12;
+    arg1[1] = fVal12;
+    fVal13 = (fVal8 + (fVal14 + fVal11) * (fVal4 - fVal5)) - fVal13;
+    arg1[2] = fVal13;
+    fVal10 = (fVal8 + (fVal14 - fVal11) * (fVal1 - fVal2)) - fVal10;
+    arg1[3] = fVal10;
+    fVal19 = (float)((int32_t)fPtr17[6] + 1 + iVal18);
+    arg1[4] = fVal19;
+    if (1000 < (int32_t)fVal19) {
+      arg1[4] = 0.0;
+      fVal19 = 1.0 / SQRT(*arg1 * *arg1 + fVal12 * fVal12 + fVal13 * fVal13 + fVal10 * fVal10)
       ;
-      *parameter1 = *parameter1 * floatValue19;
-      parameter1[1] = floatValue12 * floatValue19;
-      parameter1[2] = floatValue13 * floatValue19;
-      parameter1[3] = floatValue10 * floatValue19;
+      *arg1 = *arg1 * fVal19;
+      arg1[1] = fVal12 * fVal19;
+      arg1[2] = fVal13 * fVal19;
+      arg1[3] = fVal10 * fVal19;
       return 0;
     }
     break;
   case 4.2039e-45:
-    for (integerValue18 = 5; integerValue18 != 0; integerValue18 = integerValue18 + -1) {
-      *parameter1 = *floatPointer20;
-      floatPointer20 = floatPointer20 + 1;
-      parameter1 = parameter1 + 1;
+    for (iVal18 = 5; iVal18 != 0; iVal18 = iVal18 + -1) {
+      *arg1 = *fPtr20;
+      fPtr20 = fPtr20 + 1;
+      arg1 = arg1 + 1;
     }
     return 1;
   case 5.60519e-45:
-    if (floatValue19 == 0.0) {
-      afStack_14[0] = -*parameter3;
-      afStack_14[3] = parameter3[3];
-      afStack_14[1] = -parameter3[1];
-      afStack_14[2] = -parameter3[2];
-      stackFloatValue_4 = parameter3[4];
+    if (fVal19 == 0.0) {
+      afStack_14[0] = -*arg3;
+      afStack_14[3] = arg3[3];
+      afStack_14[1] = -arg3[1];
+      afStack_14[2] = -arg3[2];
+      stackF_4 = arg3[4];
     }
     else {
-      floatPointer21 = (float *)((int32_t)floatValue19 + 0x4c);
-      floatPointer22 = afStack_14;
-      for (integerValue18 = 5; integerValue18 != 0; integerValue18 = integerValue18 + -1) {
-        *floatPointer22 = *floatPointer21;
-        floatPointer21 = floatPointer21 + 1;
-        floatPointer22 = floatPointer22 + 1;
+      fPtr21 = (float *)((int32_t)fVal19 + 0x4c);
+      fPtr22 = afStack_14;
+      for (iVal18 = 5; iVal18 != 0; iVal18 = iVal18 + -1) {
+        *fPtr22 = *fPtr21;
+        fPtr21 = fPtr21 + 1;
+        fPtr22 = fPtr22 + 1;
       }
     }
-    floatValue19 = floatPointer17[3];
-    floatValue1 = floatPointer17[4];
-    floatValue2 = floatPointer17[4];
-    floatValue3 = floatPointer17[3];
-    floatValue4 = floatPointer17[5];
-    floatValue5 = *floatPointer20;
-    floatValue6 = (*floatPointer20 + floatPointer17[3]) * (afStack_14[2] + afStack_14[0]);
-    floatValue10 = (floatPointer17[5] - floatPointer17[4]) * (afStack_14[3] + afStack_14[1]);
-    floatValue7 = (floatPointer17[4] + floatPointer17[5]) * (afStack_14[3] - afStack_14[1]);
-    floatValue8 = floatValue7 + floatValue10 + floatValue6;
-    floatValue9 = ((*floatPointer20 - floatPointer17[3]) * (afStack_14[2] - afStack_14[0]) + floatValue8) * 0.5;
-    *parameter1 = ((*floatPointer20 + floatPointer17[5]) * (afStack_14[3] + afStack_14[0]) + floatValue9) - floatValue8;
-    floatValue7 = (floatValue9 + (floatValue2 + floatValue3) * (afStack_14[3] - afStack_14[0])) - floatValue7;
-    parameter1[1] = floatValue7;
-    floatValue10 = (floatValue9 + (afStack_14[2] + afStack_14[1]) * (floatValue4 - floatValue5)) - floatValue10;
-    parameter1[2] = floatValue10;
-    floatValue6 = ((floatValue19 - floatValue1) * (afStack_14[2] - afStack_14[1]) + floatValue9) - floatValue6;
-    parameter1[3] = floatValue6;
-    stackFloatValue_4 = (float)((int32_t)floatPointer17[6] + 1 + (int32_t)stackFloatValue_4);
-    parameter1[4] = stackFloatValue_4;
-    if ((int32_t)stackFloatValue_4 < 0x3e9) {
+    fVal19 = fPtr17[3];
+    fVal1 = fPtr17[4];
+    fVal2 = fPtr17[4];
+    fVal3 = fPtr17[3];
+    fVal4 = fPtr17[5];
+    fVal5 = *fPtr20;
+    fVal6 = (*fPtr20 + fPtr17[3]) * (afStack_14[2] + afStack_14[0]);
+    fVal10 = (fPtr17[5] - fPtr17[4]) * (afStack_14[3] + afStack_14[1]);
+    fVal7 = (fPtr17[4] + fPtr17[5]) * (afStack_14[3] - afStack_14[1]);
+    fVal8 = fVal7 + fVal10 + fVal6;
+    fVal9 = ((*fPtr20 - fPtr17[3]) * (afStack_14[2] - afStack_14[0]) + fVal8) * 0.5;
+    *arg1 = ((*fPtr20 + fPtr17[5]) * (afStack_14[3] + afStack_14[0]) + fVal9) - fVal8;
+    fVal7 = (fVal9 + (fVal2 + fVal3) * (afStack_14[3] - afStack_14[0])) - fVal7;
+    arg1[1] = fVal7;
+    fVal10 = (fVal9 + (afStack_14[2] + afStack_14[1]) * (fVal4 - fVal5)) - fVal10;
+    arg1[2] = fVal10;
+    fVal6 = ((fVal19 - fVal1) * (afStack_14[2] - afStack_14[1]) + fVal9) - fVal6;
+    arg1[3] = fVal6;
+    stackF_4 = (float)((int32_t)fPtr17[6] + 1 + (int32_t)stackF_4);
+    arg1[4] = stackF_4;
+    if ((int32_t)stackF_4 < 0x3e9) {
       return 1;
     }
-    parameter1[4] = 0.0;
-    floatValue19 = 1.0 / SQRT(*parameter1 * *parameter1 + floatValue7 * floatValue7 + floatValue10 * floatValue10 + floatValue6 * floatValue6);
-    *parameter1 = *parameter1 * floatValue19;
-    parameter1[1] = floatValue7 * floatValue19;
-    parameter1[2] = floatValue10 * floatValue19;
-    parameter1[3] = floatValue6 * floatValue19;
+    arg1[4] = 0.0;
+    fVal19 = 1.0 / SQRT(*arg1 * *arg1 + fVal7 * fVal7 + fVal10 * fVal10 + fVal6 * fVal6);
+    *arg1 = *arg1 * fVal19;
+    arg1[1] = fVal7 * fVal19;
+    arg1[2] = fVal10 * fVal19;
+    arg1[3] = fVal6 * fVal19;
     return 1;
   case 7.00649e-45:
-    floatValue19 = parameter3[2];
-    floatValue1 = parameter3[1];
-    floatValue2 = floatPointer17[3];
-    floatValue3 = floatPointer17[4];
-    floatValue4 = parameter3[3];
-    floatValue5 = *parameter3;
-    floatValue6 = floatPointer17[4];
-    floatValue7 = floatPointer17[3];
-    floatValue8 = floatPointer17[5];
-    floatValue9 = *floatPointer20;
-    floatValue10 = parameter3[2];
-    floatValue11 = parameter3[1];
-    floatValue12 = (*floatPointer20 + floatPointer17[3]) * (parameter3[2] + *parameter3);
-    floatValue16 = (parameter3[3] + parameter3[1]) * (floatPointer17[5] - floatPointer17[4]);
-    floatValue13 = (floatPointer17[4] + floatPointer17[5]) * (parameter3[3] - parameter3[1]);
-    floatValue14 = floatValue13 + floatValue16 + floatValue12;
-    floatValue15 = ((*floatPointer20 - floatPointer17[3]) * (parameter3[2] - *parameter3) + floatValue14) * 0.5;
-    *parameter1 = ((*floatPointer20 + floatPointer17[5]) * (parameter3[3] + *parameter3) + floatValue15) - floatValue14;
-    floatValue13 = (floatValue15 + (floatValue6 + floatValue7) * (floatValue4 - floatValue5)) - floatValue13;
-    parameter1[1] = floatValue13;
-    floatValue16 = (floatValue15 + (floatValue10 + floatValue11) * (floatValue8 - floatValue9)) - floatValue16;
-    parameter1[2] = floatValue16;
-    floatValue12 = ((floatValue2 - floatValue3) * (floatValue19 - floatValue1) + floatValue15) - floatValue12;
-    parameter1[3] = floatValue12;
-    floatValue19 = (float)((int32_t)parameter3[4] + 1 + (int32_t)floatPointer17[6]);
-    parameter1[4] = floatValue19;
-    if ((int32_t)floatValue19 < 0x3e9) {
+    fVal19 = arg3[2];
+    fVal1 = arg3[1];
+    fVal2 = fPtr17[3];
+    fVal3 = fPtr17[4];
+    fVal4 = arg3[3];
+    fVal5 = *arg3;
+    fVal6 = fPtr17[4];
+    fVal7 = fPtr17[3];
+    fVal8 = fPtr17[5];
+    fVal9 = *fPtr20;
+    fVal10 = arg3[2];
+    fVal11 = arg3[1];
+    fVal12 = (*fPtr20 + fPtr17[3]) * (arg3[2] + *arg3);
+    fVal16 = (arg3[3] + arg3[1]) * (fPtr17[5] - fPtr17[4]);
+    fVal13 = (fPtr17[4] + fPtr17[5]) * (arg3[3] - arg3[1]);
+    fVal14 = fVal13 + fVal16 + fVal12;
+    fVal15 = ((*fPtr20 - fPtr17[3]) * (arg3[2] - *arg3) + fVal14) * 0.5;
+    *arg1 = ((*fPtr20 + fPtr17[5]) * (arg3[3] + *arg3) + fVal15) - fVal14;
+    fVal13 = (fVal15 + (fVal6 + fVal7) * (fVal4 - fVal5)) - fVal13;
+    arg1[1] = fVal13;
+    fVal16 = (fVal15 + (fVal10 + fVal11) * (fVal8 - fVal9)) - fVal16;
+    arg1[2] = fVal16;
+    fVal12 = ((fVal2 - fVal3) * (fVal19 - fVal1) + fVal15) - fVal12;
+    arg1[3] = fVal12;
+    fVal19 = (float)((int32_t)arg3[4] + 1 + (int32_t)fPtr17[6]);
+    arg1[4] = fVal19;
+    if ((int32_t)fVal19 < 0x3e9) {
       return 1;
     }
-    parameter1[4] = 0.0;
-    floatValue19 = 1.0 / SQRT(*parameter1 * *parameter1 + floatValue13 * floatValue13 + floatValue16 * floatValue16 + floatValue12 * floatValue12);
-    *parameter1 = *parameter1 * floatValue19;
-    parameter1[1] = floatValue13 * floatValue19;
-    parameter1[2] = floatValue16 * floatValue19;
-    parameter1[3] = floatValue12 * floatValue19;
+    arg1[4] = 0.0;
+    fVal19 = 1.0 / SQRT(*arg1 * *arg1 + fVal13 * fVal13 + fVal16 * fVal16 + fVal12 * fVal12);
+    *arg1 = *arg1 * fVal19;
+    arg1[1] = fVal13 * fVal19;
+    arg1[2] = fVal16 * fVal19;
+    arg1[3] = fVal12 * fVal19;
     return 1;
   default:
     Error_Show(string_BoneObj_GetOrientationCB_Illega_005485a4);

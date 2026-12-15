@@ -3,7 +3,7 @@
  *
  * Name      : HazeLayer_Set
  * Module    : fx
- * Signature : void HazeLayer_Set(int32_t parameter1,double *parameter2,double *parameter3,uint32_t *parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9)
+ * Signature : void HazeLayer_Set(int32_t arg1,double *arg2,double *arg3,uint32_t *arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "fx.h"
 
-void HazeLayer_Set(int32_t parameter1,double *parameter2,double *parameter3,uint32_t *parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9)
+void HazeLayer_Set(int32_t arg1,double *arg2,double *arg3,uint32_t *arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9)
 {
-  double localValue_20;
-  double localValue_18;
-  double localValue_10;
+  double local_20;
+  double local_18;
+  double local_10;
 
-  *(uint32_t *)(parameter1 + 0x6c) = parameter5;
-  if (parameter4 == (uint32_t *)0x0) {
-    *(uint32_t *)(parameter1 + 0x80) = 0;
-    *(uint32_t *)(parameter1 + 0x84) = 0;
-    *(uint32_t *)(parameter1 + 0x88) = 0;
+  *(uint32_t *)(arg1 + 0x6c) = arg5;
+  if (arg4 == (uint32_t *)0x0) {
+    *(uint32_t *)(arg1 + 0x80) = 0;
+    *(uint32_t *)(arg1 + 0x84) = 0;
+    *(uint32_t *)(arg1 + 0x88) = 0;
   }
   else {
-    *(uint32_t *)(parameter1 + 0x80) = *parameter4;
-    *(uint32_t *)(parameter1 + 0x84) = parameter4[1];
-    *(uint32_t *)(parameter1 + 0x88) = parameter4[2];
+    *(uint32_t *)(arg1 + 0x80) = *arg4;
+    *(uint32_t *)(arg1 + 0x84) = arg4[1];
+    *(uint32_t *)(arg1 + 0x88) = arg4[2];
   }
-  *(uint32_t *)(parameter1 + 0x70) = parameter6;
-  *(uint32_t *)(parameter1 + 0x74) = parameter7;
-  *(uint32_t *)(parameter1 + 0x78) = parameter8;
-  *(uint32_t *)(parameter1 + 0x7c) = parameter9;
-  localValue_20 = (*parameter3 - *parameter2) * 0.5 + *parameter2;
-  localValue_18 = (parameter3[1] - parameter2[1]) * 0.5 + parameter2[1];
-  localValue_10 = (parameter3[2] - parameter2[2]) * 0.5 + parameter2[2];
-  DynCube_MoveBox(*(uint32_t *)(parameter1 + 0x68),parameter1,&localValue_20,parameter2,parameter3);
+  *(uint32_t *)(arg1 + 0x70) = arg6;
+  *(uint32_t *)(arg1 + 0x74) = arg7;
+  *(uint32_t *)(arg1 + 0x78) = arg8;
+  *(uint32_t *)(arg1 + 0x7c) = arg9;
+  local_20 = (*arg3 - *arg2) * 0.5 + *arg2;
+  local_18 = (arg3[1] - arg2[1]) * 0.5 + arg2[1];
+  local_10 = (arg3[2] - arg2[2]) * 0.5 + arg2[2];
+  DynCube_MoveBox(*(uint32_t *)(arg1 + 0x68),arg1,&local_20,arg2,arg3);
   return;
 }

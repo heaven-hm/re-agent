@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_WeaponConfigHandler
  * Module    : weapon
- * Signature : void Grenade_WeaponConfigHandler(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void Grenade_WeaponConfigHandler(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "weapon.h"
 
-void Grenade_WeaponConfigHandler(uint32_t parameter1,uint32_t *parameter2)
+void Grenade_WeaponConfigHandler(uint32_t arg1,uint32_t *arg2)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
-  uint32_t *unsignedPointer4;
-  int32_t integerValue5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  uint32_t unsignedValue8;
+  uint32_t uVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
+  uint32_t *uPtr4;
+  int32_t iVal5;
+  int32_t iVal6;
+  int32_t iVal7;
+  uint32_t uVal8;
 
-  if (*(int32_t *)(parameter2[1] + 0x6e0) != 0) {
-    Mem_Free(*(int32_t *)(parameter2[1] + 0x6e0));
-    *(uint32_t *)(parameter2[1] + 0x6e0) = 0;
+  if (*(int32_t *)(arg2[1] + 0x6e0) != 0) {
+    Mem_Free(*(int32_t *)(arg2[1] + 0x6e0));
+    *(uint32_t *)(arg2[1] + 0x6e0) = 0;
   }
-  integerValue5 = TagItem_Find(*parameter2,string_Grenade_Explosion_falloff_met_00540714);
-  if (integerValue5 == 0) {
-    integerValue5 = TagItem_AddReal32(*parameter2,string_Grenade_Explosion_falloff_met_00540714,0);
+  iVal5 = TagItem_Find(*arg2,string_Grenade_Explosion_falloff_met_00540714);
+  if (iVal5 == 0) {
+    iVal5 = TagItem_AddReal32(*arg2,string_Grenade_Explosion_falloff_met_00540714,0);
   }
-  integerValue6 = TagItem_Find(*parameter2,string_Grenade_Explosion_radius_mete_005406f0);
-  if (integerValue6 == 0) {
-    integerValue6 = TagItem_AddReal32(*parameter2,string_Grenade_Explosion_radius_mete_005406f0,0x40a00000);
+  iVal6 = TagItem_Find(*arg2,string_Grenade_Explosion_radius_mete_005406f0);
+  if (iVal6 == 0) {
+    iVal6 = TagItem_AddReal32(*arg2,string_Grenade_Explosion_radius_mete_005406f0,0x40a00000);
   }
-  integerValue7 = TagItem_Find(*parameter2,string_Grenade_Explosion_damage_facto_005406cc);
-  if (integerValue7 == 0) {
-    integerValue7 = TagItem_AddReal32(*parameter2,string_Grenade_Explosion_damage_facto_005406cc,0x3f800000);
+  iVal7 = TagItem_Find(*arg2,string_Grenade_Explosion_damage_facto_005406cc);
+  if (iVal7 == 0) {
+    iVal7 = TagItem_AddReal32(*arg2,string_Grenade_Explosion_damage_facto_005406cc,0x3f800000);
   }
-  unsignedValue1 = *(uint32_t *)(integerValue5 + 0x124);
-  unsignedValue2 = *(uint32_t *)(integerValue6 + 0x124);
-  unsignedValue3 = *(uint32_t *)(integerValue7 + 0x124);
-  unsignedValue8 = Mem_Alloc(0xc,4);
-  *(uint32_t *)(parameter2[1] + 0x6e0) = unsignedValue8;
-  unsignedPointer4 = *(uint32_t **)(parameter2[1] + 0x6e0);
-  *unsignedPointer4 = unsignedValue3;
-  unsignedPointer4[1] = unsignedValue2;
-  unsignedPointer4[2] = unsignedValue1;
+  uVal1 = *(uint32_t *)(iVal5 + 0x124);
+  uVal2 = *(uint32_t *)(iVal6 + 0x124);
+  uVal3 = *(uint32_t *)(iVal7 + 0x124);
+  uVal8 = Mem_Alloc(0xc,4);
+  *(uint32_t *)(arg2[1] + 0x6e0) = uVal8;
+  uPtr4 = *(uint32_t **)(arg2[1] + 0x6e0);
+  *uPtr4 = uVal3;
+  uPtr4[1] = uVal2;
+  uPtr4[2] = uVal1;
   return;
 }

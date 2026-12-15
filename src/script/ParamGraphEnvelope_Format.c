@@ -3,7 +3,7 @@
  *
  * Name      : ParamGraphEnvelope_Format
  * Module    : script
- * Signature : void ParamGraphEnvelope_Format(float *parameter1,int32_t parameter2)
+ * Signature : void ParamGraphEnvelope_Format(float *arg1,int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,102 +15,102 @@
  */
 #include "script.h"
 
-void ParamGraphEnvelope_Format(float *parameter1,int32_t parameter2)
+void ParamGraphEnvelope_Format(float *arg1,int32_t arg2)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  char *codePointer6;
-  char *codePointer7;
-  char *codePointer8;
-  char *localValue_20;
-  float *localValue_1c;
-  char localValue_18 [20];
+  char cVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  char *cPtr6;
+  char *cPtr7;
+  char *cPtr8;
+  char *local_20;
+  float *local_1c;
+  char local_18 [20];
 
-  localValue_20 = *(char **)(parameter2 + 4);
-  if (*localValue_20 != '\0') {
+  local_20 = *(char **)(arg2 + 4);
+  if (*local_20 != '\0') {
     do {
-      codePointer6 = localValue_20 + 1;
-      localValue_20 = localValue_20 + 1;
-    } while (*codePointer6 != '\0');
+      cPtr6 = local_20 + 1;
+      local_20 = local_20 + 1;
+    } while (*cPtr6 != '\0');
   }
-  integerValue5 = 0;
-  localValue_1c = parameter1;
+  iVal5 = 0;
+  local_1c = arg1;
   do {
-    Game_DataSymbolLoad(localValue_18,&globalData_00547a60,(double)*localValue_1c);
-    unsignedValue2 = 0xffffffff;
-    codePointer6 = localValue_18;
+    Game_DataSymbolLoad(local_18,&globalData_00547a60,(double)*local_1c);
+    uVal2 = 0xffffffff;
+    cPtr6 = local_18;
     do {
-      codePointer8 = codePointer6;
-      if (unsignedValue2 == 0) break;
-      unsignedValue2 = unsignedValue2 - 1;
-      codePointer8 = codePointer6 + 1;
-      characterValue1 = *codePointer6;
-      codePointer6 = codePointer8;
-    } while (characterValue1 != '\0');
-    unsignedValue2 = ~unsignedValue2;
-    integerValue3 = -1;
-    codePointer6 = localValue_20;
+      cPtr8 = cPtr6;
+      if (uVal2 == 0) break;
+      uVal2 = uVal2 - 1;
+      cPtr8 = cPtr6 + 1;
+      cVal1 = *cPtr6;
+      cPtr6 = cPtr8;
+    } while (cVal1 != '\0');
+    uVal2 = ~uVal2;
+    iVal3 = -1;
+    cPtr6 = local_20;
     do {
-      codePointer7 = codePointer6;
-      if (integerValue3 == 0) break;
-      integerValue3 = integerValue3 + -1;
-      codePointer7 = codePointer6 + 1;
-      characterValue1 = *codePointer6;
-      codePointer6 = codePointer7;
-    } while (characterValue1 != '\0');
-    codePointer6 = codePointer8 + -unsignedValue2;
-    codePointer8 = codePointer7 + -1;
-    for (unsignedValue4 = unsignedValue2 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-      *(uint32_t *)codePointer8 = *(uint32_t *)codePointer6;
-      codePointer6 = codePointer6 + 4;
-      codePointer8 = codePointer8 + 4;
+      cPtr7 = cPtr6;
+      if (iVal3 == 0) break;
+      iVal3 = iVal3 + -1;
+      cPtr7 = cPtr6 + 1;
+      cVal1 = *cPtr6;
+      cPtr6 = cPtr7;
+    } while (cVal1 != '\0');
+    cPtr6 = cPtr8 + -uVal2;
+    cPtr8 = cPtr7 + -1;
+    for (uVal4 = uVal2 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+      *(uint32_t *)cPtr8 = *(uint32_t *)cPtr6;
+      cPtr6 = cPtr6 + 4;
+      cPtr8 = cPtr8 + 4;
     }
-    for (unsignedValue2 = unsignedValue2 & 3; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-      *codePointer8 = *codePointer6;
-      codePointer6 = codePointer6 + 1;
-      codePointer8 = codePointer8 + 1;
+    for (uVal2 = uVal2 & 3; uVal2 != 0; uVal2 = uVal2 - 1) {
+      *cPtr8 = *cPtr6;
+      cPtr6 = cPtr6 + 1;
+      cPtr8 = cPtr8 + 1;
     }
-    if (integerValue5 != 10) {
-      unsignedValue2 = 0xffffffff;
-      codePointer6 = &globalData_00547a44;
+    if (iVal5 != 10) {
+      uVal2 = 0xffffffff;
+      cPtr6 = &globalData_00547a44;
       do {
-        codePointer8 = codePointer6;
-        if (unsignedValue2 == 0) break;
-        unsignedValue2 = unsignedValue2 - 1;
-        codePointer8 = codePointer6 + 1;
-        characterValue1 = *codePointer6;
-        codePointer6 = codePointer8;
-      } while (characterValue1 != '\0');
-      unsignedValue2 = ~unsignedValue2;
-      integerValue3 = -1;
-      codePointer6 = localValue_20;
+        cPtr8 = cPtr6;
+        if (uVal2 == 0) break;
+        uVal2 = uVal2 - 1;
+        cPtr8 = cPtr6 + 1;
+        cVal1 = *cPtr6;
+        cPtr6 = cPtr8;
+      } while (cVal1 != '\0');
+      uVal2 = ~uVal2;
+      iVal3 = -1;
+      cPtr6 = local_20;
       do {
-        codePointer7 = codePointer6;
-        if (integerValue3 == 0) break;
-        integerValue3 = integerValue3 + -1;
-        codePointer7 = codePointer6 + 1;
-        characterValue1 = *codePointer6;
-        codePointer6 = codePointer7;
-      } while (characterValue1 != '\0');
-      codePointer6 = codePointer8 + -unsignedValue2;
-      codePointer8 = codePointer7 + -1;
-      for (unsignedValue4 = unsignedValue2 >> 2; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-        *(uint32_t *)codePointer8 = *(uint32_t *)codePointer6;
-        codePointer6 = codePointer6 + 4;
-        codePointer8 = codePointer8 + 4;
+        cPtr7 = cPtr6;
+        if (iVal3 == 0) break;
+        iVal3 = iVal3 + -1;
+        cPtr7 = cPtr6 + 1;
+        cVal1 = *cPtr6;
+        cPtr6 = cPtr7;
+      } while (cVal1 != '\0');
+      cPtr6 = cPtr8 + -uVal2;
+      cPtr8 = cPtr7 + -1;
+      for (uVal4 = uVal2 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
+        *(uint32_t *)cPtr8 = *(uint32_t *)cPtr6;
+        cPtr6 = cPtr6 + 4;
+        cPtr8 = cPtr8 + 4;
       }
-      for (unsignedValue2 = unsignedValue2 & 3; unsignedValue2 != 0; unsignedValue2 = unsignedValue2 - 1) {
-        *codePointer8 = *codePointer6;
-        codePointer6 = codePointer6 + 1;
-        codePointer8 = codePointer8 + 1;
+      for (uVal2 = uVal2 & 3; uVal2 != 0; uVal2 = uVal2 - 1) {
+        *cPtr8 = *cPtr6;
+        cPtr6 = cPtr6 + 1;
+        cPtr8 = cPtr8 + 1;
       }
     }
-    integerValue5 = integerValue5 + 1;
-    localValue_1c = localValue_1c + 1;
-    if (10 < integerValue5) {
+    iVal5 = iVal5 + 1;
+    local_1c = local_1c + 1;
+    if (10 < iVal5) {
       return;
     }
   } while( true );

@@ -3,7 +3,7 @@
  *
  * Name      : GunPickup_Run
  * Module    : weapon
- * Signature : void GunPickup_Run(int32_t parameter1)
+ * Signature : void GunPickup_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,67 +15,67 @@
  */
 #include "weapon.h"
 
-void GunPickup_Run(int32_t parameter1)
+void GunPickup_Run(int32_t arg1)
 {
-  float floatValue1;
-  double doubleValue2;
-  uint32_t unsignedValue3;
-  char *codePointer4;
-  int32_t integerValue5;
-  long double floatValue6;
+  float fVal1;
+  double dVal2;
+  uint32_t uVal3;
+  char *cPtr4;
+  int32_t iVal5;
+  long double fVal6;
 
-  if (*(double *)(parameter1 + 0x100) < *(double *)(parameter1 + 0x118)) {
-    *(uint32_t *)(parameter1 + 0x100) = *(uint32_t *)(parameter1 + 0x118);
-    *(uint32_t *)(parameter1 + 0x104) = *(uint32_t *)(parameter1 + 0x11c);
-    *(double *)(parameter1 + 0x120) = *(double *)(parameter1 + 0x120) * -0.5;
-    unsignedValue3 = Game_GetRandom();
-    floatValue6 = (long double)Random_Float(unsignedValue3);
-    codePointer4 = string_weapondrop_01_0053fe04;
-    if (floatValue6 <= (long double)0.5) {
-      codePointer4 = string_weapondrop_02_0053fdf4;
+  if (*(double *)(arg1 + 0x100) < *(double *)(arg1 + 0x118)) {
+    *(uint32_t *)(arg1 + 0x100) = *(uint32_t *)(arg1 + 0x118);
+    *(uint32_t *)(arg1 + 0x104) = *(uint32_t *)(arg1 + 0x11c);
+    *(double *)(arg1 + 0x120) = *(double *)(arg1 + 0x120) * -0.5;
+    uVal3 = Game_GetRandom();
+    fVal6 = (long double)Random_Float(uVal3);
+    cPtr4 = string_weapondrop_01_0053fe04;
+    if (fVal6 <= (long double)0.5) {
+      cPtr4 = string_weapondrop_02_0053fdf4;
     }
-    unsignedValue3 = Level_GetDynamic(codePointer4);
-    integerValue5 = Sound_Play(unsignedValue3);
-    if (integerValue5 != 0) {
-      Sound_SetPos(integerValue5,parameter1 + 0xf0);
+    uVal3 = Level_GetDynamic(cPtr4);
+    iVal5 = Sound_Play(uVal3);
+    if (iVal5 != 0) {
+      Sound_SetPos(iVal5,arg1 + 0xf0);
     }
   }
-  if (*(double *)(parameter1 + 0x100) <= *(double *)(parameter1 + 0x118)) {
-    doubleValue2 = *(double *)(parameter1 + 0x120);
-    if (*(double *)(parameter1 + 0x120) < 0.0) {
-      doubleValue2 = -doubleValue2;
+  if (*(double *)(arg1 + 0x100) <= *(double *)(arg1 + 0x118)) {
+    dVal2 = *(double *)(arg1 + 0x120);
+    if (*(double *)(arg1 + 0x120) < 0.0) {
+      dVal2 = -dVal2;
     }
-    if (doubleValue2 < 409.6) {
-      *(uint32_t *)(parameter1 + 0x120) = 0;
-      *(uint32_t *)(parameter1 + 0x124) = 0;
+    if (dVal2 < 409.6) {
+      *(uint32_t *)(arg1 + 0x120) = 0;
+      *(uint32_t *)(arg1 + 0x124) = 0;
       goto label_0046cf9f;
     }
   }
-  *(double *)(parameter1 + 0x100) = *(double *)(parameter1 + 0x100) - *(double *)(parameter1 + 0x120);
-  *(double *)(parameter1 + 0x120) = *(double *)(parameter1 + 0x120) + 44.60088888888889;
+  *(double *)(arg1 + 0x100) = *(double *)(arg1 + 0x100) - *(double *)(arg1 + 0x120);
+  *(double *)(arg1 + 0x120) = *(double *)(arg1 + 0x120) + 44.60088888888889;
 label_0046cf9f:
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue6 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
-  unsignedValue3 = Game_GetWorld(parameter1,parameter1 + 0xf0,(float)(floatValue6 * (long double)floatValue1));
-  DynCube_Move(unsignedValue3);
-  if (*(char *)(parameter1 + 0x129) != '\0') {
-    QTask_FindType(parameter1);
+  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
+  uVal3 = Game_GetWorld(arg1,arg1 + 0xf0,(float)(fVal6 * (long double)fVal1));
+  DynCube_Move(uVal3);
+  if (*(char *)(arg1 + 0x129) != '\0') {
+    QTask_FindType(arg1);
   }
   return;
 }

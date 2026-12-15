@@ -3,7 +3,7 @@
  *
  * Name      : QTask_ProcessLOCALconfigqsc
  * Module    : qtask
- * Signature : void QTask_ProcessLOCALconfigqsc(int32_t parameter1)
+ * Signature : void QTask_ProcessLOCALconfigqsc(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "qtask.h"
 
-void QTask_ProcessLOCALconfigqsc(int32_t parameter1)
+void QTask_ProcessLOCALconfigqsc(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
+  uint32_t uVal1;
+  int32_t iVal2;
+  int32_t iVal3;
 
-  globalData_00567c8c = parameter1;
-  unsignedValue1 = Task_GetRootType(0);
-  unsignedValue1 = Task_New(0,unsignedValue1);
-  *(uint32_t *)(globalData_00567c8c + 0x48) = unsignedValue1;
+  globalData_00567c8c = arg1;
+  uVal1 = Task_GetRootType(0);
+  uVal1 = Task_New(0,uVal1);
+  *(uint32_t *)(globalData_00567c8c + 0x48) = uVal1;
   Task_SetUnusedRoot(*(uint32_t *)(globalData_00567c8c + 0x48));
   FramesSet(0x1e);
   *(uint32_t *)(globalData_00567c8c + 0x40) = 0;
@@ -37,35 +37,35 @@ void QTask_ProcessLOCALconfigqsc(int32_t parameter1)
   MagicObjLoad(string_LOCAL_magicobj_005362e4);
   AnimTriggerLoad(string_LOCAL_animtrigger_005362d0);
   PhysicsObjLoad(string_LOCAL_physicsobj_005362bc);
-  WeaponConfig_Read(parameter1,string_LOCAL_weapons_weaponconfig_qsc_0053629c);
-  unsignedValue1 = ModelLODSettingsContainer_GetType(0);
-  Task_New(parameter1,unsignedValue1);
-  AIConfig_UnableToCreateHumana(parameter1);
+  WeaponConfig_Read(arg1,string_LOCAL_weapons_weaponconfig_qsc_0053629c);
+  uVal1 = ModelLODSettingsContainer_GetType(0);
+  Task_New(arg1,uVal1);
+  AIConfig_UnableToCreateHumana(arg1);
   *(uint32_t *)(globalData_00567c8c + 0x28) = 0;
   *(uint32_t *)(globalData_00567c8c + 0x2c) = 0;
-  unsignedValue1 = Screen_New(globalData_00567c8c);
-  *(uint32_t *)(globalData_00567c8c + 0x20) = unsignedValue1;
-  unsignedValue1 = InputPort_New(globalData_00567c8c);
-  *(uint32_t *)(globalData_00567c8c + 0x24) = unsignedValue1;
+  uVal1 = Screen_New(globalData_00567c8c);
+  *(uint32_t *)(globalData_00567c8c + 0x20) = uVal1;
+  uVal1 = InputPort_New(globalData_00567c8c);
+  *(uint32_t *)(globalData_00567c8c + 0x24) = uVal1;
   SoundSys_NewController(globalData_00567c8c);
   if (globalData_00c28c61 != '\0') {
-    unsignedValue1 = 0;
+    uVal1 = 0;
     if (globalData_00c28f80 != '\0') {
-      unsignedValue1 = 3;
+      uVal1 = 3;
     }
-    unsignedValue1 = Profile_GetKeys(unsignedValue1,0x3cf5c28f,0x3a83126f,0x3a83126f,0x3cf5c28f,0x3a83126f,0x3a83126f,
+    uVal1 = Profile_GetKeys(uVal1,0x3cf5c28f,0x3a83126f,0x3a83126f,0x3cf5c28f,0x3a83126f,0x3a83126f,
                             0x3cf5c28f,0x3a83126f,0x3a83126f,0x3cf5c28f,0x3a83126f,0x3a83126f);
-    unsignedValue1 = Profile_GetKeyCount(unsignedValue1);
-    InputPort_Setup(0,unsignedValue1);
+    uVal1 = Profile_GetKeyCount(uVal1);
+    InputPort_Setup(0,uVal1);
     globalData_00bc20a0 = 1;
   }
   AppContext_SetActiveCallback(Flow_FocusChanged,0);
-  integerValue2 = File_Open(string_anys_afp_00536340,&globalData_00536298);
-  if (integerValue2 != 0) {
-    Unresolved_004A52A4(integerValue2,0,0);
-    integerValue3 = Unresolved_004A528A(integerValue2);
-    Unresolved_004A5234(integerValue2);
-    if (integerValue3 == 0x3a) {
+  iVal2 = File_Open(string_anys_afp_00536340,&globalData_00536298);
+  if (iVal2 != 0) {
+    Unresolved_004A52A4(iVal2,0,0);
+    iVal3 = Unresolved_004A528A(iVal2);
+    Unresolved_004A5234(iVal2);
+    if (iVal3 == 0x3a) {
       return;
     }
   }

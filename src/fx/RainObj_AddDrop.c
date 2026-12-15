@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_AddDrop
  * Module    : fx
- * Signature : void RainObj_AddDrop(int32_t parameter1,uint32_t *parameter2,float *parameter3)
+ * Signature : void RainObj_AddDrop(int32_t arg1,uint32_t *arg2,float *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "fx.h"
 
-void RainObj_AddDrop(int32_t parameter1,uint32_t *parameter2,float *parameter3)
+void RainObj_AddDrop(int32_t arg1,uint32_t *arg2,float *arg3)
 {
-  float *floatPointer1;
-  uint32_t *unsignedPointer2;
-  long double floatValue3;
+  float *fPtr1;
+  uint32_t *uPtr2;
+  long double fVal3;
 
-  unsignedPointer2 = *(uint32_t **)(parameter1 + 0x2b4c + *(int32_t *)(parameter1 + 0x2ca8) * 4);
-  if (*(int32_t *)(parameter1 + 0x2ca8) < 0x14) {
-    *unsignedPointer2 = *parameter2;
-    unsignedPointer2[1] = parameter2[1];
-    unsignedPointer2[2] = parameter2[2];
-    unsignedPointer2[3] = *parameter3;
-    unsignedPointer2[4] = parameter3[1];
-    unsignedPointer2[5] = parameter3[2];
-    floatPointer1 = (float *)(unsignedPointer2 + 6);
-    *floatPointer1 = *parameter3;
-    unsignedPointer2[7] = parameter3[1];
-    unsignedPointer2[8] = parameter3[2];
-    *floatPointer1 = *(float *)(parameter1 + 0x2c80) * *floatPointer1;
-    unsignedPointer2[7] = *(float *)(parameter1 + 0x2c80) * (float)unsignedPointer2[7];
-    unsignedPointer2[8] = *(float *)(parameter1 + 0x2c80) * (float)unsignedPointer2[8];
-    floatValue3 = (long double)Random_Float(&globalData_00a76c90);
-    unsignedPointer2[9] = (float)(floatValue3 * (long double)0.3 + (long double)0.7);
-    *(int32_t *)(parameter1 + 0x2ca8) = *(int32_t *)(parameter1 + 0x2ca8) + 1;
+  uPtr2 = *(uint32_t **)(arg1 + 0x2b4c + *(int32_t *)(arg1 + 0x2ca8) * 4);
+  if (*(int32_t *)(arg1 + 0x2ca8) < 0x14) {
+    *uPtr2 = *arg2;
+    uPtr2[1] = arg2[1];
+    uPtr2[2] = arg2[2];
+    uPtr2[3] = *arg3;
+    uPtr2[4] = arg3[1];
+    uPtr2[5] = arg3[2];
+    fPtr1 = (float *)(uPtr2 + 6);
+    *fPtr1 = *arg3;
+    uPtr2[7] = arg3[1];
+    uPtr2[8] = arg3[2];
+    *fPtr1 = *(float *)(arg1 + 0x2c80) * *fPtr1;
+    uPtr2[7] = *(float *)(arg1 + 0x2c80) * (float)uPtr2[7];
+    uPtr2[8] = *(float *)(arg1 + 0x2c80) * (float)uPtr2[8];
+    fVal3 = (long double)Random_Float(&globalData_00a76c90);
+    uPtr2[9] = (float)(fVal3 * (long double)0.3 + (long double)0.7);
+    *(int32_t *)(arg1 + 0x2ca8) = *(int32_t *)(arg1 + 0x2ca8) + 1;
   }
   return;
 }

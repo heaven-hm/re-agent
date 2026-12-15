@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_Create
  * Module    : menu
- * Signature : void StatusMessageScreen_Create(int32_t parameter1)
+ * Signature : void StatusMessageScreen_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "menu.h"
 
-void StatusMessageScreen_Create(int32_t parameter1)
+void StatusMessageScreen_Create(int32_t arg1)
 {
-  uint8_t *unsignedPointer1;
-  int32_t integerValue2;
+  uint8_t *uPtr1;
+  int32_t iVal2;
 
-  integerValue2 = 0x18;
-  unsignedPointer1 = (uint8_t *)(parameter1 + 0x40);
+  iVal2 = 0x18;
+  uPtr1 = (uint8_t *)(arg1 + 0x40);
   do {
-    *unsignedPointer1 = 0;
-    unsignedPointer1 = unsignedPointer1 + 0x102c;
-    integerValue2 = integerValue2 + -1;
-  } while (integerValue2 != 0);
+    *uPtr1 = 0;
+    uPtr1 = uPtr1 + 0x102c;
+    iVal2 = iVal2 + -1;
+  } while (iVal2 != 0);
   ComputerLog_Clear();
   return;
 }

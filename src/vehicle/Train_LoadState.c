@@ -3,7 +3,7 @@
  *
  * Name      : Train_LoadState
  * Module    : vehicle
- * Signature : void Train_LoadState(int32_t parameter1,int32_t *parameter2)
+ * Signature : void Train_LoadState(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "vehicle.h"
 
-void Train_LoadState(int32_t parameter1,int32_t *parameter2)
+void Train_LoadState(int32_t arg1,int32_t *arg2)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
-  unsignedPointer1 = (uint32_t *)*parameter2;
-  *(uint32_t *)(parameter1 + 0x764) = *unsignedPointer1;
-  *(uint32_t *)(parameter1 + 0x768) = unsignedPointer1[1];
-  *(uint32_t *)(parameter1 + 0x720) = unsignedPointer1[2];
-  *(uint32_t *)(parameter1 + 0x730) = unsignedPointer1[3];
-  Train_Place(parameter1,0);
+  uPtr1 = (uint32_t *)*arg2;
+  *(uint32_t *)(arg1 + 0x764) = *uPtr1;
+  *(uint32_t *)(arg1 + 0x768) = uPtr1[1];
+  *(uint32_t *)(arg1 + 0x720) = uPtr1[2];
+  *(uint32_t *)(arg1 + 0x730) = uPtr1[3];
+  Train_Place(arg1,0);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Camera_Binocular_DrawOverlay
  * Module    : camera
- * Signature : void Camera_Binocular_DrawOverlay(int32_t parameter1)
+ * Signature : void Camera_Binocular_DrawOverlay(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.182, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,193 +15,193 @@
  */
 #include "camera.h"
 
-void Camera_Binocular_DrawOverlay(int32_t parameter1)
+void Camera_Binocular_DrawOverlay(int32_t arg1)
 {
-  uint32_t unsignedValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  double doubleValue5;
-  char characterValue6;
-  int32_t integerValue7;
-  uint32_t unsignedValue8;
-  uint32_t *unsignedPointer9;
-  double *doublePointer10;
-  float *floatPointer11;
-  double *doublePointer12;
-  float *floatPointer13;
-  long double floatValue14;
-  double localValue_18c;
-  double localValue_184;
-  double localValue_17c;
-  float localValue_174;
-  float localValue_170;
-  float localValue_16c;
-  float localValue_168;
-  float localValue_164;
-  float localValue_160;
-  float localValue_15c;
-  float localValue_158;
-  float localValue_154;
-  int32_t localValue_150;
-  float localValue_14c;
-  float localValue_148;
-  float localValue_144;
-  float localValue_140;
-  float localValue_13c;
-  float localValue_138;
-  float localValue_134;
-  float localValue_130;
-  float localValue_12c;
-  int32_t localValue_128;
-  double localValue_124;
-  double localValue_11c;
-  double localValue_114;
-  float localValue_10c;
-  double localValue_108;
-  double localValue_100;
-  double localValue_f8;
-  double localValue_f0;
-  double localValue_e8;
-  double localValue_e0;
-  double localValue_d0;
-  double localValue_c8;
-  double localValue_c0;
-  float localValue_b8 [4];
-  float localValue_a8;
-  float localValue_a4;
-  float localValue_a0;
-  float localValue_9c;
-  float localValue_98;
-  int32_t localValue_94;
-  uint8_t localValue_90 [4];
-  uint32_t localValue_8c;
-  double localValue_88;
-  double localValue_80;
-  uint8_t localValue_70 [8];
-  double localValue_68;
-  double localValue_60;
-  double localValue_58;
-  float *localValue_24;
-  int32_t localValue_1c;
-  int32_t localValue_18;
+  uint32_t uVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  double dVal5;
+  char cVal6;
+  int32_t iVal7;
+  uint32_t uVal8;
+  uint32_t *uPtr9;
+  double *dPtr10;
+  float *fPtr11;
+  double *dPtr12;
+  float *fPtr13;
+  long double fVal14;
+  double local_18c;
+  double local_184;
+  double local_17c;
+  float local_174;
+  float local_170;
+  float local_16c;
+  float local_168;
+  float local_164;
+  float local_160;
+  float local_15c;
+  float local_158;
+  float local_154;
+  int32_t local_150;
+  float local_14c;
+  float local_148;
+  float local_144;
+  float local_140;
+  float local_13c;
+  float local_138;
+  float local_134;
+  float local_130;
+  float local_12c;
+  int32_t local_128;
+  double local_124;
+  double local_11c;
+  double local_114;
+  float local_10c;
+  double local_108;
+  double local_100;
+  double local_f8;
+  double local_f0;
+  double local_e8;
+  double local_e0;
+  double local_d0;
+  double local_c8;
+  double local_c0;
+  float local_b8 [4];
+  float local_a8;
+  float local_a4;
+  float local_a0;
+  float local_9c;
+  float local_98;
+  int32_t local_94;
+  uint8_t local_90 [4];
+  uint32_t local_8c;
+  double local_88;
+  double local_80;
+  uint8_t local_70 [8];
+  double local_68;
+  double local_60;
+  double local_58;
+  float *local_24;
+  int32_t local_1c;
+  int32_t local_18;
 
-  unsignedValue1 = **(uint32_t **)(parameter1 + 0x68);
-  integerValue7 = HumanCamera_HasKiller(parameter1);
-  if ((integerValue7 != 0) && ((*(uint8_t *)(parameter1 + 0x124) & 1) != 0)) {
-    HumanCamera_WatchKiller(parameter1);
+  uVal1 = **(uint32_t **)(arg1 + 0x68);
+  iVal7 = HumanCamera_HasKiller(arg1);
+  if ((iVal7 != 0) && ((*(uint8_t *)(arg1 + 0x124) & 1) != 0)) {
+    HumanCamera_WatchKiller(arg1);
     return;
   }
   Matrix_SetEuler
-            (&localValue_174,*(uint32_t *)(parameter1 + 0x108),0,*(uint32_t *)(parameter1 + 0x10c));
-  floatValue2 = -*(float *)(parameter1 + 0x114);
-  floatValue3 = localValue_170 * floatValue2;
-  unsignedPointer9 = (uint32_t *)(parameter1 + 0x70);
-  doublePointer10 = &localValue_124;
-  for (integerValue7 = 6; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-    *(uint32_t *)doublePointer10 = *unsignedPointer9;
-    unsignedPointer9 = unsignedPointer9 + 1;
-    doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
+            (&local_174,*(uint32_t *)(arg1 + 0x108),0,*(uint32_t *)(arg1 + 0x10c));
+  fVal2 = -*(float *)(arg1 + 0x114);
+  fVal3 = local_170 * fVal2;
+  uPtr9 = (uint32_t *)(arg1 + 0x70);
+  dPtr10 = &local_124;
+  for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
+    *(uint32_t *)dPtr10 = *uPtr9;
+    uPtr9 = uPtr9 + 1;
+    dPtr10 = (double *)((int32_t)dPtr10 + 4);
   }
-  localValue_e8 = (double)floatValue3;
-  floatValue4 = localValue_164 * floatValue2;
-  localValue_e0 = (double)floatValue4;
-  floatValue2 = floatValue2 * localValue_158;
-  localValue_88 = (double)(*(float *)(parameter1 + 0xb4) * floatValue3 +
-                     *(float *)(parameter1 + 0xb8) * floatValue4 + *(float *)(parameter1 + 0xbc) * floatValue2);
-  localValue_80 = (double)(*(float *)(parameter1 + 0xc0) * floatValue3 +
-                     *(float *)(parameter1 + 0xc4) * floatValue4 + *(float *)(parameter1 + 200) * floatValue2);
-  localValue_108 = localValue_124 + localValue_88;
-  localValue_100 = localValue_11c + localValue_80;
-  localValue_f8 = (double)((float)localValue_114 +
-                     *(float *)(parameter1 + 0xcc) * floatValue3 +
-                     *(float *)(parameter1 + 0xd0) * floatValue4 + floatValue2 * *(float *)(parameter1 + 0xd4));
-  HumanCamera_LookAt(&localValue_14c,&localValue_108,&localValue_124);
-  floatValue14 = (long double)fptan((long double)0.7853981852531433);
-  doublePointer10 = &localValue_124;
-  doublePointer12 = &localValue_d0;
-  for (integerValue7 = 6; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-    *(uint32_t *)doublePointer12 = *(uint32_t *)doublePointer10;
-    doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
-    doublePointer12 = (double *)((int32_t)doublePointer12 + 4);
+  local_e8 = (double)fVal3;
+  fVal4 = local_164 * fVal2;
+  local_e0 = (double)fVal4;
+  fVal2 = fVal2 * local_158;
+  local_88 = (double)(*(float *)(arg1 + 0xb4) * fVal3 +
+                     *(float *)(arg1 + 0xb8) * fVal4 + *(float *)(arg1 + 0xbc) * fVal2);
+  local_80 = (double)(*(float *)(arg1 + 0xc0) * fVal3 +
+                     *(float *)(arg1 + 0xc4) * fVal4 + *(float *)(arg1 + 200) * fVal2);
+  local_108 = local_124 + local_88;
+  local_100 = local_11c + local_80;
+  local_f8 = (double)((float)local_114 +
+                     *(float *)(arg1 + 0xcc) * fVal3 +
+                     *(float *)(arg1 + 0xd0) * fVal4 + fVal2 * *(float *)(arg1 + 0xd4));
+  HumanCamera_LookAt(&local_14c,&local_108,&local_124);
+  fVal14 = (long double)fptan((long double)0.7853981852531433);
+  dPtr10 = &local_124;
+  dPtr12 = &local_d0;
+  for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
+    *(uint32_t *)dPtr12 = *(uint32_t *)dPtr10;
+    dPtr10 = (double *)((int32_t)dPtr10 + 4);
+    dPtr12 = (double *)((int32_t)dPtr12 + 4);
   }
-  localValue_8c = unsignedValue1;
-  doublePointer10 = &localValue_108;
-  floatPointer11 = localValue_b8;
-  for (integerValue7 = 6; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-    *floatPointer11 = *(float *)doublePointer10;
-    doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
-    floatPointer11 = floatPointer11 + 1;
+  local_8c = uVal1;
+  dPtr10 = &local_108;
+  fPtr11 = local_b8;
+  for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
+    *fPtr11 = *(float *)dPtr10;
+    dPtr10 = (double *)((int32_t)dPtr10 + 4);
+    fPtr11 = fPtr11 + 1;
   }
-  localValue_10c = (float)floatValue14;
+  local_10c = (float)fVal14;
   do {
-    unsignedValue8 = Game_GetEvent8(localValue_90,0xffffffff);
-    unsignedValue8 = Game_GetWorld(localValue_70,&localValue_d0,localValue_b8,1,unsignedValue8);
-    Coll_Lines(unsignedValue8);
-    if (localValue_18 == 0) {
+    uVal8 = Game_GetEvent8(local_90,0xffffffff);
+    uVal8 = Game_GetWorld(local_70,&local_d0,local_b8,1,uVal8);
+    Coll_Lines(uVal8);
+    if (local_18 == 0) {
 label_0048480e:
-      Matrix_SetRotX(&localValue_174,0xbfc90fdb);
-      localValue_b8[0] = localValue_14c * localValue_174 + localValue_148 * localValue_168 + localValue_144 * localValue_15c;
-      localValue_b8[1] = localValue_14c * localValue_170 + localValue_148 * localValue_164 + localValue_144 * localValue_158;
-      localValue_b8[2] = localValue_14c * localValue_16c + localValue_148 * localValue_160 + localValue_144 * localValue_154;
-      localValue_b8[3] = localValue_140 * localValue_174 + localValue_13c * localValue_168 + localValue_138 * localValue_15c;
-      localValue_a8 = localValue_140 * localValue_170 + localValue_13c * localValue_164 + localValue_138 * localValue_158;
-      localValue_a4 = localValue_140 * localValue_16c + localValue_13c * localValue_160 + localValue_138 * localValue_154;
-      localValue_a0 = localValue_134 * localValue_174 + localValue_130 * localValue_168 + localValue_12c * localValue_15c;
-      localValue_94 = localValue_150 + 1 + localValue_128;
-      localValue_9c = localValue_134 * localValue_170 + localValue_130 * localValue_164 + localValue_12c * localValue_158;
-      doublePointer10 = &localValue_108;
-      unsignedPointer9 = (uint32_t *)(parameter1 + 0x20);
-      for (integerValue7 = 6; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-        *unsignedPointer9 = *(uint32_t *)doublePointer10;
-        doublePointer10 = (double *)((int32_t)doublePointer10 + 4);
-        unsignedPointer9 = unsignedPointer9 + 1;
+      Matrix_SetRotX(&local_174,0xbfc90fdb);
+      local_b8[0] = local_14c * local_174 + local_148 * local_168 + local_144 * local_15c;
+      local_b8[1] = local_14c * local_170 + local_148 * local_164 + local_144 * local_158;
+      local_b8[2] = local_14c * local_16c + local_148 * local_160 + local_144 * local_154;
+      local_b8[3] = local_140 * local_174 + local_13c * local_168 + local_138 * local_15c;
+      local_a8 = local_140 * local_170 + local_13c * local_164 + local_138 * local_158;
+      local_a4 = local_140 * local_16c + local_13c * local_160 + local_138 * local_154;
+      local_a0 = local_134 * local_174 + local_130 * local_168 + local_12c * local_15c;
+      local_94 = local_150 + 1 + local_128;
+      local_9c = local_134 * local_170 + local_130 * local_164 + local_12c * local_158;
+      dPtr10 = &local_108;
+      uPtr9 = (uint32_t *)(arg1 + 0x20);
+      for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
+        *uPtr9 = *(uint32_t *)dPtr10;
+        dPtr10 = (double *)((int32_t)dPtr10 + 4);
+        uPtr9 = uPtr9 + 1;
       }
-      localValue_98 = localValue_134 * localValue_16c + localValue_130 * localValue_160 + localValue_12c * localValue_154;
-      *(float *)(parameter1 + 0x60) = localValue_10c;
-      floatPointer11 = localValue_b8;
-      floatPointer13 = (float *)(parameter1 + 0x38);
-      for (integerValue7 = 10; integerValue7 != 0; integerValue7 = integerValue7 + -1) {
-        *floatPointer13 = *floatPointer11;
-        floatPointer11 = floatPointer11 + 1;
-        floatPointer13 = floatPointer13 + 1;
+      local_98 = local_134 * local_16c + local_130 * local_160 + local_12c * local_154;
+      *(float *)(arg1 + 0x60) = local_10c;
+      fPtr11 = local_b8;
+      fPtr13 = (float *)(arg1 + 0x38);
+      for (iVal7 = 10; iVal7 != 0; iVal7 = iVal7 + -1) {
+        *fPtr13 = *fPtr11;
+        fPtr11 = fPtr11 + 1;
+        fPtr13 = fPtr13 + 1;
       }
       return;
     }
-    if (((localValue_1c == 0) || (localValue_24 == (float *)0x0)) || (*localValue_24 <= 0.0)) {
-      if (localValue_18 != 0) {
-        characterValue6 = HumanCamera_IsBlocked(parameter1,unsignedValue1,&localValue_108,&localValue_124);
-        if (characterValue6 != '\0') {
-          localValue_18c = localValue_68 - localValue_124;
-          localValue_184 = localValue_60 - localValue_11c;
-          localValue_17c = localValue_58 - localValue_114;
-          floatValue14 = (long double)Vec3d_Length(&localValue_18c);
-          localValue_f0 = (double)floatValue14;
-          Vec3d_Normalize(&localValue_18c);
-          *(float *)(parameter1 + 0x110) = (float)localValue_f0;
-          doubleValue5 = localValue_f0 - 204.8;
-          if (doubleValue5 < 0.0) {
-            doubleValue5 = 0.0;
+    if (((local_1c == 0) || (local_24 == (float *)0x0)) || (*local_24 <= 0.0)) {
+      if (local_18 != 0) {
+        cVal6 = HumanCamera_IsBlocked(arg1,uVal1,&local_108,&local_124);
+        if (cVal6 != '\0') {
+          local_18c = local_68 - local_124;
+          local_184 = local_60 - local_11c;
+          local_17c = local_58 - local_114;
+          fVal14 = (long double)Vec3d_Length(&local_18c);
+          local_f0 = (double)fVal14;
+          Vec3d_Normalize(&local_18c);
+          *(float *)(arg1 + 0x110) = (float)local_f0;
+          dVal5 = local_f0 - 204.8;
+          if (dVal5 < 0.0) {
+            dVal5 = 0.0;
           }
-          localValue_18c = doubleValue5 * localValue_18c;
-          localValue_184 = doubleValue5 * localValue_184;
-          localValue_17c = doubleValue5 * localValue_17c;
-          localValue_108 = localValue_18c + localValue_124;
-          localValue_100 = localValue_184 + localValue_11c;
-          localValue_f8 = localValue_17c + localValue_114;
+          local_18c = dVal5 * local_18c;
+          local_184 = dVal5 * local_184;
+          local_17c = dVal5 * local_17c;
+          local_108 = local_18c + local_124;
+          local_100 = local_184 + local_11c;
+          local_f8 = local_17c + local_114;
         }
       }
       goto label_0048480e;
     }
-    localValue_18c = localValue_68 - localValue_d0;
-    localValue_184 = localValue_60 - localValue_c8;
-    localValue_17c = localValue_58 - localValue_c0;
-    Vec3d_Normalize(&localValue_18c);
-    localValue_18c = localValue_18c * 20.48;
-    localValue_184 = localValue_184 * 20.48;
-    localValue_17c = localValue_17c * 20.48;
-    localValue_d0 = localValue_18c + localValue_68;
-    localValue_c8 = localValue_184 + localValue_60;
-    localValue_c0 = localValue_17c + localValue_58;
+    local_18c = local_68 - local_d0;
+    local_184 = local_60 - local_c8;
+    local_17c = local_58 - local_c0;
+    Vec3d_Normalize(&local_18c);
+    local_18c = local_18c * 20.48;
+    local_184 = local_184 * 20.48;
+    local_17c = local_17c * 20.48;
+    local_d0 = local_18c + local_68;
+    local_c8 = local_184 + local_60;
+    local_c0 = local_17c + local_58;
   } while( true );
 }

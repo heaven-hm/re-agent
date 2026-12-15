@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetNodeOrientation
  * Module    : anim
- * Signature : int32_t BoneObj_GetNodeOrientation(float *parameter1,int32_t parameter2,CodePointer *parameter3)
+ * Signature : int32_t BoneObj_GetNodeOrientation(float *arg1,int32_t arg2,CodePointer *arg3)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,98 +15,98 @@
  */
 #include "anim.h"
 
-int32_t BoneObj_GetNodeOrientation(float *parameter1,int32_t parameter2,CodePointer *parameter3)
+int32_t BoneObj_GetNodeOrientation(float *arg1,int32_t arg2,CodePointer *arg3)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  int32_t integerValue5;
-  float floatValue6;
-  float floatValue7;
-  float floatValue8;
-  float floatValue9;
-  float floatValue10;
-  float *floatPointer11;
-  uint32_t unsignedValue12;
-  uint32_t unsignedValue13;
-  int32_t integerValue14;
-  float floatValue15;
-  float floatValue16;
-  long double floatValue17;
-  float stackFloatValue_34;
-  float stackFloatValue_30;
-  uint8_t localValue_28 [20];
-  uint8_t localValue_14 [20];
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  float fVal4;
+  int32_t iVal5;
+  float fVal6;
+  float fVal7;
+  float fVal8;
+  float fVal9;
+  float fVal10;
+  float *fPtr11;
+  uint32_t uVal12;
+  uint32_t uVal13;
+  int32_t iVal14;
+  float fVal15;
+  float fVal16;
+  long double fVal17;
+  float stackF_34;
+  float stackF_30;
+  uint8_t local_28 [20];
+  uint8_t local_14 [20];
 
-  integerValue14 = (int32_t)parameter3;
-  unsignedValue12 = BoneObj_GetBlendBranch(parameter3,0);
-  integerValue5 = parameter2;
-  unsignedValue12 = BoneObj_GetBranchOrientation(localValue_14,parameter2,unsignedValue12);
-  unsignedValue13 = BoneObj_GetBlendBranch(integerValue14,1);
-  unsignedValue13 = BoneObj_GetBranchOrientation(localValue_28,integerValue5,unsignedValue13);
-  parameter3 = *(CodePointer **)(integerValue14 + 0xc);
-  if (parameter3 == (CodePointer *)0x0) {
-    parameter3 = (CodePointer *)0x0;
+  iVal14 = (int32_t)arg3;
+  uVal12 = BoneObj_GetBlendBranch(arg3,0);
+  iVal5 = arg2;
+  uVal12 = BoneObj_GetBranchOrientation(local_14,arg2,uVal12);
+  uVal13 = BoneObj_GetBlendBranch(iVal14,1);
+  uVal13 = BoneObj_GetBranchOrientation(local_28,iVal5,uVal13);
+  arg3 = *(CodePointer **)(iVal14 + 0xc);
+  if (arg3 == (CodePointer *)0x0) {
+    arg3 = (CodePointer *)0x0;
   }
   else {
-    floatValue17 = (long double)(*parameter3)(*(uint32_t *)(integerValue14 + 0x18));
-    parameter3 = (CodePointer *)(float)floatValue17;
+    fVal17 = (long double)(*arg3)(*(uint32_t *)(iVal14 + 0x18));
+    arg3 = (CodePointer *)(float)fVal17;
   }
-  floatPointer11 = parameter1;
-  if (*(CodePointer **)(integerValue14 + 8) == (CodePointer *)0x0) {
-    integerValue14 = BoneObj_BlendOrientations(parameter1,unsignedValue12,localValue_14,unsignedValue13,localValue_28,parameter3);
+  fPtr11 = arg1;
+  if (*(CodePointer **)(iVal14 + 8) == (CodePointer *)0x0) {
+    iVal14 = BoneObj_BlendOrientations(arg1,uVal12,local_14,uVal13,local_28,arg3);
   }
   else {
-    integerValue14 = (**(CodePointer **)(integerValue14 + 8))(parameter1,unsignedValue12,localValue_14,unsignedValue13,localValue_28,parameter3);
+    iVal14 = (**(CodePointer **)(iVal14 + 8))(arg1,uVal12,local_14,uVal13,local_28,arg3);
   }
-  if (integerValue14 == 1) {
-    integerValue5 = *(int32_t *)(integerValue5 + 0x74);
-    if (integerValue5 == 0) {
-      BoneObj_GetRoot(0,&parameter1);
-      floatValue16 = *parameter1;
-      floatValue1 = parameter1[1];
-      stackFloatValue_30 = parameter1[3];
-      stackFloatValue_34 = parameter1[2];
-      floatValue15 = parameter1[4];
+  if (iVal14 == 1) {
+    iVal5 = *(int32_t *)(iVal5 + 0x74);
+    if (iVal5 == 0) {
+      BoneObj_GetRoot(0,&arg1);
+      fVal16 = *arg1;
+      fVal1 = arg1[1];
+      stackF_30 = arg1[3];
+      stackF_34 = arg1[2];
+      fVal15 = arg1[4];
     }
     else {
-      floatValue16 = *(float *)(integerValue5 + 0x4c);
-      floatValue1 = *(float *)(integerValue5 + 0x50);
-      stackFloatValue_30 = *(float *)(integerValue5 + 0x58);
-      stackFloatValue_34 = *(float *)(integerValue5 + 0x54);
-      floatValue15 = *(float *)(integerValue5 + 0x5c);
+      fVal16 = *(float *)(iVal5 + 0x4c);
+      fVal1 = *(float *)(iVal5 + 0x50);
+      stackF_30 = *(float *)(iVal5 + 0x58);
+      stackF_34 = *(float *)(iVal5 + 0x54);
+      fVal15 = *(float *)(iVal5 + 0x5c);
     }
-    stackFloatValue_34 = -stackFloatValue_34;
-    floatValue1 = -floatValue1;
-    floatValue16 = -floatValue16;
-    floatValue2 = floatPointer11[1];
-    floatValue3 = floatPointer11[2];
-    floatValue4 = *floatPointer11;
-    floatValue10 = (stackFloatValue_34 + floatValue16) * (floatPointer11[1] + *floatPointer11);
-    floatValue9 = (stackFloatValue_30 + floatValue1) * (floatPointer11[3] - floatPointer11[2]);
-    floatValue8 = (stackFloatValue_30 - floatValue1) * (floatPointer11[3] + floatPointer11[2]);
-    floatValue6 = floatValue8 + floatValue9 + floatValue10;
-    floatValue7 = ((stackFloatValue_34 - floatValue16) * (*floatPointer11 - floatPointer11[1]) + floatValue6) * 0.5;
-    *floatPointer11 = ((stackFloatValue_30 + floatValue16) * (floatPointer11[3] + *floatPointer11) + floatValue7) - floatValue6;
-    floatPointer11[1] = ((stackFloatValue_30 - floatValue16) * (floatPointer11[1] + floatPointer11[2]) + floatValue7) - floatValue8;
-    floatValue16 = (float)((int32_t)floatPointer11[4] + (int32_t)floatValue15 + 1);
-    floatValue9 = (floatValue7 + (stackFloatValue_34 + floatValue1) * (floatPointer11[3] - floatValue4)) - floatValue9;
-    floatPointer11[4] = floatValue16;
-    floatPointer11[2] = floatValue9;
-    floatValue10 = (floatValue7 + (stackFloatValue_34 - floatValue1) * (floatValue2 - floatValue3)) - floatValue10;
-    floatPointer11[3] = floatValue10;
-    if (1000 < (int32_t)floatValue16) {
-      floatPointer11[4] = 0.0;
-      floatValue16 = 1.0 / SQRT(floatPointer11[1] * floatPointer11[1] +
-                          *floatPointer11 * *floatPointer11 + floatValue9 * floatValue9 + floatValue10 * floatValue10);
-      *floatPointer11 = *floatPointer11 * floatValue16;
-      floatPointer11[1] = floatPointer11[1] * floatValue16;
-      floatPointer11[2] = floatValue9 * floatValue16;
-      floatPointer11[3] = floatValue10 * floatValue16;
+    stackF_34 = -stackF_34;
+    fVal1 = -fVal1;
+    fVal16 = -fVal16;
+    fVal2 = fPtr11[1];
+    fVal3 = fPtr11[2];
+    fVal4 = *fPtr11;
+    fVal10 = (stackF_34 + fVal16) * (fPtr11[1] + *fPtr11);
+    fVal9 = (stackF_30 + fVal1) * (fPtr11[3] - fPtr11[2]);
+    fVal8 = (stackF_30 - fVal1) * (fPtr11[3] + fPtr11[2]);
+    fVal6 = fVal8 + fVal9 + fVal10;
+    fVal7 = ((stackF_34 - fVal16) * (*fPtr11 - fPtr11[1]) + fVal6) * 0.5;
+    *fPtr11 = ((stackF_30 + fVal16) * (fPtr11[3] + *fPtr11) + fVal7) - fVal6;
+    fPtr11[1] = ((stackF_30 - fVal16) * (fPtr11[1] + fPtr11[2]) + fVal7) - fVal8;
+    fVal16 = (float)((int32_t)fPtr11[4] + (int32_t)fVal15 + 1);
+    fVal9 = (fVal7 + (stackF_34 + fVal1) * (fPtr11[3] - fVal4)) - fVal9;
+    fPtr11[4] = fVal16;
+    fPtr11[2] = fVal9;
+    fVal10 = (fVal7 + (stackF_34 - fVal1) * (fVal2 - fVal3)) - fVal10;
+    fPtr11[3] = fVal10;
+    if (1000 < (int32_t)fVal16) {
+      fPtr11[4] = 0.0;
+      fVal16 = 1.0 / SQRT(fPtr11[1] * fPtr11[1] +
+                          *fPtr11 * *fPtr11 + fVal9 * fVal9 + fVal10 * fVal10);
+      *fPtr11 = *fPtr11 * fVal16;
+      fPtr11[1] = fPtr11[1] * fVal16;
+      fPtr11[2] = fVal9 * fVal16;
+      fPtr11[3] = fVal10 * fVal16;
       return 0;
     }
-    integerValue14 = 0;
+    iVal14 = 0;
   }
-  return integerValue14;
+  return iVal14;
 }

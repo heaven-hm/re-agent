@@ -3,7 +3,7 @@
  *
  * Name      : WeaponGun_Invoke4
  * Module    : weapon
- * Signature : void WeaponGun_Invoke4(uint32_t parameter1)
+ * Signature : void WeaponGun_Invoke4(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "weapon.h"
 
-void WeaponGun_Invoke4(uint32_t parameter1)
+void WeaponGun_Invoke4(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Game_GetWorld(parameter1,0);
-  DynCube_ListRemove(unsignedValue1);
+  uVal1 = Game_GetWorld(arg1,0);
+  DynCube_ListRemove(uVal1);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Config_GraphicOptionsSetDevice
  * Module    : config
- * Signature : void Config_GraphicOptionsSetDevice(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void Config_GraphicOptionsSetDevice(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,76 +15,76 @@
  */
 #include "config.h"
 
-void Config_GraphicOptionsSetDevice(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void Config_GraphicOptionsSetDevice(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  char *codePointer6;
-  uint8_t **unsignedPointerPointer7;
-  char *codePointer8;
-  uint8_t *stackArrayOfPointers_18 [6];
+  char cVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  char *cPtr6;
+  uint8_t **uPtrPtr7;
+  char *cPtr8;
+  uint8_t *stackPtrArr_18 [6];
 
-  integerValue2 = Script_GetArgInt(parameter3,0);
-  integerValue3 = Config_GetGraphicOptions();
-  unsignedValue4 = 0xffffffff;
-  codePointer6 = &globalData_00567d18 + integerValue2 * 0x404;
+  iVal2 = Script_GetArgInt(arg3,0);
+  iVal3 = Config_GetGraphicOptions();
+  uVal4 = 0xffffffff;
+  cPtr6 = &globalData_00567d18 + iVal2 * 0x404;
   do {
-    codePointer8 = codePointer6;
-    if (unsignedValue4 == 0) break;
-    unsignedValue4 = unsignedValue4 - 1;
-    codePointer8 = codePointer6 + 1;
-    characterValue1 = *codePointer6;
-    codePointer6 = codePointer8;
-  } while (characterValue1 != '\0');
-  unsignedValue4 = ~unsignedValue4;
-  codePointer6 = codePointer8 + -unsignedValue4;
-  codePointer8 = (char *)(integerValue3 + 0x113);
-  for (unsignedValue5 = unsignedValue4 >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-    *(uint32_t *)codePointer8 = *(uint32_t *)codePointer6;
-    codePointer6 = codePointer6 + 4;
-    codePointer8 = codePointer8 + 4;
+    cPtr8 = cPtr6;
+    if (uVal4 == 0) break;
+    uVal4 = uVal4 - 1;
+    cPtr8 = cPtr6 + 1;
+    cVal1 = *cPtr6;
+    cPtr6 = cPtr8;
+  } while (cVal1 != '\0');
+  uVal4 = ~uVal4;
+  cPtr6 = cPtr8 + -uVal4;
+  cPtr8 = (char *)(iVal3 + 0x113);
+  for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+    *(uint32_t *)cPtr8 = *(uint32_t *)cPtr6;
+    cPtr6 = cPtr6 + 4;
+    cPtr8 = cPtr8 + 4;
   }
-  for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *codePointer8 = *codePointer6;
-    codePointer6 = codePointer6 + 1;
-    codePointer8 = codePointer8 + 1;
+  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *cPtr8 = *cPtr6;
+    cPtr6 = cPtr6 + 1;
+    cPtr8 = cPtr8 + 1;
   }
-  integerValue3 = Config_GetGraphicOptions();
-  unsignedValue4 = 0xffffffff;
-  codePointer6 = &globalData_00567c98 + integerValue2 * 0x404;
+  iVal3 = Config_GetGraphicOptions();
+  uVal4 = 0xffffffff;
+  cPtr6 = &globalData_00567c98 + iVal2 * 0x404;
   do {
-    codePointer8 = codePointer6;
-    if (unsignedValue4 == 0) break;
-    unsignedValue4 = unsignedValue4 - 1;
-    codePointer8 = codePointer6 + 1;
-    characterValue1 = *codePointer6;
-    codePointer6 = codePointer8;
-  } while (characterValue1 != '\0');
-  unsignedValue4 = ~unsignedValue4;
-  stackArrayOfPointers_18[0] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  codePointer6 = codePointer8 + -unsignedValue4;
-  codePointer8 = (char *)(integerValue3 + 0x13);
-  for (unsignedValue5 = unsignedValue4 >> 2; unsignedValue5 != 0; unsignedValue5 = unsignedValue5 - 1) {
-    *(uint32_t *)codePointer8 = *(uint32_t *)codePointer6;
-    codePointer6 = codePointer6 + 4;
-    codePointer8 = codePointer8 + 4;
+    cPtr8 = cPtr6;
+    if (uVal4 == 0) break;
+    uVal4 = uVal4 - 1;
+    cPtr8 = cPtr6 + 1;
+    cVal1 = *cPtr6;
+    cPtr6 = cPtr8;
+  } while (cVal1 != '\0');
+  uVal4 = ~uVal4;
+  stackPtrArr_18[0] = (uint8_t *)0x0;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  cPtr6 = cPtr8 + -uVal4;
+  cPtr8 = (char *)(iVal3 + 0x13);
+  for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+    *(uint32_t *)cPtr8 = *(uint32_t *)cPtr6;
+    cPtr6 = cPtr6 + 4;
+    cPtr8 = cPtr8 + 4;
   }
-  stackArrayOfPointers_18[3] = (uint8_t *)0x0;
-  for (unsignedValue4 = unsignedValue4 & 3; unsignedValue4 != 0; unsignedValue4 = unsignedValue4 - 1) {
-    *codePointer8 = *codePointer6;
-    codePointer6 = codePointer6 + 1;
-    codePointer8 = codePointer8 + 1;
+  stackPtrArr_18[3] = (uint8_t *)0x0;
+  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+    *cPtr8 = *cPtr6;
+    cPtr6 = cPtr6 + 1;
+    cPtr8 = cPtr8 + 1;
   }
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer7 = stackArrayOfPointers_18;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *parameter1 = *unsignedPointerPointer7;
-    unsignedPointerPointer7 = unsignedPointerPointer7 + 1;
-    parameter1 = parameter1 + 1;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr7 = stackPtrArr_18;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *arg1 = *uPtrPtr7;
+    uPtrPtr7 = uPtrPtr7 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

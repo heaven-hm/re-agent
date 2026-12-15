@@ -3,7 +3,7 @@
  *
  * Name      : QvmLex_Free
  * Module    : qtask
- * Signature : void QvmLex_Free(int32_t parameter1)
+ * Signature : void QvmLex_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "qtask.h"
 
-void QvmLex_Free(int32_t parameter1)
+void QvmLex_Free(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
 
-  unsignedPointer1 = *(uint32_t **)(parameter1 + 8);
-  for (unsignedPointer2 = (uint32_t *)**(uint32_t **)(parameter1 + 8); unsignedPointer2 != (uint32_t *)0x0;
-      unsignedPointer2 = (uint32_t *)*unsignedPointer2) {
-    List_Remove(unsignedPointer1);
-    Mem_Free(unsignedPointer1);
-    unsignedPointer1 = unsignedPointer2;
+  uPtr1 = *(uint32_t **)(arg1 + 8);
+  for (uPtr2 = (uint32_t *)**(uint32_t **)(arg1 + 8); uPtr2 != (uint32_t *)0x0;
+      uPtr2 = (uint32_t *)*uPtr2) {
+    List_Remove(uPtr1);
+    Mem_Free(uPtr1);
+    uPtr1 = uPtr2;
   }
   return;
 }

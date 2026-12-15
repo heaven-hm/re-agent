@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_LookForTarget
  * Module    : ai
- * Signature : void AICombat_LookForTarget(int32_t parameter1,int32_t parameter2)
+ * Signature : void AICombat_LookForTarget(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "ai.h"
 
-void AICombat_LookForTarget(int32_t parameter1,int32_t parameter2)
+void AICombat_LookForTarget(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint8_t stackArray_18 [24];
+  int32_t iVal1;
+  uint8_t stackArr_18 [24];
 
-  integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  Debug_Log(parameter1,0xffffffff,string_Combat_LookForTarget_005418dc);
-  *(uint32_t *)(parameter1 + 0x3cdc) = 0x3f800000;
-  AICombat_Update(parameter1,integerValue1 + 8);
-  if (*(int32_t *)(parameter1 + 0x3de4) == 0) {
-    HumanAI_EndAction(parameter1,parameter2);
+  iVal1 = *(int32_t *)(arg2 + 0x28);
+  Debug_Log(arg1,0xffffffff,string_Combat_LookForTarget_005418dc);
+  *(uint32_t *)(arg1 + 0x3cdc) = 0x3f800000;
+  AICombat_Update(arg1,iVal1 + 8);
+  if (*(int32_t *)(arg1 + 0x3de4) == 0) {
+    HumanAI_EndAction(arg1,arg2);
     return;
   }
-  HumanAI_GetTargetPos(stackArray_18,parameter1);
-  HumanAI_FaceTo(parameter1,stackArray_18,0x3d0efa35,0);
-  AIAction_SetStep(parameter1,parameter2,*(uint32_t *)(parameter2 + 0x1c),0);
+  HumanAI_GetTargetPos(stackArr_18,arg1);
+  HumanAI_FaceTo(arg1,stackArr_18,0x3d0efa35,0);
+  AIAction_SetStep(arg1,arg2,*(uint32_t *)(arg2 + 0x1c),0);
   return;
 }

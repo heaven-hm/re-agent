@@ -3,7 +3,7 @@
  *
  * Name      : Random_Int
  * Module    : misc
- * Signature : uint32_t Random_Int(uint32_t parameter1,uint32_t parameter2)
+ * Signature : uint32_t Random_Int(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t Random_Int(uint32_t parameter1,uint32_t parameter2)
+uint32_t Random_Int(uint32_t arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Random_Next(parameter1);
-  return unsignedValue1 % parameter2;
+  uVal1 = Random_Next(arg1);
+  return uVal1 % arg2;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_ReadValue
  * Module    : graphstream
- * Signature : void GraphStream_ReadValue(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void GraphStream_ReadValue(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,42 +15,42 @@
  */
 #include "graphstream.h"
 
-void GraphStream_ReadValue(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void GraphStream_ReadValue(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  GraphStream_PeekByte(*parameter1);
-  switch(parameter1[4]) {
+  GraphStream_PeekByte(*arg1);
+  switch(arg1[4]) {
   case 0:
-    GraphStream_ReadByte(*parameter1,parameter2);
+    GraphStream_ReadByte(*arg1,arg2);
     return;
   case 1:
-    GraphStream_ReadByte(*parameter1,parameter2);
+    GraphStream_ReadByte(*arg1,arg2);
     return;
   case 2:
-    GraphStream_ReadShort(*parameter1,parameter2);
+    GraphStream_ReadShort(*arg1,arg2);
     return;
   case 3:
-    GraphStream_ReadShort(*parameter1,parameter2);
+    GraphStream_ReadShort(*arg1,arg2);
     return;
   case 4:
-    GraphStream_ReadInt(*parameter1,parameter2);
+    GraphStream_ReadInt(*arg1,arg2);
     return;
   case 5:
-    GraphStream_ReadInt(*parameter1,parameter2);
+    GraphStream_ReadInt(*arg1,arg2);
     return;
   case 6:
-    GraphStream_ReadFloat(*parameter1,parameter2);
+    GraphStream_ReadFloat(*arg1,arg2);
     return;
   case 7:
-    GraphStream_ReadDouble(*parameter1,parameter2);
+    GraphStream_ReadDouble(*arg1,arg2);
     return;
   case 8:
-    GraphStream_ReadVec3d(*parameter1,parameter2);
+    GraphStream_ReadVec3d(*arg1,arg2);
     return;
   case 9:
-    GraphStream_ReadString(*parameter1,parameter2,parameter3);
+    GraphStream_ReadString(*arg1,arg2,arg3);
     return;
   case 10:
-    GraphStream_ReadBlob(*parameter1,parameter2,parameter3);
+    GraphStream_ReadBlob(*arg1,arg2,arg3);
   }
   return;
 }

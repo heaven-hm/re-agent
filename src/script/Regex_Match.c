@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Match
  * Module    : script
- * Signature : uint32_t Regex_Match(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5)
+ * Signature : uint32_t Regex_Match(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "script.h"
 
-uint32_t Regex_Match(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4, uint32_t parameter5)
+uint32_t Regex_Match(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  int32_t iVal1;
+  uint32_t uVal2;
 
-  integerValue1 = Regex_Compile(&globalData_0093aae0,&globalData_00936280,parameter3);
-  if (integerValue1 == 0) {
+  iVal1 = Regex_Compile(&globalData_0093aae0,&globalData_00936280,arg3);
+  if (iVal1 == 0) {
     return 0;
   }
-  unsignedValue2 = Regex_Run(parameter1,parameter2,parameter4,&globalData_0093aae0,&globalData_00936280,parameter5);
-  return unsignedValue2;
+  uVal2 = Regex_Run(arg1,arg2,arg4,&globalData_0093aae0,&globalData_00936280,arg5);
+  return uVal2;
 }

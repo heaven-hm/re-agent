@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A6C37
  * Module    : unknown
- * Signature : int32_t Unresolved_004A6C37(int32_t parameter1)
+ * Signature : int32_t Unresolved_004A6C37(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004A6C37(int32_t parameter1)
+int32_t Unresolved_004A6C37(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
 
-  integerValue3 = 0;
-  integerValue2 = 0;
-  integerValue4 = 0;
+  iVal3 = 0;
+  iVal2 = 0;
+  iVal4 = 0;
   if (0 < globalData_00c321e0) {
     do {
-      integerValue1 = *(int32_t *)(globalData_00c311dc + integerValue3 * 4);
-      if ((integerValue1 != 0) && ((*(uint32_t *)(integerValue1 + 0xc) & 0x83) != 0)) {
-        if (parameter1 == 1) {
-          integerValue1 = Unresolved_004A6B97(integerValue1);
-          if (integerValue1 != -1) {
-            integerValue2 = integerValue2 + 1;
+      iVal1 = *(int32_t *)(globalData_00c311dc + iVal3 * 4);
+      if ((iVal1 != 0) && ((*(uint32_t *)(iVal1 + 0xc) & 0x83) != 0)) {
+        if (arg1 == 1) {
+          iVal1 = Unresolved_004A6B97(iVal1);
+          if (iVal1 != -1) {
+            iVal2 = iVal2 + 1;
           }
         }
-        else if ((parameter1 == 0) && ((*(uint32_t *)(integerValue1 + 0xc) & 2) != 0)) {
-          integerValue1 = Unresolved_004A6B97(integerValue1);
-          if (integerValue1 == -1) {
-            integerValue4 = -1;
+        else if ((arg1 == 0) && ((*(uint32_t *)(iVal1 + 0xc) & 2) != 0)) {
+          iVal1 = Unresolved_004A6B97(iVal1);
+          if (iVal1 == -1) {
+            iVal4 = -1;
           }
         }
       }
-      integerValue3 = integerValue3 + 1;
-    } while (integerValue3 < globalData_00c321e0);
+      iVal3 = iVal3 + 1;
+    } while (iVal3 < globalData_00c321e0);
   }
-  if (parameter1 != 1) {
-    integerValue2 = integerValue4;
+  if (arg1 != 1) {
+    iVal2 = iVal4;
   }
-  return integerValue2;
+  return iVal2;
 }

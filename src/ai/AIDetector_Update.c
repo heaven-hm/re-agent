@@ -3,7 +3,7 @@
  *
  * Name      : AIDetector_Update
  * Module    : ai
- * Signature : void AIDetector_Update(int32_t parameter1,uint32_t parameter2,int32_t parameter3,int32_t parameter4)
+ * Signature : void AIDetector_Update(int32_t arg1,uint32_t arg2,int32_t arg3,int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,92 +15,92 @@
  */
 #include "ai.h"
 
-void AIDetector_Update(int32_t parameter1,uint32_t parameter2,int32_t parameter3,int32_t parameter4)
+void AIDetector_Update(int32_t arg1,uint32_t arg2,int32_t arg3,int32_t arg4)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  int32_t integerValue7;
-  int32_t integerValue8;
-  int32_t localValue_30;
-  uint32_t localValue_28 [2];
-  uint8_t stackArray_20 [24];
-  int32_t stackIntegerValue_8;
-  uint32_t stackUnsignedValue_4;
+  char cVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
+  int32_t iVal7;
+  int32_t iVal8;
+  int32_t local_30;
+  uint32_t local_28 [2];
+  uint8_t stackArr_20 [24];
+  int32_t stackI_8;
+  uint32_t stackU_4;
 
-  integerValue5 = parameter1;
-  integerValue2 = *globalData_005c8ac0;
-  unsignedValue6 = Flow_GetFrames();
-  unsignedValue6 = unsignedValue6 & 0x80000003;
-  if ((int32_t)unsignedValue6 < 0) {
-    unsignedValue6 = (unsignedValue6 - 1 | 0xfffffffc) + 1;
+  iVal5 = arg1;
+  iVal2 = *globalData_005c8ac0;
+  uVal6 = Flow_GetFrames();
+  uVal6 = uVal6 & 0x80000003;
+  if ((int32_t)uVal6 < 0) {
+    uVal6 = (uVal6 - 1 | 0xfffffffc) + 1;
   }
-  if ((*(uint32_t *)(parameter1 + 0xc) == unsignedValue6) && (parameter1 = 0, 0 < integerValue2)) {
-    localValue_30 = 8;
-    integerValue4 = integerValue5;
+  if ((*(uint32_t *)(arg1 + 0xc) == uVal6) && (arg1 = 0, 0 < iVal2)) {
+    local_30 = 8;
+    iVal4 = iVal5;
     do {
-      integerValue7 = integerValue4 + 0x30;
-      integerValue3 = *(int32_t *)(localValue_30 + (int32_t)globalData_005c8ac0);
-      if (integerValue3 == parameter3) {
-        characterValue1 = *(char *)(integerValue4 + 0x5a);
+      iVal7 = iVal4 + 0x30;
+      iVal3 = *(int32_t *)(local_30 + (int32_t)globalData_005c8ac0);
+      if (iVal3 == arg3) {
+        cVal1 = *(char *)(iVal4 + 0x5a);
 joined_r0x0048989e:
-        if (characterValue1 != '\0') {
-          AIDetector_RemoveSlot(integerValue7);
+        if (cVal1 != '\0') {
+          AIDetector_RemoveSlot(iVal7);
         }
       }
       else {
-        unsignedValue6 = AIDetection_GetEvent1();
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue3 + 0x1c)])
-                  (integerValue3,localValue_28);
-        if (((char)((uint32_t)stackUnsignedValue_4 >> 8) == '\0') || ((localValue_28[0] & *(uint32_t *)(integerValue5 + 0x14)) == 0))
+        uVal6 = AIDetection_GetEvent1();
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c)])
+                  (iVal3,local_28);
+        if (((char)((uint32_t)stackU_4 >> 8) == '\0') || ((local_28[0] & *(uint32_t *)(iVal5 + 0x14)) == 0))
         {
 label_00489890:
-          characterValue1 = *(char *)(integerValue4 + 0x5a);
+          cVal1 = *(char *)(iVal4 + 0x5a);
           goto joined_r0x0048989e;
         }
-        unsignedValue6 = *(uint32_t *)(integerValue5 + 0x10);
-        if (stackIntegerValue_8 != parameter4) {
-          if ((unsignedValue6 & 0xc) != 0) {
-            if ((char)stackUnsignedValue_4 == '\0') {
-              unsignedValue6 = unsignedValue6 & 8;
+        uVal6 = *(uint32_t *)(iVal5 + 0x10);
+        if (stackI_8 != arg4) {
+          if ((uVal6 & 0xc) != 0) {
+            if ((char)stackU_4 == '\0') {
+              uVal6 = uVal6 & 8;
             }
             else {
-              unsignedValue6 = unsignedValue6 & 4;
+              uVal6 = uVal6 & 4;
             }
-            if (unsignedValue6 != 0) {
-              integerValue8 = integerValue5 + 0x18;
+            if (uVal6 != 0) {
+              iVal8 = iVal5 + 0x18;
               goto label_0048983b;
             }
           }
           goto label_00489890;
         }
-        if ((unsignedValue6 & 3) == 0) goto label_00489890;
-        if ((char)stackUnsignedValue_4 == '\0') {
-          if ((unsignedValue6 & 2) != 0) {
-            integerValue8 = integerValue5 + 0x24;
+        if ((uVal6 & 3) == 0) goto label_00489890;
+        if ((char)stackU_4 == '\0') {
+          if ((uVal6 & 2) != 0) {
+            iVal8 = iVal5 + 0x24;
             goto label_0048983b;
           }
           goto label_00489890;
         }
-        if ((unsignedValue6 & 1) == 0) goto label_00489890;
-        integerValue8 = integerValue5 + 0x24;
+        if ((uVal6 & 1) == 0) goto label_00489890;
+        iVal8 = iVal5 + 0x24;
 label_0048983b:
-        if (*(char *)(integerValue4 + 0x5a) == '\0') {
-          AIDetector_AddSlot(integerValue5,integerValue8,integerValue3,parameter1);
+        if (*(char *)(iVal4 + 0x5a) == '\0') {
+          AIDetector_AddSlot(iVal5,iVal8,iVal3,arg1);
         }
-        else if (**(int32_t **)(integerValue4 + 0x38) != integerValue3) {
-          AIDetector_RemoveSlot(integerValue7);
-          AIDetector_AddSlot(integerValue5,integerValue8,integerValue3,parameter1);
+        else if (**(int32_t **)(iVal4 + 0x38) != iVal3) {
+          AIDetector_RemoveSlot(iVal7);
+          AIDetector_AddSlot(iVal5,iVal8,iVal3,arg1);
         }
-        AIDetector_UpdateSlot(integerValue5,integerValue7,stackArray_20,parameter2,parameter3);
+        AIDetector_UpdateSlot(iVal5,iVal7,stackArr_20,arg2,arg3);
       }
-      parameter1 = parameter1 + 1;
-      localValue_30 = localValue_30 + 4;
-      integerValue4 = integerValue7;
-    } while (parameter1 < integerValue2);
+      arg1 = arg1 + 1;
+      local_30 = local_30 + 4;
+      iVal4 = iVal7;
+    } while (arg1 < iVal2);
   }
   return;
 }

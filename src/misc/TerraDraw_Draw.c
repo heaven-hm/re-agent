@@ -3,7 +3,7 @@
  *
  * Name      : TerraDraw_Draw
  * Module    : misc
- * Signature : void TerraDraw_Draw(int32_t parameter1)
+ * Signature : void TerraDraw_Draw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "misc.h"
 
-void TerraDraw_Draw(int32_t parameter1)
+void TerraDraw_Draw(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
   if (globalData_0054d9a2 != 0) {
-    unsignedValue1 = Viewport_GetCurrent();
-    unsignedValue1 = Viewport_GetDrawWorld(unsignedValue1);
-    unsignedValue1 = Viewport_GetCurrent(unsignedValue1);
-    unsignedValue1 = Viewport_GetLists(unsignedValue1);
-    QCube_Render(*(uint32_t *)(parameter1 + 0x20),unsignedValue1);
+    uVal1 = Viewport_GetCurrent();
+    uVal1 = Viewport_GetDrawWorld(uVal1);
+    uVal1 = Viewport_GetCurrent(uVal1);
+    uVal1 = Viewport_GetLists(uVal1);
+    QCube_Render(*(uint32_t *)(arg1 + 0x20),uVal1);
   }
   return;
 }

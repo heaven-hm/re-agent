@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC825
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AC825(int32_t parameter1,int32_t parameter2)
+ * Signature : uint32_t Unresolved_004AC825(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AC825(int32_t parameter1,int32_t parameter2)
+uint32_t Unresolved_004AC825(int32_t arg1,int32_t arg2)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  uint8_t byteValue3;
-  int32_t integerValue4;
-  uint32_t *unsignedPointer5;
-  uint32_t localValue_8;
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  uint8_t bVal3;
+  int32_t iVal4;
+  uint32_t *uPtr5;
+  uint32_t local_8;
 
-  localValue_8 = 0;
-  unsignedPointer1 = (uint32_t *)(parameter1 + (parameter2 / 0x20) * 4);
-  byteValue3 = 0x1f - (char)(parameter2 % 0x20);
-  if (((*unsignedPointer1 & 1 << (byteValue3 & 0x1f)) != 0) &&
-     (integerValue2 = Unresolved_004AC786(parameter1,parameter2 + 1), integerValue2 == 0)) {
-    localValue_8 = Unresolved_004AC7CF(parameter1,parameter2 + -1);
+  local_8 = 0;
+  uPtr1 = (uint32_t *)(arg1 + (arg2 / 0x20) * 4);
+  bVal3 = 0x1f - (char)(arg2 % 0x20);
+  if (((*uPtr1 & 1 << (bVal3 & 0x1f)) != 0) &&
+     (iVal2 = Unresolved_004AC786(arg1,arg2 + 1), iVal2 == 0)) {
+    local_8 = Unresolved_004AC7CF(arg1,arg2 + -1);
   }
-  *unsignedPointer1 = *unsignedPointer1 & -1 << (byteValue3 & 0x1f);
-  integerValue2 = parameter2 / 0x20 + 1;
-  if (integerValue2 < 3) {
-    unsignedPointer5 = (uint32_t *)(parameter1 + integerValue2 * 4);
-    for (integerValue4 = 3 - integerValue2; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-      *unsignedPointer5 = 0;
-      unsignedPointer5 = unsignedPointer5 + 1;
+  *uPtr1 = *uPtr1 & -1 << (bVal3 & 0x1f);
+  iVal2 = arg2 / 0x20 + 1;
+  if (iVal2 < 3) {
+    uPtr5 = (uint32_t *)(arg1 + iVal2 * 4);
+    for (iVal4 = 3 - iVal2; iVal4 != 0; iVal4 = iVal4 + -1) {
+      *uPtr5 = 0;
+      uPtr5 = uPtr5 + 1;
     }
   }
-  return localValue_8;
+  return local_8;
 }

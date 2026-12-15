@@ -17,16 +17,17 @@
 
 void FlashBang_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
 
   globalData_00540914 = QTask_UnableToAllocateEven(0);
-  unsignedValue1 = Task_GetRootType(4,0);
-  unsignedValue1 = TaskType_New(string_FlashBang_00540924,0x48,unsignedValue1);
-  globalData_005c1144 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,FlashBang_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c1144) & 0xFFFFULL))),1,FlashBang_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c1144) & 0xFFFFULL))),2,Task_Nothing);
+  uVal1 = Task_GetRootType(4,0);
+  uVal1 = TaskType_New(string_FlashBang_00540924,0x48,uVal1);
+  globalData_005c1144 = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,0,FlashBang_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c1144) & 0xFFFFULL))),1,FlashBang_Run);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005c1144) & 0xFFFFULL))),2,Task_Nothing);
   globalData_005c1148 = Game_AddTexture(string_burn1_tex_00540918);
   globalData_005c114c = Game_AddSprite(string_smoke1_spr_0053c13c);
   return;

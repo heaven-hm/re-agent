@@ -17,13 +17,13 @@
 
 void GlowTask_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  globalData_0054da50 = TaskType_New(string_GlowTask_0054da54,0x20,unsignedValue1);
-  unsignedValue1 = Screen_GetDrawEvent(GlowTask_Draw);
-  QTask_TriggerEvent(globalData_0054da50,unsignedValue1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054da50) & 0xFFFFULL))),2,Task_Nothing);
+  uVal1 = Task_GetRootType(0,0);
+  globalData_0054da50 = TaskType_New(string_GlowTask_0054da54,0x20,uVal1);
+  uVal1 = Screen_GetDrawEvent(GlowTask_Draw);
+  QTask_TriggerEvent(globalData_0054da50,uVal1);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054da50) & 0xFFFFULL))),2,Task_Nothing);
   return;
 }

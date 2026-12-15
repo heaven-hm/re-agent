@@ -3,7 +3,7 @@
  *
  * Name      : AsciiBox_Wrap
  * Module    : menu
- * Signature : int32_t AsciiBox_Wrap(uint32_t parameter1,uint32_t parameter2,char *parameter3,int32_t parameter4)
+ * Signature : int32_t AsciiBox_Wrap(uint32_t arg1,uint32_t arg2,char *arg3,int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,51 +15,51 @@
  */
 #include "menu.h"
 
-int32_t AsciiBox_Wrap(uint32_t parameter1,uint32_t parameter2,char *parameter3,int32_t parameter4)
+int32_t AsciiBox_Wrap(uint32_t arg1,uint32_t arg2,char *arg3,int32_t arg4)
 {
-  char characterValue1;
-  char *codePointer2;
-  int32_t integerValue3;
-  char *codePointer4;
-  int32_t localValue_4;
+  char cVal1;
+  char *cPtr2;
+  int32_t iVal3;
+  char *cPtr4;
+  int32_t local_4;
 
-  localValue_4 = 0;
-  if (parameter3 == (char *)0x0) {
+  local_4 = 0;
+  if (arg3 == (char *)0x0) {
     return 0;
   }
-  characterValue1 = *parameter3;
-  codePointer4 = parameter3;
-  while (codePointer2 = codePointer4, characterValue1 != '\0') {
-    while ((((characterValue1 != '\0' && (characterValue1 != ' ')) && (characterValue1 != '\t')) && (characterValue1 != '\n'))) {
-      characterValue1 = codePointer2[1];
-      codePointer2 = codePointer2 + 1;
+  cVal1 = *arg3;
+  cPtr4 = arg3;
+  while (cPtr2 = cPtr4, cVal1 != '\0') {
+    while ((((cVal1 != '\0' && (cVal1 != ' ')) && (cVal1 != '\t')) && (cVal1 != '\n'))) {
+      cVal1 = cPtr2[1];
+      cPtr2 = cPtr2 + 1;
     }
-    characterValue1 = *codePointer2;
-    *codePointer2 = '\0';
-    Text_SetString(parameter1,parameter3);
-    *codePointer2 = characterValue1;
-    integerValue3 = Text_GetWidth(parameter1);
-    if ((parameter4 < integerValue3) && (codePointer4 != parameter3)) {
-      codePointer4[-1] = '\0';
-      localValue_4 = localValue_4 + 1;
-      parameter3 = codePointer4;
+    cVal1 = *cPtr2;
+    *cPtr2 = '\0';
+    Text_SetString(arg1,arg3);
+    *cPtr2 = cVal1;
+    iVal3 = Text_GetWidth(arg1);
+    if ((arg4 < iVal3) && (cPtr4 != arg3)) {
+      cPtr4[-1] = '\0';
+      local_4 = local_4 + 1;
+      arg3 = cPtr4;
     }
-    switch(*codePointer2) {
+    switch(*cPtr2) {
     case '\0':
-      localValue_4 = localValue_4 + 1;
-      codePointer4 = codePointer2;
+      local_4 = local_4 + 1;
+      cPtr4 = cPtr2;
       break;
     case '\t':
     case ' ':
-      codePointer4 = codePointer2 + 1;
+      cPtr4 = cPtr2 + 1;
       break;
     case '\n':
-      parameter3 = codePointer2 + 1;
-      localValue_4 = localValue_4 + 1;
-      *codePointer2 = '\0';
-      codePointer4 = parameter3;
+      arg3 = cPtr2 + 1;
+      local_4 = local_4 + 1;
+      *cPtr2 = '\0';
+      cPtr4 = arg3;
     }
-    characterValue1 = *codePointer4;
+    cVal1 = *cPtr4;
   }
-  return localValue_4;
+  return local_4;
 }

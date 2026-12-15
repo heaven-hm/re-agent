@@ -3,7 +3,7 @@
  *
  * Name      : Fog_Compute
  * Module    : misc
- * Signature : void Fog_Compute(float *parameter1,uint32_t parameter2,float parameter3,float parameter4,int32_t parameter5, uint32_t parameter6)
+ * Signature : void Fog_Compute(float *arg1,uint32_t arg2,float arg3,float arg4,int32_t arg5, uint32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "misc.h"
 
-void Fog_Compute(float *parameter1,uint32_t parameter2,float parameter3,float parameter4,int32_t parameter5, uint32_t parameter6)
+void Fog_Compute(float *arg1,uint32_t arg2,float arg3,float arg4,int32_t arg5, uint32_t arg6)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  uint8_t localValue_c [12];
+  float fVal1;
+  int32_t iVal2;
+  uint8_t local_c [12];
 
-  if (parameter5 == 0) {
-    Haze_GetVisible(&parameter5,&parameter6);
+  if (arg5 == 0) {
+    Haze_GetVisible(&arg5,&arg6);
   }
-  Haze_GetFog(localValue_c,parameter1,&globalData_00bcab08,parameter2,parameter5,parameter6);
-  floatValue1 = globalData_00bcab20 * 0.83 + 0.17;
-  if (floatValue1 < 1.0) {
-    parameter3 = floatValue1 * parameter3;
+  Haze_GetFog(local_c,arg1,&globalData_00bcab08,arg2,arg5,arg6);
+  fVal1 = globalData_00bcab20 * 0.83 + 0.17;
+  if (fVal1 < 1.0) {
+    arg3 = fVal1 * arg3;
   }
-  *parameter1 = *parameter1 * 1.5258789e-05;
-  integerValue2 = Float_Log2(parameter3);
-  floatValue1 = ((float)integerValue2 - 130.0) * parameter4 * 1.5258789e-05 + *parameter1;
-  *parameter1 = floatValue1;
-  if (0.0 <= floatValue1) {
-    if (floatValue1 <= 1.0) {
-      *parameter1 = floatValue1;
+  *arg1 = *arg1 * 1.5258789e-05;
+  iVal2 = Float_Log2(arg3);
+  fVal1 = ((float)iVal2 - 130.0) * arg4 * 1.5258789e-05 + *arg1;
+  *arg1 = fVal1;
+  if (0.0 <= fVal1) {
+    if (fVal1 <= 1.0) {
+      *arg1 = fVal1;
       return;
     }
-    *parameter1 = 1.0;
+    *arg1 = 1.0;
     return;
   }
-  *parameter1 = 0.0;
+  *arg1 = 0.0;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC6FD
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AC6FD(uint32_t parameter1)
+ * Signature : uint32_t Unresolved_004AC6FD(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AC6FD(uint32_t parameter1)
+uint32_t Unresolved_004AC6FD(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
-  uint32_t unsignedValue2;
+  uint32_t uVal1;
+  uint32_t uVal2;
 
-  unsignedValue1 = (uint32_t)((parameter1 & 0x10) != 0);
-  if ((parameter1 & 8) != 0) {
-    unsignedValue1 = unsignedValue1 | 4;
+  uVal1 = (uint32_t)((arg1 & 0x10) != 0);
+  if ((arg1 & 8) != 0) {
+    uVal1 = uVal1 | 4;
   }
-  if ((parameter1 & 4) != 0) {
-    unsignedValue1 = unsignedValue1 | 8;
+  if ((arg1 & 4) != 0) {
+    uVal1 = uVal1 | 8;
   }
-  if ((parameter1 & 2) != 0) {
-    unsignedValue1 = unsignedValue1 | 0x10;
+  if ((arg1 & 2) != 0) {
+    uVal1 = uVal1 | 0x10;
   }
-  if ((parameter1 & 1) != 0) {
-    unsignedValue1 = unsignedValue1 | 0x20;
+  if ((arg1 & 1) != 0) {
+    uVal1 = uVal1 | 0x20;
   }
-  if ((parameter1 & 0x80000) != 0) {
-    unsignedValue1 = unsignedValue1 | 2;
+  if ((arg1 & 0x80000) != 0) {
+    uVal1 = uVal1 | 2;
   }
-  unsignedValue2 = parameter1 & 0x300;
-  if (unsignedValue2 != 0) {
-    if (unsignedValue2 == 0x100) {
-      unsignedValue1 = unsignedValue1 | 0x400;
+  uVal2 = arg1 & 0x300;
+  if (uVal2 != 0) {
+    if (uVal2 == 0x100) {
+      uVal1 = uVal1 | 0x400;
     }
-    else if (unsignedValue2 == 0x200) {
-      unsignedValue1 = unsignedValue1 | 0x800;
+    else if (uVal2 == 0x200) {
+      uVal1 = uVal1 | 0x800;
     }
-    else if (unsignedValue2 == 0x300) {
-      unsignedValue1 = unsignedValue1 | 0xc00;
+    else if (uVal2 == 0x300) {
+      uVal1 = uVal1 | 0xc00;
     }
   }
-  if ((parameter1 & 0x30000) == 0) {
-    unsignedValue1 = unsignedValue1 | 0x300;
+  if ((arg1 & 0x30000) == 0) {
+    uVal1 = uVal1 | 0x300;
   }
-  else if ((parameter1 & 0x30000) == 0x10000) {
-    unsignedValue1 = unsignedValue1 | 0x200;
+  else if ((arg1 & 0x30000) == 0x10000) {
+    uVal1 = uVal1 | 0x200;
   }
-  if ((parameter1 & 0x40000) != 0) {
-    unsignedValue1 = unsignedValue1 | 0x1000;
+  if ((arg1 & 0x40000) != 0) {
+    uVal1 = uVal1 | 0x1000;
   }
-  return unsignedValue1;
+  return uVal1;
 }

@@ -17,11 +17,11 @@
 
 uint8_t ** Unresolved_004AB599(void)
 {
-  bool byteValue1;
+  bool bVal1;
   int32_t *lpAddress;
-  LPVOID pointerValue2;
-  uint8_t **unsignedPointerPointer3;
-  int32_t integerValue4;
+  LPVOID ptrVal2;
+  uint8_t **uPtrPtr3;
+  int32_t iVal4;
   uint8_t **lpMem;
 
   if (globalData_005446c0 == -1) {
@@ -35,8 +35,8 @@ uint8_t ** Unresolved_004AB599(void)
   }
   lpAddress = VirtualAlloc((LPVOID)0x0,0x400000,0x2000,4);
   if (lpAddress != (int32_t *)0x0) {
-    pointerValue2 = VirtualAlloc(lpAddress,0x10000,0x1000,4);
-    if (pointerValue2 != (LPVOID)0x0) {
+    ptrVal2 = VirtualAlloc(lpAddress,0x10000,0x1000,4);
+    if (ptrVal2 != (LPVOID)0x0) {
       if (lpMem == &globalPointer_LOOP_005446b0) {
         if (globalPointer_LOOP_005446b0 == (uint8_t *)0x0) {
           globalPointer_LOOP_005446b0 = (uint8_t *)&globalPointer_LOOP_005446b0;
@@ -52,18 +52,18 @@ uint8_t ** Unresolved_004AB599(void)
         *(uint8_t ***)lpMem[1] = lpMem;
       }
       lpMem[5] = (uint8_t *)(lpAddress + 0x100000);
-      unsignedPointerPointer3 = lpMem + 6;
+      uPtrPtr3 = lpMem + 6;
       lpMem[3] = (uint8_t *)(lpMem + 0x26);
       lpMem[4] = (uint8_t *)lpAddress;
-      lpMem[2] = (uint8_t *)unsignedPointerPointer3;
-      integerValue4 = 0;
+      lpMem[2] = (uint8_t *)uPtrPtr3;
+      iVal4 = 0;
       do {
-        byteValue1 = 0xf < integerValue4;
-        integerValue4 = integerValue4 + 1;
-        *unsignedPointerPointer3 = (uint8_t *)((byteValue1 - 1 & 0xf1) - 1);
-        unsignedPointerPointer3[1] = (uint8_t *)0xf1;
-        unsignedPointerPointer3 = unsignedPointerPointer3 + 2;
-      } while (integerValue4 < 0x400);
+        bVal1 = 0xf < iVal4;
+        iVal4 = iVal4 + 1;
+        *uPtrPtr3 = (uint8_t *)((bVal1 - 1 & 0xf1) - 1);
+        uPtrPtr3[1] = (uint8_t *)0xf1;
+        uPtrPtr3 = uPtrPtr3 + 2;
+      } while (iVal4 < 0x400);
       Unresolved_004ACD10(lpAddress,0,0x10000);
       for (; lpAddress < lpMem[4] + 0x10000; lpAddress = lpAddress + 0x400) {
         *(uint8_t *)(lpAddress + 0x3e) = 0xff;

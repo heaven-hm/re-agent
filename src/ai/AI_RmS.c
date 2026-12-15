@@ -3,7 +3,7 @@
  *
  * Name      : AI_RmS
  * Module    : ai
- * Signature : void AI_RmS(uint32_t *parameter1)
+ * Signature : void AI_RmS(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.375, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,95 +15,95 @@
  */
 #include "ai.h"
 
-void AI_RmS(uint32_t *parameter1)
+void AI_RmS(uint32_t *arg1)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  char characterValue4;
-  double *doublePointer5;
-  double *doublePointer6;
-  float *floatPointer7;
-  uint32_t unsignedValue8;
-  int16_t shortValue9;
-  uint8_t *unsignedPointer10;
-  uint32_t unsignedValue11;
-  int32_t integerValue12;
-  char *codePointer13;
-  float localValue_120;
-  float localValue_11c;
-  float localValue_118;
-  uint64_t localValue_114;
-  float localValue_10c;
-  float localValue_108;
-  float localValue_104;
-  uint8_t localValue_100 [256];
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  char cVal4;
+  double *dPtr5;
+  double *dPtr6;
+  float *fPtr7;
+  uint32_t uVal8;
+  int16_t sVal9;
+  uint8_t *uPtr10;
+  uint32_t uVal11;
+  int32_t iVal12;
+  char *cPtr13;
+  float local_120;
+  float local_11c;
+  float local_118;
+  uint64_t local_114;
+  float local_10c;
+  float local_108;
+  float local_104;
+  uint8_t local_100 [256];
 
-  doublePointer5 = (double *)parameter1[3];
-  doublePointer6 = (double *)*parameter1;
-  floatValue1 = (float)((long double)*doublePointer5 - (long double)*doublePointer6);
-  floatValue2 = (float)((long double)doublePointer5[1] - (long double)doublePointer6[1]);
-  floatValue3 = (float)((long double)doublePointer5[2] - (long double)doublePointer6[2]);
-  floatPointer7 = (float *)parameter1[1];
-  localValue_120 = floatValue1 * *floatPointer7 + floatValue2 * floatPointer7[3] + floatValue3 * floatPointer7[6];
-  localValue_11c = floatValue1 * floatPointer7[1] + floatValue2 * floatPointer7[4] + floatValue3 * floatPointer7[7];
-  localValue_114 = ((uint64_t)(((uint64_t)(localValue_11c) << 32) | ((uint64_t)(localValue_120) & 0xFFFFFFFFULL)));
-  localValue_118 = floatValue1 * floatPointer7[2] + floatValue2 * floatPointer7[5] + floatValue3 * floatPointer7[8];
-  localValue_10c = localValue_118;
+  dPtr5 = (double *)arg1[3];
+  dPtr6 = (double *)*arg1;
+  fVal1 = (float)((long double)*dPtr5 - (long double)*dPtr6);
+  fVal2 = (float)((long double)dPtr5[1] - (long double)dPtr6[1]);
+  fVal3 = (float)((long double)dPtr5[2] - (long double)dPtr6[2]);
+  fPtr7 = (float *)arg1[1];
+  local_120 = fVal1 * *fPtr7 + fVal2 * fPtr7[3] + fVal3 * fPtr7[6];
+  local_11c = fVal1 * fPtr7[1] + fVal2 * fPtr7[4] + fVal3 * fPtr7[7];
+  local_114 = ((uint64_t)(((uint64_t)(local_11c) << 32) | ((uint64_t)(local_120) & 0xFFFFFFFFULL)));
+  local_118 = fVal1 * fPtr7[2] + fVal2 * fPtr7[5] + fVal3 * fPtr7[8];
+  local_10c = local_118;
   ComputerRes_Get();
-  ComputerObject_Project(&localValue_108,&localValue_120,parameter1);
-  shortValue9 = ComputerMap_GetZoom();
-  if (shortValue9 == 1) {
-    integerValue12 = -1;
-    codePointer13 = (char *)parameter1[9];
+  ComputerObject_Project(&local_108,&local_120,arg1);
+  sVal9 = ComputerMap_GetZoom();
+  if (sVal9 == 1) {
+    iVal12 = -1;
+    cPtr13 = (char *)arg1[9];
     do {
-      if (integerValue12 == 0) break;
-      integerValue12 = integerValue12 + -1;
-      characterValue4 = *codePointer13;
-      codePointer13 = codePointer13 + 1;
-    } while (characterValue4 != '\0');
-    if (integerValue12 != -2) {
-      integerValue12 = Resource_Find((char *)parameter1[9]);
-      if (integerValue12 == 0) {
-        Game_DataSymbolLoad(localValue_100,string_RM_s_00539ac8,parameter1[9]);
-        unsignedPointer10 = localValue_100;
+      if (iVal12 == 0) break;
+      iVal12 = iVal12 + -1;
+      cVal4 = *cPtr13;
+      cPtr13 = cPtr13 + 1;
+    } while (cVal4 != '\0');
+    if (iVal12 != -2) {
+      iVal12 = Resource_Find((char *)arg1[9]);
+      if (iVal12 == 0) {
+        Game_DataSymbolLoad(local_100,string_RM_s_00539ac8,arg1[9]);
+        uPtr10 = local_100;
       }
       else {
-        unsignedPointer10 = (uint8_t *)Resource_Load(parameter1[9],0);
+        uPtr10 = (uint8_t *)Resource_Load(arg1[9],0);
       }
-      unsignedValue11 = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font4_fnt_0053b550,0);
-      igi_subpiece32((const void *)&(localValue_114), 0) = (uint32_t)(int64_t)ROUND(localValue_104);
-      unsignedValue8 = (uint32_t)localValue_114;
-      localValue_114 = (int64_t)ROUND(localValue_108);
-      Computer_DrawWrapped((uint32_t)localValue_114,unsignedValue8,0x44051eb8,0x80,0x80,unsignedPointer10,unsignedValue11);
+      uVal11 = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font4_fnt_0053b550,0);
+      igi_subpiece32((const void *)&(local_114), 0) = (uint32_t)(int64_t)ROUND(local_104);
+      uVal8 = (uint32_t)local_114;
+      local_114 = (int64_t)ROUND(local_108);
+      Computer_DrawWrapped((uint32_t)local_114,uVal8,0x44051eb8,0x80,0x80,uPtr10,uVal11);
       return;
     }
   }
   else {
-    shortValue9 = ComputerMap_GetZoom();
-    if (1 < shortValue9) {
-      integerValue12 = -1;
-      codePointer13 = (char *)parameter1[10];
+    sVal9 = ComputerMap_GetZoom();
+    if (1 < sVal9) {
+      iVal12 = -1;
+      cPtr13 = (char *)arg1[10];
       do {
-        if (integerValue12 == 0) break;
-        integerValue12 = integerValue12 + -1;
-        characterValue4 = *codePointer13;
-        codePointer13 = codePointer13 + 1;
-      } while (characterValue4 != '\0');
-      if (integerValue12 != -2) {
-        integerValue12 = Resource_Find((char *)parameter1[10]);
-        if (integerValue12 == 0) {
-          Game_DataSymbolLoad(localValue_100,string_RM_s_00539ac8,parameter1[10]);
-          unsignedPointer10 = localValue_100;
+        if (iVal12 == 0) break;
+        iVal12 = iVal12 + -1;
+        cVal4 = *cPtr13;
+        cPtr13 = cPtr13 + 1;
+      } while (cVal4 != '\0');
+      if (iVal12 != -2) {
+        iVal12 = Resource_Find((char *)arg1[10]);
+        if (iVal12 == 0) {
+          Game_DataSymbolLoad(local_100,string_RM_s_00539ac8,arg1[10]);
+          uPtr10 = local_100;
         }
         else {
-          unsignedPointer10 = (uint8_t *)Resource_Load(parameter1[10],0);
+          uPtr10 = (uint8_t *)Resource_Load(arg1[10],0);
         }
-        unsignedValue11 = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font4_fnt_0053b550,0);
-        igi_subpiece32((const void *)&(localValue_114), 0) = (uint32_t)(int64_t)ROUND(localValue_104);
-        unsignedValue8 = (uint32_t)localValue_114;
-        localValue_114 = (int64_t)ROUND(localValue_108);
-        Computer_DrawWrapped((uint32_t)localValue_114,unsignedValue8,0x44051eb8,0x80,0x80,unsignedPointer10,unsignedValue11);
+        uVal11 = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font4_fnt_0053b550,0);
+        igi_subpiece32((const void *)&(local_114), 0) = (uint32_t)(int64_t)ROUND(local_104);
+        uVal8 = (uint32_t)local_114;
+        local_114 = (int64_t)ROUND(local_108);
+        Computer_DrawWrapped((uint32_t)local_114,uVal8,0x44051eb8,0x80,0x80,uPtr10,uVal11);
       }
     }
   }

@@ -3,7 +3,7 @@
  *
  * Name      : Task_FindPrev
  * Module    : qtask
- * Signature : int32_t Task_FindPrev(int32_t parameter1,int16_t parameter2)
+ * Signature : int32_t Task_FindPrev(int32_t arg1,int16_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "qtask.h"
 
-int32_t Task_FindPrev(int32_t parameter1,int16_t parameter2)
+int32_t Task_FindPrev(int32_t arg1,int16_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  integerValue1 = *(int32_t *)(parameter1 + 4);
-  if (integerValue1 != 0) {
-    integerValue2 = *(int32_t *)(integerValue1 + 4);
-    while (integerValue2 != 0) {
-      if (integerValue1 == 0) {
+  iVal1 = *(int32_t *)(arg1 + 4);
+  if (iVal1 != 0) {
+    iVal2 = *(int32_t *)(iVal1 + 4);
+    while (iVal2 != 0) {
+      if (iVal1 == 0) {
         return 0;
       }
-      if (*(int16_t *)(integerValue1 + 0x1c) == parameter2) {
-        return integerValue1;
+      if (*(int16_t *)(iVal1 + 0x1c) == arg2) {
+        return iVal1;
       }
-      integerValue1 = *(int32_t *)(integerValue1 + 4);
-      if (integerValue1 == 0) {
+      iVal1 = *(int32_t *)(iVal1 + 4);
+      if (iVal1 == 0) {
         return 0;
       }
-      integerValue2 = *(int32_t *)(integerValue1 + 4);
+      iVal2 = *(int32_t *)(iVal1 + 4);
     }
   }
   return 0;

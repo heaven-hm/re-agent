@@ -17,30 +17,30 @@
 
 void Mem_Shutdown(void)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
-  uint8_t *unsignedPointer4;
-  int32_t integerValue5;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
+  uint8_t *uPtr4;
+  int32_t iVal5;
 
-  integerValue5 = 0;
+  iVal5 = 0;
   Debug_Log();
-  unsignedPointer3 = (uint32_t *)*globalData_00a960f0;
-  unsignedPointer2 = globalData_00a960f0;
-  while (unsignedPointer1 = unsignedPointer3, unsignedPointer1 != (uint32_t *)0x0) {
-    Mem_Free(unsignedPointer2[2]);
-    integerValue5 = integerValue5 + 1;
-    unsignedPointer2 = unsignedPointer1;
-    unsignedPointer3 = (uint32_t *)*unsignedPointer1;
+  uPtr3 = (uint32_t *)*globalData_00a960f0;
+  uPtr2 = globalData_00a960f0;
+  while (uPtr1 = uPtr3, uPtr1 != (uint32_t *)0x0) {
+    Mem_Free(uPtr2[2]);
+    iVal5 = iVal5 + 1;
+    uPtr2 = uPtr1;
+    uPtr3 = (uint32_t *)*uPtr1;
   }
   globalData_009422fc = 0;
   Mem_ClearMode();
-  if (integerValue5 != 0) {
-    unsignedPointer4 = &globalData_00567c74;
-    if (integerValue5 != 1) {
-      unsignedPointer4 = &globalData_00541078;
+  if (iVal5 != 0) {
+    uPtr4 = &globalData_00567c74;
+    if (iVal5 != 1) {
+      uPtr4 = &globalData_00541078;
     }
-    Warning_Show(string_d_block_s_of_memory_have_not_be_00546e0c,integerValue5,unsignedPointer4);
+    Warning_Show(string_d_block_s_of_memory_have_not_be_00546e0c,iVal5,uPtr4);
   }
   if (globalData_00942300 != 0) {
     Warning_Show(string_Internal_memory_allocator_incons_00546dd4,globalData_00942300);

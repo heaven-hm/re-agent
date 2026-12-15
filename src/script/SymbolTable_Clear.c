@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Clear
  * Module    : script
- * Signature : void SymbolTable_Clear(int32_t *parameter1)
+ * Signature : void SymbolTable_Clear(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "script.h"
 
-void SymbolTable_Clear(int32_t *parameter1)
+void SymbolTable_Clear(int32_t *arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  int32_t integerValue3;
-  uint32_t localValue_4;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  int32_t iVal3;
+  uint32_t local_4;
 
-  integerValue3 = 0;
-  localValue_4 = 0;
-  if (parameter1[1] != 0) {
+  iVal3 = 0;
+  local_4 = 0;
+  if (arg1[1] != 0) {
     do {
-      unsignedPointer1 = *(uint32_t **)(integerValue3 + *parameter1);
-      for (unsignedPointer2 = (uint32_t *)**(uint32_t **)(integerValue3 + *parameter1); unsignedPointer2 != (uint32_t *)0x0;
-          unsignedPointer2 = (uint32_t *)*unsignedPointer2) {
-        List_Remove(unsignedPointer1);
-        if (unsignedPointer1[3] != 0) {
-          Mem_Free(unsignedPointer1[3]);
-          unsignedPointer1[3] = 0;
+      uPtr1 = *(uint32_t **)(iVal3 + *arg1);
+      for (uPtr2 = (uint32_t *)**(uint32_t **)(iVal3 + *arg1); uPtr2 != (uint32_t *)0x0;
+          uPtr2 = (uint32_t *)*uPtr2) {
+        List_Remove(uPtr1);
+        if (uPtr1[3] != 0) {
+          Mem_Free(uPtr1[3]);
+          uPtr1[3] = 0;
         }
-        Mem_Free(unsignedPointer1);
-        unsignedPointer1 = unsignedPointer2;
+        Mem_Free(uPtr1);
+        uPtr1 = uPtr2;
       }
-      localValue_4 = localValue_4 + 1;
-      integerValue3 = integerValue3 + 0xc;
-    } while (localValue_4 < (uint32_t)parameter1[1]);
+      local_4 = local_4 + 1;
+      iVal3 = iVal3 + 0xc;
+    } while (local_4 < (uint32_t)arg1[1]);
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SoundInst_Unlink
  * Module    : sound
- * Signature : void SoundInst_Unlink(int32_t *parameter1,int32_t *parameter2)
+ * Signature : void SoundInst_Unlink(int32_t *arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "sound.h"
 
-void SoundInst_Unlink(int32_t *parameter1,int32_t *parameter2)
+void SoundInst_Unlink(int32_t *arg1,int32_t *arg2)
 {
-  if ((int32_t *)parameter1[1] != (int32_t *)0x0) {
-    *(int32_t *)parameter1[1] = *parameter1;
+  if ((int32_t *)arg1[1] != (int32_t *)0x0) {
+    *(int32_t *)arg1[1] = *arg1;
   }
-  if (*parameter1 != 0) {
-    *(int32_t *)(*parameter1 + 4) = parameter1[1];
+  if (*arg1 != 0) {
+    *(int32_t *)(*arg1 + 4) = arg1[1];
   }
-  if ((int32_t *)*parameter2 == parameter1) {
-    *parameter2 = parameter1[1];
+  if ((int32_t *)*arg2 == arg1) {
+    *arg2 = arg1[1];
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : RenderMode_ForEach
  * Module    : render
- * Signature : void RenderMode_ForEach(CodePointer *parameter1,uint32_t parameter2)
+ * Signature : void RenderMode_ForEach(CodePointer *arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "render.h"
 
-void RenderMode_ForEach(CodePointer *parameter1,uint32_t parameter2)
+void RenderMode_ForEach(CodePointer *arg1,uint32_t arg2)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  int32_t localValue_8;
-  uint32_t localValue_4;
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  int32_t local_8;
+  uint32_t local_4;
 
-  integerValue2 = 0;
-  unsignedPointer1 = &globalData_00a950a0;
+  iVal2 = 0;
+  uPtr1 = &globalData_00a950a0;
   do {
-    if (*(char *)(unsignedPointer1 + 0x81) != '\0') {
-      localValue_4 = *unsignedPointer1;
-      localValue_8 = integerValue2;
-      (*parameter1)(&localValue_8,parameter2);
+    if (*(char *)(uPtr1 + 0x81) != '\0') {
+      local_4 = *uPtr1;
+      local_8 = iVal2;
+      (*arg1)(&local_8,arg2);
     }
-    unsignedPointer1 = unsignedPointer1 + 0x82;
-    integerValue2 = integerValue2 + 1;
-  } while ((int32_t)unsignedPointer1 < 0xa960e0);
+    uPtr1 = uPtr1 + 0x82;
+    iVal2 = iVal2 + 1;
+  } while ((int32_t)uPtr1 < 0xa960e0);
   return;
 }

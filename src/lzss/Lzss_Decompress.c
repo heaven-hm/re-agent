@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_Decompress
  * Module    : lzss
- * Signature : void Lzss_Decompress(uint32_t parameter1,uint32_t parameter2,uint32_t *parameter3)
+ * Signature : void Lzss_Decompress(uint32_t arg1,uint32_t arg2,uint32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "lzss.h"
 
-void Lzss_Decompress(uint32_t parameter1,uint32_t parameter2,uint32_t *parameter3)
+void Lzss_Decompress(uint32_t arg1,uint32_t arg2,uint32_t *arg3)
 {
-  uint8_t unsignedValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  uint32_t unsignedValue6;
-  uint8_t *unsignedPointer7;
-  uint8_t *unsignedPointer8;
+  uint8_t uVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  uint32_t uVal6;
+  uint8_t *uPtr7;
+  uint8_t *uPtr8;
 
-  unsignedPointer7 = (uint8_t *)*parameter3;
-  integerValue2 = Mem_Alloc(0x800,4);
-  unsignedValue6 = 1;
+  uPtr7 = (uint8_t *)*arg3;
+  iVal2 = Mem_Alloc(0x800,4);
+  uVal6 = 1;
   while( true ) {
-    while (integerValue3 = BitStream_ReadBit(parameter2), integerValue3 != 0) {
-      unsignedValue1 = BitStream_ReadBits(parameter2,8);
-      *unsignedPointer7 = unsignedValue1;
-      unsignedPointer7 = unsignedPointer7 + 1;
-      *(uint8_t *)(unsignedValue6 + integerValue2) = unsignedValue1;
-      unsignedValue6 = unsignedValue6 + 1 & 0x7ff;
+    while (iVal3 = BitStream_ReadBit(arg2), iVal3 != 0) {
+      uVal1 = BitStream_ReadBits(arg2,8);
+      *uPtr7 = uVal1;
+      uPtr7 = uPtr7 + 1;
+      *(uint8_t *)(uVal6 + iVal2) = uVal1;
+      uVal6 = uVal6 + 1 & 0x7ff;
     }
-    integerValue3 = BitStream_ReadBits(parameter2,0xb);
-    if (integerValue3 == 0) break;
-    integerValue4 = BitStream_ReadBits(parameter2,7);
-    integerValue5 = 0;
-    unsignedPointer8 = unsignedPointer7;
-    if (-1 < integerValue4 + 2) {
+    iVal3 = BitStream_ReadBits(arg2,0xb);
+    if (iVal3 == 0) break;
+    iVal4 = BitStream_ReadBits(arg2,7);
+    iVal5 = 0;
+    uPtr8 = uPtr7;
+    if (-1 < iVal4 + 2) {
       do {
-        unsignedPointer7 = unsignedPointer8 + 1;
-        unsignedValue1 = *(uint8_t *)(integerValue2 + (integerValue3 + integerValue5 & 0x7ffU));
-        *unsignedPointer8 = unsignedValue1;
-        *(uint8_t *)(unsignedValue6 + integerValue2) = unsignedValue1;
-        unsignedValue6 = unsignedValue6 + 1 & 0x7ff;
-        integerValue5 = integerValue5 + 1;
-        unsignedPointer8 = unsignedPointer7;
-      } while (integerValue5 <= integerValue4 + 2);
+        uPtr7 = uPtr8 + 1;
+        uVal1 = *(uint8_t *)(iVal2 + (iVal3 + iVal5 & 0x7ffU));
+        *uPtr8 = uVal1;
+        *(uint8_t *)(uVal6 + iVal2) = uVal1;
+        uVal6 = uVal6 + 1 & 0x7ff;
+        iVal5 = iVal5 + 1;
+        uPtr8 = uPtr7;
+      } while (iVal5 <= iVal4 + 2);
     }
   }
-  *parameter3 = unsignedPointer7;
-  Mem_Free(integerValue2);
+  *arg3 = uPtr7;
+  Mem_Free(iVal2);
   return;
 }

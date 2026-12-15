@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal64x3_Parse
  * Module    : script
- * Signature : void ParamReal64x3_Parse(double *parameter1,int32_t *parameter2)
+ * Signature : void ParamReal64x3_Parse(double *arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "script.h"
 
-void ParamReal64x3_Parse(double *parameter1,int32_t *parameter2)
+void ParamReal64x3_Parse(double *arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  long double floatValue2;
+  int32_t iVal1;
+  long double fVal2;
 
-  ParamCursor_Need(parameter2,3);
-  integerValue1 = *parameter2;
-  floatValue2 = (long double)Script_GetArgReal(parameter2[1],integerValue1);
-  *parameter1 = (double)floatValue2;
-  floatValue2 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 1);
-  parameter1[1] = (double)floatValue2;
-  floatValue2 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 2);
-  parameter1[2] = (double)floatValue2;
-  *parameter2 = *parameter2 + 3;
+  ParamCursor_Need(arg2,3);
+  iVal1 = *arg2;
+  fVal2 = (long double)Script_GetArgReal(arg2[1],iVal1);
+  *arg1 = (double)fVal2;
+  fVal2 = (long double)Script_GetArgReal(arg2[1],iVal1 + 1);
+  arg1[1] = (double)fVal2;
+  fVal2 = (long double)Script_GetArgReal(arg2[1],iVal1 + 2);
+  arg1[2] = (double)fVal2;
+  *arg2 = *arg2 + 3;
   return;
 }

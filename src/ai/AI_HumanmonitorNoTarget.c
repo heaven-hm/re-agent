@@ -3,7 +3,7 @@
  *
  * Name      : AI_HumanmonitorNoTarget
  * Module    : ai
- * Signature : int32_t * AI_HumanmonitorNoTarget(int32_t *parameter1,int32_t *parameter2)
+ * Signature : int32_t * AI_HumanmonitorNoTarget(int32_t *arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,77 +15,77 @@
  */
 #include "ai.h"
 
-int32_t * AI_HumanmonitorNoTarget(int32_t *parameter1,int32_t *parameter2)
+int32_t * AI_HumanmonitorNoTarget(int32_t *arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t *unsignedPointer4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  int32_t integerValue8;
-  int32_t *pointerValue9;
-  uint32_t unsignedValue10;
-  int32_t *pointerValue11;
-  uint8_t localValue_18 [24];
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  uint32_t *uPtr3;
+  uint32_t *uPtr4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  int32_t iVal7;
+  int32_t iVal8;
+  int32_t *ptrVal9;
+  uint32_t uVal10;
+  int32_t *ptrVal11;
+  uint8_t local_18 [24];
 
-  unsignedValue5 = parameter1;
-  integerValue7 = HumanAI_GetTarget(parameter1);
-  integerValue6 = (int32_t)parameter2;
-  if (integerValue7 == 0) {
+  uVal5 = arg1;
+  iVal7 = HumanAI_GetTarget(arg1);
+  iVal6 = (int32_t)arg2;
+  if (iVal7 == 0) {
     Warning_Show(string_HumanMonitor_no_target_0053dfb0);
   }
   else {
-    integerValue1 = (int32_t)parameter2 + 0xc;
-    unsignedPointer3 = *(uint32_t **)((int32_t)parameter2 + 0xc);
-    for (unsignedPointer4 = (uint32_t *)**(uint32_t **)((int32_t)parameter2 + 0xc); unsignedPointer4 != (uint32_t *)0x0;
-        unsignedPointer4 = (uint32_t *)*unsignedPointer4) {
-      if (unsignedPointer3[4] == integerValue7) {
-        integerValue7 = Flow_GetFrames();
-        if (unsignedPointer3[3] != integerValue7) {
-          parameter1 = (int32_t *)0x0;
-          unsignedValue10 = Flow_GetFrames();
-          unsignedPointer3[3] = unsignedValue10;
-          HumanAI_GetTargetPos(localValue_18,unsignedValue5);
-          AIGraph_FindNearest(&parameter1,*(uint32_t *)(integerValue6 + 8),localValue_18);
-          if (parameter1 == (int32_t *)0x0) {
-            unsignedPointer3[2] = 0xffffffff;
+    iVal1 = (int32_t)arg2 + 0xc;
+    uPtr3 = *(uint32_t **)((int32_t)arg2 + 0xc);
+    for (uPtr4 = (uint32_t *)**(uint32_t **)((int32_t)arg2 + 0xc); uPtr4 != (uint32_t *)0x0;
+        uPtr4 = (uint32_t *)*uPtr4) {
+      if (uPtr3[4] == iVal7) {
+        iVal7 = Flow_GetFrames();
+        if (uPtr3[3] != iVal7) {
+          arg1 = (int32_t *)0x0;
+          uVal10 = Flow_GetFrames();
+          uPtr3[3] = uVal10;
+          HumanAI_GetTargetPos(local_18,uVal5);
+          AIGraph_FindNearest(&arg1,*(uint32_t *)(iVal6 + 8),local_18);
+          if (arg1 == (int32_t *)0x0) {
+            uPtr3[2] = 0xffffffff;
             return (int32_t *)0x0;
           }
-          unsignedPointer3[2] = *parameter1;
-          return parameter1;
+          uPtr3[2] = *arg1;
+          return arg1;
         }
-        if (unsignedPointer3[2] == -1) {
+        if (uPtr3[2] == -1) {
           return (int32_t *)0x0;
         }
-        pointerValue9 = (int32_t *)Graph_GetNode(*(uint32_t *)(integerValue6 + 8),unsignedPointer3[2]);
-        return pointerValue9;
+        ptrVal9 = (int32_t *)Graph_GetNode(*(uint32_t *)(iVal6 + 8),uPtr3[2]);
+        return ptrVal9;
       }
-      unsignedPointer3 = unsignedPointer4;
+      uPtr3 = uPtr4;
     }
-    pointerValue9 = globalData_0057e1b8;
-    pointerValue11 = (int32_t *)*globalData_0057e1b8;
+    ptrVal9 = globalData_0057e1b8;
+    ptrVal11 = (int32_t *)*globalData_0057e1b8;
     if ((int32_t *)*globalData_0057e1b8 != (int32_t *)0x0) {
       do {
-        parameter2 = (int32_t *)0x0;
-        List_Remove(pointerValue9);
-        List_AddTail(integerValue1,pointerValue9);
-        pointerValue9[4] = integerValue7;
-        integerValue8 = Flow_GetFrames();
-        pointerValue9[3] = integerValue8;
-        HumanAI_GetTargetPos(localValue_18,parameter1);
-        AIGraph_FindNearest(&parameter2,*(uint32_t *)(integerValue6 + 8),localValue_18);
-        if (parameter2 != (int32_t *)0x0) {
-          pointerValue9[2] = *parameter2;
-          return parameter2;
+        arg2 = (int32_t *)0x0;
+        List_Remove(ptrVal9);
+        List_AddTail(iVal1,ptrVal9);
+        ptrVal9[4] = iVal7;
+        iVal8 = Flow_GetFrames();
+        ptrVal9[3] = iVal8;
+        HumanAI_GetTargetPos(local_18,arg1);
+        AIGraph_FindNearest(&arg2,*(uint32_t *)(iVal6 + 8),local_18);
+        if (arg2 != (int32_t *)0x0) {
+          ptrVal9[2] = *arg2;
+          return arg2;
         }
-        pointerValue9[2] = -1;
-        pointerValue2 = (int32_t *)*pointerValue11;
-        pointerValue9 = pointerValue11;
-        pointerValue11 = pointerValue2;
-      } while (pointerValue2 != (int32_t *)0x0);
-      return parameter2;
+        ptrVal9[2] = -1;
+        ptrVal2 = (int32_t *)*ptrVal11;
+        ptrVal9 = ptrVal11;
+        ptrVal11 = ptrVal2;
+      } while (ptrVal2 != (int32_t *)0x0);
+      return arg2;
     }
   }
   return (int32_t *)0x0;

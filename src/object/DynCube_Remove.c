@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_Remove
  * Module    : object
- * Signature : void DynCube_Remove(int32_t parameter1,int32_t parameter2)
+ * Signature : void DynCube_Remove(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "object.h"
 
-void DynCube_Remove(int32_t parameter1,int32_t parameter2)
+void DynCube_Remove(int32_t arg1,int32_t arg2)
 {
-  int16_t *shortPointer1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
+  int16_t *sPtr1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
 
-  integerValue3 = parameter2;
-  integerValue2 = *(int32_t *)(parameter2 + 0x50);
-  integerValue5 = 0;
-  *(uint32_t *)(parameter1 + 0xe8 + *(int32_t *)(integerValue2 + 0x34) * 4) = 0;
-  DynCubeNode_Unlink(integerValue2,parameter2);
-  DynCube_Prune(parameter1,integerValue2);
-  integerValue4 = 0;
-  parameter2 = 0xfe;
+  iVal3 = arg2;
+  iVal2 = *(int32_t *)(arg2 + 0x50);
+  iVal5 = 0;
+  *(uint32_t *)(arg1 + 0xe8 + *(int32_t *)(iVal2 + 0x34) * 4) = 0;
+  DynCubeNode_Unlink(iVal2,arg2);
+  DynCube_Prune(arg1,iVal2);
+  iVal4 = 0;
+  arg2 = 0xfe;
   do {
-    shortPointer1 = (int16_t *)(parameter1 + 0x118 + (integerValue4 + *(int32_t *)(integerValue2 + 0x34) * 0xfe) * 2);
-    *shortPointer1 = *shortPointer1 - (uint16_t)((&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(integerValue3 + 0x1c) + integerValue5] != 0);
-    integerValue4 = integerValue4 + 1;
-    integerValue5 = integerValue5 + 0x180;
-    parameter2 = parameter2 + -1;
-  } while (parameter2 != 0);
-  *(uint32_t *)(integerValue3 + 0x50) = 0;
+    sPtr1 = (int16_t *)(arg1 + 0x118 + (iVal4 + *(int32_t *)(iVal2 + 0x34) * 0xfe) * 2);
+    *sPtr1 = *sPtr1 - (uint16_t)((&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(iVal3 + 0x1c) + iVal5] != 0);
+    iVal4 = iVal4 + 1;
+    iVal5 = iVal5 + 0x180;
+    arg2 = arg2 + -1;
+  } while (arg2 != 0);
+  *(uint32_t *)(iVal3 + 0x50) = 0;
   return;
 }

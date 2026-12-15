@@ -17,13 +17,13 @@
 
 void MagicObjContainer_Open(void)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Task_GetRootType(0,0);
-  unsignedValue1 = TaskType_New(string_MagicObjContainer_005486f0,0x24,unsignedValue1);
-  globalData_00a5e364 = (uint16_t)unsignedValue1;
-  QTask_TriggerEvent(unsignedValue1,1,SubLevel_Run);
-  unsignedValue1 = RigidDynCubeObj_GetEvent2(MagicObjContainer_Event);
-  QTask_RemoveEventCallback(globalData_00a5e364,unsignedValue1);
+  uVal1 = Task_GetRootType(0,0);
+  uVal1 = TaskType_New(string_MagicObjContainer_005486f0,0x24,uVal1);
+  globalData_00a5e364 = (uint16_t)uVal1;
+  QTask_TriggerEvent(uVal1,1,SubLevel_Run);
+  uVal1 = RigidDynCubeObj_GetEvent2(MagicObjContainer_Event);
+  QTask_RemoveEventCallback(globalData_00a5e364,uVal1);
   return;
 }

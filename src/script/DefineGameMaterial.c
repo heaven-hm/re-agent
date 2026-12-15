@@ -3,7 +3,7 @@
  *
  * Name      : DefineGameMaterial
  * Module    : script
- * Signature : void DefineGameMaterial(int32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void DefineGameMaterial(int32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,107 +15,107 @@
  */
 #include "script.h"
 
-void DefineGameMaterial(int32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void DefineGameMaterial(int32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint32_t unsignedValue1;
-  uint8_t unsignedValue2;
-  uint16_t unsignedValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  int32_t integerValue7;
-  int32_t integerValue8;
-  int32_t *pointerValue9;
-  long double floatValue10;
+  uint32_t uVal1;
+  uint8_t uVal2;
+  uint16_t uVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  int32_t iVal7;
+  int32_t iVal8;
+  int32_t *ptrVal9;
+  long double fVal10;
   int32_t aiStack_18 [4];
-  uint8_t *stackUnsignedPointer_8;
+  uint8_t *stackUPtr_8;
 
-  unsignedValue1 = parameter3;
-  integerValue4 = globalData_0053851c * 0x268;
-  (&globalData_00569474)[integerValue4] = 1;
-  Script_GetArgString(parameter3,0,integerValue4 + 0x569230,0x20);
-  floatValue10 = (long double)Script_GetArgReal(unsignedValue1,1);
-  *(float *)(globalData_0053851c * 0x268 + 0x569250) = (float)floatValue10;
-  floatValue10 = (long double)Script_GetArgReal(unsignedValue1,2);
-  *(float *)(globalData_0053851c * 0x268 + 0x569254) = (float)floatValue10;
-  floatValue10 = (long double)Script_GetArgReal(unsignedValue1,3);
-  *(float *)(globalData_0053851c * 0x268 + 0x569258) = (float)floatValue10;
-  unsignedValue2 = Script_GetArgInt(unsignedValue1,4);
-  *(uint8_t *)(globalData_0053851c * 0x268 + 0x56925c) = unsignedValue2;
-  floatValue10 = (long double)Script_GetArgReal(unsignedValue1,5);
-  integerValue4 = globalData_0053851c;
-  integerValue6 = 0;
-  *(float *)(globalData_0053851c * 0x268 + 0x569260) = (float)floatValue10;
-  integerValue7 = 6;
+  uVal1 = arg3;
+  iVal4 = globalData_0053851c * 0x268;
+  (&globalData_00569474)[iVal4] = 1;
+  Script_GetArgString(arg3,0,iVal4 + 0x569230,0x20);
+  fVal10 = (long double)Script_GetArgReal(uVal1,1);
+  *(float *)(globalData_0053851c * 0x268 + 0x569250) = (float)fVal10;
+  fVal10 = (long double)Script_GetArgReal(uVal1,2);
+  *(float *)(globalData_0053851c * 0x268 + 0x569254) = (float)fVal10;
+  fVal10 = (long double)Script_GetArgReal(uVal1,3);
+  *(float *)(globalData_0053851c * 0x268 + 0x569258) = (float)fVal10;
+  uVal2 = Script_GetArgInt(uVal1,4);
+  *(uint8_t *)(globalData_0053851c * 0x268 + 0x56925c) = uVal2;
+  fVal10 = (long double)Script_GetArgReal(uVal1,5);
+  iVal4 = globalData_0053851c;
+  iVal6 = 0;
+  *(float *)(globalData_0053851c * 0x268 + 0x569260) = (float)fVal10;
+  iVal7 = 6;
   while( true ) {
-    Script_GetArgString(unsignedValue1,integerValue7,integerValue6 + 0x569264 + integerValue4 * 0x268,0x20);
-    integerValue6 = integerValue6 + 0x20;
-    if (5 < integerValue7 + -5) break;
-    integerValue4 = globalData_0053851c;
-    integerValue7 = integerValue7 + 1;
+    Script_GetArgString(uVal1,iVal7,iVal6 + 0x569264 + iVal4 * 0x268,0x20);
+    iVal6 = iVal6 + 0x20;
+    if (5 < iVal7 + -5) break;
+    iVal4 = globalData_0053851c;
+    iVal7 = iVal7 + 1;
   }
-  Script_GetArgString(unsignedValue1,integerValue7 + 1,globalData_0053851c * 0x268 + 0x569324,0x20);
-  Script_GetArgString(unsignedValue1,integerValue7 + 2,globalData_0053851c * 0x268 + 0x569344,0x20);
-  integerValue6 = 0;
-  integerValue4 = integerValue7 + 3;
+  Script_GetArgString(uVal1,iVal7 + 1,globalData_0053851c * 0x268 + 0x569324,0x20);
+  Script_GetArgString(uVal1,iVal7 + 2,globalData_0053851c * 0x268 + 0x569344,0x20);
+  iVal6 = 0;
+  iVal4 = iVal7 + 3;
   do {
-    integerValue7 = integerValue4 + 1;
-    Script_GetArgString(unsignedValue1,integerValue4,integerValue6 + 0x569364 + globalData_0053851c * 0x268,0x20);
-    integerValue6 = integerValue6 + 0x20;
-    integerValue4 = integerValue7;
-  } while (integerValue6 < 0xc0);
-  integerValue4 = 0;
+    iVal7 = iVal4 + 1;
+    Script_GetArgString(uVal1,iVal4,iVal6 + 0x569364 + globalData_0053851c * 0x268,0x20);
+    iVal6 = iVal6 + 0x20;
+    iVal4 = iVal7;
+  } while (iVal6 < 0xc0);
+  iVal4 = 0;
   do {
-    integerValue8 = integerValue7;
-    Script_GetArgString(unsignedValue1,integerValue8,integerValue4 + 0x569424 + globalData_0053851c * 0x268,0x20);
-    integerValue6 = globalData_0053851c;
-    integerValue4 = integerValue4 + 0x20;
-    integerValue7 = integerValue8 + 1;
-  } while (integerValue4 < 0x40);
-  integerValue7 = integerValue8 + 2;
-  integerValue4 = globalData_0053851c * 0x268;
-  unsignedValue3 = Script_GetArgInt(unsignedValue1,integerValue8 + 1);
-  *(uint16_t *)(integerValue4 + 0x569464) = unsignedValue3;
-  unsignedValue5 = _globalData_00538518 & 0xff;
-  (&globalData_00569468)[integerValue6 * 0x9a] = 0;
-  if ((CodePointer *)(&globalData_00a96ae0)[unsignedValue5 * 0x180 + (uint32_t)*(uint16_t *)(integerValue4 + 0x569464)] != (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue5 * 0x180 + (uint32_t)*(uint16_t *)(integerValue4 + 0x569464)])(0,&parameter3);
-    aiStack_18[0] = Mem_Alloc(parameter3,4);
-    aiStack_18[1] = unsignedValue1;
-    integerValue4 = globalData_0053851c * 0x268;
+    iVal8 = iVal7;
+    Script_GetArgString(uVal1,iVal8,iVal4 + 0x569424 + globalData_0053851c * 0x268,0x20);
+    iVal6 = globalData_0053851c;
+    iVal4 = iVal4 + 0x20;
+    iVal7 = iVal8 + 1;
+  } while (iVal4 < 0x40);
+  iVal7 = iVal8 + 2;
+  iVal4 = globalData_0053851c * 0x268;
+  uVal3 = Script_GetArgInt(uVal1,iVal8 + 1);
+  *(uint16_t *)(iVal4 + 0x569464) = uVal3;
+  uVal5 = _globalData_00538518 & 0xff;
+  (&globalData_00569468)[iVal6 * 0x9a] = 0;
+  if ((CodePointer *)(&globalData_00a96ae0)[uVal5 * 0x180 + (uint32_t)*(uint16_t *)(iVal4 + 0x569464)] != (CodePointer *)0x0) {
+    (*(CodePointer *)(&globalData_00a96ae0)[uVal5 * 0x180 + (uint32_t)*(uint16_t *)(iVal4 + 0x569464)])(0,&arg3);
+    aiStack_18[0] = Mem_Alloc(arg3,4);
+    aiStack_18[1] = uVal1;
+    iVal4 = globalData_0053851c * 0x268;
     (&globalData_00569468)[globalData_0053851c * 0x9a] = aiStack_18[0];
-    aiStack_18[2] = integerValue7;
+    aiStack_18[2] = iVal7;
     (*(CodePointer *)(&globalData_00a96ae0)
-              [(uint32_t)*(uint16_t *)(integerValue4 + 0x569464) + (_globalData_00538518 >> 8 & 0xff) * 0x180])
+              [(uint32_t)*(uint16_t *)(iVal4 + 0x569464) + (_globalData_00538518 >> 8 & 0xff) * 0x180])
               (0,aiStack_18);
-    integerValue7 = integerValue7 + aiStack_18[3];
+    iVal7 = iVal7 + aiStack_18[3];
   }
-  integerValue4 = globalData_0053851c;
-  integerValue6 = globalData_0053851c * 0x268;
-  unsignedValue3 = Script_GetArgInt(unsignedValue1,integerValue7);
-  *(uint16_t *)(integerValue6 + 0x56946c) = unsignedValue3;
-  unsignedValue5 = _globalData_00538518 & 0xff;
-  (&globalData_00569470)[integerValue4 * 0x9a] = 0;
-  if ((CodePointer *)(&globalData_00a96ae0)[unsignedValue5 * 0x180 + (uint32_t)*(uint16_t *)(integerValue6 + 0x56946c)] != (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[unsignedValue5 * 0x180 + (uint32_t)*(uint16_t *)(integerValue6 + 0x56946c)])(0,&parameter3);
-    aiStack_18[0] = Mem_Alloc(parameter3,4);
-    aiStack_18[1] = unsignedValue1;
-    integerValue4 = globalData_0053851c * 0x268;
-    aiStack_18[2] = integerValue7 + 1;
+  iVal4 = globalData_0053851c;
+  iVal6 = globalData_0053851c * 0x268;
+  uVal3 = Script_GetArgInt(uVal1,iVal7);
+  *(uint16_t *)(iVal6 + 0x56946c) = uVal3;
+  uVal5 = _globalData_00538518 & 0xff;
+  (&globalData_00569470)[iVal4 * 0x9a] = 0;
+  if ((CodePointer *)(&globalData_00a96ae0)[uVal5 * 0x180 + (uint32_t)*(uint16_t *)(iVal6 + 0x56946c)] != (CodePointer *)0x0) {
+    (*(CodePointer *)(&globalData_00a96ae0)[uVal5 * 0x180 + (uint32_t)*(uint16_t *)(iVal6 + 0x56946c)])(0,&arg3);
+    aiStack_18[0] = Mem_Alloc(arg3,4);
+    aiStack_18[1] = uVal1;
+    iVal4 = globalData_0053851c * 0x268;
+    aiStack_18[2] = iVal7 + 1;
     (&globalData_00569470)[globalData_0053851c * 0x9a] = aiStack_18[0];
     (*(CodePointer *)(&globalData_00a96ae0)
-              [(uint32_t)*(uint16_t *)(integerValue4 + 0x56946c) + (_globalData_00538518 >> 8 & 0xff) * 0x180])
+              [(uint32_t)*(uint16_t *)(iVal4 + 0x56946c) + (_globalData_00538518 >> 8 & 0xff) * 0x180])
               (0,aiStack_18);
   }
   aiStack_18[0] = 1;
   aiStack_18[2] = 0;
   aiStack_18[3] = 0x3ff00000;
-  stackUnsignedPointer_8 = &globalData_00567c74;
-  pointerValue9 = aiStack_18;
-  for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *parameter1 = *pointerValue9;
-    pointerValue9 = pointerValue9 + 1;
-    parameter1 = parameter1 + 1;
+  stackUPtr_8 = &globalData_00567c74;
+  ptrVal9 = aiStack_18;
+  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *arg1 = *ptrVal9;
+    ptrVal9 = ptrVal9 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_WorldAdd
  * Module    : discardterrain
- * Signature : void DiscardTerrain_WorldAdd(int32_t parameter1,int32_t parameter2)
+ * Signature : void DiscardTerrain_WorldAdd(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "discardterrain.h"
 
-void DiscardTerrain_WorldAdd(int32_t parameter1,int32_t parameter2)
+void DiscardTerrain_WorldAdd(int32_t arg1,int32_t arg2)
 {
-  DynCube_Add(*(uint32_t *)(parameter1 + 0x68),parameter1,parameter1 + 0xf0,0x45800000,4);
-  DynCube_MoveBox(*(uint32_t *)(parameter2 + 4),parameter1,parameter1 + 0x138,parameter1 + 0x108,
-                  parameter1 + 0x120);
+  DynCube_Add(*(uint32_t *)(arg1 + 0x68),arg1,arg1 + 0xf0,0x45800000,4);
+  DynCube_MoveBox(*(uint32_t *)(arg2 + 4),arg1,arg1 + 0x138,arg1 + 0x108,
+                  arg1 + 0x120);
   return;
 }

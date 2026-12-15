@@ -3,7 +3,7 @@
  *
  * Name      : ModelLod_LoadTexAnimState
  * Module    : render
- * Signature : void ModelLod_LoadTexAnimState(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void ModelLod_LoadTexAnimState(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "render.h"
 
-void ModelLod_LoadTexAnimState(int32_t parameter1,uint32_t *parameter2)
+void ModelLod_LoadTexAnimState(int32_t arg1,uint32_t *arg2)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
+  uint32_t uVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
 
-  if (parameter2 != (uint32_t *)0x0) {
-    integerValue4 = 0;
-    integerValue2 = *(int32_t *)(parameter1 + 0xc);
-    if (0 < *(int32_t *)(integerValue2 + 0x10)) {
-      integerValue3 = 0;
+  if (arg2 != (uint32_t *)0x0) {
+    iVal4 = 0;
+    iVal2 = *(int32_t *)(arg1 + 0xc);
+    if (0 < *(int32_t *)(iVal2 + 0x10)) {
+      iVal3 = 0;
       do {
-        unsignedValue1 = *parameter2;
-        integerValue4 = integerValue4 + 1;
-        parameter2 = parameter2 + 1;
-        *(uint32_t *)(*(int32_t *)(integerValue2 + 0x14) + 4 + integerValue3) = unsignedValue1;
-        integerValue2 = *(int32_t *)(parameter1 + 0xc);
-        integerValue3 = integerValue3 + 0x14;
-      } while (integerValue4 < *(int32_t *)(integerValue2 + 0x10));
+        uVal1 = *arg2;
+        iVal4 = iVal4 + 1;
+        arg2 = arg2 + 1;
+        *(uint32_t *)(*(int32_t *)(iVal2 + 0x14) + 4 + iVal3) = uVal1;
+        iVal2 = *(int32_t *)(arg1 + 0xc);
+        iVal3 = iVal3 + 0x14;
+      } while (iVal4 < *(int32_t *)(iVal2 + 0x10));
     }
   }
   return;

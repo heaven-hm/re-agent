@@ -17,14 +17,15 @@
 
 void SplinePath_Open(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
 
-  unsignedValue1 = TaskType_New(string_SplinePathDynCubeObj_0054eda4,0x200,globalData_0054875c,0,0);
-  globalData_0054ed4e = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,SplinePath_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ed4e) & 0xFFFFULL))),2,Task_Nothing);
-  unsignedValue1 = Param_GetTableEvent(SplinePath_GetParamTable);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_0054ed4e) & 0xFFFFULL))),unsignedValue1);
+  uVal1 = TaskType_New(string_SplinePathDynCubeObj_0054eda4,0x200,globalData_0054875c,0,0);
+  globalData_0054ed4e = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,0,SplinePath_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ed4e) & 0xFFFFULL))),2,Task_Nothing);
+  uVal1 = Param_GetTableEvent(SplinePath_GetParamTable);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054ed4e) & 0xFFFFULL))),uVal1);
   return;
 }

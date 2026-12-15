@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjSegment_New
  * Module    : anim
- * Signature : int32_t SplineObjSegment_New (uint32_t parameter1,uint32_t parameter2,double *parameter3,double *parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9,uint32_t parameter10,uint32_t parameter11)
+ * Signature : int32_t SplineObjSegment_New (uint32_t arg1,uint32_t arg2,double *arg3,double *arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,uint32_t arg10,uint32_t arg11)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,56 +15,56 @@
  */
 #include "anim.h"
 
-int32_t SplineObjSegment_New (uint32_t parameter1,uint32_t parameter2,double *parameter3,double *parameter4, uint32_t parameter5,uint32_t parameter6,uint32_t parameter7,uint32_t parameter8, uint32_t parameter9,uint32_t parameter10,uint32_t parameter11)
+int32_t SplineObjSegment_New (uint32_t arg1,uint32_t arg2,double *arg3,double *arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,uint32_t arg10,uint32_t arg11)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t *unsignedPointer3;
-  int32_t integerValue4;
-  long double floatValue5;
-  double localValue_18;
-  double localValue_10;
-  double localValue_8;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t *uPtr3;
+  int32_t iVal4;
+  long double fVal5;
+  double local_18;
+  double local_10;
+  double local_8;
 
-  integerValue1 = Task_New(parameter1,globalData_00a5e3f4,0);
-  unsignedValue2 = VirModel_Find(parameter11);
-  RigidDynCubeObj_Init(parameter2,integerValue1,unsignedValue2);
-  *(uint32_t *)(integerValue1 + 0x70) = 0x3f800000;
-  *(uint32_t *)(integerValue1 + 0x80) = 0x3f800000;
-  *(uint32_t *)(integerValue1 + 0x90) = 0x3f800000;
-  *(uint32_t *)(integerValue1 + 0x74) = 0;
-  *(uint32_t *)(integerValue1 + 0x78) = 0;
-  *(uint32_t *)(integerValue1 + 0x7c) = 0;
-  *(uint32_t *)(integerValue1 + 0x84) = 0;
-  *(uint32_t *)(integerValue1 + 0x88) = 0;
-  *(uint32_t *)(integerValue1 + 0x8c) = 0;
-  *(uint32_t *)(integerValue1 + 0x94) = 0;
-  unsignedPointer3 = (uint32_t *)(integerValue1 + 0x5a4);
-  integerValue4 = 2;
+  iVal1 = Task_New(arg1,globalData_00a5e3f4,0);
+  uVal2 = VirModel_Find(arg11);
+  RigidDynCubeObj_Init(arg2,iVal1,uVal2);
+  *(uint32_t *)(iVal1 + 0x70) = 0x3f800000;
+  *(uint32_t *)(iVal1 + 0x80) = 0x3f800000;
+  *(uint32_t *)(iVal1 + 0x90) = 0x3f800000;
+  *(uint32_t *)(iVal1 + 0x74) = 0;
+  *(uint32_t *)(iVal1 + 0x78) = 0;
+  *(uint32_t *)(iVal1 + 0x7c) = 0;
+  *(uint32_t *)(iVal1 + 0x84) = 0;
+  *(uint32_t *)(iVal1 + 0x88) = 0;
+  *(uint32_t *)(iVal1 + 0x8c) = 0;
+  *(uint32_t *)(iVal1 + 0x94) = 0;
+  uPtr3 = (uint32_t *)(iVal1 + 0x5a4);
+  iVal4 = 2;
   do {
-    unsignedPointer3[-1] = 0;
-    *unsignedPointer3 = 0;
-    unsignedPointer3 = unsignedPointer3 + 2;
-    integerValue4 = integerValue4 + -1;
-  } while (integerValue4 != 0);
-  *(uint32_t *)(integerValue1 + 0xf0) = parameter2;
-  *(uint32_t *)(integerValue1 + 0x59c) = parameter9;
-  *(uint32_t *)(integerValue1 + 0x5b0) = 0;
-  if ((char)parameter7 != '\0') {
-    *(uint32_t *)(integerValue1 + 0x59c) = 1;
+    uPtr3[-1] = 0;
+    *uPtr3 = 0;
+    uPtr3 = uPtr3 + 2;
+    iVal4 = iVal4 + -1;
+  } while (iVal4 != 0);
+  *(uint32_t *)(iVal1 + 0xf0) = arg2;
+  *(uint32_t *)(iVal1 + 0x59c) = arg9;
+  *(uint32_t *)(iVal1 + 0x5b0) = 0;
+  if ((char)arg7 != '\0') {
+    *(uint32_t *)(iVal1 + 0x59c) = 1;
   }
-  *(uint8_t *)(integerValue1 + 0x5b5) = 0;
-  *(uint8_t *)(integerValue1 + 0x5b4) = 0;
-  localValue_18 = (*parameter3 + *parameter4) * 0.5;
-  localValue_10 = (parameter3[1] + parameter4[1]) * 0.5;
-  localValue_8 = (parameter3[2] + parameter4[2]) * 0.5;
-  floatValue5 = (long double)Vec3d_Distance(parameter3,parameter4);
-  DynCube_Add(parameter2,integerValue1,&localValue_18,(float)floatValue5,1);
-  if ((*(int32_t *)parameter3 == 0) && (*(int32_t *)((int32_t)parameter3 + 4) == -0x3eec0d22)) {
-    *(uint32_t *)parameter3 = 0;
-    *(uint32_t *)((int32_t)parameter3 + 4) = 0xc113f2de;
+  *(uint8_t *)(iVal1 + 0x5b5) = 0;
+  *(uint8_t *)(iVal1 + 0x5b4) = 0;
+  local_18 = (*arg3 + *arg4) * 0.5;
+  local_10 = (arg3[1] + arg4[1]) * 0.5;
+  local_8 = (arg3[2] + arg4[2]) * 0.5;
+  fVal5 = (long double)Vec3d_Distance(arg3,arg4);
+  DynCube_Add(arg2,iVal1,&local_18,(float)fVal5,1);
+  if ((*(int32_t *)arg3 == 0) && (*(int32_t *)((int32_t)arg3 + 4) == -0x3eec0d22)) {
+    *(uint32_t *)arg3 = 0;
+    *(uint32_t *)((int32_t)arg3 + 4) = 0xc113f2de;
   }
   SplineObjSegment_Setup
-            (integerValue1,parameter3,parameter4,parameter5,parameter6,parameter7,parameter8,parameter9,parameter10,parameter11);
-  return integerValue1;
+            (iVal1,arg3,arg4,arg5,arg6,arg7,arg8,arg9,arg10,arg11);
+  return iVal1;
 }

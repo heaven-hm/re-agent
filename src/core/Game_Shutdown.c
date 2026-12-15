@@ -17,13 +17,13 @@
 
 void Game_Shutdown(void)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  int32_t iVal1;
+  uint32_t uVal2;
 
-  integerValue1 = Task_GetCount();
-  if (integerValue1 != 0) {
-    unsignedValue2 = Flow_Get();
-    QTask_FindType(unsignedValue2);
+  iVal1 = Task_GetCount();
+  if (iVal1 != 0) {
+    uVal2 = Flow_Get();
+    QTask_FindType(uVal2);
   }
   Modules_Close();
   return;

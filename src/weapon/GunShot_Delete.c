@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_Delete
  * Module    : weapon
- * Signature : void GunShot_Delete(int32_t parameter1)
+ * Signature : void GunShot_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "weapon.h"
 
-void GunShot_Delete(int32_t parameter1)
+void GunShot_Delete(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  if (*(int32_t *)(parameter1 + 0x6c) != 0) {
-    TaskRef_Remove(*(int32_t *)(parameter1 + 0x6c));
-    *(uint32_t *)(parameter1 + 0x6c) = 0;
+  if (*(int32_t *)(arg1 + 0x6c) != 0) {
+    TaskRef_Remove(*(int32_t *)(arg1 + 0x6c));
+    *(uint32_t *)(arg1 + 0x6c) = 0;
   }
-  if (*(int32_t *)(parameter1 + 0x70) != 0) {
-    TaskRef_Remove(*(int32_t *)(parameter1 + 0x70));
-    *(uint32_t *)(parameter1 + 0x70) = 0;
+  if (*(int32_t *)(arg1 + 0x70) != 0) {
+    TaskRef_Remove(*(int32_t *)(arg1 + 0x70));
+    *(uint32_t *)(arg1 + 0x70) = 0;
   }
-  unsignedValue1 = Game_GetWorld(parameter1,0);
-  DynCube_ListRemove(unsignedValue1);
+  uVal1 = Game_GetWorld(arg1,0);
+  DynCube_ListRemove(uVal1);
   return;
 }

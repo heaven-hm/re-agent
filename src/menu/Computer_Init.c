@@ -17,20 +17,23 @@
 
 void Computer_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint16_t extraOutVar02;
 
-  unsignedValue1 = RigidDynCubeObj_GetType(0,0);
-  unsignedValue1 = TaskType_New(string_Computer_0053fda0,0x198,unsignedValue1);
-  globalData_005be2c4 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,Computer_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2c4) & 0xFFFFULL))),1,Computer_Setup);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2c4) & 0xFFFFULL))),2,Computer_Destroy);
-  unsignedValue1 = Game_GetEvent7(Task_FalseHandler);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2c4) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Game_GetEvent8(Task_FalseHandler);
-  QTask_RemoveEventCallback(globalData_005be2c4,unsignedValue1);
-  unsignedValue1 = Game_GetEvent13(Task_FalseHandler);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be2c4) & 0xFFFFULL))),unsignedValue1);
+  uVal1 = RigidDynCubeObj_GetType(0,0);
+  uVal1 = TaskType_New(string_Computer_0053fda0,0x198,uVal1);
+  globalData_005be2c4 = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,0,Computer_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be2c4) & 0xFFFFULL))),1,Computer_Setup);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be2c4) & 0xFFFFULL))),2,Computer_Destroy);
+  uVal1 = Game_GetEvent7(Task_FalseHandler);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_005be2c4) & 0xFFFFULL))),uVal1);
+  uVal1 = Game_GetEvent8(Task_FalseHandler);
+  QTask_RemoveEventCallback(globalData_005be2c4,uVal1);
+  uVal1 = Game_GetEvent13(Task_FalseHandler);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be2c4) & 0xFFFFULL))),uVal1);
   return;
 }

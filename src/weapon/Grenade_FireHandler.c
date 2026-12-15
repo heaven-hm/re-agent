@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_FireHandler
  * Module    : weapon
- * Signature : void Grenade_FireHandler(uint32_t parameter1,int32_t *parameter2)
+ * Signature : void Grenade_FireHandler(uint32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "weapon.h"
 
-void Grenade_FireHandler(uint32_t parameter1,int32_t *parameter2)
+void Grenade_FireHandler(uint32_t arg1,int32_t *arg2)
 {
-  int32_t *pointerValue1;
-  uint32_t unsignedValue2;
-  int32_t *pointerValue3;
+  int32_t *ptrVal1;
+  uint32_t uVal2;
+  int32_t *ptrVal3;
 
-  pointerValue1 = parameter2;
-  pointerValue3 = (int32_t *)0x0;
+  ptrVal1 = arg2;
+  ptrVal3 = (int32_t *)0x0;
   if ((CodePointer *)(&globalData_00a96ae0)
-              [(_globalData_005be3b8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(*(int32_t *)(*parameter2 + 0x14) + 0x1c)]
+              [(_globalData_005be3b8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(*(int32_t *)(*arg2 + 0x14) + 0x1c)]
       != (CodePointer *)0x0) {
     (*(CodePointer *)(&globalData_00a96ae0)
-              [(_globalData_005be3b8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(*(int32_t *)(*parameter2 + 0x14) + 0x1c)]
-    )(*(int32_t *)(*parameter2 + 0x14),&parameter2);
-    pointerValue3 = parameter2;
+              [(_globalData_005be3b8 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(*(int32_t *)(*arg2 + 0x14) + 0x1c)]
+    )(*(int32_t *)(*arg2 + 0x14),&arg2);
+    ptrVal3 = arg2;
   }
-  unsignedValue2 = Level_GetDynamic(pointerValue1[1],pointerValue1[2],pointerValue1[3],pointerValue1[4],pointerValue1[8],pointerValue3);
-  Grenade_Throw(unsignedValue2);
+  uVal2 = Level_GetDynamic(ptrVal1[1],ptrVal1[2],ptrVal1[3],ptrVal1[4],ptrVal1[8],ptrVal3);
+  Grenade_Throw(uVal2);
   return;
 }

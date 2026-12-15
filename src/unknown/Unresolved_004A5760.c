@@ -17,8 +17,9 @@
 
 void Unresolved_004A5760(void)
 {
-  long double inputRegister;
+  long double inST0;
+  long double inST1;
 
-  Unresolved_004A5782((double)inputRegister,(double)inputRegister);
+  Unresolved_004A5782((double)inST1,(double)inST0);
   return;
 }

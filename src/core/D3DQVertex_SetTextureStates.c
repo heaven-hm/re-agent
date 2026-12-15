@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_SetTextureStates
  * Module    : core
- * Signature : void D3DQVertex_SetTextureStates(uint32_t *parameter1)
+ * Signature : void D3DQVertex_SetTextureStates(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "core.h"
 
-void D3DQVertex_SetTextureStates(uint32_t *parameter1)
+void D3DQVertex_SetTextureStates(uint32_t *arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  int32_t iVal1;
+  uint32_t uVal2;
 
-  if (parameter1[1] == 0) {
+  if (arg1[1] == 0) {
     (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,4,3);
     (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,5,2);
     (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,6,0);
@@ -31,18 +31,18 @@ void D3DQVertex_SetTextureStates(uint32_t *parameter1)
     (**(CodePointer **)(*globalData_005ca114 + 0x8c))(globalData_005ca114,0,0);
     return;
   }
-  if ((*parameter1 & 0x1000000) == 0) {
+  if ((*arg1 & 0x1000000) == 0) {
     (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,0x11,1);
-    unsignedValue2 = 1;
-    integerValue1 = *globalData_005ca114;
+    uVal2 = 1;
+    iVal1 = *globalData_005ca114;
   }
   else {
     (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,0x11,2);
-    unsignedValue2 = 2;
-    integerValue1 = *globalData_005ca114;
+    uVal2 = 2;
+    iVal1 = *globalData_005ca114;
   }
-  (**(CodePointer **)(integerValue1 + 0x94))(globalData_005ca114,0,0x10,unsignedValue2);
-  if ((*parameter1 & 0x400000) == 0) {
+  (**(CodePointer **)(iVal1 + 0x94))(globalData_005ca114,0,0x10,uVal2);
+  if ((*arg1 & 0x400000) == 0) {
     (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,0xc,3);
   }
   else {
@@ -57,6 +57,6 @@ void D3DQVertex_SetTextureStates(uint32_t *parameter1)
   (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,2,2);
   (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,3,0);
   (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,1,1,1);
-  (**(CodePointer **)(*globalData_005ca114 + 0x8c))(globalData_005ca114,0,*(uint32_t *)(parameter1[1] + 0x20));
+  (**(CodePointer **)(*globalData_005ca114 + 0x8c))(globalData_005ca114,0,*(uint32_t *)(arg1[1] + 0x20));
   return;
 }

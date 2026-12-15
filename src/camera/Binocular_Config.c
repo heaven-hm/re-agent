@@ -3,7 +3,7 @@
  *
  * Name      : Binocular_Config
  * Module    : camera
- * Signature : void Binocular_Config(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void Binocular_Config(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "camera.h"
 
-void Binocular_Config(uint32_t parameter1,uint32_t *parameter2)
+void Binocular_Config(uint32_t arg1,uint32_t *arg2)
 {
-  float *floatPointer1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  long double floatValue6;
-  long double floatValue7;
-  long double floatValue8;
+  float *fPtr1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  long double fVal6;
+  long double fVal7;
+  long double fVal8;
 
-  if (*(int32_t *)(parameter2[1] + 0x6e4) != 0) {
-    Mem_Free(*(int32_t *)(parameter2[1] + 0x6e4));
-    *(uint32_t *)(parameter2[1] + 0x6e4) = 0;
+  if (*(int32_t *)(arg2[1] + 0x6e4) != 0) {
+    Mem_Free(*(int32_t *)(arg2[1] + 0x6e4));
+    *(uint32_t *)(arg2[1] + 0x6e4) = 0;
   }
-  integerValue2 = TagItem_Find(*parameter2,string_Binocular_Default_FOV_degrees_0053ffc4);
-  if (integerValue2 == 0) {
-    integerValue2 = TagItem_AddReal32(*parameter2,string_Binocular_Default_FOV_degrees_0053ffc4,0x428c0000);
+  iVal2 = TagItem_Find(*arg2,string_Binocular_Default_FOV_degrees_0053ffc4);
+  if (iVal2 == 0) {
+    iVal2 = TagItem_AddReal32(*arg2,string_Binocular_Default_FOV_degrees_0053ffc4,0x428c0000);
   }
-  integerValue3 = TagItem_Find(*parameter2,string_Binocular_Max_FOV_degrees_0053ffa4);
-  if (integerValue3 == 0) {
-    integerValue3 = TagItem_AddReal32(*parameter2,string_Binocular_Max_FOV_degrees_0053ffa4,0x42b40000);
+  iVal3 = TagItem_Find(*arg2,string_Binocular_Max_FOV_degrees_0053ffa4);
+  if (iVal3 == 0) {
+    iVal3 = TagItem_AddReal32(*arg2,string_Binocular_Max_FOV_degrees_0053ffa4,0x42b40000);
   }
-  integerValue4 = TagItem_Find(*parameter2,string_Binocular_Min_FOV_degrees_0053ff84);
-  if (integerValue4 == 0) {
-    integerValue4 = TagItem_AddReal32(*parameter2,string_Binocular_Min_FOV_degrees_0053ff84,0x40a00000);
+  iVal4 = TagItem_Find(*arg2,string_Binocular_Min_FOV_degrees_0053ff84);
+  if (iVal4 == 0) {
+    iVal4 = TagItem_AddReal32(*arg2,string_Binocular_Min_FOV_degrees_0053ff84,0x40a00000);
   }
-  floatValue6 = (long double)fptan((long double)*(float *)(integerValue2 + 0x124) * (long double)0.5 * (long double)0.017453292);
-  floatValue7 = (long double)fptan((long double)*(float *)(integerValue3 + 0x124) * (long double)0.5 * (long double)0.017453292);
-  floatValue8 = (long double)fptan((long double)*(float *)(integerValue4 + 0x124) * (long double)0.5 * (long double)0.017453292);
-  unsignedValue5 = Mem_Alloc(0xc,4);
-  *(uint32_t *)(parameter2[1] + 0x6e4) = unsignedValue5;
-  floatPointer1 = *(float **)(parameter2[1] + 0x6e4);
-  *floatPointer1 = (float)floatValue6;
-  floatPointer1[1] = (float)floatValue8;
-  floatPointer1[2] = (float)floatValue7;
+  fVal6 = (long double)fptan((long double)*(float *)(iVal2 + 0x124) * (long double)0.5 * (long double)0.017453292);
+  fVal7 = (long double)fptan((long double)*(float *)(iVal3 + 0x124) * (long double)0.5 * (long double)0.017453292);
+  fVal8 = (long double)fptan((long double)*(float *)(iVal4 + 0x124) * (long double)0.5 * (long double)0.017453292);
+  uVal5 = Mem_Alloc(0xc,4);
+  *(uint32_t *)(arg2[1] + 0x6e4) = uVal5;
+  fPtr1 = *(float **)(arg2[1] + 0x6e4);
+  *fPtr1 = (float)fVal6;
+  fPtr1[1] = (float)fVal8;
+  fPtr1[2] = (float)fVal7;
   return;
 }

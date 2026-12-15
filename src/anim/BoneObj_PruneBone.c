@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_PruneBone
  * Module    : anim
- * Signature : void BoneObj_PruneBone(int32_t parameter1)
+ * Signature : void BoneObj_PruneBone(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "anim.h"
 
-void BoneObj_PruneBone(int32_t parameter1)
+void BoneObj_PruneBone(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  if (*(int32_t *)(parameter1 + 0x80) != 0) {
-    unsignedValue1 = BoneObj_PruneBlendNode(*(int32_t *)(parameter1 + 0x80));
-    *(uint32_t *)(parameter1 + 0x80) = unsignedValue1;
+  if (*(int32_t *)(arg1 + 0x80) != 0) {
+    uVal1 = BoneObj_PruneBlendNode(*(int32_t *)(arg1 + 0x80));
+    *(uint32_t *)(arg1 + 0x80) = uVal1;
   }
   return;
 }

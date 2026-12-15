@@ -3,7 +3,7 @@
  *
  * Name      : Hemicube_Free
  * Module    : misc
- * Signature : void Hemicube_Free(int32_t parameter1)
+ * Signature : void Hemicube_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "misc.h"
 
-void Hemicube_Free(int32_t parameter1)
+void Hemicube_Free(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
+  int32_t iVal1;
+  uint32_t *uPtr2;
 
-  Mem_Free(*(uint32_t *)(parameter1 + 0x34));
-  *(uint32_t *)(parameter1 + 0x34) = 0;
-  Mem_Free(*(uint32_t *)(parameter1 + 0x30));
-  *(uint32_t *)(parameter1 + 0x30) = 0;
-  Mem_Free(*(uint32_t *)(parameter1 + 0x1c));
-  *(uint32_t *)(parameter1 + 0x1c) = 0;
-  Mem_Free(*(uint32_t *)(parameter1 + 8));
-  *(uint32_t *)(parameter1 + 8) = 0;
-  unsignedPointer2 = (uint32_t *)(parameter1 + 0xc);
-  integerValue1 = 4;
+  Mem_Free(*(uint32_t *)(arg1 + 0x34));
+  *(uint32_t *)(arg1 + 0x34) = 0;
+  Mem_Free(*(uint32_t *)(arg1 + 0x30));
+  *(uint32_t *)(arg1 + 0x30) = 0;
+  Mem_Free(*(uint32_t *)(arg1 + 0x1c));
+  *(uint32_t *)(arg1 + 0x1c) = 0;
+  Mem_Free(*(uint32_t *)(arg1 + 8));
+  *(uint32_t *)(arg1 + 8) = 0;
+  uPtr2 = (uint32_t *)(arg1 + 0xc);
+  iVal1 = 4;
   do {
-    Mem_Free(unsignedPointer2[5]);
-    unsignedPointer2[5] = 0;
-    Mem_Free(*unsignedPointer2);
-    *unsignedPointer2 = 0;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    integerValue1 = integerValue1 + -1;
-  } while (integerValue1 != 0);
-  Mem_Free(parameter1);
+    Mem_Free(uPtr2[5]);
+    uPtr2[5] = 0;
+    Mem_Free(*uPtr2);
+    *uPtr2 = 0;
+    uPtr2 = uPtr2 + 1;
+    iVal1 = iVal1 + -1;
+  } while (iVal1 != 0);
+  Mem_Free(arg1);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Car_SaveState
  * Module    : vehicle
- * Signature : void Car_SaveState(int32_t parameter1,int32_t *parameter2)
+ * Signature : void Car_SaveState(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "vehicle.h"
 
-void Car_SaveState(int32_t parameter1,int32_t *parameter2)
+void Car_SaveState(int32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = *parameter2;
-  Vehicle_SaveState(parameter1,parameter2);
-  *(uint32_t *)(integerValue1 + 0x70) = 0;
-  *(uint8_t *)(integerValue1 + 0x74) = *(uint8_t *)(parameter1 + 0x744);
-  *(uint8_t *)(integerValue1 + 0x75) = 0;
+  iVal1 = *arg2;
+  Vehicle_SaveState(arg1,arg2);
+  *(uint32_t *)(iVal1 + 0x70) = 0;
+  *(uint8_t *)(iVal1 + 0x74) = *(uint8_t *)(arg1 + 0x744);
+  *(uint8_t *)(iVal1 + 0x75) = 0;
   return;
 }

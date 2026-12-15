@@ -3,7 +3,7 @@
  *
  * Name      : Sprite3D_Draw
  * Module    : render
- * Signature : void Sprite3D_Draw(float parameter1)
+ * Signature : void Sprite3D_Draw(float arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "render.h"
 
-void Sprite3D_Draw(float parameter1)
+void Sprite3D_Draw(float arg1)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  float stackFloatValue_18;
-  float stackFloatValue_14;
-  float stackFloatValue_10;
-  float stackFloatValue_c;
-  uint32_t stackUnsignedValue_8;
-  uint32_t stackUnsignedValue_4;
+  float fVal1;
+  uint32_t uVal2;
+  float stackF_18;
+  float stackF_14;
+  float stackF_10;
+  float stackF_c;
+  uint32_t stackU_8;
+  uint32_t stackU_4;
 
-  floatValue1 = parameter1;
-  stackUnsignedValue_8 = *(uint32_t *)((int32_t)parameter1 + 0x68);
-  stackUnsignedValue_4 = *(uint32_t *)((int32_t)parameter1 + 0x6c);
-  TransContext_Project(&stackFloatValue_18,&parameter1,(int32_t)parameter1 + 0x20);
-  if (0.0 < parameter1) {
-    TransContext_ScaleSize(&stackFloatValue_10,&stackUnsignedValue_8,parameter1);
-    unsignedValue2 = Float_Log2(parameter1);
-    QVertex_DrawQuad(*(uint32_t *)((int32_t)floatValue1 + 0x80),stackFloatValue_18 - stackFloatValue_10,stackFloatValue_14 - stackFloatValue_c,
-                     stackFloatValue_10 + stackFloatValue_18,stackFloatValue_14 - stackFloatValue_c,stackFloatValue_18 - stackFloatValue_10,
-                     stackFloatValue_c + stackFloatValue_14,stackFloatValue_10 + stackFloatValue_18,stackFloatValue_c + stackFloatValue_14,0x437f0000,
-                     0x437f0000,0x437f0000,*(uint32_t *)((int32_t)floatValue1 + 0x7c),
-                     *(uint32_t *)((int32_t)floatValue1 + 0x84),unsignedValue2);
+  fVal1 = arg1;
+  stackU_8 = *(uint32_t *)((int32_t)arg1 + 0x68);
+  stackU_4 = *(uint32_t *)((int32_t)arg1 + 0x6c);
+  TransContext_Project(&stackF_18,&arg1,(int32_t)arg1 + 0x20);
+  if (0.0 < arg1) {
+    TransContext_ScaleSize(&stackF_10,&stackU_8,arg1);
+    uVal2 = Float_Log2(arg1);
+    QVertex_DrawQuad(*(uint32_t *)((int32_t)fVal1 + 0x80),stackF_18 - stackF_10,stackF_14 - stackF_c,
+                     stackF_10 + stackF_18,stackF_14 - stackF_c,stackF_18 - stackF_10,
+                     stackF_c + stackF_14,stackF_10 + stackF_18,stackF_c + stackF_14,0x437f0000,
+                     0x437f0000,0x437f0000,*(uint32_t *)((int32_t)fVal1 + 0x7c),
+                     *(uint32_t *)((int32_t)fVal1 + 0x84),uVal2);
   }
   return;
 }

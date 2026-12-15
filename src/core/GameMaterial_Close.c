@@ -17,23 +17,23 @@
 
 void GameMaterial_Close(void)
 {
-  int32_t *pointerValue1;
+  int32_t *ptrVal1;
 
-  pointerValue1 = &globalData_00569470;
+  ptrVal1 = &globalData_00569470;
   do {
-    if ((char)pointerValue1[1] != '\0') {
-      if (pointerValue1[-2] != 0) {
-        Mem_Free(pointerValue1[-2]);
-        pointerValue1[-2] = 0;
+    if ((char)ptrVal1[1] != '\0') {
+      if (ptrVal1[-2] != 0) {
+        Mem_Free(ptrVal1[-2]);
+        ptrVal1[-2] = 0;
       }
-      if (*pointerValue1 != 0) {
-        Mem_Free(*pointerValue1);
-        *pointerValue1 = 0;
+      if (*ptrVal1 != 0) {
+        Mem_Free(*ptrVal1);
+        *ptrVal1 = 0;
       }
-      *(uint8_t *)(pointerValue1 + 1) = 0;
+      *(uint8_t *)(ptrVal1 + 1) = 0;
     }
-    pointerValue1 = pointerValue1 + 0x9a;
-  } while ((int32_t)pointerValue1 < 0x56e170);
+    ptrVal1 = ptrVal1 + 0x9a;
+  } while ((int32_t)ptrVal1 < 0x56e170);
   TaskEvent_Free(globalData_00538518);
   TaskEvent_Free(globalData_00538519);
   TaskEvent_Free(globalData_0053851a);

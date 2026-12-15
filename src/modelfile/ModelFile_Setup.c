@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_Setup
  * Module    : modelfile
- * Signature : void ModelFile_Setup(int32_t parameter1,uint32_t parameter2,int32_t parameter3)
+ * Signature : void ModelFile_Setup(int32_t arg1,uint32_t arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.917, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,115 +15,115 @@
  */
 #include "modelfile.h"
 
-void ModelFile_Setup(int32_t parameter1,uint32_t parameter2,int32_t parameter3)
+void ModelFile_Setup(int32_t arg1,uint32_t arg2,int32_t arg3)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t *pointerValue3;
-  int32_t integerValue4;
-  uint32_t *unsignedPointer5;
-  int32_t integerValue6;
-  uint32_t unsignedValue7;
-  int32_t integerValue8;
-  int32_t integerValue9;
-  int32_t *pointerValue10;
-  int32_t localValue_110;
-  int32_t localValue_108;
-  int32_t *localValue_104;
-  uint8_t localValue_100 [256];
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t *ptrVal3;
+  int32_t iVal4;
+  uint32_t *uPtr5;
+  int32_t iVal6;
+  uint32_t uVal7;
+  int32_t iVal8;
+  int32_t iVal9;
+  int32_t *ptrVal10;
+  int32_t local_110;
+  int32_t local_108;
+  int32_t *local_104;
+  uint8_t local_100 [256];
 
-  integerValue1 = globalData_00a4ec60;
-  ModelFile_LoadAnims(parameter1);
-  if (parameter3 != 0) {
-    Game_DataSymbolLoad(localValue_100,string_stextures_s_res_00548280,&globalData_00a4ed6c,parameter2);
-    Resource_Load(localValue_100,0);
-    ModelFile_LoadTextures(parameter1);
-    ModelFile_LoadPalettes(parameter1);
-    Resource_Unload(localValue_100);
+  iVal1 = globalData_00a4ec60;
+  ModelFile_LoadAnims(arg1);
+  if (arg3 != 0) {
+    Game_DataSymbolLoad(local_100,string_stextures_s_res_00548280,&globalData_00a4ed6c,arg2);
+    Resource_Load(local_100,0);
+    ModelFile_LoadTextures(arg1);
+    ModelFile_LoadPalettes(arg1);
+    Resource_Unload(local_100);
   }
-  Game_DataSymbolLoad(localValue_100,string_smodels_s_res_00548270,&globalData_00a4ed6c,parameter2);
-  unsignedValue2 = Resource_Load(localValue_100,0);
-  *(uint32_t *)(parameter1 + 0xc) = unsignedValue2;
-  ModelFile_LoadMeshes(parameter1);
-  ModelFile_LoadCollMeshes(parameter1);
-  localValue_104 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(parameter1 + 8),0x564e414d,0);
-  localValue_108 = *localValue_104;
-  localValue_104 = localValue_104 + localValue_108 + 1;
-  pointerValue3 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(parameter1 + 8),0x494e5354,0);
-  if (localValue_108 < 1) {
+  Game_DataSymbolLoad(local_100,string_smodels_s_res_00548270,&globalData_00a4ed6c,arg2);
+  uVal2 = Resource_Load(local_100,0);
+  *(uint32_t *)(arg1 + 0xc) = uVal2;
+  ModelFile_LoadMeshes(arg1);
+  ModelFile_LoadCollMeshes(arg1);
+  local_104 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(arg1 + 8),0x564e414d,0);
+  local_108 = *local_104;
+  local_104 = local_104 + local_108 + 1;
+  ptrVal3 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(arg1 + 8),0x494e5354,0);
+  if (local_108 < 1) {
     return;
   }
   do {
-    integerValue4 = *pointerValue3;
-    if (integerValue4 < 0x2000) {
-      integerValue6 = parameter1;
+    iVal4 = *ptrVal3;
+    if (iVal4 < 0x2000) {
+      iVal6 = arg1;
     }
     else {
-      integerValue4 = integerValue4 + -0x2000;
-      integerValue6 = integerValue1;
+      iVal4 = iVal4 + -0x2000;
+      iVal6 = iVal1;
     }
-    unsignedValue2 = List_GetNth(integerValue6 + 0x10,integerValue4);
-    integerValue4 = pointerValue3[1];
-    pointerValue3 = pointerValue3 + 2;
-    unsignedPointer5 = (uint32_t *)Mem_Alloc(integerValue4 * 8 + 0x1c,4);
-    unsignedPointer5[5] = unsignedPointer5 + integerValue4 + 7;
-    unsignedPointer5[4] = unsignedPointer5 + 7;
-    unsignedPointer5[6] = integerValue4;
-    unsignedPointer5[1] = 0;
-    *unsignedPointer5 = 0;
-    List_AddTail(parameter1 + 0x28,unsignedPointer5);
-    unsignedPointer5[3] = unsignedValue2;
-    unsignedValue7 = 0xffffffff;
-    unsignedPointer5[2] = localValue_104;
-    pointerValue10 = localValue_104;
+    uVal2 = List_GetNth(iVal6 + 0x10,iVal4);
+    iVal4 = ptrVal3[1];
+    ptrVal3 = ptrVal3 + 2;
+    uPtr5 = (uint32_t *)Mem_Alloc(iVal4 * 8 + 0x1c,4);
+    uPtr5[5] = uPtr5 + iVal4 + 7;
+    uPtr5[4] = uPtr5 + 7;
+    uPtr5[6] = iVal4;
+    uPtr5[1] = 0;
+    *uPtr5 = 0;
+    List_AddTail(arg1 + 0x28,uPtr5);
+    uPtr5[3] = uVal2;
+    uVal7 = 0xffffffff;
+    uPtr5[2] = local_104;
+    ptrVal10 = local_104;
     do {
-      if (unsignedValue7 == 0) break;
-      unsignedValue7 = unsignedValue7 - 1;
-      integerValue6 = *pointerValue10;
-      pointerValue10 = (int32_t *)((int32_t)pointerValue10 + 1);
-    } while ((char)integerValue6 != '\0');
-    localValue_104 = (int32_t *)((int32_t)localValue_104 + ~unsignedValue7);
-    integerValue6 = Mtp_FindChunk(*(uint32_t *)(parameter1 + 8),0x47545420,0);
-    localValue_110 = 0;
-    if (0 < integerValue4) {
+      if (uVal7 == 0) break;
+      uVal7 = uVal7 - 1;
+      iVal6 = *ptrVal10;
+      ptrVal10 = (int32_t *)((int32_t)ptrVal10 + 1);
+    } while ((char)iVal6 != '\0');
+    local_104 = (int32_t *)((int32_t)local_104 + ~uVal7);
+    iVal6 = Mtp_FindChunk(*(uint32_t *)(arg1 + 8),0x47545420,0);
+    local_110 = 0;
+    if (0 < iVal4) {
       do {
-        integerValue8 = *pointerValue3;
-        pointerValue3 = pointerValue3 + 1;
-        integerValue9 = *(int32_t *)(integerValue6 + 4 + integerValue8 * 8);
-        if (integerValue9 < 0x2000) {
-          if (*(int32_t *)(parameter1 + 0x34) == 0) goto label_004cf260;
-          integerValue9 = *(int32_t *)(parameter1 + 0x34) + integerValue9 * 0x24;
+        iVal8 = *ptrVal3;
+        ptrVal3 = ptrVal3 + 1;
+        iVal9 = *(int32_t *)(iVal6 + 4 + iVal8 * 8);
+        if (iVal9 < 0x2000) {
+          if (*(int32_t *)(arg1 + 0x34) == 0) goto label_004cf260;
+          iVal9 = *(int32_t *)(arg1 + 0x34) + iVal9 * 0x24;
         }
-        else if (*(int32_t *)(integerValue1 + 0x34) == 0) {
+        else if (*(int32_t *)(iVal1 + 0x34) == 0) {
 label_004cf260:
-          integerValue9 = 0;
+          iVal9 = 0;
         }
         else {
-          integerValue9 = *(int32_t *)(integerValue1 + 0x34) + (integerValue9 * 9 + -0x12000) * 4;
+          iVal9 = *(int32_t *)(iVal1 + 0x34) + (iVal9 * 9 + -0x12000) * 4;
         }
-        integerValue8 = *(int32_t *)(integerValue6 + 8 + integerValue8 * 8);
-        if (integerValue8 == -1) {
-          if (*(int32_t *)(parameter1 + 0x38) == 0) goto label_004cf2b6;
-          integerValue8 = *(int32_t *)(parameter1 + 0x38) + -0xc;
+        iVal8 = *(int32_t *)(iVal6 + 8 + iVal8 * 8);
+        if (iVal8 == -1) {
+          if (*(int32_t *)(arg1 + 0x38) == 0) goto label_004cf2b6;
+          iVal8 = *(int32_t *)(arg1 + 0x38) + -0xc;
         }
-        else if (integerValue8 < 0x2000) {
-          if (*(int32_t *)(parameter1 + 0x3c) == 0) goto label_004cf2b6;
-          integerValue8 = *(int32_t *)(parameter1 + 0x3c) + integerValue8 * 0xc;
+        else if (iVal8 < 0x2000) {
+          if (*(int32_t *)(arg1 + 0x3c) == 0) goto label_004cf2b6;
+          iVal8 = *(int32_t *)(arg1 + 0x3c) + iVal8 * 0xc;
         }
-        else if (*(int32_t *)(integerValue1 + 0x38) == 0) {
+        else if (*(int32_t *)(iVal1 + 0x38) == 0) {
 label_004cf2b6:
-          integerValue8 = 0;
+          iVal8 = 0;
         }
         else {
-          integerValue8 = *(int32_t *)(integerValue1 + 0x38) + (integerValue8 * 3 + -0x6000) * 4;
+          iVal8 = *(int32_t *)(iVal1 + 0x38) + (iVal8 * 3 + -0x6000) * 4;
         }
-        *(int32_t *)(unsignedPointer5[4] + localValue_110 * 4) = integerValue9;
-        *(int32_t *)(unsignedPointer5[5] + localValue_110 * 4) = integerValue8;
-        localValue_110 = localValue_110 + 1;
-      } while (localValue_110 < integerValue4);
+        *(int32_t *)(uPtr5[4] + local_110 * 4) = iVal9;
+        *(int32_t *)(uPtr5[5] + local_110 * 4) = iVal8;
+        local_110 = local_110 + 1;
+      } while (local_110 < iVal4);
     }
-    localValue_108 = localValue_108 + -1;
-    if (localValue_108 == 0) {
+    local_108 = local_108 + -1;
+    if (local_108 == 0) {
       return;
     }
   } while( true );

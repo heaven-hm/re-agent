@@ -3,7 +3,7 @@
  *
  * Name      : Text_New
  * Module    : menu
- * Signature : uint32_t * Text_New(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+ * Signature : uint32_t * Text_New(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "menu.h"
 
-uint32_t * Text_New(uint32_t parameter1,uint32_t parameter2,uint32_t parameter3,uint32_t parameter4)
+uint32_t * Text_New(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
+  uint32_t *uPtr1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
 
-  unsignedPointer1 = (uint32_t *)Mem_Alloc(0x28,4);
-  unsignedPointer4 = unsignedPointer1;
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer4 = 0;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  uPtr1 = (uint32_t *)Mem_Alloc(0x28,4);
+  uPtr4 = uPtr1;
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr4 = 0;
+    uPtr4 = uPtr4 + 1;
   }
-  unsignedValue2 = Grid_New(0x100,1,parameter1);
-  *unsignedPointer1 = unsignedValue2;
-  unsignedPointer1[5] = 0x43000000;
-  unsignedPointer1[6] = 0x43000000;
-  unsignedPointer1[7] = 0x43000000;
-  unsignedPointer1[8] = 0;
-  unsignedPointer1[9] = 0;
-  unsignedPointer1[4] = 0x3f800000;
-  unsignedPointer1[1] = parameter2;
-  unsignedPointer1[2] = parameter3;
-  Text_SetString(unsignedPointer1,parameter4);
-  return unsignedPointer1;
+  uVal2 = Grid_New(0x100,1,arg1);
+  *uPtr1 = uVal2;
+  uPtr1[5] = 0x43000000;
+  uPtr1[6] = 0x43000000;
+  uPtr1[7] = 0x43000000;
+  uPtr1[8] = 0;
+  uPtr1[9] = 0;
+  uPtr1[4] = 0x3f800000;
+  uPtr1[1] = arg2;
+  uPtr1[2] = arg3;
+  Text_SetString(uPtr1,arg4);
+  return uPtr1;
 }

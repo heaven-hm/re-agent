@@ -3,7 +3,7 @@
  *
  * Name      : Palette_Create
  * Module    : misc
- * Signature : void Palette_Create(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void Palette_Create(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "misc.h"
 
-void Palette_Create(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void Palette_Create(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint32_t unsignedValue1;
-  uint32_t *localValue_c;
-  uint32_t localValue_8;
-  uint32_t localValue_4;
+  uint32_t uVal1;
+  uint32_t *local_c;
+  uint32_t local_8;
+  uint32_t local_4;
 
-  unsignedValue1 = RenderMode_GetCurrent();
-  localValue_c = parameter1;
-  localValue_4 = parameter2;
-  *parameter1 = unsignedValue1;
-  localValue_8 = parameter3;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a48])(&localValue_c);
+  uVal1 = RenderMode_GetCurrent();
+  local_c = arg1;
+  local_4 = arg2;
+  *arg1 = uVal1;
+  local_8 = arg3;
+  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a48])(&local_c);
   return;
 }

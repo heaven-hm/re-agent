@@ -3,7 +3,7 @@
  *
  * Name      : Mesh_SkinBones
  * Module    : render
- * Signature : void Mesh_SkinBones(float *parameter1)
+ * Signature : void Mesh_SkinBones(float *arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,101 +15,103 @@
  */
 #include "render.h"
 
-void Mesh_SkinBones(float *parameter1)
+void Mesh_SkinBones(float *arg1)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint32_t unaffectedRegister;
-  float floatValue5;
-  uint32_t *unsignedPointer6;
-  uint32_t *unsignedPointer7;
-  long double floatValue8;
-  uint8_t stackArray_1d0 [4];
-  int32_t stackIntegerValue_1cc;
-  float stackFloatValue_1c8;
-  float stackFloatValue_1c4;
-  float stackFloatValue_1c0;
-  float stackFloatValue_1bc;
+  float fVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint32_t unaffEBX;
+  int32_t unaffEBP;
+  float fVal5;
+  int32_t unaffESI;
+  uint32_t *uPtr6;
+  uint32_t *uPtr7;
+  long double fVal8;
+  uint8_t stackArr_1d0 [4];
+  int32_t stackI_1cc;
+  float stackF_1c8;
+  float stackF_1c4;
+  float stackF_1c0;
+  float stackF_1bc;
   float afStack_1b8 [5];
-  uint32_t stackUnsignedValue_1a4;
-  uint32_t stackUnsignedValue_1a0;
-  uint32_t stackUnsignedValue_19c;
-  float stackFloatValue_198;
-  uint32_t stackUnsignedValue_194;
-  uint32_t stackArray_190 [16];
-  float stackFloatValue_150;
-  float stackFloatValue_14c;
-  float stackFloatValue_148;
-  float stackFloatValue_144;
-  uint32_t stackUnsignedValue_130;
-  uint8_t stackArray_e8 [52];
-  uint8_t stackArray_b4 [12];
-  uint32_t stackArray_a8 [42];
+  uint32_t stackU_1a4;
+  uint32_t stackU_1a0;
+  uint32_t stackU_19c;
+  float stackF_198;
+  uint32_t stackU_194;
+  uint32_t stackArr_190 [16];
+  float stackF_150;
+  float stackF_14c;
+  float stackF_148;
+  float stackF_144;
+  uint32_t stackU_130;
+  uint8_t stackArr_e8 [52];
+  uint8_t stackArr_b4 [12];
+  uint32_t stackArr_a8 [42];
 
-  floatValue5 = *parameter1;
-  integerValue4 = *(int32_t *)((int32_t)floatValue5 + 0x74);
-  if ((integerValue4 != 0) &&
-     (stackIntegerValue_1cc = integerValue4, stackFloatValue_1bc = floatValue5, integerValue2 = Mesh3D_ExcludeBone(floatValue5,stackArray_1d0),
-     integerValue2 == 0)) {
-    integerValue2 = Mesh3D_GetBoneMeshLOD(floatValue5);
-    if (*(int32_t *)((int32_t)floatValue5 + 0xd4) == 0) {
-      integerValue2 = 0;
+  fVal5 = *arg1;
+  iVal4 = *(int32_t *)((int32_t)fVal5 + 0x74);
+  if ((iVal4 != 0) &&
+     (stackI_1cc = iVal4, stackF_1bc = fVal5, iVal2 = Mesh3D_ExcludeBone(fVal5,stackArr_1d0),
+     iVal2 == 0)) {
+    iVal2 = Mesh3D_GetBoneMeshLOD(fVal5);
+    if (*(int32_t *)((int32_t)fVal5 + 0xd4) == 0) {
+      iVal2 = 0;
     }
-    else if (integerValue2 == -1) {
+    else if (iVal2 == -1) {
       return;
     }
-    if (*(int32_t *)((int32_t)floatValue5 + 0xd4) == 0) {
-      unsignedPointer6 = &globalData_00bcaae0;
-      unsignedPointer7 = stackArray_a8;
-      for (integerValue4 = 0x2a; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-        *unsignedPointer7 = *unsignedPointer6;
-        unsignedPointer6 = unsignedPointer6 + 1;
-        unsignedPointer7 = unsignedPointer7 + 1;
+    if (*(int32_t *)((int32_t)fVal5 + 0xd4) == 0) {
+      uPtr6 = &globalData_00bcaae0;
+      uPtr7 = stackArr_a8;
+      for (iVal4 = 0x2a; iVal4 != 0; iVal4 = iVal4 + -1) {
+        *uPtr7 = *uPtr6;
+        uPtr6 = uPtr6 + 1;
+        uPtr7 = uPtr7 + 1;
       }
-      unsignedPointer6 = stackArray_a8;
-      unsignedPointer7 = stackArray_190;
-      for (integerValue4 = 0x2a; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-        *unsignedPointer7 = *unsignedPointer6;
-        unsignedPointer6 = unsignedPointer6 + 1;
-        unsignedPointer7 = unsignedPointer7 + 1;
+      uPtr6 = stackArr_a8;
+      uPtr7 = stackArr_190;
+      for (iVal4 = 0x2a; iVal4 != 0; iVal4 = iVal4 + -1) {
+        *uPtr7 = *uPtr6;
+        uPtr6 = uPtr6 + 1;
+        uPtr7 = uPtr7 + 1;
       }
-      stackFloatValue_150 = (float)(&globalData_00b81700)[*(int32_t *)((int32_t)floatValue5 + 0xd4)];
-      floatValue1 = _globalData_00bcabc4 * (float)(&globalData_00b81700)[*(int32_t *)((int32_t)floatValue5 + 0xd4)];
-      floatValue8 = (long double)Display_GetAspect();
-      stackFloatValue_14c = (float)((long double)floatValue1 / (floatValue8 * (long double)_globalData_00bcabc0));
-      stackFloatValue_148 = _globalData_00bcabc8 / stackFloatValue_150;
-      floatValue8 = (long double)Display_GetAspect();
-      stackUnsignedValue_130 = 0;
-      stackFloatValue_144 = (float)(floatValue8 * (long double)stackFloatValue_148);
-      TransContext_Select(stackArray_190);
-      integerValue4 = stackIntegerValue_1cc;
+      stackF_150 = (float)(&globalData_00b81700)[*(int32_t *)((int32_t)fVal5 + 0xd4)];
+      fVal1 = _globalData_00bcabc4 * (float)(&globalData_00b81700)[*(int32_t *)((int32_t)fVal5 + 0xd4)];
+      fVal8 = (long double)Display_GetAspect();
+      stackF_14c = (float)((long double)fVal1 / (fVal8 * (long double)_globalData_00bcabc0));
+      stackF_148 = _globalData_00bcabc8 / stackF_150;
+      fVal8 = (long double)Display_GetAspect();
+      stackU_130 = 0;
+      stackF_144 = (float)(fVal8 * (long double)stackF_148);
+      TransContext_Select(stackArr_190);
+      iVal4 = stackI_1cc;
     }
-    integerValue4 = *(int32_t *)(*(int32_t *)(*(int32_t *)(integerValue4 + integerValue2 * 4) + 0xc) + 0xc);
-    stackFloatValue_1c8 = globalData_00bcabec *
-                 (float)((long double)*(double *)((int32_t)floatValue5 + 0x20) - (long double)_globalData_00bcab08);
-    stackUnsignedValue_194 = 0;
-    stackFloatValue_1c4 = globalData_00bcabec *
-                 (float)((long double)*(double *)((int32_t)floatValue5 + 0x28) - (long double)_globalData_00bcab10);
-    stackFloatValue_1c0 = (float)((long double)globalData_00bcabec *
-                        ((long double)*(double *)((int32_t)floatValue5 + 0x30) - (long double)_globalData_00bcab18));
+    iVal4 = *(int32_t *)(*(int32_t *)(*(int32_t *)(iVal4 + iVal2 * 4) + 0xc) + 0xc);
+    stackF_1c8 = globalData_00bcabec *
+                 (float)((long double)*(double *)((int32_t)fVal5 + 0x20) - (long double)_globalData_00bcab08);
+    stackU_194 = 0;
+    stackF_1c4 = globalData_00bcabec *
+                 (float)((long double)*(double *)((int32_t)fVal5 + 0x28) - (long double)_globalData_00bcab10);
+    stackF_1c0 = (float)((long double)globalData_00bcabec *
+                        ((long double)*(double *)((int32_t)fVal5 + 0x30) - (long double)_globalData_00bcab18));
     afStack_1b8[0] = globalData_00bcabec;
     afStack_1b8[1] = 0.0;
     afStack_1b8[2] = 0.0;
     afStack_1b8[3] = 0.0;
     afStack_1b8[4] = globalData_00bcabec;
-    stackUnsignedValue_1a4 = 0;
-    stackUnsignedValue_1a0 = 0;
-    stackUnsignedValue_19c = 0;
-    stackFloatValue_198 = globalData_00bcabec;
-    Direct3D_MakeMatrix(stackArray_e8,afStack_1b8,&stackFloatValue_1c8);
-    (**(CodePointer **)(*globalData_005ca114 + 0x2c))(globalData_005ca114,1,stackArray_e8);
-    Fog_SetRange((double *)((int32_t)floatValue5 + 0x20),*(uint32_t *)(integerValue4 + 0x3c));
-    if (*(int32_t *)(integerValue4 + 0x20) == 1) {
-      unsignedPointer6 = *(uint32_t **)(integerValue4 + 0x24);
-      integerValue4 = unsignedPointer6[7];
-      integerValue2 = BoneMesh_Skin(unsignedPointer6,unaffectedRegister,(int32_t)floatValue5 + 0x68,integerValue2);
+    stackU_1a4 = 0;
+    stackU_1a0 = 0;
+    stackU_19c = 0;
+    stackF_198 = globalData_00bcabec;
+    Direct3D_MakeMatrix(stackArr_e8,afStack_1b8,&stackF_1c8);
+    (**(CodePointer **)(*globalData_005ca114 + 0x2c))(globalData_005ca114,1,stackArr_e8);
+    Fog_SetRange((double *)((int32_t)fVal5 + 0x20),*(uint32_t *)(iVal4 + 0x3c));
+    if (*(int32_t *)(iVal4 + 0x20) == 1) {
+      uPtr6 = *(uint32_t **)(iVal4 + 0x24);
+      iVal4 = uPtr6[7];
+      iVal2 = BoneMesh_Skin(uPtr6,unaffEBX,(int32_t)fVal5 + 0x68,iVal2);
       if (*(int32_t *)(globalData_00bcade8 + 4) != globalData_007205b0) {
         *(int32_t *)(globalData_00bcade8 + 4) = globalData_007205b0;
         (**(CodePointer **)(globalData_00bcade8 + 0x14 + globalData_007205b0 * 4))(0);
@@ -122,48 +124,48 @@ void Mesh_SkinBones(float *parameter1)
         *(int32_t *)(globalData_00bcadac + 4) = globalData_007234b8;
         (**(CodePointer **)(globalData_00bcadac + 0x14 + globalData_007234b8 * 4))(0);
       }
-      integerValue3 = globalData_00bcade0;
-      if (unaffectedRegister == 0) {
-        integerValue3 = globalData_00bcacec;
+      iVal3 = globalData_00bcade0;
+      if (unaffEBP == 0) {
+        iVal3 = globalData_00bcacec;
       }
-      if (*(int32_t *)(globalData_00bcadc4 + 4) != integerValue3) {
-        integerValue3 = globalData_00bcade0;
-        if (unaffectedRegister == 0) {
-          integerValue3 = globalData_00bcacec;
+      if (*(int32_t *)(globalData_00bcadc4 + 4) != iVal3) {
+        iVal3 = globalData_00bcade0;
+        if (unaffEBP == 0) {
+          iVal3 = globalData_00bcacec;
         }
-        *(int32_t *)(globalData_00bcadc4 + 4) = integerValue3;
-        integerValue3 = globalData_00bcade0;
-        if (unaffectedRegister == 0) {
-          integerValue3 = globalData_00bcacec;
+        *(int32_t *)(globalData_00bcadc4 + 4) = iVal3;
+        iVal3 = globalData_00bcade0;
+        if (unaffEBP == 0) {
+          iVal3 = globalData_00bcacec;
         }
-        (**(CodePointer **)(globalData_00bcadc4 + 0x14 + integerValue3 * 4))(0);
+        (**(CodePointer **)(globalData_00bcadc4 + 0x14 + iVal3 * 4))(0);
       }
       while( true ) {
-        if (*(uint16_t *)(integerValue4 + 0x10) == 0xffff) {
+        if (*(uint16_t *)(iVal4 + 0x10) == 0xffff) {
           (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,1,3);
           (**(CodePointer **)(*globalData_005ca114 + 0x8c))(globalData_005ca114,0,0);
           (**(CodePointer **)(*globalData_005ca114 + 0x80))
-                    (globalData_005ca114,*unsignedPointer6,globalData_00bcad90,(uint32_t)*(uint16_t *)(integerValue4 + 0x12) + integerValue2,
-                     *(uint16_t *)(integerValue4 + 0x14),integerValue4 + 0x1c,*(uint16_t *)(integerValue4 + 0xc),0);
+                    (globalData_005ca114,*uPtr6,globalData_00bcad90,(uint32_t)*(uint16_t *)(iVal4 + 0x12) + iVal2,
+                     *(uint16_t *)(iVal4 + 0x14),iVal4 + 0x1c,*(uint16_t *)(iVal4 + 0xc),0);
           (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,1,4);
         }
         else {
           (**(CodePointer **)(*globalData_005ca114 + 0x8c))
                     (globalData_005ca114,0,
                      *(uint32_t *)
-                      (*(int32_t *)(*(int32_t *)(unaffectedRegister + 0x10) + (uint32_t)*(uint16_t *)(integerValue4 + 0x10) * 4) +
+                      (*(int32_t *)(*(int32_t *)(unaffESI + 0x10) + (uint32_t)*(uint16_t *)(iVal4 + 0x10) * 4) +
                       0x20));
           (**(CodePointer **)(*globalData_005ca114 + 0x80))
-                    (globalData_005ca114,*unsignedPointer6,globalData_00bcad90,(uint32_t)*(uint16_t *)(integerValue4 + 0x12) + integerValue2,
-                     *(uint16_t *)(integerValue4 + 0x14),integerValue4 + 0x1c,*(uint16_t *)(integerValue4 + 0xc),0);
-          floatValue5 = stackFloatValue_1c8;
+                    (globalData_005ca114,*uPtr6,globalData_00bcad90,(uint32_t)*(uint16_t *)(iVal4 + 0x12) + iVal2,
+                     *(uint16_t *)(iVal4 + 0x14),iVal4 + 0x1c,*(uint16_t *)(iVal4 + 0xc),0);
+          fVal5 = stackF_1c8;
         }
-        if (*(uint16_t *)(integerValue4 + 0xe) == 0xffff) break;
-        integerValue4 = integerValue4 + 0x1c + (uint32_t)*(uint16_t *)(integerValue4 + 0xe);
+        if (*(uint16_t *)(iVal4 + 0xe) == 0xffff) break;
+        iVal4 = iVal4 + 0x1c + (uint32_t)*(uint16_t *)(iVal4 + 0xe);
       }
     }
-    if (*(int32_t *)((int32_t)floatValue5 + 0xd4) == 0) {
-      TransContext_Select(stackArray_b4);
+    if (*(int32_t *)((int32_t)fVal5 + 0xd4) == 0) {
+      TransContext_Select(stackArr_b4);
     }
   }
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : Task_FalseHandler
  * Module    : qtask
- * Signature : void Task_FalseHandler(uint32_t parameter1,uint8_t *parameter2)
+ * Signature : void Task_FalseHandler(uint32_t arg1,uint8_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "qtask.h"
 
-void Task_FalseHandler(uint32_t parameter1,uint8_t *parameter2)
+void Task_FalseHandler(uint32_t arg1,uint8_t *arg2)
 {
-  *parameter2 = 0;
+  *arg2 = 0;
   return;
 }

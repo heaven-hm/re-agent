@@ -3,7 +3,7 @@
  *
  * Name      : SCameraControl_Run
  * Module    : scameracontrol
- * Signature : void SCameraControl_Run(int32_t parameter1)
+ * Signature : void SCameraControl_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "scameracontrol.h"
 
-void SCameraControl_Run(int32_t parameter1)
+void SCameraControl_Run(int32_t arg1)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  long double floatValue3;
-  uint8_t stackUnsignedValue_8;
+  char cVal1;
+  uint32_t uVal2;
+  long double fVal3;
+  uint8_t stackU_8;
 
-  unsignedValue2 = Terminal_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue2 & 0xffff) * 4))(parameter1);
-  if (*(char *)(parameter1 + 400) == '\0') {
-    characterValue1 = VarString_HasExpr(parameter1 + 0x2a4);
-    if (characterValue1 != '\0') {
-      floatValue3 = (long double)VarString_EvalReal(parameter1 + 0x2a4,parameter1);
-      stackUnsignedValue_8 = (uint8_t)(int64_t)ROUND(floatValue3);
-      *(uint8_t *)(parameter1 + 0x2a0) = stackUnsignedValue_8;
+  uVal2 = Terminal_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (uVal2 & 0xffff) * 4))(arg1);
+  if (*(char *)(arg1 + 400) == '\0') {
+    cVal1 = VarString_HasExpr(arg1 + 0x2a4);
+    if (cVal1 != '\0') {
+      fVal3 = (long double)VarString_EvalReal(arg1 + 0x2a4,arg1);
+      stackU_8 = (uint8_t)(int64_t)ROUND(fVal3);
+      *(uint8_t *)(arg1 + 0x2a0) = stackU_8;
       return;
     }
   }
   else {
-    *(uint8_t *)(parameter1 + 0x2a0) = 0;
+    *(uint8_t *)(arg1 + 0x2a0) = 0;
   }
   return;
 }

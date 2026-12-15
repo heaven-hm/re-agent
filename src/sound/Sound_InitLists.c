@@ -3,7 +3,7 @@
  *
  * Name      : Sound_InitLists
  * Module    : sound
- * Signature : void Sound_InitLists(int32_t parameter1)
+ * Signature : void Sound_InitLists(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "sound.h"
 
-void Sound_InitLists(int32_t parameter1)
+void Sound_InitLists(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
+  uint32_t *uPtr1;
+  int32_t iVal2;
 
-  integerValue2 = 0x65;
-  unsignedPointer1 = (uint32_t *)(parameter1 + 4);
+  iVal2 = 0x65;
+  uPtr1 = (uint32_t *)(arg1 + 4);
   do {
-    unsignedPointer1[-1] = unsignedPointer1;
-    unsignedPointer1[1] = unsignedPointer1 + -1;
-    *unsignedPointer1 = 0;
-    unsignedPointer1 = unsignedPointer1 + 3;
-    integerValue2 = integerValue2 + -1;
-  } while (integerValue2 != 0);
+    uPtr1[-1] = uPtr1;
+    uPtr1[1] = uPtr1 + -1;
+    *uPtr1 = 0;
+    uPtr1 = uPtr1 + 3;
+    iVal2 = iVal2 + -1;
+  } while (iVal2 != 0);
   return;
 }

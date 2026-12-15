@@ -3,7 +3,7 @@
  *
  * Name      : Math_ASinF
  * Module    : misc
- * Signature : void Math_ASinF(float parameter1)
+ * Signature : void Math_ASinF(float arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "misc.h"
 
-void Math_ASinF(float parameter1)
+void Math_ASinF(float arg1)
 {
-  double doubleValue1;
+  double dVal1;
 
-  doubleValue1 = (double)parameter1;
-  if (parameter1 < -1.0) {
+  dVal1 = (double)arg1;
+  if (arg1 < -1.0) {
     crt_asin87(0,0xbff00000);
     return;
   }
-  if (1.0 < parameter1) {
-    doubleValue1 = 1.0;
+  if (1.0 < arg1) {
+    dVal1 = 1.0;
   }
-  crt_asin87(doubleValue1);
+  crt_asin87(dVal1);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AICombatGuard_Stand
  * Module    : ai
- * Signature : void AICombatGuard_Stand(int32_t parameter1,int32_t parameter2)
+ * Signature : void AICombatGuard_Stand(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,83 +15,83 @@
  */
 #include "ai.h"
 
-void AICombatGuard_Stand(int32_t parameter1,int32_t parameter2)
+void AICombatGuard_Stand(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  char characterValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  long double floatValue6;
-  uint32_t localValue_20;
-  uint8_t localValue_18 [24];
+  int32_t iVal1;
+  char cVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  long double fVal6;
+  uint32_t local_20;
+  uint8_t local_18 [24];
 
-  integerValue4 = *(int32_t *)(parameter2 + 0x28);
-  integerValue3 = *(int32_t *)(integerValue4 + 0x20);
-  *(uint32_t *)(integerValue4 + 0x20) = 0;
-  Debug_Log(parameter1,0xffffffff,string_Guard_Combat_Stand_00541930);
-  AICombat_Update(parameter1,*(int32_t *)(parameter2 + 0x28) + 8);
-  integerValue1 = *(int32_t *)(parameter1 + 0x3de4);
-  if (integerValue1 == 0) {
-    HumanAI_EndAction(parameter1,parameter2);
+  iVal4 = *(int32_t *)(arg2 + 0x28);
+  iVal3 = *(int32_t *)(iVal4 + 0x20);
+  *(uint32_t *)(iVal4 + 0x20) = 0;
+  Debug_Log(arg1,0xffffffff,string_Guard_Combat_Stand_00541930);
+  AICombat_Update(arg1,*(int32_t *)(arg2 + 0x28) + 8);
+  iVal1 = *(int32_t *)(arg1 + 0x3de4);
+  if (iVal1 == 0) {
+    HumanAI_EndAction(arg1,arg2);
     return;
   }
-  if (*(CodePointer **)(parameter2 + 0x24) == (CodePointer *)0x0) {
-    characterValue2 = HumanAI_InPose(parameter1,0);
-    if (characterValue2 != '\0') {
-      if (*(char *)(integerValue1 + 0x29) == '\0') {
-        AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0xffffffff);
-        integerValue3 = integerValue3 + 1;
-        *(int32_t *)(integerValue4 + 0x20) = integerValue3;
-        if (*(int32_t *)(parameter1 + 0x3d50) < integerValue3) {
-          HumanAI_EndAction(parameter1,parameter2);
+  if (*(CodePointer **)(arg2 + 0x24) == (CodePointer *)0x0) {
+    cVal2 = HumanAI_InPose(arg1,0);
+    if (cVal2 != '\0') {
+      if (*(char *)(iVal1 + 0x29) == '\0') {
+        AITarget_SetState(*(uint32_t *)(arg1 + 0x3aa8),arg1,0xffffffff);
+        iVal3 = iVal3 + 1;
+        *(int32_t *)(iVal4 + 0x20) = iVal3;
+        if (*(int32_t *)(arg1 + 0x3d50) < iVal3) {
+          HumanAI_EndAction(arg1,arg2);
           return;
         }
-        if (*(char *)(integerValue1 + 0x28) == '\0') {
-          Debug_Log(parameter1,0xffffffff,string_Turning_to_target_005418f4);
-          HumanAI_GetTargetPos(localValue_18,parameter1);
-          HumanAI_FaceTo(parameter1,localValue_18,0x3d0efa35,0);
+        if (*(char *)(iVal1 + 0x28) == '\0') {
+          Debug_Log(arg1,0xffffffff,string_Turning_to_target_005418f4);
+          HumanAI_GetTargetPos(local_18,arg1);
+          HumanAI_FaceTo(arg1,local_18,0x3d0efa35,0);
           return;
         }
       }
-      integerValue4 = HumanAI_GetGunAmmo(parameter1);
-      if (integerValue4 == 0) {
-        AIAction_SetStep(parameter1,parameter2,0,Combat_Reload);
-        *(uint32_t *)(parameter1 + 0x3dd4) = 0;
-        AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,1);
+      iVal4 = HumanAI_GetGunAmmo(arg1);
+      if (iVal4 == 0) {
+        AIAction_SetStep(arg1,arg2,0,Combat_Reload);
+        *(uint32_t *)(arg1 + 0x3dd4) = 0;
+        AITarget_SetState(*(uint32_t *)(arg1 + 0x3aa8),arg1,1);
         return;
       }
-      unsignedValue5 = Game_GetRandom();
-      floatValue6 = (long double)Random_Float(unsignedValue5);
-      localValue_20 = (uint32_t)
+      uVal5 = Game_GetRandom();
+      fVal6 = (long double)Random_Float(uVal5);
+      local_20 = (uint32_t)
                  (int64_t)
-                 ROUND(floatValue6 * (long double)*(float *)(parameter1 + 0x3d7c) +
-                       (long double)*(float *)(parameter1 + 0x3d78));
-      *(uint32_t *)(parameter1 + 0x3dd4) = localValue_20;
-      if (*(int32_t *)(parameter1 + 0x3ddc) == 5) {
-        HumanAI_FaceTo(parameter1,*(int32_t *)(parameter1 + 0x3aa8) + 0x110,0x3d0efa35,1);
-        HumanAI_SetChannel(parameter1,9,0x3f800000);
+                 ROUND(fVal6 * (long double)*(float *)(arg1 + 0x3d7c) +
+                       (long double)*(float *)(arg1 + 0x3d78));
+      *(uint32_t *)(arg1 + 0x3dd4) = local_20;
+      if (*(int32_t *)(arg1 + 0x3ddc) == 5) {
+        HumanAI_FaceTo(arg1,*(int32_t *)(arg1 + 0x3aa8) + 0x110,0x3d0efa35,1);
+        HumanAI_SetChannel(arg1,9,0x3f800000);
       }
-      else if (*(char *)(integerValue1 + 0x29) != '\0') {
-        integerValue4 = AITarget_CountState(*(uint32_t *)(parameter1 + 0x3aa8),0);
-        if (integerValue4 < 4) {
-          AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0);
-          HumanAI_GetTargetPos(parameter1 + 0x3e88,parameter1);
-          AICombat_StartBurst(parameter1,*(uint8_t *)(*(int32_t *)(parameter2 + 0x28) + 0x28));
-          *(uint8_t *)(*(int32_t *)(parameter2 + 0x28) + 0x28) = 0;
-          *(CodePointer **)(parameter2 + 0x24) = AICombat_StandFire;
+      else if (*(char *)(iVal1 + 0x29) != '\0') {
+        iVal4 = AITarget_CountState(*(uint32_t *)(arg1 + 0x3aa8),0);
+        if (iVal4 < 4) {
+          AITarget_SetState(*(uint32_t *)(arg1 + 0x3aa8),arg1,0);
+          HumanAI_GetTargetPos(arg1 + 0x3e88,arg1);
+          AICombat_StartBurst(arg1,*(uint8_t *)(*(int32_t *)(arg2 + 0x28) + 0x28));
+          *(uint8_t *)(*(int32_t *)(arg2 + 0x28) + 0x28) = 0;
+          *(CodePointer **)(arg2 + 0x24) = AICombat_StandFire;
           return;
         }
-        AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,2);
+        AITarget_SetState(*(uint32_t *)(arg1 + 0x3aa8),arg1,2);
         return;
       }
-      AITarget_SetState(*(uint32_t *)(parameter1 + 0x3aa8),parameter1,0xffffffff);
+      AITarget_SetState(*(uint32_t *)(arg1 + 0x3aa8),arg1,0xffffffff);
     }
   }
   else {
-    characterValue2 = (**(CodePointer **)(parameter2 + 0x24))(parameter1,parameter2);
-    if (characterValue2 != '\0') {
-      *(uint32_t *)(parameter2 + 0x24) = 0;
+    cVal2 = (**(CodePointer **)(arg2 + 0x24))(arg1,arg2);
+    if (cVal2 != '\0') {
+      *(uint32_t *)(arg2 + 0x24) = 0;
       return;
     }
   }

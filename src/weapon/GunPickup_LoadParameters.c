@@ -3,7 +3,7 @@
  *
  * Name      : GunPickup_LoadParameters
  * Module    : weapon
- * Signature : void GunPickup_LoadParameters(int32_t parameter1)
+ * Signature : void GunPickup_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,68 +15,68 @@
  */
 #include "weapon.h"
 
-void GunPickup_LoadParameters(int32_t parameter1)
+void GunPickup_LoadParameters(int32_t arg1)
 {
-  float floatValue1;
-  uint32_t unsignedValue2;
-  long double floatValue3;
-  uint32_t localValue_20;
-  uint32_t localValue_1c;
-  uint32_t localValue_18;
-  uint32_t localValue_14;
-  uint32_t localValue_10;
-  uint32_t localValue_c;
+  float fVal1;
+  uint32_t uVal2;
+  long double fVal3;
+  uint32_t local_20;
+  uint32_t local_1c;
+  uint32_t local_18;
+  uint32_t local_14;
+  uint32_t local_10;
+  uint32_t local_c;
 
-  localValue_20 = 0;
-  localValue_1c = 0;
-  localValue_18 = 0;
-  localValue_14 = 0;
-  localValue_10 = 0;
-  localValue_c = 0;
-  unsignedValue2 = Game_GetTaskList2(parameter1);
-  QTaskList_Add(unsignedValue2);
-  unsignedValue2 = Game_GetWorld(parameter1,0);
-  RigidDynCubeObj_Init(unsignedValue2);
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  local_20 = 0;
+  local_1c = 0;
+  local_18 = 0;
+  local_14 = 0;
+  local_10 = 0;
+  local_c = 0;
+  uVal2 = Game_GetTaskList2(arg1);
+  QTaskList_Add(uVal2);
+  uVal2 = Game_GetWorld(arg1,0);
+  RigidDynCubeObj_Init(uVal2);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue3 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c),1);
-  unsignedValue2 = Game_GetWorld(parameter1,&localValue_20,(float)(floatValue3 * (long double)floatValue1));
-  DynCube_Add(unsignedValue2);
-  unsignedValue2 = DynCubeObj_GetPosition(parameter1);
-  Sector_AddObject(*(uint32_t *)(parameter1 + 0x68),parameter1,unsignedValue2);
-  *(uint32_t *)(parameter1 + 0xf0) = 0;
-  *(uint32_t *)(parameter1 + 0xf8) = 0;
-  *(uint32_t *)(parameter1 + 0x100) = 0;
-  *(uint32_t *)(parameter1 + 0x108) = 0;
-  *(uint32_t *)(parameter1 + 0x110) = 0;
-  *(uint32_t *)(parameter1 + 0x118) = 0;
-  *(uint32_t *)(parameter1 + 0x120) = 0;
-  *(uint32_t *)(parameter1 + 0xf4) = 0;
-  *(uint32_t *)(parameter1 + 0xfc) = 0;
-  *(uint32_t *)(parameter1 + 0x104) = 0;
-  *(uint32_t *)(parameter1 + 0x10c) = 0;
-  *(uint32_t *)(parameter1 + 0x114) = 0;
-  *(uint32_t *)(parameter1 + 0x11c) = 0;
-  *(uint32_t *)(parameter1 + 0x124) = 0;
-  *(uint8_t *)(parameter1 + 0x128) = 0;
-  *(uint8_t *)(parameter1 + 0x129) = 0;
-  *(uint32_t *)(parameter1 + 300) = 0xc;
-  *(uint8_t *)(parameter1 + 0x130) = 0;
-  *(uint32_t *)(parameter1 + 0x150) = 0;
+  fVal3 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),1);
+  uVal2 = Game_GetWorld(arg1,&local_20,(float)(fVal3 * (long double)fVal1));
+  DynCube_Add(uVal2);
+  uVal2 = DynCubeObj_GetPosition(arg1);
+  Sector_AddObject(*(uint32_t *)(arg1 + 0x68),arg1,uVal2);
+  *(uint32_t *)(arg1 + 0xf0) = 0;
+  *(uint32_t *)(arg1 + 0xf8) = 0;
+  *(uint32_t *)(arg1 + 0x100) = 0;
+  *(uint32_t *)(arg1 + 0x108) = 0;
+  *(uint32_t *)(arg1 + 0x110) = 0;
+  *(uint32_t *)(arg1 + 0x118) = 0;
+  *(uint32_t *)(arg1 + 0x120) = 0;
+  *(uint32_t *)(arg1 + 0xf4) = 0;
+  *(uint32_t *)(arg1 + 0xfc) = 0;
+  *(uint32_t *)(arg1 + 0x104) = 0;
+  *(uint32_t *)(arg1 + 0x10c) = 0;
+  *(uint32_t *)(arg1 + 0x114) = 0;
+  *(uint32_t *)(arg1 + 0x11c) = 0;
+  *(uint32_t *)(arg1 + 0x124) = 0;
+  *(uint8_t *)(arg1 + 0x128) = 0;
+  *(uint8_t *)(arg1 + 0x129) = 0;
+  *(uint32_t *)(arg1 + 300) = 0xc;
+  *(uint8_t *)(arg1 + 0x130) = 0;
+  *(uint32_t *)(arg1 + 0x150) = 0;
   return;
 }

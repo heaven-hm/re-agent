@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_Run
  * Module    : sound
- * Signature : void SoundDefSound_Run(int32_t parameter1)
+ * Signature : void SoundDefSound_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "sound.h"
 
-void SoundDefSound_Run(int32_t parameter1)
+void SoundDefSound_Run(int32_t arg1)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  long double floatValue3;
+  char cVal1;
+  int32_t iVal2;
+  long double fVal3;
 
-  if (*(char *)(parameter1 + 0xde) != '\0') {
-    QTask_FindType(parameter1);
+  if (*(char *)(arg1 + 0xde) != '\0') {
+    QTask_FindType(arg1);
     return;
   }
-  if (*(char *)(parameter1 + 0xdc) != '\0') {
-    SoundDefSound_Update(parameter1);
+  if (*(char *)(arg1 + 0xdc) != '\0') {
+    SoundDefSound_Update(arg1);
     return;
   }
-  floatValue3 = (long double)Sound_GetDuration(*(uint32_t *)(parameter1 + 0x128),*(uint32_t *)(parameter1 + 300)
+  fVal3 = (long double)Sound_GetDuration(*(uint32_t *)(arg1 + 0x128),*(uint32_t *)(arg1 + 300)
                                     );
-  if (floatValue3 <= (long double)*(float *)(parameter1 + 0x120)) {
-    characterValue1 = SoundHandle_IsPlaying(parameter1 + 0x20);
-    if (characterValue1 == '\0') {
-      QTask_FindType(parameter1);
+  if (fVal3 <= (long double)*(float *)(arg1 + 0x120)) {
+    cVal1 = SoundHandle_IsPlaying(arg1 + 0x20);
+    if (cVal1 == '\0') {
+      QTask_FindType(arg1);
       return;
     }
   }
-  SoundDefSound_Update(parameter1);
-  integerValue2 = Sound_GetRate();
-  *(float *)(parameter1 + 0x120) = 1.0 / (float)integerValue2 + *(float *)(parameter1 + 0x120);
+  SoundDefSound_Update(arg1);
+  iVal2 = Sound_GetRate();
+  *(float *)(arg1 + 0x120) = 1.0 / (float)iVal2 + *(float *)(arg1 + 0x120);
   return;
 }

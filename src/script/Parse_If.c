@@ -3,7 +3,7 @@
  *
  * Name      : Parse_If
  * Module    : script
- * Signature : uint32_t Parse_If(int32_t parameter1,uint32_t *parameter2)
+ * Signature : uint32_t Parse_If(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,96 +15,96 @@
  */
 #include "script.h"
 
-uint32_t Parse_If(int32_t parameter1,uint32_t *parameter2)
+uint32_t Parse_If(int32_t arg1,uint32_t *arg2)
 {
-  uint32_t *unsignedPointer1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  int32_t integerValue4;
+  uint32_t *uPtr1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  int32_t iVal4;
 
-  Parse_Keyword(parameter1);
-  unsignedPointer1 = (uint32_t *)Mem_Alloc(0x24,4);
-  unsignedPointer3 = unsignedPointer1;
-  for (integerValue4 = 9; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *unsignedPointer3 = 0;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  Parse_Keyword(arg1);
+  uPtr1 = (uint32_t *)Mem_Alloc(0x24,4);
+  uPtr3 = uPtr1;
+  for (iVal4 = 9; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *uPtr3 = 0;
+    uPtr3 = uPtr3 + 1;
   }
-  unsignedPointer1[1] = 0;
-  *unsignedPointer1 = 0;
-  integerValue4 = parameter1 + 8;
-  unsignedPointer1[2] = 2;
-  unsignedPointer1[5] = unsignedPointer1 + 6;
-  unsignedPointer1[6] = 0;
-  unsignedPointer1[7] = unsignedPointer1 + 5;
-  *parameter2 = unsignedPointer1;
-  integerValue2 = Lexer_Next(parameter1,integerValue4);
-  if (integerValue2 != 0) {
-    if ((**(char **)(parameter1 + 0x1c) != '(') ||
-       (integerValue2 = Expr_Parse(parameter1,unsignedPointer1 + 3,0), integerValue2 == 0)) goto label_004bf7ef;
-    integerValue2 = Lexer_Next(parameter1,integerValue4);
-    if (integerValue2 != 0) {
-      integerValue2 = Parse_Block(parameter1,unsignedPointer1 + 4);
-      if (integerValue2 == 0) goto label_004bf7ef;
-      integerValue2 = Lexer_Next(parameter1,integerValue4);
-      if (integerValue2 == 0) {
+  uPtr1[1] = 0;
+  *uPtr1 = 0;
+  iVal4 = arg1 + 8;
+  uPtr1[2] = 2;
+  uPtr1[5] = uPtr1 + 6;
+  uPtr1[6] = 0;
+  uPtr1[7] = uPtr1 + 5;
+  *arg2 = uPtr1;
+  iVal2 = Lexer_Next(arg1,iVal4);
+  if (iVal2 != 0) {
+    if ((**(char **)(arg1 + 0x1c) != '(') ||
+       (iVal2 = Expr_Parse(arg1,uPtr1 + 3,0), iVal2 == 0)) goto label_004bf7ef;
+    iVal2 = Lexer_Next(arg1,iVal4);
+    if (iVal2 != 0) {
+      iVal2 = Parse_Block(arg1,uPtr1 + 4);
+      if (iVal2 == 0) goto label_004bf7ef;
+      iVal2 = Lexer_Next(arg1,iVal4);
+      if (iVal2 == 0) {
         return 1;
       }
-      integerValue2 = Parse_Keyword(parameter1);
-      if (integerValue2 != 4) {
+      iVal2 = Parse_Keyword(arg1);
+      if (iVal2 != 4) {
 label_004bf83d:
-        Lexer_Unget(integerValue4,integerValue4);
+        Lexer_Unget(iVal4,iVal4);
         return 1;
       }
-      integerValue2 = Lexer_Next(parameter1,integerValue4);
-      if (integerValue2 == 0) {
+      iVal2 = Lexer_Next(arg1,iVal4);
+      if (iVal2 == 0) {
         Script_Error(string_Unexpected_end_of_file_00547db8);
         return 1;
       }
-      integerValue2 = Parse_Keyword(parameter1);
-      if (integerValue2 != 3) {
+      iVal2 = Parse_Keyword(arg1);
+      if (iVal2 != 3) {
 label_004bf80b:
-        integerValue4 = Parse_Block(parameter1,unsignedPointer1 + 8);
-        if (integerValue4 != 0) {
+        iVal4 = Parse_Block(arg1,uPtr1 + 8);
+        if (iVal4 != 0) {
           return 1;
         }
         goto label_004bf7ef;
       }
-      integerValue2 = Lexer_Next(parameter1,integerValue4);
-      while (integerValue2 != 0) {
-        if (**(char **)(parameter1 + 0x1c) != '(') goto label_004bf7ef;
-        unsignedPointer3 = (uint32_t *)Mem_Alloc(0x14,4);
-        *unsignedPointer3 = 0;
-        unsignedPointer3[1] = 0;
-        unsignedPointer3[2] = 0;
-        unsignedPointer3[3] = 0;
-        unsignedPointer3[4] = 0;
-        unsignedPointer3[1] = 0;
-        *unsignedPointer3 = 0;
-        unsignedPointer3[2] = 3;
-        List_AddTail(unsignedPointer1 + 5,unsignedPointer3);
-        integerValue2 = Expr_Parse(parameter1,unsignedPointer3 + 3,0);
-        if (integerValue2 == 0) goto label_004bf7ef;
-        integerValue2 = Lexer_Next(parameter1,integerValue4);
-        if (integerValue2 == 0) break;
-        integerValue2 = Parse_Block(parameter1,unsignedPointer3 + 4);
-        if (integerValue2 == 0) goto label_004bf7ef;
-        integerValue2 = Lexer_Next(parameter1,integerValue4);
-        if (integerValue2 == 0) {
+      iVal2 = Lexer_Next(arg1,iVal4);
+      while (iVal2 != 0) {
+        if (**(char **)(arg1 + 0x1c) != '(') goto label_004bf7ef;
+        uPtr3 = (uint32_t *)Mem_Alloc(0x14,4);
+        *uPtr3 = 0;
+        uPtr3[1] = 0;
+        uPtr3[2] = 0;
+        uPtr3[3] = 0;
+        uPtr3[4] = 0;
+        uPtr3[1] = 0;
+        *uPtr3 = 0;
+        uPtr3[2] = 3;
+        List_AddTail(uPtr1 + 5,uPtr3);
+        iVal2 = Expr_Parse(arg1,uPtr3 + 3,0);
+        if (iVal2 == 0) goto label_004bf7ef;
+        iVal2 = Lexer_Next(arg1,iVal4);
+        if (iVal2 == 0) break;
+        iVal2 = Parse_Block(arg1,uPtr3 + 4);
+        if (iVal2 == 0) goto label_004bf7ef;
+        iVal2 = Lexer_Next(arg1,iVal4);
+        if (iVal2 == 0) {
           return 1;
         }
-        integerValue2 = Parse_Keyword(parameter1);
-        if (integerValue2 != 4) goto label_004bf83d;
-        integerValue2 = Lexer_Next(parameter1);
-        if (integerValue2 == 0) break;
-        integerValue2 = Parse_Keyword(parameter1);
-        if (integerValue2 != 3) goto label_004bf80b;
-        integerValue2 = Lexer_Next(parameter1,integerValue4);
+        iVal2 = Parse_Keyword(arg1);
+        if (iVal2 != 4) goto label_004bf83d;
+        iVal2 = Lexer_Next(arg1);
+        if (iVal2 == 0) break;
+        iVal2 = Parse_Keyword(arg1);
+        if (iVal2 != 3) goto label_004bf80b;
+        iVal2 = Lexer_Next(arg1,iVal4);
       }
     }
   }
   Script_Error(string_Unexpected_end_of_file_00547db8);
 label_004bf7ef:
-  Block_Free(*parameter2);
-  *parameter2 = 0;
+  Block_Free(*arg2);
+  *arg2 = 0;
   return 0;
 }

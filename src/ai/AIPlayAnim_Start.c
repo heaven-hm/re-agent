@@ -3,7 +3,7 @@
  *
  * Name      : AIPlayAnim_Start
  * Module    : ai
- * Signature : void AIPlayAnim_Start(uint32_t parameter1,int32_t parameter2)
+ * Signature : void AIPlayAnim_Start(uint32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ai.h"
 
-void AIPlayAnim_Start(uint32_t parameter1,int32_t parameter2)
+void AIPlayAnim_Start(uint32_t arg1,int32_t arg2)
 {
-  *(CodePointer **)(parameter2 + 0x18) = AIPlayAnim_Update;
-  *(uint8_t *)(*(int32_t *)(parameter2 + 0x28) + 0xc) = 0;
+  *(CodePointer **)(arg2 + 0x18) = AIPlayAnim_Update;
+  *(uint8_t *)(*(int32_t *)(arg2 + 0x28) + 0xc) = 0;
   return;
 }

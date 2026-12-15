@@ -3,7 +3,7 @@
  *
  * Name      : M16A2_Render
  * Module    : core
- * Signature : void M16A2_Render(int32_t parameter1,int32_t *parameter2)
+ * Signature : void M16A2_Render(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,51 +15,51 @@
  */
 #include "core.h"
 
-void M16A2_Render(int32_t parameter1,int32_t *parameter2)
+void M16A2_Render(int32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  int32_t *pointerValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  uint32_t unsignedValue5;
-  int32_t integerValue6;
-  uint32_t unsignedValue7;
-  uint32_t stackUnsignedValue_18;
-  uint32_t stackUnsignedValue_14;
-  uint8_t stackArray_10 [16];
+  int32_t iVal1;
+  int32_t *ptrVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  uint32_t uVal5;
+  int32_t iVal6;
+  uint32_t uVal7;
+  uint32_t stackU_18;
+  uint32_t stackU_14;
+  uint8_t stackArr_10 [16];
 
-  pointerValue2 = parameter2;
-  unsignedValue7 = 0;
-  stackUnsignedValue_18 = 0;
-  integerValue1 = *parameter2;
+  ptrVal2 = arg2;
+  uVal7 = 0;
+  stackU_18 = 0;
+  iVal1 = *arg2;
   Display_GetMode();
   Display_GetMode();
-  unsignedValue3 = StatusScreen_GetEvent();
-  unsignedValue4 = Gun_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (unsignedValue4 & 0xffff)])(parameter1,pointerValue2);
-  integerValue6 = *(int32_t *)(parameter1 + 0x14);
-  unsignedValue3 = AmmoList_GetEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue6 + 0x1c)] !=
+  uVal3 = StatusScreen_GetEvent();
+  uVal4 = Gun_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uVal4 & 0xffff)])(arg1,ptrVal2);
+  iVal6 = *(int32_t *)(arg1 + 0x14);
+  uVal3 = AmmoList_GetEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal6 + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue6 + 0x1c)])
-              (integerValue6,&stackUnsignedValue_18);
+    (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal6 + 0x1c)])
+              (iVal6,&stackU_18);
   }
-  unsignedValue5 = Script_EvalConst(string_AMMO_ID_M203_00538e0c);
-  integerValue6 = AmmoList_Find(stackUnsignedValue_18,unsignedValue5);
-  if (integerValue6 != 0) {
-    unsignedValue7 = *(uint32_t *)(integerValue6 + 4);
+  uVal5 = Script_EvalConst(string_AMMO_ID_M203_00538e0c);
+  iVal6 = AmmoList_Find(stackU_18,uVal5);
+  if (iVal6 != 0) {
+    uVal7 = *(uint32_t *)(iVal6 + 4);
   }
-  Gun_GetAmmoTextPos(&parameter2,&stackUnsignedValue_14,parameter1,integerValue1);
-  Game_DataSymbolLoad(stackArray_10,&globalData_00540464,unsignedValue7);
-  Text_SetString(*(uint32_t *)(integerValue1 + 0x4e0),stackArray_10);
-  integerValue6 = Text_GetWidth(*(uint32_t *)(integerValue1 + 0x4e0));
-  parameter2 = (int32_t *)((float)parameter2 - (float)integerValue6);
-  *(int32_t **)(*(int32_t *)(integerValue1 + 0x4e0) + 4) = parameter2;
-  *(uint32_t *)(*(int32_t *)(integerValue1 + 0x4e0) + 8) = stackUnsignedValue_14;
-  Text_DrawAlt(*(uint32_t *)(integerValue1 + 0x4e0));
-  parameter2 = (int32_t *)((float)parameter2 - 8.0);
-  integerValue6 = Sprite_Width(integerValue1 + 0x14c);
-  parameter2 = (int32_t *)((float)parameter2 - (float)integerValue6);
-  Draw_Sprite(integerValue1 + 0x14c,parameter2,stackUnsignedValue_14,0x43000000,0x43000000,0x43000000,0,0,0);
+  Gun_GetAmmoTextPos(&arg2,&stackU_14,arg1,iVal1);
+  Game_DataSymbolLoad(stackArr_10,&globalData_00540464,uVal7);
+  Text_SetString(*(uint32_t *)(iVal1 + 0x4e0),stackArr_10);
+  iVal6 = Text_GetWidth(*(uint32_t *)(iVal1 + 0x4e0));
+  arg2 = (int32_t *)((float)arg2 - (float)iVal6);
+  *(int32_t **)(*(int32_t *)(iVal1 + 0x4e0) + 4) = arg2;
+  *(uint32_t *)(*(int32_t *)(iVal1 + 0x4e0) + 8) = stackU_14;
+  Text_DrawAlt(*(uint32_t *)(iVal1 + 0x4e0));
+  arg2 = (int32_t *)((float)arg2 - 8.0);
+  iVal6 = Sprite_Width(iVal1 + 0x14c);
+  arg2 = (int32_t *)((float)arg2 - (float)iVal6);
+  Draw_Sprite(iVal1 + 0x14c,arg2,stackU_14,0x43000000,0x43000000,0x43000000,0,0,0);
   return;
 }

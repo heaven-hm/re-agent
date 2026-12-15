@@ -3,7 +3,7 @@
  *
  * Name      : Lightmap_UploadObject
  * Module    : fx
- * Signature : void Lightmap_UploadObject(int32_t parameter1)
+ * Signature : void Lightmap_UploadObject(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "fx.h"
 
-void Lightmap_UploadObject(int32_t parameter1)
+void Lightmap_UploadObject(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
 
-  integerValue1 = *(int32_t *)(parameter1 + 0xdc);
-  if (*(int32_t *)(integerValue1 + 0x20) == 0) {
-    integerValue2 = 0;
-    if (0 < *(int16_t *)(*(int32_t *)(parameter1 + 0x6c) + 0x3c)) {
-      integerValue3 = integerValue1;
+  iVal1 = *(int32_t *)(arg1 + 0xdc);
+  if (*(int32_t *)(iVal1 + 0x20) == 0) {
+    iVal2 = 0;
+    if (0 < *(int16_t *)(*(int32_t *)(arg1 + 0x6c) + 0x3c)) {
+      iVal3 = iVal1;
       do {
-        Lightmap_UploadRef(integerValue3);
-        integerValue2 = integerValue2 + 1;
-        integerValue3 = integerValue3 + 0x24;
-      } while (integerValue2 < *(int16_t *)(*(int32_t *)(parameter1 + 0x6c) + 0x3c));
+        Lightmap_UploadRef(iVal3);
+        iVal2 = iVal2 + 1;
+        iVal3 = iVal3 + 0x24;
+      } while (iVal2 < *(int16_t *)(*(int32_t *)(arg1 + 0x6c) + 0x3c));
     }
-    *(uint32_t *)(integerValue1 + 0x20) = 1;
+    *(uint32_t *)(iVal1 + 0x20) = 1;
   }
   return;
 }

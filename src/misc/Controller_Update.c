@@ -3,7 +3,7 @@
  *
  * Name      : Controller_Update
  * Module    : misc
- * Signature : void Controller_Update(uint32_t *parameter1,uint32_t parameter2)
+ * Signature : void Controller_Update(uint32_t *arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "misc.h"
 
-void Controller_Update(uint32_t *parameter1,uint32_t parameter2)
+void Controller_Update(uint32_t *arg1,uint32_t arg2)
 {
-  uint32_t unsignedValue1;
-  int16_t *shortPointer2;
-  int32_t integerValue3;
+  uint32_t uVal1;
+  int16_t *sPtr2;
+  int32_t iVal3;
 
-  parameter1[6] = parameter1[7];
-  if ((CodePointer *)*parameter1 != (CodePointer *)0x0) {
-    (*(CodePointer *)*parameter1)(parameter1,parameter2);
+  arg1[6] = arg1[7];
+  if ((CodePointer *)*arg1 != (CodePointer *)0x0) {
+    (*(CodePointer *)*arg1)(arg1,arg2);
   }
-  unsignedValue1 = parameter1[7];
-  integerValue3 = 0;
-  parameter1[5] = ~parameter1[6] & unsignedValue1;
-  shortPointer2 = (int16_t *)(parameter1 + 8);
+  uVal1 = arg1[7];
+  iVal3 = 0;
+  arg1[5] = ~arg1[6] & uVal1;
+  sPtr2 = (int16_t *)(arg1 + 8);
   do {
-    if ((unsignedValue1 & 1 << ((uint8_t)integerValue3 & 0x1f)) == 0) {
-      *shortPointer2 = 0;
+    if ((uVal1 & 1 << ((uint8_t)iVal3 & 0x1f)) == 0) {
+      *sPtr2 = 0;
     }
     else {
-      *shortPointer2 = *shortPointer2 + 1;
+      *sPtr2 = *sPtr2 + 1;
     }
-    integerValue3 = integerValue3 + 1;
-    shortPointer2 = shortPointer2 + 1;
-  } while (integerValue3 < 0x20);
+    iVal3 = iVal3 + 1;
+    sPtr2 = sPtr2 + 1;
+  } while (iVal3 < 0x20);
   return;
 }

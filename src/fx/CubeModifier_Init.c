@@ -17,36 +17,38 @@
 
 void CubeModifier_Init(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint8_t localValue_178 [40];
-  uint8_t localValue_150 [72];
-  uint8_t localValue_108 [4];
-  uint8_t localValue_104 [260];
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  int32_t iVal2;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint32_t *uPtr3;
+  uint8_t local_178 [40];
+  uint8_t local_150 [72];
+  uint8_t local_108 [4];
+  uint8_t local_104 [260];
 
-  unsignedPointer3 = &globalData_00a843ac;
-  for (integerValue2 = 100; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *unsignedPointer3 = 0;
-    unsignedPointer3 = unsignedPointer3 + 1;
+  uPtr3 = &globalData_00a843ac;
+  for (iVal2 = 100; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *uPtr3 = 0;
+    uPtr3 = uPtr3 + 1;
   }
-  unsignedValue1 = EditorRigidObj_GetType(0,0);
-  unsignedValue1 = TaskType_New(string_CubeModifier_0054f6b0,0x178,unsignedValue1);
-  globalData_00a843a8 = (uint16_t)unsignedValue1;
-  QTask_RemoveEventCallback(unsignedValue1,0,CubeModifier_Create);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a843a8) & 0xFFFFULL))),7,CubeModifier_GetInfo);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a843a8) & 0xFFFFULL))),2,CubeModifier_Delete);
-  unsignedValue1 = Param_GetTableEvent(CubeModifier_GetParams);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00a843a8) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Param_GetChangedEvent(CubeModifier_Changed);
-  QTask_RemoveEventCallback(globalData_00a843a8,unsignedValue1);
+  uVal1 = EditorRigidObj_GetType(0,0);
+  uVal1 = TaskType_New(string_CubeModifier_0054f6b0,0x178,uVal1);
+  globalData_00a843a8 = (uint16_t)uVal1;
+  QTask_RemoveEventCallback(uVal1,0,CubeModifier_Create);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a843a8) & 0xFFFFULL))),7,CubeModifier_GetInfo);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a843a8) & 0xFFFFULL))),2,CubeModifier_Delete);
+  uVal1 = Param_GetTableEvent(CubeModifier_GetParams);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a843a8) & 0xFFFFULL))),uVal1);
+  uVal1 = Param_GetChangedEvent(CubeModifier_Changed);
+  QTask_RemoveEventCallback(globalData_00a843a8,uVal1);
   globalData_00a843a4 = ParamTable_New(3);
-  unsignedValue1 = Param_ObjectPos(7,0);
-  ParamTable_Add(globalData_00a843a4,localValue_178,localValue_150,unsignedValue1);
-  unsignedValue1 = Param_Int32(7,0);
-  ParamTable_Add(globalData_00a843a4,localValue_178,localValue_108,unsignedValue1);
-  unsignedValue1 = Param_String256(7,0);
-  ParamTable_Add(globalData_00a843a4,localValue_178,localValue_104,unsignedValue1);
+  uVal1 = Param_ObjectPos(7,0);
+  ParamTable_Add(globalData_00a843a4,local_178,local_150,uVal1);
+  uVal1 = Param_Int32(7,0);
+  ParamTable_Add(globalData_00a843a4,local_178,local_108,uVal1);
+  uVal1 = Param_String256(7,0);
+  ParamTable_Add(globalData_00a843a4,local_178,local_104,uVal1);
   return;
 }

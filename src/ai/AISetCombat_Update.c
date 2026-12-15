@@ -3,7 +3,7 @@
  *
  * Name      : AISetCombat_Update
  * Module    : ai
- * Signature : void AISetCombat_Update(int32_t parameter1,int32_t parameter2)
+ * Signature : void AISetCombat_Update(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "ai.h"
 
-void AISetCombat_Update(int32_t parameter1,int32_t parameter2)
+void AISetCombat_Update(int32_t arg1,int32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  uint32_t stackUnsignedValue_1c;
-  uint32_t stackUnsignedValue_18;
-  uint32_t stackUnsignedValue_14;
-  uint32_t stackUnsignedValue_10;
-  int32_t stackIntegerValue_c;
-  int32_t stackIntegerValue_8;
-  int32_t stackIntegerValue_4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  uint32_t stackU_1c;
+  uint32_t stackU_18;
+  uint32_t stackU_14;
+  uint32_t stackU_10;
+  int32_t stackI_c;
+  int32_t stackI_8;
+  int32_t stackI_4;
 
-  integerValue1 = *(int32_t *)(parameter2 + 0x28);
-  unsignedValue2 = *(uint32_t *)(parameter1 + 0x14);
-  Debug_Log(parameter1,0xffffffff,string_Set_Combat_00541bac);
-  stackUnsignedValue_1c = 7;
-  stackUnsignedValue_18 = Human_GetTeam(unsignedValue2);
-  stackUnsignedValue_14 = 0;
-  stackUnsignedValue_10 = 0;
-  stackIntegerValue_4 = 0;
-  stackIntegerValue_8 = 0;
-  if ((*(int32_t **)(integerValue1 + 0x24) != (int32_t *)0x0) && (integerValue3 = **(int32_t **)(integerValue1 + 0x24), integerValue3 != 0)) {
-    stackIntegerValue_4 = integerValue3;
+  iVal1 = *(int32_t *)(arg2 + 0x28);
+  uVal2 = *(uint32_t *)(arg1 + 0x14);
+  Debug_Log(arg1,0xffffffff,string_Set_Combat_00541bac);
+  stackU_1c = 7;
+  stackU_18 = Human_GetTeam(uVal2);
+  stackU_14 = 0;
+  stackU_10 = 0;
+  stackI_4 = 0;
+  stackI_8 = 0;
+  if ((*(int32_t **)(iVal1 + 0x24) != (int32_t *)0x0) && (iVal3 = **(int32_t **)(iVal1 + 0x24), iVal3 != 0)) {
+    stackI_4 = iVal3;
   }
-  if ((*(int32_t **)(integerValue1 + 0x20) != (int32_t *)0x0) && (integerValue3 = **(int32_t **)(integerValue1 + 0x20), integerValue3 != 0)) {
-    stackIntegerValue_8 = integerValue3;
+  if ((*(int32_t **)(iVal1 + 0x20) != (int32_t *)0x0) && (iVal3 = **(int32_t **)(iVal1 + 0x20), iVal3 != 0)) {
+    stackI_8 = iVal3;
   }
-  stackIntegerValue_c = integerValue1 + 8;
-  HumanAI_Send(parameter1,&stackUnsignedValue_1c);
-  HumanAI_EndAction(parameter1,parameter2);
+  stackI_c = iVal1 + 8;
+  HumanAI_Send(arg1,&stackU_1c);
+  HumanAI_EndAction(arg1,arg2);
   return;
 }

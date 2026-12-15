@@ -3,7 +3,7 @@
  *
  * Name      : Human_CollFilterHandler
  * Module    : human
- * Signature : void Human_CollFilterHandler(int32_t parameter1,uint8_t *parameter2)
+ * Signature : void Human_CollFilterHandler(int32_t arg1,uint8_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "human.h"
 
-void Human_CollFilterHandler(int32_t parameter1,uint8_t *parameter2)
+void Human_CollFilterHandler(int32_t arg1,uint8_t *arg2)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  long double floatValue5;
+  char cVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  long double fVal5;
 
-  if (((parameter1 != *(int32_t *)(parameter2 + 4)) && (parameter1 != *(int32_t *)(parameter2 + 8))) &&
-     (parameter1 != *(int32_t *)(parameter2 + 0xc))) {
-    characterValue1 = Human_IsPlayer(parameter1);
-    if (characterValue1 == '\0') {
-      if (*(int32_t *)(parameter2 + 0xc) != 0) {
-        integerValue3 = Human_GetTeam(*(int32_t *)(parameter2 + 0xc));
-        integerValue4 = Human_GetTeam(parameter1);
-        if (integerValue3 == integerValue4) goto label_0045e448;
+  if (((arg1 != *(int32_t *)(arg2 + 4)) && (arg1 != *(int32_t *)(arg2 + 8))) &&
+     (arg1 != *(int32_t *)(arg2 + 0xc))) {
+    cVal1 = Human_IsPlayer(arg1);
+    if (cVal1 == '\0') {
+      if (*(int32_t *)(arg2 + 0xc) != 0) {
+        iVal3 = Human_GetTeam(*(int32_t *)(arg2 + 0xc));
+        iVal4 = Human_GetTeam(arg1);
+        if (iVal3 == iVal4) goto label_0045e448;
       }
-      *parameter2 = 1;
+      *arg2 = 1;
       return;
     }
-    unsignedValue2 = Game_GetRandom();
-    floatValue5 = (long double)Random_Float(unsignedValue2);
-    if (floatValue5 <= (long double)*(float *)(parameter2 + 0x10)) {
-      *parameter2 = 1;
+    uVal2 = Game_GetRandom();
+    fVal5 = (long double)Random_Float(uVal2);
+    if (fVal5 <= (long double)*(float *)(arg2 + 0x10)) {
+      *arg2 = 1;
       return;
     }
   }
 label_0045e448:
-  *parameter2 = 0;
+  *arg2 = 0;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : VarString_ParseId
  * Module    : varstring
- * Signature : int32_t VarString_ParseId(char *parameter1)
+ * Signature : int32_t VarString_ParseId(char *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "varstring.h"
 
-int32_t VarString_ParseId(char *parameter1)
+int32_t VarString_ParseId(char *arg1)
 {
-  bool byteValue1;
-  char characterValue2;
-  int32_t integerValue3;
-  char *codePointer4;
-  int32_t integerValue5;
+  bool bVal1;
+  char cVal2;
+  int32_t iVal3;
+  char *cPtr4;
+  int32_t iVal5;
 
-  integerValue5 = 0;
-  byteValue1 = false;
-  characterValue2 = *parameter1;
-  integerValue3 = 1;
-  codePointer4 = parameter1;
-  if (characterValue2 != '.') {
+  iVal5 = 0;
+  bVal1 = false;
+  cVal2 = *arg1;
+  iVal3 = 1;
+  cPtr4 = arg1;
+  if (cVal2 != '.') {
     do {
-      if (characterValue2 == '\0') break;
-      characterValue2 = codePointer4[1];
-      codePointer4 = codePointer4 + 1;
-    } while (characterValue2 != '.');
-    if (codePointer4 < parameter1) {
+      if (cVal2 == '\0') break;
+      cVal2 = cPtr4[1];
+      cPtr4 = cPtr4 + 1;
+    } while (cVal2 != '.');
+    if (cPtr4 < arg1) {
       return -1;
     }
-    byteValue1 = false;
+    bVal1 = false;
   }
   while( true ) {
-    characterValue2 = codePointer4[-1];
-    codePointer4 = codePointer4 + -1;
-    if ((characterValue2 < '0') || ('9' < characterValue2)) break;
-    byteValue1 = true;
-    integerValue5 = integerValue5 + (characterValue2 + -0x30) * integerValue3;
-    integerValue3 = integerValue3 * 10;
-    if (codePointer4 < parameter1) {
+    cVal2 = cPtr4[-1];
+    cPtr4 = cPtr4 + -1;
+    if ((cVal2 < '0') || ('9' < cVal2)) break;
+    bVal1 = true;
+    iVal5 = iVal5 + (cVal2 + -0x30) * iVal3;
+    iVal3 = iVal3 * 10;
+    if (cPtr4 < arg1) {
       return -1;
     }
   }
-  if (byteValue1) {
-    return integerValue5;
+  if (bVal1) {
+    return iVal5;
   }
   return -1;
 }

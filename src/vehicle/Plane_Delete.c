@@ -3,7 +3,7 @@
  *
  * Name      : Plane_Delete
  * Module    : vehicle
- * Signature : void Plane_Delete(int32_t parameter1)
+ * Signature : void Plane_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "vehicle.h"
 
-void Plane_Delete(int32_t parameter1)
+void Plane_Delete(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  Vehicle_Free(parameter1);
-  unsignedValue1 = Game_GetWorld(parameter1);
-  DynCube_Remove(unsignedValue1);
-  QTaskList_Free(*(uint32_t *)(parameter1 + 0x828));
-  VarString_Free(parameter1 + 0x838);
-  Plane_StopSound(parameter1);
+  Vehicle_Free(arg1);
+  uVal1 = Game_GetWorld(arg1);
+  DynCube_Remove(uVal1);
+  QTaskList_Free(*(uint32_t *)(arg1 + 0x828));
+  VarString_Free(arg1 + 0x838);
+  Plane_StopSound(arg1);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BoneMagicObj_ReadArgs
  * Module    : anim
- * Signature : void BoneMagicObj_ReadArgs(uint32_t parameter1,int32_t *parameter2)
+ * Signature : void BoneMagicObj_ReadArgs(uint32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "anim.h"
 
-void BoneMagicObj_ReadArgs(uint32_t parameter1,int32_t *parameter2)
+void BoneMagicObj_ReadArgs(uint32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  uint16_t *unsignedPointer2;
-  uint16_t unsignedValue3;
-  uint32_t unsignedValue4;
+  int32_t iVal1;
+  uint16_t *uPtr2;
+  uint16_t uVal3;
+  uint32_t uVal4;
 
-  integerValue1 = parameter2[2];
-  unsignedPointer2 = (uint16_t *)*parameter2;
-  parameter2[2] = integerValue1 + 1;
-  unsignedValue3 = Script_GetArgInt(parameter2[1],integerValue1);
-  *unsignedPointer2 = unsignedValue3;
-  integerValue1 = parameter2[2];
-  parameter2[2] = integerValue1 + 1;
-  unsignedValue4 = Script_GetArgInt(parameter2[1],integerValue1);
-  *(uint32_t *)(unsignedPointer2 + 2) = unsignedValue4;
+  iVal1 = arg2[2];
+  uPtr2 = (uint16_t *)*arg2;
+  arg2[2] = iVal1 + 1;
+  uVal3 = Script_GetArgInt(arg2[1],iVal1);
+  *uPtr2 = uVal3;
+  iVal1 = arg2[2];
+  arg2[2] = iVal1 + 1;
+  uVal4 = Script_GetArgInt(arg2[1],iVal1);
+  *(uint32_t *)(uPtr2 + 2) = uVal4;
   return;
 }

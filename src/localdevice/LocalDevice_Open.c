@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Open
  * Module    : localdevice
- * Signature : int32_t LocalDevice_Open(uint32_t parameter1,int32_t parameter2,int32_t parameter3)
+ * Signature : int32_t LocalDevice_Open(uint32_t arg1,int32_t arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,51 +15,51 @@
  */
 #include "localdevice.h"
 
-int32_t LocalDevice_Open(uint32_t parameter1,int32_t parameter2,int32_t parameter3)
+int32_t LocalDevice_Open(uint32_t arg1,int32_t arg2,int32_t arg3)
 {
-  int32_t *pointerValue1;
-  uint8_t **unsignedPointerPointer2;
-  int32_t integerValue3;
-  int32_t integerValue4;
+  int32_t *ptrVal1;
+  uint8_t **uPtrPtr2;
+  int32_t iVal3;
+  int32_t iVal4;
 
-  integerValue4 = 0;
-  pointerValue1 = &globalData_00a7b6e8;
+  iVal4 = 0;
+  ptrVal1 = &globalData_00a7b6e8;
   do {
-    if (*pointerValue1 == 0) {
-      integerValue4 = integerValue4 * 0xac + 0xa7b640;
+    if (*ptrVal1 == 0) {
+      iVal4 = iVal4 * 0xac + 0xa7b640;
       goto label_0050a3a6;
     }
-    pointerValue1 = pointerValue1 + 0x2b;
-    integerValue4 = integerValue4 + 1;
-  } while ((int32_t)pointerValue1 < 0xa7c1a8);
-  integerValue4 = parameter2;
+    ptrVal1 = ptrVal1 + 0x2b;
+    iVal4 = iVal4 + 1;
+  } while ((int32_t)ptrVal1 < 0xa7c1a8);
+  iVal4 = arg2;
 label_0050a3a6:
-  if (integerValue4 == 0) {
+  if (iVal4 == 0) {
     return 0;
   }
-  if (parameter3 == 1) {
-    unsignedPointerPointer2 = (uint8_t **)&globalData_00536298;
+  if (arg3 == 1) {
+    uPtrPtr2 = (uint8_t **)&globalData_00536298;
   }
-  else if (parameter3 == 2) {
-    unsignedPointerPointer2 = (uint8_t **)&globalData_0054e9bc;
+  else if (arg3 == 2) {
+    uPtrPtr2 = (uint8_t **)&globalData_0054e9bc;
   }
   else {
-    if (parameter3 != 3) {
-      Error_Show(string_Illegal_openmode_X_for_file_0054e9c4,parameter3,parameter2);
+    if (arg3 != 3) {
+      Error_Show(string_Illegal_openmode_X_for_file_0054e9c4,arg3,arg2);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    unsignedPointerPointer2 = &globalPointer_globalData_0054e9c0;
+    uPtrPtr2 = &globalPointer_globalData_0054e9c0;
   }
-  integerValue3 = File_Open(parameter2,unsignedPointerPointer2);
-  if (integerValue3 == 0) {
+  iVal3 = File_Open(arg2,uPtrPtr2);
+  if (iVal3 == 0) {
     return 0;
   }
-  *(int32_t *)(integerValue4 + 0x98) = integerValue3;
-  *(int32_t *)(integerValue4 + 0xa4) = parameter3;
-  *(uint32_t *)(integerValue4 + 0xa8) = 1;
-  *(uint32_t *)(integerValue4 + 0x9c) = 0;
-  *(uint32_t *)(integerValue4 + 0xa0) = 0;
-  return integerValue4;
+  *(int32_t *)(iVal4 + 0x98) = iVal3;
+  *(int32_t *)(iVal4 + 0xa4) = arg3;
+  *(uint32_t *)(iVal4 + 0xa8) = 1;
+  *(uint32_t *)(iVal4 + 0x9c) = 0;
+  *(uint32_t *)(iVal4 + 0xa0) = 0;
+  return iVal4;
 }

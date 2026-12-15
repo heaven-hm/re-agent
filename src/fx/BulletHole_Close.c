@@ -17,11 +17,11 @@
 
 void BulletHole_Close(void)
 {
-  uint16_t extraOutputRegister;
+  uint16_t extraOutVar;
 
   Pool_Free(&globalData_005c1120);
   Pool_Free(&globalData_005c1108);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005c1138) & 0xFFFFULL))));
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c1138) & 0xFFFFULL))));
   TaskEvent_Free(globalData_00540904);
   globalData_00540904 = 0xff;
   return;

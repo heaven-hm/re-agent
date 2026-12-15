@@ -3,7 +3,7 @@
  *
  * Name      : Game_GetPlayer
  * Module    : core
- * Signature : uint32_t Game_GetPlayer(int32_t parameter1)
+ * Signature : uint32_t Game_GetPlayer(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "core.h"
 
-uint32_t Game_GetPlayer(int32_t parameter1)
+uint32_t Game_GetPlayer(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t unsignedValue2;
+  uint32_t *uPtr1;
+  uint32_t uVal2;
 
-  unsignedPointer1 = *(uint32_t **)(globalData_0057babc + 0xc0 + parameter1 * 4);
-  unsignedValue2 = 0;
-  if (unsignedPointer1 != (uint32_t *)0x0) {
-    unsignedValue2 = *unsignedPointer1;
+  uPtr1 = *(uint32_t **)(globalData_0057babc + 0xc0 + arg1 * 4);
+  uVal2 = 0;
+  if (uPtr1 != (uint32_t *)0x0) {
+    uVal2 = *uPtr1;
   }
-  return unsignedValue2;
+  return uVal2;
 }

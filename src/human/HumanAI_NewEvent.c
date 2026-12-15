@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_NewEvent
  * Module    : human
- * Signature : int32_t * HumanAI_NewEvent(int32_t parameter1,int32_t *parameter2)
+ * Signature : int32_t * HumanAI_NewEvent(int32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "human.h"
 
-int32_t * HumanAI_NewEvent(int32_t parameter1,int32_t *parameter2)
+int32_t * HumanAI_NewEvent(int32_t arg1,int32_t *arg2)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
-  int32_t *pointerValue3;
-  int32_t *pointerValue4;
+  int32_t *ptrVal1;
+  int32_t iVal2;
+  int32_t *ptrVal3;
+  int32_t *ptrVal4;
 
-  pointerValue1 = *(int32_t **)(parameter1 + 0x810);
-  if ((*pointerValue1 == 0) || (pointerValue1 == (int32_t *)0x0)) {
+  ptrVal1 = *(int32_t **)(arg1 + 0x810);
+  if ((*ptrVal1 == 0) || (ptrVal1 == (int32_t *)0x0)) {
     return (int32_t *)0x0;
   }
-  List_Remove(pointerValue1);
-  pointerValue1[1] = 0;
-  *pointerValue1 = 0;
-  pointerValue1[2] = *parameter2;
-  pointerValue1[3] = parameter2[1];
-  if ((int32_t *)parameter2[4] != (int32_t *)0x0) {
-    pointerValue3 = (int32_t *)parameter2[4];
-    pointerValue4 = pointerValue1 + 4;
-    for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-      *pointerValue4 = *pointerValue3;
-      pointerValue3 = pointerValue3 + 1;
-      pointerValue4 = pointerValue4 + 1;
+  List_Remove(ptrVal1);
+  ptrVal1[1] = 0;
+  *ptrVal1 = 0;
+  ptrVal1[2] = *arg2;
+  ptrVal1[3] = arg2[1];
+  if ((int32_t *)arg2[4] != (int32_t *)0x0) {
+    ptrVal3 = (int32_t *)arg2[4];
+    ptrVal4 = ptrVal1 + 4;
+    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+      *ptrVal4 = *ptrVal3;
+      ptrVal3 = ptrVal3 + 1;
+      ptrVal4 = ptrVal4 + 1;
     }
   }
-  if (parameter2[6] == 0) {
-    pointerValue1[0xb] = 0;
+  if (arg2[6] == 0) {
+    ptrVal1[0xb] = 0;
   }
   else {
-    integerValue2 = TaskRef_Add(parameter2[6]);
-    pointerValue1[0xb] = integerValue2;
+    iVal2 = TaskRef_Add(arg2[6]);
+    ptrVal1[0xb] = iVal2;
   }
-  if (parameter2[5] == 0) {
-    pointerValue1[10] = 0;
+  if (arg2[5] == 0) {
+    ptrVal1[10] = 0;
   }
   else {
-    integerValue2 = TaskRef_Add(parameter2[5]);
-    pointerValue1[10] = integerValue2;
+    iVal2 = TaskRef_Add(arg2[5]);
+    ptrVal1[10] = iVal2;
   }
-  *(int32_t *)(parameter1 + 0x8e0) = *(int32_t *)(parameter1 + 0x8e0) + 1;
-  return pointerValue1;
+  *(int32_t *)(arg1 + 0x8e0) = *(int32_t *)(arg1 + 0x8e0) + 1;
+  return ptrVal1;
 }

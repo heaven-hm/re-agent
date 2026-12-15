@@ -3,7 +3,7 @@
  *
  * Name      : File_ParseMode
  * Module    : core
- * Signature : uint32_t File_ParseMode(uint8_t *parameter1)
+ * Signature : uint32_t File_ParseMode(uint8_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "core.h"
 
-uint32_t File_ParseMode(uint8_t *parameter1)
+uint32_t File_ParseMode(uint8_t *arg1)
 {
-  uint8_t byteValue1;
-  uint8_t *bytePointer2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint8_t *bytePointer5;
-  uint8_t **unsignedPointerPointer6;
-  bool byteValue7;
+  uint8_t bVal1;
+  uint8_t *bPtr2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint8_t *bPtr5;
+  uint8_t **uPtrPtr6;
+  bool bVal7;
 
-  integerValue4 = 0;
+  iVal4 = 0;
   if (globalPointer_globalData_00546f04 != (uint8_t *)0x0) {
-    unsignedPointerPointer6 = &globalPointer_globalData_00546f04;
-    bytePointer5 = globalPointer_globalData_00546f04;
+    uPtrPtr6 = &globalPointer_globalData_00546f04;
+    bPtr5 = globalPointer_globalData_00546f04;
     do {
-      bytePointer2 = parameter1;
+      bPtr2 = arg1;
       do {
-        byteValue1 = *bytePointer2;
-        byteValue7 = byteValue1 < *bytePointer5;
-        if (byteValue1 != *bytePointer5) {
+        bVal1 = *bPtr2;
+        bVal7 = bVal1 < *bPtr5;
+        if (bVal1 != *bPtr5) {
 label_004b165f:
-          integerValue3 = (1 - (uint32_t)byteValue7) - (uint32_t)(byteValue7 != 0);
+          iVal3 = (1 - (uint32_t)bVal7) - (uint32_t)(bVal7 != 0);
           goto label_004b1664;
         }
-        if (byteValue1 == 0) break;
-        byteValue1 = bytePointer2[1];
-        byteValue7 = byteValue1 < bytePointer5[1];
-        if (byteValue1 != bytePointer5[1]) goto label_004b165f;
-        bytePointer2 = bytePointer2 + 2;
-        bytePointer5 = bytePointer5 + 2;
-      } while (byteValue1 != 0);
-      integerValue3 = 0;
+        if (bVal1 == 0) break;
+        bVal1 = bPtr2[1];
+        bVal7 = bVal1 < bPtr5[1];
+        if (bVal1 != bPtr5[1]) goto label_004b165f;
+        bPtr2 = bPtr2 + 2;
+        bPtr5 = bPtr5 + 2;
+      } while (bVal1 != 0);
+      iVal3 = 0;
 label_004b1664:
-      if (integerValue3 == 0) {
-        return (&globalData_00534a70)[integerValue4];
+      if (iVal3 == 0) {
+        return (&globalData_00534a70)[iVal4];
       }
-      bytePointer5 = unsignedPointerPointer6[1];
-      unsignedPointerPointer6 = unsignedPointerPointer6 + 1;
-      integerValue4 = integerValue4 + 1;
-    } while (bytePointer5 != (uint8_t *)0x0);
+      bPtr5 = uPtrPtr6[1];
+      uPtrPtr6 = uPtrPtr6 + 1;
+      iVal4 = iVal4 + 1;
+    } while (bPtr5 != (uint8_t *)0x0);
   }
   return 0;
 }

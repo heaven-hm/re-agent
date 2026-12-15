@@ -3,7 +3,7 @@
  *
  * Name      : QTaskList_Free
  * Module    : qtask
- * Signature : void QTaskList_Free(uint32_t parameter1)
+ * Signature : void QTaskList_Free(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "qtask.h"
 
-void QTaskList_Free(uint32_t parameter1)
+void QTaskList_Free(uint32_t arg1)
 {
-  Mem_Free(parameter1);
+  Mem_Free(arg1);
   return;
 }

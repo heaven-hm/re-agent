@@ -3,7 +3,7 @@
  *
  * Name      : MenuFrame_Run
  * Module    : menu
- * Signature : void MenuFrame_Run(int32_t parameter1)
+ * Signature : void MenuFrame_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "menu.h"
 
-void MenuFrame_Run(int32_t parameter1)
+void MenuFrame_Run(int32_t arg1)
 {
-  int32_t *pointerValue1;
-  char characterValue2;
-  uint32_t unsignedValue3;
-  uint32_t unsignedValue4;
-  uint16_t extraOutputRegister;
+  int32_t *ptrVal1;
+  char cVal2;
+  uint32_t uVal3;
+  uint32_t uVal4;
+  uint16_t extraOutVar;
 
-  if (*(char *)(parameter1 + 0x4c) != '\0') {
-    MenuWindow_HitTest(parameter1,*(uint32_t *)(parameter1 + 0x20),*(uint32_t *)(parameter1 + 0x24),
-                       *(uint32_t *)(parameter1 + 0x28),*(uint32_t *)(parameter1 + 0x2c),0,0);
-    if ((*(char *)(parameter1 + 0x49) != '\0') && (*(char *)(parameter1 + 0x48) == '\0')) {
-      MenuManager_FocusItem(*(uint32_t *)(parameter1 + 0x44),parameter1);
+  if (*(char *)(arg1 + 0x4c) != '\0') {
+    MenuWindow_HitTest(arg1,*(uint32_t *)(arg1 + 0x20),*(uint32_t *)(arg1 + 0x24),
+                       *(uint32_t *)(arg1 + 0x28),*(uint32_t *)(arg1 + 0x2c),0,0);
+    if ((*(char *)(arg1 + 0x49) != '\0') && (*(char *)(arg1 + 0x48) == '\0')) {
+      MenuManager_FocusItem(*(uint32_t *)(arg1 + 0x44),arg1);
     }
-    pointerValue1 = *(int32_t **)(parameter1 + 8);
-    if (*pointerValue1 != 0) {
-      while (pointerValue1 != (int32_t *)0x0) {
-        unsignedValue3 = MenuWindow_GetType();
-        characterValue2 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)((int16_t)pointerValue1[7]) & 0xFFFFULL))),unsignedValue3);
-        if (characterValue2 != '\0') {
-          pointerValue1[0x14] = *(int32_t *)(parameter1 + 0x50);
-          *(uint8_t *)((int32_t)pointerValue1 + 0x4d) = *(uint8_t *)(parameter1 + 0x4d);
+    ptrVal1 = *(int32_t **)(arg1 + 8);
+    if (*ptrVal1 != 0) {
+      while (ptrVal1 != (int32_t *)0x0) {
+        uVal3 = MenuWindow_GetType();
+        cVal2 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((int16_t)ptrVal1[7]) & 0xFFFFULL))),uVal3);
+        if (cVal2 != '\0') {
+          ptrVal1[0x14] = *(int32_t *)(arg1 + 0x50);
+          *(uint8_t *)((int32_t)ptrVal1 + 0x4d) = *(uint8_t *)(arg1 + 0x4d);
         }
-        pointerValue1 = (int32_t *)*pointerValue1;
-        if ((pointerValue1 == (int32_t *)0x0) || (*pointerValue1 == 0)) break;
+        ptrVal1 = (int32_t *)*ptrVal1;
+        if ((ptrVal1 == (int32_t *)0x0) || (*ptrVal1 == 0)) break;
       }
     }
   }
-  *(uint32_t *)(parameter1 + 0x50) = 0;
-  unsignedValue4 = MenuWindow_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue4 & 0xffff) * 4))(parameter1);
+  *(uint32_t *)(arg1 + 0x50) = 0;
+  uVal4 = MenuWindow_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (uVal4 & 0xffff) * 4))(arg1);
   return;
 }

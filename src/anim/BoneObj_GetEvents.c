@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetEvents
  * Module    : anim
- * Signature : uint32_t BoneObj_GetEvents(uint32_t parameter1,int32_t *parameter2)
+ * Signature : uint32_t BoneObj_GetEvents(uint32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_GetEvents(uint32_t parameter1,int32_t *parameter2)
+uint32_t BoneObj_GetEvents(uint32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  uint32_t unsignedValue3;
-  int32_t localValue_4;
+  int32_t iVal1;
+  int32_t iVal2;
+  uint32_t uVal3;
+  int32_t local_4;
 
-  unsignedValue3 = 0;
-  localValue_4 = (&globalData_00a542f0)[*parameter2 * 3];
-  if (localValue_4 < 1) {
+  uVal3 = 0;
+  local_4 = (&globalData_00a542f0)[*arg2 * 3];
+  if (local_4 < 1) {
     return 0;
   }
-  integerValue1 = 0;
+  iVal1 = 0;
   do {
-    integerValue2 = integerValue1 + parameter2[2];
-    if (*(int32_t *)(integerValue2 + 0x80) != 0) {
-      *(uint32_t *)(integerValue2 + 4) = *(uint32_t *)(integerValue2 + 4) & 0xfffeffff;
-      unsignedValue3 = BoneObj_GetNodeEvents(parameter1,unsignedValue3,integerValue2,*(int32_t *)(integerValue2 + 0x80));
-      BoneObj_PruneBone(integerValue2);
-      if (*(int32_t *)(integerValue2 + 0x80) == 0) {
-        *(uint32_t *)(integerValue2 + 4) = *(uint32_t *)(integerValue2 + 4) & 0xfff87eff;
+    iVal2 = iVal1 + arg2[2];
+    if (*(int32_t *)(iVal2 + 0x80) != 0) {
+      *(uint32_t *)(iVal2 + 4) = *(uint32_t *)(iVal2 + 4) & 0xfffeffff;
+      uVal3 = BoneObj_GetNodeEvents(arg1,uVal3,iVal2,*(int32_t *)(iVal2 + 0x80));
+      BoneObj_PruneBone(iVal2);
+      if (*(int32_t *)(iVal2 + 0x80) == 0) {
+        *(uint32_t *)(iVal2 + 4) = *(uint32_t *)(iVal2 + 4) & 0xfff87eff;
       }
     }
-    integerValue1 = integerValue1 + 0x84;
-    localValue_4 = localValue_4 + -1;
-  } while (localValue_4 != 0);
-  return unsignedValue3;
+    iVal1 = iVal1 + 0x84;
+    local_4 = local_4 + -1;
+  } while (local_4 != 0);
+  return uVal3;
 }

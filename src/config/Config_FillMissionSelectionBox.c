@@ -3,7 +3,7 @@
  *
  * Name      : Config_FillMissionSelectionBox
  * Module    : config
- * Signature : void Config_FillMissionSelectionBox(uint32_t *parameter1)
+ * Signature : void Config_FillMissionSelectionBox(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "config.h"
 
-void Config_FillMissionSelectionBox(uint32_t *parameter1)
+void Config_FillMissionSelectionBox(uint32_t *arg1)
 {
-  bool byteValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint8_t **unsignedPointerPointer5;
-  uint8_t *stackArrayOfPointers_18 [6];
+  bool bVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint8_t **uPtrPtr5;
+  uint8_t *stackPtrArr_18 [6];
 
-  integerValue2 = Mission_GetFirst();
-  byteValue1 = true;
-  while ((integerValue2 != -1 && (byteValue1))) {
-    integerValue3 = Mission_Find(integerValue2);
-    ScrollListBox_AddItem(integerValue3 + 4,integerValue2);
-    integerValue4 = Profile_GetActive();
-    if (integerValue2 == *(int32_t *)(integerValue4 + 0x560)) {
-      byteValue1 = false;
+  iVal2 = Mission_GetFirst();
+  bVal1 = true;
+  while ((iVal2 != -1 && (bVal1))) {
+    iVal3 = Mission_Find(iVal2);
+    ScrollListBox_AddItem(iVal3 + 4,iVal2);
+    iVal4 = Profile_GetActive();
+    if (iVal2 == *(int32_t *)(iVal4 + 0x560)) {
+      bVal1 = false;
     }
     else {
-      integerValue2 = *(int32_t *)(integerValue3 + 0x4a4);
+      iVal2 = *(int32_t *)(iVal3 + 0x4a4);
     }
   }
-  stackArrayOfPointers_18[0] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer5 = stackArrayOfPointers_18;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *parameter1 = *unsignedPointerPointer5;
-    unsignedPointerPointer5 = unsignedPointerPointer5 + 1;
-    parameter1 = parameter1 + 1;
+  stackPtrArr_18[0] = (uint8_t *)0x0;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x0;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr5 = stackPtrArr_18;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *arg1 = *uPtrPtr5;
+    uPtrPtr5 = uPtrPtr5 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_SetPos
  * Module    : menu
- * Signature : void SlideBar_SetPos(int32_t parameter1,int32_t parameter2)
+ * Signature : void SlideBar_SetPos(int32_t arg1,int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void SlideBar_SetPos(int32_t parameter1,int32_t parameter2)
+void SlideBar_SetPos(int32_t arg1,int32_t arg2)
 {
-  if (*(int32_t *)(parameter1 + 0x248) != 0) {
-    *(double *)(parameter1 + 0xa0) =
-         (double)(((float)parameter2 + 0.5) / (float)*(int32_t *)(parameter1 + 0x248));
+  if (*(int32_t *)(arg1 + 0x248) != 0) {
+    *(double *)(arg1 + 0xa0) =
+         (double)(((float)arg2 + 0.5) / (float)*(int32_t *)(arg1 + 0x248));
   }
   return;
 }

@@ -17,24 +17,24 @@
 
 void RigidDynCubeObj_Close(void)
 {
-  uint16_t extraOutputRegister;
-  int32_t *pointerValue1;
-  int32_t integerValue2;
+  uint16_t extraOutVar;
+  int32_t *ptrVal1;
+  int32_t iVal2;
 
   Task_ClearGlobalFlags(0x8000000);
-  TaskType_Free(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_00547f42) & 0xFFFFULL))));
-  integerValue2 = 0;
+  TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00547f42) & 0xFFFFULL))));
+  iVal2 = 0;
   globalData_00547f42 = 0x181;
   if (0 < globalData_00a4433c) {
-    pointerValue1 = &globalData_00b97e24;
+    ptrVal1 = &globalData_00b97e24;
     do {
-      if (*pointerValue1 != 0) {
-        Mem_Free(*pointerValue1);
-        *pointerValue1 = 0;
+      if (*ptrVal1 != 0) {
+        Mem_Free(*ptrVal1);
+        *ptrVal1 = 0;
       }
-      integerValue2 = integerValue2 + 1;
-      pointerValue1 = pointerValue1 + 10;
-    } while (integerValue2 < globalData_00a4433c);
+      iVal2 = iVal2 + 1;
+      ptrVal1 = ptrVal1 + 10;
+    } while (iVal2 < globalData_00a4433c);
   }
   TaskEvent_Free((uint8_t)globalData_00547f3c);
   TaskEvent_Free(igi_subpiece8((const void *)&(globalData_00547f3c), 1));

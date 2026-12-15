@@ -3,7 +3,7 @@
  *
  * Name      : QFile_ReadWrite
  * Module    : misc
- * Signature : int32_t * QFile_ReadWrite(char *parameter1,uint32_t parameter2)
+ * Signature : int32_t * QFile_ReadWrite(char *arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,74 +15,74 @@
  */
 #include "misc.h"
 
-int32_t * QFile_ReadWrite(char *parameter1,uint32_t parameter2)
+int32_t * QFile_ReadWrite(char *arg1,uint32_t arg2)
 {
-  char characterValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  int32_t integerValue5;
-  int32_t *pointerValue6;
-  uint32_t unsignedValue7;
-  uint32_t unsignedValue8;
-  int32_t *pointerValue9;
-  char *codePointer10;
-  int32_t *pointerValue11;
+  char cVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  int32_t iVal5;
+  int32_t *ptrVal6;
+  uint32_t uVal7;
+  uint32_t uVal8;
+  int32_t *ptrVal9;
+  char *cPtr10;
+  int32_t *ptrVal11;
 
-  unsignedValue2 = File_ParseMode(parameter2);
-  integerValue3 = QFile_AliasResolve(&globalData_009435b0,parameter1,0);
-  integerValue4 = QFile_DeviceIndex(&globalData_009435b0);
+  uVal2 = File_ParseMode(arg2);
+  iVal3 = QFile_AliasResolve(&globalData_009435b0,arg1,0);
+  iVal4 = QFile_DeviceIndex(&globalData_009435b0);
   while( true ) {
-    if ((integerValue4 < 1) || (4 < integerValue4)) {
-      Error_Show(string_Illegal_device_name_in_path_s_00546f4c,parameter1);
+    if ((iVal4 < 1) || (4 < iVal4)) {
+      Error_Show(string_Illegal_device_name_in_path_s_00546f4c,arg1);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    if (*(int32_t *)(&globalData_00943708 + integerValue4 * 0x8c) == 0) {
-      unsignedValue2 = Device_GetName(integerValue4);
-      Error_Show(string_Device_not_present_s_00546f34,unsignedValue2);
+    if (*(int32_t *)(&globalData_00943708 + iVal4 * 0x8c) == 0) {
+      uVal2 = Device_GetName(iVal4);
+      Error_Show(string_Device_not_present_s_00546f34,uVal2);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    integerValue5 = 0;
-    characterValue1 = globalData_009435b0;
-    while ((characterValue1 != '\0' && (characterValue1 != ':'))) {
-      codePointer10 = &globalData_009435b1 + integerValue5;
-      integerValue5 = integerValue5 + 1;
-      characterValue1 = *codePointer10;
+    iVal5 = 0;
+    cVal1 = globalData_009435b0;
+    while ((cVal1 != '\0' && (cVal1 != ':'))) {
+      cPtr10 = &globalData_009435b1 + iVal5;
+      iVal5 = iVal5 + 1;
+      cVal1 = *cPtr10;
     }
-    pointerValue6 = (int32_t *)(**(CodePointer **)(&globalData_009436b8 + integerValue4 * 0x8c))(integerValue4,&globalData_009435b1 + integerValue5,unsignedValue2);
-    if (pointerValue6 != (int32_t *)0x0) break;
-    if (integerValue3 == 0) {
+    ptrVal6 = (int32_t *)(**(CodePointer **)(&globalData_009436b8 + iVal4 * 0x8c))(iVal4,&globalData_009435b1 + iVal5,uVal2);
+    if (ptrVal6 != (int32_t *)0x0) break;
+    if (iVal3 == 0) {
       return (int32_t *)0x0;
     }
-    integerValue3 = QFile_AliasResolve(&globalData_009435b0,parameter1,integerValue3);
-    integerValue4 = QFile_DeviceIndex(&globalData_009435b0);
+    iVal3 = QFile_AliasResolve(&globalData_009435b0,arg1,iVal3);
+    iVal4 = QFile_DeviceIndex(&globalData_009435b0);
   }
-  unsignedValue7 = 0xffffffff;
-  *pointerValue6 = integerValue4;
+  uVal7 = 0xffffffff;
+  *ptrVal6 = iVal4;
   do {
-    codePointer10 = parameter1;
-    if (unsignedValue7 == 0) break;
-    unsignedValue7 = unsignedValue7 - 1;
-    codePointer10 = parameter1 + 1;
-    characterValue1 = *parameter1;
-    parameter1 = codePointer10;
-  } while (characterValue1 != '\0');
-  unsignedValue7 = ~unsignedValue7;
-  pointerValue9 = (int32_t *)(codePointer10 + -unsignedValue7);
-  pointerValue11 = pointerValue6 + 6;
-  for (unsignedValue8 = unsignedValue7 >> 2; unsignedValue8 != 0; unsignedValue8 = unsignedValue8 - 1) {
-    *pointerValue11 = *pointerValue9;
-    pointerValue9 = pointerValue9 + 1;
-    pointerValue11 = pointerValue11 + 1;
+    cPtr10 = arg1;
+    if (uVal7 == 0) break;
+    uVal7 = uVal7 - 1;
+    cPtr10 = arg1 + 1;
+    cVal1 = *arg1;
+    arg1 = cPtr10;
+  } while (cVal1 != '\0');
+  uVal7 = ~uVal7;
+  ptrVal9 = (int32_t *)(cPtr10 + -uVal7);
+  ptrVal11 = ptrVal6 + 6;
+  for (uVal8 = uVal7 >> 2; uVal8 != 0; uVal8 = uVal8 - 1) {
+    *ptrVal11 = *ptrVal9;
+    ptrVal9 = ptrVal9 + 1;
+    ptrVal11 = ptrVal11 + 1;
   }
-  for (unsignedValue7 = unsignedValue7 & 3; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-    *(char *)pointerValue11 = (char)*pointerValue9;
-    pointerValue9 = (int32_t *)((int32_t)pointerValue9 + 1);
-    pointerValue11 = (int32_t *)((int32_t)pointerValue11 + 1);
+  for (uVal7 = uVal7 & 3; uVal7 != 0; uVal7 = uVal7 - 1) {
+    *(char *)ptrVal11 = (char)*ptrVal9;
+    ptrVal9 = (int32_t *)((int32_t)ptrVal9 + 1);
+    ptrVal11 = (int32_t *)((int32_t)ptrVal11 + 1);
   }
-  return pointerValue6;
+  return ptrVal6;
 }

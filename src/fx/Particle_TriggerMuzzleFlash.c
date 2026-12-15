@@ -3,7 +3,7 @@
  *
  * Name      : Particle_TriggerMuzzleFlash
  * Module    : fx
- * Signature : void Particle_TriggerMuzzleFlash(int32_t parameter1,uint32_t parameter2)
+ * Signature : void Particle_TriggerMuzzleFlash(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "fx.h"
 
-void Particle_TriggerMuzzleFlash(int32_t parameter1,uint32_t parameter2)
+void Particle_TriggerMuzzleFlash(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
+  int32_t iVal1;
+  uint32_t uVal2;
 
-  integerValue1 = parameter1 + (int16_t)parameter2 * 6;
-  if (*(int16_t *)(parameter1 + (int16_t)parameter2 * 6) != 0) {
-    if (*(int16_t *)(integerValue1 + 4) == 0) {
-      Lzss_ContractNode(parameter1,parameter2,*(uint16_t *)(integerValue1 + 2));
+  iVal1 = arg1 + (int16_t)arg2 * 6;
+  if (*(int16_t *)(arg1 + (int16_t)arg2 * 6) != 0) {
+    if (*(int16_t *)(iVal1 + 4) == 0) {
+      Lzss_ContractNode(arg1,arg2,*(uint16_t *)(iVal1 + 2));
       return;
     }
-    if (*(int16_t *)(integerValue1 + 2) == 0) {
-      Lzss_ContractNode(parameter1,parameter2,*(int16_t *)(integerValue1 + 4));
+    if (*(int16_t *)(iVal1 + 2) == 0) {
+      Lzss_ContractNode(arg1,arg2,*(int16_t *)(iVal1 + 4));
       return;
     }
-    unsignedValue2 = Lzss_FindNextNode(parameter1,parameter2);
-    Particle_TriggerMuzzleFlash(parameter1,unsignedValue2);
-    Lzss_ReplaceNode(parameter1,parameter2,unsignedValue2);
+    uVal2 = Lzss_FindNextNode(arg1,arg2);
+    Particle_TriggerMuzzleFlash(arg1,uVal2);
+    Lzss_ReplaceNode(arg1,arg2,uVal2);
   }
   return;
 }

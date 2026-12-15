@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_OpenScreen
  * Module    : menu
- * Signature : void MenuManager_OpenScreen(int32_t parameter1,uint32_t parameter2,int32_t parameter3)
+ * Signature : void MenuManager_OpenScreen(int32_t arg1,uint32_t arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "menu.h"
 
-void MenuManager_OpenScreen(int32_t parameter1,uint32_t parameter2,int32_t parameter3)
+void MenuManager_OpenScreen(int32_t arg1,uint32_t arg2,int32_t arg3)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  *(uint32_t *)(parameter1 + 0x20) = parameter2;
-  integerValue1 = Task_FindById(parameter2);
-  *(int32_t *)(parameter1 + 0x30) = integerValue1;
-  if (integerValue1 != 0) {
-    MenuManager_ArrangeWindow(parameter1,integerValue1);
-    if (parameter3 != 0) {
-      MenuManager_CheckLanguage(parameter1);
+  *(uint32_t *)(arg1 + 0x20) = arg2;
+  iVal1 = Task_FindById(arg2);
+  *(int32_t *)(arg1 + 0x30) = iVal1;
+  if (iVal1 != 0) {
+    MenuManager_ArrangeWindow(arg1,iVal1);
+    if (arg3 != 0) {
+      MenuManager_CheckLanguage(arg1);
     }
-    MenuManager_CollectItems(parameter1,*(uint32_t *)(parameter1 + 0x30));
-    *(uint8_t *)(parameter1 + 0x27cd) = 0;
-    *(uint8_t *)(parameter1 + 0x27ce) = 0;
-    *(uint8_t *)(parameter1 + 0x27cc) = 0;
-    *(uint8_t *)(parameter1 + 0x27cf) = 1;
-    (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(*(int32_t *)(parameter1 + 0x30) + 0x1c) * 4))
-              (*(int32_t *)(parameter1 + 0x30));
-    *(uint8_t *)(parameter1 + 0x27cf) = 0;
+    MenuManager_CollectItems(arg1,*(uint32_t *)(arg1 + 0x30));
+    *(uint8_t *)(arg1 + 0x27cd) = 0;
+    *(uint8_t *)(arg1 + 0x27ce) = 0;
+    *(uint8_t *)(arg1 + 0x27cc) = 0;
+    *(uint8_t *)(arg1 + 0x27cf) = 1;
+    (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(*(int32_t *)(arg1 + 0x30) + 0x1c) * 4))
+              (*(int32_t *)(arg1 + 0x30));
+    *(uint8_t *)(arg1 + 0x27cf) = 0;
   }
   return;
 }

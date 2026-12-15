@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_Print
  * Module    : menu
- * Signature : void TextWin_Print(int32_t *parameter1,char *parameter2)
+ * Signature : void TextWin_Print(int32_t *arg1,char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "menu.h"
 
-void TextWin_Print(int32_t *parameter1,char *parameter2)
+void TextWin_Print(int32_t *arg1,char *arg2)
 {
-  int32_t integerValue1;
-  char characterValue2;
-  bool byteValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
+  int32_t iVal1;
+  char cVal2;
+  bool bVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
 
-  if (*parameter1 == 0) {
+  if (*arg1 == 0) {
     return;
   }
   do {
-    if (parameter2 == (char *)0x0) {
+    if (arg2 == (char *)0x0) {
       return;
     }
-    byteValue3 = false;
-    integerValue5 = 0;
-    characterValue2 = *parameter2;
-    while (characterValue2 != '\0') {
-      if (characterValue2 == '\n') {
-        parameter2[integerValue5] = '\0';
-        byteValue3 = true;
+    bVal3 = false;
+    iVal5 = 0;
+    cVal2 = *arg2;
+    while (cVal2 != '\0') {
+      if (cVal2 == '\n') {
+        arg2[iVal5] = '\0';
+        bVal3 = true;
         break;
       }
-      integerValue1 = integerValue5 + 1;
-      integerValue5 = integerValue5 + 1;
-      characterValue2 = parameter2[integerValue1];
+      iVal1 = iVal5 + 1;
+      iVal5 = iVal5 + 1;
+      cVal2 = arg2[iVal1];
     }
-    Grid_Print(*parameter1,parameter2,parameter1[6],parameter1[7]);
-    if (!byteValue3) {
-      unsignedValue4 = 0xffffffff;
+    Grid_Print(*arg1,arg2,arg1[6],arg1[7]);
+    if (!bVal3) {
+      uVal4 = 0xffffffff;
       break;
     }
-    TextWin_NewLine(parameter1,1);
-    parameter2 = parameter2 + integerValue5 + 1;
+    TextWin_NewLine(arg1,1);
+    arg2 = arg2 + iVal5 + 1;
   } while( true );
   while( true ) {
-    unsignedValue4 = unsignedValue4 - 1;
-    characterValue2 = *parameter2;
-    parameter2 = parameter2 + 1;
-    if (characterValue2 == '\0') break;
-    if (unsignedValue4 == 0) break;
+    uVal4 = uVal4 - 1;
+    cVal2 = *arg2;
+    arg2 = arg2 + 1;
+    if (cVal2 == '\0') break;
+    if (uVal4 == 0) break;
   }
-  TextWin_Advance(parameter1,~unsignedValue4 - 1);
+  TextWin_Advance(arg1,~uVal4 - 1);
   return;
 }

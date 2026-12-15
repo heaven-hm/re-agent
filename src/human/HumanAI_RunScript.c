@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_RunScript
  * Module    : human
- * Signature : uint8_t HumanAI_RunScript(int32_t parameter1,int32_t parameter2,uint32_t parameter3)
+ * Signature : uint8_t HumanAI_RunScript(int32_t arg1,int32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "human.h"
 
-uint8_t HumanAI_RunScript(int32_t parameter1,int32_t parameter2,uint32_t parameter3)
+uint8_t HumanAI_RunScript(int32_t arg1,int32_t arg2,uint32_t arg3)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
-  uint8_t unsignedValue3;
-  int32_t *pointerValue4;
-  int32_t *pointerValue5;
-  int32_t *localValue_c;
-  int32_t localValue_8;
-  uint8_t *localValue_4;
+  int32_t *ptrVal1;
+  int32_t iVal2;
+  uint8_t uVal3;
+  int32_t *ptrVal4;
+  int32_t *ptrVal5;
+  int32_t *local_c;
+  int32_t local_8;
+  uint8_t *local_4;
 
-  localValue_4 = (uint8_t *)&localValue_c;
-  globalData_005bda5c = &localValue_c;
-  localValue_c = &localValue_8;
-  globalData_005bda60 = parameter1 + (parameter2 * 3 + 0x1bc) * 4;
-  globalData_005bda64 = parameter3;
-  globalData_005bda58 = parameter1;
-  unsignedValue3 = 0;
-  localValue_8 = 0;
-  Script_Run(*(uint32_t *)(parameter1 + 0x3c70));
-  integerValue2 = List_Count(&localValue_c);
-  if (1 < integerValue2) {
-    HumanAI_StartActions(globalData_005bda58,&localValue_c);
+  local_4 = (uint8_t *)&local_c;
+  globalData_005bda5c = &local_c;
+  local_c = &local_8;
+  globalData_005bda60 = arg1 + (arg2 * 3 + 0x1bc) * 4;
+  globalData_005bda64 = arg3;
+  globalData_005bda58 = arg1;
+  uVal3 = 0;
+  local_8 = 0;
+  Script_Run(*(uint32_t *)(arg1 + 0x3c70));
+  iVal2 = List_Count(&local_c);
+  if (1 < iVal2) {
+    HumanAI_StartActions(globalData_005bda58,&local_c);
     return 1;
   }
-  if (integerValue2 == 1) {
-    if ((int32_t *)*localValue_c != (int32_t *)0x0) {
-      unsignedValue3 = 1;
-      pointerValue1 = (int32_t *)*localValue_c;
-      pointerValue5 = localValue_c;
+  if (iVal2 == 1) {
+    if ((int32_t *)*local_c != (int32_t *)0x0) {
+      uVal3 = 1;
+      ptrVal1 = (int32_t *)*local_c;
+      ptrVal5 = local_c;
       do {
-        pointerValue4 = pointerValue1;
-        List_Remove(pointerValue5);
-        AI_UpdateSensors(globalData_005bda58,pointerValue5);
-        pointerValue1 = (int32_t *)*pointerValue4;
-        pointerValue5 = pointerValue4;
-      } while (pointerValue1 != (int32_t *)0x0);
+        ptrVal4 = ptrVal1;
+        List_Remove(ptrVal5);
+        AI_UpdateSensors(globalData_005bda58,ptrVal5);
+        ptrVal1 = (int32_t *)*ptrVal4;
+        ptrVal5 = ptrVal4;
+      } while (ptrVal1 != (int32_t *)0x0);
     }
   }
-  return unsignedValue3;
+  return uVal3;
 }

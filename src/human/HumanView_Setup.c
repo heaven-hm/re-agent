@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_Setup
  * Module    : human
- * Signature : void HumanView_Setup(int32_t parameter1,uint32_t parameter2)
+ * Signature : void HumanView_Setup(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "human.h"
 
-void HumanView_Setup(int32_t parameter1,uint32_t parameter2)
+void HumanView_Setup(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  uint32_t stackArray_48 [2];
-  uint8_t stackArray_40 [24];
-  uint8_t stackArray_28 [40];
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  uint32_t stackArr_48 [2];
+  uint8_t stackArr_40 [24];
+  uint8_t stackArr_28 [40];
 
-  integerValue1 = *(int32_t *)(parameter1 + 0x14);
-  integerValue2 = Game_Get();
-  integerValue2 = *(int32_t *)(integerValue2 + 0x5c);
-  integerValue3 = Viewport_GetCurrentCamera();
-  if (((*(int32_t *)(integerValue3 + 0x54) == integerValue2) && (**(int32_t **)(integerValue2 + 0x68) == integerValue1)) &&
-     (*(int32_t *)(integerValue2 + 0xe8) == 1)) {
-    integerValue2 = Computer_Get();
-    if (integerValue2 == 0) {
-      HumanView_ApplyRot(parameter1);
-      unsignedValue4 = BoneDynCubeObj_GetType();
-      (**(CodePointer **)(&globalData_00a982e0 + (unsignedValue4 & 0xffff) * 4))(parameter1,parameter2);
-      integerValue2 = WeaponSlots_Get(integerValue1 + 0x4c4,0);
-      if (integerValue2 != 0) {
-        stackArray_48[0] = 1;
-        unsignedValue4 = Gun_GetEvent2();
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(integerValue1 + 0x1c)])
-                  (integerValue1,stackArray_48);
-        Weapon_Move(integerValue2,stackArray_40,stackArray_28);
-        unsignedValue4 = RigidDynCubeObj_GetType();
-        (**(CodePointer **)(&globalData_00a982e0 + (unsignedValue4 & 0xffff) * 4))(integerValue2,0);
+  iVal1 = *(int32_t *)(arg1 + 0x14);
+  iVal2 = Game_Get();
+  iVal2 = *(int32_t *)(iVal2 + 0x5c);
+  iVal3 = Viewport_GetCurrentCamera();
+  if (((*(int32_t *)(iVal3 + 0x54) == iVal2) && (**(int32_t **)(iVal2 + 0x68) == iVal1)) &&
+     (*(int32_t *)(iVal2 + 0xe8) == 1)) {
+    iVal2 = Computer_Get();
+    if (iVal2 == 0) {
+      HumanView_ApplyRot(arg1);
+      uVal4 = BoneDynCubeObj_GetType();
+      (**(CodePointer **)(&globalData_00a982e0 + (uVal4 & 0xffff) * 4))(arg1,arg2);
+      iVal2 = WeaponSlots_Get(iVal1 + 0x4c4,0);
+      if (iVal2 != 0) {
+        stackArr_48[0] = 1;
+        uVal4 = Gun_GetEvent2();
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
+                  (iVal1,stackArr_48);
+        Weapon_Move(iVal2,stackArr_40,stackArr_28);
+        uVal4 = RigidDynCubeObj_GetType();
+        (**(CodePointer **)(&globalData_00a982e0 + (uVal4 & 0xffff) * 4))(iVal2,0);
       }
     }
   }

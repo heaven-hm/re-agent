@@ -3,7 +3,7 @@
  *
  * Name      : ParticleSystem_Delete
  * Module    : fx
- * Signature : void ParticleSystem_Delete(int32_t parameter1)
+ * Signature : void ParticleSystem_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void ParticleSystem_Delete(int32_t parameter1)
+void ParticleSystem_Delete(int32_t arg1)
 {
-  DynCube_ListRemove(*(uint32_t *)(parameter1 + 0x80),parameter1,0);
-  Mem_Free(*(uint32_t *)(parameter1 + 0x7c));
-  *(uint32_t *)(parameter1 + 0x7c) = 0;
+  DynCube_ListRemove(*(uint32_t *)(arg1 + 0x80),arg1,0);
+  Mem_Free(*(uint32_t *)(arg1 + 0x7c));
+  *(uint32_t *)(arg1 + 0x7c) = 0;
   return;
 }

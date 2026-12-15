@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_GetMuzzle
  * Module    : world
- * Signature : void StationaryGun_GetMuzzle(int32_t parameter1,uint32_t *parameter2,uint32_t *parameter3)
+ * Signature : void StationaryGun_GetMuzzle(int32_t arg1,uint32_t *arg2,uint32_t *arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "world.h"
 
-void StationaryGun_GetMuzzle(int32_t parameter1,uint32_t *parameter2,uint32_t *parameter3)
+void StationaryGun_GetMuzzle(int32_t arg1,uint32_t *arg2,uint32_t *arg3)
 {
-  int32_t integerValue1;
-  uint32_t *unsignedPointer2;
+  int32_t iVal1;
+  uint32_t *uPtr2;
 
-  unsignedPointer2 = (uint32_t *)(parameter1 + 0x188);
-  for (integerValue1 = 10; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter3 = *unsignedPointer2;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    parameter3 = parameter3 + 1;
+  uPtr2 = (uint32_t *)(arg1 + 0x188);
+  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg3 = *uPtr2;
+    uPtr2 = uPtr2 + 1;
+    arg3 = arg3 + 1;
   }
-  unsignedPointer2 = (uint32_t *)(parameter1 + 0x170);
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter2 = *unsignedPointer2;
-    unsignedPointer2 = unsignedPointer2 + 1;
-    parameter2 = parameter2 + 1;
+  uPtr2 = (uint32_t *)(arg1 + 0x170);
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg2 = *uPtr2;
+    uPtr2 = uPtr2 + 1;
+    arg2 = arg2 + 1;
   }
   return;
 }

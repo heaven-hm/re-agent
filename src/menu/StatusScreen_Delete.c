@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_Delete
  * Module    : menu
- * Signature : void StatusScreen_Delete(int32_t parameter1)
+ * Signature : void StatusScreen_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,56 +15,56 @@
  */
 #include "menu.h"
 
-void StatusScreen_Delete(int32_t parameter1)
+void StatusScreen_Delete(int32_t arg1)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  Text_Free(*(uint32_t *)(parameter1 + 0x4dc));
-  Text_Free(*(uint32_t *)(parameter1 + 0x4e0));
-  Sprite_Free(parameter1 + 0xa4);
-  Sprite_Free(parameter1 + 0x8c);
-  Sprite_Free(parameter1 + 0xd4);
-  Sprite_Free(parameter1 + 0xec);
-  Sprite_Free(parameter1 + 0x104);
-  Sprite_Free(parameter1 + 0x11c);
-  Sprite_Free(parameter1 + 0x134);
-  Sprite_Free(parameter1 + 0x14c);
-  Sprite_Free(parameter1 + 0x74);
-  Sprite_Free(parameter1 + 0x1c4);
-  Sprite_Free(parameter1 + 0x1dc);
-  Sprite_Free(parameter1 + 500);
-  Sprite_Free(parameter1 + 0x20c);
-  Sprite_Free(parameter1 + 0x224);
-  Sprite_Free(parameter1 + 0x23c);
-  Sprite_Free(parameter1 + 0x254);
-  Sprite_Free(parameter1 + 0x26c);
-  Sprite_Free(parameter1 + 0x284);
-  Sprite_Free(parameter1 + 0x29c);
-  Sprite_Free(parameter1 + 0x2b4);
-  Sprite_Free(parameter1 + 0x2cc);
-  Sprite_Free(parameter1 + 0x2e4);
-  Sprite_Free(parameter1 + 0x2fc);
-  Sprite_Free(parameter1 + 0x314);
-  Sprite_Free(parameter1 + 0x32c);
-  Sprite_Free(parameter1 + 0x344);
-  Sprite_Free(parameter1 + 0x35c);
-  Sprite_Free(parameter1 + 0x374);
-  integerValue2 = parameter1 + 0x38c;
-  integerValue1 = 4;
+  Text_Free(*(uint32_t *)(arg1 + 0x4dc));
+  Text_Free(*(uint32_t *)(arg1 + 0x4e0));
+  Sprite_Free(arg1 + 0xa4);
+  Sprite_Free(arg1 + 0x8c);
+  Sprite_Free(arg1 + 0xd4);
+  Sprite_Free(arg1 + 0xec);
+  Sprite_Free(arg1 + 0x104);
+  Sprite_Free(arg1 + 0x11c);
+  Sprite_Free(arg1 + 0x134);
+  Sprite_Free(arg1 + 0x14c);
+  Sprite_Free(arg1 + 0x74);
+  Sprite_Free(arg1 + 0x1c4);
+  Sprite_Free(arg1 + 0x1dc);
+  Sprite_Free(arg1 + 500);
+  Sprite_Free(arg1 + 0x20c);
+  Sprite_Free(arg1 + 0x224);
+  Sprite_Free(arg1 + 0x23c);
+  Sprite_Free(arg1 + 0x254);
+  Sprite_Free(arg1 + 0x26c);
+  Sprite_Free(arg1 + 0x284);
+  Sprite_Free(arg1 + 0x29c);
+  Sprite_Free(arg1 + 0x2b4);
+  Sprite_Free(arg1 + 0x2cc);
+  Sprite_Free(arg1 + 0x2e4);
+  Sprite_Free(arg1 + 0x2fc);
+  Sprite_Free(arg1 + 0x314);
+  Sprite_Free(arg1 + 0x32c);
+  Sprite_Free(arg1 + 0x344);
+  Sprite_Free(arg1 + 0x35c);
+  Sprite_Free(arg1 + 0x374);
+  iVal2 = arg1 + 0x38c;
+  iVal1 = 4;
   do {
-    Sprite_Free(integerValue2);
-    integerValue2 = integerValue2 + 0x18;
-    integerValue1 = integerValue1 + -1;
-  } while (integerValue1 != 0);
-  integerValue2 = parameter1 + 0x3ec;
-  integerValue1 = 10;
+    Sprite_Free(iVal2);
+    iVal2 = iVal2 + 0x18;
+    iVal1 = iVal1 + -1;
+  } while (iVal1 != 0);
+  iVal2 = arg1 + 0x3ec;
+  iVal1 = 10;
   do {
-    Sprite_Free(integerValue2);
-    integerValue2 = integerValue2 + 0x18;
-    integerValue1 = integerValue1 + -1;
-  } while (integerValue1 != 0);
-  Resource_Flush(*(uint32_t *)(parameter1 + 0x70));
-  Scene_Free(parameter1 + 0x20);
+    Sprite_Free(iVal2);
+    iVal2 = iVal2 + 0x18;
+    iVal1 = iVal1 + -1;
+  } while (iVal1 != 0);
+  Resource_Flush(*(uint32_t *)(arg1 + 0x70));
+  Scene_Free(arg1 + 0x20);
   return;
 }

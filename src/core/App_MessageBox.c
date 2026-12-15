@@ -3,7 +3,7 @@
  *
  * Name      : App_MessageBox
  * Module    : core
- * Signature : void App_MessageBox(LPCSTR parameter1)
+ * Signature : void App_MessageBox(LPCSTR arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void App_MessageBox(LPCSTR parameter1)
+void App_MessageBox(LPCSTR arg1)
 {
   LPCSTR lpCaption;
   HWND hWnd;
@@ -25,7 +25,7 @@ void App_MessageBox(LPCSTR parameter1)
   uType = 0x10;
   lpCaption = (LPCSTR)AppContext_GetName();
   hWnd = (HWND)AppContext_GethWnd();
-  MessageBoxA(hWnd,parameter1,lpCaption,uType);
+  MessageBoxA(hWnd,arg1,lpCaption,uType);
   ShowCursor(0);
   return;
 }

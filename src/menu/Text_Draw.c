@@ -3,7 +3,7 @@
  *
  * Name      : Text_Draw
  * Module    : menu
- * Signature : void Text_Draw(uint32_t parameter1)
+ * Signature : void Text_Draw(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "menu.h"
 
-void Text_Draw(uint32_t parameter1)
+void Text_Draw(uint32_t arg1)
 {
-  Text_Render(parameter1);
+  Text_Render(arg1);
   return;
 }

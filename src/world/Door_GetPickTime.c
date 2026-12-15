@@ -3,7 +3,7 @@
  *
  * Name      : Door_GetPickTime
  * Module    : world
- * Signature : long double Door_GetPickTime(int32_t parameter1)
+ * Signature : long double Door_GetPickTime(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-long double Door_GetPickTime(int32_t parameter1)
+long double Door_GetPickTime(int32_t arg1)
 {
-  return (long double)*(float *)(parameter1 + 0x294);
+  return (long double)*(float *)(arg1 + 0x294);
 }

@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_Free
  * Module    : render
- * Signature : void OffscreenBuffer_Free(int32_t parameter1)
+ * Signature : void OffscreenBuffer_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "render.h"
 
-void OffscreenBuffer_Free(int32_t parameter1)
+void OffscreenBuffer_Free(int32_t arg1)
 {
-  if (*(int32_t *)(parameter1 + 8) == globalData_00bcaaa8) {
+  if (*(int32_t *)(arg1 + 8) == globalData_00bcaaa8) {
     globalData_00bcaaa8 = 0;
     globalData_00bcaaa4 = 0;
     globalData_00bcaaa0 = 0;
   }
-  Mem_Free(*(uint32_t *)(parameter1 + 8));
-  *(uint32_t *)(parameter1 + 8) = 0;
+  Mem_Free(*(uint32_t *)(arg1 + 8));
+  *(uint32_t *)(arg1 + 8) = 0;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Door_ParamsChanged
  * Module    : world
- * Signature : void Door_ParamsChanged(int32_t parameter1,char *parameter2)
+ * Signature : void Door_ParamsChanged(int32_t arg1,char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,136 +15,136 @@
  */
 #include "world.h"
 
-void Door_ParamsChanged(int32_t parameter1,char *parameter2)
+void Door_ParamsChanged(int32_t arg1,char *arg2)
 {
-  char characterValue1;
-  int32_t *pointerValue2;
-  float floatValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  uint32_t unsignedValue7;
-  char *codePointer8;
-  uint32_t *unsignedPointer9;
-  uint32_t *unsignedPointer10;
-  char *codePointer11;
-  uint32_t *unsignedPointer12;
+  char cVal1;
+  int32_t *ptrVal2;
+  float fVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  uint32_t uVal7;
+  char *cPtr8;
+  uint32_t *uPtr9;
+  uint32_t *uPtr10;
+  char *cPtr11;
+  uint32_t *uPtr12;
   char acStack_100 [128];
-  uint8_t stackArray_80 [128];
+  uint8_t stackArr_80 [128];
 
-  codePointer8 = (char *)(parameter1 + 0x148);
-  integerValue4 = VirModel_Find(codePointer8);
-  if (((integerValue4 == 0) && (codePointer8 != (char *)0x0)) && (*(char *)(parameter1 + 0x149) != '*')) {
-    Game_DataSymbolLoad(stackArray_80,string_Model_s_not_available_0053bcac,codePointer8);
-    unsignedValue6 = 0xffffffff;
+  cPtr8 = (char *)(arg1 + 0x148);
+  iVal4 = VirModel_Find(cPtr8);
+  if (((iVal4 == 0) && (cPtr8 != (char *)0x0)) && (*(char *)(arg1 + 0x149) != '*')) {
+    Game_DataSymbolLoad(stackArr_80,string_Model_s_not_available_0053bcac,cPtr8);
+    uVal6 = 0xffffffff;
     do {
-      codePointer11 = codePointer8;
-      if (unsignedValue6 == 0) break;
-      unsignedValue6 = unsignedValue6 - 1;
-      codePointer11 = codePointer8 + 1;
-      characterValue1 = *codePointer8;
-      codePointer8 = codePointer11;
-    } while (characterValue1 != '\0');
-    unsignedValue6 = ~unsignedValue6;
-    codePointer8 = codePointer11 + -unsignedValue6;
-    codePointer11 = acStack_100;
-    for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-      *(uint32_t *)codePointer11 = *(uint32_t *)codePointer8;
-      codePointer8 = codePointer8 + 4;
-      codePointer11 = codePointer11 + 4;
+      cPtr11 = cPtr8;
+      if (uVal6 == 0) break;
+      uVal6 = uVal6 - 1;
+      cPtr11 = cPtr8 + 1;
+      cVal1 = *cPtr8;
+      cPtr8 = cPtr11;
+    } while (cVal1 != '\0');
+    uVal6 = ~uVal6;
+    cPtr8 = cPtr11 + -uVal6;
+    cPtr11 = acStack_100;
+    for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+      *(uint32_t *)cPtr11 = *(uint32_t *)cPtr8;
+      cPtr8 = cPtr8 + 4;
+      cPtr11 = cPtr11 + 4;
     }
-    for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-      *codePointer11 = *codePointer8;
-      codePointer8 = codePointer8 + 1;
-      codePointer11 = codePointer11 + 1;
+    for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+      *cPtr11 = *cPtr8;
+      cPtr8 = cPtr8 + 1;
+      cPtr11 = cPtr11 + 1;
     }
-    Game_DataSymbolLoad(parameter1 + 0x148,string_s_0053bca0,acStack_100);
+    Game_DataSymbolLoad(arg1 + 0x148,string_s_0053bca0,acStack_100);
   }
-  RigidDynCubeObj_SetModel(parameter1,integerValue4);
-  Door_Place(parameter1);
-  unsignedPointer10 = (uint32_t *)(parameter1 + 0x110);
-  unsignedPointer12 = (uint32_t *)(parameter1 + 0x70);
-  for (integerValue4 = 10; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *unsignedPointer12 = *unsignedPointer10;
-    unsignedPointer10 = unsignedPointer10 + 1;
-    unsignedPointer12 = unsignedPointer12 + 1;
+  RigidDynCubeObj_SetModel(arg1,iVal4);
+  Door_Place(arg1);
+  uPtr10 = (uint32_t *)(arg1 + 0x110);
+  uPtr12 = (uint32_t *)(arg1 + 0x70);
+  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *uPtr12 = *uPtr10;
+    uPtr10 = uPtr10 + 1;
+    uPtr12 = uPtr12 + 1;
   }
-  if ((parameter2 != (char *)0x0) && (*parameter2 != '\0')) {
-    unsignedPointer10 = (uint32_t *)(parameter1 + 0x20);
-    unsignedPointer12 = (uint32_t *)(parameter1 + 0x2c8);
-    for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-      *unsignedPointer12 = *unsignedPointer10;
-      unsignedPointer10 = unsignedPointer10 + 1;
-      unsignedPointer12 = unsignedPointer12 + 1;
+  if ((arg2 != (char *)0x0) && (*arg2 != '\0')) {
+    uPtr10 = (uint32_t *)(arg1 + 0x20);
+    uPtr12 = (uint32_t *)(arg1 + 0x2c8);
+    for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+      *uPtr12 = *uPtr10;
+      uPtr10 = uPtr10 + 1;
+      uPtr12 = uPtr12 + 1;
     }
-    unsignedPointer10 = (uint32_t *)(parameter1 + 0x110);
-    unsignedPointer12 = (uint32_t *)(parameter1 + 0x29c);
-    for (integerValue4 = 10; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-      *unsignedPointer12 = *unsignedPointer10;
-      unsignedPointer10 = unsignedPointer10 + 1;
-      unsignedPointer12 = unsignedPointer12 + 1;
+    uPtr10 = (uint32_t *)(arg1 + 0x110);
+    uPtr12 = (uint32_t *)(arg1 + 0x29c);
+    for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
+      *uPtr12 = *uPtr10;
+      uPtr10 = uPtr10 + 1;
+      uPtr12 = uPtr12 + 1;
     }
   }
-  VarString_Bind(parameter1 + 0x1a0,parameter1);
-  VarString_Bind(parameter1 + 0x1f0,parameter1);
-  VarString_Bind(parameter1 + 0x240,parameter1);
-  *(uint8_t *)(parameter1 + 0x19a) = 1;
-  *(uint8_t *)(parameter1 + 0x19c) = 1;
-  *(uint8_t *)(parameter1 + 0x199) = 0;
-  *(uint8_t *)(parameter1 + 0x290) = 0;
-  *(uint8_t *)(parameter1 + 0x19b) = 0;
-  floatValue3 = SQRT(*(float *)(parameter1 + 0x10c) * *(float *)(parameter1 + 0x10c) +
-               *(float *)(parameter1 + 0x108) * *(float *)(parameter1 + 0x108));
-  if (floatValue3 < 0.0) {
-    floatValue3 = -floatValue3;
+  VarString_Bind(arg1 + 0x1a0,arg1);
+  VarString_Bind(arg1 + 0x1f0,arg1);
+  VarString_Bind(arg1 + 0x240,arg1);
+  *(uint8_t *)(arg1 + 0x19a) = 1;
+  *(uint8_t *)(arg1 + 0x19c) = 1;
+  *(uint8_t *)(arg1 + 0x199) = 0;
+  *(uint8_t *)(arg1 + 0x290) = 0;
+  *(uint8_t *)(arg1 + 0x19b) = 0;
+  fVal3 = SQRT(*(float *)(arg1 + 0x10c) * *(float *)(arg1 + 0x10c) +
+               *(float *)(arg1 + 0x108) * *(float *)(arg1 + 0x108));
+  if (fVal3 < 0.0) {
+    fVal3 = -fVal3;
   }
-  *(float *)(parameter1 + 0x194) = floatValue3;
-  Door_UpdateLocal(parameter1);
-  if (*(int32_t *)(parameter1 + 0x2e0) != 0) {
-    Sound_Stop(*(int32_t *)(parameter1 + 0x2e0));
-    *(uint32_t *)(parameter1 + 0x2e0) = 0;
+  *(float *)(arg1 + 0x194) = fVal3;
+  Door_UpdateLocal(arg1);
+  if (*(int32_t *)(arg1 + 0x2e0) != 0) {
+    Sound_Stop(*(int32_t *)(arg1 + 0x2e0));
+    *(uint32_t *)(arg1 + 0x2e0) = 0;
   }
-  if (*(int32_t *)(parameter1 + 0xe8) != 0) {
-    QTask_FindType(*(int32_t *)(parameter1 + 0xe8));
+  if (*(int32_t *)(arg1 + 0xe8) != 0) {
+    QTask_FindType(*(int32_t *)(arg1 + 0xe8));
   }
-  unsignedValue5 = MagicObjContainer_New(0,parameter1);
-  *(uint32_t *)(parameter1 + 0xe8) = unsignedValue5;
-  RigidDynCubeObj_CreateMagicObjs(unsignedValue5,parameter1,parameter1);
-  unsignedPointer9 = *(uint32_t **)(parameter1 + 8);
-  if ((*unsignedPointer9 != 0) && (unsignedPointer9 != (uint32_t *)0x0)) {
+  uVal5 = MagicObjContainer_New(0,arg1);
+  *(uint32_t *)(arg1 + 0xe8) = uVal5;
+  RigidDynCubeObj_CreateMagicObjs(uVal5,arg1,arg1);
+  uPtr9 = *(uint32_t **)(arg1 + 8);
+  if ((*uPtr9 != 0) && (uPtr9 != (uint32_t *)0x0)) {
     do {
-      pointerValue2 = (int32_t *)*unsignedPointer9;
-      if (pointerValue2 == (int32_t *)0x0) {
-        unsignedValue6 = 0;
+      ptrVal2 = (int32_t *)*uPtr9;
+      if (ptrVal2 == (int32_t *)0x0) {
+        uVal6 = 0;
       }
       else {
-        unsignedValue6 = -(uint32_t)(*pointerValue2 != 0) & (uint32_t)pointerValue2;
+        uVal6 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = unsignedValue6;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal6;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      unsignedValue6 = Param_GetChangedEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(unsignedValue6 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer9[7]] != (CodePointer *)0x0)
+      uVal6 = Param_GetChangedEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr9[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(unsignedValue6 & 0xff) * 0x180 + (uint32_t)(uint16_t)unsignedPointer9[7]])(unsignedPointer9,parameter2)
+        (*(CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr9[7]])(uPtr9,arg2)
         ;
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      unsignedPointer9 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
-    } while (unsignedPointer9 != (uint32_t *)0x0);
+      uPtr9 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+    } while (uPtr9 != (uint32_t *)0x0);
   }
-  unsignedPointer10 = (uint32_t *)(parameter1 + 0x20);
-  unsignedPointer12 = (uint32_t *)(parameter1 + 0x2c8);
-  for (integerValue4 = 6; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *unsignedPointer12 = *unsignedPointer10;
-    unsignedPointer10 = unsignedPointer10 + 1;
-    unsignedPointer12 = unsignedPointer12 + 1;
+  uPtr10 = (uint32_t *)(arg1 + 0x20);
+  uPtr12 = (uint32_t *)(arg1 + 0x2c8);
+  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *uPtr12 = *uPtr10;
+    uPtr10 = uPtr10 + 1;
+    uPtr12 = uPtr12 + 1;
   }
-  unsignedPointer10 = (uint32_t *)(parameter1 + 0x70);
-  unsignedPointer12 = (uint32_t *)(parameter1 + 0x29c);
-  for (integerValue4 = 10; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-    *unsignedPointer12 = *unsignedPointer10;
-    unsignedPointer10 = unsignedPointer10 + 1;
-    unsignedPointer12 = unsignedPointer12 + 1;
+  uPtr10 = (uint32_t *)(arg1 + 0x70);
+  uPtr12 = (uint32_t *)(arg1 + 0x29c);
+  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
+    *uPtr12 = *uPtr10;
+    uPtr10 = uPtr10 + 1;
+    uPtr12 = uPtr12 + 1;
   }
   return;
 }

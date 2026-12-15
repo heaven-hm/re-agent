@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_AnimOrientationCB
  * Module    : anim
- * Signature : uint32_t BoneObj_AnimOrientationCB(float *parameter1,int32_t *parameter2,int32_t *parameter3)
+ * Signature : uint32_t BoneObj_AnimOrientationCB(float *arg1,int32_t *arg2,int32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,239 +15,239 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_AnimOrientationCB(float *parameter1,int32_t *parameter2,int32_t *parameter3)
+uint32_t BoneObj_AnimOrientationCB(float *arg1,int32_t *arg2,int32_t *arg3)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  float *floatPointer5;
-  int32_t integerValue6;
-  float *floatPointer7;
-  int32_t *pointerValue8;
-  float *floatPointer9;
-  float *floatPointer10;
-  long double floatValue11;
-  long double floatValue12;
-  float stackFloatValue_50;
+  float fVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  float *fPtr5;
+  int32_t iVal6;
+  float *fPtr7;
+  int32_t *ptrVal8;
+  float *fPtr9;
+  float *fPtr10;
+  long double fVal11;
+  long double fVal12;
+  float stackF_50;
   float afStack_3c [4];
-  int32_t stackIntegerValue_2c;
+  int32_t stackI_2c;
   float afStack_28 [4];
-  int32_t stackIntegerValue_18;
+  int32_t stackI_18;
   float afStack_14 [4];
-  int32_t stackIntegerValue_4;
+  int32_t stackI_4;
 
-  integerValue6 = *parameter2;
-  if (*parameter3 == integerValue6) {
-    parameter2[1] = parameter2[1] | 0x20000;
+  iVal6 = *arg2;
+  if (*arg3 == iVal6) {
+    arg2[1] = arg2[1] | 0x20000;
   }
-  pointerValue8 = (int32_t *)(integerValue6 * 0x10 + *(int32_t *)(parameter3[3] + 0xc));
-  integerValue4 = *pointerValue8;
-  floatPointer9 = (float *)pointerValue8[1];
-  if (integerValue4 == 1) {
-    *parameter1 = *floatPointer9;
-    parameter1[1] = floatPointer9[1];
-    parameter1[2] = floatPointer9[2];
-    parameter1[3] = floatPointer9[3];
-    parameter1[4] = 0.0;
+  ptrVal8 = (int32_t *)(iVal6 * 0x10 + *(int32_t *)(arg3[3] + 0xc));
+  iVal4 = *ptrVal8;
+  fPtr9 = (float *)ptrVal8[1];
+  if (iVal4 == 1) {
+    *arg1 = *fPtr9;
+    arg1[1] = fPtr9[1];
+    arg1[2] = fPtr9[2];
+    arg1[3] = fPtr9[3];
+    arg1[4] = 0.0;
     return 0;
   }
-  floatValue1 = (float)parameter3[0xb];
-  integerValue2 = parameter3[0xc];
-  integerValue3 = 0;
-  if ((integerValue2 != 0) && (0.0 <= floatValue1 - *(float *)(integerValue2 + 4))) {
-    integerValue3 = *(int32_t *)(*(int32_t *)(integerValue2 + 0xc) + integerValue6 * 4);
+  fVal1 = (float)arg3[0xb];
+  iVal2 = arg3[0xc];
+  iVal3 = 0;
+  if ((iVal2 != 0) && (0.0 <= fVal1 - *(float *)(iVal2 + 4))) {
+    iVal3 = *(int32_t *)(*(int32_t *)(iVal2 + 0xc) + iVal6 * 4);
   }
-  if (integerValue3 < integerValue4) {
-    floatPointer7 = floatPointer9 + integerValue3 * 0xd + 4;
+  if (iVal3 < iVal4) {
+    fPtr7 = fPtr9 + iVal3 * 0xd + 4;
     do {
-      stackFloatValue_50 = *floatPointer7;
-      if (floatValue1 <= stackFloatValue_50) break;
-      integerValue3 = integerValue3 + 1;
-      floatPointer7 = floatPointer7 + 0xd;
-    } while (integerValue3 < integerValue4);
+      stackF_50 = *fPtr7;
+      if (fVal1 <= stackF_50) break;
+      iVal3 = iVal3 + 1;
+      fPtr7 = fPtr7 + 0xd;
+    } while (iVal3 < iVal4);
   }
-  if (floatValue1 == stackFloatValue_50) {
-    *parameter1 = floatPointer9[integerValue3 * 0xd];
-    parameter1[1] = floatPointer9[integerValue3 * 0xd + 1];
-    parameter1[2] = floatPointer9[integerValue3 * 0xd + 2];
-    parameter1[3] = floatPointer9[integerValue3 * 0xd + 3];
-    parameter1[4] = 0.0;
-    integerValue6 = integerValue3;
+  if (fVal1 == stackF_50) {
+    *arg1 = fPtr9[iVal3 * 0xd];
+    arg1[1] = fPtr9[iVal3 * 0xd + 1];
+    arg1[2] = fPtr9[iVal3 * 0xd + 2];
+    arg1[3] = fPtr9[iVal3 * 0xd + 3];
+    arg1[4] = 0.0;
+    iVal6 = iVal3;
     goto label_004d56cd;
   }
-  integerValue6 = integerValue3 + -1;
-  if (integerValue3 == integerValue4) {
-    if (((uint32_t)((float *)parameter3[3])[1] & 0x80000000) != 0) {
-      integerValue3 = 0;
-      stackFloatValue_50 = (floatValue1 - stackFloatValue_50) / (*(float *)parameter3[3] - stackFloatValue_50);
+  iVal6 = iVal3 + -1;
+  if (iVal3 == iVal4) {
+    if (((uint32_t)((float *)arg3[3])[1] & 0x80000000) != 0) {
+      iVal3 = 0;
+      stackF_50 = (fVal1 - stackF_50) / (*(float *)arg3[3] - stackF_50);
       goto label_004d533c;
     }
-    *parameter1 = floatPointer9[integerValue3 * 0xd + -0xd];
-    parameter1[1] = floatPointer9[integerValue3 * 0xd + -0xc];
-    parameter1[2] = floatPointer9[integerValue3 * 0xd + -0xb];
-    parameter1[3] = floatPointer9[integerValue3 * 0xd + -10];
+    *arg1 = fPtr9[iVal3 * 0xd + -0xd];
+    arg1[1] = fPtr9[iVal3 * 0xd + -0xc];
+    arg1[2] = fPtr9[iVal3 * 0xd + -0xb];
+    arg1[3] = fPtr9[iVal3 * 0xd + -10];
   }
   else {
-    if (integerValue6 < 0) {
-      *parameter1 = *floatPointer9;
-      parameter1[1] = floatPointer9[1];
-      parameter1[2] = floatPointer9[2];
-      parameter1[3] = floatPointer9[3];
-      parameter1[4] = 0.0;
+    if (iVal6 < 0) {
+      *arg1 = *fPtr9;
+      arg1[1] = fPtr9[1];
+      arg1[2] = fPtr9[2];
+      arg1[3] = fPtr9[3];
+      arg1[4] = 0.0;
       goto label_004d56cd;
     }
-    stackFloatValue_50 = 1.0 - (stackFloatValue_50 - floatValue1) / (stackFloatValue_50 - floatPointer9[integerValue3 * 0xd + -9]);
+    stackF_50 = 1.0 - (stackF_50 - fVal1) / (stackF_50 - fPtr9[iVal3 * 0xd + -9]);
 label_004d533c:
-    integerValue4 = pointerValue8[2];
-    if (integerValue4 != 0) {
-      floatPointer7 = floatPointer9 + integerValue3 * 0xd;
+    iVal4 = ptrVal8[2];
+    if (iVal4 != 0) {
+      fPtr7 = fPtr9 + iVal3 * 0xd;
       if (globalData_00a54678 == 0) {
-        floatValue1 = *(float *)(integerValue4 + integerValue6 * 8);
-        floatValue11 = (long double)*(float *)(integerValue4 + integerValue6 * 8);
-        floatPointer5 = afStack_3c;
-        for (integerValue3 = 5; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-          *floatPointer5 = *floatPointer7;
-          floatPointer7 = floatPointer7 + 1;
-          floatPointer5 = floatPointer5 + 1;
+        fVal1 = *(float *)(iVal4 + iVal6 * 8);
+        fVal11 = (long double)*(float *)(iVal4 + iVal6 * 8);
+        fPtr5 = afStack_3c;
+        for (iVal3 = 5; iVal3 != 0; iVal3 = iVal3 + -1) {
+          *fPtr5 = *fPtr7;
+          fPtr7 = fPtr7 + 1;
+          fPtr5 = fPtr5 + 1;
         }
-        if (6.2831855 <= floatValue1) {
-          floatValue11 = floatValue11 - (long double)6.2831855;
+        if (6.2831855 <= fVal1) {
+          fVal11 = fVal11 - (long double)6.2831855;
           afStack_3c[0] = -afStack_3c[0];
           afStack_3c[1] = -afStack_3c[1];
           afStack_3c[2] = -afStack_3c[2];
           afStack_3c[3] = -afStack_3c[3];
         }
-        if (floatValue11 == (long double)0.0) {
-          floatPointer9 = floatPointer9 + integerValue6 * 0xd;
-          floatPointer7 = parameter1;
-          for (integerValue4 = 5; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-            *floatPointer7 = *floatPointer9;
-            floatPointer9 = floatPointer9 + 1;
-            floatPointer7 = floatPointer7 + 1;
+        if (fVal11 == (long double)0.0) {
+          fPtr9 = fPtr9 + iVal6 * 0xd;
+          fPtr7 = arg1;
+          for (iVal4 = 5; iVal4 != 0; iVal4 = iVal4 + -1) {
+            *fPtr7 = *fPtr9;
+            fPtr9 = fPtr9 + 1;
+            fPtr7 = fPtr7 + 1;
           }
         }
         else {
-          if ((long double)0.01 <= floatValue11) {
-            floatPointer7 = (float *)(integerValue4 + 4 + integerValue6 * 8);
-            floatValue12 = (long double)fsin(floatValue11 - (long double)(float)(floatValue11 * (long double)stackFloatValue_50));
-            floatValue12 = floatValue12 * (long double)*floatPointer7;
-            floatValue11 = (long double)fsin((long double)(float)(floatValue11 * (long double)stackFloatValue_50));
-            floatValue11 = floatValue11 * (long double)*floatPointer7;
+          if ((long double)0.01 <= fVal11) {
+            fPtr7 = (float *)(iVal4 + 4 + iVal6 * 8);
+            fVal12 = (long double)fsin(fVal11 - (long double)(float)(fVal11 * (long double)stackF_50));
+            fVal12 = fVal12 * (long double)*fPtr7;
+            fVal11 = (long double)fsin((long double)(float)(fVal11 * (long double)stackF_50));
+            fVal11 = fVal11 * (long double)*fPtr7;
           }
           else {
-            floatValue12 = (long double)1.0 - (long double)stackFloatValue_50;
-            floatValue11 = (long double)stackFloatValue_50;
+            fVal12 = (long double)1.0 - (long double)stackF_50;
+            fVal11 = (long double)stackF_50;
           }
-          *parameter1 = (float)(floatValue12 * (long double)floatPointer9[integerValue6 * 0xd] + floatValue11 * (long double)afStack_3c[0]
+          *arg1 = (float)(fVal12 * (long double)fPtr9[iVal6 * 0xd] + fVal11 * (long double)afStack_3c[0]
                             );
-          parameter1[1] = (float)(floatValue11 * (long double)afStack_3c[1] +
-                              floatValue12 * (long double)floatPointer9[integerValue6 * 0xd + 1]);
-          parameter1[2] = (float)(floatValue11 * (long double)afStack_3c[2] +
-                              floatValue12 * (long double)floatPointer9[integerValue6 * 0xd + 2]);
-          parameter1[3] = (float)(floatValue11 * (long double)afStack_3c[3] +
-                              floatValue12 * (long double)floatPointer9[integerValue6 * 0xd + 3]);
-          parameter1[4] = (float)((int32_t)floatPointer9[integerValue6 * 0xd + 4] + 1 + stackIntegerValue_2c);
+          arg1[1] = (float)(fVal11 * (long double)afStack_3c[1] +
+                              fVal12 * (long double)fPtr9[iVal6 * 0xd + 1]);
+          arg1[2] = (float)(fVal11 * (long double)afStack_3c[2] +
+                              fVal12 * (long double)fPtr9[iVal6 * 0xd + 2]);
+          arg1[3] = (float)(fVal11 * (long double)afStack_3c[3] +
+                              fVal12 * (long double)fPtr9[iVal6 * 0xd + 3]);
+          arg1[4] = (float)((int32_t)fPtr9[iVal6 * 0xd + 4] + 1 + stackI_2c);
         }
       }
       else {
-        floatValue1 = *(float *)(integerValue4 + integerValue6 * 8);
-        floatValue11 = (long double)*(float *)(integerValue4 + integerValue6 * 8);
-        floatPointer5 = floatPointer7;
-        floatPointer10 = afStack_3c;
-        for (integerValue3 = 5; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-          *floatPointer10 = *floatPointer5;
-          floatPointer5 = floatPointer5 + 1;
-          floatPointer10 = floatPointer10 + 1;
+        fVal1 = *(float *)(iVal4 + iVal6 * 8);
+        fVal11 = (long double)*(float *)(iVal4 + iVal6 * 8);
+        fPtr5 = fPtr7;
+        fPtr10 = afStack_3c;
+        for (iVal3 = 5; iVal3 != 0; iVal3 = iVal3 + -1) {
+          *fPtr10 = *fPtr5;
+          fPtr5 = fPtr5 + 1;
+          fPtr10 = fPtr10 + 1;
         }
-        if (6.2831855 <= floatValue1) {
-          floatValue11 = floatValue11 - (long double)6.2831855;
+        if (6.2831855 <= fVal1) {
+          fVal11 = fVal11 - (long double)6.2831855;
           afStack_3c[0] = -afStack_3c[0];
           afStack_3c[1] = -afStack_3c[1];
           afStack_3c[2] = -afStack_3c[2];
           afStack_3c[3] = -afStack_3c[3];
         }
-        if (floatValue11 == (long double)0.0) {
-          floatPointer5 = floatPointer9 + integerValue6 * 0xd;
-          floatPointer9 = floatPointer5;
-          floatPointer10 = afStack_14;
-          for (integerValue4 = 5; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-            *floatPointer10 = *floatPointer9;
-            floatPointer9 = floatPointer9 + 1;
-            floatPointer10 = floatPointer10 + 1;
+        if (fVal11 == (long double)0.0) {
+          fPtr5 = fPtr9 + iVal6 * 0xd;
+          fPtr9 = fPtr5;
+          fPtr10 = afStack_14;
+          for (iVal4 = 5; iVal4 != 0; iVal4 = iVal4 + -1) {
+            *fPtr10 = *fPtr9;
+            fPtr9 = fPtr9 + 1;
+            fPtr10 = fPtr10 + 1;
           }
         }
         else {
-          if ((long double)0.01 <= floatValue11) {
-            floatPointer5 = (float *)(integerValue4 + 4 + integerValue6 * 8);
-            floatValue12 = (long double)fsin(floatValue11 - (long double)(float)(floatValue11 * (long double)stackFloatValue_50));
-            floatValue12 = floatValue12 * (long double)*floatPointer5;
-            floatValue11 = (long double)fsin((long double)(float)(floatValue11 * (long double)stackFloatValue_50));
-            floatValue11 = floatValue11 * (long double)*floatPointer5;
+          if ((long double)0.01 <= fVal11) {
+            fPtr5 = (float *)(iVal4 + 4 + iVal6 * 8);
+            fVal12 = (long double)fsin(fVal11 - (long double)(float)(fVal11 * (long double)stackF_50));
+            fVal12 = fVal12 * (long double)*fPtr5;
+            fVal11 = (long double)fsin((long double)(float)(fVal11 * (long double)stackF_50));
+            fVal11 = fVal11 * (long double)*fPtr5;
           }
           else {
-            floatValue12 = (long double)1.0 - (long double)stackFloatValue_50;
-            floatValue11 = (long double)stackFloatValue_50;
+            fVal12 = (long double)1.0 - (long double)stackF_50;
+            fVal11 = (long double)stackF_50;
           }
-          floatPointer5 = floatPointer9 + integerValue6 * 0xd;
-          stackIntegerValue_4 = (int32_t)floatPointer9[integerValue6 * 0xd + 4] + 1 + stackIntegerValue_2c;
+          fPtr5 = fPtr9 + iVal6 * 0xd;
+          stackI_4 = (int32_t)fPtr9[iVal6 * 0xd + 4] + 1 + stackI_2c;
           afStack_14[0] =
-               (float)(floatValue12 * (long double)floatPointer9[integerValue6 * 0xd] + floatValue11 * (long double)afStack_3c[0]);
-          afStack_14[1] = (float)(floatValue11 * (long double)afStack_3c[1] + floatValue12 * (long double)floatPointer5[1]);
-          afStack_14[2] = (float)(floatValue11 * (long double)afStack_3c[2] + floatValue12 * (long double)floatPointer5[2]);
-          afStack_14[3] = (float)(floatValue11 * (long double)afStack_3c[3] + floatValue12 * (long double)floatPointer5[3]);
+               (float)(fVal12 * (long double)fPtr9[iVal6 * 0xd] + fVal11 * (long double)afStack_3c[0]);
+          afStack_14[1] = (float)(fVal11 * (long double)afStack_3c[1] + fVal12 * (long double)fPtr5[1]);
+          afStack_14[2] = (float)(fVal11 * (long double)afStack_3c[2] + fVal12 * (long double)fPtr5[2]);
+          afStack_14[3] = (float)(fVal11 * (long double)afStack_3c[3] + fVal12 * (long double)fPtr5[3]);
         }
-        floatPointer9 = floatPointer7 + 9;
-        floatPointer7 = afStack_3c;
-        for (integerValue4 = 5; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-          *floatPointer7 = *floatPointer9;
-          floatPointer9 = floatPointer9 + 1;
-          floatPointer7 = floatPointer7 + 1;
+        fPtr9 = fPtr7 + 9;
+        fPtr7 = afStack_3c;
+        for (iVal4 = 5; iVal4 != 0; iVal4 = iVal4 + -1) {
+          *fPtr7 = *fPtr9;
+          fPtr9 = fPtr9 + 1;
+          fPtr7 = fPtr7 + 1;
         }
-        floatPointer9 = (float *)(pointerValue8[3] + integerValue6 * 8);
-        floatValue11 = (long double)*floatPointer9;
-        if (6.2831855 <= *(float *)(pointerValue8[3] + integerValue6 * 8)) {
-          floatValue11 = floatValue11 - (long double)6.2831855;
+        fPtr9 = (float *)(ptrVal8[3] + iVal6 * 8);
+        fVal11 = (long double)*fPtr9;
+        if (6.2831855 <= *(float *)(ptrVal8[3] + iVal6 * 8)) {
+          fVal11 = fVal11 - (long double)6.2831855;
           afStack_3c[0] = -afStack_3c[0];
           afStack_3c[1] = -afStack_3c[1];
           afStack_3c[2] = -afStack_3c[2];
           afStack_3c[3] = -afStack_3c[3];
         }
-        if (floatValue11 == (long double)0.0) {
-          floatPointer9 = floatPointer5 + 5;
-          floatPointer7 = afStack_28;
-          for (integerValue4 = 5; integerValue4 != 0; integerValue4 = integerValue4 + -1) {
-            *floatPointer7 = *floatPointer9;
-            floatPointer9 = floatPointer9 + 1;
-            floatPointer7 = floatPointer7 + 1;
+        if (fVal11 == (long double)0.0) {
+          fPtr9 = fPtr5 + 5;
+          fPtr7 = afStack_28;
+          for (iVal4 = 5; iVal4 != 0; iVal4 = iVal4 + -1) {
+            *fPtr7 = *fPtr9;
+            fPtr9 = fPtr9 + 1;
+            fPtr7 = fPtr7 + 1;
           }
         }
         else {
-          if ((long double)0.01 <= floatValue11) {
-            floatValue12 = (long double)fsin(floatValue11 - (long double)(float)(floatValue11 * (long double)stackFloatValue_50));
-            floatValue12 = floatValue12 * (long double)floatPointer9[1];
-            floatValue11 = (long double)fsin((long double)(float)(floatValue11 * (long double)stackFloatValue_50));
-            floatValue11 = floatValue11 * (long double)floatPointer9[1];
+          if ((long double)0.01 <= fVal11) {
+            fVal12 = (long double)fsin(fVal11 - (long double)(float)(fVal11 * (long double)stackF_50));
+            fVal12 = fVal12 * (long double)fPtr9[1];
+            fVal11 = (long double)fsin((long double)(float)(fVal11 * (long double)stackF_50));
+            fVal11 = fVal11 * (long double)fPtr9[1];
           }
           else {
-            floatValue12 = (long double)1.0 - (long double)stackFloatValue_50;
-            floatValue11 = (long double)stackFloatValue_50;
+            fVal12 = (long double)1.0 - (long double)stackF_50;
+            fVal11 = (long double)stackF_50;
           }
-          afStack_28[0] = (float)(floatValue11 * (long double)afStack_3c[0] + floatValue12 * (long double)floatPointer5[5]);
-          afStack_28[1] = (float)(floatValue11 * (long double)afStack_3c[1] + floatValue12 * (long double)floatPointer5[6]);
-          afStack_28[2] = (float)(floatValue11 * (long double)afStack_3c[2] + floatValue12 * (long double)floatPointer5[7]);
-          stackIntegerValue_18 = (int32_t)floatPointer5[9] + 1 + stackIntegerValue_2c;
-          afStack_28[3] = (float)(floatValue11 * (long double)afStack_3c[3] + floatValue12 * (long double)floatPointer5[8]);
+          afStack_28[0] = (float)(fVal11 * (long double)afStack_3c[0] + fVal12 * (long double)fPtr5[5]);
+          afStack_28[1] = (float)(fVal11 * (long double)afStack_3c[1] + fVal12 * (long double)fPtr5[6]);
+          afStack_28[2] = (float)(fVal11 * (long double)afStack_3c[2] + fVal12 * (long double)fPtr5[7]);
+          stackI_18 = (int32_t)fPtr5[9] + 1 + stackI_2c;
+          afStack_28[3] = (float)(fVal11 * (long double)afStack_3c[3] + fVal12 * (long double)fPtr5[8]);
         }
-        floatValue1 = (1.0 - stackFloatValue_50) * stackFloatValue_50;
-        BoneObj_Slerp(parameter1,afStack_14,afStack_28,1.0 - (floatValue1 + floatValue1));
+        fVal1 = (1.0 - stackF_50) * stackF_50;
+        BoneObj_Slerp(arg1,afStack_14,afStack_28,1.0 - (fVal1 + fVal1));
       }
     }
   }
-  parameter1[4] = 0.0;
+  arg1[4] = 0.0;
 label_004d56cd:
-  if (integerValue2 != 0) {
-    *(int32_t *)(*(int32_t *)(parameter3[0xc] + 0xc) + *parameter2 * 4) = integerValue6;
+  if (iVal2 != 0) {
+    *(int32_t *)(*(int32_t *)(arg3[0xc] + 0xc) + *arg2 * 4) = iVal6;
   }
   return 0;
 }

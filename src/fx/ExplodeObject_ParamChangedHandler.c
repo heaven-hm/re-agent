@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_ParamChangedHandler
  * Module    : fx
- * Signature : void ExplodeObject_ParamChangedHandler(int32_t parameter1)
+ * Signature : void ExplodeObject_ParamChangedHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,121 +15,121 @@
  */
 #include "fx.h"
 
-void ExplodeObject_ParamChangedHandler(int32_t parameter1)
+void ExplodeObject_ParamChangedHandler(int32_t arg1)
 {
-  float floatValue1;
-  char characterValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint32_t unsignedValue5;
-  uint32_t unsignedValue6;
-  uint32_t unsignedValue7;
-  char *codePointer8;
-  char *codePointer9;
-  uint32_t *unsignedPointer10;
-  char *codePointer11;
-  uint32_t *unsignedPointer12;
-  long double floatValue13;
+  float fVal1;
+  char cVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint32_t uVal5;
+  uint32_t uVal6;
+  uint32_t uVal7;
+  char *cPtr8;
+  char *cPtr9;
+  uint32_t *uPtr10;
+  char *cPtr11;
+  uint32_t *uPtr12;
+  long double fVal13;
   char acStack_100 [128];
-  uint8_t stackArray_80 [128];
+  uint8_t stackArr_80 [128];
 
-  codePointer9 = (char *)(parameter1 + 0x170);
-  integerValue3 = VirModel_Find(codePointer9);
-  integerValue4 = VirModel_Find(parameter1 + 0x180);
-  if (((integerValue3 == 0) && (*codePointer9 != '\0')) && (*(char *)(parameter1 + 0x171) != '*')) {
-    Game_DataSymbolLoad(stackArray_80,string_Model_s_not_available_0053bcac,codePointer9);
-    unsignedValue6 = 0xffffffff;
-    codePointer8 = codePointer9;
+  cPtr9 = (char *)(arg1 + 0x170);
+  iVal3 = VirModel_Find(cPtr9);
+  iVal4 = VirModel_Find(arg1 + 0x180);
+  if (((iVal3 == 0) && (*cPtr9 != '\0')) && (*(char *)(arg1 + 0x171) != '*')) {
+    Game_DataSymbolLoad(stackArr_80,string_Model_s_not_available_0053bcac,cPtr9);
+    uVal6 = 0xffffffff;
+    cPtr8 = cPtr9;
     do {
-      codePointer11 = codePointer8;
-      if (unsignedValue6 == 0) break;
-      unsignedValue6 = unsignedValue6 - 1;
-      codePointer11 = codePointer8 + 1;
-      characterValue2 = *codePointer8;
-      codePointer8 = codePointer11;
-    } while (characterValue2 != '\0');
-    unsignedValue6 = ~unsignedValue6;
-    codePointer8 = codePointer11 + -unsignedValue6;
-    codePointer11 = acStack_100;
-    for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-      *(uint32_t *)codePointer11 = *(uint32_t *)codePointer8;
-      codePointer8 = codePointer8 + 4;
-      codePointer11 = codePointer11 + 4;
+      cPtr11 = cPtr8;
+      if (uVal6 == 0) break;
+      uVal6 = uVal6 - 1;
+      cPtr11 = cPtr8 + 1;
+      cVal2 = *cPtr8;
+      cPtr8 = cPtr11;
+    } while (cVal2 != '\0');
+    uVal6 = ~uVal6;
+    cPtr8 = cPtr11 + -uVal6;
+    cPtr11 = acStack_100;
+    for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+      *(uint32_t *)cPtr11 = *(uint32_t *)cPtr8;
+      cPtr8 = cPtr8 + 4;
+      cPtr11 = cPtr11 + 4;
     }
-    for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-      *codePointer11 = *codePointer8;
-      codePointer8 = codePointer8 + 1;
-      codePointer11 = codePointer11 + 1;
+    for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+      *cPtr11 = *cPtr8;
+      cPtr8 = cPtr8 + 1;
+      cPtr11 = cPtr11 + 1;
     }
-    Game_DataSymbolLoad(codePointer9,string_s_0053bca0,acStack_100);
+    Game_DataSymbolLoad(cPtr9,string_s_0053bca0,acStack_100);
   }
-  if (((integerValue4 == 0) && (*(char *)(parameter1 + 0x180) != '\0')) && (*(char *)(parameter1 + 0x181) != '*'))
+  if (((iVal4 == 0) && (*(char *)(arg1 + 0x180) != '\0')) && (*(char *)(arg1 + 0x181) != '*'))
   {
-    Game_DataSymbolLoad(stackArray_80,string_Model_s_not_available_0053bcac,(char *)(parameter1 + 0x180));
-    unsignedValue6 = 0xffffffff;
-    codePointer9 = (char *)(parameter1 + 0x180);
+    Game_DataSymbolLoad(stackArr_80,string_Model_s_not_available_0053bcac,(char *)(arg1 + 0x180));
+    uVal6 = 0xffffffff;
+    cPtr9 = (char *)(arg1 + 0x180);
     do {
-      codePointer8 = codePointer9;
-      if (unsignedValue6 == 0) break;
-      unsignedValue6 = unsignedValue6 - 1;
-      codePointer8 = codePointer9 + 1;
-      characterValue2 = *codePointer9;
-      codePointer9 = codePointer8;
-    } while (characterValue2 != '\0');
-    unsignedValue6 = ~unsignedValue6;
-    codePointer9 = codePointer8 + -unsignedValue6;
-    codePointer8 = acStack_100;
-    for (unsignedValue7 = unsignedValue6 >> 2; unsignedValue7 != 0; unsignedValue7 = unsignedValue7 - 1) {
-      *(uint32_t *)codePointer8 = *(uint32_t *)codePointer9;
-      codePointer9 = codePointer9 + 4;
-      codePointer8 = codePointer8 + 4;
+      cPtr8 = cPtr9;
+      if (uVal6 == 0) break;
+      uVal6 = uVal6 - 1;
+      cPtr8 = cPtr9 + 1;
+      cVal2 = *cPtr9;
+      cPtr9 = cPtr8;
+    } while (cVal2 != '\0');
+    uVal6 = ~uVal6;
+    cPtr9 = cPtr8 + -uVal6;
+    cPtr8 = acStack_100;
+    for (uVal7 = uVal6 >> 2; uVal7 != 0; uVal7 = uVal7 - 1) {
+      *(uint32_t *)cPtr8 = *(uint32_t *)cPtr9;
+      cPtr9 = cPtr9 + 4;
+      cPtr8 = cPtr8 + 4;
     }
-    for (unsignedValue6 = unsignedValue6 & 3; unsignedValue6 != 0; unsignedValue6 = unsignedValue6 - 1) {
-      *codePointer8 = *codePointer9;
-      codePointer9 = codePointer9 + 1;
-      codePointer8 = codePointer8 + 1;
+    for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
+      *cPtr8 = *cPtr9;
+      cPtr9 = cPtr9 + 1;
+      cPtr8 = cPtr8 + 1;
     }
-    Game_DataSymbolLoad(parameter1 + 0x180,string_s_0053bca0,acStack_100);
+    Game_DataSymbolLoad(arg1 + 0x180,string_s_0053bca0,acStack_100);
   }
-  RigidDynCubeObj_SetModel(parameter1,integerValue3);
-  if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-    floatValue1 = *(float *)(parameter1 + 0xa0);
+  RigidDynCubeObj_SetModel(arg1,iVal3);
+  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+    fVal1 = *(float *)(arg1 + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x9c);
+    fVal1 = *(float *)(arg1 + 0x9c);
   }
-  if (*(float *)(parameter1 + 0x98) <= floatValue1) {
-    if (*(float *)(parameter1 + 0x9c) <= *(float *)(parameter1 + 0xa0)) {
-      floatValue1 = *(float *)(parameter1 + 0xa0);
+  if (*(float *)(arg1 + 0x98) <= fVal1) {
+    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
+      fVal1 = *(float *)(arg1 + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(parameter1 + 0x9c);
+      fVal1 = *(float *)(arg1 + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(parameter1 + 0x98);
+    fVal1 = *(float *)(arg1 + 0x98);
   }
-  floatValue13 = (long double)VirModel_GetRadius(*(uint32_t *)(parameter1 + 0x6c));
+  fVal13 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
   DynCube_Move
-            (*(uint32_t *)(parameter1 + 0x68),parameter1,parameter1 + 0xf0,(float)(floatValue13 * (long double)floatValue1)
+            (*(uint32_t *)(arg1 + 0x68),arg1,arg1 + 0xf0,(float)(fVal13 * (long double)fVal1)
             );
-  unsignedValue5 = DynCubeObj_GetPosition(parameter1);
-  Sector_MoveObject(*(uint32_t *)(parameter1 + 0x68),parameter1,unsignedValue5);
-  unsignedValue5 = *(uint32_t *)(parameter1 + 0x204);
-  unsignedPointer10 = (uint32_t *)(parameter1 + 0x108);
-  unsignedPointer12 = (uint32_t *)(parameter1 + 0x70);
-  for (integerValue3 = 10; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer12 = *unsignedPointer10;
-    unsignedPointer10 = unsignedPointer10 + 1;
-    unsignedPointer12 = unsignedPointer12 + 1;
+  uVal5 = DynCubeObj_GetPosition(arg1);
+  Sector_MoveObject(*(uint32_t *)(arg1 + 0x68),arg1,uVal5);
+  uVal5 = *(uint32_t *)(arg1 + 0x204);
+  uPtr10 = (uint32_t *)(arg1 + 0x108);
+  uPtr12 = (uint32_t *)(arg1 + 0x70);
+  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr12 = *uPtr10;
+    uPtr10 = uPtr10 + 1;
+    uPtr12 = uPtr12 + 1;
   }
-  *(uint8_t *)(parameter1 + 0x1e4) = 0;
-  *(uint8_t *)(parameter1 + 400) = 0;
-  *(uint32_t *)(parameter1 + 0x1e8) = 0;
-  *(uint32_t *)(parameter1 + 500) = 0xffffffff;
-  *(uint32_t *)(parameter1 + 0x1ec) = *(uint32_t *)(parameter1 + 0x1f0);
-  *(uint32_t *)(parameter1 + 0x200) = unsignedValue5;
-  VarString_Bind(parameter1 + 0x194,parameter1);
-  Switch_UpdateLocal(parameter1);
+  *(uint8_t *)(arg1 + 0x1e4) = 0;
+  *(uint8_t *)(arg1 + 400) = 0;
+  *(uint32_t *)(arg1 + 0x1e8) = 0;
+  *(uint32_t *)(arg1 + 500) = 0xffffffff;
+  *(uint32_t *)(arg1 + 0x1ec) = *(uint32_t *)(arg1 + 0x1f0);
+  *(uint32_t *)(arg1 + 0x200) = uVal5;
+  VarString_Bind(arg1 + 0x194,arg1);
+  Switch_UpdateLocal(arg1);
   return;
 }

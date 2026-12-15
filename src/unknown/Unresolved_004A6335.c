@@ -17,20 +17,20 @@
 
 LPSTR Unresolved_004A6335(void)
 {
-  char characterValue1;
+  char cVal1;
   WCHAR WVar2;
   WCHAR *pWVar3;
   WCHAR *pWVar4;
-  int32_t integerValue5;
+  int32_t iVal5;
   size_t _Size;
   LPSTR pCVar6;
-  char *codePointer8;
-  char *codePointer7;
+  char *cPtr8;
+  char *cPtr7;
   LPWCH lpWideCharStr;
   LPCH pCVar9;
-  LPSTR localValue_8;
+  LPSTR local_8;
 
-  localValue_8 = (LPSTR)0x0;
+  local_8 = (LPSTR)0x0;
   lpWideCharStr = (LPWCH)0x0;
   pCVar9 = (LPCH)0x0;
   if (globalData_009361b8 == 0) {
@@ -62,18 +62,18 @@ label_004a638c:
         pWVar4 = pWVar3 + 2;
         WVar2 = *pWVar4;
       }
-      integerValue5 = ((int32_t)pWVar4 - (int32_t)lpWideCharStr >> 1) + 1;
-      _Size = WideCharToMultiByte(0,0,lpWideCharStr,integerValue5,(LPSTR)0x0,0,(LPCSTR)0x0,(LPBOOL)0x0);
+      iVal5 = ((int32_t)pWVar4 - (int32_t)lpWideCharStr >> 1) + 1;
+      _Size = WideCharToMultiByte(0,0,lpWideCharStr,iVal5,(LPSTR)0x0,0,(LPCSTR)0x0,(LPBOOL)0x0);
       if ((_Size != 0) && (pCVar6 = Unresolved_004AA670(_Size), pCVar6 != (LPSTR)0x0)) {
-        integerValue5 = WideCharToMultiByte(0,0,lpWideCharStr,integerValue5,pCVar6,_Size,(LPCSTR)0x0,(LPBOOL)0x0);
-        localValue_8 = pCVar6;
-        if (integerValue5 == 0) {
+        iVal5 = WideCharToMultiByte(0,0,lpWideCharStr,iVal5,pCVar6,_Size,(LPCSTR)0x0,(LPBOOL)0x0);
+        local_8 = pCVar6;
+        if (iVal5 == 0) {
           crt_free(pCVar6);
-          localValue_8 = (LPSTR)0x0;
+          local_8 = (LPSTR)0x0;
         }
       }
       FreeEnvironmentStringsW(lpWideCharStr);
-      return localValue_8;
+      return local_8;
     }
     if (globalData_009361b8 != 2) {
       return (LPSTR)0x0;
@@ -82,22 +82,22 @@ label_004a638c:
   if ((pCVar9 == (LPCH)0x0) && (pCVar9 = GetEnvironmentStrings(), pCVar9 == (LPCH)0x0)) {
     return (LPSTR)0x0;
   }
-  characterValue1 = *pCVar9;
-  codePointer7 = pCVar9;
-  while (characterValue1 != '\0') {
+  cVal1 = *pCVar9;
+  cPtr7 = pCVar9;
+  while (cVal1 != '\0') {
     do {
-      codePointer8 = codePointer7;
-      codePointer7 = codePointer8 + 1;
-    } while (*codePointer7 != '\0');
-    codePointer7 = codePointer8 + 2;
-    characterValue1 = *codePointer7;
+      cPtr8 = cPtr7;
+      cPtr7 = cPtr8 + 1;
+    } while (*cPtr7 != '\0');
+    cPtr7 = cPtr8 + 2;
+    cVal1 = *cPtr7;
   }
-  pCVar6 = Unresolved_004AA670((size_t)(codePointer7 + (1 - (int32_t)pCVar9)));
+  pCVar6 = Unresolved_004AA670((size_t)(cPtr7 + (1 - (int32_t)pCVar9)));
   if (pCVar6 == (LPSTR)0x0) {
     pCVar6 = (LPSTR)0x0;
   }
   else {
-    Unresolved_004AA7B0(pCVar6,pCVar9,codePointer7 + (1 - (int32_t)pCVar9));
+    Unresolved_004AA7B0(pCVar6,pCVar9,cPtr7 + (1 - (int32_t)pCVar9));
   }
   FreeEnvironmentStringsA(pCVar9);
   return pCVar6;

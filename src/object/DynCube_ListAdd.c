@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_ListAdd
  * Module    : object
- * Signature : void DynCube_ListAdd(int32_t parameter1,int32_t parameter2,int32_t parameter3)
+ * Signature : void DynCube_ListAdd(int32_t arg1,int32_t arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "object.h"
 
-void DynCube_ListAdd(int32_t parameter1,int32_t parameter2,int32_t parameter3)
+void DynCube_ListAdd(int32_t arg1,int32_t arg2,int32_t arg3)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  if (parameter3 != -1) {
-    integerValue1 = *(int32_t *)(parameter1 + 0xd1c + parameter3 * 4);
-    if (integerValue1 == 0) {
-      *(int32_t *)(parameter1 + 0xd1c + parameter3 * 4) = parameter2;
-      *(uint32_t *)(parameter2 + 0x58) = 0;
-      *(uint32_t *)(*(int32_t *)(parameter1 + 0xd1c + parameter3 * 4) + 0x54) = 0;
+  if (arg3 != -1) {
+    iVal1 = *(int32_t *)(arg1 + 0xd1c + arg3 * 4);
+    if (iVal1 == 0) {
+      *(int32_t *)(arg1 + 0xd1c + arg3 * 4) = arg2;
+      *(uint32_t *)(arg2 + 0x58) = 0;
+      *(uint32_t *)(*(int32_t *)(arg1 + 0xd1c + arg3 * 4) + 0x54) = 0;
       return;
     }
-    *(int32_t *)(integerValue1 + 0x54) = parameter2;
-    integerValue1 = *(int32_t *)(parameter1 + 0xd1c + parameter3 * 4);
-    *(int32_t *)(*(int32_t *)(integerValue1 + 0x54) + 0x58) = integerValue1;
-    integerValue1 = *(int32_t *)(*(int32_t *)(parameter1 + 0xd1c + parameter3 * 4) + 0x54);
-    *(int32_t *)(parameter1 + 0xd1c + parameter3 * 4) = integerValue1;
-    *(uint32_t *)(integerValue1 + 0x54) = 0;
+    *(int32_t *)(iVal1 + 0x54) = arg2;
+    iVal1 = *(int32_t *)(arg1 + 0xd1c + arg3 * 4);
+    *(int32_t *)(*(int32_t *)(iVal1 + 0x54) + 0x58) = iVal1;
+    iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0xd1c + arg3 * 4) + 0x54);
+    *(int32_t *)(arg1 + 0xd1c + arg3 * 4) = iVal1;
+    *(uint32_t *)(iVal1 + 0x54) = 0;
     return;
   }
-  if (*(int32_t *)(parameter1 + 0xd18) == 0) {
-    *(int32_t *)(parameter1 + 0xd18) = parameter2;
-    *(uint32_t *)(parameter2 + 0x58) = 0;
-    *(uint32_t *)(*(int32_t *)(parameter1 + 0xd18) + 0x54) = 0;
+  if (*(int32_t *)(arg1 + 0xd18) == 0) {
+    *(int32_t *)(arg1 + 0xd18) = arg2;
+    *(uint32_t *)(arg2 + 0x58) = 0;
+    *(uint32_t *)(*(int32_t *)(arg1 + 0xd18) + 0x54) = 0;
     return;
   }
-  *(int32_t *)(*(int32_t *)(parameter1 + 0xd18) + 0x54) = parameter2;
-  *(int32_t *)(*(int32_t *)(*(int32_t *)(parameter1 + 0xd18) + 0x54) + 0x58) = *(int32_t *)(parameter1 + 0xd18);
-  integerValue1 = *(int32_t *)(*(int32_t *)(parameter1 + 0xd18) + 0x54);
-  *(int32_t *)(parameter1 + 0xd18) = integerValue1;
-  *(uint32_t *)(integerValue1 + 0x54) = 0;
+  *(int32_t *)(*(int32_t *)(arg1 + 0xd18) + 0x54) = arg2;
+  *(int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0xd18) + 0x54) + 0x58) = *(int32_t *)(arg1 + 0xd18);
+  iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0xd18) + 0x54);
+  *(int32_t *)(arg1 + 0xd18) = iVal1;
+  *(uint32_t *)(iVal1 + 0x54) = 0;
   return;
 }

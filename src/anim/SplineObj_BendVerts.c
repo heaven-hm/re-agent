@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_BendVerts
  * Module    : anim
- * Signature : void SplineObj_BendVerts(int32_t parameter1,uint32_t *parameter2)
+ * Signature : void SplineObj_BendVerts(int32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,107 +15,107 @@
  */
 #include "anim.h"
 
-void SplineObj_BendVerts(int32_t parameter1,uint32_t *parameter2)
+void SplineObj_BendVerts(int32_t arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  float floatValue8;
-  float floatValue9;
-  float floatValue10;
-  float floatValue11;
-  float floatValue12;
-  float floatValue13;
-  float floatValue14;
-  float floatValue15;
-  int32_t integerValue16;
-  float *floatPointer17;
-  int32_t integerValue18;
-  int32_t localValue_20;
+  int32_t iVal1;
+  int32_t iVal2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  float fVal6;
+  float fVal7;
+  float fVal8;
+  float fVal9;
+  float fVal10;
+  float fVal11;
+  float fVal12;
+  float fVal13;
+  float fVal14;
+  float fVal15;
+  int32_t iVal16;
+  float *fPtr17;
+  int32_t iVal18;
+  int32_t local_20;
 
-  integerValue16 = parameter1;
-  floatPointer17 = (float *)*parameter2;
-  if (*(char *)(parameter1 + 0x5b4) == '\0') {
-    if (*(char *)(parameter1 + 0x5b5) == '\0') {
-      floatValue3 = *(float *)(parameter1 + 0xfc);
+  iVal16 = arg1;
+  fPtr17 = (float *)*arg2;
+  if (*(char *)(arg1 + 0x5b4) == '\0') {
+    if (*(char *)(arg1 + 0x5b5) == '\0') {
+      fVal3 = *(float *)(arg1 + 0xfc);
     }
     else {
-      floatValue3 = *(float *)(parameter1 + 0x100);
+      fVal3 = *(float *)(arg1 + 0x100);
     }
-    floatValue4 = (float)*(int32_t *)(parameter1 + 0x59c) *
-            (1.0 / (*(float *)(parameter1 + 0x100) - *(float *)(parameter1 + 0xfc)));
-    if (*(char *)(parameter1 + 0x5b5) != '\0') {
-      floatValue4 = -floatValue4;
+    fVal4 = (float)*(int32_t *)(arg1 + 0x59c) *
+            (1.0 / (*(float *)(arg1 + 0x100) - *(float *)(arg1 + 0xfc)));
+    if (*(char *)(arg1 + 0x5b5) != '\0') {
+      fVal4 = -fVal4;
     }
-    integerValue18 = 0;
-    if (0 < (int32_t)parameter2[1]) {
+    iVal18 = 0;
+    if (0 < (int32_t)arg2[1]) {
       do {
-        floatValue5 = (-floatValue3 + *floatPointer17) * floatValue4;
-        localValue_20 = (int32_t)(int64_t)ROUND(floatValue5);
-        parameter1 = localValue_20;
-        if (localValue_20 == *(int32_t *)(integerValue16 + 0x59c)) {
-          parameter1 = localValue_20 + -1;
+        fVal5 = (-fVal3 + *fPtr17) * fVal4;
+        local_20 = (int32_t)(int64_t)ROUND(fVal5);
+        arg1 = local_20;
+        if (local_20 == *(int32_t *)(iVal16 + 0x59c)) {
+          arg1 = local_20 + -1;
         }
-        floatValue5 = floatValue5 - (float)parameter1;
-        if (0.0 <= floatValue5) {
-          if (1.0 < floatValue5) {
-            floatValue5 = 1.0;
+        fVal5 = fVal5 - (float)arg1;
+        if (0.0 <= fVal5) {
+          if (1.0 < fVal5) {
+            fVal5 = 1.0;
           }
         }
         else {
-          floatValue5 = 0.0;
+          fVal5 = 0.0;
         }
-        integerValue18 = integerValue18 + 1;
-        integerValue1 = integerValue16 + parameter1 * 0x28;
-        integerValue2 = integerValue16 + parameter1 * 0xc;
-        floatValue13 = *(float *)(integerValue16 + 0x204 + parameter1 * 0x28) * floatPointer17[1] +
-                 *(float *)(integerValue16 + 0x208 + parameter1 * 0x28) * floatPointer17[2] +
-                 *(float *)(integerValue2 + 0x104);
-        floatValue14 = *(float *)(integerValue1 + 0x210) * floatPointer17[1] + *(float *)(integerValue1 + 0x214) * floatPointer17[2] +
-                 *(float *)(integerValue16 + (parameter1 * 3 + 0x42) * 4);
-        floatValue15 = *(float *)(integerValue1 + 0x21c) * floatPointer17[1] + *(float *)(integerValue1 + 0x220) * floatPointer17[2] +
-                 *(float *)(integerValue2 + 0x10c);
-        floatValue6 = *(float *)(integerValue1 + 0x23c);
-        floatValue7 = *(float *)(integerValue1 + 0x238);
-        floatValue8 = *(float *)(integerValue1 + 0x248);
-        floatValue9 = *(float *)(integerValue1 + 0x244);
-        floatValue10 = floatPointer17[1];
-        floatValue11 = *(float *)(integerValue16 + (parameter1 * 3 + 0x45) * 4);
-        floatValue12 = *(float *)(integerValue2 + 0x118);
-        *floatPointer17 = ((*(float *)(integerValue1 + 0x22c) * floatPointer17[1] + *(float *)(integerValue1 + 0x230) * floatPointer17[2]
-                    + *(float *)(integerValue2 + 0x110)) - floatValue13) * floatValue5 + floatValue13;
-        floatPointer17[1] = ((floatValue7 * floatPointer17[1] + floatValue6 * floatPointer17[2] + floatValue11) - floatValue14) * floatValue5 + floatValue14;
-        floatPointer17[2] = ((floatValue9 * floatValue10 + floatValue8 * floatPointer17[2] + floatValue12) - floatValue15) * floatValue5 + floatValue15;
-        floatPointer17 = floatPointer17 + 6;
-      } while (integerValue18 < (int32_t)parameter2[1]);
+        iVal18 = iVal18 + 1;
+        iVal1 = iVal16 + arg1 * 0x28;
+        iVal2 = iVal16 + arg1 * 0xc;
+        fVal13 = *(float *)(iVal16 + 0x204 + arg1 * 0x28) * fPtr17[1] +
+                 *(float *)(iVal16 + 0x208 + arg1 * 0x28) * fPtr17[2] +
+                 *(float *)(iVal2 + 0x104);
+        fVal14 = *(float *)(iVal1 + 0x210) * fPtr17[1] + *(float *)(iVal1 + 0x214) * fPtr17[2] +
+                 *(float *)(iVal16 + (arg1 * 3 + 0x42) * 4);
+        fVal15 = *(float *)(iVal1 + 0x21c) * fPtr17[1] + *(float *)(iVal1 + 0x220) * fPtr17[2] +
+                 *(float *)(iVal2 + 0x10c);
+        fVal6 = *(float *)(iVal1 + 0x23c);
+        fVal7 = *(float *)(iVal1 + 0x238);
+        fVal8 = *(float *)(iVal1 + 0x248);
+        fVal9 = *(float *)(iVal1 + 0x244);
+        fVal10 = fPtr17[1];
+        fVal11 = *(float *)(iVal16 + (arg1 * 3 + 0x45) * 4);
+        fVal12 = *(float *)(iVal2 + 0x118);
+        *fPtr17 = ((*(float *)(iVal1 + 0x22c) * fPtr17[1] + *(float *)(iVal1 + 0x230) * fPtr17[2]
+                    + *(float *)(iVal2 + 0x110)) - fVal13) * fVal5 + fVal13;
+        fPtr17[1] = ((fVal7 * fPtr17[1] + fVal6 * fPtr17[2] + fVal11) - fVal14) * fVal5 + fVal14;
+        fPtr17[2] = ((fVal9 * fVal10 + fVal8 * fPtr17[2] + fVal12) - fVal15) * fVal5 + fVal15;
+        fPtr17 = fPtr17 + 6;
+      } while (iVal18 < (int32_t)arg2[1]);
     }
   }
   else {
-    floatValue3 = *(float *)(parameter1 + 0xfc);
-    floatValue4 = *(float *)(parameter1 + 0x100);
-    integerValue16 = 0;
-    if (0 < (int32_t)parameter2[1]) {
+    fVal3 = *(float *)(arg1 + 0xfc);
+    fVal4 = *(float *)(arg1 + 0x100);
+    iVal16 = 0;
+    if (0 < (int32_t)arg2[1]) {
       do {
-        floatValue13 = *floatPointer17 - (floatValue3 + floatValue4) * 0.5;
-        floatValue5 = floatPointer17[1];
-        floatValue6 = floatPointer17[2];
-        integerValue16 = integerValue16 + 1;
-        floatValue7 = *(float *)(parameter1 + 0x84);
-        floatValue8 = *(float *)(parameter1 + 0x80);
-        floatValue9 = *(float *)(parameter1 + 0x7c);
-        floatValue10 = *(float *)(parameter1 + 0x88);
-        floatValue11 = *(float *)(parameter1 + 0x90);
-        floatValue12 = *(float *)(parameter1 + 0x8c);
-        *floatPointer17 = floatValue5 * *(float *)(parameter1 + 0x74) +
-                   floatValue6 * *(float *)(parameter1 + 0x78) + floatValue13 * *(float *)(parameter1 + 0x70);
-        floatPointer17[1] = floatValue13 * floatValue9 + floatValue5 * floatValue8 + floatValue6 * floatValue7;
-        floatPointer17[2] = floatValue5 * floatValue12 + floatValue6 * floatValue11 + floatValue13 * floatValue10;
-        floatPointer17 = floatPointer17 + 6;
-      } while (integerValue16 < (int32_t)parameter2[1]);
+        fVal13 = *fPtr17 - (fVal3 + fVal4) * 0.5;
+        fVal5 = fPtr17[1];
+        fVal6 = fPtr17[2];
+        iVal16 = iVal16 + 1;
+        fVal7 = *(float *)(arg1 + 0x84);
+        fVal8 = *(float *)(arg1 + 0x80);
+        fVal9 = *(float *)(arg1 + 0x7c);
+        fVal10 = *(float *)(arg1 + 0x88);
+        fVal11 = *(float *)(arg1 + 0x90);
+        fVal12 = *(float *)(arg1 + 0x8c);
+        *fPtr17 = fVal5 * *(float *)(arg1 + 0x74) +
+                   fVal6 * *(float *)(arg1 + 0x78) + fVal13 * *(float *)(arg1 + 0x70);
+        fPtr17[1] = fVal13 * fVal9 + fVal5 * fVal8 + fVal6 * fVal7;
+        fPtr17[2] = fVal5 * fVal12 + fVal6 * fVal11 + fVal13 * fVal10;
+        fPtr17 = fPtr17 + 6;
+      } while (iVal16 < (int32_t)arg2[1]);
       return;
     }
   }

@@ -17,25 +17,28 @@
 
 void Medipack_Open(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint16_t extraOutVar02;
 
-  unsignedValue1 = Gun_GetType(0,0);
-  unsignedValue1 = TaskType_New(string_Medipack_0053ff04,0x1b0,unsignedValue1);
-  _globalData_005be334 = ((uint32_t)(((uint64_t)(globalData_005be334_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(unsignedValue1,0,Medipack_Create);
-  unsignedValue1 = Weapon_GetMoveEvent(ProxMine_Move);
-  QTask_RemoveEventCallback(_globalData_005be334 & 0xffff,unsignedValue1);
-  unsignedValue1 = Human_GetEvent0(Task_Nothing);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be334) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = Human_GetEvent1(Task_Nothing);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be334) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = WeaponType_GetInitEvent2(Medipack_ParseArg);
-  QTask_RemoveEventCallback(_globalData_005be334 & 0xffff,unsignedValue1);
-  unsignedValue1 = WeaponType_GetSizeEvent2(RocketPod_GetArgSize);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be334) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = WeaponConfig_GetEvent(Medipack_Config);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be334) & 0xFFFFULL))),unsignedValue1);
+  uVal1 = Gun_GetType(0,0);
+  uVal1 = TaskType_New(string_Medipack_0053ff04,0x1b0,uVal1);
+  _globalData_005be334 = ((uint32_t)(((uint64_t)(globalData_005be334_2) << 16) | ((uint64_t)((int16_t)uVal1) & 0xFFFFULL)));
+  QTask_RemoveEventCallback(uVal1,0,Medipack_Create);
+  uVal1 = Weapon_GetMoveEvent(ProxMine_Move);
+  QTask_RemoveEventCallback(_globalData_005be334 & 0xffff,uVal1);
+  uVal1 = Human_GetEvent0(Task_Nothing);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be334) & 0xFFFFULL))),uVal1);
+  uVal1 = Human_GetEvent1(Task_Nothing);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be334) & 0xFFFFULL))),uVal1);
+  uVal1 = WeaponType_GetInitEvent2(Medipack_ParseArg);
+  QTask_RemoveEventCallback(_globalData_005be334 & 0xffff,uVal1);
+  uVal1 = WeaponType_GetSizeEvent2(RocketPod_GetArgSize);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be334) & 0xFFFFULL))),uVal1);
+  uVal1 = WeaponConfig_GetEvent(Medipack_Config);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_005be334) & 0xFFFFULL))),uVal1);
   Script_RegisterConstant(string_TASKTYPE_MEDIPACK_0053fef0,_globalData_005be334 & 0xffff);
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PictureBox_GetParams
  * Module    : menu
- * Signature : void PictureBox_GetParams(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void PictureBox_GetParams(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "menu.h"
 
-void PictureBox_GetParams(uint32_t parameter1,uint32_t *parameter2)
+void PictureBox_GetParams(uint32_t arg1,uint32_t *arg2)
 {
-  *parameter2 = globalData_0057bba8;
+  *arg2 = globalData_0057bba8;
   return;
 }

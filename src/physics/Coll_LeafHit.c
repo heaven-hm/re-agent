@@ -3,7 +3,7 @@
  *
  * Name      : Coll_LeafHit
  * Module    : physics
- * Signature : uint32_t Coll_LeafHit(int16_t *parameter1,double *parameter2,double *parameter3,double *parameter4,uint8_t parameter5, uint32_t *parameter6,uint32_t parameter7,uint32_t parameter8,float *parameter9)
+ * Signature : uint32_t Coll_LeafHit(int16_t *arg1,double *arg2,double *arg3,double *arg4,uint8_t arg5, uint32_t *arg6,uint32_t arg7,uint32_t arg8,float *arg9)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,335 +15,335 @@
  */
 #include "physics.h"
 
-uint32_t Coll_LeafHit(int16_t *parameter1,double *parameter2,double *parameter3,double *parameter4,uint8_t parameter5, uint32_t *parameter6,uint32_t parameter7,uint32_t parameter8,float *parameter9)
+uint32_t Coll_LeafHit(int16_t *arg1,double *arg2,double *arg3,double *arg4,uint8_t arg5, uint32_t *arg6,uint32_t arg7,uint32_t arg8,float *arg9)
 {
-  float *floatPointer1;
-  float *floatPointer2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  int16_t shortValue6;
-  int16_t shortValue7;
-  float floatValue8;
-  float floatValue9;
-  float floatValue10;
-  float floatValue11;
-  float floatValue12;
-  bool byteValue13;
-  int32_t integerValue14;
-  uint32_t unsignedValue15;
-  uint32_t unsignedValue16;
-  float floatValue17;
-  uint32_t unsignedValue18;
-  int32_t integerValue19;
-  float *floatPointer20;
-  int32_t *pointerValue21;
-  uint32_t unsignedValue22;
-  long double floatValue23;
-  float localValue_3b4;
-  int32_t localValue_3b0;
-  float localValue_3a8;
-  int32_t localValue_3a4;
-  int32_t localValue_39c;
-  float localValue_398;
-  float localValue_394;
-  float localValue_390;
-  float localValue_38c;
-  float localValue_388;
-  float localValue_384;
-  float localValue_380;
-  float localValue_37c;
-  float localValue_374;
-  float localValue_368;
-  float localValue_364;
-  float localValue_358;
-  float localValue_354;
-  uint32_t localValue_350;
-  uint32_t localValue_34c;
-  float localValue_348;
-  float localValue_344;
-  float localValue_340;
-  int32_t localValue_318;
-  uint32_t *localValue_310;
-  float localValue_304;
-  float localValue_300 [192];
+  float *fPtr1;
+  float *fPtr2;
+  float fVal3;
+  float fVal4;
+  float fVal5;
+  int16_t sVal6;
+  int16_t sVal7;
+  float fVal8;
+  float fVal9;
+  float fVal10;
+  float fVal11;
+  float fVal12;
+  bool bVal13;
+  int32_t iVal14;
+  uint32_t uVal15;
+  uint32_t uVal16;
+  float fVal17;
+  uint32_t uVal18;
+  int32_t iVal19;
+  float *fPtr20;
+  int32_t *ptrVal21;
+  uint32_t uVal22;
+  long double fVal23;
+  float local_3b4;
+  int32_t local_3b0;
+  float local_3a8;
+  int32_t local_3a4;
+  int32_t local_39c;
+  float local_398;
+  float local_394;
+  float local_390;
+  float local_38c;
+  float local_388;
+  float local_384;
+  float local_380;
+  float local_37c;
+  float local_374;
+  float local_368;
+  float local_364;
+  float local_358;
+  float local_354;
+  uint32_t local_350;
+  uint32_t local_34c;
+  float local_348;
+  float local_344;
+  float local_340;
+  int32_t local_318;
+  uint32_t *local_310;
+  float local_304;
+  float local_300 [192];
 
   if (globalData_00ba2058 != 0) {
-    integerValue14 = globalData_00ba2058 * 0x30;
-    localValue_380 = (float)((long double)*(double *)(&globalData_00ba2048 + integerValue14) - (long double)*parameter2);
-    localValue_374 = *(float *)(&globalData_00ba2040 + integerValue14);
-    localValue_39c = (&globalData_00ba2058)[globalData_00ba2058 * 0xc];
-    igi_subpiece8((const void *)&(localValue_3b4), 0) = (char)*(uint32_t *)(&globalData_00ba203c + integerValue14) + 3;
-    localValue_37c = (float)((long double)*(double *)(&globalData_00ba2050 + integerValue14) - (long double)parameter2[1]);
+    iVal14 = globalData_00ba2058 * 0x30;
+    local_380 = (float)((long double)*(double *)(&globalData_00ba2048 + iVal14) - (long double)*arg2);
+    local_374 = *(float *)(&globalData_00ba2040 + iVal14);
+    local_39c = (&globalData_00ba2058)[globalData_00ba2058 * 0xc];
+    igi_subpiece8((const void *)&(local_3b4), 0) = (char)*(uint32_t *)(&globalData_00ba203c + iVal14) + 3;
+    local_37c = (float)((long double)*(double *)(&globalData_00ba2050 + iVal14) - (long double)arg2[1]);
   }
   globalData_00a44398 = globalData_00a44398 + 1;
-  localValue_354 = 1.0;
-  localValue_310 = (uint32_t *)(parameter1 + 4);
-  shortValue6 = parameter1[3];
-  shortValue7 = parameter1[2];
-  pointerValue21 = (int32_t *)((int32_t)parameter1[1] + (int32_t)localValue_310);
-  localValue_34c = parameter7 & 4;
-  if (localValue_34c != 0) {
-    localValue_354 = -1.0;
+  local_354 = 1.0;
+  local_310 = (uint32_t *)(arg1 + 4);
+  sVal6 = arg1[3];
+  sVal7 = arg1[2];
+  ptrVal21 = (int32_t *)((int32_t)arg1[1] + (int32_t)local_310);
+  local_34c = arg7 & 4;
+  if (local_34c != 0) {
+    local_354 = -1.0;
   }
-  floatValue8 = (float)(0x40000000 >> (parameter5 & 0x1f)) * 0.041666668;
-  floatValue3 = (float)((long double)*parameter3 - (long double)*parameter2);
-  floatValue4 = (float)((long double)parameter3[1] - (long double)parameter2[1]);
-  if (parameter8 == 0) {
-    floatValue23 = ((long double)parameter3[2] - (long double)parameter2[2]) + (long double)0.1;
-    floatValue9 = -2.6843546e+08;
+  fVal8 = (float)(0x40000000 >> (arg5 & 0x1f)) * 0.041666668;
+  fVal3 = (float)((long double)*arg3 - (long double)*arg2);
+  fVal4 = (float)((long double)arg3[1] - (long double)arg2[1]);
+  if (arg8 == 0) {
+    fVal23 = ((long double)arg3[2] - (long double)arg2[2]) + (long double)0.1;
+    fVal9 = -2.6843546e+08;
   }
   else {
-    floatValue23 = ((long double)parameter3[2] - (long double)parameter2[2]) - (long double)0.1;
-    floatValue9 = 2.6843546e+08;
+    fVal23 = ((long double)arg3[2] - (long double)arg2[2]) - (long double)0.1;
+    fVal9 = 2.6843546e+08;
   }
-  localValue_358 = (float)floatValue23;
-  floatPointer20 = localValue_300;
-  localValue_350 = parameter7 & 1;
-  localValue_3b0 = 0;
+  local_358 = (float)fVal23;
+  fPtr20 = local_300;
+  local_350 = arg7 & 1;
+  local_3b0 = 0;
   do {
-    integerValue14 = *pointerValue21;
-    unsignedValue15 = (integerValue14 >> 0xe & 0x3fU) - 0x18;
-    floatValue10 = (float)(int32_t)((integerValue14 >> 0x1a & 0x3fU) - 0x18) * floatValue8;
-    localValue_394 = (float)(int32_t)((integerValue14 >> 0x14 & 0x3fU) - 0x18) * floatValue8;
-    localValue_390 = (float)(int32_t)unsignedValue15 * floatValue8;
-    if (localValue_34c != 0) {
-      floatValue10 = -floatValue10;
+    iVal14 = *ptrVal21;
+    uVal15 = (iVal14 >> 0xe & 0x3fU) - 0x18;
+    fVal10 = (float)(int32_t)((iVal14 >> 0x1a & 0x3fU) - 0x18) * fVal8;
+    local_394 = (float)(int32_t)((iVal14 >> 0x14 & 0x3fU) - 0x18) * fVal8;
+    local_390 = (float)(int32_t)uVal15 * fVal8;
+    if (local_34c != 0) {
+      fVal10 = -fVal10;
     }
-    if (localValue_350 == 0) {
-      floatValue5 = floatValue10;
-      if ((parameter7 & 2) != 0) {
-        floatValue5 = -floatValue10;
-        localValue_394 = -localValue_394;
+    if (local_350 == 0) {
+      fVal5 = fVal10;
+      if ((arg7 & 2) != 0) {
+        fVal5 = -fVal10;
+        local_394 = -local_394;
       }
     }
-    else if ((parameter7 & 2) == 0) {
-      floatValue5 = -localValue_394;
-      localValue_394 = floatValue10;
+    else if ((arg7 & 2) == 0) {
+      fVal5 = -local_394;
+      local_394 = fVal10;
     }
     else {
-      floatValue5 = localValue_394;
-      localValue_394 = -floatValue10;
+      fVal5 = local_394;
+      local_394 = -fVal10;
     }
     if (globalData_00ba2058 != 0) {
-      floatValue10 = (floatValue5 - localValue_380) * localValue_374;
-      floatValue11 = (localValue_394 - localValue_37c) * localValue_374;
-      localValue_3a4 = (int32_t)(int64_t)ROUND(floatValue10);
-      localValue_318 = (int32_t)(int64_t)ROUND(floatValue11);
-      floatValue10 = floatValue10 - (float)localValue_3a4;
-      integerValue14 = (localValue_318 << (igi_subpiece8((const void *)&(localValue_3b4), 0) & 0x1f)) + localValue_318;
-      floatValue17 = (float)(int32_t)*(char *)(integerValue14 + localValue_3a4 + localValue_39c);
-      integerValue19 = (localValue_318 + 1 << (igi_subpiece8((const void *)&(localValue_3b4), 0) & 0x1f)) + localValue_318 + 1 + localValue_3a4 + 1;
-      floatValue12 = (float)(int32_t)*(char *)(integerValue19 + -1 + localValue_39c);
-      unsignedValue15 = (uint32_t)*(char *)(integerValue19 + localValue_39c);
-      floatValue17 = ((float)(int32_t)*(char *)(integerValue14 + localValue_3a4 + 1 + localValue_39c) - floatValue17) * floatValue10 +
-               floatValue17;
-      localValue_390 = ((((((float)(int32_t)unsignedValue15 - floatValue12) * floatValue10 + floatValue12) - floatValue17) *
-                    (floatValue11 - (float)localValue_318) + floatValue17) - 64.0) * 256.0 + localValue_390;
+      fVal10 = (fVal5 - local_380) * local_374;
+      fVal11 = (local_394 - local_37c) * local_374;
+      local_3a4 = (int32_t)(int64_t)ROUND(fVal10);
+      local_318 = (int32_t)(int64_t)ROUND(fVal11);
+      fVal10 = fVal10 - (float)local_3a4;
+      iVal14 = (local_318 << (igi_subpiece8((const void *)&(local_3b4), 0) & 0x1f)) + local_318;
+      fVal17 = (float)(int32_t)*(char *)(iVal14 + local_3a4 + local_39c);
+      iVal19 = (local_318 + 1 << (igi_subpiece8((const void *)&(local_3b4), 0) & 0x1f)) + local_318 + 1 + local_3a4 + 1;
+      fVal12 = (float)(int32_t)*(char *)(iVal19 + -1 + local_39c);
+      uVal15 = (uint32_t)*(char *)(iVal19 + local_39c);
+      fVal17 = ((float)(int32_t)*(char *)(iVal14 + local_3a4 + 1 + local_39c) - fVal17) * fVal10 +
+               fVal17;
+      local_390 = ((((((float)(int32_t)uVal15 - fVal12) * fVal10 + fVal12) - fVal17) *
+                    (fVal11 - (float)local_318) + fVal17) - 64.0) * 256.0 + local_390;
     }
-    *floatPointer20 = floatValue5;
-    pointerValue21 = pointerValue21 + 1;
-    floatPointer20[1] = localValue_394;
-    floatPointer20[2] = localValue_390;
-    floatPointer20 = floatPointer20 + 3;
-    localValue_3b0 = localValue_3b0 + 1;
-  } while (localValue_3b0 < (int32_t)shortValue6 + (int32_t)shortValue7);
-  byteValue13 = false;
-  integerValue14 = (int32_t)*parameter1;
-  if (0 < integerValue14) {
+    *fPtr20 = fVal5;
+    ptrVal21 = ptrVal21 + 1;
+    fPtr20[1] = local_394;
+    fPtr20[2] = local_390;
+    fPtr20 = fPtr20 + 3;
+    local_3b0 = local_3b0 + 1;
+  } while (local_3b0 < (int32_t)sVal6 + (int32_t)sVal7);
+  bVal13 = false;
+  iVal14 = (int32_t)*arg1;
+  if (0 < iVal14) {
     do {
-      unsignedValue22 = *localValue_310;
-      localValue_310 = localValue_310 + 1;
-      unsignedValue18 = unsignedValue22 >> 8 & 0xff;
-      unsignedValue16 = unsignedValue22 >> 0x10 & 0xff;
-      unsignedValue22 = unsignedValue22 & 0xff;
-      localValue_3b4 = localValue_300[unsignedValue22 * 3];
-      floatPointer20 = localValue_300 + unsignedValue22 * 3;
-      floatPointer1 = localValue_300 + unsignedValue18 * 3;
-      floatPointer2 = localValue_300 + unsignedValue16 * 3;
-      floatValue8 = *floatPointer1;
-      if (localValue_3b4 <= floatValue8) {
-        floatValue10 = localValue_3b4;
-        if (localValue_3b4 < floatValue8) {
-          localValue_3b4 = floatValue8;
+      uVal22 = *local_310;
+      local_310 = local_310 + 1;
+      uVal18 = uVal22 >> 8 & 0xff;
+      uVal16 = uVal22 >> 0x10 & 0xff;
+      uVal22 = uVal22 & 0xff;
+      local_3b4 = local_300[uVal22 * 3];
+      fPtr20 = local_300 + uVal22 * 3;
+      fPtr1 = local_300 + uVal18 * 3;
+      fPtr2 = local_300 + uVal16 * 3;
+      fVal8 = *fPtr1;
+      if (local_3b4 <= fVal8) {
+        fVal10 = local_3b4;
+        if (local_3b4 < fVal8) {
+          local_3b4 = fVal8;
         }
       }
       else {
-        floatValue10 = floatValue8;
+        fVal10 = fVal8;
       }
-      floatValue8 = *floatPointer2;
-      if (floatValue10 <= floatValue8) {
-        if (localValue_3b4 < floatValue8) {
-          localValue_3b4 = floatValue8;
+      fVal8 = *fPtr2;
+      if (fVal10 <= fVal8) {
+        if (local_3b4 < fVal8) {
+          local_3b4 = fVal8;
         }
       }
       else {
-        floatValue10 = floatValue8;
+        fVal10 = fVal8;
       }
-      if (floatValue10 - 0.01 <= floatValue3) {
-        if (floatValue3 <= localValue_3b4 + 0.01) {
-          localValue_388 = localValue_300[unsignedValue22 * 3 + 1];
-          localValue_394 = localValue_300[unsignedValue18 * 3 + 1];
-          floatValue8 = localValue_300[unsignedValue16 * 3 + 1];
-          localValue_3b4 = localValue_388;
-          if (localValue_388 <= localValue_394) {
-            floatValue10 = localValue_388;
-            if (localValue_388 < localValue_394) {
-              localValue_3b4 = localValue_394;
+      if (fVal10 - 0.01 <= fVal3) {
+        if (fVal3 <= local_3b4 + 0.01) {
+          local_388 = local_300[uVal22 * 3 + 1];
+          local_394 = local_300[uVal18 * 3 + 1];
+          fVal8 = local_300[uVal16 * 3 + 1];
+          local_3b4 = local_388;
+          if (local_388 <= local_394) {
+            fVal10 = local_388;
+            if (local_388 < local_394) {
+              local_3b4 = local_394;
             }
           }
           else {
-            floatValue10 = localValue_394;
+            fVal10 = local_394;
           }
-          if (floatValue10 <= floatValue8) {
-            if (localValue_3b4 < floatValue8) {
-              localValue_3b4 = floatValue8;
+          if (fVal10 <= fVal8) {
+            if (local_3b4 < fVal8) {
+              local_3b4 = fVal8;
             }
           }
           else {
-            floatValue10 = floatValue8;
+            fVal10 = fVal8;
           }
-          if (floatValue10 - 0.01 <= floatValue4) {
-            if (floatValue4 <= localValue_3b4 + 0.01) {
-              floatValue10 = localValue_388;
-              if (localValue_388 <= localValue_394) {
-                if (localValue_394 <= floatValue8) {
-                  localValue_38c = *floatPointer20;
-                  floatValue5 = *floatPointer1;
-                  localValue_384 = localValue_300[unsignedValue22 * 3 + 2];
-                  localValue_304 = localValue_300[unsignedValue18 * 3 + 2];
-                  floatValue10 = localValue_394;
+          if (fVal10 - 0.01 <= fVal4) {
+            if (fVal4 <= local_3b4 + 0.01) {
+              fVal10 = local_388;
+              if (local_388 <= local_394) {
+                if (local_394 <= fVal8) {
+                  local_38c = *fPtr20;
+                  fVal5 = *fPtr1;
+                  local_384 = local_300[uVal22 * 3 + 2];
+                  local_304 = local_300[uVal18 * 3 + 2];
+                  fVal10 = local_394;
                   goto label_004ca621;
                 }
-                localValue_398 = *floatPointer1;
-                localValue_390 = localValue_300[unsignedValue18 * 3 + 2];
-                if (localValue_388 <= floatValue8) {
-                  localValue_38c = *floatPointer20;
-                  localValue_384 = localValue_300[unsignedValue22 * 3 + 2];
-                  floatValue17 = localValue_388;
+                local_398 = *fPtr1;
+                local_390 = local_300[uVal18 * 3 + 2];
+                if (local_388 <= fVal8) {
+                  local_38c = *fPtr20;
+                  local_384 = local_300[uVal22 * 3 + 2];
+                  fVal17 = local_388;
                   goto label_004ca54d;
                 }
-                localValue_38c = *floatPointer2;
-                floatValue5 = *floatPointer20;
-                localValue_384 = localValue_300[unsignedValue16 * 3 + 2];
-                localValue_304 = localValue_300[unsignedValue22 * 3 + 2];
-                localValue_388 = floatValue8;
+                local_38c = *fPtr2;
+                fVal5 = *fPtr20;
+                local_384 = local_300[uVal16 * 3 + 2];
+                local_304 = local_300[uVal22 * 3 + 2];
+                local_388 = fVal8;
               }
-              else if (localValue_388 <= floatValue8) {
-                localValue_38c = *floatPointer1;
-                floatValue5 = *floatPointer20;
-                localValue_384 = localValue_300[unsignedValue18 * 3 + 2];
-                localValue_304 = localValue_300[unsignedValue22 * 3 + 2];
-                localValue_388 = localValue_394;
+              else if (local_388 <= fVal8) {
+                local_38c = *fPtr1;
+                fVal5 = *fPtr20;
+                local_384 = local_300[uVal18 * 3 + 2];
+                local_304 = local_300[uVal22 * 3 + 2];
+                local_388 = local_394;
 label_004ca621:
-                localValue_398 = *floatPointer2;
-                localValue_390 = localValue_300[unsignedValue16 * 3 + 2];
-                localValue_394 = floatValue8;
+                local_398 = *fPtr2;
+                local_390 = local_300[uVal16 * 3 + 2];
+                local_394 = fVal8;
               }
               else {
-                localValue_398 = *floatPointer20;
-                localValue_390 = localValue_300[unsignedValue22 * 3 + 2];
-                if (localValue_394 <= floatValue8) {
-                  localValue_38c = *floatPointer1;
-                  localValue_384 = localValue_300[unsignedValue18 * 3 + 2];
-                  floatValue17 = localValue_394;
-                  localValue_394 = localValue_388;
+                local_398 = *fPtr20;
+                local_390 = local_300[uVal22 * 3 + 2];
+                if (local_394 <= fVal8) {
+                  local_38c = *fPtr1;
+                  local_384 = local_300[uVal18 * 3 + 2];
+                  fVal17 = local_394;
+                  local_394 = local_388;
 label_004ca54d:
-                  floatValue5 = *floatPointer2;
-                  localValue_304 = localValue_300[unsignedValue16 * 3 + 2];
-                  floatValue10 = floatValue8;
-                  localValue_388 = floatValue17;
+                  fVal5 = *fPtr2;
+                  local_304 = local_300[uVal16 * 3 + 2];
+                  fVal10 = fVal8;
+                  local_388 = fVal17;
                 }
                 else {
-                  localValue_38c = *floatPointer2;
-                  floatValue5 = *floatPointer1;
-                  localValue_384 = localValue_300[unsignedValue16 * 3 + 2];
-                  localValue_304 = localValue_300[unsignedValue18 * 3 + 2];
-                  floatValue10 = localValue_394;
-                  localValue_394 = localValue_388;
-                  localValue_388 = floatValue8;
+                  local_38c = *fPtr2;
+                  fVal5 = *fPtr1;
+                  local_384 = local_300[uVal16 * 3 + 2];
+                  local_304 = local_300[uVal18 * 3 + 2];
+                  fVal10 = local_394;
+                  local_394 = local_388;
+                  local_388 = fVal8;
                 }
               }
-              floatValue8 = (floatValue4 - localValue_388) / (localValue_394 - localValue_388);
-              floatValue17 = (localValue_398 - localValue_38c) * floatValue8 + localValue_38c;
-              localValue_3a8 = (localValue_390 - localValue_384) * floatValue8 + localValue_384;
-              if ((floatValue10 < floatValue4) || (localValue_388 == floatValue10)) {
-                floatValue8 = (floatValue4 - floatValue10) / (localValue_394 - floatValue10);
-                localValue_38c = (localValue_398 - floatValue5) * floatValue8 + floatValue5;
-                localValue_384 = (localValue_390 - localValue_304) * floatValue8 + localValue_304;
+              fVal8 = (fVal4 - local_388) / (local_394 - local_388);
+              fVal17 = (local_398 - local_38c) * fVal8 + local_38c;
+              local_3a8 = (local_390 - local_384) * fVal8 + local_384;
+              if ((fVal10 < fVal4) || (local_388 == fVal10)) {
+                fVal8 = (fVal4 - fVal10) / (local_394 - fVal10);
+                local_38c = (local_398 - fVal5) * fVal8 + fVal5;
+                local_384 = (local_390 - local_304) * fVal8 + local_304;
               }
               else {
-                floatValue8 = (floatValue4 - localValue_388) / (floatValue10 - localValue_388);
-                localValue_38c = (floatValue5 - localValue_38c) * floatValue8 + localValue_38c;
-                localValue_384 = (localValue_304 - localValue_384) * floatValue8 + localValue_384;
+                fVal8 = (fVal4 - local_388) / (fVal10 - local_388);
+                local_38c = (fVal5 - local_38c) * fVal8 + local_38c;
+                local_384 = (local_304 - local_384) * fVal8 + local_384;
               }
-              if (((floatValue17 - 0.01 <= floatValue3) && (floatValue3 <= localValue_38c + 0.01)) ||
-                 ((floatValue3 <= floatValue17 + 0.01 && (localValue_38c - 0.01 <= floatValue3)))) {
+              if (((fVal17 - 0.01 <= fVal3) && (fVal3 <= local_38c + 0.01)) ||
+                 ((fVal3 <= fVal17 + 0.01 && (local_38c - 0.01 <= fVal3)))) {
                 globalData_00a4439c = globalData_00a4439c + 1;
-                if (localValue_38c - floatValue17 != 0.0) {
-                  localValue_3a8 = (localValue_384 - localValue_3a8) * ((floatValue3 - floatValue17) / (localValue_38c - floatValue17)) +
-                              localValue_3a8;
+                if (local_38c - fVal17 != 0.0) {
+                  local_3a8 = (local_384 - local_3a8) * ((fVal3 - fVal17) / (local_38c - fVal17)) +
+                              local_3a8;
                 }
-                if (parameter8 == 0) {
-                  if (floatValue9 <= localValue_3a8) {
-                    if (localValue_3a8 <= localValue_358) {
-                      localValue_348 = (localValue_300[unsignedValue16 * 3 + 2] - localValue_300[unsignedValue22 * 3 + 2]) *
-                                  (localValue_300[unsignedValue18 * 3 + 1] - localValue_300[unsignedValue22 * 3 + 1]) -
-                                  (localValue_300[unsignedValue16 * 3 + 1] - localValue_300[unsignedValue22 * 3 + 1]) *
-                                  (localValue_300[unsignedValue18 * 3 + 2] - localValue_300[unsignedValue22 * 3 + 2]);
-                      localValue_368 = -((localValue_300[unsignedValue16 * 3 + 2] - localValue_300[unsignedValue22 * 3 + 2]) *
-                                    (*floatPointer1 - *floatPointer20) -
-                                   (*floatPointer2 - *floatPointer20) *
-                                   (localValue_300[unsignedValue18 * 3 + 2] - localValue_300[unsignedValue22 * 3 + 2]));
-                      localValue_364 = (localValue_300[unsignedValue16 * 3 + 1] - localValue_300[unsignedValue22 * 3 + 1]) *
-                                  (*floatPointer1 - *floatPointer20) -
-                                  (*floatPointer2 - *floatPointer20) *
-                                  (localValue_300[unsignedValue18 * 3 + 1] - localValue_300[unsignedValue22 * 3 + 1]);
-                      if (((localValue_348 != 0.0) || (localValue_368 != 0.0)) || (localValue_364 != 0.0)) {
-                        floatValue8 = 1.0 / SQRT(localValue_364 * localValue_364 +
-                                           localValue_368 * localValue_368 + localValue_348 * localValue_348);
-                        localValue_348 = localValue_348 * floatValue8;
-                        localValue_368 = localValue_368 * floatValue8;
-                        localValue_364 = localValue_364 * floatValue8;
+                if (arg8 == 0) {
+                  if (fVal9 <= local_3a8) {
+                    if (local_3a8 <= local_358) {
+                      local_348 = (local_300[uVal16 * 3 + 2] - local_300[uVal22 * 3 + 2]) *
+                                  (local_300[uVal18 * 3 + 1] - local_300[uVal22 * 3 + 1]) -
+                                  (local_300[uVal16 * 3 + 1] - local_300[uVal22 * 3 + 1]) *
+                                  (local_300[uVal18 * 3 + 2] - local_300[uVal22 * 3 + 2]);
+                      local_368 = -((local_300[uVal16 * 3 + 2] - local_300[uVal22 * 3 + 2]) *
+                                    (*fPtr1 - *fPtr20) -
+                                   (*fPtr2 - *fPtr20) *
+                                   (local_300[uVal18 * 3 + 2] - local_300[uVal22 * 3 + 2]));
+                      local_364 = (local_300[uVal16 * 3 + 1] - local_300[uVal22 * 3 + 1]) *
+                                  (*fPtr1 - *fPtr20) -
+                                  (*fPtr2 - *fPtr20) *
+                                  (local_300[uVal18 * 3 + 1] - local_300[uVal22 * 3 + 1]);
+                      if (((local_348 != 0.0) || (local_368 != 0.0)) || (local_364 != 0.0)) {
+                        fVal8 = 1.0 / SQRT(local_364 * local_364 +
+                                           local_368 * local_368 + local_348 * local_348);
+                        local_348 = local_348 * fVal8;
+                        local_368 = local_368 * fVal8;
+                        local_364 = local_364 * fVal8;
                       }
-                      byteValue13 = true;
-                      localValue_344 = localValue_368;
-                      localValue_340 = localValue_364;
-                      floatValue9 = localValue_3a8;
-                      localValue_350 = unsignedValue16;
-                      localValue_34c = unsignedValue22;
-                      unsignedValue15 = unsignedValue18;
+                      bVal13 = true;
+                      local_344 = local_368;
+                      local_340 = local_364;
+                      fVal9 = local_3a8;
+                      local_350 = uVal16;
+                      local_34c = uVal22;
+                      uVal15 = uVal18;
                     }
                   }
                 }
-                else if (floatValue9 > localValue_3a8 || localValue_3a8 == floatValue9) {
-                  if (localValue_358 <= localValue_3a8) {
-                    localValue_348 = (localValue_300[unsignedValue16 * 3 + 2] - localValue_300[unsignedValue22 * 3 + 2]) *
-                                (localValue_300[unsignedValue18 * 3 + 1] - localValue_300[unsignedValue22 * 3 + 1]) -
-                                (localValue_300[unsignedValue16 * 3 + 1] - localValue_300[unsignedValue22 * 3 + 1]) *
-                                (localValue_300[unsignedValue18 * 3 + 2] - localValue_300[unsignedValue22 * 3 + 2]);
-                    localValue_368 = -((localValue_300[unsignedValue16 * 3 + 2] - localValue_300[unsignedValue22 * 3 + 2]) *
-                                  (*floatPointer1 - *floatPointer20) -
-                                 (*floatPointer2 - *floatPointer20) *
-                                 (localValue_300[unsignedValue18 * 3 + 2] - localValue_300[unsignedValue22 * 3 + 2]));
-                    localValue_364 = (localValue_300[unsignedValue16 * 3 + 1] - localValue_300[unsignedValue22 * 3 + 1]) *
-                                (*floatPointer1 - *floatPointer20) -
-                                (*floatPointer2 - *floatPointer20) *
-                                (localValue_300[unsignedValue18 * 3 + 1] - localValue_300[unsignedValue22 * 3 + 1]);
-                    if (((localValue_348 != 0.0) || (localValue_368 != 0.0)) || (localValue_364 != 0.0)) {
-                      floatValue8 = 1.0 / SQRT(localValue_364 * localValue_364 +
-                                         localValue_368 * localValue_368 + localValue_348 * localValue_348);
-                      localValue_348 = localValue_348 * floatValue8;
-                      localValue_368 = localValue_368 * floatValue8;
-                      localValue_364 = localValue_364 * floatValue8;
+                else if (fVal9 > local_3a8 || local_3a8 == fVal9) {
+                  if (local_358 <= local_3a8) {
+                    local_348 = (local_300[uVal16 * 3 + 2] - local_300[uVal22 * 3 + 2]) *
+                                (local_300[uVal18 * 3 + 1] - local_300[uVal22 * 3 + 1]) -
+                                (local_300[uVal16 * 3 + 1] - local_300[uVal22 * 3 + 1]) *
+                                (local_300[uVal18 * 3 + 2] - local_300[uVal22 * 3 + 2]);
+                    local_368 = -((local_300[uVal16 * 3 + 2] - local_300[uVal22 * 3 + 2]) *
+                                  (*fPtr1 - *fPtr20) -
+                                 (*fPtr2 - *fPtr20) *
+                                 (local_300[uVal18 * 3 + 2] - local_300[uVal22 * 3 + 2]));
+                    local_364 = (local_300[uVal16 * 3 + 1] - local_300[uVal22 * 3 + 1]) *
+                                (*fPtr1 - *fPtr20) -
+                                (*fPtr2 - *fPtr20) *
+                                (local_300[uVal18 * 3 + 1] - local_300[uVal22 * 3 + 1]);
+                    if (((local_348 != 0.0) || (local_368 != 0.0)) || (local_364 != 0.0)) {
+                      fVal8 = 1.0 / SQRT(local_364 * local_364 +
+                                         local_368 * local_368 + local_348 * local_348);
+                      local_348 = local_348 * fVal8;
+                      local_368 = local_368 * fVal8;
+                      local_364 = local_364 * fVal8;
                     }
-                    byteValue13 = true;
-                    localValue_344 = localValue_368;
-                    localValue_340 = localValue_364;
-                    floatValue9 = localValue_3a8;
-                    localValue_350 = unsignedValue16;
-                    localValue_34c = unsignedValue22;
-                    unsignedValue15 = unsignedValue18;
+                    bVal13 = true;
+                    local_344 = local_368;
+                    local_340 = local_364;
+                    fVal9 = local_3a8;
+                    local_350 = uVal16;
+                    local_34c = uVal22;
+                    uVal15 = uVal18;
                   }
                 }
               }
@@ -351,24 +351,24 @@ label_004ca54d:
           }
         }
       }
-      integerValue14 = integerValue14 + -1;
-    } while (integerValue14 != 0);
-    if (byteValue13) {
-      if (0.0 <= ((localValue_300[localValue_350 * 3 + 1] - localValue_300[localValue_34c * 3 + 1]) *
-                  (localValue_300[unsignedValue15 * 3] - localValue_300[localValue_34c * 3]) -
-                 (localValue_300[unsignedValue15 * 3 + 1] - localValue_300[localValue_34c * 3 + 1]) *
-                 (localValue_300[localValue_350 * 3] - localValue_300[localValue_34c * 3])) * localValue_354) {
-        *parameter6 = parameter8 ^ 1;
+      iVal14 = iVal14 + -1;
+    } while (iVal14 != 0);
+    if (bVal13) {
+      if (0.0 <= ((local_300[local_350 * 3 + 1] - local_300[local_34c * 3 + 1]) *
+                  (local_300[uVal15 * 3] - local_300[local_34c * 3]) -
+                 (local_300[uVal15 * 3 + 1] - local_300[local_34c * 3 + 1]) *
+                 (local_300[local_350 * 3] - local_300[local_34c * 3])) * local_354) {
+        *arg6 = arg8 ^ 1;
       }
       else {
-        *parameter6 = parameter8;
+        *arg6 = arg8;
       }
-      *parameter9 = localValue_348 * localValue_354;
-      parameter9[1] = localValue_344 * localValue_354;
-      parameter9[2] = localValue_340 * localValue_354;
-      *parameter4 = (double)(floatValue3 + (float)*parameter2);
-      parameter4[1] = (double)(floatValue4 + (float)parameter2[1]);
-      parameter4[2] = (double)(floatValue9 + (float)parameter2[2]);
+      *arg9 = local_348 * local_354;
+      arg9[1] = local_344 * local_354;
+      arg9[2] = local_340 * local_354;
+      *arg4 = (double)(fVal3 + (float)*arg2);
+      arg4[1] = (double)(fVal4 + (float)arg2[1]);
+      arg4[2] = (double)(fVal9 + (float)arg2[2]);
       return 1;
     }
   }

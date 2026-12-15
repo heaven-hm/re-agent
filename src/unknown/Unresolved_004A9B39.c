@@ -17,12 +17,12 @@
 
 unkbyte10 Unresolved_004A9B39(void)
 {
-  int32_t unaffectedRegister;
+  int32_t unaffEBP;
   unkbyte10 Var1;
 
   Var1 = _globalData_005443b0;
-  if (*(char *)(unaffectedRegister + -0x90) < '\x01') {
-    *(uint8_t *)(unaffectedRegister + -0x90) = 1;
+  if (*(char *)(unaffEBP + -0x90) < '\x01') {
+    *(uint8_t *)(unaffEBP + -0x90) = 1;
   }
   return Var1;
 }

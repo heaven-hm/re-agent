@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_DrawFrame
  * Module    : menu
- * Signature : void ControlsMenu_DrawFrame(int32_t parameter1,uint32_t parameter2)
+ * Signature : void ControlsMenu_DrawFrame(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,83 +15,83 @@
  */
 #include "menu.h"
 
-void ControlsMenu_DrawFrame(int32_t parameter1,uint32_t parameter2)
+void ControlsMenu_DrawFrame(int32_t arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  float floatValue3;
-  float floatValue4;
-  int32_t integerValue5;
-  int32_t integerValue6;
-  uint32_t *unsignedPointer7;
-  int32_t integerValue8;
-  float *floatPointer9;
-  float *floatPointer10;
-  uint32_t localValue_c8;
-  uint32_t localValue_c4;
-  uint32_t localValue_c0;
-  uint32_t localValue_bc;
-  float *localValue_b8;
-  float localValue_b4 [7];
-  uint32_t localValue_98 [2];
-  float localValue_90;
-  float localValue_8c;
-  float localValue_6c;
-  float localValue_68;
-  float localValue_48;
-  float localValue_44;
-  float localValue_24 [9];
+  int32_t iVal1;
+  int32_t iVal2;
+  float fVal3;
+  float fVal4;
+  int32_t iVal5;
+  int32_t iVal6;
+  uint32_t *uPtr7;
+  int32_t iVal8;
+  float *fPtr9;
+  float *fPtr10;
+  uint32_t local_c8;
+  uint32_t local_c4;
+  uint32_t local_c0;
+  uint32_t local_bc;
+  float *local_b8;
+  float local_b4 [7];
+  uint32_t local_98 [2];
+  float local_90;
+  float local_8c;
+  float local_6c;
+  float local_68;
+  float local_48;
+  float local_44;
+  float local_24 [9];
 
-  integerValue5 = Display_GetMode();
-  integerValue5 = (*(int32_t *)(integerValue5 + 4) >> 1) + -0x140 + *(int32_t *)(parameter1 + 0x20);
-  integerValue6 = Display_GetMode();
-  integerValue1 = *(int32_t *)(parameter1 + 0x2c);
-  integerValue2 = *(int32_t *)(parameter1 + 0x28);
-  integerValue8 = 4;
-  integerValue6 = (*(int32_t *)(integerValue6 + 8) >> 1) + *(int32_t *)(parameter1 + 0x24) + -0xef;
+  iVal5 = Display_GetMode();
+  iVal5 = (*(int32_t *)(iVal5 + 4) >> 1) + -0x140 + *(int32_t *)(arg1 + 0x20);
+  iVal6 = Display_GetMode();
+  iVal1 = *(int32_t *)(arg1 + 0x2c);
+  iVal2 = *(int32_t *)(arg1 + 0x28);
+  iVal8 = 4;
+  iVal6 = (*(int32_t *)(iVal6 + 8) >> 1) + *(int32_t *)(arg1 + 0x24) + -0xef;
   globalData_00a84a50 = 0;
   globalData_00a84a58 = 0;
-  unsignedPointer7 = localValue_98;
+  uPtr7 = local_98;
   do {
-    unsignedPointer7[-1] = 0;
-    *unsignedPointer7 = 0x3f800000;
-    unsignedPointer7[1] = 0;
-    unsignedPointer7[-2] = parameter2;
-    unsignedPointer7[-4] = 0;
-    unsignedPointer7[-3] = 0;
-    unsignedPointer7[-5] = 0x3f800000;
-    unsignedPointer7 = unsignedPointer7 + 9;
-    integerValue8 = integerValue8 + -1;
-  } while (integerValue8 != 0);
-  floatValue3 = (float)(integerValue5 + 1);
-  localValue_b4[0] = floatValue3;
-  floatValue4 = (float)integerValue6;
-  localValue_c0 = 0;
-  localValue_b4[1] = floatValue4;
-  localValue_90 = (float)(integerValue5 + integerValue2);
-  localValue_c4 = 0x80000;
-  localValue_8c = floatValue4;
-  localValue_c8 = 1;
-  localValue_6c = localValue_90;
-  localValue_68 = (float)(integerValue1 + -1 + integerValue6);
-  localValue_bc = 5;
-  localValue_48 = floatValue3;
-  localValue_44 = localValue_68;
-  floatPointer9 = localValue_b4;
-  floatPointer10 = localValue_24;
-  for (integerValue5 = 9; integerValue5 != 0; integerValue5 = integerValue5 + -1) {
-    *floatPointer10 = *floatPointer9;
-    floatPointer9 = floatPointer9 + 1;
-    floatPointer10 = floatPointer10 + 1;
+    uPtr7[-1] = 0;
+    *uPtr7 = 0x3f800000;
+    uPtr7[1] = 0;
+    uPtr7[-2] = arg2;
+    uPtr7[-4] = 0;
+    uPtr7[-3] = 0;
+    uPtr7[-5] = 0x3f800000;
+    uPtr7 = uPtr7 + 9;
+    iVal8 = iVal8 + -1;
+  } while (iVal8 != 0);
+  fVal3 = (float)(iVal5 + 1);
+  local_b4[0] = fVal3;
+  fVal4 = (float)iVal6;
+  local_c0 = 0;
+  local_b4[1] = fVal4;
+  local_90 = (float)(iVal5 + iVal2);
+  local_c4 = 0x80000;
+  local_8c = fVal4;
+  local_c8 = 1;
+  local_6c = local_90;
+  local_68 = (float)(iVal1 + -1 + iVal6);
+  local_bc = 5;
+  local_48 = fVal3;
+  local_44 = local_68;
+  fPtr9 = local_b4;
+  fPtr10 = local_24;
+  for (iVal5 = 9; iVal5 != 0; iVal5 = iVal5 + -1) {
+    *fPtr10 = *fPtr9;
+    fPtr9 = fPtr9 + 1;
+    fPtr10 = fPtr10 + 1;
   }
-  localValue_b8 = localValue_b4;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&localValue_c8);
-  localValue_b4[0] = floatValue3 + 210.0;
-  localValue_b8 = localValue_b4;
-  localValue_bc = 2;
-  localValue_8c = ((float)integerValue1 + floatValue4) - 1.0;
-  localValue_b4[1] = floatValue4;
-  localValue_90 = localValue_b4[0];
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&localValue_c8);
+  local_b8 = local_b4;
+  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_c8);
+  local_b4[0] = fVal3 + 210.0;
+  local_b8 = local_b4;
+  local_bc = 2;
+  local_8c = ((float)iVal1 + fVal4) - 1.0;
+  local_b4[1] = fVal4;
+  local_90 = local_b4[0];
+  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_c8);
   return;
 }

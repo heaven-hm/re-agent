@@ -3,7 +3,7 @@
  *
  * Name      : TypeWriterBox_Run
  * Module    : menu
- * Signature : void TypeWriterBox_Run(int32_t parameter1)
+ * Signature : void TypeWriterBox_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,57 +15,57 @@
  */
 #include "menu.h"
 
-void TypeWriterBox_Run(int32_t parameter1)
+void TypeWriterBox_Run(int32_t arg1)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t unsignedValue4;
-  int32_t integerValue5;
-  char *codePointer6;
+  char cVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t uVal4;
+  int32_t iVal5;
+  char *cPtr6;
 
-  if (*(int32_t *)(parameter1 + 0x6c) == 0) {
-    integerValue2 = *(int32_t *)(parameter1 + 0x58);
-    unsignedValue4 = 0xffffffff;
-    codePointer6 = *(char **)(integerValue2 + 0x20 + *(int32_t *)(parameter1 + 0x60) * 0x24);
+  if (*(int32_t *)(arg1 + 0x6c) == 0) {
+    iVal2 = *(int32_t *)(arg1 + 0x58);
+    uVal4 = 0xffffffff;
+    cPtr6 = *(char **)(iVal2 + 0x20 + *(int32_t *)(arg1 + 0x60) * 0x24);
     do {
-      if (unsignedValue4 == 0) break;
-      unsignedValue4 = unsignedValue4 - 1;
-      characterValue1 = *codePointer6;
-      codePointer6 = codePointer6 + 1;
-    } while (characterValue1 != '\0');
-    *(uint32_t *)(parameter1 + 0x74) = 0;
-    *(uint32_t *)(parameter1 + 0x6c) = 3;
-    if (~unsignedValue4 - 1 == *(int32_t *)(parameter1 + 0x68)) {
-      integerValue5 = *(int32_t *)(parameter1 + 0x60) + 1;
-      if (integerValue5 == *(int32_t *)(parameter1 + 0x5c)) {
-        integerValue5 = 0;
+      if (uVal4 == 0) break;
+      uVal4 = uVal4 - 1;
+      cVal1 = *cPtr6;
+      cPtr6 = cPtr6 + 1;
+    } while (cVal1 != '\0');
+    *(uint32_t *)(arg1 + 0x74) = 0;
+    *(uint32_t *)(arg1 + 0x6c) = 3;
+    if (~uVal4 - 1 == *(int32_t *)(arg1 + 0x68)) {
+      iVal5 = *(int32_t *)(arg1 + 0x60) + 1;
+      if (iVal5 == *(int32_t *)(arg1 + 0x5c)) {
+        iVal5 = 0;
       }
-      integerValue3 = *(int32_t *)(integerValue2 + 0x10 + integerValue5 * 0x24);
-      if (integerValue3 == -1) {
-        *(uint32_t *)(parameter1 + 0x6c) = 0xfd;
-        *(uint32_t *)(parameter1 + 0x74) = 1;
+      iVal3 = *(int32_t *)(iVal2 + 0x10 + iVal5 * 0x24);
+      if (iVal3 == -1) {
+        *(uint32_t *)(arg1 + 0x6c) = 0xfd;
+        *(uint32_t *)(arg1 + 0x74) = 1;
       }
       else {
-        *(int32_t *)(parameter1 + 0x6c) = integerValue3 + 3;
+        *(int32_t *)(arg1 + 0x6c) = iVal3 + 3;
       }
-      *(int32_t *)(parameter1 + 0x60) = integerValue5;
-      *(uint32_t *)(parameter1 + 0x68) = 0;
-      if (*(int32_t *)(integerValue2 + integerValue5 * 0x24 + 0x14) != 0) {
-        *(int32_t *)(parameter1 + 100) = integerValue5;
+      *(int32_t *)(arg1 + 0x60) = iVal5;
+      *(uint32_t *)(arg1 + 0x68) = 0;
+      if (*(int32_t *)(iVal2 + iVal5 * 0x24 + 0x14) != 0) {
+        *(int32_t *)(arg1 + 100) = iVal5;
       }
     }
     else {
-      *(int32_t *)(parameter1 + 0x68) = *(int32_t *)(parameter1 + 0x68) + 1;
+      *(int32_t *)(arg1 + 0x68) = *(int32_t *)(arg1 + 0x68) + 1;
     }
   }
   else {
-    *(int32_t *)(parameter1 + 0x6c) = *(int32_t *)(parameter1 + 0x6c) + -1;
+    *(int32_t *)(arg1 + 0x6c) = *(int32_t *)(arg1 + 0x6c) + -1;
   }
-  *(int32_t *)(parameter1 + 0x70) = *(int32_t *)(parameter1 + 0x70) + 1;
-  unsignedValue4 = MenuWindow_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue4 & 0xffff) * 4))(parameter1);
-  MenuManager_MarkBusy(*(uint32_t *)(parameter1 + 0x44));
+  *(int32_t *)(arg1 + 0x70) = *(int32_t *)(arg1 + 0x70) + 1;
+  uVal4 = MenuWindow_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (uVal4 & 0xffff) * 4))(arg1);
+  MenuManager_MarkBusy(*(uint32_t *)(arg1 + 0x44));
   if ((((globalData_00c28c7f & 0x80) != 0) && ((globalData_00c28c8c & 0x80) != 0)) && ((globalData_00c28c7a & 0x80) != 0)
      ) {
     Debug_Log(1);

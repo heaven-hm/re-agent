@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetCutSceneDeltaTime
  * Module    : human
- * Signature : void Human_GetCutSceneDeltaTime(uint32_t *parameter1)
+ * Signature : void Human_GetCutSceneDeltaTime(uint32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "human.h"
 
-void Human_GetCutSceneDeltaTime(uint32_t *parameter1)
+void Human_GetCutSceneDeltaTime(uint32_t *arg1)
 {
-  float floatValue1;
-  int32_t integerValue2;
-  uint32_t *unsignedPointer3;
-  uint32_t stackUnsignedValue_20;
-  uint32_t stackArray_18 [2];
-  double stackDoubleValue_10;
-  uint8_t *stackUnsignedPointer_8;
+  float fVal1;
+  int32_t iVal2;
+  uint32_t *uPtr3;
+  uint32_t stackU_20;
+  uint32_t stackArr_18 [2];
+  double stackD_10;
+  uint8_t *stackUPtr_8;
 
-  integerValue2 = Task_FindById(0);
-  floatValue1 = *(float *)(integerValue2 + 0x1b0) * 1.5;
-  stackUnsignedPointer_8 = &globalData_00567c74;
-  stackUnsignedValue_20 = (uint32_t)(int64_t)ROUND(floatValue1);
-  stackArray_18[0] = stackUnsignedValue_20;
-  stackDoubleValue_10 = (double)floatValue1;
-  unsignedPointer3 = stackArray_18;
-  for (integerValue2 = 6; integerValue2 != 0; integerValue2 = integerValue2 + -1) {
-    *parameter1 = *unsignedPointer3;
-    unsignedPointer3 = unsignedPointer3 + 1;
-    parameter1 = parameter1 + 1;
+  iVal2 = Task_FindById(0);
+  fVal1 = *(float *)(iVal2 + 0x1b0) * 1.5;
+  stackUPtr_8 = &globalData_00567c74;
+  stackU_20 = (uint32_t)(int64_t)ROUND(fVal1);
+  stackArr_18[0] = stackU_20;
+  stackD_10 = (double)fVal1;
+  uPtr3 = stackArr_18;
+  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
+    *arg1 = *uPtr3;
+    uPtr3 = uPtr3 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

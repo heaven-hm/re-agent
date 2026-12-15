@@ -3,7 +3,7 @@
  *
  * Name      : DefineHumanPlayerWeaponCategory
  * Module    : script
- * Signature : void DefineHumanPlayerWeaponCategory(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void DefineHumanPlayerWeaponCategory(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "script.h"
 
-void DefineHumanPlayerWeaponCategory(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void DefineHumanPlayerWeaponCategory(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
-  uint8_t **unsignedPointerPointer5;
-  uint32_t *unsignedPointer6;
-  uint32_t *stackUnsignedPointer_1c;
-  uint8_t *stackArrayOfPointers_18 [6];
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
+  uint8_t **uPtrPtr5;
+  uint32_t *uPtr6;
+  uint32_t *stackUPtr_1c;
+  uint8_t *stackPtrArr_18 [6];
 
-  stackUnsignedPointer_1c = &globalData_0056e0a4;
-  integerValue1 = 0;
+  stackUPtr_1c = &globalData_0056e0a4;
+  iVal1 = 0;
   do {
-    integerValue3 = integerValue1 + 1;
-    integerValue1 = Script_GetArgInt(parameter3,integerValue1);
-    stackUnsignedPointer_1c[-1] = integerValue1;
-    if (0 < integerValue1) {
-      integerValue4 = integerValue3;
-      unsignedPointer6 = stackUnsignedPointer_1c;
+    iVal3 = iVal1 + 1;
+    iVal1 = Script_GetArgInt(arg3,iVal1);
+    stackUPtr_1c[-1] = iVal1;
+    if (0 < iVal1) {
+      iVal4 = iVal3;
+      uPtr6 = stackUPtr_1c;
       do {
-        integerValue3 = integerValue4 + 1;
-        unsignedValue2 = Script_GetArgInt(parameter3,integerValue4);
-        *unsignedPointer6 = unsignedValue2;
-        unsignedPointer6 = unsignedPointer6 + 1;
-        integerValue1 = integerValue1 + -1;
-        integerValue4 = integerValue3;
-      } while (integerValue1 != 0);
+        iVal3 = iVal4 + 1;
+        uVal2 = Script_GetArgInt(arg3,iVal4);
+        *uPtr6 = uVal2;
+        uPtr6 = uPtr6 + 1;
+        iVal1 = iVal1 + -1;
+        iVal4 = iVal3;
+      } while (iVal1 != 0);
     }
-    stackUnsignedPointer_1c = stackUnsignedPointer_1c + 9;
-    integerValue1 = integerValue3;
-  } while ((int32_t)stackUnsignedPointer_1c < 0x56e1e8);
-  stackArrayOfPointers_18[0] = (uint8_t *)0x1;
-  stackArrayOfPointers_18[2] = (uint8_t *)0x0;
-  stackArrayOfPointers_18[3] = (uint8_t *)0x3ff00000;
-  stackArrayOfPointers_18[4] = &globalData_00567c74;
-  unsignedPointerPointer5 = stackArrayOfPointers_18;
-  for (integerValue1 = 6; integerValue1 != 0; integerValue1 = integerValue1 + -1) {
-    *parameter1 = *unsignedPointerPointer5;
-    unsignedPointerPointer5 = unsignedPointerPointer5 + 1;
-    parameter1 = parameter1 + 1;
+    stackUPtr_1c = stackUPtr_1c + 9;
+    iVal1 = iVal3;
+  } while ((int32_t)stackUPtr_1c < 0x56e1e8);
+  stackPtrArr_18[0] = (uint8_t *)0x1;
+  stackPtrArr_18[2] = (uint8_t *)0x0;
+  stackPtrArr_18[3] = (uint8_t *)0x3ff00000;
+  stackPtrArr_18[4] = &globalData_00567c74;
+  uPtrPtr5 = stackPtrArr_18;
+  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
+    *arg1 = *uPtrPtr5;
+    uPtrPtr5 = uPtrPtr5 + 1;
+    arg1 = arg1 + 1;
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_CountInCriteria
  * Module    : vehicle
- * Signature : void Vehicle_CountInCriteria(uint32_t *parameter1)
+ * Signature : void Vehicle_CountInCriteria(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "vehicle.h"
 
-void Vehicle_CountInCriteria(uint32_t *parameter1)
+void Vehicle_CountInCriteria(uint32_t *arg1)
 {
-  char characterValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
+  char cVal1;
+  int32_t iVal2;
+  int32_t iVal3;
 
-  if ((globalData_00a76c40 != (int32_t *)0x0) && (integerValue2 = *globalData_00a76c40, 0 < integerValue2)) {
-    integerValue3 = 8;
+  if ((globalData_00a76c40 != (int32_t *)0x0) && (iVal2 = *globalData_00a76c40, 0 < iVal2)) {
+    iVal3 = 8;
     do {
-      characterValue1 = AreaActivate_Contains(*parameter1,*(int32_t *)(integerValue3 + (int32_t)globalData_00a76c40) + 0x20);
-      if (characterValue1 != '\0') {
-        parameter1[1] = parameter1[1] + 1;
+      cVal1 = AreaActivate_Contains(*arg1,*(int32_t *)(iVal3 + (int32_t)globalData_00a76c40) + 0x20);
+      if (cVal1 != '\0') {
+        arg1[1] = arg1[1] + 1;
       }
-      integerValue3 = integerValue3 + 4;
-      integerValue2 = integerValue2 + -1;
-    } while (integerValue2 != 0);
+      iVal3 = iVal3 + 4;
+      iVal2 = iVal2 + -1;
+    } while (iVal2 != 0);
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Graph_SetNodeSize
  * Module    : graph
- * Signature : void Graph_SetNodeSize(int16_t parameter1,uint32_t parameter2)
+ * Signature : void Graph_SetNodeSize(int16_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "graph.h"
 
-void Graph_SetNodeSize(int16_t parameter1,uint32_t parameter2)
+void Graph_SetNodeSize(int16_t arg1,uint32_t arg2)
 {
-  int16_t *shortPointer1;
-  int32_t integerValue2;
-  int32_t integerValue3;
+  int16_t *sPtr1;
+  int32_t iVal2;
+  int32_t iVal3;
 
-  integerValue3 = -1;
-  integerValue2 = 0;
-  shortPointer1 = &globalData_00a77228;
+  iVal3 = -1;
+  iVal2 = 0;
+  sPtr1 = &globalData_00a77228;
   while( true ) {
-    if ((integerValue3 == -1) && (*shortPointer1 == 0x181)) {
-      integerValue3 = integerValue2;
+    if ((iVal3 == -1) && (*sPtr1 == 0x181)) {
+      iVal3 = iVal2;
     }
-    if (*shortPointer1 == parameter1) break;
-    shortPointer1 = shortPointer1 + 4;
-    integerValue2 = integerValue2 + 1;
-    if (0xa77247 < (int32_t)shortPointer1) {
-      if (integerValue3 != -1) {
-        (&globalData_00a77228)[integerValue3 * 4] = parameter1;
-        (&globalData_00a7722c)[integerValue3 * 2] = parameter2;
+    if (*sPtr1 == arg1) break;
+    sPtr1 = sPtr1 + 4;
+    iVal2 = iVal2 + 1;
+    if (0xa77247 < (int32_t)sPtr1) {
+      if (iVal3 != -1) {
+        (&globalData_00a77228)[iVal3 * 4] = arg1;
+        (&globalData_00a7722c)[iVal3 * 2] = arg2;
         return;
       }
       Error_Show(string_NO_FREE_NODESIZE_ELEMENTS_0054e374);
@@ -43,6 +43,6 @@ void Graph_SetNodeSize(int16_t parameter1,uint32_t parameter2)
       } while( true );
     }
   }
-  (&globalData_00a7722c)[integerValue2 * 2] = parameter2;
+  (&globalData_00a7722c)[iVal2 * 2] = arg2;
   return;
 }

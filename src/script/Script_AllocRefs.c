@@ -3,7 +3,7 @@
  *
  * Name      : Script_AllocRefs
  * Module    : script
- * Signature : void Script_AllocRefs(int32_t parameter1)
+ * Signature : void Script_AllocRefs(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "script.h"
 
-void Script_AllocRefs(int32_t parameter1)
+void Script_AllocRefs(int32_t arg1)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
 
-  unsignedPointer1 = (uint32_t *)Mem_Alloc((parameter1 * 3 + 3) * 4,4);
-  unsignedPointer1[1] = 0;
-  *unsignedPointer1 = 0;
-  List_AddTail(&globalData_00a43ea0,unsignedPointer1);
-  unsignedPointer2 = unsignedPointer1 + 3;
-  unsignedPointer1[2] = unsignedPointer2;
-  if (0 < parameter1) {
+  uPtr1 = (uint32_t *)Mem_Alloc((arg1 * 3 + 3) * 4,4);
+  uPtr1[1] = 0;
+  *uPtr1 = 0;
+  List_AddTail(&globalData_00a43ea0,uPtr1);
+  uPtr2 = uPtr1 + 3;
+  uPtr1[2] = uPtr2;
+  if (0 < arg1) {
     do {
-      unsignedPointer2[1] = 0;
-      *unsignedPointer2 = 0;
-      List_AddTail(&globalData_00a43eb0,unsignedPointer2);
-      unsignedPointer2 = unsignedPointer2 + 3;
-      parameter1 = parameter1 + -1;
-    } while (parameter1 != 0);
+      uPtr2[1] = 0;
+      *uPtr2 = 0;
+      List_AddTail(&globalData_00a43eb0,uPtr2);
+      uPtr2 = uPtr2 + 3;
+      arg1 = arg1 + -1;
+    } while (arg1 != 0);
   }
   return;
 }

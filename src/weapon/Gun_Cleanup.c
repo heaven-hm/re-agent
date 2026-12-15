@@ -3,7 +3,7 @@
  *
  * Name      : Gun_Cleanup
  * Module    : weapon
- * Signature : void Gun_Cleanup(int32_t parameter1)
+ * Signature : void Gun_Cleanup(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "weapon.h"
 
-void Gun_Cleanup(int32_t parameter1)
+void Gun_Cleanup(int32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Game_GetWorld(parameter1,0);
-  RigidDynCubeObj_Init(unsignedValue1);
-  *(uint32_t *)(parameter1 + 0xec) = 0;
-  unsignedValue1 = Game_GetWorld(parameter1,0);
-  DynCube_ListAdd(unsignedValue1);
+  uVal1 = Game_GetWorld(arg1,0);
+  RigidDynCubeObj_Init(uVal1);
+  *(uint32_t *)(arg1 + 0xec) = 0;
+  uVal1 = Game_GetWorld(arg1,0);
+  DynCube_ListAdd(uVal1);
   return;
 }

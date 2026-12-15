@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Hash
  * Module    : core
- * Signature : uint32_t Resource_Hash(char *parameter1)
+ * Signature : uint32_t Resource_Hash(char *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "core.h"
 
-uint32_t Resource_Hash(char *parameter1)
+uint32_t Resource_Hash(char *arg1)
 {
-  char *codePointer1;
-  char characterValue2;
-  uint32_t unsignedValue3;
+  char *cPtr1;
+  char cVal2;
+  uint32_t uVal3;
 
-  unsignedValue3 = 1;
-  characterValue2 = *parameter1;
-  while (characterValue2 != '\0') {
-    unsignedValue3 = (unsignedValue3 + 1) * (int32_t)characterValue2;
-    codePointer1 = parameter1 + 1;
-    parameter1 = parameter1 + 1;
-    characterValue2 = *codePointer1;
+  uVal3 = 1;
+  cVal2 = *arg1;
+  while (cVal2 != '\0') {
+    uVal3 = (uVal3 + 1) * (int32_t)cVal2;
+    cPtr1 = arg1 + 1;
+    arg1 = arg1 + 1;
+    cVal2 = *cPtr1;
   }
-  return unsignedValue3 % 0x3037;
+  return uVal3 % 0x3037;
 }

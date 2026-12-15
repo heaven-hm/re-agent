@@ -3,7 +3,7 @@
  *
  * Name      : HitZone_ParseArgs
  * Module    : hitzone
- * Signature : void HitZone_ParseArgs(uint32_t parameter1,uint32_t *parameter2)
+ * Signature : void HitZone_ParseArgs(uint32_t arg1,uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "hitzone.h"
 
-void HitZone_ParseArgs(uint32_t parameter1,uint32_t *parameter2)
+void HitZone_ParseArgs(uint32_t arg1,uint32_t *arg2)
 {
-  int32_t integerValue1;
-  float *floatPointer2;
-  long double floatValue3;
+  int32_t iVal1;
+  float *fPtr2;
+  long double fVal3;
 
-  integerValue1 = parameter2[2];
-  floatPointer2 = (float *)*parameter2;
-  floatValue3 = (long double)Script_GetArgReal(parameter2[1],integerValue1);
-  *floatPointer2 = (float)floatValue3;
-  floatValue3 = (long double)Script_GetArgReal(parameter2[1],integerValue1 + 1);
-  floatPointer2[1] = (float)floatValue3;
+  iVal1 = arg2[2];
+  fPtr2 = (float *)*arg2;
+  fVal3 = (long double)Script_GetArgReal(arg2[1],iVal1);
+  *fPtr2 = (float)fVal3;
+  fVal3 = (long double)Script_GetArgReal(arg2[1],iVal1 + 1);
+  fPtr2[1] = (float)fVal3;
   return;
 }

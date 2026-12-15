@@ -3,7 +3,7 @@
  *
  * Name      : AppMain_AddWinProcCallback
  * Module    : core
- * Signature : void AppMain_AddWinProcCallback(uint32_t parameter1)
+ * Signature : void AppMain_AddWinProcCallback(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "core.h"
 
-void AppMain_AddWinProcCallback(uint32_t parameter1)
+void AppMain_AddWinProcCallback(uint32_t arg1)
 {
-  int32_t *pointerValue1;
-  int32_t integerValue2;
+  int32_t *ptrVal1;
+  int32_t iVal2;
 
-  integerValue2 = 0;
-  pointerValue1 = &globalData_005c8d30;
+  iVal2 = 0;
+  ptrVal1 = &globalData_005c8d30;
   do {
-    if (*pointerValue1 == 0) {
-      (&globalData_005c8d30)[integerValue2 * 3] = parameter1;
-      (&globalData_005c8d2c)[integerValue2 * 3] = 0;
-      (&globalData_005c8d28)[integerValue2 * 3] = 0;
-      List_AddTail(&globalData_005c8df0,&globalData_005c8d28 + integerValue2 * 3);
+    if (*ptrVal1 == 0) {
+      (&globalData_005c8d30)[iVal2 * 3] = arg1;
+      (&globalData_005c8d2c)[iVal2 * 3] = 0;
+      (&globalData_005c8d28)[iVal2 * 3] = 0;
+      List_AddTail(&globalData_005c8df0,&globalData_005c8d28 + iVal2 * 3);
       return;
     }
-    pointerValue1 = pointerValue1 + 3;
-    integerValue2 = integerValue2 + 1;
-  } while ((int32_t)pointerValue1 < 0x5c8df0);
+    ptrVal1 = ptrVal1 + 3;
+    iVal2 = iVal2 + 1;
+  } while ((int32_t)ptrVal1 < 0x5c8df0);
   Error_Show(string_Failed_to_register_WinProc_callb_00541d70);
   do {
                     // WARNING: Do nothing block with infinite loop

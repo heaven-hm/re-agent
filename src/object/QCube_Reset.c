@@ -17,14 +17,14 @@
 
 void QCube_Reset(void)
 {
-  uint32_t *unsignedPointer1;
+  uint32_t *uPtr1;
 
-  unsignedPointer1 = &globalData_00b04358;
+  uPtr1 = &globalData_00b04358;
   do {
-    unsignedPointer1[-2] = 0xffffffff;
-    *unsignedPointer1 = 0;
-    unsignedPointer1 = unsignedPointer1 + 7;
-  } while ((int32_t)unsignedPointer1 < 0xb12358);
+    uPtr1[-2] = 0xffffffff;
+    *uPtr1 = 0;
+    uPtr1 = uPtr1 + 7;
+  } while ((int32_t)uPtr1 < 0xb12358);
   Pool_Init(&globalData_00b12b60,0x640,700,0x20);
   Pool_Init(&globalData_00b12c40,0xc80,0x32,0x20);
   Pool_Init(&globalData_00b16cc0,8000,0,0x20);

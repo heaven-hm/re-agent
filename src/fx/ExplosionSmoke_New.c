@@ -3,7 +3,7 @@
  *
  * Name      : ExplosionSmoke_New
  * Module    : fx
- * Signature : void ExplosionSmoke_New(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+ * Signature : void ExplosionSmoke_New(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "fx.h"
 
-void ExplosionSmoke_New(uint32_t *parameter1,uint32_t parameter2,uint32_t parameter3)
+void ExplosionSmoke_New(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
 {
-  uint32_t unsignedValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  uint32_t *unsignedPointer4;
+  uint32_t uVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  uint32_t *uPtr4;
 
-  unsignedValue1 = Level_GetDynamic(globalData_005c115c,0);
-  integerValue2 = Task_New(unsignedValue1);
-  unsignedPointer4 = (uint32_t *)(integerValue2 + 0x28);
-  for (integerValue3 = 6; integerValue3 != 0; integerValue3 = integerValue3 + -1) {
-    *unsignedPointer4 = *parameter1;
-    parameter1 = parameter1 + 1;
-    unsignedPointer4 = unsignedPointer4 + 1;
+  uVal1 = Level_GetDynamic(globalData_005c115c,0);
+  iVal2 = Task_New(uVal1);
+  uPtr4 = (uint32_t *)(iVal2 + 0x28);
+  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
+    *uPtr4 = *arg1;
+    arg1 = arg1 + 1;
+    uPtr4 = uPtr4 + 1;
   }
-  *(uint32_t *)(integerValue2 + 0x20) = parameter3;
-  *(uint32_t *)(integerValue2 + 0x24) = parameter3;
-  *(uint32_t *)(integerValue2 + 0x44) = 0;
-  *(uint32_t *)(integerValue2 + 0x40) = parameter2;
+  *(uint32_t *)(iVal2 + 0x20) = arg3;
+  *(uint32_t *)(iVal2 + 0x24) = arg3;
+  *(uint32_t *)(iVal2 + 0x44) = 0;
+  *(uint32_t *)(iVal2 + 0x40) = arg2;
   return;
 }

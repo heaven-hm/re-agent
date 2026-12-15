@@ -3,7 +3,7 @@
  *
  * Name      : BulletHole_Delete
  * Module    : fx
- * Signature : void BulletHole_Delete(int32_t parameter1)
+ * Signature : void BulletHole_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "fx.h"
 
-void BulletHole_Delete(int32_t parameter1)
+void BulletHole_Delete(int32_t arg1)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  int32_t integerValue3;
-  int32_t integerValue4;
+  int32_t iVal1;
+  uint32_t uVal2;
+  int32_t iVal3;
+  int32_t iVal4;
 
   globalData_005c1110 = globalData_005c1110 + -1;
-  integerValue1 = *(int32_t *)(*(int32_t *)(parameter1 + 0xe134) + globalData_005c111c);
-  if (integerValue1 != globalData_005c1110) {
-    integerValue4 = *(int32_t *)(globalData_005c110c + globalData_005c1110 * 4) * globalData_005c1118 + globalData_005c1108;
-    unsignedValue2 = *(uint32_t *)(globalData_005c110c + integerValue1 * 4);
-    integerValue3 = *(int32_t *)(globalData_005c111c + integerValue4);
-    *(uint32_t *)(globalData_005c110c + integerValue1 * 4) = *(uint32_t *)(globalData_005c110c + integerValue3 * 4);
-    *(uint32_t *)(globalData_005c110c + integerValue3 * 4) = unsignedValue2;
-    *(int32_t *)(globalData_005c111c + integerValue4) = integerValue1;
+  iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0xe134) + globalData_005c111c);
+  if (iVal1 != globalData_005c1110) {
+    iVal4 = *(int32_t *)(globalData_005c110c + globalData_005c1110 * 4) * globalData_005c1118 + globalData_005c1108;
+    uVal2 = *(uint32_t *)(globalData_005c110c + iVal1 * 4);
+    iVal3 = *(int32_t *)(globalData_005c111c + iVal4);
+    *(uint32_t *)(globalData_005c110c + iVal1 * 4) = *(uint32_t *)(globalData_005c110c + iVal3 * 4);
+    *(uint32_t *)(globalData_005c110c + iVal3 * 4) = uVal2;
+    *(int32_t *)(globalData_005c111c + iVal4) = iVal1;
   }
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Wheel_ParseDef
  * Module    : vehicle
- * Signature : void Wheel_ParseDef(uint32_t parameter1,int32_t *parameter2)
+ * Signature : void Wheel_ParseDef(uint32_t arg1,int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "vehicle.h"
 
-void Wheel_ParseDef(uint32_t parameter1,int32_t *parameter2)
+void Wheel_ParseDef(uint32_t arg1,int32_t *arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
-  int32_t integerValue3;
-  long double floatValue4;
+  int32_t iVal1;
+  int32_t iVal2;
+  int32_t iVal3;
+  long double fVal4;
 
-  integerValue1 = *parameter2;
-  integerValue2 = parameter2[2];
-  integerValue3 = parameter2[1];
-  parameter2[2] = integerValue2 + 1;
-  Script_GetArgString(integerValue3,integerValue2,integerValue1 + 0x2d8,0x10);
-  integerValue2 = parameter2[2];
-  parameter2[2] = integerValue2 + 1;
-  floatValue4 = (long double)Script_GetArgReal(integerValue3,integerValue2);
-  *(float *)(integerValue1 + 0x2e8) = (float)(floatValue4 * (long double)4096.0);
-  integerValue2 = parameter2[2];
-  parameter2[2] = integerValue2 + 1;
-  floatValue4 = (long double)Script_GetArgReal(integerValue3,integerValue2);
-  *(float *)(integerValue1 + 0x2ec) = (float)(floatValue4 * (long double)4096.0);
+  iVal1 = *arg2;
+  iVal2 = arg2[2];
+  iVal3 = arg2[1];
+  arg2[2] = iVal2 + 1;
+  Script_GetArgString(iVal3,iVal2,iVal1 + 0x2d8,0x10);
+  iVal2 = arg2[2];
+  arg2[2] = iVal2 + 1;
+  fVal4 = (long double)Script_GetArgReal(iVal3,iVal2);
+  *(float *)(iVal1 + 0x2e8) = (float)(fVal4 * (long double)4096.0);
+  iVal2 = arg2[2];
+  arg2[2] = iVal2 + 1;
+  fVal4 = (long double)Script_GetArgReal(iVal3,iVal2);
+  *(float *)(iVal1 + 0x2ec) = (float)(fVal4 * (long double)4096.0);
   return;
 }

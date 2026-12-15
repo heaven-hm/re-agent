@@ -3,7 +3,7 @@
  *
  * Name      : Human_RunBase
  * Module    : human
- * Signature : void Human_RunBase(uint32_t parameter1)
+ * Signature : void Human_RunBase(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void Human_RunBase(uint32_t parameter1)
+void Human_RunBase(uint32_t arg1)
 {
-  uint32_t unsignedValue1;
+  uint32_t uVal1;
 
-  unsignedValue1 = Human_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (unsignedValue1 & 0xffff) * 4))(parameter1);
+  uVal1 = Human_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (uVal1 & 0xffff) * 4))(arg1);
   return;
 }

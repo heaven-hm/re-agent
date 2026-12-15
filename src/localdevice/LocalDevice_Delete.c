@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Delete
  * Module    : localdevice
- * Signature : void LocalDevice_Delete(uint32_t parameter1,uint32_t parameter2)
+ * Signature : void LocalDevice_Delete(uint32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "localdevice.h"
 
-void LocalDevice_Delete(uint32_t parameter1,uint32_t parameter2)
+void LocalDevice_Delete(uint32_t arg1,uint32_t arg2)
 {
-  crt_remove(parameter2);
+  crt_remove(arg2);
   return;
 }

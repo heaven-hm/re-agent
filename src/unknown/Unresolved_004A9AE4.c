@@ -17,16 +17,17 @@
 
 unkbyte10 Unresolved_004A9AE4(void)
 {
-  char inputRegister;
-  int32_t unaffectedRegister;
+  char inCL;
+  int32_t unaffEBP;
   unkbyte10 Var1;
+  unkbyte10 inST0;
 
-  if (inputRegister == '\0') {
-    return inputRegister;
+  if (inCL == '\0') {
+    return inST0;
   }
   Var1 = _globalData_005443b0;
-  if (*(char *)(unaffectedRegister + -0x90) < '\x01') {
-    *(uint8_t *)(unaffectedRegister + -0x90) = 1;
+  if (*(char *)(unaffEBP + -0x90) < '\x01') {
+    *(uint8_t *)(unaffEBP + -0x90) = 1;
   }
   return Var1;
 }

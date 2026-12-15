@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_DrawShape
  * Module    : fx
- * Signature : void BackgroundFX_DrawShape(int32_t *parameter1,uint32_t parameter2)
+ * Signature : void BackgroundFX_DrawShape(int32_t *arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "fx.h"
 
-void BackgroundFX_DrawShape(int32_t *parameter1,uint32_t parameter2)
+void BackgroundFX_DrawShape(int32_t *arg1,uint32_t arg2)
 {
-  int32_t integerValue1;
-  int32_t integerValue2;
+  int32_t iVal1;
+  int32_t iVal2;
 
-  if (*parameter1 != 0) {
-    BackgroundFX_DrawLines(*parameter1,parameter2);
+  if (*arg1 != 0) {
+    BackgroundFX_DrawLines(*arg1,arg2);
   }
-  integerValue2 = 0;
-  if (0 < parameter1[1]) {
-    integerValue1 = 0;
+  iVal2 = 0;
+  if (0 < arg1[1]) {
+    iVal1 = 0;
     do {
-      BackgroundFX_DrawCircle(integerValue1 + parameter1[2],parameter2);
-      integerValue2 = integerValue2 + 1;
-      integerValue1 = integerValue1 + 0xc;
-    } while (integerValue2 < parameter1[1]);
+      BackgroundFX_DrawCircle(iVal1 + arg1[2],arg2);
+      iVal2 = iVal2 + 1;
+      iVal1 = iVal1 + 0xc;
+    } while (iVal2 < arg1[1]);
   }
-  if (parameter1[3] != 0) {
-    BackgroundFX_DrawGrid(parameter1[3],parameter2);
+  if (arg1[3] != 0) {
+    BackgroundFX_DrawGrid(arg1[3],arg2);
   }
   return;
 }

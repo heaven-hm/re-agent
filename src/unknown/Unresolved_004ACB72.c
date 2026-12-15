@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ACB72
  * Module    : unknown
- * Signature : void Unresolved_004ACB72(char *parameter1,int32_t parameter2,int32_t parameter3)
+ * Signature : void Unresolved_004ACB72(char *arg1,int32_t arg2,int32_t arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "unknown.h"
 
-void Unresolved_004ACB72(char *parameter1,int32_t parameter2,int32_t parameter3)
+void Unresolved_004ACB72(char *arg1,int32_t arg2,int32_t arg3)
 {
   char *_Str;
-  char *codePointer1;
-  char *codePointer2;
-  size_t shortValue3;
-  char *codePointer4;
-  char characterValue5;
+  char *cPtr1;
+  char *cPtr2;
+  size_t sVal3;
+  char *cPtr4;
+  char cVal5;
 
-  codePointer1 = parameter1;
-  codePointer4 = *(char **)(parameter3 + 0xc);
-  _Str = parameter1 + 1;
-  *parameter1 = '0';
-  codePointer2 = _Str;
-  if (0 < parameter2) {
-    parameter1 = (char *)parameter2;
-    parameter2 = 0;
+  cPtr1 = arg1;
+  cPtr4 = *(char **)(arg3 + 0xc);
+  _Str = arg1 + 1;
+  *arg1 = '0';
+  cPtr2 = _Str;
+  if (0 < arg2) {
+    arg1 = (char *)arg2;
+    arg2 = 0;
     do {
-      characterValue5 = *codePointer4;
-      if (characterValue5 == '\0') {
-        characterValue5 = '0';
+      cVal5 = *cPtr4;
+      if (cVal5 == '\0') {
+        cVal5 = '0';
       }
       else {
-        codePointer4 = codePointer4 + 1;
+        cPtr4 = cPtr4 + 1;
       }
-      *codePointer2 = characterValue5;
-      codePointer2 = codePointer2 + 1;
-      parameter1 = (char *)((int32_t)parameter1 + -1);
-    } while (parameter1 != (char *)0x0);
+      *cPtr2 = cVal5;
+      cPtr2 = cPtr2 + 1;
+      arg1 = (char *)((int32_t)arg1 + -1);
+    } while (arg1 != (char *)0x0);
   }
-  *codePointer2 = '\0';
-  if ((-1 < parameter2) && ('4' < *codePointer4)) {
-    while (codePointer2 = codePointer2 + -1, *codePointer2 == '9') {
-      *codePointer2 = '0';
+  *cPtr2 = '\0';
+  if ((-1 < arg2) && ('4' < *cPtr4)) {
+    while (cPtr2 = cPtr2 + -1, *cPtr2 == '9') {
+      *cPtr2 = '0';
     }
-    *codePointer2 = *codePointer2 + '\x01';
+    *cPtr2 = *cPtr2 + '\x01';
   }
-  if (*codePointer1 == '1') {
-    *(int32_t *)(parameter3 + 4) = *(int32_t *)(parameter3 + 4) + 1;
+  if (*cPtr1 == '1') {
+    *(int32_t *)(arg3 + 4) = *(int32_t *)(arg3 + 4) + 1;
   }
   else {
-    shortValue3 = Unresolved_004AA730(_Str);
-    Unresolved_004ACD70(codePointer1,_Str,shortValue3 + 1);
+    sVal3 = Unresolved_004AA730(_Str);
+    Unresolved_004ACD70(cPtr1,_Str,sVal3 + 1);
   }
   return;
 }

@@ -17,25 +17,25 @@
 
 void HumanMonitor_Reset(void)
 {
-  uint32_t *unsignedPointer1;
-  uint32_t *unsignedPointer2;
-  uint32_t *unsignedPointer3;
-  uint32_t *unsignedPointer4;
+  uint32_t *uPtr1;
+  uint32_t *uPtr2;
+  uint32_t *uPtr3;
+  uint32_t *uPtr4;
 
-  unsignedPointer1 = (uint32_t *)*globalData_0058aa18;
-  unsignedPointer4 = globalData_0058aa18;
-  while (unsignedPointer3 = unsignedPointer1, unsignedPointer3 != (uint32_t *)0x0) {
-    unsignedPointer1 = (uint32_t *)unsignedPointer4[3];
-    for (unsignedPointer2 = *(uint32_t **)unsignedPointer4[3]; unsignedPointer2 != (uint32_t *)0x0;
-        unsignedPointer2 = (uint32_t *)*unsignedPointer2) {
-      List_Remove(unsignedPointer1);
-      List_AddTail(&globalData_0057e1b8,unsignedPointer1);
-      unsignedPointer1 = unsignedPointer2;
+  uPtr1 = (uint32_t *)*globalData_0058aa18;
+  uPtr4 = globalData_0058aa18;
+  while (uPtr3 = uPtr1, uPtr3 != (uint32_t *)0x0) {
+    uPtr1 = (uint32_t *)uPtr4[3];
+    for (uPtr2 = *(uint32_t **)uPtr4[3]; uPtr2 != (uint32_t *)0x0;
+        uPtr2 = (uint32_t *)*uPtr2) {
+      List_Remove(uPtr1);
+      List_AddTail(&globalData_0057e1b8,uPtr1);
+      uPtr1 = uPtr2;
     }
-    List_Remove(unsignedPointer4);
-    List_AddTail(&globalData_0057c748,unsignedPointer4);
-    unsignedPointer4 = unsignedPointer3;
-    unsignedPointer1 = (uint32_t *)*unsignedPointer3;
+    List_Remove(uPtr4);
+    List_AddTail(&globalData_0057c748,uPtr4);
+    uPtr4 = uPtr3;
+    uPtr1 = (uint32_t *)*uPtr3;
   }
   return;
 }

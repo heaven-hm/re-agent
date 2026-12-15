@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_CanSee
  * Module    : ai
- * Signature : void AIStationaryGun_CanSee(int32_t parameter1,uint8_t *parameter2)
+ * Signature : void AIStationaryGun_CanSee(int32_t arg1,uint8_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "ai.h"
 
-void AIStationaryGun_CanSee(int32_t parameter1,uint8_t *parameter2)
+void AIStationaryGun_CanSee(int32_t arg1,uint8_t *arg2)
 {
-  int32_t integerValue1;
+  int32_t iVal1;
 
-  integerValue1 = *(int32_t *)(parameter2 + 8);
-  if ((((integerValue1 == parameter1) || (integerValue1 == *(int32_t *)(parameter1 + 0x14))) ||
-      (*(int32_t *)(parameter2 + 0xc) == parameter1)) ||
-     ((*(int32_t *)(parameter2 + 0xc) == *(int32_t *)(parameter1 + 0x14) || (integerValue1 == *(int32_t *)(parameter1 + 0x130))))
+  iVal1 = *(int32_t *)(arg2 + 8);
+  if ((((iVal1 == arg1) || (iVal1 == *(int32_t *)(arg1 + 0x14))) ||
+      (*(int32_t *)(arg2 + 0xc) == arg1)) ||
+     ((*(int32_t *)(arg2 + 0xc) == *(int32_t *)(arg1 + 0x14) || (iVal1 == *(int32_t *)(arg1 + 0x130))))
      ) {
-    *parameter2 = 0;
+    *arg2 = 0;
     return;
   }
-  *parameter2 = 1;
+  *arg2 = 1;
   return;
 }

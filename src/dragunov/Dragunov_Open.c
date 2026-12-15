@@ -17,24 +17,28 @@
 
 void Dragunov_Open(void)
 {
-  uint32_t unsignedValue1;
-  uint16_t extraOutputRegister;
+  uint32_t uVal1;
+  uint16_t extraOutVar;
+  uint16_t extraOutVar00;
+  uint16_t extraOutVar01;
+  uint16_t extraOutVar02;
+  uint16_t extraOutVar03;
 
-  unsignedValue1 = Gun_GetType(0,0);
-  unsignedValue1 = TaskType_New(string_GunDRAGUNOV_005403f8,0x1b8,unsignedValue1);
-  _globalData_005be358 = ((uint32_t)(((uint64_t)(globalData_005be358_2) << 16) | ((uint64_t)((int16_t)unsignedValue1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(unsignedValue1,0,Dragunov_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be358) & 0xFFFFULL))),2,Gun_Delete);
-  unsignedValue1 = Human_GetEvent0(Dragunov_Use);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be358) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = StatusScreen_GetEvent(Dragunov_Render);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be358) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = WeaponType_GetInitEvent2(Gun_ReadZoomArg);
-  QTask_RemoveEventCallback(_globalData_005be358 & 0xffff,unsignedValue1);
-  unsignedValue1 = WeaponType_GetSizeEvent2(RocketPod_GetArgSize);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be358) & 0xFFFFULL))),unsignedValue1);
-  unsignedValue1 = WeaponConfig_GetEvent(Dragunov_Config);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutputRegister) << 16) | ((uint64_t)(globalData_005be358) & 0xFFFFULL))),unsignedValue1);
+  uVal1 = Gun_GetType(0,0);
+  uVal1 = TaskType_New(string_GunDRAGUNOV_005403f8,0x1b8,uVal1);
+  _globalData_005be358 = ((uint32_t)(((uint64_t)(globalData_005be358_2) << 16) | ((uint64_t)((int16_t)uVal1) & 0xFFFFULL)));
+  QTask_RemoveEventCallback(uVal1,0,Dragunov_Create);
+  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be358) & 0xFFFFULL))),2,Gun_Delete);
+  uVal1 = Human_GetEvent0(Dragunov_Use);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be358) & 0xFFFFULL))),uVal1);
+  uVal1 = StatusScreen_GetEvent(Dragunov_Render);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_005be358) & 0xFFFFULL))),uVal1);
+  uVal1 = WeaponType_GetInitEvent2(Gun_ReadZoomArg);
+  QTask_RemoveEventCallback(_globalData_005be358 & 0xffff,uVal1);
+  uVal1 = WeaponType_GetSizeEvent2(RocketPod_GetArgSize);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be358) & 0xFFFFULL))),uVal1);
+  uVal1 = WeaponConfig_GetEvent(Dragunov_Config);
+  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_005be358) & 0xFFFFULL))),uVal1);
   Script_RegisterConstant(string_TASKTYPE_GUNDRAGUNOV_005403e0,_globalData_005be358 & 0xffff);
   globalData_005be360 = Game_AddSprite(string_snipersight_spr_005403d0);
   globalData_005be364 = Game_AddSprite(string_snipersight_x_spr_005403bc);

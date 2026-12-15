@@ -3,7 +3,7 @@
  *
  * Name      : crt_shortsort
  * Module    : core
- * Signature : void crt_shortsort(uint32_t parameter1,uint32_t parameter2,int32_t parameter3,CodePointer *parameter4)
+ * Signature : void crt_shortsort(uint32_t arg1,uint32_t arg2,int32_t arg3,CodePointer *arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "core.h"
 
-void crt_shortsort(uint32_t parameter1,uint32_t parameter2,int32_t parameter3,CodePointer *parameter4)
+void crt_shortsort(uint32_t arg1,uint32_t arg2,int32_t arg3,CodePointer *arg4)
 {
-  int32_t integerValue1;
-  uint32_t unsignedValue2;
-  uint32_t unsignedValue3;
+  int32_t iVal1;
+  uint32_t uVal2;
+  uint32_t uVal3;
 
-  for (; parameter1 < parameter2; parameter2 = parameter2 - parameter3) {
-    unsignedValue2 = parameter1;
-    unsignedValue3 = parameter1;
-    while (unsignedValue3 = unsignedValue3 + parameter3, unsignedValue3 <= parameter2) {
-      integerValue1 = (*parameter4)(unsignedValue3,unsignedValue2);
-      if (0 < integerValue1) {
-        unsignedValue2 = unsignedValue3;
+  for (; arg1 < arg2; arg2 = arg2 - arg3) {
+    uVal2 = arg1;
+    uVal3 = arg1;
+    while (uVal3 = uVal3 + arg3, uVal3 <= arg2) {
+      iVal1 = (*arg4)(uVal3,uVal2);
+      if (0 < iVal1) {
+        uVal2 = uVal3;
       }
     }
-    crt_swap(unsignedValue2,parameter2,parameter3);
+    crt_swap(uVal2,arg2,arg3);
   }
   return;
 }

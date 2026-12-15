@@ -3,7 +3,7 @@
  *
  * Name      : HumanAttach_Create
  * Module    : human
- * Signature : void HumanAttach_Create(int32_t parameter1,uint32_t parameter2)
+ * Signature : void HumanAttach_Create(int32_t arg1,uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanAttach_Create(int32_t parameter1,uint32_t parameter2)
+void HumanAttach_Create(int32_t arg1,uint32_t arg2)
 {
-  *(uint8_t *)(parameter1 + 0x138) = 0;
-  EditRigidObjAttachedToBone_Create(parameter1,parameter2);
+  *(uint8_t *)(arg1 + 0x138) = 0;
+  EditRigidObjAttachedToBone_Create(arg1,arg2);
   return;
 }

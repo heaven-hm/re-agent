@@ -3,7 +3,7 @@
  *
  * Name      : Body_ApplyFriction
  * Module    : human
- * Signature : void Body_ApplyFriction(int32_t parameter1,float *parameter2,float parameter3,float parameter4,float parameter5)
+ * Signature : void Body_ApplyFriction(int32_t arg1,float *arg2,float arg3,float arg4,float arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,59 +15,59 @@
  */
 #include "human.h"
 
-void Body_ApplyFriction(int32_t parameter1,float *parameter2,float parameter3,float parameter4,float parameter5)
+void Body_ApplyFriction(int32_t arg1,float *arg2,float arg3,float arg4,float arg5)
 {
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float localValue_18;
-  float localValue_14;
-  float localValue_10;
+  float fVal1;
+  float fVal2;
+  float fVal3;
+  float local_18;
+  float local_14;
+  float local_10;
 
-  parameter3 = parameter3 * parameter2[2];
-  if (parameter3 < 0.0) {
-    parameter3 = -parameter3;
+  arg3 = arg3 * arg2[2];
+  if (arg3 < 0.0) {
+    arg3 = -arg3;
   }
-  if (parameter3 == 0.0) {
+  if (arg3 == 0.0) {
     return;
   }
-  localValue_18 = *(float *)(parameter1 + 0x28) * parameter2[2] - *(float *)(parameter1 + 0x2c) * parameter2[1];
-  localValue_14 = -(*(float *)(parameter1 + 0x24) * parameter2[2] - *(float *)(parameter1 + 0x2c) * *parameter2);
-  floatValue2 = *(float *)(parameter1 + 0x24) * parameter2[1] - *(float *)(parameter1 + 0x28) * *parameter2;
-  floatValue3 = SQRT(localValue_18 * localValue_18 + floatValue2 * floatValue2 + localValue_14 * localValue_14);
-  if (1e-05 <= floatValue3) {
-    if (((localValue_18 != 0.0) || (localValue_14 != 0.0)) || (floatValue2 != 0.0)) {
-      floatValue3 = 1.0 / floatValue3;
-      localValue_18 = localValue_18 * floatValue3;
-      localValue_14 = localValue_14 * floatValue3;
-      floatValue2 = floatValue3 * floatValue2;
+  local_18 = *(float *)(arg1 + 0x28) * arg2[2] - *(float *)(arg1 + 0x2c) * arg2[1];
+  local_14 = -(*(float *)(arg1 + 0x24) * arg2[2] - *(float *)(arg1 + 0x2c) * *arg2);
+  fVal2 = *(float *)(arg1 + 0x24) * arg2[1] - *(float *)(arg1 + 0x28) * *arg2;
+  fVal3 = SQRT(local_18 * local_18 + fVal2 * fVal2 + local_14 * local_14);
+  if (1e-05 <= fVal3) {
+    if (((local_18 != 0.0) || (local_14 != 0.0)) || (fVal2 != 0.0)) {
+      fVal3 = 1.0 / fVal3;
+      local_18 = local_18 * fVal3;
+      local_14 = local_14 * fVal3;
+      fVal2 = fVal3 * fVal2;
     }
-    floatValue3 = localValue_18 * parameter2[2];
-    localValue_10 = localValue_18 * parameter2[1] - localValue_14 * *parameter2;
-    localValue_18 = localValue_14 * parameter2[2] - floatValue2 * parameter2[1];
-    localValue_14 = -(floatValue3 - floatValue2 * *parameter2);
+    fVal3 = local_18 * arg2[2];
+    local_10 = local_18 * arg2[1] - local_14 * *arg2;
+    local_18 = local_14 * arg2[2] - fVal2 * arg2[1];
+    local_14 = -(fVal3 - fVal2 * *arg2);
   }
   else {
-    localValue_18 = 0.0;
-    localValue_14 = 0.0;
-    localValue_10 = 0.0;
+    local_18 = 0.0;
+    local_14 = 0.0;
+    local_10 = 0.0;
   }
-  floatValue3 = localValue_14 * *(float *)(parameter1 + 0x1c) +
-          localValue_10 * *(float *)(parameter1 + 0x20) + localValue_18 * *(float *)(parameter1 + 0x18);
-  floatValue2 = floatValue3;
-  if (floatValue3 < 0.0) {
-    floatValue2 = -floatValue3;
+  fVal3 = local_14 * *(float *)(arg1 + 0x1c) +
+          local_10 * *(float *)(arg1 + 0x20) + local_18 * *(float *)(arg1 + 0x18);
+  fVal2 = fVal3;
+  if (fVal3 < 0.0) {
+    fVal2 = -fVal3;
   }
-  floatValue1 = parameter3 * parameter4;
-  if ((floatValue2 < parameter3 * parameter4) && (floatValue1 = floatValue3, floatValue3 < 0.0)) {
-    floatValue1 = -floatValue3;
+  fVal1 = arg3 * arg4;
+  if ((fVal2 < arg3 * arg4) && (fVal1 = fVal3, fVal3 < 0.0)) {
+    fVal1 = -fVal3;
   }
-  *(float *)(parameter1 + 0x18) = localValue_18 * floatValue1 + *(float *)(parameter1 + 0x18);
-  *(float *)(parameter1 + 0x1c) = localValue_14 * floatValue1 + *(float *)(parameter1 + 0x1c);
-  *(float *)(parameter1 + 0x20) = floatValue1 * localValue_10 + *(float *)(parameter1 + 0x20);
-  Body_Update(parameter1);
-  *(float *)(parameter1 + 0x30) = *(float *)(parameter1 + 0x30) * parameter5;
-  *(float *)(parameter1 + 0x34) = *(float *)(parameter1 + 0x34) * parameter5;
-  *(float *)(parameter1 + 0x38) = *(float *)(parameter1 + 0x38) * parameter5;
+  *(float *)(arg1 + 0x18) = local_18 * fVal1 + *(float *)(arg1 + 0x18);
+  *(float *)(arg1 + 0x1c) = local_14 * fVal1 + *(float *)(arg1 + 0x1c);
+  *(float *)(arg1 + 0x20) = fVal1 * local_10 + *(float *)(arg1 + 0x20);
+  Body_Update(arg1);
+  *(float *)(arg1 + 0x30) = *(float *)(arg1 + 0x30) * arg5;
+  *(float *)(arg1 + 0x34) = *(float *)(arg1 + 0x34) * arg5;
+  *(float *)(arg1 + 0x38) = *(float *)(arg1 + 0x38) * arg5;
   return;
 }

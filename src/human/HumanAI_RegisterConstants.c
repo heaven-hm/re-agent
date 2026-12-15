@@ -17,8 +17,8 @@
 
 void HumanAI_RegisterConstants(void)
 {
-  uint8_t **unsignedPointerPointer1;
-  int32_t integerValue2;
+  uint8_t **uPtrPtr1;
+  int32_t iVal2;
 
   Script_RegisterConstant(string_AIEVENT_CREATE_0053dd5c,0);
   Script_RegisterConstant(string_AIEVENT_DELETE_0053dd4c,1);
@@ -48,13 +48,13 @@ void HumanAI_RegisterConstants(void)
   Script_RegisterConstant(string_AIACTIONFLAG_PUSHABLE_0053db74,1);
   Script_RegisterConstant(string_HUMANAI_DETECTIONEVENT_GUNSHOT_R_0053db4c,0x1e000);
   Script_RegisterConstant(string_HUMANAI_DETECTIONEVENT_GUNSHOT_S_0053db1c,0x1000);
-  integerValue2 = 0;
-  unsignedPointerPointer1 = &globalPointer_string_AITYPE_RPG_0053c9c0;
+  iVal2 = 0;
+  uPtrPtr1 = &globalPointer_string_AITYPE_RPG_0053c9c0;
   do {
-    Script_RegisterConstant(*unsignedPointerPointer1,integerValue2);
-    unsignedPointerPointer1 = unsignedPointerPointer1 + 1;
-    integerValue2 = integerValue2 + 1;
-  } while ((int32_t)unsignedPointerPointer1 < 0x53ca34);
+    Script_RegisterConstant(*uPtrPtr1,iVal2);
+    uPtrPtr1 = uPtrPtr1 + 1;
+    iVal2 = iVal2 + 1;
+  } while ((int32_t)uPtrPtr1 < 0x53ca34);
   Script_RegisterConstant(string_AIALARMACCESS_BEFORECOMBAT_0053db00,0);
   Script_RegisterConstant(string_AIALARMACCESS_AFTERCOMBAT_0053dae4,1);
   return;
