@@ -3,7 +3,7 @@
  *
  * Name      : DebugText_DrawText
  * Module    : core
- * Signature : void DebugText_DrawText(void)
+ * Signature : uint32_t DebugText_DrawText(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void DebugText_DrawText(void)
+uint32_t DebugText_DrawText(void)
 {
   char cVal1;
   int32_t iVal2;

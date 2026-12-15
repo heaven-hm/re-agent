@@ -3,7 +3,7 @@
  *
  * Name      : GlassShatter_AddTri
  * Module    : glassshatter
- * Signature : void GlassShatter_AddTri(float *arg1,float *arg2,float *arg3)
+ * Signature : uint32_t GlassShatter_AddTri(float *arg1, float *arg2, float *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "glassshatter.h"
 
-void GlassShatter_AddTri(float *arg1,float *arg2,float *arg3)
+uint32_t GlassShatter_AddTri(float *arg1, float *arg2, float *arg3)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
   float fVal3;
   float fVal4;
@@ -28,8 +28,8 @@ void GlassShatter_AddTri(float *arg1,float *arg2,float *arg3)
   float fVal9;
   float fVal10;
   float fVal11;
-  uint32_t *uPtr12;
-  uint32_t *uPtr13;
+  uint32_t * uPtr12;
+  uint32_t * uPtr13;
   long double fVal14;
   float local_8c;
   float local_88;
@@ -328,8 +328,8 @@ label_0044abae:
       ;
       local_40 = (float)(((long double)arg2[2] - (long double)arg1[2]) * fVal14 + (long double)arg1[2])
       ;
-      GlassShatter_AddTri(arg2,arg3,&local_48);
-      GlassShatter_AddTri(&local_48,arg3,arg1);
+      ((uint32_t (*)())GlassShatter_AddTri)(arg2,arg3,&local_48);
+      ((uint32_t (*)())GlassShatter_AddTri)(&local_48,arg3,arg1);
       return;
     }
     if ((local_38 <= local_34) && (local_3c <= local_34)) {
@@ -354,8 +354,8 @@ label_0044abae:
       ;
       local_40 = (float)(((long double)arg3[2] - (long double)arg2[2]) * fVal14 + (long double)arg2[2])
       ;
-      GlassShatter_AddTri(arg3,arg1,&local_48);
-      GlassShatter_AddTri(&local_48,arg1,arg2);
+      ((uint32_t (*)())GlassShatter_AddTri)(arg3,arg1,&local_48);
+      ((uint32_t (*)())GlassShatter_AddTri)(&local_48,arg1,arg2);
       return;
     }
     if ((local_38 <= local_3c) && (local_34 <= local_3c)) {
@@ -380,8 +380,8 @@ label_0044abae:
       ;
       local_40 = (float)(((long double)arg1[2] - (long double)arg3[2]) * fVal14 + (long double)arg3[2])
       ;
-      GlassShatter_AddTri(arg1,arg2,&local_48);
-      GlassShatter_AddTri(&local_48,arg2,arg3);
+      ((uint32_t (*)())GlassShatter_AddTri)(arg1,arg2,&local_48);
+      ((uint32_t (*)())GlassShatter_AddTri)(&local_48,arg2,arg3);
       return;
     }
   }

@@ -3,7 +3,7 @@
  *
  * Name      : Regex_GetGroup
  * Module    : script
- * Signature : uint32_t Regex_GetGroup(uint8_t *arg1,int32_t arg2,int32_t arg3,int32_t arg4)
+ * Signature : uint32_t Regex_GetGroup(uint8_t *arg1, int32_t arg2, int32_t arg3, int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-uint32_t Regex_GetGroup(uint8_t *arg1,int32_t arg2,int32_t arg3,int32_t arg4)
+uint32_t Regex_GetGroup(uint8_t *arg1, int32_t arg2, int32_t arg3, int32_t arg4)
 {
   int32_t iVal1;
   int32_t iVal2;
@@ -27,9 +27,9 @@ uint32_t Regex_GetGroup(uint8_t *arg1,int32_t arg2,int32_t arg3,int32_t arg4)
       if (0 < arg2 + -1) {
         do {
           iVal2 = iVal1;
-          if (*(int32_t *)(globalData_009422e0 + 4 + arg4 * 8) + -1 <= iVal1) break;
+          if (*(int32_t *)(uintptr_t)(int64_t)((globalData_009422e0 + 4 + arg4 * 8)) + -1 <= iVal1) break;
           iVal2 = iVal1 + 1;
-          arg1[iVal1] = *(uint8_t *)(*(int32_t *)(globalData_009422e0 + arg4 * 8) + iVal1 + arg3);
+          arg1[iVal1] = *(uint8_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_009422e0 + arg4 * 8) + iVal1 + arg3));
           iVal1 = iVal2;
         } while (iVal2 < arg2 + -1);
       }

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A68C4
  * Module    : unknown
- * Signature : void Unresolved_004A68C4(void)
+ * Signature : uint32_t Unresolved_004A68C4(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A68C4(void)
+uint32_t Unresolved_004A68C4(void)
 {
   if ((globalData_00936054 == 1) || ((globalData_00936054 == 0 && (globalData_00543e80 == 1)))) {
     Unresolved_004A68FD(0xfc);

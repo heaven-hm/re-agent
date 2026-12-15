@@ -3,7 +3,7 @@
  *
  * Name      : Radio_Create
  * Module    : radio
- * Signature : void Radio_Create(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t Radio_Create(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "radio.h"
 
-void Radio_Create(int32_t arg1,uint32_t arg2)
+uint32_t Radio_Create(int32_t arg1, uint32_t arg2)
 {
   uint32_t uVal1;
-  uint8_t *uPtr2;
+  uint8_t * uPtr2;
   int32_t iVal3;
 
   uVal1 = ExplodeObject_GetType();

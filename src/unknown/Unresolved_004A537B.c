@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A537B
  * Module    : unknown
- * Signature : void Unresolved_004A537B(void)
+ * Signature : uint32_t Unresolved_004A537B(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A537B(void)
+uint32_t Unresolved_004A537B(void)
 {
   globalPointer_Unresolved_004AD0A5_00544054 = MathSys_Invoke25;
   globalPointer_Unresolved_004AD0A5_00544050 = Unresolved_004A7595;

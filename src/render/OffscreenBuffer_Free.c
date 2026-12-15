@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_Free
  * Module    : render
- * Signature : void OffscreenBuffer_Free(int32_t arg1)
+ * Signature : uint32_t OffscreenBuffer_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void OffscreenBuffer_Free(int32_t arg1)
+uint32_t OffscreenBuffer_Free(int32_t arg1)
 {
   if (*(int32_t *)(arg1 + 8) == globalData_00bcaaa8) {
     globalData_00bcaaa8 = 0;

@@ -3,7 +3,7 @@
  *
  * Name      : Pixel_565To32
  * Module    : misc
- * Signature : void Pixel_565To32(uint8_t *arg1,int32_t arg2,int32_t arg3,uint16_t *arg4,int32_t arg5,int32_t arg6, int32_t *arg7)
+ * Signature : uint32_t Pixel_565To32(uint8_t *arg1, int32_t arg2, int32_t arg3, uint16_t *arg4, int32_t arg5, int32_t arg6, int32_t *arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Pixel_565To32(uint8_t *arg1,int32_t arg2,int32_t arg3,uint16_t *arg4,int32_t arg5,int32_t arg6, int32_t *arg7)
+uint32_t Pixel_565To32(uint8_t *arg1, int32_t arg2, int32_t arg3, uint16_t *arg4, int32_t arg5, int32_t arg6, int32_t *arg7)
 {
   uint16_t uVal1;
   int32_t iVal2;
@@ -25,9 +25,9 @@ void Pixel_565To32(uint8_t *arg1,int32_t arg2,int32_t arg3,uint16_t *arg4,int32_
   uint8_t bVal6;
   uint8_t bVal7;
   int32_t iVal8;
-  uint8_t *bPtr9;
+  uint8_t * bPtr9;
   int32_t iVal10;
-  uint16_t *uPtr11;
+  uint16_t * uPtr11;
 
   iVal2 = arg5;
   if (arg7 == (int32_t *)0x0) {

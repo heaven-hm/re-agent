@@ -3,7 +3,7 @@
  *
  * Name      : Anim_FadeOut
  * Module    : anim
- * Signature : void Anim_FadeOut(int32_t arg1,int32_t arg2,float arg3)
+ * Signature : uint32_t Anim_FadeOut(int32_t arg1, int32_t arg2, double arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "anim.h"
 
-void Anim_FadeOut(int32_t arg1,int32_t arg2,float arg3)
+uint32_t Anim_FadeOut(int32_t arg1, int32_t arg2, double arg3)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   float fVal3;
   int32_t iVal4;
   int32_t iVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
 
   fVal3 = (arg3 * 4800.0) / globalData_00a54658;
   ptrVal2 = *(int32_t **)(*(int32_t *)(arg1 + 8) + 0x80 + arg2 * 0x84);

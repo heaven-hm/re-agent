@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_Build
  * Module    : render
- * Signature : void TerrainMesh_Build(void)
+ * Signature : uint32_t TerrainMesh_Build(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "render.h"
 
-void TerrainMesh_Build(void)
+uint32_t TerrainMesh_Build(void)
 {
-  float *fPtr1;
+  float * fPtr1;
   int64_t lVal2;
   float fVal3;
   double dVal4;
-  int16_t *sPtr5;
+  int16_t * sPtr5;
   uint32_t uVal6;
   uint32_t uVal7;
   float fVal8;
@@ -42,23 +42,23 @@ void TerrainMesh_Build(void)
   float fVal23;
   uint32_t uVal24;
   uint32_t uVal25;
-  uint32_t *uPtr26;
-  uint8_t *uPtr27;
-  uint32_t *uPtr28;
-  float *fPtr29;
-  uint32_t *uPtr30;
-  float *fPtr31;
-  float *fPtr32;
-  float *fPtr33;
+  uint32_t * uPtr26;
+  uint8_t * uPtr27;
+  uint32_t * uPtr28;
+  float * fPtr29;
+  uint32_t * uPtr30;
+  float * fPtr31;
+  float * fPtr32;
+  float * fPtr33;
   uint8_t bVal34;
   int32_t iVal35;
   int32_t iVal36;
   uint32_t uVal37;
   uint32_t uVal38;
   int32_t iVal39;
-  uint32_t *uPtr40;
-  uint32_t *uPtr41;
-  uint32_t *uPtr42;
+  uint32_t * uPtr40;
+  uint32_t * uPtr41;
+  uint32_t * uPtr42;
   float fVal43;
   uint32_t uVal44;
   int32_t iVal45;
@@ -71,19 +71,19 @@ void TerrainMesh_Build(void)
   uint32_t uVal52;
   int32_t iVal53;
   int32_t iVal54;
-  uint32_t *uPtr55;
+  uint32_t * uPtr55;
   float fVal56;
-  double *dPtr57;
+  double * dPtr57;
   uint32_t uVal58;
-  uint32_t *uPtr59;
+  uint32_t * uPtr59;
   uint32_t local_c24;
-  uint32_t *local_c20;
+  uint32_t * local_c20;
   int32_t local_c1c;
   int32_t local_c14;
   uint32_t local_c0c;
   int32_t local_c04;
   int32_t local_bfc;
-  float *local_bf4;
+  float * local_bf4;
   int32_t local_be8;
   uint32_t local_bd8;
   int32_t local_bc0;
@@ -91,7 +91,7 @@ void TerrainMesh_Build(void)
   float local_bb8;
   int32_t local_ba8;
   float local_ba0;
-  uint32_t *local_b98;
+  uint32_t * local_b98;
   float local_b70;
   float local_b6c;
   float local_b5c;
@@ -144,7 +144,7 @@ void TerrainMesh_Build(void)
       for (iVal35 = 6; iVal35 != 0; iVal35 = iVal35 + -1) {
         *(uint32_t *)dPtr57 = *uPtr28;
         uPtr28 = uPtr28 + 1;
-        dPtr57 = (double *)((int32_t)dPtr57 + 4);
+        dPtr57 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr57 + 4));
       }
       iVal35 = local_b98[0xb];
       uVal44 = uVal46 & 1;
@@ -381,7 +381,7 @@ label_005101bf:
             local_be8 = (int32_t)lVal2;
             iVal45 = local_be8 >> 3;
             local_be8 = (int32_t)(int64_t)ROUND(local_aec * (fVal8 - local_ae4));
-            igi_subpiece8((const void *)&(local_c24), 0) = (uint8_t)lVal2;
+            igi_store_subpiece8((void *)&((__typeof__((const void *)&(local_c24))){(const void *)&(local_c24)}), 0, (uint8_t)lVal2);
             bVal50 = *(char *)(iVal45 + local_ae0 + (local_be8 << ((uint8_t)local_af0 & 0x1f))) >>
                      ((uint8_t)local_c24 & 7);
             while ((bVal50 & 1) == 0) {
@@ -396,7 +396,7 @@ label_005101bf:
               local_be8 = (int32_t)lVal2;
               iVal45 = local_be8;
               local_be8 = (int32_t)(int64_t)ROUND((fVal8 - *fPtr1) * *fPtr33);
-              igi_subpiece8((const void *)&(local_c24), 0) = (uint8_t)lVal2;
+              igi_store_subpiece8((void *)&((__typeof__((const void *)&(local_c24))){(const void *)&(local_c24)}), 0, (uint8_t)lVal2);
               bVal50 = *(char *)((iVal45 >> 3) + *uPtr42 + (local_be8 << ((uint8_t)*uPtr41 & 0x1f)))
                        >> ((uint8_t)local_c24 & 7);
             }

@@ -3,7 +3,7 @@
  *
  * Name      : Graph_Grow
  * Module    : graph
- * Signature : void Graph_Grow(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t Graph_Grow(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "graph.h"
 
-void Graph_Grow(int32_t arg1,int32_t arg2)
+uint32_t Graph_Grow(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
   uint32_t uVal6;
-  uint32_t *uPtr7;
-  uint32_t *uPtr8;
+  uint32_t * uPtr7;
+  uint32_t * uPtr8;
 
   uPtr2 = *(uint32_t **)(arg1 + 0x6c);
   iVal1 = *(int32_t *)(arg1 + 0x58) + ((arg2 - *(int32_t *)(arg1 + 0x58)) / 100 + 1) * 100;

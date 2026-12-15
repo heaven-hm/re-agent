@@ -3,7 +3,7 @@
  *
  * Name      : Generator_Run
  * Module    : generator
- * Signature : void Generator_Run(int32_t arg1)
+ * Signature : uint32_t Generator_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "generator.h"
 
-void Generator_Run(int32_t arg1)
+uint32_t Generator_Run(int32_t arg1)
 {
   char cVal1;
   char cVal2;
@@ -31,7 +31,7 @@ void Generator_Run(int32_t arg1)
     cVal2 = VarString_HasExpr(arg1 + 0x240);
     if (cVal2 != '\0') {
       fVal5 = (long double)VarString_EvalReal(arg1 + 0x240,arg1);
-      igi_subpiece8((const void *)&(stackU_8), 0) = (uint8_t)(int64_t)ROUND(fVal5);
+      igi_store_subpiece8((void *)&((__typeof__((const void *)&(stackU_8))){(const void *)&(stackU_8)}), 0, (uint8_t)(int64_t)ROUND(fVal5));
       *(uint8_t *)(arg1 + 0x23c) = (uint8_t)stackU_8;
     }
   }

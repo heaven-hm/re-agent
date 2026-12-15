@@ -3,7 +3,7 @@
  *
  * Name      : GunPart_MoveHandler
  * Module    : weapon
- * Signature : void GunPart_MoveHandler(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t GunPart_MoveHandler(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "weapon.h"
 
-void GunPart_MoveHandler(int32_t arg1,uint32_t *arg2)
+uint32_t GunPart_MoveHandler(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
   double dVal2;
-  float *fPtr3;
+  float * fPtr3;
   int32_t iVal4;
-  double *dPtr5;
-  uint64_t *uPtr6;
-  uint32_t *uPtr7;
+  double * dPtr5;
+  uint64_t * uPtr6;
+  uint32_t * uPtr7;
   double stackD_40;
   double stackD_38;
   double stackD_30;
@@ -51,7 +51,7 @@ void GunPart_MoveHandler(int32_t arg1,uint32_t *arg2)
   for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
     *(uint32_t *)dPtr5 = *(uint32_t *)uPtr6;
     uPtr6 = (uint64_t *)((int32_t)uPtr6 + 4);
-    dPtr5 = (double *)((int32_t)dPtr5 + 4);
+    dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
   }
   dPtr5 = (double *)*arg2;
   stackD_40 = dVal2 + *dPtr5;
@@ -62,7 +62,7 @@ void GunPart_MoveHandler(int32_t arg1,uint32_t *arg2)
   uPtr7 = (uint32_t *)(arg1 + 0x20);
   for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
     *uPtr7 = *(uint32_t *)dPtr5;
-    dPtr5 = (double *)((int32_t)dPtr5 + 4);
+    dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
     uPtr7 = uPtr7 + 1;
   }
   fPtr3 = (float *)arg2[1];

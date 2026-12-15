@@ -3,7 +3,7 @@
  *
  * Name      : BulletHole_Place
  * Module    : fx
- * Signature : void BulletHole_Place(double *arg1,float *arg2,int32_t arg3,float *arg4,int32_t arg5, float arg6,float arg7,float arg8)
+ * Signature : uint32_t BulletHole_Place(double *arg1, float *arg2, int32_t arg3, float *arg4, int32_t arg5, double arg6, double arg7, double arg8)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "fx.h"
 
-void BulletHole_Place(double *arg1,float *arg2,int32_t arg3,float *arg4,int32_t arg5, float arg6,float arg7,float arg8)
+uint32_t BulletHole_Place(double *arg1, float *arg2, int32_t arg3, float *arg4, int32_t arg5, double arg6, double arg7, double arg8)
 {
-  float *fPtr1;
-  float *fPtr2;
-  float *fPtr3;
-  float *fPtr4;
+  float * fPtr1;
+  float * fPtr2;
+  float * fPtr3;
+  float * fPtr4;
   float fVal5;
   float fVal6;
   float fVal7;
@@ -34,8 +34,8 @@ void BulletHole_Place(double *arg1,float *arg2,int32_t arg3,float *arg4,int32_t 
   char cVal15;
   char cVal16;
   int32_t iVal17;
-  double *dPtr18;
-  double *dPtr19;
+  double * dPtr18;
+  double * dPtr19;
   double local_e8;
   double local_e0;
   double local_d8;
@@ -160,8 +160,8 @@ void BulletHole_Place(double *arg1,float *arg2,int32_t arg3,float *arg4,int32_t 
   dPtr19 = &local_78;
   for (iVal17 = 6; iVal17 != 0; iVal17 = iVal17 + -1) {
     *(uint32_t *)dPtr19 = *(uint32_t *)dPtr18;
-    dPtr18 = (double *)((int32_t)dPtr18 + 4);
-    dPtr19 = (double *)((int32_t)dPtr19 + 4);
+    dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
+    dPtr19 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr19 + 4));
   }
   dVal12 = local_e8 + *arg1;
   local_78 = dVal12;
@@ -180,8 +180,8 @@ void BulletHole_Place(double *arg1,float *arg2,int32_t arg3,float *arg4,int32_t 
   dPtr19 = &local_90;
   for (iVal17 = 6; iVal17 != 0; iVal17 = iVal17 + -1) {
     *(uint32_t *)dPtr19 = *(uint32_t *)dPtr18;
-    dPtr18 = (double *)((int32_t)dPtr18 + 4);
-    dPtr19 = (double *)((int32_t)dPtr19 + 4);
+    dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
+    dPtr19 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr19 + 4));
   }
   local_90 = local_e8 + dVal8;
   local_88 = local_88 + arg1[1];
@@ -198,8 +198,8 @@ void BulletHole_Place(double *arg1,float *arg2,int32_t arg3,float *arg4,int32_t 
   dPtr19 = &local_a8;
   for (iVal17 = 6; iVal17 != 0; iVal17 = iVal17 + -1) {
     *(uint32_t *)dPtr19 = *(uint32_t *)dPtr18;
-    dPtr18 = (double *)((int32_t)dPtr18 + 4);
-    dPtr19 = (double *)((int32_t)dPtr19 + 4);
+    dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
+    dPtr19 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr19 + 4));
   }
   local_a8 = local_e8 + *arg1;
   local_a0 = local_a0 + arg1[1];
@@ -216,8 +216,8 @@ void BulletHole_Place(double *arg1,float *arg2,int32_t arg3,float *arg4,int32_t 
   dPtr19 = &local_e8;
   for (iVal17 = 6; iVal17 != 0; iVal17 = iVal17 + -1) {
     *(uint32_t *)dPtr19 = *(uint32_t *)dPtr18;
-    dPtr18 = (double *)((int32_t)dPtr18 + 4);
-    dPtr19 = (double *)((int32_t)dPtr19 + 4);
+    dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
+    dPtr19 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr19 + 4));
   }
   local_e8 = local_60 + *arg1;
   local_e0 = local_e0 + arg1[1];

@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_LookAt
  * Module    : human
- * Signature : void HumanCamera_LookAt(float *arg1,double *arg2,double *arg3)
+ * Signature : uint32_t HumanCamera_LookAt(float *arg1, double *arg2, double *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanCamera_LookAt(float *arg1,double *arg2,double *arg3)
+uint32_t HumanCamera_LookAt(float *arg1, double *arg2, double *arg3)
 {
   float fVal1;
   float fVal2;
@@ -54,14 +54,14 @@ void HumanCamera_LookAt(float *arg1,double *arg2,double *arg3)
     local_38 = local_38 * fVal1;
     fVal1 = fVal1 * 0.0;
   }
-  igi_subpiece32((const void *)&(local_24), 0) = local_38 * fVal4 - fVal1 * fVal3;
-  igi_subpiece32((const void *)&(local_24), 4) = -(local_3c * fVal4 - fVal1 * fVal2);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_24))){(const void *)&(local_24)}), 0, local_38 * fVal4 - fVal1 * fVal3);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_24))){(const void *)&(local_24)}), 4, -(local_3c * fVal4 - fVal1 * fVal2));
   fVal5 = local_3c * fVal3 - local_38 * fVal2;
   if ((((float)local_24 != 0.0) || (igi_subpiece32((const void *)&(local_24), 4) != 0.0)) || (fVal5 != 0.0)) {
     fVal6 = 1.0 / SQRT(fVal5 * fVal5 +
                        igi_subpiece32((const void *)&(local_24), 4) * igi_subpiece32((const void *)&(local_24), 4) + (float)local_24 * (float)local_24);
-    igi_subpiece32((const void *)&(local_24), 0) = (float)local_24 * fVal6;
-    igi_subpiece32((const void *)&(local_24), 4) = igi_subpiece32((const void *)&(local_24), 4) * fVal6;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_24))){(const void *)&(local_24)}), 0, (float)local_24 * fVal6);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_24))){(const void *)&(local_24)}), 4, igi_subpiece32((const void *)&(local_24), 4) * fVal6);
     fVal5 = fVal5 * fVal6;
   }
   *arg1 = local_3c;

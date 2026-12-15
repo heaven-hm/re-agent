@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_GetWaypointPos
  * Module    : anim
- * Signature : void SplineObj_GetWaypointPos(uint32_t *arg1,uint32_t arg2,int32_t arg3)
+ * Signature : uint32_t SplineObj_GetWaypointPos(uint32_t *arg1, uint32_t arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "anim.h"
 
-void SplineObj_GetWaypointPos(uint32_t *arg1,uint32_t arg2,int32_t arg3)
+uint32_t SplineObj_GetWaypointPos(uint32_t *arg1, uint32_t arg2, int32_t arg3)
 {
   uint32_t uVal1;
   int32_t iVal2;
   uint16_t extraOutVar;
   int32_t iVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
 
   uVal1 = Task_FindById(arg2);
   iVal2 = Task_FindChild(uVal1,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));

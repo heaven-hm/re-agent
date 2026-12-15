@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_SetTime
  * Module    : render
- * Signature : void Dirlight_SetTime(float arg1)
+ * Signature : uint32_t Dirlight_SetTime(double arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void Dirlight_SetTime(float arg1)
+uint32_t Dirlight_SetTime(double arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
@@ -23,7 +23,7 @@ void Dirlight_SetTime(float arg1)
   iVal2 = 0;
   if (0 < globalData_00ba1e08) {
     do {
-      iVal1 = *(int32_t *)(*(int32_t *)(globalData_00ba1e04 + iVal2 * 4) * globalData_00ba1e10 + globalData_00ba1e00);
+      iVal1 = *(int32_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00ba1e04 + iVal2 * 4) * globalData_00ba1e10 + globalData_00ba1e00));
       if (arg1 != *(float *)(iVal1 + 0x5c)) {
         *(float *)(iVal1 + 0x5c) = arg1;
         Dirlight_Update(iVal1);

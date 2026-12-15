@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_Run
  * Module    : scamera
- * Signature : void SCamera_Run(int32_t arg1)
+ * Signature : uint32_t SCamera_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "scamera.h"
 
-void SCamera_Run(int32_t arg1)
+uint32_t SCamera_Run(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   char cVal2;
   uint32_t uVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
   long double fVal5;
   uint8_t stackU_8;
 

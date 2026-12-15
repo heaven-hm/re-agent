@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5E53
  * Module    : unknown
- * Signature : LONG Unresolved_004A5E53(uint32_t arg1,_EXCEPTION_POINTERS *arg2)
+ * Signature : LONG Unresolved_004A5E53(uint32_t arg1, _EXCEPTION_POINTERS *arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "unknown.h"
 
-LONG Unresolved_004A5E53(uint32_t arg1,_EXCEPTION_POINTERS *arg2)
+LONG Unresolved_004A5E53(uint32_t arg1, _EXCEPTION_POINTERS *arg2)
 {
-  CodePointer *cPtr1;
+  CodePointer * cPtr1;
   uint32_t uVal2;
   uint32_t uVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal4;
   LONG LVar5;
   int32_t iVal6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr7;
 
   ptrVal4 = (int32_t *)Unresolved_004A5F94(arg1);
   uVal3 = globalData_009360b0;

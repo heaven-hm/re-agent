@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_AddBox
  * Module    : object
- * Signature : void DynCube_AddBox(int32_t arg1,int32_t arg2,double *arg3,double *arg4,double *arg5, uint32_t arg6)
+ * Signature : uint32_t DynCube_AddBox(int32_t arg1, int32_t arg2, double *arg3, double *arg4, double *arg5, uint32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-void DynCube_AddBox(int32_t arg1,int32_t arg2,double *arg3,double *arg4,double *arg5, uint32_t arg6)
+uint32_t DynCube_AddBox(int32_t arg1, int32_t arg2, double *arg3, double *arg4, double *arg5, uint32_t arg6)
 {
   uint16_t uVal1;
   int32_t iVal2;
@@ -38,7 +38,7 @@ void DynCube_AddBox(int32_t arg1,int32_t arg2,double *arg3,double *arg4,double *
   uint32_t uVal19;
   int32_t iVal20;
   int32_t iVal21;
-  int16_t *sPtr22;
+  int16_t * sPtr22;
   int32_t local_2c;
 
   iVal17 = DynCube_GetTree(arg6,*(uint16_t *)(arg2 + 0x1c));
@@ -70,11 +70,11 @@ void DynCube_AddBox(int32_t arg1,int32_t arg2,double *arg3,double *arg4,double *
   iVal7 = *(int32_t *)(arg1 + 0xde4);
   iVal8 = *(int32_t *)(arg1 + 0xde8);
   *(uint32_t *)(arg2 + 0x20) = *(uint32_t *)arg3;
-  *(uint32_t *)(arg2 + 0x24) = *(uint32_t *)((int32_t)arg3 + 4);
+  *(uint32_t *)(arg2 + 0x24) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 4));
   *(uint32_t *)(arg2 + 0x28) = *(uint32_t *)(arg3 + 1);
-  *(uint32_t *)(arg2 + 0x2c) = *(uint32_t *)((int32_t)arg3 + 0xc);
+  *(uint32_t *)(arg2 + 0x2c) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0xc));
   *(uint32_t *)(arg2 + 0x30) = *(uint32_t *)(arg3 + 2);
-  *(uint32_t *)(arg2 + 0x34) = *(uint32_t *)((int32_t)arg3 + 0x14);
+  *(uint32_t *)(arg2 + 0x34) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x14));
   *(uint32_t *)(arg2 + 0x44) = 0;
   uVal1 = (&globalData_00af5f08)[(uint32_t)*(uint16_t *)(arg2 + 0x1c) * 0x18];
   *(uint32_t *)(arg2 + 0x60) = 0;

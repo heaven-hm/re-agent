@@ -3,7 +3,7 @@
  *
  * Name      : Wildcard_Find
  * Module    : misc
- * Signature : void Wildcard_Find(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6)
+ * Signature : uint32_t Wildcard_Find(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Wildcard_Find(uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6)
+uint32_t Wildcard_Find(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6)
 {
   uint8_t local_200 [512];
 

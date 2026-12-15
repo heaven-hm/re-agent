@@ -3,7 +3,7 @@
  *
  * Name      : Display_SoundInvalidFilename
  * Module    : display
- * Signature : void Display_SoundInvalidFilename(char *arg1,char *arg2)
+ * Signature : uint32_t Display_SoundInvalidFilename(char *arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "display.h"
 
-void Display_SoundInvalidFilename(char *arg1,char *arg2)
+uint32_t Display_SoundInvalidFilename(char *arg1, char *arg2)
 {
-  char *cPtr1;
-  char *cPtr2;
+  char * cPtr1;
+  char * cPtr2;
   char cVal3;
   size_t _Count;
 

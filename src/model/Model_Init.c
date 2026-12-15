@@ -3,7 +3,7 @@
  *
  * Name      : Model_Init
  * Module    : model
- * Signature : void Model_Init(void)
+ * Signature : uint32_t Model_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "model.h"
 
-void Model_Init(void)
+uint32_t Model_Init(void)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
 
   uPtr2 = &globalData_00a443a0;
   for (iVal1 = 0x2a30; iVal1 != 0; iVal1 = iVal1 + -1) {
@@ -28,7 +28,7 @@ void Model_Init(void)
   globalData_00a4ec60 = &globalData_00a4ec64;
   globalData_00a4ec68 = &globalData_00a4ec60;
   _globalData_00a4ec64 = 0;
-  igi_subpiece8((const void *)&(globalData_00a4ed6c), 0) = 0;
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_00a4ed6c))){(const void *)&(globalData_00a4ed6c)}), 0, 0);
   globalData_00a4edec = 0;
   globalData_00a4edf0 = 0;
   globalData_00548200 = RenderMode_CreateMethod(string_InitModels_00548258);

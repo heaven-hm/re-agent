@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_Disable
  * Module    : ai
- * Signature : void CellMask_Disable(void)
+ * Signature : uint32_t CellMask_Disable(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ai.h"
 
-void CellMask_Disable(void)
+uint32_t CellMask_Disable(void)
 {
   globalData_0054876c = 0;
   return;

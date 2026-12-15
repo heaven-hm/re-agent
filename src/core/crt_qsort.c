@@ -3,7 +3,7 @@
  *
  * Name      : crt_qsort
  * Module    : core
- * Signature : void crt_qsort(uint32_t *arg1,uint32_t *arg2,uint32_t arg3,CodePointer *arg4)
+ * Signature : uint32_t crt_qsort(uint32_t *arg1, uint32_t *arg2, uint32_t arg3, CodePointer *arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void crt_qsort(uint32_t *arg1,uint32_t *arg2,uint32_t arg3,CodePointer *arg4)
+uint32_t crt_qsort(uint32_t *arg1, uint32_t *arg2, uint32_t arg3, CodePointer *arg4)
 {
   uint32_t uVal1;
   uint32_t uVal2;

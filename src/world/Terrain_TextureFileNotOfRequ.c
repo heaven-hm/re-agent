@@ -18,14 +18,14 @@
 uint32_t * Terrain_TextureFileNotOfRequ(uint32_t arg1)
 {
   int32_t iVal1;
-  char *cPtr2;
-  uint32_t *uPtr3;
+  char * cPtr2;
+  uint32_t * uPtr3;
   uint32_t uVal4;
   uint32_t uVal5;
-  char *cPtr6;
+  char * cPtr6;
   uint32_t uVal7;
   uint32_t local_8;
-  uint32_t *local_4;
+  uint32_t * local_4;
 
   Texture_BeginFileLoad();
   cPtr2 = (char *)Resource_Load(arg1,0);

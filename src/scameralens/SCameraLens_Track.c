@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_Track
  * Module    : scameralens
- * Signature : void SCameraLens_Track(int32_t arg1)
+ * Signature : uint32_t SCameraLens_Track(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "scameralens.h"
 
-void SCameraLens_Track(int32_t arg1)
+uint32_t SCameraLens_Track(int32_t arg1)
 {
   float fVal1;
   int16_t sVal2;
   int32_t iVal3;
   float fVal4;
   float fVal5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
   int32_t iVal8;
-  double *dPtr9;
-  double **dPtrPtr10;
+  double * dPtr9;
+  double ** dPtrPtr10;
   long double fVal11;
   long double fVal12;
-  double *apdStack_64 [5];
-  char *stackCPtr_50;
+  double * apdStack_64 [5];
+  char * stackCPtr_50;
   uint32_t local_3c;
   double local_30;
   double local_28;
@@ -98,8 +98,8 @@ void SCameraLens_Track(int32_t arg1)
     dPtr9 = &local_18;
     dPtrPtr10 = apdStack_64;
     for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
-      *dPtrPtr10 = (double *)*(uint32_t *)dPtr9;
-      dPtr9 = (double *)((int32_t)dPtr9 + 4);
+      *dPtrPtr10 = (double *)(uintptr_t)(int64_t)(*(uint32_t *)dPtr9);
+      dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
       dPtrPtr10 = dPtrPtr10 + 1;
     }
     fVal11 = (long double)Vec3d_YawAngle();

@@ -3,7 +3,7 @@
  *
  * Name      : Human_UpdateWeapon
  * Module    : human
- * Signature : void Human_UpdateWeapon(int32_t arg1)
+ * Signature : uint32_t Human_UpdateWeapon(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void Human_UpdateWeapon(int32_t arg1)
+uint32_t Human_UpdateWeapon(int32_t arg1)
 {
   int32_t iVal1;
   float fVal2;
@@ -28,9 +28,9 @@ void Human_UpdateWeapon(int32_t arg1)
   float local_80;
   uint8_t local_7c;
   uint8_t local_7b;
-  double *local_78;
-  uint8_t *local_74;
-  float *local_70;
+  double * local_78;
+  uint8_t * local_74;
+  float * local_70;
   uint32_t local_6c;
   int32_t local_68;
   int32_t local_64;
@@ -65,7 +65,7 @@ void Human_UpdateWeapon(int32_t arg1)
     local_38 = (double)((float)local_38 + 0.0);
     local_30 = (double)((float)local_30 + 0.0);
     if (*(int32_t *)(iVal4 + 0x610) == 4) {
-      fVal2 = (float)*(int32_t *)(arg1 + 0x4e0);
+      fVal2 = (float)*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x4e0));
       if (3.0 <= fVal2) {
         if (60.0 < fVal2) {
           fVal2 = 60.0;

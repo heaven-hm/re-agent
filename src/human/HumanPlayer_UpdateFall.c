@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_UpdateFall
  * Module    : human
- * Signature : void HumanPlayer_UpdateFall(int32_t arg1)
+ * Signature : uint32_t HumanPlayer_UpdateFall(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "human.h"
 
-void HumanPlayer_UpdateFall(int32_t arg1)
+uint32_t HumanPlayer_UpdateFall(int32_t arg1)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
   float fVal3;
   char cVal4;
-  char *cPtr5;
+  char * cPtr5;
   float local_54;
   uint32_t local_3c;
   uint32_t local_38;
@@ -77,7 +77,7 @@ void HumanPlayer_UpdateFall(int32_t arg1)
   fVal2 = fVal2 - 14.0;
   local_30 = 0x46a00000;
   if (0.0 < fVal2) {
-    *(uint32_t *)(arg1 + 0x2e8) = 0xd;
+    *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x2e8)) = 0xd;
     HumanDamage_GetZone(fPtr1,0xd);
     fVal2 = fVal2 * 0.07692308 * *(float *)(arg1 + 600);
     cVal4 = PlayerXPHit();

@@ -3,7 +3,7 @@
  *
  * Name      : FX_Germany
  * Module    : fx
- * Signature : void FX_Germany(void)
+ * Signature : uint32_t FX_Germany(void)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void FX_Germany(void)
+uint32_t FX_Germany(void)
 {
   int32_t iVal1;
 

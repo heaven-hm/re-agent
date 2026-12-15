@@ -3,7 +3,7 @@
  *
  * Name      : Mem_Shutdown
  * Module    : mem
- * Signature : void Mem_Shutdown(void)
+ * Signature : uint32_t Mem_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "mem.h"
 
-void Mem_Shutdown(void)
+uint32_t Mem_Shutdown(void)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
-  uint8_t *uPtr4;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
+  uint8_t * uPtr4;
   int32_t iVal5;
 
   iVal5 = 0;

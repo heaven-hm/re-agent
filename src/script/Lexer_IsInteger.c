@@ -18,7 +18,7 @@
 uint32_t Lexer_IsInteger(int32_t arg1)
 {
   char cVal1;
-  char *cPtr2;
+  char * cPtr2;
 
   cPtr2 = *(char **)(arg1 + 0x14);
   cVal1 = *cPtr2;

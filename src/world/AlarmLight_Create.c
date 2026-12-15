@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Create
  * Module    : world
- * Signature : void AlarmLight_Create(int32_t arg1)
+ * Signature : uint32_t AlarmLight_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "world.h"
 
-void AlarmLight_Create(int32_t arg1)
+uint32_t AlarmLight_Create(int32_t arg1)
 {
   float fVal1;
   uint32_t uVal2;
-  uint8_t *uPtr3;
+  uint8_t * uPtr3;
   int32_t iVal4;
-  uint32_t *uPtr5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr5;
+  uint32_t * uPtr6;
   long double fVal7;
 
   RigidDynCubeObj_Init(globalData_00a44344,arg1,0);

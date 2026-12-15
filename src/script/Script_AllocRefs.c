@@ -3,7 +3,7 @@
  *
  * Name      : Script_AllocRefs
  * Module    : script
- * Signature : void Script_AllocRefs(int32_t arg1)
+ * Signature : uint32_t Script_AllocRefs(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "script.h"
 
-void Script_AllocRefs(int32_t arg1)
+uint32_t Script_AllocRefs(int32_t arg1)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
 
   uPtr1 = (uint32_t *)Mem_Alloc((arg1 * 3 + 3) * 4,4);
   uPtr1[1] = 0;

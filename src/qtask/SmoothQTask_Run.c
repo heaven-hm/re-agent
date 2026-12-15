@@ -3,7 +3,7 @@
  *
  * Name      : SmoothQTask_Run
  * Module    : qtask
- * Signature : void SmoothQTask_Run(int32_t arg1)
+ * Signature : uint32_t SmoothQTask_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "qtask.h"
 
-void SmoothQTask_Run(int32_t arg1)
+uint32_t SmoothQTask_Run(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   double dVal2;
   char cVal3;
   uint32_t uVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   long double fVal6;
   int32_t stackI_8;
 

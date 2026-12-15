@@ -3,7 +3,7 @@
  *
  * Name      : Wire_Create
  * Module    : render
- * Signature : void Wire_Create(int32_t arg1)
+ * Signature : uint32_t Wire_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void Wire_Create(int32_t arg1)
+uint32_t Wire_Create(int32_t arg1)
 {
   float fVal1;
   uint32_t uVal2;

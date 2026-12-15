@@ -3,7 +3,7 @@
  *
  * Name      : LevelScript_Shutdown
  * Module    : core
- * Signature : void LevelScript_Shutdown(void)
+ * Signature : uint32_t LevelScript_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void LevelScript_Shutdown(void)
+uint32_t LevelScript_Shutdown(void)
 {
   uint16_t extraOutVar;
 

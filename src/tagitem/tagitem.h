@@ -13,13 +13,13 @@
 extern "C" {
 #endif
 
-int32_t TagItem_AddReal32(uint32_t arg1,char *arg2,uint32_t arg3);
-int32_t TagItem_AddString16(uint32_t arg1,char *arg2,char *arg3);
-int32_t * TagItem_Find(int32_t arg1,uint8_t *arg2);
-void TagItem_Init(void);
-void TagItem_OnChanged(int32_t arg1);
-void TagItem_SetParamType(int32_t arg1,uint32_t arg2);
-void TagItem_Shutdown(void);
+int32_t TagItem_AddReal32();
+int32_t TagItem_AddString16();
+int32_t * TagItem_Find();
+uint32_t TagItem_Init();
+uint32_t TagItem_OnChanged();
+uint32_t TagItem_SetParamType();
+uint32_t TagItem_Shutdown();
 
 #ifdef __cplusplus
 }

@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObjAttachedToBone_Close
  * Module    : editrigidobjattachedtobone
- * Signature : void EditRigidObjAttachedToBone_Close(void)
+ * Signature : uint32_t EditRigidObjAttachedToBone_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "editrigidobjattachedtobone.h"
 
-void EditRigidObjAttachedToBone_Close(void)
+uint32_t EditRigidObjAttachedToBone_Close(void)
 {
   TaskType_Free(globalData_00ba8084);
   QTaskList_Free(globalData_00ba8080);

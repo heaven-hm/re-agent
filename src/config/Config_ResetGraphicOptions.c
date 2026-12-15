@@ -3,7 +3,7 @@
  *
  * Name      : Config_ResetGraphicOptions
  * Module    : config
- * Signature : void Config_ResetGraphicOptions(uint32_t *arg1)
+ * Signature : uint32_t Config_ResetGraphicOptions(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "config.h"
 
-void Config_ResetGraphicOptions(uint32_t *arg1)
+uint32_t Config_ResetGraphicOptions(uint32_t *arg1)
 {
   int32_t iVal1;
-  uint8_t **uPtrPtr2;
-  uint8_t *local_18 [6];
+  uint8_t ** uPtrPtr2;
+  uint8_t * local_18 [6];
 
   iVal1 = Profile_GetActive();
   *(uint8_t *)(iVal1 + 0x1d) = 1;

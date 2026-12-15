@@ -13,14 +13,14 @@
 extern "C" {
 #endif
 
-int32_t Lzss_AddString(int32_t arg1,int32_t arg2,uint32_t arg3,int16_t *arg4);
-void Lzss_Compress(uint32_t arg1,int32_t arg2,uint32_t *arg3,uint32_t arg4);
-void Lzss_ContractNode(int32_t arg1,int16_t arg2,int16_t arg3);
-void Lzss_Decompress(uint32_t arg1,uint32_t arg2,uint32_t *arg3);
-int32_t Lzss_FindNextNode(int32_t arg1,int16_t arg2);
-void Lzss_InitTree(uint32_t *arg1,int16_t arg2);
-void Lzss_Register(void);
-void Lzss_ReplaceNode(int32_t arg1,int16_t arg2,int16_t arg3);
+int32_t Lzss_AddString();
+uint32_t Lzss_Compress();
+uint32_t Lzss_ContractNode();
+uint32_t Lzss_Decompress();
+int32_t Lzss_FindNextNode();
+uint32_t Lzss_InitTree();
+uint32_t Lzss_Register();
+uint32_t Lzss_ReplaceNode();
 
 #ifdef __cplusplus
 }

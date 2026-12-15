@@ -3,7 +3,7 @@
  *
  * Name      : Radio_Init
  * Module    : radio
- * Signature : void Radio_Init(void)
+ * Signature : uint32_t Radio_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "radio.h"
 
-void Radio_Init(void)
+uint32_t Radio_Init(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;
@@ -23,8 +23,8 @@ void Radio_Init(void)
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
   uint16_t extraOutVar03;
-  uint8_t *uPtr2;
-  uint8_t *uPtr3;
+  uint8_t * uPtr2;
+  uint8_t * uPtr3;
   int32_t iVal4;
   uint8_t local_2e8 [580];
   uint8_t local_a4 [80];

@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObj_New
  * Module    : editrigidobj
- * Signature : int32_t EditRigidObj_New(uint32_t arg1,char *arg2,uint32_t *arg3,uint32_t *arg4, uint32_t *arg5,uint32_t *arg6)
+ * Signature : int32_t EditRigidObj_New(uint32_t arg1, char *arg2, uint32_t *arg3, uint32_t *arg4, uint32_t *arg5, uint32_t *arg6)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "editrigidobj.h"
 
-int32_t EditRigidObj_New(uint32_t arg1,char *arg2,uint32_t *arg3,uint32_t *arg4, uint32_t *arg5,uint32_t *arg6)
+int32_t EditRigidObj_New(uint32_t arg1, char *arg2, uint32_t *arg3, uint32_t *arg4, uint32_t *arg5, uint32_t *arg6)
 {
   char cVal1;
   int32_t iVal2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  char *cPtr6;
-  uint32_t *uPtr7;
-  char *cPtr8;
+  char * cPtr6;
+  uint32_t * uPtr7;
+  char * cPtr8;
 
   iVal2 = Task_New(arg1,globalData_0054e1ac,0);
   uPtr7 = (uint32_t *)(iVal2 + 0xf0);

@@ -3,7 +3,7 @@
  *
  * Name      : Anim_PrepareSlerps
  * Module    : anim
- * Signature : void Anim_PrepareSlerps(int32_t arg1)
+ * Signature : uint32_t Anim_PrepareSlerps(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void Anim_PrepareSlerps(int32_t arg1)
+uint32_t Anim_PrepareSlerps(int32_t arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
@@ -23,11 +23,11 @@ void Anim_PrepareSlerps(int32_t arg1)
   int32_t iVal4;
   int32_t iVal5;
   int32_t iVal6;
-  int32_t *ptrVal7;
+  int32_t * ptrVal7;
   int32_t iVal8;
   int32_t iVal9;
   int32_t local_68;
-  int32_t *local_64;
+  int32_t * local_64;
   int32_t local_60;
   uint32_t local_50;
   uint32_t local_4c;

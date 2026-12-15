@@ -3,7 +3,7 @@
  *
  * Name      : GunCasing_New
  * Module    : weapon
- * Signature : int32_t GunCasing_New(uint32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t *arg4, uint32_t arg5)
+ * Signature : int32_t GunCasing_New(uint32_t arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4, uint32_t arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-int32_t GunCasing_New(uint32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t *arg4, uint32_t arg5)
+int32_t GunCasing_New(uint32_t arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4, uint32_t arg5)
 {
   int32_t iVal1;
   uint32_t uVal2;
@@ -23,7 +23,7 @@ int32_t GunCasing_New(uint32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t *arg4
   uint32_t uVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr7;
 
   iVal1 = Task_New(arg1,globalData_005be3c4,0);
   uVal2 = VirModel_Find(arg5);

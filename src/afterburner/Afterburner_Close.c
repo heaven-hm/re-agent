@@ -3,7 +3,7 @@
  *
  * Name      : Afterburner_Close
  * Module    : afterburner
- * Signature : void Afterburner_Close(void)
+ * Signature : uint32_t Afterburner_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "afterburner.h"
 
-void Afterburner_Close(void)
+uint32_t Afterburner_Close(void)
 {
   TaskType_Free(globalData_0057bcf8);
   Primitive_Unregister(globalData_00bc2364);

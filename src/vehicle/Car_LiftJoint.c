@@ -3,7 +3,7 @@
  *
  * Name      : Car_LiftJoint
  * Module    : vehicle
- * Signature : void Car_LiftJoint(int32_t arg1,int32_t arg2,float arg3,float arg4)
+ * Signature : uint32_t Car_LiftJoint(int32_t arg1, int32_t arg2, double arg3, double arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-void Car_LiftJoint(int32_t arg1,int32_t arg2,float arg3,float arg4)
+uint32_t Car_LiftJoint(int32_t arg1, int32_t arg2, double arg3, double arg4)
 {
   int32_t iVal1;
   int32_t iVal2;

@@ -3,7 +3,7 @@
  *
  * Name      : Graph_EdgePoint
  * Module    : graph
- * Signature : void Graph_EdgePoint(double *arg1,int32_t arg2,double *arg3,double *arg4,char arg5)
+ * Signature : uint32_t Graph_EdgePoint(double *arg1, int32_t arg2, double *arg3, double *arg4, int32_t arg5)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "graph.h"
 
-void Graph_EdgePoint(double *arg1,int32_t arg2,double *arg3,double *arg4,char arg5)
+uint32_t Graph_EdgePoint(double *arg1, int32_t arg2, double *arg3, double *arg4, int32_t arg5)
 {
   double dVal1;
   double dVal2;
@@ -43,18 +43,18 @@ void Graph_EdgePoint(double *arg1,int32_t arg2,double *arg3,double *arg4,char ar
         *arg1 = dVal1;
         *(uint32_t *)(arg1 + 2) = 0;
         arg1[1] = dVal2;
-        *(uint32_t *)((int32_t)arg1 + 0x14) = 0;
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x14)) = 0;
         if (arg5 == '\0') {
           *arg1 = *arg3 - dVal1;
           arg1[1] = arg3[1] - dVal2;
           *(uint32_t *)(arg1 + 2) = *(uint32_t *)(arg3 + 2);
-          *(uint32_t *)((int32_t)arg1 + 0x14) = *(uint32_t *)((int32_t)arg3 + 0x14);
+          *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x14)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x14));
           return;
         }
         *arg1 = dVal1 + *arg3;
         arg1[1] = dVal2 + arg3[1];
         *(uint32_t *)(arg1 + 2) = *(uint32_t *)(arg3 + 2);
-        *(uint32_t *)((int32_t)arg1 + 0x14) = *(uint32_t *)((int32_t)arg3 + 0x14);
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x14)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x14));
         return;
       }
     }
@@ -75,26 +75,26 @@ void Graph_EdgePoint(double *arg1,int32_t arg2,double *arg3,double *arg4,char ar
         }
         arg1[1] = dVal1;
         *(uint32_t *)(arg1 + 2) = 0;
-        *(uint32_t *)((int32_t)arg1 + 0x14) = 0;
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x14)) = 0;
         if (arg5 == '\0') {
           *arg1 = *arg3 - dVal2;
           arg1[1] = arg3[1] - dVal1;
           *(uint32_t *)(arg1 + 2) = *(uint32_t *)(arg3 + 2);
-          *(uint32_t *)((int32_t)arg1 + 0x14) = *(uint32_t *)((int32_t)arg3 + 0x14);
+          *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x14)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x14));
           return;
         }
         *arg1 = dVal2 + *arg3;
         arg1[1] = dVal1 + arg3[1];
         *(uint32_t *)(arg1 + 2) = *(uint32_t *)(arg3 + 2);
-        *(uint32_t *)((int32_t)arg1 + 0x14) = *(uint32_t *)((int32_t)arg3 + 0x14);
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x14)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x14));
         return;
       }
     }
   }
   for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
     *(uint32_t *)arg1 = *(uint32_t *)arg3;
-    arg3 = (double *)((int32_t)arg3 + 4);
-    arg1 = (double *)((int32_t)arg1 + 4);
+    arg3 = (double *)(uintptr_t)(int64_t)(((int32_t)arg3 + 4));
+    arg1 = (double *)(uintptr_t)(int64_t)(((int32_t)arg1 + 4));
   }
   return;
 }

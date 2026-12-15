@@ -3,7 +3,7 @@
  *
  * Name      : Car_Drive
  * Module    : vehicle
- * Signature : void Car_Drive(uint32_t arg1)
+ * Signature : uint32_t Car_Drive(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "vehicle.h"
 
-void Car_Drive(uint32_t arg1)
+uint32_t Car_Drive(uint32_t arg1)
 {
   float fVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
   int32_t iVal4;
   uint32_t uVal5;
   uint32_t uVal6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr7;
   uint8_t local_14 [4];
   int32_t local_10;
   float local_c;
@@ -96,7 +96,7 @@ void Car_Drive(uint32_t arg1)
                     (uPtr7,&local_c);
         }
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-        uPtr7 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+        uPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
       } while (uPtr7 != (uint32_t *)0x0);
     }
   }

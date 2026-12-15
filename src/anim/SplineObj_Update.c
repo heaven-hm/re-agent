@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_Update
  * Module    : anim
- * Signature : void SplineObj_Update(int32_t arg1)
+ * Signature : uint32_t SplineObj_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void SplineObj_Update(int32_t arg1)
+uint32_t SplineObj_Update(int32_t arg1)
 {
-  char *cPtr1;
+  char * cPtr1;
   float fVal2;
   float fVal3;
   char cVal4;
@@ -47,22 +47,22 @@ void SplineObj_Update(int32_t arg1)
   uint16_t extraOutVar09;
   uint16_t extraOutVar10;
   uint16_t extraOutVar11;
-  float *fPtr16;
+  float * fPtr16;
   uint16_t uVal17;
   uint16_t extraOutVar12;
   uint16_t extraOutVar13;
   uint16_t extraOutVar14;
   uint16_t extraOutVar15;
-  float *fPtr18;
+  float * fPtr18;
   int32_t iVal19;
-  uint32_t *uPtr20;
-  double *dPtr21;
-  uint64_t *uPtr22;
-  float *fPtr23;
-  float *fPtr24;
-  uint32_t *uPtr25;
-  char *cPtr26;
-  char *cPtr27;
+  uint32_t * uPtr20;
+  double * dPtr21;
+  uint64_t * uPtr22;
+  float * fPtr23;
+  float * fPtr24;
+  uint32_t * uPtr25;
+  char * cPtr26;
+  char * cPtr27;
   long double fVal28;
   long double fVal29;
   long double fVal30;
@@ -96,25 +96,21 @@ label_00501458:
     }
   }
   else if (*(char *)(iVal5 + 0x4e) == '\0') {
-    igi_subpiece32((const void *)&(stackU_50), 0) = 0.0;
-    igi_subpiece32((const void *)&(stackU_50), 4) = 0.0;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_50))){(const void *)&(stackU_50)}), 0, 0.0);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_50))){(const void *)&(stackU_50)}), 4, 0.0);
     uVal7 = (uint64_t)stackD_48 >> 0x20;
     stackD_48 = (double)((uint64_t)stackD_48 & 0xffffffff00000000);
     if (iVal8 != 0) {
-      igi_subpiece32((const void *)&(stackU_50), 4) =
-           (float)((long double)*(double *)(arg1 + 0x100) - (long double)*(double *)(iVal8 + 0x100));
-      igi_subpiece32((const void *)&(stackU_50), 0) =
-           (float)((long double)*(double *)(arg1 + 0xf8) - (long double)*(double *)(iVal8 + 0xf8));
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_50))){(const void *)&(stackU_50)}), 4, (float)((long double)*(double *)(arg1 + 0x100) - (long double)*(double *)(iVal8 + 0x100)));
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_50))){(const void *)&(stackU_50)}), 0, (float)((long double)*(double *)(arg1 + 0xf8) - (long double)*(double *)(iVal8 + 0xf8)));
       stackD_48 = (double)((uint64_t)(((uint64_t)((int32_t)uVal7) << 32) | ((uint64_t)((float)((long double)*(double *)(arg1 + 0x108) -
                                           (long double)*(double *)(iVal8 + 0x108))) & 0xFFFFFFFFULL)));
     }
     if (stackI_64 != 0) {
-      igi_subpiece32((const void *)&(stackU_50), 0) =
-           (float)(((long double)*(double *)(stackI_64 + 0xf8) - (long double)*(double *)(arg1 + 0xf8)) +
-                  (long double)(float)stackU_50);
-      igi_subpiece32((const void *)&(stackU_50), 4) =
-           (float)((long double)*(double *)(stackI_64 + 0x100) - (long double)*(double *)(arg1 + 0x100))
-           + igi_subpiece32((const void *)&(stackU_50), 4);
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_50))){(const void *)&(stackU_50)}), 0, (float)(((long double)*(double *)(stackI_64 + 0xf8) - (long double)*(double *)(arg1 + 0xf8)) +
+                  (long double)(float)stackU_50));
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_50))){(const void *)&(stackU_50)}), 4, (float)((long double)*(double *)(stackI_64 + 0x100) - (long double)*(double *)(arg1 + 0x100))
+           + igi_subpiece32((const void *)&(stackU_50), 4));
       stackD_48 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackD_48), 4)) << 32) | ((uint64_t)((float)((long double)*(double *)(stackI_64 + 0x108) -
                                           (long double)*(double *)(arg1 + 0x108)) + igi_subpiece32((const void *)&(stackD_48), 0)) & 0xFFFFFFFFULL)));
     }
@@ -313,8 +309,8 @@ label_00501472:
       }
       for (uVal12 = uVal12 & 3; uVal12 != 0; uVal12 = uVal12 - 1) {
         *(char *)fPtr23 = *(char *)fPtr16;
-        fPtr16 = (float *)((int32_t)fPtr16 + 1);
-        fPtr23 = (float *)((int32_t)fPtr23 + 1);
+        fPtr16 = (float *)(uintptr_t)(int64_t)(((int32_t)fPtr16 + 1));
+        fPtr23 = (float *)(uintptr_t)(int64_t)(((int32_t)fPtr23 + 1));
       }
       Game_DataSymbolLoad(cPtr1,&globalPointer_globalData_0054e5d8,afStack_38);
       uVal15 = extraOutVar01;
@@ -441,7 +437,7 @@ label_00501472:
       uPtr22 = &stackU_50;
       for (iVal11 = 6; iVal11 != 0; iVal11 = iVal11 + -1) {
         *(uint32_t *)uPtr22 = *(uint32_t *)dPtr21;
-        dPtr21 = (double *)((int32_t)dPtr21 + 4);
+        dPtr21 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr21 + 4));
         uPtr22 = (uint64_t *)((int32_t)uPtr22 + 4);
       }
       fPtr16 = afStack_28;

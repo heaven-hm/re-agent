@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_DefaultHandler
  * Module    : ai
- * Signature : void AIFunction_DefaultHandler(uint32_t *arg1)
+ * Signature : uint32_t AIFunction_DefaultHandler(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "ai.h"
 
-void AIFunction_DefaultHandler(uint32_t *arg1)
+uint32_t AIFunction_DefaultHandler(uint32_t *arg1)
 {
   int32_t iVal1;
-  uint8_t **uPtrPtr2;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t ** uPtrPtr2;
+  uint8_t * stackPtrArr_18 [6];
 
   Script_Run((&globalData_0058a9f4)[*(int32_t *)(&globalData_0053c94c + *(int32_t *)(globalData_005bda58 + 0x3d38) * 4)]);
   stackPtrArr_18[0] = (uint8_t *)0x1;

@@ -3,7 +3,7 @@
  *
  * Name      : RainDynCubeObj_Setup
  * Module    : fx
- * Signature : void RainDynCubeObj_Setup(uint32_t arg1)
+ * Signature : uint32_t RainDynCubeObj_Setup(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void RainDynCubeObj_Setup(uint32_t arg1)
+uint32_t RainDynCubeObj_Setup(uint32_t arg1)
 {
   uint32_t uVal1;
   long double fVal2;
@@ -34,7 +34,7 @@ void RainDynCubeObj_Setup(uint32_t arg1)
   }
   arg1 = arg1 & 0xffffff00;
 label_004f71cb:
-  igi_subpiece16((const void *)&(arg1), 0) = ((uint16_t)(((uint64_t)(*(uint8_t *)(uVal1 + 0x2d10)) << 8) | ((uint64_t)((uint8_t)arg1) & 0xFFULL)));
+  igi_store_subpiece16((void *)&((__typeof__((const void *)&(arg1))){(const void *)&(arg1)}), 0, ((uint16_t)(((uint64_t)(*(uint8_t *)(uVal1 + 0x2d10)) << 8) | ((uint64_t)((uint8_t)arg1) & 0xFFULL))));
   (*globalData_00a76cc4)(&arg1);
   return;
 }

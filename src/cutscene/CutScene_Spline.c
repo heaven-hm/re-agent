@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_Spline
  * Module    : cutscene
- * Signature : void CutScene_Spline(double arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,double arg6,double arg7,double arg8,double arg9, double arg10,double arg11)
+ * Signature : uint32_t CutScene_Spline(double arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, double arg6, double arg7, double arg8, double arg9, double arg10, double arg11)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "cutscene.h"
 
-void CutScene_Spline(double arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,double arg6,double arg7,double arg8,double arg9, double arg10,double arg11)
+uint32_t CutScene_Spline(double arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, double arg6, double arg7, double arg8, double arg9, double arg10, double arg11)
 {
   double dVal1;
   double dVal2;

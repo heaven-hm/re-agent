@@ -3,7 +3,7 @@
  *
  * Name      : TerrainLightMap_NewChild
  * Module    : world
- * Signature : int32_t TerrainLightMap_NewChild(uint32_t arg1,int32_t arg2,uint32_t *arg3)
+ * Signature : int32_t TerrainLightMap_NewChild(uint32_t arg1, int32_t arg2, uint32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-int32_t TerrainLightMap_NewChild(uint32_t arg1,int32_t arg2,uint32_t *arg3)
+int32_t TerrainLightMap_NewChild(uint32_t arg1, int32_t arg2, uint32_t *arg3)
 {
   char cVal1;
   uint16_t extraOutVar;
@@ -23,7 +23,7 @@ int32_t TerrainLightMap_NewChild(uint32_t arg1,int32_t arg2,uint32_t *arg3)
   uint32_t uVal3;
   int32_t iVal4;
   uint16_t extraOutVar00;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
 
   cVal1 = Mem_GetMode();
   if (cVal1 == '\0') {

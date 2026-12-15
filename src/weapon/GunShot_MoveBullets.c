@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_MoveBullets
  * Module    : weapon
- * Signature : void GunShot_MoveBullets(int32_t arg1)
+ * Signature : uint32_t GunShot_MoveBullets(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "weapon.h"
 
-void GunShot_MoveBullets(int32_t arg1)
+uint32_t GunShot_MoveBullets(int32_t arg1)
 {
   float fVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
   uint32_t uVal3;
   uint32_t uVal4;
   int32_t iVal5;
   int32_t iVal6;
   int32_t iVal7;
-  uint32_t *uPtr8;
-  int32_t *ptrVal9;
-  double *dPtr10;
-  float *fPtr11;
-  int32_t *ptrVal12;
-  double *dPtr13;
+  uint32_t * uPtr8;
+  int32_t * ptrVal9;
+  double * dPtr10;
+  float * fPtr11;
+  int32_t * ptrVal12;
+  double * dPtr13;
   long double fVal14;
   long double fVal15;
   char local_705;
@@ -38,15 +38,15 @@ void GunShot_MoveBullets(int32_t arg1)
   float local_6fc;
   float local_6f8;
   float local_6f4;
-  int32_t *local_6f0;
+  int32_t * local_6f0;
   float stackF_6ec;
   float stackF_6e8;
   float stackF_6e4;
-  uint16_t *local_6e0;
-  uint32_t *local_6d4;
+  uint16_t * local_6e0;
+  uint32_t * local_6d4;
   float stackF_6d0;
   float stackF_6cc;
-  float *local_6c4;
+  float * local_6c4;
   float stackF_6b4;
   float stackF_6b0;
   float stackF_6ac;
@@ -54,7 +54,7 @@ void GunShot_MoveBullets(int32_t arg1)
   float stackF_6a4;
   float stackF_6a0;
   float local_69c;
-  uint32_t *local_698;
+  uint32_t * local_698;
   int32_t local_694;
   float local_690;
   int32_t local_68c;
@@ -97,7 +97,7 @@ void GunShot_MoveBullets(int32_t arg1)
   double local_588;
   double local_580;
   double local_578;
-  int32_t *local_570;
+  int32_t * local_570;
   uint32_t local_56c;
   float local_568;
   float local_564;
@@ -128,7 +128,7 @@ void GunShot_MoveBullets(int32_t arg1)
       for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
         *(uint32_t *)dPtr10 = *uPtr8;
         uPtr8 = uPtr8 + 1;
-        dPtr10 = (double *)((int32_t)dPtr10 + 4);
+        dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
       }
       if (0.0 < local_704) {
         local_6c4 = local_4d8;
@@ -160,15 +160,15 @@ void GunShot_MoveBullets(int32_t arg1)
           dPtr13 = &local_5ac;
           for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
             *(uint32_t *)dPtr13 = *(uint32_t *)dPtr10;
-            dPtr10 = (double *)((int32_t)dPtr10 + 4);
-            dPtr13 = (double *)((int32_t)dPtr13 + 4);
+            dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
+            dPtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr13 + 4));
           }
           dPtr10 = &local_588;
           dPtr13 = &local_5e4;
           for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
             *(uint32_t *)dPtr13 = *(uint32_t *)dPtr10;
-            dPtr10 = (double *)((int32_t)dPtr10 + 4);
-            dPtr13 = (double *)((int32_t)dPtr13 + 4);
+            dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
+            dPtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr13 + 4));
           }
           if (local_5fc == 0) {
             local_704 = 0.0;
@@ -373,8 +373,8 @@ label_0047bddc:
               dPtr13 = &local_5e4;
               for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
                 *(uint32_t *)dPtr13 = *(uint32_t *)dPtr10;
-                dPtr10 = (double *)((int32_t)dPtr10 + 4);
-                dPtr13 = (double *)((int32_t)dPtr13 + 4);
+                dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
+                dPtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr13 + 4));
               }
             }
           }

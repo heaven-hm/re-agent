@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_BlendOrientations
  * Module    : anim
- * Signature : int32_t BoneObj_BlendOrientations (float *arg1,int32_t arg2,float *arg3,int32_t arg4,float *arg5, uint32_t arg6)
+ * Signature : int32_t BoneObj_BlendOrientations(float *arg1, int32_t arg2, float *arg3, int32_t arg4, float *arg5, uint32_t arg6)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-int32_t BoneObj_BlendOrientations (float *arg1,int32_t arg2,float *arg3,int32_t arg4,float *arg5, uint32_t arg6)
+int32_t BoneObj_BlendOrientations(float *arg1, int32_t arg2, float *arg3, int32_t arg4, float *arg5, uint32_t arg6)
 {
   float fVal1;
   float fVal2;

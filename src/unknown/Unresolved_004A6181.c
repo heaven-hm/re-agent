@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A6181
  * Module    : unknown
- * Signature : void Unresolved_004A6181(uint8_t *arg1,uint32_t *arg2,uint8_t *arg3,int32_t *arg4,int32_t *arg5)
+ * Signature : uint32_t Unresolved_004A6181(uint8_t *arg1, uint32_t *arg2, uint8_t *arg3, int32_t *arg4, int32_t *arg5)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A6181(uint8_t *arg1,uint32_t *arg2,uint8_t *arg3,int32_t *arg4,int32_t *arg5)
+uint32_t Unresolved_004A6181(uint8_t *arg1, uint32_t *arg2, uint8_t *arg3, int32_t *arg4, int32_t *arg5)
 {
   uint8_t bVal1;
   bool bVal2;
   bool bVal3;
-  uint8_t *bPtr4;
+  uint8_t * bPtr4;
   uint32_t uVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
 
   *arg5 = 0;
   *arg4 = 1;

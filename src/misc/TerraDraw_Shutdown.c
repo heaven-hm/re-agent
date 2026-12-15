@@ -3,7 +3,7 @@
  *
  * Name      : TerraDraw_Shutdown
  * Module    : misc
- * Signature : void TerraDraw_Shutdown(void)
+ * Signature : uint32_t TerraDraw_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void TerraDraw_Shutdown(void)
+uint32_t TerraDraw_Shutdown(void)
 {
   TaskType_Free(globalData_0054d9a0);
   globalData_0054d9a0 = 0x181;

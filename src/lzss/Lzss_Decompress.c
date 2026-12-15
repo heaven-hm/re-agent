@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_Decompress
  * Module    : lzss
- * Signature : void Lzss_Decompress(uint32_t arg1,uint32_t arg2,uint32_t *arg3)
+ * Signature : uint32_t Lzss_Decompress(uint32_t arg1, uint32_t arg2, uint32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "lzss.h"
 
-void Lzss_Decompress(uint32_t arg1,uint32_t arg2,uint32_t *arg3)
+uint32_t Lzss_Decompress(uint32_t arg1, uint32_t arg2, uint32_t *arg3)
 {
   uint8_t uVal1;
   int32_t iVal2;
@@ -23,8 +23,8 @@ void Lzss_Decompress(uint32_t arg1,uint32_t arg2,uint32_t *arg3)
   int32_t iVal4;
   int32_t iVal5;
   uint32_t uVal6;
-  uint8_t *uPtr7;
-  uint8_t *uPtr8;
+  uint8_t * uPtr7;
+  uint8_t * uPtr8;
 
   uPtr7 = (uint8_t *)*arg3;
   iVal2 = Mem_Alloc(0x800,4);

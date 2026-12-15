@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObj_Open
  * Module    : editrigidobj
- * Signature : void EditRigidObj_Open(void)
+ * Signature : uint32_t EditRigidObj_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "editrigidobj.h"
 
-void EditRigidObj_Open(void)
+uint32_t EditRigidObj_Open(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;

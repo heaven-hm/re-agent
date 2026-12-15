@@ -3,7 +3,7 @@
  *
  * Name      : crt_asin87
  * Module    : core
- * Signature : void crt_asin87(void)
+ * Signature : uint32_t crt_asin87(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void crt_asin87(void)
+uint32_t crt_asin87(void)
 {
   long double inST0;
 

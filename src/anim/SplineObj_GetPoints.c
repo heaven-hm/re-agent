@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_GetPoints
  * Module    : anim
- * Signature : void SplineObj_GetPoints(uint32_t arg1,float *arg2,double *arg3,uint8_t *arg4, float arg5,int32_t arg6,int32_t arg7,float *arg8)
+ * Signature : uint32_t SplineObj_GetPoints(uint32_t arg1, float *arg2, double *arg3, uint8_t *arg4, double arg5, int32_t arg6, int32_t arg7, float *arg8)
  * Evidence  : CFG gate PASS, structural score 0.625, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void SplineObj_GetPoints(uint32_t arg1,float *arg2,double *arg3,uint8_t *arg4, float arg5,int32_t arg6,int32_t arg7,float *arg8)
+uint32_t SplineObj_GetPoints(uint32_t arg1, float *arg2, double *arg3, uint8_t *arg4, double arg5, int32_t arg6, int32_t arg7, float *arg8)
 {
   float fVal1;
   float fVal2;
@@ -30,14 +30,14 @@ void SplineObj_GetPoints(uint32_t arg1,float *arg2,double *arg3,uint8_t *arg4, f
   uint16_t uVal12;
   int32_t iVal11;
   int32_t iVal13;
-  float *fPtr14;
+  float * fPtr14;
   uint16_t extraOutVar;
   uint32_t uVal15;
   int32_t iVal16;
-  uint32_t *uPtr17;
-  double *dPtr18;
+  uint32_t * uPtr17;
+  double * dPtr18;
   int32_t iVal19;
-  float *fPtr20;
+  float * fPtr20;
   long double fVal21;
   long double fVal22;
   float local_154;
@@ -62,14 +62,14 @@ void SplineObj_GetPoints(uint32_t arg1,float *arg2,double *arg3,uint8_t *arg4, f
   int32_t local_cc;
   float local_c8 [4];
   int32_t local_b8;
-  float *local_b4;
-  float *local_b0;
-  float *local_ac;
+  float * local_b4;
+  float * local_b0;
+  float * local_ac;
   int32_t local_a8 [3];
   float local_9c;
-  float *local_98;
-  float *local_94;
-  float *local_90;
+  float * local_98;
+  float * local_94;
+  float * local_90;
   int32_t local_8c;
   float local_88;
   float local_84;
@@ -235,12 +235,12 @@ void SplineObj_GetPoints(uint32_t arg1,float *arg2,double *arg3,uint8_t *arg4, f
               local_134 = (float)(iVal16 * 3);
               iVal11 = local_a8[iVal16];
               local_c8[iVal16] =
-                   (*(float *)(iVal13 + 0x200 + (local_150 + (int32_t)local_134) * 4) +
+                   (*(float *)(uintptr_t)(int64_t)((iVal13 + 0x200 + (local_150 + (int32_t)local_134) * 4)) +
                    *(float *)(iVal13 + 0x200 + (local_138 + iVal16) * 4)) * fVal3;
               local_c8[iVal11] =
                    (*(float *)(iVal13 + 0x200 + (local_150 + iVal11 * 3) * 4) +
                    *(float *)(iVal13 + 0x200 + (local_138 + iVal11) * 4)) * fVal3;
-              local_c8[3] = -((*(float *)(iVal13 + 0x200 + (iVal11 + (int32_t)local_134) * 4) -
+              local_c8[3] = -((*(float *)(uintptr_t)(int64_t)((iVal13 + 0x200 + (iVal11 + (int32_t)local_134) * 4)) -
                               *(float *)(iVal13 + 0x200 + (iVal16 + iVal11 * 3) * 4)) * fVal3);
             }
             else {
@@ -276,10 +276,10 @@ void SplineObj_GetPoints(uint32_t arg1,float *arg2,double *arg3,uint8_t *arg4, f
               iVal11 = local_a8[iVal16];
               local_114[iVal16] =
                    (*(float *)(iVal13 + 0x228 + (local_138 + uVal15) * 4) +
-                   *(float *)(iVal13 + 0x228 + ((int32_t)local_134 + iVal16) * 4)) * fVal3;
+                   *(float *)(uintptr_t)(int64_t)((iVal13 + 0x228 + ((int32_t)local_134 + iVal16) * 4))) * fVal3;
               local_114[iVal11] =
                    (*(float *)(iVal13 + 0x228 + (iVal11 * 3 + uVal15) * 4) +
-                   *(float *)(iVal13 + 0x228 + ((int32_t)local_134 + iVal11) * 4)) * fVal3;
+                   *(float *)(uintptr_t)(int64_t)((iVal13 + 0x228 + ((int32_t)local_134 + iVal11) * 4))) * fVal3;
               local_114[3] = -((*(float *)(iVal13 + 0x228 + (local_138 + iVal11) * 4) -
                                *(float *)(iVal13 + 0x228 + (iVal11 * 3 + iVal16) * 4)) * fVal3);
             }
@@ -711,12 +711,12 @@ label_004ff5c5:
               local_134 = (float)(iVal19 * 3);
               iVal5 = local_a8[iVal19];
               local_c8[iVal19] =
-                   (*(float *)(iVal11 + 0x200 + (local_150 + (int32_t)local_134) * 4) +
+                   (*(float *)(uintptr_t)(int64_t)((iVal11 + 0x200 + (local_150 + (int32_t)local_134) * 4)) +
                    *(float *)(iVal11 + 0x200 + (local_150 * 3 + iVal19) * 4)) * fVal1;
               local_c8[iVal5] =
                    (*(float *)(iVal11 + 0x200 + (local_150 + iVal5 * 3) * 4) +
                    *(float *)(iVal11 + 0x200 + (local_150 * 3 + iVal5) * 4)) * fVal1;
-              local_c8[3] = -((*(float *)(iVal11 + 0x200 + (iVal5 + (int32_t)local_134) * 4) -
+              local_c8[3] = -((*(float *)(uintptr_t)(int64_t)((iVal11 + 0x200 + (iVal5 + (int32_t)local_134) * 4)) -
                               *(float *)(iVal11 + 0x200 + (iVal19 + iVal5 * 3) * 4)) * fVal1);
             }
             else {
@@ -751,10 +751,10 @@ label_004ff5c5:
               iVal13 = (&local_8c)[iVal10];
               local_114[iVal10] =
                    (*(float *)(iVal11 + 0x228 + (iVal10 * 3 + uVal15) * 4) +
-                   *(float *)(iVal11 + 0x228 + ((int32_t)local_134 + iVal10) * 4)) * fVal1;
+                   *(float *)(uintptr_t)(int64_t)((iVal11 + 0x228 + ((int32_t)local_134 + iVal10) * 4))) * fVal1;
               local_114[iVal13] =
                    (*(float *)(iVal11 + 0x228 + (iVal13 * 3 + uVal15) * 4) +
-                   *(float *)(iVal11 + 0x228 + ((int32_t)local_134 + iVal13) * 4)) * fVal1;
+                   *(float *)(uintptr_t)(int64_t)((iVal11 + 0x228 + ((int32_t)local_134 + iVal13) * 4))) * fVal1;
               local_114[3] = -((*(float *)(iVal11 + 0x228 + (iVal10 * 3 + iVal13) * 4) -
                                *(float *)(iVal11 + 0x228 + (iVal13 * 3 + iVal10) * 4)) * fVal1);
             }
@@ -849,7 +849,7 @@ label_004ff5c5:
       for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
         *(uint32_t *)dPtr18 = *uPtr17;
         uPtr17 = uPtr17 + 1;
-        dPtr18 = (double *)((int32_t)dPtr18 + 4);
+        dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
       }
       arg3 = arg3 + 3;
     } while (arg6 != 0);

@@ -3,7 +3,7 @@
  *
  * Name      : DynCubeNode_Init
  * Module    : object
- * Signature : void DynCubeNode_Init(uint32_t arg1,uint32_t *arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5)
+ * Signature : uint32_t DynCubeNode_Init(uint32_t arg1, uint32_t *arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-void DynCubeNode_Init(uint32_t arg1,uint32_t *arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5)
+uint32_t DynCubeNode_Init(uint32_t arg1, uint32_t *arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5)
 {
   *(uint16_t *)(arg2 + 0xe) = 0x8000;
   *(uint16_t *)((int32_t)arg2 + 0x3a) = 0x8000;

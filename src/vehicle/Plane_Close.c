@@ -3,7 +3,7 @@
  *
  * Name      : Plane_Close
  * Module    : vehicle
- * Signature : void Plane_Close(void)
+ * Signature : uint32_t Plane_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-void Plane_Close(void)
+uint32_t Plane_Close(void)
 {
   uint16_t extraOutVar;
 

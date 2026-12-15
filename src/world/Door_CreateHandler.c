@@ -3,7 +3,7 @@
  *
  * Name      : Door_CreateHandler
  * Module    : world
- * Signature : void Door_CreateHandler(int32_t arg1)
+ * Signature : uint32_t Door_CreateHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "world.h"
 
-void Door_CreateHandler(int32_t arg1)
+uint32_t Door_CreateHandler(int32_t arg1)
 {
   float fVal1;
   uint32_t uVal2;
-  uint8_t *uPtr3;
+  uint8_t * uPtr3;
   int32_t iVal4;
-  uint32_t *uPtr5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr5;
+  uint32_t * uPtr6;
   long double fVal7;
 
   uVal2 = Game_GetTaskList0(arg1);
@@ -98,6 +98,6 @@ void Door_CreateHandler(int32_t arg1)
     uPtr3 = uPtr3 + 0x10;
     iVal4 = iVal4 + -1;
   } while (iVal4 != 0);
-  *(uint32_t *)(arg1 + 0x2e0) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x2e0)) = 0;
   return;
 }

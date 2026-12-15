@@ -20,7 +20,7 @@ uint32_t Unresolved_004A6CA4(uint32_t *arg1)
   uint8_t bVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  uint8_t *uPtr4;
+  uint8_t * uPtr4;
 
   uVal2 = arg1[3];
   if (((uVal2 & 0x83) != 0) && ((uVal2 & 0x40) == 0)) {

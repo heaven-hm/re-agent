@@ -19,10 +19,10 @@ int32_t PhysicsObjType_Find(uint8_t *arg1)
 {
   uint8_t bVal1;
   int32_t iVal2;
-  uint8_t *bPtr3;
+  uint8_t * bPtr3;
   int32_t iVal4;
   int32_t iVal5;
-  uint8_t *bPtr6;
+  uint8_t * bPtr6;
   bool bVal7;
 
   iVal5 = 0;

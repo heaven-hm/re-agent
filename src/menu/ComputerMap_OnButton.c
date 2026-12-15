@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_OnButton
  * Module    : menu
- * Signature : void ComputerMap_OnButton(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t ComputerMap_OnButton(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.909, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ComputerMap_OnButton(int32_t arg1,int32_t *arg2)
+uint32_t ComputerMap_OnButton(int32_t arg1, int32_t *arg2)
 {
   int32_t iVal1;
   uint8_t bVal2;
@@ -45,24 +45,24 @@ void ComputerMap_OnButton(int32_t arg1,int32_t *arg2)
   stackF_2c = 0.0;
   stackF_28 = 0.0;
   if ((bVal2 & 0x10) == 0) goto label_00469eea;
-  switch(*(uint32_t *)(arg1 + 0x38)) {
-  case 3:
+  switch(igi_float_bits(*(uint32_t *)(arg1 + 0x38))) {
+  case 1077936128u:
     ComputerMap_ClearTarget(iVal1);
     stackF_28 = 27306.666;
     break;
-  case 4:
+  case 1082130432u:
     ComputerMap_ClearTarget(iVal1);
     stackF_28 = -27306.666;
     break;
-  case 5:
+  case 1084227584u:
     ComputerMap_ClearTarget(iVal1);
     stackF_2c = -27306.666;
     break;
-  case 6:
+  case 1086324736u:
     ComputerMap_ClearTarget(iVal1);
     stackF_2c = 27306.666;
     break;
-  case 7:
+  case 1088421888u:
     if (*(char *)(arg1 + 0x81) != '\0') break;
     if (globalData_005bdda0 < 3) {
       globalData_005bdda0 = globalData_005bdda0 + 1;
@@ -71,7 +71,7 @@ label_00469eb9:
       ComputerStartup_Start(*(uint32_t *)(iVal1 + 0x9c));
     }
     goto label_00469ed6;
-  case 8:
+  case 1090519040u:
     if (*(char *)(arg1 + 0x81) != '\0') break;
     if (globalData_005bdda0 != 0) {
       globalData_005bdda0 = globalData_005bdda0 - 1;

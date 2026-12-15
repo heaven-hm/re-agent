@@ -13,15 +13,15 @@
 extern "C" {
 #endif
 
-void PatrolPath_Changed(int32_t arg1);
-void PatrolPath_Close(void);
-int32_t PatrolPath_CountCommands(int32_t arg1);
-void PatrolPath_Create(int32_t arg1);
-void PatrolPath_Delete(int32_t arg1);
-int32_t PatrolPath_Find(int32_t arg1);
-int32_t PatrolPath_FromNode(int32_t arg1);
-void PatrolPath_GetParams(uint32_t arg1,uint32_t *arg2);
-void PatrolPath_Open(void);
+uint32_t PatrolPath_Changed();
+uint32_t PatrolPath_Close();
+int32_t PatrolPath_CountCommands();
+uint32_t PatrolPath_Create();
+uint32_t PatrolPath_Delete();
+int32_t PatrolPath_Find();
+int32_t PatrolPath_FromNode();
+uint32_t PatrolPath_GetParams();
+uint32_t PatrolPath_Open();
 
 #ifdef __cplusplus
 }

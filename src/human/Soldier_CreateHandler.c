@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_CreateHandler
  * Module    : human
- * Signature : void Soldier_CreateHandler(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t Soldier_CreateHandler(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void Soldier_CreateHandler(int32_t arg1,uint32_t arg2)
+uint32_t Soldier_CreateHandler(int32_t arg1, uint32_t arg2)
 {
   uint32_t uVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
 
   uPtr3 = (uint32_t *)(arg1 + 0xcf8);
   for (iVal2 = 0x16; iVal2 != 0; iVal2 = iVal2 + -1) {

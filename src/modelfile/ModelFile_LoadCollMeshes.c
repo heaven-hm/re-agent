@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_LoadCollMeshes
  * Module    : modelfile
- * Signature : void ModelFile_LoadCollMeshes(int32_t arg1)
+ * Signature : uint32_t ModelFile_LoadCollMeshes(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "modelfile.h"
 
-void ModelFile_LoadCollMeshes(int32_t arg1)
+uint32_t ModelFile_LoadCollMeshes(int32_t arg1)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   uint32_t uVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
 
   ptrVal2 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(arg1 + 8),0x53564f4c,0);
   if (ptrVal2 != (int32_t *)0x0) {

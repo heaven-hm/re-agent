@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_Interpolate
  * Module    : cutscene
- * Signature : void CutScene_Interpolate(int32_t arg1,int32_t *arg2,uint32_t arg3,uint32_t arg4, double arg5,char arg6)
+ * Signature : uint32_t CutScene_Interpolate(int32_t arg1, int32_t *arg2, uint32_t arg3, uint32_t arg4, double arg5, int32_t arg6)
  * Evidence  : CFG gate PASS, structural score 0.938, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "cutscene.h"
 
-void CutScene_Interpolate(int32_t arg1,int32_t *arg2,uint32_t arg3,uint32_t arg4, double arg5,char arg6)
+uint32_t CutScene_Interpolate(int32_t arg1, int32_t *arg2, uint32_t arg3, uint32_t arg4, double arg5, int32_t arg6)
 {
   float fVal1;
   float fVal2;
   int32_t iVal3;
   int32_t iVal4;
   int32_t iVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
   uint32_t uVal7;
   int32_t iVal8;
-  double *dPtr9;
-  float *fPtr10;
-  double *dPtr11;
-  float *fPtr12;
+  double * dPtr9;
+  float * fPtr10;
+  double * dPtr11;
+  float * fPtr12;
   long double fVal13;
   long double fVal14;
   long double fVal15;
@@ -238,8 +238,8 @@ label_004f5c14:
     }
     for (; iVal8 != 0; iVal8 = iVal8 + -1) {
       *(uint32_t *)dPtr11 = *(uint32_t *)dPtr9;
-      dPtr9 = (double *)((int32_t)dPtr9 + 4);
-      dPtr11 = (double *)((int32_t)dPtr11 + 4);
+      dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+      dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
     }
   }
   if (-1 < *(int32_t *)(*(int32_t *)arg2[1] + 0x90)) {

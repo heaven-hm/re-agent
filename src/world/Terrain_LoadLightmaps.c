@@ -3,7 +3,7 @@
  *
  * Name      : Terrain_LoadLightmaps
  * Module    : world
- * Signature : void Terrain_LoadLightmaps(int32_t arg1)
+ * Signature : uint32_t Terrain_LoadLightmaps(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "world.h"
 
-void Terrain_LoadLightmaps(int32_t arg1)
+uint32_t Terrain_LoadLightmaps(int32_t arg1)
 {
   char cVal1;
   int32_t iVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
   int32_t iVal4;
   int32_t iVal5;
-  int32_t *ptrVal6;
-  char *cPtr7;
-  char *cPtr8;
+  int32_t * ptrVal6;
+  char * cPtr7;
+  char * cPtr8;
   int32_t local_8;
-  char *local_4;
+  char * local_4;
 
   cPtr7 = (char *)(arg1 + 0xe00);
   iVal5 = -1;

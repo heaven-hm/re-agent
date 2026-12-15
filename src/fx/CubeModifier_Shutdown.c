@@ -3,7 +3,7 @@
  *
  * Name      : CubeModifier_Shutdown
  * Module    : fx
- * Signature : void CubeModifier_Shutdown(void)
+ * Signature : uint32_t CubeModifier_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void CubeModifier_Shutdown(void)
+uint32_t CubeModifier_Shutdown(void)
 {
   uint16_t extraOutVar;
 

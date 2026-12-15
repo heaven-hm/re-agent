@@ -17,13 +17,14 @@
 
 uint32_t * DynObj_Johan(uint8_t *arg1)
 {
+  uint32_t ___d_00548210;
   uint8_t bVal1;
-  uint8_t *bPtr2;
+  uint8_t * bPtr2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  uint8_t *bPtr6;
-  uint8_t *bPtr7;
+  uint8_t * bPtr6;
+  uint8_t * bPtr7;
   int32_t iVal8;
   bool bVal9;
 

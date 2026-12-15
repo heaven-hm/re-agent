@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_ParseConfig
  * Module    : vehicle
- * Signature : void Vehicle_ParseConfig(float *arg1,float *arg2,uint32_t arg3)
+ * Signature : uint32_t Vehicle_ParseConfig(float *arg1, float *arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-void Vehicle_ParseConfig(float *arg1,float *arg2,uint32_t arg3)
+uint32_t Vehicle_ParseConfig(float *arg1, float *arg2, uint32_t arg3)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   float fVal2;
   int32_t iVal3;
   long double fVal4;

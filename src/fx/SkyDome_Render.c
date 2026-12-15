@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_Render
  * Module    : fx
- * Signature : void SkyDome_Render(void)
+ * Signature : uint32_t SkyDome_Render(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "fx.h"
 
-void SkyDome_Render(void)
+uint32_t SkyDome_Render(void)
 {
   long double fVal1;
   long double fVal2;
   float fVal3;
   float stackF_114;
   float stackF_110;
-  int32_t *piStack_10c;
+  int32_t * piStack_10c;
   uint32_t stackU_108;
   float stackF_104;
   float stackF_100;
-  int32_t *piStack_fc;
+  int32_t * piStack_fc;
   uint32_t stackU_f8;
   uint32_t stackU_f4;
   uint32_t stackU_f0;
-  int32_t *piStack_ec;
+  int32_t * piStack_ec;
   uint32_t stackU_e8;
   uint32_t stackU_e4;
   uint32_t stackU_e0;
-  int32_t *piStack_dc;
+  int32_t * piStack_dc;
   uint32_t stackU_d8;
   uint32_t stackU_d4;
   uint32_t stackU_d0;
-  int32_t *piStack_cc;
+  int32_t * piStack_cc;
   uint32_t stackU_c8;
   uint32_t stackU_c4;
-  int32_t *piStack_c0;
+  int32_t * piStack_c0;
   uint32_t stackU_bc;
   uint32_t stackU_b8;
-  int32_t *piStack_b4;
+  int32_t * piStack_b4;
   uint32_t stackU_b0;
   uint32_t stackU_ac;
-  int32_t *piStack_a8;
+  int32_t * piStack_a8;
   uint32_t stackU_a4;
   uint32_t stackU_a0;
-  int32_t *piStack_9c;
+  int32_t * piStack_9c;
   uint32_t stackU_98;
   uint32_t stackU_94;
-  int32_t *piStack_90;
+  int32_t * piStack_90;
   uint32_t stackU_8c;
   uint32_t stackU_88;
-  int32_t *piStack_84;
+  int32_t * piStack_84;
   uint32_t stackU_80;
   uint32_t stackU_7c;
-  int32_t *piStack_78;
+  int32_t * piStack_78;
   uint32_t stackU_74;
   uint32_t stackU_70;
-  int32_t *piStack_6c;
+  int32_t * piStack_6c;
   uint32_t stackU_68;
   uint32_t stackU_64;
-  int32_t *piStack_60;
+  int32_t * piStack_60;
   uint32_t stackU_5c;
   uint32_t stackU_58;
-  int32_t *piStack_54;
+  int32_t * piStack_54;
   uint32_t stackU_50;
   uint32_t stackU_4c;
 
   if (globalData_00b041e8 != 0) {
-    fpatan((long double)*(float *)(*globalData_00b041e4 * globalData_00b041f0 + globalData_00b041e0),
-           (long double)*(float *)(*globalData_00b041e4 * globalData_00b041f0 + 4 + globalData_00b041e0));
+    fpatan((long double)*(float *)(uintptr_t)(int64_t)((*globalData_00b041e4 * globalData_00b041f0 + globalData_00b041e0)),
+           (long double)*(float *)(uintptr_t)(int64_t)((*globalData_00b041e4 * globalData_00b041f0 + 4 + globalData_00b041e0)));
   }
   stackU_4c = 0;
   *(uint32_t *)(globalData_00bcade8 + 4) = 0xffffffff;

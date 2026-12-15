@@ -3,7 +3,7 @@
  *
  * Name      : ViewportQTask_Setup
  * Module    : camera
- * Signature : void ViewportQTask_Setup(int32_t arg1)
+ * Signature : uint32_t ViewportQTask_Setup(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "camera.h"
 
-void ViewportQTask_Setup(int32_t arg1)
+uint32_t ViewportQTask_Setup(int32_t arg1)
 {
   float fVal1;
   float fVal2;
   float fVal3;
   float fVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal5;
   float fVal6;
   float fVal7;
   int32_t iVal8;
   int32_t iVal9;
   uint32_t uVal10;
-  uint32_t *uPtr11;
-  uint32_t *uPtr12;
-  uint32_t *uPtr13;
-  uint32_t *uPtr14;
+  uint32_t * uPtr11;
+  uint32_t * uPtr12;
+  uint32_t * uPtr13;
+  uint32_t * uPtr14;
   int32_t stackI_104;
   int32_t stackI_f8;
   uint32_t stackArr_e8 [6];
@@ -104,7 +104,7 @@ void ViewportQTask_Setup(int32_t arg1)
         (*(CodePointer *)(&globalData_00a96ae0)[iVal8 * 0x180 + (uint32_t)(uint16_t)uPtr13[7]])(uPtr13);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr13 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr13 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr13 != (uint32_t *)0x0);
   }
   SortRender_Submit(*(uint32_t *)(arg1 + 0xc4));

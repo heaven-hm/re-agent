@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessage_Run
  * Module    : menu
- * Signature : void StatusMessage_Run(int32_t arg1)
+ * Signature : uint32_t StatusMessage_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void StatusMessage_Run(int32_t arg1)
+uint32_t StatusMessage_Run(int32_t arg1)
 {
   uint32_t uVal1;
   char cVal2;
@@ -39,7 +39,7 @@ void StatusMessage_Run(int32_t arg1)
         return;
       }
       iVal3 = StatusScreen_Get(arg1);
-      StatusMessageScreen_AddMessage(*(uint32_t *)(iVal3 + 0x4e4));
+      StatusMessageScreen_AddMessage(*(uint32_t *)(uintptr_t)(int64_t)((iVal3 + 0x4e4)));
       uVal1 = *(uint32_t *)(globalData_00bc2360 + 0x68);
       *(uint8_t *)(arg1 + 0x1d4) = 1;
       *(uint32_t *)(arg1 + 0x1c8) = uVal1;

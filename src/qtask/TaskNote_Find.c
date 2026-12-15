@@ -17,8 +17,8 @@
 
 uint32_t * TaskNote_Find(int32_t arg1)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
   int32_t iVal3;
 
   iVal3 = TaskRef_Hash(arg1);

@@ -3,7 +3,7 @@
  *
  * Name      : Keyboard_Open
  * Module    : keyboard
- * Signature : void Keyboard_Open(void)
+ * Signature : uint32_t Keyboard_Open(void)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "keyboard.h"
 
-void Keyboard_Open(void)
+uint32_t Keyboard_Open(void)
 {
   int32_t iVal1;
   uint32_t uVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   uint32_t stackU_20;
   uint32_t stackU_1c;
-  uint32_t *stackUPtr_18;
+  uint32_t * stackUPtr_18;
   uint32_t stackU_14;
   uint32_t local_10;
   uint32_t local_c;
@@ -47,14 +47,14 @@ void Keyboard_Open(void)
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  iVal1 = (**(CodePointer **)(*globalData_005c8e28 + 0xc))(globalData_005c8e28,&stackU_20,&globalData_005c8e24,0);
+  iVal1 = (**(CodePointer **)(uintptr_t)(int64_t)((*globalData_005c8e28 + 0xc)))(globalData_005c8e28,&stackU_20,&globalData_005c8e24,0);
   if (iVal1 != 0) {
     Error_Show(string_Could_not_create_DirectInput_dev_00542244);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  iVal1 = (**(CodePointer **)(*globalData_005c8e24 + 0x2c))(globalData_005c8e24,&globalData_005348c8);
+  iVal1 = (**(CodePointer **)(uintptr_t)(int64_t)((*globalData_005c8e24 + 0x2c)))(globalData_005c8e24,&globalData_005348c8);
   if (iVal1 != 0) {
     Error_Show(string_Could_not_set_data_format_for_ke_0054221c);
     do {
@@ -70,7 +70,7 @@ void Keyboard_Open(void)
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  iVal1 = (**(CodePointer **)(*globalData_005c8e24 + 0x1c))(globalData_005c8e24);
+  iVal1 = (**(CodePointer **)(uintptr_t)(int64_t)((*globalData_005c8e24 + 0x1c)))(globalData_005c8e24);
   if (iVal1 == 0) {
     globalData_005c8e30 = 1;
   }

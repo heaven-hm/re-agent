@@ -13,13 +13,13 @@
 extern "C" {
 #endif
 
-void Error_ResetHandlers(void);
-void Error_SetExitHandler(uint32_t arg1);
-void Error_SetHandler(uint32_t arg1);
-void Error_SetMessageBoxHandler(uint32_t arg1);
-void Error_SetUnusedFlag(uint32_t arg1);
-void Error_SetUnusedHandler(uint32_t arg1);
-void Error_Show(uint32_t arg1,uint8_t arg2);
+uint32_t Error_ResetHandlers();
+uint32_t Error_SetExitHandler();
+uint32_t Error_SetHandler();
+uint32_t Error_SetMessageBoxHandler();
+uint32_t Error_SetUnusedFlag();
+uint32_t Error_SetUnusedHandler();
+uint32_t Error_Show();
 
 #ifdef __cplusplus
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Keys_Push
  * Module    : keys
- * Signature : void Keys_Push(uint32_t arg1)
+ * Signature : uint32_t Keys_Push(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "keys.h"
 
-void Keys_Push(uint32_t arg1)
+uint32_t Keys_Push(uint32_t arg1)
 {
   uint32_t uVal1;
 

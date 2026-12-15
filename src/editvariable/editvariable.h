@@ -13,15 +13,15 @@
 extern "C" {
 #endif
 
-void EditVariable_Activate(int32_t arg1);
-void EditVariable_Changed(int32_t arg1);
-void EditVariable_Close(void);
-void EditVariable_Create(int32_t arg1);
-void EditVariable_Deactivate(int32_t arg1);
-void EditVariable_Delete(int32_t arg1);
-void EditVariable_GetParams(uint32_t arg1,uint32_t *arg2);
-void EditVariable_Init(void);
-void EditVariable_Run(int32_t arg1);
+uint32_t EditVariable_Activate();
+uint32_t EditVariable_Changed();
+uint32_t EditVariable_Close();
+uint32_t EditVariable_Create();
+uint32_t EditVariable_Deactivate();
+uint32_t EditVariable_Delete();
+uint32_t EditVariable_GetParams();
+uint32_t EditVariable_Init();
+uint32_t EditVariable_Run();
 
 #ifdef __cplusplus
 }

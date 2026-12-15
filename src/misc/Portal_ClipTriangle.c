@@ -3,7 +3,7 @@
  *
  * Name      : Portal_ClipTriangle
  * Module    : misc
- * Signature : void Portal_ClipTriangle(float arg1)
+ * Signature : uint32_t Portal_ClipTriangle(double arg1)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "misc.h"
 
-void Portal_ClipTriangle(float arg1)
+uint32_t Portal_ClipTriangle(double arg1)
 {
   float fVal1;
   float fVal2;
   float fVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  uint8_t *uPtr6;
-  float *fPtr7;
-  float *fPtr8;
-  uint8_t *uPtr9;
-  uint8_t *uPtr10;
+  uint8_t * uPtr6;
+  float * fPtr7;
+  float * fPtr8;
+  uint8_t * uPtr9;
+  uint8_t * uPtr10;
   uint32_t uVal11;
-  float *fPtr12;
-  uint32_t *uPtr13;
-  uint8_t *uPtr14;
+  float * fPtr12;
+  uint32_t * uPtr13;
+  uint8_t * uPtr14;
   uint32_t uVal15;
   int32_t iVal16;
-  float *fPtr17;
-  uint8_t **uPtrPtr18;
+  float * fPtr17;
+  uint8_t ** uPtrPtr18;
   uint32_t inStack0000001c;
   float fStack00000020;
   uint32_t inStack00000038;
   float fStack0000003c;
   uint32_t inStack00000054;
-  int32_t *inStack00000058;
+  int32_t * inStack00000058;
   float inStack0000005c;
   float afStack_9c [7];
   float afStack_80 [7];
   float afStack_64 [7];
-  int32_t *piStack_48;
+  int32_t * piStack_48;
   float stackF_44;
-  float *local_30;
-  float *local_2c;
-  uint8_t *local_28 [3];
+  float * local_30;
+  float * local_2c;
+  uint8_t * local_28 [3];
   float local_1c [4];
   float local_c;
   float local_8;
@@ -183,7 +183,7 @@ void Portal_ClipTriangle(float arg1)
           local_30 = local_30 + 1;
           fPtr7 = fPtr7 + 1;
         }
-        Portal_ClipTriangle();
+        ((uint32_t (*)())Portal_ClipTriangle)();
       }
     }
     if (uVal11 == 0) {
@@ -307,7 +307,7 @@ void Portal_ClipTriangle(float arg1)
             uPtr13 = uPtr13 + 1;
             fPtr7 = fPtr7 + 1;
           }
-          Portal_ClipTriangle();
+          ((uint32_t (*)())Portal_ClipTriangle)();
         }
         if (uVal11 != 0) goto label_004dbcad;
       }
@@ -424,7 +424,7 @@ void Portal_ClipTriangle(float arg1)
             local_2c = local_2c + 1;
             fPtr7 = fPtr7 + 1;
           }
-          Portal_ClipTriangle();
+          ((uint32_t (*)())Portal_ClipTriangle)();
         }
         if (uVal11 != 0) goto label_004dbcad;
       }
@@ -537,7 +537,7 @@ void Portal_ClipTriangle(float arg1)
             local_2c = local_2c + 1;
             fPtr7 = fPtr7 + 1;
           }
-          Portal_ClipTriangle();
+          ((uint32_t (*)())Portal_ClipTriangle)();
         }
         if (uVal11 != 0) goto label_004dbcad;
       }
@@ -650,7 +650,7 @@ void Portal_ClipTriangle(float arg1)
             uPtr13 = uPtr13 + 1;
             fPtr7 = fPtr7 + 1;
           }
-          Portal_ClipTriangle();
+          ((uint32_t (*)())Portal_ClipTriangle)();
         }
         if (uVal15 != 0) goto label_004dbcad;
       }

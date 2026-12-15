@@ -3,7 +3,7 @@
  *
  * Name      : Movie_LayoutSubtitle
  * Module    : movie
- * Signature : void Movie_LayoutSubtitle(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t Movie_LayoutSubtitle(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "movie.h"
 
-void Movie_LayoutSubtitle(int32_t arg1,int32_t *arg2)
+uint32_t Movie_LayoutSubtitle(int32_t arg1, int32_t *arg2)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
   int32_t iVal3;
   int32_t iVal4;
   char cVal5;
-  char *cPtr6;
-  int32_t *ptrVal7;
+  char * cPtr6;
+  int32_t * ptrVal7;
   int32_t iVal8;
-  char *cPtr9;
-  char *stackCPtr_18;
-  char *stackCPtr_14;
+  char * cPtr9;
+  char * stackCPtr_18;
+  char * stackCPtr_14;
   float stackF_10;
 
   ptrVal1 = arg2;

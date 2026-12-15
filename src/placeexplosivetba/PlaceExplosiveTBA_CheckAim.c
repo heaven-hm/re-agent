@@ -3,7 +3,7 @@
  *
  * Name      : PlaceExplosiveTBA_CheckAim
  * Module    : placeexplosivetba
- * Signature : void PlaceExplosiveTBA_CheckAim(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t PlaceExplosiveTBA_CheckAim(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "placeexplosivetba.h"
 
-void PlaceExplosiveTBA_CheckAim(int32_t arg1,int32_t arg2)
+uint32_t PlaceExplosiveTBA_CheckAim(int32_t arg1, int32_t arg2)
 {
   float fVal1;
   int32_t iVal2;
-  double *dPtr3;
-  double *dPtr4;
-  double **dPtrPtr5;
+  double * dPtr3;
+  double * dPtr4;
+  double ** dPtrPtr5;
   long double fVal6;
   long double fVal7;
-  double *apdStack_70 [4];
+  double * apdStack_70 [4];
   int32_t stackI_60;
   uint32_t stackU_5c;
   double stackD_48;
@@ -68,15 +68,15 @@ void PlaceExplosiveTBA_CheckAim(int32_t arg1,int32_t arg2)
       dPtr4 = &stackD_48;
       for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
         *(uint32_t *)dPtr4 = *(uint32_t *)dPtr3;
-        dPtr3 = (double *)((int32_t)dPtr3 + 4);
-        dPtr4 = (double *)((int32_t)dPtr4 + 4);
+        dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
+        dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
       }
       if (0.0 < fVal1) {
         dPtr3 = &stackD_18;
         dPtrPtr5 = apdStack_70;
         for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-          *dPtrPtr5 = (double *)*(uint32_t *)dPtr3;
-          dPtr3 = (double *)((int32_t)dPtr3 + 4);
+          *dPtrPtr5 = (double *)(uintptr_t)(int64_t)(*(uint32_t *)dPtr3);
+          dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
           dPtrPtr5 = dPtrPtr5 + 1;
         }
         fVal6 = (long double)Vec3d_PitchAngle();
@@ -84,8 +84,8 @@ void PlaceExplosiveTBA_CheckAim(int32_t arg1,int32_t arg2)
           dPtr3 = &stackD_48;
           dPtrPtr5 = apdStack_70;
           for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-            *dPtrPtr5 = (double *)*(uint32_t *)dPtr3;
-            dPtr3 = (double *)((int32_t)dPtr3 + 4);
+            *dPtrPtr5 = (double *)(uintptr_t)(int64_t)(*(uint32_t *)dPtr3);
+            dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
             dPtrPtr5 = dPtrPtr5 + 1;
           }
           fVal6 = (long double)Vec3d_PitchAngle();
@@ -94,8 +94,8 @@ void PlaceExplosiveTBA_CheckAim(int32_t arg1,int32_t arg2)
           dPtr3 = &stackD_48;
           dPtrPtr5 = apdStack_70;
           for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-            *dPtrPtr5 = (double *)*(uint32_t *)dPtr3;
-            dPtr3 = (double *)((int32_t)dPtr3 + 4);
+            *dPtrPtr5 = (double *)(uintptr_t)(int64_t)(*(uint32_t *)dPtr3);
+            dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
             dPtrPtr5 = dPtrPtr5 + 1;
           }
           fVal6 = (long double)Vec3d_PitchAngle();
@@ -104,8 +104,8 @@ void PlaceExplosiveTBA_CheckAim(int32_t arg1,int32_t arg2)
         dPtr3 = &stackD_48;
         dPtrPtr5 = apdStack_70;
         for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-          *dPtrPtr5 = (double *)*(uint32_t *)dPtr3;
-          dPtr3 = (double *)((int32_t)dPtr3 + 4);
+          *dPtrPtr5 = (double *)(uintptr_t)(int64_t)(*(uint32_t *)dPtr3);
+          dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
           dPtrPtr5 = dPtrPtr5 + 1;
         }
         fVal7 = (long double)Vec3d_YawAngle();
@@ -113,8 +113,8 @@ void PlaceExplosiveTBA_CheckAim(int32_t arg1,int32_t arg2)
           dPtr3 = &stackD_48;
           dPtrPtr5 = apdStack_70;
           for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-            *dPtrPtr5 = (double *)*(uint32_t *)dPtr3;
-            dPtr3 = (double *)((int32_t)dPtr3 + 4);
+            *dPtrPtr5 = (double *)(uintptr_t)(int64_t)(*(uint32_t *)dPtr3);
+            dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
             dPtrPtr5 = dPtrPtr5 + 1;
           }
           fVal7 = (long double)Vec3d_YawAngle();
@@ -123,8 +123,8 @@ void PlaceExplosiveTBA_CheckAim(int32_t arg1,int32_t arg2)
           dPtr3 = &stackD_48;
           dPtrPtr5 = apdStack_70;
           for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-            *dPtrPtr5 = (double *)*(uint32_t *)dPtr3;
-            dPtr3 = (double *)((int32_t)dPtr3 + 4);
+            *dPtrPtr5 = (double *)(uintptr_t)(int64_t)(*(uint32_t *)dPtr3);
+            dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
             dPtrPtr5 = dPtrPtr5 + 1;
           }
           fVal7 = (long double)Vec3d_YawAngle();

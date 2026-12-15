@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC367
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AC367(LPCSTR arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
+ * Signature : uint32_t Unresolved_004AC367(LPCSTR arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AC367(LPCSTR arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
+uint32_t Unresolved_004AC367(LPCSTR arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
 {
-  uint8_t *bPtr1;
+  uint8_t * bPtr1;
   uint32_t uVal2;
   uint32_t uVal3;
   HANDLE hFile;
@@ -147,7 +147,7 @@ label_004ac495:
         }
         Unresolved_004ABD42(uVal3,hFile);
         iVal6 = (uVal3 & 0x1f) * 8;
-        igi_subpiece8((const void *)&(arg1), 3) = local_5 & 0x48;
+        igi_store_subpiece8((void *)&((__typeof__((const void *)&(arg1))){(const void *)&(arg1)}), 3, local_5 & 0x48);
         *(uint8_t *)((&globalData_00c32440)[(int32_t)uVal3 >> 5] + 4 + iVal6) = local_5 | 1;
         if ((((local_5 & 0x48) == 0) && ((local_5 & 0x80) != 0)) && ((arg2 & 2) != 0)) {
           local_14 = Unresolved_004A6D7D(uVal3,0xffffffff,2);

@@ -3,7 +3,7 @@
  *
  * Name      : Game_BlastFalloff
  * Module    : core
- * Signature : long double Game_BlastFalloff(int32_t arg1,uint32_t arg2,double *arg3,float arg4)
+ * Signature : long double Game_BlastFalloff(int32_t arg1, uint32_t arg2, double *arg3, double arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-long double Game_BlastFalloff(int32_t arg1,uint32_t arg2,double *arg3,float arg4)
+long double Game_BlastFalloff(int32_t arg1, uint32_t arg2, double *arg3, double arg4)
 {
   float fVal1;
-  double *dPtr2;
+  double * dPtr2;
   long double fVal3;
   double local_18;
   double local_10;

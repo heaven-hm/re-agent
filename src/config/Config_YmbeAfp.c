@@ -3,7 +3,7 @@
  *
  * Name      : Config_YmbeAfp
  * Module    : config
- * Signature : void Config_YmbeAfp(void)
+ * Signature : uint32_t Config_YmbeAfp(void)
  * Evidence  : CFG gate PASS, structural score 0.4, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "config.h"
 
-void Config_YmbeAfp(void)
+uint32_t Config_YmbeAfp(void)
 {
   int32_t iVal1;
   int32_t iVal2;

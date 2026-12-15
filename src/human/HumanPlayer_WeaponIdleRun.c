@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponIdleRun
  * Module    : human
- * Signature : void HumanPlayer_WeaponIdleRun(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t HumanPlayer_WeaponIdleRun(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "human.h"
 
-void HumanPlayer_WeaponIdleRun(int32_t arg1,int32_t arg2)
+uint32_t HumanPlayer_WeaponIdleRun(int32_t arg1, int32_t arg2)
 {
   uint16_t uVal1;
-  CodePointer *cPtr2;
+  CodePointer * cPtr2;
   int32_t iVal3;
   uint32_t uVal4;
   int32_t iVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
-  int32_t *ptrVal8;
+  uint32_t * uPtr7;
+  int32_t * ptrVal8;
   uint32_t uVal9;
   int32_t stackI_8;
   int32_t stackI_4;
@@ -104,15 +104,15 @@ label_0040ecbe:
         }
       }
       else {
-        switch(ptrVal8[0x184]) {
-        case 3:
+        switch(igi_float_bits(ptrVal8[0x184])) {
+        case 1077936128u:
           *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
           *(uint32_t *)(arg1 + 0x10) = 9;
           cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x24);
           *(CodePointer **)(arg1 + 0x14) = cPtr2;
           (*cPtr2)(arg1,iVal3);
           return;
-        case 4:
+        case 1082130432u:
           if (stackI_8 != 0) {
             *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
             *(uint32_t *)(arg1 + 0x10) = 7;
@@ -137,7 +137,7 @@ label_0040ecbe:
           *(CodePointer **)(arg1 + 0x14) = cPtr2;
           (*cPtr2)(arg1,iVal3);
           return;
-        case 6:
+        case 1086324736u:
           uVal4 = Script_EvalConst(string_AMMO_ID_MEDIPACK_00538e2c);
           iVal6 = AmmoList_Find(iVal3 + 0x340,uVal4);
           if (((iVal6 != 0) && (*(int32_t *)(iVal6 + 4) != 0)) && (*(float *)(iVal3 + 0x254) != 0.0)) {
@@ -149,7 +149,7 @@ label_0040ecbe:
             return;
           }
           break;
-        case 7:
+        case 1088421888u:
           if (stackI_8 != 0) {
             *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
             *(uint32_t *)(arg1 + 0x10) = 8;
@@ -170,7 +170,7 @@ label_0040ecbe:
         (*cPtr2)(arg1,iVal3);
         return;
       }
-      if ((*(float *)(iVal3 + 0x1e0) != 0.0) && ((*(uint8_t *)(iVal3 + 0x2f4) & 4) != 0)) {
+      if ((*(float *)(uintptr_t)(int64_t)((iVal3 + 0x1e0)) != 0.0) && ((*(uint8_t *)(iVal3 + 0x2f4) & 4) != 0)) {
         HumanTaskViewReset(*(uint32_t *)(iVal3 + 0x4ec));
         *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
         *(uint32_t *)(arg1 + 0x10) = 5;

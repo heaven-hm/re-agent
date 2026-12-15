@@ -3,7 +3,7 @@
  *
  * Name      : HazeLayer_Open
  * Module    : fx
- * Signature : void HazeLayer_Open(void)
+ * Signature : uint32_t HazeLayer_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void HazeLayer_Open(void)
+uint32_t HazeLayer_Open(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;

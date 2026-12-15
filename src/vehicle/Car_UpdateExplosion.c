@@ -3,7 +3,7 @@
  *
  * Name      : Car_UpdateExplosion
  * Module    : vehicle
- * Signature : void Car_UpdateExplosion(int32_t arg1)
+ * Signature : uint32_t Car_UpdateExplosion(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.909, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "vehicle.h"
 
-void Car_UpdateExplosion(int32_t arg1)
+uint32_t Car_UpdateExplosion(int32_t arg1)
 {
   float fVal1;
   int32_t iVal2;
   uint32_t uVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
   long double fVal5;
   float local_30;
   int32_t local_2c;

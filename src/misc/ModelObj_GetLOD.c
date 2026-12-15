@@ -17,17 +17,17 @@
 
 int32_t ModelObj_GetLOD(int32_t arg1)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
   float fVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal4;
   float fVal5;
   float fVal6;
   float fVal7;
   int32_t iVal8;
-  float *fPtr9;
+  float * fPtr9;
   int32_t iVal10;
-  int32_t *ptrVal11;
+  int32_t * ptrVal11;
   int32_t iVal12;
   int32_t iVal13;
   long double fVal14;
@@ -108,7 +108,7 @@ int32_t ModelObj_GetLOD(int32_t arg1)
         iVal8 = *(int32_t *)(*(int32_t *)(iVal10 + 0xc) + 0xc);
         fVal6 = (float)*(int32_t *)(*(int32_t *)(*(int32_t *)(*ptrVal11 + 0xc) + 0xc) + 0x60) /
                 (float)*(int32_t *)(iVal8 + 0x60);
-        *(float *)((int32_t)local_14 + (-4 - (int32_t)ptrVal4) + (int32_t)(ptrVal11 + 1)) = fVal6 * fVal6 * fVal7;
+        *(float *)(uintptr_t)(int64_t)(((int32_t)local_14 + (-4 - (int32_t)ptrVal4) + (int32_t)(ptrVal11 + 1))) = fVal6 * fVal6 * fVal7;
         ptrVal11 = ptrVal11 + 1;
       } while (iVal13 < iVal12);
     }

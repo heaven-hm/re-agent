@@ -3,7 +3,7 @@
  *
  * Name      : GameMaterial_LoadParameters
  * Module    : core
- * Signature : void GameMaterial_LoadParameters(void)
+ * Signature : uint32_t GameMaterial_LoadParameters(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void GameMaterial_LoadParameters(void)
+uint32_t GameMaterial_LoadParameters(void)
 {
   int32_t iVal1;
 

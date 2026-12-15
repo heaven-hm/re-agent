@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_CalcBounds
  * Module    : object
- * Signature : void SectorObject_CalcBounds(float arg1,float *arg2,float *arg3)
+ * Signature : uint32_t SectorObject_CalcBounds(double arg1, float *arg2, float *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "object.h"
 
-void SectorObject_CalcBounds(float arg1,float *arg2,float *arg3)
+uint32_t SectorObject_CalcBounds(double arg1, float *arg2, float *arg3)
 {
   float fVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
   int32_t iVal4;
   int32_t iVal5;
@@ -29,27 +29,27 @@ void SectorObject_CalcBounds(float arg1,float *arg2,float *arg3)
   float fVal10;
   float fVal11;
   float fVal12;
-  uint32_t *uPtr13;
-  float *fPtr14;
-  float *fPtr15;
-  float *fPtr16;
-  float *fPtr17;
+  uint32_t * uPtr13;
+  float * fPtr14;
+  float * fPtr15;
+  float * fPtr16;
+  float * fPtr17;
   int32_t iVal18;
-  int32_t *local_58;
+  int32_t * local_58;
   int32_t local_54;
-  int32_t *local_50;
+  int32_t * local_50;
   int32_t local_4c;
   int32_t local_18;
-  int32_t *local_14;
+  int32_t * local_14;
   int32_t local_10;
   int32_t local_8;
   int32_t local_4;
 
-  if (((*(int32_t *)((int32_t)arg1 + 0x148) == 0) ||
-      (ptrVal2 = *(int32_t **)(*(int32_t *)((int32_t)arg1 + 0x148) + 8), *ptrVal2 == 0)) ||
+  if (((*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x148)) == 0) ||
+      (ptrVal2 = *(int32_t **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)arg1 + 0x148) + 8)), *ptrVal2 == 0)) ||
      (ptrVal2 == (int32_t *)0x0)) {
-    if (*(int32_t **)((int32_t)arg1 + 0x6c) != (int32_t *)0x0) {
-      iVal3 = *(int32_t *)(*(int32_t *)(**(int32_t **)((int32_t)arg1 + 0x6c) + 0xc) + 0xc);
+    if (*(int32_t **)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x6c)) != (int32_t *)0x0) {
+      iVal3 = *(int32_t *)(uintptr_t)(int64_t)((*(int32_t *)(**(int32_t **)((int32_t)arg1 + 0x6c) + 0xc) + 0xc));
       *arg2 = *(float *)(iVal3 + 0x50);
       arg2[1] = *(float *)(iVal3 + 0x54);
       arg2[2] = *(float *)(iVal3 + 0x58);
@@ -59,8 +59,8 @@ void SectorObject_CalcBounds(float arg1,float *arg2,float *arg3)
   }
   else {
     Pool_Init(&local_18,0x10,1000,0);
-    if ((*(int32_t *)((int32_t)arg1 + 0x148) != 0) &&
-       (ptrVal2 = *(int32_t **)(*(int32_t *)((int32_t)arg1 + 0x148) + 8), *ptrVal2 != 0)) {
+    if ((*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x148)) != 0) &&
+       (ptrVal2 = *(int32_t **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)arg1 + 0x148) + 8)), *ptrVal2 != 0)) {
       while (ptrVal2 != (int32_t *)0x0) {
         iVal3 = *(int32_t *)(*(int32_t *)(*(int32_t *)ptrVal2[0x1b] + 0xc) + 0xc);
         uPtr13 = (uint32_t *)(local_14[local_10] * local_8 + local_18);
@@ -109,7 +109,7 @@ label_004df752:
               fVal6 = fVal6 - fVal12;
               fVal9 = fVal9 - fVal11;
               fPtr14[3] = SQRT(fVal1 * fVal1 + fVal6 * fVal6 + fVal9 * fVal9);
-              iVal3 = *(int32_t *)(local_4 + (int32_t)fPtr17);
+              iVal3 = *(int32_t *)(uintptr_t)(int64_t)((local_4 + (int32_t)fPtr17));
               if (iVal3 != local_10 + -1) {
                 iVal18 = local_14[local_10 + -1] * local_8 + local_18;
                 iVal4 = local_14[iVal3];
@@ -120,7 +120,7 @@ label_004df752:
               }
             }
             else {
-              iVal3 = *(int32_t *)((int32_t)fPtr14 + local_4);
+              iVal3 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)fPtr14 + local_4));
               if (iVal3 != local_10 + -1) {
                 iVal18 = local_14[local_10 + -1] * local_8 + local_18;
                 iVal4 = local_14[iVal3];
@@ -132,7 +132,7 @@ label_004df752:
             }
           }
           else {
-            iVal3 = *(int32_t *)(local_4 + (int32_t)fPtr17);
+            iVal3 = *(int32_t *)(uintptr_t)(int64_t)((local_4 + (int32_t)fPtr17));
             if (iVal3 != local_10 + -1) {
               iVal4 = local_14[iVal3];
               iVal18 = local_14[local_10 + -1] * local_8 + local_18;
@@ -175,7 +175,7 @@ label_004df752:
             fVal1 = fPtr14[3];
           }
           fPtr14[3] = fVal1;
-          iVal3 = *(int32_t *)(local_4 + (int32_t)fPtr17);
+          iVal3 = *(int32_t *)(uintptr_t)(int64_t)((local_4 + (int32_t)fPtr17));
           if (iVal3 != local_10 + -1) {
             iVal18 = local_14[local_10 + -1] * local_8 + local_18;
             iVal4 = local_14[iVal3];
@@ -194,7 +194,7 @@ label_004df752:
     arg2[1] = fPtr14[1];
     arg2[2] = fPtr14[2];
     *arg3 = fPtr14[3];
-    iVal3 = *(int32_t *)((int32_t)fPtr14 + local_4);
+    iVal3 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)fPtr14 + local_4));
     if (iVal3 != local_10) {
       local_18 = local_14[local_10] * local_8 + local_18;
       iVal4 = local_14[iVal3];

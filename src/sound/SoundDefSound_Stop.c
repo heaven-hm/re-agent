@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefSound_Stop
  * Module    : sound
- * Signature : void SoundDefSound_Stop(int32_t arg1)
+ * Signature : uint32_t SoundDefSound_Stop(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void SoundDefSound_Stop(int32_t arg1)
+uint32_t SoundDefSound_Stop(int32_t arg1)
 {
   *(uint8_t *)(arg1 + 0xde) = 1;
   return;

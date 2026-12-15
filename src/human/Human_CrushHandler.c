@@ -3,7 +3,7 @@
  *
  * Name      : Human_CrushHandler
  * Module    : human
- * Signature : void Human_CrushHandler(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t Human_CrushHandler(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "human.h"
 
-void Human_CrushHandler(int32_t arg1,int32_t *arg2)
+uint32_t Human_CrushHandler(int32_t arg1, int32_t *arg2)
 {
   float fVal1;
   int32_t iVal2;
-  float *fPtr3;
+  float * fPtr3;
   char cVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   uint32_t uVal6;
   int32_t iVal7;
-  double *dPtr8;
+  double * dPtr8;
   long double fVal9;
   long double fVal10;
   float stackF_e4;
-  double *stackDPtr_dc;
-  double *stackDPtr_d8;
+  double * stackDPtr_dc;
+  double * stackDPtr_d8;
   uint32_t stackU_d4;
   uint8_t stackU_d0;
   uint32_t stackU_cc;
   uint32_t stackU_c8;
   uint32_t stackU_c4;
   uint32_t stackU_c0;
-  uint8_t *stackUPtr_bc;
+  uint8_t * stackUPtr_bc;
   double stackD_b8;
   double stackD_b0;
   double stackD_a8;
@@ -58,14 +58,14 @@ void Human_CrushHandler(int32_t arg1,int32_t *arg2)
   for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
     *(uint32_t *)dPtr8 = *uPtr5;
     uPtr5 = uPtr5 + 1;
-    dPtr8 = (double *)((int32_t)dPtr8 + 4);
+    dPtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4));
   }
   uPtr5 = (uint32_t *)(iVal2 + 0x20);
   dPtr8 = &stackD_b8;
   for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
     *(uint32_t *)dPtr8 = *uPtr5;
     uPtr5 = uPtr5 + 1;
-    dPtr8 = (double *)((int32_t)dPtr8 + 4);
+    dPtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4));
   }
   stackD_88 = stackD_b8 - stackD_a0;
   stackD_80 = stackD_b0 - stackD_98;
@@ -111,7 +111,7 @@ void Human_CrushHandler(int32_t arg1,int32_t *arg2)
         if (50.0 <= SQRT(*fPtr3 * *fPtr3 + fPtr3[2] * fPtr3[2] + fPtr3[1] * fPtr3[1])) {
           stackF_e4 = 10000.0;
         }
-        *(uint32_t *)(arg1 + 0x2e8) = 0xd;
+        *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x2e8)) = 0xd;
         cVal4 = Human_IsPlayer(arg1);
         if ((cVal4 != '\0') && (cVal4 = PlayerXPHit(), cVal4 != '\0')) {
           return;

@@ -3,7 +3,7 @@
  *
  * Name      : Missile_SteerAntitank
  * Module    : vehicle
- * Signature : void Missile_SteerAntitank(int32_t arg1,double *arg2)
+ * Signature : uint32_t Missile_SteerAntitank(int32_t arg1, double *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void Missile_SteerAntitank(int32_t arg1,double *arg2)
+uint32_t Missile_SteerAntitank(int32_t arg1, double *arg2)
 {
   int32_t iVal1;
-  double *dPtr2;
+  double * dPtr2;
   long double fVal3;
   double local_18;
   double local_10;
@@ -31,8 +31,8 @@ void Missile_SteerAntitank(int32_t arg1,double *arg2)
   dPtr2 = &local_18;
   for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
     *(uint32_t *)dPtr2 = *(uint32_t *)arg2;
-    arg2 = (double *)((int32_t)arg2 + 4);
-    dPtr2 = (double *)((int32_t)dPtr2 + 4);
+    arg2 = (double *)(uintptr_t)(int64_t)(((int32_t)arg2 + 4));
+    dPtr2 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr2 + 4));
   }
   if ((long double)122880.0 < fVal3) {
     local_8 = local_8 + 102400.0;

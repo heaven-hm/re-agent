@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Scroll
  * Module    : render
- * Signature : void Grid_Scroll(uint32_t *arg1,int32_t arg2)
+ * Signature : uint32_t Grid_Scroll(uint32_t *arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "render.h"
 
-void Grid_Scroll(uint32_t *arg1,int32_t arg2)
+uint32_t Grid_Scroll(uint32_t *arg1, int32_t arg2)
 {
-  int16_t *sPtr1;
+  int16_t * sPtr1;
   int32_t iVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   uint32_t uVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr7;
   int32_t local_8;
   uint32_t local_4;
 

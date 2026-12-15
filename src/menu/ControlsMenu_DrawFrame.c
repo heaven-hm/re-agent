@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_DrawFrame
  * Module    : menu
- * Signature : void ControlsMenu_DrawFrame(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t ControlsMenu_DrawFrame(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ControlsMenu_DrawFrame(int32_t arg1,uint32_t arg2)
+uint32_t ControlsMenu_DrawFrame(int32_t arg1, uint32_t arg2)
 {
   int32_t iVal1;
   int32_t iVal2;
@@ -23,15 +23,15 @@ void ControlsMenu_DrawFrame(int32_t arg1,uint32_t arg2)
   float fVal4;
   int32_t iVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr7;
   int32_t iVal8;
-  float *fPtr9;
-  float *fPtr10;
+  float * fPtr9;
+  float * fPtr10;
   uint32_t local_c8;
   uint32_t local_c4;
   uint32_t local_c0;
   uint32_t local_bc;
-  float *local_b8;
+  float * local_b8;
   float local_b4 [7];
   uint32_t local_98 [2];
   float local_90;
@@ -85,13 +85,13 @@ void ControlsMenu_DrawFrame(int32_t arg1,uint32_t arg2)
     fPtr10 = fPtr10 + 1;
   }
   local_b8 = local_b4;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_c8);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_c8);
   local_b4[0] = fVal3 + 210.0;
   local_b8 = local_b4;
   local_bc = 2;
   local_8c = ((float)iVal1 + fVal4) - 1.0;
   local_b4[1] = fVal4;
   local_90 = local_b4[0];
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_c8);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_c8);
   return;
 }

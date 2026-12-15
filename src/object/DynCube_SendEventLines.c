@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_SendEventLines
  * Module    : object
- * Signature : void DynCube_SendEventLines (float arg1,uint32_t arg2,uint64_t arg3,double *arg4,int32_t arg5, uint32_t arg6,uint32_t arg7)
+ * Signature : uint32_t DynCube_SendEventLines(double arg1, uint32_t arg2, uint64_t arg3, double *arg4, int32_t arg5, uint32_t arg6, uint32_t arg7)
  * Evidence  : CFG gate PASS, structural score 0.4, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,12 @@
  */
 #include "object.h"
 
-void DynCube_SendEventLines (float arg1,uint32_t arg2,uint64_t arg3,double *arg4,int32_t arg5, uint32_t arg6,uint32_t arg7)
+uint32_t DynCube_SendEventLines(double arg1, uint32_t arg2, uint64_t arg3, double *arg4, int32_t arg5, uint32_t arg6, uint32_t arg7)
 {
-  float *fPtr1;
-  int32_t *ptrVal2;
+  uint32_t register0x00000010;
+  uint32_t _bStack00000144;
+  float * fPtr1;
+  int32_t * ptrVal2;
   float fVal3;
   double dVal4;
   double dVal5;
@@ -42,27 +44,27 @@ void DynCube_SendEventLines (float arg1,uint32_t arg2,uint64_t arg3,double *arg4
   uint8_t bVal23;
   uint8_t bVal24;
   uint32_t uVal25;
-  float *fPtr26;
-  uint32_t *uPtr27;
+  float * fPtr26;
+  uint32_t * uPtr27;
   int32_t iVal28;
   int32_t iVal29;
   int32_t iVal30;
   uint32_t uVal31;
-  double *dPtr32;
-  double *dPtr33;
+  double * dPtr32;
+  double * dPtr33;
   int32_t iVal34;
-  float *fPtr35;
-  int32_t *ptrVal36;
+  float * fPtr35;
+  int32_t * ptrVal36;
   int32_t iVal37;
-  uint32_t *uPtr38;
-  int32_t *ptrVal39;
-  uint32_t *uPtr40;
+  uint32_t * uPtr38;
+  int32_t * ptrVal39;
+  uint32_t * uPtr40;
   int32_t iVal41;
   bool bVal42;
   long double fVal43;
   uint32_t uStack00000024;
   uint32_t uStack00000028;
-  int32_t *piStack0000002c;
+  int32_t * piStack0000002c;
   int32_t iStack00000030;
   int32_t iStack00000038;
   uint16_t uStack00000048;
@@ -92,14 +94,14 @@ void DynCube_SendEventLines (float arg1,uint32_t arg2,uint64_t arg3,double *arg4
   int32_t inStack00000194;
   double adStack_7ffffffc [268435453];
   uint8_t stackB_5;
-  int32_t *ptrVal44;
+  int32_t * ptrVal44;
 
   Unresolved_004A54A0();
   piStack0000002c = &iStack00000184;
   uStack00000048 = 0xffff;
   DynCube_UpdateSlotCounts();
   uVal25 = arg2 & 0xff;
-  if (*(int16_t *)((int32_t)arg1 + 0x118 + (uVal25 + arg7 * 0xfe) * 2) == 0) {
+  if (*(int16_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x118 + (uVal25 + arg7 * 0xfe) * 2)) == 0) {
     return;
   }
   if (0 < arg5) {
@@ -110,7 +112,7 @@ void DynCube_SendEventLines (float arg1,uint32_t arg2,uint64_t arg3,double *arg4
     iVal37 = arg5;
     do {
       fPtr26[-1] = (float)((long double)*dPtr33 - (long double)dPtr32[-1]);
-      *fPtr26 = (float)((long double)*(double *)(((int32_t)arg4 - igi_subpiece32((const void *)&(arg3), 4)) + (int32_t)dPtr32) -
+      *fPtr26 = (float)((long double)*(double *)(uintptr_t)(int64_t)((((int32_t)arg4 - igi_subpiece32((const void *)&(arg3), 4)) + (int32_t)dPtr32)) -
                         (long double)*dPtr32);
       fVal43 = (long double)dPtr33[2] - (long double)dPtr32[1];
       fPtr26[1] = (float)fVal43;
@@ -140,48 +142,48 @@ void DynCube_SendEventLines (float arg1,uint32_t arg2,uint64_t arg3,double *arg4
     iStack00000030 = arg5;
     iVal34 = 0;
     do {
-      if (*(double *)(iVal34 + (int32_t)arg4) <= dPtr32[-1]) {
-        dVal4 = *(double *)(iVal34 + (int32_t)arg4);
+      if (*(double *)(uintptr_t)(int64_t)((iVal34 + (int32_t)arg4)) <= dPtr32[-1]) {
+        dVal4 = *(double *)(uintptr_t)(int64_t)((iVal34 + (int32_t)arg4));
       }
       else {
         dVal4 = dPtr32[-1];
       }
       *(double *)((int32_t)register0x00000010 + iVal34 + 0x196c) = dVal4;
-      if (*(double *)(iVal37 + (int32_t)dPtr32) <= *dPtr32) {
-        dVal5 = *(double *)(iVal37 + (int32_t)dPtr32);
+      if (*(double *)(uintptr_t)(int64_t)((iVal37 + (int32_t)dPtr32)) <= *dPtr32) {
+        dVal5 = *(double *)(uintptr_t)(int64_t)((iVal37 + (int32_t)dPtr32));
       }
       else {
         dVal5 = *dPtr32;
       }
-      *(double *)((int32_t)register0x00000010 + -igi_subpiece32((const void *)&(arg3), 4) + 0x196c + (int32_t)dPtr32) = dVal5;
-      if (*(double *)(iVal34 + 0x10 + (int32_t)arg4) <= dPtr32[1]) {
-        dVal6 = *(double *)(iVal34 + 0x10 + (int32_t)arg4);
+      *(double *)(uintptr_t)(int64_t)(((int32_t)register0x00000010 + -igi_subpiece32((const void *)&(arg3), 4) + 0x196c + (int32_t)dPtr32)) = dVal5;
+      if (*(double *)(uintptr_t)(int64_t)((iVal34 + 0x10 + (int32_t)arg4)) <= dPtr32[1]) {
+        dVal6 = *(double *)(uintptr_t)(int64_t)((iVal34 + 0x10 + (int32_t)arg4));
       }
       else {
         dVal6 = dPtr32[1];
       }
-      *(double *)((int32_t)register0x00000010 + -igi_subpiece32((const void *)&(arg3), 4) + 0x1974 + (int32_t)dPtr32) = dVal6;
-      if (dPtr32[-1] <= *(double *)(iVal34 + (int32_t)arg4)) {
-        dVal7 = *(double *)(iVal34 + (int32_t)arg4);
+      *(double *)(uintptr_t)(int64_t)(((int32_t)register0x00000010 + -igi_subpiece32((const void *)&(arg3), 4) + 0x1974 + (int32_t)dPtr32)) = dVal6;
+      if (dPtr32[-1] <= *(double *)(uintptr_t)(int64_t)((iVal34 + (int32_t)arg4))) {
+        dVal7 = *(double *)(uintptr_t)(int64_t)((iVal34 + (int32_t)arg4));
       }
       else {
         dVal7 = dPtr32[-1];
       }
       *(double *)((int32_t)register0x00000010 + iVal34 + 0x76c) = dVal7;
-      if (*dPtr32 <= *(double *)(iVal37 + (int32_t)dPtr32)) {
-        dVal8 = *(double *)(iVal37 + (int32_t)dPtr32);
+      if (*dPtr32 <= *(double *)(uintptr_t)(int64_t)((iVal37 + (int32_t)dPtr32))) {
+        dVal8 = *(double *)(uintptr_t)(int64_t)((iVal37 + (int32_t)dPtr32));
       }
       else {
         dVal8 = *dPtr32;
       }
-      *(double *)((int32_t)register0x00000010 + (0x76c - igi_subpiece32((const void *)&(arg3), 4)) + (int32_t)dPtr32) = dVal8;
-      if (dPtr32[1] <= *(double *)(iVal34 + 0x10 + (int32_t)arg4)) {
-        dVal9 = *(double *)(iVal34 + 0x10 + (int32_t)arg4);
+      *(double *)(uintptr_t)(int64_t)(((int32_t)register0x00000010 + (0x76c - igi_subpiece32((const void *)&(arg3), 4)) + (int32_t)dPtr32)) = dVal8;
+      if (dPtr32[1] <= *(double *)(uintptr_t)(int64_t)((iVal34 + 0x10 + (int32_t)arg4))) {
+        dVal9 = *(double *)(uintptr_t)(int64_t)((iVal34 + 0x10 + (int32_t)arg4));
       }
       else {
         dVal9 = dPtr32[1];
       }
-      *(double *)((int32_t)register0x00000010 + (0x774 - igi_subpiece32((const void *)&(arg3), 4)) + (int32_t)dPtr32) = dVal9;
+      *(double *)(uintptr_t)(int64_t)(((int32_t)register0x00000010 + (0x774 - igi_subpiece32((const void *)&(arg3), 4)) + (int32_t)dPtr32)) = dVal9;
       if (dVal4 < (double)((uint64_t)(((uint64_t)(uStack0000007c) << 32) | ((uint64_t)(uStack00000078) & 0xFFFFFFFFULL)))) {
         uStack00000028 = (uint32_t)((uint64_t)dVal4 >> 0x20);
         uStack00000024 = igi_subpiece64((const void *)&(dVal4), 0);
@@ -209,26 +211,26 @@ void DynCube_SendEventLines (float arg1,uint32_t arg2,uint64_t arg3,double *arg4
     } while (iStack00000030 != 0);
     dStack000000ac = dVal17;
   }
-  igi_subpiece32((const void *)&(arg3), 0) = (int32_t)(int64_t)ROUND((double)((uint64_t)(((uint64_t)(uStack0000007c) << 32) | ((uint64_t)(uStack00000078) & 0xFFFFFFFFULL))));
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(arg3))){(const void *)&(arg3)}), 0, (int32_t)(int64_t)ROUND((double)((uint64_t)(((uint64_t)(uStack0000007c) << 32) | ((uint64_t)(uStack00000078) & 0xFFFFFFFFULL)))));
   iVal12 = (int32_t)arg3;
-  igi_subpiece32((const void *)&(arg3), 0) = (int32_t)(int64_t)ROUND(dStack00000080);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(arg3))){(const void *)&(arg3)}), 0, (int32_t)(int64_t)ROUND(dStack00000080));
   iVal13 = (int32_t)arg3;
-  igi_subpiece32((const void *)&(arg3), 0) = (int32_t)(int64_t)ROUND(dStack00000088);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(arg3))){(const void *)&(arg3)}), 0, (int32_t)(int64_t)ROUND(dStack00000088));
   iVal14 = (int32_t)arg3;
-  igi_subpiece32((const void *)&(arg3), 0) = (int32_t)(int64_t)ROUND(dStack0000009c);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(arg3))){(const void *)&(arg3)}), 0, (int32_t)(int64_t)ROUND(dStack0000009c));
   iVal28 = (int32_t)arg3;
-  igi_subpiece32((const void *)&(arg3), 0) = (int32_t)(int64_t)ROUND(dStack000000a4);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(arg3))){(const void *)&(arg3)}), 0, (int32_t)(int64_t)ROUND(dStack000000a4));
   iVal41 = (int32_t)arg3;
-  igi_subpiece32((const void *)&(arg3), 0) = (int32_t)(int64_t)ROUND(dStack000000ac);
-  iVal37 = *(int32_t *)((int32_t)arg1 + 0xde0);
-  iVal34 = *(int32_t *)((int32_t)arg1 + 0xde4);
-  iVal10 = *(int32_t *)((int32_t)arg1 + 0xde8);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(arg3))){(const void *)&(arg3)}), 0, (int32_t)(int64_t)ROUND(dStack000000ac));
+  iVal37 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xde0));
+  iVal34 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xde4));
+  iVal10 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xde8));
   iVal29 = (int32_t)arg3 + iVal10;
-  if (*(uint8_t *)((int32_t)&globalData_00a969e0 + uVal25) != 0xff) {
-    uStack00000048 = (uint16_t)(1 << (*(uint8_t *)((int32_t)&globalData_00a969e0 + uVal25) & 0x1f));
+  if (*(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00a969e0 + uVal25)) != 0xff) {
+    uStack00000048 = (uint16_t)(1 << (*(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00a969e0 + uVal25)) & 0x1f));
   }
   DynCube_UpdateStart();
-  uPtr27 = *(uint32_t **)((int32_t)arg1 + 0x28 + arg7 * 4);
+  uPtr27 = *(uint32_t **)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x28 + arg7 * 4));
   uPtr38 = uPtr27;
   uPtr40 = &uStack00000114;
   for (iVal30 = 0x10; iVal30 != 0; iVal30 = iVal30 + -1) {
@@ -236,7 +238,7 @@ void DynCube_SendEventLines (float arg1,uint32_t arg2,uint64_t arg3,double *arg4
     uPtr38 = uPtr38 + 1;
     uPtr40 = uPtr40 + 1;
   }
-  arg6 = *(uint32_t *)((int32_t)arg1 + 0xd0 + arg7 * 4);
+  arg6 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xd0 + arg7 * 4));
   uStack0000004c = uStack00000114;
   if (arg6 == 0x1e) {
     uVal31 = _bStack00000144 & 0xff;
@@ -267,21 +269,19 @@ void DynCube_SendEventLines (float arg1,uint32_t arg2,uint64_t arg3,double *arg4
   arg2 = 1;
   iStack00000184 = (int32_t)&uStack00000114;
   uStack0000018a = 0;
-  igi_subpiece32((const void *)&(arg3), 0) =
-       (int32_t)(int64_t)
-            ROUND((double)*(int32_t *)((int32_t)arg1 + 0xde0) +
-                  *(double *)((int32_t)arg1 + 0x40 + arg7 * 0x18));
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(arg3))){(const void *)&(arg3)}), 0, (int32_t)(int64_t)
+            ROUND((double)*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xde0)) +
+                  *(double *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x40 + arg7 * 0x18))));
   iVal30 = (int32_t)arg3;
   inStack0000018c = (int32_t)arg3;
-  igi_subpiece32((const void *)&(arg3), 0) =
-       (int32_t)(int64_t)
-            ROUND((double)*(int32_t *)((int32_t)arg1 + 0xde4) +
-                  *(double *)((int32_t)arg1 + (arg7 * 3 + 9) * 8));
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(arg3))){(const void *)&(arg3)}), 0, (int32_t)(int64_t)
+            ROUND((double)*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xde4)) +
+                  *(double *)(uintptr_t)(int64_t)(((int32_t)arg1 + (arg7 * 3 + 9) * 8))));
   iVal22 = (int32_t)arg3;
   inStack00000190 = (int32_t)arg3;
   arg3 = (uint64_t)
-            ROUND((double)*(int32_t *)((int32_t)arg1 + 0xde8) +
-                  *(double *)((int32_t)arg1 + arg7 * 0x18 + 0x50));
+            ROUND((double)*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xde8)) +
+                  *(double *)(uintptr_t)(int64_t)(((int32_t)arg1 + arg7 * 0x18 + 0x50)));
   inStack00000194 = (int32_t)arg3;
   bStack00000189 =
        (&globalData_00548160)[iVal28 + iVal37 < iVal30] & bStack00000144 &
@@ -386,9 +386,9 @@ label_004c8943:
           iVal34 = piStack0000002c[7];
           piStack0000002c[9] = iVal28;
           iVal10 = piStack0000002c[8];
-          iVal12 = *(int32_t *)((int32_t)arg1 + 0xde0);
-          iVal13 = *(int32_t *)((int32_t)arg1 + 0xde4);
-          iVal14 = *(int32_t *)((int32_t)arg1 + 0xde8);
+          iVal12 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xde0));
+          iVal13 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xde4));
+          iVal14 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xde8));
           ptrVal39 = (int32_t *)(iVal37 + 0xc);
           fVal3 = (float)(uStack0000004c >> 2);
           arg7 = 0;
@@ -431,16 +431,14 @@ label_004c8d1d:
                           fVal18 + fVal19)) &&
                         ((float)*(double *)((int32_t)register0x00000010 + iVal41 + 0x1974) <=
                          fVal18 + fVal20)) &&
-                       ((((float)*(double *)
-                                  ((int32_t)register0x00000010 + (0x196c - igi_subpiece32((const void *)&(arg3), 4)) + (int32_t)dPtr32
-                                  ) <= fVal18 + fVal21 &&
+                       ((((float)*(double *)(uintptr_t)(int64_t)(((int32_t)register0x00000010 + (0x196c - igi_subpiece32((const void *)&(arg3), 4)) + (int32_t)dPtr32
+                                  )) <= fVal18 + fVal21 &&
                          (fVal19 - fVal18 <=
                           (float)*(double *)((int32_t)register0x00000010 + iVal41 + 0x76c))) &&
                         ((fVal20 - fVal18 <=
                           (float)*(double *)((int32_t)register0x00000010 + iVal41 + 0x774) &&
                          (fVal21 - fVal18 <=
-                          (float)*(double *)
-                                  ((int32_t)dPtr32 + (int32_t)register0x00000010 + (0x76c - igi_subpiece32((const void *)&(arg3), 4)))
+                          (float)*(double *)(uintptr_t)(int64_t)(((int32_t)dPtr32 + (int32_t)register0x00000010 + (0x76c - igi_subpiece32((const void *)&(arg3), 4))))
                          )))))) {
                       arg1 = 1.4013e-45;
                     }
@@ -458,7 +456,7 @@ label_004c8d33:
                   if ((4.0 < dStack0000009c - (double)((uint64_t)(((uint64_t)(uStack0000007c) << 32) | ((uint64_t)(uStack00000078) & 0xFFFFFFFFULL)))) ||
                      (4.0 < dStack000000a4 - dStack00000080)) {
                     inStack0000015c =
-                         (double)(((*ptrVal44 << (bVal24 & 0x1f)) - *(int32_t *)((int32_t)arg1 + 0xde4)) +
+                         (double)(((*ptrVal44 << (bVal24 & 0x1f)) - *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xde4))) +
                                  iVal10);
                     arg3 = (uint64_t)*(uint32_t *)*ptrVal39;
                     arg1 = (float)arg3;
@@ -466,7 +464,7 @@ label_004c8d33:
                     if (iVal37 == 0) goto label_004c8f71;
                   }
                   else {
-                    ptrVal2 = (int32_t *)((int32_t)arg1 + 0xde0);
+                    ptrVal2 = (int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xde0));
                     uVal15 = *(uint32_t *)*ptrVal39;
                     uVal16 = *(uint32_t *)(*(int32_t *)(*ptrVal39 + 0x3c) + 8);
                     inStack00000174 = (double)(((*ptrVal44 << (bVal24 & 0x1f)) - *ptrVal2) + iVal10)

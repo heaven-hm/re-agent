@@ -3,7 +3,7 @@
  *
  * Name      : Human_DeadRun
  * Module    : human
- * Signature : void Human_DeadRun(uint32_t arg1,int32_t arg2)
+ * Signature : uint32_t Human_DeadRun(uint32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void Human_DeadRun(uint32_t arg1,int32_t arg2)
+uint32_t Human_DeadRun(uint32_t arg1, int32_t arg2)
 {
   *(uint8_t *)(arg2 + 0x33c) = 1;
   return;

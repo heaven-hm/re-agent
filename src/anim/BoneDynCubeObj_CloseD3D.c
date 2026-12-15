@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_CloseD3D
  * Module    : anim
- * Signature : void BoneDynCubeObj_CloseD3D(void)
+ * Signature : uint32_t BoneDynCubeObj_CloseD3D(void)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void BoneDynCubeObj_CloseD3D(void)
+uint32_t BoneDynCubeObj_CloseD3D(void)
 {
   TaskType_Free(globalData_00548618);
   globalData_00548618 = 0x181;

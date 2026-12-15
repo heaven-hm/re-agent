@@ -3,7 +3,7 @@
  *
  * Name      : PolyList_SetStagesCB
  * Module    : render
- * Signature : void PolyList_SetStagesCB(void)
+ * Signature : uint32_t PolyList_SetStagesCB(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void PolyList_SetStagesCB(void)
+uint32_t PolyList_SetStagesCB(void)
 {
   (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,0x11,2);
   (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,0x10,2);

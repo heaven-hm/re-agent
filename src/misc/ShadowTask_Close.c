@@ -3,7 +3,7 @@
  *
  * Name      : ShadowTask_Close
  * Module    : misc
- * Signature : void ShadowTask_Close(void)
+ * Signature : uint32_t ShadowTask_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void ShadowTask_Close(void)
+uint32_t ShadowTask_Close(void)
 {
   uint16_t extraOutVar;
 

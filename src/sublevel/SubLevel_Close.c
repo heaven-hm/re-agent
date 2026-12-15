@@ -3,7 +3,7 @@
  *
  * Name      : SubLevel_Close
  * Module    : sublevel
- * Signature : void SubLevel_Close(void)
+ * Signature : uint32_t SubLevel_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sublevel.h"
 
-void SubLevel_Close(void)
+uint32_t SubLevel_Close(void)
 {
   TaskType_Free(globalData_005c8a90);
   QTaskList_Free(globalData_005c8a94);

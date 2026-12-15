@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_DrawList
  * Module    : menu
- * Signature : void ControlsMenu_DrawList(int32_t arg1,float arg2)
+ * Signature : uint32_t ControlsMenu_DrawList(int32_t arg1, double arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ControlsMenu_DrawList(int32_t arg1,float arg2)
+uint32_t ControlsMenu_DrawList(int32_t arg1, double arg2)
 {
   int32_t iVal1;
   int32_t iVal2;
@@ -23,7 +23,7 @@ void ControlsMenu_DrawList(int32_t arg1,float arg2)
   int32_t iVal4;
   uint32_t uVal5;
   int32_t local_1c;
-  int32_t *local_18;
+  int32_t * local_18;
   uint32_t local_14;
   uint32_t local_10;
 

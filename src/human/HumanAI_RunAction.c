@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_RunAction
  * Module    : human
- * Signature : void HumanAI_RunAction(int32_t arg1)
+ * Signature : uint32_t HumanAI_RunAction(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void HumanAI_RunAction(int32_t arg1)
+uint32_t HumanAI_RunAction(int32_t arg1)
 {
   bool bVal1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
 
   bVal1 = false;
   uPtr2 = *(uint32_t **)(arg1 + 0x8fc);

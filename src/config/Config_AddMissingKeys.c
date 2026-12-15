@@ -3,7 +3,7 @@
  *
  * Name      : Config_AddMissingKeys
  * Module    : config
- * Signature : void Config_AddMissingKeys(void)
+ * Signature : uint32_t Config_AddMissingKeys(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "config.h"
 
-void Config_AddMissingKeys(void)
+uint32_t Config_AddMissingKeys(void)
 {
   bool bVal1;
   int32_t iVal2;
   int32_t iVal3;
-  int32_t *ptrVal4;
-  int32_t *ptrVal5;
-  int32_t *ptrVal6;
-  int32_t *ptrVal7;
+  int32_t * ptrVal4;
+  int32_t * ptrVal5;
+  int32_t * ptrVal6;
+  int32_t * ptrVal7;
   int32_t local_10;
   int32_t local_8;
   int32_t local_4;

@@ -3,7 +3,7 @@
  *
  * Name      : Level_Shutdown
  * Module    : core
- * Signature : void Level_Shutdown(void)
+ * Signature : uint32_t Level_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "core.h"
 
-void Level_Shutdown(void)
+uint32_t Level_Shutdown(void)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
   uint16_t extraOutVar03;
-  int32_t *ptrVal3;
-  uint32_t *uPtr4;
+  int32_t * ptrVal3;
+  uint32_t * uPtr4;
 
   uPtr4 = &globalData_00a70ca8;
   do {

@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_UseHandler
  * Module    : camera
- * Signature : void BinocularOverlay_UseHandler(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t BinocularOverlay_UseHandler(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_UseHandler(int32_t arg1,int32_t arg2)
+uint32_t BinocularOverlay_UseHandler(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
   int32_t iVal2;
-  float *fPtr3;
-  uint32_t *uPtr4;
-  float *fPtr5;
-  float *fPtr6;
-  uint32_t *uPtr7;
+  float * fPtr3;
+  uint32_t * uPtr4;
+  float * fPtr5;
+  float * fPtr6;
+  uint32_t * uPtr7;
   float stackF_50;
   float stackF_4c;
   float stackF_48;
@@ -88,6 +88,6 @@ void BinocularOverlay_UseHandler(int32_t arg1,int32_t arg2)
     uPtr4 = uPtr4 + 1;
     uPtr7 = uPtr7 + 1;
   }
-  *(uint32_t *)(arg1 + 0x78) = *(uint32_t *)(iVal1 + 0x1e4);
+  *(uint32_t *)(arg1 + 0x78) = *(uint32_t *)(uintptr_t)(int64_t)((iVal1 + 0x1e4));
   return;
 }

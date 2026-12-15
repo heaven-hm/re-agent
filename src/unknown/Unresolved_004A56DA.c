@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A56DA
  * Module    : unknown
- * Signature : void Unresolved_004A56DA(void)
+ * Signature : uint32_t Unresolved_004A56DA(void)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A56DA(void)
+uint32_t Unresolved_004A56DA(void)
 {
   Unresolved_004A8880();
   return;

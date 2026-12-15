@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_Load
  * Module    : render
- * Signature : int32_t Sprite_Load(int32_t arg1,uint32_t arg2)
+ * Signature : int32_t Sprite_Load(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.895, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "render.h"
 
-int32_t Sprite_Load(int32_t arg1,uint32_t arg2)
+int32_t Sprite_Load(int32_t arg1, uint32_t arg2)
 {
-  char *cPtr1;
+  char * cPtr1;
   int32_t iVal2;
   int32_t iVal3;
   int32_t iVal4;
-  int32_t *ptrVal5;
-  uint8_t *uPtr6;
+  int32_t * ptrVal5;
+  uint8_t * uPtr6;
   uint32_t uVal7;
   uint32_t uVal8;
-  uint32_t *uPtr9;
-  char *cPtr10;
+  uint32_t * uPtr9;
+  char * cPtr10;
   uint32_t local_10;
   uint8_t local_8 [4];
   uint8_t local_4 [4];

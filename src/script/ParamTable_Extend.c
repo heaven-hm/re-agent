@@ -3,7 +3,7 @@
  *
  * Name      : ParamTable_Extend
  * Module    : script
- * Signature : void ParamTable_Extend(uint32_t *arg1,int32_t arg2)
+ * Signature : uint32_t ParamTable_Extend(uint32_t *arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "script.h"
 
-void ParamTable_Extend(uint32_t *arg1,int32_t arg2)
+uint32_t ParamTable_Extend(uint32_t *arg1, int32_t arg2)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   int32_t iVal2;
-  uint32_t *uPtr3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr3;
+  uint32_t * uPtr4;
 
   uPtr1 = (uint32_t *)ParamTable_New(*arg1 + arg2);
   uPtr3 = (uint32_t *)arg1[2];

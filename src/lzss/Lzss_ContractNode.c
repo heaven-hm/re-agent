@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_ContractNode
  * Module    : lzss
- * Signature : void Lzss_ContractNode(int32_t arg1,int16_t arg2,int16_t arg3)
+ * Signature : uint32_t Lzss_ContractNode(int32_t arg1, int32_t arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "lzss.h"
 
-void Lzss_ContractNode(int32_t arg1,int16_t arg2,int16_t arg3)
+uint32_t Lzss_ContractNode(int32_t arg1, int32_t arg2, int32_t arg3)
 {
-  int16_t *sPtr1;
+  int16_t * sPtr1;
   int32_t iVal2;
 
   sPtr1 = (int16_t *)(arg1 + arg2 * 6);

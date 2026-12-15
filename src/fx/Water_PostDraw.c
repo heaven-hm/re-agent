@@ -3,7 +3,7 @@
  *
  * Name      : Water_PostDraw
  * Module    : fx
- * Signature : void Water_PostDraw(void)
+ * Signature : uint32_t Water_PostDraw(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Water_PostDraw(void)
+uint32_t Water_PostDraw(void)
 {
   globalData_00a81020 = globalData_00a81020 + -1;
   if (globalData_00a81020 == 0) {

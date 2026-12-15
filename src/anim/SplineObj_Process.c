@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_Process
  * Module    : anim
- * Signature : void SplineObj_Process(int32_t arg1)
+ * Signature : uint32_t SplineObj_Process(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 0.6, confidence 4/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "anim.h"
 
-void SplineObj_Process(int32_t arg1)
+uint32_t SplineObj_Process(int32_t arg1)
 {
   char cVal1;
   uint16_t uVal2;
   float fVal3;
-  CodePointer *cPtr4;
+  CodePointer * cPtr4;
   float fVal5;
   bool bVal6;
   int32_t iVal7;
@@ -30,12 +30,12 @@ void SplineObj_Process(int32_t arg1)
   uint32_t uVal10;
   uint32_t uVal11;
   int32_t iVal12;
-  char *cPtr13;
-  uint32_t *uPtr14;
-  float *fPtr15;
-  char *cPtr16;
-  uint32_t *uPtr17;
-  float *fPtr18;
+  char * cPtr13;
+  uint32_t * uPtr14;
+  float * fPtr15;
+  char * cPtr16;
+  uint32_t * uPtr17;
+  float * fPtr18;
   float stackF_c;
   float stackF_8;
   float stackF_4;

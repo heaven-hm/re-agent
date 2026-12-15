@@ -3,7 +3,7 @@
  *
  * Name      : TransContext_Select
  * Module    : render
- * Signature : void TransContext_Select(uint32_t *arg1)
+ * Signature : uint32_t TransContext_Select(uint32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "render.h"
 
-void TransContext_Select(uint32_t *arg1)
+uint32_t TransContext_Select(uint32_t *arg1)
 {
-  CodePointer *cPtr1;
+  CodePointer * cPtr1;
   int32_t iVal2;
-  uint32_t *uPtr3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr3;
+  uint32_t * uPtr4;
 
   uPtr3 = arg1;
-  cPtr1 = (CodePointer *)(&globalData_00a94e84)[globalData_006e5ba4];
+  cPtr1 = (CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_006e5ba4]);
   arg1 = &globalData_00bcaae0;
   uPtr4 = &globalData_00bcaae0;
   for (iVal2 = 0x2a; iVal2 != 0; iVal2 = iVal2 + -1) {

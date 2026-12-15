@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_Draw
  * Module    : scameralens
- * Signature : void SCameraLens_Draw(float arg1)
+ * Signature : uint32_t SCameraLens_Draw(double arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "scameralens.h"
 
-void SCameraLens_Draw(float arg1)
+uint32_t SCameraLens_Draw(double arg1)
 {
   int32_t iVal1;
   float fVal2;
@@ -37,18 +37,18 @@ void SCameraLens_Draw(float arg1)
   double stackD_8;
 
   fVal2 = arg1;
-  iVal1 = *(int32_t *)((int32_t)arg1 + 0x25d0);
+  iVal1 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x25d0));
   if (*(char *)(iVal1 + 0x168) != '\0') {
     Model_GetPoint(&stackD_18,arg1,0);
-    stackD_18 = stackD_18 + *(double *)((int32_t)fVal2 + 0x20);
-    stackD_10 = stackD_10 + *(double *)((int32_t)fVal2 + 0x28);
-    stackD_8 = stackD_8 + *(double *)((int32_t)fVal2 + 0x30);
+    stackD_18 = stackD_18 + *(double *)(uintptr_t)(int64_t)(((int32_t)fVal2 + 0x20));
+    stackD_10 = stackD_10 + *(double *)(uintptr_t)(int64_t)(((int32_t)fVal2 + 0x28));
+    stackD_8 = stackD_8 + *(double *)(uintptr_t)(int64_t)(((int32_t)fVal2 + 0x30));
     TransContext_Project(&stackF_38,&arg1,&stackD_18);
     if (0.0 < arg1) {
       if ((*(char *)(iVal1 + 0x169) == '\0') && (*(int32_t *)(iVal1 + 0x16c) == 0)) {
         stackU_4c = 0;
         stackU_50 = 0x43000000;
-        if (*(int32_t *)((int32_t)fVal2 + 0x25d8) == 0) {
+        if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal2 + 0x25d8)) == 0) {
           stackF_40 = 307.2;
           stackF_3c = 307.2;
           stackU_4c = 0;
@@ -62,7 +62,7 @@ void SCameraLens_Draw(float arg1)
       else {
         stackU_4c = 0x43000000;
         stackU_50 = 0;
-        if (*(int32_t *)((int32_t)fVal2 + 0x25d8) == 0) {
+        if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal2 + 0x25d8)) == 0) {
           stackF_40 = 512.0;
           stackF_3c = 512.0;
         }

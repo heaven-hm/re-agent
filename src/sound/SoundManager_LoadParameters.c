@@ -3,7 +3,7 @@
  *
  * Name      : SoundManager_LoadParameters
  * Module    : sound
- * Signature : void SoundManager_LoadParameters(uint8_t *arg1,char *arg2)
+ * Signature : uint32_t SoundManager_LoadParameters(uint8_t *arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "sound.h"
 
-void SoundManager_LoadParameters(uint8_t *arg1,char *arg2)
+uint32_t SoundManager_LoadParameters(uint8_t *arg1, char *arg2)
 {
   uint8_t bVal1;
-  int32_t *ptrVal2;
-  int32_t *ptrVal3;
-  uint8_t *bPtr4;
+  int32_t * ptrVal2;
+  int32_t * ptrVal3;
+  uint8_t * bPtr4;
   uint32_t uVal5;
-  uint8_t *bPtr6;
+  uint8_t * bPtr6;
   int32_t iVal7;
   uint32_t uVal8;
-  uint32_t *uPtr9;
-  uint8_t *bPtr10;
+  uint32_t * uPtr9;
+  uint8_t * bPtr10;
   bool bVal11;
 
   bPtr4 = arg1;
@@ -61,7 +61,7 @@ void SoundManager_LoadParameters(uint8_t *arg1,char *arg2)
           (*(CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr9[7]])(uPtr9,0);
         }
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-        uPtr9 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+        uPtr9 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
       } while (uPtr9 != (uint32_t *)0x0);
     }
     if (ptrVal2 != (int32_t *)0x0) {

@@ -3,7 +3,7 @@
  *
  * Name      : Sync_Delete
  * Module    : sync
- * Signature : void Sync_Delete(void)
+ * Signature : uint32_t Sync_Delete(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sync.h"
 
-void Sync_Delete(void)
+uint32_t Sync_Delete(void)
 {
   _globalData_00a7b2a0 = 0;
   return;

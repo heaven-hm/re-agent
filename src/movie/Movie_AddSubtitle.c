@@ -3,7 +3,7 @@
  *
  * Name      : Movie_AddSubtitle
  * Module    : movie
- * Signature : void Movie_AddSubtitle(int32_t arg1,char *arg2)
+ * Signature : uint32_t Movie_AddSubtitle(int32_t arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "movie.h"
 
-void Movie_AddSubtitle(int32_t arg1,char *arg2)
+uint32_t Movie_AddSubtitle(int32_t arg1, char *arg2)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   char cVal2;
   int32_t iVal3;
   int32_t iVal4;
-  char *cPtr5;
-  char *cPtr6;
+  char * cPtr5;
+  char * cPtr6;
   uint32_t uVal7;
   uint32_t uVal8;
   uint32_t uVal9;
-  char *cPtr10;
+  char * cPtr10;
   int32_t stackI_8;
 
   cPtr5 = arg2;

@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_RemoveAlarmActions
  * Module    : ai
- * Signature : void AIFunction_RemoveAlarmActions(uint32_t *arg1)
+ * Signature : uint32_t AIFunction_RemoveAlarmActions(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "ai.h"
 
-void AIFunction_RemoveAlarmActions(uint32_t *arg1)
+uint32_t AIFunction_RemoveAlarmActions(uint32_t *arg1)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
   int32_t iVal3;
   int32_t iVal4;
-  uint8_t **uPtrPtr5;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t ** uPtrPtr5;
+  uint8_t * stackPtrArr_18 [6];
 
   iVal4 = *(int32_t *)(globalData_005bda58 + 0x83c);
   uPtr1 = *(uint32_t **)(globalData_005bda58 + 0x8fc);

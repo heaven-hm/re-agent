@@ -3,7 +3,7 @@
  *
  * Name      : MeshBatch_Flush
  * Module    : render
- * Signature : void MeshBatch_Flush(int32_t arg1)
+ * Signature : uint32_t MeshBatch_Flush(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,26 @@
  */
 #include "render.h"
 
-void MeshBatch_Flush(int32_t arg1)
+uint32_t MeshBatch_Flush(int32_t arg1)
 {
+  uint32_t register0x00000010;
   int32_t iVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  int32_t *unaffEBX;
-  int32_t *ptrVal4;
+  int32_t * unaffEBX;
+  int32_t * ptrVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
-  uint32_t *uPtr8;
-  uint32_t *uPtr9;
-  int32_t *ptrVal10;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
+  uint32_t * uPtr8;
+  uint32_t * uPtr9;
+  int32_t * ptrVal10;
   uint32_t stackU_24;
   uint32_t stackU_20;
   uint32_t stackU_1c;
   uint32_t stackU_14;
   uint32_t local_10;
-  uint32_t *local_c;
+  uint32_t * local_c;
   uint32_t local_8;
   uint32_t local_4;
 

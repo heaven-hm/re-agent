@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_Open
  * Module    : vehicle
- * Signature : void Vehicle_Open(void)
+ * Signature : uint32_t Vehicle_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-void Vehicle_Open(void)
+uint32_t Vehicle_Open(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;

@@ -3,7 +3,7 @@
  *
  * Name      : Menu_Manager
  * Module    : menu
- * Signature : int32_t Menu_Manager(uint32_t arg1,char *arg2,char arg3,char arg4,uint8_t arg5)
+ * Signature : int32_t Menu_Manager(uint32_t arg1, char *arg2, int32_t arg3, int32_t arg4, uint32_t arg5)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "menu.h"
 
-int32_t Menu_Manager(uint32_t arg1,char *arg2,char arg3,char arg4,uint8_t arg5)
+int32_t Menu_Manager(uint32_t arg1, char *arg2, int32_t arg3, int32_t arg4, uint32_t arg5)
 {
   char cVal1;
   int32_t iVal2;
-  char *cPtr3;
-  char *cPtr4;
+  char * cPtr3;
+  char * cPtr4;
   uint32_t uVal5;
   int32_t iVal6;
   int32_t iVal7;
   uint32_t uVal8;
   uint32_t uVal9;
-  uint32_t *uPtr10;
-  char *cPtr11;
+  uint32_t * uPtr10;
+  char * cPtr11;
   uint8_t local_11d;
   uint32_t local_11c [5];
   uint8_t local_108;
@@ -157,7 +157,7 @@ int32_t Menu_Manager(uint32_t arg1,char *arg2,char arg3,char arg4,uint8_t arg5)
   }
   else {
     uVal5 = BackgroundFX_New(iVal2);
-    *(uint32_t *)(iVal2 + 0x27e0) = uVal5;
+    *(uint32_t *)(uintptr_t)(int64_t)((iVal2 + 0x27e0)) = uVal5;
     uVal5 = Flow_GetFps();
     *(uint32_t *)(iVal2 + 0x26b8) = uVal5;
     FramesSet(0x3c);

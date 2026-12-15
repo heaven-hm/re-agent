@@ -3,7 +3,7 @@
  *
  * Name      : Sound_GetSetGlobalEvent
  * Module    : sound
- * Signature : void Sound_GetSetGlobalEvent(void)
+ * Signature : uint32_t Sound_GetSetGlobalEvent(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void Sound_GetSetGlobalEvent(void)
+uint32_t Sound_GetSetGlobalEvent(void)
 {
   if (globalData_0054881b == -1) {
     globalData_0054881b = QTask_UnableToAllocateEven(0);

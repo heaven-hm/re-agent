@@ -3,7 +3,7 @@
  *
  * Name      : crt_mbsnbcpy
  * Module    : core
- * Signature : uint8_t * crt_mbsnbcpy(uint8_t *arg1,uint8_t *arg2,size_t arg3)
+ * Signature : uint8_t * crt_mbsnbcpy(uint8_t *arg1, uint8_t *arg2, size_t arg3)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "core.h"
 
-uint8_t * crt_mbsnbcpy(uint8_t *arg1,uint8_t *arg2,size_t arg3)
+uint8_t * crt_mbsnbcpy(uint8_t *arg1, uint8_t *arg2, size_t arg3)
 {
   uint8_t bVal1;
   uint8_t bVal2;
   uint32_t uVal3;
   uint32_t uVal4;
-  uint8_t *bPtr5;
-  uint8_t *bPtr6;
+  uint8_t * bPtr5;
+  uint8_t * bPtr6;
 
   if (globalData_00c3221c == 0) {
     arg1 = (uint8_t *)Unresolved_004A5500((char *)arg1,(char *)arg2,arg3);

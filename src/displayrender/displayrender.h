@@ -13,15 +13,15 @@
 extern "C" {
 #endif
 
-void DisplayRender_Invoke24(void);
-void DisplayRender_Invoke4(uint32_t arg1);
-void DisplayRender_ProcessCouldntclearscre(void);
-void DisplayRender_ProcessCouldntevicttext(void);
-void DisplayRender_ProcessCouldntgetdevice(int32_t arg1);
-void DisplayRender_ProcessCouldntsetcooper(void);
-void DisplayRender_ProcessCouldntsetrender(void);
-void DisplayRender_ProcessCouldntwaitforvb(void);
-void DisplayRender_Processmodelsnotconvert(int32_t *arg1);
+uint32_t DisplayRender_Invoke24();
+uint32_t DisplayRender_Invoke4();
+uint32_t DisplayRender_ProcessCouldntclearscre();
+uint32_t DisplayRender_ProcessCouldntevicttext();
+uint32_t DisplayRender_ProcessCouldntgetdevice();
+uint32_t DisplayRender_ProcessCouldntsetcooper();
+uint32_t DisplayRender_ProcessCouldntsetrender();
+uint32_t DisplayRender_ProcessCouldntwaitforvb();
+uint32_t DisplayRender_Processmodelsnotconvert();
 
 #ifdef __cplusplus
 }

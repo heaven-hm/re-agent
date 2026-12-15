@@ -3,7 +3,7 @@
  *
  * Name      : Terrain_ConnectGraphNode
  * Module    : world
- * Signature : void Terrain_ConnectGraphNode(double *arg1)
+ * Signature : uint32_t Terrain_ConnectGraphNode(double *arg1)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void Terrain_ConnectGraphNode(double *arg1)
+uint32_t Terrain_ConnectGraphNode(double *arg1)
 {
   float fVal1;
   double dVal2;
@@ -24,20 +24,20 @@ void Terrain_ConnectGraphNode(double *arg1)
   int32_t iVal5;
   int32_t iVal6;
   int32_t iVal7;
-  float *fPtr8;
+  float * fPtr8;
   uint32_t uVal9;
   uint32_t uVal10;
-  double *dPtr11;
-  float *fPtr12;
-  double *dPtr13;
-  double *dPtr14;
+  double * dPtr11;
+  float * fPtr12;
+  double * dPtr13;
+  double * dPtr14;
   long double fVal15;
   float local_210;
   int32_t local_20c;
   float local_204;
   float local_200;
   float local_1fc;
-  uint32_t *local_1f8;
+  uint32_t * local_1f8;
   float local_1f4;
   double local_1f0;
   double local_1e8;
@@ -122,11 +122,11 @@ void Terrain_ConnectGraphNode(double *arg1)
   }
   else if (*(int32_t *)(arg1 + 0x11) == 1) {
     local_210 = 0.332;
-    local_190[0] = (double)*(float *)((int32_t)arg1 + 0x6c);
+    local_190[0] = (double)*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x6c));
     local_190[1] = (double)*(float *)(arg1 + 0xe);
-    local_190[2] = (double)*(float *)((int32_t)arg1 + 0x74);
+    local_190[2] = (double)*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x74));
     local_190[3] = (double)*(float *)(arg1 + 0xf);
-    local_190[4] = (double)*(float *)((int32_t)arg1 + 0x7c);
+    local_190[4] = (double)*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x7c));
     local_168 = (double)*(float *)(arg1 + 0x10);
   }
   dVal2 = local_1f0 - _globalData_00bcab08;
@@ -144,29 +144,29 @@ void Terrain_ConnectGraphNode(double *arg1)
   local_1a8 = (double)local_1d8[3] * dVal2 + (double)local_1c8 * dVal4 + (double)local_1c4 * dVal3;
   iVal6 = 0;
   do {
-    dPtr14 = (double *)((int32_t)local_118 + iVal6);
+    dPtr14 = (double *)(uintptr_t)(int64_t)(((int32_t)local_118 + iVal6));
     iVal5 = iVal6 + 0x18;
-    local_1f0 = (double)(local_1d8[1] * (float)*(double *)((int32_t)local_160 + iVal6 + 8) +
-                        local_1d8[0] * (float)*(double *)((int32_t)local_160 + iVal6) +
-                        local_1d8[2] * (float)*(double *)((int32_t)local_160 + iVal6 + 0x10));
-    local_1e8 = (double)(local_1c8 * (float)*(double *)((int32_t)local_160 + iVal6 + 8) +
-                        local_1d8[3] * (float)*(double *)((int32_t)local_160 + iVal6) +
-                        local_1c4 * (float)*(double *)((int32_t)local_160 + iVal6 + 0x10));
-    local_1e0 = (double)(local_1bc * (float)*(double *)((int32_t)local_160 + iVal6 + 8) +
-                        local_1c0 * (float)*(double *)((int32_t)local_160 + iVal6) +
-                        local_1b8 * (float)*(double *)((int32_t)local_160 + iVal6 + 0x10));
+    local_1f0 = (double)(local_1d8[1] * (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_160 + iVal6 + 8)) +
+                        local_1d8[0] * (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_160 + iVal6)) +
+                        local_1d8[2] * (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_160 + iVal6 + 0x10)));
+    local_1e8 = (double)(local_1c8 * (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_160 + iVal6 + 8)) +
+                        local_1d8[3] * (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_160 + iVal6)) +
+                        local_1c4 * (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_160 + iVal6 + 0x10)));
+    local_1e0 = (double)(local_1bc * (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_160 + iVal6 + 8)) +
+                        local_1c0 * (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_160 + iVal6)) +
+                        local_1b8 * (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_160 + iVal6 + 0x10)));
     dPtr11 = &local_1f0;
     dPtr13 = dPtr14;
     for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
       *(uint32_t *)dPtr13 = *(uint32_t *)dPtr11;
-      dPtr11 = (double *)((int32_t)dPtr11 + 4);
-      dPtr13 = (double *)((int32_t)dPtr13 + 4);
+      dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
+      dPtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr13 + 4));
     }
     *dPtr14 = local_1b0 + *dPtr14;
-    *(double *)((int32_t)local_118 + iVal6 + 8) = local_1a8 + *(double *)((int32_t)local_118 + iVal6 + 8);
-    *(double *)((int32_t)local_118 + iVal6 + 0x10) =
+    *(double *)(uintptr_t)(int64_t)(((int32_t)local_118 + iVal6 + 8)) = local_1a8 + *(double *)(uintptr_t)(int64_t)(((int32_t)local_118 + iVal6 + 8));
+    *(double *)(uintptr_t)(int64_t)(((int32_t)local_118 + iVal6 + 0x10)) =
          (double)local_1c0 * dVal2 + (double)local_1bc * dVal4 + (double)local_1b8 * dVal3 +
-         *(double *)((int32_t)local_118 + iVal6 + 0x10);
+         *(double *)(uintptr_t)(int64_t)(((int32_t)local_118 + iVal6 + 0x10));
     iVal6 = iVal5;
   } while (iVal5 < 0x48);
   dVal2 = local_118[2];
@@ -227,7 +227,7 @@ void Terrain_ConnectGraphNode(double *arg1)
   }
   else {
     Fog_Compute(&local_200,arg1,(float)local_118[2],globalData_00a7da18,
-                *(uint32_t *)((int32_t)arg1 + 0x84),*(uint32_t *)(arg1 + 0x12));
+                *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x84)),*(uint32_t *)(arg1 + 0x12));
     local_200 = local_200 * 65535.0;
   }
   if ((float)local_f0 <= 0.0) {
@@ -235,7 +235,7 @@ void Terrain_ConnectGraphNode(double *arg1)
   }
   else {
     Fog_Compute(&local_204,arg1 + 3,(float)local_f0,globalData_00a7da18,
-                *(uint32_t *)((int32_t)arg1 + 0x84),*(uint32_t *)(arg1 + 0x12));
+                *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x84)),*(uint32_t *)(arg1 + 0x12));
     local_204 = local_204 * 65535.0;
   }
   if ((float)local_d8 <= 0.0) {
@@ -243,7 +243,7 @@ void Terrain_ConnectGraphNode(double *arg1)
   }
   else {
     Fog_Compute(&local_1fc,arg1 + 6,(float)local_d8,globalData_00a7da18,
-                *(uint32_t *)((int32_t)arg1 + 0x84),*(uint32_t *)(arg1 + 0x12));
+                *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x84)),*(uint32_t *)(arg1 + 0x12));
     local_1fc = local_1fc * 65535.0;
   }
   local_8c = globalData_00ba2030 * *(float *)(arg1 + 9);
@@ -256,7 +256,7 @@ void Terrain_ConnectGraphNode(double *arg1)
     local_8c = 0.0;
   }
   local_8c = local_8c * 255.0;
-  local_88 = globalData_00ba2034 * *(float *)((int32_t)arg1 + 0x4c);
+  local_88 = globalData_00ba2034 * *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x4c));
   if (0.0 <= local_88) {
     if (1.0 < local_88) {
       local_88 = 1.0;
@@ -277,7 +277,7 @@ void Terrain_ConnectGraphNode(double *arg1)
   }
   local_84 = local_84 * 255.0;
   local_80 = local_200;
-  local_5c = globalData_00ba2030 * *(float *)((int32_t)arg1 + 0x54);
+  local_5c = globalData_00ba2030 * *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x54));
   if (0.0 <= local_5c) {
     if (1.0 < local_5c) {
       local_5c = 1.0;
@@ -297,7 +297,7 @@ void Terrain_ConnectGraphNode(double *arg1)
     local_58 = 0.0;
   }
   local_58 = local_58 * 255.0;
-  local_54 = globalData_00ba2038 * *(float *)((int32_t)arg1 + 0x5c);
+  local_54 = globalData_00ba2038 * *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x5c));
   if (0.0 <= local_54) {
     if (1.0 < local_54) {
       local_54 = 1.0;
@@ -318,7 +318,7 @@ void Terrain_ConnectGraphNode(double *arg1)
     local_2c = 0.0;
   }
   local_2c = local_2c * 255.0;
-  local_28 = globalData_00ba2034 * *(float *)((int32_t)arg1 + 100);
+  local_28 = globalData_00ba2034 * *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 100));
   if (0.0 <= local_28) {
     if (1.0 < local_28) {
       local_28 = 1.0;

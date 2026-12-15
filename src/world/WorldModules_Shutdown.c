@@ -3,7 +3,7 @@
  *
  * Name      : WorldModules_Shutdown
  * Module    : world
- * Signature : void WorldModules_Shutdown(void)
+ * Signature : uint32_t WorldModules_Shutdown(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void WorldModules_Shutdown(void)
+uint32_t WorldModules_Shutdown(void)
 {
   CellMask_Shutdown();
   World_Shutdown();

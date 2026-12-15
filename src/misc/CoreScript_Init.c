@@ -3,7 +3,7 @@
  *
  * Name      : CoreScript_Init
  * Module    : misc
- * Signature : void CoreScript_Init(void)
+ * Signature : uint32_t CoreScript_Init(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void CoreScript_Init(void)
+uint32_t CoreScript_Init(void)
 {
   Core_Init();
   Script_Init();

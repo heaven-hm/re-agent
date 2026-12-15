@@ -3,7 +3,7 @@
  *
  * Name      : Wire_IsSloped
  * Module    : render
- * Signature : int32_t Wire_IsSloped(float arg1)
+ * Signature : int32_t Wire_IsSloped(double arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-int32_t Wire_IsSloped(float arg1)
+int32_t Wire_IsSloped(double arg1)
 {
   uint16_t extraOutVar;
   uint3 uVal1;
@@ -28,7 +28,7 @@ int32_t Wire_IsSloped(float arg1)
   if (arg1 < 0.0) {
     arg1 = -arg1;
   }
-  uVal1 = (uint3)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((uint16_t)(arg1 < 0.034906585) << 8 | (uint16_t)NAN(arg1) << 10 |
+  uVal1 = (uint3)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((uint16_t)(arg1 < 0.034906585) << 8 | (uint16_t)igi_nan_cmp(arg1) << 10 |
                            (uint16_t)(arg1 == 0.034906585) << 0xe) & 0xFFFFULL))) >> 8);
   if (arg1 < 0.034906585 || (arg1 == 0.034906585) != 0) {
     return (uint32_t)uVal1 << 8;

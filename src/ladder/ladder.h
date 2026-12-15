@@ -13,15 +13,15 @@
 extern "C" {
 #endif
 
-void Ladder_ClimbTick(int32_t arg1,int32_t arg2);
-void Ladder_Close(void);
-void Ladder_Create(int32_t arg1,uint32_t *arg2);
-void Ladder_Delete(int32_t arg1);
-void Ladder_DrawIcon(uint32_t arg1,int32_t *arg2);
-void Ladder_GetOnTop(int32_t arg1,int32_t arg2);
-void Ladder_GetUseKind(uint32_t arg1,uint32_t *arg2);
-void Ladder_Open(void);
-void Ladder_Use(int32_t arg1,int32_t *arg2);
+uint32_t Ladder_ClimbTick();
+uint32_t Ladder_Close();
+uint32_t Ladder_Create();
+uint32_t Ladder_Delete();
+uint32_t Ladder_DrawIcon();
+uint32_t Ladder_GetOnTop();
+uint32_t Ladder_GetUseKind();
+uint32_t Ladder_Open();
+uint32_t Ladder_Use();
 
 #ifdef __cplusplus
 }

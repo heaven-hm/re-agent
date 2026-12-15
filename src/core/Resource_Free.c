@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Free
  * Module    : core
- * Signature : void Resource_Free(int32_t arg1)
+ * Signature : uint32_t Resource_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "core.h"
 
-void Resource_Free(int32_t arg1)
+uint32_t Resource_Free(int32_t arg1)
 {
   uint32_t uVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr3;
+  uint32_t * uPtr4;
   int32_t iVal5;
   int32_t iVal6;
 
-  switch(*(uint32_t *)(arg1 + 0x24)) {
-  case 0:
+  switch(igi_float_bits(*(uint32_t *)(arg1 + 0x24))) {
+  case 0u:
     uPtr3 = *(uint32_t **)(arg1 + 0x14);
     for (uPtr4 = (uint32_t *)**(uint32_t **)(arg1 + 0x14); uPtr4 != (uint32_t *)0x0;
         uPtr4 = (uint32_t *)*uPtr4) {
-      Resource_Free(uPtr3[2]);
+      ((uint32_t (*)())Resource_Free)(uPtr3[2]);
       uPtr3 = uPtr4;
     }
     List_Remove(arg1);
     File_Unload(*(uint32_t *)(arg1 + 0x34));
     goto label_004b5cf2;
-  case 1:
-  case 4:
+  case 1065353216u:
+  case 1082130432u:
     List_Remove(arg1 + 8);
     break;
-  case 2:
+  case 1073741824u:
     File_Unload(*(uint32_t *)(arg1 + 0x34));
     break;
-  case 3:
+  case 1077936128u:
     List_Remove(arg1);
     globalData_00943e28 = globalData_00943e28 + -1;
-    iVal6 = *(int32_t *)(globalData_00943e34 + arg1);
+    iVal6 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + arg1));
     if (iVal6 == globalData_00943e28) {
       return;
     }
@@ -56,15 +56,15 @@ void Resource_Free(int32_t arg1)
   List_Remove(arg1);
 label_004b5cf2:
   globalData_00943e28 = globalData_00943e28 + -1;
-  iVal6 = *(int32_t *)(globalData_00943e34 + arg1);
+  iVal6 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + arg1));
   if (iVal6 != globalData_00943e28) {
 label_004b5d30:
-    iVal5 = *(int32_t *)(globalData_00943e24 + globalData_00943e28 * 4) * globalData_00943e30 + globalData_00943e20;
-    uVal1 = *(uint32_t *)(globalData_00943e24 + iVal6 * 4);
-    iVal2 = *(int32_t *)(globalData_00943e34 + iVal5);
-    *(uint32_t *)(globalData_00943e24 + iVal6 * 4) = *(uint32_t *)(globalData_00943e24 + iVal2 * 4);
-    *(uint32_t *)(globalData_00943e24 + iVal2 * 4) = uVal1;
-    *(int32_t *)(globalData_00943e34 + iVal5) = iVal6;
+    iVal5 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e24 + globalData_00943e28 * 4)) * globalData_00943e30 + globalData_00943e20;
+    uVal1 = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00943e24 + iVal6 * 4));
+    iVal2 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + iVal5));
+    *(uint32_t *)(uintptr_t)(int64_t)((globalData_00943e24 + iVal6 * 4)) = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00943e24 + iVal2 * 4));
+    *(uint32_t *)(uintptr_t)(int64_t)((globalData_00943e24 + iVal2 * 4)) = uVal1;
+    *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + iVal5)) = iVal6;
   }
 switchTable_004b5ca3_default:
   return;

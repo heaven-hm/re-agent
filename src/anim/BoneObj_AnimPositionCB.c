@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_AnimPositionCB
  * Module    : anim
- * Signature : uint32_t BoneObj_AnimPositionCB(uint32_t *arg1,uint32_t *arg2,float arg3)
+ * Signature : uint32_t BoneObj_AnimPositionCB(uint32_t *arg1, uint32_t *arg2, double arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_AnimPositionCB(uint32_t *arg1,uint32_t *arg2,float arg3)
+uint32_t BoneObj_AnimPositionCB(uint32_t *arg1, uint32_t *arg2, double arg3)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   uint32_t uVal4;
   float fVal5;
   float fVal6;
@@ -29,26 +29,26 @@ uint32_t BoneObj_AnimPositionCB(uint32_t *arg1,uint32_t *arg2,float arg3)
   float fVal10;
   float fVal11;
   int32_t iVal12;
-  float *fPtr13;
+  float * fPtr13;
   float local_4c;
   float local_48;
   float local_44;
 
   fVal11 = arg3;
-  ptrVal1 = *(int32_t **)(*(int32_t *)((int32_t)arg3 + 0xc) + 8);
+  ptrVal1 = *(int32_t **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)arg3 + 0xc) + 8));
   iVal2 = *ptrVal1;
   uPtr3 = (uint32_t *)ptrVal1[1];
   if (iVal2 == 1) {
-    *(uint32_t *)((int32_t)arg3 + 0x10) = *uPtr3;
-    *(uint32_t *)((int32_t)arg3 + 0x14) = uPtr3[1];
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x10)) = *uPtr3;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x14)) = uPtr3[1];
     uVal4 = uPtr3[2];
-    *(uint32_t *)((int32_t)arg3 + 0x1c) = 0;
-    *(uint32_t *)((int32_t)arg3 + 0x20) = 0;
-    *(uint32_t *)((int32_t)arg3 + 0x18) = uVal4;
-    *(uint32_t *)((int32_t)arg3 + 0x24) = 0;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x1c)) = 0;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x20)) = 0;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x18)) = uVal4;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x24)) = 0;
   }
   else {
-    fVal5 = *(float *)((int32_t)arg3 + 0x2c);
+    fVal5 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x2c));
     iVal12 = 0;
     if (0 < iVal2) {
       fPtr13 = (float *)(uPtr3 + 3);
@@ -95,22 +95,22 @@ uint32_t BoneObj_AnimPositionCB(uint32_t *arg1,uint32_t *arg2,float arg3)
                    fVal6 * fPtr13[9] * fVal7 + fPtr13[-8] * fVal10 + fPtr13[2] * fVal9;
       }
     }
-    *(float *)((int32_t)fVal11 + 0x1c) = local_4c - *(float *)((int32_t)fVal11 + 0x10);
-    *(float *)((int32_t)fVal11 + 0x20) = local_48 - *(float *)((int32_t)fVal11 + 0x14);
-    *(float *)((int32_t)fVal11 + 0x24) = local_44 - *(float *)((int32_t)fVal11 + 0x18);
-    *(float *)((int32_t)fVal11 + 0x10) = local_4c;
-    *(float *)((int32_t)fVal11 + 0x14) = local_48;
-    *(float *)((int32_t)fVal11 + 0x18) = local_44;
+    *(float *)(uintptr_t)(int64_t)(((int32_t)fVal11 + 0x1c)) = local_4c - *(float *)(uintptr_t)(int64_t)(((int32_t)fVal11 + 0x10));
+    *(float *)(uintptr_t)(int64_t)(((int32_t)fVal11 + 0x20)) = local_48 - *(float *)(uintptr_t)(int64_t)(((int32_t)fVal11 + 0x14));
+    *(float *)(uintptr_t)(int64_t)(((int32_t)fVal11 + 0x24)) = local_44 - *(float *)(uintptr_t)(int64_t)(((int32_t)fVal11 + 0x18));
+    *(float *)(uintptr_t)(int64_t)(((int32_t)fVal11 + 0x10)) = local_4c;
+    *(float *)(uintptr_t)(int64_t)(((int32_t)fVal11 + 0x14)) = local_48;
+    *(float *)(uintptr_t)(int64_t)(((int32_t)fVal11 + 0x18)) = local_44;
   }
   if (arg1 != (uint32_t *)0x0) {
-    *arg1 = *(uint32_t *)((int32_t)fVal11 + 0x10);
-    arg1[1] = *(uint32_t *)((int32_t)fVal11 + 0x14);
-    arg1[2] = *(uint32_t *)((int32_t)fVal11 + 0x18);
+    *arg1 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal11 + 0x10));
+    arg1[1] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal11 + 0x14));
+    arg1[2] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal11 + 0x18));
   }
   if (arg2 != (uint32_t *)0x0) {
-    *arg2 = *(uint32_t *)((int32_t)fVal11 + 0x1c);
-    arg2[1] = *(uint32_t *)((int32_t)fVal11 + 0x20);
-    arg2[2] = *(uint32_t *)((int32_t)fVal11 + 0x24);
+    *arg2 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal11 + 0x1c));
+    arg2[1] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal11 + 0x20));
+    arg2[2] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal11 + 0x24));
   }
   return 1;
 }

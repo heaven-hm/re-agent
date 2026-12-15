@@ -3,7 +3,7 @@
  *
  * Name      : Particle_TriggerMuzzleFlash
  * Module    : fx
- * Signature : void Particle_TriggerMuzzleFlash(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t Particle_TriggerMuzzleFlash(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Particle_TriggerMuzzleFlash(int32_t arg1,uint32_t arg2)
+uint32_t Particle_TriggerMuzzleFlash(int32_t arg1, uint32_t arg2)
 {
   int32_t iVal1;
   uint32_t uVal2;
@@ -31,7 +31,7 @@ void Particle_TriggerMuzzleFlash(int32_t arg1,uint32_t arg2)
       return;
     }
     uVal2 = Lzss_FindNextNode(arg1,arg2);
-    Particle_TriggerMuzzleFlash(arg1,uVal2);
+    ((uint32_t (*)())Particle_TriggerMuzzleFlash)(arg1,uVal2);
     Lzss_ReplaceNode(arg1,arg2,uVal2);
   }
   return;

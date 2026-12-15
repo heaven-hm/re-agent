@@ -3,7 +3,7 @@
  *
  * Name      : Computer_Setup
  * Module    : menu
- * Signature : void Computer_Setup(int32_t arg1)
+ * Signature : uint32_t Computer_Setup(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void Computer_Setup(int32_t arg1)
+uint32_t Computer_Setup(int32_t arg1)
 {
   int32_t iVal1;
-  float *fPtr2;
-  float *fPtr3;
+  float * fPtr2;
+  float * fPtr3;
   float stackF_50;
   float stackF_4c;
   float stackF_48;

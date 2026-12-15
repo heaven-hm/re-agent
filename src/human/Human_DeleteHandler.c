@@ -3,7 +3,7 @@
  *
  * Name      : Human_DeleteHandler
  * Module    : human
- * Signature : void Human_DeleteHandler(int32_t arg1)
+ * Signature : uint32_t Human_DeleteHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void Human_DeleteHandler(int32_t arg1)
+uint32_t Human_DeleteHandler(int32_t arg1)
 {
   uint32_t uVal1;
   int32_t iVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
 
   uVal1 = Game_GetTaskList3(arg1);
   QTaskList_Remove(uVal1);

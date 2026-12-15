@@ -3,7 +3,7 @@
  *
  * Name      : BoneMagicObj_Shutdown
  * Module    : anim
- * Signature : void BoneMagicObj_Shutdown(void)
+ * Signature : uint32_t BoneMagicObj_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void BoneMagicObj_Shutdown(void)
+uint32_t BoneMagicObj_Shutdown(void)
 {
   TaskType_Free(globalData_0054f848);
   globalData_0054f848 = 0x181;

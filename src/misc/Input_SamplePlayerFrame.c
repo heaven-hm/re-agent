@@ -3,7 +3,7 @@
  *
  * Name      : Input_SamplePlayerFrame
  * Module    : misc
- * Signature : void Input_SamplePlayerFrame(float *arg1)
+ * Signature : uint32_t Input_SamplePlayerFrame(float *arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "misc.h"
 
-void Input_SamplePlayerFrame(float *arg1)
+uint32_t Input_SamplePlayerFrame(float *arg1)
 {
   float fVal1;
   uint32_t uVal2;
   int32_t iVal3;
   int32_t iVal4;
-  float *fPtr5;
+  float * fPtr5;
 
   iVal3 = Profile_GetActive();
   fPtr5 = arg1;

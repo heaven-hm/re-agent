@@ -3,7 +3,7 @@
  *
  * Name      : ModelViewBox_GetParams
  * Module    : modelviewbox
- * Signature : void ModelViewBox_GetParams(uint32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t ModelViewBox_GetParams(uint32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "modelviewbox.h"
 
-void ModelViewBox_GetParams(uint32_t arg1,uint32_t *arg2)
+uint32_t ModelViewBox_GetParams(uint32_t arg1, uint32_t *arg2)
 {
   *arg2 = globalData_0057bc28;
   return;

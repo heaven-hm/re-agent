@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_Create
  * Module    : ai
- * Signature : void AIStationaryGun_Create(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t AIStationaryGun_Create(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "ai.h"
 
-void AIStationaryGun_Create(int32_t arg1,uint32_t *arg2)
+uint32_t AIStationaryGun_Create(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   int32_t iVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   long double fVal6;
 
   iVal2 = VirModel_Find(*arg2);
@@ -98,7 +98,7 @@ void AIStationaryGun_Create(int32_t arg1,uint32_t *arg2)
   RigidDynCubeObj_CreateMagicObjs(arg1,arg1,*(uint32_t *)(arg1 + 0x130));
   *(uint32_t *)(arg1 + 0x1d0) = 0;
   *(uint32_t *)(arg1 + 0x1d4) = 0;
-  *(uint32_t *)(arg1 + 0x1e4) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) = 0;
   *(uint8_t *)(arg1 + 0x1d8) = 0;
   return;
 }

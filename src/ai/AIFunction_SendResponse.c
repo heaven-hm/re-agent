@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_SendResponse
  * Module    : ai
- * Signature : void AIFunction_SendResponse(uint32_t *arg1)
+ * Signature : uint32_t AIFunction_SendResponse(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "ai.h"
 
-void AIFunction_SendResponse(uint32_t *arg1)
+uint32_t AIFunction_SendResponse(uint32_t *arg1)
 {
   int32_t iVal1;
-  uint8_t **uPtrPtr2;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t ** uPtrPtr2;
+  uint8_t * stackPtrArr_18 [6];
 
   if (*(int32_t *)*globalData_005bda60 == 0) {
     Error_Show(string_No_EVENT_to_respond_0053dad0);

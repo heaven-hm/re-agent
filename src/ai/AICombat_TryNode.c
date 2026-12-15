@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_TryNode
  * Module    : ai
- * Signature : uint16_t AICombat_TryNode(int32_t arg1,uint32_t *arg2,char arg3,char arg4)
+ * Signature : uint16_t AICombat_TryNode(int32_t arg1, uint32_t *arg2, int32_t arg3, int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 0.556, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ai.h"
 
-uint16_t AICombat_TryNode(int32_t arg1,uint32_t *arg2,char arg3,char arg4)
+uint16_t AICombat_TryNode(int32_t arg1, uint32_t *arg2, int32_t arg3, int32_t arg4)
 {
-  double *dPtr1;
+  double * dPtr1;
   float fVal2;
   float fVal3;
   char cVal4;
@@ -25,8 +25,8 @@ uint16_t AICombat_TryNode(int32_t arg1,uint32_t *arg2,char arg3,char arg4)
   int32_t iVal6;
   int32_t iVal7;
   uint32_t uVal8;
-  double *dPtr9;
-  double *dPtr10;
+  double * dPtr9;
+  double * dPtr10;
   uint32_t local_74;
   float local_70;
   int32_t local_6c;
@@ -100,8 +100,8 @@ uint16_t AICombat_TryNode(int32_t arg1,uint32_t *arg2,char arg3,char arg4)
       dPtr10 = dPtr1;
       for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
         *(uint32_t *)dPtr10 = *(uint32_t *)dPtr9;
-        dPtr9 = (double *)((int32_t)dPtr9 + 4);
-        dPtr10 = (double *)((int32_t)dPtr10 + 4);
+        dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+        dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
       }
       *dPtr1 = local_48 + *dPtr1;
       *(double *)(arg1 + 0x3eb8) = local_40 + *(double *)(arg1 + 0x3eb8);
@@ -124,8 +124,8 @@ uint16_t AICombat_TryNode(int32_t arg1,uint32_t *arg2,char arg3,char arg4)
     if ((*(int32_t *)(iVal5 + 0x10) < *(int32_t *)(iVal5 + 0x18) * *(int32_t *)(iVal5 + 0x14)) &&
        ((arg4 == '\0' || (cVal4 = AICombat_CanSeeFrom(arg2,arg1), cVal4 != '\0')))) {
       globalData_005c8bb8 = globalData_005c8bb8 + 1;
-      switch(globalData_005c8bb8) {
-      case 1:
+      switch(igi_float_bits(globalData_005c8bb8)) {
+      case 1065353216u:
         local_74 = 0;
         if (0 < *(int32_t *)(iVal5 + 0x18)) {
           do {
@@ -141,7 +141,7 @@ uint16_t AICombat_TryNode(int32_t arg1,uint32_t *arg2,char arg3,char arg4)
           return 0;
         }
         break;
-      case 2:
+      case 1073741824u:
         local_70 = 0.0;
         if (0 < *(int32_t *)(iVal5 + 0x14)) {
           do {
@@ -157,7 +157,7 @@ uint16_t AICombat_TryNode(int32_t arg1,uint32_t *arg2,char arg3,char arg4)
           return 0;
         }
         break;
-      case 3:
+      case 1077936128u:
         local_74 = *(int32_t *)(iVal5 + 0x18) - 1;
         if (-1 < (int32_t)local_74) {
           do {
@@ -175,7 +175,7 @@ uint16_t AICombat_TryNode(int32_t arg1,uint32_t *arg2,char arg3,char arg4)
         break;
       default:
         globalData_005c8bb8 = 0;
-      case 0:
+      case 0u:
         local_70 = 0.0;
         if (0 < *(int32_t *)(iVal5 + 0x14)) {
           do {

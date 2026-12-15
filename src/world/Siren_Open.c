@@ -3,7 +3,7 @@
  *
  * Name      : Siren_Open
  * Module    : world
- * Signature : void Siren_Open(void)
+ * Signature : uint32_t Siren_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void Siren_Open(void)
+uint32_t Siren_Open(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;

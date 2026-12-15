@@ -13,12 +13,12 @@
 extern "C" {
 #endif
 
-void AddAmmo_Changed(int32_t arg1);
-void AddAmmo_Close(void);
-void AddAmmo_Create(int32_t arg1);
-void AddAmmo_GetParams(uint32_t arg1,uint32_t *arg2);
-void AddAmmo_Init(void);
-void AddAmmo_Run(int32_t arg1);
+uint32_t AddAmmo_Changed();
+uint32_t AddAmmo_Close();
+uint32_t AddAmmo_Create();
+uint32_t AddAmmo_GetParams();
+uint32_t AddAmmo_Init();
+uint32_t AddAmmo_Run();
 
 #ifdef __cplusplus
 }

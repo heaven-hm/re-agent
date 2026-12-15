@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetNodeOrientation
  * Module    : anim
- * Signature : int32_t BoneObj_GetNodeOrientation(float *arg1,int32_t arg2,CodePointer *arg3)
+ * Signature : int32_t BoneObj_GetNodeOrientation(float *arg1, int32_t arg2, CodePointer *arg3)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-int32_t BoneObj_GetNodeOrientation(float *arg1,int32_t arg2,CodePointer *arg3)
+int32_t BoneObj_GetNodeOrientation(float *arg1, int32_t arg2, CodePointer *arg3)
 {
   float fVal1;
   float fVal2;
@@ -27,7 +27,7 @@ int32_t BoneObj_GetNodeOrientation(float *arg1,int32_t arg2,CodePointer *arg3)
   float fVal8;
   float fVal9;
   float fVal10;
-  float *fPtr11;
+  float * fPtr11;
   uint32_t uVal12;
   uint32_t uVal13;
   int32_t iVal14;
@@ -51,7 +51,7 @@ int32_t BoneObj_GetNodeOrientation(float *arg1,int32_t arg2,CodePointer *arg3)
   }
   else {
     fVal17 = (long double)(*arg3)(*(uint32_t *)(iVal14 + 0x18));
-    arg3 = (CodePointer *)(float)fVal17;
+    arg3 = (CodePointer *)(uintptr_t)(int64_t)((float)fVal17);
   }
   fPtr11 = arg1;
   if (*(CodePointer **)(iVal14 + 8) == (CodePointer *)0x0) {

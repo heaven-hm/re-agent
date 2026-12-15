@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_FreeResources
  * Module    : menu
- * Signature : void MenuManager_FreeResources(int32_t arg1)
+ * Signature : uint32_t MenuManager_FreeResources(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void MenuManager_FreeResources(int32_t arg1)
+uint32_t MenuManager_FreeResources(int32_t arg1)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
   int32_t iVal3;
 
   iVal3 = 0;
@@ -32,7 +32,7 @@ void MenuManager_FreeResources(int32_t arg1)
   }
   iVal3 = 0;
   if (0 < *(int16_t *)(arg1 + 0x2668)) {
-    uPtr2 = (uint32_t *)(arg1 + 0x1e24);
+    uPtr2 = (uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x1e24));
     do {
       Text_Delete(*uPtr2);
       iVal3 = iVal3 + 1;

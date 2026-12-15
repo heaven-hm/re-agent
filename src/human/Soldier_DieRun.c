@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_DieRun
  * Module    : human
- * Signature : void Soldier_DieRun(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t Soldier_DieRun(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void Soldier_DieRun(int32_t arg1,int32_t arg2)
+uint32_t Soldier_DieRun(int32_t arg1, int32_t arg2)
 {
   *(double *)(arg2 + 0x20) = *(double *)(arg2 + 0xd38) + *(double *)(arg2 + 0x20);
   *(double *)(arg2 + 0x28) = *(double *)(arg2 + 0xd40) + *(double *)(arg2 + 0x28);

@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_UnregisterFunctions
  * Module    : human
- * Signature : void HumanAI_UnregisterFunctions(void)
+ * Signature : uint32_t HumanAI_UnregisterFunctions(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanAI_UnregisterFunctions(void)
+uint32_t HumanAI_UnregisterFunctions(void)
 {
   Script_UnregisterSymbol(string_AIAction_Patrol_0053d9dc);
   Script_UnregisterSymbol(string_AIAction_Combat_0053d9cc);

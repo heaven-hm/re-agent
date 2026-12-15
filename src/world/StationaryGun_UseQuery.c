@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_UseQuery
  * Module    : world
- * Signature : void StationaryGun_UseQuery(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t StationaryGun_UseQuery(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void StationaryGun_UseQuery(int32_t arg1,int32_t arg2)
+uint32_t StationaryGun_UseQuery(int32_t arg1, int32_t arg2)
 {
   double stackD_18;
   double stackD_10;

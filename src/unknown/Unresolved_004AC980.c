@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC980
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AC980(uint16_t *arg1,uint32_t *arg2,int32_t *arg3)
+ * Signature : uint32_t Unresolved_004AC980(uint16_t *arg1, uint32_t *arg2, int32_t *arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AC980(uint16_t *arg1,uint32_t *arg2,int32_t *arg3)
+uint32_t Unresolved_004AC980(uint16_t *arg1, uint32_t *arg2, int32_t *arg3)
 {
   uint16_t uVal1;
   int32_t iVal2;

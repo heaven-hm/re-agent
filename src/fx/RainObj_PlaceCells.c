@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_PlaceCells
  * Module    : fx
- * Signature : void RainObj_PlaceCells(int32_t arg1)
+ * Signature : uint32_t RainObj_PlaceCells(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "fx.h"
 
-void RainObj_PlaceCells(int32_t arg1)
+uint32_t RainObj_PlaceCells(int32_t arg1)
 {
   float fVal1;
   float fVal2;
   float fVal3;
-  double *dPtr4;
-  double *dPtr5;
+  double * dPtr4;
+  double * dPtr5;
   int32_t iVal6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr7;
   int32_t local_38;
   int32_t local_34;
   int32_t local_30;
@@ -38,7 +38,7 @@ void RainObj_PlaceCells(int32_t arg1)
   for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
     *(uint32_t *)dPtr4 = *uPtr7;
     uPtr7 = uPtr7 + 1;
-    dPtr4 = (double *)((int32_t)dPtr4 + 4);
+    dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
   }
   local_38 = 0;
   dPtr4 = (double *)(arg1 + 0x78);
@@ -55,7 +55,7 @@ void RainObj_PlaceCells(int32_t arg1)
         dPtr5[-1] = (double)((float)local_30 * *(float *)(arg1 + 0x2c7c) +
                              ((float)local_18 - fVal3 * 3.0));
         fVal2 = *(float *)(arg1 + 0x2c7c);
-        *(uint32_t *)((int32_t)dPtr5 + 0xc) = 1;
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 0xc)) = 1;
         *(uint32_t *)(dPtr5 + 1) = 0;
         *dPtr5 = (double)((float)local_34 * fVal2 + ((float)local_10 - fVal3 * 3.0));
         dPtr5 = dPtr4;

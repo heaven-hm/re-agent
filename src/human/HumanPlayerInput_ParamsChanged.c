@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayerInput_ParamsChanged
  * Module    : human
- * Signature : void HumanPlayerInput_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t HumanPlayerInput_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "human.h"
 
-void HumanPlayerInput_ParamsChanged(int32_t arg1)
+uint32_t HumanPlayerInput_ParamsChanged(int32_t arg1)
 {
   char cVal1;
   uint32_t uVal2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  char *cPtr6;
-  uint32_t *uPtr7;
-  char *cPtr8;
-  char *cPtr9;
+  char * cPtr6;
+  uint32_t * uPtr7;
+  char * cPtr8;
+  char * cPtr9;
   uint32_t stackU_104;
   char acStack_100 [4];
   char acStack_fc [2];
@@ -34,8 +34,8 @@ void HumanPlayerInput_ParamsChanged(int32_t arg1)
 
   if (*(char *)(arg1 + 0x80) == '\0') {
     if (*(char *)(arg1 + 0x81) != '\0') {
-      acStack_100 = (char  [4])igi_subpiece32((const void *)&(string_LOCAL_0053f30c), 0);
-      acStack_fc = (char  [2])igi_subpiece16((const void *)&(string_LOCAL_0053f30c), 4);
+      igi_assign_bytes((void *)acStack_100, sizeof acStack_100, &(__typeof__(igi_subpiece32((const void *)&(string_LOCAL_0053f30c), 0))){ igi_subpiece32((const void *)&(string_LOCAL_0053f30c), 0) }, sizeof(igi_subpiece32((const void *)&(string_LOCAL_0053f30c), 0)));
+      igi_assign_bytes((void *)acStack_fc, sizeof acStack_fc, &(__typeof__(igi_subpiece16((const void *)&(string_LOCAL_0053f30c), 4))){ igi_subpiece16((const void *)&(string_LOCAL_0053f30c), 4) }, sizeof(igi_subpiece16((const void *)&(string_LOCAL_0053f30c), 4)));
       stackC_fa = string_LOCAL_0053f30c[6];
       uPtr7 = stackArr_f9;
       for (iVal3 = 0x3e; iVal3 != 0; iVal3 = iVal3 + -1) {

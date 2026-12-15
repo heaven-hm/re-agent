@@ -3,7 +3,7 @@
  *
  * Name      : Origo_Changed
  * Module    : origo
- * Signature : void Origo_Changed(int32_t arg1)
+ * Signature : uint32_t Origo_Changed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "origo.h"
 
-void Origo_Changed(int32_t arg1)
+uint32_t Origo_Changed(int32_t arg1)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   int32_t iVal2;
   uint32_t uVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  double *dPtr6;
-  double *dPtr7;
+  double * dPtr6;
+  double * dPtr7;
   uint32_t stackU_20;
   double stackD_18;
   double stackD_10;
@@ -63,8 +63,8 @@ void Origo_Changed(int32_t arg1)
   dPtr7 = &stackD_18;
   for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
     *(uint32_t *)dPtr7 = *(uint32_t *)dPtr6;
-    dPtr6 = (double *)((int32_t)dPtr6 + 4);
-    dPtr7 = (double *)((int32_t)dPtr7 + 4);
+    dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
+    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
   }
   stackD_18 = stackD_18 - (double)iVal2;
   stackD_10 = stackD_10 - (double)*(int32_t *)(arg1 + 0x120);

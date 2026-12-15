@@ -3,7 +3,7 @@
  *
  * Name      : HumanMonitor_Reset
  * Module    : human
- * Signature : void HumanMonitor_Reset(void)
+ * Signature : uint32_t HumanMonitor_Reset(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "human.h"
 
-void HumanMonitor_Reset(void)
+uint32_t HumanMonitor_Reset(void)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
+  uint32_t * uPtr4;
 
   uPtr1 = (uint32_t *)*globalData_0058aa18;
   uPtr4 = globalData_0058aa18;

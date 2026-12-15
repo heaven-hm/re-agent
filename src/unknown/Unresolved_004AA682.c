@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AA682
  * Module    : unknown
- * Signature : void * Unresolved_004AA682(size_t _Size,int32_t _NhFlag)
+ * Signature : void * Unresolved_004AA682(size_t _Size, int32_t _NhFlag)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "unknown.h"
 
-void * Unresolved_004AA682(size_t _Size,int32_t _NhFlag)
+void * Unresolved_004AA682(size_t _Size, int32_t _NhFlag)
 {
-  void *ptrVal1;
+  void * ptrVal1;
   int32_t iVal2;
 
   if (_Size < 0xffffffe1) {

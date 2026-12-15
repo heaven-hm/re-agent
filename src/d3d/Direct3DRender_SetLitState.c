@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_SetLitState
  * Module    : d3d
- * Signature : void Direct3DRender_SetLitState(void)
+ * Signature : uint32_t Direct3DRender_SetLitState(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_SetLitState(void)
+uint32_t Direct3DRender_SetLitState(void)
 {
-  float *fPtr1;
+  float * fPtr1;
   int32_t iVal2;
   uint32_t unaffESI;
   int32_t iVal3;
   uint32_t unaffEDI;
-  uint32_t *uPtr4;
-  int32_t *ptrVal5;
+  uint32_t * uPtr4;
+  int32_t * ptrVal5;
   uint32_t uVal6;
   uint32_t uVal7;
-  uint32_t *uPtr8;
+  uint32_t * uPtr8;
   uint64_t uVal9;
   uint32_t stackArr_ac [4];
   uint32_t stackU_9c;
@@ -46,7 +46,7 @@ void Direct3DRender_SetLitState(void)
   }
   if (0 < globalData_00b041e8) {
     do {
-      fPtr1 = (float *)(*(int32_t *)(globalData_00b041e4 + iVal3 * 4) * globalData_00b041f0 + globalData_00b041e0);
+      fPtr1 = (float *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00b041e4 + iVal3 * 4) * globalData_00b041f0 + globalData_00b041e0));
       afStack_68[0] = 4.2039e-45;
       afStack_68[1] = globalData_00bcabec * fPtr1[3];
       afStack_68[2] = globalData_00bcabec * fPtr1[4];

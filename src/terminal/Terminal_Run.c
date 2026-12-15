@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_Run
  * Module    : terminal
- * Signature : void Terminal_Run(int32_t arg1)
+ * Signature : uint32_t Terminal_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "terminal.h"
 
-void Terminal_Run(int32_t arg1)
+uint32_t Terminal_Run(int32_t arg1)
 {
   char cVal1;
   uint32_t uVal2;

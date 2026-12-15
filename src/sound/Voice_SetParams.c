@@ -3,7 +3,7 @@
  *
  * Name      : Voice_SetParams
  * Module    : sound
- * Signature : void Voice_SetParams(int32_t arg1,float *arg2)
+ * Signature : uint32_t Voice_SetParams(int32_t arg1, float *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void Voice_SetParams(int32_t arg1,float *arg2)
+uint32_t Voice_SetParams(int32_t arg1, float *arg2)
 {
   int16_t sVal1;
   uint32_t uVal2;
@@ -26,11 +26,11 @@ void Voice_SetParams(int32_t arg1,float *arg2)
   uint32_t unaffEBX;
   uint32_t unaffEBP;
   uint32_t unaffESI;
-  float *fPtr7;
-  uint64_t *uPtr8;
-  double *dPtr9;
+  float * fPtr7;
+  uint64_t * uPtr8;
+  double * dPtr9;
   uint32_t unaffEDI;
-  float *fPtr10;
+  float * fPtr10;
   long double fVal11;
   long double fVal12;
   long double fVal13;
@@ -103,7 +103,7 @@ label_00496f74:
     for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
       *(uint32_t *)dPtr9 = *(uint32_t *)uPtr8;
       uPtr8 = (uint64_t *)((int32_t)uPtr8 + 4);
-      dPtr9 = (double *)((int32_t)dPtr9 + 4);
+      dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
     }
     local_20[2] = (float)(((long double)local_38 / fVal11) * (fVal11 / (fVal13 + fVal12)));
     if (-1.0 <= local_20[2]) {
@@ -189,7 +189,7 @@ label_00497066:
   dPtr9 = &local_30;
   for (iVal5 = 8; iVal5 != 0; iVal5 = iVal5 + -1) {
     *arg2 = *(float *)dPtr9;
-    dPtr9 = (double *)((int32_t)dPtr9 + 4);
+    dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
     arg2 = arg2 + 1;
   }
   return;

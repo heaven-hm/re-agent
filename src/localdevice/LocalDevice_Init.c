@@ -18,7 +18,7 @@
 uint32_t LocalDevice_Init(uint32_t arg1)
 {
   uint32_t uVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
 
   uVal1 = Device_New();
   Device_SetInit(uVal1,LocalDevice_Init);

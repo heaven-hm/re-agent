@@ -13,19 +13,19 @@
 extern "C" {
 #endif
 
-void SCamera_AddSymbols(int32_t arg1);
-void SCamera_Close(void);
-void SCamera_Create(int32_t arg1);
-void SCamera_Delete(int32_t arg1);
-void SCamera_GetDetectInfo(int32_t arg1,uint32_t *arg2);
-uint32_t SCamera_GetDetectMask(void);
-void SCamera_GetParams(uint32_t arg1,uint32_t *arg2);
-void SCamera_Open(void);
-void SCamera_ParamsChanged(int32_t arg1,char *arg2);
-void SCamera_RemoveSymbols(int32_t arg1);
-void SCamera_Run(int32_t arg1);
-void SCamera_WorldAdd(int32_t arg1,int32_t arg2);
-void SCamera_WorldRemove(int32_t arg1,uint32_t *arg2);
+uint32_t SCamera_AddSymbols();
+uint32_t SCamera_Close();
+uint32_t SCamera_Create();
+uint32_t SCamera_Delete();
+uint32_t SCamera_GetDetectInfo();
+uint32_t SCamera_GetDetectMask();
+uint32_t SCamera_GetParams();
+uint32_t SCamera_Open();
+uint32_t SCamera_ParamsChanged();
+uint32_t SCamera_RemoveSymbols();
+uint32_t SCamera_Run();
+uint32_t SCamera_WorldAdd();
+uint32_t SCamera_WorldRemove();
 
 #ifdef __cplusplus
 }

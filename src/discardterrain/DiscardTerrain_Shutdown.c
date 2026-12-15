@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_Shutdown
  * Module    : discardterrain
- * Signature : void DiscardTerrain_Shutdown(void)
+ * Signature : uint32_t DiscardTerrain_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "discardterrain.h"
 
-void DiscardTerrain_Shutdown(void)
+uint32_t DiscardTerrain_Shutdown(void)
 {
   uint16_t extraOutVar;
 

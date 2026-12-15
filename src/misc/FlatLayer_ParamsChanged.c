@@ -3,7 +3,7 @@
  *
  * Name      : FlatLayer_ParamsChanged
  * Module    : misc
- * Signature : void FlatLayer_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t FlatLayer_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "misc.h"
 
-void FlatLayer_ParamsChanged(int32_t arg1)
+uint32_t FlatLayer_ParamsChanged(int32_t arg1)
 {
-  char *cPtr1;
+  char * cPtr1;
   uint32_t uVal2;
   char cVal3;
   int32_t iVal4;
   uint32_t uVal5;
   uint32_t uVal6;
-  char *cPtr7;
+  char * cPtr7;
   uint8_t stackArr_200 [512];
 
   if (0.0 <= *(float *)(arg1 + 0x260)) {

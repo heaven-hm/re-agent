@@ -13,12 +13,12 @@
 extern "C" {
 #endif
 
-void HitZone_ClearHit(uint32_t arg1,int32_t *arg2);
-void HitZone_Close(void);
-void HitZone_Create(int32_t arg1);
-void HitZone_GetArgSize(uint32_t arg1,uint32_t *arg2);
-void HitZone_Init(void);
-void HitZone_ParseArgs(uint32_t arg1,uint32_t *arg2);
+uint32_t HitZone_ClearHit();
+uint32_t HitZone_Close();
+uint32_t HitZone_Create();
+uint32_t HitZone_GetArgSize();
+uint32_t HitZone_Init();
+uint32_t HitZone_ParseArgs();
 
 #ifdef __cplusplus
 }

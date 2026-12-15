@@ -3,7 +3,7 @@
  *
  * Name      : crt_fwrite
  * Module    : core
- * Signature : uint32_t crt_fwrite(char *arg1,uint32_t arg2,uint32_t arg3,int32_t *arg4)
+ * Signature : uint32_t crt_fwrite(char *arg1, uint32_t arg2, uint32_t arg3, int32_t *arg4)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-uint32_t crt_fwrite(char *arg1,uint32_t arg2,uint32_t arg3,int32_t *arg4)
+uint32_t crt_fwrite(char *arg1, uint32_t arg2, uint32_t arg3, int32_t *arg4)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
   uint32_t uVal3;
   uint32_t uVal4;

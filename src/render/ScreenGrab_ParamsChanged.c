@@ -3,7 +3,7 @@
  *
  * Name      : ScreenGrab_ParamsChanged
  * Module    : render
- * Signature : void ScreenGrab_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t ScreenGrab_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void ScreenGrab_ParamsChanged(int32_t arg1)
+uint32_t ScreenGrab_ParamsChanged(int32_t arg1)
 {
-  char *cPtr1;
+  char * cPtr1;
 
   if (*(int32_t *)(arg1 + 0x20) == 0) {
     cPtr1 = (char *)Mem_Alloc(0xb,4);

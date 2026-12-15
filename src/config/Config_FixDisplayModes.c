@@ -3,7 +3,7 @@
  *
  * Name      : Config_FixDisplayModes
  * Module    : config
- * Signature : void Config_FixDisplayModes(void)
+ * Signature : uint32_t Config_FixDisplayModes(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "config.h"
 
-void Config_FixDisplayModes(void)
+uint32_t Config_FixDisplayModes(void)
 {
   char cVal1;
   uint8_t bVal2;
-  uint8_t *bPtr3;
+  uint8_t * bPtr3;
   int32_t iVal4;
   uint32_t uVal5;
   uint32_t uVal6;
   int32_t iVal7;
   uint32_t uVal8;
-  int32_t *ptrVal9;
-  uint8_t *bPtr10;
-  char *cPtr11;
-  int32_t *ptrVal12;
-  uint8_t *bPtr13;
-  char *cPtr14;
+  int32_t * ptrVal9;
+  uint8_t * bPtr10;
+  char * cPtr11;
+  int32_t * ptrVal12;
+  uint8_t * bPtr13;
+  char * cPtr14;
   bool bVal15;
   int32_t local_14;
   int32_t local_10;
-  int32_t *local_c;
+  int32_t * local_c;
 
   local_10 = 0;
   if (0 < globalData_00bc2380) {

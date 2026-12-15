@@ -3,7 +3,7 @@
  *
  * Name      : FX_FailedGetMouseStateS
  * Module    : fx
- * Signature : void FX_FailedGetMouseStateS(void)
+ * Signature : uint32_t FX_FailedGetMouseStateS(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "fx.h"
 
-void FX_FailedGetMouseStateS(void)
+uint32_t FX_FailedGetMouseStateS(void)
 {
   int32_t iVal1;
   uint32_t uVal2;
   int32_t unaffESI;
-  int32_t *piStack_24;
+  int32_t * piStack_24;
   int32_t stackI_20;
-  uint8_t *stackUPtr_1c;
+  uint8_t * stackUPtr_1c;
   char local_14;
   char stackC_13;
   char stackC_12;
@@ -35,13 +35,13 @@ void FX_FailedGetMouseStateS(void)
   stackUPtr_1c = &local_14;
   stackI_20 = 0x14;
   piStack_24 = globalData_005c8e1c;
-  iVal1 = (**(CodePointer **)(*globalData_005c8e1c + 0x24))();
+  iVal1 = (**(CodePointer **)(uintptr_t)(int64_t)((*globalData_005c8e1c + 0x24)))();
   if (iVal1 != 0) {
-    iVal1 = (**(CodePointer **)(*globalData_005c8e1c + 0x1c))(globalData_005c8e1c);
+    iVal1 = (**(CodePointer **)(uintptr_t)(int64_t)((*globalData_005c8e1c + 0x1c)))(globalData_005c8e1c);
     if (iVal1 != 0) {
       return;
     }
-    iVal1 = (**(CodePointer **)(*globalData_005c8e1c + 0x24))(globalData_005c8e1c,0x14,&piStack_24);
+    iVal1 = (**(CodePointer **)(uintptr_t)(int64_t)((*globalData_005c8e1c + 0x24)))(globalData_005c8e1c,0x14,&piStack_24);
     if (iVal1 != 0) {
       uVal2 = DInput_GetErrorString(iVal1);
       Error_Show(string_Failed_get_mouse_state_s_00542134,uVal2);

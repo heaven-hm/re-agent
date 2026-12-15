@@ -17,7 +17,7 @@
 
 int32_t List_Count(uint32_t *arg1)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   int32_t iVal2;
 
   iVal2 = 0;

@@ -3,7 +3,7 @@
  *
  * Name      : HeliWheel_ParseArgs
  * Module    : vehicle
- * Signature : void HeliWheel_ParseArgs(uint32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t HeliWheel_ParseArgs(uint32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "vehicle.h"
 
-void HeliWheel_ParseArgs(uint32_t arg1,uint32_t *arg2)
+uint32_t HeliWheel_ParseArgs(uint32_t arg1, uint32_t *arg2)
 {
   int32_t iVal1;
-  float *fPtr2;
+  float * fPtr2;
   long double fVal3;
 
   iVal1 = arg2[2];

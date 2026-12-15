@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_Init
  * Module    : fx
- * Signature : void WaterMesh_Init(int32_t arg1)
+ * Signature : uint32_t WaterMesh_Init(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "fx.h"
 
-void WaterMesh_Init(int32_t arg1)
+uint32_t WaterMesh_Init(int32_t arg1)
 {
   uint32_t uVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  double *dPtr4;
-  int32_t *ptrVal5;
+  double * dPtr4;
+  int32_t * ptrVal5;
   int32_t iVal6;
   uint32_t uVal7;
   long double fVal8;
-  double *local_48;
+  double * local_48;
   uint32_t local_44;
   double local_24;
   double local_1c;
@@ -61,7 +61,7 @@ void WaterMesh_Init(int32_t arg1)
       if (uVal2 != 0) {
         dPtr4 = local_48;
         do {
-          *(uint32_t *)((int32_t)dPtr4 + 0x24) = 0;
+          *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 0x24)) = 0;
           local_24 = (double)(uint64_t)uVal7;
           dPtr4[-1] = (double)(*(uint32_t *)(arg1 + 0x4a9c) / *(uint32_t *)(arg1 + 0x4ab4)) *
                        (double)local_44 + *(double *)(arg1 + 0x4840);
@@ -71,8 +71,8 @@ void WaterMesh_Init(int32_t arg1)
           uVal2 = *(uint32_t *)(arg1 + 0x4a9c);
           uVal1 = *(uint32_t *)(arg1 + 0x4ab4);
           *(uint32_t *)(dPtr4 + 4) = 0;
-          *(uint32_t *)((int32_t)dPtr4 + 0x14) = 0;
-          *(uint32_t *)((int32_t)dPtr4 + 0xc) = 0;
+          *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 0x14)) = 0;
+          *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 0xc)) = 0;
           uVal7 = uVal7 + 1;
           *(uint32_t *)(dPtr4 + 3) = uVal2 / uVal1;
           dPtr4 = dPtr4 + 6;

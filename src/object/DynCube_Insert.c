@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_Insert
  * Module    : object
- * Signature : void DynCube_Insert(int32_t arg1,uint32_t *arg2,int32_t arg3,uint32_t arg4,uint32_t arg5,uint32_t arg6, uint32_t arg7)
+ * Signature : uint32_t DynCube_Insert(int32_t arg1, uint32_t *arg2, int32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-void DynCube_Insert(int32_t arg1,uint32_t *arg2,int32_t arg3,uint32_t arg4,uint32_t arg5,uint32_t arg6, uint32_t arg7)
+uint32_t DynCube_Insert(int32_t arg1, uint32_t *arg2, int32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
 {
   uint32_t uVal1;
   uint16_t uVal2;

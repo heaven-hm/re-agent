@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjectives_OnSelect
  * Module    : menu
- * Signature : void ComputerObjectives_OnSelect(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t ComputerObjectives_OnSelect(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ComputerObjectives_OnSelect(int32_t arg1,int32_t *arg2)
+uint32_t ComputerObjectives_OnSelect(int32_t arg1, int32_t *arg2)
 {
   uint8_t bVal1;
   uint32_t uVal2;
@@ -26,23 +26,23 @@ void ComputerObjectives_OnSelect(int32_t arg1,int32_t *arg2)
     *(uint8_t *)(arg1 + 0x81) = *(uint8_t *)(arg1 + 0x80);
     *(uint8_t *)(arg1 + 0x80) = bVal1 & 0x10;
     if ((bVal1 & 0x10) != 0) {
-      switch(*(uint32_t *)(arg1 + 0x38)) {
-      case 3:
+      switch(igi_float_bits(*(uint32_t *)(arg1 + 0x38))) {
+      case 1077936128u:
         uVal2 = 0;
         break;
-      case 4:
+      case 1082130432u:
         uVal2 = 1;
         break;
-      case 5:
+      case 1084227584u:
         uVal2 = 2;
         break;
-      case 6:
+      case 1086324736u:
         uVal2 = 3;
         break;
-      case 7:
+      case 1088421888u:
         uVal2 = 4;
         break;
-      case 8:
+      case 1090519040u:
         uVal2 = 5;
         break;
       default:

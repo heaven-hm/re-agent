@@ -3,7 +3,7 @@
  *
  * Name      : AIAction_KickGrenade
  * Module    : ai
- * Signature : void AIAction_KickGrenade(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t AIAction_KickGrenade(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "ai.h"
 
-void AIAction_KickGrenade(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t AIAction_KickGrenade(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   int32_t iVal1;
   uint32_t uVal2;
   int32_t iVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
-  uint8_t **uPtrPtr7;
-  uint32_t *uPtr8;
-  uint8_t *stackPtrArr_18 [6];
+  uint32_t * uPtr6;
+  uint8_t ** uPtrPtr7;
+  uint32_t * uPtr8;
+  uint8_t * stackPtrArr_18 [6];
 
   iVal1 = AIEvent_GetCurrent();
   uVal2 = Script_GetArgInt(arg3,0);

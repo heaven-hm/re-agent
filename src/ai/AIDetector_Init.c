@@ -3,7 +3,7 @@
  *
  * Name      : AIDetector_Init
  * Module    : ai
- * Signature : void AIDetector_Init(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, int32_t arg5,int32_t arg6)
+ * Signature : uint32_t AIDetector_Init(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, int32_t arg5, int32_t arg6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ai.h"
 
-void AIDetector_Init(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, int32_t arg5,int32_t arg6)
+uint32_t AIDetector_Init(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, int32_t arg5, int32_t arg6)
 {
-  uint8_t *uPtr1;
+  uint8_t * uPtr1;
   int32_t iVal2;
 
   *arg1 = arg2;

@@ -3,7 +3,7 @@
  *
  * Name      : ModelViewBox_Changed
  * Module    : modelviewbox
- * Signature : void ModelViewBox_Changed(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t ModelViewBox_Changed(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "modelviewbox.h"
 
-void ModelViewBox_Changed(int32_t arg1,uint32_t arg2)
+uint32_t ModelViewBox_Changed(int32_t arg1, uint32_t arg2)
 {
   uint32_t uVal1;
   uint32_t uVal2;

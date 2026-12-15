@@ -3,7 +3,7 @@
  *
  * Name      : Voice_ReadPcm
  * Module    : sound
- * Signature : void Voice_ReadPcm(uint32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4)
+ * Signature : uint32_t Voice_ReadPcm(uint32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void Voice_ReadPcm(uint32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4)
+uint32_t Voice_ReadPcm(uint32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4)
 {
   if (0 < arg3) {
     File_Read(*(uint32_t *)(arg2 + 0x18),arg1,arg3 * arg4);

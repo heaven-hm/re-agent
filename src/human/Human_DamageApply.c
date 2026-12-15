@@ -3,7 +3,7 @@
  *
  * Name      : Human_DamageApply
  * Module    : human
- * Signature : void Human_DamageApply(float arg1,uint32_t *arg2)
+ * Signature : uint32_t Human_DamageApply(double arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void Human_DamageApply(float arg1,uint32_t *arg2)
+uint32_t Human_DamageApply(double arg1, uint32_t *arg2)
 {
-  float *fPtr1;
+  float * fPtr1;
   int32_t iVal2;
   float fVal3;
   float fVal4;
@@ -26,7 +26,7 @@ void Human_DamageApply(float arg1,uint32_t *arg2)
   float fVal7;
   int32_t iVal8;
   char cVal9;
-  int32_t *ptrVal10;
+  int32_t * ptrVal10;
   int32_t iVal11;
   uint32_t uVal12;
   uint16_t extraOutVar;
@@ -35,8 +35,8 @@ void Human_DamageApply(float arg1,uint32_t *arg2)
   float stackF_8;
 
   iVal8 = (int32_t)arg1;
-  fPtr1 = (float *)((int32_t)arg1 + 0x254);
-  if (*(char *)((int32_t)arg1 + 0xcf6) == '\0') {
+  fPtr1 = (float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x254));
+  if (*(char *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xcf6)) == '\0') {
     return;
   }
   ptrVal10 = (int32_t *)Profile_GetActive();
@@ -45,9 +45,9 @@ void Human_DamageApply(float arg1,uint32_t *arg2)
     return;
   }
   iVal11 = Human_GetHitZone(arg1,arg2);
-  *(int32_t *)((int32_t)arg1 + 0x2e8) = iVal11;
+  *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x2e8)) = iVal11;
   HumanDamage_GetZone(fPtr1,iVal11);
-  arg1 = *(float *)((int32_t)arg1 + 0x264 + iVal11 * 8) * (float)arg2[1];
+  arg1 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x264 + iVal11 * 8)) * (float)arg2[1];
   iVal2 = *ptrVal10;
   if (iVal2 == 0) {
     arg1 = arg1 * 0.75;

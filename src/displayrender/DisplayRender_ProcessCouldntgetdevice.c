@@ -3,7 +3,7 @@
  *
  * Name      : DisplayRender_ProcessCouldntgetdevice
  * Module    : displayrender
- * Signature : void DisplayRender_ProcessCouldntgetdevice(int32_t arg1)
+ * Signature : uint32_t DisplayRender_ProcessCouldntgetdevice(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "displayrender.h"
 
-void DisplayRender_ProcessCouldntgetdevice(int32_t arg1)
+uint32_t DisplayRender_ProcessCouldntgetdevice(int32_t arg1)
 {
   int32_t iVal1;
   uint32_t uVal2;
-  uint8_t **uPtrPtr3;
-  uint32_t *uPtr4;
+  uint8_t ** uPtrPtr3;
+  uint32_t * uPtr4;
   int32_t iVal5;
-  char *cPtr6;
+  char * cPtr6;
   uint8_t stackArr_7e4 [32];
   uint32_t stackU_7c4;
   uint32_t stackU_7ac;

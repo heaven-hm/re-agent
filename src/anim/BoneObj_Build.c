@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Build
  * Module    : anim
- * Signature : void BoneObj_Build(uint32_t arg1,int32_t arg2)
+ * Signature : uint32_t BoneObj_Build(uint32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-void BoneObj_Build(uint32_t arg1,int32_t arg2)
+uint32_t BoneObj_Build(uint32_t arg1, int32_t arg2)
 {
   float fVal1;
-  int32_t *ptrVal2;
-  float *fPtr3;
+  int32_t * ptrVal2;
+  float * fPtr3;
   int32_t iVal4;
   int32_t iVal5;
   int32_t local_4;
@@ -41,7 +41,7 @@ void BoneObj_Build(uint32_t arg1,int32_t arg2)
         fVal1 = (float)ptrVal2[2];
         ptrVal2[5] = (int32_t)SQRT((float)ptrVal2[4] * (float)ptrVal2[4] +
                               (float)ptrVal2[3] * (float)ptrVal2[3] + fVal1 * fVal1);
-        BoneObj_Build(ptrVal2,iVal5);
+        ((uint32_t (*)())BoneObj_Build)(ptrVal2,iVal5);
         ptrVal2 = globalData_00a54638;
       }
       iVal5 = iVal5 + 1;

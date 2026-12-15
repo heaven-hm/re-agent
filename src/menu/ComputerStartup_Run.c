@@ -3,7 +3,7 @@
  *
  * Name      : ComputerStartup_Run
  * Module    : menu
- * Signature : void ComputerStartup_Run(int32_t arg1)
+ * Signature : uint32_t ComputerStartup_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ComputerStartup_Run(int32_t arg1)
+uint32_t ComputerStartup_Run(int32_t arg1)
 {
   int32_t iVal1;
-  CodePointer *cPtr2;
+  CodePointer * cPtr2;
   float fVal3;
 
   if ((*(uint8_t *)(arg1 + 0x70) & 1) != 0) {

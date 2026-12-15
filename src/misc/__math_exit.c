@@ -3,7 +3,7 @@
  *
  * Name      : __math_exit
  * Module    : misc
- * Signature : void __math_exit(void)
+ * Signature : uint32_t __math_exit(void)
  * Evidence  : CFG gate n/a, structural score n/a, confidence n/a
  * Naming    : export-only (crt-export-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void __math_exit(void)
+uint32_t __math_exit(void)
 {
   uint16_t inFPUStatusWord;
   uint16_t unaffRetaddr;

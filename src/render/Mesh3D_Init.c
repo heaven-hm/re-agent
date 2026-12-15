@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_Init
  * Module    : render
- * Signature : void Mesh3D_Init(void)
+ * Signature : uint32_t Mesh3D_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "render.h"
 
-void Mesh3D_Init(void)
+uint32_t Mesh3D_Init(void)
 {
   float fVal1;
-  float *fPtr2;
-  float *fPtr3;
+  float * fPtr2;
+  float * fPtr3;
   int32_t local_4;
 
   local_4 = 0;

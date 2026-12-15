@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_Shutdown
  * Module    : d3d
- * Signature : void Direct3DRender_Shutdown(void)
+ * Signature : uint32_t Direct3DRender_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_Shutdown(void)
+uint32_t Direct3DRender_Shutdown(void)
 {
   PtrList_Clear(globalData_00bcad7c,globalData_007205b8);
   PtrList_Clear(globalData_00bcadac,globalData_00723508);

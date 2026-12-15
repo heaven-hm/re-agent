@@ -3,7 +3,7 @@
  *
  * Name      : PatrolPath_Open
  * Module    : patrolpath
- * Signature : void PatrolPath_Open(void)
+ * Signature : uint32_t PatrolPath_Open(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "patrolpath.h"
 
-void PatrolPath_Open(void)
+uint32_t PatrolPath_Open(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
-  uint8_t **uPtrPtr2;
+  uint8_t ** uPtrPtr2;
   int32_t iVal3;
 
   globalData_005bda70 = &globalData_005bda74;

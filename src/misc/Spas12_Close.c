@@ -3,7 +3,7 @@
  *
  * Name      : Spas12_Close
  * Module    : misc
- * Signature : void Spas12_Close(void)
+ * Signature : uint32_t Spas12_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Spas12_Close(void)
+uint32_t Spas12_Close(void)
 {
   TaskType_Free(globalData_005be350);
   return;

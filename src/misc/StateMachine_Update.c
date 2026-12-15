@@ -3,7 +3,7 @@
  *
  * Name      : StateMachine_Update
  * Module    : misc
- * Signature : void StateMachine_Update(uint32_t *arg1,uint32_t arg2)
+ * Signature : uint32_t StateMachine_Update(uint32_t *arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "misc.h"
 
-void StateMachine_Update(uint32_t *arg1,uint32_t arg2)
+uint32_t StateMachine_Update(uint32_t *arg1, uint32_t arg2)
 {
-  uint8_t *bPtr1;
-  int32_t *ptrVal2;
+  uint8_t * bPtr1;
+  int32_t * ptrVal2;
   uint32_t uVal3;
   int32_t iVal4;
   uint8_t bVal5;
-  uint8_t *bPtr6;
+  uint8_t * bPtr6;
   int32_t iVal7;
 
   uVal3 = arg1[2];

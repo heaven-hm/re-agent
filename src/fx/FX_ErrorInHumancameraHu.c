@@ -3,7 +3,7 @@
  *
  * Name      : FX_ErrorInHumancameraHu
  * Module    : fx
- * Signature : void FX_ErrorInHumancameraHu(int32_t arg1)
+ * Signature : uint32_t FX_ErrorInHumancameraHu(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void FX_ErrorInHumancameraHu(int32_t arg1)
+uint32_t FX_ErrorInHumancameraHu(int32_t arg1)
 {
-  char *cPtr1;
+  char * cPtr1;
   int32_t iVal2;
 
   iVal2 = 0;

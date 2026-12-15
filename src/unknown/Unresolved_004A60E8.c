@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A60E8
  * Module    : unknown
- * Signature : void Unresolved_004A60E8(void)
+ * Signature : uint32_t Unresolved_004A60E8(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A60E8(void)
+uint32_t Unresolved_004A60E8(void)
 {
-  void *ptrVal1;
-  char *cPtr2;
+  void * ptrVal1;
+  char * cPtr2;
   int32_t local_c;
   int32_t local_8;
 

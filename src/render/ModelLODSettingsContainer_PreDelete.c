@@ -3,7 +3,7 @@
  *
  * Name      : ModelLODSettingsContainer_PreDelete
  * Module    : render
- * Signature : void ModelLODSettingsContainer_PreDelete(void)
+ * Signature : uint32_t ModelLODSettingsContainer_PreDelete(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void ModelLODSettingsContainer_PreDelete(void)
+uint32_t ModelLODSettingsContainer_PreDelete(void)
 {
   globalData_00a5efd4 = 0;
   return;

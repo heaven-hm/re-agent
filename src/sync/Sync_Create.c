@@ -3,7 +3,7 @@
  *
  * Name      : Sync_Create
  * Module    : sync
- * Signature : void Sync_Create(int32_t arg1)
+ * Signature : uint32_t Sync_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sync.h"
 
-void Sync_Create(int32_t arg1)
+uint32_t Sync_Create(int32_t arg1)
 {
   *(uint32_t *)(arg1 + 0x20) = 0;
   *(uint32_t *)(arg1 + 0x24) = 0;

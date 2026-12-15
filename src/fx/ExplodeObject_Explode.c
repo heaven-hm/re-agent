@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_Explode
  * Module    : fx
- * Signature : void ExplodeObject_Explode(int32_t arg1)
+ * Signature : uint32_t ExplodeObject_Explode(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "fx.h"
 
-void ExplodeObject_Explode(int32_t arg1)
+uint32_t ExplodeObject_Explode(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
   uint32_t uVal3;
   int32_t iVal4;
-  double *dPtr5;
-  uint32_t *uPtr6;
-  double *dPtr7;
+  double * dPtr5;
+  uint32_t * uPtr6;
+  double * dPtr7;
   double local_18;
   double stackD_10;
   double stackD_8;
@@ -33,8 +33,8 @@ void ExplodeObject_Explode(int32_t arg1)
   dPtr7 = &local_18;
   for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
     *(uint32_t *)dPtr7 = *(uint32_t *)dPtr5;
-    dPtr5 = (double *)((int32_t)dPtr5 + 4);
-    dPtr7 = (double *)((int32_t)dPtr7 + 4);
+    dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
+    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
   }
   if (iVal2 != 0) {
     RigidDynCubeObj_SetModel(arg1,iVal2);
@@ -56,7 +56,7 @@ void ExplodeObject_Explode(int32_t arg1)
           (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])(uPtr6);
         }
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-        uPtr6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+        uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
       } while (uPtr6 != (uint32_t *)0x0);
     }
   }

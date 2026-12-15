@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A74B0
  * Module    : unknown
- * Signature : void Unresolved_004A74B0(uint64_t *arg1,int32_t arg2,int32_t arg3,uint32_t arg4)
+ * Signature : uint32_t Unresolved_004A74B0(uint64_t *arg1, int32_t arg2, int32_t arg3, uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A74B0(uint64_t *arg1,int32_t arg2,int32_t arg3,uint32_t arg4)
+uint32_t Unresolved_004A74B0(uint64_t *arg1, int32_t arg2, int32_t arg3, uint32_t arg4)
 {
-  char *cPtr1;
-  char *cPtr2;
+  char * cPtr1;
+  char * cPtr2;
 
   globalData_009361c0 = (int32_t *)Unresolved_004ACBE9(*arg1);
   globalData_009361c8 = globalData_009361c0[1] + -1;

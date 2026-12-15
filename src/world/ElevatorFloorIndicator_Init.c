@@ -3,7 +3,7 @@
  *
  * Name      : ElevatorFloorIndicator_Init
  * Module    : world
- * Signature : void ElevatorFloorIndicator_Init(void)
+ * Signature : uint32_t ElevatorFloorIndicator_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void ElevatorFloorIndicator_Init(void)
+uint32_t ElevatorFloorIndicator_Init(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;

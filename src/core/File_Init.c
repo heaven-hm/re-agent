@@ -3,7 +3,7 @@
  *
  * Name      : File_Init
  * Module    : core
- * Signature : void File_Init(void)
+ * Signature : uint32_t File_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-void File_Init(void)
+uint32_t File_Init(void)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
 
   Alias_Clear();
   globalData_0094396c = 1;
@@ -27,7 +27,7 @@ void File_Init(void)
     *uPtr2 = 0;
     uPtr2 = uPtr2 + 1;
   }
-  igi_subpiece8((const void *)&(globalData_00943a18), 0) = 0;
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_00943a18))){(const void *)&(globalData_00943a18)}), 0, 0);
   LocalDevice_Register();
   _globalData_00943988 = 0;
   globalData_00943970 = &globalData_00943974;

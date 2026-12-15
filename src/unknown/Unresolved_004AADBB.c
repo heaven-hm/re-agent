@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AADBB
  * Module    : unknown
- * Signature : void Unresolved_004AADBB(uint32_t *arg1,int32_t arg2)
+ * Signature : uint32_t Unresolved_004AADBB(uint32_t *arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "unknown.h"
 
-void Unresolved_004AADBB(uint32_t *arg1,int32_t arg2)
+uint32_t Unresolved_004AADBB(uint32_t *arg1, int32_t arg2)
 {
-  char *cPtr1;
-  uint32_t *uPtr2;
-  int32_t *ptrVal3;
+  char * cPtr1;
+  uint32_t * uPtr2;
+  int32_t * ptrVal3;
   char cVal4;
   uint32_t uVal5;
   uint32_t uVal6;
   uint32_t uVal7;
   uint8_t bVal8;
   uint32_t uVal9;
-  uint32_t *uPtr10;
-  uint32_t *uPtr11;
-  uint32_t *uPtr12;
+  uint32_t * uPtr10;
+  uint32_t * uPtr11;
+  uint32_t * uPtr12;
   uint32_t uVal13;
   uint32_t uVal14;
   uint32_t local_8;
@@ -152,7 +152,7 @@ void Unresolved_004AADBB(uint32_t *arg1,int32_t arg2)
       if (globalData_00c321f0 != (uint32_t *)0x0) {
         VirtualFree((LPVOID)(globalData_00c321e8 * 0x8000 + globalData_00c321f0[3]),0x8000,0x4000);
         globalData_00c321f0[2] = globalData_00c321f0[2] | 0x80000000U >> ((uint8_t)globalData_00c321e8 & 0x1f);
-        *(uint32_t *)(globalData_00c321f0[4] + 0xc4 + globalData_00c321e8 * 4) = 0;
+        *(uint32_t *)(uintptr_t)(int64_t)((globalData_00c321f0[4] + 0xc4 + globalData_00c321e8 * 4)) = 0;
         *(char *)(globalData_00c321f0[4] + 0x43) = *(char *)(globalData_00c321f0[4] + 0x43) + -1;
         if (*(char *)(globalData_00c321f0[4] + 0x43) == '\0') {
           globalData_00c321f0[1] = globalData_00c321f0[1] & 0xfffffffe;

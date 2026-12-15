@@ -21,8 +21,8 @@ int32_t QFile_DeviceIndex(char *arg1)
   int32_t iVal2;
   uint32_t uVal3;
   int32_t iVal4;
-  char *_Str1;
-  char *cPtr5;
+  char * _Str1;
+  char * cPtr5;
 
   iVal4 = 1;
   _Str1 = &globalData_009437b8;

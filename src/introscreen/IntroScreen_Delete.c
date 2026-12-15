@@ -3,7 +3,7 @@
  *
  * Name      : IntroScreen_Delete
  * Module    : introscreen
- * Signature : void IntroScreen_Delete(int32_t arg1)
+ * Signature : uint32_t IntroScreen_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "introscreen.h"
 
-void IntroScreen_Delete(int32_t arg1)
+uint32_t IntroScreen_Delete(int32_t arg1)
 {
   if (*(int32_t *)(arg1 + 0x30) != 0) {
     Resource_Flush(*(int32_t *)(arg1 + 0x30));

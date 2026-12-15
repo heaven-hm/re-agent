@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A6F6F
  * Module    : unknown
- * Signature : uint32_t * Unresolved_004A6F6F(uint32_t arg1,char *arg2,uint32_t arg3,uint32_t *arg4)
+ * Signature : uint32_t * Unresolved_004A6F6F(uint32_t arg1, char *arg2, uint32_t arg3, uint32_t *arg4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-uint32_t * Unresolved_004A6F6F(uint32_t arg1,char *arg2,uint32_t arg3,uint32_t *arg4)
+uint32_t * Unresolved_004A6F6F(uint32_t arg1, char *arg2, uint32_t arg3, uint32_t *arg4)
 {
   char cVal1;
   bool bVal2;

@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_DrawOnMap
  * Module    : scameralens
- * Signature : void SCameraLens_DrawOnMap(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t SCameraLens_DrawOnMap(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "scameralens.h"
 
-void SCameraLens_DrawOnMap(int32_t arg1,uint32_t *arg2)
+uint32_t SCameraLens_DrawOnMap(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
   float fVal2;
   float fVal3;
-  double *dPtr4;
-  float *fPtr5;
+  double * dPtr4;
+  float * fPtr5;
   int32_t iVal6;
   int32_t iVal7;
   uint32_t uVal8;
@@ -51,7 +51,7 @@ void SCameraLens_DrawOnMap(int32_t arg1,uint32_t *arg2)
     }
     else {
       iVal6 = ComputerRes_Get();
-      uVal8 = *(uint32_t *)(arg1 + 0x25e0);
+      uVal8 = *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x25e0));
       iVal6 = iVal6 + 0x498;
     }
     ComputerObject_Project(&stackF_18,&stackF_c,arg2);

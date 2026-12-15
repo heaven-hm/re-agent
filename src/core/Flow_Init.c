@@ -3,7 +3,7 @@
  *
  * Name      : Flow_Init
  * Module    : core
- * Signature : void Flow_Init(void)
+ * Signature : uint32_t Flow_Init(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Flow_Init(void)
+uint32_t Flow_Init(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;

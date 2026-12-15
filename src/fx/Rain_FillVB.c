@@ -3,7 +3,7 @@
  *
  * Name      : Rain_FillVB
  * Module    : fx
- * Signature : void Rain_FillVB(int32_t arg1)
+ * Signature : uint32_t Rain_FillVB(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Rain_FillVB(int32_t arg1)
+uint32_t Rain_FillVB(int32_t arg1)
 {
   float fVal1;
   float fVal2;
@@ -23,16 +23,16 @@ void Rain_FillVB(int32_t arg1)
   float fVal4;
   float fVal5;
   float fVal6;
-  int32_t *ptrVal7;
-  float *fPtr8;
-  float *fPtr9;
-  uint32_t *uPtr10;
+  int32_t * ptrVal7;
+  float * fPtr8;
+  float * fPtr9;
+  uint32_t * uPtr10;
   int32_t iVal11;
   int32_t iVal12;
-  float *fPtr13;
+  float * fPtr13;
   float unaffEBX;
   float unaffESI;
-  float *fPtr14;
+  float * fPtr14;
   int32_t local_20 [5];
   float stackF_c;
 
@@ -67,7 +67,7 @@ void Rain_FillVB(int32_t arg1)
     if (0 < *(int32_t *)(arg1 + 0xe3c)) {
       do {
         fVal2 = fPtr13[6];
-        fPtr9 = (float *)local_20[(int32_t)fVal2];
+        fPtr9 = (float *)(uintptr_t)(int64_t)(local_20[(int32_t)fVal2]);
         if (*(int32_t *)(arg1 + 0x5650) == 1) {
           fVal3 = _globalData_00bcaae8 * fPtr13[2] + globalData_00bcaae0 * *fPtr13 + globalData_00bcaae4 * fPtr13[1];
           fVal4 = _globalData_00bcaaf4 * fPtr13[2] + _globalData_00bcaaec * *fPtr13 + _globalData_00bcaaf0 * fPtr13[1]
@@ -138,9 +138,9 @@ void Rain_FillVB(int32_t arg1)
           fPtr13 = fPtr13 + *(int32_t *)(arg1 + 0xe3c) * 7;
         }
         local_20[(int32_t)fVal2] = (int32_t)fPtr8;
-        ptrVal7 = (int32_t *)(arg1 + 0x6c + (int32_t)fVal2 * 0x144);
-        *(float *)(arg1 + 0x70 +
-                  ((int32_t)fVal2 * 0x51 + *(int32_t *)(arg1 + 0x6c + (int32_t)fVal2 * 0x144)) * 4) =
+        ptrVal7 = (int32_t *)(uintptr_t)(int64_t)((arg1 + 0x6c + (int32_t)fVal2 * 0x144));
+        *(float *)(uintptr_t)(int64_t)((arg1 + 0x70 +
+                  ((int32_t)fVal2 * 0x51 + *(int32_t *)(arg1 + 0x6c + (int32_t)fVal2 * 0x144)) * 4)) =
              fPtr13[2];
         *ptrVal7 = *ptrVal7 + 1;
         iVal12 = iVal12 + 1;

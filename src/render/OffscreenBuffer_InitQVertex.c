@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_InitQVertex
  * Module    : render
- * Signature : void OffscreenBuffer_InitQVertex(void)
+ * Signature : uint32_t OffscreenBuffer_InitQVertex(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void OffscreenBuffer_InitQVertex(void)
+uint32_t OffscreenBuffer_InitQVertex(void)
 {
   uint32_t uVal1;
 

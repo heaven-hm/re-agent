@@ -18,7 +18,7 @@
 int32_t ControlsMenu_FindBinding(uint32_t arg1)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
   int32_t local_4;
 

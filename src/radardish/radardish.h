@@ -13,15 +13,15 @@
 extern "C" {
 #endif
 
-void RadarDish_Close(void);
-void RadarDish_Create(int32_t arg1,uint32_t *arg2);
-void RadarDish_Delete(int32_t arg1);
-void RadarDish_GetSoundSource(int32_t arg1,int32_t *arg2);
-void RadarDish_Open(void);
-void RadarDish_ParamsChanged(int32_t arg1,char *arg2);
-void RadarDish_ParseDef(uint32_t arg1,int32_t *arg2);
-void RadarDish_Run(int32_t arg1);
-void RadarDish_Stop(int32_t arg1);
+uint32_t RadarDish_Close();
+uint32_t RadarDish_Create();
+uint32_t RadarDish_Delete();
+uint32_t RadarDish_GetSoundSource();
+uint32_t RadarDish_Open();
+uint32_t RadarDish_ParamsChanged();
+uint32_t RadarDish_ParseDef();
+uint32_t RadarDish_Run();
+uint32_t RadarDish_Stop();
 
 #ifdef __cplusplus
 }

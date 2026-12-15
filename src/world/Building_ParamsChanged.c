@@ -3,7 +3,7 @@
  *
  * Name      : Building_ParamsChanged
  * Module    : world
- * Signature : void Building_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t Building_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void Building_ParamsChanged(int32_t arg1)
+uint32_t Building_ParamsChanged(int32_t arg1)
 {
   float fVal1;
   uint32_t uVal2;

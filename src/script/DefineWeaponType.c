@@ -3,7 +3,7 @@
  *
  * Name      : DefineWeaponType
  * Module    : script
- * Signature : void DefineWeaponType(int32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t DefineWeaponType(int32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-void DefineWeaponType(int32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t DefineWeaponType(int32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   char cVal1;
   int32_t iVal2;
@@ -24,13 +24,13 @@ void DefineWeaponType(int32_t *arg1,uint32_t arg2,uint32_t arg3)
   uint32_t uVal5;
   int32_t iVal6;
   int32_t iVal7;
-  int32_t *ptrVal8;
-  char *cPtr9;
-  char *cPtr10;
+  int32_t * ptrVal8;
+  char * cPtr9;
+  char * cPtr10;
   long double fVal11;
   uint32_t stackU_9c;
   int32_t aiStack_98 [4];
-  uint8_t *stackUPtr_88;
+  uint8_t * stackUPtr_88;
   char acStack_80 [128];
 
   iVal2 = Script_GetArgInt(arg3,0);
@@ -172,19 +172,19 @@ void DefineWeaponType(int32_t *arg1,uint32_t arg2,uint32_t arg3)
   (&globalData_0056e938)[iVal7 * 0x1ba] = 0;
   iVal7 = 0x30;
   if ((*(int32_t *)(&globalData_0056e92c + iVal2) != 0x181) &&
-     ((CodePointer *)(&globalData_00a96ae0)
-              [(globalData_005391ac & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(&globalData_0056e92c + iVal2)] !=
+     ((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)
+              [(globalData_005391ac & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(&globalData_0056e92c + iVal2)]) !=
       (CodePointer *)0x0)) {
-    (*(CodePointer *)(&globalData_00a96ae0)
-              [(globalData_005391ac & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(&globalData_0056e92c + iVal2)])
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)
+              [(globalData_005391ac & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(&globalData_0056e92c + iVal2)]))
               (0,&stackU_9c);
     aiStack_98[0] = Mem_Alloc(stackU_9c,4);
     aiStack_98[1] = arg3;
     aiStack_98[2] = 0x30;
     iVal7 = globalData_0057b18c * 0x6e8;
     (&globalData_0056e938)[globalData_0057b18c * 0x1ba] = aiStack_98[0];
-    (*(CodePointer *)(&globalData_00a96ae0)
-              [(uint32_t)*(uint16_t *)(&globalData_0056e92c + iVal7) + (globalData_005391ac >> 8 & 0xff) * 0x180])
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)
+              [(uint32_t)*(uint16_t *)(&globalData_0056e92c + iVal7) + (globalData_005391ac >> 8 & 0xff) * 0x180]))
               (0,aiStack_98);
     iVal7 = aiStack_98[2];
   }
@@ -194,19 +194,19 @@ void DefineWeaponType(int32_t *arg1,uint32_t arg2,uint32_t arg3)
   *(uint32_t *)(&globalData_0056e930 + iVal6) = uVal3;
   (&globalData_0056e93c)[iVal2 * 0x1ba] = 0;
   if ((*(int32_t *)(&globalData_0056e930 + iVal6) != 0x181) &&
-     ((CodePointer *)(&globalData_00a96ae0)
-              [(globalData_005391ac >> 0x18) * 0x180 + (uint32_t)*(uint16_t *)(&globalData_0056e930 + iVal6)] !=
+     ((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)
+              [(globalData_005391ac >> 0x18) * 0x180 + (uint32_t)*(uint16_t *)(&globalData_0056e930 + iVal6)]) !=
       (CodePointer *)0x0)) {
-    (*(CodePointer *)(&globalData_00a96ae0)
-              [(globalData_005391ac >> 0x18) * 0x180 + (uint32_t)*(uint16_t *)(&globalData_0056e930 + iVal6)])
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)
+              [(globalData_005391ac >> 0x18) * 0x180 + (uint32_t)*(uint16_t *)(&globalData_0056e930 + iVal6)]))
               (0,&stackU_9c);
     aiStack_98[0] = Mem_Alloc(stackU_9c,4);
     aiStack_98[1] = arg3;
     iVal2 = globalData_0057b18c * 0x6e8;
     aiStack_98[2] = iVal7 + 1;
     (&globalData_0056e93c)[globalData_0057b18c * 0x1ba] = aiStack_98[0];
-    (*(CodePointer *)(&globalData_00a96ae0)
-              [(uint32_t)*(uint16_t *)(&globalData_0056e930 + iVal2) + (globalData_005391b0 & 0xff) * 0x180])
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)
+              [(uint32_t)*(uint16_t *)(&globalData_0056e930 + iVal2) + (globalData_005391b0 & 0xff) * 0x180]))
               (0,aiStack_98);
   }
   globalData_0057b18c = globalData_0057b18c + 1;

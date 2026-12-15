@@ -3,7 +3,7 @@
  *
  * Name      : GunShotEffect_ParseArgs
  * Module    : weapon
- * Signature : void GunShotEffect_ParseArgs(uint32_t arg1,int32_t *arg2)
+ * Signature : uint32_t GunShotEffect_ParseArgs(uint32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "weapon.h"
 
-void GunShotEffect_ParseArgs(uint32_t arg1,int32_t *arg2)
+uint32_t GunShotEffect_ParseArgs(uint32_t arg1, int32_t *arg2)
 {
   char cVal1;
   int32_t iVal2;
-  uint8_t *uPtr3;
+  uint8_t * uPtr3;
   uint8_t uVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  char *cPtr7;
-  char *cPtr8;
+  char * cPtr7;
+  char * cPtr8;
   long double fVal9;
 
   iVal2 = arg2[2];

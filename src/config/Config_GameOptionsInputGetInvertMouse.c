@@ -3,7 +3,7 @@
  *
  * Name      : Config_GameOptionsInputGetInvertMouse
  * Module    : config
- * Signature : void Config_GameOptionsInputGetInvertMouse(uint32_t *arg1)
+ * Signature : uint32_t Config_GameOptionsInputGetInvertMouse(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "config.h"
 
-void Config_GameOptionsInputGetInvertMouse(uint32_t *arg1)
+uint32_t Config_GameOptionsInputGetInvertMouse(uint32_t *arg1)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
   uint32_t stackArr_18 [2];
   double stackD_10;
-  uint8_t *stackUPtr_8;
+  uint8_t * stackUPtr_8;
 
   iVal1 = Profile_GetActive();
   stackArr_18[0] = (uint32_t)(*(int32_t *)(iVal1 + 0x538) == 0);

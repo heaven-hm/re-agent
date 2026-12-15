@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_Run
  * Module    : menu
- * Signature : void SlideBar_Run(float arg1)
+ * Signature : uint32_t SlideBar_Run(double arg1)
  * Evidence  : CFG gate PASS, structural score 0.9, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void SlideBar_Run(float arg1)
+uint32_t SlideBar_Run(double arg1)
 {
   float fVal1;
   bool bVal2;
@@ -33,14 +33,14 @@ void SlideBar_Run(float arg1)
 
   iVal3 = (int32_t)arg1;
   bVal2 = false;
-  fVal1 = (float)*(double *)((int32_t)arg1 + 0xa0);
-  iVal6 = *(int32_t *)((int32_t)arg1 + 0x98);
-  iVal9 = *(int32_t *)((int32_t)arg1 + 0x9c);
-  if (*(int32_t *)((int32_t)arg1 + 0x248) == 0) {
-    arg1 = *(float *)((int32_t)arg1 + 0xa8);
+  fVal1 = (float)*(double *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xa0));
+  iVal6 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x98));
+  iVal9 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x9c));
+  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x248)) == 0) {
+    arg1 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xa8));
   }
   else {
-    arg1 = 1.0 / (float)(*(int32_t *)((int32_t)arg1 + 0x248) + -1);
+    arg1 = 1.0 / (float)(*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x248)) + -1);
   }
   (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(iVal6 + 0x1c) * 4))();
   (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(iVal9 + 0x1c) * 4))(iVal9);

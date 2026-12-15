@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_LineHit
  * Module    : anim
- * Signature : void RigidDynCubeObj_LineHit(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t RigidDynCubeObj_LineHit(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void RigidDynCubeObj_LineHit(int32_t arg1,uint32_t *arg2)
+uint32_t RigidDynCubeObj_LineHit(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
   float fVal2;
@@ -51,15 +51,15 @@ void RigidDynCubeObj_LineHit(int32_t arg1,uint32_t *arg2)
   bool bVal32;
   bool bVal33;
   bool bVal34;
-  int32_t *ptrVal35;
-  float *fPtr36;
-  float *fPtr37;
-  float *fPtr38;
-  float **fPtrPtr39;
-  float *fPtr40;
-  float *fPtr41;
+  int32_t * ptrVal35;
+  float * fPtr36;
+  float * fPtr37;
+  float * fPtr38;
+  float ** fPtrPtr39;
+  float * fPtr40;
+  float * fPtr41;
   int32_t iVal42;
-  int32_t *ptrVal43;
+  int32_t * ptrVal43;
   uint32_t uVal44;
   long double fVal45;
   long double fVal46;
@@ -70,7 +70,7 @@ void RigidDynCubeObj_LineHit(int32_t arg1,uint32_t *arg2)
   float stackF_2d8;
   float stackF_2d4;
   float stackF_2d0;
-  uint16_t *stackUPtr_2b8;
+  uint16_t * stackUPtr_2b8;
   int32_t stackI_2b4;
   float stackF_2a0;
   float stackF_278;
@@ -79,15 +79,15 @@ void RigidDynCubeObj_LineHit(int32_t arg1,uint32_t *arg2)
   float stackF_26c;
   float stackF_268;
   float stackF_264;
-  double *local_260;
-  double *local_240;
+  double * local_260;
+  double * local_240;
   uint64_t stackU_230;
-  uint16_t *stackUPtr_228;
+  uint16_t * stackUPtr_228;
   int32_t local_214;
   float stackF_1d4;
   float stackF_1d0;
   float stackF_1bc;
-  float *apfStack_198 [101];
+  float * apfStack_198 [101];
 
   local_240 = (double *)*arg2;
   local_260 = (double *)arg2[1];
@@ -254,7 +254,7 @@ void RigidDynCubeObj_LineHit(int32_t arg1,uint32_t *arg2)
 label_004c1f5a:
                   do {
                     if (!bVal32) {
-                      if (*(uint16_t *)((int32_t)fPtr41 + 0x16) == 0) {
+                      if (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr41 + 0x16)) == 0) {
                         iVal42 = iVal42 + -1;
                         if (iVal42 < 0) {
                           if (bVal34) {
@@ -369,7 +369,7 @@ label_004c1f5a:
                         stackI_2b4 = iVal42;
                         goto label_004c1f5a;
                       }
-                      uVal44 = (uint32_t)*(uint16_t *)((int32_t)fPtr41 + 0x16);
+                      uVal44 = (uint32_t)*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr41 + 0x16));
                       fVal5 = fPtr38[uVal44 * 6] - fVal1;
                       fPtr41 = fPtr38 + uVal44 * 6;
                       fVal12 = fPtr38[uVal44 * 6 + 1] - fVal2;
@@ -411,10 +411,10 @@ label_004c1f5a:
                       }
                       stackI_2b4 = iVal42;
                     }
-                  } while (*(uint16_t *)((int32_t)fPtr41 + 0x12) == 0);
+                  } while (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr41 + 0x12)) == 0);
                   uVal44 = (uint32_t)*(uint16_t *)(fPtr41 + 4);
                   stackUPtr_2b8 = (uint16_t *)(ptrVal35[4] + uVal44 * 8);
-                } while (*(uint16_t *)((int32_t)fPtr41 + 0x12) + uVal44 <= uVal44);
+                } while (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr41 + 0x12)) + uVal44 <= uVal44);
                 do {
                   fPtr40 = (float *)((uint32_t)*stackUPtr_2b8 * 0x10 + iVal17);
                   fPtr36 = (float *)((uint32_t)stackUPtr_2b8[1] * 0x10 + iVal17);
@@ -636,7 +636,7 @@ label_004c2824:
                   uVal44 = uVal44 + 1;
                   stackUPtr_2b8 = stackUPtr_2b8 + 4;
                 } while ((int32_t)uVal44 <
-                         (int32_t)((uint32_t)*(uint16_t *)((int32_t)fPtr41 + 0x12) +
+                         (int32_t)((uint32_t)*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr41 + 0x12)) +
                               (uint32_t)*(uint16_t *)(fPtr41 + 4)));
               } while( true );
             }

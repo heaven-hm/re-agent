@@ -3,7 +3,7 @@
  *
  * Name      : Script_InitSymbols
  * Module    : script
- * Signature : void Script_InitSymbols(void)
+ * Signature : uint32_t Script_InitSymbols(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-void Script_InitSymbols(void)
+uint32_t Script_InitSymbols(void)
 {
   globalData_00a43e88 = SymbolTable_Create(4999);
   globalData_00a43eac = 0;

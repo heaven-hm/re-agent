@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_AllocFade
  * Module    : anim
- * Signature : void BoneObj_AllocFade(void)
+ * Signature : uint32_t BoneObj_AllocFade(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void BoneObj_AllocFade(void)
+uint32_t BoneObj_AllocFade(void)
 {
   *(int32_t *)(globalData_00a54654 + *(int32_t *)(globalData_00a54644 + globalData_00a54648 * 4) * globalData_00a54650 + globalData_00a54640) =
        globalData_00a54648;

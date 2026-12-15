@@ -17,7 +17,7 @@
 
 uint32_t Graph_GetNodeSize(int32_t arg1)
 {
-  int16_t *sPtr1;
+  int16_t * sPtr1;
   int32_t iVal2;
 
   iVal2 = 0;

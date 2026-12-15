@@ -3,7 +3,7 @@
  *
  * Name      : LoadingScreen_Step
  * Module    : misc
- * Signature : void LoadingScreen_Step(int32_t *arg1,int32_t arg2)
+ * Signature : uint32_t LoadingScreen_Step(int32_t *arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "misc.h"
 
-void LoadingScreen_Step(int32_t *arg1,int32_t arg2)
+uint32_t LoadingScreen_Step(int32_t *arg1, int32_t arg2)
 {
   int32_t iVal1;
   int32_t iVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
-  int32_t *ptrVal5;
+  uint32_t * uPtr4;
+  int32_t * ptrVal5;
   int32_t local_28 [4];
   int32_t local_18;
   int32_t local_14;

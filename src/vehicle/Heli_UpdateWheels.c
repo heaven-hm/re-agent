@@ -3,7 +3,7 @@
  *
  * Name      : Heli_UpdateWheels
  * Module    : vehicle
- * Signature : void Heli_UpdateWheels(int32_t arg1)
+ * Signature : uint32_t Heli_UpdateWheels(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "vehicle.h"
 
-void Heli_UpdateWheels(int32_t arg1)
+uint32_t Heli_UpdateWheels(int32_t arg1)
 {
   float fVal1;
   double dVal2;
   bool bVal3;
-  double *dPtr4;
+  double * dPtr4;
   uint32_t uVal5;
   int32_t iVal6;
   int32_t iVal7;
   int32_t iVal8;
-  double *dPtr9;
-  uint32_t *uPtr10;
-  float *fPtr11;
-  uint32_t *uPtr12;
-  float *fPtr13;
+  double * dPtr9;
+  uint32_t * uPtr10;
+  float * fPtr11;
+  uint32_t * uPtr12;
+  float * fPtr13;
   long double fVal14;
-  double *local_324;
-  double *local_320;
+  double * local_324;
+  double * local_320;
   int32_t local_31c;
   double local_310;
   double local_308;
@@ -69,7 +69,7 @@ void Heli_UpdateWheels(int32_t arg1)
         uPtr10 = uPtr10 + 1;
         uPtr12 = uPtr12 + 1;
       }
-      *(double *)((int32_t)local_218 + iVal8) = *(double *)((int32_t)local_218 + iVal8) + 8192.0;
+      *(double *)(uintptr_t)(int64_t)(((int32_t)local_218 + iVal8)) = *(double *)(uintptr_t)(int64_t)(((int32_t)local_218 + iVal8)) + 8192.0;
       local_308 = (double)**(float **)(iVal6 + 0x138);
       local_2e8 = (double)(*(float **)(iVal6 + 0x138))[1];
       fPtr11[-1] = (float)*(double *)(iVal6 + 0xf0);
@@ -83,9 +83,9 @@ void Heli_UpdateWheels(int32_t arg1)
         uPtr10 = uPtr10 + 1;
         uPtr12 = uPtr12 + 1;
       }
-      *(double *)((int32_t)adStack_278 + iVal8) =
-           -(local_308 + 8192.0) + *(double *)((int32_t)adStack_278 + iVal8);
-      local_324 = (double *)((int32_t)local_324 + 1);
+      *(double *)(uintptr_t)(int64_t)(((int32_t)adStack_278 + iVal8)) =
+           -(local_308 + 8192.0) + *(double *)(uintptr_t)(int64_t)(((int32_t)adStack_278 + iVal8));
+      local_324 = (double *)(uintptr_t)(int64_t)(((int32_t)local_324 + 1));
       fPtr11 = fPtr11 + 3;
       uVal5 = HeliWheel_GetType();
       iVal6 = Task_FindNext(iVal6,uVal5);
@@ -136,7 +136,7 @@ void Heli_UpdateWheels(int32_t arg1)
                 }
               }
               local_300[3] = *(float *)local_320;
-              local_2f0 = *(double *)((int32_t)local_320 + 4);
+              local_2f0 = *(double *)(uintptr_t)(int64_t)(((int32_t)local_320 + 4));
               Body_AddForce(arg1 + 0xf0,local_300);
               *(int32_t *)(arg1 + 0x1b8) = *(int32_t *)(arg1 + 0x1b8) + 1;
               *(float *)(arg1 + 0x108) = *(float *)(arg1 + 0x108) * 0.95;
@@ -148,7 +148,7 @@ void Heli_UpdateWheels(int32_t arg1)
             }
           }
           dPtr9 = dPtr9 + 0xe;
-          local_320 = (double *)((int32_t)local_320 + 0xc);
+          local_320 = (double *)(uintptr_t)(int64_t)(((int32_t)local_320 + 0xc));
           local_31c = local_31c + -1;
           dPtr4 = local_324 + 1;
         } while (local_31c != 0);

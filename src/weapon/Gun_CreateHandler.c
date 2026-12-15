@@ -3,7 +3,7 @@
  *
  * Name      : Gun_CreateHandler
  * Module    : weapon
- * Signature : void Gun_CreateHandler(int32_t arg1)
+ * Signature : uint32_t Gun_CreateHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-void Gun_CreateHandler(int32_t arg1)
+uint32_t Gun_CreateHandler(int32_t arg1)
 {
   uint32_t uVal1;
 

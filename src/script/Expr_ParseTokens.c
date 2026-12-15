@@ -3,7 +3,7 @@
  *
  * Name      : Expr_ParseTokens
  * Module    : script
- * Signature : uint32_t Expr_ParseTokens(int32_t *arg1,uint32_t *arg2,int32_t arg3,int32_t arg4)
+ * Signature : uint32_t Expr_ParseTokens(int32_t *arg1, uint32_t *arg2, int32_t arg3, int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 0.636, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "script.h"
 
-uint32_t Expr_ParseTokens(int32_t *arg1,uint32_t *arg2,int32_t arg3,int32_t arg4)
+uint32_t Expr_ParseTokens(int32_t *arg1, uint32_t *arg2, int32_t arg3, int32_t arg4)
 {
   uint32_t uVal1;
-  int32_t *ptrVal2;
-  char *cPtr3;
+  int32_t * ptrVal2;
+  char * cPtr3;
   int32_t iVal4;
   int32_t iVal5;
   int32_t iVal6;
   uint32_t uVal7;
   uint32_t uVal8;
-  char *cPtr9;
-  char *cPtr10;
-  char *local_10;
-  char *local_c;
+  char * cPtr9;
+  char * cPtr10;
+  char * local_10;
+  char * local_c;
   int32_t local_8;
   int32_t local_4;
 
@@ -51,13 +51,13 @@ label_004b9cfa:
   }
   uVal8 = 0;
 switchTable_004b9d2a_switchD:
-  switch(uVal1) {
+  switch(igi_float_bits(uVal1)) {
   default:
 switchTable_004b9d2a_caseD_0:
     local_8 = 1;
     goto label_004b9cfa;
-  case 1:
-  case 2:
+  case 1065353216u:
+  case 1073741824u:
     if (arg1 == (int32_t *)0x15) {
       if (cPtr3 == (char *)0x0) {
         iVal6 = Lexer_Next(ptrVal2,ptrVal2 + 2);
@@ -69,7 +69,7 @@ switchTable_004b9d2a_caseD_0:
           cPtr3 = local_10;
           goto label_004ba2a1;
         }
-        iVal6 = Expr_ParseTokens(ptrVal2,&local_10,arg3 + 1,0);
+        iVal6 = ((uint32_t (*)())Expr_ParseTokens)(ptrVal2,&local_10,arg3 + 1,0);
         if (iVal6 == 0) goto label_004ba295;
         if (ptrVal2[6] != 0x16) {
           Expr_Free(local_10);
@@ -167,7 +167,7 @@ label_004ba0f6:
       local_c = cPtr10;
     }
     break;
-  case 3:
+  case 1077936128u:
     if (cPtr3 == (char *)0x0) {
       uVal7 = Lexer_LineText(ptrVal2);
       uVal7 = Lexer_TextLine(ptrVal2,uVal7);
@@ -227,7 +227,7 @@ label_004ba16e:
       goto label_004ba2a1;
     }
     iVal6 = arg3 + 1;
-    iVal4 = Expr_ParseTokens(ptrVal2,cPtr3 + 0x18,iVal6,0);
+    iVal4 = ((uint32_t (*)())Expr_ParseTokens)(ptrVal2,cPtr3 + 0x18,iVal6,0);
     if (iVal4 == 0) goto label_004ba16e;
     if (ptrVal2[6] != 0x1e) {
       uVal7 = Lexer_LineText(ptrVal2);
@@ -237,14 +237,14 @@ label_004ba16e:
     }
     iVal4 = Lexer_Next(ptrVal2,ptrVal2 + 2);
     if (iVal4 == 0) goto label_004ba14d;
-    iVal6 = Expr_ParseTokens(ptrVal2,cPtr3 + 0x1c,iVal6,0);
+    iVal6 = ((uint32_t (*)())Expr_ParseTokens)(ptrVal2,cPtr3 + 0x1c,iVal6,0);
     if (iVal6 == 0) goto label_004ba16e;
     local_8 = 1;
     globalData_00a43e80 = 0;
     cPtr9 = local_c;
     local_10 = cPtr3;
     goto label_004b9cfa;
-  case 4:
+  case 1082130432u:
     if (cPtr3 == (char *)0x0) {
       local_10 = (char *)Expr_New(2,ptrVal2[7],*(uint32_t *)(*ptrVal2 + 0xc),0);
       cPtr3 = local_10;
@@ -256,7 +256,7 @@ label_004ba16e:
       cPtr3 = local_10;
     }
     break;
-  case 5:
+  case 1084227584u:
     if (cPtr3 != (char *)0x0) {
 label_004ba1e4:
       uVal7 = Lexer_LineText(ptrVal2);
@@ -269,12 +269,12 @@ label_004ba1e4:
     local_10 = (char *)Expr_New(5,ptrVal2[7],*(uint32_t *)(*ptrVal2 + 0xc),0);
     cPtr3 = local_10;
     break;
-  case 6:
+  case 1086324736u:
     if (cPtr3 != (char *)0x0) goto label_004ba1e4;
     local_10 = (char *)Expr_New(3,ptrVal2 + 8,*(uint32_t *)(*ptrVal2 + 0xc),0);
     cPtr3 = local_10;
     break;
-  case 7:
+  case 1088421888u:
     if (cPtr3 != (char *)0x0) goto label_004ba1e4;
     local_10 = (char *)Expr_New(1,ptrVal2 + 10,*(uint32_t *)(*ptrVal2 + 0xc),0);
     cPtr3 = local_10;

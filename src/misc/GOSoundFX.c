@@ -3,7 +3,7 @@
  *
  * Name      : GOSoundFX
  * Module    : misc
- * Signature : void GOSoundFX(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t GOSoundFX(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "misc.h"
 
-void GOSoundFX(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t GOSoundFX(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   uint8_t uVal1;
   int32_t iVal2;
-  uint8_t **uPtrPtr3;
+  uint8_t ** uPtrPtr3;
   long double fVal4;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t * stackPtrArr_18 [6];
 
   uVal1 = Script_GetArgInt(arg3,0);
   (&globalData_00bc2054)[globalData_00bc2380 * 0x564] = uVal1;

@@ -17,7 +17,7 @@
 
 uint32_t Resource_Hash(char *arg1)
 {
-  char *cPtr1;
+  char * cPtr1;
   char cVal2;
   uint32_t uVal3;
 

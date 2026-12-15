@@ -3,7 +3,7 @@
  *
  * Name      : SpotLightObj_GetInfo
  * Module    : misc
- * Signature : void SpotLightObj_GetInfo(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t SpotLightObj_GetInfo(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "misc.h"
 
-void SpotLightObj_GetInfo(int32_t arg1,uint32_t *arg2)
+uint32_t SpotLightObj_GetInfo(int32_t arg1, uint32_t *arg2)
 {
-  char *cPtr1;
+  char * cPtr1;
   int32_t iVal2;
-  uint32_t *uPtr3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr3;
+  uint32_t * uPtr4;
 
   uPtr3 = (uint32_t *)(arg1 + 0x20);
   uPtr4 = arg2;

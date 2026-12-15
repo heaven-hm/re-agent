@@ -3,7 +3,7 @@
  *
  * Name      : Human_BloodDrop
  * Module    : human
- * Signature : void Human_BloodDrop(int32_t *arg1)
+ * Signature : uint32_t Human_BloodDrop(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void Human_BloodDrop(int32_t *arg1)
+uint32_t Human_BloodDrop(int32_t *arg1)
 {
   float fVal1;
   double dVal2;
@@ -24,12 +24,12 @@ void Human_BloodDrop(int32_t *arg1)
   double dVal5;
   double dVal6;
   double dVal7;
-  int32_t *ptrVal8;
+  int32_t * ptrVal8;
   uint32_t uVal9;
   uint32_t uVal10;
   int32_t iVal11;
   long double fVal12;
-  int32_t *piStack_10;
+  int32_t * piStack_10;
   uint32_t stackU_c;
   float stackF_8;
   float stackF_4;

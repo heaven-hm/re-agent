@@ -3,7 +3,7 @@
  *
  * Name      : ParamGraphEnvelope_Format
  * Module    : script
- * Signature : void ParamGraphEnvelope_Format(float *arg1,int32_t arg2)
+ * Signature : uint32_t ParamGraphEnvelope_Format(float *arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "script.h"
 
-void ParamGraphEnvelope_Format(float *arg1,int32_t arg2)
+uint32_t ParamGraphEnvelope_Format(float *arg1, int32_t arg2)
 {
   char cVal1;
   uint32_t uVal2;
   int32_t iVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  char *cPtr6;
-  char *cPtr7;
-  char *cPtr8;
-  char *local_20;
-  float *local_1c;
+  char * cPtr6;
+  char * cPtr7;
+  char * cPtr8;
+  char * local_20;
+  float * local_1c;
   char local_18 [20];
 
   local_20 = *(char **)(arg2 + 4);

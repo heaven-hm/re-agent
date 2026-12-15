@@ -3,7 +3,7 @@
  *
  * Name      : Qsc_Compile
  * Module    : script
- * Signature : void Qsc_Compile(char *arg1)
+ * Signature : uint32_t Qsc_Compile(char *arg1)
  * Evidence  : CFG gate PASS, structural score 0.778, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "script.h"
 
-void Qsc_Compile(char *arg1)
+uint32_t Qsc_Compile(char *arg1)
 {
   char cVal1;
   int32_t iVal2;
   uint32_t uVal3;
-  char *cPtr4;
-  uint32_t *uPtr5;
+  char * cPtr4;
+  uint32_t * uPtr5;
   uint32_t uVal6;
   uint32_t uVal7;
-  char *cPtr8;
-  char *cPtr9;
+  char * cPtr8;
+  char * cPtr9;
   uint32_t local_104;
   char local_100 [128];
   char local_80 [128];

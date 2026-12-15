@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_RestoreVertexBuffers
  * Module    : d3d
- * Signature : void Direct3DRender_RestoreVertexBuffers(void)
+ * Signature : uint32_t Direct3DRender_RestoreVertexBuffers(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_RestoreVertexBuffers(void)
+uint32_t Direct3DRender_RestoreVertexBuffers(void)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
-  int32_t *ptrVal3;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
+  int32_t * ptrVal3;
   int32_t iVal4;
   uint32_t uVal5;
   uint32_t uVal6;
-  uint32_t *uPtr7;
-  uint32_t *uPtr8;
-  uint32_t *uPtr9;
+  uint32_t * uPtr7;
+  uint32_t * uPtr8;
+  uint32_t * uPtr9;
   int32_t stackI_8;
   int32_t stackI_4;
 

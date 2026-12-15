@@ -3,7 +3,7 @@
  *
  * Name      : BoneDynCubeObj_LoadParameters
  * Module    : anim
- * Signature : void BoneDynCubeObj_LoadParameters(int32_t arg1)
+ * Signature : uint32_t BoneDynCubeObj_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "anim.h"
 
-void BoneDynCubeObj_LoadParameters(int32_t arg1)
+uint32_t BoneDynCubeObj_LoadParameters(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
   uint32_t uVal3;
-  uint32_t *uPtr4;
-  uint32_t *uPtr5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr4;
+  uint32_t * uPtr5;
+  uint32_t * uPtr6;
   int32_t local_54;
   uint32_t local_50;
   uint8_t local_4c [4];
@@ -35,7 +35,7 @@ void BoneDynCubeObj_LoadParameters(int32_t arg1)
   local_50 = Light_GetActive(local_4c);
   Haze_GetVisible(local_48,local_44);
   iVal2 = Mesh3D_GetDrawBoneMethod();
-  (*(CodePointer *)(&globalData_00a94e84)[iVal2])(&local_54);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal2]))(&local_54);
   uPtr4 = (uint32_t *)(arg1 + 0x20);
   uPtr6 = stackArr_40;
   for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
@@ -69,7 +69,7 @@ void BoneDynCubeObj_LoadParameters(int32_t arg1)
                   (uPtr5,stackArr_40);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr5 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr5 != (uint32_t *)0x0);
   }
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : Config_RegisterScriptSymbols
  * Module    : config
- * Signature : void Config_RegisterScriptSymbols(void)
+ * Signature : uint32_t Config_RegisterScriptSymbols(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "config.h"
 
-void Config_RegisterScriptSymbols(void)
+uint32_t Config_RegisterScriptSymbols(void)
 {
   uint32_t uVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
-  uint32_t *uPtr4;
-  char *cPtr5;
-  uint8_t *uPtr6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr3;
+  uint32_t * uPtr4;
+  char * cPtr5;
+  uint8_t * uPtr6;
+  uint32_t * uPtr7;
   int32_t iVal8;
-  uint32_t *uPtr9;
+  uint32_t * uPtr9;
   uint32_t local_500 [320];
 
   Script_RegisterFunction("GOStart",GOStart,0,1);

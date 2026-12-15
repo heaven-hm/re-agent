@@ -17,16 +17,16 @@
 
 uint32_t DynCubeTree_GetChildCount(uint32_t arg1)
 {
-  switch(arg1) {
-  case 0:
+  switch(igi_float_bits(arg1)) {
+  case 0u:
     return 1;
-  case 1:
-  case 2:
-  case 3:
+  case 1065353216u:
+  case 1073741824u:
+  case 1077936128u:
     return 2;
-  case 4:
+  case 1082130432u:
     return 4;
-  case 5:
+  case 1084227584u:
     return 8;
   default:
     Error_Show(string_Invalid_dyncubetree_00548178);

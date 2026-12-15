@@ -18,7 +18,7 @@
 uint32_t RainObj_IsCameraCellVisible(int32_t arg1)
 {
   double dVal1;
-  double *dPtr2;
+  double * dPtr2;
   int32_t iVal3;
   int32_t iVal4;
   int32_t iVal5;
@@ -38,7 +38,7 @@ uint32_t RainObj_IsCameraCellVisible(int32_t arg1)
              dVal1)) &&
            (ABS((double)(float)((long double)*dPtr2 - (long double)*(double *)(arg1 + 0x2c18))) <= dVal1
            )) {
-          uVal6 = uVal6 | *(uint32_t *)((int32_t)dPtr2 + 0xc);
+          uVal6 = uVal6 | *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr2 + 0xc));
         }
         dPtr2 = dPtr2 + 4;
         iVal3 = iVal3 + -1;

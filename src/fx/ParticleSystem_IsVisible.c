@@ -3,7 +3,7 @@
  *
  * Name      : ParticleSystem_IsVisible
  * Module    : fx
- * Signature : uint32_t ParticleSystem_IsVisible(double *arg1,float arg2)
+ * Signature : uint32_t ParticleSystem_IsVisible(double *arg1, double arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-uint32_t ParticleSystem_IsVisible(double *arg1,float arg2)
+uint32_t ParticleSystem_IsVisible(double *arg1, double arg2)
 {
   float fVal1;
   float fVal2;

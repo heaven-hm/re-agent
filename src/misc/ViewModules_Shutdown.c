@@ -3,7 +3,7 @@
  *
  * Name      : ViewModules_Shutdown
  * Module    : misc
- * Signature : void ViewModules_Shutdown(void)
+ * Signature : uint32_t ViewModules_Shutdown(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void ViewModules_Shutdown(void)
+uint32_t ViewModules_Shutdown(void)
 {
   CameraFilter_Close();
   FlashTask_Shutdown();

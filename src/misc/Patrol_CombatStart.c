@@ -3,7 +3,7 @@
  *
  * Name      : Patrol_CombatStart
  * Module    : misc
- * Signature : void Patrol_CombatStart(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t Patrol_CombatStart(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "misc.h"
 
-void Patrol_CombatStart(int32_t arg1,int32_t arg2)
+uint32_t Patrol_CombatStart(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
   char cVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal5;
   uint32_t uVal6;
-  int32_t *ptrVal7;
-  uint32_t *uPtr8;
+  int32_t * ptrVal7;
+  uint32_t * uPtr8;
 
   iVal1 = *(int32_t *)(arg2 + 0x28);
   uPtr8 = (uint32_t *)(iVal1 + 8);
@@ -45,7 +45,7 @@ void Patrol_CombatStart(int32_t arg1,int32_t arg2)
   *(uint32_t *)(arg1 + 0x3dd0) = 0xffffffff;
   *(uint32_t *)(arg1 + 0x3dd4) = *(uint32_t *)(arg1 + 0x3d44);
   *(uint32_t *)(arg1 + 0x3dd8) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0x3e64) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e64)) = 0;
   *(uint32_t *)(arg1 + 0x3de8) = 0xffffffff;
   ptrVal2 = (int32_t *)**(int32_t **)*uPtr8;
   ptrVal7 = *(int32_t **)*uPtr8;

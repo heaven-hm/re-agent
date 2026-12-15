@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AB7F5
  * Module    : unknown
- * Signature : int32_t Unresolved_004AB7F5(uint8_t *arg1,uint32_t *arg2,uint32_t *arg3)
+ * Signature : int32_t Unresolved_004AB7F5(uint8_t *arg1, uint32_t *arg2, uint32_t *arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004AB7F5(uint8_t *arg1,uint32_t *arg2,uint32_t *arg3)
+int32_t Unresolved_004AB7F5(uint8_t *arg1, uint32_t *arg2, uint32_t *arg3)
 {
-  uint8_t **uPtrPtr1;
+  uint8_t ** uPtrPtr1;
   uint32_t uVal2;
 
   uPtrPtr1 = &globalPointer_LOOP_005446b0;

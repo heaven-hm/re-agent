@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_DrawNode
  * Module    : fx
- * Signature : void WaterMesh_DrawNode(uint32_t arg1,double *arg2)
+ * Signature : uint32_t WaterMesh_DrawNode(uint32_t arg1, double *arg2)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,28 @@
  */
 #include "fx.h"
 
-void WaterMesh_DrawNode(uint32_t arg1,double *arg2)
+uint32_t WaterMesh_DrawNode(uint32_t arg1, double *arg2)
 {
+  uint32_t register0x00000010;
   float fVal1;
   uint32_t uVal2;
   double dVal3;
   bool bVal4;
   uint32_t uVal5;
-  double *dPtr6;
+  double * dPtr6;
   int32_t iVal7;
-  float *fPtr8;
+  float * fPtr8;
   int32_t iVal9;
-  double *dPtr10;
-  float *fPtr11;
+  double * dPtr10;
+  float * fPtr11;
   int32_t iVal12;
   int32_t iVal13;
-  uint64_t *uPtr14;
+  uint64_t * uPtr14;
   uint32_t uVal15;
-  double *dPtr16;
-  uint32_t *uPtr17;
-  double *dPtr18;
-  uint32_t *uPtr19;
+  double * dPtr16;
+  uint32_t * uPtr17;
+  double * dPtr18;
+  uint32_t * uPtr19;
   long double fVal20;
   long double fVal21;
   uint64_t uStack00000010;
@@ -43,8 +44,8 @@ void WaterMesh_DrawNode(uint32_t arg1,double *arg2)
   double inStack00000020;
   double inStack00000028;
   int32_t inStack00000030;
-  uint32_t *inStack00000034;
-  uint32_t *inStack00000038;
+  uint32_t * inStack00000034;
+  uint32_t * inStack00000038;
   int32_t inStack0000003c;
   uint32_t uStack00000040;
   uint32_t uStack00000058;
@@ -82,15 +83,15 @@ void WaterMesh_DrawNode(uint32_t arg1,double *arg2)
   uint8_t uStack000001bc;
   float stackF_7ffffffc;
   double adStack_7ffffff8 [268435452];
-  double *local_8;
+  double * local_8;
   uint32_t uVal22;
 
   iVal12 = arg1;
   Unresolved_004A54A0();
   bVal4 = false;
-  if (*(int32_t *)((int32_t)arg2 + 0x24) != 0) {
+  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x24)) != 0) {
     globalData_00a8457c = globalData_00a8457c + 1;
-    if ((*(uint32_t *)(arg1 + 0x4ab8) < *(uint32_t *)((int32_t)arg2 + 0x1c)) ||
+    if ((*(uint32_t *)(arg1 + 0x4ab8) < *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x1c))) ||
        (*(uint32_t *)(arg1 + 0x4ab8) == 0)) {
       bVal4 = true;
       uVal5 = 6;
@@ -114,7 +115,7 @@ void WaterMesh_DrawNode(uint32_t arg1,double *arg2)
         if (bVal4) {
           iVal7 = *(int32_t *)(iVal12 + 0x4ab8);
           arg2 = (double *)0x1;
-          if ((*(uint32_t *)((int32_t)dPtr18 + 0x1c) == iVal7 + 1U) &&
+          if ((*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 0x1c)) == iVal7 + 1U) &&
              (((((iVal9 = iVal7 * 0x300 + iVal12, *dPtr18 == *(double *)(iVal9 + 0xc40) &&
                  (local_8 == (double *)0x0)) ||
                 ((*dPtr18 == *(double *)(iVal9 + 0xe80) && (arg1 == uVal5)))) ||
@@ -122,7 +123,7 @@ void WaterMesh_DrawNode(uint32_t arg1,double *arg2)
               ((dPtr18[1] == *(double *)(iVal9 + 0xcd8) && (uVal22 == uVal5)))))) {
             arg2 = (double *)0x0;
           }
-          if ((*(uint32_t *)((int32_t)dPtr18 + 0x1c) == iVal7 + 2U) &&
+          if ((*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 0x1c)) == iVal7 + 2U) &&
              ((((iVal9 = iVal7 * 0x300 + iVal12,
                 *dPtr18 == *(double *)(iVal7 * 0x300 + 0xc40 + iVal12) &&
                 (local_8 == (double *)0x0)) ||
@@ -134,8 +135,7 @@ void WaterMesh_DrawNode(uint32_t arg1,double *arg2)
           if ((*(uint32_t *)(iVal12 + 0x4abc) <= iVal7 + 2U) || (arg2 != (double *)0x0)) {
             WaterMesh_GetVertex();
             uPtr17 = &uStack000000e0;
-            uPtr19 = (uint32_t *)
-                      ((int32_t)register0x00000010 + ((int32_t)local_8 + uVal22) * 0x18 + 0x1668);
+            uPtr19 = (uint32_t *)(uintptr_t)(int64_t)(((int32_t)register0x00000010 + ((int32_t)local_8 + uVal22) * 0x18 + 0x1668));
             for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
               *uPtr19 = *uPtr17;
               uPtr17 = uPtr17 + 1;
@@ -159,8 +159,7 @@ void WaterMesh_DrawNode(uint32_t arg1,double *arg2)
         }
         else {
           uPtr14 = &uStack00000018;
-          uPtr17 = (uint32_t *)
-                    ((int32_t)register0x00000010 + (uVal22 + (int32_t)local_8) * 0x18 + 0x1668);
+          uPtr17 = (uint32_t *)(uintptr_t)(int64_t)(((int32_t)register0x00000010 + (uVal22 + (int32_t)local_8) * 0x18 + 0x1668));
           for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
             *uPtr17 = *(uint32_t *)uPtr14;
             uPtr14 = (uint64_t *)((int32_t)uPtr14 + 4);
@@ -174,12 +173,12 @@ label_0052e92a:
       } while ((int32_t)uVal22 <= (int32_t)uVal5);
       inStack00000020 = dPtr18[1];
       arg1 = arg1 + 1;
-      local_8 = (double *)((int32_t)local_8 + 0xd);
+      local_8 = (double *)(uintptr_t)(int64_t)(((int32_t)local_8 + 0xd));
       uStack00000018 = uStack00000018 + dVal3;
     } while ((int32_t)arg1 <= (int32_t)uVal5);
     if (bVal4) {
       if (uVal5 != 0) {
-        local_8 = (double *)((int32_t)register0x00000010 + 0x17e0);
+        local_8 = (double *)(uintptr_t)(int64_t)(((int32_t)register0x00000010 + 0x17e0));
         fPtr11 = (float *)((int32_t)register0x00000010 + 0xf34);
         uVal22 = uVal5 + 1 >> 1;
         do {
@@ -269,11 +268,11 @@ label_0052e92a:
             }
             dPtr10 = dPtr10 + 6;
             fPtr8 = fPtr8 + 6;
-            dPtr16 = (double *)((int32_t)dPtr16 + -1);
+            dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + -1));
           } while (dPtr16 != (double *)0x0);
           fPtr11 = fPtr11 + 0x4e;
           local_8 = local_8 + 0x4e;
-          dPtr6 = (double *)((int32_t)dPtr6 + -1);
+          dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + -1));
         } while (dPtr6 != (double *)0x0);
       }
     }
@@ -304,7 +303,7 @@ label_0052e92a:
         } while (iVal12 <= (int32_t)uVal5);
         uStack00000018 = *arg2;
         arg1 = arg1 + 0xd;
-        local_8 = (double *)((int32_t)local_8 + -1);
+        local_8 = (double *)(uintptr_t)(int64_t)(((int32_t)local_8 + -1));
         inStack00000020 = inStack00000020 + dVal3;
       } while (local_8 != (double *)0x0);
     }
@@ -321,30 +320,30 @@ label_0052e92a:
             arg2 = (double *)((((int32_t)(uVal5 / 2) <= iVal12) - 1 & 0xffffff20) + 0x100);
           }
           if (iVal12 == 0) {
-            local_8 = (double *)((uint32_t)local_8 | 4);
+            local_8 = (double *)(uintptr_t)(int64_t)(((uint32_t)local_8 | 4));
             if ((int32_t)arg1 < (int32_t)(uVal5 / 2)) {
-              arg2 = (double *)((uint32_t)arg2 | 0x80);
+              arg2 = (double *)(uintptr_t)(int64_t)(((uint32_t)arg2 | 0x80));
             }
             else {
-              arg2 = (double *)((uint32_t)arg2 | 0x100);
+              arg2 = (double *)(uintptr_t)(int64_t)(((uint32_t)arg2 | 0x100));
             }
           }
           if (arg1 == uVal5 - 1) {
-            local_8 = (double *)((uint32_t)local_8 | 8);
+            local_8 = (double *)(uintptr_t)(int64_t)(((uint32_t)local_8 | 8));
             if (iVal12 < (int32_t)(uVal5 / 2)) {
-              arg2 = (double *)((uint32_t)arg2 | 0x40);
+              arg2 = (double *)(uintptr_t)(int64_t)(((uint32_t)arg2 | 0x40));
             }
             else {
-              arg2 = (double *)((uint32_t)arg2 | 0x80);
+              arg2 = (double *)(uintptr_t)(int64_t)(((uint32_t)arg2 | 0x80));
             }
           }
           if (iVal12 == uVal5 - 1) {
-            local_8 = (double *)((uint32_t)local_8 | 2);
+            local_8 = (double *)(uintptr_t)(int64_t)(((uint32_t)local_8 | 2));
             if ((int32_t)arg1 < (int32_t)(uVal5 / 2)) {
-              arg2 = (double *)((uint32_t)arg2 | 0x40);
+              arg2 = (double *)(uintptr_t)(int64_t)(((uint32_t)arg2 | 0x40));
             }
             else {
-              arg2 = (double *)((uint32_t)arg2 | 0x20);
+              arg2 = (double *)(uintptr_t)(int64_t)(((uint32_t)arg2 | 0x20));
             }
           }
           iVal7 = inStack0000003c + iVal12;
@@ -390,7 +389,7 @@ label_0052e92a:
             inStack000000b8 = *(uint32_t *)(&uStack000001b4 + iVal7 * 8);
             inStack000000c0 = *(uint32_t *)(&uStack00000154 + iVal7 * 8);
           }
-          if ((*(uint32_t *)((int32_t)arg2 + 0x18) & (uint32_t)local_8 & 0x14) == 0) {
+          if ((*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x18)) & (uint32_t)local_8 & 0x14) == 0) {
             inStack000000c8 = 0;
             inStack000000cc = *(uint32_t *)(arg1 + 0x4aa0);
             Terrain_ConnectGraphNode();
@@ -467,7 +466,7 @@ label_0052e92a:
             inStack000000b8 = *(uint32_t *)(&uStack000001bc + iVal7 * 8);
             inStack000000c0 = *(uint32_t *)(&uStack000001b4 + iVal7 * 8);
           }
-          if ((*(uint32_t *)((int32_t)arg2 + 0x18) & (uint32_t)local_8 & 10) == 0) {
+          if ((*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x18)) & (uint32_t)local_8 & 10) == 0) {
             inStack000000c8 = 0;
             inStack000000cc = *(uint32_t *)(arg1 + 0x4aa0);
             Terrain_ConnectGraphNode();

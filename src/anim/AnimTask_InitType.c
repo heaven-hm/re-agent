@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_InitType
  * Module    : anim
- * Signature : void AnimTask_InitType(void)
+ * Signature : uint32_t AnimTask_InitType(void)
  * Evidence  : CFG gate PASS, structural score 0.947, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void AnimTask_InitType(void)
+uint32_t AnimTask_InitType(void)
 {
   Unresolved_004A54A0();
   QTask_RemoveEventCallback();

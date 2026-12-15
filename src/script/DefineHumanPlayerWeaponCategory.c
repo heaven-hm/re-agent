@@ -3,7 +3,7 @@
  *
  * Name      : DefineHumanPlayerWeaponCategory
  * Module    : script
- * Signature : void DefineHumanPlayerWeaponCategory(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t DefineHumanPlayerWeaponCategory(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "script.h"
 
-void DefineHumanPlayerWeaponCategory(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t DefineHumanPlayerWeaponCategory(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   int32_t iVal1;
   uint32_t uVal2;
   int32_t iVal3;
   int32_t iVal4;
-  uint8_t **uPtrPtr5;
-  uint32_t *uPtr6;
-  uint32_t *stackUPtr_1c;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t ** uPtrPtr5;
+  uint32_t * uPtr6;
+  uint32_t * stackUPtr_1c;
+  uint8_t * stackPtrArr_18 [6];
 
   stackUPtr_1c = &globalData_0056e0a4;
   iVal1 = 0;

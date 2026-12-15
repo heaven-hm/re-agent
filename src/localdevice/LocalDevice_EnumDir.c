@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_EnumDir
  * Module    : localdevice
- * Signature : void LocalDevice_EnumDir(uint32_t arg1,char *arg2,CodePointer *arg3,uint32_t arg4)
+ * Signature : uint32_t LocalDevice_EnumDir(uint32_t arg1, char *arg2, CodePointer *arg3, uint32_t arg4)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "localdevice.h"
 
-void LocalDevice_EnumDir(uint32_t arg1,char *arg2,CodePointer *arg3,uint32_t arg4)
+uint32_t LocalDevice_EnumDir(uint32_t arg1, char *arg2, CodePointer *arg3, uint32_t arg4)
 {
   char cVal1;
   HANDLE hFindFile;
-  char *cPtr2;
+  char * cPtr2;
   uint32_t uVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  char *cPtr6;
-  CHAR *pCVar7;
-  char *cPtr8;
-  CHAR *pCVar9;
-  char *cPtr10;
-  char *stackCPtr_354;
+  char * cPtr6;
+  CHAR * pCVar7;
+  char * cPtr8;
+  CHAR * pCVar9;
+  char * cPtr10;
+  char * stackCPtr_354;
   DWORD DStack_350;
   uint8_t stackB_34c;
   char acStack_348 [260];

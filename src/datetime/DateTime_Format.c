@@ -3,7 +3,7 @@
  *
  * Name      : DateTime_Format
  * Module    : datetime
- * Signature : int32_t DateTime_Format(uint32_t arg1,char *arg2,uint32_t arg3,int32_t arg4,int32_t arg5, int32_t arg6)
+ * Signature : int32_t DateTime_Format(uint32_t arg1, char *arg2, uint32_t arg3, int32_t arg4, int32_t arg5, int32_t arg6)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "datetime.h"
 
-int32_t DateTime_Format(uint32_t arg1,char *arg2,uint32_t arg3,int32_t arg4,int32_t arg5, int32_t arg6)
+int32_t DateTime_Format(uint32_t arg1, char *arg2, uint32_t arg3, int32_t arg4, int32_t arg5, int32_t arg6)
 {
   char cVal1;
   bool bVal2;
@@ -23,9 +23,9 @@ int32_t DateTime_Format(uint32_t arg1,char *arg2,uint32_t arg3,int32_t arg4,int3
   int32_t iVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  char *cPtr7;
-  char *cPtr8;
-  char *cPtr9;
+  char * cPtr7;
+  char * cPtr8;
+  char * cPtr9;
 
   iVal6 = 0;
   *arg2 = '\0';

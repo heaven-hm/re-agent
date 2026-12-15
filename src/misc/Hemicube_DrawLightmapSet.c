@@ -3,7 +3,7 @@
  *
  * Name      : Hemicube_DrawLightmapSet
  * Module    : misc
- * Signature : void Hemicube_DrawLightmapSet (int32_t arg1,double *arg2,float *arg3,float *arg4,float *arg5,int32_t arg6 ,int32_t arg7,float arg8,float arg9,float arg10,float arg11,float arg12 ,float arg13,float arg14,float arg15,float arg16,float arg17, float arg18,float arg19,int32_t *arg20,int32_t arg21,uint16_t arg22, uint16_t arg23,int32_t arg24,float arg25,float arg26,float arg27, float arg28,float arg29,float arg30,int16_t *arg31,float arg32, float arg33,float arg34,float arg35,float arg36,float arg37, float arg38,float arg39,float arg40,float arg41,float arg42, float arg43,int32_t arg44,float arg45,float arg46,float arg47, float arg48,float arg49,float arg50,float arg51,float arg52, float arg53,float arg54,float arg55,float arg56,uint32_t arg57, int32_t arg58,int32_t *arg59,int32_t *arg60,float arg61,float arg62,float arg63 ,float arg64,float arg65,float arg66,float arg67,float arg68, float arg69,uint32_t arg70,float arg71,float arg72,uint32_t arg73, float arg74)
+ * Signature : uint32_t Hemicube_DrawLightmapSet(int32_t arg1, double *arg2, float *arg3, float *arg4, float *arg5, int32_t arg6, int32_t arg7, double arg8, double arg9, double arg10, double arg11, double arg12, double arg13, double arg14, double arg15, double arg16, double arg17, double arg18, double arg19, int32_t *arg20, int32_t arg21, uint32_t arg22, uint32_t arg23, int32_t arg24, double arg25, double arg26, double arg27, double arg28, double arg29, double arg30, int16_t *arg31, double arg32, double arg33, double arg34, double arg35, double arg36, double arg37, double arg38, double arg39, double arg40, double arg41, double arg42, double arg43, int32_t arg44, double arg45, double arg46, double arg47, double arg48, double arg49, double arg50, double arg51, double arg52, double arg53, double arg54, double arg55, double arg56, uint32_t arg57, int32_t arg58, int32_t *arg59, int32_t *arg60, double arg61, double arg62, double arg63, double arg64, double arg65, double arg66, double arg67, double arg68, double arg69, uint32_t arg70, double arg71, double arg72, uint32_t arg73, double arg74)
  * Evidence  : CFG gate FAIL, structural score 0.667, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,13 @@
  */
 #include "misc.h"
 
-void Hemicube_DrawLightmapSet (int32_t arg1,double *arg2,float *arg3,float *arg4,float *arg5,int32_t arg6 ,int32_t arg7,float arg8,float arg9,float arg10,float arg11,float arg12 ,float arg13,float arg14,float arg15,float arg16,float arg17, float arg18,float arg19,int32_t *arg20,int32_t arg21,uint16_t arg22, uint16_t arg23,int32_t arg24,float arg25,float arg26,float arg27, float arg28,float arg29,float arg30,int16_t *arg31,float arg32, float arg33,float arg34,float arg35,float arg36,float arg37, float arg38,float arg39,float arg40,float arg41,float arg42, float arg43,int32_t arg44,float arg45,float arg46,float arg47, float arg48,float arg49,float arg50,float arg51,float arg52, float arg53,float arg54,float arg55,float arg56,uint32_t arg57, int32_t arg58,int32_t *arg59,int32_t *arg60,float arg61,float arg62,float arg63 ,float arg64,float arg65,float arg66,float arg67,float arg68, float arg69,uint32_t arg70,float arg71,float arg72,uint32_t arg73, float arg74)
+uint32_t Hemicube_DrawLightmapSet(int32_t arg1, double *arg2, float *arg3, float *arg4, float *arg5, int32_t arg6, int32_t arg7, double arg8, double arg9, double arg10, double arg11, double arg12, double arg13, double arg14, double arg15, double arg16, double arg17, double arg18, double arg19, int32_t *arg20, int32_t arg21, uint32_t arg22, uint32_t arg23, int32_t arg24, double arg25, double arg26, double arg27, double arg28, double arg29, double arg30, int16_t *arg31, double arg32, double arg33, double arg34, double arg35, double arg36, double arg37, double arg38, double arg39, double arg40, double arg41, double arg42, double arg43, int32_t arg44, double arg45, double arg46, double arg47, double arg48, double arg49, double arg50, double arg51, double arg52, double arg53, double arg54, double arg55, double arg56, uint32_t arg57, int32_t arg58, int32_t *arg59, int32_t *arg60, double arg61, double arg62, double arg63, double arg64, double arg65, double arg66, double arg67, double arg68, double arg69, uint32_t arg70, double arg71, double arg72, uint32_t arg73, double arg74)
 {
+  uint32_t register0x00000010;
   int32_t iVal1;
   int16_t sVal2;
   uint16_t uVal3;
-  double *dPtr4;
+  double * dPtr4;
   float fVal5;
   float fVal6;
   float fVal7;
@@ -29,16 +30,16 @@ void Hemicube_DrawLightmapSet (int32_t arg1,double *arg2,float *arg3,float *arg4
   uint32_t uVal10;
   uint32_t uVal11;
   uint32_t uVal12;
-  float *fPtr13;
-  float *fPtr14;
+  float * fPtr13;
+  float * fPtr14;
   int32_t iVal15;
-  float *fPtr16;
-  int32_t *ptrVal17;
-  uint32_t *uPtr18;
+  float * fPtr16;
+  int32_t * ptrVal17;
+  uint32_t * uPtr18;
   int32_t iVal19;
-  uint16_t *uPtr20;
-  double *dPtr21;
-  uint32_t *uPtr22;
+  uint16_t * uPtr20;
+  double * dPtr21;
+  uint32_t * uPtr22;
   int32_t iVal23;
   long double fVal24;
   long double fVal25;
@@ -65,7 +66,7 @@ void Hemicube_DrawLightmapSet (int32_t arg1,double *arg2,float *arg3,float *arg4
   float fStack000001d0;
   uint8_t uStack000001f4;
   float afStack_7ffffffc [536870906];
-  int32_t *local_8;
+  int32_t * local_8;
 
   Unresolved_004A54A0();
   arg7 = arg6 * arg7;

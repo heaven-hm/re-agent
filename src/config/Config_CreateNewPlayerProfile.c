@@ -3,7 +3,7 @@
  *
  * Name      : Config_CreateNewPlayerProfile
  * Module    : config
- * Signature : void Config_CreateNewPlayerProfile(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t Config_CreateNewPlayerProfile(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "config.h"
 
-void Config_CreateNewPlayerProfile(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t Config_CreateNewPlayerProfile(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   char cVal1;
   int32_t iVal2;
@@ -27,13 +27,13 @@ void Config_CreateNewPlayerProfile(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
   uint32_t uVal8;
   int32_t iVal9;
   int32_t iVal10;
-  uint32_t *uPtr11;
-  char *cPtr12;
-  uint32_t *uPtr13;
+  uint32_t * uPtr11;
+  char * cPtr12;
+  uint32_t * uPtr13;
   char acStack_20 [8];
   uint32_t stackU_18;
   uint32_t stackU_14;
-  uint8_t *stackUPtr_10;
+  uint8_t * stackUPtr_10;
 
   if (0xf < globalData_00bc2380) {
     acStack_20[0] = '\0';

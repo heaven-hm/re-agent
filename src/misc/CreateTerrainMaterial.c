@@ -3,7 +3,7 @@
  *
  * Name      : CreateTerrainMaterial
  * Module    : misc
- * Signature : void CreateTerrainMaterial(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t CreateTerrainMaterial(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "misc.h"
 
-void CreateTerrainMaterial(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t CreateTerrainMaterial(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   int32_t iVal1;
   uint32_t uVal2;
   float fVal3;
   int32_t iVal4;
-  uint8_t **uPtrPtr5;
-  float *fPtr6;
+  uint8_t ** uPtrPtr5;
+  float * fPtr6;
   long double fVal7;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t * stackPtrArr_18 [6];
 
   iVal1 = Script_GetArgInt(arg3,0);
   uVal2 = Script_GetArgInt(arg3,1);

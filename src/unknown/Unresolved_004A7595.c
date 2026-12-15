@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A7595
  * Module    : unknown
- * Signature : errno_t Unresolved_004A7595(double *arg,char *buffer,size_t sizeInBytes,int32_t format,int32_t precision,int32_t caps)
+ * Signature : errno_t Unresolved_004A7595(double *arg, char *buffer, size_t sizeInBytes, int32_t format, int32_t precision, int32_t caps)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-errno_t Unresolved_004A7595(double *arg,char *buffer,size_t sizeInBytes,int32_t format,int32_t precision,int32_t caps)
+errno_t Unresolved_004A7595(double *arg, char *buffer, size_t sizeInBytes, int32_t format, int32_t precision, int32_t caps)
 {
   errno_t eVar1;
 

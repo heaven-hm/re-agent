@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_SetWalk
  * Module    : human
- * Signature : void HumanAI_SetWalk(int32_t arg1)
+ * Signature : uint32_t HumanAI_SetWalk(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.2, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanAI_SetWalk(int32_t arg1)
+uint32_t HumanAI_SetWalk(int32_t arg1)
 {
   int32_t iVal1;
   char cVal2;

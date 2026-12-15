@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_Init
  * Module    : human
- * Signature : void HumanAI_Init(void)
+ * Signature : uint32_t HumanAI_Init(void)
  * Evidence  : CFG gate PASS, structural score 0.947, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "human.h"
 
-void HumanAI_Init(void)
+uint32_t HumanAI_Init(void)
 {
-  uint8_t *uPtr1;
+  uint8_t * uPtr1;
   uint32_t uVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   int32_t iVal4;
-  uint32_t *uPtr5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr5;
+  uint32_t * uPtr6;
 
   Unresolved_004A54A0();
   Task_GetRootType();

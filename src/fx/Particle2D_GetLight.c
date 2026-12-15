@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_GetLight
  * Module    : fx
- * Signature : void Particle2D_GetLight(int32_t arg1,float *arg2)
+ * Signature : uint32_t Particle2D_GetLight(int32_t arg1, float *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Particle2D_GetLight(int32_t arg1,float *arg2)
+uint32_t Particle2D_GetLight(int32_t arg1, float *arg2)
 {
   float fVal1;
   float fVal2;
@@ -23,7 +23,7 @@ void Particle2D_GetLight(int32_t arg1,float *arg2)
   float fVal4;
   float fVal5;
   int32_t iVal6;
-  int32_t *ptrVal7;
+  int32_t * ptrVal7;
   int32_t iVal8;
   float local_8;
   float local_4;
@@ -45,9 +45,9 @@ void Particle2D_GetLight(int32_t arg1,float *arg2)
       iVal6 = *ptrVal7;
       ptrVal7 = ptrVal7 + 1;
       iVal6 = iVal6 * globalData_00b041f0;
-      fVal1 = fVal1 + *(float *)(iVal6 + 0xc + globalData_00b041e0);
-      fVal2 = fVal2 + *(float *)(iVal6 + 0x10 + globalData_00b041e0);
-      fVal3 = fVal3 + *(float *)(iVal6 + 0x14 + globalData_00b041e0);
+      fVal1 = fVal1 + *(float *)(uintptr_t)(int64_t)((iVal6 + 0xc + globalData_00b041e0));
+      fVal2 = fVal2 + *(float *)(uintptr_t)(int64_t)((iVal6 + 0x10 + globalData_00b041e0));
+      fVal3 = fVal3 + *(float *)(uintptr_t)(int64_t)((iVal6 + 0x14 + globalData_00b041e0));
       iVal8 = iVal8 + -1;
     } while (iVal8 != 0);
     local_8 = fVal2;

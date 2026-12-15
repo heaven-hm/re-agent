@@ -3,7 +3,7 @@
  *
  * Name      : Chunk_GetInfo
  * Module    : chunk
- * Signature : void Chunk_GetInfo(uint32_t *arg1,uint32_t *arg2,int32_t arg3)
+ * Signature : uint32_t Chunk_GetInfo(uint32_t *arg1, uint32_t *arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "chunk.h"
 
-void Chunk_GetInfo(uint32_t *arg1,uint32_t *arg2,int32_t arg3)
+uint32_t Chunk_GetInfo(uint32_t *arg1, uint32_t *arg2, int32_t arg3)
 {
   if (arg3 != 0) {
     if (arg1 != (uint32_t *)0x0) {

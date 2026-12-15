@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_FindCell
  * Module    : fx
- * Signature : double * RainObj_FindCell(int32_t arg1,double *arg2)
+ * Signature : double * RainObj_FindCell(int32_t arg1, double *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-double * RainObj_FindCell(int32_t arg1,double *arg2)
+double * RainObj_FindCell(int32_t arg1, double *arg2)
 {
   float fVal1;
-  double *dPtr2;
+  double * dPtr2;
   int32_t iVal3;
-  double *dPtr4;
-  double *dPtr5;
+  double * dPtr4;
+  double * dPtr5;
   int32_t iVal6;
   int32_t local_10;
 

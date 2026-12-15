@@ -3,7 +3,7 @@
  *
  * Name      : Display_Close
  * Module    : display
- * Signature : void Display_Close(void)
+ * Signature : uint32_t Display_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "display.h"
 
-void Display_Close(void)
+uint32_t Display_Close(void)
 {
   uint32_t local_8;
   uint32_t local_4;

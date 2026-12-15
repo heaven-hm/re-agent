@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_HitTest
  * Module    : menu
- * Signature : void MenuWindow_HitTest(int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,int32_t arg5, uint32_t *arg6,uint32_t *arg7)
+ * Signature : uint32_t MenuWindow_HitTest(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, int32_t arg5, uint32_t *arg6, uint32_t *arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void MenuWindow_HitTest(int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,int32_t arg5, uint32_t *arg6,uint32_t *arg7)
+uint32_t MenuWindow_HitTest(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, int32_t arg5, uint32_t *arg6, uint32_t *arg7)
 {
   bool bVal1;
   uint8_t uVal2;
-  char *cPtr3;
+  char * cPtr3;
   char cVal4;
   uint8_t uVal5;
   uint8_t uVal6;

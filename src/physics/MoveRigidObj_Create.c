@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Create
  * Module    : physics
- * Signature : void MoveRigidObj_Create(int32_t arg1)
+ * Signature : uint32_t MoveRigidObj_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "physics.h"
 
-void MoveRigidObj_Create(int32_t arg1)
+uint32_t MoveRigidObj_Create(int32_t arg1)
 {
   float fVal1;
   uint32_t uVal2;
-  uint32_t *uPtr3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr3;
+  uint32_t * uPtr4;
   int32_t iVal5;
   long double fVal6;
   uint32_t local_20;

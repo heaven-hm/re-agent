@@ -3,7 +3,7 @@
  *
  * Name      : AreaActivate_Run
  * Module    : world
- * Signature : void AreaActivate_Run(int32_t arg1)
+ * Signature : uint32_t AreaActivate_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "world.h"
 
-void AreaActivate_Run(int32_t arg1)
+uint32_t AreaActivate_Run(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   uint32_t uVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   uint8_t bVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   int32_t stackI_8;
   int32_t stackI_4;
 

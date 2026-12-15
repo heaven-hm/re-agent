@@ -19,10 +19,10 @@ uint32_t Movie_Draw(int32_t *arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
   int32_t iVal4;
   int32_t iVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
 
   ptrVal3 = arg1;
   if (arg1[8] != arg1[7]) {
@@ -44,26 +44,26 @@ uint32_t Movie_Draw(int32_t *arg1)
             if (ptrVal3[iVal1 * 0x1f + 0x75] != -1) {
               iVal4 = ptrVal3[iVal1 * 0x1f + 0x79] + iVal2;
               if (iVal5 < iVal4) {
-                arg1 = (int32_t *)(1.0 - (float)(iVal4 - iVal5) / (float)ptrVal3[iVal1 * 0x1f + 0x79])
+                arg1 = (int32_t *)(uintptr_t)(int64_t)((1.0 - (float)(iVal4 - iVal5) / (float)ptrVal3[iVal1 * 0x1f + 0x79]))
                 ;
               }
             }
             if ((ptrVal3[iVal1 * 0x1f + 0x76] != -1) &&
                (ptrVal3[iVal1 * 0x1f + 0x78] + iVal2 <= iVal5)) {
-              arg1 = (int32_t *)((float)((ptrVal3[iVal1 * 0x1f + 0x7a] - iVal5) +
+              arg1 = (int32_t *)(uintptr_t)(int64_t)(((float)((ptrVal3[iVal1 * 0x1f + 0x7a] - iVal5) +
                                         ptrVal3[iVal1 * 0x1f + 0x78] + iVal2) /
-                               (float)ptrVal3[iVal1 * 0x1f + 0x7a]);
+                               (float)ptrVal3[iVal1 * 0x1f + 0x7a]));
             }
             iVal5 = 0;
             if (0 < ptrVal3[iVal1 * 0x1f + 0x7b]) {
               ptrVal6 = ptrVal3 + iVal1 * 0x1f + 0x88;
               do {
                 *(float *)(*ptrVal6 + 0x14) =
-                     (float)arg1 * (float)ptrVal3[iVal1 * 0x1f + 0x7c] * 128.0;
+                     igi_pointer_float(arg1) * (float)ptrVal3[iVal1 * 0x1f + 0x7c] * 128.0;
                 *(float *)(*ptrVal6 + 0x18) =
-                     (float)arg1 * (float)ptrVal3[iVal1 * 0x1f + 0x7d] * 128.0;
+                     igi_pointer_float(arg1) * (float)ptrVal3[iVal1 * 0x1f + 0x7d] * 128.0;
                 *(float *)(*ptrVal6 + 0x1c) =
-                     (float)arg1 * (float)ptrVal3[iVal1 * 0x1f + 0x7e] * 128.0;
+                     igi_pointer_float(arg1) * (float)ptrVal3[iVal1 * 0x1f + 0x7e] * 128.0;
                 *(uint32_t *)(*ptrVal6 + 0x24) = *(uint32_t *)(*ptrVal6 + 0x24) | 0x80000;
                 *(int32_t **)(*ptrVal6 + 0x10) = arg1;
                 Text_DrawAlt(*ptrVal6);

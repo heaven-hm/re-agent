@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_Unregister
  * Module    : localdevice
- * Signature : void LocalDevice_Unregister(void)
+ * Signature : uint32_t LocalDevice_Unregister(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "localdevice.h"
 
-void LocalDevice_Unregister(void)
+uint32_t LocalDevice_Unregister(void)
 {
   uint32_t uVal1;
 

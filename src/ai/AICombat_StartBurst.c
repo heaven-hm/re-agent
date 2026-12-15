@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_StartBurst
  * Module    : ai
- * Signature : void AICombat_StartBurst(int32_t arg1,char arg2)
+ * Signature : uint32_t AICombat_StartBurst(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ai.h"
 
-void AICombat_StartBurst(int32_t arg1,char arg2)
+uint32_t AICombat_StartBurst(int32_t arg1, int32_t arg2)
 {
   float fVal1;
   float fVal2;
@@ -24,8 +24,8 @@ void AICombat_StartBurst(int32_t arg1,char arg2)
   uint32_t uVal5;
   int32_t iVal6;
   int32_t iVal7;
-  uint32_t *uPtr8;
-  uint32_t *uPtr9;
+  uint32_t * uPtr8;
+  uint32_t * uPtr9;
   long double fVal10;
   int32_t local_10;
   uint32_t local_8 [2];
@@ -50,7 +50,7 @@ void AICombat_StartBurst(int32_t arg1,char arg2)
   if (iVal3 < 0) goto label_0048bb81;
   if (2 < iVal3) {
     if (iVal3 == 4) {
-      *(uint32_t *)(arg1 + 0x3e54) = 1;
+      *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e54)) = 1;
       *(uint32_t *)(iVal7 + 0x4d4) = 0x3f800000;
     }
     goto label_0048bb81;
@@ -60,19 +60,19 @@ void AICombat_StartBurst(int32_t arg1,char arg2)
     local_10 = (int32_t)(int64_t)
                     ROUND((float)*(int32_t *)(iVal6 + 0x648) *
                           (float)(fVal10 * (long double)fVal1 + (long double)fVal2));
-    *(int32_t *)(arg1 + 0x3e54) = local_10;
+    *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e54)) = local_10;
     if (local_10 < 1) {
-      *(uint32_t *)(arg1 + 0x3e54) = 1;
+      *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e54)) = 1;
     }
     else if (*(int32_t *)(arg1 + 0x3d4c) < local_10) {
-      *(int32_t *)(arg1 + 0x3e54) = *(int32_t *)(arg1 + 0x3d4c);
+      *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e54)) = *(int32_t *)(arg1 + 0x3d4c);
     }
   }
   else {
-    *(int32_t *)(arg1 + 0x3e54) = iVal3;
+    *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e54)) = iVal3;
   }
-  if (*(int32_t *)(arg1 + 0x3e54) == 0) {
-    *(uint32_t *)(arg1 + 0x3e54) = 1;
+  if (*(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e54)) == 0) {
+    *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e54)) = 1;
   }
   fVal10 = (long double)Vec3d_Distance(arg1 + 0x20,arg1 + 0x3e88);
   if (fVal10 < (long double)0.0) {
@@ -93,14 +93,14 @@ label_0048bb31:
     *(float *)(iVal7 + 0x4d4) = *(float *)(iVal7 + 0x4d4) * 0.5;
   }
 label_0048bb81:
-  *(uint32_t *)(arg1 + 0x3e58) = local_8[0];
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e58)) = local_8[0];
   uVal5 = Flow_GetFrames();
-  *(uint32_t *)(arg1 + 0x3e5c) = uVal5;
-  *(uint32_t *)(arg1 + 0x3e60) = 0;
-  *(uint8_t *)(arg1 + 0x3e6a) = 0;
-  *(uint8_t *)(arg1 + 0x3e69) = 1;
-  uPtr8 = (uint32_t *)(arg1 + 0x3e88);
-  uPtr9 = (uint32_t *)(arg1 + 0x3e70);
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e5c)) = uVal5;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e60)) = 0;
+  *(uint8_t *)(uintptr_t)(int64_t)((arg1 + 0x3e6a)) = 0;
+  *(uint8_t *)(uintptr_t)(int64_t)((arg1 + 0x3e69)) = 1;
+  uPtr8 = (uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e88));
+  uPtr9 = (uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e70));
   for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
     *uPtr9 = *uPtr8;
     uPtr8 = uPtr8 + 1;

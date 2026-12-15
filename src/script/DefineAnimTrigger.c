@@ -3,7 +3,7 @@
  *
  * Name      : DefineAnimTrigger
  * Module    : script
- * Signature : void DefineAnimTrigger(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t DefineAnimTrigger(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-void DefineAnimTrigger(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t DefineAnimTrigger(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   uint32_t uVal1;
   uint16_t uVal2;
@@ -23,8 +23,8 @@ void DefineAnimTrigger(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
   uint32_t uVal4;
   int32_t iVal5;
   int32_t iVal6;
-  uint8_t **uPtrPtr7;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t ** uPtrPtr7;
+  uint8_t * stackPtrArr_18 [6];
 
   uVal1 = arg3;
   uVal3 = Script_GetArgInt(arg3,0);

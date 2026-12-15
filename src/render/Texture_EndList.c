@@ -3,7 +3,7 @@
  *
  * Name      : Texture_EndList
  * Module    : render
- * Signature : void Texture_EndList(void)
+ * Signature : uint32_t Texture_EndList(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void Texture_EndList(void)
+uint32_t Texture_EndList(void)
 {
   if ((CodePointer *)(&globalData_00a94e84)[globalData_00546fa4] != (CodePointer *)0x0) {
     (*(CodePointer *)(&globalData_00a94e84)[globalData_00546fa4])(0);

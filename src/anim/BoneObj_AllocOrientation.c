@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_AllocOrientation
  * Module    : anim
- * Signature : void BoneObj_AllocOrientation(void)
+ * Signature : uint32_t BoneObj_AllocOrientation(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void BoneObj_AllocOrientation(void)
+uint32_t BoneObj_AllocOrientation(void)
 {
   *(int32_t *)(globalData_00a5461c + *(int32_t *)(globalData_00a5460c + globalData_00a54610 * 4) * globalData_00a54618 + globalData_00a54608) =
        globalData_00a54610;

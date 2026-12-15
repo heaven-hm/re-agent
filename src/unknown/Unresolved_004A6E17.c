@@ -20,11 +20,11 @@ int32_t Unresolved_004A6E17(char *arg1)
   uint32_t uVal1;
   uint32_t uVal2;
   uint8_t bVal3;
-  uint32_t *uPtr4;
-  char *cPtr5;
+  uint32_t * uPtr4;
+  char * cPtr5;
   int32_t iVal6;
-  char *cPtr7;
-  char *cPtr8;
+  char * cPtr7;
+  char * cPtr8;
   int32_t iVal9;
   int32_t local_c;
   int32_t local_8;

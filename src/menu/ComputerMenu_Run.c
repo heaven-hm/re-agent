@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMenu_Run
  * Module    : menu
- * Signature : void ComputerMenu_Run(int32_t arg1)
+ * Signature : uint32_t ComputerMenu_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void ComputerMenu_Run(int32_t arg1)
+uint32_t ComputerMenu_Run(int32_t arg1)
 {
   float fVal1;
   uint32_t uVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
   float fVal4;
   float fVal5;
   float fVal6;
@@ -27,7 +27,7 @@ void ComputerMenu_Run(int32_t arg1)
   char cVal8;
   int32_t iVal9;
   int32_t iVal10;
-  uint32_t *uPtr11;
+  uint32_t * uPtr11;
   uint32_t uVal12;
   uint32_t stackU_14;
   uint32_t stackU_c;

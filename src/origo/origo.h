@@ -13,13 +13,13 @@
 extern "C" {
 #endif
 
-void Origo_Changed(int32_t arg1);
-void Origo_Create(int32_t arg1);
-void Origo_Delete(int32_t arg1);
-void Origo_GetBounds(int32_t arg1,uint32_t *arg2);
-void Origo_GetParams(uint32_t arg1,uint32_t *arg2);
-void Origo_Init(void);
-void Origo_Shutdown(void);
+uint32_t Origo_Changed();
+uint32_t Origo_Create();
+uint32_t Origo_Delete();
+uint32_t Origo_GetBounds();
+uint32_t Origo_GetParams();
+uint32_t Origo_Init();
+uint32_t Origo_Shutdown();
 
 #ifdef __cplusplus
 }

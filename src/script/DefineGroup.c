@@ -3,7 +3,7 @@
  *
  * Name      : DefineGroup
  * Module    : script
- * Signature : void DefineGroup(int32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t DefineGroup(int32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "script.h"
 
-void DefineGroup(int32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t DefineGroup(int32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   uint16_t extraOutVar;
   uint32_t uVal1;
   int32_t iVal2;
   int32_t iVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal4;
   int32_t stackI_84;
-  uint8_t *stackUPtr_80;
+  uint8_t * stackUPtr_80;
   uint8_t stackU_7c;
   int32_t aiStack_78 [2];
   double stackD_70;
-  uint8_t *stackUPtr_68;
+  uint8_t * stackUPtr_68;
   uint8_t stackArr_60 [32];
   uint8_t stackU_40;
   uint8_t stackArr_3e [62];

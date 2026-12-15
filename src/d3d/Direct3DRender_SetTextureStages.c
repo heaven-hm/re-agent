@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_SetTextureStages
  * Module    : d3d
- * Signature : void Direct3DRender_SetTextureStages(void)
+ * Signature : uint32_t Direct3DRender_SetTextureStages(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_SetTextureStages(void)
+uint32_t Direct3DRender_SetTextureStages(void)
 {
   (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,0x11,2);
   (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114,0,0x10,2);

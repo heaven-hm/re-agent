@@ -3,7 +3,7 @@
  *
  * Name      : CollMesh_Free
  * Module    : physics
- * Signature : void CollMesh_Free(int32_t arg1)
+ * Signature : uint32_t CollMesh_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "physics.h"
 
-void CollMesh_Free(int32_t arg1)
+uint32_t CollMesh_Free(int32_t arg1)
 {
   Resource_Flush(*(uint32_t *)(arg1 + 0x10));
   List_Remove(arg1);

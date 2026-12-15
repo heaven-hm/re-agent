@@ -3,7 +3,7 @@
  *
  * Name      : Afterburner_Run
  * Module    : afterburner
- * Signature : void Afterburner_Run(float arg1)
+ * Signature : uint32_t Afterburner_Run(double arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "afterburner.h"
 
-void Afterburner_Run(float arg1)
+uint32_t Afterburner_Run(double arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   float fVal2;
   int32_t iVal3;
   uint32_t uVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   long double fVal6;
 
   iVal3 = (int32_t)arg1;
-  if (*(float *)(*(int32_t *)((int32_t)arg1 + 0x130) + 0x720) <= 0.81) {
+  if (*(float *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)arg1 + 0x130) + 0x720)) <= 0.81) {
     fVal2 = 0.0;
   }
   else {
-    fVal2 = (*(float *)(*(int32_t *)((int32_t)arg1 + 0x130) + 0x720) - 0.81) * 2.2727273;
+    fVal2 = (*(float *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)arg1 + 0x130) + 0x720)) - 0.81) * 2.2727273;
   }
-  if (fVal2 != *(float *)((int32_t)arg1 + 0x138)) {
-    *(float *)((int32_t)arg1 + 0x138) = fVal2 * 0.01999998 + *(float *)((int32_t)arg1 + 0x138) * 0.98;
+  if (fVal2 != *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x138))) {
+    *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x138)) = fVal2 * 0.01999998 + *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x138)) * 0.98;
   }
-  arg1 = *(float *)((int32_t)arg1 + 0x138) * 1.4;
+  arg1 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x138)) * 1.4;
   if (arg1 < 1.0) {
     arg1 = 1.0;
   }

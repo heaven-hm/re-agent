@@ -3,7 +3,7 @@
  *
  * Name      : View_ScaleSize
  * Module    : misc
- * Signature : void View_ScaleSize(int32_t arg1,float *arg2,float *arg3,float arg4)
+ * Signature : uint32_t View_ScaleSize(int32_t arg1, float *arg2, float *arg3, double arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void View_ScaleSize(int32_t arg1,float *arg2,float *arg3,float arg4)
+uint32_t View_ScaleSize(int32_t arg1, float *arg2, float *arg3, double arg4)
 {
   *arg2 = *(float *)(arg1 + 0x48) * *arg3 * (1.0 / arg4);
   arg2[1] = *(float *)(arg1 + 0x4c) * arg3[1] * (1.0 / arg4);

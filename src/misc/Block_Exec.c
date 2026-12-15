@@ -3,7 +3,7 @@
  *
  * Name      : Block_Exec
  * Module    : misc
- * Signature : void Block_Exec(int32_t arg1)
+ * Signature : uint32_t Block_Exec(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "misc.h"
 
-void Block_Exec(int32_t arg1)
+uint32_t Block_Exec(int32_t arg1)
 {
-  int32_t *ptrVal1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
+  int32_t * ptrVal1;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
   int32_t iVal4;
-  int32_t *ptrVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal5;
+  int32_t * ptrVal6;
 
   iVal4 = *(int32_t *)(arg1 + 8);
   while (iVal4 - 1U < 7) {
-    switch(iVal4 - 1U) {
-    case 0:
+    switch(igi_float_bits(iVal4 - 1U)) {
+    case 0u:
       ptrVal1 = (int32_t *)**(int32_t **)(arg1 + 0xc);
       ptrVal6 = *(int32_t **)(arg1 + 0xc);
       if (ptrVal1 == (int32_t *)0x0) {
@@ -35,12 +35,12 @@ void Block_Exec(int32_t arg1)
       }
       do {
         ptrVal5 = ptrVal1;
-        Block_Exec(ptrVal6);
+        ((uint32_t (*)())Block_Exec)(ptrVal6);
         ptrVal1 = (int32_t *)*ptrVal5;
         ptrVal6 = ptrVal5;
       } while (ptrVal1 != (int32_t *)0x0);
       return;
-    case 1:
+    case 1065353216u:
       iVal4 = Expr_EvalInt(*(uint32_t *)(arg1 + 0xc));
       if (iVal4 == 0) {
         uPtr2 = *(uint32_t **)(arg1 + 0x14);
@@ -48,7 +48,7 @@ void Block_Exec(int32_t arg1)
             uPtr3 = (uint32_t *)*uPtr3) {
           iVal4 = Expr_EvalInt(uPtr2[3]);
           if (iVal4 != 0) {
-            Block_Exec(uPtr2[4]);
+            ((uint32_t (*)())Block_Exec)(uPtr2[4]);
             return;
           }
           uPtr2 = uPtr3;
@@ -63,21 +63,21 @@ void Block_Exec(int32_t arg1)
       }
       iVal4 = *(int32_t *)(arg1 + 8);
       break;
-    case 2:
+    case 1073741824u:
       goto switchTable_004bfa94_caseD_2;
-    case 3:
+    case 1077936128u:
       iVal4 = Expr_EvalInt(*(uint32_t *)(arg1 + 0xc));
       if (iVal4 == 0) {
         return;
       }
       do {
-        Block_Exec(*(uint32_t *)(arg1 + 0x10));
+        ((uint32_t (*)())Block_Exec)(*(uint32_t *)(arg1 + 0x10));
         iVal4 = Expr_EvalInt(*(uint32_t *)(arg1 + 0xc));
       } while (iVal4 != 0);
       return;
-    case 4:
+    case 1082130432u:
       goto switchTable_004bfa94_caseD_4;
-    case 5:
+    case 1084227584u:
       iVal4 = *(int32_t *)(arg1 + 0xc);
       while( true ) {
         if (iVal4 != 0) {
@@ -85,11 +85,11 @@ void Block_Exec(int32_t arg1)
         }
         if ((*(int32_t *)(arg1 + 0x10) != 0) &&
            (iVal4 = Expr_EvalInt(*(int32_t *)(arg1 + 0x10)), iVal4 == 0)) break;
-        Block_Exec(*(uint32_t *)(arg1 + 0x18));
+        ((uint32_t (*)())Block_Exec)(*(uint32_t *)(arg1 + 0x18));
         iVal4 = *(int32_t *)(arg1 + 0x14);
       }
       return;
-    case 6:
+    case 1086324736u:
       if (*(int32_t *)(arg1 + 0xc) == 0) {
         return;
       }
@@ -104,7 +104,7 @@ switchTable_004bfa94_caseD_2:
   } while( true );
 switchTable_004bfa94_caseD_4:
   do {
-    Block_Exec(*(uint32_t *)(arg1 + 0x10));
+    ((uint32_t (*)())Block_Exec)(*(uint32_t *)(arg1 + 0x10));
     iVal4 = Expr_EvalInt(*(uint32_t *)(arg1 + 0xc));
   } while (iVal4 != 0);
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjSegment_GrowRadius
  * Module    : anim
- * Signature : void SplineObjSegment_GrowRadius(void)
+ * Signature : uint32_t SplineObjSegment_GrowRadius(void)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "anim.h"
 
-void SplineObjSegment_GrowRadius(void)
+uint32_t SplineObjSegment_GrowRadius(void)
 {
   int32_t iVal1;
   float fVal2;
   uint16_t uVal3;
   int32_t iVal4;
-  float *fPtr5;
-  float *fPtr6;
-  int32_t *ptrVal7;
+  float * fPtr5;
+  float * fPtr6;
+  int32_t * ptrVal7;
   int32_t iVal8;
-  uint32_t *uPtr9;
+  uint32_t * uPtr9;
   uint32_t uVal10;
   int32_t iVal11;
   int32_t iVal12;
@@ -37,12 +37,12 @@ void SplineObjSegment_GrowRadius(void)
   if (*(uint16_t *)(iVal4 + 0x14) != 0) {
     iVal11 = *globalData_00a5e3f0 + (uint32_t)*(uint16_t *)(iVal4 + 0x14) * 0x18;
     (&globalData_00a5e374)[globalData_00a5e400] = iVal11;
-    SplineObjSegment_GrowRadius();
+    ((uint32_t (*)())SplineObjSegment_GrowRadius)();
     uVal3 = *(uint16_t *)(iVal11 + 0x16);
     while (uVal3 != 0) {
       iVal11 = *globalData_00a5e3f0 + (uint32_t)uVal3 * 0x18;
       (&globalData_00a5e374)[globalData_00a5e400] = iVal11;
-      SplineObjSegment_GrowRadius();
+      ((uint32_t (*)())SplineObjSegment_GrowRadius)();
       uVal3 = *(uint16_t *)(iVal11 + 0x16);
     }
   }
@@ -52,8 +52,8 @@ void SplineObjSegment_GrowRadius(void)
     iVal8 = globalData_00a5e3ec;
     do {
       iVal12 = 0;
-      iVal1 = *(int32_t *)(globalData_00a5e3f8 + 0x10) + uVal10 * 8;
-      local_c[0] = iVal8 + (uint32_t)*(uint16_t *)(*(int32_t *)(globalData_00a5e3f8 + 0x10) + uVal10 * 8) * 0xc;
+      iVal1 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e3f8 + 0x10)) + uVal10 * 8;
+      local_c[0] = iVal8 + (uint32_t)*(uint16_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00a5e3f8 + 0x10) + uVal10 * 8)) * 0xc;
       local_c[1] = iVal8 + (uint32_t)*(uint16_t *)(iVal1 + 2) * 0xc;
       local_c[2] = iVal8 + (uint32_t)*(uint16_t *)(iVal1 + 4) * 0xc;
       if (0 < iVal11) {

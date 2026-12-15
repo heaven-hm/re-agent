@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_UpdateWeaponInput
  * Module    : human
- * Signature : void HumanPlayer_UpdateWeaponInput(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t HumanPlayer_UpdateWeaponInput(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanPlayer_UpdateWeaponInput(int32_t arg1,int32_t arg2)
+uint32_t HumanPlayer_UpdateWeaponInput(int32_t arg1, int32_t arg2)
 {
   uint32_t uVal1;
   uint32_t uVal2;
@@ -58,7 +58,7 @@ void HumanPlayer_UpdateWeaponInput(int32_t arg1,int32_t arg2)
   if (*(float *)(arg2 + 0x1dc) != 0.0) {
     uVal2 = uVal2 | 0x4000;
   }
-  if (*(float *)(arg2 + 0x1e0) != 0.0) {
+  if (*(float *)(uintptr_t)(int64_t)((arg2 + 0x1e0)) != 0.0) {
     uVal2 = uVal2 | 0x8000;
   }
   if (*(float *)(arg2 + 0x204) != 0.0) {

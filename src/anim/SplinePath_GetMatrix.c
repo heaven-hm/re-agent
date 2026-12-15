@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_GetMatrix
  * Module    : anim
- * Signature : void SplinePath_GetMatrix(int32_t arg1,float *arg2,int32_t arg3,float arg4)
+ * Signature : uint32_t SplinePath_GetMatrix(int32_t arg1, float *arg2, int32_t arg3, double arg4)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "anim.h"
 
-void SplinePath_GetMatrix(int32_t arg1,float *arg2,int32_t arg3,float arg4)
+uint32_t SplinePath_GetMatrix(int32_t arg1, float *arg2, int32_t arg3, double arg4)
 {
   float fVal1;
   float fVal2;
   float fVal3;
   float fVal4;
-  float *fPtr5;
+  float * fPtr5;
   int32_t iVal6;
-  float *fPtr7;
+  float * fPtr7;
   long double fVal8;
   long double fVal9;
   char local_75;
@@ -94,7 +94,7 @@ void SplinePath_GetMatrix(int32_t arg1,float *arg2,int32_t arg3,float arg4)
                     (fVal8 * (long double)local_3c[0] + fVal8 * (long double)local_3c[0]));
   local_8 = (1.0 - (local_3c[0] * local_3c[0] + local_3c[0] * local_3c[0])) -
             (local_3c[1] * local_3c[1] + local_3c[1] * local_3c[1]);
-  fPtr5 = (float *)SplinePath_GetTangent(local_3c,arg1,arg3,arg4);
+  fPtr5 = (float *)(uintptr_t)(int64_t)(SplinePath_GetTangent(local_3c,arg1,arg3,arg4));
   fVal1 = *fPtr5;
   local_64 = fPtr5[1];
   local_60 = fPtr5[2];

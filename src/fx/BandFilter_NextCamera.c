@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_NextCamera
  * Module    : fx
- * Signature : void BandFilter_NextCamera(void)
+ * Signature : uint32_t BandFilter_NextCamera(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void BandFilter_NextCamera(void)
+uint32_t BandFilter_NextCamera(void)
 {
   if (globalData_00543d54 < 9) {
     globalData_00543d54 = globalData_00543d54 + 1;

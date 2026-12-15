@@ -3,7 +3,7 @@
  *
  * Name      : RocketPod_Run
  * Module    : weapon
- * Signature : void RocketPod_Run(int32_t arg1)
+ * Signature : uint32_t RocketPod_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-void RocketPod_Run(int32_t arg1)
+uint32_t RocketPod_Run(int32_t arg1)
 {
   float fVal1;
   float fVal2;
@@ -23,21 +23,21 @@ void RocketPod_Run(int32_t arg1)
   double dVal4;
   double dVal5;
   double dVal6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr7;
   char cVal8;
-  double *dPtr9;
+  double * dPtr9;
   int32_t iVal10;
   uint32_t uVal11;
-  uint32_t *uPtr12;
-  uint32_t *uPtr13;
-  int32_t *ptrVal14;
+  uint32_t * uPtr12;
+  uint32_t * uPtr13;
+  int32_t * ptrVal14;
   long double fVal15;
   int32_t stackI_b8;
   float local_b4;
-  uint32_t *stackUPtr_b0;
+  uint32_t * stackUPtr_b0;
   uint32_t stackU_ac;
-  char *stackCPtr_a8;
-  uint8_t *stackUPtr_a4;
+  char * stackCPtr_a8;
+  uint8_t * stackUPtr_a4;
   double local_64;
   double local_5c;
   double local_54;
@@ -83,7 +83,7 @@ void RocketPod_Run(int32_t arg1)
           ptrVal14 = &stackI_b8;
           for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
             *ptrVal14 = *(uint32_t *)dPtr9;
-            dPtr9 = (double *)((int32_t)dPtr9 + 4);
+            dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
             ptrVal14 = ptrVal14 + 1;
           }
           fVal15 = (long double)Vec3d_YawAngle();
@@ -92,7 +92,7 @@ void RocketPod_Run(int32_t arg1)
             ptrVal14 = &stackI_b8;
             for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
               *ptrVal14 = *(uint32_t *)dPtr9;
-              dPtr9 = (double *)((int32_t)dPtr9 + 4);
+              dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
               ptrVal14 = ptrVal14 + 1;
             }
             fVal15 = (long double)Vec3d_YawAngle();
@@ -102,7 +102,7 @@ void RocketPod_Run(int32_t arg1)
             ptrVal14 = &stackI_b8;
             for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
               *ptrVal14 = *(uint32_t *)dPtr9;
-              dPtr9 = (double *)((int32_t)dPtr9 + 4);
+              dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
               ptrVal14 = ptrVal14 + 1;
             }
             fVal15 = (long double)Vec3d_YawAngle();
@@ -130,7 +130,7 @@ void RocketPod_Run(int32_t arg1)
               for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
                 *(uint32_t *)dPtr9 = *uPtr12;
                 uPtr12 = uPtr12 + 1;
-                dPtr9 = (double *)((int32_t)dPtr9 + 4);
+                dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
               }
               local_64 = (double)(fVal1 * 2048.0 + (float)local_64);
               stackUPtr_a4 = (uint8_t *)0x0;

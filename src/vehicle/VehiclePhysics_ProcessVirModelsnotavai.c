@@ -3,7 +3,7 @@
  *
  * Name      : VehiclePhysics_ProcessVirModelsnotavai
  * Module    : vehicle
- * Signature : void VehiclePhysics_ProcessVirModelsnotavai(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t VehiclePhysics_ProcessVirModelsnotavai(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.167, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "vehicle.h"
 
-void VehiclePhysics_ProcessVirModelsnotavai(int32_t arg1,uint32_t *arg2)
+uint32_t VehiclePhysics_ProcessVirModelsnotavai(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
-  float *fPtr2;
+  float * fPtr2;
   int32_t iVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr5;
+  uint32_t * uPtr6;
   long double fVal7;
 
   iVal3 = VirModel_Find(*arg2);

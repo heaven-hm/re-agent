@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGroup_Find
  * Module    : sound
- * Signature : void SoundDefGroup_Find(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t SoundDefGroup_Find(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "sound.h"
 
-void SoundDefGroup_Find(int32_t arg1,uint32_t *arg2)
+uint32_t SoundDefGroup_Find(int32_t arg1, uint32_t *arg2)
 {
   uint8_t bVal1;
-  int32_t *ptrVal2;
-  uint8_t *bPtr3;
+  int32_t * ptrVal2;
+  uint8_t * bPtr3;
   int32_t iVal4;
   uint32_t uVal5;
-  uint8_t *bPtr6;
-  uint32_t *uPtr7;
+  uint8_t * bPtr6;
+  uint32_t * uPtr7;
   bool bVal8;
 
   if (arg2[1] == 0) {
@@ -69,7 +69,7 @@ label_004eb6ba:
                     (uPtr7,arg2);
         }
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-        uPtr7 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+        uPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
       } while (uPtr7 != (uint32_t *)0x0);
     }
   }

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AE5F3
  * Module    : unknown
- * Signature : void Unresolved_004AE5F3(uint16_t *arg1,uint32_t arg2,int32_t arg3)
+ * Signature : uint32_t Unresolved_004AE5F3(uint16_t *arg1, uint32_t arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "unknown.h"
 
-void Unresolved_004AE5F3(uint16_t *arg1,uint32_t arg2,int32_t arg3)
+uint32_t Unresolved_004AE5F3(uint16_t *arg1, uint32_t arg2, int32_t arg3)
 {
   uint32_t uVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
   uint16_t local_10;
   uint32_t local_e;
   uint16_t stackU_a;
@@ -44,8 +44,8 @@ void Unresolved_004AE5F3(uint16_t *arg1,uint32_t arg2,int32_t arg3)
         uPtr4 = (uint32_t *)(iVal3 + uVal2 * 0xc);
         if (0x7fff < *(uint16_t *)(iVal3 + uVal2 * 0xc)) {
           local_10 = (uint16_t)*uPtr4;
-          igi_subpiece16((const void *)&(local_e), 0) = (uint16_t)((uint32_t)*uPtr4 >> 0x10);
-          igi_subpiece16((const void *)&(local_e), 2) = (uint16_t)uPtr4[1];
+          igi_store_subpiece16((void *)&((__typeof__((const void *)&(local_e))){(const void *)&(local_e)}), 0, (uint16_t)((uint32_t)*uPtr4 >> 0x10));
+          igi_store_subpiece16((void *)&((__typeof__((const void *)&(local_e))){(const void *)&(local_e)}), 2, (uint16_t)uPtr4[1]);
           stackU_a = (uint16_t)((uint32_t)uPtr4[1] >> 0x10);
           stackU_8 = uPtr4[2];
           local_e = ((uint32_t)(((uint64_t)(igi_subpiece16((const void *)&(local_e), 2)) << 16) | ((uint64_t)((uint16_t)local_e) & 0xFFFFULL))) + -1;

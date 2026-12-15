@@ -3,7 +3,7 @@
  *
  * Name      : AllTaskTypes_Close
  * Module    : misc
- * Signature : void AllTaskTypes_Close(void)
+ * Signature : uint32_t AllTaskTypes_Close(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void AllTaskTypes_Close(void)
+uint32_t AllTaskTypes_Close(void)
 {
   AIGraph_Shutdown();
   TaskTypes_Close();

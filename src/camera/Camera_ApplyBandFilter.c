@@ -3,7 +3,7 @@
  *
  * Name      : Camera_ApplyBandFilter
  * Module    : camera
- * Signature : void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t Camera_ApplyBandFilter(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 0.333, confidence 4/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "camera.h"
 
-void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
+uint32_t Camera_ApplyBandFilter(int32_t arg1, int32_t arg2)
 {
   float fVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   float fVal3;
   float fVal4;
   int32_t iVal5;
   uint32_t uVal6;
   int32_t iVal7;
   int32_t iVal8;
-  uint32_t *uPtr9;
-  float *fPtr10;
-  uint32_t *uPtr11;
-  uint32_t *uPtr12;
-  float *fPtr13;
+  uint32_t * uPtr9;
+  float * fPtr10;
+  uint32_t * uPtr11;
+  uint32_t * uPtr12;
+  float * fPtr13;
   long double fVal14;
   long double fVal15;
   long double fVal16;
@@ -37,20 +37,20 @@ void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
   uint32_t stackArr_f0 [7];
   uint32_t stackArr_d4 [5];
   uint32_t stackU_c0;
-  float *stackFPtr_bc;
-  float *stackFPtr_b8;
+  float * stackFPtr_bc;
+  float * stackFPtr_b8;
   float stackF_b4;
   float stackF_a0;
-  float *stackFPtr_9c;
+  float * stackFPtr_9c;
   int32_t stackI_98;
   float stackF_94;
   float stackF_90;
   float stackF_8c;
   float stackF_88;
-  uint32_t *stackUPtr_84;
-  uint32_t *stackUPtr_80;
+  uint32_t * stackUPtr_84;
+  uint32_t * stackUPtr_80;
   float stackF_7c;
-  uint32_t *stackUPtr_78;
+  uint32_t * stackUPtr_78;
   float stackF_74;
   float stackF_70;
   float stackF_6c;
@@ -65,8 +65,8 @@ void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
   float stackF_3c;
   int32_t stackI_38;
   float stackF_34;
-  uint32_t *stackUPtr_30;
-  uint32_t *stackUPtr_2c;
+  uint32_t * stackUPtr_30;
+  uint32_t * stackUPtr_2c;
   float afStack_28 [4];
   float stackF_18;
   float stackF_14;
@@ -80,10 +80,9 @@ void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
       ) && (*ptrVal2 != 0)) {
     iVal7 = *(int32_t *)(*(int32_t *)(*ptrVal2 + 0xc) + 0xc);
     iVal5 = *(int32_t *)(*(int32_t *)(*ptrVal2 + 0xc) + 0xc);
-    stackUPtr_78 = (uint32_t *)
-                 (*(float *)(iVal5 + 0x34) * *(float *)(arg1 + 0x80) +
+    stackUPtr_78 = (uint32_t *)(uintptr_t)(int64_t)((*(float *)(iVal5 + 0x34) * *(float *)(arg1 + 0x80) +
                  *(float *)(arg1 + 0x7c) * *(float *)(iVal5 + 0x30) +
-                 *(float *)(arg1 + 0x84) * *(float *)(iVal5 + 0x38));
+                 *(float *)(arg1 + 0x84) * *(float *)(iVal5 + 0x38)));
     stackF_74 = *(float *)(iVal5 + 0x38) * *(float *)(arg1 + 0x90) +
                 *(float *)(arg1 + 0x88) * *(float *)(iVal5 + 0x30) +
                 *(float *)(iVal5 + 0x34) * *(float *)(arg1 + 0x8c);
@@ -91,13 +90,12 @@ void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
             *(float *)(iVal5 + 0x34) * *(float *)(arg1 + 0x74) +
             *(float *)(iVal5 + 0x38) * *(float *)(arg1 + 0x78) +
             (float)((long double)*(double *)(arg1 + 0x20) - (long double)_globalData_00bcab08);
-    fVal4 = (float)stackUPtr_78 +
+    fVal4 = igi_pointer_float(stackUPtr_78) +
             (float)((long double)*(double *)(arg1 + 0x28) - (long double)_globalData_00bcab10);
     fVal3 = stackF_74 + (float)((long double)*(double *)(arg1 + 0x30) - (long double)_globalData_00bcab18);
     stackF_88 = globalData_00bcaae0 * fVal1 + globalData_00bcaae4 * fVal4 + _globalData_00bcaae8 * fVal3;
-    stackUPtr_84 = (uint32_t *)
-                 (_globalData_00bcaaec * fVal1 + _globalData_00bcaaf0 * fVal4 + _globalData_00bcaaf4 * fVal3);
-    stackUPtr_80 = (uint32_t *)(globalData_00bcaaf8 * fVal1 + globalData_00bcaafc * fVal4 + globalData_00bcab00 * fVal3);
+    stackUPtr_84 = (uint32_t *)(uintptr_t)(int64_t)((_globalData_00bcaaec * fVal1 + _globalData_00bcaaf0 * fVal4 + _globalData_00bcaaf4 * fVal3));
+    stackUPtr_80 = (uint32_t *)(uintptr_t)(int64_t)((globalData_00bcaaf8 * fVal1 + globalData_00bcaafc * fVal4 + globalData_00bcab00 * fVal3));
     if (*(float *)(arg1 + 0x98) <= *(float *)(arg1 + 0x9c)) {
       fVal1 = *(float *)(arg1 + 0x9c);
     }
@@ -113,7 +111,7 @@ void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
     else {
       fVal1 = *(float *)(arg1 + 0x98);
     }
-    stackFPtr_b8 = (float *)(fVal1 * *(float *)(iVal7 + 0x3c));
+    stackFPtr_b8 = (float *)(uintptr_t)(int64_t)((fVal1 * *(float *)(iVal7 + 0x3c)));
     stackF_b4 = 0.0;
     stackFPtr_bc = &stackF_34;
     stackU_c0 = 0x4a175a;
@@ -123,7 +121,7 @@ void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
     stackUPtr_2c = stackUPtr_80;
     iVal5 = Mesh3D_Exclude();
     if ((iVal5 == 0) &&
-       (fVal1 = (float)stackUPtr_2c - (float)stackFPtr_9c, fVal1 <= *(float *)(arg2 + 8))) {
+       (fVal1 = igi_pointer_float(stackUPtr_2c) - igi_pointer_float(stackFPtr_9c), fVal1 <= *(float *)(arg2 + 8))) {
       if (*(int32_t *)(iVal7 + 0x20) == 0) {
         fVal14 = (long double)*(double *)(arg1 + 0x20) - (long double)_globalData_00bcab08;
         fVal15 = (long double)*(double *)(arg1 + 0x28) - (long double)_globalData_00bcab10;
@@ -132,9 +130,8 @@ void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
         stackF_a0 = *(float *)(arg2 + 8);
         stackF_7c = (float)(fVal14 * (long double)globalData_00bcaae0 +
                            fVal15 * (long double)globalData_00bcaae4 + fVal16 * (long double)_globalData_00bcaae8);
-        stackUPtr_78 = (uint32_t *)
-                     (float)(fVal14 * (long double)_globalData_00bcaaec +
-                            fVal15 * (long double)_globalData_00bcaaf0 + fVal16 * (long double)_globalData_00bcaaf4);
+        stackUPtr_78 = (uint32_t *)(uintptr_t)(int64_t)((float)(fVal14 * (long double)_globalData_00bcaaec +
+                            fVal15 * (long double)_globalData_00bcaaf0 + fVal16 * (long double)_globalData_00bcaaf4));
         stackF_74 = (float)(fVal14 * (long double)globalData_00bcaaf8 +
                            fVal15 * (long double)globalData_00bcaafc + fVal16 * (long double)globalData_00bcab00);
         afStack_28[0] =
@@ -188,14 +185,12 @@ void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
           uPtr9 = &globalData_007af200;
           do {
             stackF_88 = afStack_5c[1] * fPtr10[1] + afStack_5c[2] * fPtr10[2] + fVal3 * *fPtr10;
-            stackUPtr_84 = (uint32_t *)
-                         (stackF_4c * fPtr10[1] + stackF_48 * fPtr10[2] + afStack_5c[3] * *fPtr10
-                         );
-            stackUPtr_80 = (uint32_t *)
-                         (stackF_40 * fPtr10[1] + stackF_3c * fPtr10[2] + stackF_44 * *fPtr10);
+            stackUPtr_84 = (uint32_t *)(uintptr_t)(int64_t)((stackF_4c * fPtr10[1] + stackF_48 * fPtr10[2] + afStack_5c[3] * *fPtr10
+                         ));
+            stackUPtr_80 = (uint32_t *)(uintptr_t)(int64_t)((stackF_40 * fPtr10[1] + stackF_3c * fPtr10[2] + stackF_44 * *fPtr10));
             stackF_94 = stackF_88 + stackF_7c;
-            stackF_90 = (float)stackUPtr_84 + (float)stackUPtr_78;
-            stackF_8c = (float)stackUPtr_80 + stackF_74;
+            stackF_90 = igi_pointer_float(stackUPtr_84) + igi_pointer_float(stackUPtr_78);
+            stackF_8c = igi_pointer_float(stackUPtr_80) + stackF_74;
             if (stackF_8c < stackF_60) {
               uVal6 = 0x10;
             }
@@ -222,7 +217,7 @@ void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
             if ((uVal6 == 0) && (stackF_8c < stackF_a0)) {
               stackF_a0 = stackF_8c;
             }
-            stackFPtr_9c = (float *)((int32_t)stackFPtr_9c + 1);
+            stackFPtr_9c = (float *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_9c + 1));
             fPtr10 = fPtr10 + 8;
             uPtr9 = uPtr9 + 7;
           } while ((int32_t)stackFPtr_9c < *(int32_t *)(stackI_98 + 0xc));
@@ -235,9 +230,9 @@ void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
             stackI_98 = 0;
             if (*(uint16_t *)(stackFPtr_9c + 3) / 3 != 0) {
               do {
-                uVal6 = (uint32_t)*(uint16_t *)((int32_t)stackFPtr_9c + 0x12);
+                uVal6 = (uint32_t)*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_9c + 0x12));
                 iVal7 = *(uint16_t *)fPtr10 + uVal6;
-                iVal5 = *(uint16_t *)((int32_t)fPtr10 + 2) + uVal6;
+                iVal5 = *(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr10 + 2)) + uVal6;
                 iVal8 = *(uint16_t *)(fPtr10 + 1) + uVal6;
                 stackUPtr_78 = &globalData_007af1e8 + iVal5 * 7;
                 if (((((&globalData_007af200)[iVal7 * 7] != 0 || (&globalData_007af200)[iVal5 * 7] != 0) ||
@@ -273,11 +268,11 @@ void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
                   Camera_SetFieldOfView();
                 }
                 stackI_98 = stackI_98 + 1;
-                fPtr10 = (float *)((int32_t)fPtr10 + 6);
+                fPtr10 = (float *)(uintptr_t)(int64_t)(((int32_t)fPtr10 + 6));
               } while (stackI_98 < (int32_t)(*(uint16_t *)(stackFPtr_9c + 3) / 3));
             }
-            if (*(uint16_t *)((int32_t)stackFPtr_9c + 0xe) == 0xffff) break;
-            stackFPtr_9c = (float *)((int32_t)stackFPtr_9c + *(uint16_t *)((int32_t)stackFPtr_9c + 0xe) + 0x1c);
+            if (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_9c + 0xe)) == 0xffff) break;
+            stackFPtr_9c = (float *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_9c + *(uint16_t *)((int32_t)stackFPtr_9c + 0xe) + 0x1c));
           }
         }
         *(float *)(arg2 + 8) = stackF_a0;
@@ -290,9 +285,8 @@ void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
         stackF_a0 = *(float *)(arg2 + 8);
         stackF_7c = (float)(fVal14 * (long double)globalData_00bcaae0 +
                            fVal15 * (long double)globalData_00bcaae4 + fVal16 * (long double)_globalData_00bcaae8);
-        stackUPtr_78 = (uint32_t *)
-                     (float)(fVal14 * (long double)_globalData_00bcaaec +
-                            fVal15 * (long double)_globalData_00bcaaf0 + fVal16 * (long double)_globalData_00bcaaf4);
+        stackUPtr_78 = (uint32_t *)(uintptr_t)(int64_t)((float)(fVal14 * (long double)_globalData_00bcaaec +
+                            fVal15 * (long double)_globalData_00bcaaf0 + fVal16 * (long double)_globalData_00bcaaf4));
         stackF_74 = (float)(fVal14 * (long double)globalData_00bcaaf8 +
                            fVal15 * (long double)globalData_00bcaafc + fVal16 * (long double)globalData_00bcab00);
         afStack_5c[0] =
@@ -331,14 +325,12 @@ void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
           do {
             stackF_88 = afStack_5c[0] * *fPtr10 +
                         afStack_5c[1] * fPtr10[1] + afStack_5c[2] * fPtr10[2];
-            stackUPtr_84 = (uint32_t *)
-                         (afStack_5c[3] * *fPtr10 + stackF_4c * fPtr10[1] + stackF_48 * fPtr10[2]
-                         );
-            stackUPtr_80 = (uint32_t *)
-                         (stackF_44 * *fPtr10 + stackF_40 * fPtr10[1] + stackF_3c * fPtr10[2]);
+            stackUPtr_84 = (uint32_t *)(uintptr_t)(int64_t)((afStack_5c[3] * *fPtr10 + stackF_4c * fPtr10[1] + stackF_48 * fPtr10[2]
+                         ));
+            stackUPtr_80 = (uint32_t *)(uintptr_t)(int64_t)((stackF_44 * *fPtr10 + stackF_40 * fPtr10[1] + stackF_3c * fPtr10[2]));
             stackF_94 = stackF_88 + stackF_7c;
-            stackF_90 = (float)stackUPtr_84 + (float)stackUPtr_78;
-            stackF_8c = (float)stackUPtr_80 + stackF_74;
+            stackF_90 = igi_pointer_float(stackUPtr_84) + igi_pointer_float(stackUPtr_78);
+            stackF_8c = igi_pointer_float(stackUPtr_80) + stackF_74;
             if (stackF_8c < stackF_60) {
               uVal6 = 0x10;
             }
@@ -375,7 +367,7 @@ void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
               do {
                 uVal6 = (uint32_t)*(uint16_t *)(fPtr13 + 5);
                 iVal7 = *(uint16_t *)fPtr10 + uVal6;
-                iVal5 = *(uint16_t *)((int32_t)fPtr10 + 2) + uVal6;
+                iVal5 = *(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr10 + 2)) + uVal6;
                 iVal8 = *(uint16_t *)(fPtr10 + 1) + uVal6;
                 stackUPtr_84 = &globalData_008ad068 + iVal5 * 7;
                 stackUPtr_80 = &globalData_008ad068 + iVal8 * 7;
@@ -413,11 +405,11 @@ void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
                   fPtr13 = stackFPtr_9c;
                 }
                 stackI_98 = stackI_98 + 1;
-                fPtr10 = (float *)((int32_t)fPtr10 + 6);
+                fPtr10 = (float *)(uintptr_t)(int64_t)(((int32_t)fPtr10 + 6));
               } while (stackI_98 < (int32_t)(*(uint16_t *)(fPtr13 + 3) / 3));
             }
-            if (*(uint16_t *)((int32_t)fPtr13 + 0xe) == 0xffff) break;
-            stackFPtr_9c = (float *)((int32_t)fPtr13 + *(uint16_t *)((int32_t)fPtr13 + 0xe) + 0x20);
+            if (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr13 + 0xe)) == 0xffff) break;
+            stackFPtr_9c = (float *)(uintptr_t)(int64_t)(((int32_t)fPtr13 + *(uint16_t *)((int32_t)fPtr13 + 0xe) + 0x20));
           }
         }
         *(float *)(arg2 + 8) = stackF_a0;
@@ -426,7 +418,7 @@ void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
           (fPtr10 = *(float **)(*(int32_t *)(arg1 + 0xe8) + 8), *fPtr10 != 0.0)) &&
          (fPtr10 != (float *)0x0)) {
         do {
-          ptrVal2 = (int32_t *)*fPtr10;
+          ptrVal2 = (int32_t *)(uintptr_t)(int64_t)(*fPtr10);
           if (ptrVal2 == (int32_t *)0x0) {
             uVal6 = 0;
           }
@@ -437,15 +429,15 @@ void Camera_ApplyBandFilter(int32_t arg1,int32_t arg2)
           globalData_00afa7e0 = globalData_00afa7e0 + 1;
           stackF_b4 = 6.808546e-39;
           uVal6 = QCube_GetNearClipEvent();
-          if ((CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(fPtr10 + 7)] !=
+          if ((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(fPtr10 + 7)]) !=
               (CodePointer *)0x0) {
             stackF_b4 = (float)arg2;
             stackFPtr_bc = (float *)0x4a2397;
             stackFPtr_b8 = fPtr10;
-            (*(CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(fPtr10 + 7)])();
+            (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(fPtr10 + 7)]))();
           }
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
-          fPtr10 = (float *)(&globalData_00afa6e0)[globalData_00afa7e0];
+          fPtr10 = (float *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
         } while (fPtr10 != (float *)0x0);
         return;
       }

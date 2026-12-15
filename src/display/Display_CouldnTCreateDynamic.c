@@ -3,7 +3,7 @@
  *
  * Name      : Display_CouldnTCreateDynamic
  * Module    : display
- * Signature : void Display_CouldnTCreateDynamic(void)
+ * Signature : uint32_t Display_CouldnTCreateDynamic(void)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "display.h"
 
-void Display_CouldnTCreateDynamic(void)
+uint32_t Display_CouldnTCreateDynamic(void)
 {
   int32_t iVal1;
   uint32_t uVal2;
-  int32_t *piStack_43c;
-  uint32_t **stackUPtrPtr_438;
-  int32_t *piStack_434;
-  char *stackCPtr_430;
-  int32_t *piStack_42c;
-  uint32_t *stackUPtr_428;
-  uint32_t *stackUPtr_424;
+  int32_t * piStack_43c;
+  uint32_t ** stackUPtrPtr_438;
+  int32_t * piStack_434;
+  char * stackCPtr_430;
+  int32_t * piStack_42c;
+  uint32_t * stackUPtr_428;
+  uint32_t * stackUPtr_424;
   int32_t stackI_420;
   uint32_t local_414;
   int32_t local_410 [260];
@@ -73,7 +73,7 @@ void Display_CouldnTCreateDynamic(void)
   stackCPtr_430 = (char *)((-(uint32_t)(globalData_00bcad74 != 0) & 0xfffff800) + 0x10800);
   piStack_434 = (int32_t *)0x10;
   piStack_42c = (int32_t *)0x144;
-  stackUPtr_428 = (uint32_t *)0x3e8;
+  stackUPtr_428 = (uint32_t *)(uintptr_t)(int64_t)(0x3e8);
   iVal1 = (**(CodePointer **)(*globalData_005ca110 + 0x14))(globalData_005ca110,&piStack_434,&globalData_00bcad00,0);
   if (iVal1 == 0) {
     globalData_00bcad04 = 1000;

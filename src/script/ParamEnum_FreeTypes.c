@@ -3,7 +3,7 @@
  *
  * Name      : ParamEnum_FreeTypes
  * Module    : script
- * Signature : void ParamEnum_FreeTypes(void)
+ * Signature : uint32_t ParamEnum_FreeTypes(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-void ParamEnum_FreeTypes(void)
+uint32_t ParamEnum_FreeTypes(void)
 {
   ParamType_Free(globalData_0054e160);
   ParamType_Free(globalData_0054e150);

@@ -3,7 +3,7 @@
  *
  * Name      : Missile_New
  * Module    : vehicle
- * Signature : int32_t Missile_New (uint32_t arg1,int32_t arg2,int32_t arg3,double *arg4,uint32_t *arg5, float arg6,double *arg7,int32_t arg8,char *arg9,uint32_t arg10)
+ * Signature : int32_t Missile_New(uint32_t arg1, int32_t arg2, int32_t arg3, double *arg4, uint32_t *arg5, double arg6, double *arg7, int32_t arg8, char *arg9, uint32_t arg10)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "vehicle.h"
 
-int32_t Missile_New (uint32_t arg1,int32_t arg2,int32_t arg3,double *arg4,uint32_t *arg5, float arg6,double *arg7,int32_t arg8,char *arg9,uint32_t arg10)
+int32_t Missile_New(uint32_t arg1, int32_t arg2, int32_t arg3, double *arg4, uint32_t *arg5, double arg6, double *arg7, int32_t arg8, char *arg9, uint32_t arg10)
 {
-  double *dPtr1;
+  double * dPtr1;
   float fVal2;
   float fVal3;
   double dVal4;
@@ -27,11 +27,11 @@ int32_t Missile_New (uint32_t arg1,int32_t arg2,int32_t arg3,double *arg4,uint32
   int32_t iVal8;
   uint32_t uVal9;
   uint32_t uVal10;
-  uint32_t *uPtr11;
-  char *cPtr12;
-  uint32_t *uPtr13;
-  char *cPtr14;
-  double *dPtr15;
+  uint32_t * uPtr11;
+  char * cPtr12;
+  uint32_t * uPtr13;
+  char * cPtr14;
+  double * dPtr15;
   long double fVal16;
 
   cVal5 = Mem_GetMode();
@@ -140,8 +140,8 @@ int32_t Missile_New (uint32_t arg1,int32_t arg2,int32_t arg3,double *arg4,uint32
     dPtr15 = dPtr1;
     for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
       *(uint32_t *)dPtr15 = *(uint32_t *)arg4;
-      arg4 = (double *)((int32_t)arg4 + 4);
-      dPtr15 = (double *)((int32_t)dPtr15 + 4);
+      arg4 = (double *)(uintptr_t)(int64_t)(((int32_t)arg4 + 4));
+      dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
     }
     *dPtr1 = dVal4 + *dPtr1;
     *(double *)(iVal7 + 0x830) = *(double *)(iVal7 + 0x848) + *(double *)(iVal7 + 0x830);
@@ -152,7 +152,7 @@ int32_t Missile_New (uint32_t arg1,int32_t arg2,int32_t arg3,double *arg4,uint32
       uPtr11 = (uint32_t *)(iVal7 + 0x828);
       for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
         *uPtr11 = *(uint32_t *)arg7;
-        arg7 = (double *)((int32_t)arg7 + 4);
+        arg7 = (double *)(uintptr_t)(int64_t)(((int32_t)arg7 + 4));
         uPtr11 = uPtr11 + 1;
       }
     }

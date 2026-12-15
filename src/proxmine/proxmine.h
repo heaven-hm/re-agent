@@ -13,13 +13,13 @@
 extern "C" {
 #endif
 
-void ProxMine_Close(void);
-void ProxMine_Config(uint32_t arg1,uint32_t *arg2);
-void ProxMine_Create(int32_t arg1,uint32_t arg2);
-void ProxMine_Move(int32_t arg1,uint32_t *arg2);
-void ProxMine_Open(void);
-void ProxMine_ReadArgs(uint32_t arg1,uint32_t *arg2);
-void ProxMine_Use(int32_t arg1,char *arg2);
+uint32_t ProxMine_Close();
+uint32_t ProxMine_Config();
+uint32_t ProxMine_Create();
+uint32_t ProxMine_Move();
+uint32_t ProxMine_Open();
+uint32_t ProxMine_ReadArgs();
+uint32_t ProxMine_Use();
 
 #ifdef __cplusplus
 }

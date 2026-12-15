@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_GetPointMotion
  * Module    : physics
- * Signature : void PhysicsObj_GetPointMotion(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t PhysicsObj_GetPointMotion(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "physics.h"
 
-void PhysicsObj_GetPointMotion(int32_t arg1,uint32_t *arg2)
+uint32_t PhysicsObj_GetPointMotion(int32_t arg1, uint32_t *arg2)
 {
+  uint32_t _local_28;
+  uint32_t _local_20;
+  uint32_t _local_48;
   float fVal1;
   float fVal2;
   float fVal3;
@@ -25,7 +28,7 @@ void PhysicsObj_GetPointMotion(int32_t arg1,uint32_t *arg2)
   float fVal6;
   double dVal7;
   double dVal8;
-  double *dPtr9;
+  double * dPtr9;
   double dVal10;
   double dVal11;
   double dVal12;
@@ -34,8 +37,8 @@ void PhysicsObj_GetPointMotion(int32_t arg1,uint32_t *arg2)
   double dVal15;
   double dVal16;
   int32_t iVal17;
-  float *fPtr18;
-  float *fPtr19;
+  float * fPtr18;
+  float * fPtr19;
   float local_58 [4];
   float local_48;
   float stackF_44;

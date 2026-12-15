@@ -3,7 +3,7 @@
  *
  * Name      : Config_ResetProfiles
  * Module    : config
- * Signature : void Config_ResetProfiles(void)
+ * Signature : uint32_t Config_ResetProfiles(void)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "config.h"
 
-void Config_ResetProfiles(void)
+uint32_t Config_ResetProfiles(void)
 {
-  char *_Str1;
+  char * _Str1;
   int32_t iVal1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
-  uint8_t **_Str2;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
+  uint8_t ** _Str2;
   uint8_t local_18 [24];
 
   globalData_00bc2384 = 0;

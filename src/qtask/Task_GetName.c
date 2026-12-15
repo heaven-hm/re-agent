@@ -3,7 +3,7 @@
  *
  * Name      : Task_GetName
  * Module    : qtask
- * Signature : void Task_GetName(char *arg1,int32_t arg2)
+ * Signature : uint32_t Task_GetName(char *arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "qtask.h"
 
-void Task_GetName(char *arg1,int32_t arg2)
+uint32_t Task_GetName(char *arg1, int32_t arg2)
 {
   char cVal1;
   uint32_t uVal2;
   uint32_t uVal3;
   uint32_t uVal4;
-  char *cPtr5;
-  char *cPtr6;
+  char * cPtr5;
+  char * cPtr6;
   char local_40 [64];
 
   uVal2 = Level_GetNameEvent();

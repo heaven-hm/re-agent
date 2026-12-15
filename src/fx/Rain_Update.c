@@ -3,7 +3,7 @@
  *
  * Name      : Rain_Update
  * Module    : fx
- * Signature : void Rain_Update(int32_t arg1)
+ * Signature : uint32_t Rain_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Rain_Update(int32_t arg1)
+uint32_t Rain_Update(int32_t arg1)
 {
   double dVal1;
   uint32_t uVal2;
@@ -23,12 +23,12 @@ void Rain_Update(int32_t arg1)
   uint32_t uVal4;
   int32_t iVal5;
   int32_t iVal6;
-  double *dPtr7;
-  double *dPtr8;
+  double * dPtr7;
+  double * dPtr8;
   int32_t iVal9;
-  uint32_t *uPtr10;
-  uint32_t *uPtr11;
-  double *dPtr12;
+  uint32_t * uPtr10;
+  uint32_t * uPtr11;
+  double * dPtr12;
   long double fVal13;
   long double fVal14;
   int32_t local_b8;
@@ -63,11 +63,11 @@ void Rain_Update(int32_t arg1)
     dVal1 = *(double *)(arg1 + 0x56b8);
     fVal14 = (long double)Unresolved_004A5C30(ABS(_globalData_00bcab08 - *(double *)(arg1 + 0x56b0)) *
                                           9.178218897432089e-05 * 12.0);
-    igi_subpiece32((const void *)&(local_b0), 0) = (int32_t)(int64_t)ROUND(fVal14);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_b0))){(const void *)&(local_b0)}), 0, (int32_t)(int64_t)ROUND(fVal14));
     local_a4 = igi_subpiece32((const void *)&(local_b0), 0);
     fVal13 = (long double)Unresolved_004A5C30((double)((float)ABS(fVal13 - (long double)dVal1) *
                                                    9.178219e-05 * 12.0));
-    igi_subpiece32((const void *)&(local_b0), 0) = (int32_t)(int64_t)ROUND(fVal13);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_b0))){(const void *)&(local_b0)}), 0, (int32_t)(int64_t)ROUND(fVal13));
     local_a4 = local_a4 + igi_subpiece32((const void *)&(local_b0), 0);
   }
   uPtr10 = &globalData_00bcab08;
@@ -100,47 +100,47 @@ void Rain_Update(int32_t arg1)
       else {
         uVal4 = 0;
       }
-      uVal4 = *(uint32_t *)((int32_t)dPtr8 + 0x1c) & uVal4;
-      *(uint32_t *)((int32_t)dPtr8 + 0x1c) = uVal4;
+      uVal4 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0x1c)) & uVal4;
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0x1c)) = uVal4;
       if ((uVal4 == 0) && (iVal6 = local_a4 + -1, bVal3 = 0 < local_a4, local_a4 = iVal6, bVal3)) {
         local_80 = -*(double *)(arg1 + 0x5698);
         *(uint32_t *)dPtr8 = (uint32_t)local_98;
-        *(uint32_t *)((int32_t)dPtr8 + 4) = igi_subpiece32((const void *)&(local_98), 4);
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4)) = igi_subpiece32((const void *)&(local_98), 4);
         dPtr8[1] = dVal1;
         dPtr8[2] = _globalData_00bcab18 + *(double *)(arg1 + 0x56a0);
         Coll_DropPointsMat(*(uint32_t *)(arg1 + 0x68),local_78,dPtr8,1,&local_80,0xff,0,
                            0xc8000000);
         *(uint32_t *)(dPtr8 + 2) = local_60;
-        *(uint32_t *)((int32_t)dPtr8 + 0x14) = local_5c;
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0x14)) = local_5c;
         dPtr7 = dPtr8;
         dPtr12 = dPtr8 + 0x30;
         for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
           *(uint32_t *)dPtr12 = *(uint32_t *)dPtr7;
-          dPtr7 = (double *)((int32_t)dPtr7 + 4);
-          dPtr12 = (double *)((int32_t)dPtr12 + 4);
+          dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
+          dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
         }
         dPtr7 = dPtr8;
         dPtr12 = dPtr8 + 0x480;
         for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
           *(uint32_t *)dPtr12 = *(uint32_t *)dPtr7;
-          dPtr7 = (double *)((int32_t)dPtr7 + 4);
-          dPtr12 = (double *)((int32_t)dPtr12 + 4);
+          dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
+          dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
         }
-        *(uint32_t *)((int32_t)dPtr8 + 0x1c) = 0x20;
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0x1c)) = 0x20;
         dPtr7 = dPtr8;
         dPtr12 = dPtr8 + 0x4b0;
         for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
           *(uint32_t *)dPtr12 = *(uint32_t *)dPtr7;
-          dPtr7 = (double *)((int32_t)dPtr7 + 4);
-          dPtr12 = (double *)((int32_t)dPtr12 + 4);
+          dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
+          dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
         }
       }
-      uVal2 = *(uint32_t *)((int32_t)dPtr8 + 0x1c);
+      uVal2 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0x1c));
       local_b4 = local_b4 + 1;
       local_b0 = local_b0 + 10895.3603515625;
-      *(uint32_t *)((int32_t)dPtr8 + 0x19c) = uVal2;
-      *(uint32_t *)((int32_t)dPtr8 + 0x241c) = uVal2;
-      *(uint32_t *)((int32_t)dPtr8 + 0x259c) = uVal2;
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0x19c)) = uVal2;
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0x241c)) = uVal2;
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 0x259c)) = uVal2;
       dPtr7 = dPtr8 + 4;
     } while (local_b4 < 0xc);
     local_90 = local_90 + 10895.3603515625;

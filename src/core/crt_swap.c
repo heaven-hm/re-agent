@@ -3,7 +3,7 @@
  *
  * Name      : crt_swap
  * Module    : core
- * Signature : void crt_swap(uint8_t *arg1,uint8_t *arg2,int32_t arg3)
+ * Signature : uint32_t crt_swap(uint8_t *arg1, uint8_t *arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void crt_swap(uint8_t *arg1,uint8_t *arg2,int32_t arg3)
+uint32_t crt_swap(uint8_t *arg1, uint8_t *arg2, int32_t arg3)
 {
   uint8_t uVal1;
 

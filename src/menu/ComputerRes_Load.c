@@ -3,7 +3,7 @@
  *
  * Name      : ComputerRes_Load
  * Module    : menu
- * Signature : void ComputerRes_Load(void)
+ * Signature : uint32_t ComputerRes_Load(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "menu.h"
 
-void ComputerRes_Load(void)
+uint32_t ComputerRes_Load(void)
 {
-  uint8_t *uPtr1;
-  uint32_t *uPtr2;
+  uint8_t * uPtr1;
+  uint32_t * uPtr2;
   uint32_t uVal3;
-  uint32_t *uPtr4;
-  uint8_t **uPtrPtr5;
+  uint32_t * uPtr4;
+  uint8_t ** uPtrPtr5;
 
   uPtr2 = (uint32_t *)ComputerRes_Get();
   uVal3 = Resource_Load(string_COMPUTER_computer_res_0053fd58,0);

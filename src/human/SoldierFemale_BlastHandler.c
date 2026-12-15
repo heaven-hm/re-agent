@@ -3,7 +3,7 @@
  *
  * Name      : SoldierFemale_BlastHandler
  * Module    : human
- * Signature : void SoldierFemale_BlastHandler(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t SoldierFemale_BlastHandler(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void SoldierFemale_BlastHandler(int32_t arg1,int32_t arg2)
+uint32_t SoldierFemale_BlastHandler(int32_t arg1, int32_t arg2)
 {
-  float *fPtr1;
+  float * fPtr1;
   double dVal2;
-  double *dPtr3;
+  double * dPtr3;
   uint32_t uVal4;
   long double fVal5;
   double stackD_30;
@@ -53,7 +53,7 @@ void SoldierFemale_BlastHandler(int32_t arg1,int32_t arg2)
   HumanView_Shake(*(uint32_t *)(arg1 + 0x4ec),(float)(fVal5 * (long double)204.8),
                   (float)(fVal5 * (long double)0.02617994),*(uint32_t *)(arg2 + 0x14));
 label_00455666:
-  *(uint32_t *)(arg1 + 0x2e8) = 0xd;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x2e8)) = 0xd;
   HumanDamage_GetZone(fPtr1,0xd);
   fVal5 = (long double)Game_BlastFalloff(arg2,arg1,(double *)(arg1 + 0x20),
                                      *(float *)(arg1 + 0xa0) * 0.33333334,1);

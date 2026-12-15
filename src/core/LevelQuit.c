@@ -3,7 +3,7 @@
  *
  * Name      : LevelQuit
  * Module    : core
- * Signature : void LevelQuit(void)
+ * Signature : uint32_t LevelQuit(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void LevelQuit(void)
+uint32_t LevelQuit(void)
 {
   char cVal1;
   int32_t iVal2;
@@ -40,7 +40,7 @@ void LevelQuit(void)
   iVal2 = Model_GetDeinitMethod();
   if ((&globalData_00a94e84)[iVal2] != 0) {
     iVal2 = Model_GetDeinitMethod();
-    (*(CodePointer *)(&globalData_00a94e84)[iVal2])(0);
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal2]))(0);
   }
   Level_FreeModels();
   SoundFree(string_MISSION_sounds_00539728);

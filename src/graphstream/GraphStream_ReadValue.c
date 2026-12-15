@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_ReadValue
  * Module    : graphstream
- * Signature : void GraphStream_ReadValue(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t GraphStream_ReadValue(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "graphstream.h"
 
-void GraphStream_ReadValue(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t GraphStream_ReadValue(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   GraphStream_PeekByte(*arg1);
-  switch(arg1[4]) {
-  case 0:
+  switch(igi_float_bits(arg1[4])) {
+  case 0u:
     GraphStream_ReadByte(*arg1,arg2);
     return;
-  case 1:
+  case 1065353216u:
     GraphStream_ReadByte(*arg1,arg2);
     return;
-  case 2:
+  case 1073741824u:
     GraphStream_ReadShort(*arg1,arg2);
     return;
-  case 3:
+  case 1077936128u:
     GraphStream_ReadShort(*arg1,arg2);
     return;
-  case 4:
+  case 1082130432u:
     GraphStream_ReadInt(*arg1,arg2);
     return;
-  case 5:
+  case 1084227584u:
     GraphStream_ReadInt(*arg1,arg2);
     return;
-  case 6:
+  case 1086324736u:
     GraphStream_ReadFloat(*arg1,arg2);
     return;
-  case 7:
+  case 1088421888u:
     GraphStream_ReadDouble(*arg1,arg2);
     return;
-  case 8:
+  case 1090519040u:
     GraphStream_ReadVec3d(*arg1,arg2);
     return;
-  case 9:
+  case 1091567616u:
     GraphStream_ReadString(*arg1,arg2,arg3);
     return;
-  case 10:
+  case 1092616192u:
     GraphStream_ReadBlob(*arg1,arg2,arg3);
   }
   return;

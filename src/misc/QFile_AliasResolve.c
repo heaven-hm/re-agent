@@ -3,7 +3,7 @@
  *
  * Name      : QFile_AliasResolve
  * Module    : misc
- * Signature : int32_t QFile_AliasResolve(char *arg1,char *arg2,int32_t arg3)
+ * Signature : int32_t QFile_AliasResolve(char *arg1, char *arg2, int32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 0.333, confidence 4/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "misc.h"
 
-int32_t QFile_AliasResolve(char *arg1,char *arg2,int32_t arg3)
+int32_t QFile_AliasResolve(char *arg1, char *arg2, int32_t arg3)
 {
   char cVal1;
   int32_t iVal2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  char *cPtr6;
+  char * cPtr6;
   int32_t iVal7;
-  char *cPtr8;
-  char *cPtr9;
+  char * cPtr8;
+  char * cPtr9;
   int32_t local_4;
 
   iVal7 = 0;

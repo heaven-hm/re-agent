@@ -18,11 +18,11 @@
 int32_t Parse_Keyword(int32_t arg1)
 {
   uint8_t bVal1;
-  uint8_t *bPtr2;
+  uint8_t * bPtr2;
   int32_t iVal3;
-  uint8_t *bPtr4;
-  uint8_t *bPtr5;
-  char *cPtr6;
+  uint8_t * bPtr4;
+  uint8_t * bPtr5;
+  char * cPtr6;
   bool bVal7;
 
   bPtr4 = *(uint8_t **)(arg1 + 0x1c);

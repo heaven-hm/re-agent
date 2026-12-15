@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_SetupLighting
  * Module    : render
- * Signature : void TerrainMesh_SetupLighting(int32_t arg1)
+ * Signature : uint32_t TerrainMesh_SetupLighting(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void TerrainMesh_SetupLighting(int32_t arg1)
+uint32_t TerrainMesh_SetupLighting(int32_t arg1)
 {
   float fVal1;
   float fVal2;
@@ -23,10 +23,10 @@ void TerrainMesh_SetupLighting(int32_t arg1)
   float fVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  float *fPtr7;
+  float * fPtr7;
   uint32_t uVal8;
-  float *fPtr9;
-  uint32_t *uPtr10;
+  float * fPtr9;
+  uint32_t * uPtr10;
   uint8_t bVal11;
   int32_t iVal12;
   uint32_t local_414;
@@ -34,7 +34,7 @@ void TerrainMesh_SetupLighting(int32_t arg1)
 
   if (globalData_00b041e8 != 0) {
     fVal4 = 0.0;
-    fPtr9 = (float *)(*globalData_00b041e4 * globalData_00b041f0 + 0xc + globalData_00b041e0);
+    fPtr9 = (float *)(uintptr_t)(int64_t)((*globalData_00b041e4 * globalData_00b041f0 + 0xc + globalData_00b041e0));
     iVal12 = 0x100;
     fVal1 = *fPtr9;
     fVal2 = fPtr9[1];

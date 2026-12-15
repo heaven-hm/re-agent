@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_New
  * Module    : qtask
- * Signature : uint32_t TaskType_New(uint32_t arg1,uint32_t arg2,uint16_t arg3,int32_t arg4)
+ * Signature : uint32_t TaskType_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "qtask.h"
 
-uint32_t TaskType_New(uint32_t arg1,uint32_t arg2,uint16_t arg3,int32_t arg4)
+uint32_t TaskType_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, int32_t arg4)
 {
   uint32_t uVal1;
-  char *cPtr2;
-  uint32_t *uPtr3;
+  char * cPtr2;
+  uint32_t * uPtr3;
   uint16_t extraOutVar;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
   uint16_t extraOutVar00;
   int32_t iVal5;
   int32_t iVal6;

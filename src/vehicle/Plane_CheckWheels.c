@@ -3,7 +3,7 @@
  *
  * Name      : Plane_CheckWheels
  * Module    : vehicle
- * Signature : void Plane_CheckWheels(int32_t arg1)
+ * Signature : uint32_t Plane_CheckWheels(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-void Plane_CheckWheels(int32_t arg1)
+uint32_t Plane_CheckWheels(int32_t arg1)
 {
   float fVal1;
   float fVal2;
@@ -27,14 +27,14 @@ void Plane_CheckWheels(int32_t arg1)
   uint32_t uVal8;
   int32_t iVal9;
   int32_t iVal10;
-  double *dPtr11;
-  int32_t *ptrVal12;
-  uint32_t *uPtr13;
-  int32_t *ptrVal14;
+  double * dPtr11;
+  int32_t * ptrVal12;
+  uint32_t * uPtr13;
+  int32_t * ptrVal14;
   long double fVal15;
-  double *local_328;
-  float *local_324;
-  double *local_320;
+  double * local_328;
+  float * local_324;
+  double * local_320;
   int32_t local_31c;
   int32_t local_318;
   double local_310;
@@ -67,11 +67,11 @@ void Plane_CheckWheels(int32_t arg1)
     local_31c = 0;
     do {
       if (0x5f < local_31c) break;
-      dPtr11 = (double *)((int32_t)local_2d8 + local_31c);
+      dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)local_2d8 + local_31c));
       Model_GetPoint(dPtr11,iVal9,0);
       *local_324 = (float)*dPtr11;
-      local_324[1] = (float)*(double *)((int32_t)local_2d8 + local_31c + 8);
-      fVal6 = (float)*(double *)((int32_t)local_2d8 + local_31c + 0x10);
+      local_324[1] = (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_2d8 + local_31c + 8));
+      fVal6 = (float)*(double *)(uintptr_t)(int64_t)(((int32_t)local_2d8 + local_31c + 0x10));
       local_324[2] = fVal6;
       local_2ec = *(float *)(iVal9 + 0x70) * *local_324 +
                   *(float *)(iVal9 + 0x7c) * local_324[1] + fVal6 * *(float *)(iVal9 + 0x88);
@@ -88,29 +88,29 @@ void Plane_CheckWheels(int32_t arg1)
       local_324[2] = local_2e4;
       fVal1 = *local_324;
       *(uint32_t *)local_328 = 0;
-      *(uint32_t *)((int32_t)local_328 + 4) = 0xc0c00000;
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)local_328 + 4)) = 0xc0c00000;
       local_318 = local_318 + 1;
       *local_324 = (float)dVal5 + fVal1;
       local_324[1] = (float)*(double *)(iVal9 + 0xf8) + local_324[1];
       local_324[2] = (float)*(double *)(iVal9 + 0x100) + local_324[2];
       *dPtr11 = *(double *)(iVal9 + 0x20) + *dPtr11;
-      *(double *)((int32_t)local_2d8 + local_31c + 8) =
-           *(double *)(iVal9 + 0x28) + *(double *)((int32_t)local_2d8 + local_31c + 8);
-      *(double *)((int32_t)local_2d8 + local_31c + 0x10) =
-           *(double *)(iVal9 + 0x30) + *(double *)((int32_t)local_2d8 + local_31c + 0x10) + 8192.0;
+      *(double *)(uintptr_t)(int64_t)(((int32_t)local_2d8 + local_31c + 8)) =
+           *(double *)(iVal9 + 0x28) + *(double *)(uintptr_t)(int64_t)(((int32_t)local_2d8 + local_31c + 8));
+      *(double *)(uintptr_t)(int64_t)(((int32_t)local_2d8 + local_31c + 0x10)) =
+           *(double *)(iVal9 + 0x30) + *(double *)(uintptr_t)(int64_t)(((int32_t)local_2d8 + local_31c + 0x10)) + 8192.0;
       uPtr13 = (uint32_t *)((int32_t)local_258 + local_31c);
       for (iVal10 = 6; iVal10 != 0; iVal10 = iVal10 + -1) {
         *uPtr13 = *(uint32_t *)dPtr11;
-        dPtr11 = (double *)((int32_t)dPtr11 + 4);
+        dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
         uPtr13 = uPtr13 + 1;
       }
-      *(double *)((int32_t)adStack_248 + local_31c) = *(double *)((int32_t)adStack_248 + local_31c) - 8192.0
+      *(double *)(uintptr_t)(int64_t)(((int32_t)adStack_248 + local_31c)) = *(double *)(uintptr_t)(int64_t)(((int32_t)adStack_248 + local_31c)) - 8192.0
       ;
       local_324 = local_324 + 3;
       *(int32_t *)local_320 = iVal9;
       local_31c = local_31c + 0x18;
       local_328 = local_328 + 1;
-      local_320 = (double *)((int32_t)local_320 + 4);
+      local_320 = (double *)(uintptr_t)(int64_t)(((int32_t)local_320 + 4));
       uVal8 = Gear_GetType();
       iVal9 = Task_FindNext(iVal9,uVal8);
     } while (iVal9 != 0);
@@ -150,7 +150,7 @@ void Plane_CheckWheels(int32_t arg1)
                 }
               }
               local_2f8 = *(float *)local_328;
-              local_2f4 = *(double *)((int32_t)local_328 + 4);
+              local_2f4 = *(double *)(uintptr_t)(int64_t)(((int32_t)local_328 + 4));
               Body_AddForce(arg1 + 0xf0,local_304);
               *(float *)(arg1 + 0x108) =
                    *(float *)(arg1 + 0x108) * *(float *)(arg1 + 0x720) * 0.8;
@@ -163,8 +163,8 @@ void Plane_CheckWheels(int32_t arg1)
           }
           local_320 = local_320 + 1;
           dPtr11 = dPtr11 + 0xe;
-          local_328 = (double *)((int32_t)local_328 + 0xc);
-          local_324 = (float *)((int32_t)local_324 + -1);
+          local_328 = (double *)(uintptr_t)(int64_t)(((int32_t)local_328 + 0xc));
+          local_324 = (float *)(uintptr_t)(int64_t)(((int32_t)local_324 + -1));
         } while (local_324 != (float *)0x0);
         if (bVal7) {
           ptrVal12 = (int32_t *)(arg1 + 0x20);

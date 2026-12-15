@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A892E
  * Module    : unknown
- * Signature : void Unresolved_004A892E(void)
+ * Signature : uint32_t Unresolved_004A892E(void)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A892E(void)
+uint32_t Unresolved_004A892E(void)
 {
   char cVal1;
   int32_t unaffEBP;

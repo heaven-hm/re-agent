@@ -13,13 +13,13 @@
 extern "C" {
 #endif
 
-uint32_t * VirModel_Add(char *arg1);
-int32_t VirModel_Find(char *arg1);
-long double VirModel_GetRadius(int32_t *arg1);
-void VirModel_InitAllLods(void);
-void VirModel_InitLods(int32_t *arg1);
-void VirModel_RestoreCount(void);
-void VirModel_SaveCount(void);
+uint32_t * VirModel_Add();
+int32_t VirModel_Find();
+long double VirModel_GetRadius();
+uint32_t VirModel_InitAllLods();
+uint32_t VirModel_InitLods();
+uint32_t VirModel_RestoreCount();
+uint32_t VirModel_SaveCount();
 
 #ifdef __cplusplus
 }

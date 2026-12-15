@@ -3,7 +3,7 @@
  *
  * Name      : Sector_AddVisible
  * Module    : world
- * Signature : void Sector_AddVisible(float arg1,float *arg2,float *arg3,float arg4)
+ * Signature : uint32_t Sector_AddVisible(double arg1, float *arg2, float *arg3, double arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "world.h"
 
-void Sector_AddVisible(float arg1,float *arg2,float *arg3,float arg4)
+uint32_t Sector_AddVisible(double arg1, float *arg2, float *arg3, double arg4)
 {
   float fVal1;
-  int32_t *ptrVal2;
-  float *fPtr3;
+  int32_t * ptrVal2;
+  float * fPtr3;
   int32_t iVal4;
 
   iVal4 = 0;
   if (0 < globalData_00a5e340) {
     ptrVal2 = globalData_00a5e33c;
     do {
-      fPtr3 = (float *)(*ptrVal2 * globalData_00a5e348 + globalData_00a5e338);
+      fPtr3 = (float *)(uintptr_t)(int64_t)((*ptrVal2 * globalData_00a5e348 + globalData_00a5e338));
       if (fPtr3[6] == arg1) {
         if (*arg2 <= *fPtr3) {
           fVal1 = *arg2;
@@ -60,8 +60,8 @@ void Sector_AddVisible(float arg1,float *arg2,float *arg3,float arg4)
       ptrVal2 = ptrVal2 + 1;
     } while (iVal4 < globalData_00a5e340);
   }
-  fPtr3 = (float *)(globalData_00a5e33c[globalData_00a5e340] * globalData_00a5e348 + globalData_00a5e338);
-  *(int32_t *)(globalData_00a5e34c + (int32_t)fPtr3) = globalData_00a5e340;
+  fPtr3 = (float *)(uintptr_t)(int64_t)((globalData_00a5e33c[globalData_00a5e340] * globalData_00a5e348 + globalData_00a5e338));
+  *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e34c + (int32_t)fPtr3)) = globalData_00a5e340;
   globalData_00a5e340 = globalData_00a5e340 + 1;
   fPtr3[6] = arg1;
   fPtr3[5] = arg4;

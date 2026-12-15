@@ -3,7 +3,7 @@
  *
  * Name      : ParamType_Call
  * Module    : script
- * Signature : void ParamType_Call(uint32_t arg1,int32_t arg2,char arg3,uint32_t arg4)
+ * Signature : uint32_t ParamType_Call(uint32_t arg1, int32_t arg2, int32_t arg3, uint32_t arg4)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-void ParamType_Call(uint32_t arg1,int32_t arg2,char arg3,uint32_t arg4)
+uint32_t ParamType_Call(uint32_t arg1, int32_t arg2, int32_t arg3, uint32_t arg4)
 {
   (**(CodePointer **)(&globalData_00a758e8 + (arg2 * 0x13 + (int32_t)arg3) * 4))(arg1,arg4);
   return;

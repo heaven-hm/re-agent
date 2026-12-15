@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_Init
  * Module    : physics
- * Signature : void PhysicsObj_Init(int32_t arg1)
+ * Signature : uint32_t PhysicsObj_Init(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "physics.h"
 
-void PhysicsObj_Init(int32_t arg1)
+uint32_t PhysicsObj_Init(int32_t arg1)
 {
-  uint8_t *uPtr1;
+  uint8_t * uPtr1;
   int32_t iVal2;
-  uint32_t *uPtr3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr3;
+  uint32_t * uPtr4;
 
   *(uint32_t *)(arg1 + 0x168) = 0;
   *(uint32_t *)(arg1 + 0x170) = 0;

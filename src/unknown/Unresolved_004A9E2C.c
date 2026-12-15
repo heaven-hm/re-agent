@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A9E2C
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A9E2C(int32_t arg1,int32_t arg2,double arg3,double *arg4)
+ * Signature : uint32_t Unresolved_004A9E2C(int32_t arg1, int32_t arg2, double arg3, double *arg4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A9E2C(int32_t arg1,int32_t arg2,double arg3,double *arg4)
+uint32_t Unresolved_004A9E2C(int32_t arg1, int32_t arg2, double arg3, double *arg4)
 {
   double dVal1;
   int32_t iVal2;

@@ -13,13 +13,13 @@
 extern "C" {
 #endif
 
-void Afterburner_Close(void);
-void Afterburner_Create(int32_t arg1,uint32_t *arg2);
-void Afterburner_Draw(int32_t arg1);
-void Afterburner_DrawPrim(int32_t arg1);
-void Afterburner_Init(void);
-void Afterburner_Move(int32_t arg1,uint32_t *arg2);
-void Afterburner_Run(float arg1);
+uint32_t Afterburner_Close();
+uint32_t Afterburner_Create();
+uint32_t Afterburner_Draw();
+uint32_t Afterburner_DrawPrim();
+uint32_t Afterburner_Init();
+uint32_t Afterburner_Move();
+uint32_t Afterburner_Run();
 
 #ifdef __cplusplus
 }

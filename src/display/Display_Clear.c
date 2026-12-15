@@ -3,7 +3,7 @@
  *
  * Name      : Display_Clear
  * Module    : display
- * Signature : void Display_Clear(void)
+ * Signature : uint32_t Display_Clear(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "display.h"
 
-void Display_Clear(void)
+uint32_t Display_Clear(void)
 {
   int32_t iVal1;
 
   if (globalData_005ca02d != '\0') {
     iVal1 = Display_GetClearMethod();
-    (*(CodePointer *)(&globalData_00a94e84)[iVal1])(0);
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal1]))(0);
   }
   return;
 }

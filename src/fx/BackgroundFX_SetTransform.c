@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_SetTransform
  * Module    : fx
- * Signature : void BackgroundFX_SetTransform (float *arg1,float arg2,float arg3,float arg4,float arg5)
+ * Signature : uint32_t BackgroundFX_SetTransform(float *arg1, double arg2, double arg3, double arg4, double arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void BackgroundFX_SetTransform (float *arg1,float arg2,float arg3,float arg4,float arg5)
+uint32_t BackgroundFX_SetTransform(float *arg1, double arg2, double arg3, double arg4, double arg5)
 {
   long double fVal1;
   long double fVal2;

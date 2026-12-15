@@ -13,12 +13,12 @@
 extern "C" {
 #endif
 
-void FlashBang_Close(void);
-void FlashBang_Create(int32_t arg1);
-int32_t FlashBang_Explode(int32_t *arg1,int32_t *arg2,uint32_t arg3,uint32_t arg4);
-uint8_t FlashBang_GetEvent(void);
-void FlashBang_Init(void);
-void FlashBang_Run(int32_t arg1);
+uint32_t FlashBang_Close();
+uint32_t FlashBang_Create();
+int32_t FlashBang_Explode();
+uint8_t FlashBang_GetEvent();
+uint32_t FlashBang_Init();
+uint32_t FlashBang_Run();
 
 #ifdef __cplusplus
 }

@@ -3,7 +3,7 @@
  *
  * Name      : QvmDis_OpCall
  * Module    : qtask
- * Signature : void QvmDis_OpCall(uint32_t *arg1,int32_t *arg2)
+ * Signature : uint32_t QvmDis_OpCall(uint32_t *arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "qtask.h"
 
-void QvmDis_OpCall(uint32_t *arg1,int32_t *arg2)
+uint32_t QvmDis_OpCall(uint32_t *arg1, int32_t *arg2)
 {
   char cVal1;
   int32_t iVal2;
@@ -23,10 +23,10 @@ void QvmDis_OpCall(uint32_t *arg1,int32_t *arg2)
   int32_t iVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  char *cPtr7;
-  uint32_t *uPtr8;
-  char *cPtr9;
-  char *cPtr10;
+  char * cPtr7;
+  uint32_t * uPtr8;
+  char * cPtr9;
+  char * cPtr10;
   int32_t stackI_22c;
   uint32_t stackU_228;
   char acStack_220 [32];
@@ -37,8 +37,8 @@ void QvmDis_OpCall(uint32_t *arg1,int32_t *arg2)
     *uPtr8 = 0x20202020;
     uPtr8 = uPtr8 + 1;
   }
-  igi_subpiece16((const void *)&(stackU_200), 0) = 0xa0d;
-  igi_subpiece8((const void *)&(stackU_200), 2) = 0x20;
+  igi_store_subpiece16((void *)&((__typeof__((const void *)&(stackU_200))){(const void *)&(stackU_200)}), 0, 0xa0d);
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(stackU_200))){(const void *)&(stackU_200)}), 2, 0x20);
   stackU_228 = 0x200;
   if (arg1[1] + 2 < 0x201) {
     stackU_228 = arg1[1] + 2;

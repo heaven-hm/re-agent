@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_WorldAdd
  * Module    : scameralens
- * Signature : void SCameraLens_WorldAdd(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t SCameraLens_WorldAdd(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "scameralens.h"
 
-void SCameraLens_WorldAdd(int32_t arg1,int32_t arg2)
+uint32_t SCameraLens_WorldAdd(int32_t arg1, int32_t arg2)
 {
   float fVal1;
   int32_t iVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   long double fVal7;
   double stackD_18;
   double stackD_10;
@@ -73,7 +73,7 @@ void SCameraLens_WorldAdd(int32_t arg1,int32_t arg2)
         ;
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr6 != (uint32_t *)0x0);
   }
   return;

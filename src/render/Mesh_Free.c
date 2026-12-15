@@ -3,7 +3,7 @@
  *
  * Name      : Mesh_Free
  * Module    : render
- * Signature : void Mesh_Free(int32_t arg1)
+ * Signature : uint32_t Mesh_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void Mesh_Free(int32_t arg1)
+uint32_t Mesh_Free(int32_t arg1)
 {
   int32_t iVal1;
   uint32_t local_8;
@@ -30,7 +30,7 @@ void Mesh_Free(int32_t arg1)
   iVal1 = Model_GetUnloadMethod();
   if ((&globalData_00a94e84)[iVal1] != 0) {
     iVal1 = Model_GetUnloadMethod();
-    (*(CodePointer *)(&globalData_00a94e84)[iVal1])(&local_8);
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal1]))(&local_8);
   }
   Resource_Flush(*(uint32_t *)(arg1 + 8));
   List_Remove(arg1);

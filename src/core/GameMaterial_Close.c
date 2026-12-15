@@ -3,7 +3,7 @@
  *
  * Name      : GameMaterial_Close
  * Module    : core
- * Signature : void GameMaterial_Close(void)
+ * Signature : uint32_t GameMaterial_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-void GameMaterial_Close(void)
+uint32_t GameMaterial_Close(void)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
 
   ptrVal1 = &globalData_00569470;
   do {

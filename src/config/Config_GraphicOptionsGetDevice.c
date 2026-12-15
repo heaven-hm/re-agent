@@ -3,7 +3,7 @@
  *
  * Name      : Config_GraphicOptionsGetDevice
  * Module    : config
- * Signature : void Config_GraphicOptionsGetDevice(int32_t *arg1)
+ * Signature : uint32_t Config_GraphicOptionsGetDevice(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "config.h"
 
-void Config_GraphicOptionsGetDevice(int32_t *arg1)
+uint32_t Config_GraphicOptionsGetDevice(int32_t *arg1)
 {
   uint8_t bVal1;
   int32_t iVal2;
-  uint8_t *bPtr3;
+  uint8_t * bPtr3;
   int32_t iVal4;
-  uint8_t *bPtr5;
-  int32_t *ptrVal6;
-  uint8_t *bPtr7;
+  uint8_t * bPtr5;
+  int32_t * ptrVal6;
+  uint8_t * bPtr7;
   bool bVal8;
   int32_t aiStack_18 [2];
   double stackD_10;
-  uint8_t *stackUPtr_8;
+  uint8_t * stackUPtr_8;
 
   iVal4 = 0;
   if (0 < globalData_00567c90) {

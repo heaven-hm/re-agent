@@ -3,7 +3,7 @@
  *
  * Name      : TagItem_AddReal32
  * Module    : tagitem
- * Signature : int32_t TagItem_AddReal32(uint32_t arg1,char *arg2,uint32_t arg3)
+ * Signature : int32_t TagItem_AddReal32(uint32_t arg1, char *arg2, uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "tagitem.h"
 
-int32_t TagItem_AddReal32(uint32_t arg1,char *arg2,uint32_t arg3)
+int32_t TagItem_AddReal32(uint32_t arg1, char *arg2, uint32_t arg3)
 {
   char cVal1;
   int32_t iVal2;
   uint32_t uVal3;
   uint32_t uVal4;
-  char *cPtr5;
-  char *cPtr6;
+  char * cPtr5;
+  char * cPtr6;
 
   iVal2 = Task_New(arg1,globalData_00a7a4e0,0);
   uVal3 = 0xffffffff;

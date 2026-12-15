@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_LevelAim
  * Module    : human
- * Signature : void HumanAI_LevelAim(float arg1)
+ * Signature : uint32_t HumanAI_LevelAim(double arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanAI_LevelAim(float arg1)
+uint32_t HumanAI_LevelAim(double arg1)
 {
   float fVal1;
   float fVal2;
@@ -25,10 +25,10 @@ void HumanAI_LevelAim(float arg1)
   iVal3 = (int32_t)arg1;
   fVal4 = (long double)AIView_GetPitch();
   fVal1 = (float)fVal4;
-  fVal2 = -*(float *)((int32_t)arg1 + 0x3ec8);
+  fVal2 = -*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x3ec8));
   if (fVal2 <= fVal1) {
-    if (fVal1 <= *(float *)((int32_t)arg1 + 0x3ec8)) goto label_00451437;
-    fVal2 = *(float *)((int32_t)arg1 + 0x3ec8);
+    if (fVal1 <= *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x3ec8))) goto label_00451437;
+    fVal2 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x3ec8));
   }
   fVal1 = fVal2;
 label_00451437:

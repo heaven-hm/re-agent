@@ -17,5 +17,5 @@
 
 uint32_t MenuManager_GetBackgroundFX(int32_t arg1)
 {
-  return *(uint32_t *)(arg1 + 0x27e0);
+  return *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x27e0));
 }

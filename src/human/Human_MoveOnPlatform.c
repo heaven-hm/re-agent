@@ -3,7 +3,7 @@
  *
  * Name      : Human_MoveOnPlatform
  * Module    : human
- * Signature : void Human_MoveOnPlatform(int32_t arg1)
+ * Signature : uint32_t Human_MoveOnPlatform(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void Human_MoveOnPlatform(int32_t arg1)
+uint32_t Human_MoveOnPlatform(int32_t arg1)
 {
   float fVal1;
   float fVal2;
@@ -25,8 +25,8 @@ void Human_MoveOnPlatform(int32_t arg1)
   float fVal6;
   uint32_t uVal7;
   int32_t iVal8;
-  double *dPtr9;
-  double *dPtr10;
+  double * dPtr9;
+  double * dPtr10;
   double local_30;
   double local_28;
   double local_20;
@@ -63,8 +63,8 @@ void Human_MoveOnPlatform(int32_t arg1)
   dPtr10 = &local_30;
   for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
     *(uint32_t *)dPtr10 = *(uint32_t *)dPtr9;
-    dPtr9 = (double *)((int32_t)dPtr9 + 4);
-    dPtr10 = (double *)((int32_t)dPtr10 + 4);
+    dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
   }
   local_30 = local_18 + *(double *)(iVal4 + 0x20);
   local_28 = local_28 + *(double *)(iVal4 + 0x28);

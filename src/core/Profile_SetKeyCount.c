@@ -3,7 +3,7 @@
  *
  * Name      : Profile_SetKeyCount
  * Module    : core
- * Signature : void Profile_SetKeyCount(uint32_t arg1)
+ * Signature : uint32_t Profile_SetKeyCount(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Profile_SetKeyCount(uint32_t arg1)
+uint32_t Profile_SetKeyCount(uint32_t arg1)
 {
   *(uint32_t *)(&globalData_00bc28bc + globalData_00bc2384 * 0x564) = arg1;
   return;

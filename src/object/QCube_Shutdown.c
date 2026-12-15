@@ -3,7 +3,7 @@
  *
  * Name      : QCube_Shutdown
  * Module    : object
- * Signature : void QCube_Shutdown(void)
+ * Signature : uint32_t QCube_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-void QCube_Shutdown(void)
+uint32_t QCube_Shutdown(void)
 {
   TaskEvent_UnmapSlot(0xf);
   TaskEvent_UnmapSlot(0x10);

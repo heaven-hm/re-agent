@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_ParamsChanged
  * Module    : scameralens
- * Signature : void SCameraLens_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t SCameraLens_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "scameralens.h"
 
-void SCameraLens_ParamsChanged(int32_t arg1)
+uint32_t SCameraLens_ParamsChanged(int32_t arg1)
 {
   float fVal1;
   int32_t iVal2;
   int32_t iVal3;
   uint32_t uVal4;
-  double *dPtr5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
+  double * dPtr5;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
   long double fVal8;
   double stackD_18;
   double stackD_10;
@@ -73,7 +73,7 @@ void SCameraLens_ParamsChanged(int32_t arg1)
   uPtr6 = (uint32_t *)(arg1 + 0x110);
   for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
     *uPtr6 = *(uint32_t *)dPtr5;
-    dPtr5 = (double *)((int32_t)dPtr5 + 4);
+    dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
     uPtr6 = uPtr6 + 1;
   }
   uPtr6 = (uint32_t *)(arg1 + 0x70);

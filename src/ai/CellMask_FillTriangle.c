@@ -3,7 +3,7 @@
  *
  * Name      : CellMask_FillTriangle
  * Module    : ai
- * Signature : void CellMask_FillTriangle (int32_t arg1,float arg2,float arg3,float arg4,float arg5,float arg6, float arg7)
+ * Signature : uint32_t CellMask_FillTriangle(int32_t arg1, double arg2, double arg3, double arg4, double arg5, double arg6, double arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ai.h"
 
-void CellMask_FillTriangle (int32_t arg1,float arg2,float arg3,float arg4,float arg5,float arg6, float arg7)
+uint32_t CellMask_FillTriangle(int32_t arg1, double arg2, double arg3, double arg4, double arg5, double arg6, double arg7)
 {
   float fVal1;
   float fVal2;
@@ -178,12 +178,12 @@ label_004e5839:
         if (local_18 <= local_1c) {
           local_1c = local_18;
         }
-        igi_subpiece32((const void *)&(local_24), 0) = (int32_t)(int64_t)ROUND(local_1c);
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_24))){(const void *)&(local_24)}), 0, (int32_t)(int64_t)ROUND(local_1c));
         iVal4 = (int32_t)local_24;
         if (local_1c <= local_14) {
           local_c = local_14;
         }
-        igi_subpiece32((const void *)&(local_24), 0) = (int32_t)(int64_t)ROUND(local_c);
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_24))){(const void *)&(local_24)}), 0, (int32_t)(int64_t)ROUND(local_c));
         for (; iVal4 <= (int32_t)local_24; iVal4 = iVal4 + 1) {
           if ((-1 < iVal4) && (iVal4 < *(int32_t *)(arg1 + 8))) {
             CellMask_Set(arg1,iVal4,uVal5);

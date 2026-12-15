@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_Create
  * Module    : human
- * Signature : void HumanCamera_Create(int32_t arg1)
+ * Signature : uint32_t HumanCamera_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanCamera_Create(int32_t arg1)
+uint32_t HumanCamera_Create(int32_t arg1)
 {
   long double fVal1;
 

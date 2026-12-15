@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Load
  * Module    : anim
- * Signature : void BoneObj_Load(uint32_t arg1)
+ * Signature : uint32_t BoneObj_Load(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "anim.h"
 
-void BoneObj_Load(uint32_t arg1)
+uint32_t BoneObj_Load(uint32_t arg1)
 {
   uint32_t uVal1;
   uint32_t uVal2;
   int32_t iVal3;
   int32_t iVal4;
   uint32_t uVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
   uint32_t uVal7;
-  uint32_t *uPtr8;
-  uint32_t *uPtr9;
+  uint32_t * uPtr8;
+  uint32_t * uPtr9;
   uint32_t uVal10;
   int32_t iVal11;
   int32_t iVal12;

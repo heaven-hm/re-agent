@@ -3,7 +3,7 @@
  *
  * Name      : Movie_BlitFrame
  * Module    : movie
- * Signature : void Movie_BlitFrame(void)
+ * Signature : uint32_t Movie_BlitFrame(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "movie.h"
 
-void Movie_BlitFrame(void)
+uint32_t Movie_BlitFrame(void)
 {
   uint32_t uVal1;
   int32_t iVal2;
-  int32_t *ptrVal3;
-  char *stackCPtr_4a4;
-  int32_t *piStack_4a0;
-  uint32_t *stackUPtr_49c;
+  int32_t * ptrVal3;
+  char * stackCPtr_4a4;
+  int32_t * piStack_4a0;
+  uint32_t * stackUPtr_49c;
   uint32_t stackU_484;
   uint32_t stackU_480;
   int32_t local_47c [7];

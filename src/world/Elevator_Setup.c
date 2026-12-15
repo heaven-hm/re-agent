@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_Setup
  * Module    : world
- * Signature : void Elevator_Setup(int32_t arg1)
+ * Signature : uint32_t Elevator_Setup(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "world.h"
 
-void Elevator_Setup(int32_t arg1)
+uint32_t Elevator_Setup(int32_t arg1)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   float fVal2;
   float fVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal4;
   uint32_t uVal5;
   bool bVal6;
   int32_t iVal7;
@@ -29,10 +29,10 @@ void Elevator_Setup(int32_t arg1)
   int32_t iVal10;
   uint32_t uVal11;
   uint32_t uVal12;
-  uint32_t *uPtr13;
+  uint32_t * uPtr13;
   int32_t iVal14;
-  uint32_t *uPtr15;
-  uint32_t *uPtr16;
+  uint32_t * uPtr15;
+  uint32_t * uPtr16;
   long double fVal17;
   long double fVal18;
   int32_t stackI_20;
@@ -78,7 +78,7 @@ void Elevator_Setup(int32_t arg1)
       cVal8 = VarString_HasExpr(iVal10);
       if (cVal8 != '\0') {
         fVal18 = (long double)VarString_EvalReal(iVal10,iVal7);
-        igi_subpiece8((const void *)&(stackI_8), 0) = (uint8_t)(int64_t)ROUND(fVal18);
+        igi_store_subpiece8((void *)&((__typeof__((const void *)&(stackI_8))){(const void *)&(stackI_8)}), 0, (uint8_t)(int64_t)ROUND(fVal18));
         *(uint8_t *)(iVal14 + 0x1b0 + iVal7) = (uint8_t)stackI_8;
       }
       iVal14 = iVal14 + 1;

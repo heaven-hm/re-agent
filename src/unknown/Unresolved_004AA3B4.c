@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AA3B4
  * Module    : unknown
- * Signature : void Unresolved_004AA3B4(void)
+ * Signature : uint32_t Unresolved_004AA3B4(void)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "unknown.h"
 
-void Unresolved_004AA3B4(void)
+uint32_t Unresolved_004AA3B4(void)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
 
   uPtr2 = &globalData_00c32320;
   for (iVal1 = 0x40; iVal1 != 0; iVal1 = iVal1 + -1) {

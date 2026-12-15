@@ -3,7 +3,7 @@
  *
  * Name      : Viewport_Init
  * Module    : camera
- * Signature : void Viewport_Init(void)
+ * Signature : uint32_t Viewport_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "camera.h"
 
-void Viewport_Init(void)
+uint32_t Viewport_Init(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   int32_t iVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
 
   uVal1 = Task_GetRootType(0,0);
   uVal1 = TaskType_New(string_ViewportQTask_0054d990,200,uVal1);

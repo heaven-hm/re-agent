@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Unload
  * Module    : core
- * Signature : void Resource_Unload(int32_t arg1)
+ * Signature : uint32_t Resource_Unload(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Resource_Unload(int32_t arg1)
+uint32_t Resource_Unload(int32_t arg1)
 {
   int32_t iVal1;
   int32_t iVal2;

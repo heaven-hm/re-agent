@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_Execute
  * Module    : human
- * Signature : void Soldier_Execute(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t Soldier_Execute(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.267, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void Soldier_Execute(int32_t arg1,int32_t arg2)
+uint32_t Soldier_Execute(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
   int32_t iVal2;
@@ -41,7 +41,7 @@ void Soldier_Execute(int32_t arg1,int32_t arg2)
   Weapon_DeleteAll(iVal3);
   *(uint8_t *)(iVal3 + 0x33d) = 0;
   *(uint8_t *)(iVal3 + 0x696) = 1;
-  iVal1 = *(int32_t *)(iVal3 + 0x2e8);
+  iVal1 = *(int32_t *)(uintptr_t)(int64_t)((iVal3 + 0x2e8));
   iVal6 = HumanDamage_GetZone(iVal6,iVal1);
   if ((iVal2 == 0) || (iVal2 = *(int32_t *)(iVal2 + 0x3ad0), iVal2 == -1)) {
     uVal7 = Game_GetRandom(2);

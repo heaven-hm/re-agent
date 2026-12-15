@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_Changed
  * Module    : anim
- * Signature : void SplineObj_Changed(int32_t arg1,char *arg2)
+ * Signature : uint32_t SplineObj_Changed(int32_t arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-void SplineObj_Changed(int32_t arg1,char *arg2)
+uint32_t SplineObj_Changed(int32_t arg1, char *arg2)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   float fVal2;
   float fVal3;
   float fVal4;
@@ -34,9 +34,9 @@ void SplineObj_Changed(int32_t arg1,char *arg2)
   uint16_t extraOutVar;
   uint32_t uVal14;
   int32_t iVal16;
-  float *fPtr17;
-  float *fPtr18;
-  uint32_t *uPtr19;
+  float * fPtr17;
+  float * fPtr18;
+  uint32_t * uPtr19;
   long double fVal20;
   long double fVal21;
   long double fVal22;
@@ -219,7 +219,7 @@ void SplineObj_Changed(int32_t arg1,char *arg2)
                   (uPtr19,arg2);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr19 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr19 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr19 != (uint32_t *)0x0);
   }
   return;

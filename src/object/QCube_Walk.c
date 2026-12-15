@@ -3,7 +3,7 @@
  *
  * Name      : QCube_Walk
  * Module    : object
- * Signature : void QCube_Walk(int32_t arg1)
+ * Signature : uint32_t QCube_Walk(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-void QCube_Walk(int32_t arg1)
+uint32_t QCube_Walk(int32_t arg1)
 {
   uint8_t bVal1;
   uint16_t uVal2;
@@ -35,55 +35,55 @@ void QCube_Walk(int32_t arg1)
   int32_t iVal16;
   int32_t iVal17;
   uint32_t uVal18;
-  uint32_t *uPtr19;
+  uint32_t * uPtr19;
   uint8_t bVal20;
   uint8_t bVal21;
   uint8_t bVal22;
   uint8_t bVal23;
   uint32_t uVal24;
   int32_t iVal25;
-  uint8_t *bPtr26;
+  uint8_t * bPtr26;
   uint32_t uVal27;
   uint32_t uVal28;
-  float *fPtr29;
+  float * fPtr29;
   uint32_t uVal30;
   int32_t iVal31;
   int32_t iVal32;
   uint32_t uVal33;
-  uint32_t *uPtr34;
+  uint32_t * uPtr34;
   int32_t iVal35;
   uint32_t uVal36;
-  uint32_t *uPtr37;
-  char *cPtr38;
-  float *fPtr39;
+  uint32_t * uPtr37;
+  char * cPtr38;
+  float * fPtr39;
   bool bVal40;
   long double fVal41;
   unkbyte10 Var42;
-  float *local_63c;
+  float * local_63c;
   uint32_t local_638;
   int32_t local_634;
-  float *local_62c;
+  float * local_62c;
   int32_t local_624;
   int32_t local_620;
-  int32_t *local_61c;
-  float *local_618;
+  int32_t * local_61c;
+  float * local_618;
   int32_t local_614;
   int32_t local_610;
   int32_t local_60c;
   int32_t local_608;
   int32_t local_604;
   int32_t local_600;
-  int32_t *local_5fc;
+  int32_t * local_5fc;
   float local_5f8;
   int32_t stackI_5ec;
   float local_5dc;
   uint32_t local_5d8;
   int32_t local_5d4;
-  uint8_t *stackBPtr_5c0;
+  uint8_t * stackBPtr_5c0;
   int32_t local_5bc;
   int32_t stackI_5b4;
-  int32_t *local_5ac;
-  uint32_t *local_5a8;
+  int32_t * local_5ac;
+  uint32_t * local_5a8;
   float local_5a4 [6];
   int32_t local_58c;
   int32_t local_588;
@@ -91,7 +91,7 @@ void QCube_Walk(int32_t arg1)
   int32_t local_580;
   int32_t local_57c;
   int32_t local_578;
-  char *stackCPtr_574;
+  char * stackCPtr_574;
   float local_570 [4];
   float local_560;
   float local_55c;
@@ -199,11 +199,11 @@ void QCube_Walk(int32_t arg1)
     local_5a4[0] = fVal5 * local_570[0] + fVal3 * local_570[1] + fVal6 * local_570[2];
     local_5a4[1] = fVal5 * local_570[3] + fVal3 * local_560 + fVal6 * local_55c;
     local_634 = (int32_t)(int64_t)ROUND(local_5a4[0]);
-    *(int32_t *)((int32_t)local_4e8 + iVal25) = local_634;
+    *(int32_t *)(uintptr_t)(int64_t)(((int32_t)local_4e8 + iVal25)) = local_634;
     local_634 = (int32_t)(int64_t)ROUND(local_5a4[1]);
-    *(int32_t *)((int32_t)local_4e8 + iVal25 + 4) = local_634;
+    *(int32_t *)(uintptr_t)(int64_t)(((int32_t)local_4e8 + iVal25 + 4)) = local_634;
     local_634 = (int32_t)(int64_t)ROUND(fVal5 * local_558 + fVal3 * local_554 + fVal6 * local_550);
-    *(int32_t *)((int32_t)local_4e8 + iVal25 + 8) = local_634;
+    *(int32_t *)(uintptr_t)(int64_t)(((int32_t)local_4e8 + iVal25 + 8)) = local_634;
     iVal25 = iVal16;
   } while (iVal16 < 0x60);
   iVal25 = *(int32_t *)(arg1 + 0xc);
@@ -217,7 +217,7 @@ void QCube_Walk(int32_t arg1)
   local_62c = (float *)0xa;
   local_620 = 0;
   do {
-    uPtr19 = *(uint32_t **)(arg1 + 0x10 + (char)(&globalData_0054843a)[(int32_t)local_62c] * 4);
+    uPtr19 = *(uint32_t **)(uintptr_t)(int64_t)((arg1 + 0x10 + (char)(&globalData_0054843a)[(int32_t)local_62c] * 4));
     if (uPtr19 != (uint32_t *)0x0) {
       uPtr34 = uPtr19;
       uPtr37 = (uint32_t *)((int32_t)&globalData_00a4ef38 + local_620);
@@ -242,12 +242,12 @@ void QCube_Walk(int32_t arg1)
            ((uint8_t)((int32_t)uVal27 >> 6) & 1)) * '\x02' + (char)((int32_t)uVal27 >> 7);
       *(uint32_t **)(&globalData_00a5374c + local_620) = uPtr19;
       local_404 = local_404 | 1 << ((uint8_t)local_62c & 0x1f);
-      *local_63c = (float)(&globalData_00a53740 + local_620);
+      *local_63c = igi_pointer_float((&globalData_00a53740 + local_620));
     }
     local_63c = local_63c + 1;
     local_620 = local_620 + 0x40;
     uVal27 = (int32_t)local_62c - 9;
-    local_62c = (float *)((int32_t)local_62c + 1);
+    local_62c = (float *)(uintptr_t)(int64_t)(((int32_t)local_62c + 1));
   } while (uVal27 < 5);
   local_604 = local_604 - local_4e8[0];
   local_600 = local_600 - local_4e8[1];
@@ -270,7 +270,7 @@ void QCube_Walk(int32_t arg1)
       if ((uVal27 & 2) != 0) {
         local_638 = (int32_t)(uVal27 | 1) >> 4 & 7;
         local_57c = (int32_t)*fPtr29;
-        local_5d8 = (uint32_t)*(uint8_t *)((int32_t)*fPtr29 + 0x18);
+        local_5d8 = (uint32_t)*(uint8_t *)(uintptr_t)(int64_t)(((int32_t)*fPtr29 + 0x18));
       }
       bVal20 = 0;
       globalData_00b12bb8 = 0;
@@ -280,11 +280,11 @@ void QCube_Walk(int32_t arg1)
         local_620 = 5;
         do {
           if ((uVal28 & (uint32_t)local_63c) != 0) {
-            fVal3 = *(float *)((int32_t)*local_62c + 0xc + uVal30 * 4);
+            fVal3 = *(float *)(uintptr_t)(int64_t)(((int32_t)*local_62c + 0xc + uVal30 * 4));
             *local_62c = fVal3;
-            bVal20 = bVal20 | *(uint8_t *)((int32_t)fVal3 + 0x30);
-            if ((*(uint8_t *)((int32_t)fVal3 + 0x38) & 0x80) != 0) {
-              iVal25 = *(int32_t *)((int32_t)fVal3 + 0x2c);
+            bVal20 = bVal20 | *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)fVal3 + 0x30));
+            if ((*(uint8_t *)(uintptr_t)(int64_t)(((int32_t)fVal3 + 0x38)) & 0x80) != 0) {
+              iVal25 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal3 + 0x2c));
               do {
                 if ((*(uint8_t *)(iVal25 + 0x5c) & 0x80) != 0) {
                   (**(CodePointer **)(&globalData_00a9c4e0 + (uint32_t)*(uint16_t *)(iVal25 + 0x1c) * 4))
@@ -293,8 +293,8 @@ void QCube_Walk(int32_t arg1)
                 iVal25 = *(int32_t *)(iVal25 + 0x58);
               } while (iVal25 != 0);
             }
-            if ((*(uint8_t *)((int32_t)fVal3 + 0x38) & 1) != 0) {
-              iVal25 = *(int32_t *)((int32_t)fVal3 + 0x2c);
+            if ((*(uint8_t *)(uintptr_t)(int64_t)(((int32_t)fVal3 + 0x38)) & 1) != 0) {
+              iVal25 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal3 + 0x2c));
               do {
                 if (((*(uint8_t *)(iVal25 + 0x5c) & 1) != 0) && (*(int32_t *)(iVal25 + 0x60) == 0)) {
                   *(int32_t *)(globalData_00b12c58 + 4) = iVal25;
@@ -307,7 +307,7 @@ void QCube_Walk(int32_t arg1)
             }
           }
           local_62c = local_62c + 1;
-          local_63c = (float *)((int32_t)local_63c << 1);
+          local_63c = (float *)(uintptr_t)(int64_t)(((int32_t)local_63c << 1));
           local_620 = local_620 + -1;
         } while (local_620 != 0);
       }
@@ -384,8 +384,8 @@ label_004d1e6a:
                         stackI_5ec = 5;
                         do {
                           if ((((uVal28 & uVal30) != 0) &&
-                              ((*(uint8_t *)((int32_t)*fPtr29 + 0x30) & bVal23) != 0)) &&
-                             (iVal17 = *(int32_t *)((int32_t)local_62c + (int32_t)*fPtr29),
+                              ((*(uint8_t *)(uintptr_t)(int64_t)(((int32_t)*fPtr29 + 0x30)) & bVal23) != 0)) &&
+                             (iVal17 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)local_62c + (int32_t)*fPtr29)),
                              ((*(uint16_t *)(iVal17 + 0x3a) | *(uint16_t *)(iVal17 + 0x38)) & 0x183) !=
                              0)) {
                             local_638 = local_638 | uVal30 << 10;
@@ -499,7 +499,7 @@ label_004d22e6:
         local_5fc = local_5fc + 3;
         bVal23 = bVal23 << 1;
         local_620 = local_620 + 1;
-        local_62c = (float *)((int32_t)local_62c + 4);
+        local_62c = (float *)(uintptr_t)(int64_t)(((int32_t)local_62c + 4));
       } while ((int32_t)local_62c < 0x2c);
     }
     else {
@@ -510,10 +510,10 @@ label_004d22e6:
         do {
           if ((uVal28 & (uint32_t)local_63c) != 0) {
             fVal3 = *local_618;
-            uVal2 = *(uint16_t *)((int32_t)fVal3 + 0x38);
-            *local_618 = *(float *)((int32_t)fVal3 + 8);
+            uVal2 = *(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fVal3 + 0x38));
+            *local_618 = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal3 + 8));
             if ((uVal2 & 0x100) != 0) {
-              iVal25 = *(int32_t *)((int32_t)fVal3 + 0x2c);
+              iVal25 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal3 + 0x2c));
               do {
                 if ((*(uint16_t *)(iVal25 + 0x5c) & 0x100) != 0) {
                   (**(CodePointer **)(&globalData_00a9cae0 + (uint32_t)*(uint16_t *)(iVal25 + 0x1c) * 4))
@@ -522,8 +522,8 @@ label_004d22e6:
                 iVal25 = *(int32_t *)(iVal25 + 0x58);
               } while (iVal25 != 0);
             }
-            if ((*(uint8_t *)((int32_t)fVal3 + 0x38) & 2) != 0) {
-              iVal25 = *(int32_t *)((int32_t)fVal3 + 0x2c);
+            if ((*(uint8_t *)(uintptr_t)(int64_t)(((int32_t)fVal3 + 0x38)) & 2) != 0) {
+              iVal25 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal3 + 0x2c));
               do {
                 if (((*(uint8_t *)(iVal25 + 0x5c) & 2) != 0) && (*(int32_t *)(iVal25 + 0x60) == 0)) {
                   *(int32_t *)(globalData_00b12c58 + 4) = iVal25;
@@ -535,9 +535,9 @@ label_004d22e6:
               } while (iVal25 != 0);
             }
           }
-          local_63c = (float *)((int32_t)local_63c << 1);
+          local_63c = (float *)(uintptr_t)(int64_t)(((int32_t)local_63c << 1));
           local_618 = local_618 + 1;
-          local_62c = (float *)((int32_t)local_62c + -1);
+          local_62c = (float *)(uintptr_t)(int64_t)(((int32_t)local_62c + -1));
         } while (local_62c != (float *)0x0);
       }
       bVal20 = (uint8_t)iVal13;

@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_StartActions
  * Module    : human
- * Signature : void HumanAI_StartActions(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t HumanAI_StartActions(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "human.h"
 
-void HumanAI_StartActions(int32_t arg1,int32_t arg2)
+uint32_t HumanAI_StartActions(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
   bool bVal2;
-  uint32_t *uPtr3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr3;
+  uint32_t * uPtr4;
   int32_t iVal5;
   uint32_t uVal6;
   long double fVal7;

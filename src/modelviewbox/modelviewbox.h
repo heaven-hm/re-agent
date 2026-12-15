@@ -13,15 +13,15 @@
 extern "C" {
 #endif
 
-void ModelViewBox_Activate(int32_t arg1);
-void ModelViewBox_Changed(int32_t arg1,uint32_t arg2);
-void ModelViewBox_Create(int32_t arg1,uint32_t arg2);
-void ModelViewBox_Deactivate(int32_t arg1);
-void ModelViewBox_Delete(int32_t arg1);
-void ModelViewBox_GetParams(uint32_t arg1,uint32_t *arg2);
-void ModelViewBox_Init(void);
-void ModelViewBox_LoadParameters(float arg1);
-void ModelViewBox_Shutdown(void);
+uint32_t ModelViewBox_Activate();
+uint32_t ModelViewBox_Changed();
+uint32_t ModelViewBox_Create();
+uint32_t ModelViewBox_Deactivate();
+uint32_t ModelViewBox_Delete();
+uint32_t ModelViewBox_GetParams();
+uint32_t ModelViewBox_Init();
+uint32_t ModelViewBox_LoadParameters();
+uint32_t ModelViewBox_Shutdown();
 
 #ifdef __cplusplus
 }

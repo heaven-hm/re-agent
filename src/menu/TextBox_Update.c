@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_Update
  * Module    : menu
- * Signature : void TextBox_Update(int32_t arg1)
+ * Signature : uint32_t TextBox_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "menu.h"
 
-void TextBox_Update(int32_t arg1)
+uint32_t TextBox_Update(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   char cVal2;
   uint32_t uVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   int32_t iVal7;
 
   *(uint32_t *)(arg1 + 0x219c) = 0;
@@ -59,7 +59,7 @@ void TextBox_Update(int32_t arg1)
         (*(CodePointer *)(&globalData_00a96ae0)[iVal7 * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])(uPtr6);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr6 != (uint32_t *)0x0);
   }
   return;

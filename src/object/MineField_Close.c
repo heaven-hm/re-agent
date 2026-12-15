@@ -3,7 +3,7 @@
  *
  * Name      : MineField_Close
  * Module    : object
- * Signature : void MineField_Close(void)
+ * Signature : uint32_t MineField_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-void MineField_Close(void)
+uint32_t MineField_Close(void)
 {
   uint16_t extraOutVar;
 

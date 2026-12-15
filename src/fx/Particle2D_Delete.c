@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Delete
  * Module    : fx
- * Signature : void Particle2D_Delete(int32_t arg1)
+ * Signature : uint32_t Particle2D_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Particle2D_Delete(int32_t arg1)
+uint32_t Particle2D_Delete(int32_t arg1)
 {
   Mem_Free(*(uint32_t *)(arg1 + 0x68));
   *(uint32_t *)(arg1 + 0x68) = 0;

@@ -18,7 +18,7 @@
 long double RainDynCubeObj_IsRainingAt(uint32_t arg1)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
 
   ptrVal2 = &globalData_00a76ca4;
   do {

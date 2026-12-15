@@ -3,7 +3,7 @@
  *
  * Name      : AITarget_Add
  * Module    : ai
- * Signature : uint32_t * AITarget_Add(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t * AITarget_Add(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "ai.h"
 
-uint32_t * AITarget_Add(int32_t arg1,int32_t arg2)
+uint32_t * AITarget_Add(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   uint32_t uVal4;
-  uint32_t *uPtr5;
-  char *cPtr6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr5;
+  char * cPtr6;
+  uint32_t * uPtr7;
 
   uPtr3 = (uint32_t *)*globalData_0058a9d8;
   uPtr5 = globalData_0058a9d8;

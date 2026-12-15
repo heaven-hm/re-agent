@@ -27,25 +27,25 @@ uint64_t Unresolved_004A9B8E(void)
 
   fVal1 = ABS(inST0);
   *(uint16_t *)(unaffEBP + -0xa0) =
-       (uint16_t)(_globalData_0054455e < fVal1) << 8 | (uint16_t)(NAN(_globalData_0054455e) || NAN(fVal1)) << 10 |
+       (uint16_t)(_globalData_0054455e < fVal1) << 8 | (uint16_t)(igi_nan_cmp(_globalData_0054455e) || igi_nan_cmp(fVal1)) << 10 |
        (uint16_t)(_globalData_0054455e == fVal1) << 0xe;
   if ((*(uint8_t *)(unaffEBP + -0x9f) & 0x41) == 0) {
     fVal2 = ROUND(inST0);
     fVal1 = (long double)0;
     *(uint16_t *)(unaffEBP + -0xa0) =
-         (uint16_t)(fVal2 < fVal1) << 8 | (uint16_t)(NAN(fVal2) || NAN(fVal1)) << 10 |
+         (uint16_t)(fVal2 < fVal1) << 8 | (uint16_t)(igi_nan_cmp(fVal2) || igi_nan_cmp(fVal1)) << 10 |
          (uint16_t)(fVal2 == fVal1) << 0xe;
     fVal2 = inST0 - fVal2;
     fVal1 = (long double)0;
     *(uint16_t *)(unaffEBP + -0xa0) =
-         (uint16_t)(fVal2 < fVal1) << 8 | (uint16_t)(NAN(fVal2) || NAN(fVal1)) << 10 |
+         (uint16_t)(fVal2 < fVal1) << 8 | (uint16_t)(igi_nan_cmp(fVal2) || igi_nan_cmp(fVal1)) << 10 |
          (uint16_t)(fVal2 == fVal1) << 0xe;
     f2xm1(ABS(fVal2));
     return ((uint64_t)(((uint64_t)(*(uint8_t *)(unaffEBP + -0x9f)) << 32) | ((uint64_t)(inEAX) & 0xFFFFFFFFULL)));
   }
   fVal1 = (long double)0;
   *(uint16_t *)(unaffEBP + -0xa0) =
-       (uint16_t)(inST0 < fVal1) << 8 | (uint16_t)(NAN(inST0) || NAN(fVal1)) << 10 |
+       (uint16_t)(inST0 < fVal1) << 8 | (uint16_t)(igi_nan_cmp(inST0) || igi_nan_cmp(fVal1)) << 10 |
        (uint16_t)(inST0 == fVal1) << 0xe;
   if ((*(uint8_t *)(unaffEBP + -0x9f) & 1) == 0) {
     return ((uint64_t)(((uint64_t)(inDL) << 32) | ((uint64_t)(unaffRetaddr) & 0xFFFFFFFFULL)));

@@ -3,7 +3,7 @@
  *
  * Name      : NoiseQTask_Update
  * Module    : noiseqtask
- * Signature : void NoiseQTask_Update(int32_t arg1)
+ * Signature : uint32_t NoiseQTask_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "noiseqtask.h"
 
-void NoiseQTask_Update(int32_t arg1)
+uint32_t NoiseQTask_Update(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   double dVal2;
   char cVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   long double fVal7;
 
   uPtr6 = *(uint32_t **)(arg1 + 8);

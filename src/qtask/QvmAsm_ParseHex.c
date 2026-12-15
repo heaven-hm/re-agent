@@ -17,7 +17,7 @@
 
 uint32_t QvmAsm_ParseHex(char *arg1)
 {
-  char *cPtr1;
+  char * cPtr1;
   char cVal2;
   uint32_t uVal3;
   int32_t iVal4;

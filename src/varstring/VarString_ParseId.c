@@ -20,7 +20,7 @@ int32_t VarString_ParseId(char *arg1)
   bool bVal1;
   char cVal2;
   int32_t iVal3;
-  char *cPtr4;
+  char * cPtr4;
   int32_t iVal5;
 
   iVal5 = 0;

@@ -17,7 +17,7 @@
 
 int32_t * PatrolRoute_Next(int32_t *arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
 
   ptrVal1 = *(int32_t **)arg1[1];
   if ((((ptrVal1 == (int32_t *)0x0) || (*ptrVal1 == 0)) || (ptrVal1 == (int32_t *)0x0)) &&

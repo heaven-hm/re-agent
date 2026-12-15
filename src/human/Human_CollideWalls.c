@@ -3,7 +3,7 @@
  *
  * Name      : Human_CollideWalls
  * Module    : human
- * Signature : void Human_CollideWalls(int32_t arg1,double *arg2,double *arg3,float *arg4,uint32_t *arg5)
+ * Signature : uint32_t Human_CollideWalls(int32_t arg1, double *arg2, double *arg3, float *arg4, uint32_t *arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void Human_CollideWalls(int32_t arg1,double *arg2,double *arg3,float *arg4,uint32_t *arg5)
+uint32_t Human_CollideWalls(int32_t arg1, double *arg2, double *arg3, float *arg4, uint32_t *arg5)
 {
   double dVal1;
   float fVal2;
@@ -28,10 +28,10 @@ void Human_CollideWalls(int32_t arg1,double *arg2,double *arg3,float *arg4,uint3
   int32_t iVal9;
   int32_t iVal10;
   uint32_t uVal11;
-  float *fPtr12;
-  float *fPtr13;
-  uint32_t *uPtr14;
-  double *dPtr15;
+  float * fPtr12;
+  float * fPtr13;
+  uint32_t * uPtr14;
+  double * dPtr15;
   long double fVal16;
   int32_t local_28c;
   double local_274;
@@ -108,7 +108,7 @@ void Human_CollideWalls(int32_t arg1,double *arg2,double *arg3,float *arg4,uint3
     uPtr14 = local_22c;
     for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
       *uPtr14 = *(uint32_t *)dPtr15;
-      dPtr15 = (double *)((int32_t)dPtr15 + 4);
+      dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
       uPtr14 = uPtr14 + 1;
     }
     local_168 = local_224 * dVal1;
@@ -116,10 +116,10 @@ void Human_CollideWalls(int32_t arg1,double *arg2,double *arg3,float *arg4,uint3
     local_21c = local_21c * dVal1;
     local_28c = local_28c + 1;
     local_204 = (double)(409.6 - fVal2);
-    igi_subpiece32((const void *)&(local_214), 0) = 0;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_214))){(const void *)&(local_214)}), 0, 0);
     local_238 = local_168;
     local_1a0[1] = local_168;
-    igi_subpiece32((const void *)&(local_214), 4) = 0;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_214))){(const void *)&(local_214)}), 4, 0);
     local_20c = 0;
     local_208 = 0;
     local_1a0[2] = (double)(409.6 - fVal2) + local_21c;
@@ -159,11 +159,11 @@ void Human_CollideWalls(int32_t arg1,double *arg2,double *arg3,float *arg4,uint3
            *(double *)((int32_t)local_1c0 + iVal9 + -0x4c) + arg2[1];
       *(double *)((int32_t)local_1c0 + iVal9 + -0x44) =
            arg2[2] + *(double *)((int32_t)local_1c0 + iVal9 + -0x44);
-      *(double *)((int32_t)local_1a0 + iVal9) = *(double *)((int32_t)local_1a0 + iVal9) + *arg2;
-      *(double *)((int32_t)local_1a0 + iVal9 + 8) = *(double *)((int32_t)local_1a0 + iVal9 + 8) + arg2[1]
+      *(double *)(uintptr_t)(int64_t)(((int32_t)local_1a0 + iVal9)) = *(double *)(uintptr_t)(int64_t)(((int32_t)local_1a0 + iVal9)) + *arg2;
+      *(double *)(uintptr_t)(int64_t)(((int32_t)local_1a0 + iVal9 + 8)) = *(double *)(uintptr_t)(int64_t)(((int32_t)local_1a0 + iVal9 + 8)) + arg2[1]
       ;
-      *(double *)((int32_t)local_1a0 + iVal9 + 0x10) =
-           arg2[2] + *(double *)((int32_t)local_1a0 + iVal9 + 0x10);
+      *(double *)(uintptr_t)(int64_t)(((int32_t)local_1a0 + iVal9 + 0x10)) =
+           arg2[2] + *(double *)(uintptr_t)(int64_t)(((int32_t)local_1a0 + iVal9 + 0x10));
       iVal9 = iVal10;
     } while (iVal10 < 0x48);
     local_1a4 = arg1;
@@ -222,7 +222,7 @@ void Human_CollideWalls(int32_t arg1,double *arg2,double *arg3,float *arg4,uint3
           for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
             *(uint32_t *)dPtr15 = *uPtr14;
             uPtr14 = uPtr14 + 1;
-            dPtr15 = (double *)((int32_t)dPtr15 + 4);
+            dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
           }
           arg3[2] = (double)((fVal2 - 409.6) + (float)arg3[2]);
         }
@@ -238,9 +238,9 @@ void Human_CollideWalls(int32_t arg1,double *arg2,double *arg3,float *arg4,uint3
       }
       if (-0.9999 <= fVal3) {
         *(uint32_t *)arg3 = local_70;
-        *(uint32_t *)((int32_t)arg3 + 4) = local_6c;
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 4)) = local_6c;
         *(uint32_t *)(arg3 + 1) = local_68;
-        *(uint32_t *)((int32_t)arg3 + 0xc) = local_64;
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0xc)) = local_64;
         *(uint32_t *)(arg1 + 0x664) = 0;
         *(uint32_t *)(arg1 + 0x668) = 0;
       }
@@ -289,7 +289,7 @@ label_004621ec:
         uPtr14 = local_1c0;
         for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
           *uPtr14 = *(uint32_t *)dPtr15;
-          dPtr15 = (double *)((int32_t)dPtr15 + 4);
+          dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
           uPtr14 = uPtr14 + 1;
         }
         local_1b8 = local_1b8 * dVal1;
@@ -314,9 +314,9 @@ label_004621ec:
     }
     if (10 < local_28c) {
       *(uint32_t *)arg3 = *(uint32_t *)arg2;
-      *(uint32_t *)((int32_t)arg3 + 4) = *(uint32_t *)((int32_t)arg2 + 4);
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 4)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 4));
       *(uint32_t *)(arg3 + 1) = *(uint32_t *)(arg2 + 1);
-      *(uint32_t *)((int32_t)arg3 + 0xc) = *(uint32_t *)((int32_t)arg2 + 0xc);
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0xc)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0xc));
       break;
     }
   } while (bVal6);

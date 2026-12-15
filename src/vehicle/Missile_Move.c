@@ -3,7 +3,7 @@
  *
  * Name      : Missile_Move
  * Module    : vehicle
- * Signature : void Missile_Move(int32_t arg1)
+ * Signature : uint32_t Missile_Move(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "vehicle.h"
 
-void Missile_Move(int32_t arg1)
+uint32_t Missile_Move(int32_t arg1)
 {
   float fVal1;
   int32_t iVal2;
   float fVal3;
   float fVal4;
   float fVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
   uint32_t uVal7;
   uint32_t uVal8;
   int32_t iVal9;
-  float *fPtr10;
-  uint32_t *uPtr11;
-  float *fPtr12;
-  float *fPtr13;
+  float * fPtr10;
+  uint32_t * uPtr11;
+  float * fPtr12;
+  float * fPtr13;
   long double fVal14;
   long double fVal15;
   long double fVal16;
@@ -243,7 +243,7 @@ label_00428d8a:
                     (uPtr11,&local_50);
         }
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-        uPtr11 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+        uPtr11 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
       } while (uPtr11 != (uint32_t *)0x0);
     }
   }

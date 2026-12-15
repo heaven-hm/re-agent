@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5D42
  * Module    : unknown
- * Signature : void Unresolved_004A5D42(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t Unresolved_004A5D42(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A5D42(int32_t arg1,int32_t arg2)
+uint32_t Unresolved_004A5D42(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
   int32_t iVal2;
-  void *pvStack_1c;
-  CodePointer *stackCPtr_18;
+  void * pvStack_1c;
+  CodePointer * stackCPtr_18;
   uint32_t local_14;
   int32_t stackI_10;
 

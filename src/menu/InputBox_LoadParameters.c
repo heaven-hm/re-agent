@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_LoadParameters
  * Module    : menu
- * Signature : void InputBox_LoadParameters(int32_t arg1)
+ * Signature : uint32_t InputBox_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void InputBox_LoadParameters(int32_t arg1)
+uint32_t InputBox_LoadParameters(int32_t arg1)
 {
   char cVal1;
   int32_t iVal2;
@@ -26,13 +26,13 @@ void InputBox_LoadParameters(int32_t arg1)
   int32_t iVal7;
   uint32_t uVal8;
   uint32_t uVal9;
-  char *cPtr10;
+  char * cPtr10;
   float stackF_18c;
   uint32_t stackU_188;
   uint32_t stackU_184;
   uint32_t stackU_180;
   uint32_t stackU_17c;
-  float *stackFPtr_178;
+  float * stackFPtr_178;
   float stackF_174;
   float stackF_170;
   uint32_t stackU_16c;
@@ -133,7 +133,7 @@ void InputBox_LoadParameters(int32_t arg1)
         globalData_00a84a50 = 0;
         globalData_00a84a58 = 0;
         stackF_14c = stackF_170;
-        (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&stackU_188);
+        (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&stackU_188);
       }
     }
   }

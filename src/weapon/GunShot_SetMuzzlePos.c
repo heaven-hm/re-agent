@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_SetMuzzlePos
  * Module    : weapon
- * Signature : void GunShot_SetMuzzlePos(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t GunShot_SetMuzzlePos(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "weapon.h"
 
-void GunShot_SetMuzzlePos(int32_t arg1,uint32_t *arg2)
+uint32_t GunShot_SetMuzzlePos(int32_t arg1, uint32_t *arg2)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
 
   uPtr2 = (uint32_t *)(arg1 + 0x78);
   for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {

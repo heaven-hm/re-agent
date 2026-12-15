@@ -3,7 +3,7 @@
  *
  * Name      : Wheel_Move
  * Module    : vehicle
- * Signature : void Wheel_Move(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t Wheel_Move(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "vehicle.h"
 
-void Wheel_Move(int32_t arg1,uint32_t *arg2)
+uint32_t Wheel_Move(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
-  float *fPtr2;
+  float * fPtr2;
   int16_t sVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   int32_t iVal7;
-  uint64_t *uPtr8;
-  double *dPtr9;
-  double *dPtr10;
+  uint64_t * uPtr8;
+  double * dPtr9;
+  double * dPtr10;
   long double fVal11;
   float stackF_80;
   float stackF_7c;
@@ -57,7 +57,7 @@ void Wheel_Move(int32_t arg1,uint32_t *arg2)
   for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
     *(uint32_t *)dPtr9 = *uPtr6;
     uPtr6 = uPtr6 + 1;
-    dPtr9 = (double *)((int32_t)dPtr9 + 4);
+    dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
   }
   iVal5 = *(int32_t *)(arg1 + 0x130);
   sVal3 = Car_GetType();
@@ -86,7 +86,7 @@ void Wheel_Move(int32_t arg1,uint32_t *arg2)
   for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
     *(uint32_t *)dPtr10 = *(uint32_t *)uPtr8;
     uPtr8 = (uint64_t *)((int32_t)uPtr8 + 4);
-    dPtr10 = (double *)((int32_t)dPtr10 + 4);
+    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
   }
   stackD_18 = stackU_58 + *dPtr9;
   stackD_10 = stackD_10 + dPtr9[1];

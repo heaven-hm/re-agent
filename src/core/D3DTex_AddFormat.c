@@ -22,8 +22,8 @@ uint32_t D3DTex_AddFormat(uint32_t *arg1)
   int32_t iVal3;
   int32_t iVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
   int32_t iVal8;
 
   iVal3 = globalData_00a7cebc;

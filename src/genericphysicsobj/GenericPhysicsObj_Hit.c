@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsObj_Hit
  * Module    : genericphysicsobj
- * Signature : void GenericPhysicsObj_Hit(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t GenericPhysicsObj_Hit(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "genericphysicsobj.h"
 
-void GenericPhysicsObj_Hit(int32_t arg1,int32_t arg2)
+uint32_t GenericPhysicsObj_Hit(int32_t arg1, int32_t arg2)
 {
   float fVal1;
   float fVal2;

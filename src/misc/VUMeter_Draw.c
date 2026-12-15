@@ -3,7 +3,7 @@
  *
  * Name      : VUMeter_Draw
  * Module    : misc
- * Signature : void VUMeter_Draw(float *arg1,float arg2,float arg3,float arg4,float arg5, float arg6,int32_t arg7)
+ * Signature : uint32_t VUMeter_Draw(float *arg1, double arg2, double arg3, double arg4, double arg5, double arg6, int32_t arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void VUMeter_Draw(float *arg1,float arg2,float arg3,float arg4,float arg5, float arg6,int32_t arg7)
+uint32_t VUMeter_Draw(float *arg1, double arg2, double arg3, double arg4, double arg5, double arg6, int32_t arg7)
 {
-  float *fPtr1;
+  float * fPtr1;
   float local_4;
 
   fPtr1 = arg1;
@@ -25,16 +25,16 @@ void VUMeter_Draw(float *arg1,float arg2,float arg3,float arg4,float arg5, float
     local_4 = arg4;
     if (arg7 == 0) {
       arg6 = (1.0 - *arg1) * arg5 + arg3;
-      arg1 = (float *)(arg5 * *arg1);
+      arg1 = (float *)(uintptr_t)(int64_t)((arg5 * *arg1));
     }
     else {
       arg6 = arg3;
-      arg1 = (float *)(arg5 * *arg1);
+      arg1 = (float *)(uintptr_t)(int64_t)((arg5 * *arg1));
     }
   }
   else {
     arg6 = arg3;
-    arg1 = (float *)arg5;
+    arg1 = (float *)(uintptr_t)(int64_t)(arg5);
     local_4 = arg4 * *fPtr1;
     if (arg7 == 0) {
     }

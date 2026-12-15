@@ -3,7 +3,7 @@
  *
  * Name      : Hatch_LoadParameters
  * Module    : hatch
- * Signature : void Hatch_LoadParameters(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t Hatch_LoadParameters(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "hatch.h"
 
-void Hatch_LoadParameters(int32_t arg1,uint32_t *arg2)
+uint32_t Hatch_LoadParameters(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
-  float *fPtr2;
-  double *dPtr3;
+  float * fPtr2;
+  double * dPtr3;
   uint32_t uVal4;
   long double fVal5;
   double stackD_18;

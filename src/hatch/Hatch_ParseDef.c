@@ -3,7 +3,7 @@
  *
  * Name      : Hatch_ParseDef
  * Module    : hatch
- * Signature : void Hatch_ParseDef(uint32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t Hatch_ParseDef(uint32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "hatch.h"
 
-void Hatch_ParseDef(uint32_t arg1,uint32_t *arg2)
+uint32_t Hatch_ParseDef(uint32_t arg1, uint32_t *arg2)
 {
-  float *fPtr1;
+  float * fPtr1;
   long double fVal2;
 
   fPtr1 = (float *)*arg2;

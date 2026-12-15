@@ -3,7 +3,7 @@
  *
  * Name      : Display_FindModes
  * Module    : display
- * Signature : int32_t Display_FindModes(int32_t arg1,uint8_t arg2,CodePointer *arg3)
+ * Signature : int32_t Display_FindModes(int32_t arg1, uint32_t arg2, CodePointer *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "display.h"
 
-int32_t Display_FindModes(int32_t arg1,uint8_t arg2,CodePointer *arg3)
+int32_t Display_FindModes(int32_t arg1, uint32_t arg2, CodePointer *arg3)
 {
   bool bVal1;
   int32_t iVal2;
   int32_t iVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal4;
   int32_t local_4;
 
   iVal2 = 0;

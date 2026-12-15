@@ -3,7 +3,7 @@
  *
  * Name      : Mine_New
  * Module    : object
- * Signature : int32_t Mine_New (uint32_t arg1,uint32_t *arg2,uint32_t *arg3,char *arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint8_t arg9)
+ * Signature : int32_t Mine_New(uint32_t arg1, uint32_t *arg2, uint32_t *arg3, char *arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-int32_t Mine_New (uint32_t arg1,uint32_t *arg2,uint32_t *arg3,char *arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint8_t arg9)
+int32_t Mine_New(uint32_t arg1, uint32_t *arg2, uint32_t *arg3, char *arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9)
 {
   char cVal1;
   uint16_t extraOutVar;
@@ -23,9 +23,9 @@ int32_t Mine_New (uint32_t arg1,uint32_t *arg2,uint32_t *arg3,char *arg4, uint32
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  char *cPtr6;
-  uint32_t *uPtr7;
-  char *cPtr8;
+  char * cPtr6;
+  uint32_t * uPtr7;
+  char * cPtr8;
 
   Mem_PushMode(1);
   iVal2 = Task_New(arg1,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be3a0) & 0xFFFFULL))),0);

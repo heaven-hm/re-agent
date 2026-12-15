@@ -3,7 +3,7 @@
  *
  * Name      : Sound_Init
  * Module    : sound
- * Signature : void Sound_Init(void)
+ * Signature : uint32_t Sound_Init(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void Sound_Init(void)
+uint32_t Sound_Init(void)
 {
   CD_Open();
   Mixer_Init();

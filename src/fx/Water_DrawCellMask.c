@@ -3,7 +3,7 @@
  *
  * Name      : Water_DrawCellMask
  * Module    : fx
- * Signature : void Water_DrawCellMask(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t Water_DrawCellMask(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-void Water_DrawCellMask(int32_t arg1,uint32_t *arg2)
+uint32_t Water_DrawCellMask(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
   float fVal2;
   float fVal3;
   float fVal4;
-  double *dPtr5;
+  double * dPtr5;
   long double fVal6;
   long double fVal7;
   long double fVal8;

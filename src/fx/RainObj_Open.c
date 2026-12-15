@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_Open
  * Module    : fx
- * Signature : void RainObj_Open(void)
+ * Signature : uint32_t RainObj_Open(void)
  * Evidence  : CFG gate PASS, structural score 0.944, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void RainObj_Open(void)
+uint32_t RainObj_Open(void)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
 
   Unresolved_004A54A0();
   globalData_0054e2cc = TaskType_New();

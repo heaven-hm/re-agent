@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Compile
  * Module    : script
- * Signature : uint32_t Regex_Compile(int32_t *arg1,int32_t *arg2,uint32_t arg3)
+ * Signature : uint32_t Regex_Compile(int32_t *arg1, int32_t *arg2, uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-uint32_t Regex_Compile(int32_t *arg1,int32_t *arg2,uint32_t arg3)
+uint32_t Regex_Compile(int32_t *arg1, int32_t *arg2, uint32_t arg3)
 {
   char cVal1;
   char cVal2;
@@ -24,23 +24,23 @@ uint32_t Regex_Compile(int32_t *arg1,int32_t *arg2,uint32_t arg3)
   uint32_t uVal5;
   int32_t iVal6;
   uint32_t uVal7;
-  int32_t *ptrVal8;
+  int32_t * ptrVal8;
   int32_t iVal9;
   int32_t iVal10;
-  int32_t *ptrVal11;
-  int32_t *ptrVal12;
-  char *cPtr13;
-  uint32_t *uPtr14;
-  int32_t *ptrVal15;
+  int32_t * ptrVal11;
+  int32_t * ptrVal12;
+  char * cPtr13;
+  uint32_t * uPtr14;
+  int32_t * ptrVal15;
   bool bVal16;
   int32_t local_b30;
   int32_t local_b2c;
   uint32_t local_b28;
-  int32_t *local_b24;
+  int32_t * local_b24;
   int32_t local_b20;
   int32_t local_b1c;
   int32_t local_b14;
-  int32_t *local_b10;
+  int32_t * local_b10;
   int32_t local_b08;
   int32_t local_b04;
   int32_t local_b00 [2];

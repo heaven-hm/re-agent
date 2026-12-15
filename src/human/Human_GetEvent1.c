@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetEvent1
  * Module    : human
- * Signature : void Human_GetEvent1(void)
+ * Signature : uint32_t Human_GetEvent1(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void Human_GetEvent1(void)
+uint32_t Human_GetEvent1(void)
 {
   if (globalData_0053f315 == -1) {
     globalData_0053f315 = QTask_UnableToAllocateEven(0);

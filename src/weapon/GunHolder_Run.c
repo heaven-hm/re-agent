@@ -3,7 +3,7 @@
  *
  * Name      : GunHolder_Run
  * Module    : weapon
- * Signature : void GunHolder_Run(int32_t arg1)
+ * Signature : uint32_t GunHolder_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "weapon.h"
 
-void GunHolder_Run(int32_t arg1)
+uint32_t GunHolder_Run(int32_t arg1)
 {
   char cVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   char cVal3;
   uint32_t uVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
-  uint32_t *uPtr8;
-  uint32_t *uPtr9;
+  uint32_t * uPtr7;
+  uint32_t * uPtr8;
+  uint32_t * uPtr9;
   long double fVal10;
   uint64_t stackU_c;
   int32_t stackI_4;
@@ -112,7 +112,7 @@ void GunHolder_Run(int32_t arg1)
                     (uPtr7,&stackU_c);
         }
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-        uPtr7 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+        uPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
       } while (uPtr7 != (uint32_t *)0x0);
     }
   }

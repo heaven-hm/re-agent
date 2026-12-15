@@ -3,7 +3,7 @@
  *
  * Name      : ParamBool8_Paste
  * Module    : script
- * Signature : void ParamBool8_Paste(uint8_t *arg1,uint32_t *arg2)
+ * Signature : uint32_t ParamBool8_Paste(uint8_t *arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-void ParamBool8_Paste(uint8_t *arg1,uint32_t *arg2)
+uint32_t ParamBool8_Paste(uint8_t *arg1, uint32_t *arg2)
 {
   *arg1 = *(uint8_t *)*arg2;
   return;

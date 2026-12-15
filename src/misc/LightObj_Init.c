@@ -3,7 +3,7 @@
  *
  * Name      : LightObj_Init
  * Module    : misc
- * Signature : void LightObj_Init(void)
+ * Signature : uint32_t LightObj_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void LightObj_Init(void)
+uint32_t LightObj_Init(void)
 {
   uint16_t extraOutVar;
   uint16_t extraOutVar00;

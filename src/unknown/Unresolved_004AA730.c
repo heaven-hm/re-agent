@@ -18,8 +18,8 @@
 size_t Unresolved_004AA730(char *_Str)
 {
   uint32_t uVal1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
 
   uPtr2 = (uint32_t *)_Str;
   do {

@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_Reset
  * Module    : sound
- * Signature : void SoundDefGraph_Reset(int32_t arg1)
+ * Signature : uint32_t SoundDefGraph_Reset(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-void SoundDefGraph_Reset(int32_t arg1)
+uint32_t SoundDefGraph_Reset(int32_t arg1)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   int32_t iVal2;
 
   *(uint32_t *)(arg1 + 0xa0) = 0;

@@ -3,7 +3,7 @@
  *
  * Name      : crt_fread
  * Module    : core
- * Signature : uint32_t crt_fread(uint8_t *arg1,uint32_t arg2,uint32_t arg3,int32_t *arg4)
+ * Signature : uint32_t crt_fread(uint8_t *arg1, uint32_t arg2, uint32_t arg3, int32_t *arg4)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "core.h"
 
-uint32_t crt_fread(uint8_t *arg1,uint32_t arg2,uint32_t arg3,int32_t *arg4)
+uint32_t crt_fread(uint8_t *arg1, uint32_t arg2, uint32_t arg3, int32_t *arg4)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  uint8_t *uPtr4;
+  uint8_t * uPtr4;
   uint32_t uVal5;
   uint32_t uVal6;
 

@@ -3,7 +3,7 @@
  *
  * Name      : QCube_InitTables
  * Module    : object
- * Signature : void QCube_InitTables(void)
+ * Signature : uint32_t QCube_InitTables(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "object.h"
 
-void QCube_InitTables(void)
+uint32_t QCube_InitTables(void)
 {
   uint32_t uVal1;
   int32_t iVal2;
   uint8_t bVal3;
   int32_t iVal4;
-  uint8_t *bPtr5;
-  uint32_t *uPtr6;
+  uint8_t * bPtr5;
+  uint32_t * uPtr6;
   int32_t iVal7;
 
   globalData_00b015c8 = QTask_UnableToAllocateEven(0);

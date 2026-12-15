@@ -13,27 +13,27 @@
 extern "C" {
 #endif
 
-uint8_t * Device_GetName(int32_t arg1);
-int32_t Device_New(void);
-void Device_Register(uint32_t arg1,CodePointer *arg2);
-void Device_SetClose(int32_t arg1,uint32_t arg2);
-void Device_SetControl(int32_t arg1,uint32_t arg2);
-void Device_SetDelete(int32_t arg1,uint32_t arg2);
-void Device_SetEnumDir(int32_t arg1,uint32_t arg2);
-void Device_SetEof(int32_t arg1,uint32_t arg2);
-void Device_SetError(int32_t arg1,uint32_t arg2);
-void Device_SetGetTime(int32_t arg1,uint32_t arg2);
-void Device_SetInit(int32_t arg1,uint32_t arg2);
-void Device_SetName(int32_t arg1,char *arg2);
-void Device_SetOpen(int32_t arg1,uint32_t arg2);
-void Device_SetRead(int32_t arg1,uint32_t arg2);
-void Device_SetSeek(int32_t arg1,uint32_t arg2);
-void Device_SetShutdown(int32_t arg1,uint32_t arg2);
-void Device_SetSize(int32_t arg1,uint32_t arg2);
-void Device_SetTell(int32_t arg1,uint32_t arg2);
-void Device_SetUnused(int32_t arg1,uint32_t arg2);
-void Device_SetWrite(int32_t arg1,uint32_t arg2);
-void Device_Shutdown(int32_t arg1);
+uint8_t * Device_GetName();
+int32_t Device_New();
+uint32_t Device_Register();
+uint32_t Device_SetClose();
+uint32_t Device_SetControl();
+uint32_t Device_SetDelete();
+uint32_t Device_SetEnumDir();
+uint32_t Device_SetEof();
+uint32_t Device_SetError();
+uint32_t Device_SetGetTime();
+uint32_t Device_SetInit();
+uint32_t Device_SetName();
+uint32_t Device_SetOpen();
+uint32_t Device_SetRead();
+uint32_t Device_SetSeek();
+uint32_t Device_SetShutdown();
+uint32_t Device_SetSize();
+uint32_t Device_SetTell();
+uint32_t Device_SetUnused();
+uint32_t Device_SetWrite();
+uint32_t Device_Shutdown();
 
 #ifdef __cplusplus
 }

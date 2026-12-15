@@ -3,7 +3,7 @@
  *
  * Name      : AnimScaleTask_Open
  * Module    : anim
- * Signature : void AnimScaleTask_Open(void)
+ * Signature : uint32_t AnimScaleTask_Open(void)
  * Evidence  : CFG gate PASS, structural score 0.923, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void AnimScaleTask_Open(void)
+uint32_t AnimScaleTask_Open(void)
 {
   Unresolved_004A54A0();
   AnimTask_GetType();

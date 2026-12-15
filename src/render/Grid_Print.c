@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Print
  * Module    : render
- * Signature : void Grid_Print(int32_t arg1,uint8_t *arg2,int32_t arg3,int32_t arg4)
+ * Signature : uint32_t Grid_Print(int32_t arg1, uint8_t *arg2, int32_t arg3, int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void Grid_Print(int32_t arg1,uint8_t *arg2,int32_t arg3,int32_t arg4)
+uint32_t Grid_Print(int32_t arg1, uint8_t *arg2, int32_t arg3, int32_t arg4)
 {
   int32_t iVal1;
-  uint8_t *uPtr2;
+  uint8_t * uPtr2;
   uint8_t bVal3;
 
   iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 8) + 0xc);

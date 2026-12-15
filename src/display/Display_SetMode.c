@@ -3,7 +3,7 @@
  *
  * Name      : Display_SetMode
  * Module    : display
- * Signature : void Display_SetMode(int32_t arg1)
+ * Signature : uint32_t Display_SetMode(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "display.h"
 
-void Display_SetMode(int32_t arg1)
+uint32_t Display_SetMode(int32_t arg1)
 {
   uint8_t bVal1;
   char cVal2;
-  uint8_t *bPtr3;
+  uint8_t * bPtr3;
   HWND pHVar4;
   DWORD dwStyle;
   int32_t iVal5;
   uint32_t uVal6;
   uint32_t uVal7;
   int32_t iVal8;
-  uint8_t *bPtr9;
-  char *cPtr10;
-  uint8_t *bPtr11;
-  char *cPtr12;
+  uint8_t * bPtr9;
+  char * cPtr10;
+  uint8_t * bPtr11;
+  char * cPtr12;
   bool bVal13;
   HWND hWndInsertAfter;
   LONG X;
@@ -139,7 +139,7 @@ label_00491b53:
   SetFocus(pHVar4);
   RenderMode_Select(*(uint32_t *)(arg1 + 0x18));
   iVal5 = Display_GetSetModeMethod();
-  (*(CodePointer *)(&globalData_00a94e84)[iVal5])(arg1);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal5]))(arg1);
   globalData_005ca02d = 1;
   iVal5 = Display_GetMode();
   uVal6 = 0xffffffff;

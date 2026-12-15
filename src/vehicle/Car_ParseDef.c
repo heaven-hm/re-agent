@@ -3,7 +3,7 @@
  *
  * Name      : Car_ParseDef
  * Module    : vehicle
- * Signature : void Car_ParseDef(uint32_t arg1,int32_t *arg2)
+ * Signature : uint32_t Car_ParseDef(uint32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "vehicle.h"
 
-void Car_ParseDef(uint32_t arg1,int32_t *arg2)
+uint32_t Car_ParseDef(uint32_t arg1, int32_t *arg2)
 {
   int32_t iVal1;
   int32_t iVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
   uint8_t uVal4;
   uint32_t uVal5;
   uint32_t uVal6;
   int32_t iVal7;
   uint32_t uVal8;
-  uint8_t *uPtr9;
+  uint8_t * uPtr9;
   int32_t iVal10;
   long double fVal11;
 

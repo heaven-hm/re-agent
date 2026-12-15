@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_GetScriptRealValue
  * Module    : ai
- * Signature : void AIFunction_GetScriptRealValue(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t AIFunction_GetScriptRealValue(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "ai.h"
 
-void AIFunction_GetScriptRealValue(uint32_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t AIFunction_GetScriptRealValue(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
   uint32_t stackU_20;
   uint32_t stackArr_18 [2];
   uint64_t stackU_10;
-  uint8_t *stackUPtr_8;
+  uint8_t * stackUPtr_8;
 
   iVal1 = Script_GetArgInt(arg3,0);
   stackUPtr_8 = &globalData_00567c74;

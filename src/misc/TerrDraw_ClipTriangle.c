@@ -3,7 +3,7 @@
  *
  * Name      : TerrDraw_ClipTriangle
  * Module    : misc
- * Signature : void TerrDraw_ClipTriangle(float arg1)
+ * Signature : uint32_t TerrDraw_ClipTriangle(double arg1)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "misc.h"
 
-void TerrDraw_ClipTriangle(float arg1)
+uint32_t TerrDraw_ClipTriangle(double arg1)
 {
   float fVal1;
   float fVal2;
   float fVal3;
   float fVal4;
   uint32_t uVal5;
-  uint8_t *uPtr6;
-  float *fPtr7;
-  float *fPtr8;
+  uint8_t * uPtr6;
+  float * fPtr7;
+  float * fPtr8;
   int32_t iVal9;
-  uint8_t **uPtrPtr10;
-  float *fPtr11;
-  float *fPtr12;
-  uint32_t *uPtr13;
+  uint8_t ** uPtrPtr10;
+  float * fPtr11;
+  float * fPtr12;
+  uint32_t * uPtr13;
   uint32_t uVal14;
-  uint32_t *uPtr15;
-  int16_t *sPtr16;
-  uint32_t *uPtr17;
+  uint32_t * uPtr15;
+  int16_t * sPtr16;
+  uint32_t * uPtr17;
   int32_t iVal18;
-  uint8_t *uPtr19;
-  float *fPtr20;
-  uint32_t *uPtr21;
+  uint8_t * uPtr19;
+  float * fPtr20;
+  uint32_t * uPtr21;
   uint32_t inStack00000024;
   float fStack00000044;
   uint32_t inStack00000064;
   float fStack00000084;
   uint32_t inStack000000a4;
-  int32_t *inStack000000c4;
+  int32_t * inStack000000c4;
   float afStack_174 [16];
   float afStack_134 [16];
   float afStack_f4 [16];
-  int32_t *piStack_b4;
-  uint8_t **local_98;
+  int32_t * piStack_b4;
+  uint8_t ** local_98;
   float local_90 [8];
   uint8_t local_70;
-  float *local_6c;
+  float * local_6c;
   float local_68;
   float local_64;
   float local_60;
@@ -60,7 +60,7 @@ void TerrDraw_ClipTriangle(float arg1)
   float local_54;
   uint64_t local_50;
   int32_t local_48;
-  uint8_t *local_44 [3];
+  uint8_t * local_44 [3];
   uint32_t local_38;
   uint32_t stackU_34;
   float local_30 [9];
@@ -87,7 +87,7 @@ void TerrDraw_ClipTriangle(float arg1)
     local_48 = iVal9;
     do {
       fPtr12 = (float *)*uPtrPtr10;
-      fPtr12[9] = (float)fPtr7;
+      fPtr12[9] = igi_pointer_float(fPtr7);
       if (((uint32_t)fPtr12[8] & 0x10) == 0) {
         fPtr7[2] = 1.0 / fPtr12[2];
         *fPtr7 = (*fPtr12 - _globalData_00c311b0) / (_globalData_00c311a4 * fPtr12[2]);
@@ -132,21 +132,21 @@ void TerrDraw_ClipTriangle(float arg1)
         fPtr12 = &fStack00000044;
       }
       fPtr8 = *(float **)(uPtr6 + 0x24);
-      fPtr11 = (float *)fPtr7[9];
+      fPtr11 = (float *)(uintptr_t)(int64_t)(fPtr7[9]);
       fVal1 = (globalData_00bcadc0 - fPtr8[2]) / (fPtr11[2] - fPtr8[2]);
       *fPtr11 = (*fPtr11 - *fPtr8) * fVal1 + *fPtr8;
-      *(float *)((int32_t)fPtr7[9] + 4) =
-           (*(float *)((int32_t)fPtr7[9] + 4) - *(float *)(*(int32_t *)(uPtr6 + 0x24) + 4)) * fVal1 +
+      *(float *)(uintptr_t)(int64_t)(((int32_t)fPtr7[9] + 4)) =
+           (*(float *)(uintptr_t)(int64_t)(((int32_t)fPtr7[9] + 4)) - *(float *)(*(int32_t *)(uPtr6 + 0x24) + 4)) * fVal1 +
            *(float *)(*(int32_t *)(uPtr6 + 0x24) + 4);
-      *(float *)((int32_t)fPtr7[9] + 8) =
-           (*(float *)((int32_t)fPtr7[9] + 8) - *(float *)(*(int32_t *)(uPtr6 + 0x24) + 8)) * fVal1 +
+      *(float *)(uintptr_t)(int64_t)(((int32_t)fPtr7[9] + 8)) =
+           (*(float *)(uintptr_t)(int64_t)(((int32_t)fPtr7[9] + 8)) - *(float *)(*(int32_t *)(uPtr6 + 0x24) + 8)) * fVal1 +
            *(float *)(*(int32_t *)(uPtr6 + 0x24) + 8);
       fPtr7[10] = (fPtr7[10] - *(float *)(uPtr6 + 0x28)) * fVal1 + *(float *)(uPtr6 + 0x28);
       fPtr7[0xb] = (fPtr7[0xb] - *(float *)(uPtr6 + 0x2c)) * fVal1 + *(float *)(uPtr6 + 0x2c);
       fPtr7[0xc] = (fPtr7[0xc] - *(float *)(uPtr6 + 0x30)) * fVal1 + *(float *)(uPtr6 + 0x30);
       fPtr7[0xd] = (fPtr7[0xd] - *(float *)(uPtr6 + 0x34)) * fVal1 + *(float *)(uPtr6 + 0x34);
       fPtr7[0xe] = (fPtr7[0xe] - *(float *)(uPtr6 + 0x38)) * fVal1 + *(float *)(uPtr6 + 0x38);
-      fPtr8 = (float *)fPtr7[9];
+      fPtr8 = (float *)(uintptr_t)(int64_t)(fPtr7[9]);
       fPtr7[0xf] = (fPtr7[0xf] - *(float *)(uPtr6 + 0x3c)) * fVal1 + *(float *)(uPtr6 + 0x3c);
       fVal1 = fPtr8[2];
       fPtr7[2] = 1.0 / fVal1;
@@ -156,16 +156,16 @@ void TerrDraw_ClipTriangle(float arg1)
            (((globalData_00bcabdc < fPtr7[1]) << 1 | globalData_00bcabd8 < *fPtr7) << 1 |
            fPtr7[1] < globalData_00bcabd4) << 1 | *fPtr7 < globalData_00bcabd0;
       fPtr7 = *(float **)(uPtr19 + 0x24);
-      fPtr8 = (float *)fPtr12[9];
+      fPtr8 = (float *)(uintptr_t)(int64_t)(fPtr12[9]);
       fVal1 = (globalData_00bcadc0 - fPtr7[2]) / (fPtr8[2] - fPtr7[2]);
       *fPtr8 = (*fPtr8 - *fPtr7) * fVal1 + *fPtr7;
-      *(float *)((int32_t)fPtr12[9] + 4) =
-           (*(float *)((int32_t)fPtr12[9] + 4) - *(float *)(*(int32_t *)(uPtr19 + 0x24) + 4)) * fVal1 +
+      *(float *)(uintptr_t)(int64_t)(((int32_t)fPtr12[9] + 4)) =
+           (*(float *)(uintptr_t)(int64_t)(((int32_t)fPtr12[9] + 4)) - *(float *)(*(int32_t *)(uPtr19 + 0x24) + 4)) * fVal1 +
            *(float *)(*(int32_t *)(uPtr19 + 0x24) + 4);
-      *(float *)((int32_t)fPtr12[9] + 8) =
-           (*(float *)((int32_t)fPtr12[9] + 8) - *(float *)(*(int32_t *)(uPtr19 + 0x24) + 8)) * fVal1 +
+      *(float *)(uintptr_t)(int64_t)(((int32_t)fPtr12[9] + 8)) =
+           (*(float *)(uintptr_t)(int64_t)(((int32_t)fPtr12[9] + 8)) - *(float *)(*(int32_t *)(uPtr19 + 0x24) + 8)) * fVal1 +
            *(float *)(*(int32_t *)(uPtr19 + 0x24) + 8);
-      fPtr7 = (float *)fPtr12[9];
+      fPtr7 = (float *)(uintptr_t)(int64_t)(fPtr12[9]);
       fPtr12[10] = (fPtr12[10] - *(float *)(uPtr19 + 0x28)) * fVal1 + *(float *)(uPtr19 + 0x28);
       fPtr12[0xb] = (fPtr12[0xb] - *(float *)(uPtr19 + 0x2c)) * fVal1 +
                      *(float *)(uPtr19 + 0x2c);
@@ -226,19 +226,19 @@ void TerrDraw_ClipTriangle(float arg1)
         fPtr8 = fPtr8 + 1;
       }
       local_6c = &local_c;
-      fPtr12 = (float *)fPtr7[9];
+      fPtr12 = (float *)(uintptr_t)(int64_t)(fPtr7[9]);
       local_c = *fPtr12;
       local_8 = fPtr12[1];
       local_4 = fPtr12[2];
       fPtr12 = *(float **)(uPtr6 + 0x24);
-      fPtr8 = (float *)fPtr7[9];
+      fPtr8 = (float *)(uintptr_t)(int64_t)(fPtr7[9]);
       fVal1 = (globalData_00bcadc0 - fPtr12[2]) / (fPtr8[2] - fPtr12[2]);
       *fPtr8 = (*fPtr8 - *fPtr12) * fVal1 + *fPtr12;
-      *(float *)((int32_t)fPtr7[9] + 4) =
-           (*(float *)((int32_t)fPtr7[9] + 4) - *(float *)(*(int32_t *)(uPtr6 + 0x24) + 4)) * fVal1 +
+      *(float *)(uintptr_t)(int64_t)(((int32_t)fPtr7[9] + 4)) =
+           (*(float *)(uintptr_t)(int64_t)(((int32_t)fPtr7[9] + 4)) - *(float *)(*(int32_t *)(uPtr6 + 0x24) + 4)) * fVal1 +
            *(float *)(*(int32_t *)(uPtr6 + 0x24) + 4);
-      *(float *)((int32_t)fPtr7[9] + 8) =
-           (*(float *)((int32_t)fPtr7[9] + 8) - *(float *)(*(int32_t *)(uPtr6 + 0x24) + 8)) * fVal1 +
+      *(float *)(uintptr_t)(int64_t)(((int32_t)fPtr7[9] + 8)) =
+           (*(float *)(uintptr_t)(int64_t)(((int32_t)fPtr7[9] + 8)) - *(float *)(*(int32_t *)(uPtr6 + 0x24) + 8)) * fVal1 +
            *(float *)(*(int32_t *)(uPtr6 + 0x24) + 8);
       fPtr7[10] = (fPtr7[10] - *(float *)(uPtr6 + 0x28)) * fVal1 + *(float *)(uPtr6 + 0x28);
       fPtr7[0xb] = (fPtr7[0xb] - *(float *)(uPtr6 + 0x2c)) * fVal1 + *(float *)(uPtr6 + 0x2c);
@@ -246,7 +246,7 @@ void TerrDraw_ClipTriangle(float arg1)
       fPtr7[0xd] = (fPtr7[0xd] - *(float *)(uPtr6 + 0x34)) * fVal1 + *(float *)(uPtr6 + 0x34);
       fPtr7[0xe] = (fPtr7[0xe] - *(float *)(uPtr6 + 0x38)) * fVal1 + *(float *)(uPtr6 + 0x38);
       fPtr7[0xf] = (fPtr7[0xf] - *(float *)(uPtr6 + 0x3c)) * fVal1 + *(float *)(uPtr6 + 0x3c);
-      fPtr12 = (float *)fPtr7[9];
+      fPtr12 = (float *)(uintptr_t)(int64_t)(fPtr7[9]);
       fVal1 = fPtr12[2];
       fPtr7[2] = 1.0 / fVal1;
       *fPtr7 = (1.0 / fVal1) * *fPtr12 * _globalData_00c311a4 + _globalData_00c311b0;
@@ -313,7 +313,7 @@ void TerrDraw_ClipTriangle(float arg1)
         uPtr15 = uPtr15 + 1;
         fPtr7 = fPtr7 + 1;
       }
-      TerrDraw_ClipTriangle();
+      ((uint32_t (*)())TerrDraw_ClipTriangle)();
     }
   }
   if (uVal5 != 0) {
@@ -443,7 +443,7 @@ void TerrDraw_ClipTriangle(float arg1)
         fPtr12 = fPtr12 + 1;
         fPtr7 = fPtr7 + 1;
       }
-      TerrDraw_ClipTriangle();
+      ((uint32_t (*)())TerrDraw_ClipTriangle)();
     }
     if (uVal5 != 0) {
       globalData_00a7e070 = globalData_00a7e070 + -1;
@@ -564,7 +564,7 @@ void TerrDraw_ClipTriangle(float arg1)
         fPtr12 = fPtr12 + 1;
         fPtr7 = fPtr7 + 1;
       }
-      TerrDraw_ClipTriangle();
+      ((uint32_t (*)())TerrDraw_ClipTriangle)();
     }
     if (uVal5 != 0) {
       globalData_00a7e070 = globalData_00a7e070 + -1;
@@ -688,7 +688,7 @@ void TerrDraw_ClipTriangle(float arg1)
         fPtr12 = fPtr12 + 1;
         fPtr7 = fPtr7 + 1;
       }
-      TerrDraw_ClipTriangle();
+      ((uint32_t (*)())TerrDraw_ClipTriangle)();
     }
     if (uVal5 != 0) {
       globalData_00a7e070 = globalData_00a7e070 + -1;
@@ -815,7 +815,7 @@ void TerrDraw_ClipTriangle(float arg1)
         fPtr12 = fPtr12 + 1;
         fPtr7 = fPtr7 + 1;
       }
-      TerrDraw_ClipTriangle();
+      ((uint32_t (*)())TerrDraw_ClipTriangle)();
     }
     if (uVal14 != 0) {
       globalData_00a7e070 = globalData_00a7e070 + -1;
@@ -847,13 +847,13 @@ void TerrDraw_ClipTriangle(float arg1)
     }
     uPtr13[6] = fVal2 * (float)uPtr15[0xd];
     uPtr13[7] = fVal2 * (float)uPtr15[0xe];
-    igi_subpiece32((const void *)&(local_50), 0) = (uint32_t)(int64_t)ROUND(fVal2 * (float)uPtr15[0xf]);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_50))){(const void *)&(local_50)}), 0, (uint32_t)(int64_t)ROUND(fVal2 * (float)uPtr15[0xf]));
     uPtr13[5] = (uint32_t)local_50 << 0x18;
-    igi_subpiece32((const void *)&(local_50), 0) = (uint32_t)(int64_t)ROUND(fVal2 * (float)uPtr15[10]);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_50))){(const void *)&(local_50)}), 0, (uint32_t)(int64_t)ROUND(fVal2 * (float)uPtr15[10]));
     uVal14 = (uint32_t)local_50 << 8;
-    igi_subpiece32((const void *)&(local_50), 0) = (uint32_t)(int64_t)ROUND(fVal2 * (float)uPtr15[0xb]);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_50))){(const void *)&(local_50)}), 0, (uint32_t)(int64_t)ROUND(fVal2 * (float)uPtr15[0xb]));
     uVal14 = uVal14 | (uint32_t)local_50;
-    igi_subpiece32((const void *)&(local_50), 0) = (uint32_t)(int64_t)ROUND(fVal2 * (float)uPtr15[0xc]);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_50))){(const void *)&(local_50)}), 0, (uint32_t)(int64_t)ROUND(fVal2 * (float)uPtr15[0xc]));
     uPtr13[4] = uVal14 << 8 | (uint32_t)local_50;
     local_98 = local_98 + 1;
     local_48 = local_48 + -1;

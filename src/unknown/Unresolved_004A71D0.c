@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A71D0
  * Module    : unknown
- * Signature : void Unresolved_004A71D0(char *arg1)
+ * Signature : uint32_t Unresolved_004A71D0(char *arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A71D0(char *arg1)
+uint32_t Unresolved_004A71D0(char *arg1)
 {
   char cVal1;
   char cVal2;

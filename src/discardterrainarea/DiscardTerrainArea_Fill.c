@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrainArea_Fill
  * Module    : discardterrainarea
- * Signature : void DiscardTerrainArea_Fill(int32_t arg1,int32_t arg2,int32_t arg3,uint32_t *arg4)
+ * Signature : uint32_t DiscardTerrainArea_Fill(int32_t arg1, int32_t arg2, int32_t arg3, uint32_t *arg4)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "discardterrainarea.h"
 
-void DiscardTerrainArea_Fill(int32_t arg1,int32_t arg2,int32_t arg3,uint32_t *arg4)
+uint32_t DiscardTerrainArea_Fill(int32_t arg1, int32_t arg2, int32_t arg3, uint32_t *arg4)
 {
   double dVal1;
   double dVal2;
   double dVal3;
   int32_t iVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
-  double *dPtr7;
+  uint32_t * uPtr6;
+  double * dPtr7;
   double local_e8;
   double local_e0;
   double local_d8;
@@ -81,9 +81,9 @@ void DiscardTerrainArea_Fill(int32_t arg1,int32_t arg2,int32_t arg3,uint32_t *ar
       return;
     }
     local_10 = (double)arg3;
-    igi_subpiece32((const void *)&(local_90), 0) = 0;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_90))){(const void *)&(local_90)}), 0, 0);
     dVal2 = local_10 * 0.5;
-    igi_subpiece32((const void *)&(local_90), 4) = 0x3fd00000;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_90))){(const void *)&(local_90)}), 4, 0x3fd00000);
     local_88 = 0;
     local_84 = 0x3fe80000;
     local_80 = 0;
@@ -98,8 +98,8 @@ void DiscardTerrainArea_Fill(int32_t arg1,int32_t arg2,int32_t arg3,uint32_t *ar
     local_5c = 0x3fd00000;
     local_58 = 0;
     local_54 = 0x3fe80000;
-    igi_subpiece32((const void *)&(local_50), 0) = 0;
-    igi_subpiece32((const void *)&(local_50), 4) = 0x3fd00000;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_50))){(const void *)&(local_50)}), 0, 0);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_50))){(const void *)&(local_50)}), 4, 0x3fd00000);
     local_48 = 0;
     local_44 = 0x3fd00000;
     local_40 = 0;
@@ -114,8 +114,8 @@ void DiscardTerrainArea_Fill(int32_t arg1,int32_t arg2,int32_t arg3,uint32_t *ar
     local_1c = 0x3fe80000;
     local_18 = 0;
     local_14 = 0x3fe80000;
-    igi_subpiece32((const void *)&(local_d0), 0) = 0;
-    igi_subpiece32((const void *)&(local_d0), 4) = 0x3fd00000;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_d0))){(const void *)&(local_d0)}), 0, 0);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_d0))){(const void *)&(local_d0)}), 4, 0x3fd00000);
     local_c8 = 0;
     local_c4 = 0x3fd00000;
     local_c0 = 0;
@@ -139,12 +139,12 @@ void DiscardTerrainArea_Fill(int32_t arg1,int32_t arg2,int32_t arg3,uint32_t *ar
       for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
         *(uint32_t *)dPtr7 = *uPtr6;
         uPtr6 = uPtr6 + 1;
-        dPtr7 = (double *)((int32_t)dPtr7 + 4);
+        dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
       }
       local_e8 = (dVal1 - dVal2) + local_e8;
       local_e0 = (dVal3 * *(double *)((int32_t)&local_50 + iVal4) - dVal2) + local_e0;
       local_d8 = (dVal3 * *(double *)((int32_t)&local_d0 + iVal4) - dVal2) + local_d8;
-      DiscardTerrainArea_Fill(arg1,arg2 + 1,arg3 / 2,&local_e8);
+      ((uint32_t (*)())DiscardTerrainArea_Fill)(arg1,arg2 + 1,arg3 / 2,&local_e8);
       iVal4 = iVal4 + 8;
     } while (iVal4 < 0x40);
   }

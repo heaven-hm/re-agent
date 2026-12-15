@@ -3,7 +3,7 @@
  *
  * Name      : Door_Open
  * Module    : world
- * Signature : void Door_Open(void)
+ * Signature : uint32_t Door_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void Door_Open(void)
+uint32_t Door_Open(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;
@@ -28,7 +28,7 @@ void Door_Open(void)
   uint16_t extraOutVar06;
   uint16_t extraOutVar07;
   uint16_t extraOutVar08;
-  uint8_t *uPtr2;
+  uint8_t * uPtr2;
   int32_t iVal3;
   uint8_t local_328 [240];
   uint8_t local_238 [24];

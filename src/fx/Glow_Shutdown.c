@@ -3,7 +3,7 @@
  *
  * Name      : Glow_Shutdown
  * Module    : fx
- * Signature : void Glow_Shutdown(void)
+ * Signature : uint32_t Glow_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Glow_Shutdown(void)
+uint32_t Glow_Shutdown(void)
 {
   Primitive_Unregister(globalData_00a7dbd8);
   Primitive_Unregister(globalData_00a7dc60);

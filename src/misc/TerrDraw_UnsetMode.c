@@ -3,7 +3,7 @@
  *
  * Name      : TerrDraw_UnsetMode
  * Module    : misc
- * Signature : void TerrDraw_UnsetMode(void)
+ * Signature : uint32_t TerrDraw_UnsetMode(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void TerrDraw_UnsetMode(void)
+uint32_t TerrDraw_UnsetMode(void)
 {
   Pool_Free(&globalData_00a7f878);
   (**(CodePointer **)(*globalData_00a7f890 + 8))(globalData_00a7f890);

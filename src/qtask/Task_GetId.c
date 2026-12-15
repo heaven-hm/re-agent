@@ -18,7 +18,7 @@
 int32_t Task_GetId(int32_t arg1)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
 
   iVal1 = 0;
   ptrVal2 = &globalData_00a71890;

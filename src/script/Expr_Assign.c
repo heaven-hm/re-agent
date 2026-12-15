@@ -3,7 +3,7 @@
  *
  * Name      : Expr_Assign
  * Module    : script
- * Signature : void Expr_Assign(uint32_t arg1,int32_t arg2)
+ * Signature : uint32_t Expr_Assign(uint32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "script.h"
 
-void Expr_Assign(uint32_t arg1,int32_t arg2)
+uint32_t Expr_Assign(uint32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
   uint8_t uVal2;
   uint16_t uVal3;
   size_t _Count;
-  char *_Source;
+  char * _Source;
   uint32_t uVal4;
   long double fVal5;
   uint8_t local_800 [2048];

@@ -3,7 +3,7 @@
  *
  * Name      : Missile_ParamsChanged
  * Module    : vehicle
- * Signature : void Missile_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t Missile_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "vehicle.h"
 
-void Missile_ParamsChanged(int32_t arg1)
+uint32_t Missile_ParamsChanged(int32_t arg1)
 {
-  char *cPtr1;
+  char * cPtr1;
   float fVal2;
   char cVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal4;
   uint32_t uVal5;
   uint32_t uVal6;
   int32_t iVal7;
   uint32_t uVal8;
-  uint32_t *uPtr9;
-  char *cPtr10;
-  uint32_t *uPtr11;
-  uint32_t *uPtr12;
-  char *cPtr13;
+  uint32_t * uPtr9;
+  char * cPtr10;
+  uint32_t * uPtr11;
+  uint32_t * uPtr12;
+  char * cPtr13;
   long double fVal14;
   char acStack_100 [128];
   uint8_t stackArr_80 [128];
@@ -119,7 +119,7 @@ void Missile_ParamsChanged(int32_t arg1)
         (*(CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr11[7]])(uPtr11,0);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr11 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr11 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr11 != (uint32_t *)0x0);
   }
   return;

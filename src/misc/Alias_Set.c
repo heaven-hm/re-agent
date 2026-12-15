@@ -3,7 +3,7 @@
  *
  * Name      : Alias_Set
  * Module    : misc
- * Signature : void Alias_Set(char *arg1,char *arg2)
+ * Signature : uint32_t Alias_Set(char *arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "misc.h"
 
-void Alias_Set(char *arg1,char *arg2)
+uint32_t Alias_Set(char *arg1, char *arg2)
 {
   char cVal1;
   int32_t iVal2;
   int32_t iVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal4;
   uint32_t uVal5;
   uint32_t uVal6;
-  char *cPtr7;
-  char *cPtr8;
+  char * cPtr7;
+  char * cPtr8;
 
   iVal2 = QFile_DeviceIndex(arg2);
   if (iVal2 != 0) {

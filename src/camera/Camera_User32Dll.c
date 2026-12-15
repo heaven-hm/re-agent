@@ -3,7 +3,7 @@
  *
  * Name      : Camera_User32Dll
  * Module    : camera
- * Signature : int32_t Camera_User32Dll(uint32_t arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : int32_t Camera_User32Dll(uint32_t arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "camera.h"
 
-int32_t Camera_User32Dll(uint32_t arg1,uint32_t arg2,uint32_t arg3)
+int32_t Camera_User32Dll(uint32_t arg1, uint32_t arg2, uint32_t arg3)
 {
   HMODULE hModule;
   int32_t iVal1;

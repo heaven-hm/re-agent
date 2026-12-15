@@ -17,7 +17,7 @@
 
 uint32_t * ModelFile_Load(uint32_t arg1)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   uint32_t uVal2;
   uint8_t local_40 [64];
 

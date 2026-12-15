@@ -3,7 +3,7 @@
  *
  * Name      : Flow_RunHandler
  * Module    : core
- * Signature : void Flow_RunHandler(int32_t arg1)
+ * Signature : uint32_t Flow_RunHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "core.h"
 
-void Flow_RunHandler(int32_t arg1)
+uint32_t Flow_RunHandler(int32_t arg1)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   char cVal3;
   int32_t iVal4;
   uint32_t uVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   uint32_t uVal7;
   uint32_t uVal8;
   int32_t stackI_8;
@@ -112,7 +112,7 @@ void Flow_RunHandler(int32_t arg1)
             (*(CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])(uPtr6);
           }
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
-          uPtr6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+          uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
         } while (uPtr6 != (uint32_t *)0x0);
       }
       if (*(int32_t *)(globalData_00567c8c + 0x38) < 2) {
@@ -182,7 +182,7 @@ void Flow_RunHandler(int32_t arg1)
           (*(CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])(uPtr6);
         }
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-        uPtr6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+        uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
       } while (uPtr6 != (uint32_t *)0x0);
     }
     *(int32_t *)(globalData_00567c8c + 0x38) = *(int32_t *)(globalData_00567c8c + 0x38) + 1;
@@ -193,36 +193,36 @@ void Flow_RunHandler(int32_t arg1)
   if (iVal4 == 0) goto switchTable_00402651_default;
   *(int32_t *)(globalData_00567c8c + 0x28) = iVal4;
   *(uint32_t *)(globalData_00567c8c + 0x2c) = 0;
-  switch(iVal4) {
-  case 1:
+  switch(igi_float_bits(iVal4)) {
+  case 1065353216u:
     QTask_CloseEvent();
     return;
-  case 2:
+  case 1073741824u:
     uVal8 = 0;
     uVal7 = 0;
     goto label_004026d6;
-  case 4:
+  case 1082130432u:
     Game_New(arg1);
     FramesSet(0x1e);
     break;
-  case 5:
+  case 1084227584u:
     LevelRestart();
     FramesSet(0x1e);
     *(uint32_t *)(globalData_00567c8c + 0x28) = 4;
     break;
-  case 6:
+  case 1086324736u:
     uVal7 = Game_Get();
     QTask_FindType(uVal7);
     *(uint32_t *)(globalData_00567c8c + 0x28) = 3;
-  case 3:
+  case 1077936128u:
     uVal7 = Flow_GetScreen(string_LOCAL_menusystem_mainmenu_qsc_00536308,1,1,1);
     Menu_Manager(uVal7);
     break;
-  case 7:
+  case 1088421888u:
     uVal8 = 0;
     uVal7 = 1;
     goto label_004026d6;
-  case 8:
+  case 1090519040u:
     uVal8 = 1;
     uVal7 = 0;
 label_004026d6:

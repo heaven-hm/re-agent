@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Expand
  * Module    : script
- * Signature : uint32_t Regex_Expand(uint8_t *arg1,char *arg2)
+ * Signature : uint32_t Regex_Expand(uint8_t *arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "script.h"
 
-uint32_t Regex_Expand(uint8_t *arg1,char *arg2)
+uint32_t Regex_Expand(uint8_t *arg1, char *arg2)
 {
-  char *cPtr1;
+  char * cPtr1;
   bool bVal2;
   bool bVal3;
   int32_t iVal4;
@@ -25,8 +25,8 @@ uint32_t Regex_Expand(uint8_t *arg1,char *arg2)
   int32_t iVal6;
   int32_t iVal7;
   char cVal8;
-  uint8_t *uPtr9;
-  uint8_t *local_414;
+  uint8_t * uPtr9;
+  uint8_t * local_414;
   int32_t local_410;
   int32_t local_408;
   int32_t local_404;

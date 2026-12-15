@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_FreeVertexBuffers
  * Module    : d3d
- * Signature : void Direct3D_FreeVertexBuffers(void)
+ * Signature : uint32_t Direct3D_FreeVertexBuffers(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "d3d.h"
 
-void Direct3D_FreeVertexBuffers(void)
+uint32_t Direct3D_FreeVertexBuffers(void)
 {
   if (globalData_00bcad00 != (int32_t *)0x0) {
     (**(CodePointer **)(*globalData_00bcad00 + 8))(globalData_00bcad00);

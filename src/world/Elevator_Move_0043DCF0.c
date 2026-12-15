@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_Move_0043DCF0
  * Module    : world
- * Signature : void Elevator_Move_0043DCF0(int32_t arg1)
+ * Signature : uint32_t Elevator_Move_0043DCF0(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog+disambiguated (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void Elevator_Move_0043DCF0(int32_t arg1)
+uint32_t Elevator_Move_0043DCF0(int32_t arg1)
 {
   int32_t iVal1;
   int32_t iVal2;

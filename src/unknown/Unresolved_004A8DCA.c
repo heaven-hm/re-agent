@@ -17,7 +17,7 @@
 
 long double Unresolved_004A8DCA(void)
 {
-  CodePointer *cPtr1;
+  CodePointer * cPtr1;
   long double fVal2;
 
   cPtr1 = (CodePointer *)swi(6);

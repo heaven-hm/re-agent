@@ -3,7 +3,7 @@
  *
  * Name      : Hemicube_DrawTriangle
  * Module    : misc
- * Signature : void Hemicube_DrawTriangle (int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,uint32_t arg5,int32_t arg6,int32_t arg7 ,int32_t arg8,int32_t arg9,int32_t arg10,float *arg11,float *arg12,float *arg13 ,float *arg14,float *arg15,float *arg16,int32_t arg17)
+ * Signature : uint32_t Hemicube_DrawTriangle(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, uint32_t arg5, int32_t arg6, int32_t arg7, int32_t arg8, int32_t arg9, int32_t arg10, float *arg11, float *arg12, float *arg13, float *arg14, float *arg15, float *arg16, int32_t arg17)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Hemicube_DrawTriangle (int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,uint32_t arg5,int32_t arg6,int32_t arg7 ,int32_t arg8,int32_t arg9,int32_t arg10,float *arg11,float *arg12,float *arg13 ,float *arg14,float *arg15,float *arg16,int32_t arg17)
+uint32_t Hemicube_DrawTriangle(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, uint32_t arg5, int32_t arg6, int32_t arg7, int32_t arg8, int32_t arg9, int32_t arg10, float *arg11, float *arg12, float *arg13, float *arg14, float *arg15, float *arg16, int32_t arg17)
 {
   uint32_t uVal1;
   double dVal2;
@@ -32,9 +32,9 @@ void Hemicube_DrawTriangle (int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,
   int32_t iVal13;
   uint32_t uVal14;
   uint8_t bVal15;
-  float *fPtr16;
+  float * fPtr16;
   uint32_t uVal17;
-  float *fPtr18;
+  float * fPtr18;
   int32_t iVal19;
   int32_t iVal20;
   long double fVal21;
@@ -45,11 +45,11 @@ void Hemicube_DrawTriangle (int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,
   float local_88 [2];
   float local_80 [8];
   double local_60;
-  float *local_58;
+  float * local_58;
   double local_54;
-  float *local_40;
+  float * local_40;
   double local_2c;
-  float *local_20;
+  float * local_20;
   int32_t local_1c;
   double local_14;
   double local_c;
@@ -121,12 +121,12 @@ void Hemicube_DrawTriangle (int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,
       }
     }
     if (local_20[1] < 0.0) {
-      igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(local_20[1]);
-      arg14 = (float *)igi_subpiece32((const void *)&(local_c), 0);
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(local_20[1]));
+      arg14 = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(local_c), 0));
     }
     else {
-      igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(local_20[1] + 0.99999);
-      arg14 = (float *)igi_subpiece32((const void *)&(local_c), 0);
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(local_20[1] + 0.99999));
+      arg14 = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(local_c), 0));
     }
     if (local_58[1] < 0.0) {
       local_c = (double)(int64_t)ROUND(local_58[1] - 0.99999);
@@ -177,18 +177,18 @@ void Hemicube_DrawTriangle (int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,
       local_14 = dVal4 * dVal3 + (double)fPtr18[1];
       do {
         if (fVal21 < (long double)0.0) {
-          igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(fVal21);
-          arg14 = (float *)igi_subpiece32((const void *)&(local_c), 0);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(fVal21));
+          arg14 = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(local_c), 0));
         }
         else {
-          igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(fVal21 + (long double)0.9999899864196777);
-          arg14 = (float *)igi_subpiece32((const void *)&(local_c), 0);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(fVal21 + (long double)0.9999899864196777));
+          arg14 = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(local_c), 0));
         }
         if (dVal5 < 0.0) {
-          igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(dVal5 - 0.9999899864196777);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(dVal5 - 0.9999899864196777));
         }
         else {
-          igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(dVal5);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(dVal5));
         }
         if ((int32_t)arg14 < arg7) {
           arg14 = (float *)arg7;
@@ -209,12 +209,11 @@ void Hemicube_DrawTriangle (int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,
             fVal25 = (long double)dVal4 * (long double)fVal6 + (long double)local_14;
             do {
               if ((long double)*fPtr18 < fVal23) {
-                igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(((long double)1.0 / fVal23) * fVal25);
+                igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(((long double)1.0 / fVal23) * fVal25));
                 uVal14 = igi_subpiece32((const void *)&(local_c), 0) & uVal17;
-                igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(((long double)1.0 / fVal23) * fVal24);
-                *(uint32_t *)(iVal19 + arg1 + (int32_t)fPtr18) =
-                     *(uint32_t *)
-                      (arg4 + ((uVal14 << (bVal15 & 0x1f)) + (igi_subpiece32((const void *)&(local_c), 0) & uVal1)) * 4);
+                igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(((long double)1.0 / fVal23) * fVal24));
+                *(uint32_t *)(uintptr_t)(int64_t)((iVal19 + arg1 + (int32_t)fPtr18)) =
+                     *(uint32_t *)(uintptr_t)(int64_t)((arg4 + ((uVal14 << (bVal15 & 0x1f)) + (igi_subpiece32((const void *)&(local_c), 0) & uVal1)) * 4));
                 *fPtr18 = (float)fVal23;
               }
               fVal23 = fVal23 + (long double)fVal7;
@@ -236,12 +235,11 @@ void Hemicube_DrawTriangle (int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,
           dVal4 = dVal4 * (double)fVal6 + local_14;
           do {
             if (fVal23 < (long double)*fPtr18) {
-              igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(dVal4);
+              igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(dVal4));
               uVal14 = igi_subpiece32((const void *)&(local_c), 0) & uVal17;
-              igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(dVal11);
-              *(uint32_t *)(iVal19 + arg1 + (int32_t)fPtr18) =
-                   *(uint32_t *)
-                    (arg4 + ((uVal14 << (bVal15 & 0x1f)) + (igi_subpiece32((const void *)&(local_c), 0) & uVal1)) * 4);
+              igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(dVal11));
+              *(uint32_t *)(uintptr_t)(int64_t)((iVal19 + arg1 + (int32_t)fPtr18)) =
+                   *(uint32_t *)(uintptr_t)(int64_t)((arg4 + ((uVal14 << (bVal15 & 0x1f)) + (igi_subpiece32((const void *)&(local_c), 0) & uVal1)) * 4));
               *fPtr18 = (float)fVal23;
             }
             fVal23 = fVal23 + (long double)fVal7;
@@ -316,24 +314,24 @@ void Hemicube_DrawTriangle (int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,
       }
       fVal22 = (long double)fVal10 * (long double)fVal8 + (long double)arg13[2];
       local_2c = dVal4 * dVal2 + (double)*arg12;
-      arg15 = (float *)((int32_t)arg14 * arg3);
+      arg15 = (float *)(uintptr_t)(int64_t)(((int32_t)arg14 * arg3));
       local_14 = dVal4 * dVal3 + (double)arg12[1];
       arg8 = arg8 - (int32_t)arg14;
       dVal4 = local_c;
       do {
         if (fVal21 < (long double)0.0) {
-          igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(fVal21);
-          arg14 = (float *)igi_subpiece32((const void *)&(local_c), 0);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(fVal21));
+          arg14 = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(local_c), 0));
         }
         else {
-          igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(fVal21 + (long double)0.9999899864196777);
-          arg14 = (float *)igi_subpiece32((const void *)&(local_c), 0);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(fVal21 + (long double)0.9999899864196777));
+          arg14 = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(local_c), 0));
         }
         if (dVal4 < 0.0) {
-          igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(dVal4 - 0.9999899864196777);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(dVal4 - 0.9999899864196777));
         }
         else {
-          igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(dVal4);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(dVal4));
         }
         if ((int32_t)arg14 < arg7) {
           arg14 = (float *)arg7;
@@ -354,12 +352,11 @@ void Hemicube_DrawTriangle (int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,
             fVal25 = (long double)dVal5 * (long double)fVal6 + (long double)local_14;
             do {
               if ((long double)*fPtr18 < fVal23) {
-                igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(((long double)1.0 / fVal23) * fVal25);
+                igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(((long double)1.0 / fVal23) * fVal25));
                 uVal14 = igi_subpiece32((const void *)&(local_c), 0) & uVal17;
-                igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(((long double)1.0 / fVal23) * fVal24);
-                *(uint32_t *)(iVal13 + arg1 + (int32_t)fPtr18) =
-                     *(uint32_t *)
-                      (arg4 + ((uVal14 << (bVal15 & 0x1f)) + (igi_subpiece32((const void *)&(local_c), 0) & uVal1)) * 4);
+                igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(((long double)1.0 / fVal23) * fVal24));
+                *(uint32_t *)(uintptr_t)(int64_t)((iVal13 + arg1 + (int32_t)fPtr18)) =
+                     *(uint32_t *)(uintptr_t)(int64_t)((arg4 + ((uVal14 << (bVal15 & 0x1f)) + (igi_subpiece32((const void *)&(local_c), 0) & uVal1)) * 4));
                 *fPtr18 = (float)fVal23;
               }
               fVal23 = fVal23 + (long double)fVal7;
@@ -381,12 +378,11 @@ void Hemicube_DrawTriangle (int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,
           dVal5 = dVal5 * (double)fVal6 + local_14;
           do {
             if (fVal23 < (long double)*fPtr18) {
-              igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(dVal5);
+              igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(dVal5));
               uVal14 = igi_subpiece32((const void *)&(local_c), 0) & uVal17;
-              igi_subpiece32((const void *)&(local_c), 0) = (uint32_t)(int64_t)ROUND(dVal11);
-              *(uint32_t *)(iVal13 + arg1 + (int32_t)fPtr18) =
-                   *(uint32_t *)
-                    (arg4 + ((uVal14 << (bVal15 & 0x1f)) + (igi_subpiece32((const void *)&(local_c), 0) & uVal1)) * 4);
+              igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(dVal11));
+              *(uint32_t *)(uintptr_t)(int64_t)((iVal13 + arg1 + (int32_t)fPtr18)) =
+                   *(uint32_t *)(uintptr_t)(int64_t)((arg4 + ((uVal14 << (bVal15 & 0x1f)) + (igi_subpiece32((const void *)&(local_c), 0) & uVal1)) * 4));
               *fPtr18 = (float)fVal23;
             }
             fVal23 = fVal23 + (long double)fVal7;
@@ -400,7 +396,7 @@ void Hemicube_DrawTriangle (int32_t arg1,int32_t arg2,int32_t arg3,int32_t arg4,
         dVal4 = dVal4 + local_54;
         fVal22 = fVal22 + (long double)fVal8;
         local_2c = local_2c + dVal2;
-        arg15 = (float *)((int32_t)arg15 + arg3);
+        arg15 = (float *)(uintptr_t)(int64_t)(((int32_t)arg15 + arg3));
         arg8 = arg8 + -1;
         local_14 = local_14 + dVal3;
       } while (arg8 != 0);

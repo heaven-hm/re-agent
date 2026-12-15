@@ -3,7 +3,7 @@
  *
  * Name      : Keyboard_Update
  * Module    : keyboard
- * Signature : void Keyboard_Update(void)
+ * Signature : uint32_t Keyboard_Update(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "keyboard.h"
 
-void Keyboard_Update(void)
+uint32_t Keyboard_Update(void)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
 
   if (globalData_005c8e30 == 0) {
-    iVal1 = (**(CodePointer **)(*globalData_005c8e24 + 0x1c))(globalData_005c8e24);
+    iVal1 = (**(CodePointer **)(uintptr_t)(int64_t)((*globalData_005c8e24 + 0x1c)))(globalData_005c8e24);
     if (iVal1 != 0) {
       return;
     }
@@ -47,13 +47,13 @@ void Keyboard_Update(void)
       }
       return;
     }
-    iVal1 = (**(CodePointer **)(*globalData_005c8e24 + 0x24))(globalData_005c8e24,0x100,&globalData_00c28c62);
+    iVal1 = (**(CodePointer **)(uintptr_t)(int64_t)((*globalData_005c8e24 + 0x24)))(globalData_005c8e24,0x100,&globalData_00c28c62);
     if (iVal1 == 0) {
       return;
     }
-    iVal1 = (**(CodePointer **)(*globalData_005c8e24 + 0x1c))(globalData_005c8e24);
+    iVal1 = (**(CodePointer **)(uintptr_t)(int64_t)((*globalData_005c8e24 + 0x1c)))(globalData_005c8e24);
     if ((iVal1 == 0) &&
-       (iVal1 = (**(CodePointer **)(*globalData_005c8e24 + 0x24))(globalData_005c8e24,0x100,&globalData_00c28c62), iVal1 == 0))
+       (iVal1 = (**(CodePointer **)(uintptr_t)(int64_t)((*globalData_005c8e24 + 0x24)))(globalData_005c8e24,0x100,&globalData_00c28c62), iVal1 == 0))
     {
       return;
     }

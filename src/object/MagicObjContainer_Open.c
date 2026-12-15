@@ -3,7 +3,7 @@
  *
  * Name      : MagicObjContainer_Open
  * Module    : object
- * Signature : void MagicObjContainer_Open(void)
+ * Signature : uint32_t MagicObjContainer_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-void MagicObjContainer_Open(void)
+uint32_t MagicObjContainer_Open(void)
 {
   uint32_t uVal1;
 

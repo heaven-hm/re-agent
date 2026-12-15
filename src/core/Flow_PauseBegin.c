@@ -3,7 +3,7 @@
  *
  * Name      : Flow_PauseBegin
  * Module    : core
- * Signature : void Flow_PauseBegin(void)
+ * Signature : uint32_t Flow_PauseBegin(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Flow_PauseBegin(void)
+uint32_t Flow_PauseBegin(void)
 {
   if (globalData_00567c80 == 0) {
     globalData_00567c78 = Timer_GetMs();

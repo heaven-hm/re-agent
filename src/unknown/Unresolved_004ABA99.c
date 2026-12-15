@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ABA99
  * Module    : unknown
- * Signature : int32_t Unresolved_004ABA99(int32_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : int32_t Unresolved_004ABA99(int32_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004ABA99(int32_t *arg1,uint32_t arg2,uint32_t arg3)
+int32_t Unresolved_004ABA99(int32_t *arg1, uint32_t arg2, uint32_t arg3)
 {
-  uint8_t *bPtr1;
-  uint8_t *bPtr2;
+  uint8_t * bPtr1;
+  uint8_t * bPtr2;
   int32_t iVal3;
   uint8_t bVal4;
-  uint8_t *bPtr5;
+  uint8_t * bPtr5;
   uint32_t uVal6;
-  uint8_t *bPtr7;
+  uint8_t * bPtr7;
 
   bPtr2 = (uint8_t *)*arg1;
   bPtr1 = (uint8_t *)(arg1 + 0x3e);

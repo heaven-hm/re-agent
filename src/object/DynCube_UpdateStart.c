@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_UpdateStart
  * Module    : object
- * Signature : void DynCube_UpdateStart(int32_t *arg1,int32_t arg2)
+ * Signature : uint32_t DynCube_UpdateStart(int32_t *arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "object.h"
 
-void DynCube_UpdateStart(int32_t *arg1,int32_t arg2)
+uint32_t DynCube_UpdateStart(int32_t *arg1, int32_t arg2)
 {
   uint32_t uVal1;
   int32_t iVal2;
   uint8_t bVal3;
   int32_t iVal4;
-  int32_t *ptrVal5;
-  int32_t *ptrVal6;
-  uint32_t *uPtr7;
-  double *dPtr8;
-  int32_t *ptrVal9;
-  int32_t *ptrVal10;
-  uint32_t *uPtr11;
+  int32_t * ptrVal5;
+  int32_t * ptrVal6;
+  uint32_t * uPtr7;
+  double * dPtr8;
+  int32_t * ptrVal9;
+  int32_t * ptrVal10;
+  uint32_t * uPtr11;
   int32_t local_70 [10];
   int32_t local_48 [2];
   uint32_t local_40 [4];
@@ -36,8 +36,8 @@ void DynCube_UpdateStart(int32_t *arg1,int32_t arg2)
   double local_20;
   uint32_t local_18;
   int32_t local_14;
-  int32_t *local_10;
-  int32_t *local_c;
+  int32_t * local_10;
+  int32_t * local_c;
   int32_t local_8;
 
   iVal2 = (int32_t)arg1;
@@ -98,7 +98,7 @@ void DynCube_UpdateStart(int32_t *arg1,int32_t arg2)
       uPtr11 = (uint32_t *)(iVal2 + 0x40 + arg2 * 0x18);
       for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
         *uPtr11 = *(uint32_t *)dPtr8;
-        dPtr8 = (double *)((int32_t)dPtr8 + 4);
+        dPtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4));
         uPtr11 = uPtr11 + 1;
       }
       *(int32_t *)(iVal2 + 0xd0 + arg2 * 4) = local_14;
@@ -110,7 +110,7 @@ void DynCube_UpdateStart(int32_t *arg1,int32_t arg2)
     uPtr11 = (uint32_t *)(iVal2 + 0x40 + arg2 * 0x18);
     for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
       *uPtr11 = *(uint32_t *)dPtr8;
-      dPtr8 = (double *)((int32_t)dPtr8 + 4);
+      dPtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4));
       uPtr11 = uPtr11 + 1;
     }
     *(uint32_t *)(iVal2 + 0xd0 + arg2 * 4) = 0x1e;

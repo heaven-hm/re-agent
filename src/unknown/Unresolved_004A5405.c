@@ -21,7 +21,7 @@ int32_t Unresolved_004A5405(uint8_t *arg1)
   uint32_t uVal2;
   int32_t iVal3;
   uint32_t uVal4;
-  uint8_t *bPtr5;
+  uint8_t * bPtr5;
 
   while( true ) {
     if (globalData_0054427c < 2) {

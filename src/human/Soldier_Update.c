@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_Update
  * Module    : human
- * Signature : void Soldier_Update(int32_t arg1)
+ * Signature : uint32_t Soldier_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.765, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void Soldier_Update(int32_t arg1)
+uint32_t Soldier_Update(int32_t arg1)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
   float fVal3;
   float fVal4;

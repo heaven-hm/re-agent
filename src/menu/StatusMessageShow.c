@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageShow
  * Module    : menu
- * Signature : int32_t StatusMessageShow(uint32_t arg1,char *arg2,char *arg3,char *arg4)
+ * Signature : int32_t StatusMessageShow(uint32_t arg1, char *arg2, char *arg3, char *arg4)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "menu.h"
 
-int32_t StatusMessageShow(uint32_t arg1,char *arg2,char *arg3,char *arg4)
+int32_t StatusMessageShow(uint32_t arg1, char *arg2, char *arg3, char *arg4)
 {
   char cVal1;
   uint16_t extraOutVar;
   int32_t iVal2;
-  char *cPtr3;
+  char * cPtr3;
   uint32_t uVal4;
   uint32_t uVal5;
-  char *cPtr6;
+  char * cPtr6;
 
   Mem_PushMode(1);
   iVal2 = Task_New(arg1,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00540a8c) & 0xFFFFULL))),0);

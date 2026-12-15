@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_Create
  * Module    : menu
- * Signature : void StatusScreen_Create(int32_t arg1)
+ * Signature : uint32_t StatusScreen_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "menu.h"
 
-void StatusScreen_Create(int32_t arg1)
+uint32_t StatusScreen_Create(int32_t arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
   uint32_t uVal3;
-  uint8_t **uPtrPtr4;
+  uint8_t ** uPtrPtr4;
   uint32_t stackU_18;
   uint32_t stackU_14;
   float stackF_10;
@@ -82,14 +82,14 @@ void StatusScreen_Create(int32_t arg1)
   } while ((int32_t)uPtrPtr4 < 0x540b98);
   iVal1 = ComputerRes_Get(0x43a00000,0x43700000,&globalData_00540d40);
   uVal3 = Text_New(*(uint32_t *)(iVal1 + 0x10));
-  *(uint32_t *)(arg1 + 0x4e0) = uVal3;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x4e0)) = uVal3;
   iVal1 = ComputerRes_Get(0,0,&globalData_00567c74);
   iVal1 = Text_New(*(uint32_t *)(iVal1 + 0x10));
   *(int32_t *)(arg1 + 0x4dc) = iVal1;
   *(uint32_t *)(iVal1 + 0x24) = *(uint32_t *)(iVal1 + 0x24) | 0x80;
   uVal3 = StatusMessageScreen_New(arg1);
-  *(uint32_t *)(arg1 + 0x4e4) = uVal3;
-  *(uint32_t *)(arg1 + 0x4e8) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x4e4)) = uVal3;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x4e8)) = 0;
   *(uint32_t *)(arg1 + 0x4ec) = 0;
   return;
 }

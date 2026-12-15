@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Create
  * Module    : sound
- * Signature : void ConditionalSound_Create(int32_t arg1)
+ * Signature : uint32_t ConditionalSound_Create(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void ConditionalSound_Create(int32_t arg1)
+uint32_t ConditionalSound_Create(int32_t arg1)
 {
   VarString_Init(arg1 + 0x20);
   *(uint32_t *)(arg1 + 0x90) = 0;

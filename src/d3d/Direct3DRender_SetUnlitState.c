@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_SetUnlitState
  * Module    : d3d
- * Signature : void Direct3DRender_SetUnlitState(void)
+ * Signature : uint32_t Direct3DRender_SetUnlitState(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_SetUnlitState(void)
+uint32_t Direct3DRender_SetUnlitState(void)
 {
   int32_t iVal1;
   uint32_t uVal2;

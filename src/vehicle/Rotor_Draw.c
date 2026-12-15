@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_Draw
  * Module    : vehicle
- * Signature : void Rotor_Draw(int32_t arg1)
+ * Signature : uint32_t Rotor_Draw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "vehicle.h"
 
-void Rotor_Draw(int32_t arg1)
+uint32_t Rotor_Draw(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
   uint32_t uVal3;
   uint32_t uVal4;
-  uint32_t *uPtr5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr5;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
   uint32_t stackArr_40 [6];
   uint32_t stackArr_28 [10];
 
@@ -67,7 +67,7 @@ void Rotor_Draw(int32_t arg1)
                   (uPtr6,stackArr_40);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr6 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr6 != (uint32_t *)0x0);
   }
   return;

@@ -21,7 +21,7 @@ uint32_t Script_EvalExpr(char *arg1)
   int32_t iVal2;
   uint32_t uVal3;
   uint32_t uVal4;
-  char *cPtr5;
+  char * cPtr5;
   uint32_t local_854;
   uint8_t local_850 [32];
   uint8_t local_830 [48];

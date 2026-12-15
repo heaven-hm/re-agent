@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_ClipTriangle
  * Module    : render
- * Signature : void TerrainMesh_ClipTriangle (uint32_t *arg1,uint32_t *arg2,uint32_t *arg3,uint32_t *arg4, uint32_t *arg5,uint32_t *arg6,uint32_t *arg7,uint32_t *arg8, uint32_t *arg9,uint8_t arg10,uint8_t arg11,uint8_t arg12)
+ * Signature : uint32_t TerrainMesh_ClipTriangle(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4, uint32_t *arg5, uint32_t *arg6, uint32_t *arg7, uint32_t *arg8, uint32_t *arg9, uint32_t arg10, uint32_t arg11, uint32_t arg12)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void TerrainMesh_ClipTriangle (uint32_t *arg1,uint32_t *arg2,uint32_t *arg3,uint32_t *arg4, uint32_t *arg5,uint32_t *arg6,uint32_t *arg7,uint32_t *arg8, uint32_t *arg9,uint8_t arg10,uint8_t arg11,uint8_t arg12)
+uint32_t TerrainMesh_ClipTriangle(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4, uint32_t *arg5, uint32_t *arg6, uint32_t *arg7, uint32_t *arg8, uint32_t *arg9, uint32_t arg10, uint32_t arg11, uint32_t arg12)
 {
   uint32_t uVal1;
   uint32_t uVal2;
@@ -24,8 +24,8 @@ void TerrainMesh_ClipTriangle (uint32_t *arg1,uint32_t *arg2,uint32_t *arg3,uint
   uint32_t uVal5;
   uint32_t uVal6;
   int32_t iVal7;
-  uint32_t *uPtr8;
-  uint32_t *uPtr9;
+  uint32_t * uPtr8;
+  uint32_t * uPtr9;
   uint32_t uVal10;
   uint32_t uVal11;
 

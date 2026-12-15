@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC8F3
  * Module    : unknown
- * Signature : void Unresolved_004AC8F3(uint32_t *arg1,uint32_t arg2)
+ * Signature : uint32_t Unresolved_004AC8F3(uint32_t *arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "unknown.h"
 
-void Unresolved_004AC8F3(uint32_t *arg1,uint32_t arg2)
+uint32_t Unresolved_004AC8F3(uint32_t *arg1, uint32_t arg2)
 {
   uint32_t uVal1;
   int32_t iVal2;
   uint8_t bVal3;
   int32_t iVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   int32_t local_8;
 
   local_8 = 3;

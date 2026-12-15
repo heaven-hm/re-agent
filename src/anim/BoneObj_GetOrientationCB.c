@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetOrientationCB
  * Module    : anim
- * Signature : uint32_t BoneObj_GetOrientationCB(float *arg1,float *arg2,float *arg3)
+ * Signature : uint32_t BoneObj_GetOrientationCB(float *arg1, float *arg2, float *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_GetOrientationCB(float *arg1,float *arg2,float *arg3)
+uint32_t BoneObj_GetOrientationCB(float *arg1, float *arg2, float *arg3)
 {
   float fVal1;
   float fVal2;
@@ -33,12 +33,12 @@ uint32_t BoneObj_GetOrientationCB(float *arg1,float *arg2,float *arg3)
   float fVal14;
   float fVal15;
   float fVal16;
-  float *fPtr17;
+  float * fPtr17;
   int32_t iVal18;
   float fVal19;
-  float *fPtr20;
-  float *fPtr21;
-  float *fPtr22;
+  float * fPtr20;
+  float * fPtr21;
+  float * fPtr22;
   float afStack_14 [4];
   float stackF_4;
 
@@ -50,8 +50,8 @@ uint32_t BoneObj_GetOrientationCB(float *arg1,float *arg2,float *arg3)
   arg2[1] = (float)((uint32_t)arg2[1] | 0x40000);
   fPtr20 = arg3 + 2;
   BoneObj_GetRoot(0,&arg3);
-  switch(fPtr17[1]) {
-  case 0.0:
+  switch(igi_float_bits(fPtr17[1])) {
+  case 0u:
     if (fVal19 == 0.0) {
       fVal2 = *arg3;
       fVal1 = arg3[1];
@@ -60,11 +60,11 @@ uint32_t BoneObj_GetOrientationCB(float *arg1,float *arg2,float *arg3)
       afStack_14[2] = arg3[2];
     }
     else {
-      fVal2 = *(float *)((int32_t)fVal19 + 0x4c);
-      fVal1 = *(float *)((int32_t)fVal19 + 0x50);
-      afStack_14[3] = *(float *)((int32_t)fVal19 + 0x58);
-      afStack_14[2] = *(float *)((int32_t)fVal19 + 0x54);
-      fVal19 = *(float *)((int32_t)fVal19 + 0x5c);
+      fVal2 = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal19 + 0x4c));
+      fVal1 = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal19 + 0x50));
+      afStack_14[3] = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal19 + 0x58));
+      afStack_14[2] = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal19 + 0x54));
+      fVal19 = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal19 + 0x5c));
     }
     afStack_14[2] = -afStack_14[2];
     fVal1 = -fVal1;
@@ -100,14 +100,14 @@ uint32_t BoneObj_GetOrientationCB(float *arg1,float *arg2,float *arg3)
       return 0;
     }
     break;
-  case 1.4013e-45:
+  case 1u:
     for (iVal18 = 5; iVal18 != 0; iVal18 = iVal18 + -1) {
       *arg1 = *fPtr20;
       fPtr20 = fPtr20 + 1;
       arg1 = arg1 + 1;
     }
     return 0;
-  case 2.8026e-45:
+  case 2u:
     if (fVal19 == 0.0) {
       for (iVal18 = 5; iVal18 != 0; iVal18 = iVal18 + -1) {
         *arg1 = *fPtr20;
@@ -116,13 +116,13 @@ uint32_t BoneObj_GetOrientationCB(float *arg1,float *arg2,float *arg3)
       }
       return 0;
     }
-    fVal7 = -*(float *)((int32_t)fVal19 + 0x4c);
-    fVal11 = -*(float *)((int32_t)fVal19 + 0x50);
-    fVal14 = -*(float *)((int32_t)fVal19 + 0x54);
+    fVal7 = -*(float *)(uintptr_t)(int64_t)(((int32_t)fVal19 + 0x4c));
+    fVal11 = -*(float *)(uintptr_t)(int64_t)(((int32_t)fVal19 + 0x50));
+    fVal14 = -*(float *)(uintptr_t)(int64_t)(((int32_t)fVal19 + 0x54));
     fVal1 = fPtr17[3];
     fVal2 = fPtr17[4];
-    fVal6 = *(float *)((int32_t)fVal19 + 0x58);
-    iVal18 = *(int32_t *)((int32_t)fVal19 + 0x5c);
+    fVal6 = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal19 + 0x58));
+    iVal18 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal19 + 0x5c));
     fVal19 = fPtr17[4];
     fVal3 = fPtr17[3];
     fVal4 = fPtr17[5];
@@ -152,14 +152,14 @@ uint32_t BoneObj_GetOrientationCB(float *arg1,float *arg2,float *arg3)
       return 0;
     }
     break;
-  case 4.2039e-45:
+  case 3u:
     for (iVal18 = 5; iVal18 != 0; iVal18 = iVal18 + -1) {
       *arg1 = *fPtr20;
       fPtr20 = fPtr20 + 1;
       arg1 = arg1 + 1;
     }
     return 1;
-  case 5.60519e-45:
+  case 4u:
     if (fVal19 == 0.0) {
       afStack_14[0] = -*arg3;
       afStack_14[3] = arg3[3];
@@ -168,7 +168,7 @@ uint32_t BoneObj_GetOrientationCB(float *arg1,float *arg2,float *arg3)
       stackF_4 = arg3[4];
     }
     else {
-      fPtr21 = (float *)((int32_t)fVal19 + 0x4c);
+      fPtr21 = (float *)(uintptr_t)(int64_t)(((int32_t)fVal19 + 0x4c));
       fPtr22 = afStack_14;
       for (iVal18 = 5; iVal18 != 0; iVal18 = iVal18 + -1) {
         *fPtr22 = *fPtr21;
@@ -206,7 +206,7 @@ uint32_t BoneObj_GetOrientationCB(float *arg1,float *arg2,float *arg3)
     arg1[2] = fVal10 * fVal19;
     arg1[3] = fVal6 * fVal19;
     return 1;
-  case 7.00649e-45:
+  case 5u:
     fVal19 = arg3[2];
     fVal1 = arg3[1];
     fVal2 = fPtr17[3];

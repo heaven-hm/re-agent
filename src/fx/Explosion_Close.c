@@ -3,7 +3,7 @@
  *
  * Name      : Explosion_Close
  * Module    : fx
- * Signature : void Explosion_Close(void)
+ * Signature : uint32_t Explosion_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Explosion_Close(void)
+uint32_t Explosion_Close(void)
 {
   uint16_t extraOutVar;
   uint16_t extraOutVar00;

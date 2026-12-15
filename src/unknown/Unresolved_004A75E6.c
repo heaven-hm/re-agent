@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A75E6
  * Module    : unknown
- * Signature : void Unresolved_004A75E6(char *arg1,int32_t arg2)
+ * Signature : uint32_t Unresolved_004A75E6(char *arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A75E6(char *arg1,int32_t arg2)
+uint32_t Unresolved_004A75E6(char *arg1, int32_t arg2)
 {
   size_t sVal1;
 

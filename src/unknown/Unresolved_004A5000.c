@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5000
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A5000(uint32_t *arg1,int32_t arg2,void *arg3,uint32_t arg4, uint32_t arg5)
+ * Signature : uint32_t Unresolved_004A5000(uint32_t *arg1, int32_t arg2, void *arg3, uint32_t arg4, uint32_t arg5)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,17 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A5000(uint32_t *arg1,int32_t arg2,void *arg3,uint32_t arg4, uint32_t arg5)
+uint32_t Unresolved_004A5000(uint32_t *arg1, int32_t arg2, void *arg3, uint32_t arg4, uint32_t arg5)
 {
-  void *ptrVal1;
+  uint32_t register0x00000010;
+  void * ptrVal1;
   uint32_t uVal2;
   uint32_t unaffEBX;
   uint32_t unaffEBP;
   uint32_t unaffESI;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   uint32_t unaffEDI;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
   uint32_t unaffRetaddr;
 
   *arg1 = unaffEBP;

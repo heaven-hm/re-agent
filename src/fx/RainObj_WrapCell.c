@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_WrapCell
  * Module    : fx
- * Signature : void RainObj_WrapCell(int32_t arg1,double *arg2,float arg3)
+ * Signature : uint32_t RainObj_WrapCell(int32_t arg1, double *arg2, double arg3)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void RainObj_WrapCell(int32_t arg1,double *arg2,float arg3)
+uint32_t RainObj_WrapCell(int32_t arg1, double *arg2, double arg3)
 {
   double dVal1;
   double dVal2;

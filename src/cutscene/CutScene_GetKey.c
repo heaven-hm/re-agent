@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_GetKey
  * Module    : cutscene
- * Signature : int32_t CutScene_GetKey(int32_t arg1,int32_t arg2,int32_t arg3)
+ * Signature : int32_t CutScene_GetKey(int32_t arg1, int32_t arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "cutscene.h"
 
-int32_t CutScene_GetKey(int32_t arg1,int32_t arg2,int32_t arg3)
+int32_t CutScene_GetKey(int32_t arg1, int32_t arg2, int32_t arg3)
 {
   if (arg3 < 0) {
     arg3 = 0;

@@ -3,7 +3,7 @@
  *
  * Name      : GunPickup_New
  * Module    : weapon
- * Signature : int32_t GunPickup_New(uint32_t arg1,uint32_t *arg2,uint32_t arg3,uint32_t arg4)
+ * Signature : int32_t GunPickup_New(uint32_t arg1, uint32_t *arg2, uint32_t arg3, uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-int32_t GunPickup_New(uint32_t arg1,uint32_t *arg2,uint32_t arg3,uint32_t arg4)
+int32_t GunPickup_New(uint32_t arg1, uint32_t *arg2, uint32_t arg3, uint32_t arg4)
 {
   bool bVal1;
   float fVal2;
@@ -24,8 +24,8 @@ int32_t GunPickup_New(uint32_t arg1,uint32_t *arg2,uint32_t arg3,uint32_t arg4)
   uint32_t uVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
-  uint32_t *uPtr8;
+  uint32_t * uPtr7;
+  uint32_t * uPtr8;
   float local_b4;
   float local_b0;
   uint32_t local_ac;

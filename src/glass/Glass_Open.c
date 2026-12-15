@@ -3,7 +3,7 @@
  *
  * Name      : Glass_Open
  * Module    : glass
- * Signature : void Glass_Open(void)
+ * Signature : uint32_t Glass_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "glass.h"
 
-void Glass_Open(void)
+uint32_t Glass_Open(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;

@@ -3,7 +3,7 @@
  *
  * Name      : Graph_IsInNode
  * Module    : graph
- * Signature : uint32_t Graph_IsInNode(double *arg1,int32_t arg2,double arg3,char arg4)
+ * Signature : uint32_t Graph_IsInNode(double *arg1, int32_t arg2, double arg3, int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "graph.h"
 
-uint32_t Graph_IsInNode(double *arg1,int32_t arg2,double arg3,char arg4)
+uint32_t Graph_IsInNode(double *arg1, int32_t arg2, double arg3, int32_t arg4)
 {
   float fVal1;
   float fVal2;
@@ -46,7 +46,7 @@ uint32_t Graph_IsInNode(double *arg1,int32_t arg2,double arg3,char arg4)
       local_30 = -local_30;
     }
     if (local_30 >= 4096.0 && (local_30 == 4096.0) == 0) {
-      return (uint32_t)(uint16_t)((uint16_t)(local_30 < 4096.0) << 8 | (uint16_t)NAN(local_30) << 10 |
+      return (uint32_t)(uint16_t)((uint16_t)(local_30 < 4096.0) << 8 | (uint16_t)igi_nan_cmp(local_30) << 10 |
                            (uint16_t)(local_30 == 4096.0) << 0xe);
     }
   }
@@ -61,17 +61,17 @@ uint32_t Graph_IsInNode(double *arg1,int32_t arg2,double arg3,char arg4)
             local_18 * (float)local_50 + local_c * (float)(double)((uint64_t)(((uint64_t)(stackU_44) << 32) | ((uint64_t)(local_48) & 0xFFFFFFFFULL)));
     fVal3 = *(float *)(arg2 + 0x24) + (float)arg3;
     fVal4 = fVal3 * -4096.0;
-    uVal5 = (uint32_t)(uint16_t)((uint16_t)(fVal1 < fVal4) << 8 | (uint16_t)(NAN(fVal1) || NAN(fVal4)) << 10 |
+    uVal5 = (uint32_t)(uint16_t)((uint16_t)(fVal1 < fVal4) << 8 | (uint16_t)(igi_nan_cmp(fVal1) || igi_nan_cmp(fVal4)) << 10 |
                           (uint16_t)(fVal1 == fVal4) << 0xe);
     if (fVal1 >= fVal4) {
       fVal3 = fVal3 * 4096.0;
-      uVal5 = (uint32_t)(uint16_t)((uint16_t)(fVal1 < fVal3) << 8 | (uint16_t)(NAN(fVal1) || NAN(fVal3)) << 10
+      uVal5 = (uint32_t)(uint16_t)((uint16_t)(fVal1 < fVal3) << 8 | (uint16_t)(igi_nan_cmp(fVal1) || igi_nan_cmp(fVal3)) << 10
                             | (uint16_t)(fVal1 == fVal3) << 0xe);
       if ((fVal1 < fVal3 || (fVal1 == fVal3) != 0) &&
          (uVal5 = (uint32_t)(uint16_t)((uint16_t)(fVal2 < fVal4) << 8 |
-                                 (uint16_t)(NAN(fVal2) || NAN(fVal4)) << 10 |
+                                 (uint16_t)(igi_nan_cmp(fVal2) || igi_nan_cmp(fVal4)) << 10 |
                                 (uint16_t)(fVal2 == fVal4) << 0xe), fVal2 >= fVal4)) {
-        uVal6 = (uint16_t)(fVal2 < fVal3) << 8 | (uint16_t)(NAN(fVal2) || NAN(fVal3)) << 10 |
+        uVal6 = (uint16_t)(fVal2 < fVal3) << 8 | (uint16_t)(igi_nan_cmp(fVal2) || igi_nan_cmp(fVal3)) << 10 |
                 (uint16_t)(fVal2 == fVal3) << 0xe;
         uVal5 = (uint32_t)uVal6;
         if (fVal2 < fVal3 || (fVal2 == fVal3) != 0) {

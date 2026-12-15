@@ -3,7 +3,7 @@
  *
  * Name      : DebugText_Delete
  * Module    : core
- * Signature : void DebugText_Delete(void)
+ * Signature : uint32_t DebugText_Delete(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void DebugText_Delete(void)
+uint32_t DebugText_Delete(void)
 {
   if (globalData_00a5ebd4 != 0) {
     Grid_Free(*globalData_00a5ebd0);

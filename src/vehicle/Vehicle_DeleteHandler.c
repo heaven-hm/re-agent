@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_DeleteHandler
  * Module    : vehicle
- * Signature : void Vehicle_DeleteHandler(void)
+ * Signature : uint32_t Vehicle_DeleteHandler(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-void Vehicle_DeleteHandler(void)
+uint32_t Vehicle_DeleteHandler(void)
 {
   Error_Show(string_Vehicle_delete_handler_must_be_o_0054e230);
   do {

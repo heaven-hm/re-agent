@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_LoadParameters
  * Module    : world
- * Signature : void Elevator_LoadParameters(int32_t arg1)
+ * Signature : uint32_t Elevator_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "world.h"
 
-void Elevator_LoadParameters(int32_t arg1)
+uint32_t Elevator_LoadParameters(int32_t arg1)
 {
   float fVal1;
-  uint8_t *uPtr2;
+  uint8_t * uPtr2;
   int32_t iVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
   int32_t iVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   long double fVal7;
   uint32_t local_20;
   uint32_t local_1c;

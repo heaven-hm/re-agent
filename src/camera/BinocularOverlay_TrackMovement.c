@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_TrackMovement
  * Module    : camera
- * Signature : void BinocularOverlay_TrackMovement(int32_t arg1)
+ * Signature : uint32_t BinocularOverlay_TrackMovement(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_TrackMovement(int32_t arg1)
+uint32_t BinocularOverlay_TrackMovement(int32_t arg1)
 {
   char cVal1;
   uint32_t uVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
   float fVal4;
   uint16_t extraOutVar;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   int32_t iVal6;
   int32_t iVal7;
   int32_t iVal8;
-  double *dPtr9;
+  double * dPtr9;
   long double fVal10;
   long double fVal11;
   long double fVal12;
   float local_80;
   float local_7c;
   float local_78;
-  int32_t *local_74;
-  int32_t *local_70;
+  int32_t * local_74;
+  int32_t * local_70;
   float local_6c;
   float local_68;
   uint32_t local_64;
@@ -83,7 +83,7 @@ void BinocularOverlay_TrackMovement(int32_t arg1)
             for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
               *(uint32_t *)dPtr9 = *uPtr5;
               uPtr5 = uPtr5 + 1;
-              dPtr9 = (double *)((int32_t)dPtr9 + 4);
+              dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
             }
             fVal10 = (long double)local_30 - (long double)_globalData_00bcab08;
             fVal11 = (long double)local_28 - (long double)_globalData_00bcab10;

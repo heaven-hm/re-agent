@@ -3,7 +3,7 @@
  *
  * Name      : GlobalLight_Apply
  * Module    : globallight
- * Signature : void GlobalLight_Apply(int32_t arg1)
+ * Signature : uint32_t GlobalLight_Apply(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.375, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "globallight.h"
 
-void GlobalLight_Apply(int32_t arg1)
+uint32_t GlobalLight_Apply(int32_t arg1)
 {
   float fVal1;
   int32_t iVal2;
   int32_t iVal3;
   int32_t iVal4;
-  float *fPtr5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
+  float * fPtr5;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
-  float *fPtr8;
+  float * fPtr8;
   uint16_t extraOutVar01;
-  float *fPtr9;
+  float * fPtr9;
   int32_t iVal10;
 
   iVal2 = arg1;
@@ -67,9 +67,9 @@ void GlobalLight_Apply(int32_t arg1)
       *(uint32_t *)((int32_t)&globalData_00b818a0 + iVal3) = uPtr6[-3];
       *(uint32_t *)((int32_t)&globalData_00b818a4 + iVal3) = uPtr6[-2];
       *(uint32_t *)((int32_t)&globalData_00b818a8 + iVal3) = uPtr6[-1];
-      *(uint32_t *)((int32_t)&globalData_00b818e0 + iVal3) = *uPtr6;
-      *(uint32_t *)((int32_t)&globalData_00b818e4 + iVal3) = uPtr6[1];
-      *(uint32_t *)((int32_t)&globalData_00b818e8 + iVal3) = uPtr6[2];
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00b818e0 + iVal3)) = *uPtr6;
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00b818e4 + iVal3)) = uPtr6[1];
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00b818e8 + iVal3)) = uPtr6[2];
       *fPtr8 = (float)uPtr6[3] * 0.0005;
       uPtr6 = uPtr6 + 0x10;
       fPtr8 = fPtr5;
@@ -117,9 +117,9 @@ label_00527c5e:
       *(uint32_t *)((int32_t)&globalData_00b818a0 + iVal3) = uPtr6[-3];
       *(uint32_t *)((int32_t)&globalData_00b818a4 + iVal3) = uPtr6[-2];
       *(uint32_t *)((int32_t)&globalData_00b818a8 + iVal3) = uPtr6[-1];
-      *(uint32_t *)((int32_t)&globalData_00b818e0 + iVal3) = *uPtr6;
-      *(uint32_t *)((int32_t)&globalData_00b818e4 + iVal3) = uPtr6[1];
-      *(uint32_t *)((int32_t)&globalData_00b818e8 + iVal3) = uPtr6[2];
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00b818e0 + iVal3)) = *uPtr6;
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00b818e4 + iVal3)) = uPtr6[1];
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00b818e8 + iVal3)) = uPtr6[2];
       *fPtr8 = (float)uPtr6[3] * 0.0005;
       uPtr6 = uPtr6 + 0x10;
       iVal3 = iVal3 + 0xc;
@@ -158,7 +158,7 @@ label_00527c5e:
         fPtr9 = (float *)(iVal3 + 0x54);
         do {
           arg1 = arg1 + -1;
-          fPtr8[-1] = (*(float *)((int32_t)fPtr5 + (iVal3 - iVal10)) - *fPtr5) * fVal1 + *fPtr5;
+          fPtr8[-1] = (*(float *)(uintptr_t)(int64_t)(((int32_t)fPtr5 + (iVal3 - iVal10))) - *fPtr5) * fVal1 + *fPtr5;
           *fPtr8 = (fPtr9[-1] - fPtr5[1]) * fVal1 + fPtr5[1];
           fPtr8[1] = (*fPtr9 - fPtr5[2]) * fVal1 + fPtr5[2];
           fPtr8[2] = (fPtr9[1] - fPtr5[3]) * fVal1 + fPtr5[3];
@@ -206,9 +206,9 @@ label_00527c5e:
           *(uint32_t *)((int32_t)&globalData_00b818a0 + iVal3) = uPtr6[-3];
           *(uint32_t *)((int32_t)&globalData_00b818a4 + iVal3) = uPtr6[-2];
           *(uint32_t *)((int32_t)&globalData_00b818a8 + iVal3) = uPtr6[-1];
-          *(uint32_t *)((int32_t)&globalData_00b818e0 + iVal3) = *uPtr6;
-          *(uint32_t *)((int32_t)&globalData_00b818e4 + iVal3) = uPtr6[1];
-          *(uint32_t *)((int32_t)&globalData_00b818e8 + iVal3) = uPtr6[2];
+          *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00b818e0 + iVal3)) = *uPtr6;
+          *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00b818e4 + iVal3)) = uPtr6[1];
+          *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00b818e8 + iVal3)) = uPtr6[2];
           *fPtr8 = (float)uPtr6[3] * 0.0005;
           uPtr6 = uPtr6 + 0x10;
           iVal3 = iVal3 + 0xc;
@@ -250,9 +250,9 @@ label_00527c5e:
         *(uint32_t *)((int32_t)&globalData_00b818a0 + iVal3) = uPtr6[-3];
         *(uint32_t *)((int32_t)&globalData_00b818a4 + iVal3) = uPtr6[-2];
         *(uint32_t *)((int32_t)&globalData_00b818a8 + iVal3) = uPtr6[-1];
-        *(uint32_t *)((int32_t)&globalData_00b818e0 + iVal3) = *uPtr6;
-        *(uint32_t *)((int32_t)&globalData_00b818e4 + iVal3) = uPtr6[1];
-        *(uint32_t *)((int32_t)&globalData_00b818e8 + iVal3) = uPtr6[2];
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00b818e0 + iVal3)) = *uPtr6;
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00b818e4 + iVal3)) = uPtr6[1];
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00b818e8 + iVal3)) = uPtr6[2];
         *fPtr8 = (float)uPtr6[3] * 0.0005;
         uPtr6 = uPtr6 + 0x10;
         iVal3 = iVal3 + 0xc;
@@ -304,9 +304,9 @@ label_00527c5e:
     *(uint32_t *)((int32_t)&globalData_00b818a0 + iVal3) = uPtr6[-3];
     *(uint32_t *)((int32_t)&globalData_00b818a4 + iVal3) = uPtr6[-2];
     *(uint32_t *)((int32_t)&globalData_00b818a8 + iVal3) = uPtr6[-1];
-    *(uint32_t *)((int32_t)&globalData_00b818e0 + iVal3) = *uPtr6;
-    *(uint32_t *)((int32_t)&globalData_00b818e4 + iVal3) = uPtr6[1];
-    *(uint32_t *)((int32_t)&globalData_00b818e8 + iVal3) = uPtr6[2];
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00b818e0 + iVal3)) = *uPtr6;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00b818e4 + iVal3)) = uPtr6[1];
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00b818e8 + iVal3)) = uPtr6[2];
     *fPtr8 = (float)uPtr6[3] * 0.0005;
     *(uint32_t *)((int32_t)&globalData_00b816c0 + iVal3) = uPtr6[4];
     *(uint32_t *)((int32_t)&globalData_00b816c4 + iVal3) = uPtr6[5];

@@ -3,7 +3,7 @@
  *
  * Name      : Path_GetExtension
  * Module    : misc
- * Signature : char * Path_GetExtension(char *arg1,int32_t arg2,char *arg3)
+ * Signature : char * Path_GetExtension(char *arg1, int32_t arg2, char *arg3)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-char * Path_GetExtension(char *arg1,int32_t arg2,char *arg3)
+char * Path_GetExtension(char *arg1, int32_t arg2, char *arg3)
 {
   char cVal1;
   uint32_t uVal2;
-  char *cPtr3;
+  char * cPtr3;
 
   uVal2 = 0xffffffff;
   cPtr3 = arg3;

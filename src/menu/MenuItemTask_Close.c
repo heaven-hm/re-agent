@@ -3,7 +3,7 @@
  *
  * Name      : MenuItemTask_Close
  * Module    : menu
- * Signature : void MenuItemTask_Close(void)
+ * Signature : uint32_t MenuItemTask_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void MenuItemTask_Close(void)
+uint32_t MenuItemTask_Close(void)
 {
   uint16_t extraOutVar;
 

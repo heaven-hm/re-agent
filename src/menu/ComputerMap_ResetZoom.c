@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_ResetZoom
  * Module    : menu
- * Signature : void ComputerMap_ResetZoom(void)
+ * Signature : uint32_t ComputerMap_ResetZoom(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ComputerMap_ResetZoom(void)
+uint32_t ComputerMap_ResetZoom(void)
 {
   globalData_005bdda0 = 0;
   return;

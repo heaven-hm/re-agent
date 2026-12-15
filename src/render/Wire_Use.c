@@ -3,7 +3,7 @@
  *
  * Name      : Wire_Use
  * Module    : render
- * Signature : void Wire_Use(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t Wire_Use(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "render.h"
 
-void Wire_Use(int32_t arg1,int32_t arg2)
+uint32_t Wire_Use(int32_t arg1, int32_t arg2)
 {
   double dVal1;
   double dVal2;
   int32_t iVal3;
-  double *dPtr4;
-  uint32_t *uPtr5;
-  double *dPtr6;
+  double * dPtr4;
+  uint32_t * uPtr5;
+  double * dPtr6;
   double stackD_88;
   double stackD_80;
   double stackD_78;
@@ -56,7 +56,7 @@ void Wire_Use(int32_t arg1,int32_t arg2)
   uPtr5 = stackArr_18;
   for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
     *uPtr5 = *(uint32_t *)dPtr4;
-    dPtr4 = (double *)((int32_t)dPtr4 + 4);
+    dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
     uPtr5 = uPtr5 + 1;
   }
   Model_GetLocalPoint(stackArr_30,arg1,0);
@@ -76,8 +76,8 @@ void Wire_Use(int32_t arg1,int32_t arg2)
   dPtr6 = &stackD_48;
   for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
     *(uint32_t *)dPtr6 = *(uint32_t *)dPtr4;
-    dPtr4 = (double *)((int32_t)dPtr4 + 4);
-    dPtr6 = (double *)((int32_t)dPtr6 + 4);
+    dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
+    dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
   }
   stackD_48 = (double)(stackF_6c * stackF_2c) + *(double *)(arg1 + 0x20);
   stackD_40 = stackD_40 + *(double *)(arg1 + 0x28);

@@ -3,7 +3,7 @@
  *
  * Name      : Joystick_Init
  * Module    : joystick
- * Signature : void Joystick_Init(void)
+ * Signature : uint32_t Joystick_Init(void)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "joystick.h"
 
-void Joystick_Init(void)
+uint32_t Joystick_Init(void)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
   int32_t iVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
 
   iVal5 = 0;
   globalData_00a7b638 = 0;

@@ -3,7 +3,7 @@
  *
  * Name      : HeliWheel_Process
  * Module    : vehicle
- * Signature : void HeliWheel_Process(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t HeliWheel_Process(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "vehicle.h"
 
-void HeliWheel_Process(int32_t arg1,uint32_t *arg2)
+uint32_t HeliWheel_Process(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
   double dVal2;
-  float *fPtr3;
+  float * fPtr3;
   uint32_t uVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
-  uint64_t *uPtr7;
-  double *dPtr8;
-  double *dPtr9;
+  uint32_t * uPtr6;
+  uint64_t * uPtr7;
+  double * dPtr8;
+  double * dPtr9;
   long double fVal10;
   double stackD_40;
   double stackD_38;
@@ -45,7 +45,7 @@ void HeliWheel_Process(int32_t arg1,uint32_t *arg2)
   for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
     *(uint32_t *)dPtr8 = *uPtr6;
     uPtr6 = uPtr6 + 1;
-    dPtr8 = (double *)((int32_t)dPtr8 + 4);
+    dPtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4));
   }
   dVal2 = (double)(*fPtr3 * (float)stackD_40 +
                   fPtr3[1] * (float)stackD_38 + fVal1 * (float)stackD_30);
@@ -60,7 +60,7 @@ void HeliWheel_Process(int32_t arg1,uint32_t *arg2)
   for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
     *(uint32_t *)dPtr9 = *(uint32_t *)uPtr7;
     uPtr7 = (uint64_t *)((int32_t)uPtr7 + 4);
-    dPtr9 = (double *)((int32_t)dPtr9 + 4);
+    dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
   }
   stackD_40 = dVal2 + *dPtr8;
   stackD_38 = stackD_38 + dPtr8[1];

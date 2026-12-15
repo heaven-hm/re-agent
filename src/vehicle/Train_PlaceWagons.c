@@ -3,7 +3,7 @@
  *
  * Name      : Train_PlaceWagons
  * Module    : vehicle
- * Signature : void Train_PlaceWagons(uint32_t arg1,double *arg2,int32_t arg3)
+ * Signature : uint32_t Train_PlaceWagons(uint32_t arg1, double *arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "vehicle.h"
 
-void Train_PlaceWagons(uint32_t arg1,double *arg2,int32_t arg3)
+uint32_t Train_PlaceWagons(uint32_t arg1, double *arg2, int32_t arg3)
 {
   float fVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   char cVal3;
   int32_t iVal4;
   uint32_t uVal5;
   int32_t iVal6;
   uint32_t uVal7;
-  uint32_t *uPtr8;
-  float *fPtr9;
-  double *dPtr10;
-  uint32_t *uPtr11;
-  uint32_t *uPtr12;
-  float *fPtr13;
-  double *dPtr14;
+  uint32_t * uPtr8;
+  float * fPtr9;
+  double * dPtr10;
+  uint32_t * uPtr11;
+  uint32_t * uPtr12;
+  float * fPtr13;
+  double * dPtr14;
   long double fVal15;
-  double *local_84;
+  double * local_84;
   int32_t local_80;
   int32_t local_7c;
   float local_78;
@@ -129,8 +129,8 @@ void Train_PlaceWagons(uint32_t arg1,double *arg2,int32_t arg3)
         dPtr14 = &local_48;
         for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
           *(uint32_t *)dPtr14 = *(uint32_t *)dPtr10;
-          dPtr10 = (double *)((int32_t)dPtr10 + 4);
-          dPtr14 = (double *)((int32_t)dPtr14 + 4);
+          dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
+          dPtr14 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr14 + 4));
         }
       }
       local_5c = local_64 * *(float *)(iVal4 + 0x84) + local_68 * *(float *)(iVal4 + 0x80);
@@ -181,7 +181,7 @@ void Train_PlaceWagons(uint32_t arg1,double *arg2,int32_t arg3)
                         (uPtr11,&local_80);
             }
             globalData_00afa7e0 = globalData_00afa7e0 + -1;
-            uPtr11 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+            uPtr11 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
           } while (uPtr11 != (uint32_t *)0x0);
         }
       }
@@ -208,7 +208,7 @@ void Train_PlaceWagons(uint32_t arg1,double *arg2,int32_t arg3)
                         (uPtr11,&local_54);
             }
             globalData_00afa7e0 = globalData_00afa7e0 + -1;
-            uPtr11 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+            uPtr11 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
           }
         }
       }

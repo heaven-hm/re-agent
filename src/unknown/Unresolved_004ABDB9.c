@@ -17,7 +17,7 @@
 
 uint32_t Unresolved_004ABDB9(uint32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
   DWORD nStdHandle;
 

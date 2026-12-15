@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_ParamChangedHandler
  * Module    : fx
- * Signature : void RainObj_ParamChangedHandler(int32_t arg1)
+ * Signature : uint32_t RainObj_ParamChangedHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-void RainObj_ParamChangedHandler(int32_t arg1)
+uint32_t RainObj_ParamChangedHandler(int32_t arg1)
 {
   float fVal1;
   int32_t iVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr4;
+  uint32_t * uPtr5;
   uint32_t stackArr_18 [6];
 
   fVal1 = *(float *)(arg1 + 0x2c98);

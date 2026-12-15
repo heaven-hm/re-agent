@@ -3,7 +3,7 @@
  *
  * Name      : Sector_Open
  * Module    : world
- * Signature : void Sector_Open(void)
+ * Signature : uint32_t Sector_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void Sector_Open(void)
+uint32_t Sector_Open(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;
@@ -38,7 +38,7 @@ void Sector_Open(void)
 
   uVal1 = RigidDynCubeObj_GetType(0,0);
   uVal1 = TaskType_New(string_Sector_005486c4,0x148,uVal1);
-  igi_subpiece16((const void *)&(globalData_00548694), 0) = (uint16_t)uVal1;
+  igi_store_subpiece16((void *)&((__typeof__((const void *)&(globalData_00548694))){(const void *)&(globalData_00548694)}), 0, (uint16_t)uVal1);
   QTask_RemoveEventCallback(uVal1,4,Sector_Render);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((uint16_t)globalData_00548694) & 0xFFFFULL))),0,Sector_Create);
   QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)((uint16_t)globalData_00548694) & 0xFFFFULL))),2,Sector_Delete);
@@ -48,7 +48,7 @@ void Sector_Open(void)
   QTask_RemoveEventCallback((uint16_t)globalData_00548694,uVal1);
   uVal1 = TaskType_New(string_SectorObject_005486b4,0x1a0,
                             ((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)((uint16_t)globalData_00548694) & 0xFFFFULL))),0,0);
-  igi_subpiece16((const void *)&(globalData_00548694), 2) = (uint16_t)uVal1;
+  igi_store_subpiece16((void *)&((__typeof__((const void *)&(globalData_00548694))){(const void *)&(globalData_00548694)}), 2, (uint16_t)uVal1);
   QTask_RemoveEventCallback(uVal1,4,Sector_OnEvent);
   uVal1 = CellMask_GetDrawEvent(Task_Nothing);
   QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar10) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(globalData_00548694), 2)) & 0xFFFFULL))),uVal1);

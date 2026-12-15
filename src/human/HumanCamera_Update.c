@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_Update
  * Module    : human
- * Signature : void HumanCamera_Update(int32_t arg1)
+ * Signature : uint32_t HumanCamera_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.7, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanCamera_Update(int32_t arg1)
+uint32_t HumanCamera_Update(int32_t arg1)
 {
   int32_t iVal1;
   uint32_t uVal2;
@@ -33,8 +33,8 @@ void HumanCamera_Update(int32_t arg1)
   iVal1 = *(int32_t *)(arg1 + 0xe0);
   bVal3 = *(int32_t *)(arg1 + 0xe8) != iVal1;
   *(int32_t *)(arg1 + 0xe8) = iVal1;
-  switch(iVal1) {
-  case 1:
+  switch(igi_float_bits(iVal1)) {
+  case 1065353216u:
     if (bVal3) {
       HumanCamera_FirstPersonEnter(arg1);
     }
@@ -42,28 +42,28 @@ void HumanCamera_Update(int32_t arg1)
     Camera_FirstPerson_Update(arg1);
     uVal2 = 1;
     break;
-  case 2:
+  case 1073741824u:
     if (bVal3) {
       HumanCamera_ThirdPersonEnter(arg1);
     }
     Camera_ThirdPerson_Update(arg1);
     HumanCamera_ThirdPersonUpdate(arg1);
     break;
-  case 3:
+  case 1077936128u:
     if (bVal3) {
       HumanCamera_MovementEnter(arg1);
     }
     Camera_Sniper_Update(arg1);
     HumanCamera_MovementUpdate(arg1);
     break;
-  case 4:
+  case 1082130432u:
     if (bVal3) {
       Task_Nothing(arg1);
     }
     Task_Nothing(arg1);
     Camera_FirstPerson_Update(arg1);
     break;
-  case 5:
+  case 1084227584u:
     if (bVal3) {
       HumanCamera_DeathCameraEnter(arg1);
     }

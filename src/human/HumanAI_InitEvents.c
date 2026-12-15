@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_InitEvents
  * Module    : human
- * Signature : void HumanAI_InitEvents(int32_t arg1)
+ * Signature : uint32_t HumanAI_InitEvents(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "human.h"
 
-void HumanAI_InitEvents(int32_t arg1)
+uint32_t HumanAI_InitEvents(int32_t arg1)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
   int32_t iVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
 
   iVal3 = 0;
   uPtr1 = (uint32_t *)(arg1 + 0x810);
@@ -34,7 +34,7 @@ void HumanAI_InitEvents(int32_t arg1)
     *uPtr2 = uPtr2 + 1;
     uPtr2[2] = uPtr2;
     uPtr2[1] = 0;
-    *(uint8_t *)(arg1 + 0x8e3 + iVal3) = 0;
+    *(uint8_t *)(uintptr_t)(int64_t)((arg1 + 0x8e3 + iVal3)) = 0;
     *uPtr4 = 0;
     uPtr4 = uPtr4 + 1;
     uPtr2 = uPtr2 + 3;
@@ -48,6 +48,6 @@ void HumanAI_InitEvents(int32_t arg1)
     uPtr4 = uPtr4 + 0xc;
     iVal3 = iVal3 + -1;
   } while (iVal3 != 0);
-  *(uint32_t *)(arg1 + 0x8e0) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x8e0)) = 0;
   return;
 }

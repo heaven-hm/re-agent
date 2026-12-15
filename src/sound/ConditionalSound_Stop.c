@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalSound_Stop
  * Module    : sound
- * Signature : void ConditionalSound_Stop(int32_t arg1)
+ * Signature : uint32_t ConditionalSound_Stop(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void ConditionalSound_Stop(int32_t arg1)
+uint32_t ConditionalSound_Stop(int32_t arg1)
 {
   int32_t iVal1;
 

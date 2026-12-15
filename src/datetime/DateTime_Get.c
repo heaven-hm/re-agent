@@ -3,7 +3,7 @@
  *
  * Name      : DateTime_Get
  * Module    : datetime
- * Signature : void DateTime_Get(uint32_t *arg1)
+ * Signature : uint32_t DateTime_Get(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "datetime.h"
 
-void DateTime_Get(uint32_t *arg1)
+uint32_t DateTime_Get(uint32_t *arg1)
 {
   _SYSTEMTIME local_14;
 

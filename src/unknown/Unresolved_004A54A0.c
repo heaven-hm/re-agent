@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A54A0
  * Module    : unknown
- * Signature : void Unresolved_004A54A0(uint8_t arg1)
+ * Signature : uint32_t Unresolved_004A54A0(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A54A0(uint8_t arg1)
+uint32_t Unresolved_004A54A0(uint32_t arg1)
 {
   uint32_t inEAX;
-  uint8_t *uPtr1;
+  uint8_t * uPtr1;
   uint32_t unaffRetaddr;
 
   uPtr1 = &arg1;

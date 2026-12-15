@@ -3,7 +3,7 @@
  *
  * Name      : Texture_Create
  * Module    : render
- * Signature : void Texture_Create(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9)
+ * Signature : uint32_t Texture_Create(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "render.h"
 
-void Texture_Create(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9)
+uint32_t Texture_Create(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9)
 {
   uint32_t uVal1;
   int32_t iVal2;
-  uint32_t **uPtrPtr3;
-  uint32_t *local_30 [6];
+  uint32_t ** uPtrPtr3;
+  uint32_t * local_30 [6];
   uint32_t local_18;
   uint32_t local_14;
   uint32_t local_10;
@@ -45,7 +45,7 @@ void Texture_Create(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, ui
   local_c = arg8;
   local_4 = arg9;
   local_30[2] = (uint32_t *)arg7;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00546fa8])(local_30);
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00546fb0])(local_30);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fa8]))(local_30);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fb0]))(local_30);
   return;
 }

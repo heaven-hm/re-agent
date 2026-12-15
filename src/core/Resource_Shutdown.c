@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Shutdown
  * Module    : core
- * Signature : void Resource_Shutdown(void)
+ * Signature : uint32_t Resource_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Resource_Shutdown(void)
+uint32_t Resource_Shutdown(void)
 {
   Resource_FreeAll();
   Pool_Free(&globalData_00943e20);

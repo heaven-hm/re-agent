@@ -3,7 +3,7 @@
  *
  * Name      : Movie_Shutdown
  * Module    : movie
- * Signature : void Movie_Shutdown(void)
+ * Signature : uint32_t Movie_Shutdown(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "movie.h"
 
-void Movie_Shutdown(void)
+uint32_t Movie_Shutdown(void)
 {
                     // WARNING: Could not recover jumptable at 0x004af75e. Too many branches
                     // WARNING: Treating indirect jump as call

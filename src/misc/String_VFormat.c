@@ -3,7 +3,7 @@
  *
  * Name      : String_VFormat
  * Module    : misc
- * Signature : uint32_t String_VFormat(uint8_t *arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t String_VFormat(uint8_t *arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "misc.h"
 
-uint32_t String_VFormat(uint8_t *arg1,uint32_t arg2,uint32_t arg3)
+uint32_t String_VFormat(uint8_t *arg1, uint32_t arg2, uint32_t arg3)
 {
   uint32_t uVal1;
-  uint8_t *local_24;
+  uint8_t * local_24;
   int32_t local_20;
-  uint8_t *local_1c;
+  uint8_t * local_1c;
   uint32_t local_18;
 
   local_1c = arg1;

@@ -13,14 +13,14 @@
 extern "C" {
 #endif
 
-void VarString_AddRef(int32_t arg1,int32_t arg2);
-void VarString_Bind(uint32_t *arg1,uint32_t arg2);
-void VarString_CheckRefs(int32_t arg1);
-long double VarString_EvalReal(int32_t arg1,uint32_t arg2);
-void VarString_Free(int32_t *arg1);
-bool VarString_HasExpr(int32_t *arg1);
-void VarString_Init(uint32_t *arg1);
-int32_t VarString_ParseId(char *arg1);
+uint32_t VarString_AddRef();
+uint32_t VarString_Bind();
+uint32_t VarString_CheckRefs();
+long double VarString_EvalReal();
+uint32_t VarString_Free();
+bool VarString_HasExpr();
+uint32_t VarString_Init();
+int32_t VarString_ParseId();
 
 #ifdef __cplusplus
 }

@@ -3,7 +3,7 @@
  *
  * Name      : QvmDis_OpPush
  * Module    : qtask
- * Signature : void QvmDis_OpPush(uint32_t *arg1,int32_t *arg2)
+ * Signature : uint32_t QvmDis_OpPush(uint32_t *arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "qtask.h"
 
-void QvmDis_OpPush(uint32_t *arg1,int32_t *arg2)
+uint32_t QvmDis_OpPush(uint32_t *arg1, int32_t *arg2)
 {
   char cVal1;
   uint32_t uVal2;
-  char *cPtr3;
+  char * cPtr3;
   char acStack_20 [32];
 
   Game_DataSymbolLoad(acStack_20,&globalData_00547ea8,*(uint32_t *)(*arg2 + 1 + arg1[2]));

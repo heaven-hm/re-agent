@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Changed
  * Module    : world
- * Signature : void AlarmLight_Changed(int32_t arg1,char *arg2)
+ * Signature : uint32_t AlarmLight_Changed(int32_t arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 0.909, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "world.h"
 
-void AlarmLight_Changed(int32_t arg1,char *arg2)
+uint32_t AlarmLight_Changed(int32_t arg1, char *arg2)
 {
   float fVal1;
   int32_t iVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
   uint32_t uVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
-  uint32_t *uPtr8;
-  uint32_t *uPtr9;
+  uint32_t * uPtr7;
+  uint32_t * uPtr8;
+  uint32_t * uPtr9;
   long double fVal10;
 
   uVal4 = VirModel_Find(arg1 + 0x140);
@@ -86,7 +86,7 @@ void AlarmLight_Changed(int32_t arg1,char *arg2)
         (*(CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr8[7]])(uPtr8,0);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr8 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr8 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr8 != (uint32_t *)0x0);
   }
   VarString_Bind(arg1 + 0x1a4,arg1);

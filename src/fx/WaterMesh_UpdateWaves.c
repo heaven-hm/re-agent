@@ -21,8 +21,8 @@ uint32_t WaterMesh_UpdateWaves(int32_t arg1)
   uint32_t uVal2;
   int32_t iVal3;
   uint32_t uVal4;
-  double *dPtr5;
-  double *dPtr6;
+  double * dPtr5;
+  double * dPtr6;
   int32_t iVal7;
   int32_t iVal8;
   long double fVal9;
@@ -34,7 +34,7 @@ uint32_t WaterMesh_UpdateWaves(int32_t arg1)
   uVal1 = *(uint32_t *)(arg1 + 0x4ab0);
   iVal7 = 1;
   dPtr5 = (double *)(arg1 + 0x48c0);
-  igi_subpiece32((const void *)&(local_8), 0) = (uint32_t)(int64_t)ROUND((float)uVal1 * 0.703);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_8))){(const void *)&(local_8)}), 0, (uint32_t)(int64_t)ROUND((float)uVal1 * 0.703));
   uVal4 = (uint32_t)local_8;
   fVal9 = (long double)(int32_t)(uint32_t)local_8;
   do {

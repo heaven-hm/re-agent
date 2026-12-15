@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_Open
  * Module    : fx
- * Signature : void WaterMesh_Open(void)
+ * Signature : uint32_t WaterMesh_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void WaterMesh_Open(void)
+uint32_t WaterMesh_Open(void)
 {
   globalData_00a84578 = Primitive_Register(string_WaterMesh_0054f75c);
   Primitive_SetHandler(globalData_00a84578,WaterMesh_Draw);

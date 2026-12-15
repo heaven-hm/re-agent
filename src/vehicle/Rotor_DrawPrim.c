@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_DrawPrim
  * Module    : vehicle
- * Signature : void Rotor_DrawPrim(int32_t arg1)
+ * Signature : uint32_t Rotor_DrawPrim(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "vehicle.h"
 
-void Rotor_DrawPrim(int32_t arg1)
+uint32_t Rotor_DrawPrim(int32_t arg1)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   float fVal2;
   float fVal3;
   int32_t iVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
-  float *fPtr7;
-  float *fPtr8;
-  uint32_t *uPtr9;
-  float *fPtr10;
+  uint32_t * uPtr6;
+  float * fPtr7;
+  float * fPtr8;
+  uint32_t * uPtr9;
+  float * fPtr10;
   float stackF_238;
   float stackF_21c;
   float afStack_200 [4];
@@ -74,7 +74,7 @@ void Rotor_DrawPrim(int32_t arg1)
   float stackF_114;
   float stackF_110;
   float stackF_108;
-  uint32_t *stackUPtr_104;
+  uint32_t * stackUPtr_104;
   uint32_t stackU_100;
   uint32_t stackU_fc;
   uint32_t stackU_f8;
@@ -273,7 +273,7 @@ void Rotor_DrawPrim(int32_t arg1)
         stackU_f4 = *(uint32_t *)(arg1 + 0x1c);
         stackU_f8 = *(uint32_t *)(arg1 + 0x20);
         iVal5 = Mesh3D_GetDrawRigidMethod();
-        (*(CodePointer *)(&globalData_00a94e84)[iVal5])(&stackUPtr_104);
+        (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal5]))(&stackUPtr_104);
         stackF_238 = stackF_238 + stackF_108;
         stackI_15c = stackI_15c + 1;
       } while (stackI_15c < *(int32_t *)(stackI_160 + 0xc));

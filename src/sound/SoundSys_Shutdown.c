@@ -3,7 +3,7 @@
  *
  * Name      : SoundSys_Shutdown
  * Module    : sound
- * Signature : void SoundSys_Shutdown(void)
+ * Signature : uint32_t SoundSys_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void SoundSys_Shutdown(void)
+uint32_t SoundSys_Shutdown(void)
 {
   uint16_t extraOutVar;
   uint16_t extraOutVar00;

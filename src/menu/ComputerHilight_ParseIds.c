@@ -21,7 +21,7 @@ int32_t ComputerHilight_ParseIds(int32_t arg1)
   bool bVal2;
   int32_t iVal3;
   int32_t iVal4;
-  char *cPtr5;
+  char * cPtr5;
 
   bVal2 = false;
   cPtr5 = (char *)(arg1 + 0x8c);

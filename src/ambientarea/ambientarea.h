@@ -13,15 +13,15 @@
 extern "C" {
 #endif
 
-void AmbientArea_Close(void);
-void AmbientArea_Create(int32_t arg1);
-void AmbientArea_Delete(int32_t arg1);
-void AmbientArea_GetParams(uint32_t arg1,uint32_t *arg2);
-void AmbientArea_Init(void);
-uint32_t AmbientArea_New(uint32_t arg1);
-void AmbientArea_Process(int32_t arg1);
-void AmbientArea_Run(int32_t arg1);
-void AmbientArea_Set(int32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t *arg4, char *arg5);
+uint32_t AmbientArea_Close();
+uint32_t AmbientArea_Create();
+uint32_t AmbientArea_Delete();
+uint32_t AmbientArea_GetParams();
+uint32_t AmbientArea_Init();
+uint32_t AmbientArea_New();
+uint32_t AmbientArea_Process();
+uint32_t AmbientArea_Run();
+uint32_t AmbientArea_Set();
 
 #ifdef __cplusplus
 }

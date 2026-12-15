@@ -3,7 +3,7 @@
  *
  * Name      : Math_ACosF
  * Module    : misc
- * Signature : void Math_ACosF(float arg1)
+ * Signature : uint32_t Math_ACosF(double arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Math_ACosF(float arg1)
+uint32_t Math_ACosF(double arg1)
 {
   double dVal1;
 

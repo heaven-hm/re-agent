@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_Close
  * Module    : menu
- * Signature : void StatusMessageScreen_Close(void)
+ * Signature : uint32_t StatusMessageScreen_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void StatusMessageScreen_Close(void)
+uint32_t StatusMessageScreen_Close(void)
 {
   TaskType_Free(globalData_00540b08);
   return;

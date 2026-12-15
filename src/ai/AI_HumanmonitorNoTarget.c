@@ -3,7 +3,7 @@
  *
  * Name      : AI_HumanmonitorNoTarget
  * Module    : ai
- * Signature : int32_t * AI_HumanmonitorNoTarget(int32_t *arg1,int32_t *arg2)
+ * Signature : int32_t * AI_HumanmonitorNoTarget(int32_t *arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "ai.h"
 
-int32_t * AI_HumanmonitorNoTarget(int32_t *arg1,int32_t *arg2)
+int32_t * AI_HumanmonitorNoTarget(int32_t *arg1, int32_t *arg2)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
-  uint32_t *uPtr3;
-  uint32_t *uPtr4;
+  int32_t * ptrVal2;
+  uint32_t * uPtr3;
+  uint32_t * uPtr4;
   uint32_t uVal5;
   int32_t iVal6;
   int32_t iVal7;
   int32_t iVal8;
-  int32_t *ptrVal9;
+  int32_t * ptrVal9;
   uint32_t uVal10;
-  int32_t *ptrVal11;
+  int32_t * ptrVal11;
   uint8_t local_18 [24];
 
   uVal5 = arg1;
@@ -65,8 +65,8 @@ int32_t * AI_HumanmonitorNoTarget(int32_t *arg1,int32_t *arg2)
       uPtr3 = uPtr4;
     }
     ptrVal9 = globalData_0057e1b8;
-    ptrVal11 = (int32_t *)*globalData_0057e1b8;
-    if ((int32_t *)*globalData_0057e1b8 != (int32_t *)0x0) {
+    ptrVal11 = (int32_t *)(uintptr_t)(int64_t)(*globalData_0057e1b8);
+    if ((int32_t *)(uintptr_t)(int64_t)(*globalData_0057e1b8) != (int32_t *)0x0) {
       do {
         arg2 = (int32_t *)0x0;
         List_Remove(ptrVal9);

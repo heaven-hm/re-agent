@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_DrawWrapped
  * Module    : menu
- * Signature : int32_t TextBox_DrawWrapped(int32_t arg1,int32_t arg2,uint32_t arg3,int32_t arg4,uint32_t arg5, char *arg6,uint32_t arg7,int32_t arg8,uint32_t arg9)
+ * Signature : int32_t TextBox_DrawWrapped(int32_t arg1, int32_t arg2, uint32_t arg3, int32_t arg4, uint32_t arg5, char *arg6, uint32_t arg7, int32_t arg8, uint32_t arg9)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-int32_t TextBox_DrawWrapped(int32_t arg1,int32_t arg2,uint32_t arg3,int32_t arg4,uint32_t arg5, char *arg6,uint32_t arg7,int32_t arg8,uint32_t arg9)
+int32_t TextBox_DrawWrapped(int32_t arg1, int32_t arg2, uint32_t arg3, int32_t arg4, uint32_t arg5, char *arg6, uint32_t arg7, int32_t arg8, uint32_t arg9)
 {
   char cVal1;
   bool bVal2;
@@ -24,9 +24,9 @@ int32_t TextBox_DrawWrapped(int32_t arg1,int32_t arg2,uint32_t arg3,int32_t arg4
   int32_t iVal5;
   uint32_t uVal6;
   int32_t iVal7;
-  char *cPtr8;
-  char *cPtr9;
-  char *cPtr10;
+  char * cPtr8;
+  char * cPtr9;
+  char * cPtr10;
   int32_t local_20c;
   int32_t local_208;
   char local_200 [256];

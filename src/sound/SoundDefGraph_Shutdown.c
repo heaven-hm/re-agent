@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_Shutdown
  * Module    : sound
- * Signature : void SoundDefGraph_Shutdown(void)
+ * Signature : uint32_t SoundDefGraph_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void SoundDefGraph_Shutdown(void)
+uint32_t SoundDefGraph_Shutdown(void)
 {
   TaskType_Free(globalData_0054dad8);
   globalData_0054dad8 = 0x181;

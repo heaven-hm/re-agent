@@ -13,17 +13,17 @@
 extern "C" {
 #endif
 
-void Model_GetBonePoint(uint32_t *arg1,int32_t arg2,int32_t arg3,uint32_t arg4);
-uint32_t Model_GetDeinitMethod(void);
-uint32_t Model_GetInitMethod(void);
-uint32_t Model_GetLoadMethod(void);
-void Model_GetLocalPoint(uint32_t *arg1,int32_t arg2,int32_t arg3);
-void Model_GetPoint(uint32_t *arg1,int32_t arg2,int32_t arg3);
-uint32_t Model_GetUnloadMethod(void);
-void Model_Init(void);
-void Model_SetAnimDir(char *arg1);
-void Model_SetDir(char *arg1);
-void Model_Shutdown(void);
+uint32_t Model_GetBonePoint();
+uint32_t Model_GetDeinitMethod();
+uint32_t Model_GetInitMethod();
+uint32_t Model_GetLoadMethod();
+uint32_t Model_GetLocalPoint();
+uint32_t Model_GetPoint();
+uint32_t Model_GetUnloadMethod();
+uint32_t Model_Init();
+uint32_t Model_SetAnimDir();
+uint32_t Model_SetDir();
+uint32_t Model_Shutdown();
 
 #ifdef __cplusplus
 }

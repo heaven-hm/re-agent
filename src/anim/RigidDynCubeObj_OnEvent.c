@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_OnEvent
  * Module    : anim
- * Signature : void RigidDynCubeObj_OnEvent(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t RigidDynCubeObj_OnEvent(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "anim.h"
 
-void RigidDynCubeObj_OnEvent(int32_t arg1,uint32_t *arg2)
+uint32_t RigidDynCubeObj_OnEvent(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
   float fVal2;
   uint16_t uVal3;
-  double *dPtr4;
-  double *dPtr5;
+  double * dPtr4;
+  double * dPtr5;
   int32_t iVal6;
   int32_t iVal7;
-  int32_t *ptrVal8;
-  float *fPtr9;
+  int32_t * ptrVal8;
+  float * fPtr9;
   int32_t iVal10;
   float fVal11;
   float fVal12;
@@ -48,16 +48,16 @@ void RigidDynCubeObj_OnEvent(int32_t arg1,uint32_t *arg2)
   float fVal29;
   bool bVal30;
   int32_t iVal31;
-  float **fPtrPtr32;
-  float *fPtr33;
-  float *fPtr34;
-  float *fPtr35;
-  float *fPtr36;
+  float ** fPtrPtr32;
+  float * fPtr33;
+  float * fPtr34;
+  float * fPtr35;
+  float * fPtr36;
   long double fVal37;
   long double fVal38;
   long double fVal39;
   float stackF_260;
-  uint16_t *stackUPtr_25c;
+  uint16_t * stackUPtr_25c;
   int32_t local_254;
   uint32_t local_220;
   float stackF_200;
@@ -67,7 +67,7 @@ void RigidDynCubeObj_OnEvent(int32_t arg1,uint32_t *arg2)
   float stackF_1f0;
   float stackF_1ec;
   float stackF_1a4;
-  float *local_198 [101];
+  float * local_198 [101];
 
   dPtr4 = (double *)*arg2;
   dPtr5 = (double *)arg2[1];
@@ -197,7 +197,7 @@ void RigidDynCubeObj_OnEvent(int32_t arg1,uint32_t *arg2)
 label_004c3b13:
         while( true ) {
           if (bVal30) goto label_004c3c9d;
-          uVal3 = *(uint16_t *)((int32_t)fPtr35 + 0x16);
+          uVal3 = *(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr35 + 0x16));
           if (uVal3 != 0) goto code_r0x004c3b2c;
           local_254 = local_254 + -1;
           if (local_254 < 0) break;
@@ -243,10 +243,10 @@ label_004c3c9d:
            ) break;
       }
     }
-    if (*(uint16_t *)((int32_t)fPtr35 + 0x12) != 0) {
+    if (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr35 + 0x12)) != 0) {
       local_220 = (uint32_t)*(uint16_t *)(fPtr35 + 4);
       stackUPtr_25c = (uint16_t *)(ptrVal8[4] + local_220 * 8);
-      if (local_220 < *(uint16_t *)((int32_t)fPtr35 + 0x12) + local_220) {
+      if (local_220 < *(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr35 + 0x12)) + local_220) {
         do {
           fPtr33 = (float *)((uint32_t)*stackUPtr_25c * 0x10 + iVal7);
           fPtr34 = (float *)((uint32_t)stackUPtr_25c[1] * 0x10 + iVal7);
@@ -392,7 +392,7 @@ label_004c427a:
           local_220 = local_220 + 1;
           stackUPtr_25c = stackUPtr_25c + 4;
         } while ((int32_t)local_220 <
-                 (int32_t)((uint32_t)*(uint16_t *)((int32_t)fPtr35 + 0x12) + (uint32_t)*(uint16_t *)(fPtr35 + 4)));
+                 (int32_t)((uint32_t)*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr35 + 0x12)) + (uint32_t)*(uint16_t *)(fPtr35 + 4)));
       }
     }
   }

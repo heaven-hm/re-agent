@@ -3,7 +3,7 @@
  *
  * Name      : Switch_UpdateLocal
  * Module    : world
- * Signature : void Switch_UpdateLocal(int32_t arg1)
+ * Signature : uint32_t Switch_UpdateLocal(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "world.h"
 
-void Switch_UpdateLocal(int32_t arg1)
+uint32_t Switch_UpdateLocal(int32_t arg1)
 {
   double dVal1;
   uint32_t uVal2;
   int32_t iVal3;
   int32_t iVal4;
-  uint64_t *uPtr5;
-  float *fPtr6;
-  double *dPtr7;
-  float *fPtr8;
-  float *fPtr9;
+  uint64_t * uPtr5;
+  float * fPtr6;
+  double * dPtr7;
+  float * fPtr8;
+  float * fPtr9;
   uint64_t local_30;
   uint64_t local_28;
   uint64_t local_20;
@@ -71,7 +71,7 @@ void Switch_UpdateLocal(int32_t arg1)
   for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
     *(uint32_t *)dPtr7 = *(uint32_t *)uPtr5;
     uPtr5 = (uint64_t *)((int32_t)uPtr5 + 4);
-    dPtr7 = (double *)((int32_t)dPtr7 + 4);
+    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
   }
   local_30 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(iVal3 + 0x7c)) << 32) | ((uint64_t)(*(uint32_t *)(iVal3 + 0x70)) & 0xFFFFFFFFULL)));
   local_28 = (double)((uint64_t)(((uint64_t)(*(uint32_t *)(iVal3 + 0x74)) << 32) | ((uint64_t)(*(uint32_t *)(iVal3 + 0x88)) & 0xFFFFFFFFULL)));

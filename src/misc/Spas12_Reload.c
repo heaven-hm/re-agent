@@ -3,7 +3,7 @@
  *
  * Name      : Spas12_Reload
  * Module    : misc
- * Signature : void Spas12_Reload(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t Spas12_Reload(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "misc.h"
 
-void Spas12_Reload(int32_t arg1,uint32_t *arg2)
+uint32_t Spas12_Reload(int32_t arg1, uint32_t *arg2)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
   int32_t iVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   uint32_t uVal6;
   char cVal7;
   uint32_t uVal8;
@@ -47,12 +47,12 @@ void Spas12_Reload(int32_t arg1,uint32_t *arg2)
     *(uint8_t *)(uPtr5 + 8) = 1;
   }
   else {
-    switch(*(uint32_t *)(iVal4 + 0x1ac)) {
-    case 0:
+    switch(igi_float_bits(*(uint32_t *)(iVal4 + 0x1ac))) {
+    case 0u:
       HumanPlayer_PlayAnim(arg2,0x3d,0,0x3ecccccd);
       *(uint32_t *)(iVal4 + 0x1ac) = 1;
       return;
-    case 1:
+    case 1065353216u:
       cVal7 = HumanPlayer_AnimDone(arg2);
       if (cVal7 != '\0') {
         HumanPlayer_PlayAnim(uVal6,0x3e,0,0);
@@ -60,7 +60,7 @@ void Spas12_Reload(int32_t arg1,uint32_t *arg2)
         return;
       }
       break;
-    case 2:
+    case 1073741824u:
       cVal7 = HumanPlayer_AnimDone(arg2);
       if (cVal7 != '\0') {
         iVal3 = *(int32_t *)(iVal4 + 0x144);
@@ -78,7 +78,7 @@ void Spas12_Reload(int32_t arg1,uint32_t *arg2)
         return;
       }
       break;
-    case 3:
+    case 1077936128u:
       cVal7 = HumanPlayer_AnimDone(arg2);
       if (cVal7 != '\0') {
         *(uint8_t *)(uPtr5 + 8) = 1;

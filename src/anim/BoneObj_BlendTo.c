@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_BlendTo
  * Module    : anim
- * Signature : void BoneObj_BlendTo(int32_t arg1,int32_t arg2,float arg3,uint32_t arg4)
+ * Signature : uint32_t BoneObj_BlendTo(int32_t arg1, int32_t arg2, double arg3, uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 0.625, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-void BoneObj_BlendTo(int32_t arg1,int32_t arg2,float arg3,uint32_t arg4)
+uint32_t BoneObj_BlendTo(int32_t arg1, int32_t arg2, double arg3, uint32_t arg4)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
   int32_t iVal4;
   uint32_t uVal5;
 

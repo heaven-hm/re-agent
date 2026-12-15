@@ -3,7 +3,7 @@
  *
  * Name      : EditVariable_Init
  * Module    : editvariable
- * Signature : void EditVariable_Init(void)
+ * Signature : uint32_t EditVariable_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "editvariable.h"
 
-void EditVariable_Init(void)
+uint32_t EditVariable_Init(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;

@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_GetString
  * Module    : menu
- * Signature : char * MenuManager_GetString(int32_t arg1,uint32_t arg2)
+ * Signature : char * MenuManager_GetString(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "menu.h"
 
-char * MenuManager_GetString(int32_t arg1,uint32_t arg2)
+char * MenuManager_GetString(int32_t arg1, uint32_t arg2)
 {
   char cVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  char *cPtr4;
-  char *cPtr5;
+  char * cPtr4;
+  char * cPtr5;
   uint32_t uVal6;
   uint32_t uVal7;
-  char *cPtr8;
+  char * cPtr8;
   char local_100 [256];
 
-  uVal2 = Config_GetLanguageName(*(uint32_t *)(arg1 + 0x27e4));
+  uVal2 = Config_GetLanguageName(*(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x27e4)));
   Game_DataSymbolLoad(local_100,string_LOCAL_s_s_00539ad0,uVal2,arg2);
   iVal3 = Resource_Find(local_100);
   if (iVal3 != 0) {

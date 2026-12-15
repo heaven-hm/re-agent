@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Run
  * Module    : fx
- * Signature : void Particle2D_Run(int32_t arg1)
+ * Signature : uint32_t Particle2D_Run(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "fx.h"
 
-void Particle2D_Run(int32_t arg1)
+uint32_t Particle2D_Run(int32_t arg1)
 {
   float fVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
   int32_t iVal3;
   int32_t iVal4;
-  int32_t *ptrVal5;
-  uint32_t *uPtr6;
+  int32_t * ptrVal5;
+  uint32_t * uPtr6;
   int32_t iVal7;
-  int32_t *ptrVal8;
-  double *dPtr9;
-  uint32_t *uPtr10;
+  int32_t * ptrVal8;
+  double * dPtr9;
+  uint32_t * uPtr10;
   long double fVal11;
   int32_t local_bc;
   int32_t local_b8;
@@ -71,29 +71,29 @@ void Particle2D_Run(int32_t arg1)
     do {
       dPtr9 = *(double **)(*(int32_t *)(arg1 + 0x6c) + iVal7 * 4);
       *(float *)(dPtr9 + 3) = *(float *)(dPtr9 + 3) + *(float *)(arg1 + 0xc4);
-      *(float *)((int32_t)dPtr9 + 0x1c) = *(float *)(arg1 + 200) + *(float *)((int32_t)dPtr9 + 0x1c);
+      *(float *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x1c)) = *(float *)(arg1 + 200) + *(float *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x1c));
       *(float *)(dPtr9 + 4) = *(float *)(arg1 + 0xcc) + *(float *)(dPtr9 + 4);
       *dPtr9 = (double)(*(float *)(dPtr9 + 3) + (float)*dPtr9);
-      dPtr9[1] = (double)(*(float *)((int32_t)dPtr9 + 0x1c) + (float)dPtr9[1]);
+      dPtr9[1] = (double)(*(float *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x1c)) + (float)dPtr9[1]);
       dPtr9[2] = (double)(*(float *)(dPtr9 + 4) + (float)dPtr9[2]);
-      *(float *)(dPtr9 + 7) = *(float *)((int32_t)dPtr9 + 0x2c) + *(float *)(dPtr9 + 7);
-      *(float *)((int32_t)dPtr9 + 0x3c) = *(float *)(arg1 + 0xe4) + *(float *)((int32_t)dPtr9 + 0x3c);
+      *(float *)(dPtr9 + 7) = *(float *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x2c)) + *(float *)(dPtr9 + 7);
+      *(float *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x3c)) = *(float *)(arg1 + 0xe4) + *(float *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x3c));
       if ((iVal3 != 0) &&
-         (*(int16_t *)((int32_t)dPtr9 + 0x2a) = *(int16_t *)((int32_t)dPtr9 + 0x2a) + 1,
-         *(int32_t *)(arg1 + 0xf4) <= (int32_t)*(int16_t *)((int32_t)dPtr9 + 0x2a))) {
-        *(uint16_t *)((int32_t)dPtr9 + 0x2a) = 0;
+         (*(int16_t *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x2a)) = *(int16_t *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x2a)) + 1,
+         *(int32_t *)(arg1 + 0xf4) <= (int32_t)*(int16_t *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x2a)))) {
+        *(uint16_t *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x2a)) = 0;
         if (*(int16_t *)(dPtr9 + 5) < iVal3) {
           *(int16_t *)(dPtr9 + 5) = *(int16_t *)(dPtr9 + 5) + 1;
         }
       }
-      if (*(int16_t *)((int32_t)dPtr9 + 0x26) == 0) {
-        fVal1 = *(float *)(dPtr9 + 6) - *(float *)((int32_t)dPtr9 + 0x34);
+      if (*(int16_t *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x26)) == 0) {
+        fVal1 = *(float *)(dPtr9 + 6) - *(float *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x34));
         *(float *)(dPtr9 + 6) = fVal1;
-        if ((0.0 < fVal1) && (0.0 < *(float *)((int32_t)dPtr9 + 0x3c))) goto label_004fd792;
+        if ((0.0 < fVal1) && (0.0 < *(float *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x3c)))) goto label_004fd792;
         Particle2D_Remove(arg1,iVal7);
       }
       else {
-        *(int16_t *)((int32_t)dPtr9 + 0x26) = *(int16_t *)((int32_t)dPtr9 + 0x26) + -1;
+        *(int16_t *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x26)) = *(int16_t *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x26)) + -1;
 label_004fd792:
         iVal7 = iVal7 + 1;
       }
@@ -106,27 +106,27 @@ label_004fd792:
           dPtr9 = (double *)*uPtr2;
           if ((double)((uint64_t)(((uint64_t)(local_ac[1]) << 32) | ((uint64_t)(local_ac[0]) & 0xFFFFFFFFULL))) < *dPtr9) {
             local_ac[0] = *(int32_t *)dPtr9;
-            local_ac[1] = *(uint32_t *)((int32_t)dPtr9 + 4);
+            local_ac[1] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
           }
           if ((double)((uint64_t)(((uint64_t)(local_ac[3]) << 32) | ((uint64_t)(local_ac[2]) & 0xFFFFFFFFULL))) < dPtr9[1]) {
             local_ac[2] = *(uint32_t *)(dPtr9 + 1);
-            local_ac[3] = *(uint32_t *)((int32_t)dPtr9 + 0xc);
+            local_ac[3] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0xc));
           }
           if ((double)((uint64_t)(((uint64_t)(local_ac[5]) << 32) | ((uint64_t)(local_ac[4]) & 0xFFFFFFFFULL))) < dPtr9[2]) {
             local_ac[4] = *(uint32_t *)(dPtr9 + 2);
-            local_ac[5] = *(uint32_t *)((int32_t)dPtr9 + 0x14);
+            local_ac[5] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x14));
           }
           if (*dPtr9 < (double)((uint64_t)(((uint64_t)(local_ac[7]) << 32) | ((uint64_t)(local_ac[6]) & 0xFFFFFFFFULL)))) {
             local_ac[6] = *(uint32_t *)dPtr9;
-            local_ac[7] = *(uint32_t *)((int32_t)dPtr9 + 4);
+            local_ac[7] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
           }
           if (dPtr9[1] < (double)((uint64_t)(((uint64_t)(local_ac[9]) << 32) | ((uint64_t)(local_ac[8]) & 0xFFFFFFFFULL)))) {
             local_ac[8] = *(uint32_t *)(dPtr9 + 1);
-            local_ac[9] = *(uint32_t *)((int32_t)dPtr9 + 0xc);
+            local_ac[9] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0xc));
           }
           if (dPtr9[2] < (double)((uint64_t)(((uint64_t)(local_ac[0xb]) << 32) | ((uint64_t)(local_ac[10]) & 0xFFFFFFFFULL)))) {
             local_ac[10] = *(uint32_t *)(dPtr9 + 2);
-            local_ac[0xb] = *(uint32_t *)((int32_t)dPtr9 + 0x14);
+            local_ac[0xb] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x14));
           }
           uPtr2 = uPtr2 + 1;
           iVal4 = iVal4 + -1;
@@ -155,7 +155,7 @@ label_004fd792:
         for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
           *(int32_t *)dPtr9 = *ptrVal5;
           ptrVal5 = ptrVal5 + 1;
-          dPtr9 = (double *)((int32_t)dPtr9 + 4);
+          dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
         }
         fVal11 = (long double)Particle2D_GetRadius(arg1);
         Particle2D_GetCenter(&local_78,arg1);

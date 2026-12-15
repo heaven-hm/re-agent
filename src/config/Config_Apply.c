@@ -3,7 +3,7 @@
  *
  * Name      : Config_Apply
  * Module    : config
- * Signature : void Config_Apply(void)
+ * Signature : uint32_t Config_Apply(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "config.h"
 
-void Config_Apply(void)
+uint32_t Config_Apply(void)
 {
   long double fVal1;
   uint8_t local_100 [256];

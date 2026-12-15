@@ -3,7 +3,7 @@
  *
  * Name      : GunPickup_LoadParameters
  * Module    : weapon
- * Signature : void GunPickup_LoadParameters(int32_t arg1)
+ * Signature : uint32_t GunPickup_LoadParameters(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-void GunPickup_LoadParameters(int32_t arg1)
+uint32_t GunPickup_LoadParameters(int32_t arg1)
 {
   float fVal1;
   uint32_t uVal2;

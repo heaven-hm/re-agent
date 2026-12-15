@@ -3,7 +3,7 @@
  *
  * Name      : AIDetection_Shutdown
  * Module    : ai
- * Signature : void AIDetection_Shutdown(void)
+ * Signature : uint32_t AIDetection_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ai.h"
 
-void AIDetection_Shutdown(void)
+uint32_t AIDetection_Shutdown(void)
 {
   TaskEvent_Free(globalData_0054127c);
   TaskEvent_Free(globalData_0054127d);

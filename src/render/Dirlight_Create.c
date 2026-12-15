@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_Create
  * Module    : render
- * Signature : void Dirlight_Create(int32_t arg1)
+ * Signature : uint32_t Dirlight_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void Dirlight_Create(int32_t arg1)
+uint32_t Dirlight_Create(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
 
   *(uint32_t *)(arg1 + 0x20) = globalData_00a44344;
   *(uint32_t *)(arg1 + 0x24) = 0;
@@ -32,8 +32,8 @@ void Dirlight_Create(int32_t arg1)
   *(uint32_t *)(arg1 + 0x2c) = 0x3f800000;
   *(uint8_t *)(arg1 + 0x4c) = 1;
   *(uint8_t *)(arg1 + 0x4d) = 1;
-  ptrVal1 = (int32_t *)(*(int32_t *)(globalData_00ba1e04 + globalData_00ba1e08 * 4) * globalData_00ba1e10 + globalData_00ba1e00);
-  *(int32_t *)(globalData_00ba1e14 + (int32_t)ptrVal1) = globalData_00ba1e08;
+  ptrVal1 = (int32_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00ba1e04 + globalData_00ba1e08 * 4) * globalData_00ba1e10 + globalData_00ba1e00));
+  *(int32_t *)(uintptr_t)(int64_t)((globalData_00ba1e14 + (int32_t)ptrVal1)) = globalData_00ba1e08;
   globalData_00ba1e08 = globalData_00ba1e08 + 1;
   *(int32_t **)(arg1 + 0x60) = ptrVal1;
   *ptrVal1 = arg1;

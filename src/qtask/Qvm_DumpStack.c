@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_DumpStack
  * Module    : qtask
- * Signature : void Qvm_DumpStack(int32_t arg1)
+ * Signature : uint32_t Qvm_DumpStack(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "qtask.h"
 
-void Qvm_DumpStack(int32_t arg1)
+uint32_t Qvm_DumpStack(int32_t arg1)
 {
   int32_t iVal1;
   bool bVal2;
@@ -29,22 +29,22 @@ void Qvm_DumpStack(int32_t arg1)
   iVal4 = *(int32_t *)(arg1 + 0x18);
   if (iVal3 < *(int32_t *)(arg1 + 0xc)) {
     do {
-      switch(*(uint32_t *)(*(int32_t *)(arg1 + 0x28) + iVal3 * 4)) {
-      case 1:
+      switch(igi_float_bits(*(uint32_t *)(*(int32_t *)(arg1 + 0x28) + iVal3 * 4))) {
+      case 1065353216u:
         Game_DataSymbolLoad(&local_res0,&globalData_0053fde4,
                             *(uint32_t *)(*(int32_t *)(arg1 + 0x24) + iVal4 * 4));
         iVal4 = iVal4 + 1;
         break;
-      case 2:
+      case 1073741824u:
         Game_DataSymbolLoad(&local_res0,&globalData_00547a60,
                             (double)*(float *)(*(int32_t *)(arg1 + 0x24) + iVal4 * 4));
         iVal4 = iVal4 + 1;
         break;
-      case 3:
+      case 1077936128u:
         Game_DataSymbolLoad(&local_res0,&globalData_00547aac,*(int32_t *)(arg1 + 0x24) + 4 + iVal4 * 4);
         iVal4 = iVal4 + 1 + *(int32_t *)(*(int32_t *)(arg1 + 0x24) + iVal4 * 4);
         break;
-      case 4:
+      case 1082130432u:
         Game_DataSymbolLoad(&local_res0,&globalData_0053f730,*(int32_t *)(arg1 + 0x24) + 4 + iVal4 * 4);
         iVal4 = iVal4 + 1 + *(int32_t *)(*(int32_t *)(arg1 + 0x24) + iVal4 * 4);
         break;
@@ -52,7 +52,7 @@ void Qvm_DumpStack(int32_t arg1)
         Game_DataSymbolLoad();
         bVal2 = true;
         break;
-      case 7:
+      case 1088421888u:
         iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0x24) + iVal4 * 4);
         Game_DataSymbolLoad(&local_res0,string_d_words_of_data_00547a98,iVal1);
         iVal4 = iVal4 + 1 + iVal1;

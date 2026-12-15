@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_Create
  * Module    : camera
- * Signature : void BinocularOverlay_Create(int32_t arg1)
+ * Signature : uint32_t BinocularOverlay_Create(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_Create(int32_t arg1)
+uint32_t BinocularOverlay_Create(int32_t arg1)
 {
   uint32_t uVal1;
   uint16_t inCX;
   int32_t iVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
   uint32_t stackU_4;
 
   stackU_4 = (uint32_t)inCX;
@@ -38,19 +38,19 @@ void BinocularOverlay_Create(int32_t arg1)
   iVal3 = ComputerRes_Get(0,0,&globalData_00567c74);
   uVal1 = Text_New(*(uint32_t *)(iVal3 + 0x10));
   *(uint32_t *)(arg1 + 0x34) = uVal1;
-  igi_subpiece32((const void *)&(stackU_4), 0) = ((uint32_t)(((uint64_t)(globalData_005402a8) << 16) | ((uint64_t)((uint16_t)stackU_4) & 0xFFFFULL)));
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_4))){(const void *)&(stackU_4)}), 0, ((uint32_t)(((uint64_t)(globalData_005402a8) << 16) | ((uint64_t)((uint16_t)stackU_4) & 0xFFFFULL))));
   iVal3 = ComputerRes_Get(0,0,(int32_t)&stackU_4 + 2);
   uVal1 = Text_New(*(uint32_t *)(iVal3 + 0x10));
   *(uint32_t *)(arg1 + 0x24) = uVal1;
-  igi_subpiece32((const void *)&(stackU_4), 0) = ((uint32_t)(((uint64_t)(globalData_005402a9) << 16) | ((uint64_t)((uint16_t)stackU_4) & 0xFFFFULL)));
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_4))){(const void *)&(stackU_4)}), 0, ((uint32_t)(((uint64_t)(globalData_005402a9) << 16) | ((uint64_t)((uint16_t)stackU_4) & 0xFFFFULL))));
   iVal3 = ComputerRes_Get(0,0,(int32_t)&stackU_4 + 2);
   uVal1 = Text_New(*(uint32_t *)(iVal3 + 0x10));
   *(uint32_t *)(arg1 + 0x28) = uVal1;
-  igi_subpiece32((const void *)&(stackU_4), 0) = ((uint32_t)(((uint64_t)(globalData_005402aa) << 16) | ((uint64_t)((uint16_t)stackU_4) & 0xFFFFULL)));
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_4))){(const void *)&(stackU_4)}), 0, ((uint32_t)(((uint64_t)(globalData_005402aa) << 16) | ((uint64_t)((uint16_t)stackU_4) & 0xFFFFULL))));
   iVal3 = ComputerRes_Get(0,0,(int32_t)&stackU_4 + 2);
   uVal1 = Text_New(*(uint32_t *)(iVal3 + 0x10));
   *(uint32_t *)(arg1 + 0x2c) = uVal1;
-  igi_subpiece32((const void *)&(stackU_4), 0) = ((uint32_t)(((uint64_t)(globalData_005402ab) << 16) | ((uint64_t)((uint16_t)stackU_4) & 0xFFFFULL)));
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_4))){(const void *)&(stackU_4)}), 0, ((uint32_t)(((uint64_t)(globalData_005402ab) << 16) | ((uint64_t)((uint16_t)stackU_4) & 0xFFFFULL))));
   iVal3 = ComputerRes_Get(0,0,(int32_t)&stackU_4 + 2);
   uVal1 = Text_New(*(uint32_t *)(iVal3 + 0x10));
   *(uint32_t *)(arg1 + 0x60) = 0;

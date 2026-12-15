@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_Draw
  * Module    : fx
- * Signature : void WaterMesh_Draw(uint32_t arg1)
+ * Signature : uint32_t WaterMesh_Draw(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void WaterMesh_Draw(uint32_t arg1)
+uint32_t WaterMesh_Draw(uint32_t arg1)
 {
-  double *dPtr1;
+  double * dPtr1;
   float fVal2;
   int32_t iVal3;
   double dVal4;
@@ -27,10 +27,10 @@ void WaterMesh_Draw(uint32_t arg1)
   uint32_t uVal8;
   uint32_t uVal9;
   uint32_t uVal10;
-  uint32_t *uPtr11;
+  uint32_t * uPtr11;
   uint32_t uVal12;
-  uint32_t *uPtr13;
-  double *dPtr14;
+  uint32_t * uPtr13;
+  double * dPtr14;
   bool bVal15;
   uint32_t stackU_24;
   uint32_t stackU_20;
@@ -59,7 +59,7 @@ void WaterMesh_Draw(uint32_t arg1)
   for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
     *(uint32_t *)dPtr14 = *uPtr11;
     uPtr11 = uPtr11 + 1;
-    dPtr14 = (double *)((int32_t)dPtr14 + 4);
+    dPtr14 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr14 + 4));
   }
   fVal2 = (float)*(double *)(iVal3 + 0x4880) - fVal2;
   *(uint32_t *)(iVal3 + 0x4a48) = globalData_00bcaaf8;
@@ -82,13 +82,11 @@ void WaterMesh_Draw(uint32_t arg1)
   dVal4 = (double)stackU_14;
   *(uint32_t *)(iVal3 + 0x4abc) = 0;
   uVal6 = uVal12 - 1;
-  igi_subpiece32((const void *)&(stackU_14), 0) =
-       (uint32_t *)(int64_t)ROUND(((*dPtr1 - *(double *)(iVal3 + 0x4840)) / dVal5) * dVal4);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_14))){(const void *)&(stackU_14)}), 0, (uint32_t *)(uintptr_t)(int64_t)((int64_t)ROUND(((*dPtr1 - *(double *)(iVal3 + 0x4840)) / dVal5) * dVal4)));
   bVal15 = uVal6 < (uint32_t *)stackU_14;
   stackU_1c = (uint32_t)(uint32_t *)stackU_14;
-  igi_subpiece32((const void *)&(stackU_14), 0) =
-       (uint32_t *)(int64_t)
-               ROUND(((*(double *)(iVal3 + 0x4878) - *(double *)(iVal3 + 0x4848)) / dVal5) * dVal4);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_14))){(const void *)&(stackU_14)}), 0, (uint32_t *)(uintptr_t)(int64_t)((int64_t)
+               ROUND(((*(double *)(iVal3 + 0x4878) - *(double *)(iVal3 + 0x4848)) / dVal5) * dVal4)));
   arg1 = (uint32_t)(uint32_t *)stackU_14;
   if (bVal15) {
     stackU_1c = uVal6;
@@ -100,10 +98,9 @@ void WaterMesh_Draw(uint32_t arg1)
   dPtr14 = (double *)(iVal7 + 0x40 + iVal3);
   stackU_14 = (uint64_t)*(uint32_t *)(iVal7 + 0x60 + iVal3);
   dVal4 = (double)stackU_14;
-  igi_subpiece32((const void *)&(stackU_14), 0) = (uint32_t *)(int64_t)ROUND(((*dPtr1 - *dPtr14) / dVal4) * -2.0);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_14))){(const void *)&(stackU_14)}), 0, (uint32_t *)(uintptr_t)(int64_t)((int64_t)ROUND(((*dPtr1 - *dPtr14) / dVal4) * -2.0)));
   uVal8 = (int32_t)(uint32_t *)stackU_14 * -2 - 1;
-  igi_subpiece32((const void *)&(stackU_14), 0) =
-       (uint32_t *)(int64_t)ROUND(((*(double *)(iVal3 + 0x4878) - dPtr14[1]) / dVal4) * -2.0);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_14))){(const void *)&(stackU_14)}), 0, (uint32_t *)(uintptr_t)(int64_t)((int64_t)ROUND(((*(double *)(iVal3 + 0x4878) - dPtr14[1]) / dVal4) * -2.0)));
   uVal10 = (int32_t)(uint32_t *)stackU_14 * -2 - 1;
   uVal6 = ((-1 < (int32_t)uVal8) - 1 & uVal8) + stackU_1c;
   uVal9 = ((-1 < (int32_t)uVal10) - 1 & uVal10) + arg1;
@@ -116,7 +113,7 @@ void WaterMesh_Draw(uint32_t arg1)
   stackU_20 = 0;
   *(uint32_t *)(iVal3 + 0x1c) = uPtr11[3];
   if (uVal12 != 0) {
-    igi_subpiece32((const void *)&(stackU_14), 0) = (uint32_t *)(iVal3 + 0x54);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_14))){(const void *)&(stackU_14)}), 0, (uint32_t *)(iVal3 + 0x54));
     do {
       stackU_24 = 0;
       if (uVal12 != 0) {
@@ -209,7 +206,7 @@ label_0052e128:
       }
       uVal12 = *(uint32_t *)(iVal3 + 0x4ab4);
       stackU_20 = stackU_20 + 1;
-      igi_subpiece32((const void *)&(stackU_14), 0) = (uint32_t *)stackU_14 + 0x60;
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_14))){(const void *)&(stackU_14)}), 0, (uint32_t *)stackU_14 + 0x60);
     } while (stackU_20 < uVal12);
   }
   WaterMesh_DrawCells(iVal3);

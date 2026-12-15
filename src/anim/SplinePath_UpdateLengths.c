@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_UpdateLengths
  * Module    : anim
- * Signature : void SplinePath_UpdateLengths(int32_t arg1)
+ * Signature : uint32_t SplinePath_UpdateLengths(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "anim.h"
 
-void SplinePath_UpdateLengths(int32_t arg1)
+uint32_t SplinePath_UpdateLengths(int32_t arg1)
 {
   int32_t iVal1;
   float fVal2;
-  int32_t *ptrVal3;
-  uint32_t *uPtr4;
+  int32_t * ptrVal3;
+  uint32_t * uPtr4;
   int32_t iVal5;
   uint32_t uVal6;
   int32_t iVal7;
   uint32_t uVal8;
-  uint32_t *uPtr9;
-  double *dPtr10;
+  uint32_t * uPtr9;
+  double * dPtr10;
   float local_9c;
   int32_t local_98;
   int32_t local_94;
@@ -100,18 +100,18 @@ void SplinePath_UpdateLengths(int32_t arg1)
         for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
           *(uint32_t *)dPtr10 = *uPtr4;
           uPtr4 = uPtr4 + 1;
-          dPtr10 = (double *)((int32_t)dPtr10 + 4);
+          dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
         }
         uPtr4 = (uint32_t *)(iVal7 + 0x20);
         dPtr10 = &local_60;
         for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
           *(uint32_t *)dPtr10 = *uPtr4;
           uPtr4 = uPtr4 + 1;
-          dPtr10 = (double *)((int32_t)dPtr10 + 4);
+          dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
         }
         do {
           local_9c = local_9c + local_8c;
-          uPtr4 = (uint32_t *)SplinePath_GetPos(local_18,arg1,local_94,local_9c);
+          uPtr4 = (uint32_t *)(uintptr_t)(int64_t)(SplinePath_GetPos(local_18,arg1,local_94,local_9c));
           uVal6 = uVal8 & 1;
           iVal7 = *ptrVal3;
           uVal8 = uVal8 + 1;
@@ -119,7 +119,7 @@ void SplinePath_UpdateLengths(int32_t arg1)
           for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
             *(uint32_t *)dPtr10 = *uPtr4;
             uPtr4 = uPtr4 + 1;
-            dPtr10 = (double *)((int32_t)dPtr10 + 4);
+            dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
           }
           *(float *)(iVal7 + 0x98) =
                (float)(SQRT(((long double)local_78[2] - (long double)local_50) *
@@ -146,24 +146,24 @@ void SplinePath_UpdateLengths(int32_t arg1)
         do {
           local_9c = (float)local_98 * 0.1;
           *(uint32_t *)(local_90 + *ptrVal3) = 0;
-          uPtr4 = (uint32_t *)SplinePath_GetPos(local_48,arg1,local_94,local_9c);
+          uPtr4 = (uint32_t *)(uintptr_t)(int64_t)(SplinePath_GetPos(local_48,arg1,local_94,local_9c));
           uPtr9 = uPtr4;
           dPtr10 = local_78;
           for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
             *(uint32_t *)dPtr10 = *uPtr9;
             uPtr9 = uPtr9 + 1;
-            dPtr10 = (double *)((int32_t)dPtr10 + 4);
+            dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
           }
           uVal8 = 0;
           dPtr10 = &local_60;
           for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
             *(uint32_t *)dPtr10 = *uPtr4;
             uPtr4 = uPtr4 + 1;
-            dPtr10 = (double *)((int32_t)dPtr10 + 4);
+            dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
           }
           do {
             local_9c = local_9c + 0.001;
-            uPtr4 = (uint32_t *)SplinePath_GetPos(local_30,arg1,local_94,local_9c);
+            uPtr4 = (uint32_t *)(uintptr_t)(int64_t)(SplinePath_GetPos(local_30,arg1,local_94,local_9c));
             uVal6 = uVal8 & 1;
             iVal7 = *ptrVal3;
             uVal8 = uVal8 + 1;
@@ -171,7 +171,7 @@ void SplinePath_UpdateLengths(int32_t arg1)
             for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
               *(uint32_t *)dPtr10 = *uPtr4;
               uPtr4 = uPtr4 + 1;
-              dPtr10 = (double *)((int32_t)dPtr10 + 4);
+              dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
             }
             *(float *)(local_90 + iVal7) =
                  (float)(SQRT(((long double)local_78[2] - (long double)local_50) *

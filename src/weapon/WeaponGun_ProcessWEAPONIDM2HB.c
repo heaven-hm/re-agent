@@ -3,7 +3,7 @@
  *
  * Name      : WeaponGun_ProcessWEAPONIDM2HB
  * Module    : weapon
- * Signature : void WeaponGun_ProcessWEAPONIDM2HB(int32_t arg1)
+ * Signature : uint32_t WeaponGun_ProcessWEAPONIDM2HB(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "weapon.h"
 
-void WeaponGun_ProcessWEAPONIDM2HB(int32_t arg1)
+uint32_t WeaponGun_ProcessWEAPONIDM2HB(int32_t arg1)
 {
   float fVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr4;
+  uint32_t * uPtr5;
   long double fVal6;
 
   uVal2 = Game_GetTaskList0(arg1);
@@ -83,8 +83,8 @@ void WeaponGun_ProcessWEAPONIDM2HB(int32_t arg1)
   *(uint8_t *)(arg1 + 0x1b0) = 0;
   Game_DataSymbolLoad(arg1 + 0x1c0,string_WEAPON_ID_M2HB_0054051c);
   *(uint32_t *)(arg1 + 0x1ec) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0x1e0) = 0x41c80000;
-  *(uint32_t *)(arg1 + 0x1e4) = 0xc1c80000;
-  *(uint32_t *)(arg1 + 0x1e8) = 0x42b40000;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x1e0)) = 0x41c80000;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) = 0xc1c80000;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x1e8)) = 0x42b40000;
   return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanAttach_Open
  * Module    : human
- * Signature : void HumanAttach_Open(void)
+ * Signature : uint32_t HumanAttach_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanAttach_Open(void)
+uint32_t HumanAttach_Open(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;

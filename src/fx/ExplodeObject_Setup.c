@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_Setup
  * Module    : fx
- * Signature : void ExplodeObject_Setup(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, char *arg9)
+ * Signature : uint32_t ExplodeObject_Setup(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, char *arg9)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-void ExplodeObject_Setup(int32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, char *arg9)
+uint32_t ExplodeObject_Setup(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, char *arg9)
 {
   char cVal1;
   uint32_t uVal2;
   uint32_t uVal3;
-  char *cPtr4;
-  char *cPtr5;
+  char * cPtr4;
+  char * cPtr5;
 
   *(uint32_t *)(arg1 + 0x1f8) = arg3;
   *(uint32_t *)(arg1 + 0x1f0) = arg2;

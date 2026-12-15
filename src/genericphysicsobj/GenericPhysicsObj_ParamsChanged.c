@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsObj_ParamsChanged
  * Module    : genericphysicsobj
- * Signature : void GenericPhysicsObj_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t GenericPhysicsObj_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "genericphysicsobj.h"
 
-void GenericPhysicsObj_ParamsChanged(int32_t arg1)
+uint32_t GenericPhysicsObj_ParamsChanged(int32_t arg1)
 {
-  char *cPtr1;
+  char * cPtr1;
   float fVal2;
   char cVal3;
   uint32_t uVal4;
   int32_t iVal5;
   uint32_t uVal6;
   uint32_t uVal7;
-  uint32_t *uPtr8;
-  char *cPtr9;
-  uint32_t *uPtr10;
-  char *cPtr11;
+  uint32_t * uPtr8;
+  char * cPtr9;
+  uint32_t * uPtr10;
+  char * cPtr11;
   long double fVal12;
   char acStack_100 [128];
   uint8_t stackArr_80 [128];

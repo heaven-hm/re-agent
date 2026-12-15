@@ -3,7 +3,7 @@
  *
  * Name      : M16A2_Close
  * Module    : core
- * Signature : void M16A2_Close(void)
+ * Signature : uint32_t M16A2_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void M16A2_Close(void)
+uint32_t M16A2_Close(void)
 {
   TaskType_Free(globalData_005be36c);
   return;

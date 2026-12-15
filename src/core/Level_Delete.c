@@ -3,7 +3,7 @@
  *
  * Name      : Level_Delete
  * Module    : core
- * Signature : void Level_Delete(void)
+ * Signature : uint32_t Level_Delete(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Level_Delete(void)
+uint32_t Level_Delete(void)
 {
   globalData_00a758a4 = 0;
   return;

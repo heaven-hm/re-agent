@@ -3,7 +3,7 @@
  *
  * Name      : BoneMesh_Skin
  * Module    : anim
- * Signature : int32_t BoneMesh_Skin(int32_t arg1,int32_t arg2)
+ * Signature : int32_t BoneMesh_Skin(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-int32_t BoneMesh_Skin(int32_t arg1,int32_t arg2)
+int32_t BoneMesh_Skin(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
   float fVal2;
@@ -36,9 +36,9 @@ int32_t BoneMesh_Skin(int32_t arg1,int32_t arg2)
   int32_t iVal17;
   int32_t iVal18;
   int32_t iVal19;
-  float *fPtr20;
+  float * fPtr20;
   uint32_t uVal21;
-  float *fPtr22;
+  float * fPtr22;
   int32_t iVal23;
   int32_t unaffRetaddr;
   int32_t stackI_c;
@@ -73,7 +73,7 @@ int32_t BoneMesh_Skin(int32_t arg1,int32_t arg2)
       fPtr20 = *(float **)(iVal1 + 0x18);
       fPtr22 = (float *)(stackI_c + 8);
       do {
-        uVal21 = (uint32_t)*(uint16_t *)((int32_t)fPtr20 + 0x26);
+        uVal21 = (uint32_t)*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr20 + 0x26));
         fVal2 = fPtr20[8];
         iVal18 = *(int32_t *)(stackI_4 + 8);
         iVal19 = iVal18 + uVal21 * 0x84;
@@ -125,7 +125,7 @@ int32_t BoneMesh_Skin(int32_t arg1,int32_t arg2)
     fPtr20 = (float *)(*(int32_t *)(iVal1 + 0x18) + *(int32_t *)(iVal1 + 0x10) * 0x28);
     if (0 < iVal23) {
       do {
-        uVal21 = (uint32_t)*(uint16_t *)((int32_t)fPtr20 + 0x26);
+        uVal21 = (uint32_t)*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr20 + 0x26));
         iVal19 = *(int32_t *)(stackI_4 + 8);
         iVal1 = iVal19 + uVal21 * 0x84;
         fVal2 = *(float *)(iVal1 + 0x38);
@@ -143,7 +143,7 @@ int32_t BoneMesh_Skin(int32_t arg1,int32_t arg2)
         fVal14 = *(float *)(iVal1 + 0x1c);
         fVal15 = *(float *)(iVal1 + 0x20);
         fVal16 = fPtr20[8];
-        fPtr22 = (float *)((uint32_t)*(uint16_t *)(fPtr20 + 9) * 0x20 + stackI_c);
+        fPtr22 = (float *)(uintptr_t)(int64_t)(((uint32_t)*(uint16_t *)(fPtr20 + 9) * 0x20 + stackI_c));
         iVal23 = iVal23 + -1;
         *fPtr22 = fVal16 * (*(float *)(iVal1 + 0x24) * *fPtr20 +
                              *(float *)(iVal19 + 0x28 + uVal21 * 0x84) * fPtr20[1] +
@@ -162,7 +162,7 @@ int32_t BoneMesh_Skin(int32_t arg1,int32_t arg2)
     fPtr20 = *(float **)(iVal1 + 0x18);
     fPtr22 = (float *)(stackI_c + 8);
     do {
-      uVal21 = (uint32_t)*(uint16_t *)((int32_t)fPtr20 + 0x26);
+      uVal21 = (uint32_t)*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr20 + 0x26));
       iVal19 = *(int32_t *)(stackI_4 + 8);
       iVal1 = iVal19 + uVal21 * 0x84;
       fVal2 = *fPtr20;

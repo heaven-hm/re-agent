@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsMagicObj_Close
  * Module    : misc
- * Signature : void GenericPhysicsMagicObj_Close(void)
+ * Signature : uint32_t GenericPhysicsMagicObj_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void GenericPhysicsMagicObj_Close(void)
+uint32_t GenericPhysicsMagicObj_Close(void)
 {
   TaskType_Free(globalData_0053c46c);
   return;

@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathNode_Create
  * Module    : anim
- * Signature : void SplinePathNode_Create(int32_t arg1)
+ * Signature : uint32_t SplinePathNode_Create(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void SplinePathNode_Create(int32_t arg1)
+uint32_t SplinePathNode_Create(int32_t arg1)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
 
   if (*(int16_t *)(*(int32_t *)(arg1 + 0x14) + 0x1c) != globalData_0054ed4e) {
     Warning_Show(string_Parent_must_be_of_type_SplinePat_0054ed78);

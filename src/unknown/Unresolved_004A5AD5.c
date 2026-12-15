@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5AD5
  * Module    : unknown
- * Signature : void Unresolved_004A5AD5(uint32_t arg1)
+ * Signature : uint32_t Unresolved_004A5AD5(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A5AD5(uint32_t arg1)
+uint32_t Unresolved_004A5AD5(uint32_t arg1)
 {
   Unresolved_004A5AF7(arg1,0,0);
   return;

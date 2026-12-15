@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A6467
  * Module    : unknown
- * Signature : void Unresolved_004A6467(void)
+ * Signature : uint32_t Unresolved_004A6467(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A6467(void)
+uint32_t Unresolved_004A6467(void)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
+  uint32_t * uPtr3;
   DWORD DVar4;
   HANDLE hFile;
-  uint8_t *bPtr5;
+  uint8_t * bPtr5;
   int32_t iVal6;
-  UINT *pUVar7;
+  UINT * pUVar7;
   UINT UVar8;
   uint32_t uVal9;
   _STARTUPINFOA local_44;
@@ -41,9 +41,9 @@ void Unresolved_004A6467(void)
     *(uint8_t *)((int32_t)uPtr2 + 5) = 10;
   }
   GetStartupInfoA(&local_44);
-  if ((local_44.cbReserved2 != 0) && ((UINT *)local_44.lpReserved2 != (UINT *)0x0)) {
-    UVar8 = *(UINT *)local_44.lpReserved2;
-    pUVar7 = (UINT *)((int32_t)local_44.lpReserved2 + 4);
+  if ((local_44.cbReserved2 != 0) && ((UINT *)(uintptr_t)(int64_t)(local_44.lpReserved2) != (UINT *)0x0)) {
+    UVar8 = *(UINT *)(uintptr_t)(int64_t)(local_44.lpReserved2);
+    pUVar7 = (UINT *)(uintptr_t)(int64_t)(((int32_t)local_44.lpReserved2 + 4));
     bPtr5 = (uint8_t *)(UVar8 + (int32_t)pUVar7);
     if (0x7ff < (int32_t)UVar8) {
       UVar8 = 0x800;

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AA590
  * Module    : unknown
- * Signature : uint32_t * Unresolved_004AA590(uint32_t *arg1,uint32_t *arg2)
+ * Signature : uint32_t * Unresolved_004AA590(uint32_t *arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "unknown.h"
 
-uint32_t * Unresolved_004AA590(uint32_t *arg1,uint32_t *arg2)
+uint32_t * Unresolved_004AA590(uint32_t *arg1, uint32_t *arg2)
 {
   uint8_t bVal1;
   uint32_t uVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
   uint32_t uVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
 
   uPtr3 = arg1;
   do {

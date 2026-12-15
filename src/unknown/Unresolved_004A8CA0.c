@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A8CA0
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A8CA0(int32_t arg1,uint32_t arg2,uint16_t arg3,uint32_t arg4,uint32_t arg5, uint32_t arg6)
+ * Signature : uint32_t Unresolved_004A8CA0(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A8CA0(int32_t arg1,uint32_t arg2,uint16_t arg3,uint32_t arg4,uint32_t arg5, uint32_t arg6)
+uint32_t Unresolved_004A8CA0(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6)
 {
   long double fVal1;
   uint32_t uVal2;
@@ -40,8 +40,8 @@ uint32_t Unresolved_004A8CA0(int32_t arg1,uint32_t arg2,uint16_t arg3,uint32_t a
     }
     fVal3 = fVal1 * (long double)_globalData_005443f8;
     arg1 = igi_subpiece80((const void *)&(fVal3), 0);
-    arg3 = (uint16_t)((long double)fVal3 >> 0x40);
-    arg2 = (uint32_t)((long double)fVal3 >> 0x20);
+    arg3 = (uint16_t)(igi_extended_shift((long double)fVal3, 0x40));
+    arg2 = (uint32_t)(igi_extended_shift((long double)fVal3, 0x20));
   }
   uVal2 = arg2 * 2 ^ 0xe000000;
   if ((uVal2 & 0xe000000) != 0) {

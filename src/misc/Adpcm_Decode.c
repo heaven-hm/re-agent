@@ -3,7 +3,7 @@
  *
  * Name      : Adpcm_Decode
  * Module    : misc
- * Signature : void Adpcm_Decode(uint8_t *arg1,uint8_t *arg2,int32_t arg3,int16_t *arg4)
+ * Signature : uint32_t Adpcm_Decode(uint8_t *arg1, uint8_t *arg2, int32_t arg3, int16_t *arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "misc.h"
 
-void Adpcm_Decode(uint8_t *arg1,uint8_t *arg2,int32_t arg3,int16_t *arg4)
+uint32_t Adpcm_Decode(uint8_t *arg1, uint8_t *arg2, int32_t arg3, int16_t *arg4)
 {
   int16_t sVal1;
   int16_t sVal2;
-  uint8_t *bPtr3;
+  uint8_t * bPtr3;
   int16_t sVal4;
   int32_t iVal5;
   int32_t iVal6;
   int32_t iVal7;
   int16_t sVal8;
   int32_t iVal9;
-  uint16_t *local_1c;
+  uint16_t * local_1c;
   int32_t local_18 [6];
 
   sVal1 = arg4[1];

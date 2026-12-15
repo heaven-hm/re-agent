@@ -3,7 +3,7 @@
  *
  * Name      : QVertex_DrawQuad
  * Module    : render
- * Signature : void QVertex_DrawQuad(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,float arg10,float arg11,float arg12,int32_t arg13, uint32_t arg14,uint32_t arg15)
+ * Signature : uint32_t QVertex_DrawQuad(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, double arg10, double arg11, double arg12, int32_t arg13, uint32_t arg14, uint32_t arg15)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "render.h"
 
-void QVertex_DrawQuad(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, uint32_t arg5,uint32_t arg6,uint32_t arg7,uint32_t arg8, uint32_t arg9,float arg10,float arg11,float arg12,int32_t arg13, uint32_t arg14,uint32_t arg15)
+uint32_t QVertex_DrawQuad(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, double arg10, double arg11, double arg12, int32_t arg13, uint32_t arg14, uint32_t arg15)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   uint32_t local_a4;
   uint32_t local_a0;
   uint32_t local_9c;
   uint32_t local_98;
-  uint32_t *local_94;
+  uint32_t * local_94;
   uint32_t local_90;
   uint32_t local_8c;
   uint32_t local_88;
@@ -104,6 +104,6 @@ void QVertex_DrawQuad(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4, 
   local_c = local_78;
   local_8 = local_74;
   local_4 = local_70;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_a4);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_a4);
   return;
 }

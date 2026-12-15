@@ -3,7 +3,7 @@
  *
  * Name      : Weapon_GetAmmo
  * Module    : weapon
- * Signature : void Weapon_GetAmmo(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t Weapon_GetAmmo(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-void Weapon_GetAmmo(int32_t arg1,uint32_t arg2)
+uint32_t Weapon_GetAmmo(int32_t arg1, uint32_t arg2)
 {
   (*(CodePointer *)(&globalData_00a96ae0)[(_globalData_00a76c10 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
             (arg1,arg2);

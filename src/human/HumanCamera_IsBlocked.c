@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_IsBlocked
  * Module    : human
- * Signature : uint32_t HumanCamera_IsBlocked(uint32_t arg1,int32_t arg2,uint32_t arg3)
+ * Signature : uint32_t HumanCamera_IsBlocked(uint32_t arg1, int32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_IsBlocked(uint32_t arg1,int32_t arg2,uint32_t arg3)
+uint32_t HumanCamera_IsBlocked(uint32_t arg1, int32_t arg2, uint32_t arg3)
 {
   float fVal1;
-  double *dPtr2;
+  double * dPtr2;
   uint32_t uVal3;
-  double *dPtr4;
+  double * dPtr4;
   int32_t iVal5;
   double local_158;
   double local_150;
@@ -79,7 +79,7 @@ uint32_t HumanCamera_IsBlocked(uint32_t arg1,int32_t arg2,uint32_t arg3)
   double local_70;
   double local_68;
   double local_60;
-  float *local_2c;
+  float * local_2c;
   int32_t local_24;
   int32_t local_20;
 
@@ -163,9 +163,8 @@ label_00483d32:
       dPtr4 = (double *)0x0;
       if ((local_24 == 0) || (dPtr4 = (double *)0x0, local_2c == (float *)0x0)) break;
       fVal1 = *local_2c;
-      dPtr4 = (double *)
-               ((uint32_t)(((uint64_t)((int16_t)((uint32_t)local_2c >> 0x10)) << 16) | ((uint64_t)((uint16_t)(fVal1 < 0.0) << 8 | (uint16_t)NAN(fVal1) << 10 |
-                        (uint16_t)(fVal1 == 0.0) << 0xe) & 0xFFFFULL)));
+      dPtr4 = (double *)(uintptr_t)(int64_t)(((uint32_t)(((uint64_t)((int16_t)((uint32_t)local_2c >> 0x10)) << 16) | ((uint64_t)((uint16_t)(fVal1 < 0.0) << 8 | (uint16_t)igi_nan_cmp(fVal1) << 10 |
+                        (uint16_t)(fVal1 == 0.0) << 0xe) & 0xFFFFULL))));
       if (fVal1 < 0.0 != 0 || (fVal1 == 0.0) != 0) break;
       local_158 = local_70 - *dPtr2;
       local_150 = local_68 - dPtr2[1];

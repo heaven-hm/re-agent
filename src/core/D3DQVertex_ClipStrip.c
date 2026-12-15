@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_ClipStrip
  * Module    : core
- * Signature : void D3DQVertex_ClipStrip(int32_t *arg1)
+ * Signature : uint32_t D3DQVertex_ClipStrip(int32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "core.h"
 
-void D3DQVertex_ClipStrip(int32_t *arg1)
+uint32_t D3DQVertex_ClipStrip(int32_t *arg1)
 {
   float fVal1;
   int32_t iVal2;
-  float *fPtr3;
+  float * fPtr3;
   int32_t iVal4;
   int32_t iVal5;
   uint32_t uVal6;
-  int32_t *ptrVal7;
-  int32_t *ptrVal8;
-  float *fPtr9;
+  int32_t * ptrVal7;
+  int32_t * ptrVal8;
+  float * fPtr9;
   float afStack_1a8 [10];
   float afStack_180 [10];
   float afStack_158 [10];
   uint32_t stackU_130;
-  CodePointer *stackCPtr_12c;
-  int32_t *piStack_128;
+  CodePointer * stackCPtr_12c;
+  int32_t * piStack_128;
   int32_t local_114;
   int32_t local_110;
   int32_t local_10c [9];
-  uint8_t *local_e8;
+  uint8_t * local_e8;
   float afStack_e4 [9];
   uint32_t stackArr_c0 [21];
   uint8_t local_6c [108];

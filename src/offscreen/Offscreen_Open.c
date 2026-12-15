@@ -18,7 +18,7 @@
 uint32_t Offscreen_Open(void)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
 
   globalData_00bcaaa0 = 0;
   globalData_00bcaaa4 = 0;

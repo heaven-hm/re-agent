@@ -3,7 +3,7 @@
  *
  * Name      : SmoothQTask_Create
  * Module    : qtask
- * Signature : void SmoothQTask_Create(int32_t arg1)
+ * Signature : uint32_t SmoothQTask_Create(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "qtask.h"
 
-void SmoothQTask_Create(int32_t arg1)
+uint32_t SmoothQTask_Create(int32_t arg1)
 {
   VarString_Init(arg1 + 0xa8);
   *(uint32_t *)(arg1 + 0x38) = 0x3f800000;

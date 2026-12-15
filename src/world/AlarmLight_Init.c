@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLight_Init
  * Module    : world
- * Signature : void AlarmLight_Init(void)
+ * Signature : uint32_t AlarmLight_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void AlarmLight_Init(void)
+uint32_t AlarmLight_Init(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;
@@ -27,7 +27,7 @@ void AlarmLight_Init(void)
   uint16_t extraOutVar05;
   uint16_t extraOutVar06;
   uint16_t extraOutVar07;
-  uint8_t *uPtr2;
+  uint8_t * uPtr2;
   int32_t iVal3;
   uint8_t local_1f8 [240];
   uint8_t local_108 [24];

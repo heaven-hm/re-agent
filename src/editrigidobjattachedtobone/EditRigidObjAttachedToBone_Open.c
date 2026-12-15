@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObjAttachedToBone_Open
  * Module    : editrigidobjattachedtobone
- * Signature : void EditRigidObjAttachedToBone_Open(void)
+ * Signature : uint32_t EditRigidObjAttachedToBone_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "editrigidobjattachedtobone.h"
 
-void EditRigidObjAttachedToBone_Open(void)
+uint32_t EditRigidObjAttachedToBone_Open(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;

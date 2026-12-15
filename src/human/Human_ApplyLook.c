@@ -3,7 +3,7 @@
  *
  * Name      : Human_ApplyLook
  * Module    : human
- * Signature : void Human_ApplyLook(float arg1)
+ * Signature : uint32_t Human_ApplyLook(double arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void Human_ApplyLook(float arg1)
+uint32_t Human_ApplyLook(double arg1)
 {
   float fVal1;
   float fVal2;
@@ -28,11 +28,11 @@ void Human_ApplyLook(float arg1)
   uint8_t local_14 [20];
 
   iVal4 = (int32_t)arg1;
-  if (*(char *)((int32_t)arg1 + 0x64c) == '\0') {
+  if (*(char *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x64c)) == '\0') {
     return;
   }
-  fVal1 = *(float *)(*(int32_t *)((int32_t)arg1 + 0x4ec) + 0x120);
-  fVal2 = *(float *)(*(int32_t *)((int32_t)arg1 + 0x4ec) + 300);
+  fVal1 = *(float *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)arg1 + 0x4ec) + 0x120));
+  fVal2 = *(float *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)arg1 + 0x4ec) + 300));
   if (fVal1 != 0.0) {
     if (-0.95993114 <= fVal1) {
       local_24 = fVal1;
@@ -43,11 +43,11 @@ void Human_ApplyLook(float arg1)
     else {
       local_24 = -0.95993114;
     }
-    local_20 = *(float *)((int32_t)arg1 + 0x78);
-    local_1c = *(float *)((int32_t)arg1 + 0x84);
-    local_18 = *(float *)((int32_t)arg1 + 0x90);
+    local_20 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x78));
+    local_1c = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x84));
+    local_18 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x90));
     Quat_SetAxisAngle(local_14,&local_20,local_24);
-    Bone_Rotate(*(int32_t *)((int32_t)arg1 + 0x70) + 0x84,local_14,0,0x32,0x32);
+    Bone_Rotate(*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x70)) + 0x84,local_14,0,0x32,0x32);
     if (-0.95993114 <= fVal1) {
       if (fVal1 <= 0.95993114) goto label_0048a0cc;
       fVal1 = fVal1 - 0.95993114;
@@ -56,11 +56,11 @@ void Human_ApplyLook(float arg1)
       fVal1 = fVal1 + 0.95993114;
     }
     if (fVal1 != 0.0) {
-      local_20 = *(float *)((int32_t)arg1 + 0x78);
-      local_1c = *(float *)((int32_t)arg1 + 0x84);
-      local_18 = *(float *)((int32_t)arg1 + 0x90);
+      local_20 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x78));
+      local_1c = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x84));
+      local_18 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x90));
       Quat_SetAxisAngle(local_14,&local_20,fVal1);
-      Bone_Rotate(*(int32_t *)((int32_t)arg1 + 0x70) + 0x210,local_14,0,0x32,0x32);
+      Bone_Rotate(*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x70)) + 0x210,local_14,0,0x32,0x32);
     }
   }
 label_0048a0cc:

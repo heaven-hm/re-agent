@@ -3,7 +3,7 @@
  *
  * Name      : AlarmControl_Close
  * Module    : world
- * Signature : void AlarmControl_Close(void)
+ * Signature : uint32_t AlarmControl_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void AlarmControl_Close(void)
+uint32_t AlarmControl_Close(void)
 {
   uint16_t extraOutVar;
 

@@ -3,7 +3,7 @@
  *
  * Name      : Resource_FreeAll
  * Module    : core
- * Signature : void Resource_FreeAll(void)
+ * Signature : uint32_t Resource_FreeAll(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Resource_FreeAll(void)
+uint32_t Resource_FreeAll(void)
 {
   while (*globalData_00943e38 != 0) {
     Resource_Free(globalData_00943e38);

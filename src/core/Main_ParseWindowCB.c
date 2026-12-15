@@ -3,7 +3,7 @@
  *
  * Name      : Main_ParseWindowCB
  * Module    : core
- * Signature : void Main_ParseWindowCB(void)
+ * Signature : uint32_t Main_ParseWindowCB(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Main_ParseWindowCB(void)
+uint32_t Main_ParseWindowCB(void)
 {
   AppContext_SetFullscreen(0);
   return;

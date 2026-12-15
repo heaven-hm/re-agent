@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_SplineNearZ
  * Module    : d3d
- * Signature : void Direct3DRender_SplineNearZ(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t Direct3DRender_SplineNearZ(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_SplineNearZ(int32_t arg1,int32_t arg2)
+uint32_t Direct3DRender_SplineNearZ(int32_t arg1, int32_t arg2)
 {
+  uint32_t _stackF_70;
   int64_t lVal1;
   float fVal2;
   float fVal3;
@@ -26,17 +27,17 @@ void Direct3DRender_SplineNearZ(int32_t arg1,int32_t arg2)
   float fVal7;
   float fVal8;
   int32_t iVal9;
-  float *fPtr10;
+  float * fPtr10;
   float fVal11;
   uint32_t uVal12;
-  float *fPtr13;
+  float * fPtr13;
   int32_t iVal14;
   int32_t iVal15;
-  uint16_t *uPtr16;
+  uint16_t * uPtr16;
   float fVal17;
-  uint32_t *uPtr18;
+  uint32_t * uPtr18;
   int32_t iVal19;
-  uint32_t *uPtr20;
+  uint32_t * uPtr20;
   long double fVal21;
   long double fVal22;
   long double fVal23;
@@ -44,8 +45,8 @@ void Direct3DRender_SplineNearZ(int32_t arg1,int32_t arg2)
   uint32_t stackArr_c4 [7];
   uint32_t stackArr_a8 [5];
   uint32_t stackU_94;
-  float *stackFPtr_90;
-  float *stackFPtr_8c;
+  float * stackFPtr_90;
+  float * stackFPtr_8c;
   float stackF_88;
   float stackF_74;
   float stackF_70;
@@ -100,7 +101,7 @@ void Direct3DRender_SplineNearZ(int32_t arg1,int32_t arg2)
       stackF_40 = globalData_00bcaae0 * fVal17 + globalData_00bcaae4 * fVal11 + _globalData_00bcaae8 * fVal2;
       stackF_3c = _globalData_00bcaaec * fVal17 + _globalData_00bcaaf0 * fVal11 + _globalData_00bcaaf4 * fVal2;
       stackF_38 = globalData_00bcaaf8 * fVal17 + globalData_00bcaafc * fVal11 + globalData_00bcab00 * fVal2;
-      stackFPtr_8c = (float *)fPtr13[3];
+      stackFPtr_8c = (float *)(uintptr_t)(int64_t)(fPtr13[3]);
     }
     stackF_88 = 0.0;
     stackFPtr_90 = &stackF_58;
@@ -108,7 +109,7 @@ void Direct3DRender_SplineNearZ(int32_t arg1,int32_t arg2)
     stackF_58 = stackF_40;
     stackF_54 = stackF_3c;
     stackF_50 = stackF_38;
-    stackF_70 = (float)stackFPtr_8c;
+    stackF_70 = igi_pointer_float(stackFPtr_8c);
     iVal9 = Mesh3D_Exclude();
     if (((iVal9 == 0) && (fVal17 = stackF_50 - stackF_70, fVal17 <= *(float *)(arg2 + 8))) &&
        (*(int32_t *)(iVal19 + 0x20) == 0)) {
@@ -149,18 +150,18 @@ void Direct3DRender_SplineNearZ(int32_t arg1,int32_t arg2)
             }
             iVal19 = arg1 + (int32_t)stackF_70 * 0x28;
             iVal9 = arg1 + (int32_t)stackF_70 * 0xc;
-            fVal4 = *(float *)(arg1 + 0x204 + (int32_t)stackF_70 * 0x28) * fPtr13[1] +
-                    *(float *)(arg1 + 0x208 + (int32_t)stackF_70 * 0x28) * fPtr13[2] +
+            fVal4 = *(float *)(uintptr_t)(int64_t)((arg1 + 0x204 + (int32_t)stackF_70 * 0x28)) * fPtr13[1] +
+                    *(float *)(uintptr_t)(int64_t)((arg1 + 0x208 + (int32_t)stackF_70 * 0x28)) * fPtr13[2] +
                     *(float *)(iVal9 + 0x104);
             stackF_48 = *(float *)(iVal19 + 0x210) * fPtr13[1] +
                         *(float *)(iVal19 + 0x214) * fPtr13[2] +
-                        *(float *)(arg1 + ((int32_t)stackF_70 * 3 + 0x42) * 4);
+                        *(float *)(uintptr_t)(int64_t)((arg1 + ((int32_t)stackF_70 * 3 + 0x42) * 4));
             stackF_44 = *(float *)(iVal19 + 0x21c) * fPtr13[1] +
                         *(float *)(iVal19 + 0x220) * fPtr13[2] + *(float *)(iVal9 + 0x10c);
             stackI_60 = stackI_60 + 1;
             stackF_3c = *(float *)(iVal19 + 0x238) * fPtr13[1] +
                         *(float *)(iVal19 + 0x23c) * fPtr13[2] +
-                        *(float *)(arg1 + ((int32_t)stackF_70 * 3 + 0x45) * 4);
+                        *(float *)(uintptr_t)(int64_t)((arg1 + ((int32_t)stackF_70 * 3 + 0x45) * 4));
             stackF_38 = *(float *)(iVal19 + 0x244) * fPtr13[1] +
                         *(float *)(iVal19 + 0x248) * fPtr13[2] + *(float *)(iVal9 + 0x118);
             fPtr10[-2] = ((*(float *)(iVal19 + 0x22c) * fPtr13[1] +
@@ -282,11 +283,11 @@ void Direct3DRender_SplineNearZ(int32_t arg1,int32_t arg2)
         _stackF_70 = ((uint64_t)(((uint64_t)(stackF_6c) << 32) | ((uint64_t)(fVal17) & 0xFFFFFFFFULL)));
         if (fVal17 != 0.0) {
           while( true ) {
-            uPtr16 = (uint16_t *)((int32_t)fVal17 + 0x1c);
+            uPtr16 = (uint16_t *)(uintptr_t)(int64_t)(((int32_t)fVal17 + 0x1c));
             stackI_60 = 0;
-            if (*(uint16_t *)((int32_t)fVal17 + 0xc) / 3 != 0) {
+            if (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fVal17 + 0xc)) / 3 != 0) {
               do {
-                uVal12 = (uint32_t)*(uint16_t *)((int32_t)fVal17 + 0x12);
+                uVal12 = (uint32_t)*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fVal17 + 0x12));
                 iVal19 = *uPtr16 + uVal12;
                 iVal9 = uPtr16[1] + uVal12;
                 iVal14 = uPtr16[2] + uVal12;
@@ -325,10 +326,10 @@ void Direct3DRender_SplineNearZ(int32_t arg1,int32_t arg2)
                 stackI_60 = stackI_60 + 1;
                 uPtr16 = uPtr16 + 3;
                 fVal17 = stackF_70;
-              } while (stackI_60 < (int32_t)(*(uint16_t *)((int32_t)stackF_70 + 0xc) / 3));
+              } while (stackI_60 < (int32_t)(*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)stackF_70 + 0xc)) / 3));
             }
-            if (*(uint16_t *)((int32_t)fVal17 + 0xe) == 0xffff) break;
-            fVal17 = (float)((int32_t)fVal17 + 0x1c + (uint32_t)*(uint16_t *)((int32_t)fVal17 + 0xe));
+            if (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fVal17 + 0xe)) == 0xffff) break;
+            fVal17 = (float)((int32_t)fVal17 + 0x1c + (uint32_t)*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fVal17 + 0xe)));
             _stackF_70 = ((uint64_t)(((uint64_t)(stackF_6c) << 32) | ((uint64_t)(fVal17) & 0xFFFFFFFFULL)));
           }
         }

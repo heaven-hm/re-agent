@@ -13,15 +13,15 @@
 extern "C" {
 #endif
 
-void Cursor_Close(void);
-void Cursor_CreateHandler(int32_t arg1,uint32_t arg2);
-void Cursor_Draw(int32_t arg1);
-void Cursor_GetState(int32_t arg1,uint32_t *arg2,uint32_t *arg3,uint32_t *arg4, uint32_t *arg5);
-void Cursor_Init(void);
-void Cursor_LoadParameters(int32_t arg1);
-void Cursor_New(uint32_t arg1);
-void Cursor_SetSprite(int32_t arg1,uint32_t arg2);
-uint32_t Cursor_WinProc(uint32_t arg1,int32_t arg2,uint32_t arg3,uint32_t arg4);
+uint32_t Cursor_Close();
+uint32_t Cursor_CreateHandler();
+uint32_t Cursor_Draw();
+uint32_t Cursor_GetState();
+uint32_t Cursor_Init();
+uint32_t Cursor_LoadParameters();
+uint32_t Cursor_New();
+uint32_t Cursor_SetSprite();
+uint32_t Cursor_WinProc();
 
 #ifdef __cplusplus
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Sky_Init
  * Module    : fx
- * Signature : void Sky_Init(void)
+ * Signature : uint32_t Sky_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Sky_Init(void)
+uint32_t Sky_Init(void)
 {
   _globalData_00a84570 = VirModel_Add(&globalPointer_globalData_0054f72c);
   return;

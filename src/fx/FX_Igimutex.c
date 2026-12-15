@@ -3,7 +3,7 @@
  *
  * Name      : FX_Igimutex
  * Module    : fx
- * Signature : uint32_t FX_Igimutex(HINSTANCE arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t FX_Igimutex(HINSTANCE arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "fx.h"
 
-uint32_t FX_Igimutex(HINSTANCE arg1,uint32_t arg2,uint32_t arg3)
+uint32_t FX_Igimutex(HINSTANCE arg1, uint32_t arg2, uint32_t arg3)
 {
   DWORD DVar1;
   int32_t iVal2;
   int32_t iVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   int32_t nWidth;
   int32_t nHeight;
   HWND pHVar6;
   HMENU hMenu;
-  char *lpText;
+  char * lpText;
   HINSTANCE hInstance;
-  char *lpCaption;
+  char * lpCaption;
   LPVOID lpParam;
   UINT uType;
   uint32_t local_464;

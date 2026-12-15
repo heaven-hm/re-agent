@@ -3,7 +3,7 @@
  *
  * Name      : ProxMine_Config
  * Module    : proxmine
- * Signature : void ProxMine_Config(uint32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t ProxMine_Config(uint32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "proxmine.h"
 
-void ProxMine_Config(uint32_t arg1,uint32_t *arg2)
+uint32_t ProxMine_Config(uint32_t arg1, uint32_t *arg2)
 {
   uint32_t uVal1;
   uint32_t uVal2;
   uint32_t uVal3;
   uint32_t uVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   int32_t iVal6;
   int32_t iVal7;
   int32_t iVal8;
   int32_t iVal9;
   uint32_t uVal10;
 
-  if (*(int32_t *)(arg2[1] + 0x6e4) != 0) {
-    Mem_Free(*(int32_t *)(arg2[1] + 0x6e4));
-    *(uint32_t *)(arg2[1] + 0x6e4) = 0;
+  if (*(int32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) != 0) {
+    Mem_Free(*(int32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)));
+    *(uint32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) = 0;
   }
   iVal6 = TagItem_Find(*arg2,string_Proximitymine_Time_before_armi_005405e8);
   if (iVal6 == 0) {
@@ -53,8 +53,8 @@ void ProxMine_Config(uint32_t arg1,uint32_t *arg2)
   uVal3 = *(uint32_t *)(iVal8 + 0x124);
   uVal4 = *(uint32_t *)(iVal9 + 0x124);
   uVal10 = Mem_Alloc(0x10,4);
-  *(uint32_t *)(arg2[1] + 0x6e4) = uVal10;
-  uPtr5 = *(uint32_t **)(arg2[1] + 0x6e4);
+  *(uint32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) = uVal10;
+  uPtr5 = *(uint32_t **)(uintptr_t)(int64_t)((arg2[1] + 0x6e4));
   *uPtr5 = uVal1;
   uPtr5[1] = uVal2;
   uPtr5[2] = uVal3;

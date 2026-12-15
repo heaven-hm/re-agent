@@ -3,7 +3,7 @@
  *
  * Name      : Material_Init
  * Module    : render
- * Signature : void Material_Init(void)
+ * Signature : uint32_t Material_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-void Material_Init(void)
+uint32_t Material_Init(void)
 {
-  uint8_t *uPtr1;
+  uint8_t * uPtr1;
 
   uPtr1 = &globalData_00569474;
   do {

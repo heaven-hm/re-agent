@@ -3,7 +3,7 @@
  *
  * Name      : Mixer_Init
  * Module    : misc
- * Signature : void Mixer_Init(void)
+ * Signature : uint32_t Mixer_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Mixer_Init(void)
+uint32_t Mixer_Init(void)
 {
   LPHMIXER phmx;
   uint8_t bVal1;
@@ -24,21 +24,21 @@ void Mixer_Init(void)
   MMRESULT MVar3;
   int32_t iVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   int32_t iVal7;
-  CHAR *pCVar8;
-  tagMIXERLINEA *ptrVal9;
+  CHAR * pCVar8;
+  tagMIXERLINEA * ptrVal9;
   LPHMIXER ppHVar10;
-  uint8_t *bPtr11;
-  char *cPtr12;
-  DWORD *pDVar13;
-  uint32_t *uPtr14;
+  uint8_t * bPtr11;
+  char * cPtr12;
+  DWORD * pDVar13;
+  uint32_t * uPtr14;
   bool bVal15;
   int32_t local_1a8;
-  DWORD *local_1a4;
-  uint32_t *local_1a0;
+  DWORD * local_1a4;
+  uint32_t * local_1a0;
   int32_t local_19c;
-  uint32_t *local_198;
+  uint32_t * local_198;
   uint32_t local_194;
   uint32_t local_190;
   UINT local_18c;
@@ -177,7 +177,7 @@ label_0049583b:
                     if (local_180.cControls != 0) {
                       local_19c = 0;
                       do {
-                        if (*(int32_t *)((local_180.pamxctrl)->szShortName + local_19c + -0x14 + 8) ==
+                        if (*(int32_t *)(uintptr_t)(int64_t)(((local_180.pamxctrl)->szShortName + local_19c + -0x14 + 8)) ==
                             0x50030001) {
                           ptrVal9 = &local_150;
                           pDVar13 = local_1a4;
@@ -202,10 +202,10 @@ label_0049583b:
                           MVar3 = mixerGetControlDetailsA((HMIXEROBJ)*phmx,&local_168,0x80000000);
                           if (MVar3 == 0) {
                             if (local_1a4[7] != 0) {
-                              *local_1a0 = *(uint32_t *)local_168.paDetails;
+                              *local_1a0 = *(uint32_t *)(uintptr_t)(int64_t)(local_168.paDetails);
                             }
                             if (1 < local_1a4[7]) {
-                              *local_198 = *(uint32_t *)((int32_t)local_168.paDetails + 4);
+                              *local_198 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)local_168.paDetails + 4));
                             }
                           }
                           Mem_Free(local_168.paDetails);

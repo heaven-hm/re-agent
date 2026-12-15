@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetBonePos
  * Module    : human
- * Signature : void Human_GetBonePos(float *arg1,int32_t arg2,int32_t arg3)
+ * Signature : uint32_t Human_GetBonePos(float *arg1, int32_t arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void Human_GetBonePos(float *arg1,int32_t arg2,int32_t arg3)
+uint32_t Human_GetBonePos(float *arg1, int32_t arg2, int32_t arg3)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
   float fVal3;
   float fVal4;

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A602F
  * Module    : unknown
- * Signature : void Unresolved_004A602F(void)
+ * Signature : uint32_t Unresolved_004A602F(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A602F(void)
+uint32_t Unresolved_004A602F(void)
 {
   char cVal1;
   size_t sVal2;
-  uint32_t *uPtr3;
-  void *ptrVal4;
+  uint32_t * uPtr3;
+  void * ptrVal4;
   int32_t iVal5;
-  char *cPtr6;
+  char * cPtr6;
 
   if (globalData_00c32548 == 0) {
     Unresolved_004AA562();

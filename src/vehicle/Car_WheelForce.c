@@ -3,7 +3,7 @@
  *
  * Name      : Car_WheelForce
  * Module    : vehicle
- * Signature : void Car_WheelForce(float *arg1,float *arg2,float *arg3,float *arg4, uint32_t arg5,float arg6,float arg7)
+ * Signature : uint32_t Car_WheelForce(float *arg1, float *arg2, float *arg3, float *arg4, uint32_t arg5, double arg6, double arg7)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-void Car_WheelForce(float *arg1,float *arg2,float *arg3,float *arg4, uint32_t arg5,float arg6,float arg7)
+uint32_t Car_WheelForce(float *arg1, float *arg2, float *arg3, float *arg4, uint32_t arg5, double arg6, double arg7)
 {
   float fVal1;
   float fVal2;

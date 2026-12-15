@@ -13,15 +13,15 @@
 extern "C" {
 #endif
 
-uint32_t Mem_Alloc(int32_t arg1,int32_t arg2);
-void Mem_ClearMode(void);
-void Mem_Free(int32_t arg1);
-uint8_t Mem_GetMode(void);
-void Mem_Init(void);
-void Mem_PopMode(void);
-void Mem_PushMode(uint8_t arg1);
-void Mem_SetDefaultMode(void);
-void Mem_Shutdown(void);
+uint32_t Mem_Alloc();
+uint32_t Mem_ClearMode();
+uint32_t Mem_Free();
+uint8_t Mem_GetMode();
+uint32_t Mem_Init();
+uint32_t Mem_PopMode();
+uint32_t Mem_PushMode();
+uint32_t Mem_SetDefaultMode();
+uint32_t Mem_Shutdown();
 
 #ifdef __cplusplus
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Missile_Run
  * Module    : vehicle
- * Signature : void Missile_Run(int32_t arg1)
+ * Signature : uint32_t Missile_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "vehicle.h"
 
-void Missile_Run(int32_t arg1)
+uint32_t Missile_Run(int32_t arg1)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   uint32_t uVal3;
   int32_t iVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
-  char *cPtr8;
-  uint32_t *uPtr9;
-  uint32_t *uPtr10;
+  uint32_t * uPtr7;
+  char * cPtr8;
+  uint32_t * uPtr9;
+  uint32_t * uPtr10;
   uint32_t stackU_98;
   uint32_t stackU_94;
   uint8_t stackArr_90 [4];

@@ -3,7 +3,7 @@
  *
  * Name      : Game_UpdateCheats
  * Module    : core
- * Signature : void Game_UpdateCheats(void)
+ * Signature : uint32_t Game_UpdateCheats(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "core.h"
 
-void Game_UpdateCheats(void)
+uint32_t Game_UpdateCheats(void)
 {
   uint16_t uVal1;
-  CodePointer *cPtr2;
+  CodePointer * cPtr2;
   uint32_t uVal3;
   int32_t iVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal5;
   uint32_t uVal6;
   uint32_t unaffESI;
   uint32_t unaffEDI;

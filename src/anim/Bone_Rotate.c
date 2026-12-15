@@ -3,7 +3,7 @@
  *
  * Name      : Bone_Rotate
  * Module    : anim
- * Signature : void Bone_Rotate(int32_t arg1,float *arg2,int32_t arg3,int32_t arg4,int32_t arg5)
+ * Signature : uint32_t Bone_Rotate(int32_t arg1, float *arg2, int32_t arg3, int32_t arg4, int32_t arg5)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void Bone_Rotate(int32_t arg1,float *arg2,int32_t arg3,int32_t arg4,int32_t arg5)
+uint32_t Bone_Rotate(int32_t arg1, float *arg2, int32_t arg3, int32_t arg4, int32_t arg5)
 {
   float fVal1;
   float fVal2;
@@ -157,7 +157,7 @@ void Bone_Rotate(int32_t arg1,float *arg2,int32_t arg3,int32_t arg4,int32_t arg5
          fVal5 * *(float *)(arg1 + 0xc) + fVal4 * *(float *)(arg1 + 0x10) + fVal8;
     if ((arg3 < arg5 + -1) && (iVal16 = *(int32_t *)(arg1 + 0x78), iVal16 != 0)) {
       do {
-        Bone_Rotate(iVal16,arg2,arg3 + 1,arg4,arg5);
+        ((uint32_t (*)())Bone_Rotate)(iVal16,arg2,arg3 + 1,arg4,arg5);
         iVal16 = *(int32_t *)(iVal16 + 0x7c);
       } while (iVal16 != 0);
     }

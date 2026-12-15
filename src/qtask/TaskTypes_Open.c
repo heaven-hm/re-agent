@@ -3,7 +3,7 @@
  *
  * Name      : TaskTypes_Open
  * Module    : qtask
- * Signature : void TaskTypes_Open(void)
+ * Signature : uint32_t TaskTypes_Open(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "qtask.h"
 
-void TaskTypes_Open(void)
+uint32_t TaskTypes_Open(void)
 {
   Engine_Init();
   Particle2D_Open();

@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_WarnLeaks
  * Module    : qtask
- * Signature : void TaskType_WarnLeaks(void)
+ * Signature : uint32_t TaskType_WarnLeaks(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "qtask.h"
 
-void TaskType_WarnLeaks(void)
+uint32_t TaskType_WarnLeaks(void)
 {
   uint32_t uVal1;
-  char *cPtr2;
+  char * cPtr2;
   int32_t iVal3;
 
   iVal3 = 0;

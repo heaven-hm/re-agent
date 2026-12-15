@@ -3,7 +3,7 @@
  *
  * Name      : CarDoor_Move
  * Module    : vehicle
- * Signature : void CarDoor_Move(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t CarDoor_Move(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-void CarDoor_Move(int32_t arg1,uint32_t *arg2)
+uint32_t CarDoor_Move(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
   float fVal2;
@@ -25,13 +25,13 @@ void CarDoor_Move(int32_t arg1,uint32_t *arg2)
   float fVal6;
   uint32_t uVal7;
   int32_t iVal8;
-  uint32_t *uPtr9;
-  uint64_t *uPtr10;
-  float *fPtr11;
-  float *fPtr12;
-  double *dPtr13;
-  double *dPtr14;
-  float *fPtr15;
+  uint32_t * uPtr9;
+  uint64_t * uPtr10;
+  float * fPtr11;
+  float * fPtr12;
+  double * dPtr13;
+  double * dPtr14;
+  float * fPtr15;
   long double fVal16;
   uint64_t stackU_94;
   uint64_t stackU_8c;
@@ -66,7 +66,7 @@ void CarDoor_Move(int32_t arg1,uint32_t *arg2)
   for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
     *(uint32_t *)dPtr13 = *uPtr9;
     uPtr9 = uPtr9 + 1;
-    dPtr13 = (double *)((int32_t)dPtr13 + 4);
+    dPtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr13 + 4));
   }
   stackU_94 = (double)(*fPtr12 * (float)stackD_40 +
                       fPtr12[1] * (float)stackD_38 + fVal1 * (float)stackD_30);
@@ -80,7 +80,7 @@ void CarDoor_Move(int32_t arg1,uint32_t *arg2)
   for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
     *(uint32_t *)dPtr14 = *(uint32_t *)uPtr10;
     uPtr10 = (uint64_t *)((int32_t)uPtr10 + 4);
-    dPtr14 = (double *)((int32_t)dPtr14 + 4);
+    dPtr14 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr14 + 4));
   }
   stackD_40 = stackU_94 + *dPtr13;
   stackD_38 = stackD_38 + dPtr13[1];

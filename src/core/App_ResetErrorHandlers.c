@@ -3,7 +3,7 @@
  *
  * Name      : App_ResetErrorHandlers
  * Module    : core
- * Signature : void App_ResetErrorHandlers(void)
+ * Signature : uint32_t App_ResetErrorHandlers(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void App_ResetErrorHandlers(void)
+uint32_t App_ResetErrorHandlers(void)
 {
   Error_ResetHandlers();
   App_SetErrorHandlers();

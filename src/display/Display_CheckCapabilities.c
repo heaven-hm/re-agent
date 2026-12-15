@@ -3,7 +3,7 @@
  *
  * Name      : Display_CheckCapabilities
  * Module    : display
- * Signature : void Display_CheckCapabilities(void)
+ * Signature : uint32_t Display_CheckCapabilities(void)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "display.h"
 
-void Display_CheckCapabilities(void)
+uint32_t Display_CheckCapabilities(void)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
 
   Unresolved_004AF758();
   uPtr2 = &globalData_005c8e48;

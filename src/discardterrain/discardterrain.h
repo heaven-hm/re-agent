@@ -13,19 +13,19 @@
 extern "C" {
 #endif
 
-void DiscardTerrain_Changed(int32_t arg1,char *arg2);
-void DiscardTerrain_CollQuery(int32_t arg1,int32_t *arg2);
-void DiscardTerrain_Create(int32_t arg1);
-void DiscardTerrain_Draw(void);
-void DiscardTerrain_GetInfo(int32_t arg1,uint32_t *arg2);
-void DiscardTerrain_GetParams(uint32_t arg1,uint32_t *arg2);
-void DiscardTerrain_Init(void);
-void DiscardTerrain_MaskVisible(uint32_t arg1,uint32_t *arg2);
-int32_t DiscardTerrain_New(uint32_t arg1,uint32_t *arg2,uint32_t arg3);
-void DiscardTerrain_Shutdown(void);
-void DiscardTerrain_Visit(void);
-void DiscardTerrain_WorldAdd(int32_t arg1,int32_t arg2);
-void DiscardTerrain_WorldRemove(uint32_t arg1,uint32_t *arg2);
+uint32_t DiscardTerrain_Changed();
+uint32_t DiscardTerrain_CollQuery();
+uint32_t DiscardTerrain_Create();
+uint32_t DiscardTerrain_Draw();
+uint32_t DiscardTerrain_GetInfo();
+uint32_t DiscardTerrain_GetParams();
+uint32_t DiscardTerrain_Init();
+uint32_t DiscardTerrain_MaskVisible();
+int32_t DiscardTerrain_New();
+uint32_t DiscardTerrain_Shutdown();
+uint32_t DiscardTerrain_Visit();
+uint32_t DiscardTerrain_WorldAdd();
+uint32_t DiscardTerrain_WorldRemove();
 
 #ifdef __cplusplus
 }

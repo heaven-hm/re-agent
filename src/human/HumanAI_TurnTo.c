@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_TurnTo
  * Module    : human
- * Signature : uint32_t HumanAI_TurnTo(int32_t arg1,uint32_t *arg2,float arg3,char arg4)
+ * Signature : uint32_t HumanAI_TurnTo(int32_t arg1, uint32_t *arg2, double arg3, int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_TurnTo(int32_t arg1,uint32_t *arg2,float arg3,char arg4)
+uint32_t HumanAI_TurnTo(int32_t arg1, uint32_t *arg2, double arg3, int32_t arg4)
 {
   float fVal1;
   float fVal2;
@@ -27,10 +27,10 @@ uint32_t HumanAI_TurnTo(int32_t arg1,uint32_t *arg2,float arg3,char arg4)
   uint16_t extraOutVar;
   uint32_t uVal8;
   int32_t iVal9;
-  double *dPtr10;
-  char **cPtrPtr11;
+  double * dPtr10;
+  char ** cPtrPtr11;
   long double fVal12;
-  char *apcStack_58 [2];
+  char * apcStack_58 [2];
   double local_50;
   double local_48;
   float local_30;
@@ -43,7 +43,7 @@ uint32_t HumanAI_TurnTo(int32_t arg1,uint32_t *arg2,float arg3,char arg4)
   for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
     *(uint32_t *)dPtr10 = *arg2;
     arg2 = arg2 + 1;
-    dPtr10 = (double *)((int32_t)dPtr10 + 4);
+    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
   }
   if (arg4 != '\0') {
     local_10 = *(double *)(arg1 + 0x48);
@@ -63,8 +63,8 @@ uint32_t HumanAI_TurnTo(int32_t arg1,uint32_t *arg2,float arg3,char arg4)
   dPtr10 = &local_20;
   cPtrPtr11 = apcStack_58;
   for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
-    *cPtrPtr11 = (char *)*(uint32_t *)dPtr10;
-    dPtr10 = (double *)((int32_t)dPtr10 + 4);
+    *cPtrPtr11 = (char *)(uintptr_t)(int64_t)(*(uint32_t *)dPtr10);
+    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
     cPtrPtr11 = cPtrPtr11 + 1;
   }
   fVal12 = (long double)Vec3d_YawAngle();
@@ -78,8 +78,8 @@ uint32_t HumanAI_TurnTo(int32_t arg1,uint32_t *arg2,float arg3,char arg4)
     dPtr10 = &local_20;
     cPtrPtr11 = apcStack_58;
     for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
-      *cPtrPtr11 = (char *)*(uint32_t *)dPtr10;
-      dPtr10 = (double *)((int32_t)dPtr10 + 4);
+      *cPtrPtr11 = (char *)(uintptr_t)(int64_t)(*(uint32_t *)dPtr10);
+      dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
       cPtrPtr11 = cPtrPtr11 + 1;
     }
     fVal12 = (long double)Vec3d_PitchAngle();
@@ -93,8 +93,8 @@ label_00452453:
     dPtr10 = &local_20;
     cPtrPtr11 = apcStack_58;
     for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
-      *cPtrPtr11 = (char *)*(uint32_t *)dPtr10;
-      dPtr10 = (double *)((int32_t)dPtr10 + 4);
+      *cPtrPtr11 = (char *)(uintptr_t)(int64_t)(*(uint32_t *)dPtr10);
+      dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
       cPtrPtr11 = cPtrPtr11 + 1;
     }
     fVal12 = (long double)Vec3d_PitchAngle();
@@ -140,13 +140,13 @@ label_00452491:
   if (fVal7 < 0.0) {
     fVal7 = -fVal7;
   }
-  uVal8 = ((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((uint16_t)(fVal7 < arg3) << 8 | (uint16_t)(NAN(fVal7) || NAN(arg3)) << 10 |
+  uVal8 = ((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((uint16_t)(fVal7 < arg3) << 8 | (uint16_t)(igi_nan_cmp(fVal7) || igi_nan_cmp(arg3)) << 10 |
                    (uint16_t)(fVal7 == arg3) << 0xe) & 0xFFFFULL)));
   if (fVal7 < arg3 || (fVal7 == arg3) != 0) {
     if (fVal2 < 0.0) {
       fVal2 = -fVal2;
     }
-    uVal8 = ((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((uint16_t)(fVal2 < arg3) << 8 | (uint16_t)(NAN(fVal2) || NAN(arg3)) << 10 |
+    uVal8 = ((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((uint16_t)(fVal2 < arg3) << 8 | (uint16_t)(igi_nan_cmp(fVal2) || igi_nan_cmp(arg3)) << 10 |
                      (uint16_t)(fVal2 == arg3) << 0xe) & 0xFFFFULL)));
     if (fVal2 < arg3 || (fVal2 == arg3) != 0) {
       return ((uint32_t)(((uint64_t)((int3)((uint32_t)uVal8 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));

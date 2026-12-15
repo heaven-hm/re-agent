@@ -3,7 +3,7 @@
  *
  * Name      : Glass_Create
  * Module    : glass
- * Signature : void Glass_Create(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t Glass_Create(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "glass.h"
 
-void Glass_Create(int32_t arg1,uint32_t *arg2)
+uint32_t Glass_Create(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
   uint32_t uVal2;
   int32_t iVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr5;
+  uint32_t * uPtr6;
   long double fVal7;
 
   uVal2 = Game_GetTaskList3(arg1);

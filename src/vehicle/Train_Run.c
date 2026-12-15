@@ -3,7 +3,7 @@
  *
  * Name      : Train_Run
  * Module    : vehicle
- * Signature : void Train_Run(float arg1)
+ * Signature : uint32_t Train_Run(double arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "vehicle.h"
 
-void Train_Run(float arg1)
+uint32_t Train_Run(double arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
   float fVal3;
   char cVal4;
   int32_t iVal5;
   uint32_t uVal6;
-  char *cPtr7;
+  char * cPtr7;
   uint32_t uVal8;
-  uint32_t *uPtr9;
+  uint32_t * uPtr9;
   long double fVal10;
   int32_t stackI_8;
 
   iVal2 = (int32_t)arg1;
   iVal5 = Flow_GetFrames();
-  if (*(int32_t *)((int32_t)arg1 + 0x888) == iVal5) {
+  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x888)) == iVal5) {
     return;
   }
   uVal6 = Flow_GetFrames();
-  *(uint32_t *)((int32_t)arg1 + 0x888) = uVal6;
+  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x888)) = uVal6;
   cVal4 = VarString_HasExpr((int32_t)arg1 + 0x890);
   if (cVal4 != '\0') {
     fVal10 = (long double)VarString_EvalReal((int32_t)arg1 + 0x890,arg1);
     stackI_8 = (int32_t)(int64_t)ROUND(fVal10);
     if (stackI_8 == 0) {
-      if (*(int32_t *)((int32_t)arg1 + 0x88c) != 0) {
-        QTask_FindType(*(int32_t *)((int32_t)arg1 + 0x88c));
-        *(uint32_t *)((int32_t)arg1 + 0x88c) = 0;
+      if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x88c)) != 0) {
+        QTask_FindType(*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x88c)));
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x88c)) = 0;
       }
       goto label_0042b79f;
     }
   }
-  if (*(int32_t *)((int32_t)arg1 + 0x88c) == 0) {
+  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x88c)) == 0) {
     cPtr7 = string_train_loop_1_0053bd34;
-    if (*(int32_t *)((int32_t)arg1 + 0x778) == 0) {
+    if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x778)) == 0) {
       cPtr7 = string_train_loop_2_0053bd24;
     }
     iVal5 = Sound_Play(arg1,cPtr7);
     if (iVal5 != 0) {
-      *(int32_t *)((int32_t)arg1 + 0x88c) = iVal5;
+      *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x88c)) = iVal5;
     }
   }
 label_0042b79f:
-  ptrVal1 = (int32_t *)((int32_t)arg1 + 0x884);
+  ptrVal1 = (int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x884));
   if (*ptrVal1 != 0) {
-    iVal5 = *(int32_t *)((int32_t)arg1 + 0x14);
+    iVal5 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x14));
     if (*(int16_t *)(iVal5 + 0x1c) == globalData_0057bcb8) {
       fVal3 = *(float *)(iVal5 + 0x720);
       arg1 = *(float *)(iVal5 + 0x720);
     }
     else {
-      fVal3 = *(float *)((int32_t)arg1 + 0x720);
-      arg1 = *(float *)((int32_t)arg1 + 0x720);
+      fVal3 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x720));
+      arg1 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x720));
     }
     fVal3 = fVal3 * 5.0;
     if (0.8 <= fVal3) {

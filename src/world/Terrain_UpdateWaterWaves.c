@@ -3,7 +3,7 @@
  *
  * Name      : Terrain_UpdateWaterWaves
  * Module    : world
- * Signature : void Terrain_UpdateWaterWaves(void)
+ * Signature : uint32_t Terrain_UpdateWaterWaves(void)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "world.h"
 
-void Terrain_UpdateWaterWaves(void)
+uint32_t Terrain_UpdateWaterWaves(void)
 {
   float fVal1;
   float fVal2;
   float fVal3;
   int32_t iVal4;
   int32_t iVal5;
-  float *fPtr6;
-  float *fPtr7;
+  float * fPtr6;
+  float * fPtr7;
   uint32_t local_34;
   float local_28 [4];
   float local_18;

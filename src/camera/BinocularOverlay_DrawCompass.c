@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_DrawCompass
  * Module    : camera
- * Signature : void BinocularOverlay_DrawCompass(int32_t arg1)
+ * Signature : uint32_t BinocularOverlay_DrawCompass(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "camera.h"
 
-void BinocularOverlay_DrawCompass(int32_t arg1)
+uint32_t BinocularOverlay_DrawCompass(int32_t arg1)
 {
   float fVal1;
   float fVal2;
@@ -23,8 +23,8 @@ void BinocularOverlay_DrawCompass(int32_t arg1)
   int32_t iVal4;
   int32_t iVal5;
   uint32_t uVal6;
-  float *fPtr7;
-  float *fPtr8;
+  float * fPtr7;
+  float * fPtr8;
   float local_c0;
   float local_b0;
   int32_t local_ac;
@@ -41,7 +41,7 @@ void BinocularOverlay_DrawCompass(int32_t arg1)
   uint32_t local_80;
   uint32_t local_7c;
   uint32_t local_78;
-  float *local_74;
+  float * local_74;
   uint8_t local_70 [4];
   float local_6c [18];
   float local_24 [9];
@@ -135,13 +135,13 @@ void BinocularOverlay_DrawCompass(int32_t arg1)
   local_6c[0] = fVal1;
   local_6c[9] = local_a8;
   local_24[0] = fVal1 + 4.0;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_84);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_84);
   local_6c[10] = local_98 + local_a0;
   local_6c[1] = local_6c[10] - 4.0;
   local_6c[9] = local_a8;
   local_6c[0] = fVal1;
   local_24[0] = fVal1 + 4.0;
   local_24[1] = local_6c[10];
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_84);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_84);
   return;
 }

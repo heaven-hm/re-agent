@@ -3,7 +3,7 @@
  *
  * Name      : InputPort_InputHandler
  * Module    : inputport
- * Signature : void InputPort_InputHandler(int32_t arg1)
+ * Signature : uint32_t InputPort_InputHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 4/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "inputport.h"
 
-void InputPort_InputHandler(int32_t arg1)
+uint32_t InputPort_InputHandler(int32_t arg1)
 {
   float fVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
+  uint32_t * uPtr4;
   uint32_t uVal5;
   int32_t iVal6;
   float stackF_10;

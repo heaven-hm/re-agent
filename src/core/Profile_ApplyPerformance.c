@@ -3,7 +3,7 @@
  *
  * Name      : Profile_ApplyPerformance
  * Module    : core
- * Signature : void Profile_ApplyPerformance(void)
+ * Signature : uint32_t Profile_ApplyPerformance(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Profile_ApplyPerformance(void)
+uint32_t Profile_ApplyPerformance(void)
 {
   uint32_t uVal1;
   int32_t iVal2;
@@ -31,7 +31,7 @@ void Profile_ApplyPerformance(void)
     local_4 = 1;
   }
   iVal2 = Texture_GetSetLODId();
-  (*(CodePointer *)(&globalData_00a94e84)[iVal2])(&local_4);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal2]))(&local_4);
   AppContext_SetTerrainLightmapsUsed(~uVal1 >> 2 & 1);
   AppContext_SetLightmapsUsed(~uVal1 >> 3 & 1);
   if ((uVal1 & 0x10) == 0) {

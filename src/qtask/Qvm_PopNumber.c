@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PopNumber
  * Module    : qtask
- * Signature : int32_t Qvm_PopNumber(int32_t *arg1,int32_t *arg2,float *arg3)
+ * Signature : int32_t Qvm_PopNumber(int32_t *arg1, int32_t *arg2, float *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "qtask.h"
 
-int32_t Qvm_PopNumber(int32_t *arg1,int32_t *arg2,float *arg3)
+int32_t Qvm_PopNumber(int32_t *arg1, int32_t *arg2, float *arg3)
 {
-  float *fPtr1;
+  float * fPtr1;
   int32_t iVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
   int32_t iVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal5;
   int32_t local_20;
   int32_t local_18 [2];
   double stackD_10;

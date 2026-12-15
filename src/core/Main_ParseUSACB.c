@@ -3,7 +3,7 @@
  *
  * Name      : Main_ParseUSACB
  * Module    : core
- * Signature : void Main_ParseUSACB(void)
+ * Signature : uint32_t Main_ParseUSACB(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Main_ParseUSACB(void)
+uint32_t Main_ParseUSACB(void)
 {
   AppContext_SetCountry(&globalPointer_005382c8);
   return;

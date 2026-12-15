@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_RenderHandler
  * Module    : fx
- * Signature : void RainObj_RenderHandler(int32_t arg1)
+ * Signature : uint32_t RainObj_RenderHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "fx.h"
 
-void RainObj_RenderHandler(int32_t arg1)
+uint32_t RainObj_RenderHandler(int32_t arg1)
 {
   float fVal1;
   float fVal2;
   float fVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
-  double *dPtr6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr5;
+  double * dPtr6;
+  uint32_t * uPtr7;
   uint32_t stackArr_28 [6];
   uint32_t stackU_10;
   uint32_t stackU_c;
@@ -81,7 +81,7 @@ void RainObj_RenderHandler(int32_t arg1)
   for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
     *(uint32_t *)dPtr6 = *uPtr5;
     uPtr5 = uPtr5 + 1;
-    dPtr6 = (double *)((int32_t)dPtr6 + 4);
+    dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
   }
   uPtr5 = &globalData_00bcaae0;
   uPtr7 = stackArr_28;

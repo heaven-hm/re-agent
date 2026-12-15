@@ -3,7 +3,7 @@
  *
  * Name      : GunMovingPart_RenderHandler
  * Module    : weapon
- * Signature : void GunMovingPart_RenderHandler(int32_t arg1)
+ * Signature : uint32_t GunMovingPart_RenderHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "weapon.h"
 
-void GunMovingPart_RenderHandler(int32_t arg1)
+uint32_t GunMovingPart_RenderHandler(int32_t arg1)
 {
   int32_t iVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr4;
+  uint32_t * uPtr5;
   uint32_t stackArr_40 [6];
   uint32_t stackArr_28 [10];
 

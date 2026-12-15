@@ -3,7 +3,7 @@
  *
  * Name      : DeathZone_Move
  * Module    : deathzone
- * Signature : void DeathZone_Move(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t DeathZone_Move(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "deathzone.h"
 
-void DeathZone_Move(int32_t arg1,uint32_t *arg2)
+uint32_t DeathZone_Move(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
   double dVal2;
-  float *fPtr3;
+  float * fPtr3;
   char cVal4;
   uint32_t uVal5;
   uint16_t extraOutVar;
   int32_t iVal6;
-  uint32_t *uPtr7;
-  uint64_t *uPtr8;
-  double *dPtr9;
-  double *dPtr10;
+  uint32_t * uPtr7;
+  uint64_t * uPtr8;
+  double * dPtr9;
+  double * dPtr10;
   long double fVal11;
   double stackD_58;
   double stackD_50;
@@ -55,7 +55,7 @@ void DeathZone_Move(int32_t arg1,uint32_t *arg2)
     for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
       *(uint32_t *)dPtr9 = *uPtr7;
       uPtr7 = uPtr7 + 1;
-      dPtr9 = (double *)((int32_t)dPtr9 + 4);
+      dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
     }
     dVal2 = (double)(*fPtr3 * (float)stackD_58 +
                     fPtr3[1] * (float)stackD_50 + fVal1 * (float)stackD_48);
@@ -70,7 +70,7 @@ void DeathZone_Move(int32_t arg1,uint32_t *arg2)
     for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
       *(uint32_t *)dPtr10 = *(uint32_t *)uPtr8;
       uPtr8 = (uint64_t *)((int32_t)uPtr8 + 4);
-      dPtr10 = (double *)((int32_t)dPtr10 + 4);
+      dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
     }
     stackD_40 = dVal2 + *dPtr9;
     stackD_38 = stackD_38 + dPtr9[1];

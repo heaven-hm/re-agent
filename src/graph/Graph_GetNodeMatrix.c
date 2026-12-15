@@ -3,7 +3,7 @@
  *
  * Name      : Graph_GetNodeMatrix
  * Module    : graph
- * Signature : void Graph_GetNodeMatrix(float *arg1,int32_t arg2,char arg3)
+ * Signature : uint32_t Graph_GetNodeMatrix(float *arg1, int32_t arg2, int32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "graph.h"
 
-void Graph_GetNodeMatrix(float *arg1,int32_t arg2,char arg3)
+uint32_t Graph_GetNodeMatrix(float *arg1, int32_t arg2, int32_t arg3)
 {
   int32_t iVal1;
-  float *fPtr2;
+  float * fPtr2;
   float local_28 [4];
   float local_18;
   float local_14;

@@ -3,7 +3,7 @@
  *
  * Name      : RenderMode_Call
  * Module    : render
- * Signature : void RenderMode_Call(int32_t arg1,int32_t arg2,uint32_t arg3)
+ * Signature : uint32_t RenderMode_Call(int32_t arg1, int32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void RenderMode_Call(int32_t arg1,int32_t arg2,uint32_t arg3)
+uint32_t RenderMode_Call(int32_t arg1, int32_t arg2, uint32_t arg3)
 {
   (*(CodePointer *)(&globalData_00a950a4)[arg2 + arg1 * 0x82])(arg3);
   return;

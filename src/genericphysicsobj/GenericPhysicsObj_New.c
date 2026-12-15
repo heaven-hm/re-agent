@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsObj_New
  * Module    : genericphysicsobj
- * Signature : int32_t GenericPhysicsObj_New (uint32_t arg1,uint32_t *arg2,uint32_t *arg3,char *arg4, uint32_t *arg5)
+ * Signature : int32_t GenericPhysicsObj_New(uint32_t arg1, uint32_t *arg2, uint32_t *arg3, char *arg4, uint32_t *arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "genericphysicsobj.h"
 
-int32_t GenericPhysicsObj_New (uint32_t arg1,uint32_t *arg2,uint32_t *arg3,char *arg4, uint32_t *arg5)
+int32_t GenericPhysicsObj_New(uint32_t arg1, uint32_t *arg2, uint32_t *arg3, char *arg4, uint32_t *arg5)
 {
   char cVal1;
   uint16_t extraOutVar;
@@ -24,9 +24,9 @@ int32_t GenericPhysicsObj_New (uint32_t arg1,uint32_t *arg2,uint32_t *arg3,char 
   uint32_t uVal4;
   uint32_t uVal5;
   uint16_t extraOutVar00;
-  char *cPtr6;
-  uint32_t *uPtr7;
-  char *cPtr8;
+  char * cPtr6;
+  uint32_t * uPtr7;
+  char * cPtr8;
 
   cVal1 = Mem_GetMode();
   if (cVal1 == '\0') {

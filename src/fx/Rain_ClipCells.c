@@ -3,7 +3,7 @@
  *
  * Name      : Rain_ClipCells
  * Module    : fx
- * Signature : void Rain_ClipCells(int32_t arg1,double arg2)
+ * Signature : uint32_t Rain_ClipCells(int32_t arg1, double arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Rain_ClipCells(int32_t arg1,double arg2)
+uint32_t Rain_ClipCells(int32_t arg1, double arg2)
 {
   int32_t iVal1;
   int32_t iVal2;
@@ -24,8 +24,8 @@ void Rain_ClipCells(int32_t arg1,double arg2)
   int32_t iVal5;
   uint32_t uVal6;
   uint32_t uVal7;
-  double *dPtr8;
-  double *dPtr9;
+  double * dPtr8;
+  double * dPtr9;
   long double fVal10;
   long double fVal11;
   long double fVal12;
@@ -61,9 +61,9 @@ void Rain_ClipCells(int32_t arg1,double arg2)
     do {
       dPtr9 = dPtr8;
       uVal6 = 0x1f;
-      if ((*(uint8_t *)((int32_t)dPtr9 + 0x1c) & 0x20) != 0) {
+      if ((*(uint8_t *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x1c)) & 0x20) != 0) {
         local_18 = *(uint32_t *)(dPtr9 + 1);
-        stackU_14 = *(uint32_t *)((int32_t)dPtr9 + 0xc);
+        stackU_14 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0xc));
         fVal10 = (long double)*dPtr9 - (long double)_globalData_00bcab08;
         fVal11 = (long double)dPtr9[1] - (long double)_globalData_00bcab10;
         fVal12 = (long double)arg2 - (long double)_globalData_00bcab18;
@@ -101,7 +101,7 @@ void Rain_ClipCells(int32_t arg1,double arg2)
         }
         local_10 = arg2 + 73728.0;
         local_18 = *(uint32_t *)(dPtr9 + 1);
-        stackU_14 = *(uint32_t *)((int32_t)dPtr9 + 0xc);
+        stackU_14 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0xc));
         fVal10 = (long double)*dPtr9 - (long double)_globalData_00bcab08;
         fVal11 = (long double)dPtr9[1] - (long double)_globalData_00bcab10;
         fVal12 = (long double)local_10 - (long double)_globalData_00bcab18;
@@ -139,7 +139,7 @@ void Rain_ClipCells(int32_t arg1,double arg2)
         }
         *(float *)(dPtr9 + 3) = (local_30 + local_24) * 0.5;
       }
-      *(uint32_t *)((int32_t)dPtr9 + 0x1c) = uVal6;
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 0x1c)) = uVal6;
       iVal5 = iVal5 + -1;
       dPtr8 = dPtr9 + 4;
     } while (iVal5 != 0);

@@ -3,7 +3,7 @@
  *
  * Name      : QVertex_InitDriver
  * Module    : render
- * Signature : void QVertex_InitDriver(void)
+ * Signature : uint32_t QVertex_InitDriver(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void QVertex_InitDriver(void)
+uint32_t QVertex_InitDriver(void)
 {
   globalData_0054e890 = RenderMode_CreateMethod(string_QVertex_DrawStrip_0054e894);
   Debug_Log();

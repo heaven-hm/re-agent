@@ -3,7 +3,7 @@
  *
  * Name      : TextureModifier_Changed
  * Module    : render
- * Signature : void TextureModifier_Changed(int32_t arg1)
+ * Signature : uint32_t TextureModifier_Changed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.938, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void TextureModifier_Changed(int32_t arg1)
+uint32_t TextureModifier_Changed(int32_t arg1)
 {
   uint8_t uVal1;
   double dVal2;
@@ -23,19 +23,19 @@ void TextureModifier_Changed(int32_t arg1)
   bool bVal4;
   char cVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
-  int32_t *ptrVal8;
+  uint32_t * uPtr7;
+  int32_t * ptrVal8;
   uint32_t uVal9;
   int32_t iVal10;
   int32_t iVal11;
   uint32_t uVal12;
   uint32_t uVal13;
-  double *dPtr14;
-  double *dPtr15;
-  double *dPtr16;
-  uint32_t *uPtr17;
+  double * dPtr14;
+  double * dPtr15;
+  double * dPtr16;
+  uint32_t * uPtr17;
   long double fVal18;
-  int32_t *local_10c;
+  int32_t * local_10c;
   double local_100;
   int32_t local_f4;
   double local_f0;
@@ -91,7 +91,7 @@ void TextureModifier_Changed(int32_t arg1)
   for (iVal11 = 6; iVal11 != 0; iVal11 = iVal11 + -1) {
     *(uint32_t *)dPtr16 = *uPtr7;
     uPtr7 = uPtr7 + 1;
-    dPtr16 = (double *)((int32_t)dPtr16 + 4);
+    dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
   }
   if ((*(char *)(arg1 + 0xd4) == '\0') && (*(char *)(arg1 + 0xd5) != '\0')) {
     uPtr7 = (uint32_t *)(arg1 + 0x70);
@@ -99,7 +99,7 @@ void TextureModifier_Changed(int32_t arg1)
     for (iVal11 = 6; iVal11 != 0; iVal11 = iVal11 + -1) {
       *(uint32_t *)dPtr16 = *uPtr7;
       uPtr7 = uPtr7 + 1;
-      dPtr16 = (double *)((int32_t)dPtr16 + 4);
+      dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
     }
     local_a8 = local_a8 + 268435456.0;
     local_20 = 0;
@@ -121,22 +121,22 @@ label_00506420:
   local_e8 = (double)*(int32_t *)(iVal11 + 0xde0) + local_e8;
   local_e0 = (double)*(int32_t *)(iVal11 + 0xde4) + local_e0;
   local_d8 = (double)*(int32_t *)(iVal11 + 0xde8) + local_d8;
-  igi_subpiece32((const void *)&(local_f0), 0) = (uint32_t)(int64_t)ROUND(local_e8);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_f0))){(const void *)&(local_f0)}), 0, (uint32_t)(int64_t)ROUND(local_e8));
   uVal13 = igi_subpiece32((const void *)&(local_f0), 0) & uVal12;
   dPtr16 = (double *)(arg1 + 0x88);
   *dPtr16 = (double)(int32_t)uVal13;
-  igi_subpiece32((const void *)&(local_f0), 0) = (uint32_t)(int64_t)ROUND(local_e0);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_f0))){(const void *)&(local_f0)}), 0, (uint32_t)(int64_t)ROUND(local_e0));
   local_80 = (double)(int32_t)(igi_subpiece32((const void *)&(local_f0), 0) & uVal12);
   *(double *)(arg1 + 0x90) = local_80;
-  igi_subpiece32((const void *)&(local_f0), 0) = (uint32_t)(int64_t)ROUND(local_d8);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_f0))){(const void *)&(local_f0)}), 0, (uint32_t)(int64_t)ROUND(local_d8));
   *(double *)(arg1 + 0x98) = (double)(int32_t)(igi_subpiece32((const void *)&(local_f0), 0) & uVal12);
   dVal2 = (double)(iVal6 * 2);
   dPtr14 = dPtr16;
   dPtr15 = &local_e8;
   for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
     *(uint32_t *)dPtr15 = *(uint32_t *)dPtr14;
-    dPtr14 = (double *)((int32_t)dPtr14 + 4);
-    dPtr15 = (double *)((int32_t)dPtr15 + 4);
+    dPtr14 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr14 + 4));
+    dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
   }
   *(double *)(arg1 + 0xa0) = dVal2 + (double)(int32_t)uVal13;
   *(double *)(arg1 + 0xa8) = dVal2 + local_80;
@@ -302,7 +302,7 @@ label_00506420:
         for (iVal11 = 6; iVal11 != 0; iVal11 = iVal11 + -1) {
           *(uint32_t *)dPtr16 = *uPtr7;
           uPtr7 = uPtr7 + 1;
-          dPtr16 = (double *)((int32_t)dPtr16 + 4);
+          dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
         }
         fVal18 = (long double)Random_Float(&globalData_00a7acf8);
         local_b8 = (double)(((fVal18 + fVal18) - (long double)1.0) * (long double)iVal6 + (long double)local_b8)
@@ -327,7 +327,7 @@ label_00506420:
           for (iVal11 = 6; iVal11 != 0; iVal11 = iVal11 + -1) {
             *(uint32_t *)dPtr16 = *uPtr7;
             uPtr7 = uPtr7 + 1;
-            dPtr16 = (double *)((int32_t)dPtr16 + 4);
+            dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
           }
           local_a8 = dVal3 - 4096.0;
           Coll_DropPoints(*(uint32_t *)(arg1 + 0x68),local_78,&local_b8,1,&local_a0,0xff,0,

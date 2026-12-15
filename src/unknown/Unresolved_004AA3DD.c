@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AA3DD
  * Module    : unknown
- * Signature : void Unresolved_004AA3DD(void)
+ * Signature : uint32_t Unresolved_004AA3DD(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "unknown.h"
 
-void Unresolved_004AA3DD(void)
+uint32_t Unresolved_004AA3DD(void)
 {
-  uint8_t *bPtr1;
+  uint8_t * bPtr1;
   BOOL BVar2;
   uint32_t uVal3;
   char cVal4;
   uint32_t uVal5;
   uint32_t uVal6;
-  uint16_t *uPtr7;
+  uint16_t * uPtr7;
   uint8_t uVal8;
-  BYTE *pBVar9;
-  uint32_t *uPtr10;
+  BYTE * pBVar9;
+  uint32_t * uPtr10;
   uint16_t local_518 [256];
   uint8_t local_318 [256];
   uint8_t local_218 [256];
@@ -40,7 +40,7 @@ void Unresolved_004AA3DD(void)
       *(char *)((int32_t)local_118 + uVal3) = (char)uVal3;
       uVal3 = uVal3 + 1;
     } while (uVal3 < 0x100);
-    igi_subpiece8((const void *)&(local_118[0]), 0) = 0x20;
+    igi_store_subpiece8((void *)&((__typeof__((const void *)&(local_118[0]))){(const void *)&(local_118[0])}), 0, 0x20);
     if (local_18.LeadByte[0] != 0) {
       pBVar9 = local_18.LeadByte + 1;
       do {

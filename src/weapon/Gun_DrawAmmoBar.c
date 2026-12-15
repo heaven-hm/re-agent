@@ -3,7 +3,7 @@
  *
  * Name      : Gun_DrawAmmoBar
  * Module    : weapon
- * Signature : void Gun_DrawAmmoBar(int32_t arg1,float arg2)
+ * Signature : uint32_t Gun_DrawAmmoBar(int32_t arg1, double arg2)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-void Gun_DrawAmmoBar(int32_t arg1,float arg2)
+uint32_t Gun_DrawAmmoBar(int32_t arg1, double arg2)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   float fVal2;
   float fVal3;
   int32_t iVal4;
@@ -55,13 +55,13 @@ void Gun_DrawAmmoBar(int32_t arg1,float arg2)
   }
   Game_DataSymbolLoad(stackArr_10,&globalData_00540464,uVal10);
   iVal4 = (int32_t)arg2;
-  Text_SetString(*(uint32_t *)((int32_t)arg2 + 0x4e0),stackArr_10);
+  Text_SetString(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x4e0)),stackArr_10);
   iVal8 = iVal4 + 0x104;
   arg2 = (float)iVal5 * 0.984375 - 4.0;
   fVal2 = arg2 - 8.0;
   fVal3 = (float)iVal6 * 0.8958333 + 4.0;
   iVal5 = Sprite_Width(iVal8);
-  iVal6 = Text_GetWidth(*(uint32_t *)(iVal4 + 0x4e0));
+  iVal6 = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((iVal4 + 0x4e0)));
   fVal2 = (fVal2 - (float)iVal5) - (float)iVal6;
   iVal5 = Sprite_Width(iVal8);
   iVal6 = Sprite_Height(iVal8);
@@ -69,9 +69,9 @@ void Gun_DrawAmmoBar(int32_t arg1,float arg2)
                       (float)iVal5 + fVal2,(float)iVal6 + fVal3,0x43000000,0x43000000,0x43000000,0,0
                       ,iVal9,0,0);
   fVal2 = arg2;
-  arg2 = (float)Text_GetWidth(*(uint32_t *)(iVal4 + 0x4e0));
-  *(float *)(*(int32_t *)(iVal4 + 0x4e0) + 4) = fVal2 - (float)(int32_t)arg2;
-  *(float *)(*(int32_t *)(iVal4 + 0x4e0) + 8) = fVal3;
-  Text_DrawAlt(*(uint32_t *)(iVal4 + 0x4e0));
+  arg2 = (float)Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((iVal4 + 0x4e0)));
+  *(float *)(uintptr_t)(int64_t)((*(int32_t *)(iVal4 + 0x4e0) + 4)) = fVal2 - (float)(int32_t)arg2;
+  *(float *)(uintptr_t)(int64_t)((*(int32_t *)(iVal4 + 0x4e0) + 8)) = fVal3;
+  Text_DrawAlt(*(uint32_t *)(uintptr_t)(int64_t)((iVal4 + 0x4e0)));
   return;
 }

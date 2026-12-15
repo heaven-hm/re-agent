@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_Register
  * Module    : lzss
- * Signature : void Lzss_Register(void)
+ * Signature : uint32_t Lzss_Register(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "lzss.h"
 
-void Lzss_Register(void)
+uint32_t Lzss_Register(void)
 {
   Codec_Register(0,&globalData_0054f778);
   return;

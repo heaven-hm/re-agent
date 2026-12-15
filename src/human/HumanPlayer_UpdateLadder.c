@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_UpdateLadder
  * Module    : human
- * Signature : void HumanPlayer_UpdateLadder(float arg1)
+ * Signature : uint32_t HumanPlayer_UpdateLadder(double arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-void HumanPlayer_UpdateLadder(float arg1)
+uint32_t HumanPlayer_UpdateLadder(double arg1)
 {
   float fVal1;
   int32_t iVal2;
-  CodePointer *cPtr3;
+  CodePointer * cPtr3;
   uint8_t local_38 [4];
   uint8_t local_34 [4];
   double local_30;
@@ -30,30 +30,30 @@ void HumanPlayer_UpdateLadder(float arg1)
 
   fVal1 = arg1;
   iVal2 = Human_GetClimbObject(arg1);
-  if (*(char *)((int32_t)fVal1 + 0xd78) == '\0') {
-    if (*(char *)((int32_t)fVal1 + 0xd7a) == '\0') {
+  if (*(char *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0xd78)) == '\0') {
+    if (*(char *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0xd7a)) == '\0') {
       return;
     }
-    *(uint8_t *)((int32_t)fVal1 + 0xd7a) = 0;
-    *(uint8_t *)((int32_t)fVal1 + 0xd79) = 0;
+    *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0xd7a)) = 0;
+    *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0xd79)) = 0;
     Human_EndUse(fVal1);
     Human_UnfreezeView(fVal1);
-    HumanView_UnlockPitch(*(uint32_t *)((int32_t)fVal1 + 0x4ec));
+    HumanView_UnlockPitch(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x4ec)));
     Human_ShowShadow(fVal1);
     Human_EnableCollision(fVal1);
     Human_ClearExactMotion(fVal1);
     HumanViewCam(fVal1,1);
     HumanPlayer_ClearFlagD44(fVal1);
     Human_PlayAnimSlot(fVal1,0,0);
-    if ((*(uint32_t *)((int32_t)fVal1 + 0x2f4) & 0x20000) == 0) {
+    if ((*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x2f4)) & 0x20000) == 0) {
       return;
     }
-    *(uint32_t *)((int32_t)fVal1 + 0x2f8) = *(uint32_t *)((int32_t)fVal1 + 0x2fc);
-    *(uint32_t *)((int32_t)fVal1 + 0x2fc) = 0x2f;
-    cPtr3 = *(CodePointer **)(*(int32_t *)((int32_t)fVal1 + 0x2f0) + 0xbc);
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x2f8)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x2fc));
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x2fc)) = 0x2f;
+    cPtr3 = *(CodePointer **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)fVal1 + 0x2f0) + 0xbc));
   }
   else {
-    if (*(char *)((int32_t)fVal1 + 0xd7b) == '\0') {
+    if (*(char *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0xd7b)) == '\0') {
       Model_GetPoint(&local_30,iVal2,2);
       local_10 = (double)(*(float *)(iVal2 + 0x84) * 3915.776 + *(float *)(iVal2 + 0x80) * 1515.52);
       local_8 = (double)(*(float *)(iVal2 + 0x90) * 3915.776 + *(float *)(iVal2 + 0x8c) * 1515.52);
@@ -65,7 +65,7 @@ void HumanPlayer_UpdateLadder(float arg1)
       Mat33_ToEulerAngles(iVal2 + 0x70,local_34,local_38,&arg1);
       arg1 = arg1 + 3.1415927;
       Human_SetYaw(fVal1,arg1);
-      *(uint32_t *)((int32_t)fVal1 + 0xd80) = 0;
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0xd80)) = 0;
     }
     else {
       Model_GetPoint(&local_30,iVal2,3);
@@ -79,39 +79,39 @@ void HumanPlayer_UpdateLadder(float arg1)
       Mat33_ToEulerAngles(iVal2 + 0x70,local_34,local_38,&arg1);
       arg1 = arg1 + 3.1415927;
       Human_SetYaw(fVal1,arg1);
-      *(int32_t *)((int32_t)fVal1 + 0xd80) = *(int32_t *)(iVal2 + 0x138) + -6;
+      *(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0xd80)) = *(int32_t *)(iVal2 + 0x138) + -6;
     }
-    *(uint32_t *)((int32_t)fVal1 + 0x664) = 0;
-    *(uint32_t *)((int32_t)fVal1 + 0x668) = 0;
-    *(uint32_t *)((int32_t)fVal1 + 0x66c) = 0;
-    *(uint32_t *)((int32_t)fVal1 + 0x670) = 0;
-    *(uint32_t *)((int32_t)fVal1 + 0x674) = 0;
-    *(uint32_t *)((int32_t)fVal1 + 0x678) = 0;
-    *(uint8_t *)((int32_t)fVal1 + 0xd78) = 0;
-    *(uint8_t *)((int32_t)fVal1 + 0xd79) = 1;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x664)) = 0;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x668)) = 0;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x66c)) = 0;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x670)) = 0;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x674)) = 0;
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x678)) = 0;
+    *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0xd78)) = 0;
+    *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0xd79)) = 1;
     Human_BeginUse(fVal1);
     Human_FreezeView(fVal1);
-    HumanView_LockPitch(*(uint32_t *)((int32_t)fVal1 + 0x4ec));
-    HumanView_ClearAngles(*(uint32_t *)((int32_t)fVal1 + 0x4ec));
+    HumanView_LockPitch(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x4ec)));
+    HumanView_ClearAngles(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x4ec)));
     Human_DisableCollision(fVal1);
     Human_HideShadow(fVal1);
     Human_LeaveGround(fVal1);
     Human_SetExactMotion(fVal1);
     HumanViewCam(fVal1,3);
     HumanPlayer_SetFlagD44(fVal1);
-    *(uint32_t *)((int32_t)fVal1 + 0xd7c) = *(uint32_t *)(iVal2 + 0x138);
-    if (*(char *)((int32_t)fVal1 + 0xd7b) == '\0') {
-      *(uint32_t *)((int32_t)fVal1 + 0x2f8) = *(uint32_t *)((int32_t)fVal1 + 0x2fc);
-      *(uint32_t *)((int32_t)fVal1 + 0x2fc) = 0x25;
-      cPtr3 = *(CodePointer **)(*(int32_t *)((int32_t)fVal1 + 0x2f0) + 0x94);
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0xd7c)) = *(uint32_t *)(iVal2 + 0x138);
+    if (*(char *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0xd7b)) == '\0') {
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x2f8)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x2fc));
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x2fc)) = 0x25;
+      cPtr3 = *(CodePointer **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)fVal1 + 0x2f0) + 0x94));
     }
     else {
-      *(uint32_t *)((int32_t)fVal1 + 0x2f8) = *(uint32_t *)((int32_t)fVal1 + 0x2fc);
-      *(uint32_t *)((int32_t)fVal1 + 0x2fc) = 0x26;
-      cPtr3 = *(CodePointer **)(*(int32_t *)((int32_t)fVal1 + 0x2f0) + 0x98);
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x2f8)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x2fc));
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x2fc)) = 0x26;
+      cPtr3 = *(CodePointer **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)fVal1 + 0x2f0) + 0x98));
     }
   }
-  *(CodePointer **)((int32_t)fVal1 + 0x300) = cPtr3;
+  *(CodePointer **)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x300)) = cPtr3;
   (*cPtr3)((int32_t)fVal1 + 0x2ec,fVal1);
   return;
 }

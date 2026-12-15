@@ -3,7 +3,7 @@
  *
  * Name      : EditCamera_Changed
  * Module    : editcamera
- * Signature : void EditCamera_Changed(int32_t arg1,char *arg2)
+ * Signature : uint32_t EditCamera_Changed(int32_t arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "editcamera.h"
 
-void EditCamera_Changed(int32_t arg1,char *arg2)
+uint32_t EditCamera_Changed(int32_t arg1, char *arg2)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   uint32_t uVal2;
   int32_t iVal3;
   int32_t iVal4;
   uint32_t uVal5;
-  uint32_t *uPtr6;
-  uint32_t *uPtr7;
-  uint32_t *uPtr8;
+  uint32_t * uPtr6;
+  uint32_t * uPtr7;
+  uint32_t * uPtr8;
   uint32_t stackArr_58 [9];
   uint32_t stackArr_34 [11];
   uint32_t stackU_8;
@@ -108,7 +108,7 @@ void EditCamera_Changed(int32_t arg1,char *arg2)
         (*(CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr7[7]])(uPtr7,0);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr7 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr7 != (uint32_t *)0x0);
   }
   return;

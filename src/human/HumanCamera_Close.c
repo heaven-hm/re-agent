@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_Close
  * Module    : human
- * Signature : void HumanCamera_Close(void)
+ * Signature : uint32_t HumanCamera_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanCamera_Close(void)
+uint32_t HumanCamera_Close(void)
 {
-  char *cPtr1;
+  char * cPtr1;
   uint16_t extraOutVar;
 
   TaskEvent_Free(globalData_00540992);

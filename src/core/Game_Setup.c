@@ -3,7 +3,7 @@
  *
  * Name      : Game_Setup
  * Module    : core
- * Signature : void Game_Setup(int32_t arg1)
+ * Signature : uint32_t Game_Setup(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "core.h"
 
-void Game_Setup(int32_t arg1)
+uint32_t Game_Setup(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   char cVal2;
   int32_t iVal3;
   uint32_t uVal4;
   int32_t iVal5;
   uint32_t uVal6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr7;
 
   Game_UpdateCheats();
   cVal2 = LevelFlow_IsComplete();

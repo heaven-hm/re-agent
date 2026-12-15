@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponMedipackRun
  * Module    : human
- * Signature : void HumanPlayer_WeaponMedipackRun(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t HumanPlayer_WeaponMedipackRun(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanPlayer_WeaponMedipackRun(int32_t arg1,int32_t arg2)
+uint32_t HumanPlayer_WeaponMedipackRun(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
-  float *fPtr2;
+  float * fPtr2;
   float fVal3;
   uint32_t uVal4;
   int32_t iVal5;
@@ -47,7 +47,7 @@ void HumanPlayer_WeaponMedipackRun(int32_t arg1,int32_t arg2)
         *(CodePointer **)(arg1 + 0x14) = HumanPlayer_WeaponWaitRun;
         return;
       }
-      fPtr2 = *(float **)(iVal5 + 0x6e4);
+      fPtr2 = *(float **)(uintptr_t)(int64_t)((iVal5 + 0x6e4));
       *(int32_t *)(iVal6 + 4) = *(int32_t *)(iVal6 + 4) + -1;
       fVal3 = *(float *)(arg2 + 0x254) - *(float *)(arg2 + 600) * *fPtr2;
       *(float *)(arg2 + 0x254) = fVal3;

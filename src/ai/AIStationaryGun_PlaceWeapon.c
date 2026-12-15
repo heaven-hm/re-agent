@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_PlaceWeapon
  * Module    : ai
- * Signature : void AIStationaryGun_PlaceWeapon(int32_t arg1)
+ * Signature : uint32_t AIStationaryGun_PlaceWeapon(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "ai.h"
 
-void AIStationaryGun_PlaceWeapon(int32_t arg1)
+uint32_t AIStationaryGun_PlaceWeapon(int32_t arg1)
 {
   float fVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  double *dPtr4;
-  float *fPtr5;
-  uint32_t *uPtr6;
-  float *fPtr7;
+  double * dPtr4;
+  float * fPtr5;
+  uint32_t * uPtr6;
+  float * fPtr7;
   float local_94;
   float local_90;
   float local_8c;
@@ -80,7 +80,7 @@ void AIStationaryGun_PlaceWeapon(int32_t arg1)
   local_20 = *(int32_t *)(iVal3 + 0x94) + 1 + local_70;
   local_24 = local_8c * *(float *)(iVal3 + 0x88) +
              local_74 * *(float *)(iVal3 + 0x90) + local_80 * *(float *)(iVal3 + 0x8c);
-  fVal1 = *(float *)(arg1 + 0x1e4);
+  fVal1 = *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e4));
   fPtr5 = local_44;
   fPtr7 = local_6c;
   for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
@@ -114,7 +114,7 @@ void AIStationaryGun_PlaceWeapon(int32_t arg1)
   uPtr6 = (uint32_t *)(arg1 + 0x178);
   for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
     *uPtr6 = *(uint32_t *)dPtr4;
-    dPtr4 = (double *)((int32_t)dPtr4 + 4);
+    dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
     uPtr6 = uPtr6 + 1;
   }
   fPtr5 = local_6c;

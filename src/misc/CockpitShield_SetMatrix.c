@@ -3,7 +3,7 @@
  *
  * Name      : CockpitShield_SetMatrix
  * Module    : misc
- * Signature : void CockpitShield_SetMatrix(int32_t arg1,float *arg2)
+ * Signature : uint32_t CockpitShield_SetMatrix(int32_t arg1, float *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "misc.h"
 
-void CockpitShield_SetMatrix(int32_t arg1,float *arg2)
+uint32_t CockpitShield_SetMatrix(int32_t arg1, float *arg2)
 {
   float fVal1;
   float fVal2;
   float fVal3;
   int32_t iVal4;
-  float *fPtr5;
-  float *fPtr6;
+  float * fPtr5;
+  float * fPtr6;
   float local_50 [4];
   float local_40;
   float local_3c;

@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_LeaveMenus
  * Module    : menu
- * Signature : void MenuManager_LeaveMenus(uint32_t *arg1,int32_t arg2,uint32_t arg3)
+ * Signature : uint32_t MenuManager_LeaveMenus(uint32_t *arg1, int32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "menu.h"
 
-void MenuManager_LeaveMenus(uint32_t *arg1,int32_t arg2,uint32_t arg3)
+uint32_t MenuManager_LeaveMenus(uint32_t *arg1, int32_t arg2, uint32_t arg3)
 {
   char cVal1;
   uint32_t uVal2;
   int32_t iVal3;
   int32_t iVal4;
-  uint8_t **uPtrPtr5;
-  uint8_t *stackPtrArr_18 [6];
+  uint8_t ** uPtrPtr5;
+  uint8_t * stackPtrArr_18 [6];
 
   uVal2 = Script_GetArgInt(arg3,0);
   iVal3 = Script_GetArgInt(arg3,1);

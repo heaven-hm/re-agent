@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Run
  * Module    : script
- * Signature : uint32_t Regex_Run(int32_t *arg1,int32_t *arg2,char *arg3,int32_t arg4,uint32_t arg5, int32_t arg6)
+ * Signature : uint32_t Regex_Run(int32_t *arg1, int32_t *arg2, char *arg3, int32_t arg4, uint32_t arg5, int32_t arg6)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "script.h"
 
-uint32_t Regex_Run(int32_t *arg1,int32_t *arg2,char *arg3,int32_t arg4,uint32_t arg5, int32_t arg6)
+uint32_t Regex_Run(int32_t *arg1, int32_t *arg2, char *arg3, int32_t arg4, uint32_t arg5, int32_t arg6)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   char cVal2;
   int32_t iVal3;
   int32_t iVal4;
   uint32_t uVal5;
   uint32_t uVal6;
   int32_t iVal7;
-  char *cPtr8;
+  char * cPtr8;
   uint32_t uVal9;
   int32_t local_24;
   int32_t local_20;

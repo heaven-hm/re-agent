@@ -3,7 +3,7 @@
  *
  * Name      : LightObj_Pop
  * Module    : misc
- * Signature : void LightObj_Pop(void)
+ * Signature : uint32_t LightObj_Pop(void)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void LightObj_Pop(void)
+uint32_t LightObj_Pop(void)
 {
   Light_Pop();
   return;

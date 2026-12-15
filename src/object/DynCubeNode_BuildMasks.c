@@ -3,7 +3,7 @@
  *
  * Name      : DynCubeNode_BuildMasks
  * Module    : object
- * Signature : void DynCubeNode_BuildMasks(uint32_t arg1,int32_t *arg2,uint32_t arg3,uint32_t *arg4)
+ * Signature : uint32_t DynCubeNode_BuildMasks(uint32_t arg1, int32_t *arg2, uint32_t arg3, uint32_t *arg4)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "object.h"
 
-void DynCubeNode_BuildMasks(uint32_t arg1,int32_t *arg2,uint32_t arg3,uint32_t *arg4)
+uint32_t DynCubeNode_BuildMasks(uint32_t arg1, int32_t *arg2, uint32_t arg3, uint32_t *arg4)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
   int32_t iVal3;
   uint32_t uVal4;
-  uint32_t *uPtr5;
-  double *dPtr6;
-  int32_t *local_1c;
+  uint32_t * uPtr5;
+  double * dPtr6;
+  int32_t * local_1c;
   double local_18;
   double local_10;
   double local_8;
@@ -39,12 +39,12 @@ void DynCubeNode_BuildMasks(uint32_t arg1,int32_t *arg2,uint32_t arg3,uint32_t *
       for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
         *(uint32_t *)dPtr6 = *uPtr5;
         uPtr5 = uPtr5 + 1;
-        dPtr6 = (double *)((int32_t)dPtr6 + 4);
+        dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
       }
       local_18 = (double)(int32_t)(((uVal4 & 1) * 2 + -1) * iVal2) + local_18;
       local_10 = (double)(int32_t)(((uVal4 & 2) - 1) * iVal2) + local_10;
       local_8 = (double)(int32_t)((((int32_t)uVal4 >> 1 & 2U) - 1) * iVal2) + local_8;
-      DynCubeNode_BuildMasks(arg1,ptrVal1,arg3,&local_18);
+      ((uint32_t (*)())DynCubeNode_BuildMasks)(arg1,ptrVal1,arg3,&local_18);
     }
     uVal4 = uVal4 + 1;
     local_1c = local_1c + 1;

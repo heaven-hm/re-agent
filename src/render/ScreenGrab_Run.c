@@ -3,7 +3,7 @@
  *
  * Name      : ScreenGrab_Run
  * Module    : render
- * Signature : void ScreenGrab_Run(void)
+ * Signature : uint32_t ScreenGrab_Run(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void ScreenGrab_Run(void)
+uint32_t ScreenGrab_Run(void)
 {
   if (((((globalData_00c28c7f & 0x80) != 0) && ((globalData_00c28d17 & 0x80) != 0)) &&
       ((globalData_00c28e17 & 0x80) == 0)) ||

@@ -3,7 +3,7 @@
  *
  * Name      : Plane_ParamsChanged
  * Module    : vehicle
- * Signature : void Plane_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t Plane_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.929, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "vehicle.h"
 
-void Plane_ParamsChanged(int32_t arg1)
+uint32_t Plane_ParamsChanged(int32_t arg1)
 {
-  char *cPtr1;
+  char * cPtr1;
   char cVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
   float fVal4;
   int32_t iVal5;
   uint32_t uVal6;
   uint32_t uVal7;
   uint32_t uVal8;
   float fVal9;
-  char *cPtr10;
-  uint32_t *uPtr11;
-  uint32_t *uPtr12;
-  char *cPtr13;
-  uint32_t *uPtr14;
+  char * cPtr10;
+  uint32_t * uPtr11;
+  uint32_t * uPtr12;
+  char * cPtr13;
+  uint32_t * uPtr14;
   long double fVal15;
   char acStack_100 [128];
   uint8_t stackArr_80 [128];
@@ -138,7 +138,7 @@ label_004348ed:
         (*(CodePointer *)(&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr12[7]])(uPtr12,0);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr12 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr12 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr12 != (uint32_t *)0x0);
   }
   VarString_Bind(arg1 + 0x838,arg1);

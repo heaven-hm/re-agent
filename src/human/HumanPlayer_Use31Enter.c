@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Use31Enter
  * Module    : human
- * Signature : void HumanPlayer_Use31Enter(int32_t arg1,float arg2)
+ * Signature : uint32_t HumanPlayer_Use31Enter(int32_t arg1, double arg2)
  * Evidence  : CFG gate PASS, structural score 0.471, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanPlayer_Use31Enter(int32_t arg1,float arg2)
+uint32_t HumanPlayer_Use31Enter(int32_t arg1, double arg2)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
   float fVal3;
   float fVal4;
@@ -44,25 +44,25 @@ void HumanPlayer_Use31Enter(int32_t arg1,float arg2)
   uVal7 = Human_GetClimbObject(arg2);
   HumanPlayer_SetWeaponAnim(fVal6,0);
   Human_PlayAnim(fVal6,0x54,0,0);
-  fPtr1 = (float *)((int32_t)fVal6 + 0x520);
-  *(uint32_t *)((int32_t)fVal6 + 0xd74) = 0;
+  fPtr1 = (float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x520));
+  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xd74)) = 0;
   BoneObj_GetRootMotion((int32_t)fVal6 + 0x514,fPtr1,(int32_t)fVal6 + 0x68);
-  fVal4 = *(float *)((int32_t)fVal6 + 0x78) * *fPtr1 +
-          *(float *)((int32_t)fVal6 + 0x7c) * *(float *)((int32_t)fVal6 + 0x524) +
-          *(float *)((int32_t)fVal6 + 0x80) * *(float *)((int32_t)fVal6 + 0x528);
-  fVal5 = *(float *)((int32_t)fVal6 + 0x84) * *fPtr1 +
-          *(float *)((int32_t)fVal6 + 0x88) * *(float *)((int32_t)fVal6 + 0x524) +
-          *(float *)((int32_t)fVal6 + 0x8c) * *(float *)((int32_t)fVal6 + 0x528);
+  fVal4 = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x78)) * *fPtr1 +
+          *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x7c)) * *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x524)) +
+          *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x80)) * *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x528));
+  fVal5 = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x84)) * *fPtr1 +
+          *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x88)) * *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x524)) +
+          *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x8c)) * *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x528));
   stackU_58 = ((uint64_t)(((uint64_t)(fVal5) << 32) | ((uint64_t)(fVal4) & 0xFFFFFFFFULL)));
-  fVal2 = *(float *)((int32_t)fVal6 + 0x524);
+  fVal2 = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x524));
   fVal3 = *fPtr1;
   *fPtr1 = fVal4;
-  *(float *)((int32_t)fVal6 + 0x524) = fVal5;
-  fVal2 = *(float *)((int32_t)fVal6 + 0x90) * fVal3 +
-          *(float *)((int32_t)fVal6 + 0x94) * fVal2 +
-          *(float *)((int32_t)fVal6 + 0x98) * *(float *)((int32_t)fVal6 + 0x528);
+  *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x524)) = fVal5;
+  fVal2 = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x90)) * fVal3 +
+          *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x94)) * fVal2 +
+          *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x98)) * *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x528));
   stackD_50 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackD_50), 4)) << 32) | ((uint64_t)(fVal2) & 0xFFFFFFFFULL)));
-  *(float *)((int32_t)fVal6 + 0x528) = fVal2;
+  *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x528)) = fVal2;
   Obj_GetUsePoint(uVal7,&stackD_40,&stackF_28);
   stackD_50 = (double)(stackF_18 * 2457.6 + stackF_1c * 778.24);
   stackD_48 = (double)(stackF_c * 2457.6 + stackF_10 * 778.24);
@@ -76,14 +76,14 @@ void HumanPlayer_Use31Enter(int32_t arg1,float arg2)
   Human_SetYaw(fVal6,arg2);
   HumanPlayer_SetFlagD44(fVal6);
   fVal8 = (long double)Cabinet_GetSearchTime(uVal7);
-  *(uint32_t *)((int32_t)fVal6 + 0xd64) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xd64)) = 0;
   stackU_58 = (int64_t)ROUND(fVal8 * (long double)30.0);
-  *(uint32_t *)((int32_t)fVal6 + 0xd60) = (uint32_t)stackU_58;
+  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xd60)) = (uint32_t)stackU_58;
   HumanViewCam(fVal6,3);
   HumanPlayer_SetFlagD68(fVal6);
   Human_SetExactMotion(fVal6);
-  HumanView_ClearAngles(*(uint32_t *)((int32_t)fVal6 + 0x4ec));
-  HumanView_LockPitch(*(uint32_t *)((int32_t)fVal6 + 0x4ec));
+  HumanView_ClearAngles(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x4ec)));
+  HumanView_LockPitch(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x4ec)));
   Human_FreezeView(fVal6);
   *(CodePointer **)(arg1 + 0x14) = HumanPlayer_Use31Update;
   return;

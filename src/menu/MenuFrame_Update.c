@@ -3,7 +3,7 @@
  *
  * Name      : MenuFrame_Update
  * Module    : menu
- * Signature : void MenuFrame_Update(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t MenuFrame_Update(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void MenuFrame_Update(int32_t arg1,uint32_t arg2)
+uint32_t MenuFrame_Update(int32_t arg1, uint32_t arg2)
 {
   uint32_t uVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
 
   uVal1 = MenuWindow_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[uVal1 & 0xffff])(arg1,arg2);

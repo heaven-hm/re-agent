@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_Add
  * Module    : object
- * Signature : void DynCube_Add(int32_t arg1,int32_t arg2,double *arg3,float arg4,uint32_t arg5)
+ * Signature : uint32_t DynCube_Add(int32_t arg1, int32_t arg2, double *arg3, double arg4, uint32_t arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "object.h"
 
-void DynCube_Add(int32_t arg1,int32_t arg2,double *arg3,float arg4,uint32_t arg5)
+uint32_t DynCube_Add(int32_t arg1, int32_t arg2, double *arg3, double arg4, uint32_t arg5)
 {
   int32_t iVal1;
   uint32_t uVal2;
   uint32_t uVal3;
   int32_t iVal4;
   int32_t iVal5;
-  int16_t *sPtr6;
+  int16_t * sPtr6;
   int32_t iVal7;
   int32_t local_14;
 
@@ -38,11 +38,11 @@ void DynCube_Add(int32_t arg1,int32_t arg2,double *arg3,float arg4,uint32_t arg5
   uVal3 = DynCube_CellSize(iVal7 - local_14,iVal4 - local_14,iVal5 - local_14,local_14 + iVal7,
                            local_14 + iVal4,iVal5 + local_14);
   *(uint32_t *)(arg2 + 0x20) = *(uint32_t *)arg3;
-  *(uint32_t *)(arg2 + 0x24) = *(uint32_t *)((int32_t)arg3 + 4);
+  *(uint32_t *)(arg2 + 0x24) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 4));
   *(uint32_t *)(arg2 + 0x28) = *(uint32_t *)(arg3 + 1);
-  *(uint32_t *)(arg2 + 0x2c) = *(uint32_t *)((int32_t)arg3 + 0xc);
+  *(uint32_t *)(arg2 + 0x2c) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0xc));
   *(uint32_t *)(arg2 + 0x30) = *(uint32_t *)(arg3 + 2);
-  *(uint32_t *)(arg2 + 0x34) = *(uint32_t *)((int32_t)arg3 + 0x14);
+  *(uint32_t *)(arg2 + 0x34) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x14));
   *(float *)(arg2 + 0x44) = arg4;
   *(uint16_t *)(arg2 + 0x5c) = (&globalData_00af5f08)[(uint32_t)*(uint16_t *)(arg2 + 0x1c) * 0x18];
   *(uint32_t *)(arg2 + 0x60) = 0;

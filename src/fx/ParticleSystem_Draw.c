@@ -3,7 +3,7 @@
  *
  * Name      : ParticleSystem_Draw
  * Module    : fx
- * Signature : void ParticleSystem_Draw(int32_t arg1)
+ * Signature : uint32_t ParticleSystem_Draw(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "fx.h"
 
-void ParticleSystem_Draw(int32_t arg1)
+uint32_t ParticleSystem_Draw(int32_t arg1)
 {
-  CodePointer *cPtr1;
+  CodePointer * cPtr1;
   int32_t iVal2;
   uint32_t uVal3;
   int32_t iVal4;
   int32_t iVal5;
   int32_t iVal6;
   uint32_t uVal7;
-  uint32_t *uPtr8;
+  uint32_t * uPtr8;
   uint32_t uVal9;
   int32_t iVal10;
-  uint32_t *uPtr11;
+  uint32_t * uPtr11;
   int32_t stackI_84;
   int32_t stackI_80;
   int32_t stackI_68;

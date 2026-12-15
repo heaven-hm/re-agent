@@ -3,7 +3,7 @@
  *
  * Name      : Switch_Setup
  * Module    : world
- * Signature : void Switch_Setup(int32_t arg1)
+ * Signature : uint32_t Switch_Setup(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "world.h"
 
-void Switch_Setup(int32_t arg1)
+uint32_t Switch_Setup(int32_t arg1)
 {
   uint8_t uVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   char cVal3;
   uint32_t uVal4;
   int32_t iVal5;
   uint32_t uVal6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr7;
   long double fVal8;
   uint8_t stackU_8;
 

@@ -3,7 +3,7 @@
  *
  * Name      : Task_InitSystem
  * Module    : qtask
- * Signature : void Task_InitSystem(void)
+ * Signature : uint32_t Task_InitSystem(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "qtask.h"
 
-void Task_InitSystem(void)
+uint32_t Task_InitSystem(void)
 {
   uint32_t uVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
 
   uPtr3 = &globalData_00afa6e0;
   for (iVal2 = 0x40; iVal2 != 0; iVal2 = iVal2 + -1) {

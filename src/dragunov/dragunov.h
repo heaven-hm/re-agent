@@ -13,12 +13,12 @@
 extern "C" {
 #endif
 
-void Dragunov_Close(void);
-void Dragunov_Config(uint32_t arg1,uint32_t *arg2);
-void Dragunov_Create(int32_t arg1,uint32_t arg2);
-void Dragunov_Open(void);
-void Dragunov_Render(int32_t arg1,uint32_t arg2);
-void Dragunov_Use(int32_t arg1,int32_t arg2);
+uint32_t Dragunov_Close();
+uint32_t Dragunov_Config();
+uint32_t Dragunov_Create();
+uint32_t Dragunov_Open();
+uint32_t Dragunov_Render();
+uint32_t Dragunov_Use();
 
 #ifdef __cplusplus
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5AF7
  * Module    : unknown
- * Signature : void Unresolved_004A5AF7(UINT arg1,int32_t arg2,int32_t arg3)
+ * Signature : uint32_t Unresolved_004A5AF7(UINT arg1, int32_t arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A5AF7(UINT arg1,int32_t arg2,int32_t arg3)
+uint32_t Unresolved_004A5AF7(UINT arg1, int32_t arg2, int32_t arg3)
 {
   HANDLE hProcess;
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   UINT uExitCode;
 
   if (globalData_009360ac == 1) {

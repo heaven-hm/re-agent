@@ -3,7 +3,7 @@
  *
  * Name      : Palette_Register
  * Module    : misc
- * Signature : void Palette_Register(void)
+ * Signature : uint32_t Palette_Register(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Palette_Register(void)
+uint32_t Palette_Register(void)
 {
   globalData_00a84a48 = RenderMode_CreateMethod(string_AllocPalette_0054720c);
   globalData_00a84a40 = RenderMode_CreateMethod(string_DeAllocPalette_005471fc);

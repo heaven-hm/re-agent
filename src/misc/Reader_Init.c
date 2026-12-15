@@ -3,7 +3,7 @@
  *
  * Name      : Reader_Init
  * Module    : misc
- * Signature : uint32_t * Reader_Init(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
+ * Signature : uint32_t * Reader_Init(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-uint32_t * Reader_Init(uint32_t *arg1,uint32_t arg2,uint32_t arg3,uint32_t arg4)
+uint32_t * Reader_Init(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   uint32_t uVal2;
   uint32_t uVal3;
 

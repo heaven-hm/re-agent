@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_GetEventSlot
  * Module    : human
- * Signature : void HumanAI_GetEventSlot(void)
+ * Signature : uint32_t HumanAI_GetEventSlot(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanAI_GetEventSlot(void)
+uint32_t HumanAI_GetEventSlot(void)
 {
   if (globalData_0053c922 == -1) {
     globalData_0053c922 = QTask_UnableToAllocateEven(0);

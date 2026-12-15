@@ -3,7 +3,7 @@
  *
  * Name      : Screen_New
  * Module    : screen
- * Signature : void Screen_New(uint32_t arg1)
+ * Signature : uint32_t Screen_New(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "screen.h"
 
-void Screen_New(uint32_t arg1)
+uint32_t Screen_New(uint32_t arg1)
 {
   Task_New(arg1,globalData_00a5e618,0);
   return;

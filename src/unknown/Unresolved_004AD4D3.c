@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AD4D3
  * Module    : unknown
- * Signature : int32_t Unresolved_004AD4D3(LCID arg1,DWORD arg2,LPCSTR arg3,int32_t arg4,LPWSTR arg5, int32_t arg6,UINT arg7,int32_t arg8)
+ * Signature : int32_t Unresolved_004AD4D3(LCID arg1, DWORD arg2, LPCSTR arg3, int32_t arg4, LPWSTR arg5, int32_t arg6, UINT arg7, int32_t arg8)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004AD4D3(LCID arg1,DWORD arg2,LPCSTR arg3,int32_t arg4,LPWSTR arg5, int32_t arg6,UINT arg7,int32_t arg8)
+int32_t Unresolved_004AD4D3(LCID arg1, DWORD arg2, LPCSTR arg3, int32_t arg4, LPWSTR arg5, int32_t arg6, UINT arg7, int32_t arg8)
 {
   int32_t iVal1;
   int32_t iVal2;
   uint8_t uStack00000000;
   WCHAR aWStack_2e [13];
-  void *local_14;
+  void * local_14;
   uint32_t stackU_10;
-  uint8_t *stackUPtr_c;
+  uint8_t * stackUPtr_c;
   uint32_t local_8;
 
   local_8 = 0xffffffff;

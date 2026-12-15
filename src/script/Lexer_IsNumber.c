@@ -19,7 +19,7 @@ uint32_t Lexer_IsNumber(int32_t arg1)
 {
   char cVal1;
   char cVal2;
-  char *cPtr3;
+  char * cPtr3;
 
   cPtr3 = *(char **)(arg1 + 0x14);
   cVal1 = *cPtr3;

@@ -3,7 +3,7 @@
  *
  * Name      : SoundSysMicrophone_OnTick
  * Module    : sound
- * Signature : void SoundSysMicrophone_OnTick(uint32_t *arg1)
+ * Signature : uint32_t SoundSysMicrophone_OnTick(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "sound.h"
 
-void SoundSysMicrophone_OnTick(uint32_t *arg1)
+uint32_t SoundSysMicrophone_OnTick(uint32_t *arg1)
 {
   char cVal1;
-  char *cPtr2;
+  char * cPtr2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  uint8_t **_Str2;
-  uint8_t **uPtrPtr6;
-  char *cPtr7;
+  uint8_t ** _Str2;
+  uint8_t ** uPtrPtr6;
+  char * cPtr7;
 
   if (*(char *)(arg1 + 2) == '\0') {
     iVal3 = AppContext_GetQvmOnly();

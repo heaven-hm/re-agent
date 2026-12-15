@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_DrawCircle
  * Module    : fx
- * Signature : void BackgroundFX_DrawCircle(float *arg1,float *arg2)
+ * Signature : uint32_t BackgroundFX_DrawCircle(float *arg1, float *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void BackgroundFX_DrawCircle(float *arg1,float *arg2)
+uint32_t BackgroundFX_DrawCircle(float *arg1, float *arg2)
 {
   float fVal1;
   float fVal2;
@@ -28,10 +28,10 @@ void BackgroundFX_DrawCircle(float *arg1,float *arg2)
   float fVal9;
   float fVal10;
   float fVal11;
-  uint32_t *uPtr12;
+  uint32_t * uPtr12;
   int32_t iVal13;
   int32_t iVal14;
-  uint32_t *uPtr15;
+  uint32_t * uPtr15;
   long double fVal16;
   long double fVal17;
   int32_t local_5e8;
@@ -39,7 +39,7 @@ void BackgroundFX_DrawCircle(float *arg1,float *arg2)
   uint32_t local_5d4;
   uint32_t local_5d0;
   int32_t local_5cc;
-  uint32_t *local_5c8;
+  uint32_t * local_5c8;
   uint32_t local_5c4 [7];
   uint32_t local_5a8 [362];
 
@@ -95,6 +95,6 @@ void BackgroundFX_DrawCircle(float *arg1,float *arg2)
   local_5c8 = local_5c4;
   local_5d4 = 0x80000;
   local_5d8 = 1;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_5d8);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_5d8);
   return;
 }

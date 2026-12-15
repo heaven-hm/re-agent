@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_SelectWeaponCategory
  * Module    : human
- * Signature : void HumanPlayer_SelectWeaponCategory(int32_t arg1)
+ * Signature : uint32_t HumanPlayer_SelectWeaponCategory(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanPlayer_SelectWeaponCategory(int32_t arg1)
+uint32_t HumanPlayer_SelectWeaponCategory(int32_t arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
@@ -76,7 +76,7 @@ void HumanPlayer_SelectWeaponCategory(int32_t arg1)
         return;
       }
     }
-    *(float *)(iVal2 + 0x1e4) = (float)iVal1;
+    *(float *)(uintptr_t)(int64_t)((iVal2 + 0x1e4)) = (float)iVal1;
   }
   *(int32_t *)(iVal2 + 0xd50) = iVal4;
   return;

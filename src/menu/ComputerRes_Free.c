@@ -3,7 +3,7 @@
  *
  * Name      : ComputerRes_Free
  * Module    : menu
- * Signature : void ComputerRes_Free(void)
+ * Signature : uint32_t ComputerRes_Free(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void ComputerRes_Free(void)
+uint32_t ComputerRes_Free(void)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   int32_t iVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
 
   uPtr1 = (uint32_t *)ComputerRes_Get();
   iVal2 = 0x13;

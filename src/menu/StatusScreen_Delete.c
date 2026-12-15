@@ -3,7 +3,7 @@
  *
  * Name      : StatusScreen_Delete
  * Module    : menu
- * Signature : void StatusScreen_Delete(int32_t arg1)
+ * Signature : uint32_t StatusScreen_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "menu.h"
 
-void StatusScreen_Delete(int32_t arg1)
+uint32_t StatusScreen_Delete(int32_t arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
 
   Text_Free(*(uint32_t *)(arg1 + 0x4dc));
-  Text_Free(*(uint32_t *)(arg1 + 0x4e0));
+  Text_Free(*(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x4e0)));
   Sprite_Free(arg1 + 0xa4);
   Sprite_Free(arg1 + 0x8c);
   Sprite_Free(arg1 + 0xd4);

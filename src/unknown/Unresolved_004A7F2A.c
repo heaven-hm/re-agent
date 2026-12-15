@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A7F2A
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A7F2A(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t Unresolved_004A7F2A(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A7F2A(int32_t arg1,uint32_t arg2)
+uint32_t Unresolved_004A7F2A(int32_t arg1, uint32_t arg2)
 {
   int32_t iVal1;
   uint32_t inECX;
@@ -23,7 +23,7 @@ uint32_t Unresolved_004A7F2A(int32_t arg1,uint32_t arg2)
   uint32_t local_8;
 
   if (arg1 + 1U < 0x101) {
-    igi_subpiece16((const void *)&(arg1), 2) = *(uint16_t *)(globalPointer_globalData_00544070 + arg1 * 2);
+    igi_store_subpiece16((void *)&((__typeof__((const void *)&(arg1))){(const void *)&(arg1)}), 2, *(uint16_t *)(globalPointer_globalData_00544070 + arg1 * 2));
   }
   else {
     if ((globalPointer_globalData_00544070[(arg1 >> 8 & 0xffU) * 2 + 1] & 0x80) == 0) {
@@ -31,7 +31,7 @@ uint32_t Unresolved_004A7F2A(int32_t arg1,uint32_t arg2)
       uVal2 = 1;
     }
     else {
-      igi_subpiece16((const void *)&(local_8), 0) = ((uint16_t)(((uint64_t)((char)arg1) << 8) | ((uint64_t)((char)((uint32_t)arg1 >> 8)) & 0xFFULL)));
+      igi_store_subpiece16((void *)&((__typeof__((const void *)&(local_8))){(const void *)&(local_8)}), 0, ((uint16_t)(((uint64_t)((char)arg1) << 8) | ((uint64_t)((char)((uint32_t)arg1 >> 8)) & 0xFFULL))));
       local_8 = ((uint32_t)(((uint64_t)((int16_t)((uint32_t)inECX >> 0x10)) << 16) | ((uint64_t)((uint16_t)local_8) & 0xFFFFULL))) & 0xff00ffff;
       uVal2 = 2;
     }

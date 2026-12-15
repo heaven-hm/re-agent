@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_Close
  * Module    : core
- * Signature : void AppContext_Close(void)
+ * Signature : uint32_t AppContext_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void AppContext_Close(void)
+uint32_t AppContext_Close(void)
 {
   AppContext_SetActiveCallback(0,0);
   return;

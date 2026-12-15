@@ -3,7 +3,7 @@
  *
  * Name      : Camera_Set
  * Module    : camera
- * Signature : void Camera_Set(uint32_t *arg1,uint32_t *arg2,uint32_t *arg3, uint32_t arg4,uint32_t arg5,float arg6,int32_t arg7, uint32_t arg8,uint32_t arg9,uint32_t arg10)
+ * Signature : uint32_t Camera_Set(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, double arg6, int32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "camera.h"
 
-void Camera_Set(uint32_t *arg1,uint32_t *arg2,uint32_t *arg3, uint32_t arg4,uint32_t arg5,float arg6,int32_t arg7, uint32_t arg8,uint32_t arg9,uint32_t arg10)
+uint32_t Camera_Set(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, double arg6, int32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10)
 {
   uint16_t uVal1;
-  CodePointer *cPtr2;
-  int32_t *ptrVal3;
+  CodePointer * cPtr2;
+  int32_t * ptrVal3;
   int32_t iVal4;
   uint32_t uVal5;
   int32_t iVal6;
   int32_t iVal7;
-  uint32_t *uPtr8;
+  uint32_t * uPtr8;
 
   arg1[0x14] = arg1[0x14] + 1;
   if ((int32_t)arg1[0x13] < arg7) {

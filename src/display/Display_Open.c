@@ -3,7 +3,7 @@
  *
  * Name      : Display_Open
  * Module    : display
- * Signature : void Display_Open(void)
+ * Signature : uint32_t Display_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "display.h"
 
-void Display_Open(void)
+uint32_t Display_Open(void)
 {
   uint32_t local_8;
   uint32_t local_4;
 
   if (globalData_005ca02c == '\0') {
-    igi_subpiece8((const void *)&(globalData_005c9fa8), 0) = 0;
+    igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005c9fa8))){(const void *)&(globalData_005c9fa8)}), 0, 0);
     globalData_00542314 = RenderMode_CreateMethod(string_DisplayOpen_00542430);
     globalData_00542318 = RenderMode_CreateMethod(string_DisplayClose_00542420);
     globalData_0054231c = RenderMode_CreateMethod(string_DisplaySetMode_00542410);

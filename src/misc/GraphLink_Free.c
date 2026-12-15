@@ -3,7 +3,7 @@
  *
  * Name      : GraphLink_Free
  * Module    : misc
- * Signature : void GraphLink_Free(int32_t arg1)
+ * Signature : uint32_t GraphLink_Free(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "misc.h"
 
-void GraphLink_Free(int32_t arg1)
+uint32_t GraphLink_Free(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   uint32_t uVal2;
 
   uVal2 = Graph_GetNode(*(uint32_t *)(arg1 + 0x14),*(uint32_t *)(arg1 + 8),arg1);

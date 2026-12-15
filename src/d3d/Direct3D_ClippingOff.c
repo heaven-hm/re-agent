@@ -3,7 +3,7 @@
  *
  * Name      : Direct3D_ClippingOff
  * Module    : d3d
- * Signature : void Direct3D_ClippingOff(void)
+ * Signature : uint32_t Direct3D_ClippingOff(void)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "d3d.h"
 
-void Direct3D_ClippingOff(void)
+uint32_t Direct3D_ClippingOff(void)
 {
   int32_t iVal1;
   uint32_t uVal2;

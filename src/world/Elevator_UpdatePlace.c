@@ -3,7 +3,7 @@
  *
  * Name      : Elevator_UpdatePlace
  * Module    : world
- * Signature : void Elevator_UpdatePlace(float arg1)
+ * Signature : uint32_t Elevator_UpdatePlace(double arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "world.h"
 
-void Elevator_UpdatePlace(float arg1)
+uint32_t Elevator_UpdatePlace(double arg1)
 {
   float fVal1;
   double dVal2;
   int32_t iVal3;
   int32_t iVal4;
   uint32_t uVal5;
-  float *fPtr6;
-  float *fPtr7;
+  float * fPtr6;
+  float * fPtr7;
   long double fVal8;
   char local_55;
   float local_54;
@@ -47,12 +47,12 @@ void Elevator_UpdatePlace(float arg1)
 
   iVal3 = (int32_t)arg1;
   local_55 = '\x01';
-  if (*(int32_t *)((int32_t)arg1 + 0x180) != -1) {
-    fVal8 = (long double)SplineObj_GetLength(*(int32_t *)((int32_t)arg1 + 0x180));
+  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x180)) != -1) {
+    fVal8 = (long double)SplineObj_GetLength(*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x180)));
     local_54 = (float)fVal8;
-    fVal1 = *(float *)((int32_t)arg1 + 0x184);
-    if (local_54 <= *(float *)((int32_t)arg1 + 0x184)) {
-      *(float *)((int32_t)arg1 + 0x184) = local_54;
+    fVal1 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x184));
+    if (local_54 <= *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x184))) {
+      *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x184)) = local_54;
       fVal1 = local_54 - 0.1;
     }
     arg1 = fVal1;

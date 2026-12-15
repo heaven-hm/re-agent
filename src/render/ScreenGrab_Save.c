@@ -3,7 +3,7 @@
  *
  * Name      : ScreenGrab_Save
  * Module    : render
- * Signature : void ScreenGrab_Save(char *arg1)
+ * Signature : uint32_t ScreenGrab_Save(char *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void ScreenGrab_Save(char *arg1)
+uint32_t ScreenGrab_Save(char *arg1)
 {
   char cVal1;
   int32_t iVal2;
@@ -23,7 +23,7 @@ void ScreenGrab_Save(char *arg1)
   int32_t iVal4;
   int32_t iVal5;
   uint32_t uVal6;
-  char *cPtr7;
+  char * cPtr7;
   uint8_t local_800 [1024];
   uint8_t local_400 [1024];
 

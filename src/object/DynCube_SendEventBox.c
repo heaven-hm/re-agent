@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_SendEventBox
  * Module    : object
- * Signature : void DynCube_SendEventBox (int32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4,double *arg5, uint32_t arg6,int32_t arg7)
+ * Signature : uint32_t DynCube_SendEventBox(int32_t arg1, uint32_t arg2, uint32_t arg3, double *arg4, double *arg5, uint32_t arg6, int32_t arg7)
  * Evidence  : CFG gate FAIL, structural score 0.5, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-void DynCube_SendEventBox (int32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4,double *arg5, uint32_t arg6,int32_t arg7)
+uint32_t DynCube_SendEventBox(int32_t arg1, uint32_t arg2, uint32_t arg3, double *arg4, double *arg5, uint32_t arg6, int32_t arg7)
 {
   uint32_t uVal1;
   float fVal2;
@@ -24,8 +24,8 @@ void DynCube_SendEventBox (int32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4
   uint32_t uVal5;
   double dVal6;
   uint8_t bVal7;
-  uint32_t *uPtr8;
-  uint32_t *uPtr9;
+  uint32_t * uPtr8;
+  uint32_t * uPtr9;
   int32_t iVal10;
   uint8_t bVal11;
   uint8_t bVal12;
@@ -34,20 +34,20 @@ void DynCube_SendEventBox (int32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4
   int32_t iVal15;
   uint32_t uVal16;
   int32_t iVal17;
-  double *dPtr18;
+  double * dPtr18;
   int32_t iVal19;
   int32_t iVal20;
-  uint32_t **uPtrPtr21;
-  int32_t *ptrVal22;
-  double *dPtr23;
+  uint32_t ** uPtrPtr21;
+  int32_t * ptrVal22;
+  double * dPtr23;
   int32_t iVal24;
-  uint32_t *uPtr25;
+  uint32_t * uPtr25;
   uint32_t local_510;
   uint64_t local_50c;
-  uint32_t **local_504;
+  uint32_t ** local_504;
   int32_t local_500;
   int32_t local_4fc;
-  uint32_t *stackUPtr_4f8;
+  uint32_t * stackUPtr_4f8;
   int32_t local_4f4;
   uint16_t local_4d4;
   uint32_t stackU_4b0;
@@ -62,7 +62,7 @@ void DynCube_SendEventBox (int32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4
   uint32_t local_430;
   double stackD_418;
   double local_400;
-  uint32_t *local_3f0;
+  uint32_t * local_3f0;
   uint8_t local_3ec;
   uint8_t local_3eb;
   uint8_t local_3ea;
@@ -81,36 +81,36 @@ void DynCube_SendEventBox (int32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4
   dPtr23 = &local_478;
   for (iVal13 = 6; dVal6 = local_470, iVal13 != 0; iVal13 = iVal13 + -1) {
     *(uint32_t *)dPtr23 = *(uint32_t *)dPtr18;
-    dPtr18 = (double *)((int32_t)dPtr18 + 4);
-    dPtr23 = (double *)((int32_t)dPtr23 + 4);
+    dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
+    dPtr23 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr23 + 4));
   }
   dVal3 = ROUND(local_478);
   dPtr18 = arg5;
   dPtr23 = &local_490;
   for (iVal13 = 6; iVal13 != 0; iVal13 = iVal13 + -1) {
     *(uint32_t *)dPtr23 = *(uint32_t *)dPtr18;
-    dPtr18 = (double *)((int32_t)dPtr18 + 4);
-    dPtr23 = (double *)((int32_t)dPtr23 + 4);
+    dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
+    dPtr23 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr23 + 4));
   }
-  igi_subpiece32((const void *)&(local_50c), 0) = (int32_t)(int64_t)dVal3;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_50c))){(const void *)&(local_50c)}), 0, (int32_t)(int64_t)dVal3);
   iVal13 = (int32_t)local_50c;
-  igi_subpiece32((const void *)&(local_50c), 0) = (int32_t)(int64_t)ROUND(dVal6);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_50c))){(const void *)&(local_50c)}), 0, (int32_t)(int64_t)ROUND(dVal6));
   iVal17 = (int32_t)local_50c;
-  igi_subpiece32((const void *)&(local_50c), 0) = (int32_t)(int64_t)ROUND(local_468);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_50c))){(const void *)&(local_50c)}), 0, (int32_t)(int64_t)ROUND(local_468));
   iVal19 = (int32_t)local_50c;
-  igi_subpiece32((const void *)&(local_50c), 0) = (int32_t)(int64_t)ROUND(local_490);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_50c))){(const void *)&(local_50c)}), 0, (int32_t)(int64_t)ROUND(local_490));
   iVal24 = (int32_t)local_50c;
-  igi_subpiece32((const void *)&(local_50c), 0) = (int32_t)(int64_t)ROUND(local_488);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_50c))){(const void *)&(local_50c)}), 0, (int32_t)(int64_t)ROUND(local_488));
   iVal20 = (int32_t)local_50c;
-  igi_subpiece32((const void *)&(local_50c), 0) = (int32_t)(int64_t)ROUND(local_480);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_50c))){(const void *)&(local_50c)}), 0, (int32_t)(int64_t)ROUND(local_480));
   iVal13 = iVal13 + *(int32_t *)(arg1 + 0xde0);
   iVal24 = iVal24 + *(int32_t *)(arg1 + 0xde0);
   iVal17 = iVal17 + *(int32_t *)(arg1 + 0xde4);
   iVal19 = iVal19 + *(int32_t *)(arg1 + 0xde8);
   iVal20 = iVal20 + *(int32_t *)(arg1 + 0xde4);
   iVal14 = (int32_t)local_50c + *(int32_t *)(arg1 + 0xde8);
-  if (*(uint8_t *)((int32_t)&globalData_00a969e0 + arg2) != 0xff) {
-    local_4d4 = (uint16_t)(1 << (*(uint8_t *)((int32_t)&globalData_00a969e0 + arg2) & 0x1f));
+  if (*(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00a969e0 + arg2)) != 0xff) {
+    local_4d4 = (uint16_t)(1 << (*(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_00a969e0 + arg2)) & 0x1f));
   }
   DynCube_UpdateStart(arg1,arg7);
   uPtr8 = *(uint32_t **)(arg1 + 0x28 + arg7 * 4);
@@ -155,19 +155,16 @@ void DynCube_SendEventBox (int32_t arg1,uint32_t arg2,uint32_t arg3,double *arg4
   local_3f0 = local_460;
   local_500 = 1;
   local_3ea = 0;
-  igi_subpiece32((const void *)&(local_50c), 0) =
-       (int32_t)(int64_t)
-            ROUND((double)*(int32_t *)(arg1 + 0xde0) + *(double *)(arg1 + 0x40 + arg7 * 0x18));
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_50c))){(const void *)&(local_50c)}), 0, (int32_t)(int64_t)
+            ROUND((double)*(int32_t *)(arg1 + 0xde0) + *(double *)(arg1 + 0x40 + arg7 * 0x18)));
   iVal15 = (int32_t)local_50c;
   local_3e8 = (int32_t)local_50c;
-  igi_subpiece32((const void *)&(local_50c), 0) =
-       (int32_t)(int64_t)
-            ROUND((double)*(int32_t *)(arg1 + 0xde4) + *(double *)(arg1 + (arg7 * 3 + 9) * 8));
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_50c))){(const void *)&(local_50c)}), 0, (int32_t)(int64_t)
+            ROUND((double)*(int32_t *)(arg1 + 0xde4) + *(double *)(arg1 + (arg7 * 3 + 9) * 8)));
   iVal10 = (int32_t)local_50c;
   local_3e4 = (int32_t)local_50c;
-  igi_subpiece32((const void *)&(local_50c), 0) =
-       (int32_t)(int64_t)
-            ROUND((double)*(int32_t *)(arg1 + 0xde8) + *(double *)(arg1 + arg7 * 0x18 + 0x50));
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_50c))){(const void *)&(local_50c)}), 0, (int32_t)(int64_t)
+            ROUND((double)*(int32_t *)(arg1 + 0xde8) + *(double *)(arg1 + arg7 * 0x18 + 0x50)));
   local_3e0 = (int32_t)local_50c;
   if (iVal15 < iVal24) {
     if (iVal15 <= iVal13) {

@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_BodyDeathEnter
  * Module    : human
- * Signature : void HumanPlayer_BodyDeathEnter(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t HumanPlayer_BodyDeathEnter(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "human.h"
 
-void HumanPlayer_BodyDeathEnter(int32_t arg1,int32_t arg2)
+uint32_t HumanPlayer_BodyDeathEnter(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
   uint32_t uVal2;
   int32_t iVal3;
 
   *(uint8_t *)(arg2 + 0x33d) = 0;
-  iVal1 = HumanDamage_GetZone(arg2 + 0x254,*(uint32_t *)(arg2 + 0x2e8));
+  iVal1 = HumanDamage_GetZone(arg2 + 0x254,*(uint32_t *)(uintptr_t)(int64_t)((arg2 + 0x2e8)));
   uVal2 = Game_GetRandom(2);
   iVal3 = Random_Int(uVal2);
   Anim_Play(arg2 + 0x68,0,*(uint32_t *)(iVal1 + 8 + iVal3 * 4),0,0x3e4ccccd);

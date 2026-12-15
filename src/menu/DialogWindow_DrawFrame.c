@@ -3,7 +3,7 @@
  *
  * Name      : DialogWindow_DrawFrame
  * Module    : menu
- * Signature : void DialogWindow_DrawFrame(int32_t arg1,float arg2)
+ * Signature : uint32_t DialogWindow_DrawFrame(int32_t arg1, double arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void DialogWindow_DrawFrame(int32_t arg1,float arg2)
+uint32_t DialogWindow_DrawFrame(int32_t arg1, double arg2)
 {
   float fVal1;
   float fVal2;
@@ -24,15 +24,15 @@ void DialogWindow_DrawFrame(int32_t arg1,float arg2)
   float fVal5;
   float fVal6;
   int32_t iVal7;
-  uint32_t *uPtr8;
+  uint32_t * uPtr8;
   int32_t iVal9;
-  float *fPtr10;
-  float *fPtr11;
+  float * fPtr10;
+  float * fPtr11;
   uint32_t local_c8;
   uint32_t local_c4;
   uint32_t local_c0;
   uint32_t local_bc;
-  float *local_b8;
+  float * local_b8;
   float local_b4 [6];
   uint32_t local_9c;
   uint32_t local_98;
@@ -114,13 +114,13 @@ void DialogWindow_DrawFrame(int32_t arg1,float arg2)
   local_c8 = 1;
   local_c0 = 0;
   local_bc = 5;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_c8);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_c8);
   local_bc = 2;
   local_b4[0] = fVal1;
   local_b4[1] = fVal6;
   local_90 = fVal3;
   local_8c = fVal6;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_c8);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_c8);
   local_9c = 0;
   local_98 = 0x3f800000;
   local_94 = 0;
@@ -161,7 +161,7 @@ void DialogWindow_DrawFrame(int32_t arg1,float arg2)
   local_48 = fVal3;
   local_44 = fVal4;
   stackF_34 = arg2 * 0.05;
-  (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_c8);
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_c8);
   Draw_RectAZ(fVal1,fVal2,fVal3 - fVal1,fVal4 - fVal2,0,0,0,arg2 * 0.9,0x3f800000,0x80000,0);
   return;
 }

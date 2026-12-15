@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_GetAnimationToPlay
  * Module    : ai
- * Signature : void AIFunction_GetAnimationToPlay(int32_t *arg1)
+ * Signature : uint32_t AIFunction_GetAnimationToPlay(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "ai.h"
 
-void AIFunction_GetAnimationToPlay(int32_t *arg1)
+uint32_t AIFunction_GetAnimationToPlay(int32_t *arg1)
 {
   double dVal1;
-  double *dPtr2;
+  double * dPtr2;
   uint32_t uVal3;
   int32_t iVal4;
   int32_t iVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
   long double fVal7;
   int32_t local_20 [2];
   double local_18;
-  uint8_t *local_10;
+  uint8_t * local_10;
 
   iVal4 = *(int32_t *)(globalData_005bda58 + 0x3b64);
   if (iVal4 < 1) {

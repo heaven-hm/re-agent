@@ -3,7 +3,7 @@
  *
  * Name      : HumanState_Enter04
  * Module    : human
- * Signature : void HumanState_Enter04(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t HumanState_Enter04(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanState_Enter04(int32_t arg1,int32_t arg2)
+uint32_t HumanState_Enter04(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
   long double fVal2;
@@ -35,9 +35,9 @@ void HumanState_Enter04(int32_t arg1,int32_t arg2)
     uVal5 = 0x3e4ccccd;
   }
   Human_PlayAnimSlot(arg2,uVal4,uVal5);
-  switch(*(uint32_t *)(arg1 + 0xc)) {
-  case 5:
-  case 6:
+  switch(igi_float_bits(*(uint32_t *)(arg1 + 0xc))) {
+  case 1084227584u:
+  case 1086324736u:
   case 0xc:
   case 0x17:
     fVal3 = (long double)Anim_GetLength(iVal1,0);

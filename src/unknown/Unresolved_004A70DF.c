@@ -18,9 +18,9 @@
 uint32_t * Unresolved_004A70DF(void)
 {
   int32_t iVal1;
-  void *ptrVal2;
-  uint32_t *uPtr3;
-  int32_t *ptrVal4;
+  void * ptrVal2;
+  uint32_t * uPtr3;
+  int32_t * ptrVal4;
 
   iVal1 = 0;
   if (0 < globalData_00c321e0) {

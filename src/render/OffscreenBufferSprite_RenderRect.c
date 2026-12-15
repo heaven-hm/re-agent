@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBufferSprite_RenderRect
  * Module    : render
- * Signature : void OffscreenBufferSprite_RenderRect(int32_t arg1)
+ * Signature : uint32_t OffscreenBufferSprite_RenderRect(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void OffscreenBufferSprite_RenderRect(int32_t arg1)
+uint32_t OffscreenBufferSprite_RenderRect(int32_t arg1)
 {
   float fVal1;
   float fVal2;
@@ -33,42 +33,42 @@ void OffscreenBufferSprite_RenderRect(int32_t arg1)
   int32_t iVal14;
   int32_t iVal15;
   int32_t iVal16;
-  uint32_t *uPtr17;
+  uint32_t * uPtr17;
   int32_t local_54;
-  uint32_t *local_50;
+  uint32_t * local_50;
   int32_t local_44;
   uint64_t local_10;
   int32_t local_8;
 
   if (globalData_00bcaaa8 != 0) {
-    igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x50));
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_10))){(const void *)&(local_10)}), 0, (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x50)));
     iVal14 = (int32_t)local_10;
     iVal15 = globalData_00bcaaa0 * (int32_t)local_10;
-    igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x4c));
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_10))){(const void *)&(local_10)}), 0, (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x4c)));
     iVal3 = (int32_t)local_10;
     local_50 = (uint32_t *)(globalData_00bcaaa8 + (iVal15 + (int32_t)local_10) * 4);
-    igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(globalData_00bcaac0);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_10))){(const void *)&(local_10)}), 0, (int32_t)(int64_t)ROUND(globalData_00bcaac0));
     iVal15 = (int32_t)local_10;
-    igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(globalData_00bcaac4);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_10))){(const void *)&(local_10)}), 0, (int32_t)(int64_t)ROUND(globalData_00bcaac4));
     iVal4 = (int32_t)local_10;
-    igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(_globalData_00bcaac8);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_10))){(const void *)&(local_10)}), 0, (int32_t)(int64_t)ROUND(_globalData_00bcaac8));
     iVal16 = (int32_t)local_10 + iVal15;
-    igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(_globalData_00bcaacc);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_10))){(const void *)&(local_10)}), 0, (int32_t)(int64_t)ROUND(_globalData_00bcaacc));
     iVal11 = (int32_t)local_10 + iVal4;
     if (((iVal3 < iVal16) && (iVal14 < iVal11)) &&
-       (igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x6c)),
+       (igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_10))){(const void *)&(local_10)}), 0, (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x6c))),
        iVal15 <= (int32_t)local_10 + iVal3)) {
-      igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x70));
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_10))){(const void *)&(local_10)}), 0, (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x70)));
       iVal13 = (int32_t)local_10;
       if (iVal4 <= (int32_t)local_10 + iVal14) {
         fVal1 = *(float *)(arg1 + 0x54);
         fVal2 = 1.0 - fVal1;
         local_44 = 0;
-        igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(fVal1 * *(float *)(arg1 + 0x58) * 255.0);
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_10))){(const void *)&(local_10)}), 0, (int32_t)(int64_t)ROUND(fVal1 * *(float *)(arg1 + 0x58) * 255.0));
         iVal5 = (int32_t)local_10;
-        igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(fVal1 * *(float *)(arg1 + 0x5c) * 255.0);
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_10))){(const void *)&(local_10)}), 0, (int32_t)(int64_t)ROUND(fVal1 * *(float *)(arg1 + 0x5c) * 255.0));
         iVal6 = (int32_t)local_10;
-        igi_subpiece32((const void *)&(local_10), 0) = (int32_t)(int64_t)ROUND(fVal1 * *(float *)(arg1 + 0x60) * 255.0);
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_10))){(const void *)&(local_10)}), 0, (int32_t)(int64_t)ROUND(fVal1 * *(float *)(arg1 + 0x60) * 255.0));
         iVal7 = (int32_t)local_10;
         if (0 < iVal13) {
           do {

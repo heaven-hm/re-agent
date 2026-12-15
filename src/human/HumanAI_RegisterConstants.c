@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_RegisterConstants
  * Module    : human
- * Signature : void HumanAI_RegisterConstants(void)
+ * Signature : uint32_t HumanAI_RegisterConstants(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanAI_RegisterConstants(void)
+uint32_t HumanAI_RegisterConstants(void)
 {
-  uint8_t **uPtrPtr1;
+  uint8_t ** uPtrPtr1;
   int32_t iVal2;
 
   Script_RegisterConstant(string_AIEVENT_CREATE_0053dd5c,0);

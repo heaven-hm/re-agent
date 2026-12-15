@@ -3,7 +3,7 @@
  *
  * Name      : Missile_ConfigWeapon
  * Module    : vehicle
- * Signature : void Missile_ConfigWeapon(uint32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t Missile_ConfigWeapon(uint32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "vehicle.h"
 
-void Missile_ConfigWeapon(uint32_t arg1,uint32_t *arg2)
+uint32_t Missile_ConfigWeapon(uint32_t arg1, uint32_t *arg2)
 {
   char cVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
   uint32_t uVal6;
-  char *cPtr7;
-  char *cPtr8;
+  char * cPtr7;
+  char * cPtr8;
   uint32_t stackArr_10 [2];
   uint32_t stackU_8;
   uint32_t stackU_4;
 
-  if (*(int32_t *)(arg2[1] + 0x6e4) != 0) {
-    Mem_Free(*(int32_t *)(arg2[1] + 0x6e4));
-    *(uint32_t *)(arg2[1] + 0x6e4) = 0;
+  if (*(int32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) != 0) {
+    Mem_Free(*(int32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)));
+    *(uint32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) = 0;
   }
   stackArr_10[0] = globalData_0053bcd8;
   stackArr_10[1] = globalData_0053bcdc;
@@ -64,8 +64,8 @@ void Missile_ConfigWeapon(uint32_t arg1,uint32_t *arg2)
     cPtr8 = cPtr8 + 1;
   }
   uVal4 = Mem_Alloc(0x10,4);
-  *(uint32_t *)(arg2[1] + 0x6e4) = uVal4;
-  uPtr2 = *(uint32_t **)(arg2[1] + 0x6e4);
+  *(uint32_t *)(uintptr_t)(int64_t)((arg2[1] + 0x6e4)) = uVal4;
+  uPtr2 = *(uint32_t **)(uintptr_t)(int64_t)((arg2[1] + 0x6e4));
   *uPtr2 = stackArr_10[0];
   uPtr2[1] = stackArr_10[1];
   uPtr2[2] = stackU_8;

@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpNotImplemented
  * Module    : qtask
- * Signature : void Qvm_OpNotImplemented(void)
+ * Signature : uint32_t Qvm_OpNotImplemented(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "qtask.h"
 
-void Qvm_OpNotImplemented(void)
+uint32_t Qvm_OpNotImplemented(void)
 {
   Error_Show(string_Instruction_not_implemented_00547a64);
   do {

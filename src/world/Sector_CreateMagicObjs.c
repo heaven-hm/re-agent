@@ -3,7 +3,7 @@
  *
  * Name      : Sector_CreateMagicObjs
  * Module    : world
- * Signature : void Sector_CreateMagicObjs(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t Sector_CreateMagicObjs(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "world.h"
 
-void Sector_CreateMagicObjs(int32_t arg1,uint32_t arg2)
+uint32_t Sector_CreateMagicObjs(int32_t arg1, uint32_t arg2)
 {
   float fVal1;
   float fVal2;
   float fVal3;
   uint8_t bVal4;
-  uint8_t *bPtr5;
-  uint8_t *bPtr6;
-  int32_t *ptrVal7;
+  uint8_t * bPtr5;
+  uint8_t * bPtr6;
+  int32_t * ptrVal7;
   uint32_t uVal8;
   int32_t iVal9;
   uint32_t uVal10;
-  double *dPtr11;
-  float *fPtr12;
-  uint8_t *bPtr13;
-  double *dPtr14;
-  float *fPtr15;
-  uint8_t *bPtr16;
+  double * dPtr11;
+  float * fPtr12;
+  uint8_t * bPtr13;
+  double * dPtr14;
+  float * fPtr15;
+  uint8_t * bPtr16;
   bool bVal17;
   int32_t local_21c;
   float local_218 [4];
@@ -61,14 +61,14 @@ void Sector_CreateMagicObjs(int32_t arg1,uint32_t arg2)
   float local_184;
   float local_180;
   int32_t local_178;
-  uint8_t *local_174;
+  uint8_t * local_174;
   float local_170;
   float local_16c;
   float local_168;
   float local_148;
   float local_144;
   int32_t local_13c;
-  uint8_t *local_138;
+  uint8_t * local_138;
   uint32_t local_134;
   double local_130;
   double local_128;
@@ -93,7 +93,7 @@ void Sector_CreateMagicObjs(int32_t arg1,uint32_t arg2)
   double local_a8;
   double local_a0;
   double local_98;
-  uint8_t *local_90;
+  uint8_t * local_90;
   uint32_t local_8c;
   uint32_t local_8;
   uint32_t local_4;
@@ -124,8 +124,8 @@ void Sector_CreateMagicObjs(int32_t arg1,uint32_t arg2)
         dPtr14 = &local_130;
         for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
           *(uint32_t *)dPtr14 = *(uint32_t *)dPtr11;
-          dPtr11 = (double *)((int32_t)dPtr11 + 4);
-          dPtr14 = (double *)((int32_t)dPtr14 + 4);
+          dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
+          dPtr14 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr14 + 4));
         }
         local_130 = local_a8 + *(double *)(arg1 + 0x20);
         local_128 = local_128 + *(double *)(arg1 + 0x28);

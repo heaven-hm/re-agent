@@ -3,7 +3,7 @@
  *
  * Name      : Afterburner_Move
  * Module    : afterburner
- * Signature : void Afterburner_Move(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t Afterburner_Move(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "afterburner.h"
 
-void Afterburner_Move(int32_t arg1,uint32_t *arg2)
+uint32_t Afterburner_Move(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
-  double *dPtr2;
+  double * dPtr2;
   float fVal3;
   float fVal4;
   float fVal5;
   uint32_t uVal6;
   int32_t iVal7;
-  float *fPtr8;
-  float *fPtr9;
-  float *fPtr10;
+  float * fPtr8;
+  float * fPtr9;
+  float * fPtr10;
   long double fVal11;
   float afStack_94 [2];
   uint64_t stackU_8c;

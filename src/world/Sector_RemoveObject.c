@@ -3,7 +3,7 @@
  *
  * Name      : Sector_RemoveObject
  * Module    : world
- * Signature : void Sector_RemoveObject(int32_t arg1)
+ * Signature : uint32_t Sector_RemoveObject(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "world.h"
 
-void Sector_RemoveObject(int32_t arg1)
+uint32_t Sector_RemoveObject(int32_t arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
   uint32_t uVal3;
-  int32_t *ptrVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal4;
+  int32_t * ptrVal5;
   int32_t iVal6;
   int32_t iVal7;
 
   if ((*(int32_t *)(arg1 + 0x60) != 0) && (iVal7 = 0, 0 < globalData_00a5e320)) {
     ptrVal5 = globalData_00a5e31c;
-    while (ptrVal4 = (int32_t *)(*ptrVal5 * globalData_00a5e328 + globalData_00a5e318),
-          **(int32_t **)(*ptrVal5 * globalData_00a5e328 + globalData_00a5e318) != arg1) {
+    while (ptrVal4 = (int32_t *)(uintptr_t)(int64_t)((*ptrVal5 * globalData_00a5e328 + globalData_00a5e318)),
+          **(int32_t **)(uintptr_t)(int64_t)((*ptrVal5 * globalData_00a5e328 + globalData_00a5e318)) != arg1) {
       iVal7 = iVal7 + 1;
       ptrVal5 = ptrVal5 + 1;
       if (globalData_00a5e320 <= iVal7) {
@@ -50,15 +50,15 @@ void Sector_RemoveObject(int32_t arg1)
       *(int32_t *)(*(int32_t *)(ptrVal4[1] + 0x144) + iVal6) = iVal1;
     }
     *ptrVal4 = 0;
-    iVal7 = *(int32_t *)(globalData_00a5e32c + (int32_t)ptrVal4);
+    iVal7 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e32c + (int32_t)ptrVal4));
     globalData_00a5e320 = globalData_00a5e320 + -1;
     if (iVal7 != globalData_00a5e320) {
       iVal6 = globalData_00a5e31c[globalData_00a5e320] * globalData_00a5e328 + globalData_00a5e318;
       iVal1 = globalData_00a5e31c[iVal7];
-      iVal2 = *(int32_t *)(globalData_00a5e32c + iVal6);
+      iVal2 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e32c + iVal6));
       globalData_00a5e31c[iVal7] = globalData_00a5e31c[iVal2];
       globalData_00a5e31c[iVal2] = iVal1;
-      *(int32_t *)(globalData_00a5e32c + iVal6) = iVal7;
+      *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e32c + iVal6)) = iVal7;
     }
     *(uint32_t *)(arg1 + 0x60) = 0;
   }

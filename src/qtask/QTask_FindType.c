@@ -3,7 +3,7 @@
  *
  * Name      : QTask_FindType
  * Module    : qtask
- * Signature : void QTask_FindType(uint32_t *arg1)
+ * Signature : uint32_t QTask_FindType(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "qtask.h"
 
-void QTask_FindType(uint32_t *arg1)
+uint32_t QTask_FindType(uint32_t *arg1)
 {
   uint32_t uVal1;
   uint32_t uVal2;
   int32_t iVal3;
   int32_t iVal4;
   int32_t iVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
   uint32_t uVal7;
   int32_t iVal8;
 
@@ -51,7 +51,7 @@ void QTask_FindType(uint32_t *arg1)
   }
   uVal7 = arg1[4];
   for (uVal2 = *(uint32_t *)(arg1[4] + 4); uVal2 != 0; uVal2 = *(uint32_t *)(uVal2 + 4)) {
-    QTask_FindType(uVal7);
+    ((uint32_t (*)())QTask_FindType)(uVal7);
     uVal7 = uVal2;
   }
   if (*(CodePointer **)(&globalData_00a976e0 + (uint32_t)(uint16_t)arg1[7] * 4) != (CodePointer *)0x0) {

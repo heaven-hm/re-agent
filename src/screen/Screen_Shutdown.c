@@ -3,7 +3,7 @@
  *
  * Name      : Screen_Shutdown
  * Module    : screen
- * Signature : void Screen_Shutdown(void)
+ * Signature : uint32_t Screen_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "screen.h"
 
-void Screen_Shutdown(void)
+uint32_t Screen_Shutdown(void)
 {
   uint16_t extraOutVar;
 

@@ -3,7 +3,7 @@
  *
  * Name      : Coll_LinesEx
  * Module    : physics
- * Signature : void Coll_LinesEx(int32_t arg1,uint32_t *arg2,double *arg3,double *arg4,int32_t arg5, uint8_t arg6,uint32_t arg7,uint32_t arg8,uint32_t arg9)
+ * Signature : uint32_t Coll_LinesEx(int32_t arg1, uint32_t *arg2, double *arg3, double *arg4, int32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,21 @@
  */
 #include "physics.h"
 
-void Coll_LinesEx(int32_t arg1,uint32_t *arg2,double *arg3,double *arg4,int32_t arg5, uint8_t arg6,uint32_t arg7,uint32_t arg8,uint32_t arg9)
+uint32_t Coll_LinesEx(int32_t arg1, uint32_t *arg2, double *arg3, double *arg4, int32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9)
 {
+  uint32_t _arg6;
   uint32_t uVal1;
   int32_t iVal2;
   uint32_t uVal3;
-  double *dPtr4;
+  double * dPtr4;
   uint32_t uVal5;
-  int32_t *ptrVal6;
-  double *dPtr7;
-  int32_t *ptrVal8;
-  uint32_t *uPtr9;
-  int32_t *ptrVal10;
+  int32_t * ptrVal6;
+  double * dPtr7;
+  int32_t * ptrVal8;
+  uint32_t * uPtr9;
+  int32_t * ptrVal10;
   long double fVal11;
-  int32_t *local_19c;
+  int32_t * local_19c;
   uint32_t local_198;
   uint32_t local_194;
   char local_190;
@@ -54,15 +55,15 @@ void Coll_LinesEx(int32_t arg1,uint32_t *arg2,double *arg3,double *arg4,int32_t 
   uint32_t local_74;
   int32_t local_70;
   int32_t local_6c;
-  double *local_64;
-  double *local_60;
+  double * local_64;
+  double * local_60;
   int32_t local_5c;
   uint8_t local_58;
   uint32_t local_54;
   uint32_t local_50;
   uint32_t local_4c;
   uint32_t local_48;
-  uint32_t *local_44;
+  uint32_t * local_44;
   int32_t local_40;
   double local_3c;
   double local_34;
@@ -80,15 +81,15 @@ void Coll_LinesEx(int32_t arg1,uint32_t *arg2,double *arg3,double *arg4,int32_t 
     dPtr7 = &local_3c;
     for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
       *(uint32_t *)dPtr7 = *(uint32_t *)dPtr4;
-      dPtr4 = (double *)((int32_t)dPtr4 + 4);
-      dPtr7 = (double *)((int32_t)dPtr7 + 4);
+      dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
+      dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
     }
     dPtr4 = arg3;
     dPtr7 = &local_24;
     for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
       *(uint32_t *)dPtr7 = *(uint32_t *)dPtr4;
-      dPtr4 = (double *)((int32_t)dPtr4 + 4);
-      dPtr7 = (double *)((int32_t)dPtr7 + 4);
+      dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
+      dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
     }
     if (0 < arg5) {
       local_40 = arg5;
@@ -146,17 +147,17 @@ void Coll_LinesEx(int32_t arg1,uint32_t *arg2,double *arg3,double *arg4,int32_t 
         else {
           local_2c = arg4[2];
         }
-        *(uint32_t *)((int32_t)arg3 + 0x50) = 0;
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x50)) = 0;
         *arg2 = 0;
         dPtr7 = arg4;
         uPtr9 = (uint32_t *)arg3;
         for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
           *uPtr9 = *(uint32_t *)dPtr7;
-          dPtr7 = (double *)((int32_t)dPtr7 + 4);
+          dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
           uPtr9 = uPtr9 + 1;
         }
         arg2 = arg2 + 0x1c;
-        arg3 = (double *)((int32_t)arg3 + 0x70);
+        arg3 = (double *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x70));
         dPtr4 = dPtr4 + 3;
         arg4 = arg4 + 3;
         local_40 = local_40 + -1;
@@ -203,23 +204,23 @@ void Coll_LinesEx(int32_t arg1,uint32_t *arg2,double *arg3,double *arg4,int32_t 
     }
     if ((arg8 & 0x80000000) != 0) {
       Coll_ResetMods();
-      igi_subpiece32((const void *)&(local_c), 0) = (int32_t)(int64_t)ROUND(local_24);
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (int32_t)(int64_t)ROUND(local_24));
       iVal2 = (int32_t)local_c;
       local_70 = *(int32_t *)(arg1 + 0xc) + 0x20;
       local_80 = 0;
       local_7c = 0;
       local_78 = 0;
       local_74 = 0;
-      igi_subpiece32((const void *)&(local_c), 0) = (int32_t)(int64_t)ROUND(local_1c);
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (int32_t)(int64_t)ROUND(local_1c));
       local_90 = (int32_t)local_c + *(int32_t *)(arg1 + 0xde4);
       local_6c = arg1;
       local_88 = 0x40000000;
       local_84 = 0x1e;
-      igi_subpiece32((const void *)&(local_c), 0) = (int32_t)(int64_t)ROUND(local_14);
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (int32_t)(int64_t)ROUND(local_14));
       local_8c = (int32_t)local_c + *(int32_t *)(arg1 + 0xde8);
-      igi_subpiece32((const void *)&(local_c), 0) = (int32_t)(int64_t)ROUND(local_3c);
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (int32_t)(int64_t)ROUND(local_3c));
       uVal3 = (int32_t)local_c + *(int32_t *)(arg1 + 0xde0);
-      igi_subpiece32((const void *)&(local_c), 0) = (int32_t)(int64_t)ROUND(local_34);
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (int32_t)(int64_t)ROUND(local_34));
       uVal5 = (int32_t)local_c + *(int32_t *)(arg1 + 0xde4);
       local_c = (double)(int64_t)ROUND(local_2c);
       uVal3 = (int32_t)local_c + *(int32_t *)(arg1 + 0xde8) ^ local_8c | uVal5 ^ local_90 |

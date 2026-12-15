@@ -20,8 +20,8 @@ char * crt_strlwr(char *arg1)
   char cVal1;
   size_t _Size;
   int32_t iVal2;
-  char *cPtr3;
-  void *local_8;
+  char * cPtr3;
+  void * local_8;
 
   local_8 = (void *)0x0;
   if (globalData_009361e4 == 0) {

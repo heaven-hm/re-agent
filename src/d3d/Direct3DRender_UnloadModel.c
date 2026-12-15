@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_UnloadModel
  * Module    : d3d
- * Signature : void Direct3DRender_UnloadModel(int32_t *arg1)
+ * Signature : uint32_t Direct3DRender_UnloadModel(int32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_UnloadModel(int32_t *arg1)
+uint32_t Direct3DRender_UnloadModel(int32_t *arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
+  uint32_t * uPtr3;
 
   iVal1 = *arg1;
   iVal2 = *(int32_t *)(iVal1 + 0x20);

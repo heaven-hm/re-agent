@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PushString
  * Module    : qtask
- * Signature : void Qvm_PushString(int32_t arg1,char *arg2,uint32_t arg3)
+ * Signature : uint32_t Qvm_PushString(int32_t arg1, char *arg2, uint32_t arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "qtask.h"
 
-void Qvm_PushString(int32_t arg1,char *arg2,uint32_t arg3)
+uint32_t Qvm_PushString(int32_t arg1, char *arg2, uint32_t arg3)
 {
   char cVal1;
   int32_t iVal2;
   uint32_t uVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  char *cPtr6;
-  char *cPtr7;
+  char * cPtr6;
+  char * cPtr7;
 
   uVal3 = 0xffffffff;
   cPtr6 = arg2;

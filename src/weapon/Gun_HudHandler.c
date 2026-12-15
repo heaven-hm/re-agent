@@ -3,7 +3,7 @@
  *
  * Name      : Gun_HudHandler
  * Module    : weapon
- * Signature : void Gun_HudHandler(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t Gun_HudHandler(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "weapon.h"
 
-void Gun_HudHandler(int32_t arg1,int32_t *arg2)
+uint32_t Gun_HudHandler(int32_t arg1, int32_t *arg2)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   float fVal2;
   int32_t iVal3;
   int32_t iVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   int32_t iVal7;
   int32_t iVal8;
   int32_t iVal9;
@@ -33,7 +33,7 @@ void Gun_HudHandler(int32_t arg1,int32_t *arg2)
   uint32_t stackU_15c;
   uint32_t stackU_158;
   uint32_t stackU_154;
-  float *stackFPtr_150;
+  float * stackFPtr_150;
   float stackF_14c;
   float stackF_148;
   uint32_t stackU_144;
@@ -62,18 +62,18 @@ void Gun_HudHandler(int32_t arg1,int32_t *arg2)
   iVal4 = *(int32_t *)(iVal4 + 8);
   stackF_180 = 0.0;
   fVal2 = 0.0;
-  switch(uPtr1[0x186]) {
-  case 1:
-  case 5:
+  switch(igi_float_bits(uPtr1[0x186])) {
+  case 1065353216u:
+  case 1084227584u:
     Gun_DrawAmmoCount(arg1,iVal10);
     break;
-  case 2:
+  case 1073741824u:
     Gun_DrawAmmoClip(arg1,iVal10);
     break;
-  case 3:
+  case 1077936128u:
     Gun_DrawAmmoBar(arg1,iVal10);
     break;
-  case 4:
+  case 1082130432u:
     Gun_DrawAmmoItems(arg1,iVal10);
   }
   if (uPtr1[0x186] != 0) {
@@ -83,44 +83,44 @@ void Gun_HudHandler(int32_t arg1,int32_t *arg2)
     if (iVal5 != 0) {
       uPtr6 = (uint32_t *)Resource_Load(stackArr_104,0);
     }
-    Text_SetString(*(uint32_t *)(iVal10 + 0x4e0),uPtr6);
-    iVal5 = Text_GetWidth(*(uint32_t *)(iVal10 + 0x4e0));
-    iVal7 = Text_GetHeight(*(uint32_t *)(iVal10 + 0x4e0));
-    *(float *)(*(int32_t *)(iVal10 + 0x4e0) + 4) = (float)iVal3 * 0.984375 - (float)iVal5;
-    *(float *)(*(int32_t *)(iVal10 + 0x4e0) + 8) = ((float)iVal4 * 0.8958333 - 2.0) - (float)iVal7;
-    Text_DrawAlt(*(uint32_t *)(iVal10 + 0x4e0));
-    iVal5 = Text_GetWidth(*(uint32_t *)(iVal10 + 0x4e0));
+    Text_SetString(*(uint32_t *)(uintptr_t)(int64_t)((iVal10 + 0x4e0)),uPtr6);
+    iVal5 = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((iVal10 + 0x4e0)));
+    iVal7 = Text_GetHeight(*(uint32_t *)(uintptr_t)(int64_t)((iVal10 + 0x4e0)));
+    *(float *)(uintptr_t)(int64_t)((*(int32_t *)(iVal10 + 0x4e0) + 4)) = (float)iVal3 * 0.984375 - (float)iVal5;
+    *(float *)(uintptr_t)(int64_t)((*(int32_t *)(iVal10 + 0x4e0) + 8)) = ((float)iVal4 * 0.8958333 - 2.0) - (float)iVal7;
+    Text_DrawAlt(*(uint32_t *)(uintptr_t)(int64_t)((iVal10 + 0x4e0)));
+    iVal5 = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((iVal10 + 0x4e0)));
     stackF_180 = (float)iVal5;
   }
-  switch(*uPtr1) {
-  case 1:
+  switch(igi_float_bits(*uPtr1)) {
+  case 1065353216u:
     iVal5 = iVal10 + 0x254;
     break;
   default:
     goto switchTable_00479ea4_caseD_2;
-  case 3:
+  case 1077936128u:
     iVal5 = iVal10 + 0x20c;
     break;
-  case 4:
+  case 1082130432u:
     iVal5 = iVal10 + 0x2cc;
     break;
-  case 5:
+  case 1084227584u:
     iVal5 = iVal10 + 0x1c4;
     break;
-  case 6:
+  case 1086324736u:
   case 0xd:
     iVal5 = iVal10 + 0x374;
     break;
-  case 7:
+  case 1088421888u:
     iVal5 = iVal10 + 0x2e4;
     break;
-  case 8:
+  case 1090519040u:
     iVal5 = iVal10 + 0x32c;
     break;
-  case 9:
+  case 1091567616u:
     iVal5 = iVal10 + 0x284;
     break;
-  case 10:
+  case 1092616192u:
     iVal5 = iVal10 + 0x314;
     break;
   case 0xb:
@@ -153,7 +153,7 @@ void Gun_HudHandler(int32_t arg1,int32_t *arg2)
   if (iVal5 != 0) {
     iVal7 = Sprite_Width(iVal5);
     iVal8 = Sprite_Height(iVal5);
-    iVal9 = Text_GetHeight(*(uint32_t *)(iVal10 + 0x4e0));
+    iVal9 = Text_GetHeight(*(uint32_t *)(uintptr_t)(int64_t)((iVal10 + 0x4e0)));
     Draw_Sprite(iVal5,(float)iVal3 * 0.984375 - (float)iVal7,
                 ((((float)iVal4 * 0.8958333 - 2.0) - 2.0) - (float)iVal8) - (float)iVal9,0x43000000,
                 0x43000000,0x43000000,0,0,0);
@@ -190,7 +190,7 @@ switchTable_00479ea4_caseD_2:
     }
     stackF_128 = stackF_14c - fVal2;
     stackF_124 = stackF_148;
-    (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&stackU_160);
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&stackU_160);
   }
   if (uPtr1[0x185] == 1) {
     iVal3 = Display_GetMode();

@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_Run
  * Module    : menu
- * Signature : void InputBox_Run(int32_t arg1)
+ * Signature : uint32_t InputBox_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.917, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "menu.h"
 
-void InputBox_Run(int32_t arg1)
+uint32_t InputBox_Run(int32_t arg1)
 {
   char cVal1;
   int32_t iVal2;
   uint32_t uVal3;
   int32_t iVal4;
-  char *cPtr5;
+  char * cPtr5;
 
   iVal2 = MenuManager_GetInput(*(uint32_t *)(arg1 + 0x44));
   if (*(char *)(iVal2 + 3) == '\0') {
@@ -57,18 +57,18 @@ void InputBox_Run(int32_t arg1)
             cPtr5 = cPtr5 + 1;
           } while (cVal1 != '\0');
           iVal4 = ~uVal3 - 1;
-          switch(iVal2) {
-          case -10:
+          switch(igi_float_bits(iVal2)) {
+          case 3240099840u:
             *(int32_t *)(arg1 + 0x1a0) = iVal4;
             break;
-          case -9:
+          case 3239051264u:
             *(uint32_t *)(arg1 + 0x1a0) = 0;
             break;
-          case -8:
+          case 3238002688u:
             MenuManager_Resume(*(uint32_t *)(arg1 + 0x44));
             *(uint8_t *)(arg1 + 0x195) = 0;
             break;
-          case -7:
+          case 3235905536u:
             MenuManager_Resume(*(uint32_t *)(arg1 + 0x44));
             *(uint8_t *)(arg1 + 0x195) = 0;
             cVal1 = VarString_HasExpr(arg1 + 0x144);
@@ -76,27 +76,27 @@ void InputBox_Run(int32_t arg1)
               VarString_EvalReal(arg1 + 0x144,arg1);
             }
             break;
-          case -6:
+          case 3233808384u:
             if (*(int32_t *)(arg1 + 0x1a0) < iVal4) {
               InputBox_DeleteChar(arg1,*(int32_t *)(arg1 + 0x1a0));
             }
             break;
-          case -5:
+          case 3231711232u:
             if (0 < *(int32_t *)(arg1 + 0x1a0)) {
               InputBox_DeleteChar(arg1,*(int32_t *)(arg1 + 0x1a0) + -1);
             }
             break;
-          case -4:
-          case -3:
+          case 3229614080u:
+          case 3225419776u:
             break;
-          case -2:
+          case 3221225472u:
             iVal2 = *(int32_t *)(arg1 + 0x1a0) + 1;
             if (iVal4 < iVal2) {
               iVal2 = iVal4;
             }
             *(int32_t *)(arg1 + 0x1a0) = iVal2;
             break;
-          case -1:
+          case 3212836864u:
             uVal3 = *(int32_t *)(arg1 + 0x1a0) - 1;
             *(uint32_t *)(arg1 + 0x1a0) = uVal3 & ((int32_t)uVal3 < 0) - 1;
             break;

@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_ClipRect
  * Module    : core
- * Signature : void D3DQVertex_ClipRect(uint32_t *arg1)
+ * Signature : uint32_t D3DQVertex_ClipRect(uint32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "core.h"
 
-void D3DQVertex_ClipRect(uint32_t *arg1)
+uint32_t D3DQVertex_ClipRect(uint32_t *arg1)
 {
   float fVal1;
   float fVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
-  float *fPtr5;
-  uint8_t **uPtrPtr6;
-  float *fPtr7;
+  uint32_t * uPtr4;
+  float * fPtr5;
+  uint8_t ** uPtrPtr6;
+  float * fPtr7;
   float afStack_1c0 [10];
   float afStack_198 [10];
   float afStack_170 [10];
   uint32_t stackU_148;
-  CodePointer *stackCPtr_144;
-  uint8_t **stackUPtrPtr_140;
+  CodePointer * stackCPtr_144;
+  uint8_t ** stackUPtrPtr_140;
   float local_120 [4];
   float local_110;
   float local_10c;
@@ -58,7 +58,7 @@ void D3DQVertex_ClipRect(uint32_t *arg1)
   float local_8c;
   float local_88;
   uint32_t local_84;
-  uint8_t *local_80 [5];
+  uint8_t * local_80 [5];
   uint8_t local_6c [108];
 
   uPtr4 = arg1;

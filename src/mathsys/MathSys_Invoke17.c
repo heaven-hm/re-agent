@@ -3,7 +3,7 @@
  *
  * Name      : MathSys_Invoke17
  * Module    : mathsys
- * Signature : void MathSys_Invoke17(void)
+ * Signature : uint32_t MathSys_Invoke17(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "mathsys.h"
 
-void MathSys_Invoke17(void)
+uint32_t MathSys_Invoke17(void)
 {
   Unresolved_004A9964();
   return;

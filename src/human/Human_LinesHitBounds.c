@@ -3,7 +3,7 @@
  *
  * Name      : Human_LinesHitBounds
  * Module    : human
- * Signature : uint32_t Human_LinesHitBounds(int32_t arg1,double *arg2,double *arg3,int32_t arg4)
+ * Signature : uint32_t Human_LinesHitBounds(int32_t arg1, double *arg2, double *arg3, int32_t arg4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-uint32_t Human_LinesHitBounds(int32_t arg1,double *arg2,double *arg3,int32_t arg4)
+uint32_t Human_LinesHitBounds(int32_t arg1, double *arg2, double *arg3, int32_t arg4)
 {
   float fVal1;
   float fVal2;

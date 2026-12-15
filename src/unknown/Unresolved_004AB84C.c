@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AB84C
  * Module    : unknown
- * Signature : void Unresolved_004AB84C(int32_t arg1,int32_t arg2,uint8_t *arg3)
+ * Signature : uint32_t Unresolved_004AB84C(int32_t arg1, int32_t arg2, uint8_t *arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "unknown.h"
 
-void Unresolved_004AB84C(int32_t arg1,int32_t arg2,uint8_t *arg3)
+uint32_t Unresolved_004AB84C(int32_t arg1, int32_t arg2, uint8_t *arg3)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
 
   ptrVal1 = (int32_t *)(arg1 + 0x18 + (arg2 - *(int32_t *)(arg1 + 0x10) >> 0xc) * 8);
   *ptrVal1 = *ptrVal1 + (uint32_t)*arg3;

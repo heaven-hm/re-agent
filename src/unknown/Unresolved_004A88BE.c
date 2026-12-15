@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A88BE
  * Module    : unknown
- * Signature : void Unresolved_004A88BE(void)
+ * Signature : uint32_t Unresolved_004A88BE(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-void Unresolved_004A88BE(void)
+uint32_t Unresolved_004A88BE(void)
 {
   Unresolved_004A8AD0();
   globalData_009361d8 = 1;

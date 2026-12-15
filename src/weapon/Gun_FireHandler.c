@@ -3,7 +3,7 @@
  *
  * Name      : Gun_FireHandler
  * Module    : weapon
- * Signature : void Gun_FireHandler(int32_t arg1,char *arg2)
+ * Signature : uint32_t Gun_FireHandler(int32_t arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "weapon.h"
 
-void Gun_FireHandler(int32_t arg1,char *arg2)
+uint32_t Gun_FireHandler(int32_t arg1, char *arg2)
 {
-  double *dPtr1;
-  int32_t *ptrVal2;
+  double * dPtr1;
+  int32_t * ptrVal2;
   float fVal3;
   float fVal4;
   float fVal5;
   uint32_t uVal6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr7;
   uint32_t uVal8;
   int32_t iVal9;
   int32_t iVal10;
-  uint32_t *uPtr11;
-  float *fPtr12;
-  float *fPtr13;
-  float *fPtr14;
+  uint32_t * uPtr11;
+  float * fPtr12;
+  float * fPtr13;
+  float * fPtr14;
   long double fVal15;
   char stackC_132;
   char stackC_131;
@@ -304,7 +304,7 @@ label_00478dca:
       uVal6 = Game_GetRandom(0x1e);
       iVal10 = Random_Int(uVal6);
       stackF_114 = (float)iVal10 * 0.017453292;
-      igi_subpiece32((const void *)&(lStack_110), 0) = iVal10;
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(lStack_110))){(const void *)&(lStack_110)}), 0, iVal10);
       uVal6 = Game_GetRandom(4);
       iVal10 = Random_Int(uVal6);
       stackF_12c = 0.0;
@@ -353,9 +353,9 @@ label_00478dca:
     *(uint32_t *)(arg1 + 0x1a4) = 0xfffffffe;
     iVal10 = *(int32_t *)(iVal9 + 0x644);
     *(uint32_t *)(arg1 + 0x19c) = 0xfffffff7;
-    igi_subpiece32((const void *)&(lStack_110), 0) = (int32_t)(int64_t)ROUND((60.0 / (double)iVal10) * 30.0);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(lStack_110))){(const void *)&(lStack_110)}), 0, (int32_t)(int64_t)ROUND((60.0 / (double)iVal10) * 30.0));
     *(int32_t *)(arg1 + 0x1a8) = (int32_t)lStack_110 / 3;
-    igi_subpiece32((const void *)&(lStack_110), 0) = (int32_t)(int64_t)ROUND((60.0 / (double)*(int32_t *)(iVal9 + 0x644)) * 30.0);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(lStack_110))){(const void *)&(lStack_110)}), 0, (int32_t)(int64_t)ROUND((60.0 / (double)*(int32_t *)(iVal9 + 0x644)) * 30.0));
     *(int32_t *)(arg1 + 0x1a0) = (int32_t)lStack_110 / 10;
   }
   *(char *)(arg1 + 0x134) = *arg2;

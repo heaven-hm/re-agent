@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Delete
  * Module    : menu
- * Signature : void ControlsMenu_Delete(int32_t arg1)
+ * Signature : uint32_t ControlsMenu_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-void ControlsMenu_Delete(int32_t arg1)
+uint32_t ControlsMenu_Delete(int32_t arg1)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
 
   iVal1 = Config_GetActionCount();
   if (0 < iVal1) {

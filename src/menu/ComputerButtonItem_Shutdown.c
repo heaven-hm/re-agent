@@ -3,7 +3,7 @@
  *
  * Name      : ComputerButtonItem_Shutdown
  * Module    : menu
- * Signature : void ComputerButtonItem_Shutdown(void)
+ * Signature : uint32_t ComputerButtonItem_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ComputerButtonItem_Shutdown(void)
+uint32_t ComputerButtonItem_Shutdown(void)
 {
   TaskType_Free(globalData_005be2b4);
   return;

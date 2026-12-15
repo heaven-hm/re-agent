@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_SetTerrainLightmapsUsed
  * Module    : core
- * Signature : void AppContext_SetTerrainLightmapsUsed(char arg1)
+ * Signature : uint32_t AppContext_SetTerrainLightmapsUsed(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void AppContext_SetTerrainLightmapsUsed(char arg1)
+uint32_t AppContext_SetTerrainLightmapsUsed(int32_t arg1)
 {
   globalData_005c8be8 = (int32_t)arg1;
   return;

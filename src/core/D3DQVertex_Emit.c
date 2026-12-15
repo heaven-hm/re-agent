@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_Emit
  * Module    : core
- * Signature : void D3DQVertex_Emit(uint32_t *arg1)
+ * Signature : uint32_t D3DQVertex_Emit(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "core.h"
 
-void D3DQVertex_Emit(uint32_t *arg1)
+uint32_t D3DQVertex_Emit(uint32_t *arg1)
 {
   float fVal1;
   uint32_t uVal2;
   float fVal3;
   bool bVal4;
-  uint8_t *uPtr5;
+  uint8_t * uPtr5;
   int32_t iVal6;
   int32_t iVal7;
-  float *fPtr8;
-  float *fPtr9;
+  float * fPtr8;
+  float * fPtr9;
   int32_t iVal10;
   int32_t iVal11;
   int32_t local_18;

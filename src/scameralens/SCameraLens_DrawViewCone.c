@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_DrawViewCone
  * Module    : scameralens
- * Signature : void SCameraLens_DrawViewCone(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t SCameraLens_DrawViewCone(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "scameralens.h"
 
-void SCameraLens_DrawViewCone(int32_t arg1,uint32_t arg2)
+uint32_t SCameraLens_DrawViewCone(int32_t arg1, uint32_t arg2)
 {
   float fVal1;
   float fVal2;
   uint32_t uVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
-  float *fPtr6;
-  double *dPtr7;
-  uint8_t *uPtr8;
-  float *fPtr9;
-  double *dPtr10;
-  uint32_t *uPtr11;
+  uint32_t * uPtr5;
+  float * fPtr6;
+  double * dPtr7;
+  uint8_t * uPtr8;
+  float * fPtr9;
+  double * dPtr10;
+  uint32_t * uPtr11;
   int32_t local_2c8;
   float local_2c4;
   float local_2c0;
@@ -89,7 +89,7 @@ void SCameraLens_DrawViewCone(int32_t arg1,uint32_t arg2)
   double local_190;
   double local_188;
   double local_180;
-  float *local_14c;
+  float * local_14c;
   int32_t local_144;
   int32_t local_140;
   uint32_t local_128 [6];
@@ -124,8 +124,8 @@ void SCameraLens_DrawViewCone(int32_t arg1,uint32_t arg2)
     dPtr10 = &local_27c;
     for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
       *(uint32_t *)dPtr10 = *(uint32_t *)dPtr7;
-      dPtr7 = (double *)((int32_t)dPtr7 + 4);
-      dPtr10 = (double *)((int32_t)dPtr10 + 4);
+      dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
+      dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
     }
     local_2b8 = 0.0;
     local_2a8 = 0.0;
@@ -143,8 +143,8 @@ void SCameraLens_DrawViewCone(int32_t arg1,uint32_t arg2)
     dPtr10 = &local_2b8;
     for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
       *(uint32_t *)dPtr10 = *(uint32_t *)dPtr7;
-      dPtr7 = (double *)((int32_t)dPtr7 + 4);
-      dPtr10 = (double *)((int32_t)dPtr10 + 4);
+      dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
+      dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
     }
     local_2b8 = (double)(fVal2 + fVal1);
     local_2b0 = local_274 + local_2b0;
@@ -169,8 +169,8 @@ void SCameraLens_DrawViewCone(int32_t arg1,uint32_t arg2)
     dPtr10 = &local_2b8;
     for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
       *(uint32_t *)dPtr10 = *(uint32_t *)dPtr7;
-      dPtr7 = (double *)((int32_t)dPtr7 + 4);
-      dPtr10 = (double *)((int32_t)dPtr10 + 4);
+      dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
+      dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
     }
 label_004430f1:
     local_2c4 = local_2c4 - local_2c0;
@@ -179,7 +179,7 @@ label_004430f1:
     uPtr11 = uPtr5;
     for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
       *uPtr11 = *(uint32_t *)dPtr7;
-      dPtr7 = (double *)((int32_t)dPtr7 + 4);
+      dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
       uPtr11 = uPtr11 + 1;
     }
     uPtr5 = uPtr5 + 6;
@@ -222,7 +222,7 @@ label_004430f1:
         local_1c8 = 0x3eb33333;
         local_1d0 = 0;
         local_1cc = 0;
-        (*(CodePointer *)(&globalData_00a94e84)[globalData_00a84a54])(&local_294);
+        (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_294);
         uPtr8 = uPtr8 + 0x18;
         iVal4 = iVal4 + -1;
       } while (iVal4 != 0);

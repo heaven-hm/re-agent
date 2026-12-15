@@ -3,7 +3,7 @@
  *
  * Name      : Coll_GetLeafMaterial
  * Module    : physics
- * Signature : uint32_t Coll_GetLeafMaterial(int32_t *arg1,double *arg2,int32_t arg3)
+ * Signature : uint32_t Coll_GetLeafMaterial(int32_t *arg1, double *arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "physics.h"
 
-uint32_t Coll_GetLeafMaterial(int32_t *arg1,double *arg2,int32_t arg3)
+uint32_t Coll_GetLeafMaterial(int32_t *arg1, double *arg2, int32_t arg3)
 {
   int32_t iVal1;
   uint32_t uVal2;
@@ -96,5 +96,5 @@ uint32_t Coll_GetLeafMaterial(int32_t *arg1,double *arg2,int32_t arg3)
   local_10 = (double)(int32_t)(((uVal17 & uVal6) - *(int32_t *)(iVal1 + 0xde4)) + iVal9);
   local_8 = (double)(int32_t)(((uVal17 & uVal15) - *(int32_t *)(iVal1 + 0xde8)) + iVal9);
   Coll_LeafPointInside(*(uint32_t *)(iVal14 + 0x1c),&local_18,arg2,arg3,&arg2,uVal3);
-  return *(uint32_t *)(arg1[7] + 0xd3c + (int32_t)arg2 * 4);
+  return *(uint32_t *)(uintptr_t)(int64_t)((arg1[7] + 0xd3c + (int32_t)arg2 * 4));
 }

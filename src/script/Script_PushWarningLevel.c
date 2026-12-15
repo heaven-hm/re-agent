@@ -3,7 +3,7 @@
  *
  * Name      : Script_PushWarningLevel
  * Module    : script
- * Signature : void Script_PushWarningLevel(uint32_t arg1)
+ * Signature : uint32_t Script_PushWarningLevel(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-void Script_PushWarningLevel(uint32_t arg1)
+uint32_t Script_PushWarningLevel(uint32_t arg1)
 {
   if (globalData_00a9659c != 0) {
     globalData_00a9659c = globalData_00a9659c + -1;

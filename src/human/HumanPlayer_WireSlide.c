@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WireSlide
  * Module    : human
- * Signature : void HumanPlayer_WireSlide(int32_t arg1)
+ * Signature : uint32_t HumanPlayer_WireSlide(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.741, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "human.h"
 
-void HumanPlayer_WireSlide(int32_t arg1)
+uint32_t HumanPlayer_WireSlide(int32_t arg1)
 {
   double dVal1;
   double dVal2;
   bool bVal3;
   int32_t iVal4;
   uint32_t uVal5;
-  CodePointer *cPtr6;
+  CodePointer * cPtr6;
   int32_t iVal7;
-  double *dPtr8;
-  double *dPtr9;
+  double * dPtr8;
+  double * dPtr9;
   double local_b8;
   double local_b0;
   double local_a8;
@@ -111,8 +111,8 @@ void HumanPlayer_WireSlide(int32_t arg1)
     dPtr9 = &local_70;
     for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
       *(uint32_t *)dPtr9 = *(uint32_t *)dPtr8;
-      dPtr8 = (double *)((int32_t)dPtr8 + 4);
-      dPtr9 = (double *)((int32_t)dPtr9 + 4);
+      dPtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4));
+      dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
     }
     Model_GetLocalPoint(local_58,local_9c,0);
     Model_GetLocalPoint(local_4c,iVal7,1);
@@ -129,8 +129,8 @@ void HumanPlayer_WireSlide(int32_t arg1)
     dPtr9 = &local_40;
     for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
       *(uint32_t *)dPtr9 = *(uint32_t *)dPtr8;
-      dPtr8 = (double *)((int32_t)dPtr8 + 4);
-      dPtr9 = (double *)((int32_t)dPtr9 + 4);
+      dPtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4));
+      dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
     }
     local_40 = local_b8 + *(double *)(local_9c + 0x20);
     local_38 = local_38 + *(double *)(local_9c + 0x28);

@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjSegment_Process
  * Module    : anim
- * Signature : void SplineObjSegment_Process(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t SplineObjSegment_Process(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void SplineObjSegment_Process(int32_t arg1,uint32_t *arg2)
+uint32_t SplineObjSegment_Process(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
   float fVal2;
@@ -50,17 +50,17 @@ void SplineObjSegment_Process(int32_t arg1,uint32_t *arg2)
   bool bVal31;
   bool bVal32;
   bool bVal33;
-  int32_t *ptrVal34;
-  float *fPtr35;
-  float **fPtrPtr36;
-  float *fPtr37;
-  float *fPtr38;
-  float *fPtr39;
+  int32_t * ptrVal34;
+  float * fPtr35;
+  float ** fPtrPtr36;
+  float * fPtr37;
+  float * fPtr38;
+  float * fPtr39;
   uint32_t uVal40;
-  double *dPtr41;
+  double * dPtr41;
   int32_t iVal42;
-  float *fPtr43;
-  int32_t *ptrVal44;
+  float * fPtr43;
+  int32_t * ptrVal44;
   long double fVal45;
   long double fVal46;
   long double fVal47;
@@ -80,16 +80,16 @@ void SplineObjSegment_Process(int32_t arg1,uint32_t *arg2)
   float stackF_4e0;
   float stackF_4dc;
   uint32_t stackU_4cc;
-  int32_t *local_494;
+  int32_t * local_494;
   uint64_t stackU_480;
-  uint16_t *stackUPtr_474;
-  double *local_470;
+  uint16_t * stackUPtr_474;
+  double * local_470;
   float stackF_454;
   float stackF_450;
   float stackF_44c;
-  double *local_448;
+  double * local_448;
   int32_t stackI_420;
-  uint16_t *stackUPtr_410;
+  uint16_t * stackUPtr_410;
   int32_t local_3f8;
   float stackF_364;
   double stackD_358;
@@ -98,8 +98,8 @@ void SplineObjSegment_Process(int32_t arg1,uint32_t *arg2)
   float stackF_340;
   float stackF_334;
   float stackF_330;
-  float *apfStack_328 [100];
-  float *apfStack_198 [101];
+  float * apfStack_328 [100];
+  float * apfStack_198 [101];
 
   bVal31 = false;
   local_494 = (int32_t *)arg2[8];
@@ -243,7 +243,7 @@ void SplineObjSegment_Process(int32_t arg1,uint32_t *arg2)
 label_004e1ca8:
                 do {
                   while (!bVal32) {
-                    if (*(uint16_t *)((int32_t)fPtr38 + 0x16) == 0) {
+                    if (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr38 + 0x16)) == 0) {
                       iVal42 = iVal42 + -1;
                       if (iVal42 < 0) {
                         if ((bVal33) &&
@@ -313,7 +313,7 @@ label_004e1ca8:
                       stackI_518 = iVal42;
                     }
                     else {
-                      uVal40 = (uint32_t)*(uint16_t *)((int32_t)fPtr38 + 0x16);
+                      uVal40 = (uint32_t)*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr38 + 0x16));
                       fVal8 = fPtr35[uVal40 * 6] - fVal1;
                       fPtr38 = fPtr35 + uVal40 * 6;
                       fVal11 = fPtr35[uVal40 * 6 + 1] - fVal2;
@@ -361,10 +361,10 @@ label_004e1ca8:
                     }
                     stackI_518 = iVal42;
                   }
-                } while (*(uint16_t *)((int32_t)fPtr38 + 0x12) == 0);
+                } while (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr38 + 0x12)) == 0);
                 uVal40 = (uint32_t)*(uint16_t *)(fPtr38 + 4);
                 stackUPtr_474 = (uint16_t *)(ptrVal34[4] + uVal40 * 8);
-              } while (*(uint16_t *)((int32_t)fPtr38 + 0x12) + uVal40 <= uVal40);
+              } while (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr38 + 0x12)) + uVal40 <= uVal40);
               do {
                 fPtr37 = (float *)(stackI_420 + (uint32_t)*stackUPtr_474 * 0xc);
                 fPtr39 = (float *)(stackI_420 + (uint32_t)stackUPtr_474[1] * 0xc);
@@ -575,7 +575,7 @@ label_004e2532:
                 uVal40 = uVal40 + 1;
                 stackUPtr_474 = stackUPtr_474 + 4;
               } while ((int32_t)uVal40 <
-                       (int32_t)((uint32_t)*(uint16_t *)((int32_t)fPtr38 + 0x12) + (uint32_t)*(uint16_t *)(fPtr38 + 4)
+                       (int32_t)((uint32_t)*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr38 + 0x12)) + (uint32_t)*(uint16_t *)(fPtr38 + 4)
                             ));
               iVal42 = stackI_518;
               goto label_004e1ca8;
@@ -684,7 +684,7 @@ label_004e2532:
 label_004e2f40:
                 do {
                   if (!bVal32) {
-                    if (*(uint16_t *)((int32_t)fPtr38 + 0x16) == 0) {
+                    if (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr38 + 0x16)) == 0) {
                       stackI_518 = iVal42 + -1;
                       if (stackI_518 < 0) {
                         if (bVal33) {
@@ -763,7 +763,7 @@ label_004e2f40:
                             ptrVal44 = local_494 + 2;
                             for (iVal42 = 6; iVal42 != 0; iVal42 = iVal42 + -1) {
                               *ptrVal44 = *(int32_t *)dPtr41;
-                              dPtr41 = (double *)((int32_t)dPtr41 + 4);
+                              dPtr41 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr41 + 4));
                               ptrVal44 = ptrVal44 + 1;
                             }
                             local_494[10] = (int32_t)(float)((long double)stackD_348 - (long double)dVal13);
@@ -782,7 +782,7 @@ label_004e2f40:
                       iVal42 = stackI_518;
                       goto label_004e2f40;
                     }
-                    uVal40 = (uint32_t)*(uint16_t *)((int32_t)fPtr38 + 0x16);
+                    uVal40 = (uint32_t)*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr38 + 0x16));
                     fVal3 = fPtr35[uVal40 * 6] - fVal4;
                     fPtr38 = fPtr35 + uVal40 * 6;
                     fVal11 = fPtr35[uVal40 * 6 + 1] - fVal1;
@@ -824,10 +824,10 @@ label_004e2f40:
                     }
                     stackI_518 = iVal42;
                   }
-                  if (*(uint16_t *)((int32_t)fPtr38 + 0x12) == 0) goto label_004e2f40;
+                  if (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr38 + 0x12)) == 0) goto label_004e2f40;
                   uVal40 = (uint32_t)*(uint16_t *)(fPtr38 + 4);
                   stackUPtr_474 = (uint16_t *)(ptrVal34[4] + uVal40 * 8);
-                } while (*(uint16_t *)((int32_t)fPtr38 + 0x12) + uVal40 <= uVal40);
+                } while (*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr38 + 0x12)) + uVal40 <= uVal40);
                 do {
                   fPtr37 = (float *)((uint32_t)*stackUPtr_474 * 0x10 + iVal16);
                   fPtr39 = (float *)((uint32_t)stackUPtr_474[1] * 0x10 + iVal16);
@@ -1032,7 +1032,7 @@ label_004e37b1:
                   uVal40 = uVal40 + 1;
                   stackUPtr_474 = stackUPtr_474 + 4;
                 } while ((int32_t)uVal40 <
-                         (int32_t)((uint32_t)*(uint16_t *)((int32_t)fPtr38 + 0x12) +
+                         (int32_t)((uint32_t)*(uint16_t *)(uintptr_t)(int64_t)(((int32_t)fPtr38 + 0x12)) +
                               (uint32_t)*(uint16_t *)(fPtr38 + 4)));
               } while( true );
             }

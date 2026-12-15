@@ -3,7 +3,7 @@
  *
  * Name      : Resource_IsLoaded
  * Module    : core
- * Signature : uint32_t Resource_IsLoaded(uint32_t arg1,int32_t *arg2)
+ * Signature : uint32_t Resource_IsLoaded(uint32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "core.h"
 
-uint32_t Resource_IsLoaded(uint32_t arg1,int32_t *arg2)
+uint32_t Resource_IsLoaded(uint32_t arg1, int32_t *arg2)
 {
   int32_t iVal1;
   int32_t iVal2;
-  uint8_t *bPtr3;
+  uint8_t * bPtr3;
   int32_t iVal4;
   uint8_t bVal5;
   uint8_t bVal6;
   int32_t iVal7;
   int32_t iVal8;
-  uint8_t *bPtr9;
+  uint8_t * bPtr9;
   bool bVal10;
   uint8_t local_100 [128];
   uint8_t local_80 [128];
@@ -48,7 +48,7 @@ uint32_t Resource_IsLoaded(uint32_t arg1,int32_t *arg2)
       } while (bVal5 != 0);
     }
     iVal4 = Resource_Hash(local_100);
-    iVal7 = *(int32_t *)(globalData_00943e40 + 4);
+    iVal7 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e40 + 4));
     iVal2 = globalData_00943e40;
     while (iVal1 = iVal7, iVal1 != 0) {
       if (*(int32_t *)(iVal2 + 0x20) == iVal4) {

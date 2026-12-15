@@ -3,7 +3,7 @@
  *
  * Name      : TerrDraw_SetMode
  * Module    : misc
- * Signature : void TerrDraw_SetMode(void)
+ * Signature : uint32_t TerrDraw_SetMode(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void TerrDraw_SetMode(void)
+uint32_t TerrDraw_SetMode(void)
 {
   uint32_t stackU_10;
   uint32_t stackU_c;

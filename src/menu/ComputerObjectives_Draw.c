@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjectives_Draw
  * Module    : menu
- * Signature : void ComputerObjectives_Draw(int32_t arg1)
+ * Signature : uint32_t ComputerObjectives_Draw(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.929, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "menu.h"
 
-void ComputerObjectives_Draw(int32_t arg1)
+uint32_t ComputerObjectives_Draw(int32_t arg1)
 {
   char cVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
   int32_t iVal4;
   int32_t iVal5;
-  char *cPtr6;
+  char * cPtr6;
   uint32_t uVal7;
   uint32_t uVal8;
   uint32_t uVal9;
   uint32_t uVal10;
-  char *cPtr11;
-  uint32_t *uPtr12;
-  char *cPtr13;
-  char *cPtr14;
-  uint32_t *stackUPtr_150;
+  char * cPtr11;
+  uint32_t * uPtr12;
+  char * cPtr13;
+  char * cPtr14;
+  uint32_t * stackUPtr_150;
   int32_t stackI_14c;
   int32_t stackI_144;
   char acStack_140 [64];
@@ -158,7 +158,7 @@ void ComputerObjectives_Draw(int32_t arg1)
             (*(CodePointer *)(&globalData_00a96ae0)[iVal3 * 0x180 + (uint32_t)(uint16_t)uPtr12[7]])(uPtr12);
           }
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
-          uPtr12 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+          uPtr12 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
         } while (uPtr12 != (uint32_t *)0x0);
       }
       return;

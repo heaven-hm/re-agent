@@ -3,7 +3,7 @@
  *
  * Name      : M203_RunHandler
  * Module    : core
- * Signature : void M203_RunHandler(int32_t arg1)
+ * Signature : uint32_t M203_RunHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "core.h"
 
-void M203_RunHandler(int32_t arg1)
+uint32_t M203_RunHandler(int32_t arg1)
 {
   float fVal1;
   float fVal2;
   float fVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  double *dPtr6;
-  double *dPtr7;
-  uint32_t *uPtr8;
-  uint32_t *uPtr9;
+  double * dPtr6;
+  double * dPtr7;
+  uint32_t * uPtr8;
+  uint32_t * uPtr9;
   long double fVal10;
   long double fVal11;
   uint32_t stackU_cc;
@@ -49,7 +49,7 @@ void M203_RunHandler(int32_t arg1)
   uPtr8 = stackArr_88;
   for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
     *uPtr8 = *(uint32_t *)dPtr6;
-    dPtr6 = (double *)((int32_t)dPtr6 + 4);
+    dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
     uPtr8 = uPtr8 + 1;
   }
   *(float *)(arg1 + 0x10c) = fVal2;
@@ -63,7 +63,7 @@ void M203_RunHandler(int32_t arg1)
   uPtr8 = stackArr_b8;
   for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
     *uPtr8 = *(uint32_t *)dPtr6;
-    dPtr6 = (double *)((int32_t)dPtr6 + 4);
+    dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
     uPtr8 = uPtr8 + 1;
   }
   if (uPtr9 == (uint32_t *)0x0) {
@@ -113,7 +113,7 @@ void M203_RunHandler(int32_t arg1)
   uPtr9 = stackArr_a0;
   for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
     *uPtr9 = *(uint32_t *)dPtr7;
-    dPtr7 = (double *)((int32_t)dPtr7 + 4);
+    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
     uPtr9 = uPtr9 + 1;
   }
   stackI_c8 = 0;

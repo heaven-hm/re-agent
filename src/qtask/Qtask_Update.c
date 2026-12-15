@@ -3,7 +3,7 @@
  *
  * Name      : Qtask_Update
  * Module    : qtask
- * Signature : void Qtask_Update(void)
+ * Signature : uint32_t Qtask_Update(void)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "qtask.h"
 
-void Qtask_Update(void)
+uint32_t Qtask_Update(void)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
 
   if (globalData_00a758a4 != 0) {
     Task_DeleteChildren(globalData_00a758a4);

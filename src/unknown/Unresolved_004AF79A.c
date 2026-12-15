@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AF79A
  * Module    : unknown
- * Signature : void Unresolved_004AF79A(void)
+ * Signature : uint32_t Unresolved_004AF79A(void)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-void Unresolved_004AF79A(void)
+uint32_t Unresolved_004AF79A(void)
 {
                     // WARNING: Could not recover jumptable at 0x004af79a. Too many branches
                     // WARNING: Treating indirect jump as call

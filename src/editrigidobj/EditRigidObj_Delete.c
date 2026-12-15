@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObj_Delete
  * Module    : editrigidobj
- * Signature : void EditRigidObj_Delete(int32_t arg1)
+ * Signature : uint32_t EditRigidObj_Delete(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "editrigidobj.h"
 
-void EditRigidObj_Delete(int32_t arg1)
+uint32_t EditRigidObj_Delete(int32_t arg1)
 {
   if (*(int32_t *)(arg1 + 0xe8) != 0) {
     QTask_FindType(*(int32_t *)(arg1 + 0xe8));

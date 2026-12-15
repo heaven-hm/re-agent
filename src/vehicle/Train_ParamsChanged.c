@@ -3,7 +3,7 @@
  *
  * Name      : Train_ParamsChanged
  * Module    : vehicle
- * Signature : void Train_ParamsChanged(int32_t arg1,char *arg2)
+ * Signature : uint32_t Train_ParamsChanged(int32_t arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "vehicle.h"
 
-void Train_ParamsChanged(int32_t arg1,char *arg2)
+uint32_t Train_ParamsChanged(int32_t arg1, char *arg2)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   uint32_t uVal2;
   uint32_t uVal3;
   uint32_t uVal4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr5;
   int32_t iVal6;
   float afStack_18 [3];
   float afStack_c [3];
@@ -74,7 +74,7 @@ void Train_ParamsChanged(int32_t arg1,char *arg2)
         ;
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr5 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr5 != (uint32_t *)0x0);
   }
   VarString_Bind(arg1 + 0x890,arg1);

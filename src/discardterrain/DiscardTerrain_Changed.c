@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_Changed
  * Module    : discardterrain
- * Signature : void DiscardTerrain_Changed(int32_t arg1,char *arg2)
+ * Signature : uint32_t DiscardTerrain_Changed(int32_t arg1, char *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "discardterrain.h"
 
-void DiscardTerrain_Changed(int32_t arg1,char *arg2)
+uint32_t DiscardTerrain_Changed(int32_t arg1, char *arg2)
 {
-  double *dPtr1;
+  double * dPtr1;
   double dVal2;
   int32_t iVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal4;
   double dVal5;
   double dVal6;
   double dVal7;
@@ -29,13 +29,13 @@ void DiscardTerrain_Changed(int32_t arg1,char *arg2)
   uint32_t uVal10;
   int32_t iVal11;
   int32_t iVal12;
-  uint32_t *uPtr13;
+  uint32_t * uPtr13;
   uint32_t uVal14;
   uint32_t uVal15;
-  double *dPtr16;
-  uint32_t *uPtr17;
-  double *dPtr18;
-  double *dPtr19;
+  double * dPtr16;
+  uint32_t * uPtr17;
+  double * dPtr18;
+  double * dPtr19;
   uint32_t stackU_10;
 
   iVal3 = *(int32_t *)(arg1 + 0x68);
@@ -46,7 +46,7 @@ void DiscardTerrain_Changed(int32_t arg1,char *arg2)
   for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
     *(uint32_t *)dPtr18 = *uPtr13;
     uPtr13 = uPtr13 + 1;
-    dPtr18 = (double *)((int32_t)dPtr18 + 4);
+    dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
   }
   *dPtr1 = (double)*(int32_t *)(iVal3 + 0xde0) + *dPtr1;
   iVal12 = iVal11 * 2;
@@ -67,8 +67,8 @@ void DiscardTerrain_Changed(int32_t arg1,char *arg2)
   dPtr19 = dPtr1;
   for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
     *(uint32_t *)dPtr19 = *(uint32_t *)dPtr16;
-    dPtr16 = (double *)((int32_t)dPtr16 + 4);
-    dPtr19 = (double *)((int32_t)dPtr19 + 4);
+    dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
+    dPtr19 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr19 + 4));
   }
   *(double *)(arg1 + 0x120) = (double)(int32_t)uVal14 + dVal5;
   *(double *)(arg1 + 0x128) = (double)(int32_t)uVal15 + dVal5;
@@ -114,7 +114,7 @@ void DiscardTerrain_Changed(int32_t arg1,char *arg2)
                   (uPtr17,arg2);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr17 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr17 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr17 != (uint32_t *)0x0);
   }
   return;

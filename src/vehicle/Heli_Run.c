@@ -3,7 +3,7 @@
  *
  * Name      : Heli_Run
  * Module    : vehicle
- * Signature : void Heli_Run(int32_t arg1)
+ * Signature : uint32_t Heli_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.947, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "vehicle.h"
 
-void Heli_Run(int32_t arg1)
+uint32_t Heli_Run(int32_t arg1)
 {
   float fVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   char cVal3;
   int32_t iVal4;
   uint32_t uVal5;
   uint32_t uVal6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr7;
   int32_t iVal8;
-  uint32_t *uPtr9;
-  double *dPtr10;
-  uint32_t *uPtr11;
+  uint32_t * uPtr9;
+  double * dPtr10;
+  uint32_t * uPtr11;
   long double fVal12;
   int32_t stackI_30;
   double stackD_28;
@@ -118,7 +118,7 @@ label_0043173a:
   if (cVal3 != '\0') {
     cVal3 = *(char *)(arg1 + 0x751);
     fVal12 = (long double)VarString_EvalReal(arg1 + 0x7a8,arg1);
-    igi_subpiece8((const void *)&(stackI_30), 0) = (char)(int64_t)ROUND(fVal12);
+    igi_store_subpiece8((void *)&((__typeof__((const void *)&(stackI_30))){(const void *)&(stackI_30)}), 0, (char)(int64_t)ROUND(fVal12));
     *(char *)(arg1 + 0x751) = (char)stackI_30;
     if ((char)stackI_30 != '\0') {
       uPtr9 = (uint32_t *)(arg1 + 0x70);
@@ -126,7 +126,7 @@ label_0043173a:
       for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
         *(uint32_t *)dPtr10 = *uPtr9;
         uPtr9 = uPtr9 + 1;
-        dPtr10 = (double *)((int32_t)dPtr10 + 4);
+        dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
       }
       Matrix_RotateX(&stackD_28,&stackD_28,0xbfc90fdb);
       uPtr9 = (uint32_t *)(arg1 + 0x20);
@@ -140,7 +140,7 @@ label_0043173a:
       uPtr9 = (uint32_t *)(arg1 + 0x860);
       for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
         *uPtr9 = *(uint32_t *)dPtr10;
-        dPtr10 = (double *)((int32_t)dPtr10 + 4);
+        dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
         uPtr9 = uPtr9 + 1;
       }
       *(uint8_t *)(arg1 + 0x8b8) = 0;

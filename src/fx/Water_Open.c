@@ -3,7 +3,7 @@
  *
  * Name      : Water_Open
  * Module    : fx
- * Signature : void Water_Open(void)
+ * Signature : uint32_t Water_Open(void)
  * Evidence  : CFG gate PASS, structural score 0.941, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "fx.h"
 
-void Water_Open(void)
+uint32_t Water_Open(void)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
 
   Unresolved_004A54A0();
   globalData_00a81020 = 0;

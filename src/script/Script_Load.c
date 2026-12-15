@@ -19,12 +19,12 @@ char * Script_Load(char *arg1)
 {
   char cVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
-  char *cPtr4;
+  uint32_t * uPtr3;
+  char * cPtr4;
   uint32_t uVal5;
   uint32_t uVal6;
-  char *cPtr7;
-  char *cPtr8;
+  char * cPtr7;
+  char * cPtr8;
   int32_t local_11c;
   int32_t local_118;
   uint32_t local_114;
@@ -69,7 +69,7 @@ char * Script_Load(char *arg1)
       if (iVal2 == 0) {
         return (char *)0x0;
       }
-      local_11c = Script_Load(local_100,0,0);
+      local_11c = ((char * (*)())Script_Load)(local_100,0,0);
       if (local_11c == 0) {
         return (char *)0x0;
       }
@@ -80,7 +80,7 @@ char * Script_Load(char *arg1)
       Resource_GetTime(local_108,local_100);
       Resource_GetTime(local_110,arg1);
       iVal2 = Resource_CompareTime(local_108,local_110);
-      if ((-1 < iVal2) && (local_11c = Script_Load(local_100,0,0), local_11c != 0))
+      if ((-1 < iVal2) && (local_11c = ((char * (*)())Script_Load)(local_100,0,0), local_11c != 0))
       goto label_004b81e9;
     }
   }
@@ -187,7 +187,7 @@ label_004b81e9:
       cPtr7[3] = '\0';
       cPtr7 = cPtr7 + 4;
     }
-    local_11c = Script_Load(local_100,0,0);
+    local_11c = ((char * (*)())Script_Load)(local_100,0,0);
     if (local_11c == 0) {
       Script_Error(string_Failed_to_load_QVM_file_s_0054726c,local_100);
       Mem_Free(cPtr4);

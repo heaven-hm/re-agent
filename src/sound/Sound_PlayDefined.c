@@ -3,7 +3,7 @@
  *
  * Name      : Sound_PlayDefined
  * Module    : sound
- * Signature : void Sound_PlayDefined(char *arg1,uint32_t arg2,uint32_t *arg3)
+ * Signature : uint32_t Sound_PlayDefined(char *arg1, uint32_t arg2, uint32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void Sound_PlayDefined(char *arg1,uint32_t arg2,uint32_t *arg3)
+uint32_t Sound_PlayDefined(char *arg1, uint32_t arg2, uint32_t *arg3)
 {
   int32_t iVal1;
   int16_t sVal2;
@@ -24,8 +24,8 @@ void Sound_PlayDefined(char *arg1,uint32_t arg2,uint32_t *arg3)
   uint32_t uVal5;
   int32_t iVal6;
   int32_t iVal7;
-  uint32_t *uPtr8;
-  char *local_60;
+  uint32_t * uPtr8;
+  char * local_60;
   int32_t local_5c;
   uint32_t stackArr_58 [22];
 
@@ -36,7 +36,7 @@ void Sound_PlayDefined(char *arg1,uint32_t arg2,uint32_t *arg3)
     if (0 < *globalData_00a5e610) {
       iVal6 = 8;
       do {
-        iVal1 = *(int32_t *)(iVal6 + (int32_t)globalData_00a5e610);
+        iVal1 = *(int32_t *)(uintptr_t)(int64_t)((iVal6 + (int32_t)globalData_00a5e610));
         uVal3 = Sound_GetFindEvent();
         (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
                   (iVal1,&local_60);

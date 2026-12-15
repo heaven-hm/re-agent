@@ -17,7 +17,7 @@
 
 int32_t Qvm_Run(int32_t *arg1)
 {
-  char *cPtr1;
+  char * cPtr1;
 
   arg1[5] = 0;
   arg1[7] = arg1[3];
@@ -29,36 +29,36 @@ int32_t Qvm_Run(int32_t *arg1)
   if (arg1[8] == 0) {
     return 0;
   }
-  switch(arg1[8]) {
-  case 1:
+  switch(igi_float_bits(arg1[8])) {
+  case 1065353216u:
     cPtr1 = string_Stack_underflow_00547c10;
     break;
-  case 2:
+  case 1073741824u:
     cPtr1 = string_Stack_overflow_00547c00;
     break;
-  case 3:
+  case 1077936128u:
     cPtr1 = string_Internal_error_read_BUG_00547b98;
     break;
   default:
     cPtr1 = string_Undefined_error_00547ac8;
     break;
-  case 5:
+  case 1084227584u:
     cPtr1 = string_Illegal_instruction_00547bdc;
     break;
-  case 6:
+  case 1086324736u:
     cPtr1 = string_Illegal_operand_s_for_instructi_00547bb8;
     break;
-  case 7:
+  case 1088421888u:
     Game_DataSymbolLoad(arg1 + 0x9a,string_Unknown_identifier_s_00547b80,arg1 + 0x1a);
     Qvm_DumpStack(arg1);
     return arg1[8];
-  case 8:
+  case 1090519040u:
     cPtr1 = string_Identifier_not_a_variable_00547b64;
     break;
-  case 9:
+  case 1091567616u:
     cPtr1 = string_Identifier_not_a_function_00547b48;
     break;
-  case 10:
+  case 1092616192u:
     cPtr1 = string_No_function_on_stack_00547b30;
     break;
   case 0xb:

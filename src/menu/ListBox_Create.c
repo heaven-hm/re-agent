@@ -3,7 +3,7 @@
  *
  * Name      : ListBox_Create
  * Module    : menu
- * Signature : void ListBox_Create(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t ListBox_Create(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ListBox_Create(int32_t arg1,uint32_t arg2)
+uint32_t ListBox_Create(int32_t arg1, uint32_t arg2)
 {
   uint32_t uVal1;
   uint32_t uVal2;

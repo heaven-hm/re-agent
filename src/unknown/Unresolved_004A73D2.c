@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A73D2
  * Module    : unknown
- * Signature : uint8_t * Unresolved_004A73D2(uint64_t *arg1,uint8_t *arg2,size_t arg3)
+ * Signature : uint8_t * Unresolved_004A73D2(uint64_t *arg1, uint8_t *arg2, size_t arg3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "unknown.h"
 
-uint8_t * Unresolved_004A73D2(uint64_t *arg1,uint8_t *arg2,size_t arg3)
+uint8_t * Unresolved_004A73D2(uint64_t *arg1, uint8_t *arg2, size_t arg3)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
-  uint8_t *uPtr3;
+  uint8_t * uPtr3;
 
   ptrVal1 = globalData_009361c0;
   if (globalData_009361c4 == '\0') {

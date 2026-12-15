@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_Render
  * Module    : weapon
- * Signature : void GunShot_Render(float arg1)
+ * Signature : uint32_t GunShot_Render(double arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-void GunShot_Render(float arg1)
+uint32_t GunShot_Render(double arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
@@ -23,7 +23,7 @@ void GunShot_Render(float arg1)
   float fVal4;
   int32_t iVal5;
   int32_t iVal6;
-  int32_t *ptrVal7;
+  int32_t * ptrVal7;
   float stackF_40;
   float stackF_3c;
   float stackF_38;
@@ -40,15 +40,15 @@ void GunShot_Render(float arg1)
   float stackF_4;
 
   iVal5 = (int32_t)arg1;
-  iVal1 = **(int32_t **)((int32_t)arg1 + 0x6c);
+  iVal1 = **(int32_t **)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x6c));
   if (((iVal1 != 0) && (iVal2 = *(int32_t *)(iVal1 + 300), iVal2 != 0)) && (*(int32_t *)(iVal2 + 0x20) != 0)
      ) {
     stackF_c = (float)(*(int32_t *)(iVal2 + 0x14) - *(int32_t *)(iVal2 + 8)) * 0.003921569;
     iVal6 = 0;
     stackF_8 = (float)(*(int32_t *)(iVal2 + 0x18) - *(int32_t *)(iVal2 + 0xc)) * 0.003921569;
     stackF_4 = (float)(*(int32_t *)(iVal2 + 0x1c) - *(int32_t *)(iVal2 + 0x10)) * 0.003921569;
-    if (0 < *(int32_t *)((int32_t)arg1 + 0x9c)) {
-      ptrVal7 = (int32_t *)((int32_t)arg1 + 0x900);
+    if (0 < *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x9c))) {
+      ptrVal7 = (int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x900));
       do {
         iVal2 = *ptrVal7;
         fVal3 = *(float *)(iVal2 + 0x38) / *(float *)(iVal2 + 0x40);

@@ -3,7 +3,7 @@
  *
  * Name      : Human_RenderHandler
  * Module    : human
- * Signature : void Human_RenderHandler(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t Human_RenderHandler(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "human.h"
 
-void Human_RenderHandler(int32_t arg1,int32_t *arg2)
+uint32_t Human_RenderHandler(int32_t arg1, int32_t *arg2)
 {
   uint16_t uVal1;
   int32_t iVal2;
-  CodePointer *cPtr3;
+  CodePointer * cPtr3;
   float fVal4;
   float fVal5;
   float fVal6;
   float fVal7;
-  int32_t *ptrVal8;
+  int32_t * ptrVal8;
   int32_t iVal9;
   int32_t iVal10;
   int32_t iVal11;
@@ -73,24 +73,24 @@ void Human_RenderHandler(int32_t arg1,int32_t *arg2)
   iVal9 = iVal2 + 0x8c;
   fVal4 = (float)iVal10 * 0.0625;
   iVal10 = Sprite_Width(iVal9);
-  arg2 = (int32_t *)(fVal4 - (float)iVal10 * 0.5);
+  arg2 = (int32_t *)(uintptr_t)(int64_t)((fVal4 - (float)iVal10 * 0.5));
   fVal5 = (float)iVal11 * 0.8958333;
   iVal10 = Sprite_Height(iVal9);
   Draw_Sprite(iVal9,arg2,fVal5 - (float)iVal10 * 0.5,0x43000000,0x43000000,0x43000000,0,0,0);
   if (stackF_14 != 0.0) {
-    arg2 = (int32_t *)(fVal4 - 2.0);
+    arg2 = (int32_t *)(uintptr_t)(int64_t)((fVal4 - 2.0));
     iVal2 = iVal2 + 0xa4;
     fVal5 = fVal5 - 2.0;
     iVal9 = Sprite_Width(iVal2);
-    fVal4 = (float)arg2 - (float)iVal9 * 0.5;
+    fVal4 = igi_pointer_float(arg2) - (float)iVal9 * 0.5;
     iVal9 = Sprite_Height(iVal2);
     iVal10 = Sprite_Width(iVal2);
-    fVal6 = (float)iVal10 * 0.5 + (float)arg2;
+    fVal6 = (float)iVal10 * 0.5 + igi_pointer_float(arg2);
     iVal10 = Sprite_Height(iVal2);
     fVal7 = (float)iVal10 * 0.5 + fVal5;
-    arg2 = (int32_t *)(1.0 - stackF_14);
+    arg2 = (int32_t *)(uintptr_t)(int64_t)((1.0 - stackF_14));
     iVal10 = Sprite_Height(iVal2);
-    fVal5 = (float)iVal10 * (float)arg2 + (fVal5 - (float)iVal9 * 0.5);
+    fVal5 = (float)iVal10 * igi_pointer_float(arg2) + (fVal5 - (float)iVal9 * 0.5);
     QVertex_DrawQuadUV(iVal2,fVal4,fVal5,fVal6,fVal5,fVal4,fVal7,fVal6,fVal7,0,arg2,0x3f800000,
                        arg2,0,0x3f800000,0x3f800000,0x3f800000,0x43000000,0x43000000,0x43000000,0
                        ,0x3f800000,0,0x80000,0);

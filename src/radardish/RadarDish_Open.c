@@ -3,7 +3,7 @@
  *
  * Name      : RadarDish_Open
  * Module    : radardish
- * Signature : void RadarDish_Open(void)
+ * Signature : uint32_t RadarDish_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "radardish.h"
 
-void RadarDish_Open(void)
+uint32_t RadarDish_Open(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;

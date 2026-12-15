@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_WatchKiller
  * Module    : human
- * Signature : void HumanCamera_WatchKiller(int32_t arg1)
+ * Signature : uint32_t HumanCamera_WatchKiller(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "human.h"
 
-void HumanCamera_WatchKiller(int32_t arg1)
+uint32_t HumanCamera_WatchKiller(int32_t arg1)
 {
   long double fVal1;
   uint32_t uVal2;
   int32_t iVal3;
   int32_t iVal4;
-  uint32_t *uPtr5;
-  double *dPtr6;
-  uint64_t *uPtr7;
+  uint32_t * uPtr5;
+  double * dPtr6;
+  uint64_t * uPtr7;
   long double fVal8;
   float local_138;
   float local_134;
@@ -80,7 +80,7 @@ void HumanCamera_WatchKiller(int32_t arg1)
   for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
     *(uint32_t *)dPtr6 = *uPtr5;
     uPtr5 = uPtr5 + 1;
-    dPtr6 = (double *)((int32_t)dPtr6 + 4);
+    dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
   }
   local_80 = local_80 + 4096.0;
   uPtr7 = &local_e8;
@@ -88,7 +88,7 @@ void HumanCamera_WatchKiller(int32_t arg1)
   for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
     *(uint32_t *)dPtr6 = *(uint32_t *)uPtr7;
     uPtr7 = (uint64_t *)((int32_t)uPtr7 + 4);
-    dPtr6 = (double *)((int32_t)dPtr6 + 4);
+    dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
   }
   local_c0 = local_90 - local_e8;
   local_b8 = local_88 - local_e0;
@@ -115,7 +115,7 @@ void HumanCamera_WatchKiller(int32_t arg1)
       for (; iVal4 != 0; iVal4 = iVal4 + -1) {
         *(uint32_t *)dPtr6 = *(uint32_t *)uPtr7;
         uPtr7 = (uint64_t *)((int32_t)uPtr7 + 4);
-        dPtr6 = (double *)((int32_t)dPtr6 + 4);
+        dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
       }
     }
     else {
@@ -124,7 +124,7 @@ void HumanCamera_WatchKiller(int32_t arg1)
       for (; iVal4 != 0; iVal4 = iVal4 + -1) {
         *(uint32_t *)dPtr6 = *uPtr5;
         uPtr5 = uPtr5 + 1;
-        dPtr6 = (double *)((int32_t)dPtr6 + 4);
+        dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
       }
     }
   }
@@ -133,7 +133,7 @@ void HumanCamera_WatchKiller(int32_t arg1)
   uPtr5 = (uint32_t *)(arg1 + 0x20);
   for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
     *uPtr5 = *(uint32_t *)dPtr6;
-    dPtr6 = (double *)((int32_t)dPtr6 + 4);
+    dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
     uPtr5 = uPtr5 + 1;
   }
   Matrix_SetRotX(&local_110,0xbfc90fdb);

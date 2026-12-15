@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AB733
  * Module    : unknown
- * Signature : void Unresolved_004AB733(int32_t arg1)
+ * Signature : uint32_t Unresolved_004AB733(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "unknown.h"
 
-void Unresolved_004AB733(int32_t arg1)
+uint32_t Unresolved_004AB733(int32_t arg1)
 {
   BOOL BVar1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
-  uint8_t *uPtr4;
-  uint8_t *uPtr5;
+  uint8_t * uPtr4;
+  uint8_t * uPtr5;
   int32_t local_8;
 
   uPtr4 = globalPointer_LOOP_005446b4;

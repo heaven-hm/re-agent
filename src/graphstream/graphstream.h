@@ -13,32 +13,32 @@
 extern "C" {
 #endif
 
-void GraphStream_AddHandler(uint32_t arg1,int32_t arg2,int32_t arg3);
-uint32_t * GraphStream_Find(int32_t arg1);
-int32_t GraphStream_Hash(char *arg1);
-uint32_t GraphStream_PeekByte(uint32_t arg1);
-uint32_t GraphStream_ReadBlob(int32_t arg1,uint32_t arg2,uint32_t arg3);
-uint32_t GraphStream_ReadByte(int32_t arg1,uint8_t *arg2);
-uint32_t GraphStream_ReadDouble(int32_t arg1,uint64_t *arg2);
-uint32_t GraphStream_ReadFloat(int32_t arg1,uint32_t *arg2);
-uint32_t GraphStream_ReadInt(int32_t arg1,uint32_t *arg2);
-uint32_t GraphStream_ReadShort(int32_t arg1,uint16_t *arg2);
-uint32_t GraphStream_ReadString(int32_t arg1,uint32_t *arg2);
-void GraphStream_ReadValue(uint32_t *arg1,uint32_t arg2,uint32_t arg3);
-uint32_t GraphStream_ReadVec3d(int32_t arg1,uint32_t *arg2);
-void GraphStream_Skip(uint32_t arg1,uint32_t arg2);
-uint32_t GraphStream_WriteBlob(int32_t arg1,uint32_t arg2,uint32_t arg3);
-uint32_t GraphStream_WriteByte(int32_t arg1);
-uint32_t GraphStream_WriteDouble(int32_t arg1,uint32_t arg2,uint32_t arg3);
-uint32_t GraphStream_WriteFloat(int32_t arg1,uint32_t arg2);
-uint32_t GraphStream_WriteInt(int32_t arg1,uint32_t arg2);
-uint32_t GraphStream_WriteShort(int32_t arg1,uint16_t arg2);
-uint32_t GraphStream_WriteString(int32_t arg1,char *arg2);
-uint32_t GraphStream_WriteUByte(int32_t arg1,uint8_t arg2);
-uint32_t GraphStream_WriteUInt(int32_t arg1,uint32_t arg2);
-uint32_t GraphStream_WriteUShort(int32_t arg1,uint16_t arg2);
-void GraphStream_WriteValue (uint32_t arg1,uint32_t arg2,uint32_t arg3,uint32_t *arg4, uint32_t arg5);
-uint32_t GraphStream_WriteVec3d(int32_t arg1,uint32_t *arg2);
+uint32_t GraphStream_AddHandler();
+uint32_t * GraphStream_Find();
+int32_t GraphStream_Hash();
+uint32_t GraphStream_PeekByte();
+uint32_t GraphStream_ReadBlob();
+uint32_t GraphStream_ReadByte();
+uint32_t GraphStream_ReadDouble();
+uint32_t GraphStream_ReadFloat();
+uint32_t GraphStream_ReadInt();
+uint32_t GraphStream_ReadShort();
+uint32_t GraphStream_ReadString();
+uint32_t GraphStream_ReadValue();
+uint32_t GraphStream_ReadVec3d();
+uint32_t GraphStream_Skip();
+uint32_t GraphStream_WriteBlob();
+uint32_t GraphStream_WriteByte();
+uint32_t GraphStream_WriteDouble();
+uint32_t GraphStream_WriteFloat();
+uint32_t GraphStream_WriteInt();
+uint32_t GraphStream_WriteShort();
+uint32_t GraphStream_WriteString();
+uint32_t GraphStream_WriteUByte();
+uint32_t GraphStream_WriteUInt();
+uint32_t GraphStream_WriteUShort();
+uint32_t GraphStream_WriteValue();
+uint32_t GraphStream_WriteVec3d();
 
 #ifdef __cplusplus
 }

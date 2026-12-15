@@ -3,7 +3,7 @@
  *
  * Name      : Coll_GetHitMaterial
  * Module    : physics
- * Signature : uint8_t Coll_GetHitMaterial(uint32_t arg1,double *arg2)
+ * Signature : uint8_t Coll_GetHitMaterial(uint32_t arg1, double *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "physics.h"
 
-uint8_t Coll_GetHitMaterial(uint32_t arg1,double *arg2)
+uint8_t Coll_GetHitMaterial(uint32_t arg1, double *arg2)
 {
   int64_t lVal1;
   float fVal2;
@@ -28,7 +28,7 @@ uint8_t Coll_GetHitMaterial(uint32_t arg1,double *arg2)
   int32_t iVal9;
   int32_t iVal10;
   int32_t iVal11;
-  int32_t *local_18;
+  int32_t * local_18;
   int32_t local_14;
   uint32_t local_10;
   int32_t local_8;

@@ -3,7 +3,7 @@
  *
  * Name      : Path_CopyNoDevice
  * Module    : misc
- * Signature : char * Path_CopyNoDevice(char *arg1,size_t arg2,char *arg3)
+ * Signature : char * Path_CopyNoDevice(char *arg1, size_t arg2, char *arg3)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-char * Path_CopyNoDevice(char *arg1,size_t arg2,char *arg3)
+char * Path_CopyNoDevice(char *arg1, size_t arg2, char *arg3)
 {
   char cVal1;
   int32_t iVal2;

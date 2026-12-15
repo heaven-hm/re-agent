@@ -3,7 +3,7 @@
  *
  * Name      : Human_GunshotHandler
  * Module    : human
- * Signature : void Human_GunshotHandler(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t Human_GunshotHandler(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "human.h"
 
-void Human_GunshotHandler(int32_t arg1,uint32_t *arg2)
+uint32_t Human_GunshotHandler(int32_t arg1, uint32_t *arg2)
 {
   char cVal1;
   uint32_t uVal2;
   int32_t iVal3;
-  uint32_t *uPtr4;
-  uint8_t *uPtr5;
+  uint32_t * uPtr4;
+  uint8_t * uPtr5;
   int32_t iVal6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr7;
   int32_t stackI_338;
   uint32_t stackU_334;
   uint32_t stackU_330;
   uint32_t stackU_32c;
   uint32_t stackU_328;
-  uint8_t *stackUPtr_324;
+  uint8_t * stackUPtr_324;
   uint32_t stackU_320;
   int32_t stackI_31c;
   uint32_t stackArr_318 [6];

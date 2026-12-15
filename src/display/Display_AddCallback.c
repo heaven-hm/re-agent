@@ -3,7 +3,7 @@
  *
  * Name      : Display_AddCallback
  * Module    : display
- * Signature : void Display_AddCallback(uint32_t arg1,int32_t *arg2)
+ * Signature : uint32_t Display_AddCallback(uint32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "display.h"
 
-void Display_AddCallback(uint32_t arg1,int32_t *arg2)
+uint32_t Display_AddCallback(uint32_t arg1, int32_t *arg2)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   int32_t iVal2;
 
   iVal2 = 0;

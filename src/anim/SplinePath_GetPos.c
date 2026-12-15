@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_GetPos
  * Module    : anim
- * Signature : void SplinePath_GetPos(uint32_t *arg1,int32_t arg2,int32_t arg3,float arg4)
+ * Signature : uint32_t SplinePath_GetPos(uint32_t *arg1, int32_t arg2, int32_t arg3, double arg4)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void SplinePath_GetPos(uint32_t *arg1,int32_t arg2,int32_t arg3,float arg4)
+uint32_t SplinePath_GetPos(uint32_t *arg1, int32_t arg2, int32_t arg3, double arg4)
 {
   int32_t iVal1;
   float fVal2;
@@ -23,7 +23,7 @@ void SplinePath_GetPos(uint32_t *arg1,int32_t arg2,int32_t arg3,float arg4)
   float fVal4;
   float fVal5;
   int32_t iVal6;
-  double *dPtr7;
+  double * dPtr7;
   double local_18;
   double local_10;
   double local_8;
@@ -51,7 +51,7 @@ void SplinePath_GetPos(uint32_t *arg1,int32_t arg2,int32_t arg3,float arg4)
   dPtr7 = &local_18;
   for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
     *arg1 = *(uint32_t *)dPtr7;
-    dPtr7 = (double *)((int32_t)dPtr7 + 4);
+    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
     arg1 = arg1 + 1;
   }
   return;

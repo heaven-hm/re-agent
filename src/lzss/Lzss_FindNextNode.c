@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_FindNextNode
  * Module    : lzss
- * Signature : int32_t Lzss_FindNextNode(int32_t arg1,int16_t arg2)
+ * Signature : int32_t Lzss_FindNextNode(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "lzss.h"
 
-int32_t Lzss_FindNextNode(int32_t arg1,int16_t arg2)
+int32_t Lzss_FindNextNode(int32_t arg1, int32_t arg2)
 {
   int16_t sVal1;
   int16_t sVal2;

@@ -3,7 +3,7 @@
  *
  * Name      : PictureBox_Update
  * Module    : menu
- * Signature : void PictureBox_Update(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t PictureBox_Update(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void PictureBox_Update(int32_t arg1,uint32_t arg2)
+uint32_t PictureBox_Update(int32_t arg1, uint32_t arg2)
 {
   uint32_t uVal1;
   uint32_t uVal2;

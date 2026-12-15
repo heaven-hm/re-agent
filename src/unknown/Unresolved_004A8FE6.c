@@ -17,7 +17,7 @@
 
 unkbyte10 Unresolved_004A8FE6(void)
 {
-  CodePointer *cPtr1;
+  CodePointer * cPtr1;
   unkbyte10 Var2;
 
   cPtr1 = (CodePointer *)swi(6);

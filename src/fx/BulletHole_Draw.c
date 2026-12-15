@@ -3,7 +3,7 @@
  *
  * Name      : BulletHole_Draw
  * Module    : fx
- * Signature : void BulletHole_Draw(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t BulletHole_Draw(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-void BulletHole_Draw(int32_t arg1,int32_t arg2)
+uint32_t BulletHole_Draw(int32_t arg1, int32_t arg2)
 {
-  int32_t *ptrVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal1;
+  int32_t * ptrVal2;
   int32_t iVal3;
   int32_t iVal4;
   int32_t iVal5;
@@ -29,7 +29,7 @@ void BulletHole_Draw(int32_t arg1,int32_t arg2)
   if (*(char *)(arg1 + 0xe138) != '\0') {
     *(uint32_t *)(iVal3 + 0x9c) = 0;
     stackI_8 = 0;
-    if (0 < *(int32_t *)(arg1 + 0x44e8)) {
+    if (0 < *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x44e8))) {
       iVal6 = arg1 + 0x44;
       do {
         ptrVal1 = (int32_t *)(iVal6 + -0x24);
@@ -102,7 +102,7 @@ void BulletHole_Draw(int32_t arg1,int32_t arg2)
         }
         stackI_8 = stackI_8 + 1;
         iVal6 = iVal6 + 0x58;
-      } while (stackI_8 < *(int32_t *)(arg1 + 0x44e8));
+      } while (stackI_8 < *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x44e8)));
     }
     *(uint8_t *)(arg1 + 0xe138) = 0;
   }

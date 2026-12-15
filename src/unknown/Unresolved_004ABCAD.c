@@ -17,9 +17,9 @@
 
 int32_t Unresolved_004ABCAD(void)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
-  int32_t *ptrVal3;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
+  int32_t * ptrVal3;
   int32_t iVal4;
   int32_t iVal5;
   int32_t iVal6;

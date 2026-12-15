@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_AnimOrientationCB
  * Module    : anim
- * Signature : uint32_t BoneObj_AnimOrientationCB(float *arg1,int32_t *arg2,int32_t *arg3)
+ * Signature : uint32_t BoneObj_AnimOrientationCB(float *arg1, int32_t *arg2, int32_t *arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_AnimOrientationCB(float *arg1,int32_t *arg2,int32_t *arg3)
+uint32_t BoneObj_AnimOrientationCB(float *arg1, int32_t *arg2, int32_t *arg3)
 {
   float fVal1;
   int32_t iVal2;
   int32_t iVal3;
   int32_t iVal4;
-  float *fPtr5;
+  float * fPtr5;
   int32_t iVal6;
-  float *fPtr7;
-  int32_t *ptrVal8;
-  float *fPtr9;
-  float *fPtr10;
+  float * fPtr7;
+  int32_t * ptrVal8;
+  float * fPtr9;
+  float * fPtr10;
   long double fVal11;
   long double fVal12;
   float stackF_50;

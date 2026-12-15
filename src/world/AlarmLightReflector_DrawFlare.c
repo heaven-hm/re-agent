@@ -3,7 +3,7 @@
  *
  * Name      : AlarmLightReflector_DrawFlare
  * Module    : world
- * Signature : void AlarmLightReflector_DrawFlare(float arg1,float arg2)
+ * Signature : uint32_t AlarmLightReflector_DrawFlare(double arg1, double arg2)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void AlarmLightReflector_DrawFlare(float arg1,float arg2)
+uint32_t AlarmLightReflector_DrawFlare(double arg1, double arg2)
 {
   int32_t iVal1;
   float fVal2;
@@ -38,11 +38,11 @@ void AlarmLightReflector_DrawFlare(float arg1,float arg2)
   double local_8;
 
   fVal2 = arg1;
-  iVal1 = *(int32_t *)((int32_t)arg1 + 0x130);
+  iVal1 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x130));
   Model_GetPoint(&local_18,arg1,arg2);
-  local_18 = local_18 + *(double *)((int32_t)fVal2 + 0x20);
-  local_10 = local_10 + *(double *)((int32_t)fVal2 + 0x28);
-  local_8 = local_8 + *(double *)((int32_t)fVal2 + 0x30);
+  local_18 = local_18 + *(double *)(uintptr_t)(int64_t)(((int32_t)fVal2 + 0x20));
+  local_10 = local_10 + *(double *)(uintptr_t)(int64_t)(((int32_t)fVal2 + 0x28));
+  local_8 = local_8 + *(double *)(uintptr_t)(int64_t)(((int32_t)fVal2 + 0x30));
   local_20 = *(float *)(iVal1 + 0x118);
   local_1c = *(float *)(iVal1 + 0x124);
   if (0.0 < (_globalData_00bcab08 - *(double *)(iVal1 + 0x20)) * (double)*(float *)(iVal1 + 0x10c) +

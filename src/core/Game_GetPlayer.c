@@ -17,7 +17,7 @@
 
 uint32_t Game_GetPlayer(int32_t arg1)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   uint32_t uVal2;
 
   uPtr1 = *(uint32_t **)(globalData_0057babc + 0xc0 + arg1 * 4);

@@ -3,7 +3,7 @@
  *
  * Name      : Main_ParseWinInputCB
  * Module    : core
- * Signature : void Main_ParseWinInputCB(void)
+ * Signature : uint32_t Main_ParseWinInputCB(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Main_ParseWinInputCB(void)
+uint32_t Main_ParseWinInputCB(void)
 {
   AppContext_SetWinInput(1);
   return;

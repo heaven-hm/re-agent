@@ -3,7 +3,7 @@
  *
  * Name      : LevelRestart
  * Module    : core
- * Signature : void LevelRestart(void)
+ * Signature : uint32_t LevelRestart(void)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void LevelRestart(void)
+uint32_t LevelRestart(void)
 {
   uint32_t uVal1;
   int32_t iVal2;
@@ -28,7 +28,7 @@ void LevelRestart(void)
   HumanMonitor_Reset();
   LoadingScreen_Step(uVal1,1);
   iVal2 = StatusScreen_Get();
-  StatusMessageScreen_Clear(*(uint32_t *)(iVal2 + 0x4e4));
+  StatusMessageScreen_Clear(*(uint32_t *)(uintptr_t)(int64_t)((iVal2 + 0x4e4)));
   ComputerLog_Clear();
   LoadingScreen_Step(uVal1,1);
   Qtask_Update();

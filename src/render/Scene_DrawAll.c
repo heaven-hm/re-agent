@@ -3,7 +3,7 @@
  *
  * Name      : Scene_DrawAll
  * Module    : render
- * Signature : void Scene_DrawAll(void)
+ * Signature : uint32_t Scene_DrawAll(void)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "render.h"
 
-void Scene_DrawAll(void)
+uint32_t Scene_DrawAll(void)
 {
-  uint32_t *uPtr1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr1;
+  uint32_t * uPtr2;
   int32_t iVal3;
-  uint32_t *uPtr4;
-  uint32_t *uPtr5;
+  uint32_t * uPtr4;
+  uint32_t * uPtr5;
 
   TransContext_Invalidate();
   uPtr4 = (uint32_t *)*globalData_00684100;

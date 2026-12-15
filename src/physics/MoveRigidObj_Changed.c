@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Changed
  * Module    : physics
- * Signature : void MoveRigidObj_Changed(int32_t arg1,char *arg2)
+ * Signature : uint32_t MoveRigidObj_Changed(int32_t arg1, char *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "physics.h"
 
-void MoveRigidObj_Changed(int32_t arg1,char *arg2)
+uint32_t MoveRigidObj_Changed(int32_t arg1, char *arg2)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   char cVal2;
   uint32_t uVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  float *fPtr6;
-  uint32_t *uPtr7;
-  uint32_t *uPtr8;
-  uint32_t *uPtr9;
-  uint32_t *uPtr10;
+  float * fPtr6;
+  uint32_t * uPtr7;
+  uint32_t * uPtr8;
+  uint32_t * uPtr9;
+  uint32_t * uPtr10;
   int32_t stackI_4;
 
   stackI_4 = 1;
@@ -75,7 +75,7 @@ void MoveRigidObj_Changed(int32_t arg1,char *arg2)
         (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr9[7]])(uPtr9,0);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr9 = (uint32_t *)(&globalData_00afa6e0)[globalData_00afa7e0];
+      uPtr9 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
     } while (uPtr9 != (uint32_t *)0x0);
   }
   VarString_Bind(arg1 + 0x1b4,arg1);

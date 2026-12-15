@@ -3,7 +3,7 @@
  *
  * Name      : Light_Add
  * Module    : light
- * Signature : void Light_Add(uint32_t *arg1,uint32_t *arg2,uint32_t *arg3,uint8_t arg4, uint8_t arg5)
+ * Signature : uint32_t Light_Add(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "light.h"
 
-void Light_Add(uint32_t *arg1,uint32_t *arg2,uint32_t *arg3,uint8_t arg4, uint8_t arg5)
+uint32_t Light_Add(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
 
-  uPtr1 = (uint32_t *)(*(int32_t *)(globalData_00b041e4 + globalData_00b041e8 * 4) * globalData_00b041f0 + globalData_00b041e0);
+  uPtr1 = (uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00b041e4 + globalData_00b041e8 * 4) * globalData_00b041f0 + globalData_00b041e0));
   *(int32_t *)(globalData_00b041f4 + (int32_t)uPtr1) = globalData_00b041e8;
   globalData_00b041e8 = globalData_00b041e8 + 1;
   *uPtr1 = *arg1;

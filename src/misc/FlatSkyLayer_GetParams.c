@@ -3,7 +3,7 @@
  *
  * Name      : FlatSkyLayer_GetParams
  * Module    : misc
- * Signature : void FlatSkyLayer_GetParams(uint32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t FlatSkyLayer_GetParams(uint32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void FlatSkyLayer_GetParams(uint32_t arg1,uint32_t *arg2)
+uint32_t FlatSkyLayer_GetParams(uint32_t arg1, uint32_t *arg2)
 {
   *arg2 = globalData_00ba1fe0;
   return;

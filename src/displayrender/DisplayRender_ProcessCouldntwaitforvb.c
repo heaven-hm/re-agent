@@ -3,7 +3,7 @@
  *
  * Name      : DisplayRender_ProcessCouldntwaitforvb
  * Module    : displayrender
- * Signature : void DisplayRender_ProcessCouldntwaitforvb(void)
+ * Signature : uint32_t DisplayRender_ProcessCouldntwaitforvb(void)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "displayrender.h"
 
-void DisplayRender_ProcessCouldntwaitforvb(void)
+uint32_t DisplayRender_ProcessCouldntwaitforvb(void)
 {
   int32_t iVal1;
   uint32_t uVal2;

@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_TraceVertices
  * Module    : render
- * Signature : void Dirlight_TraceVertices(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t Dirlight_TraceVertices(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "render.h"
 
-void Dirlight_TraceVertices(int32_t arg1,int32_t *arg2)
+uint32_t Dirlight_TraceVertices(int32_t arg1, int32_t *arg2)
 {
-  float *fPtr1;
+  float * fPtr1;
   int32_t iVal2;
-  float *fPtr3;
-  float *fPtr4;
+  float * fPtr3;
+  float * fPtr4;
   float fVal5;
   float fVal6;
   float fVal7;
-  uint32_t *uPtr8;
+  uint32_t * uPtr8;
   uint32_t uVal9;
-  int32_t *ptrVal10;
+  int32_t * ptrVal10;
   int32_t iVal11;
   uint32_t uVal12;
   int32_t iVal13;
   int32_t iVal14;
-  float *fPtr15;
-  double *dPtr16;
+  float * fPtr15;
+  double * dPtr16;
   float fVal17;
-  double *dPtr18;
-  float *fPtr19;
+  double * dPtr18;
+  float * fPtr19;
   float stackF_15c;
   float stackF_158;
   float stackF_154;
@@ -46,18 +46,18 @@ void Dirlight_TraceVertices(int32_t arg1,int32_t *arg2)
   int32_t stackI_140;
   float stackF_13c;
   float stackF_138;
-  float *stackFPtr_134;
-  float *stackFPtr_130;
+  float * stackFPtr_134;
+  float * stackFPtr_130;
   int32_t stackI_12c;
   float stackF_128;
-  float *stackFPtr_124;
-  float *stackFPtr_120;
+  float * stackFPtr_124;
+  float * stackFPtr_120;
   int32_t stackI_11c;
-  float *stackFPtr_118;
+  float * stackFPtr_118;
   int32_t stackI_114;
-  float *stackFPtr_110;
-  uint32_t *stackUPtr_10c;
-  float *stackFPtr_108;
+  float * stackFPtr_110;
+  uint32_t * stackUPtr_10c;
+  float * stackFPtr_108;
   double stackD_104;
   double stackD_fc;
   double stackD_f4;
@@ -73,7 +73,7 @@ void Dirlight_TraceVertices(int32_t arg1,int32_t *arg2)
   float stackF_c8;
   float stackF_c4;
   float stackF_c0;
-  uint32_t *stackUPtr_bc;
+  uint32_t * stackUPtr_bc;
   float stackF_b8;
   float stackF_b4;
   float afStack_b0 [4];
@@ -165,8 +165,8 @@ void Dirlight_TraceVertices(int32_t arg1,int32_t *arg2)
     dPtr18 = &stackD_a0;
     for (iVal11 = 6; iVal11 != 0; iVal11 = iVal11 + -1) {
       *(uint32_t *)dPtr18 = *(uint32_t *)dPtr16;
-      dPtr16 = (double *)((int32_t)dPtr16 + 4);
-      dPtr18 = (double *)((int32_t)dPtr18 + 4);
+      dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
+      dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
     }
     stackF_15c = stackF_15c * fVal17;
     stackF_158 = stackF_158 * fVal17;
@@ -212,8 +212,8 @@ void Dirlight_TraceVertices(int32_t arg1,int32_t *arg2)
       dPtr18 = &stackD_104;
       for (iVal11 = 6; iVal11 != 0; iVal11 = iVal11 + -1) {
         *(uint32_t *)dPtr18 = *(uint32_t *)dPtr16;
-        dPtr16 = (double *)((int32_t)dPtr16 + 4);
-        dPtr18 = (double *)((int32_t)dPtr18 + 4);
+        dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
+        dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
       }
       Hemicube_DrawLightmapSet
                 (stackI_114,&stackD_7c,&stackF_28,stackI_11c,stackFPtr_110,iVal13,iVal13,stackF_13c,
@@ -228,7 +228,7 @@ void Dirlight_TraceVertices(int32_t arg1,int32_t *arg2)
           stackI_cc = stackI_11c - (int32_t)fPtr15;
           stackFPtr_130 = stackFPtr_118;
           do {
-            fVal17 = *(float *)(stackI_cc + (int32_t)stackFPtr_130);
+            fVal17 = *(float *)(uintptr_t)(int64_t)((stackI_cc + (int32_t)stackFPtr_130));
             if (fVal17 != -NAN) {
               fVal5 = *stackFPtr_130 - 40.96;
               stackF_150 = fVal5 * stackF_15c;
@@ -236,8 +236,8 @@ void Dirlight_TraceVertices(int32_t arg1,int32_t *arg2)
               dPtr18 = &stackD_40;
               for (iVal11 = 6; iVal11 != 0; iVal11 = iVal11 + -1) {
                 *(uint32_t *)dPtr18 = *(uint32_t *)dPtr16;
-                dPtr16 = (double *)((int32_t)dPtr16 + 4);
-                dPtr18 = (double *)((int32_t)dPtr18 + 4);
+                dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
+                dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
               }
               stackF_14c = stackF_158 * fVal5;
               stackF_148 = stackF_154;
@@ -263,7 +263,7 @@ void Dirlight_TraceVertices(int32_t arg1,int32_t *arg2)
 label_00525c05:
             fVal17 = (float)stackD_104;
             stackFPtr_130 = stackFPtr_130 + 1;
-            stackFPtr_134 = (float *)((int32_t)stackFPtr_134 + -1);
+            stackFPtr_134 = (float *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_134 + -1));
             stackD_104 = (double)(stackF_e8 + fVal17);
             fVal5 = (float)stackD_fc;
             stackD_fc = (double)(stackF_e4 + fVal5);
@@ -291,12 +291,12 @@ label_00525c05:
         stackFPtr_108 = (float *)iVal13;
         do {
           fPtr15 = fPtr1 + (stackU_144 - 1);
-          stackFPtr_118 = (float *)(4 - (int32_t)fPtr1);
+          stackFPtr_118 = (float *)(uintptr_t)(int64_t)((4 - (int32_t)fPtr1));
           stackI_cc = stackI_11c - (int32_t)stackFPtr_110;
           stackFPtr_130 = (float *)stackI_12c;
           stackFPtr_134 = stackFPtr_120;
           do {
-            stackF_138 = *(float *)((int32_t)stackFPtr_134 + stackI_cc);
+            stackF_138 = *(float *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_134 + stackI_cc));
             if (stackF_138 != -NAN) {
               fVal17 = *stackFPtr_134 - 40.96;
               stackF_150 = fVal17 * stackF_15c;
@@ -304,8 +304,8 @@ label_00525c05:
               dPtr18 = &stackD_58;
               for (iVal11 = 6; iVal11 != 0; iVal11 = iVal11 + -1) {
                 *(uint32_t *)dPtr18 = *(uint32_t *)dPtr16;
-                dPtr16 = (double *)((int32_t)dPtr16 + 4);
-                dPtr18 = (double *)((int32_t)dPtr18 + 4);
+                dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
+                dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
               }
               stackF_14c = stackF_158 * fVal17;
               stackF_148 = stackF_154;
@@ -321,8 +321,8 @@ label_00525c05:
                     goto label_00525e5d;
                   }
                 }
-                *(float *)((int32_t)stackFPtr_118 + (int32_t)fPtr15 + (int32_t)fPtr1) = stackF_138;
-                *(float *)((int32_t)stackFPtr_118 + (int32_t)fPtr15 + (int32_t)stackFPtr_124) =
+                *(float *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_118 + (int32_t)fPtr15 + (int32_t)fPtr1)) = stackF_138;
+                *(float *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_118 + (int32_t)fPtr15 + (int32_t)stackFPtr_124)) =
                      afStack_b0[0] * stackF_b8;
                 stackU_144 = stackU_144 + 1;
                 fPtr15 = fPtr15 + 1;
@@ -331,7 +331,7 @@ label_00525c05:
 label_00525e5d:
             fVal17 = (float)stackD_104;
             stackFPtr_134 = stackFPtr_134 + 1;
-            stackFPtr_130 = (float *)((int32_t)stackFPtr_130 + -1);
+            stackFPtr_130 = (float *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_130 + -1));
             stackD_104 = (double)(stackF_e8 + fVal17);
             fVal5 = (float)stackD_fc;
             stackD_fc = (double)(stackF_e4 + fVal5);
@@ -340,7 +340,7 @@ label_00525e5d:
           } while (stackFPtr_130 != (float *)0x0);
           stackD_104 = (double)(stackF_dc + stackF_e8 + fVal17);
           stackFPtr_120 = stackFPtr_120 + stackI_12c;
-          stackFPtr_108 = (float *)((int32_t)stackFPtr_108 + -1);
+          stackFPtr_108 = (float *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_108 + -1));
           stackD_fc = (double)(stackF_d8 + stackF_e4 + fVal5);
           stackD_f4 = (double)(stackF_d4 + stackF_e0 + fVal6);
         } while (stackFPtr_108 != (float *)0x0);
@@ -352,12 +352,12 @@ label_00525e5d:
       stackI_140 = stackI_140 + 1;
     } while (stackI_140 < 5);
     if (0 < (int32_t)stackU_144) {
-      stackFPtr_130 = (float *)((int32_t)fPtr1 - (int32_t)stackFPtr_124);
+      stackFPtr_130 = (float *)(uintptr_t)(int64_t)(((int32_t)fPtr1 - (int32_t)stackFPtr_124));
       stackFPtr_134 = (float *)stackU_144;
       fPtr15 = stackFPtr_124;
       do {
-        fPtr19 = *(float **)(arg2[3] + *(int32_t *)((int32_t)stackFPtr_130 + (int32_t)fPtr15) * 4);
-        fPtr3 = *(float **)(arg2[5] + *(int32_t *)((int32_t)stackFPtr_130 + (int32_t)fPtr15) * 4);
+        fPtr19 = *(float **)(uintptr_t)(int64_t)((arg2[3] + *(int32_t *)((int32_t)stackFPtr_130 + (int32_t)fPtr15) * 4));
+        fPtr3 = *(float **)(uintptr_t)(int64_t)((arg2[5] + *(int32_t *)((int32_t)stackFPtr_130 + (int32_t)fPtr15) * 4));
         if (0.0 < *fPtr19) {
           fPtr4 = *(float **)(*(int32_t *)(stackI_114 + 0x88) + 0x24);
           fVal17 = *(float *)(*(int32_t *)(arg2[6] + 0x88) + 8);
@@ -374,7 +374,7 @@ label_00525e5d:
           }
         }
         fPtr15 = fPtr15 + 1;
-        stackFPtr_134 = (float *)((int32_t)stackFPtr_134 - 1);
+        stackFPtr_134 = (float *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_134 - 1));
       } while (stackFPtr_134 != (float *)0x0);
       stackFPtr_134 = (float *)0x0;
     }
@@ -398,8 +398,8 @@ label_00525e5d:
       }
       for (iVal11 = 0; iVal11 != 0; iVal11 = iVal11 + -1) {
         *(uint8_t *)fPtr19 = *(uint8_t *)fPtr15;
-        fPtr15 = (float *)((int32_t)fPtr15 + 1);
-        fPtr19 = (float *)((int32_t)fPtr19 + 1);
+        fPtr15 = (float *)(uintptr_t)(int64_t)(((int32_t)fPtr15 + 1));
+        fPtr19 = (float *)(uintptr_t)(int64_t)(((int32_t)fPtr19 + 1));
       }
       fPtr15 = stackFPtr_124;
       fPtr19 = (float *)*stackUPtr_10c;
@@ -410,8 +410,8 @@ label_00525e5d:
       }
       for (iVal11 = 0; iVal11 != 0; iVal11 = iVal11 + -1) {
         *(uint8_t *)fPtr19 = *(uint8_t *)fPtr15;
-        fPtr15 = (float *)((int32_t)fPtr15 + 1);
-        fPtr19 = (float *)((int32_t)fPtr19 + 1);
+        fPtr15 = (float *)(uintptr_t)(int64_t)(((int32_t)fPtr15 + 1));
+        fPtr19 = (float *)(uintptr_t)(int64_t)(((int32_t)fPtr19 + 1));
       }
     }
     stackUPtr_10c[2] = stackU_144;

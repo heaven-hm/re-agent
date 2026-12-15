@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_Update
  * Module    : render
- * Signature : void Dirlight_Update(int32_t arg1)
+ * Signature : uint32_t Dirlight_Update(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.714, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "render.h"
 
-void Dirlight_Update(int32_t arg1)
+uint32_t Dirlight_Update(int32_t arg1)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
   float fVal3;
   float fVal4;
-  float *fPtr5;
+  float * fPtr5;
   float fVal6;
   float fVal7;
   int32_t iVal8;
   int32_t iVal9;
   uint32_t uVal10;
-  uint32_t *uPtr11;
+  uint32_t * uPtr11;
   uint32_t uVal14;
   uint32_t uVal12;
   uint32_t uVal13;
@@ -35,7 +35,7 @@ void Dirlight_Update(int32_t arg1)
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   int32_t iVal15;
-  uint32_t *uPtr16;
+  uint32_t * uPtr16;
   long double fVal17;
   float local_34;
   float local_30;

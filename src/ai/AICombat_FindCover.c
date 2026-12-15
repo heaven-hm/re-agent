@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_FindCover
  * Module    : ai
- * Signature : void AICombat_FindCover(void)
+ * Signature : uint32_t AICombat_FindCover(void)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,22 @@
  */
 #include "ai.h"
 
-void AICombat_FindCover(void)
+uint32_t AICombat_FindCover(void)
 {
+  uint32_t register0x00000010;
   char cVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   int32_t iVal7;
   int32_t iStack00000004;
-  int32_t *piStack00000008;
+  int32_t * piStack00000008;
   int32_t iStack0000000c;
-  int32_t *piStack00000010;
+  int32_t * piStack00000010;
   uint32_t uStack0000002c;
-  uint32_t *inStack00001430;
+  uint32_t * inStack00001430;
   int32_t inStack00001434;
   int32_t inStack0000143c;
   int32_t aiStack_7ffffffc [536870907];
@@ -49,7 +50,7 @@ void AICombat_FindCover(void)
   }
   HumanAI_GetTargetPos();
   globalData_005c8bb4 = *ptrVal2;
-  globalData_005c8bac = *(uint32_t *)(inStack00001434 + 0x3e2c);
+  globalData_005c8bac = *(uint32_t *)(uintptr_t)(int64_t)((inStack00001434 + 0x3e2c));
   cVal1 = AICombat_TryNode();
   if (cVal1 != '\0') {
     *inStack00001430 = ptrVal2;

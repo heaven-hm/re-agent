@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_AlphaBlendOff
  * Module    : d3d
- * Signature : void Direct3DRender_AlphaBlendOff(void)
+ * Signature : uint32_t Direct3DRender_AlphaBlendOff(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "d3d.h"
 
-void Direct3DRender_AlphaBlendOff(void)
+uint32_t Direct3DRender_AlphaBlendOff(void)
 {
   (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x1b,0);
   return;

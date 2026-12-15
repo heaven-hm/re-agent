@@ -3,7 +3,7 @@
  *
  * Name      : Grenade_RunHandler
  * Module    : weapon
- * Signature : void Grenade_RunHandler(int32_t arg1)
+ * Signature : uint32_t Grenade_RunHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "weapon.h"
 
-void Grenade_RunHandler(int32_t arg1)
+uint32_t Grenade_RunHandler(int32_t arg1)
 {
   int32_t iVal1;
   int32_t iVal2;
-  uint32_t *uPtr3;
-  int32_t *ptrVal4;
+  uint32_t * uPtr3;
+  int32_t * ptrVal4;
   uint32_t uVal5;
   uint32_t uVal6;
-  uint32_t *uPtr7;
+  uint32_t * uPtr7;
   float fVal8;
   float fVal9;
   int32_t aiStack_80 [2];
@@ -65,7 +65,7 @@ void Grenade_RunHandler(int32_t arg1)
   uVal5 = Game_GetWorld(stackArr_70,iVal1,1,aiStack_80,uVal5);
   Coll_DropPoints(uVal5);
   if ((*(int32_t *)(arg1 + 0x730) == 0) ||
-     (uPtr3 = *(uint32_t **)(*(int32_t *)(arg1 + 0x730) + 0x6e0), uPtr3 == (uint32_t *)0x0)) {
+     (uPtr3 = *(uint32_t **)(uintptr_t)(int64_t)((*(int32_t *)(arg1 + 0x730) + 0x6e0)), uPtr3 == (uint32_t *)0x0)) {
     iVal2 = *(int32_t *)(iVal2 + 4);
     if (iVal2 != 0) {
       if (iVal2 == 1) {

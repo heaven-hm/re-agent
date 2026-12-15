@@ -13,13 +13,13 @@
 extern "C" {
 #endif
 
-uint32_t Screen_GetDrawEvent(void);
-uint32_t Screen_GetFrame(void);
-uint16_t Screen_GetType(void);
-void Screen_Init(void);
-void Screen_New(uint32_t arg1);
-uint32_t Screen_RequestMode(uint32_t *arg1,uint8_t arg2);
-void Screen_Shutdown(void);
+uint32_t Screen_GetDrawEvent();
+uint32_t Screen_GetFrame();
+uint16_t Screen_GetType();
+uint32_t Screen_Init();
+uint32_t Screen_New();
+uint32_t Screen_RequestMode();
+uint32_t Screen_Shutdown();
 
 #ifdef __cplusplus
 }

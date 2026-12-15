@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_FillMagicRefs
  * Module    : object
- * Signature : void SectorObject_FillMagicRefs(int32_t *arg1,int32_t arg2,int32_t *arg3,uint32_t arg4)
+ * Signature : uint32_t SectorObject_FillMagicRefs(int32_t *arg1, int32_t arg2, int32_t *arg3, uint32_t arg4)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "object.h"
 
-void SectorObject_FillMagicRefs(int32_t *arg1,int32_t arg2,int32_t *arg3,uint32_t arg4)
+uint32_t SectorObject_FillMagicRefs(int32_t *arg1, int32_t arg2, int32_t *arg3, uint32_t arg4)
 {
-  uint32_t *uPtr1;
-  int32_t *ptrVal2;
+  uint32_t * uPtr1;
+  int32_t * ptrVal2;
   char cVal3;
   uint32_t uVal4;
   int32_t iVal5;
@@ -52,8 +52,7 @@ void SectorObject_FillMagicRefs(int32_t *arg1,int32_t arg2,int32_t *arg3,uint32_
           arg3 = arg3 + 1;
         } while (iVal5 < *(int16_t *)(uPtr1 + 0xf));
       }
-      SectorObject_FillMagicRefs
-                (arg1,arg2,-(uint32_t)(*(int32_t *)ptrVal2[2] != 0) & (uint32_t)ptrVal2[2],arg4);
+      ((uint32_t (*)())SectorObject_FillMagicRefs)(arg1,arg2,-(uint32_t)(*(int32_t *)ptrVal2[2] != 0) & (uint32_t)ptrVal2[2],arg4);
     }
     ptrVal2 = (int32_t *)*ptrVal2;
     if (ptrVal2 == (int32_t *)0x0) break;

@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_AddItems
  * Module    : menu
- * Signature : void MenuManager_AddItems(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t MenuManager_AddItems(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "menu.h"
 
-void MenuManager_AddItems(int32_t arg1,int32_t arg2)
+uint32_t MenuManager_AddItems(int32_t arg1, int32_t arg2)
 {
   char cVal1;
   uint32_t uVal2;
-  int32_t *ptrVal3;
+  int32_t * ptrVal3;
 
   uVal2 = MenuWindow_GetType();
   cVal1 = TaskType_IsA(*(uint16_t *)(arg2 + 0x1c),uVal2);
@@ -31,7 +31,7 @@ void MenuManager_AddItems(int32_t arg1,int32_t arg2)
   ptrVal3 = *(int32_t **)(arg2 + 8);
   if ((*ptrVal3 != 0) && (ptrVal3 != (int32_t *)0x0)) {
     while( true ) {
-      MenuManager_AddItems(arg1,ptrVal3);
+      ((uint32_t (*)())MenuManager_AddItems)(arg1,ptrVal3);
       ptrVal3 = (int32_t *)*ptrVal3;
       if (ptrVal3 == (int32_t *)0x0) break;
       if (*ptrVal3 == 0) {

@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_MountEnter
  * Module    : human
- * Signature : void Soldier_MountEnter(int32_t arg1,float arg2)
+ * Signature : uint32_t Soldier_MountEnter(int32_t arg1, double arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void Soldier_MountEnter(int32_t arg1,float arg2)
+uint32_t Soldier_MountEnter(int32_t arg1, double arg2)
 {
   float fVal1;
   uint32_t uVal2;
@@ -32,10 +32,10 @@ void Soldier_MountEnter(int32_t arg1,float arg2)
 
   fVal1 = arg2;
   uVal2 = Human_GetClimbObject(arg2);
-  *(uint8_t *)((int32_t)fVal1 + 0x696) = 0;
+  *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x696)) = 0;
   Obj_GetUsePoint(uVal2,&stackD_58,stackArr_28);
-  stackU_48 = *(uint32_t *)((int32_t)fVal1 + 0x30);
-  stackU_44 = *(uint32_t *)((int32_t)fVal1 + 0x34);
+  stackU_48 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x30));
+  stackU_44 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x34));
   stackD_38 = (double)(stackF_18 * 2867.2);
   stackD_58 = (double)(stackF_24 * 2867.2 + (float)stackD_58);
   stackD_50 = stackD_38 + stackD_50;
@@ -44,8 +44,8 @@ void Soldier_MountEnter(int32_t arg1,float arg2)
   arg2 = arg2 + 3.1415927;
   Human_SetYaw(fVal1,arg2);
   Human_PlayAnim(fVal1,0x1f,0,0);
-  HumanView_ClearAngles(*(uint32_t *)((int32_t)fVal1 + 0x4ec));
-  HumanView_LockPitch(*(uint32_t *)((int32_t)fVal1 + 0x4ec));
+  HumanView_ClearAngles(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x4ec)));
+  HumanView_LockPitch(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x4ec)));
   Human_FreezeView(fVal1);
   Human_SetPlatform(fVal1,uVal2);
   *(CodePointer **)(arg1 + 0x14) = Soldier_MountRun;

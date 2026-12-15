@@ -3,7 +3,7 @@
  *
  * Name      : Mouse_Close
  * Module    : misc
- * Signature : void Mouse_Close(void)
+ * Signature : uint32_t Mouse_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Mouse_Close(void)
+uint32_t Mouse_Close(void)
 {
   if (globalData_005c8e14 != (int32_t *)0x0) {
     if (globalData_005c8e1c != (int32_t *)0x0) {

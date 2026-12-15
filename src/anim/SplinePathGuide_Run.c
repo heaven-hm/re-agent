@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathGuide_Run
  * Module    : anim
- * Signature : void SplinePathGuide_Run(int32_t arg1)
+ * Signature : uint32_t SplinePathGuide_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void SplinePathGuide_Run(int32_t arg1)
+uint32_t SplinePathGuide_Run(int32_t arg1)
 {
   float fVal1;
   float fVal2;
@@ -28,8 +28,8 @@ void SplinePathGuide_Run(int32_t arg1)
   int32_t iVal9;
   int32_t iVal10;
   int32_t iVal11;
-  uint32_t *uPtr12;
-  double *dPtr13;
+  uint32_t * uPtr12;
+  double * dPtr13;
   long double fVal14;
   float stackF_3c;
   float stackF_38;
@@ -93,7 +93,7 @@ void SplinePathGuide_Run(int32_t arg1)
       for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
         *(uint32_t *)dPtr13 = *uPtr12;
         uPtr12 = uPtr12 + 1;
-        dPtr13 = (double *)((int32_t)dPtr13 + 4);
+        dPtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr13 + 4));
       }
       stackF_3c = (float)((long double)stackD_30 - (long double)*(double *)(iVal10 + 0x20));
       stackF_38 = (float)((long double)stackD_28 - (long double)*(double *)(iVal10 + 0x28));

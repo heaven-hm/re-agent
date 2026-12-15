@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_GetWorldVertex
  * Module    : render
- * Signature : void Mesh3D_GetWorldVertex(double *arg1,int32_t arg2,int32_t arg3)
+ * Signature : uint32_t Mesh3D_GetWorldVertex(double *arg1, int32_t arg2, int32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-void Mesh3D_GetWorldVertex(double *arg1,int32_t arg2,int32_t arg3)
+uint32_t Mesh3D_GetWorldVertex(double *arg1, int32_t arg2, int32_t arg3)
 {
   float fVal1;
   float fVal2;
@@ -26,7 +26,7 @@ void Mesh3D_GetWorldVertex(double *arg1,int32_t arg2,int32_t arg3)
   float fVal7;
   float fVal8;
   float fVal9;
-  float *fPtr10;
+  float * fPtr10;
 
   if (*(int32_t **)(arg2 + 0x6c) != (int32_t *)0x0) {
     fPtr10 = (float *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(**(int32_t **)(arg2 + 0x6c) + 0xc) + 0xc) + 0x88)

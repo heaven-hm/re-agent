@@ -17,7 +17,7 @@
 
 int32_t NodeCriteria_Register(uint32_t arg1)
 {
-  char *cPtr1;
+  char * cPtr1;
   int32_t iVal2;
   int32_t iVal3;
 

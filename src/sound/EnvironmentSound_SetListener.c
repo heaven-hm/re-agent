@@ -3,7 +3,7 @@
  *
  * Name      : EnvironmentSound_SetListener
  * Module    : sound
- * Signature : void EnvironmentSound_SetListener(uint32_t arg1)
+ * Signature : uint32_t EnvironmentSound_SetListener(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void EnvironmentSound_SetListener(uint32_t arg1)
+uint32_t EnvironmentSound_SetListener(uint32_t arg1)
 {
   globalData_0057bdac = arg1;
   return;

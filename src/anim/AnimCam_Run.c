@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Run
  * Module    : anim
- * Signature : void AnimCam_Run(int32_t arg1)
+ * Signature : uint32_t AnimCam_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "anim.h"
 
-void AnimCam_Run(int32_t arg1)
+uint32_t AnimCam_Run(int32_t arg1)
 {
   if ((globalData_00c28c9b & 0x80) != 0) {
     *(uint8_t *)(arg1 + 0x19f) = 0;

@@ -3,7 +3,7 @@
  *
  * Name      : Flow_FocusChanged
  * Module    : core
- * Signature : void Flow_FocusChanged(int32_t arg1)
+ * Signature : uint32_t Flow_FocusChanged(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Flow_FocusChanged(int32_t arg1)
+uint32_t Flow_FocusChanged(int32_t arg1)
 {
   if (arg1 == 0) {
     Flow_PauseBegin();

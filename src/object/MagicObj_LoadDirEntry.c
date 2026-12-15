@@ -3,7 +3,7 @@
  *
  * Name      : MagicObj_LoadDirEntry
  * Module    : object
- * Signature : void MagicObj_LoadDirEntry(uint32_t *arg1)
+ * Signature : uint32_t MagicObj_LoadDirEntry(uint32_t *arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "object.h"
 
-void MagicObj_LoadDirEntry(uint32_t *arg1)
+uint32_t MagicObj_LoadDirEntry(uint32_t *arg1)
 {
   char cVal1;
-  char *cPtr2;
+  char * cPtr2;
   int32_t iVal3;
   uint32_t uVal4;
   uint32_t uVal5;
-  uint8_t **_Str2;
-  uint8_t **uPtrPtr6;
-  char *cPtr7;
+  uint8_t ** _Str2;
+  uint8_t ** uPtrPtr6;
+  char * cPtr7;
 
   if (*(char *)(arg1 + 2) == '\0') {
     iVal3 = AppContext_GetQvmOnly();

@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpAssign
  * Module    : qtask
- * Signature : void Qvm_OpAssign(int32_t arg1)
+ * Signature : uint32_t Qvm_OpAssign(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "qtask.h"
 
-void Qvm_OpAssign(int32_t arg1)
+uint32_t Qvm_OpAssign(int32_t arg1)
 {
   int32_t iVal1;
   uint32_t uVal2;
   int32_t iVal3;
   float stackF_18;
-  int32_t *piStack_14;
-  char *stackCPtr_10;
+  int32_t * piStack_14;
+  char * stackCPtr_10;
   uint8_t stackArr_c [4];
   int64_t lStack_8;
 
@@ -60,7 +60,7 @@ void Qvm_OpAssign(int32_t arg1)
       }
       else {
         if (uVal2 != 2) goto label_004bdc14;
-        igi_subpiece32((const void *)&(lStack_8), 0) = (int32_t)(int64_t)ROUND(stackF_18);
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(lStack_8))){(const void *)&(lStack_8)}), 0, (int32_t)(int64_t)ROUND(stackF_18));
         *(int32_t *)piStack_14[6] = (int32_t)lStack_8;
         lStack_8 = (int64_t)ROUND(stackF_18);
         iVal3 = (int32_t)lStack_8;

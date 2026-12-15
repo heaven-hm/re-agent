@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Processpickloopend
  * Module    : human
- * Signature : void HumanPlayer_Processpickloopend(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t HumanPlayer_Processpickloopend(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.438, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void HumanPlayer_Processpickloopend(int32_t arg1,int32_t arg2)
+uint32_t HumanPlayer_Processpickloopend(int32_t arg1, int32_t arg2)
 {
-  CodePointer *cPtr1;
+  CodePointer * cPtr1;
   bool bVal2;
   uint32_t uVal3;
   int32_t iVal4;

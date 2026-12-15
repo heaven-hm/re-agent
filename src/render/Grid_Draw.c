@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Draw
  * Module    : render
- * Signature : void Grid_Draw(int32_t *arg1,float arg2,float arg3,uint32_t arg4,uint32_t arg5, uint32_t arg6,uint32_t arg7,uint32_t arg8,uint32_t arg9, uint32_t arg10)
+ * Signature : uint32_t Grid_Draw(int32_t *arg1, double arg2, double arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "render.h"
 
-void Grid_Draw(int32_t *arg1,float arg2,float arg3,uint32_t arg4,uint32_t arg5, uint32_t arg6,uint32_t arg7,uint32_t arg8,uint32_t arg9, uint32_t arg10)
+uint32_t Grid_Draw(int32_t *arg1, double arg2, double arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10)
 {
   char cVal1;
   int32_t iVal2;
   uint32_t uVal3;
-  int32_t *ptrVal4;
+  int32_t * ptrVal4;
   int32_t iVal5;
   int32_t iVal6;
   int32_t iVal7;
@@ -40,24 +40,24 @@ void Grid_Draw(int32_t *arg1,float arg2,float arg3,uint32_t arg4,uint32_t arg5, 
       do {
         if ((arg9 & 0x80) == 0) {
           if ((arg9 & 0x100) == 0) {
-            arg1 = (int32_t *)arg2;
+            arg1 = (int32_t *)(uintptr_t)(int64_t)(arg2);
           }
           else {
-            arg1 = (int32_t *)(arg2 - (float)(int32_t)*(int16_t *)(ptrVal4[3] + local_18 * 2));
+            arg1 = (int32_t *)(uintptr_t)(int64_t)((arg2 - (float)(int32_t)*(int16_t *)(ptrVal4[3] + local_18 * 2)));
           }
         }
         else {
-          arg1 = (int32_t *)(arg2 - (float)((int32_t)*(int16_t *)(ptrVal4[3] + local_18 * 2) / 2));
+          arg1 = (int32_t *)(uintptr_t)(int64_t)((arg2 - (float)((int32_t)*(int16_t *)(ptrVal4[3] + local_18 * 2) / 2)));
         }
         local_1c = 0;
         if (0 < (int16_t)ptrVal4[1]) {
           do {
-            cVal1 = *(char *)((int32_t)arg3 + 0x10 + (int32_t)ptrVal4);
+            cVal1 = *(char *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x10 + (int32_t)ptrVal4));
             if (cVal1 != '\0') {
               QVertex_DrawFrame(iVal2,arg1,local_20,arg4,arg5,arg6,arg7,arg8,
                                 cVal1 + -1,arg9,arg10);
             }
-            arg1 = (int32_t *)((float)iVal5 + (float)arg1);
+            arg1 = (int32_t *)(uintptr_t)(int64_t)(((float)iVal5 + igi_pointer_float(arg1)));
             arg3 = (float)((int32_t)arg3 + 1);
             local_1c = local_1c + 1;
           } while (local_1c < (int16_t)ptrVal4[1]);
@@ -76,19 +76,19 @@ void Grid_Draw(int32_t *arg1,float arg2,float arg3,uint32_t arg4,uint32_t arg5, 
       do {
         if ((arg9 & 0x80) == 0) {
           if ((arg9 & 0x100) == 0) {
-            arg1 = (int32_t *)arg2;
+            arg1 = (int32_t *)(uintptr_t)(int64_t)(arg2);
           }
           else {
-            arg1 = (int32_t *)(arg2 - (float)(int32_t)*(int16_t *)(ptrVal4[3] + local_18 * 2));
+            arg1 = (int32_t *)(uintptr_t)(int64_t)((arg2 - (float)(int32_t)*(int16_t *)(ptrVal4[3] + local_18 * 2)));
           }
         }
         else {
-          arg1 = (int32_t *)(arg2 - (float)((int32_t)*(int16_t *)(ptrVal4[3] + local_18 * 2) / 2));
+          arg1 = (int32_t *)(uintptr_t)(int64_t)((arg2 - (float)((int32_t)*(int16_t *)(ptrVal4[3] + local_18 * 2) / 2)));
         }
         local_1c = 0;
         if (0 < (int16_t)ptrVal4[1]) {
           do {
-            cVal1 = *(char *)((int32_t)arg3 + 0x10 + (int32_t)ptrVal4);
+            cVal1 = *(char *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x10 + (int32_t)ptrVal4));
             iVal7 = iVal5;
             if (cVal1 != '\0') {
               uVal3 = (uint32_t)(uint8_t)(cVal1 - 1);
@@ -96,7 +96,7 @@ void Grid_Draw(int32_t *arg1,float arg2,float arg3,uint32_t arg4,uint32_t arg5, 
                                 ,arg9,arg10);
               iVal7 = (int32_t)*(int16_t *)(*(int32_t *)(iVal2 + 8) + 0x10 + uVal3 * 0x24);
             }
-            arg1 = (int32_t *)((float)iVal7 + (float)arg1);
+            arg1 = (int32_t *)(uintptr_t)(int64_t)(((float)iVal7 + igi_pointer_float(arg1)));
             arg3 = (float)((int32_t)arg3 + 1);
             local_1c = local_1c + 1;
           } while (local_1c < (int16_t)ptrVal4[1]);

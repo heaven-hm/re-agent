@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_BodyLeanRun
  * Module    : human
- * Signature : void HumanPlayer_BodyLeanRun(uint32_t arg1,float arg2)
+ * Signature : uint32_t HumanPlayer_BodyLeanRun(uint32_t arg1, double arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanPlayer_BodyLeanRun(uint32_t arg1,float arg2)
+uint32_t HumanPlayer_BodyLeanRun(uint32_t arg1, double arg2)
 {
   int32_t iVal1;
   bool bVal2;
@@ -23,9 +23,9 @@ void HumanPlayer_BodyLeanRun(uint32_t arg1,float arg2)
   int32_t iVal4;
 
   iVal4 = (int32_t)arg2;
-  iVal1 = *(int32_t *)((int32_t)arg2 + 0x4ec);
-  if (*(float *)((int32_t)arg2 + 0x1b8) != 0.0) {
-    if (*(float *)((int32_t)arg2 + 0x118) == 0.0) {
+  iVal1 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x4ec));
+  if (*(float *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x1b8)) != 0.0) {
+    if (*(float *)(uintptr_t)(int64_t)(((int32_t)arg2 + 0x118)) == 0.0) {
       *(float *)(iVal1 + 0x1a8) = globalData_0056e1f8 / (float)_globalData_0056e200;
     }
     if (-globalData_0056e1f8 <= *(float *)(iVal1 + 0x19c)) {

@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_Follow
  * Module    : ai
- * Signature : void AICombat_Follow(int32_t arg1,int32_t *arg2)
+ * Signature : uint32_t AICombat_Follow(int32_t arg1, int32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "ai.h"
 
-void AICombat_Follow(int32_t arg1,int32_t *arg2)
+uint32_t AICombat_Follow(int32_t arg1, int32_t *arg2)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   char cVal2;
   int32_t iVal3;
   double stackD_30;
@@ -47,7 +47,7 @@ void AICombat_Follow(int32_t arg1,int32_t *arg2)
   if (*(char *)(arg1 + 0x3df0) != '\0') {
     arg2 = (int32_t *)0x0;
     AICombat_FindCover(&arg2,arg1,*(uint8_t *)(*(int32_t *)(arg1 + 0x3de4) + 0x29),5);
-    if ((arg2 != (int32_t *)0x0) && (*arg2 != *(int32_t *)(arg1 + 0x3e2c))) {
+    if ((arg2 != (int32_t *)0x0) && (*arg2 != *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x3e2c)))) {
       *(int32_t *)(arg1 + 0x3de8) = *arg2;
       *(uint32_t *)(iVal3 + 0x20) = 0;
     }

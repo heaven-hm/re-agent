@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_JumpEnter
  * Module    : human
- * Signature : void HumanPlayer_JumpEnter(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t HumanPlayer_JumpEnter(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "human.h"
 
-void HumanPlayer_JumpEnter(int32_t arg1,int32_t arg2)
+uint32_t HumanPlayer_JumpEnter(int32_t arg1, int32_t arg2)
 {
   int32_t iVal1;
-  CodePointer *cPtr2;
+  CodePointer * cPtr2;
   float fVal3;
   float fVal4;
   int16_t sVal5;

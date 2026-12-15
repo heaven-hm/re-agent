@@ -3,7 +3,7 @@
  *
  * Name      : Physics_CouldnTGetSurfacedes
  * Module    : physics
- * Signature : void Physics_CouldnTGetSurfacedes (int32_t *arg1,int32_t arg2,int32_t arg3,uint32_t *arg4,int32_t arg5,uint32_t *arg6)
+ * Signature : uint32_t Physics_CouldnTGetSurfacedes(int32_t *arg1, int32_t arg2, int32_t arg3, uint32_t *arg4, int32_t arg5, uint32_t *arg6)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "physics.h"
 
-void Physics_CouldnTGetSurfacedes (int32_t *arg1,int32_t arg2,int32_t arg3,uint32_t *arg4,int32_t arg5,uint32_t *arg6)
+uint32_t Physics_CouldnTGetSurfacedes(int32_t *arg1, int32_t arg2, int32_t arg3, uint32_t *arg4, int32_t arg5, uint32_t *arg6)
 {
   uint16_t uVal1;
   uint8_t bVal2;
@@ -30,15 +30,15 @@ void Physics_CouldnTGetSurfacedes (int32_t *arg1,int32_t arg2,int32_t arg3,uint3
   uint8_t bVal6;
   uint32_t uVal12;
   int32_t iVal13;
-  uint32_t *uPtr14;
-  int32_t *ptrVal15;
-  uint32_t *uPtr16;
-  uint32_t *uPtr17;
-  uint32_t *uPtr18;
+  uint32_t * uPtr14;
+  int32_t * ptrVal15;
+  uint32_t * uPtr16;
+  uint32_t * uPtr17;
+  uint32_t * uPtr18;
   uint8_t local_530 [1024];
   int32_t local_130 [4];
   int32_t local_120;
-  uint32_t *local_10c;
+  uint32_t * local_10c;
   uint32_t local_e8 [8];
   uint32_t local_c8;
   uint32_t local_b4 [18];
@@ -49,19 +49,19 @@ void Physics_CouldnTGetSurfacedes (int32_t *arg1,int32_t arg2,int32_t arg3,uint3
   uint32_t local_58;
   uint32_t local_54;
   uint32_t local_50;
-  uint32_t *local_38;
+  uint32_t * local_38;
   int32_t local_34;
   int32_t local_30;
   int32_t local_2c;
   int32_t local_28;
-  uint32_t *local_24;
-  uint32_t *local_20;
+  uint32_t * local_24;
+  uint32_t * local_20;
   int32_t local_1c;
   int32_t local_18;
   int32_t local_14;
   int32_t local_10;
   int32_t local_c;
-  int32_t *local_8;
+  int32_t * local_8;
 
   local_b4[0] = 0x7c;
   iVal3 = (**(CodePointer **)(*arg1 + 0x58))(arg1,local_b4);

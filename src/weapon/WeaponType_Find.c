@@ -18,7 +18,7 @@
 int32_t * WeaponType_Find(int32_t arg1)
 {
   int32_t iVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   int32_t iVal3;
 
   iVal1 = WeaponType_GetCount();

@@ -3,7 +3,7 @@
  *
  * Name      : FlatLayer_Run
  * Module    : misc
- * Signature : void FlatLayer_Run(int32_t arg1)
+ * Signature : uint32_t FlatLayer_Run(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void FlatLayer_Run(int32_t arg1)
+uint32_t FlatLayer_Run(int32_t arg1)
 {
   float fVal1;
   float fVal2;

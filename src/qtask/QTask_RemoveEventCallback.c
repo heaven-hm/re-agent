@@ -3,7 +3,7 @@
  *
  * Name      : QTask_RemoveEventCallback
  * Module    : qtask
- * Signature : void QTask_RemoveEventCallback(uint16_t arg1,uint32_t arg2,uint32_t arg3)
+ * Signature : uint32_t QTask_RemoveEventCallback(uint32_t arg1, uint32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "qtask.h"
 
-void QTask_RemoveEventCallback(uint16_t arg1,uint32_t arg2,uint32_t arg3)
+uint32_t QTask_RemoveEventCallback(uint32_t arg1, uint32_t arg2, uint32_t arg3)
 {
   int32_t iVal1;
   int32_t iVal2;
-  uint16_t *uPtr3;
+  uint16_t * uPtr3;
   bool bVal4;
 
   globalData_00567c6c = globalData_00567c6c + 1;
@@ -34,7 +34,7 @@ void QTask_RemoveEventCallback(uint16_t arg1,uint32_t arg2,uint32_t arg3)
   do {
     if (((*(char *)((int32_t)uPtr3 + 0x1d) != '\0') && (*uPtr3 == arg1)) &&
        ((&globalData_0054ff34)[iVal1 + iVal2] == '\0')) {
-      QTask_RemoveEventCallback(iVal1,arg2,arg3);
+      ((uint32_t (*)())QTask_RemoveEventCallback)(iVal1,arg2,arg3);
     }
     uPtr3 = uPtr3 + 0x18;
     iVal1 = iVal1 + 1;

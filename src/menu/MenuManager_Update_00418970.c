@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_Update_00418970
  * Module    : menu
- * Signature : void MenuManager_Update_00418970(int32_t arg1)
+ * Signature : uint32_t MenuManager_Update_00418970(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog+disambiguated (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void MenuManager_Update_00418970(int32_t arg1)
+uint32_t MenuManager_Update_00418970(int32_t arg1)
 {
   int32_t iVal1;
   int32_t iVal2;

@@ -3,7 +3,7 @@
  *
  * Name      : TerrainLightMap_Setup
  * Module    : world
- * Signature : void TerrainLightMap_Setup(int32_t arg1)
+ * Signature : uint32_t TerrainLightMap_Setup(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.636, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void TerrainLightMap_Setup(int32_t arg1)
+uint32_t TerrainLightMap_Setup(int32_t arg1)
 {
   char cVal1;
   double dVal2;
@@ -27,13 +27,13 @@ void TerrainLightMap_Setup(int32_t arg1)
   uint32_t uVal8;
   uint32_t uVal9;
   uint32_t uVal10;
-  int32_t *ptrVal11;
+  int32_t * ptrVal11;
   uint32_t uVal12;
-  double *dPtr13;
-  uint32_t *uPtr14;
-  double *dPtr15;
-  double *dPtr16;
-  uint32_t *uPtr17;
+  double * dPtr13;
+  uint32_t * uPtr14;
+  double * dPtr15;
+  double * dPtr16;
+  uint32_t * uPtr17;
   long double fVal18;
   int32_t local_388;
   char local_381;
@@ -137,7 +137,7 @@ void TerrainLightMap_Setup(int32_t arg1)
     for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
       *(uint32_t *)dPtr16 = *uPtr14;
       uPtr14 = uPtr14 + 1;
-      dPtr16 = (double *)((int32_t)dPtr16 + 4);
+      dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
     }
     if (*(char *)(arg1 + 0xca) == '\0') {
       uPtr14 = (uint32_t *)(arg1 + 0x70);
@@ -145,7 +145,7 @@ void TerrainLightMap_Setup(int32_t arg1)
       for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
         *(uint32_t *)dPtr16 = *uPtr14;
         uPtr14 = uPtr14 + 1;
-        dPtr16 = (double *)((int32_t)dPtr16 + 4);
+        dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
       }
       local_320 = local_320 + 268435456.0;
       local_2a0 = 0;
@@ -167,22 +167,22 @@ label_004f8a43:
     local_368 = (double)*(int32_t *)(iVal6 + 0xde0) + local_368;
     local_360 = (double)*(int32_t *)(iVal6 + 0xde4) + local_360;
     local_358 = (double)*(int32_t *)(iVal6 + 0xde8) + local_358;
-    igi_subpiece32((const void *)&(local_380), 0) = (uint32_t)(int64_t)ROUND(local_368);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_380))){(const void *)&(local_380)}), 0, (uint32_t)(int64_t)ROUND(local_368));
     uVal12 = igi_subpiece32((const void *)&(local_380), 0) & uVal10;
     dPtr16 = (double *)(arg1 + 0x88);
     *dPtr16 = (double)(int32_t)uVal12;
-    igi_subpiece32((const void *)&(local_380), 0) = (uint32_t)(int64_t)ROUND(local_360);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_380))){(const void *)&(local_380)}), 0, (uint32_t)(int64_t)ROUND(local_360));
     local_300 = (double)(int32_t)(igi_subpiece32((const void *)&(local_380), 0) & uVal10);
     *(double *)(arg1 + 0x90) = local_300;
-    igi_subpiece32((const void *)&(local_380), 0) = (uint32_t)(int64_t)ROUND(local_358);
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_380))){(const void *)&(local_380)}), 0, (uint32_t)(int64_t)ROUND(local_358));
     *(double *)(arg1 + 0x98) = (double)(int32_t)(igi_subpiece32((const void *)&(local_380), 0) & uVal10);
     dVal2 = (double)(iVal5 * 2);
     dPtr13 = dPtr16;
     dPtr15 = &local_368;
     for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
       *(uint32_t *)dPtr15 = *(uint32_t *)dPtr13;
-      dPtr13 = (double *)((int32_t)dPtr13 + 4);
-      dPtr15 = (double *)((int32_t)dPtr15 + 4);
+      dPtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr13 + 4));
+      dPtr15 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr15 + 4));
     }
     *(double *)(arg1 + 0xa0) = dVal2 + (double)(int32_t)uVal12;
     dPtr13 = (double *)(arg1 + 0xa0);
@@ -251,7 +251,7 @@ label_004f8a43:
         for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
           *(uint32_t *)dPtr16 = *uPtr14;
           uPtr14 = uPtr14 + 1;
-          dPtr16 = (double *)((int32_t)dPtr16 + 4);
+          dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
         }
         fVal18 = (long double)Random_Float(&globalData_00a76cd0);
         local_330 = (double)(((fVal18 + fVal18) - (long double)1.0) * (long double)iVal5 +

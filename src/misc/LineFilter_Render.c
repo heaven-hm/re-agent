@@ -3,7 +3,7 @@
  *
  * Name      : LineFilter_Render
  * Module    : misc
- * Signature : void LineFilter_Render(int32_t arg1)
+ * Signature : uint32_t LineFilter_Render(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "misc.h"
 
-void LineFilter_Render(int32_t arg1)
+uint32_t LineFilter_Render(int32_t arg1)
 {
+  uint32_t unique0x0000a400;
   float fVal1;
   int32_t iVal2;
   int32_t iVal3;
@@ -24,92 +25,92 @@ void LineFilter_Render(int32_t arg1)
   uint32_t uVal5;
   int32_t iVal6;
   float fVal7;
-  float *fPtr8;
-  uint8_t *uPtr9;
+  float * fPtr8;
+  uint8_t * uPtr9;
   long double fVal10;
-  uint8_t *stackUPtr_1ec;
-  float *stackFPtr_1e8;
-  float *stackFPtr_1e4;
-  float *stackFPtr_1e0;
+  uint8_t * stackUPtr_1ec;
+  float * stackFPtr_1e8;
+  float * stackFPtr_1e4;
+  float * stackFPtr_1e0;
   int32_t stackI_1dc;
-  float *stackFPtr_1d8;
+  float * stackFPtr_1d8;
   uint32_t stackU_1d4;
-  float *stackFPtr_1d0;
-  float *stackFPtr_1cc;
+  float * stackFPtr_1d0;
+  float * stackFPtr_1cc;
   int32_t stackI_1c8;
-  uint64_t *stackUPtr_1c4;
+  uint64_t * stackUPtr_1c4;
   float stackF_1c0;
-  float *stackFPtr_1bc;
+  float * stackFPtr_1bc;
   uint8_t stackArr_1b8 [8];
-  float *stackFPtr_1b0;
+  float * stackFPtr_1b0;
   uint64_t stackU_1ac;
-  float *stackFPtr_1a4;
+  float * stackFPtr_1a4;
   float stackF_1a0;
   float stackF_19c;
-  float *stackFPtr_198;
+  float * stackFPtr_198;
   uint32_t stackU_194;
   uint32_t stackU_190;
-  float *stackFPtr_18c;
+  float * stackFPtr_18c;
   float stackF_188;
   float stackF_184;
   uint32_t stackU_180;
-  float *stackFPtr_17c;
+  float * stackFPtr_17c;
   uint32_t stackU_178;
   uint32_t stackU_174;
   uint32_t stackU_170;
-  float *stackFPtr_16c;
+  float * stackFPtr_16c;
   uint32_t stackU_168;
   uint32_t stackU_164;
   uint32_t stackU_160;
-  float *stackFPtr_15c;
+  float * stackFPtr_15c;
   uint32_t stackU_158;
   uint32_t stackU_154;
   uint32_t stackU_150;
-  float *stackFPtr_14c;
+  float * stackFPtr_14c;
   uint32_t stackU_148;
   uint32_t stackU_144;
   uint32_t stackU_140;
-  float *stackFPtr_13c;
+  float * stackFPtr_13c;
   uint32_t stackU_138;
   uint32_t stackU_134;
   uint32_t stackU_130;
-  float *stackFPtr_12c;
+  float * stackFPtr_12c;
   uint32_t stackU_128;
   uint32_t stackU_124;
   uint32_t stackU_120;
-  float *stackFPtr_11c;
+  float * stackFPtr_11c;
   uint32_t stackU_118;
   uint32_t stackU_114;
-  float *stackFPtr_110;
+  float * stackFPtr_110;
   uint32_t stackU_10c;
   uint32_t stackU_108;
-  float *stackFPtr_104;
+  float * stackFPtr_104;
   uint32_t stackU_100;
   uint32_t stackU_fc;
-  float *stackFPtr_f8;
+  float * stackFPtr_f8;
   uint32_t stackU_f4;
   uint32_t stackU_f0;
-  float *stackFPtr_ec;
+  float * stackFPtr_ec;
   uint32_t stackU_e8;
   uint32_t stackU_e4;
-  float *stackFPtr_e0;
+  float * stackFPtr_e0;
   uint32_t stackU_dc;
   uint32_t stackU_d8;
-  float *stackFPtr_d4;
+  float * stackFPtr_d4;
   uint32_t stackU_d0;
   uint32_t stackU_cc;
-  float *stackFPtr_c8;
+  float * stackFPtr_c8;
   uint32_t stackU_c4;
   uint32_t stackU_c0;
-  float *stackFPtr_bc;
+  float * stackFPtr_bc;
   uint32_t stackU_b8;
   uint32_t stackU_b4;
-  float *stackFPtr_b0;
+  float * stackFPtr_b0;
   uint32_t stackU_ac;
   uint32_t stackU_a8;
-  float *stackFPtr_a4;
+  float * stackFPtr_a4;
   uint32_t stackU_a0;
-  uint8_t *stackUPtr_9c;
+  uint8_t * stackUPtr_9c;
   uint8_t stackArr_40 [64];
 
   stackUPtr_9c = stackArr_40;
@@ -225,10 +226,10 @@ void LineFilter_Render(int32_t arg1)
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
   stackU_1ac = 0x500000013;
   stackFPtr_1b0 = globalData_005ca114;
-  igi_subpiece32((const void *)&(stackArr_1b8), 4) = 0x4a2ed4;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_1b8))){(const void *)&(stackArr_1b8)}), 4, 0x4a2ed4);
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
-  igi_subpiece32((const void *)&(stackArr_1b8), 4) = 6;
-  igi_subpiece32((const void *)&(stackArr_1b8), 0) = 0x14;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_1b8))){(const void *)&(stackArr_1b8)}), 4, 6);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_1b8))){(const void *)&(stackArr_1b8)}), 0, 0x14);
   stackFPtr_1bc = globalData_005ca114;
   stackF_1c0 = 6.812647e-39;
   (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x50))();
@@ -254,35 +255,35 @@ void LineFilter_Render(int32_t arg1)
   }
   if ((iVal2 == 0) && (stackFPtr_1bc != (float *)0x0)) {
     fPtr8 = (float *)0x0;
-    igi_subpiece32((const void *)&(stackArr_1b8), 0) = globalData_00bcabbc;
+    igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_1b8))){(const void *)&(stackArr_1b8)}), 0, globalData_00bcabbc);
     if (globalData_00bcabbc + 4.0 <= _globalData_00bcabc4 + globalData_00bcabbc) {
       do {
         if ((int32_t)fPtr8 < 200) {
-          igi_subpiece32((const void *)&(stackArr_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND((float)igi_subpiece32((const void *)&(stackArr_1b8), 0))), 0);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_1b8))){(const void *)&(stackArr_1b8)}), 4, igi_subpiece64((const void *)&((__typeof__((int64_t)ROUND((float)igi_subpiece32((const void *)&(stackArr_1b8), 0)))){(int64_t)ROUND((float)igi_subpiece32((const void *)&(stackArr_1b8), 0))}), 0));
           fVal1 = (float)(int32_t)igi_subpiece32((const void *)&(stackArr_1b8), 4);
-          igi_subpiece32((const void *)&(stackArr_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(globalData_00bcabb8)), 0);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_1b8))){(const void *)&(stackArr_1b8)}), 4, igi_subpiece64((const void *)&((__typeof__((int64_t)ROUND(globalData_00bcabb8))){(int64_t)ROUND(globalData_00bcabb8)}), 0));
           *stackFPtr_1bc = (float)(int32_t)igi_subpiece32((const void *)&(stackArr_1b8), 4);
           stackFPtr_1bc[1] = fVal1;
           stackFPtr_1bc[2] = stackF_188;
           stackFPtr_1bc[3] = stackF_184;
-          igi_subpiece32((const void *)&(stackArr_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(*(float *)(arg1 + 0x20) * 255.0)), 0);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_1b8))){(const void *)&(stackArr_1b8)}), 4, igi_subpiece64((const void *)&((__typeof__((int64_t)ROUND(*(float *)(arg1 + 0x20) * 255.0))){(int64_t)ROUND(*(float *)(arg1 + 0x20) * 255.0)}), 0));
           uVal5 = igi_subpiece32((const void *)&(stackArr_1b8), 4) | 0x4c00;
-          igi_subpiece32((const void *)&(stackArr_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(*(float *)(arg1 + 0x24) * 255.0)), 0);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_1b8))){(const void *)&(stackArr_1b8)}), 4, igi_subpiece64((const void *)&((__typeof__((int64_t)ROUND(*(float *)(arg1 + 0x24) * 255.0))){(int64_t)ROUND(*(float *)(arg1 + 0x24) * 255.0)}), 0));
           uVal5 = uVal5 << 8 | igi_subpiece32((const void *)&(stackArr_1b8), 4);
-          igi_subpiece32((const void *)&(stackArr_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(*(float *)(arg1 + 0x28) * 255.0)), 0);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_1b8))){(const void *)&(stackArr_1b8)}), 4, igi_subpiece64((const void *)&((__typeof__((int64_t)ROUND(*(float *)(arg1 + 0x28) * 255.0))){(int64_t)ROUND(*(float *)(arg1 + 0x28) * 255.0)}), 0));
           stackFPtr_1bc[4] = (float)(uVal5 << 8 | igi_subpiece32((const void *)&(stackArr_1b8), 4));
-          igi_subpiece32((const void *)&(stackArr_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(_globalData_00bcabc0 + globalData_00bcabb8)), 0);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_1b8))){(const void *)&(stackArr_1b8)}), 4, igi_subpiece64((const void *)&((__typeof__((int64_t)ROUND(_globalData_00bcabc0 + globalData_00bcabb8))){(int64_t)ROUND(_globalData_00bcabc0 + globalData_00bcabb8)}), 0));
           stackU_1ac = ((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(stackArr_1b8), 4)) << 32) | ((uint64_t)((uint32_t)stackU_1ac) & 0xFFFFFFFFULL)));
           stackFPtr_1bc[7] = (float)(int32_t)igi_subpiece32((const void *)&(stackArr_1b8), 4);
           stackFPtr_1bc[8] = fVal1;
           stackFPtr_1bc[9] = stackF_188;
           stackFPtr_1bc[10] = stackF_184;
-          igi_subpiece32((const void *)&(stackArr_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(*(float *)(arg1 + 0x20) * 255.0)), 0);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_1b8))){(const void *)&(stackArr_1b8)}), 4, igi_subpiece64((const void *)&((__typeof__((int64_t)ROUND(*(float *)(arg1 + 0x20) * 255.0))){(int64_t)ROUND(*(float *)(arg1 + 0x20) * 255.0)}), 0));
           uVal5 = igi_subpiece32((const void *)&(stackArr_1b8), 4) | 0x4c00;
-          igi_subpiece32((const void *)&(stackArr_1b8), 4) = igi_subpiece64((const void *)&((int64_t)ROUND(*(float *)(arg1 + 0x24) * 255.0)), 0);
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_1b8))){(const void *)&(stackArr_1b8)}), 4, igi_subpiece64((const void *)&((__typeof__((int64_t)ROUND(*(float *)(arg1 + 0x24) * 255.0))){(int64_t)ROUND(*(float *)(arg1 + 0x24) * 255.0)}), 0));
           uVal5 = uVal5 << 8 | igi_subpiece32((const void *)&(stackArr_1b8), 4);
           unique0x0000a400 = (int64_t)ROUND(*(float *)(arg1 + 0x28) * 255.0);
-          fPtr8 = (float *)((int32_t)fPtr8 + 2);
+          fPtr8 = (float *)(uintptr_t)(int64_t)(((int32_t)fPtr8 + 2));
           stackFPtr_1bc[0xb] = (float)(uVal5 << 8 | igi_subpiece32((const void *)&(stackArr_1b8), 4));
           stackFPtr_1bc = stackFPtr_1bc + 0xe;
         }
@@ -316,10 +317,10 @@ void LineFilter_Render(int32_t arg1)
           if (stackFPtr_1bc == (float *)0x0) {
             return;
           }
-          igi_subpiece32((const void *)&(stackArr_1b8), 0) = (float)igi_subpiece32((const void *)&(stackArr_1b8), 0) - 4.0;
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_1b8))){(const void *)&(stackArr_1b8)}), 0, (float)igi_subpiece32((const void *)&(stackArr_1b8), 0) - 4.0);
           fPtr8 = (float *)0x0;
         }
-        igi_subpiece32((const void *)&(stackArr_1b8), 0) = (float)igi_subpiece32((const void *)&(stackArr_1b8), 0) + 4.0;
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_1b8))){(const void *)&(stackArr_1b8)}), 0, (float)igi_subpiece32((const void *)&(stackArr_1b8), 0) + 4.0);
       } while ((float)igi_subpiece32((const void *)&(stackArr_1b8), 0) + 4.0 <= _globalData_00bcabc4 + globalData_00bcabbc);
     }
     stackFPtr_1d0 = globalData_00bcad00;
@@ -330,7 +331,7 @@ void LineFilter_Render(int32_t arg1)
       stackFPtr_1e0 = globalData_00bcad00;
       stackFPtr_1e4 = (float *)0x2;
       stackFPtr_1e8 = globalData_005ca114;
-      stackUPtr_1ec = (uint8_t *)0x4a31e8;
+      stackUPtr_1ec = (uint8_t *)(uintptr_t)(int64_t)(0x4a31e8);
       stackI_1dc = iVal6;
       stackFPtr_1d8 = fPtr8;
       (**(CodePointer **)((int32_t)*globalData_005ca114 + 0x7c))();
@@ -339,11 +340,11 @@ void LineFilter_Render(int32_t arg1)
       fVal1 = stackF_1a0 * 10.0;
       stackFPtr_1b0 = (float *)0x3f800000;
       if (fVal1 < 1.0) {
-        stackFPtr_1b0 = (float *)(1.0 / fVal1);
+        stackFPtr_1b0 = (float *)(uintptr_t)(int64_t)((1.0 / fVal1));
         fVal1 = 1.0;
       }
       stackU_1d4 = 0;
-      stackArr_1b8 = (uint8_t  [8])(int64_t)ROUND(fVal1);
+      igi_assign_bytes((void *)stackArr_1b8, sizeof stackArr_1b8, &(__typeof__((int64_t)ROUND(fVal1))){ (int64_t)ROUND(fVal1) }, sizeof((int64_t)ROUND(fVal1)));
       iVal6 = igi_subpiece32((const void *)&(stackArr_1b8), 0);
       stackFPtr_1d8 = &stackF_1c0;
       if (globalData_00bcad04 < globalData_00bcad08 + 200) {
@@ -365,7 +366,7 @@ void LineFilter_Render(int32_t arg1)
       }
       if ((iVal3 == 0) && (stackFPtr_1d0 != (float *)0x0)) {
         uPtr9 = (uint8_t *)0x0;
-        igi_subpiece32((const void *)&(stackArr_1b8), 4) = stackF_1c0 + globalData_00bcabbc;
+        igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_1b8))){(const void *)&(stackArr_1b8)}), 4, stackF_1c0 + globalData_00bcabbc);
         stackFPtr_1cc = (float *)globalData_00bcabbc;
         if ((float)igi_subpiece32((const void *)&(stackArr_1b8), 4) <= _globalData_00bcabc4 + globalData_00bcabbc) {
           do {
@@ -373,24 +374,23 @@ void LineFilter_Render(int32_t arg1)
             if (0 < iVal6) {
               do {
                 if ((int32_t)uPtr9 < 200) {
-                  stackFPtr_1bc = (float *)(int64_t)ROUND((float)stackFPtr_1cc);
-                  igi_subpiece32((const void *)&(stackArr_1b8), 0) =
-                       igi_subpiece64((const void *)&((uint64_t)(int64_t)ROUND((float)stackFPtr_1cc) >> 0x20), 0);
+                  stackFPtr_1bc = (float *)(uintptr_t)(int64_t)((int64_t)ROUND(igi_pointer_float(stackFPtr_1cc)));
+                  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_1b8))){(const void *)&(stackArr_1b8)}), 0, igi_subpiece64((const void *)&((__typeof__((uint64_t)(int64_t)ROUND(igi_pointer_float(stackFPtr_1cc)) >> 0x20)){(uint64_t)(int64_t)ROUND(igi_pointer_float(stackFPtr_1cc)) >> 0x20}), 0));
                   stackFPtr_1e4 = (float *)&globalData_00935bf0;
-                  stackFPtr_1bc = (float *)(float)(int32_t)stackFPtr_1bc;
+                  stackFPtr_1bc = (float *)(uintptr_t)(int64_t)((float)(int32_t)stackFPtr_1bc);
                   stackFPtr_1e8 = (float *)0x4a3325;
                   fVal10 = (long double)Random_Float();
                   stackFPtr_1e8 = (float *)&globalData_00935bf0;
                   *stackFPtr_1d0 = (float)(fVal10 * (long double)_globalData_00bcabc0 + (long double)globalData_00bcabb8);
-                  stackFPtr_1d0[1] = (float)stackFPtr_1bc;
+                  stackFPtr_1d0[1] = igi_pointer_float(stackFPtr_1bc);
                   stackFPtr_1d0[2] = stackF_19c;
-                  stackFPtr_1d0[3] = (float)stackFPtr_198;
+                  stackFPtr_1d0[3] = igi_pointer_float(stackFPtr_198);
                   stackUPtr_1ec = (uint8_t *)0x4a3362;
                   fVal10 = (long double)Random_Float();
                   stackUPtr_1ec = &globalData_00935bf0;
-                  igi_subpiece32((const void *)&(stackU_1ac), 0) = (uint32_t)(int64_t)ROUND(fVal10 * (long double)255.0);
+                  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_1ac))){(const void *)&(stackU_1ac)}), 0, (uint32_t)(int64_t)ROUND(fVal10 * (long double)255.0));
                   uVal5 = (uint32_t)stackU_1ac;
-                  stackU_1ac = (int64_t)ROUND((float)stackFPtr_1b0 * 255.0);
+                  stackU_1ac = (int64_t)ROUND(igi_pointer_float(stackFPtr_1b0) * 255.0);
                   fVal7 = (float)((((uint32_t)stackU_1ac << 8 | uVal5) << 8 | uVal5) << 8 | uVal5);
                   stackFPtr_1d0[4] = fVal7;
                   stackFPtr_1d0 = stackFPtr_1d0 + 7;
@@ -401,9 +401,9 @@ void LineFilter_Render(int32_t arg1)
                     fVal1 = *stackFPtr_1d0;
                   }
                   *stackFPtr_1d0 = fVal1;
-                  stackFPtr_1d0[1] = (float)stackFPtr_1bc;
+                  stackFPtr_1d0[1] = igi_pointer_float(stackFPtr_1bc);
                   stackFPtr_1d0[2] = stackF_19c;
-                  stackFPtr_1d0[3] = (float)stackFPtr_198;
+                  stackFPtr_1d0[3] = igi_pointer_float(stackFPtr_198);
                   stackFPtr_1d0[4] = fVal7;
                   stackFPtr_1d0 = stackFPtr_1d0 + 7;
                   uPtr9 = uPtr9 + 2;
@@ -440,7 +440,7 @@ void LineFilter_Render(int32_t arg1)
               } while (iVal3 < iVal6);
             }
             stackFPtr_1cc = (float *)igi_subpiece32((const void *)&(stackArr_1b8), 4);
-            igi_subpiece32((const void *)&(stackArr_1b8), 4) = stackF_1c0 + (float)igi_subpiece32((const void *)&(stackArr_1b8), 4);
+            igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackArr_1b8))){(const void *)&(stackArr_1b8)}), 4, stackF_1c0 + (float)igi_subpiece32((const void *)&(stackArr_1b8), 4));
           } while ((float)igi_subpiece32((const void *)&(stackArr_1b8), 4) <= _globalData_00bcabc4 + globalData_00bcabbc);
         }
         stackFPtr_1e4 = globalData_00bcad00;

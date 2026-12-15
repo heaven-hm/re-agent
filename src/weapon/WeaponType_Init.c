@@ -3,7 +3,7 @@
  *
  * Name      : WeaponType_Init
  * Module    : weapon
- * Signature : void WeaponType_Init(void)
+ * Signature : uint32_t WeaponType_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "weapon.h"
 
-void WeaponType_Init(void)
+uint32_t WeaponType_Init(void)
 {
-  igi_subpiece8((const void *)&(globalData_005391ac), 0) = QTask_UnableToAllocateEven(0);
-  igi_subpiece8((const void *)&(globalData_005391ac), 1) = QTask_UnableToAllocateEven(0);
-  igi_subpiece8((const void *)&(globalData_005391ac), 2) = QTask_UnableToAllocateEven(0);
-  igi_subpiece8((const void *)&(globalData_005391ac), 3) = QTask_UnableToAllocateEven(0);
-  igi_subpiece8((const void *)&(globalData_005391b0), 0) = QTask_UnableToAllocateEven(0);
-  igi_subpiece8((const void *)&(globalData_005391b0), 1) = QTask_UnableToAllocateEven(0);
-  igi_subpiece8((const void *)&(globalData_005391b0), 2) = QTask_UnableToAllocateEven(0);
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391ac))){(const void *)&(globalData_005391ac)}), 0, QTask_UnableToAllocateEven(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391ac))){(const void *)&(globalData_005391ac)}), 1, QTask_UnableToAllocateEven(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391ac))){(const void *)&(globalData_005391ac)}), 2, QTask_UnableToAllocateEven(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391ac))){(const void *)&(globalData_005391ac)}), 3, QTask_UnableToAllocateEven(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391b0))){(const void *)&(globalData_005391b0)}), 0, QTask_UnableToAllocateEven(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391b0))){(const void *)&(globalData_005391b0)}), 1, QTask_UnableToAllocateEven(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391b0))){(const void *)&(globalData_005391b0)}), 2, QTask_UnableToAllocateEven(0));
   Script_RegisterFunction(string_DefineWeaponType_005393bc,DefineWeaponType,0,0xffffffff);
   Script_RegisterConstant(string_WEAPONTYPE_GUN_005393ac,0);
   Script_RegisterConstant(string_WEAPONTYPE_PISTOL_00539398,1);

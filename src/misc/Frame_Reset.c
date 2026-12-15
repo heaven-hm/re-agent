@@ -3,7 +3,7 @@
  *
  * Name      : Frame_Reset
  * Module    : misc
- * Signature : void Frame_Reset(void)
+ * Signature : uint32_t Frame_Reset(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void Frame_Reset(void)
+uint32_t Frame_Reset(void)
 {
   globalData_006e5b98 = &globalData_00684118;
   return;

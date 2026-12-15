@@ -3,7 +3,7 @@
  *
  * Name      : QvmAsm_OpPlain
  * Module    : qtask
- * Signature : void QvmAsm_OpPlain(uint32_t *arg1,int32_t arg2,uint8_t arg3)
+ * Signature : uint32_t QvmAsm_OpPlain(uint32_t *arg1, int32_t arg2, uint32_t arg3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "qtask.h"
 
-void QvmAsm_OpPlain(uint32_t *arg1,int32_t arg2,uint8_t arg3)
+uint32_t QvmAsm_OpPlain(uint32_t *arg1, int32_t arg2, uint32_t arg3)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
 
   uPtr1 = arg1;
   arg1 = (uint32_t *)((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(arg1), 1)) << 8) | ((uint64_t)(arg3) & 0xFFULL)));

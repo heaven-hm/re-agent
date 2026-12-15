@@ -3,7 +3,7 @@
  *
  * Name      : Ladder_ClimbTick
  * Module    : ladder
- * Signature : void Ladder_ClimbTick(int32_t arg1,int32_t arg2)
+ * Signature : uint32_t Ladder_ClimbTick(int32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 0.143, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "ladder.h"
 
-void Ladder_ClimbTick(int32_t arg1,int32_t arg2)
+uint32_t Ladder_ClimbTick(int32_t arg1, int32_t arg2)
 {
   uint32_t uVal1;
-  CodePointer *cPtr2;
+  CodePointer * cPtr2;
   uint32_t uVal3;
   uint32_t uVal4;
   int32_t iVal5;

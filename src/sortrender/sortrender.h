@@ -13,14 +13,14 @@
 extern "C" {
 #endif
 
-int32_t SortRender_Add(int32_t arg1,int32_t arg2,int32_t arg3);
-void SortRender_Begin(uint32_t arg1);
-void SortRender_Flush(int32_t arg1);
-void SortRender_Init(void);
-void SortRender_NewList(int32_t arg1);
-void SortRender_Shutdown(void);
-void SortRender_Sort(uint32_t *arg1,int32_t arg2);
-void SortRender_Submit(uint32_t arg1);
+int32_t SortRender_Add();
+uint32_t SortRender_Begin();
+uint32_t SortRender_Flush();
+uint32_t SortRender_Init();
+uint32_t SortRender_NewList();
+uint32_t SortRender_Shutdown();
+uint32_t SortRender_Sort();
+uint32_t SortRender_Submit();
 
 #ifdef __cplusplus
 }

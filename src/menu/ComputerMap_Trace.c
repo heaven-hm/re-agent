@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_Trace
  * Module    : menu
- * Signature : void ComputerMap_Trace(int32_t arg1)
+ * Signature : uint32_t ComputerMap_Trace(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ComputerMap_Trace(int32_t arg1)
+uint32_t ComputerMap_Trace(int32_t arg1)
 {
   float fVal1;
   float fVal2;
@@ -27,22 +27,22 @@ void ComputerMap_Trace(int32_t arg1)
   uint32_t uVal8;
   int32_t iVal9;
   uint32_t uVal10;
-  float *fPtr11;
-  float *fPtr12;
+  float * fPtr11;
+  float * fPtr12;
   int32_t iVal13;
-  int32_t *ptrVal14;
+  int32_t * ptrVal14;
   int32_t iVal15;
-  double *dPtr16;
-  uint32_t *uPtr17;
-  double *dPtr18;
+  double * dPtr16;
+  uint32_t * uPtr17;
+  double * dPtr18;
   long double fVal19;
-  int32_t *local_114;
+  int32_t * local_114;
   int32_t local_110;
   int32_t local_108;
   double local_ec;
   double local_e4;
   double local_dc;
-  int32_t *local_d4;
+  int32_t * local_d4;
   double local_d0;
   double local_c8;
   double local_c0;
@@ -144,7 +144,7 @@ void ComputerMap_Trace(int32_t arg1)
     for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
       *(float *)dPtr16 = *fPtr11;
       fPtr11 = fPtr11 + 1;
-      dPtr16 = (double *)((int32_t)dPtr16 + 4);
+      dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
     }
     local_ec = (double)(*fPtr12 * (float)local_b8 + fPtr12[1] * (float)local_b0 + fPtr12[2]);
     local_e4 = (double)(fPtr12[3] * (float)local_b8 + fPtr12[4] * (float)local_b0 + fPtr12[5]);
@@ -153,8 +153,8 @@ void ComputerMap_Trace(int32_t arg1)
     dPtr18 = &local_d0;
     for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
       *(uint32_t *)dPtr18 = *(uint32_t *)dPtr16;
-      dPtr16 = (double *)((int32_t)dPtr16 + 4);
-      dPtr18 = (double *)((int32_t)dPtr18 + 4);
+      dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
+      dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
     }
     Vec3d_Normalize(&local_d0);
     local_d0 = local_d0 * 4096000.0;
@@ -176,7 +176,7 @@ void ComputerMap_Trace(int32_t arg1)
         for (iVal13 = 6; iVal13 != 0; iVal13 = iVal13 + -1) {
           *(uint32_t *)dPtr16 = *uPtr17;
           uPtr17 = uPtr17 + 1;
-          dPtr16 = (double *)((int32_t)dPtr16 + 4);
+          dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
         }
         iVal13 = DynCubeObj_GetPosition(local_108);
         local_dc = *(double *)(iVal13 + 0x10);
@@ -201,7 +201,7 @@ void ComputerMap_Trace(int32_t arg1)
         for (iVal15 = 6; iVal15 != 0; iVal15 = iVal15 + -1) {
           *(uint32_t *)dPtr16 = *uPtr17;
           uPtr17 = uPtr17 + 1;
-          dPtr16 = (double *)((int32_t)dPtr16 + 4);
+          dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
         }
         local_dc = *(double *)(iVal13 + 0x30);
         fVal19 = (long double)Vec3d_DistanceSq(iVal13 + 0x20,&local_ec);
@@ -226,7 +226,7 @@ void ComputerMap_Trace(int32_t arg1)
         for (iVal15 = 6; iVal15 != 0; iVal15 = iVal15 + -1) {
           *(uint32_t *)dPtr16 = *uPtr17;
           uPtr17 = uPtr17 + 1;
-          dPtr16 = (double *)((int32_t)dPtr16 + 4);
+          dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
         }
         iVal15 = DynCubeObj_GetPosition(iVal13);
         local_dc = *(double *)(iVal15 + 0x10);

@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_CreateHandler
  * Module    : human
- * Signature : void HumanView_CreateHandler(int32_t arg1)
+ * Signature : uint32_t HumanView_CreateHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-void HumanView_CreateHandler(int32_t arg1)
+uint32_t HumanView_CreateHandler(int32_t arg1)
 {
   long double fVal1;
 
@@ -46,8 +46,8 @@ void HumanView_CreateHandler(int32_t arg1)
   *(uint32_t *)(arg1 + 0x20c) = 0xffffffff;
   *(uint32_t *)(arg1 + 800) = 0;
   *(uint32_t *)(arg1 + 0x324) = 0;
-  *(float *)(arg1 + 0x1e4) = (float)fVal1;
+  *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) = (float)fVal1;
   fVal1 = (long double)fptan((long double)0.5235987901687622);
-  *(float *)(arg1 + 0x1e8) = (float)fVal1;
+  *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e8)) = (float)fVal1;
   return;
 }

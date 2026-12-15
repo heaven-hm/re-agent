@@ -3,7 +3,7 @@
  *
  * Name      : Human_UpdateMove
  * Module    : human
- * Signature : void Human_UpdateMove(int32_t arg1)
+ * Signature : uint32_t Human_UpdateMove(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-void Human_UpdateMove(int32_t arg1)
+uint32_t Human_UpdateMove(int32_t arg1)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
   float fVal3;
   float fVal4;
@@ -25,8 +25,8 @@ void Human_UpdateMove(int32_t arg1)
   bool bVal6;
   uint32_t uVal7;
   int32_t iVal8;
-  uint32_t *uPtr9;
-  double *dPtr10;
+  uint32_t * uPtr9;
+  double * dPtr10;
   long double fVal11;
   uint32_t local_68;
   float local_64;
@@ -55,7 +55,7 @@ void Human_UpdateMove(int32_t arg1)
   if ((*(int32_t *)(arg1 + 0x6f8) != 0) && ((local_68 & 4) != 0)) {
     local_44 = *(float *)(arg1 + 0x6d8);
     local_40 = *(float *)(arg1 + 0x6dc);
-    local_3c = *(float *)(arg1 + 0x6e0);
+    local_3c = *(float *)(uintptr_t)(int64_t)((arg1 + 0x6e0));
     if ((local_44 != 0.0) || ((local_40 != 0.0 || (local_3c != 0.0)))) {
       fVal2 = 1.0 / SQRT(local_3c * local_3c + local_40 * local_40 + local_44 * local_44);
       local_44 = local_44 * fVal2;
@@ -114,7 +114,7 @@ label_0046177e:
   for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
     *(uint32_t *)dPtr10 = *uPtr9;
     uPtr9 = uPtr9 + 1;
-    dPtr10 = (double *)((int32_t)dPtr10 + 4);
+    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
   }
   *(float *)(arg1 + 0x67c) = fVal2;
   fVal4 = *(float *)(arg1 + 0x680) * 0.9;

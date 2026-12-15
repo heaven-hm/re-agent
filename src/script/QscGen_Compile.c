@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_Compile
  * Module    : script
- * Signature : int32_t QscGen_Compile(uint32_t arg1,int32_t arg2)
+ * Signature : int32_t QscGen_Compile(uint32_t arg1, int32_t arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "script.h"
 
-int32_t QscGen_Compile(uint32_t arg1,int32_t arg2)
+int32_t QscGen_Compile(uint32_t arg1, int32_t arg2)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   char cVal2;
   int32_t iVal3;
-  char *cPtr4;
-  uint32_t *uPtr5;
-  uint32_t *uPtr6;
+  char * cPtr4;
+  uint32_t * uPtr5;
+  uint32_t * uPtr6;
   int32_t iVal7;
   uint32_t local_864;
-  uint32_t *local_85c;
+  uint32_t * local_85c;
   uint32_t local_858;
-  uint32_t **local_854;
+  uint32_t ** local_854;
   uint8_t local_850 [32];
   uint8_t local_830 [8];
   uint8_t local_828 [40];

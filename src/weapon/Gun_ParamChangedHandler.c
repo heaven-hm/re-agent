@@ -3,7 +3,7 @@
  *
  * Name      : Gun_ParamChangedHandler
  * Module    : weapon
- * Signature : void Gun_ParamChangedHandler(int32_t arg1)
+ * Signature : uint32_t Gun_ParamChangedHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-void Gun_ParamChangedHandler(int32_t arg1)
+uint32_t Gun_ParamChangedHandler(int32_t arg1)
 {
   uint32_t uVal1;
   int32_t iVal2;

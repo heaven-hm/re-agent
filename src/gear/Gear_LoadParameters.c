@@ -3,7 +3,7 @@
  *
  * Name      : Gear_LoadParameters
  * Module    : gear
- * Signature : void Gear_LoadParameters(int32_t arg1,uint32_t *arg2)
+ * Signature : uint32_t Gear_LoadParameters(int32_t arg1, uint32_t *arg2)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "gear.h"
 
-void Gear_LoadParameters(int32_t arg1,uint32_t *arg2)
+uint32_t Gear_LoadParameters(int32_t arg1, uint32_t *arg2)
 {
   float fVal1;
   double dVal2;
-  float *fPtr3;
-  double *dPtr4;
+  float * fPtr3;
+  double * dPtr4;
   uint32_t uVal5;
   int32_t iVal6;
-  double *dPtr7;
-  double *dPtr8;
+  double * dPtr7;
+  double * dPtr8;
   long double fVal9;
   double stackD_30;
   double stackD_28;
@@ -49,8 +49,8 @@ void Gear_LoadParameters(int32_t arg1,uint32_t *arg2)
   dPtr8 = &stackD_30;
   for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
     *(uint32_t *)dPtr8 = *(uint32_t *)dPtr7;
-    dPtr7 = (double *)((int32_t)dPtr7 + 4);
-    dPtr8 = (double *)((int32_t)dPtr8 + 4);
+    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
+    dPtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4));
   }
   stackD_30 = dVal2 + *dPtr4;
   stackD_28 = stackD_28 + dPtr4[1];

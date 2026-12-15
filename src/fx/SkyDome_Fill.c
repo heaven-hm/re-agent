@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_Fill
  * Module    : fx
- * Signature : void SkyDome_Fill(int32_t arg1)
+ * Signature : uint32_t SkyDome_Fill(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "fx.h"
 
-void SkyDome_Fill(int32_t arg1)
+uint32_t SkyDome_Fill(int32_t arg1)
 {
   uint32_t uVal1;
   float fVal2;
-  uint32_t *unaffEDI;
+  uint32_t * unaffEDI;
   int32_t iVal3;
   long double fVal4;
-  float *fPtr5;
+  float * fPtr5;
   float fVal6;
   float fVal7;
   float fVal8;

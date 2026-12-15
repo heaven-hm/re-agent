@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_PunchHandler
  * Module    : human
- * Signature : void SoldierPistol_PunchHandler(int32_t arg1,float *arg2)
+ * Signature : uint32_t SoldierPistol_PunchHandler(int32_t arg1, float *arg2)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "human.h"
 
-void SoldierPistol_PunchHandler(int32_t arg1,float *arg2)
+uint32_t SoldierPistol_PunchHandler(int32_t arg1, float *arg2)
 {
-  float *fPtr1;
+  float * fPtr1;
   float fVal2;
-  double *dPtr3;
-  double *dPtr4;
+  double * dPtr3;
+  double * dPtr4;
   int32_t iVal5;
   int32_t iVal6;
   uint32_t uVal7;
-  uint32_t *uPtr8;
+  uint32_t * uPtr8;
   double stackD_4c;
   double stackD_44;
   double stackD_3c;
@@ -34,7 +34,7 @@ void SoldierPistol_PunchHandler(int32_t arg1,float *arg2)
   uint32_t stackU_1c;
   uint32_t stackU_18;
   uint32_t stackU_14;
-  double *stackDPtr_c;
+  double * stackDPtr_c;
   float stackF_8;
   float stackF_4;
 
@@ -44,7 +44,7 @@ void SoldierPistol_PunchHandler(int32_t arg1,float *arg2)
     stackD_2c = (double)(*(float *)(arg1 + 0x88) * 4096.0);
     stackD_24 = (double)(*(float *)(arg1 + 0x94) * 4096.0);
     dPtr3 = (double *)DynCubeObj_GetPosition(arg1);
-    dPtr4 = (double *)DynCubeObj_GetPosition(arg2[1]);
+    dPtr4 = (double *)(uintptr_t)(int64_t)(DynCubeObj_GetPosition(arg2[1]));
     stackD_4c = *dPtr3 - *dPtr4;
     iVal5 = DynCubeObj_GetPosition(arg1);
     iVal6 = DynCubeObj_GetPosition(arg2[1]);
@@ -57,7 +57,7 @@ void SoldierPistol_PunchHandler(int32_t arg1,float *arg2)
     if (stackD_4c * stackD_34 + stackD_44 * stackD_2c + stackD_3c * stackD_24 < 0.0) {
       iVal5 = 0xd;
     }
-    *(int32_t *)(arg1 + 0x2e8) = iVal5;
+    *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x2e8)) = iVal5;
     HumanDamage_GetZone(fPtr1,iVal5);
     fVal2 = *(float *)(arg1 + 0x264 + iVal5 * 8) * *arg2;
     *(float *)(arg1 + 0x260 + iVal5 * 8) = fVal2 + *(float *)(arg1 + 0x260 + iVal5 * 8);
@@ -71,7 +71,7 @@ void SoldierPistol_PunchHandler(int32_t arg1,float *arg2)
       uPtr8 = (uint32_t *)(arg1 + 0xd20);
       for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
         *uPtr8 = *(uint32_t *)dPtr3;
-        dPtr3 = (double *)((int32_t)dPtr3 + 4);
+        dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
         uPtr8 = uPtr8 + 1;
       }
       uVal7 = uVal7 | 0x20000;

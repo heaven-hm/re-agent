@@ -3,7 +3,7 @@
  *
  * Name      : AsciiBox_Draw
  * Module    : menu
- * Signature : void AsciiBox_Draw(float arg1)
+ * Signature : uint32_t AsciiBox_Draw(double arg1)
  * Evidence  : CFG gate PASS, structural score 0.875, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "menu.h"
 
-void AsciiBox_Draw(float arg1)
+uint32_t AsciiBox_Draw(double arg1)
 {
-  char *cPtr1;
+  char * cPtr1;
   char cVal2;
   int32_t iVal3;
   uint16_t uVal4;
   int32_t iVal5;
   int32_t iVal6;
   int32_t iVal7;
-  char *cPtr8;
+  char * cPtr8;
   int32_t stackI_c;
   int32_t stackI_8;
 
   iVal3 = (int32_t)arg1;
-  iVal5 = MenuManager_GetFade(*(uint32_t *)((int32_t)arg1 + 0x44));
+  iVal5 = MenuManager_GetFade(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x44)));
   arg1 = (float)(iVal5 + -8) * 0.125;
   if (arg1 <= 0.0) {
     arg1 = 0.0;

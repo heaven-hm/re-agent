@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_ParamChangedHandler
  * Module    : fx
- * Signature : void ExplodeObject_ParamChangedHandler(int32_t arg1)
+ * Signature : uint32_t ExplodeObject_ParamChangedHandler(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void ExplodeObject_ParamChangedHandler(int32_t arg1)
+uint32_t ExplodeObject_ParamChangedHandler(int32_t arg1)
 {
   float fVal1;
   char cVal2;
@@ -24,11 +24,11 @@ void ExplodeObject_ParamChangedHandler(int32_t arg1)
   uint32_t uVal5;
   uint32_t uVal6;
   uint32_t uVal7;
-  char *cPtr8;
-  char *cPtr9;
-  uint32_t *uPtr10;
-  char *cPtr11;
-  uint32_t *uPtr12;
+  char * cPtr8;
+  char * cPtr9;
+  uint32_t * uPtr10;
+  char * cPtr11;
+  uint32_t * uPtr12;
   long double fVal13;
   char acStack_100 [128];
   uint8_t stackArr_80 [128];
@@ -123,9 +123,9 @@ void ExplodeObject_ParamChangedHandler(int32_t arg1)
     uPtr10 = uPtr10 + 1;
     uPtr12 = uPtr12 + 1;
   }
-  *(uint8_t *)(arg1 + 0x1e4) = 0;
+  *(uint8_t *)(uintptr_t)(int64_t)((arg1 + 0x1e4)) = 0;
   *(uint8_t *)(arg1 + 400) = 0;
-  *(uint32_t *)(arg1 + 0x1e8) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x1e8)) = 0;
   *(uint32_t *)(arg1 + 500) = 0xffffffff;
   *(uint32_t *)(arg1 + 0x1ec) = *(uint32_t *)(arg1 + 0x1f0);
   *(uint32_t *)(arg1 + 0x200) = uVal5;

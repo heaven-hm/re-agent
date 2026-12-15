@@ -3,7 +3,7 @@
  *
  * Name      : EnvironmentSound_UpdateAmbient
  * Module    : sound
- * Signature : void EnvironmentSound_UpdateAmbient(int32_t arg1)
+ * Signature : uint32_t EnvironmentSound_UpdateAmbient(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "sound.h"
 
-void EnvironmentSound_UpdateAmbient(int32_t arg1)
+uint32_t EnvironmentSound_UpdateAmbient(int32_t arg1)
 {
   uint32_t uVal1;
   long double fVal2;

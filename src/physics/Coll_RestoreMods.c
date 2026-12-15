@@ -3,7 +3,7 @@
  *
  * Name      : Coll_RestoreMods
  * Module    : physics
- * Signature : void Coll_RestoreMods(void)
+ * Signature : uint32_t Coll_RestoreMods(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "physics.h"
 
-void Coll_RestoreMods(void)
+uint32_t Coll_RestoreMods(void)
 {
   globalData_00b97df4 = globalData_00b97d80;
   globalData_00b97d24 = globalData_00b97d84;

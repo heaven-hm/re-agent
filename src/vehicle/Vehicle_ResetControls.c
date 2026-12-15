@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_ResetControls
  * Module    : vehicle
- * Signature : void Vehicle_ResetControls(int32_t arg1)
+ * Signature : uint32_t Vehicle_ResetControls(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "vehicle.h"
 
-void Vehicle_ResetControls(int32_t arg1)
+uint32_t Vehicle_ResetControls(int32_t arg1)
 {
   *(uint32_t *)(arg1 + 0x724) = 0;
   *(uint32_t *)(arg1 + 0x728) = 0;

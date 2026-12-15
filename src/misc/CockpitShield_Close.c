@@ -3,7 +3,7 @@
  *
  * Name      : CockpitShield_Close
  * Module    : misc
- * Signature : void CockpitShield_Close(void)
+ * Signature : uint32_t CockpitShield_Close(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void CockpitShield_Close(void)
+uint32_t CockpitShield_Close(void)
 {
   TaskType_Free(globalData_0057bd5c);
   return;

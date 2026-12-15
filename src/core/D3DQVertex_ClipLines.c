@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_ClipLines
  * Module    : core
- * Signature : void D3DQVertex_ClipLines(uint32_t *arg1)
+ * Signature : uint32_t D3DQVertex_ClipLines(uint32_t *arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "core.h"
 
-void D3DQVertex_ClipLines(uint32_t *arg1)
+uint32_t D3DQVertex_ClipLines(uint32_t *arg1)
 {
   int32_t iVal1;
-  float *fPtr2;
+  float * fPtr2;
   uint32_t uVal3;
   uint32_t uVal4;
-  uint32_t *uPtr5;
-  float *fPtr6;
-  float **fPtrPtr7;
-  float *fPtr8;
+  uint32_t * uPtr5;
+  float * fPtr6;
+  float ** fPtrPtr7;
+  float * fPtr8;
   float afStack_148 [10];
   float afStack_120 [10];
   float afStack_f8 [10];
   uint32_t stackU_d0;
-  CodePointer *stackCPtr_cc;
-  float **ppfStack_c8;
+  CodePointer * stackCPtr_cc;
+  float ** ppfStack_c8;
   int32_t local_b4;
   int32_t local_b0;
   float local_ac [4];
@@ -47,7 +47,7 @@ void D3DQVertex_ClipLines(uint32_t *arg1)
   float local_68;
   float local_64;
   uint32_t local_60;
-  float *local_5c [5];
+  float * local_5c [5];
   float local_48 [9];
   float local_24 [9];
 
@@ -85,7 +85,7 @@ void D3DQVertex_ClipLines(uint32_t *arg1)
           }
           ppfStack_c8 = local_5c;
           local_5c[0] = (float *)0x1;
-          stackCPtr_cc = (CodePointer *)0x50e418;
+          stackCPtr_cc = (CodePointer *)(uintptr_t)(int64_t)(0x50e418);
           D3DQVertex_Emit();
         }
         else if ((uVal3 & uVal4) == 0) {

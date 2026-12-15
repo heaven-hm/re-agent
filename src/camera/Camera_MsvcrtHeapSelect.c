@@ -21,7 +21,7 @@ int32_t Camera_MsvcrtHeapSelect(void)
   BOOL BVar2;
   DWORD DVar3;
   int32_t iVal4;
-  char *cPtr5;
+  char * cPtr5;
   uint8_t unaffBL;
   char local_1230 [4240];
   char local_1a0 [260];

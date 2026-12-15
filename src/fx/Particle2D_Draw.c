@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Draw
  * Module    : fx
- * Signature : void Particle2D_Draw(float arg1)
+ * Signature : uint32_t Particle2D_Draw(double arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "fx.h"
 
-void Particle2D_Draw(float arg1)
+uint32_t Particle2D_Draw(double arg1)
 {
   float fVal1;
   float fVal2;
@@ -57,16 +57,16 @@ void Particle2D_Draw(float arg1)
   stackF_8 = 0.0;
   stackF_4 = 0.0;
   stackI_58 = 0;
-  if (*(float *)((int32_t)arg1 + 0xdc) <= 0.0) {
-    fVal9 = *(float *)((int32_t)arg1 + 0xd0);
-    fVal8 = *(float *)((int32_t)arg1 + 0xd4);
-    stackF_10 = *(float *)((int32_t)arg1 + 0xd8);
+  if (*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xdc)) <= 0.0) {
+    fVal9 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xd0));
+    fVal8 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xd4));
+    stackF_10 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xd8));
   }
   else {
     Particle2D_GetLight(arg1,&stackF_c);
-    fVal9 = stackF_c + *(float *)((int32_t)fVal6 + 0xd0);
-    fVal8 = stackF_8 + *(float *)((int32_t)fVal6 + 0xd4);
-    stackF_10 = stackF_4 + *(float *)((int32_t)fVal6 + 0xd8);
+    fVal9 = stackF_c + *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xd0));
+    fVal8 = stackF_8 + *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xd4));
+    stackF_10 = stackF_4 + *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xd8));
     if (fVal8 <= stackF_10) {
       fVal1 = stackF_10;
     }
@@ -113,14 +113,14 @@ void Particle2D_Draw(float arg1)
     stackF_18 = fVal9;
     stackF_14 = fVal8;
   }
-  if (*(int32_t *)((int32_t)fVal6 + 0xf0) != 0) {
+  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xf0)) != 0) {
     do {
-      iVal7 = *(int32_t *)(*(int32_t *)((int32_t)fVal6 + 0x6c) + stackI_58 * 4);
+      iVal7 = *(int32_t *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)fVal6 + 0x6c) + stackI_58 * 4));
       TransContext_Project(&stackF_48,&arg1,iVal7);
-      if ((2048.0 < arg1) && (arg1 < *(float *)((int32_t)fVal6 + 0xe0))) {
-        stackF_20 = *(float *)((int32_t)fVal6 + 0xbc);
-        stackF_1c = *(float *)((int32_t)fVal6 + 0xc0);
-        if (*(float *)((int32_t)fVal6 + 0xe4) != 0.0) {
+      if ((2048.0 < arg1) && (arg1 < *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xe0)))) {
+        stackF_20 = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xbc));
+        stackF_1c = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xc0));
+        if (*(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xe4)) != 0.0) {
           stackF_20 = stackF_20 * *(float *)(iVal7 + 0x3c);
           stackF_1c = stackF_1c * *(float *)(iVal7 + 0x3c);
         }
@@ -158,13 +158,13 @@ void Particle2D_Draw(float arg1)
           stackF_24 = stackF_44 + fVal1 * stackF_4c + fVal3;
           stackF_3c = stackF_44 + (fVal1 * stackF_4c - fVal3);
         }
-        uVal4 = *(uint32_t *)((int32_t)fVal6 + 0xe8);
+        uVal4 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xe8));
         if (uVal4 != 0) {
           if ((uVal4 & 0x80000) == 0) {
             stackU_5c = 0x3f800000;
-            fVal9 = *(float *)((int32_t)fVal6 + 0xd0) * *(float *)(iVal7 + 0x30);
-            fVal8 = *(float *)((int32_t)fVal6 + 0xd4) * *(float *)(iVal7 + 0x30);
-            stackF_10 = *(float *)((int32_t)fVal6 + 0xd8) * *(float *)(iVal7 + 0x30);
+            fVal9 = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xd0)) * *(float *)(iVal7 + 0x30);
+            fVal8 = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xd4)) * *(float *)(iVal7 + 0x30);
+            stackF_10 = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xd8)) * *(float *)(iVal7 + 0x30);
             stackF_18 = fVal9;
             stackF_14 = fVal8;
           }
@@ -172,12 +172,12 @@ void Particle2D_Draw(float arg1)
             stackU_5c = *(uint32_t *)(iVal7 + 0x30);
           }
         }
-        if (*(char *)((int32_t)fVal6 + 0xfc) == '\0') {
+        if (*(char *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xfc)) == '\0') {
           iVal7 = 0;
-          iVal12 = *(int32_t *)((int32_t)fVal6 + 0x80);
+          iVal12 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x80));
         }
         else {
-          iVal12 = *(int32_t *)((int32_t)fVal6 + 0x80);
+          iVal12 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x80));
           iVal7 = *(uint8_t *)(*(int16_t *)(iVal7 + 0x28) + 0x10 + *(int32_t *)(iVal12 + 0xc)) - 1;
         }
         QVertex_DrawQuadEx(iVal12,stackF_30,stackF_2c,stackF_38,stackF_34,stackF_40,stackF_3c,
@@ -185,7 +185,7 @@ void Particle2D_Draw(float arg1)
                             uVal4 | 0x1000000,0);
       }
       stackI_58 = stackI_58 + 1;
-    } while (stackI_58 < *(int32_t *)((int32_t)fVal6 + 0xf0));
+    } while (stackI_58 < *(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xf0)));
   }
   return;
 }

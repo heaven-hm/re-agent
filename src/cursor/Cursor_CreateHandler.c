@@ -3,7 +3,7 @@
  *
  * Name      : Cursor_CreateHandler
  * Module    : cursor
- * Signature : void Cursor_CreateHandler(int32_t arg1,uint32_t arg2)
+ * Signature : uint32_t Cursor_CreateHandler(int32_t arg1, uint32_t arg2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "cursor.h"
 
-void Cursor_CreateHandler(int32_t arg1,uint32_t arg2)
+uint32_t Cursor_CreateHandler(int32_t arg1, uint32_t arg2)
 {
   *(uint32_t *)(arg1 + 0x20) = arg2;
   *(uint32_t *)(arg1 + 0x34) = 0;

@@ -3,7 +3,7 @@
  *
  * Name      : RenderMode_CreateMethod
  * Module    : render
- * Signature : void RenderMode_CreateMethod(uint32_t arg1)
+ * Signature : uint32_t RenderMode_CreateMethod(uint32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "render.h"
 
-void RenderMode_CreateMethod(uint32_t arg1)
+uint32_t RenderMode_CreateMethod(uint32_t arg1)
 {
   int32_t iVal1;
-  char *cPtr2;
+  char * cPtr2;
 
   iVal1 = 0;
   cPtr2 = &globalData_00a94a84;

@@ -3,7 +3,7 @@
  *
  * Name      : ComputerStartup_Render
  * Module    : menu
- * Signature : void ComputerStartup_Render(void)
+ * Signature : uint32_t ComputerStartup_Render(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-void ComputerStartup_Render(void)
+uint32_t ComputerStartup_Render(void)
 {
   float fVal1;
   float fVal2;
@@ -26,90 +26,90 @@ void ComputerStartup_Render(void)
   float fVal7;
   uint32_t uVal8;
   float fVal9;
-  int32_t *ptrVal10;
+  int32_t * ptrVal10;
   uint32_t uVal11;
-  float *fPtr12;
+  float * fPtr12;
   float stackF_204;
   float stackF_200;
   uint32_t stackU_1fc;
   uint32_t stackU_1f8;
-  int32_t *piStack_1f4;
-  int32_t *piStack_1f0;
+  int32_t * piStack_1f4;
+  int32_t * piStack_1f0;
   uint32_t stackU_1ec;
-  float *stackFPtr_1e8;
+  float * stackFPtr_1e8;
   uint64_t stackU_1e4;
   float stackF_1dc;
   float stackF_1d8;
-  int32_t *piStack_1d4;
+  int32_t * piStack_1d4;
   uint32_t stackU_1d0;
   uint32_t stackU_1cc;
-  int32_t *piStack_1c8;
+  int32_t * piStack_1c8;
   float stackF_1c4;
   uint32_t stackU_1c0;
-  int32_t *piStack_1bc;
+  int32_t * piStack_1bc;
   uint32_t stackU_1b8;
   float stackF_1b4;
-  int32_t *piStack_1b0;
+  int32_t * piStack_1b0;
   uint32_t stackU_1ac;
   uint32_t stackU_1a8;
   float stackF_1a4;
-  int32_t *piStack_1a0;
+  int32_t * piStack_1a0;
   uint32_t stackU_19c;
   uint32_t stackU_198;
   float stackF_194;
-  int32_t *piStack_190;
+  int32_t * piStack_190;
   uint32_t stackU_18c;
   uint32_t stackU_188;
   float stackF_184;
-  int32_t *piStack_180;
+  int32_t * piStack_180;
   uint32_t stackU_17c;
   uint32_t stackU_178;
   uint32_t stackU_174;
-  int32_t *piStack_170;
+  int32_t * piStack_170;
   uint32_t stackU_16c;
   uint32_t stackU_168;
   uint32_t stackU_164;
-  int32_t *piStack_160;
+  int32_t * piStack_160;
   uint32_t stackU_15c;
   uint32_t stackU_158;
   uint32_t stackU_154;
-  int32_t *piStack_150;
+  int32_t * piStack_150;
   uint32_t stackU_14c;
   uint32_t stackU_148;
   uint32_t stackU_144;
-  int32_t *piStack_140;
+  int32_t * piStack_140;
   uint32_t stackU_13c;
   uint32_t stackU_138;
-  int32_t *piStack_134;
+  int32_t * piStack_134;
   uint32_t stackU_130;
   uint32_t stackU_12c;
-  int32_t *piStack_128;
+  int32_t * piStack_128;
   uint32_t stackU_124;
   uint32_t stackU_120;
-  int32_t *piStack_11c;
+  int32_t * piStack_11c;
   uint32_t stackU_118;
   uint32_t stackU_114;
-  int32_t *piStack_110;
+  int32_t * piStack_110;
   uint32_t stackU_10c;
   uint32_t stackU_108;
-  int32_t *piStack_104;
+  int32_t * piStack_104;
   uint32_t stackU_100;
   uint32_t stackU_fc;
-  int32_t *piStack_f8;
+  int32_t * piStack_f8;
   uint32_t stackU_f4;
   uint32_t stackU_f0;
-  int32_t *piStack_ec;
+  int32_t * piStack_ec;
   uint32_t stackU_e8;
   uint32_t stackU_e4;
-  int32_t *piStack_e0;
+  int32_t * piStack_e0;
   uint32_t stackU_dc;
   uint32_t stackU_d8;
-  int32_t *piStack_d4;
+  int32_t * piStack_d4;
   uint32_t stackU_d0;
   uint32_t stackU_cc;
-  int32_t *piStack_c8;
+  int32_t * piStack_c8;
   uint32_t stackU_c4;
-  uint8_t *stackUPtr_c0;
+  uint8_t * stackUPtr_c0;
   uint8_t stackArr_40 [56];
   int32_t stackI_8;
 
@@ -231,8 +231,8 @@ void ComputerStartup_Render(void)
   (**(CodePointer **)(*globalData_005ca114 + 0x50))();
   stackF_1d8 = 8.40779e-45;
   stackF_1dc = 2.8026e-44;
-  igi_subpiece32((const void *)&(stackU_1e4), 0) = 0x466672;
-  igi_subpiece32((const void *)&(stackU_1e4), 4) = globalData_005ca114;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_1e4))){(const void *)&(stackU_1e4)}), 0, 0x466672);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_1e4))){(const void *)&(stackU_1e4)}), 4, globalData_005ca114);
   (**(CodePointer **)(*globalData_005ca114 + 0x50))();
   if (*(int32_t *)(stackI_8 + 0x20) == 0) {
     piStack_1f0 = *(int32_t **)(stackI_8 + 0x88);
@@ -243,21 +243,21 @@ void ComputerStartup_Render(void)
     (**(CodePointer **)(*piStack_1f0 + 0xc))();
     *stackFPtr_1e8 = (float)(int32_t)(int64_t)ROUND(globalData_00bcabb8);
     stackFPtr_1e8[1] = (float)(int32_t)(int64_t)ROUND(globalData_00bcabbc);
-    stackFPtr_1e8[2] = (float)piStack_1c8;
+    stackFPtr_1e8[2] = igi_pointer_float(piStack_1c8);
     stackFPtr_1e8[3] = stackF_1c4;
     stackFPtr_1e8[4] = -1.7014118e+38;
     stackFPtr_1e8 = stackFPtr_1e8 + 5;
     *stackFPtr_1e8 = (float)(int32_t)(int64_t)ROUND(globalData_00bcabb8);
     stackFPtr_1e8[1] =
          (float)(int32_t)(int64_t)ROUND(_globalData_00bcabc4) + (float)(int32_t)(int64_t)ROUND(globalData_00bcabbc);
-    stackFPtr_1e8[2] = (float)piStack_1c8;
+    stackFPtr_1e8[2] = igi_pointer_float(piStack_1c8);
     stackFPtr_1e8[3] = stackF_1c4;
     stackFPtr_1e8[4] = -1.7014118e+38;
     stackFPtr_1e8 = stackFPtr_1e8 + 5;
     *stackFPtr_1e8 = (float)(int32_t)(int64_t)ROUND(_globalData_00bcabc0) +
                    (float)(int32_t)(int64_t)ROUND(globalData_00bcabb8);
     stackFPtr_1e8[1] = (float)(int32_t)(int64_t)ROUND(globalData_00bcabbc);
-    stackFPtr_1e8[2] = (float)piStack_1c8;
+    stackFPtr_1e8[2] = igi_pointer_float(piStack_1c8);
     stackFPtr_1e8[3] = stackF_1c4;
     stackFPtr_1e8[4] = -1.7014118e+38;
     stackFPtr_1e8 = stackFPtr_1e8 + 5;
@@ -265,7 +265,7 @@ void ComputerStartup_Render(void)
                    (float)(int32_t)(int64_t)ROUND(globalData_00bcabb8);
     stackU_1e4 = (int64_t)ROUND(globalData_00bcabbc);
     stackFPtr_1e8[1] = (float)(int32_t)(int64_t)ROUND(_globalData_00bcabc4) + (float)(int32_t)(uint32_t)stackU_1e4;
-    stackFPtr_1e8[2] = (float)piStack_1c8;
+    stackFPtr_1e8[2] = igi_pointer_float(piStack_1c8);
     stackFPtr_1e8[3] = stackF_1c4;
     stackFPtr_1e8[4] = -1.7014118e+38;
     stackFPtr_1e8 = stackFPtr_1e8 + 5;
@@ -301,32 +301,32 @@ void ComputerStartup_Render(void)
   piStack_1a0 = (int32_t *)0x3f800000;
   stackU_19c = 0x3f800000;
   stackU_198 = 0;
-  piStack_1bc = (int32_t *)((float)(int32_t)(int64_t)ROUND(_globalData_00bcabc0) * 0.5);
-  piStack_1d4 = (int32_t *)((float)(int32_t)(int64_t)ROUND(_globalData_00bcabc0) * 0.15);
+  piStack_1bc = (int32_t *)(uintptr_t)(int64_t)(((float)(int32_t)(int64_t)ROUND(_globalData_00bcabc0) * 0.5));
+  piStack_1d4 = (int32_t *)(uintptr_t)(int64_t)(((float)(int32_t)(int64_t)ROUND(_globalData_00bcabc0) * 0.15));
   stackF_1d8 = (float)(int32_t)(int64_t)ROUND(_globalData_00bcabc4) * 0.65;
-  igi_subpiece32((const void *)&(stackU_1e4), 0) = (uint32_t)(int64_t)ROUND(*(float *)(stackI_8 + 0x34) * 255.0);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_1e4))){(const void *)&(stackU_1e4)}), 0, (uint32_t)(int64_t)ROUND(*(float *)(stackI_8 + 0x34) * 255.0));
   uVal8 = (uint32_t)stackU_1e4 | 0xffffff00;
-  igi_subpiece32((const void *)&(stackU_1e4), 0) = (uint32_t)(int64_t)ROUND(*(float *)(stackI_8 + 0x38) * 255.0);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_1e4))){(const void *)&(stackU_1e4)}), 0, (uint32_t)(int64_t)ROUND(*(float *)(stackI_8 + 0x38) * 255.0));
   uVal8 = uVal8 << 8 | (uint32_t)stackU_1e4;
-  igi_subpiece32((const void *)&(stackU_1e4), 0) = (uint32_t)(int64_t)ROUND(*(float *)(stackI_8 + 0x3c) * 255.0);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(stackU_1e4))){(const void *)&(stackU_1e4)}), 0, (uint32_t)(int64_t)ROUND(*(float *)(stackI_8 + 0x3c) * 255.0));
   fVal9 = (float)(uVal8 << 8 | (uint32_t)stackU_1e4);
-  fVal2 = ROUND((float)piStack_1bc);
+  fVal2 = ROUND(igi_pointer_float(piStack_1bc));
   stackU_1e4 = (int64_t)ROUND(stackF_1dc);
   iVal5 = 0;
   do {
     iVal6 = iVal5 + 4;
-    *stackFPtr_1e8 = (float)(int32_t)(int64_t)fVal2 * *(float *)((int32_t)&stackF_1b4 + iVal5) +
-                   (float)piStack_1d4;
+    *stackFPtr_1e8 = (float)(int32_t)(int64_t)fVal2 * *(float *)(uintptr_t)(int64_t)(((int32_t)&stackF_1b4 + iVal5)) +
+                   igi_pointer_float(piStack_1d4);
     stackFPtr_1e8[1] =
-         (float)(int32_t)(uint32_t)stackU_1e4 * *(float *)((int32_t)&stackF_194 + iVal5) + stackF_1d8;
-    stackFPtr_1e8[2] = (float)piStack_1c8;
+         (float)(int32_t)(uint32_t)stackU_1e4 * *(float *)(uintptr_t)(int64_t)(((int32_t)&stackF_194 + iVal5)) + stackF_1d8;
+    stackFPtr_1e8[2] = igi_pointer_float(piStack_1c8);
     stackFPtr_1e8[3] = stackF_1c4;
-    fVal1 = *(float *)((int32_t)&stackF_184 + iVal5);
+    fVal1 = *(float *)(uintptr_t)(int64_t)(((int32_t)&stackF_184 + iVal5));
     stackFPtr_1e8[4] = fVal9;
-    stackFPtr_1e8[5] = (float)(int32_t)(int64_t)fVal2 * fVal1 + (float)piStack_1d4;
+    stackFPtr_1e8[5] = (float)(int32_t)(int64_t)fVal2 * fVal1 + igi_pointer_float(piStack_1d4);
     stackFPtr_1e8[6] =
-         (float)(int32_t)(uint32_t)stackU_1e4 * *(float *)((int32_t)&stackF_1a4 + iVal5) + stackF_1d8;
-    stackFPtr_1e8[7] = (float)piStack_1c8;
+         (float)(int32_t)(uint32_t)stackU_1e4 * *(float *)(uintptr_t)(int64_t)(((int32_t)&stackF_1a4 + iVal5)) + stackF_1d8;
+    stackFPtr_1e8[7] = igi_pointer_float(piStack_1c8);
     stackFPtr_1e8[8] = stackF_1c4;
     stackFPtr_1e8[9] = fVal9;
     stackFPtr_1e8 = stackFPtr_1e8 + 10;
@@ -353,29 +353,29 @@ void ComputerStartup_Render(void)
   *fPtr12 = fVal1;
   fVal3 = stackF_204 + 1.0;
   fPtr12[1] = fVal3;
-  fPtr12[2] = (float)piStack_1f4;
-  fPtr12[3] = (float)piStack_1f0;
+  fPtr12[2] = igi_pointer_float(piStack_1f4);
+  fPtr12[3] = igi_pointer_float(piStack_1f0);
   fPtr12[4] = fVal7;
   fPtr12 = fPtr12 + 5;
   *fPtr12 = fVal1;
   fVal4 = (stackF_204 + 2.8026e-45) - 0.5;
   fPtr12[1] = fVal4;
-  fPtr12[2] = (float)piStack_1f4;
-  fPtr12[3] = (float)piStack_1f0;
-  fVal1 = (float)stackFPtr_1e8 - 1.0;
+  fPtr12[2] = igi_pointer_float(piStack_1f4);
+  fPtr12[3] = igi_pointer_float(piStack_1f0);
+  fVal1 = igi_pointer_float(stackFPtr_1e8) - 1.0;
   fPtr12[4] = fVal7;
   fPtr12 = fPtr12 + 5;
   fVal2 = fVal1 * (fVal2 / fVal9) + stackF_200 + 0.5;
   *fPtr12 = fVal2;
   fPtr12[1] = fVal3;
-  fPtr12[2] = (float)piStack_1f4;
-  fPtr12[3] = (float)piStack_1f0;
+  fPtr12[2] = igi_pointer_float(piStack_1f4);
+  fPtr12[3] = igi_pointer_float(piStack_1f0);
   fPtr12[4] = fVal7;
   fPtr12 = fPtr12 + 5;
   *fPtr12 = fVal2;
   fPtr12[1] = fVal4;
-  fPtr12[2] = (float)piStack_1f4;
-  fPtr12[3] = (float)piStack_1f0;
+  fPtr12[2] = igi_pointer_float(piStack_1f4);
+  fPtr12[3] = igi_pointer_float(piStack_1f0);
   fPtr12[4] = fVal7;
   (**(CodePointer **)(**(int32_t **)(stackI_8 + 0x88) + 0x10))
             (*(int32_t **)(stackI_8 + 0x88),ptrVal10,uVal11,fPtr12 + 5);

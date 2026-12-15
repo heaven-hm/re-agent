@@ -3,7 +3,7 @@
  *
  * Name      : FlashTask_Shutdown
  * Module    : misc
- * Signature : void FlashTask_Shutdown(void)
+ * Signature : uint32_t FlashTask_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void FlashTask_Shutdown(void)
+uint32_t FlashTask_Shutdown(void)
 {
   TaskType_Free(globalData_0054f7a0);
   globalData_00a845ec = 0;

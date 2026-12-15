@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_GetMuzzle
  * Module    : world
- * Signature : void StationaryGun_GetMuzzle(int32_t arg1,uint32_t *arg2,uint32_t *arg3)
+ * Signature : uint32_t StationaryGun_GetMuzzle(int32_t arg1, uint32_t *arg2, uint32_t *arg3)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "world.h"
 
-void StationaryGun_GetMuzzle(int32_t arg1,uint32_t *arg2,uint32_t *arg3)
+uint32_t StationaryGun_GetMuzzle(int32_t arg1, uint32_t *arg2, uint32_t *arg3)
 {
   int32_t iVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
 
   uPtr2 = (uint32_t *)(arg1 + 0x188);
   for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {

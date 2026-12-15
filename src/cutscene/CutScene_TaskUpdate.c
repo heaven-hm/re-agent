@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_TaskUpdate
  * Module    : cutscene
- * Signature : void CutScene_TaskUpdate(int32_t arg1)
+ * Signature : uint32_t CutScene_TaskUpdate(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "cutscene.h"
 
-void CutScene_TaskUpdate(int32_t arg1)
+uint32_t CutScene_TaskUpdate(int32_t arg1)
 {
-  int32_t *ptrVal1;
+  int32_t * ptrVal1;
   char cVal2;
   uint32_t uVal3;
   uint32_t uVal4;
   int32_t iVal5;
-  uint32_t *uPtr6;
+  uint32_t * uPtr6;
   long double fVal7;
   int32_t stackI_8;
 
@@ -48,13 +48,13 @@ void CutScene_TaskUpdate(int32_t arg1)
   cVal2 = VarString_HasExpr(arg1 + 0x7c);
   if (cVal2 != '\0') {
     fVal7 = (long double)VarString_EvalReal(arg1 + 0x7c,arg1);
-    igi_subpiece8((const void *)&(stackI_8), 0) = (char)(int64_t)ROUND(fVal7);
+    igi_store_subpiece8((void *)&((__typeof__((const void *)&(stackI_8))){(const void *)&(stackI_8)}), 0, (char)(int64_t)ROUND(fVal7));
     *(char *)(arg1 + 0x60) = (char)stackI_8;
   }
   cVal2 = VarString_HasExpr(arg1 + 0xcc);
   if (cVal2 != '\0') {
     fVal7 = (long double)VarString_EvalReal(arg1 + 0xcc,arg1);
-    igi_subpiece8((const void *)&(stackI_8), 0) = (char)(int64_t)ROUND(fVal7);
+    igi_store_subpiece8((void *)&((__typeof__((const void *)&(stackI_8))){(const void *)&(stackI_8)}), 0, (char)(int64_t)ROUND(fVal7));
     if ((char)stackI_8 != '\0') {
       *(uint32_t *)(arg1 + 100) = 0;
       *(uint8_t *)(arg1 + 0x61) = 0;

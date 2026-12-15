@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjContainer_Run
  * Module    : misc
- * Signature : void SimpointObjContainer_Run(int32_t arg1)
+ * Signature : uint32_t SimpointObjContainer_Run(int32_t arg1)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "misc.h"
 
-void SimpointObjContainer_Run(int32_t arg1)
+uint32_t SimpointObjContainer_Run(int32_t arg1)
 {
   float fVal1;
   float fVal2;
@@ -23,12 +23,12 @@ void SimpointObjContainer_Run(int32_t arg1)
   float fVal4;
   uint32_t uVal5;
   int32_t iVal6;
-  uint32_t *uPtr7;
-  int32_t *ptrVal8;
-  double *dPtr9;
-  float *fPtr10;
-  float *fPtr11;
-  double *dPtr12;
+  uint32_t * uPtr7;
+  int32_t * ptrVal8;
+  double * dPtr9;
+  float * fPtr10;
+  float * fPtr11;
+  double * dPtr12;
   float local_a0 [4];
   float local_90;
   float local_8c;
@@ -89,8 +89,8 @@ void SimpointObjContainer_Run(int32_t arg1)
       dPtr12 = (double *)(ptrVal8 + 8);
       for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
         *(uint32_t *)dPtr12 = *(uint32_t *)dPtr9;
-        dPtr9 = (double *)((int32_t)dPtr9 + 4);
-        dPtr12 = (double *)((int32_t)dPtr12 + 4);
+        dPtr9 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr9 + 4));
+        dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
       }
       local_a0[0] = local_4c * (float)ptrVal8[0x1f] +
                     local_48 * (float)ptrVal8[0x22] + local_50 * (float)ptrVal8[0x1c];

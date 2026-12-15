@@ -18,13 +18,13 @@
 uint32_t * File_AddLoaded(char *arg1)
 {
   char cVal1;
-  uint32_t *uPtr2;
+  uint32_t * uPtr2;
   uint32_t uVal3;
   int32_t iVal4;
   uint32_t uVal5;
-  char *cPtr6;
-  uint32_t *uPtr7;
-  char *cPtr8;
+  char * cPtr6;
+  uint32_t * uPtr7;
+  char * cPtr8;
 
   uVal3 = 0xffffffff;
   cPtr6 = arg1;

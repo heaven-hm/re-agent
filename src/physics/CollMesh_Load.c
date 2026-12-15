@@ -17,12 +17,12 @@
 
 uint32_t * CollMesh_Load(uint32_t arg1)
 {
-  uint32_t *uPtr1;
+  uint32_t * uPtr1;
   uint32_t uVal2;
   int32_t iVal3;
   int32_t iVal4;
   int32_t iVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
   int32_t iVal7;
   int32_t iVal8;
   uint32_t local_8 [2];

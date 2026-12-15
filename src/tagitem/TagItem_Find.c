@@ -3,7 +3,7 @@
  *
  * Name      : TagItem_Find
  * Module    : tagitem
- * Signature : int32_t * TagItem_Find(int32_t arg1,uint8_t *arg2)
+ * Signature : int32_t * TagItem_Find(int32_t arg1, uint8_t *arg2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "tagitem.h"
 
-int32_t * TagItem_Find(int32_t arg1,uint8_t *arg2)
+int32_t * TagItem_Find(int32_t arg1, uint8_t *arg2)
 {
   uint8_t bVal1;
-  int32_t *ptrVal2;
+  int32_t * ptrVal2;
   char cVal3;
-  uint8_t *bPtr4;
+  uint8_t * bPtr4;
   int32_t iVal5;
-  uint8_t *bPtr6;
+  uint8_t * bPtr6;
   bool bVal7;
 
   ptrVal2 = *(int32_t **)(arg1 + 8);

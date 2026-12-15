@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AA562
  * Module    : unknown
- * Signature : void Unresolved_004AA562(void)
+ * Signature : uint32_t Unresolved_004AA562(void)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "unknown.h"
 
-void Unresolved_004AA562(void)
+uint32_t Unresolved_004AA562(void)
 {
   if (globalData_00c32548 == 0) {
     Unresolved_004AA19E(0xfffffffd);

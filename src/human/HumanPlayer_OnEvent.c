@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_OnEvent
  * Module    : human
- * Signature : void HumanPlayer_OnEvent(float arg1,float *arg2)
+ * Signature : uint32_t HumanPlayer_OnEvent(double arg1, float *arg2)
  * Evidence  : CFG gate PASS, structural score 0.583, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "human.h"
 
-void HumanPlayer_OnEvent(float arg1,float *arg2)
+uint32_t HumanPlayer_OnEvent(double arg1, float *arg2)
 {
-  float *fPtr1;
+  float * fPtr1;
   int32_t iVal2;
   char cVal3;
-  int32_t *ptrVal4;
-  double *dPtr5;
-  double *dPtr6;
+  int32_t * ptrVal4;
+  double * dPtr5;
+  double * dPtr6;
   int32_t iVal7;
   int32_t iVal8;
   uint32_t uVal9;
   uint32_t uVal10;
   long double fVal11;
-  char *cPtr12;
+  char * cPtr12;
   double stackD_30;
   double stackD_28;
   double stackD_20;
@@ -37,8 +37,8 @@ void HumanPlayer_OnEvent(float arg1,float *arg2)
   double stackD_8;
 
   iVal2 = (int32_t)arg1;
-  fPtr1 = (float *)((int32_t)arg1 + 0x254);
-  if (*(char *)((int32_t)arg1 + 0xcf6) == '\0') {
+  fPtr1 = (float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x254));
+  if (*(char *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xcf6)) == '\0') {
     return;
   }
   ptrVal4 = (int32_t *)Profile_GetActive();
@@ -46,11 +46,11 @@ void HumanPlayer_OnEvent(float arg1,float *arg2)
     Warning_Show(string_No_active_playerprofile_found_00538484);
     return;
   }
-  stackD_18 = (double)(*(float *)((int32_t)arg1 + 0x7c) * 4096.0);
-  stackD_10 = (double)(*(float *)((int32_t)arg1 + 0x88) * 4096.0);
-  stackD_8 = (double)(*(float *)((int32_t)arg1 + 0x94) * 4096.0);
-  dPtr5 = (double *)DynCubeObj_GetPosition(arg1);
-  dPtr6 = (double *)DynCubeObj_GetPosition(arg2[1]);
+  stackD_18 = (double)(*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x7c)) * 4096.0);
+  stackD_10 = (double)(*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x88)) * 4096.0);
+  stackD_8 = (double)(*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x94)) * 4096.0);
+  dPtr5 = (double *)(uintptr_t)(int64_t)(DynCubeObj_GetPosition(arg1));
+  dPtr6 = (double *)(uintptr_t)(int64_t)(DynCubeObj_GetPosition(arg2[1]));
   stackD_30 = *dPtr5 - *dPtr6;
   iVal7 = DynCubeObj_GetPosition(arg1);
   iVal8 = DynCubeObj_GetPosition(arg2[1]);
@@ -63,9 +63,9 @@ void HumanPlayer_OnEvent(float arg1,float *arg2)
   if (stackD_30 * stackD_18 + stackD_28 * stackD_10 + stackD_20 * stackD_8 < 0.0) {
     iVal7 = 0xd;
   }
-  *(int32_t *)((int32_t)arg1 + 0x2e8) = iVal7;
+  *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x2e8)) = iVal7;
   HumanDamage_GetZone(fPtr1,iVal7);
-  arg1 = *(float *)((int32_t)arg1 + 0x264 + iVal7 * 8) * *arg2;
+  arg1 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x264 + iVal7 * 8)) * *arg2;
   iVal8 = *ptrVal4;
   if (iVal8 == 0) {
     arg1 = arg1 * 0.75;

@@ -3,7 +3,7 @@
  *
  * Name      : Switch_Destroy
  * Module    : world
- * Signature : void Switch_Destroy(int32_t arg1)
+ * Signature : uint32_t Switch_Destroy(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-void Switch_Destroy(int32_t arg1)
+uint32_t Switch_Destroy(int32_t arg1)
 {
   if (*(char *)(arg1 + 0x220) != '\0') {
     *(uint8_t *)(arg1 + 0x1c2) = 1;

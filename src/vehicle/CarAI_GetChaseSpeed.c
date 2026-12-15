@@ -17,19 +17,19 @@
 
 long double CarAI_GetChaseSpeed(int32_t arg1)
 {
-  double *dPtr1;
-  uint32_t *uPtr2;
+  double * dPtr1;
+  uint32_t * uPtr2;
   int32_t iVal3;
-  uint32_t **uPtrPtr4;
-  double *dPtr5;
-  uint32_t ***ptrptrptrU6;
+  uint32_t ** uPtrPtr4;
+  double * dPtr5;
+  uint32_t *** ptrptrptrU6;
   long double fVal7;
-  uint32_t **appuStack_a8 [2];
-  double *stackDPtr_a0;
-  double *stackDPtr_9c;
-  double *stackDPtr_98;
-  double *stackDPtr_94;
-  uint32_t *local_84;
+  uint32_t ** appuStack_a8 [2];
+  double * stackDPtr_a0;
+  double * stackDPtr_9c;
+  double * stackDPtr_98;
+  double * stackDPtr_94;
+  uint32_t * local_84;
   double local_80;
   double local_78;
   double local_70;
@@ -43,7 +43,7 @@ long double CarAI_GetChaseSpeed(int32_t arg1)
   double local_30;
   double local_28;
   double local_20;
-  uint32_t *local_18 [6];
+  uint32_t * local_18 [6];
 
   stackDPtr_94 = (double *)arg1;
   stackDPtr_98 = (double *)0x425916;
@@ -77,14 +77,14 @@ long double CarAI_GetChaseSpeed(int32_t arg1)
     dPtr5 = &local_80;
     for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
       *(uint32_t *)dPtr5 = *(uint32_t *)dPtr1;
-      dPtr1 = (double *)((int32_t)dPtr1 + 4);
-      dPtr5 = (double *)((int32_t)dPtr5 + 4);
+      dPtr1 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr1 + 4));
+      dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
     }
     dPtr1 = &local_68;
     ptrptrptrU6 = appuStack_a8;
     for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-      *ptrptrptrU6 = (uint32_t **)*(uint32_t *)dPtr1;
-      dPtr1 = (double *)((int32_t)dPtr1 + 4);
+      *ptrptrptrU6 = (uint32_t **)(uintptr_t)(int64_t)(*(uint32_t *)dPtr1);
+      dPtr1 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr1 + 4));
       ptrptrptrU6 = ptrptrptrU6 + 1;
     }
     fVal7 = (long double)Vec3d_YawAngle();
@@ -119,7 +119,7 @@ long double CarAI_GetChaseSpeed(int32_t arg1)
     for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
       *(uint32_t **)dPtr1 = *uPtrPtr4;
       uPtrPtr4 = uPtrPtr4 + 1;
-      dPtr1 = (double *)((int32_t)dPtr1 + 4);
+      dPtr1 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr1 + 4));
     }
   }
   else {

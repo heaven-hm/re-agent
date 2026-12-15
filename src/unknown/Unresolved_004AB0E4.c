@@ -17,19 +17,19 @@
 
 int32_t * Unresolved_004AB0E4(uint32_t *arg1)
 {
-  uint32_t *uPtr1;
-  char *cPtr2;
-  int32_t *ptrVal3;
+  uint32_t * uPtr1;
+  char * cPtr2;
+  int32_t * ptrVal3;
   char cVal4;
-  int32_t *ptrVal5;
+  int32_t * ptrVal5;
   uint32_t uVal6;
   uint8_t bVal7;
   uint32_t uVal8;
   int32_t iVal9;
   int32_t iVal10;
-  uint32_t *uPtr11;
+  uint32_t * uPtr11;
   int32_t iVal12;
-  int32_t *ptrVal13;
+  int32_t * ptrVal13;
   uint32_t uVal14;
   uint32_t local_10;
   uint32_t local_c;

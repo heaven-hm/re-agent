@@ -3,7 +3,7 @@
  *
  * Name      : Vec3d_Normalize
  * Module    : core
- * Signature : void Vec3d_Normalize(double *arg1)
+ * Signature : uint32_t Vec3d_Normalize(double *arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-void Vec3d_Normalize(double *arg1)
+uint32_t Vec3d_Normalize(double *arg1)
 {
   long double fVal1;
 

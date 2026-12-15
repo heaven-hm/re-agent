@@ -3,7 +3,7 @@
  *
  * Name      : Gun_Open
  * Module    : weapon
- * Signature : void Gun_Open(void)
+ * Signature : uint32_t Gun_Open(void)
  * Evidence  : CFG gate PASS, structural score 0.972, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "weapon.h"
 
-void Gun_Open(void)
+uint32_t Gun_Open(void)
 {
   uint32_t uVal1;
   uint16_t extraOutVar;

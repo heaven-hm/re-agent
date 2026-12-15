@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_PlaceInitial
  * Module    : ai
- * Signature : void AIStationaryGun_PlaceInitial(int32_t arg1,float *arg2)
+ * Signature : uint32_t AIStationaryGun_PlaceInitial(int32_t arg1, float *arg2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "ai.h"
 
-void AIStationaryGun_PlaceInitial(int32_t arg1,float *arg2)
+uint32_t AIStationaryGun_PlaceInitial(int32_t arg1, float *arg2)
 {
   float fVal1;
   float fVal2;
@@ -23,10 +23,10 @@ void AIStationaryGun_PlaceInitial(int32_t arg1,float *arg2)
   float fVal4;
   int32_t iVal5;
   int32_t iVal6;
-  double *dPtr7;
-  float *fPtr8;
-  uint32_t *uPtr9;
-  float *fPtr10;
+  double * dPtr7;
+  float * fPtr8;
+  uint32_t * uPtr9;
+  float * fPtr10;
   float local_94 [4];
   float local_84;
   float local_80;
@@ -112,7 +112,7 @@ void AIStationaryGun_PlaceInitial(int32_t arg1,float *arg2)
     local_10 = local_10 + *(double *)(arg1 + 0x28);
     local_8 = local_8 + *(double *)(arg1 + 0x30);
     Matrix_SetEuler
-              (local_94,*(uint32_t *)(arg1 + 0x1bc),*(uint32_t *)(arg1 + 0x1e4),
+              (local_94,*(uint32_t *)(arg1 + 0x1bc),*(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x1e4)),
                *(float *)(arg1 + 0x1c0) + 3.1415927);
     iVal6 = local_1c;
     fVal1 = local_94[3] * *(float *)(arg1 + 0x10c) +
@@ -157,7 +157,7 @@ void AIStationaryGun_PlaceInitial(int32_t arg1,float *arg2)
     uPtr9 = (uint32_t *)(arg1 + 0x178);
     for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
       *uPtr9 = *(uint32_t *)dPtr7;
-      dPtr7 = (double *)((int32_t)dPtr7 + 4);
+      dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
       uPtr9 = uPtr9 + 1;
     }
     fPtr8 = local_94;

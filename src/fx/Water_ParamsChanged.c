@@ -3,7 +3,7 @@
  *
  * Name      : Water_ParamsChanged
  * Module    : fx
- * Signature : void Water_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t Water_ParamsChanged(int32_t arg1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "fx.h"
 
-void Water_ParamsChanged(int32_t arg1)
+uint32_t Water_ParamsChanged(int32_t arg1)
 {
-  double *dPtr1;
+  double * dPtr1;
   double dVal2;
   float fVal3;
   int32_t iVal4;
   int32_t iVal5;
-  int32_t *ptrVal6;
+  int32_t * ptrVal6;
   uint32_t uVal7;
   int32_t iVal8;
   uint32_t uVal9;
-  double *dPtr10;
-  uint32_t *uPtr11;
-  double *dPtr12;
-  double *dPtr13;
-  uint32_t *uPtr14;
+  double * dPtr10;
+  uint32_t * uPtr11;
+  double * dPtr12;
+  double * dPtr13;
+  uint32_t * uPtr14;
   uint32_t local_28;
   double local_20;
   double local_18;
@@ -42,7 +42,7 @@ void Water_ParamsChanged(int32_t arg1)
   for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
     *(uint32_t *)dPtr12 = *uPtr11;
     uPtr11 = uPtr11 + 1;
-    dPtr12 = (double *)((int32_t)dPtr12 + 4);
+    dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
   }
   iVal8 = *(int32_t *)(arg1 + 0xf0);
   iVal5 = iVal4 * 2;
@@ -66,8 +66,8 @@ void Water_ParamsChanged(int32_t arg1)
   dPtr13 = &local_20;
   for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
     *(uint32_t *)dPtr13 = *(uint32_t *)dPtr10;
-    dPtr10 = (double *)((int32_t)dPtr10 + 4);
-    dPtr13 = (double *)((int32_t)dPtr13 + 4);
+    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
+    dPtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr13 + 4));
   }
   dVal2 = dVal2 * 0.5;
   iVal4 = *(int32_t *)(arg1 + 0xf0);
