@@ -17,19 +17,19 @@
 
 uint32_t BackgroundFX_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
 
-  uVal1 = Task_GetRootType(0,0);
-  uVal1 = TaskType_New(string_BackgroundFX_00539c18,0x24,uVal1);
-  globalData_00539af0 = (uint16_t)uVal1;
-  QTask_TriggerEvent(uVal1,1,BackgroundFX_Run);
-  uVal1 = Screen_GetDrawEvent(BackgroundFX_Draw);
-  QTask_TriggerEvent(globalData_00539af0,uVal1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00539af0) & 0xFFFFULL))),2,Task_Nothing);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00539af0) & 0xFFFFULL))),0,BackgroundFX_Create);
-  uVal1 = Param_GetChangedEvent(Task_Nothing);
-  QTask_RemoveEventCallback(globalData_00539af0,uVal1);
-  return;
+  rootType = Task_GetRootType(0,0);
+  rootType = TaskType_New(string_BackgroundFX_00539c18,0x24,rootType);
+  globalData_00539af0 = (uint16_t)rootType;
+  TaskType_SetHandler2(rootType,1,BackgroundFX_Run);
+  rootType = Screen_GetDrawEvent(BackgroundFX_Draw);
+  TaskType_SetHandler2(globalData_00539af0,rootType);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00539af0) & 0xFFFFULL))),2,Task_Nothing);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00539af0) & 0xFFFFULL))),0,BackgroundFX_Create);
+  rootType = Param_GetChangedEvent(Task_Nothing);
+  TaskType_SetHandler(globalData_00539af0,rootType);
+  return 0;
 }

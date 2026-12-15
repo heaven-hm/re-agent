@@ -51,7 +51,7 @@ uint32_t Modules_Open(void)
   M203_Open();
   Mine_Open();
   ProxMine_Open();
-  StationaryGun_Init();
+  StationaryGun_Open();
   Mp5sd_Open();
   M16A2_Open();
   Dragunov_Open();
@@ -84,7 +84,7 @@ uint32_t Modules_Open(void)
   HumanAttach_Open();
   HumanView_Init();
   Human_Open();
-  HumanPlayer_Init();
+  HumanPlayer_Open();
   HumanPlayerInput_Open();
   Soldier_Open();
   SoldierPistol_Open();
@@ -150,7 +150,7 @@ uint32_t Modules_Open(void)
   CarAI_Init();
   ConditionalSound_Init();
   MenuManager_Init();
-  Cursor_Init();
+  Cursor_Open();
   MenuWindow_Init();
   ControlsMenu_Init();
   ModelViewBox_Init();
@@ -171,7 +171,7 @@ uint32_t Modules_Open(void)
   DialogWindow_Init();
   BackgroundFX_Init();
   MenuLoader_Init();
-  Config_YmbeAfp();
+  Flow_CheckCD();
   VirModel_SaveCount();
-  return;
+  return 0;
 }

@@ -3,9 +3,9 @@
  *
  * Name      : Expr_Assign
  * Module    : script
- * Signature : uint32_t Expr_Assign(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t Expr_Assign(uint32_t entry, int32_t sym)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,45 +15,45 @@
  */
 #include "script.h"
 
-uint32_t Expr_Assign(uint32_t arg1, int32_t arg2)
+uint32_t Expr_Assign(uint32_t entry, int32_t sym)
 {
-  int32_t iVal1;
-  uint8_t uVal2;
-  uint16_t uVal3;
+  int32_t intValue1;
+  uint8_t uintValue2;
+  uint16_t uintValue3;
   size_t _Count;
   char * _Source;
-  uint32_t uVal4;
-  long double fVal5;
-  uint8_t local_800 [2048];
+  uint32_t uintValue4;
+  long double floatValue5;
+  uint8_t localVar_800 [2048];
 
-  iVal1 = *(int32_t *)(arg2 + 4);
-  if (iVal1 == 1) {
-    if (*(int32_t *)(arg2 + 0xc) != 1) {
-      if (*(int32_t *)(arg2 + 0xc) == 2) {
-        uVal3 = Expr_EvalInt(arg1);
-        **(uint16_t **)(arg2 + 0x18) = uVal3;
-        return;
+  intValue1 = *(int32_t *)(sym + 4);
+  if (intValue1 == 1) {
+    if (*(int32_t *)(sym + 0xc) != 1) {
+      if (*(int32_t *)(sym + 0xc) == 2) {
+        uintValue3 = Expr_EvalInt(entry);
+        **(uint16_t **)(sym + 0x18) = uintValue3;
+        return 0;
       }
-      uVal4 = Expr_EvalInt(arg1);
-      **(uint32_t **)(arg2 + 0x18) = uVal4;
-      return;
+      uintValue4 = Expr_EvalInt(entry);
+      **(uint32_t **)(sym + 0x18) = uintValue4;
+      return 0;
     }
-    uVal2 = Expr_EvalInt(arg1);
-    **(uint8_t **)(arg2 + 0x18) = uVal2;
+    uintValue2 = Expr_EvalInt(entry);
+    **(uint8_t **)(sym + 0x18) = uintValue2;
   }
   else {
-    if (iVal1 == 2) {
-      fVal5 = (long double)Expr_EvalReal(arg1);
-      **(double **)(arg2 + 0x18) = (double)fVal5;
-      return;
+    if (intValue1 == 2) {
+      floatValue5 = (long double)Expr_EvalReal(entry);
+      **(double **)(sym + 0x18) = (double)floatValue5;
+      return 0;
     }
-    if (iVal1 == 3) {
-      _Count = *(int32_t *)(arg2 + 0xc) - 1;
-      _Source = (char *)Sys_SyntaxErrorInStringE(arg1,local_800,0x800);
-      Unresolved_004A5500(*(char **)(arg2 + 0x18),_Source,_Count);
-      *(uint8_t *)(*(int32_t *)(arg2 + 0x18) + -1 + *(int32_t *)(arg2 + 0xc)) = 0;
-      return;
+    if (intValue1 == 3) {
+      _Count = *(int32_t *)(sym + 0xc) - 1;
+      _Source = (char *)Expr_EvalString(entry,localVar_800,0x800);
+      Crt_StringCopyBounded(*(char **)(sym + 0x18),_Source,_Count);
+      *(uint8_t *)(*(int32_t *)(sym + 0x18) + -1 + *(int32_t *)(sym + 0xc)) = 0;
+      return 0;
     }
   }
-  return;
+  return 0;
 }

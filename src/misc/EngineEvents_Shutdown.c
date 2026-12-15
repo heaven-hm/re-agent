@@ -19,5 +19,5 @@ uint32_t EngineEvents_Shutdown(void)
 {
   TaskEvent_Free(globalData_00a845e0);
   TaskEvent_Free(globalData_00a845e1);
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AppMain_AddWinProcCallback
  * Module    : core
- * Signature : uint32_t AppMain_AddWinProcCallback(uint32_t arg1)
+ * Signature : uint32_t AppMain_AddWinProcCallback(uint32_t callback)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "core.h"
 
-uint32_t AppMain_AddWinProcCallback(uint32_t arg1)
+uint32_t AppMain_AddWinProcCallback(uint32_t callback)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
+  int32_t intValue2;
 
-  iVal2 = 0;
+  intValue2 = 0;
   ptrVal1 = &globalData_005c8d30;
   do {
     if (*ptrVal1 == 0) {
-      (&globalData_005c8d30)[iVal2 * 3] = arg1;
-      (&globalData_005c8d2c)[iVal2 * 3] = 0;
-      (&globalData_005c8d28)[iVal2 * 3] = 0;
-      List_AddTail(&globalData_005c8df0,&globalData_005c8d28 + iVal2 * 3);
-      return;
+      (&globalData_005c8d30)[intValue2 * 3] = callback;
+      (&globalData_005c8d2c)[intValue2 * 3] = 0;
+      (&globalData_005c8d28)[intValue2 * 3] = 0;
+      List_AddTail(&globalData_005c8df0,&globalData_005c8d28 + intValue2 * 3);
+      return 0;
     }
     ptrVal1 = ptrVal1 + 3;
-    iVal2 = iVal2 + 1;
+    intValue2 = intValue2 + 1;
   } while ((int32_t)ptrVal1 < 0x5c8df0);
   Error_Show(string_Failed_to_register_WinProc_callb_00541d70);
   do {

@@ -3,7 +3,7 @@
  *
  * Name      : QCube_RemoveCallback
  * Module    : object
- * Signature : uint32_t QCube_RemoveCallback(int32_t arg1)
+ * Signature : uint32_t QCube_RemoveCallback(int32_t param1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "object.h"
 
-uint32_t QCube_RemoveCallback(int32_t arg1)
+uint32_t QCube_RemoveCallback(int32_t param1)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
 
-  uPtr1 = (uint32_t *)0x0;
-  uPtr2 = globalData_00a538e4;
+  uintPtr1 = (uint32_t *)0x0;
+  uintPtr2 = globalData_00a538e4;
   while( true ) {
-    if (uPtr2 == (uint32_t *)0x0) {
+    if (uintPtr2 == (uint32_t *)0x0) {
       Error_Show(string_Callback_not_found_00548500);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    if (uPtr2[1] == arg1) break;
-    uPtr1 = uPtr2;
-    uPtr2 = (uint32_t *)*uPtr2;
+    if (uintPtr2[1] == param1) break;
+    uintPtr1 = uintPtr2;
+    uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)));
   }
-  if (uPtr1 == (uint32_t *)0x0) {
-    globalData_00a538e4 = (uint32_t *)*uPtr2;
-    uPtr2[1] = 0;
-    return;
+  if (uintPtr1 == (uint32_t *)0x0) {
+    globalData_00a538e4 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)));
+    uintPtr2[1] = 0;
+    return 0;
   }
-  *uPtr1 = *uPtr2;
-  uPtr2[1] = 0;
-  return;
+  *uintPtr1 = *uintPtr2;
+  uintPtr2[1] = 0;
+  return 0;
 }

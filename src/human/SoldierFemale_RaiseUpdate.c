@@ -3,7 +3,7 @@
  *
  * Name      : SoldierFemale_RaiseUpdate
  * Module    : human
- * Signature : uint32_t SoldierFemale_RaiseUpdate(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t SoldierFemale_RaiseUpdate(int32_t stateMachine, uint32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,42 +15,42 @@
  */
 #include "human.h"
 
-uint32_t SoldierFemale_RaiseUpdate(int32_t arg1, uint32_t arg2)
+uint32_t SoldierFemale_RaiseUpdate(int32_t stateMachine, uint32_t human)
 {
-  uint32_t uVal1;
-  CodePointer * cPtr2;
+  uint32_t uintValue1;
+  CodePointer * charPtr2;
 
-  uVal1 = *(uint32_t *)(arg1 + 8);
-  if ((uVal1 & 4) == 0) {
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 8;
-    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x20);
-    *(CodePointer **)(arg1 + 0x14) = cPtr2;
-    (*cPtr2)(arg1,arg2);
-    return;
+  uintValue1 = *(uint32_t *)(stateMachine + 8);
+  if ((uintValue1 & 4) == 0) {
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 8;
+    charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x20);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr2;
+    (*charPtr2)(stateMachine,human);
+    return 0;
   }
-  if ((uVal1 & 0x10000) != 0) {
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 9;
-    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x24);
-    *(CodePointer **)(arg1 + 0x14) = cPtr2;
-    (*cPtr2)(arg1,arg2);
-    return;
+  if ((uintValue1 & 0x10000) != 0) {
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 9;
+    charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x24);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr2;
+    (*charPtr2)(stateMachine,human);
+    return 0;
   }
-  if ((uVal1 & 0x20000) != 0) {
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 10;
-    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x28);
-    *(CodePointer **)(arg1 + 0x14) = cPtr2;
-    (*cPtr2)(arg1,arg2);
-    return;
+  if ((uintValue1 & 0x20000) != 0) {
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 10;
+    charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x28);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr2;
+    (*charPtr2)(stateMachine,human);
+    return 0;
   }
-  if ((uVal1 & 1) != 0) {
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 5;
-    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x14);
-    *(CodePointer **)(arg1 + 0x14) = cPtr2;
-    (*cPtr2)(arg1,arg2);
+  if ((uintValue1 & 1) != 0) {
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 5;
+    charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x14);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr2;
+    (*charPtr2)(stateMachine,human);
   }
-  return;
+  return 0;
 }

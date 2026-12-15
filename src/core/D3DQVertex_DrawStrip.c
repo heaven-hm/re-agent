@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_DrawStrip
  * Module    : core
- * Signature : uint32_t D3DQVertex_DrawStrip(int32_t arg1)
+ * Signature : uint32_t D3DQVertex_DrawStrip(int32_t num)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,181 +15,181 @@
  */
 #include "core.h"
 
-uint32_t D3DQVertex_DrawStrip(int32_t arg1)
+uint32_t D3DQVertex_DrawStrip(int32_t num)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
-  uint32_t * uPtr6;
-  uint32_t uVal7;
-  int32_t iVal8;
-  uint32_t * stackUPtr_c;
-  uint32_t stackU_8;
-  int32_t stackI_4;
+  int32_t index;
+  int32_t intValue2;
+  uint32_t uintValue3;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
+  uint32_t * uintPtr6;
+  uint32_t uintValue7;
+  int32_t intValue8;
+  uint32_t * stackUintPtr_c;
+  uint32_t stackUint_8;
+  int32_t stackInt_4;
 
-  iVal2 = arg1;
-  stackU_8 = *(uint32_t *)(arg1 + 0x14);
-  stackI_4 = *(int32_t *)(arg1 + 0xc);
-  uPtr4 = *(uint32_t **)(arg1 + 0x24);
-  if ((((globalData_00a7da00 & 0x8000003c) == 0) != ((stackU_8 & 0x8000003c) == 0)) ||
-     (((globalData_00a7da00 ^ stackU_8) & 0x60000) != 0)) {
+  intValue2 = num;
+  stackUint_8 = *(uint32_t *)(num + 0x14);
+  stackInt_4 = *(int32_t *)(num + 0xc);
+  uintPtr4 = *(uint32_t **)(num + 0x24);
+  if ((((globalData_00a7da00 & 0x8000003c) == 0) != ((stackUint_8 & 0x8000003c) == 0)) ||
+     (((globalData_00a7da00 ^ stackUint_8) & 0x60000) != 0)) {
     *(uint32_t *)(globalData_00bcadac + 4) = 0xffffffff;
   }
-  if (((globalData_00a7da00 ^ stackU_8) & 0x8000003c) != 0) {
+  if (((globalData_00a7da00 ^ stackUint_8) & 0x8000003c) != 0) {
     *(uint32_t *)(globalData_00bcad7c + 4) = 0xffffffff;
   }
-  if (((globalData_00a7da04 == 0) != (stackI_4 == 0)) || (((globalData_00a7da00 ^ stackU_8) & 0x1400000) != 0)) {
+  if (((globalData_00a7da04 == 0) != (stackInt_4 == 0)) || (((globalData_00a7da00 ^ stackUint_8) & 0x1400000) != 0)) {
     *(uint32_t *)(globalData_00bcade8 + 4) = 0xffffffff;
   }
-  globalData_00a7da00 = stackU_8;
-  globalData_00a7da04 = stackI_4;
+  globalData_00a7da00 = stackUint_8;
+  globalData_00a7da04 = stackInt_4;
   if (*(int32_t *)(globalData_00bcade8 + 4) != globalData_00a7ced8) {
     *(int32_t *)(globalData_00bcade8 + 4) = globalData_00a7ced8;
-    (**(CodePointer **)(globalData_00bcade8 + 0x14 + globalData_00a7ced8 * 4))(&stackU_8);
+    (**(CodePointer **)(globalData_00bcade8 + 0x14 + globalData_00a7ced8 * 4))(&stackUint_8);
   }
   if (*(int32_t *)(globalData_00bcad7c + 4) != globalData_00a7d9f8) {
     *(int32_t *)(globalData_00bcad7c + 4) = globalData_00a7d9f8;
-    (**(CodePointer **)(globalData_00bcad7c + 0x14 + globalData_00a7d9f8 * 4))(&stackU_8);
+    (**(CodePointer **)(globalData_00bcad7c + 0x14 + globalData_00a7d9f8 * 4))(&stackUint_8);
   }
   if (*(int32_t *)(globalData_00bcadac + 4) != globalData_00a7d9f4) {
     *(int32_t *)(globalData_00bcadac + 4) = globalData_00a7d9f4;
-    (**(CodePointer **)(globalData_00bcadac + 0x14 + globalData_00a7d9f4 * 4))(&stackU_8);
+    (**(CodePointer **)(globalData_00bcadac + 0x14 + globalData_00a7d9f4 * 4))(&stackUint_8);
   }
   if (*(int32_t *)(globalData_00bcadc4 + 4) != globalData_00bcacec) {
     *(int32_t *)(globalData_00bcadc4 + 4) = globalData_00bcacec;
-    (**(CodePointer **)(globalData_00bcadc4 + 0x14 + globalData_00bcacec * 4))(&stackU_8);
+    (**(CodePointer **)(globalData_00bcadc4 + 0x14 + globalData_00bcacec * 4))(&stackUint_8);
   }
-  if (stackI_4 != 0) {
-    (**(CodePointer **)(*globalData_005ca114 + 0x8c))
-              (globalData_005ca114,0,*(uint32_t *)(*(int32_t *)(iVal2 + 0xc) + 0x20));
+  if (stackInt_4 != 0) {
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x8c))
+              (globalData_005ca114,0,*(uint32_t *)(*(int32_t *)(intValue2 + 0xc) + 0x20));
   }
-  iVal1 = *(int32_t *)(iVal2 + 0x1c);
-  if (*(int32_t *)(iVal2 + 0x20) == 0) {
-    if (iVal1 < 3) {
+  index = *(int32_t *)(intValue2 + 0x1c);
+  if (*(int32_t *)(intValue2 + 0x20) == 0) {
+    if (index < 3) {
       if (globalData_00bcad04 < globalData_00bcad08 + 4) {
-        iVal2 = (**(CodePointer **)(*globalData_00bcad00 + 0xc))(globalData_00bcad00,0x2020,&arg1,0);
+        intValue2 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad00)) + 0xc))(globalData_00bcad00,0x2020,&num,0);
         globalData_00bcad08 = 4;
-        iVal8 = 0;
+        intValue8 = 0;
       }
       else {
-        iVal2 = (**(CodePointer **)(*globalData_00bcad00 + 0xc))(globalData_00bcad00,0x20);
-        stackUPtr_c = stackUPtr_c + globalData_00bcad08 * 7;
-        iVal8 = globalData_00bcad08;
+        intValue2 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad00)) + 0xc))(globalData_00bcad00,0x20);
+        stackUintPtr_c = stackUintPtr_c + globalData_00bcad08 * 7;
+        intValue8 = globalData_00bcad08;
         globalData_00bcad08 = globalData_00bcad08 + 4;
       }
-      if (iVal2 != 0) {
-        return;
+      if (intValue2 != 0) {
+        return 0;
       }
-      if (stackUPtr_c == (uint32_t *)0x0) {
-        return;
+      if (stackUintPtr_c == (uint32_t *)0x0) {
+        return 0;
       }
-      uPtr5 = uPtr4;
-      uPtr6 = stackUPtr_c;
-      for (iVal2 = 7; iVal2 != 0; iVal2 = iVal2 + -1) {
-        *uPtr6 = *uPtr5;
-        uPtr5 = uPtr5 + 1;
-        uPtr6 = uPtr6 + 1;
+      uintPtr5 = uintPtr4;
+      uintPtr6 = stackUintPtr_c;
+      for (intValue2 = 7; intValue2 != 0; intValue2 = intValue2 + -1) {
+        *uintPtr6 = *uintPtr5;
+        uintPtr5 = uintPtr5 + 1;
+        uintPtr6 = uintPtr6 + 1;
       }
-      uPtr5 = uPtr4 + 7;
-      uPtr6 = stackUPtr_c + 0x15;
-      for (iVal2 = 7; iVal2 != 0; iVal2 = iVal2 + -1) {
-        *uPtr6 = *uPtr5;
-        uPtr5 = uPtr5 + 1;
-        uPtr6 = uPtr6 + 1;
+      uintPtr5 = uintPtr4 + 7;
+      uintPtr6 = stackUintPtr_c + 0x15;
+      for (intValue2 = 7; intValue2 != 0; intValue2 = intValue2 + -1) {
+        *uintPtr6 = *uintPtr5;
+        uintPtr5 = uintPtr5 + 1;
+        uintPtr6 = uintPtr6 + 1;
       }
-      uPtr5 = uPtr4;
-      uPtr6 = stackUPtr_c + 7;
-      for (iVal2 = 7; iVal2 != 0; iVal2 = iVal2 + -1) {
-        *uPtr6 = *uPtr5;
-        uPtr5 = uPtr5 + 1;
-        uPtr6 = uPtr6 + 1;
+      uintPtr5 = uintPtr4;
+      uintPtr6 = stackUintPtr_c + 7;
+      for (intValue2 = 7; intValue2 != 0; intValue2 = intValue2 + -1) {
+        *uintPtr6 = *uintPtr5;
+        uintPtr5 = uintPtr5 + 1;
+        uintPtr6 = uintPtr6 + 1;
       }
-      stackUPtr_c[7] = uPtr4[7];
-      stackUPtr_c[0xc] = uPtr4[0xc];
-      uPtr5 = uPtr4;
-      uPtr6 = stackUPtr_c + 0xe;
-      for (iVal2 = 7; iVal2 != 0; iVal2 = iVal2 + -1) {
-        *uPtr6 = *uPtr5;
-        uPtr5 = uPtr5 + 1;
-        uPtr6 = uPtr6 + 1;
+      stackUintPtr_c[7] = uintPtr4[7];
+      stackUintPtr_c[0xc] = uintPtr4[0xc];
+      uintPtr5 = uintPtr4;
+      uintPtr6 = stackUintPtr_c + 0xe;
+      for (intValue2 = 7; intValue2 != 0; intValue2 = intValue2 + -1) {
+        *uintPtr6 = *uintPtr5;
+        uintPtr5 = uintPtr5 + 1;
+        uintPtr6 = uintPtr6 + 1;
       }
-      stackUPtr_c[0xf] = uPtr4[8];
-      stackUPtr_c[0x14] = uPtr4[0xd];
-      (**(CodePointer **)(*globalData_00bcad00 + 0x10))(globalData_00bcad00);
-      uVal7 = 4;
-      iVal2 = *globalData_005ca114;
+      stackUintPtr_c[0xf] = uintPtr4[8];
+      stackUintPtr_c[0x14] = uintPtr4[0xd];
+      (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad00)) + 0x10))(globalData_00bcad00);
+      uintValue7 = 4;
+      intValue2 = (*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114));
     }
     else {
-      iVal8 = 0;
-      if (globalData_00bcad04 < iVal1 + globalData_00bcad08) {
-        iVal1 = (**(CodePointer **)(*globalData_00bcad00 + 0xc))(globalData_00bcad00,0x2020,&arg1,0);
-        globalData_00bcad08 = *(int32_t *)(iVal2 + 0x1c);
-        if (iVal1 != 0) {
-          return;
+      intValue8 = 0;
+      if (globalData_00bcad04 < index + globalData_00bcad08) {
+        index = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad00)) + 0xc))(globalData_00bcad00,0x2020,&num,0);
+        globalData_00bcad08 = *(int32_t *)(intValue2 + 0x1c);
+        if (index != 0) {
+          return 0;
         }
       }
       else {
-        iVal1 = (**(CodePointer **)(*globalData_00bcad00 + 0xc))(globalData_00bcad00,0x20);
-        stackUPtr_c = stackUPtr_c + globalData_00bcad08 * 7;
-        globalData_00bcad08 = globalData_00bcad08 + *(int32_t *)(iVal2 + 0x1c);
-        if (iVal1 != 0) {
-          return;
+        index = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad00)) + 0xc))(globalData_00bcad00,0x20);
+        stackUintPtr_c = stackUintPtr_c + globalData_00bcad08 * 7;
+        globalData_00bcad08 = globalData_00bcad08 + *(int32_t *)(intValue2 + 0x1c);
+        if (index != 0) {
+          return 0;
         }
       }
-      if (stackUPtr_c == (uint32_t *)0x0) {
-        return;
+      if (stackUintPtr_c == (uint32_t *)0x0) {
+        return 0;
       }
-      for (uVal3 = (uint32_t)(*(int32_t *)(iVal2 + 0x1c) * 0x1c) >> 2; uVal3 != 0; uVal3 = uVal3 - 1) {
-        *stackUPtr_c = *uPtr4;
-        uPtr4 = uPtr4 + 1;
-        stackUPtr_c = stackUPtr_c + 1;
+      for (uintValue3 = (uint32_t)(*(int32_t *)(intValue2 + 0x1c) * 0x1c) >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+        *stackUintPtr_c = *uintPtr4;
+        uintPtr4 = uintPtr4 + 1;
+        stackUintPtr_c = stackUintPtr_c + 1;
       }
-      for (iVal1 = 0; iVal1 != 0; iVal1 = iVal1 + -1) {
-        *(uint8_t *)stackUPtr_c = *(uint8_t *)uPtr4;
-        uPtr4 = (uint32_t *)((int32_t)uPtr4 + 1);
-        stackUPtr_c = (uint32_t *)((int32_t)stackUPtr_c + 1);
+      for (index = 0; index != 0; index = index + -1) {
+        *(uint8_t *)stackUintPtr_c = *(uint8_t *)uintPtr4;
+        uintPtr4 = (uint32_t *)((int32_t)uintPtr4 + 1);
+        stackUintPtr_c = (uint32_t *)((int32_t)stackUintPtr_c + 1);
       }
-      (**(CodePointer **)(*globalData_00bcad00 + 0x10))(globalData_00bcad00);
-      uVal7 = *(uint32_t *)(iVal2 + 0x1c);
-      iVal2 = *globalData_005ca114;
+      (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad00)) + 0x10))(globalData_00bcad00);
+      uintValue7 = *(uint32_t *)(intValue2 + 0x1c);
+      intValue2 = (*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114));
     }
-    (**(CodePointer **)(iVal2 + 0x7c))(globalData_005ca114,5,globalData_00bcad00,iVal8,uVal7,0);
+    (**(CodePointer **)(intValue2 + 0x7c))(globalData_005ca114,5,globalData_00bcad00,intValue8,uintValue7,0);
   }
   else {
-    uVal7 = 0;
-    if (globalData_00bcad04 < iVal1 + globalData_00bcad08) {
-      iVal1 = (**(CodePointer **)(*globalData_00bcad00 + 0xc))(globalData_00bcad00,0x2020,&arg1,0);
-      globalData_00bcad08 = *(int32_t *)(iVal2 + 0x1c);
-      if (iVal1 != 0) {
-        return;
+    uintValue7 = 0;
+    if (globalData_00bcad04 < index + globalData_00bcad08) {
+      index = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad00)) + 0xc))(globalData_00bcad00,0x2020,&num,0);
+      globalData_00bcad08 = *(int32_t *)(intValue2 + 0x1c);
+      if (index != 0) {
+        return 0;
       }
     }
     else {
-      iVal1 = (**(CodePointer **)(*globalData_00bcad00 + 0xc))(globalData_00bcad00,0x20);
-      stackUPtr_c = stackUPtr_c + globalData_00bcad08 * 7;
-      globalData_00bcad08 = globalData_00bcad08 + *(int32_t *)(iVal2 + 0x1c);
-      if (iVal1 != 0) {
-        return;
+      index = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad00)) + 0xc))(globalData_00bcad00,0x20);
+      stackUintPtr_c = stackUintPtr_c + globalData_00bcad08 * 7;
+      globalData_00bcad08 = globalData_00bcad08 + *(int32_t *)(intValue2 + 0x1c);
+      if (index != 0) {
+        return 0;
       }
     }
-    if (stackUPtr_c != (uint32_t *)0x0) {
-      for (uVal3 = (uint32_t)(*(int32_t *)(iVal2 + 0x1c) * 0x1c) >> 2; uVal3 != 0; uVal3 = uVal3 - 1) {
-        *stackUPtr_c = *uPtr4;
-        uPtr4 = uPtr4 + 1;
-        stackUPtr_c = stackUPtr_c + 1;
+    if (stackUintPtr_c != (uint32_t *)0x0) {
+      for (uintValue3 = (uint32_t)(*(int32_t *)(intValue2 + 0x1c) * 0x1c) >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+        *stackUintPtr_c = *uintPtr4;
+        uintPtr4 = uintPtr4 + 1;
+        stackUintPtr_c = stackUintPtr_c + 1;
       }
-      for (iVal1 = 0; iVal1 != 0; iVal1 = iVal1 + -1) {
-        *(uint8_t *)stackUPtr_c = *(uint8_t *)uPtr4;
-        uPtr4 = (uint32_t *)((int32_t)uPtr4 + 1);
-        stackUPtr_c = (uint32_t *)((int32_t)stackUPtr_c + 1);
+      for (index = 0; index != 0; index = index + -1) {
+        *(uint8_t *)stackUintPtr_c = *(uint8_t *)uintPtr4;
+        uintPtr4 = (uint32_t *)((int32_t)uintPtr4 + 1);
+        stackUintPtr_c = (uint32_t *)((int32_t)stackUintPtr_c + 1);
       }
-      (**(CodePointer **)(*globalData_00bcad00 + 0x10))(globalData_00bcad00);
-      (**(CodePointer **)(*globalData_005ca114 + 0x7c))
-                (globalData_005ca114,3,globalData_00bcad00,uVal7,*(uint32_t *)(iVal2 + 0x1c),0);
-      return;
+      (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad00)) + 0x10))(globalData_00bcad00);
+      (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x7c))
+                (globalData_005ca114,3,globalData_00bcad00,uintValue7,*(uint32_t *)(intValue2 + 0x1c),0);
+      return 0;
     }
   }
-  return;
+  return 0;
 }

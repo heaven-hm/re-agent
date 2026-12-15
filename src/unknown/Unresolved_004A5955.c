@@ -20,7 +20,7 @@ uint32_t Unresolved_004A5955(void)
   long double inST0;
 
   if (ROUND(inST0) == inST0) {
-    return;
+    return 0;
   }
-  return;
+  return 0;
 }

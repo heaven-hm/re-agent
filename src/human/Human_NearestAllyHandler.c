@@ -3,7 +3,7 @@
  *
  * Name      : Human_NearestAllyHandler
  * Module    : human
- * Signature : uint32_t Human_NearestAllyHandler(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Human_NearestAllyHandler(int32_t human, int32_t * message)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,54 +15,54 @@
  */
 #include "human.h"
 
-uint32_t Human_NearestAllyHandler(int32_t arg1, int32_t *arg2)
+uint32_t Human_NearestAllyHandler(int32_t human, int32_t * message)
 {
-  float * fPtr1;
-  int32_t iVal2;
-  double * dPtr3;
-  double * dPtr4;
+  float * floatPtr1;
+  int32_t intValue2;
+  double * doublePtr3;
+  double * doublePtr4;
   int32_t * ptrVal5;
-  long double fVal6;
-  double local_38;
-  double local_30;
-  double local_28;
-  double local_20;
-  double local_18;
-  double local_10;
+  long double floatValue6;
+  double localVar_38;
+  double localVar_30;
+  double localVar_28;
+  double localVar_20;
+  double localVar_18;
+  double localVar_10;
 
-  if ((*arg2 != arg1) && (arg2[0xc] == *(int32_t *)(arg1 + 0xfc))) {
-    dPtr3 = (double *)arg2[1];
-    local_38 = *(double *)(arg1 + 0x20) - *dPtr3;
-    local_30 = *(double *)(arg1 + 0x28) - dPtr3[1];
-    local_28 = *(double *)(arg1 + 0x30) - dPtr3[2];
-    fPtr1 = (float *)arg2[2];
-    local_20 = (double)*fPtr1 * local_38 +
-               (double)fPtr1[3] * local_30 + (double)fPtr1[6] * local_28;
-    local_18 = (double)fPtr1[1] * local_38 +
-               (double)fPtr1[4] * local_30 + (double)fPtr1[7] * local_28;
-    local_10 = (double)fPtr1[2] * local_38 +
-               (double)fPtr1[5] * local_30 + (double)fPtr1[8] * local_28;
-    dPtr3 = &local_20;
-    dPtr4 = &local_38;
-    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *(uint32_t *)dPtr4 = *(uint32_t *)dPtr3;
-      dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
-      dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
+  if ((*message != human) && (message[0xc] == *(int32_t *)(human + 0xfc))) {
+    doublePtr3 = (double *)message[1];
+    localVar_38 = *(double *)(human + 0x20) - *doublePtr3;
+    localVar_30 = *(double *)(human + 0x28) - doublePtr3[1];
+    localVar_28 = *(double *)(human + 0x30) - doublePtr3[2];
+    floatPtr1 = (float *)message[2];
+    localVar_20 = (double)*floatPtr1 * localVar_38 +
+               (double)floatPtr1[3] * localVar_30 + (double)floatPtr1[6] * localVar_28;
+    localVar_18 = (double)floatPtr1[1] * localVar_38 +
+               (double)floatPtr1[4] * localVar_30 + (double)floatPtr1[7] * localVar_28;
+    localVar_10 = (double)floatPtr1[2] * localVar_38 +
+               (double)floatPtr1[5] * localVar_30 + (double)floatPtr1[8] * localVar_28;
+    doublePtr3 = &localVar_20;
+    doublePtr4 = &localVar_38;
+    for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *(uint32_t *)doublePtr4 = *(uint32_t *)doublePtr3;
+      doublePtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr3 + 4));
+      doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
     }
-    local_30 = 0.0;
-    fVal6 = (long double)Vec3d_Length(&local_38);
-    if ((*(double *)(arg2 + 4) < 0.0) || (fVal6 < (long double)*(double *)(arg2 + 4))) {
-      *(double *)(arg2 + 4) = (double)fVal6;
-      local_30 = local_18;
-      dPtr3 = &local_38;
-      ptrVal5 = arg2 + 6;
-      for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-        *ptrVal5 = *(int32_t *)dPtr3;
-        dPtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr3 + 4));
+    localVar_30 = 0.0;
+    floatValue6 = (long double)Vec3d_Length(&localVar_38);
+    if ((*(double *)(message + 4) < 0.0) || (floatValue6 < (long double)*(double *)(message + 4))) {
+      *(double *)(message + 4) = (double)floatValue6;
+      localVar_30 = localVar_18;
+      doublePtr3 = &localVar_38;
+      ptrVal5 = message + 6;
+      for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+        *ptrVal5 = *(int32_t *)doublePtr3;
+        doublePtr3 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr3 + 4));
         ptrVal5 = ptrVal5 + 1;
       }
-      return;
+      return 0;
     }
   }
-  return;
+  return 0;
 }

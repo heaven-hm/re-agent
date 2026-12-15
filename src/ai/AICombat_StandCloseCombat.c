@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_StandCloseCombat
  * Module    : ai
- * Signature : bool AICombat_StandCloseCombat(uint32_t arg1)
+ * Signature : bool AICombat_StandCloseCombat(uint32_t aiState)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "ai.h"
 
-bool AICombat_StandCloseCombat(uint32_t arg1)
+bool AICombat_StandCloseCombat(uint32_t aiState)
 {
-  char cVal1;
+  char charValue1;
 
-  Debug_Log(arg1,0xffffffff,string_Stand_CloseCombat_Trigger_00541a3c);
-  HumanAI_SetChannel(arg1,9,0x3f800000);
-  cVal1 = HumanAI_InPose(arg1,0);
-  return cVal1 == '\0';
+  Debug_Log(aiState,0xffffffff,string_Stand_CloseCombat_Trigger_00541a3c);
+  HumanAI_SetChannel(aiState,9,0x3f800000);
+  charValue1 = HumanAI_InPose(aiState,0);
+  return charValue1 == '\0';
 }

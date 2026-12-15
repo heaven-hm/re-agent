@@ -72,5 +72,5 @@ uint32_t HumanAI_UnregisterFunctions(void)
   Script_UnregisterSymbol(string_AIFunction_AddAnimationEntry_0053d444);
   Script_UnregisterSymbol(string_AIFunction_GetAnimationToPlay_0053d424);
   Script_UnregisterSymbol(string_AIFunction_SendResponse_0053d40c);
-  return;
+  return 0;
 }

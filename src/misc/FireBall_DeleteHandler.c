@@ -3,7 +3,7 @@
  *
  * Name      : FireBall_DeleteHandler
  * Module    : misc
- * Signature : uint32_t FireBall_DeleteHandler(int32_t arg1)
+ * Signature : uint32_t FireBall_DeleteHandler(int32_t filePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "misc.h"
 
-uint32_t FireBall_DeleteHandler(int32_t arg1)
+uint32_t FireBall_DeleteHandler(int32_t filePtr)
 {
-  uint32_t uVal1;
+  uint32_t world;
 
-  ModelObj_FreeLodData(arg1 + 0xc0);
-  uVal1 = Game_GetWorld(arg1);
-  DynCube_Remove(uVal1);
-  return;
+  ModelObj_FreeLodData(filePtr + 0xc0);
+  world = Game_GetWorld(filePtr);
+  DynCube_Remove(world);
+  return 0;
 }

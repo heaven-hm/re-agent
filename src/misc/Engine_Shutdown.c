@@ -24,5 +24,5 @@ uint32_t Engine_Shutdown(void)
   AnimTriggerEvent_Shutdown();
   EngineEvents_Shutdown();
   ViewModules_Shutdown();
-  return;
+  return 0;
 }

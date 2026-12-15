@@ -20,5 +20,5 @@ uint32_t CoreTask_Init(void)
   CoreScript_Init();
   Task_InitSystem();
   Debug_Log();
-  return;
+  return 0;
 }

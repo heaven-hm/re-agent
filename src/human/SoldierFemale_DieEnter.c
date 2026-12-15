@@ -3,7 +3,7 @@
  *
  * Name      : SoldierFemale_DieEnter
  * Module    : human
- * Signature : uint32_t SoldierFemale_DieEnter(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t SoldierFemale_DieEnter(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "human.h"
 
-uint32_t SoldierFemale_DieEnter(int32_t arg1, int32_t arg2)
+uint32_t SoldierFemale_DieEnter(int32_t stateMachine, int32_t human)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t get;
+  int32_t intValue2;
 
-  iVal2 = *(int32_t *)(arg2 + 0x800);
-  iVal1 = WeaponSlots_Get(arg2 + 0x4c4,0);
-  if (iVal1 != 0) {
-    Weapon_Drop(iVal1);
-    WeaponSlots_Set(arg2 + 0x4c4,0,0);
+  intValue2 = *(int32_t *)(human + 0x800);
+  get = WeaponSlots_Get(human + 0x4c4,0);
+  if (get != 0) {
+    Weapon_Drop(get);
+    WeaponSlots_Set(human + 0x4c4,0,0);
   }
-  Weapon_DeleteAll(arg2);
-  *(uint8_t *)(arg2 + 0x33d) = 0;
-  *(uint8_t *)(arg2 + 0x696) = 1;
-  iVal1 = HumanDamage_GetZone(arg2 + 0x254,*(uint32_t *)(uintptr_t)(int64_t)((arg2 + 0x2e8)));
-  if (((iVal2 == 0) || (iVal2 = *(int32_t *)(iVal2 + 0x3ad0), iVal2 == -1)) || (iVal2 == -1)) {
-    iVal2 = *(int32_t *)(iVal1 + 8);
+  Weapon_DeleteAll(human);
+  *(uint8_t *)(human + 0x33d) = 0;
+  *(uint8_t *)(human + 0x696) = 1;
+  get = HumanDamage_GetZone(human + 0x254,*(uint32_t *)(uintptr_t)(int64_t)((human + 0x2e8)));
+  if (((intValue2 == 0) || (intValue2 = *(int32_t *)(intValue2 + 0x3ad0), intValue2 == -1)) || (intValue2 == -1)) {
+    intValue2 = *(int32_t *)(get + 8);
   }
-  Anim_Play(arg2 + 0x68,0,iVal2,0,0);
-  Soldier_GetDeathVelocity(arg2 + 0xd38,arg2,*(uint32_t *)(arg2 + 0xcf8),iVal2);
-  HumanViewCam(arg2,3);
-  HumanView_LockPitch(*(uint32_t *)(arg2 + 0x4ec));
-  Human_FreezeView(arg2);
-  Human_Say(arg2,string_ai_death_0053e640,4);
-  Human_DisableLook(arg2);
-  *(CodePointer **)(arg1 + 0x14) = SoldierFemale_DieUpdate;
-  return;
+  Anim_Play(human + 0x68,0,intValue2,0,0);
+  Soldier_GetDeathVelocity(human + 0xd38,human,*(uint32_t *)(human + 0xcf8),intValue2);
+  HumanViewCam(human,3);
+  HumanView_LockPitch(*(uint32_t *)(human + 0x4ec));
+  Human_FreezeView(human);
+  Human_Say(human,string_ai_death_0053e640,4);
+  Human_DisableLook(human);
+  *(CodePointer **)(stateMachine + 0x14) = SoldierFemale_DieUpdate;
+  return 0;
 }

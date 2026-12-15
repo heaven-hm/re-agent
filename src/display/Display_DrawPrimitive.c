@@ -3,7 +3,7 @@
  *
  * Name      : Display_DrawPrimitive
  * Module    : display
- * Signature : uint32_t Display_DrawPrimitive(uint32_t arg1)
+ * Signature : uint32_t Display_DrawPrimitive(uint32_t prim)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "display.h"
 
-uint32_t Display_DrawPrimitive(uint32_t arg1)
+uint32_t Display_DrawPrimitive(uint32_t prim)
 {
-  Primitive_Draw(arg1);
-  return;
+  Primitive_Draw(prim);
+  return 0;
 }

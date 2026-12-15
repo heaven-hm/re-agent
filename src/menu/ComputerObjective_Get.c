@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjective_Get
  * Module    : menu
- * Signature : int32_t ComputerObjective_Get(int32_t arg1)
+ * Signature : int32_t ComputerObjective_Get(int32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-int32_t ComputerObjective_Get(int32_t arg1)
+int32_t ComputerObjective_Get(int32_t index)
 {
   if (globalData_005bdc78 == 0) {
     return 0;
   }
-  return globalData_005bdc78 + 0x70 + arg1 * 0xcc;
+  return globalData_005bdc78 + 0x70 + index * 0xcc;
 }

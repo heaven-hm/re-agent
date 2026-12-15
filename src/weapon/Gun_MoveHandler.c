@@ -3,7 +3,7 @@
  *
  * Name      : Gun_MoveHandler
  * Module    : weapon
- * Signature : uint32_t Gun_MoveHandler(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Gun_MoveHandler(int32_t group, uint32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,59 +15,59 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_MoveHandler(int32_t arg1, uint32_t *arg2)
+uint32_t Gun_MoveHandler(int32_t group, uint32_t * message)
 {
-  double * dPtr1;
-  float fVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  uint32_t * uPtr6;
-  long double fVal7;
+  double * doublePtr1;
+  float floatValue2;
+  uint32_t world;
+  int32_t intValue4;
+  uint32_t * uintPtr5;
+  uint32_t * uintPtr6;
+  long double radius;
 
-  if (*(char *)(arg1 + 0xf0) == '\0') {
-    uPtr5 = (uint32_t *)*arg2;
-    uPtr6 = (uint32_t *)(arg1 + 0x20);
-    for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
-      *uPtr6 = *uPtr5;
-      uPtr5 = uPtr5 + 1;
-      uPtr6 = uPtr6 + 1;
+  if (*(char *)(group + 0xf0) == '\0') {
+    uintPtr5 = (uint32_t *)*message;
+    uintPtr6 = (uint32_t *)(group + 0x20);
+    for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
+      *uintPtr6 = *uintPtr5;
+      uintPtr5 = uintPtr5 + 1;
+      uintPtr6 = uintPtr6 + 1;
     }
   }
   else {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal2 = *(float *)(arg1 + 0xa0);
+    if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
+      floatValue2 = *(float *)(group + 0xa0);
     }
     else {
-      fVal2 = *(float *)(arg1 + 0x9c);
+      floatValue2 = *(float *)(group + 0x9c);
     }
-    if (*(float *)(arg1 + 0x98) <= fVal2) {
-      if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-        fVal2 = *(float *)(arg1 + 0xa0);
+    if (*(float *)(group + 0x98) <= floatValue2) {
+      if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
+        floatValue2 = *(float *)(group + 0xa0);
       }
       else {
-        fVal2 = *(float *)(arg1 + 0x9c);
+        floatValue2 = *(float *)(group + 0x9c);
       }
     }
     else {
-      fVal2 = *(float *)(arg1 + 0x98);
+      floatValue2 = *(float *)(group + 0x98);
     }
-    fVal7 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
-    uVal3 = Game_GetWorld(arg1,*arg2,(float)(fVal7 * (long double)fVal2));
-    DynCube_Move(uVal3);
+    radius = (long double)VirModel_GetRadius(*(uint32_t *)(group + 0x6c));
+    world = Game_GetWorld(group,*message,(float)(radius * (long double)floatValue2));
+    DynCube_Move(world);
   }
-  uPtr5 = (uint32_t *)arg2[1];
-  uPtr6 = (uint32_t *)(arg1 + 0x70);
-  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *uPtr6 = *uPtr5;
-    uPtr5 = uPtr5 + 1;
-    uPtr6 = uPtr6 + 1;
+  uintPtr5 = (uint32_t *)message[1];
+  uintPtr6 = (uint32_t *)(group + 0x70);
+  for (intValue4 = 10; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *uintPtr6 = *uintPtr5;
+    uintPtr5 = uintPtr5 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  dPtr1 = (double *)(arg1 + 0x178);
-  Model_GetPoint(dPtr1,arg1,2);
-  *dPtr1 = *(double *)(arg1 + 0x20) + *dPtr1;
-  *(double *)(arg1 + 0x180) = *(double *)(arg1 + 0x28) + *(double *)(arg1 + 0x180);
-  *(double *)(arg1 + 0x188) = *(double *)(arg1 + 0x30) + *(double *)(arg1 + 0x188);
-  GunShot_SetMuzzlePos(**(uint32_t **)(arg1 + 0x130),dPtr1);
-  return;
+  doublePtr1 = (double *)(group + 0x178);
+  Model_GetPoint(doublePtr1,group,2);
+  *doublePtr1 = *(double *)(group + 0x20) + *doublePtr1;
+  *(double *)(group + 0x180) = *(double *)(group + 0x28) + *(double *)(group + 0x180);
+  *(double *)(group + 0x188) = *(double *)(group + 0x30) + *(double *)(group + 0x188);
+  GunShot_SetMuzzlePos(**(uint32_t **)(group + 0x130),doublePtr1);
+  return 0;
 }

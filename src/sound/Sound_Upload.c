@@ -3,7 +3,7 @@
  *
  * Name      : Sound_Upload
  * Module    : sound
- * Signature : bool Sound_Upload(int32_t arg1, int32_t *arg2, int32_t arg3)
+ * Signature : bool Sound_Upload(int32_t vector, int32_t * text, int32_t restore)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,76 +15,76 @@
  */
 #include "sound.h"
 
-bool Sound_Upload(int32_t arg1, int32_t *arg2, int32_t arg3)
+bool Sound_Upload(int32_t vector, int32_t * text, int32_t restore)
 {
-  int16_t * sPtr1;
-  int16_t * sPtr2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  uint32_t uVal6;
+  int16_t * shortPtr1;
+  int16_t * shortPtr2;
+  int32_t index;
+  int32_t intValue4;
+  uint32_t uintValue5;
+  uint32_t uintValue6;
   uint32_t unaffESI;
-  uint32_t * uPtr7;
+  uint32_t * uintPtr7;
   int32_t * ptrVal8;
-  uint32_t * uPtr9;
-  uint32_t * uPtr10;
-  uint32_t * uPtr11;
+  uint32_t * uintPtr9;
+  uint32_t * uintPtr10;
+  uint32_t * uintPtr11;
   int32_t * ptrVal12;
-  uint8_t local_8 [4];
-  uint32_t local_4;
+  uint8_t localVar_8 [4];
+  uint32_t localVar_4;
 
-  iVal3 = (int32_t)arg2;
-  sPtr1 = (int16_t *)((int32_t)arg2 + 0x18);
-  sPtr2 = (int16_t *)((int32_t)arg2 + 0x16);
-  ptrVal8 = (int32_t *)((int32_t)arg2 + 0x20);
-  arg2 = *(int32_t **)((int32_t)arg2 + 0x24);
-  uVal6 = (uint32_t)((int32_t)*sPtr1 * (int32_t)*sPtr2 * *ptrVal8) >> 3;
-  if (arg1 != 0) {
-    arg2 = *(int32_t **)(arg1 + 0x10);
+  index = (int32_t)text;
+  shortPtr1 = (int16_t *)((int32_t)text + 0x18);
+  shortPtr2 = (int16_t *)((int32_t)text + 0x16);
+  ptrVal8 = (int32_t *)((int32_t)text + 0x20);
+  text = *(int32_t **)((int32_t)text + 0x24);
+  uintValue6 = (uint32_t)((int32_t)*shortPtr1 * (int32_t)*shortPtr2 * *ptrVal8) >> 3;
+  if (vector != 0) {
+    text = *(int32_t **)(vector + 0x10);
   }
-  ptrVal8 = arg2;
-  if (arg3 != '\0') {
-    iVal3 = (**(CodePointer **)(*arg2 + 0x50))(arg2);
-    return iVal3 == 0;
+  ptrVal8 = text;
+  if (restore != '\0') {
+    index = (**(CodePointer **)(*text + 0x50))(text);
+    return index == 0;
   }
   ptrVal12 = (int32_t *)0x0;
-  uPtr11 = (uint32_t *)&arg3;
-  uPtr10 = &local_4;
-  iVal4 = (**(CodePointer **)(*arg2 + 0x2c))(arg2,0,uVal6,uPtr10,uPtr11,local_8);
-  if (iVal4 == 0) {
-    if ((int32_t)uVal6 <= (int32_t)unaffESI) {
-      uPtr7 = *(uint32_t **)(iVal3 + 0x2c);
-      uPtr9 = uPtr11;
-      for (uVal5 = unaffESI >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-        *uPtr9 = *uPtr7;
-        uPtr7 = uPtr7 + 1;
-        uPtr9 = uPtr9 + 1;
+  uintPtr11 = (uint32_t *)&restore;
+  uintPtr10 = &localVar_4;
+  intValue4 = (**(CodePointer **)(*text + 0x2c))(text,0,uintValue6,uintPtr10,uintPtr11,localVar_8);
+  if (intValue4 == 0) {
+    if ((int32_t)uintValue6 <= (int32_t)unaffESI) {
+      uintPtr7 = *(uint32_t **)(index + 0x2c);
+      uintPtr9 = uintPtr11;
+      for (uintValue5 = unaffESI >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+        *uintPtr9 = *uintPtr7;
+        uintPtr7 = uintPtr7 + 1;
+        uintPtr9 = uintPtr9 + 1;
       }
-      for (uVal5 = unaffESI & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
-        *(uint8_t *)uPtr9 = *(uint8_t *)uPtr7;
-        uPtr7 = (uint32_t *)((int32_t)uPtr7 + 1);
-        uPtr9 = (uint32_t *)((int32_t)uPtr9 + 1);
+      for (uintValue5 = unaffESI & 3; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+        *(uint8_t *)uintPtr9 = *(uint8_t *)uintPtr7;
+        uintPtr7 = (uint32_t *)((int32_t)uintPtr7 + 1);
+        uintPtr9 = (uint32_t *)((int32_t)uintPtr9 + 1);
       }
-      uVal6 = uVal6 - unaffESI;
+      uintValue6 = uintValue6 - unaffESI;
       ptrVal8 = ptrVal12;
     }
-    if ((0 < (int32_t)uVal6) && ((int32_t)uVal6 <= (int32_t)&arg1)) {
-      uPtr7 = (uint32_t *)(*(int32_t *)(iVal3 + 0x2c) + unaffESI);
-      uPtr9 = uPtr10;
-      for (uVal6 = (uint32_t)&arg1 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
-        *uPtr9 = *uPtr7;
-        uPtr7 = uPtr7 + 1;
-        uPtr9 = uPtr9 + 1;
+    if ((0 < (int32_t)uintValue6) && ((int32_t)uintValue6 <= (int32_t)&vector)) {
+      uintPtr7 = (uint32_t *)(*(int32_t *)(index + 0x2c) + unaffESI);
+      uintPtr9 = uintPtr10;
+      for (uintValue6 = (uint32_t)&vector >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+        *uintPtr9 = *uintPtr7;
+        uintPtr7 = uintPtr7 + 1;
+        uintPtr9 = uintPtr9 + 1;
       }
-      for (iVal3 = 0; iVal3 != 0; iVal3 = iVal3 + -1) {
-        *(uint8_t *)uPtr9 = *(uint8_t *)uPtr7;
-        uPtr7 = (uint32_t *)((int32_t)uPtr7 + 1);
-        uPtr9 = (uint32_t *)((int32_t)uPtr9 + 1);
+      for (index = 0; index != 0; index = index + -1) {
+        *(uint8_t *)uintPtr9 = *(uint8_t *)uintPtr7;
+        uintPtr7 = (uint32_t *)((int32_t)uintPtr7 + 1);
+        uintPtr9 = (uint32_t *)((int32_t)uintPtr9 + 1);
       }
       ptrVal8 = ptrVal12;
     }
-    iVal3 = (**(CodePointer **)(*ptrVal8 + 0x4c))(ptrVal8,uPtr11,unaffESI,uPtr10,&arg1);
-    if (iVal3 == 0) {
+    index = (**(CodePointer **)(*ptrVal8 + 0x4c))(ptrVal8,uintPtr11,unaffESI,uintPtr10,&vector);
+    if (index == 0) {
       return true;
     }
   }

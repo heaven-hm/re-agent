@@ -30,5 +30,5 @@ uint32_t Texture_Shutdown(void)
   RenderMode_DeleteMethod(globalData_00546f9c);
   RenderMode_DeleteMethod(globalData_00546f94);
   RenderMode_DeleteMethod(globalData_00546f90);
-  return;
+  return 0;
 }

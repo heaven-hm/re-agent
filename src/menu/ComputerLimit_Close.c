@@ -19,5 +19,5 @@ uint32_t ComputerLimit_Close(void)
 {
   TaskType_Free(globalData_005bdc60);
   QTaskList_Free(globalData_005bdc5c);
-  return;
+  return 0;
 }

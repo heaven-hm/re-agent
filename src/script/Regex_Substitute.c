@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Substitute
  * Module    : script
- * Signature : uint32_t Regex_Substitute(char *arg1, int32_t arg2, char *arg3, uint32_t arg4)
+ * Signature : uint32_t Regex_Substitute(char * out, int32_t size, char * tmpl, uint32_t source)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "script.h"
 
-uint32_t Regex_Substitute(char *arg1, int32_t arg2, char *arg3, uint32_t arg4)
+uint32_t Regex_Substitute(char * out, int32_t size, char * tmpl, uint32_t source)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  char * cPtr4;
+  char charValue1;
+  int32_t intValue2;
+  uint32_t uintValue3;
+  char * charPtr4;
 
-  iVal2 = 0;
-  if (arg2 + -1 < 1) {
-    *arg1 = '\0';
-    return;
+  intValue2 = 0;
+  if (size + -1 < 1) {
+    *out = '\0';
+    return 0;
   }
   do {
-    cVal1 = *arg3;
-    if (cVal1 == '\0') break;
-    if (cVal1 == '/') {
-      cVal1 = arg3[1];
-      arg3 = arg3 + 1;
-      if ((cVal1 < '0') || ('9' < cVal1)) goto label_004b0ad9;
-      Regex_GetGroup(arg1 + iVal2,arg2 - iVal2,arg4,cVal1 + -0x30);
-      uVal3 = 0xffffffff;
-      cPtr4 = arg1;
+    charValue1 = *tmpl;
+    if (charValue1 == '\0') break;
+    if (charValue1 == '/') {
+      charValue1 = tmpl[1];
+      tmpl = tmpl + 1;
+      if ((charValue1 < '0') || ('9' < charValue1)) goto label_004b0ad9;
+      Regex_GetGroup(out + intValue2,size - intValue2,source,charValue1 + -0x30);
+      uintValue3 = 0xffffffff;
+      charPtr4 = out;
       do {
-        if (uVal3 == 0) break;
-        uVal3 = uVal3 - 1;
-        cVal1 = *cPtr4;
-        cPtr4 = cPtr4 + 1;
-      } while (cVal1 != '\0');
-      iVal2 = ~uVal3 - 1;
+        if (uintValue3 == 0) break;
+        uintValue3 = uintValue3 - 1;
+        charValue1 = *charPtr4;
+        charPtr4 = charPtr4 + 1;
+      } while (charValue1 != '\0');
+      intValue2 = ~uintValue3 - 1;
     }
     else {
 label_004b0ad9:
-      arg1[iVal2] = cVal1;
-      iVal2 = iVal2 + 1;
+      out[intValue2] = charValue1;
+      intValue2 = intValue2 + 1;
     }
-    arg3 = arg3 + 1;
-  } while (iVal2 < arg2 + -1);
-  arg1[iVal2] = '\0';
-  return;
+    tmpl = tmpl + 1;
+  } while (intValue2 < size + -1);
+  out[intValue2] = '\0';
+  return 0;
 }

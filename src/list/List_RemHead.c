@@ -3,7 +3,7 @@
  *
  * Name      : List_RemHead
  * Module    : list
- * Signature : int32_t * List_RemHead(int32_t *arg1)
+ * Signature : int32_t * List_RemHead(int32_t * list)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "list.h"
 
-int32_t * List_RemHead(int32_t *arg1)
+int32_t * List_RemHead(int32_t * list)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
+  int32_t intValue2;
 
-  ptrVal1 = (int32_t *)*arg1;
-  if (ptrVal1 == arg1 + 1) {
+  ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)(*list)));
+  if (ptrVal1 == list + 1) {
     return (int32_t *)0x0;
   }
-  iVal2 = *ptrVal1;
-  *arg1 = iVal2;
-  *(int32_t **)(iVal2 + 4) = arg1;
+  intValue2 = *ptrVal1;
+  *list = intValue2;
+  *((int32_t **)igi_ptr((uintptr_t)((intValue2 + 4)))) = list;
   ptrVal1[1] = 0;
   *ptrVal1 = 0;
   return ptrVal1;

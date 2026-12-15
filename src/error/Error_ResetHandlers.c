@@ -23,5 +23,5 @@ uint32_t Error_ResetHandlers(void)
   Warning_SetHandler(0);
   Error_SetMessageBoxHandler(0);
   Error_SetUnusedFlag(0);
-  return;
+  return 0;
 }

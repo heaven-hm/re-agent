@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_FindNearest
  * Module    : ai
- * Signature : uint32_t AIGraph_FindNearest(int32_t *arg1, int32_t arg2, uint32_t arg3)
+ * Signature : uint32_t AIGraph_FindNearest(int32_t * out, int32_t group, uint32_t position)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,94 +15,94 @@
  */
 #include "ai.h"
 
-uint32_t AIGraph_FindNearest(int32_t *arg1, int32_t arg2, uint32_t arg3)
+uint32_t AIGraph_FindNearest(int32_t * out, int32_t group, uint32_t position)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
+  int32_t node;
+  uint32_t uintValue2;
   int32_t * ptrVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  double * dPtr6;
-  uint32_t * uPtr7;
-  uint32_t * uPtr8;
+  int32_t index;
+  int32_t intValue5;
+  double * doublePtr6;
+  uint32_t * uintPtr7;
+  uint32_t * uintPtr8;
   int32_t * ptrVal9;
-  long double fVal10;
-  int32_t local_48;
-  uint64_t local_44;
-  uint32_t local_3c;
-  uint64_t local_38;
-  int32_t local_30 [4];
-  uint8_t local_20 [28];
+  long double floatValue10;
+  int32_t localVar_48;
+  uint64_t localVar_44;
+  uint32_t localVar_3c;
+  uint64_t localVar_38;
+  int32_t localVar_30 [4];
+  uint8_t localVar_20 [28];
 
-  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_38))){(const void *)&(local_38)}), 4, 0x41838800);
-  *arg1 = 0;
-  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_44))){(const void *)&(local_44)}), 0, 0);
-  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_44))){(const void *)&(local_44)}), 4, 0);
-  local_3c = 0;
-  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_38))){(const void *)&(local_38)}), 0, 0);
-  local_30[0] = 0;
-  local_30[1] = 0x41838800;
-  local_30[2] = 0;
-  local_30[3] = 0x41838800;
-  local_48 = 0;
-  if (0 < *(int32_t *)(arg2 + 0x58)) {
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_38))){(const void *)&(localVar_38)}), 4, 0x41838800);
+  *out = 0;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_44))){(const void *)&(localVar_44)}), 0, 0);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_44))){(const void *)&(localVar_44)}), 4, 0);
+  localVar_3c = 0;
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_38))){(const void *)&(localVar_38)}), 0, 0);
+  localVar_30[0] = 0;
+  localVar_30[1] = 0x41838800;
+  localVar_30[2] = 0;
+  localVar_30[3] = 0x41838800;
+  localVar_48 = 0;
+  if (0 < *(int32_t *)(group + 0x58)) {
     do {
-      iVal1 = Graph_GetNode(arg2,local_48);
-      if ((iVal1 != 0) &&
-         (uVal2 = AIGraph_GetViewCriteria(), (*(uint32_t *)(iVal1 + 0x30) & uVal2) == 0)) {
-        Graph_GetNodePos(local_20,iVal1);
-        fVal10 = (long double)Vec3d_Distance(local_20,arg3);
-        iVal5 = 0;
-        dPtr6 = (double *)&local_38;
-        ptrVal3 = (int32_t *)&local_44;
-        fVal10 = fVal10 - (long double)*(float *)(iVal1 + 0x24) * (long double)4096.0;
+      node = Graph_GetNode(group,localVar_48);
+      if ((node != 0) &&
+         (uintValue2 = AIGraph_GetViewCriteria(), (*(uint32_t *)(node + 0x30) & uintValue2) == 0)) {
+        Graph_GetNodePos(localVar_20,node);
+        floatValue10 = (long double)Vec3d_Distance(localVar_20,position);
+        intValue5 = 0;
+        doublePtr6 = (double *)&localVar_38;
+        ptrVal3 = (int32_t *)&localVar_44;
+        floatValue10 = floatValue10 - (long double)*(float *)(node + 0x24) * (long double)4096.0;
 label_00509790:
         if (*ptrVal3 != 0) {
-          if ((long double)*dPtr6 <= fVal10) goto code_r0x005097a2;
-          uPtr7 = (uint32_t *)((int32_t)&local_44 + iVal5 * 4);
-          uPtr8 = (uint32_t *)((int32_t)&local_44 + (iVal5 + 1) * 4);
-          for (uVal2 = 2U - iVal5; uVal2 != 0; uVal2 = uVal2 - 1) {
-            *uPtr8 = *uPtr7;
-            uPtr7 = uPtr7 + 1;
-            uPtr8 = uPtr8 + 1;
+          if ((long double)*doublePtr6 <= floatValue10) goto code_r0x005097a2;
+          uintPtr7 = (uint32_t *)((int32_t)&localVar_44 + intValue5 * 4);
+          uintPtr8 = (uint32_t *)((int32_t)&localVar_44 + (intValue5 + 1) * 4);
+          for (uintValue2 = 2U - intValue5; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
+            *uintPtr8 = *uintPtr7;
+            uintPtr7 = uintPtr7 + 1;
+            uintPtr8 = uintPtr8 + 1;
           }
-          ptrVal3 = (int32_t *)((int32_t)&local_44 + (iVal5 * 2 + 3) * 4);
-          ptrVal9 = local_30 + iVal5 * 2;
-          for (iVal4 = (2U - iVal5 & 0x1fffffff) << 1; iVal4 != 0; iVal4 = iVal4 + -1) {
+          ptrVal3 = (int32_t *)((int32_t)&localVar_44 + (intValue5 * 2 + 3) * 4);
+          ptrVal9 = localVar_30 + intValue5 * 2;
+          for (index = (2U - intValue5 & 0x1fffffff) << 1; index != 0; index = index + -1) {
             *ptrVal9 = *ptrVal3;
             ptrVal3 = ptrVal3 + 1;
             ptrVal9 = ptrVal9 + 1;
           }
-          for (iVal4 = 0; iVal4 != 0; iVal4 = iVal4 + -1) {
+          for (index = 0; index != 0; index = index + -1) {
             *(char *)ptrVal9 = (char)*ptrVal3;
             ptrVal3 = (int32_t *)((int32_t)ptrVal3 + 1);
             ptrVal9 = (int32_t *)((int32_t)ptrVal9 + 1);
           }
         }
-        if (iVal5 < 3) {
-          *(double *)((int32_t)&local_44 + (iVal5 * 2 + 3) * 4) = (double)fVal10;
-          *(int32_t *)((int32_t)&local_44 + iVal5 * 4) = iVal1;
+        if (intValue5 < 3) {
+          *(double *)((int32_t)&localVar_44 + (intValue5 * 2 + 3) * 4) = (double)floatValue10;
+          *(int32_t *)((int32_t)&localVar_44 + intValue5 * 4) = node;
         }
       }
 label_005097b0:
-      iVal1 = (int32_t)local_44;
-      local_48 = local_48 + 1;
-    } while (local_48 < *(int32_t *)(arg2 + 0x58));
-    if ((int32_t)local_44 != 0) {
-      Graph_GetNodePos(local_20,(int32_t)local_44);
-      if (0.0 <= (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_38), 4)) << 32) | ((uint64_t)((uint32_t)local_38) & 0xFFFFFFFFULL)))) {
-        *arg1 = iVal1;
+      node = (int32_t)localVar_44;
+      localVar_48 = localVar_48 + 1;
+    } while (localVar_48 < *(int32_t *)(group + 0x58));
+    if ((int32_t)localVar_44 != 0) {
+      Graph_GetNodePos(localVar_20,(int32_t)localVar_44);
+      if (0.0 <= (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_38), 4)) << 32) | ((uint64_t)((uint32_t)localVar_38) & 0xFFFFFFFFULL)))) {
+        *out = node;
         return 1;
       }
-      *arg1 = iVal1;
+      *out = node;
       return 2;
     }
   }
   return 0;
 code_r0x005097a2:
-  iVal5 = iVal5 + 1;
+  intValue5 = intValue5 + 1;
   ptrVal3 = ptrVal3 + 1;
-  dPtr6 = dPtr6 + 1;
-  if (2 < iVal5) goto label_005097b0;
+  doublePtr6 = doublePtr6 + 1;
+  if (2 < intValue5) goto label_005097b0;
   goto label_00509790;
 }

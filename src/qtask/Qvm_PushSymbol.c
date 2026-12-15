@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_PushSymbol
  * Module    : qtask
- * Signature : uint32_t Qvm_PushSymbol(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Qvm_PushSymbol(int32_t virtualMachine, uint32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_PushSymbol(int32_t arg1, uint32_t arg2)
+uint32_t Qvm_PushSymbol(int32_t virtualMachine, uint32_t text)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = *(int32_t *)(arg1 + 0x1c) + -1;
-  *(int32_t *)(arg1 + 0x18) = *(int32_t *)(arg1 + 0x18) + -1;
-  *(int32_t *)(arg1 + 0x1c) = iVal1;
-  *(uint32_t *)(*(int32_t *)(arg1 + 0x28) + iVal1 * 4) = 6;
-  *(uint32_t *)(*(int32_t *)(arg1 + 0x24) + *(int32_t *)(arg1 + 0x18) * 4) = arg2;
-  return;
+  intValue1 = *(int32_t *)(virtualMachine + 0x1c) + -1;
+  *(int32_t *)(virtualMachine + 0x18) = *(int32_t *)(virtualMachine + 0x18) + -1;
+  *(int32_t *)(virtualMachine + 0x1c) = intValue1;
+  *(uint32_t *)(*(int32_t *)(virtualMachine + 0x28) + intValue1 * 4) = 6;
+  *(uint32_t *)(*(int32_t *)(virtualMachine + 0x24) + *(int32_t *)(virtualMachine + 0x18) * 4) = text;
+  return 0;
 }

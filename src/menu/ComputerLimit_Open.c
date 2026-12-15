@@ -17,27 +17,27 @@
 
 uint32_t ComputerLimit_Open(void)
 {
-  uint32_t uVal1;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
-  uint8_t local_40 [32];
-  uint8_t local_20 [24];
-  uint8_t local_8 [8];
+  uint8_t localVar_40 [32];
+  uint8_t localVar_20 [24];
+  uint8_t localVar_8 [8];
 
-  uVal1 = RigidDynCubeObj_GetType(0,0);
-  uVal1 = TaskType_New(string_DefineComputerLimit_0053f550,0x40,uVal1);
-  globalData_005bdc60 = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,ComputerLimit_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bdc60) & 0xFFFFULL))),2,ComputerLimit_Delete);
-  uVal1 = Param_GetTableEvent(ComputerLimit_GetParams);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bdc60) & 0xFFFFULL))),uVal1);
-  uVal1 = Param_GetChangedEvent(Task_Nothing);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bdc60) & 0xFFFFULL))),uVal1);
+  type = RigidDynCubeObj_GetType(0,0);
+  type = TaskType_New(string_DefineComputerLimit_0053f550,0x40,type);
+  globalData_005bdc60 = (uint16_t)type;
+  TaskType_SetHandler(type,0,ComputerLimit_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bdc60) & 0xFFFFULL))),2,ComputerLimit_Delete);
+  type = Param_GetTableEvent(ComputerLimit_GetParams);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bdc60) & 0xFFFFULL))),type);
+  type = Param_GetChangedEvent(Task_Nothing);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bdc60) & 0xFFFFULL))),type);
   globalData_005bdc5c = ParamTable_New(2);
-  uVal1 = Param_ObjectPos(7,0);
-  ParamTable_Add(globalData_005bdc5c,local_40,local_20,uVal1);
-  uVal1 = Param_Real32(7,0);
-  ParamTable_Add(globalData_005bdc5c,local_40,local_8,uVal1);
-  return;
+  type = Param_ObjectPos(7,0);
+  ParamTable_Add(globalData_005bdc5c,localVar_40,localVar_20,type);
+  type = Param_Real32(7,0);
+  ParamTable_Add(globalData_005bdc5c,localVar_40,localVar_8,type);
+  return 0;
 }

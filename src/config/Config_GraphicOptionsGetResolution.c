@@ -3,7 +3,7 @@
  *
  * Name      : Config_GraphicOptionsGetResolution
  * Module    : config
- * Signature : uint32_t Config_GraphicOptionsGetResolution(uint32_t *arg1, uint32_t arg2, int32_t arg3)
+ * Signature : uint32_t Config_GraphicOptionsGetResolution(uint32_t * out, uint32_t data, int32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "config.h"
 
-uint32_t Config_GraphicOptionsGetResolution(uint32_t *arg1, uint32_t arg2, int32_t arg3)
+uint32_t Config_GraphicOptionsGetResolution(uint32_t * out, uint32_t data, int32_t args)
 {
-  int32_t iVal1;
+  int32_t argInt;
   int32_t * ptrVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  uint32_t uVal6;
-  int32_t iVal7;
-  uint32_t uVal8;
-  uint32_t uVal9;
-  uint32_t uVal10;
-  uint32_t * uPtr11;
-  uint32_t * uPtr12;
-  int32_t iVal13;
-  uint32_t stackArr_18 [2];
-  double stackD_10;
-  uint8_t * stackUPtr_8;
+  int32_t graphicOptions;
+  int32_t graphicOptions2;
+  uint32_t uintValue5;
+  uint32_t uintValue6;
+  int32_t intValue7;
+  uint32_t uintValue8;
+  uint32_t uintValue9;
+  uint32_t uintValue10;
+  uint32_t * uintPtr11;
+  uint32_t * uintPtr12;
+  int32_t intValue13;
+  uint32_t stackBytes_18 [2];
+  double stackDouble_10;
+  uint8_t * stackUintPtr_8;
 
-  iVal1 = Script_GetArgInt(arg3,0);
+  argInt = Script_GetArgInt(args,0);
   ptrVal2 = (int32_t *)Config_GetGraphicOptions();
-  iVal7 = *ptrVal2;
-  iVal3 = Config_GetGraphicOptions();
-  iVal3 = *(int32_t *)(iVal3 + 4);
-  iVal4 = Config_GetGraphicOptions();
-  uPtr11 = (uint32_t *)0x0;
-  iVal13 = 0x7fffffff;
-  uPtr12 = (uint32_t *)(&globalData_00567d98 + iVal1 * 0x404);
-  arg3 = (&globalData_00568098)[iVal1 * 0x101];
-  if (0 < arg3) {
+  intValue7 = *ptrVal2;
+  graphicOptions = Config_GetGraphicOptions();
+  graphicOptions = *(int32_t *)(graphicOptions + 4);
+  graphicOptions2 = Config_GetGraphicOptions();
+  uintPtr11 = (uint32_t *)0x0;
+  intValue13 = 0x7fffffff;
+  uintPtr12 = (uint32_t *)(&globalData_00567d98 + argInt * 0x404);
+  args = (&globalData_00568098)[argInt * 0x101];
+  if (0 < args) {
     do {
-      uVal5 = uPtr12[1] - iVal3;
-      uVal8 = (int32_t)uVal5 >> 0x1f;
-      uVal9 = (int32_t)(*uPtr12 - iVal7) >> 0x1f;
-      uVal6 = uPtr12[2] - *(int32_t *)(iVal4 + 8);
-      uVal10 = (int32_t)uVal6 >> 0x1f;
-      iVal1 = ((uVal5 ^ uVal8) - uVal8) * ((*uPtr12 - iVal7 ^ uVal9) - uVal9) +
-              ((uVal6 ^ uVal10) - uVal10) * 0x1000000;
-      if (iVal1 < iVal13) {
-        uPtr11 = uPtr12;
-        iVal13 = iVal1;
+      uintValue5 = uintPtr12[1] - graphicOptions;
+      uintValue8 = (int32_t)uintValue5 >> 0x1f;
+      uintValue9 = (int32_t)(*uintPtr12 - intValue7) >> 0x1f;
+      uintValue6 = uintPtr12[2] - *(int32_t *)(graphicOptions2 + 8);
+      uintValue10 = (int32_t)uintValue6 >> 0x1f;
+      argInt = ((uintValue5 ^ uintValue8) - uintValue8) * ((*uintPtr12 - intValue7 ^ uintValue9) - uintValue9) +
+              ((uintValue6 ^ uintValue10) - uintValue10) * 0x1000000;
+      if (argInt < intValue13) {
+        uintPtr11 = uintPtr12;
+        intValue13 = argInt;
       }
-      uPtr12 = uPtr12 + 3;
-      arg3 = arg3 + -1;
-    } while (arg3 != 0);
+      uintPtr12 = uintPtr12 + 3;
+      args = args + -1;
+    } while (args != 0);
   }
-  stackUPtr_8 = &globalData_00567c74;
-  stackArr_18[0] = (uPtr11[2] << 0xd | *uPtr11) << 0xd | uPtr11[1];
-  stackD_10 = (double)(int32_t)stackArr_18[0];
-  uPtr12 = stackArr_18;
-  for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
-    *arg1 = *uPtr12;
-    uPtr12 = uPtr12 + 1;
-    arg1 = arg1 + 1;
+  stackUintPtr_8 = &globalData_00567c74;
+  stackBytes_18[0] = (uintPtr11[2] << 0xd | *uintPtr11) << 0xd | uintPtr11[1];
+  stackDouble_10 = (double)(int32_t)stackBytes_18[0];
+  uintPtr12 = stackBytes_18;
+  for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
+    *out = *uintPtr12;
+    uintPtr12 = uintPtr12 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

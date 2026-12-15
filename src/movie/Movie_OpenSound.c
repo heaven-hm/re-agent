@@ -3,7 +3,7 @@
  *
  * Name      : Movie_OpenSound
  * Module    : movie
- * Signature : uint32_t Movie_OpenSound(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Movie_OpenSound(int32_t matrix, uint32_t path)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "movie.h"
 
-uint32_t Movie_OpenSound(int32_t arg1, uint32_t arg2)
+uint32_t Movie_OpenSound(int32_t matrix, uint32_t path)
 {
-  char cVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  uint32_t uVal6;
-  char * cPtr7;
-  char * cPtr8;
-  char * cPtr9;
-  char local_800 [1024];
-  uint8_t local_400 [1024];
+  char ready;
+  uint32_t hBucket;
+  uint32_t hName;
+  uint32_t uintValue4;
+  int32_t intValue5;
+  uint32_t uintValue6;
+  char * charPtr7;
+  char * charPtr8;
+  char * charPtr9;
+  char localVar_800 [1024];
+  uint8_t localVar_400 [1024];
 
-  cVal1 = Sound_IsReady();
-  if (cVal1 != '\0') {
-    Path_StripExtension(local_800,0x400,arg2);
-    uVal4 = 0xffffffff;
-    cPtr7 = &globalData_005422e0;
+  ready = Sound_IsReady();
+  if (ready != '\0') {
+    Path_StripExtension(localVar_800,0x400,path);
+    uintValue4 = 0xffffffff;
+    charPtr7 = &globalData_005422e0;
     do {
-      cPtr9 = cPtr7;
-      if (uVal4 == 0) break;
-      uVal4 = uVal4 - 1;
-      cPtr9 = cPtr7 + 1;
-      cVal1 = *cPtr7;
-      cPtr7 = cPtr9;
-    } while (cVal1 != '\0');
-    uVal4 = ~uVal4;
-    iVal5 = -1;
-    cPtr7 = local_800;
+      charPtr9 = charPtr7;
+      if (uintValue4 == 0) break;
+      uintValue4 = uintValue4 - 1;
+      charPtr9 = charPtr7 + 1;
+      ready = *charPtr7;
+      charPtr7 = charPtr9;
+    } while (ready != '\0');
+    uintValue4 = ~uintValue4;
+    intValue5 = -1;
+    charPtr7 = localVar_800;
     do {
-      cPtr8 = cPtr7;
-      if (iVal5 == 0) break;
-      iVal5 = iVal5 + -1;
-      cPtr8 = cPtr7 + 1;
-      cVal1 = *cPtr7;
-      cPtr7 = cPtr8;
-    } while (cVal1 != '\0');
-    cPtr7 = cPtr9 + -uVal4;
-    cPtr9 = cPtr8 + -1;
-    for (uVal6 = uVal4 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
-      *(uint32_t *)cPtr9 = *(uint32_t *)cPtr7;
-      cPtr7 = cPtr7 + 4;
-      cPtr9 = cPtr9 + 4;
+      charPtr8 = charPtr7;
+      if (intValue5 == 0) break;
+      intValue5 = intValue5 + -1;
+      charPtr8 = charPtr7 + 1;
+      ready = *charPtr7;
+      charPtr7 = charPtr8;
+    } while (ready != '\0');
+    charPtr7 = charPtr9 + -uintValue4;
+    charPtr9 = charPtr8 + -1;
+    for (uintValue6 = uintValue4 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+      *((uint32_t *)igi_ptr((uintptr_t)(charPtr9))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr7)));
+      charPtr7 = charPtr7 + 4;
+      charPtr9 = charPtr9 + 4;
     }
-    for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-      *cPtr9 = *cPtr7;
-      cPtr7 = cPtr7 + 1;
-      cPtr9 = cPtr9 + 1;
+    for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+      *charPtr9 = *charPtr7;
+      charPtr7 = charPtr7 + 1;
+      charPtr9 = charPtr9 + 1;
     }
-    Display_SoundInvalidFilename(local_400,local_800);
-    uVal2 = Sound_HashBucket(local_400);
-    uVal3 = Sound_HashName(local_400);
-    iVal5 = Voice_Play(uVal2,uVal3,1,0);
-    *(int32_t *)(arg1 + 0x158) = iVal5;
-    if (iVal5 != 0) {
-      *(uint8_t *)(arg1 + 0x29) = 1;
+    Sound_GetName(localVar_400,localVar_800);
+    hBucket = Sound_HashBucket(localVar_400);
+    hName = Sound_HashName(localVar_400);
+    intValue5 = Voice_Play(hBucket,hName,1,0);
+    *((int32_t *)igi_ptr((uintptr_t)((matrix + 0x158)))) = intValue5;
+    if (intValue5 != 0) {
+      *((uint8_t *)igi_ptr((uintptr_t)((matrix + 0x29)))) = 1;
     }
   }
   return 1;

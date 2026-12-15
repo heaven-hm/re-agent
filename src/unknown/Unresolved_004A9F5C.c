@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A9F5C
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A9F5C(double arg1)
+ * Signature : uint32_t Unresolved_004A9F5C(double param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A9F5C(double arg1)
+uint32_t Unresolved_004A9F5C(double param1)
 {
-  uint32_t uVal1;
-  long double fVal2;
-  uint32_t uVal3;
+  uint32_t uintValue1;
+  long double floatValue2;
+  uint32_t uintValue3;
   uint64_t extraOutVar;
 
-  uVal1 = Unresolved_004AD441(arg1);
-  if ((uVal1 & 0x90) == 0) {
-    fVal2 = (long double)Unresolved_004A8689(arg1,extraOutVar);
-    if ((double)fVal2 == arg1) {
-      fVal2 = (long double)Unresolved_004A8689();
-      if (fVal2 == (long double)(arg1 / 2.0)) {
-        uVal3 = 2;
+  uintValue1 = Unresolved_004AD441(param1);
+  if ((uintValue1 & 0x90) == 0) {
+    floatValue2 = (long double)Unresolved_004A8689(param1,extraOutVar);
+    if ((double)floatValue2 == param1) {
+      floatValue2 = (long double)Unresolved_004A8689();
+      if (floatValue2 == (long double)(param1 / 2.0)) {
+        uintValue3 = 2;
       }
       else {
-        uVal3 = 1;
+        uintValue3 = 1;
       }
-      return uVal3;
+      return uintValue3;
     }
   }
   return 0;

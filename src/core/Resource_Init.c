@@ -22,5 +22,5 @@ uint32_t Resource_Init(void)
   _globalData_00943e3c = 0;
   Pool_Init(&globalData_00943e20,0x244,10000,0);
   _globalData_00943b90 = 0;
-  return;
+  return 0;
 }

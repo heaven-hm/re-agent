@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A6181
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A6181(uint8_t *arg1, uint32_t *arg2, uint8_t *arg3, int32_t *arg4, int32_t *arg5)
+ * Signature : uint32_t Unresolved_004A6181(uint8_t * param1, uint32_t * param2, uint8_t * param3, int32_t * param4, int32_t * param5)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,150 +15,150 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A6181(uint8_t *arg1, uint32_t *arg2, uint8_t *arg3, int32_t *arg4, int32_t *arg5)
+uint32_t Unresolved_004A6181(uint8_t * param1, uint32_t * param2, uint8_t * param3, int32_t * param4, int32_t * param5)
 {
-  uint8_t bVal1;
-  bool bVal2;
-  bool bVal3;
-  uint8_t * bPtr4;
-  uint32_t uVal5;
-  uint32_t * uPtr6;
+  uint8_t byteValue1;
+  bool byteValue2;
+  bool byteValue3;
+  uint8_t * bytePtr4;
+  uint32_t uintValue5;
+  uint32_t * uintPtr6;
 
-  *arg5 = 0;
-  *arg4 = 1;
-  if (arg2 != (uint32_t *)0x0) {
-    *arg2 = arg3;
-    arg2 = arg2 + 1;
+  *param5 = 0;
+  *param4 = 1;
+  if (param2 != (uint32_t *)0x0) {
+    *param2 = param3;
+    param2 = param2 + 1;
   }
-  if (*arg1 == 0x22) {
+  if (*param1 == 0x22) {
     while( true ) {
-      bVal1 = arg1[1];
-      bPtr4 = arg1 + 1;
-      if ((bVal1 == 0x22) || (bVal1 == 0)) break;
-      if (((*(uint8_t *)((int32_t)&globalData_00c32320 + bVal1 + 1) & 4) != 0) &&
-         (*arg5 = *arg5 + 1, arg3 != (uint8_t *)0x0)) {
-        *arg3 = *bPtr4;
-        arg3 = arg3 + 1;
-        bPtr4 = arg1 + 2;
+      byteValue1 = param1[1];
+      bytePtr4 = param1 + 1;
+      if ((byteValue1 == 0x22) || (byteValue1 == 0)) break;
+      if (((*(uint8_t *)((int32_t)&globalData_00c32320 + byteValue1 + 1) & 4) != 0) &&
+         (*param5 = *param5 + 1, param3 != (uint8_t *)0x0)) {
+        *param3 = *bytePtr4;
+        param3 = param3 + 1;
+        bytePtr4 = param1 + 2;
       }
-      *arg5 = *arg5 + 1;
-      arg1 = bPtr4;
-      if (arg3 != (uint8_t *)0x0) {
-        *arg3 = *bPtr4;
-        arg3 = arg3 + 1;
+      *param5 = *param5 + 1;
+      param1 = bytePtr4;
+      if (param3 != (uint8_t *)0x0) {
+        *param3 = *bytePtr4;
+        param3 = param3 + 1;
       }
     }
-    *arg5 = *arg5 + 1;
-    if (arg3 != (uint8_t *)0x0) {
-      *arg3 = 0;
-      arg3 = arg3 + 1;
+    *param5 = *param5 + 1;
+    if (param3 != (uint8_t *)0x0) {
+      *param3 = 0;
+      param3 = param3 + 1;
     }
-    if (*bPtr4 == 0x22) {
-      bPtr4 = arg1 + 2;
+    if (*bytePtr4 == 0x22) {
+      bytePtr4 = param1 + 2;
     }
   }
   else {
     do {
-      *arg5 = *arg5 + 1;
-      if (arg3 != (uint8_t *)0x0) {
-        *arg3 = *arg1;
-        arg3 = arg3 + 1;
+      *param5 = *param5 + 1;
+      if (param3 != (uint8_t *)0x0) {
+        *param3 = *param1;
+        param3 = param3 + 1;
       }
-      bVal1 = *arg1;
-      bPtr4 = arg1 + 1;
-      if ((*(uint8_t *)((int32_t)&globalData_00c32320 + bVal1 + 1) & 4) != 0) {
-        *arg5 = *arg5 + 1;
-        if (arg3 != (uint8_t *)0x0) {
-          *arg3 = *bPtr4;
-          arg3 = arg3 + 1;
+      byteValue1 = *param1;
+      bytePtr4 = param1 + 1;
+      if ((*(uint8_t *)((int32_t)&globalData_00c32320 + byteValue1 + 1) & 4) != 0) {
+        *param5 = *param5 + 1;
+        if (param3 != (uint8_t *)0x0) {
+          *param3 = *bytePtr4;
+          param3 = param3 + 1;
         }
-        bPtr4 = arg1 + 2;
+        bytePtr4 = param1 + 2;
       }
-      if (bVal1 == 0x20) break;
-      if (bVal1 == 0) goto label_004a622c;
-      arg1 = bPtr4;
-    } while (bVal1 != 9);
-    if (bVal1 == 0) {
+      if (byteValue1 == 0x20) break;
+      if (byteValue1 == 0) goto label_004a622c;
+      param1 = bytePtr4;
+    } while (byteValue1 != 9);
+    if (byteValue1 == 0) {
 label_004a622c:
-      bPtr4 = bPtr4 + -1;
+      bytePtr4 = bytePtr4 + -1;
     }
-    else if (arg3 != (uint8_t *)0x0) {
-      arg3[-1] = 0;
+    else if (param3 != (uint8_t *)0x0) {
+      param3[-1] = 0;
     }
   }
-  bVal2 = false;
-  uPtr6 = arg2;
-  while (*bPtr4 != 0) {
-    for (; (*bPtr4 == 0x20 || (*bPtr4 == 9)); bPtr4 = bPtr4 + 1) {
+  byteValue2 = false;
+  uintPtr6 = param2;
+  while (*bytePtr4 != 0) {
+    for (; (*bytePtr4 == 0x20 || (*bytePtr4 == 9)); bytePtr4 = bytePtr4 + 1) {
     }
-    if (*bPtr4 == 0) break;
-    if (uPtr6 != (uint32_t *)0x0) {
-      *uPtr6 = arg3;
-      uPtr6 = uPtr6 + 1;
-      arg2 = uPtr6;
+    if (*bytePtr4 == 0) break;
+    if (uintPtr6 != (uint32_t *)0x0) {
+      *uintPtr6 = param3;
+      uintPtr6 = uintPtr6 + 1;
+      param2 = uintPtr6;
     }
-    *arg4 = *arg4 + 1;
+    *param4 = *param4 + 1;
     while( true ) {
-      bVal3 = true;
-      uVal5 = 0;
-      for (; *bPtr4 == 0x5c; bPtr4 = bPtr4 + 1) {
-        uVal5 = uVal5 + 1;
+      byteValue3 = true;
+      uintValue5 = 0;
+      for (; *bytePtr4 == 0x5c; bytePtr4 = bytePtr4 + 1) {
+        uintValue5 = uintValue5 + 1;
       }
-      if (*bPtr4 == 0x22) {
-        if ((uVal5 & 1) == 0) {
-          if ((!bVal2) || (bPtr4[1] != 0x22)) {
-            bVal3 = false;
+      if (*bytePtr4 == 0x22) {
+        if ((uintValue5 & 1) == 0) {
+          if ((!byteValue2) || (bytePtr4[1] != 0x22)) {
+            byteValue3 = false;
           }
           else {
-            bPtr4 = bPtr4 + 1;
+            bytePtr4 = bytePtr4 + 1;
           }
-          bVal2 = !bVal2;
-          uPtr6 = arg2;
+          byteValue2 = !byteValue2;
+          uintPtr6 = param2;
         }
-        uVal5 = uVal5 >> 1;
+        uintValue5 = uintValue5 >> 1;
       }
-      if (uVal5 != 0) {
+      if (uintValue5 != 0) {
         do {
-          if (arg3 != (uint8_t *)0x0) {
-            *arg3 = 0x5c;
-            arg3 = arg3 + 1;
+          if (param3 != (uint8_t *)0x0) {
+            *param3 = 0x5c;
+            param3 = param3 + 1;
           }
-          *arg5 = *arg5 + 1;
-          uVal5 = uVal5 - 1;
-        } while (uVal5 != 0);
+          *param5 = *param5 + 1;
+          uintValue5 = uintValue5 - 1;
+        } while (uintValue5 != 0);
       }
-      bVal1 = *bPtr4;
-      if ((bVal1 == 0) || ((!bVal2 && ((bVal1 == 0x20 || (bVal1 == 9)))))) break;
-      if (bVal3) {
-        if (arg3 == (uint8_t *)0x0) {
-          if ((*(uint8_t *)((int32_t)&globalData_00c32320 + bVal1 + 1) & 4) != 0) {
-            bPtr4 = bPtr4 + 1;
-            *arg5 = *arg5 + 1;
+      byteValue1 = *bytePtr4;
+      if ((byteValue1 == 0) || ((!byteValue2 && ((byteValue1 == 0x20 || (byteValue1 == 9)))))) break;
+      if (byteValue3) {
+        if (param3 == (uint8_t *)0x0) {
+          if ((*(uint8_t *)((int32_t)&globalData_00c32320 + byteValue1 + 1) & 4) != 0) {
+            bytePtr4 = bytePtr4 + 1;
+            *param5 = *param5 + 1;
           }
         }
         else {
-          if ((*(uint8_t *)((int32_t)&globalData_00c32320 + bVal1 + 1) & 4) != 0) {
-            *arg3 = bVal1;
-            arg3 = arg3 + 1;
-            bPtr4 = bPtr4 + 1;
-            *arg5 = *arg5 + 1;
+          if ((*(uint8_t *)((int32_t)&globalData_00c32320 + byteValue1 + 1) & 4) != 0) {
+            *param3 = byteValue1;
+            param3 = param3 + 1;
+            bytePtr4 = bytePtr4 + 1;
+            *param5 = *param5 + 1;
           }
-          *arg3 = *bPtr4;
-          arg3 = arg3 + 1;
+          *param3 = *bytePtr4;
+          param3 = param3 + 1;
         }
-        *arg5 = *arg5 + 1;
+        *param5 = *param5 + 1;
       }
-      bPtr4 = bPtr4 + 1;
+      bytePtr4 = bytePtr4 + 1;
     }
-    if (arg3 != (uint8_t *)0x0) {
-      *arg3 = 0;
-      arg3 = arg3 + 1;
+    if (param3 != (uint8_t *)0x0) {
+      *param3 = 0;
+      param3 = param3 + 1;
     }
-    *arg5 = *arg5 + 1;
+    *param5 = *param5 + 1;
   }
-  if (uPtr6 != (uint32_t *)0x0) {
-    *uPtr6 = 0;
+  if (uintPtr6 != (uint32_t *)0x0) {
+    *uintPtr6 = 0;
   }
-  *arg4 = *arg4 + 1;
-  return;
+  *param4 = *param4 + 1;
+  return 0;
 }

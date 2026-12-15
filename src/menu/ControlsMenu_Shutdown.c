@@ -23,5 +23,5 @@ uint32_t ControlsMenu_Shutdown(void)
   Script_UnregisterSymbol(string_ControlsMenu_ConvertOffsetFromFl_0053b878);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL))));
   globalData_0053b874 = 0x181;
-  return;
+  return 0;
 }

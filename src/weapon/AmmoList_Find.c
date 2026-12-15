@@ -3,7 +3,7 @@
  *
  * Name      : AmmoList_Find
  * Module    : weapon
- * Signature : int32_t * AmmoList_Find(int32_t *arg1, int32_t arg2)
+ * Signature : int32_t * AmmoList_Find(int32_t * list, int32_t itemId)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "weapon.h"
 
-int32_t * AmmoList_Find(int32_t *arg1, int32_t arg2)
+int32_t * AmmoList_Find(int32_t * list, int32_t itemId)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
+  int32_t intValue2;
 
-  iVal2 = 0;
+  intValue2 = 0;
   ptrVal1 = (int32_t *)0x0;
-  if (0 < *arg1) {
-    ptrVal1 = arg1 + 1;
-    while (*ptrVal1 != arg2) {
-      iVal2 = iVal2 + 1;
+  if (0 < *list) {
+    ptrVal1 = list + 1;
+    while (*ptrVal1 != itemId) {
+      intValue2 = intValue2 + 1;
       ptrVal1 = ptrVal1 + 3;
-      if (*arg1 <= iVal2) {
+      if (*list <= intValue2) {
         return (int32_t *)0x0;
       }
     }

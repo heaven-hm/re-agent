@@ -3,7 +3,7 @@
  *
  * Name      : Guard_CombatStart
  * Module    : ai
- * Signature : uint32_t Guard_CombatStart(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t Guard_CombatStart(int32_t param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "ai.h"
 
-uint32_t Guard_CombatStart(int32_t arg1, int32_t arg2)
+uint32_t Guard_CombatStart(int32_t param1, int32_t param2)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
-  int32_t iVal3;
+  int32_t intValue3;
   int32_t * ptrVal4;
-  uint32_t uVal5;
+  uint32_t uintValue5;
   int32_t * ptrVal6;
 
-  iVal1 = *(int32_t *)(arg2 + 0x28);
-  *(CodePointer **)(arg2 + 0x18) = AICombatGuard_Stand;
-  *(CodePointer **)(arg2 + 0x20) = AICombat_End;
-  *(uint32_t *)(arg1 + 0x3dd0) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0x3dd4) = *(uint32_t *)(arg1 + 0x3d44);
-  *(uint32_t *)(arg1 + 0x3dd8) = 0xffffffff;
-  ptrVal2 = *(int32_t **)**(uint32_t **)(iVal1 + 8);
-  ptrVal6 = (int32_t *)**(uint32_t **)(iVal1 + 8);
+  intValue1 = *(int32_t *)(param2 + 0x28);
+  *(CodePointer **)(param2 + 0x18) = AICombatGuard_Stand;
+  *(CodePointer **)(param2 + 0x20) = AICombat_End;
+  *(uint32_t *)(param1 + 0x3dd0) = 0xffffffff;
+  *(uint32_t *)(param1 + 0x3dd4) = *(uint32_t *)(param1 + 0x3d44);
+  *(uint32_t *)(param1 + 0x3dd8) = 0xffffffff;
+  ptrVal2 = *(int32_t **)**(uint32_t **)(intValue1 + 8);
+  ptrVal6 = (int32_t *)**(uint32_t **)(intValue1 + 8);
   if (ptrVal2 != (int32_t *)0x0) {
     while ((ptrVal4 = ptrVal2, (int32_t *)ptrVal6[0xb] == (int32_t *)0x0 ||
-           (iVal3 = *(int32_t *)ptrVal6[0xb], iVal3 == 0))) {
+           (intValue3 = *(int32_t *)ptrVal6[0xb], intValue3 == 0))) {
       ptrVal2 = (int32_t *)*ptrVal4;
       ptrVal6 = ptrVal4;
       if (ptrVal2 == (int32_t *)0x0) {
-        *(uint32_t *)(iVal1 + 8) = 0;
-        *(uint32_t *)(iVal1 + 0x20) = 0;
-        return;
+        *(uint32_t *)(intValue1 + 8) = 0;
+        *(uint32_t *)(intValue1 + 0x20) = 0;
+        return 0;
       }
     }
-    uVal5 = AITarget_Add(arg1,iVal3);
-    *(uint32_t *)(arg1 + 0x3aa8) = uVal5;
+    uintValue5 = AITarget_Add(param1,intValue3);
+    *(uint32_t *)(param1 + 0x3aa8) = uintValue5;
   }
-  *(uint32_t *)(iVal1 + 8) = 0;
-  *(uint32_t *)(iVal1 + 0x20) = 0;
-  return;
+  *(uint32_t *)(intValue1 + 8) = 0;
+  *(uint32_t *)(intValue1 + 0x20) = 0;
+  return 0;
 }

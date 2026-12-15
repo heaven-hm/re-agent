@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_LoadDefaults
  * Module    : menu
- * Signature : uint32_t ControlsMenu_LoadDefaults(uint32_t arg1)
+ * Signature : uint32_t ControlsMenu_LoadDefaults(uint32_t cameraMode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_LoadDefaults(uint32_t arg1)
+uint32_t ControlsMenu_LoadDefaults(uint32_t cameraMode)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
+  int32_t defaultKeys;
+  int32_t actionCount;
+  int32_t binding;
+  uint32_t key;
+  int32_t intValue5;
 
-  iVal1 = Config_GetDefaultKeys();
-  iVal2 = Config_GetActionCount();
-  iVal5 = 0;
-  if (0 < iVal2) {
+  defaultKeys = Config_GetDefaultKeys();
+  actionCount = Config_GetActionCount();
+  intValue5 = 0;
+  if (0 < actionCount) {
     do {
-      iVal3 = ControlsMenu_FindBinding(iVal5);
-      uVal4 = ControlsMenu_FindKey
-                        (*(uint32_t *)(iVal1 + 4 + iVal3 * 0xc),
-                         *(uint32_t *)(iVal1 + 8 + iVal3 * 0xc));
-      ControlsMenu_SetBinding(arg1,iVal5,uVal4);
-      iVal5 = iVal5 + 1;
-    } while (iVal5 < iVal2);
+      binding = ControlsMenu_FindBinding(intValue5);
+      key = ControlsMenu_FindKey
+                        (*(uint32_t *)(defaultKeys + 4 + binding * 0xc),
+                         *(uint32_t *)(defaultKeys + 8 + binding * 0xc));
+      ControlsMenu_SetBinding(cameraMode,intValue5,key);
+      intValue5 = intValue5 + 1;
+    } while (intValue5 < actionCount);
   }
-  return;
+  return 0;
 }

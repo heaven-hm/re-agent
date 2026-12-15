@@ -3,7 +3,7 @@
  *
  * Name      : Task_New_004F0780
  * Module    : qtask
- * Signature : uint32_t Task_New_004F0780(int32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t Task_New_004F0780(int32_t * out, uint32_t parent, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified+disambiguated (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "qtask.h"
 
-uint32_t Task_New_004F0780(int32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t Task_New_004F0780(int32_t * out, uint32_t parent, uint32_t args)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
+  int32_t intValue1;
+  uint32_t find;
+  int32_t intValue3;
+  int32_t byId;
+  uint32_t tableEvent;
   int32_t * ptrVal6;
-  int32_t stackI_cc;
-  int32_t stackI_c8;
+  int32_t stackInt_cc;
+  int32_t argInt;
   int32_t * piStack_c0;
   int32_t aiStack_bc [2];
-  uint64_t stackU_b4;
-  uint8_t * stackUPtr_ac;
-  uint8_t stackArr_a4 [64];
-  uint8_t stackArr_64 [100];
+  uint64_t stackUint_b4;
+  uint8_t * stackUintPtr_ac;
+  uint8_t stackBytes_a4 [64];
+  uint8_t stackBytes_64 [100];
 
   if (globalData_0054dd16 == '\0') {
     Error_Show(string_Too_few_parameters_in_line_d_of_0054e03c,globalData_00a70c74,globalData_00a70c98);
@@ -38,91 +38,91 @@ uint32_t Task_New_004F0780(int32_t *arg1, uint32_t arg2, uint32_t arg3)
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  globalData_00a70c74 = Script_GetArgLine(arg3,0);
-  stackI_c8 = Script_GetArgInt(arg3,0);
-  Script_GetArgString(arg3,1,stackArr_64,100);
-  stackI_cc = 3;
-  Script_GetArgString(arg3,2,stackArr_a4,0x40);
+  globalData_00a70c74 = Script_GetArgLine(args,0);
+  argInt = Script_GetArgInt(args,0);
+  Script_GetArgString(args,1,stackBytes_64,100);
+  stackInt_cc = 3;
+  Script_GetArgString(args,2,stackBytes_a4,0x40);
   if (globalData_00a758bc == '\0') {
-    uVal2 = TaskType_Find(stackArr_64,0);
-    iVal3 = ((uint32_t (*)())Task_New_004F0780)(arg2,uVal2);
+    find = TaskType_Find(stackBytes_64,0);
+    intValue3 = ((uint32_t (*)())Task_New_004F0780)(parent,find);
   }
   else {
-    uVal2 = TaskType_Find(stackArr_64,0);
-    iVal3 = Task_NewHead(arg2,uVal2);
+    find = TaskType_Find(stackBytes_64,0);
+    intValue3 = Task_NewHead(parent,find);
     globalData_00a758bc = '\0';
   }
   if (globalData_00a758a8 == 0) {
-    globalData_00a758a8 = iVal3;
+    globalData_00a758a8 = intValue3;
   }
-  Debug_Log(iVal3,stackArr_a4);
-  if (-1 < stackI_c8) {
-    iVal4 = Task_FindById(stackI_c8);
-    if (iVal4 == 0) {
-      Level_SetTaskId(stackI_c8,iVal3);
+  Debug_Log(intValue3,stackBytes_a4);
+  if (-1 < argInt) {
+    byId = Task_FindById(argInt);
+    if (byId == 0) {
+      Level_SetTaskId(argInt,intValue3);
     }
     else {
-      stackI_c8 = -1;
+      argInt = -1;
     }
   }
-  uVal5 = Param_GetTableEvent();
-  if ((&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c)] != 0) {
-    uVal5 = Param_GetTableEvent();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c)])
-              (iVal3,&piStack_c0);
+  tableEvent = Param_GetTableEvent();
+  if ((&globalData_00a96ae0)[(tableEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue3 + 0x1c)] != 0) {
+    tableEvent = Param_GetTableEvent();
+    (*(CodePointer *)(&globalData_00a96ae0)[(tableEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue3 + 0x1c)])
+              (intValue3,&piStack_c0);
     if (piStack_c0 != (int32_t *)0x0) {
       globalData_0054dd16 = 0;
-      stackU_b4 = (double)((uint64_t)(((uint64_t)(globalData_00a70c74) << 32) | ((uint64_t)(globalData_00a70c98) & 0xFFFFFFFFULL)));
+      stackUint_b4 = (double)((uint64_t)(((uint64_t)(globalData_00a70c74) << 32) | ((uint64_t)(globalData_00a70c98) & 0xFFFFFFFFULL)));
       aiStack_bc[0] = 3;
-      aiStack_bc[1] = arg3;
-      stackI_cc = 0;
+      aiStack_bc[1] = args;
+      stackInt_cc = 0;
       if (0 < *piStack_c0) {
-        iVal4 = 0;
+        byId = 0;
         do {
-          iVal1 = piStack_c0[2];
-          if ((*(uint8_t *)(iVal1 + 0xc + iVal4) & 1) != 0) {
-            iVal1 = *(int32_t *)(iVal1 + iVal4);
-            uVal2 = ParamOp_Parse(aiStack_bc);
-            ParamType_Call(iVal3 + iVal1,*(uint32_t *)(piStack_c0[2] + 4 + iVal4),uVal2);
+          intValue1 = piStack_c0[2];
+          if ((*(uint8_t *)(intValue1 + 0xc + byId) & 1) != 0) {
+            intValue1 = *(int32_t *)(intValue1 + byId);
+            find = ParamOp_Parse(aiStack_bc);
+            ParamType_Call(intValue3 + intValue1,*(uint32_t *)(piStack_c0[2] + 4 + byId),find);
           }
-          stackI_cc = stackI_cc + 1;
-          iVal4 = iVal4 + 0x10;
-        } while (stackI_cc < *piStack_c0);
+          stackInt_cc = stackInt_cc + 1;
+          byId = byId + 0x10;
+        } while (stackInt_cc < *piStack_c0);
       }
-      stackI_cc = aiStack_bc[0];
+      stackInt_cc = aiStack_bc[0];
     }
   }
   globalData_0054dd16 = 1;
-  if (-1 < stackI_c8) {
-    iVal4 = Level_GetActivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c)])(iVal3);
+  if (-1 < argInt) {
+    byId = Level_GetActivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[byId * 0x180 + (uint32_t)*(uint16_t *)(intValue3 + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[byId * 0x180 + (uint32_t)*(uint16_t *)(intValue3 + 0x1c)])(intValue3);
     }
   }
-  iVal4 = Level_GetUnusedNewTaskEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c)] != (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c)])(iVal3);
+  byId = Level_GetUnusedNewTaskEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[byId * 0x180 + (uint32_t)*(uint16_t *)(intValue3 + 0x1c)] != (CodePointer *)0x0) {
+    (*(CodePointer *)(&globalData_00a96ae0)[byId * 0x180 + (uint32_t)*(uint16_t *)(intValue3 + 0x1c)])(intValue3);
   }
-  Script_SetSymbolContext(string_Task_New_00539abc,iVal3);
-  iVal4 = Script_HasArg(arg3,stackI_cc);
-  iVal3 = stackI_cc;
-  if (iVal4 != 0) {
+  Script_SetSymbolContext(string_Task_New_00539abc,intValue3);
+  byId = Script_HasArg(args,stackInt_cc);
+  intValue3 = stackInt_cc;
+  if (byId != 0) {
     do {
-      stackI_cc = iVal3 + 1;
-      Script_GetArgInt(arg3,iVal3);
-      iVal4 = Script_HasArg(arg3,stackI_cc);
-      iVal3 = stackI_cc;
-    } while (iVal4 != 0);
+      stackInt_cc = intValue3 + 1;
+      Script_GetArgInt(args,intValue3);
+      byId = Script_HasArg(args,stackInt_cc);
+      intValue3 = stackInt_cc;
+    } while (byId != 0);
   }
-  Script_SetSymbolContext(string_Task_New_00539abc,arg2);
-  stackU_b4 = (double)stackI_cc;
-  aiStack_bc[0] = stackI_cc;
-  stackUPtr_ac = &globalData_00567c74;
+  Script_SetSymbolContext(string_Task_New_00539abc,parent);
+  stackUint_b4 = (double)stackInt_cc;
+  aiStack_bc[0] = stackInt_cc;
+  stackUintPtr_ac = &globalData_00567c74;
   ptrVal6 = aiStack_bc;
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *arg1 = *ptrVal6;
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *out = *ptrVal6;
     ptrVal6 = ptrVal6 + 1;
-    arg1 = arg1 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

@@ -13,6 +13,7 @@
 extern "C" {
 #endif
 
+int32_t Device_Find();
 uint8_t * Device_GetName();
 int32_t Device_New();
 uint32_t Device_Register();

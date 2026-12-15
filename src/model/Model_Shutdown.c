@@ -17,20 +17,20 @@
 
 uint32_t Model_Shutdown(void)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t intValue3;
 
   RenderMode_DeleteMethod(globalData_0054820c);
   RenderMode_DeleteMethod(globalData_00548208);
   RenderMode_DeleteMethod(globalData_00548204);
   RenderMode_DeleteMethod(globalData_00548200);
-  iVal3 = *(int32_t *)(globalData_00a4ec68 + 4);
-  iVal2 = globalData_00a4ec68;
-  while (iVal1 = iVal3, iVal1 != 0) {
-    ModelFile_Free(iVal2);
-    iVal2 = iVal1;
-    iVal3 = *(int32_t *)(iVal1 + 4);
+  intValue3 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00a4ec68 + 4))));
+  intValue2 = globalData_00a4ec68;
+  while (intValue1 = intValue3, intValue1 != 0) {
+    ModelFile_Free(intValue2);
+    intValue2 = intValue1;
+    intValue3 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 4))));
   }
-  return;
+  return 0;
 }

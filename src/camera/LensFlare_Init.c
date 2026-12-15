@@ -20,5 +20,5 @@ uint32_t LensFlare_Init(void)
   Pool_Init(&globalData_00b015a0,0x1000,10,0);
   Pool_Init(&globalData_00a800d0,0x24,10,4);
   Glow_Init();
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_QueueDraw
  * Module    : fx
- * Signature : uint32_t RainObj_QueueDraw(uint32_t arg1)
+ * Signature : uint32_t RainObj_QueueDraw(uint32_t result)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "fx.h"
 
-uint32_t RainObj_QueueDraw(uint32_t arg1)
+uint32_t RainObj_QueueDraw(uint32_t result)
 {
-  int32_t iVal1;
+  int32_t alloc;
 
-  iVal1 = Frame_Alloc(0x10);
-  *(uint32_t *)(iVal1 + 4) = globalData_00a76c8c;
-  *(uint32_t *)(iVal1 + 0xc) = arg1;
-  RenderQueue_Add(0,iVal1);
-  return;
+  alloc = Frame_Alloc(0x10);
+  *((uint32_t *)igi_ptr((uintptr_t)((alloc + 4)))) = globalData_00a76c8c;
+  *((uint32_t *)igi_ptr((uintptr_t)((alloc + 0xc)))) = result;
+  RenderQueue_Add(0,alloc);
+  return 0;
 }

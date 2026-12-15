@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_CheckLanguage
  * Module    : menu
- * Signature : uint32_t MenuManager_CheckLanguage(int32_t arg1)
+ * Signature : uint32_t MenuManager_CheckLanguage(int32_t minimap)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_CheckLanguage(int32_t arg1)
+uint32_t MenuManager_CheckLanguage(int32_t minimap)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
+  int32_t intValue1;
+  int32_t loadEvent;
+  int32_t language;
 
-  iVal1 = *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x27e4));
-  iVal3 = *(int32_t *)(arg1 + 0x30);
-  iVal2 = MenuWindow_GetLoadEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c)] != (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c)])(iVal3);
+  intValue1 = *(int32_t *)(uintptr_t)(int64_t)((minimap + 0x27e4));
+  language = *(int32_t *)(minimap + 0x30);
+  loadEvent = MenuWindow_GetLoadEvent();
+  if ((CodePointer *)(&globalData_00a96ae0)[loadEvent * 0x180 + (uint32_t)*(uint16_t *)(language + 0x1c)] != (CodePointer *)0x0) {
+    (*(CodePointer *)(&globalData_00a96ae0)[loadEvent * 0x180 + (uint32_t)*(uint16_t *)(language + 0x1c)])(language);
   }
-  iVal3 = Profile_GetLanguage();
-  *(int32_t *)(uintptr_t)(int64_t)((arg1 + 0x27e4)) = iVal3;
-  if (iVal3 != iVal1) {
-    MenuManager_Refresh(arg1,1);
+  language = Profile_GetLanguage();
+  *(int32_t *)(uintptr_t)(int64_t)((minimap + 0x27e4)) = language;
+  if (language != intValue1) {
+    MenuManager_Refresh(minimap,1);
   }
-  return;
+  return 0;
 }

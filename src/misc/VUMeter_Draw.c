@@ -3,7 +3,7 @@
  *
  * Name      : VUMeter_Draw
  * Module    : misc
- * Signature : uint32_t VUMeter_Draw(float *arg1, double arg2, double arg3, double arg4, double arg5, double arg6, int32_t arg7)
+ * Signature : uint32_t VUMeter_Draw(float * matrix, double coordX, double coordY, double weight, double handle, double vertical, int32_t flip)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "misc.h"
 
-uint32_t VUMeter_Draw(float *arg1, double arg2, double arg3, double arg4, double arg5, double arg6, int32_t arg7)
+uint32_t VUMeter_Draw(float * matrix, double coordX, double coordY, double weight, double handle, double vertical, int32_t flip)
 {
-  float * fPtr1;
-  float local_4;
+  float * floatPtr1;
+  float localVar_4;
 
-  fPtr1 = arg1;
-  if (arg6 == 0.0) {
-    local_4 = arg4;
-    if (arg7 == 0) {
-      arg6 = (1.0 - *arg1) * arg5 + arg3;
-      arg1 = (float *)(uintptr_t)(int64_t)((arg5 * *arg1));
+  floatPtr1 = matrix;
+  if (vertical == 0.0) {
+    localVar_4 = weight;
+    if (flip == 0) {
+      vertical = (1.0 - *matrix) * handle + coordY;
+      matrix = (float *)(uintptr_t)(int64_t)((handle * *matrix));
     }
     else {
-      arg6 = arg3;
-      arg1 = (float *)(uintptr_t)(int64_t)((arg5 * *arg1));
+      vertical = coordY;
+      matrix = (float *)(uintptr_t)(int64_t)((handle * *matrix));
     }
   }
   else {
-    arg6 = arg3;
-    arg1 = (float *)(uintptr_t)(int64_t)(arg5);
-    local_4 = arg4 * *fPtr1;
-    if (arg7 == 0) {
+    vertical = coordY;
+    matrix = (float *)(uintptr_t)(int64_t)(handle);
+    localVar_4 = weight * *floatPtr1;
+    if (flip == 0) {
     }
     else {
-      arg2 = (1.0 - *fPtr1) * arg4 + arg3;
+      coordX = (1.0 - *floatPtr1) * weight + coordY;
     }
   }
-  Draw_RectA(arg2,arg6,local_4,arg1,*fPtr1 * 64.0,0x42800000,0,0x3f000000,0x80000,0);
-  return;
+  Draw_RectA(coordX,vertical,localVar_4,matrix,*floatPtr1 * 64.0,0x42800000,0,0x3f000000,0x80000,0);
+  return 0;
 }

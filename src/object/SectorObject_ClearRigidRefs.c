@@ -3,9 +3,9 @@
  *
  * Name      : SectorObject_ClearRigidRefs
  * Module    : object
- * Signature : uint32_t SectorObject_ClearRigidRefs(int32_t *arg1)
+ * Signature : uint32_t SectorObject_ClearRigidRefs(int32_t * task)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,36 +15,36 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_ClearRigidRefs(int32_t *arg1)
+uint32_t SectorObject_ClearRigidRefs(int32_t * task)
 {
   int32_t * ptrVal1;
-  char cVal2;
-  uint32_t uVal3;
+  char charValue2;
+  uint32_t type;
   uint16_t extraOutVar;
 
   while( true ) {
-    if (arg1 == (int32_t *)0x0) {
-      return;
+    if (task == (int32_t *)0x0) {
+      return 0;
     }
-    uVal3 = SectorObject_GetType();
-    cVal2 = TaskType_IsA((int16_t)arg1[7],uVal3);
-    if (cVal2 == '\0') {
-      uVal3 = RigidDynCubeObj_GetType();
-      cVal2 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((int16_t)arg1[7]) & 0xFFFFULL))),uVal3);
-      if (cVal2 != '\0') {
-        arg1[0x37] = 0;
-        if (arg1[0x3a] != 0) {
-          ptrVal1 = *(int32_t **)(arg1[0x3a] + 8);
+    type = SectorObject_GetType();
+    charValue2 = TaskType_IsA((int16_t)task[7],type);
+    if (charValue2 == '\0') {
+      type = RigidDynCubeObj_GetType();
+      charValue2 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((int16_t)task[7]) & 0xFFFFULL))),type);
+      if (charValue2 != '\0') {
+        task[0x37] = 0;
+        if (task[0x3a] != 0) {
+          ptrVal1 = *(int32_t **)(task[0x3a] + 8);
           ((uint32_t (*)())SectorObject_ClearRigidRefs)(-(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1);
         }
       }
-      ((uint32_t (*)())SectorObject_ClearRigidRefs)(-(uint32_t)(*(int32_t *)arg1[2] != 0) & (uint32_t)arg1[2]);
+      ((uint32_t (*)())SectorObject_ClearRigidRefs)(-(uint32_t)(*(int32_t *)task[2] != 0) & (uint32_t)task[2]);
     }
-    arg1 = (int32_t *)*arg1;
-    if (arg1 == (int32_t *)0x0) break;
-    if (*arg1 == 0) {
-      return;
+    task = (int32_t *)*task;
+    if (task == (int32_t *)0x0) break;
+    if (*task == 0) {
+      return 0;
     }
   }
-  return;
+  return 0;
 }

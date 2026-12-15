@@ -3,7 +3,7 @@
  *
  * Name      : Music_SetVolume
  * Module    : sound
- * Signature : uint32_t Music_SetVolume(double arg1, double arg2)
+ * Signature : uint32_t Music_SetVolume(double music, double master)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "sound.h"
 
-uint32_t Music_SetVolume(double arg1, double arg2)
+uint32_t Music_SetVolume(double music, double master)
 {
-  uint32_t uVal1;
-  uint32_t * uPtr2;
-  int32_t iVal3;
-  uint32_t local_8;
+  uint32_t uintValue1;
+  uint32_t * uintPtr2;
+  int32_t intValue3;
+  uint32_t localVar_8;
 
-  _globalData_00543904 = arg1;
-  _globalData_00543908 = arg2;
-  iVal3 = 0;
+  _globalData_00543904 = music;
+  _globalData_00543908 = master;
+  intValue3 = 0;
   if (0 < globalData_005ca150) {
-    uPtr2 = &globalData_006771b8;
+    uintPtr2 = &globalData_006771b8;
     do {
-      if (((uPtr2[-0xd8] != 0) && (uPtr2[-0xcb] != 0)) && (uPtr2[-0x77] != 0)) {
-        local_8 = (uint32_t)(int64_t)ROUND((float)*uPtr2 * arg1 * arg2);
-        uVal1 = local_8;
-        local_8 = (uint32_t)(int64_t)ROUND((float)uPtr2[-1] * arg1 * arg2);
-        Mixer_SetVolume(uPtr2[-0xd8],uPtr2 + -0x77,uPtr2 + -0x28,local_8,uVal1);
+      if (((uintPtr2[-0xd8] != 0) && (uintPtr2[-0xcb] != 0)) && (uintPtr2[-0x77] != 0)) {
+        localVar_8 = (uint32_t)(int64_t)ROUND((float)*uintPtr2 * music * master);
+        uintValue1 = localVar_8;
+        localVar_8 = (uint32_t)(int64_t)ROUND((float)uintPtr2[-1] * music * master);
+        Mixer_SetVolume(uintPtr2[-0xd8],uintPtr2 + -0x77,uintPtr2 + -0x28,localVar_8,uintValue1);
       }
-      iVal3 = iVal3 + 1;
-      uPtr2 = uPtr2 + 0xd9;
-    } while (iVal3 < globalData_005ca150);
+      intValue3 = intValue3 + 1;
+      uintPtr2 = uintPtr2 + 0xd9;
+    } while (intValue3 < globalData_005ca150);
   }
-  return;
+  return 0;
 }

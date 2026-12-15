@@ -3,7 +3,7 @@
  *
  * Name      : ComputerStartup_Draw
  * Module    : menu
- * Signature : uint32_t ComputerStartup_Draw(int32_t arg1)
+ * Signature : uint32_t ComputerStartup_Draw(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "menu.h"
 
-uint32_t ComputerStartup_Draw(int32_t arg1)
+uint32_t ComputerStartup_Draw(int32_t task)
 {
-  float fVal1;
-  uint32_t uVal2;
-  char cVal3;
-  int32_t iVal4;
-  int32_t stackI_10;
-  int32_t stackI_8;
+  float floatValue1;
+  uint32_t uintValue2;
+  char mode;
+  int32_t height;
+  int32_t stackInt_10;
+  int32_t stackInt_8;
 
-  if ((*(uint8_t *)(arg1 + 0x70) & 1) != 0) {
-    iVal4 = SortRender_Add(ComputerStartup_SortDraw,0x10,*(uint32_t *)(arg1 + 0x58));
-    *(uint32_t *)(iVal4 + 4) = globalData_005bdc50;
-    *(int32_t *)(iVal4 + 0xc) = arg1;
-    cVal3 = Mem_GetMode();
-    if (cVal3 == '\0') {
+  if ((*(uint8_t *)(task + 0x70) & 1) != 0) {
+    height = SortRender_Add(ComputerStartup_SortDraw,0x10,*(uint32_t *)(task + 0x58));
+    *(uint32_t *)(height + 4) = globalData_005bdc50;
+    *(int32_t *)(height + 0xc) = task;
+    mode = Mem_GetMode();
+    if (mode == '\0') {
       Mem_SetDefaultMode();
     }
-    stackI_8 = (int32_t)(int64_t)ROUND(_globalData_00bcabc0);
-    stackI_10 = (int32_t)(int64_t)ROUND(_globalData_00bcabc4);
-    uVal2 = *(uint32_t *)(arg1 + 0x5c + *(int32_t *)(arg1 + 0x20) * 4);
-    iVal4 = Sprite_GetHeight(*(uint32_t *)(arg1 + 0x8c),uVal2,uVal2);
-    iVal4 = Text_New(*(uint32_t *)(arg1 + 0x8c),(float)stackI_8 * 0.15,
-                     ((float)stackI_10 * 0.65 - (float)iVal4) - 2.0);
-    *(float *)(iVal4 + 0x14) = *(float *)(arg1 + 0x34) * 127.0;
-    *(float *)(iVal4 + 0x18) = *(float *)(arg1 + 0x38) * 127.0;
-    fVal1 = *(float *)(arg1 + 0x3c);
-    *(uint32_t *)(iVal4 + 0x24) = *(uint32_t *)(iVal4 + 0x24) | 0x40000;
-    *(float *)(iVal4 + 0x1c) = fVal1 * 127.0;
-    *(uint32_t *)(iVal4 + 0xc) = *(uint32_t *)(arg1 + 0x58);
-    *(uint32_t *)(iVal4 + 0x20) = 0xffffffff;
-    Text_DrawAlt(iVal4);
-    Text_Free(iVal4);
-    if (cVal3 == '\0') {
+    stackInt_8 = (int32_t)(int64_t)ROUND(_globalData_00bcabc0);
+    stackInt_10 = (int32_t)(int64_t)ROUND(_globalData_00bcabc4);
+    uintValue2 = *(uint32_t *)(task + 0x5c + *(int32_t *)(task + 0x20) * 4);
+    height = Sprite_GetHeight(*(uint32_t *)(task + 0x8c),uintValue2,uintValue2);
+    height = Text_New(*(uint32_t *)(task + 0x8c),(float)stackInt_8 * 0.15,
+                     ((float)stackInt_10 * 0.65 - (float)height) - 2.0);
+    *(float *)(height + 0x14) = *(float *)(task + 0x34) * 127.0;
+    *(float *)(height + 0x18) = *(float *)(task + 0x38) * 127.0;
+    floatValue1 = *(float *)(task + 0x3c);
+    *(uint32_t *)(height + 0x24) = *(uint32_t *)(height + 0x24) | 0x40000;
+    *(float *)(height + 0x1c) = floatValue1 * 127.0;
+    *(uint32_t *)(height + 0xc) = *(uint32_t *)(task + 0x58);
+    *(uint32_t *)(height + 0x20) = 0xffffffff;
+    Text_DrawAlt(height);
+    Text_Free(height);
+    if (mode == '\0') {
       Mem_ClearMode();
     }
   }
-  return;
+  return 0;
 }

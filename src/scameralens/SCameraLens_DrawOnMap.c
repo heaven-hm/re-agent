@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_DrawOnMap
  * Module    : scameralens
- * Signature : uint32_t SCameraLens_DrawOnMap(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t SCameraLens_DrawOnMap(int32_t length, uint32_t * arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "scameralens.h"
 
-uint32_t SCameraLens_DrawOnMap(int32_t arg1, uint32_t *arg2)
+uint32_t SCameraLens_DrawOnMap(int32_t length, uint32_t * arg)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  double * dPtr4;
-  float * fPtr5;
-  int32_t iVal6;
-  int32_t iVal7;
-  uint32_t uVal8;
-  float stackF_18;
-  float stackF_14;
-  float stackF_10;
-  float stackF_c;
-  float stackF_8;
-  float stackF_4;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  double * doublePtr4;
+  float * floatPtr5;
+  int32_t get;
+  int32_t intValue7;
+  uint32_t uintValue8;
+  float stackFloat_18;
+  float stackFloat_14;
+  float stackFloat_10;
+  float stackFloat_c;
+  float stackFloat_8;
+  float stackFloat_4;
 
-  if (*(char *)(*(int32_t *)(arg1 + 0x25d0) + 0x170) == '\0') {
-    dPtr4 = (double *)*arg2;
-    fVal1 = (float)((long double)*(double *)(arg1 + 0x20) - (long double)*dPtr4);
-    fVal2 = (float)((long double)*(double *)(arg1 + 0x28) - (long double)dPtr4[1]);
-    fVal3 = (float)((long double)*(double *)(arg1 + 0x30) - (long double)dPtr4[2]);
-    fPtr5 = (float *)arg2[1];
-    stackF_18 = fVal1 * *fPtr5 + fVal2 * fPtr5[3] + fVal3 * fPtr5[6];
-    stackF_14 = fVal1 * fPtr5[1] + fVal2 * fPtr5[4] + fVal3 * fPtr5[7];
-    stackF_10 = fVal1 * fPtr5[2] + fVal2 * fPtr5[5] + fVal3 * fPtr5[8];
-    stackF_c = stackF_18;
-    stackF_8 = stackF_14;
-    stackF_4 = stackF_10;
-    if (*(char *)(*(int32_t *)(arg1 + 0x25d0) + 0x168) == '\0') {
-      iVal6 = ComputerRes_Get();
-      iVal6 = iVal6 + 0x480;
-      uVal8 = 0;
+  if (*(char *)(*(int32_t *)(length + 0x25d0) + 0x170) == '\0') {
+    doublePtr4 = (double *)*arg;
+    floatValue1 = (float)((long double)*(double *)(length + 0x20) - (long double)*doublePtr4);
+    floatValue2 = (float)((long double)*(double *)(length + 0x28) - (long double)doublePtr4[1]);
+    floatValue3 = (float)((long double)*(double *)(length + 0x30) - (long double)doublePtr4[2]);
+    floatPtr5 = (float *)arg[1];
+    stackFloat_18 = floatValue1 * *floatPtr5 + floatValue2 * floatPtr5[3] + floatValue3 * floatPtr5[6];
+    stackFloat_14 = floatValue1 * floatPtr5[1] + floatValue2 * floatPtr5[4] + floatValue3 * floatPtr5[7];
+    stackFloat_10 = floatValue1 * floatPtr5[2] + floatValue2 * floatPtr5[5] + floatValue3 * floatPtr5[8];
+    stackFloat_c = stackFloat_18;
+    stackFloat_8 = stackFloat_14;
+    stackFloat_4 = stackFloat_10;
+    if (*(char *)(*(int32_t *)(length + 0x25d0) + 0x168) == '\0') {
+      get = ComputerRes_Get();
+      get = get + 0x480;
+      uintValue8 = 0;
     }
     else {
-      iVal6 = ComputerRes_Get();
-      uVal8 = *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x25e0));
-      iVal6 = iVal6 + 0x498;
+      get = ComputerRes_Get();
+      uintValue8 = *(uint32_t *)(uintptr_t)(int64_t)((length + 0x25e0));
+      get = get + 0x498;
     }
-    ComputerObject_Project(&stackF_18,&stackF_c,arg2);
-    iVal7 = Sprite_Width(iVal6);
-    stackF_18 = stackF_18 - (float)iVal7 * 0.5;
-    iVal7 = Sprite_Height(iVal6);
-    stackF_14 = stackF_14 - (float)iVal7 * 0.5;
-    QVertex_DrawFrame(iVal6,stackF_18,stackF_14,0x43000000,0x43000000,0x43000000,0x3f800000,
-                      0x44051eb8,uVal8,0x400c0000,0xffffffff);
+    ComputerObject_Project(&stackFloat_18,&stackFloat_c,arg);
+    intValue7 = Sprite_Width(get);
+    stackFloat_18 = stackFloat_18 - (float)intValue7 * 0.5;
+    intValue7 = Sprite_Height(get);
+    stackFloat_14 = stackFloat_14 - (float)intValue7 * 0.5;
+    QVertex_DrawFrame(get,stackFloat_18,stackFloat_14,0x43000000,0x43000000,0x43000000,0x3f800000,
+                      0x44051eb8,uintValue8,0x400c0000,0xffffffff);
   }
-  return;
+  return 0;
 }

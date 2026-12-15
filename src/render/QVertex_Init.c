@@ -21,5 +21,5 @@ uint32_t QVertex_Init(void)
   globalData_00a84a58 = 0;
   globalData_00a84a54 = RenderMode_CreateMethod(string_QVertex_RegisterStrip_005470b8);
   QVertex_InitDriver();
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Config_GraphicOptionsSetResolution
  * Module    : config
- * Signature : uint32_t Config_GraphicOptionsSetResolution(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t Config_GraphicOptionsSetResolution(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "config.h"
 
-uint32_t Config_GraphicOptionsSetResolution(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t Config_GraphicOptionsSetResolution(uint32_t * out, uint32_t data, uint32_t args)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint8_t ** uPtrPtr4;
-  uint8_t * stackPtrArr_18 [6];
+  uint32_t argInt;
+  int32_t graphicOptions;
+  uint32_t * graphicOptions2;
+  uint8_t ** uintPtrPtr4;
+  uint8_t * stackPtrArray_18 [6];
 
-  uVal1 = Script_GetArgInt(arg3,0);
-  iVal2 = Config_GetGraphicOptions();
-  *(uint32_t *)(iVal2 + 8) = (int32_t)uVal1 >> 0x1a & 0x3f;
-  uPtr3 = (uint32_t *)Config_GetGraphicOptions();
-  *uPtr3 = (int32_t)uVal1 >> 0xd & 0x1fff;
-  iVal2 = Config_GetGraphicOptions();
-  *(uint32_t *)(iVal2 + 4) = uVal1 & 0x1fff;
-  stackPtrArr_18[0] = (uint8_t *)0x0;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x0;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr4 = stackPtrArr_18;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *arg1 = *uPtrPtr4;
-    uPtrPtr4 = uPtrPtr4 + 1;
-    arg1 = arg1 + 1;
+  argInt = Script_GetArgInt(args,0);
+  graphicOptions = Config_GetGraphicOptions();
+  *((uint32_t *)igi_ptr((uintptr_t)((graphicOptions + 8)))) = (int32_t)argInt >> 0x1a & 0x3f;
+  graphicOptions2 = ((uint32_t *)igi_ptr((uintptr_t)(Config_GetGraphicOptions())));
+  *graphicOptions2 = (int32_t)argInt >> 0xd & 0x1fff;
+  graphicOptions = Config_GetGraphicOptions();
+  *((uint32_t *)igi_ptr((uintptr_t)((graphicOptions + 4)))) = argInt & 0x1fff;
+  stackPtrArray_18[0] = (uint8_t *)0x0;
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = (uint8_t *)0x0;
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr4 = stackPtrArray_18;
+  for (graphicOptions = 6; graphicOptions != 0; graphicOptions = graphicOptions + -1) {
+    *out = *uintPtrPtr4;
+    uintPtrPtr4 = uintPtrPtr4 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

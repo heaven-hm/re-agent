@@ -17,42 +17,42 @@
 
 uint32_t Config_AddMissingKeys(void)
 {
-  bool bVal1;
-  int32_t iVal2;
-  int32_t iVal3;
+  bool byteValue1;
+  int32_t actionCount;
+  int32_t keyCount;
   int32_t * ptrVal4;
   int32_t * ptrVal5;
   int32_t * ptrVal6;
   int32_t * ptrVal7;
-  int32_t local_10;
-  int32_t local_8;
-  int32_t local_4;
+  int32_t localVar_10;
+  int32_t localVar_8;
+  int32_t localVar_4;
 
-  iVal2 = Config_GetActionCount();
-  local_4 = iVal2;
-  iVal3 = Profile_GetKeyCount();
+  actionCount = Config_GetActionCount();
+  localVar_4 = actionCount;
+  keyCount = Profile_GetKeyCount();
   ptrVal4 = (int32_t *)Profile_GetKeys();
-  local_10 = 0;
-  if (0 < iVal2) {
+  localVar_10 = 0;
+  if (0 < actionCount) {
     do {
-      bVal1 = false;
-      Config_GetAction(local_10,&local_8,0);
-      iVal2 = 0;
-      if (iVal3 < 1) {
+      byteValue1 = false;
+      Config_GetAction(localVar_10,&localVar_8,0);
+      actionCount = 0;
+      if (keyCount < 1) {
 label_0040590e:
-        bVal1 = false;
+        byteValue1 = false;
         ptrVal5 = &globalData_00536410;
-        ptrVal6 = ptrVal4 + iVal3 * 3;
+        ptrVal6 = ptrVal4 + keyCount * 3;
         do {
-          if (bVal1) break;
+          if (byteValue1) break;
           ptrVal7 = ptrVal6;
-          if (*ptrVal5 == local_8) {
-            iVal3 = iVal3 + 1;
+          if (*ptrVal5 == localVar_8) {
+            keyCount = keyCount + 1;
             ptrVal7 = ptrVal6 + 3;
             *ptrVal6 = *ptrVal5;
             ptrVal6[1] = ptrVal5[1];
             ptrVal6[2] = ptrVal5[2];
-            bVal1 = true;
+            byteValue1 = true;
           }
           ptrVal5 = ptrVal5 + 3;
           ptrVal6 = ptrVal7;
@@ -61,19 +61,19 @@ label_0040590e:
       else {
         ptrVal6 = ptrVal4;
         do {
-          if (bVal1) goto label_0040594b;
-          if (*ptrVal6 == local_8) {
-            bVal1 = true;
+          if (byteValue1) goto label_0040594b;
+          if (*ptrVal6 == localVar_8) {
+            byteValue1 = true;
           }
-          iVal2 = iVal2 + 1;
+          actionCount = actionCount + 1;
           ptrVal6 = ptrVal6 + 3;
-        } while (iVal2 < iVal3);
-        if (!bVal1) goto label_0040590e;
+        } while (actionCount < keyCount);
+        if (!byteValue1) goto label_0040590e;
       }
 label_0040594b:
-      local_10 = local_10 + 1;
-    } while (local_10 < local_4);
+      localVar_10 = localVar_10 + 1;
+    } while (localVar_10 < localVar_4);
   }
-  Profile_SetKeyCount(iVal3);
-  return;
+  Profile_SetKeyCount(keyCount);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Missile_CopyParts
  * Module    : vehicle
- * Signature : uint32_t Missile_CopyParts(int32_t arg1)
+ * Signature : uint32_t Missile_CopyParts(int32_t matrix)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_CopyParts(int32_t arg1)
+uint32_t Missile_CopyParts(int32_t matrix)
 {
-  uint32_t * uPtr1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  int32_t iVal5;
-  uint32_t * uPtr6;
-  uint32_t * uPtr7;
+  uint32_t * uintPtr1;
+  int32_t intValue2;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  int32_t intValue5;
+  uint32_t * uintPtr6;
+  uint32_t * uintPtr7;
 
-  iVal5 = 0;
-  iVal3 = *(int32_t *)(*(int32_t *)(arg1 + 0x1b4) + 0x2d4);
-  if (0 < *(int32_t *)(iVal3 + 0x28)) {
-    uPtr4 = (uint32_t *)(arg1 + 0x748);
-    uPtr1 = (uint32_t *)(iVal3 + 0x2c);
+  intValue5 = 0;
+  intValue3 = *(int32_t *)(*(int32_t *)(matrix + 0x1b4) + 0x2d4);
+  if (0 < *(int32_t *)(intValue3 + 0x28)) {
+    uintPtr4 = (uint32_t *)(matrix + 0x748);
+    uintPtr1 = (uint32_t *)(intValue3 + 0x2c);
     do {
-      iVal5 = iVal5 + 1;
-      uPtr6 = uPtr1;
-      uPtr7 = uPtr4;
-      for (iVal2 = 7; iVal2 != 0; iVal2 = iVal2 + -1) {
-        *uPtr7 = *uPtr6;
-        uPtr6 = uPtr6 + 1;
-        uPtr7 = uPtr7 + 1;
+      intValue5 = intValue5 + 1;
+      uintPtr6 = uintPtr1;
+      uintPtr7 = uintPtr4;
+      for (intValue2 = 7; intValue2 != 0; intValue2 = intValue2 + -1) {
+        *uintPtr7 = *uintPtr6;
+        uintPtr6 = uintPtr6 + 1;
+        uintPtr7 = uintPtr7 + 1;
       }
-      uPtr1 = uPtr1 + 7;
-      uPtr4 = uPtr4 + 7;
-    } while (iVal5 < *(int32_t *)(iVal3 + 0x28));
+      uintPtr1 = uintPtr1 + 7;
+      uintPtr4 = uintPtr4 + 7;
+    } while (intValue5 < *(int32_t *)(intValue3 + 0x28));
   }
-  uPtr1 = (uint32_t *)(arg1 + 0x748);
-  uPtr4 = (uint32_t *)(arg1 + 0x780);
-  for (iVal3 = 7; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr4 = *uPtr1;
-    uPtr1 = uPtr1 + 1;
-    uPtr4 = uPtr4 + 1;
+  uintPtr1 = (uint32_t *)(matrix + 0x748);
+  uintPtr4 = (uint32_t *)(matrix + 0x780);
+  for (intValue3 = 7; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr4 = *uintPtr1;
+    uintPtr1 = uintPtr1 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  *(float *)(arg1 + 0x794) = -*(float *)(arg1 + 0x794);
-  uPtr1 = (uint32_t *)(arg1 + 0x764);
-  uPtr4 = (uint32_t *)(arg1 + 0x79c);
-  for (iVal3 = 7; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr4 = *uPtr1;
-    uPtr1 = uPtr1 + 1;
-    uPtr4 = uPtr4 + 1;
+  *(float *)(matrix + 0x794) = -*(float *)(matrix + 0x794);
+  uintPtr1 = (uint32_t *)(matrix + 0x764);
+  uintPtr4 = (uint32_t *)(matrix + 0x79c);
+  for (intValue3 = 7; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr4 = *uintPtr1;
+    uintPtr1 = uintPtr1 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  *(float *)(arg1 + 0x7b0) = -*(float *)(arg1 + 0x7b0);
-  return;
+  *(float *)(matrix + 0x7b0) = -*(float *)(matrix + 0x7b0);
+  return 0;
 }

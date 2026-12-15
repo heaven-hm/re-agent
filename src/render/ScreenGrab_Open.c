@@ -17,34 +17,34 @@
 
 uint32_t ScreenGrab_Open(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
-  uint8_t local_28 [32];
-  uint8_t local_8 [4];
-  uint8_t local_4 [4];
+  uint8_t localVar_28 [32];
+  uint8_t localVar_8 [4];
+  uint8_t localVar_4 [4];
 
-  uVal1 = Task_GetRootType(0,0);
-  uVal1 = TaskType_New(string_ScreenGrab_0054dcc0,0x28,uVal1);
-  globalData_0054dcb8 = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,ScreenGrab_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054dcb8) & 0xFFFFULL))),1,ScreenGrab_Run);
-  uVal1 = Screen_GetDrawEvent(ScreenGrab_Draw);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054dcb8) & 0xFFFFULL))),uVal1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054dcb8) & 0xFFFFULL))),2,Task_Nothing);
-  uVal1 = Param_GetChangedEvent(ScreenGrab_ParamsChanged);
-  QTask_RemoveEventCallback(globalData_0054dcb8,uVal1);
-  uVal1 = Param_GetTableEvent(ScreenGrab_GetParams);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054dcb8) & 0xFFFFULL))),uVal1);
+  rootType = Task_GetRootType(0,0);
+  rootType = TaskType_New(string_ScreenGrab_0054dcc0,0x28,rootType);
+  globalData_0054dcb8 = (uint16_t)rootType;
+  TaskType_SetHandler(rootType,0,ScreenGrab_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054dcb8) & 0xFFFFULL))),1,ScreenGrab_Run);
+  rootType = Screen_GetDrawEvent(ScreenGrab_Draw);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054dcb8) & 0xFFFFULL))),rootType);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054dcb8) & 0xFFFFULL))),2,Task_Nothing);
+  rootType = Param_GetChangedEvent(ScreenGrab_ParamsChanged);
+  TaskType_SetHandler(globalData_0054dcb8,rootType);
+  rootType = Param_GetTableEvent(ScreenGrab_GetParams);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054dcb8) & 0xFFFFULL))),rootType);
   globalData_00a70c60 = ParamTable_New(2);
-  uVal1 = Param_VarString(7,0);
-  ParamTable_Add(globalData_00a70c60,local_28,local_8,uVal1);
-  uVal1 = Param_Bool8(7,0);
-  ParamTable_Add(globalData_00a70c60,local_28,local_4,uVal1);
+  rootType = Param_VarString(7,0);
+  ParamTable_Add(globalData_00a70c60,localVar_28,localVar_8,rootType);
+  rootType = Param_Bool8(7,0);
+  ParamTable_Add(globalData_00a70c60,localVar_28,localVar_4,rootType);
   globalData_00a70c64 = 0;
   globalData_00a70c5b = 0;
   globalData_00a70c5a = 0;
-  return;
+  return 0;
 }

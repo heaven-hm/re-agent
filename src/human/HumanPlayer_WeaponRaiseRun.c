@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponRaiseRun
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponRaiseRun(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_WeaponRaiseRun(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponRaiseRun(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_WeaponRaiseRun(int32_t stateMachine, int32_t human)
 {
-  CodePointer * cPtr1;
-  uint32_t uVal2;
-  char cVal3;
+  CodePointer * charPtr1;
+  uint32_t uintValue2;
+  char charValue3;
 
-  if (*(int32_t *)(arg2 + 0xd4c) != -1) {
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 4;
-    cPtr1 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x10);
-    *(CodePointer **)(arg1 + 0x14) = cPtr1;
-    (*cPtr1)(arg1,arg2);
-    return;
+  if (*(int32_t *)(human + 0xd4c) != -1) {
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 4;
+    charPtr1 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x10);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr1;
+    (*charPtr1)(stateMachine,human);
+    return 0;
   }
-  cVal3 = HumanView_WeaponAtTarget(*(uint32_t *)(arg2 + 0x4ec));
-  if (cVal3 != '\0') {
-    *(uint8_t *)(arg2 + 0x4d0) = 1;
-    uVal2 = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 1;
-    *(uint32_t *)(arg1 + 0xc) = uVal2;
-    cPtr1 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 4);
-    *(CodePointer **)(arg1 + 0x14) = cPtr1;
-    (*cPtr1)(arg1,arg2);
+  charValue3 = HumanView_WeaponAtTarget(*(uint32_t *)(human + 0x4ec));
+  if (charValue3 != '\0') {
+    *(uint8_t *)(human + 0x4d0) = 1;
+    uintValue2 = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 1;
+    *(uint32_t *)(stateMachine + 0xc) = uintValue2;
+    charPtr1 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 4);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr1;
+    (*charPtr1)(stateMachine,human);
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Screen_RequestMode
  * Module    : screen
- * Signature : uint32_t Screen_RequestMode(uint32_t *arg1, uint32_t arg2)
+ * Signature : uint32_t Screen_RequestMode(uint32_t * mode, uint32_t flag)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "screen.h"
 
-uint32_t Screen_RequestMode(uint32_t *arg1, uint32_t arg2)
+uint32_t Screen_RequestMode(uint32_t * mode, uint32_t flag)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
   if (globalData_00a5ea65 != '\0') {
     return 0;
   }
-  uPtr2 = &globalData_00a5e620;
-  for (iVal1 = 0x47; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = *arg1;
-    arg1 = arg1 + 1;
-    uPtr2 = uPtr2 + 1;
+  uintPtr2 = &globalData_00a5e620;
+  for (intValue1 = 0x47; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = *mode;
+    mode = mode + 1;
+    uintPtr2 = uintPtr2 + 1;
   }
-  globalData_00a5ea64 = arg2;
+  globalData_00a5ea64 = flag;
   globalData_00a5ea65 = 1;
   return 1;
 }

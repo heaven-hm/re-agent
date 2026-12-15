@@ -3,7 +3,7 @@
  *
  * Name      : TransContext_Project
  * Module    : render
- * Signature : uint32_t TransContext_Project(float *arg1, float *arg2, double *arg3)
+ * Signature : uint32_t TransContext_Project(float * out, float * depth, double * param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "render.h"
 
-uint32_t TransContext_Project(float *arg1, float *arg2, double *arg3)
+uint32_t TransContext_Project(float * out, float * depth, double * param)
 {
-  long double fVal1;
-  long double fVal2;
-  long double fVal3;
-  long double fVal4;
-  long double fVal5;
-  long double fVal6;
-  long double fVal7;
-  long double fVal8;
-  long double fVal9;
-  long double fVal10;
+  long double floatValue1;
+  long double floatValue2;
+  long double floatValue3;
+  long double floatValue4;
+  long double floatValue5;
+  long double floatValue6;
+  long double floatValue7;
+  long double floatValue8;
+  long double floatValue9;
+  long double floatValue10;
 
-  fVal1 = (long double)*arg3 - (long double)_globalData_00bcab08;
-  fVal2 = (long double)arg3[1] - (long double)_globalData_00bcab10;
-  fVal3 = (long double)arg3[2] - (long double)_globalData_00bcab18;
-  fVal4 = (long double)_globalData_00bcaae8;
-  fVal5 = (long double)globalData_00bcaae4;
-  fVal6 = (long double)globalData_00bcaae0;
-  fVal7 = (long double)_globalData_00bcaaf4;
-  fVal8 = (long double)_globalData_00bcaaf0;
-  fVal9 = (long double)_globalData_00bcaaec;
-  fVal10 = (long double)globalData_00bcaaf8 * fVal1 +
-           (long double)globalData_00bcaafc * fVal2 + (long double)globalData_00bcab00 * fVal3;
-  *arg2 = (float)fVal10;
-  if ((long double)0.0 < fVal10) {
-    *arg1 = (float)((long double)globalData_00bcab28 *
-                       (long double)(float)(fVal6 * fVal1 + fVal5 * fVal2 + fVal4 * fVal3) *
-                       ((long double)1.0 / fVal10) + (long double)_globalData_00bcab30);
-    arg1[1] = (float)((long double)globalData_00bcab2c *
-                         (long double)(float)(fVal9 * fVal1 + fVal8 * fVal2 + fVal7 * fVal3) *
-                         ((long double)1.0 / fVal10) + (long double)_globalData_00bcab34);
-    return;
+  floatValue1 = (long double)*param - (long double)_globalData_00bcab08;
+  floatValue2 = (long double)param[1] - (long double)_globalData_00bcab10;
+  floatValue3 = (long double)param[2] - (long double)_globalData_00bcab18;
+  floatValue4 = (long double)_globalData_00bcaae8;
+  floatValue5 = (long double)globalData_00bcaae4;
+  floatValue6 = (long double)globalData_00bcaae0;
+  floatValue7 = (long double)_globalData_00bcaaf4;
+  floatValue8 = (long double)_globalData_00bcaaf0;
+  floatValue9 = (long double)_globalData_00bcaaec;
+  floatValue10 = (long double)globalData_00bcaaf8 * floatValue1 +
+           (long double)globalData_00bcaafc * floatValue2 + (long double)globalData_00bcab00 * floatValue3;
+  *depth = (float)floatValue10;
+  if ((long double)0.0 < floatValue10) {
+    *out = (float)((long double)globalData_00bcab28 *
+                       (long double)(float)(floatValue6 * floatValue1 + floatValue5 * floatValue2 + floatValue4 * floatValue3) *
+                       ((long double)1.0 / floatValue10) + (long double)_globalData_00bcab30);
+    out[1] = (float)((long double)globalData_00bcab2c *
+                         (long double)(float)(floatValue9 * floatValue1 + floatValue8 * floatValue2 + floatValue7 * floatValue3) *
+                         ((long double)1.0 / floatValue10) + (long double)_globalData_00bcab34);
+    return 0;
   }
-  return;
+  return 0;
 }

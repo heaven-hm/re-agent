@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_LockPitch
  * Module    : human
- * Signature : uint32_t HumanView_LockPitch(int32_t arg1)
+ * Signature : uint32_t HumanView_LockPitch(int32_t vector)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "human.h"
 
-uint32_t HumanView_LockPitch(int32_t arg1)
+uint32_t HumanView_LockPitch(int32_t vector)
 {
-  *(uint8_t *)(arg1 + 0x138) = 1;
-  return;
+  *((uint8_t *)igi_ptr((uintptr_t)((vector + 0x138)))) = 1;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Car_UpdateDetector
  * Module    : vehicle
- * Signature : uint32_t Car_UpdateDetector(int32_t arg1)
+ * Signature : uint32_t Car_UpdateDetector(int32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_UpdateDetector(int32_t arg1)
+uint32_t Car_UpdateDetector(int32_t object)
 {
-  char cVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
-  long double fVal6;
-  char local_8;
+  char expr;
+  uint32_t maskType;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
+  long double floatValue6;
+  char localVar_8;
 
-  cVal1 = VarString_HasExpr(arg1 + 0x978);
-  if (cVal1 != '\0') {
-    cVal1 = *(char *)(arg1 + 0x91d);
-    fVal6 = (long double)VarString_EvalReal(arg1 + 0x978,arg1);
-    local_8 = (char)(int64_t)ROUND(fVal6);
-    *(char *)(arg1 + 0x91d) = local_8;
-    if (local_8 != '\0') {
-      uPtr4 = (uint32_t *)(arg1 + 0x20);
-      uPtr5 = (uint32_t *)(arg1 + 0xa18);
-      for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-        *uPtr5 = *uPtr4;
-        uPtr4 = uPtr4 + 1;
-        uPtr5 = uPtr5 + 1;
+  expr = VarString_HasExpr(object + 0x978);
+  if (expr != '\0') {
+    expr = *(char *)(object + 0x91d);
+    floatValue6 = (long double)VarString_EvalReal(object + 0x978,object);
+    localVar_8 = (char)(int64_t)ROUND(floatValue6);
+    *(char *)(object + 0x91d) = localVar_8;
+    if (localVar_8 != '\0') {
+      uintPtr4 = (uint32_t *)(object + 0x20);
+      uintPtr5 = (uint32_t *)(object + 0xa18);
+      for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+        *uintPtr5 = *uintPtr4;
+        uintPtr4 = uintPtr4 + 1;
+        uintPtr5 = uintPtr5 + 1;
       }
-      *(double *)(arg1 + 0xa28) = *(double *)(arg1 + 0xa28) + 8192.0;
-      uPtr4 = (uint32_t *)(arg1 + 0x70);
-      uPtr5 = (uint32_t *)(arg1 + 0xa30);
-      for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-        *uPtr5 = *uPtr4;
-        uPtr4 = uPtr4 + 1;
-        uPtr5 = uPtr5 + 1;
+      *(double *)(object + 0xa28) = *(double *)(object + 0xa28) + 8192.0;
+      uintPtr4 = (uint32_t *)(object + 0x70);
+      uintPtr5 = (uint32_t *)(object + 0xa30);
+      for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+        *uintPtr5 = *uintPtr4;
+        uintPtr4 = uintPtr4 + 1;
+        uintPtr5 = uintPtr5 + 1;
       }
-      *(uint8_t *)(arg1 + 0xa88) = 0;
-      AIDetector_Update(arg1 + 0xa90,(uint32_t *)(arg1 + 0xa18),arg1,1);
+      *(uint8_t *)(object + 0xa88) = 0;
+      AIDetector_Update(object + 0xa90,(uint32_t *)(object + 0xa18),object,1);
     }
-    if ((*(char *)(arg1 + 0x91d) == '\0') && (cVal1 != '\0')) {
-      AIDetection_RemoveRefs(arg1 + 0xa90);
-      uVal2 = Human_GetMaskType(4,8);
-      AIDetector_Init(arg1 + 0xa90,1,4,uVal2);
+    if ((*(char *)(object + 0x91d) == '\0') && (expr != '\0')) {
+      AIDetection_RemoveRefs(object + 0xa90);
+      maskType = Human_GetMaskType(4,8);
+      AIDetector_Init(object + 0xa90,1,4,maskType);
     }
   }
-  return;
+  return 0;
 }

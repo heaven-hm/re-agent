@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Set
  * Module    : render
- * Signature : uint32_t Grid_Set(int32_t arg1, int32_t arg2, int32_t arg3, uint32_t arg4)
+ * Signature : uint32_t Grid_Set(int32_t group, int32_t coordX, int32_t coordY, uint32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "render.h"
 
-uint32_t Grid_Set(int32_t arg1, int32_t arg2, int32_t arg3, uint32_t arg4)
+uint32_t Grid_Set(int32_t group, int32_t coordX, int32_t coordY, uint32_t count)
 {
-  *(uint8_t *)(*(int16_t *)(arg1 + 4) * arg3 + arg1 + 0x10 + arg2) = arg4;
-  return;
+  *(uint8_t *)(*(int16_t *)(group + 4) * coordY + group + 0x10 + coordX) = count;
+  return 0;
 }

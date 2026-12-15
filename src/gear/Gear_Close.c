@@ -18,5 +18,5 @@
 uint32_t Gear_Close(void)
 {
   TaskType_Free(globalData_0057bd64);
-  return;
+  return 0;
 }

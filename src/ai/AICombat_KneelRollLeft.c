@@ -3,7 +3,7 @@
  *
  * Name      : AICombat_KneelRollLeft
  * Module    : ai
- * Signature : bool AICombat_KneelRollLeft(int32_t arg1)
+ * Signature : bool AICombat_KneelRollLeft(int32_t aiState)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "ai.h"
 
-bool AICombat_KneelRollLeft(int32_t arg1)
+bool AICombat_KneelRollLeft(int32_t aiState)
 {
-  char cVal1;
+  char charValue1;
 
-  Debug_Log(arg1,0xffffffff,string_Kneel_Roll_left_00541a74);
-  HumanAI_SetChannel(arg1,1,0x3f800000);
-  *(uint32_t *)(arg1 + 0x3c7c) = 0x3f800000;
-  *(uint32_t *)(arg1 + 0x3df4) = 1;
-  cVal1 = HumanAI_InPose(arg1,1);
-  return cVal1 != '\0';
+  Debug_Log(aiState,0xffffffff,string_Kneel_Roll_left_00541a74);
+  HumanAI_SetChannel(aiState,1,0x3f800000);
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3c7c)))) = 0x3f800000;
+  *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3df4)))) = 1;
+  charValue1 = HumanAI_InPose(aiState,1);
+  return charValue1 != '\0';
 }

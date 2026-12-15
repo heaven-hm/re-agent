@@ -17,6 +17,6 @@
 
 uint32_t Direct3DRender_AlphaBlendOff(void)
 {
-  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x1b,0);
-  return;
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x1b,0);
+  return 0;
 }

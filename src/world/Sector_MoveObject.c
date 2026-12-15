@@ -3,7 +3,7 @@
  *
  * Name      : Sector_MoveObject
  * Module    : world
- * Signature : uint32_t Sector_MoveObject(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t Sector_MoveObject(uint32_t world, uint32_t object, uint32_t position)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Sector_MoveObject(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+uint32_t Sector_MoveObject(uint32_t world, uint32_t object, uint32_t position)
 {
-  Sector_RemoveObject(arg2);
-  Sector_AddObject(arg1,arg2,arg3);
-  return;
+  Sector_RemoveObject(object);
+  Sector_AddObject(world,object,position);
+  return 0;
 }

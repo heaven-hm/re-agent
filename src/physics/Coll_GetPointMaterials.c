@@ -3,7 +3,7 @@
  *
  * Name      : Coll_GetPointMaterials
  * Module    : physics
- * Signature : uint32_t Coll_GetPointMaterials(int32_t arg1, int32_t *arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
+ * Signature : uint32_t Coll_GetPointMaterials(int32_t task, int32_t * results, uint32_t * points, uint32_t count, uint32_t unknownValue, uint32_t unk2, uint32_t flags)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,174 +15,174 @@
  */
 #include "physics.h"
 
-uint32_t Coll_GetPointMaterials(int32_t arg1, int32_t *arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
+uint32_t Coll_GetPointMaterials(int32_t task, int32_t * results, uint32_t * points, uint32_t count, uint32_t unknownValue, uint32_t unk2, uint32_t flags)
 {
   uint32_t _local_c;
-  uint32_t uVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  double * dPtr6;
-  uint32_t uVal7;
-  uint32_t * uPtr8;
+  uint32_t uintValue1;
+  int32_t leafMaterial;
+  int32_t intValue3;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
+  double * doublePtr6;
+  uint32_t uintValue7;
+  uint32_t * uintPtr8;
   int32_t * ptrVal9;
-  uint32_t uVal10;
-  uint32_t * uPtr11;
-  char * cPtr12;
-  uint32_t * local_100;
-  uint32_t local_fc;
-  int32_t * local_f8;
-  char local_f4 [128];
-  uint8_t local_74;
-  uint32_t local_70;
-  uint32_t local_6c;
-  uint32_t local_68;
-  uint32_t local_64;
-  uint32_t local_60;
-  uint32_t local_5c;
-  uint32_t local_58;
-  uint32_t local_54;
-  int32_t local_50;
-  int32_t local_4c;
-  uint32_t local_44 [2];
-  double local_3c;
-  double local_34;
-  uint32_t local_2c [2];
-  double local_24;
-  uint64_t local_1c;
-  int64_t local_14;
-  int32_t local_c;
-  int32_t stackI_8;
+  uint32_t uintValue10;
+  uint32_t * uintPtr11;
+  char * charPtr12;
+  uint32_t * localVar_100;
+  uint32_t localVar_fc;
+  int32_t * localVar_f8;
+  char localVar_f4 [128];
+  uint8_t localVar_74;
+  uint32_t localVar_70;
+  uint32_t localVar_6c;
+  uint32_t localVar_68;
+  uint32_t localVar_64;
+  uint32_t localVar_60;
+  uint32_t localVar_5c;
+  uint32_t localVar_58;
+  uint32_t localVar_54;
+  int32_t localVar_50;
+  int32_t localVar_4c;
+  uint32_t localVar_44 [2];
+  double localVar_3c;
+  double localVar_34;
+  uint32_t localVar_2c [2];
+  double localVar_24;
+  uint64_t localVar_1c;
+  int64_t localVar_14;
+  int32_t localVar_c;
+  int32_t stackInt_8;
 
   Coll_ResetMods();
-  local_50 = *(int32_t *)(arg1 + 0xc);
-  uPtr8 = arg3;
-  uPtr11 = local_2c;
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr11 = *uPtr8;
-    uPtr8 = uPtr8 + 1;
-    uPtr11 = uPtr11 + 1;
+  localVar_50 = *(int32_t *)(task + 0xc);
+  uintPtr8 = points;
+  uintPtr11 = localVar_2c;
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr11 = *uintPtr8;
+    uintPtr8 = uintPtr8 + 1;
+    uintPtr11 = uintPtr11 + 1;
   }
-  local_50 = local_50 + 0x20;
-  uPtr8 = arg3;
-  uPtr11 = local_44;
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr11 = *uPtr8;
-    uPtr8 = uPtr8 + 1;
-    uPtr11 = uPtr11 + 1;
+  localVar_50 = localVar_50 + 0x20;
+  uintPtr8 = points;
+  uintPtr11 = localVar_44;
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr11 = *uintPtr8;
+    uintPtr8 = uintPtr8 + 1;
+    uintPtr11 = uintPtr11 + 1;
   }
-  local_4c = arg1;
-  local_68 = 0x40000000;
-  local_64 = 0x1e;
-  local_60 = 0;
-  local_5c = 0;
-  local_58 = 0;
-  local_54 = 0;
-  if (0 < (int32_t)arg4) {
-    uVal4 = arg4 >> 2;
-    cPtr12 = local_f4;
-    while (uVal4 != 0) {
-      uVal4 = uVal4 - 1;
-      builtin_strncpy(cPtr12,"\x01\x01\x01\x01",4);
-      cPtr12 = cPtr12 + 4;
+  localVar_4c = task;
+  localVar_68 = 0x40000000;
+  localVar_64 = 0x1e;
+  localVar_60 = 0;
+  localVar_5c = 0;
+  localVar_58 = 0;
+  localVar_54 = 0;
+  if (0 < (int32_t)count) {
+    uintValue4 = count >> 2;
+    charPtr12 = localVar_f4;
+    while (uintValue4 != 0) {
+      uintValue4 = uintValue4 - 1;
+      strncpy(charPtr12,"\x01\x01\x01\x01",4);
+      charPtr12 = charPtr12 + 4;
     }
-    dPtr6 = (double *)(arg3 + 4);
-    for (uVal4 = arg4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-      *cPtr12 = '\x01';
-      cPtr12 = cPtr12 + 1;
+    doublePtr6 = (double *)(points + 4);
+    for (uintValue4 = count & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+      *charPtr12 = '\x01';
+      charPtr12 = charPtr12 + 1;
     }
-    uVal4 = arg4;
-    ptrVal9 = arg2;
+    uintValue4 = count;
+    ptrVal9 = results;
     do {
-      if (dPtr6[-2] <= (double)((uint64_t)(((uint64_t)(local_44[1]) << 32) | ((uint64_t)(local_44[0]) & 0xFFFFFFFFULL)))) {
-        if (dPtr6[-2] < (double)((uint64_t)(((uint64_t)(local_2c[1]) << 32) | ((uint64_t)(local_2c[0]) & 0xFFFFFFFFULL)))) {
-          local_2c[0] = *(uint32_t *)(dPtr6 + -2);
-          local_2c[1] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + -0xc));
+      if (doublePtr6[-2] <= (double)((uint64_t)(((uint64_t)(localVar_44[1]) << 32) | ((uint64_t)(localVar_44[0]) & 0xFFFFFFFFULL)))) {
+        if (doublePtr6[-2] < (double)((uint64_t)(((uint64_t)(localVar_2c[1]) << 32) | ((uint64_t)(localVar_2c[0]) & 0xFFFFFFFFULL)))) {
+          localVar_2c[0] = *(uint32_t *)(doublePtr6 + -2);
+          localVar_2c[1] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr6 + -0xc));
         }
       }
       else {
-        local_44[0] = *(uint32_t *)(dPtr6 + -2);
-        local_44[1] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + -0xc));
+        localVar_44[0] = *(uint32_t *)(doublePtr6 + -2);
+        localVar_44[1] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr6 + -0xc));
       }
-      if (dPtr6[-1] <= local_3c) {
-        if (dPtr6[-1] < local_24) {
-          local_24 = dPtr6[-1];
+      if (doublePtr6[-1] <= localVar_3c) {
+        if (doublePtr6[-1] < localVar_24) {
+          localVar_24 = doublePtr6[-1];
         }
       }
       else {
-        local_3c = dPtr6[-1];
+        localVar_3c = doublePtr6[-1];
       }
-      if (*dPtr6 <= local_34) {
-        if (*dPtr6 < local_1c) {
-          local_1c = *dPtr6;
+      if (*doublePtr6 <= localVar_34) {
+        if (*doublePtr6 < localVar_1c) {
+          localVar_1c = *doublePtr6;
         }
       }
       else {
-        local_34 = *dPtr6;
+        localVar_34 = *doublePtr6;
       }
       *ptrVal9 = 0;
-      dPtr6 = dPtr6 + 3;
+      doublePtr6 = doublePtr6 + 3;
       ptrVal9 = ptrVal9 + 1;
-      uVal4 = uVal4 - 1;
-    } while (uVal4 != 0);
+      uintValue4 = uintValue4 - 1;
+    } while (uintValue4 != 0);
   }
-  local_3c = local_3c + 2.0;
-  local_34 = local_34 + 2.0;
-  local_24 = local_24 - 2.0;
-  local_1c = local_1c - 2.0;
-  local_c = (int32_t)(int64_t)ROUND((double)((uint64_t)(((uint64_t)(local_2c[1]) << 32) | ((uint64_t)(local_2c[0]) & 0xFFFFFFFFULL))) - 2.0);
-  uVal10 = local_c + *(int32_t *)(arg1 + 0xde0);
-  local_c = (int32_t)(int64_t)ROUND(local_24);
-  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_14))){(const void *)&(local_14)}), 0, (int32_t)(int64_t)ROUND(local_1c));
-  uVal4 = (int32_t)local_14 + *(int32_t *)(arg1 + 0xde8);
-  local_1c = (double)((uint64_t)(((uint64_t)(uVal4) << 32) | ((uint64_t)(igi_subpiece64((const void *)&(local_1c), 0)) & 0xFFFFFFFFULL)));
-  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_14))){(const void *)&(local_14)}), 0, (int32_t)(int64_t)ROUND((double)((uint64_t)(((uint64_t)(local_44[1]) << 32) | ((uint64_t)(local_44[0]) & 0xFFFFFFFFULL))) + 2.0));
-  uVal5 = (int32_t)local_14 + *(int32_t *)(arg1 + 0xde0);
-  igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_14))){(const void *)&(local_14)}), 0, (int32_t)(int64_t)ROUND(local_3c));
-  uVal7 = (int32_t)local_14 + *(int32_t *)(arg1 + 0xde4);
-  local_14 = (int64_t)ROUND(local_34);
-  uVal4 = (int32_t)local_14 + *(int32_t *)(arg1 + 0xde8) ^ uVal4 |
-          uVal7 ^ local_c + *(int32_t *)(arg1 + 0xde4) | uVal5 ^ uVal10;
-  iVal3 = 0x1f;
-  if (uVal4 != 0) {
-    for (; uVal4 >> iVal3 == 0; iVal3 = iVal3 + -1) {
+  localVar_3c = localVar_3c + 2.0;
+  localVar_34 = localVar_34 + 2.0;
+  localVar_24 = localVar_24 - 2.0;
+  localVar_1c = localVar_1c - 2.0;
+  localVar_c = (int32_t)(int64_t)ROUND((double)((uint64_t)(((uint64_t)(localVar_2c[1]) << 32) | ((uint64_t)(localVar_2c[0]) & 0xFFFFFFFFULL))) - 2.0);
+  uintValue10 = localVar_c + *(int32_t *)(task + 0xde0);
+  localVar_c = (int32_t)(int64_t)ROUND(localVar_24);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_14))){(const void *)&(localVar_14)}), 0, (int32_t)(int64_t)ROUND(localVar_1c));
+  uintValue4 = (int32_t)localVar_14 + *(int32_t *)(task + 0xde8);
+  localVar_1c = (double)((uint64_t)(((uint64_t)(uintValue4) << 32) | ((uint64_t)(igi_subpiece64((const void *)&(localVar_1c), 0)) & 0xFFFFFFFFULL)));
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_14))){(const void *)&(localVar_14)}), 0, (int32_t)(int64_t)ROUND((double)((uint64_t)(((uint64_t)(localVar_44[1]) << 32) | ((uint64_t)(localVar_44[0]) & 0xFFFFFFFFULL))) + 2.0));
+  uintValue5 = (int32_t)localVar_14 + *(int32_t *)(task + 0xde0);
+  igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_14))){(const void *)&(localVar_14)}), 0, (int32_t)(int64_t)ROUND(localVar_3c));
+  uintValue7 = (int32_t)localVar_14 + *(int32_t *)(task + 0xde4);
+  localVar_14 = (int64_t)ROUND(localVar_34);
+  uintValue4 = (int32_t)localVar_14 + *(int32_t *)(task + 0xde8) ^ uintValue4 |
+          uintValue7 ^ localVar_c + *(int32_t *)(task + 0xde4) | uintValue5 ^ uintValue10;
+  intValue3 = 0x1f;
+  if (uintValue4 != 0) {
+    for (; uintValue4 >> intValue3 == 0; intValue3 = intValue3 + -1) {
     }
   }
-  _local_c = ((uint64_t)(((uint64_t)(iVal3) << 32) | ((uint64_t)(local_c) & 0xFFFFFFFFULL)));
-  iVal3 = 0x1e - iVal3;
-  if ((arg7 & 0x7fffffff) != 0) {
-    local_f8 = arg2;
-    local_74 = arg5;
-    local_fc = arg4;
-    local_100 = arg3;
-    local_70 = arg6;
-    local_6c = 0;
-    Coll_SendEventAll(arg1,0xb,&local_100,arg3,arg7);
+  _local_c = ((uint64_t)(((uint64_t)(intValue3) << 32) | ((uint64_t)(localVar_c) & 0xFFFFFFFFULL)));
+  intValue3 = 0x1e - intValue3;
+  if ((flags & 0x7fffffff) != 0) {
+    localVar_f8 = results;
+    localVar_74 = unknownValue;
+    localVar_fc = count;
+    localVar_100 = points;
+    localVar_70 = unk2;
+    localVar_6c = 0;
+    Coll_SendEventAll(task,0xb,&localVar_100,points,flags);
   }
-  if (((arg7 & 0x80000000) != 0) && (*(int32_t *)(arg1 + 0xc) != 0)) {
-    if (0x10 < iVal3) {
-      iVal3 = 0x10;
+  if (((flags & 0x80000000) != 0) && (*(int32_t *)(task + 0xc) != 0)) {
+    if (0x10 < intValue3) {
+      intValue3 = 0x10;
     }
-    uVal1 = Coll_Descend(arg1,&local_68,&local_68,arg3,iVal3);
-    iVal3 = 0;
-    if (0 < (int32_t)arg4) {
+    uintValue1 = Coll_Descend(task,&localVar_68,&localVar_68,points,intValue3);
+    intValue3 = 0;
+    if (0 < (int32_t)count) {
       do {
-        iVal2 = *arg2;
-        if (local_f4[iVal3] == '\0') {
-          if (iVal2 == 0) {
-            *arg2 = *(int32_t *)(arg1 + 0xd3c);
+        leafMaterial = *results;
+        if (localVar_f4[intValue3] == '\0') {
+          if (leafMaterial == 0) {
+            *results = *(int32_t *)(task + 0xd3c);
           }
         }
-        else if ((iVal2 == 0) || (*(float *)(iVal2 + 0xc) == 0.0)) {
-          iVal2 = Coll_GetLeafMaterial(&local_68,arg3,uVal1);
-          *arg2 = iVal2;
+        else if ((leafMaterial == 0) || (*(float *)(leafMaterial + 0xc) == 0.0)) {
+          leafMaterial = Coll_GetLeafMaterial(&localVar_68,points,uintValue1);
+          *results = leafMaterial;
         }
-        iVal3 = iVal3 + 1;
-        arg2 = arg2 + 1;
-        arg3 = arg3 + 6;
-      } while (iVal3 < (int32_t)arg4);
+        intValue3 = intValue3 + 1;
+        results = results + 1;
+        points = points + 6;
+      } while (intValue3 < (int32_t)count);
     }
   }
-  return;
+  return 0;
 }

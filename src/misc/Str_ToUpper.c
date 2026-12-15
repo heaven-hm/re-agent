@@ -3,7 +3,7 @@
  *
  * Name      : Str_ToUpper
  * Module    : misc
- * Signature : uint32_t Str_ToUpper(char *arg1)
+ * Signature : uint32_t Str_ToUpper(char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "misc.h"
 
-uint32_t Str_ToUpper(char *arg1)
+uint32_t Str_ToUpper(char * text)
 {
-  char * cPtr1;
-  char cVal2;
+  char * charPtr1;
+  char charValue2;
 
-  cVal2 = *arg1;
-  while (cVal2 != '\0') {
-    if (('`' < cVal2) && (cVal2 < '{')) {
-      *arg1 = cVal2 + -0x20;
+  charValue2 = *text;
+  while (charValue2 != '\0') {
+    if (('`' < charValue2) && (charValue2 < '{')) {
+      *text = charValue2 + -0x20;
     }
-    cPtr1 = arg1 + 1;
-    arg1 = arg1 + 1;
-    cVal2 = *cPtr1;
+    charPtr1 = text + 1;
+    text = text + 1;
+    charValue2 = *charPtr1;
   }
-  return;
+  return 0;
 }

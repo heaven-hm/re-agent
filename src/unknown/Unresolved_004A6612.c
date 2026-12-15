@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A6612
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A6612(uint32_t *arg1)
+ * Signature : uint32_t Unresolved_004A6612(uint32_t * param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A6612(uint32_t *arg1)
+uint32_t Unresolved_004A6612(uint32_t * param1)
 {
-  int32_t iVal1;
-  HMODULE pHVar2;
+  int32_t intValue1;
+  HMODULE moduleHandle;
 
-  *arg1 = 0;
-  pHVar2 = GetModuleHandleA((LPCSTR)0x0);
-  if (((int16_t)pHVar2->unused == 0x5a4d) && (iVal1 = pHVar2[0xf].unused, iVal1 != 0)) {
-    *(uint8_t *)arg1 = *(uint8_t *)((int32_t)&pHVar2[6].unused + iVal1 + 2);
-    *(uint8_t *)((int32_t)arg1 + 1) = *(uint8_t *)((int32_t)&pHVar2[6].unused + iVal1 + 3);
+  *param1 = 0;
+  moduleHandle = GetModuleHandleA((LPCSTR)0x0);
+  if (((int16_t)moduleHandle->unused == 0x5a4d) && (intValue1 = moduleHandle[0xf].unused, intValue1 != 0)) {
+    *(uint8_t *)param1 = *(uint8_t *)((int32_t)&moduleHandle[6].unused + intValue1 + 2);
+    *(uint8_t *)((int32_t)param1 + 1) = *(uint8_t *)((int32_t)&moduleHandle[6].unused + intValue1 + 3);
   }
-  return;
+  return 0;
 }

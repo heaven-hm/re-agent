@@ -17,5 +17,5 @@
 
 uint32_t Viewport_GetCurrentCamera(void)
 {
-  return *(uint32_t *)(globalData_00a5ec68 + 0x50);
+  return *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a5ec68 + 0x50))));
 }

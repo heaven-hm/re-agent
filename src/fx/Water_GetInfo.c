@@ -3,7 +3,7 @@
  *
  * Name      : Water_GetInfo
  * Module    : fx
- * Signature : uint32_t Water_GetInfo(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Water_GetInfo(int32_t weight, uint32_t * info)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "fx.h"
 
-uint32_t Water_GetInfo(int32_t arg1, uint32_t *arg2)
+uint32_t Water_GetInfo(int32_t weight, uint32_t * info)
 {
-  uint32_t uVal1;
-  float fVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
+  uint32_t uintValue1;
+  float floatValue2;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
 
-  uPtr4 = (uint32_t *)(arg1 + 0x20);
-  uPtr5 = arg2;
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  uintPtr4 = (uint32_t *)(weight + 0x20);
+  uintPtr5 = info;
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  arg2[6] = 0;
-  arg2[7] = 0;
-  arg2[8] = 0;
-  arg2[9] = 0x3f800000;
-  arg2[10] = 0;
-  arg2[0xb] = 0;
-  arg2[0xc] = 0;
-  arg2[0xd] = 0x3f800000;
-  arg2[0xe] = 0;
-  arg2[0xf] = 0;
-  arg2[0x10] = 0;
-  arg2[0x11] = 0x3f800000;
-  arg2[0x12] = 0;
-  uVal1 = *(uint32_t *)(arg1 + 0x4c24);
-  arg2[0x14] = 0;
-  fVal2 = (float)(0x40000000 >> ((uint8_t)uVal1 & 0x1f));
-  arg2[0x13] = fVal2 + fVal2;
-  return;
+  info[6] = 0;
+  info[7] = 0;
+  info[8] = 0;
+  info[9] = 0x3f800000;
+  info[10] = 0;
+  info[0xb] = 0;
+  info[0xc] = 0;
+  info[0xd] = 0x3f800000;
+  info[0xe] = 0;
+  info[0xf] = 0;
+  info[0x10] = 0;
+  info[0x11] = 0x3f800000;
+  info[0x12] = 0;
+  uintValue1 = *(uint32_t *)(weight + 0x4c24);
+  info[0x14] = 0;
+  floatValue2 = (float)(0x40000000 >> ((uint8_t)uintValue1 & 0x1f));
+  info[0x13] = floatValue2 + floatValue2;
+  return 0;
 }

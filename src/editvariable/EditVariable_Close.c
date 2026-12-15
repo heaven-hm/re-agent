@@ -21,5 +21,5 @@ uint32_t EditVariable_Close(void)
 
   QTaskList_Free(globalData_005c8a9c);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005410d0) & 0xFFFFULL))));
-  return;
+  return 0;
 }

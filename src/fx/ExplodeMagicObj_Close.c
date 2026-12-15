@@ -18,5 +18,5 @@
 uint32_t ExplodeMagicObj_Close(void)
 {
   TaskType_Free(globalData_0057bf7c);
-  return;
+  return 0;
 }

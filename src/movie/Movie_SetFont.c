@@ -3,7 +3,7 @@
  *
  * Name      : Movie_SetFont
  * Module    : movie
- * Signature : uint32_t Movie_SetFont(int32_t arg1, int32_t arg2, int32_t arg3)
+ * Signature : uint32_t Movie_SetFont(int32_t matrix, int32_t index, int32_t name)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "movie.h"
 
-uint32_t Movie_SetFont(int32_t arg1, int32_t arg2, int32_t arg3)
+uint32_t Movie_SetFont(int32_t matrix, int32_t index, int32_t name)
 {
-  uint32_t uVal1;
+  uint32_t uintValue1;
 
-  if ((((-1 < arg2) && (arg2 < 4)) && (arg3 != 0)) &&
-     ((arg1 != 0 && (*(int32_t *)(arg1 + 0x1b8 + arg2 * 4) == 0)))) {
-    uVal1 = Sprite_New(arg3);
-    *(uint32_t *)(arg1 + 0x1b8 + arg2 * 4) = uVal1;
+  if ((((-1 < index) && (index < 4)) && (name != 0)) &&
+     ((matrix != 0 && (*(int32_t *)(matrix + 0x1b8 + index * 4) == 0)))) {
+    uintValue1 = Sprite_New(name);
+    *(uint32_t *)(matrix + 0x1b8 + index * 4) = uintValue1;
   }
-  return;
+  return 0;
 }

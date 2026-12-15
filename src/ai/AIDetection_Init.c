@@ -17,20 +17,20 @@
 
 uint32_t AIDetection_Init(void)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
   _globalData_005c8b0c = 0;
   _globalData_005c8b10 = 0;
   _globalData_005c8b14 = 0;
   globalData_005c8ac0 = QTaskList_New(0xc0);
-  uPtr2 = (uint32_t *)&globalData_005c8ac4;
-  for (iVal1 = 0x10; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = 0x1810181;
-    uPtr2 = uPtr2 + 1;
+  uintPtr2 = (uint32_t *)&globalData_005c8ac4;
+  for (intValue1 = 0x10; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = 0x1810181;
+    uintPtr2 = uintPtr2 + 1;
   }
-  globalData_0054127c = QTask_UnableToAllocateEven(0);
-  globalData_0054127d = QTask_UnableToAllocateEven(0);
-  globalData_0054127e = QTask_UnableToAllocateEven(0);
-  return;
+  globalData_0054127c = TaskEvent_Alloc(0);
+  globalData_0054127d = TaskEvent_Alloc(0);
+  globalData_0054127e = TaskEvent_Alloc(0);
+  return 0;
 }

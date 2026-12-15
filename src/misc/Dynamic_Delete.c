@@ -18,5 +18,5 @@
 uint32_t Dynamic_Delete(void)
 {
   globalData_00a758ac = 0;
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : RainDynCubeObj_IsRainingAt
  * Module    : fx
- * Signature : long double RainDynCubeObj_IsRainingAt(uint32_t arg1)
+ * Signature : long double RainDynCubeObj_IsRainingAt(uint32_t position)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "fx.h"
 
-long double RainDynCubeObj_IsRainingAt(uint32_t arg1)
+long double RainDynCubeObj_IsRainingAt(uint32_t position)
 {
-  int32_t iVal1;
+  int32_t cell;
   int32_t * ptrVal2;
 
   ptrVal2 = &globalData_00a76ca4;
   do {
     if (*ptrVal2 != 0) {
-      iVal1 = RainObj_FindCell(*ptrVal2,arg1);
-      if ((iVal1 != 0) && (*(int32_t *)(iVal1 + 0x1c) != 0)) {
+      cell = RainObj_FindCell(*ptrVal2,position);
+      if ((cell != 0) && (*(int32_t *)(cell + 0x1c) != 0)) {
         return (long double)1.0;
       }
     }

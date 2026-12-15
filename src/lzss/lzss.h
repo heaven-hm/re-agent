@@ -17,6 +17,7 @@ int32_t Lzss_AddString();
 uint32_t Lzss_Compress();
 uint32_t Lzss_ContractNode();
 uint32_t Lzss_Decompress();
+uint32_t Lzss_DeleteString();
 int32_t Lzss_FindNextNode();
 uint32_t Lzss_InitTree();
 uint32_t Lzss_Register();

@@ -41,5 +41,5 @@ uint32_t Core_Shutdown(void)
   AppContext_Close();
   Unresolved_004B0B90();
   Debug_Log();
-  return;
+  return 0;
 }

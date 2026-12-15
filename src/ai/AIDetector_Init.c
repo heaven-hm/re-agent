@@ -3,7 +3,7 @@
  *
  * Name      : AIDetector_Init
  * Module    : ai
- * Signature : uint32_t AIDetector_Init(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, int32_t arg5, int32_t arg6)
+ * Signature : uint32_t AIDetector_Init(uint32_t * data, uint32_t unk0, uint32_t flags, uint32_t mask, int32_t viewInterval, int32_t sightInterval)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "ai.h"
 
-uint32_t AIDetector_Init(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, int32_t arg5, int32_t arg6)
+uint32_t AIDetector_Init(uint32_t * data, uint32_t unk0, uint32_t flags, uint32_t mask, int32_t viewInterval, int32_t sightInterval)
 {
-  uint8_t * uPtr1;
-  int32_t iVal2;
+  uint8_t * uintPtr1;
+  int32_t intValue2;
 
-  *arg1 = arg2;
-  arg1[4] = arg3;
-  arg1[5] = arg4;
-  arg1[3] = globalData_005c8b08;
+  *data = unk0;
+  data[4] = flags;
+  data[5] = mask;
+  data[3] = globalData_005c8b08;
   globalData_005c8b08 = globalData_005c8b08 + 1 & 0x80000003;
   if ((int32_t)globalData_005c8b08 < 0) {
     globalData_005c8b08 = (globalData_005c8b08 - 1 | 0xfffffffc) + 1;
   }
-  arg1[7] = 0;
-  arg1[10] = 0;
-  arg1[1] = (int32_t)(arg5 + (arg5 >> 0x1f & 3U)) >> 2;
-  arg1[2] = (int32_t)(arg6 + (arg6 >> 0x1f & 3U)) >> 2;
-  arg1[6] = arg1 + 7;
-  arg1[8] = arg1 + 6;
-  arg1[0xb] = arg1 + 9;
-  arg1[9] = arg1 + 10;
-  uPtr1 = (uint8_t *)((int32_t)arg1 + 0x5a);
-  iVal2 = 0xc0;
+  data[7] = 0;
+  data[10] = 0;
+  data[1] = (int32_t)(viewInterval + (viewInterval >> 0x1f & 3U)) >> 2;
+  data[2] = (int32_t)(sightInterval + (sightInterval >> 0x1f & 3U)) >> 2;
+  data[6] = data + 7;
+  data[8] = data + 6;
+  data[0xb] = data + 9;
+  data[9] = data + 10;
+  uintPtr1 = (uint8_t *)((int32_t)data + 0x5a);
+  intValue2 = 0xc0;
   do {
-    *uPtr1 = 0;
-    uPtr1 = uPtr1 + 0x30;
-    iVal2 = iVal2 + -1;
-  } while (iVal2 != 0);
-  return;
+    *uintPtr1 = 0;
+    uintPtr1 = uintPtr1 + 0x30;
+    intValue2 = intValue2 + -1;
+  } while (intValue2 != 0);
+  return 0;
 }

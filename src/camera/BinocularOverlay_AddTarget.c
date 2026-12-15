@@ -3,7 +3,7 @@
  *
  * Name      : BinocularOverlay_AddTarget
  * Module    : camera
- * Signature : uint32_t BinocularOverlay_AddTarget(int32_t arg1, int32_t arg2, double arg3, int32_t arg4, int32_t *arg5, int32_t arg6, int32_t arg7, int32_t arg8)
+ * Signature : uint32_t BinocularOverlay_AddTarget(int32_t overlap, int32_t human, double depth, int32_t radius, int32_t * scr, int32_t occluded, int32_t unk8, int32_t unk4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,64 +15,64 @@
  */
 #include "camera.h"
 
-uint32_t BinocularOverlay_AddTarget(int32_t arg1, int32_t arg2, double arg3, int32_t arg4, int32_t *arg5, int32_t arg6, int32_t arg7, int32_t arg8)
+uint32_t BinocularOverlay_AddTarget(int32_t overlap, int32_t human, double depth, int32_t radius, int32_t * scr, int32_t occluded, int32_t unk8, int32_t unk4)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
+  uint32_t uintValue1;
+  int32_t intValue2;
   int32_t * ptrVal3;
   int32_t * ptrVal4;
-  float * fPtr5;
+  float * floatPtr5;
 
-  uVal1 = 0;
-  ptrVal3 = (int32_t *)(arg1 + 0x2c44);
+  uintValue1 = 0;
+  ptrVal3 = (int32_t *)(overlap + 0x2c44);
   ptrVal4 = ptrVal3;
   do {
-    if (*ptrVal4 == arg2) {
-      ptrVal4 = (int32_t *)(arg1 + 0x2c44 + uVal1 * 0x2c);
+    if (*ptrVal4 == human) {
+      ptrVal4 = (int32_t *)(overlap + 0x2c44 + uintValue1 * 0x2c);
       if (ptrVal4 != (int32_t *)0x0) goto label_00471ffd;
       break;
     }
-    uVal1 = uVal1 + 1;
+    uintValue1 = uintValue1 + 1;
     ptrVal4 = ptrVal4 + 0xb;
-  } while (uVal1 < 10);
-  uVal1 = 0;
+  } while (uintValue1 < 10);
+  uintValue1 = 0;
   do {
     if (*ptrVal3 == 0) {
-      ptrVal4 = (int32_t *)(arg1 + 0x2c44 + uVal1 * 0x2c);
-      iVal2 = Timer_GetMs();
-      ptrVal4[8] = iVal2;
+      ptrVal4 = (int32_t *)(overlap + 0x2c44 + uintValue1 * 0x2c);
+      intValue2 = Timer_GetMs();
+      ptrVal4[8] = intValue2;
       if (ptrVal4 != (int32_t *)0x0) goto label_00471ffd;
       break;
     }
-    uVal1 = uVal1 + 1;
+    uintValue1 = uintValue1 + 1;
     ptrVal3 = ptrVal3 + 0xb;
-  } while (uVal1 < 10);
-  uVal1 = 0;
-  fPtr5 = (float *)(arg1 + 0x2c5c);
-  while (*fPtr5 <= arg3) {
-    uVal1 = uVal1 + 1;
-    fPtr5 = fPtr5 + 0xb;
-    if (9 < uVal1) {
+  } while (uintValue1 < 10);
+  uintValue1 = 0;
+  floatPtr5 = (float *)(overlap + 0x2c5c);
+  while (*floatPtr5 <= depth) {
+    uintValue1 = uintValue1 + 1;
+    floatPtr5 = floatPtr5 + 0xb;
+    if (9 < uintValue1) {
       return 0;
     }
   }
-  ptrVal4 = (int32_t *)(arg1 + 0x2c44 + uVal1 * 0x2c);
-  iVal2 = Timer_GetMs();
-  ptrVal4[8] = iVal2;
+  ptrVal4 = (int32_t *)(overlap + 0x2c44 + uintValue1 * 0x2c);
+  intValue2 = Timer_GetMs();
+  ptrVal4[8] = intValue2;
   if (ptrVal4 == (int32_t *)0x0) {
     return 0;
   }
 label_00471ffd:
-  *ptrVal4 = arg2;
-  ptrVal4[6] = (int32_t)arg3;
+  *ptrVal4 = human;
+  ptrVal4[6] = (int32_t)depth;
   ptrVal4[4] = 1;
-  ptrVal4[5] = arg4;
-  ptrVal4[3] = arg6;
-  iVal2 = Timer_GetMs();
-  ptrVal4[7] = iVal2;
-  ptrVal4[2] = arg7;
-  ptrVal4[1] = arg8;
-  ptrVal4[9] = *arg5;
-  ptrVal4[10] = arg5[1];
+  ptrVal4[5] = radius;
+  ptrVal4[3] = occluded;
+  intValue2 = Timer_GetMs();
+  ptrVal4[7] = intValue2;
+  ptrVal4[2] = unk8;
+  ptrVal4[1] = unk4;
+  ptrVal4[9] = *scr;
+  ptrVal4[10] = scr[1];
   return 1;
 }

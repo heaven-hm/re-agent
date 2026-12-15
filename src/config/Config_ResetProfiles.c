@@ -18,11 +18,11 @@
 uint32_t Config_ResetProfiles(void)
 {
   char * _Str1;
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
+  int32_t german;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
   uint8_t ** _Str2;
-  uint8_t local_18 [24];
+  uint8_t localVar_18 [24];
 
   globalData_00bc2384 = 0;
   _globalData_00bc28c8 = globalPointer_globalData_005382d8;
@@ -30,19 +30,19 @@ uint32_t Config_ResetProfiles(void)
   _globalData_00bc28e8 = Mission_GetFirst();
   _Str2 = &globalPointer_005382c8;
   _globalData_00bc2388 = 1;
-  _Str1 = (char *)AppContext_GetCountry();
-  iVal1 = Unresolved_004A5980(_Str1,(char *)_Str2);
-  if (iVal1 == 0) {
+  _Str1 = ((char *)igi_ptr((uintptr_t)(AppContext_GetCountry())));
+  german = Crt_StringCompareInsensitive(_Str1,((char *)igi_ptr((uintptr_t)(_Str2))));
+  if (german == 0) {
     _globalData_00bc238c = 5;
     globalData_00bc2390 = true;
   }
   else {
-    iVal1 = AppContext_IsGerman();
-    _globalData_00bc238c = (uint32_t)(iVal1 != 0);
-    iVal1 = AppContext_IsGerman();
-    globalData_00bc2390 = iVal1 == 0;
+    german = AppContext_IsGerman();
+    _globalData_00bc238c = (uint32_t)(german != 0);
+    german = AppContext_IsGerman();
+    globalData_00bc2390 = german == 0;
   }
-  Config_ResetGraphicOptions(local_18,0,0);
+  Config_ResetGraphicOptions(localVar_18,0,0);
   globalData_00bc25b9 = 1;
   globalData_00bc25bb = 0;
   globalData_00bc25b8 = 1;
@@ -51,14 +51,14 @@ uint32_t Config_ResetProfiles(void)
   _globalData_00bc25ac = 0x3f800000;
   _globalData_00bc25b4 = 0x3f800000;
   _globalData_00bc28bc = 0x1b;
-  uPtr2 = &globalData_00536410;
-  uPtr3 = &globalData_00bc25bc;
-  for (iVal1 = 0x51; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr3 = *uPtr2;
-    uPtr2 = uPtr2 + 1;
-    uPtr3 = uPtr3 + 1;
+  uintPtr2 = &globalData_00536410;
+  uintPtr3 = &globalData_00bc25bc;
+  for (german = 0x51; german != 0; german = german + -1) {
+    *uintPtr3 = *uintPtr2;
+    uintPtr2 = uintPtr2 + 1;
+    uintPtr3 = uintPtr3 + 1;
   }
   _globalData_00bc28c0 = 1;
   _globalData_00bc28c4 = 0x3ecccccd;
-  return;
+  return 0;
 }

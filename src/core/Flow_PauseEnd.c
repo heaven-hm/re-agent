@@ -18,14 +18,14 @@
 uint32_t Flow_PauseEnd(void)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
+  int32_t intValue2;
 
   globalData_00567c80 = globalData_00567c80 + -1;
   if (globalData_00567c80 == 0) {
-    ptrVal1 = (int32_t *)(globalData_00567c8c + 0x50);
-    iVal2 = Timer_GetMs();
-    *ptrVal1 = *ptrVal1 + (iVal2 - globalData_00567c78);
+    ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)((globalData_00567c8c + 0x50))));
+    intValue2 = Timer_GetMs();
+    *ptrVal1 = *ptrVal1 + (intValue2 - globalData_00567c78);
     globalData_00567c78 = 0;
   }
-  return;
+  return 0;
 }

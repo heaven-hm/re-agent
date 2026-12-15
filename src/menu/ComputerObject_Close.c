@@ -23,5 +23,5 @@ uint32_t ComputerObject_Close(void)
   TaskEvent_Free(globalData_0053f583);
   TaskEvent_Free(globalData_0053f584);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f580) & 0xFFFFULL))));
-  return;
+  return 0;
 }

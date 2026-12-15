@@ -3,7 +3,7 @@
  *
  * Name      : Human_LockInput
  * Module    : human
- * Signature : uint32_t Human_LockInput(int32_t arg1)
+ * Signature : uint32_t Human_LockInput(int32_t human)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "human.h"
 
-uint32_t Human_LockInput(int32_t arg1)
+uint32_t Human_LockInput(int32_t human)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
-  uPtr2 = (uint32_t *)(arg1 + 0x110);
-  for (iVal1 = 0x28; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 1;
+  uintPtr2 = (uint32_t *)(human + 0x110);
+  for (intValue1 = 0x28; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 1;
   }
-  uPtr2 = (uint32_t *)(arg1 + 0x1b0);
-  for (iVal1 = 0x28; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 1;
+  uintPtr2 = (uint32_t *)(human + 0x1b0);
+  for (intValue1 = 0x28; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 1;
   }
-  *(uint8_t *)(arg1 + 0x250) = 1;
-  return;
+  *(uint8_t *)(human + 0x250) = 1;
+  return 0;
 }

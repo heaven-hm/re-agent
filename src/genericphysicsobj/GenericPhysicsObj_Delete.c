@@ -3,7 +3,7 @@
  *
  * Name      : GenericPhysicsObj_Delete
  * Module    : genericphysicsobj
- * Signature : uint32_t GenericPhysicsObj_Delete(uint32_t arg1)
+ * Signature : uint32_t GenericPhysicsObj_Delete(uint32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "genericphysicsobj.h"
 
-uint32_t GenericPhysicsObj_Delete(uint32_t arg1)
+uint32_t GenericPhysicsObj_Delete(uint32_t object)
 {
-  uint32_t uVal1;
+  uint32_t world;
 
-  PhysicsObj_Free(arg1);
-  uVal1 = Game_GetWorld(arg1);
-  DynCube_Remove(uVal1);
-  return;
+  PhysicsObj_Free(object);
+  world = Game_GetWorld(object);
+  DynCube_Remove(world);
+  return 0;
 }

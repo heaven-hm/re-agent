@@ -18,5 +18,5 @@
 uint32_t M16A2_Close(void)
 {
   TaskType_Free(globalData_005be36c);
-  return;
+  return 0;
 }

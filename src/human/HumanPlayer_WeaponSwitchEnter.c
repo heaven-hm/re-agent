@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponSwitchEnter
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponSwitchEnter(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_WeaponSwitchEnter(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponSwitchEnter(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_WeaponSwitchEnter(int32_t stateMachine, int32_t human)
 {
-  HumanPlayer_SetWeaponAnim(arg2,9);
+  HumanPlayer_SetWeaponAnim(human,9);
   HumanView_SetWeaponTarget
-            (*(uint32_t *)(arg2 + 0x4ec),0xbf1c61aa,0xbeb2b8c3,0x3d6e4bae,0x3d082b3f);
-  *(uint8_t *)(arg2 + 0x4d0) = 0;
-  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_WeaponLowerRun;
-  return;
+            (*(uint32_t *)(human + 0x4ec),0xbf1c61aa,0xbeb2b8c3,0x3d6e4bae,0x3d082b3f);
+  *(uint8_t *)(human + 0x4d0) = 0;
+  *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponLowerRun;
+  return 0;
 }

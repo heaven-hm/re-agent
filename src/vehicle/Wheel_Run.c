@@ -3,7 +3,7 @@
  *
  * Name      : Wheel_Run
  * Module    : vehicle
- * Signature : uint32_t Wheel_Run(double arg1)
+ * Signature : uint32_t Wheel_Run(double weight)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,112 +15,112 @@
  */
 #include "vehicle.h"
 
-uint32_t Wheel_Run(double arg1)
+uint32_t Wheel_Run(double weight)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  int32_t iVal6;
-  char cVal7;
-  int16_t sVal8;
-  uint32_t uVal9;
-  uint32_t uVal10;
+  int32_t intValue2;
+  int32_t intValue3;
+  int32_t intValue4;
+  int32_t entryOffset;
+  int32_t intValue6;
+  char charValue7;
+  int16_t type;
+  uint32_t type2;
+  uint32_t uintValue10;
   uint16_t extraOutVar;
-  int32_t iVal11;
-  uint32_t * uPtr12;
-  long double fVal13;
-  float stackF_c;
-  float stackF_8;
-  float stackF_4;
+  int32_t intValue11;
+  uint32_t * uintPtr12;
+  long double trackFactor;
+  float stackFloat_c;
+  float stackFloat_8;
+  float stackFloat_4;
 
-  iVal6 = (int32_t)arg1;
-  iVal2 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x130));
-  uVal9 = Vehicle_GetType();
-  cVal7 = TaskType_IsA
-                    (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)arg1 + 0x130) + 0x1c))) & 0xFFFFULL))),
-                     uVal9);
-  if (cVal7 != '\0') {
-    if (*(char *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x150)) != '\0') {
-      QTask_FindType(arg1);
-      return;
+  intValue6 = (int32_t)weight;
+  intValue2 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)weight + 0x130));
+  type2 = Vehicle_GetType();
+  charValue7 = TaskType_IsA
+                    (((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)weight + 0x130) + 0x1c))) & 0xFFFFULL))),
+                     type2);
+  if (charValue7 != '\0') {
+    if (*(char *)(uintptr_t)(int64_t)(((int32_t)weight + 0x150)) != '\0') {
+      Task_Delete(weight);
+      return 0;
     }
-    iVal3 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x130));
-    sVal8 = Car_GetType();
-    if (*(int16_t *)(iVal3 + 0x1c) == sVal8) {
-      ptrVal1 = (int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x14c));
-      arg1 = 0.0;
-      iVal4 = *(int32_t *)(*ptrVal1 + 0x2d4);
-      iVal5 = *(int32_t *)(*(int32_t *)(iVal3 + 0x1b4) + 0x2d4);
-      iVal11 = *(int32_t *)(iVal5 + 0x124 + *(int32_t *)(iVal6 + 0x148) * 0x14);
-      if (iVal11 < 0) {
-        iVal11 = -10 - iVal11;
+    intValue3 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)weight + 0x130));
+    type = Car_GetType();
+    if (*(int16_t *)(intValue3 + 0x1c) == type) {
+      ptrVal1 = (int32_t *)(uintptr_t)(int64_t)(((int32_t)weight + 0x14c));
+      weight = 0.0;
+      intValue4 = *(int32_t *)(*ptrVal1 + 0x2d4);
+      entryOffset = *(int32_t *)(*(int32_t *)(intValue3 + 0x1b4) + 0x2d4);
+      intValue11 = *(int32_t *)(entryOffset + 0x124 + *(int32_t *)(intValue6 + 0x148) * 0x14);
+      if (intValue11 < 0) {
+        intValue11 = -10 - intValue11;
       }
-      if (*(char *)(iVal3 + 0x1d6 + iVal11 * 0x38) == '\0') {
-        if (*(char *)(iVal5 + *(int32_t *)(iVal6 + 0x148) * 0x14 + 0x11d) != '\0') {
-          arg1 = ((*(float *)(iVal2 + 0x720) * 44.600887 *
-                     *(float *)(*(int32_t *)(*(int32_t *)(iVal2 + 0x1b4) + 0x2d4) + 0x1c)) /
-                    (float)*(int32_t *)(iVal3 + 0x758)) * 0.6;
+      if (*(char *)(intValue3 + 0x1d6 + intValue11 * 0x38) == '\0') {
+        if (*(char *)(entryOffset + *(int32_t *)(intValue6 + 0x148) * 0x14 + 0x11d) != '\0') {
+          weight = ((*(float *)(intValue2 + 0x720) * 44.600887 *
+                     *(float *)(*(int32_t *)(*(int32_t *)(intValue2 + 0x1b4) + 0x2d4) + 0x1c)) /
+                    (float)*(int32_t *)(intValue3 + 0x758)) * 0.6;
         }
       }
       else {
-        Body_GetPointVelocity(&stackF_c,iVal3 + 0xf0,iVal3 + iVal11 * 0x38 + 0x1c8);
-        arg1 = SQRT(stackF_4 * stackF_4 + stackF_8 * stackF_8 + stackF_c * stackF_c);
-        if (arg1 < 40.96) {
-          arg1 = 0.0;
+        Body_GetPointVelocity(&stackFloat_c,intValue3 + 0xf0,intValue3 + intValue11 * 0x38 + 0x1c8);
+        weight = SQRT(stackFloat_4 * stackFloat_4 + stackFloat_8 * stackFloat_8 + stackFloat_c * stackFloat_c);
+        if (weight < 40.96) {
+          weight = 0.0;
         }
       }
-      if (*(char *)(iVal5 + 0x261) != '\0') {
-        fVal13 = (long double)Car_GetTrackFactor(iVal3,iVal11);
-        arg1 = (float)(fVal13 * (long double)arg1);
+      if (*(char *)(entryOffset + 0x261) != '\0') {
+        trackFactor = (long double)Car_GetTrackFactor(intValue3,intValue11);
+        weight = (float)(trackFactor * (long double)weight);
       }
-      iVal5 = iVal5 + *(int32_t *)(iVal6 + 0x148) * 0x14;
-      *(float *)(iVal6 + 0x138) =
-           *(float *)(iVal6 + 0x138) * 0.7 +
-           (arg1 / (*(float *)(uintptr_t)(int64_t)((iVal4 + 0x2e8)) * 6.2831855)) * 6.2831855 * 0.3;
-      if (*(char *)(iVal5 + 0x11c) != '\0') {
-        *(float *)(iVal6 + 0x144) =
-             -(*(float *)(iVal5 + 0x120) * *(float *)(iVal2 + 0x72c) * 0.017453292);
+      entryOffset = entryOffset + *(int32_t *)(intValue6 + 0x148) * 0x14;
+      *(float *)(intValue6 + 0x138) =
+           *(float *)(intValue6 + 0x138) * 0.7 +
+           (weight / (*(float *)(uintptr_t)(int64_t)((intValue4 + 0x2e8)) * 6.2831855)) * 6.2831855 * 0.3;
+      if (*(char *)(entryOffset + 0x11c) != '\0') {
+        *(float *)(intValue6 + 0x144) =
+             -(*(float *)(entryOffset + 0x120) * *(float *)(intValue2 + 0x72c) * 0.017453292);
       }
-      if ((*(float *)(iVal6 + 0x13c) != 0.0) && (-1 < *(int32_t *)(iVal5 + 0x124))) {
-        iVal4 = *(int32_t *)(*(int32_t *)(iVal6 + 0x14c) + 0x2d4);
+      if ((*(float *)(intValue6 + 0x13c) != 0.0) && (-1 < *(int32_t *)(entryOffset + 0x124))) {
+        intValue4 = *(int32_t *)(*(int32_t *)(intValue6 + 0x14c) + 0x2d4);
         Car_LiftJoint
-                  (iVal3,*(int32_t *)(iVal5 + 0x124),
-                   *(float *)(iVal6 + 0x13c) * *(float *)(iVal4 + 0x2ec),
-                   *(uint32_t *)(iVal4 + 0x2ec));
+                  (intValue3,*(int32_t *)(entryOffset + 0x124),
+                   *(float *)(intValue6 + 0x13c) * *(float *)(intValue4 + 0x2ec),
+                   *(uint32_t *)(intValue4 + 0x2ec));
       }
     }
     else {
-      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x138)) = *(uint32_t *)(iVal2 + 0x720);
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)weight + 0x138)) = *(uint32_t *)(intValue2 + 0x720);
     }
-    if (*(char *)(iVal2 + 0x744) != '\0') {
-      *(uint32_t *)(iVal6 + 0x138) = 0;
+    if (*(char *)(intValue2 + 0x744) != '\0') {
+      *(uint32_t *)(intValue6 + 0x138) = 0;
     }
-    if (*(float *)(iVal6 + 0x13c) != 0.0) {
-      *(uint32_t *)(iVal6 + 0x138) = 0;
-      *(uint32_t *)(iVal6 + 0x140) = 0;
+    if (*(float *)(intValue6 + 0x13c) != 0.0) {
+      *(uint32_t *)(intValue6 + 0x138) = 0;
+      *(uint32_t *)(intValue6 + 0x140) = 0;
     }
-    *(float *)(iVal6 + 0x140) = *(float *)(iVal6 + 0x140) - *(float *)(iVal6 + 0x138);
-    uPtr12 = *(uint32_t **)(iVal6 + 8);
-    if ((*uPtr12 != 0) && (uPtr12 != (uint32_t *)0x0)) {
+    *(float *)(intValue6 + 0x140) = *(float *)(intValue6 + 0x140) - *(float *)(intValue6 + 0x138);
+    uintPtr12 = *(uint32_t **)(intValue6 + 8);
+    if ((*uintPtr12 != 0) && (uintPtr12 != (uint32_t *)0x0)) {
       do {
-        ptrVal1 = (int32_t *)*uPtr12;
+        ptrVal1 = (int32_t *)*uintPtr12;
         if (ptrVal1 == (int32_t *)0x0) {
-          uVal10 = 0;
+          uintValue10 = 0;
         }
         else {
-          uVal10 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+          uintValue10 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
         }
-        (&globalData_00afa6e0)[globalData_00afa7e0] = uVal10;
+        (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue10;
         globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr12[7] * 4) != (CodePointer *)0x0) {
-          (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr12[7] * 4))(uPtr12);
+        if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr12[7] * 4) != (CodePointer *)0x0) {
+          (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr12[7] * 4))(uintPtr12);
         }
-        uPtr12 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+        uintPtr12 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      } while (uPtr12 != (uint32_t *)0x0);
+      } while (uintPtr12 != (uint32_t *)0x0);
     }
   }
-  return;
+  return 0;
 }

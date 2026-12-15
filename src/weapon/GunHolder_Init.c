@@ -20,19 +20,19 @@ uint32_t GunHolder_Init(void)
   Unresolved_004A54A0();
   RigidDynCubeObj_GetType();
   globalData_005be318 = TaskType_New();
-  QTask_RemoveEventCallback();
-  QTask_TriggerEvent();
-  QTask_TriggerEvent();
+  TaskType_SetHandler();
+  TaskType_SetHandler2();
+  TaskType_SetHandler2();
   Param_GetChangedEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   Param_GetTableEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   AIDetection_GetEvent2();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   AIDetection_GetEvent0();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   ComputerObject_GetEvent0();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   _globalData_005be320 = 0;
   _globalData_005be324 = 0x42c80000;
   globalData_005be328 = ParamTable_New();
@@ -53,5 +53,5 @@ uint32_t GunHolder_Init(void)
   Param_VarString();
   ParamTable_Add();
   globalData_005be330 = QTaskList_New();
-  return;
+  return 0;
 }

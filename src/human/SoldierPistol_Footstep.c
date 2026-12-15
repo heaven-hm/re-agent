@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_Footstep
  * Module    : human
- * Signature : uint32_t SoldierPistol_Footstep(int32_t arg1)
+ * Signature : uint32_t SoldierPistol_Footstep(int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,48 +15,48 @@
  */
 #include "human.h"
 
-uint32_t SoldierPistol_Footstep(int32_t arg1)
+uint32_t SoldierPistol_Footstep(int32_t human)
 {
-  float fVal1;
-  int32_t iVal2;
-  char cVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  long double fVal6;
-  uint8_t local_80 [128];
+  float floatValue1;
+  int32_t intValue2;
+  char crouching;
+  int32_t raining;
+  uint32_t random;
+  long double floatValue6;
+  uint8_t localVar_80 [128];
 
-  if (*(int32_t *)(arg1 + 0x538) == 0x3f2) {
-    iVal4 = Anim_GetId(arg1 + 0x68,0);
-    if (*(int32_t *)(arg1 + 0x53c) == iVal4) {
-      iVal4 = *(int32_t *)(arg1 + 0x6ec);
-      iVal2 = *(int32_t *)(&globalData_0053e988 + *(int32_t *)(arg1 + 0x84c) * 4);
-      *(uint32_t *)(arg1 + 0x84c) = (*(int32_t *)(arg1 + 0x84c) + 1U) % 0xc;
-      if (iVal4 != 0) {
-        uVal5 = Game_GetRandom();
-        fVal6 = (long double)Random_Float(uVal5);
-        fVal1 = (float)((fVal6 * (long double)0.5 + (long double)1.0) - (long double)0.2);
-        uVal5 = Level_GetDynamic(iVal2 * 0x20 + 0x54 + iVal4);
-        iVal4 = Sound_Play(uVal5);
-        if (iVal4 != 0) {
-          cVal3 = Human_IsCrouching(arg1);
-          if (cVal3 != '\0') {
-            Sound_SetVolume(iVal4,0xbf800000,0x3f28f5c3);
+  if (*(int32_t *)(human + 0x538) == 0x3f2) {
+    raining = Anim_GetId(human + 0x68,0);
+    if (*(int32_t *)(human + 0x53c) == raining) {
+      raining = *(int32_t *)(human + 0x6ec);
+      intValue2 = *(int32_t *)(&globalData_0053e988 + *(int32_t *)(human + 0x84c) * 4);
+      *(uint32_t *)(human + 0x84c) = (*(int32_t *)(human + 0x84c) + 1U) % 0xc;
+      if (raining != 0) {
+        random = Game_GetRandom();
+        floatValue6 = (long double)Random_Float(random);
+        floatValue1 = (float)((floatValue6 * (long double)0.5 + (long double)1.0) - (long double)0.2);
+        random = Level_GetDynamic(intValue2 * 0x20 + 0x54 + raining);
+        raining = Sound_Play(random);
+        if (raining != 0) {
+          crouching = Human_IsCrouching(human);
+          if (crouching != '\0') {
+            Sound_SetVolume(raining,0xbf800000,0x3f28f5c3);
           }
-          Sound_SetPos(iVal4,arg1 + 0x6a8);
-          Sound_SetPitch(iVal4,fVal1);
+          Sound_SetPos(raining,human + 0x6a8);
+          Sound_SetPitch(raining,floatValue1);
         }
-        iVal4 = Game_IsRaining();
-        if (iVal4 != 0) {
-          Game_DataSymbolLoad(local_80,string_walk_rain_1d_0053e618,iVal2 + 1);
-          uVal5 = Level_GetDynamic(local_80);
-          iVal4 = Sound_Play(uVal5);
-          if (iVal4 != 0) {
-            Sound_SetPos(iVal4,arg1 + 0x6a8);
-            Sound_SetPitch(iVal4,fVal1);
+        raining = Game_IsRaining();
+        if (raining != 0) {
+          Game_DataSymbolLoad(localVar_80,string_walk_rain_1d_0053e618,intValue2 + 1);
+          random = Level_GetDynamic(localVar_80);
+          raining = Sound_Play(random);
+          if (raining != 0) {
+            Sound_SetPos(raining,human + 0x6a8);
+            Sound_SetPitch(raining,floatValue1);
           }
         }
       }
     }
   }
-  return;
+  return 0;
 }

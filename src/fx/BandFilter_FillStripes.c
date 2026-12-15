@@ -3,7 +3,7 @@
  *
  * Name      : BandFilter_FillStripes
  * Module    : fx
- * Signature : uint32_t BandFilter_FillStripes(int32_t arg1)
+ * Signature : uint32_t BandFilter_FillStripes(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "fx.h"
 
-uint32_t BandFilter_FillStripes(int32_t arg1)
+uint32_t BandFilter_FillStripes(int32_t task)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t entryOffset;
+  int32_t intValue2;
   int32_t * ptrVal3;
-  int32_t iVal4;
-  int32_t iVal5;
+  int32_t intValue4;
+  int32_t intValue5;
   int32_t * ptrVal6;
   int32_t * ptrVal7;
-  int32_t local_8;
+  int32_t localVar_8;
 
-  iVal4 = 4;
-  local_8 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 100) * -128.0);
-  iVal1 = local_8 * 0x100;
-  local_8 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x68) * -128.0);
-  iVal1 = iVal1 + local_8;
-  local_8 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x6c) * 128.0);
-  iVal5 = local_8 + iVal1 * -0x100;
-  local_8 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 100) * -255.0);
-  iVal1 = local_8 * 0x100;
-  local_8 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x68) * -255.0);
-  iVal1 = iVal1 + local_8;
+  intValue4 = 4;
+  localVar_8 = (int32_t)(int64_t)ROUND(*(float *)(task + 100) * -128.0);
+  entryOffset = localVar_8 * 0x100;
+  localVar_8 = (int32_t)(int64_t)ROUND(*(float *)(task + 0x68) * -128.0);
+  entryOffset = entryOffset + localVar_8;
+  localVar_8 = (int32_t)(int64_t)ROUND(*(float *)(task + 0x6c) * 128.0);
+  intValue5 = localVar_8 + entryOffset * -0x100;
+  localVar_8 = (int32_t)(int64_t)ROUND(*(float *)(task + 100) * -255.0);
+  entryOffset = localVar_8 * 0x100;
+  localVar_8 = (int32_t)(int64_t)ROUND(*(float *)(task + 0x68) * -255.0);
+  entryOffset = entryOffset + localVar_8;
   ptrVal3 = &globalData_00935c10;
-  local_8 = (int32_t)(int64_t)ROUND(*(float *)(arg1 + 0x6c) * 255.0);
+  localVar_8 = (int32_t)(int64_t)ROUND(*(float *)(task + 0x6c) * 255.0);
   do {
     ptrVal7 = ptrVal3 + 0x20;
     ptrVal6 = ptrVal3;
-    for (iVal2 = 0x20; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *ptrVal6 = iVal5;
+    for (intValue2 = 0x20; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *ptrVal6 = intValue5;
       ptrVal6 = ptrVal6 + 1;
     }
     ptrVal3 = ptrVal3 + 0x40;
-    iVal4 = iVal4 + -1;
-    for (iVal2 = 0x20; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *ptrVal7 = local_8 + iVal1 * -0x100;
+    intValue4 = intValue4 + -1;
+    for (intValue2 = 0x20; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *ptrVal7 = localVar_8 + entryOffset * -0x100;
       ptrVal7 = ptrVal7 + 1;
     }
-  } while (iVal4 != 0);
-  return;
+  } while (intValue4 != 0);
+  return 0;
 }

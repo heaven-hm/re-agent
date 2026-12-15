@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_SaveState
  * Module    : anim
- * Signature : uint32_t AnimTask_SaveState(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t AnimTask_SaveState(int32_t task, uint32_t * message)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "anim.h"
 
-uint32_t AnimTask_SaveState(int32_t arg1, uint32_t *arg2)
+uint32_t AnimTask_SaveState(int32_t task, uint32_t * message)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t ** uPtrPtr5;
-  uint32_t * uPtr6;
-  uint32_t * stackPtrArr_14 [5];
+  int32_t byId;
+  uint32_t saveEvent;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  uint32_t ** uintPtrPtr5;
+  uint32_t * uintPtr6;
+  uint32_t * stackPtrArray_14 [5];
 
-  iVal1 = Task_FindById(*(uint32_t *)(arg1 + 0x2014c));
-  uPtr6 = (uint32_t *)*arg2;
-  uPtrPtr5 = stackPtrArr_14;
-  for (iVal3 = 5; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtrPtr5 = (uint32_t *)*arg2;
-    arg2 = arg2 + 1;
-    uPtrPtr5 = uPtrPtr5 + 1;
+  byId = Task_FindById(*(uint32_t *)(task + 0x2014c));
+  uintPtr6 = (uint32_t *)*message;
+  uintPtrPtr5 = stackPtrArray_14;
+  for (intValue3 = 5; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtrPtr5 = (uint32_t *)*message;
+    message = message + 1;
+    uintPtrPtr5 = uintPtrPtr5 + 1;
   }
-  stackPtrArr_14[0] = uPtr6 + 0x3a;
-  uPtr4 = (uint32_t *)(arg1 + 0x6c);
-  for (iVal3 = 0x3a; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr6 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr6 = uPtr6 + 1;
+  stackPtrArray_14[0] = uintPtr6 + 0x3a;
+  uintPtr4 = (uint32_t *)(task + 0x6c);
+  for (intValue3 = 0x3a; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr6 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  if (iVal1 != 0) {
-    uVal2 = Vehicle_GetSaveEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)] !=
+  if (byId != 0) {
+    saveEvent = Vehicle_GetSaveEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[(saveEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)] !=
         (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
-                (iVal1,stackPtrArr_14);
+      (*(CodePointer *)(&globalData_00a96ae0)[(saveEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)])
+                (byId,stackPtrArray_14);
     }
   }
-  return;
+  return 0;
 }

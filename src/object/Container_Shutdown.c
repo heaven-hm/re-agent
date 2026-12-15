@@ -18,5 +18,5 @@
 uint32_t Container_Shutdown(void)
 {
   TaskType_Free(globalData_00a7a7bc);
-  return;
+  return 0;
 }

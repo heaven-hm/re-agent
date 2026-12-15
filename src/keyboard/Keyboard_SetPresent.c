@@ -18,5 +18,5 @@
 uint32_t Keyboard_SetPresent(void)
 {
   globalData_00c28c61 = 1;
-  return;
+  return 0;
 }

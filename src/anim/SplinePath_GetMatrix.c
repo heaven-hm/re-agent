@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_GetMatrix
  * Module    : anim
- * Signature : uint32_t SplinePath_GetMatrix(int32_t arg1, float *arg2, int32_t arg3, double arg4)
+ * Signature : uint32_t SplinePath_GetMatrix(int32_t param, float * out, int32_t index, double unsignedValue)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,121 +15,121 @@
  */
 #include "anim.h"
 
-uint32_t SplinePath_GetMatrix(int32_t arg1, float *arg2, int32_t arg3, double arg4)
+uint32_t SplinePath_GetMatrix(int32_t param, float * out, int32_t index, double unsignedValue)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  float * fPtr5;
-  int32_t iVal6;
-  float * fPtr7;
-  long double fVal8;
-  long double fVal9;
-  char local_75;
-  float local_74;
-  float local_70;
-  float local_6c [2];
-  float local_64;
-  float local_60;
-  float local_5c;
-  float local_58;
-  float local_50 [5];
-  float local_3c [7];
-  float local_20;
-  float local_14;
-  float local_8;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  float * floatPtr5;
+  int32_t intValue6;
+  float * floatPtr7;
+  long double floatValue8;
+  long double floatValue9;
+  char localVar_75;
+  float localVar_74;
+  float localVar_70;
+  float localVar_6c [2];
+  float localVar_64;
+  float localVar_60;
+  float localVar_5c;
+  float localVar_58;
+  float localVar_50 [5];
+  float localVar_3c [7];
+  float localVar_20;
+  float localVar_14;
+  float localVar_8;
 
-  Quat_SlerpPrepare(&local_75,&local_74,local_6c,*(int32_t *)(arg1 + 0x68 + arg3 * 4) + 0x60,
-                    *(int32_t *)(arg1 + 0x6c + arg3 * 4) + 0x60);
-  if (local_75 == '\0') {
-    fPtr5 = (float *)(*(int32_t *)(arg1 + 0x6c + arg3 * 4) + 0x60);
-    fPtr7 = local_50;
-    for (iVal6 = 5; iVal6 != 0; iVal6 = iVal6 + -1) {
-      *fPtr7 = *fPtr5;
-      fPtr5 = fPtr5 + 1;
-      fPtr7 = fPtr7 + 1;
+  Quat_SlerpPrepare(&localVar_75,&localVar_74,localVar_6c,*(int32_t *)(param + 0x68 + index * 4) + 0x60,
+                    *(int32_t *)(param + 0x6c + index * 4) + 0x60);
+  if (localVar_75 == '\0') {
+    floatPtr5 = (float *)(*(int32_t *)(param + 0x6c + index * 4) + 0x60);
+    floatPtr7 = localVar_50;
+    for (intValue6 = 5; intValue6 != 0; intValue6 = intValue6 + -1) {
+      *floatPtr7 = *floatPtr5;
+      floatPtr5 = floatPtr5 + 1;
+      floatPtr7 = floatPtr7 + 1;
     }
   }
   else {
-    iVal6 = *(int32_t *)(arg1 + 0x6c + arg3 * 4);
-    local_50[0] = -*(float *)(iVal6 + 0x60);
-    local_50[1] = -*(float *)(iVal6 + 100);
-    local_50[2] = -*(float *)(iVal6 + 0x68);
-    local_50[3] = -*(float *)(iVal6 + 0x6c);
+    intValue6 = *(int32_t *)(param + 0x6c + index * 4);
+    localVar_50[0] = -*(float *)(intValue6 + 0x60);
+    localVar_50[1] = -*(float *)(intValue6 + 100);
+    localVar_50[2] = -*(float *)(intValue6 + 0x68);
+    localVar_50[3] = -*(float *)(intValue6 + 0x6c);
   }
-  if (local_74 == 0.0) {
-    fPtr5 = (float *)(*(int32_t *)(arg1 + 0x68 + arg3 * 4) + 0x60);
-    fPtr7 = local_3c;
-    for (iVal6 = 5; iVal6 != 0; iVal6 = iVal6 + -1) {
-      *fPtr7 = *fPtr5;
-      fPtr5 = fPtr5 + 1;
-      fPtr7 = fPtr7 + 1;
+  if (localVar_74 == 0.0) {
+    floatPtr5 = (float *)(*(int32_t *)(param + 0x68 + index * 4) + 0x60);
+    floatPtr7 = localVar_3c;
+    for (intValue6 = 5; intValue6 != 0; intValue6 = intValue6 + -1) {
+      *floatPtr7 = *floatPtr5;
+      floatPtr5 = floatPtr5 + 1;
+      floatPtr7 = floatPtr7 + 1;
     }
-    fVal8 = (long double)local_3c[3];
+    floatValue8 = (long double)localVar_3c[3];
   }
   else {
-    if (0.01 <= local_74) {
-      local_70 = local_74 * arg4;
-      fVal8 = (long double)fsin((long double)local_74 - (long double)local_70);
-      fVal8 = fVal8 * (long double)local_6c[0];
-      fVal9 = (long double)fsin((long double)local_70);
-      fVal9 = fVal9 * (long double)local_6c[0];
+    if (0.01 <= localVar_74) {
+      localVar_70 = localVar_74 * unsignedValue;
+      floatValue8 = (long double)fsin((long double)localVar_74 - (long double)localVar_70);
+      floatValue8 = floatValue8 * (long double)localVar_6c[0];
+      floatValue9 = (long double)fsin((long double)localVar_70);
+      floatValue9 = floatValue9 * (long double)localVar_6c[0];
     }
     else {
-      fVal8 = (long double)1.0 - (long double)arg4;
-      fVal9 = (long double)arg4;
+      floatValue8 = (long double)1.0 - (long double)unsignedValue;
+      floatValue9 = (long double)unsignedValue;
     }
-    iVal6 = *(int32_t *)(arg1 + 0x68 + arg3 * 4);
-    local_3c[0] = (float)(fVal9 * (long double)local_50[0] + fVal8 * (long double)*(float *)(iVal6 + 0x60));
-    local_3c[1] = (float)(fVal9 * (long double)local_50[1] + fVal8 * (long double)*(float *)(iVal6 + 100));
-    local_3c[2] = (float)(fVal9 * (long double)local_50[2] + fVal8 * (long double)*(float *)(iVal6 + 0x68));
-    fVal8 = fVal9 * (long double)local_50[3] + fVal8 * (long double)*(float *)(iVal6 + 0x6c);
+    intValue6 = *(int32_t *)(param + 0x68 + index * 4);
+    localVar_3c[0] = (float)(floatValue9 * (long double)localVar_50[0] + floatValue8 * (long double)*(float *)(intValue6 + 0x60));
+    localVar_3c[1] = (float)(floatValue9 * (long double)localVar_50[1] + floatValue8 * (long double)*(float *)(intValue6 + 100));
+    localVar_3c[2] = (float)(floatValue9 * (long double)localVar_50[2] + floatValue8 * (long double)*(float *)(intValue6 + 0x68));
+    floatValue8 = floatValue9 * (long double)localVar_50[3] + floatValue8 * (long double)*(float *)(intValue6 + 0x6c);
   }
-  local_20 = (float)((long double)local_3c[2] * (long double)local_3c[0] +
-                     (long double)local_3c[2] * (long double)local_3c[0] +
-                    fVal8 * (long double)local_3c[1] + fVal8 * (long double)local_3c[1]);
-  local_14 = (float)(((long double)local_3c[2] * (long double)local_3c[1] +
-                     (long double)local_3c[2] * (long double)local_3c[1]) -
-                    (fVal8 * (long double)local_3c[0] + fVal8 * (long double)local_3c[0]));
-  local_8 = (1.0 - (local_3c[0] * local_3c[0] + local_3c[0] * local_3c[0])) -
-            (local_3c[1] * local_3c[1] + local_3c[1] * local_3c[1]);
-  fPtr5 = (float *)(uintptr_t)(int64_t)(SplinePath_GetTangent(local_3c,arg1,arg3,arg4));
-  fVal1 = *fPtr5;
-  local_64 = fPtr5[1];
-  local_60 = fPtr5[2];
-  if (((fVal1 != 0.0) || (local_64 != 0.0)) || (local_60 != 0.0)) {
-    fVal3 = 1.0 / SQRT(local_60 * local_60 + local_64 * local_64 + fVal1 * fVal1);
-    fVal1 = fVal1 * fVal3;
-    local_64 = local_64 * fVal3;
-    local_60 = local_60 * fVal3;
+  localVar_20 = (float)((long double)localVar_3c[2] * (long double)localVar_3c[0] +
+                     (long double)localVar_3c[2] * (long double)localVar_3c[0] +
+                    floatValue8 * (long double)localVar_3c[1] + floatValue8 * (long double)localVar_3c[1]);
+  localVar_14 = (float)(((long double)localVar_3c[2] * (long double)localVar_3c[1] +
+                     (long double)localVar_3c[2] * (long double)localVar_3c[1]) -
+                    (floatValue8 * (long double)localVar_3c[0] + floatValue8 * (long double)localVar_3c[0]));
+  localVar_8 = (1.0 - (localVar_3c[0] * localVar_3c[0] + localVar_3c[0] * localVar_3c[0])) -
+            (localVar_3c[1] * localVar_3c[1] + localVar_3c[1] * localVar_3c[1]);
+  floatPtr5 = (float *)(uintptr_t)(int64_t)(SplinePath_GetTangent(localVar_3c,param,index,unsignedValue));
+  floatValue1 = *floatPtr5;
+  localVar_64 = floatPtr5[1];
+  localVar_60 = floatPtr5[2];
+  if (((floatValue1 != 0.0) || (localVar_64 != 0.0)) || (localVar_60 != 0.0)) {
+    floatValue3 = 1.0 / SQRT(localVar_60 * localVar_60 + localVar_64 * localVar_64 + floatValue1 * floatValue1);
+    floatValue1 = floatValue1 * floatValue3;
+    localVar_64 = localVar_64 * floatValue3;
+    localVar_60 = localVar_60 * floatValue3;
   }
-  local_5c = local_64 * local_8 - local_60 * local_14;
-  local_58 = -(fVal1 * local_8 - local_60 * local_20);
-  fVal3 = fVal1 * local_14 - local_64 * local_20;
-  if (((local_5c != 0.0) || (local_58 != 0.0)) || (fVal3 != 0.0)) {
-    fVal2 = 1.0 / SQRT(fVal3 * fVal3 + local_58 * local_58 + local_5c * local_5c);
-    local_5c = local_5c * fVal2;
-    local_58 = local_58 * fVal2;
-    fVal3 = fVal2 * fVal3;
+  localVar_5c = localVar_64 * localVar_8 - localVar_60 * localVar_14;
+  localVar_58 = -(floatValue1 * localVar_8 - localVar_60 * localVar_20);
+  floatValue3 = floatValue1 * localVar_14 - localVar_64 * localVar_20;
+  if (((localVar_5c != 0.0) || (localVar_58 != 0.0)) || (floatValue3 != 0.0)) {
+    floatValue2 = 1.0 / SQRT(floatValue3 * floatValue3 + localVar_58 * localVar_58 + localVar_5c * localVar_5c);
+    localVar_5c = localVar_5c * floatValue2;
+    localVar_58 = localVar_58 * floatValue2;
+    floatValue3 = floatValue2 * floatValue3;
   }
-  local_3c[0] = local_58 * local_60 - fVal3 * local_64;
-  local_3c[1] = -(local_5c * local_60 - fVal3 * fVal1);
-  fVal2 = local_5c * local_64 - local_58 * fVal1;
-  if (((local_3c[0] != 0.0) || (local_3c[1] != 0.0)) || (fVal2 != 0.0)) {
-    fVal4 = 1.0 / SQRT(fVal2 * fVal2 + local_3c[1] * local_3c[1] + local_3c[0] * local_3c[0]);
-    local_3c[0] = local_3c[0] * fVal4;
-    local_3c[1] = local_3c[1] * fVal4;
-    fVal2 = fVal4 * fVal2;
+  localVar_3c[0] = localVar_58 * localVar_60 - floatValue3 * localVar_64;
+  localVar_3c[1] = -(localVar_5c * localVar_60 - floatValue3 * floatValue1);
+  floatValue2 = localVar_5c * localVar_64 - localVar_58 * floatValue1;
+  if (((localVar_3c[0] != 0.0) || (localVar_3c[1] != 0.0)) || (floatValue2 != 0.0)) {
+    floatValue4 = 1.0 / SQRT(floatValue2 * floatValue2 + localVar_3c[1] * localVar_3c[1] + localVar_3c[0] * localVar_3c[0]);
+    localVar_3c[0] = localVar_3c[0] * floatValue4;
+    localVar_3c[1] = localVar_3c[1] * floatValue4;
+    floatValue2 = floatValue4 * floatValue2;
   }
-  *arg2 = local_5c;
-  arg2[6] = fVal3;
-  arg2[3] = local_58;
-  arg2[1] = fVal1;
-  arg2[4] = local_64;
-  arg2[8] = fVal2;
-  arg2[7] = local_60;
-  arg2[2] = local_3c[0];
-  arg2[5] = local_3c[1];
-  return;
+  *out = localVar_5c;
+  out[6] = floatValue3;
+  out[3] = localVar_58;
+  out[1] = floatValue1;
+  out[4] = localVar_64;
+  out[8] = floatValue2;
+  out[7] = localVar_60;
+  out[2] = localVar_3c[0];
+  out[5] = localVar_3c[1];
+  return 0;
 }

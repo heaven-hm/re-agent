@@ -3,7 +3,7 @@
  *
  * Name      : Mp5sd_Unzoom
  * Module    : mp
- * Signature : uint32_t Mp5sd_Unzoom(int32_t arg1)
+ * Signature : uint32_t Mp5sd_Unzoom(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "mp.h"
 
-uint32_t Mp5sd_Unzoom(int32_t arg1)
+uint32_t Mp5sd_Unzoom(int32_t group)
 {
-  uint16_t uVal1;
-  int32_t iVal2;
+  uint16_t type;
+  int32_t deselectEvent;
 
-  *(uint32_t *)(arg1 + 0x1b0) = 0;
-  uVal1 = Gun_GetType();
-  iVal2 = Weapon_GetDeselectEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + iVal2 * 0x180])(arg1);
-  return;
+  *(uint32_t *)(group + 0x1b0) = 0;
+  type = Gun_GetType();
+  deselectEvent = Weapon_GetDeselectEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + deselectEvent * 0x180])(group);
+  return 0;
 }

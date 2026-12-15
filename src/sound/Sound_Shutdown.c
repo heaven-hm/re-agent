@@ -24,5 +24,5 @@ uint32_t Sound_Shutdown(void)
     CD_Stop();
     mciSendCommandA(globalData_005ca130,0x804,0,0);
   }
-  return;
+  return 0;
 }

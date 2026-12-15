@@ -17,17 +17,17 @@
 
 uint32_t TransparencyList_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t renderMode;
   uint16_t extraOutVar;
 
-  uVal1 = TaskType_New(string_TransparencyList_0054f8c4,0x80,globalData_0054875c,0,0);
-  globalData_0054f884 = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,4,TransparencyList_Render);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f884) & 0xFFFFULL))),2,TransparencyList_Delete);
+  renderMode = TaskType_New(string_TransparencyList_0054f8c4,0x80,globalData_0054875c,0,0);
+  globalData_0054f884 = (uint16_t)renderMode;
+  TaskType_SetHandler(renderMode,4,TransparencyList_Render);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f884) & 0xFFFFULL))),2,TransparencyList_Delete);
   globalData_00c28f90 = Primitive_Register(string_TransparencyListPrimitive_0054f8a8);
   globalData_00c28f94 = Primitive_Register(string_TransparencyListStartPrimitive_0054f888);
   Primitive_SetHandler(globalData_00c28f94,TransparencyList_Start);
-  uVal1 = Direct3D_GetRenderMode(globalData_00c28f90,TransparencyList_Draw);
-  RenderMode_SetMethod(uVal1);
-  return;
+  renderMode = Direct3D_GetRenderMode(globalData_00c28f90,TransparencyList_Draw);
+  RenderMode_SetMethod(renderMode);
+  return 0;
 }

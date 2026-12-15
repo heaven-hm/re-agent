@@ -3,7 +3,7 @@
  *
  * Name      : Config_FillMissionSelectionBox
  * Module    : config
- * Signature : uint32_t Config_FillMissionSelectionBox(uint32_t *arg1)
+ * Signature : uint32_t Config_FillMissionSelectionBox(uint32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "config.h"
 
-uint32_t Config_FillMissionSelectionBox(uint32_t *arg1)
+uint32_t Config_FillMissionSelectionBox(uint32_t * out)
 {
-  bool bVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint8_t ** uPtrPtr5;
-  uint8_t * stackPtrArr_18 [6];
+  bool byteValue1;
+  int32_t first;
+  int32_t find;
+  int32_t active;
+  uint8_t ** uintPtrPtr5;
+  uint8_t * stackPtrArray_18 [6];
 
-  iVal2 = Mission_GetFirst();
-  bVal1 = true;
-  while ((iVal2 != -1 && (bVal1))) {
-    iVal3 = Mission_Find(iVal2);
-    ScrollListBox_AddItem(iVal3 + 4,iVal2);
-    iVal4 = Profile_GetActive();
-    if (iVal2 == *(int32_t *)(iVal4 + 0x560)) {
-      bVal1 = false;
+  first = Mission_GetFirst();
+  byteValue1 = true;
+  while ((first != -1 && (byteValue1))) {
+    find = Mission_Find(first);
+    ScrollListBox_AddItem(find + 4,first);
+    active = Profile_GetActive();
+    if (first == *((int32_t *)igi_ptr((uintptr_t)((active + 0x560))))) {
+      byteValue1 = false;
     }
     else {
-      iVal2 = *(int32_t *)(iVal3 + 0x4a4);
+      first = *((int32_t *)igi_ptr((uintptr_t)((find + 0x4a4))));
     }
   }
-  stackPtrArr_18[0] = (uint8_t *)0x0;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x0;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr5 = stackPtrArr_18;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *arg1 = *uPtrPtr5;
-    uPtrPtr5 = uPtrPtr5 + 1;
-    arg1 = arg1 + 1;
+  stackPtrArray_18[0] = (uint8_t *)0x0;
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = (uint8_t *)0x0;
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr5 = stackPtrArray_18;
+  for (first = 6; first != 0; first = first + -1) {
+    *out = *uintPtrPtr5;
+    uintPtrPtr5 = uintPtrPtr5 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

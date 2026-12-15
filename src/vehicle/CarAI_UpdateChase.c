@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_UpdateChase
  * Module    : vehicle
- * Signature : uint32_t CarAI_UpdateChase(int32_t arg1)
+ * Signature : uint32_t CarAI_UpdateChase(int32_t aiState)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "vehicle.h"
 
-uint32_t CarAI_UpdateChase(int32_t arg1)
+uint32_t CarAI_UpdateChase(int32_t aiState)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
-  char cVal4;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
+  char charValue4;
 
-  iVal1 = *(int32_t *)(arg1 + 0x4c);
-  if (*(char *)(iVal1 + 0x91d) == '\0') {
-    *(uint32_t *)(arg1 + 0x74) = 0;
-    *(uint32_t *)(arg1 + 0x78) = 0;
+  intValue1 = *(int32_t *)(aiState + 0x4c);
+  if (*(char *)(intValue1 + 0x91d) == '\0') {
+    *(uint32_t *)(aiState + 0x74) = 0;
+    *(uint32_t *)(aiState + 0x78) = 0;
     return 0;
   }
-  if ((*(int32_t *)(arg1 + 0x74) != 0) &&
-     (cVal4 = Human_IsDead(*(int32_t *)(arg1 + 0x74)), cVal4 != '\0')) {
-    *(uint32_t *)(arg1 + 0x74) = 0;
-    *(uint32_t *)(arg1 + 0x78) = 0;
+  if ((*(int32_t *)(aiState + 0x74) != 0) &&
+     (charValue4 = Human_IsDead(*(int32_t *)(aiState + 0x74)), charValue4 != '\0')) {
+    *(uint32_t *)(aiState + 0x74) = 0;
+    *(uint32_t *)(aiState + 0x78) = 0;
     return 0;
   }
-  if (*(int32_t *)(*(int32_t *)(arg1 + 0x4c) + 0x2ed0) != 0) {
-    *(uint32_t *)(arg1 + 0x78) = 600;
-    *(uint32_t *)(arg1 + 0x74) = *(uint32_t *)(*(int32_t *)(arg1 + 0x4c) + 0x2ed0);
+  if (*(int32_t *)(*(int32_t *)(aiState + 0x4c) + 0x2ed0) != 0) {
+    *(uint32_t *)(aiState + 0x78) = 600;
+    *(uint32_t *)(aiState + 0x74) = *(uint32_t *)(*(int32_t *)(aiState + 0x4c) + 0x2ed0);
     return 1;
   }
-  uPtr2 = *(uint32_t **)(iVal1 + 0xaa8);
-  uPtr3 = (uint32_t *)*uPtr2;
+  uintPtr2 = *(uint32_t **)(intValue1 + 0xaa8);
+  uintPtr3 = (uint32_t *)*uintPtr2;
   while( true ) {
-    if (uPtr3 == (uint32_t *)0x0) {
-      if (*(int32_t *)(arg1 + 0x78) == 0) {
-        *(uint32_t *)(arg1 + 0x74) = 0;
+    if (uintPtr3 == (uint32_t *)0x0) {
+      if (*(int32_t *)(aiState + 0x78) == 0) {
+        *(uint32_t *)(aiState + 0x74) = 0;
         return 0;
       }
-      *(int32_t *)(arg1 + 0x78) = *(int32_t *)(arg1 + 0x78) + -1;
+      *(int32_t *)(aiState + 0x78) = *(int32_t *)(aiState + 0x78) + -1;
       return 1;
     }
-    if ((*(char *)((int32_t)uPtr2 + 0x29) != '\0') && (*(int32_t *)uPtr2[2] != 0)) break;
-    uPtr2 = uPtr3;
-    uPtr3 = (uint32_t *)*uPtr3;
+    if ((*(char *)((int32_t)uintPtr2 + 0x29) != '\0') && (*(int32_t *)uintPtr2[2] != 0)) break;
+    uintPtr2 = uintPtr3;
+    uintPtr3 = (uint32_t *)*uintPtr3;
   }
-  *(uint32_t *)(arg1 + 0x78) = 600;
-  *(uint32_t *)(arg1 + 0x74) = *(uint32_t *)uPtr2[2];
+  *(uint32_t *)(aiState + 0x78) = 600;
+  *(uint32_t *)(aiState + 0x74) = *(uint32_t *)uintPtr2[2];
   return 1;
 }

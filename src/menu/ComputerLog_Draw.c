@@ -3,7 +3,7 @@
  *
  * Name      : ComputerLog_Draw
  * Module    : menu
- * Signature : uint32_t ComputerLog_Draw(int32_t arg1)
+ * Signature : uint32_t ComputerLog_Draw(int32_t log)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,64 +15,64 @@
  */
 #include "menu.h"
 
-uint32_t ComputerLog_Draw(int32_t arg1)
+uint32_t ComputerLog_Draw(int32_t log)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  uint32_t * uPtr7;
-  int32_t stackI_10;
-  int32_t stackI_8;
+  int32_t mode;
+  int32_t mode2;
+  uint32_t font;
+  uint32_t uintValue5;
+  int32_t intValue6;
+  uint32_t * uintPtr7;
+  int32_t stackInt_10;
+  int32_t stackInt_8;
 
-  iVal2 = Display_GetMode();
-  iVal2 = *(int32_t *)(iVal2 + 4);
-  iVal3 = Display_GetMode();
-  iVal3 = *(int32_t *)(iVal3 + 8);
-  Draw_RectZ(0,0,(float)iVal2,(float)iVal3,0,0,0,0x40040000,0xffffffff,0x44079eb8);
+  mode = Display_GetMode();
+  mode = *(int32_t *)(mode + 4);
+  mode2 = Display_GetMode();
+  mode2 = *(int32_t *)(mode2 + 8);
+  Draw_RectZ(0,0,(float)mode,(float)mode2,0,0,0,0x40040000,0xffffffff,0x44079eb8);
   ComputerRes_Get();
   Mem_PushMode(1);
-  iVal6 = 0;
-  stackI_10 = (int32_t)(int64_t)ROUND((double)iVal2 * 0.15);
-  stackI_8 = (int32_t)(int64_t)ROUND((double)iVal3 * 0.1);
+  intValue6 = 0;
+  stackInt_10 = (int32_t)(int64_t)ROUND((double)mode * 0.15);
+  stackInt_8 = (int32_t)(int64_t)ROUND((double)mode2 * 0.1);
   if (0 < globalData_005bdd6c) {
     do {
-      if (0xe < iVal6) break;
-      uVal4 = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font1_fnt_0053b574,1);
-      stackI_8 = Computer_DrawWrapped
-                           (stackI_10,stackI_8,0x44029eb8,400,0x78,
+      if (0xe < intValue6) break;
+      font = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font1_fnt_0053b574,1);
+      stackInt_8 = Computer_DrawWrapped
+                           (stackInt_10,stackInt_8,0x44029eb8,400,0x78,
                             *(uint32_t *)
                              (&globalData_005bdc98 +
-                             ((globalData_005bdd6c - *(int32_t *)(arg1 + 0x20)) - iVal6) * 2),uVal4);
-      QVertex_DrawLine((float)stackI_10,(float)(stackI_8 + 2),0x44029eb8,(float)(stackI_10 + 100),
-                       (float)(stackI_8 + 2),0x44029eb8,0x42400000,0x42c00000,0x42400000,0,
+                             ((globalData_005bdd6c - *(int32_t *)(log + 0x20)) - intValue6) * 2),font);
+      QVertex_DrawLine((float)stackInt_10,(float)(stackInt_8 + 2),0x44029eb8,(float)(stackInt_10 + 100),
+                       (float)(stackInt_8 + 2),0x44029eb8,0x42400000,0x42c00000,0x42400000,0,
                        0x41800000,0,0,0x40040000,0xffffffff);
-      stackI_8 = stackI_8 + 4;
-      iVal6 = iVal6 + 1;
-    } while (iVal6 < globalData_005bdd6c);
+      stackInt_8 = stackInt_8 + 4;
+      intValue6 = intValue6 + 1;
+    } while (intValue6 < globalData_005bdd6c);
   }
   Mem_PopMode();
-  uPtr7 = *(uint32_t **)(arg1 + 8);
-  if ((*uPtr7 != 0) && (uPtr7 != (uint32_t *)0x0)) {
+  uintPtr7 = *(uint32_t **)(log + 8);
+  if ((*uintPtr7 != 0) && (uintPtr7 != (uint32_t *)0x0)) {
     do {
-      ptrVal1 = (int32_t *)*uPtr7;
+      ptrVal1 = (int32_t *)*uintPtr7;
       if (ptrVal1 == (int32_t *)0x0) {
-        uVal5 = 0;
+        uintValue5 = 0;
       }
       else {
-        uVal5 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        uintValue5 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal5;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue5;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      iVal2 = Screen_GetDrawEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)(uint16_t)uPtr7[7]] != (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)(uint16_t)uPtr7[7]])(uPtr7);
+      mode = Screen_GetDrawEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[mode * 0x180 + (uint32_t)(uint16_t)uintPtr7[7]] != (CodePointer *)0x0) {
+        (*(CodePointer *)(&globalData_00a96ae0)[mode * 0x180 + (uint32_t)(uint16_t)uintPtr7[7]])(uintPtr7);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr7 != (uint32_t *)0x0);
+      uintPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr7 != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

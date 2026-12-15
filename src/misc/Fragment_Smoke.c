@@ -3,9 +3,9 @@
  *
  * Name      : Fragment_Smoke
  * Module    : misc
- * Signature : uint32_t Fragment_Smoke(int32_t arg1)
+ * Signature : uint32_t Fragment_Smoke(int32_t filePtr)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,114 +15,114 @@
  */
 #include "misc.h"
 
-uint32_t Fragment_Smoke(int32_t arg1)
+uint32_t Fragment_Smoke(int32_t filePtr)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  double dVal4;
-  float fVal5;
-  double dVal6;
-  uint32_t uVal7;
-  uint32_t uVal8;
-  int32_t iVal9;
-  uint32_t * uPtr10;
-  double * dPtr11;
-  long double fVal12;
-  long double fVal13;
-  double local_58;
-  uint32_t local_50;
-  uint32_t local_44;
-  uint32_t local_40;
-  uint32_t local_3c;
-  double local_38;
-  double local_30;
-  double local_28;
-  double local_20;
-  double local_18;
-  double local_10;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  double doubleValue4;
+  float floatValue5;
+  double doubleValue6;
+  uint32_t random;
+  uint32_t random2;
+  int32_t intValue9;
+  uint32_t * uintPtr10;
+  double * doublePtr11;
+  long double floatValue12;
+  long double floatValue13;
+  double localVar_58;
+  uint32_t localVar_50;
+  uint32_t localVar_44;
+  uint32_t localVar_40;
+  uint32_t localVar_3c;
+  double localVar_38;
+  double localVar_30;
+  double localVar_28;
+  double localVar_20;
+  double localVar_18;
+  double localVar_10;
 
-  fVal1 = *(float *)(arg1 + 0x110) * 27.0;
-  local_44 = 0;
-  local_40 = 0;
-  local_3c = 0;
-  fVal5 = (float)*(int32_t *)(arg1 + 0x100) * 0.5;
-  local_50 = (uint32_t)(int64_t)ROUND(fVal1 * 0.1);
-  uVal8 = local_50;
-  uVal7 = Game_GetRandom();
-  fVal12 = (long double)Random_Float(uVal7);
-  local_50 = (uint32_t)(int64_t)ROUND((fVal12 * (long double)0.2 + (long double)0.8) * (long double)fVal1);
-  if (*(int32_t *)(arg1 + 0x104) == 2) {
-    iVal9 = *(int32_t *)(arg1 + 0xfc);
-    if (fVal5 < (float)iVal9) {
-      uVal7 = Game_GetRandom();
-      fVal12 = (long double)Random_Float(uVal7);
-      uVal7 = Game_GetRandom(0x3f800000,uVal8,local_50);
-      fVal13 = (long double)Random_Float(uVal7);
-      uVal7 = Game_GetRandom((float)(fVal13 * (long double)6.2831855));
-      fVal13 = (long double)Random_Float(uVal7);
-      Particle2D_Add(*(uint32_t *)(arg1 + 0x108),arg1 + 0x20,&local_44,
-                     (float)(fVal12 * (long double)((((float)iVal9 - fVal5) * 0.2) / fVal5)),
-                     (float)(((long double)0.5 - fVal13) * (long double)0.006283186));
+  floatValue1 = *(float *)(filePtr + 0x110) * 27.0;
+  localVar_44 = 0;
+  localVar_40 = 0;
+  localVar_3c = 0;
+  floatValue5 = (float)*(int32_t *)(filePtr + 0x100) * 0.5;
+  localVar_50 = (uint32_t)(int64_t)ROUND(floatValue1 * 0.1);
+  random2 = localVar_50;
+  random = Game_GetRandom();
+  floatValue12 = (long double)Random_Float(random);
+  localVar_50 = (uint32_t)(int64_t)ROUND((floatValue12 * (long double)0.2 + (long double)0.8) * (long double)floatValue1);
+  if (*(int32_t *)(filePtr + 0x104) == 2) {
+    intValue9 = *(int32_t *)(filePtr + 0xfc);
+    if (floatValue5 < (float)intValue9) {
+      random = Game_GetRandom();
+      floatValue12 = (long double)Random_Float(random);
+      random = Game_GetRandom(0x3f800000,random2,localVar_50);
+      floatValue13 = (long double)Random_Float(random);
+      random = Game_GetRandom((float)(floatValue13 * (long double)6.2831855));
+      floatValue13 = (long double)Random_Float(random);
+      Particle2D_Add(*(uint32_t *)(filePtr + 0x108),filePtr + 0x20,&localVar_44,
+                     (float)(floatValue12 * (long double)((((float)intValue9 - floatValue5) * 0.2) / floatValue5)),
+                     (float)(((long double)0.5 - floatValue13) * (long double)0.006283186));
     }
-    iVal9 = *(int32_t *)(arg1 + 0xfc);
-    if ((float)iVal9 < fVal5 * 1.5) {
-      uVal7 = Game_GetRandom();
-      fVal12 = (long double)Random_Float(uVal7);
-      uVal8 = Game_GetRandom(0x3f800000,uVal8,local_50);
-      fVal13 = (long double)Random_Float(uVal8);
-      uVal8 = Game_GetRandom((float)(fVal13 * (long double)6.2831855));
-      fVal13 = (long double)Random_Float(uVal8);
-      Particle2D_Add(*(uint32_t *)(arg1 + 0x10c),arg1 + 0x20,&local_44,
-                     (float)(fVal12 * (long double)(((float)iVal9 / (fVal5 * 1.5)) * 0.2)),
-                     (float)(((long double)0.5 - fVal13) * (long double)0.006283186));
-      return;
+    intValue9 = *(int32_t *)(filePtr + 0xfc);
+    if ((float)intValue9 < floatValue5 * 1.5) {
+      random = Game_GetRandom();
+      floatValue12 = (long double)Random_Float(random);
+      random2 = Game_GetRandom(0x3f800000,random2,localVar_50);
+      floatValue13 = (long double)Random_Float(random2);
+      random2 = Game_GetRandom((float)(floatValue13 * (long double)6.2831855));
+      floatValue13 = (long double)Random_Float(random2);
+      Particle2D_Add(*(uint32_t *)(filePtr + 0x10c),filePtr + 0x20,&localVar_44,
+                     (float)(floatValue12 * (long double)(((float)intValue9 / (floatValue5 * 1.5)) * 0.2)),
+                     (float)(((long double)0.5 - floatValue13) * (long double)0.006283186));
+      return 0;
     }
   }
-  else if ((*(int32_t *)(arg1 + 0x104) == 1) && (fVal5 < (float)*(int32_t *)(arg1 + 0xfc))) {
-    dVal6 = (double)*(float *)(arg1 + 0x110) * 4096.0;
-    local_58 = 0.0;
-    dVal4 = (double)SQRT(*(float *)(arg1 + 0xf8) * *(float *)(arg1 + 0xf8) +
-                         *(float *)(arg1 + 0xf4) * *(float *)(arg1 + 0xf4) +
-                         *(float *)(arg1 + 0xf0) * *(float *)(arg1 + 0xf0));
-    if (dVal4 <= dVal6) {
-      dVal6 = dVal4;
+  else if ((*(int32_t *)(filePtr + 0x104) == 1) && (floatValue5 < (float)*(int32_t *)(filePtr + 0xfc))) {
+    doubleValue6 = (double)*(float *)(filePtr + 0x110) * 4096.0;
+    localVar_58 = 0.0;
+    doubleValue4 = (double)SQRT(*(float *)(filePtr + 0xf8) * *(float *)(filePtr + 0xf8) +
+                         *(float *)(filePtr + 0xf4) * *(float *)(filePtr + 0xf4) +
+                         *(float *)(filePtr + 0xf0) * *(float *)(filePtr + 0xf0));
+    if (doubleValue4 <= doubleValue6) {
+      doubleValue6 = doubleValue4;
     }
     else {
-      dVal6 = dVal4 / dVal6;
+      doubleValue6 = doubleValue4 / doubleValue6;
     }
-    fVal1 = *(float *)(arg1 + 0xf0);
-    fVal2 = *(float *)(arg1 + 0xf4);
-    fVal3 = *(float *)(arg1 + 0xf8);
-    uPtr10 = (uint32_t *)(arg1 + 0x20);
-    dPtr11 = &local_20;
-    for (iVal9 = 6; iVal9 != 0; iVal9 = iVal9 + -1) {
-      *(uint32_t *)dPtr11 = *uPtr10;
-      uPtr10 = uPtr10 + 1;
-      dPtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr11 + 4));
+    floatValue1 = *(float *)(filePtr + 0xf0);
+    floatValue2 = *(float *)(filePtr + 0xf4);
+    floatValue3 = *(float *)(filePtr + 0xf8);
+    uintPtr10 = (uint32_t *)(filePtr + 0x20);
+    doublePtr11 = &localVar_20;
+    for (intValue9 = 6; intValue9 != 0; intValue9 = intValue9 + -1) {
+      *(uint32_t *)doublePtr11 = *uintPtr10;
+      uintPtr10 = uintPtr10 + 1;
+      doublePtr11 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr11 + 4));
     }
-    local_38 = (double)fVal1 * dVal6;
-    local_30 = (double)fVal2 * dVal6;
-    local_28 = (double)fVal3 * dVal6;
-    if (0.0 < dVal4) {
+    localVar_38 = (double)floatValue1 * doubleValue6;
+    localVar_30 = (double)floatValue2 * doubleValue6;
+    localVar_28 = (double)floatValue3 * doubleValue6;
+    if (0.0 < doubleValue4) {
       do {
-        iVal9 = *(int32_t *)(arg1 + 0xfc);
-        uVal7 = Game_GetRandom();
-        fVal12 = (long double)Random_Float(uVal7);
-        uVal7 = Game_GetRandom(0x3f800000,uVal8,local_50);
-        fVal13 = (long double)Random_Float(uVal7);
-        uVal7 = Game_GetRandom((float)(fVal13 * (long double)6.2831855));
-        fVal13 = (long double)Random_Float(uVal7);
-        Particle2D_Add(*(uint32_t *)(arg1 + 0x10c),&local_20,&local_44,
-                       (float)(fVal12 * (long double)((((float)iVal9 - fVal5) * 0.2) / fVal5)),
-                       (float)(((long double)0.5 - fVal13) * (long double)0.006283186));
-        local_20 = local_20 + local_38;
-        local_18 = local_18 + local_30;
-        local_10 = local_10 + local_28;
-        local_58 = dVal6 + local_58;
-      } while (local_58 < dVal4);
-      return;
+        intValue9 = *(int32_t *)(filePtr + 0xfc);
+        random = Game_GetRandom();
+        floatValue12 = (long double)Random_Float(random);
+        random = Game_GetRandom(0x3f800000,random2,localVar_50);
+        floatValue13 = (long double)Random_Float(random);
+        random = Game_GetRandom((float)(floatValue13 * (long double)6.2831855));
+        floatValue13 = (long double)Random_Float(random);
+        Particle2D_Add(*(uint32_t *)(filePtr + 0x10c),&localVar_20,&localVar_44,
+                       (float)(floatValue12 * (long double)((((float)intValue9 - floatValue5) * 0.2) / floatValue5)),
+                       (float)(((long double)0.5 - floatValue13) * (long double)0.006283186));
+        localVar_20 = localVar_20 + localVar_38;
+        localVar_18 = localVar_18 + localVar_30;
+        localVar_10 = localVar_10 + localVar_28;
+        localVar_58 = doubleValue6 + localVar_58;
+      } while (localVar_58 < doubleValue4);
+      return 0;
     }
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : EditCamera_AttachRotation
  * Module    : editcamera
- * Signature : uint32_t EditCamera_AttachRotation(double *arg1, float *arg2, uint32_t arg3)
+ * Signature : uint32_t EditCamera_AttachRotation(double * position, float * rotation, uint32_t target)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,77 +15,77 @@
  */
 #include "editcamera.h"
 
-uint32_t EditCamera_AttachRotation(double *arg1, float *arg2, uint32_t arg3)
+uint32_t EditCamera_AttachRotation(double * position, float * rotation, uint32_t target)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  int32_t iVal4;
-  long double fVal5;
-  long double fVal6;
-  float stackF_90;
-  float stackF_8c;
-  float stackF_88;
-  float stackF_84;
-  float stackF_70;
-  float stackF_6c;
-  double local_58;
-  double stackD_50;
-  double stackD_48;
-  uint32_t local_8;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  int32_t byId;
+  long double floatValue5;
+  long double floatValue6;
+  float stackFloat_90;
+  float stackFloat_8c;
+  float stackFloat_88;
+  float stackFloat_84;
+  float stackFloat_70;
+  float stackFloat_6c;
+  double localVar_58;
+  double stackDouble_50;
+  double stackDouble_48;
+  uint32_t localVar_8;
 
-  iVal4 = Task_FindById(arg3);
-  if (iVal4 == 0) {
-    return;
+  byId = Task_FindById(target);
+  if (byId == 0) {
+    return 0;
   }
-  if (*(int32_t *)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(iVal4 + 0x1c) * 4) == 0) {
-    return;
+  if (*(int32_t *)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(byId + 0x1c) * 4) == 0) {
+    return 0;
   }
-  local_8 = 0;
-  (**(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(iVal4 + 0x1c) * 4))(iVal4,&local_58);
-  fVal5 = (long double)local_58 - (long double)*arg1;
-  stackF_90 = (float)(stackD_50 - arg1[1]);
-  stackF_8c = (float)(stackD_48 - arg1[2]);
-  if (fVal5 == (long double)0.0) {
-    if ((stackF_90 == 0.0) && (stackF_8c == 0.0)) {
-      fVal5 = (long double)1.0;
+  localVar_8 = 0;
+  (**(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(byId + 0x1c) * 4))(byId,&localVar_58);
+  floatValue5 = (long double)localVar_58 - (long double)*position;
+  stackFloat_90 = (float)(stackDouble_50 - position[1]);
+  stackFloat_8c = (float)(stackDouble_48 - position[2]);
+  if (floatValue5 == (long double)0.0) {
+    if ((stackFloat_90 == 0.0) && (stackFloat_8c == 0.0)) {
+      floatValue5 = (long double)1.0;
       goto label_00508743;
     }
-    if ((stackF_90 == 0.0) && (stackF_8c == 0.0)) goto label_00508743;
+    if ((stackFloat_90 == 0.0) && (stackFloat_8c == 0.0)) goto label_00508743;
   }
-  fVal6 = (long double)1.0 /
-          SQRT((long double)stackF_8c * (long double)stackF_8c +
-               (long double)stackF_90 * (long double)stackF_90 + fVal5 * fVal5);
-  fVal5 = fVal5 * fVal6;
-  stackF_90 = (float)((long double)stackF_90 * fVal6);
-  stackF_8c = (float)((long double)stackF_8c * fVal6);
+  floatValue6 = (long double)1.0 /
+          SQRT((long double)stackFloat_8c * (long double)stackFloat_8c +
+               (long double)stackFloat_90 * (long double)stackFloat_90 + floatValue5 * floatValue5);
+  floatValue5 = floatValue5 * floatValue6;
+  stackFloat_90 = (float)((long double)stackFloat_90 * floatValue6);
+  stackFloat_8c = (float)((long double)stackFloat_8c * floatValue6);
 label_00508743:
-  fVal2 = 0.0;
-  stackF_70 = (float)((long double)stackF_90 - (long double)0.0);
-  stackF_6c = (float)-(fVal5 - (long double)0.0);
-  stackF_88 = stackF_6c * stackF_8c - stackF_90 * 0.0;
-  stackF_84 = (float)-((long double)stackF_70 * (long double)stackF_8c - (long double)0.0 * fVal5);
-  fVal1 = (float)((long double)stackF_70 * (long double)stackF_90 - (long double)stackF_6c * fVal5);
-  if ((stackF_70 != 0.0) || (stackF_6c != 0.0)) {
-    fVal2 = 1.0 / SQRT(stackF_70 * stackF_70 + stackF_6c * stackF_6c + 0.0);
-    stackF_70 = stackF_70 * fVal2;
-    stackF_6c = stackF_6c * fVal2;
-    fVal2 = fVal2 * 0.0;
+  floatValue2 = 0.0;
+  stackFloat_70 = (float)((long double)stackFloat_90 - (long double)0.0);
+  stackFloat_6c = (float)-(floatValue5 - (long double)0.0);
+  stackFloat_88 = stackFloat_6c * stackFloat_8c - stackFloat_90 * 0.0;
+  stackFloat_84 = (float)-((long double)stackFloat_70 * (long double)stackFloat_8c - (long double)0.0 * floatValue5);
+  floatValue1 = (float)((long double)stackFloat_70 * (long double)stackFloat_90 - (long double)stackFloat_6c * floatValue5);
+  if ((stackFloat_70 != 0.0) || (stackFloat_6c != 0.0)) {
+    floatValue2 = 1.0 / SQRT(stackFloat_70 * stackFloat_70 + stackFloat_6c * stackFloat_6c + 0.0);
+    stackFloat_70 = stackFloat_70 * floatValue2;
+    stackFloat_6c = stackFloat_6c * floatValue2;
+    floatValue2 = floatValue2 * 0.0;
   }
-  if (((stackF_88 != 0.0) || (stackF_84 != 0.0)) || (fVal1 != 0.0)) {
-    fVal3 = 1.0 / SQRT(fVal1 * fVal1 + stackF_84 * stackF_84 + stackF_88 * stackF_88);
-    stackF_88 = stackF_88 * fVal3;
-    stackF_84 = stackF_84 * fVal3;
-    fVal1 = fVal3 * fVal1;
+  if (((stackFloat_88 != 0.0) || (stackFloat_84 != 0.0)) || (floatValue1 != 0.0)) {
+    floatValue3 = 1.0 / SQRT(floatValue1 * floatValue1 + stackFloat_84 * stackFloat_84 + stackFloat_88 * stackFloat_88);
+    stackFloat_88 = stackFloat_88 * floatValue3;
+    stackFloat_84 = stackFloat_84 * floatValue3;
+    floatValue1 = floatValue3 * floatValue1;
   }
-  arg2[5] = stackF_90;
-  arg2[8] = stackF_8c;
-  *arg2 = stackF_70;
-  arg2[3] = stackF_6c;
-  arg2[6] = fVal2;
-  arg2[1] = stackF_88 * -1.0;
-  arg2[4] = stackF_84 * -1.0;
-  arg2[2] = (float)fVal5;
-  arg2[7] = fVal1 * -1.0;
-  return;
+  rotation[5] = stackFloat_90;
+  rotation[8] = stackFloat_8c;
+  *rotation = stackFloat_70;
+  rotation[3] = stackFloat_6c;
+  rotation[6] = floatValue2;
+  rotation[1] = stackFloat_88 * -1.0;
+  rotation[4] = stackFloat_84 * -1.0;
+  rotation[2] = (float)floatValue5;
+  rotation[7] = floatValue1 * -1.0;
+  return 0;
 }

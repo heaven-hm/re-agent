@@ -17,23 +17,23 @@
 
 uint32_t Script_FreeSymbols(void)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
 
   if (globalData_00a43e88 != 0) {
     SymbolTable_Destroy(globalData_00a43e88);
     globalData_00a43e88 = 0;
   }
-  uPtr3 = (uint32_t *)*globalData_00a43ea0;
-  uPtr2 = globalData_00a43ea0;
-  while (uPtr1 = uPtr3, uPtr1 != (uint32_t *)0x0) {
-    Script_FreeRefBlock(uPtr2);
-    uPtr2 = uPtr1;
-    uPtr3 = (uint32_t *)*uPtr1;
+  uintPtr3 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_00a43ea0));
+  uintPtr2 = globalData_00a43ea0;
+  while (uintPtr1 = uintPtr3, uintPtr1 != (uint32_t *)0x0) {
+    Script_FreeRefBlock(uintPtr2);
+    uintPtr2 = uintPtr1;
+    uintPtr3 = (uint32_t *)*uintPtr1;
   }
   if (globalData_00a43e8c != 0) {
     Warning_Show(string_d_script_symbol_references_not_d_00547714,globalData_00a43e8c);
   }
-  return;
+  return 0;
 }

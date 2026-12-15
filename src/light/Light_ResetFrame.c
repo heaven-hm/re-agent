@@ -20,5 +20,5 @@ uint32_t Light_ResetFrame(void)
   globalData_00b041d0 = 0;
   globalData_00b04260 = 0;
   globalData_00b0425c = 0;
-  return;
+  return 0;
 }

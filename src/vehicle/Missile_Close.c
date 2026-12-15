@@ -21,5 +21,5 @@ uint32_t Missile_Close(void)
 
   QTaskList_Free(globalData_0057bc94);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053bb8c) & 0xFFFFULL))));
-  return;
+  return 0;
 }

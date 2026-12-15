@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_Notify
  * Module    : menu
- * Signature : uint32_t ComputerObject_Notify(int32_t *arg1)
+ * Signature : uint32_t ComputerObject_Notify(int32_t * length)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObject_Notify(int32_t *arg1)
+uint32_t ComputerObject_Notify(int32_t * length)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
+  int32_t intValue1;
+  uint32_t event2;
+  int32_t intValue3;
 
-  iVal3 = 0;
-  if (0 < arg1[1]) {
+  intValue3 = 0;
+  if (0 < length[1]) {
     do {
-      if (*(char *)(*arg1 + iVal3 * 8) == '\x04') {
-        iVal1 = *(int32_t *)(*arg1 + iVal3 * 8 + 4);
-        uVal2 = ComputerObject_GetEvent2();
-        if ((CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)] !=
+      if (*(char *)(*length + intValue3 * 8) == '\x04') {
+        intValue1 = *(int32_t *)(*length + intValue3 * 8 + 4);
+        event2 = ComputerObject_GetEvent2();
+        if ((CodePointer *)(&globalData_00a96ae0)[(event2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)] !=
             (CodePointer *)0x0) {
-          (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
-                    (iVal1,0);
+          (*(CodePointer *)(&globalData_00a96ae0)[(event2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
+                    (intValue1,0);
         }
       }
-      iVal3 = iVal3 + 1;
-    } while (iVal3 < arg1[1]);
+      intValue3 = intValue3 + 1;
+    } while (intValue3 < length[1]);
   }
-  return;
+  return 0;
 }

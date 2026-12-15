@@ -172,5 +172,5 @@ uint32_t Modules_Close(void)
   GameMaterial_Close();
   AIDetection_Shutdown();
   AllTaskTypes_Close();
-  return;
+  return 0;
 }

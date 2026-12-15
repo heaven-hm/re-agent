@@ -3,7 +3,7 @@
  *
  * Name      : Graph_GetNodePos
  * Module    : graph
- * Signature : uint32_t Graph_GetNodePos(double *arg1, int32_t arg2)
+ * Signature : uint32_t Graph_GetNodePos(double * out, int32_t node)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,61 +15,61 @@
  */
 #include "graph.h"
 
-uint32_t Graph_GetNodePos(double *arg1, int32_t arg2)
+uint32_t Graph_GetNodePos(double * out, int32_t node)
 {
-  double dVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  double * dPtr4;
-  uint32_t * uPtr5;
-  double * dPtr6;
-  double local_20;
-  double local_18;
-  double local_10;
+  double doubleValue1;
+  int32_t intValue2;
+  int32_t intValue3;
+  double * doublePtr4;
+  uint32_t * uintPtr5;
+  double * doublePtr6;
+  double localVar_20;
+  double localVar_18;
+  double localVar_10;
 
-  if (*(char *)(*(int32_t *)(arg2 + 0x134) + 100) == '\0') {
-    uPtr5 = (uint32_t *)(arg2 + 8);
-    dPtr4 = arg1;
-    for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-      *(uint32_t *)dPtr4 = *uPtr5;
-      uPtr5 = uPtr5 + 1;
-      dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
+  if (*(char *)(*(int32_t *)(node + 0x134) + 100) == '\0') {
+    uintPtr5 = (uint32_t *)(node + 8);
+    doublePtr4 = out;
+    for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+      *(uint32_t *)doublePtr4 = *uintPtr5;
+      uintPtr5 = uintPtr5 + 1;
+      doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
     }
-    *arg1 = *(double *)(*(int32_t *)(arg2 + 0x134) + 0x20) + *arg1;
-    arg1[1] = *(double *)(*(int32_t *)(arg2 + 0x134) + 0x28) + arg1[1];
-    arg1[2] = *(double *)(*(int32_t *)(arg2 + 0x134) + 0x30) + arg1[2];
-    return;
+    *out = *(double *)(*(int32_t *)(node + 0x134) + 0x20) + *out;
+    out[1] = *(double *)(*(int32_t *)(node + 0x134) + 0x28) + out[1];
+    out[2] = *(double *)(*(int32_t *)(node + 0x134) + 0x30) + out[2];
+    return 0;
   }
-  iVal3 = *(int32_t *)(*(int32_t *)(arg2 + 0x134) + 0x14);
-  uPtr5 = (uint32_t *)(arg2 + 8);
-  dPtr4 = arg1;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *(uint32_t *)dPtr4 = *uPtr5;
-    uPtr5 = uPtr5 + 1;
-    dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
+  intValue3 = *(int32_t *)(*(int32_t *)(node + 0x134) + 0x14);
+  uintPtr5 = (uint32_t *)(node + 8);
+  doublePtr4 = out;
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *(uint32_t *)doublePtr4 = *uintPtr5;
+    uintPtr5 = uintPtr5 + 1;
+    doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
   }
-  *arg1 = *(double *)(*(int32_t *)(arg2 + 0x134) + 0x20) + *arg1;
-  arg1[1] = *(double *)(*(int32_t *)(arg2 + 0x134) + 0x28) + arg1[1];
-  dVal1 = *(double *)(*(int32_t *)(arg2 + 0x134) + 0x30) + arg1[2];
-  arg1[2] = dVal1;
-  local_20 = (double)*(float *)(iVal3 + 0x70) * *arg1 +
-             (double)*(float *)(iVal3 + 0x74) * arg1[1] +
-             (double)*(float *)(iVal3 + 0x78) * dVal1;
-  local_18 = (double)*(float *)(iVal3 + 0x7c) * *arg1 +
-             (double)*(float *)(iVal3 + 0x80) * arg1[1] +
-             (double)*(float *)(iVal3 + 0x84) * dVal1;
-  local_10 = (double)*(float *)(iVal3 + 0x88) * *arg1 +
-             (double)*(float *)(iVal3 + 0x8c) * arg1[1] +
-             (double)*(float *)(iVal3 + 0x90) * dVal1;
-  dPtr4 = &local_20;
-  dPtr6 = arg1;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *(uint32_t *)dPtr6 = *(uint32_t *)dPtr4;
-    dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
-    dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
+  *out = *(double *)(*(int32_t *)(node + 0x134) + 0x20) + *out;
+  out[1] = *(double *)(*(int32_t *)(node + 0x134) + 0x28) + out[1];
+  doubleValue1 = *(double *)(*(int32_t *)(node + 0x134) + 0x30) + out[2];
+  out[2] = doubleValue1;
+  localVar_20 = (double)*(float *)(intValue3 + 0x70) * *out +
+             (double)*(float *)(intValue3 + 0x74) * out[1] +
+             (double)*(float *)(intValue3 + 0x78) * doubleValue1;
+  localVar_18 = (double)*(float *)(intValue3 + 0x7c) * *out +
+             (double)*(float *)(intValue3 + 0x80) * out[1] +
+             (double)*(float *)(intValue3 + 0x84) * doubleValue1;
+  localVar_10 = (double)*(float *)(intValue3 + 0x88) * *out +
+             (double)*(float *)(intValue3 + 0x8c) * out[1] +
+             (double)*(float *)(intValue3 + 0x90) * doubleValue1;
+  doublePtr4 = &localVar_20;
+  doublePtr6 = out;
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *(uint32_t *)doublePtr6 = *(uint32_t *)doublePtr4;
+    doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
+    doublePtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr6 + 4));
   }
-  *arg1 = *(double *)(iVal3 + 0x20) + *arg1;
-  arg1[1] = *(double *)(iVal3 + 0x28) + arg1[1];
-  arg1[2] = *(double *)(iVal3 + 0x30) + arg1[2];
-  return;
+  *out = *(double *)(intValue3 + 0x20) + *out;
+  out[1] = *(double *)(intValue3 + 0x28) + out[1];
+  out[2] = *(double *)(intValue3 + 0x30) + out[2];
+  return 0;
 }

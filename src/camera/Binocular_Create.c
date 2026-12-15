@@ -3,7 +3,7 @@
  *
  * Name      : Binocular_Create
  * Module    : camera
- * Signature : uint32_t Binocular_Create(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Binocular_Create(int32_t valueB, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "camera.h"
 
-uint32_t Binocular_Create(int32_t arg1, uint32_t arg2)
+uint32_t Binocular_Create(int32_t valueB, uint32_t arg)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
+  uint32_t type;
+  uint32_t uintValue2;
 
-  uVal1 = Gun_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[uVal1 & 0xffff])(arg1,arg2);
-  Game_DataSymbolLoad(arg1 + 0x104,string_WEAPON_ID_BINOCULARS_00538e40);
-  *(uint32_t *)(arg1 + 0x1b0) = 0;
-  *(uint32_t *)(arg1 + 0x1b4) = 0;
-  *(uint32_t *)(arg1 + 0x1b8) = 0;
-  *(uint32_t *)(arg1 + 0x1bc) = 0;
-  uVal2 = BinocularOverlay_New(arg1);
-  uVal2 = TaskRef_Add(uVal2);
-  *(uint32_t *)(arg1 + 0x1c4) = 0;
-  *(uint32_t *)(arg1 + 0x1c0) = uVal2;
-  return;
+  type = Gun_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(valueB,arg);
+  Game_DataSymbolLoad(valueB + 0x104,string_WEAPON_ID_BINOCULARS_00538e40);
+  *(uint32_t *)(valueB + 0x1b0) = 0;
+  *(uint32_t *)(valueB + 0x1b4) = 0;
+  *(uint32_t *)(valueB + 0x1b8) = 0;
+  *(uint32_t *)(valueB + 0x1bc) = 0;
+  uintValue2 = BinocularOverlay_New(valueB);
+  uintValue2 = TaskRef_Add(uintValue2);
+  *(uint32_t *)(valueB + 0x1c4) = 0;
+  *(uint32_t *)(valueB + 0x1c0) = uintValue2;
+  return 0;
 }

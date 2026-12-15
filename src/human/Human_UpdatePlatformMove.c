@@ -3,7 +3,7 @@
  *
  * Name      : Human_UpdatePlatformMove
  * Module    : human
- * Signature : uint32_t Human_UpdatePlatformMove(int32_t arg1)
+ * Signature : uint32_t Human_UpdatePlatformMove(int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,76 +15,76 @@
  */
 #include "human.h"
 
-uint32_t Human_UpdatePlatformMove(int32_t arg1)
+uint32_t Human_UpdatePlatformMove(int32_t human)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  float * fPtr3;
-  float * fPtr4;
-  long double fVal5;
-  double * local_54;
-  float * stackFPtr_50;
-  double * stackDPtr_4c;
-  double stackD_40;
-  double stackD_38;
-  double stackD_28;
-  double stackD_20;
-  double stackD_10;
-  double stackD_8;
+  int32_t intValue1;
+  uint32_t event14;
+  float * floatPtr3;
+  float * floatPtr4;
+  long double floatValue5;
+  double * localVar_54;
+  float * stackFloatPtr_50;
+  double * stackDoublePtr_4c;
+  double stackDouble_40;
+  double stackDouble_38;
+  double stackDouble_28;
+  double stackDouble_20;
+  double stackDouble_10;
+  double stackDouble_8;
 
-  iVal1 = *(int32_t *)(arg1 + 0x76c);
-  *(uint32_t *)(arg1 + 0x760) = 0;
-  *(uint32_t *)(arg1 + 0x75c) = 0;
-  *(uint32_t *)(arg1 + 0x728) = 0;
-  *(uint32_t *)(arg1 + 0x72c) = 0;
-  *(uint32_t *)(arg1 + 0x730) = 0;
-  *(float *)(arg1 + 0x734) = 0.0;
-  *(uint32_t *)(arg1 + 0x738) = 0;
-  *(uint32_t *)(arg1 + 0x73c) = 0;
-  *(uint32_t *)(arg1 + 0x740) = 0;
-  *(uint32_t *)(arg1 + 0x744) = 0;
-  *(uint32_t *)(arg1 + 0x748) = 0;
-  *(uint32_t *)(arg1 + 0x74c) = 0;
-  *(uint32_t *)(arg1 + 0x750) = 0;
-  *(uint32_t *)(arg1 + 0x754) = 0;
-  *(uint32_t *)(arg1 + 0x758) = 0;
-  *(uint32_t *)(arg1 + 0x764) = 0;
-  if ((iVal1 == 0) && (iVal1 = Human_GetGround(arg1), iVal1 == 0)) {
-    return;
+  intValue1 = *(int32_t *)(human + 0x76c);
+  *(uint32_t *)(human + 0x760) = 0;
+  *(uint32_t *)(human + 0x75c) = 0;
+  *(uint32_t *)(human + 0x728) = 0;
+  *(uint32_t *)(human + 0x72c) = 0;
+  *(uint32_t *)(human + 0x730) = 0;
+  *(float *)(human + 0x734) = 0.0;
+  *(uint32_t *)(human + 0x738) = 0;
+  *(uint32_t *)(human + 0x73c) = 0;
+  *(uint32_t *)(human + 0x740) = 0;
+  *(uint32_t *)(human + 0x744) = 0;
+  *(uint32_t *)(human + 0x748) = 0;
+  *(uint32_t *)(human + 0x74c) = 0;
+  *(uint32_t *)(human + 0x750) = 0;
+  *(uint32_t *)(human + 0x754) = 0;
+  *(uint32_t *)(human + 0x758) = 0;
+  *(uint32_t *)(human + 0x764) = 0;
+  if ((intValue1 == 0) && (intValue1 = Human_GetGround(human), intValue1 == 0)) {
+    return 0;
   }
-  uVal2 = Game_GetEvent14();
-  if ((&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)] != 0) {
-    uVal2 = Game_GetEvent14();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
-              (iVal1,&local_54);
-    if (local_54 != (double *)0x0) {
-      fVal5 = (long double)*local_54 - (long double)*(double *)(arg1 + 0x20);
-      stackD_40 = local_54[1] - *(double *)(arg1 + 0x28);
-      stackD_38 = local_54[2] - *(double *)(arg1 + 0x30);
-      stackD_10 = (double)((long double)stackFPtr_50[3] * fVal5 +
-                          (long double)stackFPtr_50[4] * (long double)stackD_40 +
-                          (long double)stackFPtr_50[5] * (long double)stackD_38);
-      stackD_8 = (double)((long double)stackFPtr_50[6] * fVal5 +
-                         (long double)stackFPtr_50[7] * (long double)stackD_40 +
-                         (long double)stackFPtr_50[8] * (long double)stackD_38);
-      stackD_28 = (stackD_40 - stackD_10) + stackDPtr_4c[1];
-      stackD_20 = (stackD_38 - stackD_8) + stackDPtr_4c[2];
-      *(float *)(arg1 + 0x728) =
-           (float)((fVal5 - ((long double)*stackFPtr_50 * fVal5 +
-                            (long double)stackFPtr_50[1] * (long double)stackD_40 +
-                            (long double)stackFPtr_50[2] * (long double)stackD_38)) + (long double)*stackDPtr_4c);
-      *(float *)(arg1 + 0x72c) = (float)stackD_28;
-      *(float *)(arg1 + 0x730) = (float)stackD_20;
-      fPtr3 = stackFPtr_50;
-      fPtr4 = (float *)(arg1 + 0x734);
-      for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
-        *fPtr4 = *fPtr3;
-        fPtr3 = fPtr3 + 1;
-        fPtr4 = fPtr4 + 1;
+  event14 = Game_GetEvent14();
+  if ((&globalData_00a96ae0)[(event14 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)] != 0) {
+    event14 = Game_GetEvent14();
+    (*(CodePointer *)(&globalData_00a96ae0)[(event14 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
+              (intValue1,&localVar_54);
+    if (localVar_54 != (double *)0x0) {
+      floatValue5 = (long double)*localVar_54 - (long double)*(double *)(human + 0x20);
+      stackDouble_40 = localVar_54[1] - *(double *)(human + 0x28);
+      stackDouble_38 = localVar_54[2] - *(double *)(human + 0x30);
+      stackDouble_10 = (double)((long double)stackFloatPtr_50[3] * floatValue5 +
+                          (long double)stackFloatPtr_50[4] * (long double)stackDouble_40 +
+                          (long double)stackFloatPtr_50[5] * (long double)stackDouble_38);
+      stackDouble_8 = (double)((long double)stackFloatPtr_50[6] * floatValue5 +
+                         (long double)stackFloatPtr_50[7] * (long double)stackDouble_40 +
+                         (long double)stackFloatPtr_50[8] * (long double)stackDouble_38);
+      stackDouble_28 = (stackDouble_40 - stackDouble_10) + stackDoublePtr_4c[1];
+      stackDouble_20 = (stackDouble_38 - stackDouble_8) + stackDoublePtr_4c[2];
+      *(float *)(human + 0x728) =
+           (float)((floatValue5 - ((long double)*stackFloatPtr_50 * floatValue5 +
+                            (long double)stackFloatPtr_50[1] * (long double)stackDouble_40 +
+                            (long double)stackFloatPtr_50[2] * (long double)stackDouble_38)) + (long double)*stackDoublePtr_4c);
+      *(float *)(human + 0x72c) = (float)stackDouble_28;
+      *(float *)(human + 0x730) = (float)stackDouble_20;
+      floatPtr3 = stackFloatPtr_50;
+      floatPtr4 = (float *)(human + 0x734);
+      for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 + -1) {
+        *floatPtr4 = *floatPtr3;
+        floatPtr3 = floatPtr3 + 1;
+        floatPtr4 = floatPtr4 + 1;
       }
-      Mat33_ToEulerAngles(stackFPtr_50,(uint32_t *)(arg1 + 0x75c),arg1 + 0x760,
-                          (uint32_t *)(arg1 + 0x764));
+      Matrix_GetEuler(stackFloatPtr_50,(uint32_t *)(human + 0x75c),human + 0x760,
+                          (uint32_t *)(human + 0x764));
     }
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : TransContext_Select
  * Module    : render
- * Signature : uint32_t TransContext_Select(uint32_t *arg1)
+ * Signature : uint32_t TransContext_Select(uint32_t * context)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "render.h"
 
-uint32_t TransContext_Select(uint32_t *arg1)
+uint32_t TransContext_Select(uint32_t * context)
 {
-  CodePointer * cPtr1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
+  CodePointer * charPtr1;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
 
-  uPtr3 = arg1;
-  cPtr1 = (CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_006e5ba4]);
-  arg1 = &globalData_00bcaae0;
-  uPtr4 = &globalData_00bcaae0;
-  for (iVal2 = 0x2a; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr4 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr4 = uPtr4 + 1;
+  uintPtr3 = context;
+  charPtr1 = (CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_006e5ba4]);
+  context = &globalData_00bcaae0;
+  uintPtr4 = &globalData_00bcaae0;
+  for (intValue2 = 0x2a; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr4 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  if (cPtr1 != (CodePointer *)0x0) {
-    (*cPtr1)(&arg1);
+  if (charPtr1 != (CodePointer *)0x0) {
+    (*charPtr1)(&context);
   }
   globalData_006e5bb0 = 1;
   globalData_006e5bb4 = globalData_006e5bb4 + 1;
-  return;
+  return 0;
 }

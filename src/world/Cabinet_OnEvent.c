@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_OnEvent
  * Module    : world
- * Signature : uint32_t Cabinet_OnEvent(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t Cabinet_OnEvent(int32_t param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "world.h"
 
-uint32_t Cabinet_OnEvent(int32_t arg1, int32_t arg2)
+uint32_t Cabinet_OnEvent(int32_t param1, int32_t param2)
 {
-  float fVal1;
-  double stackD_30;
-  double stackD_28;
-  double stackD_20;
-  double stackD_18;
-  double stackD_10;
-  double stackD_8;
+  float floatValue1;
+  double stackDouble_30;
+  double stackDouble_28;
+  double stackDouble_20;
+  double stackDouble_18;
+  double stackDouble_10;
+  double stackDouble_8;
 
-  Model_GetPoint(&stackD_30,arg1,0);
-  stackD_30 = stackD_30 + *(double *)(arg1 + 0x20);
-  stackD_28 = stackD_28 + *(double *)(arg1 + 0x28);
-  stackD_20 = stackD_20 + *(double *)(arg1 + 0x30);
-  stackD_18 = *(double *)(arg2 + 8) - stackD_30;
-  stackD_10 = *(double *)(arg2 + 0x10) - stackD_28;
-  stackD_8 = *(double *)(arg2 + 0x18) - stackD_20;
-  fVal1 = *(float *)(arg1 + 0x70) * (float)stackD_18 +
-          *(float *)(arg1 + 0x7c) * (float)stackD_10 +
-          *(float *)(arg1 + 0x88) * (float)stackD_8;
-  if (0.0 < *(float *)(arg1 + 0x74) * (float)stackD_18 +
-            *(float *)(arg1 + 0x80) * (float)stackD_10 +
-            *(float *)(arg1 + 0x8c) * (float)stackD_8) {
-    if (fVal1 < 0.0) {
-      fVal1 = -fVal1;
+  Model_GetPoint(&stackDouble_30,param1,0);
+  stackDouble_30 = stackDouble_30 + *(double *)(param1 + 0x20);
+  stackDouble_28 = stackDouble_28 + *(double *)(param1 + 0x28);
+  stackDouble_20 = stackDouble_20 + *(double *)(param1 + 0x30);
+  stackDouble_18 = *(double *)(param2 + 8) - stackDouble_30;
+  stackDouble_10 = *(double *)(param2 + 0x10) - stackDouble_28;
+  stackDouble_8 = *(double *)(param2 + 0x18) - stackDouble_20;
+  floatValue1 = *(float *)(param1 + 0x70) * (float)stackDouble_18 +
+          *(float *)(param1 + 0x7c) * (float)stackDouble_10 +
+          *(float *)(param1 + 0x88) * (float)stackDouble_8;
+  if (0.0 < *(float *)(param1 + 0x74) * (float)stackDouble_18 +
+            *(float *)(param1 + 0x80) * (float)stackDouble_10 +
+            *(float *)(param1 + 0x8c) * (float)stackDouble_8) {
+    if (floatValue1 < 0.0) {
+      floatValue1 = -floatValue1;
     }
-    if (fVal1 < 3072.0) {
-      UseQuery_Consider(arg2,arg1,&stackD_30);
-      return;
+    if (floatValue1 < 3072.0) {
+      UseQuery_Consider(param2,param1,&stackDouble_30);
+      return 0;
     }
   }
-  return;
+  return 0;
 }

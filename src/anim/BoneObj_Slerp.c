@@ -3,9 +3,9 @@
  *
  * Name      : BoneObj_Slerp
  * Module    : anim
- * Signature : uint32_t BoneObj_Slerp(float *arg1, float *arg2, float *arg3, double arg4)
+ * Signature : uint32_t BoneObj_Slerp(float * out, float * valueA, float * valueB, double timeValue)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,76 +15,76 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_Slerp(float *arg1, float *arg2, float *arg3, double arg4)
+uint32_t BoneObj_Slerp(float * out, float * valueA, float * valueB, double timeValue)
 {
-  int32_t iVal1;
-  float * fPtr2;
-  float * fPtr3;
-  float * fPtr4;
-  long double fVal5;
-  long double fVal6;
-  int32_t local_18;
-  float local_14 [4];
-  float local_4;
+  int32_t intValue1;
+  float * floatPtr2;
+  float * floatPtr3;
+  float * floatPtr4;
+  long double floatValue5;
+  long double floatValue6;
+  int32_t localVar_18;
+  float localVar_14 [4];
+  float localVar_4;
 
-  fPtr2 = arg3;
-  fPtr3 = arg2;
-  if (arg4 <= 0.001) {
-    for (iVal1 = 5; iVal1 != 0; iVal1 = iVal1 + -1) {
-      *arg1 = *arg3;
-      arg3 = arg3 + 1;
-      arg1 = arg1 + 1;
+  floatPtr2 = valueB;
+  floatPtr3 = valueA;
+  if (timeValue <= 0.001) {
+    for (intValue1 = 5; intValue1 != 0; intValue1 = intValue1 + -1) {
+      *out = *valueB;
+      valueB = valueB + 1;
+      out = out + 1;
     }
-    return;
+    return 0;
   }
-  if (arg4 < 0.999) {
-    local_18 = 0;
-    Quat_SlerpPrepare(&local_18,&arg3,&arg2,arg2,arg3);
-    if (local_18 == 0) {
-      fPtr4 = local_14;
-      for (iVal1 = 5; iVal1 != 0; iVal1 = iVal1 + -1) {
-        *fPtr4 = *fPtr2;
-        fPtr2 = fPtr2 + 1;
-        fPtr4 = fPtr4 + 1;
+  if (timeValue < 0.999) {
+    localVar_18 = 0;
+    Quat_SlerpPrepare(&localVar_18,&valueB,&valueA,valueA,valueB);
+    if (localVar_18 == 0) {
+      floatPtr4 = localVar_14;
+      for (intValue1 = 5; intValue1 != 0; intValue1 = intValue1 + -1) {
+        *floatPtr4 = *floatPtr2;
+        floatPtr2 = floatPtr2 + 1;
+        floatPtr4 = floatPtr4 + 1;
       }
     }
     else {
-      local_14[0] = -*fPtr2;
-      local_14[1] = -fPtr2[1];
-      local_14[2] = -fPtr2[2];
-      local_4 = fPtr2[4];
-      local_14[3] = -fPtr2[3];
+      localVar_14[0] = -*floatPtr2;
+      localVar_14[1] = -floatPtr2[1];
+      localVar_14[2] = -floatPtr2[2];
+      localVar_4 = floatPtr2[4];
+      localVar_14[3] = -floatPtr2[3];
     }
-    arg4 = 1.0 - arg4;
-    if (igi_pointer_float(arg3) == 0.0) {
-      for (iVal1 = 5; iVal1 != 0; iVal1 = iVal1 + -1) {
-        *arg1 = *fPtr3;
-        fPtr3 = fPtr3 + 1;
-        arg1 = arg1 + 1;
+    timeValue = 1.0 - timeValue;
+    if (igi_pointer_float(valueB) == 0.0) {
+      for (intValue1 = 5; intValue1 != 0; intValue1 = intValue1 + -1) {
+        *out = *floatPtr3;
+        floatPtr3 = floatPtr3 + 1;
+        out = out + 1;
       }
-      return;
+      return 0;
     }
-    if (0.01 <= igi_pointer_float(arg3)) {
-      fVal5 = (long double)fsin((long double)igi_pointer_float(arg3) - (long double)(arg4 * igi_pointer_float(arg3)));
-      fVal5 = fVal5 * (long double)igi_pointer_float(arg2);
-      fVal6 = (long double)fsin((long double)(arg4 * igi_pointer_float(arg3)));
-      fVal6 = fVal6 * (long double)igi_pointer_float(arg2);
+    if (0.01 <= igi_pointer_float(valueB)) {
+      floatValue5 = (long double)fsin((long double)igi_pointer_float(valueB) - (long double)(timeValue * igi_pointer_float(valueB)));
+      floatValue5 = floatValue5 * (long double)igi_pointer_float(valueA);
+      floatValue6 = (long double)fsin((long double)(timeValue * igi_pointer_float(valueB)));
+      floatValue6 = floatValue6 * (long double)igi_pointer_float(valueA);
     }
     else {
-      fVal5 = (long double)1.0 - (long double)arg4;
-      fVal6 = (long double)arg4;
+      floatValue5 = (long double)1.0 - (long double)timeValue;
+      floatValue6 = (long double)timeValue;
     }
-    *arg1 = (float)(fVal6 * (long double)local_14[0] + fVal5 * (long double)*fPtr3);
-    arg1[1] = (float)(fVal6 * (long double)local_14[1] + fVal5 * (long double)fPtr3[1]);
-    arg1[2] = (float)(fVal6 * (long double)local_14[2] + fVal5 * (long double)fPtr3[2]);
-    arg1[3] = (float)(fVal6 * (long double)local_14[3] + fVal5 * (long double)fPtr3[3]);
-    arg1[4] = (float)((int32_t)fPtr3[4] + 1 + (int32_t)local_4);
-    return;
+    *out = (float)(floatValue6 * (long double)localVar_14[0] + floatValue5 * (long double)*floatPtr3);
+    out[1] = (float)(floatValue6 * (long double)localVar_14[1] + floatValue5 * (long double)floatPtr3[1]);
+    out[2] = (float)(floatValue6 * (long double)localVar_14[2] + floatValue5 * (long double)floatPtr3[2]);
+    out[3] = (float)(floatValue6 * (long double)localVar_14[3] + floatValue5 * (long double)floatPtr3[3]);
+    out[4] = (float)((int32_t)floatPtr3[4] + 1 + (int32_t)localVar_4);
+    return 0;
   }
-  for (iVal1 = 5; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg1 = *arg2;
-    arg2 = arg2 + 1;
-    arg1 = arg1 + 1;
+  for (intValue1 = 5; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *out = *valueA;
+    valueA = valueA + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

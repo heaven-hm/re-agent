@@ -3,7 +3,7 @@
  *
  * Name      : TransContext_Queue
  * Module    : render
- * Signature : uint32_t TransContext_Queue(uint32_t *arg1)
+ * Signature : uint32_t TransContext_Queue(uint32_t * context)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "render.h"
 
-uint32_t TransContext_Queue(uint32_t *arg1)
+uint32_t TransContext_Queue(uint32_t * context)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
+  int32_t alloc;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
 
-  iVal1 = Frame_Alloc(0xb8);
-  *(uint32_t *)(iVal1 + 4) = globalData_00543a68;
-  uPtr3 = (uint32_t *)(iVal1 + 0x10);
-  for (iVal2 = 0x2a; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr3 = *arg1;
-    arg1 = arg1 + 1;
-    uPtr3 = uPtr3 + 1;
+  alloc = Frame_Alloc(0xb8);
+  *((uint32_t *)igi_ptr((uintptr_t)((alloc + 4)))) = globalData_00543a68;
+  uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)((alloc + 0x10))));
+  for (intValue2 = 0x2a; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr3 = *context;
+    context = context + 1;
+    uintPtr3 = uintPtr3 + 1;
   }
-  RenderQueue_Add(globalData_00bcabe0 + -1,iVal1);
-  return;
+  RenderQueue_Add(globalData_00bcabe0 + -1,alloc);
+  return 0;
 }

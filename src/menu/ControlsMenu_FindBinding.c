@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_FindBinding
  * Module    : menu
- * Signature : int32_t ControlsMenu_FindBinding(uint32_t arg1)
+ * Signature : int32_t ControlsMenu_FindBinding(uint32_t action)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "menu.h"
 
-int32_t ControlsMenu_FindBinding(uint32_t arg1)
+int32_t ControlsMenu_FindBinding(uint32_t action)
 {
-  int32_t iVal1;
+  int32_t keyCount;
   int32_t * ptrVal2;
-  int32_t iVal3;
-  int32_t local_4;
+  int32_t intValue3;
+  int32_t localVar_4;
 
-  iVal1 = Profile_GetKeyCount();
+  keyCount = Profile_GetKeyCount();
   ptrVal2 = (int32_t *)Profile_GetKeys();
-  Config_GetAction(arg1,&local_4,0);
-  iVal3 = 0;
-  if (0 < iVal1) {
+  Config_GetAction(action,&localVar_4,0);
+  intValue3 = 0;
+  if (0 < keyCount) {
     do {
-      if (*ptrVal2 == local_4) {
-        return iVal3;
+      if (*ptrVal2 == localVar_4) {
+        return intValue3;
       }
       ptrVal2 = ptrVal2 + 3;
-      iVal3 = iVal3 + 1;
-    } while (iVal3 < iVal1);
+      intValue3 = intValue3 + 1;
+    } while (intValue3 < keyCount);
   }
   return -1;
 }

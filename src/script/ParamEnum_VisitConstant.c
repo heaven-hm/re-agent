@@ -3,7 +3,7 @@
  *
  * Name      : ParamEnum_VisitConstant
  * Module    : script
- * Signature : uint32_t ParamEnum_VisitConstant(uint32_t arg1, int32_t *arg2, int32_t arg3)
+ * Signature : uint32_t ParamEnum_VisitConstant(uint32_t name, int32_t * sym, int32_t vector)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "script.h"
 
-uint32_t ParamEnum_VisitConstant(uint32_t arg1, int32_t *arg2, int32_t arg3)
+uint32_t ParamEnum_VisitConstant(uint32_t name, int32_t * sym, int32_t vector)
 {
-  uint32_t stackU_c;
-  uint32_t stackU_8;
-  uint32_t * stackUPtr_4;
+  uint32_t stackUint_c;
+  uint32_t stackUint_8;
+  uint32_t * stackUintPtr_4;
 
-  if ((*arg2 == 2) && (arg2[1] == 1)) {
-    arg2 = (int32_t *)arg2[6];
-    stackU_c = Param_Int32();
-    stackUPtr_4 = &arg2;
-    stackU_8 = arg1;
-    (**(CodePointer **)(arg3 + 4))(arg3,&stackU_c);
+  if ((*sym == 2) && (sym[1] == 1)) {
+    sym = (int32_t *)sym[6];
+    stackUint_c = Param_Int32();
+    stackUintPtr_4 = &sym;
+    stackUint_8 = name;
+    (**(CodePointer **)(vector + 4))(vector,&stackUint_c);
   }
-  return;
+  return 0;
 }

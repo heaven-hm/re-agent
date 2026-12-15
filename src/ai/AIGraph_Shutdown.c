@@ -19,15 +19,15 @@ uint32_t AIGraph_Shutdown(void)
 {
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
-  uint16_t uVal1;
+  uint16_t uintValue1;
 
   NodeCriteria_Unregister(globalData_00a7b2d8 | globalData_00a7b2d4 | globalData_00a7b2d0);
   QTaskList_Free(globalData_00a7b2cc);
-  uVal1 = extraOutVar;
+  uintValue1 = extraOutVar;
   if (globalData_0054e83e != -1) {
     TaskEvent_Free(globalData_0054e83e);
-    uVal1 = extraOutVar00;
+    uintValue1 = extraOutVar00;
   }
-  TaskType_Free(((uint32_t)(((uint64_t)(uVal1) << 16) | ((uint64_t)(globalData_0054e83c) & 0xFFFFULL))));
-  return;
+  TaskType_Free(((uint32_t)(((uint64_t)(uintValue1) << 16) | ((uint64_t)(globalData_0054e83c) & 0xFFFFULL))));
+  return 0;
 }

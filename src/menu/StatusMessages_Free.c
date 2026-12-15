@@ -18,5 +18,5 @@
 uint32_t StatusMessages_Free(void)
 {
   Resource_Flush(globalData_005c8a40);
-  return;
+  return 0;
 }

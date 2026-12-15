@@ -3,7 +3,7 @@
  *
  * Name      : Vec3d_Distance
  * Module    : core
- * Signature : long double Vec3d_Distance(double *arg1, double *arg2)
+ * Signature : long double Vec3d_Distance(double * valueA, double * valueB)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "core.h"
 
-long double Vec3d_Distance(double *arg1, double *arg2)
+long double Vec3d_Distance(double * valueA, double * valueB)
 {
-  return SQRT(((long double)*arg1 - (long double)*arg2) * ((long double)*arg1 - (long double)*arg2) +
-              ((long double)arg1[1] - (long double)arg2[1]) *
-              ((long double)arg1[1] - (long double)arg2[1]) +
-              ((long double)arg1[2] - (long double)arg2[2]) *
-              ((long double)arg1[2] - (long double)arg2[2]));
+  return SQRT(((long double)*valueA - (long double)*valueB) * ((long double)*valueA - (long double)*valueB) +
+              ((long double)valueA[1] - (long double)valueB[1]) *
+              ((long double)valueA[1] - (long double)valueB[1]) +
+              ((long double)valueA[2] - (long double)valueB[2]) *
+              ((long double)valueA[2] - (long double)valueB[2]));
 }

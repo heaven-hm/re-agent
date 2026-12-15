@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_GetString
  * Module    : qtask
- * Signature : int32_t Qvm_GetString(int32_t arg1, int32_t arg2)
+ * Signature : int32_t Qvm_GetString(int32_t task, int32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "qtask.h"
 
-int32_t Qvm_GetString(int32_t arg1, int32_t arg2)
+int32_t Qvm_GetString(int32_t task, int32_t index)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  if ((arg2 < *(int32_t *)(arg1 + 8)) &&
-     (iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0x10) + arg2 * 4), iVal1 < *(int32_t *)(arg1 + 0xc))) {
-    return *(int32_t *)(arg1 + 0x14) + iVal1;
+  if ((index < *(int32_t *)(task + 8)) &&
+     (intValue1 = *(int32_t *)(*(int32_t *)(task + 0x10) + index * 4), intValue1 < *(int32_t *)(task + 0xc))) {
+    return *(int32_t *)(task + 0x14) + intValue1;
   }
   return 0;
 }

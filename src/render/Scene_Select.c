@@ -3,7 +3,7 @@
  *
  * Name      : Scene_Select
  * Module    : render
- * Signature : uint32_t Scene_Select(uint32_t *arg1, int32_t arg2)
+ * Signature : uint32_t Scene_Select(uint32_t * text, int32_t add)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "render.h"
 
-uint32_t Scene_Select(uint32_t *arg1, int32_t arg2)
+uint32_t Scene_Select(uint32_t * text, int32_t add)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
 
   globalData_00684110 = globalData_00684110 + 1;
-  uPtr2 = arg1;
-  uPtr3 = &globalData_00bcaba0;
-  for (iVal1 = 0x13; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr3 = *uPtr2;
-    uPtr2 = uPtr2 + 1;
-    uPtr3 = uPtr3 + 1;
+  uintPtr2 = text;
+  uintPtr3 = &globalData_00bcaba0;
+  for (intValue1 = 0x13; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr3 = *uintPtr2;
+    uintPtr2 = uintPtr2 + 1;
+    uintPtr3 = uintPtr3 + 1;
   }
-  if (arg2 != 0) {
-    arg1[1] = 0;
-    *arg1 = 0;
-    List_AddTail(&globalData_00684100,arg1);
+  if (add != 0) {
+    text[1] = 0;
+    *text = 0;
+    List_AddTail(&globalData_00684100,text);
   }
-  return;
+  return 0;
 }

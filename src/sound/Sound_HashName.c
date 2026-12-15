@@ -3,7 +3,7 @@
  *
  * Name      : Sound_HashName
  * Module    : sound
- * Signature : int32_t Sound_HashName(char *arg1)
+ * Signature : int32_t Sound_HashName(char * key)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "sound.h"
 
-int32_t Sound_HashName(char *arg1)
+int32_t Sound_HashName(char * key)
 {
-  char * cPtr1;
-  char cVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
+  char * charPtr1;
+  char charValue2;
+  int32_t intValue3;
+  uint32_t uintValue4;
 
-  iVal3 = 0;
-  uVal4 = 1;
-  cVal2 = *arg1;
-  while (cVal2 != '\0') {
-    if (('`' < cVal2) && (cVal2 < '{')) {
-      *arg1 = cVal2 + -0x20;
+  intValue3 = 0;
+  uintValue4 = 1;
+  charValue2 = *key;
+  while (charValue2 != '\0') {
+    if (('`' < charValue2) && (charValue2 < '{')) {
+      *key = charValue2 + -0x20;
     }
-    iVal3 = iVal3 + (int32_t)*arg1 * uVal4;
-    cPtr1 = arg1 + 1;
-    arg1 = arg1 + 1;
-    uVal4 = uVal4 + 0x13d & 0xffff;
-    cVal2 = *cPtr1;
+    intValue3 = intValue3 + (int32_t)*key * uintValue4;
+    charPtr1 = key + 1;
+    key = key + 1;
+    uintValue4 = uintValue4 + 0x13d & 0xffff;
+    charValue2 = *charPtr1;
   }
-  return iVal3;
+  return intValue3;
 }

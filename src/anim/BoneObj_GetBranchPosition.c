@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetBranchPosition
  * Module    : anim
- * Signature : uint32_t BoneObj_GetBranchPosition(uint32_t arg1, uint32_t arg2, int32_t *arg3)
+ * Signature : uint32_t BoneObj_GetBranchPosition(uint32_t position, uint32_t delta, int32_t * barrel)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_GetBranchPosition(uint32_t arg1, uint32_t arg2, int32_t *arg3)
+uint32_t BoneObj_GetBranchPosition(uint32_t position, uint32_t delta, int32_t * barrel)
 {
-  CodePointer * cPtr1;
-  uint32_t uVal2;
+  CodePointer * charPtr1;
+  uint32_t motion;
 
-  uVal2 = 0;
-  if (*arg3 == 1) {
-    cPtr1 = *(CodePointer **)arg3[1];
-    if (cPtr1 != (CodePointer *)0x0) {
-      uVal2 = (*cPtr1)(arg1,arg2,((uint32_t *)arg3[1])[4]);
-      return uVal2;
+  motion = 0;
+  if (*barrel == 1) {
+    charPtr1 = *(CodePointer **)barrel[1];
+    if (charPtr1 != (CodePointer *)0x0) {
+      motion = (*charPtr1)(position,delta,((uint32_t *)barrel[1])[4]);
+      return motion;
     }
   }
-  else if (*arg3 == 0) {
-    uVal2 = BoneBlend_GetMotion(arg1,arg2,arg3[1]);
+  else if (*barrel == 0) {
+    motion = BoneBlend_GetMotion(position,delta,barrel[1]);
   }
-  return uVal2;
+  return motion;
 }

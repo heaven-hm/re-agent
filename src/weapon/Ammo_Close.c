@@ -19,5 +19,5 @@ uint32_t Ammo_Close(void)
 {
   ParamEnum_Free(&globalData_005c10f0);
   TaskEvent_Free(globalData_005c10e8);
-  return;
+  return 0;
 }

@@ -18,5 +18,5 @@
 uint32_t SortRender_Shutdown(void)
 {
   Primitive_Unregister(globalData_00943e48);
-  return;
+  return 0;
 }

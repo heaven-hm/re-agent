@@ -3,7 +3,7 @@
  *
  * Name      : Graph_EdgePoint
  * Module    : graph
- * Signature : uint32_t Graph_EdgePoint(double *arg1, int32_t arg2, double *arg3, double *arg4, int32_t arg5)
+ * Signature : uint32_t Graph_EdgePoint(double * out, int32_t node, double * count, double * direction, int32_t add)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,86 +15,86 @@
  */
 #include "graph.h"
 
-uint32_t Graph_EdgePoint(double *arg1, int32_t arg2, double *arg3, double *arg4, int32_t arg5)
+uint32_t Graph_EdgePoint(double * out, int32_t node, double * count, double * direction, int32_t add)
 {
-  double dVal1;
-  double dVal2;
-  double dVal3;
-  char cVal4;
-  int32_t iVal5;
+  double doubleValue1;
+  double doubleValue2;
+  double doubleValue3;
+  char zero;
+  int32_t intValue5;
 
-  dVal1 = (double)(*(float *)(arg2 + 0x24) * 4096.0);
-  cVal4 = Vec3d_IsZero(arg4);
-  if (cVal4 == '\0') {
-    if ((dVal1 < *arg4) || (*arg4 < -dVal1)) {
-      dVal2 = dVal1 / *arg4;
-      if (dVal2 < 0.0) {
-        dVal2 = -dVal2;
+  doubleValue1 = (double)(*(float *)(node + 0x24) * 4096.0);
+  zero = Vec3d_IsZero(direction);
+  if (zero == '\0') {
+    if ((doubleValue1 < *direction) || (*direction < -doubleValue1)) {
+      doubleValue2 = doubleValue1 / *direction;
+      if (doubleValue2 < 0.0) {
+        doubleValue2 = -doubleValue2;
       }
-      dVal2 = dVal2 * arg4[1];
-      dVal3 = dVal2;
-      if (dVal2 < 0.0) {
-        dVal3 = -dVal2;
+      doubleValue2 = doubleValue2 * direction[1];
+      doubleValue3 = doubleValue2;
+      if (doubleValue2 < 0.0) {
+        doubleValue3 = -doubleValue2;
       }
-      if (dVal3 <= dVal1) {
-        if (*arg4 < 0.0) {
-          dVal1 = -dVal1;
+      if (doubleValue3 <= doubleValue1) {
+        if (*direction < 0.0) {
+          doubleValue1 = -doubleValue1;
         }
-        *arg1 = dVal1;
-        *(uint32_t *)(arg1 + 2) = 0;
-        arg1[1] = dVal2;
-        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x14)) = 0;
-        if (arg5 == '\0') {
-          *arg1 = *arg3 - dVal1;
-          arg1[1] = arg3[1] - dVal2;
-          *(uint32_t *)(arg1 + 2) = *(uint32_t *)(arg3 + 2);
-          *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x14)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x14));
-          return;
+        *out = doubleValue1;
+        *(uint32_t *)(out + 2) = 0;
+        out[1] = doubleValue2;
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)out + 0x14)) = 0;
+        if (add == '\0') {
+          *out = *count - doubleValue1;
+          out[1] = count[1] - doubleValue2;
+          *(uint32_t *)(out + 2) = *(uint32_t *)(count + 2);
+          *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)out + 0x14)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)count + 0x14));
+          return 0;
         }
-        *arg1 = dVal1 + *arg3;
-        arg1[1] = dVal2 + arg3[1];
-        *(uint32_t *)(arg1 + 2) = *(uint32_t *)(arg3 + 2);
-        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x14)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x14));
-        return;
+        *out = doubleValue1 + *count;
+        out[1] = doubleValue2 + count[1];
+        *(uint32_t *)(out + 2) = *(uint32_t *)(count + 2);
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)out + 0x14)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)count + 0x14));
+        return 0;
       }
     }
-    if ((dVal1 < arg4[1]) || (arg4[1] < -dVal1)) {
-      dVal2 = dVal1 / arg4[1];
-      if (dVal2 < 0.0) {
-        dVal2 = -dVal2;
+    if ((doubleValue1 < direction[1]) || (direction[1] < -doubleValue1)) {
+      doubleValue2 = doubleValue1 / direction[1];
+      if (doubleValue2 < 0.0) {
+        doubleValue2 = -doubleValue2;
       }
-      dVal2 = dVal2 * *arg4;
-      dVal3 = dVal2;
-      if (dVal2 < 0.0) {
-        dVal3 = -dVal2;
+      doubleValue2 = doubleValue2 * *direction;
+      doubleValue3 = doubleValue2;
+      if (doubleValue2 < 0.0) {
+        doubleValue3 = -doubleValue2;
       }
-      if (dVal3 <= dVal1) {
-        *arg1 = dVal2;
-        if (arg4[1] < 0.0) {
-          dVal1 = -dVal1;
+      if (doubleValue3 <= doubleValue1) {
+        *out = doubleValue2;
+        if (direction[1] < 0.0) {
+          doubleValue1 = -doubleValue1;
         }
-        arg1[1] = dVal1;
-        *(uint32_t *)(arg1 + 2) = 0;
-        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x14)) = 0;
-        if (arg5 == '\0') {
-          *arg1 = *arg3 - dVal2;
-          arg1[1] = arg3[1] - dVal1;
-          *(uint32_t *)(arg1 + 2) = *(uint32_t *)(arg3 + 2);
-          *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x14)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x14));
-          return;
+        out[1] = doubleValue1;
+        *(uint32_t *)(out + 2) = 0;
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)out + 0x14)) = 0;
+        if (add == '\0') {
+          *out = *count - doubleValue2;
+          out[1] = count[1] - doubleValue1;
+          *(uint32_t *)(out + 2) = *(uint32_t *)(count + 2);
+          *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)out + 0x14)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)count + 0x14));
+          return 0;
         }
-        *arg1 = dVal2 + *arg3;
-        arg1[1] = dVal1 + arg3[1];
-        *(uint32_t *)(arg1 + 2) = *(uint32_t *)(arg3 + 2);
-        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x14)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x14));
-        return;
+        *out = doubleValue2 + *count;
+        out[1] = doubleValue1 + count[1];
+        *(uint32_t *)(out + 2) = *(uint32_t *)(count + 2);
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)out + 0x14)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)count + 0x14));
+        return 0;
       }
     }
   }
-  for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
-    *(uint32_t *)arg1 = *(uint32_t *)arg3;
-    arg3 = (double *)(uintptr_t)(int64_t)(((int32_t)arg3 + 4));
-    arg1 = (double *)(uintptr_t)(int64_t)(((int32_t)arg1 + 4));
+  for (intValue5 = 6; intValue5 != 0; intValue5 = intValue5 + -1) {
+    *(uint32_t *)out = *(uint32_t *)count;
+    count = (double *)(uintptr_t)(int64_t)(((int32_t)count + 4));
+    out = (double *)(uintptr_t)(int64_t)(((int32_t)out + 4));
   }
-  return;
+  return 0;
 }

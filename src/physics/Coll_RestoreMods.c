@@ -22,5 +22,5 @@ uint32_t Coll_RestoreMods(void)
   globalData_00b97df8 = globalData_00b97d88;
   globalData_00ba2058 = globalData_00b97d8c;
   globalData_00ba5060 = globalData_00b97d90;
-  return;
+  return 0;
 }

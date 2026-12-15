@@ -3,7 +3,7 @@
  *
  * Name      : Primitive_SetHandlerCB
  * Module    : misc
- * Signature : uint32_t Primitive_SetHandlerCB(uint32_t *arg1, uint32_t *arg2)
+ * Signature : uint32_t Primitive_SetHandlerCB(uint32_t * mode, uint32_t * handle)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "misc.h"
 
-uint32_t Primitive_SetHandlerCB(uint32_t *arg1, uint32_t *arg2)
+uint32_t Primitive_SetHandlerCB(uint32_t * mode, uint32_t * handle)
 {
-  RenderMode_SetMethod(*arg1,*arg2,arg2[1]);
-  return;
+  RenderMode_SetMethod(*mode,*handle,handle[1]);
+  return 0;
 }

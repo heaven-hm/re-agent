@@ -18,5 +18,5 @@
 uint32_t InputPort_Shutdown(void)
 {
   TaskType_Free(globalData_00a5efa0);
-  return;
+  return 0;
 }

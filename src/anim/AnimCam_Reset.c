@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Reset
  * Module    : anim
- * Signature : uint32_t AnimCam_Reset(int32_t arg1)
+ * Signature : uint32_t AnimCam_Reset(int32_t count)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "anim.h"
 
-uint32_t AnimCam_Reset(int32_t arg1)
+uint32_t AnimCam_Reset(int32_t count)
 {
-  *(uint32_t *)(arg1 + 0x148) = 0;
-  *(uint32_t *)(arg1 + 0x150) = 0;
-  *(uint32_t *)(arg1 + 0x158) = 0;
-  *(uint32_t *)(arg1 + 0x160) = 0;
-  *(uint32_t *)(arg1 + 0x168) = 0;
-  *(uint32_t *)(arg1 + 0x170) = 0;
-  *(uint8_t *)(arg1 + 0xd4) = 0;
-  *(uint8_t *)(arg1 + 0x19f) = 1;
-  *(CodePointer **)(arg1 + 0x100) = AnimCam_Relative;
-  *(uint32_t *)(arg1 + 0x108) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0x10c) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0x14c) = 0;
-  *(uint32_t *)(arg1 + 0x154) = 0;
-  *(uint32_t *)(arg1 + 0x15c) = 0;
-  *(uint32_t *)(arg1 + 0x164) = 0;
-  *(uint32_t *)(arg1 + 0x16c) = 0;
-  *(uint32_t *)(arg1 + 0x174) = 0;
-  *(uint8_t *)(arg1 + 0x140) = 0;
-  *(uint8_t *)(arg1 + 0x141) = 0;
-  *(uint32_t *)(arg1 + 0x178) = 0;
-  *(uint32_t *)(arg1 + 0x17c) = 0;
-  *(uint32_t *)(arg1 + 0x180) = 0;
-  *(uint32_t *)(arg1 + 0x184) = 0;
-  *(uint32_t *)(arg1 + 0x188) = 0;
-  *(uint32_t *)(arg1 + 0x18c) = 0;
-  *(uint32_t *)(arg1 + 400) = 0;
-  *(uint32_t *)(arg1 + 0x194) = 0;
-  *(uint32_t *)(arg1 + 0x198) = 0;
-  *(uint8_t *)(arg1 + 0x19c) = 0;
-  *(uint8_t *)(arg1 + 0x19d) = 0;
-  *(uint8_t *)(arg1 + 0x19e) = 0;
-  *(uint32_t *)(arg1 + 0x1a0) = 1;
-  return;
+  *(uint32_t *)(count + 0x148) = 0;
+  *(uint32_t *)(count + 0x150) = 0;
+  *(uint32_t *)(count + 0x158) = 0;
+  *(uint32_t *)(count + 0x160) = 0;
+  *(uint32_t *)(count + 0x168) = 0;
+  *(uint32_t *)(count + 0x170) = 0;
+  *(uint8_t *)(count + 0xd4) = 0;
+  *(uint8_t *)(count + 0x19f) = 1;
+  *(CodePointer **)(count + 0x100) = AnimCam_Relative;
+  *(uint32_t *)(count + 0x108) = 0xffffffff;
+  *(uint32_t *)(count + 0x10c) = 0xffffffff;
+  *(uint32_t *)(count + 0x14c) = 0;
+  *(uint32_t *)(count + 0x154) = 0;
+  *(uint32_t *)(count + 0x15c) = 0;
+  *(uint32_t *)(count + 0x164) = 0;
+  *(uint32_t *)(count + 0x16c) = 0;
+  *(uint32_t *)(count + 0x174) = 0;
+  *(uint8_t *)(count + 0x140) = 0;
+  *(uint8_t *)(count + 0x141) = 0;
+  *(uint32_t *)(count + 0x178) = 0;
+  *(uint32_t *)(count + 0x17c) = 0;
+  *(uint32_t *)(count + 0x180) = 0;
+  *(uint32_t *)(count + 0x184) = 0;
+  *(uint32_t *)(count + 0x188) = 0;
+  *(uint32_t *)(count + 0x18c) = 0;
+  *(uint32_t *)(count + 400) = 0;
+  *(uint32_t *)(count + 0x194) = 0;
+  *(uint32_t *)(count + 0x198) = 0;
+  *(uint8_t *)(count + 0x19c) = 0;
+  *(uint8_t *)(count + 0x19d) = 0;
+  *(uint8_t *)(count + 0x19e) = 0;
+  *(uint32_t *)(count + 0x1a0) = 1;
+  return 0;
 }

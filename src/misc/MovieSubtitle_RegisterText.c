@@ -3,7 +3,7 @@
  *
  * Name      : MovieSubtitle_RegisterText
  * Module    : misc
- * Signature : uint32_t MovieSubtitle_RegisterText(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t MovieSubtitle_RegisterText(uint32_t * out, uint32_t movie, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,59 +15,59 @@
  */
 #include "misc.h"
 
-uint32_t MovieSubtitle_RegisterText(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t MovieSubtitle_RegisterText(uint32_t * out, uint32_t movie, uint32_t args)
 {
-  int32_t iVal1;
-  uint8_t ** uPtrPtr2;
-  long double fVal3;
-  uint32_t stackU_450;
-  uint32_t stackU_44c;
-  uint32_t stackU_448;
-  uint32_t stackU_444;
-  uint32_t stackU_440;
-  uint32_t stackU_43c;
-  float stackF_438;
-  float stackF_434;
-  float stackF_430;
-  float stackF_42c;
-  float stackF_428;
-  float stackF_424;
-  float stackF_420;
-  uint8_t stackU_41c;
-  uint8_t * stackPtrArr_418 [6];
-  uint8_t stackArr_400 [1024];
+  int32_t intValue1;
+  uint8_t ** uintPtrPtr2;
+  long double argReal;
+  uint32_t argString;
+  uint32_t argInt;
+  uint32_t argInt2;
+  uint32_t argInt3;
+  uint32_t argInt4;
+  uint32_t argInt5;
+  float stackFloat_438;
+  float stackFloat_434;
+  float stackFloat_430;
+  float stackFloat_42c;
+  float stackFloat_428;
+  float stackFloat_424;
+  float stackFloat_420;
+  uint8_t argInt6;
+  uint8_t * stackPtrArray_418 [6];
+  uint8_t stackBytes_400 [1024];
 
-  stackU_44c = Script_GetArgInt(arg3,0);
-  stackU_450 = Script_GetArgString(arg3,1,stackArr_400,0x400);
-  stackU_448 = Script_GetArgInt(arg3,2);
-  stackU_444 = Script_GetArgInt(arg3,3);
-  fVal3 = (long double)Script_GetArgReal(arg3,4);
-  stackF_438 = (float)fVal3;
-  fVal3 = (long double)Script_GetArgReal(arg3,5);
-  stackF_434 = (float)fVal3;
-  fVal3 = (long double)Script_GetArgReal(arg3,6);
-  stackF_430 = (float)fVal3;
-  stackU_41c = Script_GetArgInt(arg3,7);
-  fVal3 = (long double)Script_GetArgReal(arg3,8);
-  stackF_42c = (float)fVal3;
-  fVal3 = (long double)Script_GetArgReal(arg3,9);
-  stackF_428 = (float)fVal3;
-  stackU_440 = Script_GetArgInt(arg3,10);
-  fVal3 = (long double)Script_GetArgReal(arg3,0xb);
-  stackF_424 = (float)fVal3;
-  stackU_43c = Script_GetArgInt(arg3,0xc);
-  fVal3 = (long double)Script_GetArgReal(arg3,0xd);
-  stackF_420 = (float)fVal3;
-  Movie_AddSubtitle(arg2,&stackU_450);
-  stackPtrArr_418[0] = (uint8_t *)0xe;
-  stackPtrArr_418[2] = (uint8_t *)0x0;
-  stackPtrArr_418[3] = (uint8_t *)0x402c0000;
-  stackPtrArr_418[4] = &globalData_00567c74;
-  uPtrPtr2 = stackPtrArr_418;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg1 = *uPtrPtr2;
-    uPtrPtr2 = uPtrPtr2 + 1;
-    arg1 = arg1 + 1;
+  argInt = Script_GetArgInt(args,0);
+  argString = Script_GetArgString(args,1,stackBytes_400,0x400);
+  argInt2 = Script_GetArgInt(args,2);
+  argInt3 = Script_GetArgInt(args,3);
+  argReal = (long double)Script_GetArgReal(args,4);
+  stackFloat_438 = (float)argReal;
+  argReal = (long double)Script_GetArgReal(args,5);
+  stackFloat_434 = (float)argReal;
+  argReal = (long double)Script_GetArgReal(args,6);
+  stackFloat_430 = (float)argReal;
+  argInt6 = Script_GetArgInt(args,7);
+  argReal = (long double)Script_GetArgReal(args,8);
+  stackFloat_42c = (float)argReal;
+  argReal = (long double)Script_GetArgReal(args,9);
+  stackFloat_428 = (float)argReal;
+  argInt4 = Script_GetArgInt(args,10);
+  argReal = (long double)Script_GetArgReal(args,0xb);
+  stackFloat_424 = (float)argReal;
+  argInt5 = Script_GetArgInt(args,0xc);
+  argReal = (long double)Script_GetArgReal(args,0xd);
+  stackFloat_420 = (float)argReal;
+  Movie_AddSubtitle(movie,&argString);
+  stackPtrArray_418[0] = (uint8_t *)0xe;
+  stackPtrArray_418[2] = (uint8_t *)0x0;
+  stackPtrArray_418[3] = (uint8_t *)0x402c0000;
+  stackPtrArray_418[4] = &globalData_00567c74;
+  uintPtrPtr2 = stackPtrArray_418;
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *out = *uintPtrPtr2;
+    uintPtrPtr2 = uintPtrPtr2 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

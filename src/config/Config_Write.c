@@ -3,7 +3,7 @@
  *
  * Name      : Config_Write
  * Module    : config
- * Signature : uint32_t Config_Write(uint32_t arg1)
+ * Signature : uint32_t Config_Write(uint32_t path)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "config.h"
 
-uint32_t Config_Write(uint32_t arg1)
+uint32_t Config_Write(uint32_t path)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t open_004B1510;
+  int32_t intValue2;
 
-  iVal1 = QFile_ReadWrite(arg1,&globalData_00538354);
-  if (iVal1 == 0) {
-    Error_Show(string_Could_not_create_config_file_s_00538330,arg1);
+  open_004B1510 = File_Open_004B1510(path,&globalData_00538354);
+  if (open_004B1510 == 0) {
+    Error_Show(string_Could_not_create_config_file_s_00538330,path);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  Config_WriteStart(iVal1);
-  Config_WriteContentControl(iVal1);
-  iVal2 = 0;
+  Config_WriteStart(open_004B1510);
+  Config_WriteContentControl(open_004B1510);
+  intValue2 = 0;
   if (0 < globalData_00bc2380) {
     do {
-      Config_WritePlayer(iVal1,iVal2);
-      iVal2 = iVal2 + 1;
-    } while (iVal2 < globalData_00bc2380);
+      Config_WritePlayer(open_004B1510,intValue2);
+      intValue2 = intValue2 + 1;
+    } while (intValue2 < globalData_00bc2380);
   }
-  File_Close(iVal1);
-  iVal1 = AppContext_GetQvmOnly();
-  if (iVal1 != 0) {
-    Qsc_Compile(arg1);
-    QScript_Cleanup(arg1);
+  File_Close(open_004B1510);
+  open_004B1510 = AppContext_GetQvmOnly();
+  if (open_004B1510 != 0) {
+    Script_Compile(path);
+    File_Delete(path);
   }
-  return;
+  return 0;
 }

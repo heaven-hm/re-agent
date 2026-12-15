@@ -17,8 +17,8 @@
 
 uint32_t Rotor_Init(void)
 {
-  uint16_t uVal1;
-  uint32_t uVal2;
+  uint16_t uintValue1;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
@@ -29,33 +29,33 @@ uint32_t Rotor_Init(void)
   uint16_t extraOutVar06;
   uint16_t extraOutVar07;
 
-  uVal2 = MagicObj_GetType(0,0);
-  uVal1 = TaskType_New(string_Rotor_0053bda0,0x140,uVal2);
-  _globalData_0057bd10 = ((uint32_t)(((uint64_t)(globalData_0057bd10_2) << 16) | ((uint64_t)(uVal1) & 0xFFFFULL)));
+  type = MagicObj_GetType(0,0);
+  uintValue1 = TaskType_New(string_Rotor_0053bda0,0x140,type);
+  _globalData_0057bd10 = ((uint32_t)(((uint64_t)(globalData_0057bd10_2) << 16) | ((uint64_t)(uintValue1) & 0xFFFFULL)));
   globalData_0057bd14 = Primitive_Register(string_RotorPrimitive_0053bd90);
   Primitive_SetHandler(globalData_0057bd14,Rotor_DrawPrim);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),0,Rotor_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),1,Rotor_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),2,EditorMagicObj_Delete);
-  uVal2 = MagicObj_GetMoveEvent(Rotor_Update);
-  QTask_RemoveEventCallback(_globalData_0057bd10 & 0xffff,uVal2);
-  uVal2 = Game_GetEvent9(Rotor_ForwardEvent9);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),uVal2);
-  uVal2 = Game_GetEvent11(0);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),uVal2);
-  uVal2 = PhysicsObjType_GetParseEvent(Rotor_ParseDef);
-  QTask_RemoveEventCallback(_globalData_0057bd10 & 0xffff,uVal2);
-  uVal2 = PhysicsObjType_GetSizeEvent(Rotor_GetDefSize);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),uVal2);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),4,Rotor_Draw);
-  uVal2 = Screen_GetDrawEvent(0);
-  QTask_TriggerEvent(_globalData_0057bd10 & 0xffff,uVal2);
-  uVal2 = RigidDynCubeObj_GetEvent2(0);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),uVal2);
-  uVal2 = PhysicsObjType_GetFreeEvent(Rotor_FreeDef);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),uVal2);
-  uVal2 = BulletHole_GetEvent(0);
-  QTask_RemoveEventCallback(_globalData_0057bd10 & 0xffff,uVal2);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),0,Rotor_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),1,Rotor_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),2,EditorMagicObj_Delete);
+  type = MagicObj_GetMoveEvent(Rotor_Move);
+  TaskType_SetHandler(_globalData_0057bd10 & 0xffff,type);
+  type = Game_GetEvent9(Rotor_ForwardEvent9);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),type);
+  type = Game_GetEvent11(0);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),type);
+  type = PhysicsObjType_GetParseEvent(Rotor_ParseDef);
+  TaskType_SetHandler(_globalData_0057bd10 & 0xffff,type);
+  type = PhysicsObjType_GetSizeEvent(Rotor_GetDefSize);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),type);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar06) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),4,Rotor_Draw);
+  type = Screen_GetDrawEvent(0);
+  TaskType_SetHandler2(_globalData_0057bd10 & 0xffff,type);
+  type = RigidDynCubeObj_GetEvent2(0);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),type);
+  type = PhysicsObjType_GetFreeEvent(Rotor_FreeDef);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar07) << 16) | ((uint64_t)(globalData_0057bd10) & 0xFFFFULL))),type);
+  type = BulletHole_GetEvent(0);
+  TaskType_SetHandler(_globalData_0057bd10 & 0xffff,type);
   Script_RegisterConstant(string_TASKTYPE_ROTOR_0053bd80,_globalData_0057bd10 & 0xffff);
-  return;
+  return 0;
 }

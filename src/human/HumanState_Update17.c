@@ -3,7 +3,7 @@
  *
  * Name      : HumanState_Update17
  * Module    : human
- * Signature : uint32_t HumanState_Update17(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t HumanState_Update17(int32_t stateMachine, uint32_t param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "human.h"
 
-uint32_t HumanState_Update17(int32_t arg1, uint32_t arg2)
+uint32_t HumanState_Update17(int32_t stateMachine, uint32_t param)
 {
-  CodePointer * cPtr1;
+  CodePointer * charPtr1;
 
-  if ((*(uint32_t *)(arg1 + 8) & 4) == 0) {
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 0x1d;
-    cPtr1 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x74);
-    *(CodePointer **)(arg1 + 0x14) = cPtr1;
-    (*cPtr1)(arg1,arg2);
-    return;
+  if ((*(uint32_t *)(stateMachine + 8) & 4) == 0) {
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 0x1d;
+    charPtr1 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x74);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr1;
+    (*charPtr1)(stateMachine,param);
+    return 0;
   }
-  if ((*(uint32_t *)(arg1 + 8) & 1) != 0) {
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 0x13;
-    cPtr1 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x4c);
-    *(CodePointer **)(arg1 + 0x14) = cPtr1;
-    (*cPtr1)(arg1,arg2);
+  if ((*(uint32_t *)(stateMachine + 8) & 1) != 0) {
+    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+    *(uint32_t *)(stateMachine + 0x10) = 0x13;
+    charPtr1 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0x4c);
+    *(CodePointer **)(stateMachine + 0x14) = charPtr1;
+    (*charPtr1)(stateMachine,param);
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanAIConfigItem_UpdateName
  * Module    : human
- * Signature : uint32_t HumanAIConfigItem_UpdateName(int32_t arg1)
+ * Signature : uint32_t HumanAIConfigItem_UpdateName(int32_t item)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "human.h"
 
-uint32_t HumanAIConfigItem_UpdateName(int32_t arg1)
+uint32_t HumanAIConfigItem_UpdateName(int32_t item)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
-  uint8_t local_100 [256];
+  uint32_t name;
+  uint32_t difficultyName;
+  uint8_t localVar_100 [256];
 
-  uVal1 = AIType_GetName(*(uint32_t *)(arg1 + 0x24));
-  uVal2 = Config_GetDifficultyName(*(uint32_t *)(arg1 + 0x20));
-  Game_DataSymbolLoad(local_100,string_s_s_00538400,uVal1,uVal2);
-  Debug_Log(arg1,local_100);
-  return;
+  name = AIType_GetName(*(uint32_t *)(item + 0x24));
+  difficultyName = Config_GetDifficultyName(*(uint32_t *)(item + 0x20));
+  Game_DataSymbolLoad(localVar_100,string_s_s_00538400,name,difficultyName);
+  Debug_Log(item,localVar_100);
+  return 0;
 }

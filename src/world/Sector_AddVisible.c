@@ -3,7 +3,7 @@
  *
  * Name      : Sector_AddVisible
  * Module    : world
- * Signature : uint32_t Sector_AddVisible(double arg1, float *arg2, float *arg3, double arg4)
+ * Signature : uint32_t Sector_AddVisible(double text, float * min, float * max, double lod)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,62 +15,62 @@
  */
 #include "world.h"
 
-uint32_t Sector_AddVisible(double arg1, float *arg2, float *arg3, double arg4)
+uint32_t Sector_AddVisible(double text, float * min, float * max, double lod)
 {
-  float fVal1;
+  float floatValue1;
   int32_t * ptrVal2;
-  float * fPtr3;
-  int32_t iVal4;
+  float * floatPtr3;
+  int32_t intValue4;
 
-  iVal4 = 0;
+  intValue4 = 0;
   if (0 < globalData_00a5e340) {
     ptrVal2 = globalData_00a5e33c;
     do {
-      fPtr3 = (float *)(uintptr_t)(int64_t)((*ptrVal2 * globalData_00a5e348 + globalData_00a5e338));
-      if (fPtr3[6] == arg1) {
-        if (*arg2 <= *fPtr3) {
-          fVal1 = *arg2;
+      floatPtr3 = (float *)(uintptr_t)(int64_t)((*ptrVal2 * globalData_00a5e348 + globalData_00a5e338));
+      if (floatPtr3[6] == text) {
+        if (*min <= *floatPtr3) {
+          floatValue1 = *min;
         }
         else {
-          fVal1 = *fPtr3;
+          floatValue1 = *floatPtr3;
         }
-        *fPtr3 = fVal1;
-        if (arg2[1] <= fPtr3[1]) {
-          fVal1 = arg2[1];
-        }
-        else {
-          fVal1 = fPtr3[1];
-        }
-        fPtr3[1] = fVal1;
-        if (fPtr3[2] <= *arg3) {
-          fVal1 = *arg3;
+        *floatPtr3 = floatValue1;
+        if (min[1] <= floatPtr3[1]) {
+          floatValue1 = min[1];
         }
         else {
-          fVal1 = fPtr3[2];
+          floatValue1 = floatPtr3[1];
         }
-        fPtr3[2] = fVal1;
-        if (arg3[1] < fPtr3[3]) {
-          fPtr3[3] = fPtr3[3];
-          return;
+        floatPtr3[1] = floatValue1;
+        if (floatPtr3[2] <= *max) {
+          floatValue1 = *max;
         }
-        fPtr3[3] = arg3[1];
-        return;
+        else {
+          floatValue1 = floatPtr3[2];
+        }
+        floatPtr3[2] = floatValue1;
+        if (max[1] < floatPtr3[3]) {
+          floatPtr3[3] = floatPtr3[3];
+          return 0;
+        }
+        floatPtr3[3] = max[1];
+        return 0;
       }
-      iVal4 = iVal4 + 1;
+      intValue4 = intValue4 + 1;
       ptrVal2 = ptrVal2 + 1;
-    } while (iVal4 < globalData_00a5e340);
+    } while (intValue4 < globalData_00a5e340);
   }
-  fPtr3 = (float *)(uintptr_t)(int64_t)((globalData_00a5e33c[globalData_00a5e340] * globalData_00a5e348 + globalData_00a5e338));
-  *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e34c + (int32_t)fPtr3)) = globalData_00a5e340;
+  floatPtr3 = (float *)(uintptr_t)(int64_t)((globalData_00a5e33c[globalData_00a5e340] * globalData_00a5e348 + globalData_00a5e338));
+  *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e34c + (int32_t)floatPtr3)) = globalData_00a5e340;
   globalData_00a5e340 = globalData_00a5e340 + 1;
-  fPtr3[6] = arg1;
-  fPtr3[5] = arg4;
-  *fPtr3 = *arg2;
-  fPtr3[1] = arg2[1];
-  fPtr3[2] = *arg3;
-  fPtr3[3] = arg3[1];
-  fPtr3[4] = (float)(globalData_00a5e358 + 1);
-  fPtr3[7] = 0.0;
-  Sector_FloodPortals(arg1,arg2,arg3,arg4);
-  return;
+  floatPtr3[6] = text;
+  floatPtr3[5] = lod;
+  *floatPtr3 = *min;
+  floatPtr3[1] = min[1];
+  floatPtr3[2] = *max;
+  floatPtr3[3] = max[1];
+  floatPtr3[4] = (float)(globalData_00a5e358 + 1);
+  floatPtr3[7] = 0.0;
+  Sector_FloodPortals(text,min,max,lod);
+  return 0;
 }

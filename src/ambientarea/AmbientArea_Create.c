@@ -3,7 +3,7 @@
  *
  * Name      : AmbientArea_Create
  * Module    : ambientarea
- * Signature : uint32_t AmbientArea_Create(int32_t arg1)
+ * Signature : uint32_t AmbientArea_Create(int32_t valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "ambientarea.h"
 
-uint32_t AmbientArea_Create(int32_t arg1)
+uint32_t AmbientArea_Create(int32_t valueA)
 {
-  uint8_t * uPtr1;
-  int32_t iVal2;
+  uint8_t * uintPtr1;
+  int32_t intValue2;
 
-  *(uint32_t *)(arg1 + 0x38) = 0;
-  *(uint32_t *)(arg1 + 0x40) = 0;
-  *(uint32_t *)(arg1 + 0x48) = 0;
-  *(uint32_t *)(arg1 + 0x3c) = 0x3ff00000;
-  *(uint32_t *)(arg1 + 0x44) = 0x3ff00000;
-  *(uint32_t *)(arg1 + 0x4c) = 0x3ff00000;
-  *(uint32_t *)(arg1 + 0x20) = 0;
-  *(uint32_t *)(arg1 + 0x28) = 0;
-  *(uint32_t *)(arg1 + 0x30) = 0;
-  *(uint32_t *)(arg1 + 0x50) = 0x3f800000;
-  *(uint32_t *)(arg1 + 0x60) = 0x3f800000;
-  *(uint32_t *)(arg1 + 0x70) = 0x3f800000;
-  *(uint32_t *)(arg1 + 0x78) = 0;
-  *(uint32_t *)(arg1 + 0x80) = 0;
-  *(uint32_t *)(arg1 + 0x88) = 0;
-  *(uint32_t *)(arg1 + 0x24) = 0;
-  *(uint32_t *)(arg1 + 0x2c) = 0;
-  *(uint32_t *)(arg1 + 0x34) = 0;
-  *(uint32_t *)(arg1 + 0x54) = 0;
-  *(uint32_t *)(arg1 + 0x58) = 0;
-  *(uint32_t *)(arg1 + 0x5c) = 0;
-  *(uint32_t *)(arg1 + 100) = 0;
-  *(uint32_t *)(arg1 + 0x68) = 0;
-  *(uint32_t *)(arg1 + 0x6c) = 0;
-  *(uint32_t *)(arg1 + 0x74) = 0;
-  *(uint32_t *)(arg1 + 0x7c) = 0;
-  *(uint32_t *)(arg1 + 0x84) = 0;
-  *(uint32_t *)(arg1 + 0x8c) = 0;
-  *(uint32_t *)(arg1 + 0x90) = 0;
-  *(uint32_t *)(arg1 + 0x1b4) = 0;
-  *(uint8_t *)(arg1 + 0x94) = 0;
-  uPtr1 = (uint8_t *)(arg1 + 0xb4);
-  iVal2 = 8;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x38)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x40)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x48)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x3c)))) = 0x3ff00000;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x44)))) = 0x3ff00000;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x4c)))) = 0x3ff00000;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x20)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x28)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x30)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x50)))) = 0x3f800000;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x60)))) = 0x3f800000;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x70)))) = 0x3f800000;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x78)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x80)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x88)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x24)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x2c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x34)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x54)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x58)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x5c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 100)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x68)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x6c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x74)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x7c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x84)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x8c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x90)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x1b4)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((valueA + 0x94)))) = 0;
+  uintPtr1 = ((uint8_t *)igi_ptr((uintptr_t)((valueA + 0xb4))));
+  intValue2 = 8;
   do {
-    *uPtr1 = 0;
-    uPtr1 = uPtr1 + 0x20;
-    iVal2 = iVal2 + -1;
-  } while (iVal2 != 0);
-  *(uint32_t *)(arg1 + 0x1b8) = 0;
-  VarString_Init(arg1 + 0x1bc);
-  return;
+    *uintPtr1 = 0;
+    uintPtr1 = uintPtr1 + 0x20;
+    intValue2 = intValue2 + -1;
+  } while (intValue2 != 0);
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x1b8)))) = 0;
+  VarString_Init(valueA + 0x1bc);
+  return 0;
 }

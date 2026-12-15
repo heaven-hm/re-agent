@@ -3,7 +3,7 @@
  *
  * Name      : AsciiBox_LoadParameters
  * Module    : menu
- * Signature : uint32_t AsciiBox_LoadParameters(int32_t arg1)
+ * Signature : uint32_t AsciiBox_LoadParameters(int32_t param1)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "menu.h"
 
-uint32_t AsciiBox_LoadParameters(int32_t arg1)
+uint32_t AsciiBox_LoadParameters(int32_t param1)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  char * cPtr4;
-  char * cPtr5;
-  int32_t iVal6;
+  char charValue1;
+  int32_t pos;
+  uint32_t type;
+  char * charPtr4;
+  char * charPtr5;
+  int32_t intValue6;
 
-  if (*(int32_t *)(arg1 + 0xdc) != 0) {
-    iVal2 = SlideBar_GetPos(*(uint32_t *)(arg1 + 0xf4));
-    iVal6 = *(int32_t *)(arg1 + 0xe8);
-    while (iVal2 < iVal6) {
-      iVal6 = *(int32_t *)(arg1 + 0xe0);
-      *(int32_t *)(arg1 + 0xe0) = iVal6 + -1;
-      cPtr4 = (char *)(iVal6 + -2);
-      cVal1 = *cPtr4;
-      while (cVal1 != '\0') {
-        *(char **)(arg1 + 0xe0) = cPtr4;
-        cPtr5 = cPtr4 + -1;
-        cPtr4 = cPtr4 + -1;
-        cVal1 = *cPtr5;
+  if (*(int32_t *)(param1 + 0xdc) != 0) {
+    pos = SlideBar_GetPos(*(uint32_t *)(param1 + 0xf4));
+    intValue6 = *(int32_t *)(param1 + 0xe8);
+    while (pos < intValue6) {
+      intValue6 = *(int32_t *)(param1 + 0xe0);
+      *(int32_t *)(param1 + 0xe0) = intValue6 + -1;
+      charPtr4 = (char *)(intValue6 + -2);
+      charValue1 = *charPtr4;
+      while (charValue1 != '\0') {
+        *(char **)(param1 + 0xe0) = charPtr4;
+        charPtr5 = charPtr4 + -1;
+        charPtr4 = charPtr4 + -1;
+        charValue1 = *charPtr5;
       }
-      iVal6 = *(int32_t *)(arg1 + 0xe8) + -1;
-      *(int32_t *)(arg1 + 0xe8) = iVal6;
+      intValue6 = *(int32_t *)(param1 + 0xe8) + -1;
+      *(int32_t *)(param1 + 0xe8) = intValue6;
     }
-    while (iVal6 < iVal2) {
-      cPtr4 = *(char **)(arg1 + 0xe0);
-      cPtr5 = cPtr4 + 1;
-      *(char **)(arg1 + 0xe0) = cPtr5;
-      cVal1 = *cPtr4;
-      while (cVal1 != '\0') {
-        *(char **)(arg1 + 0xe0) = cPtr5 + 1;
-        cVal1 = *cPtr5;
-        cPtr5 = cPtr5 + 1;
+    while (intValue6 < pos) {
+      charPtr4 = *(char **)(param1 + 0xe0);
+      charPtr5 = charPtr4 + 1;
+      *(char **)(param1 + 0xe0) = charPtr5;
+      charValue1 = *charPtr4;
+      while (charValue1 != '\0') {
+        *(char **)(param1 + 0xe0) = charPtr5 + 1;
+        charValue1 = *charPtr5;
+        charPtr5 = charPtr5 + 1;
       }
-      iVal6 = *(int32_t *)(arg1 + 0xe8) + 1;
-      *(int32_t *)(arg1 + 0xe8) = iVal6;
+      intValue6 = *(int32_t *)(param1 + 0xe8) + 1;
+      *(int32_t *)(param1 + 0xe8) = intValue6;
     }
   }
-  (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(*(int32_t *)(arg1 + 0xf4) + 0x1c) * 4))
-            (*(int32_t *)(arg1 + 0xf4));
-  uVal3 = MenuWindow_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (uVal3 & 0xffff) * 4))(arg1);
-  return;
+  (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(*(int32_t *)(param1 + 0xf4) + 0x1c) * 4))
+            (*(int32_t *)(param1 + 0xf4));
+  type = MenuWindow_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(param1);
+  return 0;
 }

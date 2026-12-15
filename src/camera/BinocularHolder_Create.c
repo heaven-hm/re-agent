@@ -3,7 +3,7 @@
  *
  * Name      : BinocularHolder_Create
  * Module    : camera
- * Signature : uint32_t BinocularHolder_Create(int32_t arg1)
+ * Signature : uint32_t BinocularHolder_Create(int32_t handle)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "camera.h"
 
-uint32_t BinocularHolder_Create(int32_t arg1)
+uint32_t BinocularHolder_Create(int32_t handle)
 {
-  *(uint8_t *)(arg1 + 0x74) = 0;
-  VarString_Init(arg1 + 0x24);
-  *(uint32_t *)(arg1 + 0x20) = 0;
-  return;
+  *((uint8_t *)igi_ptr((uintptr_t)((handle + 0x74)))) = 0;
+  VarString_Init(handle + 0x24);
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x20)))) = 0;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ParseParam
  * Module    : graph
- * Signature : uint32_t Graph_ParseParam(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Graph_ParseParam(int32_t group, int32_t * cur)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "graph.h"
 
-uint32_t Graph_ParseParam(int32_t arg1, int32_t *arg2)
+uint32_t Graph_ParseParam(int32_t group, int32_t * cur)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  uint8_t stackArr_400 [1024];
+  int32_t intValue1;
+  uint32_t argInt;
+  uint8_t stackBytes_400 [1024];
 
-  iVal1 = *arg2;
-  *(uint8_t *)(arg1 + 0x68) = 0;
-  *(uint8_t *)(arg1 + 0x69) = 0;
-  Script_GetArgInt(arg2[1],iVal1);
-  uVal2 = Script_GetArgInt(arg2[1],iVal1 + 1);
-  *(uint32_t *)(arg1 + 0x58) = uVal2;
-  Script_GetArgInt(arg2[1],iVal1 + 2);
-  *(uint32_t *)(arg1 + 0x5c) = 0;
-  *(uint32_t *)(arg1 + 0x60) = 0;
-  uVal2 = Task_GetId(arg1);
-  Game_DataSymbolLoad(stackArr_400,string_MISSION_graphs_graph_d_dat_0054e4b0,uVal2);
-  GraphOpen(arg1,stackArr_400);
-  *arg2 = iVal1 + 3;
-  return;
+  intValue1 = *cur;
+  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x68)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x69)))) = 0;
+  Script_GetArgInt(cur[1],intValue1);
+  argInt = Script_GetArgInt(cur[1],intValue1 + 1);
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x58)))) = argInt;
+  Script_GetArgInt(cur[1],intValue1 + 2);
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x5c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x60)))) = 0;
+  argInt = Task_GetId(group);
+  Game_DataSymbolLoad(stackBytes_400,string_MISSION_graphs_graph_d_dat_0054e4b0,argInt);
+  GraphOpen(group,stackBytes_400);
+  *cur = intValue1 + 3;
+  return 0;
 }

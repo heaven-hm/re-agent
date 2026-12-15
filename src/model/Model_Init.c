@@ -17,13 +17,13 @@
 
 uint32_t Model_Init(void)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
-  uPtr2 = &globalData_00a443a0;
-  for (iVal1 = 0x2a30; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 1;
+  uintPtr2 = &globalData_00a443a0;
+  for (intValue1 = 0x2a30; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 1;
   }
   globalData_00a4ec60 = &globalData_00a4ec64;
   globalData_00a4ec68 = &globalData_00a4ec60;
@@ -35,5 +35,5 @@ uint32_t Model_Init(void)
   globalData_00548204 = RenderMode_CreateMethod(string_DeinitModels_00548248);
   globalData_00548208 = RenderMode_CreateMethod(string_LoadModel_0054823c);
   globalData_0054820c = RenderMode_CreateMethod(string_UnloadModel_00548230);
-  return;
+  return 0;
 }

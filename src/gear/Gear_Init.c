@@ -17,24 +17,24 @@
 
 uint32_t Gear_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
 
-  uVal1 = MagicObj_GetType(0,0);
-  uVal1 = TaskType_New(&globalData_0053bfa4,0x140,uVal1);
-  _globalData_0057bd64 = ((uint32_t)(((uint64_t)(globalData_0057bd64_2) << 16) | ((uint64_t)((int16_t)uVal1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(uVal1,0,Gear_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057bd64) & 0xFFFFULL))),1,Gear_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bd64) & 0xFFFFULL))),2,EditorMagicObj_Delete);
-  uVal1 = MagicObj_GetMoveEvent(Gear_LoadParameters);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057bd64) & 0xFFFFULL))),uVal1);
-  uVal1 = RigidDynCubeObj_GetEvent0(Gear_ParseDef);
-  QTask_RemoveEventCallback(_globalData_0057bd64 & 0xffff,uVal1);
-  uVal1 = RigidDynCubeObj_GetEvent1(ParamQuat32_Size);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057bd64) & 0xFFFFULL))),uVal1);
+  type = MagicObj_GetType(0,0);
+  type = TaskType_New(&globalData_0053bfa4,0x140,type);
+  _globalData_0057bd64 = ((uint32_t)(((uint64_t)(globalData_0057bd64_2) << 16) | ((uint64_t)((int16_t)type) & 0xFFFFULL)));
+  TaskType_SetHandler(type,0,Gear_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057bd64) & 0xFFFFULL))),1,Gear_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bd64) & 0xFFFFULL))),2,EditorMagicObj_Delete);
+  type = MagicObj_GetMoveEvent(Gear_LoadParameters);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057bd64) & 0xFFFFULL))),type);
+  type = RigidDynCubeObj_GetEvent0(Gear_ParseDef);
+  TaskType_SetHandler(_globalData_0057bd64 & 0xffff,type);
+  type = RigidDynCubeObj_GetEvent1(ParamQuat32_Size);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057bd64) & 0xFFFFULL))),type);
   Script_RegisterConstant(string_TASKTYPE_GEAR_0053bffc,_globalData_0057bd64 & 0xffff);
-  return;
+  return 0;
 }

@@ -17,34 +17,34 @@
 
 uint32_t DiscardTerrainArea_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
-  uint8_t local_78 [32];
-  uint8_t local_58 [72];
-  uint8_t local_10 [4];
-  uint8_t local_c [4];
-  uint8_t local_8 [8];
+  uint8_t localVar_78 [32];
+  uint8_t localVar_58 [72];
+  uint8_t localVar_10 [4];
+  uint8_t localVar_c [4];
+  uint8_t localVar_8 [8];
 
-  uVal1 = RigidDynCubeObj_GetType(0,0);
-  uVal1 = TaskType_New(string_DiscardTerrainArea_0054f6c0,0x78,uVal1);
-  globalData_00a84540 = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,DiscardTerrainArea_Create);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a84540) & 0xFFFFULL))),7,DiscardTerrainArea_GetInfo);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a84540) & 0xFFFFULL))),2,Task_Nothing);
-  uVal1 = Param_GetTableEvent(DiscardTerrainArea_GetParams);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a84540) & 0xFFFFULL))),uVal1);
-  uVal1 = Param_GetChangedEvent(DiscardTerrainArea_Changed);
-  QTask_RemoveEventCallback(globalData_00a84540,uVal1);
+  type = RigidDynCubeObj_GetType(0,0);
+  type = TaskType_New(string_DiscardTerrainArea_0054f6c0,0x78,type);
+  globalData_00a84540 = (uint16_t)type;
+  TaskType_SetHandler(type,0,DiscardTerrainArea_Create);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a84540) & 0xFFFFULL))),7,DiscardTerrainArea_GetInfo);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a84540) & 0xFFFFULL))),2,Task_Nothing);
+  type = Param_GetTableEvent(DiscardTerrainArea_GetParams);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a84540) & 0xFFFFULL))),type);
+  type = Param_GetChangedEvent(DiscardTerrainArea_Changed);
+  TaskType_SetHandler(globalData_00a84540,type);
   globalData_00a84544 = ParamTable_New(4);
-  uVal1 = Param_ObjectPos(7,0);
-  ParamTable_Add(globalData_00a84544,local_78,local_58,uVal1);
-  uVal1 = Param_Int32(7,0);
-  ParamTable_Add(globalData_00a84544,local_78,local_10,uVal1);
-  uVal1 = Param_Int32(7,0);
-  ParamTable_Add(globalData_00a84544,local_78,local_c,uVal1);
-  uVal1 = Param_Bool8(7,0);
-  ParamTable_Add(globalData_00a84544,local_78,local_8,uVal1);
-  return;
+  type = Param_ObjectPos(7,0);
+  ParamTable_Add(globalData_00a84544,localVar_78,localVar_58,type);
+  type = Param_Int32(7,0);
+  ParamTable_Add(globalData_00a84544,localVar_78,localVar_10,type);
+  type = Param_Int32(7,0);
+  ParamTable_Add(globalData_00a84544,localVar_78,localVar_c,type);
+  type = Param_Bool8(7,0);
+  ParamTable_Add(globalData_00a84544,localVar_78,localVar_8,type);
+  return 0;
 }

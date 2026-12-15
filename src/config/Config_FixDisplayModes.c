@@ -17,28 +17,28 @@
 
 uint32_t Config_FixDisplayModes(void)
 {
-  char cVal1;
-  uint8_t bVal2;
-  uint8_t * bPtr3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  uint32_t uVal6;
-  int32_t iVal7;
-  uint32_t uVal8;
+  char charValue1;
+  uint8_t byteValue2;
+  uint8_t * bytePtr3;
+  int32_t intValue4;
+  uint32_t uintValue5;
+  uint32_t uintValue6;
+  int32_t intValue7;
+  uint32_t uintValue8;
   int32_t * ptrVal9;
-  uint8_t * bPtr10;
-  char * cPtr11;
+  uint8_t * bytePtr10;
+  char * charPtr11;
   int32_t * ptrVal12;
-  uint8_t * bPtr13;
-  char * cPtr14;
-  bool bVal15;
-  int32_t local_14;
-  int32_t local_10;
-  int32_t * local_c;
+  uint8_t * bytePtr13;
+  char * charPtr14;
+  bool byteValue15;
+  int32_t localVar_14;
+  int32_t localVar_10;
+  int32_t * localVar_c;
 
-  local_10 = 0;
+  localVar_10 = 0;
   if (0 < globalData_00bc2380) {
-    local_c = &globalData_00bc2394;
+    localVar_c = &globalData_00bc2394;
     do {
       if (globalData_00567c90 == 0) {
         Error_Show(string_No_D3D_drivers_with_hardware_acc_005382e8);
@@ -46,110 +46,110 @@ uint32_t Config_FixDisplayModes(void)
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
-      local_14 = 0;
+      localVar_14 = 0;
       if (0 < globalData_00567c90) {
-        bPtr13 = &globalData_00567c98;
+        bytePtr13 = &globalData_00567c98;
         do {
-          bPtr3 = (uint8_t *)((int32_t)local_c + 0x13);
-          bPtr10 = bPtr13;
+          bytePtr3 = (uint8_t *)((int32_t)localVar_c + 0x13);
+          bytePtr10 = bytePtr13;
           do {
-            bVal2 = *bPtr3;
-            bVal15 = bVal2 < *bPtr10;
-            if (bVal2 != *bPtr10) {
+            byteValue2 = *bytePtr3;
+            byteValue15 = byteValue2 < *bytePtr10;
+            if (byteValue2 != *bytePtr10) {
 label_004059eb:
-              iVal4 = (1 - (uint32_t)bVal15) - (uint32_t)(bVal15 != 0);
+              intValue4 = (1 - (uint32_t)byteValue15) - (uint32_t)(byteValue15 != 0);
               goto label_004059f0;
             }
-            if (bVal2 == 0) break;
-            bVal2 = bPtr3[1];
-            bVal15 = bVal2 < bPtr10[1];
-            if (bVal2 != bPtr10[1]) goto label_004059eb;
-            bPtr3 = bPtr3 + 2;
-            bPtr10 = bPtr10 + 2;
-          } while (bVal2 != 0);
-          iVal4 = 0;
+            if (byteValue2 == 0) break;
+            byteValue2 = bytePtr3[1];
+            byteValue15 = byteValue2 < bytePtr10[1];
+            if (byteValue2 != bytePtr10[1]) goto label_004059eb;
+            bytePtr3 = bytePtr3 + 2;
+            bytePtr10 = bytePtr10 + 2;
+          } while (byteValue2 != 0);
+          intValue4 = 0;
 label_004059f0:
-          if (iVal4 == 0) goto label_00405a5c;
-          bPtr13 = bPtr13 + 0x404;
-          local_14 = local_14 + 1;
-        } while (local_14 < globalData_00567c90);
+          if (intValue4 == 0) goto label_00405a5c;
+          bytePtr13 = bytePtr13 + 0x404;
+          localVar_14 = localVar_14 + 1;
+        } while (localVar_14 < globalData_00567c90);
       }
-      uVal5 = 0xffffffff;
-      cPtr11 = &globalData_00567d18;
+      uintValue5 = 0xffffffff;
+      charPtr11 = &globalData_00567d18;
       do {
-        cPtr14 = cPtr11;
-        if (uVal5 == 0) break;
-        uVal5 = uVal5 - 1;
-        cPtr14 = cPtr11 + 1;
-        cVal1 = *cPtr11;
-        cPtr11 = cPtr14;
-      } while (cVal1 != '\0');
-      uVal5 = ~uVal5;
-      cPtr11 = cPtr14 + -uVal5;
-      cPtr14 = (char *)((int32_t)local_c + 0x113);
-      for (uVal6 = uVal5 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
-        *(uint32_t *)cPtr14 = *(uint32_t *)cPtr11;
-        cPtr11 = cPtr11 + 4;
-        cPtr14 = cPtr14 + 4;
+        charPtr14 = charPtr11;
+        if (uintValue5 == 0) break;
+        uintValue5 = uintValue5 - 1;
+        charPtr14 = charPtr11 + 1;
+        charValue1 = *charPtr11;
+        charPtr11 = charPtr14;
+      } while (charValue1 != '\0');
+      uintValue5 = ~uintValue5;
+      charPtr11 = charPtr14 + -uintValue5;
+      charPtr14 = (char *)((int32_t)localVar_c + 0x113);
+      for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+        *(uint32_t *)charPtr14 = *(uint32_t *)charPtr11;
+        charPtr11 = charPtr11 + 4;
+        charPtr14 = charPtr14 + 4;
       }
-      for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
-        *cPtr14 = *cPtr11;
-        cPtr11 = cPtr11 + 1;
-        cPtr14 = cPtr14 + 1;
+      for (uintValue5 = uintValue5 & 3; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+        *charPtr14 = *charPtr11;
+        charPtr11 = charPtr11 + 1;
+        charPtr14 = charPtr14 + 1;
       }
-      uVal5 = 0xffffffff;
-      cPtr11 = &globalData_00567c98;
+      uintValue5 = 0xffffffff;
+      charPtr11 = &globalData_00567c98;
       do {
-        cPtr14 = cPtr11;
-        if (uVal5 == 0) break;
-        uVal5 = uVal5 - 1;
-        cPtr14 = cPtr11 + 1;
-        cVal1 = *cPtr11;
-        cPtr11 = cPtr14;
-      } while (cVal1 != '\0');
-      uVal5 = ~uVal5;
-      cPtr11 = cPtr14 + -uVal5;
-      cPtr14 = (char *)((int32_t)local_c + 0x13);
-      for (uVal6 = uVal5 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
-        *(uint32_t *)cPtr14 = *(uint32_t *)cPtr11;
-        cPtr11 = cPtr11 + 4;
-        cPtr14 = cPtr14 + 4;
+        charPtr14 = charPtr11;
+        if (uintValue5 == 0) break;
+        uintValue5 = uintValue5 - 1;
+        charPtr14 = charPtr11 + 1;
+        charValue1 = *charPtr11;
+        charPtr11 = charPtr14;
+      } while (charValue1 != '\0');
+      uintValue5 = ~uintValue5;
+      charPtr11 = charPtr14 + -uintValue5;
+      charPtr14 = (char *)((int32_t)localVar_c + 0x13);
+      for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+        *(uint32_t *)charPtr14 = *(uint32_t *)charPtr11;
+        charPtr11 = charPtr11 + 4;
+        charPtr14 = charPtr14 + 4;
       }
-      for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
-        *cPtr14 = *cPtr11;
-        cPtr11 = cPtr11 + 1;
-        cPtr14 = cPtr14 + 1;
+      for (uintValue5 = uintValue5 & 3; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+        *charPtr14 = *charPtr11;
+        charPtr11 = charPtr11 + 1;
+        charPtr14 = charPtr14 + 1;
       }
-      local_14 = 0;
+      localVar_14 = 0;
 label_00405a5c:
       ptrVal9 = (int32_t *)0x0;
-      iVal4 = 0x7fffffff;
-      ptrVal12 = (int32_t *)(&globalData_00567d98 + local_14 * 0x404);
-      local_14 = (&globalData_00568098)[local_14 * 0x101];
-      if (0 < local_14) {
+      intValue4 = 0x7fffffff;
+      ptrVal12 = (int32_t *)(&globalData_00567d98 + localVar_14 * 0x404);
+      localVar_14 = (&globalData_00568098)[localVar_14 * 0x101];
+      if (0 < localVar_14) {
         do {
-          uVal5 = ptrVal12[2] - local_c[2] >> 0x1f;
-          uVal6 = ptrVal12[1] - local_c[1] >> 0x1f;
-          uVal8 = *ptrVal12 - *local_c >> 0x1f;
-          iVal7 = ((ptrVal12[2] - local_c[2] ^ uVal5) - uVal5) * 0x1000000 +
-                  ((ptrVal12[1] - local_c[1] ^ uVal6) - uVal6) +
-                  ((*ptrVal12 - *local_c ^ uVal8) - uVal8);
-          if (iVal7 < iVal4) {
+          uintValue5 = ptrVal12[2] - localVar_c[2] >> 0x1f;
+          uintValue6 = ptrVal12[1] - localVar_c[1] >> 0x1f;
+          uintValue8 = *ptrVal12 - *localVar_c >> 0x1f;
+          intValue7 = ((ptrVal12[2] - localVar_c[2] ^ uintValue5) - uintValue5) * 0x1000000 +
+                  ((ptrVal12[1] - localVar_c[1] ^ uintValue6) - uintValue6) +
+                  ((*ptrVal12 - *localVar_c ^ uintValue8) - uintValue8);
+          if (intValue7 < intValue4) {
             ptrVal9 = ptrVal12;
-            iVal4 = iVal7;
+            intValue4 = intValue7;
           }
           ptrVal12 = ptrVal12 + 3;
-          local_14 = local_14 + -1;
-        } while (local_14 != 0);
+          localVar_14 = localVar_14 + -1;
+        } while (localVar_14 != 0);
       }
-      iVal4 = ptrVal9[1];
-      *local_c = *ptrVal9;
-      iVal7 = ptrVal9[2];
-      local_c[1] = iVal4;
-      local_c[2] = iVal7;
-      local_10 = local_10 + 1;
-      local_c = local_c + 0x159;
-    } while (local_10 < globalData_00bc2380);
+      intValue4 = ptrVal9[1];
+      *localVar_c = *ptrVal9;
+      intValue7 = ptrVal9[2];
+      localVar_c[1] = intValue4;
+      localVar_c[2] = intValue7;
+      localVar_10 = localVar_10 + 1;
+      localVar_c = localVar_c + 0x159;
+    } while (localVar_10 < globalData_00bc2380);
   }
-  return;
+  return 0;
 }

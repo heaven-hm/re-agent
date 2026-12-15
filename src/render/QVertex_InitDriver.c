@@ -21,5 +21,5 @@ uint32_t QVertex_InitDriver(void)
   Debug_Log();
   OffscreenBuffer_InitQVertex();
   D3DQVertex_Init();
-  return;
+  return 0;
 }

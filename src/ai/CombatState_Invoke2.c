@@ -3,7 +3,7 @@
  *
  * Name      : CombatState_Invoke2
  * Module    : ai
- * Signature : uint32_t CombatState_Invoke2(uint32_t arg1)
+ * Signature : uint32_t CombatState_Invoke2(uint32_t param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "ai.h"
 
-uint32_t CombatState_Invoke2(uint32_t arg1)
+uint32_t CombatState_Invoke2(uint32_t param1)
 {
-  HumanAI_PopRoute(arg1);
-  return;
+  HumanAI_PopRoute(param1);
+  return 0;
 }

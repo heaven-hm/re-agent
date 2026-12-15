@@ -21,5 +21,5 @@ uint32_t App_SetErrorHandlers(void)
   Error_SetHandler(App_MessageBox);
   Warning_SetHandler(App_MessageBox);
   Error_SetMessageBoxHandler(App_MessageBox);
-  return;
+  return 0;
 }

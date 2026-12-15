@@ -18,5 +18,5 @@
 uint32_t GlobalLight_Delete(void)
 {
   globalData_00a8437c = 0;
-  return;
+  return 0;
 }

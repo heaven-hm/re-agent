@@ -17,5 +17,5 @@
 
 uint32_t Unresolved_004A881F(void)
 {
-  return;
+  return 0;
 }

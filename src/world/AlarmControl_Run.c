@@ -3,7 +3,7 @@
  *
  * Name      : AlarmControl_Run
  * Module    : world
- * Signature : uint32_t AlarmControl_Run(int32_t arg1)
+ * Signature : uint32_t AlarmControl_Run(int32_t valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "world.h"
 
-uint32_t AlarmControl_Run(int32_t arg1)
+uint32_t AlarmControl_Run(int32_t valueA)
 {
-  char cVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  long double fVal4;
-  uint8_t stackU_8;
+  char expr;
+  uint32_t type;
+  uint32_t tick;
+  long double floatValue4;
+  uint8_t stackUint_8;
 
-  uVal2 = Terminal_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (uVal2 & 0xffff) * 4))(arg1);
-  *(uint8_t *)(arg1 + 0x2a2) = *(uint8_t *)(arg1 + 0x2a1);
-  if ((*(char *)(arg1 + 400) == '\0') && (*(char *)(arg1 + 0x240) != '\0')) {
-    cVal1 = VarString_HasExpr(arg1 + 0x2ac);
-    if (cVal1 != '\0') {
-      fVal4 = (long double)VarString_EvalReal(arg1 + 0x2ac,arg1);
-      stackU_8 = (uint8_t)(int64_t)ROUND(fVal4);
-      *(uint8_t *)(arg1 + 0x2a0) = stackU_8;
+  type = Terminal_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(valueA);
+  *(uint8_t *)(valueA + 0x2a2) = *(uint8_t *)(valueA + 0x2a1);
+  if ((*(char *)(valueA + 400) == '\0') && (*(char *)(valueA + 0x240) != '\0')) {
+    expr = VarString_HasExpr(valueA + 0x2ac);
+    if (expr != '\0') {
+      floatValue4 = (long double)VarString_EvalReal(valueA + 0x2ac,valueA);
+      stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue4);
+      *(uint8_t *)(valueA + 0x2a0) = stackUint_8;
     }
-    if (*(char *)(arg1 + 0x2a0) != '\0') {
-      uVal3 = Level_GetTick();
-      *(uint32_t *)(arg1 + 0x2a4) = uVal3;
+    if (*(char *)(valueA + 0x2a0) != '\0') {
+      tick = Level_GetTick();
+      *(uint32_t *)(valueA + 0x2a4) = tick;
     }
-    cVal1 = VarString_HasExpr(arg1 + 0x2fc);
-    if (cVal1 != '\0') {
-      fVal4 = (long double)VarString_EvalReal(arg1 + 0x2fc,arg1);
-      stackU_8 = (uint8_t)(int64_t)ROUND(fVal4);
-      *(uint8_t *)(arg1 + 0x2a1) = stackU_8;
-      return;
+    expr = VarString_HasExpr(valueA + 0x2fc);
+    if (expr != '\0') {
+      floatValue4 = (long double)VarString_EvalReal(valueA + 0x2fc,valueA);
+      stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue4);
+      *(uint8_t *)(valueA + 0x2a1) = stackUint_8;
+      return 0;
     }
   }
   else {
-    *(uint8_t *)(arg1 + 0x2a0) = 0;
-    *(uint8_t *)(arg1 + 0x2a1) = 0;
+    *(uint8_t *)(valueA + 0x2a0) = 0;
+    *(uint8_t *)(valueA + 0x2a1) = 0;
   }
-  return;
+  return 0;
 }

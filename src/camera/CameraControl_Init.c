@@ -17,13 +17,13 @@
 
 uint32_t CameraControl_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
 
-  uVal1 = Task_GetRootType(0,0);
-  uVal1 = TaskType_New(string_CameraControlTask_0054d978,0x2c,uVal1);
-  globalData_0054d974 = (uint16_t)uVal1;
-  QTask_TriggerEvent(uVal1,1,CameraControl_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054d974) & 0xFFFFULL))),2,Task_Nothing);
-  return;
+  rootType = Task_GetRootType(0,0);
+  rootType = TaskType_New(string_CameraControlTask_0054d978,0x2c,rootType);
+  globalData_0054d974 = (uint16_t)rootType;
+  TaskType_SetHandler2(rootType,1,CameraControl_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054d974) & 0xFFFFULL))),2,Task_Nothing);
+  return 0;
 }

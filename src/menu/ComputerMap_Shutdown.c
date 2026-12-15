@@ -19,5 +19,5 @@ uint32_t ComputerMap_Shutdown(void)
 {
   TaskType_Free(globalData_005bdd90);
   TaskEvent_Free(globalData_0053f760);
-  return;
+  return 0;
 }

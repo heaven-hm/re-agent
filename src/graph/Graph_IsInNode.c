@@ -3,7 +3,7 @@
  *
  * Name      : Graph_IsInNode
  * Module    : graph
- * Signature : uint32_t Graph_IsInNode(double *arg1, int32_t arg2, double arg3, int32_t arg4)
+ * Signature : uint32_t Graph_IsInNode(double * position, int32_t node, double tol, int32_t checkZ)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,70 +15,70 @@
  */
 #include "graph.h"
 
-uint32_t Graph_IsInNode(double *arg1, int32_t arg2, double arg3, int32_t arg4)
+uint32_t Graph_IsInNode(double * position, int32_t node, double tol, int32_t checkZ)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  uint32_t uVal5;
-  uint16_t uVal6;
-  double local_58;
-  double local_50;
-  uint32_t local_48;
-  uint32_t stackU_44;
-  double local_40;
-  double local_38;
-  double local_30;
-  float local_28;
-  float local_24;
-  float local_1c;
-  float local_18;
-  float local_10;
-  float local_c;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  uint32_t zero;
+  uint16_t uintValue6;
+  double localVar_58;
+  double localVar_50;
+  uint32_t localVar_48;
+  uint32_t stackUint_44;
+  double localVar_40;
+  double localVar_38;
+  double localVar_30;
+  float localVar_28;
+  float localVar_24;
+  float localVar_1c;
+  float localVar_18;
+  float localVar_10;
+  float localVar_c;
 
-  Graph_GetNodePos(&local_40,arg2);
-  local_58 = *arg1 - local_40;
-  local_50 = arg1[1] - local_38;
-  local_30 = arg1[2] - local_30;
-  if (arg4 != '\0') {
-    if (local_30 < 0.0) {
-      local_30 = -local_30;
+  Graph_GetNodePos(&localVar_40,node);
+  localVar_58 = *position - localVar_40;
+  localVar_50 = position[1] - localVar_38;
+  localVar_30 = position[2] - localVar_30;
+  if (checkZ != '\0') {
+    if (localVar_30 < 0.0) {
+      localVar_30 = -localVar_30;
     }
-    if (local_30 >= 4096.0 && (local_30 == 4096.0) == 0) {
-      return (uint32_t)(uint16_t)((uint16_t)(local_30 < 4096.0) << 8 | (uint16_t)igi_nan_cmp(local_30) << 10 |
-                           (uint16_t)(local_30 == 4096.0) << 0xe);
+    if (localVar_30 >= 4096.0 && (localVar_30 == 4096.0) == 0) {
+      return (uint32_t)(uint16_t)((uint16_t)(localVar_30 < 4096.0) << 8 | (uint16_t)igi_nan_cmp(localVar_30) << 10 |
+                           (uint16_t)(localVar_30 == 4096.0) << 0xe);
     }
   }
-  local_48 = 0;
-  stackU_44 = 0;
-  uVal5 = Vec3d_IsZero(&local_58);
-  if ((char)uVal5 == '\0') {
-    Graph_GetNodeMatrix(&local_28,arg2,1);
-    fVal1 = local_28 * (float)local_58 +
-            local_1c * (float)local_50 + local_10 * (float)(double)((uint64_t)(((uint64_t)(stackU_44) << 32) | ((uint64_t)(local_48) & 0xFFFFFFFFULL)));
-    fVal2 = local_24 * (float)local_58 +
-            local_18 * (float)local_50 + local_c * (float)(double)((uint64_t)(((uint64_t)(stackU_44) << 32) | ((uint64_t)(local_48) & 0xFFFFFFFFULL)));
-    fVal3 = *(float *)(arg2 + 0x24) + (float)arg3;
-    fVal4 = fVal3 * -4096.0;
-    uVal5 = (uint32_t)(uint16_t)((uint16_t)(fVal1 < fVal4) << 8 | (uint16_t)(igi_nan_cmp(fVal1) || igi_nan_cmp(fVal4)) << 10 |
-                          (uint16_t)(fVal1 == fVal4) << 0xe);
-    if (fVal1 >= fVal4) {
-      fVal3 = fVal3 * 4096.0;
-      uVal5 = (uint32_t)(uint16_t)((uint16_t)(fVal1 < fVal3) << 8 | (uint16_t)(igi_nan_cmp(fVal1) || igi_nan_cmp(fVal3)) << 10
-                            | (uint16_t)(fVal1 == fVal3) << 0xe);
-      if ((fVal1 < fVal3 || (fVal1 == fVal3) != 0) &&
-         (uVal5 = (uint32_t)(uint16_t)((uint16_t)(fVal2 < fVal4) << 8 |
-                                 (uint16_t)(igi_nan_cmp(fVal2) || igi_nan_cmp(fVal4)) << 10 |
-                                (uint16_t)(fVal2 == fVal4) << 0xe), fVal2 >= fVal4)) {
-        uVal6 = (uint16_t)(fVal2 < fVal3) << 8 | (uint16_t)(igi_nan_cmp(fVal2) || igi_nan_cmp(fVal3)) << 10 |
-                (uint16_t)(fVal2 == fVal3) << 0xe;
-        uVal5 = (uint32_t)uVal6;
-        if (fVal2 < fVal3 || (fVal2 == fVal3) != 0) {
-          return ((uint32_t)(((uint64_t)((uint3)(uint8_t)(uVal6 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+  localVar_48 = 0;
+  stackUint_44 = 0;
+  zero = Vec3d_IsZero(&localVar_58);
+  if ((char)zero == '\0') {
+    Graph_GetNodeMatrix(&localVar_28,node,1);
+    floatValue1 = localVar_28 * (float)localVar_58 +
+            localVar_1c * (float)localVar_50 + localVar_10 * (float)(double)((uint64_t)(((uint64_t)(stackUint_44) << 32) | ((uint64_t)(localVar_48) & 0xFFFFFFFFULL)));
+    floatValue2 = localVar_24 * (float)localVar_58 +
+            localVar_18 * (float)localVar_50 + localVar_c * (float)(double)((uint64_t)(((uint64_t)(stackUint_44) << 32) | ((uint64_t)(localVar_48) & 0xFFFFFFFFULL)));
+    floatValue3 = *(float *)(node + 0x24) + (float)tol;
+    floatValue4 = floatValue3 * -4096.0;
+    zero = (uint32_t)(uint16_t)((uint16_t)(floatValue1 < floatValue4) << 8 | (uint16_t)(igi_nan_cmp(floatValue1) || igi_nan_cmp(floatValue4)) << 10 |
+                          (uint16_t)(floatValue1 == floatValue4) << 0xe);
+    if (floatValue1 >= floatValue4) {
+      floatValue3 = floatValue3 * 4096.0;
+      zero = (uint32_t)(uint16_t)((uint16_t)(floatValue1 < floatValue3) << 8 | (uint16_t)(igi_nan_cmp(floatValue1) || igi_nan_cmp(floatValue3)) << 10
+                            | (uint16_t)(floatValue1 == floatValue3) << 0xe);
+      if ((floatValue1 < floatValue3 || (floatValue1 == floatValue3) != 0) &&
+         (zero = (uint32_t)(uint16_t)((uint16_t)(floatValue2 < floatValue4) << 8 |
+                                 (uint16_t)(igi_nan_cmp(floatValue2) || igi_nan_cmp(floatValue4)) << 10 |
+                                (uint16_t)(floatValue2 == floatValue4) << 0xe), floatValue2 >= floatValue4)) {
+        uintValue6 = (uint16_t)(floatValue2 < floatValue3) << 8 | (uint16_t)(igi_nan_cmp(floatValue2) || igi_nan_cmp(floatValue3)) << 10 |
+                (uint16_t)(floatValue2 == floatValue3) << 0xe;
+        zero = (uint32_t)uintValue6;
+        if (floatValue2 < floatValue3 || (floatValue2 == floatValue3) != 0) {
+          return ((uint32_t)(((uint64_t)((uint3)(uint8_t)(uintValue6 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
         }
       }
     }
   }
-  return uVal5 & 0xffffff00;
+  return zero & 0xffffff00;
 }

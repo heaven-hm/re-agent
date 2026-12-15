@@ -18,5 +18,5 @@
 uint32_t AnimSound_Close(void)
 {
   TaskType_Free(globalData_00a83764);
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessage_Delete
  * Module    : menu
- * Signature : uint32_t StatusMessage_Delete(int32_t arg1)
+ * Signature : uint32_t StatusMessage_Delete(int32_t matrix)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessage_Delete(int32_t arg1)
+uint32_t StatusMessage_Delete(int32_t matrix)
 {
-  int32_t iVal1;
+  int32_t deactivateEvent;
 
-  iVal1 = Task_GetId(arg1);
-  if (-1 < iVal1) {
-    iVal1 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
+  deactivateEvent = Task_GetId(matrix);
+  if (-1 < deactivateEvent) {
+    deactivateEvent = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(matrix + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(matrix + 0x1c)])(matrix);
     }
   }
-  VarString_Free(arg1 + 0x60);
-  if (*(int32_t *)(arg1 + 0xb0) != 0) {
-    Mem_Free(*(int32_t *)(arg1 + 0xb0));
-    *(uint32_t *)(arg1 + 0xb0) = 0;
+  VarString_Free(matrix + 0x60);
+  if (*(int32_t *)(matrix + 0xb0) != 0) {
+    Mem_Free(*(int32_t *)(matrix + 0xb0));
+    *(uint32_t *)(matrix + 0xb0) = 0;
   }
-  return;
+  return 0;
 }

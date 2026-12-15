@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_BendVerts
  * Module    : anim
- * Signature : uint32_t SplineObj_BendVerts(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t SplineObj_BendVerts(int32_t text, uint32_t * list)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,109 +15,109 @@
  */
 #include "anim.h"
 
-uint32_t SplineObj_BendVerts(int32_t arg1, uint32_t *arg2)
+uint32_t SplineObj_BendVerts(int32_t text, uint32_t * list)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
-  float fVal8;
-  float fVal9;
-  float fVal10;
-  float fVal11;
-  float fVal12;
-  float fVal13;
-  float fVal14;
-  float fVal15;
-  int32_t iVal16;
-  float * fPtr17;
-  int32_t iVal18;
-  int32_t local_20;
+  int32_t entryOffset;
+  int32_t entryOffset2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
+  float floatValue8;
+  float floatValue9;
+  float floatValue10;
+  float floatValue11;
+  float floatValue12;
+  float floatValue13;
+  float floatValue14;
+  float floatValue15;
+  int32_t intValue16;
+  float * floatPtr17;
+  int32_t intValue18;
+  int32_t localVar_20;
 
-  iVal16 = arg1;
-  fPtr17 = (float *)*arg2;
-  if (*(char *)(arg1 + 0x5b4) == '\0') {
-    if (*(char *)(arg1 + 0x5b5) == '\0') {
-      fVal3 = *(float *)(arg1 + 0xfc);
+  intValue16 = text;
+  floatPtr17 = (float *)*list;
+  if (*(char *)(text + 0x5b4) == '\0') {
+    if (*(char *)(text + 0x5b5) == '\0') {
+      floatValue3 = *(float *)(text + 0xfc);
     }
     else {
-      fVal3 = *(float *)(arg1 + 0x100);
+      floatValue3 = *(float *)(text + 0x100);
     }
-    fVal4 = (float)*(int32_t *)(arg1 + 0x59c) *
-            (1.0 / (*(float *)(arg1 + 0x100) - *(float *)(arg1 + 0xfc)));
-    if (*(char *)(arg1 + 0x5b5) != '\0') {
-      fVal4 = -fVal4;
+    floatValue4 = (float)*(int32_t *)(text + 0x59c) *
+            (1.0 / (*(float *)(text + 0x100) - *(float *)(text + 0xfc)));
+    if (*(char *)(text + 0x5b5) != '\0') {
+      floatValue4 = -floatValue4;
     }
-    iVal18 = 0;
-    if (0 < (int32_t)arg2[1]) {
+    intValue18 = 0;
+    if (0 < (int32_t)list[1]) {
       do {
-        fVal5 = (-fVal3 + *fPtr17) * fVal4;
-        local_20 = (int32_t)(int64_t)ROUND(fVal5);
-        arg1 = local_20;
-        if (local_20 == *(int32_t *)(iVal16 + 0x59c)) {
-          arg1 = local_20 + -1;
+        floatValue5 = (-floatValue3 + *floatPtr17) * floatValue4;
+        localVar_20 = (int32_t)(int64_t)ROUND(floatValue5);
+        text = localVar_20;
+        if (localVar_20 == *(int32_t *)(intValue16 + 0x59c)) {
+          text = localVar_20 + -1;
         }
-        fVal5 = fVal5 - (float)arg1;
-        if (0.0 <= fVal5) {
-          if (1.0 < fVal5) {
-            fVal5 = 1.0;
+        floatValue5 = floatValue5 - (float)text;
+        if (0.0 <= floatValue5) {
+          if (1.0 < floatValue5) {
+            floatValue5 = 1.0;
           }
         }
         else {
-          fVal5 = 0.0;
+          floatValue5 = 0.0;
         }
-        iVal18 = iVal18 + 1;
-        iVal1 = iVal16 + arg1 * 0x28;
-        iVal2 = iVal16 + arg1 * 0xc;
-        fVal13 = *(float *)(iVal16 + 0x204 + arg1 * 0x28) * fPtr17[1] +
-                 *(float *)(iVal16 + 0x208 + arg1 * 0x28) * fPtr17[2] +
-                 *(float *)(iVal2 + 0x104);
-        fVal14 = *(float *)(iVal1 + 0x210) * fPtr17[1] + *(float *)(iVal1 + 0x214) * fPtr17[2] +
-                 *(float *)(iVal16 + (arg1 * 3 + 0x42) * 4);
-        fVal15 = *(float *)(iVal1 + 0x21c) * fPtr17[1] + *(float *)(iVal1 + 0x220) * fPtr17[2] +
-                 *(float *)(iVal2 + 0x10c);
-        fVal6 = *(float *)(iVal1 + 0x23c);
-        fVal7 = *(float *)(iVal1 + 0x238);
-        fVal8 = *(float *)(iVal1 + 0x248);
-        fVal9 = *(float *)(iVal1 + 0x244);
-        fVal10 = fPtr17[1];
-        fVal11 = *(float *)(iVal16 + (arg1 * 3 + 0x45) * 4);
-        fVal12 = *(float *)(iVal2 + 0x118);
-        *fPtr17 = ((*(float *)(iVal1 + 0x22c) * fPtr17[1] + *(float *)(iVal1 + 0x230) * fPtr17[2]
-                    + *(float *)(iVal2 + 0x110)) - fVal13) * fVal5 + fVal13;
-        fPtr17[1] = ((fVal7 * fPtr17[1] + fVal6 * fPtr17[2] + fVal11) - fVal14) * fVal5 + fVal14;
-        fPtr17[2] = ((fVal9 * fVal10 + fVal8 * fPtr17[2] + fVal12) - fVal15) * fVal5 + fVal15;
-        fPtr17 = fPtr17 + 6;
-      } while (iVal18 < (int32_t)arg2[1]);
+        intValue18 = intValue18 + 1;
+        entryOffset = intValue16 + text * 0x28;
+        entryOffset2 = intValue16 + text * 0xc;
+        floatValue13 = *(float *)(intValue16 + 0x204 + text * 0x28) * floatPtr17[1] +
+                 *(float *)(intValue16 + 0x208 + text * 0x28) * floatPtr17[2] +
+                 *(float *)(entryOffset2 + 0x104);
+        floatValue14 = *(float *)(entryOffset + 0x210) * floatPtr17[1] + *(float *)(entryOffset + 0x214) * floatPtr17[2] +
+                 *(float *)(intValue16 + (text * 3 + 0x42) * 4);
+        floatValue15 = *(float *)(entryOffset + 0x21c) * floatPtr17[1] + *(float *)(entryOffset + 0x220) * floatPtr17[2] +
+                 *(float *)(entryOffset2 + 0x10c);
+        floatValue6 = *(float *)(entryOffset + 0x23c);
+        floatValue7 = *(float *)(entryOffset + 0x238);
+        floatValue8 = *(float *)(entryOffset + 0x248);
+        floatValue9 = *(float *)(entryOffset + 0x244);
+        floatValue10 = floatPtr17[1];
+        floatValue11 = *(float *)(intValue16 + (text * 3 + 0x45) * 4);
+        floatValue12 = *(float *)(entryOffset2 + 0x118);
+        *floatPtr17 = ((*(float *)(entryOffset + 0x22c) * floatPtr17[1] + *(float *)(entryOffset + 0x230) * floatPtr17[2]
+                    + *(float *)(entryOffset2 + 0x110)) - floatValue13) * floatValue5 + floatValue13;
+        floatPtr17[1] = ((floatValue7 * floatPtr17[1] + floatValue6 * floatPtr17[2] + floatValue11) - floatValue14) * floatValue5 + floatValue14;
+        floatPtr17[2] = ((floatValue9 * floatValue10 + floatValue8 * floatPtr17[2] + floatValue12) - floatValue15) * floatValue5 + floatValue15;
+        floatPtr17 = floatPtr17 + 6;
+      } while (intValue18 < (int32_t)list[1]);
     }
   }
   else {
-    fVal3 = *(float *)(arg1 + 0xfc);
-    fVal4 = *(float *)(arg1 + 0x100);
-    iVal16 = 0;
-    if (0 < (int32_t)arg2[1]) {
+    floatValue3 = *(float *)(text + 0xfc);
+    floatValue4 = *(float *)(text + 0x100);
+    intValue16 = 0;
+    if (0 < (int32_t)list[1]) {
       do {
-        fVal13 = *fPtr17 - (fVal3 + fVal4) * 0.5;
-        fVal5 = fPtr17[1];
-        fVal6 = fPtr17[2];
-        iVal16 = iVal16 + 1;
-        fVal7 = *(float *)(arg1 + 0x84);
-        fVal8 = *(float *)(arg1 + 0x80);
-        fVal9 = *(float *)(arg1 + 0x7c);
-        fVal10 = *(float *)(arg1 + 0x88);
-        fVal11 = *(float *)(arg1 + 0x90);
-        fVal12 = *(float *)(arg1 + 0x8c);
-        *fPtr17 = fVal5 * *(float *)(arg1 + 0x74) +
-                   fVal6 * *(float *)(arg1 + 0x78) + fVal13 * *(float *)(arg1 + 0x70);
-        fPtr17[1] = fVal13 * fVal9 + fVal5 * fVal8 + fVal6 * fVal7;
-        fPtr17[2] = fVal5 * fVal12 + fVal6 * fVal11 + fVal13 * fVal10;
-        fPtr17 = fPtr17 + 6;
-      } while (iVal16 < (int32_t)arg2[1]);
-      return;
+        floatValue13 = *floatPtr17 - (floatValue3 + floatValue4) * 0.5;
+        floatValue5 = floatPtr17[1];
+        floatValue6 = floatPtr17[2];
+        intValue16 = intValue16 + 1;
+        floatValue7 = *(float *)(text + 0x84);
+        floatValue8 = *(float *)(text + 0x80);
+        floatValue9 = *(float *)(text + 0x7c);
+        floatValue10 = *(float *)(text + 0x88);
+        floatValue11 = *(float *)(text + 0x90);
+        floatValue12 = *(float *)(text + 0x8c);
+        *floatPtr17 = floatValue5 * *(float *)(text + 0x74) +
+                   floatValue6 * *(float *)(text + 0x78) + floatValue13 * *(float *)(text + 0x70);
+        floatPtr17[1] = floatValue13 * floatValue9 + floatValue5 * floatValue8 + floatValue6 * floatValue7;
+        floatPtr17[2] = floatValue5 * floatValue12 + floatValue6 * floatValue11 + floatValue13 * floatValue10;
+        floatPtr17 = floatPtr17 + 6;
+      } while (intValue16 < (int32_t)list[1]);
+      return 0;
     }
   }
-  return;
+  return 0;
 }

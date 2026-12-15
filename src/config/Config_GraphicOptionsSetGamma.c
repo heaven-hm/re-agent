@@ -3,7 +3,7 @@
  *
  * Name      : Config_GraphicOptionsSetGamma
  * Module    : config
- * Signature : uint32_t Config_GraphicOptionsSetGamma(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t Config_GraphicOptionsSetGamma(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "config.h"
 
-uint32_t Config_GraphicOptionsSetGamma(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t Config_GraphicOptionsSetGamma(uint32_t * out, uint32_t data, uint32_t args)
 {
-  int32_t iVal1;
-  uint8_t ** uPtrPtr2;
-  long double fVal3;
-  uint8_t * stackPtrArr_18 [6];
+  int32_t graphicOptions;
+  uint8_t ** uintPtrPtr2;
+  long double argReal;
+  uint8_t * stackPtrArray_18 [6];
 
-  fVal3 = (long double)Script_GetArgReal(arg3,0);
-  iVal1 = Config_GetGraphicOptions();
-  *(float *)(iVal1 + 0x214) = (float)fVal3;
-  stackPtrArr_18[0] = (uint8_t *)0x0;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x0;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr2 = stackPtrArr_18;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg1 = *uPtrPtr2;
-    uPtrPtr2 = uPtrPtr2 + 1;
-    arg1 = arg1 + 1;
+  argReal = (long double)Script_GetArgReal(args,0);
+  graphicOptions = Config_GetGraphicOptions();
+  *(float *)(graphicOptions + 0x214) = (float)argReal;
+  stackPtrArray_18[0] = (uint8_t *)0x0;
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = (uint8_t *)0x0;
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr2 = stackPtrArray_18;
+  for (graphicOptions = 6; graphicOptions != 0; graphicOptions = graphicOptions + -1) {
+    *out = *uintPtrPtr2;
+    uintPtrPtr2 = uintPtrPtr2 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

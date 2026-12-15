@@ -3,9 +3,9 @@
  *
  * Name      : Sector_FloodPortals
  * Module    : world
- * Signature : uint32_t Sector_FloodPortals(int32_t *arg1, float *arg2, float *arg3, int32_t arg4)
+ * Signature : uint32_t Sector_FloodPortals(int32_t * text, float * min, float * max, int32_t lod)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,61 +15,61 @@
  */
 #include "world.h"
 
-uint32_t Sector_FloodPortals(int32_t *arg1, float *arg2, float *arg3, int32_t arg4)
+uint32_t Sector_FloodPortals(int32_t * text, float * min, float * max, int32_t lod)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t intValue3;
   int32_t * ptrVal4;
-  int32_t iVal5;
+  int32_t screenRect;
   int32_t * ptrVal6;
-  int32_t iVal7;
-  int32_t iVal8;
-  int32_t local_24;
-  int32_t local_20;
-  float local_10;
-  float local_c;
-  float local_8;
-  float local_4;
+  int32_t intValue7;
+  int32_t intValue8;
+  int32_t localVar_24;
+  int32_t localVar_20;
+  float localVar_10;
+  float localVar_c;
+  float localVar_8;
+  float localVar_4;
 
-  iVal1 = *(int32_t *)(*(int32_t *)(*(int32_t *)(arg1[0x1b] + arg4 * 4) + 0xc) + 0xc);
-  local_24 = 0;
-  if (0 < *(int16_t *)(iVal1 + 0x84)) {
-    local_20 = 0;
+  intValue1 = *(int32_t *)(*(int32_t *)(*(int32_t *)(text[0x1b] + lod * 4) + 0xc) + 0xc);
+  localVar_24 = 0;
+  if (0 < *(int16_t *)(intValue1 + 0x84)) {
+    localVar_20 = 0;
     do {
-      iVal2 = *(int32_t *)(*(int32_t *)(iVal1 + 0x98) + 0x10 + local_20);
-      iVal5 = Portal_GetScreenRect(arg1,arg4,local_24,arg2,arg3,&local_8,&local_10);
-      if (iVal5 != 0) {
-        if (local_8 <= *arg2) {
-          local_8 = *arg2;
+      intValue2 = *(int32_t *)(*(int32_t *)(intValue1 + 0x98) + 0x10 + localVar_20);
+      screenRect = Portal_GetScreenRect(text,lod,localVar_24,min,max,&localVar_8,&localVar_10);
+      if (screenRect != 0) {
+        if (localVar_8 <= *min) {
+          localVar_8 = *min;
         }
-        if (local_4 <= arg2[1]) {
-          local_4 = arg2[1];
+        if (localVar_4 <= min[1]) {
+          localVar_4 = min[1];
         }
-        if (*arg3 <= local_10) {
-          local_10 = *arg3;
+        if (*max <= localVar_10) {
+          localVar_10 = *max;
         }
         ptrVal6 = globalData_00a5e354;
         ptrVal4 = globalData_00a5e354;
-        if (arg3[1] <= local_c) {
-          local_c = arg3[1];
+        if (max[1] <= localVar_c) {
+          localVar_c = max[1];
         }
         do {
           if (ptrVal4 == (int32_t *)0x0) break;
-          if (ptrVal4 != arg1) {
-            iVal5 = ModelObj_GetLOD(ptrVal4);
-            if (iVal5 != -1) {
-              iVal7 = 0;
-              iVal3 = *(int32_t *)(*(int32_t *)(*(int32_t *)(ptrVal4[0x1b] + iVal5 * 4) + 0xc) + 0xc);
-              if (0 < *(int16_t *)(iVal3 + 0x84)) {
-                iVal8 = 0;
+          if (ptrVal4 != text) {
+            screenRect = ModelObj_GetLOD(ptrVal4);
+            if (screenRect != -1) {
+              intValue7 = 0;
+              intValue3 = *(int32_t *)(*(int32_t *)(*(int32_t *)(ptrVal4[0x1b] + screenRect * 4) + 0xc) + 0xc);
+              if (0 < *(int16_t *)(intValue3 + 0x84)) {
+                intValue8 = 0;
                 do {
-                  if (*(int32_t *)(*(int32_t *)(iVal3 + 0x98) + 0x10 + iVal8) == iVal2) {
-                    Sector_AddVisible(ptrVal4,&local_8,&local_10,iVal5);
+                  if (*(int32_t *)(*(int32_t *)(intValue3 + 0x98) + 0x10 + intValue8) == intValue2) {
+                    Sector_AddVisible(ptrVal4,&localVar_8,&localVar_10,screenRect);
                   }
-                  iVal7 = iVal7 + 1;
-                  iVal8 = iVal8 + 0x14;
-                } while (iVal7 < *(int16_t *)(iVal3 + 0x84));
+                  intValue7 = intValue7 + 1;
+                  intValue8 = intValue8 + 0x14;
+                } while (intValue7 < *(int16_t *)(intValue3 + 0x84));
               }
             }
             ptrVal6 = globalData_00a5e354;
@@ -77,18 +77,18 @@ uint32_t Sector_FloodPortals(int32_t *arg1, float *arg2, float *arg3, int32_t ar
           if (ptrVal4 == ptrVal6) {
             if (ptrVal4[0x52] == 0) break;
             ptrVal4 = *(int32_t **)(ptrVal4[0x52] + 8);
-            iVal5 = *ptrVal4;
+            screenRect = *ptrVal4;
           }
           else {
             ptrVal4 = (int32_t *)*ptrVal4;
             if (ptrVal4 == (int32_t *)0x0) break;
-            iVal5 = *ptrVal4;
+            screenRect = *ptrVal4;
           }
-        } while (iVal5 != 0);
+        } while (screenRect != 0);
       }
-      local_20 = local_20 + 0x14;
-      local_24 = local_24 + 1;
-    } while (local_24 < *(int16_t *)(iVal1 + 0x84));
+      localVar_20 = localVar_20 + 0x14;
+      localVar_24 = localVar_24 + 1;
+    } while (localVar_24 < *(int16_t *)(intValue1 + 0x84));
   }
-  return;
+  return 0;
 }

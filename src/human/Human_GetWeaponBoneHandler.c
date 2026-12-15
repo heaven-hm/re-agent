@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetWeaponBoneHandler
  * Module    : human
- * Signature : uint32_t Human_GetWeaponBoneHandler(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Human_GetWeaponBoneHandler(int32_t param1, int32_t * param2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "human.h"
 
-uint32_t Human_GetWeaponBoneHandler(int32_t arg1, int32_t *arg2)
+uint32_t Human_GetWeaponBoneHandler(int32_t param1, int32_t * param2)
 {
-  float fVal1;
-  float fVal2;
-  int32_t iVal3;
-  int32_t iVal4;
+  float floatValue1;
+  float floatValue2;
+  int32_t intValue3;
+  int32_t intValue4;
   int32_t * ptrVal5;
   int32_t * ptrVal6;
 
-  iVal4 = *(int32_t *)(arg1 + 0x4ec);
-  if ((*arg2 == 0) || (*(char *)(iVal4 + 0xd9) == '\0')) {
-    iVal4 = *(int32_t *)(arg1 + 0x70);
-    fVal1 = *(float *)(iVal4 + 0xb74);
-    fVal2 = *(float *)(iVal4 + 0xb78);
-    *(double *)(arg2 + 2) =
-         (double)(*(float *)(iVal4 + 0xb70) + (float)*(double *)(arg1 + 0x20));
-    *(double *)(arg2 + 4) = (double)(fVal1 + (float)*(double *)(arg1 + 0x28));
-    *(double *)(arg2 + 6) = (double)(fVal2 + (float)*(double *)(arg1 + 0x30));
-    ptrVal5 = (int32_t *)(*(int32_t *)(arg1 + 0x70) + 0xb7c);
-    ptrVal6 = arg2 + 8;
-    for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
+  intValue4 = *(int32_t *)(param1 + 0x4ec);
+  if ((*param2 == 0) || (*(char *)(intValue4 + 0xd9) == '\0')) {
+    intValue4 = *(int32_t *)(param1 + 0x70);
+    floatValue1 = *(float *)(intValue4 + 0xb74);
+    floatValue2 = *(float *)(intValue4 + 0xb78);
+    *(double *)(param2 + 2) =
+         (double)(*(float *)(intValue4 + 0xb70) + (float)*(double *)(param1 + 0x20));
+    *(double *)(param2 + 4) = (double)(floatValue1 + (float)*(double *)(param1 + 0x28));
+    *(double *)(param2 + 6) = (double)(floatValue2 + (float)*(double *)(param1 + 0x30));
+    ptrVal5 = (int32_t *)(*(int32_t *)(param1 + 0x70) + 0xb7c);
+    ptrVal6 = param2 + 8;
+    for (intValue4 = 10; intValue4 != 0; intValue4 = intValue4 + -1) {
       *ptrVal6 = *ptrVal5;
       ptrVal5 = ptrVal5 + 1;
       ptrVal6 = ptrVal6 + 1;
     }
-    *arg2 = 0;
-    return;
+    *param2 = 0;
+    return 0;
   }
-  iVal3 = *(int32_t *)(iVal4 + 0x70);
-  fVal1 = *(float *)(iVal3 + 0x1a8);
-  fVal2 = *(float *)(iVal3 + 0x1ac);
-  *(double *)(arg2 + 2) = (double)(*(float *)(iVal3 + 0x1a4) + (float)*(double *)(iVal4 + 0x20));
-  *(double *)(arg2 + 4) = (double)(fVal1 + (float)*(double *)(iVal4 + 0x28));
-  *(double *)(arg2 + 6) = (double)(fVal2 + (float)*(double *)(iVal4 + 0x30));
-  ptrVal5 = (int32_t *)(*(int32_t *)(iVal4 + 0x70) + 0x1b0);
-  ptrVal6 = arg2 + 8;
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
+  intValue3 = *(int32_t *)(intValue4 + 0x70);
+  floatValue1 = *(float *)(intValue3 + 0x1a8);
+  floatValue2 = *(float *)(intValue3 + 0x1ac);
+  *(double *)(param2 + 2) = (double)(*(float *)(intValue3 + 0x1a4) + (float)*(double *)(intValue4 + 0x20));
+  *(double *)(param2 + 4) = (double)(floatValue1 + (float)*(double *)(intValue4 + 0x28));
+  *(double *)(param2 + 6) = (double)(floatValue2 + (float)*(double *)(intValue4 + 0x30));
+  ptrVal5 = (int32_t *)(*(int32_t *)(intValue4 + 0x70) + 0x1b0);
+  ptrVal6 = param2 + 8;
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
     *ptrVal6 = *ptrVal5;
     ptrVal5 = ptrVal5 + 1;
     ptrVal6 = ptrVal6 + 1;
   }
-  return;
+  return 0;
 }

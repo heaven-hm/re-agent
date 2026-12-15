@@ -3,7 +3,7 @@
  *
  * Name      : Scene_SetRect
  * Module    : render
- * Signature : uint32_t Scene_SetRect(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Scene_SetRect(int32_t text, uint32_t * rect)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "render.h"
 
-uint32_t Scene_SetRect(int32_t arg1, uint32_t *arg2)
+uint32_t Scene_SetRect(int32_t text, uint32_t * rect)
 {
-  uint32_t uVal1;
-  float local_10;
-  float local_c;
-  uint32_t local_8;
-  uint32_t local_4;
+  uint32_t clipWindowPrim;
+  float localVar_10;
+  float localVar_c;
+  uint32_t localVar_8;
+  uint32_t localVar_4;
 
-  *(uint32_t *)(arg1 + 0x18) = *arg2;
-  *(uint32_t *)(arg1 + 0x1c) = arg2[1];
-  *(uint32_t *)(arg1 + 0x20) = arg2[2];
-  *(uint32_t *)(arg1 + 0x24) = arg2[3];
-  *(float *)(arg1 + 0x28) = (float)arg2[2] * 0.5;
-  *(float *)(arg1 + 0x2c) = (float)arg2[3] * 0.5;
-  uVal1 = Display_GetClipWindowPrim();
-  local_8 = *(uint32_t *)(arg1 + 0x18);
-  local_4 = *(uint32_t *)(arg1 + 0x1c);
-  local_10 = *(float *)(arg1 + 0x20) + *(float *)(arg1 + 0x18);
-  *(uint32_t *)(arg1 + 0x10) = uVal1;
-  local_c = *(float *)(arg1 + 0x24) + *(float *)(arg1 + 0x1c);
-  Scene_SetBounds(arg1,&local_8,&local_10);
-  return;
+  *(uint32_t *)(text + 0x18) = *rect;
+  *(uint32_t *)(text + 0x1c) = rect[1];
+  *(uint32_t *)(text + 0x20) = rect[2];
+  *(uint32_t *)(text + 0x24) = rect[3];
+  *(float *)(text + 0x28) = (float)rect[2] * 0.5;
+  *(float *)(text + 0x2c) = (float)rect[3] * 0.5;
+  clipWindowPrim = Display_GetClipWindowPrim();
+  localVar_8 = *(uint32_t *)(text + 0x18);
+  localVar_4 = *(uint32_t *)(text + 0x1c);
+  localVar_10 = *(float *)(text + 0x20) + *(float *)(text + 0x18);
+  *(uint32_t *)(text + 0x10) = clipWindowPrim;
+  localVar_c = *(float *)(text + 0x24) + *(float *)(text + 0x1c);
+  Scene_SetBounds(text,&localVar_8,&localVar_10);
+  return 0;
 }

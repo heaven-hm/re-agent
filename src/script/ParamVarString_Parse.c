@@ -3,7 +3,7 @@
  *
  * Name      : ParamVarString_Parse
  * Module    : script
- * Signature : uint32_t ParamVarString_Parse(int32_t *arg1, int32_t *arg2)
+ * Signature : uint32_t ParamVarString_Parse(int32_t * vector, int32_t * count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,65 +15,65 @@
  */
 #include "script.h"
 
-uint32_t ParamVarString_Parse(int32_t *arg1, int32_t *arg2)
+uint32_t ParamVarString_Parse(int32_t * vector, int32_t * count)
 {
-  char cVal1;
-  char * cPtr2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  char * cPtr6;
-  char * cPtr7;
+  char charValue1;
+  char * alloc;
+  int32_t intValue3;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
+  char * charPtr6;
+  char * charPtr7;
   char acStack_400 [1024];
 
-  if (*arg1 != 0) {
-    Mem_Free(*arg1);
-    *arg1 = 0;
+  if (*vector != 0) {
+    Mem_Free(*vector);
+    *vector = 0;
   }
-  ParamCursor_Need(arg2,1);
-  Script_GetArgString(arg2[1],*arg2,acStack_400,0x400);
-  iVal3 = -1;
-  cPtr2 = acStack_400;
+  ParamCursor_Need(count,1);
+  Script_GetArgString(count[1],*count,acStack_400,0x400);
+  intValue3 = -1;
+  alloc = acStack_400;
   do {
-    if (iVal3 == 0) break;
-    iVal3 = iVal3 + -1;
-    cVal1 = *cPtr2;
-    cPtr2 = cPtr2 + 1;
-  } while (cVal1 != '\0');
-  if (iVal3 != -2) {
-    uVal4 = 0xffffffff;
-    cPtr2 = acStack_400;
+    if (intValue3 == 0) break;
+    intValue3 = intValue3 + -1;
+    charValue1 = *alloc;
+    alloc = alloc + 1;
+  } while (charValue1 != '\0');
+  if (intValue3 != -2) {
+    uintValue4 = 0xffffffff;
+    alloc = acStack_400;
     do {
-      if (uVal4 == 0) break;
-      uVal4 = uVal4 - 1;
-      cVal1 = *cPtr2;
-      cPtr2 = cPtr2 + 1;
-    } while (cVal1 != '\0');
-    cPtr2 = (char *)Mem_Alloc(~uVal4,4);
-    uVal4 = 0xffffffff;
-    *arg1 = (int32_t)cPtr2;
-    cPtr6 = acStack_400;
+      if (uintValue4 == 0) break;
+      uintValue4 = uintValue4 - 1;
+      charValue1 = *alloc;
+      alloc = alloc + 1;
+    } while (charValue1 != '\0');
+    alloc = ((char *)igi_ptr((uintptr_t)(Mem_Alloc(~uintValue4,4))));
+    uintValue4 = 0xffffffff;
+    *vector = (int32_t)alloc;
+    charPtr6 = acStack_400;
     do {
-      cPtr7 = cPtr6;
-      if (uVal4 == 0) break;
-      uVal4 = uVal4 - 1;
-      cPtr7 = cPtr6 + 1;
-      cVal1 = *cPtr6;
-      cPtr6 = cPtr7;
-    } while (cVal1 != '\0');
-    uVal4 = ~uVal4;
-    cPtr6 = cPtr7 + -uVal4;
-    for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-      *(uint32_t *)cPtr2 = *(uint32_t *)cPtr6;
-      cPtr6 = cPtr6 + 4;
-      cPtr2 = cPtr2 + 4;
+      charPtr7 = charPtr6;
+      if (uintValue4 == 0) break;
+      uintValue4 = uintValue4 - 1;
+      charPtr7 = charPtr6 + 1;
+      charValue1 = *charPtr6;
+      charPtr6 = charPtr7;
+    } while (charValue1 != '\0');
+    uintValue4 = ~uintValue4;
+    charPtr6 = charPtr7 + -uintValue4;
+    for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+      *((uint32_t *)igi_ptr((uintptr_t)(alloc))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr6)));
+      charPtr6 = charPtr6 + 4;
+      alloc = alloc + 4;
     }
-    for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-      *cPtr2 = *cPtr6;
-      cPtr6 = cPtr6 + 1;
-      cPtr2 = cPtr2 + 1;
+    for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+      *alloc = *charPtr6;
+      charPtr6 = charPtr6 + 1;
+      alloc = alloc + 1;
     }
   }
-  *arg2 = *arg2 + 1;
-  return;
+  *count = *count + 1;
+  return 0;
 }

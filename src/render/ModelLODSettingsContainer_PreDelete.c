@@ -18,5 +18,5 @@
 uint32_t ModelLODSettingsContainer_PreDelete(void)
 {
   globalData_00a5efd4 = 0;
-  return;
+  return 0;
 }

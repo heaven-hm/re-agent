@@ -18,5 +18,5 @@
 uint32_t Light_Open(void)
 {
   Pool_Init(&globalData_00b041e0,0x28,3,4);
-  return;
+  return 0;
 }

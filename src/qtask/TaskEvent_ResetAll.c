@@ -17,12 +17,12 @@
 
 uint32_t TaskEvent_ResetAll(void)
 {
-  uint8_t * uPtr1;
+  uint8_t * uintPtr1;
 
-  uPtr1 = &globalData_0054f932;
+  uintPtr1 = &globalData_0054f932;
   do {
-    *uPtr1 = 0;
-    uPtr1 = uPtr1 + 6;
-  } while ((int32_t)uPtr1 < 0x54ff26);
-  return;
+    *uintPtr1 = 0;
+    uintPtr1 = uintPtr1 + 6;
+  } while ((int32_t)uintPtr1 < 0x54ff26);
+  return 0;
 }

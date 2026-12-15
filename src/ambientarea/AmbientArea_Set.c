@@ -3,7 +3,7 @@
  *
  * Name      : AmbientArea_Set
  * Module    : ambientarea
- * Signature : uint32_t AmbientArea_Set(int32_t arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4, char *arg5)
+ * Signature : uint32_t AmbientArea_Set(int32_t valueA, uint32_t * position, uint32_t * matrix, uint32_t * size, char * sounds)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,55 +15,55 @@
  */
 #include "ambientarea.h"
 
-uint32_t AmbientArea_Set(int32_t arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4, char *arg5)
+uint32_t AmbientArea_Set(int32_t valueA, uint32_t * position, uint32_t * matrix, uint32_t * size, char * sounds)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  char * cPtr5;
-  uint32_t * uPtr6;
-  char * cPtr7;
+  char charValue1;
+  int32_t intValue2;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  char * charPtr5;
+  uint32_t * uintPtr6;
+  char * charPtr7;
 
-  uPtr6 = (uint32_t *)(arg1 + 0x20);
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr6 = *arg2;
-    arg2 = arg2 + 1;
-    uPtr6 = uPtr6 + 1;
+  uintPtr6 = (uint32_t *)(valueA + 0x20);
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr6 = *position;
+    position = position + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  uPtr6 = (uint32_t *)(arg1 + 0x38);
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr6 = *arg4;
-    arg4 = arg4 + 1;
-    uPtr6 = uPtr6 + 1;
+  uintPtr6 = (uint32_t *)(valueA + 0x38);
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr6 = *size;
+    size = size + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  uPtr6 = (uint32_t *)(arg1 + 0x50);
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr6 = *arg3;
-    arg3 = arg3 + 1;
-    uPtr6 = uPtr6 + 1;
+  uintPtr6 = (uint32_t *)(valueA + 0x50);
+  for (intValue2 = 10; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr6 = *matrix;
+    matrix = matrix + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  uVal3 = 0xffffffff;
+  uintValue3 = 0xffffffff;
   do {
-    cPtr5 = arg5;
-    if (uVal3 == 0) break;
-    uVal3 = uVal3 - 1;
-    cPtr5 = arg5 + 1;
-    cVal1 = *arg5;
-    arg5 = cPtr5;
-  } while (cVal1 != '\0');
-  uVal3 = ~uVal3;
-  cPtr5 = cPtr5 + -uVal3;
-  cPtr7 = (char *)(arg1 + 0x94);
-  for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *(uint32_t *)cPtr7 = *(uint32_t *)cPtr5;
-    cPtr5 = cPtr5 + 4;
-    cPtr7 = cPtr7 + 4;
+    charPtr5 = sounds;
+    if (uintValue3 == 0) break;
+    uintValue3 = uintValue3 - 1;
+    charPtr5 = sounds + 1;
+    charValue1 = *sounds;
+    sounds = charPtr5;
+  } while (charValue1 != '\0');
+  uintValue3 = ~uintValue3;
+  charPtr5 = charPtr5 + -uintValue3;
+  charPtr7 = (char *)(valueA + 0x94);
+  for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+    *(uint32_t *)charPtr7 = *(uint32_t *)charPtr5;
+    charPtr5 = charPtr5 + 4;
+    charPtr7 = charPtr7 + 4;
   }
-  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *cPtr7 = *cPtr5;
-    cPtr5 = cPtr5 + 1;
-    cPtr7 = cPtr7 + 1;
+  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *charPtr7 = *charPtr5;
+    charPtr5 = charPtr5 + 1;
+    charPtr7 = charPtr7 + 1;
   }
-  return;
+  return 0;
 }

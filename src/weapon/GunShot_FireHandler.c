@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_FireHandler
  * Module    : weapon
- * Signature : uint32_t GunShot_FireHandler(uint32_t arg1, int32_t *arg2)
+ * Signature : uint32_t GunShot_FireHandler(uint32_t task, int32_t * matrix)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_FireHandler(uint32_t arg1, int32_t *arg2)
+uint32_t GunShot_FireHandler(uint32_t task, int32_t * matrix)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t stackArr_14 [2];
-  uint32_t stackU_c;
-  uint32_t stackU_8;
-  uint32_t stackU_4;
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t intValue3;
+  uint32_t stackBytes_14 [2];
+  uint32_t stackUint_c;
+  uint32_t stackUint_8;
+  uint32_t stackUint_4;
 
-  iVal1 = arg2[8];
-  iVal2 = arg2[9];
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(*arg2 + 0x1c) + (_globalData_005be3cc & 0xff) * 0x180])
-            (*arg2,stackArr_14);
-  iVal3 = arg2[5];
-  stackU_c = *(uint32_t *)(iVal3 + 4);
-  stackU_8 = *(uint32_t *)(iVal3 + 0x10);
-  stackU_4 = *(uint32_t *)(iVal3 + 0x1c);
-  GunShot_AddBullet(stackArr_14[0],arg2[2],&stackU_c,iVal1,iVal2,arg2[0xb]);
-  return;
+  intValue1 = matrix[8];
+  intValue2 = matrix[9];
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(*matrix + 0x1c) + (_globalData_005be3cc & 0xff) * 0x180])
+            (*matrix,stackBytes_14);
+  intValue3 = matrix[5];
+  stackUint_c = *(uint32_t *)(intValue3 + 4);
+  stackUint_8 = *(uint32_t *)(intValue3 + 0x10);
+  stackUint_4 = *(uint32_t *)(intValue3 + 0x1c);
+  GunShot_AddBullet(stackBytes_14[0],matrix[2],&stackUint_c,intValue1,intValue2,matrix[0xb]);
+  return 0;
 }

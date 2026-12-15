@@ -3,9 +3,9 @@
  *
  * Name      : crt_mbsnbcpy
  * Module    : core
- * Signature : uint8_t * crt_mbsnbcpy(uint8_t *arg1, uint8_t *arg2, size_t arg3)
+ * Signature : uint8_t * crt_mbsnbcpy(uint8_t * destination, uint8_t * source, size_t num)
  * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,68 +15,68 @@
  */
 #include "core.h"
 
-uint8_t * crt_mbsnbcpy(uint8_t *arg1, uint8_t *arg2, size_t arg3)
+uint8_t * crt_mbsnbcpy(uint8_t * destination, uint8_t * source, size_t num)
 {
-  uint8_t bVal1;
-  uint8_t bVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  uint8_t * bPtr5;
-  uint8_t * bPtr6;
+  uint8_t byteValue1;
+  uint8_t byteValue2;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  uint8_t * bytePtr5;
+  uint8_t * bytePtr6;
 
   if (globalData_00c3221c == 0) {
-    arg1 = (uint8_t *)Unresolved_004A5500((char *)arg1,(char *)arg2,arg3);
+    destination = (uint8_t *)Crt_StringCopyBounded((char *)destination,(char *)source,num);
   }
   else {
-    uVal4 = 0;
-    bPtr6 = arg1;
-    if (arg3 != 0) {
-      bPtr5 = arg1;
+    uintValue4 = 0;
+    bytePtr6 = destination;
+    if (num != 0) {
+      bytePtr5 = destination;
       do {
-        bVal1 = *arg2;
-        uVal4 = arg3 - 1;
-        bVal2 = *(uint8_t *)((int32_t)&globalData_00c32320 + bVal1 + 1);
-        *bPtr5 = bVal1;
-        if ((bVal2 & 4) == 0) {
-          bPtr6 = bPtr5 + 1;
-          arg2 = arg2 + 1;
-          if (bVal1 == 0) goto label_00516f7d;
+        byteValue1 = *source;
+        uintValue4 = num - 1;
+        byteValue2 = *(uint8_t *)((int32_t)&globalData_00c32320 + byteValue1 + 1);
+        *bytePtr5 = byteValue1;
+        if ((byteValue2 & 4) == 0) {
+          bytePtr6 = bytePtr5 + 1;
+          source = source + 1;
+          if (byteValue1 == 0) goto label_00516f7d;
         }
         else {
-          bPtr6 = bPtr5 + 1;
-          if (uVal4 == 0) {
-            *bPtr5 = 0;
+          bytePtr6 = bytePtr5 + 1;
+          if (uintValue4 == 0) {
+            *bytePtr5 = 0;
             goto label_00516f7d;
           }
-          bVal1 = arg2[1];
-          uVal4 = arg3 - 2;
-          *bPtr6 = bVal1;
-          bPtr6 = bPtr5 + 2;
-          arg2 = arg2 + 2;
-          if (bVal1 == 0) {
-            *bPtr5 = 0;
+          byteValue1 = source[1];
+          uintValue4 = num - 2;
+          *bytePtr6 = byteValue1;
+          bytePtr6 = bytePtr5 + 2;
+          source = source + 2;
+          if (byteValue1 == 0) {
+            *bytePtr5 = 0;
             goto label_00516f7d;
           }
         }
-        arg3 = uVal4;
-        bPtr5 = bPtr6;
-      } while (uVal4 != 0);
-      uVal4 = 0;
+        num = uintValue4;
+        bytePtr5 = bytePtr6;
+      } while (uintValue4 != 0);
+      uintValue4 = 0;
     }
 label_00516f7d:
-    if (uVal4 != 0) {
-      for (uVal3 = uVal4 >> 2; uVal3 != 0; uVal3 = uVal3 - 1) {
-        bPtr6[0] = 0;
-        bPtr6[1] = 0;
-        bPtr6[2] = 0;
-        bPtr6[3] = 0;
-        bPtr6 = bPtr6 + 4;
+    if (uintValue4 != 0) {
+      for (uintValue3 = uintValue4 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+        bytePtr6[0] = 0;
+        bytePtr6[1] = 0;
+        bytePtr6[2] = 0;
+        bytePtr6[3] = 0;
+        bytePtr6 = bytePtr6 + 4;
       }
-      for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-        *bPtr6 = 0;
-        bPtr6 = bPtr6 + 1;
+      for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+        *bytePtr6 = 0;
+        bytePtr6 = bytePtr6 + 1;
       }
     }
   }
-  return arg1;
+  return destination;
 }

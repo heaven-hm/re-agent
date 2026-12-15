@@ -18,5 +18,5 @@
 uint32_t MathSys_Invoke17(void)
 {
   Unresolved_004A9964();
-  return;
+  return 0;
 }

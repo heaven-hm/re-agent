@@ -3,7 +3,7 @@
  *
  * Name      : CreateTerrainMaterial
  * Module    : misc
- * Signature : uint32_t CreateTerrainMaterial(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t CreateTerrainMaterial(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "misc.h"
 
-uint32_t CreateTerrainMaterial(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t CreateTerrainMaterial(uint32_t * out, uint32_t data, uint32_t args)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  float fVal3;
-  int32_t iVal4;
-  uint8_t ** uPtrPtr5;
-  float * fPtr6;
-  long double fVal7;
-  uint8_t * stackPtrArr_18 [6];
+  int32_t argInt;
+  uint32_t argInt2;
+  float argInt3;
+  int32_t intValue4;
+  uint8_t ** uintPtrPtr5;
+  float * floatPtr6;
+  long double argReal;
+  uint8_t * stackPtrArray_18 [6];
 
-  iVal1 = Script_GetArgInt(arg3,0);
-  uVal2 = Script_GetArgInt(arg3,1);
-  *(uint32_t *)(&globalData_00c28fe0 + iVal1 * 900) = uVal2;
-  iVal4 = 3;
-  fPtr6 = (float *)(&globalData_00c28fe8 + iVal1 * 900);
+  argInt = Script_GetArgInt(args,0);
+  argInt2 = Script_GetArgInt(args,1);
+  *(uint32_t *)(&globalData_00c28fe0 + argInt * 900) = argInt2;
+  intValue4 = 3;
+  floatPtr6 = (float *)(&globalData_00c28fe8 + argInt * 900);
   do {
-    fVal3 = (float)Script_GetArgInt(arg3,iVal4 + -1);
-    fPtr6[-1] = fVal3;
-    fVal7 = (long double)Script_GetArgReal(arg3,iVal4);
-    *fPtr6 = (float)fVal7;
-    fVal7 = (long double)Script_GetArgReal(arg3,iVal4 + 1);
-    fPtr6[1] = (float)fVal7;
-    fVal7 = (long double)Script_GetArgReal(arg3,iVal4 + 2);
-    fPtr6[2] = (float)(fVal7 * (long double)0.5);
-    fVal3 = (float)Script_GetArgInt(arg3,iVal4 + 3);
-    fPtr6[3] = fVal3;
-    fVal7 = (long double)Script_GetArgReal(arg3,iVal4 + 4);
-    fPtr6[4] = (float)(fVal7 * (long double)0.5);
-    fVal3 = (float)Script_GetArgInt(arg3,iVal4 + 5);
-    fPtr6[5] = fVal3;
-    iVal4 = iVal4 + 7;
-    fPtr6 = fPtr6 + 7;
-  } while (iVal4 < 0xe3);
-  stackPtrArr_18[0] = (uint8_t *)0x0;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x0;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr5 = stackPtrArr_18;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg1 = *uPtrPtr5;
-    uPtrPtr5 = uPtrPtr5 + 1;
-    arg1 = arg1 + 1;
+    argInt3 = (float)Script_GetArgInt(args,intValue4 + -1);
+    floatPtr6[-1] = argInt3;
+    argReal = (long double)Script_GetArgReal(args,intValue4);
+    *floatPtr6 = (float)argReal;
+    argReal = (long double)Script_GetArgReal(args,intValue4 + 1);
+    floatPtr6[1] = (float)argReal;
+    argReal = (long double)Script_GetArgReal(args,intValue4 + 2);
+    floatPtr6[2] = (float)(argReal * (long double)0.5);
+    argInt3 = (float)Script_GetArgInt(args,intValue4 + 3);
+    floatPtr6[3] = argInt3;
+    argReal = (long double)Script_GetArgReal(args,intValue4 + 4);
+    floatPtr6[4] = (float)(argReal * (long double)0.5);
+    argInt3 = (float)Script_GetArgInt(args,intValue4 + 5);
+    floatPtr6[5] = argInt3;
+    intValue4 = intValue4 + 7;
+    floatPtr6 = floatPtr6 + 7;
+  } while (intValue4 < 0xe3);
+  stackPtrArray_18[0] = (uint8_t *)0x0;
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = (uint8_t *)0x0;
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr5 = stackPtrArray_18;
+  for (argInt = 6; argInt != 0; argInt = argInt + -1) {
+    *out = *uintPtrPtr5;
+    uintPtrPtr5 = uintPtrPtr5 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

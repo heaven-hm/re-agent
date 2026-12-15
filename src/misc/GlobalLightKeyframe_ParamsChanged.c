@@ -3,7 +3,7 @@
  *
  * Name      : GlobalLightKeyframe_ParamsChanged
  * Module    : misc
- * Signature : uint32_t GlobalLightKeyframe_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t GlobalLightKeyframe_ParamsChanged(int32_t itemIndex)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,73 +15,73 @@
  */
 #include "misc.h"
 
-uint32_t GlobalLightKeyframe_ParamsChanged(int32_t arg1)
+uint32_t GlobalLightKeyframe_ParamsChanged(int32_t itemIndex)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint32_t * uPtr5;
+  int32_t entryOffset;
+  int32_t intValue2;
+  int32_t intValue3;
+  uint32_t changedEvent;
+  uint32_t * uintPtr5;
   int32_t * ptrVal6;
 
-  iVal2 = arg1;
-  if (*(char *)(arg1 + 0x1a0) != '\0') {
-    if (*(int32_t *)(arg1 + 0xd0) == 0) {
-      uPtr5 = (uint32_t *)(arg1 + 0x8c);
-      iVal3 = 5;
+  intValue2 = itemIndex;
+  if (*(char *)(itemIndex + 0x1a0) != '\0') {
+    if (*(int32_t *)(itemIndex + 0xd0) == 0) {
+      uintPtr5 = (uint32_t *)(itemIndex + 0x8c);
+      intValue3 = 5;
       do {
-        *uPtr5 = 0xffffffff;
-        uPtr5 = uPtr5 + 0x11;
-        iVal3 = iVal3 + -1;
-      } while (iVal3 != 0);
+        *uintPtr5 = 0xffffffff;
+        uintPtr5 = uintPtr5 + 0x11;
+        intValue3 = intValue3 + -1;
+      } while (intValue3 != 0);
     }
     else {
-      iVal3 = 0;
-      ptrVal6 = (int32_t *)(arg1 + 0x8c);
+      intValue3 = 0;
+      ptrVal6 = (int32_t *)(itemIndex + 0x8c);
       do {
-        iVal1 = iVal3 + -1;
-        iVal3 = iVal3 + 1;
-        *ptrVal6 = iVal1;
+        entryOffset = intValue3 + -1;
+        intValue3 = intValue3 + 1;
+        *ptrVal6 = entryOffset;
         ptrVal6 = ptrVal6 + 0x11;
-      } while (iVal3 < 5);
+      } while (intValue3 < 5);
     }
-    *(uint8_t *)(arg1 + 0x1a0) = 0;
+    *(uint8_t *)(itemIndex + 0x1a0) = 0;
   }
   if (globalData_00a84380 == 0) {
-    globalData_00a84380 = arg1;
+    globalData_00a84380 = itemIndex;
   }
-  _globalData_00a83ea0 = *(uint32_t *)(arg1 + 0x44);
-  *(uint32_t *)(arg1 + 0x48) = _globalData_00a83ea0;
-  if ((*(int32_t *)(arg1 + 0x14) != 0) &&
-     (*(int16_t *)(*(int32_t *)(arg1 + 0x14) + 0x1c) == globalData_00a8408c)) {
-    iVal3 = *(int32_t *)(arg1 + 0x14);
-    uVal4 = Param_GetChangedEvent();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal3 + 0x1c)])
-              (iVal3,arg1);
+  _globalData_00a83ea0 = *(uint32_t *)(itemIndex + 0x44);
+  *(uint32_t *)(itemIndex + 0x48) = _globalData_00a83ea0;
+  if ((*(int32_t *)(itemIndex + 0x14) != 0) &&
+     (*(int16_t *)(*(int32_t *)(itemIndex + 0x14) + 0x1c) == globalData_00a8408c)) {
+    intValue3 = *(int32_t *)(itemIndex + 0x14);
+    changedEvent = Param_GetChangedEvent();
+    (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue3 + 0x1c)])
+              (intValue3,itemIndex);
   }
-  arg1 = 5;
+  itemIndex = 5;
   do {
-    uPtr5 = (uint32_t *)(iVal2 + 0x4c);
-    iVal3 = 5;
+    uintPtr5 = (uint32_t *)(intValue2 + 0x4c);
+    intValue3 = 5;
     do {
-      iVal1 = uPtr5[0x10];
-      if ((-1 < iVal1) && (iVal1 < 5)) {
-        iVal1 = iVal2 + iVal1 * 0x44;
-        *uPtr5 = *(uint32_t *)(iVal1 + 0x4c);
-        uPtr5[1] = *(uint32_t *)(iVal1 + 0x50);
-        uPtr5[2] = *(uint32_t *)(iVal1 + 0x54);
-        uPtr5[3] = *(uint32_t *)(iVal1 + 0x58);
-        uPtr5[4] = *(uint32_t *)(iVal1 + 0x5c);
-        uPtr5[5] = *(uint32_t *)(iVal1 + 0x60);
-        uPtr5[6] = *(uint32_t *)(iVal1 + 100);
+      entryOffset = uintPtr5[0x10];
+      if ((-1 < entryOffset) && (entryOffset < 5)) {
+        entryOffset = intValue2 + entryOffset * 0x44;
+        *uintPtr5 = *(uint32_t *)(entryOffset + 0x4c);
+        uintPtr5[1] = *(uint32_t *)(entryOffset + 0x50);
+        uintPtr5[2] = *(uint32_t *)(entryOffset + 0x54);
+        uintPtr5[3] = *(uint32_t *)(entryOffset + 0x58);
+        uintPtr5[4] = *(uint32_t *)(entryOffset + 0x5c);
+        uintPtr5[5] = *(uint32_t *)(entryOffset + 0x60);
+        uintPtr5[6] = *(uint32_t *)(entryOffset + 100);
       }
-      uPtr5 = uPtr5 + 0x11;
-      iVal3 = iVal3 + -1;
-    } while (iVal3 != 0);
-    arg1 = arg1 + -1;
-  } while (arg1 != 0);
-  if (globalData_00a84380 == iVal2) {
+      uintPtr5 = uintPtr5 + 0x11;
+      intValue3 = intValue3 + -1;
+    } while (intValue3 != 0);
+    itemIndex = itemIndex + -1;
+  } while (itemIndex != 0);
+  if (globalData_00a84380 == intValue2) {
     globalData_00a84380 = 0;
   }
-  return;
+  return 0;
 }

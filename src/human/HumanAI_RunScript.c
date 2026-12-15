@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_RunScript
  * Module    : human
- * Signature : uint8_t HumanAI_RunScript(int32_t arg1, int32_t arg2, uint32_t arg3)
+ * Signature : uint8_t HumanAI_RunScript(int32_t aiState, int32_t type, uint32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "human.h"
 
-uint8_t HumanAI_RunScript(int32_t arg1, int32_t arg2, uint32_t arg3)
+uint8_t HumanAI_RunScript(int32_t aiState, int32_t type, uint32_t index)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  uint8_t uVal3;
+  int32_t intValue2;
+  uint8_t uintValue3;
   int32_t * ptrVal4;
   int32_t * ptrVal5;
-  int32_t * local_c;
-  int32_t local_8;
-  uint8_t * local_4;
+  int32_t * localVar_c;
+  int32_t localVar_8;
+  uint8_t * localVar_4;
 
-  local_4 = (uint8_t *)&local_c;
-  globalData_005bda5c = &local_c;
-  local_c = &local_8;
-  globalData_005bda60 = arg1 + (arg2 * 3 + 0x1bc) * 4;
-  globalData_005bda64 = arg3;
-  globalData_005bda58 = arg1;
-  uVal3 = 0;
-  local_8 = 0;
-  Script_Run(*(uint32_t *)(arg1 + 0x3c70));
-  iVal2 = List_Count(&local_c);
-  if (1 < iVal2) {
-    HumanAI_StartActions(globalData_005bda58,&local_c);
+  localVar_4 = (uint8_t *)&localVar_c;
+  globalData_005bda5c = &localVar_c;
+  localVar_c = &localVar_8;
+  globalData_005bda60 = aiState + (type * 3 + 0x1bc) * 4;
+  globalData_005bda64 = index;
+  globalData_005bda58 = aiState;
+  uintValue3 = 0;
+  localVar_8 = 0;
+  Script_Run(*(uint32_t *)(aiState + 0x3c70));
+  intValue2 = List_Count(&localVar_c);
+  if (1 < intValue2) {
+    HumanAI_StartActions(globalData_005bda58,&localVar_c);
     return 1;
   }
-  if (iVal2 == 1) {
-    if ((int32_t *)*local_c != (int32_t *)0x0) {
-      uVal3 = 1;
-      ptrVal1 = (int32_t *)*local_c;
-      ptrVal5 = local_c;
+  if (intValue2 == 1) {
+    if ((int32_t *)*localVar_c != (int32_t *)0x0) {
+      uintValue3 = 1;
+      ptrVal1 = (int32_t *)*localVar_c;
+      ptrVal5 = localVar_c;
       do {
         ptrVal4 = ptrVal1;
         List_Remove(ptrVal5);
-        AI_UpdateSensors(globalData_005bda58,ptrVal5);
+        HumanAI_StartAction(globalData_005bda58,ptrVal5);
         ptrVal1 = (int32_t *)*ptrVal4;
         ptrVal5 = ptrVal4;
       } while (ptrVal1 != (int32_t *)0x0);
     }
   }
-  return uVal3;
+  return uintValue3;
 }

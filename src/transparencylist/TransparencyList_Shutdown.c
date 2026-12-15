@@ -20,5 +20,5 @@ uint32_t TransparencyList_Shutdown(void)
   TaskType_Free(globalData_0054f884);
   Primitive_Unregister(globalData_00c28f90);
   Primitive_Unregister(globalData_00c28f94);
-  return;
+  return 0;
 }

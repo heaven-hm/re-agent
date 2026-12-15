@@ -3,7 +3,7 @@
  *
  * Name      : ComputerHilight_DrawOnMap
  * Module    : menu
- * Signature : uint32_t ComputerHilight_DrawOnMap(uint32_t *arg1, int32_t arg2)
+ * Signature : uint32_t ComputerHilight_DrawOnMap(uint32_t * handle, int32_t quat)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "menu.h"
 
-uint32_t ComputerHilight_DrawOnMap(uint32_t *arg1, int32_t arg2)
+uint32_t ComputerHilight_DrawOnMap(uint32_t * handle, int32_t quat)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  long double fVal5;
-  int32_t stackI_8;
+  int32_t intValue1;
+  int32_t byId;
+  uint32_t event0;
+  int32_t intValue4;
+  long double floatValue5;
+  int32_t stackInt_8;
 
-  iVal1 = (int32_t)arg1;
-  fVal5 = (long double)VarString_EvalReal((int32_t)arg1 + 0x38,arg1);
-  stackI_8 = (int32_t)(int64_t)ROUND(fVal5);
-  if (stackI_8 != 0) {
-    iVal4 = 0;
-    *(uint32_t *)(arg2 + 0x18) = *(uint32_t *)((int32_t)arg1 + 0x290);
-    *(uint32_t *)(arg2 + 0x1c) = *(uint32_t *)((int32_t)arg1 + 0x2b4);
-    *(uint32_t *)(arg2 + 0x20) = *(uint32_t *)((int32_t)arg1 + 0x2d8);
-    *(int32_t *)(arg2 + 0x24) = (int32_t)arg1 + 0x2dc;
-    *(int32_t *)(arg2 + 0x28) = (int32_t)arg1 + 0x3dc;
-    if (0 < *(int32_t *)((int32_t)arg1 + 0x18c)) {
-      arg1 = (uint32_t *)((int32_t)arg1 + 400);
+  intValue1 = (int32_t)handle;
+  floatValue5 = (long double)VarString_EvalReal((int32_t)handle + 0x38,handle);
+  stackInt_8 = (int32_t)(int64_t)ROUND(floatValue5);
+  if (stackInt_8 != 0) {
+    intValue4 = 0;
+    *(uint32_t *)(quat + 0x18) = *(uint32_t *)((int32_t)handle + 0x290);
+    *(uint32_t *)(quat + 0x1c) = *(uint32_t *)((int32_t)handle + 0x2b4);
+    *(uint32_t *)(quat + 0x20) = *(uint32_t *)((int32_t)handle + 0x2d8);
+    *(int32_t *)(quat + 0x24) = (int32_t)handle + 0x2dc;
+    *(int32_t *)(quat + 0x28) = (int32_t)handle + 0x3dc;
+    if (0 < *(int32_t *)((int32_t)handle + 0x18c)) {
+      handle = (uint32_t *)((int32_t)handle + 400);
       do {
-        iVal2 = Task_FindById(*arg1);
-        if (iVal2 != 0) {
-          uVal3 = ComputerObject_GetEvent0();
-          if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)] !=
+        byId = Task_FindById(*handle);
+        if (byId != 0) {
+          event0 = ComputerObject_GetEvent0();
+          if ((CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)] !=
               (CodePointer *)0x0) {
-            (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)])
-                      (iVal2,arg2);
+            (*(CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)])
+                      (byId,quat);
           }
         }
-        iVal4 = iVal4 + 1;
-        arg1 = arg1 + 1;
-      } while (iVal4 < *(int32_t *)(iVal1 + 0x18c));
+        intValue4 = intValue4 + 1;
+        handle = handle + 1;
+      } while (intValue4 < *(int32_t *)(intValue1 + 0x18c));
     }
   }
-  return;
+  return 0;
 }

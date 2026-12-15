@@ -20,5 +20,5 @@ uint32_t WorldModules_Init(void)
   ObjModules_Init();
   World_Init();
   CellMask_Init();
-  return;
+  return 0;
 }

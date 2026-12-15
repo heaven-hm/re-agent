@@ -18,5 +18,5 @@
 uint32_t Ladder_Close(void)
 {
   TaskType_Free(globalData_0057c15c);
-  return;
+  return 0;
 }

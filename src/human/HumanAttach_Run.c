@@ -3,7 +3,7 @@
  *
  * Name      : HumanAttach_Run
  * Module    : human
- * Signature : uint32_t HumanAttach_Run(int32_t arg1)
+ * Signature : uint32_t HumanAttach_Run(int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "human.h"
 
-uint32_t HumanAttach_Run(int32_t arg1)
+uint32_t HumanAttach_Run(int32_t human)
 {
-  if (*(char *)(arg1 + 0x138) == '\0') {
-    Debug_Log(arg1);
-    return;
+  if (*(char *)(human + 0x138) == '\0') {
+    Debug_Log(human);
+    return 0;
   }
-  QTask_FindType();
-  return;
+  Task_Delete();
+  return 0;
 }

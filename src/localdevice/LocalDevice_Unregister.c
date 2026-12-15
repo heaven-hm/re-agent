@@ -17,9 +17,9 @@
 
 uint32_t LocalDevice_Unregister(void)
 {
-  uint32_t uVal1;
+  uint32_t find;
 
-  uVal1 = QFile_DeviceIndex(string_LOCAL_0053f30c);
-  Device_Shutdown(uVal1);
-  return;
+  find = Device_Find(string_LOCAL_0053f30c);
+  Device_Shutdown(find);
+  return 0;
 }

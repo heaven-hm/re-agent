@@ -3,7 +3,7 @@
  *
  * Name      : TextureModifier_Enter
  * Module    : render
- * Signature : uint32_t TextureModifier_Enter(int32_t arg1)
+ * Signature : uint32_t TextureModifier_Enter(int32_t timer)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "render.h"
 
-uint32_t TextureModifier_Enter(int32_t arg1)
+uint32_t TextureModifier_Enter(int32_t timer)
 {
-  if ((*(int32_t *)(arg1 + 0xbc) < 0) ||
-     (*(int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0x68) + 0xdcc) + *(int32_t *)(arg1 + 0xbc) * 0xc) == 0)) {
-    *(uint32_t *)(arg1 + 0xdc) = 0;
-    return;
+  if ((*(int32_t *)(timer + 0xbc) < 0) ||
+     (*(int32_t *)(*(int32_t *)(*(int32_t *)(timer + 0x68) + 0xdcc) + *(int32_t *)(timer + 0xbc) * 0xc) == 0)) {
+    *(uint32_t *)(timer + 0xdc) = 0;
+    return 0;
   }
   if (globalData_00b97df8 < 0x14) {
-    *(uint32_t *)(arg1 + 0xdc) = 1;
-    *(uint32_t *)(&globalData_00b97da0 + globalData_00b97df8 * 4) = *(uint32_t *)(arg1 + 0xe4);
-    globalData_00ba5060 = globalData_00ba5060 << 8 | *(int32_t *)(arg1 + 0xe4) + 1U;
+    *(uint32_t *)(timer + 0xdc) = 1;
+    *(uint32_t *)(&globalData_00b97da0 + globalData_00b97df8 * 4) = *(uint32_t *)(timer + 0xe4);
+    globalData_00ba5060 = globalData_00ba5060 << 8 | *(int32_t *)(timer + 0xe4) + 1U;
     globalData_00b97df8 = globalData_00b97df8 + 1;
-    return;
+    return 0;
   }
   Error_Show(string_Too_many_items_in_texture_modifi_0054e778);
   do {

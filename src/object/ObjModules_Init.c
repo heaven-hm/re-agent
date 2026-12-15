@@ -22,5 +22,5 @@ uint32_t ObjModules_Init(void)
   DynCubeObj_Init();
   BoneObj_Init();
   Light_Open();
-  return;
+  return 0;
 }

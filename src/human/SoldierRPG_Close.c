@@ -21,5 +21,5 @@ uint32_t SoldierRPG_Close(void)
 
   QTaskList_Free(globalData_005bda98);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bda94) & 0xFFFFULL))));
-  return;
+  return 0;
 }

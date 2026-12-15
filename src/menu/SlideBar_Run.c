@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_Run
  * Module    : menu
- * Signature : uint32_t SlideBar_Run(double arg1)
+ * Signature : uint32_t SlideBar_Run(double slideBar)
  * Evidence  : CFG gate PASS, structural score 0.9, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,106 +15,106 @@
  */
 #include "menu.h"
 
-uint32_t SlideBar_Run(double arg1)
+uint32_t SlideBar_Run(double slideBar)
 {
-  float fVal1;
-  bool bVal2;
-  int32_t iVal3;
-  char cVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  uint32_t uVal7;
-  uint32_t uVal8;
-  int32_t iVal9;
-  int32_t iVal10;
-  long double fVal11;
-  int32_t stackI_8;
-  int32_t stackI_4;
+  float floatValue1;
+  bool byteValue2;
+  int32_t intValue3;
+  char expr;
+  uint32_t uintValue5;
+  int32_t intValue6;
+  uint32_t pos;
+  uint32_t type;
+  int32_t intValue9;
+  int32_t intValue10;
+  long double floatValue11;
+  int32_t stackInt_8;
+  int32_t stackInt_4;
 
-  iVal3 = (int32_t)arg1;
-  bVal2 = false;
-  fVal1 = (float)*(double *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xa0));
-  iVal6 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x98));
-  iVal9 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x9c));
-  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x248)) == 0) {
-    arg1 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xa8));
+  intValue3 = (int32_t)slideBar;
+  byteValue2 = false;
+  floatValue1 = (float)*(double *)(uintptr_t)(int64_t)(((int32_t)slideBar + 0xa0));
+  intValue6 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)slideBar + 0x98));
+  intValue9 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)slideBar + 0x9c));
+  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)slideBar + 0x248)) == 0) {
+    slideBar = *(float *)(uintptr_t)(int64_t)(((int32_t)slideBar + 0xa8));
   }
   else {
-    arg1 = 1.0 / (float)(*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x248)) + -1);
+    slideBar = 1.0 / (float)(*(int32_t *)(uintptr_t)(int64_t)(((int32_t)slideBar + 0x248)) + -1);
   }
-  (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(iVal6 + 0x1c) * 4))();
-  (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(iVal9 + 0x1c) * 4))(iVal9);
-  if ((*(char *)(iVal6 + 0x4b) == '\0') && (*(int32_t *)(iVal3 + 0x50) != -1)) {
-    if ((*(char *)(iVal9 + 0x4b) == '\0') && (*(int32_t *)(iVal3 + 0x50) != -2)) {
-      if (*(int32_t *)(iVal3 + 0x94) != 0) {
-        cVal4 = *(char *)(iVal3 + 0xb4);
-        iVal9 = *(int32_t *)(iVal3 + 0x20) + 2;
-        iVal10 = *(int32_t *)(iVal3 + 0x24) + 2;
-        if (cVal4 == '\0') {
-          iVal10 = *(int32_t *)(iVal3 + 0x24) + 3 + *(int32_t *)(iVal6 + 0x2c);
-          uVal7 = Sprite_Width();
-          uVal5 = *(uint32_t *)(iVal3 + 0xac);
+  (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(intValue6 + 0x1c) * 4))();
+  (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(intValue9 + 0x1c) * 4))(intValue9);
+  if ((*(char *)(intValue6 + 0x4b) == '\0') && (*(int32_t *)(intValue3 + 0x50) != -1)) {
+    if ((*(char *)(intValue9 + 0x4b) == '\0') && (*(int32_t *)(intValue3 + 0x50) != -2)) {
+      if (*(int32_t *)(intValue3 + 0x94) != 0) {
+        expr = *(char *)(intValue3 + 0xb4);
+        intValue9 = *(int32_t *)(intValue3 + 0x20) + 2;
+        intValue10 = *(int32_t *)(intValue3 + 0x24) + 2;
+        if (expr == '\0') {
+          intValue10 = *(int32_t *)(intValue3 + 0x24) + 3 + *(int32_t *)(intValue6 + 0x2c);
+          pos = Sprite_Width();
+          uintValue5 = *(uint32_t *)(intValue3 + 0xac);
         }
         else {
-          uVal7 = *(uint32_t *)(iVal3 + 0xac);
-          iVal9 = *(int32_t *)(iVal6 + 0x28) + 1 + iVal9;
-          uVal5 = Sprite_Height();
+          pos = *(uint32_t *)(intValue3 + 0xac);
+          intValue9 = *(int32_t *)(intValue6 + 0x28) + 1 + intValue9;
+          uintValue5 = Sprite_Height();
         }
-        MenuWindow_HitTest(iVal3,iVal9,iVal10,uVal7,uVal5,&stackI_8,&stackI_4);
-        if (*(char *)(iVal3 + 0x4a) != '\0') {
-          if (cVal4 == '\0') {
-            iVal6 = Sprite_Height();
-            bVal2 = true;
-            fVal11 = (long double)(stackI_4 - iVal10) / (long double)(*(int32_t *)(iVal3 + 0xac) - iVal6);
+        MenuWindow_HitTest(intValue3,intValue9,intValue10,pos,uintValue5,&stackInt_8,&stackInt_4);
+        if (*(char *)(intValue3 + 0x4a) != '\0') {
+          if (expr == '\0') {
+            intValue6 = Sprite_Height();
+            byteValue2 = true;
+            floatValue11 = (long double)(stackInt_4 - intValue10) / (long double)(*(int32_t *)(intValue3 + 0xac) - intValue6);
           }
           else {
-            iVal6 = Sprite_Width();
-            bVal2 = true;
-            fVal11 = (long double)(stackI_8 - iVal9) / (long double)(*(int32_t *)(iVal3 + 0xac) - iVal6);
+            intValue6 = Sprite_Width();
+            byteValue2 = true;
+            floatValue11 = (long double)(stackInt_8 - intValue9) / (long double)(*(int32_t *)(intValue3 + 0xac) - intValue6);
           }
           goto label_0041fc08;
         }
       }
     }
-    else if (*(double *)(iVal3 + 0xa0) < 1.0) {
-      bVal2 = true;
+    else if (*(double *)(intValue3 + 0xa0) < 1.0) {
+      byteValue2 = true;
       Sound_PlayName(string_menu_high_00539a70,0,0);
-      fVal11 = (long double)arg1 + (long double)fVal1;
+      floatValue11 = (long double)slideBar + (long double)floatValue1;
       goto label_0041fc08;
     }
   }
-  else if (0.0 < *(double *)(iVal3 + 0xa0)) {
+  else if (0.0 < *(double *)(intValue3 + 0xa0)) {
     Sound_PlayName(string_menu_high_00539a70,0,0);
-    fVal11 = (long double)fVal1 - (long double)arg1;
-    bVal2 = true;
+    floatValue11 = (long double)floatValue1 - (long double)slideBar;
+    byteValue2 = true;
     goto label_0041fc08;
   }
-  fVal11 = (long double)fVal1;
+  floatValue11 = (long double)floatValue1;
 label_0041fc08:
-  if (*(int32_t *)(iVal3 + 0x248) != 0) {
-    fVal11 = (long double)crt_floor((double)((long double)(*(int32_t *)(iVal3 + 0x248) + -1) * fVal11 +
+  if (*(int32_t *)(intValue3 + 0x248) != 0) {
+    floatValue11 = (long double)crt_floor((double)((long double)(*(int32_t *)(intValue3 + 0x248) + -1) * floatValue11 +
                                         (long double)0.5));
-    fVal11 = fVal11 / (long double)(*(int32_t *)(iVal3 + 0x248) + -1);
+    floatValue11 = floatValue11 / (long double)(*(int32_t *)(intValue3 + 0x248) + -1);
   }
-  if ((long double)0.0 <= fVal11) {
-    if ((long double)1.0 < fVal11) {
-      fVal11 = (long double)1.0;
+  if ((long double)0.0 <= floatValue11) {
+    if ((long double)1.0 < floatValue11) {
+      floatValue11 = (long double)1.0;
     }
   }
   else {
-    fVal11 = (long double)0.0;
+    floatValue11 = (long double)0.0;
   }
-  *(double *)(iVal3 + 0xa0) = (double)fVal11;
-  uVal7 = SlideBar_GetPos();
-  *(uint32_t *)(iVal3 + 0xb0) = uVal7;
-  if (bVal2) {
-    cVal4 = VarString_HasExpr();
-    if (cVal4 != '\0') {
-      VarString_EvalReal(iVal3 + 0x158,iVal3);
-      MenuManager_MarkBusy(*(uint32_t *)(iVal3 + 0x44));
+  *(double *)(intValue3 + 0xa0) = (double)floatValue11;
+  pos = SlideBar_GetPos();
+  *(uint32_t *)(intValue3 + 0xb0) = pos;
+  if (byteValue2) {
+    expr = VarString_HasExpr();
+    if (expr != '\0') {
+      VarString_EvalReal(intValue3 + 0x158,intValue3);
+      MenuManager_MarkBusy(*(uint32_t *)(intValue3 + 0x44));
     }
   }
-  uVal8 = MenuWindow_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (uVal8 & 0xffff) * 4))();
-  return;
+  type = MenuWindow_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))();
+  return 0;
 }

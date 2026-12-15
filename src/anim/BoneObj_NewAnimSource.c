@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_NewAnimSource
  * Module    : anim
- * Signature : uint32_t BoneObj_NewAnimSource(int32_t arg1, uint32_t arg2, int32_t arg3, uint32_t arg4)
+ * Signature : uint32_t BoneObj_NewAnimSource(int32_t skel, uint32_t bone, int32_t itemId, uint32_t flags)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_NewAnimSource(int32_t arg1, uint32_t arg2, int32_t arg3, uint32_t arg4)
+uint32_t BoneObj_NewAnimSource(int32_t skel, uint32_t bone, int32_t itemId, uint32_t flags)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
+  uint32_t uintValue1;
+  uint32_t allocBlendSource;
+  uint32_t allocAnimInst;
 
-  uVal2 = BoneObj_AllocBlendSource();
-  uVal1 = *(uint32_t *)((&globalData_00a538f4)[arg1 * 10] + arg3 * 4);
-  uVal3 = BoneObj_AllocAnimInst();
-  BoneObj_InitAnimInst(uVal3,uVal1,arg4 | 0x8000,arg1,arg2,arg3);
+  allocBlendSource = BoneObj_AllocBlendSource();
+  uintValue1 = *(uint32_t *)((&globalData_00a538f4)[skel * 10] + itemId * 4);
+  allocAnimInst = BoneObj_AllocAnimInst();
+  BoneObj_InitAnimInst(allocAnimInst,uintValue1,flags | 0x8000,skel,bone,itemId);
   BoneObj_SetBlendSource
-            (uVal2,BoneObj_AnimPositionCB,BoneObj_AnimOrientationCB,BoneObj_AnimEventsCB,
-             BoneObj_AnimFreeCB,uVal3);
-  return uVal2;
+            (allocBlendSource,BoneObj_AnimPositionCB,BoneObj_AnimOrientationCB,BoneObj_AnimEventsCB,
+             BoneObj_AnimFreeCB,allocAnimInst);
+  return allocBlendSource;
 }

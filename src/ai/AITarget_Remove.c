@@ -3,7 +3,7 @@
  *
  * Name      : AITarget_Remove
  * Module    : ai
- * Signature : uint32_t AITarget_Remove(int32_t arg1, int32_t arg2, int32_t arg3)
+ * Signature : uint32_t AITarget_Remove(int32_t task, int32_t aiState, int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "ai.h"
 
-uint32_t AITarget_Remove(int32_t arg1, int32_t arg2, int32_t arg3)
+uint32_t AITarget_Remove(int32_t task, int32_t aiState, int32_t count)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t intValue2;
   int32_t * ptrVal3;
 
-  iVal1 = *(int32_t *)(arg1 + 0x128);
-  if (iVal1 == 1) {
-    *(uint32_t *)(arg1 + 0x128) = 0;
-    AITarget_Free(arg1);
-    return;
+  intValue1 = *(int32_t *)(task + 0x128);
+  if (intValue1 == 1) {
+    *(uint32_t *)(task + 0x128) = 0;
+    AITarget_Free(task);
+    return 0;
   }
-  iVal2 = 0;
-  if (0 < iVal1) {
-    ptrVal3 = (int32_t *)(arg1 + 0x10);
-    while (*ptrVal3 != *(int32_t *)(arg2 + 0x14)) {
-      iVal2 = iVal2 + 1;
+  intValue2 = 0;
+  if (0 < intValue1) {
+    ptrVal3 = (int32_t *)(task + 0x10);
+    while (*ptrVal3 != *(int32_t *)(aiState + 0x14)) {
+      intValue2 = intValue2 + 1;
       ptrVal3 = ptrVal3 + 1;
-      if (iVal1 <= iVal2) {
-        return;
+      if (intValue1 <= intValue2) {
+        return 0;
       }
     }
-    *(int32_t *)(arg1 + 0x128) = iVal1 + -1;
-    *(uint32_t *)(arg1 + 0x10 + iVal2 * 4) = *(uint32_t *)(arg1 + 0x10 + (iVal1 + -1) * 4)
+    *(int32_t *)(task + 0x128) = intValue1 + -1;
+    *(uint32_t *)(task + 0x10 + intValue2 * 4) = *(uint32_t *)(task + 0x10 + (intValue1 + -1) * 4)
     ;
-    *(uint32_t *)(arg1 + 0x90 + iVal2 * 4) =
-         *(uint32_t *)(arg1 + 0x90 + *(int32_t *)(arg1 + 0x128) * 4);
-    if (arg3 != '\0') {
-      *(int32_t *)(arg1 + 300) = *(int32_t *)(arg1 + 300) + 1;
+    *(uint32_t *)(task + 0x90 + intValue2 * 4) =
+         *(uint32_t *)(task + 0x90 + *(int32_t *)(task + 0x128) * 4);
+    if (count != '\0') {
+      *(int32_t *)(task + 300) = *(int32_t *)(task + 300) + 1;
     }
   }
-  return;
+  return 0;
 }

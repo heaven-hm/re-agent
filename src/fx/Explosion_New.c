@@ -3,7 +3,7 @@
  *
  * Name      : Explosion_New
  * Module    : fx
- * Signature : int32_t Explosion_New(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, int32_t *arg10, uint32_t arg11, char *arg12, int32_t *arg13, uint32_t arg14, uint32_t arg15, float *arg16, uint32_t arg17, uint32_t arg18, uint32_t arg19, uint32_t arg20)
+ * Signature : int32_t Explosion_New(uint32_t * position, uint32_t count, uint32_t delay, uint32_t unk50, uint32_t radius, uint32_t unk58, uint32_t burnSize, uint32_t unk68, uint32_t unk6C, int32_t * burn, uint32_t sprite, char * sound, int32_t * noiseType, uint32_t noiseUnk8, uint32_t noiseRadius, float * direction, uint32_t angle, uint32_t speedMin, uint32_t speedMax, uint32_t unk84)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,124 +15,124 @@
  */
 #include "fx.h"
 
-int32_t Explosion_New(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, int32_t *arg10, uint32_t arg11, char *arg12, int32_t *arg13, uint32_t arg14, uint32_t arg15, float *arg16, uint32_t arg17, uint32_t arg18, uint32_t arg19, uint32_t arg20)
+int32_t Explosion_New(uint32_t * position, uint32_t count, uint32_t delay, uint32_t unk50, uint32_t radius, uint32_t unk58, uint32_t burnSize, uint32_t unk68, uint32_t unk6C, int32_t * burn, uint32_t sprite, char * sound, int32_t * noiseType, uint32_t noiseUnk8, uint32_t noiseRadius, float * direction, uint32_t angle, uint32_t speedMin, uint32_t speedMax, uint32_t unk84)
 {
-  float * fPtr1;
-  char cVal2;
-  float fVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  uint32_t uVal6;
-  int32_t iVal7;
-  uint32_t uVal8;
-  uint32_t * uPtr9;
-  char * cPtr10;
-  uint32_t * uPtr11;
-  char * cPtr12;
-  long double fVal13;
-  float stackF_28;
-  float stackF_24;
-  float stackF_20;
-  int32_t * local_1c;
-  uint32_t local_18;
-  int32_t local_14;
-  uint32_t local_10;
-  uint32_t * stackUPtr_c;
-  int32_t stackI_8;
-  uint32_t stackU_4;
+  float * floatPtr1;
+  char charValue2;
+  float floatValue3;
+  uint32_t dynamic;
+  int32_t intValue5;
+  uint32_t event;
+  int32_t intValue7;
+  uint32_t uintValue8;
+  uint32_t * uintPtr9;
+  char * charPtr10;
+  uint32_t * uintPtr11;
+  char * charPtr12;
+  long double floatValue13;
+  float stackFloat_28;
+  float stackFloat_24;
+  float stackFloat_20;
+  int32_t * localVar_1c;
+  uint32_t localVar_18;
+  int32_t localVar_14;
+  uint32_t localVar_10;
+  uint32_t * stackUintPtr_c;
+  int32_t stackInt_8;
+  uint32_t stackUint_4;
 
-  uVal4 = Level_GetDynamic(globalData_005c1154,0);
-  iVal5 = Task_New(uVal4);
-  uPtr9 = arg1;
-  uPtr11 = (uint32_t *)(iVal5 + 0x20);
-  for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
-    *uPtr11 = *uPtr9;
-    uPtr9 = uPtr9 + 1;
-    uPtr11 = uPtr11 + 1;
+  dynamic = Level_GetDynamic(globalData_005c1154,0);
+  intValue5 = Task_New(dynamic);
+  uintPtr9 = position;
+  uintPtr11 = (uint32_t *)(intValue5 + 0x20);
+  for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
+    *uintPtr11 = *uintPtr9;
+    uintPtr9 = uintPtr9 + 1;
+    uintPtr11 = uintPtr11 + 1;
   }
-  *(uint32_t *)(iVal5 + 0x3c) = arg3;
-  *(uint32_t *)(iVal5 + 0x38) = arg2;
-  *(uint32_t *)(iVal5 + 0x40) = arg3;
-  *(uint32_t *)(iVal5 + 0x50) = arg4;
-  *(uint32_t *)(iVal5 + 0x58) = arg6;
-  fPtr1 = (float *)(iVal5 + 0x44);
-  *(uint32_t *)(iVal5 + 0x54) = arg5;
-  *fPtr1 = *arg16;
-  *(float *)(iVal5 + 0x48) = arg16[1];
-  *(float *)(iVal5 + 0x4c) = arg16[2];
-  if (((*fPtr1 != 0.0) || (*(float *)(iVal5 + 0x48) != 0.0)) || (*(float *)(iVal5 + 0x4c) != 0.0))
+  *(uint32_t *)(intValue5 + 0x3c) = delay;
+  *(uint32_t *)(intValue5 + 0x38) = count;
+  *(uint32_t *)(intValue5 + 0x40) = delay;
+  *(uint32_t *)(intValue5 + 0x50) = unk50;
+  *(uint32_t *)(intValue5 + 0x58) = unk58;
+  floatPtr1 = (float *)(intValue5 + 0x44);
+  *(uint32_t *)(intValue5 + 0x54) = radius;
+  *floatPtr1 = *direction;
+  *(float *)(intValue5 + 0x48) = direction[1];
+  *(float *)(intValue5 + 0x4c) = direction[2];
+  if (((*floatPtr1 != 0.0) || (*(float *)(intValue5 + 0x48) != 0.0)) || (*(float *)(intValue5 + 0x4c) != 0.0))
   {
-    fVal3 = 1.0 / SQRT(*(float *)(iVal5 + 0x4c) * *(float *)(iVal5 + 0x4c) +
-                       *(float *)(iVal5 + 0x48) * *(float *)(iVal5 + 0x48) + *fPtr1 * *fPtr1);
-    *fPtr1 = *fPtr1 * fVal3;
-    *(float *)(iVal5 + 0x48) = *(float *)(iVal5 + 0x48) * fVal3;
-    *(float *)(iVal5 + 0x4c) = *(float *)(iVal5 + 0x4c) * fVal3;
+    floatValue3 = 1.0 / SQRT(*(float *)(intValue5 + 0x4c) * *(float *)(intValue5 + 0x4c) +
+                       *(float *)(intValue5 + 0x48) * *(float *)(intValue5 + 0x48) + *floatPtr1 * *floatPtr1);
+    *floatPtr1 = *floatPtr1 * floatValue3;
+    *(float *)(intValue5 + 0x48) = *(float *)(intValue5 + 0x48) * floatValue3;
+    *(float *)(intValue5 + 0x4c) = *(float *)(intValue5 + 0x4c) * floatValue3;
   }
-  *(uint32_t *)(iVal5 + 0x5c) = arg17;
-  *(uint32_t *)(iVal5 + 0x60) = arg18;
-  *(uint32_t *)(iVal5 + 100) = arg19;
-  *(uint32_t *)(iVal5 + 0x68) = arg8;
-  *(uint32_t *)(iVal5 + 0x6c) = arg9;
-  if ((arg10 != (int32_t *)0x0) && (*arg10 != 0)) {
-    uVal6 = BulletHole_GetEvent();
-    if ((&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(*arg10 + 0x1c)] != 0) {
-      local_14 = globalData_005c1164 + 0x18;
-      local_1c = arg10;
-      iVal7 = *arg10;
-      local_18 = 0;
-      local_10 = arg7;
-      uVal6 = BulletHole_GetEvent();
-      (*(CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal7 + 0x1c)])
-                (iVal7,&local_1c);
+  *(uint32_t *)(intValue5 + 0x5c) = angle;
+  *(uint32_t *)(intValue5 + 0x60) = speedMin;
+  *(uint32_t *)(intValue5 + 100) = speedMax;
+  *(uint32_t *)(intValue5 + 0x68) = unk68;
+  *(uint32_t *)(intValue5 + 0x6c) = unk6C;
+  if ((burn != (int32_t *)0x0) && (*burn != 0)) {
+    event = BulletHole_GetEvent();
+    if ((&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(*burn + 0x1c)] != 0) {
+      localVar_14 = globalData_005c1164 + 0x18;
+      localVar_1c = burn;
+      intValue7 = *burn;
+      localVar_18 = 0;
+      localVar_10 = burnSize;
+      event = BulletHole_GetEvent();
+      (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue7 + 0x1c)])
+                (intValue7,&localVar_1c);
     }
   }
-  uVal6 = 0xffffffff;
+  event = 0xffffffff;
   do {
-    cPtr10 = arg12;
-    if (uVal6 == 0) break;
-    uVal6 = uVal6 - 1;
-    cPtr10 = arg12 + 1;
-    cVal2 = *arg12;
-    arg12 = cPtr10;
-  } while (cVal2 != '\0');
-  uVal6 = ~uVal6;
-  cPtr10 = cPtr10 + -uVal6;
-  cPtr12 = (char *)(iVal5 + 0x70);
-  for (uVal8 = uVal6 >> 2; uVal8 != 0; uVal8 = uVal8 - 1) {
-    *(uint32_t *)cPtr12 = *(uint32_t *)cPtr10;
-    cPtr10 = cPtr10 + 4;
-    cPtr12 = cPtr12 + 4;
+    charPtr10 = sound;
+    if (event == 0) break;
+    event = event - 1;
+    charPtr10 = sound + 1;
+    charValue2 = *sound;
+    sound = charPtr10;
+  } while (charValue2 != '\0');
+  event = ~event;
+  charPtr10 = charPtr10 + -event;
+  charPtr12 = (char *)(intValue5 + 0x70);
+  for (uintValue8 = event >> 2; uintValue8 != 0; uintValue8 = uintValue8 - 1) {
+    *(uint32_t *)charPtr12 = *(uint32_t *)charPtr10;
+    charPtr10 = charPtr10 + 4;
+    charPtr12 = charPtr12 + 4;
   }
-  for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
-    *cPtr12 = *cPtr10;
-    cPtr10 = cPtr10 + 1;
-    cPtr12 = cPtr12 + 1;
+  for (event = event & 3; event != 0; event = event - 1) {
+    *charPtr12 = *charPtr10;
+    charPtr10 = charPtr10 + 1;
+    charPtr12 = charPtr12 + 1;
   }
-  uVal4 = Game_GetRandom();
-  fVal13 = (long double)Random_Float(uVal4);
-  stackF_28 = (float)(fVal13 * (long double)0.62831855);
-  uVal4 = Game_GetRandom();
-  fVal13 = (long double)Random_Float(uVal4);
-  stackF_24 = (float)(fVal13 * (long double)0.62831855);
-  uVal4 = Game_GetRandom();
-  fVal13 = (long double)Random_Float(uVal4);
-  stackF_20 = (float)(fVal13 * (long double)0.62831855);
-  uVal4 = SimpointObjContainer_New
-                    (0x2d,arg11,0,0x3f7ae148,0x3f19999a,0x4232674f,
-                     *(float *)(iVal5 + 0x54) * 0.00021972656,&stackF_28,0);
-  *(uint32_t *)(iVal5 + 0x80) = uVal4;
-  if (arg13 == (int32_t *)0xffffffff) {
-    *(uint32_t *)(iVal5 + 0x84) = arg20;
-    return iVal5;
+  dynamic = Game_GetRandom();
+  floatValue13 = (long double)Random_Float(dynamic);
+  stackFloat_28 = (float)(floatValue13 * (long double)0.62831855);
+  dynamic = Game_GetRandom();
+  floatValue13 = (long double)Random_Float(dynamic);
+  stackFloat_24 = (float)(floatValue13 * (long double)0.62831855);
+  dynamic = Game_GetRandom();
+  floatValue13 = (long double)Random_Float(dynamic);
+  stackFloat_20 = (float)(floatValue13 * (long double)0.62831855);
+  dynamic = SimpointObjContainer_New
+                    (0x2d,sprite,0,0x3f7ae148,0x3f19999a,0x4232674f,
+                     *(float *)(intValue5 + 0x54) * 0.00021972656,&stackFloat_28,0);
+  *(uint32_t *)(intValue5 + 0x80) = dynamic;
+  if (noiseType == (int32_t *)0xffffffff) {
+    *(uint32_t *)(intValue5 + 0x84) = unk84;
+    return intValue5;
   }
-  local_1c = arg13;
-  local_14 = arg14;
-  local_18 = 1;
-  stackUPtr_c = arg1;
-  local_10 = arg15;
-  stackU_4 = 0;
-  stackI_8 = iVal5;
-  HumanAI_Broadcast(&local_1c);
-  *(uint32_t *)(iVal5 + 0x84) = arg20;
-  return iVal5;
+  localVar_1c = noiseType;
+  localVar_14 = noiseUnk8;
+  localVar_18 = 1;
+  stackUintPtr_c = position;
+  localVar_10 = noiseRadius;
+  stackUint_4 = 0;
+  stackInt_8 = intValue5;
+  HumanAI_Broadcast(&localVar_1c);
+  *(uint32_t *)(intValue5 + 0x84) = unk84;
+  return intValue5;
 }

@@ -25,9 +25,9 @@ uint32_t Camera_Kernel32(void)
     pFVar1 = GetProcAddress(hModule,"IsProcessorFeaturePresent");
     if (pFVar1 != (FARPROC)0x0) {
       (*pFVar1)(0);
-      return;
+      return 0;
     }
   }
   Unresolved_004A7169();
-  return;
+  return 0;
 }

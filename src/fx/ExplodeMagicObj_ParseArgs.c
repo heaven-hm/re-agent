@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeMagicObj_ParseArgs
  * Module    : fx
- * Signature : uint32_t ExplodeMagicObj_ParseArgs(uint32_t arg1, int32_t *arg2)
+ * Signature : uint32_t ExplodeMagicObj_ParseArgs(uint32_t task, int32_t * valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "fx.h"
 
-uint32_t ExplodeMagicObj_ParseArgs(uint32_t arg1, int32_t *arg2)
+uint32_t ExplodeMagicObj_ParseArgs(uint32_t task, int32_t * valueA)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  long double fVal4;
+  int32_t intValue1;
+  int32_t intValue2;
+  uint32_t argInt;
+  long double argReal;
 
-  iVal1 = arg2[2];
-  iVal2 = *arg2;
-  Script_GetArgString(arg2[1],iVal1,iVal2,0x10);
-  Script_GetArgString(arg2[1],iVal1 + 1,iVal2 + 0x2c,0x10);
-  fVal4 = (long double)Script_GetArgReal(arg2[1],iVal1 + 2);
-  *(float *)(iVal2 + 0x10) = (float)fVal4;
-  uVal3 = Script_GetArgInt(arg2[1],iVal1 + 3);
-  *(uint32_t *)(iVal2 + 0x28) = uVal3;
-  uVal3 = Script_GetArgInt(arg2[1],iVal1 + 4);
-  *(uint32_t *)(iVal2 + 0x24) = uVal3;
-  fVal4 = (long double)Script_GetArgReal(arg2[1],iVal1 + 5);
-  *(float *)(iVal2 + 0x20) = (float)fVal4;
-  fVal4 = (long double)Script_GetArgReal(arg2[1],iVal1 + 6);
-  *(float *)(iVal2 + 0x18) = (float)fVal4;
-  fVal4 = (long double)Script_GetArgReal(arg2[1],iVal1 + 7);
-  *(float *)(iVal2 + 0x1c) = (float)fVal4;
-  fVal4 = (long double)Script_GetArgReal(arg2[1],iVal1 + 8);
-  *(float *)(iVal2 + 0x14) = (float)fVal4;
-  return;
+  intValue1 = valueA[2];
+  intValue2 = *valueA;
+  Script_GetArgString(valueA[1],intValue1,intValue2,0x10);
+  Script_GetArgString(valueA[1],intValue1 + 1,intValue2 + 0x2c,0x10);
+  argReal = (long double)Script_GetArgReal(valueA[1],intValue1 + 2);
+  *(float *)(intValue2 + 0x10) = (float)argReal;
+  argInt = Script_GetArgInt(valueA[1],intValue1 + 3);
+  *(uint32_t *)(intValue2 + 0x28) = argInt;
+  argInt = Script_GetArgInt(valueA[1],intValue1 + 4);
+  *(uint32_t *)(intValue2 + 0x24) = argInt;
+  argReal = (long double)Script_GetArgReal(valueA[1],intValue1 + 5);
+  *(float *)(intValue2 + 0x20) = (float)argReal;
+  argReal = (long double)Script_GetArgReal(valueA[1],intValue1 + 6);
+  *(float *)(intValue2 + 0x18) = (float)argReal;
+  argReal = (long double)Script_GetArgReal(valueA[1],intValue1 + 7);
+  *(float *)(intValue2 + 0x1c) = (float)argReal;
+  argReal = (long double)Script_GetArgReal(valueA[1],intValue1 + 8);
+  *(float *)(intValue2 + 0x14) = (float)argReal;
+  return 0;
 }

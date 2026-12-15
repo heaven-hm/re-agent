@@ -17,51 +17,51 @@
 
 uint32_t Direct3DRender_RestoreVertexBuffers(void)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
   int32_t * ptrVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  uint32_t uVal6;
-  uint32_t * uPtr7;
-  uint32_t * uPtr8;
-  uint32_t * uPtr9;
-  int32_t stackI_8;
-  int32_t stackI_4;
+  int32_t intValue4;
+  uint32_t uintValue5;
+  uint32_t uintValue6;
+  uint32_t * uintPtr7;
+  uint32_t * uintPtr8;
+  uint32_t * uintPtr9;
+  int32_t stackInt_8;
+  int32_t stackInt_4;
 
-  stackI_8 = 0;
+  stackInt_8 = 0;
   if (0 < globalData_0072350c) {
-    uPtr7 = &globalData_007ac0a0;
+    uintPtr7 = &globalData_007ac0a0;
     do {
-      (**(CodePointer **)(*(int32_t *)*uPtr7 + 8))((int32_t *)*uPtr7);
+      (**(CodePointer **)(*(int32_t *)*uintPtr7 + 8))((int32_t *)*uintPtr7);
       ptrVal3 = globalData_005ca110;
-      *uPtr7 = 0;
-      (**(CodePointer **)(*ptrVal3 + 0x14))(ptrVal3,uPtr7 + 1,uPtr7,0);
-      uPtr1 = (uint32_t *)uPtr7[6];
-      for (uPtr2 = *(uint32_t **)uPtr7[6]; uPtr2 != (uint32_t *)0x0;
-          uPtr2 = (uint32_t *)*uPtr2) {
-        iVal4 = (**(CodePointer **)(**(int32_t **)uPtr1[4] + 0xc))(*(int32_t **)uPtr1[4],0x20,&stackI_4,0);
-        if (iVal4 == 0) {
-          uVal5 = (uint32_t)*(uint16_t *)((int32_t)uPtr1 + 0xe) * uPtr7[5];
-          uPtr8 = (uint32_t *)uPtr1[5];
-          uPtr9 = (uint32_t *)((uint32_t)*(uint16_t *)(uPtr1 + 3) * uPtr7[5] + stackI_4);
-          for (uVal6 = uVal5 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
-            *uPtr9 = *uPtr8;
-            uPtr8 = uPtr8 + 1;
-            uPtr9 = uPtr9 + 1;
+      *uintPtr7 = 0;
+      (**(CodePointer **)(*ptrVal3 + 0x14))(ptrVal3,uintPtr7 + 1,uintPtr7,0);
+      uintPtr1 = (uint32_t *)uintPtr7[6];
+      for (uintPtr2 = *(uint32_t **)uintPtr7[6]; uintPtr2 != (uint32_t *)0x0;
+          uintPtr2 = (uint32_t *)*uintPtr2) {
+        intValue4 = (**(CodePointer **)(**(int32_t **)uintPtr1[4] + 0xc))(*(int32_t **)uintPtr1[4],0x20,&stackInt_4,0);
+        if (intValue4 == 0) {
+          uintValue5 = (uint32_t)*(uint16_t *)((int32_t)uintPtr1 + 0xe) * uintPtr7[5];
+          uintPtr8 = (uint32_t *)uintPtr1[5];
+          uintPtr9 = (uint32_t *)((uint32_t)*(uint16_t *)(uintPtr1 + 3) * uintPtr7[5] + stackInt_4);
+          for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+            *uintPtr9 = *uintPtr8;
+            uintPtr8 = uintPtr8 + 1;
+            uintPtr9 = uintPtr9 + 1;
           }
-          for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
-            *(uint8_t *)uPtr9 = *(uint8_t *)uPtr8;
-            uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
-            uPtr9 = (uint32_t *)((int32_t)uPtr9 + 1);
+          for (uintValue5 = uintValue5 & 3; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+            *(uint8_t *)uintPtr9 = *(uint8_t *)uintPtr8;
+            uintPtr8 = (uint32_t *)((int32_t)uintPtr8 + 1);
+            uintPtr9 = (uint32_t *)((int32_t)uintPtr9 + 1);
           }
-          (**(CodePointer **)(**(int32_t **)uPtr1[4] + 0x10))(*(int32_t **)uPtr1[4]);
+          (**(CodePointer **)(**(int32_t **)uintPtr1[4] + 0x10))(*(int32_t **)uintPtr1[4]);
         }
-        uPtr1 = uPtr2;
+        uintPtr1 = uintPtr2;
       }
-      stackI_8 = stackI_8 + 1;
-      uPtr7 = uPtr7 + 9;
-    } while (stackI_8 < globalData_0072350c);
+      stackInt_8 = stackInt_8 + 1;
+      uintPtr7 = uintPtr7 + 9;
+    } while (stackInt_8 < globalData_0072350c);
   }
-  return;
+  return 0;
 }

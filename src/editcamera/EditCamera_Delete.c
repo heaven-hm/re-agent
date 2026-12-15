@@ -3,7 +3,7 @@
  *
  * Name      : EditCamera_Delete
  * Module    : editcamera
- * Signature : uint32_t EditCamera_Delete(int32_t arg1)
+ * Signature : uint32_t EditCamera_Delete(int32_t errorCode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "editcamera.h"
 
-uint32_t EditCamera_Delete(int32_t arg1)
+uint32_t EditCamera_Delete(int32_t errorCode)
 {
-  int32_t iVal1;
+  int32_t deactivateEvent;
 
-  iVal1 = Task_GetId(arg1);
-  if (-1 < iVal1) {
-    iVal1 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
+  deactivateEvent = Task_GetId(errorCode);
+  if (-1 < deactivateEvent) {
+    deactivateEvent = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(errorCode + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(errorCode + 0x1c)])(errorCode);
     }
   }
-  if (*(int32_t **)(arg1 + 0x9c) != (int32_t *)0x0) {
-    iVal1 = **(int32_t **)(arg1 + 0x9c);
-    if (iVal1 != 0) {
-      QTask_FindType(iVal1);
+  if (*(int32_t **)(errorCode + 0x9c) != (int32_t *)0x0) {
+    deactivateEvent = **(int32_t **)(errorCode + 0x9c);
+    if (deactivateEvent != 0) {
+      Task_Delete(deactivateEvent);
     }
-    TaskRef_Remove(*(uint32_t *)(arg1 + 0x9c));
+    TaskRef_Remove(*(uint32_t *)(errorCode + 0x9c));
   }
-  if (*(int32_t **)(arg1 + 0xa0) != (int32_t *)0x0) {
-    iVal1 = **(int32_t **)(arg1 + 0xa0);
-    if (iVal1 != 0) {
-      QTask_FindType(iVal1);
+  if (*(int32_t **)(errorCode + 0xa0) != (int32_t *)0x0) {
+    deactivateEvent = **(int32_t **)(errorCode + 0xa0);
+    if (deactivateEvent != 0) {
+      Task_Delete(deactivateEvent);
     }
-    TaskRef_Remove(*(uint32_t *)(arg1 + 0xa0));
+    TaskRef_Remove(*(uint32_t *)(errorCode + 0xa0));
   }
-  if (*(int32_t **)(arg1 + 0xa4) != (int32_t *)0x0) {
-    iVal1 = **(int32_t **)(arg1 + 0xa4);
-    if (iVal1 != 0) {
-      QTask_FindType(iVal1);
+  if (*(int32_t **)(errorCode + 0xa4) != (int32_t *)0x0) {
+    deactivateEvent = **(int32_t **)(errorCode + 0xa4);
+    if (deactivateEvent != 0) {
+      Task_Delete(deactivateEvent);
     }
-    TaskRef_Remove(*(uint32_t *)(arg1 + 0xa4));
+    TaskRef_Remove(*(uint32_t *)(errorCode + 0xa4));
   }
-  return;
+  return 0;
 }

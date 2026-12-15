@@ -18,5 +18,5 @@
 uint32_t MagicObjContainer_Close(void)
 {
   TaskType_Free(globalData_00a5e364);
-  return;
+  return 0;
 }

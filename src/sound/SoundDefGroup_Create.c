@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGroup_Create
  * Module    : sound
- * Signature : uint32_t SoundDefGroup_Create(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t SoundDefGroup_Create(int32_t group, int32_t * arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefGroup_Create(int32_t arg1, int32_t *arg2)
+uint32_t SoundDefGroup_Create(int32_t group, int32_t * arg)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  char * cPtr5;
-  char * cPtr6;
+  char charValue1;
+  int32_t intValue2;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  char * charPtr5;
+  char * charPtr6;
 
-  *(uint32_t *)(arg1 + 0x48) = 0;
-  *(uint32_t *)(arg1 + 0x50) = 0;
-  *(uint32_t *)(arg1 + 0x58) = 0;
-  *(uint32_t *)(arg1 + 0x4c) = 0;
-  *(uint32_t *)(arg1 + 0x54) = 0;
-  *(uint32_t *)(arg1 + 0x5c) = 0;
-  if (arg2 == (int32_t *)0x0) {
-    *(uint8_t *)(arg1 + 0x22) = 0;
-    *(uint8_t *)(arg1 + 0x21) = 0;
-    *(uint8_t *)(arg1 + 0x20) = 1;
-    return;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x48)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x50)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x58)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x4c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x54)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x5c)))) = 0;
+  if (arg == (int32_t *)0x0) {
+    *((uint8_t *)igi_ptr((uintptr_t)((group + 0x22)))) = 0;
+    *((uint8_t *)igi_ptr((uintptr_t)((group + 0x21)))) = 0;
+    *((uint8_t *)igi_ptr((uintptr_t)((group + 0x20)))) = 1;
+    return 0;
   }
-  iVal2 = *arg2;
-  *(char *)(arg1 + 0x20) = (char)arg2[1];
-  uVal3 = 0xffffffff;
-  cPtr5 = (char *)(iVal2 + 0x22);
+  intValue2 = *arg;
+  *((char *)igi_ptr((uintptr_t)((group + 0x20)))) = (char)arg[1];
+  uintValue3 = 0xffffffff;
+  charPtr5 = ((char *)igi_ptr((uintptr_t)((intValue2 + 0x22))));
   do {
-    cPtr6 = cPtr5;
-    if (uVal3 == 0) break;
-    uVal3 = uVal3 - 1;
-    cPtr6 = cPtr5 + 1;
-    cVal1 = *cPtr5;
-    cPtr5 = cPtr6;
-  } while (cVal1 != '\0');
-  uVal3 = ~uVal3;
-  cPtr5 = cPtr6 + -uVal3;
-  cPtr6 = (char *)(arg1 + 0x22);
-  for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *(uint32_t *)cPtr6 = *(uint32_t *)cPtr5;
-    cPtr5 = cPtr5 + 4;
-    cPtr6 = cPtr6 + 4;
+    charPtr6 = charPtr5;
+    if (uintValue3 == 0) break;
+    uintValue3 = uintValue3 - 1;
+    charPtr6 = charPtr5 + 1;
+    charValue1 = *charPtr5;
+    charPtr5 = charPtr6;
+  } while (charValue1 != '\0');
+  uintValue3 = ~uintValue3;
+  charPtr5 = charPtr6 + -uintValue3;
+  charPtr6 = ((char *)igi_ptr((uintptr_t)((group + 0x22))));
+  for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+    *((uint32_t *)igi_ptr((uintptr_t)(charPtr6))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr5)));
+    charPtr5 = charPtr5 + 4;
+    charPtr6 = charPtr6 + 4;
   }
-  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *cPtr6 = *cPtr5;
-    cPtr5 = cPtr5 + 1;
-    cPtr6 = cPtr6 + 1;
+  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *charPtr6 = *charPtr5;
+    charPtr5 = charPtr5 + 1;
+    charPtr6 = charPtr6 + 1;
   }
-  *(uint8_t *)(arg1 + 0x21) = 0;
-  return;
+  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x21)))) = 0;
+  return 0;
 }

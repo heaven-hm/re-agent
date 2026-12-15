@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Run
  * Module    : physics
- * Signature : uint32_t MoveRigidObj_Run(int32_t arg1)
+ * Signature : uint32_t MoveRigidObj_Run(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "physics.h"
 
-uint32_t MoveRigidObj_Run(int32_t arg1)
+uint32_t MoveRigidObj_Run(int32_t task)
 {
-  double dVal1;
+  double doubleValue1;
   int32_t * ptrVal2;
-  char cVal3;
-  uint32_t uVal4;
-  uint32_t * uPtr5;
-  long double fVal6;
+  char expr;
+  uint32_t uintValue4;
+  uint32_t * uintPtr5;
+  long double floatValue6;
 
-  uPtr5 = *(uint32_t **)(arg1 + 8);
-  if ((*uPtr5 != 0) && (uPtr5 != (uint32_t *)0x0)) {
+  uintPtr5 = *(uint32_t **)(task + 8);
+  if ((*uintPtr5 != 0) && (uintPtr5 != (uint32_t *)0x0)) {
     do {
-      ptrVal2 = (int32_t *)*uPtr5;
+      ptrVal2 = (int32_t *)*uintPtr5;
       if (ptrVal2 == (int32_t *)0x0) {
-        uVal4 = 0;
+        uintValue4 = 0;
       }
       else {
-        uVal4 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
+        uintValue4 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal4;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue4;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr5[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr5[7] * 4))(uPtr5);
+      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr5[7] * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr5[7] * 4))(uintPtr5);
       }
-      uPtr5 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      uintPtr5 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (uPtr5 != (uint32_t *)0x0);
+    } while (uintPtr5 != (uint32_t *)0x0);
   }
-  cVal3 = VarString_HasExpr(arg1 + 0x1b4);
-  if (cVal3 != '\0') {
-    fVal6 = (long double)VarString_EvalReal(arg1 + 0x1b4,arg1);
-    *(double *)(arg1 + 0x1a0) = (double)fVal6;
+  expr = VarString_HasExpr(task + 0x1b4);
+  if (expr != '\0') {
+    floatValue6 = (long double)VarString_EvalReal(task + 0x1b4,task);
+    *(double *)(task + 0x1a0) = (double)floatValue6;
   }
-  dVal1 = *(double *)(arg1 + 0x1a0);
-  while (dVal1 < 0.0) {
-    dVal1 = *(double *)(arg1 + 0x1a0) + 2.0;
-    *(double *)(arg1 + 0x1a0) = dVal1;
+  doubleValue1 = *(double *)(task + 0x1a0);
+  while (doubleValue1 < 0.0) {
+    doubleValue1 = *(double *)(task + 0x1a0) + 2.0;
+    *(double *)(task + 0x1a0) = doubleValue1;
   }
-  dVal1 = *(double *)(arg1 + 0x1a0);
-  while (1.0 < dVal1) {
-    dVal1 = *(double *)(arg1 + 0x1a0) - 1.0;
-    *(double *)(arg1 + 0x1a0) = dVal1;
+  doubleValue1 = *(double *)(task + 0x1a0);
+  while (1.0 < doubleValue1) {
+    doubleValue1 = *(double *)(task + 0x1a0) - 1.0;
+    *(double *)(task + 0x1a0) = doubleValue1;
   }
-  MoveRigidObj_Apply(arg1,arg1,0);
-  return;
+  MoveRigidObj_Apply(task,task,0);
+  return 0;
 }

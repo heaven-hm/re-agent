@@ -3,7 +3,7 @@
  *
  * Name      : MeshBatch_Flush
  * Module    : render
- * Signature : uint32_t MeshBatch_Flush(int32_t arg1)
+ * Signature : uint32_t MeshBatch_Flush(int32_t list)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,130 +15,130 @@
  */
 #include "render.h"
 
-uint32_t MeshBatch_Flush(int32_t arg1)
+uint32_t MeshBatch_Flush(int32_t list)
 {
   uint32_t register0x00000010;
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
+  int32_t intValue1;
+  uint32_t uintValue2;
+  int32_t index;
   int32_t * unaffEBX;
   int32_t * ptrVal4;
-  int32_t iVal5;
-  uint32_t * uPtr6;
-  uint32_t * uPtr7;
-  uint32_t * uPtr8;
-  uint32_t * uPtr9;
+  int32_t intValue5;
+  uint32_t * uintPtr6;
+  uint32_t * uintPtr7;
+  uint32_t * uintPtr8;
+  uint32_t * uintPtr9;
   int32_t * ptrVal10;
-  uint32_t stackU_24;
-  uint32_t stackU_20;
-  uint32_t stackU_1c;
-  uint32_t stackU_14;
-  uint32_t local_10;
-  uint32_t * local_c;
-  uint32_t local_8;
-  uint32_t local_4;
+  uint32_t stackUint_24;
+  uint32_t stackUint_20;
+  uint32_t stackUint_1c;
+  uint32_t stackUint_14;
+  uint32_t localVar_10;
+  uint32_t * localVar_c;
+  uint32_t localVar_8;
+  uint32_t localVar_4;
 
-  iVal1 = globalData_0072350c;
-  ptrVal4 = (int32_t *)(&globalData_007205c0 + arg1 * 0xfa8);
-  local_8 = *(uint32_t *)(&globalData_00543cb8 + arg1 * 4);
+  intValue1 = globalData_0072350c;
+  ptrVal4 = (int32_t *)(&globalData_007205c0 + list * 0xfa8);
+  localVar_8 = *(uint32_t *)(&globalData_00543cb8 + list * 4);
   if (globalData_00bcad74 == 0) {
-    local_c = *(uint32_t **)(&globalData_00543cc4 + arg1 * 4);
+    localVar_c = *(uint32_t **)(&globalData_00543cc4 + list * 4);
   }
   else {
-    local_c = *(uint32_t **)(&globalData_00543cd0 + arg1 * 4);
+    localVar_c = *(uint32_t **)(&globalData_00543cd0 + list * 4);
   }
-  uPtr8 = &local_10;
-  local_4 = (&globalData_00721560)[arg1 * 0x3ea];
-  iVal3 = globalData_0072350c * 0x24;
-  uPtr6 = &globalData_007ac0a0 + globalData_0072350c * 9;
-  local_10 = 0x10;
+  uintPtr8 = &localVar_10;
+  localVar_4 = (&globalData_00721560)[list * 0x3ea];
+  index = globalData_0072350c * 0x24;
+  uintPtr6 = &globalData_007ac0a0 + globalData_0072350c * 9;
+  localVar_10 = 0x10;
   globalData_0072350c = globalData_0072350c + 1;
-  uPtr9 = uPtr6;
-  (**(CodePointer **)(*globalData_005ca110 + 0x14))(globalData_005ca110,uPtr8,uPtr6,0);
-  iVal5 = 0;
-  stackU_24 = 0;
-  *(uint32_t *)(&globalData_007ac0a4 + iVal3) = stackU_20;
-  *(uint32_t *)(&globalData_007ac0a8 + iVal3) = stackU_1c;
-  *(int32_t **)(&globalData_007ac0ac + iVal3) = ptrVal4;
-  *(uint32_t *)(&globalData_007ac0bc + iVal3) = 0;
-  *(uint32_t *)(&globalData_007ac0b0 + iVal3) = stackU_14;
-  (&globalData_007ac0b8)[iVal1 * 9] = &globalData_007ac0bc + iVal3;
-  *(uint32_t **)(&globalData_007ac0c0 + iVal3) = &globalData_007ac0b8 + iVal1 * 9;
-  if (0 < (int32_t)(&globalData_00721564)[arg1 * 0x3ea]) {
+  uintPtr9 = uintPtr6;
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca110)) + 0x14))(globalData_005ca110,uintPtr8,uintPtr6,0);
+  intValue5 = 0;
+  stackUint_24 = 0;
+  *(uint32_t *)(&globalData_007ac0a4 + index) = stackUint_20;
+  *(uint32_t *)(&globalData_007ac0a8 + index) = stackUint_1c;
+  *(int32_t **)(&globalData_007ac0ac + index) = ptrVal4;
+  *(uint32_t *)(&globalData_007ac0bc + index) = 0;
+  *(uint32_t *)(&globalData_007ac0b0 + index) = stackUint_14;
+  (&globalData_007ac0b8)[intValue1 * 9] = &globalData_007ac0bc + index;
+  *(uint32_t **)(&globalData_007ac0c0 + index) = &globalData_007ac0b8 + intValue1 * 9;
+  if (0 < (int32_t)(&globalData_00721564)[list * 0x3ea]) {
     ptrVal10 = ptrVal4;
     do {
-      iVal1 = *ptrVal10;
-      iVal3 = *(int32_t *)(iVal1 + 0x20);
-      if (iVal3 == 0) {
-        iVal1 = *(int32_t *)(iVal1 + 0x24);
-        *(int16_t *)(iVal1 + 0x24) = (int16_t)iVal5;
-        *(uint16_t *)(iVal1 + 0x26) = *(uint16_t *)(iVal1 + 0xc);
-        *(uint32_t **)(iVal1 + 0x28) = uPtr6;
-        *(uint32_t *)(iVal1 + 0x20) = 1;
-        *(uint32_t *)(iVal1 + 0x2c) = *(uint32_t *)(iVal1 + 0x10);
-        (**(CodePointer **)(*(int32_t *)**(uint32_t **)(iVal1 + 0x28) + 0xc))
-                  ((int32_t *)**(uint32_t **)(iVal1 + 0x28),0x20,(int32_t)register0x00000010 + -0x2c,0);
-        uPtr6 = *(uint32_t **)(iVal1 + 0x10);
-        uPtr7 = uPtr9 + iVal5 * 8;
-        for (iVal3 = (*(uint32_t *)(iVal1 + 0xc) & 0x7ffffff) << 3; iVal3 != 0; iVal3 = iVal3 + -1) {
-          *uPtr7 = *uPtr6;
-          uPtr6 = uPtr6 + 1;
-          uPtr7 = uPtr7 + 1;
+      intValue1 = *ptrVal10;
+      index = *(int32_t *)(intValue1 + 0x20);
+      if (index == 0) {
+        intValue1 = *(int32_t *)(intValue1 + 0x24);
+        *(int16_t *)(intValue1 + 0x24) = (int16_t)intValue5;
+        *(uint16_t *)(intValue1 + 0x26) = *(uint16_t *)(intValue1 + 0xc);
+        *(uint32_t **)(intValue1 + 0x28) = uintPtr6;
+        *(uint32_t *)(intValue1 + 0x20) = 1;
+        *(uint32_t *)(intValue1 + 0x2c) = *(uint32_t *)(intValue1 + 0x10);
+        (**(CodePointer **)(*(int32_t *)**(uint32_t **)(intValue1 + 0x28) + 0xc))
+                  ((int32_t *)**(uint32_t **)(intValue1 + 0x28),0x20,(int32_t)register0x00000010 + -0x2c,0);
+        uintPtr6 = *(uint32_t **)(intValue1 + 0x10);
+        uintPtr7 = uintPtr9 + intValue5 * 8;
+        for (index = (*(uint32_t *)(intValue1 + 0xc) & 0x7ffffff) << 3; index != 0; index = index + -1) {
+          *uintPtr7 = *uintPtr6;
+          uintPtr6 = uintPtr6 + 1;
+          uintPtr7 = uintPtr7 + 1;
         }
-        for (iVal3 = 0; iVal3 != 0; iVal3 = iVal3 + -1) {
-          *(uint8_t *)uPtr7 = *(uint8_t *)uPtr6;
-          uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
-          uPtr7 = (uint32_t *)((int32_t)uPtr7 + 1);
+        for (index = 0; index != 0; index = index + -1) {
+          *(uint8_t *)uintPtr7 = *(uint8_t *)uintPtr6;
+          uintPtr6 = (uint32_t *)((int32_t)uintPtr6 + 1);
+          uintPtr7 = (uint32_t *)((int32_t)uintPtr7 + 1);
         }
-        (**(CodePointer **)(*(int32_t *)**(uint32_t **)(iVal1 + 0x28) + 0x10))
-                  ((int32_t *)**(uint32_t **)(iVal1 + 0x28));
-        local_c[5] = 0x20;
-        List_AddTail(local_c + 6,iVal1 + 0x18);
-        iVal1 = *(int32_t *)(iVal1 + 0xc);
+        (**(CodePointer **)(*(int32_t *)**(uint32_t **)(intValue1 + 0x28) + 0x10))
+                  ((int32_t *)**(uint32_t **)(intValue1 + 0x28));
+        localVar_c[5] = 0x20;
+        List_AddTail(localVar_c + 6,intValue1 + 0x18);
+        intValue1 = *(int32_t *)(intValue1 + 0xc);
 label_0049b6a7:
-        iVal5 = iVal5 + iVal1;
+        intValue5 = intValue5 + intValue1;
         ptrVal4 = unaffEBX;
-        uPtr6 = local_c;
+        uintPtr6 = localVar_c;
       }
-      else if (iVal3 != 1) {
-        if (iVal3 != 3) {
+      else if (index != 1) {
+        if (index != 3) {
           Error_Show(string_Mesh_format_not_supported_00543ce8);
           do {
                     // WARNING: Do nothing block with infinite loop
           } while( true );
         }
-        iVal1 = *(int32_t *)(iVal1 + 0x24);
-        *(int16_t *)(iVal1 + 0x2c) = (int16_t)iVal5;
-        *(uint16_t *)(iVal1 + 0x2e) = *(uint16_t *)(iVal1 + 0x10);
-        *(uint32_t **)(iVal1 + 0x30) = uPtr6;
-        *(uint32_t *)(iVal1 + 0x28) = 1;
-        *(uint32_t *)(iVal1 + 0x34) = *(uint32_t *)(iVal1 + 0x14);
-        (**(CodePointer **)(*(int32_t *)**(uint32_t **)(iVal1 + 0x30) + 0xc))
-                  ((int32_t *)**(uint32_t **)(iVal1 + 0x30),0x20,(int32_t)register0x00000010 + -0x30,0);
-        uPtr6 = *(uint32_t **)(iVal1 + 0x14);
-        uPtr7 = uPtr8 + iVal5 * 10;
-        for (uVal2 = (uint32_t)(*(int32_t *)(iVal1 + 0x10) * 0x28) >> 2; uVal2 != 0; uVal2 = uVal2 - 1) {
-          *uPtr7 = *uPtr6;
-          uPtr6 = uPtr6 + 1;
-          uPtr7 = uPtr7 + 1;
+        intValue1 = *(int32_t *)(intValue1 + 0x24);
+        *(int16_t *)(intValue1 + 0x2c) = (int16_t)intValue5;
+        *(uint16_t *)(intValue1 + 0x2e) = *(uint16_t *)(intValue1 + 0x10);
+        *(uint32_t **)(intValue1 + 0x30) = uintPtr6;
+        *(uint32_t *)(intValue1 + 0x28) = 1;
+        *(uint32_t *)(intValue1 + 0x34) = *(uint32_t *)(intValue1 + 0x14);
+        (**(CodePointer **)(*(int32_t *)**(uint32_t **)(intValue1 + 0x30) + 0xc))
+                  ((int32_t *)**(uint32_t **)(intValue1 + 0x30),0x20,(int32_t)register0x00000010 + -0x30,0);
+        uintPtr6 = *(uint32_t **)(intValue1 + 0x14);
+        uintPtr7 = uintPtr8 + intValue5 * 10;
+        for (uintValue2 = (uint32_t)(*(int32_t *)(intValue1 + 0x10) * 0x28) >> 2; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
+          *uintPtr7 = *uintPtr6;
+          uintPtr6 = uintPtr6 + 1;
+          uintPtr7 = uintPtr7 + 1;
         }
-        for (iVal3 = 0; iVal3 != 0; iVal3 = iVal3 + -1) {
-          *(uint8_t *)uPtr7 = *(uint8_t *)uPtr6;
-          uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
-          uPtr7 = (uint32_t *)((int32_t)uPtr7 + 1);
+        for (index = 0; index != 0; index = index + -1) {
+          *(uint8_t *)uintPtr7 = *(uint8_t *)uintPtr6;
+          uintPtr6 = (uint32_t *)((int32_t)uintPtr6 + 1);
+          uintPtr7 = (uint32_t *)((int32_t)uintPtr7 + 1);
         }
-        (**(CodePointer **)(*(int32_t *)**(uint32_t **)(iVal1 + 0x30) + 0x10))
-                  ((int32_t *)**(uint32_t **)(iVal1 + 0x30));
-        local_c[5] = 0x28;
-        List_AddTail(local_c + 6,iVal1 + 0x20);
-        iVal1 = *(int32_t *)(iVal1 + 0x10);
+        (**(CodePointer **)(*(int32_t *)**(uint32_t **)(intValue1 + 0x30) + 0x10))
+                  ((int32_t *)**(uint32_t **)(intValue1 + 0x30));
+        localVar_c[5] = 0x28;
+        List_AddTail(localVar_c + 6,intValue1 + 0x20);
+        intValue1 = *(int32_t *)(intValue1 + 0x10);
         goto label_0049b6a7;
       }
-      stackU_24 = stackU_24 + 1;
+      stackUint_24 = stackUint_24 + 1;
       ptrVal10 = ptrVal10 + 1;
-    } while (stackU_24 < ptrVal4[0x3e9]);
+    } while (stackUint_24 < ptrVal4[0x3e9]);
   }
   ptrVal4[0x3e9] = 0;
   ptrVal4[1000] = 0;
-  return;
+  return 0;
 }

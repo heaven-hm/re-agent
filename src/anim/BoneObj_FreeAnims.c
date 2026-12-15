@@ -3,9 +3,9 @@
  *
  * Name      : BoneObj_FreeAnims
  * Module    : anim
- * Signature : uint32_t BoneObj_FreeAnims(int32_t arg1)
+ * Signature : uint32_t BoneObj_FreeAnims(int32_t skel)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,43 +15,43 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_FreeAnims(int32_t arg1)
+uint32_t BoneObj_FreeAnims(int32_t skel)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t intValue3;
   int32_t * ptrVal4;
-  int32_t iVal5;
-  int32_t iVal6;
+  int32_t entryOffset;
+  int32_t intValue6;
 
-  iVal3 = arg1;
-  iVal5 = arg1 * 0x28;
-  if (*(int32_t *)(&globalData_00a53910 + iVal5) != 0) {
-    Pool_Free(&globalData_00a538f8 + iVal5);
-    *(uint32_t *)(&globalData_00a53910 + iVal5) = 0;
+  intValue3 = skel;
+  entryOffset = skel * 0x28;
+  if (*(int32_t *)(&globalData_00a53910 + entryOffset) != 0) {
+    Pool_Free(&globalData_00a538f8 + entryOffset);
+    *(uint32_t *)(&globalData_00a53910 + entryOffset) = 0;
   }
-  iVal5 = (&globalData_00a53914)[arg1 * 10];
-  if (0 < iVal5) {
-    iVal1 = (&globalData_00a542f0)[arg1 * 3];
-    if ((iVal1 != 0) && (arg1 = 0, 0 < iVal5)) {
+  entryOffset = (&globalData_00a53914)[skel * 10];
+  if (0 < entryOffset) {
+    intValue1 = (&globalData_00a542f0)[skel * 3];
+    if ((intValue1 != 0) && (skel = 0, 0 < entryOffset)) {
       do {
-        iVal2 = *(int32_t *)((&globalData_00a538f4)[iVal3 * 10] + arg1 * 4);
-        if (iVal2 != 0) {
-          *(uint32_t *)((&globalData_00a538f4)[iVal3 * 10] + arg1 * 4) = 0;
-          iVal6 = *(int32_t *)(iVal2 + 0x10);
-          if (iVal6 != 0) {
-            Mem_Free(*(uint32_t *)(iVal6 + 4));
-            *(uint32_t *)(iVal6 + 4) = 0;
-            Mem_Free(iVal6);
+        intValue2 = *(int32_t *)((&globalData_00a538f4)[intValue3 * 10] + skel * 4);
+        if (intValue2 != 0) {
+          *(uint32_t *)((&globalData_00a538f4)[intValue3 * 10] + skel * 4) = 0;
+          intValue6 = *(int32_t *)(intValue2 + 0x10);
+          if (intValue6 != 0) {
+            Mem_Free(*(uint32_t *)(intValue6 + 4));
+            *(uint32_t *)(intValue6 + 4) = 0;
+            Mem_Free(intValue6);
           }
-          iVal6 = *(int32_t *)(iVal2 + 8);
-          Mem_Free(*(uint32_t *)(iVal6 + 4));
-          *(uint32_t *)(iVal6 + 4) = 0;
-          Mem_Free(iVal6);
-          iVal2 = *(int32_t *)(iVal2 + 0xc);
-          if (0 < iVal1) {
-            ptrVal4 = (int32_t *)(iVal2 + 8);
-            iVal6 = iVal1;
+          intValue6 = *(int32_t *)(intValue2 + 8);
+          Mem_Free(*(uint32_t *)(intValue6 + 4));
+          *(uint32_t *)(intValue6 + 4) = 0;
+          Mem_Free(intValue6);
+          intValue2 = *(int32_t *)(intValue2 + 0xc);
+          if (0 < intValue1) {
+            ptrVal4 = (int32_t *)(intValue2 + 8);
+            intValue6 = intValue1;
             do {
               Mem_Free(ptrVal4[-1]);
               ptrVal4[-1] = 0;
@@ -64,20 +64,20 @@ uint32_t BoneObj_FreeAnims(int32_t arg1)
                 ptrVal4[1] = 0;
               }
               ptrVal4 = ptrVal4 + 4;
-              iVal6 = iVal6 + -1;
-            } while (iVal6 != 0);
+              intValue6 = intValue6 + -1;
+            } while (intValue6 != 0);
           }
-          Mem_Free(iVal2);
+          Mem_Free(intValue2);
         }
-        arg1 = arg1 + 1;
-      } while (arg1 < iVal5);
+        skel = skel + 1;
+      } while (skel < entryOffset);
     }
-    Mem_Free((&globalData_00a538f0)[iVal3 * 10]);
-    (&globalData_00a538f0)[iVal3 * 10] = 0;
-    Mem_Free((&globalData_00a538f4)[iVal3 * 10]);
-    (&globalData_00a538f0)[iVal3 * 10] = 0;
-    (&globalData_00a53914)[iVal3 * 10] = 0;
-    (&globalData_00a538f4)[iVal3 * 10] = 0;
+    Mem_Free((&globalData_00a538f0)[intValue3 * 10]);
+    (&globalData_00a538f0)[intValue3 * 10] = 0;
+    Mem_Free((&globalData_00a538f4)[intValue3 * 10]);
+    (&globalData_00a538f0)[intValue3 * 10] = 0;
+    (&globalData_00a53914)[intValue3 * 10] = 0;
+    (&globalData_00a538f4)[intValue3 * 10] = 0;
   }
-  return;
+  return 0;
 }

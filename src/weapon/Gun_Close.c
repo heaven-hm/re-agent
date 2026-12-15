@@ -28,5 +28,5 @@ uint32_t Gun_Close(void)
   TaskEvent_Free(globalData_005407b8);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be3c4) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be3c6) & 0xFFFFULL))));
-  return;
+  return 0;
 }

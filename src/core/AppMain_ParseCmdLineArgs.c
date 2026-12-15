@@ -3,9 +3,9 @@
  *
  * Name      : AppMain_ParseCmdLineArgs
  * Module    : core
- * Signature : uint32_t AppMain_ParseCmdLineArgs(char *arg1, CodePointer *arg2)
+ * Signature : uint32_t AppMain_ParseCmdLineArgs(char * param1, CodePointer * param2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,113 +15,113 @@
  */
 #include "core.h"
 
-uint32_t AppMain_ParseCmdLineArgs(char *arg1, CodePointer *arg2)
+uint32_t AppMain_ParseCmdLineArgs(char * param1, CodePointer * param2)
 {
-  bool bVal1;
-  char cVal2;
-  char * cPtr3;
-  char cVal4;
-  uint32_t uVal5;
-  uint32_t uVal6;
-  char * cPtr7;
-  int32_t iVal8;
-  char * cPtr9;
-  char local_200 [512];
+  bool byteValue1;
+  char charValue2;
+  char * cmdLine;
+  char charValue4;
+  uint32_t uintValue5;
+  uint32_t uintValue6;
+  char * charPtr7;
+  int32_t intValue8;
+  char * charPtr9;
+  char localVar_200 [512];
 
-  cPtr3 = (char *)AppContext_GetCmdLine();
-  uVal5 = 0xffffffff;
+  cmdLine = (char *)AppContext_GetCmdLine();
+  uintValue5 = 0xffffffff;
   do {
-    cPtr7 = cPtr3;
-    if (uVal5 == 0) break;
-    uVal5 = uVal5 - 1;
-    cPtr7 = cPtr3 + 1;
-    cVal2 = *cPtr3;
-    cPtr3 = cPtr7;
-  } while (cVal2 != '\0');
-  uVal5 = ~uVal5;
-  cPtr3 = cPtr7 + -uVal5;
-  cPtr7 = local_200;
-  for (uVal6 = uVal5 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
-    *(uint32_t *)cPtr7 = *(uint32_t *)cPtr3;
-    cPtr3 = cPtr3 + 4;
-    cPtr7 = cPtr7 + 4;
+    charPtr7 = cmdLine;
+    if (uintValue5 == 0) break;
+    uintValue5 = uintValue5 - 1;
+    charPtr7 = cmdLine + 1;
+    charValue2 = *cmdLine;
+    cmdLine = charPtr7;
+  } while (charValue2 != '\0');
+  uintValue5 = ~uintValue5;
+  cmdLine = charPtr7 + -uintValue5;
+  charPtr7 = localVar_200;
+  for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+    *(uint32_t *)charPtr7 = *(uint32_t *)cmdLine;
+    cmdLine = cmdLine + 4;
+    charPtr7 = charPtr7 + 4;
   }
-  for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
-    *cPtr7 = *cPtr3;
-    cPtr3 = cPtr3 + 1;
-    cPtr7 = cPtr7 + 1;
+  for (uintValue5 = uintValue5 & 3; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+    *charPtr7 = *cmdLine;
+    cmdLine = cmdLine + 1;
+    charPtr7 = charPtr7 + 1;
   }
-  cPtr3 = (char *)Unresolved_004A5A0C(local_200,&globalData_00541d6c);
+  cmdLine = (char *)Crt_StringToken(localVar_200,&globalData_00541d6c);
   do {
-    if (cPtr3 == (char *)0x0) {
-      return;
+    if (cmdLine == (char *)0x0) {
+      return 0;
     }
-    uVal5 = 0xffffffff;
-    cPtr7 = cPtr3;
+    uintValue5 = 0xffffffff;
+    charPtr7 = cmdLine;
     do {
-      if (uVal5 == 0) break;
-      uVal5 = uVal5 - 1;
-      cVal2 = *cPtr7;
-      cPtr7 = cPtr7 + 1;
-    } while (cVal2 != '\0');
-    uVal6 = 0xffffffff;
-    cPtr7 = arg1;
+      if (uintValue5 == 0) break;
+      uintValue5 = uintValue5 - 1;
+      charValue2 = *charPtr7;
+      charPtr7 = charPtr7 + 1;
+    } while (charValue2 != '\0');
+    uintValue6 = 0xffffffff;
+    charPtr7 = param1;
     do {
-      if (uVal6 == 0) break;
-      uVal6 = uVal6 - 1;
-      cVal2 = *cPtr7;
-      cPtr7 = cPtr7 + 1;
-    } while (cVal2 != '\0');
-    if (~uVal6 - 1 <= ~uVal5 - 1) {
-      uVal5 = 0xffffffff;
-      iVal8 = 0;
-      bVal1 = true;
-      cPtr7 = arg1;
+      if (uintValue6 == 0) break;
+      uintValue6 = uintValue6 - 1;
+      charValue2 = *charPtr7;
+      charPtr7 = charPtr7 + 1;
+    } while (charValue2 != '\0');
+    if (~uintValue6 - 1 <= ~uintValue5 - 1) {
+      uintValue5 = 0xffffffff;
+      intValue8 = 0;
+      byteValue1 = true;
+      charPtr7 = param1;
       do {
-        if (uVal5 == 0) break;
-        uVal5 = uVal5 - 1;
-        cVal2 = *cPtr7;
-        cPtr7 = cPtr7 + 1;
-      } while (cVal2 != '\0');
-      if (0 < (int32_t)(~uVal5 - 1)) {
-        cPtr7 = arg1;
+        if (uintValue5 == 0) break;
+        uintValue5 = uintValue5 - 1;
+        charValue2 = *charPtr7;
+        charPtr7 = charPtr7 + 1;
+      } while (charValue2 != '\0');
+      if (0 < (int32_t)(~uintValue5 - 1)) {
+        charPtr7 = param1;
         do {
-          if (!bVal1) goto label_0048f458;
-          cVal2 = cPtr7[(int32_t)cPtr3 - (int32_t)arg1];
-          cVal4 = *cPtr7;
-          if (('`' < cVal2) && (cVal2 < '{')) {
-            cVal2 = cVal2 + -0x20;
+          if (!byteValue1) goto label_0048f458;
+          charValue2 = charPtr7[(int32_t)cmdLine - (int32_t)param1];
+          charValue4 = *charPtr7;
+          if (('`' < charValue2) && (charValue2 < '{')) {
+            charValue2 = charValue2 + -0x20;
           }
-          if (('`' < cVal4) && (cVal4 < '{')) {
-            cVal4 = cVal4 + -0x20;
+          if (('`' < charValue4) && (charValue4 < '{')) {
+            charValue4 = charValue4 + -0x20;
           }
-          if (cVal2 != cVal4) {
-            bVal1 = false;
+          if (charValue2 != charValue4) {
+            byteValue1 = false;
           }
-          iVal8 = iVal8 + 1;
-          uVal5 = 0xffffffff;
-          cPtr7 = cPtr7 + 1;
-          cPtr9 = arg1;
+          intValue8 = intValue8 + 1;
+          uintValue5 = 0xffffffff;
+          charPtr7 = charPtr7 + 1;
+          charPtr9 = param1;
           do {
-            if (uVal5 == 0) break;
-            uVal5 = uVal5 - 1;
-            cVal2 = *cPtr9;
-            cPtr9 = cPtr9 + 1;
-          } while (cVal2 != '\0');
-        } while (iVal8 < (int32_t)(~uVal5 - 1));
-        if (!bVal1) goto label_0048f458;
+            if (uintValue5 == 0) break;
+            uintValue5 = uintValue5 - 1;
+            charValue2 = *charPtr9;
+            charPtr9 = charPtr9 + 1;
+          } while (charValue2 != '\0');
+        } while (intValue8 < (int32_t)(~uintValue5 - 1));
+        if (!byteValue1) goto label_0048f458;
       }
-      uVal5 = 0xffffffff;
-      cPtr7 = arg1;
+      uintValue5 = 0xffffffff;
+      charPtr7 = param1;
       do {
-        if (uVal5 == 0) break;
-        uVal5 = uVal5 - 1;
-        cVal2 = *cPtr7;
-        cPtr7 = cPtr7 + 1;
-      } while (cVal2 != '\0');
-      (*arg2)(cPtr3 + (~uVal5 - 1));
+        if (uintValue5 == 0) break;
+        uintValue5 = uintValue5 - 1;
+        charValue2 = *charPtr7;
+        charPtr7 = charPtr7 + 1;
+      } while (charValue2 != '\0');
+      (*param2)(cmdLine + (~uintValue5 - 1));
     }
 label_0048f458:
-    cPtr3 = (char *)Unresolved_004A5A0C(0,&globalData_00541d6c);
+    cmdLine = (char *)Crt_StringToken(0,&globalData_00541d6c);
   } while( true );
 }

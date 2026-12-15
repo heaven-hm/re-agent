@@ -22,5 +22,5 @@ uint32_t ComputerHilight_Close(void)
   QTaskList_Free(globalData_005bdc84);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f6d0) & 0xFFFFULL))));
   QTaskList_Free(globalData_005bdc80);
-  return;
+  return 0;
 }

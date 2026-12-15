@@ -18,5 +18,5 @@
 uint32_t Lzss_Register(void)
 {
   Codec_Register(0,&globalData_0054f778);
-  return;
+  return 0;
 }

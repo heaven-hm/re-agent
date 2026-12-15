@@ -20,7 +20,7 @@ uint32_t Core_Init(void)
   Debug_Log();
   App_ResetErrorHandlers();
   Error_SetUnusedFlag(1);
-  FX_Germany();
+  AppContext_Open();
   Debug_Log();
   Math_InitTables();
   Mem_Init();
@@ -42,5 +42,5 @@ uint32_t Core_Init(void)
   Debug_Log();
   SortRender_Init();
   Display_CheckCapabilities();
-  return;
+  return 0;
 }

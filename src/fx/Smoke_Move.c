@@ -3,7 +3,7 @@
  *
  * Name      : Smoke_Move
  * Module    : fx
- * Signature : uint32_t Smoke_Move(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Smoke_Move(int32_t task, int32_t * valueA)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "fx.h"
 
-uint32_t Smoke_Move(int32_t arg1, int32_t *arg2)
+uint32_t Smoke_Move(int32_t task, int32_t * valueA)
 {
-  double * dPtr1;
-  float * fPtr2;
-  int32_t iVal3;
-  double * dPtr4;
-  double * dPtr5;
-  double local_20;
-  double local_18;
-  double local_10;
+  double * doublePtr1;
+  float * floatPtr2;
+  int32_t intValue3;
+  double * doublePtr4;
+  double * doublePtr5;
+  double localVar_20;
+  double localVar_18;
+  double localVar_10;
 
-  fPtr2 = (float *)arg2[1];
-  dPtr1 = (double *)(arg1 + 0x40);
-  local_20 = (double)(*fPtr2 * (float)*(double *)(arg1 + 0x130) +
-                     fPtr2[1] * (float)*(double *)(arg1 + 0x138) +
-                     fPtr2[2] * (float)*(double *)(arg1 + 0x140));
-  local_18 = (double)(fPtr2[3] * (float)*(double *)(arg1 + 0x130) +
-                     fPtr2[4] * (float)*(double *)(arg1 + 0x138) +
-                     fPtr2[5] * (float)*(double *)(arg1 + 0x140));
-  local_10 = (double)(fPtr2[6] * (float)*(double *)(arg1 + 0x130) +
-                     fPtr2[7] * (float)*(double *)(arg1 + 0x138) +
-                     fPtr2[8] * (float)*(double *)(arg1 + 0x140));
-  dPtr4 = &local_20;
-  dPtr5 = dPtr1;
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *(uint32_t *)dPtr5 = *(uint32_t *)dPtr4;
-    dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
-    dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
+  floatPtr2 = (float *)valueA[1];
+  doublePtr1 = (double *)(task + 0x40);
+  localVar_20 = (double)(*floatPtr2 * (float)*(double *)(task + 0x130) +
+                     floatPtr2[1] * (float)*(double *)(task + 0x138) +
+                     floatPtr2[2] * (float)*(double *)(task + 0x140));
+  localVar_18 = (double)(floatPtr2[3] * (float)*(double *)(task + 0x130) +
+                     floatPtr2[4] * (float)*(double *)(task + 0x138) +
+                     floatPtr2[5] * (float)*(double *)(task + 0x140));
+  localVar_10 = (double)(floatPtr2[6] * (float)*(double *)(task + 0x130) +
+                     floatPtr2[7] * (float)*(double *)(task + 0x138) +
+                     floatPtr2[8] * (float)*(double *)(task + 0x140));
+  doublePtr4 = &localVar_20;
+  doublePtr5 = doublePtr1;
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *(uint32_t *)doublePtr5 = *(uint32_t *)doublePtr4;
+    doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
+    doublePtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr5 + 4));
   }
-  *dPtr1 = *(double *)*arg2 + *dPtr1;
-  *(double *)(arg1 + 0x48) = *(double *)(*arg2 + 8) + *(double *)(arg1 + 0x48);
-  *(double *)(arg1 + 0x50) = *(double *)(*arg2 + 0x10) + *(double *)(arg1 + 0x50);
-  return;
+  *doublePtr1 = *(double *)*valueA + *doublePtr1;
+  *(double *)(task + 0x48) = *(double *)(*valueA + 8) + *(double *)(task + 0x48);
+  *(double *)(task + 0x50) = *(double *)(*valueA + 0x10) + *(double *)(task + 0x50);
+  return 0;
 }

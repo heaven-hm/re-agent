@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_AnimDone
  * Module    : human
- * Signature : bool HumanPlayer_AnimDone(int32_t arg1)
+ * Signature : bool HumanPlayer_AnimDone(int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-bool HumanPlayer_AnimDone(int32_t arg1)
+bool HumanPlayer_AnimDone(int32_t human)
 {
-  return (*(uint32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0x4ec) + 0x70) + 4) & 0x100) != 0;
+  return (*(uint32_t *)(*(int32_t *)(*(int32_t *)(human + 0x4ec) + 0x70) + 4) & 0x100) != 0;
 }

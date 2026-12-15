@@ -24,5 +24,5 @@ uint32_t BulletHole_Close(void)
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c1138) & 0xFFFFULL))));
   TaskEvent_Free(globalData_00540904);
   globalData_00540904 = 0xff;
-  return;
+  return 0;
 }

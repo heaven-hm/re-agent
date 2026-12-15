@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_ContractNode
  * Module    : lzss
- * Signature : uint32_t Lzss_ContractNode(int32_t arg1, int32_t arg2, int32_t arg3)
+ * Signature : uint32_t Lzss_ContractNode(int32_t tree, int32_t old, int32_t new)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "lzss.h"
 
-uint32_t Lzss_ContractNode(int32_t arg1, int32_t arg2, int32_t arg3)
+uint32_t Lzss_ContractNode(int32_t tree, int32_t old, int32_t new)
 {
-  int16_t * sPtr1;
-  int32_t iVal2;
+  int16_t * shortPtr1;
+  int32_t intValue2;
 
-  sPtr1 = (int16_t *)(arg1 + arg2 * 6);
-  *(uint16_t *)(arg1 + arg3 * 6) = *(uint16_t *)(arg1 + arg2 * 6);
-  iVal2 = arg1 + *sPtr1 * 6;
-  if (*(int16_t *)(arg1 + 4 + *sPtr1 * 6) == arg2) {
-    *(int16_t *)(iVal2 + 4) = arg3;
-    *sPtr1 = 0;
-    return;
+  shortPtr1 = (int16_t *)(tree + old * 6);
+  *(uint16_t *)(tree + new * 6) = *(uint16_t *)(tree + old * 6);
+  intValue2 = tree + *shortPtr1 * 6;
+  if (*(int16_t *)(tree + 4 + *shortPtr1 * 6) == old) {
+    *(int16_t *)(intValue2 + 4) = new;
+    *shortPtr1 = 0;
+    return 0;
   }
-  *(int16_t *)(iVal2 + 2) = arg3;
-  *sPtr1 = 0;
-  return;
+  *(int16_t *)(intValue2 + 2) = new;
+  *shortPtr1 = 0;
+  return 0;
 }

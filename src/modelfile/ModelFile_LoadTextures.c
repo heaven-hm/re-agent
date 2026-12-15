@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_LoadTextures
  * Module    : modelfile
- * Signature : uint32_t ModelFile_LoadTextures(int32_t arg1)
+ * Signature : uint32_t ModelFile_LoadTextures(int32_t filePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,56 +15,56 @@
  */
 #include "modelfile.h"
 
-uint32_t ModelFile_LoadTextures(int32_t arg1)
+uint32_t ModelFile_LoadTextures(int32_t filePtr)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t intValue2;
   int32_t * ptrVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
+  uint32_t alloc;
+  uint32_t uintValue5;
+  int32_t intValue6;
   int32_t * ptrVal7;
-  int32_t local_4;
+  int32_t localVar_4;
 
-  iVal2 = arg1;
-  iVal6 = 0;
-  ptrVal3 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(arg1 + 8),0x54455846,0);
-  local_4 = *ptrVal3;
-  *(int32_t *)(arg1 + 0x40) = local_4;
-  if (local_4 < 1) {
-    *(uint32_t *)(arg1 + 0x34) = 0;
-    *(uint32_t *)(arg1 + 0x38) = 0;
+  intValue2 = filePtr;
+  intValue6 = 0;
+  ptrVal3 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(filePtr + 8),0x54455846,0);
+  localVar_4 = *ptrVal3;
+  *(int32_t *)(filePtr + 0x40) = localVar_4;
+  if (localVar_4 < 1) {
+    *(uint32_t *)(filePtr + 0x34) = 0;
+    *(uint32_t *)(filePtr + 0x38) = 0;
   }
   else {
-    uVal4 = Mem_Alloc(local_4 * 0x24,4);
-    *(uint32_t *)(arg1 + 0x34) = uVal4;
-    uVal4 = Mem_Alloc(local_4 * 0xc,4);
+    alloc = Mem_Alloc(localVar_4 * 0x24,4);
+    *(uint32_t *)(filePtr + 0x34) = alloc;
+    alloc = Mem_Alloc(localVar_4 * 0xc,4);
     ptrVal3 = ptrVal3 + 1;
-    *(uint32_t *)(arg1 + 0x38) = uVal4;
-    if (0 < local_4) {
-      arg1 = 0;
+    *(uint32_t *)(filePtr + 0x38) = alloc;
+    if (0 < localVar_4) {
+      filePtr = 0;
       do {
-        *(uint32_t *)(*(int32_t *)(iVal2 + 0x38) + 4 + iVal6) = 0;
+        *(uint32_t *)(*(int32_t *)(intValue2 + 0x38) + 4 + intValue6) = 0;
         Game_DataSymbolLoad(&globalData_00a4ec6c,string_LOCAL_textures_s_tex_00548320,ptrVal3);
         Texture_LoadFile
-                  (*(int32_t *)(iVal2 + 0x34) + arg1,iVal6 + *(int32_t *)(iVal2 + 0x38),&globalData_00a4ec6c);
-        uVal5 = 0xffffffff;
+                  (*(int32_t *)(intValue2 + 0x34) + filePtr,intValue6 + *(int32_t *)(intValue2 + 0x38),&globalData_00a4ec6c);
+        uintValue5 = 0xffffffff;
         ptrVal7 = ptrVal3;
         do {
-          if (uVal5 == 0) break;
-          uVal5 = uVal5 - 1;
-          iVal1 = *ptrVal7;
+          if (uintValue5 == 0) break;
+          uintValue5 = uintValue5 - 1;
+          intValue1 = *ptrVal7;
           ptrVal7 = (int32_t *)((int32_t)ptrVal7 + 1);
-        } while ((char)iVal1 != '\0');
-        iVal6 = iVal6 + 0xc;
-        ptrVal3 = (int32_t *)((int32_t)ptrVal3 + ~uVal5);
-        arg1 = arg1 + 0x24;
-        local_4 = local_4 + -1;
-        if (local_4 == 0) {
-          return;
+        } while ((char)intValue1 != '\0');
+        intValue6 = intValue6 + 0xc;
+        ptrVal3 = (int32_t *)((int32_t)ptrVal3 + ~uintValue5);
+        filePtr = filePtr + 0x24;
+        localVar_4 = localVar_4 + -1;
+        if (localVar_4 == 0) {
+          return 0;
         }
       } while( true );
     }
   }
-  return;
+  return 0;
 }

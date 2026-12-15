@@ -3,7 +3,7 @@
  *
  * Name      : Pixel_Halve32
  * Module    : misc
- * Signature : uint32_t Pixel_Halve32(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4)
+ * Signature : uint32_t Pixel_Halve32(uint32_t * destination, uint32_t * source, uint32_t * width, uint32_t * height)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,55 +15,55 @@
  */
 #include "misc.h"
 
-uint32_t Pixel_Halve32(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4)
+uint32_t Pixel_Halve32(uint32_t * destination, uint32_t * source, uint32_t * width, uint32_t * height)
 {
-  uint32_t * uPtr1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  int32_t iVal7;
-  uint32_t * uPtr8;
-  int32_t iVal9;
-  uint32_t * uPtr10;
+  uint32_t * uintPtr1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
+  int32_t intValue6;
+  int32_t intValue7;
+  uint32_t * uintPtr8;
+  int32_t intValue9;
+  uint32_t * uintPtr10;
 
-  iVal6 = (int32_t)arg3;
-  iVal7 = (int32_t)arg4 >> 1;
-  iVal9 = (int32_t)arg3 >> 1;
-  if (0 < iVal7) {
-    arg3 = arg2;
-    arg2 = arg2 + iVal6;
-    arg4 = arg1;
-    arg1 = (uint32_t *)iVal7;
+  intValue6 = (int32_t)width;
+  intValue7 = (int32_t)height >> 1;
+  intValue9 = (int32_t)width >> 1;
+  if (0 < intValue7) {
+    width = source;
+    source = source + intValue6;
+    height = destination;
+    destination = (uint32_t *)intValue7;
     do {
-      uPtr1 = arg4 + iVal9;
-      uPtr8 = arg3;
-      uPtr10 = arg2;
-      if (arg4 < uPtr1) {
+      uintPtr1 = height + intValue9;
+      uintPtr8 = width;
+      uintPtr10 = source;
+      if (height < uintPtr1) {
         while( true ) {
-          uVal2 = *uPtr8;
-          uVal3 = uPtr8[1];
-          uVal4 = *uPtr10;
-          uVal5 = uPtr10[1];
-          *arg4 = ((uVal4 & 0xff00) + (uVal3 & 0xff00) + (uVal2 & 0xff00) + 2 + (uVal5 & 0xff00)
+          uintValue2 = *uintPtr8;
+          uintValue3 = uintPtr8[1];
+          uintValue4 = *uintPtr10;
+          uintValue5 = uintPtr10[1];
+          *height = ((uintValue4 & 0xff00) + (uintValue3 & 0xff00) + (uintValue2 & 0xff00) + 2 + (uintValue5 & 0xff00)
                       & 0x3fc00 |
-                      (uVal5 & 0xff0000) + (uVal4 & 0xff0000) + (uVal3 & 0xff0000) + 2 +
-                      (uVal2 & 0xff0000) & 0x3fc0000 |
-                     (uVal5 & 0xff) + (uVal4 & 0xff) + (uVal3 & 0xff) + 2 + (uVal2 & 0xff)) >> 2 |
-                     (uVal5 >> 2 & 0x3fc00000) + (uVal4 >> 2 & 0x3fc00000) +
-                     (uVal3 >> 2 & 0x3fc00000) + 0x800000 + (uVal2 >> 2 & 0x3fc00000) & 0xff000000;
-          arg4 = arg4 + 1;
-          if (uPtr1 <= arg4) break;
-          uPtr8 = uPtr8 + 2;
-          uPtr10 = uPtr10 + 2;
+                      (uintValue5 & 0xff0000) + (uintValue4 & 0xff0000) + (uintValue3 & 0xff0000) + 2 +
+                      (uintValue2 & 0xff0000) & 0x3fc0000 |
+                     (uintValue5 & 0xff) + (uintValue4 & 0xff) + (uintValue3 & 0xff) + 2 + (uintValue2 & 0xff)) >> 2 |
+                     (uintValue5 >> 2 & 0x3fc00000) + (uintValue4 >> 2 & 0x3fc00000) +
+                     (uintValue3 >> 2 & 0x3fc00000) + 0x800000 + (uintValue2 >> 2 & 0x3fc00000) & 0xff000000;
+          height = height + 1;
+          if (uintPtr1 <= height) break;
+          uintPtr8 = uintPtr8 + 2;
+          uintPtr10 = uintPtr10 + 2;
         }
       }
-      arg3 = arg3 + iVal6 * 2;
-      arg2 = arg2 + iVal6 * 2;
-      arg1 = (uint32_t *)((int32_t)arg1 + -1);
-      arg4 = uPtr1;
-    } while (arg1 != (uint32_t *)0x0);
+      width = width + intValue6 * 2;
+      source = source + intValue6 * 2;
+      destination = (uint32_t *)((int32_t)destination + -1);
+      height = uintPtr1;
+    } while (destination != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

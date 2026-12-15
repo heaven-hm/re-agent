@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_SetAnimationInterval
  * Module    : ai
- * Signature : uint32_t AIFunction_SetAnimationInterval(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t AIFunction_SetAnimationInterval(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "ai.h"
 
-uint32_t AIFunction_SetAnimationInterval(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t AIFunction_SetAnimationInterval(uint32_t * out, uint32_t data, uint32_t args)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint8_t ** uPtrPtr3;
-  long double fVal4;
-  uint32_t stackU_20;
-  uint8_t * stackPtrArr_18 [6];
+  uint32_t random;
+  int32_t intValue2;
+  uint8_t ** uintPtrPtr3;
+  long double argReal;
+  uint32_t stackUint_20;
+  uint8_t * stackPtrArray_18 [6];
 
-  fVal4 = (long double)Script_GetArgReal(arg3,0);
-  stackU_20 = (uint32_t)(int64_t)ROUND(fVal4 * (long double)30.0);
-  *(uint32_t *)(globalData_005bda58 + 0x3b58) = stackU_20;
-  fVal4 = (long double)Script_GetArgReal(arg3,1);
-  stackU_20 = (uint32_t)(int64_t)ROUND(fVal4 * (long double)30.0);
-  *(uint32_t *)(globalData_005bda58 + 0x3b5c) = stackU_20;
-  uVal1 = Game_GetRandom(*(uint32_t *)(globalData_005bda58 + 0x3b5c));
-  iVal2 = Random_Int(uVal1);
-  stackPtrArr_18[0] = (uint8_t *)0x2;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  *(int32_t *)(globalData_005bda58 + 0x3b60) = iVal2 + *(int32_t *)(globalData_005bda58 + 0x3b58);
-  stackPtrArr_18[3] = (uint8_t *)0x40000000;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr3 = stackPtrArr_18;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *arg1 = *uPtrPtr3;
-    uPtrPtr3 = uPtrPtr3 + 1;
-    arg1 = arg1 + 1;
+  argReal = (long double)Script_GetArgReal(args,0);
+  stackUint_20 = (uint32_t)(int64_t)ROUND(argReal * (long double)30.0);
+  *(uint32_t *)(globalData_005bda58 + 0x3b58) = stackUint_20;
+  argReal = (long double)Script_GetArgReal(args,1);
+  stackUint_20 = (uint32_t)(int64_t)ROUND(argReal * (long double)30.0);
+  *(uint32_t *)(globalData_005bda58 + 0x3b5c) = stackUint_20;
+  random = Game_GetRandom(*(uint32_t *)(globalData_005bda58 + 0x3b5c));
+  intValue2 = Random_Int(random);
+  stackPtrArray_18[0] = (uint8_t *)0x2;
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  *(int32_t *)(globalData_005bda58 + 0x3b60) = intValue2 + *(int32_t *)(globalData_005bda58 + 0x3b58);
+  stackPtrArray_18[3] = (uint8_t *)0x40000000;
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr3 = stackPtrArray_18;
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *out = *uintPtrPtr3;
+    uintPtrPtr3 = uintPtrPtr3 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

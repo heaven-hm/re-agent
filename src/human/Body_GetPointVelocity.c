@@ -3,7 +3,7 @@
  *
  * Name      : Body_GetPointVelocity
  * Module    : human
- * Signature : uint32_t Body_GetPointVelocity(float *arg1, int32_t arg2, float *arg3)
+ * Signature : uint32_t Body_GetPointVelocity(float * out, int32_t valueB, float * param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "human.h"
 
-uint32_t Body_GetPointVelocity(float *arg1, int32_t arg2, float *arg3)
+uint32_t Body_GetPointVelocity(float * out, int32_t valueB, float * param)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
-  float fVal8;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
+  float floatValue8;
 
-  fVal1 = arg3[2];
-  fVal2 = *(float *)(arg2 + 0x48);
-  fVal3 = *(float *)(arg2 + 0x50);
-  fVal4 = *arg3;
-  fVal5 = *(float *)(arg2 + 0x48);
-  fVal6 = arg3[1];
-  fVal7 = *arg3;
-  fVal8 = *(float *)(arg2 + 0x4c);
-  *arg1 = arg3[2] * *(float *)(arg2 + 0x4c) - *(float *)(arg2 + 0x50) * arg3[1];
-  arg1[1] = -(fVal1 * fVal2 - fVal3 * fVal4);
-  arg1[2] = fVal5 * fVal6 - fVal7 * fVal8;
-  *arg1 = *(float *)(arg2 + 0x18) + *arg1;
-  arg1[1] = *(float *)(arg2 + 0x1c) + arg1[1];
-  arg1[2] = *(float *)(arg2 + 0x20) + arg1[2];
-  return;
+  floatValue1 = param[2];
+  floatValue2 = *(float *)(valueB + 0x48);
+  floatValue3 = *(float *)(valueB + 0x50);
+  floatValue4 = *param;
+  floatValue5 = *(float *)(valueB + 0x48);
+  floatValue6 = param[1];
+  floatValue7 = *param;
+  floatValue8 = *(float *)(valueB + 0x4c);
+  *out = param[2] * *(float *)(valueB + 0x4c) - *(float *)(valueB + 0x50) * param[1];
+  out[1] = -(floatValue1 * floatValue2 - floatValue3 * floatValue4);
+  out[2] = floatValue5 * floatValue6 - floatValue7 * floatValue8;
+  *out = *(float *)(valueB + 0x18) + *out;
+  out[1] = *(float *)(valueB + 0x1c) + out[1];
+  out[2] = *(float *)(valueB + 0x20) + out[2];
+  return 0;
 }

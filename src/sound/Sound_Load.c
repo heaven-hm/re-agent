@@ -3,7 +3,7 @@
  *
  * Name      : Sound_Load
  * Module    : sound
- * Signature : uint32_t Sound_Load(char *arg1)
+ * Signature : uint32_t Sound_Load(char * name)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,164 +15,164 @@
  */
 #include "sound.h"
 
-uint32_t Sound_Load(char *arg1)
+uint32_t Sound_Load(char * name)
 {
   uint32_t _local_4c;
-  char cVal1;
+  char charValue1;
   int32_t * ptrVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  uint32_t * uPtr6;
-  int32_t iVal7;
-  uint32_t uVal8;
-  uint32_t uVal9;
+  uint32_t hBucket;
+  uint32_t hName;
+  int32_t find;
+  uint32_t * alloc;
+  int32_t alloc2;
+  uint32_t uintValue8;
+  uint32_t uintValue9;
   int32_t * ptrVal10;
-  char * cPtr11;
-  uint32_t * uPtr12;
+  char * charPtr11;
+  uint32_t * uintPtr12;
   int32_t * ptrVal13;
-  char * cPtr14;
-  uint8_t local_68 [4];
-  uint8_t local_64 [12];
-  uint16_t local_58;
-  uint16_t local_56;
-  int32_t local_54;
-  int32_t local_50;
-  uint16_t local_4c;
-  uint16_t stackU_4a;
-  uint16_t local_48;
-  uint8_t local_44 [32];
-  int32_t local_24 [4];
-  uint16_t * local_14;
+  char * charPtr14;
+  uint8_t localVar_68 [4];
+  uint8_t localVar_64 [12];
+  uint16_t localVar_58;
+  uint16_t localVar_56;
+  int32_t localVar_54;
+  int32_t localVar_50;
+  uint16_t localVar_4c;
+  uint16_t stackUint_4a;
+  uint16_t localVar_48;
+  uint8_t localVar_44 [32];
+  int32_t localVar_24 [4];
+  uint16_t * localVar_14;
 
   if (globalData_006840e9 != '\0') {
-    ptrVal2 = (int32_t *)Resource_Load(arg1,local_68);
+    ptrVal2 = (int32_t *)Resource_Load(name,localVar_68);
     if (*ptrVal2 != 0x46534c49) {
       Warning_Show(string_SOUND_File_s_not_valid_format_00543a20);
-      Resource_Unload(arg1);
-      return;
+      Resource_Unload(name);
+      return 0;
     }
-    Display_SoundInvalidFilename(local_44,arg1);
-    uVal3 = Sound_HashBucket(local_44);
-    uVal4 = Sound_HashName(local_44);
-    iVal5 = Sound_Find(uVal3,uVal4);
-    if (iVal5 != 0) {
-      Warning_Show(string_SOUND_File_s_already_loaded_00543a00,arg1);
-      Resource_Unload(arg1);
-      return;
+    Sound_GetName(localVar_44,name);
+    hBucket = Sound_HashBucket(localVar_44);
+    hName = Sound_HashName(localVar_44);
+    find = Sound_Find(hBucket,hName);
+    if (find != 0) {
+      Warning_Show(string_SOUND_File_s_already_loaded_00543a00,name);
+      Resource_Unload(name);
+      return 0;
     }
-    uPtr6 = (uint32_t *)Mem_Alloc(0x30,4);
-    uPtr12 = uPtr6;
-    for (iVal5 = 0xc; iVal5 != 0; iVal5 = iVal5 + -1) {
-      *uPtr12 = 0;
-      uPtr12 = uPtr12 + 1;
+    alloc = (uint32_t *)Mem_Alloc(0x30,4);
+    uintPtr12 = alloc;
+    for (find = 0xc; find != 0; find = find + -1) {
+      *uintPtr12 = 0;
+      uintPtr12 = uintPtr12 + 1;
     }
     ptrVal10 = ptrVal2;
-    ptrVal13 = uPtr6 + 4;
-    for (iVal5 = 5; iVal5 != 0; iVal5 = iVal5 + -1) {
+    ptrVal13 = alloc + 4;
+    for (find = 5; find != 0; find = find + -1) {
       *ptrVal13 = *ptrVal10;
       ptrVal10 = ptrVal10 + 1;
       ptrVal13 = ptrVal13 + 1;
     }
-    switch(igi_float_bits(*(uint16_t *)(uPtr6 + 5))) {
+    switch(igi_float_bits(*(uint16_t *)(alloc + 5))) {
     case 0u:
     case 1073741824u:
-      uVal8 = 0xffffffff;
-      cPtr11 = arg1;
+      uintValue8 = 0xffffffff;
+      charPtr11 = name;
       do {
-        if (uVal8 == 0) break;
-        uVal8 = uVal8 - 1;
-        cVal1 = *cPtr11;
-        cPtr11 = cPtr11 + 1;
-      } while (cVal1 != '\0');
-      iVal5 = Mem_Alloc(~uVal8,4);
-      uPtr6[10] = iVal5;
-      if (iVal5 == 0) {
-        Mem_Free(uPtr6);
-        uPtr6 = (uint32_t *)0x0;
-        Resource_Unload(arg1);
+        if (uintValue8 == 0) break;
+        uintValue8 = uintValue8 - 1;
+        charValue1 = *charPtr11;
+        charPtr11 = charPtr11 + 1;
+      } while (charValue1 != '\0');
+      find = Mem_Alloc(~uintValue8,4);
+      alloc[10] = find;
+      if (find == 0) {
+        Mem_Free(alloc);
+        alloc = (uint32_t *)0x0;
+        Resource_Unload(name);
       }
-      uVal8 = 0xffffffff;
-      cPtr11 = arg1;
+      uintValue8 = 0xffffffff;
+      charPtr11 = name;
       do {
-        cPtr14 = cPtr11;
-        if (uVal8 == 0) break;
-        uVal8 = uVal8 - 1;
-        cPtr14 = cPtr11 + 1;
-        cVal1 = *cPtr11;
-        cPtr11 = cPtr14;
-      } while (cVal1 != '\0');
-      uVal8 = ~uVal8;
-      cPtr11 = cPtr14 + -uVal8;
-      cPtr14 = (char *)uPtr6[10];
-      for (uVal9 = uVal8 >> 2; uVal9 != 0; uVal9 = uVal9 - 1) {
-        *(uint32_t *)cPtr14 = *(uint32_t *)cPtr11;
-        cPtr11 = cPtr11 + 4;
-        cPtr14 = cPtr14 + 4;
+        charPtr14 = charPtr11;
+        if (uintValue8 == 0) break;
+        uintValue8 = uintValue8 - 1;
+        charPtr14 = charPtr11 + 1;
+        charValue1 = *charPtr11;
+        charPtr11 = charPtr14;
+      } while (charValue1 != '\0');
+      uintValue8 = ~uintValue8;
+      charPtr11 = charPtr14 + -uintValue8;
+      charPtr14 = (char *)alloc[10];
+      for (uintValue9 = uintValue8 >> 2; uintValue9 != 0; uintValue9 = uintValue9 - 1) {
+        *(uint32_t *)charPtr14 = *(uint32_t *)charPtr11;
+        charPtr11 = charPtr11 + 4;
+        charPtr14 = charPtr14 + 4;
       }
-      for (uVal8 = uVal8 & 3; uVal8 != 0; uVal8 = uVal8 - 1) {
-        *cPtr14 = *cPtr11;
-        cPtr11 = cPtr11 + 1;
-        cPtr14 = cPtr14 + 1;
+      for (uintValue8 = uintValue8 & 3; uintValue8 != 0; uintValue8 = uintValue8 - 1) {
+        *charPtr14 = *charPtr11;
+        charPtr11 = charPtr11 + 1;
+        charPtr14 = charPtr14 + 1;
       }
       break;
     case 1065353216u:
-      uPtr6[0xb] = ptrVal2 + 5;
+      alloc[0xb] = ptrVal2 + 5;
       break;
     case 1077936128u:
-      iVal5 = uPtr6[8];
-      iVal7 = Mem_Alloc((uint32_t)((int32_t)*(int16_t *)(uPtr6 + 6) * (int32_t)*(int16_t *)((int32_t)uPtr6 + 0x16) *
-                              iVal5) >> 3,4);
-      uPtr6[0xb] = iVal7;
-      if (iVal7 == 0) {
-        Mem_Free(uPtr6);
-        uPtr6 = (uint32_t *)0x0;
-        Resource_Unload(arg1);
+      find = alloc[8];
+      alloc2 = Mem_Alloc((uint32_t)((int32_t)*(int16_t *)(alloc + 6) * (int32_t)*(int16_t *)((int32_t)alloc + 0x16) *
+                              find) >> 3,4);
+      alloc[0xb] = alloc2;
+      if (alloc2 == 0) {
+        Mem_Free(alloc);
+        alloc = (uint32_t *)0x0;
+        Resource_Unload(name);
       }
-      Adpcm_Init(local_64,(int32_t)*(int16_t *)(uPtr6 + 6));
-      Adpcm_Decode(ptrVal2 + 5,uPtr6[0xb],iVal5,local_64);
+      Adpcm_Init(localVar_64,(int32_t)*(int16_t *)(alloc + 6));
+      Adpcm_Decode(ptrVal2 + 5,alloc[0xb],find,localVar_64);
     }
-    if (uPtr6[0xb] != 0) {
-      local_48 = 0x12;
-      local_58 = 1;
-      local_56 = *(uint16_t *)(uPtr6 + 6);
-      local_54 = uPtr6[7];
-      iVal5 = (int32_t)*(int16_t *)(uPtr6 + 6) * (int32_t)*(int16_t *)((int32_t)uPtr6 + 0x16);
-      uVal8 = (int32_t)(iVal5 + (iVal5 >> 0x1f & 7U)) >> 3;
-      _local_4c = ((uint32_t)(((uint64_t)(*(uint16_t *)((int32_t)uPtr6 + 0x16)) << 16) | ((uint64_t)((int16_t)uVal8) & 0xFFFFULL)));
-      uVal8 = uVal8 & 0xffff;
-      local_50 = uVal8 * local_54;
-      ptrVal2 = local_24;
-      for (iVal5 = 9; iVal5 != 0; iVal5 = iVal5 + -1) {
+    if (alloc[0xb] != 0) {
+      localVar_48 = 0x12;
+      localVar_58 = 1;
+      localVar_56 = *(uint16_t *)(alloc + 6);
+      localVar_54 = alloc[7];
+      find = (int32_t)*(int16_t *)(alloc + 6) * (int32_t)*(int16_t *)((int32_t)alloc + 0x16);
+      uintValue8 = (int32_t)(find + (find >> 0x1f & 7U)) >> 3;
+      _local_4c = ((uint32_t)(((uint64_t)(*(uint16_t *)((int32_t)alloc + 0x16)) << 16) | ((uint64_t)((int16_t)uintValue8) & 0xFFFFULL)));
+      uintValue8 = uintValue8 & 0xffff;
+      localVar_50 = uintValue8 * localVar_54;
+      ptrVal2 = localVar_24;
+      for (find = 9; find != 0; find = find + -1) {
         *ptrVal2 = 0;
         ptrVal2 = ptrVal2 + 1;
       }
-      local_24[0] = 0x24;
-      local_24[1] = 0x100e8;
-      local_24[2] = uPtr6[8] * uVal8;
-      local_14 = &local_58;
-      iVal5 = (**(CodePointer **)(*globalData_0067a498 + 0xc))(globalData_0067a498,local_24,uPtr6 + 9,0);
-      if (iVal5 != 0) {
-        Mem_Free(uPtr6);
-        Resource_Unload(arg1);
-        return;
+      localVar_24[0] = 0x24;
+      localVar_24[1] = 0x100e8;
+      localVar_24[2] = alloc[8] * uintValue8;
+      localVar_14 = &localVar_58;
+      find = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_0067a498)) + 0xc))(globalData_0067a498,localVar_24,alloc + 9,0);
+      if (find != 0) {
+        Mem_Free(alloc);
+        Resource_Unload(name);
+        return 0;
       }
-      cVal1 = Sound_Upload(0,uPtr6,0);
-      if (cVal1 == '\0') {
-        ptrVal2 = (int32_t *)uPtr6[9];
+      charValue1 = Sound_Upload(0,alloc,0);
+      if (charValue1 == '\0') {
+        ptrVal2 = (int32_t *)alloc[9];
         (**(CodePointer **)(*ptrVal2 + 8))(ptrVal2);
-        Mem_Free(uPtr6);
-        Resource_Unload(arg1);
-        return;
+        Mem_Free(alloc);
+        Resource_Unload(name);
+        return 0;
       }
-      if (*(int16_t *)(uPtr6 + 5) == 3) {
-        Mem_Free(uPtr6[0xb]);
-        uPtr6[0xb] = 0;
+      if (*(int16_t *)(alloc + 5) == 3) {
+        Mem_Free(alloc[0xb]);
+        alloc[0xb] = 0;
       }
-      uPtr6[0xb] = 0;
+      alloc[0xb] = 0;
     }
-    SoundList_Add(&globalData_005ca1b8,uVal3,uVal4,uPtr6);
-    Resource_Unload(arg1);
+    SoundList_Add(&globalData_005ca1b8,hBucket,hName,alloc);
+    Resource_Unload(name);
   }
-  return;
+  return 0;
 }

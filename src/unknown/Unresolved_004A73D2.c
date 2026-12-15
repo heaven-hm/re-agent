@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A73D2
  * Module    : unknown
- * Signature : uint8_t * Unresolved_004A73D2(uint64_t *arg1, uint8_t *arg2, size_t arg3)
+ * Signature : uint8_t * Unresolved_004A73D2(uint64_t * param1, uint8_t * param2, size_t param3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "unknown.h"
 
-uint8_t * Unresolved_004A73D2(uint64_t *arg1, uint8_t *arg2, size_t arg3)
+uint8_t * Unresolved_004A73D2(uint64_t * param1, uint8_t * param2, size_t param3)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  uint8_t * uPtr3;
+  int32_t intValue2;
+  uint8_t * uintPtr3;
 
   ptrVal1 = globalData_009361c0;
   if (globalData_009361c4 == '\0') {
-    ptrVal1 = (int32_t *)Unresolved_004ACBE9(*arg1);
-    Unresolved_004ACB72(arg2 + (*ptrVal1 == 0x2d),ptrVal1[1] + arg3,ptrVal1);
+    ptrVal1 = (int32_t *)Unresolved_004ACBE9(*param1);
+    Unresolved_004ACB72(param2 + (*ptrVal1 == 0x2d),ptrVal1[1] + param3,ptrVal1);
   }
-  else if (globalData_009361c8 == arg3) {
-    iVal2 = (*globalData_009361c0 == 0x2d) + globalData_009361c8;
-    arg2[iVal2] = 0x30;
-    (arg2 + iVal2)[1] = 0;
+  else if (globalData_009361c8 == param3) {
+    intValue2 = ((*(uint32_t *)igi_ptr((uintptr_t)globalData_009361c0)) == 0x2d) + globalData_009361c8;
+    param2[intValue2] = 0x30;
+    (param2 + intValue2)[1] = 0;
   }
-  uPtr3 = arg2;
+  uintPtr3 = param2;
   if (*ptrVal1 == 0x2d) {
-    *arg2 = 0x2d;
-    uPtr3 = arg2 + 1;
+    *param2 = 0x2d;
+    uintPtr3 = param2 + 1;
   }
   if (ptrVal1[1] < 1) {
-    Unresolved_004A75E6(uPtr3,1);
-    *uPtr3 = 0x30;
-    uPtr3 = uPtr3 + 1;
+    Unresolved_004A75E6(uintPtr3,1);
+    *uintPtr3 = 0x30;
+    uintPtr3 = uintPtr3 + 1;
   }
   else {
-    uPtr3 = uPtr3 + ptrVal1[1];
+    uintPtr3 = uintPtr3 + ptrVal1[1];
   }
-  if (0 < (int32_t)arg3) {
-    Unresolved_004A75E6(uPtr3,1);
-    *uPtr3 = globalData_00544280;
-    iVal2 = ptrVal1[1];
-    if (iVal2 < 0) {
-      if ((globalData_009361c4 != '\0') || (-iVal2 <= (int32_t)arg3)) {
-        arg3 = -iVal2;
+  if (0 < (int32_t)param3) {
+    Unresolved_004A75E6(uintPtr3,1);
+    *uintPtr3 = globalData_00544280;
+    intValue2 = ptrVal1[1];
+    if (intValue2 < 0) {
+      if ((globalData_009361c4 != '\0') || (-intValue2 <= (int32_t)param3)) {
+        param3 = -intValue2;
       }
-      Unresolved_004A75E6(uPtr3 + 1,arg3);
-      Unresolved_004ACD10(uPtr3 + 1,0x30,arg3);
+      Unresolved_004A75E6(uintPtr3 + 1,param3);
+      Crt_MemorySet(uintPtr3 + 1,0x30,param3);
     }
   }
-  return arg2;
+  return param2;
 }

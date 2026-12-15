@@ -18,5 +18,5 @@
 uint32_t Sync_Delete(void)
 {
   _globalData_00a7b2a0 = 0;
-  return;
+  return 0;
 }

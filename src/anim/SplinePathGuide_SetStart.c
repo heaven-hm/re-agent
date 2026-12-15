@@ -3,7 +3,7 @@
  *
  * Name      : SplinePathGuide_SetStart
  * Module    : anim
- * Signature : uint32_t SplinePathGuide_SetStart(int32_t arg1)
+ * Signature : uint32_t SplinePathGuide_SetStart(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "anim.h"
 
-uint32_t SplinePathGuide_SetStart(int32_t arg1)
+uint32_t SplinePathGuide_SetStart(int32_t group)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  float fVal3;
-  int32_t iVal4;
+  int32_t intValue1;
+  int32_t intValue2;
+  float floatValue3;
+  int32_t byId;
   int32_t * ptrVal5;
-  int32_t iVal6;
+  int32_t intValue6;
 
-  iVal4 = Task_FindById(*(uint32_t *)(arg1 + 0x20));
-  if ((iVal4 != 0) && (2 < *(int32_t *)(iVal4 + 0x1f8))) {
-    fVal3 = 0.0;
-    iVal1 = *(int32_t *)(iVal4 + 0x1f8) + -1;
-    if (0 < iVal1) {
-      ptrVal5 = (int32_t *)(iVal4 + 0x68);
-      iVal6 = iVal1;
+  byId = Task_FindById(*(uint32_t *)(group + 0x20));
+  if ((byId != 0) && (2 < *(int32_t *)(byId + 0x1f8))) {
+    floatValue3 = 0.0;
+    intValue1 = *(int32_t *)(byId + 0x1f8) + -1;
+    if (0 < intValue1) {
+      ptrVal5 = (int32_t *)(byId + 0x68);
+      intValue6 = intValue1;
       do {
-        iVal2 = *ptrVal5;
+        intValue2 = *ptrVal5;
         ptrVal5 = ptrVal5 + 1;
-        iVal6 = iVal6 + -1;
-        fVal3 = fVal3 + *(float *)(iVal2 + 0x98);
-      } while (iVal6 != 0);
+        intValue6 = intValue6 + -1;
+        floatValue3 = floatValue3 + *(float *)(intValue2 + 0x98);
+      } while (intValue6 != 0);
     }
-    fVal3 = fVal3 * *(float *)(arg1 + 0x40);
-    iVal6 = 0;
-    if (0 < iVal1) {
-      ptrVal5 = (int32_t *)(iVal4 + 0x68);
+    floatValue3 = floatValue3 * *(float *)(group + 0x40);
+    intValue6 = 0;
+    if (0 < intValue1) {
+      ptrVal5 = (int32_t *)(byId + 0x68);
       do {
-        iVal4 = *ptrVal5;
-        if (fVal3 <= *(float *)(iVal4 + 0x98)) {
-          *(int32_t *)(arg1 + 0x28) = iVal6;
-          *(float *)(arg1 + 0x38) = fVal3 / *(float *)(iVal4 + 0x98);
-          return;
+        byId = *ptrVal5;
+        if (floatValue3 <= *(float *)(byId + 0x98)) {
+          *(int32_t *)(group + 0x28) = intValue6;
+          *(float *)(group + 0x38) = floatValue3 / *(float *)(byId + 0x98);
+          return 0;
         }
-        fVal3 = fVal3 - *(float *)(iVal4 + 0x98);
-        iVal6 = iVal6 + 1;
+        floatValue3 = floatValue3 - *(float *)(byId + 0x98);
+        intValue6 = intValue6 + 1;
         ptrVal5 = ptrVal5 + 1;
-      } while (iVal6 < iVal1);
+      } while (intValue6 < intValue1);
     }
   }
-  return;
+  return 0;
 }

@@ -17,11 +17,11 @@
 
 long double LevelFlow_GetHour(void)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t fps;
 
-  iVal1 = *(int32_t *)(globalData_00bc2360 + 0x68);
-  iVal2 = Flow_GetFps();
-  return (long double)iVal1 / ((long double)iVal2 * (long double)3600.0) +
+  intValue1 = *(int32_t *)(globalData_00bc2360 + 0x68);
+  fps = Flow_GetFps();
+  return (long double)intValue1 / ((long double)fps * (long double)3600.0) +
          (long double)*(float *)(globalData_00bc2360 + 0x6c);
 }

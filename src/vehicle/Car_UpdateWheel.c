@@ -3,7 +3,7 @@
  *
  * Name      : Car_UpdateWheel
  * Module    : vehicle
- * Signature : uint32_t Car_UpdateWheel(int32_t arg1, int32_t arg2, int32_t arg3)
+ * Signature : uint32_t Car_UpdateWheel(int32_t count, int32_t index, int32_t joint)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,101 +15,101 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_UpdateWheel(int32_t arg1, int32_t arg2, int32_t arg3)
+uint32_t Car_UpdateWheel(int32_t count, int32_t index, int32_t joint)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
-  uint32_t uVal8;
-  float fVal9;
-  long double fVal10;
-  long double fVal11;
-  float local_54;
-  float local_40;
-  float local_3c;
-  float local_38;
-  uint32_t local_34;
-  uint32_t local_30;
-  uint32_t local_2c;
-  float local_28;
-  float local_24;
-  float local_20;
-  float local_1c;
-  float local_18;
-  float local_14;
-  float local_10;
-  float local_c;
-  float local_8;
+  int32_t entryOffset;
+  int32_t entryOffset2;
+  int32_t entryOffset3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
+  uint32_t uintValue8;
+  float floatValue9;
+  long double floatValue10;
+  long double trackFactor;
+  float localVar_54;
+  float localVar_40;
+  float localVar_3c;
+  float localVar_38;
+  uint32_t localVar_34;
+  uint32_t localVar_30;
+  uint32_t localVar_2c;
+  float localVar_28;
+  float localVar_24;
+  float localVar_20;
+  float localVar_1c;
+  float localVar_18;
+  float localVar_14;
+  float localVar_10;
+  float localVar_c;
+  float localVar_8;
 
-  iVal3 = *(int32_t *)(*(int32_t *)(arg1 + 0x1b4) + 0x2d4);
-  iVal2 = iVal3 + arg2 * 0x14;
-  local_54 = *(float *)(iVal3 + 0x120 + arg2 * 0x14) * 0.017453292 * *(float *)(arg1 + 0x72c);
-  if ((*(char *)(iVal2 + 0x11d) != '\0') &&
-     (((iVal1 = arg1 + arg2 * 0x1c, *(char *)(arg1 + 0x75d + arg2 * 0x1c) != '\0' &&
-       (*(float *)(arg1 + 0x720) != 0.0)) || (*(char *)(arg1 + 0x6d9) != '\0')))) {
-    fVal4 = *(float *)(arg1 + 0xf8);
-    local_34 = *(uint32_t *)(iVal1 + 0x76c);
-    fVal10 = ((long double)*(float *)(*(int32_t *)(*(int32_t *)(arg1 + 0x1b4) + 0x2d4) + 0x1c) *
-              (long double)*(float *)(arg1 + 0x720) * (long double)44.600887) /
-             (long double)*(int32_t *)(arg1 + 0x758);
-    local_30 = *(uint32_t *)(iVal1 + 0x770);
-    fVal5 = *(float *)(arg1 + 0x74);
-    local_2c = *(uint32_t *)(iVal1 + 0x774);
-    fVal6 = *(float *)(arg1 + 0x8c);
-    fVal7 = *(float *)(arg1 + 0x80);
-    if (((*(float *)(iVal1 + 0x760) != fVal5) || (*(float *)(iVal1 + 0x764) != fVal7)) ||
-       (*(float *)(iVal1 + 0x768) != fVal6)) {
-      fVal9 = fVal6 * *(float *)(iVal1 + 0x764) - fVal7 * *(float *)(iVal1 + 0x768);
-      fVal6 = -(fVal6 * *(float *)(iVal1 + 0x760) - fVal5 * *(float *)(iVal1 + 0x768));
-      fVal5 = fVal7 * *(float *)(iVal1 + 0x760) - fVal5 * *(float *)(iVal1 + 0x764);
-      local_40 = fVal6 * *(float *)(iVal1 + 0x768) - fVal5 * *(float *)(iVal1 + 0x764);
-      local_3c = -(fVal9 * *(float *)(iVal1 + 0x768) - fVal5 * *(float *)(iVal1 + 0x760));
-      local_38 = fVal9 * *(float *)(iVal1 + 0x764) - fVal6 * *(float *)(iVal1 + 0x760);
+  entryOffset3 = *(int32_t *)(*(int32_t *)(count + 0x1b4) + 0x2d4);
+  entryOffset2 = entryOffset3 + index * 0x14;
+  localVar_54 = *(float *)(entryOffset3 + 0x120 + index * 0x14) * 0.017453292 * *(float *)(count + 0x72c);
+  if ((*(char *)(entryOffset2 + 0x11d) != '\0') &&
+     (((entryOffset = count + index * 0x1c, *(char *)(count + 0x75d + index * 0x1c) != '\0' &&
+       (*(float *)(count + 0x720) != 0.0)) || (*(char *)(count + 0x6d9) != '\0')))) {
+    floatValue4 = *(float *)(count + 0xf8);
+    localVar_34 = *(uint32_t *)(entryOffset + 0x76c);
+    floatValue10 = ((long double)*(float *)(*(int32_t *)(*(int32_t *)(count + 0x1b4) + 0x2d4) + 0x1c) *
+              (long double)*(float *)(count + 0x720) * (long double)44.600887) /
+             (long double)*(int32_t *)(count + 0x758);
+    localVar_30 = *(uint32_t *)(entryOffset + 0x770);
+    floatValue5 = *(float *)(count + 0x74);
+    localVar_2c = *(uint32_t *)(entryOffset + 0x774);
+    floatValue6 = *(float *)(count + 0x8c);
+    floatValue7 = *(float *)(count + 0x80);
+    if (((*(float *)(entryOffset + 0x760) != floatValue5) || (*(float *)(entryOffset + 0x764) != floatValue7)) ||
+       (*(float *)(entryOffset + 0x768) != floatValue6)) {
+      floatValue9 = floatValue6 * *(float *)(entryOffset + 0x764) - floatValue7 * *(float *)(entryOffset + 0x768);
+      floatValue6 = -(floatValue6 * *(float *)(entryOffset + 0x760) - floatValue5 * *(float *)(entryOffset + 0x768));
+      floatValue5 = floatValue7 * *(float *)(entryOffset + 0x760) - floatValue5 * *(float *)(entryOffset + 0x764);
+      localVar_40 = floatValue6 * *(float *)(entryOffset + 0x768) - floatValue5 * *(float *)(entryOffset + 0x764);
+      localVar_3c = -(floatValue9 * *(float *)(entryOffset + 0x768) - floatValue5 * *(float *)(entryOffset + 0x760));
+      localVar_38 = floatValue9 * *(float *)(entryOffset + 0x764) - floatValue6 * *(float *)(entryOffset + 0x760);
     }
-    if (*(char *)(iVal3 + 0x261) != '\0') {
-      fVal11 = (long double)Car_GetTrackFactor(arg1,arg3);
-      fVal10 = fVal11 * (long double)(float)fVal10;
+    if (*(char *)(entryOffset3 + 0x261) != '\0') {
+      trackFactor = (long double)Car_GetTrackFactor(count,joint);
+      floatValue10 = trackFactor * (long double)(float)floatValue10;
     }
-    fVal10 = fVal10 - (long double)fVal4;
-    fVal4 = (float)(fVal10 * (long double)local_40);
-    fVal5 = (float)(fVal10 * (long double)local_3c);
-    fVal10 = fVal10 * (long double)local_38;
-    local_40 = (float)((long double)fVal5 * (long double)*(float *)(arg1 + 0x7c) +
-                      fVal10 * (long double)*(float *)(arg1 + 0x88) +
-                      (long double)fVal4 * (long double)*(float *)(arg1 + 0x70));
-    local_3c = (float)(fVal10 * (long double)*(float *)(arg1 + 0x8c) +
-                      (long double)fVal4 * (long double)*(float *)(arg1 + 0x74) +
-                      (long double)fVal5 * (long double)*(float *)(arg1 + 0x80));
-    local_38 = (float)((long double)fVal5 * (long double)*(float *)(arg1 + 0x84) +
-                      fVal10 * (long double)*(float *)(arg1 + 0x90) +
-                      (long double)fVal4 * (long double)*(float *)(arg1 + 0x78));
-    Matrix_SetRotZ(&local_28,-local_54);
-    local_20 = local_20 * local_38;
-    local_1c = local_1c * local_40;
-    local_14 = local_14 * local_38;
-    local_38 = local_c * local_3c + local_8 * local_38 + local_10 * local_40;
-    local_40 = local_24 * local_3c + local_20 + local_28 * local_40;
-    local_3c = local_18 * local_3c + local_14 + local_1c;
-    Body_AddForce(arg1 + 0xf0,&local_40);
+    floatValue10 = floatValue10 - (long double)floatValue4;
+    floatValue4 = (float)(floatValue10 * (long double)localVar_40);
+    floatValue5 = (float)(floatValue10 * (long double)localVar_3c);
+    floatValue10 = floatValue10 * (long double)localVar_38;
+    localVar_40 = (float)((long double)floatValue5 * (long double)*(float *)(count + 0x7c) +
+                      floatValue10 * (long double)*(float *)(count + 0x88) +
+                      (long double)floatValue4 * (long double)*(float *)(count + 0x70));
+    localVar_3c = (float)(floatValue10 * (long double)*(float *)(count + 0x8c) +
+                      (long double)floatValue4 * (long double)*(float *)(count + 0x74) +
+                      (long double)floatValue5 * (long double)*(float *)(count + 0x80));
+    localVar_38 = (float)((long double)floatValue5 * (long double)*(float *)(count + 0x84) +
+                      floatValue10 * (long double)*(float *)(count + 0x90) +
+                      (long double)floatValue4 * (long double)*(float *)(count + 0x78));
+    Matrix_SetRotZ(&localVar_28,-localVar_54);
+    localVar_20 = localVar_20 * localVar_38;
+    localVar_1c = localVar_1c * localVar_40;
+    localVar_14 = localVar_14 * localVar_38;
+    localVar_38 = localVar_c * localVar_3c + localVar_8 * localVar_38 + localVar_10 * localVar_40;
+    localVar_40 = localVar_24 * localVar_3c + localVar_20 + localVar_28 * localVar_40;
+    localVar_3c = localVar_18 * localVar_3c + localVar_14 + localVar_1c;
+    Body_AddForce(count + 0xf0,&localVar_40);
   }
-  iVal3 = arg1 + arg2 * 0x1c;
-  if ((*(char *)(arg1 + 0x75d + arg2 * 0x1c) != '\0') && (-1 < arg3)) {
-    iVal1 = arg1 + 0x1bc + arg3 * 0x38;
-    if (*(char *)(iVal2 + 0x11c) == '\0') {
-      local_54 = 0.0;
+  entryOffset3 = count + index * 0x1c;
+  if ((*(char *)(count + 0x75d + index * 0x1c) != '\0') && (-1 < joint)) {
+    entryOffset = count + 0x1bc + joint * 0x38;
+    if (*(char *)(entryOffset2 + 0x11c) == '\0') {
+      localVar_54 = 0.0;
     }
-    uVal8 = *(uint32_t *)(iVal1 + 0x1c);
-    arg3 = *(uint32_t *)(iVal1 + 0x20);
-    if (*(char *)(arg1 + 0x744) != '\0') {
-      *(float *)(arg1 + 0x720) = *(float *)(arg1 + 0x720) * 0.95;
-      arg3 = uVal8;
+    uintValue8 = *(uint32_t *)(entryOffset + 0x1c);
+    joint = *(uint32_t *)(entryOffset + 0x20);
+    if (*(char *)(count + 0x744) != '\0') {
+      *(float *)(count + 0x720) = *(float *)(count + 0x720) * 0.95;
+      joint = uintValue8;
     }
-    Car_WheelForce(arg1 + 0xf0,arg1 + 0x70,iVal3 + 0x76c,iVal3 + 0x760,local_54,uVal8,
-                        arg3,0x42a3d70a);
+    Car_WheelForce(count + 0xf0,count + 0x70,entryOffset3 + 0x76c,entryOffset3 + 0x760,localVar_54,uintValue8,
+                        joint,0x42a3d70a);
   }
-  return;
+  return 0;
 }

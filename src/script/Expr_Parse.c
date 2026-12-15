@@ -3,7 +3,7 @@
  *
  * Name      : Expr_Parse
  * Module    : script
- * Signature : uint32_t Expr_Parse(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Expr_Parse(int32_t lex, uint32_t out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "script.h"
 
-uint32_t Expr_Parse(int32_t arg1, uint32_t arg2)
+uint32_t Expr_Parse(int32_t lex, uint32_t out)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
+  int32_t intValue1;
+  uint32_t uintValue2;
 
-  iVal1 = Lexer_Next(arg1,arg1 + 8);
-  if (iVal1 == 0) {
+  intValue1 = Lexer_Next(lex,lex + 8);
+  if (intValue1 == 0) {
     return 0;
   }
-  uVal2 = Expr_ParseTokens(arg1,arg2,0,0);
-  return uVal2;
+  uintValue2 = Expr_ParseTokens(lex,out,0,0);
+  return uintValue2;
 }

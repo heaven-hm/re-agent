@@ -3,7 +3,7 @@
  *
  * Name      : Heli_Delete
  * Module    : vehicle
- * Signature : uint32_t Heli_Delete(int32_t arg1)
+ * Signature : uint32_t Heli_Delete(int32_t handle)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "vehicle.h"
 
-uint32_t Heli_Delete(int32_t arg1)
+uint32_t Heli_Delete(int32_t handle)
 {
-  uint32_t uVal1;
+  uint32_t world;
 
-  Vehicle_Free(arg1);
-  uVal1 = Game_GetWorld(arg1);
-  DynCube_Remove(uVal1);
-  uVal1 = Game_GetTaskList3(arg1);
-  QTaskList_Remove(uVal1);
-  QTaskList_Free(*(uint32_t *)(arg1 + 0x748));
-  Heli_StopSound(arg1);
-  VarString_Free(arg1 + 0x758);
-  VarString_Free(arg1 + 0x7a8);
-  VarString_Free(arg1 + 0x7f8);
-  uVal1 = Game_GetTaskList4(arg1);
-  QTaskList_Remove(uVal1);
-  AIDetection_RemoveRefs(arg1 + 0x8c0);
-  return;
+  Vehicle_Free(handle);
+  world = Game_GetWorld(handle);
+  DynCube_Remove(world);
+  world = Game_GetTaskList3(handle);
+  QTaskList_Remove(world);
+  QTaskList_Free(*(uint32_t *)(handle + 0x748));
+  Heli_StopSound(handle);
+  VarString_Free(handle + 0x758);
+  VarString_Free(handle + 0x7a8);
+  VarString_Free(handle + 0x7f8);
+  world = Game_GetTaskList4(handle);
+  QTaskList_Remove(world);
+  AIDetection_RemoveRefs(handle + 0x8c0);
+  return 0;
 }

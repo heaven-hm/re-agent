@@ -3,7 +3,7 @@
  *
  * Name      : Random_Seed
  * Module    : misc
- * Signature : uint32_t Random_Seed(uint32_t *arg1, uint32_t arg2)
+ * Signature : uint32_t Random_Seed(uint32_t * randomState, uint32_t seed)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-uint32_t Random_Seed(uint32_t *arg1, uint32_t arg2)
+uint32_t Random_Seed(uint32_t * randomState, uint32_t seed)
 {
-  Random_Init(arg1);
-  *arg1 = *arg1 ^ arg2;
-  arg1[1] = arg1[1] + arg2 * 0x8000;
-  arg1[2] = arg1[2] + arg2 * -0x200;
-  return;
+  Random_Init(randomState);
+  *randomState = *randomState ^ seed;
+  randomState[1] = randomState[1] + seed * 0x8000;
+  randomState[2] = randomState[2] + seed * -0x200;
+  return 0;
 }

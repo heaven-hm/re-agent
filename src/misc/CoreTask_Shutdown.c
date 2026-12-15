@@ -20,5 +20,5 @@ uint32_t CoreTask_Shutdown(void)
   Debug_Log();
   Task_ShutdownSystem();
   CoreScript_Shutdown();
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Expr_New
  * Module    : script
- * Signature : uint32_t * Expr_New(int32_t arg1, char *arg2, int32_t arg3, int32_t arg4)
+ * Signature : uint32_t * Expr_New(int32_t type, char * data, int32_t line, int32_t prev)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,199 +15,199 @@
  */
 #include "script.h"
 
-uint32_t * Expr_New(int32_t arg1, char *arg2, int32_t arg3, int32_t arg4)
+uint32_t * Expr_New(int32_t type, char * data, int32_t line, int32_t prev)
 {
-  char cVal1;
-  uint8_t uVal2;
-  uint32_t * uPtr3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  char * cPtr7;
-  uint32_t * uPtr8;
-  char * cPtr9;
-  char * cPtr10;
+  char charValue1;
+  uint8_t uintValue2;
+  uint32_t * alloc;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
+  int32_t intValue6;
+  char * charPtr7;
+  uint32_t * uintPtr8;
+  char * charPtr9;
+  char * charPtr10;
 
-  uVal4 = 0;
-  if (arg4 == 0) {
-    if ((arg1 == 2) || (arg1 == 5)) {
-      uVal4 = 0xffffffff;
-      cPtr7 = arg2;
+  uintValue4 = 0;
+  if (prev == 0) {
+    if ((type == 2) || (type == 5)) {
+      uintValue4 = 0xffffffff;
+      charPtr7 = data;
       do {
-        if (uVal4 == 0) break;
-        uVal4 = uVal4 - 1;
-        cVal1 = *cPtr7;
-        cPtr7 = cPtr7 + 1;
-      } while (cVal1 != '\0');
-      uVal4 = ~uVal4;
+        if (uintValue4 == 0) break;
+        uintValue4 = uintValue4 - 1;
+        charValue1 = *charPtr7;
+        charPtr7 = charPtr7 + 1;
+      } while (charValue1 != '\0');
+      uintValue4 = ~uintValue4;
     }
   }
   else {
-    uVal4 = 0xffffffff;
-    cPtr7 = *(char **)(arg4 + 8);
+    uintValue4 = 0xffffffff;
+    charPtr7 = *(char **)(prev + 8);
     do {
-      if (uVal4 == 0) break;
-      uVal4 = uVal4 - 1;
-      cVal1 = *cPtr7;
-      cPtr7 = cPtr7 + 1;
-    } while (cVal1 != '\0');
-    uVal5 = 0xffffffff;
-    cPtr7 = arg2;
+      if (uintValue4 == 0) break;
+      uintValue4 = uintValue4 - 1;
+      charValue1 = *charPtr7;
+      charPtr7 = charPtr7 + 1;
+    } while (charValue1 != '\0');
+    uintValue5 = 0xffffffff;
+    charPtr7 = data;
     do {
-      if (uVal5 == 0) break;
-      uVal5 = uVal5 - 1;
-      cVal1 = *cPtr7;
-      cPtr7 = cPtr7 + 1;
-    } while (cVal1 != '\0');
-    uVal4 = ~uVal4 + (~uVal5 - 1);
+      if (uintValue5 == 0) break;
+      uintValue5 = uintValue5 - 1;
+      charValue1 = *charPtr7;
+      charPtr7 = charPtr7 + 1;
+    } while (charValue1 != '\0');
+    uintValue4 = ~uintValue4 + (~uintValue5 - 1);
   }
-  uPtr3 = (uint32_t *)Mem_Alloc(uVal4 + 0x28,4);
-  uPtr8 = uPtr3;
-  for (iVal6 = 10; iVal6 != 0; iVal6 = iVal6 + -1) {
-    *uPtr8 = 0;
-    uPtr8 = uPtr8 + 1;
+  alloc = (uint32_t *)Mem_Alloc(uintValue4 + 0x28,4);
+  uintPtr8 = alloc;
+  for (intValue6 = 10; intValue6 != 0; intValue6 = intValue6 + -1) {
+    *uintPtr8 = 0;
+    uintPtr8 = uintPtr8 + 1;
   }
-  *(char *)uPtr3 = (char)arg1;
-  uPtr3[9] = arg3 + 1;
-  switch(igi_float_bits(arg1)) {
+  *(char *)alloc = (char)type;
+  alloc[9] = line + 1;
+  switch(igi_float_bits(type)) {
   case 1065353216u:
-    uPtr3[2] = *(uint32_t *)arg2;
-    return uPtr3;
+    alloc[2] = *(uint32_t *)data;
+    return alloc;
   case 1073741824u:
-    uPtr3[2] = uPtr3 + 10;
-    if (arg4 != 0) {
-      uVal4 = 0xffffffff;
-      cPtr7 = *(char **)(arg4 + 8);
+    alloc[2] = alloc + 10;
+    if (prev != 0) {
+      uintValue4 = 0xffffffff;
+      charPtr7 = *(char **)(prev + 8);
       do {
-        cPtr10 = cPtr7;
-        if (uVal4 == 0) break;
-        uVal4 = uVal4 - 1;
-        cPtr10 = cPtr7 + 1;
-        cVal1 = *cPtr7;
-        cPtr7 = cPtr10;
-      } while (cVal1 != '\0');
-      uVal4 = ~uVal4;
-      cPtr7 = cPtr10 + -uVal4;
-      cPtr10 = (char *)(uPtr3 + 10);
-      for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-        *(uint32_t *)cPtr10 = *(uint32_t *)cPtr7;
-        cPtr7 = cPtr7 + 4;
-        cPtr10 = cPtr10 + 4;
+        charPtr10 = charPtr7;
+        if (uintValue4 == 0) break;
+        uintValue4 = uintValue4 - 1;
+        charPtr10 = charPtr7 + 1;
+        charValue1 = *charPtr7;
+        charPtr7 = charPtr10;
+      } while (charValue1 != '\0');
+      uintValue4 = ~uintValue4;
+      charPtr7 = charPtr10 + -uintValue4;
+      charPtr10 = (char *)(alloc + 10);
+      for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+        *(uint32_t *)charPtr10 = *(uint32_t *)charPtr7;
+        charPtr7 = charPtr7 + 4;
+        charPtr10 = charPtr10 + 4;
       }
-      for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-        *cPtr10 = *cPtr7;
-        cPtr7 = cPtr7 + 1;
-        cPtr10 = cPtr10 + 1;
+      for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+        *charPtr10 = *charPtr7;
+        charPtr7 = charPtr7 + 1;
+        charPtr10 = charPtr10 + 1;
       }
-      uVal4 = 0xffffffff;
+      uintValue4 = 0xffffffff;
       do {
-        cPtr7 = arg2;
-        if (uVal4 == 0) break;
-        uVal4 = uVal4 - 1;
-        cPtr7 = arg2 + 1;
-        cVal1 = *arg2;
-        arg2 = cPtr7;
-      } while (cVal1 != '\0');
-      uVal4 = ~uVal4;
-      iVal6 = -1;
-      cPtr10 = (char *)uPtr3[2];
+        charPtr7 = data;
+        if (uintValue4 == 0) break;
+        uintValue4 = uintValue4 - 1;
+        charPtr7 = data + 1;
+        charValue1 = *data;
+        data = charPtr7;
+      } while (charValue1 != '\0');
+      uintValue4 = ~uintValue4;
+      intValue6 = -1;
+      charPtr10 = (char *)alloc[2];
       do {
-        cPtr9 = cPtr10;
-        if (iVal6 == 0) break;
-        iVal6 = iVal6 + -1;
-        cPtr9 = cPtr10 + 1;
-        cVal1 = *cPtr10;
-        cPtr10 = cPtr9;
-      } while (cVal1 != '\0');
-      cPtr7 = cPtr7 + -uVal4;
-      cPtr10 = cPtr9 + -1;
-      for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-        *(uint32_t *)cPtr10 = *(uint32_t *)cPtr7;
-        cPtr7 = cPtr7 + 4;
-        cPtr10 = cPtr10 + 4;
+        charPtr9 = charPtr10;
+        if (intValue6 == 0) break;
+        intValue6 = intValue6 + -1;
+        charPtr9 = charPtr10 + 1;
+        charValue1 = *charPtr10;
+        charPtr10 = charPtr9;
+      } while (charValue1 != '\0');
+      charPtr7 = charPtr7 + -uintValue4;
+      charPtr10 = charPtr9 + -1;
+      for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+        *(uint32_t *)charPtr10 = *(uint32_t *)charPtr7;
+        charPtr7 = charPtr7 + 4;
+        charPtr10 = charPtr10 + 4;
       }
-      for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-        *cPtr10 = *cPtr7;
-        cPtr7 = cPtr7 + 1;
-        cPtr10 = cPtr10 + 1;
+      for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+        *charPtr10 = *charPtr7;
+        charPtr7 = charPtr7 + 1;
+        charPtr10 = charPtr10 + 1;
       }
-      cPtr7 = *(char **)(arg4 + 0x20);
-      if (cPtr7 != (char *)0x0) {
-        if (*(int32_t *)(cPtr7 + 0x18) == arg4) {
-          *(uint32_t **)(cPtr7 + 0x18) = uPtr3;
-          uPtr3[8] = *(uint32_t *)(arg4 + 0x20);
-          Expr_Free(arg4);
-          return uPtr3;
+      charPtr7 = *(char **)(prev + 0x20);
+      if (charPtr7 != (char *)0x0) {
+        if (*(int32_t *)(charPtr7 + 0x18) == prev) {
+          *(uint32_t **)(charPtr7 + 0x18) = alloc;
+          alloc[8] = *(uint32_t *)(prev + 0x20);
+          Expr_Free(prev);
+          return alloc;
         }
-        if (*(int32_t *)(cPtr7 + 0x1c) == arg4) {
-          *(uint32_t **)(cPtr7 + 0x1c) = uPtr3;
-          uPtr3[8] = *(uint32_t *)(arg4 + 0x20);
-          Expr_Free(arg4);
-          return uPtr3;
+        if (*(int32_t *)(charPtr7 + 0x1c) == prev) {
+          *(uint32_t **)(charPtr7 + 0x1c) = alloc;
+          alloc[8] = *(uint32_t *)(prev + 0x20);
+          Expr_Free(prev);
+          return alloc;
         }
-        if (*cPtr7 != '\x06') {
+        if (*charPtr7 != '\x06') {
           Error_Show(string_Internal_error_005476e8);
           do {
                     // WARNING: Do nothing block with infinite loop
           } while( true );
         }
-        *(uint32_t **)(cPtr7 + 8) = uPtr3;
-        uPtr3[8] = *(uint32_t *)(arg4 + 0x20);
+        *(uint32_t **)(charPtr7 + 8) = alloc;
+        alloc[8] = *(uint32_t *)(prev + 0x20);
       }
-      Expr_Free(arg4);
-      return uPtr3;
+      Expr_Free(prev);
+      return alloc;
     }
     break;
   case 1077936128u:
-    uPtr3[2] = *(uint32_t *)arg2;
-    uPtr3[3] = *(uint32_t *)(arg2 + 4);
-    return uPtr3;
+    alloc[2] = *(uint32_t *)data;
+    alloc[3] = *(uint32_t *)(data + 4);
+    return alloc;
   case 1084227584u:
-    uPtr3[2] = 0;
-    uPtr3[4] = uPtr3 + 10;
-    uPtr3[3] = 0;
+    alloc[2] = 0;
+    alloc[4] = alloc + 10;
+    alloc[3] = 0;
     break;
   case 1088421888u:
-    *(uint8_t *)((int32_t)uPtr3 + 1) = 0x1d;
-    uVal2 = Expr_Precedence(0x1d);
-    *(uint8_t *)((int32_t)uPtr3 + 2) = uVal2;
+    *(uint8_t *)((int32_t)alloc + 1) = 0x1d;
+    uintValue2 = Expr_Precedence(0x1d);
+    *(uint8_t *)((int32_t)alloc + 2) = uintValue2;
   case 1082130432u:
   case 1086324736u:
-    uPtr3[2] = arg2;
-    return uPtr3;
+    alloc[2] = data;
+    return alloc;
   case 1090519040u:
-    cVal1 = *arg2;
-    *(char *)((int32_t)uPtr3 + 1) = cVal1;
-    uVal2 = Expr_Precedence((int32_t)cVal1);
-    *(uint8_t *)((int32_t)uPtr3 + 2) = uVal2;
-    return uPtr3;
+    charValue1 = *data;
+    *(char *)((int32_t)alloc + 1) = charValue1;
+    uintValue2 = Expr_Precedence((int32_t)charValue1);
+    *(uint8_t *)((int32_t)alloc + 2) = uintValue2;
+    return alloc;
   default:
     Error_Show(string_Script_Internal_Error_Illegal_e_005476b4);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  uVal4 = 0xffffffff;
+  uintValue4 = 0xffffffff;
   do {
-    cPtr7 = arg2;
-    if (uVal4 == 0) break;
-    uVal4 = uVal4 - 1;
-    cPtr7 = arg2 + 1;
-    cVal1 = *arg2;
-    arg2 = cPtr7;
-  } while (cVal1 != '\0');
-  uVal4 = ~uVal4;
-  cPtr7 = cPtr7 + -uVal4;
-  cPtr10 = (char *)(uPtr3 + 10);
-  for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-    *(uint32_t *)cPtr10 = *(uint32_t *)cPtr7;
-    cPtr7 = cPtr7 + 4;
-    cPtr10 = cPtr10 + 4;
+    charPtr7 = data;
+    if (uintValue4 == 0) break;
+    uintValue4 = uintValue4 - 1;
+    charPtr7 = data + 1;
+    charValue1 = *data;
+    data = charPtr7;
+  } while (charValue1 != '\0');
+  uintValue4 = ~uintValue4;
+  charPtr7 = charPtr7 + -uintValue4;
+  charPtr10 = (char *)(alloc + 10);
+  for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+    *(uint32_t *)charPtr10 = *(uint32_t *)charPtr7;
+    charPtr7 = charPtr7 + 4;
+    charPtr10 = charPtr10 + 4;
   }
-  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *cPtr10 = *cPtr7;
-    cPtr7 = cPtr7 + 1;
-    cPtr10 = cPtr10 + 1;
+  for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+    *charPtr10 = *charPtr7;
+    charPtr7 = charPtr7 + 1;
+    charPtr10 = charPtr10 + 1;
   }
-  return uPtr3;
+  return alloc;
 }

@@ -18,5 +18,5 @@
 uint32_t WaterMesh_Close(void)
 {
   Primitive_Unregister(globalData_00a84578);
-  return;
+  return 0;
 }

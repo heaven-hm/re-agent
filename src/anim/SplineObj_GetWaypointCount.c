@@ -3,7 +3,7 @@
  *
  * Name      : SplineObj_GetWaypointCount
  * Module    : anim
- * Signature : int32_t SplineObj_GetWaypointCount(uint32_t arg1)
+ * Signature : int32_t SplineObj_GetWaypointCount(uint32_t itemId)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "anim.h"
 
-int32_t SplineObj_GetWaypointCount(uint32_t arg1)
+int32_t SplineObj_GetWaypointCount(uint32_t itemId)
 {
-  int32_t iVal1;
+  int32_t byId;
   uint16_t extraOutVar;
-  int32_t iVal2;
+  int32_t intValue2;
 
-  iVal1 = Task_FindById(arg1);
-  iVal2 = 0;
-  if (iVal1 == 0) {
+  byId = Task_FindById(itemId);
+  intValue2 = 0;
+  if (byId == 0) {
     return 0;
   }
-  for (iVal1 = Task_FindChild(iVal1,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))); iVal1 != 0;
-      iVal1 = Task_FindNext(iVal1,globalData_00a7a620)) {
-    iVal2 = iVal2 + 1;
+  for (byId = Task_FindChild(byId,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL)))); byId != 0;
+      byId = Task_FindNext(byId,globalData_00a7a620)) {
+    intValue2 = intValue2 + 1;
   }
-  return iVal2;
+  return intValue2;
 }

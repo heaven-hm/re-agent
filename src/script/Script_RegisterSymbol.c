@@ -3,7 +3,7 @@
  *
  * Name      : Script_RegisterSymbol
  * Module    : script
- * Signature : uint32_t Script_RegisterSymbol(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
+ * Signature : uint32_t Script_RegisterSymbol(uint32_t name, uint32_t handler, uint32_t data, uint32_t size, uint32_t kind, uint32_t type, uint32_t dynamic)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "script.h"
 
-uint32_t Script_RegisterSymbol(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
+uint32_t Script_RegisterSymbol(uint32_t name, uint32_t handler, uint32_t data, uint32_t size, uint32_t kind, uint32_t type, uint32_t dynamic)
 {
-  uint32_t * uPtr1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
+  uint32_t * alloc;
+  uint32_t uintValue2;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
 
   Mem_PushMode(1);
-  uPtr1 = (uint32_t *)Mem_Alloc(0x1c,4);
-  uPtr4 = uPtr1;
-  for (iVal3 = 7; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr4 = 0;
-    uPtr4 = uPtr4 + 1;
+  alloc = (uint32_t *)Mem_Alloc(0x1c,4);
+  uintPtr4 = alloc;
+  for (intValue3 = 7; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr4 = 0;
+    uintPtr4 = uintPtr4 + 1;
   }
-  uVal2 = SymbolTable_Add(globalData_00a43e88,arg1,uPtr1);
-  uPtr1[5] = uVal2;
-  uPtr1[4] = arg2;
-  uPtr1[6] = arg3;
-  uPtr1[3] = arg4;
-  *uPtr1 = arg5;
-  uPtr1[1] = arg6;
-  uPtr1[2] = arg7;
+  uintValue2 = SymbolTable_Add(globalData_00a43e88,name,alloc);
+  alloc[5] = uintValue2;
+  alloc[4] = handler;
+  alloc[6] = data;
+  alloc[3] = size;
+  *alloc = kind;
+  alloc[1] = type;
+  alloc[2] = dynamic;
   Mem_PopMode();
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Frame_Alloc
  * Module    : misc
- * Signature : int32_t Frame_Alloc(int32_t arg1)
+ * Signature : int32_t Frame_Alloc(int32_t size)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "misc.h"
 
-int32_t Frame_Alloc(int32_t arg1)
+int32_t Frame_Alloc(int32_t size)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
+  int32_t intValue1;
+  uint32_t uintValue2;
 
-  iVal1 = globalData_006e5b98;
-  globalData_006e5b98 = globalData_006e5b98 + arg1;
-  uVal2 = globalData_006e5b98 - 0x684118;
-  if (globalData_006e5ba0 < uVal2) {
-    globalData_006e5ba0 = uVal2;
+  intValue1 = globalData_006e5b98;
+  globalData_006e5b98 = globalData_006e5b98 + size;
+  uintValue2 = globalData_006e5b98 - 0x684118;
+  if (globalData_006e5ba0 < uintValue2) {
+    globalData_006e5ba0 = uintValue2;
   }
-  return iVal1;
+  return intValue1;
 }

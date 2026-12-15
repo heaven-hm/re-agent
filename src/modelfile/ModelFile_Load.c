@@ -3,7 +3,7 @@
  *
  * Name      : ModelFile_Load
  * Module    : modelfile
- * Signature : uint32_t * ModelFile_Load(uint32_t arg1)
+ * Signature : uint32_t * ModelFile_Load(uint32_t name)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "modelfile.h"
 
-uint32_t * ModelFile_Load(uint32_t arg1)
+uint32_t * ModelFile_Load(uint32_t name)
 {
-  uint32_t * uPtr1;
-  uint32_t uVal2;
-  uint8_t local_40 [64];
+  uint32_t * alloc;
+  uint32_t uintValue2;
+  uint8_t localVar_40 [64];
 
-  uPtr1 = (uint32_t *)Mem_Alloc(0x4c,4);
-  uPtr1[1] = 0;
-  *uPtr1 = 0;
-  uPtr1[0x12] = 0;
-  List_AddTail(&globalData_00a4ec60,uPtr1);
-  uPtr1[6] = uPtr1 + 4;
-  uPtr1[4] = uPtr1 + 5;
-  uPtr1[5] = 0;
-  uPtr1[0xc] = uPtr1 + 10;
-  uPtr1[8] = 0;
-  uPtr1[10] = uPtr1 + 0xb;
-  uPtr1[0xb] = 0;
-  uPtr1[7] = uPtr1 + 8;
-  uPtr1[9] = uPtr1 + 7;
-  Game_DataSymbolLoad(local_40,string_s_s_mtp_00548264,&globalData_00a4ed6c,arg1);
-  uVal2 = Resource_Load(local_40,0);
-  uPtr1[2] = uVal2;
-  ModelFile_Setup(uPtr1,arg1,1);
+  alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(0x4c,4))));
+  alloc[1] = 0;
+  *alloc = 0;
+  alloc[0x12] = 0;
+  List_AddTail(&globalData_00a4ec60,alloc);
+  alloc[6] = alloc + 4;
+  alloc[4] = alloc + 5;
+  alloc[5] = 0;
+  alloc[0xc] = alloc + 10;
+  alloc[8] = 0;
+  alloc[10] = alloc + 0xb;
+  alloc[0xb] = 0;
+  alloc[7] = alloc + 8;
+  alloc[9] = alloc + 7;
+  Game_DataSymbolLoad(localVar_40,string_s_s_mtp_00548264,&globalData_00a4ed6c,name);
+  uintValue2 = Resource_Load(localVar_40,0);
+  alloc[2] = uintValue2;
+  ModelFile_Setup(alloc,name,1);
   VirModel_InitAllLods();
-  return uPtr1;
+  return alloc;
 }

@@ -21,5 +21,5 @@ uint32_t Keys_Install(void)
   globalData_005c8ba4 = 0;
   globalData_005c8ba8 = 1;
   AppMain_AddWinProcCallback(Keys_WndProc);
-  return;
+  return 0;
 }

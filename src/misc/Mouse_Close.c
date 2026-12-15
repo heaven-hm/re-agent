@@ -19,13 +19,13 @@ uint32_t Mouse_Close(void)
 {
   if (globalData_005c8e14 != (int32_t *)0x0) {
     if (globalData_005c8e1c != (int32_t *)0x0) {
-      (**(CodePointer **)(*globalData_005c8e1c + 0x20))(globalData_005c8e1c);
-      (**(CodePointer **)(*globalData_005c8e1c + 8))(globalData_005c8e1c);
+      (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005c8e1c)) + 0x20))(globalData_005c8e1c);
+      (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005c8e1c)) + 8))(globalData_005c8e1c);
       globalData_005c8e1c = (int32_t *)0x0;
     }
-    (**(CodePointer **)(*globalData_005c8e14 + 8))(globalData_005c8e14);
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005c8e14)) + 8))(globalData_005c8e14);
     globalData_005c8e14 = (int32_t *)0x0;
   }
   AppMain_RemoveWinProcCallback(Mouse_WinProcCB);
-  return;
+  return 0;
 }

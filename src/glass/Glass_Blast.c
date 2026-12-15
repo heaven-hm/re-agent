@@ -3,7 +3,7 @@
  *
  * Name      : Glass_Blast
  * Module    : glass
- * Signature : uint32_t Glass_Blast(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t Glass_Blast(int32_t group, int32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "glass.h"
 
-uint32_t Glass_Blast(int32_t arg1, int32_t arg2)
+uint32_t Glass_Blast(int32_t group, int32_t arg)
 {
-  int32_t iVal1;
-  long double fVal2;
-  double stackD_18;
-  double stackD_10;
-  double stackD_8;
+  int32_t intValue1;
+  long double floatValue2;
+  double stackDouble_18;
+  double stackDouble_10;
+  double stackDouble_8;
 
-  iVal1 = *(int32_t *)(*(int32_t *)(**(int32_t **)(arg1 + 0x6c) + 0xc) + 0xc);
-  stackD_18 = (double)(*(float *)(iVal1 + 0x30) * *(float *)(arg1 + 0x70) +
-                       *(float *)(arg1 + 0x74) * *(float *)(iVal1 + 0x34) +
-                       *(float *)(arg1 + 0x78) * *(float *)(iVal1 + 0x38) +
-                      (float)*(double *)(arg1 + 0x20));
-  stackD_10 = (double)(*(float *)(arg1 + 0x7c) * *(float *)(iVal1 + 0x30) +
-                       *(float *)(arg1 + 0x80) * *(float *)(iVal1 + 0x34) +
-                       *(float *)(arg1 + 0x84) * *(float *)(iVal1 + 0x38) +
-                      (float)*(double *)(arg1 + 0x28));
-  stackD_8 = (double)(*(float *)(arg1 + 0x88) * *(float *)(iVal1 + 0x30) +
-                      *(float *)(arg1 + 0x8c) * *(float *)(iVal1 + 0x34) +
-                      *(float *)(arg1 + 0x90) * *(float *)(iVal1 + 0x38) +
-                     (float)*(double *)(arg1 + 0x30));
-  fVal2 = (long double)Game_BlastFalloff(arg2,arg1,&stackD_18,
+  intValue1 = *(int32_t *)(*(int32_t *)(**(int32_t **)(group + 0x6c) + 0xc) + 0xc);
+  stackDouble_18 = (double)(*(float *)(intValue1 + 0x30) * *(float *)(group + 0x70) +
+                       *(float *)(group + 0x74) * *(float *)(intValue1 + 0x34) +
+                       *(float *)(group + 0x78) * *(float *)(intValue1 + 0x38) +
+                      (float)*(double *)(group + 0x20));
+  stackDouble_10 = (double)(*(float *)(group + 0x7c) * *(float *)(intValue1 + 0x30) +
+                       *(float *)(group + 0x80) * *(float *)(intValue1 + 0x34) +
+                       *(float *)(group + 0x84) * *(float *)(intValue1 + 0x38) +
+                      (float)*(double *)(group + 0x28));
+  stackDouble_8 = (double)(*(float *)(group + 0x88) * *(float *)(intValue1 + 0x30) +
+                      *(float *)(group + 0x8c) * *(float *)(intValue1 + 0x34) +
+                      *(float *)(group + 0x90) * *(float *)(intValue1 + 0x38) +
+                     (float)*(double *)(group + 0x30));
+  floatValue2 = (long double)Game_BlastFalloff(arg,group,&stackDouble_18,
                                      *(uint32_t *)
-                                      (*(int32_t *)(*(int32_t *)(**(int32_t **)(arg1 + 0x6c) + 0xc) + 0xc) +
+                                      (*(int32_t *)(*(int32_t *)(**(int32_t **)(group + 0x6c) + 0xc) + 0xc) +
                                       0x3c),0);
-  *(float *)(arg1 + 0x13c) = (float)(fVal2 + (long double)*(float *)(arg1 + 0x13c));
-  if ((fVal2 != (long double)0.0) && (*(char *)(arg1 + 0x144) == '\0')) {
-    *(uint8_t *)(arg1 + 0x144) = 1;
+  *(float *)(group + 0x13c) = (float)(floatValue2 + (long double)*(float *)(group + 0x13c));
+  if ((floatValue2 != (long double)0.0) && (*(char *)(group + 0x144) == '\0')) {
+    *(uint8_t *)(group + 0x144) = 1;
     GlassShatter_SpawnFrom
-              (*(uint32_t *)(arg1 + 0x6c),(float *)(arg1 + 0x70),(double *)(arg1 + 0x20),
-               *(uint32_t *)(arg2 + 4),*(uint32_t *)(arg2 + 0x10),0x43cccccd);
+              (*(uint32_t *)(group + 0x6c),(float *)(group + 0x70),(double *)(group + 0x20),
+               *(uint32_t *)(arg + 4),*(uint32_t *)(arg + 0x10),0x43cccccd);
   }
-  return;
+  return 0;
 }

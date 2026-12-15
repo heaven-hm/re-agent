@@ -19,5 +19,5 @@ uint32_t Glow_Shutdown(void)
 {
   Primitive_Unregister(globalData_00a7dbd8);
   Primitive_Unregister(globalData_00a7dc60);
-  return;
+  return 0;
 }

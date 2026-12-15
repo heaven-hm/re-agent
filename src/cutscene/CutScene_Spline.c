@@ -3,7 +3,7 @@
  *
  * Name      : CutScene_Spline
  * Module    : cutscene
- * Signature : uint32_t CutScene_Spline(double arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, double arg6, double arg7, double arg8, double arg9, double arg10, double arg11)
+ * Signature : uint32_t CutScene_Spline(double param1, uint32_t param2, uint32_t param3, uint32_t param4, uint32_t param5, double param6, double param7, double param8, double param9, double param10, double param11)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "cutscene.h"
 
-uint32_t CutScene_Spline(double arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, double arg6, double arg7, double arg8, double arg9, double arg10, double arg11)
+uint32_t CutScene_Spline(double param1, uint32_t param2, uint32_t param3, uint32_t param4, uint32_t param5, double param6, double param7, double param8, double param9, double param10, double param11)
 {
-  double dVal1;
-  double dVal2;
-  uint8_t local_20 [32];
+  double doubleValue1;
+  double doubleValue2;
+  uint8_t localVar_20 [32];
 
-  dVal1 = arg6 - (double)((uint64_t)(((uint64_t)(arg3) << 32) | ((uint64_t)(arg2) & 0xFFFFFFFFULL)));
-  dVal2 = 0.0;
-  if (arg9 - arg7 == 0.0) {
-    arg6 = 0.0;
+  doubleValue1 = param6 - (double)((uint64_t)(((uint64_t)(param3) << 32) | ((uint64_t)(param2) & 0xFFFFFFFFULL)));
+  doubleValue2 = 0.0;
+  if (param9 - param7 == 0.0) {
+    param6 = 0.0;
   }
   else {
-    arg6 = ((double)((uint64_t)(((uint64_t)(arg5) << 32) | ((uint64_t)(arg4) & 0xFFFFFFFFULL))) - arg1) * 0.5 *
-              (((arg8 - arg7) + (arg8 - arg7)) / (arg9 - arg7));
+    param6 = ((double)((uint64_t)(((uint64_t)(param5) << 32) | ((uint64_t)(param4) & 0xFFFFFFFFULL))) - param1) * 0.5 *
+              (((param8 - param7) + (param8 - param7)) / (param9 - param7));
   }
-  if (arg10 - arg8 == 0.0) {
-    arg7 = 0.0;
+  if (param10 - param8 == 0.0) {
+    param7 = 0.0;
   }
   else {
-    arg7 = (((arg9 - arg8) + (arg9 - arg8)) / (arg10 - arg8)) * dVal1 * 0.5;
+    param7 = (((param9 - param8) + (param9 - param8)) / (param10 - param8)) * doubleValue1 * 0.5;
   }
-  Hermite_Init(local_20,arg2,arg3,arg4,arg5,igi_subpiece32((const void *)&(arg6), 0),igi_subpiece32((const void *)&(arg6), 4),igi_subpiece32((const void *)&(arg7), 0),
-               igi_subpiece32((const void *)&(arg7), 4),0,0);
-  if (arg9 - arg8 != 0.0) {
-    dVal2 = (arg11 - arg8) / (arg9 - arg8);
+  Hermite_Init(localVar_20,param2,param3,param4,param5,igi_subpiece32((const void *)&(param6), 0),igi_subpiece32((const void *)&(param6), 4),igi_subpiece32((const void *)&(param7), 0),
+               igi_subpiece32((const void *)&(param7), 4),0,0);
+  if (param9 - param8 != 0.0) {
+    doubleValue2 = (param11 - param8) / (param9 - param8);
   }
-  Hermite_Eval(local_20,igi_subpiece64((const void *)&(dVal2), 0),(int32_t)((uint64_t)dVal2 >> 0x20));
-  return;
+  Hermite_Eval(localVar_20,igi_subpiece64((const void *)&(doubleValue2), 0),(int32_t)((uint64_t)doubleValue2 >> 0x20));
+  return 0;
 }

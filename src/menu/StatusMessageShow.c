@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageShow
  * Module    : menu
- * Signature : int32_t StatusMessageShow(uint32_t arg1, char *arg2, char *arg3, char *arg4)
+ * Signature : int32_t StatusMessageShow(uint32_t owner, char * text, char * portrait, char * sound)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,96 +15,96 @@
  */
 #include "menu.h"
 
-int32_t StatusMessageShow(uint32_t arg1, char *arg2, char *arg3, char *arg4)
+int32_t StatusMessageShow(uint32_t owner, char * text, char * portrait, char * sound)
 {
-  char cVal1;
+  char charValue1;
   uint16_t extraOutVar;
-  int32_t iVal2;
-  char * cPtr3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  char * cPtr6;
+  int32_t intValue2;
+  char * alloc;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
+  char * charPtr6;
 
   Mem_PushMode(1);
-  iVal2 = Task_New(arg1,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00540a8c) & 0xFFFFULL))),0);
-  uVal4 = 0xffffffff;
-  cPtr3 = arg2;
+  intValue2 = Task_New(owner,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00540a8c) & 0xFFFFULL))),0);
+  uintValue4 = 0xffffffff;
+  alloc = text;
   do {
-    if (uVal4 == 0) break;
-    uVal4 = uVal4 - 1;
-    cVal1 = *cPtr3;
-    cPtr3 = cPtr3 + 1;
-  } while (cVal1 != '\0');
-  cPtr3 = (char *)Mem_Alloc(~uVal4,4);
-  uVal4 = 0xffffffff;
-  *(char **)(iVal2 + 0xb0) = cPtr3;
+    if (uintValue4 == 0) break;
+    uintValue4 = uintValue4 - 1;
+    charValue1 = *alloc;
+    alloc = alloc + 1;
+  } while (charValue1 != '\0');
+  alloc = (char *)Mem_Alloc(~uintValue4,4);
+  uintValue4 = 0xffffffff;
+  *(char **)(intValue2 + 0xb0) = alloc;
   do {
-    cPtr6 = arg2;
-    if (uVal4 == 0) break;
-    uVal4 = uVal4 - 1;
-    cPtr6 = arg2 + 1;
-    cVal1 = *arg2;
-    arg2 = cPtr6;
-  } while (cVal1 != '\0');
-  uVal4 = ~uVal4;
-  cPtr6 = cPtr6 + -uVal4;
-  for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-    *(uint32_t *)cPtr3 = *(uint32_t *)cPtr6;
-    cPtr6 = cPtr6 + 4;
-    cPtr3 = cPtr3 + 4;
+    charPtr6 = text;
+    if (uintValue4 == 0) break;
+    uintValue4 = uintValue4 - 1;
+    charPtr6 = text + 1;
+    charValue1 = *text;
+    text = charPtr6;
+  } while (charValue1 != '\0');
+  uintValue4 = ~uintValue4;
+  charPtr6 = charPtr6 + -uintValue4;
+  for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+    *(uint32_t *)alloc = *(uint32_t *)charPtr6;
+    charPtr6 = charPtr6 + 4;
+    alloc = alloc + 4;
   }
-  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *cPtr3 = *cPtr6;
-    cPtr6 = cPtr6 + 1;
-    cPtr3 = cPtr3 + 1;
+  for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+    *alloc = *charPtr6;
+    charPtr6 = charPtr6 + 1;
+    alloc = alloc + 1;
   }
-  uVal4 = 0xffffffff;
+  uintValue4 = 0xffffffff;
   do {
-    cPtr3 = arg3;
-    if (uVal4 == 0) break;
-    uVal4 = uVal4 - 1;
-    cPtr3 = arg3 + 1;
-    cVal1 = *arg3;
-    arg3 = cPtr3;
-  } while (cVal1 != '\0');
-  uVal4 = ~uVal4;
-  cPtr3 = cPtr3 + -uVal4;
-  cPtr6 = (char *)(iVal2 + 0xb4);
-  for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-    *(uint32_t *)cPtr6 = *(uint32_t *)cPtr3;
-    cPtr3 = cPtr3 + 4;
-    cPtr6 = cPtr6 + 4;
+    alloc = portrait;
+    if (uintValue4 == 0) break;
+    uintValue4 = uintValue4 - 1;
+    alloc = portrait + 1;
+    charValue1 = *portrait;
+    portrait = alloc;
+  } while (charValue1 != '\0');
+  uintValue4 = ~uintValue4;
+  alloc = alloc + -uintValue4;
+  charPtr6 = (char *)(intValue2 + 0xb4);
+  for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+    *(uint32_t *)charPtr6 = *(uint32_t *)alloc;
+    alloc = alloc + 4;
+    charPtr6 = charPtr6 + 4;
   }
-  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *cPtr6 = *cPtr3;
-    cPtr3 = cPtr3 + 1;
-    cPtr6 = cPtr6 + 1;
+  for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+    *charPtr6 = *alloc;
+    alloc = alloc + 1;
+    charPtr6 = charPtr6 + 1;
   }
-  uVal4 = 0xffffffff;
+  uintValue4 = 0xffffffff;
   do {
-    cPtr3 = arg4;
-    if (uVal4 == 0) break;
-    uVal4 = uVal4 - 1;
-    cPtr3 = arg4 + 1;
-    cVal1 = *arg4;
-    arg4 = cPtr3;
-  } while (cVal1 != '\0');
-  uVal4 = ~uVal4;
-  cPtr3 = cPtr3 + -uVal4;
-  cPtr6 = (char *)(iVal2 + 0x1b4);
-  for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-    *(uint32_t *)cPtr6 = *(uint32_t *)cPtr3;
-    cPtr3 = cPtr3 + 4;
-    cPtr6 = cPtr6 + 4;
+    alloc = sound;
+    if (uintValue4 == 0) break;
+    uintValue4 = uintValue4 - 1;
+    alloc = sound + 1;
+    charValue1 = *sound;
+    sound = alloc;
+  } while (charValue1 != '\0');
+  uintValue4 = ~uintValue4;
+  alloc = alloc + -uintValue4;
+  charPtr6 = (char *)(intValue2 + 0x1b4);
+  for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+    *(uint32_t *)charPtr6 = *(uint32_t *)alloc;
+    alloc = alloc + 4;
+    charPtr6 = charPtr6 + 4;
   }
-  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *cPtr6 = *cPtr3;
-    cPtr3 = cPtr3 + 1;
-    cPtr6 = cPtr6 + 1;
+  for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+    *charPtr6 = *alloc;
+    alloc = alloc + 1;
+    charPtr6 = charPtr6 + 1;
   }
-  *(uint8_t *)(iVal2 + 0x1c4) = 1;
-  *(uint8_t *)(iVal2 + 0x1c5) = 1;
+  *(uint8_t *)(intValue2 + 0x1c4) = 1;
+  *(uint8_t *)(intValue2 + 0x1c5) = 1;
   Mem_PopMode();
-  StatusMessage_Changed(iVal2,0);
-  return iVal2;
+  StatusMessage_Changed(intValue2,0);
+  return intValue2;
 }

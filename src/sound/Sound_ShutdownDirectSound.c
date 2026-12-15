@@ -29,7 +29,7 @@ uint32_t Sound_ShutdownDirectSound(void)
     }
     (**(CodePointer **)(*globalData_005ca154 + 0x48))(globalData_005ca154);
     (**(CodePointer **)(*globalData_005ca154 + 8))(globalData_005ca154);
-    (**(CodePointer **)(*globalData_0067a498 + 8))(globalData_0067a498);
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_0067a498)) + 8))(globalData_0067a498);
   }
-  return;
+  return 0;
 }

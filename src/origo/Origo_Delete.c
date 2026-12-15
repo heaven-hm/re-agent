@@ -3,7 +3,7 @@
  *
  * Name      : Origo_Delete
  * Module    : origo
- * Signature : uint32_t Origo_Delete(int32_t arg1)
+ * Signature : uint32_t Origo_Delete(int32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "origo.h"
 
-uint32_t Origo_Delete(int32_t arg1)
+uint32_t Origo_Delete(int32_t object)
 {
-  DynCube_Remove(*(uint32_t *)(arg1 + 0xf0),arg1);
-  return;
+  DynCube_Remove(*(uint32_t *)(object + 0xf0),object);
+  return 0;
 }

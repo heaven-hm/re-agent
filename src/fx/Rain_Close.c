@@ -18,5 +18,5 @@
 uint32_t Rain_Close(void)
 {
   TaskType_Free(globalData_00c311c0);
-  return;
+  return 0;
 }

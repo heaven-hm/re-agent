@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_SetChannel
  * Module    : human
- * Signature : uint32_t HumanAI_SetChannel(int32_t arg1, int32_t arg2, uint32_t arg3)
+ * Signature : uint32_t HumanAI_SetChannel(int32_t aiState, int32_t channel, uint32_t value)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_SetChannel(int32_t arg1, int32_t arg2, uint32_t arg3)
+uint32_t HumanAI_SetChannel(int32_t aiState, int32_t channel, uint32_t value)
 {
-  uint32_t uVal1;
-  uint8_t local_100 [256];
+  uint32_t uintValue1;
+  uint8_t localVar_100 [256];
 
-  if (*(int32_t *)((&globalPointer_globalData_0054151c)[*(int32_t *)(arg1 + 0x3d38)] + arg2 * 4) == -1) {
-    uVal1 = Task_GetId(arg1,arg1 + 0x3d15,arg2);
-    Game_DataSymbolLoad(local_100,string_AI_d_type_s_channel_d_00541d44,uVal1);
-    return;
+  if (*(int32_t *)((&globalPointer_globalData_0054151c)[*(int32_t *)(aiState + 0x3d38)] + channel * 4) == -1) {
+    uintValue1 = Task_GetId(aiState,aiState + 0x3d15,channel);
+    Game_DataSymbolLoad(localVar_100,string_AI_d_type_s_channel_d_00541d44,uintValue1);
+    return 0;
   }
   *(uint32_t *)
-   (arg1 + 0x3c74 + *(int32_t *)((&globalPointer_globalData_0054151c)[*(int32_t *)(arg1 + 0x3d38)] + arg2 * 4) * 4)
-       = arg3;
-  return;
+   (aiState + 0x3c74 + *(int32_t *)((&globalPointer_globalData_0054151c)[*(int32_t *)(aiState + 0x3d38)] + channel * 4) * 4)
+       = value;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A75E6
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A75E6(char *arg1, int32_t arg2)
+ * Signature : uint32_t Unresolved_004A75E6(char * param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A75E6(char *arg1, int32_t arg2)
+uint32_t Unresolved_004A75E6(char * param1, int32_t param2)
 {
-  size_t sVal1;
+  size_t shortValue1;
 
-  if (arg2 != 0) {
-    sVal1 = Unresolved_004AA730(arg1);
-    Unresolved_004ACD70(arg1 + arg2,arg1,sVal1 + 1);
+  if (param2 != 0) {
+    shortValue1 = Crt_StringLength(param1);
+    Unresolved_004ACD70(param1 + param2,param1,shortValue1 + 1);
   }
-  return;
+  return 0;
 }

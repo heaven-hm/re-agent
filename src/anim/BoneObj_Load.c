@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_Load
  * Module    : anim
- * Signature : uint32_t BoneObj_Load(uint32_t arg1)
+ * Signature : uint32_t BoneObj_Load(uint32_t name)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,236 +15,236 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_Load(uint32_t arg1)
+uint32_t BoneObj_Load(uint32_t name)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
+  uint32_t uintValue1;
+  uint32_t form;
+  int32_t intValue3;
+  int32_t form2;
+  uint32_t chunk;
   int32_t * ptrVal6;
-  uint32_t uVal7;
-  uint32_t * uPtr8;
-  uint32_t * uPtr9;
-  uint32_t uVal10;
-  int32_t iVal11;
-  int32_t iVal12;
-  int32_t local_38;
-  uint32_t local_30;
-  int32_t local_2c;
+  uint32_t chunk2;
+  uint32_t * data;
+  uint32_t * data2;
+  uint32_t entryOffset;
+  int32_t index;
+  int32_t innerIndex;
+  int32_t localVar_38;
+  uint32_t localVar_30;
+  int32_t localVar_2c;
 
-  uVal2 = Resource_Load(arg1,0);
-  iVal3 = Iff_Parse(uVal2);
-  if (iVal3 == 0) {
-    Warning_Show(string_File_s_is_not_IFF_file_005485fc,arg1);
-    return;
+  form = Resource_Load(name,0);
+  intValue3 = Iff_Parse(form);
+  if (intValue3 == 0) {
+    Warning_Show(string_File_s_is_not_IFF_file_005485fc,name);
+    return 0;
   }
-  iVal4 = Iff_FindForm(iVal3,0x424f424a);
-  if (iVal4 == 0) {
-    Warning_Show(string_IFF_File_s_is_not_of_correct_ty_005485d8,arg1);
-    return;
+  form2 = Iff_FindForm(intValue3,0x424f424a);
+  if (form2 == 0) {
+    Warning_Show(string_IFF_File_s_is_not_of_correct_ty_005485d8,name);
+    return 0;
   }
-  uVal2 = Iff_FindForm(iVal4,0x424f4248);
-  uVal5 = Iff_FindChunk(uVal2,0x424f5348);
-  ptrVal6 = (int32_t *)Iff_GetData(uVal5);
-  iVal4 = *ptrVal6;
-  uVal1 = ptrVal6[1];
-  if ((int32_t)uVal1 < 1) {
-    Iff_FindNextForm(uVal2,0x424f4248);
+  form = Iff_FindForm(form2,0x424f4248);
+  chunk = Iff_FindChunk(form,0x424f5348);
+  ptrVal6 = (int32_t *)Iff_GetData(chunk);
+  form2 = *ptrVal6;
+  uintValue1 = ptrVal6[1];
+  if ((int32_t)uintValue1 < 1) {
+    Iff_FindNextForm(form,0x424f4248);
   }
   else {
-    (&globalData_00a542f0)[iVal4 * 3] = uVal1;
-    uVal5 = Mem_Alloc(uVal1 * 4,4);
-    (&globalData_00a542f4)[iVal4 * 3] = uVal5;
-    uVal5 = Mem_Alloc(uVal1 * 0xc,4);
-    (&globalData_00a542f8)[iVal4 * 3] = uVal5;
-    uVal5 = Iff_FindChunk(uVal2,0x504c5354);
-    uVal7 = Iff_FindChunk(uVal2,0x544c5354);
-    uPtr8 = (uint32_t *)Iff_GetData(uVal5);
-    uPtr9 = (uint32_t *)(&globalData_00a542f4)[iVal4 * 3];
-    for (uVal10 = uVal1 & 0x3fffffff; uVal10 != 0; uVal10 = uVal10 - 1) {
-      *uPtr9 = *uPtr8;
-      uPtr8 = uPtr8 + 1;
-      uPtr9 = uPtr9 + 1;
+    (&globalData_00a542f0)[form2 * 3] = uintValue1;
+    chunk = Mem_Alloc(uintValue1 * 4,4);
+    (&globalData_00a542f4)[form2 * 3] = chunk;
+    chunk = Mem_Alloc(uintValue1 * 0xc,4);
+    (&globalData_00a542f8)[form2 * 3] = chunk;
+    chunk = Iff_FindChunk(form,0x504c5354);
+    chunk2 = Iff_FindChunk(form,0x544c5354);
+    data = (uint32_t *)Iff_GetData(chunk);
+    data2 = (uint32_t *)(&globalData_00a542f4)[form2 * 3];
+    for (entryOffset = uintValue1 & 0x3fffffff; entryOffset != 0; entryOffset = entryOffset - 1) {
+      *data2 = *data;
+      data = data + 1;
+      data2 = data2 + 1;
     }
-    for (iVal11 = 0; iVal11 != 0; iVal11 = iVal11 + -1) {
-      *(uint8_t *)uPtr9 = *(uint8_t *)uPtr8;
-      uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
-      uPtr9 = (uint32_t *)((int32_t)uPtr9 + 1);
+    for (index = 0; index != 0; index = index + -1) {
+      *(uint8_t *)data2 = *(uint8_t *)data;
+      data = (uint32_t *)((int32_t)data + 1);
+      data2 = (uint32_t *)((int32_t)data2 + 1);
     }
-    uPtr8 = (uint32_t *)Iff_GetData(uVal7);
-    uPtr9 = (uint32_t *)(&globalData_00a542f8)[iVal4 * 3];
-    for (uVal10 = uVal1 * 0xc >> 2; uVal10 != 0; uVal10 = uVal10 - 1) {
-      *uPtr9 = *uPtr8;
-      uPtr8 = uPtr8 + 1;
-      uPtr9 = uPtr9 + 1;
+    data = (uint32_t *)Iff_GetData(chunk2);
+    data2 = (uint32_t *)(&globalData_00a542f8)[form2 * 3];
+    for (entryOffset = uintValue1 * 0xc >> 2; entryOffset != 0; entryOffset = entryOffset - 1) {
+      *data2 = *data;
+      data = data + 1;
+      data2 = data2 + 1;
     }
-    for (iVal11 = 0; iVal11 != 0; iVal11 = iVal11 + -1) {
-      *(uint8_t *)uPtr9 = *(uint8_t *)uPtr8;
-      uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
-      uPtr9 = (uint32_t *)((int32_t)uPtr9 + 1);
+    for (index = 0; index != 0; index = index + -1) {
+      *(uint8_t *)data2 = *(uint8_t *)data;
+      data = (uint32_t *)((int32_t)data + 1);
+      data2 = (uint32_t *)((int32_t)data2 + 1);
     }
-    uVal2 = Iff_FindNextForm(uVal2,0x424f414c);
-    Iff_FindNextForm(uVal2,0x424f4248);
-    uVal2 = Iff_FindChunk(uVal2,0x42414c48);
-    ptrVal6 = (int32_t *)Iff_GetData(uVal2);
-    local_2c = *ptrVal6;
-    uVal10 = ptrVal6[1];
-    (&globalData_00a53914)[iVal4 * 10] = uVal10;
-    uVal5 = Mem_Alloc(uVal10 * 0x14,4);
-    (&globalData_00a538f0)[iVal4 * 10] = uVal5;
-    uPtr8 = (uint32_t *)Mem_Alloc(uVal10 << 2,4);
-    (&globalData_00a538f4)[iVal4 * 10] = uPtr8;
-    for (uVal10 = uVal10 & 0x3fffffff; uVal10 != 0; uVal10 = uVal10 - 1) {
-      *uPtr8 = 0;
-      uPtr8 = uPtr8 + 1;
+    form = Iff_FindNextForm(form,0x424f414c);
+    Iff_FindNextForm(form,0x424f4248);
+    form = Iff_FindChunk(form,0x42414c48);
+    ptrVal6 = (int32_t *)Iff_GetData(form);
+    localVar_2c = *ptrVal6;
+    entryOffset = ptrVal6[1];
+    (&globalData_00a53914)[form2 * 10] = entryOffset;
+    chunk = Mem_Alloc(entryOffset * 0x14,4);
+    (&globalData_00a538f0)[form2 * 10] = chunk;
+    data = (uint32_t *)Mem_Alloc(entryOffset << 2,4);
+    (&globalData_00a538f4)[form2 * 10] = data;
+    for (entryOffset = entryOffset & 0x3fffffff; entryOffset != 0; entryOffset = entryOffset - 1) {
+      *data = 0;
+      data = data + 1;
     }
-    for (iVal11 = 0; iVal11 != 0; iVal11 = iVal11 + -1) {
-      *(uint8_t *)uPtr8 = 0;
-      uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
+    for (index = 0; index != 0; index = index + -1) {
+      *(uint8_t *)data = 0;
+      data = (uint32_t *)((int32_t)data + 1);
     }
-    if (0 < local_2c) {
+    if (0 < localVar_2c) {
       do {
-        uVal2 = Iff_FindNextForm(uVal2,0x424f414e);
-        uVal5 = Iff_FindChunk(uVal2,0x424f4148);
-        uPtr8 = (uint32_t *)Iff_GetData(uVal5);
-        uVal5 = *uPtr8;
-        uVal7 = uPtr8[1];
-        iVal11 = uPtr8[2];
-        *(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) =
-             (&globalData_00a538f0)[iVal4 * 10] + iVal11 * 0x14;
-        **(uint32_t **)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) = uVal5;
-        *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 4) = uVal7;
-        uVal5 = Mem_Alloc(8,4);
-        *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 8) = uVal5;
-        uVal5 = Mem_Alloc(uVal1 << 4,4);
-        *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0xc) = uVal5;
-        *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0x10) = 0;
-        uVal5 = Iff_FindChunk(uVal2,0x424f5448);
-        ptrVal6 = (int32_t *)Iff_GetData(uVal5);
-        iVal12 = *ptrVal6;
-        **(int32_t **)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 8) = iVal12;
-        if (0 < iVal12) {
-          uVal5 = Iff_FindChunk(uVal2,0x424f5444);
-          if (iVal12 < 2) {
-            uVal10 = iVal12 << 4;
-            uVal7 = Mem_Alloc(uVal10,4);
-            *(uint32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 8) + 4) =
-                 uVal7;
-            uPtr9 = (uint32_t *)Iff_GetData(uVal5);
-            uPtr8 = *(uint32_t **)
-                      (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 8) + 4);
+        form = Iff_FindNextForm(form,0x424f414e);
+        chunk = Iff_FindChunk(form,0x424f4148);
+        data = (uint32_t *)Iff_GetData(chunk);
+        chunk = *data;
+        chunk2 = data[1];
+        index = data[2];
+        *(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) =
+             (&globalData_00a538f0)[form2 * 10] + index * 0x14;
+        **(uint32_t **)((&globalData_00a538f4)[form2 * 10] + index * 4) = chunk;
+        *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 4) = chunk2;
+        chunk = Mem_Alloc(8,4);
+        *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 8) = chunk;
+        chunk = Mem_Alloc(uintValue1 << 4,4);
+        *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0xc) = chunk;
+        *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0x10) = 0;
+        chunk = Iff_FindChunk(form,0x424f5448);
+        ptrVal6 = (int32_t *)Iff_GetData(chunk);
+        innerIndex = *ptrVal6;
+        **(int32_t **)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 8) = innerIndex;
+        if (0 < innerIndex) {
+          chunk = Iff_FindChunk(form,0x424f5444);
+          if (innerIndex < 2) {
+            entryOffset = innerIndex << 4;
+            chunk2 = Mem_Alloc(entryOffset,4);
+            *(uint32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 8) + 4) =
+                 chunk2;
+            data2 = (uint32_t *)Iff_GetData(chunk);
+            data = *(uint32_t **)
+                      (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 8) + 4);
           }
           else {
-            uVal10 = iVal12 * 0x28;
-            uVal7 = Mem_Alloc(uVal10,4);
-            *(uint32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 8) + 4) =
-                 uVal7;
-            uPtr9 = (uint32_t *)Iff_GetData(uVal5);
-            uPtr8 = *(uint32_t **)
-                      (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 8) + 4);
+            entryOffset = innerIndex * 0x28;
+            chunk2 = Mem_Alloc(entryOffset,4);
+            *(uint32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 8) + 4) =
+                 chunk2;
+            data2 = (uint32_t *)Iff_GetData(chunk);
+            data = *(uint32_t **)
+                      (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 8) + 4);
           }
-          for (uVal10 = uVal10 >> 2; uVal10 != 0; uVal10 = uVal10 - 1) {
-            *uPtr8 = *uPtr9;
-            uPtr9 = uPtr9 + 1;
-            uPtr8 = uPtr8 + 1;
+          for (entryOffset = entryOffset >> 2; entryOffset != 0; entryOffset = entryOffset - 1) {
+            *data = *data2;
+            data2 = data2 + 1;
+            data = data + 1;
           }
-          for (iVal12 = 0; iVal12 != 0; iVal12 = iVal12 + -1) {
-            *(uint8_t *)uPtr8 = *(uint8_t *)uPtr9;
-            uPtr9 = (uint32_t *)((int32_t)uPtr9 + 1);
-            uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
+          for (innerIndex = 0; innerIndex != 0; innerIndex = innerIndex + -1) {
+            *(uint8_t *)data = *(uint8_t *)data2;
+            data2 = (uint32_t *)((int32_t)data2 + 1);
+            data = (uint32_t *)((int32_t)data + 1);
           }
         }
-        if (0 < (int32_t)uVal1) {
-          local_38 = 0;
-          local_30 = uVal1;
+        if (0 < (int32_t)uintValue1) {
+          localVar_38 = 0;
+          localVar_30 = uintValue1;
           do {
-            uVal5 = Iff_FindNextChunk(uVal5,0x424f5248);
-            ptrVal6 = (int32_t *)Iff_GetData(uVal5);
-            iVal12 = *ptrVal6;
-            *(int32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0xc) + local_38)
-                 = iVal12;
-            if (iVal12 < 2) {
-              uVal7 = Mem_Alloc(iVal12 * 0x14,4);
+            chunk = Iff_FindNextChunk(chunk,0x424f5248);
+            ptrVal6 = (int32_t *)Iff_GetData(chunk);
+            innerIndex = *ptrVal6;
+            *(int32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0xc) + localVar_38)
+                 = innerIndex;
+            if (innerIndex < 2) {
+              chunk2 = Mem_Alloc(innerIndex * 0x14,4);
               *(uint32_t *)
-               (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0xc) + 4 + local_38) =
-                   uVal7;
+               (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0xc) + 4 + localVar_38) =
+                   chunk2;
             }
             else {
-              uVal7 = Mem_Alloc(iVal12 * 0x34,4);
+              chunk2 = Mem_Alloc(innerIndex * 0x34,4);
               *(uint32_t *)
-               (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0xc) + 4 + local_38) =
-                   uVal7;
+               (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0xc) + 4 + localVar_38) =
+                   chunk2;
             }
             *(uint32_t *)
-             (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0xc) + 8 + local_38) = 0
+             (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0xc) + 8 + localVar_38) = 0
             ;
             *(uint32_t *)
-             (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0xc) + 0xc + local_38) =
+             (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0xc) + 0xc + localVar_38) =
                  0;
-            uVal5 = Iff_FindNextChunk(uVal5,0x424f5244);
-            if (iVal12 < 2) {
-              uPtr8 = (uint32_t *)Iff_GetData(uVal5);
-              uPtr9 = *(uint32_t **)
-                        (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0xc) + 4 +
-                        local_38);
-              for (uVal10 = (uint32_t)(iVal12 * 0x14) >> 2; uVal10 != 0; uVal10 = uVal10 - 1) {
-                *uPtr9 = *uPtr8;
-                uPtr8 = uPtr8 + 1;
-                uPtr9 = uPtr9 + 1;
+            chunk = Iff_FindNextChunk(chunk,0x424f5244);
+            if (innerIndex < 2) {
+              data = (uint32_t *)Iff_GetData(chunk);
+              data2 = *(uint32_t **)
+                        (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0xc) + 4 +
+                        localVar_38);
+              for (entryOffset = (uint32_t)(innerIndex * 0x14) >> 2; entryOffset != 0; entryOffset = entryOffset - 1) {
+                *data2 = *data;
+                data = data + 1;
+                data2 = data2 + 1;
               }
             }
             else {
-              uPtr8 = (uint32_t *)Iff_GetData(uVal5);
-              uPtr9 = *(uint32_t **)
-                        (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0xc) + 4 +
-                        local_38);
-              for (uVal10 = (uint32_t)(iVal12 * 0x34) >> 2; uVal10 != 0; uVal10 = uVal10 - 1) {
-                *uPtr9 = *uPtr8;
-                uPtr8 = uPtr8 + 1;
-                uPtr9 = uPtr9 + 1;
+              data = (uint32_t *)Iff_GetData(chunk);
+              data2 = *(uint32_t **)
+                        (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0xc) + 4 +
+                        localVar_38);
+              for (entryOffset = (uint32_t)(innerIndex * 0x34) >> 2; entryOffset != 0; entryOffset = entryOffset - 1) {
+                *data2 = *data;
+                data = data + 1;
+                data2 = data2 + 1;
               }
             }
-            local_38 = local_38 + 0x10;
-            for (iVal12 = 0; iVal12 != 0; iVal12 = iVal12 + -1) {
-              *(uint8_t *)uPtr9 = *(uint8_t *)uPtr8;
-              uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
-              uPtr9 = (uint32_t *)((int32_t)uPtr9 + 1);
+            localVar_38 = localVar_38 + 0x10;
+            for (innerIndex = 0; innerIndex != 0; innerIndex = innerIndex + -1) {
+              *(uint8_t *)data2 = *(uint8_t *)data;
+              data = (uint32_t *)((int32_t)data + 1);
+              data2 = (uint32_t *)((int32_t)data2 + 1);
             }
-            local_30 = local_30 - 1;
-          } while (local_30 != 0);
+            localVar_30 = localVar_30 - 1;
+          } while (localVar_30 != 0);
         }
-        uVal5 = Iff_FindChunk(uVal2,0x424f4548);
-        ptrVal6 = (int32_t *)Iff_GetData(uVal5);
-        iVal12 = *ptrVal6;
-        if (0 < iVal12) {
-          uVal5 = Mem_Alloc(8,4);
-          *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0x10) = uVal5;
-          **(int32_t **)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0x10) = iVal12;
-          uVal5 = Mem_Alloc(iVal12 * 0x18,4);
-          *(uint32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0x10) + 4) =
-               uVal5;
-          uVal5 = Iff_FindChunk(uVal2,0x424f4544);
-          uPtr8 = (uint32_t *)Iff_GetData(uVal5);
-          uPtr9 = *(uint32_t **)
-                    (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[iVal4 * 10] + iVal11 * 4) + 0x10) + 4);
-          for (uVal10 = (uint32_t)(iVal12 * 0x18) >> 2; uVal10 != 0; uVal10 = uVal10 - 1) {
-            *uPtr9 = *uPtr8;
-            uPtr8 = uPtr8 + 1;
-            uPtr9 = uPtr9 + 1;
+        chunk = Iff_FindChunk(form,0x424f4548);
+        ptrVal6 = (int32_t *)Iff_GetData(chunk);
+        innerIndex = *ptrVal6;
+        if (0 < innerIndex) {
+          chunk = Mem_Alloc(8,4);
+          *(uint32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0x10) = chunk;
+          **(int32_t **)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0x10) = innerIndex;
+          chunk = Mem_Alloc(innerIndex * 0x18,4);
+          *(uint32_t *)(*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0x10) + 4) =
+               chunk;
+          chunk = Iff_FindChunk(form,0x424f4544);
+          data = (uint32_t *)Iff_GetData(chunk);
+          data2 = *(uint32_t **)
+                    (*(int32_t *)(*(int32_t *)((&globalData_00a538f4)[form2 * 10] + index * 4) + 0x10) + 4);
+          for (entryOffset = (uint32_t)(innerIndex * 0x18) >> 2; entryOffset != 0; entryOffset = entryOffset - 1) {
+            *data2 = *data;
+            data = data + 1;
+            data2 = data2 + 1;
           }
-          for (iVal11 = 0; iVal11 != 0; iVal11 = iVal11 + -1) {
-            *(uint8_t *)uPtr9 = *(uint8_t *)uPtr8;
-            uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
-            uPtr9 = (uint32_t *)((int32_t)uPtr9 + 1);
+          for (index = 0; index != 0; index = index + -1) {
+            *(uint8_t *)data2 = *(uint8_t *)data;
+            data = (uint32_t *)((int32_t)data + 1);
+            data2 = (uint32_t *)((int32_t)data2 + 1);
           }
         }
-        local_2c = local_2c + -1;
-      } while (local_2c != 0);
+        localVar_2c = localVar_2c + -1;
+      } while (localVar_2c != 0);
     }
   }
-  Anim_PrepareSlerps(iVal4);
-  Iff_Free(iVal3);
-  Resource_Unload(arg1);
-  return;
+  Anim_PrepareSlerps(form2);
+  Iff_Free(intValue3);
+  Resource_Unload(name);
+  return 0;
 }

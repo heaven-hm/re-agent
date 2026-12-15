@@ -3,7 +3,7 @@
  *
  * Name      : D3DQVertex_Strip
  * Module    : core
- * Signature : uint32_t D3DQVertex_Strip(int32_t *arg1)
+ * Signature : uint32_t D3DQVertex_Strip(int32_t * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,51 +15,51 @@
  */
 #include "core.h"
 
-uint32_t D3DQVertex_Strip(int32_t *arg1)
+uint32_t D3DQVertex_Strip(int32_t * text)
 {
-  float * fPtr1;
-  float * fPtr2;
-  float fVal3;
-  float fVal4;
-  uint8_t bVal5;
-  int32_t iVal6;
-  float * fPtr7;
+  float * floatPtr1;
+  float * floatPtr2;
+  float floatValue3;
+  float floatValue4;
+  uint8_t byteValue5;
+  int32_t intValue6;
+  float * floatPtr7;
 
-  bVal5 = 0;
-  iVal6 = arg1[3];
-  if (0 < iVal6) {
-    fPtr7 = (float *)arg1[4];
+  byteValue5 = 0;
+  intValue6 = text[3];
+  if (0 < intValue6) {
+    floatPtr7 = (float *)text[4];
     do {
-      fVal3 = *fPtr7;
-      fPtr1 = fPtr7 + 1;
-      fVal4 = *fPtr7;
-      fPtr2 = fPtr7 + 1;
-      fPtr7 = fPtr7 + 9;
-      bVal5 = bVal5 | (((globalData_00bcabdc + 1.0 < *fPtr2) * '\x02' | globalData_00bcabd8 + 1.0 < fVal4) << 1 |
-                      *fPtr1 < globalData_00bcabd4) << 1 | fVal3 < globalData_00bcabd0;
-      iVal6 = iVal6 + -1;
-    } while (iVal6 != 0);
+      floatValue3 = *floatPtr7;
+      floatPtr1 = floatPtr7 + 1;
+      floatValue4 = *floatPtr7;
+      floatPtr2 = floatPtr7 + 1;
+      floatPtr7 = floatPtr7 + 9;
+      byteValue5 = byteValue5 | (((globalData_00bcabdc + 1.0 < *floatPtr2) * '\x02' | globalData_00bcabd8 + 1.0 < floatValue4) << 1 |
+                      *floatPtr1 < globalData_00bcabd4) << 1 | floatValue3 < globalData_00bcabd0;
+      intValue6 = intValue6 + -1;
+    } while (intValue6 != 0);
   }
-  if (*arg1 == 0) {
-    if (arg1[3] < 3) {
-      if (bVal5 != 0) {
-        if ((arg1[1] & 0x60000U) == 0) {
-          *(uint32_t *)(arg1[4] + 8) = 0x3f800000;
-          *(uint32_t *)(arg1[4] + 0x2c) = 0x3f800000;
+  if (*text == 0) {
+    if (text[3] < 3) {
+      if (byteValue5 != 0) {
+        if ((text[1] & 0x60000U) == 0) {
+          *(uint32_t *)(text[4] + 8) = 0x3f800000;
+          *(uint32_t *)(text[4] + 0x2c) = 0x3f800000;
         }
-        D3DQVertex_ClipRect(arg1);
-        return;
+        D3DQVertex_ClipRect(text);
+        return 0;
       }
     }
-    else if (bVal5 != 0) {
-      D3DQVertex_ClipStrip(arg1);
-      return;
+    else if (byteValue5 != 0) {
+      D3DQVertex_ClipStrip(text);
+      return 0;
     }
   }
-  else if (bVal5 != 0) {
-    D3DQVertex_ClipLines(arg1);
-    return;
+  else if (byteValue5 != 0) {
+    D3DQVertex_ClipLines(text);
+    return 0;
   }
-  D3DQVertex_Emit(arg1);
-  return;
+  D3DQVertex_Emit(text);
+  return 0;
 }

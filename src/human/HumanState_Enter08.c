@@ -3,7 +3,7 @@
  *
  * Name      : HumanState_Enter08
  * Module    : human
- * Signature : uint32_t HumanState_Enter08(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanState_Enter08(int32_t stateMachine, int32_t param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "human.h"
 
-uint32_t HumanState_Enter08(int32_t arg1, int32_t arg2)
+uint32_t HumanState_Enter08(int32_t stateMachine, int32_t param)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
+  uint32_t uintValue1;
+  uint32_t uintValue2;
 
-  *(uint8_t *)(arg2 + 0x33d) = 0;
-  Anim_GetPhase(arg2 + 0x68,0);
-  if (*(int32_t *)(arg1 + 0xc) == 0x1c) {
-    uVal1 = *(uint32_t *)(arg1 + 0x10);
-    uVal2 = 0;
+  *(uint8_t *)(param + 0x33d) = 0;
+  Anim_GetPhase(param + 0x68,0);
+  if (*(int32_t *)(stateMachine + 0xc) == 0x1c) {
+    uintValue1 = *(uint32_t *)(stateMachine + 0x10);
+    uintValue2 = 0;
   }
   else {
-    uVal1 = *(uint32_t *)(arg1 + 0x10);
-    uVal2 = 0x3e4ccccd;
+    uintValue1 = *(uint32_t *)(stateMachine + 0x10);
+    uintValue2 = 0x3e4ccccd;
   }
-  Human_PlayAnimSlot(arg2,uVal1,uVal2);
-  HumanPlayer_RequestWeaponAnim(arg2,3);
-  *(CodePointer **)(arg1 + 0x14) = HumanState_Update08;
-  return;
+  Human_PlayAnimSlot(param,uintValue1,uintValue2);
+  HumanPlayer_RequestWeaponAnim(param,3);
+  *(CodePointer **)(stateMachine + 0x14) = HumanState_Update08;
+  return 0;
 }

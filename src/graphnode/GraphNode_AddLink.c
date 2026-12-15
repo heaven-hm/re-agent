@@ -3,7 +3,7 @@
  *
  * Name      : GraphNode_AddLink
  * Module    : graphnode
- * Signature : uint32_t GraphNode_AddLink(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t GraphNode_AddLink(int32_t node, uint32_t link)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "graphnode.h"
 
-uint32_t GraphNode_AddLink(int32_t arg1, uint32_t arg2)
+uint32_t GraphNode_AddLink(int32_t node, uint32_t link)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
 
-  iVal1 = 0;
-  ptrVal2 = (int32_t *)(arg1 + 0x13c);
+  intValue1 = 0;
+  ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)((node + 0x13c))));
   do {
     if (*ptrVal2 == 0) {
-      *(uint32_t *)(arg1 + 0x13c + iVal1 * 4) = arg2;
-      return;
+      *((uint32_t *)igi_ptr((uintptr_t)((node + 0x13c + intValue1 * 4)))) = link;
+      return 0;
     }
-    iVal1 = iVal1 + 1;
+    intValue1 = intValue1 + 1;
     ptrVal2 = ptrVal2 + 1;
-  } while (iVal1 < 0x40);
+  } while (intValue1 < 0x40);
   Warning_Show(string_GRAPHNODE_LINKLIMIT_REACHED_0054e3c8);
-  return;
+  return 0;
 }

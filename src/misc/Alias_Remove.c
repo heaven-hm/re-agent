@@ -3,7 +3,7 @@
  *
  * Name      : Alias_Remove
  * Module    : misc
- * Signature : uint32_t Alias_Remove(uint8_t *arg1)
+ * Signature : uint32_t Alias_Remove(uint8_t * name)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,48 +15,48 @@
  */
 #include "misc.h"
 
-uint32_t Alias_Remove(uint8_t *arg1)
+uint32_t Alias_Remove(uint8_t * name)
 {
-  uint8_t bVal1;
-  uint8_t * bPtr2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint8_t * bPtr5;
-  uint8_t * bPtr6;
-  bool bVal7;
+  uint8_t byteValue1;
+  uint8_t * bytePtr2;
+  int32_t intValue3;
+  int32_t intValue4;
+  uint8_t * bytePtr5;
+  uint8_t * bytePtr6;
+  bool byteValue7;
 
-  iVal4 = 0;
-  bPtr6 = &globalData_00942330;
+  intValue4 = 0;
+  bytePtr6 = &globalData_00942330;
   do {
-    if (*(int32_t *)(bPtr6 + 0x90) != 0) {
-      bPtr2 = bPtr6;
-      bPtr5 = arg1;
+    if (*(int32_t *)(bytePtr6 + 0x90) != 0) {
+      bytePtr2 = bytePtr6;
+      bytePtr5 = name;
       do {
-        bVal1 = *bPtr2;
-        bVal7 = bVal1 < *bPtr5;
-        if (bVal1 != *bPtr5) {
+        byteValue1 = *bytePtr2;
+        byteValue7 = byteValue1 < *bytePtr5;
+        if (byteValue1 != *bytePtr5) {
 label_004b13e1:
-          iVal3 = (1 - (uint32_t)bVal7) - (uint32_t)(bVal7 != 0);
+          intValue3 = (1 - (uint32_t)byteValue7) - (uint32_t)(byteValue7 != 0);
           goto label_004b13e6;
         }
-        if (bVal1 == 0) break;
-        bVal1 = bPtr2[1];
-        bVal7 = bVal1 < bPtr5[1];
-        if (bVal1 != bPtr5[1]) goto label_004b13e1;
-        bPtr2 = bPtr2 + 2;
-        bPtr5 = bPtr5 + 2;
-      } while (bVal1 != 0);
-      iVal3 = 0;
+        if (byteValue1 == 0) break;
+        byteValue1 = bytePtr2[1];
+        byteValue7 = byteValue1 < bytePtr5[1];
+        if (byteValue1 != bytePtr5[1]) goto label_004b13e1;
+        bytePtr2 = bytePtr2 + 2;
+        bytePtr5 = bytePtr5 + 2;
+      } while (byteValue1 != 0);
+      intValue3 = 0;
 label_004b13e6:
-      if (iVal3 == 0) {
-        (&globalData_009423c0)[iVal4 * 0x25] = 0;
-        return;
+      if (intValue3 == 0) {
+        (&globalData_009423c0)[intValue4 * 0x25] = 0;
+        return 0;
       }
     }
-    bPtr6 = bPtr6 + 0x94;
-    iVal4 = iVal4 + 1;
-    if (0x9435af < (int32_t)bPtr6) {
-      return;
+    bytePtr6 = bytePtr6 + 0x94;
+    intValue4 = intValue4 + 1;
+    if (0x9435af < (int32_t)bytePtr6) {
+      return 0;
     }
   } while( true );
 }

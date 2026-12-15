@@ -24,5 +24,5 @@ uint32_t FlatWater_Close(void)
   QTaskList_Free(globalData_00ba201c);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00ba2018) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00ba2020) & 0xFFFFULL))));
-  return;
+  return 0;
 }

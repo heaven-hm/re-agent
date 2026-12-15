@@ -3,7 +3,7 @@
  *
  * Name      : SCameraLens_ParamsChanged
  * Module    : scameralens
- * Signature : uint32_t SCameraLens_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t SCameraLens_ParamsChanged(int32_t length)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,78 +15,78 @@
  */
 #include "scameralens.h"
 
-uint32_t SCameraLens_ParamsChanged(int32_t arg1)
+uint32_t SCameraLens_ParamsChanged(int32_t length)
 {
-  float fVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  double * dPtr5;
-  uint32_t * uPtr6;
-  uint32_t * uPtr7;
-  long double fVal8;
-  double stackD_18;
-  double stackD_10;
-  double stackD_8;
+  float floatValue1;
+  int32_t intValue2;
+  int32_t find;
+  uint32_t position;
+  double * doublePtr5;
+  uint32_t * uintPtr6;
+  uint32_t * uintPtr7;
+  long double radius;
+  double stackDouble_18;
+  double stackDouble_10;
+  double stackDouble_8;
 
-  iVal2 = *(int32_t *)(arg1 + 0x25d0);
-  iVal3 = VirModel_Find(iVal2 + 0x128);
-  if (iVal3 != 0) {
-    RigidDynCubeObj_SetModel(arg1,iVal3);
+  intValue2 = *(int32_t *)(length + 0x25d0);
+  find = VirModel_Find(intValue2 + 0x128);
+  if (find != 0) {
+    RigidDynCubeObj_SetModel(length,find);
   }
-  Model_GetPoint(&stackD_18,*(uint32_t *)(arg1 + 0x25d0),0);
-  stackD_18 = stackD_18 + *(double *)(iVal2 + 0x20);
-  stackD_10 = stackD_10 + *(double *)(iVal2 + 0x28);
-  stackD_8 = stackD_8 + *(double *)(iVal2 + 0x30);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  Model_GetPoint(&stackDouble_18,*(uint32_t *)(length + 0x25d0),0);
+  stackDouble_18 = stackDouble_18 + *(double *)(intValue2 + 0x20);
+  stackDouble_10 = stackDouble_10 + *(double *)(intValue2 + 0x28);
+  stackDouble_8 = stackDouble_8 + *(double *)(intValue2 + 0x30);
+  if (*(float *)(length + 0x9c) <= *(float *)(length + 0xa0)) {
+    floatValue1 = *(float *)(length + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(length + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(length + 0x98) <= floatValue1) {
+    if (*(float *)(length + 0x9c) <= *(float *)(length + 0xa0)) {
+      floatValue1 = *(float *)(length + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(length + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(length + 0x98);
   }
-  fVal8 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(length + 0x6c));
   DynCube_Move
-            (*(uint32_t *)(arg1 + 0x68),arg1,&stackD_18,(float)(fVal8 * (long double)fVal1));
-  uVal4 = DynCubeObj_GetPosition(arg1);
-  Sector_MoveObject(*(uint32_t *)(arg1 + 0x68),arg1,uVal4);
-  uVal4 = *(uint32_t *)(iVal2 + 0x120);
-  *(uint32_t *)(arg1 + 0xf0) = uVal4;
+            (*(uint32_t *)(length + 0x68),length,&stackDouble_18,(float)(radius * (long double)floatValue1));
+  position = DynCubeObj_GetPosition(length);
+  Sector_MoveObject(*(uint32_t *)(length + 0x68),length,position);
+  position = *(uint32_t *)(intValue2 + 0x120);
+  *(uint32_t *)(length + 0xf0) = position;
   Matrix_SetEuler
-            ((uint32_t *)(arg1 + 0x70),uVal4,0,
-             *(float *)(iVal2 + 0x108) + *(float *)(iVal2 + 0x124));
-  Model_GetPoint(&stackD_18,arg1,1);
-  stackD_18 = stackD_18 + *(double *)(arg1 + 0x20);
-  stackD_10 = stackD_10 + *(double *)(arg1 + 0x28);
-  stackD_8 = stackD_8 + *(double *)(arg1 + 0x30);
-  dPtr5 = &stackD_18;
-  uPtr6 = (uint32_t *)(arg1 + 0x110);
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr6 = *(uint32_t *)dPtr5;
-    dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
-    uPtr6 = uPtr6 + 1;
+            ((uint32_t *)(length + 0x70),position,0,
+             *(float *)(intValue2 + 0x108) + *(float *)(intValue2 + 0x124));
+  Model_GetPoint(&stackDouble_18,length,1);
+  stackDouble_18 = stackDouble_18 + *(double *)(length + 0x20);
+  stackDouble_10 = stackDouble_10 + *(double *)(length + 0x28);
+  stackDouble_8 = stackDouble_8 + *(double *)(length + 0x30);
+  doublePtr5 = &stackDouble_18;
+  uintPtr6 = (uint32_t *)(length + 0x110);
+  for (find = 6; find != 0; find = find + -1) {
+    *uintPtr6 = *(uint32_t *)doublePtr5;
+    doublePtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr5 + 4));
+    uintPtr6 = uintPtr6 + 1;
   }
-  uPtr6 = (uint32_t *)(arg1 + 0x70);
-  uPtr7 = (uint32_t *)(arg1 + 0x128);
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr7 = *uPtr6;
-    uPtr6 = uPtr6 + 1;
-    uPtr7 = uPtr7 + 1;
+  uintPtr6 = (uint32_t *)(length + 0x70);
+  uintPtr7 = (uint32_t *)(length + 0x128);
+  for (find = 10; find != 0; find = find + -1) {
+    *uintPtr7 = *uintPtr6;
+    uintPtr6 = uintPtr6 + 1;
+    uintPtr7 = uintPtr7 + 1;
   }
-  *(double *)(arg1 + 0x150) = (double)((float)((int32_t)*(int16_t *)(iVal2 + 0x154) / 2) * 0.017453292)
+  *(double *)(length + 0x150) = (double)((float)((int32_t)*(int16_t *)(intValue2 + 0x154) / 2) * 0.017453292)
   ;
-  *(double *)(arg1 + 0x158) = (double)((float)((int32_t)*(int16_t *)(iVal2 + 0x156) / 2) * 0.017453292)
+  *(double *)(length + 0x158) = (double)((float)((int32_t)*(int16_t *)(intValue2 + 0x156) / 2) * 0.017453292)
   ;
-  *(double *)(arg1 + 0x160) = (double)(*(float *)(iVal2 + 0x158) * 4096.0);
-  return;
+  *(double *)(length + 0x160) = (double)(*(float *)(intValue2 + 0x158) * 4096.0);
+  return 0;
 }

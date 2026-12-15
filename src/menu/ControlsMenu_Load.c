@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_Load
  * Module    : menu
- * Signature : uint32_t ControlsMenu_Load(int32_t arg1)
+ * Signature : uint32_t ControlsMenu_Load(int32_t cameraMode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_Load(int32_t arg1)
+uint32_t ControlsMenu_Load(int32_t cameraMode)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  uint32_t uVal6;
-  uint32_t uVal7;
-  int32_t iVal8;
-  uint32_t * uPtr9;
-  int32_t iVal10;
-  uint32_t * uPtr11;
+  int32_t keys;
+  int32_t actionCount;
+  int32_t binding;
+  uint32_t key;
+  uint32_t string;
+  uint32_t uintValue7;
+  int32_t loadEvent;
+  uint32_t * uintPtr9;
+  int32_t intValue10;
+  uint32_t * uintPtr11;
 
-  iVal2 = Profile_GetKeys();
-  iVal3 = Config_GetActionCount();
-  iVal8 = arg1;
-  iVal10 = 0;
-  if (0 < iVal3) {
-    uPtr9 = (uint32_t *)(arg1 + 0x54);
+  keys = Profile_GetKeys();
+  actionCount = Config_GetActionCount();
+  loadEvent = cameraMode;
+  intValue10 = 0;
+  if (0 < actionCount) {
+    uintPtr9 = (uint32_t *)(cameraMode + 0x54);
     do {
-      iVal4 = ControlsMenu_FindBinding(iVal10);
-      uVal5 = ControlsMenu_FindKey
-                        (*(uint32_t *)(iVal2 + iVal4 * 0xc + 4),
-                         *(uint32_t *)(iVal2 + 8 + iVal4 * 0xc));
-      Config_GetAction(iVal10,0,&arg1);
-      uVal6 = MenuManager_GetString(*(uint32_t *)(iVal8 + 0x44),arg1);
-      Text_SetString(*uPtr9,uVal6);
-      ControlsMenu_SetBinding(iVal8,iVal10,uVal5);
-      iVal10 = iVal10 + 1;
-      uPtr9 = uPtr9 + 1;
-    } while (iVal10 < iVal3);
+      binding = ControlsMenu_FindBinding(intValue10);
+      key = ControlsMenu_FindKey
+                        (*(uint32_t *)(keys + binding * 0xc + 4),
+                         *(uint32_t *)(keys + 8 + binding * 0xc));
+      Config_GetAction(intValue10,0,&cameraMode);
+      string = MenuManager_GetString(*(uint32_t *)(loadEvent + 0x44),cameraMode);
+      Text_SetString(*uintPtr9,string);
+      ControlsMenu_SetBinding(loadEvent,intValue10,key);
+      intValue10 = intValue10 + 1;
+      uintPtr9 = uintPtr9 + 1;
+    } while (intValue10 < actionCount);
   }
-  uPtr11 = *(uint32_t **)(iVal8 + 8);
-  if ((*uPtr11 != 0) && (uPtr11 != (uint32_t *)0x0)) {
+  uintPtr11 = *(uint32_t **)(loadEvent + 8);
+  if ((*uintPtr11 != 0) && (uintPtr11 != (uint32_t *)0x0)) {
     do {
-      ptrVal1 = (int32_t *)*uPtr11;
+      ptrVal1 = (int32_t *)*uintPtr11;
       if (ptrVal1 == (int32_t *)0x0) {
-        uVal7 = 0;
+        uintValue7 = 0;
       }
       else {
-        uVal7 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        uintValue7 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal7;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue7;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      iVal8 = MenuWindow_GetLoadEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[iVal8 * 0x180 + (uint32_t)(uint16_t)uPtr11[7]] != (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[iVal8 * 0x180 + (uint32_t)(uint16_t)uPtr11[7]])(uPtr11);
+      loadEvent = MenuWindow_GetLoadEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[loadEvent * 0x180 + (uint32_t)(uint16_t)uintPtr11[7]] != (CodePointer *)0x0) {
+        (*(CodePointer *)(&globalData_00a96ae0)[loadEvent * 0x180 + (uint32_t)(uint16_t)uintPtr11[7]])(uintPtr11);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr11 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr11 != (uint32_t *)0x0);
+      uintPtr11 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr11 != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

@@ -21,5 +21,5 @@ uint32_t GenericPickup_Close(void)
 
   QTaskList_Free(globalData_005be2d4);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be2d0) & 0xFFFFULL))));
-  return;
+  return 0;
 }

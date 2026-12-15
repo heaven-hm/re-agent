@@ -18,5 +18,5 @@
 uint32_t ComputerLimit_Delete(void)
 {
   globalData_005bdc68 = 0;
-  return;
+  return 0;
 }

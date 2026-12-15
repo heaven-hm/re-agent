@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_CollectItems
  * Module    : menu
- * Signature : uint32_t MenuManager_CollectItems(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t MenuManager_CollectItems(int32_t minimap, uint32_t root)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_CollectItems(int32_t arg1, uint32_t arg2)
+uint32_t MenuManager_CollectItems(int32_t minimap, uint32_t root)
 {
-  *(uint32_t *)(arg1 + 0xc0) = 0;
-  *(uint32_t *)(arg1 + 0x3c) = 0;
-  *(uint32_t *)(arg1 + 0xbc) = 0;
-  *(uint8_t *)(arg1 + 0x26c2) = 1;
-  if (*(int32_t *)(arg1 + 0x30) != 0) {
-    MenuManager_AddItems(arg1,arg2);
+  *(uint32_t *)(minimap + 0xc0) = 0;
+  *(uint32_t *)(minimap + 0x3c) = 0;
+  *(uint32_t *)(minimap + 0xbc) = 0;
+  *(uint8_t *)(minimap + 0x26c2) = 1;
+  if (*(int32_t *)(minimap + 0x30) != 0) {
+    MenuManager_AddItems(minimap,root);
   }
-  MenuManager_SetFocus(arg1,0);
-  return;
+  MenuManager_SetFocus(minimap,0);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004ADA58
  * Module    : unknown
- * Signature : uint32_t Unresolved_004ADA58(uint32_t arg1, uint32_t arg2, uint32_t *arg3)
+ * Signature : uint32_t Unresolved_004ADA58(uint32_t param1, uint32_t param2, uint32_t * param3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004ADA58(uint32_t arg1, uint32_t arg2, uint32_t *arg3)
+uint32_t Unresolved_004ADA58(uint32_t param1, uint32_t param2, uint32_t * param3)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
+  uint32_t uintValue1;
+  uint32_t uintValue2;
 
-  uVal2 = 0;
-  uVal1 = arg1 + arg2;
-  if ((uVal1 < arg1) || (uVal1 < arg2)) {
-    uVal2 = 1;
+  uintValue2 = 0;
+  uintValue1 = param1 + param2;
+  if ((uintValue1 < param1) || (uintValue1 < param2)) {
+    uintValue2 = 1;
   }
-  *arg3 = uVal1;
-  return uVal2;
+  *param3 = uintValue1;
+  return uintValue2;
 }

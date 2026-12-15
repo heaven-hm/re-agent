@@ -25,5 +25,5 @@ uint32_t Explosion_Close(void)
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005c1156) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005c1168) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c1154) & 0xFFFFULL))));
-  return;
+  return 0;
 }

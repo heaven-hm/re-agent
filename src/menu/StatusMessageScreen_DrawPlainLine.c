@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_DrawPlainLine
  * Module    : menu
- * Signature : uint32_t StatusMessageScreen_DrawPlainLine(int32_t arg1, int32_t arg2, uint32_t arg3, double arg4)
+ * Signature : uint32_t StatusMessageScreen_DrawPlainLine(int32_t text, int32_t index, uint32_t coordX, double coordY)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessageScreen_DrawPlainLine(int32_t arg1, int32_t arg2, uint32_t arg3, double arg4)
+uint32_t StatusMessageScreen_DrawPlainLine(int32_t text, int32_t index, uint32_t coordX, double coordY)
 {
-  int32_t iVal1;
+  int32_t height;
   int32_t * ptrVal2;
-  int32_t iVal3;
+  int32_t intValue3;
 
-  iVal3 = 3;
-  ptrVal2 = (int32_t *)(arg1 + 0x30 + arg2 * 0x102c);
+  intValue3 = 3;
+  ptrVal2 = (int32_t *)(text + 0x30 + index * 0x102c);
   do {
-    *(uint32_t *)(*ptrVal2 + 4) = arg3;
-    *(float *)(*ptrVal2 + 8) = arg4;
+    *(uint32_t *)(*ptrVal2 + 4) = coordX;
+    *(float *)(*ptrVal2 + 8) = coordY;
     Text_DrawAlt(*ptrVal2);
-    iVal1 = Text_GetHeight(*ptrVal2);
+    height = Text_GetHeight(*ptrVal2);
     ptrVal2 = ptrVal2 + 1;
-    iVal3 = iVal3 + -1;
-    arg4 = (float)iVal1 + arg4;
-  } while (iVal3 != 0);
-  return;
+    intValue3 = intValue3 + -1;
+    coordY = (float)height + coordY;
+  } while (intValue3 != 0);
+  return 0;
 }

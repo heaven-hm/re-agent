@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_ParentOrientationCB
  * Module    : anim
- * Signature : uint32_t BoneObj_ParentOrientationCB(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t BoneObj_ParentOrientationCB(uint32_t out, uint32_t bone, uint32_t self)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_ParentOrientationCB(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+uint32_t BoneObj_ParentOrientationCB(uint32_t out, uint32_t bone, uint32_t self)
 {
-  int32_t iVal1;
+  int32_t blendParent;
 
-  iVal1 = BoneObj_FindBlendParent(arg3);
-  BoneObj_GetNodeOrientation(arg1,arg2,*(uint32_t *)(iVal1 + 0x80));
-  return;
+  blendParent = BoneObj_FindBlendParent(self);
+  BoneObj_GetNodeOrientation(out,bone,*((uint32_t *)igi_ptr((uintptr_t)((blendParent + 0x80)))));
+  return 0;
 }

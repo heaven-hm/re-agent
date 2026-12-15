@@ -17,5 +17,5 @@
 
 uint32_t Task_Nothing(void)
 {
-  return;
+  return 0;
 }

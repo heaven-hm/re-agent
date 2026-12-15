@@ -3,7 +3,7 @@
  *
  * Name      : GlassShatter_Delete
  * Module    : glassshatter
- * Signature : uint32_t GlassShatter_Delete(int32_t arg1)
+ * Signature : uint32_t GlassShatter_Delete(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "glassshatter.h"
 
-uint32_t GlassShatter_Delete(int32_t arg1)
+uint32_t GlassShatter_Delete(int32_t group)
 {
-  QTask_FindType(*(uint32_t *)(arg1 + 0x2b040));
-  return;
+  Task_Delete(*(uint32_t *)(group + 0x2b040));
+  return 0;
 }

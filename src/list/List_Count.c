@@ -3,7 +3,7 @@
  *
  * Name      : List_Count
  * Module    : list
- * Signature : int32_t List_Count(uint32_t *arg1)
+ * Signature : int32_t List_Count(uint32_t * list)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "list.h"
 
-int32_t List_Count(uint32_t *arg1)
+int32_t List_Count(uint32_t * list)
 {
-  uint32_t * uPtr1;
-  int32_t iVal2;
+  uint32_t * uintPtr1;
+  int32_t intValue2;
 
-  iVal2 = 0;
-  for (uPtr1 = *(uint32_t **)*arg1; uPtr1 != (uint32_t *)0x0;
-      uPtr1 = (uint32_t *)*uPtr1) {
-    iVal2 = iVal2 + 1;
+  intValue2 = 0;
+  for (uintPtr1 = *((uint32_t **)igi_ptr((uintptr_t)(*list))); uintPtr1 != (uint32_t *)0x0;
+      uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)))) {
+    intValue2 = intValue2 + 1;
   }
-  return iVal2;
+  return intValue2;
 }

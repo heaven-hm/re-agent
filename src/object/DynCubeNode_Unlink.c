@@ -3,7 +3,7 @@
  *
  * Name      : DynCubeNode_Unlink
  * Module    : object
- * Signature : uint32_t DynCubeNode_Unlink(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t DynCubeNode_Unlink(int32_t node, int32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "object.h"
 
-uint32_t DynCubeNode_Unlink(int32_t arg1, int32_t arg2)
+uint32_t DynCubeNode_Unlink(int32_t node, int32_t object)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t intValue2;
 
-  iVal1 = *(int32_t *)(arg2 + 0x58);
-  if (arg2 == *(int32_t *)(arg1 + 0x2c)) {
-    *(int32_t *)(arg1 + 0x2c) = iVal1;
-    if (iVal1 != 0) {
-      *(uint32_t *)(iVal1 + 0x54) = 0;
-      return;
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((object + 0x58))));
+  if (object == *((int32_t *)igi_ptr((uintptr_t)((node + 0x2c))))) {
+    *((int32_t *)igi_ptr((uintptr_t)((node + 0x2c)))) = intValue1;
+    if (intValue1 != 0) {
+      *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x54)))) = 0;
+      return 0;
     }
   }
   else {
-    iVal2 = *(int32_t *)(arg2 + 0x54);
-    if (iVal1 != 0) {
-      *(int32_t *)(iVal1 + 0x54) = iVal2;
+    intValue2 = *((int32_t *)igi_ptr((uintptr_t)((object + 0x54))));
+    if (intValue1 != 0) {
+      *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x54)))) = intValue2;
     }
-    if (iVal2 != 0) {
-      *(int32_t *)(iVal2 + 0x58) = iVal1;
+    if (intValue2 != 0) {
+      *((int32_t *)igi_ptr((uintptr_t)((intValue2 + 0x58)))) = intValue1;
     }
   }
-  return;
+  return 0;
 }

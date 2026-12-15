@@ -18,5 +18,5 @@
 uint32_t RenderMode_Deselect(void)
 {
   globalData_00a94a64 = 0xffffffff;
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessageScreen_AddMessage
  * Module    : menu
- * Signature : uint32_t StatusMessageScreen_AddMessage(uint32_t *arg1, int32_t arg2)
+ * Signature : uint32_t StatusMessageScreen_AddMessage(uint32_t * text, int32_t matrix)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,151 +15,151 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessageScreen_AddMessage(uint32_t *arg1, int32_t arg2)
+uint32_t StatusMessageScreen_AddMessage(uint32_t * text, int32_t matrix)
 {
-  char cVal1;
-  uint8_t bVal2;
-  int32_t iVal3;
-  char * cPtr4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  uint32_t uVal7;
-  char * cPtr8;
-  int32_t iVal9;
-  uint32_t uVal10;
-  uint32_t uVal11;
-  int32_t iVal12;
-  int32_t iVal13;
-  uint8_t * bPtr14;
-  int32_t iVal15;
-  uint8_t * bPtr16;
-  uint32_t * uPtr17;
-  char * cPtr18;
-  bool bVal19;
-  uint32_t local_20;
-  uint32_t local_1c;
-  uint32_t local_18;
+  char charValue1;
+  uint8_t byteValue2;
+  int32_t intValue3;
+  char * charPtr4;
+  uint32_t font;
+  int32_t get;
+  uint32_t uintValue7;
+  char * charPtr8;
+  int32_t intValue9;
+  uint32_t uintValue10;
+  uint32_t uintValue11;
+  int32_t intValue12;
+  int32_t entryOffset;
+  uint8_t * bytePtr14;
+  int32_t intValue15;
+  uint8_t * bytePtr16;
+  uint32_t * uintPtr17;
+  char * charPtr18;
+  bool byteValue19;
+  uint32_t localVar_20;
+  uint32_t localVar_1c;
+  uint32_t localVar_18;
 
-  iVal3 = (int32_t)arg1;
-  iVal15 = 0;
-  cPtr4 = (char *)((int32_t)arg1 + 0x40);
+  intValue3 = (int32_t)text;
+  intValue15 = 0;
+  charPtr4 = (char *)((int32_t)text + 0x40);
   do {
-    if (*cPtr4 == '\0') break;
-    iVal15 = iVal15 + 1;
-    cPtr4 = cPtr4 + 0x102c;
-  } while (iVal15 < 0x18);
-  if (iVal15 != 0x18) {
-    iVal13 = iVal15 * 0x102c;
-    *(uint8_t *)((int32_t)arg1 + 0x40 + iVal13) = 1;
-    uVal5 = TaskRef_Add(arg2);
-    *(uint32_t *)((int32_t)arg1 + 0x20 + iVal13) = uVal5;
-    *(uint32_t *)((int32_t)arg1 + 0x24 + iVal13) = 0;
-    *(uint32_t *)((int32_t)arg1 + 0x28 + iVal13) = 0;
-    *(uint32_t *)((int32_t)arg1 + 0x44 + iVal13) = 0;
-    *(uint32_t *)((int32_t)arg1 + 0x48 + iVal13) = 0;
-    *(uint32_t *)((int32_t)arg1 + 0x3c + iVal13) = 0;
-    if (*(char *)(arg2 + 0xb4) != '\0') {
-      arg1 = (uint32_t *)StatusScreen_GetPortraitNames();
-      iVal6 = StatusScreen_Get();
-      iVal12 = 0;
+    if (*charPtr4 == '\0') break;
+    intValue15 = intValue15 + 1;
+    charPtr4 = charPtr4 + 0x102c;
+  } while (intValue15 < 0x18);
+  if (intValue15 != 0x18) {
+    entryOffset = intValue15 * 0x102c;
+    *(uint8_t *)((int32_t)text + 0x40 + entryOffset) = 1;
+    font = TaskRef_Add(matrix);
+    *(uint32_t *)((int32_t)text + 0x20 + entryOffset) = font;
+    *(uint32_t *)((int32_t)text + 0x24 + entryOffset) = 0;
+    *(uint32_t *)((int32_t)text + 0x28 + entryOffset) = 0;
+    *(uint32_t *)((int32_t)text + 0x44 + entryOffset) = 0;
+    *(uint32_t *)((int32_t)text + 0x48 + entryOffset) = 0;
+    *(uint32_t *)((int32_t)text + 0x3c + entryOffset) = 0;
+    if (*(char *)(matrix + 0xb4) != '\0') {
+      text = (uint32_t *)StatusScreen_GetPortraitNames();
+      get = StatusScreen_Get();
+      intValue12 = 0;
       do {
-        bPtr14 = (uint8_t *)*arg1;
-        bPtr16 = (uint8_t *)(arg2 + 0xb4);
+        bytePtr14 = (uint8_t *)*text;
+        bytePtr16 = (uint8_t *)(matrix + 0xb4);
         do {
-          bVal2 = *bPtr16;
-          bVal19 = bVal2 < *bPtr14;
-          if (bVal2 != *bPtr14) {
+          byteValue2 = *bytePtr16;
+          byteValue19 = byteValue2 < *bytePtr14;
+          if (byteValue2 != *bytePtr14) {
 label_0048670e:
-            iVal9 = (1 - (uint32_t)bVal19) - (uint32_t)(bVal19 != 0);
+            intValue9 = (1 - (uint32_t)byteValue19) - (uint32_t)(byteValue19 != 0);
             goto label_00486713;
           }
-          if (bVal2 == 0) break;
-          bVal2 = bPtr16[1];
-          bVal19 = bVal2 < bPtr14[1];
-          if (bVal2 != bPtr14[1]) goto label_0048670e;
-          bPtr16 = bPtr16 + 2;
-          bPtr14 = bPtr14 + 2;
-        } while (bVal2 != 0);
-        iVal9 = 0;
+          if (byteValue2 == 0) break;
+          byteValue2 = bytePtr16[1];
+          byteValue19 = byteValue2 < bytePtr14[1];
+          if (byteValue2 != bytePtr14[1]) goto label_0048670e;
+          bytePtr16 = bytePtr16 + 2;
+          bytePtr14 = bytePtr14 + 2;
+        } while (byteValue2 != 0);
+        intValue9 = 0;
 label_00486713:
-        if (iVal9 == 0) {
-          *(int32_t *)(iVal3 + 0x3c + iVal13) = iVal6 + 0x38c + iVal12 * 0x18;
+        if (intValue9 == 0) {
+          *(int32_t *)(intValue3 + 0x3c + entryOffset) = get + 0x38c + intValue12 * 0x18;
           break;
         }
-        iVal12 = iVal12 + 1;
-        arg1 = arg1 + 1;
-      } while (iVal12 < 4);
+        intValue12 = intValue12 + 1;
+        text = text + 1;
+      } while (intValue12 < 4);
     }
     Mem_PushMode(1);
-    uVal5 = StatusMessageScreen_GetFont(iVal3,iVal15);
-    uPtr17 = (uint32_t *)(iVal3 + 0x30 + iVal13);
-    arg1 = (uint32_t *)0x3;
+    font = StatusMessageScreen_GetFont(intValue3,intValue15);
+    uintPtr17 = (uint32_t *)(intValue3 + 0x30 + entryOffset);
+    text = (uint32_t *)0x3;
     do {
-      uVal7 = Text_New(uVal5,0,0,&globalData_00567c74);
-      *uPtr17 = uVal7;
-      uPtr17 = uPtr17 + 1;
-      arg1 = (uint32_t *)((int32_t)arg1 + -1);
-    } while (arg1 != (uint32_t *)0x0);
+      uintValue7 = Text_New(font,0,0,&globalData_00567c74);
+      *uintPtr17 = uintValue7;
+      uintPtr17 = uintPtr17 + 1;
+      text = (uint32_t *)((int32_t)text + -1);
+    } while (text != (uint32_t *)0x0);
     Mem_PopMode();
-    if (*(char *)(arg2 + 0x1b4) != '\0') {
-      local_20 = 0x3f800000;
-      local_1c = 0x3f800000;
-      local_18 = 0;
-      Sound_PlayDefined(arg2 + 0x1b4,1,&local_20);
+    if (*(char *)(matrix + 0x1b4) != '\0') {
+      localVar_20 = 0x3f800000;
+      localVar_1c = 0x3f800000;
+      localVar_18 = 0;
+      Sound_PlayDefined(matrix + 0x1b4,1,&localVar_20);
     }
-    uVal10 = 0xffffffff;
-    cPtr4 = *(char **)(arg2 + 0xb0);
+    uintValue10 = 0xffffffff;
+    charPtr4 = *(char **)(matrix + 0xb0);
     do {
-      if (uVal10 == 0) break;
-      uVal10 = uVal10 - 1;
-      cVal1 = *cPtr4;
-      cPtr4 = cPtr4 + 1;
-    } while (cVal1 != '\0');
-    if ((~uVal10 - 1 < 0x80) && (iVal15 = Resource_Find(*(char **)(arg2 + 0xb0)), iVal15 != 0)) {
-      cPtr8 = (char *)Resource_Load(*(uint32_t *)(arg2 + 0xb0),0);
-      uVal10 = 0xffffffff;
-      cPtr4 = cPtr8;
+      if (uintValue10 == 0) break;
+      uintValue10 = uintValue10 - 1;
+      charValue1 = *charPtr4;
+      charPtr4 = charPtr4 + 1;
+    } while (charValue1 != '\0');
+    if ((~uintValue10 - 1 < 0x80) && (intValue15 = Resource_Find(*(char **)(matrix + 0xb0)), intValue15 != 0)) {
+      charPtr8 = (char *)Resource_Load(*(uint32_t *)(matrix + 0xb0),0);
+      uintValue10 = 0xffffffff;
+      charPtr4 = charPtr8;
       do {
-        cPtr18 = cPtr4;
-        if (uVal10 == 0) break;
-        uVal10 = uVal10 - 1;
-        cPtr18 = cPtr4 + 1;
-        cVal1 = *cPtr4;
-        cPtr4 = cPtr18;
-      } while (cVal1 != '\0');
-      uVal10 = ~uVal10;
-      cPtr4 = cPtr18 + -uVal10;
-      cPtr18 = (char *)(iVal3 + 0x4c + iVal13);
-      for (uVal11 = uVal10 >> 2; uVal11 != 0; uVal11 = uVal11 - 1) {
-        *(uint32_t *)cPtr18 = *(uint32_t *)cPtr4;
-        cPtr4 = cPtr4 + 4;
-        cPtr18 = cPtr18 + 4;
+        charPtr18 = charPtr4;
+        if (uintValue10 == 0) break;
+        uintValue10 = uintValue10 - 1;
+        charPtr18 = charPtr4 + 1;
+        charValue1 = *charPtr4;
+        charPtr4 = charPtr18;
+      } while (charValue1 != '\0');
+      uintValue10 = ~uintValue10;
+      charPtr4 = charPtr18 + -uintValue10;
+      charPtr18 = (char *)(intValue3 + 0x4c + entryOffset);
+      for (uintValue11 = uintValue10 >> 2; uintValue11 != 0; uintValue11 = uintValue11 - 1) {
+        *(uint32_t *)charPtr18 = *(uint32_t *)charPtr4;
+        charPtr4 = charPtr4 + 4;
+        charPtr18 = charPtr18 + 4;
       }
-      for (uVal10 = uVal10 & 3; uVal10 != 0; uVal10 = uVal10 - 1) {
-        *cPtr18 = *cPtr4;
-        cPtr4 = cPtr4 + 1;
-        cPtr18 = cPtr18 + 1;
+      for (uintValue10 = uintValue10 & 3; uintValue10 != 0; uintValue10 = uintValue10 - 1) {
+        *charPtr18 = *charPtr4;
+        charPtr4 = charPtr4 + 1;
+        charPtr18 = charPtr18 + 1;
       }
-      if (*(char *)(arg2 + 0x1c6) == '\0') {
-        ComputerLog_Add(cPtr8);
+      if (*(char *)(matrix + 0x1c6) == '\0') {
+        ComputerLog_Add(charPtr8);
       }
     }
     else {
-      Game_DataSymbolLoad(iVal3 + 0x4c + iVal13,string_RM_s_00539ac8,*(uint32_t *)(arg2 + 0xb0));
+      Game_DataSymbolLoad(intValue3 + 0x4c + entryOffset,string_RM_s_00539ac8,*(uint32_t *)(matrix + 0xb0));
     }
-    if (*(char *)(arg2 + 0x1c6) != '\0') {
-      uVal10 = 0xffffffff;
-      cPtr4 = (char *)(iVal3 + 0x4c + iVal13);
+    if (*(char *)(matrix + 0x1c6) != '\0') {
+      uintValue10 = 0xffffffff;
+      charPtr4 = (char *)(intValue3 + 0x4c + entryOffset);
       do {
-        if (uVal10 == 0) break;
-        uVal10 = uVal10 - 1;
-        cVal1 = *cPtr4;
-        cPtr4 = cPtr4 + 1;
-      } while (cVal1 != '\0');
-      *(uint32_t *)(iVal3 + 0x2c + iVal13) = ~uVal10 + iVal13 + 0x4b + iVal3;
-      return;
+        if (uintValue10 == 0) break;
+        uintValue10 = uintValue10 - 1;
+        charValue1 = *charPtr4;
+        charPtr4 = charPtr4 + 1;
+      } while (charValue1 != '\0');
+      *(uint32_t *)(intValue3 + 0x2c + entryOffset) = ~uintValue10 + entryOffset + 0x4b + intValue3;
+      return 0;
     }
-    *(int32_t *)(iVal3 + 0x2c + iVal13) = iVal3 + 0x4c + iVal13;
+    *(int32_t *)(intValue3 + 0x2c + entryOffset) = intValue3 + 0x4c + entryOffset;
   }
-  return;
+  return 0;
 }

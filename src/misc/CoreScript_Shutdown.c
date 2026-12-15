@@ -19,5 +19,5 @@ uint32_t CoreScript_Shutdown(void)
 {
   Script_Shutdown();
   Core_Shutdown();
-  return;
+  return 0;
 }

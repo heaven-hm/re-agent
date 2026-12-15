@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_LoadParameters
  * Module    : menu
- * Signature : uint32_t TextBox_LoadParameters(int32_t arg1)
+ * Signature : uint32_t TextBox_LoadParameters(int32_t param1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "menu.h"
 
-uint32_t TextBox_LoadParameters(int32_t arg1)
+uint32_t TextBox_LoadParameters(int32_t param1)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
+  char expr;
+  int32_t intValue2;
+  uint32_t type;
   int32_t * ptrVal4;
-  long double fVal5;
-  int32_t stackI_8;
+  long double floatValue5;
+  int32_t stackInt_8;
 
-  cVal1 = VarString_HasExpr(arg1 + 0x21f4);
-  if (cVal1 != '\0') {
-    fVal5 = (long double)VarString_EvalReal(arg1 + 0x21f4,arg1);
-    stackI_8 = (int32_t)(int64_t)ROUND(fVal5);
-    iVal2 = 0;
-    if (0 < *(int32_t *)(arg1 + 0x21a0)) {
-      ptrVal4 = (int32_t *)(arg1 + 0x19c);
+  expr = VarString_HasExpr(param1 + 0x21f4);
+  if (expr != '\0') {
+    floatValue5 = (long double)VarString_EvalReal(param1 + 0x21f4,param1);
+    stackInt_8 = (int32_t)(int64_t)ROUND(floatValue5);
+    intValue2 = 0;
+    if (0 < *(int32_t *)(param1 + 0x21a0)) {
+      ptrVal4 = (int32_t *)(param1 + 0x19c);
       do {
-        if (stackI_8 == *ptrVal4) {
-          *(int32_t *)(arg1 + 0x219c) = iVal2;
+        if (stackInt_8 == *ptrVal4) {
+          *(int32_t *)(param1 + 0x219c) = intValue2;
           break;
         }
-        iVal2 = iVal2 + 1;
+        intValue2 = intValue2 + 1;
         ptrVal4 = ptrVal4 + 0x42;
-      } while (iVal2 < *(int32_t *)(arg1 + 0x21a0));
+      } while (intValue2 < *(int32_t *)(param1 + 0x21a0));
     }
   }
-  uVal3 = MenuWindow_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (uVal3 & 0xffff) * 4))(arg1);
-  return;
+  type = MenuWindow_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(param1);
+  return 0;
 }

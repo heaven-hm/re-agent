@@ -18,5 +18,5 @@
 uint32_t GlassShatter_Close(void)
 {
   TaskType_Free(globalData_0057c240);
-  return;
+  return 0;
 }

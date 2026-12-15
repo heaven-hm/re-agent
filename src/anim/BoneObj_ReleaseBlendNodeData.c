@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_ReleaseBlendNodeData
  * Module    : anim
- * Signature : uint32_t BoneObj_ReleaseBlendNodeData(int32_t arg1)
+ * Signature : uint32_t BoneObj_ReleaseBlendNodeData(int32_t node)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_ReleaseBlendNodeData(int32_t arg1)
+uint32_t BoneObj_ReleaseBlendNodeData(int32_t node)
 {
-  Task_Nothing(arg1);
-  if (*(CodePointer **)(arg1 + 0x10) != (CodePointer *)0x0) {
-    (**(CodePointer **)(arg1 + 0x10))(*(uint32_t *)(arg1 + 0x18));
+  Task_Nothing(node);
+  if (*(CodePointer **)(node + 0x10) != (CodePointer *)0x0) {
+    (**(CodePointer **)(node + 0x10))(*(uint32_t *)(node + 0x18));
   }
-  *(uint32_t *)(arg1 + 0x18) = 0;
-  *(uint32_t *)(arg1 + 0x10) = 0;
-  *(uint32_t *)(arg1 + 0xc) = 0;
-  *(uint32_t *)(arg1 + 0x14) = 0;
-  return;
+  *(uint32_t *)(node + 0x18) = 0;
+  *(uint32_t *)(node + 0x10) = 0;
+  *(uint32_t *)(node + 0xc) = 0;
+  *(uint32_t *)(node + 0x14) = 0;
+  return 0;
 }

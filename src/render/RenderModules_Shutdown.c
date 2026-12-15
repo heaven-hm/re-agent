@@ -38,5 +38,5 @@ uint32_t RenderModules_Shutdown(void)
   LightObj_Shutdown();
   Model_Shutdown();
   TerrainModules_Shutdown();
-  return;
+  return 0;
 }

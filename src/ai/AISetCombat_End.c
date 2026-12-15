@@ -3,7 +3,7 @@
  *
  * Name      : AISetCombat_End
  * Module    : ai
- * Signature : uint32_t AISetCombat_End(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t AISetCombat_End(uint32_t aiState, int32_t valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "ai.h"
 
-uint32_t AISetCombat_End(uint32_t arg1, int32_t arg2)
+uint32_t AISetCombat_End(uint32_t aiState, int32_t valueA)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t intValue2;
 
-  iVal1 = *(int32_t *)(arg2 + 0x28);
-  iVal2 = *(int32_t *)(iVal1 + 0x24);
-  if (iVal2 != 0) {
-    TaskRef_Remove(iVal2);
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((valueA + 0x28))));
+  intValue2 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x24))));
+  if (intValue2 != 0) {
+    TaskRef_Remove(intValue2);
   }
-  iVal1 = *(int32_t *)(iVal1 + 0x20);
-  if (iVal1 != 0) {
-    TaskRef_Remove(iVal1);
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20))));
+  if (intValue1 != 0) {
+    TaskRef_Remove(intValue1);
   }
-  return;
+  return 0;
 }

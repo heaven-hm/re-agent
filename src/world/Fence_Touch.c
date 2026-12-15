@@ -3,7 +3,7 @@
  *
  * Name      : Fence_Touch
  * Module    : world
- * Signature : uint32_t Fence_Touch(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Fence_Touch(int32_t filePtr, int32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "world.h"
 
-uint32_t Fence_Touch(int32_t arg1, int32_t *arg2)
+uint32_t Fence_Touch(int32_t filePtr, int32_t * message)
 {
-  int32_t iVal1;
-  double dVal2;
-  double dVal3;
-  double dVal4;
-  uint32_t uVal5;
+  int32_t intValue1;
+  double doubleValue2;
+  double doubleValue3;
+  double doubleValue4;
+  uint32_t event12;
   float afStack_30 [3];
   float afStack_24 [3];
-  double stackD_18;
-  double stackD_10;
-  double stackD_8;
+  double stackDouble_18;
+  double stackDouble_10;
+  double stackDouble_8;
 
-  iVal1 = *arg2;
-  if (*(char *)(arg1 + 0x11c) != '\0') {
-    dVal2 = *(double *)(arg2 + 2) - *(double *)(arg1 + 0x20);
-    dVal4 = *(double *)(arg2 + 4) - *(double *)(arg1 + 0x28);
-    dVal3 = *(double *)(arg2 + 6) - *(double *)(arg1 + 0x30);
-    stackD_18 = (double)*(float *)(arg1 + 0x70) * dVal2 +
-                (double)*(float *)(arg1 + 0x7c) * dVal4 +
-                (double)*(float *)(arg1 + 0x88) * dVal3;
-    stackD_10 = (double)*(float *)(arg1 + 0x74) * dVal2 +
-                (double)*(float *)(arg1 + 0x80) * dVal4 +
-                (double)*(float *)(arg1 + 0x8c) * dVal3;
-    stackD_8 = (double)*(float *)(arg1 + 0x78) * dVal2 +
-               (double)*(float *)(arg1 + 0x84) * dVal4 +
-               (double)*(float *)(arg1 + 0x90) * dVal3;
-    Model_GetLocalPoint(afStack_30,arg1,0);
-    Model_GetLocalPoint(afStack_24,arg1,1);
-    if ((afStack_30[0] - 1228.8 < (float)stackD_18) && ((float)stackD_18 < afStack_24[0] + 1228.8))
+  intValue1 = *message;
+  if (*(char *)(filePtr + 0x11c) != '\0') {
+    doubleValue2 = *(double *)(message + 2) - *(double *)(filePtr + 0x20);
+    doubleValue4 = *(double *)(message + 4) - *(double *)(filePtr + 0x28);
+    doubleValue3 = *(double *)(message + 6) - *(double *)(filePtr + 0x30);
+    stackDouble_18 = (double)*(float *)(filePtr + 0x70) * doubleValue2 +
+                (double)*(float *)(filePtr + 0x7c) * doubleValue4 +
+                (double)*(float *)(filePtr + 0x88) * doubleValue3;
+    stackDouble_10 = (double)*(float *)(filePtr + 0x74) * doubleValue2 +
+                (double)*(float *)(filePtr + 0x80) * doubleValue4 +
+                (double)*(float *)(filePtr + 0x8c) * doubleValue3;
+    stackDouble_8 = (double)*(float *)(filePtr + 0x78) * doubleValue2 +
+               (double)*(float *)(filePtr + 0x84) * doubleValue4 +
+               (double)*(float *)(filePtr + 0x90) * doubleValue3;
+    Model_GetLocalPoint(afStack_30,filePtr,0);
+    Model_GetLocalPoint(afStack_24,filePtr,1);
+    if ((afStack_30[0] - 1228.8 < (float)stackDouble_18) && ((float)stackDouble_18 < afStack_24[0] + 1228.8))
     {
-      dVal2 = stackD_10;
-      if (stackD_10 < 0.0) {
-        dVal2 = -stackD_10;
+      doubleValue2 = stackDouble_10;
+      if (stackDouble_10 < 0.0) {
+        doubleValue2 = -stackDouble_10;
       }
-      if (((dVal2 < 1228.8) && (stackD_8 < 12288.0)) && (0.0 < stackD_8)) {
-        uVal5 = Game_GetEvent12();
-        if ((CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)] !=
+      if (((doubleValue2 < 1228.8) && (stackDouble_8 < 12288.0)) && (0.0 < stackDouble_8)) {
+        event12 = Game_GetEvent12();
+        if ((CodePointer *)(&globalData_00a96ae0)[(event12 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)] !=
             (CodePointer *)0x0) {
-          (*(CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
-                    (iVal1,0);
+          (*(CodePointer *)(&globalData_00a96ae0)[(event12 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
+                    (intValue1,0);
         }
       }
     }
   }
-  return;
+  return 0;
 }

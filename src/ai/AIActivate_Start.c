@@ -3,7 +3,7 @@
  *
  * Name      : AIActivate_Start
  * Module    : ai
- * Signature : uint32_t AIActivate_Start(int32_t *arg1, int32_t arg2)
+ * Signature : uint32_t AIActivate_Start(int32_t * aiState, int32_t valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "ai.h"
 
-uint32_t AIActivate_Start(int32_t *arg1, int32_t arg2)
+uint32_t AIActivate_Start(int32_t * aiState, int32_t valueA)
 {
-  bool bVal1;
+  bool byteValue1;
   int32_t * ptrVal2;
-  char cVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  int32_t local_4;
+  char claimed;
+  int32_t byId;
+  uint32_t type;
+  int32_t intValue6;
+  int32_t byId2;
 
-  ptrVal2 = arg1;
-  iVal6 = *(int32_t *)(arg2 + 0x28);
-  *(CodePointer **)(arg2 + 0x18) = AIActivate_Update;
-  *(CodePointer **)(arg2 + 0x20) = AIActivate_End;
-  bVal1 = false;
-  local_4 = 0;
-  if (*(int32_t *)(iVal6 + 8) == arg1[0xeb0]) {
-    local_4 = Task_FindById(arg1[0xeb1]);
-    if (local_4 == 0) {
+  ptrVal2 = aiState;
+  intValue6 = *(int32_t *)(valueA + 0x28);
+  *(CodePointer **)(valueA + 0x18) = AIActivate_Update;
+  *(CodePointer **)(valueA + 0x20) = AIActivate_End;
+  byteValue1 = false;
+  byId2 = 0;
+  if (*(int32_t *)(intValue6 + 8) == aiState[0xeb0]) {
+    byId2 = Task_FindById(aiState[0xeb1]);
+    if (byId2 == 0) {
       Warning_Show(string_Level_QTask_ID_d_not_defined_00541bb8,ptrVal2[0xeb1]);
-      *(uint32_t *)(iVal6 + 0xc) = 0xffffffff;
-      return;
+      *(uint32_t *)(intValue6 + 0xc) = 0xffffffff;
+      return 0;
     }
-    bVal1 = true;
+    byteValue1 = true;
   }
-  iVal4 = Task_FindById(*(uint32_t *)(iVal6 + 8));
-  if (iVal4 == 0) {
-    Warning_Show(string_Level_QTask_ID_d_not_defined_00541bb8,*(uint32_t *)(iVal6 + 8));
-    *(uint32_t *)(iVal6 + 0xc) = 0xffffffff;
-    return;
+  byId = Task_FindById(*(uint32_t *)(intValue6 + 8));
+  if (byId == 0) {
+    Warning_Show(string_Level_QTask_ID_d_not_defined_00541bb8,*(uint32_t *)(intValue6 + 8));
+    *(uint32_t *)(intValue6 + 0xc) = 0xffffffff;
+    return 0;
   }
-  *(uint32_t *)(iVal6 + 0xc) = 0xffffffff;
-  *(uint32_t *)(iVal6 + 0x10) = 0xffffffff;
-  cVal3 = AIClaim_IsClaimed(iVal4);
-  if (cVal3 == '\0') {
-    if ((bVal1) && (cVal3 = AIClaim_IsClaimed(local_4), cVal3 != '\0')) {
-      return;
+  *(uint32_t *)(intValue6 + 0xc) = 0xffffffff;
+  *(uint32_t *)(intValue6 + 0x10) = 0xffffffff;
+  claimed = AIClaim_IsClaimed(byId);
+  if (claimed == '\0') {
+    if ((byteValue1) && (claimed = AIClaim_IsClaimed(byId2), claimed != '\0')) {
+      return 0;
     }
-    uVal5 = RigidDynCubeObj_GetType();
-    cVal3 = TaskType_IsA(*(uint16_t *)(iVal4 + 0x1c),uVal5);
-    if ((cVal3 != '\0') &&
-       (AIGraph_FindNearest(&arg1,ptrVal2[0xedb],iVal4 + 0x20), arg1 != (int32_t *)0x0)) {
-      arg2 = -1;
-      cVal3 = AIGraph_Search(ptrVal2,arg1,10,AIActivate_Check,&arg2);
-      if (cVal3 != '\0') {
-        if (*arg1 == arg2) {
-          *(int32_t *)(iVal6 + 0xc) = arg2;
+    type = RigidDynCubeObj_GetType();
+    claimed = TaskType_IsA(*(uint16_t *)(byId + 0x1c),type);
+    if ((claimed != '\0') &&
+       (AIGraph_FindNearest(&aiState,ptrVal2[0xedb],byId + 0x20), aiState != (int32_t *)0x0)) {
+      valueA = -1;
+      claimed = AIGraph_Search(ptrVal2,aiState,10,AIActivate_Check,&valueA);
+      if (claimed != '\0') {
+        if (*aiState == valueA) {
+          *(int32_t *)(intValue6 + 0xc) = valueA;
         }
         else {
-          *(int32_t *)(iVal6 + 0xc) = *arg1;
-          *(int32_t *)(iVal6 + 0x10) = arg2;
+          *(int32_t *)(intValue6 + 0xc) = *aiState;
+          *(int32_t *)(intValue6 + 0x10) = valueA;
         }
       }
-      iVal6 = AIClaim_Set(iVal4,1);
-      ptrVal2[0xeac] = iVal6;
-      if (bVal1) {
-        iVal6 = AIClaim_Set(local_4,1);
-        ptrVal2[0xead] = iVal6;
+      intValue6 = AIClaim_Set(byId,1);
+      ptrVal2[0xeac] = intValue6;
+      if (byteValue1) {
+        intValue6 = AIClaim_Set(byId2,1);
+        ptrVal2[0xead] = intValue6;
       }
     }
   }
-  return;
+  return 0;
 }

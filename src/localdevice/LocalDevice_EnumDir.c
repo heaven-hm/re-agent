@@ -3,7 +3,7 @@
  *
  * Name      : LocalDevice_EnumDir
  * Module    : localdevice
- * Signature : uint32_t LocalDevice_EnumDir(uint32_t arg1, char *arg2, CodePointer *arg3, uint32_t arg4)
+ * Signature : uint32_t LocalDevice_EnumDir(uint32_t param1, char * param2, CodePointer * param3, uint32_t param4)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,391 +15,391 @@
  */
 #include "localdevice.h"
 
-uint32_t LocalDevice_EnumDir(uint32_t arg1, char *arg2, CodePointer *arg3, uint32_t arg4)
+uint32_t LocalDevice_EnumDir(uint32_t param1, char * param2, CodePointer * param3, uint32_t param4)
 {
-  char cVal1;
+  char charValue1;
   HANDLE hFindFile;
-  char * cPtr2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  char * cPtr6;
+  char * name;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  int32_t intValue5;
+  char * charPtr6;
   CHAR * pCVar7;
-  char * cPtr8;
+  char * charPtr8;
   CHAR * pCVar9;
-  char * cPtr10;
-  char * stackCPtr_354;
+  char * charPtr10;
+  char * stackCharPtr_354;
   DWORD DStack_350;
-  uint8_t stackB_34c;
+  uint8_t stackByte_34c;
   char acStack_348 [260];
   _WIN32_FIND_DATAA _Stack_244;
   char acStack_104 [260];
 
-  uVal3 = 0xffffffff;
-  cPtr6 = arg2;
+  uintValue3 = 0xffffffff;
+  charPtr6 = param2;
   do {
-    cPtr2 = cPtr6;
-    if (uVal3 == 0) break;
-    uVal3 = uVal3 - 1;
-    cPtr2 = cPtr6 + 1;
-    cVal1 = *cPtr6;
-    cPtr6 = cPtr2;
-  } while (cVal1 != '\0');
-  uVal3 = ~uVal3;
-  cPtr6 = cPtr2 + -uVal3;
-  cPtr2 = acStack_104;
-  for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *(uint32_t *)cPtr2 = *(uint32_t *)cPtr6;
-    cPtr6 = cPtr6 + 4;
-    cPtr2 = cPtr2 + 4;
+    name = charPtr6;
+    if (uintValue3 == 0) break;
+    uintValue3 = uintValue3 - 1;
+    name = charPtr6 + 1;
+    charValue1 = *charPtr6;
+    charPtr6 = name;
+  } while (charValue1 != '\0');
+  uintValue3 = ~uintValue3;
+  charPtr6 = name + -uintValue3;
+  name = acStack_104;
+  for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+    *(uint32_t *)name = *(uint32_t *)charPtr6;
+    charPtr6 = charPtr6 + 4;
+    name = name + 4;
   }
-  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *cPtr2 = *cPtr6;
-    cPtr6 = cPtr6 + 1;
-    cPtr2 = cPtr2 + 1;
+  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *name = *charPtr6;
+    charPtr6 = charPtr6 + 1;
+    name = name + 1;
   }
-  uVal3 = 0xffffffff;
-  cPtr6 = arg2;
+  uintValue3 = 0xffffffff;
+  charPtr6 = param2;
   do {
-    if (uVal3 == 0) break;
-    uVal3 = uVal3 - 1;
-    cVal1 = *cPtr6;
-    cPtr6 = cPtr6 + 1;
-  } while (cVal1 != '\0');
-  if (arg2[~uVal3 - 2] == '/') {
-    cPtr6 = &globalData_00567c74;
+    if (uintValue3 == 0) break;
+    uintValue3 = uintValue3 - 1;
+    charValue1 = *charPtr6;
+    charPtr6 = charPtr6 + 1;
+  } while (charValue1 != '\0');
+  if (param2[~uintValue3 - 2] == '/') {
+    charPtr6 = &globalData_00567c74;
   }
   else {
-    uVal3 = 0xffffffff;
-    cPtr6 = &globalData_0054e9b8;
+    uintValue3 = 0xffffffff;
+    charPtr6 = &globalData_0054e9b8;
     do {
-      cPtr2 = cPtr6;
-      if (uVal3 == 0) break;
-      uVal3 = uVal3 - 1;
-      cPtr2 = cPtr6 + 1;
-      cVal1 = *cPtr6;
-      cPtr6 = cPtr2;
-    } while (cVal1 != '\0');
-    uVal3 = ~uVal3;
-    iVal5 = -1;
-    cPtr6 = acStack_104;
+      name = charPtr6;
+      if (uintValue3 == 0) break;
+      uintValue3 = uintValue3 - 1;
+      name = charPtr6 + 1;
+      charValue1 = *charPtr6;
+      charPtr6 = name;
+    } while (charValue1 != '\0');
+    uintValue3 = ~uintValue3;
+    intValue5 = -1;
+    charPtr6 = acStack_104;
     do {
-      cPtr10 = cPtr6;
-      if (iVal5 == 0) break;
-      iVal5 = iVal5 + -1;
-      cPtr10 = cPtr6 + 1;
-      cVal1 = *cPtr6;
-      cPtr6 = cPtr10;
-    } while (cVal1 != '\0');
-    cPtr2 = cPtr2 + -uVal3;
-    cPtr10 = cPtr10 + -1;
-    for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-      *(uint32_t *)cPtr10 = *(uint32_t *)cPtr2;
-      cPtr2 = cPtr2 + 4;
-      cPtr10 = cPtr10 + 4;
+      charPtr10 = charPtr6;
+      if (intValue5 == 0) break;
+      intValue5 = intValue5 + -1;
+      charPtr10 = charPtr6 + 1;
+      charValue1 = *charPtr6;
+      charPtr6 = charPtr10;
+    } while (charValue1 != '\0');
+    name = name + -uintValue3;
+    charPtr10 = charPtr10 + -1;
+    for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+      *(uint32_t *)charPtr10 = *(uint32_t *)name;
+      name = name + 4;
+      charPtr10 = charPtr10 + 4;
     }
-    cPtr6 = &globalData_0054e9b8;
-    for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-      *cPtr10 = *cPtr2;
-      cPtr2 = cPtr2 + 1;
-      cPtr10 = cPtr10 + 1;
+    charPtr6 = &globalData_0054e9b8;
+    for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+      *charPtr10 = *name;
+      name = name + 1;
+      charPtr10 = charPtr10 + 1;
     }
   }
-  uVal3 = 0xffffffff;
-  cPtr2 = &globalData_0054e9b4;
+  uintValue3 = 0xffffffff;
+  name = &globalData_0054e9b4;
   do {
-    cPtr10 = cPtr2;
-    if (uVal3 == 0) break;
-    uVal3 = uVal3 - 1;
-    cPtr10 = cPtr2 + 1;
-    cVal1 = *cPtr2;
-    cPtr2 = cPtr10;
-  } while (cVal1 != '\0');
-  uVal3 = ~uVal3;
-  iVal5 = -1;
-  cPtr2 = acStack_104;
+    charPtr10 = name;
+    if (uintValue3 == 0) break;
+    uintValue3 = uintValue3 - 1;
+    charPtr10 = name + 1;
+    charValue1 = *name;
+    name = charPtr10;
+  } while (charValue1 != '\0');
+  uintValue3 = ~uintValue3;
+  intValue5 = -1;
+  name = acStack_104;
   do {
-    cPtr8 = cPtr2;
-    if (iVal5 == 0) break;
-    iVal5 = iVal5 + -1;
-    cPtr8 = cPtr2 + 1;
-    cVal1 = *cPtr2;
-    cPtr2 = cPtr8;
-  } while (cVal1 != '\0');
-  cPtr2 = cPtr10 + -uVal3;
-  cPtr10 = cPtr8 + -1;
-  for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *(uint32_t *)cPtr10 = *(uint32_t *)cPtr2;
-    cPtr2 = cPtr2 + 4;
-    cPtr10 = cPtr10 + 4;
+    charPtr8 = name;
+    if (intValue5 == 0) break;
+    intValue5 = intValue5 + -1;
+    charPtr8 = name + 1;
+    charValue1 = *name;
+    name = charPtr8;
+  } while (charValue1 != '\0');
+  name = charPtr10 + -uintValue3;
+  charPtr10 = charPtr8 + -1;
+  for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+    *(uint32_t *)charPtr10 = *(uint32_t *)name;
+    name = name + 4;
+    charPtr10 = charPtr10 + 4;
   }
-  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *cPtr10 = *cPtr2;
-    cPtr2 = cPtr2 + 1;
-    cPtr10 = cPtr10 + 1;
+  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *charPtr10 = *name;
+    name = name + 1;
+    charPtr10 = charPtr10 + 1;
   }
   hFindFile = FindFirstFileA(acStack_104,&_Stack_244);
-  stackCPtr_354 = acStack_348;
+  stackCharPtr_354 = acStack_348;
   if (hFindFile != (HANDLE)0xffffffff) {
-    cPtr2 = (char *)Device_GetName(arg1);
-    uVal3 = 0xffffffff;
+    name = (char *)Device_GetName(param1);
+    uintValue3 = 0xffffffff;
     do {
-      cPtr10 = cPtr2;
-      if (uVal3 == 0) break;
-      uVal3 = uVal3 - 1;
-      cPtr10 = cPtr2 + 1;
-      cVal1 = *cPtr2;
-      cPtr2 = cPtr10;
-    } while (cVal1 != '\0');
-    uVal3 = ~uVal3;
-    cPtr2 = cPtr10 + -uVal3;
-    cPtr10 = acStack_348;
-    for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-      *(uint32_t *)cPtr10 = *(uint32_t *)cPtr2;
-      cPtr2 = cPtr2 + 4;
-      cPtr10 = cPtr10 + 4;
+      charPtr10 = name;
+      if (uintValue3 == 0) break;
+      uintValue3 = uintValue3 - 1;
+      charPtr10 = name + 1;
+      charValue1 = *name;
+      name = charPtr10;
+    } while (charValue1 != '\0');
+    uintValue3 = ~uintValue3;
+    name = charPtr10 + -uintValue3;
+    charPtr10 = acStack_348;
+    for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+      *(uint32_t *)charPtr10 = *(uint32_t *)name;
+      name = name + 4;
+      charPtr10 = charPtr10 + 4;
     }
-    for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-      *cPtr10 = *cPtr2;
-      cPtr2 = cPtr2 + 1;
-      cPtr10 = cPtr10 + 1;
+    for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+      *charPtr10 = *name;
+      name = name + 1;
+      charPtr10 = charPtr10 + 1;
     }
-    uVal3 = 0xffffffff;
-    cPtr2 = arg2;
+    uintValue3 = 0xffffffff;
+    name = param2;
     do {
-      cPtr10 = cPtr2;
-      if (uVal3 == 0) break;
-      uVal3 = uVal3 - 1;
-      cPtr10 = cPtr2 + 1;
-      cVal1 = *cPtr2;
-      cPtr2 = cPtr10;
-    } while (cVal1 != '\0');
-    uVal3 = ~uVal3;
-    iVal5 = -1;
-    cPtr2 = acStack_348;
+      charPtr10 = name;
+      if (uintValue3 == 0) break;
+      uintValue3 = uintValue3 - 1;
+      charPtr10 = name + 1;
+      charValue1 = *name;
+      name = charPtr10;
+    } while (charValue1 != '\0');
+    uintValue3 = ~uintValue3;
+    intValue5 = -1;
+    name = acStack_348;
     do {
-      cPtr8 = cPtr2;
-      if (iVal5 == 0) break;
-      iVal5 = iVal5 + -1;
-      cPtr8 = cPtr2 + 1;
-      cVal1 = *cPtr2;
-      cPtr2 = cPtr8;
-    } while (cVal1 != '\0');
-    cPtr2 = cPtr10 + -uVal3;
-    cPtr10 = cPtr8 + -1;
-    for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-      *(uint32_t *)cPtr10 = *(uint32_t *)cPtr2;
-      cPtr2 = cPtr2 + 4;
-      cPtr10 = cPtr10 + 4;
+      charPtr8 = name;
+      if (intValue5 == 0) break;
+      intValue5 = intValue5 + -1;
+      charPtr8 = name + 1;
+      charValue1 = *name;
+      name = charPtr8;
+    } while (charValue1 != '\0');
+    name = charPtr10 + -uintValue3;
+    charPtr10 = charPtr8 + -1;
+    for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+      *(uint32_t *)charPtr10 = *(uint32_t *)name;
+      name = name + 4;
+      charPtr10 = charPtr10 + 4;
     }
-    for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-      *cPtr10 = *cPtr2;
-      cPtr2 = cPtr2 + 1;
-      cPtr10 = cPtr10 + 1;
+    for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+      *charPtr10 = *name;
+      name = name + 1;
+      charPtr10 = charPtr10 + 1;
     }
-    uVal3 = 0xffffffff;
-    cPtr2 = cPtr6;
+    uintValue3 = 0xffffffff;
+    name = charPtr6;
     do {
-      cPtr10 = cPtr2;
-      if (uVal3 == 0) break;
-      uVal3 = uVal3 - 1;
-      cPtr10 = cPtr2 + 1;
-      cVal1 = *cPtr2;
-      cPtr2 = cPtr10;
-    } while (cVal1 != '\0');
-    uVal3 = ~uVal3;
-    iVal5 = -1;
-    cPtr2 = acStack_348;
+      charPtr10 = name;
+      if (uintValue3 == 0) break;
+      uintValue3 = uintValue3 - 1;
+      charPtr10 = name + 1;
+      charValue1 = *name;
+      name = charPtr10;
+    } while (charValue1 != '\0');
+    uintValue3 = ~uintValue3;
+    intValue5 = -1;
+    name = acStack_348;
     do {
-      cPtr8 = cPtr2;
-      if (iVal5 == 0) break;
-      iVal5 = iVal5 + -1;
-      cPtr8 = cPtr2 + 1;
-      cVal1 = *cPtr2;
-      cPtr2 = cPtr8;
-    } while (cVal1 != '\0');
-    cPtr2 = cPtr10 + -uVal3;
-    cPtr10 = cPtr8 + -1;
-    for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-      *(uint32_t *)cPtr10 = *(uint32_t *)cPtr2;
-      cPtr2 = cPtr2 + 4;
-      cPtr10 = cPtr10 + 4;
+      charPtr8 = name;
+      if (intValue5 == 0) break;
+      intValue5 = intValue5 + -1;
+      charPtr8 = name + 1;
+      charValue1 = *name;
+      name = charPtr8;
+    } while (charValue1 != '\0');
+    name = charPtr10 + -uintValue3;
+    charPtr10 = charPtr8 + -1;
+    for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+      *(uint32_t *)charPtr10 = *(uint32_t *)name;
+      name = name + 4;
+      charPtr10 = charPtr10 + 4;
     }
-    for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-      *cPtr10 = *cPtr2;
-      cPtr2 = cPtr2 + 1;
-      cPtr10 = cPtr10 + 1;
+    for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+      *charPtr10 = *name;
+      name = name + 1;
+      charPtr10 = charPtr10 + 1;
     }
-    uVal3 = 0xffffffff;
+    uintValue3 = 0xffffffff;
     pCVar7 = _Stack_244.cFileName;
     do {
       pCVar9 = pCVar7;
-      if (uVal3 == 0) break;
-      uVal3 = uVal3 - 1;
+      if (uintValue3 == 0) break;
+      uintValue3 = uintValue3 - 1;
       pCVar9 = pCVar7 + 1;
-      cVal1 = *pCVar7;
+      charValue1 = *pCVar7;
       pCVar7 = pCVar9;
-    } while (cVal1 != '\0');
-    uVal3 = ~uVal3;
-    iVal5 = -1;
-    cPtr2 = acStack_348;
+    } while (charValue1 != '\0');
+    uintValue3 = ~uintValue3;
+    intValue5 = -1;
+    name = acStack_348;
     do {
-      cPtr10 = cPtr2;
-      if (iVal5 == 0) break;
-      iVal5 = iVal5 + -1;
-      cPtr10 = cPtr2 + 1;
-      cVal1 = *cPtr2;
-      cPtr2 = cPtr10;
-    } while (cVal1 != '\0');
-    pCVar7 = pCVar9 + -uVal3;
-    cPtr2 = cPtr10 + -1;
-    for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-      *(uint32_t *)cPtr2 = *(uint32_t *)pCVar7;
+      charPtr10 = name;
+      if (intValue5 == 0) break;
+      intValue5 = intValue5 + -1;
+      charPtr10 = name + 1;
+      charValue1 = *name;
+      name = charPtr10;
+    } while (charValue1 != '\0');
+    pCVar7 = pCVar9 + -uintValue3;
+    name = charPtr10 + -1;
+    for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+      *(uint32_t *)name = *(uint32_t *)pCVar7;
       pCVar7 = pCVar7 + 4;
-      cPtr2 = cPtr2 + 4;
+      name = name + 4;
     }
     DStack_350 = _Stack_244.nFileSizeLow;
-    for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-      *cPtr2 = *pCVar7;
+    for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+      *name = *pCVar7;
       pCVar7 = pCVar7 + 1;
-      cPtr2 = cPtr2 + 1;
+      name = name + 1;
     }
-    stackB_34c = (uint8_t)(_Stack_244.dwFileAttributes >> 4) & 1;
+    stackByte_34c = (uint8_t)(_Stack_244.dwFileAttributes >> 4) & 1;
     if (_Stack_244.cFileName[0] != '.') {
-      (*arg3)(&stackCPtr_354,arg4);
+      (*param3)(&stackCharPtr_354,param4);
     }
-    iVal5 = FindNextFileA(hFindFile,&_Stack_244);
-    while (iVal5 != 0) {
-      cPtr2 = (char *)Device_GetName(arg1);
-      uVal3 = 0xffffffff;
+    intValue5 = FindNextFileA(hFindFile,&_Stack_244);
+    while (intValue5 != 0) {
+      name = (char *)Device_GetName(param1);
+      uintValue3 = 0xffffffff;
       do {
-        cPtr10 = cPtr2;
-        if (uVal3 == 0) break;
-        uVal3 = uVal3 - 1;
-        cPtr10 = cPtr2 + 1;
-        cVal1 = *cPtr2;
-        cPtr2 = cPtr10;
-      } while (cVal1 != '\0');
-      uVal3 = ~uVal3;
-      cPtr2 = cPtr10 + -uVal3;
-      cPtr10 = acStack_348;
-      for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-        *(uint32_t *)cPtr10 = *(uint32_t *)cPtr2;
-        cPtr2 = cPtr2 + 4;
-        cPtr10 = cPtr10 + 4;
+        charPtr10 = name;
+        if (uintValue3 == 0) break;
+        uintValue3 = uintValue3 - 1;
+        charPtr10 = name + 1;
+        charValue1 = *name;
+        name = charPtr10;
+      } while (charValue1 != '\0');
+      uintValue3 = ~uintValue3;
+      name = charPtr10 + -uintValue3;
+      charPtr10 = acStack_348;
+      for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+        *(uint32_t *)charPtr10 = *(uint32_t *)name;
+        name = name + 4;
+        charPtr10 = charPtr10 + 4;
       }
-      for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-        *cPtr10 = *cPtr2;
-        cPtr2 = cPtr2 + 1;
-        cPtr10 = cPtr10 + 1;
+      for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+        *charPtr10 = *name;
+        name = name + 1;
+        charPtr10 = charPtr10 + 1;
       }
-      uVal3 = 0xffffffff;
-      cPtr2 = arg2;
+      uintValue3 = 0xffffffff;
+      name = param2;
       do {
-        cPtr10 = cPtr2;
-        if (uVal3 == 0) break;
-        uVal3 = uVal3 - 1;
-        cPtr10 = cPtr2 + 1;
-        cVal1 = *cPtr2;
-        cPtr2 = cPtr10;
-      } while (cVal1 != '\0');
-      uVal3 = ~uVal3;
-      iVal5 = -1;
-      cPtr2 = acStack_348;
+        charPtr10 = name;
+        if (uintValue3 == 0) break;
+        uintValue3 = uintValue3 - 1;
+        charPtr10 = name + 1;
+        charValue1 = *name;
+        name = charPtr10;
+      } while (charValue1 != '\0');
+      uintValue3 = ~uintValue3;
+      intValue5 = -1;
+      name = acStack_348;
       do {
-        cPtr8 = cPtr2;
-        if (iVal5 == 0) break;
-        iVal5 = iVal5 + -1;
-        cPtr8 = cPtr2 + 1;
-        cVal1 = *cPtr2;
-        cPtr2 = cPtr8;
-      } while (cVal1 != '\0');
-      cPtr2 = cPtr10 + -uVal3;
-      cPtr10 = cPtr8 + -1;
-      for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-        *(uint32_t *)cPtr10 = *(uint32_t *)cPtr2;
-        cPtr2 = cPtr2 + 4;
-        cPtr10 = cPtr10 + 4;
+        charPtr8 = name;
+        if (intValue5 == 0) break;
+        intValue5 = intValue5 + -1;
+        charPtr8 = name + 1;
+        charValue1 = *name;
+        name = charPtr8;
+      } while (charValue1 != '\0');
+      name = charPtr10 + -uintValue3;
+      charPtr10 = charPtr8 + -1;
+      for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+        *(uint32_t *)charPtr10 = *(uint32_t *)name;
+        name = name + 4;
+        charPtr10 = charPtr10 + 4;
       }
-      for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-        *cPtr10 = *cPtr2;
-        cPtr2 = cPtr2 + 1;
-        cPtr10 = cPtr10 + 1;
+      for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+        *charPtr10 = *name;
+        name = name + 1;
+        charPtr10 = charPtr10 + 1;
       }
-      uVal3 = 0xffffffff;
-      cPtr2 = cPtr6;
+      uintValue3 = 0xffffffff;
+      name = charPtr6;
       do {
-        cPtr10 = cPtr2;
-        if (uVal3 == 0) break;
-        uVal3 = uVal3 - 1;
-        cPtr10 = cPtr2 + 1;
-        cVal1 = *cPtr2;
-        cPtr2 = cPtr10;
-      } while (cVal1 != '\0');
-      uVal3 = ~uVal3;
-      iVal5 = -1;
-      cPtr2 = acStack_348;
+        charPtr10 = name;
+        if (uintValue3 == 0) break;
+        uintValue3 = uintValue3 - 1;
+        charPtr10 = name + 1;
+        charValue1 = *name;
+        name = charPtr10;
+      } while (charValue1 != '\0');
+      uintValue3 = ~uintValue3;
+      intValue5 = -1;
+      name = acStack_348;
       do {
-        cPtr8 = cPtr2;
-        if (iVal5 == 0) break;
-        iVal5 = iVal5 + -1;
-        cPtr8 = cPtr2 + 1;
-        cVal1 = *cPtr2;
-        cPtr2 = cPtr8;
-      } while (cVal1 != '\0');
-      cPtr2 = cPtr10 + -uVal3;
-      cPtr10 = cPtr8 + -1;
-      for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-        *(uint32_t *)cPtr10 = *(uint32_t *)cPtr2;
-        cPtr2 = cPtr2 + 4;
-        cPtr10 = cPtr10 + 4;
+        charPtr8 = name;
+        if (intValue5 == 0) break;
+        intValue5 = intValue5 + -1;
+        charPtr8 = name + 1;
+        charValue1 = *name;
+        name = charPtr8;
+      } while (charValue1 != '\0');
+      name = charPtr10 + -uintValue3;
+      charPtr10 = charPtr8 + -1;
+      for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+        *(uint32_t *)charPtr10 = *(uint32_t *)name;
+        name = name + 4;
+        charPtr10 = charPtr10 + 4;
       }
-      for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-        *cPtr10 = *cPtr2;
-        cPtr2 = cPtr2 + 1;
-        cPtr10 = cPtr10 + 1;
+      for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+        *charPtr10 = *name;
+        name = name + 1;
+        charPtr10 = charPtr10 + 1;
       }
-      uVal3 = 0xffffffff;
+      uintValue3 = 0xffffffff;
       pCVar7 = _Stack_244.cFileName;
       do {
         pCVar9 = pCVar7;
-        if (uVal3 == 0) break;
-        uVal3 = uVal3 - 1;
+        if (uintValue3 == 0) break;
+        uintValue3 = uintValue3 - 1;
         pCVar9 = pCVar7 + 1;
-        cVal1 = *pCVar7;
+        charValue1 = *pCVar7;
         pCVar7 = pCVar9;
-      } while (cVal1 != '\0');
-      uVal3 = ~uVal3;
-      iVal5 = -1;
-      cPtr2 = acStack_348;
+      } while (charValue1 != '\0');
+      uintValue3 = ~uintValue3;
+      intValue5 = -1;
+      name = acStack_348;
       do {
-        cPtr10 = cPtr2;
-        if (iVal5 == 0) break;
-        iVal5 = iVal5 + -1;
-        cPtr10 = cPtr2 + 1;
-        cVal1 = *cPtr2;
-        cPtr2 = cPtr10;
-      } while (cVal1 != '\0');
-      pCVar7 = pCVar9 + -uVal3;
-      cPtr2 = cPtr10 + -1;
-      for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-        *(uint32_t *)cPtr2 = *(uint32_t *)pCVar7;
+        charPtr10 = name;
+        if (intValue5 == 0) break;
+        intValue5 = intValue5 + -1;
+        charPtr10 = name + 1;
+        charValue1 = *name;
+        name = charPtr10;
+      } while (charValue1 != '\0');
+      pCVar7 = pCVar9 + -uintValue3;
+      name = charPtr10 + -1;
+      for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+        *(uint32_t *)name = *(uint32_t *)pCVar7;
         pCVar7 = pCVar7 + 4;
-        cPtr2 = cPtr2 + 4;
+        name = name + 4;
       }
       DStack_350 = _Stack_244.nFileSizeLow;
-      for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-        *cPtr2 = *pCVar7;
+      for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+        *name = *pCVar7;
         pCVar7 = pCVar7 + 1;
-        cPtr2 = cPtr2 + 1;
+        name = name + 1;
       }
-      stackB_34c = (uint8_t)(_Stack_244.dwFileAttributes >> 4) & 1;
+      stackByte_34c = (uint8_t)(_Stack_244.dwFileAttributes >> 4) & 1;
       if (_Stack_244.cFileName[0] != '.') {
-        (*arg3)(&stackCPtr_354,arg4);
+        (*param3)(&stackCharPtr_354,param4);
       }
-      iVal5 = FindNextFileA(hFindFile,&_Stack_244);
+      intValue5 = FindNextFileA(hFindFile,&_Stack_244);
     }
     FindClose(hFindFile);
   }
-  return;
+  return 0;
 }

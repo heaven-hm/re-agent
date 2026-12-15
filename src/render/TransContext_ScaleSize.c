@@ -3,7 +3,7 @@
  *
  * Name      : TransContext_ScaleSize
  * Module    : render
- * Signature : uint32_t TransContext_ScaleSize(float *arg1, float *arg2, double arg3)
+ * Signature : uint32_t TransContext_ScaleSize(float * out, float * size, double depth)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "render.h"
 
-uint32_t TransContext_ScaleSize(float *arg1, float *arg2, double arg3)
+uint32_t TransContext_ScaleSize(float * out, float * size, double depth)
 {
-  *arg1 = *arg2 * globalData_00bcab28 * (1.0 / arg3);
-  arg1[1] = arg2[1] * globalData_00bcab2c * (1.0 / arg3);
-  return;
+  *out = *size * globalData_00bcab28 * (1.0 / depth);
+  out[1] = size[1] * globalData_00bcab2c * (1.0 / depth);
+  return 0;
 }

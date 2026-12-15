@@ -3,7 +3,7 @@
  *
  * Name      : GraphOpen
  * Module    : misc
- * Signature : uint32_t GraphOpen(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t GraphOpen(uint32_t group, int32_t path)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,54 +15,54 @@
  */
 #include "misc.h"
 
-uint32_t GraphOpen(uint32_t arg1, int32_t arg2)
+uint32_t GraphOpen(uint32_t group, int32_t path)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint32_t local_20;
-  uint8_t local_1c [4];
-  int32_t local_18;
-  uint8_t * local_14;
-  uint32_t local_10;
-  uint32_t local_c;
-  uint32_t local_8;
-  uint32_t local_4;
+  uint32_t uintValue1;
+  int32_t find;
+  uint32_t localVar_20;
+  uint8_t localVar_1c [4];
+  int32_t open_004B1510;
+  uint8_t * localVar_14;
+  uint32_t localVar_10;
+  uint32_t localVar_c;
+  uint32_t localVar_8;
+  uint32_t localVar_4;
 
-  iVal2 = arg2;
-  local_18 = QFile_ReadWrite(arg2,&globalData_0053b604);
-  if (local_18 == 0) {
-    Warning_Show(string_Unable_to_open_s_for_reading_0054e410,iVal2);
-    return;
+  find = path;
+  open_004B1510 = File_Open_004B1510(path,&globalData_0053b604);
+  if (open_004B1510 == 0) {
+    Warning_Show(string_Unable_to_open_s_for_reading_0054e410,find);
+    return 0;
   }
-  local_14 = local_1c;
-  File_Read(local_18,&arg2,4);
-  uVal1 = arg1;
-  if (arg2 == -0x112234) {
-    local_10 = arg1;
-    local_c = 0;
-    local_8 = 0;
-    iVal2 = File_Eof(local_18);
-    while (iVal2 == 0) {
-      GraphStream_ReadInt(local_1c,&local_20);
-      iVal2 = GraphStream_Find(local_20);
-      if (iVal2 == 0) {
-        GraphStream_Skip(local_1c,2);
+  localVar_14 = localVar_1c;
+  File_Read(open_004B1510,&path,4);
+  uintValue1 = group;
+  if (path == -0x112234) {
+    localVar_10 = group;
+    localVar_c = 0;
+    localVar_8 = 0;
+    find = File_Eof(open_004B1510);
+    while (find == 0) {
+      GraphStream_ReadInt(localVar_1c,&localVar_20);
+      find = GraphStream_Find(localVar_20);
+      if (find == 0) {
+        GraphStream_Skip(localVar_1c,2);
       }
       else {
-        GraphStream_ReadByte(local_1c,&arg1);
-        local_4 = arg1 & 0xff;
-        (**(CodePointer **)(iVal2 + 0x10))(&local_14);
+        GraphStream_ReadByte(localVar_1c,&group);
+        localVar_4 = group & 0xff;
+        (**(CodePointer **)(find + 0x10))(&localVar_14);
       }
-      iVal2 = File_Eof(local_18);
+      find = File_Eof(open_004B1510);
     }
-    Debug_Log(uVal1,0);
+    Debug_Log(uintValue1,0);
   }
   else {
-    File_Flush(local_18);
-    File_Seek(local_18,0,0);
-    Graph_Read(arg1,local_1c);
+    File_Flush(open_004B1510);
+    File_Seek(open_004B1510,0,0);
+    Graph_Read(group,localVar_1c);
   }
-  File_Flush(local_18);
-  File_Close(local_18);
-  return;
+  File_Flush(open_004B1510);
+  File_Close(open_004B1510);
+  return 0;
 }

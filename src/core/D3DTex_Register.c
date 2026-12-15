@@ -19,5 +19,5 @@ uint32_t D3DTex_Register(void)
 {
   OffscreenBuffer_InitTextures();
   D3DTex_Init();
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponReloadEnter
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponReloadEnter(int32_t arg1)
+ * Signature : uint32_t HumanPlayer_WeaponReloadEnter(int32_t stateMachine)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponReloadEnter(int32_t arg1)
+uint32_t HumanPlayer_WeaponReloadEnter(int32_t stateMachine)
 {
-  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_WeaponReloadRun;
-  return;
+  *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponReloadRun;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Direct3DRender_ExcludeObject
  * Module    : d3d
- * Signature : uint32_t Direct3DRender_ExcludeObject(uint32_t *arg1)
+ * Signature : uint32_t Direct3DRender_ExcludeObject(uint32_t * arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "d3d.h"
 
-uint32_t Direct3DRender_ExcludeObject(uint32_t *arg1)
+uint32_t Direct3DRender_ExcludeObject(uint32_t * arg)
 {
-  float fVal1;
-  float fVal2;
-  float * fPtr3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
-  float fVal8;
-  float fVal9;
-  float fVal10;
-  uint32_t uVal11;
+  float floatValue1;
+  float floatValue2;
+  float * floatPtr3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
+  float floatValue8;
+  float floatValue9;
+  float floatValue10;
+  uint32_t uintValue11;
 
-  fVal10 = globalData_00bcaddc;
-  fVal9 = globalData_00bcadcc;
-  fVal2 = (float)arg1[1];
-  fPtr3 = (float *)*arg1;
-  fVal4 = -fVal2;
-  fVal1 = fPtr3[2];
-  if ((fVal2 + fPtr3[2] < globalData_00bcaddc) || (globalData_00bcadcc < fPtr3[2] - fVal2)) {
-    if ((uint32_t *)arg1[2] != (uint32_t *)0x0) {
-      *(uint32_t *)arg1[2] = 0;
+  floatValue10 = globalData_00bcaddc;
+  floatValue9 = globalData_00bcadcc;
+  floatValue2 = (float)arg[1];
+  floatPtr3 = (float *)*arg;
+  floatValue4 = -floatValue2;
+  floatValue1 = floatPtr3[2];
+  if ((floatValue2 + floatPtr3[2] < globalData_00bcaddc) || (globalData_00bcadcc < floatPtr3[2] - floatValue2)) {
+    if ((uint32_t *)arg[2] != (uint32_t *)0x0) {
+      *(uint32_t *)arg[2] = 0;
     }
-    arg1[3] = 1;
-    return;
+    arg[3] = 1;
+    return 0;
   }
-  fVal5 = (*fPtr3 - _globalData_00b46ce4 * fPtr3[2]) * _globalData_00b817a4;
-  fVal6 = (*fPtr3 - _globalData_00b46d1c * fPtr3[2]) * _globalData_00b46d20;
-  fVal7 = (fPtr3[1] - _globalData_00b816fc * fPtr3[2]) * _globalData_00b46d18;
-  fVal8 = (fPtr3[1] - _globalData_00b8179c * fPtr3[2]) * _globalData_00b46ce8;
-  if ((uint32_t *)arg1[2] != (uint32_t *)0x0) {
-    if ((((fVal5 <= fVal2) || (fVal4 <= fVal6)) || (fVal7 <= fVal2)) ||
-       ((fVal4 <= fVal8 || (fPtr3[2] <= fVal2 + 409.6)))) {
-      uVal11 = 0;
+  floatValue5 = (*floatPtr3 - _globalData_00b46ce4 * floatPtr3[2]) * _globalData_00b817a4;
+  floatValue6 = (*floatPtr3 - _globalData_00b46d1c * floatPtr3[2]) * _globalData_00b46d20;
+  floatValue7 = (floatPtr3[1] - _globalData_00b816fc * floatPtr3[2]) * _globalData_00b46d18;
+  floatValue8 = (floatPtr3[1] - _globalData_00b8179c * floatPtr3[2]) * _globalData_00b46ce8;
+  if ((uint32_t *)arg[2] != (uint32_t *)0x0) {
+    if ((((floatValue5 <= floatValue2) || (floatValue4 <= floatValue6)) || (floatValue7 <= floatValue2)) ||
+       ((floatValue4 <= floatValue8 || (floatPtr3[2] <= floatValue2 + 409.6)))) {
+      uintValue11 = 0;
     }
     else {
-      uVal11 = 1;
+      uintValue11 = 1;
     }
-    *(uint32_t *)arg1[2] = uVal11;
-    if ((fPtr3[2] - fVal2 <= fVal10) || (fVal9 <= fVal2 + fPtr3[2])) {
-      *(uint32_t *)arg1[2] = 0;
+    *(uint32_t *)arg[2] = uintValue11;
+    if ((floatPtr3[2] - floatValue2 <= floatValue10) || (floatValue9 <= floatValue2 + floatPtr3[2])) {
+      *(uint32_t *)arg[2] = 0;
     }
     else {
-      *(uint32_t *)arg1[2] = *(uint32_t *)arg1[2] & 1;
+      *(uint32_t *)arg[2] = *(uint32_t *)arg[2] & 1;
     }
   }
-  if ((((fVal4 <= fVal5) && (fVal6 <= fVal2)) && (fVal4 <= fVal7)) &&
-     ((fVal8 <= fVal2 && (fVal4 <= fVal1)))) {
-    arg1[3] = 0;
-    return;
+  if ((((floatValue4 <= floatValue5) && (floatValue6 <= floatValue2)) && (floatValue4 <= floatValue7)) &&
+     ((floatValue8 <= floatValue2 && (floatValue4 <= floatValue1)))) {
+    arg[3] = 0;
+    return 0;
   }
-  arg1[3] = 1;
-  return;
+  arg[3] = 1;
+  return 0;
 }

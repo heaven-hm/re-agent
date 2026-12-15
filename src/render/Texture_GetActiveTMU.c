@@ -17,14 +17,14 @@
 
 uint32_t Texture_GetActiveTMU(void)
 {
-  uint32_t uVal1;
-  uint32_t local_4;
+  uint32_t uintValue1;
+  uint32_t localVar_4;
 
-  local_4 = 0;
-  uVal1 = 0;
+  localVar_4 = 0;
+  uintValue1 = 0;
   if ((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fbc]) != (CodePointer *)0x0) {
-    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fbc]))(&local_4);
-    uVal1 = local_4;
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fbc]))(&localVar_4);
+    uintValue1 = localVar_4;
   }
-  return uVal1;
+  return uintValue1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Adpcm_Init
  * Module    : misc
- * Signature : uint32_t Adpcm_Init(uint16_t *arg1, uint32_t arg2)
+ * Signature : uint32_t Adpcm_Init(uint16_t * state, uint32_t channels)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "misc.h"
 
-uint32_t Adpcm_Init(uint16_t *arg1, uint32_t arg2)
+uint32_t Adpcm_Init(uint16_t * state, uint32_t channels)
 {
-  *arg1 = arg2;
-  arg1[3] = 0;
-  arg1[1] = 0;
-  arg1[4] = 0;
-  arg1[2] = 0;
-  *(uint8_t *)(arg1 + 5) = 0;
-  return;
+  *state = channels;
+  state[3] = 0;
+  state[1] = 0;
+  state[4] = 0;
+  state[2] = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((state + 5)))) = 0;
+  return 0;
 }

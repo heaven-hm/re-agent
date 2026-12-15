@@ -17,8 +17,8 @@
 
 long double Profile_GetMusicVolume(void)
 {
-  int32_t iVal1;
+  int32_t active;
 
-  iVal1 = Profile_GetActive();
-  return (long double)*(float *)(iVal1 + 0x228);
+  active = Profile_GetActive();
+  return (long double)*(float *)(active + 0x228);
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Sound_SetVolume
  * Module    : sound
- * Signature : uint32_t Sound_SetVolume(int32_t arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t Sound_SetVolume(int32_t task, uint32_t volume, uint32_t volume2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "sound.h"
 
-uint32_t Sound_SetVolume(int32_t arg1, uint32_t arg2, uint32_t arg3)
+uint32_t Sound_SetVolume(int32_t task, uint32_t volume, uint32_t volume2)
 {
-  uint32_t local_8;
-  uint32_t local_4;
+  uint32_t localVar_8;
+  uint32_t localVar_4;
 
-  local_8 = arg2;
-  local_4 = arg3;
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00548817 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
-            (arg1,&local_8);
-  return;
+  localVar_8 = volume;
+  localVar_4 = volume2;
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00548817 * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)])
+            (task,&localVar_8);
+  return 0;
 }

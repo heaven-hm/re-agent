@@ -3,7 +3,7 @@
  *
  * Name      : MenuItem_Move
  * Module    : menu
- * Signature : uint32_t MenuItem_Move(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t MenuItem_Move(uint32_t panel, int32_t direction)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "menu.h"
 
-uint32_t MenuItem_Move(uint32_t arg1, int32_t arg2)
+uint32_t MenuItem_Move(uint32_t panel, int32_t direction)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  uint32_t local_1c [7];
+  int32_t selected;
+  int32_t selected2;
+  uint32_t selectEvent;
+  int32_t intValue4;
+  uint32_t * uintPtr5;
+  uint32_t localVar_1c [7];
 
-  iVal1 = MenuItem_FindSelected(arg1);
-  if (arg2 < 1) {
-    iVal2 = MenuItem_FindSelected(arg1);
-    if (iVal2 == 0) {
-      iVal2 = MenuItem_FindFirst(arg1);
+  selected = MenuItem_FindSelected(panel);
+  if (direction < 1) {
+    selected2 = MenuItem_FindSelected(panel);
+    if (selected2 == 0) {
+      selected2 = MenuItem_FindFirst(panel);
     }
     else {
       while( true ) {
-        switch(igi_float_bits(arg2)) {
+        switch(igi_float_bits(direction)) {
         case 3229614080u:
-          iVal2 = *(int32_t *)(iVal2 + 0x40);
+          selected2 = *(int32_t *)(selected2 + 0x40);
           break;
         case 3225419776u:
-          iVal2 = *(int32_t *)(iVal2 + 0x3c);
+          selected2 = *(int32_t *)(selected2 + 0x3c);
           break;
         case 3221225472u:
-          iVal2 = *(int32_t *)(iVal2 + 0x48);
+          selected2 = *(int32_t *)(selected2 + 0x48);
           break;
         case 3212836864u:
-          iVal2 = *(int32_t *)(iVal2 + 0x44);
+          selected2 = *(int32_t *)(selected2 + 0x44);
           break;
         default:
           Error_Show(string_MenuItem_Move_called_with_ille_0054e730);
@@ -51,39 +51,39 @@ uint32_t MenuItem_Move(uint32_t arg1, int32_t arg2)
                     // WARNING: Do nothing block with infinite loop
           } while( true );
         }
-        if (iVal2 == 0) {
+        if (selected2 == 0) {
           return 0;
         }
-        iVal2 = MenuItem_FindById(arg1,iVal2);
-        if (*(char *)(iVal2 + 0x4c) == '\0') break;
-        if (iVal2 == 0) {
+        selected2 = MenuItem_FindById(panel,selected2);
+        if (*(char *)(selected2 + 0x4c) == '\0') break;
+        if (selected2 == 0) {
           return 0;
         }
       }
     }
   }
   else {
-    iVal2 = MenuItem_FindById(arg1,arg2);
-    if (*(char *)(iVal2 + 0x4c) != '\0') {
+    selected2 = MenuItem_FindById(panel,direction);
+    if (*(char *)(selected2 + 0x4c) != '\0') {
       return 0;
     }
   }
-  if (iVal2 == 0) {
+  if (selected2 == 0) {
     return 0;
   }
-  uPtr5 = local_1c;
-  for (iVal4 = 7; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *uPtr5 = 0;
-    uPtr5 = uPtr5 + 1;
+  uintPtr5 = localVar_1c;
+  for (intValue4 = 7; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *uintPtr5 = 0;
+    uintPtr5 = uintPtr5 + 1;
   }
-  local_1c[0] = *(uint32_t *)(iVal2 + 0x38);
-  uVal3 = MenuItem_GetSelectEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)])
-            (iVal2,local_1c);
-  if (iVal1 != 0) {
-    uVal3 = MenuItem_GetSelectEvent();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
-              (iVal1,local_1c);
+  localVar_1c[0] = *(uint32_t *)(selected2 + 0x38);
+  selectEvent = MenuItem_GetSelectEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(selectEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(selected2 + 0x1c)])
+            (selected2,localVar_1c);
+  if (selected != 0) {
+    selectEvent = MenuItem_GetSelectEvent();
+    (*(CodePointer *)(&globalData_00a96ae0)[(selectEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(selected + 0x1c)])
+              (selected,localVar_1c);
   }
   return 1;
 }

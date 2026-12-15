@@ -3,7 +3,7 @@
  *
  * Name      : AIDetection_RemoveRefs
  * Module    : ai
- * Signature : uint32_t AIDetection_RemoveRefs(int32_t arg1)
+ * Signature : uint32_t AIDetection_RemoveRefs(int32_t detection)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "ai.h"
 
-uint32_t AIDetection_RemoveRefs(int32_t arg1)
+uint32_t AIDetection_RemoveRefs(int32_t detection)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
 
-  uPtr1 = *(uint32_t **)(arg1 + 0x18);
-  for (uPtr2 = (uint32_t *)**(uint32_t **)(arg1 + 0x18); uPtr2 != (uint32_t *)0x0;
-      uPtr2 = (uint32_t *)*uPtr2) {
-    TaskRef_Remove(uPtr1[2]);
-    uPtr1 = uPtr2;
+  uintPtr1 = *((uint32_t **)igi_ptr((uintptr_t)((detection + 0x18))));
+  for (uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(**(uint32_t **)(detection + 0x18)))); uintPtr2 != (uint32_t *)0x0;
+      uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)))) {
+    TaskRef_Remove(uintPtr1[2]);
+    uintPtr1 = uintPtr2;
   }
-  uPtr1 = *(uint32_t **)(arg1 + 0x24);
-  for (uPtr2 = (uint32_t *)**(uint32_t **)(arg1 + 0x24); uPtr2 != (uint32_t *)0x0;
-      uPtr2 = (uint32_t *)*uPtr2) {
-    TaskRef_Remove(uPtr1[2]);
-    uPtr1 = uPtr2;
+  uintPtr1 = *((uint32_t **)igi_ptr((uintptr_t)((detection + 0x24))));
+  for (uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(**(uint32_t **)(detection + 0x24)))); uintPtr2 != (uint32_t *)0x0;
+      uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)))) {
+    TaskRef_Remove(uintPtr1[2]);
+    uintPtr1 = uintPtr2;
   }
-  return;
+  return 0;
 }

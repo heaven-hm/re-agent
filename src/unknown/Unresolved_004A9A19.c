@@ -18,5 +18,5 @@
 uint32_t Unresolved_004A9A19(void)
 {
   Unresolved_004A96AC();
-  return;
+  return 0;
 }

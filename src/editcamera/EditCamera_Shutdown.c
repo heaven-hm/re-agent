@@ -22,5 +22,5 @@ uint32_t EditCamera_Shutdown(void)
   QTaskList_Free(globalData_00a7b278);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7b260) & 0xFFFFULL))));
   ParamEnum_Free(&globalData_00a7b268);
-  return;
+  return 0;
 }

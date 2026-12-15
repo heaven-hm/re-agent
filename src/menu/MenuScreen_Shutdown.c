@@ -22,5 +22,5 @@ uint32_t MenuScreen_Shutdown(void)
   QTaskList_Free(globalData_0057bc04);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b800) & 0xFFFFULL))));
   globalData_0053b800 = 0x181;
-  return;
+  return 0;
 }

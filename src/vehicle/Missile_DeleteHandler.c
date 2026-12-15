@@ -3,7 +3,7 @@
  *
  * Name      : Missile_DeleteHandler
  * Module    : vehicle
- * Signature : uint32_t Missile_DeleteHandler(int32_t arg1)
+ * Signature : uint32_t Missile_DeleteHandler(int32_t matrix)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_DeleteHandler(int32_t arg1)
+uint32_t Missile_DeleteHandler(int32_t matrix)
 {
-  uint32_t uVal1;
+  uint32_t world;
 
-  Vehicle_Free(arg1);
-  if (*(int32_t *)(arg1 + 0x858) != 0) {
-    TaskRef_Remove(*(int32_t *)(arg1 + 0x858));
+  Vehicle_Free(matrix);
+  if (*(int32_t *)(matrix + 0x858) != 0) {
+    TaskRef_Remove(*(int32_t *)(matrix + 0x858));
   }
-  if (*(int32_t *)(arg1 + 0x85c) != 0) {
-    TaskRef_Remove(*(int32_t *)(arg1 + 0x85c));
+  if (*(int32_t *)(matrix + 0x85c) != 0) {
+    TaskRef_Remove(*(int32_t *)(matrix + 0x85c));
   }
-  if (*(int32_t *)(arg1 + 0x860) != 0) {
-    TaskRef_Remove(*(int32_t *)(arg1 + 0x860));
+  if (*(int32_t *)(matrix + 0x860) != 0) {
+    TaskRef_Remove(*(int32_t *)(matrix + 0x860));
   }
-  uVal1 = Game_GetWorld(arg1);
-  DynCube_Remove(uVal1);
-  return;
+  world = Game_GetWorld(matrix);
+  DynCube_Remove(world);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Water_TestLines
  * Module    : fx
- * Signature : uint32_t Water_TestLines(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Water_TestLines(int32_t weight, uint32_t * quat)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,76 +15,76 @@
  */
 #include "fx.h"
 
-uint32_t Water_TestLines(int32_t arg1, uint32_t *arg2)
+uint32_t Water_TestLines(int32_t weight, uint32_t * quat)
 {
-  float fVal1;
-  float fVal2;
-  int32_t iVal3;
-  double * dPtr4;
-  uint32_t * uPtr5;
-  uint32_t * uPtr6;
-  uint32_t * uPtr7;
-  double * local_80;
-  int32_t local_7c;
-  uint32_t local_78 [4];
-  uint32_t local_68;
-  uint32_t local_64;
-  double local_60;
-  uint32_t local_40;
-  uint32_t local_3c;
-  uint32_t local_38;
-  uint32_t local_2c;
-  uint32_t local_28;
-  uint32_t local_20;
-  double local_18;
+  float floatValue1;
+  float floatValue2;
+  int32_t intValue3;
+  double * doublePtr4;
+  uint32_t * uintPtr5;
+  uint32_t * uintPtr6;
+  uint32_t * uintPtr7;
+  double * localVar_80;
+  int32_t localVar_7c;
+  uint32_t localVar_78 [4];
+  uint32_t localVar_68;
+  uint32_t localVar_64;
+  double localVar_60;
+  uint32_t localVar_40;
+  uint32_t localVar_3c;
+  uint32_t localVar_38;
+  uint32_t localVar_2c;
+  uint32_t localVar_28;
+  uint32_t localVar_20;
+  double localVar_18;
 
-  local_7c = 0;
-  uPtr5 = (uint32_t *)arg2[8];
-  dPtr4 = (double *)*arg2;
-  if (0 < (int32_t)arg2[2]) {
-    local_80 = (double *)(arg2[1] + 0x10);
+  localVar_7c = 0;
+  uintPtr5 = (uint32_t *)quat[8];
+  doublePtr4 = (double *)*quat;
+  if (0 < (int32_t)quat[2]) {
+    localVar_80 = (double *)(quat[1] + 0x10);
     do {
-      if ((((*(double *)(arg1 + 0x4be8) <= *dPtr4) && (*dPtr4 <= *(double *)(arg1 + 0x4c00))
-           ) && (*(double *)(arg1 + 0x4bf0) <= dPtr4[1])) &&
-         (dPtr4[1] <= *(double *)(arg1 + 0x4c08))) {
-        local_40 = 0;
-        local_3c = 0;
-        local_38 = 0x3f800000;
-        fVal1 = *(float *)(arg1 + 0x4b78) * 0.5 + *(float *)(arg1 + 0x4b8c);
-        local_28 = *(uint32_t *)(globalData_00a44344 + 0xd3c);
-        local_78[2] = *(uint32_t *)dPtr4;
-        local_60 = (double)fVal1;
-        fVal2 = (float)dPtr4[2] - fVal1;
-        local_2c = *(uint32_t *)(globalData_00a44344 + 0xd64);
-        local_68 = *(uint32_t *)(dPtr4 + 1);
-        local_78[3] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
-        local_64 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 0xc));
-        if (fVal2 < 0.0) {
-          fVal2 = -fVal2;
+      if ((((*(double *)(weight + 0x4be8) <= *doublePtr4) && (*doublePtr4 <= *(double *)(weight + 0x4c00))
+           ) && (*(double *)(weight + 0x4bf0) <= doublePtr4[1])) &&
+         (doublePtr4[1] <= *(double *)(weight + 0x4c08))) {
+        localVar_40 = 0;
+        localVar_3c = 0;
+        localVar_38 = 0x3f800000;
+        floatValue1 = *(float *)(weight + 0x4b78) * 0.5 + *(float *)(weight + 0x4b8c);
+        localVar_28 = *(uint32_t *)(globalData_00a44344 + 0xd3c);
+        localVar_78[2] = *(uint32_t *)doublePtr4;
+        localVar_60 = (double)floatValue1;
+        floatValue2 = (float)doublePtr4[2] - floatValue1;
+        localVar_2c = *(uint32_t *)(globalData_00a44344 + 0xd64);
+        localVar_68 = *(uint32_t *)(doublePtr4 + 1);
+        localVar_78[3] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
+        localVar_64 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 0xc));
+        if (floatValue2 < 0.0) {
+          floatValue2 = -floatValue2;
         }
-        if ((fVal1 < (float)*local_80 != fVal1 < (float)dPtr4[2]) &&
-           ((uPtr5[0x16] == 0 || (fVal2 < (float)*(double *)(uPtr5 + 0x18))))) {
-          fVal1 = fVal1 - (float)dPtr4[2];
-          local_20 = 1;
-          local_78[0] = 0;
-          if (fVal1 < 0.0) {
-            fVal1 = -fVal1;
+        if ((floatValue1 < (float)*localVar_80 != floatValue1 < (float)doublePtr4[2]) &&
+           ((uintPtr5[0x16] == 0 || (floatValue2 < (float)*(double *)(uintPtr5 + 0x18))))) {
+          floatValue1 = floatValue1 - (float)doublePtr4[2];
+          localVar_20 = 1;
+          localVar_78[0] = 0;
+          if (floatValue1 < 0.0) {
+            floatValue1 = -floatValue1;
           }
-          local_18 = (double)fVal1;
-          uPtr6 = local_78;
-          uPtr7 = uPtr5;
-          for (iVal3 = 0x1c; iVal3 != 0; iVal3 = iVal3 + -1) {
-            *uPtr7 = *uPtr6;
-            uPtr6 = uPtr6 + 1;
-            uPtr7 = uPtr7 + 1;
+          localVar_18 = (double)floatValue1;
+          uintPtr6 = localVar_78;
+          uintPtr7 = uintPtr5;
+          for (intValue3 = 0x1c; intValue3 != 0; intValue3 = intValue3 + -1) {
+            *uintPtr7 = *uintPtr6;
+            uintPtr6 = uintPtr6 + 1;
+            uintPtr7 = uintPtr7 + 1;
           }
         }
       }
-      local_80 = local_80 + 3;
-      dPtr4 = dPtr4 + 3;
-      uPtr5 = uPtr5 + 0x1c;
-      local_7c = local_7c + 1;
-    } while (local_7c < (int32_t)arg2[2]);
+      localVar_80 = localVar_80 + 3;
+      doublePtr4 = doublePtr4 + 3;
+      uintPtr5 = uintPtr5 + 0x1c;
+      localVar_7c = localVar_7c + 1;
+    } while (localVar_7c < (int32_t)quat[2]);
   }
-  return;
+  return 0;
 }

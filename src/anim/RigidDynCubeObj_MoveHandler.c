@@ -3,7 +3,7 @@
  *
  * Name      : RigidDynCubeObj_MoveHandler
  * Module    : anim
- * Signature : uint32_t RigidDynCubeObj_MoveHandler(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t RigidDynCubeObj_MoveHandler(int32_t param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "anim.h"
 
-uint32_t RigidDynCubeObj_MoveHandler(int32_t arg1, int32_t arg2)
+uint32_t RigidDynCubeObj_MoveHandler(int32_t param1, int32_t param2)
 {
-  float fVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
-  long double fVal5;
+  float floatValue1;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
+  long double radius;
 
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(param1 + 0x9c) <= *(float *)(param1 + 0xa0)) {
+    floatValue1 = *(float *)(param1 + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(param1 + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(param1 + 0x98) <= floatValue1) {
+    if (*(float *)(param1 + 0x9c) <= *(float *)(param1 + 0xa0)) {
+      floatValue1 = *(float *)(param1 + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(param1 + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(param1 + 0x98);
   }
-  fVal5 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
-  DynCube_Move(globalData_00a44344,arg1,arg2,(float)(fVal5 * (long double)fVal1));
-  uPtr3 = (uint32_t *)(arg2 + 0x18);
-  uPtr4 = (uint32_t *)(arg1 + 0x70);
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr4 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr4 = uPtr4 + 1;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(param1 + 0x6c));
+  DynCube_Move(globalData_00a44344,param1,param2,(float)(radius * (long double)floatValue1));
+  uintPtr3 = (uint32_t *)(param2 + 0x18);
+  uintPtr4 = (uint32_t *)(param1 + 0x70);
+  for (intValue2 = 10; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr4 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  return;
+  return 0;
 }

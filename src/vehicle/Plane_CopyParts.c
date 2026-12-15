@@ -3,7 +3,7 @@
  *
  * Name      : Plane_CopyParts
  * Module    : vehicle
- * Signature : uint32_t Plane_CopyParts(int32_t arg1)
+ * Signature : uint32_t Plane_CopyParts(int32_t param)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,68 +15,68 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_CopyParts(int32_t arg1)
+uint32_t Plane_CopyParts(int32_t param)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  float fVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  uint32_t * uPtr6;
-  uint32_t * uPtr7;
-  uint32_t * uPtr8;
-  float * fPtr9;
-  uint32_t * uPtr10;
-  float * fPtr11;
+  int32_t intValue2;
+  float floatValue3;
+  int32_t intValue4;
+  int32_t intValue5;
+  uint32_t * uintPtr6;
+  uint32_t * uintPtr7;
+  uint32_t * uintPtr8;
+  float * floatPtr9;
+  uint32_t * uintPtr10;
+  float * floatPtr11;
 
-  iVal4 = arg1;
-  ptrVal1 = (int32_t *)(arg1 + 0x1b4);
-  arg1 = 0;
-  iVal2 = *(int32_t *)(*ptrVal1 + 0x2d4);
-  if (0 < *(int32_t *)(iVal2 + 0x28)) {
-    uPtr7 = (uint32_t *)(iVal4 + 0x748);
-    uPtr6 = (uint32_t *)(iVal2 + 0x2c);
+  intValue4 = param;
+  ptrVal1 = (int32_t *)(param + 0x1b4);
+  param = 0;
+  intValue2 = *(int32_t *)(*ptrVal1 + 0x2d4);
+  if (0 < *(int32_t *)(intValue2 + 0x28)) {
+    uintPtr7 = (uint32_t *)(intValue4 + 0x748);
+    uintPtr6 = (uint32_t *)(intValue2 + 0x2c);
     do {
-      uPtr8 = uPtr6;
-      uPtr10 = uPtr7;
-      for (iVal5 = 7; iVal5 != 0; iVal5 = iVal5 + -1) {
-        *uPtr10 = *uPtr8;
-        uPtr8 = uPtr8 + 1;
-        uPtr10 = uPtr10 + 1;
+      uintPtr8 = uintPtr6;
+      uintPtr10 = uintPtr7;
+      for (intValue5 = 7; intValue5 != 0; intValue5 = intValue5 + -1) {
+        *uintPtr10 = *uintPtr8;
+        uintPtr8 = uintPtr8 + 1;
+        uintPtr10 = uintPtr10 + 1;
       }
-      arg1 = arg1 + 1;
-      uPtr7 = uPtr7 + 7;
-      uPtr6 = uPtr6 + 7;
-    } while (arg1 < *(int32_t *)(iVal2 + 0x28));
+      param = param + 1;
+      uintPtr7 = uintPtr7 + 7;
+      uintPtr6 = uintPtr6 + 7;
+    } while (param < *(int32_t *)(intValue2 + 0x28));
   }
-  *(uint32_t *)(iVal4 + 0x7ac) = 0x46800000;
-  fVal3 = *(float *)(iVal4 + 0x780) * 0.5;
-  *(uint32_t *)(iVal4 + 0x7a0) = *(uint32_t *)(iVal4 + 0x784);
-  *(uint32_t *)(iVal4 + 0x7c8) = 0xc6800000;
-  *(uint32_t *)(iVal4 + 0x7a4) = *(uint32_t *)(iVal4 + 0x788);
-  *(float *)(iVal4 + 0x79c) = fVal3;
-  *(uint32_t *)(iVal4 + 0x7a8) = *(uint32_t *)(iVal4 + 0x78c);
-  *(uint32_t *)(iVal4 + 0x7b4) = *(uint32_t *)(iVal4 + 0x798);
-  *(uint32_t *)(iVal4 + 0x7bc) = *(uint32_t *)(iVal4 + 0x784);
-  *(float *)(iVal4 + 0x7b0) = -*(float *)(iVal4 + 0x794);
-  *(uint32_t *)(iVal4 + 0x7c0) = *(uint32_t *)(iVal4 + 0x788);
-  *(float *)(iVal4 + 0x7b8) = fVal3;
-  *(uint32_t *)(iVal4 + 0x7c4) = *(uint32_t *)(iVal4 + 0x78c);
-  *(float *)(iVal4 + 0x7cc) = -*(float *)(iVal4 + 0x794);
-  *(uint32_t *)(iVal4 + 2000) = *(uint32_t *)(iVal4 + 0x798);
-  fPtr9 = (float *)(iVal4 + 0x79c);
-  fPtr11 = (float *)(iVal2 + 0x80);
-  for (iVal5 = 7; iVal5 != 0; iVal5 = iVal5 + -1) {
-    *fPtr11 = *fPtr9;
-    fPtr9 = fPtr9 + 1;
-    fPtr11 = fPtr11 + 1;
+  *(uint32_t *)(intValue4 + 0x7ac) = 0x46800000;
+  floatValue3 = *(float *)(intValue4 + 0x780) * 0.5;
+  *(uint32_t *)(intValue4 + 0x7a0) = *(uint32_t *)(intValue4 + 0x784);
+  *(uint32_t *)(intValue4 + 0x7c8) = 0xc6800000;
+  *(uint32_t *)(intValue4 + 0x7a4) = *(uint32_t *)(intValue4 + 0x788);
+  *(float *)(intValue4 + 0x79c) = floatValue3;
+  *(uint32_t *)(intValue4 + 0x7a8) = *(uint32_t *)(intValue4 + 0x78c);
+  *(uint32_t *)(intValue4 + 0x7b4) = *(uint32_t *)(intValue4 + 0x798);
+  *(uint32_t *)(intValue4 + 0x7bc) = *(uint32_t *)(intValue4 + 0x784);
+  *(float *)(intValue4 + 0x7b0) = -*(float *)(intValue4 + 0x794);
+  *(uint32_t *)(intValue4 + 0x7c0) = *(uint32_t *)(intValue4 + 0x788);
+  *(float *)(intValue4 + 0x7b8) = floatValue3;
+  *(uint32_t *)(intValue4 + 0x7c4) = *(uint32_t *)(intValue4 + 0x78c);
+  *(float *)(intValue4 + 0x7cc) = -*(float *)(intValue4 + 0x794);
+  *(uint32_t *)(intValue4 + 2000) = *(uint32_t *)(intValue4 + 0x798);
+  floatPtr9 = (float *)(intValue4 + 0x79c);
+  floatPtr11 = (float *)(intValue2 + 0x80);
+  for (intValue5 = 7; intValue5 != 0; intValue5 = intValue5 + -1) {
+    *floatPtr11 = *floatPtr9;
+    floatPtr9 = floatPtr9 + 1;
+    floatPtr11 = floatPtr11 + 1;
   }
-  fPtr9 = (float *)(iVal4 + 0x7b8);
-  fPtr11 = (float *)(iVal2 + 0x9c);
-  for (iVal5 = 7; iVal5 != 0; iVal5 = iVal5 + -1) {
-    *fPtr11 = *fPtr9;
-    fPtr9 = fPtr9 + 1;
-    fPtr11 = fPtr11 + 1;
+  floatPtr9 = (float *)(intValue4 + 0x7b8);
+  floatPtr11 = (float *)(intValue2 + 0x9c);
+  for (intValue5 = 7; intValue5 != 0; intValue5 = intValue5 + -1) {
+    *floatPtr11 = *floatPtr9;
+    floatPtr9 = floatPtr9 + 1;
+    floatPtr11 = floatPtr11 + 1;
   }
-  return;
+  return 0;
 }

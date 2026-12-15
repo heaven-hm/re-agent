@@ -3,7 +3,7 @@
  *
  * Name      : LevelLoad
  * Module    : core
- * Signature : uint32_t LevelLoad(uint32_t arg1, uint32_t arg2)
+ * Signature : uint32_t LevelLoad(uint32_t direction, uint32_t fps)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "core.h"
 
-uint32_t LevelLoad(uint32_t arg1, uint32_t arg2)
+uint32_t LevelLoad(uint32_t direction, uint32_t fps)
 {
-  uint8_t local_100 [256];
+  uint8_t localVar_100 [256];
 
-  Game_DataSymbolLoad(local_100,string_s_objects_qsc_0054e090,arg1);
-  Level_Load(local_100,arg2);
-  return;
+  Game_DataSymbolLoad(localVar_100,string_s_objects_qsc_0054e090,direction);
+  Level_Load(localVar_100,fps);
+  return 0;
 }

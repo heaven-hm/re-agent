@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_IsCameraOutside
  * Module    : fx
- * Signature : uint32_t RainObj_IsCameraOutside(int32_t arg1)
+ * Signature : uint32_t RainObj_IsCameraOutside(int32_t result)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "fx.h"
 
-uint32_t RainObj_IsCameraOutside(int32_t arg1)
+uint32_t RainObj_IsCameraOutside(int32_t result)
 {
-  double dVal1;
-  double dVal2;
+  double doubleValue1;
+  double doubleValue2;
 
-  if (*(double *)(arg1 + 0x2c38) < 0.0) {
+  if (*(double *)(result + 0x2c38) < 0.0) {
     return 0;
   }
-  if ((((*(double *)(arg1 + 0x2c18) + *(double *)(arg1 + 0x2c08) +
-         *(double *)(arg1 + 0x2c10) != 0.0) &&
-       (dVal1 = *(double *)(arg1 + 0x2c38) * 2048.0,
-       *(double *)(arg1 + 0x2c20) - dVal1 <= *(double *)(arg1 + 0x2c08))) &&
-      (dVal2 = *(double *)(arg1 + 0x2c40) * 2048.0,
-      *(double *)(arg1 + 0x2c28) - dVal2 <= *(double *)(arg1 + 0x2c10))) &&
-     ((*(double *)(arg1 + 0x2c08) <= dVal1 + *(double *)(arg1 + 0x2c20) &&
-      (*(double *)(arg1 + 0x2c10) <= dVal2 + *(double *)(arg1 + 0x2c28))))) {
+  if ((((*(double *)(result + 0x2c18) + *(double *)(result + 0x2c08) +
+         *(double *)(result + 0x2c10) != 0.0) &&
+       (doubleValue1 = *(double *)(result + 0x2c38) * 2048.0,
+       *(double *)(result + 0x2c20) - doubleValue1 <= *(double *)(result + 0x2c08))) &&
+      (doubleValue2 = *(double *)(result + 0x2c40) * 2048.0,
+      *(double *)(result + 0x2c28) - doubleValue2 <= *(double *)(result + 0x2c10))) &&
+     ((*(double *)(result + 0x2c08) <= doubleValue1 + *(double *)(result + 0x2c20) &&
+      (*(double *)(result + 0x2c10) <= doubleValue2 + *(double *)(result + 0x2c28))))) {
     return 0;
   }
   return 1;

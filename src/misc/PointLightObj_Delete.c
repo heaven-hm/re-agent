@@ -3,7 +3,7 @@
  *
  * Name      : PointLightObj_Delete
  * Module    : misc
- * Signature : uint32_t PointLightObj_Delete(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t PointLightObj_Delete(uint32_t world, int32_t length)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "misc.h"
 
-uint32_t PointLightObj_Delete(uint32_t arg1, int32_t arg2)
+uint32_t PointLightObj_Delete(uint32_t world, int32_t length)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  int32_t iVal4;
+  int32_t intValue1;
+  uint32_t uintValue2;
+  int32_t intValue3;
+  int32_t intValue4;
 
-  DynCube_Remove(arg1,arg2);
-  iVal1 = *(int32_t *)(*(int32_t *)(arg2 + 0x78) + globalData_00afa814);
+  DynCube_Remove(world,length);
+  intValue1 = *(int32_t *)(*(int32_t *)(length + 0x78) + globalData_00afa814);
   globalData_00afa808 = globalData_00afa808 + -1;
-  if (iVal1 != globalData_00afa808) {
-    iVal4 = *(int32_t *)(globalData_00afa804 + globalData_00afa808 * 4) * globalData_00afa810 + globalData_00afa800;
-    uVal2 = *(uint32_t *)(globalData_00afa804 + iVal1 * 4);
-    iVal3 = *(int32_t *)(globalData_00afa814 + iVal4);
-    *(uint32_t *)(globalData_00afa804 + iVal1 * 4) = *(uint32_t *)(globalData_00afa804 + iVal3 * 4);
-    *(uint32_t *)(globalData_00afa804 + iVal3 * 4) = uVal2;
-    *(int32_t *)(globalData_00afa814 + iVal4) = iVal1;
+  if (intValue1 != globalData_00afa808) {
+    intValue4 = *(int32_t *)(globalData_00afa804 + globalData_00afa808 * 4) * globalData_00afa810 + globalData_00afa800;
+    uintValue2 = *(uint32_t *)(globalData_00afa804 + intValue1 * 4);
+    intValue3 = *(int32_t *)(globalData_00afa814 + intValue4);
+    *(uint32_t *)(globalData_00afa804 + intValue1 * 4) = *(uint32_t *)(globalData_00afa804 + intValue3 * 4);
+    *(uint32_t *)(globalData_00afa804 + intValue3 * 4) = uintValue2;
+    *(int32_t *)(globalData_00afa814 + intValue4) = intValue1;
   }
-  QTask_FindType(arg2);
-  return;
+  Task_Delete(length);
+  return 0;
 }

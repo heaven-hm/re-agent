@@ -3,7 +3,7 @@
  *
  * Name      : AIFallFlat_Update
  * Module    : ai
- * Signature : uint32_t AIFallFlat_Update(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t AIFallFlat_Update(uint32_t aiState, int32_t valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "ai.h"
 
-uint32_t AIFallFlat_Update(uint32_t arg1, int32_t arg2)
+uint32_t AIFallFlat_Update(uint32_t aiState, int32_t valueA)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t stackI_8;
+  int32_t intValue1;
+  int32_t frames;
+  int32_t stackInt_8;
 
-  iVal1 = *(int32_t *)(arg2 + 0x28);
-  iVal2 = Flow_GetFrames();
+  intValue1 = *(int32_t *)(valueA + 0x28);
+  frames = Flow_GetFrames();
   Debug_Log
-            (arg1,0xffffffff,string_Fall_flat_d_00541c7c,*(int32_t *)(iVal1 + 0xc) - iVal2);
-  HumanAI_SetChannel(arg1,2,0x3f800000);
-  if (*(int32_t *)(iVal1 + 0xc) < 0) {
-    iVal2 = Flow_GetFrames();
-    stackI_8 = (int32_t)(int64_t)ROUND(*(float *)(iVal1 + 8) * -30.0);
-    *(int32_t *)(iVal1 + 0xc) = iVal2 - stackI_8;
+            (aiState,0xffffffff,string_Fall_flat_d_00541c7c,*(int32_t *)(intValue1 + 0xc) - frames);
+  HumanAI_SetChannel(aiState,2,0x3f800000);
+  if (*(int32_t *)(intValue1 + 0xc) < 0) {
+    frames = Flow_GetFrames();
+    stackInt_8 = (int32_t)(int64_t)ROUND(*(float *)(intValue1 + 8) * -30.0);
+    *(int32_t *)(intValue1 + 0xc) = frames - stackInt_8;
   }
-  iVal2 = Flow_GetFrames();
-  if (*(int32_t *)(iVal1 + 0xc) < iVal2) {
-    HumanAI_EndAction(arg1,arg2);
+  frames = Flow_GetFrames();
+  if (*(int32_t *)(intValue1 + 0xc) < frames) {
+    HumanAI_EndAction(aiState,valueA);
   }
-  return;
+  return 0;
 }

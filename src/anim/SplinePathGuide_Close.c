@@ -27,5 +27,5 @@ uint32_t SplinePathGuide_Close(void)
   globalData_0054ed53 = 0xff;
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ed50) & 0xFFFFULL))));
   globalData_0054ed50 = 0x181;
-  return;
+  return 0;
 }

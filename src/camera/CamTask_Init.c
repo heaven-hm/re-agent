@@ -17,9 +17,9 @@
 
 uint32_t CamTask_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
 
-  uVal1 = Task_GetRootType(0,0);
-  globalData_0054f768 = TaskType_New(string_CamTask_0054f76c,0x88,uVal1);
-  return;
+  rootType = Task_GetRootType(0,0);
+  globalData_0054f768 = TaskType_New(string_CamTask_0054f76c,0x88,rootType);
+  return 0;
 }

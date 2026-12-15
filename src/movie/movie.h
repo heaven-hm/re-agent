@@ -15,7 +15,9 @@ extern "C" {
 
 uint32_t Movie_AddSubtitle();
 uint32_t Movie_BlitFrame();
+uint32_t Movie_Close();
 uint32_t Movie_Draw();
+uint32_t Movie_InitVideo();
 uint32_t Movie_IsPlaying();
 uint32_t Movie_LayoutSubtitle();
 bool Movie_LoadSubtitles();

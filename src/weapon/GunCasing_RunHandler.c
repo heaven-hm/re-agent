@@ -3,7 +3,7 @@
  *
  * Name      : GunCasing_RunHandler
  * Module    : weapon
- * Signature : uint32_t GunCasing_RunHandler(int32_t arg1)
+ * Signature : uint32_t GunCasing_RunHandler(int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,74 +15,74 @@
  */
 #include "weapon.h"
 
-uint32_t GunCasing_RunHandler(int32_t arg1)
+uint32_t GunCasing_RunHandler(int32_t count)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  int32_t iVal4;
-  float * fPtr5;
-  float * fPtr6;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  int32_t intValue4;
+  float * floatPtr5;
+  float * floatPtr6;
   float afStack_28 [4];
-  float stackF_18;
-  float stackF_14;
-  float stackF_10;
-  float stackF_c;
-  float stackF_8;
-  int32_t stackI_4;
+  float stackFloat_18;
+  float stackFloat_14;
+  float stackFloat_10;
+  float stackFloat_c;
+  float stackFloat_8;
+  int32_t stackInt_4;
 
-  if (*(int32_t *)(arg1 + 0xf0) == 0) {
-    QTask_FindType(arg1);
-    return;
+  if (*(int32_t *)(count + 0xf0) == 0) {
+    Task_Delete(count);
+    return 0;
   }
-  fVal1 = *(float *)(arg1 + 0x11c) * 0.985;
-  fPtr6 = (float *)(arg1 + 0x70);
-  *(int32_t *)(arg1 + 0xf0) = *(int32_t *)(arg1 + 0xf0) + -1;
-  *(float *)(arg1 + 0x11c) = fVal1;
-  fVal2 = *(float *)(arg1 + 0x120) * 0.985;
-  *(float *)(arg1 + 0x120) = fVal2;
-  fVal3 = (*(float *)(arg1 + 0x124) - 44.600887) * 0.985;
-  *(float *)(arg1 + 0x124) = fVal3;
-  *(double *)(arg1 + 0x20) = (double)(fVal1 + (float)*(double *)(arg1 + 0x20));
-  *(double *)(arg1 + 0x28) = (double)(fVal2 + (float)*(double *)(arg1 + 0x28));
-  *(double *)(arg1 + 0x30) = (double)(fVal3 + (float)*(double *)(arg1 + 0x30));
+  floatValue1 = *(float *)(count + 0x11c) * 0.985;
+  floatPtr6 = (float *)(count + 0x70);
+  *(int32_t *)(count + 0xf0) = *(int32_t *)(count + 0xf0) + -1;
+  *(float *)(count + 0x11c) = floatValue1;
+  floatValue2 = *(float *)(count + 0x120) * 0.985;
+  *(float *)(count + 0x120) = floatValue2;
+  floatValue3 = (*(float *)(count + 0x124) - 44.600887) * 0.985;
+  *(float *)(count + 0x124) = floatValue3;
+  *(double *)(count + 0x20) = (double)(floatValue1 + (float)*(double *)(count + 0x20));
+  *(double *)(count + 0x28) = (double)(floatValue2 + (float)*(double *)(count + 0x28));
+  *(double *)(count + 0x30) = (double)(floatValue3 + (float)*(double *)(count + 0x30));
   afStack_28[0] =
-       *(float *)(arg1 + 0xf4) * *fPtr6 +
-       *(float *)(arg1 + 0x74) * *(float *)(arg1 + 0x100) +
-       *(float *)(arg1 + 0x78) * *(float *)(arg1 + 0x10c);
+       *(float *)(count + 0xf4) * *floatPtr6 +
+       *(float *)(count + 0x74) * *(float *)(count + 0x100) +
+       *(float *)(count + 0x78) * *(float *)(count + 0x10c);
   afStack_28[1] =
-       *(float *)(arg1 + 0x104) * *(float *)(arg1 + 0x74) +
-       *(float *)(arg1 + 0xf8) * *fPtr6 +
-       *(float *)(arg1 + 0x110) * *(float *)(arg1 + 0x78);
+       *(float *)(count + 0x104) * *(float *)(count + 0x74) +
+       *(float *)(count + 0xf8) * *floatPtr6 +
+       *(float *)(count + 0x110) * *(float *)(count + 0x78);
   afStack_28[2] =
-       *(float *)(arg1 + 0x108) * *(float *)(arg1 + 0x74) +
-       *(float *)(arg1 + 0xfc) * *fPtr6 +
-       *(float *)(arg1 + 0x114) * *(float *)(arg1 + 0x78);
+       *(float *)(count + 0x108) * *(float *)(count + 0x74) +
+       *(float *)(count + 0xfc) * *floatPtr6 +
+       *(float *)(count + 0x114) * *(float *)(count + 0x78);
   afStack_28[3] =
-       *(float *)(arg1 + 0x80) * *(float *)(arg1 + 0x100) +
-       *(float *)(arg1 + 0x7c) * *(float *)(arg1 + 0xf4) +
-       *(float *)(arg1 + 0x84) * *(float *)(arg1 + 0x10c);
-  stackF_18 = *(float *)(arg1 + 0xf8) * *(float *)(arg1 + 0x7c) +
-              *(float *)(arg1 + 0x110) * *(float *)(arg1 + 0x84) +
-              *(float *)(arg1 + 0x104) * *(float *)(arg1 + 0x80);
-  stackF_14 = *(float *)(arg1 + 0xfc) * *(float *)(arg1 + 0x7c) +
-              *(float *)(arg1 + 0x114) * *(float *)(arg1 + 0x84) +
-              *(float *)(arg1 + 0x108) * *(float *)(arg1 + 0x80);
-  stackF_10 = *(float *)(arg1 + 0xf4) * *(float *)(arg1 + 0x88) +
-              *(float *)(arg1 + 0x100) * *(float *)(arg1 + 0x8c) +
-              *(float *)(arg1 + 0x90) * *(float *)(arg1 + 0x10c);
-  stackF_c = *(float *)(arg1 + 0xf8) * *(float *)(arg1 + 0x88) +
-             *(float *)(arg1 + 0x110) * *(float *)(arg1 + 0x90) +
-             *(float *)(arg1 + 0x104) * *(float *)(arg1 + 0x8c);
-  stackI_4 = *(int32_t *)(arg1 + 0x118) + 1 + *(int32_t *)(arg1 + 0x94);
-  stackF_8 = *(float *)(arg1 + 0xfc) * *(float *)(arg1 + 0x88) +
-             *(float *)(arg1 + 0x114) * *(float *)(arg1 + 0x90) +
-             *(float *)(arg1 + 0x108) * *(float *)(arg1 + 0x8c);
-  fPtr5 = afStack_28;
-  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *fPtr6 = *fPtr5;
-    fPtr5 = fPtr5 + 1;
-    fPtr6 = fPtr6 + 1;
+       *(float *)(count + 0x80) * *(float *)(count + 0x100) +
+       *(float *)(count + 0x7c) * *(float *)(count + 0xf4) +
+       *(float *)(count + 0x84) * *(float *)(count + 0x10c);
+  stackFloat_18 = *(float *)(count + 0xf8) * *(float *)(count + 0x7c) +
+              *(float *)(count + 0x110) * *(float *)(count + 0x84) +
+              *(float *)(count + 0x104) * *(float *)(count + 0x80);
+  stackFloat_14 = *(float *)(count + 0xfc) * *(float *)(count + 0x7c) +
+              *(float *)(count + 0x114) * *(float *)(count + 0x84) +
+              *(float *)(count + 0x108) * *(float *)(count + 0x80);
+  stackFloat_10 = *(float *)(count + 0xf4) * *(float *)(count + 0x88) +
+              *(float *)(count + 0x100) * *(float *)(count + 0x8c) +
+              *(float *)(count + 0x90) * *(float *)(count + 0x10c);
+  stackFloat_c = *(float *)(count + 0xf8) * *(float *)(count + 0x88) +
+             *(float *)(count + 0x110) * *(float *)(count + 0x90) +
+             *(float *)(count + 0x104) * *(float *)(count + 0x8c);
+  stackInt_4 = *(int32_t *)(count + 0x118) + 1 + *(int32_t *)(count + 0x94);
+  stackFloat_8 = *(float *)(count + 0xfc) * *(float *)(count + 0x88) +
+             *(float *)(count + 0x114) * *(float *)(count + 0x90) +
+             *(float *)(count + 0x108) * *(float *)(count + 0x8c);
+  floatPtr5 = afStack_28;
+  for (intValue4 = 10; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *floatPtr6 = *floatPtr5;
+    floatPtr5 = floatPtr5 + 1;
+    floatPtr6 = floatPtr6 + 1;
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_WriteText
  * Module    : script
- * Signature : uint32_t QscGen_WriteText(uint32_t arg1, char *arg2)
+ * Signature : uint32_t QscGen_WriteText(uint32_t filePtr, char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "script.h"
 
-uint32_t QscGen_WriteText(uint32_t arg1, char *arg2)
+uint32_t QscGen_WriteText(uint32_t filePtr, char * text)
 {
-  char cVal1;
-  uint32_t uVal2;
-  char * cPtr3;
+  char charValue1;
+  uint32_t uintValue2;
+  char * charPtr3;
 
-  uVal2 = 0xffffffff;
-  cPtr3 = arg2;
+  uintValue2 = 0xffffffff;
+  charPtr3 = text;
   do {
-    if (uVal2 == 0) break;
-    uVal2 = uVal2 - 1;
-    cVal1 = *cPtr3;
-    cPtr3 = cPtr3 + 1;
-  } while (cVal1 != '\0');
-  File_Write(arg1,arg2,~uVal2 - 1);
-  return;
+    if (uintValue2 == 0) break;
+    uintValue2 = uintValue2 - 1;
+    charValue1 = *charPtr3;
+    charPtr3 = charPtr3 + 1;
+  } while (charValue1 != '\0');
+  File_Write(filePtr,text,~uintValue2 - 1);
+  return 0;
 }

@@ -17,11 +17,11 @@
 
 uint8_t ** Unresolved_004AB599(void)
 {
-  bool bVal1;
+  bool byteValue1;
   int32_t * lpAddress;
   LPVOID ptrVal2;
-  uint8_t ** uPtrPtr3;
-  int32_t iVal4;
+  uint8_t ** uintPtrPtr3;
+  int32_t intValue4;
   uint8_t ** lpMem;
 
   if (globalData_005446c0 == -1) {
@@ -52,19 +52,19 @@ uint8_t ** Unresolved_004AB599(void)
         *(uint8_t ***)lpMem[1] = lpMem;
       }
       lpMem[5] = (uint8_t *)(lpAddress + 0x100000);
-      uPtrPtr3 = lpMem + 6;
+      uintPtrPtr3 = lpMem + 6;
       lpMem[3] = (uint8_t *)(lpMem + 0x26);
       lpMem[4] = (uint8_t *)lpAddress;
-      lpMem[2] = (uint8_t *)uPtrPtr3;
-      iVal4 = 0;
+      lpMem[2] = (uint8_t *)uintPtrPtr3;
+      intValue4 = 0;
       do {
-        bVal1 = 0xf < iVal4;
-        iVal4 = iVal4 + 1;
-        *uPtrPtr3 = (uint8_t *)((bVal1 - 1 & 0xf1) - 1);
-        uPtrPtr3[1] = (uint8_t *)0xf1;
-        uPtrPtr3 = uPtrPtr3 + 2;
-      } while (iVal4 < 0x400);
-      Unresolved_004ACD10(lpAddress,0,0x10000);
+        byteValue1 = 0xf < intValue4;
+        intValue4 = intValue4 + 1;
+        *uintPtrPtr3 = (uint8_t *)((byteValue1 - 1 & 0xf1) - 1);
+        uintPtrPtr3[1] = (uint8_t *)0xf1;
+        uintPtrPtr3 = uintPtrPtr3 + 2;
+      } while (intValue4 < 0x400);
+      Crt_MemorySet(lpAddress,0,0x10000);
       for (; lpAddress < lpMem[4] + 0x10000; lpAddress = lpAddress + 0x400) {
         *(uint8_t *)(lpAddress + 0x3e) = 0xff;
         *lpAddress = (int32_t)(lpAddress + 2);

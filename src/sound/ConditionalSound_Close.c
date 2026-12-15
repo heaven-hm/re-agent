@@ -19,5 +19,5 @@ uint32_t ConditionalSound_Close(void)
 {
   TaskType_Free(globalData_0057bc68);
   QTaskList_Free(globalData_0057bc6c);
-  return;
+  return 0;
 }

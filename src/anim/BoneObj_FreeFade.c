@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_FreeFade
  * Module    : anim
- * Signature : uint32_t BoneObj_FreeFade(int32_t arg1)
+ * Signature : uint32_t BoneObj_FreeFade(int32_t filePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_FreeFade(int32_t arg1)
+uint32_t BoneObj_FreeFade(int32_t filePtr)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  int32_t iVal4;
+  int32_t intValue1;
+  uint32_t uintValue2;
+  int32_t intValue3;
+  int32_t intValue4;
 
-  iVal1 = *(int32_t *)(globalData_00a54654 + arg1);
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54654 + filePtr))));
   globalData_00a54648 = globalData_00a54648 + -1;
-  if (iVal1 != globalData_00a54648) {
-    iVal4 = *(int32_t *)(globalData_00a54644 + globalData_00a54648 * 4) * globalData_00a54650 + globalData_00a54640;
-    uVal2 = *(uint32_t *)(globalData_00a54644 + iVal1 * 4);
-    iVal3 = *(int32_t *)(globalData_00a54654 + iVal4);
-    *(uint32_t *)(globalData_00a54644 + iVal1 * 4) = *(uint32_t *)(globalData_00a54644 + iVal3 * 4);
-    *(uint32_t *)(globalData_00a54644 + iVal3 * 4) = uVal2;
-    *(int32_t *)(globalData_00a54654 + iVal4) = iVal1;
+  if (intValue1 != globalData_00a54648) {
+    intValue4 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54644 + globalData_00a54648 * 4)))) * globalData_00a54650 + globalData_00a54640;
+    uintValue2 = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a54644 + intValue1 * 4))));
+    intValue3 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54654 + intValue4))));
+    *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a54644 + intValue1 * 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a54644 + intValue3 * 4))));
+    *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a54644 + intValue3 * 4)))) = uintValue2;
+    *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54654 + intValue4)))) = intValue1;
   }
-  return;
+  return 0;
 }

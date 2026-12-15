@@ -3,7 +3,7 @@
  *
  * Name      : Train_InputChannelHandler
  * Module    : vehicle
- * Signature : uint32_t Train_InputChannelHandler(uint32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Train_InputChannelHandler(uint32_t task, int32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_InputChannelHandler(uint32_t arg1, int32_t *arg2)
+uint32_t Train_InputChannelHandler(uint32_t task, int32_t * message)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = *arg2;
-  if ((iVal1 < 0) || (1 < iVal1)) {
-    arg2[1] = 0;
-    return;
+  intValue1 = *message;
+  if ((intValue1 < 0) || (1 < intValue1)) {
+    message[1] = 0;
+    return 0;
   }
-  arg2[1] = (int32_t)(&globalPointer_string_Thrust_0053bce8 + iVal1 * 4);
-  return;
+  message[1] = (int32_t)(&globalPointer_string_Thrust_0053bce8 + intValue1 * 4);
+  return 0;
 }

@@ -21,5 +21,5 @@ uint32_t AddAmmo_Close(void)
 
   QTaskList_Free(globalData_005be310);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be30c) & 0xFFFFULL))));
-  return;
+  return 0;
 }

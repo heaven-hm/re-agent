@@ -3,7 +3,7 @@
  *
  * Name      : SoundSys_NewController
  * Module    : sound
- * Signature : uint32_t SoundSys_NewController(uint32_t arg1)
+ * Signature : uint32_t SoundSys_NewController(uint32_t parent)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "sound.h"
 
-uint32_t SoundSys_NewController(uint32_t arg1)
+uint32_t SoundSys_NewController(uint32_t parent)
 {
-  Task_New(arg1,globalData_00548808,0);
-  return;
+  Task_New(parent,globalData_00548808,0);
+  return 0;
 }

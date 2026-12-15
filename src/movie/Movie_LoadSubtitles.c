@@ -3,7 +3,7 @@
  *
  * Name      : Movie_LoadSubtitles
  * Module    : movie
- * Signature : bool Movie_LoadSubtitles(int32_t arg1, uint32_t arg2, CodePointer *arg3)
+ * Signature : bool Movie_LoadSubtitles(int32_t param1, uint32_t param2, CodePointer * param3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "movie.h"
 
-bool Movie_LoadSubtitles(int32_t arg1, uint32_t arg2, CodePointer *arg3)
+bool Movie_LoadSubtitles(int32_t param1, uint32_t param2, CodePointer * param3)
 {
-  char cVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  char * cPtr5;
-  char * cPtr6;
-  char * cPtr7;
-  uint32_t local_418;
-  uint32_t local_414;
-  float local_410;
-  float local_40c;
-  char local_400 [1024];
+  char charValue1;
+  uint32_t uintValue2;
+  int32_t intValue3;
+  uint32_t uintValue4;
+  char * charPtr5;
+  char * charPtr6;
+  char * charPtr7;
+  uint32_t localVar_418;
+  uint32_t localVar_414;
+  float localVar_410;
+  float localVar_40c;
+  char localVar_400 [1024];
 
-  Path_StripExtension(local_400,0x400,arg2);
-  uVal2 = 0xffffffff;
-  cPtr5 = &globalData_005422e8;
+  Path_StripExtension(localVar_400,0x400,param2);
+  uintValue2 = 0xffffffff;
+  charPtr5 = &globalData_005422e8;
   do {
-    cPtr7 = cPtr5;
-    if (uVal2 == 0) break;
-    uVal2 = uVal2 - 1;
-    cPtr7 = cPtr5 + 1;
-    cVal1 = *cPtr5;
-    cPtr5 = cPtr7;
-  } while (cVal1 != '\0');
-  uVal2 = ~uVal2;
-  iVal3 = -1;
-  cPtr5 = local_400;
+    charPtr7 = charPtr5;
+    if (uintValue2 == 0) break;
+    uintValue2 = uintValue2 - 1;
+    charPtr7 = charPtr5 + 1;
+    charValue1 = *charPtr5;
+    charPtr5 = charPtr7;
+  } while (charValue1 != '\0');
+  uintValue2 = ~uintValue2;
+  intValue3 = -1;
+  charPtr5 = localVar_400;
   do {
-    cPtr6 = cPtr5;
-    if (iVal3 == 0) break;
-    iVal3 = iVal3 + -1;
-    cPtr6 = cPtr5 + 1;
-    cVal1 = *cPtr5;
-    cPtr5 = cPtr6;
-  } while (cVal1 != '\0');
-  cPtr5 = cPtr7 + -uVal2;
-  cPtr7 = cPtr6 + -1;
-  for (uVal4 = uVal2 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *(uint32_t *)cPtr7 = *(uint32_t *)cPtr5;
-    cPtr5 = cPtr5 + 4;
-    cPtr7 = cPtr7 + 4;
+    charPtr6 = charPtr5;
+    if (intValue3 == 0) break;
+    intValue3 = intValue3 + -1;
+    charPtr6 = charPtr5 + 1;
+    charValue1 = *charPtr5;
+    charPtr5 = charPtr6;
+  } while (charValue1 != '\0');
+  charPtr5 = charPtr7 + -uintValue2;
+  charPtr7 = charPtr6 + -1;
+  for (uintValue4 = uintValue2 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+    *(uint32_t *)charPtr7 = *(uint32_t *)charPtr5;
+    charPtr5 = charPtr5 + 4;
+    charPtr7 = charPtr7 + 4;
   }
-  for (uVal2 = uVal2 & 3; uVal2 != 0; uVal2 = uVal2 - 1) {
-    *cPtr7 = *cPtr5;
-    cPtr5 = cPtr5 + 1;
-    cPtr7 = cPtr7 + 1;
+  for (uintValue2 = uintValue2 & 3; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
+    *charPtr7 = *charPtr5;
+    charPtr5 = charPtr5 + 1;
+    charPtr7 = charPtr7 + 1;
   }
-  *(uint8_t *)(arg1 + 0x168) = 1;
+  *(uint8_t *)(param1 + 0x168) = 1;
   Scene_Init(&globalData_005c8fb4,1);
-  local_418 = 0;
-  local_414 = 0;
-  local_410 = (float)*(int32_t *)(*(int32_t *)(arg1 + 0x154) + 4);
-  iVal3 = *(int32_t *)(*(int32_t *)(arg1 + 0x154) + 8);
-  if (iVal3 < 0) {
-    iVal3 = -iVal3;
+  localVar_418 = 0;
+  localVar_414 = 0;
+  localVar_410 = (float)*(int32_t *)(*(int32_t *)(param1 + 0x154) + 4);
+  intValue3 = *(int32_t *)(*(int32_t *)(param1 + 0x154) + 8);
+  if (intValue3 < 0) {
+    intValue3 = -intValue3;
   }
-  local_40c = (float)iVal3;
-  Scene_SetRect(&globalData_005c8fb4,&local_418);
-  cVal1 = (*arg3)(arg1,local_400);
-  return cVal1 != '\0';
+  localVar_40c = (float)intValue3;
+  Scene_SetRect(&globalData_005c8fb4,&localVar_418);
+  charValue1 = (*param3)(param1,localVar_400);
+  return charValue1 != '\0';
 }

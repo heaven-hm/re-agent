@@ -3,7 +3,7 @@
  *
  * Name      : Weapon_Drop
  * Module    : weapon
- * Signature : int32_t Weapon_Drop(int32_t arg1)
+ * Signature : int32_t Weapon_Drop(int32_t weight)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "weapon.h"
 
-int32_t Weapon_Drop(int32_t arg1)
+int32_t Weapon_Drop(int32_t weight)
 {
-  (*(CodePointer *)(&globalData_00a96ae0)[(_globalData_00a76c08 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
-            (arg1,&arg1);
-  return arg1;
+  (*(CodePointer *)(&globalData_00a96ae0)[(_globalData_00a76c08 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(weight + 0x1c)])
+            (weight,&weight);
+  return weight;
 }

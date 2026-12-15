@@ -18,5 +18,5 @@
 uint32_t ParticleSystem_Shutdown(void)
 {
   TaskType_Free(globalData_0054f7b0);
-  return;
+  return 0;
 }

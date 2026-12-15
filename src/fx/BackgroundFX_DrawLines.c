@@ -3,7 +3,7 @@
  *
  * Name      : BackgroundFX_DrawLines
  * Module    : fx
- * Signature : uint32_t BackgroundFX_DrawLines(int32_t *arg1, float *arg2)
+ * Signature : uint32_t BackgroundFX_DrawLines(int32_t * length, float * task)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "fx.h"
 
-uint32_t BackgroundFX_DrawLines(int32_t *arg1, float *arg2)
+uint32_t BackgroundFX_DrawLines(int32_t * length, float * task)
 {
-  uint32_t * uPtr1;
-  int32_t iVal2;
-  float * fPtr3;
-  uint32_t local_5c;
-  uint32_t local_58;
-  uint32_t local_54;
-  uint32_t local_50;
-  float * local_4c;
-  float local_48;
-  float local_44;
-  uint32_t local_2c [2];
-  float local_24;
-  float local_20;
+  uint32_t * uintPtr1;
+  int32_t intValue2;
+  float * floatPtr3;
+  uint32_t localVar_5c;
+  uint32_t localVar_58;
+  uint32_t localVar_54;
+  uint32_t localVar_50;
+  float * localVar_4c;
+  float localVar_48;
+  float localVar_44;
+  uint32_t localVar_2c [2];
+  float localVar_24;
+  float localVar_20;
 
-  uPtr1 = local_2c;
-  iVal2 = 2;
+  uintPtr1 = localVar_2c;
+  intValue2 = 2;
   do {
-    uPtr1[-1] = 0;
-    *uPtr1 = 0x3f800000;
-    uPtr1[1] = 0;
-    uPtr1[-2] = 0x3d99999a;
-    uPtr1[-4] = 0;
-    uPtr1[-3] = 0;
-    uPtr1[-5] = 0x3f800000;
-    uPtr1 = uPtr1 + 9;
-    iVal2 = iVal2 + -1;
-  } while (iVal2 != 0);
-  local_4c = &local_48;
-  iVal2 = 0;
-  local_58 = 0x80000;
-  local_5c = 1;
-  local_54 = 0;
-  local_50 = 2;
-  fPtr3 = (float *)(arg1 + 1);
-  if (0 < *arg1) {
+    uintPtr1[-1] = 0;
+    *uintPtr1 = 0x3f800000;
+    uintPtr1[1] = 0;
+    uintPtr1[-2] = 0x3d99999a;
+    uintPtr1[-4] = 0;
+    uintPtr1[-3] = 0;
+    uintPtr1[-5] = 0x3f800000;
+    uintPtr1 = uintPtr1 + 9;
+    intValue2 = intValue2 + -1;
+  } while (intValue2 != 0);
+  localVar_4c = &localVar_48;
+  intValue2 = 0;
+  localVar_58 = 0x80000;
+  localVar_5c = 1;
+  localVar_54 = 0;
+  localVar_50 = 2;
+  floatPtr3 = (float *)(length + 1);
+  if (0 < *length) {
     do {
-      local_48 = *fPtr3 * *arg2 + fPtr3[1] * arg2[2] + arg2[4];
-      local_44 = *fPtr3 * arg2[1] + fPtr3[1] * arg2[3] + arg2[5];
-      local_24 = fPtr3[2] * *arg2 + fPtr3[3] * arg2[2] + arg2[4];
-      local_20 = fPtr3[3] * arg2[3] + fPtr3[2] * arg2[1] + arg2[5];
-      (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_5c);
-      iVal2 = iVal2 + 1;
-      fPtr3 = fPtr3 + 4;
-    } while (iVal2 < *arg1);
+      localVar_48 = *floatPtr3 * *task + floatPtr3[1] * task[2] + task[4];
+      localVar_44 = *floatPtr3 * task[1] + floatPtr3[1] * task[3] + task[5];
+      localVar_24 = floatPtr3[2] * *task + floatPtr3[3] * task[2] + task[4];
+      localVar_20 = floatPtr3[3] * task[3] + floatPtr3[2] * task[1] + task[5];
+      (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_5c);
+      intValue2 = intValue2 + 1;
+      floatPtr3 = floatPtr3 + 4;
+    } while (intValue2 < *length);
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_Draw
  * Module    : fx
- * Signature : uint32_t RainObj_Draw(int32_t arg1)
+ * Signature : uint32_t RainObj_Draw(int32_t prim)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "fx.h"
 
-uint32_t RainObj_Draw(int32_t arg1)
+uint32_t RainObj_Draw(int32_t prim)
 {
-  int32_t iVal1;
-  float * fPtr2;
-  uint32_t * uPtr3;
-  double * dPtr4;
-  int32_t local_58;
-  int32_t local_54;
-  int32_t local_50;
-  int32_t local_4c;
-  float local_44;
-  float local_40;
-  float local_3c;
-  double local_38;
-  double local_30;
-  double local_28;
-  double local_20;
-  double local_18;
-  double local_10;
+  int32_t intValue1;
+  float * floatPtr2;
+  uint32_t * uintPtr3;
+  double * doublePtr4;
+  int32_t localVar_58;
+  int32_t localVar_54;
+  int32_t localVar_50;
+  int32_t localVar_4c;
+  float localVar_44;
+  float localVar_40;
+  float localVar_3c;
+  double localVar_38;
+  double localVar_30;
+  double localVar_28;
+  double localVar_20;
+  double localVar_18;
+  double localVar_10;
 
-  iVal1 = *(int32_t *)(arg1 + 0xc);
-  local_4c = 7;
-  local_44 = *(float *)(iVal1 + 0x2c60) * 0.007874016;
-  dPtr4 = (double *)(iVal1 + 0x70);
-  local_40 = *(float *)(iVal1 + 0x2c64) * 0.007874016;
-  local_3c = *(float *)(iVal1 + 0x2c68) * 0.007874016;
+  intValue1 = *(int32_t *)(prim + 0xc);
+  localVar_4c = 7;
+  localVar_44 = *(float *)(intValue1 + 0x2c60) * 0.007874016;
+  doublePtr4 = (double *)(intValue1 + 0x70);
+  localVar_40 = *(float *)(intValue1 + 0x2c64) * 0.007874016;
+  localVar_3c = *(float *)(intValue1 + 0x2c68) * 0.007874016;
   do {
-    local_50 = 7;
+    localVar_50 = 7;
     do {
-      local_54 = 7;
+      localVar_54 = 7;
       do {
-        if ((*(int32_t *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 0x14)) != 0) && (local_58 = 0, 0 < *(int32_t *)(iVal1 + 0x2ca8))) {
-          uPtr3 = (uint32_t *)(iVal1 + 0x2b4c);
+        if ((*(int32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 0x14)) != 0) && (localVar_58 = 0, 0 < *(int32_t *)(intValue1 + 0x2ca8))) {
+          uintPtr3 = (uint32_t *)(intValue1 + 0x2b4c);
           do {
-            fPtr2 = (float *)*uPtr3;
-            local_20 = (double)(*fPtr2 + (float)dPtr4[-1]);
-            local_18 = (double)fPtr2[1] + *dPtr4;
-            local_10 = (double)(fPtr2[2] + (float)dPtr4[1]);
-            local_38 = (double)((fPtr2[6] + *fPtr2 + (float)dPtr4[-1]) -
-                               *(float *)(iVal1 + 0x2c54));
-            local_30 = (double)((fPtr2[7] + (float)((double)fPtr2[1] + *dPtr4)) -
-                               *(float *)(iVal1 + 0x2c58));
-            local_28 = (double)((fPtr2[8] + fPtr2[2] + (float)dPtr4[1]) -
-                               *(float *)(iVal1 + 0x2c5c));
-            SoundSys_LoadSoundDef
-                      (&local_20,&local_38,&local_44,0,&local_44,fPtr2[9] * *(float *)(dPtr4 + 2))
+            floatPtr2 = (float *)*uintPtr3;
+            localVar_20 = (double)(*floatPtr2 + (float)doublePtr4[-1]);
+            localVar_18 = (double)floatPtr2[1] + *doublePtr4;
+            localVar_10 = (double)(floatPtr2[2] + (float)doublePtr4[1]);
+            localVar_38 = (double)((floatPtr2[6] + *floatPtr2 + (float)doublePtr4[-1]) -
+                               *(float *)(intValue1 + 0x2c54));
+            localVar_30 = (double)((floatPtr2[7] + (float)((double)floatPtr2[1] + *doublePtr4)) -
+                               *(float *)(intValue1 + 0x2c58));
+            localVar_28 = (double)((floatPtr2[8] + floatPtr2[2] + (float)doublePtr4[1]) -
+                               *(float *)(intValue1 + 0x2c5c));
+            Line3D_Draw2
+                      (&localVar_20,&localVar_38,&localVar_44,0,&localVar_44,floatPtr2[9] * *(float *)(doublePtr4 + 2))
             ;
-            local_58 = local_58 + 1;
-            uPtr3 = uPtr3 + 1;
-          } while (local_58 < *(int32_t *)(iVal1 + 0x2ca8));
+            localVar_58 = localVar_58 + 1;
+            uintPtr3 = uintPtr3 + 1;
+          } while (localVar_58 < *(int32_t *)(intValue1 + 0x2ca8));
         }
-        dPtr4 = dPtr4 + 4;
-        local_54 = local_54 + -1;
-      } while (local_54 != 0);
-      local_50 = local_50 + -1;
-    } while (local_50 != 0);
-    local_4c = local_4c + -1;
-  } while (local_4c != 0);
-  return;
+        doublePtr4 = doublePtr4 + 4;
+        localVar_54 = localVar_54 + -1;
+      } while (localVar_54 != 0);
+      localVar_50 = localVar_50 + -1;
+    } while (localVar_50 != 0);
+    localVar_4c = localVar_4c + -1;
+  } while (localVar_4c != 0);
+  return 0;
 }

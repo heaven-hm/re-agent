@@ -18,16 +18,16 @@
 uint32_t Direct3DRender_InitModels(void)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
+  int32_t intValue2;
 
-  iVal2 = 0;
+  intValue2 = 0;
   ptrVal1 = &globalData_00721564;
   do {
     if (*ptrVal1 != 0) {
-      MeshBatch_Flush(iVal2);
+      MeshBatch_Flush(intValue2);
     }
     ptrVal1 = ptrVal1 + 0x3ea;
-    iVal2 = iVal2 + 1;
+    intValue2 = intValue2 + 1;
   } while ((int32_t)ptrVal1 < 0x72445c);
-  return;
+  return 0;
 }

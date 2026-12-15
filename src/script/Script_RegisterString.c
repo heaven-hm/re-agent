@@ -3,7 +3,7 @@
  *
  * Name      : Script_RegisterString
  * Module    : script
- * Signature : uint32_t Script_RegisterString(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t Script_RegisterString(uint32_t name, uint32_t buffer, uint32_t size)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "script.h"
 
-uint32_t Script_RegisterString(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+uint32_t Script_RegisterString(uint32_t name, uint32_t buffer, uint32_t size)
 {
-  Script_RegisterSymbol(arg1,Script_StringValue,arg2,arg3,0,3,1);
-  return;
+  Script_RegisterSymbol(name,Script_StringValue,buffer,size,0,3,1);
+  return 0;
 }

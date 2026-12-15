@@ -3,7 +3,7 @@
  *
  * Name      : PointLightObj_GetInfo
  * Module    : misc
- * Signature : uint32_t PointLightObj_GetInfo(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t PointLightObj_GetInfo(int32_t length, uint32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,40 +15,40 @@
  */
 #include "misc.h"
 
-uint32_t PointLightObj_GetInfo(int32_t arg1, uint32_t *arg2)
+uint32_t PointLightObj_GetInfo(int32_t length, uint32_t * out)
 {
-  char * cPtr1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
+  char * charPtr1;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
 
-  uPtr3 = (uint32_t *)(arg1 + 0x20);
-  uPtr4 = arg2;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr4 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr4 = uPtr4 + 1;
+  uintPtr3 = (uint32_t *)(length + 0x20);
+  uintPtr4 = out;
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr4 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  arg2[6] = 0;
-  arg2[7] = 0;
-  arg2[8] = 0;
-  arg2[9] = 0x3f800000;
-  arg2[10] = 0;
-  arg2[0xb] = 0;
-  arg2[0xc] = 0;
-  arg2[0xd] = 0x3f800000;
-  arg2[0xe] = 0;
-  arg2[0xf] = 0;
-  arg2[0x10] = 0;
-  arg2[0x11] = 0x3f800000;
-  arg2[0x12] = 0;
-  arg2[0x13] = *(uint32_t *)(arg1 + 0x74);
-  cPtr1 = (char *)arg2[0x14];
-  if (cPtr1 != (char *)0x0) {
-    *(uint32_t *)cPtr1 = igi_subpiece32((const void *)&(string_Pointlight_0054f830), 0);
-    *(uint32_t *)(cPtr1 + 4) = igi_subpiece32((const void *)&(string_Pointlight_0054f830), 4);
-    *(uint16_t *)(cPtr1 + 8) = igi_subpiece16((const void *)&(string_Pointlight_0054f830), 8);
-    cPtr1[10] = string_Pointlight_0054f830[10];
+  out[6] = 0;
+  out[7] = 0;
+  out[8] = 0;
+  out[9] = 0x3f800000;
+  out[10] = 0;
+  out[0xb] = 0;
+  out[0xc] = 0;
+  out[0xd] = 0x3f800000;
+  out[0xe] = 0;
+  out[0xf] = 0;
+  out[0x10] = 0;
+  out[0x11] = 0x3f800000;
+  out[0x12] = 0;
+  out[0x13] = *(uint32_t *)(length + 0x74);
+  charPtr1 = (char *)out[0x14];
+  if (charPtr1 != (char *)0x0) {
+    *(uint32_t *)charPtr1 = igi_subpiece32((const void *)&(string_Pointlight_0054f830), 0);
+    *(uint32_t *)(charPtr1 + 4) = igi_subpiece32((const void *)&(string_Pointlight_0054f830), 4);
+    *(uint16_t *)(charPtr1 + 8) = igi_subpiece16((const void *)&(string_Pointlight_0054f830), 8);
+    charPtr1[10] = string_Pointlight_0054f830[10];
   }
-  return;
+  return 0;
 }

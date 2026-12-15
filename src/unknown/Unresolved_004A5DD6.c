@@ -23,5 +23,5 @@ uint32_t Unresolved_004A5DD6(void)
   globalData_00543f1c = *(uint32_t *)(unaffEBP + 8);
   globalData_00543f18 = inEAX;
   globalData_00543f20 = unaffEBP;
-  return;
+  return 0;
 }

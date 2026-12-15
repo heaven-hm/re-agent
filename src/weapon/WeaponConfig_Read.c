@@ -3,7 +3,7 @@
  *
  * Name      : WeaponConfig_Read
  * Module    : weapon
- * Signature : int32_t WeaponConfig_Read(uint32_t arg1, char *arg2)
+ * Signature : int32_t WeaponConfig_Read(uint32_t parent, char * path)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,57 +15,57 @@
  */
 #include "weapon.h"
 
-int32_t WeaponConfig_Read(uint32_t arg1, char *arg2)
+int32_t WeaponConfig_Read(uint32_t parent, char * path)
 {
-  char cVal1;
+  char charValue1;
   int32_t * ptrVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  char * cPtr6;
-  uint32_t * uPtr7;
-  char * cPtr8;
+  int32_t intValue3;
+  uint32_t changedEvent;
+  uint32_t uintValue5;
+  char * charPtr6;
+  uint32_t * uintPtr7;
+  char * charPtr8;
 
-  uVal4 = 0xffffffff;
-  cPtr6 = arg2;
+  changedEvent = 0xffffffff;
+  charPtr6 = path;
   do {
-    cPtr8 = cPtr6;
-    if (uVal4 == 0) break;
-    uVal4 = uVal4 - 1;
-    cPtr8 = cPtr6 + 1;
-    cVal1 = *cPtr6;
-    cPtr6 = cPtr8;
-  } while (cVal1 != '\0');
-  uVal4 = ~uVal4;
-  cPtr6 = cPtr8 + -uVal4;
-  cPtr8 = (char *)&globalData_005690f0;
-  for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-    *(uint32_t *)cPtr8 = *(uint32_t *)cPtr6;
-    cPtr6 = cPtr6 + 4;
-    cPtr8 = cPtr8 + 4;
+    charPtr8 = charPtr6;
+    if (changedEvent == 0) break;
+    changedEvent = changedEvent - 1;
+    charPtr8 = charPtr6 + 1;
+    charValue1 = *charPtr6;
+    charPtr6 = charPtr8;
+  } while (charValue1 != '\0');
+  changedEvent = ~changedEvent;
+  charPtr6 = charPtr8 + -changedEvent;
+  charPtr8 = (char *)&globalData_005690f0;
+  for (uintValue5 = changedEvent >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+    *(uint32_t *)charPtr8 = *(uint32_t *)charPtr6;
+    charPtr6 = charPtr6 + 4;
+    charPtr8 = charPtr8 + 4;
   }
-  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *cPtr8 = *cPtr6;
-    cPtr6 = cPtr6 + 1;
-    cPtr8 = cPtr8 + 1;
+  for (changedEvent = changedEvent & 3; changedEvent != 0; changedEvent = changedEvent - 1) {
+    *charPtr8 = *charPtr6;
+    charPtr6 = charPtr6 + 1;
+    charPtr8 = charPtr8 + 1;
   }
-  iVal3 = Task_RunScript(arg1,arg2,0);
-  if (((iVal3 != 0) && (uPtr7 = *(uint32_t **)(iVal3 + 8), *uPtr7 != 0)) && (uPtr7 != (uint32_t *)0x0)) {
+  intValue3 = Task_RunScript(parent,path,0);
+  if (((intValue3 != 0) && (uintPtr7 = *(uint32_t **)(intValue3 + 8), *uintPtr7 != 0)) && (uintPtr7 != (uint32_t *)0x0)) {
     do {
-      ptrVal2 = (int32_t *)*uPtr7;
+      ptrVal2 = (int32_t *)*uintPtr7;
       if (ptrVal2 == (int32_t *)0x0) {
-        uVal4 = 0;
+        changedEvent = 0;
       }
       else {
-        uVal4 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
+        changedEvent = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal4;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = changedEvent;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      uVal4 = Param_GetChangedEvent();
-      (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr7[7]])(uPtr7,0);
+      changedEvent = Param_GetChangedEvent();
+      (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr7[7]])(uintPtr7,0);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr7 != (uint32_t *)0x0);
+      uintPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr7 != (uint32_t *)0x0);
   }
-  return iVal3;
+  return intValue3;
 }

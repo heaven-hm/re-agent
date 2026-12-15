@@ -20,19 +20,19 @@ uint32_t TextBox_Init(void)
   Unresolved_004A54A0();
   MenuWindow_GetType();
   globalData_0053b580 = TaskType_New();
-  QTask_TriggerEvent();
+  TaskType_SetHandler2();
   Screen_GetDrawEvent();
-  QTask_TriggerEvent();
-  QTask_TriggerEvent();
+  TaskType_SetHandler2();
+  TaskType_SetHandler2();
   MenuWindow_GetLoadEvent();
-  QTask_TriggerEvent();
+  TaskType_SetHandler2();
   MenuWindow_GetSaveEvent();
-  QTask_TriggerEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler2();
+  TaskType_SetHandler();
   Param_GetTableEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   Param_GetChangedEvent();
-  QTask_RemoveEventCallback();
+  TaskType_SetHandler();
   globalData_0057bb98 = ParamTable_New();
   Param_String32();
   ParamTable_Add();
@@ -44,5 +44,5 @@ uint32_t TextBox_Init(void)
   ParamTable_Add();
   Param_VarString();
   ParamTable_Add();
-  return;
+  return 0;
 }

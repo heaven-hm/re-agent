@@ -3,7 +3,7 @@
  *
  * Name      : BoneMagicObj_Move
  * Module    : anim
- * Signature : uint32_t BoneMagicObj_Move(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t BoneMagicObj_Move(int32_t object, uint32_t * valueA)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,103 +15,103 @@
  */
 #include "anim.h"
 
-uint32_t BoneMagicObj_Move(int32_t arg1, uint32_t *arg2)
+uint32_t BoneMagicObj_Move(int32_t object, uint32_t * valueA)
 {
-  float * fPtr1;
-  double * dPtr2;
+  float * floatPtr1;
+  double * doublePtr2;
   int32_t * ptrVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  uint64_t * uPtr6;
-  uint32_t * uPtr7;
-  double * dPtr8;
-  uint32_t * uPtr9;
-  uint64_t stackU_40;
-  uint64_t stackU_38;
-  uint64_t stackU_30;
-  float stackF_28;
-  float stackF_24;
-  float stackF_20;
-  int32_t stackI_1c;
-  double stackD_18;
-  double stackD_10;
-  double stackD_8;
+  uint32_t moveEvent;
+  int32_t intValue5;
+  uint64_t * uintPtr6;
+  uint32_t * uintPtr7;
+  double * doublePtr8;
+  uint32_t * uintPtr9;
+  uint64_t stackUint_40;
+  uint64_t stackUint_38;
+  uint64_t stackUint_30;
+  float stackFloat_28;
+  float stackFloat_24;
+  float stackFloat_20;
+  int32_t stackInt_1c;
+  double stackDouble_18;
+  double stackDouble_10;
+  double stackDouble_8;
 
-  fPtr1 = (float *)arg2[1];
-  stackU_40 = (double)(*fPtr1 * (float)*(double *)(arg1 + 0xd8) +
-                      fPtr1[1] * (float)*(double *)(arg1 + 0xe0) +
-                      fPtr1[2] * (float)*(double *)(arg1 + 0xe8));
-  stackU_38 = (double)(fPtr1[3] * (float)*(double *)(arg1 + 0xd8) +
-                      fPtr1[4] * (float)*(double *)(arg1 + 0xe0) +
-                      fPtr1[5] * (float)*(double *)(arg1 + 0xe8));
-  dPtr2 = (double *)*arg2;
-  stackU_30 = (double)(fPtr1[6] * (float)*(double *)(arg1 + 0xd8) +
-                      fPtr1[7] * (float)*(double *)(arg1 + 0xe0) +
-                      fPtr1[8] * (float)*(double *)(arg1 + 0xe8));
-  uPtr6 = &stackU_40;
-  dPtr8 = &stackD_18;
-  for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
-    *(uint32_t *)dPtr8 = *(uint32_t *)uPtr6;
-    uPtr6 = (uint64_t *)((int32_t)uPtr6 + 4);
-    dPtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr8 + 4));
+  floatPtr1 = (float *)valueA[1];
+  stackUint_40 = (double)(*floatPtr1 * (float)*(double *)(object + 0xd8) +
+                      floatPtr1[1] * (float)*(double *)(object + 0xe0) +
+                      floatPtr1[2] * (float)*(double *)(object + 0xe8));
+  stackUint_38 = (double)(floatPtr1[3] * (float)*(double *)(object + 0xd8) +
+                      floatPtr1[4] * (float)*(double *)(object + 0xe0) +
+                      floatPtr1[5] * (float)*(double *)(object + 0xe8));
+  doublePtr2 = (double *)*valueA;
+  stackUint_30 = (double)(floatPtr1[6] * (float)*(double *)(object + 0xd8) +
+                      floatPtr1[7] * (float)*(double *)(object + 0xe0) +
+                      floatPtr1[8] * (float)*(double *)(object + 0xe8));
+  uintPtr6 = &stackUint_40;
+  doublePtr8 = &stackDouble_18;
+  for (intValue5 = 6; intValue5 != 0; intValue5 = intValue5 + -1) {
+    *(uint32_t *)doublePtr8 = *(uint32_t *)uintPtr6;
+    uintPtr6 = (uint64_t *)((int32_t)uintPtr6 + 4);
+    doublePtr8 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr8 + 4));
   }
-  stackD_18 = (double)*(float *)(arg1 + 0x120) + stackU_40 + *dPtr2;
-  stackD_10 = (double)(*(float *)(arg1 + 0x124) + (float)(stackD_10 + dPtr2[1]));
-  stackD_8 = (double)*(float *)(arg1 + 0x128) + stackD_8 + dPtr2[2];
-  DynCube_Move(globalData_00a44344,arg1,&stackD_18,*(uint32_t *)(arg1 + 0xa0));
-  fPtr1 = (float *)arg2[1];
-  stackU_40 = (double)((uint64_t)(((uint64_t)(*(float *)(arg1 + 0x100) * fPtr1[1] +
-                               *(float *)(arg1 + 0xf4) * *fPtr1 +
-                               *(float *)(arg1 + 0x10c) * fPtr1[2]) << 32) | ((uint64_t)(*(float *)(arg1 + 0xfc) * fPtr1[1] +
-                               *(float *)(arg1 + 0xf0) * *fPtr1 +
-                               *(float *)(arg1 + 0x108) * fPtr1[2]) & 0xFFFFFFFFULL)));
-  stackU_38 = (double)((uint64_t)(((uint64_t)(fPtr1[3] * *(float *)(arg1 + 0xf0) +
-                               fPtr1[5] * *(float *)(arg1 + 0x108) +
-                               *(float *)(arg1 + 0xfc) * fPtr1[4]) << 32) | ((uint64_t)(*(float *)(arg1 + 0x104) * fPtr1[1] +
-                               *(float *)(arg1 + 0xf8) * *fPtr1 +
-                               *(float *)(arg1 + 0x110) * fPtr1[2]) & 0xFFFFFFFFULL)));
-  stackU_30 = (double)((uint64_t)(((uint64_t)(fPtr1[3] * *(float *)(arg1 + 0xf8) +
-                               fPtr1[5] * *(float *)(arg1 + 0x110) +
-                               *(float *)(arg1 + 0x104) * fPtr1[4]) << 32) | ((uint64_t)(fPtr1[3] * *(float *)(arg1 + 0xf4) +
-                               fPtr1[5] * *(float *)(arg1 + 0x10c) +
-                               *(float *)(arg1 + 0x100) * fPtr1[4]) & 0xFFFFFFFFULL)));
-  stackF_28 = fPtr1[6] * *(float *)(arg1 + 0xf0) +
-              fPtr1[8] * *(float *)(arg1 + 0x108) + *(float *)(arg1 + 0xfc) * fPtr1[7];
-  stackF_24 = fPtr1[6] * *(float *)(arg1 + 0xf4) +
-              fPtr1[8] * *(float *)(arg1 + 0x10c) + *(float *)(arg1 + 0x100) * fPtr1[7];
-  stackI_1c = (int32_t)fPtr1[9] + 1 + *(int32_t *)(arg1 + 0x114);
-  stackF_20 = fPtr1[6] * *(float *)(arg1 + 0xf8) +
-              fPtr1[8] * *(float *)(arg1 + 0x110) + *(float *)(arg1 + 0x104) * fPtr1[7];
-  uPtr6 = &stackU_40;
-  uPtr9 = (uint32_t *)(arg1 + 0x78);
-  for (iVal5 = 10; iVal5 != 0; iVal5 = iVal5 + -1) {
-    *uPtr9 = *(uint32_t *)uPtr6;
-    uPtr6 = (uint64_t *)((int32_t)uPtr6 + 4);
-    uPtr9 = uPtr9 + 1;
+  stackDouble_18 = (double)*(float *)(object + 0x120) + stackUint_40 + *doublePtr2;
+  stackDouble_10 = (double)(*(float *)(object + 0x124) + (float)(stackDouble_10 + doublePtr2[1]));
+  stackDouble_8 = (double)*(float *)(object + 0x128) + stackDouble_8 + doublePtr2[2];
+  DynCube_Move(globalData_00a44344,object,&stackDouble_18,*(uint32_t *)(object + 0xa0));
+  floatPtr1 = (float *)valueA[1];
+  stackUint_40 = (double)((uint64_t)(((uint64_t)(*(float *)(object + 0x100) * floatPtr1[1] +
+                               *(float *)(object + 0xf4) * *floatPtr1 +
+                               *(float *)(object + 0x10c) * floatPtr1[2]) << 32) | ((uint64_t)(*(float *)(object + 0xfc) * floatPtr1[1] +
+                               *(float *)(object + 0xf0) * *floatPtr1 +
+                               *(float *)(object + 0x108) * floatPtr1[2]) & 0xFFFFFFFFULL)));
+  stackUint_38 = (double)((uint64_t)(((uint64_t)(floatPtr1[3] * *(float *)(object + 0xf0) +
+                               floatPtr1[5] * *(float *)(object + 0x108) +
+                               *(float *)(object + 0xfc) * floatPtr1[4]) << 32) | ((uint64_t)(*(float *)(object + 0x104) * floatPtr1[1] +
+                               *(float *)(object + 0xf8) * *floatPtr1 +
+                               *(float *)(object + 0x110) * floatPtr1[2]) & 0xFFFFFFFFULL)));
+  stackUint_30 = (double)((uint64_t)(((uint64_t)(floatPtr1[3] * *(float *)(object + 0xf8) +
+                               floatPtr1[5] * *(float *)(object + 0x110) +
+                               *(float *)(object + 0x104) * floatPtr1[4]) << 32) | ((uint64_t)(floatPtr1[3] * *(float *)(object + 0xf4) +
+                               floatPtr1[5] * *(float *)(object + 0x10c) +
+                               *(float *)(object + 0x100) * floatPtr1[4]) & 0xFFFFFFFFULL)));
+  stackFloat_28 = floatPtr1[6] * *(float *)(object + 0xf0) +
+              floatPtr1[8] * *(float *)(object + 0x108) + *(float *)(object + 0xfc) * floatPtr1[7];
+  stackFloat_24 = floatPtr1[6] * *(float *)(object + 0xf4) +
+              floatPtr1[8] * *(float *)(object + 0x10c) + *(float *)(object + 0x100) * floatPtr1[7];
+  stackInt_1c = (int32_t)floatPtr1[9] + 1 + *(int32_t *)(object + 0x114);
+  stackFloat_20 = floatPtr1[6] * *(float *)(object + 0xf8) +
+              floatPtr1[8] * *(float *)(object + 0x110) + *(float *)(object + 0x104) * floatPtr1[7];
+  uintPtr6 = &stackUint_40;
+  uintPtr9 = (uint32_t *)(object + 0x78);
+  for (intValue5 = 10; intValue5 != 0; intValue5 = intValue5 + -1) {
+    *uintPtr9 = *(uint32_t *)uintPtr6;
+    uintPtr6 = (uint64_t *)((int32_t)uintPtr6 + 4);
+    uintPtr9 = uintPtr9 + 1;
   }
-  uPtr7 = *(uint32_t **)(arg1 + 8);
-  if ((((*uPtr7 != 0) && (uPtr7 != (uint32_t *)0x0)) &&
-      (stackU_40 = (double)((uint64_t)(((uint64_t)((uint32_t *)(arg1 + 0x78)) << 32) | ((uint64_t)(arg1 + 0x20) & 0xFFFFFFFFULL))), *uPtr7 != 0))
-     && (uPtr7 != (uint32_t *)0x0)) {
+  uintPtr7 = *(uint32_t **)(object + 8);
+  if ((((*uintPtr7 != 0) && (uintPtr7 != (uint32_t *)0x0)) &&
+      (stackUint_40 = (double)((uint64_t)(((uint64_t)((uint32_t *)(object + 0x78)) << 32) | ((uint64_t)(object + 0x20) & 0xFFFFFFFFULL))), *uintPtr7 != 0))
+     && (uintPtr7 != (uint32_t *)0x0)) {
     do {
-      ptrVal3 = (int32_t *)*uPtr7;
+      ptrVal3 = (int32_t *)*uintPtr7;
       if (ptrVal3 == (int32_t *)0x0) {
-        uVal4 = 0;
+        moveEvent = 0;
       }
       else {
-        uVal4 = -(uint32_t)(*ptrVal3 != 0) & (uint32_t)ptrVal3;
+        moveEvent = -(uint32_t)(*ptrVal3 != 0) & (uint32_t)ptrVal3;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal4;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = moveEvent;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      uVal4 = MagicObj_GetMoveEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr7[7]] != (CodePointer *)0x0)
+      moveEvent = MagicObj_GetMoveEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[(moveEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr7[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(uVal4 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr7[7]])
-                  (uPtr7,&stackU_40);
+        (*(CodePointer *)(&globalData_00a96ae0)[(moveEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr7[7]])
+                  (uintPtr7,&stackUint_40);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr7 != (uint32_t *)0x0);
+      uintPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr7 != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

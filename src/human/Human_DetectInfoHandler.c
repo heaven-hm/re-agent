@@ -3,7 +3,7 @@
  *
  * Name      : Human_DetectInfoHandler
  * Module    : human
- * Signature : uint32_t Human_DetectInfoHandler(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Human_DetectInfoHandler(int32_t human, uint32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "human.h"
 
-uint32_t Human_DetectInfoHandler(int32_t arg1, uint32_t *arg2)
+uint32_t Human_DetectInfoHandler(int32_t human, uint32_t * message)
 {
-  uint32_t uVal1;
+  uint32_t maskType;
 
-  uVal1 = Human_GetMaskType();
-  *arg2 = uVal1;
-  arg2[8] = *(uint32_t *)(arg1 + 0xfc);
-  *(bool *)(arg2 + 9) = *(char *)(arg1 + 0xcf5) == '\0';
-  *(uint8_t *)((int32_t)arg2 + 0x25) = *(uint8_t *)(arg1 + 0xcf6);
-  Human_GetEyePos(arg2 + 2,arg1);
-  return;
+  maskType = Human_GetMaskType();
+  *message = maskType;
+  message[8] = *((uint32_t *)igi_ptr((uintptr_t)((human + 0xfc))));
+  *((bool *)igi_ptr((uintptr_t)((message + 9)))) = *((char *)igi_ptr((uintptr_t)((human + 0xcf5)))) == '\0';
+  *(uint8_t *)((int32_t)message + 0x25) = *((uint8_t *)igi_ptr((uintptr_t)((human + 0xcf6))));
+  Human_GetEyePos(message + 2,human);
+  return 0;
 }

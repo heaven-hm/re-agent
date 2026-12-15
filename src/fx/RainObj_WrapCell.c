@@ -3,9 +3,9 @@
  *
  * Name      : RainObj_WrapCell
  * Module    : fx
- * Signature : uint32_t RainObj_WrapCell(int32_t arg1, double *arg2, double arg3)
+ * Signature : uint32_t RainObj_WrapCell(int32_t result, double * count, double size)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,48 +15,48 @@
  */
 #include "fx.h"
 
-uint32_t RainObj_WrapCell(int32_t arg1, double *arg2, double arg3)
+uint32_t RainObj_WrapCell(int32_t result, double * count, double size)
 {
-  double dVal1;
-  double dVal2;
-  double dVal3;
-  double dVal4;
-  double dVal5;
-  long double fVal6;
-  long double fVal7;
-  long double fVal8;
+  double doubleValue1;
+  double doubleValue2;
+  double doubleValue3;
+  double doubleValue4;
+  double doubleValue5;
+  long double floatValue6;
+  long double floatValue7;
+  long double floatValue8;
 
-  dVal1 = *arg2 - *(double *)(arg1 + 0x2c08);
-  dVal2 = arg2[1] - *(double *)(arg1 + 0x2c10);
-  dVal3 = arg2[2] - *(double *)(arg1 + 0x2c18);
-  fVal6 = (long double)Unresolved_004A56DA();
-  fVal6 = (long double)*arg2 - ((long double)dVal1 - fVal6);
-  *arg2 = (double)fVal6;
-  fVal7 = (long double)Unresolved_004A56DA();
-  fVal7 = (long double)arg2[1] - ((long double)dVal2 - fVal7);
-  arg2[1] = (double)fVal7;
-  fVal8 = (long double)Unresolved_004A56DA();
-  dVal5 = arg2[2] - (dVal3 - (double)(float)fVal8);
-  arg2[2] = dVal5;
-  dVal4 = (double)arg3 * 0.5;
-  if (dVal4 < dVal1) {
-    *arg2 = (double)((float)fVal6 - arg3);
+  doubleValue1 = *count - *(double *)(result + 0x2c08);
+  doubleValue2 = count[1] - *(double *)(result + 0x2c10);
+  doubleValue3 = count[2] - *(double *)(result + 0x2c18);
+  floatValue6 = (long double)Unresolved_004A56DA();
+  floatValue6 = (long double)*count - ((long double)doubleValue1 - floatValue6);
+  *count = (double)floatValue6;
+  floatValue7 = (long double)Unresolved_004A56DA();
+  floatValue7 = (long double)count[1] - ((long double)doubleValue2 - floatValue7);
+  count[1] = (double)floatValue7;
+  floatValue8 = (long double)Unresolved_004A56DA();
+  doubleValue5 = count[2] - (doubleValue3 - (double)(float)floatValue8);
+  count[2] = doubleValue5;
+  doubleValue4 = (double)size * 0.5;
+  if (doubleValue4 < doubleValue1) {
+    *count = (double)((float)floatValue6 - size);
   }
-  if (dVal4 < dVal2) {
-    arg2[1] = (double)((float)fVal7 - arg3);
+  if (doubleValue4 < doubleValue2) {
+    count[1] = (double)((float)floatValue7 - size);
   }
-  if (dVal4 < dVal3) {
-    arg2[2] = dVal5 - (double)arg3;
+  if (doubleValue4 < doubleValue3) {
+    count[2] = doubleValue5 - (double)size;
   }
-  dVal4 = (double)arg3 * -0.5;
-  if (dVal1 < dVal4) {
-    *arg2 = (double)(arg3 + (float)*arg2);
+  doubleValue4 = (double)size * -0.5;
+  if (doubleValue1 < doubleValue4) {
+    *count = (double)(size + (float)*count);
   }
-  if (dVal2 < dVal4) {
-    arg2[1] = (double)(arg3 + (float)arg2[1]);
+  if (doubleValue2 < doubleValue4) {
+    count[1] = (double)(size + (float)count[1]);
   }
-  if (dVal3 < dVal4) {
-    arg2[2] = (double)(arg3 + (float)arg2[2]);
+  if (doubleValue3 < doubleValue4) {
+    count[2] = (double)(size + (float)count[2]);
   }
-  return;
+  return 0;
 }

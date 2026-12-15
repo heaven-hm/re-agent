@@ -3,7 +3,7 @@
  *
  * Name      : BitStream_ReadBits
  * Module    : misc
- * Signature : uint32_t BitStream_ReadBits(uint32_t *arg1, int32_t arg2)
+ * Signature : uint32_t BitStream_ReadBits(uint32_t * baseValue, int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,31 +15,31 @@
  */
 #include "misc.h"
 
-uint32_t BitStream_ReadBits(uint32_t *arg1, int32_t arg2)
+uint32_t BitStream_ReadBits(uint32_t * baseValue, int32_t count)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
+  uint32_t uintValue1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
 
-  uVal2 = 0;
-  uVal3 = 1 << (arg2 - 1U & 0x1f);
-  if (uVal3 == 0) {
+  uintValue2 = 0;
+  uintValue3 = 1 << (count - 1U & 0x1f);
+  if (uintValue3 == 0) {
     return 0;
   }
   do {
-    uVal1 = arg1[1];
-    if (uVal1 == 0x80) {
-      arg1[2] = (uint32_t)*(uint8_t *)*arg1;
-      *arg1 = (uint8_t *)*arg1 + 1;
+    uintValue1 = baseValue[1];
+    if (uintValue1 == 0x80) {
+      baseValue[2] = (uint32_t)*((uint8_t *)igi_ptr((uintptr_t)(*baseValue)));
+      *baseValue = ((uint8_t *)igi_ptr((uintptr_t)(*baseValue))) + 1;
     }
-    if ((arg1[2] & uVal1) != 0) {
-      uVal2 = uVal2 | uVal3;
+    if ((baseValue[2] & uintValue1) != 0) {
+      uintValue2 = uintValue2 | uintValue3;
     }
-    uVal3 = uVal3 >> 1;
-    arg1[1] = (int32_t)uVal1 >> 1;
-    if ((int32_t)uVal1 >> 1 == 0) {
-      arg1[1] = 0x80;
+    uintValue3 = uintValue3 >> 1;
+    baseValue[1] = (int32_t)uintValue1 >> 1;
+    if ((int32_t)uintValue1 >> 1 == 0) {
+      baseValue[1] = 0x80;
     }
-  } while (uVal3 != 0);
-  return uVal2;
+  } while (uintValue3 != 0);
+  return uintValue2;
 }

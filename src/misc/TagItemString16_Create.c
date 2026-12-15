@@ -3,7 +3,7 @@
  *
  * Name      : TagItemString16_Create
  * Module    : misc
- * Signature : uint32_t TagItemString16_Create(int32_t arg1)
+ * Signature : uint32_t TagItemString16_Create(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "misc.h"
 
-uint32_t TagItemString16_Create(int32_t arg1)
+uint32_t TagItemString16_Create(int32_t task)
 {
-  uint32_t uVal1;
+  uint32_t uintValue1;
 
-  uVal1 = Param_String16();
-  TagItem_SetParamType(arg1,uVal1);
-  *(uint8_t *)(arg1 + 0x124) = 0;
-  return;
+  uintValue1 = Param_String16();
+  TagItem_SetParamType(task,uintValue1);
+  *((uint8_t *)igi_ptr((uintptr_t)((task + 0x124)))) = 0;
+  return 0;
 }

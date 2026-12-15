@@ -3,7 +3,7 @@
  *
  * Name      : Radio_Run
  * Module    : radio
- * Signature : uint32_t Radio_Run(int32_t arg1)
+ * Signature : uint32_t Radio_Run(int32_t result)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,71 +15,71 @@
  */
 #include "radio.h"
 
-uint32_t Radio_Run(int32_t arg1)
+uint32_t Radio_Run(int32_t result)
 {
-  char cVal1;
+  char charValue1;
   int32_t * ptrVal2;
-  char cVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  int32_t iVal7;
-  long double fVal8;
-  uint8_t stackU_8;
+  char expr;
+  uint32_t type;
+  uint32_t random;
+  int32_t intValue6;
+  int32_t intValue7;
+  long double floatValue8;
+  uint8_t stackUint_8;
 
-  cVal1 = *(char *)(arg1 + 0x240);
-  uVal4 = ExplodeObject_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (uVal4 & 0xffff) * 4))(arg1);
-  if (*(char *)(arg1 + 400) == '\0') {
-    cVal3 = VarString_HasExpr(arg1 + 0x244);
-    if (cVal3 != '\0') {
-      fVal8 = (long double)VarString_EvalReal(arg1 + 0x244,arg1);
-      stackU_8 = (uint8_t)(int64_t)ROUND(fVal8);
-      *(uint8_t *)(arg1 + 0x240) = stackU_8;
+  charValue1 = *(char *)(result + 0x240);
+  type = ExplodeObject_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(result);
+  if (*(char *)(result + 400) == '\0') {
+    expr = VarString_HasExpr(result + 0x244);
+    if (expr != '\0') {
+      floatValue8 = (long double)VarString_EvalReal(result + 0x244,result);
+      stackUint_8 = (uint8_t)(int64_t)ROUND(floatValue8);
+      *(uint8_t *)(result + 0x240) = stackUint_8;
     }
   }
   else {
-    *(uint8_t *)(arg1 + 0x240) = 0;
+    *(uint8_t *)(result + 0x240) = 0;
   }
-  ptrVal2 = *(int32_t **)(arg1 + 0x238);
-  if (*(char *)(arg1 + 0x240) == '\0') {
+  ptrVal2 = *(int32_t **)(result + 0x238);
+  if (*(char *)(result + 0x240) == '\0') {
     if (ptrVal2 != (int32_t *)0x0) {
       if (*ptrVal2 != 0) {
         Sound_Stop(*ptrVal2);
       }
-      TaskRef_Remove(*(uint32_t *)(arg1 + 0x238));
-      *(uint32_t *)(arg1 + 0x238) = 0;
+      TaskRef_Remove(*(uint32_t *)(result + 0x238));
+      *(uint32_t *)(result + 0x238) = 0;
     }
-    if ((cVal1 != '\0') && (iVal6 = Sound_Play(arg1,arg1 + 0x2d4), iVal6 != 0)) {
-      Sound_SetPos(iVal6,arg1 + 0x20);
+    if ((charValue1 != '\0') && (intValue6 = Sound_Play(result,result + 0x2d4), intValue6 != 0)) {
+      Sound_SetPos(intValue6,result + 0x20);
     }
   }
   else {
     if (ptrVal2 != (int32_t *)0x0) {
       if (*ptrVal2 != 0) {
-        return;
+        return 0;
       }
       if (ptrVal2 != (int32_t *)0x0) {
         TaskRef_Remove(ptrVal2);
-        *(uint32_t *)(arg1 + 0x238) = 0;
+        *(uint32_t *)(result + 0x238) = 0;
       }
     }
-    if (*(int32_t *)(arg1 + 0x23c) != 0) {
-      *(int32_t *)(arg1 + 0x23c) = *(int32_t *)(arg1 + 0x23c) + -1;
-      return;
+    if (*(int32_t *)(result + 0x23c) != 0) {
+      *(int32_t *)(result + 0x23c) = *(int32_t *)(result + 0x23c) + -1;
+      return 0;
     }
-    uVal5 = Game_GetRandom(4);
-    iVal6 = Random_Int(uVal5);
-    iVal6 = Sound_Play(arg1,iVal6 * 0x10 + 0x294 + arg1);
-    uVal5 = Game_GetRandom(0x96);
-    iVal7 = Random_Int(uVal5);
-    *(int32_t *)(arg1 + 0x23c) = iVal7 + 0x96;
-    if (iVal6 != 0) {
-      uVal5 = TaskRef_Add(iVal6);
-      *(uint32_t *)(arg1 + 0x238) = uVal5;
-      Sound_SetPos(iVal6,arg1 + 0x20);
-      return;
+    random = Game_GetRandom(4);
+    intValue6 = Random_Int(random);
+    intValue6 = Sound_Play(result,intValue6 * 0x10 + 0x294 + result);
+    random = Game_GetRandom(0x96);
+    intValue7 = Random_Int(random);
+    *(int32_t *)(result + 0x23c) = intValue7 + 0x96;
+    if (intValue6 != 0) {
+      random = TaskRef_Add(intValue6);
+      *(uint32_t *)(result + 0x238) = random;
+      Sound_SetPos(intValue6,result + 0x20);
+      return 0;
     }
   }
-  return;
+  return 0;
 }

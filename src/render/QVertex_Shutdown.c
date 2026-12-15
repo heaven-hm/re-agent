@@ -19,5 +19,5 @@ uint32_t QVertex_Shutdown(void)
 {
   QVertex_ShutdownDriver();
   RenderMode_DeleteMethod(globalData_00a84a54);
-  return;
+  return 0;
 }

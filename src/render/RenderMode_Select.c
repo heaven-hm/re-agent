@@ -3,7 +3,7 @@
  *
  * Name      : RenderMode_Select
  * Module    : render
- * Signature : uint32_t RenderMode_Select(int32_t arg1)
+ * Signature : uint32_t RenderMode_Select(int32_t mode)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "render.h"
 
-uint32_t RenderMode_Select(int32_t arg1)
+uint32_t RenderMode_Select(int32_t mode)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
+  int32_t intValue1;
+  uint32_t * entryOffset;
+  uint32_t * uintPtr3;
 
-  if (arg1 != globalData_00a94a64) {
-    globalData_00a94a64 = arg1;
-    uPtr2 = &globalData_00a950a0 + arg1 * 0x82;
-    uPtr3 = &globalData_00a94e80;
-    for (iVal1 = 0x82; iVal1 != 0; iVal1 = iVal1 + -1) {
-      *uPtr3 = *uPtr2;
-      uPtr2 = uPtr2 + 1;
-      uPtr3 = uPtr3 + 1;
+  if (mode != globalData_00a94a64) {
+    globalData_00a94a64 = mode;
+    entryOffset = &globalData_00a950a0 + mode * 0x82;
+    uintPtr3 = &globalData_00a94e80;
+    for (intValue1 = 0x82; intValue1 != 0; intValue1 = intValue1 + -1) {
+      *uintPtr3 = *entryOffset;
+      entryOffset = entryOffset + 1;
+      uintPtr3 = uintPtr3 + 1;
     }
   }
-  return;
+  return 0;
 }

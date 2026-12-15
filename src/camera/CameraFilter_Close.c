@@ -33,5 +33,5 @@ uint32_t CameraFilter_Close(void)
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00543d50) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00543d4e) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00543d4c) & 0xFFFFULL))));
-  return;
+  return 0;
 }

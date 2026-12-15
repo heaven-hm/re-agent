@@ -27,5 +27,5 @@ uint32_t QCube_Shutdown(void)
   TaskEvent_Free(globalData_00548440);
   Mem_Free(globalData_00b16c98);
   globalData_00b16c98 = 0;
-  return;
+  return 0;
 }

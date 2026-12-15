@@ -3,7 +3,7 @@
  *
  * Name      : ScreenGrab_Save
  * Module    : render
- * Signature : uint32_t ScreenGrab_Save(char *arg1)
+ * Signature : uint32_t ScreenGrab_Save(char * direction)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,87 +15,87 @@
  */
 #include "render.h"
 
-uint32_t ScreenGrab_Save(char *arg1)
+uint32_t ScreenGrab_Save(char * direction)
 {
-  char cVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  uint32_t uVal6;
-  char * cPtr7;
-  uint8_t local_800 [1024];
-  uint8_t local_400 [1024];
+  char active;
+  int32_t open_004B1510;
+  int32_t mode;
+  int32_t mode2;
+  int32_t mode3;
+  uint32_t uintValue6;
+  char * charPtr7;
+  uint8_t localVar_800 [1024];
+  uint8_t localVar_400 [1024];
 
-  cVal1 = ScreenGrab_IsActive();
-  if (cVal1 != '\0') {
+  active = ScreenGrab_IsActive();
+  if (active != '\0') {
     if (globalData_00a70c5a != '\0') {
       globalData_00a70c5a = '\0';
     }
     if (globalData_0054dcbc == 100000) {
       globalData_00a70c64 = (globalData_00a70c64 / 100000) * 100000;
     }
-    if (arg1 == (char *)0x0) {
-      arg1 = string_LOCAL_grab_0054dccc;
+    if (direction == (char *)0x0) {
+      direction = string_LOCAL_grab_0054dccc;
     }
     else {
-      uVal6 = 0xffffffff;
-      cPtr7 = arg1;
+      uintValue6 = 0xffffffff;
+      charPtr7 = direction;
       do {
-        if (uVal6 == 0) break;
-        uVal6 = uVal6 - 1;
-        cVal1 = *cPtr7;
-        cPtr7 = cPtr7 + 1;
-      } while (cVal1 != '\0');
-      cVal1 = arg1[~uVal6 - 1];
-      if ((cVal1 == '\\') || (cVal1 == '/')) {
-        arg1[~uVal6 - 1] = '\0';
+        if (uintValue6 == 0) break;
+        uintValue6 = uintValue6 - 1;
+        active = *charPtr7;
+        charPtr7 = charPtr7 + 1;
+      } while (active != '\0');
+      active = direction[~uintValue6 - 1];
+      if ((active == '\\') || (active == '/')) {
+        direction[~uintValue6 - 1] = '\0';
       }
     }
-    Game_DataSymbolLoad(local_800,&globalData_0053f730,arg1);
-    Game_DataSymbolLoad(local_400,string_s_empty_dat_0054dcfc,local_800);
-    iVal2 = QFile_ReadWrite(local_400,&globalData_00538354);
-    if (iVal2 == 0) {
-      Warning_Show(string_s_DOESN_T_EXIST_0054dce8,local_800);
-      return;
+    Game_DataSymbolLoad(localVar_800,&globalData_0053f730,direction);
+    Game_DataSymbolLoad(localVar_400,string_s_empty_dat_0054dcfc,localVar_800);
+    open_004B1510 = File_Open_004B1510(localVar_400,&globalData_00538354);
+    if (open_004B1510 == 0) {
+      Warning_Show(string_s_DOESN_T_EXIST_0054dce8,localVar_800);
+      return 0;
     }
-    File_Close(iVal2);
+    File_Close(open_004B1510);
     do {
-      Game_DataSymbolLoad(local_400,string_s_A_07d_tga_0054dcd8,local_800,globalData_00a70c64);
-      iVal2 = QFile_ReadWrite(local_400,&globalData_0053b604);
-      if (iVal2 == 0) {
+      Game_DataSymbolLoad(localVar_400,string_s_A_07d_tga_0054dcd8,localVar_800,globalData_00a70c64);
+      open_004B1510 = File_Open_004B1510(localVar_400,&globalData_0053b604);
+      if (open_004B1510 == 0) {
         globalData_0054dcbc = 1;
       }
       else {
-        File_Close(iVal2);
+        File_Close(open_004B1510);
       }
       globalData_00a70c64 = globalData_00a70c64 + globalData_0054dcbc;
-    } while (iVal2 != 0);
-    cVal1 = Mem_GetMode();
-    if (cVal1 == '\0') {
+    } while (open_004B1510 != 0);
+    active = Mem_GetMode();
+    if (active == '\0') {
       Mem_SetDefaultMode();
     }
-    iVal2 = Display_GetMode(4);
-    iVal3 = Display_GetMode();
-    iVal2 = Mem_Alloc(*(int32_t *)(iVal2 + 8) * *(int32_t *)(iVal3 + 4) * 3);
-    if (cVal1 == '\0') {
+    open_004B1510 = Display_GetMode(4);
+    mode = Display_GetMode();
+    open_004B1510 = Mem_Alloc(*(int32_t *)(open_004B1510 + 8) * *(int32_t *)(mode + 4) * 3);
+    if (active == '\0') {
       Mem_ClearMode();
     }
-    if (iVal2 != 0) {
-      iVal3 = QFile_ReadWrite(local_400,&globalData_00538354);
-      if (iVal3 != 0) {
-        Display_Snapshot(iVal2);
-        iVal4 = Display_GetMode();
-        iVal4 = Display_GetMode(*(uint32_t *)(iVal4 + 8));
-        Tga_WriteHeader(iVal3,&globalData_00a70c48,*(uint32_t *)(iVal4 + 4));
-        iVal4 = Display_GetMode();
-        iVal5 = Display_GetMode();
-        File_Write(iVal3,iVal2,*(int32_t *)(iVal4 + 8) * *(int32_t *)(iVal5 + 4) * 3);
-        File_Flush(iVal3);
-        File_Close(iVal3);
+    if (open_004B1510 != 0) {
+      mode = File_Open_004B1510(localVar_400,&globalData_00538354);
+      if (mode != 0) {
+        Display_Snapshot(open_004B1510);
+        mode2 = Display_GetMode();
+        mode2 = Display_GetMode(*(uint32_t *)(mode2 + 8));
+        Tga_WriteHeader(mode,&globalData_00a70c48,*(uint32_t *)(mode2 + 4));
+        mode2 = Display_GetMode();
+        mode3 = Display_GetMode();
+        File_Write(mode,open_004B1510,*(int32_t *)(mode2 + 8) * *(int32_t *)(mode3 + 4) * 3);
+        File_Flush(mode);
+        File_Close(mode);
       }
-      Mem_Free(iVal2);
+      Mem_Free(open_004B1510);
     }
   }
-  return;
+  return 0;
 }

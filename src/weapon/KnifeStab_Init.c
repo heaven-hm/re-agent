@@ -17,14 +17,14 @@
 
 uint32_t KnifeStab_Init(void)
 {
-  uint16_t uVal1;
-  uint32_t uVal2;
+  uint16_t uintValue1;
+  uint32_t type;
 
-  uVal2 = Vehicle_GetType(0,0);
-  uVal1 = TaskType_New(string_KnifeStab_0053fe9c,0x20,uVal2);
-  _globalData_0053fe84 = ((uint32_t)(((uint64_t)(globalData_0053fe84_2) << 16) | ((uint64_t)(uVal1) & 0xFFFFULL)));
-  uVal2 = Weapon_GetFireEvent(KnifeStab_Fire);
-  QTask_RemoveEventCallback(_globalData_0053fe84 & 0xffff,uVal2);
+  type = Vehicle_GetType(0,0);
+  uintValue1 = TaskType_New(string_KnifeStab_0053fe9c,0x20,type);
+  _globalData_0053fe84 = ((uint32_t)(((uint64_t)(globalData_0053fe84_2) << 16) | ((uint64_t)(uintValue1) & 0xFFFFULL)));
+  type = Weapon_GetFireEvent(KnifeStab_Fire);
+  TaskType_SetHandler(_globalData_0053fe84 & 0xffff,type);
   Script_RegisterConstant(string_TASKTYPE_KNIFESTAB_0053fe88,_globalData_0053fe84 & 0xffff);
-  return;
+  return 0;
 }

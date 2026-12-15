@@ -17,17 +17,17 @@
 
 uint32_t Display_Close(void)
 {
-  uint32_t local_8;
-  uint32_t local_4;
+  uint32_t closeMethod;
+  uint32_t localVar_4;
 
   if (globalData_005ca02d != '\0') {
     Display_UnsetMode(0);
   }
-  local_8 = Display_GetCloseMethod();
-  local_4 = 0;
-  RenderMode_ForEach(Display_CallMethodCB,&local_8);
+  closeMethod = Display_GetCloseMethod();
+  localVar_4 = 0;
+  RenderMode_ForEach(Display_CallMethodCB,&closeMethod);
   Direct3D_Shutdown();
   Offscreen_Shutdown();
   globalData_005ca02c = 0;
-  return;
+  return 0;
 }

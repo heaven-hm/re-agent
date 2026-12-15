@@ -3,7 +3,7 @@
  *
  * Name      : Human_BlastHandler
  * Module    : human
- * Signature : uint32_t Human_BlastHandler(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Human_BlastHandler(int32_t human, uint32_t message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "human.h"
 
-uint32_t Human_BlastHandler(int32_t arg1, uint32_t arg2)
+uint32_t Human_BlastHandler(int32_t human, uint32_t message)
 {
-  float * fPtr1;
-  char cVal2;
-  uint32_t uVal3;
-  long double fVal4;
+  float * floatPtr1;
+  char player;
+  uint32_t uintValue3;
+  long double floatValue4;
 
-  fPtr1 = (float *)(arg1 + 0x254);
-  cVal2 = Human_IsPlayer(arg1);
-  if (((cVal2 == '\0') || (cVal2 = PlayerXPHit(), cVal2 == '\0')) &&
-     (*(char *)(arg1 + 0xcf6) != '\0')) {
-    *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x2e8)) = 0xd;
-    HumanDamage_GetZone(fPtr1,0xd);
-    fVal4 = (long double)Game_BlastFalloff(arg2,arg1,arg1 + 0x20,
-                                       *(float *)(arg1 + 0xa0) * 0.33333334,1);
-    if (fVal4 != (long double)0.0) {
-      fVal4 = fVal4 * (long double)*(float *)(arg1 + 0x2cc);
-      *(float *)(arg1 + 0x2c8) = (float)(fVal4 + (long double)*(float *)(arg1 + 0x2c8));
-      fVal4 = fVal4 + (long double)*fPtr1;
-      *fPtr1 = (float)fVal4;
-      uVal3 = *(uint32_t *)(arg1 + 0x2f4);
-      if ((long double)*(float *)(arg1 + 600) <= fVal4) {
-        uVal3 = uVal3 | 0x20000;
-        *(uint8_t *)(arg1 + 0xcf5) = 1;
+  floatPtr1 = (float *)(human + 0x254);
+  player = Human_IsPlayer(human);
+  if (((player == '\0') || (player = PlayerXPHit(), player == '\0')) &&
+     (*(char *)(human + 0xcf6) != '\0')) {
+    *(uint32_t *)(uintptr_t)(int64_t)((human + 0x2e8)) = 0xd;
+    HumanDamage_GetZone(floatPtr1,0xd);
+    floatValue4 = (long double)Game_BlastFalloff(message,human,human + 0x20,
+                                       *(float *)(human + 0xa0) * 0.33333334,1);
+    if (floatValue4 != (long double)0.0) {
+      floatValue4 = floatValue4 * (long double)*(float *)(human + 0x2cc);
+      *(float *)(human + 0x2c8) = (float)(floatValue4 + (long double)*(float *)(human + 0x2c8));
+      floatValue4 = floatValue4 + (long double)*floatPtr1;
+      *floatPtr1 = (float)floatValue4;
+      uintValue3 = *(uint32_t *)(human + 0x2f4);
+      if ((long double)*(float *)(human + 600) <= floatValue4) {
+        uintValue3 = uintValue3 | 0x20000;
+        *(uint8_t *)(human + 0xcf5) = 1;
       }
-      *(uint32_t *)(arg1 + 0x2f4) = uVal3;
-      return;
+      *(uint32_t *)(human + 0x2f4) = uintValue3;
+      return 0;
     }
   }
-  return;
+  return 0;
 }

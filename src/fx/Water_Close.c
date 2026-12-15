@@ -23,5 +23,5 @@ uint32_t Water_Close(void)
   QTaskList_Free(globalData_00a80304);
   Task_ClearGlobalFlags(0x40000000);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a81014) & 0xFFFFULL))));
-  return;
+  return 0;
 }

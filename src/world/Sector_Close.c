@@ -26,5 +26,5 @@ uint32_t Sector_Close(void)
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(globalData_00548694), 2)) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)((uint16_t)globalData_00548694) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00548698) & 0xFFFFULL))));
-  return;
+  return 0;
 }

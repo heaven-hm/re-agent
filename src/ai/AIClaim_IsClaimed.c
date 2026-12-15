@@ -3,7 +3,7 @@
  *
  * Name      : AIClaim_IsClaimed
  * Module    : ai
- * Signature : uint32_t AIClaim_IsClaimed(int32_t arg1)
+ * Signature : uint32_t AIClaim_IsClaimed(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "ai.h"
 
-uint32_t AIClaim_IsClaimed(int32_t arg1)
+uint32_t AIClaim_IsClaimed(int32_t task)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
 
-  uPtr3 = (uint32_t *)*globalData_005bda28;
-  uPtr2 = globalData_005bda28;
+  uintPtr3 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda28));
+  uintPtr2 = globalData_005bda28;
   while( true ) {
-    uPtr1 = uPtr3;
-    if (uPtr1 == (uint32_t *)0x0) {
+    uintPtr1 = uintPtr3;
+    if (uintPtr1 == (uint32_t *)0x0) {
       return 0;
     }
-    if (uPtr2[2] == arg1) break;
-    uPtr3 = (uint32_t *)*uPtr1;
-    uPtr2 = uPtr1;
+    if (uintPtr2[2] == task) break;
+    uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
+    uintPtr2 = uintPtr1;
   }
-  return ((uint32_t)(((uint64_t)((int3)((uint32_t)uPtr1 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
+  return ((uint32_t)(((uint64_t)((int3)((uint32_t)uintPtr1 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL)));
 }

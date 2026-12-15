@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Pop
  * Module    : script
- * Signature : uint32_t Regex_Pop(int32_t arg1, int32_t *arg2, uint32_t *arg3, uint32_t *arg4, uint32_t *arg5, uint32_t *arg6)
+ * Signature : uint32_t Regex_Pop(int32_t stack, int32_t * top, uint32_t * state, uint32_t * position, uint32_t * groups, uint32_t * depth)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "script.h"
 
-uint32_t Regex_Pop(int32_t arg1, int32_t *arg2, uint32_t *arg3, uint32_t *arg4, uint32_t *arg5, uint32_t *arg6)
+uint32_t Regex_Pop(int32_t stack, int32_t * top, uint32_t * state, uint32_t * position, uint32_t * groups, uint32_t * depth)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  uint32_t uVal6;
+  uint32_t uintValue1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  int32_t intValue5;
+  uint32_t uintValue6;
 
-  iVal5 = *arg2;
-  if (iVal5 < 1) {
-    uVal6 = 0xffffffff;
-    uVal3 = 0;
+  intValue5 = *top;
+  if (intValue5 < 1) {
+    uintValue6 = 0xffffffff;
+    uintValue3 = 0;
   }
   else {
-    iVal4 = iVal5 + -1;
-    uVal6 = *(uint32_t *)(arg1 + 0xc + iVal4 * 0x14);
-    uVal3 = *(uint32_t *)(arg1 + 8 + iVal4 * 0x14);
-    uVal1 = *(uint32_t *)(arg1 + 4 + iVal4 * 0x14);
-    uVal2 = *(uint32_t *)(arg1 + iVal4 * 0x14);
-    arg1 = arg1 + iVal4 * 0x14;
-    if (*(int32_t *)(arg1 + 0x10) != 0) {
-      *(int32_t *)(arg1 + 0x10) = *(int32_t *)(arg1 + 0x10) + -1;
-      *(int32_t *)(arg1 + 8) = *(int32_t *)(arg1 + 8) + -1;
-      iVal4 = iVal5;
+    intValue4 = intValue5 + -1;
+    uintValue6 = *(uint32_t *)(stack + 0xc + intValue4 * 0x14);
+    uintValue3 = *(uint32_t *)(stack + 8 + intValue4 * 0x14);
+    uintValue1 = *(uint32_t *)(stack + 4 + intValue4 * 0x14);
+    uintValue2 = *(uint32_t *)(stack + intValue4 * 0x14);
+    stack = stack + intValue4 * 0x14;
+    if (*(int32_t *)(stack + 0x10) != 0) {
+      *(int32_t *)(stack + 0x10) = *(int32_t *)(stack + 0x10) + -1;
+      *(int32_t *)(stack + 8) = *(int32_t *)(stack + 8) + -1;
+      intValue4 = intValue5;
     }
-    if (arg4 != (uint32_t *)0x0) {
-      *arg4 = uVal3;
+    if (position != (uint32_t *)0x0) {
+      *position = uintValue3;
     }
-    if (arg5 != (uint32_t *)0x0) {
-      *arg5 = uVal1;
+    if (groups != (uint32_t *)0x0) {
+      *groups = uintValue1;
     }
-    if (arg6 != (uint32_t *)0x0) {
-      *arg6 = uVal2;
+    if (depth != (uint32_t *)0x0) {
+      *depth = uintValue2;
     }
-    uVal3 = 1;
-    iVal5 = iVal4;
+    uintValue3 = 1;
+    intValue5 = intValue4;
   }
-  *arg2 = iVal5;
-  if (arg3 != (uint32_t *)0x0) {
-    *arg3 = uVal6;
+  *top = intValue5;
+  if (state != (uint32_t *)0x0) {
+    *state = uintValue6;
   }
-  return uVal3;
+  return uintValue3;
 }

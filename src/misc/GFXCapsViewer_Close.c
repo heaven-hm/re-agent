@@ -18,5 +18,5 @@
 uint32_t GFXCapsViewer_Close(void)
 {
   TaskType_Free(globalData_00ba2028);
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Lexer_TextLine
  * Module    : script
- * Signature : uint32_t Lexer_TextLine(int32_t *arg1)
+ * Signature : uint32_t Lexer_TextLine(int32_t * lex)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-uint32_t Lexer_TextLine(int32_t *arg1)
+uint32_t Lexer_TextLine(int32_t * lex)
 {
-  return *(uint32_t *)(*arg1 + 0xc);
+  return *((uint32_t *)igi_ptr((uintptr_t)((*lex + 0xc))));
 }

@@ -20,5 +20,5 @@ uint32_t Palette_Unregister(void)
   RenderMode_DeleteMethod(globalData_00a84a48);
   RenderMode_DeleteMethod(globalData_00a84a40);
   RenderMode_DeleteMethod(globalData_00a84a44);
-  return;
+  return 0;
 }

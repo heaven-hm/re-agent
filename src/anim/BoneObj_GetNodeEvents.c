@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetNodeEvents
  * Module    : anim
- * Signature : uint32_t BoneObj_GetNodeEvents(uint32_t arg1, uint32_t arg2, int32_t arg3, int32_t arg4)
+ * Signature : uint32_t BoneObj_GetNodeEvents(uint32_t eventId, uint32_t num, int32_t bone, int32_t node)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_GetNodeEvents(uint32_t arg1, uint32_t arg2, int32_t arg3, int32_t arg4)
+uint32_t BoneObj_GetNodeEvents(uint32_t eventId, uint32_t num, int32_t bone, int32_t node)
 {
   int32_t * ptrVal1;
   int32_t * ptrVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
+  int32_t intValue3;
+  uint32_t branchEvents;
 
-  Task_Nothing(arg4);
-  ptrVal1 = (int32_t *)BoneObj_GetBlendBranch(arg4,0);
-  ptrVal2 = (int32_t *)BoneObj_GetBlendBranch(arg4,1);
-  if (*(CodePointer **)(arg4 + 0x14) == (CodePointer *)0x0) {
+  Task_Nothing(node);
+  ptrVal1 = (int32_t *)BoneObj_GetBlendBranch(node,0);
+  ptrVal2 = (int32_t *)BoneObj_GetBlendBranch(node,1);
+  if (*(CodePointer **)(node + 0x14) == (CodePointer *)0x0) {
     if (*ptrVal1 != -1) {
-      arg2 = BoneObj_GetBranchEvents(arg1,arg2,arg3,ptrVal1);
+      num = BoneObj_GetBranchEvents(eventId,num,bone,ptrVal1);
     }
     if (*ptrVal2 != -1) {
-      arg2 = BoneObj_GetBranchEvents(arg1,arg2,arg3,ptrVal2);
+      num = BoneObj_GetBranchEvents(eventId,num,bone,ptrVal2);
     }
-    return arg2;
+    return num;
   }
-  iVal3 = (**(CodePointer **)(arg4 + 0x14))(*(uint32_t *)(arg4 + 0x18));
-  if (iVal3 != -1) {
-    BoneObj_ReleaseBlendNodeData(arg4);
+  intValue3 = (**(CodePointer **)(node + 0x14))(*(uint32_t *)(node + 0x18));
+  if (intValue3 != -1) {
+    BoneObj_ReleaseBlendNodeData(node);
   }
-  if (iVal3 == 0) {
-    Render_BoneobjDeleteblendno(arg4,0);
-    uVal4 = BoneObj_GetBranchEvents(arg1,arg2,arg3,ptrVal2);
-    return uVal4;
+  if (intValue3 == 0) {
+    BoneObj_DeleteBlendNodeBranch(node,0);
+    branchEvents = BoneObj_GetBranchEvents(eventId,num,bone,ptrVal2);
+    return branchEvents;
   }
-  if (iVal3 == 1) {
-    Render_BoneobjDeleteblendno(arg4,1);
-    uVal4 = BoneObj_GetBranchEvents(arg1,arg2,arg3,ptrVal1);
-    return uVal4;
+  if (intValue3 == 1) {
+    BoneObj_DeleteBlendNodeBranch(node,1);
+    branchEvents = BoneObj_GetBranchEvents(eventId,num,bone,ptrVal1);
+    return branchEvents;
   }
-  if (iVal3 == 2) {
-    Render_BoneobjDeleteblendno(arg4,0);
-    Render_BoneobjDeleteblendno(arg4,1);
-    return arg2;
+  if (intValue3 == 2) {
+    BoneObj_DeleteBlendNodeBranch(node,0);
+    BoneObj_DeleteBlendNodeBranch(node,1);
+    return num;
   }
-  *(uint32_t *)(arg3 + 4) = *(uint32_t *)(arg3 + 4) | 0x10000;
-  uVal4 = BoneObj_GetBranchEvents(arg1,arg2,arg3,ptrVal1);
-  uVal4 = BoneObj_GetBranchEvents(arg1,uVal4,arg3,ptrVal2);
-  return uVal4;
+  *(uint32_t *)(bone + 4) = *(uint32_t *)(bone + 4) | 0x10000;
+  branchEvents = BoneObj_GetBranchEvents(eventId,num,bone,ptrVal1);
+  branchEvents = BoneObj_GetBranchEvents(eventId,branchEvents,bone,ptrVal2);
+  return branchEvents;
 }

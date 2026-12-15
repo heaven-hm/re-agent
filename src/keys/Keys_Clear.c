@@ -19,5 +19,5 @@ uint32_t Keys_Clear(void)
 {
   globalData_005c8ba0 = 0;
   globalData_005c8ba4 = 0;
-  return;
+  return 0;
 }

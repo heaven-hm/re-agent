@@ -64,5 +64,5 @@ uint32_t SoundSys_Shutdown(void)
   Script_UnregisterSymbol(string_DefineSound_0054884c);
   Script_UnregisterSymbol(string_DefineGraph_00548840);
   Script_UnregisterSymbol(string_DefineTriggerOnce_0054882c);
-  return;
+  return 0;
 }

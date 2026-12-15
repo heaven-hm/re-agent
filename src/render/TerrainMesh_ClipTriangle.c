@@ -3,7 +3,7 @@
  *
  * Name      : TerrainMesh_ClipTriangle
  * Module    : render
- * Signature : uint32_t TerrainMesh_ClipTriangle(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4, uint32_t *arg5, uint32_t *arg6, uint32_t *arg7, uint32_t *arg8, uint32_t *arg9, uint32_t arg10, uint32_t arg11, uint32_t arg12)
+ * Signature : uint32_t TerrainMesh_ClipTriangle(uint32_t * vertex0, uint32_t * vertex1, uint32_t * vertex2, uint32_t * point0, uint32_t * point1, uint32_t * point2, uint32_t * uv0, uint32_t * uv1, uint32_t * uv2, uint32_t code0, uint32_t code1, uint32_t code2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,160 +15,160 @@
  */
 #include "render.h"
 
-uint32_t TerrainMesh_ClipTriangle(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4, uint32_t *arg5, uint32_t *arg6, uint32_t *arg7, uint32_t *arg8, uint32_t *arg9, uint32_t arg10, uint32_t arg11, uint32_t arg12)
+uint32_t TerrainMesh_ClipTriangle(uint32_t * vertex0, uint32_t * vertex1, uint32_t * vertex2, uint32_t * point0, uint32_t * point1, uint32_t * point2, uint32_t * uv0, uint32_t * uv1, uint32_t * uv2, uint32_t code0, uint32_t code1, uint32_t code2)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  uint32_t uVal6;
-  int32_t iVal7;
-  uint32_t * uPtr8;
-  uint32_t * uPtr9;
-  uint32_t uVal10;
-  uint32_t uVal11;
+  uint32_t uintValue1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
+  uint32_t uintValue6;
+  int32_t intValue7;
+  uint32_t * uintPtr8;
+  uint32_t * uintPtr9;
+  uint32_t uintValue10;
+  uint32_t uintValue11;
 
-  uPtr8 = &globalData_00a7dab0;
-  for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
-    *uPtr8 = *arg4;
-    arg4 = arg4 + 1;
-    uPtr8 = uPtr8 + 1;
+  uintPtr8 = &globalData_00a7dab0;
+  for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
+    *uintPtr8 = *point0;
+    point0 = point0 + 1;
+    uintPtr8 = uintPtr8 + 1;
   }
-  uPtr8 = &globalData_00a7db10;
-  for (iVal7 = 0xc; iVal7 != 0; iVal7 = iVal7 + -1) {
-    *uPtr8 = *arg1;
-    arg1 = arg1 + 1;
-    uPtr8 = uPtr8 + 1;
+  uintPtr8 = &globalData_00a7db10;
+  for (intValue7 = 0xc; intValue7 != 0; intValue7 = intValue7 + -1) {
+    *uintPtr8 = *vertex0;
+    vertex0 = vertex0 + 1;
+    uintPtr8 = uintPtr8 + 1;
   }
-  uVal10 = *arg7;
-  uVal1 = arg7[1];
-  uVal2 = arg7[2];
-  uVal3 = arg7[3];
-  uPtr8 = &globalData_00a7dac8;
-  _globalData_00a7da70 = uVal10;
-  _globalData_00a7da74 = uVal1;
-  _globalData_00a7da78 = uVal2;
-  _globalData_00a7da7c = uVal3;
-  for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
-    *uPtr8 = *arg5;
-    arg5 = arg5 + 1;
-    uPtr8 = uPtr8 + 1;
+  uintValue10 = *uv0;
+  uintValue1 = uv0[1];
+  uintValue2 = uv0[2];
+  uintValue3 = uv0[3];
+  uintPtr8 = &globalData_00a7dac8;
+  _globalData_00a7da70 = uintValue10;
+  _globalData_00a7da74 = uintValue1;
+  _globalData_00a7da78 = uintValue2;
+  _globalData_00a7da7c = uintValue3;
+  for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
+    *uintPtr8 = *point1;
+    point1 = point1 + 1;
+    uintPtr8 = uintPtr8 + 1;
   }
-  uPtr8 = &globalData_00a7db40;
-  for (iVal7 = 0xc; iVal7 != 0; iVal7 = iVal7 + -1) {
-    *uPtr8 = *arg2;
-    arg2 = arg2 + 1;
-    uPtr8 = uPtr8 + 1;
+  uintPtr8 = &globalData_00a7db40;
+  for (intValue7 = 0xc; intValue7 != 0; intValue7 = intValue7 + -1) {
+    *uintPtr8 = *vertex1;
+    vertex1 = vertex1 + 1;
+    uintPtr8 = uintPtr8 + 1;
   }
-  globalData_00a7da80 = *arg8;
-  globalData_00a7da84 = arg8[1];
-  globalData_00a7da88 = arg8[2];
-  globalData_00a7da8c = arg8[3];
-  uPtr8 = &globalData_00a7dae0;
-  for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
-    *uPtr8 = *arg6;
-    arg6 = arg6 + 1;
-    uPtr8 = uPtr8 + 1;
+  globalData_00a7da80 = *uv1;
+  globalData_00a7da84 = uv1[1];
+  globalData_00a7da88 = uv1[2];
+  globalData_00a7da8c = uv1[3];
+  uintPtr8 = &globalData_00a7dae0;
+  for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
+    *uintPtr8 = *point2;
+    point2 = point2 + 1;
+    uintPtr8 = uintPtr8 + 1;
   }
-  uPtr8 = &globalData_00a7db70;
-  for (iVal7 = 0xc; uVal6 = globalData_00a7da8c, uVal11 = globalData_00a7da84, iVal7 != 0; iVal7 = iVal7 + -1) {
-    *uPtr8 = *arg3;
-    arg3 = arg3 + 1;
-    uPtr8 = uPtr8 + 1;
+  uintPtr8 = &globalData_00a7db70;
+  for (intValue7 = 0xc; uintValue6 = globalData_00a7da8c, uintValue11 = globalData_00a7da84, intValue7 != 0; intValue7 = intValue7 + -1) {
+    *uintPtr8 = *vertex2;
+    vertex2 = vertex2 + 1;
+    uintPtr8 = uintPtr8 + 1;
   }
-  globalData_00a7da90 = *arg9;
-  globalData_00a7da94 = arg9[1];
-  uVal4 = arg9[2];
-  uVal5 = arg9[3];
-  globalData_00a7da98 = uVal4;
-  globalData_00a7da9c = uVal5;
-  if ((arg10 & 0x10) == 0) {
-    if ((arg11 & 0x10) != 0) {
-      if ((arg12 & 0x10) != 0) {
+  globalData_00a7da90 = *uv2;
+  globalData_00a7da94 = uv2[1];
+  uintValue4 = uv2[2];
+  uintValue5 = uv2[3];
+  globalData_00a7da98 = uintValue4;
+  globalData_00a7da9c = uintValue5;
+  if ((code0 & 0x10) == 0) {
+    if ((code1 & 0x10) != 0) {
+      if ((code2 & 0x10) != 0) {
         TerrainMesh_ClipEdge(1,0);
         TerrainMesh_ClipEdge(2,0);
-        return;
+        return 0;
       }
       _globalData_00a7daa0 = globalData_00a7da80;
-      uPtr8 = &globalData_00a7dac8;
-      uPtr9 = &globalData_00a7daf8;
-      for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
-        *uPtr9 = *uPtr8;
-        uPtr8 = uPtr8 + 1;
-        uPtr9 = uPtr9 + 1;
+      uintPtr8 = &globalData_00a7dac8;
+      uintPtr9 = &globalData_00a7daf8;
+      for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
+        *uintPtr9 = *uintPtr8;
+        uintPtr8 = uintPtr8 + 1;
+        uintPtr9 = uintPtr9 + 1;
       }
-      uPtr8 = &globalData_00a7db40;
-      uPtr9 = &globalData_00a7dba0;
-      for (iVal7 = 0xc; iVal7 != 0; iVal7 = iVal7 + -1) {
-        *uPtr9 = *uPtr8;
-        uPtr8 = uPtr8 + 1;
-        uPtr9 = uPtr9 + 1;
+      uintPtr8 = &globalData_00a7db40;
+      uintPtr9 = &globalData_00a7dba0;
+      for (intValue7 = 0xc; intValue7 != 0; intValue7 = intValue7 + -1) {
+        *uintPtr9 = *uintPtr8;
+        uintPtr8 = uintPtr8 + 1;
+        uintPtr9 = uintPtr9 + 1;
       }
-      _globalData_00a7daa4 = uVal11;
+      _globalData_00a7daa4 = uintValue11;
       _globalData_00a7daa8 = globalData_00a7da88;
-      _globalData_00a7daac = uVal6;
+      _globalData_00a7daac = uintValue6;
       TerrainMesh_ClipEdge(1,0);
       TerrainMesh_ClipEdge(3,2);
-      return;
+      return 0;
     }
-    if ((arg12 & 0x10) == 0) {
-      return;
+    if ((code2 & 0x10) == 0) {
+      return 0;
     }
-    uVal11 = 0;
-    uPtr8 = &globalData_00a7dae0;
-    uPtr9 = &globalData_00a7daf8;
+    uintValue11 = 0;
+    uintPtr8 = &globalData_00a7dae0;
+    uintPtr9 = &globalData_00a7daf8;
     _globalData_00a7daa0 = globalData_00a7da90;
-    for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
-      *uPtr9 = *uPtr8;
-      uPtr8 = uPtr8 + 1;
-      uPtr9 = uPtr9 + 1;
+    for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
+      *uintPtr9 = *uintPtr8;
+      uintPtr8 = uintPtr8 + 1;
+      uintPtr9 = uintPtr9 + 1;
     }
-    uPtr8 = &globalData_00a7db70;
-    uPtr9 = &globalData_00a7dba0;
-    _globalData_00a7daa8 = uVal4;
-    for (iVal7 = 0xc; iVal7 != 0; iVal7 = iVal7 + -1) {
-      *uPtr9 = *uPtr8;
-      uPtr8 = uPtr8 + 1;
-      uPtr9 = uPtr9 + 1;
+    uintPtr8 = &globalData_00a7db70;
+    uintPtr9 = &globalData_00a7dba0;
+    _globalData_00a7daa8 = uintValue4;
+    for (intValue7 = 0xc; intValue7 != 0; intValue7 = intValue7 + -1) {
+      *uintPtr9 = *uintPtr8;
+      uintPtr8 = uintPtr8 + 1;
+      uintPtr9 = uintPtr9 + 1;
     }
     _globalData_00a7daa4 = globalData_00a7da94;
-    uVal10 = 2;
-    _globalData_00a7daac = uVal5;
+    uintValue10 = 2;
+    _globalData_00a7daac = uintValue5;
   }
   else {
-    if ((arg11 & 0x10) != 0) {
+    if ((code1 & 0x10) != 0) {
       TerrainMesh_ClipEdge(0,2);
       TerrainMesh_ClipEdge(1,2);
-      return;
+      return 0;
     }
-    if ((arg12 & 0x10) != 0) {
+    if ((code2 & 0x10) != 0) {
       TerrainMesh_ClipEdge(0,1);
       TerrainMesh_ClipEdge(2,1);
-      return;
+      return 0;
     }
-    uVal11 = 2;
-    uPtr8 = &globalData_00a7dab0;
-    uPtr9 = &globalData_00a7daf8;
-    for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
-      *uPtr9 = *uPtr8;
-      uPtr8 = uPtr8 + 1;
-      uPtr9 = uPtr9 + 1;
+    uintValue11 = 2;
+    uintPtr8 = &globalData_00a7dab0;
+    uintPtr9 = &globalData_00a7daf8;
+    for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
+      *uintPtr9 = *uintPtr8;
+      uintPtr8 = uintPtr8 + 1;
+      uintPtr9 = uintPtr9 + 1;
     }
-    uPtr8 = &globalData_00a7db10;
-    uPtr9 = &globalData_00a7dba0;
-    _globalData_00a7daa0 = uVal10;
-    for (iVal7 = 0xc; iVal7 != 0; iVal7 = iVal7 + -1) {
-      *uPtr9 = *uPtr8;
-      uPtr8 = uPtr8 + 1;
-      uPtr9 = uPtr9 + 1;
+    uintPtr8 = &globalData_00a7db10;
+    uintPtr9 = &globalData_00a7dba0;
+    _globalData_00a7daa0 = uintValue10;
+    for (intValue7 = 0xc; intValue7 != 0; intValue7 = intValue7 + -1) {
+      *uintPtr9 = *uintPtr8;
+      uintPtr8 = uintPtr8 + 1;
+      uintPtr9 = uintPtr9 + 1;
     }
-    uVal10 = 0;
-    _globalData_00a7daa4 = uVal1;
-    _globalData_00a7daa8 = uVal2;
-    _globalData_00a7daac = uVal3;
+    uintValue10 = 0;
+    _globalData_00a7daa4 = uintValue1;
+    _globalData_00a7daa8 = uintValue2;
+    _globalData_00a7daac = uintValue3;
   }
-  TerrainMesh_ClipEdge(uVal10,uVal11);
+  TerrainMesh_ClipEdge(uintValue10,uintValue11);
   TerrainMesh_ClipEdge(3,1);
-  return;
+  return 0;
 }

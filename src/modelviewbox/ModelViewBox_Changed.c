@@ -3,7 +3,7 @@
  *
  * Name      : ModelViewBox_Changed
  * Module    : modelviewbox
- * Signature : uint32_t ModelViewBox_Changed(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t ModelViewBox_Changed(int32_t moveValue, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "modelviewbox.h"
 
-uint32_t ModelViewBox_Changed(int32_t arg1, uint32_t arg2)
+uint32_t ModelViewBox_Changed(int32_t moveValue, uint32_t arg)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
+  uint32_t changedEvent;
+  uint32_t type;
+  uint32_t find;
+  int32_t intValue4;
 
   globalData_00b818ac = 0x3f000000;
   globalData_00b818b0 = 0x3f000000;
   globalData_00b818b4 = 0x3f000000;
-  uVal1 = Param_GetChangedEvent();
-  uVal2 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal1 & 0xff) * 0x180 + (uVal2 & 0xffff)])(arg1,arg2);
-  uVal3 = VirModel_Find(string_minefield_0053b868);
-  *(uint32_t *)(arg1 + 0xc0) = uVal3;
-  uVal3 = RigidDynCubeObj_GetType(0);
-  iVal4 = Task_New(arg1,uVal3);
-  *(uint32_t *)(iVal4 + 0x20) = 0;
-  *(uint32_t *)(iVal4 + 0x28) = 0;
-  *(uint32_t *)(iVal4 + 0x30) = 0;
-  *(uint32_t *)(iVal4 + 0x24) = 0;
-  *(uint32_t *)(iVal4 + 0x2c) = 0;
-  *(uint32_t *)(iVal4 + 0x34) = 0;
+  changedEvent = Param_GetChangedEvent();
+  type = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(moveValue,arg);
+  find = VirModel_Find(string_minefield_0053b868);
+  *(uint32_t *)(moveValue + 0xc0) = find;
+  find = RigidDynCubeObj_GetType(0);
+  intValue4 = Task_New(moveValue,find);
+  *(uint32_t *)(intValue4 + 0x20) = 0;
+  *(uint32_t *)(intValue4 + 0x28) = 0;
+  *(uint32_t *)(intValue4 + 0x30) = 0;
+  *(uint32_t *)(intValue4 + 0x24) = 0;
+  *(uint32_t *)(intValue4 + 0x2c) = 0;
+  *(uint32_t *)(intValue4 + 0x34) = 0;
   RigidDynCubeObj_Init
-            (*(uint32_t *)(arg1 + 0x58),iVal4,*(uint32_t *)(arg1 + 0xc0));
-  DynCube_ListAdd(*(uint32_t *)(arg1 + 0x58),iVal4,1);
-  *(int32_t *)(arg1 + 0xc4) = iVal4;
-  return;
+            (*(uint32_t *)(moveValue + 0x58),intValue4,*(uint32_t *)(moveValue + 0xc0));
+  DynCube_ListAdd(*(uint32_t *)(moveValue + 0x58),intValue4,1);
+  *(int32_t *)(moveValue + 0xc4) = intValue4;
+  return 0;
 }

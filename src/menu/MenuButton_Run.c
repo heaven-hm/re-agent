@@ -3,7 +3,7 @@
  *
  * Name      : MenuButton_Run
  * Module    : menu
- * Signature : uint32_t MenuButton_Run(int32_t arg1)
+ * Signature : uint32_t MenuButton_Run(int32_t messageBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "menu.h"
 
-uint32_t MenuButton_Run(int32_t arg1)
+uint32_t MenuButton_Run(int32_t messageBox)
 {
-  MenuWindow_HitTest(arg1,*(uint32_t *)(arg1 + 0x20),*(uint32_t *)(arg1 + 0x24),
-                     *(uint32_t *)(arg1 + 0x28),*(uint32_t *)(arg1 + 0x2c),0,0);
-  return;
+  MenuWindow_HitTest(messageBox,*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x20)))),*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x24)))),
+                     *((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x28)))),*((uint32_t *)igi_ptr((uintptr_t)((messageBox + 0x2c)))),0,0);
+  return 0;
 }

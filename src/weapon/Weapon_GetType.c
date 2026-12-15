@@ -3,7 +3,7 @@
  *
  * Name      : Weapon_GetType
  * Module    : weapon
- * Signature : uint32_t Weapon_GetType(int32_t arg1)
+ * Signature : uint32_t Weapon_GetType(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "weapon.h"
 
-uint32_t Weapon_GetType(int32_t arg1)
+uint32_t Weapon_GetType(int32_t task)
 {
-  uint32_t uVal1;
-  uint32_t local_4;
+  uint32_t uintValue1;
+  uint32_t localVar_4;
 
-  local_4 = 0;
-  uVal1 = 0;
-  if ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)igi_subpiece8((const void *)&(globalData_005391b0), 1) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)]
+  localVar_4 = 0;
+  uintValue1 = 0;
+  if ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)igi_subpiece8((const void *)&(globalData_005391b0), 1) * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)]
       != (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)igi_subpiece8((const void *)&(globalData_005391b0), 1) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
-              (arg1,&local_4);
-    uVal1 = local_4;
+    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)igi_subpiece8((const void *)&(globalData_005391b0), 1) * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)])
+              (task,&localVar_4);
+    uintValue1 = localVar_4;
   }
-  return uVal1;
+  return uintValue1;
 }

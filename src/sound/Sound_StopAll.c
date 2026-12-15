@@ -5,7 +5,7 @@
  * Module    : sound
  * Signature : uint32_t Sound_StopAll(void)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,19 +17,19 @@
 
 uint32_t Sound_StopAll(void)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t intValue2;
 
-  iVal2 = globalData_00a5e5f4;
-  while (iVal2 != 0) {
-    iVal1 = *(int32_t *)(iVal2 + 4);
-    if (*(int32_t *)(iVal2 + 0x1c) != 0) {
-      Voice_Stop(*(int32_t *)(iVal2 + 0x1c));
-      Voice_Free(*(uint32_t *)(iVal2 + 0x1c));
+  intValue2 = globalData_00a5e5f4;
+  while (intValue2 != 0) {
+    intValue1 = *(int32_t *)(intValue2 + 4);
+    if (*(int32_t *)(intValue2 + 0x1c) != 0) {
+      Voice_Stop(*(int32_t *)(intValue2 + 0x1c));
+      Voice_Free(*(uint32_t *)(intValue2 + 0x1c));
     }
-    SoundInst_Unlink(iVal2,&globalData_00a5e5f4);
-    SoundInst_Push(iVal2,&globalData_00a5e5ec);
-    iVal2 = iVal1;
+    SoundInst_Unlink(intValue2,&globalData_00a5e5f4);
+    SoundInst_Push(intValue2,&globalData_00a5e5ec);
+    intValue2 = intValue1;
   }
-  return;
+  return 0;
 }

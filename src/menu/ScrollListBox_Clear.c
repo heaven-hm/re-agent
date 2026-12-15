@@ -3,7 +3,7 @@
  *
  * Name      : ScrollListBox_Clear
  * Module    : menu
- * Signature : uint32_t ScrollListBox_Clear(int32_t arg1)
+ * Signature : uint32_t ScrollListBox_Clear(int32_t listBox)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "menu.h"
 
-uint32_t ScrollListBox_Clear(int32_t arg1)
+uint32_t ScrollListBox_Clear(int32_t listBox)
 {
-  uint32_t * uPtr1;
-  int32_t iVal2;
+  uint32_t * uintPtr1;
+  int32_t intValue2;
 
-  iVal2 = 0x40;
-  uPtr1 = (uint32_t *)(arg1 + 0x54);
+  intValue2 = 0x40;
+  uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((listBox + 0x54))));
   do {
-    *(uint8_t *)(uPtr1 + 1) = 0;
-    *uPtr1 = 0;
-    uPtr1 = uPtr1 + 0x12;
-    iVal2 = iVal2 + -1;
-  } while (iVal2 != 0);
-  *(uint32_t *)(arg1 + 0x1254) = 0;
-  *(uint32_t *)(arg1 + 0x129c) = 0;
-  *(uint32_t *)(arg1 + 0x12a0) = 0;
-  return;
+    *((uint8_t *)igi_ptr((uintptr_t)((uintPtr1 + 1)))) = 0;
+    *uintPtr1 = 0;
+    uintPtr1 = uintPtr1 + 0x12;
+    intValue2 = intValue2 + -1;
+  } while (intValue2 != 0);
+  *((uint32_t *)igi_ptr((uintptr_t)((listBox + 0x1254)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((listBox + 0x129c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((listBox + 0x12a0)))) = 0;
+  return 0;
 }

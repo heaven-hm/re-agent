@@ -21,5 +21,5 @@ uint32_t Elevator_Close(void)
 
   QTaskList_Free(globalData_0057c0e0);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057c108) & 0xFFFFULL))));
-  return;
+  return 0;
 }

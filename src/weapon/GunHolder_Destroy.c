@@ -3,7 +3,7 @@
  *
  * Name      : GunHolder_Destroy
  * Module    : weapon
- * Signature : uint32_t GunHolder_Destroy(int32_t arg1)
+ * Signature : uint32_t GunHolder_Destroy(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "weapon.h"
 
-uint32_t GunHolder_Destroy(int32_t arg1)
+uint32_t GunHolder_Destroy(int32_t task)
 {
-  VarString_Free(arg1 + 0x25f4);
-  VarString_Free(arg1 + 0x2644);
-  if (*(int32_t *)(arg1 + 0xe8) != 0) {
-    QTask_FindType(*(int32_t *)(arg1 + 0xe8));
+  VarString_Free(task + 0x25f4);
+  VarString_Free(task + 0x2644);
+  if (*(int32_t *)(task + 0xe8) != 0) {
+    Task_Delete(*(int32_t *)(task + 0xe8));
   }
-  DynCube_Remove(*(uint32_t *)(arg1 + 0x68),arg1);
-  AIDetection_RemoveRefs(arg1 + 0x168);
-  return;
+  DynCube_Remove(*(uint32_t *)(task + 0x68),task);
+  AIDetection_RemoveRefs(task + 0x168);
+  return 0;
 }

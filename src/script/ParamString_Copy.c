@@ -3,7 +3,7 @@
  *
  * Name      : ParamString_Copy
  * Module    : script
- * Signature : uint32_t ParamString_Copy(char *arg1, uint32_t *arg2)
+ * Signature : uint32_t ParamString_Copy(char * field, uint32_t * destination)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "script.h"
 
-uint32_t ParamString_Copy(char *arg1, uint32_t *arg2)
+uint32_t ParamString_Copy(char * field, uint32_t * destination)
 {
-  char cVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  char * cPtr4;
-  char * cPtr5;
+  char charValue1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
+  char * charPtr4;
+  char * charPtr5;
 
-  uVal2 = 0xffffffff;
+  uintValue2 = 0xffffffff;
   do {
-    cPtr4 = arg1;
-    if (uVal2 == 0) break;
-    uVal2 = uVal2 - 1;
-    cPtr4 = arg1 + 1;
-    cVal1 = *arg1;
-    arg1 = cPtr4;
-  } while (cVal1 != '\0');
-  uVal2 = ~uVal2;
-  cPtr4 = cPtr4 + -uVal2;
-  cPtr5 = (char *)*arg2;
-  for (uVal3 = uVal2 >> 2; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *(uint32_t *)cPtr5 = *(uint32_t *)cPtr4;
-    cPtr4 = cPtr4 + 4;
-    cPtr5 = cPtr5 + 4;
+    charPtr4 = field;
+    if (uintValue2 == 0) break;
+    uintValue2 = uintValue2 - 1;
+    charPtr4 = field + 1;
+    charValue1 = *field;
+    field = charPtr4;
+  } while (charValue1 != '\0');
+  uintValue2 = ~uintValue2;
+  charPtr4 = charPtr4 + -uintValue2;
+  charPtr5 = (char *)*destination;
+  for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *(uint32_t *)charPtr5 = *(uint32_t *)charPtr4;
+    charPtr4 = charPtr4 + 4;
+    charPtr5 = charPtr5 + 4;
   }
-  for (uVal2 = uVal2 & 3; uVal2 != 0; uVal2 = uVal2 - 1) {
-    *cPtr5 = *cPtr4;
-    cPtr4 = cPtr4 + 1;
-    cPtr5 = cPtr5 + 1;
+  for (uintValue2 = uintValue2 & 3; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
+    *charPtr5 = *charPtr4;
+    charPtr4 = charPtr4 + 1;
+    charPtr5 = charPtr5 + 1;
   }
-  return;
+  return 0;
 }

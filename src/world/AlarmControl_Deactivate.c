@@ -3,7 +3,7 @@
  *
  * Name      : AlarmControl_Deactivate
  * Module    : world
- * Signature : uint32_t AlarmControl_Deactivate(int32_t arg1)
+ * Signature : uint32_t AlarmControl_Deactivate(int32_t valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "world.h"
 
-uint32_t AlarmControl_Deactivate(int32_t arg1)
+uint32_t AlarmControl_Deactivate(int32_t valueA)
 {
-  uint16_t uVal1;
-  int32_t iVal2;
-  uint8_t stackArr_c0 [64];
-  uint8_t stackArr_80 [128];
+  uint16_t type;
+  int32_t deactivateEvent;
+  uint8_t stackBytes_c0 [64];
+  uint8_t stackBytes_80 [128];
 
-  if (*(char *)(arg1 + 0x2a8) != '\0') {
-    uVal1 = Terminal_GetType();
-    iVal2 = Level_GetDeactivateEvent();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + iVal2 * 0x180])(arg1);
-    Task_GetName(stackArr_c0,arg1);
-    *(uint8_t *)(arg1 + 0x2a8) = 0;
-    Game_DataSymbolLoad(stackArr_80,string_s_isTrigger_0053c570,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_isAlarm_0053c564,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_nTriggerLastTick_0053c550,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
+  if (*(char *)(valueA + 0x2a8) != '\0') {
+    type = Terminal_GetType();
+    deactivateEvent = Level_GetDeactivateEvent();
+    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + deactivateEvent * 0x180])(valueA);
+    Task_GetName(stackBytes_c0,valueA);
+    *(uint8_t *)(valueA + 0x2a8) = 0;
+    Game_DataSymbolLoad(stackBytes_80,string_s_isTrigger_0053c570,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isAlarm_0053c564,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_nTriggerLastTick_0053c550,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Car_InitWheels
  * Module    : vehicle
- * Signature : uint32_t Car_InitWheels(int32_t arg1)
+ * Signature : uint32_t Car_InitWheels(int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_InitWheels(int32_t arg1)
+uint32_t Car_InitWheels(int32_t count)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  char * cPtr3;
-  int32_t iVal4;
+  int32_t intValue1;
+  int32_t intValue2;
+  char * charPtr3;
+  int32_t intValue4;
 
-  iVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0x1b4) + 0x2d4);
-  *(uint32_t *)(arg1 + 0x758) = 0;
-  *(uint32_t *)(arg1 + 0x754) = 0;
-  if (*(char *)(iVal1 + 0x260) == '\0') {
-    *(uint32_t *)(arg1 + 0x750) = *(uint32_t *)(iVal1 + 0x118);
+  intValue1 = *(int32_t *)(*(int32_t *)(count + 0x1b4) + 0x2d4);
+  *(uint32_t *)(count + 0x758) = 0;
+  *(uint32_t *)(count + 0x754) = 0;
+  if (*(char *)(intValue1 + 0x260) == '\0') {
+    *(uint32_t *)(count + 0x750) = *(uint32_t *)(intValue1 + 0x118);
   }
-  iVal4 = 0;
-  if (0 < *(int32_t *)(iVal1 + 0x118)) {
-    iVal2 = arg1 + 0x75c;
-    cPtr3 = (char *)(iVal1 + 0x11c);
+  intValue4 = 0;
+  if (0 < *(int32_t *)(intValue1 + 0x118)) {
+    intValue2 = count + 0x75c;
+    charPtr3 = (char *)(intValue1 + 0x11c);
     do {
-      if (cPtr3[1] != '\0') {
-        *(int32_t *)(arg1 + 0x758) = *(int32_t *)(arg1 + 0x758) + 1;
+      if (charPtr3[1] != '\0') {
+        *(int32_t *)(count + 0x758) = *(int32_t *)(count + 0x758) + 1;
       }
-      if (*cPtr3 != '\0') {
-        *(int32_t *)(arg1 + 0x754) = *(int32_t *)(arg1 + 0x754) + 1;
+      if (*charPtr3 != '\0') {
+        *(int32_t *)(count + 0x754) = *(int32_t *)(count + 0x754) + 1;
       }
-      *(bool *)iVal2 = *(char *)(iVal1 + 0x260) == '\0';
-      iVal4 = iVal4 + 1;
-      cPtr3 = cPtr3 + 0x14;
-      iVal2 = iVal2 + 0x1c;
-    } while (iVal4 < *(int32_t *)(iVal1 + 0x118));
+      *(bool *)intValue2 = *(char *)(intValue1 + 0x260) == '\0';
+      intValue4 = intValue4 + 1;
+      charPtr3 = charPtr3 + 0x14;
+      intValue2 = intValue2 + 0x1c;
+    } while (intValue4 < *(int32_t *)(intValue1 + 0x118));
   }
-  return;
+  return 0;
 }

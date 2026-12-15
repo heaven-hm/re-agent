@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_Shake
  * Module    : human
- * Signature : uint32_t HumanView_Shake(int32_t arg1, uint32_t arg2, uint32_t arg3, int32_t arg4)
+ * Signature : uint32_t HumanView_Shake(int32_t vector, uint32_t amount, uint32_t angle, int32_t frames)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "human.h"
 
-uint32_t HumanView_Shake(int32_t arg1, uint32_t arg2, uint32_t arg3, int32_t arg4)
+uint32_t HumanView_Shake(int32_t vector, uint32_t amount, uint32_t angle, int32_t frames)
 {
-  *(uint32_t *)(arg1 + 0x1b4) = 0x3f800000;
-  *(uint32_t *)(arg1 + 0x1b8) = arg2;
-  *(uint32_t *)(arg1 + 0x1bc) = arg3;
-  *(float *)(arg1 + 0x1c0) = 1.0 / (float)arg4;
-  return;
+  *(uint32_t *)(vector + 0x1b4) = 0x3f800000;
+  *(uint32_t *)(vector + 0x1b8) = amount;
+  *(uint32_t *)(vector + 0x1bc) = angle;
+  *(float *)(vector + 0x1c0) = 1.0 / (float)frames;
+  return 0;
 }

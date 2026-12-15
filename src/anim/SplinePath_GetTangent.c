@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_GetTangent
  * Module    : anim
- * Signature : uint32_t SplinePath_GetTangent(float *arg1, int32_t arg2, int32_t arg3, double arg4)
+ * Signature : uint32_t SplinePath_GetTangent(float * out, int32_t param, int32_t index, double unsignedValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "anim.h"
 
-uint32_t SplinePath_GetTangent(float *arg1, int32_t arg2, int32_t arg3, double arg4)
+uint32_t SplinePath_GetTangent(float * out, int32_t param, int32_t index, double unsignedValue)
 {
-  double dVal1;
-  double dVal2;
-  double dVal3;
-  double dVal4;
-  double dVal5;
-  double dVal6;
-  double dVal7;
-  double dVal8;
-  int32_t iVal9;
-  int32_t iVal10;
-  float fVal11;
-  float fVal12;
-  float fVal13;
-  float fVal14;
+  double doubleValue1;
+  double doubleValue2;
+  double doubleValue3;
+  double doubleValue4;
+  double doubleValue5;
+  double doubleValue6;
+  double doubleValue7;
+  double doubleValue8;
+  int32_t intValue9;
+  int32_t intValue10;
+  float floatValue11;
+  float floatValue12;
+  float floatValue13;
+  float floatValue14;
 
-  fVal11 = arg4 * arg4;
-  iVal9 = *(int32_t *)(arg2 + 0x68 + arg3 * 4);
-  iVal10 = *(int32_t *)(arg2 + 0x6c + arg3 * 4);
-  fVal14 = (fVal11 * 3.0 - arg4 * 4.0) + 1.0;
-  fVal13 = fVal11 * -6.0 + arg4 * 6.0;
-  fVal12 = fVal11 * 6.0 - arg4 * 6.0;
-  fVal11 = fVal11 * 3.0 - (arg4 + arg4);
-  dVal1 = *(double *)(iVal9 + 0x28);
-  dVal2 = *(double *)(iVal10 + 0x28);
-  dVal3 = *(double *)(iVal10 + 0x80);
-  dVal4 = *(double *)(iVal9 + 0x80);
-  dVal5 = *(double *)(iVal9 + 0x30);
-  dVal6 = *(double *)(iVal10 + 0x30);
-  dVal7 = *(double *)(iVal10 + 0x88);
-  dVal8 = *(double *)(iVal9 + 0x88);
-  *arg1 = (float)*(double *)(iVal9 + 0x78) * fVal14 +
-             (float)*(double *)(iVal10 + 0x78) * fVal11 +
-             fVal13 * (float)*(double *)(iVal10 + 0x20) + fVal12 * (float)*(double *)(iVal9 + 0x20);
-  arg1[1] = (float)dVal4 * fVal14 +
-               (float)dVal3 * fVal11 + fVal13 * (float)dVal2 + fVal12 * (float)dVal1;
-  arg1[2] = (float)dVal8 * fVal14 +
-               (float)dVal7 * fVal11 + fVal13 * (float)dVal6 + fVal12 * (float)dVal5;
-  return;
+  floatValue11 = unsignedValue * unsignedValue;
+  intValue9 = *(int32_t *)(param + 0x68 + index * 4);
+  intValue10 = *(int32_t *)(param + 0x6c + index * 4);
+  floatValue14 = (floatValue11 * 3.0 - unsignedValue * 4.0) + 1.0;
+  floatValue13 = floatValue11 * -6.0 + unsignedValue * 6.0;
+  floatValue12 = floatValue11 * 6.0 - unsignedValue * 6.0;
+  floatValue11 = floatValue11 * 3.0 - (unsignedValue + unsignedValue);
+  doubleValue1 = *(double *)(intValue9 + 0x28);
+  doubleValue2 = *(double *)(intValue10 + 0x28);
+  doubleValue3 = *(double *)(intValue10 + 0x80);
+  doubleValue4 = *(double *)(intValue9 + 0x80);
+  doubleValue5 = *(double *)(intValue9 + 0x30);
+  doubleValue6 = *(double *)(intValue10 + 0x30);
+  doubleValue7 = *(double *)(intValue10 + 0x88);
+  doubleValue8 = *(double *)(intValue9 + 0x88);
+  *out = (float)*(double *)(intValue9 + 0x78) * floatValue14 +
+             (float)*(double *)(intValue10 + 0x78) * floatValue11 +
+             floatValue13 * (float)*(double *)(intValue10 + 0x20) + floatValue12 * (float)*(double *)(intValue9 + 0x20);
+  out[1] = (float)doubleValue4 * floatValue14 +
+               (float)doubleValue3 * floatValue11 + floatValue13 * (float)doubleValue2 + floatValue12 * (float)doubleValue1;
+  out[2] = (float)doubleValue8 * floatValue14 +
+               (float)doubleValue7 * floatValue11 + floatValue13 * (float)doubleValue6 + floatValue12 * (float)doubleValue5;
+  return 0;
 }

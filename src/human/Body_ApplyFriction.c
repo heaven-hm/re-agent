@@ -3,7 +3,7 @@
  *
  * Name      : Body_ApplyFriction
  * Module    : human
- * Signature : uint32_t Body_ApplyFriction(int32_t arg1, float *arg2, double arg3, double arg4, double arg5)
+ * Signature : uint32_t Body_ApplyFriction(int32_t valueB, float * num, double push, double multiplier, double damp)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,59 +15,59 @@
  */
 #include "human.h"
 
-uint32_t Body_ApplyFriction(int32_t arg1, float *arg2, double arg3, double arg4, double arg5)
+uint32_t Body_ApplyFriction(int32_t valueB, float * num, double push, double multiplier, double damp)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float local_18;
-  float local_14;
-  float local_10;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float localVar_18;
+  float localVar_14;
+  float localVar_10;
 
-  arg3 = arg3 * arg2[2];
-  if (arg3 < 0.0) {
-    arg3 = -arg3;
+  push = push * num[2];
+  if (push < 0.0) {
+    push = -push;
   }
-  if (arg3 == 0.0) {
-    return;
+  if (push == 0.0) {
+    return 0;
   }
-  local_18 = *(float *)(arg1 + 0x28) * arg2[2] - *(float *)(arg1 + 0x2c) * arg2[1];
-  local_14 = -(*(float *)(arg1 + 0x24) * arg2[2] - *(float *)(arg1 + 0x2c) * *arg2);
-  fVal2 = *(float *)(arg1 + 0x24) * arg2[1] - *(float *)(arg1 + 0x28) * *arg2;
-  fVal3 = SQRT(local_18 * local_18 + fVal2 * fVal2 + local_14 * local_14);
-  if (1e-05 <= fVal3) {
-    if (((local_18 != 0.0) || (local_14 != 0.0)) || (fVal2 != 0.0)) {
-      fVal3 = 1.0 / fVal3;
-      local_18 = local_18 * fVal3;
-      local_14 = local_14 * fVal3;
-      fVal2 = fVal3 * fVal2;
+  localVar_18 = *(float *)(valueB + 0x28) * num[2] - *(float *)(valueB + 0x2c) * num[1];
+  localVar_14 = -(*(float *)(valueB + 0x24) * num[2] - *(float *)(valueB + 0x2c) * *num);
+  floatValue2 = *(float *)(valueB + 0x24) * num[1] - *(float *)(valueB + 0x28) * *num;
+  floatValue3 = SQRT(localVar_18 * localVar_18 + floatValue2 * floatValue2 + localVar_14 * localVar_14);
+  if (1e-05 <= floatValue3) {
+    if (((localVar_18 != 0.0) || (localVar_14 != 0.0)) || (floatValue2 != 0.0)) {
+      floatValue3 = 1.0 / floatValue3;
+      localVar_18 = localVar_18 * floatValue3;
+      localVar_14 = localVar_14 * floatValue3;
+      floatValue2 = floatValue3 * floatValue2;
     }
-    fVal3 = local_18 * arg2[2];
-    local_10 = local_18 * arg2[1] - local_14 * *arg2;
-    local_18 = local_14 * arg2[2] - fVal2 * arg2[1];
-    local_14 = -(fVal3 - fVal2 * *arg2);
+    floatValue3 = localVar_18 * num[2];
+    localVar_10 = localVar_18 * num[1] - localVar_14 * *num;
+    localVar_18 = localVar_14 * num[2] - floatValue2 * num[1];
+    localVar_14 = -(floatValue3 - floatValue2 * *num);
   }
   else {
-    local_18 = 0.0;
-    local_14 = 0.0;
-    local_10 = 0.0;
+    localVar_18 = 0.0;
+    localVar_14 = 0.0;
+    localVar_10 = 0.0;
   }
-  fVal3 = local_14 * *(float *)(arg1 + 0x1c) +
-          local_10 * *(float *)(arg1 + 0x20) + local_18 * *(float *)(arg1 + 0x18);
-  fVal2 = fVal3;
-  if (fVal3 < 0.0) {
-    fVal2 = -fVal3;
+  floatValue3 = localVar_14 * *(float *)(valueB + 0x1c) +
+          localVar_10 * *(float *)(valueB + 0x20) + localVar_18 * *(float *)(valueB + 0x18);
+  floatValue2 = floatValue3;
+  if (floatValue3 < 0.0) {
+    floatValue2 = -floatValue3;
   }
-  fVal1 = arg3 * arg4;
-  if ((fVal2 < arg3 * arg4) && (fVal1 = fVal3, fVal3 < 0.0)) {
-    fVal1 = -fVal3;
+  floatValue1 = push * multiplier;
+  if ((floatValue2 < push * multiplier) && (floatValue1 = floatValue3, floatValue3 < 0.0)) {
+    floatValue1 = -floatValue3;
   }
-  *(float *)(arg1 + 0x18) = local_18 * fVal1 + *(float *)(arg1 + 0x18);
-  *(float *)(arg1 + 0x1c) = local_14 * fVal1 + *(float *)(arg1 + 0x1c);
-  *(float *)(arg1 + 0x20) = fVal1 * local_10 + *(float *)(arg1 + 0x20);
-  Body_Update(arg1);
-  *(float *)(arg1 + 0x30) = *(float *)(arg1 + 0x30) * arg5;
-  *(float *)(arg1 + 0x34) = *(float *)(arg1 + 0x34) * arg5;
-  *(float *)(arg1 + 0x38) = *(float *)(arg1 + 0x38) * arg5;
-  return;
+  *(float *)(valueB + 0x18) = localVar_18 * floatValue1 + *(float *)(valueB + 0x18);
+  *(float *)(valueB + 0x1c) = localVar_14 * floatValue1 + *(float *)(valueB + 0x1c);
+  *(float *)(valueB + 0x20) = floatValue1 * localVar_10 + *(float *)(valueB + 0x20);
+  Body_Update(valueB);
+  *(float *)(valueB + 0x30) = *(float *)(valueB + 0x30) * damp;
+  *(float *)(valueB + 0x34) = *(float *)(valueB + 0x34) * damp;
+  *(float *)(valueB + 0x38) = *(float *)(valueB + 0x38) * damp;
+  return 0;
 }

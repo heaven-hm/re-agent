@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefTriggerOnce_Find
  * Module    : sound
- * Signature : uint32_t SoundDefTriggerOnce_Find(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t SoundDefTriggerOnce_Find(int32_t text, uint32_t * valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefTriggerOnce_Find(int32_t arg1, uint32_t *arg2)
+uint32_t SoundDefTriggerOnce_Find(int32_t text, uint32_t * valueA)
 {
-  uint8_t bVal1;
-  uint8_t * bPtr2;
-  int32_t iVal3;
-  uint8_t * bPtr4;
-  bool bVal5;
+  uint8_t byteValue1;
+  uint8_t * bytePtr2;
+  int32_t intValue3;
+  uint8_t * bytePtr4;
+  bool byteValue5;
 
-  if (arg2[1] == 0) {
-    bPtr2 = (uint8_t *)*arg2;
-    bPtr4 = (uint8_t *)(arg1 + 0xe3);
+  if (valueA[1] == 0) {
+    bytePtr2 = ((uint8_t *)igi_ptr((uintptr_t)(*valueA)));
+    bytePtr4 = ((uint8_t *)igi_ptr((uintptr_t)((text + 0xe3))));
     do {
-      bVal1 = *bPtr2;
-      bVal5 = bVal1 < *bPtr4;
-      if (bVal1 != *bPtr4) {
+      byteValue1 = *bytePtr2;
+      byteValue5 = byteValue1 < *bytePtr4;
+      if (byteValue1 != *bytePtr4) {
 label_004e9d73:
-        iVal3 = (1 - (uint32_t)bVal5) - (uint32_t)(bVal5 != 0);
+        intValue3 = (1 - (uint32_t)byteValue5) - (uint32_t)(byteValue5 != 0);
         goto label_004e9d78;
       }
-      if (bVal1 == 0) break;
-      bVal1 = bPtr2[1];
-      bVal5 = bVal1 < bPtr4[1];
-      if (bVal1 != bPtr4[1]) goto label_004e9d73;
-      bPtr2 = bPtr2 + 2;
-      bPtr4 = bPtr4 + 2;
-    } while (bVal1 != 0);
-    iVal3 = 0;
+      if (byteValue1 == 0) break;
+      byteValue1 = bytePtr2[1];
+      byteValue5 = byteValue1 < bytePtr4[1];
+      if (byteValue1 != bytePtr4[1]) goto label_004e9d73;
+      bytePtr2 = bytePtr2 + 2;
+      bytePtr4 = bytePtr4 + 2;
+    } while (byteValue1 != 0);
+    intValue3 = 0;
 label_004e9d78:
-    if (iVal3 == 0) {
-      arg2[1] = arg1;
+    if (intValue3 == 0) {
+      valueA[1] = text;
     }
   }
-  return;
+  return 0;
 }

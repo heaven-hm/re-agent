@@ -17,30 +17,30 @@
 
 uint32_t Glow_QueueAll(void)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  int32_t iVal3;
+  int32_t alloc;
+  uint32_t * uintPtr2;
+  int32_t intValue3;
 
-  iVal3 = 0;
+  intValue3 = 0;
   if (globalData_00a800ec < 1) {
     globalData_00a800ec = 0;
-    return;
+    return 0;
   }
-  uPtr2 = &globalData_00afa844;
+  uintPtr2 = &globalData_00afa844;
   do {
-    iVal1 = Frame_Alloc(0x28);
-    *(uint32_t *)(iVal1 + 4) = globalData_00a7dc60;
-    *(uint32_t *)(iVal1 + 0xc) = uPtr2[-1];
-    *(uint32_t *)(iVal1 + 0x10) = *uPtr2;
-    *(uint32_t *)(iVal1 + 0x14) = uPtr2[1];
-    *(uint32_t *)(iVal1 + 0x18) = uPtr2[2];
-    *(uint32_t *)(iVal1 + 0x1c) = uPtr2[3];
-    *(uint32_t *)(iVal1 + 0x20) = uPtr2[4];
-    *(uint32_t *)(iVal1 + 0x24) = uPtr2[5];
-    RenderQueue_Add(0,iVal1);
-    iVal3 = iVal3 + 1;
-    uPtr2 = uPtr2 + 7;
-  } while (iVal3 < globalData_00a800ec);
+    alloc = Frame_Alloc(0x28);
+    *(uint32_t *)(alloc + 4) = globalData_00a7dc60;
+    *(uint32_t *)(alloc + 0xc) = uintPtr2[-1];
+    *(uint32_t *)(alloc + 0x10) = *uintPtr2;
+    *(uint32_t *)(alloc + 0x14) = uintPtr2[1];
+    *(uint32_t *)(alloc + 0x18) = uintPtr2[2];
+    *(uint32_t *)(alloc + 0x1c) = uintPtr2[3];
+    *(uint32_t *)(alloc + 0x20) = uintPtr2[4];
+    *(uint32_t *)(alloc + 0x24) = uintPtr2[5];
+    RenderQueue_Add(0,alloc);
+    intValue3 = intValue3 + 1;
+    uintPtr2 = uintPtr2 + 7;
+  } while (intValue3 < globalData_00a800ec);
   globalData_00a800ec = 0;
-  return;
+  return 0;
 }

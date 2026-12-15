@@ -3,7 +3,7 @@
  *
  * Name      : SubLevel_Load
  * Module    : sublevel
- * Signature : uint32_t SubLevel_Load(int32_t arg1)
+ * Signature : uint32_t SubLevel_Load(int32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "sublevel.h"
 
-uint32_t SubLevel_Load(int32_t arg1)
+uint32_t SubLevel_Load(int32_t text)
 {
-  int32_t iVal1;
+  int32_t open_004B1510;
 
-  Task_DeleteChildren(arg1);
-  if (*(char *)(arg1 + 0x20) != '\0') {
-    iVal1 = QFile_ReadWrite(arg1 + 0x20,&globalData_0053b604);
-    if (iVal1 != 0) {
-      File_Close(iVal1);
-      iVal1 = Script_Load(arg1 + 0x20);
-      if (iVal1 != 0) {
-        Script_SetSymbolContext(string_Task_New_00539abc,arg1);
-        Script_Run(iVal1);
-        Script_Free(iVal1);
+  Task_DeleteChildren(text);
+  if (*(char *)(text + 0x20) != '\0') {
+    open_004B1510 = File_Open_004B1510(text + 0x20,&globalData_0053b604);
+    if (open_004B1510 != 0) {
+      File_Close(open_004B1510);
+      open_004B1510 = Script_Load(text + 0x20);
+      if (open_004B1510 != 0) {
+        Script_SetSymbolContext(string_Task_New_00539abc,text);
+        Script_Run(open_004B1510);
+        Script_Free(open_004B1510);
       }
     }
   }
-  return;
+  return 0;
 }

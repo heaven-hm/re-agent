@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_GetMatrix
  * Module    : human
- * Signature : uint32_t HumanView_GetMatrix(uint32_t *arg1, int32_t arg2)
+ * Signature : uint32_t HumanView_GetMatrix(uint32_t * out, int32_t vector)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "human.h"
 
-uint32_t HumanView_GetMatrix(uint32_t *arg1, int32_t arg2)
+uint32_t HumanView_GetMatrix(uint32_t * out, int32_t vector)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
-  uPtr2 = (uint32_t *)(arg2 + 0xf8);
-  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg1 = *uPtr2;
-    uPtr2 = uPtr2 + 1;
-    arg1 = arg1 + 1;
+  uintPtr2 = (uint32_t *)(vector + 0xf8);
+  for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *out = *uintPtr2;
+    uintPtr2 = uintPtr2 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

@@ -18,5 +18,5 @@
 uint32_t Frame_Reset(void)
 {
   globalData_006e5b98 = &globalData_00684118;
-  return;
+  return 0;
 }

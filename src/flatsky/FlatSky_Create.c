@@ -3,7 +3,7 @@
  *
  * Name      : FlatSky_Create
  * Module    : flatsky
- * Signature : uint32_t FlatSky_Create(int32_t arg1)
+ * Signature : uint32_t FlatSky_Create(int32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "flatsky.h"
 
-uint32_t FlatSky_Create(int32_t arg1)
+uint32_t FlatSky_Create(int32_t text)
 {
-  uint32_t uVal1;
+  uint32_t uintValue1;
 
-  uVal1 = globalData_00a44344;
-  *(uint32_t *)(arg1 + 0x68) = globalData_00a44344;
-  *(uint32_t *)(arg1 + 0x74) = 0x3f000000;
-  *(uint32_t *)(arg1 + 0x70) = 0x42c80000;
-  *(uint32_t *)(arg1 + 0x6c) = 0x40a00000;
-  *(uint32_t *)(arg1 + 0x78) = 0;
-  *(uint32_t *)(arg1 + 0x7c) = 0;
-  *(uint32_t *)(arg1 + 0x80) = 0;
-  DynCube_ListAdd(uVal1,arg1,0xffffffff);
-  uVal1 = SkyDome_New();
-  *(uint32_t *)(arg1 + 0x84) = uVal1;
-  *(uint32_t *)(arg1 + 0x88) = 0x41700000;
-  *(uint8_t *)(arg1 + 200) = 0;
-  *(uint32_t *)(arg1 + 0x8c) = 0x3e428f5c;
-  *(uint32_t *)(arg1 + 0x90) = 0x3e99999a;
-  *(uint32_t *)(arg1 + 0x94) = 0x3edc28f6;
-  *(uint32_t *)(arg1 + 0xa4) = 0x3e428f5c;
-  *(uint32_t *)(arg1 + 0xa8) = 0x3e99999a;
-  *(uint32_t *)(arg1 + 0xac) = 0x3edc28f6;
-  *(uint32_t *)(arg1 + 0xbc) = 0x3e428f5c;
-  *(uint32_t *)(arg1 + 0xc0) = 0x3e99999a;
-  *(uint32_t *)(arg1 + 0xc4) = 0x3edc28f6;
-  *(uint32_t *)(arg1 + 0x98) = 0x3e428f5c;
-  *(uint32_t *)(arg1 + 0x9c) = 0x3e99999a;
-  *(uint32_t *)(arg1 + 0xa0) = 0x3edc28f6;
-  *(uint32_t *)(arg1 + 0xb0) = 0x3e428f5c;
-  *(uint32_t *)(arg1 + 0xb4) = 0x3e99999a;
-  *(uint32_t *)(arg1 + 0xb8) = 0x3edc28f6;
-  return;
+  uintValue1 = globalData_00a44344;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x68)))) = globalData_00a44344;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x74)))) = 0x3f000000;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x70)))) = 0x42c80000;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x6c)))) = 0x40a00000;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x78)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x7c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x80)))) = 0;
+  DynCube_ListAdd(uintValue1,text,0xffffffff);
+  uintValue1 = SkyDome_New();
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x84)))) = uintValue1;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x88)))) = 0x41700000;
+  *((uint8_t *)igi_ptr((uintptr_t)((text + 200)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x8c)))) = 0x3e428f5c;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x90)))) = 0x3e99999a;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x94)))) = 0x3edc28f6;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xa4)))) = 0x3e428f5c;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xa8)))) = 0x3e99999a;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xac)))) = 0x3edc28f6;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xbc)))) = 0x3e428f5c;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xc0)))) = 0x3e99999a;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xc4)))) = 0x3edc28f6;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x98)))) = 0x3e428f5c;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x9c)))) = 0x3e99999a;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xa0)))) = 0x3edc28f6;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xb0)))) = 0x3e428f5c;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xb4)))) = 0x3e99999a;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xb8)))) = 0x3edc28f6;
+  return 0;
 }

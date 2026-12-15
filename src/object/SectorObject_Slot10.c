@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_Slot10
  * Module    : object
- * Signature : uint32_t SectorObject_Slot10(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t SectorObject_Slot10(int32_t sectorObj, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_Slot10(int32_t arg1, uint32_t arg2)
+uint32_t SectorObject_Slot10(int32_t sectorObj, uint32_t arg)
 {
   int32_t * ptrVal1;
-  uint32_t * uPtr2;
-  uint32_t uVal3;
+  uint32_t * uintPtr2;
+  uint32_t uintValue3;
 
-  (**(CodePointer **)(&globalData_00a9a6e0 + (globalData_00548694 & 0xffff) * 4))(arg1,arg2);
-  if (((*(int32_t *)(arg1 + 0x148) != 0) &&
-      (uPtr2 = *(uint32_t **)(*(int32_t *)(arg1 + 0x148) + 8), *uPtr2 != 0)) && (uPtr2 != (uint32_t *)0x0)
+  (**(CodePointer **)(&globalData_00a9a6e0 + (globalData_00548694 & 0xffff) * 4))(sectorObj,arg);
+  if (((*(int32_t *)(sectorObj + 0x148) != 0) &&
+      (uintPtr2 = *(uint32_t **)(*(int32_t *)(sectorObj + 0x148) + 8), *uintPtr2 != 0)) && (uintPtr2 != (uint32_t *)0x0)
      ) {
     do {
-      ptrVal1 = (int32_t *)*uPtr2;
+      ptrVal1 = (int32_t *)*uintPtr2;
       if (ptrVal1 == (int32_t *)0x0) {
-        uVal3 = 0;
+        uintValue3 = 0;
       }
       else {
-        uVal3 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        uintValue3 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue3;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      (**(CodePointer **)(&globalData_00a9a6e0 + (uint32_t)(uint16_t)uPtr2[7] * 4))(uPtr2,arg2);
+      (**(CodePointer **)(&globalData_00a9a6e0 + (uint32_t)(uint16_t)uintPtr2[7] * 4))(uintPtr2,arg);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr2 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr2 != (uint32_t *)0x0);
+      uintPtr2 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr2 != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

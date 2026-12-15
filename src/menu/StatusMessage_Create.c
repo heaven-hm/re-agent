@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessage_Create
  * Module    : menu
- * Signature : uint32_t StatusMessage_Create(int32_t arg1)
+ * Signature : uint32_t StatusMessage_Create(int32_t param1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessage_Create(int32_t arg1)
+uint32_t StatusMessage_Create(int32_t param1)
 {
-  *(uint32_t *)(arg1 + 0xb0) = 0;
-  *(uint8_t *)(arg1 + 0xb4) = 0;
-  *(uint8_t *)(arg1 + 0x1b4) = 0;
-  *(uint8_t *)(arg1 + 0x1c4) = 0;
-  *(uint8_t *)(arg1 + 0x1c5) = 0;
-  *(uint8_t *)(arg1 + 0x1c6) = 0;
-  VarString_Init(arg1 + 0x60);
-  *(uint32_t *)(arg1 + 0x1c8) = 0xfffe7960;
-  *(uint8_t *)(arg1 + 0x1d4) = 0;
-  *(uint8_t *)(arg1 + 0x1d5) = 0;
-  *(uint32_t *)(arg1 + 0x1cc) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0x1d0) = 0;
-  *(uint8_t *)(arg1 + 0x1d6) = 0;
-  *(uint32_t *)(arg1 + 0x1d8) = 0x40000000;
-  return;
+  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0xb0)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((param1 + 0xb4)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((param1 + 0x1b4)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((param1 + 0x1c4)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((param1 + 0x1c5)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((param1 + 0x1c6)))) = 0;
+  VarString_Init(param1 + 0x60);
+  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x1c8)))) = 0xfffe7960;
+  *((uint8_t *)igi_ptr((uintptr_t)((param1 + 0x1d4)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((param1 + 0x1d5)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x1cc)))) = 0xffffffff;
+  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x1d0)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((param1 + 0x1d6)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x1d8)))) = 0x40000000;
+  return 0;
 }

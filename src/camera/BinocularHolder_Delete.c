@@ -3,7 +3,7 @@
  *
  * Name      : BinocularHolder_Delete
  * Module    : camera
- * Signature : uint32_t BinocularHolder_Delete(int32_t arg1)
+ * Signature : uint32_t BinocularHolder_Delete(int32_t handle)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "camera.h"
 
-uint32_t BinocularHolder_Delete(int32_t arg1)
+uint32_t BinocularHolder_Delete(int32_t handle)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  VarString_Free(arg1 + 0x24);
-  if ((*(int32_t **)(arg1 + 0x20) != (int32_t *)0x0) && (iVal1 = **(int32_t **)(arg1 + 0x20), iVal1 != 0))
+  VarString_Free(handle + 0x24);
+  if ((*(int32_t **)(handle + 0x20) != (int32_t *)0x0) && (intValue1 = **(int32_t **)(handle + 0x20), intValue1 != 0))
   {
-    QTask_FindType(iVal1);
-    TaskRef_Remove(*(uint32_t *)(arg1 + 0x20));
-    *(uint32_t *)(arg1 + 0x20) = 0;
+    Task_Delete(intValue1);
+    TaskRef_Remove(*(uint32_t *)(handle + 0x20));
+    *(uint32_t *)(handle + 0x20) = 0;
   }
-  return;
+  return 0;
 }

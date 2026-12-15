@@ -3,7 +3,7 @@
  *
  * Name      : TerrainLightMap_SetDrawInfo
  * Module    : world
- * Signature : uint32_t TerrainLightMap_SetDrawInfo(int32_t arg1)
+ * Signature : uint32_t TerrainLightMap_SetDrawInfo(int32_t lightmap)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "world.h"
 
-uint32_t TerrainLightMap_SetDrawInfo(int32_t arg1)
+uint32_t TerrainLightMap_SetDrawInfo(int32_t lightmap)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t entryOffset;
+  int32_t intValue2;
 
-  iVal1 = *(int32_t *)(arg1 + 0xd8) * 0x30;
-  *(uint32_t *)(&globalData_00ba80c8 + iVal1) = *(uint32_t *)(arg1 + 0x108);
-  *(uint32_t *)(&globalData_00ba80b0 + iVal1) = 0x3f800000;
-  iVal2 = 0x17 - *(int32_t *)(arg1 + 0xb8);
-  *(int32_t *)(&globalData_00ba80a4 + iVal1) = iVal2;
-  *(float *)(&globalData_00ba80b0 + iVal1) =
-       (1.0 / (float)(1 << ((uint8_t)iVal2 & 0x1f))) * *(float *)(&globalData_00ba80b0 + iVal1);
-  *(float *)(&globalData_00ba80b4 + iVal1) = (256.0 / (float)*(int32_t *)(arg1 + 0xd4)) * 0.5;
-  *(double *)(&globalData_00ba80b8 + iVal1) =
-       *(double *)(arg1 + 0x20) -
-       (double)(0x40000000 >> ((uint8_t)*(uint32_t *)(arg1 + 0xb8) & 0x1f));
-  *(double *)(&globalData_00ba80c0 + iVal1) =
-       *(double *)(arg1 + 0x28) -
-       (double)(0x40000000 >> ((uint8_t)*(uint32_t *)(arg1 + 0xb8) & 0x1f));
-  return;
+  entryOffset = *(int32_t *)(lightmap + 0xd8) * 0x30;
+  *(uint32_t *)(&globalData_00ba80c8 + entryOffset) = *(uint32_t *)(lightmap + 0x108);
+  *(uint32_t *)(&globalData_00ba80b0 + entryOffset) = 0x3f800000;
+  intValue2 = 0x17 - *(int32_t *)(lightmap + 0xb8);
+  *(int32_t *)(&globalData_00ba80a4 + entryOffset) = intValue2;
+  *(float *)(&globalData_00ba80b0 + entryOffset) =
+       (1.0 / (float)(1 << ((uint8_t)intValue2 & 0x1f))) * *(float *)(&globalData_00ba80b0 + entryOffset);
+  *(float *)(&globalData_00ba80b4 + entryOffset) = (256.0 / (float)*(int32_t *)(lightmap + 0xd4)) * 0.5;
+  *(double *)(&globalData_00ba80b8 + entryOffset) =
+       *(double *)(lightmap + 0x20) -
+       (double)(0x40000000 >> ((uint8_t)*(uint32_t *)(lightmap + 0xb8) & 0x1f));
+  *(double *)(&globalData_00ba80c0 + entryOffset) =
+       *(double *)(lightmap + 0x28) -
+       (double)(0x40000000 >> ((uint8_t)*(uint32_t *)(lightmap + 0xb8) & 0x1f));
+  return 0;
 }

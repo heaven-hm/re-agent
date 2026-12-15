@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjective_Changed
  * Module    : menu
- * Signature : uint32_t ComputerObjective_Changed(int32_t arg1)
+ * Signature : uint32_t ComputerObjective_Changed(int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObjective_Changed(int32_t arg1)
+uint32_t ComputerObjective_Changed(int32_t count)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t intValue2;
 
-  VarString_Bind(arg1 + 0x20,arg1);
-  iVal2 = arg1 + 0xe4;
-  iVal1 = 6;
+  VarString_Bind(count + 0x20,count);
+  intValue2 = count + 0xe4;
+  intValue1 = 6;
   do {
-    VarString_Bind(iVal2 + -0x50,arg1);
-    VarString_Bind(iVal2,arg1);
-    iVal2 = iVal2 + 0xcc;
-    iVal1 = iVal1 + -1;
-  } while (iVal1 != 0);
-  return;
+    VarString_Bind(intValue2 + -0x50,count);
+    VarString_Bind(intValue2,count);
+    intValue2 = intValue2 + 0xcc;
+    intValue1 = intValue1 + -1;
+  } while (intValue1 != 0);
+  return 0;
 }

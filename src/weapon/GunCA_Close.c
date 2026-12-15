@@ -21,5 +21,5 @@ uint32_t GunCA_Close(void)
 
   TaskType_Free(_globalData_005402fe);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005402fc) & 0xFFFFULL))));
-  return;
+  return 0;
 }

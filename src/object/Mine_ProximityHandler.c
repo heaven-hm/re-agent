@@ -3,7 +3,7 @@
  *
  * Name      : Mine_ProximityHandler
  * Module    : object
- * Signature : uint32_t Mine_ProximityHandler(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t Mine_ProximityHandler(int32_t matrix, int32_t param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,55 +15,55 @@
  */
 #include "object.h"
 
-uint32_t Mine_ProximityHandler(int32_t arg1, int32_t arg2)
+uint32_t Mine_ProximityHandler(int32_t matrix, int32_t param)
 {
-  float fVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  double * dPtr4;
-  double * dPtr5;
-  long double fVal6;
-  double stackD_30;
-  double stackD_28;
-  double stackD_20;
-  double stackD_18;
-  double stackD_10;
-  double stackD_8;
+  float floatValue1;
+  uint32_t dynamic;
+  int32_t intValue3;
+  double * doublePtr4;
+  double * doublePtr5;
+  long double floatValue6;
+  double stackDouble_30;
+  double stackDouble_28;
+  double stackDouble_20;
+  double stackDouble_18;
+  double stackDouble_10;
+  double stackDouble_8;
 
-  if (*(char *)(arg1 + 0x249) == '\0') {
-    stackD_30 = *(double *)(arg2 + 8) - *(double *)(arg1 + 0x20);
-    stackD_28 = *(double *)(arg2 + 0x10) - *(double *)(arg1 + 0x28);
-    stackD_20 = *(double *)(arg2 + 0x18) - *(double *)(arg1 + 0x30);
-    fVal6 = (long double)Vec3d_Length(&stackD_30);
-    if (fVal6 - (long double)*(float *)(arg2 + 0x20) <
-        (long double)*(float *)(arg1 + 0x244) * (long double)4096.0) {
-      stackD_18 = (double)(*(float *)(arg1 + 0x70) * (float)stackD_30 +
-                          *(float *)(arg1 + 0x7c) * (float)stackD_28 +
-                          *(float *)(arg1 + 0x88) * (float)stackD_20);
-      fVal1 = *(float *)(arg1 + 0x74) * (float)stackD_30 +
-              *(float *)(arg1 + 0x80) * (float)stackD_28 +
-              *(float *)(arg1 + 0x8c) * (float)stackD_20;
-      stackD_10 = (double)fVal1;
-      stackD_8 = (double)(*(float *)(arg1 + 0x78) * (float)stackD_30 +
-                         *(float *)(arg1 + 0x84) * (float)stackD_28 +
-                         *(float *)(arg1 + 0x90) * (float)stackD_20);
-      dPtr4 = &stackD_18;
-      dPtr5 = &stackD_30;
-      for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-        *(uint32_t *)dPtr5 = *(uint32_t *)dPtr4;
-        dPtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr4 + 4));
-        dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
+  if (*(char *)(matrix + 0x249) == '\0') {
+    stackDouble_30 = *(double *)(param + 8) - *(double *)(matrix + 0x20);
+    stackDouble_28 = *(double *)(param + 0x10) - *(double *)(matrix + 0x28);
+    stackDouble_20 = *(double *)(param + 0x18) - *(double *)(matrix + 0x30);
+    floatValue6 = (long double)Vec3d_Length(&stackDouble_30);
+    if (floatValue6 - (long double)*(float *)(param + 0x20) <
+        (long double)*(float *)(matrix + 0x244) * (long double)4096.0) {
+      stackDouble_18 = (double)(*(float *)(matrix + 0x70) * (float)stackDouble_30 +
+                          *(float *)(matrix + 0x7c) * (float)stackDouble_28 +
+                          *(float *)(matrix + 0x88) * (float)stackDouble_20);
+      floatValue1 = *(float *)(matrix + 0x74) * (float)stackDouble_30 +
+              *(float *)(matrix + 0x80) * (float)stackDouble_28 +
+              *(float *)(matrix + 0x8c) * (float)stackDouble_20;
+      stackDouble_10 = (double)floatValue1;
+      stackDouble_8 = (double)(*(float *)(matrix + 0x78) * (float)stackDouble_30 +
+                         *(float *)(matrix + 0x84) * (float)stackDouble_28 +
+                         *(float *)(matrix + 0x90) * (float)stackDouble_20);
+      doublePtr4 = &stackDouble_18;
+      doublePtr5 = &stackDouble_30;
+      for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+        *(uint32_t *)doublePtr5 = *(uint32_t *)doublePtr4;
+        doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
+        doublePtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr5 + 4));
       }
-      if (((0.0 < fVal1) && (*(int32_t *)(arg1 + 0x238) == 0)) &&
-         (*(char *)(arg1 + 0x248) == '\0')) {
-        uVal2 = Level_GetDynamic(string_proxy_arm_00540648);
-        iVal3 = Sound_Play(uVal2);
-        if (iVal3 != 0) {
-          Sound_SetPos(iVal3,(double *)(arg1 + 0x20));
+      if (((0.0 < floatValue1) && (*(int32_t *)(matrix + 0x238) == 0)) &&
+         (*(char *)(matrix + 0x248) == '\0')) {
+        dynamic = Level_GetDynamic(string_proxy_arm_00540648);
+        intValue3 = Sound_Play(dynamic);
+        if (intValue3 != 0) {
+          Sound_SetPos(intValue3,(double *)(matrix + 0x20));
         }
-        *(uint8_t *)(arg1 + 0x248) = 1;
+        *(uint8_t *)(matrix + 0x248) = 1;
       }
     }
   }
-  return;
+  return 0;
 }

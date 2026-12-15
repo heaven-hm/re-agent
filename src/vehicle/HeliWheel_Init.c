@@ -17,29 +17,29 @@
 
 uint32_t HeliWheel_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
   uint16_t extraOutVar03;
 
-  uVal1 = MagicObj_GetType(0,0);
-  uVal1 = TaskType_New(string_HeliWheel_0053bb0c,0x140,uVal1);
-  _globalData_0057bc7c = ((uint32_t)(((uint64_t)(globalData_0057bc7c_2) << 16) | ((uint64_t)((int16_t)uVal1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(uVal1,0,HeliWheel_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057bc7c) & 0xFFFFULL))),1,Task_Nothing);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bc7c) & 0xFFFFULL))),2,VehiclePart_Delete);
-  uVal1 = MagicObj_GetMoveEvent(HeliWheel_Process);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057bc7c) & 0xFFFFULL))),uVal1);
-  uVal1 = Game_GetEvent9(Task_Nothing);
-  QTask_RemoveEventCallback(_globalData_0057bc7c & 0xffff,uVal1);
-  uVal1 = Game_GetEvent11(Task_Nothing);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057bc7c) & 0xFFFFULL))),uVal1);
-  uVal1 = RigidDynCubeObj_GetEvent0(HeliWheel_ParseArgs);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057bc7c) & 0xFFFFULL))),uVal1);
-  uVal1 = RigidDynCubeObj_GetEvent1(HitZone_GetArgSize);
-  QTask_RemoveEventCallback(_globalData_0057bc7c & 0xffff,uVal1);
+  type = MagicObj_GetType(0,0);
+  type = TaskType_New(string_HeliWheel_0053bb0c,0x140,type);
+  _globalData_0057bc7c = ((uint32_t)(((uint64_t)(globalData_0057bc7c_2) << 16) | ((uint64_t)((int16_t)type) & 0xFFFFULL)));
+  TaskType_SetHandler(type,0,HeliWheel_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057bc7c) & 0xFFFFULL))),1,Task_Nothing);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057bc7c) & 0xFFFFULL))),2,VehiclePart_Delete);
+  type = MagicObj_GetMoveEvent(HeliWheel_Process);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0057bc7c) & 0xFFFFULL))),type);
+  type = Game_GetEvent9(Task_Nothing);
+  TaskType_SetHandler(_globalData_0057bc7c & 0xffff,type);
+  type = Game_GetEvent11(Task_Nothing);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0057bc7c) & 0xFFFFULL))),type);
+  type = RigidDynCubeObj_GetEvent0(HeliWheel_ParseArgs);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0057bc7c) & 0xFFFFULL))),type);
+  type = RigidDynCubeObj_GetEvent1(HitZone_GetArgSize);
+  TaskType_SetHandler(_globalData_0057bc7c & 0xffff,type);
   Script_RegisterConstant(string_TASKTYPE_HELIWHEEL_0053baf8,_globalData_0057bc7c & 0xffff);
-  return;
+  return 0;
 }

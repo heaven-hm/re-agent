@@ -3,7 +3,7 @@
  *
  * Name      : AppContext_SetName
  * Module    : core
- * Signature : uint32_t AppContext_SetName(LPCSTR arg1)
+ * Signature : uint32_t AppContext_SetName(LPCSTR name)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "core.h"
 
-uint32_t AppContext_SetName(LPCSTR arg1)
+uint32_t AppContext_SetName(LPCSTR name)
 {
-  globalData_005c8bd4 = arg1;
+  globalData_005c8bd4 = name;
   if (globalData_005c8bc4 != (HWND)0x0) {
-    SetWindowTextA(globalData_005c8bc4,arg1);
+    SetWindowTextA(globalData_005c8bc4,name);
   }
-  return;
+  return 0;
 }

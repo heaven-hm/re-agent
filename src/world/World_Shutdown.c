@@ -32,5 +32,5 @@ uint32_t World_Shutdown(void)
   TaskEvent_Free(0xd);
   TaskEvent_Free(globalData_00548176);
   TaskEvent_Free(globalData_00548177);
-  return;
+  return 0;
 }

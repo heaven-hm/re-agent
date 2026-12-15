@@ -3,7 +3,7 @@
  *
  * Name      : Debug_printf
  * Module    : core
- * Signature : uint32_t Debug_printf(uint32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Debug_printf(uint32_t param1, uint32_t param2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "core.h"
 
-uint32_t Debug_printf(uint32_t arg1, uint32_t arg2)
+uint32_t Debug_printf(uint32_t param1, uint32_t param2)
 {
   if (globalData_00a5ea75 != '\0') {
-    Console_VPrint(globalData_00a5ebd0,arg1,&arg2);
+    TextWin_VPrintf(globalData_00a5ebd0,param1,&param2);
   }
-  return;
+  return 0;
 }

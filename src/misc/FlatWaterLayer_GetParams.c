@@ -3,7 +3,7 @@
  *
  * Name      : FlatWaterLayer_GetParams
  * Module    : misc
- * Signature : uint32_t FlatWaterLayer_GetParams(uint32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t FlatWaterLayer_GetParams(uint32_t task, uint32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "misc.h"
 
-uint32_t FlatWaterLayer_GetParams(uint32_t arg1, uint32_t *arg2)
+uint32_t FlatWaterLayer_GetParams(uint32_t task, uint32_t * out)
 {
-  *arg2 = globalData_00ba2024;
-  return;
+  *out = globalData_00ba2024;
+  return 0;
 }

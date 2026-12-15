@@ -19,8 +19,8 @@ uint32_t BandFilter_NextCamera(void)
 {
   if (globalData_00543d54 < 9) {
     globalData_00543d54 = globalData_00543d54 + 1;
-    return;
+    return 0;
   }
   globalData_00543d54 = 1;
-  return;
+  return 0;
 }

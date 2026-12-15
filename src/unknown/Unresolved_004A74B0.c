@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A74B0
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A74B0(uint64_t *arg1, int32_t arg2, int32_t arg3, uint32_t arg4)
+ * Signature : uint32_t Unresolved_004A74B0(uint64_t * param1, int32_t param2, int32_t param3, uint32_t param4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A74B0(uint64_t *arg1, int32_t arg2, int32_t arg3, uint32_t arg4)
+uint32_t Unresolved_004A74B0(uint64_t * param1, int32_t param2, int32_t param3, uint32_t param4)
 {
-  char * cPtr1;
-  char * cPtr2;
+  char * charPtr1;
+  char * charPtr2;
 
-  globalData_009361c0 = (int32_t *)Unresolved_004ACBE9(*arg1);
-  globalData_009361c8 = globalData_009361c0[1] + -1;
-  cPtr1 = (char *)((uint32_t)(*globalData_009361c0 == 0x2d) + arg2);
-  Unresolved_004ACB72(cPtr1,arg3,globalData_009361c0);
-  globalData_009361cc = globalData_009361c8 < globalData_009361c0[1] + -1;
-  globalData_009361c8 = globalData_009361c0[1] + -1;
-  if ((globalData_009361c8 < -4) || (arg3 <= globalData_009361c8)) {
-    Unresolved_004A754B(arg1,arg2,arg3,arg4);
+  globalData_009361c0 = (int32_t *)Unresolved_004ACBE9(*param1);
+  globalData_009361c8 = ((uint32_t *)igi_ptr((uintptr_t)globalData_009361c0))[1] + -1;
+  charPtr1 = (char *)((uint32_t)((*(uint32_t *)igi_ptr((uintptr_t)globalData_009361c0)) == 0x2d) + param2);
+  Unresolved_004ACB72(charPtr1,param3,globalData_009361c0);
+  globalData_009361cc = globalData_009361c8 < ((uint32_t *)igi_ptr((uintptr_t)globalData_009361c0))[1] + -1;
+  globalData_009361c8 = ((uint32_t *)igi_ptr((uintptr_t)globalData_009361c0))[1] + -1;
+  if ((globalData_009361c8 < -4) || (param3 <= globalData_009361c8)) {
+    Unresolved_004A754B(param1,param2,param3,param4);
   }
   else {
     if ((bool)globalData_009361cc) {
       do {
-        cPtr2 = cPtr1;
-        cPtr1 = cPtr2 + 1;
-      } while (*cPtr2 != '\0');
-      cPtr2[-1] = '\0';
+        charPtr2 = charPtr1;
+        charPtr1 = charPtr2 + 1;
+      } while (*charPtr2 != '\0');
+      charPtr2[-1] = '\0';
     }
-    Unresolved_004A7572(arg1,arg2,arg3);
+    Unresolved_004A7572(param1,param2,param3);
   }
-  return;
+  return 0;
 }

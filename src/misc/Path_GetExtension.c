@@ -3,9 +3,9 @@
  *
  * Name      : Path_GetExtension
  * Module    : misc
- * Signature : char * Path_GetExtension(char *arg1, int32_t arg2, char *arg3)
+ * Signature : char * Path_GetExtension(char * out, int32_t size, char * path)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,30 +15,30 @@
  */
 #include "misc.h"
 
-char * Path_GetExtension(char *arg1, int32_t arg2, char *arg3)
+char * Path_GetExtension(char * out, int32_t size, char * path)
 {
-  char cVal1;
-  uint32_t uVal2;
-  char * cPtr3;
+  char charValue1;
+  uint32_t uintValue2;
+  char * charPtr3;
 
-  uVal2 = 0xffffffff;
-  cPtr3 = arg3;
+  uintValue2 = 0xffffffff;
+  charPtr3 = path;
   do {
-    if (uVal2 == 0) break;
-    uVal2 = uVal2 - 1;
-    cVal1 = *cPtr3;
-    cPtr3 = cPtr3 + 1;
-  } while (cVal1 != '\0');
-  uVal2 = ~uVal2;
+    if (uintValue2 == 0) break;
+    uintValue2 = uintValue2 - 1;
+    charValue1 = *charPtr3;
+    charPtr3 = charPtr3 + 1;
+  } while (charValue1 != '\0');
+  uintValue2 = ~uintValue2;
   do {
-    uVal2 = uVal2 - 1;
-    if (uVal2 == 0) break;
-  } while (arg3[uVal2] != '.');
-  arg3 = arg3 + uVal2;
-  if (arg1 == (char *)0x0) {
-    return arg3;
+    uintValue2 = uintValue2 - 1;
+    if (uintValue2 == 0) break;
+  } while (path[uintValue2] != '.');
+  path = path + uintValue2;
+  if (out == (char *)0x0) {
+    return path;
   }
-  Unresolved_004A5500(arg1,arg3,arg2 - 1);
-  arg1[arg2 + -1] = '\0';
-  return arg3;
+  Crt_StringCopyBounded(out,path,size - 1);
+  out[size + -1] = '\0';
+  return path;
 }

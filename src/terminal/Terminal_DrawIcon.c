@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_DrawIcon
  * Module    : terminal
- * Signature : uint32_t Terminal_DrawIcon(uint32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Terminal_DrawIcon(uint32_t task, int32_t * arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "terminal.h"
 
-uint32_t Terminal_DrawIcon(uint32_t arg1, int32_t *arg2)
+uint32_t Terminal_DrawIcon(uint32_t task, int32_t * arg)
 {
-  StatusScreen_DrawActionIcon(*arg2,*arg2 + 0x404);
-  return;
+  StatusScreen_DrawActionIcon(*arg,*arg + 0x404);
+  return 0;
 }

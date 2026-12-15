@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_AddHandler
  * Module    : graphstream
- * Signature : uint32_t GraphStream_AddHandler(uint32_t arg1, int32_t arg2, int32_t arg3)
+ * Signature : uint32_t GraphStream_AddHandler(uint32_t param1, int32_t param2, int32_t param3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_AddHandler(uint32_t arg1, int32_t arg2, int32_t arg3)
+uint32_t GraphStream_AddHandler(uint32_t param1, int32_t param2, int32_t param3)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
   int32_t * ptrVal3;
-  uint32_t * uPtr4;
-  int32_t iVal5;
+  uint32_t * uintPtr4;
+  int32_t intValue5;
 
-  iVal5 = GraphStream_Hash(arg1);
+  intValue5 = GraphStream_Hash(param1);
   ptrVal3 = globalData_00a76d18;
-  uPtr4 = (uint32_t *)*globalData_00a774a0;
-  uPtr2 = globalData_00a774a0;
+  uintPtr4 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_00a774a0));
+  uintPtr2 = globalData_00a774a0;
   while( true ) {
-    uPtr1 = uPtr4;
-    if (uPtr1 == (uint32_t *)0x0) {
-      if (*globalData_00a76d18 != 0) {
-        globalData_00a76d18[2] = iVal5;
-        ptrVal3[3] = arg2;
-        ptrVal3[4] = arg3;
+    uintPtr1 = uintPtr4;
+    if (uintPtr1 == (uint32_t *)0x0) {
+      if ((*(uint32_t *)igi_ptr((uintptr_t)globalData_00a76d18)) != 0) {
+        ((uint32_t *)igi_ptr((uintptr_t)globalData_00a76d18))[2] = intValue5;
+        ptrVal3[3] = param2;
+        ptrVal3[4] = param3;
         List_Remove(ptrVal3);
         ptrVal3[1] = 0;
         *ptrVal3 = 0;
         List_AddTail(&globalData_00a774a0,ptrVal3);
       }
-      return;
+      return 0;
     }
-    if (uPtr2[2] == iVal5) break;
-    uPtr4 = (uint32_t *)*uPtr1;
-    uPtr2 = uPtr1;
+    if (uintPtr2[2] == intValue5) break;
+    uintPtr4 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
+    uintPtr2 = uintPtr1;
   }
-  Warning_Show(string_GraphStream_collision_in_hash_f_0054e3e8,arg1);
-  return;
+  Warning_Show(string_GraphStream_collision_in_hash_f_0054e3e8,param1);
+  return 0;
 }

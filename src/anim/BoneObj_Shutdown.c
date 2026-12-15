@@ -5,7 +5,7 @@
  * Module    : anim
  * Signature : uint32_t BoneObj_Shutdown(void)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -23,5 +23,5 @@ uint32_t BoneObj_Shutdown(void)
   Pool_Free(&globalData_00a54608);
   Pool_Free(&globalData_00a54660);
   Pool_Free(&globalData_00a545f0);
-  return;
+  return 0;
 }

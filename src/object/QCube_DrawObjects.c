@@ -3,7 +3,7 @@
  *
  * Name      : QCube_DrawObjects
  * Module    : object
- * Signature : uint32_t QCube_DrawObjects(uint32_t arg1)
+ * Signature : uint32_t QCube_DrawObjects(uint32_t weight)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,73 +15,73 @@
  */
 #include "object.h"
 
-uint32_t QCube_DrawObjects(uint32_t arg1)
+uint32_t QCube_DrawObjects(uint32_t weight)
 {
-  int32_t iVal1;
-  bool bVal2;
-  uint8_t * bPtr3;
-  int32_t iVal4;
-  long double fVal5;
-  float local_10;
-  float local_c;
-  uint8_t * local_8;
-  float local_4;
+  int32_t intValue1;
+  bool byteValue2;
+  uint8_t * bytePtr3;
+  int32_t intValue4;
+  long double floatValue5;
+  float localVar_10;
+  float localVar_c;
+  uint8_t * localVar_8;
+  float localVar_4;
 
-  bVal2 = true;
-  TerrainMesh_SetUnusedTextures(arg1);
-  Coll_SendEventAll(arg1,0x11,0,&globalData_00bcab08,0x20000000);
+  byteValue2 = true;
+  TerrainMesh_SetUnusedTextures(weight);
+  Coll_SendEventAll(weight,0x11,0,&globalData_00bcab08,0x20000000);
   if (globalData_00a538d0 == 0) {
-    iVal4 = 0;
-    bPtr3 = globalData_00b16c98;
+    intValue4 = 0;
+    bytePtr3 = globalData_00b16c98;
     if (0 < globalData_00b12c20) {
       do {
-        iVal1 = *(int32_t *)(bPtr3 + 4);
-        (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*bPtr3 * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
-                  (iVal1,*(uint32_t *)(iVal1 + 0x48));
-        bPtr3 = bPtr3 + 8;
-        iVal4 = iVal4 + 1;
-      } while (iVal4 < globalData_00b12c20);
+        intValue1 = *(int32_t *)(bytePtr3 + 4);
+        (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*bytePtr3 * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
+                  (intValue1,*(uint32_t *)(intValue1 + 0x48));
+        bytePtr3 = bytePtr3 + 8;
+        intValue4 = intValue4 + 1;
+      } while (intValue4 < globalData_00b12c20);
     }
   }
   else {
-    iVal4 = 0;
-    bPtr3 = globalData_00b16c98;
+    intValue4 = 0;
+    bytePtr3 = globalData_00b16c98;
     if (0 < globalData_00b12c20) {
       do {
-        if ((*(int16_t *)(*(int32_t *)(bPtr3 + 4) + 0x1c) == globalData_00c30064) ||
-           (fVal5 = (long double)Vec3d_DistanceSq(&globalData_00b16c80,*(int32_t *)(bPtr3 + 4) + 0x20),
-           (long double)_globalData_00b04264 * (long double)_globalData_00b04264 < fVal5)) {
+        if ((*(int16_t *)(*(int32_t *)(bytePtr3 + 4) + 0x1c) == globalData_00c30064) ||
+           (floatValue5 = (long double)Vec3d_DistanceSq(&globalData_00b16c80,*(int32_t *)(bytePtr3 + 4) + 0x20),
+           (long double)_globalData_00b04264 * (long double)_globalData_00b04264 < floatValue5)) {
           if (globalData_0054843c != 0) {
-            if (bVal2) {
+            if (byteValue2) {
               Scene_SetBounds(&globalData_00bcaba0,&globalData_00b12b78,&globalData_00b16c60);
             }
-            iVal1 = *(int32_t *)(bPtr3 + 4);
-            (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*bPtr3 * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
-                      (iVal1,*(uint32_t *)(iVal1 + 0x48));
-            bVal2 = false;
+            intValue1 = *(int32_t *)(bytePtr3 + 4);
+            (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*bytePtr3 * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
+                      (intValue1,*(uint32_t *)(intValue1 + 0x48));
+            byteValue2 = false;
           }
         }
         else {
-          if (!bVal2) {
-            local_10 = _globalData_00bcabc0 + (float)globalData_00bcabb8;
-            local_8 = globalData_00bcabb8;
-            local_c = _globalData_00bcabc4 + globalData_00bcabbc;
-            local_4 = globalData_00bcabbc;
-            Scene_SetBounds(&globalData_00bcaba0,&local_8,&local_10);
+          if (!byteValue2) {
+            localVar_10 = _globalData_00bcabc0 + (float)globalData_00bcabb8;
+            localVar_8 = globalData_00bcabb8;
+            localVar_c = _globalData_00bcabc4 + globalData_00bcabbc;
+            localVar_4 = globalData_00bcabbc;
+            Scene_SetBounds(&globalData_00bcaba0,&localVar_8,&localVar_10);
           }
-          iVal1 = *(int32_t *)(bPtr3 + 4);
-          (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*bPtr3 * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
-                    (iVal1,*(uint32_t *)(iVal1 + 0x48));
-          bVal2 = true;
+          intValue1 = *(int32_t *)(bytePtr3 + 4);
+          (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*bytePtr3 * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
+                    (intValue1,*(uint32_t *)(intValue1 + 0x48));
+          byteValue2 = true;
         }
-        bPtr3 = bPtr3 + 8;
-        iVal4 = iVal4 + 1;
-      } while (iVal4 < globalData_00b12c20);
+        bytePtr3 = bytePtr3 + 8;
+        intValue4 = intValue4 + 1;
+      } while (intValue4 < globalData_00b12c20);
     }
   }
-  Coll_SendEventAll(arg1,0x12,0,&globalData_00bcab08,0x20000000);
-  local_8 = globalData_00b16c98;
-  local_4 = (float)globalData_00b12c20;
-  QCube_RunCallbacks(globalData_00a538e4,&local_8);
-  return;
+  Coll_SendEventAll(weight,0x12,0,&globalData_00bcab08,0x20000000);
+  localVar_8 = globalData_00b16c98;
+  localVar_4 = (float)globalData_00b12c20;
+  QCube_RunCallbacks(globalData_00a538e4,&localVar_8);
+  return 0;
 }

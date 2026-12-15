@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_FreeResources
  * Module    : menu
- * Signature : uint32_t MenuManager_FreeResources(int32_t arg1)
+ * Signature : uint32_t MenuManager_FreeResources(int32_t minimap)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,75 +15,75 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_FreeResources(int32_t arg1)
+uint32_t MenuManager_FreeResources(int32_t minimap)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  int32_t iVal3;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
+  int32_t intValue3;
 
-  iVal3 = 0;
-  if (0 < *(int16_t *)(arg1 + 0x2664)) {
-    iVal1 = arg1 + 0x824;
+  intValue3 = 0;
+  if (0 < *(int16_t *)(minimap + 0x2664)) {
+    intValue1 = minimap + 0x824;
     do {
-      Sprite_Free(iVal1);
-      iVal3 = iVal3 + 1;
-      iVal1 = iVal1 + 0x58;
-    } while (iVal3 < *(int16_t *)(arg1 + 0x2664));
+      Sprite_Free(intValue1);
+      intValue3 = intValue3 + 1;
+      intValue1 = intValue1 + 0x58;
+    } while (intValue3 < *(int16_t *)(minimap + 0x2664));
   }
-  iVal3 = 0;
-  if (0 < *(int16_t *)(arg1 + 0x2668)) {
-    uPtr2 = (uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x1e24));
+  intValue3 = 0;
+  if (0 < *(int16_t *)(minimap + 0x2668)) {
+    uintPtr2 = (uint32_t *)(uintptr_t)(int64_t)((minimap + 0x1e24));
     do {
-      Text_Delete(*uPtr2);
-      iVal3 = iVal3 + 1;
-      uPtr2 = uPtr2 + 0x11;
-    } while (iVal3 < *(int16_t *)(arg1 + 0x2668));
+      Text_Delete(*uintPtr2);
+      intValue3 = intValue3 + 1;
+      uintPtr2 = uintPtr2 + 0x11;
+    } while (intValue3 < *(int16_t *)(minimap + 0x2668));
   }
-  iVal3 = 0;
-  if (0 < *(int16_t *)(arg1 + 0x2666)) {
-    iVal1 = arg1 + 0x2a4;
+  intValue3 = 0;
+  if (0 < *(int16_t *)(minimap + 0x2666)) {
+    intValue1 = minimap + 0x2a4;
     do {
-      Sprite_Free(iVal1);
-      iVal3 = iVal3 + 1;
-      iVal1 = iVal1 + 0x58;
-    } while (iVal3 < *(int16_t *)(arg1 + 0x2666));
+      Sprite_Free(intValue1);
+      intValue3 = intValue3 + 1;
+      intValue1 = intValue1 + 0x58;
+    } while (intValue3 < *(int16_t *)(minimap + 0x2666));
   }
-  iVal3 = *(int32_t *)(arg1 + 0x260);
-  while (iVal3 != 0) {
-    iVal1 = *(int32_t *)(iVal3 + 0x84);
+  intValue3 = *(int32_t *)(minimap + 0x260);
+  while (intValue3 != 0) {
+    intValue1 = *(int32_t *)(intValue3 + 0x84);
     Mem_PushMode(1);
-    Mem_Free(iVal3);
+    Mem_Free(intValue3);
     Mem_PopMode();
-    iVal3 = iVal1;
+    intValue3 = intValue1;
   }
-  *(uint16_t *)(arg1 + 0x2664) = 0;
-  *(uint16_t *)(arg1 + 0x2668) = 0;
-  *(uint16_t *)(arg1 + 0x2666) = 0;
-  *(uint32_t *)(arg1 + 0x260) = 0;
-  if (*(char *)(arg1 + 0x26bf) != '\0') {
+  *(uint16_t *)(minimap + 0x2664) = 0;
+  *(uint16_t *)(minimap + 0x2668) = 0;
+  *(uint16_t *)(minimap + 0x2666) = 0;
+  *(uint32_t *)(minimap + 0x260) = 0;
+  if (*(char *)(minimap + 0x26bf) != '\0') {
     Mem_PushMode(1);
     Sound_FreeResource(string_LOCAL_menusystem_sound_sounds_re_005399c8);
-    *(uint8_t *)(arg1 + 0x26bf) = 0;
+    *(uint8_t *)(minimap + 0x26bf) = 0;
     Mem_PopMode();
   }
-  if (*(int32_t *)(arg1 + 0x1d4) != 0) {
-    Resource_Flush(*(int32_t *)(arg1 + 0x1d4));
-    *(uint32_t *)(arg1 + 0x1d4) = 0;
+  if (*(int32_t *)(minimap + 0x1d4) != 0) {
+    Resource_Flush(*(int32_t *)(minimap + 0x1d4));
+    *(uint32_t *)(minimap + 0x1d4) = 0;
   }
-  if (*(int32_t *)(arg1 + 0x1d8) != 0) {
-    Resource_Flush(*(int32_t *)(arg1 + 0x1d8));
-    *(uint32_t *)(arg1 + 0x1d8) = 0;
+  if (*(int32_t *)(minimap + 0x1d8) != 0) {
+    Resource_Flush(*(int32_t *)(minimap + 0x1d8));
+    *(uint32_t *)(minimap + 0x1d8) = 0;
   }
-  iVal3 = 0;
-  if (0 < *(int32_t *)(arg1 + 0x25c)) {
-    uPtr2 = (uint32_t *)(arg1 + 0x1dc);
+  intValue3 = 0;
+  if (0 < *(int32_t *)(minimap + 0x25c)) {
+    uintPtr2 = (uint32_t *)(minimap + 0x1dc);
     do {
-      Resource_Flush(*uPtr2);
-      *uPtr2 = 0;
-      iVal3 = iVal3 + 1;
-      uPtr2 = uPtr2 + 1;
-    } while (iVal3 < *(int32_t *)(arg1 + 0x25c));
+      Resource_Flush(*uintPtr2);
+      *uintPtr2 = 0;
+      intValue3 = intValue3 + 1;
+      uintPtr2 = uintPtr2 + 1;
+    } while (intValue3 < *(int32_t *)(minimap + 0x25c));
   }
-  *(uint32_t *)(arg1 + 0x25c) = 0;
-  return;
+  *(uint32_t *)(minimap + 0x25c) = 0;
+  return 0;
 }

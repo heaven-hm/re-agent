@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_Prune
  * Module    : object
- * Signature : uint32_t DynCube_Prune(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t DynCube_Prune(int32_t param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,73 +15,73 @@
  */
 #include "object.h"
 
-uint32_t DynCube_Prune(int32_t arg1, int32_t arg2)
+uint32_t DynCube_Prune(int32_t param1, int32_t param2)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  int32_t iVal6;
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t intValue3;
+  uint32_t uintValue4;
+  int32_t intValue5;
+  int32_t intValue6;
   int32_t * ptrVal7;
-  uint16_t uVal8;
-  int32_t iVal9;
-  bool bVal10;
+  uint16_t uintValue8;
+  int32_t intValue9;
+  bool byteValue10;
 
-  uVal8 = 0x8000;
-  for (iVal9 = *(int32_t *)(arg2 + 0x2c); iVal9 != 0; iVal9 = *(int32_t *)(iVal9 + 0x58)) {
-    uVal8 = uVal8 | *(uint16_t *)(iVal9 + 0x5c);
+  uintValue8 = 0x8000;
+  for (intValue9 = *(int32_t *)(param2 + 0x2c); intValue9 != 0; intValue9 = *(int32_t *)(intValue9 + 0x58)) {
+    uintValue8 = uintValue8 | *(uint16_t *)(intValue9 + 0x5c);
   }
-  bVal10 = uVal8 != *(uint16_t *)(arg2 + 0x38);
-  *(uint16_t *)(arg2 + 0x38) = uVal8;
+  byteValue10 = uintValue8 != *(uint16_t *)(param2 + 0x38);
+  *(uint16_t *)(param2 + 0x38) = uintValue8;
   do {
-    iVal9 = *(int32_t *)(arg2 + 4);
-    iVal1 = *(int32_t *)(arg2 + 8);
-    if (iVal1 == 0) {
-      return;
+    intValue9 = *(int32_t *)(param2 + 4);
+    intValue1 = *(int32_t *)(param2 + 8);
+    if (intValue1 == 0) {
+      return 0;
     }
-    if ((*(char *)(arg2 + 0x30) == '\0') && (*(int32_t *)(arg2 + 0x2c) == 0)) {
-      iVal2 = *(int32_t *)(*(int32_t *)(iVal1 + 0xc + iVal9 * 4) + 0x3c);
-      if (iVal2 != 0) {
-        CellMask_Free(iVal2);
+    if ((*(char *)(param2 + 0x30) == '\0') && (*(int32_t *)(param2 + 0x2c) == 0)) {
+      intValue2 = *(int32_t *)(*(int32_t *)(intValue1 + 0xc + intValue9 * 4) + 0x3c);
+      if (intValue2 != 0) {
+        CellMask_Free(intValue2);
       }
-      iVal2 = *(int32_t *)(*(int32_t *)(iVal1 + 0xc + iVal9 * 4) + *(int32_t *)(arg1 + 0xd14));
-      iVal5 = *(int32_t *)(arg1 + 0xd08) + -1;
-      *(int32_t *)(arg1 + 0xd08) = iVal5;
-      if (iVal2 != iVal5) {
-        iVal3 = *(int32_t *)(arg1 + 0xd04);
-        uVal4 = *(uint32_t *)(iVal3 + iVal2 * 4);
-        iVal6 = *(int32_t *)(iVal3 + iVal5 * 4) * *(int32_t *)(arg1 + 0xd10) + *(int32_t *)(arg1 + 0xd00);
-        iVal5 = *(int32_t *)(*(int32_t *)(arg1 + 0xd14) + iVal6);
-        *(uint32_t *)(iVal3 + iVal2 * 4) = *(uint32_t *)(iVal3 + iVal5 * 4);
-        *(uint32_t *)(*(int32_t *)(arg1 + 0xd04) + iVal5 * 4) = uVal4;
-        *(int32_t *)(*(int32_t *)(arg1 + 0xd14) + iVal6) = iVal2;
+      intValue2 = *(int32_t *)(*(int32_t *)(intValue1 + 0xc + intValue9 * 4) + *(int32_t *)(param1 + 0xd14));
+      intValue5 = *(int32_t *)(param1 + 0xd08) + -1;
+      *(int32_t *)(param1 + 0xd08) = intValue5;
+      if (intValue2 != intValue5) {
+        intValue3 = *(int32_t *)(param1 + 0xd04);
+        uintValue4 = *(uint32_t *)(intValue3 + intValue2 * 4);
+        intValue6 = *(int32_t *)(intValue3 + intValue5 * 4) * *(int32_t *)(param1 + 0xd10) + *(int32_t *)(param1 + 0xd00);
+        intValue5 = *(int32_t *)(*(int32_t *)(param1 + 0xd14) + intValue6);
+        *(uint32_t *)(intValue3 + intValue2 * 4) = *(uint32_t *)(intValue3 + intValue5 * 4);
+        *(uint32_t *)(*(int32_t *)(param1 + 0xd04) + intValue5 * 4) = uintValue4;
+        *(int32_t *)(*(int32_t *)(param1 + 0xd14) + intValue6) = intValue2;
       }
-      *(uint32_t *)(iVal1 + 0xc + iVal9 * 4) = 0;
-      *(uint8_t *)(iVal1 + 0x30) = *(uint8_t *)(iVal1 + 0x30) & ~(uint8_t)(1 << ((uint8_t)iVal9 & 0x1f));
-      if (bVal10) goto label_004c76ff;
+      *(uint32_t *)(intValue1 + 0xc + intValue9 * 4) = 0;
+      *(uint8_t *)(intValue1 + 0x30) = *(uint8_t *)(intValue1 + 0x30) & ~(uint8_t)(1 << ((uint8_t)intValue9 & 0x1f));
+      if (byteValue10) goto label_004c76ff;
     }
     else {
-      if (!bVal10) {
-        return;
+      if (!byteValue10) {
+        return 0;
       }
 label_004c76ff:
-      uVal8 = 0x8000;
-      ptrVal7 = (int32_t *)(iVal1 + 0xc);
-      iVal9 = 8;
+      uintValue8 = 0x8000;
+      ptrVal7 = (int32_t *)(intValue1 + 0xc);
+      intValue9 = 8;
       do {
-        iVal2 = *ptrVal7;
-        if (iVal2 != 0) {
-          uVal8 = uVal8 | *(uint16_t *)(iVal2 + 0x3a) | *(uint16_t *)(iVal2 + 0x38);
+        intValue2 = *ptrVal7;
+        if (intValue2 != 0) {
+          uintValue8 = uintValue8 | *(uint16_t *)(intValue2 + 0x3a) | *(uint16_t *)(intValue2 + 0x38);
         }
         ptrVal7 = ptrVal7 + 1;
-        iVal9 = iVal9 + -1;
-      } while (iVal9 != 0);
-      if (*(uint16_t *)(iVal1 + 0x3a) == uVal8) {
-        bVal10 = false;
+        intValue9 = intValue9 + -1;
+      } while (intValue9 != 0);
+      if (*(uint16_t *)(intValue1 + 0x3a) == uintValue8) {
+        byteValue10 = false;
       }
-      *(uint16_t *)(iVal1 + 0x3a) = uVal8;
+      *(uint16_t *)(intValue1 + 0x3a) = uintValue8;
     }
-    arg2 = iVal1;
+    param2 = intValue1;
   } while( true );
 }

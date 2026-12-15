@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_UpdateEarRinging
  * Module    : human
- * Signature : uint32_t HumanPlayer_UpdateEarRinging(int32_t arg1)
+ * Signature : uint32_t HumanPlayer_UpdateEarRinging(int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_UpdateEarRinging(int32_t arg1)
+uint32_t HumanPlayer_UpdateEarRinging(int32_t human)
 {
-  int32_t iVal1;
-  float fVal2;
-  uint32_t uVal3;
+  int32_t intValue1;
+  float floatValue2;
+  uint32_t uintValue3;
 
-  fVal2 = *(float *)(arg1 + 0xdc8) - 0.006666667;
-  *(float *)(arg1 + 0xdc8) = fVal2;
-  if (0.0 <= fVal2) {
-    if (1.0 < fVal2) {
-      *(uint32_t *)(arg1 + 0xdc8) = 0x3f800000;
+  floatValue2 = *(float *)(human + 0xdc8) - 0.006666667;
+  *(float *)(human + 0xdc8) = floatValue2;
+  if (0.0 <= floatValue2) {
+    if (1.0 < floatValue2) {
+      *(uint32_t *)(human + 0xdc8) = 0x3f800000;
     }
   }
   else {
-    *(uint32_t *)(arg1 + 0xdc8) = 0;
+    *(uint32_t *)(human + 0xdc8) = 0;
   }
-  iVal1 = *(int32_t *)(arg1 + 0xdc4);
-  if (*(float *)(arg1 + 0xdc8) == 0.0) {
-    if (iVal1 != 0) {
-      Sound_Stop(iVal1);
-      *(uint32_t *)(arg1 + 0xdc4) = 0;
+  intValue1 = *(int32_t *)(human + 0xdc4);
+  if (*(float *)(human + 0xdc8) == 0.0) {
+    if (intValue1 != 0) {
+      Sound_Stop(intValue1);
+      *(uint32_t *)(human + 0xdc4) = 0;
     }
   }
-  else if (iVal1 == 0) {
-    uVal3 = Sound_Play(*(uint32_t *)(arg1 + 0x4ec),string_earcandy_005390b4);
-    *(uint32_t *)(arg1 + 0xdc4) = uVal3;
+  else if (intValue1 == 0) {
+    uintValue3 = Sound_Play(*(uint32_t *)(human + 0x4ec),string_earcandy_005390b4);
+    *(uint32_t *)(human + 0xdc4) = uintValue3;
   }
-  if (*(int32_t *)(arg1 + 0xdc4) != 0) {
-    Sound_SetVolume(*(int32_t *)(arg1 + 0xdc4),0xbf800000,*(uint32_t *)(arg1 + 0xdc8));
+  if (*(int32_t *)(human + 0xdc4) != 0) {
+    Sound_SetVolume(*(int32_t *)(human + 0xdc4),0xbf800000,*(uint32_t *)(human + 0xdc8));
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PatrolPath_Find
  * Module    : patrolpath
- * Signature : int32_t PatrolPath_Find(int32_t arg1)
+ * Signature : int32_t PatrolPath_Find(int32_t itemId)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "patrolpath.h"
 
-int32_t PatrolPath_Find(int32_t arg1)
+int32_t PatrolPath_Find(int32_t itemId)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
-  int32_t iVal4;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
+  int32_t intValue4;
 
-  uPtr3 = (uint32_t *)*globalData_005bda70;
-  uPtr2 = globalData_005bda70;
+  uintPtr3 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda70));
+  uintPtr2 = globalData_005bda70;
   while( true ) {
-    uPtr1 = uPtr3;
-    if (uPtr1 == (uint32_t *)0x0) {
+    uintPtr1 = uintPtr3;
+    if (uintPtr1 == (uint32_t *)0x0) {
       return 0;
     }
-    iVal4 = PatrolPath_FromNode(uPtr2);
-    if (*(int32_t *)(iVal4 + 0x28) == arg1) break;
-    uPtr3 = (uint32_t *)*uPtr1;
-    uPtr2 = uPtr1;
+    intValue4 = PatrolPath_FromNode(uintPtr2);
+    if (*(int32_t *)(intValue4 + 0x28) == itemId) break;
+    uintPtr3 = (uint32_t *)*uintPtr1;
+    uintPtr2 = uintPtr1;
   }
-  return iVal4;
+  return intValue4;
 }

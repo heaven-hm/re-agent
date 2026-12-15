@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_MovementUpdate
  * Module    : human
- * Signature : uint32_t HumanCamera_MovementUpdate(int32_t arg1)
+ * Signature : uint32_t HumanCamera_MovementUpdate(int32_t param1)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,188 +15,188 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_MovementUpdate(int32_t arg1)
+uint32_t HumanCamera_MovementUpdate(int32_t param1)
 {
-  uint32_t uVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  double dVal5;
-  char cVal6;
-  uint32_t uVal7;
-  int32_t iVal8;
-  uint32_t * uPtr9;
-  double * dPtr10;
-  float * fPtr11;
-  double * dPtr12;
-  float * fPtr13;
-  long double fVal14;
-  double local_18c;
-  double local_184;
-  double local_17c;
-  float local_174;
-  float local_170;
-  float local_16c;
-  float local_168;
-  float local_164;
-  float local_160;
-  float local_15c;
-  float local_158;
-  float local_154;
-  int32_t local_150;
-  float local_14c;
-  float local_148;
-  float local_144;
-  float local_140;
-  float local_13c;
-  float local_138;
-  float local_134;
-  float local_130;
-  float local_12c;
-  int32_t local_128;
-  double local_124;
-  double local_11c;
-  double local_114;
-  float local_10c;
-  double local_108;
-  double local_100;
-  double local_f8;
-  double local_f0;
-  double local_e8;
-  double local_e0;
-  double local_d0;
-  double local_c8;
-  double local_c0;
-  float local_b8 [4];
-  float local_a8;
-  float local_a4;
-  float local_a0;
-  float local_9c;
-  float local_98;
-  int32_t local_94;
-  uint8_t local_90 [4];
-  uint32_t local_8c;
-  double local_88;
-  double local_80;
-  uint8_t local_70 [8];
-  double local_68;
-  double local_60;
-  double local_58;
-  float * local_24;
-  int32_t local_1c;
-  int32_t local_18;
+  uint32_t uintValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  double doubleValue5;
+  char blocked;
+  uint32_t event8;
+  int32_t intValue8;
+  uint32_t * uintPtr9;
+  double * doublePtr10;
+  float * floatPtr11;
+  double * doublePtr12;
+  float * floatPtr13;
+  long double floatValue14;
+  double localVar_18c;
+  double localVar_184;
+  double localVar_17c;
+  float localVar_174;
+  float localVar_170;
+  float localVar_16c;
+  float localVar_168;
+  float localVar_164;
+  float localVar_160;
+  float localVar_15c;
+  float localVar_158;
+  float localVar_154;
+  int32_t localVar_150;
+  float localVar_14c;
+  float localVar_148;
+  float localVar_144;
+  float localVar_140;
+  float localVar_13c;
+  float localVar_138;
+  float localVar_134;
+  float localVar_130;
+  float localVar_12c;
+  int32_t localVar_128;
+  double localVar_124;
+  double localVar_11c;
+  double localVar_114;
+  float localVar_10c;
+  double localVar_108;
+  double localVar_100;
+  double localVar_f8;
+  double localVar_f0;
+  double localVar_e8;
+  double localVar_e0;
+  double localVar_d0;
+  double localVar_c8;
+  double localVar_c0;
+  float localVar_b8 [4];
+  float localVar_a8;
+  float localVar_a4;
+  float localVar_a0;
+  float localVar_9c;
+  float localVar_98;
+  int32_t localVar_94;
+  uint8_t localVar_90 [4];
+  uint32_t localVar_8c;
+  double localVar_88;
+  double localVar_80;
+  uint8_t localVar_70 [8];
+  double localVar_68;
+  double localVar_60;
+  double localVar_58;
+  float * localVar_24;
+  int32_t localVar_1c;
+  int32_t localVar_18;
 
-  uVal1 = **(uint32_t **)(arg1 + 0x68);
+  uintValue1 = **(uint32_t **)(param1 + 0x68);
   Matrix_SetEuler
-            (&local_174,*(uint32_t *)(arg1 + 0x108),0,*(uint32_t *)(arg1 + 0x10c));
-  fVal2 = -*(float *)(arg1 + 0x114);
-  fVal3 = local_170 * fVal2;
-  uPtr9 = (uint32_t *)(arg1 + 0x70);
-  dPtr10 = &local_124;
-  for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
-    *(uint32_t *)dPtr10 = *uPtr9;
-    uPtr9 = uPtr9 + 1;
-    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
+            (&localVar_174,*(uint32_t *)(param1 + 0x108),0,*(uint32_t *)(param1 + 0x10c));
+  floatValue2 = -*(float *)(param1 + 0x114);
+  floatValue3 = localVar_170 * floatValue2;
+  uintPtr9 = (uint32_t *)(param1 + 0x70);
+  doublePtr10 = &localVar_124;
+  for (intValue8 = 6; intValue8 != 0; intValue8 = intValue8 + -1) {
+    *(uint32_t *)doublePtr10 = *uintPtr9;
+    uintPtr9 = uintPtr9 + 1;
+    doublePtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr10 + 4));
   }
-  local_e8 = (double)fVal3;
-  fVal4 = local_164 * fVal2;
-  local_e0 = (double)fVal4;
-  fVal2 = fVal2 * local_158;
-  local_88 = (double)(*(float *)(arg1 + 0xb4) * fVal3 +
-                     *(float *)(arg1 + 0xb8) * fVal4 + *(float *)(arg1 + 0xbc) * fVal2);
-  local_80 = (double)(*(float *)(arg1 + 0xc0) * fVal3 +
-                     *(float *)(arg1 + 0xc4) * fVal4 + *(float *)(arg1 + 200) * fVal2);
-  local_108 = local_124 + local_88;
-  local_100 = local_11c + local_80;
-  local_f8 = (double)((float)local_114 +
-                     *(float *)(arg1 + 0xcc) * fVal3 +
-                     *(float *)(arg1 + 0xd0) * fVal4 + fVal2 * *(float *)(arg1 + 0xd4));
-  HumanCamera_LookAt(&local_14c,&local_108,&local_124);
-  fVal14 = (long double)fptan((long double)0.7853981852531433);
-  local_8c = uVal1;
-  dPtr10 = &local_124;
-  dPtr12 = &local_d0;
-  for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
-    *(uint32_t *)dPtr12 = *(uint32_t *)dPtr10;
-    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
-    dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
+  localVar_e8 = (double)floatValue3;
+  floatValue4 = localVar_164 * floatValue2;
+  localVar_e0 = (double)floatValue4;
+  floatValue2 = floatValue2 * localVar_158;
+  localVar_88 = (double)(*(float *)(param1 + 0xb4) * floatValue3 +
+                     *(float *)(param1 + 0xb8) * floatValue4 + *(float *)(param1 + 0xbc) * floatValue2);
+  localVar_80 = (double)(*(float *)(param1 + 0xc0) * floatValue3 +
+                     *(float *)(param1 + 0xc4) * floatValue4 + *(float *)(param1 + 200) * floatValue2);
+  localVar_108 = localVar_124 + localVar_88;
+  localVar_100 = localVar_11c + localVar_80;
+  localVar_f8 = (double)((float)localVar_114 +
+                     *(float *)(param1 + 0xcc) * floatValue3 +
+                     *(float *)(param1 + 0xd0) * floatValue4 + floatValue2 * *(float *)(param1 + 0xd4));
+  HumanCamera_LookAt(&localVar_14c,&localVar_108,&localVar_124);
+  floatValue14 = (long double)fptan((long double)0.7853981852531433);
+  localVar_8c = uintValue1;
+  doublePtr10 = &localVar_124;
+  doublePtr12 = &localVar_d0;
+  for (intValue8 = 6; intValue8 != 0; intValue8 = intValue8 + -1) {
+    *(uint32_t *)doublePtr12 = *(uint32_t *)doublePtr10;
+    doublePtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr10 + 4));
+    doublePtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr12 + 4));
   }
-  local_10c = (float)fVal14;
-  dPtr10 = &local_108;
-  fPtr11 = local_b8;
-  for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
-    *fPtr11 = *(float *)dPtr10;
-    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
-    fPtr11 = fPtr11 + 1;
+  localVar_10c = (float)floatValue14;
+  doublePtr10 = &localVar_108;
+  floatPtr11 = localVar_b8;
+  for (intValue8 = 6; intValue8 != 0; intValue8 = intValue8 + -1) {
+    *floatPtr11 = *(float *)doublePtr10;
+    doublePtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr10 + 4));
+    floatPtr11 = floatPtr11 + 1;
   }
   do {
-    uVal7 = Game_GetEvent8(local_90,0xffffffff);
-    uVal7 = Game_GetWorld(local_70,&local_d0,local_b8,1,uVal7);
-    Coll_Lines(uVal7);
-    if (local_18 == 0) {
+    event8 = Game_GetEvent8(localVar_90,0xffffffff);
+    event8 = Game_GetWorld(localVar_70,&localVar_d0,localVar_b8,1,event8);
+    Coll_Lines(event8);
+    if (localVar_18 == 0) {
 label_00483866:
-      Matrix_SetRotX(&local_174,0xbfc90fdb);
-      local_b8[0] = local_14c * local_174 + local_148 * local_168 + local_144 * local_15c;
-      local_b8[1] = local_14c * local_170 + local_148 * local_164 + local_144 * local_158;
-      local_b8[2] = local_14c * local_16c + local_148 * local_160 + local_144 * local_154;
-      local_b8[3] = local_140 * local_174 + local_13c * local_168 + local_138 * local_15c;
-      local_a8 = local_140 * local_170 + local_13c * local_164 + local_138 * local_158;
-      local_a4 = local_140 * local_16c + local_13c * local_160 + local_138 * local_154;
-      local_a0 = local_134 * local_174 + local_130 * local_168 + local_12c * local_15c;
-      local_94 = local_150 + 1 + local_128;
-      local_9c = local_134 * local_170 + local_130 * local_164 + local_12c * local_158;
-      dPtr10 = &local_108;
-      uPtr9 = (uint32_t *)(arg1 + 0x20);
-      for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
-        *uPtr9 = *(uint32_t *)dPtr10;
-        dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
-        uPtr9 = uPtr9 + 1;
+      Matrix_SetRotX(&localVar_174,0xbfc90fdb);
+      localVar_b8[0] = localVar_14c * localVar_174 + localVar_148 * localVar_168 + localVar_144 * localVar_15c;
+      localVar_b8[1] = localVar_14c * localVar_170 + localVar_148 * localVar_164 + localVar_144 * localVar_158;
+      localVar_b8[2] = localVar_14c * localVar_16c + localVar_148 * localVar_160 + localVar_144 * localVar_154;
+      localVar_b8[3] = localVar_140 * localVar_174 + localVar_13c * localVar_168 + localVar_138 * localVar_15c;
+      localVar_a8 = localVar_140 * localVar_170 + localVar_13c * localVar_164 + localVar_138 * localVar_158;
+      localVar_a4 = localVar_140 * localVar_16c + localVar_13c * localVar_160 + localVar_138 * localVar_154;
+      localVar_a0 = localVar_134 * localVar_174 + localVar_130 * localVar_168 + localVar_12c * localVar_15c;
+      localVar_94 = localVar_150 + 1 + localVar_128;
+      localVar_9c = localVar_134 * localVar_170 + localVar_130 * localVar_164 + localVar_12c * localVar_158;
+      doublePtr10 = &localVar_108;
+      uintPtr9 = (uint32_t *)(param1 + 0x20);
+      for (intValue8 = 6; intValue8 != 0; intValue8 = intValue8 + -1) {
+        *uintPtr9 = *(uint32_t *)doublePtr10;
+        doublePtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr10 + 4));
+        uintPtr9 = uintPtr9 + 1;
       }
-      local_98 = local_134 * local_16c + local_130 * local_160 + local_12c * local_154;
-      *(float *)(arg1 + 0x60) = local_10c;
-      fPtr11 = local_b8;
-      fPtr13 = (float *)(arg1 + 0x38);
-      for (iVal8 = 10; iVal8 != 0; iVal8 = iVal8 + -1) {
-        *fPtr13 = *fPtr11;
-        fPtr11 = fPtr11 + 1;
-        fPtr13 = fPtr13 + 1;
+      localVar_98 = localVar_134 * localVar_16c + localVar_130 * localVar_160 + localVar_12c * localVar_154;
+      *(float *)(param1 + 0x60) = localVar_10c;
+      floatPtr11 = localVar_b8;
+      floatPtr13 = (float *)(param1 + 0x38);
+      for (intValue8 = 10; intValue8 != 0; intValue8 = intValue8 + -1) {
+        *floatPtr13 = *floatPtr11;
+        floatPtr11 = floatPtr11 + 1;
+        floatPtr13 = floatPtr13 + 1;
       }
-      return;
+      return 0;
     }
-    if (((local_1c == 0) || (local_24 == (float *)0x0)) || (*local_24 <= 0.0)) {
-      if (local_18 != 0) {
-        cVal6 = HumanCamera_IsBlocked(arg1,uVal1,&local_108,&local_124);
-        if (cVal6 != '\0') {
-          local_18c = local_68 - local_124;
-          local_184 = local_60 - local_11c;
-          local_17c = local_58 - local_114;
-          fVal14 = (long double)Vec3d_Length(&local_18c);
-          local_f0 = (double)fVal14;
-          Vec3d_Normalize(&local_18c);
-          *(float *)(arg1 + 0x110) = (float)local_f0;
-          dVal5 = local_f0 - 204.8;
-          if (dVal5 < 0.0) {
-            dVal5 = 0.0;
+    if (((localVar_1c == 0) || (localVar_24 == (float *)0x0)) || (*localVar_24 <= 0.0)) {
+      if (localVar_18 != 0) {
+        blocked = HumanCamera_IsBlocked(param1,uintValue1,&localVar_108,&localVar_124);
+        if (blocked != '\0') {
+          localVar_18c = localVar_68 - localVar_124;
+          localVar_184 = localVar_60 - localVar_11c;
+          localVar_17c = localVar_58 - localVar_114;
+          floatValue14 = (long double)Vec3d_Length(&localVar_18c);
+          localVar_f0 = (double)floatValue14;
+          Vec3d_Normalize(&localVar_18c);
+          *(float *)(param1 + 0x110) = (float)localVar_f0;
+          doubleValue5 = localVar_f0 - 204.8;
+          if (doubleValue5 < 0.0) {
+            doubleValue5 = 0.0;
           }
-          local_18c = dVal5 * local_18c;
-          local_184 = dVal5 * local_184;
-          local_17c = dVal5 * local_17c;
-          local_108 = local_18c + local_124;
-          local_100 = local_184 + local_11c;
-          local_f8 = local_17c + local_114;
+          localVar_18c = doubleValue5 * localVar_18c;
+          localVar_184 = doubleValue5 * localVar_184;
+          localVar_17c = doubleValue5 * localVar_17c;
+          localVar_108 = localVar_18c + localVar_124;
+          localVar_100 = localVar_184 + localVar_11c;
+          localVar_f8 = localVar_17c + localVar_114;
         }
       }
       goto label_00483866;
     }
-    local_18c = local_68 - local_d0;
-    local_184 = local_60 - local_c8;
-    local_17c = local_58 - local_c0;
-    Vec3d_Normalize(&local_18c);
-    local_18c = local_18c * 20.48;
-    local_184 = local_184 * 20.48;
-    local_17c = local_17c * 20.48;
-    local_d0 = local_18c + local_68;
-    local_c8 = local_184 + local_60;
-    local_c0 = local_17c + local_58;
+    localVar_18c = localVar_68 - localVar_d0;
+    localVar_184 = localVar_60 - localVar_c8;
+    localVar_17c = localVar_58 - localVar_c0;
+    Vec3d_Normalize(&localVar_18c);
+    localVar_18c = localVar_18c * 20.48;
+    localVar_184 = localVar_184 * 20.48;
+    localVar_17c = localVar_17c * 20.48;
+    localVar_d0 = localVar_18c + localVar_68;
+    localVar_c8 = localVar_184 + localVar_60;
+    localVar_c0 = localVar_17c + localVar_58;
   } while( true );
 }

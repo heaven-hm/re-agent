@@ -19,13 +19,13 @@ uint32_t Keyboard_Close(void)
 {
   if (globalData_005c8e28 != (int32_t *)0x0) {
     if (globalData_005c8e24 != (int32_t *)0x0) {
-      (**(CodePointer **)(*globalData_005c8e24 + 0x20))(globalData_005c8e24);
-      (**(CodePointer **)(*globalData_005c8e24 + 8))(globalData_005c8e24);
+      (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005c8e24)) + 0x20))(globalData_005c8e24);
+      (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005c8e24)) + 8))(globalData_005c8e24);
       globalData_005c8e24 = (int32_t *)0x0;
     }
-    (**(CodePointer **)(*globalData_005c8e28 + 8))(globalData_005c8e28);
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005c8e28)) + 8))(globalData_005c8e28);
     globalData_005c8e28 = (int32_t *)0x0;
   }
   AppMain_RemoveWinProcCallback(Keyboard_WinProcCB);
-  return;
+  return 0;
 }

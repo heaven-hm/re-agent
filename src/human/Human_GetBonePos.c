@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetBonePos
  * Module    : human
- * Signature : uint32_t Human_GetBonePos(float *arg1, int32_t arg2, int32_t arg3)
+ * Signature : uint32_t Human_GetBonePos(float * out, int32_t human, int32_t bone)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "human.h"
 
-uint32_t Human_GetBonePos(float *arg1, int32_t arg2, int32_t arg3)
+uint32_t Human_GetBonePos(float * out, int32_t human, int32_t bone)
 {
-  float * fPtr1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
-  float fVal8;
-  float fVal9;
-  float fVal10;
-  float fVal11;
-  float fVal12;
+  float * floatPtr1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
+  float floatValue8;
+  float floatValue9;
+  float floatValue10;
+  float floatValue11;
+  float floatValue12;
 
-  fPtr1 = (float *)(*(int32_t *)(arg2 + 0x70) + 0x18 + arg3 * 0x84);
-  fVal10 = *fPtr1;
-  fVal11 = fPtr1[1];
-  fVal12 = fPtr1[2];
-  fVal2 = *(float *)(arg2 + 0x94);
-  fVal3 = *(float *)(arg2 + 0x88);
-  fVal4 = *(float *)(arg2 + 0x7c);
-  fVal5 = *(float *)(arg2 + 0x98);
-  fVal6 = *(float *)(arg2 + 0x8c);
-  fVal7 = *(float *)(arg2 + 0x80);
-  fVal8 = *(float *)(arg2 + 0x518);
-  fVal9 = *(float *)(arg2 + 0x51c);
-  *arg1 = fVal10 * *(float *)(arg2 + 0x78) +
-             fVal11 * *(float *)(arg2 + 0x84) + fVal12 * *(float *)(arg2 + 0x90) +
-             *(float *)(arg2 + 0x514);
-  arg1[1] = fVal10 * fVal4 + fVal11 * fVal3 + fVal12 * fVal2 + fVal8;
-  arg1[2] = fVal10 * fVal7 + fVal11 * fVal6 + fVal12 * fVal5 + fVal9;
-  return;
+  floatPtr1 = (float *)(*(int32_t *)(human + 0x70) + 0x18 + bone * 0x84);
+  floatValue10 = *floatPtr1;
+  floatValue11 = floatPtr1[1];
+  floatValue12 = floatPtr1[2];
+  floatValue2 = *(float *)(human + 0x94);
+  floatValue3 = *(float *)(human + 0x88);
+  floatValue4 = *(float *)(human + 0x7c);
+  floatValue5 = *(float *)(human + 0x98);
+  floatValue6 = *(float *)(human + 0x8c);
+  floatValue7 = *(float *)(human + 0x80);
+  floatValue8 = *(float *)(human + 0x518);
+  floatValue9 = *(float *)(human + 0x51c);
+  *out = floatValue10 * *(float *)(human + 0x78) +
+             floatValue11 * *(float *)(human + 0x84) + floatValue12 * *(float *)(human + 0x90) +
+             *(float *)(human + 0x514);
+  out[1] = floatValue10 * floatValue4 + floatValue11 * floatValue3 + floatValue12 * floatValue2 + floatValue8;
+  out[2] = floatValue10 * floatValue7 + floatValue11 * floatValue6 + floatValue12 * floatValue5 + floatValue9;
+  return 0;
 }

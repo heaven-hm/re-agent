@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5210
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A5210(uint32_t arg1)
+ * Signature : uint32_t Unresolved_004A5210(uint32_t param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A5210(uint32_t arg1)
+uint32_t Unresolved_004A5210(uint32_t param1)
 {
   if (globalData_00936054 == 1) {
     Unresolved_004A68C4();
   }
-  Unresolved_004A68FD(arg1);
+  Unresolved_004A68FD(param1);
                     // WARNING: Subroutine does not return
   ExitProcess(0xff);
 }

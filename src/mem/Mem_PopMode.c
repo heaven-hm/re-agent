@@ -19,5 +19,5 @@ uint32_t Mem_PopMode(void)
 {
   globalData_009422fd = (&globalData_009422e8)[globalData_00a960e0];
   globalData_00a960e0 = globalData_00a960e0 + 1;
-  return;
+  return 0;
 }

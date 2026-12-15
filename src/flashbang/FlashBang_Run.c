@@ -3,7 +3,7 @@
  *
  * Name      : FlashBang_Run
  * Module    : flashbang
- * Signature : uint32_t FlashBang_Run(int32_t arg1)
+ * Signature : uint32_t FlashBang_Run(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,69 +15,69 @@
  */
 #include "flashbang.h"
 
-uint32_t FlashBang_Run(int32_t arg1)
+uint32_t FlashBang_Run(int32_t task)
 {
-  uint32_t * uPtr1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  uint32_t * uPtr6;
-  long double fVal7;
-  long double fVal8;
-  uint32_t stackU_40;
-  uint32_t stackU_3c;
-  float stackF_38;
-  uint32_t stackArr_34 [6];
-  uint32_t stackU_1c;
-  uint32_t stackU_18;
-  uint32_t stackU_14;
-  uint32_t stackU_10;
-  uint32_t * stackUPtr_c;
-  int32_t stackI_8;
-  uint32_t stackU_4;
+  uint32_t * uintPtr1;
+  int32_t intValue2;
+  uint32_t random;
+  int32_t intValue4;
+  uint32_t * uintPtr5;
+  uint32_t * uintPtr6;
+  long double floatValue7;
+  long double floatValue8;
+  uint32_t stackUint_40;
+  uint32_t stackUint_3c;
+  float stackFloat_38;
+  uint32_t stackBytes_34 [6];
+  uint32_t stackUint_1c;
+  uint32_t stackUint_18;
+  uint32_t stackUint_14;
+  uint32_t stackUint_10;
+  uint32_t * stackUintPtr_c;
+  int32_t stackInt_8;
+  uint32_t stackUint_4;
 
-  iVal2 = arg1;
-  uPtr1 = (uint32_t *)(arg1 + 0x20);
-  arg1 = 3;
+  intValue2 = task;
+  uintPtr1 = (uint32_t *)(task + 0x20);
+  task = 3;
   do {
-    stackU_40 = 0;
-    uPtr5 = uPtr1;
-    uPtr6 = stackArr_34;
-    for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
-      *uPtr6 = *uPtr5;
-      uPtr5 = uPtr5 + 1;
-      uPtr6 = uPtr6 + 1;
+    stackUint_40 = 0;
+    uintPtr5 = uintPtr1;
+    uintPtr6 = stackBytes_34;
+    for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
+      *uintPtr6 = *uintPtr5;
+      uintPtr5 = uintPtr5 + 1;
+      uintPtr6 = uintPtr6 + 1;
     }
-    stackU_3c = 0;
-    stackF_38 = 0.0;
-    uVal3 = Game_GetRandom();
-    fVal7 = (long double)Random_Float(uVal3);
-    stackF_38 = (float)((fVal7 + (long double)1.0) * (long double)1.5 * (long double)4.096e+06 *
+    stackUint_3c = 0;
+    stackFloat_38 = 0.0;
+    random = Game_GetRandom();
+    floatValue7 = (long double)Random_Float(random);
+    stackFloat_38 = (float)((floatValue7 + (long double)1.0) * (long double)1.5 * (long double)4.096e+06 *
                        (long double)9.259259e-06);
-    uVal3 = Game_GetRandom();
-    fVal7 = (long double)Random_Float(uVal3);
-    uVal3 = Game_GetRandom();
-    fVal8 = (long double)Random_Float(uVal3);
-    Particle2D_Add(*(uint32_t *)(iVal2 + 0x38),stackArr_34,&stackU_40,
-                   (float)((fVal7 + (long double)1.0) * (long double)0.25),
-                   (float)(((fVal8 - (long double)0.5) + (fVal8 - (long double)0.5)) * (long double)0.043633234
+    random = Game_GetRandom();
+    floatValue7 = (long double)Random_Float(random);
+    random = Game_GetRandom();
+    floatValue8 = (long double)Random_Float(random);
+    Particle2D_Add(*(uint32_t *)(intValue2 + 0x38),stackBytes_34,&stackUint_40,
+                   (float)((floatValue7 + (long double)1.0) * (long double)0.25),
+                   (float)(((floatValue8 - (long double)0.5) + (floatValue8 - (long double)0.5)) * (long double)0.043633234
                           + (long double)0.020362176),0,0x3f800000,0x5a,0x1e);
-    arg1 = arg1 + -1;
-  } while (arg1 != 0);
-  uVal3 = Level_GetDynamic(string_explo_flash_00540930);
-  iVal4 = Sound_Play(uVal3);
-  if (iVal4 != 0) {
-    Sound_SetPos(iVal4,uPtr1);
+    task = task + -1;
+  } while (task != 0);
+  random = Level_GetDynamic(string_explo_flash_00540930);
+  intValue4 = Sound_Play(random);
+  if (intValue4 != 0) {
+    Sound_SetPos(intValue4,uintPtr1);
   }
-  stackU_1c = 0x13;
-  stackU_18 = 0xffffffff;
-  stackU_14 = 3;
-  stackU_10 = 0x47200000;
-  stackU_4 = 0;
-  stackI_8 = iVal2;
-  stackUPtr_c = uPtr1;
-  HumanAI_Broadcast(&stackU_1c);
-  QTask_FindType(iVal2);
-  return;
+  stackUint_1c = 0x13;
+  stackUint_18 = 0xffffffff;
+  stackUint_14 = 3;
+  stackUint_10 = 0x47200000;
+  stackUint_4 = 0;
+  stackInt_8 = intValue2;
+  stackUintPtr_c = uintPtr1;
+  HumanAI_Broadcast(&stackUint_1c);
+  Task_Delete(intValue2);
+  return 0;
 }

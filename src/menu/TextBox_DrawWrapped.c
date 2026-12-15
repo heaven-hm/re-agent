@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_DrawWrapped
  * Module    : menu
- * Signature : int32_t TextBox_DrawWrapped(int32_t arg1, int32_t arg2, uint32_t arg3, int32_t arg4, uint32_t arg5, char *arg6, uint32_t arg7, int32_t arg8, uint32_t arg9)
+ * Signature : int32_t TextBox_DrawWrapped(int32_t coordX, int32_t coordY, uint32_t scale, int32_t width, uint32_t height, char * text, uint32_t font, int32_t task, uint32_t alpha)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,122 +15,122 @@
  */
 #include "menu.h"
 
-int32_t TextBox_DrawWrapped(int32_t arg1, int32_t arg2, uint32_t arg3, int32_t arg4, uint32_t arg5, char *arg6, uint32_t arg7, int32_t arg8, uint32_t arg9)
+int32_t TextBox_DrawWrapped(int32_t coordX, int32_t coordY, uint32_t scale, int32_t width, uint32_t height, char * text, uint32_t font, int32_t task, uint32_t alpha)
 {
-  char cVal1;
-  bool bVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  uint32_t uVal6;
-  int32_t iVal7;
-  char * cPtr8;
-  char * cPtr9;
-  char * cPtr10;
-  int32_t local_20c;
-  int32_t local_208;
-  char local_200 [256];
-  char local_100 [256];
+  char charValue1;
+  bool byteValue2;
+  int32_t intValue3;
+  uint32_t uintValue4;
+  int32_t intValue5;
+  uint32_t uintValue6;
+  int32_t height2;
+  char * charPtr8;
+  char * charPtr9;
+  char * charPtr10;
+  int32_t localVar_20c;
+  int32_t localVar_208;
+  char localVar_200 [256];
+  char localVar_100 [256];
 
-  local_20c = arg1;
-  local_208 = arg2;
-  bVal2 = false;
-  local_100[0] = '\0';
-  *(uint32_t *)(arg8 + 0x24) = *(uint32_t *)(arg8 + 0x24) | 0x80000;
-  *(uint32_t *)(arg8 + 0x10) = arg9;
-  iVal7 = arg4;
+  localVar_20c = coordX;
+  localVar_208 = coordY;
+  byteValue2 = false;
+  localVar_100[0] = '\0';
+  *(uint32_t *)(task + 0x24) = *(uint32_t *)(task + 0x24) | 0x80000;
+  *(uint32_t *)(task + 0x10) = alpha;
+  height2 = width;
   do {
-    iVal3 = 0;
-    local_200[0] = '\0';
+    intValue3 = 0;
+    localVar_200[0] = '\0';
     while( true ) {
-      cVal1 = *arg6;
-      arg6 = arg6 + 1;
-      if (cVal1 == '\0') break;
-      if (cVal1 == ' ') {
-        local_200[iVal3] = ' ';
-        local_200[iVal3 + 1] = '\0';
+      charValue1 = *text;
+      text = text + 1;
+      if (charValue1 == '\0') break;
+      if (charValue1 == ' ') {
+        localVar_200[intValue3] = ' ';
+        localVar_200[intValue3 + 1] = '\0';
         goto label_0041b043;
       }
-      local_200[iVal3] = cVal1;
-      iVal3 = iVal3 + 1;
+      localVar_200[intValue3] = charValue1;
+      intValue3 = intValue3 + 1;
     }
-    bVal2 = true;
-    local_200[iVal3] = '\0';
+    byteValue2 = true;
+    localVar_200[intValue3] = '\0';
 label_0041b043:
-    iVal3 = Sprite_StringWidth(arg7,local_200);
-    if (iVal3 < iVal7) {
-      uVal4 = 0xffffffff;
-      iVal7 = iVal7 - iVal3;
-      cPtr8 = local_200;
+    intValue3 = Sprite_StringWidth(font,localVar_200);
+    if (intValue3 < height2) {
+      uintValue4 = 0xffffffff;
+      height2 = height2 - intValue3;
+      charPtr8 = localVar_200;
       do {
-        cPtr10 = cPtr8;
-        if (uVal4 == 0) break;
-        uVal4 = uVal4 - 1;
-        cPtr10 = cPtr8 + 1;
-        cVal1 = *cPtr8;
-        cPtr8 = cPtr10;
-      } while (cVal1 != '\0');
-      uVal4 = ~uVal4;
-      iVal5 = -1;
-      cPtr8 = local_100;
+        charPtr10 = charPtr8;
+        if (uintValue4 == 0) break;
+        uintValue4 = uintValue4 - 1;
+        charPtr10 = charPtr8 + 1;
+        charValue1 = *charPtr8;
+        charPtr8 = charPtr10;
+      } while (charValue1 != '\0');
+      uintValue4 = ~uintValue4;
+      intValue5 = -1;
+      charPtr8 = localVar_100;
       do {
-        cPtr9 = cPtr8;
-        if (iVal5 == 0) break;
-        iVal5 = iVal5 + -1;
-        cPtr9 = cPtr8 + 1;
-        cVal1 = *cPtr8;
-        cPtr8 = cPtr9;
-      } while (cVal1 != '\0');
-      cPtr8 = cPtr10 + -uVal4;
-      cPtr10 = cPtr9 + -1;
-      for (uVal6 = uVal4 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
-        *(uint32_t *)cPtr10 = *(uint32_t *)cPtr8;
-        cPtr8 = cPtr8 + 4;
-        cPtr10 = cPtr10 + 4;
+        charPtr9 = charPtr8;
+        if (intValue5 == 0) break;
+        intValue5 = intValue5 + -1;
+        charPtr9 = charPtr8 + 1;
+        charValue1 = *charPtr8;
+        charPtr8 = charPtr9;
+      } while (charValue1 != '\0');
+      charPtr8 = charPtr10 + -uintValue4;
+      charPtr10 = charPtr9 + -1;
+      for (uintValue6 = uintValue4 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+        *(uint32_t *)charPtr10 = *(uint32_t *)charPtr8;
+        charPtr8 = charPtr8 + 4;
+        charPtr10 = charPtr10 + 4;
       }
-      for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-        *cPtr10 = *cPtr8;
-        cPtr8 = cPtr8 + 1;
-        cPtr10 = cPtr10 + 1;
+      for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+        *charPtr10 = *charPtr8;
+        charPtr8 = charPtr8 + 1;
+        charPtr10 = charPtr10 + 1;
       }
     }
     else {
-      local_20c = arg1;
-      iVal7 = Sprite_GetHeight(arg7,local_100);
-      uVal4 = 0xffffffff;
-      local_208 = local_208 + iVal7;
-      cPtr8 = local_200;
+      localVar_20c = coordX;
+      height2 = Sprite_GetHeight(font,localVar_100);
+      uintValue4 = 0xffffffff;
+      localVar_208 = localVar_208 + height2;
+      charPtr8 = localVar_200;
       do {
-        cPtr10 = cPtr8;
-        if (uVal4 == 0) break;
-        uVal4 = uVal4 - 1;
-        cPtr10 = cPtr8 + 1;
-        cVal1 = *cPtr8;
-        cPtr8 = cPtr10;
-      } while (cVal1 != '\0');
-      uVal4 = ~uVal4;
-      cPtr8 = cPtr10 + -uVal4;
-      cPtr10 = local_100;
-      for (uVal6 = uVal4 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
-        *(uint32_t *)cPtr10 = *(uint32_t *)cPtr8;
-        cPtr8 = cPtr8 + 4;
-        cPtr10 = cPtr10 + 4;
+        charPtr10 = charPtr8;
+        if (uintValue4 == 0) break;
+        uintValue4 = uintValue4 - 1;
+        charPtr10 = charPtr8 + 1;
+        charValue1 = *charPtr8;
+        charPtr8 = charPtr10;
+      } while (charValue1 != '\0');
+      uintValue4 = ~uintValue4;
+      charPtr8 = charPtr10 + -uintValue4;
+      charPtr10 = localVar_100;
+      for (uintValue6 = uintValue4 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+        *(uint32_t *)charPtr10 = *(uint32_t *)charPtr8;
+        charPtr8 = charPtr8 + 4;
+        charPtr10 = charPtr10 + 4;
       }
-      iVal7 = arg4 - iVal3;
-      for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-        *cPtr10 = *cPtr8;
-        cPtr8 = cPtr8 + 1;
-        cPtr10 = cPtr10 + 1;
+      height2 = width - intValue3;
+      for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+        *charPtr10 = *charPtr8;
+        charPtr8 = charPtr8 + 1;
+        charPtr10 = charPtr10 + 1;
       }
     }
-    Text_SetString(arg8,local_200);
-    *(float *)(arg8 + 4) = (float)local_20c;
-    *(float *)(arg8 + 8) = (float)local_208;
-    Text_DrawAlt(arg8);
-    local_20c = local_20c + iVal3;
-    if (bVal2) {
-      iVal7 = Sprite_GetHeight(arg7,local_100);
-      return iVal7 + local_208;
+    Text_SetString(task,localVar_200);
+    *(float *)(task + 4) = (float)localVar_20c;
+    *(float *)(task + 8) = (float)localVar_208;
+    Text_DrawAlt(task);
+    localVar_20c = localVar_20c + intValue3;
+    if (byteValue2) {
+      height2 = Sprite_GetHeight(font,localVar_100);
+      return height2 + localVar_208;
     }
   } while( true );
 }

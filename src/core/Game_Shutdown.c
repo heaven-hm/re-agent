@@ -17,14 +17,14 @@
 
 uint32_t Game_Shutdown(void)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
+  int32_t count;
+  uint32_t get;
 
-  iVal1 = Task_GetCount();
-  if (iVal1 != 0) {
-    uVal2 = Flow_Get();
-    QTask_FindType(uVal2);
+  count = Task_GetCount();
+  if (count != 0) {
+    get = Flow_Get();
+    Task_Delete(get);
   }
   Modules_Close();
-  return;
+  return 0;
 }

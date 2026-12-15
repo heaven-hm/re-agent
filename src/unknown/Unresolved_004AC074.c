@@ -17,17 +17,17 @@
 
 uint32_t Unresolved_004AC074(void)
 {
-  int32_t iVal1;
-  uint8_t ** uPtrPtr2;
-  uint32_t * uPtr3;
-  uint32_t uVal4;
+  int32_t intValue1;
+  uint8_t ** uintPtrPtr2;
+  uint32_t * uintPtr3;
+  uint32_t uintValue4;
 
-  iVal1 = 0x14;
+  intValue1 = 0x14;
   if (globalData_00c321e0 == 0) {
-    iVal1 = 0x200;
+    intValue1 = 0x200;
   }
   else if (0x13 < globalData_00c321e0) goto label_004ac093;
-  globalData_00c321e0 = iVal1;
+  globalData_00c321e0 = intValue1;
 label_004ac093:
   globalData_00c311dc = Unresolved_004AD809(globalData_00c321e0,4);
   if (globalData_00c311dc == 0) {
@@ -37,22 +37,22 @@ label_004ac093:
       Unresolved_004A51EB(0x1a);
     }
   }
-  iVal1 = 0;
-  uPtrPtr2 = &globalPointer_globalData_00546840;
+  intValue1 = 0;
+  uintPtrPtr2 = &globalPointer_globalData_00546840;
   do {
-    *(uint8_t ***)(iVal1 + globalData_00c311dc) = uPtrPtr2;
-    uPtrPtr2 = uPtrPtr2 + 8;
-    iVal1 = iVal1 + 4;
-  } while ((int32_t)uPtrPtr2 < 0x546ac0);
-  uVal4 = 0;
-  uPtr3 = (uint32_t *)0x546850;
+    *(uint8_t ***)(intValue1 + globalData_00c311dc) = uintPtrPtr2;
+    uintPtrPtr2 = uintPtrPtr2 + 8;
+    intValue1 = intValue1 + 4;
+  } while ((int32_t)uintPtrPtr2 < 0x546ac0);
+  uintValue4 = 0;
+  uintPtr3 = (uint32_t *)0x546850;
   do {
-    iVal1 = *(int32_t *)((&globalData_00c32440)[(int32_t)uVal4 >> 5] + (uVal4 & 0x1f) * 8);
-    if ((iVal1 == -1) || (iVal1 == 0)) {
-      *uPtr3 = 0xffffffff;
+    intValue1 = *(int32_t *)((&globalData_00c32440)[(int32_t)uintValue4 >> 5] + (uintValue4 & 0x1f) * 8);
+    if ((intValue1 == -1) || (intValue1 == 0)) {
+      *uintPtr3 = 0xffffffff;
     }
-    uPtr3 = uPtr3 + 8;
-    uVal4 = uVal4 + 1;
-  } while ((int32_t)uPtr3 < 0x5468b0);
-  return;
+    uintPtr3 = uintPtr3 + 8;
+    uintValue4 = uintValue4 + 1;
+  } while ((int32_t)uintPtr3 < 0x5468b0);
+  return 0;
 }

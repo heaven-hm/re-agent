@@ -3,7 +3,7 @@
  *
  * Name      : PictureBox_Run
  * Module    : menu
- * Signature : uint32_t PictureBox_Run(int32_t arg1)
+ * Signature : uint32_t PictureBox_Run(int32_t progressBar)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "menu.h"
 
-uint32_t PictureBox_Run(int32_t arg1)
+uint32_t PictureBox_Run(int32_t progressBar)
 {
-  char cVal1;
-  int32_t iVal2;
+  char expr;
+  int32_t intValue2;
   int32_t * ptrVal3;
-  long double fVal4;
-  int32_t stackI_8;
+  long double floatValue4;
+  int32_t stackInt_8;
 
-  cVal1 = VarString_HasExpr(arg1 + 0x9ac);
-  if (cVal1 != '\0') {
-    fVal4 = (long double)VarString_EvalReal(arg1 + 0x9ac,arg1);
-    stackI_8 = (int32_t)(int64_t)ROUND(fVal4);
-    iVal2 = 0;
-    if (0 < *(int32_t *)(arg1 + 0x958)) {
-      ptrVal3 = (int32_t *)(arg1 + 0x94);
-      while (stackI_8 != *ptrVal3) {
-        iVal2 = iVal2 + 1;
+  expr = VarString_HasExpr(progressBar + 0x9ac);
+  if (expr != '\0') {
+    floatValue4 = (long double)VarString_EvalReal(progressBar + 0x9ac,progressBar);
+    stackInt_8 = (int32_t)(int64_t)ROUND(floatValue4);
+    intValue2 = 0;
+    if (0 < *(int32_t *)(progressBar + 0x958)) {
+      ptrVal3 = (int32_t *)(progressBar + 0x94);
+      while (stackInt_8 != *ptrVal3) {
+        intValue2 = intValue2 + 1;
         ptrVal3 = ptrVal3 + 0x12;
-        if (*(int32_t *)(arg1 + 0x958) <= iVal2) {
-          return;
+        if (*(int32_t *)(progressBar + 0x958) <= intValue2) {
+          return 0;
         }
       }
-      *(int32_t *)(arg1 + 0x954) = iVal2;
+      *(int32_t *)(progressBar + 0x954) = intValue2;
     }
   }
-  return;
+  return 0;
 }

@@ -3,9 +3,9 @@
  *
  * Name      : AICombat_DecideFemale
  * Module    : ai
- * Signature : char AICombat_DecideFemale(int32_t *arg1, int32_t arg2)
+ * Signature : char AICombat_DecideFemale(int32_t * aiState, int32_t cdDrive)
  * Evidence  : CFG gate PASS, structural score 0.286, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,59 +15,59 @@
  */
 #include "ai.h"
 
-char AICombat_DecideFemale(int32_t *arg1, int32_t arg2)
+char AICombat_DecideFemale(int32_t * aiState, int32_t cdDrive)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
-  int32_t iVal3;
-  char cVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
+  int32_t intValue3;
+  char inNode;
+  uint32_t node;
+  int32_t gunAmmo;
 
-  iVal3 = arg2;
-  ptrVal2 = arg1;
-  iVal1 = arg1[0xf79];
-  iVal6 = *(int32_t *)(arg2 + 0x18);
-  *(uint32_t *)(arg2 + 0x18) = 0;
-  AITarget_SetState(arg1[0xeaa],arg1,0xffffffff);
+  intValue3 = cdDrive;
+  ptrVal2 = aiState;
+  intValue1 = aiState[0xf79];
+  gunAmmo = *(int32_t *)(cdDrive + 0x18);
+  *(uint32_t *)(cdDrive + 0x18) = 0;
+  AITarget_SetState(aiState[0xeaa],aiState,0xffffffff);
   if (ptrVal2[0xf7a] == -1) {
-    uVal5 = Graph_GetNode(ptrVal2[0xedb],ptrVal2[0xf8b],0x33333333,0x3fd33333,0);
-    uVal5 = DynCubeObj_GetPosition(ptrVal2[5],uVal5);
-    cVal4 = Graph_IsInNode(uVal5);
-    if (cVal4 == '\0') {
+    node = Graph_GetNode(ptrVal2[0xedb],ptrVal2[0xf8b],0x33333333,0x3fd33333,0);
+    node = DynCubeObj_GetPosition(ptrVal2[5],node);
+    inNode = Graph_IsInNode(node);
+    if (inNode == '\0') {
       return '\x04';
     }
   }
-  if (*(char *)(iVal1 + 0x29) == '\0') {
-    iVal6 = iVal6 + 1;
-    *(int32_t *)(iVal3 + 0x18) = iVal6;
-    if (0xf < iVal6 % 0x1e) {
-      arg1 = (int32_t *)0x0;
-      AICombat_FindCover(&arg1,ptrVal2,0,5);
-      if ((arg1 != (int32_t *)0x0) && (*arg1 != ptrVal2[0xf8b])) {
+  if (*(char *)(intValue1 + 0x29) == '\0') {
+    gunAmmo = gunAmmo + 1;
+    *(int32_t *)(intValue3 + 0x18) = gunAmmo;
+    if (0xf < gunAmmo % 0x1e) {
+      aiState = (int32_t *)0x0;
+      AICombat_FindCover(&aiState,ptrVal2,0,5);
+      if ((aiState != (int32_t *)0x0) && (*aiState != ptrVal2[0xf8b])) {
         *(uint8_t *)(ptrVal2 + 0xf7c) = 0;
-        ptrVal2[0xf7a] = *arg1;
-        *(uint32_t *)(iVal3 + 0x18) = 0;
+        ptrVal2[0xf7a] = *aiState;
+        *(uint32_t *)(intValue3 + 0x18) = 0;
         return '\x05';
       }
     }
-    return (ptrVal2[0xf54] < *(int32_t *)(iVal3 + 0x18)) + '\x06';
+    return (ptrVal2[0xf54] < *(int32_t *)(intValue3 + 0x18)) + '\x06';
   }
-  iVal6 = HumanAI_GetGunAmmo(ptrVal2);
-  if (iVal6 == 0) {
+  gunAmmo = HumanAI_GetGunAmmo(ptrVal2);
+  if (gunAmmo == 0) {
     AITarget_SetState(ptrVal2[0xeaa],ptrVal2,1);
     return '\0';
   }
-  if (*(double *)(ptrVal2 + 0xf70) < *(double *)(iVal3 + 8)) {
-    arg1 = (int32_t *)0x0;
-    AICombat_FindCover(&arg1,ptrVal2,1,5);
-    if ((arg1 != (int32_t *)0x0) && (*arg1 != ptrVal2[0xf8b])) {
-      ptrVal2[0xf7a] = *arg1;
+  if (*(double *)(ptrVal2 + 0xf70) < *(double *)(intValue3 + 8)) {
+    aiState = (int32_t *)0x0;
+    AICombat_FindCover(&aiState,ptrVal2,1,5);
+    if ((aiState != (int32_t *)0x0) && (*aiState != ptrVal2[0xf8b])) {
+      ptrVal2[0xf7a] = *aiState;
       return '\x05';
     }
   }
-  iVal6 = AITarget_CountState(ptrVal2[0xeaa],0);
-  if (iVal6 < 3) {
+  gunAmmo = AITarget_CountState(ptrVal2[0xeaa],0);
+  if (gunAmmo < 3) {
     AITarget_SetState(ptrVal2[0xeaa],ptrVal2,0);
     return '\x02';
   }

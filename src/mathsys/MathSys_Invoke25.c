@@ -3,7 +3,7 @@
  *
  * Name      : MathSys_Invoke25
  * Module    : mathsys
- * Signature : uint32_t MathSys_Invoke25(char *arg1)
+ * Signature : uint32_t MathSys_Invoke25(char * param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "mathsys.h"
 
-uint32_t MathSys_Invoke25(char *arg1)
+uint32_t MathSys_Invoke25(char * param1)
 {
-  char cVal1;
-  char * cPtr3;
-  char * cPtr2;
+  char charValue1;
+  char * charPtr3;
+  char * charPtr2;
 
-  cVal1 = *arg1;
-  while ((cVal1 != '\0' && (cVal1 != globalData_00544280))) {
-    cPtr2 = arg1 + 1;
-    arg1 = arg1 + 1;
-    cVal1 = *cPtr2;
+  charValue1 = *param1;
+  while ((charValue1 != '\0' && (charValue1 != globalData_00544280))) {
+    charPtr2 = param1 + 1;
+    param1 = param1 + 1;
+    charValue1 = *charPtr2;
   }
-  if (*arg1 != '\0') {
+  if (*param1 != '\0') {
     do {
-      arg1 = arg1 + 1;
-      cVal1 = *arg1;
-      cPtr2 = arg1;
-      if ((cVal1 == '\0') || (cVal1 == 'e')) break;
-    } while (cVal1 != 'E');
+      param1 = param1 + 1;
+      charValue1 = *param1;
+      charPtr2 = param1;
+      if ((charValue1 == '\0') || (charValue1 == 'e')) break;
+    } while (charValue1 != 'E');
     do {
-      cPtr3 = cPtr2;
-      cPtr2 = cPtr3 + -1;
-    } while (*cPtr2 == '0');
-    if (*cPtr2 == globalData_00544280) {
-      cPtr2 = cPtr3 + -2;
+      charPtr3 = charPtr2;
+      charPtr2 = charPtr3 + -1;
+    } while (*charPtr2 == '0');
+    if (*charPtr2 == globalData_00544280) {
+      charPtr2 = charPtr3 + -2;
     }
     do {
-      cVal1 = *arg1;
-      cPtr2 = cPtr2 + 1;
-      arg1 = arg1 + 1;
-      *cPtr2 = cVal1;
-    } while (cVal1 != '\0');
+      charValue1 = *param1;
+      charPtr2 = charPtr2 + 1;
+      param1 = param1 + 1;
+      *charPtr2 = charValue1;
+    } while (charValue1 != '\0');
   }
-  return;
+  return 0;
 }

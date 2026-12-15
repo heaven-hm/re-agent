@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_AddVertexLight
  * Module    : render
- * Signature : uint32_t Dirlight_AddVertexLight(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Dirlight_AddVertexLight(int32_t delta, int32_t * arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,67 +15,67 @@
  */
 #include "render.h"
 
-uint32_t Dirlight_AddVertexLight(int32_t arg1, int32_t *arg2)
+uint32_t Dirlight_AddVertexLight(int32_t delta, int32_t * arg)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  float * fPtr3;
-  float * fPtr4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
+  int32_t intValue1;
+  int32_t intValue2;
+  float * floatPtr3;
+  float * floatPtr4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
   int32_t * ptrVal8;
-  int32_t iVal9;
+  int32_t intValue9;
   int32_t * ptrVal10;
-  float stackF_24;
-  float stackF_20;
-  float stackF_1c;
+  float stackFloat_24;
+  float stackFloat_20;
+  float stackFloat_1c;
 
-  ptrVal8 = arg2;
-  ptrVal10 = (int32_t *)(*(int32_t *)(arg2[1] + 200) + 4 + *arg2 * 0xc);
-  arg2 = (int32_t *)0x0;
+  ptrVal8 = arg;
+  ptrVal10 = (int32_t *)(*(int32_t *)(arg[1] + 200) + 4 + *arg * 0xc);
+  arg = (int32_t *)0x0;
   do {
-    if (arg2 == (int32_t *)0x0) {
-      stackF_24 = *(float *)(arg1 + 0x30);
-      stackF_20 = *(float *)(arg1 + 0x34);
-      stackF_1c = *(float *)(arg1 + 0x38);
+    if (arg == (int32_t *)0x0) {
+      stackFloat_24 = *(float *)(delta + 0x30);
+      stackFloat_20 = *(float *)(delta + 0x34);
+      stackFloat_1c = *(float *)(delta + 0x38);
     }
-    else if (arg2 == (int32_t *)0x1) {
-      stackF_24 = *(float *)(arg1 + 0x3c);
-      stackF_20 = *(float *)(arg1 + 0x40);
-      stackF_1c = *(float *)(arg1 + 0x44);
+    else if (arg == (int32_t *)0x1) {
+      stackFloat_24 = *(float *)(delta + 0x3c);
+      stackFloat_20 = *(float *)(delta + 0x40);
+      stackFloat_1c = *(float *)(delta + 0x44);
     }
-    iVal9 = 0;
-    fVal5 = *(float *)(*(int32_t *)(ptrVal8[1] + 0x88) + 8) * 0.00024414062;
-    iVal1 = ptrVal10[2];
-    fVal5 = fVal5 + fVal5;
-    fVal5 = fVal5 * fVal5;
-    stackF_24 = fVal5 * stackF_24;
-    stackF_20 = fVal5 * stackF_20;
-    stackF_1c = fVal5 * stackF_1c;
-    if (0 < iVal1) {
+    intValue9 = 0;
+    floatValue5 = *(float *)(*(int32_t *)(ptrVal8[1] + 0x88) + 8) * 0.00024414062;
+    intValue1 = ptrVal10[2];
+    floatValue5 = floatValue5 + floatValue5;
+    floatValue5 = floatValue5 * floatValue5;
+    stackFloat_24 = floatValue5 * stackFloat_24;
+    stackFloat_20 = floatValue5 * stackFloat_20;
+    stackFloat_1c = floatValue5 * stackFloat_1c;
+    if (0 < intValue1) {
       do {
-        iVal2 = *ptrVal10;
-        fVal5 = stackF_24 * *(float *)(iVal2 + iVal9 * 4);
-        fVal6 = stackF_20 * *(float *)(iVal2 + iVal9 * 4);
-        fVal7 = stackF_1c * *(float *)(iVal2 + iVal9 * 4);
-        iVal2 = *(int32_t *)(ptrVal10[1] + iVal9 * 4);
-        iVal9 = iVal9 + 1;
-        fPtr3 = *(float **)(ptrVal8[2] + iVal2 * 4);
-        fPtr4 = *(float **)(ptrVal8[3] + iVal2 * 4);
-        fVal6 = fVal6 + fVal6;
-        fVal7 = fVal7 + fVal7;
-        fVal5 = (fVal5 + fVal5) * 0.5;
-        *fPtr3 = fVal5 + *fPtr3;
-        fPtr3[1] = fVal6 * 0.5 + fPtr3[1];
-        fPtr3[2] = fVal7 * 0.5 + fPtr3[2];
-        *fPtr4 = fVal5 + *fPtr4;
-        fPtr4[1] = fVal6 * 0.5 + fPtr4[1];
-        fPtr4[2] = fVal7 * 0.5 + fPtr4[2];
-      } while (iVal9 < iVal1);
+        intValue2 = *ptrVal10;
+        floatValue5 = stackFloat_24 * *(float *)(intValue2 + intValue9 * 4);
+        floatValue6 = stackFloat_20 * *(float *)(intValue2 + intValue9 * 4);
+        floatValue7 = stackFloat_1c * *(float *)(intValue2 + intValue9 * 4);
+        intValue2 = *(int32_t *)(ptrVal10[1] + intValue9 * 4);
+        intValue9 = intValue9 + 1;
+        floatPtr3 = *(float **)(ptrVal8[2] + intValue2 * 4);
+        floatPtr4 = *(float **)(ptrVal8[3] + intValue2 * 4);
+        floatValue6 = floatValue6 + floatValue6;
+        floatValue7 = floatValue7 + floatValue7;
+        floatValue5 = (floatValue5 + floatValue5) * 0.5;
+        *floatPtr3 = floatValue5 + *floatPtr3;
+        floatPtr3[1] = floatValue6 * 0.5 + floatPtr3[1];
+        floatPtr3[2] = floatValue7 * 0.5 + floatPtr3[2];
+        *floatPtr4 = floatValue5 + *floatPtr4;
+        floatPtr4[1] = floatValue6 * 0.5 + floatPtr4[1];
+        floatPtr4[2] = floatValue7 * 0.5 + floatPtr4[2];
+      } while (intValue9 < intValue1);
     }
     ptrVal10 = ptrVal10 + 3;
-    arg2 = (int32_t *)((int32_t)arg2 + 1);
-  } while ((int32_t)arg2 < 1);
-  return;
+    arg = (int32_t *)((int32_t)arg + 1);
+  } while ((int32_t)arg < 1);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Human_SetPosition
  * Module    : human
- * Signature : uint32_t Human_SetPosition(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Human_SetPosition(int32_t human, uint32_t * position)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "human.h"
 
-uint32_t Human_SetPosition(int32_t arg1, uint32_t *arg2)
+uint32_t Human_SetPosition(int32_t human, uint32_t * position)
 {
-  uint32_t uVal1;
+  uint32_t world;
 
-  uVal1 = Game_GetWorld(arg1,arg2,*(uint32_t *)(arg1 + 0xa0));
-  DynCube_Move(uVal1);
-  HumanView_UpdatePosition(*(uint32_t *)(arg1 + 0x4ec),arg1);
-  *(uint32_t *)(arg1 + 2000) = *arg2;
-  *(uint32_t *)(arg1 + 0x7d4) = arg2[1];
-  *(uint32_t *)(arg1 + 0x7d8) = arg2[2];
-  *(uint32_t *)(arg1 + 0x7dc) = arg2[3];
-  *(uint32_t *)(arg1 + 0x67c) = 0;
-  *(uint32_t *)(arg1 + 0x680) = 0;
-  *(uint32_t *)(arg1 + 0x684) = 0;
-  *(uint32_t *)(arg1 + 0x670) = 0;
-  *(uint32_t *)(arg1 + 0x674) = 0;
-  *(uint32_t *)(arg1 + 0x678) = 0;
-  return;
+  world = Game_GetWorld(human,position,*(uint32_t *)(human + 0xa0));
+  DynCube_Move(world);
+  HumanView_UpdatePosition(*(uint32_t *)(human + 0x4ec),human);
+  *(uint32_t *)(human + 2000) = *position;
+  *(uint32_t *)(human + 0x7d4) = position[1];
+  *(uint32_t *)(human + 0x7d8) = position[2];
+  *(uint32_t *)(human + 0x7dc) = position[3];
+  *(uint32_t *)(human + 0x67c) = 0;
+  *(uint32_t *)(human + 0x680) = 0;
+  *(uint32_t *)(human + 0x684) = 0;
+  *(uint32_t *)(human + 0x670) = 0;
+  *(uint32_t *)(human + 0x674) = 0;
+  *(uint32_t *)(human + 0x678) = 0;
+  return 0;
 }

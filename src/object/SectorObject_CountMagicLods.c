@@ -3,9 +3,9 @@
  *
  * Name      : SectorObject_CountMagicLods
  * Module    : object
- * Signature : uint32_t SectorObject_CountMagicLods(int32_t *arg1, int32_t *arg2)
+ * Signature : uint32_t SectorObject_CountMagicLods(int32_t * count, int32_t * task)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,31 +15,31 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_CountMagicLods(int32_t *arg1, int32_t *arg2)
+uint32_t SectorObject_CountMagicLods(int32_t * count, int32_t * task)
 {
   int32_t * ptrVal1;
-  char cVal2;
-  uint32_t uVal3;
+  char charValue2;
+  uint32_t type;
 
   while( true ) {
-    if (arg2 == (int32_t *)0x0) {
-      return;
+    if (task == (int32_t *)0x0) {
+      return 0;
     }
-    uVal3 = MagicObj_GetType();
-    cVal2 = TaskType_IsA((int16_t)arg2[7],uVal3);
-    if (cVal2 != '\0') {
-      ptrVal1 = (int32_t *)arg2[0x1b];
+    type = MagicObj_GetType();
+    charValue2 = TaskType_IsA((int16_t)task[7],type);
+    if (charValue2 != '\0') {
+      ptrVal1 = (int32_t *)task[0x1b];
       if ((ptrVal1 != (int32_t *)0x0) && (*(int32_t *)(*(int32_t *)(*(int32_t *)(*ptrVal1 + 0xc) + 0xc) + 0x20) == 3))
       {
-        *arg1 = *arg1 + (int32_t)(int16_t)ptrVal1[0xf];
+        *count = *count + (int32_t)(int16_t)ptrVal1[0xf];
       }
-      ((uint32_t (*)())SectorObject_CountMagicLods)(arg1,-(uint32_t)(*(int32_t *)arg2[2] != 0) & (uint32_t)arg2[2]);
+      ((uint32_t (*)())SectorObject_CountMagicLods)(count,-(uint32_t)(*(int32_t *)task[2] != 0) & (uint32_t)task[2]);
     }
-    arg2 = (int32_t *)*arg2;
-    if (arg2 == (int32_t *)0x0) break;
-    if (*arg2 == 0) {
-      return;
+    task = (int32_t *)*task;
+    if (task == (int32_t *)0x0) break;
+    if (*task == 0) {
+      return 0;
     }
   }
-  return;
+  return 0;
 }

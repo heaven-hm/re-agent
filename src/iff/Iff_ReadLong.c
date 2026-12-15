@@ -3,7 +3,7 @@
  *
  * Name      : Iff_ReadLong
  * Module    : iff
- * Signature : uint32_t Iff_ReadLong(uint8_t *arg1)
+ * Signature : uint32_t Iff_ReadLong(uint8_t * param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "iff.h"
 
-uint32_t Iff_ReadLong(uint8_t *arg1)
+uint32_t Iff_ReadLong(uint8_t * param)
 {
-  return ((uint32_t)(((uint64_t)(((uint32_t)(((uint64_t)(((uint16_t)(((uint64_t)(*arg1) << 8) | ((uint64_t)(arg1[1]) & 0xFFULL)))) << 8) | ((uint64_t)(arg1[2]) & 0xFFULL)))) << 8) | ((uint64_t)(arg1[3]) & 0xFFULL)));
+  return ((uint32_t)(((uint64_t)(((uint32_t)(((uint64_t)(((uint16_t)(((uint64_t)(*param) << 8) | ((uint64_t)(param[1]) & 0xFFULL)))) << 8) | ((uint64_t)(param[2]) & 0xFFULL)))) << 8) | ((uint64_t)(param[3]) & 0xFFULL)));
 }

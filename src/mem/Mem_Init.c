@@ -23,5 +23,5 @@ uint32_t Mem_Init(void)
   globalData_009422fc = 1;
   Mem_SetDefaultMode();
   globalData_00a960e0 = 0x10;
-  return;
+  return 0;
 }

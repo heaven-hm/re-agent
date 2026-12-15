@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Create
  * Module    : world
- * Signature : uint32_t HeightMap_Create(int32_t arg1)
+ * Signature : uint32_t HeightMap_Create(int32_t hitMask)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "world.h"
 
-uint32_t HeightMap_Create(int32_t arg1)
+uint32_t HeightMap_Create(int32_t hitMask)
 {
-  uint32_t uVal1;
+  uint32_t uintValue1;
 
-  uVal1 = globalData_00a44344;
-  *(uint32_t *)(arg1 + 0xc0) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0xf8) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0x68) = uVal1;
-  *(uint8_t *)(arg1 + 0xdf) = 1;
-  *(uint8_t *)(arg1 + 0xe1) = 1;
-  *(uint32_t *)(arg1 + 0x70) = 0;
-  *(uint32_t *)(arg1 + 0x78) = 0;
-  *(uint32_t *)(arg1 + 0x80) = 0;
-  *(uint32_t *)(arg1 + 0x88) = 0;
-  *(uint32_t *)(arg1 + 0x90) = 0;
-  *(uint32_t *)(arg1 + 0x98) = 0;
-  *(uint32_t *)(arg1 + 0xa0) = 0;
-  *(uint32_t *)(arg1 + 0xa8) = 0;
-  *(uint32_t *)(arg1 + 0xb0) = 0;
-  *(uint32_t *)(arg1 + 0x74) = 0;
-  *(uint32_t *)(arg1 + 0x7c) = 0;
-  *(uint32_t *)(arg1 + 0x84) = 0;
-  *(uint32_t *)(arg1 + 0x8c) = 0;
-  *(uint32_t *)(arg1 + 0x94) = 0;
-  *(uint32_t *)(arg1 + 0x9c) = 0;
-  *(uint32_t *)(arg1 + 0xa4) = 0;
-  *(uint32_t *)(arg1 + 0xac) = 0;
-  *(uint32_t *)(arg1 + 0xb4) = 0;
-  *(uint32_t *)(arg1 + 0xb8) = 0xc;
-  *(uint32_t *)(arg1 + 0xbc) = 0xff;
-  *(uint32_t *)(arg1 + 0xc4) = 0;
-  *(uint8_t *)(arg1 + 0xdc) = 0;
-  *(uint32_t *)(arg1 + 0xe4) = 0x80;
-  *(uint8_t *)(arg1 + 0xdd) = 0;
-  *(uint8_t *)(arg1 + 0xe0) = 0;
-  *(uint32_t *)(arg1 + 0xec) = 0;
-  *(uint8_t *)(arg1 + 0xde) = 0;
-  *(uint32_t *)(arg1 + 0xfc) = 0;
-  *(uint32_t *)(arg1 + 0xf0) = 0;
-  *(uint32_t *)(arg1 + 0xf4) = 0;
-  *(uint32_t *)(arg1 + 0xd0) = 8;
-  *(uint32_t *)(arg1 + 0xd4) = 7;
-  *(uint32_t *)(arg1 + 0xd8) = 7;
-  *(uint8_t *)(arg1 + 0xe2) = 0;
+  uintValue1 = globalData_00a44344;
+  *(uint32_t *)(hitMask + 0xc0) = 0xffffffff;
+  *(uint32_t *)(hitMask + 0xf8) = 0xffffffff;
+  *(uint32_t *)(hitMask + 0x68) = uintValue1;
+  *(uint8_t *)(hitMask + 0xdf) = 1;
+  *(uint8_t *)(hitMask + 0xe1) = 1;
+  *(uint32_t *)(hitMask + 0x70) = 0;
+  *(uint32_t *)(hitMask + 0x78) = 0;
+  *(uint32_t *)(hitMask + 0x80) = 0;
+  *(uint32_t *)(hitMask + 0x88) = 0;
+  *(uint32_t *)(hitMask + 0x90) = 0;
+  *(uint32_t *)(hitMask + 0x98) = 0;
+  *(uint32_t *)(hitMask + 0xa0) = 0;
+  *(uint32_t *)(hitMask + 0xa8) = 0;
+  *(uint32_t *)(hitMask + 0xb0) = 0;
+  *(uint32_t *)(hitMask + 0x74) = 0;
+  *(uint32_t *)(hitMask + 0x7c) = 0;
+  *(uint32_t *)(hitMask + 0x84) = 0;
+  *(uint32_t *)(hitMask + 0x8c) = 0;
+  *(uint32_t *)(hitMask + 0x94) = 0;
+  *(uint32_t *)(hitMask + 0x9c) = 0;
+  *(uint32_t *)(hitMask + 0xa4) = 0;
+  *(uint32_t *)(hitMask + 0xac) = 0;
+  *(uint32_t *)(hitMask + 0xb4) = 0;
+  *(uint32_t *)(hitMask + 0xb8) = 0xc;
+  *(uint32_t *)(hitMask + 0xbc) = 0xff;
+  *(uint32_t *)(hitMask + 0xc4) = 0;
+  *(uint8_t *)(hitMask + 0xdc) = 0;
+  *(uint32_t *)(hitMask + 0xe4) = 0x80;
+  *(uint8_t *)(hitMask + 0xdd) = 0;
+  *(uint8_t *)(hitMask + 0xe0) = 0;
+  *(uint32_t *)(hitMask + 0xec) = 0;
+  *(uint8_t *)(hitMask + 0xde) = 0;
+  *(uint32_t *)(hitMask + 0xfc) = 0;
+  *(uint32_t *)(hitMask + 0xf0) = 0;
+  *(uint32_t *)(hitMask + 0xf4) = 0;
+  *(uint32_t *)(hitMask + 0xd0) = 8;
+  *(uint32_t *)(hitMask + 0xd4) = 7;
+  *(uint32_t *)(hitMask + 0xd8) = 7;
+  *(uint8_t *)(hitMask + 0xe2) = 0;
   Random_Seed(&globalData_00a7b138,0x19111911);
-  return;
+  return 0;
 }

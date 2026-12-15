@@ -3,7 +3,7 @@
  *
  * Name      : SCamera_GetDetectInfo
  * Module    : scamera
- * Signature : uint32_t SCamera_GetDetectInfo(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t SCamera_GetDetectInfo(int32_t count, uint32_t * out)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "scamera.h"
 
-uint32_t SCamera_GetDetectInfo(int32_t arg1, uint32_t *arg2)
+uint32_t SCamera_GetDetectInfo(int32_t count, uint32_t * out)
 {
-  char cVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
+  char charValue1;
+  uint32_t detectMask;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
 
-  uVal2 = SCamera_GetDetectMask();
-  *arg2 = uVal2;
-  arg2[8] = 1;
-  cVal1 = *(char *)(arg1 + 0x170);
-  *(uint8_t *)((int32_t)arg2 + 0x25) = 1;
-  *(bool *)(arg2 + 9) = cVal1 == '\0';
-  uPtr4 = (uint32_t *)(arg1 + 0x20);
-  uPtr5 = arg2 + 2;
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  detectMask = SCamera_GetDetectMask();
+  *out = detectMask;
+  out[8] = 1;
+  charValue1 = *(char *)(count + 0x170);
+  *(uint8_t *)((int32_t)out + 0x25) = 1;
+  *(bool *)(out + 9) = charValue1 == '\0';
+  uintPtr4 = (uint32_t *)(count + 0x20);
+  uintPtr5 = out + 2;
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  return;
+  return 0;
 }

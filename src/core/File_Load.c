@@ -3,7 +3,7 @@
  *
  * Name      : File_Load
  * Module    : core
- * Signature : uint32_t File_Load(uint32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t File_Load(uint32_t path, uint32_t * size_out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "core.h"
 
-uint32_t File_Load(uint32_t arg1, uint32_t *arg2)
+uint32_t File_Load(uint32_t path, uint32_t * size_out)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
+  int32_t intValue2;
+  uint32_t uintValue3;
+  uint32_t size;
+  uint32_t alloc;
+  int32_t error;
 
-  uVal3 = arg1;
-  ptrVal1 = (int32_t *)QFile_ReadWrite(arg1,&globalData_0053b604);
+  uintValue3 = path;
+  ptrVal1 = (int32_t *)File_Open_004B1510(path,&globalData_0053b604);
   if (ptrVal1 != (int32_t *)0x0) {
     if (*(int32_t *)(&globalData_009436e8 + *ptrVal1 * 0x8c) != 0) {
-      iVal2 = File_AddLoaded(uVal3);
-      *(int32_t *)(iVal2 + 0xc) = *ptrVal1;
-      uVal3 = (**(CodePointer **)(&globalData_009436e8 + *ptrVal1 * 0x8c))(*ptrVal1,ptrVal1,&arg1,iVal2);
+      intValue2 = File_AddLoaded(uintValue3);
+      *(int32_t *)(intValue2 + 0xc) = *ptrVal1;
+      uintValue3 = (**(CodePointer **)(&globalData_009436e8 + *ptrVal1 * 0x8c))(*ptrVal1,ptrVal1,&path,intValue2);
       File_Close(ptrVal1);
-      if (arg2 != (uint32_t *)0x0) {
-        *arg2 = arg1;
+      if (size_out != (uint32_t *)0x0) {
+        *size_out = path;
       }
-      return uVal3;
+      return uintValue3;
     }
-    uVal4 = File_GetSize(ptrVal1);
-    uVal5 = Mem_Alloc(uVal4,4);
-    iVal2 = File_AddLoaded(uVal3);
-    *(int32_t *)(iVal2 + 0xc) = *ptrVal1;
-    *(uint32_t *)(iVal2 + 0x18) = uVal5;
-    *(uint32_t *)(iVal2 + 0x10) = uVal4;
-    File_Read(ptrVal1,uVal5,uVal4);
+    size = File_GetSize(ptrVal1);
+    alloc = Mem_Alloc(size,4);
+    intValue2 = File_AddLoaded(uintValue3);
+    *(int32_t *)(intValue2 + 0xc) = *ptrVal1;
+    *(uint32_t *)(intValue2 + 0x18) = alloc;
+    *(uint32_t *)(intValue2 + 0x10) = size;
+    File_Read(ptrVal1,alloc,size);
     File_Control(ptrVal1,0);
-    iVal6 = File_GetError(ptrVal1);
-    if (iVal6 == 0) {
-      if (arg2 != (uint32_t *)0x0) {
-        *arg2 = uVal4;
+    error = File_GetError(ptrVal1);
+    if (error == 0) {
+      if (size_out != (uint32_t *)0x0) {
+        *size_out = size;
       }
       File_Close(ptrVal1);
-      return uVal5;
+      return alloc;
     }
-    Script_FreeRefBlock(iVal2);
-    Mem_Free(uVal5);
+    Script_FreeRefBlock(intValue2);
+    Mem_Free(alloc);
     File_Close(ptrVal1);
-    if (arg2 != (uint32_t *)0x0) {
-      *arg2 = 0;
+    if (size_out != (uint32_t *)0x0) {
+      *size_out = 0;
     }
   }
   return 0;

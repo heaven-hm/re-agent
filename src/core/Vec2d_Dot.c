@@ -3,7 +3,7 @@
  *
  * Name      : Vec2d_Dot
  * Module    : core
- * Signature : long double Vec2d_Dot(double *arg1, double *arg2)
+ * Signature : long double Vec2d_Dot(double * valueA, double * valueB)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "core.h"
 
-long double Vec2d_Dot(double *arg1, double *arg2)
+long double Vec2d_Dot(double * valueA, double * valueB)
 {
-  return (long double)*arg1 * (long double)*arg2 + (long double)arg1[1] * (long double)arg2[1];
+  return (long double)*valueA * (long double)*valueB + (long double)valueA[1] * (long double)valueB[1];
 }

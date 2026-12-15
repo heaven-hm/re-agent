@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A51EB
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A51EB(int32_t arg1)
+ * Signature : uint32_t Unresolved_004A51EB(int32_t param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A51EB(int32_t arg1)
+uint32_t Unresolved_004A51EB(int32_t param1)
 {
   if (globalData_00936054 == 1) {
     Unresolved_004A68C4();
   }
-  Unresolved_004A68FD(arg1);
+  Unresolved_004A68FD(param1);
   (*(CodePointer *)(uintptr_t)(int64_t)(globalPointer_Unresolved_004A5AE6_00543e7c))(0xff);
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MovieSubtitle_RegisterFont
  * Module    : misc
- * Signature : uint32_t MovieSubtitle_RegisterFont(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t MovieSubtitle_RegisterFont(uint32_t * out, uint32_t movie, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "misc.h"
 
-uint32_t MovieSubtitle_RegisterFont(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t MovieSubtitle_RegisterFont(uint32_t * out, uint32_t movie, uint32_t args)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint8_t ** uPtrPtr3;
-  uint8_t * stackPtrArr_418 [6];
-  uint8_t stackArr_400 [1024];
+  uint32_t argInt;
+  int32_t intValue2;
+  uint8_t ** uintPtrPtr3;
+  uint8_t * stackPtrArray_418 [6];
+  uint8_t stackBytes_400 [1024];
 
-  uVal1 = Script_GetArgInt(arg3,0);
-  Script_GetArgString(arg3,1,stackArr_400,0x400);
-  Movie_SetFont(arg2,uVal1,stackArr_400);
-  stackPtrArr_418[0] = (uint8_t *)0x2;
-  stackPtrArr_418[2] = (uint8_t *)0x0;
-  stackPtrArr_418[3] = (uint8_t *)0x40000000;
-  stackPtrArr_418[4] = &globalData_00567c74;
-  uPtrPtr3 = stackPtrArr_418;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *arg1 = *uPtrPtr3;
-    uPtrPtr3 = uPtrPtr3 + 1;
-    arg1 = arg1 + 1;
+  argInt = Script_GetArgInt(args,0);
+  Script_GetArgString(args,1,stackBytes_400,0x400);
+  Movie_SetFont(movie,argInt,stackBytes_400);
+  stackPtrArray_418[0] = ((uint8_t *)igi_ptr((uintptr_t)(0x2)));
+  stackPtrArray_418[2] = (uint8_t *)0x0;
+  stackPtrArray_418[3] = ((uint8_t *)igi_ptr((uintptr_t)(0x40000000)));
+  stackPtrArray_418[4] = &globalData_00567c74;
+  uintPtrPtr3 = stackPtrArray_418;
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *out = *uintPtrPtr3;
+    uintPtrPtr3 = uintPtrPtr3 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

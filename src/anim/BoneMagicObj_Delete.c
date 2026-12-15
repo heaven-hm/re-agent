@@ -3,7 +3,7 @@
  *
  * Name      : BoneMagicObj_Delete
  * Module    : anim
- * Signature : uint32_t BoneMagicObj_Delete(uint32_t arg1)
+ * Signature : uint32_t BoneMagicObj_Delete(uint32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "anim.h"
 
-uint32_t BoneMagicObj_Delete(uint32_t arg1)
+uint32_t BoneMagicObj_Delete(uint32_t object)
 {
-  BoneDynCubeObj_Deinit(arg1);
-  DynCube_Remove(globalData_00a44344,arg1);
-  return;
+  BoneDynCubeObj_Deinit(object);
+  DynCube_Remove(globalData_00a44344,object);
+  return 0;
 }

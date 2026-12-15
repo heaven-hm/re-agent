@@ -19,5 +19,5 @@ uint32_t FlashTask_Shutdown(void)
 {
   TaskType_Free(globalData_0054f7a0);
   globalData_00a845ec = 0;
-  return;
+  return 0;
 }

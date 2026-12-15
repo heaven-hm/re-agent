@@ -18,16 +18,16 @@
 uint32_t Direct3D_FreeVertexBuffers(void)
 {
   if (globalData_00bcad00 != (int32_t *)0x0) {
-    (**(CodePointer **)(*globalData_00bcad00 + 8))(globalData_00bcad00);
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad00)) + 8))(globalData_00bcad00);
     globalData_00bcad00 = (int32_t *)0x0;
   }
   if (globalData_00bcad80 != (int32_t *)0x0) {
-    (**(CodePointer **)(*globalData_00bcad80 + 8))(globalData_00bcad80);
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad80)) + 8))(globalData_00bcad80);
     globalData_00bcad80 = (int32_t *)0x0;
   }
   if (globalData_00bcad90 != (int32_t *)0x0) {
-    (**(CodePointer **)(*globalData_00bcad90 + 8))(globalData_00bcad90);
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad90)) + 8))(globalData_00bcad90);
     globalData_00bcad90 = (int32_t *)0x0;
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : AppMain_RemoveWinProcCallback
  * Module    : core
- * Signature : uint32_t AppMain_RemoveWinProcCallback(int32_t arg1)
+ * Signature : uint32_t AppMain_RemoveWinProcCallback(int32_t callback)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "core.h"
 
-uint32_t AppMain_RemoveWinProcCallback(int32_t arg1)
+uint32_t AppMain_RemoveWinProcCallback(int32_t callback)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
 
-  uPtr3 = (uint32_t *)*globalData_005c8df0;
-  uPtr2 = globalData_005c8df0;
+  uintPtr3 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_005c8df0));
+  uintPtr2 = globalData_005c8df0;
   while( true ) {
-    uPtr1 = uPtr3;
-    if (uPtr1 == (uint32_t *)0x0) {
+    uintPtr1 = uintPtr3;
+    if (uintPtr1 == (uint32_t *)0x0) {
       Error_Show(string_Unable_to_remove_WinProc_callbac_00541d98);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    if (uPtr2[2] == arg1) break;
-    uPtr3 = (uint32_t *)*uPtr1;
-    uPtr2 = uPtr1;
+    if (uintPtr2[2] == callback) break;
+    uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
+    uintPtr2 = uintPtr1;
   }
-  List_Remove(uPtr2);
-  uPtr2[2] = 0;
-  return;
+  List_Remove(uintPtr2);
+  uintPtr2[2] = 0;
+  return 0;
 }

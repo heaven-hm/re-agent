@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Expand
  * Module    : script
- * Signature : uint32_t Regex_Expand(uint8_t *arg1, char *arg2)
+ * Signature : uint32_t Regex_Expand(uint8_t * out, char * pattern)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,159 +15,159 @@
  */
 #include "script.h"
 
-uint32_t Regex_Expand(uint8_t *arg1, char *arg2)
+uint32_t Regex_Expand(uint8_t * out, char * pattern)
 {
-  char * cPtr1;
-  bool bVal2;
-  bool bVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  int32_t iVal6;
-  int32_t iVal7;
-  char cVal8;
-  uint8_t * uPtr9;
-  uint8_t * local_414;
-  int32_t local_410;
-  int32_t local_408;
-  int32_t local_404;
+  char * charPtr1;
+  bool byteValue2;
+  bool byteValue3;
+  int32_t intValue4;
+  int32_t intValue5;
+  int32_t intValue6;
+  int32_t intValue7;
+  char charValue8;
+  uint8_t * uintPtr9;
+  uint8_t * localVar_414;
+  int32_t localVar_410;
+  int32_t localVar_408;
+  int32_t localVar_404;
   int32_t aiStack_400 [256];
 
-  iVal7 = 0;
-  local_410 = 0;
-  bVal2 = true;
-  bVal3 = false;
-  iVal4 = 0;
-  if (*arg2 == '\0') {
-    *arg1 = 0;
+  intValue7 = 0;
+  localVar_410 = 0;
+  byteValue2 = true;
+  byteValue3 = false;
+  intValue4 = 0;
+  if (*pattern == '\0') {
+    *out = 0;
     return 1;
   }
   do {
-    cVal8 = arg2[iVal7];
-    switch(cVal8) {
+    charValue8 = pattern[intValue7];
+    switch(charValue8) {
     case '(':
-      aiStack_400[local_410] = iVal4;
-      local_410 = local_410 + 1;
+      aiStack_400[localVar_410] = intValue4;
+      localVar_410 = localVar_410 + 1;
     default:
       break;
     case ')':
-      if (local_410 == 0) {
+      if (localVar_410 == 0) {
         return 0;
       }
-      local_410 = local_410 + -1;
+      localVar_410 = localVar_410 + -1;
       break;
     case '*':
       goto joined_r0x004b017e;
     case '+':
-      if (bVal2) {
+      if (byteValue2) {
         return 0;
       }
-      if (local_414 != (uint8_t *)0x0) {
-        iVal5 = iVal4 - local_404;
-        if (0 < iVal5) {
-          uPtr9 = arg1 + local_404;
-          iVal6 = iVal5;
+      if (localVar_414 != (uint8_t *)0x0) {
+        intValue5 = intValue4 - localVar_404;
+        if (0 < intValue5) {
+          uintPtr9 = out + localVar_404;
+          intValue6 = intValue5;
           do {
-            uPtr9[iVal5] = *uPtr9;
-            uPtr9 = uPtr9 + 1;
-            iVal6 = iVal6 + -1;
-          } while (iVal6 != 0);
+            uintPtr9[intValue5] = *uintPtr9;
+            uintPtr9 = uintPtr9 + 1;
+            intValue6 = intValue6 + -1;
+          } while (intValue6 != 0);
         }
-        bVal2 = true;
-        local_414 = (uint8_t *)0x0;
-        arg1[iVal4 + iVal5] = 0x2a;
-        iVal6 = iVal4 + iVal5 + 1;
-        iVal7 = iVal7 + 1;
+        byteValue2 = true;
+        localVar_414 = (uint8_t *)0x0;
+        out[intValue4 + intValue5] = 0x2a;
+        intValue6 = intValue4 + intValue5 + 1;
+        intValue7 = intValue7 + 1;
         goto label_004b008e;
       }
-      bVal2 = true;
-      if (arg2[iVal7 + -1] == ')') {
-        iVal5 = iVal4 - aiStack_400[local_410];
-        if (0 < iVal5) {
-          local_414 = arg1 + aiStack_400[local_410];
-          uPtr9 = arg1 + iVal4;
-          local_408 = iVal5;
+      byteValue2 = true;
+      if (pattern[intValue7 + -1] == ')') {
+        intValue5 = intValue4 - aiStack_400[localVar_410];
+        if (0 < intValue5) {
+          localVar_414 = out + aiStack_400[localVar_410];
+          uintPtr9 = out + intValue4;
+          localVar_408 = intValue5;
           do {
-            *uPtr9 = *local_414;
-            local_414 = local_414 + 1;
-            uPtr9 = uPtr9 + 1;
-            local_408 = local_408 + -1;
-          } while (local_408 != 0);
+            *uintPtr9 = *localVar_414;
+            localVar_414 = localVar_414 + 1;
+            uintPtr9 = uintPtr9 + 1;
+            localVar_408 = localVar_408 + -1;
+          } while (localVar_408 != 0);
         }
-        local_414 = (uint8_t *)0x0;
-        arg1[iVal4 + iVal5] = 0x2a;
-        iVal6 = iVal4 + iVal5 + 1;
-        iVal7 = iVal7 + 1;
+        localVar_414 = (uint8_t *)0x0;
+        out[intValue4 + intValue5] = 0x2a;
+        intValue6 = intValue4 + intValue5 + 1;
+        intValue7 = intValue7 + 1;
         goto label_004b008e;
       }
       goto label_004b0185;
     case '/':
     case '\\':
-      arg1[iVal4] = cVal8;
-      iVal4 = iVal4 + 1;
-      iVal7 = iVal7 + 1;
-      cVal8 = arg2[iVal7];
+      out[intValue4] = charValue8;
+      intValue4 = intValue4 + 1;
+      intValue7 = intValue7 + 1;
+      charValue8 = pattern[intValue7];
       break;
     case '?':
 joined_r0x004b017e:
-      if (bVal2) {
+      if (byteValue2) {
         return 0;
       }
 label_004b0185:
-      bVal2 = true;
-      arg1[iVal4] = cVal8;
-      iVal6 = iVal4 + 1;
-      iVal7 = iVal7 + 1;
-      local_414 = (uint8_t *)0x0;
+      byteValue2 = true;
+      out[intValue4] = charValue8;
+      intValue6 = intValue4 + 1;
+      intValue7 = intValue7 + 1;
+      localVar_414 = (uint8_t *)0x0;
       goto label_004b008e;
     case '[':
-      iVal5 = iVal4;
-      while (cVal8 != ']') {
-        if (cVal8 == '\0') {
+      intValue5 = intValue4;
+      while (charValue8 != ']') {
+        if (charValue8 == '\0') {
           return 0;
         }
-        if ((cVal8 == '/') || (cVal8 == '\\')) {
-          arg1[iVal5] = cVal8;
-          iVal5 = iVal5 + 1;
-          iVal7 = iVal7 + 1;
+        if ((charValue8 == '/') || (charValue8 == '\\')) {
+          out[intValue5] = charValue8;
+          intValue5 = intValue5 + 1;
+          intValue7 = intValue7 + 1;
         }
-        cPtr1 = arg2 + iVal7;
-        iVal7 = iVal7 + 1;
-        arg1[iVal5] = *cPtr1;
-        iVal5 = iVal5 + 1;
-        cVal8 = arg2[iVal7];
+        charPtr1 = pattern + intValue7;
+        intValue7 = intValue7 + 1;
+        out[intValue5] = *charPtr1;
+        intValue5 = intValue5 + 1;
+        charValue8 = pattern[intValue7];
       }
-      iVal6 = iVal5 + 1;
-      local_414 = (uint8_t *)0x1;
-      cPtr1 = arg2 + iVal7;
-      iVal7 = iVal7 + 1;
-      arg1[iVal5] = *cPtr1;
-      bVal2 = false;
-      local_404 = iVal4;
+      intValue6 = intValue5 + 1;
+      localVar_414 = ((uint8_t *)igi_ptr((uintptr_t)(0x1)));
+      charPtr1 = pattern + intValue7;
+      intValue7 = intValue7 + 1;
+      out[intValue5] = *charPtr1;
+      byteValue2 = false;
+      localVar_404 = intValue4;
       goto label_004b008e;
     case '{':
-      if (local_410 != 0) {
+      if (localVar_410 != 0) {
         return 0;
       }
-      if (bVal3) {
+      if (byteValue3) {
         return 0;
       }
-      bVal3 = true;
+      byteValue3 = true;
       break;
     case '}':
-      if (!bVal3) {
+      if (!byteValue3) {
         return 0;
       }
-      bVal3 = false;
+      byteValue3 = false;
     }
-    local_414 = (uint8_t *)0x0;
-    bVal2 = false;
-    arg1[iVal4] = cVal8;
-    iVal6 = iVal4 + 1;
-    iVal7 = iVal7 + 1;
+    localVar_414 = (uint8_t *)0x0;
+    byteValue2 = false;
+    out[intValue4] = charValue8;
+    intValue6 = intValue4 + 1;
+    intValue7 = intValue7 + 1;
 label_004b008e:
-    iVal4 = iVal6;
-    if (arg2[iVal7] == '\0') {
-      arg1[iVal6] = 0;
+    intValue4 = intValue6;
+    if (pattern[intValue7] == '\0') {
+      out[intValue6] = 0;
       return 1;
     }
   } while( true );

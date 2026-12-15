@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponComputerEnter
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponComputerEnter(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_WeaponComputerEnter(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponComputerEnter(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_WeaponComputerEnter(int32_t stateMachine, int32_t human)
 {
-  CodePointer * cPtr1;
+  CodePointer * charPtr1;
 
-  *(uint32_t *)(arg2 + 0x2f8) = *(uint32_t *)(arg2 + 0x2fc);
-  *(uint32_t *)(arg2 + 0x2fc) = 0x2d;
-  cPtr1 = *(CodePointer **)(*(int32_t *)(arg2 + 0x2f0) + 0xb4);
-  *(CodePointer **)(arg2 + 0x300) = cPtr1;
-  (*cPtr1)(arg2 + 0x2ec,arg2);
-  *(uint8_t *)(arg2 + 0x4d0) = 0;
-  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_WeaponComputerRun;
-  return;
+  *(uint32_t *)(human + 0x2f8) = *(uint32_t *)(human + 0x2fc);
+  *(uint32_t *)(human + 0x2fc) = 0x2d;
+  charPtr1 = *(CodePointer **)(*(int32_t *)(human + 0x2f0) + 0xb4);
+  *(CodePointer **)(human + 0x300) = charPtr1;
+  (*charPtr1)(human + 0x2ec,human);
+  *(uint8_t *)(human + 0x4d0) = 0;
+  *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponComputerRun;
+  return 0;
 }

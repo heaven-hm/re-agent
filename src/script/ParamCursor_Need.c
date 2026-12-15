@@ -3,7 +3,7 @@
  *
  * Name      : ParamCursor_Need
  * Module    : script
- * Signature : uint32_t ParamCursor_Need(int32_t *arg1, int32_t arg2)
+ * Signature : uint32_t ParamCursor_Need(int32_t * count, int32_t count2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "script.h"
 
-uint32_t ParamCursor_Need(int32_t *arg1, int32_t arg2)
+uint32_t ParamCursor_Need(int32_t * count, int32_t count2)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
+  int32_t intValue1;
+  int32_t arg;
+  int32_t intValue3;
 
-  iVal3 = 0;
-  iVal1 = *arg1;
-  if (0 < arg2) {
+  intValue3 = 0;
+  intValue1 = *count;
+  if (0 < count2) {
     do {
-      iVal2 = Script_HasArg(arg1[1],iVal3 + iVal1);
-      if (iVal2 == 0) {
-        Error_Show(string_Too_few_parameters_in_line_d_of_0054e03c,arg1[3],arg1[2]);
+      arg = Script_HasArg(count[1],intValue3 + intValue1);
+      if (arg == 0) {
+        Error_Show(string_Too_few_parameters_in_line_d_of_0054e03c,count[3],count[2]);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
-      iVal3 = iVal3 + 1;
-    } while (iVal3 < arg2);
+      intValue3 = intValue3 + 1;
+    } while (intValue3 < count2);
   }
-  return;
+  return 0;
 }

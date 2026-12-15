@@ -3,7 +3,7 @@
  *
  * Name      : Sprite3D_Draw
  * Module    : render
- * Signature : uint32_t Sprite3D_Draw(double arg1)
+ * Signature : uint32_t Sprite3D_Draw(double text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "render.h"
 
-uint32_t Sprite3D_Draw(double arg1)
+uint32_t Sprite3D_Draw(double text)
 {
-  float fVal1;
-  uint32_t uVal2;
-  float stackF_18;
-  float stackF_14;
-  float stackF_10;
-  float stackF_c;
-  uint32_t stackU_8;
-  uint32_t stackU_4;
+  float floatValue1;
+  uint32_t uintValue2;
+  float stackFloat_18;
+  float stackFloat_14;
+  float stackFloat_10;
+  float stackFloat_c;
+  uint32_t stackUint_8;
+  uint32_t stackUint_4;
 
-  fVal1 = arg1;
-  stackU_8 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x68));
-  stackU_4 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x6c));
-  TransContext_Project(&stackF_18,&arg1,(int32_t)arg1 + 0x20);
-  if (0.0 < arg1) {
-    TransContext_ScaleSize(&stackF_10,&stackU_8,arg1);
-    uVal2 = Float_Log2(arg1);
-    QVertex_DrawQuad(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x80)),stackF_18 - stackF_10,stackF_14 - stackF_c,
-                     stackF_10 + stackF_18,stackF_14 - stackF_c,stackF_18 - stackF_10,
-                     stackF_c + stackF_14,stackF_10 + stackF_18,stackF_c + stackF_14,0x437f0000,
-                     0x437f0000,0x437f0000,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x7c)),
-                     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal1 + 0x84)),uVal2);
+  floatValue1 = text;
+  stackUint_8 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)text + 0x68));
+  stackUint_4 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)text + 0x6c));
+  TransContext_Project(&stackFloat_18,&text,(int32_t)text + 0x20);
+  if (0.0 < text) {
+    TransContext_ScaleSize(&stackFloat_10,&stackUint_8,text);
+    uintValue2 = Float_Log2(text);
+    QVertex_DrawQuad(*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x80)),stackFloat_18 - stackFloat_10,stackFloat_14 - stackFloat_c,
+                     stackFloat_10 + stackFloat_18,stackFloat_14 - stackFloat_c,stackFloat_18 - stackFloat_10,
+                     stackFloat_c + stackFloat_14,stackFloat_10 + stackFloat_18,stackFloat_c + stackFloat_14,0x437f0000,
+                     0x437f0000,0x437f0000,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x7c)),
+                     *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue1 + 0x84)),uintValue2);
   }
-  return;
+  return 0;
 }

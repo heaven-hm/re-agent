@@ -18,7 +18,7 @@ uint32_t DeathZone_Create();
 uint8_t DeathZone_GetEvent();
 uint32_t DeathZone_Move();
 uint32_t DeathZone_Open();
-uint32_t DeathZone_Setup();
+uint32_t DeathZone_Run();
 
 #ifdef __cplusplus
 }

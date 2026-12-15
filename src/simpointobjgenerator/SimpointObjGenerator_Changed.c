@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObjGenerator_Changed
  * Module    : simpointobjgenerator
- * Signature : uint32_t SimpointObjGenerator_Changed(int32_t arg1)
+ * Signature : uint32_t SimpointObjGenerator_Changed(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,48 +15,48 @@
  */
 #include "simpointobjgenerator.h"
 
-uint32_t SimpointObjGenerator_Changed(int32_t arg1)
+uint32_t SimpointObjGenerator_Changed(int32_t group)
 {
-  char * cPtr1;
-  char cVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  char * cPtr6;
-  char * cPtr7;
+  char * charPtr1;
+  char charValue2;
+  int32_t find;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
+  char * charPtr6;
+  char * charPtr7;
   char acStack_100 [128];
-  uint8_t stackArr_80 [128];
+  uint8_t stackBytes_80 [128];
 
-  cPtr1 = (char *)(arg1 + 0xf4);
-  iVal3 = VirModel_Find(cPtr1);
-  if (((iVal3 == 0) && (cPtr1 != (char *)0x0)) && (*(char *)(arg1 + 0xf5) != '*')) {
-    Game_DataSymbolLoad(stackArr_80,string_Model_s_not_available_0053bcac,cPtr1);
-    uVal4 = 0xffffffff;
-    cPtr6 = cPtr1;
+  charPtr1 = (char *)(group + 0xf4);
+  find = VirModel_Find(charPtr1);
+  if (((find == 0) && (charPtr1 != (char *)0x0)) && (*(char *)(group + 0xf5) != '*')) {
+    Game_DataSymbolLoad(stackBytes_80,string_Model_s_not_available_0053bcac,charPtr1);
+    uintValue4 = 0xffffffff;
+    charPtr6 = charPtr1;
     do {
-      cPtr7 = cPtr6;
-      if (uVal4 == 0) break;
-      uVal4 = uVal4 - 1;
-      cPtr7 = cPtr6 + 1;
-      cVal2 = *cPtr6;
-      cPtr6 = cPtr7;
-    } while (cVal2 != '\0');
-    uVal4 = ~uVal4;
-    cPtr6 = cPtr7 + -uVal4;
-    cPtr7 = acStack_100;
-    for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-      *(uint32_t *)cPtr7 = *(uint32_t *)cPtr6;
-      cPtr6 = cPtr6 + 4;
-      cPtr7 = cPtr7 + 4;
+      charPtr7 = charPtr6;
+      if (uintValue4 == 0) break;
+      uintValue4 = uintValue4 - 1;
+      charPtr7 = charPtr6 + 1;
+      charValue2 = *charPtr6;
+      charPtr6 = charPtr7;
+    } while (charValue2 != '\0');
+    uintValue4 = ~uintValue4;
+    charPtr6 = charPtr7 + -uintValue4;
+    charPtr7 = acStack_100;
+    for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+      *(uint32_t *)charPtr7 = *(uint32_t *)charPtr6;
+      charPtr6 = charPtr6 + 4;
+      charPtr7 = charPtr7 + 4;
     }
-    for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-      *cPtr7 = *cPtr6;
-      cPtr6 = cPtr6 + 1;
-      cPtr7 = cPtr7 + 1;
+    for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+      *charPtr7 = *charPtr6;
+      charPtr6 = charPtr6 + 1;
+      charPtr7 = charPtr7 + 1;
     }
-    Game_DataSymbolLoad(cPtr1,string_s_0053bca0,acStack_100);
+    Game_DataSymbolLoad(charPtr1,string_s_0053bca0,acStack_100);
   }
-  RigidDynCubeObj_SetModel(arg1,iVal3);
-  *(uint32_t *)(arg1 + 0xf0) = 0;
-  return;
+  RigidDynCubeObj_SetModel(group,find);
+  *(uint32_t *)(group + 0xf0) = 0;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Create
  * Module    : physics
- * Signature : uint32_t MoveRigidObj_Create(int32_t arg1)
+ * Signature : uint32_t MoveRigidObj_Create(int32_t task)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,79 +15,79 @@
  */
 #include "physics.h"
 
-uint32_t MoveRigidObj_Create(int32_t arg1)
+uint32_t MoveRigidObj_Create(int32_t task)
 {
-  float fVal1;
-  uint32_t uVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
-  int32_t iVal5;
-  long double fVal6;
-  uint32_t local_20;
-  uint32_t local_1c;
-  uint32_t local_18;
-  uint32_t local_14;
-  uint32_t local_10;
-  uint32_t local_c;
+  float floatValue1;
+  uint32_t uintValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
+  int32_t intValue5;
+  long double radius;
+  uint32_t localVar_20;
+  uint32_t localVar_1c;
+  uint32_t localVar_18;
+  uint32_t localVar_14;
+  uint32_t localVar_10;
+  uint32_t localVar_c;
 
-  *(uint32_t *)(arg1 + 0x1a8) = 0;
-  local_20 = 0;
-  local_1c = 0;
-  local_18 = 0;
-  local_14 = 0;
-  local_10 = 0;
-  local_c = 0;
-  *(uint32_t *)(arg1 + 0x1ac) = 0xbff00000;
-  uVal2 = MagicObjContainer_New(0,arg1);
-  *(uint32_t *)(arg1 + 0xe8) = uVal2;
-  *(uint8_t *)(arg1 + 0x180) = 0;
-  VarString_Init(arg1 + 0x1b4);
-  RigidDynCubeObj_Init(globalData_00a44344,arg1,0);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  *(uint32_t *)(task + 0x1a8) = 0;
+  localVar_20 = 0;
+  localVar_1c = 0;
+  localVar_18 = 0;
+  localVar_14 = 0;
+  localVar_10 = 0;
+  localVar_c = 0;
+  *(uint32_t *)(task + 0x1ac) = 0xbff00000;
+  uintValue2 = MagicObjContainer_New(0,task);
+  *(uint32_t *)(task + 0xe8) = uintValue2;
+  *(uint8_t *)(task + 0x180) = 0;
+  VarString_Init(task + 0x1b4);
+  RigidDynCubeObj_Init(globalData_00a44344,task,0);
+  if (*(float *)(task + 0x9c) <= *(float *)(task + 0xa0)) {
+    floatValue1 = *(float *)(task + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(task + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(task + 0x98) <= floatValue1) {
+    if (*(float *)(task + 0x9c) <= *(float *)(task + 0xa0)) {
+      floatValue1 = *(float *)(task + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(task + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(task + 0x98);
   }
-  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),2);
-  DynCube_Add(globalData_00a44344,arg1,&local_20,(float)(fVal6 * (long double)fVal1));
-  uPtr4 = (uint32_t *)(arg1 + 0x158);
-  uPtr3 = (uint32_t *)(arg1 + 0xf8);
-  iVal5 = 2;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(task + 0x6c),2);
+  DynCube_Add(globalData_00a44344,task,&localVar_20,(float)(radius * (long double)floatValue1));
+  uintPtr4 = (uint32_t *)(task + 0x158);
+  uintPtr3 = (uint32_t *)(task + 0xf8);
+  intValue5 = 2;
   do {
-    uPtr3[-2] = 0;
-    uPtr3[-1] = 0;
-    *uPtr3 = 0;
-    uPtr3[1] = 0;
-    uPtr3[2] = 0;
-    uPtr3[3] = 0;
-    uPtr4[-2] = 0;
-    *uPtr4 = 0;
-    uPtr4[2] = 0;
-    uPtr3[10] = 0;
-    uPtr3[0xb] = 0;
-    uPtr3[0xc] = 0;
-    uPtr3[0xd] = 0;
-    uPtr3[0xe] = 0;
-    uPtr3[0xf] = 0;
-    uPtr4[4] = 0xbf800000;
-    uPtr4[6] = 0xbf800000;
-    uPtr4[8] = 0xbf800000;
-    uPtr4 = uPtr4 + 1;
-    uPtr3 = uPtr3 + 6;
-    iVal5 = iVal5 + -1;
-  } while (iVal5 != 0);
-  *(uint8_t *)(arg1 + 0x204) = 0;
-  return;
+    uintPtr3[-2] = 0;
+    uintPtr3[-1] = 0;
+    *uintPtr3 = 0;
+    uintPtr3[1] = 0;
+    uintPtr3[2] = 0;
+    uintPtr3[3] = 0;
+    uintPtr4[-2] = 0;
+    *uintPtr4 = 0;
+    uintPtr4[2] = 0;
+    uintPtr3[10] = 0;
+    uintPtr3[0xb] = 0;
+    uintPtr3[0xc] = 0;
+    uintPtr3[0xd] = 0;
+    uintPtr3[0xe] = 0;
+    uintPtr3[0xf] = 0;
+    uintPtr4[4] = 0xbf800000;
+    uintPtr4[6] = 0xbf800000;
+    uintPtr4[8] = 0xbf800000;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr3 = uintPtr3 + 6;
+    intValue5 = intValue5 + -1;
+  } while (intValue5 != 0);
+  *(uint8_t *)(task + 0x204) = 0;
+  return 0;
 }

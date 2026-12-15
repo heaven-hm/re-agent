@@ -36,8 +36,6 @@ uint32_t Coll_SendEvent();
 uint32_t Coll_SendEventAll();
 uint32_t Coll_VerticalHit();
 uint32_t Contact_Classify();
-uint32_t * DynObj_Johan();
-uint32_t DynObj_LinkDynamicCube();
 uint32_t DynObj_ParseConfigFile();
 int32_t MoveItem_GetPos();
 uint32_t MoveRigidObj_Activate();
@@ -73,6 +71,7 @@ uint32_t PhysicsObjType_ParseConfigFile();
 uint32_t PhysicsObj_CheckContacts();
 uint32_t PhysicsObj_Close();
 uint32_t PhysicsObj_Collide();
+uint32_t PhysicsObj_CollideContacts();
 uint32_t PhysicsObj_ContactFriction();
 uint32_t PhysicsObj_ContactImpulse();
 uint32_t PhysicsObj_CreateHandler();
@@ -89,8 +88,6 @@ uint32_t PhysicsObj_IsResting();
 uint32_t PhysicsObj_Open();
 uint32_t PhysicsObj_RunHandler();
 uint32_t PhysicsObj_SetPhysType();
-int32_t Physics_CouldnTGetSurfaceDes();
-uint32_t Physics_CouldnTGetSurfacedes();
 
 #ifdef __cplusplus
 }

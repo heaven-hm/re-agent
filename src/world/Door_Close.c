@@ -21,5 +21,5 @@ uint32_t Door_Close(void)
 
   QTaskList_Free(globalData_0057c1e8);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057c1c0) & 0xFFFFULL))));
-  return;
+  return 0;
 }

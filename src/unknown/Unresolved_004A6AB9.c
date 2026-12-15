@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A6AB9
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A6AB9(uint32_t arg1)
+ * Signature : uint32_t Unresolved_004A6AB9(uint32_t param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A6AB9(uint32_t arg1)
+uint32_t Unresolved_004A6AB9(uint32_t param1)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t intValue2;
   HANDLE hObject;
   BOOL BVar3;
   DWORD DVar4;
-  int32_t iVal5;
+  int32_t intValue5;
 
-  if (globalData_00c32540 <= arg1) {
+  if (globalData_00c32540 <= param1) {
     globalData_00936068 = 0;
     _globalData_00936064 = 9;
     return 0xffffffff;
   }
-  iVal5 = (arg1 & 0x1f) * 8;
-  if ((*(uint8_t *)((&globalData_00c32440)[(int32_t)arg1 >> 5] + 4 + iVal5) & 1) == 0) {
+  intValue5 = (param1 & 0x1f) * 8;
+  if ((*(uint8_t *)((&globalData_00c32440)[(int32_t)param1 >> 5] + 4 + intValue5) & 1) == 0) {
     _globalData_00936064 = 9;
     globalData_00936068 = 0;
     return 0xffffffff;
   }
-  iVal1 = Unresolved_004ABE33(arg1);
-  if (iVal1 != -1) {
-    if ((arg1 == 1) || (arg1 == 2)) {
-      iVal1 = Unresolved_004ABE33(2);
-      iVal2 = Unresolved_004ABE33(1);
-      if (iVal2 == iVal1) goto label_004a6b32;
+  intValue1 = Unresolved_004ABE33(param1);
+  if (intValue1 != -1) {
+    if ((param1 == 1) || (param1 == 2)) {
+      intValue1 = Unresolved_004ABE33(2);
+      intValue2 = Unresolved_004ABE33(1);
+      if (intValue2 == intValue1) goto label_004a6b32;
     }
-    hObject = (HANDLE)Unresolved_004ABE33(arg1);
+    hObject = (HANDLE)Unresolved_004ABE33(param1);
     BVar3 = CloseHandle(hObject);
     if (BVar3 == 0) {
       DVar4 = GetLastError();
@@ -52,11 +52,11 @@ uint32_t Unresolved_004A6AB9(uint32_t arg1)
 label_004a6b32:
   DVar4 = 0;
 label_004a6b34:
-  Unresolved_004ABDB9(arg1);
-  *(uint8_t *)((&globalData_00c32440)[(int32_t)arg1 >> 5] + 4 + iVal5) = 0;
+  Unresolved_004ABDB9(param1);
+  *(uint8_t *)((&globalData_00c32440)[(int32_t)param1 >> 5] + 4 + intValue5) = 0;
   if (DVar4 == 0) {
     return 0;
   }
-  Unresolved_004ABC46(DVar4);
+  Crt_DosMapError(DVar4);
   return 0xffffffff;
 }

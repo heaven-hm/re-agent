@@ -3,7 +3,7 @@
  *
  * Name      : GraphNode_HasCriteria
  * Module    : graphnode
- * Signature : bool GraphNode_HasCriteria(int32_t arg1, uint32_t arg2)
+ * Signature : bool GraphNode_HasCriteria(int32_t node, uint32_t mask)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "graphnode.h"
 
-bool GraphNode_HasCriteria(int32_t arg1, uint32_t arg2)
+bool GraphNode_HasCriteria(int32_t node, uint32_t mask)
 {
-  return (*(uint32_t *)(arg1 + 0x30) & arg2) != 0;
+  return (*(uint32_t *)(node + 0x30) & mask) != 0;
 }

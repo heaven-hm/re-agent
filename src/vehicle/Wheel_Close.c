@@ -18,5 +18,5 @@
 uint32_t Wheel_Close(void)
 {
   TaskType_Free(globalData_0057bd30);
-  return;
+  return 0;
 }

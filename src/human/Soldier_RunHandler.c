@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_RunHandler
  * Module    : human
- * Signature : uint32_t Soldier_RunHandler(int32_t arg1)
+ * Signature : uint32_t Soldier_RunHandler(int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "human.h"
 
-uint32_t Soldier_RunHandler(int32_t arg1)
+uint32_t Soldier_RunHandler(int32_t human)
 {
-  uint32_t uVal1;
+  uint32_t type;
 
-  switch(igi_float_bits(*(uint32_t *)(*(int32_t *)(arg1 + 0x800) + 0x3d38))) {
+  switch(igi_float_bits(*(uint32_t *)(*(int32_t *)(human + 0x800) + 0x3d38))) {
   case 1084227584u:
-    *(uint8_t **)(arg1 + 0x338) = &globalData_0053ef70;
+    *(uint8_t **)(human + 0x338) = &globalData_0053ef70;
     break;
   case 1086324736u:
-    *(uint8_t **)(arg1 + 0x338) = &globalData_0053f0a0;
+    *(uint8_t **)(human + 0x338) = &globalData_0053f0a0;
     break;
   default:
-    *(uint8_t **)(arg1 + 0x338) = &globalData_0053ed10;
+    *(uint8_t **)(human + 0x338) = &globalData_0053ed10;
     break;
   case 0x17:
   case 0x18:
@@ -35,9 +35,9 @@ uint32_t Soldier_RunHandler(int32_t arg1)
   case 0x1a:
   case 0x1b:
   case 0x1c:
-    *(uint8_t **)(arg1 + 0x338) = &globalData_0053ee40;
+    *(uint8_t **)(human + 0x338) = &globalData_0053ee40;
   }
-  uVal1 = Human_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (uVal1 & 0xffff) * 4))(arg1);
-  return;
+  type = Human_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(human);
+  return 0;
 }

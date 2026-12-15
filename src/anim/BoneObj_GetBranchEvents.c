@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_GetBranchEvents
  * Module    : anim
- * Signature : uint32_t BoneObj_GetBranchEvents(uint32_t arg1, uint32_t arg2, uint32_t arg3, int32_t *arg4)
+ * Signature : uint32_t BoneObj_GetBranchEvents(uint32_t eventId, uint32_t num, uint32_t bone, int32_t * barrel)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_GetBranchEvents(uint32_t arg1, uint32_t arg2, uint32_t arg3, int32_t *arg4)
+uint32_t BoneObj_GetBranchEvents(uint32_t eventId, uint32_t num, uint32_t bone, int32_t * barrel)
 {
-  CodePointer * cPtr1;
-  uint32_t uVal2;
+  CodePointer * charPtr1;
+  uint32_t nodeEvents;
 
-  if (*arg4 != 1) {
-    if (*arg4 == 0) {
-      uVal2 = BoneObj_GetNodeEvents(arg1,arg2,arg3,arg4[1]);
-      return uVal2;
+  if (*barrel != 1) {
+    if (*barrel == 0) {
+      nodeEvents = BoneObj_GetNodeEvents(eventId,num,bone,barrel[1]);
+      return nodeEvents;
     }
     Error_Show(string_BlendBranch_to_illegal_target_00548550);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  cPtr1 = *(CodePointer **)(arg4[1] + 8);
-  if (cPtr1 == (CodePointer *)0x0) {
-    return arg2;
+  charPtr1 = *(CodePointer **)(barrel[1] + 8);
+  if (charPtr1 == (CodePointer *)0x0) {
+    return num;
   }
-  uVal2 = (*cPtr1)(arg1,arg2,arg3,*(uint32_t *)(arg4[1] + 0x10));
-  return uVal2;
+  nodeEvents = (*charPtr1)(eventId,num,bone,*(uint32_t *)(barrel[1] + 0x10));
+  return nodeEvents;
 }

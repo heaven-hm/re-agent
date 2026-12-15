@@ -18,5 +18,5 @@
 uint32_t Dragunov_Close(void)
 {
   TaskType_Free(globalData_005be358);
-  return;
+  return 0;
 }

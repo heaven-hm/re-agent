@@ -5,7 +5,7 @@
  * Module    : anim
  * Signature : uint32_t SplineObjSegment_GrowRadius(void)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,73 +17,73 @@
 
 uint32_t SplineObjSegment_GrowRadius(void)
 {
-  int32_t iVal1;
-  float fVal2;
-  uint16_t uVal3;
-  int32_t iVal4;
-  float * fPtr5;
-  float * fPtr6;
+  int32_t intValue1;
+  float floatValue2;
+  uint16_t uintValue3;
+  int32_t intValue4;
+  float * floatPtr5;
+  float * floatPtr6;
   int32_t * ptrVal7;
-  int32_t iVal8;
-  uint32_t * uPtr9;
-  uint32_t uVal10;
-  int32_t iVal11;
-  int32_t iVal12;
-  int32_t local_c [3];
+  int32_t intValue8;
+  uint32_t * uintPtr9;
+  uint32_t uintValue10;
+  int32_t entryOffset;
+  int32_t intValue12;
+  int32_t localVar_c [3];
 
-  iVal4 = (&globalData_00a5e374)[globalData_00a5e400];
-  *(uint32_t *)(iVal4 + 0xc) = 0;
+  intValue4 = (&globalData_00a5e374)[globalData_00a5e400];
+  *(uint32_t *)(intValue4 + 0xc) = 0;
   globalData_00a5e400 = globalData_00a5e400 + 1;
-  if (*(uint16_t *)(iVal4 + 0x14) != 0) {
-    iVal11 = *globalData_00a5e3f0 + (uint32_t)*(uint16_t *)(iVal4 + 0x14) * 0x18;
-    (&globalData_00a5e374)[globalData_00a5e400] = iVal11;
+  if (*(uint16_t *)(intValue4 + 0x14) != 0) {
+    entryOffset = (*(uint32_t *)igi_ptr((uintptr_t)globalData_00a5e3f0)) + (uint32_t)*(uint16_t *)(intValue4 + 0x14) * 0x18;
+    (&globalData_00a5e374)[globalData_00a5e400] = entryOffset;
     ((uint32_t (*)())SplineObjSegment_GrowRadius)();
-    uVal3 = *(uint16_t *)(iVal11 + 0x16);
-    while (uVal3 != 0) {
-      iVal11 = *globalData_00a5e3f0 + (uint32_t)uVal3 * 0x18;
-      (&globalData_00a5e374)[globalData_00a5e400] = iVal11;
+    uintValue3 = *(uint16_t *)(entryOffset + 0x16);
+    while (uintValue3 != 0) {
+      entryOffset = (*(uint32_t *)igi_ptr((uintptr_t)globalData_00a5e3f0)) + (uint32_t)uintValue3 * 0x18;
+      (&globalData_00a5e374)[globalData_00a5e400] = entryOffset;
       ((uint32_t (*)())SplineObjSegment_GrowRadius)();
-      uVal3 = *(uint16_t *)(iVal11 + 0x16);
+      uintValue3 = *(uint16_t *)(entryOffset + 0x16);
     }
   }
-  iVal11 = globalData_00a5e400;
-  if ((*(uint16_t *)(iVal4 + 0x12) != 0) &&
-     (uVal10 = (uint32_t)*(uint16_t *)(iVal4 + 0x10), uVal10 < *(uint16_t *)(iVal4 + 0x12) + uVal10)) {
-    iVal8 = globalData_00a5e3ec;
+  entryOffset = globalData_00a5e400;
+  if ((*(uint16_t *)(intValue4 + 0x12) != 0) &&
+     (uintValue10 = (uint32_t)*(uint16_t *)(intValue4 + 0x10), uintValue10 < *(uint16_t *)(intValue4 + 0x12) + uintValue10)) {
+    intValue8 = globalData_00a5e3ec;
     do {
-      iVal12 = 0;
-      iVal1 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e3f8 + 0x10)) + uVal10 * 8;
-      local_c[0] = iVal8 + (uint32_t)*(uint16_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00a5e3f8 + 0x10) + uVal10 * 8)) * 0xc;
-      local_c[1] = iVal8 + (uint32_t)*(uint16_t *)(iVal1 + 2) * 0xc;
-      local_c[2] = iVal8 + (uint32_t)*(uint16_t *)(iVal1 + 4) * 0xc;
-      if (0 < iVal11) {
-        uPtr9 = &globalData_00a5e374;
+      intValue12 = 0;
+      intValue1 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e3f8 + 0x10)) + uintValue10 * 8;
+      localVar_c[0] = intValue8 + (uint32_t)*(uint16_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00a5e3f8 + 0x10) + uintValue10 * 8)) * 0xc;
+      localVar_c[1] = intValue8 + (uint32_t)*(uint16_t *)(intValue1 + 2) * 0xc;
+      localVar_c[2] = intValue8 + (uint32_t)*(uint16_t *)(intValue1 + 4) * 0xc;
+      if (0 < entryOffset) {
+        uintPtr9 = &globalData_00a5e374;
         do {
-          fPtr5 = (float *)*uPtr9;
-          ptrVal7 = local_c;
-          iVal11 = 3;
+          floatPtr5 = (float *)*uintPtr9;
+          ptrVal7 = localVar_c;
+          entryOffset = 3;
           do {
-            fPtr6 = (float *)*ptrVal7;
-            fVal2 = SQRT((fPtr6[2] - fPtr5[2]) * (fPtr6[2] - fPtr5[2]) +
-                         (fPtr6[1] - fPtr5[1]) * (fPtr6[1] - fPtr5[1]) +
-                         (*fPtr6 - *fPtr5) * (*fPtr6 - *fPtr5));
-            if (fVal2 < fPtr5[3]) {
-              fVal2 = fPtr5[3];
+            floatPtr6 = (float *)*ptrVal7;
+            floatValue2 = SQRT((floatPtr6[2] - floatPtr5[2]) * (floatPtr6[2] - floatPtr5[2]) +
+                         (floatPtr6[1] - floatPtr5[1]) * (floatPtr6[1] - floatPtr5[1]) +
+                         (*floatPtr6 - *floatPtr5) * (*floatPtr6 - *floatPtr5));
+            if (floatValue2 < floatPtr5[3]) {
+              floatValue2 = floatPtr5[3];
             }
-            fPtr5[3] = fVal2;
+            floatPtr5[3] = floatValue2;
             ptrVal7 = ptrVal7 + 1;
-            iVal11 = iVal11 + -1;
-          } while (iVal11 != 0);
-          iVal12 = iVal12 + 1;
-          uPtr9 = uPtr9 + 1;
-        } while (iVal12 < globalData_00a5e400);
-        iVal8 = globalData_00a5e3ec;
-        iVal11 = globalData_00a5e400;
+            entryOffset = entryOffset + -1;
+          } while (entryOffset != 0);
+          intValue12 = intValue12 + 1;
+          uintPtr9 = uintPtr9 + 1;
+        } while (intValue12 < globalData_00a5e400);
+        intValue8 = globalData_00a5e3ec;
+        entryOffset = globalData_00a5e400;
       }
-      uVal10 = uVal10 + 1;
-    } while ((int32_t)uVal10 < (int32_t)((uint32_t)*(uint16_t *)(iVal4 + 0x12) + (uint32_t)*(uint16_t *)(iVal4 + 0x10)))
+      uintValue10 = uintValue10 + 1;
+    } while ((int32_t)uintValue10 < (int32_t)((uint32_t)*(uint16_t *)(intValue4 + 0x12) + (uint32_t)*(uint16_t *)(intValue4 + 0x10)))
     ;
   }
-  globalData_00a5e400 = iVal11 + -1;
-  return;
+  globalData_00a5e400 = entryOffset + -1;
+  return 0;
 }

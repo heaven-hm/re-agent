@@ -3,7 +3,7 @@
  *
  * Name      : DefineHumanPlayerAmmoLimit
  * Module    : script
- * Signature : uint32_t DefineHumanPlayerAmmoLimit(uint32_t *arg1, uint32_t arg2, int32_t *arg3)
+ * Signature : uint32_t DefineHumanPlayerAmmoLimit(uint32_t * resultOut, uint32_t unused, int32_t * args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,40 +15,40 @@
  */
 #include "script.h"
 
-uint32_t DefineHumanPlayerAmmoLimit(uint32_t *arg1, uint32_t arg2, int32_t *arg3)
+uint32_t DefineHumanPlayerAmmoLimit(uint32_t * resultOut, uint32_t unused, int32_t * args)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  uint8_t ** uPtrPtr6;
-  uint8_t * stackPtrArr_18 [6];
+  int32_t intValue1;
+  int32_t intValue2;
+  uint32_t argInt;
+  int32_t intValue4;
+  int32_t intValue5;
+  uint8_t ** uintPtrPtr6;
+  uint8_t * stackPtrArray_18 [6];
 
-  iVal4 = 0;
+  intValue4 = 0;
   globalData_0056df98 = 0;
-  if (0 < *arg3) {
+  if (0 < *args) {
     do {
-      iVal2 = globalData_0056df98;
-      iVal1 = globalData_0056df98 * 2;
-      iVal5 = iVal4 + 1;
-      uVal3 = Script_GetArgInt(arg3,iVal4);
-      (&globalData_0056df9c)[iVal1] = uVal3;
-      iVal4 = iVal4 + 2;
-      uVal3 = Script_GetArgInt(arg3,iVal5);
-      (&globalData_0056dfa0)[iVal2 * 2] = uVal3;
+      intValue2 = globalData_0056df98;
+      intValue1 = globalData_0056df98 * 2;
+      intValue5 = intValue4 + 1;
+      argInt = Script_GetArgInt(args,intValue4);
+      (&globalData_0056df9c)[intValue1] = argInt;
+      intValue4 = intValue4 + 2;
+      argInt = Script_GetArgInt(args,intValue5);
+      (&globalData_0056dfa0)[intValue2 * 2] = argInt;
       globalData_0056df98 = globalData_0056df98 + 1;
-    } while (iVal4 < *arg3);
+    } while (intValue4 < *args);
   }
-  stackPtrArr_18[0] = (uint8_t *)0x1;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x3ff00000;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr6 = stackPtrArr_18;
-  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *arg1 = *uPtrPtr6;
-    uPtrPtr6 = uPtrPtr6 + 1;
-    arg1 = arg1 + 1;
+  stackPtrArray_18[0] = ((uint8_t *)igi_ptr((uintptr_t)(0x1)));
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = ((uint8_t *)igi_ptr((uintptr_t)(0x3ff00000)));
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr6 = stackPtrArray_18;
+  for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *resultOut = *uintPtrPtr6;
+    uintPtrPtr6 = uintPtrPtr6 + 1;
+    resultOut = resultOut + 1;
   }
-  return;
+  return 0;
 }

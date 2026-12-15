@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_MapHandler
  * Module    : terminal
- * Signature : uint32_t Terminal_MapHandler(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t Terminal_MapHandler(int32_t object, int32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "terminal.h"
 
-uint32_t Terminal_MapHandler(int32_t arg1, int32_t arg2)
+uint32_t Terminal_MapHandler(int32_t object, int32_t arg)
 {
-  float fVal1;
-  long double fVal2;
+  float floatValue1;
+  long double radius;
 
-  *(int32_t *)(arg2 + 0xc) = arg1 + 0x20;
-  *(int32_t *)(arg2 + 0x10) = arg1 + 0x70;
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  *(int32_t *)(arg + 0xc) = object + 0x20;
+  *(int32_t *)(arg + 0x10) = object + 0x70;
+  if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
+    floatValue1 = *(float *)(object + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(object + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(object + 0x98) <= floatValue1) {
+    if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
+      floatValue1 = *(float *)(object + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(object + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(object + 0x98);
   }
-  fVal2 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
-  *(float *)(arg2 + 0x14) = (float)(fVal2 * (long double)fVal1);
-  ComputerObject_DrawSprite(arg2);
-  ComputerObject_DrawMarker(arg2);
-  AI_RmS(arg2);
-  return;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(object + 0x6c));
+  *(float *)(arg + 0x14) = (float)(radius * (long double)floatValue1);
+  ComputerObject_DrawSprite(arg);
+  ComputerObject_DrawMarker(arg);
+  ComputerObject_DrawText(arg);
+  return 0;
 }

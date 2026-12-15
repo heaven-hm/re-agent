@@ -3,7 +3,7 @@
  *
  * Name      : StatusMessage_Changed
  * Module    : menu
- * Signature : uint32_t StatusMessage_Changed(int32_t arg1)
+ * Signature : uint32_t StatusMessage_Changed(int32_t param1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "menu.h"
 
-uint32_t StatusMessage_Changed(int32_t arg1)
+uint32_t StatusMessage_Changed(int32_t param1)
 {
-  VarString_Bind(arg1 + 0x60,arg1);
-  return;
+  VarString_Bind(param1 + 0x60,param1);
+  return 0;
 }

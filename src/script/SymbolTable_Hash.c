@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Hash
  * Module    : script
- * Signature : uint32_t SymbolTable_Hash(uint8_t *arg1, uint32_t arg2)
+ * Signature : uint32_t SymbolTable_Hash(uint8_t * name, uint32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "script.h"
 
-uint32_t SymbolTable_Hash(uint8_t *arg1, uint32_t arg2)
+uint32_t SymbolTable_Hash(uint8_t * name, uint32_t count)
 {
-  uint8_t bVal1;
-  uint32_t uVal2;
+  uint8_t byteValue1;
+  uint32_t uintValue2;
 
-  uVal2 = 0;
-  bVal1 = *arg1;
-  while (bVal1 != 0) {
-    arg1 = arg1 + 1;
-    uVal2 = uVal2 * 0x20 + (uint32_t)bVal1;
-    bVal1 = *arg1;
+  uintValue2 = 0;
+  byteValue1 = *name;
+  while (byteValue1 != 0) {
+    name = name + 1;
+    uintValue2 = uintValue2 * 0x20 + (uint32_t)byteValue1;
+    byteValue1 = *name;
   }
-  return uVal2 % arg2;
+  return uintValue2 % count;
 }

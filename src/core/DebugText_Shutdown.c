@@ -22,5 +22,5 @@ uint32_t DebugText_Shutdown(void)
   Resource_Release(string_LOCAL_debug_fnt_0054d958);
   Display_RemoveSetModeCallback(DebugText_OnSetMode);
   TextWin_Free(globalData_00a5ebd0);
-  return;
+  return 0;
 }

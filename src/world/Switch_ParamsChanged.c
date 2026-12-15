@@ -3,7 +3,7 @@
  *
  * Name      : Switch_ParamsChanged
  * Module    : world
- * Signature : uint32_t Switch_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t Switch_ParamsChanged(int32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,51 +15,51 @@
  */
 #include "world.h"
 
-uint32_t Switch_ParamsChanged(int32_t arg1)
+uint32_t Switch_ParamsChanged(int32_t text)
 {
-  float fVal1;
-  uint8_t uVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  uint32_t * uPtr6;
-  long double fVal7;
+  float floatValue1;
+  uint8_t uintValue2;
+  uint32_t find;
+  int32_t intValue4;
+  uint32_t * uintPtr5;
+  uint32_t * uintPtr6;
+  long double radius;
 
-  uVal3 = VirModel_Find(arg1 + 0x170);
-  RigidDynCubeObj_SetModel(arg1,uVal3);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  find = VirModel_Find(text + 0x170);
+  RigidDynCubeObj_SetModel(text,find);
+  if (*(float *)(text + 0x9c) <= *(float *)(text + 0xa0)) {
+    floatValue1 = *(float *)(text + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(text + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(text + 0x98) <= floatValue1) {
+    if (*(float *)(text + 0x9c) <= *(float *)(text + 0xa0)) {
+      floatValue1 = *(float *)(text + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(text + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(text + 0x98);
   }
-  fVal7 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(text + 0x6c));
   DynCube_Move
-            (*(uint32_t *)(arg1 + 0x68),arg1,arg1 + 0xf0,(float)(fVal7 * (long double)fVal1))
+            (*(uint32_t *)(text + 0x68),text,text + 0xf0,(float)(radius * (long double)floatValue1))
   ;
-  uVal3 = DynCubeObj_GetPosition(arg1);
-  Sector_MoveObject(*(uint32_t *)(arg1 + 0x68),arg1,uVal3);
-  uVal2 = *(uint8_t *)(arg1 + 0x1c0);
-  uPtr5 = (uint32_t *)(arg1 + 0x108);
-  uPtr6 = (uint32_t *)(arg1 + 0x70);
-  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *uPtr6 = *uPtr5;
-    uPtr5 = uPtr5 + 1;
-    uPtr6 = uPtr6 + 1;
+  find = DynCubeObj_GetPosition(text);
+  Sector_MoveObject(*(uint32_t *)(text + 0x68),text,find);
+  uintValue2 = *(uint8_t *)(text + 0x1c0);
+  uintPtr5 = (uint32_t *)(text + 0x108);
+  uintPtr6 = (uint32_t *)(text + 0x70);
+  for (intValue4 = 10; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *uintPtr6 = *uintPtr5;
+    uintPtr5 = uintPtr5 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  *(uint8_t *)(arg1 + 0x1c1) = uVal2;
-  VarString_Bind(arg1 + 0x1d0,arg1);
-  Switch_UpdateLocal(arg1);
-  return;
+  *(uint8_t *)(text + 0x1c1) = uintValue2;
+  VarString_Bind(text + 0x1d0,text);
+  Switch_UpdateLocal(text);
+  return 0;
 }

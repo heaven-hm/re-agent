@@ -18,5 +18,5 @@
 uint32_t Haze_ResetFrame(void)
 {
   globalData_00a5e300 = 0;
-  return;
+  return 0;
 }

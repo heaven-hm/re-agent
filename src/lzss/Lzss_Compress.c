@@ -3,7 +3,7 @@
  *
  * Name      : Lzss_Compress
  * Module    : lzss
- * Signature : uint32_t Lzss_Compress(uint32_t arg1, int32_t arg2, uint32_t *arg3, uint32_t arg4)
+ * Signature : uint32_t Lzss_Compress(uint32_t unused, int32_t length, uint32_t * source, uint32_t out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,79 +15,79 @@
  */
 #include "lzss.h"
 
-uint32_t Lzss_Compress(uint32_t arg1, int32_t arg2, uint32_t *arg3, uint32_t arg4)
+uint32_t Lzss_Compress(uint32_t unused, int32_t length, uint32_t * source, uint32_t out)
 {
-  uint8_t uVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  uint32_t uVal6;
-  int32_t iVal7;
-  uint8_t * stackUPtr_10;
-  uint32_t stackU_8;
-  int32_t stackI_4;
+  uint8_t uintValue1;
+  int32_t intValue2;
+  uint32_t alloc;
+  int32_t alloc2;
+  int32_t intValue5;
+  uint32_t uintValue6;
+  int32_t intValue7;
+  uint8_t * stackUintPtr_10;
+  uint32_t stackUint_8;
+  int32_t stackInt_4;
 
-  stackUPtr_10 = (uint8_t *)*arg3;
-  uVal3 = Mem_Alloc(0x3006,4);
-  iVal4 = Mem_Alloc(0x800,4);
-  uVal6 = 1;
-  arg3 = (uint32_t *)0x0;
+  stackUintPtr_10 = (uint8_t *)*source;
+  alloc = Mem_Alloc(0x3006,4);
+  alloc2 = Mem_Alloc(0x800,4);
+  uintValue6 = 1;
+  source = (uint32_t *)0x0;
   do {
-    if (arg2 == 0) break;
-    arg2 = arg2 + -1;
-    *(uint8_t *)((int32_t)arg3 + 1 + iVal4) = *stackUPtr_10;
-    stackUPtr_10 = stackUPtr_10 + 1;
-    arg3 = (uint32_t *)((int32_t)arg3 + 1);
-  } while ((int32_t)arg3 < 0x82);
-  Lzss_InitTree(uVal3,1);
-  iVal5 = 0;
-  stackU_8 = 0;
-  iVal2 = stackI_4;
+    if (length == 0) break;
+    length = length + -1;
+    *(uint8_t *)((int32_t)source + 1 + alloc2) = *stackUintPtr_10;
+    stackUintPtr_10 = stackUintPtr_10 + 1;
+    source = (uint32_t *)((int32_t)source + 1);
+  } while ((int32_t)source < 0x82);
+  Lzss_InitTree(alloc,1);
+  intValue5 = 0;
+  stackUint_8 = 0;
+  intValue2 = stackInt_4;
 joined_r0x00530346:
-  stackI_4 = iVal2;
-  if ((int32_t)arg3 < 1) {
-    BitStream_WriteBit(arg4,0);
-    BitStream_WriteBits(arg4,0,0xb);
-    Mem_Free(uVal3);
-    Mem_Free(iVal4);
-    return;
+  stackInt_4 = intValue2;
+  if ((int32_t)source < 1) {
+    BitStream_WriteBit(out,0);
+    BitStream_WriteBits(out,0,0xb);
+    Mem_Free(alloc);
+    Mem_Free(alloc2);
+    return 0;
   }
-  if ((int32_t)arg3 < iVal5) {
-    iVal5 = (int32_t)arg3;
+  if ((int32_t)source < intValue5) {
+    intValue5 = (int32_t)source;
   }
-  if (2 < iVal5) goto label_00530385;
-  BitStream_WriteBit(arg4,1);
-  BitStream_WriteBits(arg4,*(uint8_t *)((int16_t)uVal6 + iVal4),8);
-  iVal7 = 1;
+  if (2 < intValue5) goto label_00530385;
+  BitStream_WriteBit(out,1);
+  BitStream_WriteBits(out,*(uint8_t *)((int16_t)uintValue6 + alloc2),8);
+  intValue7 = 1;
   goto label_005303b4;
 label_00530385:
-  BitStream_WriteBit(arg4,0);
-  BitStream_WriteBits(arg4,(int32_t)(int16_t)stackU_8,0xb);
-  BitStream_WriteBits(arg4,iVal5 + -3,7);
-  iVal7 = iVal5;
-  iVal2 = stackI_4;
-  if (0 < iVal5) {
+  BitStream_WriteBit(out,0);
+  BitStream_WriteBits(out,(int32_t)(int16_t)stackUint_8,0xb);
+  BitStream_WriteBits(out,intValue5 + -3,7);
+  intValue7 = intValue5;
+  intValue2 = stackInt_4;
+  if (0 < intValue5) {
 label_005303b4:
-    stackI_4 = iVal7;
+    stackInt_4 = intValue7;
     do {
-      Particle_TriggerMuzzleFlash(uVal3,uVal6 + 0x82 & 0x7ff);
-      if (arg2 == 0) {
-        arg3 = (uint32_t *)((int32_t)arg3 + -1);
+      Lzss_DeleteString(alloc,uintValue6 + 0x82 & 0x7ff);
+      if (length == 0) {
+        source = (uint32_t *)((int32_t)source + -1);
       }
       else {
-        uVal1 = *stackUPtr_10;
-        stackUPtr_10 = stackUPtr_10 + 1;
-        arg2 = arg2 + -1;
-        *(uint8_t *)((uVal6 + 0x82 & 0x7ff) + iVal4) = uVal1;
+        uintValue1 = *stackUintPtr_10;
+        stackUintPtr_10 = stackUintPtr_10 + 1;
+        length = length + -1;
+        *(uint8_t *)((uintValue6 + 0x82 & 0x7ff) + alloc2) = uintValue1;
       }
-      uVal6 = uVal6 + 1 & 0x7ff;
-      if (arg3 != (uint32_t *)0x0) {
-        iVal5 = Lzss_AddString(uVal3,iVal4,uVal6,&stackU_8);
+      uintValue6 = uintValue6 + 1 & 0x7ff;
+      if (source != (uint32_t *)0x0) {
+        intValue5 = Lzss_AddString(alloc,alloc2,uintValue6,&stackUint_8);
       }
-      stackI_4 = stackI_4 + -1;
-      iVal2 = 0;
-    } while (stackI_4 != 0);
+      stackInt_4 = stackInt_4 + -1;
+      intValue2 = 0;
+    } while (stackInt_4 != 0);
   }
   goto joined_r0x00530346;
 }

@@ -17,16 +17,16 @@
 
 uint32_t Spas12_Open(void)
 {
-  uint16_t uVal1;
-  uint32_t uVal2;
+  uint16_t uintValue1;
+  uint32_t type;
   uint16_t extraOutVar;
 
-  uVal2 = Gun_GetType(0,0);
-  uVal1 = TaskType_New(string_GunSPAS12_00540388,0x1b0,uVal2);
-  _globalData_005be350 = ((uint32_t)(((uint64_t)(globalData_005be350_2) << 16) | ((uint64_t)(uVal1) & 0xFFFFULL)));
-  uVal2 = Human_GetEvent1(Spas12_Reload);
-  QTask_RemoveEventCallback(_globalData_005be350 & 0xffff,uVal2);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be350) & 0xFFFFULL))),0,Spas12_Create);
+  type = Gun_GetType(0,0);
+  uintValue1 = TaskType_New(string_GunSPAS12_00540388,0x1b0,type);
+  _globalData_005be350 = ((uint32_t)(((uint64_t)(globalData_005be350_2) << 16) | ((uint64_t)(uintValue1) & 0xFFFFULL)));
+  type = Human_GetEvent1(Spas12_Reload);
+  TaskType_SetHandler(_globalData_005be350 & 0xffff,type);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be350) & 0xFFFFULL))),0,Spas12_Create);
   Script_RegisterConstant(string_TASKTYPE_GUNSPAS12_00540374,_globalData_005be350 & 0xffff);
-  return;
+  return 0;
 }

@@ -3,9 +3,9 @@
  *
  * Name      : BoneObj_FadeIn
  * Module    : anim
- * Signature : uint32_t BoneObj_FadeIn(int32_t arg1, int32_t arg2, uint32_t arg3, uint32_t arg4)
+ * Signature : uint32_t BoneObj_FadeIn(int32_t bone, int32_t source, uint32_t duration, uint32_t result)
  * Evidence  : CFG gate PASS, structural score 0.571, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,44 +15,44 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_FadeIn(int32_t arg1, int32_t arg2, uint32_t arg3, uint32_t arg4)
+uint32_t BoneObj_FadeIn(int32_t bone, int32_t source, uint32_t duration, uint32_t result)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
+  int32_t allocFade;
   int32_t * ptrVal3;
-  int32_t iVal4;
+  int32_t allocBlendSource;
 
-  ptrVal1 = *(int32_t **)(arg1 + 0x80);
-  iVal2 = BoneObj_AllocFade();
-  BoneObj_InitFade(iVal2,arg3,arg4);
+  ptrVal1 = *((int32_t **)igi_ptr((uintptr_t)((bone + 0x80))));
+  allocFade = BoneObj_AllocFade();
+  BoneObj_InitFade(allocFade,duration,result);
   if (ptrVal1 == (int32_t *)0x0) {
-    ptrVal3 = (int32_t *)BoneObj_AllocBlendNode();
+    ptrVal3 = ((int32_t *)igi_ptr((uintptr_t)(BoneObj_AllocBlendNode())));
     ptrVal3[7] = 1;
     ptrVal3[9] = 1;
-    ptrVal3[10] = arg2;
-    iVal4 = BoneObj_AllocBlendSource();
-    BoneObj_SetBlendSource(iVal4,0,BoneObj_ParentOrientationCB,0,0,arg1);
-    ptrVal3[8] = iVal4;
+    ptrVal3[10] = source;
+    allocBlendSource = BoneObj_AllocBlendSource();
+    BoneObj_SetBlendSource(allocBlendSource,0,BoneObj_ParentOrientationCB,0,0,bone);
+    ptrVal3[8] = allocBlendSource;
   }
   else {
     Task_Nothing(ptrVal1);
     ptrVal3 = ptrVal1;
     if (ptrVal1[9] != -1) {
-      ptrVal3 = (int32_t *)BoneObj_AllocBlendNode();
+      ptrVal3 = ((int32_t *)igi_ptr((uintptr_t)(BoneObj_AllocBlendNode())));
       *ptrVal1 = (int32_t)ptrVal3;
       ptrVal3[8] = (int32_t)ptrVal1;
       ptrVal3[7] = 0;
     }
     ptrVal3[9] = 1;
-    ptrVal3[10] = arg2;
+    ptrVal3[10] = source;
   }
   ptrVal3[1] = 0;
   ptrVal3[2] = 0;
   ptrVal3[3] = (int32_t)BoneObj_FadeWeightCB;
   ptrVal3[4] = (int32_t)BoneObj_FadeFreeCB;
   ptrVal3[5] = (int32_t)BoneObj_FadeSelectCB;
-  ptrVal3[6] = iVal2;
-  *(int32_t **)(arg1 + 0x80) = ptrVal3;
-  *(uint32_t *)(arg1 + 4) = *(uint32_t *)(arg1 + 4) | 0x10000;
-  return;
+  ptrVal3[6] = allocFade;
+  *((int32_t **)igi_ptr((uintptr_t)((bone + 0x80)))) = ptrVal3;
+  *((uint32_t *)igi_ptr((uintptr_t)((bone + 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((bone + 4)))) | 0x10000;
+  return 0;
 }

@@ -19,5 +19,5 @@ uint32_t PhysicsMagicObj_Close(void)
 {
   TaskType_Free(globalData_0054e66c);
   globalData_0054e66c = 0x181;
-  return;
+  return 0;
 }

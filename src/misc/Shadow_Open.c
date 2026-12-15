@@ -17,15 +17,15 @@
 
 uint32_t Shadow_Open(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
 
-  uVal1 = Task_GetRootType(0,0);
-  globalData_00a5e36c = TaskType_New(string_Shadow_00548740,0x124,uVal1);
-  uVal1 = RigidDynCubeObj_GetEvent2(Shadow_LoadParameters);
-  QTask_RemoveEventCallback(globalData_00a5e36c,uVal1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e36c) & 0xFFFFULL))),1,Task_Nothing);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a5e36c) & 0xFFFFULL))),2,Shadow_Delete);
-  return;
+  rootType = Task_GetRootType(0,0);
+  globalData_00a5e36c = TaskType_New(string_Shadow_00548740,0x124,rootType);
+  rootType = RigidDynCubeObj_GetEvent2(Shadow_MagicObjEnterHandler);
+  TaskType_SetHandler(globalData_00a5e36c,rootType);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e36c) & 0xFFFFULL))),1,Task_Nothing);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a5e36c) & 0xFFFFULL))),2,Shadow_Delete);
+  return 0;
 }

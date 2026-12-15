@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_StandEnter
  * Module    : human
- * Signature : uint32_t Soldier_StandEnter(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t Soldier_StandEnter(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "human.h"
 
-uint32_t Soldier_StandEnter(int32_t arg1, int32_t arg2)
+uint32_t Soldier_StandEnter(int32_t stateMachine, int32_t human)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  *(uint8_t *)(arg2 + 0x33d) = 0;
-  *(uint8_t *)(arg2 + 0x696) = 0;
-  if (*(int32_t *)(arg2 + 0xcfc) == -1) {
-    Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0);
-    *(CodePointer **)(arg1 + 0x14) = SoldierPistol_StandUpdate;
-    return;
+  *(uint8_t *)(human + 0x33d) = 0;
+  *(uint8_t *)(human + 0x696) = 0;
+  if (*(int32_t *)(human + 0xcfc) == -1) {
+    Human_PlayAnimSlot(human,*(uint32_t *)(stateMachine + 0x10),0);
+    *(CodePointer **)(stateMachine + 0x14) = SoldierPistol_StandUpdate;
+    return 0;
   }
-  iVal1 = Anim_Exists(arg2 + 0x68,0,*(int32_t *)(arg2 + 0xcfc));
-  if (iVal1 == 0) {
-    Warning_Show(string_Animation_d_not_found_0053e628,*(uint32_t *)(arg2 + 0xcfc));
-    Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0);
-    *(CodePointer **)(arg1 + 0x14) = SoldierPistol_StandUpdate;
-    return;
+  intValue1 = Anim_Exists(human + 0x68,0,*(int32_t *)(human + 0xcfc));
+  if (intValue1 == 0) {
+    Warning_Show(string_Animation_d_not_found_0053e628,*(uint32_t *)(human + 0xcfc));
+    Human_PlayAnimSlot(human,*(uint32_t *)(stateMachine + 0x10),0);
+    *(CodePointer **)(stateMachine + 0x14) = SoldierPistol_StandUpdate;
+    return 0;
   }
-  Anim_Play(arg2 + 0x68,0,*(uint32_t *)(arg2 + 0xcfc),0,0);
-  *(CodePointer **)(arg1 + 0x14) = SoldierPistol_StandUpdate;
-  return;
+  Anim_Play(human + 0x68,0,*(uint32_t *)(human + 0xcfc),0,0);
+  *(CodePointer **)(stateMachine + 0x14) = SoldierPistol_StandUpdate;
+  return 0;
 }

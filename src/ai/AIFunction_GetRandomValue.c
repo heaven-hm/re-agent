@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_GetRandomValue
  * Module    : ai
- * Signature : uint32_t AIFunction_GetRandomValue(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t AIFunction_GetRandomValue(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "ai.h"
 
-uint32_t AIFunction_GetRandomValue(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t AIFunction_GetRandomValue(uint32_t * out, uint32_t data, uint32_t args)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  long double fVal4;
-  long double fVal5;
-  uint32_t stackU_20;
-  uint32_t stackArr_18 [2];
-  double stackD_10;
-  uint8_t * stackUPtr_8;
+  uint32_t random;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  long double argReal;
+  long double floatValue5;
+  uint32_t stackUint_20;
+  uint32_t stackBytes_18 [2];
+  double stackDouble_10;
+  uint8_t * stackUintPtr_8;
 
-  fVal4 = (long double)Script_GetArgReal(arg3,0);
-  uVal1 = Game_GetRandom();
-  fVal5 = (long double)Random_Float(uVal1);
-  stackU_20 = (uint32_t)(int64_t)ROUND(fVal5 * (long double)(float)fVal4);
-  stackUPtr_8 = &globalData_00567c74;
-  stackArr_18[0] = stackU_20;
-  stackD_10 = (double)(fVal5 * (long double)(float)fVal4);
-  uPtr3 = stackArr_18;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *arg1 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    arg1 = arg1 + 1;
+  argReal = (long double)Script_GetArgReal(args,0);
+  random = Game_GetRandom();
+  floatValue5 = (long double)Random_Float(random);
+  stackUint_20 = (uint32_t)(int64_t)ROUND(floatValue5 * (long double)(float)argReal);
+  stackUintPtr_8 = &globalData_00567c74;
+  stackBytes_18[0] = stackUint_20;
+  stackDouble_10 = (double)(floatValue5 * (long double)(float)argReal);
+  uintPtr3 = stackBytes_18;
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *out = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

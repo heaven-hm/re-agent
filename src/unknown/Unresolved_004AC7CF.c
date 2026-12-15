@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC7CF
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AC7CF(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t Unresolved_004AC7CF(int32_t param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AC7CF(int32_t arg1, int32_t arg2)
+uint32_t Unresolved_004AC7CF(int32_t param1, int32_t param2)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
+  int32_t intValue1;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
 
-  uPtr3 = (uint32_t *)(arg1 + (arg2 / 0x20) * 4);
-  iVal1 = Unresolved_004ADA58(*uPtr3,1 << (0x1fU - (char)(arg2 % 0x20) & 0x1f),uPtr3);
-  iVal2 = arg2 / 0x20 + -1;
-  if (-1 < iVal2) {
-    uPtr3 = (uint32_t *)(arg1 + iVal2 * 4);
+  uintPtr3 = (uint32_t *)(param1 + (param2 / 0x20) * 4);
+  intValue1 = Unresolved_004ADA58(*uintPtr3,1 << (0x1fU - (char)(param2 % 0x20) & 0x1f),uintPtr3);
+  intValue2 = param2 / 0x20 + -1;
+  if (-1 < intValue2) {
+    uintPtr3 = (uint32_t *)(param1 + intValue2 * 4);
     do {
-      if (iVal1 == 0) {
-        return;
+      if (intValue1 == 0) {
+        return 0;
       }
-      iVal1 = Unresolved_004ADA58(*uPtr3,1,uPtr3);
-      iVal2 = iVal2 + -1;
-      uPtr3 = uPtr3 + -1;
-    } while (-1 < iVal2);
+      intValue1 = Unresolved_004ADA58(*uintPtr3,1,uintPtr3);
+      intValue2 = intValue2 + -1;
+      uintPtr3 = uintPtr3 + -1;
+    } while (-1 < intValue2);
   }
-  return;
+  return 0;
 }

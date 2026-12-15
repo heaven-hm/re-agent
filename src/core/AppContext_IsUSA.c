@@ -5,7 +5,7 @@
  * Module    : core
  * Signature : bool AppContext_IsUSA(void)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,8 +17,8 @@
 
 bool AppContext_IsUSA(void)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = Unresolved_004A5980((char *)&globalData_005c8c20,(char *)&globalPointer_005382c8);
-  return iVal1 == 0;
+  intValue1 = Crt_StringCompareInsensitive((char *)&globalData_005c8c20,(char *)&globalPointer_005382c8);
+  return intValue1 == 0;
 }

@@ -18,5 +18,5 @@
 uint32_t Rudder_Close(void)
 {
   TaskType_Free(globalData_0057bd74);
-  return;
+  return 0;
 }

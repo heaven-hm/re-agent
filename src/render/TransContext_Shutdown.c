@@ -21,5 +21,5 @@ uint32_t TransContext_Shutdown(void)
   RenderMode_DeleteMethod(globalData_006e5ba4);
   globalData_00543a68 = 0xffffffff;
   TransContext_Invalidate();
-  return;
+  return 0;
 }

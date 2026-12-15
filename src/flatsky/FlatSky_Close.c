@@ -24,5 +24,5 @@ uint32_t FlatSky_Close(void)
   QTaskList_Free(globalData_00ba1fe4);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00ba1fdc) & 0xFFFFULL))));
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00ba1fde) & 0xFFFFULL))));
-  return;
+  return 0;
 }

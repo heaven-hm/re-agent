@@ -3,9 +3,9 @@
  *
  * Name      : ControlsMenu_DrawFrame
  * Module    : menu
- * Signature : uint32_t ControlsMenu_DrawFrame(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t ControlsMenu_DrawFrame(int32_t cameraMode, uint32_t alpha)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,83 +15,83 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_DrawFrame(int32_t arg1, uint32_t arg2)
+uint32_t ControlsMenu_DrawFrame(int32_t cameraMode, uint32_t alpha)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  float fVal3;
-  float fVal4;
-  int32_t iVal5;
-  int32_t iVal6;
-  uint32_t * uPtr7;
-  int32_t iVal8;
-  float * fPtr9;
-  float * fPtr10;
-  uint32_t local_c8;
-  uint32_t local_c4;
-  uint32_t local_c0;
-  uint32_t local_bc;
-  float * local_b8;
-  float local_b4 [7];
-  uint32_t local_98 [2];
-  float local_90;
-  float local_8c;
-  float local_6c;
-  float local_68;
-  float local_48;
-  float local_44;
-  float local_24 [9];
+  int32_t intValue1;
+  int32_t intValue2;
+  float floatValue3;
+  float floatValue4;
+  int32_t mode;
+  int32_t mode2;
+  uint32_t * uintPtr7;
+  int32_t intValue8;
+  float * floatPtr9;
+  float * floatPtr10;
+  uint32_t localVar_c8;
+  uint32_t localVar_c4;
+  uint32_t localVar_c0;
+  uint32_t localVar_bc;
+  float * localVar_b8;
+  float localVar_b4 [7];
+  uint32_t localVar_98 [2];
+  float localVar_90;
+  float localVar_8c;
+  float localVar_6c;
+  float localVar_68;
+  float localVar_48;
+  float localVar_44;
+  float localVar_24 [9];
 
-  iVal5 = Display_GetMode();
-  iVal5 = (*(int32_t *)(iVal5 + 4) >> 1) + -0x140 + *(int32_t *)(arg1 + 0x20);
-  iVal6 = Display_GetMode();
-  iVal1 = *(int32_t *)(arg1 + 0x2c);
-  iVal2 = *(int32_t *)(arg1 + 0x28);
-  iVal8 = 4;
-  iVal6 = (*(int32_t *)(iVal6 + 8) >> 1) + *(int32_t *)(arg1 + 0x24) + -0xef;
+  mode = Display_GetMode();
+  mode = (*(int32_t *)(mode + 4) >> 1) + -0x140 + *(int32_t *)(cameraMode + 0x20);
+  mode2 = Display_GetMode();
+  intValue1 = *(int32_t *)(cameraMode + 0x2c);
+  intValue2 = *(int32_t *)(cameraMode + 0x28);
+  intValue8 = 4;
+  mode2 = (*(int32_t *)(mode2 + 8) >> 1) + *(int32_t *)(cameraMode + 0x24) + -0xef;
   globalData_00a84a50 = 0;
   globalData_00a84a58 = 0;
-  uPtr7 = local_98;
+  uintPtr7 = localVar_98;
   do {
-    uPtr7[-1] = 0;
-    *uPtr7 = 0x3f800000;
-    uPtr7[1] = 0;
-    uPtr7[-2] = arg2;
-    uPtr7[-4] = 0;
-    uPtr7[-3] = 0;
-    uPtr7[-5] = 0x3f800000;
-    uPtr7 = uPtr7 + 9;
-    iVal8 = iVal8 + -1;
-  } while (iVal8 != 0);
-  fVal3 = (float)(iVal5 + 1);
-  local_b4[0] = fVal3;
-  fVal4 = (float)iVal6;
-  local_c0 = 0;
-  local_b4[1] = fVal4;
-  local_90 = (float)(iVal5 + iVal2);
-  local_c4 = 0x80000;
-  local_8c = fVal4;
-  local_c8 = 1;
-  local_6c = local_90;
-  local_68 = (float)(iVal1 + -1 + iVal6);
-  local_bc = 5;
-  local_48 = fVal3;
-  local_44 = local_68;
-  fPtr9 = local_b4;
-  fPtr10 = local_24;
-  for (iVal5 = 9; iVal5 != 0; iVal5 = iVal5 + -1) {
-    *fPtr10 = *fPtr9;
-    fPtr9 = fPtr9 + 1;
-    fPtr10 = fPtr10 + 1;
+    uintPtr7[-1] = 0;
+    *uintPtr7 = 0x3f800000;
+    uintPtr7[1] = 0;
+    uintPtr7[-2] = alpha;
+    uintPtr7[-4] = 0;
+    uintPtr7[-3] = 0;
+    uintPtr7[-5] = 0x3f800000;
+    uintPtr7 = uintPtr7 + 9;
+    intValue8 = intValue8 + -1;
+  } while (intValue8 != 0);
+  floatValue3 = (float)(mode + 1);
+  localVar_b4[0] = floatValue3;
+  floatValue4 = (float)mode2;
+  localVar_c0 = 0;
+  localVar_b4[1] = floatValue4;
+  localVar_90 = (float)(mode + intValue2);
+  localVar_c4 = 0x80000;
+  localVar_8c = floatValue4;
+  localVar_c8 = 1;
+  localVar_6c = localVar_90;
+  localVar_68 = (float)(intValue1 + -1 + mode2);
+  localVar_bc = 5;
+  localVar_48 = floatValue3;
+  localVar_44 = localVar_68;
+  floatPtr9 = localVar_b4;
+  floatPtr10 = localVar_24;
+  for (mode = 9; mode != 0; mode = mode + -1) {
+    *floatPtr10 = *floatPtr9;
+    floatPtr9 = floatPtr9 + 1;
+    floatPtr10 = floatPtr10 + 1;
   }
-  local_b8 = local_b4;
-  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_c8);
-  local_b4[0] = fVal3 + 210.0;
-  local_b8 = local_b4;
-  local_bc = 2;
-  local_8c = ((float)iVal1 + fVal4) - 1.0;
-  local_b4[1] = fVal4;
-  local_90 = local_b4[0];
-  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&local_c8);
-  return;
+  localVar_b8 = localVar_b4;
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_c8);
+  localVar_b4[0] = floatValue3 + 210.0;
+  localVar_b8 = localVar_b4;
+  localVar_bc = 2;
+  localVar_8c = ((float)intValue1 + floatValue4) - 1.0;
+  localVar_b4[1] = floatValue4;
+  localVar_90 = localVar_b4[0];
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&localVar_c8);
+  return 0;
 }

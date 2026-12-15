@@ -3,7 +3,7 @@
  *
  * Name      : GOPlayer
  * Module    : misc
- * Signature : uint32_t GOPlayer(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t GOPlayer(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "misc.h"
 
-uint32_t GOPlayer(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t GOPlayer(uint32_t * out, uint32_t data, uint32_t args)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint8_t ** uPtrPtr3;
-  uint8_t * stackPtrArr_18 [6];
+  uint32_t first;
+  int32_t intValue2;
+  uint8_t ** uintPtrPtr3;
+  uint8_t * stackPtrArray_18 [6];
 
   globalData_00bc2380 = globalData_00bc2380 + 1;
-  *(uint32_t *)(&globalData_00bc2358 + globalData_00bc2380 * 0x564) = 0;
-  uVal1 = Mission_GetFirst();
-  (&globalData_00bc2384)[globalData_00bc2380 * 0x159] = uVal1;
-  Script_GetArgString(arg3,0,&globalData_00bc2364 + globalData_00bc2380 * 0x159,0x20);
-  stackPtrArr_18[0] = (uint8_t *)0x0;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x0;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr3 = stackPtrArr_18;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *arg1 = *uPtrPtr3;
-    uPtrPtr3 = uPtrPtr3 + 1;
-    arg1 = arg1 + 1;
+  *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00bc2358 + globalData_00bc2380 * 0x564)))) = 0;
+  first = Mission_GetFirst();
+  (&globalData_00bc2384)[globalData_00bc2380 * 0x159] = first;
+  Script_GetArgString(args,0,&globalData_00bc2364 + globalData_00bc2380 * 0x159,0x20);
+  stackPtrArray_18[0] = (uint8_t *)0x0;
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = (uint8_t *)0x0;
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr3 = stackPtrArray_18;
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *out = *uintPtrPtr3;
+    uintPtrPtr3 = uintPtrPtr3 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

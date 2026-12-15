@@ -3,7 +3,7 @@
  *
  * Name      : RainObj_GetInfoHandler
  * Module    : fx
- * Signature : uint32_t RainObj_GetInfoHandler(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t RainObj_GetInfoHandler(int32_t result, uint32_t * info)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,65 +15,65 @@
  */
 #include "fx.h"
 
-uint32_t RainObj_GetInfoHandler(int32_t arg1, uint32_t *arg2)
+uint32_t RainObj_GetInfoHandler(int32_t result, uint32_t * info)
 {
-  double dVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
-  uint32_t stackArr_28 [4];
-  double stackD_18;
-  uint32_t stackU_10;
-  uint32_t stackU_c;
-  uint32_t stackU_8;
-  uint32_t stackU_4;
+  double doubleValue1;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
+  uint32_t stackBytes_28 [4];
+  double stackDouble_18;
+  uint32_t stackUint_10;
+  uint32_t stackUint_c;
+  uint32_t stackUint_8;
+  uint32_t stackUint_4;
 
-  if (*(double *)(arg1 + 0x2c38) <= *(double *)(arg1 + 0x2c40)) {
-    dVal1 = *(double *)(arg1 + 0x2c40);
+  if (*(double *)(result + 0x2c38) <= *(double *)(result + 0x2c40)) {
+    doubleValue1 = *(double *)(result + 0x2c40);
   }
   else {
-    dVal1 = *(double *)(arg1 + 0x2c38);
+    doubleValue1 = *(double *)(result + 0x2c38);
   }
-  if (800.0 <= dVal1) {
-    dVal1 = 800.0;
+  if (800.0 <= doubleValue1) {
+    doubleValue1 = 800.0;
   }
-  uPtr3 = (uint32_t *)(arg1 + 0x2c20);
-  uPtr4 = stackArr_28;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr4 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr4 = uPtr4 + 1;
+  uintPtr3 = (uint32_t *)(result + 0x2c20);
+  uintPtr4 = stackBytes_28;
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr4 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  arg2[6] = 0;
-  arg2[7] = 0;
-  arg2[8] = 0;
-  stackD_18 = dVal1 * 4096.0 + stackD_18;
-  uPtr3 = stackArr_28;
-  uPtr4 = arg2;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr4 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr4 = uPtr4 + 1;
+  info[6] = 0;
+  info[7] = 0;
+  info[8] = 0;
+  stackDouble_18 = doubleValue1 * 4096.0 + stackDouble_18;
+  uintPtr3 = stackBytes_28;
+  uintPtr4 = info;
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr4 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  stackArr_28[0] = 0x3f800000;
-  stackArr_28[1] = 0;
-  stackArr_28[2] = 0;
-  stackArr_28[3] = 0;
-  stackD_18 = 5.26354424712089e-315;
-  stackU_10 = 0;
-  stackU_c = 0;
-  stackU_8 = 0x3f800000;
-  stackU_4 = 0;
-  uPtr3 = stackArr_28;
-  uPtr4 = arg2 + 9;
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr4 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr4 = uPtr4 + 1;
+  stackBytes_28[0] = 0x3f800000;
+  stackBytes_28[1] = 0;
+  stackBytes_28[2] = 0;
+  stackBytes_28[3] = 0;
+  stackDouble_18 = 5.26354424712089e-315;
+  stackUint_10 = 0;
+  stackUint_c = 0;
+  stackUint_8 = 0x3f800000;
+  stackUint_4 = 0;
+  uintPtr3 = stackBytes_28;
+  uintPtr4 = info + 9;
+  for (intValue2 = 10; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr4 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  arg2[0x13] = (float)((long double)*(double *)(arg1 + 0x2c38) * (long double)4096.0);
-  if (arg2[0x14] != 0) {
-    Game_DataSymbolLoad(arg2[0x14],string_RainDynCubeObj_0054e2d8);
+  info[0x13] = (float)((long double)*(double *)(result + 0x2c38) * (long double)4096.0);
+  if (info[0x14] != 0) {
+    Game_DataSymbolLoad(info[0x14],string_RainDynCubeObj_0054e2d8);
   }
-  return;
+  return 0;
 }

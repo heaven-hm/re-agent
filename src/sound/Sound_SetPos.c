@@ -3,7 +3,7 @@
  *
  * Name      : Sound_SetPos
  * Module    : sound
- * Signature : uint32_t Sound_SetPos(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Sound_SetPos(int32_t task, uint32_t position)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "sound.h"
 
-uint32_t Sound_SetPos(int32_t arg1, uint32_t arg2)
+uint32_t Sound_SetPos(int32_t task, uint32_t position)
 {
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00548816 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
-            (arg1,arg2);
-  return;
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00548816 * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)])
+            (task,position);
+  return 0;
 }

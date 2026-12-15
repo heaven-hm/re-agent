@@ -3,7 +3,7 @@
  *
  * Name      : Gun_AddHandler
  * Module    : weapon
- * Signature : uint32_t Gun_AddHandler(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Gun_AddHandler(int32_t group, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_AddHandler(int32_t arg1, uint32_t arg2)
+uint32_t Gun_AddHandler(int32_t group, uint32_t arg)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
+  uint32_t event0;
+  uint32_t type;
 
-  if (((*(char *)(arg1 + 0xf1) == '\0') && (*(char *)(arg1 + 0xf4) != '\0')) &&
-     (*(char *)(arg1 + 0xf0) == '\0')) {
-    uVal1 = World_GetEvent0();
-    uVal2 = RigidDynCubeObj_GetType();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal1 & 0xff) * 0x180 + (uVal2 & 0xffff)])(arg1,arg2);
-    *(uint8_t *)(arg1 + 0xf0) = 1;
+  if (((*(char *)(group + 0xf1) == '\0') && (*(char *)(group + 0xf4) != '\0')) &&
+     (*(char *)(group + 0xf0) == '\0')) {
+    event0 = World_GetEvent0();
+    type = RigidDynCubeObj_GetType();
+    (*(CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (type & 0xffff)])(group,arg);
+    *(uint8_t *)(group + 0xf0) = 1;
   }
-  return;
+  return 0;
 }

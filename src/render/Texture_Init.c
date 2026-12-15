@@ -32,5 +32,5 @@ uint32_t Texture_Init(void)
   globalData_00546f94 = RenderMode_CreateMethod(string_GetTextureSize_00546fc8);
   globalData_00546f90 = RenderMode_CreateMethod(string_SetLOD_00546fc0);
   D3DTex_Register();
-  return;
+  return 0;
 }

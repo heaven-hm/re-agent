@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_PlayRicochet
  * Module    : weapon
- * Signature : uint32_t GunShot_PlayRicochet(uint32_t arg1)
+ * Signature : uint32_t GunShot_PlayRicochet(uint32_t position)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_PlayRicochet(uint32_t arg1)
+uint32_t GunShot_PlayRicochet(uint32_t position)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
+  int32_t frames;
+  int32_t frames2;
+  uint32_t random;
 
   if (globalData_00540834 != -1) {
-    iVal1 = Flow_GetFrames();
-    if (iVal1 - globalData_00540834 < 0) {
-      iVal1 = Flow_GetFrames();
-      iVal2 = globalData_00540834;
+    frames = Flow_GetFrames();
+    if (frames - globalData_00540834 < 0) {
+      frames = Flow_GetFrames();
+      frames2 = globalData_00540834;
     }
     else {
-      iVal2 = Flow_GetFrames();
-      iVal1 = globalData_00540834;
+      frames2 = Flow_GetFrames();
+      frames = globalData_00540834;
     }
-    if (iVal2 - iVal1 <= globalData_005be3d4) {
-      return;
+    if (frames2 - frames <= globalData_005be3d4) {
+      return 0;
     }
   }
-  uVal3 = Game_GetRandom(4);
-  iVal1 = Random_Int(uVal3);
-  uVal3 = Level_GetDynamic((&globalPointer_string_riccochet_1_0054083c)[iVal1]);
-  iVal1 = Sound_Play(uVal3);
-  if (iVal1 != 0) {
-    Sound_SetPos(iVal1,arg1);
+  random = Game_GetRandom(4);
+  frames = Random_Int(random);
+  random = Level_GetDynamic((&globalPointer_string_riccochet_1_0054083c)[frames]);
+  frames = Sound_Play(random);
+  if (frames != 0) {
+    Sound_SetPos(frames,position);
   }
   globalData_00540834 = Flow_GetFrames();
-  uVal3 = Game_GetRandom(6);
-  iVal1 = Random_Int(uVal3);
-  globalData_005be3d4 = iVal1 + 6;
-  return;
+  random = Game_GetRandom(6);
+  frames = Random_Int(random);
+  globalData_005be3d4 = frames + 6;
+  return 0;
 }

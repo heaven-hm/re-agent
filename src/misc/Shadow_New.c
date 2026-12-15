@@ -3,7 +3,7 @@
  *
  * Name      : Shadow_New
  * Module    : misc
- * Signature : int32_t Shadow_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9)
+ * Signature : int32_t Shadow_New(uint32_t parent, uint32_t position, uint32_t visible, uint32_t enabled, uint32_t height, uint32_t direction, uint32_t maxHeight, uint32_t size, uint32_t texture)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,57 +15,57 @@
  */
 #include "misc.h"
 
-int32_t Shadow_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9)
+int32_t Shadow_New(uint32_t parent, uint32_t position, uint32_t visible, uint32_t enabled, uint32_t height, uint32_t direction, uint32_t maxHeight, uint32_t size, uint32_t texture)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
+  int32_t intValue1;
+  int32_t intValue2;
+  uint32_t uintValue3;
 
-  iVal2 = Task_New(arg1,globalData_00a5e36c,0);
-  *(uint32_t *)(iVal2 + 0x20) = globalData_00a44344;
-  *(uint32_t *)(iVal2 + 0x24) = arg2;
-  *(uint32_t *)(iVal2 + 0x28) = arg3;
-  *(uint32_t *)(iVal2 + 0x2c) = arg4;
-  *(uint32_t *)(iVal2 + 0x30) = arg5;
-  *(uint32_t *)(iVal2 + 0x34) = arg6;
-  *(uint32_t *)(iVal2 + 0x38) = arg7;
-  *(uint32_t *)(iVal2 + 0x3c) = arg8;
-  *(uint32_t *)(iVal2 + 0x70) = arg9;
-  uVal3 = PolyList_New(*(uint32_t *)(iVal2 + 0x20),0,*(uint32_t *)(iVal2 + 0x24),&globalData_00548718,
-                       (int32_t *)(iVal2 + 0x78),2,0,0,0,0,0);
-  *(uint32_t *)(iVal2 + 0x74) = uVal3;
-  iVal1 = iVal2 + 0x118;
-  *(int32_t *)(iVal2 + 0x84) = iVal1;
-  *(int32_t *)(iVal2 + 0x88) = iVal1;
-  *(int32_t *)(iVal2 + 0x8c) = iVal1;
-  *(int32_t *)(iVal2 + 0x78) = iVal2 + 0x40;
-  *(int32_t *)(iVal2 + 0xd4) = iVal1;
-  *(int32_t *)(iVal2 + 0xd8) = iVal1;
-  *(int32_t *)(iVal2 + 0xdc) = iVal1;
-  *(int32_t *)(iVal2 + 0x7c) = iVal2 + 0x4c;
-  *(int32_t *)(iVal2 + 0x80) = iVal2 + 0x58;
-  *(uint32_t *)(iVal2 + 0xa8) = 0;
-  *(uint32_t *)(iVal2 + 0xac) = 0;
-  *(uint32_t *)(iVal2 + 0xb0) = 0;
-  *(uint32_t *)(iVal2 + 0xc0) = 0;
-  *(uint32_t *)(iVal2 + 0x90) = 0;
-  *(uint32_t *)(iVal2 + 0x94) = 0;
-  *(uint32_t *)(iVal2 + 0x98) = 0x3f800000;
-  *(uint32_t *)(iVal2 + 0x9c) = 0;
-  *(uint32_t *)(iVal2 + 0xa0) = 0;
-  *(uint32_t *)(iVal2 + 0xa4) = 0x3f800000;
-  *(int32_t *)(iVal2 + 200) = iVal2 + 0x4c;
-  *(int32_t *)(iVal2 + 0xcc) = iVal2 + 100;
-  *(int32_t *)(iVal2 + 0xd0) = iVal2 + 0x58;
-  *(uint32_t *)(iVal2 + 0xf8) = 0;
-  *(uint32_t *)(iVal2 + 0xfc) = 0;
-  *(uint32_t *)(iVal2 + 0x100) = 0;
-  *(uint32_t *)(iVal2 + 0x110) = 0;
-  *(uint32_t *)(iVal2 + 0xe0) = 0x3f800000;
-  *(uint32_t *)(iVal2 + 0xe4) = 0;
-  *(uint32_t *)(iVal2 + 0xe8) = 0x3f800000;
-  *(uint32_t *)(iVal2 + 0xf0) = 0;
-  *(uint32_t *)(iVal2 + 0xec) = 0x3f800000;
-  *(uint32_t *)(iVal2 + 0xf4) = 0x3f800000;
-  return iVal2;
+  intValue2 = Task_New(parent,globalData_00a5e36c,0);
+  *(uint32_t *)(intValue2 + 0x20) = globalData_00a44344;
+  *(uint32_t *)(intValue2 + 0x24) = position;
+  *(uint32_t *)(intValue2 + 0x28) = visible;
+  *(uint32_t *)(intValue2 + 0x2c) = enabled;
+  *(uint32_t *)(intValue2 + 0x30) = height;
+  *(uint32_t *)(intValue2 + 0x34) = direction;
+  *(uint32_t *)(intValue2 + 0x38) = maxHeight;
+  *(uint32_t *)(intValue2 + 0x3c) = size;
+  *(uint32_t *)(intValue2 + 0x70) = texture;
+  uintValue3 = PolyList_New(*(uint32_t *)(intValue2 + 0x20),0,*(uint32_t *)(intValue2 + 0x24),&globalData_00548718,
+                       (int32_t *)(intValue2 + 0x78),2,0,0,0,0,0);
+  *(uint32_t *)(intValue2 + 0x74) = uintValue3;
+  intValue1 = intValue2 + 0x118;
+  *(int32_t *)(intValue2 + 0x84) = intValue1;
+  *(int32_t *)(intValue2 + 0x88) = intValue1;
+  *(int32_t *)(intValue2 + 0x8c) = intValue1;
+  *(int32_t *)(intValue2 + 0x78) = intValue2 + 0x40;
+  *(int32_t *)(intValue2 + 0xd4) = intValue1;
+  *(int32_t *)(intValue2 + 0xd8) = intValue1;
+  *(int32_t *)(intValue2 + 0xdc) = intValue1;
+  *(int32_t *)(intValue2 + 0x7c) = intValue2 + 0x4c;
+  *(int32_t *)(intValue2 + 0x80) = intValue2 + 0x58;
+  *(uint32_t *)(intValue2 + 0xa8) = 0;
+  *(uint32_t *)(intValue2 + 0xac) = 0;
+  *(uint32_t *)(intValue2 + 0xb0) = 0;
+  *(uint32_t *)(intValue2 + 0xc0) = 0;
+  *(uint32_t *)(intValue2 + 0x90) = 0;
+  *(uint32_t *)(intValue2 + 0x94) = 0;
+  *(uint32_t *)(intValue2 + 0x98) = 0x3f800000;
+  *(uint32_t *)(intValue2 + 0x9c) = 0;
+  *(uint32_t *)(intValue2 + 0xa0) = 0;
+  *(uint32_t *)(intValue2 + 0xa4) = 0x3f800000;
+  *(int32_t *)(intValue2 + 200) = intValue2 + 0x4c;
+  *(int32_t *)(intValue2 + 0xcc) = intValue2 + 100;
+  *(int32_t *)(intValue2 + 0xd0) = intValue2 + 0x58;
+  *(uint32_t *)(intValue2 + 0xf8) = 0;
+  *(uint32_t *)(intValue2 + 0xfc) = 0;
+  *(uint32_t *)(intValue2 + 0x100) = 0;
+  *(uint32_t *)(intValue2 + 0x110) = 0;
+  *(uint32_t *)(intValue2 + 0xe0) = 0x3f800000;
+  *(uint32_t *)(intValue2 + 0xe4) = 0;
+  *(uint32_t *)(intValue2 + 0xe8) = 0x3f800000;
+  *(uint32_t *)(intValue2 + 0xf0) = 0;
+  *(uint32_t *)(intValue2 + 0xec) = 0x3f800000;
+  *(uint32_t *)(intValue2 + 0xf4) = 0x3f800000;
+  return intValue2;
 }

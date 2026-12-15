@@ -21,5 +21,5 @@ uint32_t Direct3D_ResetLists(void)
   *(uint32_t *)(globalData_00bcad7c + 4) = 0xffffffff;
   *(uint32_t *)(globalData_00bcadac + 4) = 0xffffffff;
   *(uint32_t *)(globalData_00bcadc4 + 4) = 0xffffffff;
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AD6F7
  * Module    : unknown
- * Signature : int32_t Unresolved_004AD6F7(char *arg1, int32_t arg2)
+ * Signature : int32_t Unresolved_004AD6F7(char * param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004AD6F7(char *arg1, int32_t arg2)
+int32_t Unresolved_004AD6F7(char * param1, int32_t param2)
 {
-  char * cPtr1;
-  int32_t iVal2;
+  char * charPtr1;
+  int32_t intValue2;
 
-  iVal2 = arg2;
-  for (cPtr1 = arg1; (iVal2 != 0 && (iVal2 = iVal2 + -1, *cPtr1 != '\0')); cPtr1 = cPtr1 + 1)
+  intValue2 = param2;
+  for (charPtr1 = param1; (intValue2 != 0 && (intValue2 = intValue2 + -1, *charPtr1 != '\0')); charPtr1 = charPtr1 + 1)
   {
   }
-  if (*cPtr1 == '\0') {
-    return (int32_t)cPtr1 - (int32_t)arg1;
+  if (*charPtr1 == '\0') {
+    return (int32_t)charPtr1 - (int32_t)param1;
   }
-  return arg2;
+  return param2;
 }

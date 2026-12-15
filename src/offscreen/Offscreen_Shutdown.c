@@ -19,5 +19,5 @@ uint32_t Offscreen_Shutdown(void)
 {
   RenderMode_Delete(globalData_006e5bb8);
   globalData_006e5bbc = 0;
-  return;
+  return 0;
 }

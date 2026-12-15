@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpBranch
  * Module    : qtask
- * Signature : uint32_t Qvm_OpBranch(int32_t *arg1)
+ * Signature : uint32_t Qvm_OpBranch(int32_t * virtualMachine)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_OpBranch(int32_t *arg1)
+uint32_t Qvm_OpBranch(int32_t * virtualMachine)
 {
-  char cVal1;
+  char charValue1;
   int32_t * ptrVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  float stackF_4;
+  int32_t intValue3;
+  int32_t intValue4;
+  float stackFloat_4;
 
-  ptrVal2 = arg1;
-  iVal3 = arg1[5];
-  cVal1 = *(char *)(*arg1 + iVal3);
-  iVal4 = *(int32_t *)((char *)(*arg1 + iVal3) + 1);
-  if (cVal1 == '\x14') goto label_004bd845;
-  if (cVal1 == '\x15') {
-    iVal3 = Qvm_PopNumber(arg1,&arg1,&stackF_4);
-    if (iVal3 == 1) {
-      if (arg1 != (int32_t *)0x0) {
+  ptrVal2 = virtualMachine;
+  intValue3 = virtualMachine[5];
+  charValue1 = *(char *)(*virtualMachine + intValue3);
+  intValue4 = *(int32_t *)((char *)(*virtualMachine + intValue3) + 1);
+  if (charValue1 == '\x14') goto label_004bd845;
+  if (charValue1 == '\x15') {
+    intValue3 = Qvm_PopNumber(virtualMachine,&virtualMachine,&stackFloat_4);
+    if (intValue3 == 1) {
+      if (virtualMachine != (int32_t *)0x0) {
         ptrVal2[5] = ptrVal2[5] + 5;
-        return;
+        return 0;
       }
       goto label_004bd845;
     }
-    if (iVal3 == 2) {
-      if (stackF_4 != 0.0) {
+    if (intValue3 == 2) {
+      if (stackFloat_4 != 0.0) {
         ptrVal2[5] = ptrVal2[5] + 5;
-        return;
+        return 0;
       }
       goto label_004bd845;
     }
   }
   else {
-    if (cVal1 != '\x16') {
-      arg1[8] = 3;
-      arg1[4] = iVal3;
-      arg1[5] = iVal3 + 5;
-      return;
+    if (charValue1 != '\x16') {
+      virtualMachine[8] = 3;
+      virtualMachine[4] = intValue3;
+      virtualMachine[5] = intValue3 + 5;
+      return 0;
     }
-    iVal3 = Qvm_PopNumber(arg1,&arg1,&stackF_4);
-    if (iVal3 == 1) {
-      if (arg1 == (int32_t *)0x0) {
+    intValue3 = Qvm_PopNumber(virtualMachine,&virtualMachine,&stackFloat_4);
+    if (intValue3 == 1) {
+      if (virtualMachine == (int32_t *)0x0) {
         ptrVal2[5] = ptrVal2[5] + 5;
-        return;
+        return 0;
       }
       goto label_004bd845;
     }
-    if (iVal3 == 2) {
-      if (stackF_4 == 0.0) {
+    if (intValue3 == 2) {
+      if (stackFloat_4 == 0.0) {
         ptrVal2[5] = ptrVal2[5] + 5;
-        return;
+        return 0;
       }
       goto label_004bd845;
     }
   }
   ptrVal2[8] = 0xc;
   ptrVal2[4] = ptrVal2[5];
-  iVal4 = 0;
+  intValue4 = 0;
 label_004bd845:
-  ptrVal2[5] = ptrVal2[5] + iVal4 + 5;
-  return;
+  ptrVal2[5] = ptrVal2[5] + intValue4 + 5;
+  return 0;
 }

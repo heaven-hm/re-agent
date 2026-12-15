@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrainArea_IsSolid
  * Module    : discardterrainarea
- * Signature : uint32_t DiscardTerrainArea_IsSolid(uint32_t arg1, int32_t arg2, uint32_t *arg3)
+ * Signature : uint32_t DiscardTerrainArea_IsSolid(uint32_t valueA, int32_t size, uint32_t * center)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,77 +15,77 @@
  */
 #include "discardterrainarea.h"
 
-uint32_t DiscardTerrainArea_IsSolid(uint32_t arg1, int32_t arg2, uint32_t *arg3)
+uint32_t DiscardTerrainArea_IsSolid(uint32_t valueA, int32_t size, uint32_t * center)
 {
-  double dVal1;
-  double dVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  double * dPtr6;
-  uint32_t * uPtr7;
-  int32_t local_d0;
-  int32_t local_cc;
-  double local_bc;
-  double local_b4;
-  double local_ac;
-  int32_t local_a4;
-  double local_a0;
-  uint8_t local_98 [4];
-  uint32_t local_94;
-  uint32_t local_90 [4];
-  double local_80;
-  uint8_t local_78 [8];
-  uint32_t local_70 [4];
-  double local_60;
-  int32_t local_20;
-  double local_18;
+  double doubleValue1;
+  double doubleValue2;
+  int32_t intValue3;
+  int32_t intValue4;
+  uint32_t * uintPtr5;
+  double * doublePtr6;
+  uint32_t * uintPtr7;
+  int32_t localVar_d0;
+  int32_t localVar_cc;
+  double localVar_bc;
+  double localVar_b4;
+  double localVar_ac;
+  int32_t localVar_a4;
+  double localVar_a0;
+  uint8_t localVar_98 [4];
+  uint32_t localVar_94;
+  uint32_t localVar_90 [4];
+  double localVar_80;
+  uint8_t localVar_78 [8];
+  uint32_t localVar_70 [4];
+  double localVar_60;
+  int32_t localVar_20;
+  double localVar_18;
 
-  local_a0 = -(double)arg2;
-  dVal1 = (double)arg2 * 0.5;
-  uPtr5 = arg3;
-  dPtr6 = &local_bc;
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *(uint32_t *)dPtr6 = *uPtr5;
-    uPtr5 = uPtr5 + 1;
-    dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
+  localVar_a0 = -(double)size;
+  doubleValue1 = (double)size * 0.5;
+  uintPtr5 = center;
+  doublePtr6 = &localVar_bc;
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *(uint32_t *)doublePtr6 = *uintPtr5;
+    uintPtr5 = uintPtr5 + 1;
+    doublePtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr6 + 4));
   }
-  local_bc = local_bc - dVal1;
-  local_d0 = 0;
-  local_94 = arg1;
-  local_ac = dVal1 + local_ac;
-  iVal3 = (int32_t)(arg2 + (arg2 >> 0x1f & 0xfffU)) >> 0xc;
-  if (0 < iVal3) {
+  localVar_bc = localVar_bc - doubleValue1;
+  localVar_d0 = 0;
+  localVar_94 = valueA;
+  localVar_ac = doubleValue1 + localVar_ac;
+  intValue3 = (int32_t)(size + (size >> 0x1f & 0xfffU)) >> 0xc;
+  if (0 < intValue3) {
     do {
-      local_b4 = local_b4 - dVal1;
-      local_cc = 0;
-      if (0 < iVal3) {
+      localVar_b4 = localVar_b4 - doubleValue1;
+      localVar_cc = 0;
+      if (0 < intValue3) {
         do {
-          Coll_DropPointsMat(globalData_00a44344,local_78,&local_bc,1,&local_a0,0xff,0,0x80000000);
-          if ((local_20 == 0) || (-local_a0 < local_18)) {
+          Coll_DropPointsMat(globalData_00a44344,localVar_78,&localVar_bc,1,&localVar_a0,0xff,0,0x80000000);
+          if ((localVar_20 == 0) || (-localVar_a0 < localVar_18)) {
             return 2;
           }
-          dVal2 = local_60 + 40.96;
-          uPtr5 = local_70;
-          uPtr7 = local_90;
-          for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
-            *uPtr7 = *uPtr5;
-            uPtr5 = uPtr5 + 1;
-            uPtr7 = uPtr7 + 1;
+          doubleValue2 = localVar_60 + 40.96;
+          uintPtr5 = localVar_70;
+          uintPtr7 = localVar_90;
+          for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
+            *uintPtr7 = *uintPtr5;
+            uintPtr5 = uintPtr5 + 1;
+            uintPtr7 = uintPtr7 + 1;
           }
-          local_80 = dVal2;
-          Coll_GetPointMaterials(globalData_00a44344,&local_a4,local_90,1,0xc,local_98,0xffffffff);
-          if (*(float *)(local_a4 + 0xc) == 0.0) {
+          localVar_80 = doubleValue2;
+          Coll_GetPointMaterials(globalData_00a44344,&localVar_a4,localVar_90,1,0xc,localVar_98,0xffffffff);
+          if (*(float *)(localVar_a4 + 0xc) == 0.0) {
             return 2;
           }
-          local_b4 = local_b4 + 4096.0;
-          local_cc = local_cc + 1;
-        } while (local_cc < iVal3);
+          localVar_b4 = localVar_b4 + 4096.0;
+          localVar_cc = localVar_cc + 1;
+        } while (localVar_cc < intValue3);
       }
-      local_d0 = local_d0 + 1;
-      local_b4 = *(double *)(arg3 + 2);
-      local_bc = local_bc + 4096.0;
-    } while (local_d0 < iVal3);
+      localVar_d0 = localVar_d0 + 1;
+      localVar_b4 = *(double *)(center + 2);
+      localVar_bc = localVar_bc + 4096.0;
+    } while (localVar_d0 < intValue3);
   }
   return 1;
 }

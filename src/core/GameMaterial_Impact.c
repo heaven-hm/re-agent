@@ -3,7 +3,7 @@
  *
  * Name      : GameMaterial_Impact
  * Module    : core
- * Signature : uint32_t GameMaterial_Impact(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t *arg5)
+ * Signature : uint32_t GameMaterial_Impact(uint32_t type, uint32_t valueA, uint32_t valueB, uint32_t count, uint32_t * position)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "core.h"
 
-uint32_t GameMaterial_Impact(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t *arg5)
+uint32_t GameMaterial_Impact(uint32_t type, uint32_t valueA, uint32_t valueB, uint32_t count, uint32_t * position)
 {
-  uint32_t local_18;
-  uint32_t local_14;
-  uint32_t local_10;
-  uint32_t local_c;
-  uint32_t local_8;
-  uint32_t local_4;
+  uint32_t localVar_18;
+  uint32_t localVar_14;
+  uint32_t localVar_10;
+  uint32_t localVar_c;
+  uint32_t localVar_8;
+  uint32_t localVar_4;
 
-  local_14 = arg2;
-  local_18 = arg3;
-  local_4 = arg4;
-  local_10 = *arg5;
-  local_c = arg5[1];
-  local_8 = arg5[2];
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0053851a * 0x180 + (arg1 & 0xffff)])(0,&local_18);
-  return;
+  localVar_14 = valueA;
+  localVar_18 = valueB;
+  localVar_4 = count;
+  localVar_10 = *position;
+  localVar_c = position[1];
+  localVar_8 = position[2];
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0053851a * 0x180 + (type & 0xffff)])(0,&localVar_18);
+  return 0;
 }

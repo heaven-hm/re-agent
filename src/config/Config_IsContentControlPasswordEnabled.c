@@ -3,7 +3,7 @@
  *
  * Name      : Config_IsContentControlPasswordEnabled
  * Module    : config
- * Signature : uint32_t Config_IsContentControlPasswordEnabled(int32_t *arg1)
+ * Signature : uint32_t Config_IsContentControlPasswordEnabled(int32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "config.h"
 
-uint32_t Config_IsContentControlPasswordEnabled(int32_t *arg1)
+uint32_t Config_IsContentControlPasswordEnabled(int32_t * out)
 {
-  char cVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
+  char charValue1;
+  uint32_t uintValue2;
+  int32_t intValue3;
   int32_t * ptrVal4;
-  char * cPtr5;
+  char * charPtr5;
   int32_t aiStack_18 [2];
-  double stackD_10;
-  uint8_t * stackUPtr_8;
+  double stackDouble_10;
+  uint8_t * stackUintPtr_8;
 
-  uVal2 = 0xffffffff;
-  cPtr5 = &globalData_00bc79c8;
+  uintValue2 = 0xffffffff;
+  charPtr5 = &globalData_00bc79c8;
   do {
-    if (uVal2 == 0) break;
-    uVal2 = uVal2 - 1;
-    cVal1 = *cPtr5;
-    cPtr5 = cPtr5 + 1;
-  } while (cVal1 != '\0');
-  aiStack_18[0] = ~uVal2 - 1;
-  uVal2 = 0xffffffff;
-  cPtr5 = &globalData_00bc79c8;
+    if (uintValue2 == 0) break;
+    uintValue2 = uintValue2 - 1;
+    charValue1 = *charPtr5;
+    charPtr5 = charPtr5 + 1;
+  } while (charValue1 != '\0');
+  aiStack_18[0] = ~uintValue2 - 1;
+  uintValue2 = 0xffffffff;
+  charPtr5 = &globalData_00bc79c8;
   do {
-    if (uVal2 == 0) break;
-    uVal2 = uVal2 - 1;
-    cVal1 = *cPtr5;
-    cPtr5 = cPtr5 + 1;
-  } while (cVal1 != '\0');
-  stackUPtr_8 = &globalData_00567c74;
-  stackD_10 = (double)(~uVal2 - 1);
+    if (uintValue2 == 0) break;
+    uintValue2 = uintValue2 - 1;
+    charValue1 = *charPtr5;
+    charPtr5 = charPtr5 + 1;
+  } while (charValue1 != '\0');
+  stackUintPtr_8 = &globalData_00567c74;
+  stackDouble_10 = (double)(~uintValue2 - 1);
   ptrVal4 = aiStack_18;
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *arg1 = *ptrVal4;
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *out = *ptrVal4;
     ptrVal4 = ptrVal4 + 1;
-    arg1 = arg1 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

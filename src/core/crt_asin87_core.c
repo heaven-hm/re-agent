@@ -3,7 +3,7 @@
  *
  * Name      : crt_asin87_core
  * Module    : core
- * Signature : long double crt_asin87_core(int32_t arg1, uint32_t arg2)
+ * Signature : long double crt_asin87_core(int32_t param1, uint32_t param2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : reference-placeholder-resolution (address-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "core.h"
 
-long double crt_asin87_core(int32_t arg1, uint32_t arg2)
+long double crt_asin87_core(int32_t param1, uint32_t param2)
 {
   uint32_t inEAX;
   bool inZF;
   int16_t inFPUControlWord;
   long double inST0;
   long double extraOutST0;
-  long double fVal1;
+  long double floatValue1;
 
   if (inZF) {
-    if (((inEAX & 0xfffff) == 0) && (arg1 == 0)) {
+    if (((inEAX & 0xfffff) == 0) && (param1 == 0)) {
 label_0051697f:
-      fVal1 = _globalData_005443b0;
+      floatValue1 = _globalData_005443b0;
     }
     else {
-      fVal1 = (long double)Unresolved_004A9CCC();
+      floatValue1 = (long double)Unresolved_004A9CCC();
     }
     if (globalData_00936058 == 0) {
-      fVal1 = (long double)Unresolved_004A9C57();
-      return fVal1;
+      floatValue1 = (long double)Unresolved_004A9C57();
+      return floatValue1;
     }
   }
   else {
@@ -43,19 +43,19 @@ label_0051697f:
       inST0 = extraOutST0;
     }
     if (inEAX < 0x3ff00000) {
-      fVal1 = (long double)fpatan(inST0,SQRT(((long double)1 - inST0) * ((long double)1 + inST0)));
+      floatValue1 = (long double)fpatan(inST0,SQRT(((long double)1 - inST0) * ((long double)1 + inST0)));
     }
     else {
-      if ((0x3ff00000 < inEAX) || ((arg2 & 0xfffff) != 0 || arg1 != 0)) goto label_0051697f;
-      fVal1 = _globalData_005443ba;
-      if ((arg2 & 0x80000000) != 0) {
-        fVal1 = -_globalData_005443ba;
+      if ((0x3ff00000 < inEAX) || ((param2 & 0xfffff) != 0 || param1 != 0)) goto label_0051697f;
+      floatValue1 = _globalData_005443ba;
+      if ((param2 & 0x80000000) != 0) {
+        floatValue1 = -_globalData_005443ba;
       }
     }
     if (globalData_00936058 == 0) {
-      fVal1 = (long double)__math_exit();
-      return fVal1;
+      floatValue1 = (long double)__math_exit();
+      return floatValue1;
     }
   }
-  return fVal1;
+  return floatValue1;
 }

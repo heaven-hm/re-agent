@@ -18,5 +18,5 @@
 uint32_t ComputerObject_Delete(void)
 {
   QCube_RemoveCallback(ComputerObject_Notify);
-  return;
+  return 0;
 }

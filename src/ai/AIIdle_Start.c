@@ -3,7 +3,7 @@
  *
  * Name      : AIIdle_Start
  * Module    : ai
- * Signature : uint32_t AIIdle_Start(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t AIIdle_Start(uint32_t aiState, int32_t valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "ai.h"
 
-uint32_t AIIdle_Start(uint32_t arg1, int32_t arg2)
+uint32_t AIIdle_Start(uint32_t aiState, int32_t valueA)
 {
-  *(CodePointer **)(arg2 + 0x18) = AIIdle_Update;
-  return;
+  *(CodePointer **)(valueA + 0x18) = AIIdle_Update;
+  return 0;
 }

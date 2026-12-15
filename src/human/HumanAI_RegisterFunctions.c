@@ -86,5 +86,5 @@ uint32_t HumanAI_RegisterFunctions(void)
   Script_RegisterIntFunction
             (string_AIFunction_GetAnimationToPlay_0053d424,AIFunction_GetAnimationToPlay,0,0);
   Script_RegisterFunction(string_AIFunction_SendResponse_0053d40c,AIFunction_SendResponse,0,0);
-  return;
+  return 0;
 }

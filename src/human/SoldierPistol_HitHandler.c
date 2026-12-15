@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_HitHandler
  * Module    : human
- * Signature : uint32_t SoldierPistol_HitHandler(double arg1, uint32_t *arg2)
+ * Signature : uint32_t SoldierPistol_HitHandler(double human, uint32_t * hit)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,72 +15,72 @@
  */
 #include "human.h"
 
-uint32_t SoldierPistol_HitHandler(double arg1, uint32_t *arg2)
+uint32_t SoldierPistol_HitHandler(double human, uint32_t * hit)
 {
-  float * fPtr1;
-  char cVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  int32_t iVal6;
-  uint8_t stackArr_34 [24];
-  uint32_t stackU_1c;
-  uint32_t stackU_18;
-  uint32_t stackU_14;
-  uint8_t * stackUPtr_c;
-  uint32_t stackU_8;
-  uint32_t stackU_4;
+  float * floatPtr1;
+  char charValue2;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  uint32_t * uintPtr5;
+  int32_t hitZone;
+  uint8_t stackBytes_34 [24];
+  uint32_t stackUint_1c;
+  uint32_t stackUint_18;
+  uint32_t stackUint_14;
+  uint8_t * stackUintPtr_c;
+  uint32_t stackUint_8;
+  uint32_t stackUint_4;
 
-  uPtr5 = arg2;
-  iVal4 = (int32_t)arg1;
-  cVal2 = '\0';
-  iVal6 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x800));
-  fPtr1 = (float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x254));
-  if ((iVal6 == 0) || (cVal2 = *(char *)(iVal6 + 0x3abd), *(char *)(iVal6 + 0x3abc) == '\0')) {
-    iVal6 = Human_GetHitZone(arg1,arg2);
-    *(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x2e8)) = iVal6;
-    HumanDamage_GetZone(fPtr1,iVal6);
-    if (((iVal6 == 0xf) || (iVal6 == 0x10)) && (cVal2 != '\0')) {
-      arg1 = (float)arg2[1];
+  uintPtr5 = hit;
+  intValue4 = (int32_t)human;
+  charValue2 = '\0';
+  hitZone = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)human + 0x800));
+  floatPtr1 = (float *)(uintptr_t)(int64_t)(((int32_t)human + 0x254));
+  if ((hitZone == 0) || (charValue2 = *(char *)(hitZone + 0x3abd), *(char *)(hitZone + 0x3abc) == '\0')) {
+    hitZone = Human_GetHitZone(human,hit);
+    *(int32_t *)(uintptr_t)(int64_t)(((int32_t)human + 0x2e8)) = hitZone;
+    HumanDamage_GetZone(floatPtr1,hitZone);
+    if (((hitZone == 0xf) || (hitZone == 0x10)) && (charValue2 != '\0')) {
+      human = (float)hit[1];
     }
     else {
-      arg1 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0x264 + iVal6 * 8)) * (float)arg2[1];
+      human = *(float *)(uintptr_t)(int64_t)(((int32_t)human + 0x264 + hitZone * 8)) * (float)hit[1];
     }
-    *(float *)(iVal4 + 0x260 + iVal6 * 8) = arg1 + *(float *)(iVal4 + 0x260 + iVal6 * 8);
-    *fPtr1 = arg1 + *fPtr1;
-    Human_Bleed(iVal4,arg2 + 2,*arg2);
-    arg1 = arg1 + *(float *)(iVal4 + 0xd08);
-    uVal3 = *(uint32_t *)(iVal4 + 0x2f4);
-    *(float *)(iVal4 + 0xd08) = arg1;
-    if (*(float *)(iVal4 + 600) <= *fPtr1) {
-      *(double *)(iVal4 + 0xd20) = (double)(float)arg2[2];
-      *(double *)(iVal4 + 0xd28) = (double)(float)arg2[3];
-      *(double *)(iVal4 + 0xd30) = (double)(float)arg2[4];
-      if (*(int32_t *)(arg2[6] + 0x610) == 2) {
-        *(uint32_t *)(iVal4 + 0xd1c) = 1;
+    *(float *)(intValue4 + 0x260 + hitZone * 8) = human + *(float *)(intValue4 + 0x260 + hitZone * 8);
+    *floatPtr1 = human + *floatPtr1;
+    Human_Bleed(intValue4,hit + 2,*hit);
+    human = human + *(float *)(intValue4 + 0xd08);
+    uintValue3 = *(uint32_t *)(intValue4 + 0x2f4);
+    *(float *)(intValue4 + 0xd08) = human;
+    if (*(float *)(intValue4 + 600) <= *floatPtr1) {
+      *(double *)(intValue4 + 0xd20) = (double)(float)hit[2];
+      *(double *)(intValue4 + 0xd28) = (double)(float)hit[3];
+      *(double *)(intValue4 + 0xd30) = (double)(float)hit[4];
+      if (*(int32_t *)(hit[6] + 0x610) == 2) {
+        *(uint32_t *)(intValue4 + 0xd1c) = 1;
       }
       else {
-        *(uint32_t *)(iVal4 + 0xd1c) = 2;
+        *(uint32_t *)(intValue4 + 0xd1c) = 2;
       }
-      arg2 = (uint32_t *)(uVal3 | 0x20000);
-      *(uint8_t *)(iVal4 + 0xcf5) = 1;
+      hit = (uint32_t *)(uintValue3 | 0x20000);
+      *(uint8_t *)(intValue4 + 0xcf5) = 1;
     }
     else {
-      arg2 = (uint32_t *)uVal3;
-      if (*(float *)(iVal4 + 0xd04) < arg1) {
-        arg2 = (uint32_t *)(uVal3 | 0x10000);
-        *(uint32_t *)(iVal4 + 0xd08) = 0;
+      hit = (uint32_t *)uintValue3;
+      if (*(float *)(intValue4 + 0xd04) < human) {
+        hit = (uint32_t *)(uintValue3 | 0x10000);
+        *(uint32_t *)(intValue4 + 0xd08) = 0;
       }
-      Human_SayTimed(iVal4,string_ai_hit_0053e690,3);
+      Human_SayTimed(intValue4,string_ai_hit_0053e690,3);
     }
-    *(uint32_t **)(iVal4 + 0x2f4) = arg2;
+    *(uint32_t **)(intValue4 + 0x2f4) = hit;
   }
-  stackU_8 = uPtr5[5];
-  stackUPtr_c = stackArr_34;
-  stackU_1c = 0xf;
-  stackU_18 = 1;
-  stackU_14 = 0;
-  stackU_4 = stackU_8;
-  HumanAI_Send(*(uint32_t *)(iVal4 + 0x800),&stackU_1c);
-  return;
+  stackUint_8 = uintPtr5[5];
+  stackUintPtr_c = stackBytes_34;
+  stackUint_1c = 0xf;
+  stackUint_18 = 1;
+  stackUint_14 = 0;
+  stackUint_4 = stackUint_8;
+  HumanAI_Send(*(uint32_t *)(intValue4 + 0x800),&stackUint_1c);
+  return 0;
 }

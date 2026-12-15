@@ -3,7 +3,7 @@
  *
  * Name      : SCameraControl_RemoveSymbols
  * Module    : scameracontrol
- * Signature : uint32_t SCameraControl_RemoveSymbols(int32_t arg1)
+ * Signature : uint32_t SCameraControl_RemoveSymbols(int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "scameracontrol.h"
 
-uint32_t SCameraControl_RemoveSymbols(int32_t arg1)
+uint32_t SCameraControl_RemoveSymbols(int32_t count)
 {
-  uint16_t uVal1;
-  int32_t iVal2;
-  uint8_t stackArr_c0 [64];
-  uint8_t stackArr_80 [128];
+  uint16_t type;
+  int32_t deactivateEvent;
+  uint8_t stackBytes_c0 [64];
+  uint8_t stackBytes_80 [128];
 
-  if (*(char *)(arg1 + 0x2a1) != '\0') {
-    uVal1 = Terminal_GetType();
-    iVal2 = Level_GetDeactivateEvent();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + iVal2 * 0x180])(arg1);
-    Task_GetName(stackArr_c0,arg1);
-    *(uint8_t *)(arg1 + 0x2a1) = 0;
-    Game_DataSymbolLoad(stackArr_80,string_s_isDetection_0053c590,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
+  if (*(char *)(count + 0x2a1) != '\0') {
+    type = Terminal_GetType();
+    deactivateEvent = Level_GetDeactivateEvent();
+    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + deactivateEvent * 0x180])(count);
+    Task_GetName(stackBytes_c0,count);
+    *(uint8_t *)(count + 0x2a1) = 0;
+    Game_DataSymbolLoad(stackBytes_80,string_s_isDetection_0053c590,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
   }
-  return;
+  return 0;
 }

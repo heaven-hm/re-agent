@@ -20,5 +20,5 @@ uint32_t Static_Delete(void)
   if (globalData_00a758b0 != 0) {
     globalData_00a758b0 = 0;
   }
-  return;
+  return 0;
 }

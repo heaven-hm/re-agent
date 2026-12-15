@@ -3,7 +3,7 @@
  *
  * Name      : Graph_GetNodeMatrix
  * Module    : graph
- * Signature : uint32_t Graph_GetNodeMatrix(float *arg1, int32_t arg2, int32_t arg3)
+ * Signature : uint32_t Graph_GetNodeMatrix(float * out, int32_t node, int32_t rotate)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "graph.h"
 
-uint32_t Graph_GetNodeMatrix(float *arg1, int32_t arg2, int32_t arg3)
+uint32_t Graph_GetNodeMatrix(float * out, int32_t node, int32_t rotate)
 {
-  int32_t iVal1;
-  float * fPtr2;
-  float local_28 [4];
-  float local_18;
-  float local_14;
-  float local_10;
-  float local_c;
-  float local_8;
-  int32_t local_4;
+  int32_t intValue1;
+  float * floatPtr2;
+  float localVar_28 [4];
+  float localVar_18;
+  float localVar_14;
+  float localVar_10;
+  float localVar_c;
+  float localVar_8;
+  int32_t localVar_4;
 
-  if (arg3 == '\0') {
-    *arg1 = 1.0;
-    arg1[1] = 0.0;
-    arg1[2] = 0.0;
-    arg1[3] = 0.0;
-    arg1[4] = 1.0;
-    arg1[5] = 0.0;
-    arg1[6] = 0.0;
-    arg1[7] = 0.0;
-    arg1[8] = 1.0;
-    arg1[9] = 0.0;
+  if (rotate == '\0') {
+    *out = 1.0;
+    out[1] = 0.0;
+    out[2] = 0.0;
+    out[3] = 0.0;
+    out[4] = 1.0;
+    out[5] = 0.0;
+    out[6] = 0.0;
+    out[7] = 0.0;
+    out[8] = 1.0;
+    out[9] = 0.0;
   }
   else {
-    Matrix_SetRotZ(arg1,*(uint32_t *)(arg2 + 0x20));
+    Matrix_SetRotZ(out,*(uint32_t *)(node + 0x20));
   }
-  if (*(char *)(*(int32_t *)(arg2 + 0x134) + 100) != '\0') {
-    iVal1 = *(int32_t *)(*(int32_t *)(arg2 + 0x134) + 0x14);
-    local_28[0] = *(float *)(iVal1 + 0x7c) * arg1[1] +
-                  arg1[2] * *(float *)(iVal1 + 0x88) + *arg1 * *(float *)(iVal1 + 0x70);
-    local_28[1] = *(float *)(iVal1 + 0x80) * arg1[1] +
-                  *(float *)(iVal1 + 0x8c) * arg1[2] + *arg1 * *(float *)(iVal1 + 0x74);
-    local_28[2] = *(float *)(iVal1 + 0x84) * arg1[1] +
-                  *(float *)(iVal1 + 0x78) * *arg1 + arg1[2] * *(float *)(iVal1 + 0x90);
-    local_28[3] = arg1[3] * *(float *)(iVal1 + 0x70) +
-                  arg1[4] * *(float *)(iVal1 + 0x7c) + *(float *)(iVal1 + 0x88) * arg1[5];
-    local_18 = arg1[3] * *(float *)(iVal1 + 0x74) +
-               *(float *)(iVal1 + 0x80) * arg1[4] + *(float *)(iVal1 + 0x8c) * arg1[5];
-    local_14 = *(float *)(iVal1 + 0x90) * arg1[5] +
-               *(float *)(iVal1 + 0x78) * arg1[3] + arg1[4] * *(float *)(iVal1 + 0x84);
-    local_10 = *(float *)(iVal1 + 0x7c) * arg1[7] +
-               arg1[8] * *(float *)(iVal1 + 0x88) + arg1[6] * *(float *)(iVal1 + 0x70);
-    local_c = *(float *)(iVal1 + 0x80) * arg1[7] +
-              *(float *)(iVal1 + 0x8c) * arg1[8] + arg1[6] * *(float *)(iVal1 + 0x74);
-    local_4 = *(int32_t *)(iVal1 + 0x94) + 1 + (int32_t)arg1[9];
-    local_8 = *(float *)(iVal1 + 0x84) * arg1[7] +
-              *(float *)(iVal1 + 0x78) * arg1[6] + arg1[8] * *(float *)(iVal1 + 0x90);
-    fPtr2 = local_28;
-    for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
-      *arg1 = *fPtr2;
-      fPtr2 = fPtr2 + 1;
-      arg1 = arg1 + 1;
+  if (*(char *)(*(int32_t *)(node + 0x134) + 100) != '\0') {
+    intValue1 = *(int32_t *)(*(int32_t *)(node + 0x134) + 0x14);
+    localVar_28[0] = *(float *)(intValue1 + 0x7c) * out[1] +
+                  out[2] * *(float *)(intValue1 + 0x88) + *out * *(float *)(intValue1 + 0x70);
+    localVar_28[1] = *(float *)(intValue1 + 0x80) * out[1] +
+                  *(float *)(intValue1 + 0x8c) * out[2] + *out * *(float *)(intValue1 + 0x74);
+    localVar_28[2] = *(float *)(intValue1 + 0x84) * out[1] +
+                  *(float *)(intValue1 + 0x78) * *out + out[2] * *(float *)(intValue1 + 0x90);
+    localVar_28[3] = out[3] * *(float *)(intValue1 + 0x70) +
+                  out[4] * *(float *)(intValue1 + 0x7c) + *(float *)(intValue1 + 0x88) * out[5];
+    localVar_18 = out[3] * *(float *)(intValue1 + 0x74) +
+               *(float *)(intValue1 + 0x80) * out[4] + *(float *)(intValue1 + 0x8c) * out[5];
+    localVar_14 = *(float *)(intValue1 + 0x90) * out[5] +
+               *(float *)(intValue1 + 0x78) * out[3] + out[4] * *(float *)(intValue1 + 0x84);
+    localVar_10 = *(float *)(intValue1 + 0x7c) * out[7] +
+               out[8] * *(float *)(intValue1 + 0x88) + out[6] * *(float *)(intValue1 + 0x70);
+    localVar_c = *(float *)(intValue1 + 0x80) * out[7] +
+              *(float *)(intValue1 + 0x8c) * out[8] + out[6] * *(float *)(intValue1 + 0x74);
+    localVar_4 = *(int32_t *)(intValue1 + 0x94) + 1 + (int32_t)out[9];
+    localVar_8 = *(float *)(intValue1 + 0x84) * out[7] +
+              *(float *)(intValue1 + 0x78) * out[6] + out[8] * *(float *)(intValue1 + 0x90);
+    floatPtr2 = localVar_28;
+    for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 + -1) {
+      *out = *floatPtr2;
+      floatPtr2 = floatPtr2 + 1;
+      out = out + 1;
     }
   }
-  return;
+  return 0;
 }

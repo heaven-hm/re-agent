@@ -19,5 +19,5 @@ uint32_t SoundSysController_Run(void)
 {
   SoundSys_Update();
   Stream_Update();
-  return;
+  return 0;
 }

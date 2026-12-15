@@ -20,5 +20,5 @@ uint32_t Palette_Register(void)
   globalData_00a84a48 = RenderMode_CreateMethod(string_AllocPalette_0054720c);
   globalData_00a84a40 = RenderMode_CreateMethod(string_DeAllocPalette_005471fc);
   globalData_00a84a44 = RenderMode_CreateMethod(string_DownloadPalette_005471ec);
-  return;
+  return 0;
 }

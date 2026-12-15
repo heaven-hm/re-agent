@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_HasKiller
  * Module    : human
- * Signature : uint32_t HumanCamera_HasKiller(int32_t arg1)
+ * Signature : uint32_t HumanCamera_HasKiller(int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_HasKiller(int32_t arg1)
+uint32_t HumanCamera_HasKiller(int32_t count)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
-  char cVal3;
-  uint32_t uVal4;
+  char charValue3;
+  uint32_t type;
   uint16_t extraOutVar;
 
-  if (*(int32_t **)(arg1 + 0x68) != (int32_t *)0x0) {
-    iVal1 = **(int32_t **)(arg1 + 0x68);
-    uVal4 = HumanPlayer_GetType();
-    cVal3 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(iVal1 + 0x1c)) & 0xFFFFULL))),uVal4);
-    if (((cVal3 != '\0') && (ptrVal2 = *(int32_t **)(iVal1 + 0xde8), ptrVal2 != (int32_t *)0x0)) &&
+  if (*(int32_t **)(count + 0x68) != (int32_t *)0x0) {
+    intValue1 = **(int32_t **)(count + 0x68);
+    type = HumanPlayer_GetType();
+    charValue3 = TaskType_IsA(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(intValue1 + 0x1c)) & 0xFFFFULL))),type);
+    if (((charValue3 != '\0') && (ptrVal2 = *(int32_t **)(intValue1 + 0xde8), ptrVal2 != (int32_t *)0x0)) &&
        (*ptrVal2 != 0)) {
       return 1;
     }

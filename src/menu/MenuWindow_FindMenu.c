@@ -3,7 +3,7 @@
  *
  * Name      : MenuWindow_FindMenu
  * Module    : menu
- * Signature : uint32_t MenuWindow_FindMenu(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t MenuWindow_FindMenu(int32_t weight, int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "menu.h"
 
-uint32_t MenuWindow_FindMenu(int32_t arg1, int32_t arg2)
+uint32_t MenuWindow_FindMenu(int32_t weight, int32_t task)
 {
-  int16_t sVal1;
+  int16_t type;
 
-  sVal1 = MenuManager_GetType();
-  if (*(int16_t *)(arg2 + 0x1c) != sVal1) {
+  type = MenuManager_GetType();
+  if (*(int16_t *)(task + 0x1c) != type) {
     do {
-      arg2 = *(int32_t *)(arg2 + 0x14);
-      if (arg2 == 0) {
-        *(uint32_t *)(arg1 + 0x44) = 0;
-        return;
+      task = *(int32_t *)(task + 0x14);
+      if (task == 0) {
+        *(uint32_t *)(weight + 0x44) = 0;
+        return 0;
       }
-      sVal1 = MenuManager_GetType();
-    } while (*(int16_t *)(arg2 + 0x1c) != sVal1);
+      type = MenuManager_GetType();
+    } while (*(int16_t *)(task + 0x1c) != type);
   }
-  *(int32_t *)(arg1 + 0x44) = arg2;
-  return;
+  *(int32_t *)(weight + 0x44) = task;
+  return 0;
 }

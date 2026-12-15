@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjective_Delete
  * Module    : menu
- * Signature : uint32_t ComputerObjective_Delete(int32_t arg1)
+ * Signature : uint32_t ComputerObjective_Delete(int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObjective_Delete(int32_t arg1)
+uint32_t ComputerObjective_Delete(int32_t count)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  VarString_Free(arg1 + 0x20);
-  arg1 = arg1 + 0xe4;
-  iVal1 = 6;
+  VarString_Free(count + 0x20);
+  count = count + 0xe4;
+  intValue1 = 6;
   do {
-    VarString_Free(arg1 + -0x50);
-    VarString_Free(arg1);
-    arg1 = arg1 + 0xcc;
-    iVal1 = iVal1 + -1;
-  } while (iVal1 != 0);
+    VarString_Free(count + -0x50);
+    VarString_Free(count);
+    count = count + 0xcc;
+    intValue1 = intValue1 + -1;
+  } while (intValue1 != 0);
   globalData_005bdc78 = 0;
-  return;
+  return 0;
 }

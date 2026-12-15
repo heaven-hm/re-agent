@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_JumpEnter
  * Module    : human
- * Signature : uint32_t HumanPlayer_JumpEnter(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_JumpEnter(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_JumpEnter(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_JumpEnter(int32_t stateMachine, int32_t human)
 {
-  int32_t iVal1;
-  CodePointer * cPtr2;
-  float fVal3;
-  float fVal4;
-  int16_t sVal5;
-  float stackF_c;
+  int32_t intValue1;
+  CodePointer * charPtr2;
+  float floatValue3;
+  float floatValue4;
+  int16_t type;
+  float stackFloat_c;
 
-  if ((*(int32_t **)(arg2 + 0x768) != (int32_t *)0x0) &&
-     (iVal1 = **(int32_t **)(arg2 + 0x768), iVal1 != 0)) {
-    sVal5 = Elevator_GetType();
-    if (*(int16_t *)(iVal1 + 0x1c) == sVal5) {
-      *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-      *(uint32_t *)(arg1 + 0x10) = 0;
-      cPtr2 = (CodePointer *)**(uint32_t **)(arg1 + 4);
-      *(CodePointer **)(arg1 + 0x14) = cPtr2;
-      (*cPtr2)(arg1,arg2);
-      return;
+  if ((*(int32_t **)(human + 0x768) != (int32_t *)0x0) &&
+     (intValue1 = **(int32_t **)(human + 0x768), intValue1 != 0)) {
+    type = Elevator_GetType();
+    if (*(int16_t *)(intValue1 + 0x1c) == type) {
+      *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
+      *(uint32_t *)(stateMachine + 0x10) = 0;
+      charPtr2 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
+      *(CodePointer **)(stateMachine + 0x14) = charPtr2;
+      (*charPtr2)(stateMachine,human);
+      return 0;
     }
   }
-  *(uint8_t *)(arg2 + 0x33d) = 0;
-  Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0);
-  Anim_SetSpeed(arg2 + 0x68,0,0x3ecccccd);
-  Sound_Play(*(uint32_t *)(arg2 + 0x4ec),string_jump_1_00538d6c);
-  stackF_c = *(float *)(arg2 + 0x520);
-  fVal3 = *(float *)(arg2 + 0x524);
-  if ((stackF_c != 0.0) || (fVal3 != 0.0)) {
-    fVal4 = 1.0 / SQRT(fVal3 * fVal3 + stackF_c * stackF_c);
-    stackF_c = _globalData_0056e1ec * stackF_c * fVal4;
-    fVal3 = fVal3 * fVal4 * _globalData_0056e1ec;
+  *(uint8_t *)(human + 0x33d) = 0;
+  Human_PlayAnimSlot(human,*(uint32_t *)(stateMachine + 0x10),0);
+  Anim_SetSpeed(human + 0x68,0,0x3ecccccd);
+  Sound_Play(*(uint32_t *)(human + 0x4ec),string_jump_1_00538d6c);
+  stackFloat_c = *(float *)(human + 0x520);
+  floatValue3 = *(float *)(human + 0x524);
+  if ((stackFloat_c != 0.0) || (floatValue3 != 0.0)) {
+    floatValue4 = 1.0 / SQRT(floatValue3 * floatValue3 + stackFloat_c * stackFloat_c);
+    stackFloat_c = _globalData_0056e1ec * stackFloat_c * floatValue4;
+    floatValue3 = floatValue3 * floatValue4 * _globalData_0056e1ec;
   }
-  fVal4 = _globalData_0056e1f0 + *(float *)(arg2 + 0x730);
-  *(float *)(arg2 + 0x664) = stackF_c + *(float *)(arg2 + 0x728);
-  *(float *)(arg2 + 0x668) = fVal3 + *(float *)(arg2 + 0x72c);
-  *(float *)(arg2 + 0x66c) = fVal4;
-  Human_LeaveGround(arg2);
-  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_JumpUpdate;
-  return;
+  floatValue4 = _globalData_0056e1f0 + *(float *)(human + 0x730);
+  *(float *)(human + 0x664) = stackFloat_c + *(float *)(human + 0x728);
+  *(float *)(human + 0x668) = floatValue3 + *(float *)(human + 0x72c);
+  *(float *)(human + 0x66c) = floatValue4;
+  Human_LeaveGround(human);
+  *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_JumpUpdate;
+  return 0;
 }

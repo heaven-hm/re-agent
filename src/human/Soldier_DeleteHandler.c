@@ -3,7 +3,7 @@
  *
  * Name      : Soldier_DeleteHandler
  * Module    : human
- * Signature : uint32_t Soldier_DeleteHandler(int32_t arg1)
+ * Signature : uint32_t Soldier_DeleteHandler(int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "human.h"
 
-uint32_t Soldier_DeleteHandler(int32_t arg1)
+uint32_t Soldier_DeleteHandler(int32_t human)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
+  uint32_t world;
+  uint32_t type;
 
-  if (*(char *)(arg1 + 0xd01) != '\0') {
-    BoneDynCubeObj_Deinit(arg1);
-    uVal1 = Game_GetWorld(arg1);
-    DynCube_Remove(uVal1);
+  if (*(char *)(human + 0xd01) != '\0') {
+    BoneDynCubeObj_Deinit(human);
+    world = Game_GetWorld(human);
+    DynCube_Remove(world);
   }
-  uVal2 = Human_GetType();
-  (**(CodePointer **)(&globalData_00a976e0 + (uVal2 & 0xffff) * 4))(arg1);
-  return;
+  type = Human_GetType();
+  (**(CodePointer **)(&globalData_00a976e0 + (type & 0xffff) * 4))(human);
+  return 0;
 }

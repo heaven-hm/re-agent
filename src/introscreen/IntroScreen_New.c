@@ -3,7 +3,7 @@
  *
  * Name      : IntroScreen_New
  * Module    : introscreen
- * Signature : uint32_t IntroScreen_New(uint32_t arg1, int32_t arg2, uint32_t arg3)
+ * Signature : uint32_t IntroScreen_New(uint32_t parent, int32_t mode, uint32_t loop)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "introscreen.h"
 
-uint32_t IntroScreen_New(uint32_t arg1, int32_t arg2, uint32_t arg3)
+uint32_t IntroScreen_New(uint32_t parent, int32_t mode, uint32_t loop)
 {
-  int32_t iVal1;
+  int32_t uSA;
   uint32_t inEDX;
-  uint16_t uVal2;
+  uint16_t uintValue2;
   uint16_t extraOutVar;
-  uint32_t local_c;
-  uint8_t ** local_8;
-  uint8_t local_4;
+  uint32_t localVar_c;
+  uint8_t ** localVar_8;
+  uint8_t localVar_4;
 
-  uVal2 = (uint16_t)((uint32_t)inEDX >> 0x10);
-  if (arg2 == 0) {
-    iVal1 = AppContext_IsUSA();
-    local_8 = &globalPointer_string_INTROSCREEN_eidos_avi_005393f8;
-    if (iVal1 == 0) {
-      local_8 = &globalPointer_string_INTROSCREEN_eidos_avi_005393e8;
+  uintValue2 = (uint16_t)((uint32_t)inEDX >> 0x10);
+  if (mode == 0) {
+    uSA = AppContext_IsUSA();
+    localVar_8 = &globalPointer_string_INTROSCREEN_eidos_avi_005393f8;
+    if (uSA == 0) {
+      localVar_8 = &globalPointer_string_INTROSCREEN_eidos_avi_005393e8;
     }
-    local_c = 4;
-    uVal2 = extraOutVar;
+    localVar_c = 4;
+    uintValue2 = extraOutVar;
   }
   else {
-    if (arg2 != 1) {
+    if (mode != 1) {
       Error_Show(string_Invalid_introscreen_mode_00539524);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    local_8 = &globalPointer_string_INTROSCREEN_outro_avi_00539408;
-    local_c = 1;
+    localVar_8 = &globalPointer_string_INTROSCREEN_outro_avi_00539408;
+    localVar_c = 1;
   }
-  local_4 = arg3;
-  Task_New(arg1,((uint32_t)(((uint64_t)(uVal2) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),&local_c);
-  return;
+  localVar_4 = loop;
+  Task_New(parent,((uint32_t)(((uint64_t)(uintValue2) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),&localVar_c);
+  return 0;
 }

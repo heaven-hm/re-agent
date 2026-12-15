@@ -3,7 +3,7 @@
  *
  * Name      : HumanState_Enter04
  * Module    : human
- * Signature : uint32_t HumanState_Enter04(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanState_Enter04(int32_t param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "human.h"
 
-uint32_t HumanState_Enter04(int32_t arg1, int32_t arg2)
+uint32_t HumanState_Enter04(int32_t param1, int32_t param2)
 {
-  int32_t iVal1;
-  long double fVal2;
-  long double fVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
+  int32_t intValue1;
+  long double phase;
+  long double length;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
 
-  iVal1 = arg2 + 0x68;
-  *(uint8_t *)(arg2 + 0x33d) = 0;
-  fVal2 = (long double)Anim_GetPhase(iVal1,0);
-  if (*(int32_t *)(arg1 + 0xc) == 0x1c) {
-    uVal4 = *(uint32_t *)(arg1 + 0x10);
-    uVal5 = 0;
+  intValue1 = param2 + 0x68;
+  *(uint8_t *)(param2 + 0x33d) = 0;
+  phase = (long double)Anim_GetPhase(intValue1,0);
+  if (*(int32_t *)(param1 + 0xc) == 0x1c) {
+    uintValue4 = *(uint32_t *)(param1 + 0x10);
+    uintValue5 = 0;
   }
   else {
-    uVal4 = *(uint32_t *)(arg1 + 0x10);
-    uVal5 = 0x3e4ccccd;
+    uintValue4 = *(uint32_t *)(param1 + 0x10);
+    uintValue5 = 0x3e4ccccd;
   }
-  Human_PlayAnimSlot(arg2,uVal4,uVal5);
-  switch(igi_float_bits(*(uint32_t *)(arg1 + 0xc))) {
+  Human_PlayAnimSlot(param2,uintValue4,uintValue5);
+  switch(igi_float_bits(*(uint32_t *)(param1 + 0xc))) {
   case 1084227584u:
   case 1086324736u:
   case 0xc:
   case 0x17:
-    fVal3 = (long double)Anim_GetLength(iVal1,0);
-    Anim_SetTime(iVal1,0,(float)(fVal3 * (long double)(float)fVal2));
+    length = (long double)Anim_GetLength(intValue1,0);
+    Anim_SetTime(intValue1,0,(float)(length * (long double)(float)phase));
   }
-  HumanPlayer_RequestWeaponAnim(arg2,3);
-  *(CodePointer **)(arg1 + 0x14) = HumanState_Update04;
-  return;
+  HumanPlayer_RequestWeaponAnim(param2,3);
+  *(CodePointer **)(param1 + 0x14) = HumanState_Update04;
+  return 0;
 }

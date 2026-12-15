@@ -3,9 +3,9 @@
  *
  * Name      : Resource_Free
  * Module    : core
- * Signature : uint32_t Resource_Free(int32_t arg1)
+ * Signature : uint32_t Resource_Free(int32_t result)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,57 +15,57 @@
  */
 #include "core.h"
 
-uint32_t Resource_Free(int32_t arg1)
+uint32_t Resource_Free(int32_t result)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
-  int32_t iVal5;
-  int32_t iVal6;
+  uint32_t uintValue1;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
+  int32_t intValue5;
+  int32_t intValue6;
 
-  switch(igi_float_bits(*(uint32_t *)(arg1 + 0x24))) {
+  switch(igi_float_bits(*(uint32_t *)(result + 0x24))) {
   case 0u:
-    uPtr3 = *(uint32_t **)(arg1 + 0x14);
-    for (uPtr4 = (uint32_t *)**(uint32_t **)(arg1 + 0x14); uPtr4 != (uint32_t *)0x0;
-        uPtr4 = (uint32_t *)*uPtr4) {
-      ((uint32_t (*)())Resource_Free)(uPtr3[2]);
-      uPtr3 = uPtr4;
+    uintPtr3 = *(uint32_t **)(result + 0x14);
+    for (uintPtr4 = (uint32_t *)**(uint32_t **)(result + 0x14); uintPtr4 != (uint32_t *)0x0;
+        uintPtr4 = (uint32_t *)*uintPtr4) {
+      ((uint32_t (*)())Resource_Free)(uintPtr3[2]);
+      uintPtr3 = uintPtr4;
     }
-    List_Remove(arg1);
-    File_Unload(*(uint32_t *)(arg1 + 0x34));
+    List_Remove(result);
+    File_Unload(*(uint32_t *)(result + 0x34));
     goto label_004b5cf2;
   case 1065353216u:
   case 1082130432u:
-    List_Remove(arg1 + 8);
+    List_Remove(result + 8);
     break;
   case 1073741824u:
-    File_Unload(*(uint32_t *)(arg1 + 0x34));
+    File_Unload(*(uint32_t *)(result + 0x34));
     break;
   case 1077936128u:
-    List_Remove(arg1);
+    List_Remove(result);
     globalData_00943e28 = globalData_00943e28 + -1;
-    iVal6 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + arg1));
-    if (iVal6 == globalData_00943e28) {
-      return;
+    intValue6 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + result));
+    if (intValue6 == globalData_00943e28) {
+      return 0;
     }
     goto label_004b5d30;
   default:
     goto switchTable_004b5ca3_default;
   }
-  List_Remove(arg1);
+  List_Remove(result);
 label_004b5cf2:
   globalData_00943e28 = globalData_00943e28 + -1;
-  iVal6 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + arg1));
-  if (iVal6 != globalData_00943e28) {
+  intValue6 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + result));
+  if (intValue6 != globalData_00943e28) {
 label_004b5d30:
-    iVal5 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e24 + globalData_00943e28 * 4)) * globalData_00943e30 + globalData_00943e20;
-    uVal1 = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00943e24 + iVal6 * 4));
-    iVal2 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + iVal5));
-    *(uint32_t *)(uintptr_t)(int64_t)((globalData_00943e24 + iVal6 * 4)) = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00943e24 + iVal2 * 4));
-    *(uint32_t *)(uintptr_t)(int64_t)((globalData_00943e24 + iVal2 * 4)) = uVal1;
-    *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + iVal5)) = iVal6;
+    intValue5 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e24 + globalData_00943e28 * 4)) * globalData_00943e30 + globalData_00943e20;
+    uintValue1 = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00943e24 + intValue6 * 4));
+    intValue2 = *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + intValue5));
+    *(uint32_t *)(uintptr_t)(int64_t)((globalData_00943e24 + intValue6 * 4)) = *(uint32_t *)(uintptr_t)(int64_t)((globalData_00943e24 + intValue2 * 4));
+    *(uint32_t *)(uintptr_t)(int64_t)((globalData_00943e24 + intValue2 * 4)) = uintValue1;
+    *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + intValue5)) = intValue6;
   }
 switchTable_004b5ca3_default:
-  return;
+  return 0;
 }

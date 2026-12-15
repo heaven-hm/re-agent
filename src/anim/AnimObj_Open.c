@@ -17,28 +17,28 @@
 
 uint32_t AnimObj_Open(void)
 {
-  uint32_t uVal1;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
   uint16_t extraOutVar03;
 
-  uVal1 = RigidDynCubeObj_GetType(0,0);
-  uVal1 = TaskType_New(string_AnimRigidDynCubeObj_0054f678,0x158,uVal1);
-  globalData_0054f498 = (uint16_t)uVal1;
-  QTask_TriggerEvent(uVal1,1,Task_Nothing);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),0,Task_Nothing);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),2,Task_Nothing);
-  uVal1 = Vehicle_GetControlEvent(AnimObj_Control);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),uVal1);
-  uVal1 = Vehicle_GetInputInfoEvent(AnimObj_GetInputInfo);
-  QTask_RemoveEventCallback(globalData_0054f498,uVal1);
-  uVal1 = Vehicle_GetStateSizeEvent(AnimObj_GetStateSize);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),uVal1);
-  uVal1 = Vehicle_GetSaveEvent(AnimObj_SaveState);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),uVal1);
-  uVal1 = Vehicle_GetLoadEvent(AnimObj_LoadState);
-  QTask_RemoveEventCallback(globalData_0054f498,uVal1);
-  return;
+  type = RigidDynCubeObj_GetType(0,0);
+  type = TaskType_New(string_AnimRigidDynCubeObj_0054f678,0x158,type);
+  globalData_0054f498 = (uint16_t)type;
+  TaskType_SetHandler2(type,1,Task_Nothing);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),0,Task_Nothing);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),2,Task_Nothing);
+  type = Vehicle_GetControlEvent(AnimObj_Control);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),type);
+  type = Vehicle_GetInputInfoEvent(AnimObj_GetInputInfo);
+  TaskType_SetHandler(globalData_0054f498,type);
+  type = Vehicle_GetStateSizeEvent(AnimObj_GetStateSize);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),type);
+  type = Vehicle_GetSaveEvent(AnimObj_SaveState);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),type);
+  type = Vehicle_GetLoadEvent(AnimObj_LoadState);
+  TaskType_SetHandler(globalData_0054f498,type);
+  return 0;
 }

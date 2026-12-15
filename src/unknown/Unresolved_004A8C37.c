@@ -17,19 +17,19 @@
 
 long double Unresolved_004A8C37(void)
 {
-  long double fVal1;
+  long double floatValue1;
   int32_t unaffEBP;
   unkbyte10 inST0;
-  long double fVal2;
+  long double floatValue2;
   long double inST1;
 
   *(unkbyte10 *)(unaffEBP + -0x9e) = inST0;
-  fVal1 = *(long double *)(unaffEBP + -0x9e);
-  fVal2 = fVal1;
+  floatValue1 = *(long double *)(unaffEBP + -0x9e);
+  floatValue2 = floatValue1;
   if ((*(uint8_t *)(unaffEBP + -0x97) & 0x40) != 0) {
     *(long double *)(unaffEBP + -0x9e) = inST1;
-    fVal2 = *(long double *)(unaffEBP + -0x9e);
-    inST1 = fVal1;
+    floatValue2 = *(long double *)(unaffEBP + -0x9e);
+    inST1 = floatValue1;
     if ((*(uint8_t *)(unaffEBP + -0x97) & 0x40) != 0) {
       *(uint8_t *)(unaffEBP + -0x90) = 7;
       goto label_004a8c73;
@@ -37,5 +37,5 @@ long double Unresolved_004A8C37(void)
   }
   *(uint8_t *)(unaffEBP + -0x90) = 1;
 label_004a8c73:
-  return fVal2 + inST1;
+  return floatValue2 + inST1;
 }

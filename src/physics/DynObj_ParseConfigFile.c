@@ -17,13 +17,13 @@
 
 uint32_t DynObj_ParseConfigFile(void)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = 0;
+  intValue1 = 0;
   do {
-    Qvm_SetHandler(iVal1,3,QvmDis_OpPlain);
-    iVal1 = iVal1 + 1;
-  } while (iVal1 < 0x31);
+    Qvm_SetHandler(intValue1,3,QvmDis_OpPlain);
+    intValue1 = intValue1 + 1;
+  } while (intValue1 < 0x31);
   Qvm_SetHandler(2,3,QvmDis_OpPush);
   Qvm_SetHandler(3,3,Qvm_InvokeDataSymbolLoad);
   Qvm_SetHandler(4,3,QvmDis_OpPushW);
@@ -40,5 +40,5 @@ uint32_t DynObj_ParseConfigFile(void)
   Qvm_SetHandler(0x16,3,QvmDis_OpBranch);
   Qvm_SetHandler(0x18,3,QvmDis_OpCall);
   Qvm_SetHandler(7,3,Qvm_OpNotImplemented);
-  return;
+  return 0;
 }

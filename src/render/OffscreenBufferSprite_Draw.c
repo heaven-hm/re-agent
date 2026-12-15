@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBufferSprite_Draw
  * Module    : render
- * Signature : uint32_t OffscreenBufferSprite_Draw(int32_t arg1)
+ * Signature : uint32_t OffscreenBufferSprite_Draw(int32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "render.h"
 
-uint32_t OffscreenBufferSprite_Draw(int32_t arg1)
+uint32_t OffscreenBufferSprite_Draw(int32_t text)
 {
-  if (*(int16_t *)(arg1 + 0x42) == 0) {
-    OffscreenBufferSprite_RenderRect(arg1);
-    return;
+  if (*(int16_t *)(text + 0x42) == 0) {
+    OffscreenBufferSprite_RenderRect(text);
+    return 0;
   }
   OffscreenBufferSprite_RenderSprite();
-  return;
+  return 0;
 }

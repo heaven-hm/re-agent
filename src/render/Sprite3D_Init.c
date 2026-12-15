@@ -17,11 +17,11 @@
 
 uint32_t Sprite3D_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t uintValue1;
 
-  uVal1 = TaskType_New(string_Sprite3D_0054f874,0x88,globalData_0054875c,0,0);
-  globalData_00c28f98 = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,4,Sprite3D_Draw);
+  uintValue1 = TaskType_New(string_Sprite3D_0054f874,0x88,globalData_0054875c,0,0);
+  globalData_00c28f98 = (uint16_t)uintValue1;
+  TaskType_SetHandler(uintValue1,4,Sprite3D_Draw);
   Pool_Init(&globalData_00c28fa0,0x88,100,4);
-  return;
+  return 0;
 }

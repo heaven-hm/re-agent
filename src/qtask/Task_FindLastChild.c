@@ -3,7 +3,7 @@
  *
  * Name      : Task_FindLastChild
  * Module    : qtask
- * Signature : int32_t Task_FindLastChild(int32_t arg1, int32_t arg2)
+ * Signature : int32_t Task_FindLastChild(int32_t task, int32_t type)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "qtask.h"
 
-int32_t Task_FindLastChild(int32_t arg1, int32_t arg2)
+int32_t Task_FindLastChild(int32_t task, int32_t type)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t intValue2;
 
-  iVal1 = *(int32_t *)(arg1 + 0x10);
-  iVal2 = *(int32_t *)(*(int32_t *)(arg1 + 0x10) + 4);
+  intValue1 = *(int32_t *)(task + 0x10);
+  intValue2 = *(int32_t *)(*(int32_t *)(task + 0x10) + 4);
   while( true ) {
-    if (iVal2 == 0) {
+    if (intValue2 == 0) {
       return 0;
     }
-    if (*(int16_t *)(iVal1 + 0x1c) == arg2) break;
-    iVal1 = iVal2;
-    iVal2 = *(int32_t *)(iVal2 + 4);
+    if (*(int16_t *)(intValue1 + 0x1c) == type) break;
+    intValue1 = intValue2;
+    intValue2 = *(int32_t *)(intValue2 + 4);
   }
-  return iVal1;
+  return intValue1;
 }

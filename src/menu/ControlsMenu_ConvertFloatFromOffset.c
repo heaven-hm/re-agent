@@ -3,7 +3,7 @@
  *
  * Name      : ControlsMenu_ConvertFloatFromOffset
  * Module    : menu
- * Signature : uint32_t ControlsMenu_ConvertFloatFromOffset(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t ControlsMenu_ConvertFloatFromOffset(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "menu.h"
 
-uint32_t ControlsMenu_ConvertFloatFromOffset(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t ControlsMenu_ConvertFloatFromOffset(uint32_t * out, uint32_t data, uint32_t args)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t stackU_20;
-  uint32_t stackArr_18 [2];
-  double stackD_10;
-  uint8_t * stackUPtr_8;
+  int32_t argInt;
+  int32_t actionCount;
+  uint32_t * uintPtr3;
+  uint32_t stackUint_20;
+  uint32_t stackBytes_18 [2];
+  double stackDouble_10;
+  uint8_t * stackUintPtr_8;
 
-  iVal1 = Script_GetArgInt(arg3,0);
-  iVal2 = Config_GetActionCount();
-  stackD_10 = (double)iVal1 / (double)(iVal2 + -10);
-  stackUPtr_8 = &globalData_00567c74;
-  stackU_20 = (uint32_t)(int64_t)ROUND(stackD_10);
-  stackArr_18[0] = stackU_20;
-  uPtr3 = stackArr_18;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg1 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    arg1 = arg1 + 1;
+  argInt = Script_GetArgInt(args,0);
+  actionCount = Config_GetActionCount();
+  stackDouble_10 = (double)argInt / (double)(actionCount + -10);
+  stackUintPtr_8 = &globalData_00567c74;
+  stackUint_20 = (uint32_t)(int64_t)ROUND(stackDouble_10);
+  stackBytes_18[0] = stackUint_20;
+  uintPtr3 = stackBytes_18;
+  for (argInt = 6; argInt != 0; argInt = argInt + -1) {
+    *out = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

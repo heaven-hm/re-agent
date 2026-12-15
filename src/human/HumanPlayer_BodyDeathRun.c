@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_BodyDeathRun
  * Module    : human
- * Signature : uint32_t HumanPlayer_BodyDeathRun(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_BodyDeathRun(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_BodyDeathRun(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_BodyDeathRun(int32_t stateMachine, int32_t human)
 {
-  uint32_t uVal1;
-  CodePointer * cPtr2;
-  int32_t iVal3;
+  uint32_t uintValue1;
+  CodePointer * charPtr2;
+  int32_t get;
 
-  HumanPlayer_UpdateFall(arg2);
-  uVal1 = *(uint32_t *)(arg1 + 8);
-  if ((uVal1 & 4) != 0) {
-    *(uint32_t *)(arg2 + 0x664) = 0;
-    *(uint32_t *)(arg2 + 0x668) = 0;
-    *(uint32_t *)(arg2 + 0x66c) = 0;
-    *(uint32_t *)(arg2 + 0x670) = 0;
-    *(uint32_t *)(arg2 + 0x674) = 0;
-    *(uint32_t *)(arg2 + 0x678) = 0;
-    if ((uVal1 & 1) != 0) {
-      iVal3 = WeaponSlots_Get(arg2 + 0x4c4,0);
-      if (iVal3 != 0) {
-        Weapon_Drop(iVal3);
-        WeaponSlots_Set(arg2 + 0x4c4,0,0);
-        *(uint32_t *)(arg2 + 0xd04) = *(uint32_t *)(arg2 + 0xd08);
-        *(uint32_t *)(arg2 + 0xd08) = 1;
-        cPtr2 = *(CodePointer **)(*(int32_t *)(arg2 + 0xcfc) + 4);
-        *(CodePointer **)(arg2 + 0xd0c) = cPtr2;
-        (*cPtr2)(arg2 + 0xcf8,arg2);
+  HumanPlayer_UpdateFall(human);
+  uintValue1 = *(uint32_t *)(stateMachine + 8);
+  if ((uintValue1 & 4) != 0) {
+    *(uint32_t *)(human + 0x664) = 0;
+    *(uint32_t *)(human + 0x668) = 0;
+    *(uint32_t *)(human + 0x66c) = 0;
+    *(uint32_t *)(human + 0x670) = 0;
+    *(uint32_t *)(human + 0x674) = 0;
+    *(uint32_t *)(human + 0x678) = 0;
+    if ((uintValue1 & 1) != 0) {
+      get = WeaponSlots_Get(human + 0x4c4,0);
+      if (get != 0) {
+        Weapon_Drop(get);
+        WeaponSlots_Set(human + 0x4c4,0,0);
+        *(uint32_t *)(human + 0xd04) = *(uint32_t *)(human + 0xd08);
+        *(uint32_t *)(human + 0xd08) = 1;
+        charPtr2 = *(CodePointer **)(*(int32_t *)(human + 0xcfc) + 4);
+        *(CodePointer **)(human + 0xd0c) = charPtr2;
+        (*charPtr2)(human + 0xcf8,human);
       }
-      Weapon_DeleteAll(arg2);
-      *(CodePointer **)(arg1 + 0x14) = Human_DeadRun;
+      Weapon_DeleteAll(human);
+      *(CodePointer **)(stateMachine + 0x14) = Human_DeadRun;
     }
   }
-  return;
+  return 0;
 }

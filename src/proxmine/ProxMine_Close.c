@@ -18,5 +18,5 @@
 uint32_t ProxMine_Close(void)
 {
   TaskType_Free(globalData_005be394);
-  return;
+  return 0;
 }

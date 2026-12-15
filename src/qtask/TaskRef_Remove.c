@@ -3,7 +3,7 @@
  *
  * Name      : TaskRef_Remove
  * Module    : qtask
- * Signature : uint32_t TaskRef_Remove(int32_t *arg1)
+ * Signature : uint32_t TaskRef_Remove(int32_t * ref)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "qtask.h"
 
-uint32_t TaskRef_Remove(int32_t *arg1)
+uint32_t TaskRef_Remove(int32_t * ref)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  int32_t iVal5;
+  int32_t intValue2;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  int32_t intValue5;
 
-  if (*arg1 != 0) {
-    ptrVal1 = (int32_t *)(*arg1 + 0x18);
+  if (*ref != 0) {
+    ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)((*ref + 0x18))));
     *ptrVal1 = *ptrVal1 + -1;
   }
   globalData_00567c40 = globalData_00567c40 + -1;
-  iVal2 = *(int32_t *)(globalData_00567c4c + (int32_t)arg1);
-  if (iVal2 != globalData_00567c40) {
-    iVal5 = *(int32_t *)(globalData_00567c3c + globalData_00567c40 * 4) * globalData_00567c48 + globalData_00567c38;
-    uVal3 = *(uint32_t *)(globalData_00567c3c + iVal2 * 4);
-    iVal4 = *(int32_t *)(globalData_00567c4c + iVal5);
-    *(uint32_t *)(globalData_00567c3c + iVal2 * 4) = *(uint32_t *)(globalData_00567c3c + iVal4 * 4);
-    *(uint32_t *)(globalData_00567c3c + iVal4 * 4) = uVal3;
-    *(int32_t *)(globalData_00567c4c + iVal5) = iVal2;
+  intValue2 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00567c4c + (int32_t)ref))));
+  if (intValue2 != globalData_00567c40) {
+    intValue5 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00567c3c + globalData_00567c40 * 4)))) * globalData_00567c48 + globalData_00567c38;
+    uintValue3 = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00567c3c + intValue2 * 4))));
+    intValue4 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00567c4c + intValue5))));
+    *((uint32_t *)igi_ptr((uintptr_t)((globalData_00567c3c + intValue2 * 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00567c3c + intValue4 * 4))));
+    *((uint32_t *)igi_ptr((uintptr_t)((globalData_00567c3c + intValue4 * 4)))) = uintValue3;
+    *((int32_t *)igi_ptr((uintptr_t)((globalData_00567c4c + intValue5)))) = intValue2;
   }
-  return;
+  return 0;
 }

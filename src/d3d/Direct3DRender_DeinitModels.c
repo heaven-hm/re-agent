@@ -17,23 +17,23 @@
 
 uint32_t Direct3DRender_DeinitModels(void)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  int32_t iVal3;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
+  int32_t intValue3;
 
-  iVal3 = 0;
+  intValue3 = 0;
   if (globalData_0072350c < 1) {
     globalData_0072350c = 0;
-    return;
+    return 0;
   }
-  uPtr2 = &globalData_007ac0a0;
+  uintPtr2 = &globalData_007ac0a0;
   do {
-    (**(CodePointer **)(*(int32_t *)*uPtr2 + 8))((int32_t *)*uPtr2);
-    iVal1 = globalData_0072350c;
-    *uPtr2 = 0;
-    iVal3 = iVal3 + 1;
-    uPtr2 = uPtr2 + 9;
-  } while (iVal3 < iVal1);
+    (**(CodePointer **)(*(int32_t *)*uintPtr2 + 8))((int32_t *)*uintPtr2);
+    intValue1 = globalData_0072350c;
+    *uintPtr2 = 0;
+    intValue3 = intValue3 + 1;
+    uintPtr2 = uintPtr2 + 9;
+  } while (intValue3 < intValue1);
   globalData_0072350c = 0;
-  return;
+  return 0;
 }

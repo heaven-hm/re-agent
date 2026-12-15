@@ -17,6 +17,7 @@ uint32_t GenericPickup_Action();
 uint32_t GenericPickup_Changed();
 uint32_t GenericPickup_Cleanup();
 uint32_t GenericPickup_Close();
+uint32_t GenericPickup_Create();
 uint32_t GenericPickup_GetParams();
 uint32_t GenericPickup_Hide();
 uint32_t GenericPickup_Init();

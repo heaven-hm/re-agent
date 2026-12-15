@@ -3,7 +3,7 @@
  *
  * Name      : QCube_Render
  * Module    : object
- * Signature : uint32_t QCube_Render(int32_t arg1, char *arg2, int32_t arg3)
+ * Signature : uint32_t QCube_Render(int32_t weight, char * flags, int32_t full)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "object.h"
 
-uint32_t QCube_Render(int32_t arg1, char *arg2, int32_t arg3)
+uint32_t QCube_Render(int32_t weight, char * flags, int32_t full)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
-  uint32_t * local_30;
-  uint32_t local_2c;
-  uint32_t local_28;
-  int32_t local_24;
-  uint32_t local_20 [6];
-  uint32_t local_8;
+  uint32_t enclosingEvent;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
+  uint32_t * localVar_30;
+  uint32_t localVar_2c;
+  uint32_t localVar_28;
+  int32_t localVar_24;
+  uint32_t localVar_20 [6];
+  uint32_t localVar_8;
 
   _globalData_00b12bcc = globalData_00b16c68;
   globalData_00b16c68 = 0;
-  if (*(int32_t *)(arg1 + 0xdc8) == 0) {
-    TerrainMesh_SetupLighting(arg1,0);
-    *(uint32_t *)(arg1 + 0xdc8) = 1;
+  if (*(int32_t *)(weight + 0xdc8) == 0) {
+    TerrainMesh_SetupLighting(weight,0);
+    *(uint32_t *)(weight + 0xdc8) = 1;
   }
   QCube_UpdateViewScale();
   Light_ResetFrame();
@@ -42,63 +42,63 @@ uint32_t QCube_Render(int32_t arg1, char *arg2, int32_t arg3)
     globalData_00a538cc = 0;
     globalData_00a538d0 = 0;
     globalData_00a538d4 = 0;
-    return;
+    return 0;
   }
-  if (arg3 != 0) {
-    QCube_Begin(arg1);
+  if (full != 0) {
+    QCube_Begin(weight);
   }
-  if ((*(int32_t *)(arg1 + 0xc) != 0) && (arg3 != 0)) {
-    TerrainMesh_SetTextures(arg1);
+  if ((*(int32_t *)(weight + 0xc) != 0) && (full != 0)) {
+    TerrainMesh_SetTextures(weight);
     TerrainMesh_Update();
   }
-  Render_ClosestZ2F(arg1,arg2);
-  if (*arg2 != '\0') {
-    QCube_RunTaskList(*(uint32_t *)(arg1 + 0xd18));
+  QCube_UpdateNearPlane(weight,flags);
+  if (*flags != '\0') {
+    QCube_RunTaskList(*(uint32_t *)(weight + 0xd18));
   }
-  if (arg3 != 0) {
-    local_28 = 0;
-    local_24 = 0;
-    local_30 = &globalData_00bcab08;
-    local_2c = 0;
-    uVal1 = QCube_GetEnclosingEvent(&local_30,&globalData_00bcab08,0xffffffff,5);
-    Coll_SendEvent(arg1,uVal1);
-    globalData_00a538d4 = local_28;
-    uPtr3 = local_20;
-    uPtr4 = &globalData_00b16c80;
-    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *uPtr4 = *uPtr3;
-      uPtr3 = uPtr3 + 1;
-      uPtr4 = uPtr4 + 1;
+  if (full != 0) {
+    localVar_28 = 0;
+    localVar_24 = 0;
+    localVar_30 = &globalData_00bcab08;
+    localVar_2c = 0;
+    enclosingEvent = QCube_GetEnclosingEvent(&localVar_30,&globalData_00bcab08,0xffffffff,5);
+    Coll_SendEvent(weight,enclosingEvent);
+    globalData_00a538d4 = localVar_28;
+    uintPtr3 = localVar_20;
+    uintPtr4 = &globalData_00b16c80;
+    for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *uintPtr4 = *uintPtr3;
+      uintPtr3 = uintPtr3 + 1;
+      uintPtr4 = uintPtr4 + 1;
     }
-    globalData_00a538d0 = local_24;
-    _globalData_00b04264 = local_8;
-    if (local_24 != 0) {
+    globalData_00a538d0 = localVar_24;
+    _globalData_00b04264 = localVar_8;
+    if (localVar_24 != 0) {
       globalData_0054843c = 0;
-      (**(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(local_24 + 0x1c) * 4))(local_24,0);
+      (**(CodePointer **)(&globalData_00a982e0 + (uint32_t)*(uint16_t *)(localVar_24 + 0x1c) * 4))(localVar_24,0);
       globalData_00a538cc = 1;
     }
   }
-  if (*(int32_t *)(arg1 + 0xc) != 0) {
-    if (arg3 == 0) goto label_004d27a2;
-    TerrainMesh_SetTextures(arg1);
-    Terrain_UpdateWaterWaves();
+  if (*(int32_t *)(weight + 0xc) != 0) {
+    if (full == 0) goto label_004d27a2;
+    TerrainMesh_SetTextures(weight);
+    TerrainMesh_Render();
   }
-  if (arg3 != 0) {
-    QCube_DrawObjects(arg1);
+  if (full != 0) {
+    QCube_DrawObjects(weight);
   }
 label_004d27a2:
-  iVal2 = 0;
-  uPtr3 = (uint32_t *)(arg1 + 0xd1c);
+  intValue2 = 0;
+  uintPtr3 = (uint32_t *)(weight + 0xd1c);
   do {
-    if (arg2[iVal2 + 1] != '\0') {
-      QCube_RunTaskList(*uPtr3);
+    if (flags[intValue2 + 1] != '\0') {
+      QCube_RunTaskList(*uintPtr3);
     }
-    iVal2 = iVal2 + 1;
-    uPtr3 = uPtr3 + 1;
-  } while (iVal2 < 8);
+    intValue2 = intValue2 + 1;
+    uintPtr3 = uintPtr3 + 1;
+  } while (intValue2 < 8);
   globalData_00a538d4 = 0;
   globalData_00a538d0 = 0;
   globalData_00a538cc = 0;
   globalData_0054843c = 1;
-  return;
+  return 0;
 }

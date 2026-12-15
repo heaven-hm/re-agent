@@ -3,7 +3,7 @@
  *
  * Name      : Rotor_ForwardEvent9
  * Module    : vehicle
- * Signature : uint32_t Rotor_ForwardEvent9(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Rotor_ForwardEvent9(int32_t object, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "vehicle.h"
 
-uint32_t Rotor_ForwardEvent9(int32_t arg1, uint32_t arg2)
+uint32_t Rotor_ForwardEvent9(int32_t object, uint32_t arg)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
+  int32_t intValue1;
+  uint32_t event9;
 
-  iVal1 = *(int32_t *)(arg1 + 0x130);
-  uVal2 = Game_GetEvent9();
-  if ((CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)] !=
+  intValue1 = *(int32_t *)(object + 0x130);
+  event9 = Game_GetEvent9();
+  if ((CodePointer *)(&globalData_00a96ae0)[(event9 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)] !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
-              (iVal1,arg2);
+    (*(CodePointer *)(&globalData_00a96ae0)[(event9 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
+              (intValue1,arg);
   }
-  return;
+  return 0;
 }

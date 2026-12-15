@@ -3,7 +3,7 @@
  *
  * Name      : SoundDefGraph_GetRange
  * Module    : sound
- * Signature : uint32_t SoundDefGraph_GetRange(int32_t arg1, float *arg2)
+ * Signature : uint32_t SoundDefGraph_GetRange(int32_t text, float * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "sound.h"
 
-uint32_t SoundDefGraph_GetRange(int32_t arg1, float *arg2)
+uint32_t SoundDefGraph_GetRange(int32_t text, float * out)
 {
-  int32_t iVal1;
-  int16_t sVal2;
-  long double fVal3;
+  int32_t intValue1;
+  int16_t type;
+  long double floatValue3;
 
-  iVal1 = *(int32_t *)(arg1 + 0x14);
-  if (iVal1 != 0) {
-    sVal2 = SoundDefGroup_GetType();
-    if (*(int16_t *)(iVal1 + 0x1c) == sVal2) {
-      fVal3 = (long double)Vec3d_Length(arg1 + 0xa0);
-      fVal3 = fVal3 + (long double)*(float *)(arg1 + 0xd0);
+  intValue1 = *(int32_t *)(text + 0x14);
+  if (intValue1 != 0) {
+    type = SoundDefGroup_GetType();
+    if (*(int16_t *)(intValue1 + 0x1c) == type) {
+      floatValue3 = (long double)Vec3d_Length(text + 0xa0);
+      floatValue3 = floatValue3 + (long double)*(float *)(text + 0xd0);
       goto label_004eac75;
     }
   }
-  fVal3 = (long double)*(float *)(arg1 + 0xd0);
+  floatValue3 = (long double)*(float *)(text + 0xd0);
 label_004eac75:
-  if ((long double)*arg2 < fVal3) {
-    *arg2 = (float)fVal3;
-    return;
+  if ((long double)*out < floatValue3) {
+    *out = (float)floatValue3;
+    return 0;
   }
-  return;
+  return 0;
 }

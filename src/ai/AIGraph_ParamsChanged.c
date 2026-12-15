@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_ParamsChanged
  * Module    : ai
- * Signature : uint32_t AIGraph_ParamsChanged(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t AIGraph_ParamsChanged(int32_t group, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "ai.h"
 
-uint32_t AIGraph_ParamsChanged(int32_t arg1, uint32_t arg2)
+uint32_t AIGraph_ParamsChanged(int32_t group, uint32_t arg)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
+  int32_t intValue1;
+  uint32_t uintValue2;
 
-  iVal1 = Task_GetId(arg1);
-  if (iVal1 == -1) {
-    uVal2 = Level_CountTaskIds(arg1);
-    Level_SetTaskId(uVal2);
+  intValue1 = Task_GetId(group);
+  if (intValue1 == -1) {
+    uintValue2 = Level_CountTaskIds(group);
+    Level_SetTaskId(uintValue2);
   }
-  if (100.0 < *(double *)(arg1 + 0x80)) {
-    *(double *)(arg1 + 0x80) = *(double *)(arg1 + 0x80) * 0.000244140625;
+  if (100.0 < *(double *)(group + 0x80)) {
+    *(double *)(group + 0x80) = *(double *)(group + 0x80) * 0.000244140625;
   }
-  if (100.0 < *(double *)(arg1 + 0x88)) {
-    *(double *)(arg1 + 0x88) = *(double *)(arg1 + 0x88) * 0.000244140625;
+  if (100.0 < *(double *)(group + 0x88)) {
+    *(double *)(group + 0x88) = *(double *)(group + 0x88) * 0.000244140625;
   }
-  Graph_ParamsChanged(arg1,arg2);
-  return;
+  Graph_ParamsChanged(group,arg);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Task_New
  * Module    : qtask
- * Signature : int32_t Task_New(int32_t arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : int32_t Task_New(int32_t parent, uint32_t type, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "qtask.h"
 
-int32_t Task_New(int32_t arg1, uint32_t arg2, uint32_t arg3)
+int32_t Task_New(int32_t parent, uint32_t type, uint32_t arg)
 {
-  int32_t iVal1;
+  int32_t alloc;
 
-  iVal1 = Task_Alloc(arg1,arg2);
-  if (arg1 != 0) {
-    List_AddTail(arg1 + 8,iVal1);
+  alloc = Task_Alloc(parent,type);
+  if (parent != 0) {
+    List_AddTail(parent + 8,alloc);
   }
-  if ((CodePointer *)(&globalData_00a96ae0)[*(uint16_t *)(iVal1 + 0x1c)] != (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[*(uint16_t *)(iVal1 + 0x1c)])(iVal1,arg3);
+  if ((CodePointer *)(&globalData_00a96ae0)[*(uint16_t *)(alloc + 0x1c)] != (CodePointer *)0x0) {
+    (*(CodePointer *)(&globalData_00a96ae0)[*(uint16_t *)(alloc + 0x1c)])(alloc,arg);
   }
-  return iVal1;
+  return alloc;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : RadarDish_ParseDef
  * Module    : radardish
- * Signature : uint32_t RadarDish_ParseDef(uint32_t arg1, int32_t *arg2)
+ * Signature : uint32_t RadarDish_ParseDef(uint32_t task, int32_t * arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "radardish.h"
 
-uint32_t RadarDish_ParseDef(uint32_t arg1, int32_t *arg2)
+uint32_t RadarDish_ParseDef(uint32_t task, int32_t * arg)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  long double fVal3;
+  int32_t intValue1;
+  int32_t intValue2;
+  long double argReal;
 
-  iVal1 = arg2[2];
-  iVal2 = *arg2;
-  Script_GetArgString(arg2[1],iVal1,iVal2,0x20);
-  fVal3 = (long double)Script_GetArgReal(arg2[1],iVal1 + 1);
-  *(float *)(iVal2 + 0x20) = (float)fVal3;
-  fVal3 = (long double)Script_GetArgReal(arg2[1],iVal1 + 2);
-  *(float *)(iVal2 + 0x24) = (float)fVal3;
-  return;
+  intValue1 = arg[2];
+  intValue2 = *arg;
+  Script_GetArgString(arg[1],intValue1,intValue2,0x20);
+  argReal = (long double)Script_GetArgReal(arg[1],intValue1 + 1);
+  *(float *)(intValue2 + 0x20) = (float)argReal;
+  argReal = (long double)Script_GetArgReal(arg[1],intValue1 + 2);
+  *(float *)(intValue2 + 0x24) = (float)argReal;
+  return 0;
 }

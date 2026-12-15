@@ -3,9 +3,9 @@
  *
  * Name      : GraphStream_ReadVec3d
  * Module    : graphstream
- * Signature : uint32_t GraphStream_ReadVec3d(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t GraphStream_ReadVec3d(int32_t text, uint32_t * out)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,20 +15,20 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_ReadVec3d(int32_t arg1, uint32_t *arg2)
+uint32_t GraphStream_ReadVec3d(int32_t text, uint32_t * out)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  uint8_t local_1c;
-  uint32_t local_1b [6];
+  int32_t intValue1;
+  uint32_t * uintPtr2;
+  uint8_t localVar_1c;
+  uint32_t localVar_1b [6];
 
-  File_Flush(*(uint32_t *)(arg1 + 4));
-  File_Read(*(uint32_t *)(arg1 + 4),&local_1c,0x19);
-  uPtr2 = local_1b;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg2 = *uPtr2;
-    uPtr2 = uPtr2 + 1;
-    arg2 = arg2 + 1;
+  File_Flush(*(uint32_t *)(text + 4));
+  File_Read(*(uint32_t *)(text + 4),&localVar_1c,0x19);
+  uintPtr2 = localVar_1b;
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *out = *uintPtr2;
+    uintPtr2 = uintPtr2 + 1;
+    out = out + 1;
   }
   return 1;
 }

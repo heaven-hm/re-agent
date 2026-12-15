@@ -3,7 +3,7 @@
  *
  * Name      : ParamEnum_Setup
  * Module    : script
- * Signature : uint32_t ParamEnum_Setup(uint32_t *arg1, uint32_t arg2)
+ * Signature : uint32_t ParamEnum_Setup(uint32_t * param1, uint32_t param2)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "script.h"
 
-uint32_t ParamEnum_Setup(uint32_t *arg1, uint32_t arg2)
+uint32_t ParamEnum_Setup(uint32_t * param1, uint32_t param2)
 {
-  arg1[3] = arg2;
-  *arg1 = arg1 + 1;
-  arg1[2] = arg1;
-  arg1[1] = 0;
-  return;
+  param1[3] = param2;
+  *param1 = param1 + 1;
+  param1[2] = param1;
+  param1[1] = 0;
+  return 0;
 }

@@ -22,5 +22,5 @@ uint32_t GunHolder_Close(void)
   QTaskList_Free(globalData_005be328);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be318) & 0xFFFFULL))));
   QTaskList_Free(globalData_005be330);
-  return;
+  return 0;
 }

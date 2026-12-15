@@ -18,5 +18,5 @@
 uint32_t SimBoneDynCubeObj_Shutdown(void)
 {
   TaskType_Free(globalData_0054f700);
-  return;
+  return 0;
 }

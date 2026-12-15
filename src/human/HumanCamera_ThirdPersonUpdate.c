@@ -3,7 +3,7 @@
  *
  * Name      : HumanCamera_ThirdPersonUpdate
  * Module    : human
- * Signature : uint32_t HumanCamera_ThirdPersonUpdate(int32_t arg1)
+ * Signature : uint32_t HumanCamera_ThirdPersonUpdate(int32_t param1)
  * Evidence  : CFG gate FAIL, structural score 0.667, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,156 +15,156 @@
  */
 #include "human.h"
 
-uint32_t HumanCamera_ThirdPersonUpdate(int32_t arg1)
+uint32_t HumanCamera_ThirdPersonUpdate(int32_t param1)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  int32_t iVal7;
-  float * fPtr8;
-  uint32_t * uPtr9;
-  double * dPtr10;
-  uint64_t * uPtr11;
-  float * fPtr12;
-  uint32_t * uPtr13;
-  long double fVal14;
-  float local_c4;
-  float local_c0;
-  float local_bc;
-  float local_b8;
-  float local_b4;
-  float local_b0;
-  float local_ac;
-  float local_a8;
-  float local_a4;
-  int32_t local_a0;
-  float local_9c [4];
-  float local_8c;
-  float local_88;
-  float local_84;
-  float local_80;
-  float local_7c;
-  int32_t local_78;
-  float local_74;
-  uint64_t local_70;
-  uint64_t local_68;
-  double local_60;
-  uint32_t local_58 [4];
-  double local_48;
-  uint64_t local_40;
-  uint64_t local_38;
-  float local_30;
-  float local_2c;
-  float local_28;
-  float local_24;
-  float local_20;
-  int32_t local_1c;
-  double local_18;
-  double local_10;
-  double local_8;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  int32_t intValue7;
+  float * floatPtr8;
+  uint32_t * uintPtr9;
+  double * doublePtr10;
+  uint64_t * uintPtr11;
+  float * floatPtr12;
+  uint32_t * uintPtr13;
+  long double floatValue14;
+  float localVar_c4;
+  float localVar_c0;
+  float localVar_bc;
+  float localVar_b8;
+  float localVar_b4;
+  float localVar_b0;
+  float localVar_ac;
+  float localVar_a8;
+  float localVar_a4;
+  int32_t localVar_a0;
+  float localVar_9c [4];
+  float localVar_8c;
+  float localVar_88;
+  float localVar_84;
+  float localVar_80;
+  float localVar_7c;
+  int32_t localVar_78;
+  float localVar_74;
+  uint64_t localVar_70;
+  uint64_t localVar_68;
+  double localVar_60;
+  uint32_t localVar_58 [4];
+  double localVar_48;
+  uint64_t localVar_40;
+  uint64_t localVar_38;
+  float localVar_30;
+  float localVar_2c;
+  float localVar_28;
+  float localVar_24;
+  float localVar_20;
+  int32_t localVar_1c;
+  double localVar_18;
+  double localVar_10;
+  double localVar_8;
 
-  if (*(float *)(arg1 + 0x110) == 0.0) {
-    uPtr9 = (uint32_t *)(arg1 + 0x70);
-    dPtr10 = &local_18;
-    for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
-      *(uint32_t *)dPtr10 = *uPtr9;
-      uPtr9 = uPtr9 + 1;
-      dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
+  if (*(float *)(param1 + 0x110) == 0.0) {
+    uintPtr9 = (uint32_t *)(param1 + 0x70);
+    doublePtr10 = &localVar_18;
+    for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
+      *(uint32_t *)doublePtr10 = *uintPtr9;
+      uintPtr9 = uintPtr9 + 1;
+      doublePtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr10 + 4));
     }
-    fPtr8 = (float *)(arg1 + 0x88);
-    fPtr12 = local_9c;
-    for (iVal7 = 10; iVal7 != 0; iVal7 = iVal7 + -1) {
-      *fPtr12 = *fPtr8;
-      fPtr8 = fPtr8 + 1;
-      fPtr12 = fPtr12 + 1;
+    floatPtr8 = (float *)(param1 + 0x88);
+    floatPtr12 = localVar_9c;
+    for (intValue7 = 10; intValue7 != 0; intValue7 = intValue7 + -1) {
+      *floatPtr12 = *floatPtr8;
+      floatPtr8 = floatPtr8 + 1;
+      floatPtr12 = floatPtr12 + 1;
     }
-    local_74 = *(float *)(arg1 + 0xb0);
-    uPtr9 = (uint32_t *)(arg1 + 0x70);
-    uPtr13 = (uint32_t *)(arg1 + 0xf0);
-    for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
-      *uPtr13 = *uPtr9;
-      uPtr9 = uPtr9 + 1;
-      uPtr13 = uPtr13 + 1;
+    localVar_74 = *(float *)(param1 + 0xb0);
+    uintPtr9 = (uint32_t *)(param1 + 0x70);
+    uintPtr13 = (uint32_t *)(param1 + 0xf0);
+    for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
+      *uintPtr13 = *uintPtr9;
+      uintPtr9 = uintPtr9 + 1;
+      uintPtr13 = uintPtr13 + 1;
     }
   }
   else {
     Matrix_SetEuler
-              (&local_c4,*(uint32_t *)(arg1 + 0x108),0,*(uint32_t *)(arg1 + 0x10c));
-    fVal4 = -*(float *)(arg1 + 0x110);
-    fVal5 = local_c0 * fVal4;
-    local_70 = (double)fVal5;
-    fVal6 = local_b4 * fVal4;
-    local_68 = (double)fVal6;
-    fVal4 = fVal4 * local_a8;
-    local_40 = (double)(*(float *)(arg1 + 0xb4) * fVal5 +
-                       *(float *)(arg1 + 0xb8) * fVal6 + *(float *)(arg1 + 0xbc) * fVal4);
-    local_38 = (double)(*(float *)(arg1 + 0xc0) * fVal5 +
-                       *(float *)(arg1 + 0xc4) * fVal6 + *(float *)(arg1 + 200) * fVal4);
-    fVal1 = *(float *)(arg1 + 0xd4);
-    fVal2 = *(float *)(arg1 + 0xd0);
-    fVal3 = *(float *)(arg1 + 0xcc);
-    uPtr9 = (uint32_t *)(arg1 + 0x70);
-    uPtr11 = &local_70;
-    for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
-      *(uint32_t *)uPtr11 = *uPtr9;
-      uPtr9 = uPtr9 + 1;
-      uPtr11 = (uint64_t *)((int32_t)uPtr11 + 4);
+              (&localVar_c4,*(uint32_t *)(param1 + 0x108),0,*(uint32_t *)(param1 + 0x10c));
+    floatValue4 = -*(float *)(param1 + 0x110);
+    floatValue5 = localVar_c0 * floatValue4;
+    localVar_70 = (double)floatValue5;
+    floatValue6 = localVar_b4 * floatValue4;
+    localVar_68 = (double)floatValue6;
+    floatValue4 = floatValue4 * localVar_a8;
+    localVar_40 = (double)(*(float *)(param1 + 0xb4) * floatValue5 +
+                       *(float *)(param1 + 0xb8) * floatValue6 + *(float *)(param1 + 0xbc) * floatValue4);
+    localVar_38 = (double)(*(float *)(param1 + 0xc0) * floatValue5 +
+                       *(float *)(param1 + 0xc4) * floatValue6 + *(float *)(param1 + 200) * floatValue4);
+    floatValue1 = *(float *)(param1 + 0xd4);
+    floatValue2 = *(float *)(param1 + 0xd0);
+    floatValue3 = *(float *)(param1 + 0xcc);
+    uintPtr9 = (uint32_t *)(param1 + 0x70);
+    uintPtr11 = &localVar_70;
+    for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
+      *(uint32_t *)uintPtr11 = *uintPtr9;
+      uintPtr9 = uintPtr9 + 1;
+      uintPtr11 = (uint64_t *)((int32_t)uintPtr11 + 4);
     }
-    uPtr9 = (uint32_t *)(arg1 + 0xf0);
-    uPtr13 = local_58;
-    for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
-      *uPtr13 = *uPtr9;
-      uPtr9 = uPtr9 + 1;
-      uPtr13 = uPtr13 + 1;
+    uintPtr9 = (uint32_t *)(param1 + 0xf0);
+    uintPtr13 = localVar_58;
+    for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
+      *uintPtr13 = *uintPtr9;
+      uintPtr9 = uintPtr9 + 1;
+      uintPtr13 = uintPtr13 + 1;
     }
-    local_48 = local_48 * 0.95 + local_60 * 0.05;
-    local_58[0] = (uint32_t)local_70;
-    local_18 = local_70 + local_40;
-    local_58[1] = igi_subpiece32((const void *)&(local_70), 4);
-    local_58[2] = (uint32_t)local_68;
-    local_58[3] = igi_subpiece32((const void *)&(local_68), 4);
-    local_10 = local_68 + local_38;
-    uPtr9 = local_58;
-    uPtr13 = (uint32_t *)(arg1 + 0xf0);
-    for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
-      *uPtr13 = *uPtr9;
-      uPtr9 = uPtr9 + 1;
-      uPtr13 = uPtr13 + 1;
+    localVar_48 = localVar_48 * 0.95 + localVar_60 * 0.05;
+    localVar_58[0] = (uint32_t)localVar_70;
+    localVar_18 = localVar_70 + localVar_40;
+    localVar_58[1] = igi_subpiece32((const void *)&(localVar_70), 4);
+    localVar_58[2] = (uint32_t)localVar_68;
+    localVar_58[3] = igi_subpiece32((const void *)&(localVar_68), 4);
+    localVar_10 = localVar_68 + localVar_38;
+    uintPtr9 = localVar_58;
+    uintPtr13 = (uint32_t *)(param1 + 0xf0);
+    for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
+      *uintPtr13 = *uintPtr9;
+      uintPtr9 = uintPtr9 + 1;
+      uintPtr13 = uintPtr13 + 1;
     }
-    local_8 = (double)((float)local_48 + fVal3 * fVal5 + fVal2 * fVal6 + fVal4 * fVal1);
-    HumanCamera_LookAt(local_9c,&local_18,local_58);
-    fVal14 = (long double)fptan((long double)0.7853981852531433);
-    local_74 = (float)fVal14;
+    localVar_8 = (double)((float)localVar_48 + floatValue3 * floatValue5 + floatValue2 * floatValue6 + floatValue4 * floatValue1);
+    HumanCamera_LookAt(localVar_9c,&localVar_18,localVar_58);
+    floatValue14 = (long double)fptan((long double)0.7853981852531433);
+    localVar_74 = (float)floatValue14;
   }
-  Matrix_SetRotX(&local_c4,0xbfc90fdb);
-  local_40 = (double)((uint64_t)(((uint64_t)(local_9c[0] * local_c0 +
-                              local_9c[1] * local_b4 + local_9c[2] * local_a8) << 32) | ((uint64_t)(local_9c[0] * local_c4 +
-                              local_9c[1] * local_b8 + local_9c[2] * local_ac) & 0xFFFFFFFFULL)));
-  local_38 = (double)((uint64_t)(((uint64_t)(local_9c[3] * local_c4 + local_8c * local_b8 + local_88 * local_ac) << 32) | ((uint64_t)(local_9c[0] * local_bc +
-                              local_9c[1] * local_b0 + local_9c[2] * local_a4) & 0xFFFFFFFFULL)));
-  local_30 = local_9c[3] * local_c0 + local_8c * local_b4 + local_88 * local_a8;
-  local_2c = local_9c[3] * local_bc + local_8c * local_b0 + local_88 * local_a4;
-  local_28 = local_84 * local_c4 + local_80 * local_b8 + local_7c * local_ac;
-  local_1c = local_a0 + 1 + local_78;
-  local_24 = local_84 * local_c0 + local_80 * local_b4 + local_7c * local_a8;
-  dPtr10 = &local_18;
-  uPtr9 = (uint32_t *)(arg1 + 0x20);
-  for (iVal7 = 6; iVal7 != 0; iVal7 = iVal7 + -1) {
-    *uPtr9 = *(uint32_t *)dPtr10;
-    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
-    uPtr9 = uPtr9 + 1;
+  Matrix_SetRotX(&localVar_c4,0xbfc90fdb);
+  localVar_40 = (double)((uint64_t)(((uint64_t)(localVar_9c[0] * localVar_c0 +
+                              localVar_9c[1] * localVar_b4 + localVar_9c[2] * localVar_a8) << 32) | ((uint64_t)(localVar_9c[0] * localVar_c4 +
+                              localVar_9c[1] * localVar_b8 + localVar_9c[2] * localVar_ac) & 0xFFFFFFFFULL)));
+  localVar_38 = (double)((uint64_t)(((uint64_t)(localVar_9c[3] * localVar_c4 + localVar_8c * localVar_b8 + localVar_88 * localVar_ac) << 32) | ((uint64_t)(localVar_9c[0] * localVar_bc +
+                              localVar_9c[1] * localVar_b0 + localVar_9c[2] * localVar_a4) & 0xFFFFFFFFULL)));
+  localVar_30 = localVar_9c[3] * localVar_c0 + localVar_8c * localVar_b4 + localVar_88 * localVar_a8;
+  localVar_2c = localVar_9c[3] * localVar_bc + localVar_8c * localVar_b0 + localVar_88 * localVar_a4;
+  localVar_28 = localVar_84 * localVar_c4 + localVar_80 * localVar_b8 + localVar_7c * localVar_ac;
+  localVar_1c = localVar_a0 + 1 + localVar_78;
+  localVar_24 = localVar_84 * localVar_c0 + localVar_80 * localVar_b4 + localVar_7c * localVar_a8;
+  doublePtr10 = &localVar_18;
+  uintPtr9 = (uint32_t *)(param1 + 0x20);
+  for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
+    *uintPtr9 = *(uint32_t *)doublePtr10;
+    doublePtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr10 + 4));
+    uintPtr9 = uintPtr9 + 1;
   }
-  local_20 = local_84 * local_bc + local_80 * local_b0 + local_7c * local_a4;
-  *(float *)(arg1 + 0x60) = local_74;
-  uPtr11 = &local_40;
-  uPtr9 = (uint32_t *)(arg1 + 0x38);
-  for (iVal7 = 10; iVal7 != 0; iVal7 = iVal7 + -1) {
-    *uPtr9 = *(uint32_t *)uPtr11;
-    uPtr11 = (uint64_t *)((int32_t)uPtr11 + 4);
-    uPtr9 = uPtr9 + 1;
+  localVar_20 = localVar_84 * localVar_bc + localVar_80 * localVar_b0 + localVar_7c * localVar_a4;
+  *(float *)(param1 + 0x60) = localVar_74;
+  uintPtr11 = &localVar_40;
+  uintPtr9 = (uint32_t *)(param1 + 0x38);
+  for (intValue7 = 10; intValue7 != 0; intValue7 = intValue7 + -1) {
+    *uintPtr9 = *(uint32_t *)uintPtr11;
+    uintPtr11 = (uint64_t *)((int32_t)uintPtr11 + 4);
+    uintPtr9 = uintPtr9 + 1;
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : CarAI_Changed
  * Module    : vehicle
- * Signature : uint32_t CarAI_Changed(int32_t arg1)
+ * Signature : uint32_t CarAI_Changed(int32_t aiState)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "vehicle.h"
 
-uint32_t CarAI_Changed(int32_t arg1)
+uint32_t CarAI_Changed(int32_t aiState)
 {
-  int16_t sVal1;
-  int32_t iVal2;
+  int16_t type;
+  int32_t byId;
 
-  iVal2 = Task_FindById(*(uint32_t *)(arg1 + 0x28));
-  *(int32_t *)(arg1 + 0x4c) = iVal2;
-  if (iVal2 != 0) {
-    sVal1 = Car_GetType();
-    if (*(int16_t *)(*(int32_t *)(arg1 + 0x4c) + 0x1c) != sVal1) {
-      *(uint32_t *)(arg1 + 0x4c) = 0;
+  byId = Task_FindById(*(uint32_t *)(aiState + 0x28));
+  *(int32_t *)(aiState + 0x4c) = byId;
+  if (byId != 0) {
+    type = Car_GetType();
+    if (*(int16_t *)(*(int32_t *)(aiState + 0x4c) + 0x1c) != type) {
+      *(uint32_t *)(aiState + 0x4c) = 0;
     }
   }
-  iVal2 = Task_FindById(*(uint32_t *)(arg1 + 0x20));
-  *(int32_t *)(arg1 + 0x2c) = iVal2;
-  if (iVal2 != 0) {
-    sVal1 = AIGraph_GetType();
-    if (*(int16_t *)(*(int32_t *)(arg1 + 0x2c) + 0x1c) != sVal1) {
-      *(uint32_t *)(arg1 + 0x2c) = 0;
+  byId = Task_FindById(*(uint32_t *)(aiState + 0x20));
+  *(int32_t *)(aiState + 0x2c) = byId;
+  if (byId != 0) {
+    type = AIGraph_GetType();
+    if (*(int16_t *)(*(int32_t *)(aiState + 0x2c) + 0x1c) != type) {
+      *(uint32_t *)(aiState + 0x2c) = 0;
     }
   }
-  if (*(int32_t *)(arg1 + 0x4c) != 0) {
-    CarAI_SendControl(arg1,0,0,0,0);
+  if (*(int32_t *)(aiState + 0x4c) != 0) {
+    CarAI_SendControl(aiState,0,0,0,0);
   }
-  return;
+  return 0;
 }

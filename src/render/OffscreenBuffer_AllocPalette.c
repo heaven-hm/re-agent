@@ -3,7 +3,7 @@
  *
  * Name      : OffscreenBuffer_AllocPalette
  * Module    : render
- * Signature : uint32_t OffscreenBuffer_AllocPalette(int32_t *arg1)
+ * Signature : uint32_t OffscreenBuffer_AllocPalette(int32_t * data)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "render.h"
 
-uint32_t OffscreenBuffer_AllocPalette(int32_t *arg1)
+uint32_t OffscreenBuffer_AllocPalette(int32_t * data)
 {
-  uint8_t * bPtr1;
-  uint8_t * bPtr2;
-  uint8_t bVal3;
-  uint8_t * bPtr4;
-  int32_t iVal5;
-  uint16_t * uPtr6;
-  uint32_t * uPtr7;
-  uint32_t * uPtr8;
+  uint8_t * bytePtr1;
+  uint8_t * bytePtr2;
+  uint8_t byteValue3;
+  uint8_t * bytePtr4;
+  int32_t intValue5;
+  uint16_t * uintPtr6;
+  uint32_t * uintPtr7;
+  uint32_t * uintPtr8;
 
-  iVal5 = *arg1;
+  intValue5 = *data;
   do {
   } while (globalData_00a7cec8 != '\0');
   globalData_00a7cec8 = 1;
-  *(uint32_t *)(iVal5 + 4) = 1;
-  *(uint16_t **)(iVal5 + 8) = &globalData_00bc7a00;
-  uPtr7 = (uint32_t *)arg1[2];
-  uPtr8 = &globalData_00bc8a00;
-  for (iVal5 = 0x100; iVal5 != 0; iVal5 = iVal5 + -1) {
-    *uPtr8 = *uPtr7;
-    uPtr7 = uPtr7 + 1;
-    uPtr8 = uPtr8 + 1;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue5 + 4)))) = 1;
+  *((uint16_t **)igi_ptr((uintptr_t)((intValue5 + 8)))) = &globalData_00bc7a00;
+  uintPtr7 = ((uint32_t *)igi_ptr((uintptr_t)(data[2])));
+  uintPtr8 = &globalData_00bc8a00;
+  for (intValue5 = 0x100; intValue5 != 0; intValue5 = intValue5 + -1) {
+    *uintPtr8 = *uintPtr7;
+    uintPtr7 = uintPtr7 + 1;
+    uintPtr8 = uintPtr8 + 1;
   }
-  uPtr6 = &globalData_00bc7a00;
-  bPtr4 = (uint8_t *)((int32_t)&globalData_00bc8a00 + 1);
+  uintPtr6 = &globalData_00bc7a00;
+  bytePtr4 = (uint8_t *)((int32_t)&globalData_00bc8a00 + 1);
   do {
-    bPtr1 = bPtr4 + 1;
-    bPtr2 = bPtr4 + -1;
-    bVal3 = *bPtr4;
-    bPtr4 = bPtr4 + 4;
-    *uPtr6 = ((uint16_t)(*bPtr1 & 0xf8) << 5 | bVal3 & 0xfffc) << 3 | (uint16_t)(*bPtr2 >> 3);
-    uPtr6 = uPtr6 + 1;
-  } while ((int32_t)bPtr4 < 0xbc8e01);
-  return;
+    bytePtr1 = bytePtr4 + 1;
+    bytePtr2 = bytePtr4 + -1;
+    byteValue3 = *bytePtr4;
+    bytePtr4 = bytePtr4 + 4;
+    *uintPtr6 = ((uint16_t)(*bytePtr1 & 0xf8) << 5 | byteValue3 & 0xfffc) << 3 | (uint16_t)(*bytePtr2 >> 3);
+    uintPtr6 = uintPtr6 + 1;
+  } while ((int32_t)bytePtr4 < 0xbc8e01);
+  return 0;
 }

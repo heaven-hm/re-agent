@@ -3,7 +3,7 @@
  *
  * Name      : Level_SetModels
  * Module    : core
- * Signature : uint32_t Level_SetModels(uint32_t arg1)
+ * Signature : uint32_t Level_SetModels(uint32_t models)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "core.h"
 
-uint32_t Level_SetModels(uint32_t arg1)
+uint32_t Level_SetModels(uint32_t models)
 {
-  globalData_00a70c94 = arg1;
-  return;
+  globalData_00a70c94 = models;
+  return 0;
 }

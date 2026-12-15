@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_AllocPalette
  * Module    : core
- * Signature : uint32_t D3DTex_AllocPalette(int32_t *arg1)
+ * Signature : uint32_t D3DTex_AllocPalette(int32_t * data)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "core.h"
 
-uint32_t D3DTex_AllocPalette(int32_t *arg1)
+uint32_t D3DTex_AllocPalette(int32_t * data)
 {
-  uint32_t * uPtr1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
+  uint32_t * alloc;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
 
-  iVal2 = *arg1;
-  uPtr1 = (uint32_t *)Mem_Alloc(0x400,4);
-  *(uint32_t **)(iVal2 + 8) = uPtr1;
-  if ((uint32_t *)arg1[2] != (uint32_t *)0x0) {
-    uPtr3 = (uint32_t *)arg1[2];
-    for (iVal2 = 0x100; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *uPtr1 = *uPtr3;
-      uPtr3 = uPtr3 + 1;
-      uPtr1 = uPtr1 + 1;
+  intValue2 = *data;
+  alloc = (uint32_t *)Mem_Alloc(0x400,4);
+  *(uint32_t **)(intValue2 + 8) = alloc;
+  if ((uint32_t *)data[2] != (uint32_t *)0x0) {
+    uintPtr3 = (uint32_t *)data[2];
+    for (intValue2 = 0x100; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *alloc = *uintPtr3;
+      uintPtr3 = uintPtr3 + 1;
+      alloc = alloc + 1;
     }
   }
-  return;
+  return 0;
 }

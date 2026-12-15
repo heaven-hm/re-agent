@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Draw
  * Module    : fx
- * Signature : uint32_t Particle2D_Draw(double arg1)
+ * Signature : uint32_t Particle2D_Draw(double task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,177 +15,177 @@
  */
 #include "fx.h"
 
-uint32_t Particle2D_Draw(double arg1)
+uint32_t Particle2D_Draw(double task)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  uint32_t uVal4;
-  float fVal5;
-  float fVal6;
-  int32_t iVal7;
-  float fVal8;
-  float fVal9;
-  long double fVal10;
-  long double fVal11;
-  int32_t iVal12;
-  uint32_t stackU_5c;
-  int32_t stackI_58;
-  float stackF_50;
-  float stackF_4c;
-  float stackF_48;
-  float stackF_44;
-  float stackF_40;
-  float stackF_3c;
-  float stackF_38;
-  float stackF_34;
-  float stackF_30;
-  float stackF_2c;
-  float stackF_28;
-  float stackF_24;
-  float stackF_20;
-  float stackF_1c;
-  float stackF_18;
-  float stackF_14;
-  float stackF_10;
-  float stackF_c;
-  float stackF_8;
-  float stackF_4;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  uint32_t uintValue4;
+  float floatValue5;
+  float floatValue6;
+  int32_t intValue7;
+  float floatValue8;
+  float floatValue9;
+  long double floatValue10;
+  long double floatValue11;
+  int32_t intValue12;
+  uint32_t stackUint_5c;
+  int32_t stackInt_58;
+  float stackFloat_50;
+  float stackFloat_4c;
+  float stackFloat_48;
+  float stackFloat_44;
+  float stackFloat_40;
+  float stackFloat_3c;
+  float stackFloat_38;
+  float stackFloat_34;
+  float stackFloat_30;
+  float stackFloat_2c;
+  float stackFloat_28;
+  float stackFloat_24;
+  float stackFloat_20;
+  float stackFloat_1c;
+  float stackFloat_18;
+  float stackFloat_14;
+  float stackFloat_10;
+  float stackFloat_c;
+  float stackFloat_8;
+  float stackFloat_4;
 
-  fVal6 = arg1;
-  stackF_c = 0.0;
-  stackF_8 = 0.0;
-  stackF_4 = 0.0;
-  stackI_58 = 0;
-  if (*(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xdc)) <= 0.0) {
-    fVal9 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xd0));
-    fVal8 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xd4));
-    stackF_10 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg1 + 0xd8));
+  floatValue6 = task;
+  stackFloat_c = 0.0;
+  stackFloat_8 = 0.0;
+  stackFloat_4 = 0.0;
+  stackInt_58 = 0;
+  if (*(float *)(uintptr_t)(int64_t)(((int32_t)task + 0xdc)) <= 0.0) {
+    floatValue9 = *(float *)(uintptr_t)(int64_t)(((int32_t)task + 0xd0));
+    floatValue8 = *(float *)(uintptr_t)(int64_t)(((int32_t)task + 0xd4));
+    stackFloat_10 = *(float *)(uintptr_t)(int64_t)(((int32_t)task + 0xd8));
   }
   else {
-    Particle2D_GetLight(arg1,&stackF_c);
-    fVal9 = stackF_c + *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xd0));
-    fVal8 = stackF_8 + *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xd4));
-    stackF_10 = stackF_4 + *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xd8));
-    if (fVal8 <= stackF_10) {
-      fVal1 = stackF_10;
+    Particle2D_GetLight(task,&stackFloat_c);
+    floatValue9 = stackFloat_c + *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xd0));
+    floatValue8 = stackFloat_8 + *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xd4));
+    stackFloat_10 = stackFloat_4 + *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xd8));
+    if (floatValue8 <= stackFloat_10) {
+      floatValue1 = stackFloat_10;
     }
     else {
-      fVal1 = fVal8;
+      floatValue1 = floatValue8;
     }
-    if (fVal9 <= fVal1) {
-      if (fVal8 <= stackF_10) {
-        fVal1 = stackF_10;
+    if (floatValue9 <= floatValue1) {
+      if (floatValue8 <= stackFloat_10) {
+        floatValue1 = stackFloat_10;
       }
       else {
-        fVal1 = fVal8;
+        floatValue1 = floatValue8;
       }
     }
     else {
-      fVal1 = fVal9;
+      floatValue1 = floatValue9;
     }
-    if (1.0 <= fVal1) {
-      if (fVal8 <= stackF_10) {
-        fVal1 = stackF_10;
+    if (1.0 <= floatValue1) {
+      if (floatValue8 <= stackFloat_10) {
+        floatValue1 = stackFloat_10;
       }
       else {
-        fVal1 = fVal8;
+        floatValue1 = floatValue8;
       }
-      if (fVal9 <= fVal1) {
-        if (fVal8 <= stackF_10) {
-          fVal1 = stackF_10;
+      if (floatValue9 <= floatValue1) {
+        if (floatValue8 <= stackFloat_10) {
+          floatValue1 = stackFloat_10;
         }
         else {
-          fVal1 = fVal8;
+          floatValue1 = floatValue8;
         }
       }
       else {
-        fVal1 = fVal9;
+        floatValue1 = floatValue9;
       }
     }
     else {
-      fVal1 = 1.0;
+      floatValue1 = 1.0;
     }
-    fVal1 = fVal1 * 0.007874016;
-    fVal9 = fVal9 / fVal1;
-    fVal8 = fVal8 / fVal1;
-    stackF_10 = stackF_10 / fVal1;
-    stackF_18 = fVal9;
-    stackF_14 = fVal8;
+    floatValue1 = floatValue1 * 0.007874016;
+    floatValue9 = floatValue9 / floatValue1;
+    floatValue8 = floatValue8 / floatValue1;
+    stackFloat_10 = stackFloat_10 / floatValue1;
+    stackFloat_18 = floatValue9;
+    stackFloat_14 = floatValue8;
   }
-  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xf0)) != 0) {
+  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xf0)) != 0) {
     do {
-      iVal7 = *(int32_t *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)fVal6 + 0x6c) + stackI_58 * 4));
-      TransContext_Project(&stackF_48,&arg1,iVal7);
-      if ((2048.0 < arg1) && (arg1 < *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xe0)))) {
-        stackF_20 = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xbc));
-        stackF_1c = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xc0));
-        if (*(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xe4)) != 0.0) {
-          stackF_20 = stackF_20 * *(float *)(iVal7 + 0x3c);
-          stackF_1c = stackF_1c * *(float *)(iVal7 + 0x3c);
+      intValue7 = *(int32_t *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)floatValue6 + 0x6c) + stackInt_58 * 4));
+      TransContext_Project(&stackFloat_48,&task,intValue7);
+      if ((2048.0 < task) && (task < *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xe0)))) {
+        stackFloat_20 = *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xbc));
+        stackFloat_1c = *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xc0));
+        if (*(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xe4)) != 0.0) {
+          stackFloat_20 = stackFloat_20 * *(float *)(intValue7 + 0x3c);
+          stackFloat_1c = stackFloat_1c * *(float *)(intValue7 + 0x3c);
         }
-        TransContext_ScaleSize(&stackF_50,&stackF_20,arg1);
-        if (stackF_50 < 0.5) {
-          stackF_50 = 0.5;
+        TransContext_ScaleSize(&stackFloat_50,&stackFloat_20,task);
+        if (stackFloat_50 < 0.5) {
+          stackFloat_50 = 0.5;
         }
-        if (stackF_4c < 0.5) {
-          stackF_4c = 0.5;
+        if (stackFloat_4c < 0.5) {
+          stackFloat_4c = 0.5;
         }
-        if (*(float *)(iVal7 + 0x2c) == 0.0) {
-          stackF_40 = stackF_48 - stackF_50;
-          stackF_34 = stackF_44 - stackF_4c;
-          stackF_38 = stackF_48 + stackF_50;
-          stackF_24 = stackF_44 + stackF_4c;
-          stackF_3c = stackF_24;
-          stackF_30 = stackF_40;
-          stackF_2c = stackF_34;
-          stackF_28 = stackF_38;
+        if (*(float *)(intValue7 + 0x2c) == 0.0) {
+          stackFloat_40 = stackFloat_48 - stackFloat_50;
+          stackFloat_34 = stackFloat_44 - stackFloat_4c;
+          stackFloat_38 = stackFloat_48 + stackFloat_50;
+          stackFloat_24 = stackFloat_44 + stackFloat_4c;
+          stackFloat_3c = stackFloat_24;
+          stackFloat_30 = stackFloat_40;
+          stackFloat_2c = stackFloat_34;
+          stackFloat_28 = stackFloat_38;
         }
         else {
-          fVal10 = (long double)fcos((long double)*(float *)(iVal7 + 0x38));
-          fVal1 = (float)fVal10;
-          fVal10 = (long double)fsin((long double)*(float *)(iVal7 + 0x38));
-          fVal2 = (float)(-(long double)stackF_4c * fVal10);
-          fVal5 = fVal1 * stackF_50;
-          fVal11 = -(long double)stackF_4c * (long double)fVal1;
-          fVal3 = (float)(-fVal10 * (long double)stackF_50);
-          stackF_30 = stackF_48 + (fVal2 - fVal5);
-          stackF_2c = stackF_44 + (float)(fVal11 - (long double)fVal3);
-          stackF_38 = stackF_48 + fVal5 + fVal2;
-          stackF_34 = stackF_44 + (float)((long double)fVal3 + fVal11);
-          stackF_40 = stackF_48 + (float)(fVal10 * (long double)stackF_4c - (long double)fVal5);
-          stackF_28 = (float)((long double)stackF_48 + fVal10 * (long double)stackF_4c + (long double)fVal5);
-          stackF_24 = stackF_44 + fVal1 * stackF_4c + fVal3;
-          stackF_3c = stackF_44 + (fVal1 * stackF_4c - fVal3);
+          floatValue10 = (long double)fcos((long double)*(float *)(intValue7 + 0x38));
+          floatValue1 = (float)floatValue10;
+          floatValue10 = (long double)fsin((long double)*(float *)(intValue7 + 0x38));
+          floatValue2 = (float)(-(long double)stackFloat_4c * floatValue10);
+          floatValue5 = floatValue1 * stackFloat_50;
+          floatValue11 = -(long double)stackFloat_4c * (long double)floatValue1;
+          floatValue3 = (float)(-floatValue10 * (long double)stackFloat_50);
+          stackFloat_30 = stackFloat_48 + (floatValue2 - floatValue5);
+          stackFloat_2c = stackFloat_44 + (float)(floatValue11 - (long double)floatValue3);
+          stackFloat_38 = stackFloat_48 + floatValue5 + floatValue2;
+          stackFloat_34 = stackFloat_44 + (float)((long double)floatValue3 + floatValue11);
+          stackFloat_40 = stackFloat_48 + (float)(floatValue10 * (long double)stackFloat_4c - (long double)floatValue5);
+          stackFloat_28 = (float)((long double)stackFloat_48 + floatValue10 * (long double)stackFloat_4c + (long double)floatValue5);
+          stackFloat_24 = stackFloat_44 + floatValue1 * stackFloat_4c + floatValue3;
+          stackFloat_3c = stackFloat_44 + (floatValue1 * stackFloat_4c - floatValue3);
         }
-        uVal4 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xe8));
-        if (uVal4 != 0) {
-          if ((uVal4 & 0x80000) == 0) {
-            stackU_5c = 0x3f800000;
-            fVal9 = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xd0)) * *(float *)(iVal7 + 0x30);
-            fVal8 = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xd4)) * *(float *)(iVal7 + 0x30);
-            stackF_10 = *(float *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xd8)) * *(float *)(iVal7 + 0x30);
-            stackF_18 = fVal9;
-            stackF_14 = fVal8;
+        uintValue4 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xe8));
+        if (uintValue4 != 0) {
+          if ((uintValue4 & 0x80000) == 0) {
+            stackUint_5c = 0x3f800000;
+            floatValue9 = *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xd0)) * *(float *)(intValue7 + 0x30);
+            floatValue8 = *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xd4)) * *(float *)(intValue7 + 0x30);
+            stackFloat_10 = *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xd8)) * *(float *)(intValue7 + 0x30);
+            stackFloat_18 = floatValue9;
+            stackFloat_14 = floatValue8;
           }
           else {
-            stackU_5c = *(uint32_t *)(iVal7 + 0x30);
+            stackUint_5c = *(uint32_t *)(intValue7 + 0x30);
           }
         }
-        if (*(char *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xfc)) == '\0') {
-          iVal7 = 0;
-          iVal12 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x80));
+        if (*(char *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xfc)) == '\0') {
+          intValue7 = 0;
+          intValue12 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0x80));
         }
         else {
-          iVal12 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0x80));
-          iVal7 = *(uint8_t *)(*(int16_t *)(iVal7 + 0x28) + 0x10 + *(int32_t *)(iVal12 + 0xc)) - 1;
+          intValue12 = *(int32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0x80));
+          intValue7 = *(uint8_t *)(*(int16_t *)(intValue7 + 0x28) + 0x10 + *(int32_t *)(intValue12 + 0xc)) - 1;
         }
-        QVertex_DrawQuadEx(iVal12,stackF_30,stackF_2c,stackF_38,stackF_34,stackF_40,stackF_3c,
-                            stackF_28,stackF_24,fVal9,fVal8,stackF_10,arg1,stackU_5c,iVal7,
-                            uVal4 | 0x1000000,0);
+        QVertex_DrawQuadEx(intValue12,stackFloat_30,stackFloat_2c,stackFloat_38,stackFloat_34,stackFloat_40,stackFloat_3c,
+                            stackFloat_28,stackFloat_24,floatValue9,floatValue8,stackFloat_10,task,stackUint_5c,intValue7,
+                            uintValue4 | 0x1000000,0);
       }
-      stackI_58 = stackI_58 + 1;
-    } while (stackI_58 < *(int32_t *)(uintptr_t)(int64_t)(((int32_t)fVal6 + 0xf0)));
+      stackInt_58 = stackInt_58 + 1;
+    } while (stackInt_58 < *(int32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue6 + 0xf0)));
   }
-  return;
+  return 0;
 }

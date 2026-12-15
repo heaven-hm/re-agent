@@ -17,27 +17,27 @@
 
 uint32_t MenuButton_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
-  uint8_t local_98 [84];
-  uint8_t local_44 [68];
+  uint8_t localVar_98 [84];
+  uint8_t localVar_44 [68];
 
-  uVal1 = MenuWindow_GetType(0,0);
-  uVal1 = TaskType_New(string_MenuButton_0053b7f4,0x98,uVal1);
-  globalData_0053b7f0 = (uint16_t)uVal1;
-  QTask_TriggerEvent(uVal1,1,MenuButton_Run);
-  uVal1 = Screen_GetDrawEvent(MenuButton_LoadParameters);
-  QTask_TriggerEvent(globalData_0053b7f0,uVal1);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b7f0) & 0xFFFFULL))),2,Task_Nothing);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053b7f0) & 0xFFFFULL))),0,MenuButton_Create);
-  uVal1 = Param_GetTableEvent(MenuButton_GetParams);
-  QTask_RemoveEventCallback(globalData_0053b7f0,uVal1);
-  uVal1 = Param_GetChangedEvent(MenuButton_Changed);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053b7f0) & 0xFFFFULL))),uVal1);
+  type = MenuWindow_GetType(0,0);
+  type = TaskType_New(string_MenuButton_0053b7f4,0x98,type);
+  globalData_0053b7f0 = (uint16_t)type;
+  TaskType_SetHandler2(type,1,MenuButton_Run);
+  type = Screen_GetDrawEvent(MenuButton_LoadParameters);
+  TaskType_SetHandler2(globalData_0053b7f0,type);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b7f0) & 0xFFFFULL))),2,Task_Nothing);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053b7f0) & 0xFFFFULL))),0,MenuButton_Create);
+  type = Param_GetTableEvent(MenuButton_GetParams);
+  TaskType_SetHandler(globalData_0053b7f0,type);
+  type = Param_GetChangedEvent(MenuButton_Changed);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053b7f0) & 0xFFFFULL))),type);
   globalData_0057bbfc = ParamTable_New(1);
-  uVal1 = Param_String32(7,0);
-  ParamTable_Add(globalData_0057bbfc,local_98,local_44,uVal1);
-  return;
+  type = Param_String32(7,0);
+  ParamTable_Add(globalData_0057bbfc,localVar_98,localVar_44,type);
+  return 0;
 }

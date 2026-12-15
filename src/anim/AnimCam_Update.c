@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_Update
  * Module    : anim
- * Signature : uint32_t AnimCam_Update(int32_t arg1)
+ * Signature : uint32_t AnimCam_Update(int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "anim.h"
 
-uint32_t AnimCam_Update(int32_t arg1)
+uint32_t AnimCam_Update(int32_t count)
 {
-  uint32_t uVal1;
+  uint32_t frame;
 
-  (**(CodePointer **)(arg1 + 0x100))(arg1);
-  *(uint32_t *)(arg1 + 0x104) = *(uint32_t *)(arg1 + 0x100);
-  uVal1 = Screen_GetFrame(0,0,0);
-  Camera_Set(*(uint32_t *)(arg1 + 0x88),arg1 + 0xb8,arg1 + 0x8c,
-                     *(uint32_t *)(arg1 + 0xd0),0x3f800000,0,uVal1);
-  return;
+  (**(CodePointer **)(count + 0x100))(count);
+  *(uint32_t *)(count + 0x104) = *(uint32_t *)(count + 0x100);
+  frame = Screen_GetFrame(0,0,0);
+  Camera_Set(*(uint32_t *)(count + 0x88),count + 0xb8,count + 0x8c,
+                     *(uint32_t *)(count + 0xd0),0x3f800000,0,frame);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_SetFocus
  * Module    : menu
- * Signature : uint32_t MenuManager_SetFocus(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t MenuManager_SetFocus(int32_t minimap, int32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_SetFocus(int32_t arg1, int32_t arg2)
+uint32_t MenuManager_SetFocus(int32_t minimap, int32_t index)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  if (*(int32_t *)(arg1 + 0x38) != 0) {
-    *(uint8_t *)(*(int32_t *)(arg1 + 0x38) + 0x4d) = 0;
+  if (*(int32_t *)(minimap + 0x38) != 0) {
+    *(uint8_t *)(*(int32_t *)(minimap + 0x38) + 0x4d) = 0;
   }
-  *(int32_t *)(arg1 + 0xc0) = arg2;
-  iVal1 = *(int32_t *)(arg1 + 0x3c + arg2 * 4);
-  *(int32_t *)(arg1 + 0x38) = iVal1;
-  if (iVal1 != 0) {
-    *(uint8_t *)(iVal1 + 0x4d) = 1;
+  *(int32_t *)(minimap + 0xc0) = index;
+  intValue1 = *(int32_t *)(minimap + 0x3c + index * 4);
+  *(int32_t *)(minimap + 0x38) = intValue1;
+  if (intValue1 != 0) {
+    *(uint8_t *)(intValue1 + 0x4d) = 1;
   }
-  return;
+  return 0;
 }

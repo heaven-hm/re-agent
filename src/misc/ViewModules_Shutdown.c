@@ -36,5 +36,5 @@ uint32_t ViewModules_Shutdown(void)
   SoundSysMicrophone_Shutdown();
   SoundSys_Shutdown();
   EngineModules_Shutdown();
-  return;
+  return 0;
 }

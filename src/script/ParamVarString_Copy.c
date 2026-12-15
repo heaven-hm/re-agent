@@ -3,7 +3,7 @@
  *
  * Name      : ParamVarString_Copy
  * Module    : script
- * Signature : uint32_t ParamVarString_Copy(uint32_t *arg1, uint32_t *arg2)
+ * Signature : uint32_t ParamVarString_Copy(uint32_t * vector, uint32_t * destination)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,40 +15,40 @@
  */
 #include "script.h"
 
-uint32_t ParamVarString_Copy(uint32_t *arg1, uint32_t *arg2)
+uint32_t ParamVarString_Copy(uint32_t * vector, uint32_t * destination)
 {
-  char cVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  char * cPtr4;
-  char * cPtr5;
+  char charValue1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
+  char * charPtr4;
+  char * charPtr5;
 
-  if ((char *)*arg1 == (char *)0x0) {
-    *(uint8_t *)*arg2 = 0;
-    return;
+  if (((char *)igi_ptr((uintptr_t)(*vector))) == (char *)0x0) {
+    *((uint8_t *)igi_ptr((uintptr_t)(*destination))) = 0;
+    return 0;
   }
-  uVal2 = 0xffffffff;
-  cPtr4 = (char *)*arg1;
+  uintValue2 = 0xffffffff;
+  charPtr4 = ((char *)igi_ptr((uintptr_t)(*vector)));
   do {
-    cPtr5 = cPtr4;
-    if (uVal2 == 0) break;
-    uVal2 = uVal2 - 1;
-    cPtr5 = cPtr4 + 1;
-    cVal1 = *cPtr4;
-    cPtr4 = cPtr5;
-  } while (cVal1 != '\0');
-  uVal2 = ~uVal2;
-  cPtr4 = cPtr5 + -uVal2;
-  cPtr5 = (char *)*arg2;
-  for (uVal3 = uVal2 >> 2; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *(uint32_t *)cPtr5 = *(uint32_t *)cPtr4;
-    cPtr4 = cPtr4 + 4;
-    cPtr5 = cPtr5 + 4;
+    charPtr5 = charPtr4;
+    if (uintValue2 == 0) break;
+    uintValue2 = uintValue2 - 1;
+    charPtr5 = charPtr4 + 1;
+    charValue1 = *charPtr4;
+    charPtr4 = charPtr5;
+  } while (charValue1 != '\0');
+  uintValue2 = ~uintValue2;
+  charPtr4 = charPtr5 + -uintValue2;
+  charPtr5 = ((char *)igi_ptr((uintptr_t)(*destination)));
+  for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *((uint32_t *)igi_ptr((uintptr_t)(charPtr5))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr4)));
+    charPtr4 = charPtr4 + 4;
+    charPtr5 = charPtr5 + 4;
   }
-  for (uVal2 = uVal2 & 3; uVal2 != 0; uVal2 = uVal2 - 1) {
-    *cPtr5 = *cPtr4;
-    cPtr4 = cPtr4 + 1;
-    cPtr5 = cPtr5 + 1;
+  for (uintValue2 = uintValue2 & 3; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
+    *charPtr5 = *charPtr4;
+    charPtr4 = charPtr4 + 1;
+    charPtr5 = charPtr5 + 1;
   }
-  return;
+  return 0;
 }

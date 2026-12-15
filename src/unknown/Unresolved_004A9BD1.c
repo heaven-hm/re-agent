@@ -17,19 +17,19 @@
 
 uint32_t Unresolved_004A9BD1(void)
 {
-  uint32_t uVal1;
+  uint32_t uintValue1;
   long double inST0;
 
   if (ROUND(inST0) == inST0) {
     if (ROUND(inST0 * (long double)_globalData_00544572) == inST0 * (long double)_globalData_00544572) {
-      uVal1 = 2;
+      uintValue1 = 2;
     }
     else {
-      uVal1 = 1;
+      uintValue1 = 1;
     }
   }
   else {
-    uVal1 = 0;
+    uintValue1 = 0;
   }
-  return uVal1;
+  return uintValue1;
 }

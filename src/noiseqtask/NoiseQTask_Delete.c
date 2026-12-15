@@ -3,7 +3,7 @@
  *
  * Name      : NoiseQTask_Delete
  * Module    : noiseqtask
- * Signature : uint32_t NoiseQTask_Delete(int32_t arg1)
+ * Signature : uint32_t NoiseQTask_Delete(int32_t num)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "noiseqtask.h"
 
-uint32_t NoiseQTask_Delete(int32_t arg1)
+uint32_t NoiseQTask_Delete(int32_t num)
 {
-  int32_t iVal1;
+  int32_t deactivateEvent;
 
-  iVal1 = Task_GetId(arg1);
-  if (-1 < iVal1) {
-    iVal1 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[iVal1 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
+  deactivateEvent = Task_GetId(num);
+  if (-1 < deactivateEvent) {
+    deactivateEvent = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(num + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(num + 0x1c)])(num);
     }
   }
-  VarString_Free(arg1 + 0xd8);
-  return;
+  VarString_Free(num + 0xd8);
+  return 0;
 }

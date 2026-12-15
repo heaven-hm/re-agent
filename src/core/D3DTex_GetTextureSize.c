@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_GetTextureSize
  * Module    : core
- * Signature : uint32_t D3DTex_GetTextureSize(uint32_t *arg1)
+ * Signature : uint32_t D3DTex_GetTextureSize(uint32_t * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,68 +15,68 @@
  */
 #include "core.h"
 
-uint32_t D3DTex_GetTextureSize(uint32_t *arg1)
+uint32_t D3DTex_GetTextureSize(uint32_t * text)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  uint32_t local_c;
+  int32_t intValue1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
+  uint32_t localVar_c;
 
-  local_c = globalData_00bcac90;
+  localVar_c = globalData_00bcac90;
   if (0xff < globalData_00bcac90) {
-    local_c = 0x100;
+    localVar_c = 0x100;
   }
-  uVal4 = *arg1;
-  uVal5 = arg1[1];
-  if ((~(uVal4 - 1) & uVal4) != uVal4) {
-    iVal1 = 0x1f;
-    if (uVal4 != 0) {
-      for (; uVal4 >> iVal1 == 0; iVal1 = iVal1 + -1) {
+  uintValue4 = *text;
+  uintValue5 = text[1];
+  if ((~(uintValue4 - 1) & uintValue4) != uintValue4) {
+    intValue1 = 0x1f;
+    if (uintValue4 != 0) {
+      for (; uintValue4 >> intValue1 == 0; intValue1 = intValue1 + -1) {
       }
     }
-    uVal4 = 1 << ((char)iVal1 + 1U & 0x1f);
+    uintValue4 = 1 << ((char)intValue1 + 1U & 0x1f);
   }
-  if ((~(uVal5 - 1) & uVal5) != uVal5) {
-    iVal1 = 0x1f;
-    if (uVal5 != 0) {
-      for (; uVal5 >> iVal1 == 0; iVal1 = iVal1 + -1) {
+  if ((~(uintValue5 - 1) & uintValue5) != uintValue5) {
+    intValue1 = 0x1f;
+    if (uintValue5 != 0) {
+      for (; uintValue5 >> intValue1 == 0; intValue1 = intValue1 + -1) {
       }
     }
-    uVal5 = 1 << ((char)iVal1 + 1U & 0x1f);
+    uintValue5 = 1 << ((char)intValue1 + 1U & 0x1f);
   }
-  uVal2 = globalData_00bcac7c;
+  uintValue2 = globalData_00bcac7c;
   if (globalData_00bcac7c < 2) {
-    uVal2 = 1;
+    uintValue2 = 1;
   }
-  uVal3 = globalData_00bcac80;
+  uintValue3 = globalData_00bcac80;
   if (globalData_00bcac80 < 2) {
-    uVal3 = 1;
+    uintValue3 = 1;
   }
-  if (uVal4 < uVal2) {
-    uVal4 = uVal2;
+  if (uintValue4 < uintValue2) {
+    uintValue4 = uintValue2;
   }
-  else if (globalData_00bcac84 < uVal4) {
-    uVal4 = globalData_00bcac84;
+  else if (globalData_00bcac84 < uintValue4) {
+    uintValue4 = globalData_00bcac84;
   }
-  if (uVal5 < uVal3) {
-    uVal5 = uVal3;
+  if (uintValue5 < uintValue3) {
+    uintValue5 = uintValue3;
   }
-  else if (globalData_00bcac88 < uVal5) {
-    uVal5 = globalData_00bcac88;
+  else if (globalData_00bcac88 < uintValue5) {
+    uintValue5 = globalData_00bcac88;
   }
-  if (uVal5 < uVal4) {
-    if ((local_c < uVal4 / uVal5) && (local_c != 0)) {
-      arg1[3] = ((uVal4 / uVal5) * uVal5) / local_c;
-      arg1[2] = uVal4;
-      return;
+  if (uintValue5 < uintValue4) {
+    if ((localVar_c < uintValue4 / uintValue5) && (localVar_c != 0)) {
+      text[3] = ((uintValue4 / uintValue5) * uintValue5) / localVar_c;
+      text[2] = uintValue4;
+      return 0;
     }
   }
-  else if ((local_c < uVal5 / uVal4) && (local_c != 0)) {
-    uVal4 = ((uVal5 / uVal4) * uVal4) / local_c;
+  else if ((localVar_c < uintValue5 / uintValue4) && (localVar_c != 0)) {
+    uintValue4 = ((uintValue5 / uintValue4) * uintValue4) / localVar_c;
   }
-  arg1[3] = uVal5;
-  arg1[2] = uVal4;
-  return;
+  text[3] = uintValue5;
+  text[2] = uintValue4;
+  return 0;
 }

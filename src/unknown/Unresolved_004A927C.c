@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A927C
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A927C(uint32_t arg1)
+ * Signature : uint32_t Unresolved_004A927C(uint32_t param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A927C(uint32_t arg1)
+uint32_t Unresolved_004A927C(uint32_t param1)
 {
   uint32_t inEAX;
   uint16_t inFPUStatusWord;
 
-  if ((arg1 & 0x7f800000) == 0x7f800000) {
+  if ((param1 & 0x7f800000) == 0x7f800000) {
     return inEAX;
   }
   if ((inFPUStatusWord & 0x3800) == 0) {

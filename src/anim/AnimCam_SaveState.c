@@ -3,7 +3,7 @@
  *
  * Name      : AnimCam_SaveState
  * Module    : anim
- * Signature : uint32_t AnimCam_SaveState(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t AnimCam_SaveState(int32_t count, uint32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "anim.h"
 
-uint32_t AnimCam_SaveState(int32_t arg1, uint32_t *arg2)
+uint32_t AnimCam_SaveState(int32_t count, uint32_t * message)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
 
-  uPtr2 = (uint32_t *)(arg1 + 0x100);
-  uPtr3 = (uint32_t *)*arg2;
-  for (iVal1 = 0x2a; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr3 = *uPtr2;
-    uPtr2 = uPtr2 + 1;
-    uPtr3 = uPtr3 + 1;
+  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)((count + 0x100))));
+  uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*message)));
+  for (intValue1 = 0x2a; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr3 = *uintPtr2;
+    uintPtr2 = uintPtr2 + 1;
+    uintPtr3 = uintPtr3 + 1;
   }
-  return;
+  return 0;
 }

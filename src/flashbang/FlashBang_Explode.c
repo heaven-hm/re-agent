@@ -3,7 +3,7 @@
  *
  * Name      : FlashBang_Explode
  * Module    : flashbang
- * Signature : int32_t FlashBang_Explode(int32_t *arg1, int32_t *arg2, uint32_t arg3, uint32_t arg4)
+ * Signature : int32_t FlashBang_Explode(int32_t * position, int32_t * hit, uint32_t radius, uint32_t falloff)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,61 +15,61 @@
  */
 #include "flashbang.h"
 
-int32_t FlashBang_Explode(int32_t *arg1, int32_t *arg2, uint32_t arg3, uint32_t arg4)
+int32_t FlashBang_Explode(int32_t * position, int32_t * hit, uint32_t radius, uint32_t falloff)
 {
-  uint16_t uVal1;
-  CodePointer * cPtr2;
-  uint32_t uVal3;
-  int32_t iVal4;
+  uint16_t uintValue1;
+  CodePointer * charPtr2;
+  uint32_t dynamic;
+  int32_t intValue4;
   int32_t * ptrVal5;
-  int32_t iVal6;
-  uint32_t uVal7;
-  int32_t iVal8;
-  int32_t iVal9;
-  int32_t * local_10;
-  uint32_t local_c;
-  int32_t stackI_8;
-  uint32_t stackU_4;
+  int32_t list;
+  uint32_t event;
+  int32_t intValue8;
+  int32_t intValue9;
+  int32_t * localVar_10;
+  uint32_t localVar_c;
+  int32_t stackInt_8;
+  uint32_t stackUint_4;
 
-  uVal3 = Level_GetDynamic(globalData_005c1144,0);
-  iVal4 = Task_New(uVal3);
-  local_10 = arg1;
-  *(uint32_t *)(iVal4 + 0x40) = arg3;
-  *(uint32_t *)(iVal4 + 0x3c) = arg4;
-  ptrVal5 = (int32_t *)(iVal4 + 0x20);
-  for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
-    *ptrVal5 = *arg1;
-    arg1 = arg1 + 1;
+  dynamic = Level_GetDynamic(globalData_005c1144,0);
+  intValue4 = Task_New(dynamic);
+  localVar_10 = position;
+  *(uint32_t *)(intValue4 + 0x40) = radius;
+  *(uint32_t *)(intValue4 + 0x3c) = falloff;
+  ptrVal5 = (int32_t *)(intValue4 + 0x20);
+  for (intValue8 = 6; intValue8 != 0; intValue8 = intValue8 + -1) {
+    *ptrVal5 = *position;
+    position = position + 1;
     ptrVal5 = ptrVal5 + 1;
   }
-  local_c = arg3;
-  iVal8 = 0;
+  localVar_c = radius;
+  intValue8 = 0;
   ptrVal5 = (int32_t *)Human_GetList();
   if (0 < *ptrVal5) {
-    iVal9 = 8;
+    intValue9 = 8;
     do {
-      iVal6 = Human_GetList();
-      uVal1 = *(uint16_t *)(*(int32_t *)(iVal6 + iVal9) + 0x1c);
-      uVal7 = FlashBang_GetEvent();
-      cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal7 & 0xff) * 0x180];
-      iVal6 = Human_GetList(&local_10);
-      (*cPtr2)(*(uint32_t *)(iVal6 + iVal9));
-      iVal8 = iVal8 + 1;
-      iVal9 = iVal9 + 4;
+      list = Human_GetList();
+      uintValue1 = *(uint16_t *)(*(int32_t *)(list + intValue9) + 0x1c);
+      event = FlashBang_GetEvent();
+      charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event & 0xff) * 0x180];
+      list = Human_GetList(&localVar_10);
+      (*charPtr2)(*(uint32_t *)(list + intValue9));
+      intValue8 = intValue8 + 1;
+      intValue9 = intValue9 + 4;
       ptrVal5 = (int32_t *)Human_GetList();
-    } while (iVal8 < *ptrVal5);
+    } while (intValue8 < *ptrVal5);
   }
-  if (((arg2 != (int32_t *)0x0) && (*arg2 != 0)) &&
-     (uVal7 = BulletHole_GetEvent(),
-     (&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(*arg2 + 0x1c)] != 0)) {
-    local_10 = arg2;
-    iVal8 = *arg2;
-    stackI_8 = globalData_005c1148 + 0x18;
-    local_c = 0;
-    stackU_4 = 0x45000000;
-    uVal7 = BulletHole_GetEvent();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal7 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal8 + 0x1c)])
-              (iVal8,&local_10);
+  if (((hit != (int32_t *)0x0) && (*hit != 0)) &&
+     (event = BulletHole_GetEvent(),
+     (&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(*hit + 0x1c)] != 0)) {
+    localVar_10 = hit;
+    intValue8 = *hit;
+    stackInt_8 = globalData_005c1148 + 0x18;
+    localVar_c = 0;
+    stackUint_4 = 0x45000000;
+    event = BulletHole_GetEvent();
+    (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue8 + 0x1c)])
+              (intValue8,&localVar_10);
   }
-  return iVal4;
+  return intValue4;
 }

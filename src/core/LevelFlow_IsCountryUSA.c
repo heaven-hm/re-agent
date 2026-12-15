@@ -3,7 +3,7 @@
  *
  * Name      : LevelFlow_IsCountryUSA
  * Module    : core
- * Signature : uint32_t LevelFlow_IsCountryUSA(uint32_t *arg1)
+ * Signature : uint32_t LevelFlow_IsCountryUSA(uint32_t * resultOut)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "core.h"
 
-uint32_t LevelFlow_IsCountryUSA(uint32_t *arg1)
+uint32_t LevelFlow_IsCountryUSA(uint32_t * resultOut)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  uint32_t stackArr_18 [2];
-  double stackD_10;
-  uint8_t * stackUPtr_8;
+  int32_t uSA;
+  uint32_t * uintPtr2;
+  uint32_t stackBytes_18 [2];
+  double stackDouble_10;
+  uint8_t * stackUintPtr_8;
 
-  stackArr_18[0] = AppContext_IsUSA();
-  iVal1 = AppContext_IsUSA();
-  stackUPtr_8 = &globalData_00567c74;
-  stackD_10 = (double)iVal1;
-  uPtr2 = stackArr_18;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg1 = *uPtr2;
-    uPtr2 = uPtr2 + 1;
-    arg1 = arg1 + 1;
+  stackBytes_18[0] = AppContext_IsUSA();
+  uSA = AppContext_IsUSA();
+  stackUintPtr_8 = &globalData_00567c74;
+  stackDouble_10 = (double)uSA;
+  uintPtr2 = stackBytes_18;
+  for (uSA = 6; uSA != 0; uSA = uSA + -1) {
+    *resultOut = *uintPtr2;
+    uintPtr2 = uintPtr2 + 1;
+    resultOut = resultOut + 1;
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : List_AddTail
  * Module    : list
- * Signature : uint32_t List_AddTail(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t List_AddTail(int32_t list, int32_t * node)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "list.h"
 
-uint32_t List_AddTail(int32_t arg1, int32_t *arg2)
+uint32_t List_AddTail(int32_t list, int32_t * node)
 {
-  arg2[1] = *(int32_t *)(arg1 + 8);
-  *arg2 = arg1 + 4;
-  **(uint32_t **)(arg1 + 8) = arg2;
-  *(int32_t **)(arg1 + 8) = arg2;
-  return;
+  node[1] = *((int32_t *)igi_ptr((uintptr_t)((list + 8))));
+  *node = list + 4;
+  **((uint32_t **)igi_ptr((uintptr_t)((list + 8)))) = node;
+  *((int32_t **)igi_ptr((uintptr_t)((list + 8)))) = node;
+  return 0;
 }

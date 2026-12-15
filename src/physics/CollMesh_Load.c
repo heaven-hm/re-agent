@@ -3,7 +3,7 @@
  *
  * Name      : CollMesh_Load
  * Module    : physics
- * Signature : uint32_t * CollMesh_Load(uint32_t arg1)
+ * Signature : uint32_t * CollMesh_Load(uint32_t name)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "physics.h"
 
-uint32_t * CollMesh_Load(uint32_t arg1)
+uint32_t * CollMesh_Load(uint32_t name)
 {
-  uint32_t * uPtr1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  int32_t iVal5;
+  uint32_t * alloc;
+  uint32_t chunk;
+  int32_t chunk2;
+  int32_t chunk3;
+  int32_t chunk4;
   int32_t * ptrVal6;
-  int32_t iVal7;
-  int32_t iVal8;
-  uint32_t local_8 [2];
+  int32_t intValue7;
+  int32_t intValue8;
+  uint32_t localVar_8 [2];
 
-  uPtr1 = (uint32_t *)Mem_Alloc(0x14,4);
-  iVal7 = 0;
-  uPtr1[1] = 0;
-  *uPtr1 = 0;
-  Game_DataSymbolLoad(&globalData_00a4ec6c,string_smodels_s_mef_00548310,&globalData_00a4ed6c,arg1);
-  uVal2 = Resource_Load(&globalData_00a4ec6c,0);
-  uPtr1[4] = uVal2;
-  uVal2 = Mtp_FindChunk(uVal2,0x534d4553,local_8);
-  uPtr1[3] = uVal2;
-  uPtr1[2] = local_8[0] / 0x1c;
-  iVal3 = Mtp_FindChunk(uPtr1[4],0x53464143,0);
-  iVal4 = Mtp_FindChunk(uPtr1[4],0x53565458,0);
-  iVal5 = Mtp_FindChunk(uPtr1[4],0x45444745,0);
-  iVal8 = 0;
-  if (0 < (int32_t)uPtr1[2]) {
+  alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(0x14,4))));
+  intValue7 = 0;
+  alloc[1] = 0;
+  *alloc = 0;
+  Game_DataSymbolLoad(&globalData_00a4ec6c,string_smodels_s_mef_00548310,&globalData_00a4ed6c,name);
+  chunk = Resource_Load(&globalData_00a4ec6c,0);
+  alloc[4] = chunk;
+  chunk = Mtp_FindChunk(chunk,0x534d4553,localVar_8);
+  alloc[3] = chunk;
+  alloc[2] = localVar_8[0] / 0x1c;
+  chunk2 = Mtp_FindChunk(alloc[4],0x53464143,0);
+  chunk3 = Mtp_FindChunk(alloc[4],0x53565458,0);
+  chunk4 = Mtp_FindChunk(alloc[4],0x45444745,0);
+  intValue8 = 0;
+  if (0 < (int32_t)alloc[2]) {
     do {
-      ptrVal6 = (int32_t *)(uPtr1[3] + iVal7);
-      iVal7 = iVal7 + 0x1c;
-      iVal8 = iVal8 + 1;
-      *ptrVal6 = iVal3 + *ptrVal6 * 0x1c;
-      ptrVal6[1] = iVal4 + ptrVal6[1] * 0xc;
-      ptrVal6[2] = iVal5 + ptrVal6[2] * 8;
-    } while (iVal8 < (int32_t)uPtr1[2]);
+      ptrVal6 = ((int32_t *)igi_ptr((uintptr_t)((alloc[3] + intValue7))));
+      intValue7 = intValue7 + 0x1c;
+      intValue8 = intValue8 + 1;
+      *ptrVal6 = chunk2 + *ptrVal6 * 0x1c;
+      ptrVal6[1] = chunk3 + ptrVal6[1] * 0xc;
+      ptrVal6[2] = chunk4 + ptrVal6[2] * 8;
+    } while (intValue8 < (int32_t)alloc[2]);
   }
-  return uPtr1;
+  return alloc;
 }

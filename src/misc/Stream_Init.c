@@ -22,5 +22,5 @@ uint32_t Stream_Init(void)
     globalData_005ca190 = 0;
   }
   globalData_005ca1b4 = globalData_006840e9 != '\0';
-  return;
+  return 0;
 }

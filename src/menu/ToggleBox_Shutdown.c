@@ -22,5 +22,5 @@ uint32_t ToggleBox_Shutdown(void)
   QTaskList_Free(globalData_0057bbd0);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b674) & 0xFFFFULL))));
   globalData_0053b674 = 0x181;
-  return;
+  return 0;
 }

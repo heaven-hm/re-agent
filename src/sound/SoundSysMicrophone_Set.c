@@ -3,7 +3,7 @@
  *
  * Name      : SoundSysMicrophone_Set
  * Module    : sound
- * Signature : uint32_t SoundSysMicrophone_Set(int32_t arg1, uint32_t *arg2, uint32_t *arg3)
+ * Signature : uint32_t SoundSysMicrophone_Set(int32_t matrix, uint32_t * matrix2, uint32_t * position)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "sound.h"
 
-uint32_t SoundSysMicrophone_Set(int32_t arg1, uint32_t *arg2, uint32_t *arg3)
+uint32_t SoundSysMicrophone_Set(int32_t matrix, uint32_t * matrix2, uint32_t * position)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
-  uint32_t local_18;
-  uint32_t local_14;
-  uint32_t local_10;
-  uint32_t local_c;
-  uint32_t local_8;
-  uint32_t local_4;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
+  uint32_t localVar_18;
+  uint32_t localVar_14;
+  uint32_t localVar_10;
+  uint32_t localVar_c;
+  uint32_t localVar_8;
+  uint32_t localVar_4;
 
-  local_18 = 0;
-  uPtr2 = arg2;
-  uPtr3 = (uint32_t *)(arg1 + 0x20);
-  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr3 = *uPtr2;
-    uPtr2 = uPtr2 + 1;
-    uPtr3 = uPtr3 + 1;
+  localVar_18 = 0;
+  uintPtr2 = matrix2;
+  uintPtr3 = (uint32_t *)(matrix + 0x20);
+  for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr3 = *uintPtr2;
+    uintPtr2 = uintPtr2 + 1;
+    uintPtr3 = uintPtr3 + 1;
   }
-  uPtr2 = arg3;
-  uPtr3 = (uint32_t *)(arg1 + 0x48);
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr3 = *uPtr2;
-    uPtr2 = uPtr2 + 1;
-    uPtr3 = uPtr3 + 1;
+  uintPtr2 = position;
+  uintPtr3 = (uint32_t *)(matrix + 0x48);
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr3 = *uintPtr2;
+    uintPtr2 = uintPtr2 + 1;
+    uintPtr3 = uintPtr3 + 1;
   }
-  local_14 = 0;
-  local_10 = 0;
-  local_c = 0;
-  local_8 = 0;
-  local_4 = 0;
-  Sound_SetListener(arg2,arg3,&local_18);
-  return;
+  localVar_14 = 0;
+  localVar_10 = 0;
+  localVar_c = 0;
+  localVar_8 = 0;
+  localVar_4 = 0;
+  Sound_SetListener(matrix2,position,&localVar_18);
+  return 0;
 }

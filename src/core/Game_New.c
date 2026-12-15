@@ -3,7 +3,7 @@
  *
  * Name      : Game_New
  * Module    : core
- * Signature : uint32_t Game_New(uint32_t arg1)
+ * Signature : uint32_t Game_New(uint32_t parent)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "core.h"
 
-uint32_t Game_New(uint32_t arg1)
+uint32_t Game_New(uint32_t parent)
 {
-  Task_New(arg1,globalData_0057b1a2,0);
+  Task_New(parent,globalData_0057b1a2,0);
   return globalData_0057babc;
 }

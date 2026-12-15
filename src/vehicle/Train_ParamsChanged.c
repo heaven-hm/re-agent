@@ -3,7 +3,7 @@
  *
  * Name      : Train_ParamsChanged
  * Module    : vehicle
- * Signature : uint32_t Train_ParamsChanged(int32_t arg1, char *arg2)
+ * Signature : uint32_t Train_ParamsChanged(int32_t task, char * arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,68 +15,68 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_ParamsChanged(int32_t arg1, char *arg2)
+uint32_t Train_ParamsChanged(int32_t task, char * arg)
 {
   int32_t * ptrVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  uint32_t * uPtr5;
-  int32_t iVal6;
+  uint32_t find;
+  uint32_t changedEvent;
+  uint32_t uintValue4;
+  uint32_t * uintPtr5;
+  int32_t intValue6;
   float afStack_18 [3];
   float afStack_c [3];
 
-  if ((arg2 == (char *)0x0) || (*arg2 == '\0')) {
-    uVal4 = 0;
+  if ((arg == (char *)0x0) || (*arg == '\0')) {
+    uintValue4 = 0;
   }
   else {
-    uVal4 = 1;
+    uintValue4 = 1;
   }
-  *(uint32_t *)(arg1 + 0x768) = *(uint32_t *)(arg1 + 0x76c);
-  uVal2 = VirModel_Find(arg1 + 0x780);
-  RigidDynCubeObj_SetModel(arg1,uVal2);
-  Model_GetLocalPoint(afStack_18,arg1,0);
-  Model_GetLocalPoint(afStack_c,arg1,1);
+  *(uint32_t *)(task + 0x768) = *(uint32_t *)(task + 0x76c);
+  find = VirModel_Find(task + 0x780);
+  RigidDynCubeObj_SetModel(task,find);
+  Model_GetLocalPoint(afStack_18,task,0);
+  Model_GetLocalPoint(afStack_c,task,1);
   afStack_c[0] = afStack_18[0] - afStack_c[0];
   if (afStack_c[0] < 0.0) {
     afStack_c[0] = -afStack_c[0];
   }
-  *(float *)(arg1 + 0x74c) = afStack_c[0];
+  *(float *)(task + 0x74c) = afStack_c[0];
   if (afStack_18[0] < 0.0) {
     afStack_18[0] = -afStack_18[0];
   }
-  *(float *)(arg1 + 0x748) = afStack_18[0] / afStack_c[0];
-  PhysicsObj_SetPhysType(arg1,0);
-  Vehicle_ResetControls(arg1);
-  Vehicle_DeleteParts(arg1);
-  Vehicle_NewParts(arg1);
-  iVal6 = *(int32_t *)(arg1 + 0x14);
-  if (*(int16_t *)(iVal6 + 0x1c) != globalData_0057bcb8) {
-    iVal6 = arg1;
+  *(float *)(task + 0x748) = afStack_18[0] / afStack_c[0];
+  PhysicsObj_SetPhysType(task,0);
+  Vehicle_ResetControls(task);
+  Vehicle_DeleteParts(task);
+  Vehicle_NewParts(task);
+  intValue6 = *(int32_t *)(task + 0x14);
+  if (*(int16_t *)(intValue6 + 0x1c) != globalData_0057bcb8) {
+    intValue6 = task;
   }
-  Train_Place(iVal6,uVal4);
-  uPtr5 = *(uint32_t **)(*(int32_t *)(arg1 + 0xe8) + 8);
-  if ((*uPtr5 != 0) && (uPtr5 != (uint32_t *)0x0)) {
+  Train_Place(intValue6,uintValue4);
+  uintPtr5 = *(uint32_t **)(*(int32_t *)(task + 0xe8) + 8);
+  if ((*uintPtr5 != 0) && (uintPtr5 != (uint32_t *)0x0)) {
     do {
-      ptrVal1 = (int32_t *)*uPtr5;
+      ptrVal1 = (int32_t *)*uintPtr5;
       if (ptrVal1 == (int32_t *)0x0) {
-        uVal3 = 0;
+        changedEvent = 0;
       }
       else {
-        uVal3 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        changedEvent = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = changedEvent;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      uVal3 = Param_GetChangedEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr5[7]] != (CodePointer *)0x0)
+      changedEvent = Param_GetChangedEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr5[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr5[7]])(uPtr5,arg2)
+        (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr5[7]])(uintPtr5,arg)
         ;
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr5 != (uint32_t *)0x0);
+      uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr5 != (uint32_t *)0x0);
   }
-  VarString_Bind(arg1 + 0x890,arg1);
-  return;
+  VarString_Bind(task + 0x890,task);
+  return 0;
 }

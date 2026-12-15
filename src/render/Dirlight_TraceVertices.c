@@ -3,7 +3,7 @@
  *
  * Name      : Dirlight_TraceVertices
  * Module    : render
- * Signature : uint32_t Dirlight_TraceVertices(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Dirlight_TraceVertices(int32_t delta, int32_t * arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,429 +15,429 @@
  */
 #include "render.h"
 
-uint32_t Dirlight_TraceVertices(int32_t arg1, int32_t *arg2)
+uint32_t Dirlight_TraceVertices(int32_t delta, int32_t * arg)
 {
-  float * fPtr1;
-  int32_t iVal2;
-  float * fPtr3;
-  float * fPtr4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
-  uint32_t * uPtr8;
-  uint32_t uVal9;
+  float * floatPtr1;
+  int32_t intValue2;
+  float * floatPtr3;
+  float * floatPtr4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
+  uint32_t * uintPtr8;
+  uint32_t alloc;
   int32_t * ptrVal10;
-  int32_t iVal11;
-  uint32_t uVal12;
-  int32_t iVal13;
-  int32_t iVal14;
-  float * fPtr15;
-  double * dPtr16;
-  float fVal17;
-  double * dPtr18;
-  float * fPtr19;
-  float stackF_15c;
-  float stackF_158;
-  float stackF_154;
-  float stackF_150;
-  float stackF_14c;
-  float stackF_148;
-  uint32_t stackU_144;
-  int32_t stackI_140;
-  float stackF_13c;
-  float stackF_138;
-  float * stackFPtr_134;
-  float * stackFPtr_130;
-  int32_t stackI_12c;
-  float stackF_128;
-  float * stackFPtr_124;
-  float * stackFPtr_120;
-  int32_t stackI_11c;
-  float * stackFPtr_118;
-  int32_t stackI_114;
-  float * stackFPtr_110;
-  uint32_t * stackUPtr_10c;
-  float * stackFPtr_108;
-  double stackD_104;
-  double stackD_fc;
-  double stackD_f4;
-  float stackF_ec;
-  float stackF_e8;
-  float stackF_e4;
-  float stackF_e0;
-  float stackF_dc;
-  float stackF_d8;
-  float stackF_d4;
-  int32_t stackI_d0;
-  int32_t stackI_cc;
-  float stackF_c8;
-  float stackF_c4;
-  float stackF_c0;
-  uint32_t * stackUPtr_bc;
-  float stackF_b8;
-  float stackF_b4;
+  int32_t index;
+  uint32_t uintValue12;
+  int32_t intValue13;
+  int32_t entryOffset;
+  float * floatPtr15;
+  double * doublePtr16;
+  float floatValue17;
+  double * doublePtr18;
+  float * floatPtr19;
+  float stackFloat_15c;
+  float stackFloat_158;
+  float stackFloat_154;
+  float stackFloat_150;
+  float stackFloat_14c;
+  float stackFloat_148;
+  uint32_t stackUint_144;
+  int32_t stackInt_140;
+  float stackFloat_13c;
+  float stackFloat_138;
+  float * stackFloatPtr_134;
+  float * stackFloatPtr_130;
+  int32_t stackInt_12c;
+  float stackFloat_128;
+  float * stackFloatPtr_124;
+  float * stackFloatPtr_120;
+  int32_t alloc2;
+  float * stackFloatPtr_118;
+  int32_t stackInt_114;
+  float * alloc3;
+  uint32_t * stackUintPtr_10c;
+  float * stackFloatPtr_108;
+  double stackDouble_104;
+  double stackDouble_fc;
+  double stackDouble_f4;
+  float stackFloat_ec;
+  float stackFloat_e8;
+  float stackFloat_e4;
+  float stackFloat_e0;
+  float stackFloat_dc;
+  float stackFloat_d8;
+  float stackFloat_d4;
+  int32_t stackInt_d0;
+  int32_t stackInt_cc;
+  float stackFloat_c8;
+  float stackFloat_c4;
+  float stackFloat_c0;
+  uint32_t * alloc4;
+  float stackFloat_b8;
+  float stackFloat_b4;
   float afStack_b0 [4];
-  double stackD_a0;
-  double stackD_98;
-  double stackD_90;
-  float stackF_88;
-  float stackF_84;
-  float stackF_80;
-  double stackD_7c;
-  double stackD_74;
-  double stackD_6c;
-  float stackF_60;
-  float stackF_5c;
-  double stackD_58;
-  double stackD_50;
-  double stackD_48;
-  double stackD_40;
-  double stackD_38;
-  double stackD_30;
-  float stackF_28;
-  float stackF_24;
-  float stackF_20;
-  float stackF_1c;
-  float stackF_18;
-  float stackF_14;
+  double stackDouble_a0;
+  double stackDouble_98;
+  double stackDouble_90;
+  float stackFloat_88;
+  float stackFloat_84;
+  float stackFloat_80;
+  double stackDouble_7c;
+  double stackDouble_74;
+  double stackDouble_6c;
+  float stackFloat_60;
+  float stackFloat_5c;
+  double stackDouble_58;
+  double stackDouble_50;
+  double stackDouble_48;
+  double stackDouble_40;
+  double stackDouble_38;
+  double stackDouble_30;
+  float stackFloat_28;
+  float stackFloat_24;
+  float stackFloat_20;
+  float stackFloat_1c;
+  float stackFloat_18;
+  float stackFloat_14;
 
-  iVal11 = arg2[6];
-  fPtr1 = (float *)arg2[2];
-  iVal13 = *(int32_t *)(iVal11 + 0xa0);
-  stackF_128 = (float)iVal13;
-  stackUPtr_10c = (uint32_t *)(*arg2 + 4 + *(int32_t *)arg2[1] * 0xc);
-  stackFPtr_124 = (float *)arg2[4];
-  stackF_b8 = 1.0 / (stackF_128 * stackF_128);
-  stackI_12c = iVal13;
-  stackI_114 = iVal11;
-  stackUPtr_bc = (uint32_t *)Mem_Alloc(**(int32_t **)(iVal11 + 0x88) << 2,4);
-  ptrVal10 = *(int32_t **)(iVal11 + 0x88);
-  iVal14 = 0;
+  index = arg[6];
+  floatPtr1 = (float *)arg[2];
+  intValue13 = *(int32_t *)(index + 0xa0);
+  stackFloat_128 = (float)intValue13;
+  stackUintPtr_10c = (uint32_t *)(*arg + 4 + *(int32_t *)arg[1] * 0xc);
+  stackFloatPtr_124 = (float *)arg[4];
+  stackFloat_b8 = 1.0 / (stackFloat_128 * stackFloat_128);
+  stackInt_12c = intValue13;
+  stackInt_114 = index;
+  alloc4 = (uint32_t *)Mem_Alloc(**(int32_t **)(index + 0x88) << 2,4);
+  ptrVal10 = *(int32_t **)(index + 0x88);
+  entryOffset = 0;
   if (0 < *ptrVal10) {
-    stackI_140 = 0;
-    uPtr8 = stackUPtr_bc;
+    stackInt_140 = 0;
+    uintPtr8 = alloc4;
     do {
-      iVal14 = iVal14 + 1;
-      iVal2 = *(int32_t *)(stackI_140 + 0x20 + (int32_t)ptrVal10);
-      *uPtr8 = *(uint32_t *)(iVal2 + 0xa4);
-      *(uint32_t *)(iVal2 + 0xa4) = 0xffffffff;
-      ptrVal10 = *(int32_t **)(iVal11 + 0x88);
-      stackI_140 = stackI_140 + 0x24;
-      uPtr8 = uPtr8 + 1;
-    } while (iVal14 < *ptrVal10);
+      entryOffset = entryOffset + 1;
+      intValue2 = *(int32_t *)(stackInt_140 + 0x20 + (int32_t)ptrVal10);
+      *uintPtr8 = *(uint32_t *)(intValue2 + 0xa4);
+      *(uint32_t *)(intValue2 + 0xa4) = 0xffffffff;
+      ptrVal10 = *(int32_t **)(index + 0x88);
+      stackInt_140 = stackInt_140 + 0x24;
+      uintPtr8 = uintPtr8 + 1;
+    } while (entryOffset < *ptrVal10);
   }
-  iVal14 = iVal13 * iVal13 * 4;
-  stackI_11c = Mem_Alloc(iVal14,4);
-  stackFPtr_110 = (float *)Mem_Alloc(iVal14,4);
-  stackI_d0 = 0;
-  stackF_13c = stackF_128 * 0.5 - 0.5;
+  entryOffset = intValue13 * intValue13 * 4;
+  alloc2 = Mem_Alloc(entryOffset,4);
+  alloc3 = (float *)Mem_Alloc(entryOffset,4);
+  stackInt_d0 = 0;
+  stackFloat_13c = stackFloat_128 * 0.5 - 0.5;
   do {
-    stackU_144 = 0;
-    if (stackI_d0 == 0) {
-      stackF_15c = *(float *)(arg1 + 0x24);
-      stackF_158 = *(float *)(arg1 + 0x28);
-      stackF_154 = *(float *)(arg1 + 0x2c);
+    stackUint_144 = 0;
+    if (stackInt_d0 == 0) {
+      stackFloat_15c = *(float *)(delta + 0x24);
+      stackFloat_158 = *(float *)(delta + 0x28);
+      stackFloat_154 = *(float *)(delta + 0x2c);
     }
-    else if (stackI_d0 == 1) {
-      stackF_15c = -*(float *)(arg1 + 0x24);
-      stackF_158 = -*(float *)(arg1 + 0x28);
-      stackF_154 = -*(float *)(arg1 + 0x2c);
+    else if (stackInt_d0 == 1) {
+      stackFloat_15c = -*(float *)(delta + 0x24);
+      stackFloat_158 = -*(float *)(delta + 0x28);
+      stackFloat_154 = -*(float *)(delta + 0x2c);
     }
-    stackF_15c = -stackF_15c;
-    iVal11 = *(int32_t *)(iVal11 + 0x88);
-    stackF_158 = -stackF_158;
-    stackF_154 = -stackF_154;
-    stackF_c8 = *(float *)(iVal11 + 0xc);
-    stackF_c4 = *(float *)(iVal11 + 0x10);
-    stackF_c0 = *(float *)(iVal11 + 0x14);
-    fPtr15 = *(float **)(iVal11 + 0x24);
-    stackF_60 = stackF_c8 * fPtr15[3] + stackF_c4 * fPtr15[4] + stackF_c0 * fPtr15[5];
-    stackF_5c = stackF_c8 * fPtr15[6] + stackF_c4 * fPtr15[7] + stackF_c0 * fPtr15[8];
-    stackD_7c = (double)(stackF_c8 * *fPtr15 + stackF_c4 * fPtr15[1] + stackF_c0 * fPtr15[2] +
-                        (float)**(double **)(iVal11 + 0x28));
-    stackD_74 = (double)(stackF_60 + (float)*(double *)(*(int32_t *)(iVal11 + 0x28) + 8));
-    stackD_6c = (double)(stackF_5c + (float)*(double *)(*(int32_t *)(iVal11 + 0x28) + 0x10));
-    stackF_ec = *(float *)(iVal11 + 8);
-    Matrix_SetDirection(&stackF_28,&stackF_15c);
-    fVal17 = stackF_ec /
-             SQRT(stackF_154 * stackF_154 + stackF_158 * stackF_158 + stackF_15c * stackF_15c);
-    dPtr16 = &stackD_7c;
-    dPtr18 = &stackD_a0;
-    for (iVal11 = 6; iVal11 != 0; iVal11 = iVal11 + -1) {
-      *(uint32_t *)dPtr18 = *(uint32_t *)dPtr16;
-      dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
-      dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
+    stackFloat_15c = -stackFloat_15c;
+    index = *(int32_t *)(index + 0x88);
+    stackFloat_158 = -stackFloat_158;
+    stackFloat_154 = -stackFloat_154;
+    stackFloat_c8 = *(float *)(index + 0xc);
+    stackFloat_c4 = *(float *)(index + 0x10);
+    stackFloat_c0 = *(float *)(index + 0x14);
+    floatPtr15 = *(float **)(index + 0x24);
+    stackFloat_60 = stackFloat_c8 * floatPtr15[3] + stackFloat_c4 * floatPtr15[4] + stackFloat_c0 * floatPtr15[5];
+    stackFloat_5c = stackFloat_c8 * floatPtr15[6] + stackFloat_c4 * floatPtr15[7] + stackFloat_c0 * floatPtr15[8];
+    stackDouble_7c = (double)(stackFloat_c8 * *floatPtr15 + stackFloat_c4 * floatPtr15[1] + stackFloat_c0 * floatPtr15[2] +
+                        (float)**(double **)(index + 0x28));
+    stackDouble_74 = (double)(stackFloat_60 + (float)*(double *)(*(int32_t *)(index + 0x28) + 8));
+    stackDouble_6c = (double)(stackFloat_5c + (float)*(double *)(*(int32_t *)(index + 0x28) + 0x10));
+    stackFloat_ec = *(float *)(index + 8);
+    Matrix_SetDirection(&stackFloat_28,&stackFloat_15c);
+    floatValue17 = stackFloat_ec /
+             SQRT(stackFloat_154 * stackFloat_154 + stackFloat_158 * stackFloat_158 + stackFloat_15c * stackFloat_15c);
+    doublePtr16 = &stackDouble_7c;
+    doublePtr18 = &stackDouble_a0;
+    for (index = 6; index != 0; index = index + -1) {
+      *(uint32_t *)doublePtr18 = *(uint32_t *)doublePtr16;
+      doublePtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr16 + 4));
+      doublePtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr18 + 4));
     }
-    stackF_15c = stackF_15c * fVal17;
-    stackF_158 = stackF_158 * fVal17;
-    stackF_154 = stackF_154 * fVal17;
-    stackD_7c = (double)((float)stackD_7c - stackF_15c);
-    stackD_74 = (double)((float)stackD_74 - stackF_158);
-    stackD_6c = (double)((float)stackD_6c - stackF_154);
-    fVal17 = (float)stackD_a0 - stackF_15c;
-    fVal5 = (float)stackD_98 - stackF_158;
-    fVal6 = (float)stackD_90 - stackF_154;
-    if (((stackF_15c != 0.0) || (stackF_158 != 0.0)) || (stackF_154 != 0.0)) {
-      fVal7 = 1.0 / SQRT(stackF_154 * stackF_154 + stackF_158 * stackF_158 + stackF_15c * stackF_15c
+    stackFloat_15c = stackFloat_15c * floatValue17;
+    stackFloat_158 = stackFloat_158 * floatValue17;
+    stackFloat_154 = stackFloat_154 * floatValue17;
+    stackDouble_7c = (double)((float)stackDouble_7c - stackFloat_15c);
+    stackDouble_74 = (double)((float)stackDouble_74 - stackFloat_158);
+    stackDouble_6c = (double)((float)stackDouble_6c - stackFloat_154);
+    floatValue17 = (float)stackDouble_a0 - stackFloat_15c;
+    floatValue5 = (float)stackDouble_98 - stackFloat_158;
+    floatValue6 = (float)stackDouble_90 - stackFloat_154;
+    if (((stackFloat_15c != 0.0) || (stackFloat_158 != 0.0)) || (stackFloat_154 != 0.0)) {
+      floatValue7 = 1.0 / SQRT(stackFloat_154 * stackFloat_154 + stackFloat_158 * stackFloat_158 + stackFloat_15c * stackFloat_15c
                         );
-      stackF_15c = stackF_15c * fVal7;
-      stackF_158 = stackF_158 * fVal7;
-      stackF_154 = stackF_154 * fVal7;
+      stackFloat_15c = stackFloat_15c * floatValue7;
+      stackFloat_158 = stackFloat_158 * floatValue7;
+      stackFloat_154 = stackFloat_154 * floatValue7;
     }
     afStack_b0[1] = 0.0;
     afStack_b0[2] = 0.0;
     afStack_b0[3] = 0.0;
-    fVal7 = (stackF_ec + stackF_ec) / stackF_128;
-    stackF_150 = stackF_28 * fVal7 + 0.0;
-    stackF_e8 = stackF_150;
-    stackF_e4 = stackF_24 * fVal7 + 0.0;
-    stackF_e0 = stackF_20 * fVal7 + 0.0;
-    stackF_88 = fVal7 * stackF_1c + 0.0;
-    stackF_84 = fVal7 * stackF_18 + 0.0;
-    stackF_80 = fVal7 * stackF_14 + 0.0;
-    stackD_a0 = (double)(-(stackF_13c * stackF_88) + -(stackF_13c * stackF_150) + fVal17);
-    stackD_98 = (double)(-(stackF_13c * stackF_84) + -(stackF_13c * stackF_e4) + fVal5);
-    stackI_140 = 0;
-    stackD_90 = (double)(-(stackF_13c * stackF_80) + -(stackF_13c * stackF_e0) + fVal6);
-    stackF_14c = -(stackF_e4 * stackF_128);
-    stackF_148 = -(stackF_e0 * stackF_128);
-    stackF_dc = -(stackF_150 * stackF_128) + stackF_88;
-    stackF_d8 = stackF_14c + stackF_84;
-    stackF_d4 = stackF_148 + stackF_80;
+    floatValue7 = (stackFloat_ec + stackFloat_ec) / stackFloat_128;
+    stackFloat_150 = stackFloat_28 * floatValue7 + 0.0;
+    stackFloat_e8 = stackFloat_150;
+    stackFloat_e4 = stackFloat_24 * floatValue7 + 0.0;
+    stackFloat_e0 = stackFloat_20 * floatValue7 + 0.0;
+    stackFloat_88 = floatValue7 * stackFloat_1c + 0.0;
+    stackFloat_84 = floatValue7 * stackFloat_18 + 0.0;
+    stackFloat_80 = floatValue7 * stackFloat_14 + 0.0;
+    stackDouble_a0 = (double)(-(stackFloat_13c * stackFloat_88) + -(stackFloat_13c * stackFloat_150) + floatValue17);
+    stackDouble_98 = (double)(-(stackFloat_13c * stackFloat_84) + -(stackFloat_13c * stackFloat_e4) + floatValue5);
+    stackInt_140 = 0;
+    stackDouble_90 = (double)(-(stackFloat_13c * stackFloat_80) + -(stackFloat_13c * stackFloat_e0) + floatValue6);
+    stackFloat_14c = -(stackFloat_e4 * stackFloat_128);
+    stackFloat_148 = -(stackFloat_e0 * stackFloat_128);
+    stackFloat_dc = -(stackFloat_150 * stackFloat_128) + stackFloat_88;
+    stackFloat_d8 = stackFloat_14c + stackFloat_84;
+    stackFloat_d4 = stackFloat_148 + stackFloat_80;
     do {
-      fVal5 = stackF_ec;
-      fPtr15 = stackFPtr_110;
-      fVal17 = stackF_13c;
-      dPtr16 = &stackD_a0;
-      dPtr18 = &stackD_104;
-      for (iVal11 = 6; iVal11 != 0; iVal11 = iVal11 + -1) {
-        *(uint32_t *)dPtr18 = *(uint32_t *)dPtr16;
-        dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
-        dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
+      floatValue5 = stackFloat_ec;
+      floatPtr15 = alloc3;
+      floatValue17 = stackFloat_13c;
+      doublePtr16 = &stackDouble_a0;
+      doublePtr18 = &stackDouble_104;
+      for (index = 6; index != 0; index = index + -1) {
+        *(uint32_t *)doublePtr18 = *(uint32_t *)doublePtr16;
+        doublePtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr16 + 4));
+        doublePtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr18 + 4));
       }
       Hemicube_DrawLightmapSet
-                (stackI_114,&stackD_7c,&stackF_28,stackI_11c,stackFPtr_110,iVal13,iVal13,stackF_13c,
-                 stackF_13c,stackI_140,1,0,1,fVal5,0);
-      if (0 < iVal13) {
-        stackFPtr_118 = fPtr15;
-        stackFPtr_134 = (float *)iVal13;
-        stackF_138 = (float)iVal13;
+                (stackInt_114,&stackDouble_7c,&stackFloat_28,alloc2,alloc3,intValue13,intValue13,stackFloat_13c,
+                 stackFloat_13c,stackInt_140,1,0,1,floatValue5,0);
+      if (0 < intValue13) {
+        stackFloatPtr_118 = floatPtr15;
+        stackFloatPtr_134 = (float *)intValue13;
+        stackFloat_138 = (float)intValue13;
         do {
-          stackFPtr_120 = stackFPtr_124 + stackU_144;
-          stackFPtr_108 = fPtr1 + (stackU_144 - 1);
-          stackI_cc = stackI_11c - (int32_t)fPtr15;
-          stackFPtr_130 = stackFPtr_118;
+          stackFloatPtr_120 = stackFloatPtr_124 + stackUint_144;
+          stackFloatPtr_108 = floatPtr1 + (stackUint_144 - 1);
+          stackInt_cc = alloc2 - (int32_t)floatPtr15;
+          stackFloatPtr_130 = stackFloatPtr_118;
           do {
-            fVal17 = *(float *)(uintptr_t)(int64_t)((stackI_cc + (int32_t)stackFPtr_130));
-            if (fVal17 != -NAN) {
-              fVal5 = *stackFPtr_130 - 40.96;
-              stackF_150 = fVal5 * stackF_15c;
-              dPtr16 = &stackD_104;
-              dPtr18 = &stackD_40;
-              for (iVal11 = 6; iVal11 != 0; iVal11 = iVal11 + -1) {
-                *(uint32_t *)dPtr18 = *(uint32_t *)dPtr16;
-                dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
-                dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
+            floatValue17 = *(float *)(uintptr_t)(int64_t)((stackInt_cc + (int32_t)stackFloatPtr_130));
+            if (floatValue17 != -NAN) {
+              floatValue5 = *stackFloatPtr_130 - 40.96;
+              stackFloat_150 = floatValue5 * stackFloat_15c;
+              doublePtr16 = &stackDouble_104;
+              doublePtr18 = &stackDouble_40;
+              for (index = 6; index != 0; index = index + -1) {
+                *(uint32_t *)doublePtr18 = *(uint32_t *)doublePtr16;
+                doublePtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr16 + 4));
+                doublePtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr18 + 4));
               }
-              stackF_14c = stackF_158 * fVal5;
-              stackF_148 = stackF_154;
-              stackD_40 = (double)(stackF_150 + (float)stackD_104);
-              stackD_38 = (double)(stackF_14c + (float)stackD_38);
-              stackD_30 = (double)(fVal5 * stackF_154 + (float)stackD_30);
-              Coll_LineOfSight(globalData_00a44344,&stackD_104,&stackD_40,0xff,0,0xffffffff,9,&stackF_b4);
-              if (0.0 < stackF_b4) {
-                for (fPtr15 = stackFPtr_108; fPtr1 <= fPtr15; fPtr15 = fPtr15 + -1) {
-                  if (fVal17 == *fPtr15) {
-                    iVal11 = (int32_t)fPtr15 - (int32_t)fPtr1 >> 2;
-                    stackFPtr_124[iVal11] = stackF_b4 * stackF_b8 + stackFPtr_124[iVal11];
+              stackFloat_14c = stackFloat_158 * floatValue5;
+              stackFloat_148 = stackFloat_154;
+              stackDouble_40 = (double)(stackFloat_150 + (float)stackDouble_104);
+              stackDouble_38 = (double)(stackFloat_14c + (float)stackDouble_38);
+              stackDouble_30 = (double)(floatValue5 * stackFloat_154 + (float)stackDouble_30);
+              Coll_LineOfSight(globalData_00a44344,&stackDouble_104,&stackDouble_40,0xff,0,0xffffffff,9,&stackFloat_b4);
+              if (0.0 < stackFloat_b4) {
+                for (floatPtr15 = stackFloatPtr_108; floatPtr1 <= floatPtr15; floatPtr15 = floatPtr15 + -1) {
+                  if (floatValue17 == *floatPtr15) {
+                    index = (int32_t)floatPtr15 - (int32_t)floatPtr1 >> 2;
+                    stackFloatPtr_124[index] = stackFloat_b4 * stackFloat_b8 + stackFloatPtr_124[index];
                     goto label_00525c05;
                   }
                 }
-                stackFPtr_108[1] = fVal17;
-                stackU_144 = stackU_144 + 1;
-                *stackFPtr_120 = stackF_b4 * stackF_b8;
-                stackFPtr_108 = stackFPtr_108 + 1;
-                stackFPtr_120 = stackFPtr_120 + 1;
+                stackFloatPtr_108[1] = floatValue17;
+                stackUint_144 = stackUint_144 + 1;
+                *stackFloatPtr_120 = stackFloat_b4 * stackFloat_b8;
+                stackFloatPtr_108 = stackFloatPtr_108 + 1;
+                stackFloatPtr_120 = stackFloatPtr_120 + 1;
               }
             }
 label_00525c05:
-            fVal17 = (float)stackD_104;
-            stackFPtr_130 = stackFPtr_130 + 1;
-            stackFPtr_134 = (float *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_134 + -1));
-            stackD_104 = (double)(stackF_e8 + fVal17);
-            fVal5 = (float)stackD_fc;
-            stackD_fc = (double)(stackF_e4 + fVal5);
-            fVal6 = (float)stackD_f4;
-            stackD_f4 = (double)(stackF_e0 + fVal6);
-          } while (stackFPtr_134 != (float *)0x0);
-          stackD_104 = (double)(stackF_dc + stackF_e8 + fVal17);
-          stackFPtr_118 = stackFPtr_118 + stackI_12c;
-          stackF_138 = (float)((int32_t)stackF_138 + -1);
-          stackD_fc = (double)(stackF_d8 + stackF_e4 + fVal5);
-          stackD_f4 = (double)(stackF_d4 + stackF_e0 + fVal6);
-          stackFPtr_134 = (float *)stackI_12c;
-          fPtr15 = stackFPtr_110;
-        } while (stackF_138 != 0.0);
-        stackFPtr_134 = (float *)0x0;
-        stackF_138 = 0.0;
-        iVal13 = stackI_12c;
-        fVal17 = stackF_13c;
+            floatValue17 = (float)stackDouble_104;
+            stackFloatPtr_130 = stackFloatPtr_130 + 1;
+            stackFloatPtr_134 = (float *)(uintptr_t)(int64_t)(((int32_t)stackFloatPtr_134 + -1));
+            stackDouble_104 = (double)(stackFloat_e8 + floatValue17);
+            floatValue5 = (float)stackDouble_fc;
+            stackDouble_fc = (double)(stackFloat_e4 + floatValue5);
+            floatValue6 = (float)stackDouble_f4;
+            stackDouble_f4 = (double)(stackFloat_e0 + floatValue6);
+          } while (stackFloatPtr_134 != (float *)0x0);
+          stackDouble_104 = (double)(stackFloat_dc + stackFloat_e8 + floatValue17);
+          stackFloatPtr_118 = stackFloatPtr_118 + stackInt_12c;
+          stackFloat_138 = (float)((int32_t)stackFloat_138 + -1);
+          stackDouble_fc = (double)(stackFloat_d8 + stackFloat_e4 + floatValue5);
+          stackDouble_f4 = (double)(stackFloat_d4 + stackFloat_e0 + floatValue6);
+          stackFloatPtr_134 = (float *)stackInt_12c;
+          floatPtr15 = alloc3;
+        } while (stackFloat_138 != 0.0);
+        stackFloatPtr_134 = (float *)0x0;
+        stackFloat_138 = 0.0;
+        intValue13 = stackInt_12c;
+        floatValue17 = stackFloat_13c;
       }
       Hemicube_DrawLightmapSet
-                (stackI_114,&stackD_7c,&stackF_28,stackI_11c,fPtr15,iVal13,iVal13,fVal17,fVal17,
-                 stackI_140,1,1,0,stackF_ec,0);
-      if (0 < iVal13) {
-        stackFPtr_120 = fPtr15;
-        stackFPtr_108 = (float *)iVal13;
+                (stackInt_114,&stackDouble_7c,&stackFloat_28,alloc2,floatPtr15,intValue13,intValue13,floatValue17,floatValue17,
+                 stackInt_140,1,1,0,stackFloat_ec,0);
+      if (0 < intValue13) {
+        stackFloatPtr_120 = floatPtr15;
+        stackFloatPtr_108 = (float *)intValue13;
         do {
-          fPtr15 = fPtr1 + (stackU_144 - 1);
-          stackFPtr_118 = (float *)(uintptr_t)(int64_t)((4 - (int32_t)fPtr1));
-          stackI_cc = stackI_11c - (int32_t)stackFPtr_110;
-          stackFPtr_130 = (float *)stackI_12c;
-          stackFPtr_134 = stackFPtr_120;
+          floatPtr15 = floatPtr1 + (stackUint_144 - 1);
+          stackFloatPtr_118 = (float *)(uintptr_t)(int64_t)((4 - (int32_t)floatPtr1));
+          stackInt_cc = alloc2 - (int32_t)alloc3;
+          stackFloatPtr_130 = (float *)stackInt_12c;
+          stackFloatPtr_134 = stackFloatPtr_120;
           do {
-            stackF_138 = *(float *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_134 + stackI_cc));
-            if (stackF_138 != -NAN) {
-              fVal17 = *stackFPtr_134 - 40.96;
-              stackF_150 = fVal17 * stackF_15c;
-              dPtr16 = &stackD_104;
-              dPtr18 = &stackD_58;
-              for (iVal11 = 6; iVal11 != 0; iVal11 = iVal11 + -1) {
-                *(uint32_t *)dPtr18 = *(uint32_t *)dPtr16;
-                dPtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr16 + 4));
-                dPtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr18 + 4));
+            stackFloat_138 = *(float *)(uintptr_t)(int64_t)(((int32_t)stackFloatPtr_134 + stackInt_cc));
+            if (stackFloat_138 != -NAN) {
+              floatValue17 = *stackFloatPtr_134 - 40.96;
+              stackFloat_150 = floatValue17 * stackFloat_15c;
+              doublePtr16 = &stackDouble_104;
+              doublePtr18 = &stackDouble_58;
+              for (index = 6; index != 0; index = index + -1) {
+                *(uint32_t *)doublePtr18 = *(uint32_t *)doublePtr16;
+                doublePtr16 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr16 + 4));
+                doublePtr18 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr18 + 4));
               }
-              stackF_14c = stackF_158 * fVal17;
-              stackF_148 = stackF_154;
-              stackD_58 = (double)(stackF_150 + (float)stackD_104);
-              stackD_50 = (double)(stackF_14c + (float)stackD_50);
-              stackD_48 = (double)(fVal17 * stackF_154 + (float)stackD_48);
-              Coll_LineOfSight(globalData_00a44344,&stackD_104,&stackD_58,0xff,0,0xffffffff,9,afStack_b0);
+              stackFloat_14c = stackFloat_158 * floatValue17;
+              stackFloat_148 = stackFloat_154;
+              stackDouble_58 = (double)(stackFloat_150 + (float)stackDouble_104);
+              stackDouble_50 = (double)(stackFloat_14c + (float)stackDouble_50);
+              stackDouble_48 = (double)(floatValue17 * stackFloat_154 + (float)stackDouble_48);
+              Coll_LineOfSight(globalData_00a44344,&stackDouble_104,&stackDouble_58,0xff,0,0xffffffff,9,afStack_b0);
               if (0.0 < afStack_b0[0]) {
-                for (fPtr19 = fPtr15; fPtr1 <= fPtr19; fPtr19 = fPtr19 + -1) {
-                  if (stackF_138 == *fPtr19) {
-                    iVal11 = (int32_t)fPtr19 - (int32_t)fPtr1 >> 2;
-                    stackFPtr_124[iVal11] = afStack_b0[0] * stackF_b8 + stackFPtr_124[iVal11];
+                for (floatPtr19 = floatPtr15; floatPtr1 <= floatPtr19; floatPtr19 = floatPtr19 + -1) {
+                  if (stackFloat_138 == *floatPtr19) {
+                    index = (int32_t)floatPtr19 - (int32_t)floatPtr1 >> 2;
+                    stackFloatPtr_124[index] = afStack_b0[0] * stackFloat_b8 + stackFloatPtr_124[index];
                     goto label_00525e5d;
                   }
                 }
-                *(float *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_118 + (int32_t)fPtr15 + (int32_t)fPtr1)) = stackF_138;
-                *(float *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_118 + (int32_t)fPtr15 + (int32_t)stackFPtr_124)) =
-                     afStack_b0[0] * stackF_b8;
-                stackU_144 = stackU_144 + 1;
-                fPtr15 = fPtr15 + 1;
+                *(float *)(uintptr_t)(int64_t)(((int32_t)stackFloatPtr_118 + (int32_t)floatPtr15 + (int32_t)floatPtr1)) = stackFloat_138;
+                *(float *)(uintptr_t)(int64_t)(((int32_t)stackFloatPtr_118 + (int32_t)floatPtr15 + (int32_t)stackFloatPtr_124)) =
+                     afStack_b0[0] * stackFloat_b8;
+                stackUint_144 = stackUint_144 + 1;
+                floatPtr15 = floatPtr15 + 1;
               }
             }
 label_00525e5d:
-            fVal17 = (float)stackD_104;
-            stackFPtr_134 = stackFPtr_134 + 1;
-            stackFPtr_130 = (float *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_130 + -1));
-            stackD_104 = (double)(stackF_e8 + fVal17);
-            fVal5 = (float)stackD_fc;
-            stackD_fc = (double)(stackF_e4 + fVal5);
-            fVal6 = (float)stackD_f4;
-            stackD_f4 = (double)(stackF_e0 + fVal6);
-          } while (stackFPtr_130 != (float *)0x0);
-          stackD_104 = (double)(stackF_dc + stackF_e8 + fVal17);
-          stackFPtr_120 = stackFPtr_120 + stackI_12c;
-          stackFPtr_108 = (float *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_108 + -1));
-          stackD_fc = (double)(stackF_d8 + stackF_e4 + fVal5);
-          stackD_f4 = (double)(stackF_d4 + stackF_e0 + fVal6);
-        } while (stackFPtr_108 != (float *)0x0);
-        stackFPtr_130 = (float *)0x0;
-        stackFPtr_108 = (float *)0x0;
-        iVal13 = stackI_12c;
+            floatValue17 = (float)stackDouble_104;
+            stackFloatPtr_134 = stackFloatPtr_134 + 1;
+            stackFloatPtr_130 = (float *)(uintptr_t)(int64_t)(((int32_t)stackFloatPtr_130 + -1));
+            stackDouble_104 = (double)(stackFloat_e8 + floatValue17);
+            floatValue5 = (float)stackDouble_fc;
+            stackDouble_fc = (double)(stackFloat_e4 + floatValue5);
+            floatValue6 = (float)stackDouble_f4;
+            stackDouble_f4 = (double)(stackFloat_e0 + floatValue6);
+          } while (stackFloatPtr_130 != (float *)0x0);
+          stackDouble_104 = (double)(stackFloat_dc + stackFloat_e8 + floatValue17);
+          stackFloatPtr_120 = stackFloatPtr_120 + stackInt_12c;
+          stackFloatPtr_108 = (float *)(uintptr_t)(int64_t)(((int32_t)stackFloatPtr_108 + -1));
+          stackDouble_fc = (double)(stackFloat_d8 + stackFloat_e4 + floatValue5);
+          stackDouble_f4 = (double)(stackFloat_d4 + stackFloat_e0 + floatValue6);
+        } while (stackFloatPtr_108 != (float *)0x0);
+        stackFloatPtr_130 = (float *)0x0;
+        stackFloatPtr_108 = (float *)0x0;
+        intValue13 = stackInt_12c;
       }
-      uVal12 = stackU_144;
-      stackI_140 = stackI_140 + 1;
-    } while (stackI_140 < 5);
-    if (0 < (int32_t)stackU_144) {
-      stackFPtr_130 = (float *)(uintptr_t)(int64_t)(((int32_t)fPtr1 - (int32_t)stackFPtr_124));
-      stackFPtr_134 = (float *)stackU_144;
-      fPtr15 = stackFPtr_124;
+      uintValue12 = stackUint_144;
+      stackInt_140 = stackInt_140 + 1;
+    } while (stackInt_140 < 5);
+    if (0 < (int32_t)stackUint_144) {
+      stackFloatPtr_130 = (float *)(uintptr_t)(int64_t)(((int32_t)floatPtr1 - (int32_t)stackFloatPtr_124));
+      stackFloatPtr_134 = (float *)stackUint_144;
+      floatPtr15 = stackFloatPtr_124;
       do {
-        fPtr19 = *(float **)(uintptr_t)(int64_t)((arg2[3] + *(int32_t *)((int32_t)stackFPtr_130 + (int32_t)fPtr15) * 4));
-        fPtr3 = *(float **)(uintptr_t)(int64_t)((arg2[5] + *(int32_t *)((int32_t)stackFPtr_130 + (int32_t)fPtr15) * 4));
-        if (0.0 < *fPtr19) {
-          fPtr4 = *(float **)(*(int32_t *)(stackI_114 + 0x88) + 0x24);
-          fVal17 = *(float *)(*(int32_t *)(arg2[6] + 0x88) + 8);
-          fVal17 = fVal17 + fVal17;
-          stackF_138 = *fPtr19 / (fVal17 * fVal17);
-          fVal17 = ((*fPtr3 * *fPtr4 + fPtr4[1] * fPtr3[1] + fPtr4[2] * fPtr3[2]) *
-                    *(float *)(arg1 + 0x24) +
-                   (fPtr4[4] * fPtr3[1] + fPtr4[5] * fPtr3[2] + fPtr4[3] * *fPtr3) *
-                   *(float *)(arg1 + 0x28) +
-                   (fPtr4[7] * fPtr3[1] + fPtr4[8] * fPtr3[2] + fPtr4[6] * *fPtr3) *
-                   *(float *)(arg1 + 0x2c)) * stackF_138;
-          if ((0.0 <= fVal17) && ((fVal17 - *fPtr15) / stackF_138 < 0.1)) {
-            *fPtr15 = fVal17;
+        floatPtr19 = *(float **)(uintptr_t)(int64_t)((arg[3] + *(int32_t *)((int32_t)stackFloatPtr_130 + (int32_t)floatPtr15) * 4));
+        floatPtr3 = *(float **)(uintptr_t)(int64_t)((arg[5] + *(int32_t *)((int32_t)stackFloatPtr_130 + (int32_t)floatPtr15) * 4));
+        if (0.0 < *floatPtr19) {
+          floatPtr4 = *(float **)(*(int32_t *)(stackInt_114 + 0x88) + 0x24);
+          floatValue17 = *(float *)(*(int32_t *)(arg[6] + 0x88) + 8);
+          floatValue17 = floatValue17 + floatValue17;
+          stackFloat_138 = *floatPtr19 / (floatValue17 * floatValue17);
+          floatValue17 = ((*floatPtr3 * *floatPtr4 + floatPtr4[1] * floatPtr3[1] + floatPtr4[2] * floatPtr3[2]) *
+                    *(float *)(delta + 0x24) +
+                   (floatPtr4[4] * floatPtr3[1] + floatPtr4[5] * floatPtr3[2] + floatPtr4[3] * *floatPtr3) *
+                   *(float *)(delta + 0x28) +
+                   (floatPtr4[7] * floatPtr3[1] + floatPtr4[8] * floatPtr3[2] + floatPtr4[6] * *floatPtr3) *
+                   *(float *)(delta + 0x2c)) * stackFloat_138;
+          if ((0.0 <= floatValue17) && ((floatValue17 - *floatPtr15) / stackFloat_138 < 0.1)) {
+            *floatPtr15 = floatValue17;
           }
         }
-        fPtr15 = fPtr15 + 1;
-        stackFPtr_134 = (float *)(uintptr_t)(int64_t)(((int32_t)stackFPtr_134 - 1));
-      } while (stackFPtr_134 != (float *)0x0);
-      stackFPtr_134 = (float *)0x0;
+        floatPtr15 = floatPtr15 + 1;
+        stackFloatPtr_134 = (float *)(uintptr_t)(int64_t)(((int32_t)stackFloatPtr_134 - 1));
+      } while (stackFloatPtr_134 != (float *)0x0);
+      stackFloatPtr_134 = (float *)0x0;
     }
-    if (stackU_144 == 0) {
-      stackUPtr_10c[1] = 0;
-      *stackUPtr_10c = 0;
+    if (stackUint_144 == 0) {
+      stackUintPtr_10c[1] = 0;
+      *stackUintPtr_10c = 0;
     }
     else {
-      iVal11 = stackU_144 * 4;
-      uVal9 = Mem_Alloc(iVal11,4);
-      uPtr8 = stackUPtr_10c;
-      stackUPtr_10c[1] = uVal9;
-      uVal9 = Mem_Alloc(iVal11,4);
-      *uPtr8 = uVal9;
-      fPtr15 = fPtr1;
-      fPtr19 = (float *)uPtr8[1];
-      for (uVal12 = uVal12 & 0x3fffffff; uVal12 != 0; uVal12 = uVal12 - 1) {
-        *fPtr19 = *fPtr15;
-        fPtr15 = fPtr15 + 1;
-        fPtr19 = fPtr19 + 1;
+      index = stackUint_144 * 4;
+      alloc = Mem_Alloc(index,4);
+      uintPtr8 = stackUintPtr_10c;
+      stackUintPtr_10c[1] = alloc;
+      alloc = Mem_Alloc(index,4);
+      *uintPtr8 = alloc;
+      floatPtr15 = floatPtr1;
+      floatPtr19 = (float *)uintPtr8[1];
+      for (uintValue12 = uintValue12 & 0x3fffffff; uintValue12 != 0; uintValue12 = uintValue12 - 1) {
+        *floatPtr19 = *floatPtr15;
+        floatPtr15 = floatPtr15 + 1;
+        floatPtr19 = floatPtr19 + 1;
       }
-      for (iVal11 = 0; iVal11 != 0; iVal11 = iVal11 + -1) {
-        *(uint8_t *)fPtr19 = *(uint8_t *)fPtr15;
-        fPtr15 = (float *)(uintptr_t)(int64_t)(((int32_t)fPtr15 + 1));
-        fPtr19 = (float *)(uintptr_t)(int64_t)(((int32_t)fPtr19 + 1));
+      for (index = 0; index != 0; index = index + -1) {
+        *(uint8_t *)floatPtr19 = *(uint8_t *)floatPtr15;
+        floatPtr15 = (float *)(uintptr_t)(int64_t)(((int32_t)floatPtr15 + 1));
+        floatPtr19 = (float *)(uintptr_t)(int64_t)(((int32_t)floatPtr19 + 1));
       }
-      fPtr15 = stackFPtr_124;
-      fPtr19 = (float *)*stackUPtr_10c;
-      for (uVal12 = stackU_144 & 0x3fffffff; uVal12 != 0; uVal12 = uVal12 - 1) {
-        *fPtr19 = *fPtr15;
-        fPtr15 = fPtr15 + 1;
-        fPtr19 = fPtr19 + 1;
+      floatPtr15 = stackFloatPtr_124;
+      floatPtr19 = (float *)*stackUintPtr_10c;
+      for (uintValue12 = stackUint_144 & 0x3fffffff; uintValue12 != 0; uintValue12 = uintValue12 - 1) {
+        *floatPtr19 = *floatPtr15;
+        floatPtr15 = floatPtr15 + 1;
+        floatPtr19 = floatPtr19 + 1;
       }
-      for (iVal11 = 0; iVal11 != 0; iVal11 = iVal11 + -1) {
-        *(uint8_t *)fPtr19 = *(uint8_t *)fPtr15;
-        fPtr15 = (float *)(uintptr_t)(int64_t)(((int32_t)fPtr15 + 1));
-        fPtr19 = (float *)(uintptr_t)(int64_t)(((int32_t)fPtr19 + 1));
+      for (index = 0; index != 0; index = index + -1) {
+        *(uint8_t *)floatPtr19 = *(uint8_t *)floatPtr15;
+        floatPtr15 = (float *)(uintptr_t)(int64_t)(((int32_t)floatPtr15 + 1));
+        floatPtr19 = (float *)(uintptr_t)(int64_t)(((int32_t)floatPtr19 + 1));
       }
     }
-    stackUPtr_10c[2] = stackU_144;
-    stackUPtr_10c = stackUPtr_10c + 3;
-    stackI_d0 = stackI_d0 + 1;
-    *(int32_t *)arg2[1] = *(int32_t *)arg2[1] + 1;
-    if (0 < stackI_d0) {
-      Mem_Free(stackFPtr_110);
-      Mem_Free(stackI_11c);
-      iVal11 = **(int32_t **)(stackI_114 + 0x88);
-      iVal13 = iVal11 + -1;
-      if (-1 < iVal13) {
-        iVal14 = iVal13 * 0x24;
-        uPtr8 = stackUPtr_bc + iVal13;
+    stackUintPtr_10c[2] = stackUint_144;
+    stackUintPtr_10c = stackUintPtr_10c + 3;
+    stackInt_d0 = stackInt_d0 + 1;
+    *(int32_t *)arg[1] = *(int32_t *)arg[1] + 1;
+    if (0 < stackInt_d0) {
+      Mem_Free(alloc3);
+      Mem_Free(alloc2);
+      index = **(int32_t **)(stackInt_114 + 0x88);
+      intValue13 = index + -1;
+      if (-1 < intValue13) {
+        entryOffset = intValue13 * 0x24;
+        uintPtr8 = alloc4 + intValue13;
         do {
-          uVal9 = *uPtr8;
-          uPtr8 = uPtr8 + -1;
-          ptrVal10 = (int32_t *)(*(int32_t *)(stackI_114 + 0x88) + 0x20 + iVal14);
-          iVal14 = iVal14 + -0x24;
-          iVal11 = iVal11 + -1;
-          *(uint32_t *)(*ptrVal10 + 0xa4) = uVal9;
-        } while (iVal11 != 0);
+          alloc = *uintPtr8;
+          uintPtr8 = uintPtr8 + -1;
+          ptrVal10 = (int32_t *)(*(int32_t *)(stackInt_114 + 0x88) + 0x20 + entryOffset);
+          entryOffset = entryOffset + -0x24;
+          index = index + -1;
+          *(uint32_t *)(*ptrVal10 + 0xa4) = alloc;
+        } while (index != 0);
       }
-      Mem_Free(stackUPtr_bc);
-      return;
+      Mem_Free(alloc4);
+      return 0;
     }
-    iVal11 = stackI_114;
+    index = stackInt_114;
   } while( true );
 }

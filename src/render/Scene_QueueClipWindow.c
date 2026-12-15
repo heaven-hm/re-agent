@@ -3,7 +3,7 @@
  *
  * Name      : Scene_QueueClipWindow
  * Module    : render
- * Signature : uint32_t Scene_QueueClipWindow(uint32_t *arg1, uint32_t arg2)
+ * Signature : uint32_t Scene_QueueClipWindow(uint32_t * prim, uint32_t queue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "render.h"
 
-uint32_t Scene_QueueClipWindow(uint32_t *arg1, uint32_t arg2)
+uint32_t Scene_QueueClipWindow(uint32_t * prim, uint32_t queue)
 {
-  uint32_t * uPtr1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
+  uint32_t * alloc;
+  uint32_t clipWindowPrim;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
 
-  uPtr1 = (uint32_t *)Frame_Alloc(0x24);
-  uPtr4 = uPtr1;
-  for (iVal3 = 9; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr4 = *arg1;
-    arg1 = arg1 + 1;
-    uPtr4 = uPtr4 + 1;
+  alloc = ((uint32_t *)igi_ptr((uintptr_t)(Frame_Alloc(0x24))));
+  uintPtr4 = alloc;
+  for (intValue3 = 9; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr4 = *prim;
+    prim = prim + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  uVal2 = Display_GetClipWindowPrim();
-  uPtr1[1] = uVal2;
-  RenderQueue_Add(arg2,uPtr1);
-  return;
+  clipWindowPrim = Display_GetClipWindowPrim();
+  alloc[1] = clipWindowPrim;
+  RenderQueue_Add(queue,alloc);
+  return 0;
 }

@@ -3,9 +3,9 @@
  *
  * Name      : crt_remove
  * Module    : core
- * Signature : uint32_t crt_remove(LPCSTR arg1)
+ * Signature : uint32_t crt_remove(LPCSTR path)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,12 +15,12 @@
  */
 #include "core.h"
 
-uint32_t crt_remove(LPCSTR arg1)
+uint32_t crt_remove(LPCSTR path)
 {
   BOOL BVar1;
   DWORD DVar2;
 
-  BVar1 = DeleteFileA(arg1);
+  BVar1 = DeleteFileA(path);
   if (BVar1 == 0) {
     DVar2 = GetLastError();
   }
@@ -30,6 +30,6 @@ uint32_t crt_remove(LPCSTR arg1)
   if (DVar2 == 0) {
     return 0;
   }
-  Unresolved_004ABC46(DVar2);
+  Crt_DosMapError(DVar2);
   return 0xffffffff;
 }

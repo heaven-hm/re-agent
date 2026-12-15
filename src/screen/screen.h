@@ -13,6 +13,7 @@
 extern "C" {
 #endif
 
+uint32_t Screen_Draw();
 uint32_t Screen_GetDrawEvent();
 uint32_t Screen_GetFrame();
 uint16_t Screen_GetType();

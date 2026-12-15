@@ -3,7 +3,7 @@
  *
  * Name      : ListBox_Draw
  * Module    : menu
- * Signature : uint32_t ListBox_Draw(int32_t arg1)
+ * Signature : uint32_t ListBox_Draw(int32_t listBox)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,154 +15,154 @@
  */
 #include "menu.h"
 
-uint32_t ListBox_Draw(int32_t arg1)
+uint32_t ListBox_Draw(int32_t listBox)
 {
-  char cVal1;
+  char charValue1;
   int32_t * ptrVal2;
-  uint16_t uVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  int32_t iVal6;
-  int32_t iVal7;
-  char * cPtr8;
-  int32_t iVal9;
-  int32_t iVal10;
-  int32_t iVal11;
-  int32_t iVal12;
-  uint32_t uVal13;
-  uint32_t uVal14;
-  char * cPtr15;
-  char * cPtr16;
-  float stackF_8c;
-  uint32_t stackU_84;
+  uint16_t type;
+  int32_t fade;
+  int32_t intValue5;
+  int32_t drawEvent;
+  int32_t intValue7;
+  char * charPtr8;
+  int32_t height;
+  int32_t width;
+  int32_t mode;
+  int32_t mode2;
+  uint32_t uintValue13;
+  uint32_t uintValue14;
+  char * charPtr15;
+  char * charPtr16;
+  float stackFloat_8c;
+  uint32_t stackUint_84;
   char acStack_80 [128];
 
-  iVal7 = *(int32_t *)(arg1 + 0xd4);
-  iVal6 = *(int32_t *)(arg1 + 0xd8);
-  iVal4 = MenuManager_GetFade(*(uint32_t *)(arg1 + 0x44));
-  stackF_8c = (float)(iVal4 + -8) * 0.125;
-  if (stackF_8c <= 0.0) {
-    stackF_8c = 0.0;
+  intValue7 = *(int32_t *)(listBox + 0xd4);
+  drawEvent = *(int32_t *)(listBox + 0xd8);
+  fade = MenuManager_GetFade(*(uint32_t *)(listBox + 0x44));
+  stackFloat_8c = (float)(fade + -8) * 0.125;
+  if (stackFloat_8c <= 0.0) {
+    stackFloat_8c = 0.0;
   }
-  uVal3 = MenuWindow_GetType();
-  iVal4 = Screen_GetDrawEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal3 + iVal4 * 0x180])(arg1);
-  iVal4 = *(int32_t *)(iVal7 + 0x28);
-  iVal5 = *(int32_t *)(arg1 + 0x20) + 2;
-  iVal12 = *(int32_t *)(arg1 + 0x24) + 2;
-  *(int32_t *)(iVal7 + 0x20) = iVal5;
-  *(int32_t *)(iVal7 + 0x24) = iVal12;
-  iVal7 = *(int32_t *)(arg1 + 0xbec);
-  *(int32_t *)(iVal6 + 0x24) = iVal12;
-  *(int32_t *)(iVal6 + 0x20) = iVal4 + iVal5 + 2 + iVal7;
-  iVal7 = *(int32_t *)(arg1 + 0xd4);
-  iVal6 = Screen_GetDrawEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[iVal6 * 0x180 + (uint32_t)*(uint16_t *)(iVal7 + 0x1c)])(iVal7);
-  iVal7 = *(int32_t *)(arg1 + 0xd8);
-  iVal6 = Screen_GetDrawEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[iVal6 * 0x180 + (uint32_t)*(uint16_t *)(iVal7 + 0x1c)])(iVal7);
-  if ((*(int32_t *)(arg1 + 0xbe0) != 0) &&
-     (ptrVal2 = *(int32_t **)(arg1 + 0xbf4), ptrVal2 != (int32_t *)0x0)) {
-    iVal7 = Sprite_StringWidth(*(uint32_t *)(*ptrVal2 + 8),
-                               arg1 + 0xe4 + *(int32_t *)(arg1 + 0xbe4) * 0x2c);
-    if (*(int32_t *)(arg1 + 0xbec) + -4 < iVal7) {
-      uVal13 = 0xffffffff;
-      cPtr8 = (char *)(arg1 + 0xe4 + *(int32_t *)(arg1 + 0xbe4) * 0x2c);
+  type = MenuWindow_GetType();
+  fade = Screen_GetDrawEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + fade * 0x180])(listBox);
+  fade = *(int32_t *)(intValue7 + 0x28);
+  intValue5 = *(int32_t *)(listBox + 0x20) + 2;
+  mode2 = *(int32_t *)(listBox + 0x24) + 2;
+  *(int32_t *)(intValue7 + 0x20) = intValue5;
+  *(int32_t *)(intValue7 + 0x24) = mode2;
+  intValue7 = *(int32_t *)(listBox + 0xbec);
+  *(int32_t *)(drawEvent + 0x24) = mode2;
+  *(int32_t *)(drawEvent + 0x20) = fade + intValue5 + 2 + intValue7;
+  intValue7 = *(int32_t *)(listBox + 0xd4);
+  drawEvent = Screen_GetDrawEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[drawEvent * 0x180 + (uint32_t)*(uint16_t *)(intValue7 + 0x1c)])(intValue7);
+  intValue7 = *(int32_t *)(listBox + 0xd8);
+  drawEvent = Screen_GetDrawEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[drawEvent * 0x180 + (uint32_t)*(uint16_t *)(intValue7 + 0x1c)])(intValue7);
+  if ((*(int32_t *)(listBox + 0xbe0) != 0) &&
+     (ptrVal2 = *(int32_t **)(listBox + 0xbf4), ptrVal2 != (int32_t *)0x0)) {
+    intValue7 = Sprite_StringWidth(*(uint32_t *)(*ptrVal2 + 8),
+                               listBox + 0xe4 + *(int32_t *)(listBox + 0xbe4) * 0x2c);
+    if (*(int32_t *)(listBox + 0xbec) + -4 < intValue7) {
+      uintValue13 = 0xffffffff;
+      charPtr8 = (char *)(listBox + 0xe4 + *(int32_t *)(listBox + 0xbe4) * 0x2c);
       do {
-        cPtr15 = cPtr8;
-        if (uVal13 == 0) break;
-        uVal13 = uVal13 - 1;
-        cPtr15 = cPtr8 + 1;
-        cVal1 = *cPtr8;
-        cPtr8 = cPtr15;
-      } while (cVal1 != '\0');
-      uVal13 = ~uVal13;
-      cPtr8 = cPtr15 + -uVal13;
-      cPtr15 = acStack_80;
-      for (uVal14 = uVal13 >> 2; uVal14 != 0; uVal14 = uVal14 - 1) {
-        *(uint32_t *)cPtr15 = *(uint32_t *)cPtr8;
-        cPtr8 = cPtr8 + 4;
-        cPtr15 = cPtr15 + 4;
+        charPtr15 = charPtr8;
+        if (uintValue13 == 0) break;
+        uintValue13 = uintValue13 - 1;
+        charPtr15 = charPtr8 + 1;
+        charValue1 = *charPtr8;
+        charPtr8 = charPtr15;
+      } while (charValue1 != '\0');
+      uintValue13 = ~uintValue13;
+      charPtr8 = charPtr15 + -uintValue13;
+      charPtr15 = acStack_80;
+      for (uintValue14 = uintValue13 >> 2; uintValue14 != 0; uintValue14 = uintValue14 - 1) {
+        *(uint32_t *)charPtr15 = *(uint32_t *)charPtr8;
+        charPtr8 = charPtr8 + 4;
+        charPtr15 = charPtr15 + 4;
       }
-      for (uVal13 = uVal13 & 3; uVal13 != 0; uVal13 = uVal13 - 1) {
-        *cPtr15 = *cPtr8;
-        cPtr8 = cPtr8 + 1;
-        cPtr15 = cPtr15 + 1;
+      for (uintValue13 = uintValue13 & 3; uintValue13 != 0; uintValue13 = uintValue13 - 1) {
+        *charPtr15 = *charPtr8;
+        charPtr8 = charPtr8 + 1;
+        charPtr15 = charPtr15 + 1;
       }
-      uVal13 = 0xffffffff;
-      cPtr8 = acStack_80;
+      uintValue13 = 0xffffffff;
+      charPtr8 = acStack_80;
       do {
-        if (uVal13 == 0) break;
-        uVal13 = uVal13 - 1;
-        cVal1 = *cPtr8;
-        cPtr8 = cPtr8 + 1;
-      } while (cVal1 != '\0');
-      uVal13 = ~uVal13;
-      while ((uVal13 - 1 != 0 &&
-             (iVal7 = Sprite_StringWidth(*(uint32_t *)(*ptrVal2 + 8),acStack_80),
-             *(int32_t *)(arg1 + 0xbec) + -0xc < iVal7))) {
-        acStack_80[uVal13 - 2] = '\0';
-        uVal13 = uVal13 - 1;
+        if (uintValue13 == 0) break;
+        uintValue13 = uintValue13 - 1;
+        charValue1 = *charPtr8;
+        charPtr8 = charPtr8 + 1;
+      } while (charValue1 != '\0');
+      uintValue13 = ~uintValue13;
+      while ((uintValue13 - 1 != 0 &&
+             (intValue7 = Sprite_StringWidth(*(uint32_t *)(*ptrVal2 + 8),acStack_80),
+             *(int32_t *)(listBox + 0xbec) + -0xc < intValue7))) {
+        acStack_80[uintValue13 - 2] = '\0';
+        uintValue13 = uintValue13 - 1;
       }
-      uVal13 = 0xffffffff;
-      cPtr8 = &globalData_0053b6b8;
+      uintValue13 = 0xffffffff;
+      charPtr8 = &globalData_0053b6b8;
       do {
-        cPtr15 = cPtr8;
-        if (uVal13 == 0) break;
-        uVal13 = uVal13 - 1;
-        cPtr15 = cPtr8 + 1;
-        cVal1 = *cPtr8;
-        cPtr8 = cPtr15;
-      } while (cVal1 != '\0');
-      uVal13 = ~uVal13;
-      iVal7 = -1;
-      cPtr8 = acStack_80;
+        charPtr15 = charPtr8;
+        if (uintValue13 == 0) break;
+        uintValue13 = uintValue13 - 1;
+        charPtr15 = charPtr8 + 1;
+        charValue1 = *charPtr8;
+        charPtr8 = charPtr15;
+      } while (charValue1 != '\0');
+      uintValue13 = ~uintValue13;
+      intValue7 = -1;
+      charPtr8 = acStack_80;
       do {
-        cPtr16 = cPtr8;
-        if (iVal7 == 0) break;
-        iVal7 = iVal7 + -1;
-        cPtr16 = cPtr8 + 1;
-        cVal1 = *cPtr8;
-        cPtr8 = cPtr16;
-      } while (cVal1 != '\0');
-      cPtr15 = cPtr15 + -uVal13;
-      cPtr16 = cPtr16 + -1;
-      for (uVal14 = uVal13 >> 2; uVal14 != 0; uVal14 = uVal14 - 1) {
-        *(uint32_t *)cPtr16 = *(uint32_t *)cPtr15;
-        cPtr15 = cPtr15 + 4;
-        cPtr16 = cPtr16 + 4;
+        charPtr16 = charPtr8;
+        if (intValue7 == 0) break;
+        intValue7 = intValue7 + -1;
+        charPtr16 = charPtr8 + 1;
+        charValue1 = *charPtr8;
+        charPtr8 = charPtr16;
+      } while (charValue1 != '\0');
+      charPtr15 = charPtr15 + -uintValue13;
+      charPtr16 = charPtr16 + -1;
+      for (uintValue14 = uintValue13 >> 2; uintValue14 != 0; uintValue14 = uintValue14 - 1) {
+        *(uint32_t *)charPtr16 = *(uint32_t *)charPtr15;
+        charPtr15 = charPtr15 + 4;
+        charPtr16 = charPtr16 + 4;
       }
-      cPtr8 = acStack_80;
-      for (uVal13 = uVal13 & 3; uVal13 != 0; uVal13 = uVal13 - 1) {
-        *cPtr16 = *cPtr15;
-        cPtr15 = cPtr15 + 1;
-        cPtr16 = cPtr16 + 1;
+      charPtr8 = acStack_80;
+      for (uintValue13 = uintValue13 & 3; uintValue13 != 0; uintValue13 = uintValue13 - 1) {
+        *charPtr16 = *charPtr15;
+        charPtr15 = charPtr15 + 1;
+        charPtr16 = charPtr16 + 1;
       }
     }
     else {
-      cPtr8 = (char *)(arg1 + 0xe4 + *(int32_t *)(arg1 + 0xbe4) * 0x2c);
+      charPtr8 = (char *)(listBox + 0xe4 + *(int32_t *)(listBox + 0xbe4) * 0x2c);
     }
-    Text_SetString(ptrVal2,cPtr8);
-    iVal9 = Text_GetHeight(ptrVal2);
-    iVal7 = *(int32_t *)(arg1 + 0x2c);
-    iVal6 = *(int32_t *)(arg1 + 0x24);
-    iVal10 = Text_GetWidth(ptrVal2);
-    iVal4 = *(int32_t *)(arg1 + 0x28);
-    iVal5 = *(int32_t *)(arg1 + 0x20);
-    iVal12 = Display_GetMode();
-    iVal12 = *(int32_t *)(iVal12 + 4);
-    iVal11 = Display_GetMode();
-    iVal11 = *(int32_t *)(iVal11 + 8);
+    Text_SetString(ptrVal2,charPtr8);
+    height = Text_GetHeight(ptrVal2);
+    intValue7 = *(int32_t *)(listBox + 0x2c);
+    drawEvent = *(int32_t *)(listBox + 0x24);
+    width = Text_GetWidth(ptrVal2);
+    fade = *(int32_t *)(listBox + 0x28);
+    intValue5 = *(int32_t *)(listBox + 0x20);
+    mode2 = Display_GetMode();
+    mode2 = *(int32_t *)(mode2 + 4);
+    mode = Display_GetMode();
+    mode = *(int32_t *)(mode + 8);
     ptrVal2[5] = 0;
     ptrVal2[7] = 0;
-    stackU_84 = (iVal7 - iVal9) / 2 + iVal6 + -0xef + (iVal11 >> 1);
-    ptrVal2[1] = (int32_t)(float)((iVal4 - iVal10) / 2 + iVal5 + -0x140 + (iVal12 >> 1));
+    stackUint_84 = (intValue7 - height) / 2 + drawEvent + -0xef + (mode >> 1);
+    ptrVal2[1] = (int32_t)(float)((fade - width) / 2 + intValue5 + -0x140 + (mode2 >> 1));
     ptrVal2[6] = 0x43000000;
     ptrVal2[9] = ptrVal2[9] | 0x80000;
-    ptrVal2[2] = (int32_t)(float)stackU_84;
-    ptrVal2[4] = (int32_t)stackF_8c;
+    ptrVal2[2] = (int32_t)(float)stackUint_84;
+    ptrVal2[4] = (int32_t)stackFloat_8c;
     Text_DrawAlt(ptrVal2);
   }
-  MenuWindow_DrawEnd(arg1,0x3f000000,stackF_8c,(int32_t)*(char *)(arg1 + 0x4d));
-  return;
+  MenuWindow_DrawEnd(listBox,0x3f000000,stackFloat_8c,(int32_t)*(char *)(listBox + 0x4d));
+  return 0;
 }

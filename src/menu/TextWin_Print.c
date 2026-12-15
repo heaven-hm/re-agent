@@ -3,7 +3,7 @@
  *
  * Name      : TextWin_Print
  * Module    : menu
- * Signature : uint32_t TextWin_Print(int32_t *arg1, char *arg2)
+ * Signature : uint32_t TextWin_Print(int32_t * weight, char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "menu.h"
 
-uint32_t TextWin_Print(int32_t *arg1, char *arg2)
+uint32_t TextWin_Print(int32_t * weight, char * text)
 {
-  int32_t iVal1;
-  char cVal2;
-  bool bVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
+  int32_t intValue1;
+  char charValue2;
+  bool byteValue3;
+  uint32_t uintValue4;
+  int32_t intValue5;
 
-  if (*arg1 == 0) {
-    return;
+  if (*weight == 0) {
+    return 0;
   }
   do {
-    if (arg2 == (char *)0x0) {
-      return;
+    if (text == (char *)0x0) {
+      return 0;
     }
-    bVal3 = false;
-    iVal5 = 0;
-    cVal2 = *arg2;
-    while (cVal2 != '\0') {
-      if (cVal2 == '\n') {
-        arg2[iVal5] = '\0';
-        bVal3 = true;
+    byteValue3 = false;
+    intValue5 = 0;
+    charValue2 = *text;
+    while (charValue2 != '\0') {
+      if (charValue2 == '\n') {
+        text[intValue5] = '\0';
+        byteValue3 = true;
         break;
       }
-      iVal1 = iVal5 + 1;
-      iVal5 = iVal5 + 1;
-      cVal2 = arg2[iVal1];
+      intValue1 = intValue5 + 1;
+      intValue5 = intValue5 + 1;
+      charValue2 = text[intValue1];
     }
-    Grid_Print(*arg1,arg2,arg1[6],arg1[7]);
-    if (!bVal3) {
-      uVal4 = 0xffffffff;
+    Grid_Print(*weight,text,weight[6],weight[7]);
+    if (!byteValue3) {
+      uintValue4 = 0xffffffff;
       break;
     }
-    TextWin_NewLine(arg1,1);
-    arg2 = arg2 + iVal5 + 1;
+    TextWin_NewLine(weight,1);
+    text = text + intValue5 + 1;
   } while( true );
   while( true ) {
-    uVal4 = uVal4 - 1;
-    cVal2 = *arg2;
-    arg2 = arg2 + 1;
-    if (cVal2 == '\0') break;
-    if (uVal4 == 0) break;
+    uintValue4 = uintValue4 - 1;
+    charValue2 = *text;
+    text = text + 1;
+    if (charValue2 == '\0') break;
+    if (uintValue4 == 0) break;
   }
-  TextWin_Advance(arg1,~uVal4 - 1);
-  return;
+  TextWin_Advance(weight,~uintValue4 - 1);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Vehicle_Activate
  * Module    : vehicle
- * Signature : uint32_t Vehicle_Activate(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Vehicle_Activate(int32_t vector, uint32_t message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "vehicle.h"
 
-uint32_t Vehicle_Activate(int32_t arg1, uint32_t arg2)
+uint32_t Vehicle_Activate(int32_t vector, uint32_t message)
 {
   int32_t * ptrVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  uint32_t * uPtr4;
+  uint32_t event0;
+  uint32_t type;
+  uint32_t * uintPtr4;
 
-  *(uint8_t *)(arg1 + 0x745) = 1;
-  uVal2 = World_GetEvent0();
-  uVal3 = RigidDynCubeObj_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uVal3 & 0xffff)])(arg1,arg2);
-  if (((*(int32_t *)(arg1 + 0xe8) != 0) &&
-      (uPtr4 = *(uint32_t **)(*(int32_t *)(arg1 + 0xe8) + 8), *uPtr4 != 0)) && (uPtr4 != (uint32_t *)0x0))
+  *(uint8_t *)(vector + 0x745) = 1;
+  event0 = World_GetEvent0();
+  type = RigidDynCubeObj_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (type & 0xffff)])(vector,message);
+  if (((*(int32_t *)(vector + 0xe8) != 0) &&
+      (uintPtr4 = *(uint32_t **)(*(int32_t *)(vector + 0xe8) + 8), *uintPtr4 != 0)) && (uintPtr4 != (uint32_t *)0x0))
   {
     do {
-      ptrVal1 = (int32_t *)*uPtr4;
+      ptrVal1 = (int32_t *)*uintPtr4;
       if (ptrVal1 == (int32_t *)0x0) {
-        uVal2 = 0;
+        event0 = 0;
       }
       else {
-        uVal2 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        event0 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal2;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = event0;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      uVal2 = World_GetEvent0();
-      if ((CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr4[7]] != (CodePointer *)0x0)
+      event0 = World_GetEvent0();
+      if ((CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr4[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr4[7]])(uPtr4,arg2)
+        (*(CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr4[7]])(uintPtr4,message)
         ;
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr4 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr4 != (uint32_t *)0x0);
+      uintPtr4 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr4 != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

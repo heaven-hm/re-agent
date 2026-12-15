@@ -21,5 +21,5 @@ uint32_t QVertex_ShutdownDriver(void)
   Debug_Log();
   Debug_Log();
   RenderMode_DeleteMethod(globalData_0054e890);
-  return;
+  return 0;
 }

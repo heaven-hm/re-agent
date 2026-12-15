@@ -3,7 +3,7 @@
  *
  * Name      : HumanAI_GetTargetPos
  * Module    : human
- * Signature : uint32_t HumanAI_GetTargetPos(uint32_t *arg1, int32_t arg2)
+ * Signature : uint32_t HumanAI_GetTargetPos(uint32_t * out, int32_t aiState)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "human.h"
 
-uint32_t HumanAI_GetTargetPos(uint32_t *arg1, int32_t arg2)
+uint32_t HumanAI_GetTargetPos(uint32_t * out, int32_t aiState)
 {
-  char cVal1;
-  uint32_t * uPtr2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
+  char crouching;
+  uint32_t * position;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
 
-  uPtr2 = (uint32_t *)DynCubeObj_GetPosition(**(uint32_t **)(*(int32_t *)(arg2 + 0x3aa8) + 0xc))
+  position = (uint32_t *)DynCubeObj_GetPosition(**(uint32_t **)(*(int32_t *)(aiState + 0x3aa8) + 0xc))
   ;
-  uPtr4 = arg1;
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr4 = *uPtr2;
-    uPtr2 = uPtr2 + 1;
-    uPtr4 = uPtr4 + 1;
+  uintPtr4 = out;
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr4 = *position;
+    position = position + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  cVal1 = Human_IsCrouching(**(uint32_t **)(*(int32_t *)(arg2 + 0x3aa8) + 0xc));
-  if (cVal1 == '\0') {
-    *(double *)(arg1 + 4) = *(double *)(arg1 + 4) + 2048.0;
-    return;
+  crouching = Human_IsCrouching(**(uint32_t **)(*(int32_t *)(aiState + 0x3aa8) + 0xc));
+  if (crouching == '\0') {
+    *(double *)(out + 4) = *(double *)(out + 4) + 2048.0;
+    return 0;
   }
-  *(double *)(arg1 + 4) = *(double *)(arg1 + 4) + 1024.0;
-  return;
+  *(double *)(out + 4) = *(double *)(out + 4) + 1024.0;
+  return 0;
 }

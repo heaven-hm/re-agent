@@ -3,7 +3,7 @@
  *
  * Name      : Train_SaveState
  * Module    : vehicle
- * Signature : uint32_t Train_SaveState(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Train_SaveState(int32_t task, int32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_SaveState(int32_t arg1, int32_t *arg2)
+uint32_t Train_SaveState(int32_t task, int32_t * message)
 {
-  uint32_t * uPtr1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
+  uint32_t * uintPtr1;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
 
-  uPtr1 = (uint32_t *)*arg2;
-  uPtr3 = (uint32_t *)(arg1 + 0x20);
-  uPtr4 = (uint32_t *)arg2[2];
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr4 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr4 = uPtr4 + 1;
+  uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(*message)));
+  uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)((task + 0x20))));
+  uintPtr4 = ((uint32_t *)igi_ptr((uintptr_t)(message[2])));
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr4 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  *uPtr1 = *(uint32_t *)(arg1 + 0x764);
-  uPtr1[1] = *(uint32_t *)(arg1 + 0x768);
-  uPtr1[2] = *(uint32_t *)(arg1 + 0x720);
-  uPtr1[3] = *(uint32_t *)(arg1 + 0x730);
-  return;
+  *uintPtr1 = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x764))));
+  uintPtr1[1] = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x768))));
+  uintPtr1[2] = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x720))));
+  uintPtr1[3] = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x730))));
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsMagicObj_Create
  * Module    : physics
- * Signature : uint32_t PhysicsMagicObj_Create(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t PhysicsMagicObj_Create(int32_t object, uint32_t * arg)
  * Evidence  : CFG gate PASS, structural score 0.889, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,67 +15,67 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsMagicObj_Create(int32_t arg1, uint32_t *arg2)
+uint32_t PhysicsMagicObj_Create(int32_t object, uint32_t * arg)
 {
-  float fVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
-  long double fVal6;
+  float floatValue1;
+  int32_t find;
+  uint32_t find2;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
+  long double radius;
 
-  iVal2 = VirModel_Find(*arg2);
-  if (iVal2 == 0) {
-    Error_Show(string_VirModel_s_not_available_0053badc,*arg2);
+  find = VirModel_Find(*arg);
+  if (find == 0) {
+    Error_Show(string_VirModel_s_not_available_0053badc,*arg);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  RigidDynCubeObj_Init(arg2[1],arg1,iVal2);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  RigidDynCubeObj_Init(arg[1],object,find);
+  if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
+    floatValue1 = *(float *)(object + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(object + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(object + 0x98) <= floatValue1) {
+    if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
+      floatValue1 = *(float *)(object + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(object + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(object + 0x98);
   }
-  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),2);
-  DynCube_Add(arg2[1],arg1,arg2 + 2,(float)(fVal6 * (long double)fVal1));
-  uPtr4 = arg2 + 0xe;
-  uPtr5 = (uint32_t *)(arg1 + 0x70);
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(object + 0x6c),2);
+  DynCube_Add(arg[1],object,arg + 2,(float)(radius * (long double)floatValue1));
+  uintPtr4 = arg + 0xe;
+  uintPtr5 = (uint32_t *)(object + 0x70);
+  for (find = 10; find != 0; find = find + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  uPtr4 = arg2 + 8;
-  uPtr5 = (uint32_t *)(arg1 + 0x720);
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  uintPtr4 = arg + 8;
+  uintPtr5 = (uint32_t *)(object + 0x720);
+  for (find = 6; find != 0; find = find + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  uPtr4 = arg2 + 0x18;
-  uPtr5 = (uint32_t *)(arg1 + 0x738);
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  uintPtr4 = arg + 0x18;
+  uintPtr5 = (uint32_t *)(object + 0x738);
+  for (find = 10; find != 0; find = find + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  *(uint32_t *)(arg1 + 0x760) = arg2[0x22];
-  PhysicsObj_Init(arg1);
-  uVal3 = PhysicsObjType_Find(*arg2);
-  PhysicsObj_SetPhysType(arg1,uVal3);
-  RigidDynCubeObj_CreateMagicObjs(arg1,arg1,arg2[0x22]);
-  return;
+  *(uint32_t *)(object + 0x760) = arg[0x22];
+  PhysicsObj_Init(object);
+  find2 = PhysicsObjType_Find(*arg);
+  PhysicsObj_SetPhysType(object,find2);
+  RigidDynCubeObj_CreateMagicObjs(object,object,arg[0x22]);
+  return 0;
 }

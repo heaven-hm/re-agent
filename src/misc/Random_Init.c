@@ -3,7 +3,7 @@
  *
  * Name      : Random_Init
  * Module    : misc
- * Signature : uint32_t Random_Init(uint32_t *arg1)
+ * Signature : uint32_t Random_Init(uint32_t * randomState)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "misc.h"
 
-uint32_t Random_Init(uint32_t *arg1)
+uint32_t Random_Init(uint32_t * randomState)
 {
-  *arg1 = 0xc8fb1a07;
-  arg1[1] = 0x39ea7756;
-  arg1[2] = 0x7ff13ccd;
-  return;
+  *randomState = 0xc8fb1a07;
+  randomState[1] = 0x39ea7756;
+  randomState[2] = 0x7ff13ccd;
+  return 0;
 }

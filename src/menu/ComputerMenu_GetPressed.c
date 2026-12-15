@@ -17,8 +17,8 @@
 
 uint32_t ComputerMenu_GetPressed(void)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = ComputerMenu_Get2();
-  return *(uint32_t *)(iVal1 + 0x34);
+  intValue1 = ComputerMenu_Get2();
+  return *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x34))));
 }

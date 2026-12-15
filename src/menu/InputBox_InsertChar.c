@@ -3,7 +3,7 @@
  *
  * Name      : InputBox_InsertChar
  * Module    : menu
- * Signature : uint32_t InputBox_InsertChar(int32_t arg1, int32_t arg2, int32_t arg3)
+ * Signature : uint32_t InputBox_InsertChar(int32_t indexB, int32_t position, int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "menu.h"
 
-uint32_t InputBox_InsertChar(int32_t arg1, int32_t arg2, int32_t arg3)
+uint32_t InputBox_InsertChar(int32_t indexB, int32_t position, int32_t count)
 {
-  char cVal1;
-  uint32_t uVal2;
-  char * cPtr3;
-  uint8_t local_40 [64];
+  char charValue1;
+  uint32_t uintValue2;
+  char * charPtr3;
+  uint8_t localVar_40 [64];
 
-  uVal2 = 0xffffffff;
-  cPtr3 = (char *)(arg1 + 0x54);
+  uintValue2 = 0xffffffff;
+  charPtr3 = (char *)(indexB + 0x54);
   do {
-    if (uVal2 == 0) break;
-    uVal2 = uVal2 - 1;
-    cVal1 = *cPtr3;
-    cPtr3 = cPtr3 + 1;
-  } while (cVal1 != '\0');
-  uVal2 = ~uVal2;
-  while (uVal2 = uVal2 - 1, arg2 <= (int32_t)uVal2) {
-    *(uint8_t *)(arg1 + 0x55 + uVal2) = *(uint8_t *)(arg1 + 0x54 + uVal2);
+    if (uintValue2 == 0) break;
+    uintValue2 = uintValue2 - 1;
+    charValue1 = *charPtr3;
+    charPtr3 = charPtr3 + 1;
+  } while (charValue1 != '\0');
+  uintValue2 = ~uintValue2;
+  while (uintValue2 = uintValue2 - 1, position <= (int32_t)uintValue2) {
+    *(uint8_t *)(indexB + 0x55 + uintValue2) = *(uint8_t *)(indexB + 0x54 + uintValue2);
   }
-  *(char *)(arg1 + 0x54 + arg2) = arg3;
-  *(int32_t *)(arg1 + 0x1a0) = arg2 + 1;
-  uVal2 = (int32_t)arg3 >> 0x1f;
-  Game_DataSymbolLoad(local_40,string_menu_k0_1d_0053b65c,(int32_t)(((int32_t)arg3 ^ uVal2) - uVal2) % 7 + 1)
+  *(char *)(indexB + 0x54 + position) = count;
+  *(int32_t *)(indexB + 0x1a0) = position + 1;
+  uintValue2 = (int32_t)count >> 0x1f;
+  Game_DataSymbolLoad(localVar_40,string_menu_k0_1d_0053b65c,(int32_t)(((int32_t)count ^ uintValue2) - uintValue2) % 7 + 1)
   ;
-  Sound_PlayName(local_40,0,0);
-  return;
+  Sound_PlayName(localVar_40,0,0);
+  return 0;
 }

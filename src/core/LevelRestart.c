@@ -17,34 +17,34 @@
 
 uint32_t LevelRestart(void)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
+  uint32_t uintValue1;
+  int32_t get;
+  uint32_t world;
 
   Flow_PauseBegin();
   Mem_SetDefaultMode();
-  uVal1 = LoadingScreen_Show(5);
+  uintValue1 = LoadingScreen_New(5);
   Sound_StopAll();
   HumanMonitor_Reset();
-  LoadingScreen_Step(uVal1,1);
-  iVal2 = StatusScreen_Get();
-  StatusMessageScreen_Clear(*(uint32_t *)(uintptr_t)(int64_t)((iVal2 + 0x4e4)));
+  LoadingScreen_Step(uintValue1,1);
+  get = StatusScreen_Get();
+  StatusMessageScreen_Clear(*(uint32_t *)(uintptr_t)(int64_t)((get + 0x4e4)));
   ComputerLog_Clear();
-  LoadingScreen_Step(uVal1,1);
-  Qtask_Update();
-  LoadingScreen_Step(uVal1,1);
+  LoadingScreen_Step(uintValue1,1);
+  Level_Clear();
+  LoadingScreen_Step(uintValue1,1);
   Lod_SendChanged();
   LevelLoad(&globalData_0057b568,0x1e);
-  LoadingScreen_Step(uVal1,1);
-  iVal2 = 0;
+  LoadingScreen_Step(uintValue1,1);
+  get = 0;
   do {
-    uVal3 = Game_GetWorld(iVal2);
-    DynCube_BuildMasks(uVal3);
-    iVal2 = iVal2 + 1;
-  } while (iVal2 < 6);
+    world = Game_GetWorld(get);
+    DynCube_BuildMasks(world);
+    get = get + 1;
+  } while (get < 6);
   Mem_ClearMode();
-  LoadingScreen_Step(uVal1,1);
-  LoadingScreen_Delete(uVal1);
+  LoadingScreen_Step(uintValue1,1);
+  LoadingScreen_Delete(uintValue1);
   Flow_PauseEnd();
-  return;
+  return 0;
 }

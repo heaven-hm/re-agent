@@ -17,17 +17,17 @@
 
 uint32_t IntroScreen_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
 
-  uVal1 = Task_GetRootType(0,0);
-  uVal1 = TaskType_New(string_IntroScreen_005394cc,0x38,uVal1);
-  globalData_0057b198 = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,0,IntroScreen_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),1,IntroScreen_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),2,IntroScreen_Delete);
+  rootType = Task_GetRootType(0,0);
+  rootType = TaskType_New(string_IntroScreen_005394cc,0x38,rootType);
+  globalData_0057b198 = (uint16_t)rootType;
+  TaskType_SetHandler(rootType,0,IntroScreen_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),1,IntroScreen_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0057b198) & 0xFFFFULL))),2,IntroScreen_Delete);
   Alias_Set(string_INTROSCREEN_005394a4,string_LOCAL_screens_intro_005394b4);
   SoundLoad(string_LOCAL_screens_intro_005394b4);
-  return;
+  return 0;
 }

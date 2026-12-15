@@ -3,7 +3,7 @@
  *
  * Name      : Script_HasArg
  * Module    : script
- * Signature : bool Script_HasArg(int32_t *arg1, int32_t arg2)
+ * Signature : bool Script_HasArg(int32_t * args, int32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "script.h"
 
-bool Script_HasArg(int32_t *arg1, int32_t arg2)
+bool Script_HasArg(int32_t * args, int32_t index)
 {
-  return arg2 < *arg1;
+  return index < *args;
 }

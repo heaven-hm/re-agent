@@ -3,7 +3,7 @@
  *
  * Name      : Gun_ParamChangedHandler
  * Module    : weapon
- * Signature : uint32_t Gun_ParamChangedHandler(int32_t arg1)
+ * Signature : uint32_t Gun_ParamChangedHandler(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_ParamChangedHandler(int32_t arg1)
+uint32_t Gun_ParamChangedHandler(int32_t group)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
+  uint32_t byCaliber;
+  int32_t find;
 
-  *(uint8_t *)(arg1 + 0xf4) = 0;
-  *(int32_t *)(arg1 + 0xf8) = (int32_t)*(int16_t *)(arg1 + 0x124);
+  *(uint8_t *)(group + 0xf4) = 0;
+  *(int32_t *)(group + 0xf8) = (int32_t)*(int16_t *)(group + 0x124);
   Mem_PushMode(1);
-  uVal1 = Script_EvalExpr(arg1 + 0x104);
-  *(uint32_t *)(arg1 + 0x100) = uVal1;
+  byCaliber = Script_EvalExpr(group + 0x104);
+  *(uint32_t *)(group + 0x100) = byCaliber;
   Mem_PopMode();
-  iVal2 = WeaponType_Find(*(uint32_t *)(arg1 + 0x100));
-  *(int32_t *)(arg1 + 0x128) = iVal2;
-  if (iVal2 == 0) {
-    *(uint32_t *)(arg1 + 300) = 0;
-    return;
+  find = WeaponType_Find(*(uint32_t *)(group + 0x100));
+  *(int32_t *)(group + 0x128) = find;
+  if (find == 0) {
+    *(uint32_t *)(group + 300) = 0;
+    return 0;
   }
-  uVal1 = AmmoType_FindByCaliber(*(uint32_t *)(iVal2 + 0x63c));
-  *(uint32_t *)(arg1 + 300) = uVal1;
-  iVal2 = VirModel_Find(iVal2 + 0x61c);
-  if (iVal2 != 0) {
-    RigidDynCubeObj_SetModel(arg1,iVal2);
+  byCaliber = AmmoType_FindByCaliber(*(uint32_t *)(find + 0x63c));
+  *(uint32_t *)(group + 300) = byCaliber;
+  find = VirModel_Find(find + 0x61c);
+  if (find != 0) {
+    RigidDynCubeObj_SetModel(group,find);
   }
-  if (*(int32_t *)(arg1 + 0xe8) != 0) {
-    Task_DeleteChildren(*(int32_t *)(arg1 + 0xe8));
+  if (*(int32_t *)(group + 0xe8) != 0) {
+    Task_DeleteChildren(*(int32_t *)(group + 0xe8));
   }
-  RigidDynCubeObj_CreateMagicObjs(*(uint32_t *)(arg1 + 0xe8),arg1,arg1);
-  return;
+  RigidDynCubeObj_CreateMagicObjs(*(uint32_t *)(group + 0xe8),group,group);
+  return 0;
 }

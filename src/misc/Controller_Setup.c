@@ -3,7 +3,7 @@
  *
  * Name      : Controller_Setup
  * Module    : misc
- * Signature : uint32_t Controller_Setup(uint32_t *arg1, uint32_t arg2)
+ * Signature : uint32_t Controller_Setup(uint32_t * param1, uint32_t param2)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "misc.h"
 
-uint32_t Controller_Setup(uint32_t *arg1, uint32_t arg2)
+uint32_t Controller_Setup(uint32_t * param1, uint32_t param2)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
-  *arg1 = arg2;
-  arg1[1] = 0;
-  arg1[2] = 0;
-  arg1[3] = 0;
-  arg1[4] = 0;
-  arg1[6] = 0;
-  arg1[7] = 0;
-  arg1[5] = 0;
-  uPtr2 = arg1 + 8;
-  for (iVal1 = 0x10; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 1;
+  *param1 = param2;
+  param1[1] = 0;
+  param1[2] = 0;
+  param1[3] = 0;
+  param1[4] = 0;
+  param1[6] = 0;
+  param1[7] = 0;
+  param1[5] = 0;
+  uintPtr2 = param1 + 8;
+  for (intValue1 = 0x10; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 1;
   }
-  return;
+  return 0;
 }

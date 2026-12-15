@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeMagicObj_Update
  * Module    : fx
- * Signature : uint32_t ExplodeMagicObj_Update(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t ExplodeMagicObj_Update(int32_t param1, uint32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "fx.h"
 
-uint32_t ExplodeMagicObj_Update(int32_t arg1, uint32_t arg2)
+uint32_t ExplodeMagicObj_Update(int32_t param1, uint32_t param2)
 {
-  float fVal1;
-  long double fVal2;
+  float floatValue1;
+  long double radius;
 
-  if (*(char *)(arg1 + 0x148) == '\0') {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(char *)(param1 + 0x148) == '\0') {
+    if (*(float *)(param1 + 0x9c) <= *(float *)(param1 + 0xa0)) {
+      floatValue1 = *(float *)(param1 + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(param1 + 0x9c);
     }
-    if (*(float *)(arg1 + 0x98) <= fVal1) {
-      if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-        fVal1 = *(float *)(arg1 + 0xa0);
+    if (*(float *)(param1 + 0x98) <= floatValue1) {
+      if (*(float *)(param1 + 0x9c) <= *(float *)(param1 + 0xa0)) {
+        floatValue1 = *(float *)(param1 + 0xa0);
       }
       else {
-        fVal1 = *(float *)(arg1 + 0x9c);
+        floatValue1 = *(float *)(param1 + 0x9c);
       }
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x98);
+      floatValue1 = *(float *)(param1 + 0x98);
     }
-    fVal2 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),1);
-    fVal2 = (long double)Game_BlastFalloff(arg2,arg1,arg1 + 0x20,
-                                       (float)(fVal2 * (long double)fVal1));
-    *(float *)(arg1 + 0x13c) = (float)(fVal2 + (long double)*(float *)(arg1 + 0x13c));
+    radius = (long double)VirModel_GetRadius(*(uint32_t *)(param1 + 0x6c),1);
+    radius = (long double)Game_BlastFalloff(param2,param1,param1 + 0x20,
+                                       (float)(radius * (long double)floatValue1));
+    *(float *)(param1 + 0x13c) = (float)(radius + (long double)*(float *)(param1 + 0x13c));
   }
-  return;
+  return 0;
 }

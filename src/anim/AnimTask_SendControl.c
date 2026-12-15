@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_SendControl
  * Module    : anim
- * Signature : uint32_t AnimTask_SendControl(int32_t arg1)
+ * Signature : uint32_t AnimTask_SendControl(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "anim.h"
 
-uint32_t AnimTask_SendControl(int32_t arg1)
+uint32_t AnimTask_SendControl(int32_t task)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  uint32_t local_8;
-  int32_t local_4;
+  int32_t byId;
+  uint32_t controlEvent;
+  uint32_t localVar_8;
+  int32_t localVar_4;
 
-  iVal1 = Task_FindById(*(uint32_t *)(arg1 + 0x2014c));
-  if (iVal1 != 0) {
-    local_8 = *(uint32_t *)(arg1 + 0x20154);
-    local_4 = arg1 + 0x6c;
-    uVal2 = Vehicle_GetControlEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)] !=
+  byId = Task_FindById(*(uint32_t *)(task + 0x2014c));
+  if (byId != 0) {
+    localVar_8 = *(uint32_t *)(task + 0x20154);
+    localVar_4 = task + 0x6c;
+    controlEvent = Vehicle_GetControlEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[(controlEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)] !=
         (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c)])
-                (iVal1,&local_8);
+      (*(CodePointer *)(&globalData_00a96ae0)[(controlEvent & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)])
+                (byId,&localVar_8);
     }
   }
-  return;
+  return 0;
 }

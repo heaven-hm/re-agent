@@ -3,7 +3,7 @@
  *
  * Name      : Task_RunScript
  * Module    : qtask
- * Signature : uint32_t Task_RunScript(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t Task_RunScript(uint32_t parent, uint32_t path, uint32_t insertHead)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,17 +15,17 @@
  */
 #include "qtask.h"
 
-uint32_t Task_RunScript(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+uint32_t Task_RunScript(uint32_t parent, uint32_t path, uint32_t insertHead)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  Script_SetSymbolContext(string_Task_New_00539abc,arg1);
-  iVal1 = Script_Load(arg2);
-  if (iVal1 == 0) {
+  Script_SetSymbolContext(string_Task_New_00539abc,parent);
+  intValue1 = Script_Load(path);
+  if (intValue1 == 0) {
     return 0;
   }
-  ScriptInit(arg2,1,0,arg3);
-  Script_Run(iVal1);
-  Script_Free(iVal1);
+  ScriptInit(path,1,0,insertHead);
+  Script_Run(intValue1);
+  Script_Free(intValue1);
   return globalData_00a758a8;
 }

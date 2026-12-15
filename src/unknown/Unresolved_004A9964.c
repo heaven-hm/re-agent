@@ -18,16 +18,16 @@
 long double Unresolved_004A9964(void)
 {
   long double inST0;
-  long double fVal1;
+  long double floatValue1;
   long double inST1;
 
   if (((uint32_t)(igi_extended_shift((long double)inST1, 0x30)) & 0x7fff0000) != 0) {
-    fVal1 = (long double)Unresolved_004A975E();
-    return fVal1;
+    floatValue1 = (long double)Unresolved_004A975E();
+    return floatValue1;
   }
   if (igi_subpiece80((const void *)&(inST1), 0) == 0 && (int32_t)(igi_extended_shift((long double)inST1, 0x20)) == 0) {
     return inST0 - (long double)(unkint10)(inST0 / inST1) * inST1;
   }
-  fVal1 = (long double)Unresolved_004A975E(inST1 * (long double)_globalData_00544414);
-  return fVal1;
+  floatValue1 = (long double)Unresolved_004A975E(inST1 * (long double)_globalData_00544414);
+  return floatValue1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MipMapControl_ParamsChanged
  * Module    : misc
- * Signature : uint32_t MipMapControl_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t MipMapControl_ParamsChanged(int32_t matrix)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "misc.h"
 
-uint32_t MipMapControl_ParamsChanged(int32_t arg1)
+uint32_t MipMapControl_ParamsChanged(int32_t matrix)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t stackU_410;
-  uint32_t stackU_40c;
-  uint32_t stackU_408;
+  int32_t renderMode;
+  int32_t current;
+  uint32_t errorString;
+  uint32_t stackUint_410;
+  uint32_t stackUint_40c;
+  uint32_t stackUint_408;
 
-  stackU_408 = 0x51ee1c;
-  iVal1 = Direct3D_GetRenderMode();
-  stackU_408 = 0x51ee23;
-  iVal2 = RenderMode_GetCurrent();
-  if (iVal2 == iVal1) {
-    stackU_408 = *(uint32_t *)(arg1 + 0x20);
-    stackU_40c = 0x13;
-    stackU_410 = 0;
-    iVal1 = (**(CodePointer **)(*globalData_005ca114 + 0x94))(globalData_005ca114);
-    if (iVal1 != 0) {
-      Game_DataSymbolLoad(&stackU_410,string_Couldn_t_set_texturestagestate_0054ef38);
-      uVal3 = DDraw_GetErrorString(iVal1);
-      Error_Show(string_s_DirectX_error_message_s_005422a4,&stackU_410,uVal3);
+  stackUint_408 = 0x51ee1c;
+  renderMode = Direct3D_GetRenderMode();
+  stackUint_408 = 0x51ee23;
+  current = RenderMode_GetCurrent();
+  if (current == renderMode) {
+    stackUint_408 = *(uint32_t *)(matrix + 0x20);
+    stackUint_40c = 0x13;
+    stackUint_410 = 0;
+    renderMode = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114);
+    if (renderMode != 0) {
+      Game_DataSymbolLoad(&stackUint_410,string_Couldn_t_set_texturestagestate_0054ef38);
+      errorString = DDraw_GetErrorString(renderMode);
+      Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUint_410,errorString);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
   }
-  return;
+  return 0;
 }

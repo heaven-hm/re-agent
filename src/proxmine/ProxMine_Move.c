@@ -3,7 +3,7 @@
  *
  * Name      : ProxMine_Move
  * Module    : proxmine
- * Signature : uint32_t ProxMine_Move(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t ProxMine_Move(int32_t group, uint32_t * matrix)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "proxmine.h"
 
-uint32_t ProxMine_Move(int32_t arg1, uint32_t *arg2)
+uint32_t ProxMine_Move(int32_t group, uint32_t * matrix)
 {
-  float fVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
-  long double fVal6;
+  float floatValue1;
+  uint32_t world;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
+  long double radius;
 
-  if (*(char *)(arg1 + 0xf0) == '\0') {
-    uPtr4 = (uint32_t *)*arg2;
-    uPtr5 = (uint32_t *)(arg1 + 0x20);
-    for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-      *uPtr5 = *uPtr4;
-      uPtr4 = uPtr4 + 1;
-      uPtr5 = uPtr5 + 1;
+  if (*(char *)(group + 0xf0) == '\0') {
+    uintPtr4 = (uint32_t *)*matrix;
+    uintPtr5 = (uint32_t *)(group + 0x20);
+    for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+      *uintPtr5 = *uintPtr4;
+      uintPtr4 = uintPtr4 + 1;
+      uintPtr5 = uintPtr5 + 1;
     }
-    uPtr4 = (uint32_t *)arg2[1];
-    uPtr5 = (uint32_t *)(arg1 + 0x70);
-    for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-      *uPtr5 = *uPtr4;
-      uPtr4 = uPtr4 + 1;
-      uPtr5 = uPtr5 + 1;
+    uintPtr4 = (uint32_t *)matrix[1];
+    uintPtr5 = (uint32_t *)(group + 0x70);
+    for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+      *uintPtr5 = *uintPtr4;
+      uintPtr4 = uintPtr4 + 1;
+      uintPtr5 = uintPtr5 + 1;
     }
-    return;
+    return 0;
   }
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
+    floatValue1 = *(float *)(group + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(group + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(group + 0x98) <= floatValue1) {
+    if (*(float *)(group + 0x9c) <= *(float *)(group + 0xa0)) {
+      floatValue1 = *(float *)(group + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(group + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(group + 0x98);
   }
-  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
-  uVal2 = Game_GetWorld(arg1,*arg2,(float)(fVal6 * (long double)fVal1));
-  DynCube_Move(uVal2);
-  uPtr4 = (uint32_t *)arg2[1];
-  uPtr5 = (uint32_t *)(arg1 + 0x70);
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(group + 0x6c));
+  world = Game_GetWorld(group,*matrix,(float)(radius * (long double)floatValue1));
+  DynCube_Move(world);
+  uintPtr4 = (uint32_t *)matrix[1];
+  uintPtr5 = (uint32_t *)(group + 0x70);
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  return;
+  return 0;
 }

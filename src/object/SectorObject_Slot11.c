@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_Slot11
  * Module    : object
- * Signature : uint32_t SectorObject_Slot11(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t SectorObject_Slot11(int32_t sectorObj, uint32_t * quat)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,55 +15,55 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_Slot11(int32_t arg1, uint32_t *arg2)
+uint32_t SectorObject_Slot11(int32_t sectorObj, uint32_t * quat)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t ** uPtrPtr4;
-  uint32_t * stackPtrArr_198 [37];
-  uint32_t stackU_104;
-  uint32_t stackArr_100 [64];
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t ** uintPtrPtr4;
+  uint32_t * stackPtrArray_198 [37];
+  uint32_t stackUint_104;
+  uint32_t stackBytes_100 [64];
 
-  (**(CodePointer **)(&globalData_00a9ace0 + (globalData_00548694 & 0xffff) * 4))(arg1,arg2);
-  if ((*(int32_t *)(arg1 + 0x148) != 0) &&
-     (ptrVal1 = *(int32_t **)(*(int32_t *)(arg1 + 0x148) + 8), *ptrVal1 != 0)) {
+  (**(CodePointer **)(&globalData_00a9ace0 + (globalData_00548694 & 0xffff) * 4))(sectorObj,quat);
+  if ((*(int32_t *)(sectorObj + 0x148) != 0) &&
+     (ptrVal1 = *(int32_t **)(*(int32_t *)(sectorObj + 0x148) + 8), *ptrVal1 != 0)) {
     while (ptrVal1 != (int32_t *)0x0) {
-      uPtr3 = arg2;
-      uPtrPtr4 = stackPtrArr_198;
-      for (iVal2 = 0x26; iVal2 != 0; iVal2 = iVal2 + -1) {
-        *uPtrPtr4 = (uint32_t *)*uPtr3;
-        uPtr3 = uPtr3 + 1;
-        uPtrPtr4 = uPtrPtr4 + 1;
+      uintPtr3 = quat;
+      uintPtrPtr4 = stackPtrArray_198;
+      for (intValue2 = 0x26; intValue2 != 0; intValue2 = intValue2 + -1) {
+        *uintPtrPtr4 = (uint32_t *)*uintPtr3;
+        uintPtr3 = uintPtr3 + 1;
+        uintPtrPtr4 = uintPtrPtr4 + 1;
       }
-      stackPtrArr_198[2] = stackArr_100;
-      stackU_104 = 1;
-      iVal2 = arg2[1];
-      if (0 < iVal2) {
-        uPtr3 = stackArr_100;
-        for (; iVal2 != 0; iVal2 = iVal2 + -1) {
-          *uPtr3 = 0;
-          uPtr3 = uPtr3 + 1;
+      stackPtrArray_198[2] = stackBytes_100;
+      stackUint_104 = 1;
+      intValue2 = quat[1];
+      if (0 < intValue2) {
+        uintPtr3 = stackBytes_100;
+        for (; intValue2 != 0; intValue2 = intValue2 + -1) {
+          *uintPtr3 = 0;
+          uintPtr3 = uintPtr3 + 1;
         }
       }
-      (**(CodePointer **)(&globalData_00a9ace0 + (uint32_t)*(uint16_t *)(ptrVal1 + 7) * 4))(ptrVal1,stackPtrArr_198);
-      iVal2 = 0;
-      if (0 < (int32_t)arg2[1]) {
+      (**(CodePointer **)(&globalData_00a9ace0 + (uint32_t)*(uint16_t *)(ptrVal1 + 7) * 4))(ptrVal1,stackPtrArray_198);
+      intValue2 = 0;
+      if (0 < (int32_t)quat[1]) {
         do {
-          if ((*(int32_t *)(arg2[2] + iVal2 * 4) != 0) && (stackPtrArr_198[2][iVal2] == 0)) {
-            *(uint32_t *)(arg2[2] + iVal2 * 4) = 0;
+          if ((*(int32_t *)(quat[2] + intValue2 * 4) != 0) && (stackPtrArray_198[2][intValue2] == 0)) {
+            *(uint32_t *)(quat[2] + intValue2 * 4) = 0;
           }
-          iVal2 = iVal2 + 1;
-        } while (iVal2 < (int32_t)arg2[1]);
+          intValue2 = intValue2 + 1;
+        } while (intValue2 < (int32_t)quat[1]);
       }
       ptrVal1 = (int32_t *)*ptrVal1;
       if (ptrVal1 == (int32_t *)0x0) {
-        return;
+        return 0;
       }
       if (*ptrVal1 == 0) {
-        return;
+        return 0;
       }
     }
   }
-  return;
+  return 0;
 }

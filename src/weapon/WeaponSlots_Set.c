@@ -3,9 +3,9 @@
  *
  * Name      : WeaponSlots_Set
  * Module    : weapon
- * Signature : uint32_t WeaponSlots_Set(int32_t arg1, uint8_t *arg2, int32_t arg3)
+ * Signature : uint32_t WeaponSlots_Set(int32_t slots, uint8_t * index, int32_t weight)
  * Evidence  : CFG gate PASS, structural score 0.333, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,31 +15,31 @@
  */
 #include "weapon.h"
 
-uint32_t WeaponSlots_Set(int32_t arg1, uint8_t *arg2, int32_t arg3)
+uint32_t WeaponSlots_Set(int32_t slots, uint8_t * index, int32_t weight)
 {
-  uint8_t * uPtr1;
-  int32_t iVal2;
-  int32_t iVal3;
+  uint8_t * uintPtr1;
+  int32_t get;
+  int32_t deselectEvent;
 
-  uPtr1 = arg2;
-  iVal2 = WeaponSlots_Get(arg1,arg2);
-  if (iVal2 != 0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00a76c03 * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)])
-              (iVal2,&arg2);
-    *arg2 = 0;
-    iVal3 = Weapon_GetDeselectEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[iVal3 * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[iVal3 * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)])(iVal2);
+  uintPtr1 = index;
+  get = WeaponSlots_Get(slots,index);
+  if (get != 0) {
+    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00a76c03 * 0x180 + (uint32_t)*(uint16_t *)(get + 0x1c)])
+              (get,&index);
+    *index = 0;
+    deselectEvent = Weapon_GetDeselectEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[deselectEvent * 0x180 + (uint32_t)*(uint16_t *)(get + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[deselectEvent * 0x180 + (uint32_t)*(uint16_t *)(get + 0x1c)])(get);
     }
   }
-  iVal2 = arg3;
-  if (arg3 != 0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00a76c03 * 0x180 + (uint32_t)*(uint16_t *)(arg3 + 0x1c)])
-              (arg3,&arg2);
-    *arg2 = 1;
-    iVal3 = Weapon_GetSelectEvent();
-    (*(CodePointer *)(&globalData_00a96ae0)[iVal3 * 0x180 + (uint32_t)*(uint16_t *)(iVal2 + 0x1c)])(iVal2);
+  get = weight;
+  if (weight != 0) {
+    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_00a76c03 * 0x180 + (uint32_t)*(uint16_t *)(weight + 0x1c)])
+              (weight,&index);
+    *index = 1;
+    deselectEvent = Weapon_GetSelectEvent();
+    (*(CodePointer *)(&globalData_00a96ae0)[deselectEvent * 0x180 + (uint32_t)*(uint16_t *)(get + 0x1c)])(get);
   }
-  *(int32_t *)(arg1 + (int32_t)uPtr1 * 4) = iVal2;
-  return;
+  *(int32_t *)(slots + (int32_t)uintPtr1 * 4) = get;
+  return 0;
 }

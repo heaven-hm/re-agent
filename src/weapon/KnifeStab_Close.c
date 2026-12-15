@@ -18,5 +18,5 @@
 uint32_t KnifeStab_Close(void)
 {
   TaskType_Free(globalData_0053fe84);
-  return;
+  return 0;
 }

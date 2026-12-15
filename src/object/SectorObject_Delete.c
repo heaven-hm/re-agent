@@ -3,7 +3,7 @@
  *
  * Name      : SectorObject_Delete
  * Module    : object
- * Signature : uint32_t SectorObject_Delete(int32_t arg1)
+ * Signature : uint32_t SectorObject_Delete(int32_t sectorObj)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_Delete(int32_t arg1)
+uint32_t SectorObject_Delete(int32_t sectorObj)
 {
-  Sector_RemoveAllObjects(arg1);
-  Pool_Free(arg1 + 0x130);
-  if (*(int32_t *)(arg1 + 0xe8) != 0) {
-    QTask_FindType(*(int32_t *)(arg1 + 0xe8));
+  Sector_RemoveAllObjects(sectorObj);
+  Pool_Free(sectorObj + 0x130);
+  if (*(int32_t *)(sectorObj + 0xe8) != 0) {
+    Task_Delete(*(int32_t *)(sectorObj + 0xe8));
   }
-  if (*(int32_t *)(arg1 + 0x148) != 0) {
-    QTask_FindType(*(int32_t *)(arg1 + 0x148));
+  if (*(int32_t *)(sectorObj + 0x148) != 0) {
+    Task_Delete(*(int32_t *)(sectorObj + 0x148));
   }
-  return;
+  return 0;
 }

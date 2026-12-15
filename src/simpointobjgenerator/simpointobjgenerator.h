@@ -15,9 +15,9 @@ extern "C" {
 
 uint32_t SimpointObjGenerator_Changed();
 uint32_t SimpointObjGenerator_Close();
+uint32_t SimpointObjGenerator_Create();
 uint32_t SimpointObjGenerator_GetParams();
 uint32_t SimpointObjGenerator_Init();
-uint32_t SimpointObjGenerator_LoadParameters();
 uint32_t SimpointObjGenerator_Run();
 
 #ifdef __cplusplus

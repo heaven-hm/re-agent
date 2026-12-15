@@ -21,23 +21,23 @@ uint32_t Unresolved_004A9D89(void)
   uint16_t inFPUStatusWord;
   long double inST0;
   uint16_t unaffRetaddr;
-  uint32_t stackU_4;
+  uint32_t stackUint_4;
 
-  stackU_4 = (uint32_t)((uint64_t)(double)inST0 >> 0x20);
+  stackUint_4 = (uint32_t)((uint64_t)(double)inST0 >> 0x20);
   if (((uint64_t)(double)inST0 & 0x7ff0000000000000) == 0) {
     fscale(inST0,(long double)1536.0);
   }
-  else if ((stackU_4 & 0x7ff00000) == 0x7ff00000) {
+  else if ((stackUint_4 & 0x7ff00000) == 0x7ff00000) {
     fscale(inST0,(long double)-1536.0);
   }
   else if (((unaffRetaddr == 0x27f) || ((unaffRetaddr & 0x20) != 0)) ||
           ((inFPUStatusWord & 0x20) == 0)) {
-    return;
+    return 0;
   }
   if (inEDX == 0x1d) {
     Unresolved_004A9C40();
-    return;
+    return 0;
   }
   Unresolved_004A9C57();
-  return;
+  return 0;
 }

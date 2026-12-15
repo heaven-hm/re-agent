@@ -3,7 +3,7 @@
  *
  * Name      : crt_strncat
  * Module    : core
- * Signature : char * crt_strncat(char *_Dest, char *_Source, size_t _Count)
+ * Signature : char * crt_strncat(char * destination, char * source, size_t num)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,102 +15,102 @@
  */
 #include "core.h"
 
-char * crt_strncat(char *_Dest, char *_Source, size_t _Count)
+char * crt_strncat(char * destination, char * source, size_t num)
 {
-  uint8_t bVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  uint32_t * uPtr5;
-  uint32_t * uPtr6;
+  uint8_t byteValue1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  uint32_t * uintPtr5;
+  uint32_t * uintPtr6;
 
-  uPtr5 = (uint32_t *)_Dest;
-  if (_Count == 0) {
-    return _Dest;
+  uintPtr5 = ((uint32_t *)igi_ptr((uintptr_t)(destination)));
+  if (num == 0) {
+    return destination;
   }
   do {
-    if (((uint32_t)uPtr5 & 3) == 0) goto label_005169da;
-    uVal4 = *uPtr5;
-    uPtr5 = (uint32_t *)((int32_t)uPtr5 + 1);
-  } while ((uint8_t)uVal4 != 0);
+    if (((uint32_t)uintPtr5 & 3) == 0) goto label_005169da;
+    uintValue4 = *uintPtr5;
+    uintPtr5 = (uint32_t *)((int32_t)uintPtr5 + 1);
+  } while ((uint8_t)uintValue4 != 0);
   goto label_00516a0b;
   while( true ) {
-    if ((uVal4 & 0xff0000) == 0) {
-      uPtr6 = (uint32_t *)((int32_t)uPtr6 + 2);
+    if ((uintValue4 & 0xff0000) == 0) {
+      uintPtr6 = (uint32_t *)((int32_t)uintPtr6 + 2);
       goto label_00516a1b;
     }
-    if ((uVal4 & 0xff000000) == 0) break;
+    if ((uintValue4 & 0xff000000) == 0) break;
 label_005169da:
     do {
-      uPtr6 = uPtr5;
-      uPtr5 = uPtr6 + 1;
-    } while (((*uPtr6 ^ 0xffffffff ^ *uPtr6 + 0x7efefeff) & 0x81010100) == 0);
-    uVal4 = *uPtr6;
-    if ((char)uVal4 == '\0') goto label_00516a1b;
-    if ((char)(uVal4 >> 8) == '\0') {
-      uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
+      uintPtr6 = uintPtr5;
+      uintPtr5 = uintPtr6 + 1;
+    } while (((*uintPtr6 ^ 0xffffffff ^ *uintPtr6 + 0x7efefeff) & 0x81010100) == 0);
+    uintValue4 = *uintPtr6;
+    if ((char)uintValue4 == '\0') goto label_00516a1b;
+    if ((char)(uintValue4 >> 8) == '\0') {
+      uintPtr6 = (uint32_t *)((int32_t)uintPtr6 + 1);
       goto label_00516a1b;
     }
   }
 label_00516a0b:
-  uPtr6 = (uint32_t *)((int32_t)uPtr5 + -1);
+  uintPtr6 = (uint32_t *)((int32_t)uintPtr5 + -1);
 label_00516a1b:
-  if (((uint32_t)_Source & 3) == 0) {
-    uVal3 = _Count >> 2;
+  if (((uint32_t)source & 3) == 0) {
+    uintValue3 = num >> 2;
   }
   else {
     do {
-      bVal1 = (uint8_t)*(uint32_t *)_Source;
-      uVal4 = (uint32_t)bVal1;
-      _Source = (char *)((int32_t)_Source + 1);
-      if (bVal1 == 0) goto label_00516a6a;
-      *(uint8_t *)uPtr6 = bVal1;
-      uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
-      _Count = _Count - 1;
-      if (_Count == 0) goto label_00516a60;
-    } while (((uint32_t)_Source & 3) != 0);
-    uVal3 = _Count >> 2;
+      byteValue1 = (uint8_t)*((uint32_t *)igi_ptr((uintptr_t)(source)));
+      uintValue4 = (uint32_t)byteValue1;
+      source = (char *)((int32_t)source + 1);
+      if (byteValue1 == 0) goto label_00516a6a;
+      *((uint8_t *)igi_ptr((uintptr_t)(uintPtr6))) = byteValue1;
+      uintPtr6 = (uint32_t *)((int32_t)uintPtr6 + 1);
+      num = num - 1;
+      if (num == 0) goto label_00516a60;
+    } while (((uint32_t)source & 3) != 0);
+    uintValue3 = num >> 2;
   }
   do {
-    if (uVal3 == 0) {
-      for (uVal4 = _Count & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-        uVal3 = *(uint32_t *)_Source;
-        _Source = (char *)((int32_t)_Source + 1);
-        *(uint8_t *)uPtr6 = (uint8_t)uVal3;
-        uPtr6 = (uint32_t *)((int32_t)uPtr6 + 1);
-        if ((uint8_t)uVal3 == 0) {
-          return _Dest;
+    if (uintValue3 == 0) {
+      for (uintValue4 = num & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+        uintValue3 = *((uint32_t *)igi_ptr((uintptr_t)(source)));
+        source = (char *)((int32_t)source + 1);
+        *((uint8_t *)igi_ptr((uintptr_t)(uintPtr6))) = (uint8_t)uintValue3;
+        uintPtr6 = (uint32_t *)((int32_t)uintPtr6 + 1);
+        if ((uint8_t)uintValue3 == 0) {
+          return destination;
         }
       }
 label_00516a60:
-      *(uint8_t *)uPtr6 = 0;
-      return _Dest;
+      *((uint8_t *)igi_ptr((uintptr_t)(uintPtr6))) = 0;
+      return destination;
     }
-    uVal2 = *(uint32_t *)_Source;
-    uVal4 = *(uint32_t *)_Source;
-    _Source = (char *)((int32_t)_Source + 4);
-    if (((uVal2 ^ 0xffffffff ^ uVal2 + 0x7efefeff) & 0x81010100) != 0) {
-      if ((char)uVal4 == '\0') {
+    uintValue2 = *((uint32_t *)igi_ptr((uintptr_t)(source)));
+    uintValue4 = *((uint32_t *)igi_ptr((uintptr_t)(source)));
+    source = (char *)((int32_t)source + 4);
+    if (((uintValue2 ^ 0xffffffff ^ uintValue2 + 0x7efefeff) & 0x81010100) != 0) {
+      if ((char)uintValue4 == '\0') {
 label_00516a6a:
-        *(uint8_t *)uPtr6 = (uint8_t)uVal4;
-        return _Dest;
+        *((uint8_t *)igi_ptr((uintptr_t)(uintPtr6))) = (uint8_t)uintValue4;
+        return destination;
       }
-      if ((char)(uVal4 >> 8) == '\0') {
-        *(int16_t *)uPtr6 = (int16_t)uVal4;
-        return _Dest;
+      if ((char)(uintValue4 >> 8) == '\0') {
+        *((int16_t *)igi_ptr((uintptr_t)(uintPtr6))) = (int16_t)uintValue4;
+        return destination;
       }
-      if ((uVal4 & 0xff0000) == 0) {
-        *(int16_t *)uPtr6 = (int16_t)uVal4;
-        *(uint8_t *)((int32_t)uPtr6 + 2) = 0;
-        return _Dest;
+      if ((uintValue4 & 0xff0000) == 0) {
+        *((int16_t *)igi_ptr((uintptr_t)(uintPtr6))) = (int16_t)uintValue4;
+        *(uint8_t *)((int32_t)uintPtr6 + 2) = 0;
+        return destination;
       }
-      if ((uVal4 & 0xff000000) == 0) {
-        *uPtr6 = uVal4;
-        return _Dest;
+      if ((uintValue4 & 0xff000000) == 0) {
+        *uintPtr6 = uintValue4;
+        return destination;
       }
     }
-    *uPtr6 = uVal4;
-    uPtr6 = uPtr6 + 1;
-    uVal3 = uVal3 - 1;
+    *uintPtr6 = uintValue4;
+    uintPtr6 = uintPtr6 + 1;
+    uintValue3 = uintValue3 - 1;
   } while( true );
 }

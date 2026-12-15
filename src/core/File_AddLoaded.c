@@ -3,7 +3,7 @@
  *
  * Name      : File_AddLoaded
  * Module    : core
- * Signature : uint32_t * File_AddLoaded(char *arg1)
+ * Signature : uint32_t * File_AddLoaded(char * name)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,56 +15,56 @@
  */
 #include "core.h"
 
-uint32_t * File_AddLoaded(char *arg1)
+uint32_t * File_AddLoaded(char * name)
 {
-  char cVal1;
-  uint32_t * uPtr2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  char * cPtr6;
-  uint32_t * uPtr7;
-  char * cPtr8;
+  char charValue1;
+  uint32_t * alloc;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  uint32_t uintValue5;
+  char * charPtr6;
+  uint32_t * uintPtr7;
+  char * charPtr8;
 
-  uVal3 = 0xffffffff;
-  cPtr6 = arg1;
+  uintValue3 = 0xffffffff;
+  charPtr6 = name;
   do {
-    if (uVal3 == 0) break;
-    uVal3 = uVal3 - 1;
-    cVal1 = *cPtr6;
-    cPtr6 = cPtr6 + 1;
-  } while (cVal1 != '\0');
-  uPtr2 = (uint32_t *)Mem_Alloc(~uVal3 + 0x1c,4);
-  uPtr7 = uPtr2;
-  for (iVal4 = 7; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *uPtr7 = 0;
-    uPtr7 = uPtr7 + 1;
+    if (uintValue3 == 0) break;
+    uintValue3 = uintValue3 - 1;
+    charValue1 = *charPtr6;
+    charPtr6 = charPtr6 + 1;
+  } while (charValue1 != '\0');
+  alloc = (uint32_t *)Mem_Alloc(~uintValue3 + 0x1c,4);
+  uintPtr7 = alloc;
+  for (intValue4 = 7; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *uintPtr7 = 0;
+    uintPtr7 = uintPtr7 + 1;
   }
-  uPtr2[1] = 0;
-  *uPtr2 = 0;
-  List_AddTail(&globalData_00943970,uPtr2);
-  uVal3 = 0xffffffff;
-  uPtr2[2] = uPtr2 + 7;
+  alloc[1] = 0;
+  *alloc = 0;
+  List_AddTail(&globalData_00943970,alloc);
+  uintValue3 = 0xffffffff;
+  alloc[2] = alloc + 7;
   do {
-    cPtr6 = arg1;
-    if (uVal3 == 0) break;
-    uVal3 = uVal3 - 1;
-    cPtr6 = arg1 + 1;
-    cVal1 = *arg1;
-    arg1 = cPtr6;
-  } while (cVal1 != '\0');
-  uVal3 = ~uVal3;
-  cPtr6 = cPtr6 + -uVal3;
-  cPtr8 = (char *)(uPtr2 + 7);
-  for (uVal5 = uVal3 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-    *(uint32_t *)cPtr8 = *(uint32_t *)cPtr6;
-    cPtr6 = cPtr6 + 4;
-    cPtr8 = cPtr8 + 4;
+    charPtr6 = name;
+    if (uintValue3 == 0) break;
+    uintValue3 = uintValue3 - 1;
+    charPtr6 = name + 1;
+    charValue1 = *name;
+    name = charPtr6;
+  } while (charValue1 != '\0');
+  uintValue3 = ~uintValue3;
+  charPtr6 = charPtr6 + -uintValue3;
+  charPtr8 = (char *)(alloc + 7);
+  for (uintValue5 = uintValue3 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+    *(uint32_t *)charPtr8 = *(uint32_t *)charPtr6;
+    charPtr6 = charPtr6 + 4;
+    charPtr8 = charPtr8 + 4;
   }
-  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *cPtr8 = *cPtr6;
-    cPtr6 = cPtr6 + 1;
-    cPtr8 = cPtr8 + 1;
+  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *charPtr8 = *charPtr6;
+    charPtr6 = charPtr6 + 1;
+    charPtr8 = charPtr8 + 1;
   }
-  return uPtr2;
+  return alloc;
 }

@@ -3,9 +3,9 @@
  *
  * Name      : SectorObject_FillMagicRefs
  * Module    : object
- * Signature : uint32_t SectorObject_FillMagicRefs(int32_t *arg1, int32_t arg2, int32_t *arg3, uint32_t arg4)
+ * Signature : uint32_t SectorObject_FillMagicRefs(int32_t * num, int32_t set, int32_t * task, uint32_t top)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,50 +15,50 @@
  */
 #include "object.h"
 
-uint32_t SectorObject_FillMagicRefs(int32_t *arg1, int32_t arg2, int32_t *arg3, uint32_t arg4)
+uint32_t SectorObject_FillMagicRefs(int32_t * num, int32_t set, int32_t * task, uint32_t top)
 {
-  uint32_t * uPtr1;
+  uint32_t * uintPtr1;
   int32_t * ptrVal2;
-  char cVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
+  char charValue3;
+  uint32_t type;
+  int32_t intValue5;
 
-  ptrVal2 = arg3;
+  ptrVal2 = task;
   while( true ) {
     if (ptrVal2 == (int32_t *)0x0) {
-      return;
+      return 0;
     }
-    uPtr1 = (uint32_t *)ptrVal2[0x1b];
-    uVal4 = MagicObj_GetType();
-    cVal3 = TaskType_IsA((int16_t)ptrVal2[7],uVal4);
-    if (((cVal3 != '\0') && ((int32_t *)ptrVal2[0x1b] != (int32_t *)0x0)) &&
+    uintPtr1 = (uint32_t *)ptrVal2[0x1b];
+    type = MagicObj_GetType();
+    charValue3 = TaskType_IsA((int16_t)ptrVal2[7],type);
+    if (((charValue3 != '\0') && ((int32_t *)ptrVal2[0x1b] != (int32_t *)0x0)) &&
        (*(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)ptrVal2[0x1b] + 0xc) + 0xc) + 0x20) == 3)) {
-      iVal5 = 0;
-      ptrVal2[0x37] = arg2 + 0x18 + *arg1 * 0x24;
-      if (0 < *(int16_t *)(uPtr1 + 0xf)) {
-        arg3 = uPtr1;
+      intValue5 = 0;
+      ptrVal2[0x37] = set + 0x18 + *num * 0x24;
+      if (0 < *(int16_t *)(uintPtr1 + 0xf)) {
+        task = uintPtr1;
         do {
-          *(uint32_t *)(arg2 + 0x18 + *arg1 * 0x24) = 0;
-          *(int32_t **)(arg2 + 0x20 + *arg1 * 0x24) = ptrVal2;
-          *(int32_t **)(arg2 + (*arg1 + 1) * 0x24) = ptrVal2 + 0x1c;
-          *(int32_t **)(arg2 + 0x28 + *arg1 * 0x24) = ptrVal2 + 8;
-          *(int32_t *)(arg2 + 0x2c + *arg1 * 0x24) = ptrVal2[0x36];
-          *(int32_t *)(arg2 + 0x30 + *arg1 * 0x24) = iVal5;
-          *(int32_t *)(arg2 + 0x34 + *arg1 * 0x24) = (int32_t)*(int16_t *)(uPtr1 + 0xf);
-          *(int32_t *)(arg2 + 0x1c + *arg1 * 0x24) = *arg3;
-          *(uint32_t *)(arg2 + 0x38 + *arg1 * 0x24) = 0;
-          iVal5 = iVal5 + 1;
-          *arg1 = *arg1 + 1;
-          arg3 = arg3 + 1;
-        } while (iVal5 < *(int16_t *)(uPtr1 + 0xf));
+          *(uint32_t *)(set + 0x18 + *num * 0x24) = 0;
+          *(int32_t **)(set + 0x20 + *num * 0x24) = ptrVal2;
+          *(int32_t **)(set + (*num + 1) * 0x24) = ptrVal2 + 0x1c;
+          *(int32_t **)(set + 0x28 + *num * 0x24) = ptrVal2 + 8;
+          *(int32_t *)(set + 0x2c + *num * 0x24) = ptrVal2[0x36];
+          *(int32_t *)(set + 0x30 + *num * 0x24) = intValue5;
+          *(int32_t *)(set + 0x34 + *num * 0x24) = (int32_t)*(int16_t *)(uintPtr1 + 0xf);
+          *(int32_t *)(set + 0x1c + *num * 0x24) = *task;
+          *(uint32_t *)(set + 0x38 + *num * 0x24) = 0;
+          intValue5 = intValue5 + 1;
+          *num = *num + 1;
+          task = task + 1;
+        } while (intValue5 < *(int16_t *)(uintPtr1 + 0xf));
       }
-      ((uint32_t (*)())SectorObject_FillMagicRefs)(arg1,arg2,-(uint32_t)(*(int32_t *)ptrVal2[2] != 0) & (uint32_t)ptrVal2[2],arg4);
+      ((uint32_t (*)())SectorObject_FillMagicRefs)(num,set,-(uint32_t)(*(int32_t *)ptrVal2[2] != 0) & (uint32_t)ptrVal2[2],top);
     }
     ptrVal2 = (int32_t *)*ptrVal2;
     if (ptrVal2 == (int32_t *)0x0) break;
     if (*ptrVal2 == 0) {
-      return;
+      return 0;
     }
   }
-  return;
+  return 0;
 }

@@ -17,5 +17,5 @@
 
 uint32_t Unresolved_004A9CB5(void)
 {
-  return;
+  return 0;
 }

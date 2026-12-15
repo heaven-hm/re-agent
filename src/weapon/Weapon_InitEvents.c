@@ -17,14 +17,14 @@
 
 uint32_t Weapon_InitEvents(void)
 {
-  globalData_00a76c02 = QTask_UnableToAllocateEven(0);
-  globalData_00a76c03 = QTask_UnableToAllocateEven(0);
-  globalData_00a76c09 = QTask_UnableToAllocateEven(0);
-  globalData_00a76c00 = QTask_UnableToAllocateEven(0);
-  globalData_00a76c01 = QTask_UnableToAllocateEven(0);
-  globalData_00a76c10 = QTask_UnableToAllocateEven(0);
+  globalData_00a76c02 = TaskEvent_Alloc(0);
+  globalData_00a76c03 = TaskEvent_Alloc(0);
+  globalData_00a76c09 = TaskEvent_Alloc(0);
+  globalData_00a76c00 = TaskEvent_Alloc(0);
+  globalData_00a76c01 = TaskEvent_Alloc(0);
+  globalData_00a76c10 = TaskEvent_Alloc(0);
   globalData_00a76bfc = TaskEvent_Alloc2(0);
   globalData_00a76c04 = TaskEvent_Alloc2(0);
-  globalData_00a76c08 = QTask_UnableToAllocateEven(0);
-  return;
+  globalData_00a76c08 = TaskEvent_Alloc(0);
+  return 0;
 }

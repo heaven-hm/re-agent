@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_GetVertex
  * Module    : fx
- * Signature : uint32_t WaterMesh_GetVertex(int32_t arg1, int32_t arg2, double *arg3)
+ * Signature : uint32_t WaterMesh_GetVertex(int32_t weight, int32_t out, double * position)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,61 +15,61 @@
  */
 #include "fx.h"
 
-uint32_t WaterMesh_GetVertex(int32_t arg1, int32_t arg2, double *arg3)
+uint32_t WaterMesh_GetVertex(int32_t weight, int32_t out, double * position)
 {
-  uint32_t uVal1;
-  float fVal2;
-  float fVal3;
-  int32_t iVal4;
-  long double fVal5;
-  long double fVal6;
-  long double fVal7;
-  int32_t local_8;
+  uint32_t uintValue1;
+  float floatValue2;
+  float floatValue3;
+  int32_t intValue4;
+  long double floatValue5;
+  long double floatValue6;
+  long double floatValue7;
+  int32_t localVar_8;
 
-  local_8 = (int32_t)(int64_t)ROUND(ABS(*arg3) / (double)*(float *)(arg1 + 0x4a88));
-  iVal4 = local_8 % 5;
-  local_8 = (int32_t)(int64_t)ROUND(ABS(arg3[1]) / (double)*(float *)(arg1 + 0x4a88));
-  iVal4 = local_8 % 5 + iVal4 * 4 + iVal4;
-  fVal5 = (((((long double)*arg3 + (long double)*(double *)(iVal4 * 0x10 + 0x48b8 + arg1)) *
-             (long double)*(double *)(arg1 + 0x48a8) +
-            ((long double)arg3[1] + (long double)*(double *)((iVal4 + 0x48c) * 0x10 + arg1)) *
-            (long double)*(double *)(arg1 + 0x48b0)) - (long double)*(float *)(arg1 + 0x4a8c)) /
-          (long double)*(float *)(arg1 + 0x4a84)) * (long double)6.2831855;
-  fVal6 = (long double)fsin(fVal5);
-  fVal7 = (fVal6 + (long double)1.0) * (long double)*(float *)(arg1 + 0x4a80) +
-          (long double)*(float *)(arg1 + 0x4a94);
-  *(uint32_t *)(arg2 + 8) = *(uint32_t *)arg3;
-  *(uint32_t *)(arg2 + 0xc) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 4));
-  *(uint32_t *)(arg2 + 0x10) = *(uint32_t *)(arg3 + 1);
-  uVal1 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0xc));
-  *(double *)(arg2 + 0x18) = (double)fVal7;
-  *(uint32_t *)(arg2 + 0x14) = uVal1;
-  *(double *)(arg2 + 0x60) = (double)((long double)arg3[2] - fVal7);
-  fVal5 = (long double)fcos(fVal5);
-  fVal2 = 1.0 - (float)ABS(fVal6);
-  fVal3 = (float)*(double *)(arg1 + 0x4888) * fVal2 * *(float *)(arg1 + 0x4a98);
-  if (fVal5 <= (long double)0.0) {
-    *(float *)(arg2 + 0x38) = fVal3;
-    fVal2 = (float)*(double *)(arg1 + 0x4890) * fVal2 * *(float *)(arg1 + 0x4a98);
+  localVar_8 = (int32_t)(int64_t)ROUND(ABS(*position) / (double)*(float *)(weight + 0x4a88));
+  intValue4 = localVar_8 % 5;
+  localVar_8 = (int32_t)(int64_t)ROUND(ABS(position[1]) / (double)*(float *)(weight + 0x4a88));
+  intValue4 = localVar_8 % 5 + intValue4 * 4 + intValue4;
+  floatValue5 = (((((long double)*position + (long double)*(double *)(intValue4 * 0x10 + 0x48b8 + weight)) *
+             (long double)*(double *)(weight + 0x48a8) +
+            ((long double)position[1] + (long double)*(double *)((intValue4 + 0x48c) * 0x10 + weight)) *
+            (long double)*(double *)(weight + 0x48b0)) - (long double)*(float *)(weight + 0x4a8c)) /
+          (long double)*(float *)(weight + 0x4a84)) * (long double)6.2831855;
+  floatValue6 = (long double)fsin(floatValue5);
+  floatValue7 = (floatValue6 + (long double)1.0) * (long double)*(float *)(weight + 0x4a80) +
+          (long double)*(float *)(weight + 0x4a94);
+  *(uint32_t *)(out + 8) = *(uint32_t *)position;
+  *(uint32_t *)(out + 0xc) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)position + 4));
+  *(uint32_t *)(out + 0x10) = *(uint32_t *)(position + 1);
+  uintValue1 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)position + 0xc));
+  *(double *)(out + 0x18) = (double)floatValue7;
+  *(uint32_t *)(out + 0x14) = uintValue1;
+  *(double *)(out + 0x60) = (double)((long double)position[2] - floatValue7);
+  floatValue5 = (long double)fcos(floatValue5);
+  floatValue2 = 1.0 - (float)ABS(floatValue6);
+  floatValue3 = (float)*(double *)(weight + 0x4888) * floatValue2 * *(float *)(weight + 0x4a98);
+  if (floatValue5 <= (long double)0.0) {
+    *(float *)(out + 0x38) = floatValue3;
+    floatValue2 = (float)*(double *)(weight + 0x4890) * floatValue2 * *(float *)(weight + 0x4a98);
   }
   else {
-    *(float *)(arg2 + 0x38) = -fVal3;
-    fVal2 = -((float)*(double *)(arg1 + 0x4890) * fVal2 * *(float *)(arg1 + 0x4a98));
+    *(float *)(out + 0x38) = -floatValue3;
+    floatValue2 = -((float)*(double *)(weight + 0x4890) * floatValue2 * *(float *)(weight + 0x4a98));
   }
-  *(float *)(arg2 + 0x3c) = fVal2;
-  fVal2 = ((float)ABS(fVal6) + 1.0) * 0.5;
-  *(float *)(arg2 + 0x40) = fVal2;
-  if (((*(float *)(arg2 + 0x38) != 0.0) || (*(float *)(arg2 + 0x3c) != 0.0)) || (fVal2 != 0.0)
+  *(float *)(out + 0x3c) = floatValue2;
+  floatValue2 = ((float)ABS(floatValue6) + 1.0) * 0.5;
+  *(float *)(out + 0x40) = floatValue2;
+  if (((*(float *)(out + 0x38) != 0.0) || (*(float *)(out + 0x3c) != 0.0)) || (floatValue2 != 0.0)
      ) {
-    fVal3 = 1.0 / SQRT(*(float *)(arg2 + 0x3c) * *(float *)(arg2 + 0x3c) +
-                       *(float *)(arg2 + 0x38) * *(float *)(arg2 + 0x38) + fVal2 * fVal2);
-    *(float *)(arg2 + 0x38) = *(float *)(arg2 + 0x38) * fVal3;
-    *(float *)(arg2 + 0x3c) = *(float *)(arg2 + 0x3c) * fVal3;
-    *(float *)(arg2 + 0x40) = fVal2 * fVal3;
+    floatValue3 = 1.0 / SQRT(*(float *)(out + 0x3c) * *(float *)(out + 0x3c) +
+                       *(float *)(out + 0x38) * *(float *)(out + 0x38) + floatValue2 * floatValue2);
+    *(float *)(out + 0x38) = *(float *)(out + 0x38) * floatValue3;
+    *(float *)(out + 0x3c) = *(float *)(out + 0x3c) * floatValue3;
+    *(float *)(out + 0x40) = floatValue2 * floatValue3;
   }
-  *(uint32_t *)(arg2 + 0x4c) = *(uint32_t *)(globalData_00a44344 + 0xd64);
-  uVal1 = *(uint32_t *)(globalData_00a44344 + 0xd3c);
-  *(uint32_t *)(arg2 + 0x58) = 1;
-  *(uint32_t *)(arg2 + 0x50) = uVal1;
-  return;
+  *(uint32_t *)(out + 0x4c) = *(uint32_t *)(globalData_00a44344 + 0xd64);
+  uintValue1 = *(uint32_t *)(globalData_00a44344 + 0xd3c);
+  *(uint32_t *)(out + 0x58) = 1;
+  *(uint32_t *)(out + 0x50) = uintValue1;
+  return 0;
 }

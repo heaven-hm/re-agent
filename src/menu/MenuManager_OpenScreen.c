@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_OpenScreen
  * Module    : menu
- * Signature : uint32_t MenuManager_OpenScreen(int32_t arg1, uint32_t arg2, int32_t arg3)
+ * Signature : uint32_t MenuManager_OpenScreen(int32_t minimap, uint32_t screen, int32_t checkLanguage)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_OpenScreen(int32_t arg1, uint32_t arg2, int32_t arg3)
+uint32_t MenuManager_OpenScreen(int32_t minimap, uint32_t screen, int32_t checkLanguage)
 {
-  int32_t iVal1;
+  int32_t byId;
 
-  *(uint32_t *)(arg1 + 0x20) = arg2;
-  iVal1 = Task_FindById(arg2);
-  *(int32_t *)(arg1 + 0x30) = iVal1;
-  if (iVal1 != 0) {
-    MenuManager_ArrangeWindow(arg1,iVal1);
-    if (arg3 != 0) {
-      MenuManager_CheckLanguage(arg1);
+  *(uint32_t *)(minimap + 0x20) = screen;
+  byId = Task_FindById(screen);
+  *(int32_t *)(minimap + 0x30) = byId;
+  if (byId != 0) {
+    MenuManager_ArrangeWindow(minimap,byId);
+    if (checkLanguage != 0) {
+      MenuManager_CheckLanguage(minimap);
     }
-    MenuManager_CollectItems(arg1,*(uint32_t *)(arg1 + 0x30));
-    *(uint8_t *)(arg1 + 0x27cd) = 0;
-    *(uint8_t *)(arg1 + 0x27ce) = 0;
-    *(uint8_t *)(arg1 + 0x27cc) = 0;
-    *(uint8_t *)(arg1 + 0x27cf) = 1;
-    (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(*(int32_t *)(arg1 + 0x30) + 0x1c) * 4))
-              (*(int32_t *)(arg1 + 0x30));
-    *(uint8_t *)(arg1 + 0x27cf) = 0;
+    MenuManager_CollectItems(minimap,*(uint32_t *)(minimap + 0x30));
+    *(uint8_t *)(minimap + 0x27cd) = 0;
+    *(uint8_t *)(minimap + 0x27ce) = 0;
+    *(uint8_t *)(minimap + 0x27cc) = 0;
+    *(uint8_t *)(minimap + 0x27cf) = 1;
+    (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(*(int32_t *)(minimap + 0x30) + 0x1c) * 4))
+              (*(int32_t *)(minimap + 0x30));
+    *(uint8_t *)(minimap + 0x27cf) = 0;
   }
-  return;
+  return 0;
 }

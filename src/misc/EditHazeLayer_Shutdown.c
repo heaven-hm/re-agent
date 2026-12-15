@@ -21,5 +21,5 @@ uint32_t EditHazeLayer_Shutdown(void)
 
   QTaskList_Free(globalData_00a8439c);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a84398) & 0xFFFFULL))));
-  return;
+  return 0;
 }

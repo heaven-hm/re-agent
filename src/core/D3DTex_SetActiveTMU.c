@@ -3,7 +3,7 @@
  *
  * Name      : D3DTex_SetActiveTMU
  * Module    : core
- * Signature : uint32_t D3DTex_SetActiveTMU(uint32_t *arg1)
+ * Signature : uint32_t D3DTex_SetActiveTMU(uint32_t * input)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "core.h"
 
-uint32_t D3DTex_SetActiveTMU(uint32_t *arg1)
+uint32_t D3DTex_SetActiveTMU(uint32_t * input)
 {
-  globalData_00a7ceac = *arg1;
-  return;
+  globalData_00a7ceac = *input;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Gun_ReloadHandler
  * Module    : weapon
- * Signature : uint32_t Gun_ReloadHandler(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Gun_ReloadHandler(int32_t group, int32_t * matrix)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,53 +15,53 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_ReloadHandler(int32_t arg1, int32_t *arg2)
+uint32_t Gun_ReloadHandler(int32_t group, int32_t * matrix)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
-  char cVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  uint32_t * uPtr6;
+  char player;
+  uint32_t get;
+  uint32_t event1;
+  uint32_t * uintPtr6;
 
-  iVal1 = *arg2;
-  uVal4 = WeaponSlots_Get(iVal1 + 0x4c4,0);
-  Weapon_GetType(uVal4);
-  *(uint8_t *)(arg2 + 8) = 0;
-  if (*(int32_t *)(arg1 + 0x1ac) == 0) {
-    cVal3 = Human_IsPlayer(iVal1);
-    if (cVal3 != '\0') {
-      HumanPlayer_SetWeaponAnim(iVal1,7);
+  intValue1 = *matrix;
+  get = WeaponSlots_Get(intValue1 + 0x4c4,0);
+  Weapon_GetType(get);
+  *(uint8_t *)(matrix + 8) = 0;
+  if (*(int32_t *)(group + 0x1ac) == 0) {
+    player = Human_IsPlayer(intValue1);
+    if (player != '\0') {
+      HumanPlayer_SetWeaponAnim(intValue1,7);
     }
-    *(uint32_t *)(arg1 + 0x1ac) = 1;
+    *(uint32_t *)(group + 0x1ac) = 1;
   }
-  else if ((*(int32_t *)(arg1 + 0x1ac) == 1) && (cVal3 = HumanPlayer_AnimDone(iVal1), cVal3 != '\0'))
+  else if ((*(int32_t *)(group + 0x1ac) == 1) && (player = HumanPlayer_AnimDone(intValue1), player != '\0'))
   {
-    Weapon_UseAmmo(arg1,*(uint8_t *)((int32_t)arg2 + 0x21));
-    *(uint8_t *)(arg2 + 8) = 1;
-    *(uint32_t *)(arg1 + 0x1ac) = 0;
+    Weapon_UseAmmo(group,*(uint8_t *)((int32_t)matrix + 0x21));
+    *(uint8_t *)(matrix + 8) = 1;
+    *(uint32_t *)(group + 0x1ac) = 0;
   }
-  uPtr6 = *(uint32_t **)(*(int32_t *)(arg1 + 0xe8) + 8);
-  if ((*uPtr6 != 0) && (uPtr6 != (uint32_t *)0x0)) {
+  uintPtr6 = *(uint32_t **)(*(int32_t *)(group + 0xe8) + 8);
+  if ((*uintPtr6 != 0) && (uintPtr6 != (uint32_t *)0x0)) {
     do {
-      ptrVal2 = (int32_t *)*uPtr6;
+      ptrVal2 = (int32_t *)*uintPtr6;
       if (ptrVal2 == (int32_t *)0x0) {
-        uVal5 = 0;
+        event1 = 0;
       }
       else {
-        uVal5 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
+        event1 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal5;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = event1;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      uVal5 = Human_GetEvent1();
-      if ((CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]] != (CodePointer *)0x0)
+      event1 = Human_GetEvent1();
+      if ((CodePointer *)(&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(uVal5 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr6[7]])(uPtr6,arg2)
+        (*(CodePointer *)(&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr6[7]])(uintPtr6,matrix)
         ;
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr6 != (uint32_t *)0x0);
+      uintPtr6 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr6 != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

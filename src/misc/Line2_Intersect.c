@@ -3,7 +3,7 @@
  *
  * Name      : Line2_Intersect
  * Module    : misc
- * Signature : uint32_t Line2_Intersect(float *arg1, float *arg2, float *arg3, float *arg4, float *arg5)
+ * Signature : uint32_t Line2_Intersect(float * out, float * argValue0, float * argValue1, float * vecB0, float * vecB1)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "misc.h"
 
-uint32_t Line2_Intersect(float *arg1, float *arg2, float *arg3, float *arg4, float *arg5)
+uint32_t Line2_Intersect(float * out, float * argValue0, float * argValue1, float * vecB0, float * vecB1)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
 
-  if ((*arg2 == *arg4) && (arg2[1] == arg4[1])) {
-    *arg1 = *arg2;
-    arg1[1] = arg2[1];
-    return;
+  if ((*argValue0 == *vecB0) && (argValue0[1] == vecB0[1])) {
+    *out = *argValue0;
+    out[1] = argValue0[1];
+    return 0;
   }
-  if ((*arg2 == *arg5) && (arg2[1] == arg5[1])) {
-    *arg1 = *arg2;
-    arg1[1] = arg2[1];
-    return;
+  if ((*argValue0 == *vecB1) && (argValue0[1] == vecB1[1])) {
+    *out = *argValue0;
+    out[1] = argValue0[1];
+    return 0;
   }
-  if ((*arg3 == *arg4) && (arg3[1] == arg4[1])) {
-    *arg1 = *arg3;
-    arg1[1] = arg3[1];
-    return;
+  if ((*argValue1 == *vecB0) && (argValue1[1] == vecB0[1])) {
+    *out = *argValue1;
+    out[1] = argValue1[1];
+    return 0;
   }
-  if ((*arg3 == *arg5) && (arg3[1] == arg5[1])) {
-    *arg1 = *arg3;
-    arg1[1] = arg3[1];
-    return;
+  if ((*argValue1 == *vecB1) && (argValue1[1] == vecB1[1])) {
+    *out = *argValue1;
+    out[1] = argValue1[1];
+    return 0;
   }
-  fVal1 = -(arg3[1] - arg2[1]);
-  fVal6 = *arg3 - *arg2;
-  fVal7 = -(arg5[1] - arg4[1]);
-  fVal4 = *arg5 - *arg4;
-  fVal5 = -(fVal1 * *arg2) - fVal6 * arg2[1];
-  fVal3 = -(fVal7 * *arg4) - fVal4 * arg4[1];
-  fVal2 = fVal4 * fVal1 - fVal7 * fVal6;
-  *arg1 = -((fVal5 * fVal4 - fVal3 * fVal6) / fVal2);
-  arg1[1] = -((fVal3 * fVal1 - fVal5 * fVal7) / fVal2);
-  return;
+  floatValue1 = -(argValue1[1] - argValue0[1]);
+  floatValue6 = *argValue1 - *argValue0;
+  floatValue7 = -(vecB1[1] - vecB0[1]);
+  floatValue4 = *vecB1 - *vecB0;
+  floatValue5 = -(floatValue1 * *argValue0) - floatValue6 * argValue0[1];
+  floatValue3 = -(floatValue7 * *vecB0) - floatValue4 * vecB0[1];
+  floatValue2 = floatValue4 * floatValue1 - floatValue7 * floatValue6;
+  *out = -((floatValue5 * floatValue4 - floatValue3 * floatValue6) / floatValue2);
+  out[1] = -((floatValue3 * floatValue1 - floatValue5 * floatValue7) / floatValue2);
+  return 0;
 }

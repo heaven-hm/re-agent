@@ -3,7 +3,7 @@
  *
  * Name      : LensFlare_Draw
  * Module    : camera
- * Signature : uint32_t LensFlare_Draw(uint32_t *arg1, float *arg2, float *arg3)
+ * Signature : uint32_t LensFlare_Draw(uint32_t * filePtr, float * position, float * color)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "camera.h"
 
-uint32_t LensFlare_Draw(uint32_t *arg1, float *arg2, float *arg3)
+uint32_t LensFlare_Draw(uint32_t * filePtr, float * position, float * color)
 {
-  float fVal1;
-  float fVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
-  float local_14;
-  float local_10;
-  float local_c;
-  float local_8;
-  float local_4;
+  float floatValue1;
+  float floatValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
+  float localVar_14;
+  float localVar_10;
+  float localVar_c;
+  float localVar_8;
+  float localVar_4;
 
-  fVal1 = _globalData_00bcabc0 - ((*arg2 - globalData_00bcabb8) + (*arg2 - globalData_00bcabb8));
-  fVal2 = _globalData_00bcabc4 - ((arg2[1] - globalData_00bcabbc) + (arg2[1] - globalData_00bcabbc));
-  if ((((*arg2 - 16.0 < globalData_00bcabb8 + _globalData_00bcabc0) && (globalData_00bcabb8 < *arg2 + 16.0)) &&
-      (arg2[1] - 16.0 < globalData_00bcabbc + _globalData_00bcabc4)) && (globalData_00bcabbc < arg2[1] + 16.0)) {
-    uPtr4 = (uint32_t *)*arg1;
-    while (uPtr3 = uPtr4, uPtr3 != (uint32_t *)0x0) {
-      arg1 = uPtr3;
-      uPtr4 = (uint32_t *)*uPtr3;
+  floatValue1 = _globalData_00bcabc0 - ((*position - globalData_00bcabb8) + (*position - globalData_00bcabb8));
+  floatValue2 = _globalData_00bcabc4 - ((position[1] - globalData_00bcabbc) + (position[1] - globalData_00bcabbc));
+  if ((((*position - 16.0 < globalData_00bcabb8 + _globalData_00bcabc0) && (globalData_00bcabb8 < *position + 16.0)) &&
+      (position[1] - 16.0 < globalData_00bcabbc + _globalData_00bcabc4)) && (globalData_00bcabbc < position[1] + 16.0)) {
+    uintPtr4 = (uint32_t *)*filePtr;
+    while (uintPtr3 = uintPtr4, uintPtr3 != (uint32_t *)0x0) {
+      filePtr = uintPtr3;
+      uintPtr4 = (uint32_t *)*uintPtr3;
     }
     do {
-      local_14 = fVal1 * (float)arg1[2] + *arg2;
-      local_10 = fVal2 * (float)arg1[2] + arg2[1];
-      local_c = (float)arg1[4] * *arg3;
-      local_8 = (float)arg1[5] * arg3[1];
-      local_4 = (float)arg1[6] * arg3[2];
-      (*(CodePointer *)arg1[8])(&local_c,&local_14,arg1);
-      arg1 = (uint32_t *)arg1[1];
-    } while (arg1 != (uint32_t *)0x0);
+      localVar_14 = floatValue1 * (float)filePtr[2] + *position;
+      localVar_10 = floatValue2 * (float)filePtr[2] + position[1];
+      localVar_c = (float)filePtr[4] * *color;
+      localVar_8 = (float)filePtr[5] * color[1];
+      localVar_4 = (float)filePtr[6] * color[2];
+      (*(CodePointer *)filePtr[8])(&localVar_c,&localVar_14,filePtr);
+      filePtr = (uint32_t *)filePtr[1];
+    } while (filePtr != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

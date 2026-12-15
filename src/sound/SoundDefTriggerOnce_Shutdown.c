@@ -20,5 +20,5 @@ uint32_t SoundDefTriggerOnce_Shutdown(void)
   TaskType_Free(globalData_0054da60);
   globalData_0054da60 = 0x181;
   globalData_0054da62 = 0x181;
-  return;
+  return 0;
 }

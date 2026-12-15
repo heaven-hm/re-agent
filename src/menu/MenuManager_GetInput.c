@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_GetInput
  * Module    : menu
- * Signature : int32_t MenuManager_GetInput(int32_t arg1)
+ * Signature : int32_t MenuManager_GetInput(int32_t minimap)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "menu.h"
 
-int32_t MenuManager_GetInput(int32_t arg1)
+int32_t MenuManager_GetInput(int32_t minimap)
 {
-  return arg1 + 0x27cc;
+  return minimap + 0x27cc;
 }

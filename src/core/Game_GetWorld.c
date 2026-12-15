@@ -17,5 +17,5 @@
 
 uint32_t Game_GetWorld(void)
 {
-  return *(uint32_t *)(globalData_0057babc + 0x20);
+  return *((uint32_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0x20))));
 }

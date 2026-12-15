@@ -21,5 +21,5 @@ uint32_t CubeModifier_Shutdown(void)
 
   QTaskList_Free(globalData_00a843a4);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a843a8) & 0xFFFFULL))));
-  return;
+  return 0;
 }

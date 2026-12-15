@@ -3,7 +3,7 @@
  *
  * Name      : GunHolder_Create
  * Module    : weapon
- * Signature : uint32_t GunHolder_Create(int32_t arg1)
+ * Signature : uint32_t GunHolder_Create(int32_t task)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,67 +15,67 @@
  */
 #include "weapon.h"
 
-uint32_t GunHolder_Create(int32_t arg1)
+uint32_t GunHolder_Create(int32_t task)
 {
-  float fVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
-  long double fVal6;
+  float floatValue1;
+  uint32_t world;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
+  long double radius;
 
-  uVal2 = Game_GetWorld(arg1,0);
-  RigidDynCubeObj_Init(uVal2);
-  *(uint32_t *)(arg1 + 0x25a0) = 0;
-  *(uint32_t *)(arg1 + 0x25a8) = 0;
-  *(uint32_t *)(arg1 + 0x2598) = 0;
-  *(uint32_t *)(arg1 + 0x259c) = 0;
-  *(uint32_t *)(arg1 + 0x25a4) = 0;
-  *(uint32_t *)(arg1 + 0x25ac) = 0;
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  world = Game_GetWorld(task,0);
+  RigidDynCubeObj_Init(world);
+  *(uint32_t *)(task + 0x25a0) = 0;
+  *(uint32_t *)(task + 0x25a8) = 0;
+  *(uint32_t *)(task + 0x2598) = 0;
+  *(uint32_t *)(task + 0x259c) = 0;
+  *(uint32_t *)(task + 0x25a4) = 0;
+  *(uint32_t *)(task + 0x25ac) = 0;
+  if (*(float *)(task + 0x9c) <= *(float *)(task + 0xa0)) {
+    floatValue1 = *(float *)(task + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(task + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(task + 0x98) <= floatValue1) {
+    if (*(float *)(task + 0x9c) <= *(float *)(task + 0xa0)) {
+      floatValue1 = *(float *)(task + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(task + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(task + 0x98);
   }
-  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),1);
-  uVal2 = Game_GetWorld(arg1,(uint32_t *)(arg1 + 0x2598),(float)(fVal6 * (long double)fVal1));
-  DynCube_Add(uVal2);
-  *(uint32_t *)(arg1 + 0x25b0) = 0x3f800000;
-  *(uint32_t *)(arg1 + 0x25b4) = 0;
-  *(uint32_t *)(arg1 + 0x25b8) = 0;
-  *(uint32_t *)(arg1 + 0x25bc) = 0;
-  *(uint32_t *)(arg1 + 0x25c0) = 0x3f800000;
-  *(uint32_t *)(arg1 + 0x25c4) = 0;
-  *(uint32_t *)(arg1 + 0x25c8) = 0;
-  *(uint32_t *)(arg1 + 0x25cc) = 0;
-  *(uint32_t *)(arg1 + 0x25d0) = 0x3f800000;
-  *(uint32_t *)(arg1 + 0x25d4) = 0;
-  uPtr4 = (uint32_t *)(arg1 + 0x25b0);
-  uPtr5 = (uint32_t *)(arg1 + 0x70);
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(task + 0x6c),1);
+  world = Game_GetWorld(task,(uint32_t *)(task + 0x2598),(float)(radius * (long double)floatValue1));
+  DynCube_Add(world);
+  *(uint32_t *)(task + 0x25b0) = 0x3f800000;
+  *(uint32_t *)(task + 0x25b4) = 0;
+  *(uint32_t *)(task + 0x25b8) = 0;
+  *(uint32_t *)(task + 0x25bc) = 0;
+  *(uint32_t *)(task + 0x25c0) = 0x3f800000;
+  *(uint32_t *)(task + 0x25c4) = 0;
+  *(uint32_t *)(task + 0x25c8) = 0;
+  *(uint32_t *)(task + 0x25cc) = 0;
+  *(uint32_t *)(task + 0x25d0) = 0x3f800000;
+  *(uint32_t *)(task + 0x25d4) = 0;
+  uintPtr4 = (uint32_t *)(task + 0x25b0);
+  uintPtr5 = (uint32_t *)(task + 0x70);
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  *(uint32_t *)(uintptr_t)(int64_t)((arg1 + 0x25e8)) = 0x43b40000;
-  *(uint32_t *)(arg1 + 0x25ec) = 0x43b40000;
-  *(uint32_t *)(arg1 + 0x25f0) = 0x41200000;
-  *(uint8_t *)(arg1 + 0x25d8) = 0;
-  *(uint32_t *)(arg1 + 0x2694) = 1;
-  VarString_Init(arg1 + 0x25f4);
-  VarString_Init(arg1 + 0x2644);
-  *(uint8_t *)(arg1 + 0x2698) = 0;
-  return;
+  *(uint32_t *)(uintptr_t)(int64_t)((task + 0x25e8)) = 0x43b40000;
+  *(uint32_t *)(task + 0x25ec) = 0x43b40000;
+  *(uint32_t *)(task + 0x25f0) = 0x41200000;
+  *(uint8_t *)(task + 0x25d8) = 0;
+  *(uint32_t *)(task + 0x2694) = 1;
+  VarString_Init(task + 0x25f4);
+  VarString_Init(task + 0x2644);
+  *(uint8_t *)(task + 0x2698) = 0;
+  return 0;
 }

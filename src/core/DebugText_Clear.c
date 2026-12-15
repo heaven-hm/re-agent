@@ -20,5 +20,5 @@ uint32_t DebugText_Clear(void)
   if (globalData_00a5ea75 != '\0') {
     TextWin_Clear(globalData_00a5ebd0);
   }
-  return;
+  return 0;
 }

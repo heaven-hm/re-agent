@@ -3,7 +3,7 @@
  *
  * Name      : AnimData_Parse
  * Module    : anim
- * Signature : uint32_t AnimData_Parse(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t AnimData_Parse(int32_t task, int32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "anim.h"
 
-uint32_t AnimData_Parse(int32_t arg1, int32_t *arg2)
+uint32_t AnimData_Parse(int32_t task, int32_t * message)
 {
-  char cVal1;
-  int32_t iVal2;
-  float * fPtr3;
-  int32_t iVal4;
-  int32_t iVal5;
-  long double fVal6;
-  int32_t stackI_8;
+  char argInt;
+  int32_t argInt2;
+  float * floatPtr3;
+  int32_t intValue4;
+  int32_t intValue5;
+  long double argReal;
+  int32_t stackInt_8;
 
-  iVal5 = *arg2 + 1;
-  iVal2 = Script_GetArgInt(arg2[1],*arg2);
-  iVal4 = 0;
-  *(int32_t *)(arg1 + 0x20150) = iVal2;
-  if (0 < iVal2) {
-    fPtr3 = (float *)(arg1 + 0xf8);
+  intValue5 = *message + 1;
+  argInt2 = Script_GetArgInt(message[1],*message);
+  intValue4 = 0;
+  *(int32_t *)(task + 0x20150) = argInt2;
+  if (0 < argInt2) {
+    floatPtr3 = (float *)(task + 0xf8);
     do {
-      cVal1 = Script_GetArgInt(arg2[1],iVal5);
-      *(char *)(fPtr3 + -1) = cVal1;
-      if (cVal1 == ' ') {
-        fVal6 = (long double)Script_GetArgReal(arg2[1],iVal5 + 1);
-        stackI_8 = (int32_t)(int64_t)ROUND(fVal6);
-        fVal6 = (long double)stackI_8;
+      argInt = Script_GetArgInt(message[1],intValue5);
+      *(char *)(floatPtr3 + -1) = argInt;
+      if (argInt == ' ') {
+        argReal = (long double)Script_GetArgReal(message[1],intValue5 + 1);
+        stackInt_8 = (int32_t)(int64_t)ROUND(argReal);
+        argReal = (long double)stackInt_8;
       }
       else {
-        fVal6 = (long double)Script_GetArgReal(arg2[1],iVal5 + 1);
+        argReal = (long double)Script_GetArgReal(message[1],intValue5 + 1);
       }
-      iVal5 = iVal5 + 2;
-      iVal4 = iVal4 + 1;
-      *fPtr3 = (float)fVal6;
-      fPtr3 = fPtr3 + 2;
-    } while (iVal4 < *(int32_t *)(arg1 + 0x20150));
+      intValue5 = intValue5 + 2;
+      intValue4 = intValue4 + 1;
+      *floatPtr3 = (float)argReal;
+      floatPtr3 = floatPtr3 + 2;
+    } while (intValue4 < *(int32_t *)(task + 0x20150));
   }
-  *arg2 = iVal5;
-  return;
+  *message = intValue5;
+  return 0;
 }

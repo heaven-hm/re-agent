@@ -3,7 +3,7 @@
  *
  * Name      : GraphNode_ParamsChanged
  * Module    : graphnode
- * Signature : uint32_t GraphNode_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t GraphNode_ParamsChanged(int32_t num)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "graphnode.h"
 
-uint32_t GraphNode_ParamsChanged(int32_t arg1)
+uint32_t GraphNode_ParamsChanged(int32_t num)
 {
-  uint32_t uVal1;
+  uint32_t node;
 
-  uVal1 = Graph_GetNode(*(uint32_t *)(arg1 + 0x14),*(uint32_t *)(arg1 + 0x38));
-  Task_Nothing(arg1,uVal1);
-  return;
+  node = Graph_GetNode(*(uint32_t *)(num + 0x14),*(uint32_t *)(num + 0x38));
+  Task_Nothing(num,node);
+  return 0;
 }

@@ -18,5 +18,5 @@
 uint32_t CameraBase_Delete(void)
 {
   _globalData_00a758b8 = 0;
-  return;
+  return 0;
 }

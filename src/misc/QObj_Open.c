@@ -17,14 +17,14 @@
 
 uint32_t QObj_Open(void)
 {
-  uint32_t uVal1;
+  uint32_t rootType;
 
   TaskEvent_Set(0,4);
   TaskEvent_Set(0,5);
   TaskEvent_Set(0,6);
   TaskEvent_Set(0,7);
-  globalData_0054863a = QTask_UnableToAllocateEven(0);
-  uVal1 = Task_GetRootType(0,0);
-  globalData_00548638 = TaskType_New(&globalData_0054863c,0x50,uVal1);
-  return;
+  globalData_0054863a = TaskEvent_Alloc(0);
+  rootType = Task_GetRootType(0,0);
+  globalData_00548638 = TaskType_New(&globalData_0054863c,0x50,rootType);
+  return 0;
 }

@@ -17,17 +17,17 @@
 
 uint32_t Game_FreeTextures(void)
 {
-  int32_t iVal1;
-  uint8_t * uPtr2;
+  int32_t intValue1;
+  uint8_t * uintPtr2;
 
-  iVal1 = 0;
+  intValue1 = 0;
   if (0 < globalData_0057bab4) {
-    uPtr2 = &globalData_0057b600;
+    uintPtr2 = &globalData_0057b600;
     do {
-      Texture_Free(uPtr2);
-      iVal1 = iVal1 + 1;
-      uPtr2 = uPtr2 + 0x3c;
-    } while (iVal1 < globalData_0057bab4);
+      Texture_Free(uintPtr2);
+      intValue1 = intValue1 + 1;
+      uintPtr2 = uintPtr2 + 0x3c;
+    } while (intValue1 < globalData_0057bab4);
   }
-  return;
+  return 0;
 }

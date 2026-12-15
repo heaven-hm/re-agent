@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponReleaseRun
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponReleaseRun(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_WeaponReleaseRun(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponReleaseRun(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_WeaponReleaseRun(int32_t stateMachine, int32_t human)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint8_t stackArr_8 [4];
-  int32_t stackI_4;
+  int32_t intValue1;
+  uint32_t get;
+  int32_t type;
+  uint8_t stackBytes_8 [4];
+  int32_t stackInt_4;
 
-  iVal1 = *(int32_t *)(arg2 + 0x4ec);
-  uVal2 = WeaponSlots_Get(arg2 + 0x4c4,0);
-  iVal3 = Weapon_GetType(uVal2);
-  *(int32_t *)(uintptr_t)(int64_t)((arg2 + 0x4e0)) = *(int32_t *)(uintptr_t)(int64_t)((arg2 + 0x4e0)) + 1;
-  if (*(int32_t *)(iVal1 + 0x20c) == 3) {
-    *(uint8_t *)(arg2 + 0x4d1) = 1;
-    if (*(int32_t *)(uintptr_t)(int64_t)((arg2 + 0x4e4)) != 0) {
-      Sound_Stop(*(int32_t *)(uintptr_t)(int64_t)((arg2 + 0x4e4)));
-      *(uint32_t *)(uintptr_t)(int64_t)((arg2 + 0x4e4)) = 0;
+  intValue1 = *(int32_t *)(human + 0x4ec);
+  get = WeaponSlots_Get(human + 0x4c4,0);
+  type = Weapon_GetType(get);
+  *(int32_t *)(uintptr_t)(int64_t)((human + 0x4e0)) = *(int32_t *)(uintptr_t)(int64_t)((human + 0x4e0)) + 1;
+  if (*(int32_t *)(intValue1 + 0x20c) == 3) {
+    *(uint8_t *)(human + 0x4d1) = 1;
+    if (*(int32_t *)(uintptr_t)(int64_t)((human + 0x4e4)) != 0) {
+      Sound_Stop(*(int32_t *)(uintptr_t)(int64_t)((human + 0x4e4)));
+      *(uint32_t *)(uintptr_t)(int64_t)((human + 0x4e4)) = 0;
     }
   }
-  if ((*(uint8_t *)(arg1 + 8) & 1) != 0) {
-    Anim_Play(iVal1 + 0x68,0,*(uint32_t *)(iVal3 + 0x67c),0,0);
-    HumanView_SetWeaponAngles(*(uint32_t *)(arg2 + 0x4ec),0xbf1c61aa,0xbeb2b8c3);
-    HumanView_SetWeaponTarget(*(uint32_t *)(arg2 + 0x4ec),0,0,0x3d6e4bae,0x3d082b3f);
-    Weapon_GetAmmo(uVal2,stackArr_8);
-    if ((stackI_4 == 0) && (globalData_0056e214 == '\0')) {
-      HumanPlayer_CycleWeapon(arg2,1);
-      *(CodePointer **)(arg1 + 0x14) = HumanPlayer_WeaponLowerRun;
-      return;
+  if ((*(uint8_t *)(stateMachine + 8) & 1) != 0) {
+    Anim_Play(intValue1 + 0x68,0,*(uint32_t *)(type + 0x67c),0,0);
+    HumanView_SetWeaponAngles(*(uint32_t *)(human + 0x4ec),0xbf1c61aa,0xbeb2b8c3);
+    HumanView_SetWeaponTarget(*(uint32_t *)(human + 0x4ec),0,0,0x3d6e4bae,0x3d082b3f);
+    Weapon_GetAmmo(get,stackBytes_8);
+    if ((stackInt_4 == 0) && (globalData_0056e214 == '\0')) {
+      HumanPlayer_CycleWeapon(human,1);
+      *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponLowerRun;
+      return 0;
     }
-    Weapon_UseAmmo(uVal2,globalData_0056e214);
-    *(CodePointer **)(arg1 + 0x14) = HumanPlayer_WeaponRecoverRun;
+    Weapon_UseAmmo(get,globalData_0056e214);
+    *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponRecoverRun;
   }
-  return;
+  return 0;
 }

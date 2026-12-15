@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponMedipackRun
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponMedipackRun(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_WeaponMedipackRun(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,57 +15,57 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponMedipackRun(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_WeaponMedipackRun(int32_t stateMachine, int32_t human)
 {
-  int32_t iVal1;
-  float * fPtr2;
-  float fVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  int32_t iVal6;
-  int32_t iVal7;
-  uint32_t stackU_8;
+  int32_t intValue1;
+  float * floatPtr2;
+  float floatValue3;
+  uint32_t get;
+  int32_t type;
+  int32_t type2;
+  int32_t type3;
+  uint32_t stackUint_8;
 
-  iVal1 = *(int32_t *)(arg2 + 0x4ec);
-  iVal7 = arg2 + 0x4c4;
-  uVal4 = WeaponSlots_Get(iVal7,0);
-  iVal5 = Weapon_GetType(uVal4);
-  if (*(float *)(arg2 + 0x1c8) == 0.0) {
-    uVal4 = WeaponSlots_Get(iVal7,0);
-    iVal6 = Weapon_GetType(uVal4);
-    Anim_Play(iVal1 + 0x68,0,*(uint32_t *)(iVal6 + 0x68c),0,0);
-    *(CodePointer **)(arg1 + 0x14) = HumanPlayer_WeaponWaitRun;
+  intValue1 = *(int32_t *)(human + 0x4ec);
+  type3 = human + 0x4c4;
+  get = WeaponSlots_Get(type3,0);
+  type = Weapon_GetType(get);
+  if (*(float *)(human + 0x1c8) == 0.0) {
+    get = WeaponSlots_Get(type3,0);
+    type2 = Weapon_GetType(get);
+    Anim_Play(intValue1 + 0x68,0,*(uint32_t *)(type2 + 0x68c),0,0);
+    *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponWaitRun;
   }
-  if (*(int32_t *)(arg2 + 0xd6c) == 0) {
-    uVal4 = Script_EvalConst(string_AMMO_ID_MEDIPACK_00538e2c);
-    iVal6 = AmmoList_Find(arg2 + 0x340,uVal4);
-    if (iVal6 != 0) {
-      if ((*(int32_t *)(iVal6 + 4) == 0) || (*(float *)(arg2 + 0x254) == 0.0)) {
-        uVal4 = WeaponSlots_Get(iVal7,0);
-        iVal7 = Weapon_GetType(uVal4);
-        Anim_Play(iVal1 + 0x68,0,*(uint32_t *)(iVal7 + 0x68c),0,0);
-        *(CodePointer **)(arg1 + 0x14) = HumanPlayer_WeaponWaitRun;
-        return;
+  if (*(int32_t *)(human + 0xd6c) == 0) {
+    get = Script_EvalConst(string_AMMO_ID_MEDIPACK_00538e2c);
+    type2 = AmmoList_Find(human + 0x340,get);
+    if (type2 != 0) {
+      if ((*(int32_t *)(type2 + 4) == 0) || (*(float *)(human + 0x254) == 0.0)) {
+        get = WeaponSlots_Get(type3,0);
+        type3 = Weapon_GetType(get);
+        Anim_Play(intValue1 + 0x68,0,*(uint32_t *)(type3 + 0x68c),0,0);
+        *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponWaitRun;
+        return 0;
       }
-      fPtr2 = *(float **)(uintptr_t)(int64_t)((iVal5 + 0x6e4));
-      *(int32_t *)(iVal6 + 4) = *(int32_t *)(iVal6 + 4) + -1;
-      fVal3 = *(float *)(arg2 + 0x254) - *(float *)(arg2 + 600) * *fPtr2;
-      *(float *)(arg2 + 0x254) = fVal3;
-      if (0.0 <= fVal3) {
-        if (*(float *)(arg2 + 600) < fVal3) {
-          *(uint32_t *)(arg2 + 0x254) = *(uint32_t *)(arg2 + 600);
+      floatPtr2 = *(float **)(uintptr_t)(int64_t)((type + 0x6e4));
+      *(int32_t *)(type2 + 4) = *(int32_t *)(type2 + 4) + -1;
+      floatValue3 = *(float *)(human + 0x254) - *(float *)(human + 600) * *floatPtr2;
+      *(float *)(human + 0x254) = floatValue3;
+      if (0.0 <= floatValue3) {
+        if (*(float *)(human + 600) < floatValue3) {
+          *(uint32_t *)(human + 0x254) = *(uint32_t *)(human + 600);
         }
       }
       else {
-        *(uint32_t *)(arg2 + 0x254) = 0;
+        *(uint32_t *)(human + 0x254) = 0;
       }
-      stackU_8 = (uint32_t)(int64_t)ROUND((60.0 / (double)*(int32_t *)(iVal5 + 0x644)) * 30.0);
-      *(uint32_t *)(arg2 + 0xd6c) = stackU_8;
-      return;
+      stackUint_8 = (uint32_t)(int64_t)ROUND((60.0 / (double)*(int32_t *)(type + 0x644)) * 30.0);
+      *(uint32_t *)(human + 0xd6c) = stackUint_8;
+      return 0;
     }
   }
   else {
-    *(int32_t *)(arg2 + 0xd6c) = *(int32_t *)(arg2 + 0xd6c) + -1;
+    *(int32_t *)(human + 0xd6c) = *(int32_t *)(human + 0xd6c) + -1;
   }
-  return;
+  return 0;
 }

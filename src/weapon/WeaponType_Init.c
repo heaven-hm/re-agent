@@ -17,13 +17,13 @@
 
 uint32_t WeaponType_Init(void)
 {
-  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391ac))){(const void *)&(globalData_005391ac)}), 0, QTask_UnableToAllocateEven(0));
-  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391ac))){(const void *)&(globalData_005391ac)}), 1, QTask_UnableToAllocateEven(0));
-  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391ac))){(const void *)&(globalData_005391ac)}), 2, QTask_UnableToAllocateEven(0));
-  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391ac))){(const void *)&(globalData_005391ac)}), 3, QTask_UnableToAllocateEven(0));
-  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391b0))){(const void *)&(globalData_005391b0)}), 0, QTask_UnableToAllocateEven(0));
-  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391b0))){(const void *)&(globalData_005391b0)}), 1, QTask_UnableToAllocateEven(0));
-  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391b0))){(const void *)&(globalData_005391b0)}), 2, QTask_UnableToAllocateEven(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391ac))){(const void *)&(globalData_005391ac)}), 0, TaskEvent_Alloc(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391ac))){(const void *)&(globalData_005391ac)}), 1, TaskEvent_Alloc(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391ac))){(const void *)&(globalData_005391ac)}), 2, TaskEvent_Alloc(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391ac))){(const void *)&(globalData_005391ac)}), 3, TaskEvent_Alloc(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391b0))){(const void *)&(globalData_005391b0)}), 0, TaskEvent_Alloc(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391b0))){(const void *)&(globalData_005391b0)}), 1, TaskEvent_Alloc(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391b0))){(const void *)&(globalData_005391b0)}), 2, TaskEvent_Alloc(0));
   Script_RegisterFunction(string_DefineWeaponType_005393bc,DefineWeaponType,0,0xffffffff);
   Script_RegisterConstant(string_WEAPONTYPE_GUN_005393ac,0);
   Script_RegisterConstant(string_WEAPONTYPE_PISTOL_00539398,1);
@@ -49,5 +49,5 @@ uint32_t WeaponType_Init(void)
   ParamEnum_AddConstants(&globalData_0056e218,string_AMMODISPLAYTYPE_00539218);
   ParamEnum_Init(&globalData_0056e228);
   ParamEnum_AddConstants(&globalData_0056e228,string_WEAPON_ID_00539208);
-  return;
+  return 0;
 }

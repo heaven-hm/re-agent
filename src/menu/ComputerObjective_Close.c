@@ -19,5 +19,5 @@ uint32_t ComputerObjective_Close(void)
 {
   TaskType_Free(globalData_005bdc70);
   QTaskList_Free(globalData_005bdc6c);
-  return;
+  return 0;
 }

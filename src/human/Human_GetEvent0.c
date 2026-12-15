@@ -18,7 +18,7 @@
 uint32_t Human_GetEvent0(void)
 {
   if (globalData_0053f314 == -1) {
-    globalData_0053f314 = QTask_UnableToAllocateEven(0);
+    globalData_0053f314 = TaskEvent_Alloc(0);
   }
-  return;
+  return 0;
 }

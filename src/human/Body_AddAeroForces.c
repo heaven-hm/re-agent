@@ -3,7 +3,7 @@
  *
  * Name      : Body_AddAeroForces
  * Module    : human
- * Signature : uint32_t Body_AddAeroForces(int32_t arg1, int32_t arg2, double arg3, uint32_t arg4, float *arg5, float *arg6)
+ * Signature : uint32_t Body_AddAeroForces(int32_t parts, int32_t count, double itemIndex, uint32_t body, float * matrix, float * vector)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "human.h"
 
-uint32_t Body_AddAeroForces(int32_t arg1, int32_t arg2, double arg3, uint32_t arg4, float *arg5, float *arg6)
+uint32_t Body_AddAeroForces(int32_t parts, int32_t count, double itemIndex, uint32_t body, float * matrix, float * vector)
 {
-  float fVal1;
-  float * fPtr2;
-  long double fVal3;
-  float local_3c;
-  float local_38;
-  float local_34;
-  float local_30;
-  float local_2c;
-  float local_28;
-  float local_24;
-  float local_20;
-  float local_1c;
-  float local_18;
-  float local_14;
-  float local_10;
-  float local_c;
-  float local_8;
-  float local_4;
+  float floatValue1;
+  float * floatPtr2;
+  long double floatValue3;
+  float localVar_3c;
+  float localVar_38;
+  float localVar_34;
+  float localVar_30;
+  float localVar_2c;
+  float localVar_28;
+  float localVar_24;
+  float localVar_20;
+  float localVar_1c;
+  float localVar_18;
+  float localVar_14;
+  float localVar_10;
+  float localVar_c;
+  float localVar_8;
+  float localVar_4;
 
-  local_3c = *arg5 * *arg6 + arg5[3] * arg6[1] + arg5[6] * arg6[2];
-  local_38 = arg5[4] * arg6[1] + arg5[1] * *arg6 + arg5[7] * arg6[2];
-  local_34 = arg5[5] * arg6[1] + arg5[2] * *arg6 + arg5[8] * arg6[2];
-  local_24 = local_3c;
-  local_20 = local_38;
-  local_1c = local_34;
-  fVal3 = (long double)Vec3_FastLength(&local_3c);
-  fVal1 = (float)(fVal3 * fVal3 * (long double)arg3);
-  if (0.0 < fVal1) {
-    local_1c = local_34;
-    local_24 = local_3c;
-    local_20 = local_38;
-    if (((local_3c != 0.0) || (local_38 != 0.0)) || (local_34 != 0.0)) {
-      local_1c = 1.0 / SQRT(local_34 * local_34 + local_38 * local_38 + local_3c * local_3c);
-      local_24 = local_3c * local_1c;
-      local_20 = local_38 * local_1c;
-      local_1c = local_34 * local_1c;
+  localVar_3c = *matrix * *vector + matrix[3] * vector[1] + matrix[6] * vector[2];
+  localVar_38 = matrix[4] * vector[1] + matrix[1] * *vector + matrix[7] * vector[2];
+  localVar_34 = matrix[5] * vector[1] + matrix[2] * *vector + matrix[8] * vector[2];
+  localVar_24 = localVar_3c;
+  localVar_20 = localVar_38;
+  localVar_1c = localVar_34;
+  floatValue3 = (long double)Vec3_FastLength(&localVar_3c);
+  floatValue1 = (float)(floatValue3 * floatValue3 * (long double)itemIndex);
+  if (0.0 < floatValue1) {
+    localVar_1c = localVar_34;
+    localVar_24 = localVar_3c;
+    localVar_20 = localVar_38;
+    if (((localVar_3c != 0.0) || (localVar_38 != 0.0)) || (localVar_34 != 0.0)) {
+      localVar_1c = 1.0 / SQRT(localVar_34 * localVar_34 + localVar_38 * localVar_38 + localVar_3c * localVar_3c);
+      localVar_24 = localVar_3c * localVar_1c;
+      localVar_20 = localVar_38 * localVar_1c;
+      localVar_1c = localVar_34 * localVar_1c;
     }
-    if (0 < arg2) {
-      fPtr2 = (float *)(arg1 + 0xc);
+    if (0 < count) {
+      floatPtr2 = (float *)(parts + 0xc);
       do {
-        if (0.0 < fPtr2[-3]) {
-          local_c = fPtr2[1];
-          local_8 = fPtr2[2];
-          local_4 = fPtr2[3];
-          local_28 = (local_24 * fPtr2[-2] + local_1c * *fPtr2 + local_20 * fPtr2[-1]) *
-                     fPtr2[-3] * fVal1;
-          local_30 = fPtr2[-2] * local_28;
-          local_2c = fPtr2[-1] * local_28;
-          local_28 = *fPtr2 * local_28;
-          local_18 = local_30;
-          local_14 = local_2c;
-          local_10 = local_28;
-          Body_AddForce(arg4,&local_18);
+        if (0.0 < floatPtr2[-3]) {
+          localVar_c = floatPtr2[1];
+          localVar_8 = floatPtr2[2];
+          localVar_4 = floatPtr2[3];
+          localVar_28 = (localVar_24 * floatPtr2[-2] + localVar_1c * *floatPtr2 + localVar_20 * floatPtr2[-1]) *
+                     floatPtr2[-3] * floatValue1;
+          localVar_30 = floatPtr2[-2] * localVar_28;
+          localVar_2c = floatPtr2[-1] * localVar_28;
+          localVar_28 = *floatPtr2 * localVar_28;
+          localVar_18 = localVar_30;
+          localVar_14 = localVar_2c;
+          localVar_10 = localVar_28;
+          Body_AddForce(body,&localVar_18);
         }
-        fPtr2 = fPtr2 + 7;
-        arg2 = arg2 + -1;
-      } while (arg2 != 0);
+        floatPtr2 = floatPtr2 + 7;
+        count = count + -1;
+      } while (count != 0);
     }
   }
-  return;
+  return 0;
 }

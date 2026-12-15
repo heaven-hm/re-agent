@@ -3,7 +3,7 @@
  *
  * Name      : SplineMesh_GetVerts
  * Module    : anim
- * Signature : float * SplineMesh_GetVerts(int32_t arg1, int32_t arg2, int32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t *arg6)
+ * Signature : float * SplineMesh_GetVerts(int32_t object, int32_t model, int32_t part, uint32_t unused3, uint32_t unused4, uint32_t * count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,128 +15,128 @@
  */
 #include "anim.h"
 
-float * SplineMesh_GetVerts(int32_t arg1, int32_t arg2, int32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t *arg6)
+float * SplineMesh_GetVerts(int32_t object, int32_t model, int32_t part, uint32_t unused3, uint32_t unused4, uint32_t * count)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
-  float fVal8;
-  float fVal9;
-  float fVal10;
-  float fVal11;
-  float fVal12;
-  float fVal13;
-  float fVal14;
-  float fVal15;
-  float fVal16;
-  float fVal17;
-  float fVal18;
-  int32_t iVal19;
-  float * fPtr20;
-  float * fPtr21;
-  float * fPtr22;
-  int32_t iVal23;
-  int32_t local_20;
+  int32_t entryOffset;
+  int32_t entryOffset2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
+  float floatValue8;
+  float floatValue9;
+  float floatValue10;
+  float floatValue11;
+  float floatValue12;
+  float floatValue13;
+  float floatValue14;
+  float floatValue15;
+  float floatValue16;
+  float floatValue17;
+  float floatValue18;
+  int32_t intValue19;
+  float * floatPtr20;
+  float * floatPtr21;
+  float * floatPtr22;
+  int32_t entryOffset3;
+  int32_t localVar_20;
 
-  iVal19 = arg1;
-  fPtr21 = (float *)&globalData_00b46d40;
-  iVal23 = *(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0x6c) + arg2 * 4) + 0xc) + 0xc)
-                   + 0x2c) + arg3 * 0x20;
-  fPtr20 = *(float **)(iVal23 + 0x14);
-  if (*(char *)(arg1 + 0x5b4) == '\0') {
-    if (*(char *)(arg1 + 0x5b5) == '\0') {
-      fVal3 = *(float *)(arg1 + 0xfc);
+  intValue19 = object;
+  floatPtr21 = (float *)&globalData_00b46d40;
+  entryOffset3 = *(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(object + 0x6c) + model * 4) + 0xc) + 0xc)
+                   + 0x2c) + part * 0x20;
+  floatPtr20 = *(float **)(entryOffset3 + 0x14);
+  if (*(char *)(object + 0x5b4) == '\0') {
+    if (*(char *)(object + 0x5b5) == '\0') {
+      floatValue3 = *(float *)(object + 0xfc);
     }
     else {
-      fVal3 = *(float *)(arg1 + 0x100);
+      floatValue3 = *(float *)(object + 0x100);
     }
-    fVal4 = (float)*(int32_t *)(arg1 + 0x59c) *
-            (1.0 / (*(float *)(arg1 + 0x100) - *(float *)(arg1 + 0xfc)));
-    if (*(char *)(arg1 + 0x5b5) != '\0') {
-      fVal4 = -fVal4;
+    floatValue4 = (float)*(int32_t *)(object + 0x59c) *
+            (1.0 / (*(float *)(object + 0x100) - *(float *)(object + 0xfc)));
+    if (*(char *)(object + 0x5b5) != '\0') {
+      floatValue4 = -floatValue4;
     }
-    arg2 = 0;
-    fPtr22 = fPtr21;
-    if (0 < *(int32_t *)(iVal23 + 4)) {
+    model = 0;
+    floatPtr22 = floatPtr21;
+    if (0 < *(int32_t *)(entryOffset3 + 4)) {
       do {
-        fVal5 = (-fVal3 + *fPtr20) * fVal4;
-        local_20 = (int32_t)(int64_t)ROUND(fVal5);
-        arg1 = local_20;
-        if (local_20 == *(int32_t *)(iVal19 + 0x59c)) {
-          arg1 = local_20 + -1;
+        floatValue5 = (-floatValue3 + *floatPtr20) * floatValue4;
+        localVar_20 = (int32_t)(int64_t)ROUND(floatValue5);
+        object = localVar_20;
+        if (localVar_20 == *(int32_t *)(intValue19 + 0x59c)) {
+          object = localVar_20 + -1;
         }
-        fVal5 = fVal5 - (float)arg1;
-        if (0.0 <= fVal5) {
-          if (1.0 < fVal5) {
-            fVal5 = 1.0;
+        floatValue5 = floatValue5 - (float)object;
+        if (0.0 <= floatValue5) {
+          if (1.0 < floatValue5) {
+            floatValue5 = 1.0;
           }
         }
         else {
-          fVal5 = 0.0;
+          floatValue5 = 0.0;
         }
-        iVal1 = iVal19 + arg1 * 0x28;
-        iVal2 = iVal19 + arg1 * 0xc;
-        fPtr21 = fPtr22 + 3;
-        fVal16 = *(float *)(iVal19 + 0x204 + arg1 * 0x28) * fPtr20[1] +
-                 *(float *)(iVal19 + 0x208 + arg1 * 0x28) * fPtr20[2] +
-                 *(float *)(iVal2 + 0x104);
-        fVal17 = *(float *)(iVal1 + 0x210) * fPtr20[1] + *(float *)(iVal1 + 0x214) * fPtr20[2] +
-                 *(float *)(iVal19 + (arg1 * 3 + 0x42) * 4);
-        fVal18 = *(float *)(iVal1 + 0x21c) * fPtr20[1] + *(float *)(iVal1 + 0x220) * fPtr20[2] +
-                 *(float *)(iVal2 + 0x10c);
-        fVal6 = *(float *)(iVal1 + 0x23c);
-        fVal7 = fPtr20[2];
-        fVal8 = *(float *)(iVal1 + 0x238);
-        fVal9 = fPtr20[1];
-        fVal10 = *(float *)(iVal1 + 0x248);
-        fVal11 = fPtr20[2];
-        fVal12 = *(float *)(iVal1 + 0x244);
-        fVal13 = fPtr20[1];
-        fVal14 = *(float *)(iVal19 + (arg1 * 3 + 0x45) * 4);
-        arg2 = arg2 + 1;
-        fVal15 = *(float *)(iVal2 + 0x118);
-        *fPtr22 = ((*(float *)(iVal1 + 0x22c) * fPtr20[1] + *(float *)(iVal1 + 0x230) * fPtr20[2]
-                    + *(float *)(iVal2 + 0x110)) - fVal16) * fVal5 + fVal16;
-        fPtr22[1] = ((fVal8 * fVal9 + fVal6 * fVal7 + fVal14) - fVal17) * fVal5 + fVal17;
-        fPtr22[2] = ((fVal12 * fVal13 + fVal10 * fVal11 + fVal15) - fVal18) * fVal5 + fVal18;
-        fPtr20 = fPtr20 + 4;
-        fPtr22 = fPtr21;
-      } while (arg2 < *(int32_t *)(iVal23 + 4));
+        entryOffset = intValue19 + object * 0x28;
+        entryOffset2 = intValue19 + object * 0xc;
+        floatPtr21 = floatPtr22 + 3;
+        floatValue16 = *(float *)(intValue19 + 0x204 + object * 0x28) * floatPtr20[1] +
+                 *(float *)(intValue19 + 0x208 + object * 0x28) * floatPtr20[2] +
+                 *(float *)(entryOffset2 + 0x104);
+        floatValue17 = *(float *)(entryOffset + 0x210) * floatPtr20[1] + *(float *)(entryOffset + 0x214) * floatPtr20[2] +
+                 *(float *)(intValue19 + (object * 3 + 0x42) * 4);
+        floatValue18 = *(float *)(entryOffset + 0x21c) * floatPtr20[1] + *(float *)(entryOffset + 0x220) * floatPtr20[2] +
+                 *(float *)(entryOffset2 + 0x10c);
+        floatValue6 = *(float *)(entryOffset + 0x23c);
+        floatValue7 = floatPtr20[2];
+        floatValue8 = *(float *)(entryOffset + 0x238);
+        floatValue9 = floatPtr20[1];
+        floatValue10 = *(float *)(entryOffset + 0x248);
+        floatValue11 = floatPtr20[2];
+        floatValue12 = *(float *)(entryOffset + 0x244);
+        floatValue13 = floatPtr20[1];
+        floatValue14 = *(float *)(intValue19 + (object * 3 + 0x45) * 4);
+        model = model + 1;
+        floatValue15 = *(float *)(entryOffset2 + 0x118);
+        *floatPtr22 = ((*(float *)(entryOffset + 0x22c) * floatPtr20[1] + *(float *)(entryOffset + 0x230) * floatPtr20[2]
+                    + *(float *)(entryOffset2 + 0x110)) - floatValue16) * floatValue5 + floatValue16;
+        floatPtr22[1] = ((floatValue8 * floatValue9 + floatValue6 * floatValue7 + floatValue14) - floatValue17) * floatValue5 + floatValue17;
+        floatPtr22[2] = ((floatValue12 * floatValue13 + floatValue10 * floatValue11 + floatValue15) - floatValue18) * floatValue5 + floatValue18;
+        floatPtr20 = floatPtr20 + 4;
+        floatPtr22 = floatPtr21;
+      } while (model < *(int32_t *)(entryOffset3 + 4));
     }
   }
   else {
-    fVal3 = *(float *)(arg1 + 0xfc);
-    fVal4 = *(float *)(arg1 + 0x100);
-    iVal19 = 0;
-    fPtr22 = fPtr21;
-    if (0 < *(int32_t *)(iVal23 + 4)) {
+    floatValue3 = *(float *)(object + 0xfc);
+    floatValue4 = *(float *)(object + 0x100);
+    intValue19 = 0;
+    floatPtr22 = floatPtr21;
+    if (0 < *(int32_t *)(entryOffset3 + 4)) {
       do {
-        fVal13 = *fPtr20 - (fVal3 + fVal4) * 0.5;
-        fVal5 = fPtr20[1];
-        fVal6 = fPtr20[2];
-        iVal19 = iVal19 + 1;
-        fPtr20 = fPtr20 + 4;
-        fPtr21 = fPtr22 + 3;
-        fVal7 = *(float *)(arg1 + 0x7c);
-        fVal8 = *(float *)(arg1 + 0x84);
-        fVal9 = *(float *)(arg1 + 0x80);
-        fVal10 = *(float *)(arg1 + 0x88);
-        fVal11 = *(float *)(arg1 + 0x90);
-        fVal12 = *(float *)(arg1 + 0x8c);
-        *fPtr22 = fVal5 * *(float *)(arg1 + 0x74) +
-                   fVal6 * *(float *)(arg1 + 0x78) + fVal13 * *(float *)(arg1 + 0x70);
-        fPtr22[1] = fVal5 * fVal9 + fVal6 * fVal8 + fVal13 * fVal7;
-        fPtr22[2] = fVal5 * fVal12 + fVal6 * fVal11 + fVal13 * fVal10;
-        fPtr22 = fPtr21;
-      } while (iVal19 < *(int32_t *)(iVal23 + 4));
+        floatValue13 = *floatPtr20 - (floatValue3 + floatValue4) * 0.5;
+        floatValue5 = floatPtr20[1];
+        floatValue6 = floatPtr20[2];
+        intValue19 = intValue19 + 1;
+        floatPtr20 = floatPtr20 + 4;
+        floatPtr21 = floatPtr22 + 3;
+        floatValue7 = *(float *)(object + 0x7c);
+        floatValue8 = *(float *)(object + 0x84);
+        floatValue9 = *(float *)(object + 0x80);
+        floatValue10 = *(float *)(object + 0x88);
+        floatValue11 = *(float *)(object + 0x90);
+        floatValue12 = *(float *)(object + 0x8c);
+        *floatPtr22 = floatValue5 * *(float *)(object + 0x74) +
+                   floatValue6 * *(float *)(object + 0x78) + floatValue13 * *(float *)(object + 0x70);
+        floatPtr22[1] = floatValue5 * floatValue9 + floatValue6 * floatValue8 + floatValue13 * floatValue7;
+        floatPtr22[2] = floatValue5 * floatValue12 + floatValue6 * floatValue11 + floatValue13 * floatValue10;
+        floatPtr22 = floatPtr21;
+      } while (intValue19 < *(int32_t *)(entryOffset3 + 4));
     }
   }
-  if (arg6 != (uint32_t *)0x0) {
-    *arg6 = *(uint32_t *)(iVal23 + 4);
+  if (count != (uint32_t *)0x0) {
+    *count = *(uint32_t *)(entryOffset3 + 4);
   }
-  return fPtr21 + *(int32_t *)(iVal23 + 4) * -3;
+  return floatPtr21 + *(int32_t *)(entryOffset3 + 4) * -3;
 }

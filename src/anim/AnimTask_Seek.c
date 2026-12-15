@@ -3,7 +3,7 @@
  *
  * Name      : AnimTask_Seek
  * Module    : anim
- * Signature : uint32_t AnimTask_Seek(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t AnimTask_Seek(int32_t task, int32_t tick)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "anim.h"
 
-uint32_t AnimTask_Seek(int32_t arg1, int32_t arg2)
+uint32_t AnimTask_Seek(int32_t task, int32_t tick)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
-  if ((arg2 == 0) || (arg2 < *(int32_t *)(arg1 + 0x20154))) {
-    uPtr2 = (uint32_t *)(arg1 + 0x6c);
-    for (iVal1 = 0x22; iVal1 != 0; iVal1 = iVal1 + -1) {
-      *uPtr2 = 0;
-      uPtr2 = uPtr2 + 1;
+  if ((tick == 0) || (tick < *(int32_t *)(task + 0x20154))) {
+    uintPtr2 = (uint32_t *)(task + 0x6c);
+    for (intValue1 = 0x22; intValue1 != 0; intValue1 = intValue1 + -1) {
+      *uintPtr2 = 0;
+      uintPtr2 = uintPtr2 + 1;
     }
-    *(uint32_t *)(arg1 + 0x20154) = 0;
-    if (-1 < arg2) {
-      arg2 = arg2 + 1;
+    *(uint32_t *)(task + 0x20154) = 0;
+    if (-1 < tick) {
+      tick = tick + 1;
       do {
-        AnimTask_Step(arg1);
-        arg2 = arg2 + -1;
-      } while (arg2 != 0);
+        AnimTask_Step(task);
+        tick = tick + -1;
+      } while (tick != 0);
     }
   }
-  else if (*(int32_t *)(arg1 + 0x20154) < arg2) {
+  else if (*(int32_t *)(task + 0x20154) < tick) {
     do {
-      AnimTask_Step(arg1);
-      iVal1 = *(int32_t *)(arg1 + 0x20154) + 1;
-      *(int32_t *)(arg1 + 0x20154) = iVal1;
-    } while (iVal1 < arg2);
-    return;
+      AnimTask_Step(task);
+      intValue1 = *(int32_t *)(task + 0x20154) + 1;
+      *(int32_t *)(task + 0x20154) = intValue1;
+    } while (intValue1 < tick);
+    return 0;
   }
-  return;
+  return 0;
 }

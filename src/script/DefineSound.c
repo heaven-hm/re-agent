@@ -3,7 +3,7 @@
  *
  * Name      : DefineSound
  * Module    : script
- * Signature : uint32_t DefineSound(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t DefineSound(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,65 +15,65 @@
  */
 #include "script.h"
 
-uint32_t DefineSound(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t DefineSound(uint32_t * out, uint32_t data, uint32_t args)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   uint16_t extraOutVar;
-  uint8_t ** uPtrPtr2;
-  long double fVal3;
-  uint8_t * stackUPtr_150;
-  uint8_t stackU_14c;
-  uint8_t * stackPtrArr_148 [6];
-  uint8_t stackArr_130 [160];
-  double stackD_90;
-  double stackD_88;
-  double stackD_80;
-  uint32_t stackU_78;
-  uint32_t stackU_74;
-  uint32_t stackU_70;
-  float stackF_6c;
-  float stackF_60;
-  float stackF_5c;
-  uint8_t stackU_54;
-  uint8_t stackU_53;
-  uint8_t stackArr_51 [32];
-  uint8_t stackArr_31 [37];
-  float stackF_c;
+  uint8_t ** uintPtrPtr2;
+  long double argReal;
+  uint8_t * stackUintPtr_150;
+  uint8_t stackUint_14c;
+  uint8_t * stackPtrArray_148 [6];
+  uint8_t stackBytes_130 [160];
+  double stackDouble_90;
+  double stackDouble_88;
+  double stackDouble_80;
+  uint32_t argInt;
+  uint32_t argInt2;
+  uint32_t argInt3;
+  float stackFloat_6c;
+  float stackFloat_60;
+  float stackFloat_5c;
+  uint8_t argInt4;
+  uint8_t stackUint_53;
+  uint8_t stackBytes_51 [32];
+  uint8_t stackBytes_31 [37];
+  float stackFloat_c;
 
-  stackUPtr_150 = stackArr_130;
-  stackU_14c = 1;
-  SoundDefSound_Reset(stackArr_130);
-  Script_GetArgString(arg3,0,stackArr_51,0x20);
-  Script_GetArgString(arg3,1,stackArr_31,0x20);
-  fVal3 = (long double)Script_GetArgReal(arg3,2);
-  stackD_90 = (double)fVal3;
-  fVal3 = (long double)Script_GetArgReal(arg3,3);
-  stackD_88 = (double)fVal3;
-  fVal3 = (long double)Script_GetArgReal(arg3,4);
-  stackD_80 = (double)fVal3;
-  fVal3 = (long double)Script_GetArgReal(arg3,5);
-  stackF_6c = (float)fVal3;
-  fVal3 = (long double)Script_GetArgReal(arg3,6);
-  stackF_60 = (float)fVal3;
-  fVal3 = (long double)Script_GetArgReal(arg3,7);
-  stackF_5c = (float)fVal3;
-  stackU_78 = Script_GetArgInt(arg3,8);
-  stackU_74 = Script_GetArgInt(arg3,9);
-  stackU_70 = Script_GetArgInt(arg3,10);
-  fVal3 = (long double)Script_GetArgReal(arg3,0xb);
-  stackF_c = (float)fVal3;
-  stackU_54 = Script_GetArgInt(arg3,0xc);
-  stackU_53 = 1;
-  Task_New(arg2,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054d9b6) & 0xFFFFULL))),&stackUPtr_150);
-  stackPtrArr_148[0] = (uint8_t *)0xd;
-  stackPtrArr_148[2] = (uint8_t *)0x0;
-  stackPtrArr_148[3] = (uint8_t *)0x402a0000;
-  stackPtrArr_148[4] = &globalData_00567c74;
-  uPtrPtr2 = stackPtrArr_148;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg1 = *uPtrPtr2;
-    uPtrPtr2 = uPtrPtr2 + 1;
-    arg1 = arg1 + 1;
+  stackUintPtr_150 = stackBytes_130;
+  stackUint_14c = 1;
+  SoundDefSound_Reset(stackBytes_130);
+  Script_GetArgString(args,0,stackBytes_51,0x20);
+  Script_GetArgString(args,1,stackBytes_31,0x20);
+  argReal = (long double)Script_GetArgReal(args,2);
+  stackDouble_90 = (double)argReal;
+  argReal = (long double)Script_GetArgReal(args,3);
+  stackDouble_88 = (double)argReal;
+  argReal = (long double)Script_GetArgReal(args,4);
+  stackDouble_80 = (double)argReal;
+  argReal = (long double)Script_GetArgReal(args,5);
+  stackFloat_6c = (float)argReal;
+  argReal = (long double)Script_GetArgReal(args,6);
+  stackFloat_60 = (float)argReal;
+  argReal = (long double)Script_GetArgReal(args,7);
+  stackFloat_5c = (float)argReal;
+  argInt = Script_GetArgInt(args,8);
+  argInt2 = Script_GetArgInt(args,9);
+  argInt3 = Script_GetArgInt(args,10);
+  argReal = (long double)Script_GetArgReal(args,0xb);
+  stackFloat_c = (float)argReal;
+  argInt4 = Script_GetArgInt(args,0xc);
+  stackUint_53 = 1;
+  Task_New(data,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054d9b6) & 0xFFFFULL))),&stackUintPtr_150);
+  stackPtrArray_148[0] = (uint8_t *)0xd;
+  stackPtrArray_148[2] = (uint8_t *)0x0;
+  stackPtrArray_148[3] = (uint8_t *)0x402a0000;
+  stackPtrArray_148[4] = &globalData_00567c74;
+  uintPtrPtr2 = stackPtrArray_148;
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *out = *uintPtrPtr2;
+    uintPtrPtr2 = uintPtrPtr2 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

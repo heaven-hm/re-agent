@@ -3,7 +3,7 @@
  *
  * Name      : ConditionalContainer_Run
  * Module    : sound
- * Signature : uint32_t ConditionalContainer_Run(int32_t arg1)
+ * Signature : uint32_t ConditionalContainer_Run(int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,125 +15,125 @@
  */
 #include "sound.h"
 
-uint32_t ConditionalContainer_Run(int32_t arg1)
+uint32_t ConditionalContainer_Run(int32_t count)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
-  int32_t iVal3;
-  char cVal4;
-  char cVal5;
-  uint32_t uVal6;
-  uint32_t uVal7;
-  uint32_t * uPtr8;
-  long double fVal9;
-  uint64_t stackU_c;
-  uint32_t stackU_4;
+  int32_t intValue3;
+  char expr;
+  char expr2;
+  uint32_t event1;
+  uint32_t world;
+  uint32_t * uintPtr8;
+  long double floatValue9;
+  uint64_t stackUint_c;
+  uint32_t stackUint_4;
 
-  iVal3 = arg1;
-  cVal5 = *(char *)(arg1 + 0x110);
-  iVal1 = arg1 + 0x20;
-  cVal4 = VarString_HasExpr(iVal1);
-  if (cVal4 != '\0') {
-    fVal9 = (long double)VarString_EvalReal(iVal1,iVal3);
-    stackU_c = (uint64_t)ROUND(fVal9);
-    *(uint8_t *)(iVal3 + 0x110) = (uint8_t)stackU_c;
+  intValue3 = count;
+  expr2 = *(char *)(count + 0x110);
+  intValue1 = count + 0x20;
+  expr = VarString_HasExpr(intValue1);
+  if (expr != '\0') {
+    floatValue9 = (long double)VarString_EvalReal(intValue1,intValue3);
+    stackUint_c = (uint64_t)ROUND(floatValue9);
+    *(uint8_t *)(intValue3 + 0x110) = (uint8_t)stackUint_c;
   }
-  if ((*(char *)(iVal3 + 0x110) == '\0') && (cVal5 == '\0')) {
-    if (*(char *)(iVal3 + 0x112) != '\0') {
-      arg1 = Game_GetWorld();
-      uPtr8 = *(uint32_t **)(iVal3 + 8);
-      if ((*uPtr8 != 0) && (uPtr8 != (uint32_t *)0x0)) {
+  if ((*(char *)(intValue3 + 0x110) == '\0') && (expr2 == '\0')) {
+    if (*(char *)(intValue3 + 0x112) != '\0') {
+      count = Game_GetWorld();
+      uintPtr8 = *(uint32_t **)(intValue3 + 8);
+      if ((*uintPtr8 != 0) && (uintPtr8 != (uint32_t *)0x0)) {
         do {
-          ptrVal2 = (int32_t *)*uPtr8;
+          ptrVal2 = (int32_t *)*uintPtr8;
           if (ptrVal2 == (int32_t *)0x0) {
-            uVal6 = 0;
+            event1 = 0;
           }
           else {
-            uVal6 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
+            event1 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
           }
-          (&globalData_00afa6e0)[globalData_00afa7e0] = uVal6;
+          (&globalData_00afa6e0)[globalData_00afa7e0] = event1;
           globalData_00afa7e0 = globalData_00afa7e0 + 1;
-          uVal6 = World_GetEvent1();
-          if ((CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr8[7]] !=
+          event1 = World_GetEvent1();
+          if ((CodePointer *)(&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr8[7]] !=
               (CodePointer *)0x0) {
-            (*(CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr8[7]])
-                      (uPtr8,&arg1);
+            (*(CodePointer *)(&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr8[7]])
+                      (uintPtr8,&count);
           }
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
-          uPtr8 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-        } while (uPtr8 != (uint32_t *)0x0);
+          uintPtr8 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+        } while (uintPtr8 != (uint32_t *)0x0);
       }
-      *(uint8_t *)(iVal3 + 0x112) = 0;
+      *(uint8_t *)(intValue3 + 0x112) = 0;
     }
   }
   else {
-    if (*(char *)(iVal3 + 0x112) == '\0') {
-      stackU_c = stackU_c & 0xffffffff00000000;
-      uVal7 = Game_GetWorld();
-      uPtr8 = *(uint32_t **)(iVal3 + 8);
-      stackU_c = ((uint64_t)(((uint64_t)(uVal7) << 32) | ((uint64_t)((uint32_t)stackU_c) & 0xFFFFFFFFULL)));
-      stackU_4 = 2;
-      if ((*uPtr8 != 0) && (uPtr8 != (uint32_t *)0x0)) {
+    if (*(char *)(intValue3 + 0x112) == '\0') {
+      stackUint_c = stackUint_c & 0xffffffff00000000;
+      world = Game_GetWorld();
+      uintPtr8 = *(uint32_t **)(intValue3 + 8);
+      stackUint_c = ((uint64_t)(((uint64_t)(world) << 32) | ((uint64_t)((uint32_t)stackUint_c) & 0xFFFFFFFFULL)));
+      stackUint_4 = 2;
+      if ((*uintPtr8 != 0) && (uintPtr8 != (uint32_t *)0x0)) {
         do {
-          ptrVal2 = (int32_t *)*uPtr8;
+          ptrVal2 = (int32_t *)*uintPtr8;
           if (ptrVal2 == (int32_t *)0x0) {
-            uVal6 = 0;
+            event1 = 0;
           }
           else {
-            uVal6 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
+            event1 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
           }
-          (&globalData_00afa6e0)[globalData_00afa7e0] = uVal6;
+          (&globalData_00afa6e0)[globalData_00afa7e0] = event1;
           globalData_00afa7e0 = globalData_00afa7e0 + 1;
-          uVal6 = World_GetEvent0();
-          if ((CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr8[7]] !=
+          event1 = World_GetEvent0();
+          if ((CodePointer *)(&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr8[7]] !=
               (CodePointer *)0x0) {
-            (*(CodePointer *)(&globalData_00a96ae0)[(uVal6 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr8[7]])
-                      (uPtr8,&stackU_c);
+            (*(CodePointer *)(&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr8[7]])
+                      (uintPtr8,&stackUint_c);
           }
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
-          uPtr8 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-        } while (uPtr8 != (uint32_t *)0x0);
+          uintPtr8 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+        } while (uintPtr8 != (uint32_t *)0x0);
       }
-      *(uint8_t *)(iVal3 + 0x112) = 1;
+      *(uint8_t *)(intValue3 + 0x112) = 1;
     }
-    uPtr8 = *(uint32_t **)(iVal3 + 8);
-    if ((*uPtr8 != 0) && (uPtr8 != (uint32_t *)0x0)) {
+    uintPtr8 = *(uint32_t **)(intValue3 + 8);
+    if ((*uintPtr8 != 0) && (uintPtr8 != (uint32_t *)0x0)) {
       do {
-        ptrVal2 = (int32_t *)*uPtr8;
+        ptrVal2 = (int32_t *)*uintPtr8;
         if (ptrVal2 == (int32_t *)0x0) {
-          uVal6 = 0;
+          event1 = 0;
         }
         else {
-          uVal6 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
+          event1 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
         }
-        (&globalData_00afa6e0)[globalData_00afa7e0] = uVal6;
+        (&globalData_00afa6e0)[globalData_00afa7e0] = event1;
         globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr8[7] * 4) != (CodePointer *)0x0) {
-          (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr8[7] * 4))(uPtr8);
+        if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr8[7] * 4) != (CodePointer *)0x0) {
+          (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr8[7] * 4))(uintPtr8);
         }
-        uPtr8 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+        uintPtr8 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      } while (uPtr8 != (uint32_t *)0x0);
+      } while (uintPtr8 != (uint32_t *)0x0);
     }
   }
-  if (*(char *)(iVal3 + 0x110) != '\0') {
-    if (cVal5 == '\0') {
-      cVal5 = VarString_HasExpr(iVal3 + 0x70);
-      if (cVal5 == '\0') {
-        return;
+  if (*(char *)(intValue3 + 0x110) != '\0') {
+    if (expr2 == '\0') {
+      expr2 = VarString_HasExpr(intValue3 + 0x70);
+      if (expr2 == '\0') {
+        return 0;
       }
-      VarString_EvalReal(iVal3 + 0x70,iVal3);
-      return;
+      VarString_EvalReal(intValue3 + 0x70,intValue3);
+      return 0;
     }
-    if (*(char *)(iVal3 + 0x110) != '\0') {
-      return;
-    }
-  }
-  if (cVal5 != '\0') {
-    cVal5 = VarString_HasExpr(iVal3 + 0xc0);
-    if (cVal5 != '\0') {
-      VarString_EvalReal(iVal3 + 0xc0,iVal3);
+    if (*(char *)(intValue3 + 0x110) != '\0') {
+      return 0;
     }
   }
-  return;
+  if (expr2 != '\0') {
+    expr2 = VarString_HasExpr(intValue3 + 0xc0);
+    if (expr2 != '\0') {
+      VarString_EvalReal(intValue3 + 0xc0,intValue3);
+    }
+  }
+  return 0;
 }

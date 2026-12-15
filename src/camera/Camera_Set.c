@@ -3,7 +3,7 @@
  *
  * Name      : Camera_Set
  * Module    : camera
- * Signature : uint32_t Camera_Set(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, double arg6, int32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10)
+ * Signature : uint32_t Camera_Set(uint32_t * cam, uint32_t * position, uint32_t * axes, uint32_t fov, uint32_t aspect, double priority, int32_t frame, uint32_t owner, uint32_t unk58, uint32_t unk5C)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "camera.h"
 
-uint32_t Camera_Set(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, double arg6, int32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10)
+uint32_t Camera_Set(uint32_t * cam, uint32_t * position, uint32_t * axes, uint32_t fov, uint32_t aspect, double priority, int32_t frame, uint32_t owner, uint32_t unk58, uint32_t unk5C)
 {
-  uint16_t uVal1;
-  CodePointer * cPtr2;
+  uint16_t uintValue1;
+  CodePointer * charPtr2;
   int32_t * ptrVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  int32_t iVal7;
-  uint32_t * uPtr8;
+  int32_t listeners;
+  uint32_t changedEvent;
+  int32_t intValue6;
+  int32_t intValue7;
+  uint32_t * uintPtr8;
 
-  arg1[0x14] = arg1[0x14] + 1;
-  if ((int32_t)arg1[0x13] < arg7) {
-    arg1[0x13] = arg7;
-    arg1[0x12] = 0xbf800000;
+  cam[0x14] = cam[0x14] + 1;
+  if ((int32_t)cam[0x13] < frame) {
+    cam[0x13] = frame;
+    cam[0x12] = 0xbf800000;
   }
-  if ((float)arg1[0x12] <= arg6) {
-    uPtr8 = arg1 + 10;
-    for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
-      *uPtr8 = *arg2;
-      arg2 = arg2 + 1;
-      uPtr8 = uPtr8 + 1;
+  if ((float)cam[0x12] <= priority) {
+    uintPtr8 = cam + 10;
+    for (intValue6 = 6; intValue6 != 0; intValue6 = intValue6 + -1) {
+      *uintPtr8 = *position;
+      position = position + 1;
+      uintPtr8 = uintPtr8 + 1;
     }
-    uPtr8 = arg1;
-    for (iVal6 = 10; iVal6 != 0; iVal6 = iVal6 + -1) {
-      *uPtr8 = *arg3;
-      arg3 = arg3 + 1;
-      uPtr8 = uPtr8 + 1;
+    uintPtr8 = cam;
+    for (intValue6 = 10; intValue6 != 0; intValue6 = intValue6 + -1) {
+      *uintPtr8 = *axes;
+      axes = axes + 1;
+      uintPtr8 = uintPtr8 + 1;
     }
-    arg1[0x10] = arg4;
-    arg1[0x11] = arg5;
-    arg1[0x15] = arg8;
-    arg1[0x16] = arg9;
-    arg1[0x17] = arg10;
-    arg1[0x12] = arg6;
-    arg6 = (float)arg10;
-    iVal6 = 0;
+    cam[0x10] = fov;
+    cam[0x11] = aspect;
+    cam[0x15] = owner;
+    cam[0x16] = unk58;
+    cam[0x17] = unk5C;
+    cam[0x12] = priority;
+    priority = (float)unk5C;
+    intValue6 = 0;
     ptrVal3 = (int32_t *)Camera_GetListeners();
     if (0 < *ptrVal3) {
-      iVal7 = 8;
+      intValue7 = 8;
       do {
-        iVal4 = Camera_GetListeners();
-        uVal1 = *(uint16_t *)(*(int32_t *)(iVal4 + iVal7) + 0x1c);
-        uVal5 = Camera_GetChangedEvent();
-        cPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal5 & 0xff) * 0x180];
-        iVal4 = Camera_GetListeners(&arg6);
-        (*cPtr2)(*(uint32_t *)(iVal4 + iVal7));
-        iVal6 = iVal6 + 1;
-        iVal7 = iVal7 + 4;
+        listeners = Camera_GetListeners();
+        uintValue1 = *(uint16_t *)(*(int32_t *)(listeners + intValue7) + 0x1c);
+        changedEvent = Camera_GetChangedEvent();
+        charPtr2 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (changedEvent & 0xff) * 0x180];
+        listeners = Camera_GetListeners(&priority);
+        (*charPtr2)(*(uint32_t *)(listeners + intValue7));
+        intValue6 = intValue6 + 1;
+        intValue7 = intValue7 + 4;
         ptrVal3 = (int32_t *)Camera_GetListeners();
-      } while (iVal6 < *ptrVal3);
+      } while (intValue6 < *ptrVal3);
     }
   }
-  return;
+  return 0;
 }

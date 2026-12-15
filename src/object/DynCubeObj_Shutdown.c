@@ -21,5 +21,5 @@ uint32_t DynCubeObj_Shutdown(void)
 
   TaskEvent_Free(globalData_0054875e);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054875c) & 0xFFFFULL))));
-  return;
+  return 0;
 }

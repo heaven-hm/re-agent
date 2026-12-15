@@ -3,7 +3,7 @@
  *
  * Name      : Haze_GetFog
  * Module    : fx
- * Signature : uint32_t Haze_GetFog(float *arg1, float *arg2, double *arg3, double *arg4, int32_t *arg5, int32_t arg6)
+ * Signature : uint32_t Haze_GetFog(float * color, float * density, double * from, double * targetOffset, int32_t * layers, int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,180 +15,180 @@
  */
 #include "fx.h"
 
-uint32_t Haze_GetFog(float *arg1, float *arg2, double *arg3, double *arg4, int32_t *arg5, int32_t arg6)
+uint32_t Haze_GetFog(float * color, float * density, double * from, double * targetOffset, int32_t * layers, int32_t count)
 {
-  float fVal1;
-  double dVal2;
-  int32_t iVal3;
-  long double fVal4;
-  long double fVal5;
-  float local_34;
-  float local_30;
-  int32_t * local_28;
-  int32_t local_24;
-  float local_14;
-  float local_10;
-  float local_c;
+  float floatValue1;
+  double doubleValue2;
+  int32_t intValue3;
+  long double floatValue4;
+  long double floatValue5;
+  float localVar_34;
+  float localVar_30;
+  int32_t * localVar_28;
+  int32_t localVar_24;
+  float localVar_14;
+  float localVar_10;
+  float localVar_c;
 
-  local_14 = (float)((long double)*arg4 - (long double)*arg3);
-  local_10 = (float)((long double)arg4[1] - (long double)arg3[1]);
-  local_c = (float)((long double)arg4[2] - (long double)arg3[2]);
-  *arg1 = 0.0;
-  arg1[1] = 0.0;
-  arg1[2] = 0.0;
-  *arg2 = 0.0;
-  local_24 = 0;
-  if (0 < arg6) {
-    local_28 = arg5;
+  localVar_14 = (float)((long double)*targetOffset - (long double)*from);
+  localVar_10 = (float)((long double)targetOffset[1] - (long double)from[1]);
+  localVar_c = (float)((long double)targetOffset[2] - (long double)from[2]);
+  *color = 0.0;
+  color[1] = 0.0;
+  color[2] = 0.0;
+  *density = 0.0;
+  localVar_24 = 0;
+  if (0 < count) {
+    localVar_28 = layers;
     do {
-      local_30 = 1.0;
-      iVal3 = *local_28;
-      fVal1 = (float)((long double)1.0 /
-                     (((long double)*(double *)(iVal3 + 0x78) - (long double)*(double *)(iVal3 + 0x70)) *
+      localVar_30 = 1.0;
+      intValue3 = *localVar_28;
+      floatValue1 = (float)((long double)1.0 /
+                     (((long double)*(double *)(intValue3 + 0x78) - (long double)*(double *)(intValue3 + 0x70)) *
                      (long double)0.3));
-      if ((0.0 < local_c) && (*(double *)(iVal3 + 0x78) < arg4[2])) {
-        local_30 = (float)(((long double)*(double *)(iVal3 + 0x78) - (long double)arg3[2]) *
-                          (long double)fVal1);
-        if (0.0 <= local_30) {
-          if (1.0 < local_30) {
-            local_30 = 1.0;
+      if ((0.0 < localVar_c) && (*(double *)(intValue3 + 0x78) < targetOffset[2])) {
+        localVar_30 = (float)(((long double)*(double *)(intValue3 + 0x78) - (long double)from[2]) *
+                          (long double)floatValue1);
+        if (0.0 <= localVar_30) {
+          if (1.0 < localVar_30) {
+            localVar_30 = 1.0;
           }
         }
         else {
-          local_30 = 0.0;
+          localVar_30 = 0.0;
         }
       }
-      if ((local_c < 0.0) && (arg4[2] < *(double *)(iVal3 + 0x70))) {
-        local_30 = (float)(((long double)arg3[2] - (long double)*(double *)(iVal3 + 0x70)) *
-                          (long double)fVal1);
-        if (0.0 <= local_30) {
-          if (1.0 < local_30) {
-            local_30 = 1.0;
+      if ((localVar_c < 0.0) && (targetOffset[2] < *(double *)(intValue3 + 0x70))) {
+        localVar_30 = (float)(((long double)from[2] - (long double)*(double *)(intValue3 + 0x70)) *
+                          (long double)floatValue1);
+        if (0.0 <= localVar_30) {
+          if (1.0 < localVar_30) {
+            localVar_30 = 1.0;
           }
         }
         else {
-          local_30 = 0.0;
+          localVar_30 = 0.0;
         }
       }
-      fVal4 = (long double)Vec3_FastLength(&local_14);
-      fVal1 = (float)fVal4;
-      if ((((long double)0.0 < fVal4) &&
-          ((*(double *)(iVal3 + 0x70) < arg3[2] || (*(double *)(iVal3 + 0x70) < arg4[2])))) &&
-         ((arg3[2] < *(double *)(iVal3 + 0x78) || (arg4[2] < *(double *)(iVal3 + 0x78))))) {
-        if (((arg3[2] <= *(double *)(iVal3 + 0x70)) && (*(double *)(iVal3 + 0x78) <= arg4[2]))
-           || ((*(double *)(iVal3 + 0x78) <= arg3[2] && (arg4[2] <= *(double *)(iVal3 + 0x70))
+      floatValue4 = (long double)Vec3_FastLength(&localVar_14);
+      floatValue1 = (float)floatValue4;
+      if ((((long double)0.0 < floatValue4) &&
+          ((*(double *)(intValue3 + 0x70) < from[2] || (*(double *)(intValue3 + 0x70) < targetOffset[2])))) &&
+         ((from[2] < *(double *)(intValue3 + 0x78) || (targetOffset[2] < *(double *)(intValue3 + 0x78))))) {
+        if (((from[2] <= *(double *)(intValue3 + 0x70)) && (*(double *)(intValue3 + 0x78) <= targetOffset[2]))
+           || ((*(double *)(intValue3 + 0x78) <= from[2] && (targetOffset[2] <= *(double *)(intValue3 + 0x70))
                ))) {
-          fVal4 = (long double)*(double *)(iVal3 + 0x78) - (long double)*(double *)(iVal3 + 0x70);
-          if (fVal4 < (long double)0.0) {
-            fVal4 = -fVal4;
+          floatValue4 = (long double)*(double *)(intValue3 + 0x78) - (long double)*(double *)(intValue3 + 0x70);
+          if (floatValue4 < (long double)0.0) {
+            floatValue4 = -floatValue4;
           }
-          fVal5 = (long double)local_c;
-          if (local_c < 0.0) {
-            fVal5 = -fVal5;
+          floatValue5 = (long double)localVar_c;
+          if (localVar_c < 0.0) {
+            floatValue5 = -floatValue5;
           }
-          fVal4 = (((long double)fVal1 * fVal4) / fVal5) * (long double)*(float *)(iVal3 + 0x6c);
-          *arg2 = (float)(fVal4 * (long double)local_30 + (long double)*arg2);
-          if (fVal4 != (long double)0.0) {
-            fVal5 = (long double)local_34 + fVal4;
+          floatValue4 = (((long double)floatValue1 * floatValue4) / floatValue5) * (long double)*(float *)(intValue3 + 0x6c);
+          *density = (float)(floatValue4 * (long double)localVar_30 + (long double)*density);
+          if (floatValue4 != (long double)0.0) {
+            floatValue5 = (long double)localVar_34 + floatValue4;
             goto label_004da70d;
           }
         }
         else {
-          if ((((arg3[2] <= *(double *)(iVal3 + 0x70)) ||
-               (*(double *)(iVal3 + 0x78) <= arg4[2])) ||
-              (*(double *)(iVal3 + 0x78) <= arg3[2])) ||
-             (arg4[2] <= *(double *)(iVal3 + 0x70))) {
-            if (((arg3[2] <= *(double *)(iVal3 + 0x70)) ||
-                (*(double *)(iVal3 + 0x78) <= arg3[2])) ||
-               ((*(double *)(iVal3 + 0x70) < arg4[2] && (arg4[2] < *(double *)(iVal3 + 0x78)))
+          if ((((from[2] <= *(double *)(intValue3 + 0x70)) ||
+               (*(double *)(intValue3 + 0x78) <= targetOffset[2])) ||
+              (*(double *)(intValue3 + 0x78) <= from[2])) ||
+             (targetOffset[2] <= *(double *)(intValue3 + 0x70))) {
+            if (((from[2] <= *(double *)(intValue3 + 0x70)) ||
+                (*(double *)(intValue3 + 0x78) <= from[2])) ||
+               ((*(double *)(intValue3 + 0x70) < targetOffset[2] && (targetOffset[2] < *(double *)(intValue3 + 0x78)))
                )) {
-              if (((arg4[2] <= *(double *)(iVal3 + 0x70)) ||
-                  (*(double *)(iVal3 + 0x78) <= arg4[2])) ||
-                 ((*(double *)(iVal3 + 0x70) < arg3[2] &&
-                  (arg3[2] < *(double *)(iVal3 + 0x78))))) {
+              if (((targetOffset[2] <= *(double *)(intValue3 + 0x70)) ||
+                  (*(double *)(intValue3 + 0x78) <= targetOffset[2])) ||
+                 ((*(double *)(intValue3 + 0x70) < from[2] &&
+                  (from[2] < *(double *)(intValue3 + 0x78))))) {
                 Error_Show(string_Fog_layer_logic_error_0054867c);
                 do {
                     // WARNING: Do nothing block with infinite loop
                 } while( true );
               }
-              if (*(double *)(iVal3 + 0x70) < arg3[2]) {
-                dVal2 = *(double *)(iVal3 + 0x78);
+              if (*(double *)(intValue3 + 0x70) < from[2]) {
+                doubleValue2 = *(double *)(intValue3 + 0x78);
               }
               else {
-                dVal2 = *(double *)(iVal3 + 0x70);
+                doubleValue2 = *(double *)(intValue3 + 0x70);
               }
-              if (0.0 <= dVal2 - arg4[2]) {
-                if (*(double *)(iVal3 + 0x70) < arg3[2]) {
-                  dVal2 = *(double *)(iVal3 + 0x78);
+              if (0.0 <= doubleValue2 - targetOffset[2]) {
+                if (*(double *)(intValue3 + 0x70) < from[2]) {
+                  doubleValue2 = *(double *)(intValue3 + 0x78);
                 }
                 else {
-                  dVal2 = *(double *)(iVal3 + 0x70);
+                  doubleValue2 = *(double *)(intValue3 + 0x70);
                 }
-                dVal2 = dVal2 - arg4[2];
+                doubleValue2 = doubleValue2 - targetOffset[2];
               }
-              else if (*(double *)(iVal3 + 0x70) < arg3[2]) {
-                dVal2 = -(*(double *)(iVal3 + 0x78) - arg4[2]);
+              else if (*(double *)(intValue3 + 0x70) < from[2]) {
+                doubleValue2 = -(*(double *)(intValue3 + 0x78) - targetOffset[2]);
               }
               else {
-                dVal2 = -(*(double *)(iVal3 + 0x70) - arg4[2]);
+                doubleValue2 = -(*(double *)(intValue3 + 0x70) - targetOffset[2]);
               }
-              fVal5 = (long double)local_c;
-              if (local_c < 0.0) {
-                fVal5 = -fVal5;
+              floatValue5 = (long double)localVar_c;
+              if (localVar_c < 0.0) {
+                floatValue5 = -floatValue5;
               }
-              fVal4 = (long double)fVal1 * (long double)dVal2;
+              floatValue4 = (long double)floatValue1 * (long double)doubleValue2;
             }
             else {
-              if (*(double *)(iVal3 + 0x70) < arg4[2]) {
-                dVal2 = *(double *)(iVal3 + 0x78);
+              if (*(double *)(intValue3 + 0x70) < targetOffset[2]) {
+                doubleValue2 = *(double *)(intValue3 + 0x78);
               }
               else {
-                dVal2 = *(double *)(iVal3 + 0x70);
+                doubleValue2 = *(double *)(intValue3 + 0x70);
               }
-              if (0.0 <= dVal2 - arg3[2]) {
-                if (*(double *)(iVal3 + 0x70) < arg4[2]) {
-                  dVal2 = *(double *)(iVal3 + 0x78);
+              if (0.0 <= doubleValue2 - from[2]) {
+                if (*(double *)(intValue3 + 0x70) < targetOffset[2]) {
+                  doubleValue2 = *(double *)(intValue3 + 0x78);
                 }
                 else {
-                  dVal2 = *(double *)(iVal3 + 0x70);
+                  doubleValue2 = *(double *)(intValue3 + 0x70);
                 }
-                dVal2 = dVal2 - arg3[2];
+                doubleValue2 = doubleValue2 - from[2];
               }
-              else if (*(double *)(iVal3 + 0x70) < arg4[2]) {
-                dVal2 = -(*(double *)(iVal3 + 0x78) - arg3[2]);
+              else if (*(double *)(intValue3 + 0x70) < targetOffset[2]) {
+                doubleValue2 = -(*(double *)(intValue3 + 0x78) - from[2]);
               }
               else {
-                dVal2 = -(*(double *)(iVal3 + 0x70) - arg3[2]);
+                doubleValue2 = -(*(double *)(intValue3 + 0x70) - from[2]);
               }
-              fVal5 = (long double)local_c;
-              if (local_c < 0.0) {
-                fVal5 = -fVal5;
+              floatValue5 = (long double)localVar_c;
+              if (localVar_c < 0.0) {
+                floatValue5 = -floatValue5;
               }
-              fVal4 = (long double)fVal1 * (long double)dVal2;
+              floatValue4 = (long double)floatValue1 * (long double)doubleValue2;
             }
-            fVal4 = fVal4 / fVal5;
+            floatValue4 = floatValue4 / floatValue5;
           }
           else {
-            fVal4 = (long double)fVal1;
+            floatValue4 = (long double)floatValue1;
           }
-          fVal4 = fVal4 * (long double)*(float *)(iVal3 + 0x6c);
-          *arg2 = (float)(fVal4 * (long double)local_30 + (long double)*arg2);
-          if (fVal4 != (long double)0.0) {
-            fVal5 = fVal4 + (long double)local_34;
+          floatValue4 = floatValue4 * (long double)*(float *)(intValue3 + 0x6c);
+          *density = (float)(floatValue4 * (long double)localVar_30 + (long double)*density);
+          if (floatValue4 != (long double)0.0) {
+            floatValue5 = floatValue4 + (long double)localVar_34;
 label_004da70d:
-            *arg1 = (float)(((long double)local_34 * (long double)*arg1 +
-                               fVal4 * (long double)*(float *)(iVal3 + 0x80)) / fVal5);
-            arg1[1] = (float)(((long double)local_34 * (long double)arg1[1] +
-                                 fVal4 * (long double)*(float *)(iVal3 + 0x84)) / fVal5);
-            arg1[2] = (float)(((long double)local_34 * (long double)arg1[2] +
-                                 fVal4 * (long double)*(float *)(iVal3 + 0x88)) / fVal5);
-            local_34 = (float)fVal5;
+            *color = (float)(((long double)localVar_34 * (long double)*color +
+                               floatValue4 * (long double)*(float *)(intValue3 + 0x80)) / floatValue5);
+            color[1] = (float)(((long double)localVar_34 * (long double)color[1] +
+                                 floatValue4 * (long double)*(float *)(intValue3 + 0x84)) / floatValue5);
+            color[2] = (float)(((long double)localVar_34 * (long double)color[2] +
+                                 floatValue4 * (long double)*(float *)(intValue3 + 0x88)) / floatValue5);
+            localVar_34 = (float)floatValue5;
           }
         }
       }
-      local_24 = local_24 + 1;
-      local_28 = local_28 + 1;
-    } while (local_24 < arg6);
+      localVar_24 = localVar_24 + 1;
+      localVar_28 = localVar_28 + 1;
+    } while (localVar_24 < count);
   }
-  return;
+  return 0;
 }

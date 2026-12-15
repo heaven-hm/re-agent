@@ -3,7 +3,7 @@
  *
  * Name      : Vec3_TriangleCoords
  * Module    : core
- * Signature : bool Vec3_TriangleCoords(float *arg1, float *arg2, float *arg3, float *arg4, float *arg5, float *arg6)
+ * Signature : bool Vec3_TriangleCoords(float * s_out, float * t_out, float * param, float * edge1, float * edge2, float * normal)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,121 +15,121 @@
  */
 #include "core.h"
 
-bool Vec3_TriangleCoords(float *arg1, float *arg2, float *arg3, float *arg4, float *arg5, float *arg6)
+bool Vec3_TriangleCoords(float * s_out, float * t_out, float * param, float * edge1, float * edge2, float * normal)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  bool bVal4;
-  float local_c;
-  float local_8;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  bool byteValue4;
+  float localVar_c;
+  float localVar_8;
 
-  local_c = *arg6;
-  local_8 = arg6[1];
-  fVal3 = arg6[2];
-  if (local_c < 0.0) {
-    local_c = -local_c;
+  localVar_c = *normal;
+  localVar_8 = normal[1];
+  floatValue3 = normal[2];
+  if (localVar_c < 0.0) {
+    localVar_c = -localVar_c;
   }
-  if (local_8 < 0.0) {
-    local_8 = -local_8;
+  if (localVar_8 < 0.0) {
+    localVar_8 = -localVar_8;
   }
-  if (fVal3 < 0.0) {
-    fVal3 = -fVal3;
+  if (floatValue3 < 0.0) {
+    floatValue3 = -floatValue3;
   }
-  if ((local_8 <= local_c) || (local_8 <= fVal3)) {
-    if (local_c < fVal3) {
-      fVal3 = *arg4 * arg5[1] - *arg5 * arg4[1];
-      bVal4 = fVal3 != 0.0;
-      fVal3 = (*arg4 * arg3[1] - *arg3 * arg4[1]) / fVal3;
-      if ((fVal3 < -1e-05) || (1.00001 < fVal3)) {
-        bVal4 = false;
+  if ((localVar_8 <= localVar_c) || (localVar_8 <= floatValue3)) {
+    if (localVar_c < floatValue3) {
+      floatValue3 = *edge1 * edge2[1] - *edge2 * edge1[1];
+      byteValue4 = floatValue3 != 0.0;
+      floatValue3 = (*edge1 * param[1] - *param * edge1[1]) / floatValue3;
+      if ((floatValue3 < -1e-05) || (1.00001 < floatValue3)) {
+        byteValue4 = false;
       }
-      fVal1 = *arg4;
-      if (*arg4 < 0.0) {
-        fVal1 = -fVal1;
+      floatValue1 = *edge1;
+      if (*edge1 < 0.0) {
+        floatValue1 = -floatValue1;
       }
-      fVal2 = arg4[1];
-      if (arg4[1] < 0.0) {
-        fVal2 = -fVal2;
+      floatValue2 = edge1[1];
+      if (edge1[1] < 0.0) {
+        floatValue2 = -floatValue2;
       }
-      if (fVal1 <= fVal2) {
-        if (arg4[1] == 0.0) {
-          bVal4 = false;
+      if (floatValue1 <= floatValue2) {
+        if (edge1[1] == 0.0) {
+          byteValue4 = false;
         }
-        fVal1 = (arg3[1] - fVal3 * arg5[1]) / arg4[1];
+        floatValue1 = (param[1] - floatValue3 * edge2[1]) / edge1[1];
       }
       else {
-        fVal1 = (*arg3 - fVal3 * *arg5) / *arg4;
+        floatValue1 = (*param - floatValue3 * *edge2) / *edge1;
       }
       goto label_004b2f8e;
     }
-    fVal3 = arg5[2] * arg4[1] - arg4[2] * arg5[1];
-    bVal4 = fVal3 != 0.0;
-    fVal3 = (arg3[2] * arg4[1] - arg3[1] * arg4[2]) / fVal3;
-    if ((fVal3 < -1e-05) || (1.00001 < fVal3)) {
-      bVal4 = false;
+    floatValue3 = edge2[2] * edge1[1] - edge1[2] * edge2[1];
+    byteValue4 = floatValue3 != 0.0;
+    floatValue3 = (param[2] * edge1[1] - param[1] * edge1[2]) / floatValue3;
+    if ((floatValue3 < -1e-05) || (1.00001 < floatValue3)) {
+      byteValue4 = false;
     }
-    fVal1 = arg4[1];
-    if (arg4[1] < 0.0) {
-      fVal1 = -fVal1;
+    floatValue1 = edge1[1];
+    if (edge1[1] < 0.0) {
+      floatValue1 = -floatValue1;
     }
-    fVal2 = arg4[2];
-    if (arg4[2] < 0.0) {
-      fVal2 = -fVal2;
+    floatValue2 = edge1[2];
+    if (edge1[2] < 0.0) {
+      floatValue2 = -floatValue2;
     }
-    if (fVal1 <= fVal2) {
-      if (arg4[2] == 0.0) {
-        bVal4 = false;
+    if (floatValue1 <= floatValue2) {
+      if (edge1[2] == 0.0) {
+        byteValue4 = false;
       }
-      fVal1 = (arg3[2] - fVal3 * arg5[2]) / arg4[2];
+      floatValue1 = (param[2] - floatValue3 * edge2[2]) / edge1[2];
     }
     else {
-      fVal1 = (arg3[1] - fVal3 * arg5[1]) / arg4[1];
+      floatValue1 = (param[1] - floatValue3 * edge2[1]) / edge1[1];
     }
-    if (-1e-05 <= fVal1) {
-      fVal2 = fVal1 + fVal3;
+    if (-1e-05 <= floatValue1) {
+      floatValue2 = floatValue1 + floatValue3;
       goto joined_r0x004b308b;
     }
   }
   else {
-    fVal3 = arg5[2] * *arg4 - *arg5 * arg4[2];
-    bVal4 = fVal3 != 0.0;
-    fVal3 = (*arg4 * arg3[2] - *arg3 * arg4[2]) / fVal3;
-    if ((fVal3 < -1e-05) || (1.00001 < fVal3)) {
-      bVal4 = false;
+    floatValue3 = edge2[2] * *edge1 - *edge2 * edge1[2];
+    byteValue4 = floatValue3 != 0.0;
+    floatValue3 = (*edge1 * param[2] - *param * edge1[2]) / floatValue3;
+    if ((floatValue3 < -1e-05) || (1.00001 < floatValue3)) {
+      byteValue4 = false;
     }
-    fVal1 = *arg4;
-    if (*arg4 < 0.0) {
-      fVal1 = -fVal1;
+    floatValue1 = *edge1;
+    if (*edge1 < 0.0) {
+      floatValue1 = -floatValue1;
     }
-    fVal2 = arg4[2];
-    if (arg4[2] < 0.0) {
-      fVal2 = -fVal2;
+    floatValue2 = edge1[2];
+    if (edge1[2] < 0.0) {
+      floatValue2 = -floatValue2;
     }
-    if (fVal1 <= fVal2) {
-      if (arg4[2] == 0.0) {
-        bVal4 = false;
+    if (floatValue1 <= floatValue2) {
+      if (edge1[2] == 0.0) {
+        byteValue4 = false;
       }
-      fVal1 = (arg3[2] - fVal3 * arg5[2]) / arg4[2];
+      floatValue1 = (param[2] - floatValue3 * edge2[2]) / edge1[2];
     }
     else {
-      fVal1 = (*arg3 - fVal3 * *arg5) / *arg4;
+      floatValue1 = (*param - floatValue3 * *edge2) / *edge1;
     }
 label_004b2f8e:
-    if (-1e-05 <= fVal1) {
-      fVal2 = fVal1 + fVal3;
+    if (-1e-05 <= floatValue1) {
+      floatValue2 = floatValue1 + floatValue3;
 joined_r0x004b308b:
-      if (fVal2 <= 1.00001) goto label_004b308f;
+      if (floatValue2 <= 1.00001) goto label_004b308f;
     }
   }
-  bVal4 = false;
+  byteValue4 = false;
 label_004b308f:
-  if (arg1 != (float *)0x0) {
-    *arg1 = fVal1;
+  if (s_out != (float *)0x0) {
+    *s_out = floatValue1;
   }
-  if (arg2 == (float *)0x0) {
-    return bVal4;
+  if (t_out == (float *)0x0) {
+    return byteValue4;
   }
-  *arg2 = fVal3;
-  return bVal4;
+  *t_out = floatValue3;
+  return byteValue4;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : GenericTBA_RemoveSymbols
  * Module    : object
- * Signature : uint32_t GenericTBA_RemoveSymbols(int32_t arg1)
+ * Signature : uint32_t GenericTBA_RemoveSymbols(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "object.h"
 
-uint32_t GenericTBA_RemoveSymbols(int32_t arg1)
+uint32_t GenericTBA_RemoveSymbols(int32_t task)
 {
-  uint16_t uVal1;
-  int32_t iVal2;
-  uint8_t stackArr_c0 [64];
-  uint8_t stackArr_80 [128];
+  uint16_t type;
+  int32_t deactivateEvent;
+  uint8_t stackBytes_c0 [64];
+  uint8_t stackBytes_80 [128];
 
-  if (*(char *)(arg1 + 0x248) != '\0') {
-    uVal1 = ExplodeObject_GetType();
-    iVal2 = Level_GetDeactivateEvent();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + iVal2 * 0x180])(arg1);
-    Task_GetName(stackArr_c0,arg1);
-    *(uint8_t *)(arg1 + 0x248) = 0;
-    Game_DataSymbolLoad(stackArr_80,string_s_isInUse_0053c4f4,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_isLastInUse_0053c4e4,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_isOn_0053b68c,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_isFinished_0053c804,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_isFinishedThisTick_0053c7ec,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
+  if (*(char *)(task + 0x248) != '\0') {
+    type = ExplodeObject_GetType();
+    deactivateEvent = Level_GetDeactivateEvent();
+    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + deactivateEvent * 0x180])(task);
+    Task_GetName(stackBytes_c0,task);
+    *(uint8_t *)(task + 0x248) = 0;
+    Game_DataSymbolLoad(stackBytes_80,string_s_isInUse_0053c4f4,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isLastInUse_0053c4e4,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isFinished_0053c804,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isFinishedThisTick_0053c7ec,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
   }
-  return;
+  return 0;
 }

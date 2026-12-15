@@ -17,6 +17,6 @@
 
 uint32_t Computer_Delete(void)
 {
-  QTask_FindType(globalData_005be2cc);
-  return;
+  Task_Delete(globalData_005be2cc);
+  return 0;
 }

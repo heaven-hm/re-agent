@@ -35,5 +35,5 @@ uint32_t ScreenGrab_Run(void)
     globalData_0054dcbc = 100000;
     globalData_00a70c5b = '\0';
   }
-  return;
+  return 0;
 }

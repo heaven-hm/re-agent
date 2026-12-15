@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_Insert
  * Module    : object
- * Signature : uint32_t DynCube_Insert(int32_t arg1, uint32_t *arg2, int32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
+ * Signature : uint32_t DynCube_Insert(int32_t task, uint32_t * node, int32_t object, uint32_t size, uint32_t coordX, uint32_t coordY, uint32_t coordZ)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "object.h"
 
-uint32_t DynCube_Insert(int32_t arg1, uint32_t *arg2, int32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7)
+uint32_t DynCube_Insert(int32_t task, uint32_t * node, int32_t object, uint32_t size, uint32_t coordX, uint32_t coordY, uint32_t coordZ)
 {
-  uint32_t uVal1;
-  uint16_t uVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
+  uint32_t uintValue1;
+  uint16_t uintValue2;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
 
-  uVal2 = 0x8000;
-  uVal3 = *arg2;
-  for (uVal4 = arg2[0xb]; uVal4 != 0; uVal4 = *(uint32_t *)(uVal4 + 0x58)) {
-    uVal2 = uVal2 | *(uint16_t *)(uVal4 + 0x5c);
+  uintValue2 = 0x8000;
+  uintValue3 = *node;
+  for (uintValue4 = node[0xb]; uintValue4 != 0; uintValue4 = *(uint32_t *)(uintValue4 + 0x58)) {
+    uintValue2 = uintValue2 | *(uint16_t *)(uintValue4 + 0x5c);
   }
-  *(uint16_t *)(arg2 + 0xe) = uVal2;
-  *(uint32_t *)(arg1 + 0xe8 + arg2[0xd] * 4) = 0;
-  while (uVal3 != arg4) {
-    *(uint16_t *)((int32_t)arg2 + 0x3a) =
-         *(uint16_t *)((int32_t)arg2 + 0x3a) | *(uint16_t *)(arg3 + 0x5c);
-    uVal4 = (uint32_t)((arg5 & uVal3) != 0);
-    if ((arg6 & uVal3) != 0) {
-      uVal4 = uVal4 | 2;
+  *(uint16_t *)(node + 0xe) = uintValue2;
+  *(uint32_t *)(task + 0xe8 + node[0xd] * 4) = 0;
+  while (uintValue3 != size) {
+    *(uint16_t *)((int32_t)node + 0x3a) =
+         *(uint16_t *)((int32_t)node + 0x3a) | *(uint16_t *)(object + 0x5c);
+    uintValue4 = (uint32_t)((coordX & uintValue3) != 0);
+    if ((coordY & uintValue3) != 0) {
+      uintValue4 = uintValue4 | 2;
     }
-    if ((arg7 & uVal3) != 0) {
-      uVal4 = uVal4 | 4;
+    if ((coordZ & uintValue3) != 0) {
+      uintValue4 = uintValue4 | 4;
     }
-    uVal3 = uVal3 >> 1;
-    *(uint8_t *)(arg2 + 0xc) = (uint8_t)arg2[0xc] | '\x01' << (sbyte)uVal4;
-    if (arg2[uVal4 + 3] == 0) {
-      uVal1 = *(int32_t *)(*(int32_t *)(arg1 + 0xd04) + *(int32_t *)(arg1 + 0xd08) * 4) *
-              *(int32_t *)(arg1 + 0xd10) + *(int32_t *)(arg1 + 0xd00);
-      *(int32_t *)(*(int32_t *)(arg1 + 0xd14) + uVal1) = *(int32_t *)(arg1 + 0xd08);
-      *(int32_t *)(arg1 + 0xd08) = *(int32_t *)(arg1 + 0xd08) + 1;
-      arg2[uVal4 + 3] = uVal1;
-      DynCubeNode_Init(arg1,uVal1,uVal4,uVal3,arg2[0xd]);
-      *(uint32_t **)(arg2[uVal4 + 3] + 8) = arg2;
+    uintValue3 = uintValue3 >> 1;
+    *(uint8_t *)(node + 0xc) = (uint8_t)node[0xc] | '\x01' << (sbyte)uintValue4;
+    if (node[uintValue4 + 3] == 0) {
+      uintValue1 = *(int32_t *)(*(int32_t *)(task + 0xd04) + *(int32_t *)(task + 0xd08) * 4) *
+              *(int32_t *)(task + 0xd10) + *(int32_t *)(task + 0xd00);
+      *(int32_t *)(*(int32_t *)(task + 0xd14) + uintValue1) = *(int32_t *)(task + 0xd08);
+      *(int32_t *)(task + 0xd08) = *(int32_t *)(task + 0xd08) + 1;
+      node[uintValue4 + 3] = uintValue1;
+      DynCubeNode_Init(task,uintValue1,uintValue4,uintValue3,node[0xd]);
+      *(uint32_t **)(node[uintValue4 + 3] + 8) = node;
     }
-    arg2 = (uint32_t *)arg2[uVal4 + 3];
+    node = (uint32_t *)node[uintValue4 + 3];
   }
-  *(uint16_t *)(arg2 + 0xe) = (uint16_t)arg2[0xe] | *(uint16_t *)(arg3 + 0x5c);
-  DynCubeNode_Link(arg2,arg3);
-  return;
+  *(uint16_t *)(node + 0xe) = (uint16_t)node[0xe] | *(uint16_t *)(object + 0x5c);
+  DynCubeNode_Link(node,object);
+  return 0;
 }

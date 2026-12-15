@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5E53
  * Module    : unknown
- * Signature : LONG Unresolved_004A5E53(uint32_t arg1, _EXCEPTION_POINTERS *arg2)
+ * Signature : LONG Unresolved_004A5E53(uint32_t param1, _EXCEPTION_POINTERS * param2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,71 +15,71 @@
  */
 #include "unknown.h"
 
-LONG Unresolved_004A5E53(uint32_t arg1, _EXCEPTION_POINTERS *arg2)
+LONG Unresolved_004A5E53(uint32_t param1, _EXCEPTION_POINTERS * param2)
 {
-  CodePointer * cPtr1;
-  uint32_t uVal2;
-  uint32_t uVal3;
+  CodePointer * charPtr1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
   int32_t * ptrVal4;
   LONG LVar5;
-  int32_t iVal6;
-  uint32_t * uPtr7;
+  int32_t intValue6;
+  uint32_t * uintPtr7;
 
-  ptrVal4 = (int32_t *)Unresolved_004A5F94(arg1);
-  uVal3 = globalData_009360b0;
-  if ((ptrVal4 == (int32_t *)0x0) || (cPtr1 = (CodePointer *)ptrVal4[2], cPtr1 == (CodePointer *)0x0)) {
-    LVar5 = UnhandledExceptionFilter(arg2);
+  ptrVal4 = (int32_t *)Unresolved_004A5F94(param1);
+  uintValue3 = globalData_009360b0;
+  if ((ptrVal4 == (int32_t *)0x0) || (charPtr1 = (CodePointer *)ptrVal4[2], charPtr1 == (CodePointer *)0x0)) {
+    LVar5 = UnhandledExceptionFilter(param2);
   }
-  else if (cPtr1 == (CodePointer *)0x5) {
+  else if (charPtr1 == (CodePointer *)0x5) {
     ptrVal4[2] = 0;
     LVar5 = 1;
   }
   else {
-    if (cPtr1 != (CodePointer *)0x1) {
-      globalData_009360b0 = arg2;
+    if (charPtr1 != (CodePointer *)0x1) {
+      globalData_009360b0 = param2;
       if (ptrVal4[1] == 8) {
         if (globalData_00543fa0 < globalData_00543fa4 + globalData_00543fa0) {
-          iVal6 = (globalData_00543fa4 + globalData_00543fa0) - globalData_00543fa0;
-          uPtr7 = (uint32_t *)(globalData_00543fa0 * 0xc + 0x543f30);
+          intValue6 = (globalData_00543fa4 + globalData_00543fa0) - globalData_00543fa0;
+          uintPtr7 = (uint32_t *)(globalData_00543fa0 * 0xc + 0x543f30);
           do {
-            *uPtr7 = 0;
-            uPtr7 = uPtr7 + 3;
-            iVal6 = iVal6 + -1;
-          } while (iVal6 != 0);
+            *uintPtr7 = 0;
+            uintPtr7 = uintPtr7 + 3;
+            intValue6 = intValue6 + -1;
+          } while (intValue6 != 0);
         }
-        uVal2 = globalData_00543fac;
-        iVal6 = *ptrVal4;
-        if (iVal6 == -0x3fffff72) {
+        uintValue2 = globalData_00543fac;
+        intValue6 = *ptrVal4;
+        if (intValue6 == -0x3fffff72) {
           globalData_00543fac = 0x83;
         }
-        else if (iVal6 == -0x3fffff70) {
+        else if (intValue6 == -0x3fffff70) {
           globalData_00543fac = 0x81;
         }
-        else if (iVal6 == -0x3fffff6f) {
+        else if (intValue6 == -0x3fffff6f) {
           globalData_00543fac = 0x84;
         }
-        else if (iVal6 == -0x3fffff6d) {
+        else if (intValue6 == -0x3fffff6d) {
           globalData_00543fac = 0x85;
         }
-        else if (iVal6 == -0x3fffff73) {
+        else if (intValue6 == -0x3fffff73) {
           globalData_00543fac = 0x82;
         }
-        else if (iVal6 == -0x3fffff71) {
+        else if (intValue6 == -0x3fffff71) {
           globalData_00543fac = 0x86;
         }
-        else if (iVal6 == -0x3fffff6e) {
+        else if (intValue6 == -0x3fffff6e) {
           globalData_00543fac = 0x8a;
         }
-        (*cPtr1)(8,globalData_00543fac);
-        globalData_00543fac = uVal2;
+        (*charPtr1)(8,globalData_00543fac);
+        globalData_00543fac = uintValue2;
       }
       else {
         ptrVal4[2] = 0;
-        (*cPtr1)(ptrVal4[1]);
+        (*charPtr1)(ptrVal4[1]);
       }
     }
     LVar5 = -1;
-    globalData_009360b0 = (_EXCEPTION_POINTERS *)uVal3;
+    globalData_009360b0 = (_EXCEPTION_POINTERS *)uintValue3;
   }
   return LVar5;
 }

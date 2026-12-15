@@ -3,7 +3,7 @@
  *
  * Name      : Building_WorldAdd
  * Module    : world
- * Signature : uint32_t Building_WorldAdd(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t Building_WorldAdd(int32_t valueB, int32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "world.h"
 
-uint32_t Building_WorldAdd(int32_t arg1, int32_t arg2)
+uint32_t Building_WorldAdd(int32_t valueB, int32_t arg)
 {
-  float fVal1;
+  float floatValue1;
   int32_t * ptrVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  uint32_t * uPtr5;
-  long double fVal6;
+  uint32_t event0;
+  uint32_t type;
+  uint32_t * uintPtr5;
+  long double radius;
 
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(valueB + 0x9c) <= *(float *)(valueB + 0xa0)) {
+    floatValue1 = *(float *)(valueB + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(valueB + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(valueB + 0x98) <= floatValue1) {
+    if (*(float *)(valueB + 0x9c) <= *(float *)(valueB + 0xa0)) {
+      floatValue1 = *(float *)(valueB + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(valueB + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(valueB + 0x98);
   }
-  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),8);
-  DynCube_Add(*(uint32_t *)(arg2 + 4),arg1,arg1 + 0x1d8,(float)(fVal6 * (long double)fVal1));
-  uVal3 = World_GetEvent0();
-  uVal4 = SectorObject_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uVal4 & 0xffff)])(arg1,arg2);
-  uPtr5 = *(uint32_t **)(arg1 + 8);
-  if ((*uPtr5 != 0) && (uPtr5 != (uint32_t *)0x0)) {
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(valueB + 0x6c),8);
+  DynCube_Add(*(uint32_t *)(arg + 4),valueB,valueB + 0x1d8,(float)(radius * (long double)floatValue1));
+  event0 = World_GetEvent0();
+  type = SectorObject_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (type & 0xffff)])(valueB,arg);
+  uintPtr5 = *(uint32_t **)(valueB + 8);
+  if ((*uintPtr5 != 0) && (uintPtr5 != (uint32_t *)0x0)) {
     do {
-      ptrVal2 = (int32_t *)*uPtr5;
+      ptrVal2 = (int32_t *)*uintPtr5;
       if (ptrVal2 == (int32_t *)0x0) {
-        uVal3 = 0;
+        event0 = 0;
       }
       else {
-        uVal3 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
+        event0 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = event0;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      uVal3 = World_GetEvent0();
-      if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr5[7]] != (CodePointer *)0x0)
+      event0 = World_GetEvent0();
+      if ((CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr5[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr5[7]])(uPtr5,arg2)
+        (*(CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr5[7]])(uintPtr5,arg)
         ;
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr5 != (uint32_t *)0x0);
+      uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr5 != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

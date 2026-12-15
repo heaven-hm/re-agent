@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Next
  * Module    : script
- * Signature : uint32_t Regex_Next(int32_t arg1, int32_t arg2, int32_t arg3)
+ * Signature : uint32_t Regex_Next(int32_t param1, int32_t param2, int32_t param3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "script.h"
 
-uint32_t Regex_Next(int32_t arg1, int32_t arg2, int32_t arg3)
+uint32_t Regex_Next(int32_t param1, int32_t param2, int32_t param3)
 {
-  if (arg2 < 0) {
+  if (param2 < 0) {
     return 0xffffffff;
   }
-  if (arg3 == 0) {
-    return *(uint32_t *)(arg1 + 0x10 + arg2 * 0x14);
+  if (param3 == 0) {
+    return *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0x10 + param2 * 0x14))));
   }
-  return *(uint32_t *)(arg1 + 0xc + arg2 * 0x14);
+  return *((uint32_t *)igi_ptr((uintptr_t)((param1 + 0xc + param2 * 0x14))));
 }

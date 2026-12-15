@@ -3,7 +3,7 @@
  *
  * Name      : Terminal_Create
  * Module    : terminal
- * Signature : uint32_t Terminal_Create(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Terminal_Create(int32_t task, uint32_t arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "terminal.h"
 
-uint32_t Terminal_Create(int32_t arg1, uint32_t arg2)
+uint32_t Terminal_Create(int32_t task, uint32_t arg)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
+  uint32_t taskList0;
+  uint32_t type;
 
-  uVal1 = Game_GetTaskList0(arg1);
-  QTaskList_Add(uVal1);
-  uVal2 = ExplodeObject_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[uVal2 & 0xffff])(arg1,arg2);
-  ExplodeObject_Setup(arg1,0x3f800000,0x3f000000,0x3f000000,0x3f800000,0,5,4,
+  taskList0 = Game_GetTaskList0(task);
+  QTaskList_Add(taskList0);
+  type = ExplodeObject_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(task,arg);
+  ExplodeObject_Setup(task,0x3f800000,0x3f000000,0x3f000000,0x3f800000,0,5,4,
                       string_explo_02_m_0053c690);
-  *(uint32_t *)(arg1 + 0x24c) = 0x40800000;
-  *(uint8_t *)(arg1 + 0x238) = 0;
-  *(uint8_t *)(arg1 + 0x239) = 0;
-  *(uint32_t *)(arg1 + 0x23c) = 0;
-  *(uint8_t *)(arg1 + 0x240) = 1;
-  *(uint8_t *)(arg1 + 0x241) = 0;
-  *(uint8_t *)(arg1 + 0x242) = 0;
-  *(uint32_t *)(arg1 + 0x244) = 0;
-  *(uint8_t *)(arg1 + 0x248) = 0;
-  VarString_Init(arg1 + 0x250);
-  return;
+  *(uint32_t *)(task + 0x24c) = 0x40800000;
+  *(uint8_t *)(task + 0x238) = 0;
+  *(uint8_t *)(task + 0x239) = 0;
+  *(uint32_t *)(task + 0x23c) = 0;
+  *(uint8_t *)(task + 0x240) = 1;
+  *(uint8_t *)(task + 0x241) = 0;
+  *(uint8_t *)(task + 0x242) = 0;
+  *(uint32_t *)(task + 0x244) = 0;
+  *(uint8_t *)(task + 0x248) = 0;
+  VarString_Init(task + 0x250);
+  return 0;
 }

@@ -3,9 +3,9 @@
  *
  * Name      : ModelFile_LoadPalettes
  * Module    : modelfile
- * Signature : uint32_t ModelFile_LoadPalettes(int32_t arg1)
+ * Signature : uint32_t ModelFile_LoadPalettes(int32_t filePtr)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,49 +15,49 @@
  */
 #include "modelfile.h"
 
-uint32_t ModelFile_LoadPalettes(int32_t arg1)
+uint32_t ModelFile_LoadPalettes(int32_t filePtr)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t intValue2;
   int32_t * ptrVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
+  uint32_t alloc;
+  uint32_t uintValue5;
+  int32_t intValue6;
   int32_t * ptrVal7;
 
-  iVal2 = arg1;
-  iVal6 = 0;
-  ptrVal3 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(arg1 + 8),0x50414c46,0);
-  iVal1 = *ptrVal3;
-  *(int32_t *)(arg1 + 0x44) = iVal1;
-  if (iVal1 < 1) {
-    *(uint32_t *)(arg1 + 0x3c) = 0;
+  intValue2 = filePtr;
+  intValue6 = 0;
+  ptrVal3 = (int32_t *)Mtp_FindChunk(*(uint32_t *)(filePtr + 8),0x50414c46,0);
+  intValue1 = *ptrVal3;
+  *(int32_t *)(filePtr + 0x44) = intValue1;
+  if (intValue1 < 1) {
+    *(uint32_t *)(filePtr + 0x3c) = 0;
   }
   else {
-    uVal4 = Mem_Alloc(iVal1 * 0xc,4);
+    alloc = Mem_Alloc(intValue1 * 0xc,4);
     ptrVal3 = ptrVal3 + 1;
-    *(uint32_t *)(arg1 + 0x3c) = uVal4;
-    if (0 < iVal1) {
-      arg1 = iVal1;
+    *(uint32_t *)(filePtr + 0x3c) = alloc;
+    if (0 < intValue1) {
+      filePtr = intValue1;
       do {
         Game_DataSymbolLoad(&globalData_00a4ec6c,string_spalettes_s_pal_00548338,&globalData_00a4ed6c,ptrVal3);
-        Palette_Load(*(int32_t *)(iVal2 + 0x3c) + iVal6,&globalData_00a4ec6c);
-        uVal5 = 0xffffffff;
+        Palette_Load(*(int32_t *)(intValue2 + 0x3c) + intValue6,&globalData_00a4ec6c);
+        uintValue5 = 0xffffffff;
         ptrVal7 = ptrVal3;
         do {
-          if (uVal5 == 0) break;
-          uVal5 = uVal5 - 1;
-          iVal1 = *ptrVal7;
+          if (uintValue5 == 0) break;
+          uintValue5 = uintValue5 - 1;
+          intValue1 = *ptrVal7;
           ptrVal7 = (int32_t *)((int32_t)ptrVal7 + 1);
-        } while ((char)iVal1 != '\0');
-        iVal6 = iVal6 + 0xc;
-        arg1 = arg1 + -1;
-        ptrVal3 = (int32_t *)((int32_t)ptrVal3 + ~uVal5);
-        if (arg1 == 0) {
-          return;
+        } while ((char)intValue1 != '\0');
+        intValue6 = intValue6 + 0xc;
+        filePtr = filePtr + -1;
+        ptrVal3 = (int32_t *)((int32_t)ptrVal3 + ~uintValue5);
+        if (filePtr == 0) {
+          return 0;
         }
       } while( true );
     }
   }
-  return;
+  return 0;
 }

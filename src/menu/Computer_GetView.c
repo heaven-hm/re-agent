@@ -20,5 +20,5 @@ uint32_t Computer_GetView(void)
   if (globalData_005be2cc == 0) {
     return 0;
   }
-  return *(uint32_t *)(globalData_005be2cc + 0x130);
+  return *((uint32_t *)igi_ptr((uintptr_t)((globalData_005be2cc + 0x130))));
 }

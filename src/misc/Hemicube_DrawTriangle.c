@@ -3,7 +3,7 @@
  *
  * Name      : Hemicube_DrawTriangle
  * Module    : misc
- * Signature : uint32_t Hemicube_DrawTriangle(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, uint32_t arg5, int32_t arg6, int32_t arg7, int32_t arg8, int32_t arg9, int32_t arg10, float *arg11, float *arg12, float *arg13, float *arg14, float *arg15, float *arg16, int32_t arg17)
+ * Signature : uint32_t Hemicube_DrawTriangle(int32_t color, int32_t depth, int32_t pitch, int32_t ids, uint32_t idW, int32_t idH, int32_t minX, int32_t minY, int32_t maxX, int32_t maxY, float * valueA, float * valueB, float * count, float * target, float * textBox, float * texCoord, int32_t affine)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,392 +15,392 @@
  */
 #include "misc.h"
 
-uint32_t Hemicube_DrawTriangle(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, uint32_t arg5, int32_t arg6, int32_t arg7, int32_t arg8, int32_t arg9, int32_t arg10, float *arg11, float *arg12, float *arg13, float *arg14, float *arg15, float *arg16, int32_t arg17)
+uint32_t Hemicube_DrawTriangle(int32_t color, int32_t depth, int32_t pitch, int32_t ids, uint32_t idW, int32_t idH, int32_t minX, int32_t minY, int32_t maxX, int32_t maxY, float * valueA, float * valueB, float * count, float * target, float * textBox, float * texCoord, int32_t affine)
 {
-  uint32_t uVal1;
-  double dVal2;
-  double dVal3;
-  double dVal4;
-  double dVal5;
-  float fVal6;
-  float fVal7;
-  float fVal8;
-  float fVal9;
-  float fVal10;
-  double dVal11;
-  bool bVal12;
-  int32_t iVal13;
-  uint32_t uVal14;
-  uint8_t bVal15;
-  float * fPtr16;
-  uint32_t uVal17;
-  float * fPtr18;
-  int32_t iVal19;
-  int32_t iVal20;
-  long double fVal21;
-  long double fVal22;
-  long double fVal23;
-  long double fVal24;
-  long double fVal25;
-  float local_88 [2];
-  float local_80 [8];
-  double local_60;
-  float * local_58;
-  double local_54;
-  float * local_40;
-  double local_2c;
-  float * local_20;
-  int32_t local_1c;
-  double local_14;
-  double local_c;
+  uint32_t uintValue1;
+  double doubleValue2;
+  double doubleValue3;
+  double doubleValue4;
+  double doubleValue5;
+  float floatValue6;
+  float floatValue7;
+  float floatValue8;
+  float floatValue9;
+  float floatValue10;
+  double doubleValue11;
+  bool byteValue12;
+  int32_t intValue13;
+  uint32_t uintValue14;
+  uint8_t byteValue15;
+  float * floatPtr16;
+  uint32_t uintValue17;
+  float * floatPtr18;
+  int32_t intValue19;
+  int32_t intValue20;
+  long double floatValue21;
+  long double floatValue22;
+  long double floatValue23;
+  long double floatValue24;
+  long double floatValue25;
+  float localVar_88 [2];
+  float localVar_80 [8];
+  double localVar_60;
+  float * localVar_58;
+  double localVar_54;
+  float * localVar_40;
+  double localVar_2c;
+  float * localVar_20;
+  int32_t localVar_1c;
+  double localVar_14;
+  double localVar_c;
 
-  local_58 = arg11;
-  bVal12 = false;
-  if ((arg11[1] <= arg12[1]) || (arg11[1] <= arg13[1])) {
-    if (arg13[1] < arg12[1]) {
-      arg11 = arg12;
-      local_40 = arg15;
+  localVar_58 = valueA;
+  byteValue12 = false;
+  if ((valueA[1] <= valueB[1]) || (valueA[1] <= count[1])) {
+    if (count[1] < valueB[1]) {
+      valueA = valueB;
+      localVar_40 = textBox;
     }
     else {
-      arg11 = arg13;
-      local_40 = arg16;
+      valueA = count;
+      localVar_40 = texCoord;
     }
   }
   else {
-    local_40 = arg14;
+    localVar_40 = target;
   }
-  if ((arg12[1] <= local_58[1]) || (arg13[1] <= local_58[1])) {
-    if (arg13[1] <= arg12[1]) {
-      local_20 = arg13;
-      fPtr18 = arg16;
+  if ((valueB[1] <= localVar_58[1]) || (count[1] <= localVar_58[1])) {
+    if (count[1] <= valueB[1]) {
+      localVar_20 = count;
+      floatPtr18 = texCoord;
     }
     else {
-      local_20 = arg12;
-      fPtr18 = arg15;
+      localVar_20 = valueB;
+      floatPtr18 = textBox;
     }
   }
   else {
-    local_20 = local_58;
-    fPtr18 = arg14;
+    localVar_20 = localVar_58;
+    floatPtr18 = target;
   }
-  if (local_20[1] != arg11[1]) {
-    if ((local_58 == local_20) || (local_58 == arg11)) {
-      if ((arg12 == local_20) || (arg12 == arg11)) {
-        local_58 = arg13;
-        arg14 = arg16;
+  if (localVar_20[1] != valueA[1]) {
+    if ((localVar_58 == localVar_20) || (localVar_58 == valueA)) {
+      if ((valueB == localVar_20) || (valueB == valueA)) {
+        localVar_58 = count;
+        target = texCoord;
       }
       else {
-        local_58 = arg12;
-        arg14 = arg15;
+        localVar_58 = valueB;
+        target = textBox;
       }
     }
     else {
     }
-    fVal6 = (*arg11 - *local_20) * ((local_58[1] - local_20[1]) / (arg11[1] - local_20[1])) +
-            *local_20;
-    if (fVal6 <= *local_58) {
-      if (*local_58 <= fVal6) {
-        return;
+    floatValue6 = (*valueA - *localVar_20) * ((localVar_58[1] - localVar_20[1]) / (valueA[1] - localVar_20[1])) +
+            *localVar_20;
+    if (floatValue6 <= *localVar_58) {
+      if (*localVar_58 <= floatValue6) {
+        return 0;
       }
-      arg13 = local_80;
-      arg12 = local_88;
-      fPtr16 = arg14;
-      arg15 = local_58;
+      count = localVar_80;
+      valueB = localVar_88;
+      floatPtr16 = target;
+      textBox = localVar_58;
     }
     else {
-      arg15 = local_80;
-      fPtr16 = local_88;
-      arg12 = arg14;
-      arg13 = local_58;
+      textBox = localVar_80;
+      floatPtr16 = localVar_88;
+      valueB = target;
+      count = localVar_58;
     }
-    uVal1 = arg5 - 1;
-    uVal17 = arg6 - 1;
-    iVal20 = 0x1f;
-    if (arg5 != 0) {
-      for (; arg5 >> iVal20 == 0; iVal20 = iVal20 + -1) {
+    uintValue1 = idW - 1;
+    uintValue17 = idH - 1;
+    intValue20 = 0x1f;
+    if (idW != 0) {
+      for (; idW >> intValue20 == 0; intValue20 = intValue20 + -1) {
       }
     }
-    if (local_20[1] < 0.0) {
-      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(local_20[1]));
-      arg14 = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(local_c), 0));
+    if (localVar_20[1] < 0.0) {
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(localVar_20[1]));
+      target = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(localVar_c), 0));
     }
     else {
-      igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(local_20[1] + 0.99999));
-      arg14 = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(local_c), 0));
+      igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(localVar_20[1] + 0.99999));
+      target = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(localVar_c), 0));
     }
-    if (local_58[1] < 0.0) {
-      local_c = (double)(int64_t)ROUND(local_58[1] - 0.99999);
+    if (localVar_58[1] < 0.0) {
+      localVar_c = (double)(int64_t)ROUND(localVar_58[1] - 0.99999);
     }
     else {
-      local_c = (double)(int64_t)ROUND(local_58[1]);
+      localVar_c = (double)(int64_t)ROUND(localVar_58[1]);
     }
-    if ((int32_t)arg14 < arg8) {
-      arg14 = (float *)arg8;
+    if ((int32_t)target < minY) {
+      target = (float *)minY;
     }
-    arg6 = igi_subpiece32((const void *)&(local_c), 0) + 1;
-    if (arg10 < (int32_t)(igi_subpiece32((const void *)&(local_c), 0) + 1)) {
-      arg6 = arg10;
+    idH = igi_subpiece32((const void *)&(localVar_c), 0) + 1;
+    if (maxY < (int32_t)(igi_subpiece32((const void *)&(localVar_c), 0) + 1)) {
+      idH = maxY;
     }
-    bVal15 = (uint8_t)iVal20;
-    if ((int32_t)arg14 < arg6) {
-      bVal12 = true;
-      fVal6 = *arg15 - *arg13;
-      fVal7 = local_58[1] - local_20[1];
-      if (arg13 == local_58) {
-        fVal9 = (*arg13 - *local_20) / fVal7;
+    byteValue15 = (uint8_t)intValue20;
+    if ((int32_t)target < idH) {
+      byteValue12 = true;
+      floatValue6 = *textBox - *count;
+      floatValue7 = localVar_58[1] - localVar_20[1];
+      if (count == localVar_58) {
+        floatValue9 = (*count - *localVar_20) / floatValue7;
       }
       else {
-        fVal9 = (*arg11 - *local_20) / (arg11[1] - local_20[1]);
+        floatValue9 = (*valueA - *localVar_20) / (valueA[1] - localVar_20[1]);
       }
-      local_60 = (double)fVal9;
-      if (arg15 == local_58) {
-        fVal8 = (*arg15 - *local_20) / fVal7;
+      localVar_60 = (double)floatValue9;
+      if (textBox == localVar_58) {
+        floatValue8 = (*textBox - *localVar_20) / floatValue7;
       }
       else {
-        fVal8 = (*arg11 - *local_20) / (arg11[1] - local_20[1]);
+        floatValue8 = (*valueA - *localVar_20) / (valueA[1] - localVar_20[1]);
       }
-      local_54 = (double)fVal8;
-      fVal10 = (arg13[2] - local_20[2]) / fVal7;
-      dVal2 = (double)((*arg12 - *fPtr18) / fVal7);
-      dVal3 = (double)((arg12[1] - fPtr18[1]) / fVal7);
-      fVal7 = (arg15[2] - arg13[2]) / fVal6;
-      fVal8 = (*fPtr16 - *arg12) / fVal6;
-      iVal20 = (int32_t)arg14 * arg3;
-      fVal6 = (fPtr16[1] - arg12[1]) / fVal6;
-      arg6 = arg6 - (int32_t)arg14;
-      dVal4 = (double)((long double)(int32_t)arg14 - (long double)local_20[1]);
-      fVal21 = ((long double)(int32_t)arg14 - (long double)local_20[1]) * (long double)fVal9 + (long double)*local_20
+      localVar_54 = (double)floatValue8;
+      floatValue10 = (count[2] - localVar_20[2]) / floatValue7;
+      doubleValue2 = (double)((*valueB - *floatPtr18) / floatValue7);
+      doubleValue3 = (double)((valueB[1] - floatPtr18[1]) / floatValue7);
+      floatValue7 = (textBox[2] - count[2]) / floatValue6;
+      floatValue8 = (*floatPtr16 - *valueB) / floatValue6;
+      intValue20 = (int32_t)target * pitch;
+      floatValue6 = (floatPtr16[1] - valueB[1]) / floatValue6;
+      idH = idH - (int32_t)target;
+      doubleValue4 = (double)((long double)(int32_t)target - (long double)localVar_20[1]);
+      floatValue21 = ((long double)(int32_t)target - (long double)localVar_20[1]) * (long double)floatValue9 + (long double)*localVar_20
       ;
-      dVal5 = dVal4 * local_54 + (double)*local_20;
-      fVal22 = (long double)dVal4 * (long double)fVal10 + (long double)local_20[2];
-      local_2c = dVal4 * dVal2 + (double)*fPtr18;
-      local_14 = dVal4 * dVal3 + (double)fPtr18[1];
+      doubleValue5 = doubleValue4 * localVar_54 + (double)*localVar_20;
+      floatValue22 = (long double)doubleValue4 * (long double)floatValue10 + (long double)localVar_20[2];
+      localVar_2c = doubleValue4 * doubleValue2 + (double)*floatPtr18;
+      localVar_14 = doubleValue4 * doubleValue3 + (double)floatPtr18[1];
       do {
-        if (fVal21 < (long double)0.0) {
-          igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(fVal21));
-          arg14 = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(local_c), 0));
+        if (floatValue21 < (long double)0.0) {
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(floatValue21));
+          target = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(localVar_c), 0));
         }
         else {
-          igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(fVal21 + (long double)0.9999899864196777));
-          arg14 = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(local_c), 0));
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(floatValue21 + (long double)0.9999899864196777));
+          target = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(localVar_c), 0));
         }
-        if (dVal5 < 0.0) {
-          igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(dVal5 - 0.9999899864196777));
+        if (doubleValue5 < 0.0) {
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(doubleValue5 - 0.9999899864196777));
         }
         else {
-          igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(dVal5));
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(doubleValue5));
         }
-        if ((int32_t)arg14 < arg7) {
-          arg14 = (float *)arg7;
+        if ((int32_t)target < minX) {
+          target = (float *)minX;
         }
-        iVal13 = igi_subpiece32((const void *)&(local_c), 0) + 1;
-        if (arg9 < (int32_t)(igi_subpiece32((const void *)&(local_c), 0) + 1)) {
-          iVal13 = arg9;
+        intValue13 = igi_subpiece32((const void *)&(localVar_c), 0) + 1;
+        if (maxX < (int32_t)(igi_subpiece32((const void *)&(localVar_c), 0) + 1)) {
+          intValue13 = maxX;
         }
-        if (arg17 == 0) {
-          if ((int32_t)arg14 < iVal13) {
-            iVal19 = ((int32_t)arg14 + iVal20) * 4;
-            fPtr18 = (float *)(iVal19 + arg2);
-            iVal19 = iVal19 - (int32_t)fPtr18;
-            dVal4 = (double)((long double)(int32_t)arg14 - fVal21);
-            iVal13 = iVal13 - (int32_t)arg14;
-            fVal23 = ((long double)(int32_t)arg14 - fVal21) * (long double)fVal7 + fVal22;
-            fVal24 = (long double)dVal4 * (long double)fVal8 + (long double)local_2c;
-            fVal25 = (long double)dVal4 * (long double)fVal6 + (long double)local_14;
+        if (affine == 0) {
+          if ((int32_t)target < intValue13) {
+            intValue19 = ((int32_t)target + intValue20) * 4;
+            floatPtr18 = (float *)(intValue19 + depth);
+            intValue19 = intValue19 - (int32_t)floatPtr18;
+            doubleValue4 = (double)((long double)(int32_t)target - floatValue21);
+            intValue13 = intValue13 - (int32_t)target;
+            floatValue23 = ((long double)(int32_t)target - floatValue21) * (long double)floatValue7 + floatValue22;
+            floatValue24 = (long double)doubleValue4 * (long double)floatValue8 + (long double)localVar_2c;
+            floatValue25 = (long double)doubleValue4 * (long double)floatValue6 + (long double)localVar_14;
             do {
-              if ((long double)*fPtr18 < fVal23) {
-                igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(((long double)1.0 / fVal23) * fVal25));
-                uVal14 = igi_subpiece32((const void *)&(local_c), 0) & uVal17;
-                igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(((long double)1.0 / fVal23) * fVal24));
-                *(uint32_t *)(uintptr_t)(int64_t)((iVal19 + arg1 + (int32_t)fPtr18)) =
-                     *(uint32_t *)(uintptr_t)(int64_t)((arg4 + ((uVal14 << (bVal15 & 0x1f)) + (igi_subpiece32((const void *)&(local_c), 0) & uVal1)) * 4));
-                *fPtr18 = (float)fVal23;
+              if ((long double)*floatPtr18 < floatValue23) {
+                igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(((long double)1.0 / floatValue23) * floatValue25));
+                uintValue14 = igi_subpiece32((const void *)&(localVar_c), 0) & uintValue17;
+                igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(((long double)1.0 / floatValue23) * floatValue24));
+                *(uint32_t *)(uintptr_t)(int64_t)((intValue19 + color + (int32_t)floatPtr18)) =
+                     *(uint32_t *)(uintptr_t)(int64_t)((ids + ((uintValue14 << (byteValue15 & 0x1f)) + (igi_subpiece32((const void *)&(localVar_c), 0) & uintValue1)) * 4));
+                *floatPtr18 = (float)floatValue23;
               }
-              fVal23 = fVal23 + (long double)fVal7;
-              fVal24 = fVal24 + (long double)fVal8;
-              fVal25 = fVal25 + (long double)fVal6;
-              fPtr18 = fPtr18 + 1;
-              iVal13 = iVal13 + -1;
-            } while (iVal13 != 0);
+              floatValue23 = floatValue23 + (long double)floatValue7;
+              floatValue24 = floatValue24 + (long double)floatValue8;
+              floatValue25 = floatValue25 + (long double)floatValue6;
+              floatPtr18 = floatPtr18 + 1;
+              intValue13 = intValue13 + -1;
+            } while (intValue13 != 0);
           }
         }
-        else if ((int32_t)arg14 < iVal13) {
-          iVal19 = ((int32_t)arg14 + iVal20) * 4;
-          fPtr18 = (float *)(iVal19 + arg2);
-          iVal19 = iVal19 - (int32_t)fPtr18;
-          dVal4 = (double)((long double)(int32_t)arg14 - fVal21);
-          iVal13 = iVal13 - (int32_t)arg14;
-          fVal23 = ((long double)(int32_t)arg14 - fVal21) * (long double)fVal7 + fVal22;
-          dVal11 = dVal4 * (double)fVal8 + local_2c;
-          dVal4 = dVal4 * (double)fVal6 + local_14;
+        else if ((int32_t)target < intValue13) {
+          intValue19 = ((int32_t)target + intValue20) * 4;
+          floatPtr18 = (float *)(intValue19 + depth);
+          intValue19 = intValue19 - (int32_t)floatPtr18;
+          doubleValue4 = (double)((long double)(int32_t)target - floatValue21);
+          intValue13 = intValue13 - (int32_t)target;
+          floatValue23 = ((long double)(int32_t)target - floatValue21) * (long double)floatValue7 + floatValue22;
+          doubleValue11 = doubleValue4 * (double)floatValue8 + localVar_2c;
+          doubleValue4 = doubleValue4 * (double)floatValue6 + localVar_14;
           do {
-            if (fVal23 < (long double)*fPtr18) {
-              igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(dVal4));
-              uVal14 = igi_subpiece32((const void *)&(local_c), 0) & uVal17;
-              igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(dVal11));
-              *(uint32_t *)(uintptr_t)(int64_t)((iVal19 + arg1 + (int32_t)fPtr18)) =
-                   *(uint32_t *)(uintptr_t)(int64_t)((arg4 + ((uVal14 << (bVal15 & 0x1f)) + (igi_subpiece32((const void *)&(local_c), 0) & uVal1)) * 4));
-              *fPtr18 = (float)fVal23;
+            if (floatValue23 < (long double)*floatPtr18) {
+              igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(doubleValue4));
+              uintValue14 = igi_subpiece32((const void *)&(localVar_c), 0) & uintValue17;
+              igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(doubleValue11));
+              *(uint32_t *)(uintptr_t)(int64_t)((intValue19 + color + (int32_t)floatPtr18)) =
+                   *(uint32_t *)(uintptr_t)(int64_t)((ids + ((uintValue14 << (byteValue15 & 0x1f)) + (igi_subpiece32((const void *)&(localVar_c), 0) & uintValue1)) * 4));
+              *floatPtr18 = (float)floatValue23;
             }
-            fVal23 = fVal23 + (long double)fVal7;
-            dVal11 = dVal11 + (double)fVal8;
-            dVal4 = dVal4 + (double)fVal6;
-            fPtr18 = fPtr18 + 1;
-            iVal13 = iVal13 + -1;
-          } while (iVal13 != 0);
+            floatValue23 = floatValue23 + (long double)floatValue7;
+            doubleValue11 = doubleValue11 + (double)floatValue8;
+            doubleValue4 = doubleValue4 + (double)floatValue6;
+            floatPtr18 = floatPtr18 + 1;
+            intValue13 = intValue13 + -1;
+          } while (intValue13 != 0);
         }
-        fVal21 = fVal21 + (long double)fVal9;
-        dVal5 = dVal5 + local_54;
-        fVal22 = fVal22 + (long double)fVal10;
-        local_2c = local_2c + dVal2;
-        iVal20 = iVal20 + arg3;
-        arg6 = arg6 + -1;
-        local_14 = local_14 + dVal3;
-      } while (arg6 != 0);
-      local_c = dVal5;
+        floatValue21 = floatValue21 + (long double)floatValue9;
+        doubleValue5 = doubleValue5 + localVar_54;
+        floatValue22 = floatValue22 + (long double)floatValue10;
+        localVar_2c = localVar_2c + doubleValue2;
+        intValue20 = intValue20 + pitch;
+        idH = idH + -1;
+        localVar_14 = localVar_14 + doubleValue3;
+      } while (idH != 0);
+      localVar_c = doubleValue5;
     }
     else {
-      fVal21 = (long double)local_c;
+      floatValue21 = (long double)localVar_c;
     }
-    if (local_58[1] < 0.0) {
-      local_1c = (int32_t)(int64_t)ROUND(local_58[1]);
-      arg14 = (float *)local_1c;
-    }
-    else {
-      local_1c = (int32_t)(int64_t)ROUND(local_58[1] + 0.99999);
-      arg14 = (float *)local_1c;
-    }
-    if (arg11[1] < 0.0) {
-      local_1c = (int32_t)(int64_t)ROUND(arg11[1] - 0.99999);
+    if (localVar_58[1] < 0.0) {
+      localVar_1c = (int32_t)(int64_t)ROUND(localVar_58[1]);
+      target = (float *)localVar_1c;
     }
     else {
-      local_1c = (int32_t)(int64_t)ROUND(arg11[1]);
+      localVar_1c = (int32_t)(int64_t)ROUND(localVar_58[1] + 0.99999);
+      target = (float *)localVar_1c;
     }
-    if ((int32_t)arg14 < arg8) {
-      arg14 = (float *)arg8;
+    if (valueA[1] < 0.0) {
+      localVar_1c = (int32_t)(int64_t)ROUND(valueA[1] - 0.99999);
     }
-    arg8 = local_1c + 1;
-    if (arg10 < local_1c + 1) {
-      arg8 = arg10;
+    else {
+      localVar_1c = (int32_t)(int64_t)ROUND(valueA[1]);
     }
-    if ((int32_t)arg14 < arg8) {
-      fVal6 = *arg15 - *arg13;
-      fVal7 = arg11[1] - local_58[1];
-      if (arg13 == local_58) {
-        local_60 = (double)((*arg11 - *arg13) / fVal7);
+    if ((int32_t)target < minY) {
+      target = (float *)minY;
+    }
+    minY = localVar_1c + 1;
+    if (maxY < localVar_1c + 1) {
+      minY = maxY;
+    }
+    if ((int32_t)target < minY) {
+      floatValue6 = *textBox - *count;
+      floatValue7 = valueA[1] - localVar_58[1];
+      if (count == localVar_58) {
+        localVar_60 = (double)((*valueA - *count) / floatValue7);
       }
-      else if (!bVal12) {
-        local_60 = (double)((*arg11 - *local_20) / (arg11[1] - local_20[1]));
+      else if (!byteValue12) {
+        localVar_60 = (double)((*valueA - *localVar_20) / (valueA[1] - localVar_20[1]));
       }
-      if (arg15 == local_58) {
-        local_54 = (double)((*arg11 - *arg15) / fVal7);
+      if (textBox == localVar_58) {
+        localVar_54 = (double)((*valueA - *textBox) / floatValue7);
       }
-      else if (!bVal12) {
-        local_54 = (double)((*arg11 - *local_20) / (arg11[1] - local_20[1]));
+      else if (!byteValue12) {
+        localVar_54 = (double)((*valueA - *localVar_20) / (valueA[1] - localVar_20[1]));
       }
-      fVal8 = (arg11[2] - arg13[2]) / fVal7;
-      dVal2 = (double)((*local_40 - *arg12) / fVal7);
-      dVal3 = (double)((local_40[1] - arg12[1]) / fVal7);
-      fVal7 = (arg15[2] - arg13[2]) / fVal6;
-      fVal9 = (*fPtr16 - *arg12) / fVal6;
-      fVal6 = (fPtr16[1] - arg12[1]) / fVal6;
-      fVal10 = (float)(int32_t)arg14 - local_58[1];
-      dVal4 = (double)fVal10;
-      if ((arg13 == local_58) || (!bVal12)) {
-        fVal21 = (long double)fVal10 * (long double)local_60 + (long double)*arg13;
+      floatValue8 = (valueA[2] - count[2]) / floatValue7;
+      doubleValue2 = (double)((*localVar_40 - *valueB) / floatValue7);
+      doubleValue3 = (double)((localVar_40[1] - valueB[1]) / floatValue7);
+      floatValue7 = (textBox[2] - count[2]) / floatValue6;
+      floatValue9 = (*floatPtr16 - *valueB) / floatValue6;
+      floatValue6 = (floatPtr16[1] - valueB[1]) / floatValue6;
+      floatValue10 = (float)(int32_t)target - localVar_58[1];
+      doubleValue4 = (double)floatValue10;
+      if ((count == localVar_58) || (!byteValue12)) {
+        floatValue21 = (long double)floatValue10 * (long double)localVar_60 + (long double)*count;
       }
-      if ((arg15 == local_58) || (!bVal12)) {
-        local_c = dVal4 * local_54 + (double)*arg15;
+      if ((textBox == localVar_58) || (!byteValue12)) {
+        localVar_c = doubleValue4 * localVar_54 + (double)*textBox;
       }
-      fVal22 = (long double)fVal10 * (long double)fVal8 + (long double)arg13[2];
-      local_2c = dVal4 * dVal2 + (double)*arg12;
-      arg15 = (float *)(uintptr_t)(int64_t)(((int32_t)arg14 * arg3));
-      local_14 = dVal4 * dVal3 + (double)arg12[1];
-      arg8 = arg8 - (int32_t)arg14;
-      dVal4 = local_c;
+      floatValue22 = (long double)floatValue10 * (long double)floatValue8 + (long double)count[2];
+      localVar_2c = doubleValue4 * doubleValue2 + (double)*valueB;
+      textBox = (float *)(uintptr_t)(int64_t)(((int32_t)target * pitch));
+      localVar_14 = doubleValue4 * doubleValue3 + (double)valueB[1];
+      minY = minY - (int32_t)target;
+      doubleValue4 = localVar_c;
       do {
-        if (fVal21 < (long double)0.0) {
-          igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(fVal21));
-          arg14 = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(local_c), 0));
+        if (floatValue21 < (long double)0.0) {
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(floatValue21));
+          target = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(localVar_c), 0));
         }
         else {
-          igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(fVal21 + (long double)0.9999899864196777));
-          arg14 = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(local_c), 0));
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(floatValue21 + (long double)0.9999899864196777));
+          target = (float *)(uintptr_t)(int64_t)(igi_subpiece32((const void *)&(localVar_c), 0));
         }
-        if (dVal4 < 0.0) {
-          igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(dVal4 - 0.9999899864196777));
+        if (doubleValue4 < 0.0) {
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(doubleValue4 - 0.9999899864196777));
         }
         else {
-          igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(dVal4));
+          igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(doubleValue4));
         }
-        if ((int32_t)arg14 < arg7) {
-          arg14 = (float *)arg7;
+        if ((int32_t)target < minX) {
+          target = (float *)minX;
         }
-        iVal20 = igi_subpiece32((const void *)&(local_c), 0) + 1;
-        if (arg9 < (int32_t)(igi_subpiece32((const void *)&(local_c), 0) + 1)) {
-          iVal20 = arg9;
+        intValue20 = igi_subpiece32((const void *)&(localVar_c), 0) + 1;
+        if (maxX < (int32_t)(igi_subpiece32((const void *)&(localVar_c), 0) + 1)) {
+          intValue20 = maxX;
         }
-        if (arg17 == 0) {
-          if ((int32_t)arg14 < iVal20) {
-            iVal13 = ((int32_t)arg14 + (int32_t)arg15) * 4;
-            fPtr18 = (float *)(iVal13 + arg2);
-            iVal13 = iVal13 - (int32_t)fPtr18;
-            dVal5 = (double)((long double)(int32_t)arg14 - fVal21);
-            iVal20 = iVal20 - (int32_t)arg14;
-            fVal23 = ((long double)(int32_t)arg14 - fVal21) * (long double)fVal7 + fVal22;
-            fVal24 = (long double)dVal5 * (long double)fVal9 + (long double)local_2c;
-            fVal25 = (long double)dVal5 * (long double)fVal6 + (long double)local_14;
+        if (affine == 0) {
+          if ((int32_t)target < intValue20) {
+            intValue13 = ((int32_t)target + (int32_t)textBox) * 4;
+            floatPtr18 = (float *)(intValue13 + depth);
+            intValue13 = intValue13 - (int32_t)floatPtr18;
+            doubleValue5 = (double)((long double)(int32_t)target - floatValue21);
+            intValue20 = intValue20 - (int32_t)target;
+            floatValue23 = ((long double)(int32_t)target - floatValue21) * (long double)floatValue7 + floatValue22;
+            floatValue24 = (long double)doubleValue5 * (long double)floatValue9 + (long double)localVar_2c;
+            floatValue25 = (long double)doubleValue5 * (long double)floatValue6 + (long double)localVar_14;
             do {
-              if ((long double)*fPtr18 < fVal23) {
-                igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(((long double)1.0 / fVal23) * fVal25));
-                uVal14 = igi_subpiece32((const void *)&(local_c), 0) & uVal17;
-                igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(((long double)1.0 / fVal23) * fVal24));
-                *(uint32_t *)(uintptr_t)(int64_t)((iVal13 + arg1 + (int32_t)fPtr18)) =
-                     *(uint32_t *)(uintptr_t)(int64_t)((arg4 + ((uVal14 << (bVal15 & 0x1f)) + (igi_subpiece32((const void *)&(local_c), 0) & uVal1)) * 4));
-                *fPtr18 = (float)fVal23;
+              if ((long double)*floatPtr18 < floatValue23) {
+                igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(((long double)1.0 / floatValue23) * floatValue25));
+                uintValue14 = igi_subpiece32((const void *)&(localVar_c), 0) & uintValue17;
+                igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(((long double)1.0 / floatValue23) * floatValue24));
+                *(uint32_t *)(uintptr_t)(int64_t)((intValue13 + color + (int32_t)floatPtr18)) =
+                     *(uint32_t *)(uintptr_t)(int64_t)((ids + ((uintValue14 << (byteValue15 & 0x1f)) + (igi_subpiece32((const void *)&(localVar_c), 0) & uintValue1)) * 4));
+                *floatPtr18 = (float)floatValue23;
               }
-              fVal23 = fVal23 + (long double)fVal7;
-              fVal24 = fVal24 + (long double)fVal9;
-              fVal25 = fVal25 + (long double)fVal6;
-              fPtr18 = fPtr18 + 1;
-              iVal20 = iVal20 + -1;
-            } while (iVal20 != 0);
+              floatValue23 = floatValue23 + (long double)floatValue7;
+              floatValue24 = floatValue24 + (long double)floatValue9;
+              floatValue25 = floatValue25 + (long double)floatValue6;
+              floatPtr18 = floatPtr18 + 1;
+              intValue20 = intValue20 + -1;
+            } while (intValue20 != 0);
           }
         }
-        else if ((int32_t)arg14 < iVal20) {
-          iVal13 = ((int32_t)arg14 + (int32_t)arg15) * 4;
-          fPtr18 = (float *)(iVal13 + arg2);
-          iVal13 = iVal13 - (int32_t)fPtr18;
-          dVal5 = (double)((long double)(int32_t)arg14 - fVal21);
-          iVal20 = iVal20 - (int32_t)arg14;
-          fVal23 = ((long double)(int32_t)arg14 - fVal21) * (long double)fVal7 + fVal22;
-          dVal11 = dVal5 * (double)fVal9 + local_2c;
-          dVal5 = dVal5 * (double)fVal6 + local_14;
+        else if ((int32_t)target < intValue20) {
+          intValue13 = ((int32_t)target + (int32_t)textBox) * 4;
+          floatPtr18 = (float *)(intValue13 + depth);
+          intValue13 = intValue13 - (int32_t)floatPtr18;
+          doubleValue5 = (double)((long double)(int32_t)target - floatValue21);
+          intValue20 = intValue20 - (int32_t)target;
+          floatValue23 = ((long double)(int32_t)target - floatValue21) * (long double)floatValue7 + floatValue22;
+          doubleValue11 = doubleValue5 * (double)floatValue9 + localVar_2c;
+          doubleValue5 = doubleValue5 * (double)floatValue6 + localVar_14;
           do {
-            if (fVal23 < (long double)*fPtr18) {
-              igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(dVal5));
-              uVal14 = igi_subpiece32((const void *)&(local_c), 0) & uVal17;
-              igi_store_subpiece32((void *)&((__typeof__((const void *)&(local_c))){(const void *)&(local_c)}), 0, (uint32_t)(int64_t)ROUND(dVal11));
-              *(uint32_t *)(uintptr_t)(int64_t)((iVal13 + arg1 + (int32_t)fPtr18)) =
-                   *(uint32_t *)(uintptr_t)(int64_t)((arg4 + ((uVal14 << (bVal15 & 0x1f)) + (igi_subpiece32((const void *)&(local_c), 0) & uVal1)) * 4));
-              *fPtr18 = (float)fVal23;
+            if (floatValue23 < (long double)*floatPtr18) {
+              igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(doubleValue5));
+              uintValue14 = igi_subpiece32((const void *)&(localVar_c), 0) & uintValue17;
+              igi_store_subpiece32((void *)&((__typeof__((const void *)&(localVar_c))){(const void *)&(localVar_c)}), 0, (uint32_t)(int64_t)ROUND(doubleValue11));
+              *(uint32_t *)(uintptr_t)(int64_t)((intValue13 + color + (int32_t)floatPtr18)) =
+                   *(uint32_t *)(uintptr_t)(int64_t)((ids + ((uintValue14 << (byteValue15 & 0x1f)) + (igi_subpiece32((const void *)&(localVar_c), 0) & uintValue1)) * 4));
+              *floatPtr18 = (float)floatValue23;
             }
-            fVal23 = fVal23 + (long double)fVal7;
-            dVal11 = dVal11 + (double)fVal9;
-            dVal5 = dVal5 + (double)fVal6;
-            fPtr18 = fPtr18 + 1;
-            iVal20 = iVal20 + -1;
-          } while (iVal20 != 0);
+            floatValue23 = floatValue23 + (long double)floatValue7;
+            doubleValue11 = doubleValue11 + (double)floatValue9;
+            doubleValue5 = doubleValue5 + (double)floatValue6;
+            floatPtr18 = floatPtr18 + 1;
+            intValue20 = intValue20 + -1;
+          } while (intValue20 != 0);
         }
-        fVal21 = fVal21 + (long double)local_60;
-        dVal4 = dVal4 + local_54;
-        fVal22 = fVal22 + (long double)fVal8;
-        local_2c = local_2c + dVal2;
-        arg15 = (float *)(uintptr_t)(int64_t)(((int32_t)arg15 + arg3));
-        arg8 = arg8 + -1;
-        local_14 = local_14 + dVal3;
-      } while (arg8 != 0);
+        floatValue21 = floatValue21 + (long double)localVar_60;
+        doubleValue4 = doubleValue4 + localVar_54;
+        floatValue22 = floatValue22 + (long double)floatValue8;
+        localVar_2c = localVar_2c + doubleValue2;
+        textBox = (float *)(uintptr_t)(int64_t)(((int32_t)textBox + pitch));
+        minY = minY + -1;
+        localVar_14 = localVar_14 + doubleValue3;
+      } while (minY != 0);
     }
   }
-  return;
+  return 0;
 }

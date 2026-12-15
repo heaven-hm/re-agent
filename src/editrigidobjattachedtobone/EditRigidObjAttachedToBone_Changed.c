@@ -3,7 +3,7 @@
  *
  * Name      : EditRigidObjAttachedToBone_Changed
  * Module    : editrigidobjattachedtobone
- * Signature : uint32_t EditRigidObjAttachedToBone_Changed(int32_t arg1)
+ * Signature : uint32_t EditRigidObjAttachedToBone_Changed(int32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,50 +15,50 @@
  */
 #include "editrigidobjattachedtobone.h"
 
-uint32_t EditRigidObjAttachedToBone_Changed(int32_t arg1)
+uint32_t EditRigidObjAttachedToBone_Changed(int32_t object)
 {
-  char * cPtr1;
-  char cVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  char * cPtr6;
-  char * cPtr7;
+  char * charPtr1;
+  char charValue2;
+  int32_t find;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
+  char * charPtr6;
+  char * charPtr7;
   char acStack_10 [16];
 
-  cPtr1 = (char *)(arg1 + 0x128);
-  if ((*(char *)(arg1 + 0x128) != '*') && (*(char *)(arg1 + 0x128) != '\0')) {
-    iVal3 = VirModel_Find(cPtr1);
-    if (iVal3 != 0) {
-      *(int32_t *)(arg1 + 0x6c) = iVal3;
-      Debug_Log(arg1);
-      return;
+  charPtr1 = (char *)(object + 0x128);
+  if ((*(char *)(object + 0x128) != '*') && (*(char *)(object + 0x128) != '\0')) {
+    find = VirModel_Find(charPtr1);
+    if (find != 0) {
+      *(int32_t *)(object + 0x6c) = find;
+      Debug_Log(object);
+      return 0;
     }
-    uVal4 = 0xffffffff;
-    cPtr6 = cPtr1;
+    uintValue4 = 0xffffffff;
+    charPtr6 = charPtr1;
     do {
-      cPtr7 = cPtr6;
-      if (uVal4 == 0) break;
-      uVal4 = uVal4 - 1;
-      cPtr7 = cPtr6 + 1;
-      cVal2 = *cPtr6;
-      cPtr6 = cPtr7;
-    } while (cVal2 != '\0');
-    uVal4 = ~uVal4;
-    cPtr6 = cPtr7 + -uVal4;
-    cPtr7 = acStack_10;
-    for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-      *(uint32_t *)cPtr7 = *(uint32_t *)cPtr6;
-      cPtr6 = cPtr6 + 4;
-      cPtr7 = cPtr7 + 4;
+      charPtr7 = charPtr6;
+      if (uintValue4 == 0) break;
+      uintValue4 = uintValue4 - 1;
+      charPtr7 = charPtr6 + 1;
+      charValue2 = *charPtr6;
+      charPtr6 = charPtr7;
+    } while (charValue2 != '\0');
+    uintValue4 = ~uintValue4;
+    charPtr6 = charPtr7 + -uintValue4;
+    charPtr7 = acStack_10;
+    for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+      *(uint32_t *)charPtr7 = *(uint32_t *)charPtr6;
+      charPtr6 = charPtr6 + 4;
+      charPtr7 = charPtr7 + 4;
     }
-    for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-      *cPtr7 = *cPtr6;
-      cPtr6 = cPtr6 + 1;
-      cPtr7 = cPtr7 + 1;
+    for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+      *charPtr7 = *charPtr6;
+      charPtr6 = charPtr6 + 1;
+      charPtr7 = charPtr7 + 1;
     }
-    Game_DataSymbolLoad(cPtr1,&globalPointer_globalData_0054e5d8,acStack_10);
+    Game_DataSymbolLoad(charPtr1,&globalPointer_globalData_0054e5d8,acStack_10);
   }
-  Debug_Log(arg1);
-  return;
+  Debug_Log(object);
+  return 0;
 }

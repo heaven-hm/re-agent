@@ -18,6 +18,6 @@
 uint32_t DynCubeObj_Init(void)
 {
   globalData_0054875c = TaskType_New(string_DynCubeObj_00548760,0x68,globalData_00548638,0,0);
-  globalData_0054875e = QTask_UnableToAllocateEven(0x181);
-  return;
+  globalData_0054875e = TaskEvent_Alloc(0x181);
+  return 0;
 }

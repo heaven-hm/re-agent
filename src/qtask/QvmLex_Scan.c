@@ -3,7 +3,7 @@
  *
  * Name      : QvmLex_Scan
  * Module    : qtask
- * Signature : uint32_t QvmLex_Scan(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t QvmLex_Scan(int32_t tok, int32_t * lex)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,85 +15,85 @@
  */
 #include "qtask.h"
 
-uint32_t QvmLex_Scan(int32_t arg1, int32_t *arg2)
+uint32_t QvmLex_Scan(int32_t tok, int32_t * lex)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t * uPtr4;
+  int32_t intValue2;
+  uint32_t uintValue3;
+  uint32_t * uintPtr4;
   int32_t * ptrVal5;
-  uint32_t uVal6;
+  uint32_t uintValue6;
   int32_t * ptrVal7;
-  uint32_t * uPtr8;
-  uint32_t local_4;
+  uint32_t * uintPtr8;
+  uint32_t localVar_4;
 
-  uPtr4 = arg2;
-  uVal6 = 0;
-  ptrVal1 = (int32_t *)arg2[2];
+  uintPtr4 = lex;
+  uintValue6 = 0;
+  ptrVal1 = (int32_t *)lex[2];
   if (*ptrVal1 != 0) {
-    uVal6 = 0xffffffff;
+    uintValue6 = 0xffffffff;
     ptrVal5 = ptrVal1 + 2;
     do {
       ptrVal7 = ptrVal5;
-      if (uVal6 == 0) break;
-      uVal6 = uVal6 - 1;
+      if (uintValue6 == 0) break;
+      uintValue6 = uintValue6 - 1;
       ptrVal7 = (int32_t *)((int32_t)ptrVal5 + 1);
-      iVal2 = *ptrVal5;
+      intValue2 = *ptrVal5;
       ptrVal5 = ptrVal7;
-    } while ((char)iVal2 != '\0');
-    uVal6 = ~uVal6;
-    uPtr4 = (uint32_t *)((int32_t)ptrVal7 - uVal6);
-    uPtr8 = (uint32_t *)(arg1 + 8);
-    for (uVal3 = uVal6 >> 2; uVal3 != 0; uVal3 = uVal3 - 1) {
-      *uPtr8 = *uPtr4;
-      uPtr4 = uPtr4 + 1;
-      uPtr8 = uPtr8 + 1;
+    } while ((char)intValue2 != '\0');
+    uintValue6 = ~uintValue6;
+    uintPtr4 = (uint32_t *)((int32_t)ptrVal7 - uintValue6);
+    uintPtr8 = (uint32_t *)(tok + 8);
+    for (uintValue3 = uintValue6 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+      *uintPtr8 = *uintPtr4;
+      uintPtr4 = uintPtr4 + 1;
+      uintPtr8 = uintPtr8 + 1;
     }
-    for (uVal6 = uVal6 & 3; uVal6 != 0; uVal6 = uVal6 - 1) {
-      *(uint8_t *)uPtr8 = *(uint8_t *)uPtr4;
-      uPtr4 = (uint32_t *)((int32_t)uPtr4 + 1);
-      uPtr8 = (uint32_t *)((int32_t)uPtr8 + 1);
+    for (uintValue6 = uintValue6 & 3; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+      *(uint8_t *)uintPtr8 = *(uint8_t *)uintPtr4;
+      uintPtr4 = (uint32_t *)((int32_t)uintPtr4 + 1);
+      uintPtr8 = (uint32_t *)((int32_t)uintPtr8 + 1);
     }
-    *(int32_t *)(arg1 + 0x2c4) = ptrVal1[0xb1];
+    *(int32_t *)(tok + 0x2c4) = ptrVal1[0xb1];
     List_Remove(ptrVal1);
     Mem_Free(ptrVal1);
     return 1;
   }
-  while (**(char **)arg2[1] == '\0') {
-    iVal2 = Reader_Refill((uint32_t *)arg2[1]);
-    if (iVal2 == 0) {
+  while (**(char **)lex[1] == '\0') {
+    intValue2 = Reader_Refill((uint32_t *)lex[1]);
+    if (intValue2 == 0) {
       return 0;
     }
   }
-  uPtr8 = (uint32_t *)*arg2;
-  arg2 = (int32_t *)0x0;
-  ptrVal1 = *(int32_t **)*uPtr8;
-  ptrVal5 = (int32_t *)*uPtr8;
+  uintPtr8 = (uint32_t *)*lex;
+  lex = (int32_t *)0x0;
+  ptrVal1 = *(int32_t **)*uintPtr8;
+  ptrVal5 = (int32_t *)*uintPtr8;
   if (ptrVal1 == (int32_t *)0x0) {
     return 0;
   }
   do {
     ptrVal7 = ptrVal1;
-    iVal2 = Regex_Run(&local_4,0,*(uint32_t *)uPtr4[1],ptrVal5 + 0x42,ptrVal5 + 0xa42,0);
-    if (((iVal2 != 0) && ((int32_t)uVal6 <= (int32_t)local_4)) &&
-       (uVal6 = local_4, arg2 = ptrVal5, ptrVal5[0x1242] != 0)) break;
+    intValue2 = Regex_Run(&localVar_4,0,*(uint32_t *)uintPtr4[1],ptrVal5 + 0x42,ptrVal5 + 0xa42,0);
+    if (((intValue2 != 0) && ((int32_t)uintValue6 <= (int32_t)localVar_4)) &&
+       (uintValue6 = localVar_4, lex = ptrVal5, ptrVal5[0x1242] != 0)) break;
     ptrVal1 = (int32_t *)*ptrVal7;
     ptrVal5 = ptrVal7;
   } while (ptrVal1 != (int32_t *)0x0);
-  if (arg2 == (int32_t *)0x0) {
+  if (lex == (int32_t *)0x0) {
     return 0;
   }
-  uVal3 = uVal6;
-  if (699 < uVal6) {
-    uVal3 = 700;
+  uintValue3 = uintValue6;
+  if (699 < uintValue6) {
+    uintValue3 = 700;
   }
-  Unresolved_004A5500((char *)(arg1 + 8),*(char **)uPtr4[1],uVal3);
-  uVal3 = uVal6;
-  if (699 < uVal6) {
-    uVal3 = 700;
+  Crt_StringCopyBounded((char *)(tok + 8),*(char **)uintPtr4[1],uintValue3);
+  uintValue3 = uintValue6;
+  if (699 < uintValue6) {
+    uintValue3 = 700;
   }
-  *(uint8_t *)(uVal3 + 8 + arg1) = 0;
-  *(int32_t *)uPtr4[1] = *(int32_t *)uPtr4[1] + uVal6;
-  *(int32_t *)(arg1 + 0x2c4) = arg2[0x1243];
+  *(uint8_t *)(uintValue3 + 8 + tok) = 0;
+  *(int32_t *)uintPtr4[1] = *(int32_t *)uintPtr4[1] + uintValue6;
+  *(int32_t *)(tok + 0x2c4) = lex[0x1243];
   return 1;
 }

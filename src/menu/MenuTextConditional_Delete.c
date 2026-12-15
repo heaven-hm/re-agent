@@ -3,7 +3,7 @@
  *
  * Name      : MenuTextConditional_Delete
  * Module    : menu
- * Signature : uint32_t MenuTextConditional_Delete(int32_t arg1)
+ * Signature : uint32_t MenuTextConditional_Delete(int32_t material)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "menu.h"
 
-uint32_t MenuTextConditional_Delete(int32_t arg1)
+uint32_t MenuTextConditional_Delete(int32_t material)
 {
-  if (*(int32_t *)(arg1 + 0x114) != 0) {
-    Text_Free(*(int32_t *)(arg1 + 0x114));
-    *(uint32_t *)(arg1 + 0x114) = 0;
+  if (*(int32_t *)(material + 0x114) != 0) {
+    Text_Free(*(int32_t *)(material + 0x114));
+    *(uint32_t *)(material + 0x114) = 0;
   }
-  VarString_Free(arg1 + 0x11c);
-  VarString_Free(arg1 + 0x16c);
-  VarString_Free(arg1 + 0x1bc);
-  return;
+  VarString_Free(material + 0x11c);
+  VarString_Free(material + 0x16c);
+  VarString_Free(material + 0x1bc);
+  return 0;
 }

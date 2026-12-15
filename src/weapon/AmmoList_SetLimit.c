@@ -3,7 +3,7 @@
  *
  * Name      : AmmoList_SetLimit
  * Module    : weapon
- * Signature : uint32_t AmmoList_SetLimit(int32_t *arg1, int32_t arg2, int32_t arg3)
+ * Signature : uint32_t AmmoList_SetLimit(int32_t * list, int32_t itemId, int32_t limit)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "weapon.h"
 
-uint32_t AmmoList_SetLimit(int32_t *arg1, int32_t arg2, int32_t arg3)
+uint32_t AmmoList_SetLimit(int32_t * list, int32_t itemId, int32_t limit)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
   int32_t * ptrVal3;
-  int32_t iVal4;
+  int32_t intValue4;
 
-  iVal4 = 0;
-  iVal1 = *arg1;
-  if (0 < iVal1) {
-    ptrVal3 = arg1 + 1;
+  intValue4 = 0;
+  intValue1 = *list;
+  if (0 < intValue1) {
+    ptrVal3 = list + 1;
     do {
-      if (*ptrVal3 == arg2) {
+      if (*ptrVal3 == itemId) {
         if (ptrVal3 != (int32_t *)0x0) {
           ptrVal2 = ptrVal3 + 2;
-          *ptrVal2 = arg3;
+          *ptrVal2 = limit;
           goto label_0047cea8;
         }
         break;
       }
-      iVal4 = iVal4 + 1;
+      intValue4 = intValue4 + 1;
       ptrVal3 = ptrVal3 + 3;
-    } while (iVal4 < iVal1);
+    } while (intValue4 < intValue1);
   }
-  ptrVal3 = arg1 + iVal1 * 3 + 1;
+  ptrVal3 = list + intValue1 * 3 + 1;
   ptrVal2 = ptrVal3 + 2;
-  *ptrVal3 = arg2;
-  *ptrVal2 = arg3;
-  *arg1 = *arg1 + 1;
+  *ptrVal3 = itemId;
+  *ptrVal2 = limit;
+  *list = *list + 1;
 label_0047cea8:
   if (*ptrVal2 != -1) {
     if (ptrVal3[1] < 0) {
       ptrVal3[1] = 0;
-      return;
+      return 0;
     }
     if (*ptrVal2 < ptrVal3[1]) {
       ptrVal3[1] = *ptrVal2;
     }
   }
-  return;
+  return 0;
 }

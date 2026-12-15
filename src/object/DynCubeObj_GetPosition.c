@@ -3,7 +3,7 @@
  *
  * Name      : DynCubeObj_GetPosition
  * Module    : object
- * Signature : int32_t DynCubeObj_GetPosition(int32_t arg1)
+ * Signature : int32_t DynCubeObj_GetPosition(int32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "object.h"
 
-int32_t DynCubeObj_GetPosition(int32_t arg1)
+int32_t DynCubeObj_GetPosition(int32_t object)
 {
-  return arg1 + 0x20;
+  return object + 0x20;
 }

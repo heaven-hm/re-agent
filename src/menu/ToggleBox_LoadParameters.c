@@ -3,7 +3,7 @@
  *
  * Name      : ToggleBox_LoadParameters
  * Module    : menu
- * Signature : uint32_t ToggleBox_LoadParameters(int32_t arg1)
+ * Signature : uint32_t ToggleBox_LoadParameters(int32_t param1)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "menu.h"
 
-uint32_t ToggleBox_LoadParameters(int32_t arg1)
+uint32_t ToggleBox_LoadParameters(int32_t param1)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  uint32_t uVal7;
-  int32_t iVal8;
+  int32_t intValue1;
+  uint32_t uintValue2;
+  int32_t intValue3;
+  int32_t intValue4;
+  uint32_t uintValue5;
+  int32_t intValue6;
+  uint32_t type;
+  int32_t intValue8;
 
-  iVal1 = *(int32_t *)(arg1 + 0x94);
-  uVal2 = *(uint32_t *)(arg1 + 0x24);
-  iVal3 = *(int32_t *)(arg1 + 0x20);
-  iVal4 = *(int32_t *)(arg1 + 0x28);
-  uVal5 = *(uint32_t *)(arg1 + 0x2c);
-  iVal6 = *(int32_t *)(arg1 + 0x98);
-  *(uint32_t *)(iVal1 + 0x24) = uVal2;
-  iVal8 = iVal4 >> 1;
-  *(int32_t *)(iVal1 + 0x20) = iVal3;
-  *(int32_t *)(iVal1 + 0x28) = iVal8;
-  *(uint32_t *)(iVal1 + 0x2c) = uVal5;
-  *(int32_t *)(iVal6 + 0x20) = iVal3 + iVal8;
-  *(uint32_t *)(iVal6 + 0x24) = uVal2;
-  *(int32_t *)(iVal6 + 0x28) = iVal4 - iVal8;
-  *(uint32_t *)(iVal6 + 0x2c) = uVal5;
-  MenuWindow_HitTest(iVal1,*(uint32_t *)(iVal1 + 0x20),*(uint32_t *)(iVal1 + 0x24),
-                     *(uint32_t *)(iVal1 + 0x28),*(uint32_t *)(iVal1 + 0x2c),0,0);
-  MenuWindow_HitTest(iVal6,*(uint32_t *)(iVal6 + 0x20),*(uint32_t *)(iVal6 + 0x24),
-                     *(uint32_t *)(iVal6 + 0x28),*(uint32_t *)(iVal6 + 0x2c),0,0);
-  if (((*(char *)(iVal1 + 0x4b) == '\0') && (*(int32_t *)(arg1 + 0x50) != -1)) ||
-     (*(int32_t *)(arg1 + 0xa4) != 0)) {
-    if (((*(char *)(iVal6 + 0x4b) != '\0') || (*(int32_t *)(arg1 + 0x50) == -2)) &&
-       (*(int32_t *)(arg1 + 0xa4) != 0)) {
+  intValue1 = *(int32_t *)(param1 + 0x94);
+  uintValue2 = *(uint32_t *)(param1 + 0x24);
+  intValue3 = *(int32_t *)(param1 + 0x20);
+  intValue4 = *(int32_t *)(param1 + 0x28);
+  uintValue5 = *(uint32_t *)(param1 + 0x2c);
+  intValue6 = *(int32_t *)(param1 + 0x98);
+  *(uint32_t *)(intValue1 + 0x24) = uintValue2;
+  intValue8 = intValue4 >> 1;
+  *(int32_t *)(intValue1 + 0x20) = intValue3;
+  *(int32_t *)(intValue1 + 0x28) = intValue8;
+  *(uint32_t *)(intValue1 + 0x2c) = uintValue5;
+  *(int32_t *)(intValue6 + 0x20) = intValue3 + intValue8;
+  *(uint32_t *)(intValue6 + 0x24) = uintValue2;
+  *(int32_t *)(intValue6 + 0x28) = intValue4 - intValue8;
+  *(uint32_t *)(intValue6 + 0x2c) = uintValue5;
+  MenuWindow_HitTest(intValue1,*(uint32_t *)(intValue1 + 0x20),*(uint32_t *)(intValue1 + 0x24),
+                     *(uint32_t *)(intValue1 + 0x28),*(uint32_t *)(intValue1 + 0x2c),0,0);
+  MenuWindow_HitTest(intValue6,*(uint32_t *)(intValue6 + 0x20),*(uint32_t *)(intValue6 + 0x24),
+                     *(uint32_t *)(intValue6 + 0x28),*(uint32_t *)(intValue6 + 0x2c),0,0);
+  if (((*(char *)(intValue1 + 0x4b) == '\0') && (*(int32_t *)(param1 + 0x50) != -1)) ||
+     (*(int32_t *)(param1 + 0xa4) != 0)) {
+    if (((*(char *)(intValue6 + 0x4b) != '\0') || (*(int32_t *)(param1 + 0x50) == -2)) &&
+       (*(int32_t *)(param1 + 0xa4) != 0)) {
       Sound_PlayName(string_menu_high_00539a70,0,0);
-      *(uint32_t *)(arg1 + 0xa4) = 0;
+      *(uint32_t *)(param1 + 0xa4) = 0;
     }
   }
   else {
     Sound_PlayName(string_menu_high_00539a70,0,0);
-    *(uint32_t *)(arg1 + 0xa4) = 1;
+    *(uint32_t *)(param1 + 0xa4) = 1;
   }
-  uVal7 = MenuWindow_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (uVal7 & 0xffff) * 4))(arg1);
-  return;
+  type = MenuWindow_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(param1);
+  return 0;
 }

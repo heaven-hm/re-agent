@@ -21,5 +21,5 @@ uint32_t GenericPhysicsObj_Close(void)
 
   QTaskList_Free(globalData_0057c13c);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053c4a8) & 0xFFFFULL))));
-  return;
+  return 0;
 }

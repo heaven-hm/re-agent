@@ -3,7 +3,7 @@
  *
  * Name      : Sprite_Init
  * Module    : render
- * Signature : uint32_t Sprite_Init(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, int32_t arg10, int32_t arg11)
+ * Signature : uint32_t Sprite_Init(uint32_t * text, uint32_t format, uint32_t coordX, uint32_t coordY, uint32_t weight, uint32_t handle, uint32_t advance, uint32_t flags, uint32_t palette, int32_t nframes, int32_t ntextures)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "render.h"
 
-uint32_t Sprite_Init(uint32_t *arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, int32_t arg10, int32_t arg11)
+uint32_t Sprite_Init(uint32_t * text, uint32_t format, uint32_t coordX, uint32_t coordY, uint32_t weight, uint32_t handle, uint32_t advance, uint32_t flags, uint32_t palette, int32_t nframes, int32_t ntextures)
 {
-  uint32_t * uPtr1;
-  uint32_t uVal2;
-  int32_t iVal3;
+  uint32_t * alloc;
+  uint32_t uintValue2;
+  int32_t index;
 
-  uVal2 = arg10 * 9 + 9;
-  *arg1 = arg9;
-  *(int16_t *)(arg1 + 5) = (int16_t)arg10;
-  arg1[3] = 0;
-  *(uint8_t *)((int32_t)arg1 + 0x16) = arg2;
-  uPtr1 = (uint32_t *)Mem_Alloc(uVal2 * 4 + arg11 * 0x24,4);
-  arg1[4] = arg11;
-  arg1[2] = uPtr1;
-  arg1[1] = uPtr1 + uVal2;
-  for (uVal2 = uVal2 & 0x3fffffff; uVal2 != 0; uVal2 = uVal2 - 1) {
-    *uPtr1 = 0;
-    uPtr1 = uPtr1 + 1;
+  uintValue2 = nframes * 9 + 9;
+  *text = palette;
+  *(int16_t *)(text + 5) = (int16_t)nframes;
+  text[3] = 0;
+  *(uint8_t *)((int32_t)text + 0x16) = format;
+  alloc = (uint32_t *)Mem_Alloc(uintValue2 * 4 + ntextures * 0x24,4);
+  text[4] = ntextures;
+  text[2] = alloc;
+  text[1] = alloc + uintValue2;
+  for (uintValue2 = uintValue2 & 0x3fffffff; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
+    *alloc = 0;
+    alloc = alloc + 1;
   }
-  for (iVal3 = 0; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *(uint8_t *)uPtr1 = 0;
-    uPtr1 = (uint32_t *)((int32_t)uPtr1 + 1);
+  for (index = 0; index != 0; index = index + -1) {
+    *(uint8_t *)alloc = 0;
+    alloc = (uint32_t *)((int32_t)alloc + 1);
   }
-  arg10 = arg10 * 0x24;
-  *(uint32_t *)(arg1[2] + 4 + arg10) = arg8;
-  *(uint16_t *)(arg1[2] + 8 + arg10) = arg3;
-  *(uint16_t *)(arg1[2] + 10 + arg10) = arg4;
-  *(uint16_t *)(arg1[2] + 0xc + arg10) = arg5;
-  *(uint16_t *)(arg1[2] + 0xe + arg10) = arg6;
-  *(uint16_t *)(arg1[2] + 0x10 + arg10) = arg7;
-  return;
+  nframes = nframes * 0x24;
+  *(uint32_t *)(text[2] + 4 + nframes) = flags;
+  *(uint16_t *)(text[2] + 8 + nframes) = coordX;
+  *(uint16_t *)(text[2] + 10 + nframes) = coordY;
+  *(uint16_t *)(text[2] + 0xc + nframes) = weight;
+  *(uint16_t *)(text[2] + 0xe + nframes) = handle;
+  *(uint16_t *)(text[2] + 0x10 + nframes) = advance;
+  return 0;
 }

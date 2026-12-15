@@ -18,5 +18,5 @@
 uint32_t D3DTex_Shutdown(void)
 {
   Pool_Free(&globalData_00a7c128);
-  return;
+  return 0;
 }

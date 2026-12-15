@@ -3,7 +3,7 @@
  *
  * Name      : Sound_SetListener
  * Module    : sound
- * Signature : uint32_t Sound_SetListener(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3)
+ * Signature : uint32_t Sound_SetListener(uint32_t * matrix, uint32_t * position, uint32_t * velocity)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "sound.h"
 
-uint32_t Sound_SetListener(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3)
+uint32_t Sound_SetListener(uint32_t * matrix, uint32_t * position, uint32_t * velocity)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
-  uPtr2 = &globalData_005ca160;
-  for (iVal1 = 10; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = *arg1;
-    arg1 = arg1 + 1;
-    uPtr2 = uPtr2 + 1;
+  uintPtr2 = &globalData_005ca160;
+  for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = *matrix;
+    matrix = matrix + 1;
+    uintPtr2 = uintPtr2 + 1;
   }
-  uPtr2 = &globalData_005ca138;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = *arg2;
-    arg2 = arg2 + 1;
-    uPtr2 = uPtr2 + 1;
+  uintPtr2 = &globalData_005ca138;
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = *position;
+    position = position + 1;
+    uintPtr2 = uintPtr2 + 1;
   }
-  uPtr2 = &globalData_00676ab8;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = *arg3;
-    arg3 = arg3 + 1;
-    uPtr2 = uPtr2 + 1;
+  uintPtr2 = &globalData_00676ab8;
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = *velocity;
+    velocity = velocity + 1;
+    uintPtr2 = uintPtr2 + 1;
   }
-  return;
+  return 0;
 }

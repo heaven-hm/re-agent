@@ -3,9 +3,9 @@
  *
  * Name      : GunPickup_Changed
  * Module    : weapon
- * Signature : uint32_t GunPickup_Changed(int32_t arg1)
+ * Signature : uint32_t GunPickup_Changed(int32_t task)
  * Evidence  : CFG gate PASS, structural score 0.545, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,56 +15,56 @@
  */
 #include "weapon.h"
 
-uint32_t GunPickup_Changed(int32_t arg1)
+uint32_t GunPickup_Changed(int32_t task)
 {
-  float fVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  uint32_t * uPtr6;
-  long double fVal7;
+  float floatValue1;
+  uint32_t world;
+  int32_t find;
+  int32_t find2;
+  uint32_t * uintPtr5;
+  uint32_t * uintPtr6;
+  long double radius;
 
   Mem_PushMode(1);
-  uVal2 = Script_EvalExpr(arg1 + 0x130);
-  *(uint32_t *)(arg1 + 300) = uVal2;
+  world = Script_EvalExpr(task + 0x130);
+  *(uint32_t *)(task + 300) = world;
   Mem_PopMode();
-  iVal3 = WeaponType_Find(*(uint32_t *)(arg1 + 300));
-  if (iVal3 != 0) {
-    uPtr5 = (uint32_t *)(arg1 + 0xf0);
-    uPtr6 = (uint32_t *)(arg1 + 0x108);
-    for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
-      *uPtr6 = *uPtr5;
-      uPtr5 = uPtr5 + 1;
-      uPtr6 = uPtr6 + 1;
+  find = WeaponType_Find(*(uint32_t *)(task + 300));
+  if (find != 0) {
+    uintPtr5 = (uint32_t *)(task + 0xf0);
+    uintPtr6 = (uint32_t *)(task + 0x108);
+    for (find2 = 6; find2 != 0; find2 = find2 + -1) {
+      *uintPtr6 = *uintPtr5;
+      uintPtr5 = uintPtr5 + 1;
+      uintPtr6 = uintPtr6 + 1;
     }
-    iVal4 = VirModel_Find(iVal3 + 0x61c);
-    if (iVal4 != 0) {
-      RigidDynCubeObj_SetModel(arg1,iVal4);
+    find2 = VirModel_Find(find + 0x61c);
+    if (find2 != 0) {
+      RigidDynCubeObj_SetModel(task,find2);
     }
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+    if (*(float *)(task + 0x9c) <= *(float *)(task + 0xa0)) {
+      floatValue1 = *(float *)(task + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(task + 0x9c);
     }
-    if (*(float *)(arg1 + 0x98) <= fVal1) {
-      if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-        fVal1 = *(float *)(arg1 + 0xa0);
+    if (*(float *)(task + 0x98) <= floatValue1) {
+      if (*(float *)(task + 0x9c) <= *(float *)(task + 0xa0)) {
+        floatValue1 = *(float *)(task + 0xa0);
       }
       else {
-        fVal1 = *(float *)(arg1 + 0x9c);
+        floatValue1 = *(float *)(task + 0x9c);
       }
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x98);
+      floatValue1 = *(float *)(task + 0x98);
     }
-    fVal7 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
-    uVal2 = Game_GetWorld(arg1,arg1 + 0xf0,(float)(fVal7 * (long double)fVal1));
-    DynCube_Move(uVal2);
-    uVal2 = DynCubeObj_GetPosition(arg1);
-    Sector_MoveObject(*(uint32_t *)(arg1 + 0x68),arg1,uVal2);
-    *(uint32_t *)(arg1 + 0x150) = *(uint32_t *)(iVal3 + 0x648);
+    radius = (long double)VirModel_GetRadius(*(uint32_t *)(task + 0x6c));
+    world = Game_GetWorld(task,task + 0xf0,(float)(radius * (long double)floatValue1));
+    DynCube_Move(world);
+    world = DynCubeObj_GetPosition(task);
+    Sector_MoveObject(*(uint32_t *)(task + 0x68),task,world);
+    *(uint32_t *)(task + 0x150) = *(uint32_t *)(find + 0x648);
   }
-  return;
+  return 0;
 }

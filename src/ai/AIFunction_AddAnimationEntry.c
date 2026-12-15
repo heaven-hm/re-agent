@@ -3,7 +3,7 @@
  *
  * Name      : AIFunction_AddAnimationEntry
  * Module    : ai
- * Signature : uint32_t AIFunction_AddAnimationEntry(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t AIFunction_AddAnimationEntry(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "ai.h"
 
-uint32_t AIFunction_AddAnimationEntry(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t AIFunction_AddAnimationEntry(uint32_t * out, uint32_t data, uint32_t args)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint8_t ** uPtrPtr3;
-  long double fVal4;
-  uint8_t * stackPtrArr_18 [6];
+  uint32_t argInt;
+  int32_t intValue2;
+  uint8_t ** uintPtrPtr3;
+  long double argReal;
+  uint8_t * stackPtrArray_18 [6];
 
   if (*(int32_t *)(globalData_005bda58 + 0x3b64) < 5) {
-    uVal1 = Script_GetArgInt(arg3,0);
-    *(uint32_t *)(*(int32_t *)(globalData_005bda58 + 0x3b64) * 0x10 + 0x3b08 + globalData_005bda58) = uVal1;
-    fVal4 = (long double)Script_GetArgReal(arg3,1);
-    stackPtrArr_18[0] = (uint8_t *)0x2;
-    stackPtrArr_18[2] = (uint8_t *)0x0;
-    stackPtrArr_18[3] = (uint8_t *)0x40000000;
-    stackPtrArr_18[4] = &globalData_00567c74;
-    *(double *)((*(int32_t *)(globalData_005bda58 + 0x3b64) + 0x3b1) * 0x10 + globalData_005bda58) = (double)fVal4;
+    argInt = Script_GetArgInt(args,0);
+    *(uint32_t *)(*(int32_t *)(globalData_005bda58 + 0x3b64) * 0x10 + 0x3b08 + globalData_005bda58) = argInt;
+    argReal = (long double)Script_GetArgReal(args,1);
+    stackPtrArray_18[0] = (uint8_t *)0x2;
+    stackPtrArray_18[2] = (uint8_t *)0x0;
+    stackPtrArray_18[3] = (uint8_t *)0x40000000;
+    stackPtrArray_18[4] = &globalData_00567c74;
+    *(double *)((*(int32_t *)(globalData_005bda58 + 0x3b64) + 0x3b1) * 0x10 + globalData_005bda58) = (double)argReal;
     *(int32_t *)(globalData_005bda58 + 0x3b64) = *(int32_t *)(globalData_005bda58 + 0x3b64) + 1;
-    uPtrPtr3 = stackPtrArr_18;
-    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *arg1 = *uPtrPtr3;
-      uPtrPtr3 = uPtrPtr3 + 1;
-      arg1 = arg1 + 1;
+    uintPtrPtr3 = stackPtrArray_18;
+    for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+      *out = *uintPtrPtr3;
+      uintPtrPtr3 = uintPtrPtr3 + 1;
+      out = out + 1;
     }
-    return;
+    return 0;
   }
   Warning_Show(string_Maximum_number_of_animation_entr_0053da7c,5);
-  Script_GetArgInt(arg3,0);
-  Script_GetArgReal(arg3,1);
-  stackPtrArr_18[0] = (uint8_t *)0x2;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x40000000;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr3 = stackPtrArr_18;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *arg1 = *uPtrPtr3;
-    uPtrPtr3 = uPtrPtr3 + 1;
-    arg1 = arg1 + 1;
+  Script_GetArgInt(args,0);
+  Script_GetArgReal(args,1);
+  stackPtrArray_18[0] = (uint8_t *)0x2;
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = (uint8_t *)0x40000000;
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr3 = stackPtrArray_18;
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *out = *uintPtrPtr3;
+    uintPtrPtr3 = uintPtrPtr3 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

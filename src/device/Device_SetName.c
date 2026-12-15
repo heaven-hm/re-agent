@@ -3,7 +3,7 @@
  *
  * Name      : Device_SetName
  * Module    : device
- * Signature : uint32_t Device_SetName(int32_t arg1, char *arg2)
+ * Signature : uint32_t Device_SetName(int32_t device, char * name)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "device.h"
 
-uint32_t Device_SetName(int32_t arg1, char *arg2)
+uint32_t Device_SetName(int32_t device, char * name)
 {
-  char cVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  char * cPtr4;
-  char * cPtr5;
+  char charValue1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
+  char * charPtr4;
+  char * entryOffset;
 
-  uVal2 = 0xffffffff;
+  uintValue2 = 0xffffffff;
   do {
-    cPtr4 = arg2;
-    if (uVal2 == 0) break;
-    uVal2 = uVal2 - 1;
-    cPtr4 = arg2 + 1;
-    cVal1 = *arg2;
-    arg2 = cPtr4;
-  } while (cVal1 != '\0');
-  uVal2 = ~uVal2;
-  cPtr4 = cPtr4 + -uVal2;
-  cPtr5 = &globalData_0094372c + arg1 * 0x8c;
-  for (uVal3 = uVal2 >> 2; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *(uint32_t *)cPtr5 = *(uint32_t *)cPtr4;
-    cPtr4 = cPtr4 + 4;
-    cPtr5 = cPtr5 + 4;
+    charPtr4 = name;
+    if (uintValue2 == 0) break;
+    uintValue2 = uintValue2 - 1;
+    charPtr4 = name + 1;
+    charValue1 = *name;
+    name = charPtr4;
+  } while (charValue1 != '\0');
+  uintValue2 = ~uintValue2;
+  charPtr4 = charPtr4 + -uintValue2;
+  entryOffset = &globalData_0094372c + device * 0x8c;
+  for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *(uint32_t *)entryOffset = *(uint32_t *)charPtr4;
+    charPtr4 = charPtr4 + 4;
+    entryOffset = entryOffset + 4;
   }
-  for (uVal2 = uVal2 & 3; uVal2 != 0; uVal2 = uVal2 - 1) {
-    *cPtr5 = *cPtr4;
-    cPtr4 = cPtr4 + 1;
-    cPtr5 = cPtr5 + 1;
+  for (uintValue2 = uintValue2 & 3; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
+    *entryOffset = *charPtr4;
+    charPtr4 = charPtr4 + 1;
+    entryOffset = entryOffset + 1;
   }
-  return;
+  return 0;
 }

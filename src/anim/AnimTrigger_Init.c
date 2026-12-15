@@ -17,9 +17,9 @@
 
 uint32_t AnimTrigger_Init(void)
 {
-  globalData_0054db80 = QTask_UnableToAllocateEven(0);
-  globalData_0054db81 = QTask_UnableToAllocateEven(0);
-  globalData_0054db82 = QTask_UnableToAllocateEven(0);
+  globalData_0054db80 = TaskEvent_Alloc(0);
+  globalData_0054db81 = TaskEvent_Alloc(0);
+  globalData_0054db82 = TaskEvent_Alloc(0);
   Script_RegisterFunction(string_DefineAnimTrigger_0054db84,DefineAnimTrigger,0,0xffffffff);
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Matrix_Invert
  * Module    : core
- * Signature : uint32_t Matrix_Invert(float *arg1, float *arg2)
+ * Signature : uint32_t Matrix_Invert(float * out, float * matrix)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "core.h"
 
-uint32_t Matrix_Invert(float *arg1, float *arg2)
+uint32_t Matrix_Invert(float * out, float * matrix)
 {
-  float fVal1;
-  int32_t iVal2;
-  float * fPtr3;
-  float local_28 [4];
-  float local_18;
-  float local_14;
-  float local_10;
-  float local_c;
-  float local_8;
-  int32_t local_4;
+  float floatValue1;
+  int32_t intValue2;
+  float * floatPtr3;
+  float localVar_28 [4];
+  float localVar_18;
+  float localVar_14;
+  float localVar_10;
+  float localVar_c;
+  float localVar_8;
+  int32_t localVar_4;
 
-  fVal1 = 1.0 / ((((arg2[6] * arg2[5] * arg2[1] +
-                   arg2[3] * arg2[7] * arg2[2] + arg2[8] * arg2[4] * *arg2) -
-                  arg2[5] * arg2[7] * *arg2) - arg2[8] * arg2[3] * arg2[1]) -
-                arg2[6] * arg2[4] * arg2[2]);
-  local_28[0] = (arg2[8] * arg2[4] - arg2[5] * arg2[7]) * fVal1;
-  local_28[1] = -((arg2[8] * arg2[3] - arg2[6] * arg2[5]) * fVal1);
-  local_28[2] = (arg2[3] * arg2[7] - arg2[6] * arg2[4]) * fVal1;
-  local_28[3] = -((arg2[8] * arg2[1] - arg2[2] * arg2[7]) * fVal1);
-  local_18 = (arg2[8] * *arg2 - arg2[6] * arg2[2]) * fVal1;
-  local_14 = -((*arg2 * arg2[7] - arg2[6] * arg2[1]) * fVal1);
-  local_10 = (arg2[5] * arg2[1] - arg2[2] * arg2[4]) * fVal1;
-  local_c = -((arg2[5] * *arg2 - arg2[3] * arg2[2]) * fVal1);
-  local_4 = (int32_t)arg2[9] + 1;
-  local_8 = (arg2[4] * *arg2 - arg2[3] * arg2[1]) * fVal1;
-  fPtr3 = local_28;
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *arg1 = *fPtr3;
-    fPtr3 = fPtr3 + 1;
-    arg1 = arg1 + 1;
+  floatValue1 = 1.0 / ((((matrix[6] * matrix[5] * matrix[1] +
+                   matrix[3] * matrix[7] * matrix[2] + matrix[8] * matrix[4] * *matrix) -
+                  matrix[5] * matrix[7] * *matrix) - matrix[8] * matrix[3] * matrix[1]) -
+                matrix[6] * matrix[4] * matrix[2]);
+  localVar_28[0] = (matrix[8] * matrix[4] - matrix[5] * matrix[7]) * floatValue1;
+  localVar_28[1] = -((matrix[8] * matrix[3] - matrix[6] * matrix[5]) * floatValue1);
+  localVar_28[2] = (matrix[3] * matrix[7] - matrix[6] * matrix[4]) * floatValue1;
+  localVar_28[3] = -((matrix[8] * matrix[1] - matrix[2] * matrix[7]) * floatValue1);
+  localVar_18 = (matrix[8] * *matrix - matrix[6] * matrix[2]) * floatValue1;
+  localVar_14 = -((*matrix * matrix[7] - matrix[6] * matrix[1]) * floatValue1);
+  localVar_10 = (matrix[5] * matrix[1] - matrix[2] * matrix[4]) * floatValue1;
+  localVar_c = -((matrix[5] * *matrix - matrix[3] * matrix[2]) * floatValue1);
+  localVar_4 = (int32_t)matrix[9] + 1;
+  localVar_8 = (matrix[4] * *matrix - matrix[3] * matrix[1]) * floatValue1;
+  floatPtr3 = localVar_28;
+  for (intValue2 = 10; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *out = *floatPtr3;
+    floatPtr3 = floatPtr3 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

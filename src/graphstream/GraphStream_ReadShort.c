@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_ReadShort
  * Module    : graphstream
- * Signature : uint32_t GraphStream_ReadShort(int32_t arg1, uint16_t *arg2)
+ * Signature : uint32_t GraphStream_ReadShort(int32_t param1, uint16_t * param2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_ReadShort(int32_t arg1, uint16_t *arg2)
+uint32_t GraphStream_ReadShort(int32_t param1, uint16_t * param2)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = arg1;
-  File_Flush(*(uint32_t *)(arg1 + 4));
-  File_Read(*(uint32_t *)(iVal1 + 4),&arg1,3);
-  *arg2 = igi_subpiece16((const void *)&(arg1), 1);
+  intValue1 = param1;
+  File_Flush(*(uint32_t *)(param1 + 4));
+  File_Read(*(uint32_t *)(intValue1 + 4),&param1,3);
+  *param2 = igi_subpiece16((const void *)&(param1), 1);
   return 1;
 }

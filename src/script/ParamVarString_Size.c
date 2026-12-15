@@ -3,7 +3,7 @@
  *
  * Name      : ParamVarString_Size
  * Module    : script
- * Signature : uint32_t ParamVarString_Size(uint32_t *arg1, uint32_t *arg2)
+ * Signature : uint32_t ParamVarString_Size(uint32_t * vector, uint32_t * size)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "script.h"
 
-uint32_t ParamVarString_Size(uint32_t *arg1, uint32_t *arg2)
+uint32_t ParamVarString_Size(uint32_t * vector, uint32_t * size)
 {
-  char cVal1;
-  uint32_t uVal2;
-  char * cPtr3;
+  char charValue1;
+  uint32_t uintValue2;
+  char * charPtr3;
 
-  if ((char *)*arg1 == (char *)0x0) {
-    *arg2 = 1;
-    return;
+  if (((char *)igi_ptr((uintptr_t)(*vector))) == (char *)0x0) {
+    *size = 1;
+    return 0;
   }
-  uVal2 = 0xffffffff;
-  cPtr3 = (char *)*arg1;
+  uintValue2 = 0xffffffff;
+  charPtr3 = ((char *)igi_ptr((uintptr_t)(*vector)));
   do {
-    if (uVal2 == 0) break;
-    uVal2 = uVal2 - 1;
-    cVal1 = *cPtr3;
-    cPtr3 = cPtr3 + 1;
-  } while (cVal1 != '\0');
-  *arg2 = ~uVal2;
-  return;
+    if (uintValue2 == 0) break;
+    uintValue2 = uintValue2 - 1;
+    charValue1 = *charPtr3;
+    charPtr3 = charPtr3 + 1;
+  } while (charValue1 != '\0');
+  *size = ~uintValue2;
+  return 0;
 }

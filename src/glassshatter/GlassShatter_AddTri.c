@@ -3,7 +3,7 @@
  *
  * Name      : GlassShatter_AddTri
  * Module    : glassshatter
- * Signature : uint32_t GlassShatter_AddTri(float *arg1, float *arg2, float *arg3)
+ * Signature : uint32_t GlassShatter_AddTri(float * valueA, float * valueB, float * count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,596 +15,596 @@
  */
 #include "glassshatter.h"
 
-uint32_t GlassShatter_AddTri(float *arg1, float *arg2, float *arg3)
+uint32_t GlassShatter_AddTri(float * valueA, float * valueB, float * count)
 {
-  float * fPtr1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  bool bVal5;
-  float fVal6;
-  float fVal7;
-  float fVal8;
-  float fVal9;
-  float fVal10;
-  float fVal11;
-  uint32_t * uPtr12;
-  uint32_t * uPtr13;
-  long double fVal14;
-  float local_8c;
-  float local_88;
-  float local_84;
-  float local_80;
-  float local_7c;
-  uint32_t local_78;
-  float local_70;
-  float local_6c;
-  float local_68;
-  float local_64;
-  float local_60;
-  float local_48;
-  float local_44;
-  float local_40;
-  float local_3c;
-  float local_38;
-  float local_34;
-  float local_30;
-  float local_28;
-  float local_24;
-  float local_20;
-  float local_1c;
-  float local_18;
-  float local_14;
-  float local_10;
-  float local_c;
-  float local_8;
-  float local_4;
+  float * floatPtr1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  bool byteValue5;
+  float floatValue6;
+  float floatValue7;
+  float floatValue8;
+  float floatValue9;
+  float floatValue10;
+  float floatValue11;
+  uint32_t * uintPtr12;
+  uint32_t * uintPtr13;
+  long double floatValue14;
+  float localVar_8c;
+  float localVar_88;
+  float localVar_84;
+  float localVar_80;
+  float localVar_7c;
+  uint32_t localVar_78;
+  float localVar_70;
+  float localVar_6c;
+  float localVar_68;
+  float localVar_64;
+  float localVar_60;
+  float localVar_48;
+  float localVar_44;
+  float localVar_40;
+  float localVar_3c;
+  float localVar_38;
+  float localVar_34;
+  float localVar_30;
+  float localVar_28;
+  float localVar_24;
+  float localVar_20;
+  float localVar_1c;
+  float localVar_18;
+  float localVar_14;
+  float localVar_10;
+  float localVar_c;
+  float localVar_8;
+  float localVar_4;
 
-  fVal3 = _globalData_0057c258 - arg1[2];
-  local_60 = 0.0;
-  local_7c = 0.0;
-  local_8c = 0.0;
-  local_30 = _globalData_0057c254 - arg1[1];
-  local_20 = _globalData_0057c250 - *arg1;
-  fVal4 = fVal3 * fVal3 + local_30 * local_30 + local_20 * local_20;
-  fVal10 = _globalData_0057c258 - arg2[2];
-  fVal11 = _globalData_0057c254 - arg2[1];
-  local_8 = _globalData_0057c250 - *arg2;
-  fVal2 = fVal10 * fVal10 + fVal11 * fVal11 + local_8 * local_8;
-  fVal9 = (_globalData_0057c258 - arg3[2]) * (_globalData_0057c258 - arg3[2]) +
-          (_globalData_0057c254 - arg3[1]) * (_globalData_0057c254 - arg3[1]) +
-          (_globalData_0057c250 - *arg3) * (_globalData_0057c250 - *arg3);
-  local_64 = arg2[2] - arg1[2];
-  local_4 = arg2[1] - arg1[1];
-  local_14 = *arg2 - *arg1;
-  local_38 = local_64 * local_64 + local_4 * local_4 + local_14 * local_14;
-  local_40 = arg3[2] - arg2[2];
-  local_c = arg3[1] - arg2[1];
-  local_10 = *arg3 - *arg2;
-  local_34 = local_10 * local_10 + local_40 * local_40 + local_c * local_c;
-  local_3c = (arg1[2] - arg3[2]) * (arg1[2] - arg3[2]) +
-             (arg1[1] - arg3[1]) * (arg1[1] - arg3[1]) +
-             (*arg1 - *arg3) * (*arg1 - *arg3);
-  local_88 = *arg3 - *arg1;
-  local_84 = arg3[1] - arg1[1];
-  local_80 = arg3[2] - arg1[2];
-  fVal6 = _globalData_0057c264;
+  floatValue3 = _globalData_0057c258 - valueA[2];
+  localVar_60 = 0.0;
+  localVar_7c = 0.0;
+  localVar_8c = 0.0;
+  localVar_30 = _globalData_0057c254 - valueA[1];
+  localVar_20 = _globalData_0057c250 - *valueA;
+  floatValue4 = floatValue3 * floatValue3 + localVar_30 * localVar_30 + localVar_20 * localVar_20;
+  floatValue10 = _globalData_0057c258 - valueB[2];
+  floatValue11 = _globalData_0057c254 - valueB[1];
+  localVar_8 = _globalData_0057c250 - *valueB;
+  floatValue2 = floatValue10 * floatValue10 + floatValue11 * floatValue11 + localVar_8 * localVar_8;
+  floatValue9 = (_globalData_0057c258 - count[2]) * (_globalData_0057c258 - count[2]) +
+          (_globalData_0057c254 - count[1]) * (_globalData_0057c254 - count[1]) +
+          (_globalData_0057c250 - *count) * (_globalData_0057c250 - *count);
+  localVar_64 = valueB[2] - valueA[2];
+  localVar_4 = valueB[1] - valueA[1];
+  localVar_14 = *valueB - *valueA;
+  localVar_38 = localVar_64 * localVar_64 + localVar_4 * localVar_4 + localVar_14 * localVar_14;
+  localVar_40 = count[2] - valueB[2];
+  localVar_c = count[1] - valueB[1];
+  localVar_10 = *count - *valueB;
+  localVar_34 = localVar_10 * localVar_10 + localVar_40 * localVar_40 + localVar_c * localVar_c;
+  localVar_3c = (valueA[2] - count[2]) * (valueA[2] - count[2]) +
+             (valueA[1] - count[1]) * (valueA[1] - count[1]) +
+             (*valueA - *count) * (*valueA - *count);
+  localVar_88 = *count - *valueA;
+  localVar_84 = count[1] - valueA[1];
+  localVar_80 = count[2] - valueA[2];
+  floatValue6 = _globalData_0057c264;
   if (_globalData_0057c264 < 0.0) {
-    fVal6 = -_globalData_0057c264;
+    floatValue6 = -_globalData_0057c264;
   }
-  fVal7 = _globalData_0057c260;
+  floatValue7 = _globalData_0057c260;
   if (_globalData_0057c260 < 0.0) {
-    fVal7 = -_globalData_0057c260;
+    floatValue7 = -_globalData_0057c260;
   }
-  if (fVal6 <= fVal7) {
+  if (floatValue6 <= floatValue7) {
 label_0044a8e5:
-    fVal6 = _globalData_0057c268;
+    floatValue6 = _globalData_0057c268;
     if (_globalData_0057c268 < 0.0) {
-      fVal6 = -_globalData_0057c268;
+      floatValue6 = -_globalData_0057c268;
     }
-    fVal7 = _globalData_0057c260;
+    floatValue7 = _globalData_0057c260;
     if (_globalData_0057c260 < 0.0) {
-      fVal7 = -_globalData_0057c260;
+      floatValue7 = -_globalData_0057c260;
     }
-    if (fVal6 <= fVal7) {
-      fVal6 = local_64 * local_84 - local_4 * local_80;
-      bVal5 = fVal6 != 0.0;
-      fVal6 = (fVal3 * local_84 - local_30 * local_80) / fVal6;
-      if ((fVal6 < 0.0) || (1.0 < fVal6)) {
-        bVal5 = false;
+    if (floatValue6 <= floatValue7) {
+      floatValue6 = localVar_64 * localVar_84 - localVar_4 * localVar_80;
+      byteValue5 = floatValue6 != 0.0;
+      floatValue6 = (floatValue3 * localVar_84 - localVar_30 * localVar_80) / floatValue6;
+      if ((floatValue6 < 0.0) || (1.0 < floatValue6)) {
+        byteValue5 = false;
       }
-      fVal7 = local_84;
-      if (local_84 < 0.0) {
-        fVal7 = -local_84;
+      floatValue7 = localVar_84;
+      if (localVar_84 < 0.0) {
+        floatValue7 = -localVar_84;
       }
-      fVal8 = local_80;
-      if (local_80 < 0.0) {
-        fVal8 = -local_80;
+      floatValue8 = localVar_80;
+      if (localVar_80 < 0.0) {
+        floatValue8 = -localVar_80;
       }
-      if (fVal7 <= fVal8) goto joined_r0x0044a9dc;
-      fVal7 = (local_30 - fVal6 * local_4) / local_84;
+      if (floatValue7 <= floatValue8) goto joined_r0x0044a9dc;
+      floatValue7 = (localVar_30 - floatValue6 * localVar_4) / localVar_84;
       goto label_0044aaa6;
     }
-    fVal6 = local_4 * local_88 - local_14 * local_84;
-    bVal5 = fVal6 != 0.0;
-    fVal6 = (local_30 * local_88 - local_20 * local_84) / fVal6;
-    if ((fVal6 < 0.0) || (1.0 < fVal6)) {
-      bVal5 = false;
+    floatValue6 = localVar_4 * localVar_88 - localVar_14 * localVar_84;
+    byteValue5 = floatValue6 != 0.0;
+    floatValue6 = (localVar_30 * localVar_88 - localVar_20 * localVar_84) / floatValue6;
+    if ((floatValue6 < 0.0) || (1.0 < floatValue6)) {
+      byteValue5 = false;
     }
-    fVal7 = local_88;
-    if (local_88 < 0.0) {
-      fVal7 = -local_88;
+    floatValue7 = localVar_88;
+    if (localVar_88 < 0.0) {
+      floatValue7 = -localVar_88;
     }
-    fVal8 = local_84;
-    if (local_84 < 0.0) {
-      fVal8 = -local_84;
+    floatValue8 = localVar_84;
+    if (localVar_84 < 0.0) {
+      floatValue8 = -localVar_84;
     }
-    if (fVal7 <= fVal8) {
-      if (local_84 == 0.0) {
-        bVal5 = false;
+    if (floatValue7 <= floatValue8) {
+      if (localVar_84 == 0.0) {
+        byteValue5 = false;
       }
-      fVal7 = (local_30 - fVal6 * local_4) / local_84;
+      floatValue7 = (localVar_30 - floatValue6 * localVar_4) / localVar_84;
     }
     else {
-      fVal7 = (local_20 - fVal6 * local_14) / local_88;
+      floatValue7 = (localVar_20 - floatValue6 * localVar_14) / localVar_88;
     }
-    if ((0.0 <= fVal7) && (fVal7 + fVal6 <= 1.0)) goto label_0044abae;
+    if ((0.0 <= floatValue7) && (floatValue7 + floatValue6 <= 1.0)) goto label_0044abae;
 label_0044abbc:
-    if (fVal4 <= fVal9) {
-      local_60 = fVal4;
+    if (floatValue4 <= floatValue9) {
+      localVar_60 = floatValue4;
     }
     else {
-      local_60 = fVal9;
+      localVar_60 = floatValue9;
     }
-    if (fVal4 <= fVal2) {
-      local_7c = fVal4;
-    }
-    else {
-      local_7c = fVal2;
-    }
-    if (fVal9 < fVal2) {
-      fVal2 = fVal9;
-    }
-    fVal4 = SQRT(fVal3 * fVal3 + local_30 * local_30 + local_20 * local_20);
-    fVal9 = 1.0 / fVal4;
-    fVal6 = SQRT(local_80 * local_80 + local_84 * local_84 + local_88 * local_88);
-    fVal7 = 1.0 / fVal6;
-    local_88 = fVal7 * local_88;
-    local_84 = fVal7 * local_84;
-    local_80 = fVal7 * local_80;
-    fVal4 = (local_20 * fVal9 * local_88 + local_30 * fVal9 * local_84 + fVal3 * fVal9 * local_80) *
-            fVal4;
-    if ((0.0 < fVal4) && (fVal4 < fVal6)) {
-      local_88 = fVal4 * local_88;
-      local_84 = fVal4 * local_84;
-      local_80 = fVal4 * local_80;
-      fVal4 = (local_80 + arg1[2]) - _globalData_0057c258;
-      fVal6 = (local_84 + arg1[1]) - _globalData_0057c254;
-      fVal9 = (local_88 + *arg1) - _globalData_0057c250;
-      fVal4 = fVal4 * fVal4 + fVal6 * fVal6 + fVal9 * fVal9;
-      if (fVal4 <= local_60) {
-        local_60 = fVal4;
-      }
-    }
-    local_60 = SQRT(local_60) * 0.0001953125;
-    if (0.0 <= local_60) {
-      if (1.0 < local_60) {
-        local_60 = 1.0;
-      }
+    if (floatValue4 <= floatValue2) {
+      localVar_7c = floatValue4;
     }
     else {
-      local_60 = 0.0;
+      localVar_7c = floatValue2;
     }
-    fVal4 = SQRT(fVal3 * fVal3 + local_30 * local_30 + local_20 * local_20);
-    fVal9 = 1.0 / fVal4;
-    local_1c = SQRT(local_64 * local_64 + local_4 * local_4 + local_14 * local_14);
-    fVal6 = 1.0 / local_1c;
-    local_6c = fVal6 * local_14;
-    local_68 = fVal6 * local_4;
-    local_64 = fVal6 * local_64;
-    fVal4 = (local_20 * fVal9 * local_6c + local_30 * fVal9 * local_68 + fVal3 * fVal9 * local_64) *
-            fVal4;
-    if ((0.0 < fVal4) && (fVal4 < local_1c)) {
-      local_6c = fVal4 * local_6c;
-      local_68 = fVal4 * local_68;
-      local_64 = fVal4 * local_64;
-      fVal3 = (local_64 + arg1[2]) - _globalData_0057c258;
-      fVal9 = (local_68 + arg1[1]) - _globalData_0057c254;
-      fVal4 = (local_6c + *arg1) - _globalData_0057c250;
-      fVal3 = fVal3 * fVal3 + fVal9 * fVal9 + fVal4 * fVal4;
-      if (fVal3 <= local_7c) {
-        local_7c = fVal3;
+    if (floatValue9 < floatValue2) {
+      floatValue2 = floatValue9;
+    }
+    floatValue4 = SQRT(floatValue3 * floatValue3 + localVar_30 * localVar_30 + localVar_20 * localVar_20);
+    floatValue9 = 1.0 / floatValue4;
+    floatValue6 = SQRT(localVar_80 * localVar_80 + localVar_84 * localVar_84 + localVar_88 * localVar_88);
+    floatValue7 = 1.0 / floatValue6;
+    localVar_88 = floatValue7 * localVar_88;
+    localVar_84 = floatValue7 * localVar_84;
+    localVar_80 = floatValue7 * localVar_80;
+    floatValue4 = (localVar_20 * floatValue9 * localVar_88 + localVar_30 * floatValue9 * localVar_84 + floatValue3 * floatValue9 * localVar_80) *
+            floatValue4;
+    if ((0.0 < floatValue4) && (floatValue4 < floatValue6)) {
+      localVar_88 = floatValue4 * localVar_88;
+      localVar_84 = floatValue4 * localVar_84;
+      localVar_80 = floatValue4 * localVar_80;
+      floatValue4 = (localVar_80 + valueA[2]) - _globalData_0057c258;
+      floatValue6 = (localVar_84 + valueA[1]) - _globalData_0057c254;
+      floatValue9 = (localVar_88 + *valueA) - _globalData_0057c250;
+      floatValue4 = floatValue4 * floatValue4 + floatValue6 * floatValue6 + floatValue9 * floatValue9;
+      if (floatValue4 <= localVar_60) {
+        localVar_60 = floatValue4;
       }
     }
-    local_7c = SQRT(local_7c) * 0.0001953125;
-    if (0.0 <= local_7c) {
-      if (1.0 < local_7c) {
-        local_7c = 1.0;
+    localVar_60 = SQRT(localVar_60) * 0.0001953125;
+    if (0.0 <= localVar_60) {
+      if (1.0 < localVar_60) {
+        localVar_60 = 1.0;
       }
     }
     else {
-      local_7c = 0.0;
+      localVar_60 = 0.0;
     }
-    fVal3 = SQRT(fVal10 * fVal10 + fVal11 * fVal11 + local_8 * local_8);
-    fVal4 = 1.0 / fVal3;
-    local_24 = fVal10 * fVal4;
-    fVal10 = SQRT(local_40 * local_40 + local_c * local_c + local_10 * local_10);
-    fVal9 = 1.0 / fVal10;
-    local_48 = fVal9 * local_10;
-    local_44 = fVal9 * local_c;
-    local_40 = fVal9 * local_40;
-    fVal3 = (local_8 * fVal4 * local_48 + fVal11 * fVal4 * local_44 + local_24 * local_40) * fVal3;
-    if ((0.0 < fVal3) && (fVal3 < fVal10)) {
-      local_44 = fVal3 * local_44;
-      local_40 = fVal3 * local_40;
-      fVal4 = (local_40 + arg2[2]) - _globalData_0057c258;
-      fVal10 = (local_44 + arg2[1]) - _globalData_0057c254;
-      fVal3 = (fVal3 * local_48 + *arg2) - _globalData_0057c250;
-      fVal3 = fVal4 * fVal4 + fVal10 * fVal10 + fVal3 * fVal3;
-      if (fVal3 <= fVal2) {
-        fVal2 = fVal3;
+    floatValue4 = SQRT(floatValue3 * floatValue3 + localVar_30 * localVar_30 + localVar_20 * localVar_20);
+    floatValue9 = 1.0 / floatValue4;
+    localVar_1c = SQRT(localVar_64 * localVar_64 + localVar_4 * localVar_4 + localVar_14 * localVar_14);
+    floatValue6 = 1.0 / localVar_1c;
+    localVar_6c = floatValue6 * localVar_14;
+    localVar_68 = floatValue6 * localVar_4;
+    localVar_64 = floatValue6 * localVar_64;
+    floatValue4 = (localVar_20 * floatValue9 * localVar_6c + localVar_30 * floatValue9 * localVar_68 + floatValue3 * floatValue9 * localVar_64) *
+            floatValue4;
+    if ((0.0 < floatValue4) && (floatValue4 < localVar_1c)) {
+      localVar_6c = floatValue4 * localVar_6c;
+      localVar_68 = floatValue4 * localVar_68;
+      localVar_64 = floatValue4 * localVar_64;
+      floatValue3 = (localVar_64 + valueA[2]) - _globalData_0057c258;
+      floatValue9 = (localVar_68 + valueA[1]) - _globalData_0057c254;
+      floatValue4 = (localVar_6c + *valueA) - _globalData_0057c250;
+      floatValue3 = floatValue3 * floatValue3 + floatValue9 * floatValue9 + floatValue4 * floatValue4;
+      if (floatValue3 <= localVar_7c) {
+        localVar_7c = floatValue3;
       }
     }
-    local_8c = SQRT(fVal2) * 0.0001953125;
-    local_28 = fVal11;
-    if (0.0 <= local_8c) {
-      if (1.0 < local_8c) {
-        local_8c = 1.0;
+    localVar_7c = SQRT(localVar_7c) * 0.0001953125;
+    if (0.0 <= localVar_7c) {
+      if (1.0 < localVar_7c) {
+        localVar_7c = 1.0;
       }
     }
     else {
-      local_8c = 0.0;
+      localVar_7c = 0.0;
+    }
+    floatValue3 = SQRT(floatValue10 * floatValue10 + floatValue11 * floatValue11 + localVar_8 * localVar_8);
+    floatValue4 = 1.0 / floatValue3;
+    localVar_24 = floatValue10 * floatValue4;
+    floatValue10 = SQRT(localVar_40 * localVar_40 + localVar_c * localVar_c + localVar_10 * localVar_10);
+    floatValue9 = 1.0 / floatValue10;
+    localVar_48 = floatValue9 * localVar_10;
+    localVar_44 = floatValue9 * localVar_c;
+    localVar_40 = floatValue9 * localVar_40;
+    floatValue3 = (localVar_8 * floatValue4 * localVar_48 + floatValue11 * floatValue4 * localVar_44 + localVar_24 * localVar_40) * floatValue3;
+    if ((0.0 < floatValue3) && (floatValue3 < floatValue10)) {
+      localVar_44 = floatValue3 * localVar_44;
+      localVar_40 = floatValue3 * localVar_40;
+      floatValue4 = (localVar_40 + valueB[2]) - _globalData_0057c258;
+      floatValue10 = (localVar_44 + valueB[1]) - _globalData_0057c254;
+      floatValue3 = (floatValue3 * localVar_48 + *valueB) - _globalData_0057c250;
+      floatValue3 = floatValue4 * floatValue4 + floatValue10 * floatValue10 + floatValue3 * floatValue3;
+      if (floatValue3 <= floatValue2) {
+        floatValue2 = floatValue3;
+      }
+    }
+    localVar_8c = SQRT(floatValue2) * 0.0001953125;
+    localVar_28 = floatValue11;
+    if (0.0 <= localVar_8c) {
+      if (1.0 < localVar_8c) {
+        localVar_8c = 1.0;
+      }
+    }
+    else {
+      localVar_8c = 0.0;
     }
   }
   else {
-    fVal6 = _globalData_0057c264;
+    floatValue6 = _globalData_0057c264;
     if (_globalData_0057c264 < 0.0) {
-      fVal6 = -_globalData_0057c264;
+      floatValue6 = -_globalData_0057c264;
     }
-    fVal7 = _globalData_0057c268;
+    floatValue7 = _globalData_0057c268;
     if (_globalData_0057c268 < 0.0) {
-      fVal7 = -_globalData_0057c268;
+      floatValue7 = -_globalData_0057c268;
     }
-    if (fVal6 <= fVal7) goto label_0044a8e5;
-    fVal6 = local_64 * local_88 - local_14 * local_80;
-    bVal5 = fVal6 != 0.0;
-    fVal6 = (fVal3 * local_88 - local_20 * local_80) / fVal6;
-    if ((fVal6 < 0.0) || (1.0 < fVal6)) {
-      bVal5 = false;
+    if (floatValue6 <= floatValue7) goto label_0044a8e5;
+    floatValue6 = localVar_64 * localVar_88 - localVar_14 * localVar_80;
+    byteValue5 = floatValue6 != 0.0;
+    floatValue6 = (floatValue3 * localVar_88 - localVar_20 * localVar_80) / floatValue6;
+    if ((floatValue6 < 0.0) || (1.0 < floatValue6)) {
+      byteValue5 = false;
     }
-    fVal7 = local_88;
-    if (local_88 < 0.0) {
-      fVal7 = -local_88;
+    floatValue7 = localVar_88;
+    if (localVar_88 < 0.0) {
+      floatValue7 = -localVar_88;
     }
-    fVal8 = local_80;
-    if (local_80 < 0.0) {
-      fVal8 = -local_80;
+    floatValue8 = localVar_80;
+    if (localVar_80 < 0.0) {
+      floatValue8 = -localVar_80;
     }
-    if (fVal7 <= fVal8) {
+    if (floatValue7 <= floatValue8) {
 joined_r0x0044a9dc:
-      if (local_80 == 0.0) {
-        bVal5 = false;
+      if (localVar_80 == 0.0) {
+        byteValue5 = false;
       }
-      fVal7 = (fVal3 - fVal6 * local_64) / local_80;
+      floatValue7 = (floatValue3 - floatValue6 * localVar_64) / localVar_80;
     }
     else {
-      fVal7 = (local_20 - fVal6 * local_14) / local_88;
+      floatValue7 = (localVar_20 - floatValue6 * localVar_14) / localVar_88;
     }
 label_0044aaa6:
-    if ((fVal7 < 0.0) || (1.0 < fVal7 + fVal6)) goto label_0044abbc;
+    if ((floatValue7 < 0.0) || (1.0 < floatValue7 + floatValue6)) goto label_0044abbc;
 label_0044abae:
-    local_6c = local_14;
-    local_68 = local_4;
-    local_48 = local_10;
-    local_44 = local_c;
-    local_1c = local_40;
-    if (!bVal5) goto label_0044abbc;
+    localVar_6c = localVar_14;
+    localVar_68 = localVar_4;
+    localVar_48 = localVar_10;
+    localVar_44 = localVar_c;
+    localVar_1c = localVar_40;
+    if (!byteValue5) goto label_0044abbc;
   }
-  fVal2 = local_60 * 4505.6 + 409.6;
-  fVal3 = local_7c * 4505.6 + 409.6;
-  local_18 = local_8c * 4505.6 + 409.6;
-  if (((fVal2 * fVal2 < local_38) || (fVal3 * fVal3 < local_34)) || (local_18 * local_18 < local_3c)
+  floatValue2 = localVar_60 * 4505.6 + 409.6;
+  floatValue3 = localVar_7c * 4505.6 + 409.6;
+  localVar_18 = localVar_8c * 4505.6 + 409.6;
+  if (((floatValue2 * floatValue2 < localVar_38) || (floatValue3 * floatValue3 < localVar_34)) || (localVar_18 * localVar_18 < localVar_3c)
      ) {
     Random_Float(&globalData_0057c230);
-    if ((local_34 <= local_38) && (local_3c <= local_38)) {
-      if (local_34 <= local_3c) {
-        fVal2 = 1.0 - SQRT(local_34) / SQRT(local_38);
-        if (fVal2 <= 0.5) {
-          fVal2 = 0.5;
+    if ((localVar_34 <= localVar_38) && (localVar_3c <= localVar_38)) {
+      if (localVar_34 <= localVar_3c) {
+        floatValue2 = 1.0 - SQRT(localVar_34) / SQRT(localVar_38);
+        if (floatValue2 <= 0.5) {
+          floatValue2 = 0.5;
         }
-        fVal14 = (long double)Random_Float(&globalData_0057c230);
-        fVal14 = (long double)fVal2 - fVal14 * (long double)0.1;
+        floatValue14 = (long double)Random_Float(&globalData_0057c230);
+        floatValue14 = (long double)floatValue2 - floatValue14 * (long double)0.1;
       }
       else {
-        fVal2 = SQRT(local_3c) / SQRT(local_38);
-        if (0.5 <= fVal2) {
-          fVal2 = 0.5;
+        floatValue2 = SQRT(localVar_3c) / SQRT(localVar_38);
+        if (0.5 <= floatValue2) {
+          floatValue2 = 0.5;
         }
-        fVal14 = (long double)Random_Float(&globalData_0057c230);
-        fVal14 = fVal14 * (long double)0.1 + (long double)fVal2;
+        floatValue14 = (long double)Random_Float(&globalData_0057c230);
+        floatValue14 = floatValue14 * (long double)0.1 + (long double)floatValue2;
       }
-      local_48 = (float)(((long double)*arg2 - (long double)*arg1) * fVal14 + (long double)*arg1);
-      local_44 = (float)(((long double)arg2[1] - (long double)arg1[1]) * fVal14 + (long double)arg1[1])
+      localVar_48 = (float)(((long double)*valueB - (long double)*valueA) * floatValue14 + (long double)*valueA);
+      localVar_44 = (float)(((long double)valueB[1] - (long double)valueA[1]) * floatValue14 + (long double)valueA[1])
       ;
-      local_40 = (float)(((long double)arg2[2] - (long double)arg1[2]) * fVal14 + (long double)arg1[2])
+      localVar_40 = (float)(((long double)valueB[2] - (long double)valueA[2]) * floatValue14 + (long double)valueA[2])
       ;
-      ((uint32_t (*)())GlassShatter_AddTri)(arg2,arg3,&local_48);
-      ((uint32_t (*)())GlassShatter_AddTri)(&local_48,arg3,arg1);
-      return;
+      ((uint32_t (*)())GlassShatter_AddTri)(valueB,count,&localVar_48);
+      ((uint32_t (*)())GlassShatter_AddTri)(&localVar_48,count,valueA);
+      return 0;
     }
-    if ((local_38 <= local_34) && (local_3c <= local_34)) {
-      if (local_3c <= local_38) {
-        fVal2 = 1.0 - SQRT(local_3c) / SQRT(local_34);
-        if (fVal2 <= 0.5) {
-          fVal2 = 0.5;
+    if ((localVar_38 <= localVar_34) && (localVar_3c <= localVar_34)) {
+      if (localVar_3c <= localVar_38) {
+        floatValue2 = 1.0 - SQRT(localVar_3c) / SQRT(localVar_34);
+        if (floatValue2 <= 0.5) {
+          floatValue2 = 0.5;
         }
-        fVal14 = (long double)Random_Float(&globalData_0057c230);
-        fVal14 = (long double)fVal2 - fVal14 * (long double)0.1;
+        floatValue14 = (long double)Random_Float(&globalData_0057c230);
+        floatValue14 = (long double)floatValue2 - floatValue14 * (long double)0.1;
       }
       else {
-        fVal2 = SQRT(local_38) / SQRT(local_34);
-        if (0.5 <= fVal2) {
-          fVal2 = 0.5;
+        floatValue2 = SQRT(localVar_38) / SQRT(localVar_34);
+        if (0.5 <= floatValue2) {
+          floatValue2 = 0.5;
         }
-        fVal14 = (long double)Random_Float(&globalData_0057c230);
-        fVal14 = fVal14 * (long double)0.1 + (long double)fVal2;
+        floatValue14 = (long double)Random_Float(&globalData_0057c230);
+        floatValue14 = floatValue14 * (long double)0.1 + (long double)floatValue2;
       }
-      local_48 = (float)(((long double)*arg3 - (long double)*arg2) * fVal14 + (long double)*arg2);
-      local_44 = (float)(((long double)arg3[1] - (long double)arg2[1]) * fVal14 + (long double)arg2[1])
+      localVar_48 = (float)(((long double)*count - (long double)*valueB) * floatValue14 + (long double)*valueB);
+      localVar_44 = (float)(((long double)count[1] - (long double)valueB[1]) * floatValue14 + (long double)valueB[1])
       ;
-      local_40 = (float)(((long double)arg3[2] - (long double)arg2[2]) * fVal14 + (long double)arg2[2])
+      localVar_40 = (float)(((long double)count[2] - (long double)valueB[2]) * floatValue14 + (long double)valueB[2])
       ;
-      ((uint32_t (*)())GlassShatter_AddTri)(arg3,arg1,&local_48);
-      ((uint32_t (*)())GlassShatter_AddTri)(&local_48,arg1,arg2);
-      return;
+      ((uint32_t (*)())GlassShatter_AddTri)(count,valueA,&localVar_48);
+      ((uint32_t (*)())GlassShatter_AddTri)(&localVar_48,valueA,valueB);
+      return 0;
     }
-    if ((local_38 <= local_3c) && (local_34 <= local_3c)) {
-      if (local_38 <= local_34) {
-        fVal2 = 1.0 - SQRT(local_38) / SQRT(local_3c);
-        if (fVal2 <= 0.5) {
-          fVal2 = 0.5;
+    if ((localVar_38 <= localVar_3c) && (localVar_34 <= localVar_3c)) {
+      if (localVar_38 <= localVar_34) {
+        floatValue2 = 1.0 - SQRT(localVar_38) / SQRT(localVar_3c);
+        if (floatValue2 <= 0.5) {
+          floatValue2 = 0.5;
         }
-        fVal14 = (long double)Random_Float(&globalData_0057c230);
-        fVal14 = (long double)fVal2 - fVal14 * (long double)0.1;
+        floatValue14 = (long double)Random_Float(&globalData_0057c230);
+        floatValue14 = (long double)floatValue2 - floatValue14 * (long double)0.1;
       }
       else {
-        fVal2 = SQRT(local_34) / SQRT(local_3c);
-        if (0.5 <= fVal2) {
-          fVal2 = 0.5;
+        floatValue2 = SQRT(localVar_34) / SQRT(localVar_3c);
+        if (0.5 <= floatValue2) {
+          floatValue2 = 0.5;
         }
-        fVal14 = (long double)Random_Float(&globalData_0057c230);
-        fVal14 = fVal14 * (long double)0.1 + (long double)fVal2;
+        floatValue14 = (long double)Random_Float(&globalData_0057c230);
+        floatValue14 = floatValue14 * (long double)0.1 + (long double)floatValue2;
       }
-      local_48 = (float)(((long double)*arg1 - (long double)*arg3) * fVal14 + (long double)*arg3);
-      local_44 = (float)(((long double)arg1[1] - (long double)arg3[1]) * fVal14 + (long double)arg3[1])
+      localVar_48 = (float)(((long double)*valueA - (long double)*count) * floatValue14 + (long double)*count);
+      localVar_44 = (float)(((long double)valueA[1] - (long double)count[1]) * floatValue14 + (long double)count[1])
       ;
-      local_40 = (float)(((long double)arg1[2] - (long double)arg3[2]) * fVal14 + (long double)arg3[2])
+      localVar_40 = (float)(((long double)valueA[2] - (long double)count[2]) * floatValue14 + (long double)count[2])
       ;
-      ((uint32_t (*)())GlassShatter_AddTri)(arg1,arg2,&local_48);
-      ((uint32_t (*)())GlassShatter_AddTri)(&local_48,arg2,arg3);
-      return;
+      ((uint32_t (*)())GlassShatter_AddTri)(valueA,valueB,&localVar_48);
+      ((uint32_t (*)())GlassShatter_AddTri)(&localVar_48,valueB,count);
+      return 0;
     }
   }
-  uPtr12 = globalData_0057c27c;
+  uintPtr12 = globalData_0057c27c;
   if (globalData_0057c244 == 0) {
-    if (local_8c <= local_7c) {
-      fVal2 = local_8c;
+    if (localVar_8c <= localVar_7c) {
+      floatValue2 = localVar_8c;
     }
     else {
-      fVal2 = local_7c;
+      floatValue2 = localVar_7c;
     }
-    if (fVal2 <= local_60) {
-      if (local_8c <= local_7c) {
-        local_70 = local_8c;
+    if (floatValue2 <= localVar_60) {
+      if (localVar_8c <= localVar_7c) {
+        localVar_70 = localVar_8c;
       }
       else {
-        local_70 = local_7c;
+        localVar_70 = localVar_7c;
       }
     }
     else {
-      local_70 = local_60;
+      localVar_70 = localVar_60;
     }
     if (999 < *(int32_t *)(globalData_0057c25c + 0xb8)) {
-      return;
+      return 0;
     }
-    fVal10 = (*arg1 + *arg2 + *arg3) * 0.33333334;
-    fVal11 = (arg2[1] + arg1[1] + arg3[1]) * 0.33333334;
-    fVal2 = arg2[2];
-    fVal3 = arg1[2];
-    fVal4 = arg3[2];
-    globalData_0057c27c[9] = *arg1;
-    uPtr12[10] = arg1[1];
-    uPtr12[0xb] = arg1[2];
-    uPtr12 = globalData_0057c27c;
-    fVal2 = (fVal2 + fVal3 + fVal4) * 0.33333334;
-    globalData_0057c27c[0xc] = *arg2;
-    uPtr12[0xd] = arg2[1];
-    uPtr12[0xe] = arg2[2];
-    uPtr12 = globalData_0057c27c;
-    globalData_0057c27c[0xf] = *arg3;
-    uPtr12[0x10] = arg3[1];
-    uPtr12[0x11] = arg3[2];
-    fVal14 = (long double)Random_Float(&globalData_0057c230);
-    local_78 = (uint32_t)
+    floatValue10 = (*valueA + *valueB + *count) * 0.33333334;
+    floatValue11 = (valueB[1] + valueA[1] + count[1]) * 0.33333334;
+    floatValue2 = valueB[2];
+    floatValue3 = valueA[2];
+    floatValue4 = count[2];
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[9] = *valueA;
+    uintPtr12[10] = valueA[1];
+    uintPtr12[0xb] = valueA[2];
+    uintPtr12 = globalData_0057c27c;
+    floatValue2 = (floatValue2 + floatValue3 + floatValue4) * 0.33333334;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0xc] = *valueB;
+    uintPtr12[0xd] = valueB[1];
+    uintPtr12[0xe] = valueB[2];
+    uintPtr12 = globalData_0057c27c;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0xf] = *count;
+    uintPtr12[0x10] = count[1];
+    uintPtr12[0x11] = count[2];
+    floatValue14 = (long double)Random_Float(&globalData_0057c230);
+    localVar_78 = (uint32_t)
                (int64_t)
-               ROUND((((long double)1.0 - (long double)local_70) + fVal14) * (long double)0.5 * (long double)30.0);
-    globalData_0057c27c[0x12] = local_78;
-    uPtr12 = globalData_0057c27c;
-    globalData_0057c27c[6] = fVal10;
-    uPtr12[7] = fVal11;
-    uPtr12[8] = fVal2;
-    uPtr13 = globalData_0057c27c;
-    uPtr12 = globalData_0057c228;
-    *globalData_0057c27c = *globalData_0057c228;
-    uPtr13[1] = uPtr12[1];
-    uPtr13[2] = uPtr12[2];
-    uPtr12 = globalData_0057c27c;
-    globalData_0057c27c[3] = *globalData_0057c27c;
-    uPtr12[4] = uPtr12[1];
-    uPtr12[5] = uPtr12[2];
+               ROUND((((long double)1.0 - (long double)localVar_70) + floatValue14) * (long double)0.5 * (long double)30.0);
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x12] = localVar_78;
+    uintPtr12 = globalData_0057c27c;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[6] = floatValue10;
+    uintPtr12[7] = floatValue11;
+    uintPtr12[8] = floatValue2;
+    uintPtr13 = globalData_0057c27c;
+    uintPtr12 = globalData_0057c228;
+    (*(uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c)) = (*(uint32_t *)igi_ptr((uintptr_t)globalData_0057c228));
+    uintPtr13[1] = uintPtr12[1];
+    uintPtr13[2] = uintPtr12[2];
+    uintPtr12 = globalData_0057c27c;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[3] = (*(uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c));
+    uintPtr12[4] = uintPtr12[1];
+    uintPtr12[5] = uintPtr12[2];
     if (_globalData_0057c23c <= 0.0) {
-      globalData_0057c27c[0x13] = 0;
-      globalData_0057c27c[0x14] = 0;
-      globalData_0057c27c[0x15] = 0;
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x13] = 0;
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x14] = 0;
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x15] = 0;
     }
     else {
-      globalData_0057c27c[0x13] = fVal10 - _globalData_0057c270;
-      globalData_0057c27c[0x14] = fVal11 - _globalData_0057c274;
-      globalData_0057c27c[0x15] = fVal2 - _globalData_0057c278;
-      fVal2 = _globalData_0057c23c /
-              SQRT((float)globalData_0057c27c[0x15] * (float)globalData_0057c27c[0x15] +
-                   (float)globalData_0057c27c[0x14] * (float)globalData_0057c27c[0x14] +
-                   (float)globalData_0057c27c[0x13] * (float)globalData_0057c27c[0x13]);
-      globalData_0057c27c[0x13] = (float)globalData_0057c27c[0x13] * fVal2;
-      globalData_0057c27c[0x14] = (float)globalData_0057c27c[0x14] * fVal2;
-      globalData_0057c27c[0x15] = (float)globalData_0057c27c[0x15] * fVal2;
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x13] = floatValue10 - _globalData_0057c270;
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x14] = floatValue11 - _globalData_0057c274;
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x15] = floatValue2 - _globalData_0057c278;
+      floatValue2 = _globalData_0057c23c /
+              SQRT((float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x15] * (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x15] +
+                   (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x14] * (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x14] +
+                   (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x13] * (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x13]);
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x13] = (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x13] * floatValue2;
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x14] = (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x14] * floatValue2;
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x15] = (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x15] * floatValue2;
     }
-    fPtr1 = (float *)(globalData_0057c27c + 0x13);
-    fVal14 = (long double)Random_Float(&globalData_0057c230);
-    *fPtr1 = (float)((fVal14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
-                     (long double)*fPtr1);
-    fPtr1 = (float *)(globalData_0057c27c + 0x14);
-    fVal14 = (long double)Random_Float(&globalData_0057c230);
-    *fPtr1 = (float)((fVal14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
-                     (long double)*fPtr1);
-    fPtr1 = (float *)(globalData_0057c27c + 0x15);
-    fVal14 = (long double)Random_Float(&globalData_0057c230);
-    *fPtr1 = (float)((fVal14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
-                     (long double)*fPtr1);
-    globalData_0057c27c[0x17] = 1;
-    *globalData_0057c26c = globalData_0057c27c + 9;
-    globalData_0057c26c[1] = globalData_0057c27c + 0xc;
-    globalData_0057c26c[2] = globalData_0057c27c + 0xf;
-    globalData_0057c26c[3] = globalData_0057c27c + 3;
-    globalData_0057c26c[4] = globalData_0057c27c + 3;
-    globalData_0057c26c[5] = globalData_0057c27c + 3;
-    globalData_0057c26c[0x12] = 0;
-    globalData_0057c26c[0x13] = 0;
-    uPtr12 = globalData_0057c26c;
-    globalData_0057c26c[0xf] = local_64 * local_84 - local_68 * local_80;
-    uPtr12[0x10] = -(local_64 * local_88 - local_6c * local_80);
-    uPtr12[0x11] = local_68 * local_88 - local_6c * local_84;
-    if (((float)globalData_0057c26c[0xf] == 0.0) && ((float)globalData_0057c26c[0x10] == 0.0)) {
-      fVal2 = (float)globalData_0057c26c[0x11];
+    floatPtr1 = (float *)(globalData_0057c27c + 0x13);
+    floatValue14 = (long double)Random_Float(&globalData_0057c230);
+    *floatPtr1 = (float)((floatValue14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
+                     (long double)*floatPtr1);
+    floatPtr1 = (float *)(globalData_0057c27c + 0x14);
+    floatValue14 = (long double)Random_Float(&globalData_0057c230);
+    *floatPtr1 = (float)((floatValue14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
+                     (long double)*floatPtr1);
+    floatPtr1 = (float *)(globalData_0057c27c + 0x15);
+    floatValue14 = (long double)Random_Float(&globalData_0057c230);
+    *floatPtr1 = (float)((floatValue14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
+                     (long double)*floatPtr1);
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x17] = 1;
+    (*(uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c)) = globalData_0057c27c + 9;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[1] = globalData_0057c27c + 0xc;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[2] = globalData_0057c27c + 0xf;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[3] = globalData_0057c27c + 3;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[4] = globalData_0057c27c + 3;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[5] = globalData_0057c27c + 3;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0x12] = 0;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0x13] = 0;
+    uintPtr12 = globalData_0057c26c;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0xf] = localVar_64 * localVar_84 - localVar_68 * localVar_80;
+    uintPtr12[0x10] = -(localVar_64 * localVar_88 - localVar_6c * localVar_80);
+    uintPtr12[0x11] = localVar_68 * localVar_88 - localVar_6c * localVar_84;
+    if (((float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0xf] == 0.0) && ((float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0x10] == 0.0)) {
+      floatValue2 = (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0x11];
       goto joined_r0x0044bce9;
     }
   }
   else {
     if (globalData_0057c244 != 1) {
-      return;
+      return 0;
     }
-    if (local_8c <= local_7c) {
-      fVal2 = local_8c;
+    if (localVar_8c <= localVar_7c) {
+      floatValue2 = localVar_8c;
     }
     else {
-      fVal2 = local_7c;
+      floatValue2 = localVar_7c;
     }
-    if (fVal2 <= local_60) {
-      if (local_8c <= local_7c) {
-        local_70 = local_8c;
+    if (floatValue2 <= localVar_60) {
+      if (localVar_8c <= localVar_7c) {
+        localVar_70 = localVar_8c;
       }
       else {
-        local_70 = local_7c;
+        localVar_70 = localVar_7c;
       }
     }
     else {
-      local_70 = local_60;
+      localVar_70 = localVar_60;
     }
     if (999 < *(int32_t *)(globalData_0057c25c + 0xb8)) {
-      return;
+      return 0;
     }
-    fVal10 = (*arg1 + *arg2 + *arg3) * 0.33333334;
-    fVal11 = (arg2[1] + arg1[1] + arg3[1]) * 0.33333334;
-    fVal2 = arg2[2];
-    fVal3 = arg1[2];
-    fVal4 = arg3[2];
-    globalData_0057c27c[9] = *arg1;
-    uPtr12[10] = arg1[1];
-    uPtr12[0xb] = arg1[2];
-    uPtr12 = globalData_0057c27c;
-    fVal2 = (fVal2 + fVal3 + fVal4) * 0.33333334;
-    globalData_0057c27c[0xc] = *arg2;
-    uPtr12[0xd] = arg2[1];
-    uPtr12[0xe] = arg2[2];
-    uPtr12 = globalData_0057c27c;
-    globalData_0057c27c[0xf] = *arg3;
-    uPtr12[0x10] = arg3[1];
-    uPtr12[0x11] = arg3[2];
-    fVal14 = (long double)Random_Float(&globalData_0057c230);
-    local_78 = (uint32_t)
+    floatValue10 = (*valueA + *valueB + *count) * 0.33333334;
+    floatValue11 = (valueB[1] + valueA[1] + count[1]) * 0.33333334;
+    floatValue2 = valueB[2];
+    floatValue3 = valueA[2];
+    floatValue4 = count[2];
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[9] = *valueA;
+    uintPtr12[10] = valueA[1];
+    uintPtr12[0xb] = valueA[2];
+    uintPtr12 = globalData_0057c27c;
+    floatValue2 = (floatValue2 + floatValue3 + floatValue4) * 0.33333334;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0xc] = *valueB;
+    uintPtr12[0xd] = valueB[1];
+    uintPtr12[0xe] = valueB[2];
+    uintPtr12 = globalData_0057c27c;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0xf] = *count;
+    uintPtr12[0x10] = count[1];
+    uintPtr12[0x11] = count[2];
+    floatValue14 = (long double)Random_Float(&globalData_0057c230);
+    localVar_78 = (uint32_t)
                (int64_t)
-               ROUND((((long double)1.0 - (long double)local_70) + fVal14) * (long double)0.5 * (long double)30.0);
-    globalData_0057c27c[0x12] = local_78;
-    uPtr12 = globalData_0057c27c;
-    globalData_0057c27c[6] = fVal10;
-    uPtr12[7] = fVal11;
-    uPtr12[8] = fVal2;
-    uPtr13 = globalData_0057c27c;
-    uPtr12 = globalData_0057c228;
-    *globalData_0057c27c = *globalData_0057c228;
-    uPtr13[1] = uPtr12[1];
-    uPtr13[2] = uPtr12[2];
-    uPtr12 = globalData_0057c27c;
-    globalData_0057c27c[3] = *globalData_0057c27c;
-    uPtr12[4] = uPtr12[1];
-    uPtr12[5] = uPtr12[2];
+               ROUND((((long double)1.0 - (long double)localVar_70) + floatValue14) * (long double)0.5 * (long double)30.0);
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x12] = localVar_78;
+    uintPtr12 = globalData_0057c27c;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[6] = floatValue10;
+    uintPtr12[7] = floatValue11;
+    uintPtr12[8] = floatValue2;
+    uintPtr13 = globalData_0057c27c;
+    uintPtr12 = globalData_0057c228;
+    (*(uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c)) = (*(uint32_t *)igi_ptr((uintptr_t)globalData_0057c228));
+    uintPtr13[1] = uintPtr12[1];
+    uintPtr13[2] = uintPtr12[2];
+    uintPtr12 = globalData_0057c27c;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[3] = (*(uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c));
+    uintPtr12[4] = uintPtr12[1];
+    uintPtr12[5] = uintPtr12[2];
     if (_globalData_0057c23c <= 0.0) {
-      globalData_0057c27c[0x13] = 0;
-      globalData_0057c27c[0x14] = 0;
-      globalData_0057c27c[0x15] = 0;
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x13] = 0;
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x14] = 0;
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x15] = 0;
     }
     else {
-      globalData_0057c27c[0x13] = fVal10 - _globalData_0057c270;
-      globalData_0057c27c[0x14] = fVal11 - _globalData_0057c274;
-      globalData_0057c27c[0x15] = fVal2 - _globalData_0057c278;
-      fVal2 = _globalData_0057c23c /
-              SQRT((float)globalData_0057c27c[0x15] * (float)globalData_0057c27c[0x15] +
-                   (float)globalData_0057c27c[0x14] * (float)globalData_0057c27c[0x14] +
-                   (float)globalData_0057c27c[0x13] * (float)globalData_0057c27c[0x13]);
-      globalData_0057c27c[0x13] = (float)globalData_0057c27c[0x13] * fVal2;
-      globalData_0057c27c[0x14] = (float)globalData_0057c27c[0x14] * fVal2;
-      globalData_0057c27c[0x15] = (float)globalData_0057c27c[0x15] * fVal2;
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x13] = floatValue10 - _globalData_0057c270;
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x14] = floatValue11 - _globalData_0057c274;
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x15] = floatValue2 - _globalData_0057c278;
+      floatValue2 = _globalData_0057c23c /
+              SQRT((float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x15] * (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x15] +
+                   (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x14] * (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x14] +
+                   (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x13] * (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x13]);
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x13] = (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x13] * floatValue2;
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x14] = (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x14] * floatValue2;
+      ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x15] = (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x15] * floatValue2;
     }
-    fPtr1 = (float *)(globalData_0057c27c + 0x13);
-    fVal14 = (long double)Random_Float(&globalData_0057c230);
-    *fPtr1 = (float)((fVal14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
-                     (long double)*fPtr1);
-    fPtr1 = (float *)(globalData_0057c27c + 0x14);
-    fVal14 = (long double)Random_Float(&globalData_0057c230);
-    *fPtr1 = (float)((fVal14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
-                     (long double)*fPtr1);
-    fPtr1 = (float *)(globalData_0057c27c + 0x15);
-    fVal14 = (long double)Random_Float(&globalData_0057c230);
-    *fPtr1 = (float)((fVal14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
-                     (long double)*fPtr1);
-    globalData_0057c27c[0x17] = 1;
-    *globalData_0057c26c = globalData_0057c27c + 9;
-    globalData_0057c26c[1] = globalData_0057c27c + 0xc;
-    globalData_0057c26c[2] = globalData_0057c27c + 0xf;
-    globalData_0057c26c[3] = globalData_0057c27c + 3;
-    globalData_0057c26c[4] = globalData_0057c27c + 3;
-    globalData_0057c26c[5] = globalData_0057c27c + 3;
-    globalData_0057c26c[0x12] = 0;
-    globalData_0057c26c[0x13] = 0;
-    uPtr12 = globalData_0057c26c;
-    globalData_0057c26c[0xf] = local_64 * local_84 - local_68 * local_80;
-    uPtr12[0x10] = -(local_64 * local_88 - local_6c * local_80);
-    uPtr12[0x11] = local_68 * local_88 - local_6c * local_84;
-    if (((float)globalData_0057c26c[0xf] == 0.0) && ((float)globalData_0057c26c[0x10] == 0.0)) {
-      fVal2 = (float)globalData_0057c26c[0x11];
+    floatPtr1 = (float *)(globalData_0057c27c + 0x13);
+    floatValue14 = (long double)Random_Float(&globalData_0057c230);
+    *floatPtr1 = (float)((floatValue14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
+                     (long double)*floatPtr1);
+    floatPtr1 = (float *)(globalData_0057c27c + 0x14);
+    floatValue14 = (long double)Random_Float(&globalData_0057c230);
+    *floatPtr1 = (float)((floatValue14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
+                     (long double)*floatPtr1);
+    floatPtr1 = (float *)(globalData_0057c27c + 0x15);
+    floatValue14 = (long double)Random_Float(&globalData_0057c230);
+    *floatPtr1 = (float)((floatValue14 * (long double)4096.0 - (long double)2048.0) * (long double)0.033333335 +
+                     (long double)*floatPtr1);
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c27c))[0x17] = 1;
+    (*(uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c)) = globalData_0057c27c + 9;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[1] = globalData_0057c27c + 0xc;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[2] = globalData_0057c27c + 0xf;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[3] = globalData_0057c27c + 3;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[4] = globalData_0057c27c + 3;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[5] = globalData_0057c27c + 3;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0x12] = 0;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0x13] = 0;
+    uintPtr12 = globalData_0057c26c;
+    ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0xf] = localVar_64 * localVar_84 - localVar_68 * localVar_80;
+    uintPtr12[0x10] = -(localVar_64 * localVar_88 - localVar_6c * localVar_80);
+    uintPtr12[0x11] = localVar_68 * localVar_88 - localVar_6c * localVar_84;
+    if (((float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0xf] == 0.0) && ((float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0x10] == 0.0)) {
+      floatValue2 = (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0x11];
 joined_r0x0044bce9:
-      if (fVal2 == 0.0) goto label_0044bd3c;
+      if (floatValue2 == 0.0) goto label_0044bd3c;
     }
   }
-  fVal2 = 1.0 / SQRT((float)globalData_0057c26c[0x11] * (float)globalData_0057c26c[0x11] +
-                     (float)globalData_0057c26c[0x10] * (float)globalData_0057c26c[0x10] +
-                     (float)globalData_0057c26c[0xf] * (float)globalData_0057c26c[0xf]);
-  globalData_0057c26c[0xf] = (float)globalData_0057c26c[0xf] * fVal2;
-  globalData_0057c26c[0x10] = (float)globalData_0057c26c[0x10] * fVal2;
-  globalData_0057c26c[0x11] = (float)globalData_0057c26c[0x11] * fVal2;
+  floatValue2 = 1.0 / SQRT((float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0x11] * (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0x11] +
+                     (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0x10] * (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0x10] +
+                     (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0xf] * (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0xf]);
+  ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0xf] = (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0xf] * floatValue2;
+  ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0x10] = (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0x10] * floatValue2;
+  ((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0x11] = (float)((uint32_t *)igi_ptr((uintptr_t)globalData_0057c26c))[0x11] * floatValue2;
 label_0044bd3c:
   globalData_0057c27c = globalData_0057c27c + 0x18;
   globalData_0057c26c = globalData_0057c26c + 0x14;
   *(int32_t *)(globalData_0057c25c + 0xb8) = *(int32_t *)(globalData_0057c25c + 0xb8) + 1;
-  return;
+  return 0;
 }

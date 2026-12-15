@@ -3,7 +3,7 @@
  *
  * Name      : HeightMap_Delete
  * Module    : world
- * Signature : uint32_t HeightMap_Delete(int32_t arg1)
+ * Signature : uint32_t HeightMap_Delete(int32_t hitMask)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "world.h"
 
-uint32_t HeightMap_Delete(int32_t arg1)
+uint32_t HeightMap_Delete(int32_t hitMask)
 {
-  int32_t iVal1;
-  int32_t iVal2;
+  int32_t intValue1;
+  int32_t intValue2;
 
-  if (*(char *)(arg1 + 0xe0) == '\0') {
-    iVal1 = *(int32_t *)(arg1 + 0xc0);
-    if ((iVal1 != -1) && ((&globalData_00b81920)[iVal1] == '\0')) {
-      Mem_Free(*(uint32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0x68) + 0xdd0) + iVal1 * 0xc));
-      *(uint32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0x68) + 0xdd0) + *(int32_t *)(arg1 + 0xc0) * 0xc) =
+  if (*(char *)(hitMask + 0xe0) == '\0') {
+    intValue1 = *(int32_t *)(hitMask + 0xc0);
+    if ((intValue1 != -1) && ((&globalData_00b81920)[intValue1] == '\0')) {
+      Mem_Free(*(uint32_t *)(*(int32_t *)(*(int32_t *)(hitMask + 0x68) + 0xdd0) + intValue1 * 0xc));
+      *(uint32_t *)(*(int32_t *)(*(int32_t *)(hitMask + 0x68) + 0xdd0) + *(int32_t *)(hitMask + 0xc0) * 0xc) =
            0;
-      *(uint32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0x68) + 0xdd0) + *(int32_t *)(arg1 + 0xc0) * 0xc) =
+      *(uint32_t *)(*(int32_t *)(*(int32_t *)(hitMask + 0x68) + 0xdd0) + *(int32_t *)(hitMask + 0xc0) * 0xc) =
            0;
     }
-    iVal1 = *(int32_t *)(arg1 + 0xf8);
-    if (iVal1 != -1) {
-      if (iVal1 != globalData_00a7b250 + -1) {
-        iVal2 = *(int32_t *)(&globalData_00a7ad0c + globalData_00a7b250 * 4);
-        *(int32_t *)(&globalData_00a7ad10 + iVal1 * 4) = iVal2;
-        *(int32_t *)(iVal2 + 0xf8) = iVal1;
+    intValue1 = *(int32_t *)(hitMask + 0xf8);
+    if (intValue1 != -1) {
+      if (intValue1 != globalData_00a7b250 + -1) {
+        intValue2 = *(int32_t *)(&globalData_00a7ad0c + globalData_00a7b250 * 4);
+        *(int32_t *)(&globalData_00a7ad10 + intValue1 * 4) = intValue2;
+        *(int32_t *)(intValue2 + 0xf8) = intValue1;
       }
       globalData_00a7b250 = globalData_00a7b250 + -1;
     }
   }
-  DynCube_Remove(*(uint32_t *)(arg1 + 0x68),arg1);
-  return;
+  DynCube_Remove(*(uint32_t *)(hitMask + 0x68),hitMask);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_AnimEventsCB
  * Module    : anim
- * Signature : uint32_t BoneObj_AnimEventsCB(int32_t arg1, uint32_t arg2, int32_t *arg3, double arg4)
+ * Signature : uint32_t BoneObj_AnimEventsCB(int32_t eventId, uint32_t num, int32_t * bone, double inst)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,99 +15,99 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_AnimEventsCB(int32_t arg1, uint32_t arg2, int32_t *arg3, double arg4)
+uint32_t BoneObj_AnimEventsCB(int32_t eventId, uint32_t num, int32_t * bone, double inst)
 {
-  float * fPtr1;
-  float fVal2;
+  float * floatPtr1;
+  float floatValue2;
   int32_t * ptrVal3;
-  float * fPtr4;
-  uint32_t uVal5;
-  float fVal6;
-  bool bVal7;
-  int32_t iVal8;
-  uint32_t uVal9;
+  float * floatPtr4;
+  uint32_t uintValue5;
+  float floatValue6;
+  bool byteValue7;
+  int32_t intValue8;
+  uint32_t uintValue9;
 
-  iVal8 = (int32_t)arg4;
-  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0x30)) != 0) {
-    *(uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)arg4 + 0x30) + 4)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0x2c));
+  intValue8 = (int32_t)inst;
+  if (*(int32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 0x30)) != 0) {
+    *(uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)inst + 0x30) + 4)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c));
   }
-  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 8)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 8)) & 0xfffffeff;
-  arg3[1] = arg3[1] & 0xfffffeff;
-  fVal2 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0x2c));
-  fVal6 = *(float *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0x28)) + *(float *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0x2c));
-  *(float *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0x2c)) = fVal6;
-  if (((arg1 == 0) ||
-      (ptrVal3 = *(int32_t **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)arg4 + 0xc) + 0x10)), ptrVal3 == (int32_t *)0x0)) ||
+  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 8)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 8)) & 0xfffffeff;
+  bone[1] = bone[1] & 0xfffffeff;
+  floatValue2 = *(float *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c));
+  floatValue6 = *(float *)(uintptr_t)(int64_t)(((int32_t)inst + 0x28)) + *(float *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c));
+  *(float *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c)) = floatValue6;
+  if (((eventId == 0) ||
+      (ptrVal3 = *(int32_t **)(uintptr_t)(int64_t)((*(int32_t *)((int32_t)inst + 0xc) + 0x10)), ptrVal3 == (int32_t *)0x0)) ||
      (*ptrVal3 < 1)) {
-    bVal7 = false;
+    byteValue7 = false;
   }
   else {
-    bVal7 = true;
-    if (((*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 8)) & 0x8000) != 0) && (fVal2 != fVal6)) {
-      arg2 = BoneObj_AnimCollectEvents(arg1,arg2,arg3,arg4,fVal2,fVal2);
+    byteValue7 = true;
+    if (((*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 8)) & 0x8000) != 0) && (floatValue2 != floatValue6)) {
+      num = BoneObj_AnimCollectEvents(eventId,num,bone,inst,floatValue2,floatValue2);
     }
-    arg2 = BoneObj_AnimCollectEvents
-                        (arg1,arg2,arg3,arg4,fVal2,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0x2c)))
+    num = BoneObj_AnimCollectEvents
+                        (eventId,num,bone,inst,floatValue2,*(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c)))
     ;
   }
-  if (((**(float **)(uintptr_t)(int64_t)(((int32_t)arg4 + 0xc)) <= *(float *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0x2c))) &&
-      (uVal9 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 8)), (uVal9 & 2) == 0)) ||
-     ((*(float *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0x2c)) <= 0.0 &&
-      (uVal9 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 8)), (uVal9 & 2) != 0)))) {
-    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 8)) = uVal9 | 0x100;
-    arg3[1] = arg3[1] | 0x100;
-    uVal9 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 8));
-    if ((uVal9 & 1) == 0) {
-      if ((uVal9 & 2) != 0) {
-        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0x2c)) = 0;
-        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 8)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 8)) & 0xffff7fff;
-        return arg2;
+  if (((**(float **)(uintptr_t)(int64_t)(((int32_t)inst + 0xc)) <= *(float *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c))) &&
+      (uintValue9 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 8)), (uintValue9 & 2) == 0)) ||
+     ((*(float *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c)) <= 0.0 &&
+      (uintValue9 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 8)), (uintValue9 & 2) != 0)))) {
+    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 8)) = uintValue9 | 0x100;
+    bone[1] = bone[1] | 0x100;
+    uintValue9 = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 8));
+    if ((uintValue9 & 1) == 0) {
+      if ((uintValue9 & 2) != 0) {
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c)) = 0;
+        *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 8)) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 8)) & 0xffff7fff;
+        return num;
       }
-      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0x2c)) = **(uint32_t **)(uintptr_t)(int64_t)(((int32_t)arg4 + 0xc));
+      *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c)) = **(uint32_t **)(uintptr_t)(int64_t)(((int32_t)inst + 0xc));
     }
     else {
-      fPtr4 = *(float **)(uintptr_t)(int64_t)(((int32_t)arg4 + 0xc));
-      if ((uVal9 & 2) == 0) {
-        fPtr1 = (float *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0x2c));
-        arg4 = -1.0;
-        *(float *)(iVal8 + 0x2c) = *fPtr1 - *fPtr4;
+      floatPtr4 = *(float **)(uintptr_t)(int64_t)(((int32_t)inst + 0xc));
+      if ((uintValue9 & 2) == 0) {
+        floatPtr1 = (float *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c));
+        inst = -1.0;
+        *(float *)(intValue8 + 0x2c) = *floatPtr1 - *floatPtr4;
       }
       else {
-        *(float *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0x2c)) = *fPtr4 + *(float *)(uintptr_t)(int64_t)(((int32_t)arg4 + 0x2c));
-        arg4 = *fPtr4 + 1.0;
+        *(float *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c)) = *floatPtr4 + *(float *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c));
+        inst = *floatPtr4 + 1.0;
       }
-      if (bVal7) {
-        arg2 = BoneObj_AnimCollectEvents
-                            (arg1,arg2,arg3,iVal8,arg4,*(uint32_t *)(iVal8 + 0x2c));
+      if (byteValue7) {
+        num = BoneObj_AnimCollectEvents
+                            (eventId,num,bone,intValue8,inst,*(uint32_t *)(intValue8 + 0x2c));
       }
-      if ((*arg3 == 0) && ((*(uint32_t *)(iVal8 + 8) & 0x8000) == 0)) {
-        uVal5 = *(uint32_t *)(iVal8 + 0x2c);
-        ptrVal3 = (int32_t *)(*(uint32_t **)(iVal8 + 0xc))[2];
-        if ((*(uint32_t *)(iVal8 + 8) & 2) == 0) {
-          *(uint32_t *)(iVal8 + 0x2c) = **(uint32_t **)(iVal8 + 0xc);
-          BoneObj_AnimPositionCB(0,0,iVal8);
-          *(float *)(iVal8 + 0x10) = *(float *)ptrVal3[1] - *(float *)(iVal8 + 0x1c);
-          *(float *)(iVal8 + 0x14) = *(float *)(ptrVal3[1] + 4) - *(float *)(iVal8 + 0x20);
-          fVal2 = *(float *)(ptrVal3[1] + 8);
-          *(uint32_t *)(iVal8 + 0x2c) = uVal5;
-          *(uint32_t *)(iVal8 + 8) = *(uint32_t *)(iVal8 + 8) & 0xffff7fff;
-          *(float *)(iVal8 + 0x18) = fVal2 - *(float *)(iVal8 + 0x24);
-          return arg2;
+      if ((*bone == 0) && ((*(uint32_t *)(intValue8 + 8) & 0x8000) == 0)) {
+        uintValue5 = *(uint32_t *)(intValue8 + 0x2c);
+        ptrVal3 = (int32_t *)(*(uint32_t **)(intValue8 + 0xc))[2];
+        if ((*(uint32_t *)(intValue8 + 8) & 2) == 0) {
+          *(uint32_t *)(intValue8 + 0x2c) = **(uint32_t **)(intValue8 + 0xc);
+          BoneObj_AnimPositionCB(0,0,intValue8);
+          *(float *)(intValue8 + 0x10) = *(float *)ptrVal3[1] - *(float *)(intValue8 + 0x1c);
+          *(float *)(intValue8 + 0x14) = *(float *)(ptrVal3[1] + 4) - *(float *)(intValue8 + 0x20);
+          floatValue2 = *(float *)(ptrVal3[1] + 8);
+          *(uint32_t *)(intValue8 + 0x2c) = uintValue5;
+          *(uint32_t *)(intValue8 + 8) = *(uint32_t *)(intValue8 + 8) & 0xffff7fff;
+          *(float *)(intValue8 + 0x18) = floatValue2 - *(float *)(intValue8 + 0x24);
+          return num;
         }
-        *(uint32_t *)(iVal8 + 0x2c) = 0;
-        BoneObj_AnimPositionCB(0,0,iVal8);
-        *(float *)(iVal8 + 0x10) =
-             *(float *)(ptrVal3[1] + -0x28 + *ptrVal3 * 0x28) - *(float *)(iVal8 + 0x1c);
-        *(float *)(iVal8 + 0x14) =
-             *(float *)(ptrVal3[1] + -0x24 + *ptrVal3 * 0x28) - *(float *)(iVal8 + 0x20);
-        fVal2 = *(float *)(ptrVal3[1] + -0x20 + *ptrVal3 * 0x28);
-        *(uint32_t *)(iVal8 + 8) = *(uint32_t *)(iVal8 + 8) & 0xffff7fff;
-        *(uint32_t *)(iVal8 + 0x2c) = uVal5;
-        *(float *)(iVal8 + 0x18) = fVal2 - *(float *)(iVal8 + 0x24);
-        return arg2;
+        *(uint32_t *)(intValue8 + 0x2c) = 0;
+        BoneObj_AnimPositionCB(0,0,intValue8);
+        *(float *)(intValue8 + 0x10) =
+             *(float *)(ptrVal3[1] + -0x28 + *ptrVal3 * 0x28) - *(float *)(intValue8 + 0x1c);
+        *(float *)(intValue8 + 0x14) =
+             *(float *)(ptrVal3[1] + -0x24 + *ptrVal3 * 0x28) - *(float *)(intValue8 + 0x20);
+        floatValue2 = *(float *)(ptrVal3[1] + -0x20 + *ptrVal3 * 0x28);
+        *(uint32_t *)(intValue8 + 8) = *(uint32_t *)(intValue8 + 8) & 0xffff7fff;
+        *(uint32_t *)(intValue8 + 0x2c) = uintValue5;
+        *(float *)(intValue8 + 0x18) = floatValue2 - *(float *)(intValue8 + 0x24);
+        return num;
       }
     }
   }
-  *(uint32_t *)(iVal8 + 8) = *(uint32_t *)(iVal8 + 8) & 0xffff7fff;
-  return arg2;
+  *(uint32_t *)(intValue8 + 8) = *(uint32_t *)(intValue8 + 8) & 0xffff7fff;
+  return num;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Rain_New
  * Module    : fx
- * Signature : int32_t Rain_New(uint32_t arg1, uint32_t arg2, int32_t arg3, double arg4, double arg5)
+ * Signature : int32_t Rain_New(uint32_t world, uint32_t texture, int32_t rain, double height, double depth)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "fx.h"
 
-int32_t Rain_New(uint32_t arg1, uint32_t arg2, int32_t arg3, double arg4, double arg5)
+int32_t Rain_New(uint32_t world, uint32_t texture, int32_t rain, double height, double depth)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  int32_t iVal3;
-  uint32_t local_10;
-  uint32_t local_c;
-  uint32_t local_8;
-  uint32_t local_4;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
+  int32_t intValue3;
+  uint32_t localVar_10;
+  uint32_t localVar_c;
+  uint32_t localVar_8;
+  uint32_t localVar_4;
 
-  iVal1 = Task_New(0,globalData_00c311c0,0);
-  *(uint32_t *)(iVal1 + 0xe3c) = 0;
-  *(uint32_t *)(iVal1 + 0x564c) = 0;
-  DynCube_ListAdd(arg1,iVal1,0);
-  *(uint32_t *)(iVal1 + 0x68) = arg1;
-  *(uint32_t *)(iVal1 + 0x5650) = (uint32_t)(arg3 == 0);
-  *(uint32_t *)(iVal1 + 0x5654) = arg2;
-  *(uint32_t *)(iVal1 + 0x56a8) = 0;
-  *(uint32_t *)(iVal1 + 0x5648) = 0;
-  uPtr2 = (uint32_t *)(iVal1 + 0xe5c);
-  iVal3 = 0x240;
+  intValue1 = Task_New(0,globalData_00c311c0,0);
+  *(uint32_t *)(intValue1 + 0xe3c) = 0;
+  *(uint32_t *)(intValue1 + 0x564c) = 0;
+  DynCube_ListAdd(world,intValue1,0);
+  *(uint32_t *)(intValue1 + 0x68) = world;
+  *(uint32_t *)(intValue1 + 0x5650) = (uint32_t)(rain == 0);
+  *(uint32_t *)(intValue1 + 0x5654) = texture;
+  *(uint32_t *)(intValue1 + 0x56a8) = 0;
+  *(uint32_t *)(intValue1 + 0x5648) = 0;
+  uintPtr2 = (uint32_t *)(intValue1 + 0xe5c);
+  intValue3 = 0x240;
   do {
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 8;
-    iVal3 = iVal3 + -1;
-  } while (iVal3 != 0);
-  *(double *)(iVal1 + 0x56a0) = (double)arg4;
-  *(double *)(iVal1 + 0x5698) = (double)(arg4 + arg5);
-  Rain_SetAlpha(iVal1,0x3ea00000);
-  local_c = (-(uint32_t)(globalData_00bcad74 != 0) & 0xfffff800) + 0x800 | 0x10000;
-  local_10 = 0x10;
-  local_4 = 0x780;
-  local_8 = 0x142;
-  (**(CodePointer **)(*globalData_005ca110 + 0x14))(globalData_005ca110,&local_10,iVal1 + 0x56cc,0);
-  *(uint8_t *)(iVal1 + 0x56ad) = 0;
-  globalData_006e5bd0 = iVal1;
-  return iVal1;
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 8;
+    intValue3 = intValue3 + -1;
+  } while (intValue3 != 0);
+  *(double *)(intValue1 + 0x56a0) = (double)height;
+  *(double *)(intValue1 + 0x5698) = (double)(height + depth);
+  Rain_SetAlpha(intValue1,0x3ea00000);
+  localVar_c = (-(uint32_t)(globalData_00bcad74 != 0) & 0xfffff800) + 0x800 | 0x10000;
+  localVar_10 = 0x10;
+  localVar_4 = 0x780;
+  localVar_8 = 0x142;
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca110)) + 0x14))(globalData_005ca110,&localVar_10,intValue1 + 0x56cc,0);
+  *(uint8_t *)(intValue1 + 0x56ad) = 0;
+  globalData_006e5bd0 = intValue1;
+  return intValue1;
 }

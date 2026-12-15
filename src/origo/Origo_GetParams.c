@@ -3,7 +3,7 @@
  *
  * Name      : Origo_GetParams
  * Module    : origo
- * Signature : uint32_t Origo_GetParams(uint32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Origo_GetParams(uint32_t object, uint32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "origo.h"
 
-uint32_t Origo_GetParams(uint32_t arg1, uint32_t *arg2)
+uint32_t Origo_GetParams(uint32_t object, uint32_t * out)
 {
-  *arg2 = globalData_00a83850;
-  return;
+  *out = globalData_00a83850;
+  return 0;
 }

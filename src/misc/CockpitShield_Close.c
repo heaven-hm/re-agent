@@ -18,5 +18,5 @@
 uint32_t CockpitShield_Close(void)
 {
   TaskType_Free(globalData_0057bd5c);
-  return;
+  return 0;
 }

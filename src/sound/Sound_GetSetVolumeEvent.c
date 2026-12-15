@@ -18,7 +18,7 @@
 uint32_t Sound_GetSetVolumeEvent(void)
 {
   if (globalData_00548817 == -1) {
-    globalData_00548817 = QTask_UnableToAllocateEven(0);
+    globalData_00548817 = TaskEvent_Alloc(0);
   }
-  return;
+  return 0;
 }

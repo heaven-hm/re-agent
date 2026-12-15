@@ -3,7 +3,7 @@
  *
  * Name      : Parse_Statement
  * Module    : script
- * Signature : uint32_t Parse_Statement(uint32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Parse_Statement(uint32_t lex, uint32_t out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "script.h"
 
-uint32_t Parse_Statement(uint32_t arg1, uint32_t arg2)
+uint32_t Parse_Statement(uint32_t lex, uint32_t out)
 {
-  uint32_t uVal1;
+  uint32_t uintValue1;
 
-  uVal1 = Parse_Keyword(arg1);
-  switch(igi_float_bits(uVal1)) {
+  uintValue1 = Parse_Keyword(lex);
+  switch(igi_float_bits(uintValue1)) {
   case 1065353216u:
-    uVal1 = Parse_Block(arg1,arg2);
-    return uVal1;
+    uintValue1 = Parse_Block(lex,out);
+    return uintValue1;
   default:
-    uVal1 = Lexer_Line(arg1);
-    Script_Error(string_Syntax_error_in_line_d_00547df4,uVal1);
+    uintValue1 = Lexer_Line(lex);
+    Script_Error(string_Syntax_error_in_line_d_00547df4,uintValue1);
     return 0;
   case 1077936128u:
-    uVal1 = Parse_If(arg1,arg2);
-    return uVal1;
+    uintValue1 = Parse_If(lex,out);
+    return uintValue1;
   case 1082130432u:
-    uVal1 = Lexer_Line(arg1);
-    Script_Error(string_else_without_matching_if_in_l_00547e0c,uVal1);
+    uintValue1 = Lexer_Line(lex);
+    Script_Error(string_else_without_matching_if_in_l_00547e0c,uintValue1);
     return 0;
   case 1086324736u:
-    uVal1 = Parse_While(arg1,arg2);
-    return uVal1;
+    uintValue1 = Parse_While(lex,out);
+    return uintValue1;
   }
 }

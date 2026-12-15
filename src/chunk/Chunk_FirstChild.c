@@ -3,7 +3,7 @@
  *
  * Name      : Chunk_FirstChild
  * Module    : chunk
- * Signature : int32_t Chunk_FirstChild(int32_t arg1)
+ * Signature : int32_t Chunk_FirstChild(int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "chunk.h"
 
-int32_t Chunk_FirstChild(int32_t arg1)
+int32_t Chunk_FirstChild(int32_t count)
 {
-  uint32_t uVal1;
+  uint32_t uintValue1;
 
-  if ((arg1 != 0) && (*(uint32_t *)(arg1 + 4) != 0)) {
-    uVal1 = *(uint32_t *)(arg1 + 8);
-    if ((~(uVal1 - 1) & uVal1) == uVal1) {
-      uVal1 = uVal1 + 0x13 & ~(uVal1 - 1);
-      if (uVal1 < *(uint32_t *)(arg1 + 4)) {
-        return uVal1 + arg1;
+  if ((count != 0) && (*(uint32_t *)(count + 4) != 0)) {
+    uintValue1 = *(uint32_t *)(count + 8);
+    if ((~(uintValue1 - 1) & uintValue1) == uintValue1) {
+      uintValue1 = uintValue1 + 0x13 & ~(uintValue1 - 1);
+      if (uintValue1 < *(uint32_t *)(count + 4)) {
+        return uintValue1 + count;
       }
     }
     else {

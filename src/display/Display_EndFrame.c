@@ -19,5 +19,5 @@ uint32_t Display_EndFrame(void)
 {
   Scene_DrawAll();
   Display_RunCallbacks(globalData_00bcadfc);
-  return;
+  return 0;
 }

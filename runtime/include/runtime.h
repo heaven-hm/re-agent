@@ -56,6 +56,8 @@ const char *thunk_name(uint32_t addr);
 
 /* Call guest code from the host (stdcall or cdecl; stack is restored either way). */
 uint32_t guest_call(Ctx *c, uint32_t fn, int nargs, const uint32_t *args);
+Ctx *rt_current_ctx(void);
+void src_native_init(void);
 
 /* Host pointer for a guest address. */
 static inline void *gptr(uint32_t a) { return a ? (void *)(g_mem + a) : NULL; }

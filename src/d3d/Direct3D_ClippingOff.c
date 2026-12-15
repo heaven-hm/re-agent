@@ -17,20 +17,20 @@
 
 uint32_t Direct3D_ClippingOff(void)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  uint32_t stackU_40c;
-  uint32_t stackU_408;
+  int32_t intValue1;
+  uint32_t errorString;
+  uint32_t stackUint_40c;
+  uint32_t stackUint_408;
 
-  stackU_408 = 0;
-  stackU_40c = 0x88;
-  iVal1 = (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114);
-  if (iVal1 == 0) {
-    return;
+  stackUint_408 = 0;
+  stackUint_40c = 0x88;
+  intValue1 = (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114);
+  if (intValue1 == 0) {
+    return 0;
   }
-  Game_DataSymbolLoad(&stackU_40c,string_Couldn_t_set_renderstate_005436d8);
-  uVal2 = DDraw_GetErrorString(iVal1);
-  Error_Show(string_s_DirectX_error_message_s_005422a4,&stackU_40c,uVal2);
+  Game_DataSymbolLoad(&stackUint_40c,string_Couldn_t_set_renderstate_005436d8);
+  errorString = DDraw_GetErrorString(intValue1);
+  Error_Show(string_s_DirectX_error_message_s_005422a4,&stackUint_40c,errorString);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

@@ -17,5 +17,5 @@
 
 uint32_t Vec3d_DistanceSq(void)
 {
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_RunRightEnter
  * Module    : human
- * Signature : uint32_t HumanPlayer_RunRightEnter(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_RunRightEnter(int32_t param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_RunRightEnter(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_RunRightEnter(int32_t param1, int32_t param2)
 {
-  int32_t iVal1;
-  long double fVal2;
-  long double fVal3;
+  int32_t intValue1;
+  long double phase;
+  long double length;
 
-  iVal1 = arg2 + 0x68;
-  *(uint8_t *)(arg2 + 0x33d) = 1;
-  fVal2 = (long double)Anim_GetPhase(iVal1,0);
-  Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0x3e4ccccd);
-  if (*(int32_t *)(arg1 + 0xc) == 8) {
-    fVal3 = (long double)Anim_GetLength(iVal1,0);
-    Anim_SetTime(iVal1,0,(float)(fVal3 * (long double)(float)fVal2));
+  intValue1 = param2 + 0x68;
+  *(uint8_t *)(param2 + 0x33d) = 1;
+  phase = (long double)Anim_GetPhase(intValue1,0);
+  Human_PlayAnimSlot(param2,*(uint32_t *)(param1 + 0x10),0x3e4ccccd);
+  if (*(int32_t *)(param1 + 0xc) == 8) {
+    length = (long double)Anim_GetLength(intValue1,0);
+    Anim_SetTime(intValue1,0,(float)(length * (long double)(float)phase));
   }
-  HumanPlayer_RequestWeaponAnim(arg2,5);
-  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_RunRightUpdate;
-  return;
+  HumanPlayer_RequestWeaponAnim(param2,5);
+  *(CodePointer **)(param1 + 0x14) = HumanPlayer_RunRightUpdate;
+  return 0;
 }

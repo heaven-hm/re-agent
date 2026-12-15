@@ -19,5 +19,5 @@ uint32_t WaterMesh_Open(void)
 {
   globalData_00a84578 = Primitive_Register(string_WaterMesh_0054f75c);
   Primitive_SetHandler(globalData_00a84578,WaterMesh_Draw);
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5405
  * Module    : unknown
- * Signature : int32_t Unresolved_004A5405(uint8_t *arg1)
+ * Signature : int32_t Unresolved_004A5405(uint8_t * param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004A5405(uint8_t *arg1)
+int32_t Unresolved_004A5405(uint8_t * param1)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint8_t * bPtr5;
+  uint32_t uintValue1;
+  uint32_t uintValue2;
+  int32_t intValue3;
+  uint32_t uintValue4;
+  uint8_t * bytePtr5;
 
   while( true ) {
     if (globalData_0054427c < 2) {
-      uVal1 = (uint8_t)globalPointer_globalData_00544070[(uint32_t)*arg1 * 2] & 8;
+      uintValue1 = (uint8_t)globalPointer_globalData_00544070[(uint32_t)*param1 * 2] & 8;
     }
     else {
-      uVal1 = Unresolved_004A7F2A(*arg1,8);
+      uintValue1 = Crt_CharIsType(*param1,8);
     }
-    if (uVal1 == 0) break;
-    arg1 = arg1 + 1;
+    if (uintValue1 == 0) break;
+    param1 = param1 + 1;
   }
-  uVal1 = (uint32_t)*arg1;
-  bPtr5 = arg1 + 1;
-  if ((uVal1 == 0x2d) || (uVal4 = uVal1, uVal1 == 0x2b)) {
-    uVal4 = (uint32_t)*bPtr5;
-    bPtr5 = arg1 + 2;
+  uintValue1 = (uint32_t)*param1;
+  bytePtr5 = param1 + 1;
+  if ((uintValue1 == 0x2d) || (uintValue4 = uintValue1, uintValue1 == 0x2b)) {
+    uintValue4 = (uint32_t)*bytePtr5;
+    bytePtr5 = param1 + 2;
   }
-  iVal3 = 0;
+  intValue3 = 0;
   while( true ) {
     if (globalData_0054427c < 2) {
-      uVal2 = (uint8_t)globalPointer_globalData_00544070[uVal4 * 2] & 4;
+      uintValue2 = (uint8_t)globalPointer_globalData_00544070[uintValue4 * 2] & 4;
     }
     else {
-      uVal2 = Unresolved_004A7F2A(uVal4,4);
+      uintValue2 = Crt_CharIsType(uintValue4,4);
     }
-    if (uVal2 == 0) break;
-    iVal3 = (uVal4 - 0x30) + iVal3 * 10;
-    uVal4 = (uint32_t)*bPtr5;
-    bPtr5 = bPtr5 + 1;
+    if (uintValue2 == 0) break;
+    intValue3 = (uintValue4 - 0x30) + intValue3 * 10;
+    uintValue4 = (uint32_t)*bytePtr5;
+    bytePtr5 = bytePtr5 + 1;
   }
-  if (uVal1 == 0x2d) {
-    iVal3 = -iVal3;
+  if (uintValue1 == 0x2d) {
+    intValue3 = -intValue3;
   }
-  return iVal3;
+  return intValue3;
 }

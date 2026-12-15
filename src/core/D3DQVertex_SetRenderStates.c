@@ -18,33 +18,33 @@
 uint32_t D3DQVertex_SetRenderStates(void)
 {
   uint32_t uRam00000001;
-  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x2f,0);
-  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x1c,0);
-  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x1d,0);
-  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x16,1);
-  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x89,0);
-  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x1a,1);
-  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x8d);
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x2f,0);
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x1c,0);
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x1d,0);
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x16,1);
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x89,0);
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x1a,1);
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x8d);
   if ((uRam00000001 & 0x8000003c) == 0) {
-    (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0xf,0);
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0xf,0);
   }
   else {
-    (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0xf,1);
-    (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x18,10);
-    (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x19,5);
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0xf,1);
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x18,10);
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x19,5);
   }
   if ((uRam00000001 & 0x20000) != 0) {
-    (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x17,4);
-    (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,7,globalData_00bcad78);
-    (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0xe,1);
-    return;
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x17,4);
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,7,globalData_00bcad78);
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0xe,1);
+    return 0;
   }
   if ((uRam00000001 & 0x40000) == 0) {
-    (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,7,0);
-    return;
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,7,0);
+    return 0;
   }
-  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0x17,4);
-  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,7,globalData_00bcad78);
-  (**(CodePointer **)(*globalData_005ca114 + 0x50))(globalData_005ca114,0xe,0);
-  return;
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x17,4);
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,7,globalData_00bcad78);
+  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0xe,0);
+  return 0;
 }

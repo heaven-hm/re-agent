@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AC825
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AC825(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t Unresolved_004AC825(int32_t param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AC825(int32_t arg1, int32_t arg2)
+uint32_t Unresolved_004AC825(int32_t param1, int32_t param2)
 {
-  uint32_t * uPtr1;
-  int32_t iVal2;
-  uint8_t bVal3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  uint32_t local_8;
+  uint32_t * uintPtr1;
+  int32_t intValue2;
+  uint8_t byteValue3;
+  int32_t intValue4;
+  uint32_t * uintPtr5;
+  uint32_t localVar_8;
 
-  local_8 = 0;
-  uPtr1 = (uint32_t *)(arg1 + (arg2 / 0x20) * 4);
-  bVal3 = 0x1f - (char)(arg2 % 0x20);
-  if (((*uPtr1 & 1 << (bVal3 & 0x1f)) != 0) &&
-     (iVal2 = Unresolved_004AC786(arg1,arg2 + 1), iVal2 == 0)) {
-    local_8 = Unresolved_004AC7CF(arg1,arg2 + -1);
+  localVar_8 = 0;
+  uintPtr1 = (uint32_t *)(param1 + (param2 / 0x20) * 4);
+  byteValue3 = 0x1f - (char)(param2 % 0x20);
+  if (((*uintPtr1 & 1 << (byteValue3 & 0x1f)) != 0) &&
+     (intValue2 = Unresolved_004AC786(param1,param2 + 1), intValue2 == 0)) {
+    localVar_8 = Unresolved_004AC7CF(param1,param2 + -1);
   }
-  *uPtr1 = *uPtr1 & -1 << (bVal3 & 0x1f);
-  iVal2 = arg2 / 0x20 + 1;
-  if (iVal2 < 3) {
-    uPtr5 = (uint32_t *)(arg1 + iVal2 * 4);
-    for (iVal4 = 3 - iVal2; iVal4 != 0; iVal4 = iVal4 + -1) {
-      *uPtr5 = 0;
-      uPtr5 = uPtr5 + 1;
+  *uintPtr1 = *uintPtr1 & -1 << (byteValue3 & 0x1f);
+  intValue2 = param2 / 0x20 + 1;
+  if (intValue2 < 3) {
+    uintPtr5 = (uint32_t *)(param1 + intValue2 * 4);
+    for (intValue4 = 3 - intValue2; intValue4 != 0; intValue4 = intValue4 + -1) {
+      *uintPtr5 = 0;
+      uintPtr5 = uintPtr5 + 1;
     }
   }
-  return local_8;
+  return localVar_8;
 }

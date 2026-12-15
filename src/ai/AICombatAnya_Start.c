@@ -3,7 +3,7 @@
  *
  * Name      : AICombatAnya_Start
  * Module    : ai
- * Signature : uint32_t AICombatAnya_Start(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t AICombatAnya_Start(int32_t aiState, int32_t valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "ai.h"
 
-uint32_t AICombatAnya_Start(int32_t arg1, int32_t arg2)
+uint32_t AICombatAnya_Start(int32_t aiState, int32_t valueA)
 {
-  Patrol_CombatStart(arg1,arg2);
-  *(CodePointer **)(arg2 + 0x18) = AICombatAnya_Enter;
-  *(uint32_t *)(arg1 + 0x3db0) = 0;
-  *(uint32_t *)(arg1 + 0x3db4) = 0;
-  return;
+  Patrol_CombatStart(aiState,valueA);
+  *(CodePointer **)(valueA + 0x18) = AICombatAnya_Enter;
+  *(uint32_t *)(aiState + 0x3db0) = 0;
+  *(uint32_t *)(aiState + 0x3db4) = 0;
+  return 0;
 }

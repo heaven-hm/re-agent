@@ -3,7 +3,7 @@
  *
  * Name      : WeaponGun_InvokeFindType
  * Module    : weapon
- * Signature : uint32_t WeaponGun_InvokeFindType(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t WeaponGun_InvokeFindType(int32_t param1, int32_t * param2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,190 +15,190 @@
  */
 #include "weapon.h"
 
-uint32_t WeaponGun_InvokeFindType(int32_t arg1, int32_t *arg2)
+uint32_t WeaponGun_InvokeFindType(int32_t param1, int32_t * param2)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
+  int32_t intValue1;
+  int32_t intValue2;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
   int32_t * ptrVal8;
-  uint32_t uVal9;
-  int32_t iVal10;
-  int32_t iVal11;
-  int32_t iVal12;
-  float * fPtr13;
+  uint32_t world;
+  int32_t intValue10;
+  int32_t intValue11;
+  int32_t intValue12;
+  float * floatPtr13;
   int32_t * inEDX;
-  uint16_t uVal15;
-  uint32_t uVal14;
+  uint16_t uintValue15;
+  uint32_t uintValue14;
   uint16_t extraOutVar;
-  int32_t stackI_c;
+  int32_t entryOffset;
 
-  iVal12 = 0;
-  iVal1 = *arg2;
+  intValue12 = 0;
+  intValue1 = *param2;
   if (0 < globalData_005c1110) {
     inEDX = globalData_005c110c;
     do {
-      iVal2 = *(int32_t *)(*inEDX * globalData_005c1118 + globalData_005c1108);
-      if (*(int32_t *)(iVal2 + 0xe130) == arg1) {
-        iVal12 = *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e0));
-        if (-1 < iVal12) {
-          fPtr13 = (float *)(iVal2 + 0x28 + iVal12 * 0x58);
+      intValue2 = *(int32_t *)(*inEDX * globalData_005c1118 + globalData_005c1108);
+      if (*(int32_t *)(intValue2 + 0xe130) == param1) {
+        intValue12 = *(int32_t *)(uintptr_t)(int64_t)((intValue2 + 0x44e0));
+        if (-1 < intValue12) {
+          floatPtr13 = (float *)(intValue2 + 0x28 + intValue12 * 0x58);
           do {
-            if ((fPtr13[0x10] != -NAN) &&
-               (fVal5 = fPtr13[3] - *(float *)(iVal1 + 0x28),
-               fVal7 = fPtr13[2] - *(float *)(iVal1 + 0x24),
-               fVal6 = fPtr13[1] - *(float *)(iVal1 + 0x20),
-               fVal5 * fVal5 + fVal7 * fVal7 + fVal6 * fVal6 <
-               fPtr13[0x12] * 1.5 * fPtr13[0x12] * 1.5)) {
-              if ((*(float *)(iVal1 + 0x2c) != 0.0) ||
-                 ((*(float *)(iVal1 + 0x30) != 0.0 || (*(float *)(iVal1 + 0x34) != 0.0)))) {
-                fVal5 = 1.0 / SQRT(*(float *)(iVal1 + 0x2c) * *(float *)(iVal1 + 0x2c) +
-                                   *(float *)(iVal1 + 0x34) * *(float *)(iVal1 + 0x34) +
-                                   *(float *)(iVal1 + 0x30) * *(float *)(iVal1 + 0x30));
-                *(float *)(iVal1 + 0x2c) = *(float *)(iVal1 + 0x2c) * fVal5;
-                *(float *)(iVal1 + 0x30) = *(float *)(iVal1 + 0x30) * fVal5;
-                *(float *)(iVal1 + 0x34) = *(float *)(iVal1 + 0x34) * fVal5;
+            if ((floatPtr13[0x10] != -NAN) &&
+               (floatValue5 = floatPtr13[3] - *(float *)(intValue1 + 0x28),
+               floatValue7 = floatPtr13[2] - *(float *)(intValue1 + 0x24),
+               floatValue6 = floatPtr13[1] - *(float *)(intValue1 + 0x20),
+               floatValue5 * floatValue5 + floatValue7 * floatValue7 + floatValue6 * floatValue6 <
+               floatPtr13[0x12] * 1.5 * floatPtr13[0x12] * 1.5)) {
+              if ((*(float *)(intValue1 + 0x2c) != 0.0) ||
+                 ((*(float *)(intValue1 + 0x30) != 0.0 || (*(float *)(intValue1 + 0x34) != 0.0)))) {
+                floatValue5 = 1.0 / SQRT(*(float *)(intValue1 + 0x2c) * *(float *)(intValue1 + 0x2c) +
+                                   *(float *)(intValue1 + 0x34) * *(float *)(intValue1 + 0x34) +
+                                   *(float *)(intValue1 + 0x30) * *(float *)(intValue1 + 0x30));
+                *(float *)(intValue1 + 0x2c) = *(float *)(intValue1 + 0x2c) * floatValue5;
+                *(float *)(intValue1 + 0x30) = *(float *)(intValue1 + 0x30) * floatValue5;
+                *(float *)(intValue1 + 0x34) = *(float *)(intValue1 + 0x34) * floatValue5;
               }
-              if (((fPtr13[-2] != 0.0) || (fPtr13[-1] != 0.0)) || (*fPtr13 != 0.0)) {
-                fVal5 = 1.0 / SQRT(*fPtr13 * *fPtr13 +
-                                   fPtr13[-1] * fPtr13[-1] + fPtr13[-2] * fPtr13[-2]);
-                fPtr13[-2] = fPtr13[-2] * fVal5;
-                fPtr13[-1] = fPtr13[-1] * fVal5;
-                *fPtr13 = *fPtr13 * fVal5;
+              if (((floatPtr13[-2] != 0.0) || (floatPtr13[-1] != 0.0)) || (*floatPtr13 != 0.0)) {
+                floatValue5 = 1.0 / SQRT(*floatPtr13 * *floatPtr13 +
+                                   floatPtr13[-1] * floatPtr13[-1] + floatPtr13[-2] * floatPtr13[-2]);
+                floatPtr13[-2] = floatPtr13[-2] * floatValue5;
+                floatPtr13[-1] = floatPtr13[-1] * floatValue5;
+                *floatPtr13 = *floatPtr13 * floatValue5;
               }
-              if (0.9 < *(float *)(iVal1 + 0x2c) * fPtr13[-2] +
-                        *(float *)(iVal1 + 0x30) * fPtr13[-1] + *(float *)(iVal1 + 0x34) * *fPtr13
+              if (0.9 < *(float *)(intValue1 + 0x2c) * floatPtr13[-2] +
+                        *(float *)(intValue1 + 0x30) * floatPtr13[-1] + *(float *)(intValue1 + 0x34) * *floatPtr13
                  ) {
-                return;
+                return 0;
               }
             }
-            iVal12 = iVal12 + -1;
-            fPtr13 = fPtr13 + -0x16;
-          } while (-1 < iVal12);
+            intValue12 = intValue12 + -1;
+            floatPtr13 = floatPtr13 + -0x16;
+          } while (-1 < intValue12);
         }
-        iVal12 = *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e8)) + -1;
-        if (*(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e0)) < iVal12) {
-          fPtr13 = (float *)(iVal2 + 0x28 + iVal12 * 0x58);
+        intValue12 = *(int32_t *)(uintptr_t)(int64_t)((intValue2 + 0x44e8)) + -1;
+        if (*(int32_t *)(uintptr_t)(int64_t)((intValue2 + 0x44e0)) < intValue12) {
+          floatPtr13 = (float *)(intValue2 + 0x28 + intValue12 * 0x58);
           do {
-            if ((fPtr13[0x10] != -NAN) &&
-               (fVal5 = fPtr13[3] - *(float *)(iVal1 + 0x28),
-               fVal7 = fPtr13[2] - *(float *)(iVal1 + 0x24),
-               fVal6 = fPtr13[1] - *(float *)(iVal1 + 0x20),
-               fVal5 * fVal5 + fVal7 * fVal7 + fVal6 * fVal6 <
-               fPtr13[0x12] * 1.5 * fPtr13[0x12] * 1.5)) {
-              if ((*(float *)(iVal1 + 0x2c) != 0.0) ||
-                 ((*(float *)(iVal1 + 0x30) != 0.0 || (*(float *)(iVal1 + 0x34) != 0.0)))) {
-                fVal5 = 1.0 / SQRT(*(float *)(iVal1 + 0x2c) * *(float *)(iVal1 + 0x2c) +
-                                   *(float *)(iVal1 + 0x34) * *(float *)(iVal1 + 0x34) +
-                                   *(float *)(iVal1 + 0x30) * *(float *)(iVal1 + 0x30));
-                *(float *)(iVal1 + 0x2c) = *(float *)(iVal1 + 0x2c) * fVal5;
-                *(float *)(iVal1 + 0x30) = *(float *)(iVal1 + 0x30) * fVal5;
-                *(float *)(iVal1 + 0x34) = *(float *)(iVal1 + 0x34) * fVal5;
+            if ((floatPtr13[0x10] != -NAN) &&
+               (floatValue5 = floatPtr13[3] - *(float *)(intValue1 + 0x28),
+               floatValue7 = floatPtr13[2] - *(float *)(intValue1 + 0x24),
+               floatValue6 = floatPtr13[1] - *(float *)(intValue1 + 0x20),
+               floatValue5 * floatValue5 + floatValue7 * floatValue7 + floatValue6 * floatValue6 <
+               floatPtr13[0x12] * 1.5 * floatPtr13[0x12] * 1.5)) {
+              if ((*(float *)(intValue1 + 0x2c) != 0.0) ||
+                 ((*(float *)(intValue1 + 0x30) != 0.0 || (*(float *)(intValue1 + 0x34) != 0.0)))) {
+                floatValue5 = 1.0 / SQRT(*(float *)(intValue1 + 0x2c) * *(float *)(intValue1 + 0x2c) +
+                                   *(float *)(intValue1 + 0x34) * *(float *)(intValue1 + 0x34) +
+                                   *(float *)(intValue1 + 0x30) * *(float *)(intValue1 + 0x30));
+                *(float *)(intValue1 + 0x2c) = *(float *)(intValue1 + 0x2c) * floatValue5;
+                *(float *)(intValue1 + 0x30) = *(float *)(intValue1 + 0x30) * floatValue5;
+                *(float *)(intValue1 + 0x34) = *(float *)(intValue1 + 0x34) * floatValue5;
               }
-              if (((fPtr13[-2] != 0.0) || (fPtr13[-1] != 0.0)) || (*fPtr13 != 0.0)) {
-                fVal5 = 1.0 / SQRT(*fPtr13 * *fPtr13 +
-                                   fPtr13[-1] * fPtr13[-1] + fPtr13[-2] * fPtr13[-2]);
-                fPtr13[-2] = fPtr13[-2] * fVal5;
-                fPtr13[-1] = fPtr13[-1] * fVal5;
-                *fPtr13 = *fPtr13 * fVal5;
+              if (((floatPtr13[-2] != 0.0) || (floatPtr13[-1] != 0.0)) || (*floatPtr13 != 0.0)) {
+                floatValue5 = 1.0 / SQRT(*floatPtr13 * *floatPtr13 +
+                                   floatPtr13[-1] * floatPtr13[-1] + floatPtr13[-2] * floatPtr13[-2]);
+                floatPtr13[-2] = floatPtr13[-2] * floatValue5;
+                floatPtr13[-1] = floatPtr13[-1] * floatValue5;
+                *floatPtr13 = *floatPtr13 * floatValue5;
               }
-              if (0.9 < fPtr13[-1] * *(float *)(iVal1 + 0x30) +
-                        *(float *)(iVal1 + 0x34) * *fPtr13 + *(float *)(iVal1 + 0x2c) * fPtr13[-2]
+              if (0.9 < floatPtr13[-1] * *(float *)(intValue1 + 0x30) +
+                        *(float *)(intValue1 + 0x34) * *floatPtr13 + *(float *)(intValue1 + 0x2c) * floatPtr13[-2]
                  ) {
-                return;
+                return 0;
               }
             }
-            iVal12 = iVal12 + -1;
-            fPtr13 = fPtr13 + -0x16;
-          } while (*(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e0)) < iVal12);
+            intValue12 = intValue12 + -1;
+            floatPtr13 = floatPtr13 + -0x16;
+          } while (*(int32_t *)(uintptr_t)(int64_t)((intValue2 + 0x44e0)) < intValue12);
         }
-        iVal12 = *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e8));
-        if (iVal12 == 200) {
-          iVal12 = *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e4));
-          *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e0)) = iVal12;
-          iVal10 = iVal12 + 1;
-          *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e4)) = iVal10;
-          stackI_c = iVal2 + 0x20 + iVal12 * 0x58;
-          if (199 < iVal10) {
-            iVal10 = iVal12 + -199;
+        intValue12 = *(int32_t *)(uintptr_t)(int64_t)((intValue2 + 0x44e8));
+        if (intValue12 == 200) {
+          intValue12 = *(int32_t *)(uintptr_t)(int64_t)((intValue2 + 0x44e4));
+          *(int32_t *)(uintptr_t)(int64_t)((intValue2 + 0x44e0)) = intValue12;
+          intValue10 = intValue12 + 1;
+          *(int32_t *)(uintptr_t)(int64_t)((intValue2 + 0x44e4)) = intValue10;
+          entryOffset = intValue2 + 0x20 + intValue12 * 0x58;
+          if (199 < intValue10) {
+            intValue10 = intValue12 + -199;
           }
-          *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e4)) = iVal10;
-          iVal12 = *(int32_t *)(stackI_c + 0x54);
-          if (iVal12 != 0) {
-            iVal10 = globalData_005c1134;
+          *(int32_t *)(uintptr_t)(int64_t)((intValue2 + 0x44e4)) = intValue10;
+          intValue12 = *(int32_t *)(entryOffset + 0x54);
+          if (intValue12 != 0) {
+            intValue10 = globalData_005c1134;
             do {
-              iVal4 = *(int32_t *)(iVal12 + iVal10);
-              iVal12 = *(int32_t *)(iVal12 + 0x3c);
+              intValue4 = *(int32_t *)(intValue12 + intValue10);
+              intValue12 = *(int32_t *)(intValue12 + 0x3c);
               globalData_005c1128 = globalData_005c1128 + -1;
-              if (iVal4 != globalData_005c1128) {
-                iVal11 = *(int32_t *)(globalData_005c1124 + globalData_005c1128 * 4) * globalData_005c1130 + globalData_005c1120;
-                iVal10 = *(int32_t *)(iVal11 + iVal10);
-                uVal9 = *(uint32_t *)(globalData_005c1124 + iVal4 * 4);
-                *(uint32_t *)(globalData_005c1124 + iVal4 * 4) =
-                     *(uint32_t *)(globalData_005c1124 + iVal10 * 4);
-                *(uint32_t *)(globalData_005c1124 + iVal10 * 4) = uVal9;
-                *(int32_t *)(globalData_005c1134 + iVal11) = iVal4;
-                iVal10 = globalData_005c1134;
+              if (intValue4 != globalData_005c1128) {
+                intValue11 = *(int32_t *)(globalData_005c1124 + globalData_005c1128 * 4) * globalData_005c1130 + globalData_005c1120;
+                intValue10 = *(int32_t *)(intValue11 + intValue10);
+                world = *(uint32_t *)(globalData_005c1124 + intValue4 * 4);
+                *(uint32_t *)(globalData_005c1124 + intValue4 * 4) =
+                     *(uint32_t *)(globalData_005c1124 + intValue10 * 4);
+                *(uint32_t *)(globalData_005c1124 + intValue10 * 4) = world;
+                *(int32_t *)(globalData_005c1134 + intValue11) = intValue4;
+                intValue10 = globalData_005c1134;
               }
-            } while (iVal12 != 0);
+            } while (intValue12 != 0);
           }
         }
         else {
-          *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e0)) = iVal12;
-          *(int32_t *)(uintptr_t)(int64_t)((iVal2 + 0x44e8)) = iVal12 + 1;
-          stackI_c = iVal2 + 0x20 + iVal12 * 0x58;
+          *(int32_t *)(uintptr_t)(int64_t)((intValue2 + 0x44e0)) = intValue12;
+          *(int32_t *)(uintptr_t)(int64_t)((intValue2 + 0x44e8)) = intValue12 + 1;
+          entryOffset = intValue2 + 0x20 + intValue12 * 0x58;
         }
-        BulletHole_Place(arg1 + 0x20,arg1 + 0x70,iVal2,stackI_c,iVal1,0,arg2[2],arg2[3])
+        BulletHole_Place(param1 + 0x20,param1 + 0x70,intValue2,entryOffset,intValue1,0,param2[2],param2[3])
         ;
-        uVal9 = Timer_GetMs();
-        *(uint32_t *)(iVal2 + 0xe144) = uVal9;
-        return;
+        world = Timer_GetMs();
+        *(uint32_t *)(intValue2 + 0xe144) = world;
+        return 0;
       }
-      iVal12 = iVal12 + 1;
+      intValue12 = intValue12 + 1;
       inEDX = inEDX + 1;
-    } while (iVal12 < globalData_005c1110);
+    } while (intValue12 < globalData_005c1110);
   }
-  uVal15 = (uint16_t)((uint32_t)inEDX >> 0x10);
+  uintValue15 = (uint16_t)((uint32_t)inEDX >> 0x10);
   if (globalData_005c1110 == globalData_005c1114) {
-    iVal12 = 0;
-    uVal14 = 0xffffffff;
+    intValue12 = 0;
+    uintValue14 = 0xffffffff;
     if (0 < globalData_005c1110) {
-      stackI_c = globalData_005c1110;
+      entryOffset = globalData_005c1110;
       ptrVal8 = globalData_005c110c;
       do {
-        iVal2 = *(int32_t *)(*ptrVal8 * globalData_005c1118 + globalData_005c1108);
-        uVal3 = *(uint32_t *)(iVal2 + 0xe144);
-        if (uVal3 <= uVal14) {
-          uVal14 = uVal3;
-          iVal12 = iVal2;
+        intValue2 = *(int32_t *)(*ptrVal8 * globalData_005c1118 + globalData_005c1108);
+        uintValue3 = *(uint32_t *)(intValue2 + 0xe144);
+        if (uintValue3 <= uintValue14) {
+          uintValue14 = uintValue3;
+          intValue12 = intValue2;
         }
         ptrVal8 = ptrVal8 + 1;
-        stackI_c = stackI_c + -1;
-      } while (stackI_c != 0);
+        entryOffset = entryOffset + -1;
+      } while (entryOffset != 0);
     }
-    QTask_FindType(iVal12);
-    uVal15 = extraOutVar;
+    Task_Delete(intValue12);
+    uintValue15 = extraOutVar;
   }
-  iVal12 = Task_New(arg1,((uint32_t)(((uint64_t)(uVal15) << 16) | ((uint64_t)(globalData_005c1138) & 0xFFFFULL))),0);
+  intValue12 = Task_New(param1,((uint32_t)(((uint64_t)(uintValue15) << 16) | ((uint64_t)(globalData_005c1138) & 0xFFFFULL))),0);
   ptrVal8 = (int32_t *)(globalData_005c110c[globalData_005c1110] * globalData_005c1118 + globalData_005c1108);
   *(int32_t *)(globalData_005c111c + (int32_t)ptrVal8) = globalData_005c1110;
   globalData_005c1110 = globalData_005c1110 + 1;
-  *(int32_t **)(iVal12 + 0xe134) = ptrVal8;
-  *ptrVal8 = iVal12;
-  *(int32_t *)(iVal12 + 0xe130) = arg1;
-  uVal9 = Game_GetWorld(iVal12,arg1 + 0x20,arg1 + 0x70,iVal12 + 0x44ec,0,0,0,1,0,0);
-  uVal9 = PolyList_New(uVal9);
-  *(uint32_t *)(iVal12 + 0xe12c) = uVal9;
-  PolyList_SetUnusedMode(uVal9,2);
-  *(uint32_t *)(uintptr_t)(int64_t)((iVal12 + 0x44e8)) = 1;
-  *(uint32_t *)(uintptr_t)(int64_t)((iVal12 + 0x44e0)) = 0;
-  *(uint32_t *)(uintptr_t)(int64_t)((iVal12 + 0x44e4)) = 0;
-  BulletHole_Place(arg1 + 0x20,arg1 + 0x70,iVal12,iVal12 + 0x20,iVal1,0,arg2[2],arg2[3])
+  *(int32_t **)(intValue12 + 0xe134) = ptrVal8;
+  *ptrVal8 = intValue12;
+  *(int32_t *)(intValue12 + 0xe130) = param1;
+  world = Game_GetWorld(intValue12,param1 + 0x20,param1 + 0x70,intValue12 + 0x44ec,0,0,0,1,0,0);
+  world = PolyList_New(world);
+  *(uint32_t *)(intValue12 + 0xe12c) = world;
+  PolyList_SetUnusedMode(world,2);
+  *(uint32_t *)(uintptr_t)(int64_t)((intValue12 + 0x44e8)) = 1;
+  *(uint32_t *)(uintptr_t)(int64_t)((intValue12 + 0x44e0)) = 0;
+  *(uint32_t *)(uintptr_t)(int64_t)((intValue12 + 0x44e4)) = 0;
+  BulletHole_Place(param1 + 0x20,param1 + 0x70,intValue12,intValue12 + 0x20,intValue1,0,param2[2],param2[3])
   ;
-  uVal9 = Timer_GetMs();
-  *(uint32_t *)(iVal12 + 0xe144) = uVal9;
-  return;
+  world = Timer_GetMs();
+  *(uint32_t *)(intValue12 + 0xe144) = world;
+  return 0;
 }

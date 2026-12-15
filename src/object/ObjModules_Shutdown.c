@@ -22,5 +22,5 @@ uint32_t ObjModules_Shutdown(void)
   DynCubeObj_Shutdown();
   Camera_Close();
   QObj_Close();
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : FlatSky_ParamsChanged
  * Module    : flatsky
- * Signature : uint32_t FlatSky_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t FlatSky_ParamsChanged(int32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "flatsky.h"
 
-uint32_t FlatSky_ParamsChanged(int32_t arg1)
+uint32_t FlatSky_ParamsChanged(int32_t text)
 {
-  uint8_t uVal1;
-  uint8_t uVal2;
-  uint8_t stackU_8;
+  uint8_t uintValue1;
+  uint8_t uintValue2;
+  uint8_t stackUint_8;
 
-  stackU_8 = (uint8_t)(int64_t)ROUND(*(float *)(arg1 + 0x80) * 255.0);
-  uVal1 = stackU_8;
-  stackU_8 = (uint8_t)(int64_t)ROUND(*(float *)(arg1 + 0x7c) * 255.0);
-  uVal2 = stackU_8;
-  stackU_8 = (uint8_t)(int64_t)ROUND(*(float *)(arg1 + 0x78) * 255.0);
-  Display_SetClearColor(stackU_8,uVal2,uVal1);
-  if (*(char *)(arg1 + 200) != '\0') {
-    *(uint32_t *)(arg1 + 0xb0) = *(uint32_t *)(arg1 + 0xbc);
-    *(uint32_t *)(arg1 + 0xb4) = *(uint32_t *)(arg1 + 0xc0);
-    *(uint32_t *)(arg1 + 0xb8) = *(uint32_t *)(arg1 + 0xc4);
-    *(uint32_t *)(arg1 + 0x98) = *(uint32_t *)(arg1 + 0xa4);
-    *(uint32_t *)(arg1 + 0x9c) = *(uint32_t *)(arg1 + 0xa8);
-    *(uint32_t *)(arg1 + 0xa0) = *(uint32_t *)(arg1 + 0xac);
+  stackUint_8 = (uint8_t)(int64_t)ROUND(*(float *)(text + 0x80) * 255.0);
+  uintValue1 = stackUint_8;
+  stackUint_8 = (uint8_t)(int64_t)ROUND(*(float *)(text + 0x7c) * 255.0);
+  uintValue2 = stackUint_8;
+  stackUint_8 = (uint8_t)(int64_t)ROUND(*(float *)(text + 0x78) * 255.0);
+  Display_SetClearColor(stackUint_8,uintValue2,uintValue1);
+  if (*(char *)(text + 200) != '\0') {
+    *(uint32_t *)(text + 0xb0) = *(uint32_t *)(text + 0xbc);
+    *(uint32_t *)(text + 0xb4) = *(uint32_t *)(text + 0xc0);
+    *(uint32_t *)(text + 0xb8) = *(uint32_t *)(text + 0xc4);
+    *(uint32_t *)(text + 0x98) = *(uint32_t *)(text + 0xa4);
+    *(uint32_t *)(text + 0x9c) = *(uint32_t *)(text + 0xa8);
+    *(uint32_t *)(text + 0xa0) = *(uint32_t *)(text + 0xac);
   }
-  SkyDome_SetAngle(*(uint32_t *)(arg1 + 0x84),
-                   *(float *)(arg1 + 0x88) * 3.1415927 * 0.0055555557);
-  SkyDome_SetColors(*(uint32_t *)(arg1 + 0x84),arg1 + 0x8c,arg1 + 0xa4,arg1 + 0x98,
-                    arg1 + 0xbc,arg1 + 0xb0);
-  return;
+  SkyDome_SetAngle(*(uint32_t *)(text + 0x84),
+                   *(float *)(text + 0x88) * 3.1415927 * 0.0055555557);
+  SkyDome_SetColors(*(uint32_t *)(text + 0x84),text + 0x8c,text + 0xa4,text + 0x98,
+                    text + 0xbc,text + 0xb0);
+  return 0;
 }

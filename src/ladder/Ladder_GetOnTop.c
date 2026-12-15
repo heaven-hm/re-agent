@@ -3,7 +3,7 @@
  *
  * Name      : Ladder_GetOnTop
  * Module    : ladder
- * Signature : uint32_t Ladder_GetOnTop(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t Ladder_GetOnTop(int32_t param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "ladder.h"
 
-uint32_t Ladder_GetOnTop(int32_t arg1, int32_t arg2)
+uint32_t Ladder_GetOnTop(int32_t param1, int32_t param2)
 {
-  uint32_t uVal1;
-  CodePointer * cPtr2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint32_t stackU_3c;
-  uint32_t stackU_38;
-  uint32_t stackU_34;
-  uint32_t stackU_30;
-  uint32_t stackU_2c;
-  int32_t stackI_28;
-  int32_t stackI_24;
-  uint8_t stackArr_20 [32];
+  uint32_t uintValue1;
+  CodePointer * charPtr2;
+  uint32_t dynamic;
+  int32_t intValue4;
+  uint32_t stackUint_3c;
+  uint32_t stackUint_38;
+  uint32_t stackUint_34;
+  uint32_t stackUint_30;
+  uint32_t position;
+  int32_t stackInt_28;
+  int32_t stackInt_24;
+  uint8_t stackBytes_20 [32];
 
-  uVal1 = *(uint32_t *)(arg1 + 8);
-  if ((*(int32_t *)(arg2 + 0x538) == 8) &&
-     (*(float *)(arg2 + 0x540) != *(float *)(arg2 + 0xd88))) {
-    *(uint32_t *)(arg2 + 0xd88) = *(uint32_t *)(arg2 + 0x540);
-    iVal4 = *(int32_t *)(&globalData_00538c18 + *(int32_t *)(arg2 + 0xd8c) * 4);
-    *(uint32_t *)(arg2 + 0xd8c) = (*(int32_t *)(arg2 + 0xd8c) + 1U) % 0xc;
-    Game_DataSymbolLoad(stackArr_20,string_walk_ladder_d_00538db4,iVal4 + 1);
-    uVal3 = Level_GetDynamic(stackArr_20);
-    iVal4 = Sound_Play(uVal3);
-    if (iVal4 != 0) {
-      Sound_SetPos(iVal4,arg2 + 0x20);
+  uintValue1 = *(uint32_t *)(param1 + 8);
+  if ((*(int32_t *)(param2 + 0x538) == 8) &&
+     (*(float *)(param2 + 0x540) != *(float *)(param2 + 0xd88))) {
+    *(uint32_t *)(param2 + 0xd88) = *(uint32_t *)(param2 + 0x540);
+    intValue4 = *(int32_t *)(&globalData_00538c18 + *(int32_t *)(param2 + 0xd8c) * 4);
+    *(uint32_t *)(param2 + 0xd8c) = (*(int32_t *)(param2 + 0xd8c) + 1U) % 0xc;
+    Game_DataSymbolLoad(stackBytes_20,string_walk_ladder_d_00538db4,intValue4 + 1);
+    dynamic = Level_GetDynamic(stackBytes_20);
+    intValue4 = Sound_Play(dynamic);
+    if (intValue4 != 0) {
+      Sound_SetPos(intValue4,param2 + 0x20);
     }
-    stackU_38 = *(uint32_t *)(arg2 + 0xfc);
-    stackU_3c = 0xe;
-    stackU_34 = 0x46;
-    stackU_30 = 0x46a00000;
-    stackU_2c = DynCubeObj_GetPosition(arg2);
-    stackI_28 = arg2;
-    stackI_24 = arg2;
-    HumanAI_Broadcast(&stackU_3c);
+    stackUint_38 = *(uint32_t *)(param2 + 0xfc);
+    stackUint_3c = 0xe;
+    stackUint_34 = 0x46;
+    stackUint_30 = 0x46a00000;
+    position = DynCubeObj_GetPosition(param2);
+    stackInt_28 = param2;
+    stackInt_24 = param2;
+    HumanAI_Broadcast(&stackUint_3c);
   }
-  if ((uVal1 & 1) != 0) {
-    *(uint32_t *)(arg1 + 0xc) = *(uint32_t *)(arg1 + 0x10);
-    *(uint32_t *)(arg1 + 0x10) = 0x25;
-    cPtr2 = *(CodePointer **)(*(int32_t *)(arg1 + 4) + 0x94);
-    *(CodePointer **)(arg1 + 0x14) = cPtr2;
-    (*cPtr2)(arg1,arg2);
-    return;
+  if ((uintValue1 & 1) != 0) {
+    *(uint32_t *)(param1 + 0xc) = *(uint32_t *)(param1 + 0x10);
+    *(uint32_t *)(param1 + 0x10) = 0x25;
+    charPtr2 = *(CodePointer **)(*(int32_t *)(param1 + 4) + 0x94);
+    *(CodePointer **)(param1 + 0x14) = charPtr2;
+    (*charPtr2)(param1,param2);
+    return 0;
   }
-  if ((uVal1 & 0x20000) != 0) {
-    *(uint8_t *)(arg2 + 0xd7a) = 1;
+  if ((uintValue1 & 0x20000) != 0) {
+    *(uint8_t *)(param2 + 0xd7a) = 1;
   }
-  return;
+  return 0;
 }

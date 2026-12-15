@@ -18,5 +18,5 @@
 uint32_t Mem_SetDefaultMode(void)
 {
   globalData_009422fd = 1;
-  return;
+  return 0;
 }

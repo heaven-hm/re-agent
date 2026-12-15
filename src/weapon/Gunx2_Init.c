@@ -17,24 +17,24 @@
 
 uint32_t Gunx2_Init(void)
 {
-  uint32_t uVal1;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
 
-  uVal1 = MagicObj_GetType(0,0);
-  uVal1 = TaskType_New(string_Gunx2_0053fe7c,0x138,uVal1);
-  _globalData_0053fe68 = ((uint32_t)(((uint64_t)(globalData_0053fe68_2) << 16) | ((uint64_t)((int16_t)uVal1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(uVal1,0,Gunx2_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053fe68) & 0xFFFFULL))),1,Gunx2_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053fe68) & 0xFFFFULL))),2,Gunx2_Destroy);
-  uVal1 = Param_GetChangedEvent(Task_Nothing);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0053fe68) & 0xFFFFULL))),uVal1);
-  uVal1 = RigidDynCubeObj_GetEvent2(GunCABarrel_Follow);
-  QTask_RemoveEventCallback(_globalData_0053fe68 & 0xffff,uVal1);
-  uVal1 = Game_GetEvent7(Human_ClearResult);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053fe68) & 0xFFFFULL))),uVal1);
+  type = MagicObj_GetType(0,0);
+  type = TaskType_New(string_Gunx2_0053fe7c,0x138,type);
+  _globalData_0053fe68 = ((uint32_t)(((uint64_t)(globalData_0053fe68_2) << 16) | ((uint64_t)((int16_t)type) & 0xFFFFULL)));
+  TaskType_SetHandler(type,0,Gunx2_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053fe68) & 0xFFFFULL))),1,Gunx2_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053fe68) & 0xFFFFULL))),2,Gunx2_Destroy);
+  type = Param_GetChangedEvent(Task_Nothing);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0053fe68) & 0xFFFFULL))),type);
+  type = RigidDynCubeObj_GetEvent2(GunCABarrel_Follow);
+  TaskType_SetHandler(_globalData_0053fe68 & 0xffff,type);
+  type = Game_GetEvent7(Human_ClearResult);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053fe68) & 0xFFFFULL))),type);
   Script_RegisterConstant(string_TASKTYPE_GUNX2_0053fe6c,_globalData_0053fe68 & 0xffff);
-  return;
+  return 0;
 }

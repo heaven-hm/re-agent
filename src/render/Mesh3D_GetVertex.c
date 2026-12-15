@@ -3,7 +3,7 @@
  *
  * Name      : Mesh3D_GetVertex
  * Module    : render
- * Signature : uint32_t Mesh3D_GetVertex(float *arg1, int32_t arg2, int32_t arg3)
+ * Signature : uint32_t Mesh3D_GetVertex(float * out, int32_t object, int32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "render.h"
 
-uint32_t Mesh3D_GetVertex(float *arg1, int32_t arg2, int32_t arg3)
+uint32_t Mesh3D_GetVertex(float * out, int32_t object, int32_t index)
 {
-  int32_t iVal1;
-  float * fPtr2;
+  int32_t intValue1;
+  float * floatPtr2;
 
-  if ((*(int32_t **)(arg2 + 0x6c) != (int32_t *)0x0) && (iVal1 = **(int32_t **)(arg2 + 0x6c), iVal1 != 0))
+  if ((*(int32_t **)(object + 0x6c) != (int32_t *)0x0) && (intValue1 = **(int32_t **)(object + 0x6c), intValue1 != 0))
   {
-    fPtr2 = (float *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(iVal1 + 0xc) + 0xc) + 0x88) + arg3 * 0x10);
-    *arg1 = *fPtr2;
-    arg1[1] = fPtr2[1];
-    arg1[2] = fPtr2[2];
-    *arg1 = *(float *)(arg2 + 0x98) * *arg1;
-    arg1[1] = *(float *)(arg2 + 0x9c) * arg1[1];
-    arg1[2] = *(float *)(arg2 + 0xa0) * arg1[2];
+    floatPtr2 = (float *)(*(int32_t *)(*(int32_t *)(*(int32_t *)(intValue1 + 0xc) + 0xc) + 0x88) + index * 0x10);
+    *out = *floatPtr2;
+    out[1] = floatPtr2[1];
+    out[2] = floatPtr2[2];
+    *out = *(float *)(object + 0x98) * *out;
+    out[1] = *(float *)(object + 0x9c) * out[1];
+    out[2] = *(float *)(object + 0xa0) * out[2];
   }
-  return;
+  return 0;
 }

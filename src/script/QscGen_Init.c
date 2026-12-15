@@ -23,5 +23,5 @@ uint32_t QscGen_Init(void)
   globalData_00a442b4 = 0;
   _globalData_00a442bc = 0;
   globalData_00a442cc = 0;
-  return;
+  return 0;
 }

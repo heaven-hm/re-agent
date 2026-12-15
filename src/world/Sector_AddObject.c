@@ -3,7 +3,7 @@
  *
  * Name      : Sector_AddObject
  * Module    : world
- * Signature : uint32_t Sector_AddObject(uint32_t arg1, int32_t arg2, uint32_t arg3)
+ * Signature : uint32_t Sector_AddObject(uint32_t world, int32_t object, uint32_t position)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "world.h"
 
-uint32_t Sector_AddObject(uint32_t arg1, int32_t arg2, uint32_t arg3)
+uint32_t Sector_AddObject(uint32_t world, int32_t object, uint32_t position)
 {
-  uint32_t uVal1;
+  uint32_t enclosingEvent;
   int32_t * ptrVal2;
   int32_t * ptrVal3;
-  uint32_t local_30;
-  uint32_t local_2c;
-  int32_t local_28;
-  int32_t local_24;
+  uint32_t localVar_30;
+  uint32_t localVar_2c;
+  int32_t localVar_28;
+  int32_t localVar_24;
 
-  local_30 = arg3;
-  local_28 = 0;
-  local_24 = 0;
-  local_2c = 1;
-  uVal1 = QCube_GetEnclosingEvent(&local_30,arg3,0xffffffff,5);
-  Coll_SendEvent(arg1,uVal1);
-  if ((((local_28 == 0) || (local_28 == local_24)) ||
-      (*(int32_t *)(local_28 + 0x13c) <= *(int32_t *)(local_28 + 0x138))) || (globalData_00a5e324 <= globalData_00a5e320))
+  localVar_30 = position;
+  localVar_28 = 0;
+  localVar_24 = 0;
+  localVar_2c = 1;
+  enclosingEvent = QCube_GetEnclosingEvent(&localVar_30,position,0xffffffff,5);
+  Coll_SendEvent(world,enclosingEvent);
+  if ((((localVar_28 == 0) || (localVar_28 == localVar_24)) ||
+      (*(int32_t *)(localVar_28 + 0x13c) <= *(int32_t *)(localVar_28 + 0x138))) || (globalData_00a5e324 <= globalData_00a5e320))
   {
-    *(uint32_t *)(arg2 + 0x60) = 0;
+    *(uint32_t *)(object + 0x60) = 0;
     return 0;
   }
   ptrVal2 = (int32_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00a5e31c + globalData_00a5e320 * 4) * globalData_00a5e328 + globalData_00a5e318));
   *(int32_t *)(uintptr_t)(int64_t)((globalData_00a5e32c + (int32_t)ptrVal2)) = globalData_00a5e320;
   globalData_00a5e320 = globalData_00a5e320 + 1;
-  ptrVal2[1] = local_28;
-  ptrVal2[2] = local_24;
-  ptrVal3 = (int32_t *)(*(int32_t *)(*(int32_t *)(local_28 + 0x134) + *(int32_t *)(local_28 + 0x138) * 4) *
-                   *(int32_t *)(local_28 + 0x140) + *(int32_t *)(local_28 + 0x130));
-  *(int32_t *)(*(int32_t *)(local_28 + 0x144) + (int32_t)ptrVal3) = *(int32_t *)(local_28 + 0x138);
+  ptrVal2[1] = localVar_28;
+  ptrVal2[2] = localVar_24;
+  ptrVal3 = (int32_t *)(*(int32_t *)(*(int32_t *)(localVar_28 + 0x134) + *(int32_t *)(localVar_28 + 0x138) * 4) *
+                   *(int32_t *)(localVar_28 + 0x140) + *(int32_t *)(localVar_28 + 0x130));
+  *(int32_t *)(*(int32_t *)(localVar_28 + 0x144) + (int32_t)ptrVal3) = *(int32_t *)(localVar_28 + 0x138);
   *(int32_t *)(ptrVal2[1] + 0x138) = *(int32_t *)(ptrVal2[1] + 0x138) + 1;
   *ptrVal2 = (int32_t)ptrVal3;
-  *ptrVal3 = arg2;
-  *(uint32_t *)(arg2 + 0x60) = 1;
+  *ptrVal3 = object;
+  *(uint32_t *)(object + 0x60) = 1;
   return 1;
 }

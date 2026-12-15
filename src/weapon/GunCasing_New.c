@@ -3,7 +3,7 @@
  *
  * Name      : GunCasing_New
  * Module    : weapon
- * Signature : int32_t GunCasing_New(uint32_t arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4, uint32_t arg5)
+ * Signature : int32_t GunCasing_New(uint32_t parent, uint32_t * position, uint32_t * velocity, uint32_t * matrix, uint32_t model)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,43 +15,43 @@
  */
 #include "weapon.h"
 
-int32_t GunCasing_New(uint32_t arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4, uint32_t arg5)
+int32_t GunCasing_New(uint32_t parent, uint32_t * position, uint32_t * velocity, uint32_t * matrix, uint32_t model)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  uint32_t * uPtr7;
+  int32_t intValue1;
+  uint32_t find;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
+  int32_t intValue6;
+  uint32_t * uintPtr7;
 
-  iVal1 = Task_New(arg1,globalData_005be3c4,0);
-  uVal2 = VirModel_Find(arg5);
-  RigidDynCubeObj_SetModel(iVal1,uVal2);
-  uPtr7 = (uint32_t *)(iVal1 + 0x20);
-  for (iVal6 = 6; iVal6 != 0; iVal6 = iVal6 + -1) {
-    *uPtr7 = *arg2;
-    arg2 = arg2 + 1;
-    uPtr7 = uPtr7 + 1;
+  intValue1 = Task_New(parent,globalData_005be3c4,0);
+  find = VirModel_Find(model);
+  RigidDynCubeObj_SetModel(intValue1,find);
+  uintPtr7 = (uint32_t *)(intValue1 + 0x20);
+  for (intValue6 = 6; intValue6 != 0; intValue6 = intValue6 + -1) {
+    *uintPtr7 = *position;
+    position = position + 1;
+    uintPtr7 = uintPtr7 + 1;
   }
-  *(uint32_t *)(iVal1 + 0x11c) = *arg3;
-  *(uint32_t *)(iVal1 + 0x120) = arg3[1];
-  *(uint32_t *)(iVal1 + 0x124) = arg3[2];
-  uPtr7 = (uint32_t *)(iVal1 + 0x70);
-  for (iVal6 = 10; iVal6 != 0; iVal6 = iVal6 + -1) {
-    *uPtr7 = *arg4;
-    arg4 = arg4 + 1;
-    uPtr7 = uPtr7 + 1;
+  *(uint32_t *)(intValue1 + 0x11c) = *velocity;
+  *(uint32_t *)(intValue1 + 0x120) = velocity[1];
+  *(uint32_t *)(intValue1 + 0x124) = velocity[2];
+  uintPtr7 = (uint32_t *)(intValue1 + 0x70);
+  for (intValue6 = 10; intValue6 != 0; intValue6 = intValue6 + -1) {
+    *uintPtr7 = *matrix;
+    matrix = matrix + 1;
+    uintPtr7 = uintPtr7 + 1;
   }
-  *(uint32_t *)(iVal1 + 0xf0) = 0x13;
-  uVal2 = Game_GetRandom(2);
-  uVal3 = Random_Int(uVal2);
-  uVal2 = Game_GetRandom(5);
-  uVal4 = Random_Int(uVal2);
-  uVal2 = Game_GetRandom(5);
-  uVal5 = Random_Int(uVal2);
+  *(uint32_t *)(intValue1 + 0xf0) = 0x13;
+  find = Game_GetRandom(2);
+  uintValue3 = Random_Int(find);
+  find = Game_GetRandom(5);
+  uintValue4 = Random_Int(find);
+  find = Game_GetRandom(5);
+  uintValue5 = Random_Int(find);
   Matrix_SetEuler
-            (iVal1 + 0xf4,(float)uVal3 * 0.017453292,(float)uVal4 * 0.017453292,
-             (float)uVal5 * 0.017453292);
-  return iVal1;
+            (intValue1 + 0xf4,(float)uintValue3 * 0.017453292,(float)uintValue4 * 0.017453292,
+             (float)uintValue5 * 0.017453292);
+  return intValue1;
 }

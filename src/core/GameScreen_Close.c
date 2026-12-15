@@ -18,5 +18,5 @@
 uint32_t GameScreen_Close(void)
 {
   TaskType_Free(globalData_005c8a28);
-  return;
+  return 0;
 }

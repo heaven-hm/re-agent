@@ -17,8 +17,8 @@
 
 uint32_t Display_Open(void)
 {
-  uint32_t local_8;
-  uint32_t local_4;
+  uint32_t openMethod;
+  uint32_t localVar_4;
 
   if (globalData_005ca02c == '\0') {
     igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005c9fa8))){(const void *)&(globalData_005c9fa8)}), 0, 0);
@@ -41,14 +41,14 @@ uint32_t Display_Open(void)
     globalData_0054233c = Primitive_Register(string_SnapshotPrimitive_0054236c);
     Direct3D_Init();
     Offscreen_Init();
-    local_8 = Display_GetOpenMethod();
-    local_4 = 0;
-    RenderMode_ForEach(Display_CallMethodCB,&local_8);
+    openMethod = Display_GetOpenMethod();
+    localVar_4 = 0;
+    RenderMode_ForEach(Display_CallMethodCB,&openMethod);
     Error_SetHandler(Display_ErrorHandler);
-    Warning_SetHandler(DisplayRender_Invoke4);
-    Error_SetMessageBoxHandler(DisplayRender_Invoke4);
+    Warning_SetHandler(Display_WarningHandler);
+    Error_SetMessageBoxHandler(Display_WarningHandler);
     globalData_005ca02c = 1;
-    return;
+    return 0;
   }
   Error_Show(string_Display_can_only_be_opened_once_0054243c);
   do {

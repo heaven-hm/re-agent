@@ -3,9 +3,9 @@
  *
  * Name      : BoneObj_GetNodeOrientation
  * Module    : anim
- * Signature : int32_t BoneObj_GetNodeOrientation(float *arg1, int32_t arg2, CodePointer *arg3)
+ * Signature : int32_t BoneObj_GetNodeOrientation(float * out, int32_t valueB, CodePointer * num)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,98 +15,98 @@
  */
 #include "anim.h"
 
-int32_t BoneObj_GetNodeOrientation(float *arg1, int32_t arg2, CodePointer *arg3)
+int32_t BoneObj_GetNodeOrientation(float * out, int32_t valueB, CodePointer * num)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  int32_t iVal5;
-  float fVal6;
-  float fVal7;
-  float fVal8;
-  float fVal9;
-  float fVal10;
-  float * fPtr11;
-  uint32_t uVal12;
-  uint32_t uVal13;
-  int32_t iVal14;
-  float fVal15;
-  float fVal16;
-  long double fVal17;
-  float stackF_34;
-  float stackF_30;
-  uint8_t local_28 [20];
-  uint8_t local_14 [20];
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  int32_t intValue5;
+  float floatValue6;
+  float floatValue7;
+  float floatValue8;
+  float floatValue9;
+  float floatValue10;
+  float * floatPtr11;
+  uint32_t blendBranch;
+  uint32_t blendBranch2;
+  int32_t intValue14;
+  float floatValue15;
+  float floatValue16;
+  long double floatValue17;
+  float stackFloat_34;
+  float stackFloat_30;
+  uint8_t localVar_28 [20];
+  uint8_t localVar_14 [20];
 
-  iVal14 = (int32_t)arg3;
-  uVal12 = BoneObj_GetBlendBranch(arg3,0);
-  iVal5 = arg2;
-  uVal12 = BoneObj_GetBranchOrientation(local_14,arg2,uVal12);
-  uVal13 = BoneObj_GetBlendBranch(iVal14,1);
-  uVal13 = BoneObj_GetBranchOrientation(local_28,iVal5,uVal13);
-  arg3 = *(CodePointer **)(iVal14 + 0xc);
-  if (arg3 == (CodePointer *)0x0) {
-    arg3 = (CodePointer *)0x0;
+  intValue14 = (int32_t)num;
+  blendBranch = BoneObj_GetBlendBranch(num,0);
+  intValue5 = valueB;
+  blendBranch = BoneObj_GetBranchOrientation(localVar_14,valueB,blendBranch);
+  blendBranch2 = BoneObj_GetBlendBranch(intValue14,1);
+  blendBranch2 = BoneObj_GetBranchOrientation(localVar_28,intValue5,blendBranch2);
+  num = *(CodePointer **)(intValue14 + 0xc);
+  if (num == (CodePointer *)0x0) {
+    num = (CodePointer *)0x0;
   }
   else {
-    fVal17 = (long double)(*arg3)(*(uint32_t *)(iVal14 + 0x18));
-    arg3 = (CodePointer *)(uintptr_t)(int64_t)((float)fVal17);
+    floatValue17 = (long double)(*num)(*(uint32_t *)(intValue14 + 0x18));
+    num = (CodePointer *)(uintptr_t)(int64_t)((float)floatValue17);
   }
-  fPtr11 = arg1;
-  if (*(CodePointer **)(iVal14 + 8) == (CodePointer *)0x0) {
-    iVal14 = BoneObj_BlendOrientations(arg1,uVal12,local_14,uVal13,local_28,arg3);
+  floatPtr11 = out;
+  if (*(CodePointer **)(intValue14 + 8) == (CodePointer *)0x0) {
+    intValue14 = BoneObj_BlendOrientations(out,blendBranch,localVar_14,blendBranch2,localVar_28,num);
   }
   else {
-    iVal14 = (**(CodePointer **)(iVal14 + 8))(arg1,uVal12,local_14,uVal13,local_28,arg3);
+    intValue14 = (**(CodePointer **)(intValue14 + 8))(out,blendBranch,localVar_14,blendBranch2,localVar_28,num);
   }
-  if (iVal14 == 1) {
-    iVal5 = *(int32_t *)(iVal5 + 0x74);
-    if (iVal5 == 0) {
-      BoneObj_GetRoot(0,&arg1);
-      fVal16 = *arg1;
-      fVal1 = arg1[1];
-      stackF_30 = arg1[3];
-      stackF_34 = arg1[2];
-      fVal15 = arg1[4];
+  if (intValue14 == 1) {
+    intValue5 = *(int32_t *)(intValue5 + 0x74);
+    if (intValue5 == 0) {
+      BoneObj_GetRoot(0,&out);
+      floatValue16 = *out;
+      floatValue1 = out[1];
+      stackFloat_30 = out[3];
+      stackFloat_34 = out[2];
+      floatValue15 = out[4];
     }
     else {
-      fVal16 = *(float *)(iVal5 + 0x4c);
-      fVal1 = *(float *)(iVal5 + 0x50);
-      stackF_30 = *(float *)(iVal5 + 0x58);
-      stackF_34 = *(float *)(iVal5 + 0x54);
-      fVal15 = *(float *)(iVal5 + 0x5c);
+      floatValue16 = *(float *)(intValue5 + 0x4c);
+      floatValue1 = *(float *)(intValue5 + 0x50);
+      stackFloat_30 = *(float *)(intValue5 + 0x58);
+      stackFloat_34 = *(float *)(intValue5 + 0x54);
+      floatValue15 = *(float *)(intValue5 + 0x5c);
     }
-    stackF_34 = -stackF_34;
-    fVal1 = -fVal1;
-    fVal16 = -fVal16;
-    fVal2 = fPtr11[1];
-    fVal3 = fPtr11[2];
-    fVal4 = *fPtr11;
-    fVal10 = (stackF_34 + fVal16) * (fPtr11[1] + *fPtr11);
-    fVal9 = (stackF_30 + fVal1) * (fPtr11[3] - fPtr11[2]);
-    fVal8 = (stackF_30 - fVal1) * (fPtr11[3] + fPtr11[2]);
-    fVal6 = fVal8 + fVal9 + fVal10;
-    fVal7 = ((stackF_34 - fVal16) * (*fPtr11 - fPtr11[1]) + fVal6) * 0.5;
-    *fPtr11 = ((stackF_30 + fVal16) * (fPtr11[3] + *fPtr11) + fVal7) - fVal6;
-    fPtr11[1] = ((stackF_30 - fVal16) * (fPtr11[1] + fPtr11[2]) + fVal7) - fVal8;
-    fVal16 = (float)((int32_t)fPtr11[4] + (int32_t)fVal15 + 1);
-    fVal9 = (fVal7 + (stackF_34 + fVal1) * (fPtr11[3] - fVal4)) - fVal9;
-    fPtr11[4] = fVal16;
-    fPtr11[2] = fVal9;
-    fVal10 = (fVal7 + (stackF_34 - fVal1) * (fVal2 - fVal3)) - fVal10;
-    fPtr11[3] = fVal10;
-    if (1000 < (int32_t)fVal16) {
-      fPtr11[4] = 0.0;
-      fVal16 = 1.0 / SQRT(fPtr11[1] * fPtr11[1] +
-                          *fPtr11 * *fPtr11 + fVal9 * fVal9 + fVal10 * fVal10);
-      *fPtr11 = *fPtr11 * fVal16;
-      fPtr11[1] = fPtr11[1] * fVal16;
-      fPtr11[2] = fVal9 * fVal16;
-      fPtr11[3] = fVal10 * fVal16;
+    stackFloat_34 = -stackFloat_34;
+    floatValue1 = -floatValue1;
+    floatValue16 = -floatValue16;
+    floatValue2 = floatPtr11[1];
+    floatValue3 = floatPtr11[2];
+    floatValue4 = *floatPtr11;
+    floatValue10 = (stackFloat_34 + floatValue16) * (floatPtr11[1] + *floatPtr11);
+    floatValue9 = (stackFloat_30 + floatValue1) * (floatPtr11[3] - floatPtr11[2]);
+    floatValue8 = (stackFloat_30 - floatValue1) * (floatPtr11[3] + floatPtr11[2]);
+    floatValue6 = floatValue8 + floatValue9 + floatValue10;
+    floatValue7 = ((stackFloat_34 - floatValue16) * (*floatPtr11 - floatPtr11[1]) + floatValue6) * 0.5;
+    *floatPtr11 = ((stackFloat_30 + floatValue16) * (floatPtr11[3] + *floatPtr11) + floatValue7) - floatValue6;
+    floatPtr11[1] = ((stackFloat_30 - floatValue16) * (floatPtr11[1] + floatPtr11[2]) + floatValue7) - floatValue8;
+    floatValue16 = (float)((int32_t)floatPtr11[4] + (int32_t)floatValue15 + 1);
+    floatValue9 = (floatValue7 + (stackFloat_34 + floatValue1) * (floatPtr11[3] - floatValue4)) - floatValue9;
+    floatPtr11[4] = floatValue16;
+    floatPtr11[2] = floatValue9;
+    floatValue10 = (floatValue7 + (stackFloat_34 - floatValue1) * (floatValue2 - floatValue3)) - floatValue10;
+    floatPtr11[3] = floatValue10;
+    if (1000 < (int32_t)floatValue16) {
+      floatPtr11[4] = 0.0;
+      floatValue16 = 1.0 / SQRT(floatPtr11[1] * floatPtr11[1] +
+                          *floatPtr11 * *floatPtr11 + floatValue9 * floatValue9 + floatValue10 * floatValue10);
+      *floatPtr11 = *floatPtr11 * floatValue16;
+      floatPtr11[1] = floatPtr11[1] * floatValue16;
+      floatPtr11[2] = floatValue9 * floatValue16;
+      floatPtr11[3] = floatValue10 * floatValue16;
       return 0;
     }
-    iVal14 = 0;
+    intValue14 = 0;
   }
-  return iVal14;
+  return intValue14;
 }

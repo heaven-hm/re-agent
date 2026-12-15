@@ -3,7 +3,7 @@
  *
  * Name      : ExplodeObject_BlastHandler
  * Module    : fx
- * Signature : uint32_t ExplodeObject_BlastHandler(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t ExplodeObject_BlastHandler(int32_t object, uint32_t blast)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "fx.h"
 
-uint32_t ExplodeObject_BlastHandler(int32_t arg1, uint32_t arg2)
+uint32_t ExplodeObject_BlastHandler(int32_t object, uint32_t blast)
 {
-  float fVal1;
-  long double fVal2;
-  uint32_t stackU_8;
+  float floatValue1;
+  long double radius;
+  uint32_t stackUint_8;
 
-  if ((*(char *)(arg1 + 400) == '\0') && (*(char *)(arg1 + 0x234) != '\0')) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if ((*(char *)(object + 400) == '\0') && (*(char *)(object + 0x234) != '\0')) {
+    if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
+      floatValue1 = *(float *)(object + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(object + 0x9c);
     }
-    if (*(float *)(arg1 + 0x98) <= fVal1) {
-      if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-        fVal1 = *(float *)(arg1 + 0xa0);
+    if (*(float *)(object + 0x98) <= floatValue1) {
+      if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
+        floatValue1 = *(float *)(object + 0xa0);
       }
       else {
-        fVal1 = *(float *)(arg1 + 0x9c);
+        floatValue1 = *(float *)(object + 0x9c);
       }
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x98);
+      floatValue1 = *(float *)(object + 0x98);
     }
-    fVal2 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c),1);
-    fVal2 = (long double)Game_BlastFalloff(arg2,arg1,arg1 + 0x20,
-                                       (float)(fVal2 * (long double)fVal1));
-    fVal2 = fVal2 + (long double)*(float *)(uintptr_t)(int64_t)((arg1 + 0x1e8));
-    *(float *)(uintptr_t)(int64_t)((arg1 + 0x1e8)) = (float)fVal2;
-    if ((long double)*(float *)(arg1 + 0x1ec) <= fVal2) {
-      stackU_8 = (uint32_t)(int64_t)ROUND(*(float *)(arg1 + 0x208) * 30.0);
-      *(uint32_t *)(arg1 + 500) = stackU_8;
+    radius = (long double)VirModel_GetRadius(*(uint32_t *)(object + 0x6c),1);
+    radius = (long double)Game_BlastFalloff(blast,object,object + 0x20,
+                                       (float)(radius * (long double)floatValue1));
+    radius = radius + (long double)*(float *)(uintptr_t)(int64_t)((object + 0x1e8));
+    *(float *)(uintptr_t)(int64_t)((object + 0x1e8)) = (float)radius;
+    if ((long double)*(float *)(object + 0x1ec) <= radius) {
+      stackUint_8 = (uint32_t)(int64_t)ROUND(*(float *)(object + 0x208) * 30.0);
+      *(uint32_t *)(object + 500) = stackUint_8;
     }
   }
-  return;
+  return 0;
 }

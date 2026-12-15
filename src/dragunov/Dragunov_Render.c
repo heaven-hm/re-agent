@@ -3,7 +3,7 @@
  *
  * Name      : Dragunov_Render
  * Module    : dragunov
- * Signature : uint32_t Dragunov_Render(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Dragunov_Render(int32_t group, uint32_t message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,55 +15,55 @@
  */
 #include "dragunov.h"
 
-uint32_t Dragunov_Render(int32_t arg1, uint32_t arg2)
+uint32_t Dragunov_Render(int32_t group, uint32_t message)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
-  int32_t iVal8;
-  int32_t iVal9;
-  uint32_t uVal10;
-  uint32_t uVal11;
-  int32_t iVal12;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
+  int32_t mode;
+  int32_t mode2;
+  uint32_t event;
+  uint32_t type;
+  int32_t intValue12;
 
-  iVal8 = Display_GetMode();
-  iVal8 = *(int32_t *)(iVal8 + 4);
-  iVal9 = Display_GetMode();
-  iVal9 = *(int32_t *)(iVal9 + 8);
-  if (*(int32_t *)(arg1 + 0x1b0) == 0) {
-    uVal10 = StatusScreen_GetEvent();
-    uVal11 = Gun_GetType();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal10 & 0xff) * 0x180 + (uVal11 & 0xffff)])(arg1,arg2);
-    return;
+  mode = Display_GetMode();
+  mode = *(int32_t *)(mode + 4);
+  mode2 = Display_GetMode();
+  mode2 = *(int32_t *)(mode2 + 8);
+  if (*(int32_t *)(group + 0x1b0) == 0) {
+    event = StatusScreen_GetEvent();
+    type = Gun_GetType();
+    (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (type & 0xffff)])(group,message);
+    return 0;
   }
-  fVal1 = (float)iVal8;
-  iVal12 = Sprite_Width(globalData_005be360 + 0x18);
-  fVal2 = fVal1 / (float)iVal12;
-  fVal3 = (float)iVal9;
-  fVal4 = fVal3 * 0.5;
-  fVal5 = fVal1 * 0.5;
-  fVal6 = -fVal2;
-  QVertex_DrawQuad(globalData_005be360 + 0x18,fVal6,fVal6,fVal5,fVal6,fVal6,fVal4,fVal5,fVal4,0x43000000,
+  floatValue1 = (float)mode;
+  intValue12 = Sprite_Width(globalData_005be360 + 0x18);
+  floatValue2 = floatValue1 / (float)intValue12;
+  floatValue3 = (float)mode2;
+  floatValue4 = floatValue3 * 0.5;
+  floatValue5 = floatValue1 * 0.5;
+  floatValue6 = -floatValue2;
+  QVertex_DrawQuad(globalData_005be360 + 0x18,floatValue6,floatValue6,floatValue5,floatValue6,floatValue6,floatValue4,floatValue5,floatValue4,0x43000000,
                    0x43000000,0x43000000,0,0x1000000,0);
-  fVal7 = fVal1 + fVal2;
-  QVertex_DrawQuad(globalData_005be360 + 0x18,fVal7,fVal6,fVal5,fVal6,fVal7,fVal4,fVal5,fVal4,0x43000000,
+  floatValue7 = floatValue1 + floatValue2;
+  QVertex_DrawQuad(globalData_005be360 + 0x18,floatValue7,floatValue6,floatValue5,floatValue6,floatValue7,floatValue4,floatValue5,floatValue4,0x43000000,
                    0x43000000,0x43000000,0,0x1000000,0);
-  fVal2 = fVal3 + fVal2;
-  QVertex_DrawQuad(globalData_005be360 + 0x18,fVal6,fVal2,fVal5,fVal2,fVal6,fVal4,fVal5,fVal4,0x43000000,
+  floatValue2 = floatValue3 + floatValue2;
+  QVertex_DrawQuad(globalData_005be360 + 0x18,floatValue6,floatValue2,floatValue5,floatValue2,floatValue6,floatValue4,floatValue5,floatValue4,0x43000000,
                    0x43000000,0x43000000,0,0x1000000,0);
-  QVertex_DrawQuad(globalData_005be360 + 0x18,fVal7,fVal2,fVal5,fVal2,fVal7,fVal4,fVal5,fVal4,0x43000000,
+  QVertex_DrawQuad(globalData_005be360 + 0x18,floatValue7,floatValue2,floatValue5,floatValue2,floatValue7,floatValue4,floatValue5,floatValue4,0x43000000,
                    0x43000000,0x43000000,0,0x1000000,0);
-  iVal12 = Sprite_Height(globalData_005be364 + 0x18);
-  fVal2 = (float)(iVal9 / 2 - iVal12 / 2);
-  QVertex_DrawQuad(globalData_005be364 + 0x18,0,fVal2,fVal1,fVal2,0,(float)iVal12 + fVal2,fVal1,
-                   (float)iVal12 + fVal2,0x43000000,0x43000000,0x43000000,0,0x1000000,0);
-  iVal9 = Sprite_Width(globalData_005be35c + 0x18);
-  fVal1 = (float)(iVal8 / 2 - iVal9 / 2);
-  QVertex_DrawQuad(globalData_005be35c + 0x18,fVal1,0,(float)iVal9 + fVal1,0,fVal1,fVal3,
-                   (float)iVal9 + fVal1,fVal3,0x43000000,0x43000000,0x43000000,0,0x1000000,0);
-  return;
+  intValue12 = Sprite_Height(globalData_005be364 + 0x18);
+  floatValue2 = (float)(mode2 / 2 - intValue12 / 2);
+  QVertex_DrawQuad(globalData_005be364 + 0x18,0,floatValue2,floatValue1,floatValue2,0,(float)intValue12 + floatValue2,floatValue1,
+                   (float)intValue12 + floatValue2,0x43000000,0x43000000,0x43000000,0,0x1000000,0);
+  mode2 = Sprite_Width(globalData_005be35c + 0x18);
+  floatValue1 = (float)(mode / 2 - mode2 / 2);
+  QVertex_DrawQuad(globalData_005be35c + 0x18,floatValue1,0,(float)mode2 + floatValue1,0,floatValue1,floatValue3,
+                   (float)mode2 + floatValue1,floatValue3,0x43000000,0x43000000,0x43000000,0,0x1000000,0);
+  return 0;
 }

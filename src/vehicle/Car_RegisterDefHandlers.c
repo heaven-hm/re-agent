@@ -17,13 +17,13 @@
 
 uint32_t Car_RegisterDefHandlers(void)
 {
-  uint32_t uVal1;
+  uint32_t parseEvent;
 
-  uVal1 = PhysicsObjType_GetParseEvent(Car_ParseDef);
-  uVal1 = Car_GetType(uVal1);
-  QTask_RemoveEventCallback(uVal1);
-  uVal1 = PhysicsObjType_GetSizeEvent(Car_GetDefSize);
-  uVal1 = Car_GetType(uVal1);
-  QTask_RemoveEventCallback(uVal1);
-  return;
+  parseEvent = PhysicsObjType_GetParseEvent(Car_ParseDef);
+  parseEvent = Car_GetType(parseEvent);
+  TaskType_SetHandler(parseEvent);
+  parseEvent = PhysicsObjType_GetSizeEvent(Car_GetDefSize);
+  parseEvent = Car_GetType(parseEvent);
+  TaskType_SetHandler(parseEvent);
+  return 0;
 }

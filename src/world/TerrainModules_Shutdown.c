@@ -27,5 +27,5 @@ uint32_t TerrainModules_Shutdown(void)
   Debug_Log();
   QCube_FreeTables();
   WorldModules_Shutdown();
-  return;
+  return 0;
 }

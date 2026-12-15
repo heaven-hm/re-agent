@@ -3,7 +3,7 @@
  *
  * Name      : SCameraControl_Delete
  * Module    : scameracontrol
- * Signature : uint32_t SCameraControl_Delete(int32_t arg1)
+ * Signature : uint32_t SCameraControl_Delete(int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "scameracontrol.h"
 
-uint32_t SCameraControl_Delete(int32_t arg1)
+uint32_t SCameraControl_Delete(int32_t count)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
+  uint32_t type;
+  int32_t deactivateEvent;
 
-  uVal1 = Terminal_GetType();
-  (**(CodePointer **)(&globalData_00a976e0 + (uVal1 & 0xffff) * 4))(arg1);
-  iVal2 = Task_GetId(arg1);
-  if (-1 < iVal2) {
-    iVal2 = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[iVal2 * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])(arg1);
+  type = Terminal_GetType();
+  (**(CodePointer **)(&globalData_00a976e0 + (type & 0xffff) * 4))(count);
+  deactivateEvent = Task_GetId(count);
+  if (-1 < deactivateEvent) {
+    deactivateEvent = Level_GetDeactivateEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(count + 0x1c)] != (CodePointer *)0x0) {
+      (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(count + 0x1c)])(count);
     }
   }
-  VarString_Free(arg1 + 0x2a4);
-  return;
+  VarString_Free(count + 0x2a4);
+  return 0;
 }

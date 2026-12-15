@@ -3,7 +3,7 @@
  *
  * Name      : AnimData_Copy
  * Module    : anim
- * Signature : uint32_t AnimData_Copy(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t AnimData_Copy(int32_t task, uint32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "anim.h"
 
-uint32_t AnimData_Copy(int32_t arg1, uint32_t *arg2)
+uint32_t AnimData_Copy(int32_t task, uint32_t * out)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
 
-  arg2 = (uint32_t *)*arg2;
-  *arg2 = *(uint32_t *)(arg1 + 0x20150);
-  uPtr2 = (uint32_t *)(arg1 + 0x6c);
-  uPtr3 = arg2;
-  for (iVal1 = 0x22; uPtr3 = uPtr3 + 1, iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr3 = *uPtr2;
-    uPtr2 = uPtr2 + 1;
+  out = ((uint32_t *)igi_ptr((uintptr_t)(*out)));
+  *out = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x20150))));
+  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)((task + 0x6c))));
+  uintPtr3 = out;
+  for (intValue1 = 0x22; uintPtr3 = uintPtr3 + 1, intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr3 = *uintPtr2;
+    uintPtr2 = uintPtr2 + 1;
   }
-  uPtr3 = (uint32_t *)(arg1 + 0xf4);
-  uPtr2 = arg2 + 0x23;
-  for (iVal1 = 0x8000; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr2 = uPtr2 + 1;
+  uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)((task + 0xf4))));
+  uintPtr2 = out + 0x23;
+  for (intValue1 = 0x8000; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr2 = uintPtr2 + 1;
   }
-  return;
+  return 0;
 }

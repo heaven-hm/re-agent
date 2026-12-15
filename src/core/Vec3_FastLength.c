@@ -3,7 +3,7 @@
  *
  * Name      : Vec3_FastLength
  * Module    : core
- * Signature : long double Vec3_FastLength(float *arg1)
+ * Signature : long double Vec3_FastLength(float * vector)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,59 +15,59 @@
  */
 #include "core.h"
 
-long double Vec3_FastLength(float *arg1)
+long double Vec3_FastLength(float * vector)
 {
-  long double fVal1;
-  long double fVal2;
-  long double fVal3;
-  float local_c;
-  float local_8;
-  float local_4;
+  long double floatValue1;
+  long double floatValue2;
+  long double floatValue3;
+  float localVar_c;
+  float localVar_8;
+  float localVar_4;
 
-  local_c = *arg1;
-  local_8 = arg1[1];
-  local_4 = arg1[2];
-  if (local_c < 0.0) {
-    local_c = -local_c;
+  localVar_c = *vector;
+  localVar_8 = vector[1];
+  localVar_4 = vector[2];
+  if (localVar_c < 0.0) {
+    localVar_c = -localVar_c;
   }
-  if (local_8 < 0.0) {
-    local_8 = -local_8;
+  if (localVar_8 < 0.0) {
+    localVar_8 = -localVar_8;
   }
-  if (local_4 < 0.0) {
-    local_4 = -local_4;
+  if (localVar_4 < 0.0) {
+    localVar_4 = -localVar_4;
   }
-  if ((local_c <= local_8) || (local_c <= local_4)) {
-    if (local_8 <= local_4) {
-      fVal1 = (long double)local_4;
-      if (local_8 < local_c) {
-        fVal2 = (long double)local_c;
-        fVal3 = (long double)local_8;
+  if ((localVar_c <= localVar_8) || (localVar_c <= localVar_4)) {
+    if (localVar_8 <= localVar_4) {
+      floatValue1 = (long double)localVar_4;
+      if (localVar_8 < localVar_c) {
+        floatValue2 = (long double)localVar_c;
+        floatValue3 = (long double)localVar_8;
         goto label_004b2b18;
       }
-      local_4 = local_8;
+      localVar_4 = localVar_8;
     }
     else {
-      fVal1 = (long double)local_8;
-      if (local_4 < local_c) {
-        fVal2 = (long double)local_c;
-        fVal3 = (long double)local_4;
+      floatValue1 = (long double)localVar_8;
+      if (localVar_4 < localVar_c) {
+        floatValue2 = (long double)localVar_c;
+        floatValue3 = (long double)localVar_4;
         goto label_004b2b18;
       }
     }
-    fVal2 = (long double)local_4;
-    fVal3 = (long double)local_c;
+    floatValue2 = (long double)localVar_4;
+    floatValue3 = (long double)localVar_c;
   }
   else {
-    fVal1 = (long double)local_c;
-    if (local_8 <= local_4) {
-      fVal2 = (long double)local_4;
-      fVal3 = (long double)local_8;
+    floatValue1 = (long double)localVar_c;
+    if (localVar_8 <= localVar_4) {
+      floatValue2 = (long double)localVar_4;
+      floatValue3 = (long double)localVar_8;
     }
     else {
-      fVal2 = (long double)local_8;
-      fVal3 = (long double)local_4;
+      floatValue2 = (long double)localVar_8;
+      floatValue3 = (long double)localVar_4;
     }
   }
 label_004b2b18:
-  return fVal2 * (long double)0.41421357 + fVal3 * (long double)0.31783724 + fVal1;
+  return floatValue2 * (long double)0.41421357 + floatValue3 * (long double)0.31783724 + floatValue1;
 }

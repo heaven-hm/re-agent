@@ -17,6 +17,6 @@
 
 uint32_t Controller_Init(void)
 {
-  globalData_00a7b254 = QTask_UnableToAllocateEven(0);
-  return;
+  globalData_00a7b254 = TaskEvent_Alloc(0);
+  return 0;
 }

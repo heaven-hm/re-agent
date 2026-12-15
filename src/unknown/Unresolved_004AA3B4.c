@@ -17,20 +17,20 @@
 
 uint32_t Unresolved_004AA3B4(void)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
-  uPtr2 = &globalData_00c32320;
-  for (iVal1 = 0x40; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 1;
+  uintPtr2 = &globalData_00c32320;
+  for (intValue1 = 0x40; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 1;
   }
-  *(uint8_t *)uPtr2 = 0;
+  *(uint8_t *)uintPtr2 = 0;
   globalData_00c32200 = 0;
   globalData_00c3221c = 0;
   globalData_00c32424 = 0;
   globalData_00c32210 = 0;
   globalData_00c32214 = 0;
   globalData_00c32218 = 0;
-  return;
+  return 0;
 }

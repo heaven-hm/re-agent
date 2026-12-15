@@ -3,7 +3,7 @@
  *
  * Name      : HumanState_Enter13
  * Module    : human
- * Signature : uint32_t HumanState_Enter13(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanState_Enter13(int32_t param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.6, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "human.h"
 
-uint32_t HumanState_Enter13(int32_t arg1, int32_t arg2)
+uint32_t HumanState_Enter13(int32_t param1, int32_t param2)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  long double fVal3;
-  long double fVal4;
+  int32_t intValue1;
+  int32_t intValue2;
+  long double phase;
+  long double length;
 
-  iVal1 = arg2 + 0x68;
-  *(uint8_t *)(arg2 + 0x33d) = 0;
-  fVal3 = (long double)Anim_GetPhase(iVal1,0);
-  Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0x3e4ccccd);
-  iVal2 = *(int32_t *)(arg1 + 0xc);
-  if (((iVal2 == 5) || (iVal2 == 0xc)) || (iVal2 == 0x18)) {
-    fVal4 = (long double)Anim_GetLength(iVal1,0);
-    Anim_SetTime(iVal1,0,(float)(fVal4 * (long double)(float)fVal3));
+  intValue1 = param2 + 0x68;
+  *(uint8_t *)(param2 + 0x33d) = 0;
+  phase = (long double)Anim_GetPhase(intValue1,0);
+  Human_PlayAnimSlot(param2,*(uint32_t *)(param1 + 0x10),0x3e4ccccd);
+  intValue2 = *(int32_t *)(param1 + 0xc);
+  if (((intValue2 == 5) || (intValue2 == 0xc)) || (intValue2 == 0x18)) {
+    length = (long double)Anim_GetLength(intValue1,0);
+    Anim_SetTime(intValue1,0,(float)(length * (long double)(float)phase));
   }
-  HumanPlayer_RequestWeaponAnim(arg2,2);
-  *(CodePointer **)(arg1 + 0x14) = HumanState_Update13;
-  return;
+  HumanPlayer_RequestWeaponAnim(param2,2);
+  *(CodePointer **)(param1 + 0x14) = HumanState_Update13;
+  return 0;
 }

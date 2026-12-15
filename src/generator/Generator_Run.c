@@ -3,7 +3,7 @@
  *
  * Name      : Generator_Run
  * Module    : generator
- * Signature : uint32_t Generator_Run(int32_t arg1)
+ * Signature : uint32_t Generator_Run(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,61 +15,61 @@
  */
 #include "generator.h"
 
-uint32_t Generator_Run(int32_t arg1)
+uint32_t Generator_Run(int32_t group)
 {
-  char cVal1;
-  char cVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  long double fVal5;
-  uint32_t stackU_8;
+  char charValue1;
+  char expr;
+  uint32_t type;
+  int32_t intValue4;
+  long double floatValue5;
+  uint32_t stackUint_8;
 
-  cVal1 = *(char *)(arg1 + 0x23c);
-  uVal3 = ExplodeObject_GetType();
-  (**(CodePointer **)(&globalData_00a970e0 + (uVal3 & 0xffff) * 4))(arg1);
-  if (*(char *)(arg1 + 400) == '\0') {
-    cVal2 = VarString_HasExpr(arg1 + 0x240);
-    if (cVal2 != '\0') {
-      fVal5 = (long double)VarString_EvalReal(arg1 + 0x240,arg1);
-      igi_store_subpiece8((void *)&((__typeof__((const void *)&(stackU_8))){(const void *)&(stackU_8)}), 0, (uint8_t)(int64_t)ROUND(fVal5));
-      *(uint8_t *)(arg1 + 0x23c) = (uint8_t)stackU_8;
+  charValue1 = *(char *)(group + 0x23c);
+  type = ExplodeObject_GetType();
+  (**(CodePointer **)(&globalData_00a970e0 + (type & 0xffff) * 4))(group);
+  if (*(char *)(group + 400) == '\0') {
+    expr = VarString_HasExpr(group + 0x240);
+    if (expr != '\0') {
+      floatValue5 = (long double)VarString_EvalReal(group + 0x240,group);
+      igi_store_subpiece8((void *)&((__typeof__((const void *)&(stackUint_8))){(const void *)&(stackUint_8)}), 0, (uint8_t)(int64_t)ROUND(floatValue5));
+      *(uint8_t *)(group + 0x23c) = (uint8_t)stackUint_8;
     }
   }
   else {
-    *(uint8_t *)(arg1 + 0x23c) = 0;
+    *(uint8_t *)(group + 0x23c) = 0;
   }
-  if (*(char *)(arg1 + 0x2b4) != '\0') {
-    if ((*(char *)(arg1 + 0x23c) == '\0') && (*(int32_t *)(arg1 + 0x2b8) == -1)) {
-      stackU_8 = (uint32_t)(int64_t)ROUND(*(float *)(arg1 + 0x2b0) * 30.0);
-      *(uint32_t *)(arg1 + 0x2b8) = stackU_8;
+  if (*(char *)(group + 0x2b4) != '\0') {
+    if ((*(char *)(group + 0x23c) == '\0') && (*(int32_t *)(group + 0x2b8) == -1)) {
+      stackUint_8 = (uint32_t)(int64_t)ROUND(*(float *)(group + 0x2b0) * 30.0);
+      *(uint32_t *)(group + 0x2b8) = stackUint_8;
     }
-    if (*(int32_t *)(arg1 + 0x2b8) < 1) {
-      *(uint8_t *)(arg1 + 0x23c) = 1;
+    if (*(int32_t *)(group + 0x2b8) < 1) {
+      *(uint8_t *)(group + 0x23c) = 1;
     }
     else {
-      *(int32_t *)(arg1 + 0x2b8) = *(int32_t *)(arg1 + 0x2b8) + -1;
+      *(int32_t *)(group + 0x2b8) = *(int32_t *)(group + 0x2b8) + -1;
     }
   }
-  iVal4 = *(int32_t *)(arg1 + 0x238);
-  if (*(char *)(arg1 + 0x23c) == '\0') {
-    if (iVal4 != 0) {
-      Sound_Stop(iVal4);
-      *(uint32_t *)(arg1 + 0x238) = 0;
+  intValue4 = *(int32_t *)(group + 0x238);
+  if (*(char *)(group + 0x23c) == '\0') {
+    if (intValue4 != 0) {
+      Sound_Stop(intValue4);
+      *(uint32_t *)(group + 0x238) = 0;
     }
-    if (cVal1 != '\0') {
-      iVal4 = Sound_Play(arg1,arg1 + 0x2a0);
-      if (iVal4 != 0) {
-        Sound_SetPos(iVal4,arg1 + 0x20);
+    if (charValue1 != '\0') {
+      intValue4 = Sound_Play(group,group + 0x2a0);
+      if (intValue4 != 0) {
+        Sound_SetPos(intValue4,group + 0x20);
       }
     }
   }
-  else if ((iVal4 == 0) && (*(char *)(arg1 + 0x290) != '\0')) {
-    iVal4 = Sound_Play(arg1,arg1 + 0x290);
-    *(int32_t *)(arg1 + 0x238) = iVal4;
-    if (iVal4 != 0) {
-      Sound_SetPos(iVal4,arg1 + 0x20);
-      return;
+  else if ((intValue4 == 0) && (*(char *)(group + 0x290) != '\0')) {
+    intValue4 = Sound_Play(group,group + 0x290);
+    *(int32_t *)(group + 0x238) = intValue4;
+    if (intValue4 != 0) {
+      Sound_SetPos(intValue4,group + 0x20);
+      return 0;
     }
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : QvmAsm_OpBranch
  * Module    : qtask
- * Signature : uint32_t QvmAsm_OpBranch(uint32_t *arg1, int32_t *arg2, uint32_t arg3)
+ * Signature : uint32_t QvmAsm_OpBranch(uint32_t * size, int32_t * valueA, uint32_t opcode)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,39 +15,39 @@
  */
 #include "qtask.h"
 
-uint32_t QvmAsm_OpBranch(uint32_t *arg1, int32_t *arg2, uint32_t arg3)
+uint32_t QvmAsm_OpBranch(uint32_t * size, int32_t * valueA, uint32_t opcode)
 {
-  int32_t iVal1;
-  uint8_t stackU_2cd;
-  int32_t stackI_2cc;
-  uint8_t stackArr_2c8 [8];
-  uint8_t stackU_2c0;
-  uint8_t stackArr_2bf [699];
-  int32_t stackI_4;
+  int32_t intValue1;
+  uint8_t stackUint_2cd;
+  int32_t stackInt_2cc;
+  uint8_t stackBytes_2c8 [8];
+  uint8_t stackUint_2c0;
+  uint8_t stackBytes_2bf [699];
+  int32_t stackInt_4;
 
-  iVal1 = Asm_NextToken(stackArr_2c8,arg2[6]);
-  if ((iVal1 == 0) || ((stackI_4 != 9 && (stackI_4 != 0xc)))) {
-    arg2[1] = 1;
-    return;
+  intValue1 = Asm_NextToken(stackBytes_2c8,valueA[6]);
+  if ((intValue1 == 0) || ((stackInt_4 != 9 && (stackInt_4 != 0xc)))) {
+    valueA[1] = 1;
+    return 0;
   }
-  stackU_2cd = arg3;
-  stackI_2cc = 0;
-  if (stackI_4 == 9) {
-    iVal1 = Asm_AddLabelRef(arg2,&stackU_2c0);
-    if (iVal1 == 0) {
-      arg2[1] = 1;
+  stackUint_2cd = opcode;
+  stackInt_2cc = 0;
+  if (stackInt_4 == 9) {
+    intValue1 = Asm_AddLabelRef(valueA,&stackUint_2c0);
+    if (intValue1 == 0) {
+      valueA[1] = 1;
     }
     else {
-      *(int32_t *)(iVal1 + 8) = *arg2 + 1;
-      *(int32_t *)(iVal1 + 0xc) = *arg2 + 5;
+      *(int32_t *)(intValue1 + 8) = *valueA + 1;
+      *(int32_t *)(intValue1 + 0xc) = *valueA + 5;
     }
   }
   else {
-    stackI_2cc = QvmAsm_ParseHex(stackArr_2bf);
-    stackI_2cc = stackI_2cc + (-5 - *arg2);
+    stackInt_2cc = QvmAsm_ParseHex(stackBytes_2bf);
+    stackInt_2cc = stackInt_2cc + (-5 - *valueA);
   }
-  *arg1 = 5;
-  File_Write(arg2[4],&stackU_2cd,1);
-  File_Write(arg2[4],&stackI_2cc,4);
-  return;
+  *size = 5;
+  File_Write(valueA[4],&stackUint_2cd,1);
+  File_Write(valueA[4],&stackInt_2cc,4);
+  return 0;
 }

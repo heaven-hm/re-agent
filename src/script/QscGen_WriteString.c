@@ -3,7 +3,7 @@
  *
  * Name      : QscGen_WriteString
  * Module    : script
- * Signature : uint32_t QscGen_WriteString(uint32_t arg1, char *arg2)
+ * Signature : uint32_t QscGen_WriteString(uint32_t filePtr, char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,38 +15,38 @@
  */
 #include "script.h"
 
-uint32_t QscGen_WriteString(uint32_t arg1, char *arg2)
+uint32_t QscGen_WriteString(uint32_t filePtr, char * text)
 {
-  char * cPtr1;
-  uint32_t uVal2;
+  char * charPtr1;
+  uint32_t uintValue2;
 
-  File_Write(arg1,&globalData_00547a5c,1);
-  if (*arg2 != '\0') {
+  File_Write(filePtr,&globalData_00547a5c,1);
+  if (*text != '\0') {
     do {
-      switch(*arg2) {
+      switch(*text) {
       case '\t':
       case '\n':
       case '\r':
-        uVal2 = 2;
-        cPtr1 = &globalData_00547a58;
+        uintValue2 = 2;
+        charPtr1 = &globalData_00547a58;
         break;
       default:
-        uVal2 = 1;
-        cPtr1 = arg2;
+        uintValue2 = 1;
+        charPtr1 = text;
         break;
       case '\"':
-        uVal2 = 2;
-        cPtr1 = &globalData_00547a54;
+        uintValue2 = 2;
+        charPtr1 = &globalData_00547a54;
         break;
       case '\\':
-        uVal2 = 2;
-        cPtr1 = &globalData_00547a50;
+        uintValue2 = 2;
+        charPtr1 = &globalData_00547a50;
       }
-      File_Write(arg1,cPtr1,uVal2);
-      cPtr1 = arg2 + 1;
-      arg2 = arg2 + 1;
-    } while (*cPtr1 != '\0');
+      File_Write(filePtr,charPtr1,uintValue2);
+      charPtr1 = text + 1;
+      text = text + 1;
+    } while (*charPtr1 != '\0');
   }
-  File_Write(arg1,&globalData_00547a5c,1);
-  return;
+  File_Write(filePtr,&globalData_00547a5c,1);
+  return 0;
 }

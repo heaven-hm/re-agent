@@ -3,9 +3,9 @@
  *
  * Name      : Level_ClearTaskIdTree
  * Module    : core
- * Signature : uint32_t Level_ClearTaskIdTree(int32_t arg1)
+ * Signature : uint32_t Level_ClearTaskIdTree(int32_t task)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,28 +15,28 @@
  */
 #include "core.h"
 
-uint32_t Level_ClearTaskIdTree(int32_t arg1)
+uint32_t Level_ClearTaskIdTree(int32_t task)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
 
-  iVal1 = Task_GetId(arg1);
-  if (-1 < iVal1) {
-    Level_ClearTaskId(iVal1);
+  intValue1 = Task_GetId(task);
+  if (-1 < intValue1) {
+    Level_ClearTaskId(intValue1);
   }
-  ptrVal2 = *(int32_t **)(arg1 + 8);
+  ptrVal2 = *((int32_t **)igi_ptr((uintptr_t)((task + 8))));
   if ((*ptrVal2 != 0) && (ptrVal2 != (int32_t *)0x0)) {
     while( true ) {
       ((uint32_t (*)())Level_ClearTaskIdTree)(ptrVal2);
-      ptrVal2 = (int32_t *)*ptrVal2;
+      ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(*ptrVal2)));
       if (ptrVal2 == (int32_t *)0x0) break;
       if (*ptrVal2 == 0) {
-        return;
+        return 0;
       }
       if (ptrVal2 == (int32_t *)0x0) {
-        return;
+        return 0;
       }
     }
   }
-  return;
+  return 0;
 }

@@ -90,5 +90,5 @@ uint32_t TaskTypes_Close(void)
   CamTask_Shutdown();
   Particle2D_Close();
   Engine_Shutdown();
-  return;
+  return 0;
 }

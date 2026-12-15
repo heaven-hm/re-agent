@@ -3,7 +3,7 @@
  *
  * Name      : SoldierRPG_DieUpdate
  * Module    : human
- * Signature : uint32_t SoldierRPG_DieUpdate(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t SoldierRPG_DieUpdate(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "human.h"
 
-uint32_t SoldierRPG_DieUpdate(int32_t arg1, int32_t arg2)
+uint32_t SoldierRPG_DieUpdate(int32_t stateMachine, int32_t human)
 {
-  *(double *)(arg2 + 0x20) = *(double *)(arg2 + 0xd28) + *(double *)(arg2 + 0x20);
-  *(double *)(arg2 + 0x28) = *(double *)(arg2 + 0xd30) + *(double *)(arg2 + 0x28);
-  *(double *)(arg2 + 0x30) = *(double *)(arg2 + 0xd38) + *(double *)(arg2 + 0x30);
-  if ((*(uint8_t *)(arg1 + 8) & 1) != 0) {
-    *(CodePointer **)(arg1 + 0x14) = Human_DeadRun;
+  *(double *)(human + 0x20) = *(double *)(human + 0xd28) + *(double *)(human + 0x20);
+  *(double *)(human + 0x28) = *(double *)(human + 0xd30) + *(double *)(human + 0x28);
+  *(double *)(human + 0x30) = *(double *)(human + 0xd38) + *(double *)(human + 0x30);
+  if ((*(uint8_t *)(stateMachine + 8) & 1) != 0) {
+    *(CodePointer **)(stateMachine + 0x14) = Human_DeadRun;
   }
-  return;
+  return 0;
 }

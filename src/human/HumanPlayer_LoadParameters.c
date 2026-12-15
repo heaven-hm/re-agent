@@ -17,13 +17,13 @@
 
 uint32_t HumanPlayer_LoadParameters(void)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = Script_Load(string_LOCAL_humanplayer_humanplayer_qs_00539188);
-  if (iVal1 != 0) {
-    Script_Run(iVal1);
-    Script_Free(iVal1);
-    return;
+  intValue1 = Script_Load(string_LOCAL_humanplayer_humanplayer_qs_00539188);
+  if (intValue1 != 0) {
+    Script_Run(intValue1);
+    Script_Free(intValue1);
+    return 0;
   }
   Error_Show(string_HumanPlayer_LoadParameters_Coul_00539150,string_LOCAL_humanplayer_humanplayer_qs_00539188
             );

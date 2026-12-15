@@ -3,7 +3,7 @@
  *
  * Name      : AIGraph_ReadRouteTable
  * Module    : ai
- * Signature : uint32_t AIGraph_ReadRouteTable(int32_t arg1)
+ * Signature : uint32_t AIGraph_ReadRouteTable(int32_t vector)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "ai.h"
 
-uint32_t AIGraph_ReadRouteTable(int32_t arg1)
+uint32_t AIGraph_ReadRouteTable(int32_t vector)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = *(int32_t *)(arg1 + 4);
-  AIGraph_AllocRoutes(iVal1);
-  if (*(int32_t *)(iVal1 + 0xb8) != 0) {
+  intValue1 = *(int32_t *)(vector + 4);
+  AIGraph_AllocRoutes(intValue1);
+  if (*(int32_t *)(intValue1 + 0xb8) != 0) {
     GraphStream_ReadValue
-              (arg1,*(int32_t *)(iVal1 + 0xb8),*(int32_t *)(iVal1 + 0x58) * *(int32_t *)(iVal1 + 0x58) * 8);
+              (vector,*(int32_t *)(intValue1 + 0xb8),*(int32_t *)(intValue1 + 0x58) * *(int32_t *)(intValue1 + 0x58) * 8);
   }
-  return;
+  return 0;
 }

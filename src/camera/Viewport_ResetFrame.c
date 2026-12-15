@@ -18,5 +18,5 @@
 uint32_t Viewport_ResetFrame(void)
 {
   globalData_00a5ec6c = 0;
-  return;
+  return 0;
 }

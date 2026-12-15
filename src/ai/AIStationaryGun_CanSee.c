@@ -3,7 +3,7 @@
  *
  * Name      : AIStationaryGun_CanSee
  * Module    : ai
- * Signature : uint32_t AIStationaryGun_CanSee(int32_t arg1, uint8_t *arg2)
+ * Signature : uint32_t AIStationaryGun_CanSee(int32_t group, uint8_t * quat)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "ai.h"
 
-uint32_t AIStationaryGun_CanSee(int32_t arg1, uint8_t *arg2)
+uint32_t AIStationaryGun_CanSee(int32_t group, uint8_t * quat)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = *(int32_t *)(arg2 + 8);
-  if ((((iVal1 == arg1) || (iVal1 == *(int32_t *)(arg1 + 0x14))) ||
-      (*(int32_t *)(arg2 + 0xc) == arg1)) ||
-     ((*(int32_t *)(arg2 + 0xc) == *(int32_t *)(arg1 + 0x14) || (iVal1 == *(int32_t *)(arg1 + 0x130))))
+  intValue1 = *(int32_t *)(quat + 8);
+  if ((((intValue1 == group) || (intValue1 == *(int32_t *)(group + 0x14))) ||
+      (*(int32_t *)(quat + 0xc) == group)) ||
+     ((*(int32_t *)(quat + 0xc) == *(int32_t *)(group + 0x14) || (intValue1 == *(int32_t *)(group + 0x130))))
      ) {
-    *arg2 = 0;
-    return;
+    *quat = 0;
+    return 0;
   }
-  *arg2 = 1;
-  return;
+  *quat = 1;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Model_GetPoint
  * Module    : model
- * Signature : uint32_t Model_GetPoint(uint32_t *arg1, int32_t arg2, int32_t arg3)
+ * Signature : uint32_t Model_GetPoint(uint32_t * out, int32_t task, int32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "model.h"
 
-uint32_t Model_GetPoint(uint32_t *arg1, int32_t arg2, int32_t arg3)
+uint32_t Model_GetPoint(uint32_t * out, int32_t task, int32_t index)
 {
-  char cVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
+  char charValue1;
+  uint32_t type;
+  int32_t vertexCount;
 
-  uVal2 = RigidDynCubeObj_GetType();
-  cVal1 = TaskType_IsA(*(uint16_t *)(arg2 + 0x1c),uVal2);
-  if (cVal1 == '\0') {
-    uVal2 = BoneDynCubeObj_GetType();
-    cVal1 = TaskType_IsA(*(uint16_t *)(arg2 + 0x1c),uVal2);
-    if ((cVal1 != '\0') && (*(uint32_t **)(arg2 + 0x74) != (uint32_t *)0x0)) {
-      iVal3 = ModelLod_GetVertexCount(**(uint32_t **)(arg2 + 0x74));
-      if (arg3 < iVal3) {
-        Mesh3D_GetBoneWorldVertex(arg1,arg2,arg3);
-        return;
+  type = RigidDynCubeObj_GetType();
+  charValue1 = TaskType_IsA(*(uint16_t *)(task + 0x1c),type);
+  if (charValue1 == '\0') {
+    type = BoneDynCubeObj_GetType();
+    charValue1 = TaskType_IsA(*(uint16_t *)(task + 0x1c),type);
+    if ((charValue1 != '\0') && (*(uint32_t **)(task + 0x74) != (uint32_t *)0x0)) {
+      vertexCount = ModelLod_GetVertexCount(**(uint32_t **)(task + 0x74));
+      if (index < vertexCount) {
+        Mesh3D_GetBoneWorldVertex(out,task,index);
+        return 0;
       }
     }
   }
-  else if (*(uint32_t **)(arg2 + 0x6c) != (uint32_t *)0x0) {
-    iVal3 = ModelLod_GetVertexCount(**(uint32_t **)(arg2 + 0x6c));
-    if (arg3 < iVal3) {
-      Mesh3D_GetWorldVertex(arg1,arg2,arg3);
-      return;
+  else if (*(uint32_t **)(task + 0x6c) != (uint32_t *)0x0) {
+    vertexCount = ModelLod_GetVertexCount(**(uint32_t **)(task + 0x6c));
+    if (index < vertexCount) {
+      Mesh3D_GetWorldVertex(out,task,index);
+      return 0;
     }
   }
-  *arg1 = 0;
-  arg1[2] = 0;
-  arg1[4] = 0;
-  arg1[1] = 0;
-  arg1[3] = 0;
-  arg1[5] = 0;
-  return;
+  *out = 0;
+  out[2] = 0;
+  out[4] = 0;
+  out[1] = 0;
+  out[3] = 0;
+  out[5] = 0;
+  return 0;
 }

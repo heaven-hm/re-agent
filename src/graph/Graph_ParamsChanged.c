@@ -3,7 +3,7 @@
  *
  * Name      : Graph_ParamsChanged
  * Module    : graph
- * Signature : uint32_t Graph_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t Graph_ParamsChanged(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "graph.h"
 
-uint32_t Graph_ParamsChanged(int32_t arg1)
+uint32_t Graph_ParamsChanged(int32_t group)
 {
-  uint16_t uVal1;
-  char cVal2;
-  uint32_t uVal3;
-  uint8_t local_18 [24];
+  uint16_t uintValue1;
+  char charValue2;
+  uint32_t type;
+  uint8_t localVar_18 [24];
 
-  uVal1 = *(uint16_t *)(*(int32_t *)(arg1 + 0x14) + 0x1c);
-  uVal3 = RigidDynCubeObj_GetType();
-  cVal2 = TaskType_IsA(uVal1,uVal3);
-  if (cVal2 == '\0') {
-    if (*(char *)(arg1 + 100) == '\0') goto label_004f91e1;
-    Graph_GetWorldPos(local_18,arg1);
-    *(uint8_t *)(arg1 + 100) = 0;
+  uintValue1 = *(uint16_t *)(*(int32_t *)(group + 0x14) + 0x1c);
+  type = RigidDynCubeObj_GetType();
+  charValue2 = TaskType_IsA(uintValue1,type);
+  if (charValue2 == '\0') {
+    if (*(char *)(group + 100) == '\0') goto label_004f91e1;
+    Graph_GetWorldPos(localVar_18,group);
+    *(uint8_t *)(group + 100) = 0;
   }
   else {
-    if (*(char *)(arg1 + 100) != '\0') goto label_004f91e1;
-    Graph_GetWorldPos(local_18,arg1);
-    *(uint8_t *)(arg1 + 100) = 1;
+    if (*(char *)(group + 100) != '\0') goto label_004f91e1;
+    Graph_GetWorldPos(localVar_18,group);
+    *(uint8_t *)(group + 100) = 1;
   }
-  Graph_SetWorldPos(arg1,local_18);
+  Graph_SetWorldPos(group,localVar_18);
 label_004f91e1:
-  uVal3 = Task_GetId(arg1);
-  *(uint32_t *)(arg1 + 0x50) = uVal3;
-  return;
+  type = Task_GetId(group);
+  *(uint32_t *)(group + 0x50) = type;
+  return 0;
 }

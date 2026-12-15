@@ -3,7 +3,7 @@
  *
  * Name      : Switch_RemoveSymbols
  * Module    : world
- * Signature : uint32_t Switch_RemoveSymbols(int32_t arg1)
+ * Signature : uint32_t Switch_RemoveSymbols(int32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "world.h"
 
-uint32_t Switch_RemoveSymbols(int32_t arg1)
+uint32_t Switch_RemoveSymbols(int32_t text)
 {
-  uint8_t stackArr_c0 [64];
-  uint8_t stackArr_80 [128];
+  uint8_t stackBytes_c0 [64];
+  uint8_t stackBytes_80 [128];
 
-  if (*(char *)(arg1 + 0x1cc) != '\0') {
-    Task_GetName(stackArr_c0,arg1);
-    *(uint8_t *)(arg1 + 0x1cc) = 0;
-    Game_DataSymbolLoad(stackArr_80,string_s_isOn_0053b68c,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_isDestroyed_0053c2c0,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_isPressed_0053c724,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_isLastOn_0053c734,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_isLastDestroyed_0053c6fc,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_isLastPressed_0053c710,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    *(uint8_t *)(arg1 + 0x1cc) = 0;
+  if (*(char *)(text + 0x1cc) != '\0') {
+    Task_GetName(stackBytes_c0,text);
+    *(uint8_t *)(text + 0x1cc) = 0;
+    Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isDestroyed_0053c2c0,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isPressed_0053c724,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isLastOn_0053c734,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isLastDestroyed_0053c6fc,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isLastPressed_0053c710,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    *(uint8_t *)(text + 0x1cc) = 0;
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ComputerHilight_Changed
  * Module    : menu
- * Signature : uint32_t ComputerHilight_Changed(int32_t arg1)
+ * Signature : uint32_t ComputerHilight_Changed(int32_t handle)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,58 +15,58 @@
  */
 #include "menu.h"
 
-uint32_t ComputerHilight_Changed(int32_t arg1)
+uint32_t ComputerHilight_Changed(int32_t handle)
 {
-  uint8_t bVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint8_t * bPtr4;
-  int32_t iVal5;
-  uint8_t * bPtr6;
-  int32_t iVal7;
-  bool bVal8;
+  uint8_t byteValue1;
+  int32_t get;
+  uint32_t uintValue3;
+  uint8_t * bytePtr4;
+  int32_t intValue5;
+  uint8_t * bytePtr6;
+  int32_t get2;
+  bool byteValue8;
 
-  ComputerHilight_ParseIds(arg1);
-  iVal5 = 0;
-  *(uint32_t *)(arg1 + 0x290) = 0;
-  if (*(int32_t *)(arg1 + 0x88) != 0) {
-    iVal7 = 0x4b0;
+  ComputerHilight_ParseIds(handle);
+  intValue5 = 0;
+  *(uint32_t *)(handle + 0x290) = 0;
+  if (*(int32_t *)(handle + 0x88) != 0) {
+    get2 = 0x4b0;
     do {
-      iVal2 = ComputerRes_Get();
-      bPtr6 = *(uint8_t **)(iVal2 + iVal7);
-      bPtr4 = *(uint8_t **)(arg1 + 0x88);
+      get = ComputerRes_Get();
+      bytePtr6 = *(uint8_t **)(get + get2);
+      bytePtr4 = *(uint8_t **)(handle + 0x88);
       do {
-        bVal1 = *bPtr4;
-        bVal8 = bVal1 < *bPtr6;
-        if (bVal1 != *bPtr6) {
+        byteValue1 = *bytePtr4;
+        byteValue8 = byteValue1 < *bytePtr6;
+        if (byteValue1 != *bytePtr6) {
 label_0046861a:
-          iVal2 = (1 - (uint32_t)bVal8) - (uint32_t)(bVal8 != 0);
+          get = (1 - (uint32_t)byteValue8) - (uint32_t)(byteValue8 != 0);
           goto label_0046861f;
         }
-        if (bVal1 == 0) break;
-        bVal1 = bPtr4[1];
-        bVal8 = bVal1 < bPtr6[1];
-        if (bVal1 != bPtr6[1]) goto label_0046861a;
-        bPtr4 = bPtr4 + 2;
-        bPtr6 = bPtr6 + 2;
-      } while (bVal1 != 0);
-      iVal2 = 0;
+        if (byteValue1 == 0) break;
+        byteValue1 = bytePtr4[1];
+        byteValue8 = byteValue1 < bytePtr6[1];
+        if (byteValue1 != bytePtr6[1]) goto label_0046861a;
+        bytePtr4 = bytePtr4 + 2;
+        bytePtr6 = bytePtr6 + 2;
+      } while (byteValue1 != 0);
+      get = 0;
 label_0046861f:
-      if (iVal2 == 0) {
-        iVal7 = ComputerRes_Get();
-        *(int32_t *)(arg1 + 0x290) = iVal7 + (iVal5 * 3 + 0x5d) * 8;
+      if (get == 0) {
+        get2 = ComputerRes_Get();
+        *(int32_t *)(handle + 0x290) = get2 + (intValue5 * 3 + 0x5d) * 8;
         break;
       }
-      iVal7 = iVal7 + 4;
-      iVal5 = iVal5 + 1;
-    } while (iVal7 < 0x4fc);
+      get2 = get2 + 4;
+      intValue5 = intValue5 + 1;
+    } while (get2 < 0x4fc);
   }
   Mem_PushMode(1);
-  uVal3 = Script_EvalExpr(arg1 + 0x294);
-  *(uint32_t *)(arg1 + 0x2b4) = uVal3;
-  uVal3 = Script_EvalExpr(arg1 + 0x2b8);
-  *(uint32_t *)(arg1 + 0x2d8) = uVal3;
+  uintValue3 = Script_EvalExpr(handle + 0x294);
+  *(uint32_t *)(handle + 0x2b4) = uintValue3;
+  uintValue3 = Script_EvalExpr(handle + 0x2b8);
+  *(uint32_t *)(handle + 0x2d8) = uintValue3;
   Mem_PopMode();
-  VarString_Bind(arg1 + 0x38,arg1);
-  return;
+  VarString_Bind(handle + 0x38,handle);
+  return 0;
 }

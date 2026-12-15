@@ -23,5 +23,5 @@ uint32_t Unresolved_004A537B(void)
   globalPointer_Unresolved_004AD0A5_0054405c = Unresolved_004A71D0;
   globalPointer_Unresolved_004AD0A5_00544060 = Unresolved_004A7278;
   globalPointer_Unresolved_004AD0A5_00544064 = Unresolved_004A7595;
-  return;
+  return 0;
 }

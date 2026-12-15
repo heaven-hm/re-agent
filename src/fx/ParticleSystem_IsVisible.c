@@ -3,7 +3,7 @@
  *
  * Name      : ParticleSystem_IsVisible
  * Module    : fx
- * Signature : uint32_t ParticleSystem_IsVisible(double *arg1, double arg2)
+ * Signature : uint32_t ParticleSystem_IsVisible(double * param, double radius)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "fx.h"
 
-uint32_t ParticleSystem_IsVisible(double *arg1, double arg2)
+uint32_t ParticleSystem_IsVisible(double * param, double radius)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  long double fVal4;
-  long double fVal5;
-  long double fVal6;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  long double floatValue4;
+  long double floatValue5;
+  long double floatValue6;
 
-  fVal4 = (long double)*arg1 - (long double)_globalData_00bcab08;
-  fVal5 = (long double)(arg1[1] - _globalData_00bcab10);
-  fVal6 = (long double)(arg1[2] - _globalData_00bcab18);
-  fVal1 = (float)((long double)globalData_00bcaae0 * fVal4 +
-                 (long double)globalData_00bcaae4 * fVal5 + (long double)_globalData_00bcaae8 * fVal6);
-  fVal2 = (float)((long double)_globalData_00bcaaec * fVal4 +
-                 (long double)_globalData_00bcaaf0 * fVal5 + (long double)_globalData_00bcaaf4 * fVal6);
-  if (fVal1 < 0.0) {
-    fVal1 = -fVal1;
+  floatValue4 = (long double)*param - (long double)_globalData_00bcab08;
+  floatValue5 = (long double)(param[1] - _globalData_00bcab10);
+  floatValue6 = (long double)(param[2] - _globalData_00bcab18);
+  floatValue1 = (float)((long double)globalData_00bcaae0 * floatValue4 +
+                 (long double)globalData_00bcaae4 * floatValue5 + (long double)_globalData_00bcaae8 * floatValue6);
+  floatValue2 = (float)((long double)_globalData_00bcaaec * floatValue4 +
+                 (long double)_globalData_00bcaaf0 * floatValue5 + (long double)_globalData_00bcaaf4 * floatValue6);
+  if (floatValue1 < 0.0) {
+    floatValue1 = -floatValue1;
   }
-  if (fVal2 < 0.0) {
-    fVal2 = -fVal2;
+  if (floatValue2 < 0.0) {
+    floatValue2 = -floatValue2;
   }
-  fVal3 = (float)((long double)globalData_00bcaaf8 * fVal4 +
-                 (long double)globalData_00bcaafc * fVal5 + (long double)globalData_00bcab00 * fVal6) + arg2;
-  if (fVal3 < 0.0) {
+  floatValue3 = (float)((long double)globalData_00bcaaf8 * floatValue4 +
+                 (long double)globalData_00bcaafc * floatValue5 + (long double)globalData_00bcab00 * floatValue6) + radius;
+  if (floatValue3 < 0.0) {
     return 0;
   }
-  if ((0.0 <= fVal1 - arg2) && (globalData_00bcab20 * fVal3 < fVal1 - arg2)) {
+  if ((0.0 <= floatValue1 - radius) && (globalData_00bcab20 * floatValue3 < floatValue1 - radius)) {
     return 0;
   }
-  if ((0.0 <= fVal2 - arg2) && (globalData_00bcab24 * fVal3 < fVal2 - arg2)) {
+  if ((0.0 <= floatValue2 - radius) && (globalData_00bcab24 * floatValue3 < floatValue2 - radius)) {
     return 0;
   }
   return 1;

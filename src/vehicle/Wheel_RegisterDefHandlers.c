@@ -17,13 +17,13 @@
 
 uint32_t Wheel_RegisterDefHandlers(void)
 {
-  uint32_t uVal1;
+  uint32_t parseEvent;
 
-  uVal1 = PhysicsObjType_GetParseEvent(Wheel_ParseDef);
-  uVal1 = Wheel_GetType(uVal1);
-  QTask_RemoveEventCallback(uVal1);
-  uVal1 = PhysicsObjType_GetSizeEvent(Wheel_GetDefSize);
-  uVal1 = Wheel_GetType(uVal1);
-  QTask_RemoveEventCallback(uVal1);
-  return;
+  parseEvent = PhysicsObjType_GetParseEvent(Wheel_ParseDef);
+  parseEvent = Wheel_GetType(parseEvent);
+  TaskType_SetHandler(parseEvent);
+  parseEvent = PhysicsObjType_GetSizeEvent(Wheel_GetDefSize);
+  parseEvent = Wheel_GetType(parseEvent);
+  TaskType_SetHandler(parseEvent);
+  return 0;
 }

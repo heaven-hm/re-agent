@@ -3,7 +3,7 @@
  *
  * Name      : Primitive_Draw
  * Module    : misc
- * Signature : uint32_t Primitive_Draw(int32_t arg1)
+ * Signature : uint32_t Primitive_Draw(int32_t num)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "misc.h"
 
-uint32_t Primitive_Draw(int32_t arg1)
+uint32_t Primitive_Draw(int32_t num)
 {
-  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[*(int32_t *)(arg1 + 4)]))(arg1);
-  return;
+  (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[*(int32_t *)(num + 4)]))(num);
+  return 0;
 }

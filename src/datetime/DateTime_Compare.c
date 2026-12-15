@@ -3,7 +3,7 @@
  *
  * Name      : DateTime_Compare
  * Module    : datetime
- * Signature : int32_t DateTime_Compare(uint32_t arg1, uint32_t arg2)
+ * Signature : int32_t DateTime_Compare(uint32_t valueA, uint32_t valueB)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "datetime.h"
 
-int32_t DateTime_Compare(uint32_t arg1, uint32_t arg2)
+int32_t DateTime_Compare(uint32_t valueA, uint32_t valueB)
 {
-  uint8_t bVal1;
-  uint8_t * bPtr2;
-  uint8_t * bPtr3;
-  bool bVal4;
-  uint8_t local_200 [256];
-  uint8_t local_100 [256];
+  uint8_t byteValue1;
+  uint8_t * bytePtr2;
+  uint8_t * bytePtr3;
+  bool byteValue4;
+  uint8_t localVar_200 [256];
+  uint8_t localVar_100 [256];
 
-  DateTime_Format(arg1,local_100,0x100,1,1,1);
-  DateTime_Format(arg2,local_200,0x100,1,1,1);
-  bPtr3 = local_200;
-  bPtr2 = local_100;
+  DateTime_Format(valueA,localVar_100,0x100,1,1,1);
+  DateTime_Format(valueB,localVar_200,0x100,1,1,1);
+  bytePtr3 = localVar_200;
+  bytePtr2 = localVar_100;
   while( true ) {
-    bVal1 = *bPtr2;
-    bVal4 = bVal1 < *bPtr3;
-    if (bVal1 != *bPtr3) break;
-    if (bVal1 == 0) {
+    byteValue1 = *bytePtr2;
+    byteValue4 = byteValue1 < *bytePtr3;
+    if (byteValue1 != *bytePtr3) break;
+    if (byteValue1 == 0) {
       return 0;
     }
-    bVal1 = bPtr2[1];
-    bVal4 = bVal1 < bPtr3[1];
-    if (bVal1 != bPtr3[1]) break;
-    bPtr2 = bPtr2 + 2;
-    bPtr3 = bPtr3 + 2;
-    if (bVal1 == 0) {
+    byteValue1 = bytePtr2[1];
+    byteValue4 = byteValue1 < bytePtr3[1];
+    if (byteValue1 != bytePtr3[1]) break;
+    bytePtr2 = bytePtr2 + 2;
+    bytePtr3 = bytePtr3 + 2;
+    if (byteValue1 == 0) {
       return 0;
     }
   }
-  return (1 - (uint32_t)bVal4) - (uint32_t)(bVal4 != 0);
+  return (1 - (uint32_t)byteValue4) - (uint32_t)(byteValue4 != 0);
 }

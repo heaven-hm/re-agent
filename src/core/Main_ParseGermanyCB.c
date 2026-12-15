@@ -19,5 +19,5 @@ uint32_t Main_ParseGermanyCB(void)
 {
   AppContext_SetCountry(string_Germany_00541d60);
   AppContext_SetGerman(1);
-  return;
+  return 0;
 }

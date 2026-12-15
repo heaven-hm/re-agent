@@ -3,7 +3,7 @@
  *
  * Name      : Game_CheatKeyDown
  * Module    : core
- * Signature : uint32_t Game_CheatKeyDown(int32_t arg1)
+ * Signature : uint32_t Game_CheatKeyDown(int32_t key)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "core.h"
 
-uint32_t Game_CheatKeyDown(int32_t arg1)
+uint32_t Game_CheatKeyDown(int32_t key)
 {
-  int32_t iVal1;
+  int32_t active;
 
-  if ((((*(uint8_t *)((int32_t)&globalData_00c28c62 + arg1) & 0x80) != 0) && ((globalData_00c28c7f & 0x80) != 0)) &&
+  if ((((*(uint8_t *)((int32_t)&globalData_00c28c62 + key) & 0x80) != 0) && ((globalData_00c28c7f & 0x80) != 0)) &&
      ((globalData_00c28c8c & 0x80) != 0)) {
-    iVal1 = Profile_GetActive();
-    if (iVal1 != 0) {
-      iVal1 = Profile_GetActive();
-      if ((0xd < *(int32_t *)(iVal1 + 0x560)) && (globalData_0057b194 != 0)) {
+    active = Profile_GetActive();
+    if (active != 0) {
+      active = Profile_GetActive();
+      if ((0xd < *(int32_t *)(active + 0x560)) && (globalData_0057b194 != 0)) {
         return 1;
       }
     }

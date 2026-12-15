@@ -3,9 +3,9 @@
  *
  * Name      : Mesh_Free
  * Module    : render
- * Signature : uint32_t Mesh_Free(int32_t arg1)
+ * Signature : uint32_t Mesh_Free(int32_t matrix)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,25 +15,25 @@
  */
 #include "render.h"
 
-uint32_t Mesh_Free(int32_t arg1)
+uint32_t Mesh_Free(int32_t matrix)
 {
-  int32_t iVal1;
-  uint32_t local_8;
-  uint32_t local_4;
+  int32_t unloadMethod;
+  uint32_t localVar_8;
+  uint32_t localVar_4;
 
-  if (*(int32_t *)(arg1 + 0x10) != 0) {
-    Mem_Free(*(uint32_t *)(arg1 + 0x14));
-    *(uint32_t *)(arg1 + 0x14) = 0;
+  if (*(int32_t *)(matrix + 0x10) != 0) {
+    Mem_Free(*(uint32_t *)(matrix + 0x14));
+    *(uint32_t *)(matrix + 0x14) = 0;
   }
-  local_8 = *(uint32_t *)(arg1 + 0xc);
-  local_4 = *(uint32_t *)(arg1 + 8);
-  iVal1 = Model_GetUnloadMethod();
-  if ((&globalData_00a94e84)[iVal1] != 0) {
-    iVal1 = Model_GetUnloadMethod();
-    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[iVal1]))(&local_8);
+  localVar_8 = *(uint32_t *)(matrix + 0xc);
+  localVar_4 = *(uint32_t *)(matrix + 8);
+  unloadMethod = Model_GetUnloadMethod();
+  if ((&globalData_00a94e84)[unloadMethod] != 0) {
+    unloadMethod = Model_GetUnloadMethod();
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[unloadMethod]))(&localVar_8);
   }
-  Resource_Flush(*(uint32_t *)(arg1 + 8));
-  List_Remove(arg1);
-  Mem_Free(arg1);
-  return;
+  Resource_Flush(*(uint32_t *)(matrix + 8));
+  List_Remove(matrix);
+  Mem_Free(matrix);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Game_BlastFalloff
  * Module    : core
- * Signature : long double Game_BlastFalloff(int32_t arg1, uint32_t arg2, double *arg3, double arg4)
+ * Signature : long double Game_BlastFalloff(int32_t text, uint32_t unused, double * position, double radius)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "core.h"
 
-long double Game_BlastFalloff(int32_t arg1, uint32_t arg2, double *arg3, double arg4)
+long double Game_BlastFalloff(int32_t text, uint32_t unused, double * position, double radius)
 {
-  float fVal1;
-  double * dPtr2;
-  long double fVal3;
-  double local_18;
-  double local_10;
-  double local_8;
+  float floatValue1;
+  double * doublePtr2;
+  long double floatValue3;
+  double localVar_18;
+  double localVar_10;
+  double localVar_8;
 
-  dPtr2 = *(double **)(arg1 + 4);
-  local_18 = *dPtr2 - *arg3;
-  local_10 = dPtr2[1] - arg3[1];
-  local_8 = dPtr2[2] - arg3[2];
-  fVal3 = (long double)Vec3d_Length(&local_18);
-  fVal3 = (fVal3 - (long double)arg4) - (long double)*(float *)(arg1 + 0xc);
-  fVal1 = (float)fVal3;
-  if (fVal3 < (long double)0.0) {
-    return (long double)*(float *)(arg1 + 8);
+  doublePtr2 = *(double **)(text + 4);
+  localVar_18 = *doublePtr2 - *position;
+  localVar_10 = doublePtr2[1] - position[1];
+  localVar_8 = doublePtr2[2] - position[2];
+  floatValue3 = (long double)Vec3d_Length(&localVar_18);
+  floatValue3 = (floatValue3 - (long double)radius) - (long double)*(float *)(text + 0xc);
+  floatValue1 = (float)floatValue3;
+  if (floatValue3 < (long double)0.0) {
+    return (long double)*(float *)(text + 8);
   }
-  if (fVal1 < *(float *)(arg1 + 0x10)) {
-    return (((long double)*(float *)(arg1 + 0x10) - (long double)fVal1) *
-           (long double)*(float *)(arg1 + 8)) / (long double)*(float *)(arg1 + 0x10);
+  if (floatValue1 < *(float *)(text + 0x10)) {
+    return (((long double)*(float *)(text + 0x10) - (long double)floatValue1) *
+           (long double)*(float *)(text + 8)) / (long double)*(float *)(text + 0x10);
   }
   return (long double)0.0;
 }

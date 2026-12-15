@@ -3,9 +3,9 @@
  *
  * Name      : TransContext_Create
  * Module    : render
- * Signature : uint32_t TransContext_Create(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, double arg4)
+ * Signature : uint32_t TransContext_Create(uint32_t * context, uint32_t * rotation, uint32_t * position, double fov)
  * Evidence  : CFG gate FAIL, structural score n/a, confidence 4/6
- * Naming    : reference-placeholder-resolution (address-only)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,61 +15,61 @@
  */
 #include "render.h"
 
-uint32_t TransContext_Create(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, double arg4)
+uint32_t TransContext_Create(uint32_t * context, uint32_t * rotation, uint32_t * position, double fov)
 {
-  float fVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
-  long double fVal5;
-  uint32_t local_28 [4];
-  uint32_t local_18;
-  uint32_t local_14;
-  uint32_t local_10;
-  uint32_t local_c;
-  uint32_t local_8;
-  uint32_t local_4;
+  float floatValue1;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
+  long double aspect;
+  uint32_t localVar_28 [4];
+  uint32_t localVar_18;
+  uint32_t localVar_14;
+  uint32_t localVar_10;
+  uint32_t localVar_c;
+  uint32_t localVar_8;
+  uint32_t localVar_4;
 
-  uPtr3 = arg1;
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr3 = *arg2;
-    arg2 = arg2 + 1;
-    uPtr3 = uPtr3 + 1;
+  uintPtr3 = context;
+  for (intValue2 = 10; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr3 = *rotation;
+    rotation = rotation + 1;
+    uintPtr3 = uintPtr3 + 1;
   }
-  local_28[0] = *arg1;
-  local_28[1] = arg1[3];
-  local_28[2] = arg1[6];
-  local_28[3] = arg1[1];
-  local_18 = arg1[4];
-  local_14 = arg1[7];
-  local_10 = arg1[2];
-  local_c = arg1[5];
-  local_8 = arg1[8];
-  local_4 = arg1[9];
-  uPtr3 = local_28;
-  uPtr4 = arg1;
-  for (iVal2 = 10; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr4 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr4 = uPtr4 + 1;
+  localVar_28[0] = *context;
+  localVar_28[1] = context[3];
+  localVar_28[2] = context[6];
+  localVar_28[3] = context[1];
+  localVar_18 = context[4];
+  localVar_14 = context[7];
+  localVar_10 = context[2];
+  localVar_c = context[5];
+  localVar_8 = context[8];
+  localVar_4 = context[9];
+  uintPtr3 = localVar_28;
+  uintPtr4 = context;
+  for (intValue2 = 10; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr4 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  uPtr3 = arg1 + 10;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr3 = *arg3;
-    arg3 = arg3 + 1;
-    uPtr3 = uPtr3 + 1;
+  uintPtr3 = context + 10;
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr3 = *position;
+    position = position + 1;
+    uintPtr3 = uintPtr3 + 1;
   }
-  arg1[0x10] = arg4;
-  arg4 = _globalData_00bcabc4 * arg4;
-  fVal5 = (long double)Display_GetAspect();
-  arg1[0x11] = (float)((long double)arg4 / (fVal5 * (long double)_globalData_00bcabc0));
-  arg1[0x12] = _globalData_00bcabc8 / (float)arg1[0x10];
-  fVal5 = (long double)Display_GetAspect();
-  arg1[0x13] = (float)(fVal5 * (long double)(float)arg1[0x12]);
-  arg1[0x14] = globalData_00bcabb8 + _globalData_00bcabc8;
-  fVal1 = globalData_00bcabbc + _globalData_00bcabcc;
-  arg1[0x16] = 1;
-  arg1[0x18] = 1;
-  arg1[0x15] = fVal1;
-  return;
+  context[0x10] = fov;
+  fov = _globalData_00bcabc4 * fov;
+  aspect = (long double)Display_GetAspect();
+  context[0x11] = (float)((long double)fov / (aspect * (long double)_globalData_00bcabc0));
+  context[0x12] = _globalData_00bcabc8 / (float)context[0x10];
+  aspect = (long double)Display_GetAspect();
+  context[0x13] = (float)(aspect * (long double)(float)context[0x12]);
+  context[0x14] = globalData_00bcabb8 + _globalData_00bcabc8;
+  floatValue1 = globalData_00bcabbc + _globalData_00bcabcc;
+  context[0x16] = 1;
+  context[0x18] = 1;
+  context[0x15] = floatValue1;
+  return 0;
 }

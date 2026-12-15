@@ -3,7 +3,7 @@
  *
  * Name      : Human_RenderHandler
  * Module    : human
- * Signature : uint32_t Human_RenderHandler(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Human_RenderHandler(int32_t human, int32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,85 +15,85 @@
  */
 #include "human.h"
 
-uint32_t Human_RenderHandler(int32_t arg1, int32_t *arg2)
+uint32_t Human_RenderHandler(int32_t human, int32_t * message)
 {
-  uint16_t uVal1;
-  int32_t iVal2;
-  CodePointer * cPtr3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
+  uint16_t uintValue1;
+  int32_t intValue2;
+  CodePointer * charPtr3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
   int32_t * ptrVal8;
-  int32_t iVal9;
-  int32_t iVal10;
-  int32_t iVal11;
-  uint32_t uVal12;
-  uint32_t uVal13;
-  float stackF_14;
+  int32_t get;
+  int32_t mode;
+  int32_t mode2;
+  uint32_t event;
+  uint32_t attached;
+  float stackFloat_14;
 
-  ptrVal8 = arg2;
-  iVal2 = *arg2;
-  iVal9 = Game_Get();
-  iVal9 = *(int32_t *)(iVal9 + 0x5c);
-  iVal10 = Display_GetMode();
-  iVal10 = *(int32_t *)(iVal10 + 4);
-  iVal11 = Display_GetMode();
-  iVal11 = *(int32_t *)(iVal11 + 8);
-  if (*(int32_t *)(iVal9 + 0xe8) != 1) {
-    return;
+  ptrVal8 = message;
+  intValue2 = *message;
+  get = Game_Get();
+  get = *(int32_t *)(get + 0x5c);
+  mode = Display_GetMode();
+  mode = *(int32_t *)(mode + 4);
+  mode2 = Display_GetMode();
+  mode2 = *(int32_t *)(mode2 + 8);
+  if (*(int32_t *)(get + 0xe8) != 1) {
+    return 0;
   }
-  iVal9 = WeaponSlots_Get(arg1 + 0x4c4,0);
-  if (iVal9 != 0) {
-    uVal12 = StatusScreen_GetEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[(uVal12 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal9 + 0x1c)] !=
+  get = WeaponSlots_Get(human + 0x4c4,0);
+  if (get != 0) {
+    event = StatusScreen_GetEvent();
+    if ((CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(get + 0x1c)] !=
         (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(uVal12 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(iVal9 + 0x1c)])
-                (iVal9,ptrVal8);
+      (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(get + 0x1c)])
+                (get,ptrVal8);
     }
   }
-  if ((*(char *)(arg1 + 0x7b8) == '\0') && (iVal9 = Human_GetAttached(arg1), iVal9 != 0)) {
-    arg2 = (int32_t *)*ptrVal8;
-    iVal9 = Human_GetAttached(arg1);
-    uVal1 = *(uint16_t *)(iVal9 + 0x1c);
-    uVal12 = Game_GetEvent6();
-    cPtr3 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + (uVal12 & 0xff) * 0x180];
-    if (cPtr3 != (CodePointer *)0x0) {
-      uVal13 = Human_GetAttached(arg1,&arg2);
-      (*cPtr3)(uVal13);
+  if ((*(char *)(human + 0x7b8) == '\0') && (get = Human_GetAttached(human), get != 0)) {
+    message = (int32_t *)*ptrVal8;
+    get = Human_GetAttached(human);
+    uintValue1 = *(uint16_t *)(get + 0x1c);
+    event = Game_GetEvent6();
+    charPtr3 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event & 0xff) * 0x180];
+    if (charPtr3 != (CodePointer *)0x0) {
+      attached = Human_GetAttached(human,&message);
+      (*charPtr3)(attached);
     }
   }
   else {
     StatusScreen_ResetBlink(*ptrVal8);
   }
-  stackF_14 = 1.0 - *(float *)(arg1 + 0x254) / *(float *)(arg1 + 600);
-  if (stackF_14 < 0.0) {
-    stackF_14 = 0.0;
+  stackFloat_14 = 1.0 - *(float *)(human + 0x254) / *(float *)(human + 600);
+  if (stackFloat_14 < 0.0) {
+    stackFloat_14 = 0.0;
   }
-  iVal9 = iVal2 + 0x8c;
-  fVal4 = (float)iVal10 * 0.0625;
-  iVal10 = Sprite_Width(iVal9);
-  arg2 = (int32_t *)(uintptr_t)(int64_t)((fVal4 - (float)iVal10 * 0.5));
-  fVal5 = (float)iVal11 * 0.8958333;
-  iVal10 = Sprite_Height(iVal9);
-  Draw_Sprite(iVal9,arg2,fVal5 - (float)iVal10 * 0.5,0x43000000,0x43000000,0x43000000,0,0,0);
-  if (stackF_14 != 0.0) {
-    arg2 = (int32_t *)(uintptr_t)(int64_t)((fVal4 - 2.0));
-    iVal2 = iVal2 + 0xa4;
-    fVal5 = fVal5 - 2.0;
-    iVal9 = Sprite_Width(iVal2);
-    fVal4 = igi_pointer_float(arg2) - (float)iVal9 * 0.5;
-    iVal9 = Sprite_Height(iVal2);
-    iVal10 = Sprite_Width(iVal2);
-    fVal6 = (float)iVal10 * 0.5 + igi_pointer_float(arg2);
-    iVal10 = Sprite_Height(iVal2);
-    fVal7 = (float)iVal10 * 0.5 + fVal5;
-    arg2 = (int32_t *)(uintptr_t)(int64_t)((1.0 - stackF_14));
-    iVal10 = Sprite_Height(iVal2);
-    fVal5 = (float)iVal10 * igi_pointer_float(arg2) + (fVal5 - (float)iVal9 * 0.5);
-    QVertex_DrawQuadUV(iVal2,fVal4,fVal5,fVal6,fVal5,fVal4,fVal7,fVal6,fVal7,0,arg2,0x3f800000,
-                       arg2,0,0x3f800000,0x3f800000,0x3f800000,0x43000000,0x43000000,0x43000000,0
+  get = intValue2 + 0x8c;
+  floatValue4 = (float)mode * 0.0625;
+  mode = Sprite_Width(get);
+  message = (int32_t *)(uintptr_t)(int64_t)((floatValue4 - (float)mode * 0.5));
+  floatValue5 = (float)mode2 * 0.8958333;
+  mode = Sprite_Height(get);
+  Draw_Sprite(get,message,floatValue5 - (float)mode * 0.5,0x43000000,0x43000000,0x43000000,0,0,0);
+  if (stackFloat_14 != 0.0) {
+    message = (int32_t *)(uintptr_t)(int64_t)((floatValue4 - 2.0));
+    intValue2 = intValue2 + 0xa4;
+    floatValue5 = floatValue5 - 2.0;
+    get = Sprite_Width(intValue2);
+    floatValue4 = igi_pointer_float(message) - (float)get * 0.5;
+    get = Sprite_Height(intValue2);
+    mode = Sprite_Width(intValue2);
+    floatValue6 = (float)mode * 0.5 + igi_pointer_float(message);
+    mode = Sprite_Height(intValue2);
+    floatValue7 = (float)mode * 0.5 + floatValue5;
+    message = (int32_t *)(uintptr_t)(int64_t)((1.0 - stackFloat_14));
+    mode = Sprite_Height(intValue2);
+    floatValue5 = (float)mode * igi_pointer_float(message) + (floatValue5 - (float)get * 0.5);
+    QVertex_DrawQuadUV(intValue2,floatValue4,floatValue5,floatValue6,floatValue5,floatValue4,floatValue7,floatValue6,floatValue7,0,message,0x3f800000,
+                       message,0,0x3f800000,0x3f800000,0x3f800000,0x43000000,0x43000000,0x43000000,0
                        ,0x3f800000,0,0x80000,0);
   }
-  return;
+  return 0;
 }

@@ -3,9 +3,9 @@
  *
  * Name      : Path_CopyNoDevice
  * Module    : misc
- * Signature : char * Path_CopyNoDevice(char *arg1, size_t arg2, char *arg3)
+ * Signature : char * Path_CopyNoDevice(char * out, size_t size, char * path)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,28 +15,28 @@
  */
 #include "misc.h"
 
-char * Path_CopyNoDevice(char *arg1, size_t arg2, char *arg3)
+char * Path_CopyNoDevice(char * out, size_t size, char * path)
 {
-  char cVal1;
-  int32_t iVal2;
+  char charValue1;
+  int32_t intValue2;
 
-  iVal2 = 0;
-  cVal1 = *arg3;
+  intValue2 = 0;
+  charValue1 = *path;
   while( true ) {
-    if (cVal1 == '\0') {
-      if (arg1 != (char *)0x0) {
-        Unresolved_004A5500(arg1,arg3,arg2);
-        arg1[arg2 - 1] = '\0';
+    if (charValue1 == '\0') {
+      if (out != (char *)0x0) {
+        Crt_StringCopyBounded(out,path,size);
+        out[size - 1] = '\0';
       }
-      return arg3;
+      return path;
     }
-    if (cVal1 == ':') break;
-    cVal1 = arg3[iVal2 + 1];
-    iVal2 = iVal2 + 1;
+    if (charValue1 == ':') break;
+    charValue1 = path[intValue2 + 1];
+    intValue2 = intValue2 + 1;
   }
-  if (arg1 != (char *)0x0) {
-    Unresolved_004A5500(arg1,arg3 + iVal2 + 1,arg2);
-    arg1[arg2 - 1] = '\0';
+  if (out != (char *)0x0) {
+    Crt_StringCopyBounded(out,path + intValue2 + 1,size);
+    out[size - 1] = '\0';
   }
-  return arg3 + iVal2 + 1;
+  return path + intValue2 + 1;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : WaterMesh_GetFade
  * Module    : fx
- * Signature : long double WaterMesh_GetFade(int32_t arg1, double *arg2, int32_t arg3)
+ * Signature : long double WaterMesh_GetFade(int32_t weight, double * param, int32_t size)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,36 +15,36 @@
  */
 #include "fx.h"
 
-long double WaterMesh_GetFade(int32_t arg1, double *arg2, int32_t arg3)
+long double WaterMesh_GetFade(int32_t weight, double * param, int32_t size)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  long double fVal4;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  long double floatValue4;
 
-  fVal4 = ABS((long double)*(double *)(arg1 + 0x4870) - (long double)*arg2);
-  fVal1 = (float)ABS((long double)*(double *)(arg1 + 0x4878) - (long double)arg2[1]);
-  fVal3 = ABS((float)*(double *)(arg1 + 0x4880) - *(float *)(arg1 + 0x4a94));
-  if (fVal1 <= fVal3) {
-    fVal2 = fVal3;
+  floatValue4 = ABS((long double)*(double *)(weight + 0x4870) - (long double)*param);
+  floatValue1 = (float)ABS((long double)*(double *)(weight + 0x4878) - (long double)param[1]);
+  floatValue3 = ABS((float)*(double *)(weight + 0x4880) - *(float *)(weight + 0x4a94));
+  if (floatValue1 <= floatValue3) {
+    floatValue2 = floatValue3;
   }
   else {
-    fVal2 = fVal1;
+    floatValue2 = floatValue1;
   }
-  if (fVal4 <= (long double)fVal2) {
-    if (fVal1 <= fVal3) {
-      fVal4 = (long double)fVal3;
+  if (floatValue4 <= (long double)floatValue2) {
+    if (floatValue1 <= floatValue3) {
+      floatValue4 = (long double)floatValue3;
     }
     else {
-      fVal4 = (long double)fVal1;
+      floatValue4 = (long double)floatValue1;
     }
   }
-  fVal4 = ((long double)arg3 * (long double)1.5 - fVal4) / ((long double)arg3 * (long double)0.5);
-  if (fVal4 < (long double)0.0) {
+  floatValue4 = ((long double)size * (long double)1.5 - floatValue4) / ((long double)size * (long double)0.5);
+  if (floatValue4 < (long double)0.0) {
     return (long double)0.0;
   }
-  if ((long double)1.0 < fVal4) {
-    fVal4 = (long double)1.0;
+  if ((long double)1.0 < floatValue4) {
+    floatValue4 = (long double)1.0;
   }
-  return fVal4;
+  return floatValue4;
 }

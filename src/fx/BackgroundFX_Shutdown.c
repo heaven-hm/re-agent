@@ -19,5 +19,5 @@ uint32_t BackgroundFX_Shutdown(void)
 {
   TaskType_Free(globalData_00539af0);
   globalData_00539af0 = 0x181;
-  return;
+  return 0;
 }

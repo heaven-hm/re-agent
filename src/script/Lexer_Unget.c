@@ -3,7 +3,7 @@
  *
  * Name      : Lexer_Unget
  * Module    : script
- * Signature : uint32_t Lexer_Unget(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t Lexer_Unget(uint32_t pending, int32_t tok)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,55 +15,55 @@
  */
 #include "script.h"
 
-uint32_t Lexer_Unget(uint32_t arg1, int32_t arg2)
+uint32_t Lexer_Unget(uint32_t pending, int32_t tok)
 {
-  char cVal1;
-  uint32_t * uPtr2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  char * cPtr5;
-  char * cPtr6;
+  char charValue1;
+  uint32_t * alloc;
+  uint32_t uintValue3;
+  uint32_t uintValue4;
+  char * charPtr5;
+  char * charPtr6;
 
-  uVal3 = 0xffffffff;
-  cPtr5 = *(char **)(arg2 + 0x14);
+  uintValue3 = 0xffffffff;
+  charPtr5 = *(char **)(tok + 0x14);
   do {
-    if (uVal3 == 0) break;
-    uVal3 = uVal3 - 1;
-    cVal1 = *cPtr5;
-    cPtr5 = cPtr5 + 1;
-  } while (cVal1 != '\0');
-  uPtr2 = (uint32_t *)Mem_Alloc(~uVal3 + 0x28,4);
-  uPtr2[1] = 0;
-  *uPtr2 = 0;
-  uPtr2[4] = uPtr2 + 10;
-  uPtr2[2] = *(uint32_t *)(arg2 + 0xc);
-  uPtr2[3] = *(uint32_t *)(arg2 + 0x10);
-  uPtr2[8] = *(uint32_t *)(arg2 + 0x20);
-  uPtr2[6] = *(uint32_t *)(arg2 + 0x18);
-  uPtr2[7] = *(uint32_t *)(arg2 + 0x1c);
-  uVal3 = 0xffffffff;
-  cPtr5 = *(char **)(arg2 + 0x14);
+    if (uintValue3 == 0) break;
+    uintValue3 = uintValue3 - 1;
+    charValue1 = *charPtr5;
+    charPtr5 = charPtr5 + 1;
+  } while (charValue1 != '\0');
+  alloc = (uint32_t *)Mem_Alloc(~uintValue3 + 0x28,4);
+  alloc[1] = 0;
+  *alloc = 0;
+  alloc[4] = alloc + 10;
+  alloc[2] = *(uint32_t *)(tok + 0xc);
+  alloc[3] = *(uint32_t *)(tok + 0x10);
+  alloc[8] = *(uint32_t *)(tok + 0x20);
+  alloc[6] = *(uint32_t *)(tok + 0x18);
+  alloc[7] = *(uint32_t *)(tok + 0x1c);
+  uintValue3 = 0xffffffff;
+  charPtr5 = *(char **)(tok + 0x14);
   do {
-    cPtr6 = cPtr5;
-    if (uVal3 == 0) break;
-    uVal3 = uVal3 - 1;
-    cPtr6 = cPtr5 + 1;
-    cVal1 = *cPtr5;
-    cPtr5 = cPtr6;
-  } while (cVal1 != '\0');
-  uVal3 = ~uVal3;
-  cPtr5 = cPtr6 + -uVal3;
-  cPtr6 = (char *)(uPtr2 + 10);
-  for (uVal4 = uVal3 >> 2; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *(uint32_t *)cPtr6 = *(uint32_t *)cPtr5;
-    cPtr5 = cPtr5 + 4;
-    cPtr6 = cPtr6 + 4;
+    charPtr6 = charPtr5;
+    if (uintValue3 == 0) break;
+    uintValue3 = uintValue3 - 1;
+    charPtr6 = charPtr5 + 1;
+    charValue1 = *charPtr5;
+    charPtr5 = charPtr6;
+  } while (charValue1 != '\0');
+  uintValue3 = ~uintValue3;
+  charPtr5 = charPtr6 + -uintValue3;
+  charPtr6 = (char *)(alloc + 10);
+  for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+    *(uint32_t *)charPtr6 = *(uint32_t *)charPtr5;
+    charPtr5 = charPtr5 + 4;
+    charPtr6 = charPtr6 + 4;
   }
-  for (uVal3 = uVal3 & 3; uVal3 != 0; uVal3 = uVal3 - 1) {
-    *cPtr6 = *cPtr5;
-    cPtr5 = cPtr5 + 1;
-    cPtr6 = cPtr6 + 1;
+  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
+    *charPtr6 = *charPtr5;
+    charPtr5 = charPtr5 + 1;
+    charPtr6 = charPtr6 + 1;
   }
-  List_AddTail(arg1,uPtr2);
-  return;
+  List_AddTail(pending,alloc);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : ModelLod_GetAttachCount
  * Module    : render
- * Signature : int32_t ModelLod_GetAttachCount(int32_t arg1)
+ * Signature : int32_t ModelLod_GetAttachCount(int32_t length)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "render.h"
 
-int32_t ModelLod_GetAttachCount(int32_t arg1)
+int32_t ModelLod_GetAttachCount(int32_t length)
 {
-  return (int32_t)*(int16_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0xc) + 0xc) + 0x7e);
+  return (int32_t)*(int16_t *)(*(int32_t *)(*(int32_t *)(length + 0xc) + 0xc) + 0x7e);
 }

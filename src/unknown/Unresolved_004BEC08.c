@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004BEC08
  * Module    : unknown
- * Signature : uint32_t Unresolved_004BEC08(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Unresolved_004BEC08(int32_t param1, uint32_t param2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004BEC08(int32_t arg1, uint32_t arg2)
+uint32_t Unresolved_004BEC08(int32_t param1, uint32_t param2)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = *(int32_t *)(arg1 + 0x1c) + -1;
-  *(int32_t *)(arg1 + 0x18) = *(int32_t *)(arg1 + 0x18) + -1;
-  *(int32_t *)(arg1 + 0x1c) = iVal1;
-  *(uint32_t *)(*(int32_t *)(arg1 + 0x28) + iVal1 * 4) = 6;
-  *(uint32_t *)(*(int32_t *)(arg1 + 0x24) + *(int32_t *)(arg1 + 0x18) * 4) = arg2;
-  return;
+  intValue1 = *(int32_t *)(param1 + 0x1c) + -1;
+  *(int32_t *)(param1 + 0x18) = *(int32_t *)(param1 + 0x18) + -1;
+  *(int32_t *)(param1 + 0x1c) = intValue1;
+  *(uint32_t *)(*(int32_t *)(param1 + 0x28) + intValue1 * 4) = 6;
+  *(uint32_t *)(*(int32_t *)(param1 + 0x24) + *(int32_t *)(param1 + 0x18) * 4) = param2;
+  return 0;
 }

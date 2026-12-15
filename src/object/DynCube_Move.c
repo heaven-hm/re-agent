@@ -3,7 +3,7 @@
  *
  * Name      : DynCube_Move
  * Module    : object
- * Signature : uint32_t DynCube_Move(int32_t arg1, int32_t arg2, double *arg3, double arg4)
+ * Signature : uint32_t DynCube_Move(int32_t task, int32_t object, double * position, double radius)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,78 +15,78 @@
  */
 #include "object.h"
 
-uint32_t DynCube_Move(int32_t arg1, int32_t arg2, double *arg3, double arg4)
+uint32_t DynCube_Move(int32_t task, int32_t object, double * position, double radius)
 {
   uint32_t _local_28;
-  double dVal1;
-  int32_t iVal2;
-  char cVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  uint32_t uVal6;
-  uint16_t uVal7;
-  int32_t iVal8;
-  uint32_t * local_2c;
-  uint32_t local_28;
-  uint32_t stackU_24;
-  int32_t local_20;
-  int32_t local_1c;
-  uint32_t stackU_18;
-  int32_t local_14;
-  int32_t local_10;
-  int32_t local_c;
+  double doubleValue1;
+  int32_t intValue2;
+  char charValue3;
+  int32_t intValue4;
+  uint32_t uintValue5;
+  uint32_t uintValue6;
+  uint16_t uintValue7;
+  int32_t intValue8;
+  uint32_t * localVar_2c;
+  uint32_t localVar_28;
+  uint32_t stackUint_24;
+  int32_t localVar_20;
+  int32_t localVar_1c;
+  uint32_t stackUint_18;
+  int32_t localVar_14;
+  int32_t localVar_10;
+  int32_t localVar_c;
 
-  local_2c = *(uint32_t **)(arg2 + 0x50);
-  cVal3 = Vec3d_Equal(arg3,arg2 + 0x20);
-  if ((cVal3 == '\0') || (arg4 != *(float *)(arg2 + 0x44))) {
-    local_1c = (int32_t)(int64_t)ROUND(arg4);
-    iVal2 = local_1c;
-    local_1c = (int32_t)(int64_t)ROUND(*arg3);
-    local_14 = local_1c;
-    local_1c = (int32_t)(int64_t)ROUND(arg3[1]);
-    local_10 = local_1c;
-    local_1c = (int32_t)(int64_t)ROUND(arg3[2]);
-    local_14 = local_14 + *(int32_t *)(arg1 + 0xde0);
-    local_20 = *(int32_t *)(arg1 + 0xde8);
-    local_10 = local_10 + *(int32_t *)(arg1 + 0xde4);
-    local_c = local_1c + local_20;
-    local_1c = (int32_t)(int64_t)ROUND(*(double *)(arg2 + 0x20));
-    iVal4 = local_1c + *(int32_t *)(arg1 + 0xde0);
-    local_1c = (int32_t)(int64_t)ROUND(*(double *)(arg2 + 0x28));
-    local_1c = local_1c + *(int32_t *)(arg1 + 0xde4);
-    stackU_18 = (uint32_t)((uint64_t)(int64_t)ROUND(*(double *)(arg2 + 0x28)) >> 0x20);
-    dVal1 = *(double *)(arg2 + 0x30);
-    local_28 = (uint32_t)(int64_t)ROUND(dVal1);
-    iVal8 = local_28 + local_20;
-    *(uint32_t *)(arg2 + 0x20) = *(uint32_t *)arg3;
-    *(uint32_t *)(arg2 + 0x24) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 4));
-    *(uint32_t *)(arg2 + 0x28) = *(uint32_t *)(arg3 + 1);
-    *(uint32_t *)(arg2 + 0x2c) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0xc));
-    *(uint32_t *)(arg2 + 0x30) = *(uint32_t *)(arg3 + 2);
-    *(uint32_t *)(arg2 + 0x34) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg3 + 0x14));
-    *(float *)(arg2 + 0x44) = arg4;
-    _local_28 = ((uint64_t)(((uint64_t)((int32_t)((uint64_t)(int64_t)ROUND(dVal1) >> 0x20)) << 32) | ((uint64_t)(*local_2c) & 0xFFFFFFFFULL)));
-    uVal5 = DynCube_CellSize(iVal4,local_1c,iVal8,local_14,local_10,local_c);
-    uVal6 = DynCube_CellSize(local_14 - iVal2,local_10 - iVal2,local_c - iVal2,local_14 + iVal2,
-                             local_10 + iVal2,local_c + iVal2);
-    if (uVal5 < uVal6) {
-      uVal5 = uVal6;
+  localVar_2c = *(uint32_t **)(object + 0x50);
+  charValue3 = Vec3d_Equal(position,object + 0x20);
+  if ((charValue3 == '\0') || (radius != *(float *)(object + 0x44))) {
+    localVar_1c = (int32_t)(int64_t)ROUND(radius);
+    intValue2 = localVar_1c;
+    localVar_1c = (int32_t)(int64_t)ROUND(*position);
+    localVar_14 = localVar_1c;
+    localVar_1c = (int32_t)(int64_t)ROUND(position[1]);
+    localVar_10 = localVar_1c;
+    localVar_1c = (int32_t)(int64_t)ROUND(position[2]);
+    localVar_14 = localVar_14 + *(int32_t *)(task + 0xde0);
+    localVar_20 = *(int32_t *)(task + 0xde8);
+    localVar_10 = localVar_10 + *(int32_t *)(task + 0xde4);
+    localVar_c = localVar_1c + localVar_20;
+    localVar_1c = (int32_t)(int64_t)ROUND(*(double *)(object + 0x20));
+    intValue4 = localVar_1c + *(int32_t *)(task + 0xde0);
+    localVar_1c = (int32_t)(int64_t)ROUND(*(double *)(object + 0x28));
+    localVar_1c = localVar_1c + *(int32_t *)(task + 0xde4);
+    stackUint_18 = (uint32_t)((uint64_t)(int64_t)ROUND(*(double *)(object + 0x28)) >> 0x20);
+    doubleValue1 = *(double *)(object + 0x30);
+    localVar_28 = (uint32_t)(int64_t)ROUND(doubleValue1);
+    intValue8 = localVar_28 + localVar_20;
+    *(uint32_t *)(object + 0x20) = *(uint32_t *)position;
+    *(uint32_t *)(object + 0x24) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)position + 4));
+    *(uint32_t *)(object + 0x28) = *(uint32_t *)(position + 1);
+    *(uint32_t *)(object + 0x2c) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)position + 0xc));
+    *(uint32_t *)(object + 0x30) = *(uint32_t *)(position + 2);
+    *(uint32_t *)(object + 0x34) = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)position + 0x14));
+    *(float *)(object + 0x44) = radius;
+    _local_28 = ((uint64_t)(((uint64_t)((int32_t)((uint64_t)(int64_t)ROUND(doubleValue1) >> 0x20)) << 32) | ((uint64_t)(*localVar_2c) & 0xFFFFFFFFULL)));
+    uintValue5 = DynCube_CellSize(intValue4,localVar_1c,intValue8,localVar_14,localVar_10,localVar_c);
+    uintValue6 = DynCube_CellSize(localVar_14 - intValue2,localVar_10 - intValue2,localVar_c - intValue2,localVar_14 + intValue2,
+                             localVar_10 + intValue2,localVar_c + intValue2);
+    if (uintValue5 < uintValue6) {
+      uintValue5 = uintValue6;
     }
-    else if ((local_28 == uVal5) && (uVal5 == uVal6)) {
-      return;
+    else if ((localVar_28 == uintValue5) && (uintValue5 == uintValue6)) {
+      return 0;
     }
-    DynCubeNode_Unlink(local_2c,arg2);
-    if (local_28 < uVal5) {
-      DynCube_Ascend(arg1,uVal5,local_28,&local_2c);
+    DynCubeNode_Unlink(localVar_2c,object);
+    if (localVar_28 < uintValue5) {
+      DynCube_Ascend(task,uintValue5,localVar_28,&localVar_2c);
     }
     else {
-      uVal7 = 0x8000;
-      for (iVal2 = local_2c[0xb]; iVal2 != 0; iVal2 = *(int32_t *)(iVal2 + 0x58)) {
-        uVal7 = uVal7 | *(uint16_t *)(iVal2 + 0x5c);
+      uintValue7 = 0x8000;
+      for (intValue2 = localVar_2c[0xb]; intValue2 != 0; intValue2 = *(int32_t *)(intValue2 + 0x58)) {
+        uintValue7 = uintValue7 | *(uint16_t *)(intValue2 + 0x5c);
       }
-      *(uint16_t *)(local_2c + 0xe) = uVal7;
+      *(uint16_t *)(localVar_2c + 0xe) = uintValue7;
     }
-    DynCube_Insert(arg1,local_2c,arg2,uVal6,local_14,local_10,local_c);
+    DynCube_Insert(task,localVar_2c,object,uintValue6,localVar_14,localVar_10,localVar_c);
   }
-  return;
+  return 0;
 }

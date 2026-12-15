@@ -3,9 +3,9 @@
  *
  * Name      : crt_fread
  * Module    : core
- * Signature : uint32_t crt_fread(uint8_t *arg1, uint32_t arg2, uint32_t arg3, int32_t *arg4)
+ * Signature : uint32_t crt_fread(uint8_t * buffer, uint32_t size, uint32_t count, int32_t * filePtr)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,70 +15,70 @@
  */
 #include "core.h"
 
-uint32_t crt_fread(uint8_t *arg1, uint32_t arg2, uint32_t arg3, int32_t *arg4)
+uint32_t crt_fread(uint8_t * buffer, uint32_t size, uint32_t count, int32_t * filePtr)
 {
   int32_t * ptrVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint8_t * uPtr4;
-  uint32_t uVal5;
-  uint32_t uVal6;
+  uint32_t uintValue2;
+  int32_t intValue3;
+  uint8_t * uintPtr4;
+  uint32_t uintValue5;
+  uint32_t uintValue6;
 
-  ptrVal1 = arg4;
-  uVal5 = arg2 * arg3;
-  if (uVal5 == 0) {
+  ptrVal1 = filePtr;
+  uintValue5 = size * count;
+  if (uintValue5 == 0) {
     return 0;
   }
-  uPtr4 = arg1;
-  arg1 = (uint8_t *)uVal5;
-  if ((*(uint16_t *)(arg4 + 3) & 0x10c) == 0) {
-    arg4 = (int32_t *)0x1000;
+  uintPtr4 = buffer;
+  buffer = (uint8_t *)uintValue5;
+  if ((*(uint16_t *)(filePtr + 3) & 0x10c) == 0) {
+    filePtr = (int32_t *)0x1000;
   }
   else {
-    arg4 = (int32_t *)arg4[6];
+    filePtr = (int32_t *)filePtr[6];
   }
   do {
-    if (((*(uint16_t *)(ptrVal1 + 3) & 0x10c) == 0) || (uVal2 = ptrVal1[1], uVal2 == 0)) {
-      if (arg1 < arg4) {
-        iVal3 = Unresolved_004A6CA4(ptrVal1);
-        if (iVal3 == -1) goto label_00516d6d;
-        *uPtr4 = (char)iVal3;
-        arg4 = (int32_t *)ptrVal1[6];
-        uPtr4 = uPtr4 + 1;
-        arg1 = (uint8_t *)((int32_t)arg1 - 1);
+    if (((*(uint16_t *)(ptrVal1 + 3) & 0x10c) == 0) || (uintValue2 = ptrVal1[1], uintValue2 == 0)) {
+      if (buffer < filePtr) {
+        intValue3 = Crt_FileFillBuffer(ptrVal1);
+        if (intValue3 == -1) goto label_00516d6d;
+        *uintPtr4 = (char)intValue3;
+        filePtr = (int32_t *)ptrVal1[6];
+        uintPtr4 = uintPtr4 + 1;
+        buffer = (uint8_t *)((int32_t)buffer - 1);
       }
       else {
-        uVal2 = (uint32_t)arg1;
-        if (arg4 != (int32_t *)0x0) {
-          uVal2 = (int32_t)arg1 - (uint32_t)arg1 % (uint32_t)arg4;
+        uintValue2 = (uint32_t)buffer;
+        if (filePtr != (int32_t *)0x0) {
+          uintValue2 = (int32_t)buffer - (uint32_t)buffer % (uint32_t)filePtr;
         }
-        iVal3 = Unresolved_004AC12D(ptrVal1[4],uPtr4,uVal2);
-        if (iVal3 == 0) {
+        intValue3 = Crt_DescriptorRead(ptrVal1[4],uintPtr4,uintValue2);
+        if (intValue3 == 0) {
           ptrVal1[3] = ptrVal1[3] | 0x10;
 label_00516d6d:
-          return (uVal5 - (int32_t)arg1) / arg2;
+          return (uintValue5 - (int32_t)buffer) / size;
         }
-        if (iVal3 == -1) {
+        if (intValue3 == -1) {
           ptrVal1[3] = ptrVal1[3] | 0x20;
           goto label_00516d6d;
         }
-        arg1 = (uint8_t *)((int32_t)arg1 - iVal3);
-        uPtr4 = uPtr4 + iVal3;
+        buffer = (uint8_t *)((int32_t)buffer - intValue3);
+        uintPtr4 = uintPtr4 + intValue3;
       }
     }
     else {
-      uVal6 = (uint32_t)arg1;
-      if (uVal2 <= arg1) {
-        uVal6 = uVal2;
+      uintValue6 = (uint32_t)buffer;
+      if (uintValue2 <= buffer) {
+        uintValue6 = uintValue2;
       }
-      Unresolved_004AA7B0(uPtr4,*ptrVal1,uVal6);
-      arg1 = (uint8_t *)((int32_t)arg1 - uVal6);
-      ptrVal1[1] = ptrVal1[1] - uVal6;
-      *ptrVal1 = *ptrVal1 + uVal6;
-      uPtr4 = uPtr4 + uVal6;
+      Crt_MemoryCopy(uintPtr4,*ptrVal1,uintValue6);
+      buffer = (uint8_t *)((int32_t)buffer - uintValue6);
+      ptrVal1[1] = ptrVal1[1] - uintValue6;
+      *ptrVal1 = *ptrVal1 + uintValue6;
+      uintPtr4 = uintPtr4 + uintValue6;
     }
-    if (arg1 == (uint8_t *)0x0) {
-      return arg3;
+    if (buffer == (uint8_t *)0x0) {
+      return count;
     }
   } while( true );
 }

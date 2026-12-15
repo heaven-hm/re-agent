@@ -18,5 +18,5 @@
 uint32_t ComputerObjectives_Shutdown(void)
 {
   TaskType_Free(globalData_005bdd70);
-  return;
+  return 0;
 }

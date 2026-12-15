@@ -3,7 +3,7 @@
  *
  * Name      : Display_EnumModes
  * Module    : display
- * Signature : uint32_t Display_EnumModes(uint32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Display_EnumModes(uint32_t out, uint32_t max)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "display.h"
 
-uint32_t Display_EnumModes(uint32_t arg1, uint32_t arg2)
+uint32_t Display_EnumModes(uint32_t out, uint32_t max)
 {
-  uint32_t uVal1;
-  uint32_t local_10;
-  uint32_t local_c;
-  uint8_t * local_8;
-  uint32_t local_4;
+  uint32_t uintValue1;
+  uint32_t localVar_10;
+  uint32_t localVar_c;
+  uint8_t * localVar_8;
+  uint32_t localVar_4;
 
-  local_8 = (uint8_t *)&local_10;
-  local_c = arg1;
-  local_4 = arg2;
-  local_10 = 0;
-  uVal1 = 0;
+  localVar_8 = (uint8_t *)&localVar_10;
+  localVar_c = out;
+  localVar_4 = max;
+  localVar_10 = 0;
+  uintValue1 = 0;
   if ((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00542334]) != (CodePointer *)0x0) {
-    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00542334]))(&local_c);
-    uVal1 = local_10;
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00542334]))(&localVar_c);
+    uintValue1 = localVar_10;
   }
-  return uVal1;
+  return uintValue1;
 }

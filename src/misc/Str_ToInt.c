@@ -3,9 +3,9 @@
  *
  * Name      : Str_ToInt
  * Module    : misc
- * Signature : int32_t Str_ToInt(char *arg1)
+ * Signature : int32_t Str_ToInt(char * text)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,29 +15,29 @@
  */
 #include "misc.h"
 
-int32_t Str_ToInt(char *arg1)
+int32_t Str_ToInt(char * text)
 {
-  uint8_t bVal1;
-  int32_t iVal2;
+  uint8_t byteValue1;
+  int32_t intValue2;
 
-  if (*arg1 != '$') {
-    if ((*arg1 != '0') || ((arg1[1] != 'x' && (arg1[1] != 'X')))) {
-      iVal2 = Unresolved_004A5490(arg1);
-      return iVal2;
+  if (*text != '$') {
+    if ((*text != '0') || ((text[1] != 'x' && (text[1] != 'X')))) {
+      intValue2 = Crt_AsciiToInt(text);
+      return intValue2;
     }
-    arg1 = arg1 + 1;
+    text = text + 1;
   }
-  iVal2 = 0;
-  bVal1 = arg1[1];
-  while (bVal1 != 0) {
-    if ((char)bVal1 < ':') {
-      iVal2 = iVal2 * 0x10 + (bVal1 & 0xf);
+  intValue2 = 0;
+  byteValue1 = text[1];
+  while (byteValue1 != 0) {
+    if ((char)byteValue1 < ':') {
+      intValue2 = intValue2 * 0x10 + (byteValue1 & 0xf);
     }
     else {
-      iVal2 = iVal2 * 0x10 + 9 + (bVal1 & 0xf);
+      intValue2 = intValue2 * 0x10 + 9 + (byteValue1 & 0xf);
     }
-    bVal1 = arg1[2];
-    arg1 = arg1 + 1;
+    byteValue1 = text[2];
+    text = text + 1;
   }
-  return iVal2;
+  return intValue2;
 }

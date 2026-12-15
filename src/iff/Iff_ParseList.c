@@ -3,9 +3,9 @@
  *
  * Name      : Iff_ParseList
  * Module    : iff
- * Signature : uint32_t * Iff_ParseList(uint32_t *arg1, int32_t arg2, uint32_t arg3)
+ * Signature : uint32_t * Iff_ParseList(uint32_t * data, int32_t size, uint32_t parent)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,50 +15,50 @@
  */
 #include "iff.h"
 
-uint32_t * Iff_ParseList(uint32_t *arg1, int32_t arg2, uint32_t arg3)
+uint32_t * Iff_ParseList(uint32_t * data, int32_t size, uint32_t parent)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  uint32_t * uPtr6;
-  uint32_t * local_4;
+  int32_t intValue1;
+  int32_t intValue2;
+  uint32_t * alloc;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
+  uint32_t * uintPtr6;
+  uint32_t * localVar_4;
 
-  uVal5 = 0;
-  local_4 = (uint32_t *)0x0;
-  uPtr6 = arg1;
-  while ((int32_t)uVal5 < arg2) {
-    iVal2 = Iff_ReadLong(uVal5 + (int32_t)arg1);
-    if (local_4 == (uint32_t *)0x0) {
-      uPtr3 = (uint32_t *)Mem_Alloc(0x20,4);
-      local_4 = uPtr3;
+  uintValue5 = 0;
+  localVar_4 = (uint32_t *)0x0;
+  uintPtr6 = data;
+  while ((int32_t)uintValue5 < size) {
+    intValue2 = Iff_ReadLong(uintValue5 + (int32_t)data);
+    if (localVar_4 == (uint32_t *)0x0) {
+      alloc = (uint32_t *)Mem_Alloc(0x20,4);
+      localVar_4 = alloc;
     }
     else {
-      uPtr3 = (uint32_t *)Mem_Alloc(0x20,4);
-      *uPtr6 = uPtr3;
+      alloc = (uint32_t *)Mem_Alloc(0x20,4);
+      *uintPtr6 = alloc;
     }
-    *uPtr3 = 0;
-    uPtr3[2] = 0;
-    uPtr3[4] = iVal2;
-    uPtr3[5] = 0;
-    uVal4 = Iff_ReadLong(uVal5 + 4 + (int32_t)arg1);
-    uPtr3[6] = uVal4;
-    iVal1 = uVal5 + 8 + (int32_t)arg1;
-    uPtr3[7] = iVal1;
-    uPtr3[1] = arg3;
-    uPtr3[3] = 0;
-    if (iVal2 == 0x464f524d) {
-      uVal4 = Iff_ReadLong(iVal1);
-      uPtr3[5] = uVal4;
-      uVal4 = ((uint32_t * (*)())Iff_ParseList)(uVal5 + 0xc + (int32_t)arg1,uPtr3[6] + -4,uPtr3);
-      uPtr3[2] = uVal4;
+    *alloc = 0;
+    alloc[2] = 0;
+    alloc[4] = intValue2;
+    alloc[5] = 0;
+    uintValue4 = Iff_ReadLong(uintValue5 + 4 + (int32_t)data);
+    alloc[6] = uintValue4;
+    intValue1 = uintValue5 + 8 + (int32_t)data;
+    alloc[7] = intValue1;
+    alloc[1] = parent;
+    alloc[3] = 0;
+    if (intValue2 == 0x464f524d) {
+      uintValue4 = Iff_ReadLong(intValue1);
+      alloc[5] = uintValue4;
+      uintValue4 = ((uint32_t * (*)())Iff_ParseList)(uintValue5 + 0xc + (int32_t)data,alloc[6] + -4,alloc);
+      alloc[2] = uintValue4;
     }
-    uVal5 = uVal5 + 8 + uPtr3[6];
-    uPtr6 = uPtr3;
-    if ((uVal5 & 1) != 0) {
-      uVal5 = uVal5 + 1;
+    uintValue5 = uintValue5 + 8 + alloc[6];
+    uintPtr6 = alloc;
+    if ((uintValue5 & 1) != 0) {
+      uintValue5 = uintValue5 + 1;
     }
   }
-  return local_4;
+  return localVar_4;
 }

@@ -18,5 +18,5 @@
 uint32_t VirModel_RestoreCount(void)
 {
   globalData_00a4edec = globalData_00a4edf0;
-  return;
+  return 0;
 }

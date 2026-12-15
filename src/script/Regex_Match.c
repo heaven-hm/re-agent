@@ -3,7 +3,7 @@
  *
  * Name      : Regex_Match
  * Module    : script
- * Signature : uint32_t Regex_Match(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5)
+ * Signature : uint32_t Regex_Match(uint32_t end, uint32_t groups, uint32_t pattern, uint32_t text, uint32_t nocase)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "script.h"
 
-uint32_t Regex_Match(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5)
+uint32_t Regex_Match(uint32_t end, uint32_t groups, uint32_t pattern, uint32_t text, uint32_t nocase)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
+  int32_t intValue1;
+  uint32_t uintValue2;
 
-  iVal1 = Regex_Compile(&globalData_0093aae0,&globalData_00936280,arg3);
-  if (iVal1 == 0) {
+  intValue1 = Regex_Compile(&globalData_0093aae0,&globalData_00936280,pattern);
+  if (intValue1 == 0) {
     return 0;
   }
-  uVal2 = Regex_Run(arg1,arg2,arg4,&globalData_0093aae0,&globalData_00936280,arg5);
-  return uVal2;
+  uintValue2 = Regex_Run(end,groups,text,&globalData_0093aae0,&globalData_00936280,nocase);
+  return uintValue2;
 }

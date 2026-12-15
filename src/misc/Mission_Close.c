@@ -18,5 +18,5 @@
 uint32_t Mission_Close(void)
 {
   globalData_005c89fc = 0;
-  return;
+  return 0;
 }

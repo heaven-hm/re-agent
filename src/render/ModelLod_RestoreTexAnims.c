@@ -3,7 +3,7 @@
  *
  * Name      : ModelLod_RestoreTexAnims
  * Module    : render
- * Signature : uint32_t ModelLod_RestoreTexAnims(int32_t arg1)
+ * Signature : uint32_t ModelLod_RestoreTexAnims(int32_t length)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "render.h"
 
-uint32_t ModelLod_RestoreTexAnims(int32_t arg1)
+uint32_t ModelLod_RestoreTexAnims(int32_t length)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
+  int32_t intValue2;
   int32_t * ptrVal3;
-  int32_t iVal4;
+  int32_t intValue4;
 
-  iVal4 = *(int32_t *)(*(int32_t *)(arg1 + 0xc) + 0x10);
-  if ((iVal4 != 0) && (0 < iVal4)) {
-    ptrVal3 = (int32_t *)(*(int32_t *)(*(int32_t *)(arg1 + 0xc) + 0x14) + 8);
+  intValue4 = *(int32_t *)(*(int32_t *)(length + 0xc) + 0x10);
+  if ((intValue4 != 0) && (0 < intValue4)) {
+    ptrVal3 = (int32_t *)(*(int32_t *)(*(int32_t *)(length + 0xc) + 0x14) + 8);
     do {
-      iVal2 = *ptrVal3;
+      intValue2 = *ptrVal3;
       ptrVal1 = ptrVal3 + 1;
       ptrVal3 = ptrVal3 + 5;
-      iVal4 = iVal4 + -1;
-      *(int32_t *)(*(int32_t *)(arg1 + 0x10) + iVal2 * 4) = *ptrVal1;
-    } while (iVal4 != 0);
+      intValue4 = intValue4 + -1;
+      *(int32_t *)(*(int32_t *)(length + 0x10) + intValue2 * 4) = *ptrVal1;
+    } while (intValue4 != 0);
   }
-  return;
+  return 0;
 }

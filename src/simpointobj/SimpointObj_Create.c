@@ -3,7 +3,7 @@
  *
  * Name      : SimpointObj_Create
  * Module    : simpointobj
- * Signature : uint32_t SimpointObj_Create(uint32_t arg1)
+ * Signature : uint32_t SimpointObj_Create(uint32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "simpointobj.h"
 
-uint32_t SimpointObj_Create(uint32_t arg1)
+uint32_t SimpointObj_Create(uint32_t object)
 {
-  RigidDynCubeObj_Init(globalData_00a44344,arg1,0);
-  DynCube_ListAdd(globalData_00a44344,arg1,0);
-  return;
+  RigidDynCubeObj_Init(globalData_00a44344,object,0);
+  DynCube_ListAdd(globalData_00a44344,object,0);
+  return 0;
 }

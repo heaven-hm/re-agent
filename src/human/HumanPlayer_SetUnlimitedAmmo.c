@@ -18,5 +18,5 @@
 uint32_t HumanPlayer_SetUnlimitedAmmo(void)
 {
   globalData_0056e214 = 1;
-  return;
+  return 0;
 }

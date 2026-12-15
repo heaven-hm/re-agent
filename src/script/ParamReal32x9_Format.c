@@ -3,7 +3,7 @@
  *
  * Name      : ParamReal32x9_Format
  * Module    : script
- * Signature : uint32_t ParamReal32x9_Format(float *arg1, int32_t arg2)
+ * Signature : uint32_t ParamReal32x9_Format(float * matrix, int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,21 +15,21 @@
  */
 #include "script.h"
 
-uint32_t ParamReal32x9_Format(float *arg1, int32_t arg2)
+uint32_t ParamReal32x9_Format(float * matrix, int32_t task)
 {
-  char * cPtr1;
-  char cVal2;
-  char * cPtr3;
+  char * charPtr1;
+  char charValue2;
+  char * charPtr3;
 
-  cPtr3 = *(char **)(arg2 + 4);
-  cVal2 = *cPtr3;
-  while (cVal2 != '\0') {
-    cPtr1 = cPtr3 + 1;
-    cPtr3 = cPtr3 + 1;
-    cVal2 = *cPtr1;
+  charPtr3 = *(char **)(task + 4);
+  charValue2 = *charPtr3;
+  while (charValue2 != '\0') {
+    charPtr1 = charPtr3 + 1;
+    charPtr3 = charPtr3 + 1;
+    charValue2 = *charPtr1;
   }
-  Game_DataSymbolLoad(cPtr3,string_f_f_f_f_f_f_f_f_0054e018,(double)*arg1,
-                      (double)arg1[1],(double)arg1[2],(double)arg1[3],(double)arg1[4],
-                      (double)arg1[5],(double)arg1[6],(double)arg1[7],(double)arg1[8]);
-  return;
+  Game_DataSymbolLoad(charPtr3,string_f_f_f_f_f_f_f_f_0054e018,(double)*matrix,
+                      (double)matrix[1],(double)matrix[2],(double)matrix[3],(double)matrix[4],
+                      (double)matrix[5],(double)matrix[6],(double)matrix[7],(double)matrix[8]);
+  return 0;
 }

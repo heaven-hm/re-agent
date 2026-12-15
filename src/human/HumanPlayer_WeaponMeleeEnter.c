@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WeaponMeleeEnter
  * Module    : human
- * Signature : uint32_t HumanPlayer_WeaponMeleeEnter(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_WeaponMeleeEnter(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WeaponMeleeEnter(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_WeaponMeleeEnter(int32_t stateMachine, int32_t human)
 {
-  *(uint32_t *)(uintptr_t)(int64_t)((arg2 + 0x4e8)) = 0;
-  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_WeaponMeleeRun;
-  return;
+  *(uint32_t *)(uintptr_t)(int64_t)((human + 0x4e8)) = 0;
+  *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponMeleeRun;
+  return 0;
 }

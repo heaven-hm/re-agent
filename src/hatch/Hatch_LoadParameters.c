@@ -3,7 +3,7 @@
  *
  * Name      : Hatch_LoadParameters
  * Module    : hatch
- * Signature : uint32_t Hatch_LoadParameters(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Hatch_LoadParameters(int32_t param1, uint32_t * param2)
  * Evidence  : CFG gate PASS, structural score 0.25, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,48 +15,48 @@
  */
 #include "hatch.h"
 
-uint32_t Hatch_LoadParameters(int32_t arg1, uint32_t *arg2)
+uint32_t Hatch_LoadParameters(int32_t param1, uint32_t * param2)
 {
-  float fVal1;
-  float * fPtr2;
-  double * dPtr3;
-  uint32_t uVal4;
-  long double fVal5;
-  double stackD_18;
-  double stackD_10;
-  double stackD_8;
+  float floatValue1;
+  float * floatPtr2;
+  double * doublePtr3;
+  uint32_t world;
+  long double radius;
+  double stackDouble_18;
+  double stackDouble_10;
+  double stackDouble_8;
 
-  fPtr2 = (float *)arg2[1];
-  dPtr3 = (double *)*arg2;
-  stackD_18 = (double)(*fPtr2 * (float)*(double *)(arg1 + 0xf0) +
-                       fPtr2[1] * (float)*(double *)(arg1 + 0xf8) +
-                       fPtr2[2] * (float)*(double *)(arg1 + 0x100) + (float)*dPtr3);
-  stackD_10 = (double)(fPtr2[3] * (float)*(double *)(arg1 + 0xf0) +
-                      fPtr2[4] * (float)*(double *)(arg1 + 0xf8) +
-                      fPtr2[5] * (float)*(double *)(arg1 + 0x100)) + dPtr3[1];
-  stackD_8 = (double)(fPtr2[6] * (float)*(double *)(arg1 + 0xf0) +
-                     fPtr2[7] * (float)*(double *)(arg1 + 0xf8) +
-                     fPtr2[8] * (float)*(double *)(arg1 + 0x100)) + dPtr3[2];
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  floatPtr2 = (float *)param2[1];
+  doublePtr3 = (double *)*param2;
+  stackDouble_18 = (double)(*floatPtr2 * (float)*(double *)(param1 + 0xf0) +
+                       floatPtr2[1] * (float)*(double *)(param1 + 0xf8) +
+                       floatPtr2[2] * (float)*(double *)(param1 + 0x100) + (float)*doublePtr3);
+  stackDouble_10 = (double)(floatPtr2[3] * (float)*(double *)(param1 + 0xf0) +
+                      floatPtr2[4] * (float)*(double *)(param1 + 0xf8) +
+                      floatPtr2[5] * (float)*(double *)(param1 + 0x100)) + doublePtr3[1];
+  stackDouble_8 = (double)(floatPtr2[6] * (float)*(double *)(param1 + 0xf0) +
+                     floatPtr2[7] * (float)*(double *)(param1 + 0xf8) +
+                     floatPtr2[8] * (float)*(double *)(param1 + 0x100)) + doublePtr3[2];
+  if (*(float *)(param1 + 0x9c) <= *(float *)(param1 + 0xa0)) {
+    floatValue1 = *(float *)(param1 + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(param1 + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(param1 + 0x98) <= floatValue1) {
+    if (*(float *)(param1 + 0x9c) <= *(float *)(param1 + 0xa0)) {
+      floatValue1 = *(float *)(param1 + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(param1 + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(param1 + 0x98);
   }
-  fVal5 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
-  uVal4 = Game_GetWorld(arg1,&stackD_18,(float)(fVal5 * (long double)fVal1));
-  DynCube_Move(uVal4);
-  CockpitShield_SetMatrix(arg1,arg2[1]);
-  return;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(param1 + 0x6c));
+  world = Game_GetWorld(param1,&stackDouble_18,(float)(radius * (long double)floatValue1));
+  DynCube_Move(world);
+  CockpitShield_SetMatrix(param1,param2[1]);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Gun_HudHandler
  * Module    : weapon
- * Signature : uint32_t Gun_HudHandler(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Gun_HudHandler(int32_t group, int32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,195 +15,195 @@
  */
 #include "weapon.h"
 
-uint32_t Gun_HudHandler(int32_t arg1, int32_t *arg2)
+uint32_t Gun_HudHandler(int32_t group, int32_t * message)
 {
-  uint32_t * uPtr1;
-  float fVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  uint32_t * uPtr6;
-  int32_t iVal7;
-  int32_t iVal8;
-  int32_t iVal9;
-  int32_t iVal10;
-  float stackF_180;
-  int32_t stackI_17c;
-  uint32_t stackU_160;
-  uint32_t stackU_15c;
-  uint32_t stackU_158;
-  uint32_t stackU_154;
-  float * stackFPtr_150;
-  float stackF_14c;
-  float stackF_148;
-  uint32_t stackU_144;
-  uint32_t stackU_140;
-  uint32_t stackU_13c;
-  uint32_t stackU_138;
-  uint32_t stackU_134;
-  uint32_t stackU_130;
-  uint32_t stackU_12c;
-  float stackF_128;
-  float stackF_124;
-  uint32_t stackU_120;
-  uint32_t stackU_11c;
-  uint32_t stackU_118;
-  uint32_t stackU_114;
-  uint32_t stackU_110;
-  uint32_t stackU_10c;
-  uint32_t stackU_108;
-  uint8_t stackArr_104 [260];
+  uint32_t * uintPtr1;
+  float floatValue2;
+  int32_t mode;
+  int32_t mode2;
+  int32_t find;
+  uint32_t * uintPtr6;
+  int32_t height;
+  int32_t intValue8;
+  int32_t height2;
+  int32_t intValue10;
+  float stackFloat_180;
+  int32_t stackInt_17c;
+  uint32_t stackUint_160;
+  uint32_t stackUint_15c;
+  uint32_t stackUint_158;
+  uint32_t stackUint_154;
+  float * stackFloatPtr_150;
+  float stackFloat_14c;
+  float stackFloat_148;
+  uint32_t stackUint_144;
+  uint32_t stackUint_140;
+  uint32_t stackUint_13c;
+  uint32_t stackUint_138;
+  uint32_t stackUint_134;
+  uint32_t stackUint_130;
+  uint32_t stackUint_12c;
+  float stackFloat_128;
+  float stackFloat_124;
+  uint32_t stackUint_120;
+  uint32_t stackUint_11c;
+  uint32_t stackUint_118;
+  uint32_t stackUint_114;
+  uint32_t stackUint_110;
+  uint32_t stackUint_10c;
+  uint32_t stackUint_108;
+  uint8_t stackBytes_104 [260];
 
-  iVal10 = *arg2;
-  uPtr1 = *(uint32_t **)(arg1 + 0x128);
-  iVal3 = Display_GetMode();
-  iVal3 = *(int32_t *)(iVal3 + 4);
-  iVal4 = Display_GetMode();
-  iVal4 = *(int32_t *)(iVal4 + 8);
-  stackF_180 = 0.0;
-  fVal2 = 0.0;
-  switch(igi_float_bits(uPtr1[0x186])) {
+  intValue10 = *message;
+  uintPtr1 = *(uint32_t **)(group + 0x128);
+  mode = Display_GetMode();
+  mode = *(int32_t *)(mode + 4);
+  mode2 = Display_GetMode();
+  mode2 = *(int32_t *)(mode2 + 8);
+  stackFloat_180 = 0.0;
+  floatValue2 = 0.0;
+  switch(igi_float_bits(uintPtr1[0x186])) {
   case 1065353216u:
   case 1084227584u:
-    Gun_DrawAmmoCount(arg1,iVal10);
+    Gun_DrawAmmoCount(group,intValue10);
     break;
   case 1073741824u:
-    Gun_DrawAmmoClip(arg1,iVal10);
+    Gun_DrawAmmoClip(group,intValue10);
     break;
   case 1077936128u:
-    Gun_DrawAmmoBar(arg1,iVal10);
+    Gun_DrawAmmoBar(group,intValue10);
     break;
   case 1082130432u:
-    Gun_DrawAmmoItems(arg1,iVal10);
+    Gun_DrawAmmoItems(group,intValue10);
   }
-  if (uPtr1[0x186] != 0) {
-    uPtr6 = uPtr1 + 0x44;
-    Game_DataSymbolLoad(stackArr_104,string_weapons_strings_s_00540820,uPtr6);
-    iVal5 = Resource_Find(stackArr_104);
-    if (iVal5 != 0) {
-      uPtr6 = (uint32_t *)Resource_Load(stackArr_104,0);
+  if (uintPtr1[0x186] != 0) {
+    uintPtr6 = uintPtr1 + 0x44;
+    Game_DataSymbolLoad(stackBytes_104,string_weapons_strings_s_00540820,uintPtr6);
+    find = Resource_Find(stackBytes_104);
+    if (find != 0) {
+      uintPtr6 = (uint32_t *)Resource_Load(stackBytes_104,0);
     }
-    Text_SetString(*(uint32_t *)(uintptr_t)(int64_t)((iVal10 + 0x4e0)),uPtr6);
-    iVal5 = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((iVal10 + 0x4e0)));
-    iVal7 = Text_GetHeight(*(uint32_t *)(uintptr_t)(int64_t)((iVal10 + 0x4e0)));
-    *(float *)(uintptr_t)(int64_t)((*(int32_t *)(iVal10 + 0x4e0) + 4)) = (float)iVal3 * 0.984375 - (float)iVal5;
-    *(float *)(uintptr_t)(int64_t)((*(int32_t *)(iVal10 + 0x4e0) + 8)) = ((float)iVal4 * 0.8958333 - 2.0) - (float)iVal7;
-    Text_DrawAlt(*(uint32_t *)(uintptr_t)(int64_t)((iVal10 + 0x4e0)));
-    iVal5 = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((iVal10 + 0x4e0)));
-    stackF_180 = (float)iVal5;
+    Text_SetString(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0)),uintPtr6);
+    find = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0)));
+    height = Text_GetHeight(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0)));
+    *(float *)(uintptr_t)(int64_t)((*(int32_t *)(intValue10 + 0x4e0) + 4)) = (float)mode * 0.984375 - (float)find;
+    *(float *)(uintptr_t)(int64_t)((*(int32_t *)(intValue10 + 0x4e0) + 8)) = ((float)mode2 * 0.8958333 - 2.0) - (float)height;
+    Text_DrawAlt(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0)));
+    find = Text_GetWidth(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0)));
+    stackFloat_180 = (float)find;
   }
-  switch(igi_float_bits(*uPtr1)) {
+  switch(igi_float_bits(*uintPtr1)) {
   case 1065353216u:
-    iVal5 = iVal10 + 0x254;
+    find = intValue10 + 0x254;
     break;
   default:
     goto switchTable_00479ea4_caseD_2;
   case 1077936128u:
-    iVal5 = iVal10 + 0x20c;
+    find = intValue10 + 0x20c;
     break;
   case 1082130432u:
-    iVal5 = iVal10 + 0x2cc;
+    find = intValue10 + 0x2cc;
     break;
   case 1084227584u:
-    iVal5 = iVal10 + 0x1c4;
+    find = intValue10 + 0x1c4;
     break;
   case 1086324736u:
   case 0xd:
-    iVal5 = iVal10 + 0x374;
+    find = intValue10 + 0x374;
     break;
   case 1088421888u:
-    iVal5 = iVal10 + 0x2e4;
+    find = intValue10 + 0x2e4;
     break;
   case 1090519040u:
-    iVal5 = iVal10 + 0x32c;
+    find = intValue10 + 0x32c;
     break;
   case 1091567616u:
-    iVal5 = iVal10 + 0x284;
+    find = intValue10 + 0x284;
     break;
   case 1092616192u:
-    iVal5 = iVal10 + 0x314;
+    find = intValue10 + 0x314;
     break;
   case 0xb:
-    iVal5 = iVal10 + 0x224;
+    find = intValue10 + 0x224;
     break;
   case 0xc:
-    iVal5 = iVal10 + 0x2b4;
+    find = intValue10 + 0x2b4;
     break;
   case 0xe:
-    iVal5 = iVal10 + 0x344;
+    find = intValue10 + 0x344;
     break;
   case 0xf:
-    iVal5 = iVal10 + 0x23c;
+    find = intValue10 + 0x23c;
     break;
   case 0x10:
-    iVal5 = iVal10 + 0x2fc;
+    find = intValue10 + 0x2fc;
     break;
   case 0x12:
-    iVal5 = iVal10 + 0x1dc;
+    find = intValue10 + 0x1dc;
     break;
   case 0x13:
-    iVal5 = iVal10 + 0x26c;
+    find = intValue10 + 0x26c;
     break;
   case 0x15:
-    iVal5 = iVal10 + 500;
+    find = intValue10 + 500;
     break;
   case 0x2a:
-    iVal5 = iVal10 + 0x35c;
+    find = intValue10 + 0x35c;
   }
-  if (iVal5 != 0) {
-    iVal7 = Sprite_Width(iVal5);
-    iVal8 = Sprite_Height(iVal5);
-    iVal9 = Text_GetHeight(*(uint32_t *)(uintptr_t)(int64_t)((iVal10 + 0x4e0)));
-    Draw_Sprite(iVal5,(float)iVal3 * 0.984375 - (float)iVal7,
-                ((((float)iVal4 * 0.8958333 - 2.0) - 2.0) - (float)iVal8) - (float)iVal9,0x43000000,
+  if (find != 0) {
+    height = Sprite_Width(find);
+    intValue8 = Sprite_Height(find);
+    height2 = Text_GetHeight(*(uint32_t *)(uintptr_t)(int64_t)((intValue10 + 0x4e0)));
+    Draw_Sprite(find,(float)mode * 0.984375 - (float)height,
+                ((((float)mode2 * 0.8958333 - 2.0) - 2.0) - (float)intValue8) - (float)height2,0x43000000,
                 0x43000000,0x43000000,0,0,0);
-    iVal5 = Sprite_Width(iVal5);
-    fVal2 = (float)iVal5;
+    find = Sprite_Width(find);
+    floatValue2 = (float)find;
   }
 switchTable_00479ea4_caseD_2:
-  if (uPtr1[0x186] != 0) {
-    stackFPtr_150 = &stackF_14c;
+  if (uintPtr1[0x186] != 0) {
+    stackFloatPtr_150 = &stackFloat_14c;
     globalData_00a84a50 = 0;
     globalData_00a84a58 = 0;
-    stackF_14c = (float)iVal3 * 0.984375;
-    stackU_134 = 0;
-    stackU_130 = 0x3f666666;
-    stackU_12c = 0;
-    stackU_138 = 0x3f000000;
-    stackU_140 = 0;
-    stackU_13c = 0;
-    stackU_144 = 0x3f800000;
-    stackU_110 = 0;
-    stackU_10c = 0x3f666666;
-    stackU_108 = 0;
-    stackF_148 = (float)iVal4 * 0.8958333;
-    stackU_114 = 0x3f000000;
-    stackU_11c = 0;
-    stackU_118 = 0;
-    stackU_120 = 0x3f800000;
-    stackU_160 = 1;
-    stackU_158 = 0xffffffff;
-    stackU_154 = 2;
-    stackU_15c = 0x80000;
-    if (fVal2 < stackF_180) {
-      fVal2 = stackF_180 + 3.0;
+    stackFloat_14c = (float)mode * 0.984375;
+    stackUint_134 = 0;
+    stackUint_130 = 0x3f666666;
+    stackUint_12c = 0;
+    stackUint_138 = 0x3f000000;
+    stackUint_140 = 0;
+    stackUint_13c = 0;
+    stackUint_144 = 0x3f800000;
+    stackUint_110 = 0;
+    stackUint_10c = 0x3f666666;
+    stackUint_108 = 0;
+    stackFloat_148 = (float)mode2 * 0.8958333;
+    stackUint_114 = 0x3f000000;
+    stackUint_11c = 0;
+    stackUint_118 = 0;
+    stackUint_120 = 0x3f800000;
+    stackUint_160 = 1;
+    stackUint_158 = 0xffffffff;
+    stackUint_154 = 2;
+    stackUint_15c = 0x80000;
+    if (floatValue2 < stackFloat_180) {
+      floatValue2 = stackFloat_180 + 3.0;
     }
-    stackF_128 = stackF_14c - fVal2;
-    stackF_124 = stackF_148;
-    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&stackU_160);
+    stackFloat_128 = stackFloat_14c - floatValue2;
+    stackFloat_124 = stackFloat_148;
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00a84a54]))(&stackUint_160);
   }
-  if (uPtr1[0x185] == 1) {
-    iVal3 = Display_GetMode();
-    iVal3 = *(int32_t *)(iVal3 + 4);
-    iVal4 = Display_GetMode();
-    iVal4 = *(int32_t *)(iVal4 + 8);
-    iVal10 = iVal10 + 0x74;
-    iVal5 = Sprite_Width(iVal10);
-    iVal7 = Sprite_Height(iVal10);
-    stackI_17c = (int32_t)(int64_t)ROUND((float)iVal5 * 0.5);
-    Draw_SpriteZ(iVal10,(float)iVal3 * 0.5 - (float)stackI_17c,
-                 (float)iVal4 * 0.5 - (float)(int32_t)(int64_t)ROUND((float)iVal7 * 0.5),0x43000000,
+  if (uintPtr1[0x185] == 1) {
+    mode = Display_GetMode();
+    mode = *(int32_t *)(mode + 4);
+    mode2 = Display_GetMode();
+    mode2 = *(int32_t *)(mode2 + 8);
+    intValue10 = intValue10 + 0x74;
+    find = Sprite_Width(intValue10);
+    height = Sprite_Height(intValue10);
+    stackInt_17c = (int32_t)(int64_t)ROUND((float)find * 0.5);
+    Draw_SpriteZ(intValue10,(float)mode * 0.5 - (float)stackInt_17c,
+                 (float)mode2 * 0.5 - (float)(int32_t)(int64_t)ROUND((float)height * 0.5),0x43000000,
                  0x43000000,0x43000000,0,0,0,0x3f800000);
   }
-  return;
+  return 0;
 }

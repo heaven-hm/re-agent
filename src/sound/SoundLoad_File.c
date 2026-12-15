@@ -3,7 +3,7 @@
  *
  * Name      : SoundLoad_File
  * Module    : sound
- * Signature : uint32_t SoundLoad_File(uint32_t *arg1)
+ * Signature : uint32_t SoundLoad_File(uint32_t * filePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,63 +15,63 @@
  */
 #include "sound.h"
 
-uint32_t SoundLoad_File(uint32_t *arg1)
+uint32_t SoundLoad_File(uint32_t * filePtr)
 {
-  uint8_t bVal1;
-  uint8_t * bPtr2;
-  int32_t iVal3;
-  uint8_t * bPtr4;
-  bool bVal5;
+  uint8_t byteValue1;
+  uint8_t * bytePtr2;
+  int32_t intValue3;
+  uint8_t * bytePtr4;
+  bool byteValue5;
   uint8_t abStack_c [12];
 
-  if (*(char *)(arg1 + 2) == '\0') {
-    Path_GetExtension(abStack_c,10,*arg1);
+  if (*(char *)(filePtr + 2) == '\0') {
+    Path_GetExtension(abStack_c,10,*filePtr);
     Str_ToUpper(abStack_c);
-    bPtr4 = &globalData_005488c0;
-    bPtr2 = abStack_c;
+    bytePtr4 = &globalData_005488c0;
+    bytePtr2 = abStack_c;
     do {
-      bVal1 = *bPtr2;
-      bVal5 = bVal1 < *bPtr4;
-      if (bVal1 != *bPtr4) {
+      byteValue1 = *bytePtr2;
+      byteValue5 = byteValue1 < *bytePtr4;
+      if (byteValue1 != *bytePtr4) {
 label_004e6952:
-        iVal3 = (1 - (uint32_t)bVal5) - (uint32_t)(bVal5 != 0);
+        intValue3 = (1 - (uint32_t)byteValue5) - (uint32_t)(byteValue5 != 0);
         goto label_004e6957;
       }
-      if (bVal1 == 0) break;
-      bVal1 = bPtr2[1];
-      bVal5 = bVal1 < bPtr4[1];
-      if (bVal1 != bPtr4[1]) goto label_004e6952;
-      bPtr2 = bPtr2 + 2;
-      bPtr4 = bPtr4 + 2;
-    } while (bVal1 != 0);
-    iVal3 = 0;
+      if (byteValue1 == 0) break;
+      byteValue1 = bytePtr2[1];
+      byteValue5 = byteValue1 < bytePtr4[1];
+      if (byteValue1 != bytePtr4[1]) goto label_004e6952;
+      bytePtr2 = bytePtr2 + 2;
+      bytePtr4 = bytePtr4 + 2;
+    } while (byteValue1 != 0);
+    intValue3 = 0;
 label_004e6957:
-    if (iVal3 == 0) {
-      Sound_LoadResource(*arg1);
-      return;
+    if (intValue3 == 0) {
+      Sound_LoadResource(*filePtr);
+      return 0;
     }
-    bPtr4 = &globalData_005488b8;
-    bPtr2 = abStack_c;
+    bytePtr4 = &globalData_005488b8;
+    bytePtr2 = abStack_c;
     do {
-      bVal1 = *bPtr2;
-      bVal5 = bVal1 < *bPtr4;
-      if (bVal1 != *bPtr4) {
+      byteValue1 = *bytePtr2;
+      byteValue5 = byteValue1 < *bytePtr4;
+      if (byteValue1 != *bytePtr4) {
 label_004e699e:
-        iVal3 = (1 - (uint32_t)bVal5) - (uint32_t)(bVal5 != 0);
+        intValue3 = (1 - (uint32_t)byteValue5) - (uint32_t)(byteValue5 != 0);
         goto label_004e69a3;
       }
-      if (bVal1 == 0) break;
-      bVal1 = bPtr2[1];
-      bVal5 = bVal1 < bPtr4[1];
-      if (bVal1 != bPtr4[1]) goto label_004e699e;
-      bPtr2 = bPtr2 + 2;
-      bPtr4 = bPtr4 + 2;
-    } while (bVal1 != 0);
-    iVal3 = 0;
+      if (byteValue1 == 0) break;
+      byteValue1 = bytePtr2[1];
+      byteValue5 = byteValue1 < bytePtr4[1];
+      if (byteValue1 != bytePtr4[1]) goto label_004e699e;
+      bytePtr2 = bytePtr2 + 2;
+      bytePtr4 = bytePtr4 + 2;
+    } while (byteValue1 != 0);
+    intValue3 = 0;
 label_004e69a3:
-    if (iVal3 == 0) {
-      Sound_Load(*arg1,arg1[1]);
+    if (intValue3 == 0) {
+      Sound_Load(*filePtr,filePtr[1]);
     }
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Body_Init
  * Module    : human
- * Signature : uint32_t Body_Init(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6)
+ * Signature : uint32_t Body_Init(uint32_t valueB, uint32_t mass, uint32_t coordX, uint32_t coordY, uint32_t coordZ, uint32_t maxForces)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-uint32_t Body_Init(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6)
+uint32_t Body_Init(uint32_t valueB, uint32_t mass, uint32_t coordX, uint32_t coordY, uint32_t coordZ, uint32_t maxForces)
 {
-  Body_SetBox(arg1,arg2,arg3,arg4,arg5);
-  Body_AllocForces(arg1,arg6);
-  return;
+  Body_SetBox(valueB,mass,coordX,coordY,coordZ);
+  Body_AllocForces(valueB,maxForces);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_Reset
  * Module    : world
- * Signature : uint32_t Cabinet_Reset(int32_t arg1)
+ * Signature : uint32_t Cabinet_Reset(int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "world.h"
 
-uint32_t Cabinet_Reset(int32_t arg1)
+uint32_t Cabinet_Reset(int32_t count)
 {
-  *(uint8_t *)(arg1 + 0x11e) = 1;
-  *(uint8_t *)(arg1 + 0x130) = 1;
-  return;
+  *((uint8_t *)igi_ptr((uintptr_t)((count + 0x11e)))) = 1;
+  *((uint8_t *)igi_ptr((uintptr_t)((count + 0x130)))) = 1;
+  return 0;
 }

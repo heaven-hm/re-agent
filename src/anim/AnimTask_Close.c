@@ -35,5 +35,5 @@ uint32_t AnimTask_Close(void)
   globalData_0054e1dd = 0xff;
   globalData_0054e1de = 0xff;
   globalData_0054e1df = 0xff;
-  return;
+  return 0;
 }

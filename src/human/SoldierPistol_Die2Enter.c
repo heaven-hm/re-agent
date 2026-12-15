@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_Die2Enter
  * Module    : human
- * Signature : uint32_t SoldierPistol_Die2Enter(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t SoldierPistol_Die2Enter(int32_t param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "human.h"
 
-uint32_t SoldierPistol_Die2Enter(int32_t arg1, int32_t arg2)
+uint32_t SoldierPistol_Die2Enter(int32_t param1, int32_t param2)
 {
-  int32_t iVal1;
+  int32_t get;
 
-  iVal1 = WeaponSlots_Get(arg2 + 0x4c4,0);
-  if (iVal1 != 0) {
-    Weapon_Drop(iVal1);
-    WeaponSlots_Set(arg2 + 0x4c4,0,0);
+  get = WeaponSlots_Get(param2 + 0x4c4,0);
+  if (get != 0) {
+    Weapon_Drop(get);
+    WeaponSlots_Set(param2 + 0x4c4,0,0);
   }
-  Weapon_DeleteAll(arg2);
-  *(uint8_t *)(arg2 + 0x33d) = 0;
-  *(uint8_t *)(arg2 + 0x696) = 1;
-  Anim_Play(arg2 + 0x68,0,0x1d,0,0);
-  Soldier_GetDeathVelocity(arg2 + 0xd38,arg2,*(uint32_t *)(arg2 + 0xcf8),0x1d);
-  HumanViewCam(arg2,3);
-  HumanView_LockPitch(*(uint32_t *)(arg2 + 0x4ec));
-  Human_FreezeView(arg2);
-  Human_Say(arg2,string_ai_death_0053e640,4);
-  Human_DisableLook(arg2);
-  *(CodePointer **)(arg1 + 0x14) = SoldierPistol_DieUpdate;
-  return;
+  Weapon_DeleteAll(param2);
+  *(uint8_t *)(param2 + 0x33d) = 0;
+  *(uint8_t *)(param2 + 0x696) = 1;
+  Anim_Play(param2 + 0x68,0,0x1d,0,0);
+  Soldier_GetDeathVelocity(param2 + 0xd38,param2,*(uint32_t *)(param2 + 0xcf8),0x1d);
+  HumanViewCam(param2,3);
+  HumanView_LockPitch(*(uint32_t *)(param2 + 0x4ec));
+  Human_FreezeView(param2);
+  Human_Say(param2,string_ai_death_0053e640,4);
+  Human_DisableLook(param2);
+  *(CodePointer **)(param1 + 0x14) = SoldierPistol_DieUpdate;
+  return 0;
 }

@@ -90,7 +90,6 @@ uint32_t Config_WriteInput();
 uint32_t Config_WritePlayer();
 uint32_t Config_WriteSound();
 uint32_t Config_WriteStart();
-uint32_t Config_YmbeAfp();
 
 #ifdef __cplusplus
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Mtp_FindChunk
  * Module    : misc
- * Signature : uint32_t * Mtp_FindChunk(int32_t arg1, uint32_t arg2, uint32_t *arg3)
+ * Signature : uint32_t * Mtp_FindChunk(int32_t file, uint32_t itemId, uint32_t * size)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "misc.h"
 
-uint32_t * Mtp_FindChunk(int32_t arg1, uint32_t arg2, uint32_t *arg3)
+uint32_t * Mtp_FindChunk(int32_t file, uint32_t itemId, uint32_t * size)
 {
-  uint32_t * uPtr1;
-  uint32_t uVal2;
-  uint32_t uVal3;
+  uint32_t * uintPtr1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
 
-  uVal2 = *(uint32_t *)(arg1 + 4);
-  uPtr1 = (uint32_t *)(arg1 + 0xc);
-  uVal3 = *uPtr1;
-  uVal3 = (uVal3 & 0xff0000 | uVal3 >> 0x10) >> 8 | (uVal3 & 0xff00 | uVal3 << 0x10) << 8;
+  uintValue2 = *((uint32_t *)igi_ptr((uintptr_t)((file + 4))));
+  uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((file + 0xc))));
+  uintValue3 = *uintPtr1;
+  uintValue3 = (uintValue3 & 0xff0000 | uintValue3 >> 0x10) >> 8 | (uintValue3 & 0xff00 | uintValue3 << 0x10) << 8;
   while( true ) {
-    if (arg2 == uVal3) {
-      if (arg3 != (uint32_t *)0x0) {
-        uVal2 = uPtr1[1];
-        *arg3 = (uVal2 & 0xff0000 | uVal2 >> 0x10) >> 8 | (uVal2 & 0xff00 | uVal2 << 0x10) << 8;
+    if (itemId == uintValue3) {
+      if (size != (uint32_t *)0x0) {
+        uintValue2 = uintPtr1[1];
+        *size = (uintValue2 & 0xff0000 | uintValue2 >> 0x10) >> 8 | (uintValue2 & 0xff00 | uintValue2 << 0x10) << 8;
       }
-      return uPtr1 + 2;
+      return uintPtr1 + 2;
     }
-    uVal3 = uPtr1[1];
-    uPtr1 = (uint32_t *)((int32_t)uPtr1 +
-                     (((uVal3 & 0xff0000 | uVal3 >> 0x10) >> 8 |
-                      (uVal3 & 0xff00 | uVal3 << 0x10) << 8) + 3 & 0xfffffffc) + 8);
-    if ((uint32_t *)(((uVal2 & 0xff0000 | uVal2 >> 0x10) >> 8 | (uVal2 << 0x10 | uVal2 & 0xff00) << 8) +
-                 8 + arg1) <= uPtr1) break;
-    uVal3 = *uPtr1;
-    uVal3 = (uVal3 & 0xff0000 | uVal3 >> 0x10) >> 8 | (uVal3 & 0xff00 | uVal3 << 0x10) << 8;
+    uintValue3 = uintPtr1[1];
+    uintPtr1 = (uint32_t *)((int32_t)uintPtr1 +
+                     (((uintValue3 & 0xff0000 | uintValue3 >> 0x10) >> 8 |
+                      (uintValue3 & 0xff00 | uintValue3 << 0x10) << 8) + 3 & 0xfffffffc) + 8);
+    if ((uint32_t *)(((uintValue2 & 0xff0000 | uintValue2 >> 0x10) >> 8 | (uintValue2 << 0x10 | uintValue2 & 0xff00) << 8) +
+                 8 + file) <= uintPtr1) break;
+    uintValue3 = *uintPtr1;
+    uintValue3 = (uintValue3 & 0xff0000 | uintValue3 >> 0x10) >> 8 | (uintValue3 & 0xff00 | uintValue3 << 0x10) << 8;
   }
   return (uint32_t *)0x0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004AAAFC
  * Module    : unknown
- * Signature : uint32_t Unresolved_004AAAFC(uint8_t *arg1, int32_t *arg2, uint32_t arg3, uint32_t arg4)
+ * Signature : uint32_t Unresolved_004AAAFC(uint8_t * param1, int32_t * param2, uint32_t param3, uint32_t param4)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,122 +15,122 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004AAAFC(uint8_t *arg1, int32_t *arg2, uint32_t arg3, uint32_t arg4)
+uint32_t Unresolved_004AAAFC(uint8_t * param1, int32_t * param2, uint32_t param3, uint32_t param4)
 {
-  uint8_t * bPtr1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint8_t bVal5;
-  uint32_t uVal6;
-  uint32_t local_c;
-  uint8_t * local_8;
+  uint8_t * bytePtr1;
+  uint32_t uintValue2;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  uint8_t byteValue5;
+  uint32_t uintValue6;
+  uint32_t localVar_c;
+  uint8_t * localVar_8;
 
-  local_c = 0;
-  bVal5 = *arg1;
-  bPtr1 = arg1;
+  localVar_c = 0;
+  byteValue5 = *param1;
+  bytePtr1 = param1;
   while( true ) {
-    local_8 = bPtr1 + 1;
+    localVar_8 = bytePtr1 + 1;
     if (globalData_0054427c < 2) {
-      uVal2 = (uint8_t)globalPointer_globalData_00544070[(uint32_t)bVal5 * 2] & 8;
+      uintValue2 = (uint8_t)globalPointer_globalData_00544070[(uint32_t)byteValue5 * 2] & 8;
     }
     else {
-      uVal2 = Unresolved_004A7F2A(bVal5,8);
+      uintValue2 = Crt_CharIsType(byteValue5,8);
     }
-    if (uVal2 == 0) break;
-    bVal5 = *local_8;
-    bPtr1 = local_8;
+    if (uintValue2 == 0) break;
+    byteValue5 = *localVar_8;
+    bytePtr1 = localVar_8;
   }
-  if (bVal5 == 0x2d) {
-    arg4 = arg4 | 2;
+  if (byteValue5 == 0x2d) {
+    param4 = param4 | 2;
 label_004aab57:
-    bVal5 = *local_8;
-    local_8 = bPtr1 + 2;
+    byteValue5 = *localVar_8;
+    localVar_8 = bytePtr1 + 2;
   }
-  else if (bVal5 == 0x2b) goto label_004aab57;
-  if ((((int32_t)arg3 < 0) || (arg3 == 1)) || (0x24 < (int32_t)arg3)) {
-    if (arg2 != (int32_t *)0x0) {
-      *arg2 = (int32_t)arg1;
+  else if (byteValue5 == 0x2b) goto label_004aab57;
+  if ((((int32_t)param3 < 0) || (param3 == 1)) || (0x24 < (int32_t)param3)) {
+    if (param2 != (int32_t *)0x0) {
+      *param2 = (int32_t)param1;
     }
     return 0;
   }
-  if (arg3 == 0) {
-    if (bVal5 != 0x30) {
-      arg3 = 10;
+  if (param3 == 0) {
+    if (byteValue5 != 0x30) {
+      param3 = 10;
       goto label_004aabc1;
     }
-    if ((*local_8 != 0x78) && (*local_8 != 0x58)) {
-      arg3 = 8;
+    if ((*localVar_8 != 0x78) && (*localVar_8 != 0x58)) {
+      param3 = 8;
       goto label_004aabc1;
     }
-    arg3 = 0x10;
+    param3 = 0x10;
   }
-  if (((arg3 == 0x10) && (bVal5 == 0x30)) && ((*local_8 == 0x78 || (*local_8 == 0x58)))) {
-    bVal5 = local_8[1];
-    local_8 = local_8 + 2;
+  if (((param3 == 0x10) && (byteValue5 == 0x30)) && ((*localVar_8 == 0x78 || (*localVar_8 == 0x58)))) {
+    byteValue5 = localVar_8[1];
+    localVar_8 = localVar_8 + 2;
   }
 label_004aabc1:
-  uVal2 = (uint32_t)(0xffffffff / (uint64_t)arg3);
+  uintValue2 = (uint32_t)(0xffffffff / (uint64_t)param3);
   do {
-    uVal6 = (uint32_t)bVal5;
+    uintValue6 = (uint32_t)byteValue5;
     if (globalData_0054427c < 2) {
-      uVal3 = (uint8_t)globalPointer_globalData_00544070[uVal6 * 2] & 4;
+      uintValue3 = (uint8_t)globalPointer_globalData_00544070[uintValue6 * 2] & 4;
     }
     else {
-      uVal3 = Unresolved_004A7F2A(uVal6,4);
+      uintValue3 = Crt_CharIsType(uintValue6,4);
     }
-    if (uVal3 == 0) {
+    if (uintValue3 == 0) {
       if (globalData_0054427c < 2) {
-        uVal6 = *(uint16_t *)(globalPointer_globalData_00544070 + uVal6 * 2) & 0x103;
+        uintValue6 = *(uint16_t *)(globalPointer_globalData_00544070 + uintValue6 * 2) & 0x103;
       }
       else {
-        uVal6 = Unresolved_004A7F2A(uVal6,0x103);
+        uintValue6 = Crt_CharIsType(uintValue6,0x103);
       }
-      if (uVal6 == 0) {
+      if (uintValue6 == 0) {
 label_004aac6d:
-        local_8 = local_8 + -1;
-        if ((arg4 & 8) == 0) {
-          if (arg2 != (int32_t *)0x0) {
-            local_8 = arg1;
+        localVar_8 = localVar_8 + -1;
+        if ((param4 & 8) == 0) {
+          if (param2 != (int32_t *)0x0) {
+            localVar_8 = param1;
           }
-          local_c = 0;
+          localVar_c = 0;
         }
-        else if (((arg4 & 4) != 0) ||
-                (((arg4 & 1) == 0 &&
-                 ((((arg4 & 2) != 0 && (0x80000000 < local_c)) ||
-                  (((arg4 & 2) == 0 && (0x7fffffff < local_c)))))))) {
+        else if (((param4 & 4) != 0) ||
+                (((param4 & 1) == 0 &&
+                 ((((param4 & 2) != 0 && (0x80000000 < localVar_c)) ||
+                  (((param4 & 2) == 0 && (0x7fffffff < localVar_c)))))))) {
           _globalData_00936064 = 0x22;
-          if ((arg4 & 1) == 0) {
-            local_c = ((arg4 & 2) != 0) + 0x7fffffff;
+          if ((param4 & 1) == 0) {
+            localVar_c = ((param4 & 2) != 0) + 0x7fffffff;
           }
           else {
-            local_c = 0xffffffff;
+            localVar_c = 0xffffffff;
           }
         }
-        if (arg2 != (int32_t *)0x0) {
-          *arg2 = (int32_t)local_8;
+        if (param2 != (int32_t *)0x0) {
+          *param2 = (int32_t)localVar_8;
         }
-        if ((arg4 & 2) != 0) {
-          local_c = -local_c;
+        if ((param4 & 2) != 0) {
+          localVar_c = -localVar_c;
         }
-        return local_c;
+        return localVar_c;
       }
-      iVal4 = Unresolved_004AD73D((int32_t)(char)bVal5);
-      uVal6 = iVal4 - 0x37;
+      intValue4 = Crt_CharToUpper((int32_t)(char)byteValue5);
+      uintValue6 = intValue4 - 0x37;
     }
     else {
-      uVal6 = (int32_t)(char)bVal5 - 0x30;
+      uintValue6 = (int32_t)(char)byteValue5 - 0x30;
     }
-    if (arg3 <= uVal6) goto label_004aac6d;
-    if ((local_c < uVal2) ||
-       ((local_c == uVal2 && (uVal6 <= (uint32_t)(0xffffffff % (uint64_t)arg3))))) {
-      local_c = local_c * arg3 + uVal6;
-      arg4 = arg4 | 8;
+    if (param3 <= uintValue6) goto label_004aac6d;
+    if ((localVar_c < uintValue2) ||
+       ((localVar_c == uintValue2 && (uintValue6 <= (uint32_t)(0xffffffff % (uint64_t)param3))))) {
+      localVar_c = localVar_c * param3 + uintValue6;
+      param4 = param4 | 8;
     }
     else {
-      arg4 = arg4 | 0xc;
+      param4 = param4 | 0xc;
     }
-    bVal5 = *local_8;
-    local_8 = local_8 + 1;
+    byteValue5 = *localVar_8;
+    localVar_8 = localVar_8 + 1;
   } while( true );
 }

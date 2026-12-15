@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A7FD4
  * Module    : unknown
- * Signature : long double Unresolved_004A7FD4(uint32_t arg1, double arg2, uint32_t arg3)
+ * Signature : long double Unresolved_004A7FD4(uint32_t param1, double param2, uint32_t param3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "unknown.h"
 
-long double Unresolved_004A7FD4(uint32_t arg1, double arg2, uint32_t arg3)
+long double Unresolved_004A7FD4(uint32_t param1, double param2, uint32_t param3)
 {
-  long double fVal1;
+  long double floatValue1;
 
   if (globalData_00546af0 == 0) {
-    fVal1 = (long double)Unresolved_004A8589(1,arg1,arg2,0,arg2,arg3);
-    return fVal1;
+    floatValue1 = (long double)Unresolved_004A8589(1,param1,param2,0,param2,param3);
+    return floatValue1;
   }
   _globalData_00936064 = 0x21;
   Unresolved_004A87FC();
-  return (long double)arg2;
+  return (long double)param2;
 }

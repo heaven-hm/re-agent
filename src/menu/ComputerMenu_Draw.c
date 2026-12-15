@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMenu_Draw
  * Module    : menu
- * Signature : uint32_t ComputerMenu_Draw(int32_t arg1)
+ * Signature : uint32_t ComputerMenu_Draw(int32_t matrix)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMenu_Draw(int32_t arg1)
+uint32_t ComputerMenu_Draw(int32_t matrix)
 {
   int32_t * ptrVal1;
-  float fVal2;
-  float fVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  uint32_t uVal6;
-  uint32_t * uPtr7;
+  float floatValue2;
+  float floatValue3;
+  int32_t mode;
+  int32_t mode2;
+  uint32_t uintValue6;
+  uint32_t * uintPtr7;
 
   Computer_Get();
-  iVal4 = Display_GetMode();
-  iVal4 = *(int32_t *)(iVal4 + 4);
-  iVal5 = Display_GetMode();
-  Draw_RectZ(0,0,(float)iVal4,(float)*(int32_t *)(iVal5 + 8),0,0x42fe0000,0,0xc0040000,0xffffffff,
+  mode = Display_GetMode();
+  mode = *(int32_t *)(mode + 4);
+  mode2 = Display_GetMode();
+  Draw_RectZ(0,0,(float)mode,(float)*(int32_t *)(mode2 + 8),0,0x42fe0000,0,0xc0040000,0xffffffff,
              0x44079eb8);
-  uPtr7 = *(uint32_t **)(arg1 + 8);
-  if ((*uPtr7 != 0) && (uPtr7 != (uint32_t *)0x0)) {
+  uintPtr7 = *(uint32_t **)(matrix + 8);
+  if ((*uintPtr7 != 0) && (uintPtr7 != (uint32_t *)0x0)) {
     do {
-      ptrVal1 = (int32_t *)*uPtr7;
+      ptrVal1 = (int32_t *)*uintPtr7;
       if (ptrVal1 == (int32_t *)0x0) {
-        uVal6 = 0;
+        uintValue6 = 0;
       }
       else {
-        uVal6 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        uintValue6 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal6;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue6;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      iVal4 = Screen_GetDrawEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)(uint16_t)uPtr7[7]] != (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)(uint16_t)uPtr7[7]])(uPtr7);
+      mode = Screen_GetDrawEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[mode * 0x180 + (uint32_t)(uint16_t)uintPtr7[7]] != (CodePointer *)0x0) {
+        (*(CodePointer *)(&globalData_00a96ae0)[mode * 0x180 + (uint32_t)(uint16_t)uintPtr7[7]])(uintPtr7);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr7 != (uint32_t *)0x0);
+      uintPtr7 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr7 != (uint32_t *)0x0);
   }
-  if (*(char *)(arg1 + 0x2c) == '\0') {
-    fVal2 = *(float *)(arg1 + 0x24);
-    fVal3 = *(float *)(arg1 + 0x28);
-    iVal4 = Sprite_Width(&globalData_005bddc8);
-    iVal5 = Sprite_Height(&globalData_005bddc8);
-    QVertex_DrawFrame(&globalData_005bddc8,fVal2 - (float)iVal4 * 0.5,fVal3 - (float)iVal5 * 0.5,0x43000000
+  if (*(char *)(matrix + 0x2c) == '\0') {
+    floatValue2 = *(float *)(matrix + 0x24);
+    floatValue3 = *(float *)(matrix + 0x28);
+    mode = Sprite_Width(&globalData_005bddc8);
+    mode2 = Sprite_Height(&globalData_005bddc8);
+    QVertex_DrawFrame(&globalData_005bddc8,floatValue2 - (float)mode * 0.5,floatValue3 - (float)mode2 * 0.5,0x43000000
                       ,0x43000000,0x43000000,0x3f800000,0x44001eb8,0,0x400c0000,0xffffffff);
   }
-  return;
+  return 0;
 }

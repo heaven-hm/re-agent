@@ -3,9 +3,9 @@
  *
  * Name      : Movie_ReadFrame
  * Module    : movie
- * Signature : uint32_t Movie_ReadFrame(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Movie_ReadFrame(int32_t param1, uint32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,24 +15,24 @@
  */
 #include "movie.h"
 
-uint32_t Movie_ReadFrame(int32_t arg1, uint32_t arg2)
+uint32_t Movie_ReadFrame(int32_t param1, uint32_t param2)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
+  uint32_t uintValue1;
+  uint32_t uintValue2;
 
-  uVal2 = 0;
-  uVal1 = Unresolved_004AF7A6(*(uint32_t *)(arg1 + 0x9c),arg2,1,
-                              *(uint32_t *)(arg1 + 0x160),*(uint32_t *)(arg1 + 0x140),0,0)
+  uintValue2 = 0;
+  uintValue1 = ImportThunk_AVIStreamRead(*(uint32_t *)(param1 + 0x9c),param2,1,
+                              *(uint32_t *)(param1 + 0x160),*(uint32_t *)(param1 + 0x140),0,0)
   ;
-  if (uVal1 != 0) {
-    return uVal1 & 0xffffff00;
+  if (uintValue1 != 0) {
+    return uintValue1 & 0xffffff00;
   }
-  uVal1 = Unresolved_004AF7A0(*(uint32_t *)(arg1 + 0x15c),uVal2,arg1 + 300,
-                              *(uint32_t *)(arg1 + 0x160),*(uint32_t *)(arg1 + 0x154),
-                              *(uint32_t *)(arg1 + 0x164));
-  if (uVal1 == 0) {
-    *(uint32_t *)(arg1 + 0x1c) = arg2;
+  uintValue1 = ImportThunk_ICDecompress(*(uint32_t *)(param1 + 0x15c),uintValue2,param1 + 300,
+                              *(uint32_t *)(param1 + 0x160),*(uint32_t *)(param1 + 0x154),
+                              *(uint32_t *)(param1 + 0x164));
+  if (uintValue1 == 0) {
+    *(uint32_t *)(param1 + 0x1c) = param2;
     return 1;
   }
-  return uVal1 & 0xffffff00;
+  return uintValue1 & 0xffffff00;
 }

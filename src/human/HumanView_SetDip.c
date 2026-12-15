@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_SetDip
  * Module    : human
- * Signature : uint32_t HumanView_SetDip(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t HumanView_SetDip(int32_t vector, uint32_t dip)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "human.h"
 
-uint32_t HumanView_SetDip(int32_t arg1, uint32_t arg2)
+uint32_t HumanView_SetDip(int32_t vector, uint32_t dip)
 {
-  *(uint32_t *)(arg1 + 0x1c4) = arg2;
-  *(uint32_t *)(arg1 + 0x1c8) = 0;
-  return;
+  *(uint32_t *)(vector + 0x1c4) = dip;
+  *(uint32_t *)(vector + 0x1c8) = 0;
+  return 0;
 }

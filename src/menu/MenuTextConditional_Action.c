@@ -3,7 +3,7 @@
  *
  * Name      : MenuTextConditional_Action
  * Module    : menu
- * Signature : uint32_t MenuTextConditional_Action(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t MenuTextConditional_Action(int32_t param1, uint32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "menu.h"
 
-uint32_t MenuTextConditional_Action(int32_t arg1, uint32_t arg2)
+uint32_t MenuTextConditional_Action(int32_t param1, uint32_t param2)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
+  uint32_t placeEvent;
+  uint32_t type;
 
-  if (*(int32_t *)(arg1 + 0x214) != 0) {
-    uVal1 = MenuWindow_GetPlaceEvent();
-    uVal2 = MenuWindow_GetType();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uVal1 & 0xff) * 0x180 + (uVal2 & 0xffff)])(arg1,arg2);
+  if (*(int32_t *)(param1 + 0x214) != 0) {
+    placeEvent = MenuWindow_GetPlaceEvent();
+    type = MenuWindow_GetType();
+    (*(CodePointer *)(&globalData_00a96ae0)[(placeEvent & 0xff) * 0x180 + (type & 0xffff)])(param1,param2);
   }
-  return;
+  return 0;
 }

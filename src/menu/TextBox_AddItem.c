@@ -3,7 +3,7 @@
  *
  * Name      : TextBox_AddItem
  * Module    : menu
- * Signature : uint32_t TextBox_AddItem(char *arg1, int32_t arg2)
+ * Signature : uint32_t TextBox_AddItem(char * text, int32_t itemId)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,54 +15,54 @@
  */
 #include "menu.h"
 
-uint32_t TextBox_AddItem(char *arg1, int32_t arg2)
+uint32_t TextBox_AddItem(char * text, int32_t itemId)
 {
   int32_t * ptrVal1;
-  char cVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint32_t uVal5;
-  uint32_t uVal6;
+  char charValue2;
+  int32_t intValue3;
+  int32_t intValue4;
+  uint32_t uintValue5;
+  uint32_t uintValue6;
   int32_t * ptrVal7;
-  char * cPtr8;
-  char * cPtr9;
+  char * charPtr8;
+  char * charPtr9;
 
-  iVal3 = *(int32_t *)(globalData_0057bba0 + 0x21a0);
+  intValue3 = *(int32_t *)(globalData_0057bba0 + 0x21a0);
   ptrVal1 = (int32_t *)(globalData_0057bba0 + 0x21a0);
-  cPtr9 = (char *)(globalData_0057bba0 + 0x9c + iVal3 * 0x108);
-  iVal4 = 0;
-  if (0 < iVal3) {
+  charPtr9 = (char *)(globalData_0057bba0 + 0x9c + intValue3 * 0x108);
+  intValue4 = 0;
+  if (0 < intValue3) {
     ptrVal7 = (int32_t *)(globalData_0057bba0 + 0x19c);
     do {
-      if (*ptrVal7 == arg2) {
-        return;
+      if (*ptrVal7 == itemId) {
+        return 0;
       }
-      iVal4 = iVal4 + 1;
+      intValue4 = intValue4 + 1;
       ptrVal7 = ptrVal7 + 0x42;
-    } while (iVal4 < iVal3);
+    } while (intValue4 < intValue3);
   }
-  uVal5 = 0xffffffff;
-  *(int32_t *)(cPtr9 + 0x100) = arg2;
+  uintValue5 = 0xffffffff;
+  *(int32_t *)(charPtr9 + 0x100) = itemId;
   do {
-    cPtr8 = arg1;
-    if (uVal5 == 0) break;
-    uVal5 = uVal5 - 1;
-    cPtr8 = arg1 + 1;
-    cVal2 = *arg1;
-    arg1 = cPtr8;
-  } while (cVal2 != '\0');
-  uVal5 = ~uVal5;
-  cPtr8 = cPtr8 + -uVal5;
-  for (uVal6 = uVal5 >> 2; uVal6 != 0; uVal6 = uVal6 - 1) {
-    *(uint32_t *)cPtr9 = *(uint32_t *)cPtr8;
-    cPtr8 = cPtr8 + 4;
-    cPtr9 = cPtr9 + 4;
+    charPtr8 = text;
+    if (uintValue5 == 0) break;
+    uintValue5 = uintValue5 - 1;
+    charPtr8 = text + 1;
+    charValue2 = *text;
+    text = charPtr8;
+  } while (charValue2 != '\0');
+  uintValue5 = ~uintValue5;
+  charPtr8 = charPtr8 + -uintValue5;
+  for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
+    *(uint32_t *)charPtr9 = *(uint32_t *)charPtr8;
+    charPtr8 = charPtr8 + 4;
+    charPtr9 = charPtr9 + 4;
   }
-  for (uVal5 = uVal5 & 3; uVal5 != 0; uVal5 = uVal5 - 1) {
-    *cPtr9 = *cPtr8;
-    cPtr8 = cPtr8 + 1;
-    cPtr9 = cPtr9 + 1;
+  for (uintValue5 = uintValue5 & 3; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+    *charPtr9 = *charPtr8;
+    charPtr8 = charPtr8 + 1;
+    charPtr9 = charPtr9 + 1;
   }
   *ptrVal1 = *ptrVal1 + 1;
-  return;
+  return 0;
 }

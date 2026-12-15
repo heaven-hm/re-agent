@@ -3,7 +3,7 @@
  *
  * Name      : Script_RealValue
  * Module    : script
- * Signature : uint32_t Script_RealValue(uint32_t *arg1, double *arg2)
+ * Signature : uint32_t Script_RealValue(uint32_t * out, double * var)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "script.h"
 
-uint32_t Script_RealValue(uint32_t *arg1, double *arg2)
+uint32_t Script_RealValue(uint32_t * out, double * var)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  uint32_t stackU_20;
-  uint32_t stackArr_18 [4];
-  uint8_t * stackUPtr_8;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
+  uint32_t stackUint_20;
+  uint32_t stackBytes_18 [4];
+  uint8_t * stackUintPtr_8;
 
-  stackU_20 = (uint32_t)(int64_t)ROUND(*arg2);
-  stackArr_18[3] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)arg2 + 4));
-  stackArr_18[0] = stackU_20;
-  stackArr_18[2] = *(uint32_t *)arg2;
-  stackUPtr_8 = &globalData_00567c74;
-  uPtr2 = stackArr_18;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg1 = *uPtr2;
-    uPtr2 = uPtr2 + 1;
-    arg1 = arg1 + 1;
+  stackUint_20 = (uint32_t)(int64_t)ROUND(*var);
+  stackBytes_18[3] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)var + 4));
+  stackBytes_18[0] = stackUint_20;
+  stackBytes_18[2] = *(uint32_t *)var;
+  stackUintPtr_8 = &globalData_00567c74;
+  uintPtr2 = stackBytes_18;
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *out = *uintPtr2;
+    uintPtr2 = uintPtr2 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

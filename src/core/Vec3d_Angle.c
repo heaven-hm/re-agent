@@ -3,9 +3,9 @@
  *
  * Name      : Vec3d_Angle
  * Module    : core
- * Signature : long double Vec3d_Angle(double *arg1, double *arg2)
+ * Signature : long double Vec3d_Angle(double * valueA, double * valueB)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,42 +15,42 @@
  */
 #include "core.h"
 
-long double Vec3d_Angle(double *arg1, double *arg2)
+long double Vec3d_Angle(double * valueA, double * valueB)
 {
-  double dVal1;
-  double dVal2;
-  double dVal3;
-  double dVal4;
-  double dVal5;
-  double dVal6;
-  char cVal7;
-  long double fVal8;
-  long double fVal9;
+  double doubleValue1;
+  double doubleValue2;
+  double doubleValue3;
+  double doubleValue4;
+  double doubleValue5;
+  double doubleValue6;
+  char zero;
+  long double floatValue8;
+  long double floatValue9;
 
-  cVal7 = Vec3d_IsZero(arg1);
-  if (cVal7 != '\0') {
+  zero = Vec3d_IsZero(valueA);
+  if (zero != '\0') {
     return (long double)0.0;
   }
-  cVal7 = Vec3d_IsZero(arg2);
-  if (cVal7 != '\0') {
+  zero = Vec3d_IsZero(valueB);
+  if (zero != '\0') {
     return (long double)0.0;
   }
-  dVal1 = arg1[2];
-  dVal2 = arg2[2];
-  dVal3 = arg1[1];
-  dVal4 = arg2[1];
-  dVal5 = *arg1;
-  dVal6 = *arg2;
-  fVal8 = (long double)Vec3d_Length(arg1);
-  fVal9 = (long double)Vec3d_Length(arg2);
-  fVal8 = (long double)(dVal5 * dVal6 + dVal3 * dVal4 + dVal1 * dVal2) /
-          (fVal9 * (long double)(double)fVal8);
-  if ((long double)1.0 <= fVal8) {
+  doubleValue1 = valueA[2];
+  doubleValue2 = valueB[2];
+  doubleValue3 = valueA[1];
+  doubleValue4 = valueB[1];
+  doubleValue5 = *valueA;
+  doubleValue6 = *valueB;
+  floatValue8 = (long double)Vec3d_Length(valueA);
+  floatValue9 = (long double)Vec3d_Length(valueB);
+  floatValue8 = (long double)(doubleValue5 * doubleValue6 + doubleValue3 * doubleValue4 + doubleValue1 * doubleValue2) /
+          (floatValue9 * (long double)(double)floatValue8);
+  if ((long double)1.0 <= floatValue8) {
     return (long double)0.0;
   }
-  if (fVal8 <= (long double)-1.0) {
+  if (floatValue8 <= (long double)-1.0) {
     return (long double)3.1415926535897944;
   }
-  fVal8 = (long double)crt_acos87();
-  return fVal8;
+  floatValue8 = (long double)crt_acos87();
+  return floatValue8;
 }

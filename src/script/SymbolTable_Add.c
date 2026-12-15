@@ -3,7 +3,7 @@
  *
  * Name      : SymbolTable_Add
  * Module    : script
- * Signature : uint32_t SymbolTable_Add(int32_t *arg1, char *arg2, uint32_t arg3)
+ * Signature : uint32_t SymbolTable_Add(int32_t * table, char * name, uint32_t value)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,61 +15,61 @@
  */
 #include "script.h"
 
-uint32_t SymbolTable_Add(int32_t *arg1, char *arg2, uint32_t arg3)
+uint32_t SymbolTable_Add(int32_t * table, char * name, uint32_t value)
 {
-  char * cPtr1;
-  char cVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  char * cPtr6;
-  char * cPtr7;
+  char * charPtr1;
+  char find;
+  int32_t intValue3;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
+  char * charPtr6;
+  char * charPtr7;
 
-  cPtr1 = arg2;
-  cVal2 = SymbolTable_Find(arg1,&arg2,arg2);
-  if (cVal2 != '\0') {
-    Error_Show(string_Symbol_s_already_registered_i_00547e78,cPtr1);
+  charPtr1 = name;
+  find = SymbolTable_Find(table,&name,name);
+  if (find != '\0') {
+    Error_Show(string_Symbol_s_already_registered_i_00547e78,charPtr1);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  uVal4 = 0xffffffff;
-  cPtr6 = cPtr1;
+  uintValue4 = 0xffffffff;
+  charPtr6 = charPtr1;
   do {
-    if (uVal4 == 0) break;
-    uVal4 = uVal4 - 1;
-    cVal2 = *cPtr6;
-    cPtr6 = cPtr6 + 1;
-  } while (cVal2 != '\0');
-  arg2 = (char *)Mem_Alloc(~uVal4 + 0x10,4);
-  *(uint32_t **)((int32_t)arg2 + 8) = (uint32_t *)((int32_t)arg2 + 0x10);
-  *(uint32_t *)((int32_t)arg2 + 0xc) = arg3;
-  uVal4 = 0xffffffff;
-  cPtr6 = cPtr1;
+    if (uintValue4 == 0) break;
+    uintValue4 = uintValue4 - 1;
+    find = *charPtr6;
+    charPtr6 = charPtr6 + 1;
+  } while (find != '\0');
+  name = ((char *)igi_ptr((uintptr_t)(Mem_Alloc(~uintValue4 + 0x10,4))));
+  *(uint32_t **)((int32_t)name + 8) = (uint32_t *)((int32_t)name + 0x10);
+  *(uint32_t *)((int32_t)name + 0xc) = value;
+  uintValue4 = 0xffffffff;
+  charPtr6 = charPtr1;
   do {
-    cPtr7 = cPtr6;
-    if (uVal4 == 0) break;
-    uVal4 = uVal4 - 1;
-    cPtr7 = cPtr6 + 1;
-    cVal2 = *cPtr6;
-    cPtr6 = cPtr7;
-  } while (cVal2 != '\0');
-  uVal4 = ~uVal4;
-  cPtr6 = cPtr7 + -uVal4;
-  cPtr7 = *(char **)((int32_t)arg2 + 8);
-  for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-    *(uint32_t *)cPtr7 = *(uint32_t *)cPtr6;
-    cPtr6 = cPtr6 + 4;
-    cPtr7 = cPtr7 + 4;
+    charPtr7 = charPtr6;
+    if (uintValue4 == 0) break;
+    uintValue4 = uintValue4 - 1;
+    charPtr7 = charPtr6 + 1;
+    find = *charPtr6;
+    charPtr6 = charPtr7;
+  } while (find != '\0');
+  uintValue4 = ~uintValue4;
+  charPtr6 = charPtr7 + -uintValue4;
+  charPtr7 = *(char **)((int32_t)name + 8);
+  for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+    *((uint32_t *)igi_ptr((uintptr_t)(charPtr7))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr6)));
+    charPtr6 = charPtr6 + 4;
+    charPtr7 = charPtr7 + 4;
   }
-  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *cPtr7 = *cPtr6;
-    cPtr6 = cPtr6 + 1;
-    cPtr7 = cPtr7 + 1;
+  for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+    *charPtr7 = *charPtr6;
+    charPtr6 = charPtr6 + 1;
+    charPtr7 = charPtr7 + 1;
   }
-  *(uint32_t *)((int32_t)arg2 + 4) = 0;
-  *(uint32_t *)arg2 = 0;
-  iVal3 = SymbolTable_Hash(cPtr1,arg1[1]);
-  List_AddHead(*arg1 + iVal3 * 0xc,arg2);
-  return *(uint32_t *)((int32_t)arg2 + 8);
+  *(uint32_t *)((int32_t)name + 4) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)(name))) = 0;
+  intValue3 = SymbolTable_Hash(charPtr1,table[1]);
+  List_AddHead(*table + intValue3 * 0xc,name);
+  return *(uint32_t *)((int32_t)name + 8);
 }

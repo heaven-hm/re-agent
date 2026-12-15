@@ -3,7 +3,7 @@
  *
  * Name      : Qvm_OpCall
  * Module    : qtask
- * Signature : uint32_t Qvm_OpCall(int32_t *arg1)
+ * Signature : uint32_t Qvm_OpCall(int32_t * virtualMachine)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,64 +15,64 @@
  */
 #include "qtask.h"
 
-uint32_t Qvm_OpCall(int32_t *arg1)
+uint32_t Qvm_OpCall(int32_t * virtualMachine)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  int32_t iVal4;
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t intValue3;
+  int32_t intValue4;
   int32_t * ptrVal5;
-  int32_t iVal6;
-  uint32_t * uPtr7;
-  int32_t iVal8;
-  uint32_t * uPtr9;
+  int32_t intValue6;
+  uint32_t * uintPtr7;
+  int32_t intValue8;
+  uint32_t * uintPtr9;
   int32_t aiStack_2c [3];
   int32_t * piStack_20;
-  int32_t stackI_1c;
-  uint32_t stackArr_18 [2];
-  double stackD_10;
-  uint32_t stackU_8;
+  int32_t stackInt_1c;
+  uint32_t stackBytes_18 [2];
+  double stackDouble_10;
+  uint32_t stackUint_8;
 
-  ptrVal5 = arg1;
-  Qvm_SaveStack(arg1);
-  iVal6 = Qvm_PopSymbol(ptrVal5,&arg1);
-  if (iVal6 != 0) {
-    if (*arg1 == 1) {
-      iVal6 = ptrVal5[5];
-      iVal1 = ptrVal5[7];
-      stackI_1c = *ptrVal5 + iVal6;
-      iVal2 = ptrVal5[6];
-      iVal3 = *(int32_t *)(stackI_1c + 1);
-      stackI_1c = stackI_1c + 5;
+  ptrVal5 = virtualMachine;
+  Qvm_SaveStack(virtualMachine);
+  intValue6 = Qvm_PopSymbol(ptrVal5,&virtualMachine);
+  if (intValue6 != 0) {
+    if (*virtualMachine == 1) {
+      intValue6 = ptrVal5[5];
+      intValue1 = ptrVal5[7];
+      stackInt_1c = *ptrVal5 + intValue6;
+      intValue2 = ptrVal5[6];
+      intValue3 = *(int32_t *)(stackInt_1c + 1);
+      stackInt_1c = stackInt_1c + 5;
       aiStack_2c[2] = 0;
       aiStack_2c[1] = 1;
       piStack_20 = ptrVal5;
-      aiStack_2c[0] = iVal3;
-      uPtr7 = (uint32_t *)(*(CodePointer *)arg1[4])(stackArr_18,arg1[6],aiStack_2c);
-      iVal4 = ptrVal5[8];
-      uPtr9 = stackArr_18;
-      for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
-        *uPtr9 = *uPtr7;
-        uPtr7 = uPtr7 + 1;
-        uPtr9 = uPtr9 + 1;
+      aiStack_2c[0] = intValue3;
+      uintPtr7 = (uint32_t *)(*(CodePointer *)virtualMachine[4])(stackBytes_18,virtualMachine[6],aiStack_2c);
+      intValue4 = ptrVal5[8];
+      uintPtr9 = stackBytes_18;
+      for (intValue8 = 6; intValue8 != 0; intValue8 = intValue8 + -1) {
+        *uintPtr9 = *uintPtr7;
+        uintPtr7 = uintPtr7 + 1;
+        uintPtr9 = uintPtr9 + 1;
       }
-      if (iVal4 != 0) {
-        return;
+      if (intValue4 != 0) {
+        return 0;
       }
       ptrVal5[0xb] = 0;
-      ptrVal5[7] = iVal1;
-      ptrVal5[5] = iVal6 + 5 + iVal3 * 4;
-      ptrVal5[6] = iVal2;
-      if (arg1[1] == 3) {
-        Qvm_PushString(ptrVal5,stackU_8,3);
-        return;
+      ptrVal5[7] = intValue1;
+      ptrVal5[5] = intValue6 + 5 + intValue3 * 4;
+      ptrVal5[6] = intValue2;
+      if (virtualMachine[1] == 3) {
+        Qvm_PushString(ptrVal5,stackUint_8,3);
+        return 0;
       }
-      if (arg1[1] == 2) {
-        Qvm_PushFloat(ptrVal5,(float)stackD_10);
-        return;
+      if (virtualMachine[1] == 2) {
+        Qvm_PushFloat(ptrVal5,(float)stackDouble_10);
+        return 0;
       }
-      Qvm_PushInt(ptrVal5,stackArr_18[0]);
-      return;
+      Qvm_PushInt(ptrVal5,stackBytes_18[0]);
+      return 0;
     }
     ptrVal5[8] = 9;
     ptrVal5[4] = ptrVal5[5];
@@ -82,5 +82,5 @@ uint32_t Qvm_OpCall(int32_t *arg1)
     ptrVal5[4] = ptrVal5[5];
     Qvm_RestoreStack(ptrVal5);
   }
-  return;
+  return 0;
 }

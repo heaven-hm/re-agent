@@ -18,5 +18,5 @@
 uint32_t StatusMessages_Load(void)
 {
   globalData_005c8a40 = Resource_Load(string_LANGUAGE_messages_res_00540b44,0);
-  return;
+  return 0;
 }

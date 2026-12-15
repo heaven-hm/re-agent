@@ -17,36 +17,36 @@
 
 uint32_t DebugText_DrawText(void)
 {
-  char cVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t local_18;
-  uint32_t local_14;
-  float local_10;
-  float local_c;
+  char mode;
+  int32_t mode2;
+  uint32_t uintValue3;
+  uint32_t localVar_18;
+  uint32_t localVar_14;
+  float localVar_10;
+  float localVar_c;
 
   if (globalData_00a5ea74 != '\0') {
-    cVal1 = Mem_GetMode();
-    if (cVal1 == '\0') {
+    mode = Mem_GetMode();
+    if (mode == '\0') {
       Mem_SetDefaultMode();
     }
     if (globalData_005488d8 != '\0') {
-      local_18 = 0;
-      local_14 = 0;
-      iVal2 = Display_GetMode();
-      local_10 = (float)*(int32_t *)(iVal2 + 4);
-      iVal2 = Display_GetMode();
-      local_c = (float)*(int32_t *)(iVal2 + 8);
-      Scene_SetRect(&globalData_00a5eb80,&local_18);
+      localVar_18 = 0;
+      localVar_14 = 0;
+      mode2 = Display_GetMode();
+      localVar_10 = (float)*(int32_t *)(mode2 + 4);
+      mode2 = Display_GetMode();
+      localVar_c = (float)*(int32_t *)(mode2 + 8);
+      Scene_SetRect(&globalData_00a5eb80,&localVar_18);
     }
     globalData_00a5ebd4 = Sprite_New(string_LOCAL_debug_fnt_0054d958);
-    uVal3 = Grid_New(globalData_00a5ebd0[4],globalData_00a5ebd0[5],globalData_00a5ebd4);
-    *globalData_00a5ebd0 = uVal3;
+    uintValue3 = Grid_New(((uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0))[4],((uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0))[5],globalData_00a5ebd4);
+    (*(uint32_t *)igi_ptr((uintptr_t)globalData_00a5ebd0)) = uintValue3;
     globalData_00a5ea74 = '\0';
-    if (cVal1 == '\0') {
+    if (mode == '\0') {
       Mem_ClearMode();
     }
   }
   TextWin_Draw(globalData_00a5ebd0);
-  return;
+  return 0;
 }

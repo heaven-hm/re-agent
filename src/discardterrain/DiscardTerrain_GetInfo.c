@@ -3,7 +3,7 @@
  *
  * Name      : DiscardTerrain_GetInfo
  * Module    : discardterrain
- * Signature : uint32_t DiscardTerrain_GetInfo(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t DiscardTerrain_GetInfo(int32_t deltaTime, uint32_t * info)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,35 +15,35 @@
  */
 #include "discardterrain.h"
 
-uint32_t DiscardTerrain_GetInfo(int32_t arg1, uint32_t *arg2)
+uint32_t DiscardTerrain_GetInfo(int32_t deltaTime, uint32_t * info)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
+  uint32_t uintValue1;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
 
-  uPtr3 = (uint32_t *)(arg1 + 0xf0);
-  uPtr4 = arg2;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr4 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr4 = uPtr4 + 1;
+  uintPtr3 = (uint32_t *)(deltaTime + 0xf0);
+  uintPtr4 = info;
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr4 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  arg2[6] = 0;
-  arg2[7] = 0;
-  arg2[8] = 0;
-  arg2[9] = 0x3f800000;
-  arg2[10] = 0;
-  arg2[0xb] = 0;
-  arg2[0xc] = 0;
-  arg2[0xd] = 0x3f800000;
-  arg2[0xe] = 0;
-  arg2[0xf] = 0;
-  arg2[0x10] = 0;
-  arg2[0x11] = 0x3f800000;
-  arg2[0x12] = 0;
-  uVal1 = *(uint32_t *)(arg1 + 0x150);
-  arg2[0x14] = 0;
-  arg2[0x13] = (float)(0x40000000 >> ((uint8_t)uVal1 & 0x1f));
-  return;
+  info[6] = 0;
+  info[7] = 0;
+  info[8] = 0;
+  info[9] = 0x3f800000;
+  info[10] = 0;
+  info[0xb] = 0;
+  info[0xc] = 0;
+  info[0xd] = 0x3f800000;
+  info[0xe] = 0;
+  info[0xf] = 0;
+  info[0x10] = 0;
+  info[0x11] = 0x3f800000;
+  info[0x12] = 0;
+  uintValue1 = *(uint32_t *)(deltaTime + 0x150);
+  info[0x14] = 0;
+  info[0x13] = (float)(0x40000000 >> ((uint8_t)uintValue1 & 0x1f));
+  return 0;
 }

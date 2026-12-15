@@ -17,19 +17,19 @@
 
 uint32_t TerrDraw_Init(void)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
 
   Direct3D_AddSetModeCallback(TerrDraw_SetMode);
   Direct3D_AddUnsetModeCallback(TerrDraw_UnsetMode);
   Direct3D_AddRestoreCallback(TerrDraw_Restore);
-  uPtr2 = &globalData_00a7e080;
+  uintPtr2 = &globalData_00a7e080;
   do {
-    uPtr1 = uPtr2 + 1;
-    *uPtr2 = uPtr1;
-    uPtr2[2] = uPtr2;
-    uPtr2 = uPtr2 + 3;
-    *uPtr1 = 0;
-  } while ((int32_t)uPtr2 < 0xa7f85c);
-  return;
+    uintPtr1 = uintPtr2 + 1;
+    *uintPtr2 = uintPtr1;
+    uintPtr2[2] = uintPtr2;
+    uintPtr2 = uintPtr2 + 3;
+    *uintPtr1 = 0;
+  } while ((int32_t)uintPtr2 < 0xa7f85c);
+  return 0;
 }

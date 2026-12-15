@@ -3,7 +3,7 @@
  *
  * Name      : Coll_GetHitMaterial
  * Module    : physics
- * Signature : uint8_t Coll_GetHitMaterial(uint32_t arg1, double *arg2)
+ * Signature : uint8_t Coll_GetHitMaterial(uint32_t task, double * param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,65 +15,65 @@
  */
 #include "physics.h"
 
-uint8_t Coll_GetHitMaterial(uint32_t arg1, double *arg2)
+uint8_t Coll_GetHitMaterial(uint32_t task, double * param)
 {
-  int64_t lVal1;
-  float fVal2;
-  double dVal3;
-  double dVal4;
-  int32_t iVal5;
-  uint8_t bVal6;
-  uint8_t bVal7;
-  int32_t iVal8;
-  int32_t iVal9;
-  int32_t iVal10;
-  int32_t iVal11;
-  int32_t * local_18;
-  int32_t local_14;
-  uint32_t local_10;
-  int32_t local_8;
+  int64_t longValue1;
+  float floatValue2;
+  double doubleValue3;
+  double doubleValue4;
+  int32_t intValue5;
+  uint8_t byteValue6;
+  uint8_t byteValue7;
+  int32_t entryOffset;
+  int32_t intValue9;
+  int32_t intValue10;
+  int32_t intValue11;
+  int32_t * localVar_18;
+  int32_t localVar_14;
+  uint32_t localVar_10;
+  int32_t localVar_8;
 
   if (globalData_00b97d20 == 0) {
     Coll_ResetMods();
-    Coll_SendEventAll(arg1,0xd,0,arg2,0x20000000);
+    Coll_SendEventAll(task,0xd,0,param,0x20000000);
   }
-  local_10 = 0;
-  local_14 = globalData_00b97df8 + -1;
-  if (-1 < local_14) {
-    local_18 = (int32_t *)(&globalData_00b97da0 + local_14 * 4);
+  localVar_10 = 0;
+  localVar_14 = globalData_00b97df8 + -1;
+  if (-1 < localVar_14) {
+    localVar_18 = (int32_t *)(&globalData_00b97da0 + localVar_14 * 4);
     do {
-      iVal8 = *local_18 * 0x30;
-      dVal3 = (*arg2 - *(double *)(&globalData_00ba5098 + iVal8)) *
-              (double)*(float *)(&globalData_00ba5090 + iVal8);
-      fVal2 = (float)(((long double)arg2[1] - (long double)*(double *)(&globalData_00ba50a0 + iVal8)) *
-                     (long double)*(float *)(&globalData_00ba5090 + iVal8));
-      lVal1 = (int64_t)ROUND(dVal3);
-      local_8 = (int32_t)lVal1;
-      iVal5 = local_8;
-      local_8 = (int32_t)(int64_t)ROUND(fVal2);
-      bVal6 = (uint8_t)lVal1;
-      dVal3 = dVal3 - (double)iVal5;
-      iVal10 = *(int32_t *)(&globalData_00ba50a8 + iVal8) +
-               (local_8 << ((uint8_t)*(uint32_t *)(&globalData_00ba508c + iVal8) & 0x1f));
-      iVal11 = iVal5 + 1 >> 3;
-      dVal4 = (double)(*(uint8_t *)((iVal5 >> 3) + iVal10) >> (bVal6 & 7) & 1);
-      bVal7 = (uint8_t)(iVal5 + 1) & 7;
-      iVal9 = (local_8 + 1 << ((uint8_t)*(uint32_t *)(&globalData_00ba508c + iVal8) & 0x1f)) +
-              *(int32_t *)(&globalData_00ba50a8 + iVal8);
-      bVal6 = *(uint8_t *)((iVal5 >> 3) + iVal9) >> (bVal6 & 7) & 1;
-      dVal4 = ((double)(*(uint8_t *)(iVal11 + iVal10) >> bVal7 & 1) - dVal4) * dVal3 + dVal4;
+      entryOffset = *localVar_18 * 0x30;
+      doubleValue3 = (*param - *(double *)(&globalData_00ba5098 + entryOffset)) *
+              (double)*(float *)(&globalData_00ba5090 + entryOffset);
+      floatValue2 = (float)(((long double)param[1] - (long double)*(double *)(&globalData_00ba50a0 + entryOffset)) *
+                     (long double)*(float *)(&globalData_00ba5090 + entryOffset));
+      longValue1 = (int64_t)ROUND(doubleValue3);
+      localVar_8 = (int32_t)longValue1;
+      intValue5 = localVar_8;
+      localVar_8 = (int32_t)(int64_t)ROUND(floatValue2);
+      byteValue6 = (uint8_t)longValue1;
+      doubleValue3 = doubleValue3 - (double)intValue5;
+      intValue10 = *(int32_t *)(&globalData_00ba50a8 + entryOffset) +
+               (localVar_8 << ((uint8_t)*(uint32_t *)(&globalData_00ba508c + entryOffset) & 0x1f));
+      intValue11 = intValue5 + 1 >> 3;
+      doubleValue4 = (double)(*(uint8_t *)((intValue5 >> 3) + intValue10) >> (byteValue6 & 7) & 1);
+      byteValue7 = (uint8_t)(intValue5 + 1) & 7;
+      intValue9 = (localVar_8 + 1 << ((uint8_t)*(uint32_t *)(&globalData_00ba508c + entryOffset) & 0x1f)) +
+              *(int32_t *)(&globalData_00ba50a8 + entryOffset);
+      byteValue6 = *(uint8_t *)((intValue5 >> 3) + intValue9) >> (byteValue6 & 7) & 1;
+      doubleValue4 = ((double)(*(uint8_t *)(intValue11 + intValue10) >> byteValue7 & 1) - doubleValue4) * doubleValue3 + doubleValue4;
       if (0.30000001192092896 <=
-          ((((double)(*(uint8_t *)(iVal11 + iVal9) >> bVal7 & 1) - (double)bVal6) * dVal3 +
-           (double)bVal6) - dVal4) * ((double)fVal2 - (double)local_8) + dVal4) {
-        local_10 = (uint32_t)(uint8_t)(&globalData_00ba5080)[iVal8];
+          ((((double)(*(uint8_t *)(intValue11 + intValue9) >> byteValue7 & 1) - (double)byteValue6) * doubleValue3 +
+           (double)byteValue6) - doubleValue4) * ((double)floatValue2 - (double)localVar_8) + doubleValue4) {
+        localVar_10 = (uint32_t)(uint8_t)(&globalData_00ba5080)[entryOffset];
         break;
       }
-      local_14 = local_14 + -1;
-      local_18 = local_18 + -1;
-    } while (-1 < local_14);
+      localVar_14 = localVar_14 + -1;
+      localVar_18 = localVar_18 + -1;
+    } while (-1 < localVar_14);
   }
   if (globalData_00b97d20 == 0) {
     Coll_ResetMods();
   }
-  return (&globalData_00c28fe0)[local_10 * 900];
+  return (&globalData_00c28fe0)[localVar_10 * 900];
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_GetRadius
  * Module    : fx
- * Signature : long double Particle2D_GetRadius(int32_t arg1)
+ * Signature : long double Particle2D_GetRadius(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "fx.h"
 
-long double Particle2D_GetRadius(int32_t arg1)
+long double Particle2D_GetRadius(int32_t task)
 {
-  long double fVal1;
-  double local_18;
-  double local_10;
-  double local_8;
+  long double floatValue1;
+  double localVar_18;
+  double localVar_10;
+  double localVar_8;
 
-  local_18 = *(double *)(arg1 + 0xa0) - *(double *)(arg1 + 0x88);
-  local_10 = *(double *)(arg1 + 0xa8) - *(double *)(arg1 + 0x90);
-  local_8 = *(double *)(arg1 + 0xb0) - *(double *)(arg1 + 0x98);
-  if (((local_18 == 0.0) && (local_10 == 0.0)) && (local_8 == 0.0)) {
+  localVar_18 = *(double *)(task + 0xa0) - *(double *)(task + 0x88);
+  localVar_10 = *(double *)(task + 0xa8) - *(double *)(task + 0x90);
+  localVar_8 = *(double *)(task + 0xb0) - *(double *)(task + 0x98);
+  if (((localVar_18 == 0.0) && (localVar_10 == 0.0)) && (localVar_8 == 0.0)) {
     return (long double)1.0;
   }
-  fVal1 = (long double)Vec3d_Length(&local_18);
-  fVal1 = fVal1 * (long double)0.5 + (long double)8192.0;
-  if (fVal1 < (long double)1.0) {
-    fVal1 = (long double)1.0;
+  floatValue1 = (long double)Vec3d_Length(&localVar_18);
+  floatValue1 = floatValue1 * (long double)0.5 + (long double)8192.0;
+  if (floatValue1 < (long double)1.0) {
+    floatValue1 = (long double)1.0;
   }
-  return fVal1;
+  return floatValue1;
 }

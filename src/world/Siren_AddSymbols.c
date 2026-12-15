@@ -3,7 +3,7 @@
  *
  * Name      : Siren_AddSymbols
  * Module    : world
- * Signature : uint32_t Siren_AddSymbols(int32_t arg1)
+ * Signature : uint32_t Siren_AddSymbols(int32_t text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "world.h"
 
-uint32_t Siren_AddSymbols(int32_t arg1)
+uint32_t Siren_AddSymbols(int32_t text)
 {
-  uint16_t uVal1;
-  int32_t iVal2;
-  uint8_t stackArr_c0 [64];
-  uint8_t stackArr_80 [128];
+  uint16_t type;
+  int32_t activateEvent;
+  uint8_t stackBytes_c0 [64];
+  uint8_t stackBytes_80 [128];
 
-  if (*(char *)(arg1 + 0x2d2) == '\0') {
-    *(uint8_t *)(arg1 + 0x2d2) = 1;
-    uVal1 = ExplodeObject_GetType();
-    iVal2 = Level_GetActivateEvent();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal1 + iVal2 * 0x180])(arg1);
-    Task_GetName(stackArr_c0,arg1);
-    Game_DataSymbolLoad(stackArr_80,string_s_isOn_0053b68c,stackArr_c0);
-    Script_RegisterBool8(stackArr_80,arg1 + 0x2d0);
-    Game_DataSymbolLoad(stackArr_80,string_s_isLastOn_0053c734,stackArr_c0);
-    Script_RegisterBool8(stackArr_80,arg1 + 0x2d1);
+  if (*(char *)(text + 0x2d2) == '\0') {
+    *(uint8_t *)(text + 0x2d2) = 1;
+    type = ExplodeObject_GetType();
+    activateEvent = Level_GetActivateEvent();
+    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + activateEvent * 0x180])(text);
+    Task_GetName(stackBytes_c0,text);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
+    Script_RegisterBool8(stackBytes_80,text + 0x2d0);
+    Game_DataSymbolLoad(stackBytes_80,string_s_isLastOn_0053c734,stackBytes_c0);
+    Script_RegisterBool8(stackBytes_80,text + 0x2d1);
   }
-  return;
+  return 0;
 }

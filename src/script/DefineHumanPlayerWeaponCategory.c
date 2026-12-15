@@ -3,7 +3,7 @@
  *
  * Name      : DefineHumanPlayerWeaponCategory
  * Module    : script
- * Signature : uint32_t DefineHumanPlayerWeaponCategory(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t DefineHumanPlayerWeaponCategory(uint32_t * resultOut, uint32_t unused, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "script.h"
 
-uint32_t DefineHumanPlayerWeaponCategory(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t DefineHumanPlayerWeaponCategory(uint32_t * resultOut, uint32_t unused, uint32_t args)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint8_t ** uPtrPtr5;
-  uint32_t * uPtr6;
-  uint32_t * stackUPtr_1c;
-  uint8_t * stackPtrArr_18 [6];
+  int32_t argInt;
+  uint32_t argInt2;
+  int32_t intValue3;
+  int32_t intValue4;
+  uint8_t ** uintPtrPtr5;
+  uint32_t * uintPtr6;
+  uint32_t * stackUintPtr_1c;
+  uint8_t * stackPtrArray_18 [6];
 
-  stackUPtr_1c = &globalData_0056e0a4;
-  iVal1 = 0;
+  stackUintPtr_1c = &globalData_0056e0a4;
+  argInt = 0;
   do {
-    iVal3 = iVal1 + 1;
-    iVal1 = Script_GetArgInt(arg3,iVal1);
-    stackUPtr_1c[-1] = iVal1;
-    if (0 < iVal1) {
-      iVal4 = iVal3;
-      uPtr6 = stackUPtr_1c;
+    intValue3 = argInt + 1;
+    argInt = Script_GetArgInt(args,argInt);
+    stackUintPtr_1c[-1] = argInt;
+    if (0 < argInt) {
+      intValue4 = intValue3;
+      uintPtr6 = stackUintPtr_1c;
       do {
-        iVal3 = iVal4 + 1;
-        uVal2 = Script_GetArgInt(arg3,iVal4);
-        *uPtr6 = uVal2;
-        uPtr6 = uPtr6 + 1;
-        iVal1 = iVal1 + -1;
-        iVal4 = iVal3;
-      } while (iVal1 != 0);
+        intValue3 = intValue4 + 1;
+        argInt2 = Script_GetArgInt(args,intValue4);
+        *uintPtr6 = argInt2;
+        uintPtr6 = uintPtr6 + 1;
+        argInt = argInt + -1;
+        intValue4 = intValue3;
+      } while (argInt != 0);
     }
-    stackUPtr_1c = stackUPtr_1c + 9;
-    iVal1 = iVal3;
-  } while ((int32_t)stackUPtr_1c < 0x56e1e8);
-  stackPtrArr_18[0] = (uint8_t *)0x1;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x3ff00000;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr5 = stackPtrArr_18;
-  for (iVal1 = 6; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *arg1 = *uPtrPtr5;
-    uPtrPtr5 = uPtrPtr5 + 1;
-    arg1 = arg1 + 1;
+    stackUintPtr_1c = stackUintPtr_1c + 9;
+    argInt = intValue3;
+  } while ((int32_t)stackUintPtr_1c < 0x56e1e8);
+  stackPtrArray_18[0] = ((uint8_t *)igi_ptr((uintptr_t)(0x1)));
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = ((uint8_t *)igi_ptr((uintptr_t)(0x3ff00000)));
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr5 = stackPtrArray_18;
+  for (argInt = 6; argInt != 0; argInt = argInt + -1) {
+    *resultOut = *uintPtrPtr5;
+    uintPtrPtr5 = uintPtrPtr5 + 1;
+    resultOut = resultOut + 1;
   }
-  return;
+  return 0;
 }

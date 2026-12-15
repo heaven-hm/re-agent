@@ -3,7 +3,7 @@
  *
  * Name      : SoundGraph_Eval
  * Module    : sound
- * Signature : uint32_t SoundGraph_Eval(float *arg1, float *arg2, double arg3)
+ * Signature : uint32_t SoundGraph_Eval(float * out, float * graph, double coordX)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "sound.h"
 
-uint32_t SoundGraph_Eval(float *arg1, float *arg2, double arg3)
+uint32_t SoundGraph_Eval(float * out, float * graph, double coordX)
 {
-  int32_t iVal1;
-  float fVal2;
-  int32_t local_8;
+  int32_t intValue1;
+  float floatValue2;
+  int32_t localVar_8;
 
-  if (1.0 <= arg3) {
-    *arg1 = arg2[10];
-    return;
+  if (1.0 <= coordX) {
+    *out = graph[10];
+    return 0;
   }
-  if (arg3 <= 0.0) {
-    *arg1 = *arg2;
-    return;
+  if (coordX <= 0.0) {
+    *out = *graph;
+    return 0;
   }
-  local_8 = (int32_t)(int64_t)ROUND(arg3 * 10.0);
-  iVal1 = local_8 + 1;
-  fVal2 = (float)local_8 * 0.1;
-  if (fVal2 == arg3) {
-    *arg1 = arg2[local_8];
-    return;
+  localVar_8 = (int32_t)(int64_t)ROUND(coordX * 10.0);
+  intValue1 = localVar_8 + 1;
+  floatValue2 = (float)localVar_8 * 0.1;
+  if (floatValue2 == coordX) {
+    *out = graph[localVar_8];
+    return 0;
   }
-  if ((float)iVal1 * 0.1 == arg3) {
-    *arg1 = arg2[iVal1];
-    return;
+  if ((float)intValue1 * 0.1 == coordX) {
+    *out = graph[intValue1];
+    return 0;
   }
-  *arg1 = (arg3 - fVal2) *
-             ((arg2[iVal1] - arg2[local_8]) / ((float)iVal1 * 0.1 - fVal2)) + arg2[local_8]
+  *out = (coordX - floatValue2) *
+             ((graph[intValue1] - graph[localVar_8]) / ((float)intValue1 * 0.1 - floatValue2)) + graph[localVar_8]
   ;
-  return;
+  return 0;
 }

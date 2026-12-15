@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_CheckContacts
  * Module    : physics
- * Signature : uint32_t PhysicsObj_CheckContacts(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
+ * Signature : uint32_t PhysicsObj_CheckContacts(int32_t object, uint32_t world, uint32_t event, uint32_t message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,100 +15,100 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObj_CheckContacts(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4)
+uint32_t PhysicsObj_CheckContacts(int32_t object, uint32_t world, uint32_t event, uint32_t message)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
-  float fVal8;
-  float fVal9;
-  float fVal10;
-  float fVal11;
-  float fVal12;
-  float fVal13;
-  float fVal14;
-  float fVal15;
-  float fVal16;
-  float fVal17;
-  float fVal18;
-  float * fPtr19;
-  int32_t iVal20;
-  double * dPtr21;
-  double * dPtr22;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
+  float floatValue8;
+  float floatValue9;
+  float floatValue10;
+  float floatValue11;
+  float floatValue12;
+  float floatValue13;
+  float floatValue14;
+  float floatValue15;
+  float floatValue16;
+  float floatValue17;
+  float floatValue18;
+  float * floatPtr19;
+  int32_t intValue20;
+  double * doublePtr21;
+  double * doublePtr22;
   int32_t * ptrVal23;
-  uint32_t * uPtr24;
-  int32_t local_cd4;
-  int32_t local_cd0;
-  int32_t local_cc0 [22];
-  uint32_t local_c68 [44];
-  uint8_t local_bb8 [8];
-  double local_bb0 [65];
-  uint8_t local_9a8 [80];
-  int32_t local_958 [597];
+  uint32_t * uintPtr24;
+  int32_t localVar_cd4;
+  int32_t localVar_cd0;
+  int32_t localVar_cc0 [22];
+  uint32_t localVar_c68 [44];
+  uint8_t localVar_bb8 [8];
+  double localVar_bb0 [65];
+  uint8_t localVar_9a8 [80];
+  int32_t localVar_958 [597];
 
-  local_cd4 = 0;
-  local_cd0 = 0;
-  uPtr24 = local_c68;
-  ptrVal23 = local_cc0;
-  fPtr19 = (float *)(arg1 + 0x1d0);
-  dPtr21 = local_bb0;
+  localVar_cd4 = 0;
+  localVar_cd0 = 0;
+  uintPtr24 = localVar_c68;
+  ptrVal23 = localVar_cc0;
+  floatPtr19 = (float *)(object + 0x1d0);
+  doublePtr21 = localVar_bb0;
   do {
-    dPtr22 = dPtr21;
-    if ((*(char *)(uintptr_t)(int64_t)(((int32_t)fPtr19 + 5)) != '\0') && (*(char *)(fPtr19 + 1) != '\0')) {
-      fVal1 = *(float *)(arg1 + 0x78);
-      fVal2 = *fPtr19;
-      fVal3 = *(float *)(arg1 + 0x74);
-      fVal4 = fPtr19[-1];
-      *ptrVal23 = local_cd0;
-      local_cd4 = local_cd4 + 1;
-      *uPtr24 = 0;
-      fVal5 = *(float *)(arg1 + 0x70);
-      fVal6 = fPtr19[-2];
-      uPtr24[1] = 0x40d40000;
-      dPtr22 = dPtr21 + 3;
-      fVal7 = *(float *)(arg1 + 0x84);
-      fVal8 = *fPtr19;
-      fVal9 = *(float *)(arg1 + 0x80);
-      fVal10 = fPtr19[-1];
+    doublePtr22 = doublePtr21;
+    if ((*(char *)(uintptr_t)(int64_t)(((int32_t)floatPtr19 + 5)) != '\0') && (*(char *)(floatPtr19 + 1) != '\0')) {
+      floatValue1 = *(float *)(object + 0x78);
+      floatValue2 = *floatPtr19;
+      floatValue3 = *(float *)(object + 0x74);
+      floatValue4 = floatPtr19[-1];
+      *ptrVal23 = localVar_cd0;
+      localVar_cd4 = localVar_cd4 + 1;
+      *uintPtr24 = 0;
+      floatValue5 = *(float *)(object + 0x70);
+      floatValue6 = floatPtr19[-2];
+      uintPtr24[1] = 0x40d40000;
+      doublePtr22 = doublePtr21 + 3;
+      floatValue7 = *(float *)(object + 0x84);
+      floatValue8 = *floatPtr19;
+      floatValue9 = *(float *)(object + 0x80);
+      floatValue10 = floatPtr19[-1];
       ptrVal23 = ptrVal23 + 1;
-      uPtr24 = uPtr24 + 2;
-      fVal11 = *(float *)(arg1 + 0x7c);
-      fVal12 = fPtr19[-2];
-      fVal13 = *(float *)(arg1 + 0x90);
-      fVal14 = *fPtr19;
-      fVal15 = *(float *)(arg1 + 0x8c);
-      fVal16 = fPtr19[-1];
-      fVal17 = *(float *)(arg1 + 0x88);
-      fVal18 = fPtr19[-2];
-      dPtr21[-1] = (double)(fVal5 * fVal6 + fVal3 * fVal4 + fVal1 * fVal2);
-      *dPtr21 = (double)(fVal11 * fVal12 + fVal9 * fVal10 + fVal7 * fVal8);
-      dPtr21[1] = (double)(fVal17 * fVal18 + fVal15 * fVal16 + fVal13 * fVal14);
-      dPtr21[-1] = *(double *)(arg1 + 0x20) + dPtr21[-1];
-      *dPtr21 = *(double *)(arg1 + 0x28) + *dPtr21;
-      dPtr21[1] = *(double *)(arg1 + 0x30) + dPtr21[1];
+      uintPtr24 = uintPtr24 + 2;
+      floatValue11 = *(float *)(object + 0x7c);
+      floatValue12 = floatPtr19[-2];
+      floatValue13 = *(float *)(object + 0x90);
+      floatValue14 = *floatPtr19;
+      floatValue15 = *(float *)(object + 0x8c);
+      floatValue16 = floatPtr19[-1];
+      floatValue17 = *(float *)(object + 0x88);
+      floatValue18 = floatPtr19[-2];
+      doublePtr21[-1] = (double)(floatValue5 * floatValue6 + floatValue3 * floatValue4 + floatValue1 * floatValue2);
+      *doublePtr21 = (double)(floatValue11 * floatValue12 + floatValue9 * floatValue10 + floatValue7 * floatValue8);
+      doublePtr21[1] = (double)(floatValue17 * floatValue18 + floatValue15 * floatValue16 + floatValue13 * floatValue14);
+      doublePtr21[-1] = *(double *)(object + 0x20) + doublePtr21[-1];
+      *doublePtr21 = *(double *)(object + 0x28) + *doublePtr21;
+      doublePtr21[1] = *(double *)(object + 0x30) + doublePtr21[1];
     }
-    local_cd0 = local_cd0 + 1;
-    fPtr19 = fPtr19 + 0xe;
-    dPtr21 = dPtr22;
-  } while (local_cd0 < 0x16);
-  if (local_cd4 != 0) {
-    Coll_DropPointsMat(arg2,local_9a8,local_bb8,local_cd4,local_c68,arg3,arg4,0xffffffff);
-    iVal20 = 0;
-    if (0 < local_cd4) {
-      ptrVal23 = local_958;
+    localVar_cd0 = localVar_cd0 + 1;
+    floatPtr19 = floatPtr19 + 0xe;
+    doublePtr21 = doublePtr22;
+  } while (localVar_cd0 < 0x16);
+  if (localVar_cd4 != 0) {
+    Coll_DropPointsMat(world,localVar_9a8,localVar_bb8,localVar_cd4,localVar_c68,event,message,0xffffffff);
+    intValue20 = 0;
+    if (0 < localVar_cd4) {
+      ptrVal23 = localVar_958;
       do {
         if ((ptrVal23[2] != 0) && (*ptrVal23 != 0)) {
-          *(uint8_t *)(arg1 + 0x1d6 + local_cc0[iVal20] * 0x38) = 1;
-          *(int32_t *)(arg1 + 0x1b8) = *(int32_t *)(arg1 + 0x1b8) + 1;
+          *(uint8_t *)(object + 0x1d6 + localVar_cc0[intValue20] * 0x38) = 1;
+          *(int32_t *)(object + 0x1b8) = *(int32_t *)(object + 0x1b8) + 1;
           return 0;
         }
-        iVal20 = iVal20 + 1;
+        intValue20 = intValue20 + 1;
         ptrVal23 = ptrVal23 + 0x1c;
-      } while (iVal20 < local_cd4);
+      } while (intValue20 < localVar_cd4);
     }
   }
   return 1;

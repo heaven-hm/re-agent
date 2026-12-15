@@ -18,5 +18,5 @@
 uint32_t Mem_ClearMode(void)
 {
   globalData_009422fd = 0;
-  return;
+  return 0;
 }

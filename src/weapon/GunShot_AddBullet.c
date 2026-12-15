@@ -3,7 +3,7 @@
  *
  * Name      : GunShot_AddBullet
  * Module    : weapon
- * Signature : uint32_t GunShot_AddBullet(int32_t arg1, int32_t *arg2, int32_t *arg3, int32_t arg4, int32_t arg5, int32_t arg6)
+ * Signature : uint32_t GunShot_AddBullet(int32_t text, int32_t * position, int32_t * direction, int32_t type, int32_t argValue5, int32_t argValue6)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,51 +15,51 @@
  */
 #include "weapon.h"
 
-uint32_t GunShot_AddBullet(int32_t arg1, int32_t *arg2, int32_t *arg3, int32_t arg4, int32_t arg5, int32_t arg6)
+uint32_t GunShot_AddBullet(int32_t text, int32_t * position, int32_t * direction, int32_t type, int32_t argValue5, int32_t argValue6)
 {
-  float fVal1;
-  int32_t iVal2;
-  int32_t iVal3;
+  float floatValue1;
+  int32_t intValue2;
+  int32_t intValue3;
   int32_t * ptrVal4;
-  int32_t iVal5;
+  int32_t intValue5;
   int32_t * ptrVal6;
 
-  if (0xe < *(int32_t *)(arg1 + 0x94)) {
-    *(int32_t *)(arg1 + 0x90) = *(int32_t *)(arg1 + 0x90) + 1;
-    return;
+  if (0xe < *(int32_t *)(text + 0x94)) {
+    *(int32_t *)(text + 0x90) = *(int32_t *)(text + 0x90) + 1;
+    return 0;
   }
-  iVal5 = 0;
-  fVal1 = *(float *)(arg4 + 0x650);
-  iVal2 = *(int32_t *)(arg4 + 0x658);
-  iVal3 = *(int32_t *)(arg4 + 0x654);
-  ptrVal6 = (int32_t *)(arg1 + 0xe0);
+  intValue5 = 0;
+  floatValue1 = *(float *)(type + 0x650);
+  intValue2 = *(int32_t *)(type + 0x658);
+  intValue3 = *(int32_t *)(type + 0x654);
+  ptrVal6 = (int32_t *)(text + 0xe0);
   do {
     ptrVal4 = ptrVal6;
     if (*ptrVal4 == 0) break;
-    iVal5 = iVal5 + 1;
+    intValue5 = intValue5 + 1;
     ptrVal6 = ptrVal4 + 0x12;
-  } while (iVal5 < 0xf);
-  *(int32_t **)(arg1 + 0xa4 + *(int32_t *)(arg1 + 0x94) * 4) = ptrVal4;
+  } while (intValue5 < 0xf);
+  *(int32_t **)(text + 0xa4 + *(int32_t *)(text + 0x94) * 4) = ptrVal4;
   *ptrVal4 = 1;
   ptrVal6 = ptrVal4 + 2;
-  for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
-    *ptrVal6 = *arg2;
-    arg2 = arg2 + 1;
+  for (intValue5 = 6; intValue5 != 0; intValue5 = intValue5 + -1) {
+    *ptrVal6 = *position;
+    position = position + 1;
     ptrVal6 = ptrVal6 + 1;
   }
-  ptrVal4[8] = *arg3;
-  ptrVal4[9] = arg3[1];
-  iVal5 = arg3[2];
+  ptrVal4[8] = *direction;
+  ptrVal4[9] = direction[1];
+  intValue5 = direction[2];
   *(uint8_t *)(ptrVal4 + 0x10) = 0;
-  ptrVal4[10] = iVal5;
-  ptrVal4[0xe] = iVal3;
-  ptrVal4[0xd] = (int32_t)(fVal1 * 4096.0);
-  ptrVal4[0xf] = iVal2;
-  ptrVal4[0x11] = arg6;
+  ptrVal4[10] = intValue5;
+  ptrVal4[0xe] = intValue3;
+  ptrVal4[0xd] = (int32_t)(floatValue1 * 4096.0);
+  ptrVal4[0xf] = intValue2;
+  ptrVal4[0x11] = argValue6;
   *(uint8_t *)((int32_t)ptrVal4 + 0x41) = 0;
-  ptrVal4[0xb] = arg4;
-  ptrVal4[0xc] = arg5;
-  *(int32_t *)(arg1 + 0x94) = *(int32_t *)(arg1 + 0x94) + 1;
-  *(int32_t *)(arg1 + 0x90) = *(int32_t *)(arg1 + 0x90) + 1;
-  return;
+  ptrVal4[0xb] = type;
+  ptrVal4[0xc] = argValue5;
+  *(int32_t *)(text + 0x94) = *(int32_t *)(text + 0x94) + 1;
+  *(int32_t *)(text + 0x90) = *(int32_t *)(text + 0x90) + 1;
+  return 0;
 }

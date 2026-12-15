@@ -17,16 +17,16 @@
 
 uint32_t ParamEvent_Alloc(void)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = 0;
+  intValue1 = 0;
   do {
-    if ((&globalData_00a758c8)[iVal1] == '\0') {
-      (&globalData_00a758c8)[iVal1] = 1;
-      return;
+    if ((&globalData_00a758c8)[intValue1] == '\0') {
+      (&globalData_00a758c8)[intValue1] = 1;
+      return 0;
     }
-    iVal1 = iVal1 + 1;
-  } while (iVal1 < 0x10);
+    intValue1 = intValue1 + 1;
+  } while (intValue1 < 0x10);
   Error_Show(string_Unable_to_allocate_parameter_eve_0054e12c);
   do {
                     // WARNING: Do nothing block with infinite loop

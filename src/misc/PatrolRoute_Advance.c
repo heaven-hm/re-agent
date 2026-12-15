@@ -3,7 +3,7 @@
  *
  * Name      : PatrolRoute_Advance
  * Module    : misc
- * Signature : int32_t PatrolRoute_Advance(int32_t arg1)
+ * Signature : int32_t PatrolRoute_Advance(int32_t result)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,46 +15,46 @@
  */
 #include "misc.h"
 
-int32_t PatrolRoute_Advance(int32_t arg1)
+int32_t PatrolRoute_Advance(int32_t result)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  int32_t iVal4;
+  uint32_t uintValue1;
+  int32_t intValue2;
+  int32_t type;
+  int32_t intValue4;
 
-  iVal2 = PatrolRoute_Next(arg1);
-  iVal4 = iVal2;
-  if (iVal2 != 0) {
-    iVal3 = PatrolPathCommand_GetType(iVal2);
-    if (iVal3 == 6) {
-      if (iVal2 == *(int32_t *)(arg1 + 8)) {
+  intValue2 = PatrolRoute_Next(result);
+  intValue4 = intValue2;
+  if (intValue2 != 0) {
+    type = PatrolPathCommand_GetType(intValue2);
+    if (type == 6) {
+      if (intValue2 == *((int32_t *)igi_ptr((uintptr_t)((result + 8))))) {
         return 0;
       }
-      *(int32_t *)(arg1 + 4) = iVal2;
-      *(int32_t *)(arg1 + 8) = iVal2;
-      iVal4 = PatrolRoute_Next(arg1);
-      if (iVal4 == iVal2) {
+      *((int32_t *)igi_ptr((uintptr_t)((result + 4)))) = intValue2;
+      *((int32_t *)igi_ptr((uintptr_t)((result + 8)))) = intValue2;
+      intValue4 = PatrolRoute_Next(result);
+      if (intValue4 == intValue2) {
         return 0;
       }
-      if (iVal4 == 0) {
+      if (intValue4 == 0) {
         return 0;
       }
-      iVal3 = PatrolPathCommand_GetType(iVal4);
+      type = PatrolPathCommand_GetType(intValue4);
     }
-    if (1 < iVal3) {
-      if (iVal3 < 4) {
-        uVal1 = *(uint32_t *)(arg1 + 0xc);
-        *(int32_t *)(arg1 + 0xc) = iVal4;
-        *(uint32_t *)(arg1 + 0x10) = uVal1;
+    if (1 < type) {
+      if (type < 4) {
+        uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((result + 0xc))));
+        *((int32_t *)igi_ptr((uintptr_t)((result + 0xc)))) = intValue4;
+        *((uint32_t *)igi_ptr((uintptr_t)((result + 0x10)))) = uintValue1;
       }
-      else if (iVal3 == 6) {
+      else if (type == 6) {
         Error_Show(string_END_command_following_END_comman_0053e3dc);
         do {
                     // WARNING: Do nothing block with infinite loop
         } while( true );
       }
     }
-    *(int32_t *)(arg1 + 4) = iVal4;
+    *((int32_t *)igi_ptr((uintptr_t)((result + 4)))) = intValue4;
   }
-  return iVal4;
+  return intValue4;
 }

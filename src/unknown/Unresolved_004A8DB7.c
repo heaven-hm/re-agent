@@ -17,10 +17,10 @@
 
 long double Unresolved_004A8DB7(void)
 {
-  CodePointer * cPtr1;
+  CodePointer * charPtr1;
   uint32_t inEAX;
   long double inST0;
-  long double fVal2;
+  long double floatValue2;
   long double inST1;
   long double extraOutST1;
   long double extraOutST100;
@@ -33,13 +33,13 @@ long double Unresolved_004A8DB7(void)
   case 0u:
     return inST0 / inST0;
   case 1065353216u:
-    cPtr1 = (CodePointer *)swi(6);
-    inST0 = (long double)(*cPtr1)();
+    charPtr1 = (CodePointer *)swi(6);
+    inST0 = (long double)(*charPtr1)();
   case 1073741824u:
     return inST0 / inST0;
   case 1077936128u:
-    cPtr1 = (CodePointer *)swi(6);
-    inST0 = (long double)(*cPtr1)();
+    charPtr1 = (CodePointer *)swi(6);
+    inST0 = (long double)(*charPtr1)();
   case 1082130432u:
     return inST0 / inST0;
   case 1084227584u:
@@ -49,41 +49,41 @@ long double Unresolved_004A8DB7(void)
   case 1088421888u:
     return inST1;
   case 1090519040u:
-    fVal2 = (long double)Unresolved_004A8CA0();
-    return fVal2;
+    floatValue2 = (long double)Unresolved_004A8CA0();
+    return floatValue2;
   case 1091567616u:
-    cPtr1 = (CodePointer *)swi(6);
-    (*cPtr1)();
+    charPtr1 = (CodePointer *)swi(6);
+    (*charPtr1)();
   case 1092616192u:
-    fVal2 = (long double)Unresolved_004A8CA0();
-    return fVal2;
+    floatValue2 = (long double)Unresolved_004A8CA0();
+    return floatValue2;
   case 0xb:
-    cPtr1 = (CodePointer *)swi(6);
-    inST0 = (long double)(*cPtr1)();
+    charPtr1 = (CodePointer *)swi(6);
+    inST0 = (long double)(*charPtr1)();
   case 0xc:
     Unresolved_004A8CA0();
     return inST0;
   case 0xd:
-    fVal2 = (long double)Unresolved_004A8CA0();
-    return fVal2;
+    floatValue2 = (long double)Unresolved_004A8CA0();
+    return floatValue2;
   case 0xe:
     Unresolved_004A8CA0();
     return inST0;
   case 0xf:
-    fVal2 = (long double)Unresolved_004A8CA0();
-    return fVal2;
+    floatValue2 = (long double)Unresolved_004A8CA0();
+    return floatValue2;
   case 0x10:
-    fVal2 = (long double)Unresolved_004A8CA0();
-    return fVal2;
+    floatValue2 = (long double)Unresolved_004A8CA0();
+    return floatValue2;
   case 0x11:
-    cPtr1 = (CodePointer *)swi(6);
-    (*cPtr1)();
+    charPtr1 = (CodePointer *)swi(6);
+    (*charPtr1)();
   case 0x12:
-    fVal2 = (long double)Unresolved_004A8CA0();
-    return fVal2;
+    floatValue2 = (long double)Unresolved_004A8CA0();
+    return floatValue2;
   case 0x13:
-    cPtr1 = (CodePointer *)swi(6);
-    inST0 = (long double)(*cPtr1)();
+    charPtr1 = (CodePointer *)swi(6);
+    inST0 = (long double)(*charPtr1)();
   case 0x14:
     Unresolved_004A8CA0();
     return inST0;
@@ -97,17 +97,17 @@ long double Unresolved_004A8DB7(void)
     Unresolved_004A8CA0();
     return extraOutST100;
   case 0x18:
-    fVal2 = (long double)Unresolved_004A8CA0();
-    return fVal2;
+    floatValue2 = (long double)Unresolved_004A8CA0();
+    return floatValue2;
   case 0x19:
-    cPtr1 = (CodePointer *)swi(6);
-    (*cPtr1)();
+    charPtr1 = (CodePointer *)swi(6);
+    (*charPtr1)();
   case 0x1a:
-    fVal2 = (long double)Unresolved_004A8CA0();
-    return fVal2;
+    floatValue2 = (long double)Unresolved_004A8CA0();
+    return floatValue2;
   case 0x1b:
-    cPtr1 = (CodePointer *)swi(6);
-    inST0 = (long double)(*cPtr1)();
+    charPtr1 = (CodePointer *)swi(6);
+    inST0 = (long double)(*charPtr1)();
   case 0x1c:
     Unresolved_004A8CA0();
     return inST0;
@@ -121,17 +121,17 @@ long double Unresolved_004A8DB7(void)
     Unresolved_004A8CA0();
     return inST4;
   case 0x20:
-    fVal2 = (long double)Unresolved_004A8CA0();
-    return fVal2;
+    floatValue2 = (long double)Unresolved_004A8CA0();
+    return floatValue2;
   case 0x21:
-    cPtr1 = (CodePointer *)swi(6);
-    (*cPtr1)();
+    charPtr1 = (CodePointer *)swi(6);
+    (*charPtr1)();
   case 0x22:
-    fVal2 = (long double)Unresolved_004A8CA0();
-    return fVal2;
+    floatValue2 = (long double)Unresolved_004A8CA0();
+    return floatValue2;
   case 0x23:
-    cPtr1 = (CodePointer *)swi(6);
-    inST0 = (long double)(*cPtr1)();
+    charPtr1 = (CodePointer *)swi(6);
+    inST0 = (long double)(*charPtr1)();
   case 0x24:
     Unresolved_004A8CA0();
     return inST0;
@@ -145,17 +145,17 @@ long double Unresolved_004A8DB7(void)
     Unresolved_004A8CA0();
     return inST5;
   case 0x28:
-    fVal2 = (long double)Unresolved_004A8CA0();
-    return fVal2;
+    floatValue2 = (long double)Unresolved_004A8CA0();
+    return floatValue2;
   case 0x29:
-    cPtr1 = (CodePointer *)swi(6);
-    (*cPtr1)();
+    charPtr1 = (CodePointer *)swi(6);
+    (*charPtr1)();
   case 0x2a:
-    fVal2 = (long double)Unresolved_004A8CA0();
-    return fVal2;
+    floatValue2 = (long double)Unresolved_004A8CA0();
+    return floatValue2;
   case 0x2b:
-    cPtr1 = (CodePointer *)swi(6);
-    inST0 = (long double)(*cPtr1)();
+    charPtr1 = (CodePointer *)swi(6);
+    inST0 = (long double)(*charPtr1)();
   case 0x2c:
     Unresolved_004A8CA0();
     return inST0;
@@ -169,17 +169,17 @@ long double Unresolved_004A8DB7(void)
     Unresolved_004A8CA0();
     return inST6;
   case 0x30:
-    fVal2 = (long double)Unresolved_004A8CA0();
-    return fVal2;
+    floatValue2 = (long double)Unresolved_004A8CA0();
+    return floatValue2;
   case 0x31:
-    cPtr1 = (CodePointer *)swi(6);
-    (*cPtr1)();
+    charPtr1 = (CodePointer *)swi(6);
+    (*charPtr1)();
   case 0x32:
-    fVal2 = (long double)Unresolved_004A8CA0();
-    return fVal2;
+    floatValue2 = (long double)Unresolved_004A8CA0();
+    return floatValue2;
   case 0x33:
-    cPtr1 = (CodePointer *)swi(6);
-    inST0 = (long double)(*cPtr1)();
+    charPtr1 = (CodePointer *)swi(6);
+    inST0 = (long double)(*charPtr1)();
   case 0x34:
     Unresolved_004A8CA0();
     return inST0;
@@ -193,17 +193,17 @@ long double Unresolved_004A8DB7(void)
     Unresolved_004A8CA0();
     return inST7;
   case 0x38:
-    fVal2 = (long double)Unresolved_004A8CA0();
-    return fVal2;
+    floatValue2 = (long double)Unresolved_004A8CA0();
+    return floatValue2;
   case 0x39:
-    cPtr1 = (CodePointer *)swi(6);
-    (*cPtr1)();
+    charPtr1 = (CodePointer *)swi(6);
+    (*charPtr1)();
   case 0x3a:
-    fVal2 = (long double)Unresolved_004A8CA0();
-    return fVal2;
+    floatValue2 = (long double)Unresolved_004A8CA0();
+    return floatValue2;
   case 0x3b:
-    cPtr1 = (CodePointer *)swi(6);
-    inST0 = (long double)(*cPtr1)();
+    charPtr1 = (CodePointer *)swi(6);
+    inST0 = (long double)(*charPtr1)();
   case 0x3c:
     Unresolved_004A8CA0();
     return inST0;

@@ -3,7 +3,7 @@
  *
  * Name      : Human_CollLineHandler
  * Module    : human
- * Signature : uint32_t Human_CollLineHandler(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Human_CollLineHandler(int32_t human, uint32_t * message)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "human.h"
 
-uint32_t Human_CollLineHandler(int32_t arg1, uint32_t *arg2)
+uint32_t Human_CollLineHandler(int32_t human, uint32_t * message)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
+  uint32_t uintValue1;
+  uint32_t uintValue2;
+  int32_t intValue3;
+  uint32_t type;
 
-  uVal1 = *arg2;
-  uVal2 = arg2[1];
-  if (((*(uint8_t *)(arg2 + 2) != 0xff) &&
+  uintValue1 = *message;
+  uintValue2 = message[1];
+  if (((*(uint8_t *)(message + 2) != 0xff) &&
       ((CodePointer *)(&globalData_00a96ae0)
-               [(uint32_t)*(uint8_t *)(arg2 + 2) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)] !=
+               [(uint32_t)*(uint8_t *)(message + 2) * 0x180 + (uint32_t)*(uint16_t *)(human + 0x1c)] !=
        (CodePointer *)0x0)) &&
      ((*(CodePointer *)(&globalData_00a96ae0)
-                [(uint32_t)*(uint8_t *)(arg2 + 2) * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)])
-                (arg1,arg2[3]), *(char *)arg2[3] == '\0')) {
-    return;
+                [(uint32_t)*(uint8_t *)(message + 2) * 0x180 + (uint32_t)*(uint16_t *)(human + 0x1c)])
+                (human,message[3]), *(char *)message[3] == '\0')) {
+    return 0;
   }
-  iVal3 = Human_LinesHitBounds(arg1,uVal1,uVal2,1);
-  if (iVal3 != 0) {
-    Human_Wake(arg1);
-    uVal4 = BoneDynCubeObj_GetType();
-    (**(CodePointer **)(&globalData_00a99ae0 + (uVal4 & 0xffff) * 4))(arg1,arg2);
+  intValue3 = Human_LinesHitBounds(human,uintValue1,uintValue2,1);
+  if (intValue3 != 0) {
+    Human_Wake(human);
+    type = BoneDynCubeObj_GetType();
+    (**(CodePointer **)(&globalData_00a99ae0 + (type & 0xffff) * 4))(human,message);
   }
-  return;
+  return 0;
 }

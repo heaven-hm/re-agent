@@ -19,5 +19,5 @@ uint32_t SplinePath_Close(void)
 {
   TaskType_Free(globalData_0054ed4e);
   globalData_0054ed4e = 0x181;
-  return;
+  return 0;
 }

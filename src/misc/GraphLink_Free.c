@@ -3,7 +3,7 @@
  *
  * Name      : GraphLink_Free
  * Module    : misc
- * Signature : uint32_t GraphLink_Free(int32_t arg1)
+ * Signature : uint32_t GraphLink_Free(int32_t length)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "misc.h"
 
-uint32_t GraphLink_Free(int32_t arg1)
+uint32_t GraphLink_Free(int32_t length)
 {
   int32_t * ptrVal1;
-  uint32_t uVal2;
+  uint32_t node;
 
-  uVal2 = Graph_GetNode(*(uint32_t *)(arg1 + 0x14),*(uint32_t *)(arg1 + 8),arg1);
-  GraphNode_RemoveLink(uVal2);
-  uVal2 = Graph_GetNode(*(uint32_t *)(arg1 + 0x14),*(uint32_t *)(arg1 + 0xc),arg1);
-  GraphNode_RemoveLink(uVal2);
-  ptrVal1 = (int32_t *)(*(int32_t *)(arg1 + 0x14) + 0x60);
+  node = Graph_GetNode(*(uint32_t *)(length + 0x14),*(uint32_t *)(length + 8),length);
+  GraphNode_RemoveLink(node);
+  node = Graph_GetNode(*(uint32_t *)(length + 0x14),*(uint32_t *)(length + 0xc),length);
+  GraphNode_RemoveLink(node);
+  ptrVal1 = (int32_t *)(*(int32_t *)(length + 0x14) + 0x60);
   *ptrVal1 = *ptrVal1 + -1;
-  List_Remove(arg1);
-  Mem_Free(arg1);
-  return;
+  List_Remove(length);
+  Mem_Free(length);
+  return 0;
 }

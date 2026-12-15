@@ -3,7 +3,7 @@
  *
  * Name      : SkyDome_SetColors
  * Module    : fx
- * Signature : uint32_t SkyDome_SetColors(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4, uint32_t *arg5, uint32_t *arg6)
+ * Signature : uint32_t SkyDome_SetColors(uint32_t * data, uint32_t * top, uint32_t * vecC2, uint32_t * vecC3, uint32_t * vecC4, uint32_t * vecC5)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "fx.h"
 
-uint32_t SkyDome_SetColors(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3, uint32_t *arg4, uint32_t *arg5, uint32_t *arg6)
+uint32_t SkyDome_SetColors(uint32_t * data, uint32_t * top, uint32_t * vecC2, uint32_t * vecC3, uint32_t * vecC4, uint32_t * vecC5)
 {
-  *arg1 = *arg2;
-  arg1[1] = arg2[1];
-  arg1[2] = arg2[2];
-  arg1[3] = *arg2;
-  arg1[4] = arg2[1];
-  arg1[5] = arg2[2];
-  arg1[6] = *arg3;
-  arg1[7] = arg3[1];
-  arg1[8] = arg3[2];
-  arg1[9] = *arg4;
-  arg1[10] = arg4[1];
-  arg1[0xb] = arg4[2];
-  arg1[0xc] = *arg5;
-  arg1[0xd] = arg5[1];
-  arg1[0xe] = arg5[2];
-  arg1[0xf] = *arg6;
-  arg1[0x10] = arg6[1];
-  arg1[0x11] = arg6[2];
-  SkyDome_Fill(arg1);
-  return;
+  *data = *top;
+  data[1] = top[1];
+  data[2] = top[2];
+  data[3] = *top;
+  data[4] = top[1];
+  data[5] = top[2];
+  data[6] = *vecC2;
+  data[7] = vecC2[1];
+  data[8] = vecC2[2];
+  data[9] = *vecC3;
+  data[10] = vecC3[1];
+  data[0xb] = vecC3[2];
+  data[0xc] = *vecC4;
+  data[0xd] = vecC4[1];
+  data[0xe] = vecC4[2];
+  data[0xf] = *vecC5;
+  data[0x10] = vecC5[1];
+  data[0x11] = vecC5[2];
+  SkyDome_Fill(data);
+  return 0;
 }

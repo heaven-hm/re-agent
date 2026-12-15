@@ -3,7 +3,7 @@
  *
  * Name      : Body_ApplyImpulse
  * Module    : human
- * Signature : uint32_t Body_ApplyImpulse(int32_t arg1, float *arg2, float *arg3, float *arg4, double arg5, uint32_t arg6, double arg7)
+ * Signature : uint32_t Body_ApplyImpulse(int32_t valueB, float * matrix, float * num, float * result, double dot, uint32_t unused, double bounce)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,90 +15,90 @@
  */
 #include "human.h"
 
-uint32_t Body_ApplyImpulse(int32_t arg1, float *arg2, float *arg3, float *arg4, double arg5, uint32_t arg6, double arg7)
+uint32_t Body_ApplyImpulse(int32_t valueB, float * matrix, float * num, float * result, double dot, uint32_t unused, double bounce)
 {
-  float * fPtr1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
-  float fVal8;
-  float fVal9;
-  float fVal10;
-  float fVal11;
-  float fVal12;
-  float fVal13;
-  float fVal14;
-  float local_28;
-  float local_24;
-  float local_20;
-  float local_1c;
-  float local_18;
-  float local_14;
-  float local_10;
-  float local_c;
-  float local_8;
+  float * floatPtr1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
+  float floatValue8;
+  float floatValue9;
+  float floatValue10;
+  float floatValue11;
+  float floatValue12;
+  float floatValue13;
+  float floatValue14;
+  float localVar_28;
+  float localVar_24;
+  float localVar_20;
+  float localVar_1c;
+  float localVar_18;
+  float localVar_14;
+  float localVar_10;
+  float localVar_c;
+  float localVar_8;
 
-  fVal10 = *(float *)(arg1 + 4);
-  Matrix_SetScale(&local_28,*(uint32_t *)(arg1 + 0xc),*(uint32_t *)(arg1 + 0x10),
-              *(uint32_t *)(arg1 + 0x14));
-  fVal2 = arg4[1] * arg3[2] - arg3[1] * arg4[2];
-  fVal5 = -(*arg4 * arg3[2] - *arg3 * arg4[2]);
-  fVal6 = arg3[1] * *arg4 - *arg3 * arg4[1];
-  fVal4 = fVal5 * arg2[3] + fVal6 * arg2[6] + fVal2 * *arg2;
-  fVal3 = fVal5 * arg2[4] + fVal6 * arg2[7] + fVal2 * arg2[1];
-  fVal2 = fVal5 * arg2[5] + fVal6 * arg2[8] + fVal2 * arg2[2];
-  fVal6 = local_28 * fVal4 + local_24 * fVal3 + local_20 * fVal2;
-  fVal5 = local_1c * fVal4 + local_18 * fVal3 + local_14 * fVal2;
-  fVal2 = local_10 * fVal4 + local_c * fVal3 + fVal2 * local_8;
-  fVal4 = fVal2 * arg2[2] + fVal6 * *arg2 + fVal5 * arg2[1];
-  fVal3 = fVal2 * arg2[5] + fVal6 * arg2[3] + fVal5 * arg2[4];
-  fVal2 = fVal2 * arg2[8] + fVal6 * arg2[6] + fVal5 * arg2[7];
-  fVal11 = -((arg7 + 1.0) * arg5) /
-           ((fVal4 * arg4[1] - fVal3 * *arg4) * arg3[2] +
-            (fVal3 * arg4[2] - fVal2 * arg4[1]) * *arg3 +
-            -(fVal4 * arg4[2] - fVal2 * *arg4) * arg3[1] + fVal10);
-  fVal12 = *arg3 * fVal11;
-  fVal13 = arg3[1] * fVal11;
-  fVal11 = arg3[2] * fVal11;
-  fVal7 = fVal11 * arg4[1] - fVal13 * arg4[2];
-  fVal8 = -(fVal11 * *arg4 - fVal12 * arg4[2]);
-  fVal9 = fVal13 * *arg4 - fVal12 * arg4[1];
-  fVal10 = arg2[7];
-  fVal2 = arg2[4];
-  fVal3 = arg2[1];
-  fVal4 = arg2[2];
-  fVal5 = arg2[8];
-  fVal6 = arg2[5];
-  fVal14 = fVal7 * *arg2 + fVal8 * arg2[3] + fVal9 * arg2[6] + *(float *)(arg1 + 0x30);
-  *(float *)(arg1 + 0x30) = fVal14;
-  fVal2 = fVal7 * fVal3 + fVal8 * fVal2 + fVal9 * fVal10 + *(float *)(arg1 + 0x34);
-  *(float *)(arg1 + 0x34) = fVal2;
-  fVal10 = fVal8 * fVal6 + fVal9 * fVal5 + fVal7 * fVal4 + *(float *)(arg1 + 0x38);
-  *(float *)(arg1 + 0x38) = fVal10;
-  fPtr1 = (float *)(arg1 + 0x48);
-  *fPtr1 = fVal14 * local_28 + fVal2 * local_24 + fVal10 * local_20;
-  *(float *)(arg1 + 0x4c) = fVal14 * local_1c + fVal2 * local_18 + fVal10 * local_14;
-  *(float *)(arg1 + 0x50) = fVal14 * local_10 + fVal2 * local_c + fVal10 * local_8;
-  fVal10 = arg2[4];
-  fVal2 = arg2[5];
-  fVal3 = *fPtr1;
-  fVal4 = arg2[3];
-  fVal5 = arg2[7];
-  fVal6 = *(float *)(arg1 + 0x4c);
-  fVal7 = arg2[8];
-  fVal8 = *fPtr1;
-  fVal9 = arg2[6];
-  *fPtr1 = arg2[2] * *(float *)(arg1 + 0x50) +
-            *arg2 * *fPtr1 + arg2[1] * *(float *)(arg1 + 0x4c);
-  *(float *)(arg1 + 0x4c) =
-       fVal3 * fVal4 + *(float *)(arg1 + 0x50) * fVal2 + fVal10 * *(float *)(arg1 + 0x4c);
-  *(float *)(arg1 + 0x50) = fVal8 * fVal9 + *(float *)(arg1 + 0x50) * fVal7 + fVal5 * fVal6;
-  *(float *)(arg1 + 0x18) = *(float *)(arg1 + 0x18) + fVal12 * *(float *)(arg1 + 4);
-  *(float *)(arg1 + 0x1c) = *(float *)(arg1 + 0x1c) + fVal13 * *(float *)(arg1 + 4);
-  *(float *)(arg1 + 0x20) = *(float *)(arg1 + 0x20) + fVal11 * *(float *)(arg1 + 4);
-  Body_Update(arg1);
-  return;
+  floatValue10 = *(float *)(valueB + 4);
+  Matrix_SetScale(&localVar_28,*(uint32_t *)(valueB + 0xc),*(uint32_t *)(valueB + 0x10),
+              *(uint32_t *)(valueB + 0x14));
+  floatValue2 = result[1] * num[2] - num[1] * result[2];
+  floatValue5 = -(*result * num[2] - *num * result[2]);
+  floatValue6 = num[1] * *result - *num * result[1];
+  floatValue4 = floatValue5 * matrix[3] + floatValue6 * matrix[6] + floatValue2 * *matrix;
+  floatValue3 = floatValue5 * matrix[4] + floatValue6 * matrix[7] + floatValue2 * matrix[1];
+  floatValue2 = floatValue5 * matrix[5] + floatValue6 * matrix[8] + floatValue2 * matrix[2];
+  floatValue6 = localVar_28 * floatValue4 + localVar_24 * floatValue3 + localVar_20 * floatValue2;
+  floatValue5 = localVar_1c * floatValue4 + localVar_18 * floatValue3 + localVar_14 * floatValue2;
+  floatValue2 = localVar_10 * floatValue4 + localVar_c * floatValue3 + floatValue2 * localVar_8;
+  floatValue4 = floatValue2 * matrix[2] + floatValue6 * *matrix + floatValue5 * matrix[1];
+  floatValue3 = floatValue2 * matrix[5] + floatValue6 * matrix[3] + floatValue5 * matrix[4];
+  floatValue2 = floatValue2 * matrix[8] + floatValue6 * matrix[6] + floatValue5 * matrix[7];
+  floatValue11 = -((bounce + 1.0) * dot) /
+           ((floatValue4 * result[1] - floatValue3 * *result) * num[2] +
+            (floatValue3 * result[2] - floatValue2 * result[1]) * *num +
+            -(floatValue4 * result[2] - floatValue2 * *result) * num[1] + floatValue10);
+  floatValue12 = *num * floatValue11;
+  floatValue13 = num[1] * floatValue11;
+  floatValue11 = num[2] * floatValue11;
+  floatValue7 = floatValue11 * result[1] - floatValue13 * result[2];
+  floatValue8 = -(floatValue11 * *result - floatValue12 * result[2]);
+  floatValue9 = floatValue13 * *result - floatValue12 * result[1];
+  floatValue10 = matrix[7];
+  floatValue2 = matrix[4];
+  floatValue3 = matrix[1];
+  floatValue4 = matrix[2];
+  floatValue5 = matrix[8];
+  floatValue6 = matrix[5];
+  floatValue14 = floatValue7 * *matrix + floatValue8 * matrix[3] + floatValue9 * matrix[6] + *(float *)(valueB + 0x30);
+  *(float *)(valueB + 0x30) = floatValue14;
+  floatValue2 = floatValue7 * floatValue3 + floatValue8 * floatValue2 + floatValue9 * floatValue10 + *(float *)(valueB + 0x34);
+  *(float *)(valueB + 0x34) = floatValue2;
+  floatValue10 = floatValue8 * floatValue6 + floatValue9 * floatValue5 + floatValue7 * floatValue4 + *(float *)(valueB + 0x38);
+  *(float *)(valueB + 0x38) = floatValue10;
+  floatPtr1 = (float *)(valueB + 0x48);
+  *floatPtr1 = floatValue14 * localVar_28 + floatValue2 * localVar_24 + floatValue10 * localVar_20;
+  *(float *)(valueB + 0x4c) = floatValue14 * localVar_1c + floatValue2 * localVar_18 + floatValue10 * localVar_14;
+  *(float *)(valueB + 0x50) = floatValue14 * localVar_10 + floatValue2 * localVar_c + floatValue10 * localVar_8;
+  floatValue10 = matrix[4];
+  floatValue2 = matrix[5];
+  floatValue3 = *floatPtr1;
+  floatValue4 = matrix[3];
+  floatValue5 = matrix[7];
+  floatValue6 = *(float *)(valueB + 0x4c);
+  floatValue7 = matrix[8];
+  floatValue8 = *floatPtr1;
+  floatValue9 = matrix[6];
+  *floatPtr1 = matrix[2] * *(float *)(valueB + 0x50) +
+            *matrix * *floatPtr1 + matrix[1] * *(float *)(valueB + 0x4c);
+  *(float *)(valueB + 0x4c) =
+       floatValue3 * floatValue4 + *(float *)(valueB + 0x50) * floatValue2 + floatValue10 * *(float *)(valueB + 0x4c);
+  *(float *)(valueB + 0x50) = floatValue8 * floatValue9 + *(float *)(valueB + 0x50) * floatValue7 + floatValue5 * floatValue6;
+  *(float *)(valueB + 0x18) = *(float *)(valueB + 0x18) + floatValue12 * *(float *)(valueB + 4);
+  *(float *)(valueB + 0x1c) = *(float *)(valueB + 0x1c) + floatValue13 * *(float *)(valueB + 4);
+  *(float *)(valueB + 0x20) = *(float *)(valueB + 0x20) + floatValue11 * *(float *)(valueB + 4);
+  Body_Update(valueB);
+  return 0;
 }

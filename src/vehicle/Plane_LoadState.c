@@ -3,9 +3,9 @@
  *
  * Name      : Plane_LoadState
  * Module    : vehicle
- * Signature : uint32_t Plane_LoadState(int32_t arg1, int32_t *arg2)
+ * Signature : uint32_t Plane_LoadState(int32_t param, int32_t * message)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,39 +15,39 @@
  */
 #include "vehicle.h"
 
-uint32_t Plane_LoadState(int32_t arg1, int32_t *arg2)
+uint32_t Plane_LoadState(int32_t param, int32_t * message)
 {
-  float fVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  long double fVal4;
+  float floatValue1;
+  int32_t intValue2;
+  uint32_t world;
+  long double radius;
 
-  iVal2 = *arg2;
-  Vehicle_LoadState(arg1,arg2);
-  *(uint8_t *)(arg1 + 0x82c) = *(uint8_t *)(iVal2 + 0x70);
-  *(uint8_t *)(arg1 + 0x82d) = *(uint8_t *)(iVal2 + 0x71);
-  *(uint8_t *)(arg1 + 0x744) = *(uint8_t *)(iVal2 + 0x72);
-  *(uint8_t *)(arg1 + 0x82e) = *(uint8_t *)(iVal2 + 0x73);
-  *(uint8_t *)(arg1 + 0x82f) = *(uint8_t *)(iVal2 + 0x74);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  intValue2 = *message;
+  Vehicle_LoadState(param,message);
+  *(uint8_t *)(param + 0x82c) = *(uint8_t *)(intValue2 + 0x70);
+  *(uint8_t *)(param + 0x82d) = *(uint8_t *)(intValue2 + 0x71);
+  *(uint8_t *)(param + 0x744) = *(uint8_t *)(intValue2 + 0x72);
+  *(uint8_t *)(param + 0x82e) = *(uint8_t *)(intValue2 + 0x73);
+  *(uint8_t *)(param + 0x82f) = *(uint8_t *)(intValue2 + 0x74);
+  if (*(float *)(param + 0x9c) <= *(float *)(param + 0xa0)) {
+    floatValue1 = *(float *)(param + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(param + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(param + 0x98) <= floatValue1) {
+    if (*(float *)(param + 0x9c) <= *(float *)(param + 0xa0)) {
+      floatValue1 = *(float *)(param + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(param + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(param + 0x98);
   }
-  fVal4 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
-  uVal3 = Game_GetWorld(arg1,iVal2 + 0x10,(float)(fVal4 * (long double)fVal1));
-  DynCube_Move(uVal3);
-  return;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(param + 0x6c));
+  world = Game_GetWorld(param,intValue2 + 0x10,(float)(radius * (long double)floatValue1));
+  DynCube_Move(world);
+  return 0;
 }

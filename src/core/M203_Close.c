@@ -18,5 +18,5 @@
 uint32_t M203_Close(void)
 {
   TaskType_Free(globalData_005be3b0);
-  return;
+  return 0;
 }

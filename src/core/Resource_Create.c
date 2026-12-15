@@ -3,7 +3,7 @@
  *
  * Name      : Resource_Create
  * Module    : core
- * Signature : uint32_t * Resource_Create(uint32_t arg1, uint32_t arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, uint32_t *arg6)
+ * Signature : uint32_t * Resource_Create(uint32_t name, uint32_t info, uint32_t * data, uint32_t size, uint32_t type, uint32_t * time)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,59 +15,59 @@
  */
 #include "core.h"
 
-uint32_t * Resource_Create(uint32_t arg1, uint32_t arg2, uint32_t *arg3, uint32_t arg4, uint32_t arg5, uint32_t *arg6)
+uint32_t * Resource_Create(uint32_t name, uint32_t info, uint32_t * data, uint32_t size, uint32_t type, uint32_t * time)
 {
-  char * cPtr1;
-  char * cPtr2;
-  uint32_t uVal3;
-  char cVal4;
-  char cVal5;
-  uint32_t * uPtr6;
+  char * charPtr1;
+  char * charPtr2;
+  uint32_t uintValue3;
+  char charValue4;
+  char charValue5;
+  uint32_t * uintPtr6;
 
-  uPtr6 = (uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00943e24 + globalData_00943e28 * 4) * globalData_00943e30 + globalData_00943e20));
-  *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + (int32_t)uPtr6)) = globalData_00943e28;
+  uintPtr6 = (uint32_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00943e24 + globalData_00943e28 * 4) * globalData_00943e30 + globalData_00943e20));
+  *(int32_t *)(uintptr_t)(int64_t)((globalData_00943e34 + (int32_t)uintPtr6)) = globalData_00943e28;
   globalData_00943e28 = globalData_00943e28 + 1;
-  cPtr1 = (char *)(uPtr6 + 0xe);
-  String_ToUpper(cPtr1,arg1);
-  cVal4 = *cPtr1;
-  if (cVal4 != '\0') {
-    cPtr2 = cPtr1;
+  charPtr1 = (char *)(uintPtr6 + 0xe);
+  String_ToUpper(charPtr1,name);
+  charValue4 = *charPtr1;
+  if (charValue4 != '\0') {
+    charPtr2 = charPtr1;
     do {
-      cVal5 = '/';
-      if (cVal4 != '\\') {
-        cVal5 = *cPtr2;
+      charValue5 = '/';
+      if (charValue4 != '\\') {
+        charValue5 = *charPtr2;
       }
-      *cPtr2 = cVal5;
-      cVal4 = cPtr2[1];
-      cPtr2 = cPtr2 + 1;
-    } while (cVal4 != '\0');
+      *charPtr2 = charValue5;
+      charValue4 = charPtr2[1];
+      charPtr2 = charPtr2 + 1;
+    } while (charValue4 != '\0');
   }
-  if (arg3 == (uint32_t *)0x0) {
-    arg3 = uPtr6;
+  if (data == (uint32_t *)0x0) {
+    data = uintPtr6;
   }
-  uPtr6[0xd] = arg3;
-  uPtr6[10] = arg4;
-  uPtr6[9] = arg5;
-  uPtr6[0xc] = 1;
-  uPtr6[0xb] = 0;
-  uPtr6[0x8e] = arg2;
-  uVal3 = Resource_Hash(cPtr1);
-  uPtr6[8] = uVal3;
-  uPtr6[1] = 0;
-  *uPtr6 = 0;
-  uPtr6[3] = 0;
-  uPtr6[2] = 0;
-  uPtr6[5] = uPtr6 + 6;
-  uPtr6[7] = uPtr6 + 5;
-  uPtr6[6] = 0;
-  List_AddTail(&globalData_00943e38,uPtr6);
-  uPtr6[4] = uPtr6;
-  if (arg6 == (uint32_t *)0x0) {
-    uPtr6[0x8f] = 0;
-    uPtr6[0x90] = 0;
-    return uPtr6;
+  uintPtr6[0xd] = data;
+  uintPtr6[10] = size;
+  uintPtr6[9] = type;
+  uintPtr6[0xc] = 1;
+  uintPtr6[0xb] = 0;
+  uintPtr6[0x8e] = info;
+  uintValue3 = Resource_Hash(charPtr1);
+  uintPtr6[8] = uintValue3;
+  uintPtr6[1] = 0;
+  *uintPtr6 = 0;
+  uintPtr6[3] = 0;
+  uintPtr6[2] = 0;
+  uintPtr6[5] = uintPtr6 + 6;
+  uintPtr6[7] = uintPtr6 + 5;
+  uintPtr6[6] = 0;
+  List_AddTail(&globalData_00943e38,uintPtr6);
+  uintPtr6[4] = uintPtr6;
+  if (time == (uint32_t *)0x0) {
+    uintPtr6[0x8f] = 0;
+    uintPtr6[0x90] = 0;
+    return uintPtr6;
   }
-  uPtr6[0x8f] = *arg6;
-  uPtr6[0x90] = arg6[1];
-  return uPtr6;
+  uintPtr6[0x8f] = *time;
+  uintPtr6[0x90] = time[1];
+  return uintPtr6;
 }

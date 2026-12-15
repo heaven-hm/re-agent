@@ -19,5 +19,5 @@ uint32_t QCube_FreeTables(void)
 {
   TaskEvent_Free(globalData_00b015c8);
   globalData_00b015c8 = 0xff;
-  return;
+  return 0;
 }

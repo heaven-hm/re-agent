@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_UpdateWeaponInput
  * Module    : human
- * Signature : uint32_t HumanPlayer_UpdateWeaponInput(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_UpdateWeaponInput(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,55 +15,55 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_UpdateWeaponInput(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_UpdateWeaponInput(int32_t stateMachine, int32_t human)
 {
-  uint32_t uVal1;
-  uint32_t uVal2;
+  uint32_t uintValue1;
+  uint32_t uintValue2;
 
-  uVal1 = *(uint32_t *)(*(int32_t *)(*(int32_t *)(arg2 + 0x4ec) + 0x70) + 4);
-  uVal2 = *(uint32_t *)(arg1 + 8) & 0xfff7001c;
-  if ((uVal1 & 0x100) != 0) {
-    uVal2 = uVal2 | 1;
+  uintValue1 = *(uint32_t *)(*(int32_t *)(*(int32_t *)(human + 0x4ec) + 0x70) + 4);
+  uintValue2 = *(uint32_t *)(stateMachine + 8) & 0xfff7001c;
+  if ((uintValue1 & 0x100) != 0) {
+    uintValue2 = uintValue2 | 1;
   }
-  if ((uVal1 & 0x10000) != 0) {
-    uVal2 = uVal2 | 2;
+  if ((uintValue1 & 0x10000) != 0) {
+    uintValue2 = uintValue2 | 2;
   }
-  if (*(float *)(arg2 + 0x1b8) != 0.0) {
-    uVal2 = uVal2 | 0x20;
+  if (*(float *)(human + 0x1b8) != 0.0) {
+    uintValue2 = uintValue2 | 0x20;
   }
-  if (*(float *)(arg2 + 0x1bc) != 0.0) {
-    uVal2 = uVal2 | 0x40;
+  if (*(float *)(human + 0x1bc) != 0.0) {
+    uintValue2 = uintValue2 | 0x40;
   }
-  if (*(float *)(arg2 + 0x1c0) != 0.0) {
-    uVal2 = uVal2 | 0x80;
+  if (*(float *)(human + 0x1c0) != 0.0) {
+    uintValue2 = uintValue2 | 0x80;
   }
-  if (*(float *)(arg2 + 0x1c4) != 0.0) {
-    uVal2 = ((uint32_t)(((uint64_t)((int16_t)(uVal2 >> 0x10)) << 16) | ((uint64_t)(((uint16_t)(((uint64_t)(1) << 8) | ((uint64_t)((char)uVal2) & 0xFFULL)))) & 0xFFFFULL)));
+  if (*(float *)(human + 0x1c4) != 0.0) {
+    uintValue2 = ((uint32_t)(((uint64_t)((int16_t)(uintValue2 >> 0x10)) << 16) | ((uint64_t)(((uint16_t)(((uint64_t)(1) << 8) | ((uint64_t)((char)uintValue2) & 0xFFULL)))) & 0xFFFFULL)));
   }
-  if (*(float *)(arg2 + 0x1c8) != 0.0) {
-    uVal2 = uVal2 | 0x200;
+  if (*(float *)(human + 0x1c8) != 0.0) {
+    uintValue2 = uintValue2 | 0x200;
   }
-  if (*(float *)(arg2 + 0x1cc) != 0.0) {
-    uVal2 = uVal2 | 0x400;
+  if (*(float *)(human + 0x1cc) != 0.0) {
+    uintValue2 = uintValue2 | 0x400;
   }
-  if (*(float *)(arg2 + 0x1d0) != 0.0) {
-    uVal2 = uVal2 | 0x800;
+  if (*(float *)(human + 0x1d0) != 0.0) {
+    uintValue2 = uintValue2 | 0x800;
   }
-  if (*(float *)(arg2 + 0x1d4) != 0.0) {
-    uVal2 = uVal2 | 0x1000;
+  if (*(float *)(human + 0x1d4) != 0.0) {
+    uintValue2 = uintValue2 | 0x1000;
   }
-  if (*(float *)(arg2 + 0x1d8) != 0.0) {
-    uVal2 = uVal2 | 0x2000;
+  if (*(float *)(human + 0x1d8) != 0.0) {
+    uintValue2 = uintValue2 | 0x2000;
   }
-  if (*(float *)(arg2 + 0x1dc) != 0.0) {
-    uVal2 = uVal2 | 0x4000;
+  if (*(float *)(human + 0x1dc) != 0.0) {
+    uintValue2 = uintValue2 | 0x4000;
   }
-  if (*(float *)(uintptr_t)(int64_t)((arg2 + 0x1e0)) != 0.0) {
-    uVal2 = uVal2 | 0x8000;
+  if (*(float *)(uintptr_t)(int64_t)((human + 0x1e0)) != 0.0) {
+    uintValue2 = uintValue2 | 0x8000;
   }
-  if (*(float *)(arg2 + 0x204) != 0.0) {
-    uVal2 = uVal2 | 0x80000;
+  if (*(float *)(human + 0x204) != 0.0) {
+    uintValue2 = uintValue2 | 0x80000;
   }
-  *(uint32_t *)(arg1 + 8) = uVal2;
-  return;
+  *(uint32_t *)(stateMachine + 8) = uintValue2;
+  return 0;
 }

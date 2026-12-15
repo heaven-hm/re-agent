@@ -3,7 +3,7 @@
  *
  * Name      : SplinePath_CollectNodes
  * Module    : anim
- * Signature : uint32_t SplinePath_CollectNodes(int32_t arg1)
+ * Signature : uint32_t SplinePath_CollectNodes(int32_t param)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "anim.h"
 
-uint32_t SplinePath_CollectNodes(int32_t arg1)
+uint32_t SplinePath_CollectNodes(int32_t param)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
 
-  *(uint32_t *)(arg1 + 0x1f8) = 0;
-  uPtr1 = *(uint32_t **)(arg1 + 8);
-  for (uPtr2 = (uint32_t *)**(uint32_t **)(arg1 + 8); uPtr2 != (uint32_t *)0x0;
-      uPtr2 = (uint32_t *)*uPtr2) {
-    if ((*(int16_t *)(uPtr1 + 7) == globalData_0054ed4c) && (*(int32_t *)(arg1 + 0x1f8) < 100)) {
-      *(uint32_t **)(arg1 + 0x68 + *(int32_t *)(arg1 + 0x1f8) * 4) = uPtr1;
-      *(int32_t *)(arg1 + 0x1f8) = *(int32_t *)(arg1 + 0x1f8) + 1;
+  *(uint32_t *)(param + 0x1f8) = 0;
+  uintPtr1 = *(uint32_t **)(param + 8);
+  for (uintPtr2 = (uint32_t *)**(uint32_t **)(param + 8); uintPtr2 != (uint32_t *)0x0;
+      uintPtr2 = (uint32_t *)*uintPtr2) {
+    if ((*(int16_t *)(uintPtr1 + 7) == globalData_0054ed4c) && (*(int32_t *)(param + 0x1f8) < 100)) {
+      *(uint32_t **)(param + 0x68 + *(int32_t *)(param + 0x1f8) * 4) = uintPtr1;
+      *(int32_t *)(param + 0x1f8) = *(int32_t *)(param + 0x1f8) + 1;
     }
-    uPtr1 = uPtr2;
+    uintPtr1 = uintPtr2;
   }
-  return;
+  return 0;
 }

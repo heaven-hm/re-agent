@@ -3,9 +3,9 @@
  *
  * Name      : MagicObj_LoadDirEntry
  * Module    : object
- * Signature : uint32_t MagicObj_LoadDirEntry(uint32_t *arg1)
+ * Signature : uint32_t MagicObj_LoadDirEntry(uint32_t * entry)
  * Evidence  : CFG gate PASS, structural score 0.667, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,62 +15,62 @@
  */
 #include "object.h"
 
-uint32_t MagicObj_LoadDirEntry(uint32_t *arg1)
+uint32_t MagicObj_LoadDirEntry(uint32_t * entry)
 {
-  char cVal1;
-  char * cPtr2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
+  char charValue1;
+  char * charPtr2;
+  int32_t qvmOnly;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
   uint8_t ** _Str2;
-  uint8_t ** uPtrPtr6;
-  char * cPtr7;
+  uint8_t ** uintPtrPtr6;
+  char * charPtr7;
 
-  if (*(char *)(arg1 + 2) == '\0') {
-    iVal3 = AppContext_GetQvmOnly();
+  if (*(char *)(entry + 2) == '\0') {
+    qvmOnly = AppContext_GetQvmOnly();
     _Str2 = &globalPointer_globalData_00547f48;
-    if (iVal3 == 0) {
+    if (qvmOnly == 0) {
       _Str2 = (uint8_t **)&globalData_00547f44;
     }
-    cPtr2 = (char *)*arg1;
-    uVal4 = 0xffffffff;
-    cPtr7 = cPtr2;
+    charPtr2 = (char *)*entry;
+    uintValue4 = 0xffffffff;
+    charPtr7 = charPtr2;
     do {
-      if (uVal4 == 0) break;
-      uVal4 = uVal4 - 1;
-      cVal1 = *cPtr7;
-      cPtr7 = cPtr7 + 1;
-    } while (cVal1 != '\0');
-    uVal5 = 0xffffffff;
-    uPtrPtr6 = _Str2;
+      if (uintValue4 == 0) break;
+      uintValue4 = uintValue4 - 1;
+      charValue1 = *charPtr7;
+      charPtr7 = charPtr7 + 1;
+    } while (charValue1 != '\0');
+    uintValue5 = 0xffffffff;
+    uintPtrPtr6 = _Str2;
     do {
-      if (uVal5 == 0) break;
-      uVal5 = uVal5 - 1;
-      cVal1 = *(char *)uPtrPtr6;
-      uPtrPtr6 = (uint8_t **)((int32_t)uPtrPtr6 + 1);
-    } while (cVal1 != '\0');
-    if (~uVal5 - 1 < ~uVal4 - 1) {
-      uVal4 = 0xffffffff;
-      uPtrPtr6 = _Str2;
+      if (uintValue5 == 0) break;
+      uintValue5 = uintValue5 - 1;
+      charValue1 = *(char *)uintPtrPtr6;
+      uintPtrPtr6 = (uint8_t **)((int32_t)uintPtrPtr6 + 1);
+    } while (charValue1 != '\0');
+    if (~uintValue5 - 1 < ~uintValue4 - 1) {
+      uintValue4 = 0xffffffff;
+      uintPtrPtr6 = _Str2;
       do {
-        if (uVal4 == 0) break;
-        uVal4 = uVal4 - 1;
-        cVal1 = *(char *)uPtrPtr6;
-        uPtrPtr6 = (uint8_t **)((int32_t)uPtrPtr6 + 1);
-      } while (cVal1 != '\0');
-      uVal5 = 0xffffffff;
-      cPtr7 = cPtr2;
+        if (uintValue4 == 0) break;
+        uintValue4 = uintValue4 - 1;
+        charValue1 = *(char *)uintPtrPtr6;
+        uintPtrPtr6 = (uint8_t **)((int32_t)uintPtrPtr6 + 1);
+      } while (charValue1 != '\0');
+      uintValue5 = 0xffffffff;
+      charPtr7 = charPtr2;
       do {
-        if (uVal5 == 0) break;
-        uVal5 = uVal5 - 1;
-        cVal1 = *cPtr7;
-        cPtr7 = cPtr7 + 1;
-      } while (cVal1 != '\0');
-      iVal3 = Unresolved_004A5980(cPtr2 + ((~uVal5 - 1) - (~uVal4 - 1)),(char *)_Str2);
-      if (iVal3 == 0) {
-        RigidDynCubeObj_ParseConfigFile(*arg1);
+        if (uintValue5 == 0) break;
+        uintValue5 = uintValue5 - 1;
+        charValue1 = *charPtr7;
+        charPtr7 = charPtr7 + 1;
+      } while (charValue1 != '\0');
+      qvmOnly = Crt_StringCompareInsensitive(charPtr2 + ((~uintValue5 - 1) - (~uintValue4 - 1)),(char *)_Str2);
+      if (qvmOnly == 0) {
+        RigidDynCubeObj_ParseConfigFile(*entry);
       }
     }
   }
-  return;
+  return 0;
 }

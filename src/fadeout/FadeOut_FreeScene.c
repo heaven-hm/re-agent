@@ -3,7 +3,7 @@
  *
  * Name      : FadeOut_FreeScene
  * Module    : fadeout
- * Signature : uint32_t FadeOut_FreeScene(int32_t arg1)
+ * Signature : uint32_t FadeOut_FreeScene(int32_t filePtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "fadeout.h"
 
-uint32_t FadeOut_FreeScene(int32_t arg1)
+uint32_t FadeOut_FreeScene(int32_t filePtr)
 {
-  Scene_Free(arg1 + 0x30);
-  return;
+  Scene_Free(filePtr + 0x30);
+  return 0;
 }

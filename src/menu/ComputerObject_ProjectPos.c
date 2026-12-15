@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObject_ProjectPos
  * Module    : menu
- * Signature : uint32_t ComputerObject_ProjectPos(float *arg1, float *arg2, double *arg3, uint32_t *arg4)
+ * Signature : uint32_t ComputerObject_ProjectPos(float * out, float * depth, double * position, uint32_t * quat)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObject_ProjectPos(float *arg1, float *arg2, double *arg3, uint32_t *arg4)
+uint32_t ComputerObject_ProjectPos(float * out, float * depth, double * position, uint32_t * quat)
 {
-  float fVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
-  double * dPtr8;
-  float * fPtr9;
-  float fVal10;
-  int32_t iVal11;
-  long double fVal12;
-  long double fVal13;
-  long double fVal14;
-  long double fVal15;
+  float floatValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
+  double * doublePtr8;
+  float * floatPtr9;
+  float floatValue10;
+  int32_t mode;
+  long double floatValue12;
+  long double floatValue13;
+  long double floatValue14;
+  long double aspect;
 
-  dPtr8 = (double *)*arg4;
-  fVal12 = (long double)*arg3 - (long double)*dPtr8;
-  fVal13 = (long double)arg3[1] - (long double)dPtr8[1];
-  fVal14 = (long double)arg3[2] - (long double)dPtr8[2];
-  fPtr9 = (float *)arg4[1];
-  fVal1 = fPtr9[2];
-  fVal2 = fPtr9[1];
-  fVal3 = *fPtr9;
-  fVal4 = fPtr9[5];
-  fVal5 = fPtr9[4];
-  fVal6 = fPtr9[3];
-  fVal7 = (float)(fVal12 * (long double)fPtr9[6] +
-                 fVal13 * (long double)fPtr9[7] + fVal14 * (long double)fPtr9[8]);
-  iVal11 = Display_GetMode();
-  fVal10 = ((float)*(int32_t *)(iVal11 + 4) * 0.5) / (fVal7 * (float)arg4[2]);
-  iVal11 = Display_GetMode();
-  *arg1 = fVal10 * (float)(fVal12 * (long double)fVal3 +
-                             fVal13 * (long double)fVal2 + fVal14 * (long double)fVal1) +
-             (float)*(int32_t *)(iVal11 + 4) * 0.5;
-  iVal11 = Display_GetMode();
-  iVal11 = *(int32_t *)(iVal11 + 8);
-  fVal15 = (long double)Display_GetAspect();
-  arg1[1] = (float)(fVal15 * (long double)fVal10 *
-                       (long double)(float)(fVal12 * (long double)fVal6 +
-                                       fVal13 * (long double)fVal5 + fVal14 * (long double)fVal4) +
-                      (long double)((float)iVal11 * 0.5));
-  if (arg2 != (float *)0x0) {
-    *arg2 = fVal7;
+  doublePtr8 = (double *)*quat;
+  floatValue12 = (long double)*position - (long double)*doublePtr8;
+  floatValue13 = (long double)position[1] - (long double)doublePtr8[1];
+  floatValue14 = (long double)position[2] - (long double)doublePtr8[2];
+  floatPtr9 = (float *)quat[1];
+  floatValue1 = floatPtr9[2];
+  floatValue2 = floatPtr9[1];
+  floatValue3 = *floatPtr9;
+  floatValue4 = floatPtr9[5];
+  floatValue5 = floatPtr9[4];
+  floatValue6 = floatPtr9[3];
+  floatValue7 = (float)(floatValue12 * (long double)floatPtr9[6] +
+                 floatValue13 * (long double)floatPtr9[7] + floatValue14 * (long double)floatPtr9[8]);
+  mode = Display_GetMode();
+  floatValue10 = ((float)*(int32_t *)(mode + 4) * 0.5) / (floatValue7 * (float)quat[2]);
+  mode = Display_GetMode();
+  *out = floatValue10 * (float)(floatValue12 * (long double)floatValue3 +
+                             floatValue13 * (long double)floatValue2 + floatValue14 * (long double)floatValue1) +
+             (float)*(int32_t *)(mode + 4) * 0.5;
+  mode = Display_GetMode();
+  mode = *(int32_t *)(mode + 8);
+  aspect = (long double)Display_GetAspect();
+  out[1] = (float)(aspect * (long double)floatValue10 *
+                       (long double)(float)(floatValue12 * (long double)floatValue6 +
+                                       floatValue13 * (long double)floatValue5 + floatValue14 * (long double)floatValue4) +
+                      (long double)((float)mode * 0.5));
+  if (depth != (float *)0x0) {
+    *depth = floatValue7;
   }
-  return;
+  return 0;
 }

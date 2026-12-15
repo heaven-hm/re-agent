@@ -3,7 +3,7 @@
  *
  * Name      : MenuItem_Setup
  * Module    : menu
- * Signature : uint32_t MenuItem_Setup(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8)
+ * Signature : uint32_t MenuItem_Setup(int32_t item, uint32_t itemId, uint32_t link0, uint32_t link1, uint32_t link2, uint32_t link3, uint32_t disabled, uint32_t onEvent)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "menu.h"
 
-uint32_t MenuItem_Setup(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8)
+uint32_t MenuItem_Setup(int32_t item, uint32_t itemId, uint32_t link0, uint32_t link1, uint32_t link2, uint32_t link3, uint32_t disabled, uint32_t onEvent)
 {
-  *(uint32_t *)(arg1 + 0x38) = arg2;
-  *(uint32_t *)(arg1 + 0x40) = arg4;
-  *(uint32_t *)(arg1 + 0x3c) = arg3;
-  *(uint32_t *)(arg1 + 0x48) = arg6;
-  *(uint32_t *)(arg1 + 0x44) = arg5;
-  *(uint8_t *)(arg1 + 0x4e) = 0;
-  *(uint8_t *)(arg1 + 0x4d) = 0;
-  *(uint8_t *)(arg1 + 0x4c) = arg7;
-  *(uint32_t *)(arg1 + 0x50) = arg8;
-  return;
+  *(uint32_t *)(item + 0x38) = itemId;
+  *(uint32_t *)(item + 0x40) = link1;
+  *(uint32_t *)(item + 0x3c) = link0;
+  *(uint32_t *)(item + 0x48) = link3;
+  *(uint32_t *)(item + 0x44) = link2;
+  *(uint8_t *)(item + 0x4e) = 0;
+  *(uint8_t *)(item + 0x4d) = 0;
+  *(uint8_t *)(item + 0x4c) = disabled;
+  *(uint32_t *)(item + 0x50) = onEvent;
+  return 0;
 }

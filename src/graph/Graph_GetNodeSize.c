@@ -3,7 +3,7 @@
  *
  * Name      : Graph_GetNodeSize
  * Module    : graph
- * Signature : uint32_t Graph_GetNodeSize(int32_t arg1)
+ * Signature : uint32_t Graph_GetNodeSize(int32_t group)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "graph.h"
 
-uint32_t Graph_GetNodeSize(int32_t arg1)
+uint32_t Graph_GetNodeSize(int32_t group)
 {
-  int16_t * sPtr1;
-  int32_t iVal2;
+  int16_t * shortPtr1;
+  int32_t intValue2;
 
-  iVal2 = 0;
-  sPtr1 = &globalData_00a77228;
+  intValue2 = 0;
+  shortPtr1 = &globalData_00a77228;
   do {
-    if (*(int16_t *)(arg1 + 0x1c) == *sPtr1) {
-      return (&globalData_00a7722c)[iVal2 * 2];
+    if (*(int16_t *)(group + 0x1c) == *shortPtr1) {
+      return (&globalData_00a7722c)[intValue2 * 2];
     }
-    sPtr1 = sPtr1 + 4;
-    iVal2 = iVal2 + 1;
-  } while ((int32_t)sPtr1 < 0xa77248);
+    shortPtr1 = shortPtr1 + 4;
+    intValue2 = intValue2 + 1;
+  } while ((int32_t)shortPtr1 < 0xa77248);
   Error_Show(string_Undefined_GraphNodeDataSize_0054e390);
   do {
                     // WARNING: Do nothing block with infinite loop

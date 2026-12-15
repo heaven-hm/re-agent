@@ -3,7 +3,7 @@
  *
  * Name      : Vec3d_IsZero
  * Module    : core
- * Signature : uint32_t Vec3d_IsZero(double *arg1)
+ * Signature : uint32_t Vec3d_IsZero(double * vector)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "core.h"
 
-uint32_t Vec3d_IsZero(double *arg1)
+uint32_t Vec3d_IsZero(double * vector)
 {
-  if (((*arg1 == 0.0) && (arg1[1] == 0.0)) && (arg1[2] == 0.0)) {
+  if (((*vector == 0.0) && (vector[1] == 0.0)) && (vector[2] == 0.0)) {
     return 1;
   }
   return 0;

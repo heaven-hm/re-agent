@@ -3,9 +3,9 @@
  *
  * Name      : BoneObj_UpdateBone
  * Module    : anim
- * Signature : uint32_t BoneObj_UpdateBone(float *arg1, float *arg2, float *arg3, int32_t arg4, int32_t arg5)
+ * Signature : uint32_t BoneObj_UpdateBone(float * matrix, float * priorityQueue, float * ppos, int32_t valueB, int32_t inherited)
  * Evidence  : CFG gate PASS, structural score 0.5, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph-weak)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,140 +15,140 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_UpdateBone(float *arg1, float *arg2, float *arg3, int32_t arg4, int32_t arg5)
+uint32_t BoneObj_UpdateBone(float * matrix, float * priorityQueue, float * ppos, int32_t valueB, int32_t inherited)
 {
-  float fVal1;
-  uint32_t uVal2;
-  float fVal3;
-  uint32_t uVal4;
-  float fVal5;
-  float fVal6;
-  float fVal7;
-  float fVal8;
-  float fVal9;
-  float fVal10;
-  int32_t iVal11;
-  float * fPtr12;
-  float * fPtr13;
-  int32_t local_38;
-  float local_28 [4];
-  int32_t local_18;
-  float local_10;
-  float local_c;
+  float floatValue1;
+  uint32_t uintValue2;
+  float floatValue3;
+  uint32_t uintValue4;
+  float floatValue5;
+  float floatValue6;
+  float floatValue7;
+  float floatValue8;
+  float floatValue9;
+  float floatValue10;
+  int32_t nodeOrientation;
+  float * floatPtr12;
+  float * floatPtr13;
+  int32_t localVar_38;
+  float localVar_28 [4];
+  int32_t localVar_18;
+  float localVar_10;
+  float localVar_c;
 
-  local_38 = *(int32_t *)(arg4 + 0x80);
-  *(uint32_t *)(arg4 + 4) = *(uint32_t *)(arg4 + 4) & 0xfff9ffff;
-  if (local_38 == 0) {
-    local_38 = arg5;
+  localVar_38 = *(int32_t *)(valueB + 0x80);
+  *(uint32_t *)(valueB + 4) = *(uint32_t *)(valueB + 4) & 0xfff9ffff;
+  if (localVar_38 == 0) {
+    localVar_38 = inherited;
   }
-  local_28[1] = arg1[4] * *(float *)(arg4 + 0xc) +
-                arg1[3] * *(float *)(arg4 + 8) + arg1[5] * *(float *)(arg4 + 0x10);
-  local_28[2] = arg1[7] * *(float *)(arg4 + 0xc) +
-                arg1[6] * *(float *)(arg4 + 8) + arg1[8] * *(float *)(arg4 + 0x10);
-  *(float *)(arg4 + 0x18) =
-       *(float *)(arg4 + 8) * *arg1 +
-       arg1[1] * *(float *)(arg4 + 0xc) + arg1[2] * *(float *)(arg4 + 0x10) + *arg3;
-  *(float *)(arg4 + 0x1c) = local_28[1] + arg3[1];
-  *(float *)(arg4 + 0x20) = local_28[2] + arg3[2];
-  iVal11 = BoneObj_GetNodeOrientation(local_28,arg4,local_38);
-  if (iVal11 == -1) {
-    uVal2 = *(uint32_t *)(arg4 + 4);
-    iVal11 = BoneObj_GetNodeOrientation(local_28,arg4,arg5);
-    *(uint32_t *)(arg4 + 4) = uVal2;
+  localVar_28[1] = matrix[4] * *(float *)(valueB + 0xc) +
+                matrix[3] * *(float *)(valueB + 8) + matrix[5] * *(float *)(valueB + 0x10);
+  localVar_28[2] = matrix[7] * *(float *)(valueB + 0xc) +
+                matrix[6] * *(float *)(valueB + 8) + matrix[8] * *(float *)(valueB + 0x10);
+  *(float *)(valueB + 0x18) =
+       *(float *)(valueB + 8) * *matrix +
+       matrix[1] * *(float *)(valueB + 0xc) + matrix[2] * *(float *)(valueB + 0x10) + *ppos;
+  *(float *)(valueB + 0x1c) = localVar_28[1] + ppos[1];
+  *(float *)(valueB + 0x20) = localVar_28[2] + ppos[2];
+  nodeOrientation = BoneObj_GetNodeOrientation(localVar_28,valueB,localVar_38);
+  if (nodeOrientation == -1) {
+    uintValue2 = *(uint32_t *)(valueB + 4);
+    nodeOrientation = BoneObj_GetNodeOrientation(localVar_28,valueB,inherited);
+    *(uint32_t *)(valueB + 4) = uintValue2;
   }
-  if (iVal11 == 0) {
-    fPtr12 = local_28;
-    fPtr13 = (float *)(arg4 + 0x60);
-    for (iVal11 = 5; iVal11 != 0; iVal11 = iVal11 + -1) {
-      *fPtr13 = *fPtr12;
-      fPtr12 = fPtr12 + 1;
-      fPtr13 = fPtr13 + 1;
+  if (nodeOrientation == 0) {
+    floatPtr12 = localVar_28;
+    floatPtr13 = (float *)(valueB + 0x60);
+    for (nodeOrientation = 5; nodeOrientation != 0; nodeOrientation = nodeOrientation + -1) {
+      *floatPtr13 = *floatPtr12;
+      floatPtr12 = floatPtr12 + 1;
+      floatPtr13 = floatPtr13 + 1;
     }
-    fVal1 = local_28[1] - local_28[2];
-    fVal8 = local_28[3] - local_28[0];
-    fVal9 = (local_28[0] + local_28[1]) * (arg2[2] + *arg2);
-    fVal7 = (local_28[3] - local_28[2]) * (arg2[3] + arg2[1]);
-    fVal6 = (local_28[3] + local_28[2]) * (arg2[3] - arg2[1]);
-    fVal3 = fVal6 + fVal7 + fVal9;
-    fVal5 = ((local_28[0] - local_28[1]) * (arg2[2] - *arg2) + fVal3) * 0.5;
-    local_28[0] = ((local_28[0] + local_28[3]) * (arg2[3] + *arg2) + fVal5) - fVal3;
-    local_28[1] = ((local_28[2] + local_28[1]) * (arg2[3] - *arg2) + fVal5) - fVal6;
-    local_28[2] = (fVal5 + fVal8 * (arg2[2] + arg2[1])) - fVal7;
-    local_18 = local_18 + 1 + (int32_t)arg2[4];
-    local_28[3] = (fVal5 + fVal1 * (arg2[2] - arg2[1])) - fVal9;
-    if (1000 < local_18) {
-      local_18 = 0;
-      fVal1 = 1.0 / SQRT(local_28[1] * local_28[1] +
-                         local_28[2] * local_28[2] +
-                         local_28[3] * local_28[3] + local_28[0] * local_28[0]);
-      local_28[0] = local_28[0] * fVal1;
-      local_28[1] = local_28[1] * fVal1;
-      local_28[2] = local_28[2] * fVal1;
-      local_28[3] = local_28[3] * fVal1;
+    floatValue1 = localVar_28[1] - localVar_28[2];
+    floatValue8 = localVar_28[3] - localVar_28[0];
+    floatValue9 = (localVar_28[0] + localVar_28[1]) * (priorityQueue[2] + *priorityQueue);
+    floatValue7 = (localVar_28[3] - localVar_28[2]) * (priorityQueue[3] + priorityQueue[1]);
+    floatValue6 = (localVar_28[3] + localVar_28[2]) * (priorityQueue[3] - priorityQueue[1]);
+    floatValue3 = floatValue6 + floatValue7 + floatValue9;
+    floatValue5 = ((localVar_28[0] - localVar_28[1]) * (priorityQueue[2] - *priorityQueue) + floatValue3) * 0.5;
+    localVar_28[0] = ((localVar_28[0] + localVar_28[3]) * (priorityQueue[3] + *priorityQueue) + floatValue5) - floatValue3;
+    localVar_28[1] = ((localVar_28[2] + localVar_28[1]) * (priorityQueue[3] - *priorityQueue) + floatValue5) - floatValue6;
+    localVar_28[2] = (floatValue5 + floatValue8 * (priorityQueue[2] + priorityQueue[1])) - floatValue7;
+    localVar_18 = localVar_18 + 1 + (int32_t)priorityQueue[4];
+    localVar_28[3] = (floatValue5 + floatValue1 * (priorityQueue[2] - priorityQueue[1])) - floatValue9;
+    if (1000 < localVar_18) {
+      localVar_18 = 0;
+      floatValue1 = 1.0 / SQRT(localVar_28[1] * localVar_28[1] +
+                         localVar_28[2] * localVar_28[2] +
+                         localVar_28[3] * localVar_28[3] + localVar_28[0] * localVar_28[0]);
+      localVar_28[0] = localVar_28[0] * floatValue1;
+      localVar_28[1] = localVar_28[1] * floatValue1;
+      localVar_28[2] = localVar_28[2] * floatValue1;
+      localVar_28[3] = localVar_28[3] * floatValue1;
     }
   }
   else {
-    fVal5 = -*arg2;
-    local_10 = -arg2[1];
-    local_c = -arg2[2];
-    fVal1 = arg2[3];
-    fVal3 = arg2[4];
-    fVal7 = (local_28[0] + local_28[1]) * (local_c + fVal5);
-    fVal10 = (local_28[3] - local_28[2]) * (fVal1 + local_10);
-    fVal6 = (local_28[3] + local_28[2]) * (fVal1 - local_10);
-    fVal8 = fVal6 + fVal10 + fVal7;
-    fVal9 = ((local_28[0] - local_28[1]) * (local_c - fVal5) + fVal8) * 0.5;
-    fVal8 = ((local_28[0] + local_28[3]) * (fVal1 + fVal5) + fVal9) - fVal8;
-    *(float *)(arg4 + 0x60) = fVal8;
-    fVal6 = ((local_28[2] + local_28[1]) * (fVal1 - fVal5) + fVal9) - fVal6;
-    *(float *)(arg4 + 100) = fVal6;
-    fVal10 = ((local_28[3] - local_28[0]) * (local_c + local_10) + fVal9) - fVal10;
-    *(float *)(arg4 + 0x68) = fVal10;
-    iVal11 = (int32_t)fVal3 + 1 + local_18;
-    *(int32_t *)(arg4 + 0x70) = iVal11;
-    fVal7 = ((local_28[1] - local_28[2]) * (local_c - local_10) + fVal9) - fVal7;
-    *(float *)(arg4 + 0x6c) = fVal7;
-    if (1000 < iVal11) {
-      *(uint32_t *)(arg4 + 0x70) = 0;
-      fVal1 = 1.0 / SQRT(fVal8 * fVal8 + fVal6 * fVal6 + fVal10 * fVal10 + fVal7 * fVal7);
-      *(float *)(arg4 + 0x60) = fVal8 * fVal1;
-      *(float *)(arg4 + 100) = fVal6 * fVal1;
-      *(float *)(arg4 + 0x68) = fVal10 * fVal1;
-      *(float *)(arg4 + 0x6c) = fVal7 * fVal1;
+    floatValue5 = -*priorityQueue;
+    localVar_10 = -priorityQueue[1];
+    localVar_c = -priorityQueue[2];
+    floatValue1 = priorityQueue[3];
+    floatValue3 = priorityQueue[4];
+    floatValue7 = (localVar_28[0] + localVar_28[1]) * (localVar_c + floatValue5);
+    floatValue10 = (localVar_28[3] - localVar_28[2]) * (floatValue1 + localVar_10);
+    floatValue6 = (localVar_28[3] + localVar_28[2]) * (floatValue1 - localVar_10);
+    floatValue8 = floatValue6 + floatValue10 + floatValue7;
+    floatValue9 = ((localVar_28[0] - localVar_28[1]) * (localVar_c - floatValue5) + floatValue8) * 0.5;
+    floatValue8 = ((localVar_28[0] + localVar_28[3]) * (floatValue1 + floatValue5) + floatValue9) - floatValue8;
+    *(float *)(valueB + 0x60) = floatValue8;
+    floatValue6 = ((localVar_28[2] + localVar_28[1]) * (floatValue1 - floatValue5) + floatValue9) - floatValue6;
+    *(float *)(valueB + 100) = floatValue6;
+    floatValue10 = ((localVar_28[3] - localVar_28[0]) * (localVar_c + localVar_10) + floatValue9) - floatValue10;
+    *(float *)(valueB + 0x68) = floatValue10;
+    nodeOrientation = (int32_t)floatValue3 + 1 + localVar_18;
+    *(int32_t *)(valueB + 0x70) = nodeOrientation;
+    floatValue7 = ((localVar_28[1] - localVar_28[2]) * (localVar_c - localVar_10) + floatValue9) - floatValue7;
+    *(float *)(valueB + 0x6c) = floatValue7;
+    if (1000 < nodeOrientation) {
+      *(uint32_t *)(valueB + 0x70) = 0;
+      floatValue1 = 1.0 / SQRT(floatValue8 * floatValue8 + floatValue6 * floatValue6 + floatValue10 * floatValue10 + floatValue7 * floatValue7);
+      *(float *)(valueB + 0x60) = floatValue8 * floatValue1;
+      *(float *)(valueB + 100) = floatValue6 * floatValue1;
+      *(float *)(valueB + 0x68) = floatValue10 * floatValue1;
+      *(float *)(valueB + 0x6c) = floatValue7 * floatValue1;
     }
   }
-  uVal4 = *(uint32_t *)(arg4 + 4);
-  *(int32_t *)(arg4 + 0x48) = local_18;
-  fPtr12 = local_28;
-  fPtr13 = (float *)(arg4 + 0x4c);
-  for (iVal11 = 5; iVal11 != 0; iVal11 = iVal11 + -1) {
-    *fPtr13 = *fPtr12;
-    fPtr12 = fPtr12 + 1;
-    fPtr13 = fPtr13 + 1;
+  uintValue4 = *(uint32_t *)(valueB + 4);
+  *(int32_t *)(valueB + 0x48) = localVar_18;
+  floatPtr12 = localVar_28;
+  floatPtr13 = (float *)(valueB + 0x4c);
+  for (nodeOrientation = 5; nodeOrientation != 0; nodeOrientation = nodeOrientation + -1) {
+    *floatPtr13 = *floatPtr12;
+    floatPtr12 = floatPtr12 + 1;
+    floatPtr13 = floatPtr13 + 1;
   }
-  fVal1 = local_28[0] * local_28[1] + local_28[0] * local_28[1];
-  fVal5 = local_28[0] * local_28[2] + local_28[0] * local_28[2];
-  fVal6 = local_28[0] * local_28[3] + local_28[0] * local_28[3];
-  fVal7 = local_28[1] * local_28[1] + local_28[1] * local_28[1];
-  fVal8 = local_28[2] * local_28[1] + local_28[2] * local_28[1];
-  fVal9 = local_28[3] * local_28[1] + local_28[3] * local_28[1];
-  fVal10 = local_28[2] * local_28[2] + local_28[2] * local_28[2];
-  fVal3 = local_28[3] * local_28[2] + local_28[3] * local_28[2];
-  *(float *)(arg4 + 0x24) = (1.0 - fVal7) - fVal10;
-  *(float *)(arg4 + 0x28) = fVal1 - fVal3;
-  *(float *)(arg4 + 0x2c) = fVal9 + fVal5;
-  *(float *)(arg4 + 0x30) = fVal3 + fVal1;
-  fVal1 = 1.0 - (local_28[0] * local_28[0] + local_28[0] * local_28[0]);
-  *(float *)(arg4 + 0x34) = fVal1 - fVal10;
-  *(float *)(arg4 + 0x38) = fVal8 - fVal6;
-  *(float *)(arg4 + 0x3c) = fVal5 - fVal9;
-  *(float *)(arg4 + 0x40) = fVal8 + fVal6;
-  *(float *)(arg4 + 0x44) = fVal1 - fVal7;
-  if ((uVal4 & 0x20000) != 0) {
-    arg5 = local_38;
+  floatValue1 = localVar_28[0] * localVar_28[1] + localVar_28[0] * localVar_28[1];
+  floatValue5 = localVar_28[0] * localVar_28[2] + localVar_28[0] * localVar_28[2];
+  floatValue6 = localVar_28[0] * localVar_28[3] + localVar_28[0] * localVar_28[3];
+  floatValue7 = localVar_28[1] * localVar_28[1] + localVar_28[1] * localVar_28[1];
+  floatValue8 = localVar_28[2] * localVar_28[1] + localVar_28[2] * localVar_28[1];
+  floatValue9 = localVar_28[3] * localVar_28[1] + localVar_28[3] * localVar_28[1];
+  floatValue10 = localVar_28[2] * localVar_28[2] + localVar_28[2] * localVar_28[2];
+  floatValue3 = localVar_28[3] * localVar_28[2] + localVar_28[3] * localVar_28[2];
+  *(float *)(valueB + 0x24) = (1.0 - floatValue7) - floatValue10;
+  *(float *)(valueB + 0x28) = floatValue1 - floatValue3;
+  *(float *)(valueB + 0x2c) = floatValue9 + floatValue5;
+  *(float *)(valueB + 0x30) = floatValue3 + floatValue1;
+  floatValue1 = 1.0 - (localVar_28[0] * localVar_28[0] + localVar_28[0] * localVar_28[0]);
+  *(float *)(valueB + 0x34) = floatValue1 - floatValue10;
+  *(float *)(valueB + 0x38) = floatValue8 - floatValue6;
+  *(float *)(valueB + 0x3c) = floatValue5 - floatValue9;
+  *(float *)(valueB + 0x40) = floatValue8 + floatValue6;
+  *(float *)(valueB + 0x44) = floatValue1 - floatValue7;
+  if ((uintValue4 & 0x20000) != 0) {
+    inherited = localVar_38;
   }
-  for (iVal11 = *(int32_t *)(arg4 + 0x78); iVal11 != 0; iVal11 = *(int32_t *)(iVal11 + 0x7c)) {
-    ((uint32_t (*)())BoneObj_UpdateBone)((float *)(arg4 + 0x24),local_28,(float *)(arg4 + 0x18),iVal11,arg5);
+  for (nodeOrientation = *(int32_t *)(valueB + 0x78); nodeOrientation != 0; nodeOrientation = *(int32_t *)(nodeOrientation + 0x7c)) {
+    ((uint32_t (*)())BoneObj_UpdateBone)((float *)(valueB + 0x24),localVar_28,(float *)(valueB + 0x18),nodeOrientation,inherited);
   }
-  return;
+  return 0;
 }

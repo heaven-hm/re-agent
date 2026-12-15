@@ -18,12 +18,12 @@
 uint32_t Rain_Init(void)
 {
   uint16_t extraOutVar;
-  uint32_t uVal1;
+  uint32_t uintValue1;
 
   Random_Init(&globalData_00c311d0);
-  uVal1 = TaskType_New(&globalData_00543c5c,0x56d0,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054875c) & 0xFFFFULL))),0,0);
-  globalData_00c311c0 = (uint16_t)uVal1;
-  QTask_RemoveEventCallback(uVal1,4,Rain_Render);
+  uintValue1 = TaskType_New(&globalData_00543c5c,0x56d0,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054875c) & 0xFFFFULL))),0,0);
+  globalData_00c311c0 = (uint16_t)uintValue1;
+  TaskType_SetHandler(uintValue1,4,Rain_Render);
   Direct3D_AddRestoreCallback(Rain_Restore);
-  return;
+  return 0;
 }

@@ -18,5 +18,5 @@
 uint32_t DiscardTerrain_Visit(void)
 {
   globalData_00b12bb8 = 1;
-  return;
+  return 0;
 }

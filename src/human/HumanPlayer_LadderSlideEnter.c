@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_LadderSlideEnter
  * Module    : human
- * Signature : uint32_t HumanPlayer_LadderSlideEnter(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_LadderSlideEnter(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_LadderSlideEnter(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_LadderSlideEnter(int32_t stateMachine, int32_t human)
 {
-  uint32_t uVal1;
+  uint32_t uintValue1;
 
-  *(uint8_t *)(arg2 + 0x33d) = 0;
-  Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0);
-  HumanPlayer_SetWeaponAnim(arg2,0);
-  Human_EnableCollision(arg2);
-  uVal1 = Sound_Play(arg2,string_wire_slide_1_00538dc4);
-  *(uint32_t *)(arg2 + 0xdb4) = uVal1;
-  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_LadderSlideUpdate;
-  return;
+  *(uint8_t *)(human + 0x33d) = 0;
+  Human_PlayAnimSlot(human,*(uint32_t *)(stateMachine + 0x10),0);
+  HumanPlayer_SetWeaponAnim(human,0);
+  Human_EnableCollision(human);
+  uintValue1 = Sound_Play(human,string_wire_slide_1_00538dc4);
+  *(uint32_t *)(human + 0xdb4) = uintValue1;
+  *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_LadderSlideUpdate;
+  return 0;
 }

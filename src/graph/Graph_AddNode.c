@@ -3,7 +3,7 @@
  *
  * Name      : Graph_AddNode
  * Module    : graph
- * Signature : int32_t * Graph_AddNode(int32_t arg1, int32_t arg2, int32_t *arg3, int32_t arg4, double arg5, int32_t arg6, char *arg7)
+ * Signature : int32_t * Graph_AddNode(int32_t group, int32_t itemId, int32_t * position, int32_t gamma, double radius, int32_t material, char * criteria)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,81 +15,81 @@
  */
 #include "graph.h"
 
-int32_t * Graph_AddNode(int32_t arg1, int32_t arg2, int32_t *arg3, int32_t arg4, double arg5, int32_t arg6, char *arg7)
+int32_t * Graph_AddNode(int32_t group, int32_t itemId, int32_t * position, int32_t gamma, double radius, int32_t material, char * criteria)
 {
-  char cVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
+  char charValue1;
+  int32_t node;
+  int32_t nodeSize;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
   int32_t * ptrVal6;
   int32_t * ptrVal7;
-  char * cPtr8;
+  char * charPtr8;
   int32_t * ptrVal9;
 
-  if (999 < arg2) {
+  if (999 < itemId) {
     return (int32_t *)0x0;
   }
-  if (*(int32_t *)(arg1 + 0x58) <= arg2) {
-    Graph_Grow(arg1,arg2);
+  if (*(int32_t *)(group + 0x58) <= itemId) {
+    Graph_Grow(group,itemId);
   }
-  iVal2 = Graph_GetNode(arg1,arg2);
-  if (iVal2 != 0) {
+  node = Graph_GetNode(group,itemId);
+  if (node != 0) {
     Error_Show(string_GRAPHNODE_ID_ALREADY_USED_0054e3ac);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  iVal3 = Graph_GetNodeSize(arg1);
-  iVal2 = *(int32_t *)(arg1 + 0x6c);
-  *(float *)(iVal3 * arg2 + 0x28 + iVal2) = arg5 + arg5;
-  ptrVal6 = (int32_t *)(iVal3 * arg2 + iVal2);
-  ptrVal6[9] = (int32_t)arg5;
-  ptrVal6[8] = arg4;
-  uVal4 = 0xffffffff;
-  *ptrVal6 = arg2;
+  nodeSize = Graph_GetNodeSize(group);
+  node = *(int32_t *)(group + 0x6c);
+  *(float *)(nodeSize * itemId + 0x28 + node) = radius + radius;
+  ptrVal6 = (int32_t *)(nodeSize * itemId + node);
+  ptrVal6[9] = (int32_t)radius;
+  ptrVal6[8] = gamma;
+  uintValue4 = 0xffffffff;
+  *ptrVal6 = itemId;
   ptrVal6[0xb] = -1;
   do {
-    cPtr8 = arg7;
-    if (uVal4 == 0) break;
-    uVal4 = uVal4 - 1;
-    cPtr8 = arg7 + 1;
-    cVal1 = *arg7;
-    arg7 = cPtr8;
-  } while (cVal1 != '\0');
-  uVal4 = ~uVal4;
-  ptrVal7 = (int32_t *)(cPtr8 + -uVal4);
+    charPtr8 = criteria;
+    if (uintValue4 == 0) break;
+    uintValue4 = uintValue4 - 1;
+    charPtr8 = criteria + 1;
+    charValue1 = *criteria;
+    criteria = charPtr8;
+  } while (charValue1 != '\0');
+  uintValue4 = ~uintValue4;
+  ptrVal7 = (int32_t *)(charPtr8 + -uintValue4);
   ptrVal9 = ptrVal6 + 0xd;
-  for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
+  for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
     *ptrVal9 = *ptrVal7;
     ptrVal7 = ptrVal7 + 1;
     ptrVal9 = ptrVal9 + 1;
   }
-  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
+  for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
     *(char *)ptrVal9 = (char)*ptrVal7;
     ptrVal7 = (int32_t *)((int32_t)ptrVal7 + 1);
     ptrVal9 = (int32_t *)((int32_t)ptrVal9 + 1);
   }
   ptrVal7 = ptrVal6 + 2;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *ptrVal7 = *arg3;
-    arg3 = arg3 + 1;
+  for (node = 6; node != 0; node = node + -1) {
+    *ptrVal7 = *position;
+    position = position + 1;
     ptrVal7 = ptrVal7 + 1;
   }
-  ptrVal6[0x4d] = arg1;
-  iVal2 = Script_EvalExpr(ptrVal6 + 0xd);
-  ptrVal6[0xc] = iVal2;
-  ptrVal6[0x4e] = arg6;
+  ptrVal6[0x4d] = group;
+  node = Script_EvalExpr(ptrVal6 + 0xd);
+  ptrVal6[0xc] = node;
+  ptrVal6[0x4e] = material;
   ptrVal7 = ptrVal6 + 0x4f;
-  for (iVal2 = 0x40; iVal2 != 0; iVal2 = iVal2 + -1) {
+  for (node = 0x40; node != 0; node = node + -1) {
     *ptrVal7 = 0;
     ptrVal7 = ptrVal7 + 1;
   }
-  if ((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)[(uint32_t)globalData_0054e36f * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)]) !=
+  if ((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)[(uint32_t)globalData_0054e36f * 0x180 + (uint32_t)*(uint16_t *)(group + 0x1c)]) !=
       (CodePointer *)0x0) {
-    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)[(uint32_t)globalData_0054e36f * 0x180 + (uint32_t)*(uint16_t *)(arg1 + 0x1c)]))
-              (arg1,ptrVal6);
+    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a96ae0)[(uint32_t)globalData_0054e36f * 0x180 + (uint32_t)*(uint16_t *)(group + 0x1c)]))
+              (group,ptrVal6);
   }
-  *(int32_t *)(arg1 + 0x5c) = *(int32_t *)(arg1 + 0x5c) + 1;
+  *(int32_t *)(group + 0x5c) = *(int32_t *)(group + 0x5c) + 1;
   return ptrVal6;
 }

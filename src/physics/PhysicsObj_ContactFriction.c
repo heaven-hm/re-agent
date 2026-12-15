@@ -3,7 +3,7 @@
  *
  * Name      : PhysicsObj_ContactFriction
  * Module    : physics
- * Signature : uint32_t PhysicsObj_ContactFriction(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, int32_t arg5, uint32_t arg6, uint32_t arg7)
+ * Signature : uint32_t PhysicsObj_ContactFriction(int32_t object, uint32_t world, uint32_t num, uint32_t push, int32_t itemIndex, uint32_t result, uint32_t damp)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,9 @@
  */
 #include "physics.h"
 
-uint32_t PhysicsObj_ContactFriction(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, int32_t arg5, uint32_t arg6, uint32_t arg7)
+uint32_t PhysicsObj_ContactFriction(int32_t object, uint32_t world, uint32_t num, uint32_t push, int32_t itemIndex, uint32_t result, uint32_t damp)
 {
-  Body_ApplyFriction(arg1 + 0xf0,arg3,arg4,
-                     *(uint32_t *)(arg1 + 0x1dc + arg5 * 0x38),arg7);
-  return;
+  Body_ApplyFriction(object + 0xf0,num,push,
+                     *(uint32_t *)(object + 0x1dc + itemIndex * 0x38),damp);
+  return 0;
 }

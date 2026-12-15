@@ -3,7 +3,7 @@
  *
  * Name      : TransContext_ProjectView
  * Module    : render
- * Signature : uint32_t TransContext_ProjectView(float *arg1, float *arg2)
+ * Signature : uint32_t TransContext_ProjectView(float * out, float * vector)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,12 @@
  */
 #include "render.h"
 
-uint32_t TransContext_ProjectView(float *arg1, float *arg2)
+uint32_t TransContext_ProjectView(float * out, float * vector)
 {
-  float fVal1;
+  float floatValue1;
 
-  fVal1 = arg2[2];
-  *arg1 = *arg2 * globalData_00bcab28 * (1.0 / fVal1) + _globalData_00bcab30;
-  arg1[1] = arg2[1] * globalData_00bcab2c * (1.0 / fVal1) + _globalData_00bcab34;
-  return;
+  floatValue1 = vector[2];
+  *out = *vector * globalData_00bcab28 * (1.0 / floatValue1) + _globalData_00bcab30;
+  out[1] = vector[1] * globalData_00bcab2c * (1.0 / floatValue1) + _globalData_00bcab34;
+  return 0;
 }

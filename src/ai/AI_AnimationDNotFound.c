@@ -3,7 +3,7 @@
  *
  * Name      : AI_AnimationDNotFound
  * Module    : ai
- * Signature : uint32_t AI_AnimationDNotFound(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t AI_AnimationDNotFound(int32_t param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "ai.h"
 
-uint32_t AI_AnimationDNotFound(int32_t arg1, int32_t arg2)
+uint32_t AI_AnimationDNotFound(int32_t param1, int32_t param2)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  *(uint8_t *)(arg2 + 0x33d) = 0;
-  *(uint8_t *)(arg2 + 0x696) = 0;
-  if (*(int32_t *)(arg2 + 0xcfc) == -1) {
-    Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0);
-    *(CodePointer **)(arg1 + 0x14) = SoldierFemale_StandUpdate;
-    return;
+  *(uint8_t *)(param2 + 0x33d) = 0;
+  *(uint8_t *)(param2 + 0x696) = 0;
+  if (*(int32_t *)(param2 + 0xcfc) == -1) {
+    Human_PlayAnimSlot(param2,*(uint32_t *)(param1 + 0x10),0);
+    *(CodePointer **)(param1 + 0x14) = SoldierFemale_StandUpdate;
+    return 0;
   }
-  iVal1 = Anim_Exists(arg2 + 0x68,0,*(int32_t *)(arg2 + 0xcfc));
-  if (iVal1 == 0) {
-    Warning_Show(string_Animation_d_not_found_0053e628,*(uint32_t *)(arg2 + 0xcfc));
-    Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0);
-    *(CodePointer **)(arg1 + 0x14) = SoldierFemale_StandUpdate;
-    return;
+  intValue1 = Anim_Exists(param2 + 0x68,0,*(int32_t *)(param2 + 0xcfc));
+  if (intValue1 == 0) {
+    Warning_Show(string_Animation_d_not_found_0053e628,*(uint32_t *)(param2 + 0xcfc));
+    Human_PlayAnimSlot(param2,*(uint32_t *)(param1 + 0x10),0);
+    *(CodePointer **)(param1 + 0x14) = SoldierFemale_StandUpdate;
+    return 0;
   }
-  Anim_Play(arg2 + 0x68,0,*(uint32_t *)(arg2 + 0xcfc),0,0);
-  *(CodePointer **)(arg1 + 0x14) = SoldierFemale_StandUpdate;
-  return;
+  Anim_Play(param2 + 0x68,0,*(uint32_t *)(param2 + 0xcfc),0,0);
+  *(CodePointer **)(param1 + 0x14) = SoldierFemale_StandUpdate;
+  return 0;
 }

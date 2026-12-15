@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A5F94
  * Module    : unknown
- * Signature : int32_t * Unresolved_004A5F94(int32_t arg1)
+ * Signature : int32_t * Unresolved_004A5F94(int32_t param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "unknown.h"
 
-int32_t * Unresolved_004A5F94(int32_t arg1)
+int32_t * Unresolved_004A5F94(int32_t param1)
 {
   int32_t * ptrVal1;
 
   ptrVal1 = &globalData_00543f28;
-  if (globalData_00543f28 != arg1) {
+  if (globalData_00543f28 != param1) {
     do {
       ptrVal1 = ptrVal1 + 3;
       if (&globalData_00543f28 + globalData_00543fa8 * 3 <= ptrVal1) break;
-    } while (*ptrVal1 != arg1);
+    } while (*ptrVal1 != param1);
   }
-  if ((&globalData_00543f28 + globalData_00543fa8 * 3 <= ptrVal1) || (*ptrVal1 != arg1)) {
+  if ((&globalData_00543f28 + globalData_00543fa8 * 3 <= ptrVal1) || (*ptrVal1 != param1)) {
     ptrVal1 = (int32_t *)0x0;
   }
   return ptrVal1;

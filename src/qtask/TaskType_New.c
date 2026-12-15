@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_New
  * Module    : qtask
- * Signature : uint32_t TaskType_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, int32_t arg4)
+ * Signature : uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t pool_count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,68 +15,68 @@
  */
 #include "qtask.h"
 
-uint32_t TaskType_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, int32_t arg4)
+uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t pool_count)
 {
-  uint32_t uVal1;
-  char * cPtr2;
-  uint32_t * uPtr3;
+  uint32_t uintValue1;
+  char * charPtr2;
+  uint32_t * uintPtr3;
   uint16_t extraOutVar;
-  uint32_t * uPtr4;
+  uint32_t * uintPtr4;
   uint16_t extraOutVar00;
-  int32_t iVal5;
-  int32_t iVal6;
+  int32_t intValue5;
+  int32_t entryOffset;
 
-  iVal5 = 0;
-  cPtr2 = &globalData_00af5f05;
-  while (*cPtr2 != '\0') {
-    cPtr2 = cPtr2 + 0x30;
-    iVal5 = iVal5 + 1;
-    if (0xafa704 < (int32_t)cPtr2) {
+  intValue5 = 0;
+  charPtr2 = &globalData_00af5f05;
+  while (*charPtr2 != '\0') {
+    charPtr2 = charPtr2 + 0x30;
+    intValue5 = intValue5 + 1;
+    if (0xafa704 < (int32_t)charPtr2) {
       Error_Show(string_Unable_to_allocate_task_type_005361c4);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
   }
-  iVal6 = iVal5 * 0x30;
-  (&globalData_00af5f05)[iVal6] = 1;
-  *(uint32_t *)(&globalData_00af5ee4 + iVal6) = arg2;
-  (&globalData_00af5ee0)[iVal5 * 0xc] = arg1;
-  (&globalData_00af5ee8)[iVal5 * 0x18] = arg3;
-  if (arg3 == 0x181) {
-    *(uint32_t *)(&globalData_00af5f0c + iVal6) = 0x20000000;
+  entryOffset = intValue5 * 0x30;
+  (&globalData_00af5f05)[entryOffset] = 1;
+  *(uint32_t *)(&globalData_00af5ee4 + entryOffset) = size;
+  (&globalData_00af5ee0)[intValue5 * 0xc] = name;
+  (&globalData_00af5ee8)[intValue5 * 0x18] = parent;
+  if (parent == 0x181) {
+    *(uint32_t *)(&globalData_00af5f0c + entryOffset) = 0x20000000;
   }
   else {
-    *(uint32_t *)(&globalData_00af5f0c + iVal6) = *(uint32_t *)(&globalData_00af5f0c + (uint32_t)arg3 * 0x30);
+    *(uint32_t *)(&globalData_00af5f0c + entryOffset) = *(uint32_t *)(&globalData_00af5f0c + (uint32_t)parent * 0x30);
   }
-  if (arg4 == 0) {
-    (&globalData_00af5f04)[iVal6] = 0;
+  if (pool_count == 0) {
+    (&globalData_00af5f04)[entryOffset] = 0;
   }
   else {
-    Pool_Init(&globalData_00af5eec + iVal6,arg2,arg4,0);
-    (&globalData_00af5f04)[iVal6] = 1;
+    Pool_Init(&globalData_00af5eec + entryOffset,size,pool_count,0);
+    (&globalData_00af5f04)[entryOffset] = 1;
   }
-  if (arg3 == 0x181) {
-    uPtr4 = &globalData_00a96ae0 + iVal5;
-    iVal6 = 0xfe;
+  if (parent == 0x181) {
+    uintPtr4 = &globalData_00a96ae0 + intValue5;
+    entryOffset = 0xfe;
     do {
-      *uPtr4 = 0;
-      uPtr4 = uPtr4 + 0x180;
-      iVal6 = iVal6 + -1;
-    } while (iVal6 != 0);
+      *uintPtr4 = 0;
+      uintPtr4 = uintPtr4 + 0x180;
+      entryOffset = entryOffset + -1;
+    } while (entryOffset != 0);
     TaskType_UpdateMasks();
-    return ((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)((int16_t)iVal5) & 0xFFFFULL)));
+    return ((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)((int16_t)intValue5) & 0xFFFFULL)));
   }
-  uPtr4 = &globalData_00a96ae0 + iVal5;
-  iVal6 = 0xfe;
-  uPtr3 = &globalData_00a96ae0 + arg3;
+  uintPtr4 = &globalData_00a96ae0 + intValue5;
+  entryOffset = 0xfe;
+  uintPtr3 = &globalData_00a96ae0 + parent;
   do {
-    uVal1 = *uPtr3;
-    uPtr3 = uPtr3 + 0x180;
-    *uPtr4 = uVal1;
-    uPtr4 = uPtr4 + 0x180;
-    iVal6 = iVal6 + -1;
-  } while (iVal6 != 0);
+    uintValue1 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 0x180;
+    *uintPtr4 = uintValue1;
+    uintPtr4 = uintPtr4 + 0x180;
+    entryOffset = entryOffset + -1;
+  } while (entryOffset != 0);
   TaskType_UpdateMasks();
-  return ((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((int16_t)iVal5) & 0xFFFFULL)));
+  return ((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((int16_t)intValue5) & 0xFFFFULL)));
 }

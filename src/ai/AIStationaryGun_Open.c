@@ -17,27 +17,27 @@
 
 uint32_t AIStationaryGun_Open(void)
 {
-  uint32_t uVal1;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
   uint16_t extraOutVar03;
 
-  uVal1 = MagicObj_GetType(0,0);
-  uVal1 = TaskType_New(string_AIStationaryGun_0053fee0,0x1e8,uVal1);
-  _globalData_0053fec0 = ((uint32_t)(((uint64_t)(globalData_0053fec0_2) << 16) | ((uint64_t)((int16_t)uVal1) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(uVal1,0,AIStationaryGun_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053fec0) & 0xFFFFULL))),1,AIStationaryGun_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053fec0) & 0xFFFFULL))),2,VehiclePart_Delete);
-  uVal1 = RigidDynCubeObj_GetEvent0(AIStationaryGun_ParseDef);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0053fec0) & 0xFFFFULL))),uVal1);
-  uVal1 = RigidDynCubeObj_GetEvent1(AIStationaryGun_GetDefSize);
-  QTask_RemoveEventCallback(_globalData_0053fec0 & 0xffff,uVal1);
-  uVal1 = AIDetection_GetEvent0(AIStationaryGun_CanSee);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053fec0) & 0xFFFFULL))),uVal1);
-  uVal1 = MagicObj_GetMoveEvent(AIStationaryGun_Move);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053fec0) & 0xFFFFULL))),uVal1);
+  type = MagicObj_GetType(0,0);
+  type = TaskType_New(string_AIStationaryGun_0053fee0,0x1e8,type);
+  _globalData_0053fec0 = ((uint32_t)(((uint64_t)(globalData_0053fec0_2) << 16) | ((uint64_t)((int16_t)type) & 0xFFFFULL)));
+  TaskType_SetHandler(type,0,AIStationaryGun_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053fec0) & 0xFFFFULL))),1,AIStationaryGun_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053fec0) & 0xFFFFULL))),2,VehiclePart_Delete);
+  type = RigidDynCubeObj_GetEvent0(AIStationaryGun_ParseDef);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0053fec0) & 0xFFFFULL))),type);
+  type = RigidDynCubeObj_GetEvent1(AIStationaryGun_GetDefSize);
+  TaskType_SetHandler(_globalData_0053fec0 & 0xffff,type);
+  type = AIDetection_GetEvent0(AIStationaryGun_CanSee);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053fec0) & 0xFFFFULL))),type);
+  type = MagicObj_GetMoveEvent(AIStationaryGun_Move);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053fec0) & 0xFFFFULL))),type);
   Script_RegisterConstant(string_TASKTYPE_AISTATIONARYGUN_0053fec4,_globalData_0053fec0 & 0xffff);
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : LightSource_Add
  * Module    : misc
- * Signature : uint32_t LightSource_Add(uint32_t arg1)
+ * Signature : uint32_t LightSource_Add(uint32_t light)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "misc.h"
 
-uint32_t LightSource_Add(uint32_t arg1)
+uint32_t LightSource_Add(uint32_t light)
 {
-  uint32_t * uPtr1;
+  uint32_t * uintPtr1;
 
-  uPtr1 = (uint32_t *)(*(int32_t *)(globalData_00a83cfc + globalData_00a83d00 * 4) * globalData_00a83d08 + globalData_00a83cf8);
-  *(int32_t *)(globalData_00a83d0c + (int32_t)uPtr1) = globalData_00a83d00;
+  uintPtr1 = (uint32_t *)(*(int32_t *)(globalData_00a83cfc + globalData_00a83d00 * 4) * globalData_00a83d08 + globalData_00a83cf8);
+  *(int32_t *)(globalData_00a83d0c + (int32_t)uintPtr1) = globalData_00a83d00;
   globalData_00a83d00 = globalData_00a83d00 + 1;
-  *uPtr1 = arg1;
-  return;
+  *uintPtr1 = light;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_FreeOrientation
  * Module    : anim
- * Signature : uint32_t BoneObj_FreeOrientation(int32_t arg1)
+ * Signature : uint32_t BoneObj_FreeOrientation(int32_t data)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,22 +15,22 @@
  */
 #include "anim.h"
 
-uint32_t BoneObj_FreeOrientation(int32_t arg1)
+uint32_t BoneObj_FreeOrientation(int32_t data)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  int32_t iVal4;
+  int32_t intValue1;
+  uint32_t uintValue2;
+  int32_t intValue3;
+  int32_t intValue4;
 
-  iVal1 = *(int32_t *)(globalData_00a5461c + arg1);
+  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00a5461c + data))));
   globalData_00a54610 = globalData_00a54610 + -1;
-  if (iVal1 != globalData_00a54610) {
-    iVal4 = *(int32_t *)(globalData_00a5460c + globalData_00a54610 * 4) * globalData_00a54618 + globalData_00a54608;
-    uVal2 = *(uint32_t *)(globalData_00a5460c + iVal1 * 4);
-    iVal3 = *(int32_t *)(globalData_00a5461c + iVal4);
-    *(uint32_t *)(globalData_00a5460c + iVal1 * 4) = *(uint32_t *)(globalData_00a5460c + iVal3 * 4);
-    *(uint32_t *)(globalData_00a5460c + iVal3 * 4) = uVal2;
-    *(int32_t *)(globalData_00a5461c + iVal4) = iVal1;
+  if (intValue1 != globalData_00a54610) {
+    intValue4 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00a5460c + globalData_00a54610 * 4)))) * globalData_00a54618 + globalData_00a54608;
+    uintValue2 = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a5460c + intValue1 * 4))));
+    intValue3 = *((int32_t *)igi_ptr((uintptr_t)((globalData_00a5461c + intValue4))));
+    *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a5460c + intValue1 * 4)))) = *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a5460c + intValue3 * 4))));
+    *((uint32_t *)igi_ptr((uintptr_t)((globalData_00a5460c + intValue3 * 4)))) = uintValue2;
+    *((int32_t *)igi_ptr((uintptr_t)((globalData_00a5461c + intValue4)))) = intValue1;
   }
-  return;
+  return 0;
 }

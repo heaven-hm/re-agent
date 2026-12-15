@@ -3,7 +3,7 @@
  *
  * Name      : MineField_Explode
  * Module    : object
- * Signature : uint32_t MineField_Explode(int32_t arg1)
+ * Signature : uint32_t MineField_Explode(int32_t matrix)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "object.h"
 
-uint32_t MineField_Explode(int32_t arg1)
+uint32_t MineField_Explode(int32_t matrix)
 {
-  int32_t iVal1;
-  uint32_t stackU_60;
-  uint8_t local_58 [80];
-  uint32_t local_8;
+  int32_t byId;
+  uint32_t stackUint_60;
+  uint8_t localVar_58 [80];
+  uint32_t localVar_8;
 
-  iVal1 = Task_FindById(*(uint32_t *)(arg1 + 0xc0));
-  if ((iVal1 != 0) &&
-     (*(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c) * 4) != (CodePointer *)0x0)) {
-    local_8 = 0;
-    (**(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(iVal1 + 0x1c) * 4))(iVal1,local_58);
-    if (*(char *)(arg1 + 200) != '\0') {
-      Game_DropToGround(iVal1,local_58);
+  byId = Task_FindById(*(uint32_t *)(matrix + 0xc0));
+  if ((byId != 0) &&
+     (*(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(byId + 0x1c) * 4) != (CodePointer *)0x0)) {
+    localVar_8 = 0;
+    (**(CodePointer **)(&globalData_00a994e0 + (uint32_t)*(uint16_t *)(byId + 0x1c) * 4))(byId,localVar_58);
+    if (*(char *)(matrix + 200) != '\0') {
+      Game_DropToGround(byId,localVar_58);
     }
-    stackU_60 = (uint32_t)(int64_t)ROUND(*(float *)(arg1 + 0x94) * 30.0);
-    Explosion_Spawn(local_58,1,stackU_60,*(uint32_t *)(arg1 + 0x90),
-                 *(float *)(arg1 + 0x88) * 4096.0,*(float *)(arg1 + 0x8c) * 4096.0,0x45c00000,
-                 *(uint32_t *)(arg1 + 0x98),*(uint32_t *)(arg1 + 0x9c),0,
-                 string_1009_01_1_0053bc88,arg1 + 0xa0,0xffffffff,0,0x47c80000,0);
+    stackUint_60 = (uint32_t)(int64_t)ROUND(*(float *)(matrix + 0x94) * 30.0);
+    Explosion_Spawn(localVar_58,1,stackUint_60,*(uint32_t *)(matrix + 0x90),
+                 *(float *)(matrix + 0x88) * 4096.0,*(float *)(matrix + 0x8c) * 4096.0,0x45c00000,
+                 *(uint32_t *)(matrix + 0x98),*(uint32_t *)(matrix + 0x9c),0,
+                 string_1009_01_1_0053bc88,matrix + 0xa0,0xffffffff,0,0x47c80000,0);
   }
-  return;
+  return 0;
 }

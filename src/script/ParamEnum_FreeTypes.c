@@ -22,5 +22,5 @@ uint32_t ParamEnum_FreeTypes(void)
   ParamType_Free(globalData_0054e154);
   ParamType_Free(globalData_0054e158);
   ParamType_Free(globalData_0054e15c);
-  return;
+  return 0;
 }

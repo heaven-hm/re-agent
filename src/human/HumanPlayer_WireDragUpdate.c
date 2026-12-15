@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_WireDragUpdate
  * Module    : human
- * Signature : uint32_t HumanPlayer_WireDragUpdate(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_WireDragUpdate(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,34 +15,34 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_WireDragUpdate(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_WireDragUpdate(int32_t stateMachine, int32_t human)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
-  uint8_t stackArr_20 [32];
+  uint32_t uintValue1;
+  int32_t intValue2;
+  uint8_t stackBytes_20 [32];
 
-  uVal1 = *(uint32_t *)(arg1 + 8);
-  if ((*(int32_t *)(arg2 + 0x538) == 8) &&
-     (*(float *)(arg2 + 0x540) != *(float *)(arg2 + 0xd98))) {
-    Anim_SetSpeed(arg2 + 0x68,0,0);
-    *(uint32_t *)(arg2 + 0xd98) = *(uint32_t *)(arg2 + 0x540);
-    *(uint32_t *)(arg2 + 0xd84) = 0;
+  uintValue1 = *(uint32_t *)(stateMachine + 8);
+  if ((*(int32_t *)(human + 0x538) == 8) &&
+     (*(float *)(human + 0x540) != *(float *)(human + 0xd98))) {
+    Anim_SetSpeed(human + 0x68,0,0);
+    *(uint32_t *)(human + 0xd98) = *(uint32_t *)(human + 0x540);
+    *(uint32_t *)(human + 0xd84) = 0;
   }
-  if (*(int32_t *)(arg2 + 0xd84) == 0) {
-    if ((uVal1 & 0x80) != 0) {
-      *(uint32_t *)(arg2 + 0xd84) = 1;
-      Anim_SetSpeed(arg2 + 0x68,0,0x3f800000);
+  if (*(int32_t *)(human + 0xd84) == 0) {
+    if ((uintValue1 & 0x80) != 0) {
+      *(uint32_t *)(human + 0xd84) = 1;
+      Anim_SetSpeed(human + 0x68,0,0x3f800000);
     }
-    if ((uVal1 & 0x100) != 0) {
-      *(uint32_t *)(arg2 + 0xd84) = 0xffffffff;
-      Anim_SetSpeed(arg2 + 0x68,0,0xbf800000);
+    if ((uintValue1 & 0x100) != 0) {
+      *(uint32_t *)(human + 0xd84) = 0xffffffff;
+      Anim_SetSpeed(human + 0x68,0,0xbf800000);
     }
-    if (*(int32_t *)(arg2 + 0xd84) != 0) {
-      iVal2 = *(int32_t *)(&globalData_00538c48 + *(int32_t *)(arg2 + 0xd9c) * 4);
-      *(uint32_t *)(arg2 + 0xd9c) = *(int32_t *)(arg2 + 0xd9c) - 1U & 1;
-      Game_DataSymbolLoad(stackArr_20,string_wire_drag_d_00538dd4,iVal2 + 1);
-      Sound_Play(arg2,stackArr_20);
+    if (*(int32_t *)(human + 0xd84) != 0) {
+      intValue2 = *(int32_t *)(&globalData_00538c48 + *(int32_t *)(human + 0xd9c) * 4);
+      *(uint32_t *)(human + 0xd9c) = *(int32_t *)(human + 0xd9c) - 1U & 1;
+      Game_DataSymbolLoad(stackBytes_20,string_wire_drag_d_00538dd4,intValue2 + 1);
+      Sound_Play(human,stackBytes_20);
     }
   }
-  return;
+  return 0;
 }

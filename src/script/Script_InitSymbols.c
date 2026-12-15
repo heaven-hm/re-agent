@@ -29,5 +29,5 @@ uint32_t Script_InitSymbols(void)
   globalData_00a43e90 = &globalData_00a43e94;
   _globalData_00a43e98 = &globalData_00a43e90;
   _globalData_00a43e94 = 0;
-  return;
+  return 0;
 }

@@ -19,5 +19,5 @@ uint32_t AmmoTypeOpen(void)
 {
   Script_RegisterFunction(string_DefineAmmoType_005408d0,DefineAmmoType,0,0xffffffff);
   AmmoType_LoadAll();
-  return;
+  return 0;
 }

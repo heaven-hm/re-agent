@@ -3,7 +3,7 @@
  *
  * Name      : MeshBatch_Add
  * Module    : render
- * Signature : uint32_t MeshBatch_Add(int32_t arg1, uint32_t arg2, int32_t arg3)
+ * Signature : uint32_t MeshBatch_Add(int32_t list, uint32_t mesh, int32_t verts)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "render.h"
 
-uint32_t MeshBatch_Add(int32_t arg1, uint32_t arg2, int32_t arg3)
+uint32_t MeshBatch_Add(int32_t list, uint32_t mesh, int32_t verts)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  if (0xffff < (&globalData_00721560)[arg1 * 0x3ea] + arg3) {
-    MeshBatch_Flush(arg1);
+  if (0xffff < (&globalData_00721560)[list * 0x3ea] + verts) {
+    MeshBatch_Flush(list);
   }
-  *(uint32_t *)(&globalData_007205c0 + (&globalData_00721564)[arg1 * 0x3ea] * 4 + arg1 * 0xfa8) = arg2;
-  iVal1 = (&globalData_00721564)[arg1 * 0x3ea];
-  (&globalData_00721564)[arg1 * 0x3ea] = iVal1 + 1;
-  (&globalData_00721560)[arg1 * 0x3ea] = (&globalData_00721560)[arg1 * 0x3ea] + arg3;
-  if (iVal1 + 1 == 1000) {
-    MeshBatch_Flush(arg1);
+  *((uint32_t *)igi_ptr((uintptr_t)((&globalData_007205c0 + (&globalData_00721564)[list * 0x3ea] * 4 + list * 0xfa8)))) = mesh;
+  intValue1 = (&globalData_00721564)[list * 0x3ea];
+  (&globalData_00721564)[list * 0x3ea] = intValue1 + 1;
+  (&globalData_00721560)[list * 0x3ea] = (&globalData_00721560)[list * 0x3ea] + verts;
+  if (intValue1 + 1 == 1000) {
+    MeshBatch_Flush(list);
   }
-  return;
+  return 0;
 }

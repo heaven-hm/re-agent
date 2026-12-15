@@ -3,7 +3,7 @@
  *
  * Name      : Config_WriteInput
  * Module    : config
- * Signature : uint32_t Config_WriteInput(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t Config_WriteInput(uint32_t filePtr, int32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,91 +15,91 @@
  */
 #include "config.h"
 
-uint32_t Config_WriteInput(uint32_t arg1, int32_t arg2)
+uint32_t Config_WriteInput(uint32_t filePtr, int32_t index)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
+  uint32_t uintValue1;
+  int32_t intValue2;
   int32_t * ptrVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  uint32_t * uPtr6;
+  int32_t intValue4;
+  int32_t intValue5;
+  uint32_t * uintPtr6;
   uint32_t unaffEBX;
   int32_t * ptrVal7;
-  int32_t iVal8;
+  int32_t entryOffset;
   uint32_t unaffEDI;
-  uint8_t * uPtr9;
-  char * cPtr10;
-  char * cPtr11;
-  uint64_t uVal12;
-  int32_t local_104;
-  uint8_t local_100 [256];
+  uint8_t * uintPtr9;
+  char * charPtr10;
+  char * entryOffset2;
+  uint64_t uintValue12;
+  int32_t localVar_104;
+  uint8_t localVar_100 [256];
 
-  iVal8 = arg2 * 0x564;
-  uVal1 = Game_DataSymbolLoad(local_100,string_s_d_00538358,"GOInMouInv",
-                              *(uint32_t *)(&globalData_00bc28c0 + iVal8));
-  File_Write(arg1,local_100,uVal1);
-  uVal1 = Game_DataSymbolLoad(local_100,string_s_f_0053839c,"GOInMouSens",
-                              (double)*(float *)(&globalData_00bc28c4 + iVal8));
-  File_Write(arg1,local_100,uVal1);
-  local_104 = 0;
-  if (0 < *(int32_t *)(&globalData_00bc28bc + iVal8)) {
-    uVal12 = ((uint64_t)(((uint64_t)(unaffEBX) << 32) | ((uint64_t)(unaffEDI) & 0xFFFFFFFFULL)));
-    ptrVal7 = &globalData_00bc25bc + arg2 * 0x159;
+  entryOffset = index * 0x564;
+  uintValue1 = Game_DataSymbolLoad(localVar_100,string_s_d_00538358,"GOInMouInv",
+                              *(uint32_t *)(&globalData_00bc28c0 + entryOffset));
+  File_Write(filePtr,localVar_100,uintValue1);
+  uintValue1 = Game_DataSymbolLoad(localVar_100,string_s_f_0053839c,"GOInMouSens",
+                              (double)*(float *)(&globalData_00bc28c4 + entryOffset));
+  File_Write(filePtr,localVar_100,uintValue1);
+  localVar_104 = 0;
+  if (0 < *(int32_t *)(&globalData_00bc28bc + entryOffset)) {
+    uintValue12 = ((uint64_t)(((uint64_t)(unaffEBX) << 32) | ((uint64_t)(unaffEDI) & 0xFFFFFFFFULL)));
+    ptrVal7 = &globalData_00bc25bc + index * 0x159;
     do {
-      iVal2 = Game_DataSymbolLoad(local_100,&globalData_005383d4,"GOInRemap",uVal12);
-      cPtr11 = (char *)*ptrVal7;
-      iVal4 = 0;
+      intValue2 = Game_DataSymbolLoad(localVar_100,&globalData_005383d4,"GOInRemap",uintValue12);
+      entryOffset2 = (char *)*ptrVal7;
+      intValue4 = 0;
       ptrVal3 = &globalData_00536578;
       do {
-        if ((char *)*ptrVal3 == cPtr11) break;
+        if ((char *)*ptrVal3 == entryOffset2) break;
         ptrVal3 = ptrVal3 + 9;
-        iVal4 = iVal4 + 1;
+        intValue4 = intValue4 + 1;
       } while ((int32_t)ptrVal3 < 0x536944);
-      if (iVal4 == 0x1b) {
-        uPtr9 = &globalData_005383cc;
+      if (intValue4 == 0x1b) {
+        uintPtr9 = &globalData_005383cc;
       }
       else {
-        cPtr11 = string_MoveLeft_00536558 + iVal4 * 0x24;
-        uPtr9 = &globalData_005383d0;
+        entryOffset2 = string_MoveLeft_00536558 + intValue4 * 0x24;
+        uintPtr9 = &globalData_005383d0;
       }
-      iVal4 = Game_DataSymbolLoad(local_100 + iVal2,uPtr9,cPtr11,uVal12);
-      cPtr11 = (char *)ptrVal7[1];
-      iVal5 = 0;
+      intValue4 = Game_DataSymbolLoad(localVar_100 + intValue2,uintPtr9,entryOffset2,uintValue12);
+      entryOffset2 = (char *)ptrVal7[1];
+      intValue5 = 0;
       ptrVal3 = &globalData_00536948;
       do {
-        if ((char *)*ptrVal3 == cPtr11) break;
+        if ((char *)*ptrVal3 == entryOffset2) break;
         ptrVal3 = ptrVal3 + 9;
-        iVal5 = iVal5 + 1;
+        intValue5 = intValue5 + 1;
       } while ((int32_t)ptrVal3 < 0x5369b4);
-      if (iVal5 == 3) {
-        uPtr9 = &globalData_005383cc;
+      if (intValue5 == 3) {
+        uintPtr9 = &globalData_005383cc;
       }
       else {
-        cPtr11 = string_INPUTPORT_DEVICE_KEYBOARD_00536928 + iVal5 * 0x24;
-        uPtr9 = &globalData_005383d0;
+        entryOffset2 = string_INPUTPORT_DEVICE_KEYBOARD_00536928 + intValue5 * 0x24;
+        uintPtr9 = &globalData_005383d0;
       }
-      iVal5 = Game_DataSymbolLoad(local_100 + iVal2 + iVal4,uPtr9,cPtr11,uVal12);
-      cPtr11 = (char *)ptrVal7[2];
-      iVal5 = iVal2 + iVal4 + iVal5;
-      iVal2 = 0;
-      uPtr6 = &globalData_005369b8;
+      intValue5 = Game_DataSymbolLoad(localVar_100 + intValue2 + intValue4,uintPtr9,entryOffset2,uintValue12);
+      entryOffset2 = (char *)ptrVal7[2];
+      intValue5 = intValue2 + intValue4 + intValue5;
+      intValue2 = 0;
+      uintPtr6 = &globalData_005369b8;
       do {
-        if (*uPtr6 == (ptrVal7[1] << 0x1e | (uint32_t)cPtr11)) break;
-        uPtr6 = uPtr6 + 9;
-        iVal2 = iVal2 + 1;
-      } while ((int32_t)uPtr6 < 0x537b94);
-      if (iVal2 == 0x7f) {
-        cPtr10 = string_d_005383bc;
+        if (*uintPtr6 == (ptrVal7[1] << 0x1e | (uint32_t)entryOffset2)) break;
+        uintPtr6 = uintPtr6 + 9;
+        intValue2 = intValue2 + 1;
+      } while ((int32_t)uintPtr6 < 0x537b94);
+      if (intValue2 == 0x7f) {
+        charPtr10 = string_d_005383bc;
       }
       else {
-        cPtr11 = string_KEY_ANGLE_00536998 + iVal2 * 0x24;
-        cPtr10 = string_s_005383c4;
+        entryOffset2 = string_KEY_ANGLE_00536998 + intValue2 * 0x24;
+        charPtr10 = string_s_005383c4;
       }
-      iVal2 = Game_DataSymbolLoad(local_100 + iVal5,cPtr10,cPtr11);
-      File_Write(arg1,local_100,iVal5 + iVal2);
-      local_104 = local_104 + 1;
+      intValue2 = Game_DataSymbolLoad(localVar_100 + intValue5,charPtr10,entryOffset2);
+      File_Write(filePtr,localVar_100,intValue5 + intValue2);
+      localVar_104 = localVar_104 + 1;
       ptrVal7 = ptrVal7 + 3;
-    } while (local_104 < *(int32_t *)(&globalData_00bc28bc + iVal8));
+    } while (localVar_104 < *(int32_t *)(&globalData_00bc28bc + entryOffset));
   }
-  return;
+  return 0;
 }

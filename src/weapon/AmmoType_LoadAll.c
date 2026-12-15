@@ -19,5 +19,5 @@ uint32_t AmmoType_LoadAll(void)
 {
   globalData_005c10e4 = 0;
   File_ScanDir(string_LOCAL_ammo_005408e0,AmmoType_Open,0);
-  return;
+  return 0;
 }

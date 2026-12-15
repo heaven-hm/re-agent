@@ -3,7 +3,7 @@
  *
  * Name      : Pixel_565To32
  * Module    : misc
- * Signature : uint32_t Pixel_565To32(uint8_t *arg1, int32_t arg2, int32_t arg3, uint16_t *arg4, int32_t arg5, int32_t arg6, int32_t *arg7)
+ * Signature : uint32_t Pixel_565To32(uint8_t * destination, int32_t width, int32_t height, uint16_t * source, int32_t pitch, int32_t rows, int32_t * rect)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,75 +15,75 @@
  */
 #include "misc.h"
 
-uint32_t Pixel_565To32(uint8_t *arg1, int32_t arg2, int32_t arg3, uint16_t *arg4, int32_t arg5, int32_t arg6, int32_t *arg7)
+uint32_t Pixel_565To32(uint8_t * destination, int32_t width, int32_t height, uint16_t * source, int32_t pitch, int32_t rows, int32_t * rect)
 {
-  uint16_t uVal1;
-  int32_t iVal2;
-  uint8_t bVal3;
-  int32_t iVal4;
-  uint8_t bVal5;
-  uint8_t bVal6;
-  uint8_t bVal7;
-  int32_t iVal8;
-  uint8_t * bPtr9;
-  int32_t iVal10;
-  uint16_t * uPtr11;
+  uint16_t uintValue1;
+  int32_t intValue2;
+  uint8_t byteValue3;
+  int32_t intValue4;
+  uint8_t byteValue5;
+  uint8_t byteValue6;
+  uint8_t byteValue7;
+  int32_t intValue8;
+  uint8_t * bytePtr9;
+  int32_t intValue10;
+  uint16_t * uintPtr11;
 
-  iVal2 = arg5;
-  if (arg7 == (int32_t *)0x0) {
-    iVal8 = 0;
-    iVal4 = 0;
+  intValue2 = pitch;
+  if (rect == (int32_t *)0x0) {
+    intValue8 = 0;
+    intValue4 = 0;
   }
   else {
-    iVal8 = *arg7;
-    iVal4 = arg7[1];
-    iVal10 = arg5 - iVal8;
-    arg5 = arg7[2];
-    if (iVal10 <= arg7[2]) {
-      arg5 = iVal10;
+    intValue8 = *rect;
+    intValue4 = rect[1];
+    intValue10 = pitch - intValue8;
+    pitch = rect[2];
+    if (intValue10 <= rect[2]) {
+      pitch = intValue10;
     }
-    iVal10 = arg6 - iVal4;
-    arg6 = arg7[3];
-    if (iVal10 <= arg7[3]) {
-      arg6 = iVal10;
+    intValue10 = rows - intValue4;
+    rows = rect[3];
+    if (intValue10 <= rect[3]) {
+      rows = intValue10;
     }
   }
-  arg7 = (int32_t *)0x0;
-  arg4 = (uint16_t *)((int32_t)arg4 + (iVal4 * iVal2 + iVal8) * 2);
-  if (0 < arg3) {
-    arg1 = (uint8_t *)((int32_t)arg1 + 2);
+  rect = (int32_t *)0x0;
+  source = (uint16_t *)((int32_t)source + (intValue4 * intValue2 + intValue8) * 2);
+  if (0 < height) {
+    destination = (uint8_t *)((int32_t)destination + 2);
     do {
-      iVal8 = 0;
-      bPtr9 = arg1;
-      uPtr11 = arg4;
-      if (0 < arg2) {
+      intValue8 = 0;
+      bytePtr9 = destination;
+      uintPtr11 = source;
+      if (0 < width) {
         do {
-          if ((iVal8 < arg5) && ((int32_t)arg7 < arg6)) {
-            uVal1 = *uPtr11;
-            bVal6 = (uint8_t)(uVal1 >> 8) & 0xf8;
-            bVal5 = (uint8_t)((uVal1 & 0x7e0) >> 3);
-            bVal7 = 0xff;
-            bVal3 = (uint8_t)((uVal1 & 0x1f) << 3);
+          if ((intValue8 < pitch) && ((int32_t)rect < rows)) {
+            uintValue1 = *uintPtr11;
+            byteValue6 = (uint8_t)(uintValue1 >> 8) & 0xf8;
+            byteValue5 = (uint8_t)((uintValue1 & 0x7e0) >> 3);
+            byteValue7 = 0xff;
+            byteValue3 = (uint8_t)((uintValue1 & 0x1f) << 3);
           }
           else {
-            bVal3 = 0;
-            bVal5 = 0;
-            bVal6 = 0;
-            bVal7 = 0;
+            byteValue3 = 0;
+            byteValue5 = 0;
+            byteValue6 = 0;
+            byteValue7 = 0;
           }
-          bPtr9[1] = bVal7;
-          *bPtr9 = bVal6;
-          bPtr9[-1] = bVal5;
-          bPtr9[-2] = bVal3;
-          iVal8 = iVal8 + 1;
-          uPtr11 = uPtr11 + 1;
-          bPtr9 = bPtr9 + 4;
-        } while (iVal8 < arg2);
+          bytePtr9[1] = byteValue7;
+          *bytePtr9 = byteValue6;
+          bytePtr9[-1] = byteValue5;
+          bytePtr9[-2] = byteValue3;
+          intValue8 = intValue8 + 1;
+          uintPtr11 = uintPtr11 + 1;
+          bytePtr9 = bytePtr9 + 4;
+        } while (intValue8 < width);
       }
-      arg7 = (int32_t *)((int32_t)arg7 + 1);
-      arg1 = arg1 + arg2 * 4;
-      arg4 = arg4 + iVal2;
-    } while ((int32_t)arg7 < arg3);
+      rect = (int32_t *)((int32_t)rect + 1);
+      destination = destination + width * 4;
+      source = source + intValue2;
+    } while ((int32_t)rect < height);
   }
-  return;
+  return 0;
 }

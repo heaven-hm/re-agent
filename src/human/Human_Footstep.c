@@ -3,7 +3,7 @@
  *
  * Name      : Human_Footstep
  * Module    : human
- * Signature : uint32_t Human_Footstep(int32_t arg1)
+ * Signature : uint32_t Human_Footstep(int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,67 +15,67 @@
  */
 #include "human.h"
 
-uint32_t Human_Footstep(int32_t arg1)
+uint32_t Human_Footstep(int32_t human)
 {
-  float fVal1;
-  char cVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  int32_t iVal5;
-  int32_t iVal6;
-  long double fVal7;
-  uint32_t local_9c;
-  uint32_t local_98;
-  uint32_t local_94;
-  float local_90;
-  int32_t local_8c;
-  int32_t local_88;
-  int32_t local_84;
-  uint8_t local_80 [128];
+  float floatValue1;
+  char crouching;
+  int32_t intValue3;
+  uint32_t random;
+  int32_t raining;
+  int32_t intValue6;
+  long double floatValue7;
+  uint32_t localVar_9c;
+  uint32_t localVar_98;
+  uint32_t localVar_94;
+  float localVar_90;
+  int32_t localVar_8c;
+  int32_t localVar_88;
+  int32_t localVar_84;
+  uint8_t localVar_80 [128];
 
-  if (*(int32_t *)(arg1 + 0x538) == 0x3f2) {
-    iVal3 = Anim_GetId(arg1 + 0x68,0);
-    if ((*(int32_t *)(arg1 + 0x53c) == iVal3) && (*(int32_t *)(arg1 + 0x6f8) != 0)) {
-      iVal3 = *(int32_t *)(arg1 + 0x6ec);
-      iVal6 = *(int32_t *)(&globalData_0053f318 + *(int32_t *)(arg1 + 0x84c) * 4);
-      *(uint32_t *)(arg1 + 0x84c) = (*(int32_t *)(arg1 + 0x84c) + 1U) % 0xc;
-      if (iVal3 != 0) {
-        uVal4 = Game_GetRandom();
-        fVal7 = (long double)Random_Float(uVal4);
-        fVal1 = (float)((fVal7 * (long double)0.5 + (long double)1.0) - (long double)0.2);
-        uVal4 = Level_GetDynamic(iVal6 * 0x20 + 0x54 + iVal3);
-        iVal5 = Sound_Play(uVal4);
-        if (iVal5 != 0) {
-          cVal2 = Human_IsCrouching(arg1);
-          if (cVal2 != '\0') {
-            Sound_SetVolume(iVal5,0xbf800000,0x3f28f5c3);
+  if (*(int32_t *)(human + 0x538) == 0x3f2) {
+    intValue3 = Anim_GetId(human + 0x68,0);
+    if ((*(int32_t *)(human + 0x53c) == intValue3) && (*(int32_t *)(human + 0x6f8) != 0)) {
+      intValue3 = *(int32_t *)(human + 0x6ec);
+      intValue6 = *(int32_t *)(&globalData_0053f318 + *(int32_t *)(human + 0x84c) * 4);
+      *(uint32_t *)(human + 0x84c) = (*(int32_t *)(human + 0x84c) + 1U) % 0xc;
+      if (intValue3 != 0) {
+        random = Game_GetRandom();
+        floatValue7 = (long double)Random_Float(random);
+        floatValue1 = (float)((floatValue7 * (long double)0.5 + (long double)1.0) - (long double)0.2);
+        random = Level_GetDynamic(intValue6 * 0x20 + 0x54 + intValue3);
+        raining = Sound_Play(random);
+        if (raining != 0) {
+          crouching = Human_IsCrouching(human);
+          if (crouching != '\0') {
+            Sound_SetVolume(raining,0xbf800000,0x3f28f5c3);
           }
-          Sound_SetPos(iVal5,arg1 + 0x6a8);
-          Sound_SetPitch(iVal5,fVal1);
+          Sound_SetPos(raining,human + 0x6a8);
+          Sound_SetPitch(raining,floatValue1);
         }
-        iVal5 = Game_IsRaining();
-        if (iVal5 != 0) {
-          Game_DataSymbolLoad(local_80,string_walk_rain_1d_0053e618,iVal6 + 1);
-          uVal4 = Level_GetDynamic(local_80);
-          iVal6 = Sound_Play(uVal4);
-          if (iVal6 != 0) {
-            Sound_SetPos(iVal6,arg1 + 0x6a8);
-            Sound_SetPitch(iVal6,fVal1);
+        raining = Game_IsRaining();
+        if (raining != 0) {
+          Game_DataSymbolLoad(localVar_80,string_walk_rain_1d_0053e618,intValue6 + 1);
+          random = Level_GetDynamic(localVar_80);
+          intValue6 = Sound_Play(random);
+          if (intValue6 != 0) {
+            Sound_SetPos(intValue6,human + 0x6a8);
+            Sound_SetPitch(intValue6,floatValue1);
           }
         }
-        cVal2 = Human_IsCrouching(arg1);
-        if (cVal2 == '\0') {
-          local_90 = *(float *)(iVal3 + 0x50) * 4096.0;
-          local_98 = *(uint32_t *)(arg1 + 0xfc);
-          local_8c = arg1 + 0x6a8;
-          local_9c = 10;
-          local_94 = 0x46;
-          local_88 = arg1;
-          local_84 = arg1;
-          HumanAI_Broadcast(&local_9c);
+        crouching = Human_IsCrouching(human);
+        if (crouching == '\0') {
+          localVar_90 = *(float *)(intValue3 + 0x50) * 4096.0;
+          localVar_98 = *(uint32_t *)(human + 0xfc);
+          localVar_8c = human + 0x6a8;
+          localVar_9c = 10;
+          localVar_94 = 0x46;
+          localVar_88 = human;
+          localVar_84 = human;
+          HumanAI_Broadcast(&localVar_9c);
         }
       }
     }
   }
-  return;
+  return 0;
 }

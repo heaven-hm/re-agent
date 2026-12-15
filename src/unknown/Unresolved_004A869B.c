@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A869B
  * Module    : unknown
- * Signature : long double Unresolved_004A869B(uint64_t arg1, int32_t arg2)
+ * Signature : long double Unresolved_004A869B(uint64_t param1, int32_t param2)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "unknown.h"
 
-long double Unresolved_004A869B(uint64_t arg1, int32_t arg2)
+long double Unresolved_004A869B(uint64_t param1, int32_t param2)
 {
-  uint64_t local_c;
+  uint64_t localVar_c;
 
-  local_c = (double)((uint64_t)(((uint64_t)((arg2 + 0x3fe) * 0x10 | igi_subpiece16((const void *)&(arg1), 6) & 0x800f) << 48) | ((uint64_t)((uint64_t)arg1) & 0xFFFFFFFFFFFFULL)));
-  return (long double)local_c;
+  localVar_c = (double)((uint64_t)(((uint64_t)((param2 + 0x3fe) * 0x10 | igi_subpiece16((const void *)&(param1), 6) & 0x800f) << 48) | ((uint64_t)((uint64_t)param1) & 0xFFFFFFFFFFFFULL)));
+  return (long double)localVar_c;
 }

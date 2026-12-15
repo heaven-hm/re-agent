@@ -17,8 +17,8 @@
 
 uint32_t BoneObj_AllocAnimInst(void)
 {
-  *(int32_t *)(globalData_00a54634 + *(int32_t *)(globalData_00a54624 + globalData_00a54628 * 4) * globalData_00a54630 + globalData_00a54620) =
+  *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54634 + *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54624 + globalData_00a54628 * 4)))) * globalData_00a54630 + globalData_00a54620)))) =
        globalData_00a54628;
   globalData_00a54628 = globalData_00a54628 + 1;
-  return;
+  return 0;
 }

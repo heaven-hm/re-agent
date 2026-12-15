@@ -3,7 +3,7 @@
  *
  * Name      : Wildcard_Find
  * Module    : misc
- * Signature : uint32_t Wildcard_Find(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6)
+ * Signature : uint32_t Wildcard_Find(uint32_t start, uint32_t end, uint32_t groups, uint32_t wildcard, uint32_t text, uint32_t nocase)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,11 +15,11 @@
  */
 #include "misc.h"
 
-uint32_t Wildcard_Find(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6)
+uint32_t Wildcard_Find(uint32_t start, uint32_t end, uint32_t groups, uint32_t wildcard, uint32_t text, uint32_t nocase)
 {
-  uint8_t local_200 [512];
+  uint8_t localVar_200 [512];
 
-  Wildcard_ToRegex(local_200,arg4);
-  Regex_Find(arg1,arg2,arg3,local_200,arg5,arg6);
-  return;
+  Wildcard_ToRegex(localVar_200,wildcard);
+  Regex_Find(start,end,groups,localVar_200,text,nocase);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : MenuFrame_OnEvent
  * Module    : menu
- * Signature : uint32_t MenuFrame_OnEvent(int32_t arg1, uint32_t arg2)
+ * Signature : uint32_t MenuFrame_OnEvent(int32_t param1, uint32_t param2)
  * Evidence  : CFG gate PASS, structural score 0.75, confidence 5/6
  * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "menu.h"
 
-uint32_t MenuFrame_OnEvent(int32_t arg1, uint32_t arg2)
+uint32_t MenuFrame_OnEvent(int32_t param1, uint32_t param2)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  uint32_t * uPtr5;
-  uint8_t stackArr_40 [64];
+  int32_t intValue1;
+  uint32_t sprite;
+  uint32_t changedEvent;
+  uint32_t type;
+  uint32_t * uintPtr5;
+  uint8_t stackBytes_40 [64];
 
-  if (*(int32_t *)(arg1 + 0x44) != 0) {
-    iVal1 = 0;
-    uPtr5 = (uint32_t *)(arg1 + 0x94);
+  if (*(int32_t *)(param1 + 0x44) != 0) {
+    intValue1 = 0;
+    uintPtr5 = (uint32_t *)(param1 + 0x94);
     do {
-      iVal1 = iVal1 + 1;
-      Game_DataSymbolLoad(stackArr_40,string_s_d_spr_0053b848,arg1 + 0x54,iVal1);
-      uVal2 = MenuManager_FindSprite(*(uint32_t *)(arg1 + 0x44),stackArr_40);
-      *uPtr5 = uVal2;
-      uPtr5 = uPtr5 + 1;
-    } while (iVal1 < 8);
+      intValue1 = intValue1 + 1;
+      Game_DataSymbolLoad(stackBytes_40,string_s_d_spr_0053b848,param1 + 0x54,intValue1);
+      sprite = MenuManager_FindSprite(*(uint32_t *)(param1 + 0x44),stackBytes_40);
+      *uintPtr5 = sprite;
+      uintPtr5 = uintPtr5 + 1;
+    } while (intValue1 < 8);
   }
-  uVal3 = Param_GetChangedEvent();
-  uVal4 = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uVal4 & 0xffff)])(arg1,arg2);
-  return;
+  changedEvent = Param_GetChangedEvent();
+  type = MenuWindow_GetType();
+  (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (type & 0xffff)])(param1,param2);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : QvmAsm_OpCall
  * Module    : qtask
- * Signature : uint32_t QvmAsm_OpCall(int32_t *arg1, int32_t *arg2)
+ * Signature : uint32_t QvmAsm_OpCall(int32_t * size, int32_t * valueA)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,61 +15,61 @@
  */
 #include "qtask.h"
 
-uint32_t QvmAsm_OpCall(int32_t *arg1, int32_t *arg2)
+uint32_t QvmAsm_OpCall(int32_t * size, int32_t * valueA)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  uint8_t stackU_2cd;
-  uint32_t stackU_2cc;
-  uint8_t stackArr_2c8 [8];
-  uint8_t stackU_2c0;
-  uint8_t stackArr_2bf [699];
-  int32_t stackI_4;
+  int32_t intValue1;
+  int32_t intValue2;
+  int32_t intValue3;
+  uint8_t stackUint_2cd;
+  uint32_t stackUint_2cc;
+  uint8_t stackBytes_2c8 [8];
+  uint8_t stackUint_2c0;
+  uint8_t stackBytes_2bf [699];
+  int32_t stackInt_4;
 
-  iVal1 = Asm_NextToken(stackArr_2c8,arg2[6]);
-  if (iVal1 != 0) {
-    iVal1 = *arg2;
-    iVal3 = 0;
-    stackU_2cc = 0;
-    if (stackI_4 == 7) {
-      stackU_2cd = 0x18;
-      File_Write(arg2[4],&stackU_2cd,1);
-      File_Write(arg2[4],&stackU_2cc,4);
-      iVal2 = Asm_NextToken(stackArr_2c8,arg2[6]);
-      if (iVal2 != 0) {
-        iVal1 = iVal1 + 5;
+  intValue1 = Asm_NextToken(stackBytes_2c8,valueA[6]);
+  if (intValue1 != 0) {
+    intValue1 = *valueA;
+    intValue3 = 0;
+    stackUint_2cc = 0;
+    if (stackInt_4 == 7) {
+      stackUint_2cd = 0x18;
+      File_Write(valueA[4],&stackUint_2cd,1);
+      File_Write(valueA[4],&stackUint_2cc,4);
+      intValue2 = Asm_NextToken(stackBytes_2c8,valueA[6]);
+      if (intValue2 != 0) {
+        intValue1 = intValue1 + 5;
         do {
-          if (stackI_4 != 9) {
-            if (stackI_4 == 0xc) {
-              stackU_2cc = QvmAsm_ParseHex(stackArr_2bf);
+          if (stackInt_4 != 9) {
+            if (stackInt_4 == 0xc) {
+              stackUint_2cc = QvmAsm_ParseHex(stackBytes_2bf);
               goto label_004c104a;
             }
 joined_r0x004c10a3:
-            if (stackI_4 == 8) {
-              *arg1 = iVal3 * 4 + 5;
-              iVal1 = Asm_AddArgCountFixup(arg2,*arg2 + 1);
-              *(int32_t *)(iVal1 + 0xc) = iVal3;
-              return;
+            if (stackInt_4 == 8) {
+              *size = intValue3 * 4 + 5;
+              intValue1 = Asm_AddArgCountFixup(valueA,*valueA + 1);
+              *(int32_t *)(intValue1 + 0xc) = intValue3;
+              return 0;
             }
             break;
           }
-          iVal2 = Asm_AddLabelRef(arg2,&stackU_2c0);
-          if (iVal2 == 0) break;
-          *(int32_t *)(iVal2 + 8) = iVal1;
-          *(uint32_t *)(iVal2 + 0xc) = 0;
+          intValue2 = Asm_AddLabelRef(valueA,&stackUint_2c0);
+          if (intValue2 == 0) break;
+          *(int32_t *)(intValue2 + 8) = intValue1;
+          *(uint32_t *)(intValue2 + 0xc) = 0;
 label_004c104a:
-          File_Write(arg2[4],&stackU_2cc,4);
-          iVal3 = iVal3 + 1;
-          iVal1 = iVal1 + 4;
-          iVal2 = Asm_NextToken(stackArr_2c8,arg2[6]);
-          if (iVal2 == 0) break;
-          if (stackI_4 != 6) goto joined_r0x004c10a3;
-          iVal2 = Asm_NextToken(stackArr_2c8,arg2[6]);
-        } while (iVal2 != 0);
+          File_Write(valueA[4],&stackUint_2cc,4);
+          intValue3 = intValue3 + 1;
+          intValue1 = intValue1 + 4;
+          intValue2 = Asm_NextToken(stackBytes_2c8,valueA[6]);
+          if (intValue2 == 0) break;
+          if (stackInt_4 != 6) goto joined_r0x004c10a3;
+          intValue2 = Asm_NextToken(stackBytes_2c8,valueA[6]);
+        } while (intValue2 != 0);
       }
     }
   }
-  arg2[1] = 1;
-  return;
+  valueA[1] = 1;
+  return 0;
 }

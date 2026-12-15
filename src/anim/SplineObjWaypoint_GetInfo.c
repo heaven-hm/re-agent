@@ -3,7 +3,7 @@
  *
  * Name      : SplineObjWaypoint_GetInfo
  * Module    : anim
- * Signature : uint32_t SplineObjWaypoint_GetInfo(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t SplineObjWaypoint_GetInfo(int32_t weight, uint32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,53 +15,53 @@
  */
 #include "anim.h"
 
-uint32_t SplineObjWaypoint_GetInfo(int32_t arg1, uint32_t *arg2)
+uint32_t SplineObjWaypoint_GetInfo(int32_t weight, uint32_t * out)
 {
-  float fVal1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
-  long double fVal5;
+  float floatValue1;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
+  long double radius;
 
-  uPtr3 = (uint32_t *)(arg1 + 0xf8);
-  uPtr4 = arg2;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *uPtr4 = *uPtr3;
-    uPtr3 = uPtr3 + 1;
-    uPtr4 = uPtr4 + 1;
+  uintPtr3 = (uint32_t *)(weight + 0xf8);
+  uintPtr4 = out;
+  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
+    *uintPtr4 = *uintPtr3;
+    uintPtr3 = uintPtr3 + 1;
+    uintPtr4 = uintPtr4 + 1;
   }
-  arg2[6] = 0;
-  arg2[7] = 0;
-  arg2[8] = 0;
-  arg2[9] = 0x3f800000;
-  arg2[10] = 0;
-  arg2[0xb] = 0;
-  arg2[0xc] = 0;
-  arg2[0xd] = 0x3f800000;
-  arg2[0xe] = 0;
-  arg2[0xf] = 0;
-  arg2[0x10] = 0;
-  arg2[0x11] = 0x3f800000;
-  arg2[0x12] = 0;
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  out[6] = 0;
+  out[7] = 0;
+  out[8] = 0;
+  out[9] = 0x3f800000;
+  out[10] = 0;
+  out[0xb] = 0;
+  out[0xc] = 0;
+  out[0xd] = 0x3f800000;
+  out[0xe] = 0;
+  out[0xf] = 0;
+  out[0x10] = 0;
+  out[0x11] = 0x3f800000;
+  out[0x12] = 0;
+  if (*(float *)(weight + 0x9c) <= *(float *)(weight + 0xa0)) {
+    floatValue1 = *(float *)(weight + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(weight + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(weight + 0x98) <= floatValue1) {
+    if (*(float *)(weight + 0x9c) <= *(float *)(weight + 0xa0)) {
+      floatValue1 = *(float *)(weight + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(weight + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(weight + 0x98);
   }
-  fVal5 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
-  arg2[0x14] = 0;
-  arg2[0x13] = (float)(fVal5 * (long double)fVal1);
-  return;
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(weight + 0x6c));
+  out[0x14] = 0;
+  out[0x13] = (float)(radius * (long double)floatValue1);
+  return 0;
 }

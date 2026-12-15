@@ -17,25 +17,25 @@
 
 long double Unresolved_004A9AFD(void)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   char extraOutCL;
   char extraOutCH;
   int32_t unaffEBP;
-  long double fVal2;
+  long double floatValue2;
 
-  iVal1 = Unresolved_004A9BD1();
+  intValue1 = Unresolved_004A9BD1();
   if (extraOutCL == '\0') {
-    fVal2 = (long double)0;
-    if ((iVal1 == 1) && (extraOutCH != '\0')) {
-      fVal2 = -fVal2;
+    floatValue2 = (long double)0;
+    if ((intValue1 == 1) && (extraOutCH != '\0')) {
+      floatValue2 = -floatValue2;
     }
   }
   else {
     *(uint8_t *)(unaffEBP + -0x90) = 2;
-    fVal2 = _globalData_00544540;
-    if ((iVal1 == 1) && (extraOutCH != '\0')) {
-      fVal2 = -_globalData_00544540;
+    floatValue2 = _globalData_00544540;
+    if ((intValue1 == 1) && (extraOutCH != '\0')) {
+      floatValue2 = -_globalData_00544540;
     }
   }
-  return fVal2;
+  return floatValue2;
 }

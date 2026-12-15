@@ -3,7 +3,7 @@
  *
  * Name      : Sky_SetTint
  * Module    : fx
- * Signature : uint32_t Sky_SetTint(uint32_t *arg1)
+ * Signature : uint32_t Sky_SetTint(uint32_t * vector)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "fx.h"
 
-uint32_t Sky_SetTint(uint32_t *arg1)
+uint32_t Sky_SetTint(uint32_t * vector)
 {
-  _globalData_0054f720 = *arg1;
-  _globalData_0054f724 = arg1[1];
-  _globalData_0054f728 = arg1[2];
-  return;
+  _globalData_0054f720 = *vector;
+  _globalData_0054f724 = vector[1];
+  _globalData_0054f728 = vector[2];
+  return 0;
 }

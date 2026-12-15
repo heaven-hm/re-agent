@@ -3,7 +3,7 @@
  *
  * Name      : InputPort_Setup
  * Module    : inputport
- * Signature : uint32_t InputPort_Setup(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10, uint32_t arg11, uint32_t arg12, uint32_t arg13, uint32_t arg14, uint32_t arg15, uint32_t arg16)
+ * Signature : uint32_t InputPort_Setup(int32_t port, uint32_t count, uint32_t bindings, uint32_t analog, uint32_t limitX, uint32_t accelX, uint32_t retX, uint32_t limitY, uint32_t accelY, uint32_t retY, uint32_t limitZ, uint32_t accelZ, uint32_t retZ, uint32_t limitW, uint32_t accelW, uint32_t retW)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,27 +15,27 @@
  */
 #include "inputport.h"
 
-uint32_t InputPort_Setup(int32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6, uint32_t arg7, uint32_t arg8, uint32_t arg9, uint32_t arg10, uint32_t arg11, uint32_t arg12, uint32_t arg13, uint32_t arg14, uint32_t arg15, uint32_t arg16)
+uint32_t InputPort_Setup(int32_t port, uint32_t count, uint32_t bindings, uint32_t analog, uint32_t limitX, uint32_t accelX, uint32_t retX, uint32_t limitY, uint32_t accelY, uint32_t retY, uint32_t limitZ, uint32_t accelZ, uint32_t retZ, uint32_t limitW, uint32_t accelW, uint32_t retW)
 {
-  arg1 = arg1 * 0xb0;
-  *(uint32_t *)(&globalData_00bc20a4 + arg1) = arg2;
-  *(uint32_t *)(&globalData_00bc20a8 + arg1) = arg3;
-  *(uint32_t *)(&globalData_00bc20ac + arg1) = arg4;
-  *(uint32_t *)(&globalData_00bc20b0 + arg1) = 0;
-  *(uint32_t *)(&globalData_00bc20b4 + arg1) = 0;
-  *(uint32_t *)(&globalData_00bc20b8 + arg1) = 0;
-  *(uint32_t *)(&globalData_00bc20c0 + arg1) = arg5;
-  *(uint32_t *)(&globalData_00bc20c4 + arg1) = arg5;
-  *(uint32_t *)(&globalData_00bc20c8 + arg1) = arg11;
-  *(uint32_t *)(&globalData_00bc20cc + arg1) = arg14;
-  *(uint32_t *)(&globalData_00bc20d0 + arg1) = arg6;
-  *(uint32_t *)(&globalData_00bc20d4 + arg1) = arg9;
-  *(uint32_t *)(&globalData_00bc20d8 + arg1) = arg12;
-  *(uint32_t *)(&globalData_00bc20dc + arg1) = arg15;
-  *(uint32_t *)(&globalData_00bc20e0 + arg1) = arg7;
-  *(uint32_t *)(&globalData_00bc20e4 + arg1) = arg10;
-  *(uint32_t *)(&globalData_00bc20e8 + arg1) = arg13;
-  *(uint32_t *)(&globalData_00bc20ec + arg1) = arg16;
-  Controller_Setup(&globalData_00bc20f0 + arg1,InputPort_InputHandler);
-  return;
+  port = port * 0xb0;
+  *(uint32_t *)(&globalData_00bc20a4 + port) = count;
+  *(uint32_t *)(&globalData_00bc20a8 + port) = bindings;
+  *(uint32_t *)(&globalData_00bc20ac + port) = analog;
+  *(uint32_t *)(&globalData_00bc20b0 + port) = 0;
+  *(uint32_t *)(&globalData_00bc20b4 + port) = 0;
+  *(uint32_t *)(&globalData_00bc20b8 + port) = 0;
+  *(uint32_t *)(&globalData_00bc20c0 + port) = limitX;
+  *(uint32_t *)(&globalData_00bc20c4 + port) = limitX;
+  *(uint32_t *)(&globalData_00bc20c8 + port) = limitZ;
+  *(uint32_t *)(&globalData_00bc20cc + port) = limitW;
+  *(uint32_t *)(&globalData_00bc20d0 + port) = accelX;
+  *(uint32_t *)(&globalData_00bc20d4 + port) = accelY;
+  *(uint32_t *)(&globalData_00bc20d8 + port) = accelZ;
+  *(uint32_t *)(&globalData_00bc20dc + port) = accelW;
+  *(uint32_t *)(&globalData_00bc20e0 + port) = retX;
+  *(uint32_t *)(&globalData_00bc20e4 + port) = retY;
+  *(uint32_t *)(&globalData_00bc20e8 + port) = retZ;
+  *(uint32_t *)(&globalData_00bc20ec + port) = retW;
+  Controller_Setup(&globalData_00bc20f0 + port,InputPort_InputHandler);
+  return 0;
 }

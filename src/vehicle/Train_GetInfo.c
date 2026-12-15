@@ -3,7 +3,7 @@
  *
  * Name      : Train_GetInfo
  * Module    : vehicle
- * Signature : uint32_t Train_GetInfo(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Train_GetInfo(int32_t task, uint32_t * out)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,102 +15,102 @@
  */
 #include "vehicle.h"
 
-uint32_t Train_GetInfo(int32_t arg1, uint32_t *arg2)
+uint32_t Train_GetInfo(int32_t task, uint32_t * out)
 {
-  float fVal1;
-  char * cPtr2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  float * fPtr5;
-  uint32_t * uPtr6;
-  float * fPtr7;
-  long double fVal8;
-  float stackF_50;
-  float stackF_4c;
-  float stackF_48;
-  float stackF_44;
-  float stackF_40;
-  float stackF_3c;
-  float stackF_38;
-  float stackF_34;
-  float stackF_30;
-  int32_t stackI_2c;
+  float floatValue1;
+  char * charPtr2;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  float * floatPtr5;
+  uint32_t * uintPtr6;
+  float * floatPtr7;
+  long double radius;
+  float stackFloat_50;
+  float stackFloat_4c;
+  float stackFloat_48;
+  float stackFloat_44;
+  float stackFloat_40;
+  float stackFloat_3c;
+  float stackFloat_38;
+  float stackFloat_34;
+  float stackFloat_30;
+  int32_t stackInt_2c;
   float afStack_28 [4];
-  float stackF_18;
-  float stackF_14;
-  float stackF_10;
-  float stackF_c;
-  float stackF_8;
-  int32_t stackI_4;
+  float stackFloat_18;
+  float stackFloat_14;
+  float stackFloat_10;
+  float stackFloat_c;
+  float stackFloat_8;
+  int32_t stackInt_4;
 
-  uPtr4 = (uint32_t *)(arg1 + 0x20);
-  uPtr6 = arg2;
-  for (iVal3 = 6; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr6 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr6 = uPtr6 + 1;
+  uintPtr4 = (uint32_t *)(task + 0x20);
+  uintPtr6 = out;
+  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr6 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  arg2[6] = 0;
-  arg2[7] = 0;
-  arg2[8] = 0;
-  uPtr4 = (uint32_t *)(arg1 + 0x70);
-  uPtr6 = arg2 + 9;
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr6 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr6 = uPtr6 + 1;
+  out[6] = 0;
+  out[7] = 0;
+  out[8] = 0;
+  uintPtr4 = (uint32_t *)(task + 0x70);
+  uintPtr6 = out + 9;
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr6 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  Matrix_SetRotZ(&stackF_50,0xbfc90fdb);
-  fPtr7 = (float *)(arg2 + 9);
+  Matrix_SetRotZ(&stackFloat_50,0xbfc90fdb);
+  floatPtr7 = (float *)(out + 9);
   afStack_28[0] =
-       stackF_50 * *fPtr7 + stackF_38 * (float)arg2[0xb] + stackF_44 * (float)arg2[10];
+       stackFloat_50 * *floatPtr7 + stackFloat_38 * (float)out[0xb] + stackFloat_44 * (float)out[10];
   afStack_28[1] =
-       stackF_4c * *fPtr7 + stackF_34 * (float)arg2[0xb] + stackF_40 * (float)arg2[10];
+       stackFloat_4c * *floatPtr7 + stackFloat_34 * (float)out[0xb] + stackFloat_40 * (float)out[10];
   afStack_28[2] =
-       stackF_48 * *fPtr7 + stackF_30 * (float)arg2[0xb] + stackF_3c * (float)arg2[10];
+       stackFloat_48 * *floatPtr7 + stackFloat_30 * (float)out[0xb] + stackFloat_3c * (float)out[10];
   afStack_28[3] =
-       stackF_50 * (float)arg2[0xc] +
-       stackF_38 * (float)arg2[0xe] + stackF_44 * (float)arg2[0xd];
-  stackF_18 = stackF_4c * (float)arg2[0xc] +
-              stackF_34 * (float)arg2[0xe] + stackF_40 * (float)arg2[0xd];
-  stackF_14 = stackF_48 * (float)arg2[0xc] +
-              stackF_30 * (float)arg2[0xe] + stackF_3c * (float)arg2[0xd];
-  stackI_4 = arg2[0x12] + 1 + stackI_2c;
-  stackF_10 = stackF_44 * (float)arg2[0x10] +
-              stackF_50 * (float)arg2[0xf] + stackF_38 * (float)arg2[0x11];
-  stackF_c = stackF_40 * (float)arg2[0x10] +
-             stackF_4c * (float)arg2[0xf] + stackF_34 * (float)arg2[0x11];
-  stackF_8 = stackF_3c * (float)arg2[0x10] +
-             stackF_48 * (float)arg2[0xf] + stackF_30 * (float)arg2[0x11];
-  fPtr5 = afStack_28;
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *fPtr7 = *fPtr5;
-    fPtr5 = fPtr5 + 1;
-    fPtr7 = fPtr7 + 1;
+       stackFloat_50 * (float)out[0xc] +
+       stackFloat_38 * (float)out[0xe] + stackFloat_44 * (float)out[0xd];
+  stackFloat_18 = stackFloat_4c * (float)out[0xc] +
+              stackFloat_34 * (float)out[0xe] + stackFloat_40 * (float)out[0xd];
+  stackFloat_14 = stackFloat_48 * (float)out[0xc] +
+              stackFloat_30 * (float)out[0xe] + stackFloat_3c * (float)out[0xd];
+  stackInt_4 = out[0x12] + 1 + stackInt_2c;
+  stackFloat_10 = stackFloat_44 * (float)out[0x10] +
+              stackFloat_50 * (float)out[0xf] + stackFloat_38 * (float)out[0x11];
+  stackFloat_c = stackFloat_40 * (float)out[0x10] +
+             stackFloat_4c * (float)out[0xf] + stackFloat_34 * (float)out[0x11];
+  stackFloat_8 = stackFloat_3c * (float)out[0x10] +
+             stackFloat_48 * (float)out[0xf] + stackFloat_30 * (float)out[0x11];
+  floatPtr5 = afStack_28;
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *floatPtr7 = *floatPtr5;
+    floatPtr5 = floatPtr5 + 1;
+    floatPtr7 = floatPtr7 + 1;
   }
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(task + 0x9c) <= *(float *)(task + 0xa0)) {
+    floatValue1 = *(float *)(task + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(task + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(task + 0x98) <= floatValue1) {
+    if (*(float *)(task + 0x9c) <= *(float *)(task + 0xa0)) {
+      floatValue1 = *(float *)(task + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(task + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(task + 0x98);
   }
-  fVal8 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
-  arg2[0x13] = (float)(fVal8 * (long double)fVal1);
-  cPtr2 = (char *)arg2[0x14];
-  if (cPtr2 != (char *)0x0) {
-    *(uint32_t *)cPtr2 = igi_subpiece32((const void *)&(string_Train_0053bd1c), 0);
-    *(uint16_t *)(cPtr2 + 4) = igi_subpiece16((const void *)&(string_Train_0053bd1c), 4);
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(task + 0x6c));
+  out[0x13] = (float)(radius * (long double)floatValue1);
+  charPtr2 = (char *)out[0x14];
+  if (charPtr2 != (char *)0x0) {
+    *(uint32_t *)charPtr2 = igi_subpiece32((const void *)&(string_Train_0053bd1c), 0);
+    *(uint16_t *)(charPtr2 + 4) = igi_subpiece16((const void *)&(string_Train_0053bd1c), 4);
   }
-  return;
+  return 0;
 }

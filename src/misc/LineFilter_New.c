@@ -3,7 +3,7 @@
  *
  * Name      : LineFilter_New
  * Module    : misc
- * Signature : uint32_t LineFilter_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6)
+ * Signature : uint32_t LineFilter_New(uint32_t parent, uint32_t result, uint32_t group, uint32_t valueB, uint32_t depth, uint32_t sorted)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,16 @@
  */
 #include "misc.h"
 
-uint32_t LineFilter_New(uint32_t arg1, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5, uint32_t arg6)
+uint32_t LineFilter_New(uint32_t parent, uint32_t result, uint32_t group, uint32_t valueB, uint32_t depth, uint32_t sorted)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = Task_New(arg1,globalData_00543d4c,0);
-  *(uint32_t *)(iVal1 + 0x20) = arg2;
-  *(uint32_t *)(iVal1 + 0x24) = arg3;
-  *(uint32_t *)(iVal1 + 0x28) = arg4;
-  *(uint32_t *)(iVal1 + 0x2c) = arg5;
-  *(uint32_t *)(iVal1 + 0x30) = 0;
-  *(uint32_t *)(iVal1 + 0x34) = arg6;
-  return;
+  intValue1 = Task_New(parent,globalData_00543d4c,0);
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))) = result;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x24)))) = group;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x28)))) = valueB;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x2c)))) = depth;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x30)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x34)))) = sorted;
+  return 0;
 }

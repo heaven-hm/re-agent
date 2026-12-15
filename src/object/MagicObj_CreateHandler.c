@@ -3,7 +3,7 @@
  *
  * Name      : MagicObj_CreateHandler
  * Module    : object
- * Signature : uint32_t MagicObj_CreateHandler(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t MagicObj_CreateHandler(int32_t object, uint32_t * arg)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "object.h"
 
-uint32_t MagicObj_CreateHandler(int32_t arg1, uint32_t *arg2)
+uint32_t MagicObj_CreateHandler(int32_t object, uint32_t * arg)
 {
-  float fVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
-  uint32_t * uPtr6;
-  long double fVal7;
+  float floatValue1;
+  uint32_t uintValue2;
+  int32_t find;
+  int32_t intValue4;
+  uint32_t * uintPtr5;
+  uint32_t * uintPtr6;
+  long double radius;
 
-  iVal3 = VirModel_Find(*arg2);
-  if (iVal3 == 0) {
-    Warning_Show(string_VirModel_s_not_available_0053badc,*arg2);
+  find = VirModel_Find(*arg);
+  if (find == 0) {
+    Warning_Show(string_VirModel_s_not_available_0053badc,*arg);
   }
-  RigidDynCubeObj_Init(arg2[1],arg1,iVal3);
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  RigidDynCubeObj_Init(arg[1],object,find);
+  if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
+    floatValue1 = *(float *)(object + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(object + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(object + 0x98) <= floatValue1) {
+    if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
+      floatValue1 = *(float *)(object + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(object + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(object + 0x98);
   }
-  fVal7 = (long double)VirModel_GetRadius
-                             (*(uint32_t *)(arg1 + 0x6c),*(uint32_t *)(arg1 + 0xd4));
-  DynCube_Add(arg2[1],arg1,arg2 + 2,(float)(fVal7 * (long double)fVal1));
-  uPtr5 = arg2 + 0xe;
-  uPtr6 = (uint32_t *)(arg1 + 0x70);
-  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *uPtr6 = *uPtr5;
-    uPtr5 = uPtr5 + 1;
-    uPtr6 = uPtr6 + 1;
+  radius = (long double)VirModel_GetRadius
+                             (*(uint32_t *)(object + 0x6c),*(uint32_t *)(object + 0xd4));
+  DynCube_Add(arg[1],object,arg + 2,(float)(radius * (long double)floatValue1));
+  uintPtr5 = arg + 0xe;
+  uintPtr6 = (uint32_t *)(object + 0x70);
+  for (intValue4 = 10; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *uintPtr6 = *uintPtr5;
+    uintPtr5 = uintPtr5 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  uPtr5 = arg2 + 8;
-  uPtr6 = (uint32_t *)(arg1 + 0xf0);
-  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *uPtr6 = *uPtr5;
-    uPtr5 = uPtr5 + 1;
-    uPtr6 = uPtr6 + 1;
+  uintPtr5 = arg + 8;
+  uintPtr6 = (uint32_t *)(object + 0xf0);
+  for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *uintPtr6 = *uintPtr5;
+    uintPtr5 = uintPtr5 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  uPtr5 = arg2 + 0x18;
-  uPtr6 = (uint32_t *)(arg1 + 0x108);
-  for (iVal4 = 10; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *uPtr6 = *uPtr5;
-    uPtr5 = uPtr5 + 1;
-    uPtr6 = uPtr6 + 1;
+  uintPtr5 = arg + 0x18;
+  uintPtr6 = (uint32_t *)(object + 0x108);
+  for (intValue4 = 10; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *uintPtr6 = *uintPtr5;
+    uintPtr5 = uintPtr5 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  uVal2 = arg2[0x22];
-  *(uint32_t *)(arg1 + 0x130) = uVal2;
-  if (iVal3 != 0) {
-    RigidDynCubeObj_CreateMagicObjs(arg1,arg1,uVal2);
+  uintValue2 = arg[0x22];
+  *(uint32_t *)(object + 0x130) = uintValue2;
+  if (find != 0) {
+    RigidDynCubeObj_CreateMagicObjs(object,object,uintValue2);
   }
-  return;
+  return 0;
 }

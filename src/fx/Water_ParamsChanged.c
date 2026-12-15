@@ -3,7 +3,7 @@
  *
  * Name      : Water_ParamsChanged
  * Module    : fx
- * Signature : uint32_t Water_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t Water_ParamsChanged(int32_t weight)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,138 +15,138 @@
  */
 #include "fx.h"
 
-uint32_t Water_ParamsChanged(int32_t arg1)
+uint32_t Water_ParamsChanged(int32_t weight)
 {
-  double * dPtr1;
-  double dVal2;
-  float fVal3;
-  int32_t iVal4;
-  int32_t iVal5;
+  double * doublePtr1;
+  double doubleValue2;
+  float floatValue3;
+  int32_t intValue4;
+  int32_t intValue5;
   int32_t * ptrVal6;
-  uint32_t uVal7;
-  int32_t iVal8;
-  uint32_t uVal9;
-  double * dPtr10;
-  uint32_t * uPtr11;
-  double * dPtr12;
-  double * dPtr13;
-  uint32_t * uPtr14;
-  uint32_t local_28;
-  double local_20;
-  double local_18;
-  double local_10;
+  uint32_t byId;
+  int32_t intValue8;
+  uint32_t uintValue9;
+  double * doublePtr10;
+  uint32_t * uintPtr11;
+  double * doublePtr12;
+  double * doublePtr13;
+  uint32_t * uintPtr14;
+  uint32_t localVar_28;
+  double localVar_20;
+  double localVar_18;
+  double localVar_10;
 
-  iVal4 = 0x40000000 >> ((uint8_t)*(uint32_t *)(arg1 + 0x4c24) & 0x1f);
-  uPtr11 = (uint32_t *)(arg1 + 0x4bd0);
-  dPtr12 = &local_20;
-  for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
-    *(uint32_t *)dPtr12 = *uPtr11;
-    uPtr11 = uPtr11 + 1;
-    dPtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr12 + 4));
+  intValue4 = 0x40000000 >> ((uint8_t)*(uint32_t *)(weight + 0x4c24) & 0x1f);
+  uintPtr11 = (uint32_t *)(weight + 0x4bd0);
+  doublePtr12 = &localVar_20;
+  for (intValue8 = 6; intValue8 != 0; intValue8 = intValue8 + -1) {
+    *(uint32_t *)doublePtr12 = *uintPtr11;
+    uintPtr11 = uintPtr11 + 1;
+    doublePtr12 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr12 + 4));
   }
-  iVal8 = *(int32_t *)(arg1 + 0xf0);
-  iVal5 = iVal4 * 2;
-  local_20 = (double)*(int32_t *)(iVal8 + 0xde0) + local_20;
-  local_18 = (double)*(int32_t *)(iVal8 + 0xde4) + local_18;
-  dPtr12 = (double *)(arg1 + 0x4be8);
-  uVal9 = iVal4 * -2;
-  local_10 = (double)*(int32_t *)(iVal8 + 0xde8) + local_10;
-  local_28 = (uint32_t)(int64_t)ROUND(local_20);
-  *dPtr12 = (double)(int32_t)(local_28 & uVal9);
-  local_28 = (uint32_t)(int64_t)ROUND(local_18);
-  *(double *)(arg1 + 0x4bf0) = (double)(int32_t)(local_28 & uVal9);
-  local_28 = (uint32_t)(int64_t)ROUND(local_10);
-  dPtr1 = (double *)(arg1 + 0x4c00);
-  *(double *)(arg1 + 0x4bf8) = (double)(int32_t)(local_28 & uVal9);
-  dVal2 = (double)iVal5;
-  *dPtr1 = dVal2 + *dPtr12;
-  *(double *)(arg1 + 0x4c08) = dVal2 + *(double *)(arg1 + 0x4bf0);
-  *(double *)(arg1 + 0x4c10) = dVal2 + *(double *)(arg1 + 0x4bf8);
-  dPtr10 = dPtr12;
-  dPtr13 = &local_20;
-  for (iVal4 = 6; iVal4 != 0; iVal4 = iVal4 + -1) {
-    *(uint32_t *)dPtr13 = *(uint32_t *)dPtr10;
-    dPtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr10 + 4));
-    dPtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr13 + 4));
+  intValue8 = *(int32_t *)(weight + 0xf0);
+  intValue5 = intValue4 * 2;
+  localVar_20 = (double)*(int32_t *)(intValue8 + 0xde0) + localVar_20;
+  localVar_18 = (double)*(int32_t *)(intValue8 + 0xde4) + localVar_18;
+  doublePtr12 = (double *)(weight + 0x4be8);
+  uintValue9 = intValue4 * -2;
+  localVar_10 = (double)*(int32_t *)(intValue8 + 0xde8) + localVar_10;
+  localVar_28 = (uint32_t)(int64_t)ROUND(localVar_20);
+  *doublePtr12 = (double)(int32_t)(localVar_28 & uintValue9);
+  localVar_28 = (uint32_t)(int64_t)ROUND(localVar_18);
+  *(double *)(weight + 0x4bf0) = (double)(int32_t)(localVar_28 & uintValue9);
+  localVar_28 = (uint32_t)(int64_t)ROUND(localVar_10);
+  doublePtr1 = (double *)(weight + 0x4c00);
+  *(double *)(weight + 0x4bf8) = (double)(int32_t)(localVar_28 & uintValue9);
+  doubleValue2 = (double)intValue5;
+  *doublePtr1 = doubleValue2 + *doublePtr12;
+  *(double *)(weight + 0x4c08) = doubleValue2 + *(double *)(weight + 0x4bf0);
+  *(double *)(weight + 0x4c10) = doubleValue2 + *(double *)(weight + 0x4bf8);
+  doublePtr10 = doublePtr12;
+  doublePtr13 = &localVar_20;
+  for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
+    *(uint32_t *)doublePtr13 = *(uint32_t *)doublePtr10;
+    doublePtr10 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr10 + 4));
+    doublePtr13 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr13 + 4));
   }
-  dVal2 = dVal2 * 0.5;
-  iVal4 = *(int32_t *)(arg1 + 0xf0);
-  local_20 = (dVal2 + local_20) - (double)*(int32_t *)(iVal4 + 0xde0);
-  local_18 = (dVal2 + local_18) - (double)*(int32_t *)(iVal4 + 0xde4);
-  local_10 = (dVal2 + local_10) - (double)*(int32_t *)(iVal4 + 0xde8);
-  *dPtr12 = *dPtr12 - (double)*(int32_t *)(iVal4 + 0xde0);
-  *(double *)(arg1 + 0x4bf0) =
-       *(double *)(arg1 + 0x4bf0) - (double)*(int32_t *)(*(int32_t *)(arg1 + 0xf0) + 0xde4);
-  *(double *)(arg1 + 0x4bf8) =
-       *(double *)(arg1 + 0x4bf8) - (double)*(int32_t *)(*(int32_t *)(arg1 + 0xf0) + 0xde8);
-  *dPtr1 = *dPtr1 - (double)*(int32_t *)(*(int32_t *)(arg1 + 0xf0) + 0xde0);
-  *(double *)(arg1 + 0x4c08) =
-       *(double *)(arg1 + 0x4c08) - (double)*(int32_t *)(*(int32_t *)(arg1 + 0xf0) + 0xde4);
-  *(double *)(arg1 + 0x4c10) =
-       *(double *)(arg1 + 0x4c10) - (double)*(int32_t *)(*(int32_t *)(arg1 + 0xf0) + 0xde8);
-  fVal3 = (float)iVal5 * 0.00011625745;
-  *(float *)(arg1 + 0x98) = fVal3;
-  *(float *)(arg1 + 0x9c) = fVal3;
-  *(float *)(arg1 + 0xa0) = fVal3;
-  DynCube_MoveBox(*(uint32_t *)(arg1 + 0xf0),arg1,&local_20,dPtr12,dPtr1);
-  iVal4 = *(int32_t *)(arg1 + 0x4c34);
-  if (iVal4 < 0x1000) {
-    iVal4 = 0x1000;
+  doubleValue2 = doubleValue2 * 0.5;
+  intValue4 = *(int32_t *)(weight + 0xf0);
+  localVar_20 = (doubleValue2 + localVar_20) - (double)*(int32_t *)(intValue4 + 0xde0);
+  localVar_18 = (doubleValue2 + localVar_18) - (double)*(int32_t *)(intValue4 + 0xde4);
+  localVar_10 = (doubleValue2 + localVar_10) - (double)*(int32_t *)(intValue4 + 0xde8);
+  *doublePtr12 = *doublePtr12 - (double)*(int32_t *)(intValue4 + 0xde0);
+  *(double *)(weight + 0x4bf0) =
+       *(double *)(weight + 0x4bf0) - (double)*(int32_t *)(*(int32_t *)(weight + 0xf0) + 0xde4);
+  *(double *)(weight + 0x4bf8) =
+       *(double *)(weight + 0x4bf8) - (double)*(int32_t *)(*(int32_t *)(weight + 0xf0) + 0xde8);
+  *doublePtr1 = *doublePtr1 - (double)*(int32_t *)(*(int32_t *)(weight + 0xf0) + 0xde0);
+  *(double *)(weight + 0x4c08) =
+       *(double *)(weight + 0x4c08) - (double)*(int32_t *)(*(int32_t *)(weight + 0xf0) + 0xde4);
+  *(double *)(weight + 0x4c10) =
+       *(double *)(weight + 0x4c10) - (double)*(int32_t *)(*(int32_t *)(weight + 0xf0) + 0xde8);
+  floatValue3 = (float)intValue5 * 0.00011625745;
+  *(float *)(weight + 0x98) = floatValue3;
+  *(float *)(weight + 0x9c) = floatValue3;
+  *(float *)(weight + 0xa0) = floatValue3;
+  DynCube_MoveBox(*(uint32_t *)(weight + 0xf0),weight,&localVar_20,doublePtr12,doublePtr1);
+  intValue4 = *(int32_t *)(weight + 0x4c34);
+  if (intValue4 < 0x1000) {
+    intValue4 = 0x1000;
   }
-  *(int32_t *)(arg1 + 0x4c34) = iVal4;
-  iVal4 = Float_Log2((float)iVal4);
-  iVal8 = 1 << ((uint8_t)(iVal4 >> 3) & 0x1f);
-  *(int32_t *)(arg1 + 0x4b94) = iVal5;
-  local_28 = (uint32_t)(int64_t)
-                   ROUND(*(float *)(arg1 + 0x4c18) * (float)(iVal5 / 2) +
-                         (float)*(double *)(arg1 + 0x30));
-  iVal4 = *(int32_t *)(arg1 + 0x4c28);
-  fVal3 = (float)(((int32_t)local_28 / iVal8) * iVal8);
-  uPtr11 = (uint32_t *)(arg1 + 0x4be8);
-  uPtr14 = (uint32_t *)(arg1 + 0x4938);
-  for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
-    *uPtr14 = *uPtr11;
-    uPtr11 = uPtr11 + 1;
-    uPtr14 = uPtr14 + 1;
+  *(int32_t *)(weight + 0x4c34) = intValue4;
+  intValue4 = Float_Log2((float)intValue4);
+  intValue8 = 1 << ((uint8_t)(intValue4 >> 3) & 0x1f);
+  *(int32_t *)(weight + 0x4b94) = intValue5;
+  localVar_28 = (uint32_t)(int64_t)
+                   ROUND(*(float *)(weight + 0x4c18) * (float)(intValue5 / 2) +
+                         (float)*(double *)(weight + 0x30));
+  intValue4 = *(int32_t *)(weight + 0x4c28);
+  floatValue3 = (float)(((int32_t)localVar_28 / intValue8) * intValue8);
+  uintPtr11 = (uint32_t *)(weight + 0x4be8);
+  uintPtr14 = (uint32_t *)(weight + 0x4938);
+  for (intValue8 = 6; intValue8 != 0; intValue8 = intValue8 + -1) {
+    *uintPtr14 = *uintPtr11;
+    uintPtr11 = uintPtr11 + 1;
+    uintPtr14 = uintPtr14 + 1;
   }
-  *(float *)(arg1 + 0x4c1c) = fVal3;
-  *(float *)(arg1 + 0x4b88) = fVal3;
+  *(float *)(weight + 0x4c1c) = floatValue3;
+  *(float *)(weight + 0x4b88) = floatValue3;
   ptrVal6 = &globalData_00a80408;
-  uPtr11 = (uint32_t *)(arg1 + 0x4c00);
-  uPtr14 = (uint32_t *)(arg1 + 0x4950);
-  for (iVal8 = 6; iVal8 != 0; iVal8 = iVal8 + -1) {
-    *uPtr14 = *uPtr11;
-    uPtr11 = uPtr11 + 1;
-    uPtr14 = uPtr14 + 1;
+  uintPtr11 = (uint32_t *)(weight + 0x4c00);
+  uintPtr14 = (uint32_t *)(weight + 0x4950);
+  for (intValue8 = 6; intValue8 != 0; intValue8 = intValue8 + -1) {
+    *uintPtr14 = *uintPtr11;
+    uintPtr11 = uintPtr11 + 1;
+    uintPtr14 = uintPtr14 + 1;
   }
-  iVal8 = 0;
+  intValue8 = 0;
   do {
-    if (*ptrVal6 == iVal4) break;
+    if (*ptrVal6 == intValue4) break;
     ptrVal6 = ptrVal6 + 0xc;
-    iVal8 = iVal8 + 1;
+    intValue8 = intValue8 + 1;
   } while ((int32_t)ptrVal6 < 0xa81009);
-  *(uint32_t *)(arg1 + 0x4b9c) = *(uint32_t *)(arg1 + 0x4c30);
-  *(uint32_t *)(arg1 + 0x4b98) = *(uint32_t *)(arg1 + 0x4c2c);
-  *(uint32_t *)(arg1 + 0x4b78) = (&globalData_00a80420)[iVal8 * 0xc];
-  *(uint32_t *)(arg1 + 0x4b7c) = (&globalData_00a80424)[iVal8 * 0xc];
-  *(uint32_t *)(arg1 + 0x4ba4) = *(uint32_t *)(iVal8 * 0x30 + 0xa80428);
-  *(uint32_t *)(arg1 + 0x4ba8) = *(uint32_t *)(iVal8 * 0x30 + 0xa8042c);
-  *(float *)(arg1 + 0x4b8c) = *(float *)(arg1 + 0x4b78) * 1.1 + fVal3;
-  *(uint32_t *)(arg1 + 0x4980) = (&globalData_00a80410)[iVal8 * 0xc];
-  *(uint32_t *)(arg1 + 0x4984) = (&globalData_00a80414)[iVal8 * 0xc];
-  *(uint32_t *)(arg1 + 0x4988) = (&globalData_00a80418)[iVal8 * 0xc];
-  *(uint32_t *)(arg1 + 0x498c) = (&globalData_00a8041c)[iVal8 * 0xc];
-  *(uint32_t *)(arg1 + 0x4b4c) = globalData_00b818a0;
-  *(uint32_t *)(arg1 + 0x4b50) = globalData_00b818a4;
-  *(uint32_t *)(arg1 + 0x4b54) = globalData_00b818a8;
-  uVal7 = Water_FindById(*(uint32_t *)(arg1 + 0x4c38));
-  *(uint32_t *)(arg1 + 0xf8) = uVal7;
-  uVal7 = Water_FindById(*(uint32_t *)(arg1 + 0x4c3c));
-  *(uint32_t *)(arg1 + 0xfc) = uVal7;
-  uVal7 = Water_FindById(*(uint32_t *)(arg1 + 0x4c40));
-  *(uint32_t *)(arg1 + 0x100) = uVal7;
-  uVal7 = Water_FindById(*(uint32_t *)(arg1 + 0x4c44));
-  *(uint32_t *)(arg1 + 0x104) = uVal7;
-  WaterMesh_Init((uint32_t *)(arg1 + 0xf8));
-  return;
+  *(uint32_t *)(weight + 0x4b9c) = *(uint32_t *)(weight + 0x4c30);
+  *(uint32_t *)(weight + 0x4b98) = *(uint32_t *)(weight + 0x4c2c);
+  *(uint32_t *)(weight + 0x4b78) = (&globalData_00a80420)[intValue8 * 0xc];
+  *(uint32_t *)(weight + 0x4b7c) = (&globalData_00a80424)[intValue8 * 0xc];
+  *(uint32_t *)(weight + 0x4ba4) = *(uint32_t *)(intValue8 * 0x30 + 0xa80428);
+  *(uint32_t *)(weight + 0x4ba8) = *(uint32_t *)(intValue8 * 0x30 + 0xa8042c);
+  *(float *)(weight + 0x4b8c) = *(float *)(weight + 0x4b78) * 1.1 + floatValue3;
+  *(uint32_t *)(weight + 0x4980) = (&globalData_00a80410)[intValue8 * 0xc];
+  *(uint32_t *)(weight + 0x4984) = (&globalData_00a80414)[intValue8 * 0xc];
+  *(uint32_t *)(weight + 0x4988) = (&globalData_00a80418)[intValue8 * 0xc];
+  *(uint32_t *)(weight + 0x498c) = (&globalData_00a8041c)[intValue8 * 0xc];
+  *(uint32_t *)(weight + 0x4b4c) = globalData_00b818a0;
+  *(uint32_t *)(weight + 0x4b50) = globalData_00b818a4;
+  *(uint32_t *)(weight + 0x4b54) = globalData_00b818a8;
+  byId = Water_FindById(*(uint32_t *)(weight + 0x4c38));
+  *(uint32_t *)(weight + 0xf8) = byId;
+  byId = Water_FindById(*(uint32_t *)(weight + 0x4c3c));
+  *(uint32_t *)(weight + 0xfc) = byId;
+  byId = Water_FindById(*(uint32_t *)(weight + 0x4c40));
+  *(uint32_t *)(weight + 0x100) = byId;
+  byId = Water_FindById(*(uint32_t *)(weight + 0x4c44));
+  *(uint32_t *)(weight + 0x104) = byId;
+  WaterMesh_Init((uint32_t *)(weight + 0xf8));
+  return 0;
 }

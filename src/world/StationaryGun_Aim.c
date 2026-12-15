@@ -3,7 +3,7 @@
  *
  * Name      : StationaryGun_Aim
  * Module    : world
- * Signature : uint32_t StationaryGun_Aim(int32_t arg1)
+ * Signature : uint32_t StationaryGun_Aim(int32_t object)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,133 +15,133 @@
  */
 #include "world.h"
 
-uint32_t StationaryGun_Aim(int32_t arg1)
+uint32_t StationaryGun_Aim(int32_t object)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  int32_t iVal3;
-  float * fPtr4;
-  double * dPtr5;
-  float * fPtr6;
-  float * fPtr7;
-  uint32_t * uPtr8;
-  uint32_t local_7c;
-  double local_68;
-  double local_60;
-  double local_58;
-  float local_50 [4];
-  float local_40;
-  float local_3c;
-  float local_38;
-  float local_34;
-  float local_30;
-  int32_t local_2c;
-  float local_28 [4];
-  float local_18;
-  float local_14;
-  float local_10;
-  float local_c;
-  float local_8;
-  int32_t local_4;
+  int32_t get;
+  int32_t intValue3;
+  float * floatPtr4;
+  double * doublePtr5;
+  float * floatPtr6;
+  float * floatPtr7;
+  uint32_t * uintPtr8;
+  uint32_t localVar_7c;
+  double localVar_68;
+  double localVar_60;
+  double localVar_58;
+  float localVar_50 [4];
+  float localVar_40;
+  float localVar_3c;
+  float localVar_38;
+  float localVar_34;
+  float localVar_30;
+  int32_t localVar_2c;
+  float localVar_28 [4];
+  float localVar_18;
+  float localVar_14;
+  float localVar_10;
+  float localVar_c;
+  float localVar_8;
+  int32_t localVar_4;
 
-  iVal2 = WeaponSlots_Get(arg1 + 0x20c,0);
-  local_7c = 1;
-  if (iVal2 != 0) {
-    fPtr6 = (float *)(arg1 + 0x70);
-    Matrix_SetRotZ(fPtr6,*(uint32_t *)(arg1 + 0x204));
-    local_28[0] = *(float *)(arg1 + 0x10c) * *(float *)(arg1 + 0x7c) +
-                  *(float *)(arg1 + 0x110) * *(float *)(arg1 + 0x88) +
-                  *(float *)(arg1 + 0x108) * *fPtr6;
-    local_28[1] = *(float *)(arg1 + 0x108) * *(float *)(arg1 + 0x74) +
-                  *(float *)(arg1 + 0x10c) * *(float *)(arg1 + 0x80) +
-                  *(float *)(arg1 + 0x110) * *(float *)(arg1 + 0x8c);
-    local_28[2] = *(float *)(arg1 + 0x108) * *(float *)(arg1 + 0x78) +
-                  *(float *)(arg1 + 0x10c) * *(float *)(arg1 + 0x84) +
-                  *(float *)(arg1 + 0x110) * *(float *)(arg1 + 0x90);
-    local_28[3] = *fPtr6 * *(float *)(arg1 + 0x114) +
-                  *(float *)(arg1 + 0x118) * *(float *)(arg1 + 0x7c) +
-                  *(float *)(arg1 + 0x88) * *(float *)(arg1 + 0x11c);
-    local_18 = *(float *)(arg1 + 0x114) * *(float *)(arg1 + 0x74) +
-               *(float *)(arg1 + 0x11c) * *(float *)(arg1 + 0x8c) +
-               *(float *)(arg1 + 0x118) * *(float *)(arg1 + 0x80);
-    local_14 = *(float *)(arg1 + 0x114) * *(float *)(arg1 + 0x78) +
-               *(float *)(arg1 + 0x11c) * *(float *)(arg1 + 0x90) +
-               *(float *)(arg1 + 0x118) * *(float *)(arg1 + 0x84);
-    local_10 = *(float *)(arg1 + 0x120) * *fPtr6 +
-               *(float *)(arg1 + 0x128) * *(float *)(arg1 + 0x88) +
-               *(float *)(arg1 + 0x124) * *(float *)(arg1 + 0x7c);
-    ptrVal1 = *(int32_t **)(arg1 + 0x6c);
-    local_4 = *(int32_t *)(arg1 + 300) + 1 + *(int32_t *)(arg1 + 0x94);
-    local_c = *(float *)(arg1 + 0x80) * *(float *)(arg1 + 0x124) +
-              *(float *)(arg1 + 0x120) * *(float *)(arg1 + 0x74) +
-              *(float *)(arg1 + 0x128) * *(float *)(arg1 + 0x8c);
-    local_8 = *(float *)(arg1 + 0x84) * *(float *)(arg1 + 0x124) +
-              *(float *)(arg1 + 0x120) * *(float *)(arg1 + 0x78) +
-              *(float *)(arg1 + 0x128) * *(float *)(arg1 + 0x90);
-    fPtr4 = local_28;
-    fPtr7 = fPtr6;
-    for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-      *fPtr7 = *fPtr4;
-      fPtr4 = fPtr4 + 1;
-      fPtr7 = fPtr7 + 1;
+  get = WeaponSlots_Get(object + 0x20c,0);
+  localVar_7c = 1;
+  if (get != 0) {
+    floatPtr6 = (float *)(object + 0x70);
+    Matrix_SetRotZ(floatPtr6,*(uint32_t *)(object + 0x204));
+    localVar_28[0] = *(float *)(object + 0x10c) * *(float *)(object + 0x7c) +
+                  *(float *)(object + 0x110) * *(float *)(object + 0x88) +
+                  *(float *)(object + 0x108) * *floatPtr6;
+    localVar_28[1] = *(float *)(object + 0x108) * *(float *)(object + 0x74) +
+                  *(float *)(object + 0x10c) * *(float *)(object + 0x80) +
+                  *(float *)(object + 0x110) * *(float *)(object + 0x8c);
+    localVar_28[2] = *(float *)(object + 0x108) * *(float *)(object + 0x78) +
+                  *(float *)(object + 0x10c) * *(float *)(object + 0x84) +
+                  *(float *)(object + 0x110) * *(float *)(object + 0x90);
+    localVar_28[3] = *floatPtr6 * *(float *)(object + 0x114) +
+                  *(float *)(object + 0x118) * *(float *)(object + 0x7c) +
+                  *(float *)(object + 0x88) * *(float *)(object + 0x11c);
+    localVar_18 = *(float *)(object + 0x114) * *(float *)(object + 0x74) +
+               *(float *)(object + 0x11c) * *(float *)(object + 0x8c) +
+               *(float *)(object + 0x118) * *(float *)(object + 0x80);
+    localVar_14 = *(float *)(object + 0x114) * *(float *)(object + 0x78) +
+               *(float *)(object + 0x11c) * *(float *)(object + 0x90) +
+               *(float *)(object + 0x118) * *(float *)(object + 0x84);
+    localVar_10 = *(float *)(object + 0x120) * *floatPtr6 +
+               *(float *)(object + 0x128) * *(float *)(object + 0x88) +
+               *(float *)(object + 0x124) * *(float *)(object + 0x7c);
+    ptrVal1 = *(int32_t **)(object + 0x6c);
+    localVar_4 = *(int32_t *)(object + 300) + 1 + *(int32_t *)(object + 0x94);
+    localVar_c = *(float *)(object + 0x80) * *(float *)(object + 0x124) +
+              *(float *)(object + 0x120) * *(float *)(object + 0x74) +
+              *(float *)(object + 0x128) * *(float *)(object + 0x8c);
+    localVar_8 = *(float *)(object + 0x84) * *(float *)(object + 0x124) +
+              *(float *)(object + 0x120) * *(float *)(object + 0x78) +
+              *(float *)(object + 0x128) * *(float *)(object + 0x90);
+    floatPtr4 = localVar_28;
+    floatPtr7 = floatPtr6;
+    for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+      *floatPtr7 = *floatPtr4;
+      floatPtr4 = floatPtr4 + 1;
+      floatPtr7 = floatPtr7 + 1;
     }
     if ((ptrVal1 != (int32_t *)0x0) && (*(int16_t *)(*(int32_t *)(*(int32_t *)(*ptrVal1 + 0xc) + 0xc) + 0x7c) < 1))
     {
-      local_7c = 0;
+      localVar_7c = 0;
     }
-    Model_GetPoint(&local_68,arg1,local_7c);
-    local_68 = local_68 + *(double *)(arg1 + 0x20);
-    local_60 = local_60 + *(double *)(arg1 + 0x28);
-    local_58 = local_58 + *(double *)(arg1 + 0x30);
-    Matrix_SetEuler(local_50,*(uint32_t *)(arg1 + 0x200),0,0x40490fdb);
-    local_28[0] = local_50[3] * *(float *)(arg1 + 0x74) +
-                  local_38 * *(float *)(arg1 + 0x78) + local_50[0] * *fPtr6;
-    local_28[1] = local_40 * *(float *)(arg1 + 0x74) +
-                  local_34 * *(float *)(arg1 + 0x78) + local_50[1] * *fPtr6;
-    local_28[2] = local_3c * *(float *)(arg1 + 0x74) +
-                  local_30 * *(float *)(arg1 + 0x78) + local_50[2] * *fPtr6;
-    local_28[3] = local_50[3] * *(float *)(arg1 + 0x80) +
-                  local_38 * *(float *)(arg1 + 0x84) + local_50[0] * *(float *)(arg1 + 0x7c);
-    local_18 = local_40 * *(float *)(arg1 + 0x80) +
-               local_34 * *(float *)(arg1 + 0x84) + local_50[1] * *(float *)(arg1 + 0x7c);
-    local_14 = local_3c * *(float *)(arg1 + 0x80) +
-               local_30 * *(float *)(arg1 + 0x84) + local_50[2] * *(float *)(arg1 + 0x7c);
-    local_4 = *(int32_t *)(arg1 + 0x94) + 1 + local_2c;
-    local_10 = local_50[3] * *(float *)(arg1 + 0x8c) +
-               local_38 * *(float *)(arg1 + 0x90) + local_50[0] * *(float *)(arg1 + 0x88);
-    local_c = local_40 * *(float *)(arg1 + 0x8c) +
-              local_34 * *(float *)(arg1 + 0x90) + local_50[1] * *(float *)(arg1 + 0x88);
-    local_8 = local_3c * *(float *)(arg1 + 0x8c) +
-              local_30 * *(float *)(arg1 + 0x90) + local_50[2] * *(float *)(arg1 + 0x88);
-    fPtr6 = local_28;
-    fPtr4 = local_50;
-    for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-      *fPtr4 = *fPtr6;
-      fPtr6 = fPtr6 + 1;
-      fPtr4 = fPtr4 + 1;
+    Model_GetPoint(&localVar_68,object,localVar_7c);
+    localVar_68 = localVar_68 + *(double *)(object + 0x20);
+    localVar_60 = localVar_60 + *(double *)(object + 0x28);
+    localVar_58 = localVar_58 + *(double *)(object + 0x30);
+    Matrix_SetEuler(localVar_50,*(uint32_t *)(object + 0x200),0,0x40490fdb);
+    localVar_28[0] = localVar_50[3] * *(float *)(object + 0x74) +
+                  localVar_38 * *(float *)(object + 0x78) + localVar_50[0] * *floatPtr6;
+    localVar_28[1] = localVar_40 * *(float *)(object + 0x74) +
+                  localVar_34 * *(float *)(object + 0x78) + localVar_50[1] * *floatPtr6;
+    localVar_28[2] = localVar_3c * *(float *)(object + 0x74) +
+                  localVar_30 * *(float *)(object + 0x78) + localVar_50[2] * *floatPtr6;
+    localVar_28[3] = localVar_50[3] * *(float *)(object + 0x80) +
+                  localVar_38 * *(float *)(object + 0x84) + localVar_50[0] * *(float *)(object + 0x7c);
+    localVar_18 = localVar_40 * *(float *)(object + 0x80) +
+               localVar_34 * *(float *)(object + 0x84) + localVar_50[1] * *(float *)(object + 0x7c);
+    localVar_14 = localVar_3c * *(float *)(object + 0x80) +
+               localVar_30 * *(float *)(object + 0x84) + localVar_50[2] * *(float *)(object + 0x7c);
+    localVar_4 = *(int32_t *)(object + 0x94) + 1 + localVar_2c;
+    localVar_10 = localVar_50[3] * *(float *)(object + 0x8c) +
+               localVar_38 * *(float *)(object + 0x90) + localVar_50[0] * *(float *)(object + 0x88);
+    localVar_c = localVar_40 * *(float *)(object + 0x8c) +
+              localVar_34 * *(float *)(object + 0x90) + localVar_50[1] * *(float *)(object + 0x88);
+    localVar_8 = localVar_3c * *(float *)(object + 0x8c) +
+              localVar_30 * *(float *)(object + 0x90) + localVar_50[2] * *(float *)(object + 0x88);
+    floatPtr6 = localVar_28;
+    floatPtr4 = localVar_50;
+    for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+      *floatPtr4 = *floatPtr6;
+      floatPtr6 = floatPtr6 + 1;
+      floatPtr4 = floatPtr4 + 1;
     }
-    Weapon_Move(iVal2,&local_68,local_50);
-    dPtr5 = &local_68;
-    uPtr8 = (uint32_t *)(arg1 + 0x170);
-    for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-      *uPtr8 = *(uint32_t *)dPtr5;
-      dPtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr5 + 4));
-      uPtr8 = uPtr8 + 1;
+    Weapon_Move(get,&localVar_68,localVar_50);
+    doublePtr5 = &localVar_68;
+    uintPtr8 = (uint32_t *)(object + 0x170);
+    for (get = 6; get != 0; get = get + -1) {
+      *uintPtr8 = *(uint32_t *)doublePtr5;
+      doublePtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr5 + 4));
+      uintPtr8 = uintPtr8 + 1;
     }
-    iVal2 = *(int32_t *)(arg1 + 0x208);
-    fPtr6 = local_50;
-    fPtr4 = (float *)(arg1 + 0x188);
-    for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-      *fPtr4 = *fPtr6;
-      fPtr6 = fPtr6 + 1;
-      fPtr4 = fPtr4 + 1;
+    get = *(int32_t *)(object + 0x208);
+    floatPtr6 = localVar_50;
+    floatPtr4 = (float *)(object + 0x188);
+    for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+      *floatPtr4 = *floatPtr6;
+      floatPtr6 = floatPtr6 + 1;
+      floatPtr4 = floatPtr4 + 1;
     }
-    if (iVal2 != 0) {
-      local_68 = (double)((local_50[2] * 819.2 - local_50[1] * 2048.0) + (float)local_68);
-      local_60 = (double)((local_3c * 819.2 - local_40 * 2048.0) + (float)local_60);
-      local_58 = (double)((local_30 * 819.2 - local_34 * 2048.0) + (float)local_58);
-      HumanView_SetCamera(*(uint32_t *)(iVal2 + 0x4ec),&local_68,local_50);
+    if (get != 0) {
+      localVar_68 = (double)((localVar_50[2] * 819.2 - localVar_50[1] * 2048.0) + (float)localVar_68);
+      localVar_60 = (double)((localVar_3c * 819.2 - localVar_40 * 2048.0) + (float)localVar_60);
+      localVar_58 = (double)((localVar_30 * 819.2 - localVar_34 * 2048.0) + (float)localVar_58);
+      HumanView_SetCamera(*(uint32_t *)(get + 0x4ec),&localVar_68,localVar_50);
     }
   }
-  return;
+  return 0;
 }

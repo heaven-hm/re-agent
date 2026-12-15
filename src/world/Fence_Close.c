@@ -19,5 +19,5 @@ uint32_t Fence_Close(void)
 {
   TaskType_Free(globalData_0057c154);
   QTaskList_Free(globalData_0057c150);
-  return;
+  return 0;
 }

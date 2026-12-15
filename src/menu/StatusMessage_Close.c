@@ -21,5 +21,5 @@ uint32_t StatusMessage_Close(void)
 
   QTaskList_Free(globalData_005c8a38);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00540a8c) & 0xFFFFULL))));
-  return;
+  return 0;
 }

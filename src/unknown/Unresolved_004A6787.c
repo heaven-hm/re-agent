@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A6787
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A6787(int32_t arg1)
+ * Signature : uint32_t Unresolved_004A6787(int32_t param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,23 +15,23 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A6787(int32_t arg1)
+uint32_t Unresolved_004A6787(int32_t param1)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  globalData_00c32428 = HeapCreate((uint32_t)(arg1 == 0),0x1000,0);
+  globalData_00c32428 = HeapCreate((uint32_t)(param1 == 0),0x1000,0);
   if (globalData_00c32428 != (HANDLE)0x0) {
     globalData_00c3242c = Camera_MsvcrtHeapSelect();
     if (globalData_00c3242c == 3) {
-      iVal1 = Unresolved_004AAD48(0x3f8);
+      intValue1 = Unresolved_004AAD48(0x3f8);
     }
     else {
       if (globalData_00c3242c != 2) {
         return 1;
       }
-      iVal1 = Unresolved_004AB599();
+      intValue1 = Unresolved_004AB599();
     }
-    if (iVal1 != 0) {
+    if (intValue1 != 0) {
       return 1;
     }
     HeapDestroy(globalData_00c32428);

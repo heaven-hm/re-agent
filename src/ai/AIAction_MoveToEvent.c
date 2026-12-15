@@ -3,7 +3,7 @@
  *
  * Name      : AIAction_MoveToEvent
  * Module    : ai
- * Signature : uint32_t AIAction_MoveToEvent(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t AIAction_MoveToEvent(uint32_t * out, uint32_t data, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : registrar-verified (registrar)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,29 +15,29 @@
  */
 #include "ai.h"
 
-uint32_t AIAction_MoveToEvent(uint32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t AIAction_MoveToEvent(uint32_t * out, uint32_t data, uint32_t args)
 {
-  uint8_t uVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint8_t ** uPtrPtr4;
-  uint8_t * stackPtrArr_18 [6];
+  uint8_t argInt;
+  int32_t allocParam;
+  uint32_t argInt2;
+  uint8_t ** uintPtrPtr4;
+  uint8_t * stackPtrArray_18 [6];
 
-  iVal2 = HumanAI_AllocParam(globalData_005bda58);
-  AIEvent_GetPos(iVal2 + 8);
-  uVal1 = Script_GetArgInt(arg3,0);
-  *(uint8_t *)(iVal2 + 0x24) = uVal1;
-  uVal3 = Script_GetArgInt(arg3,1);
-  HumanAI_PushAction(AIMoveToEvent_Start,iVal2,uVal3);
-  stackPtrArr_18[0] = (uint8_t *)0x2;
-  stackPtrArr_18[2] = (uint8_t *)0x0;
-  stackPtrArr_18[3] = (uint8_t *)0x40000000;
-  stackPtrArr_18[4] = &globalData_00567c74;
-  uPtrPtr4 = stackPtrArr_18;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *arg1 = *uPtrPtr4;
-    uPtrPtr4 = uPtrPtr4 + 1;
-    arg1 = arg1 + 1;
+  allocParam = HumanAI_AllocParam(globalData_005bda58);
+  AIEvent_GetPos(allocParam + 8);
+  argInt = Script_GetArgInt(args,0);
+  *((uint8_t *)igi_ptr((uintptr_t)((allocParam + 0x24)))) = argInt;
+  argInt2 = Script_GetArgInt(args,1);
+  HumanAI_PushAction(AIMoveToEvent_Start,allocParam,argInt2);
+  stackPtrArray_18[0] = ((uint8_t *)igi_ptr((uintptr_t)(0x2)));
+  stackPtrArray_18[2] = (uint8_t *)0x0;
+  stackPtrArray_18[3] = ((uint8_t *)igi_ptr((uintptr_t)(0x40000000)));
+  stackPtrArray_18[4] = &globalData_00567c74;
+  uintPtrPtr4 = stackPtrArray_18;
+  for (allocParam = 6; allocParam != 0; allocParam = allocParam + -1) {
+    *out = *uintPtrPtr4;
+    uintPtrPtr4 = uintPtrPtr4 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

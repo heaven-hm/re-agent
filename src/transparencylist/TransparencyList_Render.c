@@ -3,7 +3,7 @@
  *
  * Name      : TransparencyList_Render
  * Module    : transparencylist
- * Signature : uint32_t TransparencyList_Render(int32_t arg1)
+ * Signature : uint32_t TransparencyList_Render(int32_t length)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,25 +15,25 @@
  */
 #include "transparencylist.h"
 
-uint32_t TransparencyList_Render(int32_t arg1)
+uint32_t TransparencyList_Render(int32_t length)
 {
-  uint32_t uVal1;
-  int32_t iVal2;
+  uint32_t uintValue1;
+  int32_t alloc;
 
-  iVal2 = Frame_Alloc(0x10);
-  *(uint32_t *)(iVal2 + 4) = globalData_00c28f90;
-  *(int32_t *)(iVal2 + 0xc) = arg1;
-  RenderQueue_Add(0,iVal2);
-  iVal2 = Frame_Alloc(0x10);
-  uVal1 = globalData_00c28f94;
-  *(int32_t *)(iVal2 + 0xc) = arg1;
-  *(uint32_t *)(iVal2 + 4) = uVal1;
-  RenderQueue_Add(globalData_00bcabe0 + -1,iVal2);
-  _globalData_00a84620 = *(uint32_t *)(arg1 + 0x74);
-  _globalData_00a8462c = (uint32_t *)(arg1 + 0x70);
-  _globalData_00a84624 = *(uint32_t *)(arg1 + 0x78);
-  globalData_00a84630 = (uint32_t *)(arg1 + 0x6c);
-  *_globalData_00a8462c = 0;
-  *globalData_00a84630 = 0;
-  return;
+  alloc = Frame_Alloc(0x10);
+  *((uint32_t *)igi_ptr((uintptr_t)((alloc + 4)))) = globalData_00c28f90;
+  *((int32_t *)igi_ptr((uintptr_t)((alloc + 0xc)))) = length;
+  RenderQueue_Add(0,alloc);
+  alloc = Frame_Alloc(0x10);
+  uintValue1 = globalData_00c28f94;
+  *((int32_t *)igi_ptr((uintptr_t)((alloc + 0xc)))) = length;
+  *((uint32_t *)igi_ptr((uintptr_t)((alloc + 4)))) = uintValue1;
+  RenderQueue_Add(globalData_00bcabe0 + -1,alloc);
+  _globalData_00a84620 = *((uint32_t *)igi_ptr((uintptr_t)((length + 0x74))));
+  _globalData_00a8462c = ((uint32_t *)igi_ptr((uintptr_t)((length + 0x70))));
+  _globalData_00a84624 = *((uint32_t *)igi_ptr((uintptr_t)((length + 0x78))));
+  globalData_00a84630 = ((uint32_t *)igi_ptr((uintptr_t)((length + 0x6c))));
+  (*(uint32_t *)igi_ptr((uintptr_t)_globalData_00a8462c)) = 0;
+  (*(uint32_t *)igi_ptr((uintptr_t)globalData_00a84630)) = 0;
+  return 0;
 }

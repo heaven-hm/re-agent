@@ -3,7 +3,7 @@
  *
  * Name      : ComputerObjectives_Draw
  * Module    : menu
- * Signature : uint32_t ComputerObjectives_Draw(int32_t arg1)
+ * Signature : uint32_t ComputerObjectives_Draw(int32_t object)
  * Evidence  : CFG gate PASS, structural score 0.929, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,153 +15,153 @@
  */
 #include "menu.h"
 
-uint32_t ComputerObjectives_Draw(int32_t arg1)
+uint32_t ComputerObjectives_Draw(int32_t object)
 {
-  char cVal1;
+  char charValue1;
   int32_t * ptrVal2;
-  int32_t iVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  char * cPtr6;
-  uint32_t uVal7;
-  uint32_t uVal8;
-  uint32_t uVal9;
-  uint32_t uVal10;
-  char * cPtr11;
-  uint32_t * uPtr12;
-  char * cPtr13;
-  char * cPtr14;
-  uint32_t * stackUPtr_150;
-  int32_t stackI_14c;
-  int32_t stackI_144;
+  int32_t mode;
+  int32_t mode2;
+  int32_t mapEnabled;
+  char * get;
+  uint32_t font;
+  uint32_t font2;
+  uint32_t uintValue9;
+  uint32_t uintValue10;
+  char * charPtr11;
+  uint32_t * uintPtr12;
+  char * charPtr13;
+  char * charPtr14;
+  uint32_t * stackUintPtr_150;
+  int32_t stackInt_14c;
+  int32_t stackInt_144;
   char acStack_140 [64];
   char acStack_100 [256];
 
-  iVal3 = Display_GetMode();
-  iVal3 = *(int32_t *)(iVal3 + 4);
-  iVal4 = Display_GetMode(iVal3);
-  iVal4 = *(int32_t *)(iVal4 + 8);
-  Draw_RectZ(0,0,(float)iVal3,(float)iVal4,0,0,0,0x40040000,0xffffffff,0x44079eb8);
+  mode = Display_GetMode();
+  mode = *(int32_t *)(mode + 4);
+  mode2 = Display_GetMode(mode);
+  mode2 = *(int32_t *)(mode2 + 8);
+  Draw_RectZ(0,0,(float)mode,(float)mode2,0,0,0,0x40040000,0xffffffff,0x44079eb8);
   ComputerRes_Get();
   Mem_PushMode(1);
-  iVal5 = Computer_IsMapEnabled();
-  if (iVal5 == 0) {
-    stackI_14c = (int32_t)(int64_t)ROUND((double)iVal3 * 0.1);
-    iVal3 = stackI_14c;
+  mapEnabled = Computer_IsMapEnabled();
+  if (mapEnabled == 0) {
+    stackInt_14c = (int32_t)(int64_t)ROUND((double)mode * 0.1);
+    mode = stackInt_14c;
   }
   else {
-    stackI_14c = (int32_t)(int64_t)ROUND((double)iVal3 * 0.15);
-    iVal3 = stackI_14c;
+    stackInt_14c = (int32_t)(int64_t)ROUND((double)mode * 0.15);
+    mode = stackInt_14c;
   }
-  stackUPtr_150 = (uint32_t *)(arg1 + 0x20);
-  stackI_144 = 0;
-  stackI_14c = (int32_t)(int64_t)ROUND((double)iVal4 * 0.1);
+  stackUintPtr_150 = (uint32_t *)(object + 0x20);
+  stackInt_144 = 0;
+  stackInt_14c = (int32_t)(int64_t)ROUND((double)mode2 * 0.1);
   do {
-    cPtr6 = (char *)ComputerObjective_Get(stackI_144);
-    if (cPtr6 != (char *)0x0) {
-      iVal4 = -1;
-      cPtr11 = cPtr6;
+    get = (char *)ComputerObjective_Get(stackInt_144);
+    if (get != (char *)0x0) {
+      mode2 = -1;
+      charPtr11 = get;
       do {
-        if (iVal4 == 0) break;
-        iVal4 = iVal4 + -1;
-        cVal1 = *cPtr11;
-        cPtr11 = cPtr11 + 1;
-      } while (cVal1 != '\0');
-      if (iVal4 != -2) {
-        iVal5 = Computer_IsMapEnabled();
-        iVal4 = iVal3;
-        if (iVal5 != 0) {
-          ComputerButtonItem_SetPos(*stackUPtr_150,(float)(iVal3 + -0x22),(float)(stackI_14c + 2));
-          iVal4 = iVal3;
+        if (mode2 == 0) break;
+        mode2 = mode2 + -1;
+        charValue1 = *charPtr11;
+        charPtr11 = charPtr11 + 1;
+      } while (charValue1 != '\0');
+      if (mode2 != -2) {
+        mapEnabled = Computer_IsMapEnabled();
+        mode2 = mode;
+        if (mapEnabled != 0) {
+          ComputerButtonItem_SetPos(*stackUintPtr_150,(float)(mode + -0x22),(float)(stackInt_14c + 2));
+          mode2 = mode;
         }
-        uVal7 = Resource_Load(string_OBJECTIVE_0053f744,0,stackI_144 + 1);
-        Game_DataSymbolLoad(acStack_100,string_s_d_0053f73c,uVal7);
-        if (*(int32_t *)(cPtr6 + 200) == 0) {
-          if (*(int32_t *)(cPtr6 + 0xc4) == 0) {
-            uVal7 = Resource_Load(string_INCOMPLETE_0053f718,0);
+        font = Resource_Load(string_OBJECTIVE_0053f744,0,stackInt_144 + 1);
+        Game_DataSymbolLoad(acStack_100,string_s_d_0053f73c,font);
+        if (*(int32_t *)(get + 200) == 0) {
+          if (*(int32_t *)(get + 0xc4) == 0) {
+            font = Resource_Load(string_INCOMPLETE_0053f718,0);
           }
           else {
-            uVal7 = Resource_Load(string_COMPLETE_0053f724,0);
+            font = Resource_Load(string_COMPLETE_0053f724,0);
           }
         }
         else {
-          uVal7 = Resource_Load(string_FAILED_0053f734,0);
+          font = Resource_Load(string_FAILED_0053f734,0);
         }
-        Game_DataSymbolLoad(acStack_140,&globalData_0053f730,uVal7);
-        uVal9 = 0xffffffff;
-        cPtr11 = acStack_140;
+        Game_DataSymbolLoad(acStack_140,&globalData_0053f730,font);
+        uintValue9 = 0xffffffff;
+        charPtr11 = acStack_140;
         do {
-          cPtr14 = cPtr11;
-          if (uVal9 == 0) break;
-          uVal9 = uVal9 - 1;
-          cPtr14 = cPtr11 + 1;
-          cVal1 = *cPtr11;
-          cPtr11 = cPtr14;
-        } while (cVal1 != '\0');
-        uVal9 = ~uVal9;
-        iVal3 = -1;
-        cPtr11 = acStack_100;
+          charPtr14 = charPtr11;
+          if (uintValue9 == 0) break;
+          uintValue9 = uintValue9 - 1;
+          charPtr14 = charPtr11 + 1;
+          charValue1 = *charPtr11;
+          charPtr11 = charPtr14;
+        } while (charValue1 != '\0');
+        uintValue9 = ~uintValue9;
+        mode = -1;
+        charPtr11 = acStack_100;
         do {
-          cPtr13 = cPtr11;
-          if (iVal3 == 0) break;
-          iVal3 = iVal3 + -1;
-          cPtr13 = cPtr11 + 1;
-          cVal1 = *cPtr11;
-          cPtr11 = cPtr13;
-        } while (cVal1 != '\0');
-        cPtr11 = cPtr14 + -uVal9;
-        cPtr14 = cPtr13 + -1;
-        for (uVal10 = uVal9 >> 2; uVal10 != 0; uVal10 = uVal10 - 1) {
-          *(uint32_t *)cPtr14 = *(uint32_t *)cPtr11;
-          cPtr11 = cPtr11 + 4;
-          cPtr14 = cPtr14 + 4;
+          charPtr13 = charPtr11;
+          if (mode == 0) break;
+          mode = mode + -1;
+          charPtr13 = charPtr11 + 1;
+          charValue1 = *charPtr11;
+          charPtr11 = charPtr13;
+        } while (charValue1 != '\0');
+        charPtr11 = charPtr14 + -uintValue9;
+        charPtr14 = charPtr13 + -1;
+        for (uintValue10 = uintValue9 >> 2; uintValue10 != 0; uintValue10 = uintValue10 - 1) {
+          *(uint32_t *)charPtr14 = *(uint32_t *)charPtr11;
+          charPtr11 = charPtr11 + 4;
+          charPtr14 = charPtr14 + 4;
         }
-        for (uVal9 = uVal9 & 3; uVal9 != 0; uVal9 = uVal9 - 1) {
-          *cPtr14 = *cPtr11;
-          cPtr11 = cPtr11 + 1;
-          cPtr14 = cPtr14 + 1;
+        for (uintValue9 = uintValue9 & 3; uintValue9 != 0; uintValue9 = uintValue9 - 1) {
+          *charPtr14 = *charPtr11;
+          charPtr11 = charPtr11 + 1;
+          charPtr14 = charPtr14 + 1;
         }
-        uVal7 = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font3_fnt_0053b55c,2);
-        iVal3 = iVal4;
-        uVal7 = Computer_DrawWrapped(iVal4,stackI_14c,0x44029eb8,400,0x78,acStack_100,uVal7);
-        iVal5 = Resource_Find(cPtr6);
-        if (iVal5 == 0) {
-          Game_DataSymbolLoad(acStack_100,string_RM_s_00539ac8,cPtr6);
-          cPtr6 = acStack_100;
+        font = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font3_fnt_0053b55c,2);
+        mode = mode2;
+        font = Computer_DrawWrapped(mode2,stackInt_14c,0x44029eb8,400,0x78,acStack_100,font);
+        mapEnabled = Resource_Find(get);
+        if (mapEnabled == 0) {
+          Game_DataSymbolLoad(acStack_100,string_RM_s_00539ac8,get);
+          get = acStack_100;
         }
         else {
-          cPtr6 = (char *)Resource_Load(cPtr6,0);
+          get = (char *)Resource_Load(get,0);
         }
-        uVal8 = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font4_fnt_0053b550,1);
-        stackI_14c = Computer_DrawWrapped(iVal4,uVal7,0x44029eb8,400,0x78,cPtr6,uVal8);
-        stackI_14c = stackI_14c + 8;
+        font2 = MenuManager_FindFont(*(uint32_t *)(globalData_00bc2360 + 0x120),string_font4_fnt_0053b550,1);
+        stackInt_14c = Computer_DrawWrapped(mode2,font,0x44029eb8,400,0x78,get,font2);
+        stackInt_14c = stackInt_14c + 8;
       }
     }
-    stackI_144 = stackI_144 + 1;
-    stackUPtr_150 = stackUPtr_150 + 1;
-    if (5 < stackI_144) {
+    stackInt_144 = stackInt_144 + 1;
+    stackUintPtr_150 = stackUintPtr_150 + 1;
+    if (5 < stackInt_144) {
       Mem_PopMode();
-      uPtr12 = *(uint32_t **)(arg1 + 8);
-      if ((*uPtr12 != 0) && (uPtr12 != (uint32_t *)0x0)) {
+      uintPtr12 = *(uint32_t **)(object + 8);
+      if ((*uintPtr12 != 0) && (uintPtr12 != (uint32_t *)0x0)) {
         do {
-          ptrVal2 = (int32_t *)*uPtr12;
+          ptrVal2 = (int32_t *)*uintPtr12;
           if (ptrVal2 == (int32_t *)0x0) {
-            uVal9 = 0;
+            uintValue9 = 0;
           }
           else {
-            uVal9 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
+            uintValue9 = -(uint32_t)(*ptrVal2 != 0) & (uint32_t)ptrVal2;
           }
-          (&globalData_00afa6e0)[globalData_00afa7e0] = uVal9;
+          (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue9;
           globalData_00afa7e0 = globalData_00afa7e0 + 1;
-          iVal3 = Screen_GetDrawEvent();
-          if ((CodePointer *)(&globalData_00a96ae0)[iVal3 * 0x180 + (uint32_t)(uint16_t)uPtr12[7]] != (CodePointer *)0x0) {
-            (*(CodePointer *)(&globalData_00a96ae0)[iVal3 * 0x180 + (uint32_t)(uint16_t)uPtr12[7]])(uPtr12);
+          mode = Screen_GetDrawEvent();
+          if ((CodePointer *)(&globalData_00a96ae0)[mode * 0x180 + (uint32_t)(uint16_t)uintPtr12[7]] != (CodePointer *)0x0) {
+            (*(CodePointer *)(&globalData_00a96ae0)[mode * 0x180 + (uint32_t)(uint16_t)uintPtr12[7]])(uintPtr12);
           }
           globalData_00afa7e0 = globalData_00afa7e0 + -1;
-          uPtr12 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-        } while (uPtr12 != (uint32_t *)0x0);
+          uintPtr12 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+        } while (uintPtr12 != (uint32_t *)0x0);
       }
-      return;
+      return 0;
     }
   } while( true );
 }

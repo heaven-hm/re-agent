@@ -3,7 +3,7 @@
  *
  * Name      : GuardTemplate_Spawn
  * Module    : ai
- * Signature : uint32_t GuardTemplate_Spawn(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t GuardTemplate_Spawn(int32_t task, int32_t parent)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,44 +15,44 @@
  */
 #include "ai.h"
 
-uint32_t GuardTemplate_Spawn(int32_t arg1, int32_t arg2)
+uint32_t GuardTemplate_Spawn(int32_t task, int32_t parent)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
-  int32_t iVal4;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
+  int32_t intValue4;
   int32_t * ptrVal5;
-  uint32_t uVal6;
-  int32_t iVal7;
-  int32_t iVal8;
+  uint32_t uintValue6;
+  int32_t intValue7;
+  int32_t intValue8;
 
-  iVal4 = Task_New(arg2,*(uint16_t *)(arg1 + 0x1c),0);
-  if (0 < *(int32_t *)(arg1 + 0x20)) {
-    Level_SetTaskId(*(int32_t *)(arg1 + 0x20),iVal4);
+  intValue4 = Task_New(parent,*(uint16_t *)(task + 0x1c),0);
+  if (0 < *(int32_t *)(task + 0x20)) {
+    Level_SetTaskId(*(int32_t *)(task + 0x20),intValue4);
   }
-  ptrVal5 = *(int32_t **)(arg1 + 0x24);
-  iVal8 = 0;
+  ptrVal5 = *(int32_t **)(task + 0x24);
+  intValue8 = 0;
   if (0 < *ptrVal5) {
-    iVal7 = 0;
+    intValue7 = 0;
     do {
-      iVal1 = ptrVal5[2];
-      arg2 = *(int32_t *)(iVal1 + iVal7) + iVal4;
-      uVal6 = ParamOp_Copy(&arg2);
-      ParamType_Call(*(uint32_t *)(*(int32_t *)(arg1 + 0x28) + iVal8 * 4),
-                     ((int32_t *)(iVal1 + iVal7))[1],uVal6);
-      ptrVal5 = *(int32_t **)(arg1 + 0x24);
-      iVal8 = iVal8 + 1;
-      iVal7 = iVal7 + 0x10;
-    } while (iVal8 < *ptrVal5);
+      intValue1 = ptrVal5[2];
+      parent = *(int32_t *)(intValue1 + intValue7) + intValue4;
+      uintValue6 = ParamOp_Copy(&parent);
+      ParamType_Call(*(uint32_t *)(*(int32_t *)(task + 0x28) + intValue8 * 4),
+                     ((int32_t *)(intValue1 + intValue7))[1],uintValue6);
+      ptrVal5 = *(int32_t **)(task + 0x24);
+      intValue8 = intValue8 + 1;
+      intValue7 = intValue7 + 0x10;
+    } while (intValue8 < *ptrVal5);
   }
-  iVal8 = List_Count((uint32_t *)(arg1 + 8));
-  if (iVal8 != 0) {
-    uPtr2 = *(uint32_t **)(arg1 + 8);
-    for (uPtr3 = (uint32_t *)*uPtr2; uPtr3 != (uint32_t *)0x0; uPtr3 = (uint32_t *)*uPtr3
+  intValue8 = List_Count((uint32_t *)(task + 8));
+  if (intValue8 != 0) {
+    uintPtr2 = *(uint32_t **)(task + 8);
+    for (uintPtr3 = (uint32_t *)*uintPtr2; uintPtr3 != (uint32_t *)0x0; uintPtr3 = (uint32_t *)*uintPtr3
         ) {
-      ((uint32_t (*)())GuardTemplate_Spawn)(uPtr2,iVal4);
-      uPtr2 = uPtr3;
+      ((uint32_t (*)())GuardTemplate_Spawn)(uintPtr2,intValue4);
+      uintPtr2 = uintPtr3;
     }
   }
-  return;
+  return 0;
 }

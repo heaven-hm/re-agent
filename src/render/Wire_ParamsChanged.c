@@ -3,7 +3,7 @@
  *
  * Name      : Wire_ParamsChanged
  * Module    : render
- * Signature : uint32_t Wire_ParamsChanged(int32_t arg1)
+ * Signature : uint32_t Wire_ParamsChanged(int32_t weight)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,66 +15,66 @@
  */
 #include "render.h"
 
-uint32_t Wire_ParamsChanged(int32_t arg1)
+uint32_t Wire_ParamsChanged(int32_t weight)
 {
-  float fVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
-  long double fVal6;
-  float stackF_64;
-  float stackF_60;
-  float stackF_5c;
-  double stackD_58;
-  double stackD_50;
-  double stackD_48;
-  double stackD_40;
-  double stackD_38;
-  double stackD_30;
-  uint32_t stackArr_28 [10];
+  float floatValue1;
+  uint32_t find;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
+  long double radius;
+  float stackFloat_64;
+  float stackFloat_60;
+  float stackFloat_5c;
+  double stackDouble_58;
+  double stackDouble_50;
+  double stackDouble_48;
+  double stackDouble_40;
+  double stackDouble_38;
+  double stackDouble_30;
+  uint32_t stackBytes_28 [10];
 
-  stackD_58 = *(double *)(arg1 + 0x108) - *(double *)(arg1 + 0xf0);
-  stackD_50 = *(double *)(arg1 + 0x110) - *(double *)(arg1 + 0xf8);
-  stackD_48 = *(double *)(arg1 + 0x118) - *(double *)(arg1 + 0x100);
-  fVal6 = (long double)Vec3d_Length(&stackD_58);
-  Vec3d_Normalize(&stackD_58);
-  stackF_64 = (float)stackD_58;
-  stackF_60 = (float)stackD_50;
-  stackF_5c = (float)stackD_48;
-  Matrix_SetYAxis(stackArr_28,&stackF_64);
-  uPtr4 = stackArr_28;
-  uPtr5 = (uint32_t *)(arg1 + 0x70);
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr5 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr5 = uPtr5 + 1;
+  stackDouble_58 = *(double *)(weight + 0x108) - *(double *)(weight + 0xf0);
+  stackDouble_50 = *(double *)(weight + 0x110) - *(double *)(weight + 0xf8);
+  stackDouble_48 = *(double *)(weight + 0x118) - *(double *)(weight + 0x100);
+  radius = (long double)Vec3d_Length(&stackDouble_58);
+  Vec3d_Normalize(&stackDouble_58);
+  stackFloat_64 = (float)stackDouble_58;
+  stackFloat_60 = (float)stackDouble_50;
+  stackFloat_5c = (float)stackDouble_48;
+  Matrix_SetYAxis(stackBytes_28,&stackFloat_64);
+  uintPtr4 = stackBytes_28;
+  uintPtr5 = (uint32_t *)(weight + 0x70);
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr5 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr5 = uintPtr5 + 1;
   }
-  *(float *)(arg1 + 0x9c) = (float)((long double)(double)fVal6 * (long double)0.000244140625);
-  uVal2 = VirModel_Find(arg1 + 0x120);
-  RigidDynCubeObj_SetModel(arg1,uVal2);
-  stackD_40 = (*(double *)(arg1 + 0x108) + *(double *)(arg1 + 0xf0)) * 0.5;
-  stackD_38 = (*(double *)(arg1 + 0xf8) + *(double *)(arg1 + 0x110)) * 0.5;
-  stackD_30 = (*(double *)(arg1 + 0x100) + *(double *)(arg1 + 0x118)) * 0.5;
-  if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-    fVal1 = *(float *)(arg1 + 0xa0);
+  *(float *)(weight + 0x9c) = (float)((long double)(double)radius * (long double)0.000244140625);
+  find = VirModel_Find(weight + 0x120);
+  RigidDynCubeObj_SetModel(weight,find);
+  stackDouble_40 = (*(double *)(weight + 0x108) + *(double *)(weight + 0xf0)) * 0.5;
+  stackDouble_38 = (*(double *)(weight + 0xf8) + *(double *)(weight + 0x110)) * 0.5;
+  stackDouble_30 = (*(double *)(weight + 0x100) + *(double *)(weight + 0x118)) * 0.5;
+  if (*(float *)(weight + 0x9c) <= *(float *)(weight + 0xa0)) {
+    floatValue1 = *(float *)(weight + 0xa0);
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x9c);
+    floatValue1 = *(float *)(weight + 0x9c);
   }
-  if (*(float *)(arg1 + 0x98) <= fVal1) {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(float *)(weight + 0x98) <= floatValue1) {
+    if (*(float *)(weight + 0x9c) <= *(float *)(weight + 0xa0)) {
+      floatValue1 = *(float *)(weight + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(weight + 0x9c);
     }
   }
   else {
-    fVal1 = *(float *)(arg1 + 0x98);
+    floatValue1 = *(float *)(weight + 0x98);
   }
-  fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
+  radius = (long double)VirModel_GetRadius(*(uint32_t *)(weight + 0x6c));
   DynCube_Move
-            (*(uint32_t *)(arg1 + 0x68),arg1,&stackD_40,(float)(fVal6 * (long double)fVal1));
-  return;
+            (*(uint32_t *)(weight + 0x68),weight,&stackDouble_40,(float)(radius * (long double)floatValue1));
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanView_New
  * Module    : human
- * Signature : uint32_t HumanView_New(uint32_t arg1)
+ * Signature : uint32_t HumanView_New(uint32_t parent)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "human.h"
 
-uint32_t HumanView_New(uint32_t arg1)
+uint32_t HumanView_New(uint32_t parent)
 {
-  char cVal1;
+  char mode;
   uint16_t extraOutVar;
-  uint32_t uVal2;
+  uint32_t uintValue2;
   uint16_t extraOutVar00;
 
-  cVal1 = Mem_GetMode();
-  if (cVal1 == '\0') {
+  mode = Mem_GetMode();
+  if (mode == '\0') {
     Mem_SetDefaultMode();
-    uVal2 = Task_New(arg1,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),0);
+    uintValue2 = Task_New(parent,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),0);
     Mem_ClearMode();
-    return uVal2;
+    return uintValue2;
   }
-  uVal2 = Task_New(arg1,((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),0);
-  return uVal2;
+  uintValue2 = Task_New(parent,((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),0);
+  return uintValue2;
 }

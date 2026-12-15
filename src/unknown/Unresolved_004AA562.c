@@ -21,5 +21,5 @@ uint32_t Unresolved_004AA562(void)
     Unresolved_004AA19E(0xfffffffd);
     globalData_00c32548 = 1;
   }
-  return;
+  return 0;
 }

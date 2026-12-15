@@ -19,8 +19,8 @@ uint32_t Stream_Close(void)
 {
   if (globalData_005ca194 != 0) {
     File_Close(globalData_005ca194);
-    (**(CodePointer **)(*globalData_005ca190 + 0x48))(globalData_005ca190);
-    (**(CodePointer **)(*globalData_005ca190 + 8))(globalData_005ca190);
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca190)) + 0x48))(globalData_005ca190);
+    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca190)) + 8))(globalData_005ca190);
   }
-  return;
+  return 0;
 }

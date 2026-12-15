@@ -19,5 +19,5 @@ uint32_t GlowTask_Shutdown(void)
 {
   TaskType_Free(globalData_0054da50);
   globalData_0054da50 = 0x181;
-  return;
+  return 0;
 }

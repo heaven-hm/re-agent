@@ -3,7 +3,7 @@
  *
  * Name      : Dynamic_Create
  * Module    : misc
- * Signature : uint32_t Dynamic_Create(uint32_t arg1)
+ * Signature : uint32_t Dynamic_Create(uint32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "misc.h"
 
-uint32_t Dynamic_Create(uint32_t arg1)
+uint32_t Dynamic_Create(uint32_t task)
 {
-  globalData_00a758ac = arg1;
-  return;
+  globalData_00a758ac = task;
+  return 0;
 }

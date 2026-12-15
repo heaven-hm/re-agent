@@ -23,5 +23,5 @@ uint32_t SplineObj_Close(void)
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))));
   QTaskList_Free(globalData_00a7a61c);
   QTaskList_Free(globalData_00a7a508);
-  return;
+  return 0;
 }

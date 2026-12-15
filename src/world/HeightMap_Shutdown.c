@@ -21,5 +21,5 @@ uint32_t HeightMap_Shutdown(void)
 
   QTaskList_Free(globalData_00a7b244);
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7b248) & 0xFFFFULL))));
-  return;
+  return 0;
 }

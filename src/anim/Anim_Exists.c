@@ -3,7 +3,7 @@
  *
  * Name      : Anim_Exists
  * Module    : anim
- * Signature : bool Anim_Exists(int32_t *arg1, int32_t arg2, int32_t arg3)
+ * Signature : bool Anim_Exists(int32_t * object, int32_t bone, int32_t itemId)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,14 +15,14 @@
  */
 #include "anim.h"
 
-bool Anim_Exists(int32_t *arg1, int32_t arg2, int32_t arg3)
+bool Anim_Exists(int32_t * object, int32_t bone, int32_t itemId)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  if ((((arg1 != (int32_t *)0x0) && (iVal1 = *arg1, arg1[2] != 0)) && (-1 < arg2)) &&
-     (arg2 < (int32_t)(&globalData_00a542f0)[iVal1 * 3])) {
-    if (((&globalData_00a53914)[iVal1 * 10] != 0) && (arg3 < (int32_t)(&globalData_00a53914)[iVal1 * 10])) {
-      return *(int32_t *)((&globalData_00a538f4)[iVal1 * 10] + arg3 * 4) != 0;
+  if ((((object != (int32_t *)0x0) && (intValue1 = *object, object[2] != 0)) && (-1 < bone)) &&
+     (bone < (int32_t)(&globalData_00a542f0)[intValue1 * 3])) {
+    if (((&globalData_00a53914)[intValue1 * 10] != 0) && (itemId < (int32_t)(&globalData_00a53914)[intValue1 * 10])) {
+      return *(int32_t *)((&globalData_00a538f4)[intValue1 * 10] + itemId * 4) != 0;
     }
   }
   return false;

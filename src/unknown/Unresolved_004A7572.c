@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A7572
  * Module    : unknown
- * Signature : uint32_t Unresolved_004A7572(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t Unresolved_004A7572(uint32_t param1, uint32_t param2, uint32_t param3)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "unknown.h"
 
-uint32_t Unresolved_004A7572(uint32_t arg1, uint32_t arg2, uint32_t arg3)
+uint32_t Unresolved_004A7572(uint32_t param1, uint32_t param2, uint32_t param3)
 {
   globalData_009361c4 = 1;
-  Unresolved_004A73D2(arg1,arg2,arg3);
+  Unresolved_004A73D2(param1,param2,param3);
   globalData_009361c4 = 0;
-  return;
+  return 0;
 }

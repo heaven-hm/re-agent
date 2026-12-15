@@ -3,7 +3,7 @@
  *
  * Name      : Car_Explode
  * Module    : vehicle
- * Signature : uint32_t Car_Explode(int32_t arg1)
+ * Signature : uint32_t Car_Explode(int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,8 @@
  */
 #include "vehicle.h"
 
-uint32_t Car_Explode(int32_t arg1)
+uint32_t Car_Explode(int32_t count)
 {
-  *(uint8_t *)(arg1 + 0x91c) = 1;
-  return;
+  *((uint8_t *)igi_ptr((uintptr_t)((count + 0x91c)))) = 1;
+  return 0;
 }

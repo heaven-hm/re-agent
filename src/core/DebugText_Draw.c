@@ -24,8 +24,8 @@ uint32_t DebugText_Draw(void)
     DebugText_DrawText();
   }
   if (globalData_005488d8 == '\0') {
-    return;
+    return 0;
   }
   Debug_Log();
-  return;
+  return 0;
 }

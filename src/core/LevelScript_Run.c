@@ -3,7 +3,7 @@
  *
  * Name      : LevelScript_Run
  * Module    : core
- * Signature : uint32_t LevelScript_Run(int32_t arg1)
+ * Signature : uint32_t LevelScript_Run(int32_t list)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,53 +15,53 @@
  */
 #include "core.h"
 
-uint32_t LevelScript_Run(int32_t arg1)
+uint32_t LevelScript_Run(int32_t list)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  uint32_t * uPtr4;
-  uint32_t stackU_8;
-  char stackC_4;
+  int32_t intValue2;
+  uint32_t changedEvent;
+  uint32_t * uintPtr4;
+  uint32_t stackUint_8;
+  char stackChar_4;
 
-  if (*(int32_t *)(arg1 + 0x24) == 0) {
-    uPtr4 = *(uint32_t **)(arg1 + 8);
-    *(uint32_t *)(arg1 + 0x24) = -(uint32_t)(*uPtr4 != 0) & (uint32_t)uPtr4;
-    if ((*uPtr4 != 0) && (uPtr4 != (uint32_t *)0x0)) {
+  if (*(int32_t *)(list + 0x24) == 0) {
+    uintPtr4 = *(uint32_t **)(list + 8);
+    *(uint32_t *)(list + 0x24) = -(uint32_t)(*uintPtr4 != 0) & (uint32_t)uintPtr4;
+    if ((*uintPtr4 != 0) && (uintPtr4 != (uint32_t *)0x0)) {
       do {
-        ptrVal1 = (int32_t *)*uPtr4;
+        ptrVal1 = (int32_t *)*uintPtr4;
         if (ptrVal1 == (int32_t *)0x0) {
-          uVal3 = 0;
+          changedEvent = 0;
         }
         else {
-          uVal3 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+          changedEvent = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
         }
-        (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
+        (&globalData_00afa6e0)[globalData_00afa7e0] = changedEvent;
         globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        uVal3 = Param_GetChangedEvent();
-        if ((CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr4[7]] != (CodePointer *)0x0
+        changedEvent = Param_GetChangedEvent();
+        if ((CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr4[7]] != (CodePointer *)0x0
            ) {
-          (*(CodePointer *)(&globalData_00a96ae0)[(uVal3 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr4[7]])(uPtr4,0);
+          (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr4[7]])(uintPtr4,0);
         }
         globalData_00afa7e0 = globalData_00afa7e0 + -1;
-        uPtr4 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-      } while (uPtr4 != (uint32_t *)0x0);
+        uintPtr4 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+      } while (uintPtr4 != (uint32_t *)0x0);
     }
   }
   while( true ) {
-    iVal2 = *(int32_t *)(arg1 + 0x24);
-    stackU_8 = *(uint32_t *)(arg1 + 0x20);
-    stackC_4 = '\0';
-    if ((iVal2 == 0) ||
-       ((*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(iVal2 + 0x1c) + (uint32_t)globalData_0054f6f2 * 0x180])
-                  (iVal2,&stackU_8), stackC_4 == '\0')) break;
-    ptrVal1 = (int32_t *)**(uint32_t **)(arg1 + 0x24);
+    intValue2 = *(int32_t *)(list + 0x24);
+    stackUint_8 = *(uint32_t *)(list + 0x20);
+    stackChar_4 = '\0';
+    if ((intValue2 == 0) ||
+       ((*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*(uint16_t *)(intValue2 + 0x1c) + (uint32_t)globalData_0054f6f2 * 0x180])
+                  (intValue2,&stackUint_8), stackChar_4 == '\0')) break;
+    ptrVal1 = (int32_t *)**(uint32_t **)(list + 0x24);
     if (ptrVal1 == (int32_t *)0x0) {
-      *(uint32_t *)(arg1 + 0x24) = 0;
+      *(uint32_t *)(list + 0x24) = 0;
     }
     else {
-      *(uint32_t *)(arg1 + 0x24) = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+      *(uint32_t *)(list + 0x24) = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
     }
   }
-  return;
+  return 0;
 }

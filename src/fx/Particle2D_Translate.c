@@ -3,7 +3,7 @@
  *
  * Name      : Particle2D_Translate
  * Module    : fx
- * Signature : uint32_t Particle2D_Translate(int32_t arg1, double *arg2)
+ * Signature : uint32_t Particle2D_Translate(int32_t particleSystem, double * delta)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,20 +15,20 @@
  */
 #include "fx.h"
 
-uint32_t Particle2D_Translate(int32_t arg1, double *arg2)
+uint32_t Particle2D_Translate(int32_t particleSystem, double * delta)
 {
-  double * dPtr1;
-  int32_t iVal2;
+  double * doublePtr1;
+  int32_t intValue2;
 
-  iVal2 = 0;
-  if (0 < *(int32_t *)(arg1 + 0xf0)) {
+  intValue2 = 0;
+  if (0 < *(int32_t *)(particleSystem + 0xf0)) {
     do {
-      iVal2 = iVal2 + 1;
-      dPtr1 = *(double **)(*(int32_t *)(arg1 + 0x6c) + -4 + iVal2 * 4);
-      *dPtr1 = *dPtr1 + *arg2;
-      dPtr1[1] = arg2[1] + dPtr1[1];
-      dPtr1[2] = dPtr1[2] + arg2[2];
-    } while (iVal2 < *(int32_t *)(arg1 + 0xf0));
+      intValue2 = intValue2 + 1;
+      doublePtr1 = *(double **)(*(int32_t *)(particleSystem + 0x6c) + -4 + intValue2 * 4);
+      *doublePtr1 = *doublePtr1 + *delta;
+      doublePtr1[1] = delta[1] + doublePtr1[1];
+      doublePtr1[2] = doublePtr1[2] + delta[2];
+    } while (intValue2 < *(int32_t *)(particleSystem + 0xf0));
   }
-  return;
+  return 0;
 }

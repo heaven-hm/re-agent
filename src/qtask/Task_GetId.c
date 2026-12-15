@@ -3,7 +3,7 @@
  *
  * Name      : Task_GetId
  * Module    : qtask
- * Signature : int32_t Task_GetId(int32_t arg1)
+ * Signature : int32_t Task_GetId(int32_t task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,19 +15,19 @@
  */
 #include "qtask.h"
 
-int32_t Task_GetId(int32_t arg1)
+int32_t Task_GetId(int32_t task)
 {
-  int32_t iVal1;
+  int32_t intValue1;
   int32_t * ptrVal2;
 
-  iVal1 = 0;
+  intValue1 = 0;
   ptrVal2 = &globalData_00a71890;
-  while (((int32_t *)*ptrVal2 == (int32_t *)0x0 || (*(int32_t *)*ptrVal2 != arg1))) {
+  while ((((int32_t *)igi_ptr((uintptr_t)(*ptrVal2))) == (int32_t *)0x0 || (*((int32_t *)igi_ptr((uintptr_t)(*ptrVal2))) != task))) {
     ptrVal2 = ptrVal2 + 1;
-    iVal1 = iVal1 + 1;
+    intValue1 = intValue1 + 1;
     if (0xa7588f < (int32_t)ptrVal2) {
       return -1;
     }
   }
-  return iVal1;
+  return intValue1;
 }

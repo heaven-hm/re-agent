@@ -3,7 +3,7 @@
  *
  * Name      : Human_GetHitZone
  * Module    : human
- * Signature : int32_t Human_GetHitZone(int32_t arg1, int32_t *arg2)
+ * Signature : int32_t Human_GetHitZone(int32_t human, int32_t * hit)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,73 +15,73 @@
  */
 #include "human.h"
 
-int32_t Human_GetHitZone(int32_t arg1, int32_t *arg2)
+int32_t Human_GetHitZone(int32_t human, int32_t * hit)
 {
-  int32_t iVal1;
-  float fVal2;
-  float fVal3;
-  float fVal4;
-  float fVal5;
-  int32_t iVal6;
-  long double fVal7;
-  uint64_t local_30;
-  double local_28;
-  double local_20;
-  double local_18;
-  double local_10;
-  double local_8;
+  int32_t intValue1;
+  float floatValue2;
+  float floatValue3;
+  float floatValue4;
+  float floatValue5;
+  int32_t intValue6;
+  long double floatValue7;
+  uint64_t localVar_30;
+  double localVar_28;
+  double localVar_20;
+  double localVar_18;
+  double localVar_10;
+  double localVar_8;
 
-  fVal3 = -(float)arg2[3];
-  local_28 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(local_28), 4)) << 32) | ((uint64_t)(arg2[4]) & 0xFFFFFFFFULL)));
-  fVal2 = -(float)arg2[4];
-  fVal5 = -(float)arg2[2] * *(float *)(arg1 + 0x78) +
-          fVal3 * *(float *)(arg1 + 0x84) + fVal2 * *(float *)(arg1 + 0x90);
-  local_30 = (double)((uint64_t)(((uint64_t)(arg2[3]) << 32) | ((uint64_t)(fVal5) & 0xFFFFFFFFULL)));
-  fVal2 = -(float)arg2[2] * *(float *)(arg1 + 0x7c) +
-          fVal3 * *(float *)(arg1 + 0x88) + fVal2 * *(float *)(arg1 + 0x94);
-  if (*(int32_t *)(*arg2 + 0x44) < 0x1e) {
-    iVal6 = *(int32_t *)(&globalData_005412a4 + *(int32_t *)(*arg2 + 0x44) * 4);
-    if (iVal6 != 0xc) goto label_00489d6d;
+  floatValue3 = -(float)hit[3];
+  localVar_28 = (double)((uint64_t)(((uint64_t)(igi_subpiece32((const void *)&(localVar_28), 4)) << 32) | ((uint64_t)(hit[4]) & 0xFFFFFFFFULL)));
+  floatValue2 = -(float)hit[4];
+  floatValue5 = -(float)hit[2] * *(float *)(human + 0x78) +
+          floatValue3 * *(float *)(human + 0x84) + floatValue2 * *(float *)(human + 0x90);
+  localVar_30 = (double)((uint64_t)(((uint64_t)(hit[3]) << 32) | ((uint64_t)(floatValue5) & 0xFFFFFFFFULL)));
+  floatValue2 = -(float)hit[2] * *(float *)(human + 0x7c) +
+          floatValue3 * *(float *)(human + 0x88) + floatValue2 * *(float *)(human + 0x94);
+  if (*(int32_t *)(*hit + 0x44) < 0x1e) {
+    intValue6 = *(int32_t *)(&globalData_005412a4 + *(int32_t *)(*hit + 0x44) * 4);
+    if (intValue6 != 0xc) goto label_00489d6d;
   }
   else {
-    iVal6 = 0xc;
+    intValue6 = 0xc;
   }
-  if (fVal2 <= 0.0) {
-    fVal3 = fVal2;
-    if (fVal2 < 0.0) {
-      fVal3 = -fVal2;
+  if (floatValue2 <= 0.0) {
+    floatValue3 = floatValue2;
+    if (floatValue2 < 0.0) {
+      floatValue3 = -floatValue2;
     }
-    fVal4 = fVal5;
-    if (fVal5 < 0.0) {
-      fVal4 = -fVal5;
+    floatValue4 = floatValue5;
+    if (floatValue5 < 0.0) {
+      floatValue4 = -floatValue5;
     }
-    if (fVal4 < fVal3) {
-      iVal6 = 0xe;
+    if (floatValue4 < floatValue3) {
+      intValue6 = 0xe;
     }
   }
-  if (fVal2 < 0.0) {
-    return iVal6;
+  if (floatValue2 < 0.0) {
+    return intValue6;
   }
-  if (fVal5 < 0.0) {
-    fVal5 = -fVal5;
+  if (floatValue5 < 0.0) {
+    floatValue5 = -floatValue5;
   }
-  if (fVal5 < fVal2) {
-    iVal6 = 0xd;
+  if (floatValue5 < floatValue2) {
+    intValue6 = 0xd;
   }
 label_00489d6d:
-  if (0.0 <= fVal2) {
-    Model_GetBonePoint(&local_30,arg1,4,string_000_01_1_0054131c);
-    local_30 = local_30 + *(double *)(arg1 + 0x20);
-    iVal1 = *arg2;
-    local_28 = local_28 + *(double *)(arg1 + 0x28);
-    local_20 = local_20 + *(double *)(arg1 + 0x30);
-    local_18 = *(double *)(iVal1 + 8) - local_30;
-    local_10 = *(double *)(iVal1 + 0x10) - local_28;
-    local_8 = *(double *)(iVal1 + 0x18) - local_20;
-    fVal7 = (long double)Vec3d_Length(&local_18);
-    if (fVal7 < (long double)614.4) {
+  if (0.0 <= floatValue2) {
+    Model_GetBonePoint(&localVar_30,human,4,string_000_01_1_0054131c);
+    localVar_30 = localVar_30 + *(double *)(human + 0x20);
+    intValue1 = *hit;
+    localVar_28 = localVar_28 + *(double *)(human + 0x28);
+    localVar_20 = localVar_20 + *(double *)(human + 0x30);
+    localVar_18 = *(double *)(intValue1 + 8) - localVar_30;
+    localVar_10 = *(double *)(intValue1 + 0x10) - localVar_28;
+    localVar_8 = *(double *)(intValue1 + 0x18) - localVar_20;
+    floatValue7 = (long double)Vec3d_Length(&localVar_18);
+    if (floatValue7 < (long double)614.4) {
       return 0xf;
     }
   }
-  return iVal6;
+  return intValue6;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Wildcard_ToRegex
  * Module    : misc
- * Signature : uint32_t Wildcard_ToRegex(uint8_t *arg1, char *arg2)
+ * Signature : uint32_t Wildcard_ToRegex(uint8_t * out, char * wildcard)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,52 +15,52 @@
  */
 #include "misc.h"
 
-uint32_t Wildcard_ToRegex(uint8_t *arg1, char *arg2)
+uint32_t Wildcard_ToRegex(uint8_t * out, char * wildcard)
 {
-  char cVal1;
-  int32_t iVal2;
+  char charValue1;
+  int32_t intValue2;
 
-  iVal2 = 1;
-  *arg1 = 0x5e;
-  cVal1 = *arg2;
+  intValue2 = 1;
+  *out = 0x5e;
+  charValue1 = *wildcard;
   do {
-    if (cVal1 == '\0') {
-      arg1[iVal2] = 0x24;
-      arg1[iVal2 + 1] = 0;
-      return;
+    if (charValue1 == '\0') {
+      out[intValue2] = 0x24;
+      out[intValue2 + 1] = 0;
+      return 0;
     }
-    switch(*arg2) {
+    switch(*wildcard) {
     case '$':
     case '(':
     case ')':
     case '^':
-      arg1[iVal2] = 0x2f;
-      arg1[iVal2 + 1] = *arg2;
-      iVal2 = iVal2 + 2;
-      arg2 = arg2 + 1;
+      out[intValue2] = 0x2f;
+      out[intValue2 + 1] = *wildcard;
+      intValue2 = intValue2 + 2;
+      wildcard = wildcard + 1;
       goto label_004b0953;
     case '*':
-      arg1[iVal2] = 0x2e;
-      iVal2 = iVal2 + 1;
-      arg1[iVal2] = 0x2a;
+      out[intValue2] = 0x2e;
+      intValue2 = intValue2 + 1;
+      out[intValue2] = 0x2a;
       break;
     case '.':
-      arg1[iVal2] = 0x2f;
-      iVal2 = iVal2 + 1;
+      out[intValue2] = 0x2f;
+      intValue2 = intValue2 + 1;
     case '?':
-      arg1[iVal2] = 0x2e;
+      out[intValue2] = 0x2e;
       break;
     case '/':
     case '\\':
-      arg1[iVal2] = *arg2;
-      iVal2 = iVal2 + 1;
-      arg2 = arg2 + 1;
+      out[intValue2] = *wildcard;
+      intValue2 = intValue2 + 1;
+      wildcard = wildcard + 1;
     default:
-      arg1[iVal2] = *arg2;
+      out[intValue2] = *wildcard;
     }
-    iVal2 = iVal2 + 1;
+    intValue2 = intValue2 + 1;
 label_004b0953:
-    cVal1 = arg2[1];
-    arg2 = arg2 + 1;
+    charValue1 = wildcard[1];
+    wildcard = wildcard + 1;
   } while( true );
 }

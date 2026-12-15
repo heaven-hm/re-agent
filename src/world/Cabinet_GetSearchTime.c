@@ -3,7 +3,7 @@
  *
  * Name      : Cabinet_GetSearchTime
  * Module    : world
- * Signature : long double Cabinet_GetSearchTime(int32_t arg1)
+ * Signature : long double Cabinet_GetSearchTime(int32_t count)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "world.h"
 
-long double Cabinet_GetSearchTime(int32_t arg1)
+long double Cabinet_GetSearchTime(int32_t count)
 {
-  return (long double)*(float *)(arg1 + 300);
+  return (long double)*(float *)(count + 300);
 }

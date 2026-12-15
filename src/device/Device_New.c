@@ -17,10 +17,10 @@
 
 int32_t Device_New(void)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  iVal1 = globalData_0094396c;
-  *(int32_t *)(&globalData_00943704 + globalData_0094396c * 0x8c) = globalData_0094396c;
+  intValue1 = globalData_0094396c;
+  *((int32_t *)igi_ptr((uintptr_t)((&globalData_00943704 + globalData_0094396c * 0x8c)))) = globalData_0094396c;
   globalData_0094396c = globalData_0094396c + 1;
-  return iVal1;
+  return intValue1;
 }

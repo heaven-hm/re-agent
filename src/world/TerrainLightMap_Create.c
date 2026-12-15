@@ -3,7 +3,7 @@
  *
  * Name      : TerrainLightMap_Create
  * Module    : world
- * Signature : uint32_t TerrainLightMap_Create(int32_t arg1)
+ * Signature : uint32_t TerrainLightMap_Create(int32_t lightmap)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,56 +15,56 @@
  */
 #include "world.h"
 
-uint32_t TerrainLightMap_Create(int32_t arg1)
+uint32_t TerrainLightMap_Create(int32_t lightmap)
 {
-  int32_t iVal1;
-  uint32_t * uPtr2;
+  int32_t intValue1;
+  uint32_t * uintPtr2;
 
-  *(uint32_t *)(arg1 + 0x68) = globalData_00a44344;
-  *(uint32_t *)(arg1 + 0x70) = 0;
-  *(uint32_t *)(arg1 + 0x78) = 0;
-  *(uint32_t *)(arg1 + 0x80) = 0;
-  *(uint32_t *)(arg1 + 0x88) = 0;
-  *(uint32_t *)(arg1 + 0x90) = 0;
-  *(uint32_t *)(arg1 + 0x98) = 0;
-  *(uint32_t *)(arg1 + 0xa0) = 0;
-  *(uint32_t *)(arg1 + 0xa8) = 0;
-  *(uint32_t *)(arg1 + 0xb0) = 0;
-  *(uint32_t *)(arg1 + 0x74) = 0;
-  *(uint32_t *)(arg1 + 0x7c) = 0;
-  *(uint32_t *)(arg1 + 0x84) = 0;
-  *(uint32_t *)(arg1 + 0x8c) = 0;
-  *(uint32_t *)(arg1 + 0x94) = 0;
-  *(uint32_t *)(arg1 + 0x9c) = 0;
-  *(uint32_t *)(arg1 + 0xa4) = 0;
-  *(uint32_t *)(arg1 + 0xac) = 0;
-  *(uint32_t *)(arg1 + 0xb4) = 0;
-  uPtr2 = (uint32_t *)(arg1 + 0xe4);
-  for (iVal1 = 9; iVal1 != 0; iVal1 = iVal1 + -1) {
-    *uPtr2 = 0;
-    uPtr2 = uPtr2 + 1;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x68)))) = globalData_00a44344;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x70)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x78)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x80)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x88)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x90)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x98)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xa0)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xa8)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xb0)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x74)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x7c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x84)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x8c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x94)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x9c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xa4)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xac)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xb4)))) = 0;
+  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xe4))));
+  for (intValue1 = 9; intValue1 != 0; intValue1 = intValue1 + -1) {
+    *uintPtr2 = 0;
+    uintPtr2 = uintPtr2 + 1;
   }
-  *(uint8_t *)(arg1 + 0xc1) = 0;
-  *(uint8_t *)(arg1 + 0xc0) = 0;
-  *(uint8_t *)(arg1 + 0xc2) = 0;
-  *(uint8_t *)(arg1 + 200) = 0;
-  *(uint8_t *)(arg1 + 199) = 0;
-  *(uint32_t *)(arg1 + 0xd8) = 0;
-  *(uint32_t *)(arg1 + 0xdc) = 0xffffffff;
-  *(uint32_t *)(arg1 + 0xb8) = 10;
-  *(uint8_t *)(arg1 + 0xc5) = 0;
-  *(uint8_t *)(arg1 + 0xc4) = 0;
-  *(uint8_t *)(arg1 + 0xc6) = 0;
-  *(uint8_t *)(arg1 + 0xc3) = 0;
-  *(uint32_t *)(arg1 + 0xd0) = 0x40;
-  *(uint8_t *)(arg1 + 0xc9) = 0;
-  *(uint32_t *)(arg1 + 0x10c) = 0;
-  *(uint8_t *)(arg1 + 0xca) = 0;
-  *(uint8_t *)(arg1 + 0xcb) = 0;
-  *(uint8_t *)(arg1 + 0xcc) = 0;
-  *(uint8_t *)(arg1 + 0xcd) = 0;
-  *(uint32_t *)(arg1 + 0xd4) = 0x40;
-  *(uint32_t *)(arg1 + 0x108) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xc1)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xc0)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xc2)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 200)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 199)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xd8)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xdc)))) = 0xffffffff;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xb8)))) = 10;
+  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xc5)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xc4)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xc6)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xc3)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xd0)))) = 0x40;
+  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xc9)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x10c)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xca)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xcb)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xcc)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((lightmap + 0xcd)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xd4)))) = 0x40;
+  *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x108)))) = 0;
   Random_Seed(&globalData_00a76cd0,0x19111911);
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Human_IsDead
  * Module    : human
- * Signature : uint8_t Human_IsDead(int32_t arg1)
+ * Signature : uint8_t Human_IsDead(int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,7 +15,7 @@
  */
 #include "human.h"
 
-uint8_t Human_IsDead(int32_t arg1)
+uint8_t Human_IsDead(int32_t human)
 {
-  return *(uint8_t *)(arg1 + 0xcf5);
+  return *((uint8_t *)igi_ptr((uintptr_t)((human + 0xcf5))));
 }

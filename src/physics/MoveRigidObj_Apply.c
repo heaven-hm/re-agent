@@ -3,7 +3,7 @@
  *
  * Name      : MoveRigidObj_Apply
  * Module    : physics
- * Signature : uint32_t MoveRigidObj_Apply(int32_t arg1, int32_t arg2, int32_t arg3)
+ * Signature : uint32_t MoveRigidObj_Apply(int32_t task, int32_t object, int32_t force)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,65 +15,65 @@
  */
 #include "physics.h"
 
-uint32_t MoveRigidObj_Apply(int32_t arg1, int32_t arg2, int32_t arg3)
+uint32_t MoveRigidObj_Apply(int32_t task, int32_t object, int32_t force)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  float fVal3;
-  float fVal4;
-  uint32_t uVal5;
-  long double fVal6;
-  int32_t local_20;
-  double local_18;
-  double local_10;
-  double local_8;
+  int32_t entryOffset;
+  int32_t entryOffset2;
+  float floatValue3;
+  float floatValue4;
+  uint32_t uintValue5;
+  long double radius;
+  int32_t localVar_20;
+  double localVar_18;
+  double localVar_10;
+  double localVar_8;
 
-  if ((*(double *)(arg1 + 0x1a0) != *(double *)(arg1 + 0x1a8)) || (arg3 != '\0')) {
-    local_20 = (int32_t)(int64_t)ROUND(*(double *)(arg1 + 0x1a0));
-    uVal5 = local_20 + 1U & 0x80000001;
-    if ((int32_t)uVal5 < 0) {
-      uVal5 = (uVal5 - 1 | 0xfffffffe) + 1;
+  if ((*(double *)(task + 0x1a0) != *(double *)(task + 0x1a8)) || (force != '\0')) {
+    localVar_20 = (int32_t)(int64_t)ROUND(*(double *)(task + 0x1a0));
+    uintValue5 = localVar_20 + 1U & 0x80000001;
+    if ((int32_t)uintValue5 < 0) {
+      uintValue5 = (uintValue5 - 1 | 0xfffffffe) + 1;
     }
-    fVal4 = (float)*(double *)(arg1 + 0x1a0) - (float)local_20;
-    fVal3 = 1.0 - fVal4;
-    iVal1 = arg1 + local_20 * 0x18;
-    iVal2 = arg1 + uVal5 * 0x18;
-    local_18 = (double)(fVal4 * (float)*(double *)(arg1 + (uVal5 * 3 + 0x1e) * 8) +
-                       fVal3 * (float)*(double *)(arg1 + (local_20 * 3 + 0x1e) * 8));
-    local_10 = (double)(fVal3 * (float)*(double *)(iVal1 + 0xf8) +
-                       fVal4 * (float)*(double *)(iVal2 + 0xf8));
-    local_8 = (double)(fVal3 * (float)*(double *)(iVal1 + 0x100) +
-                      fVal4 * (float)*(double *)(iVal2 + 0x100));
+    floatValue4 = (float)*(double *)(task + 0x1a0) - (float)localVar_20;
+    floatValue3 = 1.0 - floatValue4;
+    entryOffset = task + localVar_20 * 0x18;
+    entryOffset2 = task + uintValue5 * 0x18;
+    localVar_18 = (double)(floatValue4 * (float)*(double *)(task + (uintValue5 * 3 + 0x1e) * 8) +
+                       floatValue3 * (float)*(double *)(task + (localVar_20 * 3 + 0x1e) * 8));
+    localVar_10 = (double)(floatValue3 * (float)*(double *)(entryOffset + 0xf8) +
+                       floatValue4 * (float)*(double *)(entryOffset2 + 0xf8));
+    localVar_8 = (double)(floatValue3 * (float)*(double *)(entryOffset + 0x100) +
+                      floatValue4 * (float)*(double *)(entryOffset2 + 0x100));
     Matrix_SetEuler
-              (arg2 + 0x70,
-               fVal4 * *(float *)(arg1 + 0x150 + uVal5 * 4) +
-               fVal3 * *(float *)(arg1 + 0x150 + local_20 * 4),
-               fVal4 * *(float *)(arg1 + 0x158 + uVal5 * 4) +
-               fVal3 * *(float *)(arg1 + 0x158 + local_20 * 4),
-               fVal4 * *(float *)(arg1 + 0x160 + uVal5 * 4) +
-               fVal3 * *(float *)(arg1 + 0x160 + local_20 * 4));
-    if (*(float *)(arg2 + 0x9c) <= *(float *)(arg2 + 0xa0)) {
-      fVal3 = *(float *)(arg2 + 0xa0);
+              (object + 0x70,
+               floatValue4 * *(float *)(task + 0x150 + uintValue5 * 4) +
+               floatValue3 * *(float *)(task + 0x150 + localVar_20 * 4),
+               floatValue4 * *(float *)(task + 0x158 + uintValue5 * 4) +
+               floatValue3 * *(float *)(task + 0x158 + localVar_20 * 4),
+               floatValue4 * *(float *)(task + 0x160 + uintValue5 * 4) +
+               floatValue3 * *(float *)(task + 0x160 + localVar_20 * 4));
+    if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
+      floatValue3 = *(float *)(object + 0xa0);
     }
     else {
-      fVal3 = *(float *)(arg2 + 0x9c);
+      floatValue3 = *(float *)(object + 0x9c);
     }
-    if (*(float *)(arg2 + 0x98) <= fVal3) {
-      if (*(float *)(arg2 + 0x9c) <= *(float *)(arg2 + 0xa0)) {
-        fVal3 = *(float *)(arg2 + 0xa0);
+    if (*(float *)(object + 0x98) <= floatValue3) {
+      if (*(float *)(object + 0x9c) <= *(float *)(object + 0xa0)) {
+        floatValue3 = *(float *)(object + 0xa0);
       }
       else {
-        fVal3 = *(float *)(arg2 + 0x9c);
+        floatValue3 = *(float *)(object + 0x9c);
       }
     }
     else {
-      fVal3 = *(float *)(arg2 + 0x98);
+      floatValue3 = *(float *)(object + 0x98);
     }
-    fVal6 = (long double)VirModel_GetRadius(*(uint32_t *)(arg2 + 0x6c));
+    radius = (long double)VirModel_GetRadius(*(uint32_t *)(object + 0x6c));
     DynCube_Move
-              (*(uint32_t *)(arg2 + 0x68),arg2,&local_18,(float)(fVal6 * (long double)fVal3));
-    *(uint32_t *)(arg1 + 0x1a8) = *(uint32_t *)(arg1 + 0x1a0);
-    *(uint32_t *)(arg1 + 0x1ac) = *(uint32_t *)(arg1 + 0x1a4);
+              (*(uint32_t *)(object + 0x68),object,&localVar_18,(float)(radius * (long double)floatValue3));
+    *(uint32_t *)(task + 0x1a8) = *(uint32_t *)(task + 0x1a0);
+    *(uint32_t *)(task + 0x1ac) = *(uint32_t *)(task + 0x1a4);
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : DefineGroup
  * Module    : script
- * Signature : uint32_t DefineGroup(int32_t *arg1, uint32_t arg2, uint32_t arg3)
+ * Signature : uint32_t DefineGroup(int32_t * out, uint32_t parent, uint32_t args)
  * Evidence  : CFG gate PASS, structural score 0.8, confidence 5/6
  * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,55 +15,55 @@
  */
 #include "script.h"
 
-uint32_t DefineGroup(int32_t *arg1, uint32_t arg2, uint32_t arg3)
+uint32_t DefineGroup(int32_t * out, uint32_t parent, uint32_t args)
 {
   uint16_t extraOutVar;
-  uint32_t uVal1;
-  int32_t iVal2;
-  int32_t iVal3;
+  uint32_t uintValue1;
+  int32_t arg;
+  int32_t intValue3;
   int32_t * ptrVal4;
-  int32_t stackI_84;
-  uint8_t * stackUPtr_80;
-  uint8_t stackU_7c;
+  int32_t stackInt_84;
+  uint8_t * stackUintPtr_80;
+  uint8_t stackUint_7c;
   int32_t aiStack_78 [2];
-  double stackD_70;
-  uint8_t * stackUPtr_68;
-  uint8_t stackArr_60 [32];
-  uint8_t stackU_40;
-  uint8_t stackArr_3e [62];
+  double stackDouble_70;
+  uint8_t * stackUintPtr_68;
+  uint8_t stackBytes_60 [32];
+  uint8_t stackUint_40;
+  uint8_t stackBytes_3e [62];
 
-  stackUPtr_80 = stackArr_60;
-  iVal3 = 1;
-  stackU_7c = 1;
-  stackI_84 = 1;
-  Script_GetArgString(arg3,0,stackArr_3e,0x20);
-  stackU_40 = 1;
-  uVal1 = Task_New(arg2,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054db4a) & 0xFFFFULL))),&stackUPtr_80);
-  Script_SetSymbolContext(string_DefineGroup_00548858,uVal1);
-  Script_SetSymbolContext(string_DefineSound_0054884c,uVal1);
-  Script_SetSymbolContext(string_DefineGraph_00548840,uVal1);
-  Script_SetSymbolContext(string_DefineTriggerOnce_0054882c,uVal1);
-  iVal2 = Script_HasArg(arg3,1);
-  if (iVal2 != 0) {
+  stackUintPtr_80 = stackBytes_60;
+  intValue3 = 1;
+  stackUint_7c = 1;
+  stackInt_84 = 1;
+  Script_GetArgString(args,0,stackBytes_3e,0x20);
+  stackUint_40 = 1;
+  uintValue1 = Task_New(parent,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054db4a) & 0xFFFFULL))),&stackUintPtr_80);
+  Script_SetSymbolContext(string_DefineGroup_00548858,uintValue1);
+  Script_SetSymbolContext(string_DefineSound_0054884c,uintValue1);
+  Script_SetSymbolContext(string_DefineGraph_00548840,uintValue1);
+  Script_SetSymbolContext(string_DefineTriggerOnce_0054882c,uintValue1);
+  arg = Script_HasArg(args,1);
+  if (arg != 0) {
     do {
-      Script_GetArgInt(arg3,iVal3);
-      iVal3 = iVal3 + 1;
-      iVal2 = Script_HasArg(arg3,iVal3);
-    } while (iVal2 != 0);
-    stackI_84 = iVal3;
+      Script_GetArgInt(args,intValue3);
+      intValue3 = intValue3 + 1;
+      arg = Script_HasArg(args,intValue3);
+    } while (arg != 0);
+    stackInt_84 = intValue3;
   }
-  Script_SetSymbolContext(string_DefineGroup_00548858,arg2);
-  Script_SetSymbolContext(string_DefineSound_0054884c,arg2);
-  Script_SetSymbolContext(string_DefineGraph_00548840,arg2);
-  Script_SetSymbolContext(string_DefineTriggerOnce_0054882c,arg2);
-  stackD_70 = (double)stackI_84;
-  aiStack_78[0] = stackI_84;
-  stackUPtr_68 = &globalData_00567c74;
+  Script_SetSymbolContext(string_DefineGroup_00548858,parent);
+  Script_SetSymbolContext(string_DefineSound_0054884c,parent);
+  Script_SetSymbolContext(string_DefineGraph_00548840,parent);
+  Script_SetSymbolContext(string_DefineTriggerOnce_0054882c,parent);
+  stackDouble_70 = (double)stackInt_84;
+  aiStack_78[0] = stackInt_84;
+  stackUintPtr_68 = &globalData_00567c74;
   ptrVal4 = aiStack_78;
-  for (iVal2 = 6; iVal2 != 0; iVal2 = iVal2 + -1) {
-    *arg1 = *ptrVal4;
+  for (arg = 6; arg != 0; arg = arg + -1) {
+    *out = *ptrVal4;
     ptrVal4 = ptrVal4 + 1;
-    arg1 = arg1 + 1;
+    out = out + 1;
   }
-  return;
+  return 0;
 }

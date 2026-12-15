@@ -3,7 +3,7 @@
  *
  * Name      : Iff_Parse
  * Module    : iff
- * Signature : uint32_t Iff_Parse(uint32_t arg1)
+ * Signature : uint32_t Iff_Parse(uint32_t data)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,15 +15,15 @@
  */
 #include "iff.h"
 
-uint32_t Iff_Parse(uint32_t arg1)
+uint32_t Iff_Parse(uint32_t data)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
+  int32_t intValue1;
+  uint32_t uintValue2;
 
-  iVal1 = Iff_ReadLong(arg1);
-  if (iVal1 == 0x464f524d) {
-    uVal2 = Iff_ParseList(arg1,1,0);
-    return uVal2;
+  intValue1 = Iff_ReadLong(data);
+  if (intValue1 == 0x464f524d) {
+    uintValue2 = Iff_ParseList(data,1,0);
+    return uintValue2;
   }
   return 0;
 }

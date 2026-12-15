@@ -3,7 +3,7 @@
  *
  * Name      : Wire_GetMatrix
  * Module    : render
- * Signature : uint32_t Wire_GetMatrix(uint32_t arg1, uint32_t arg2)
+ * Signature : uint32_t Wire_GetMatrix(uint32_t out, uint32_t weight)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,30 +15,30 @@
  */
 #include "render.h"
 
-uint32_t Wire_GetMatrix(uint32_t arg1, uint32_t arg2)
+uint32_t Wire_GetMatrix(uint32_t out, uint32_t weight)
 {
-  float local_54;
-  float local_50;
-  float local_4c;
-  double local_48;
-  double local_40;
-  double local_38;
-  double local_30;
-  double local_28;
-  double local_20;
-  double local_18;
-  double local_10;
-  double local_8;
+  float localVar_54;
+  float localVar_50;
+  float localVar_4c;
+  double localVar_48;
+  double localVar_40;
+  double localVar_38;
+  double localVar_30;
+  double localVar_28;
+  double localVar_20;
+  double localVar_18;
+  double localVar_10;
+  double localVar_8;
 
-  Model_GetPoint(&local_18,arg2,0);
-  Model_GetPoint(&local_30,arg2,1);
-  local_48 = local_30 - local_18;
-  local_40 = local_28 - local_10;
-  local_38 = local_20 - local_8;
-  Vec3d_Normalize(&local_48);
-  local_54 = (float)local_48;
-  local_50 = (float)local_40;
-  local_4c = (float)local_38;
-  Matrix_SetYAxis(arg1,&local_54);
-  return;
+  Model_GetPoint(&localVar_18,weight,0);
+  Model_GetPoint(&localVar_30,weight,1);
+  localVar_48 = localVar_30 - localVar_18;
+  localVar_40 = localVar_28 - localVar_10;
+  localVar_38 = localVar_20 - localVar_8;
+  Vec3d_Normalize(&localVar_48);
+  localVar_54 = (float)localVar_48;
+  localVar_50 = (float)localVar_40;
+  localVar_4c = (float)localVar_38;
+  Matrix_SetYAxis(out,&localVar_54);
+  return 0;
 }

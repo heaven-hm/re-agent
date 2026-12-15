@@ -3,7 +3,7 @@
  *
  * Name      : SoldierPistol_AnimEnter
  * Module    : human
- * Signature : uint32_t SoldierPistol_AnimEnter(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t SoldierPistol_AnimEnter(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,26 +15,26 @@
  */
 #include "human.h"
 
-uint32_t SoldierPistol_AnimEnter(int32_t arg1, int32_t arg2)
+uint32_t SoldierPistol_AnimEnter(int32_t stateMachine, int32_t human)
 {
-  int32_t iVal1;
+  int32_t intValue1;
 
-  *(uint8_t *)(arg2 + 0x696) = 0;
-  if (*(int32_t *)(arg2 + 0xd0c) == -1) {
-    Human_PlayAnimSlot(arg2,2,0);
+  *(uint8_t *)(human + 0x696) = 0;
+  if (*(int32_t *)(human + 0xd0c) == -1) {
+    Human_PlayAnimSlot(human,2,0);
   }
   else {
-    iVal1 = Anim_Exists(arg2 + 0x68,0,*(int32_t *)(arg2 + 0xd0c));
-    if (iVal1 == 0) {
-      Warning_Show(string_Animation_d_not_found_0053e628,*(uint32_t *)(arg2 + 0xd0c));
-      Human_PlayAnimSlot(arg2,2,0);
+    intValue1 = Anim_Exists(human + 0x68,0,*(int32_t *)(human + 0xd0c));
+    if (intValue1 == 0) {
+      Warning_Show(string_Animation_d_not_found_0053e628,*(uint32_t *)(human + 0xd0c));
+      Human_PlayAnimSlot(human,2,0);
     }
     else {
-      Human_PlayAnim(arg2,*(uint32_t *)(arg2 + 0xd0c),0,0);
+      Human_PlayAnim(human,*(uint32_t *)(human + 0xd0c),0,0);
     }
   }
-  *(uint32_t *)(arg2 + 0xd0c) = 0;
-  Human_DisableLook(arg2);
-  *(CodePointer **)(arg1 + 0x14) = Soldier_AnimRun;
-  return;
+  *(uint32_t *)(human + 0xd0c) = 0;
+  Human_DisableLook(human);
+  *(CodePointer **)(stateMachine + 0x14) = Soldier_AnimRun;
+  return 0;
 }

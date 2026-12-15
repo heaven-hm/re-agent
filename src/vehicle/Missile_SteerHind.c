@@ -3,7 +3,7 @@
  *
  * Name      : Missile_SteerHind
  * Module    : vehicle
- * Signature : uint32_t Missile_SteerHind(int32_t arg1)
+ * Signature : uint32_t Missile_SteerHind(int32_t matrix)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "vehicle.h"
 
-uint32_t Missile_SteerHind(int32_t arg1)
+uint32_t Missile_SteerHind(int32_t matrix)
 {
-  double dVal1;
-  double dVal2;
-  double dVal3;
-  double dVal4;
-  int32_t iVal5;
-  double * dPtr6;
-  double * dPtr7;
-  double local_38;
-  double local_30;
-  double local_28;
-  double local_20;
-  double local_18;
-  double local_10;
+  double doubleValue1;
+  double doubleValue2;
+  double doubleValue3;
+  double doubleValue4;
+  int32_t intValue5;
+  double * doublePtr6;
+  double * doublePtr7;
+  double localVar_38;
+  double localVar_30;
+  double localVar_28;
+  double localVar_20;
+  double localVar_18;
+  double localVar_10;
 
-  dVal1 = *(double *)(arg1 + 0x20) - *(double *)(arg1 + 0x828);
-  dVal4 = *(double *)(arg1 + 0x28) - *(double *)(arg1 + 0x830);
-  dVal3 = *(double *)(arg1 + 0x30) - *(double *)(arg1 + 0x838);
-  dVal2 = dVal1 * *(double *)(arg1 + 0x840) +
-          dVal4 * *(double *)(arg1 + 0x848) + dVal3 * *(double *)(arg1 + 0x850);
-  local_38 = dVal2 * dVal1;
-  local_30 = dVal2 * dVal4;
-  local_28 = dVal2 * dVal3;
-  dPtr6 = &local_38;
-  dPtr7 = &local_20;
-  for (iVal5 = 6; iVal5 != 0; iVal5 = iVal5 + -1) {
-    *(uint32_t *)dPtr7 = *(uint32_t *)dPtr6;
-    dPtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr6 + 4));
-    dPtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)dPtr7 + 4));
+  doubleValue1 = *(double *)(matrix + 0x20) - *(double *)(matrix + 0x828);
+  doubleValue4 = *(double *)(matrix + 0x28) - *(double *)(matrix + 0x830);
+  doubleValue3 = *(double *)(matrix + 0x30) - *(double *)(matrix + 0x838);
+  doubleValue2 = doubleValue1 * *(double *)(matrix + 0x840) +
+          doubleValue4 * *(double *)(matrix + 0x848) + doubleValue3 * *(double *)(matrix + 0x850);
+  localVar_38 = doubleValue2 * doubleValue1;
+  localVar_30 = doubleValue2 * doubleValue4;
+  localVar_28 = doubleValue2 * doubleValue3;
+  doublePtr6 = &localVar_38;
+  doublePtr7 = &localVar_20;
+  for (intValue5 = 6; intValue5 != 0; intValue5 = intValue5 + -1) {
+    *(uint32_t *)doublePtr7 = *(uint32_t *)doublePtr6;
+    doublePtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr6 + 4));
+    doublePtr7 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr7 + 4));
   }
-  Vec3d_SetLength(&local_20,0,0x40c80000);
-  local_38 = local_20 + local_38;
-  local_30 = local_18 + local_30;
-  local_28 = local_10 + local_28;
-  Missile_SteerTo(arg1,&local_38);
-  return;
+  Vec3d_SetLength(&localVar_20,0,0x40c80000);
+  localVar_38 = localVar_20 + localVar_38;
+  localVar_30 = localVar_18 + localVar_30;
+  localVar_28 = localVar_10 + localVar_28;
+  Missile_SteerTo(matrix,&localVar_38);
+  return 0;
 }

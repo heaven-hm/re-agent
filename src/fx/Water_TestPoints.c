@@ -3,7 +3,7 @@
  *
  * Name      : Water_TestPoints
  * Module    : fx
- * Signature : uint32_t Water_TestPoints(int32_t arg1, uint32_t *arg2)
+ * Signature : uint32_t Water_TestPoints(int32_t weight, uint32_t * quat)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "fx.h"
 
-uint32_t Water_TestPoints(int32_t arg1, uint32_t *arg2)
+uint32_t Water_TestPoints(int32_t weight, uint32_t * quat)
 {
-  double * dPtr1;
-  int32_t iVal2;
-  uint32_t * uPtr3;
+  double * doublePtr1;
+  int32_t intValue2;
+  uint32_t * uintPtr3;
 
-  iVal2 = 0;
-  uPtr3 = (uint32_t *)arg2[2];
-  dPtr1 = (double *)*arg2;
-  if (0 < (int32_t)arg2[1]) {
+  intValue2 = 0;
+  uintPtr3 = (uint32_t *)quat[2];
+  doublePtr1 = (double *)*quat;
+  if (0 < (int32_t)quat[1]) {
     do {
-      if ((((*(double *)(arg1 + 0x4be8) <= *dPtr1) && (*dPtr1 <= *(double *)(arg1 + 0x4c00))
-           ) && (*(double *)(arg1 + 0x4bf0) <= dPtr1[1])) &&
-         ((dPtr1[1] <= *(double *)(arg1 + 0x4c08) &&
-          ((float)dPtr1[2] < *(float *)(arg1 + 0x4b78) * 0.5 + *(float *)(arg1 + 0x4b8c)))))
+      if ((((*(double *)(weight + 0x4be8) <= *doublePtr1) && (*doublePtr1 <= *(double *)(weight + 0x4c00))
+           ) && (*(double *)(weight + 0x4bf0) <= doublePtr1[1])) &&
+         ((doublePtr1[1] <= *(double *)(weight + 0x4c08) &&
+          ((float)doublePtr1[2] < *(float *)(weight + 0x4b78) * 0.5 + *(float *)(weight + 0x4b8c)))))
       {
-        *uPtr3 = *(uint32_t *)(globalData_00a44344 + 0xd64);
+        *uintPtr3 = *(uint32_t *)(globalData_00a44344 + 0xd64);
       }
-      dPtr1 = dPtr1 + 3;
-      uPtr3 = uPtr3 + 1;
-      iVal2 = iVal2 + 1;
-    } while (iVal2 < (int32_t)arg2[1]);
+      doublePtr1 = doublePtr1 + 3;
+      uintPtr3 = uintPtr3 + 1;
+      intValue2 = intValue2 + 1;
+    } while (intValue2 < (int32_t)quat[1]);
   }
-  return;
+  return 0;
 }

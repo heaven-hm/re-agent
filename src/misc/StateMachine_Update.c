@@ -3,7 +3,7 @@
  *
  * Name      : StateMachine_Update
  * Module    : misc
- * Signature : uint32_t StateMachine_Update(uint32_t *arg1, uint32_t arg2)
+ * Signature : uint32_t StateMachine_Update(uint32_t * stateMachine, uint32_t owner)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,51 +15,51 @@
  */
 #include "misc.h"
 
-uint32_t StateMachine_Update(uint32_t *arg1, uint32_t arg2)
+uint32_t StateMachine_Update(uint32_t * stateMachine, uint32_t owner)
 {
-  uint8_t * bPtr1;
+  uint8_t * bytePtr1;
   int32_t * ptrVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint8_t bVal5;
-  uint8_t * bPtr6;
-  int32_t iVal7;
+  uint32_t uintValue3;
+  int32_t intValue4;
+  uint8_t byteValue5;
+  uint8_t * bytePtr6;
+  int32_t intValue7;
 
-  uVal3 = arg1[2];
-  iVal4 = arg1[6];
-  (*(CodePointer *)*arg1)(arg1,arg2);
-  iVal7 = 0;
-  arg1[7] = 0xffffffff;
-  if (0 < iVal4) {
-    bPtr6 = (uint8_t *)(arg1 + 9);
+  uintValue3 = stateMachine[2];
+  intValue4 = stateMachine[6];
+  (*(CodePointer *)*stateMachine)(stateMachine,owner);
+  intValue7 = 0;
+  stateMachine[7] = 0xffffffff;
+  if (0 < intValue4) {
+    bytePtr6 = (uint8_t *)(stateMachine + 9);
     do {
-      bVal5 = *bPtr6;
-      bPtr1 = (uint8_t *)(arg1[8] + iVal7 * 8);
-      ptrVal2 = (int32_t *)(*(int32_t *)(arg1[8] + 4 + iVal7 * 8) + (uint32_t)bVal5 * 0xc);
+      byteValue5 = *bytePtr6;
+      bytePtr1 = (uint8_t *)(stateMachine[8] + intValue7 * 8);
+      ptrVal2 = (int32_t *)(*(int32_t *)(stateMachine[8] + 4 + intValue7 * 8) + (uint32_t)byteValue5 * 0xc);
       if (*ptrVal2 == 0) {
-        if ((ptrVal2[2] & uVal3) == 0) goto label_004ec255;
+        if ((ptrVal2[2] & uintValue3) == 0) goto label_004ec255;
 label_004ec27a:
-        if ((bVal5 != 0) && (bVal5 = bPtr6[1], bPtr6[1] = bVal5 - 1, (uint8_t)(bVal5 - 1) == 0)) {
+        if ((byteValue5 != 0) && (byteValue5 = bytePtr6[1], bytePtr6[1] = byteValue5 - 1, (uint8_t)(byteValue5 - 1) == 0)) {
 label_004ec288:
-          *bPtr6 = 0;
-          bPtr6[1] = 0;
+          *bytePtr6 = 0;
+          bytePtr6[1] = 0;
         }
       }
       else {
-        if ((ptrVal2[2] & uVal3) != ptrVal2[2]) goto label_004ec27a;
+        if ((ptrVal2[2] & uintValue3) != ptrVal2[2]) goto label_004ec27a;
 label_004ec255:
-        bVal5 = bVal5 + 1;
-        *bPtr6 = bVal5;
-        if (bVal5 == *bPtr1) {
-          arg1[7] = iVal7;
+        byteValue5 = byteValue5 + 1;
+        *bytePtr6 = byteValue5;
+        if (byteValue5 == *bytePtr1) {
+          stateMachine[7] = intValue7;
           goto label_004ec288;
         }
-        bPtr6[1] = *(uint8_t *)(*(int32_t *)(bPtr1 + 4) + 4 + (uint32_t)bVal5 * 0xc);
+        bytePtr6[1] = *(uint8_t *)(*(int32_t *)(bytePtr1 + 4) + 4 + (uint32_t)byteValue5 * 0xc);
       }
-      iVal7 = iVal7 + 1;
-      bPtr6 = bPtr6 + 2;
-    } while (iVal7 < iVal4);
+      intValue7 = intValue7 + 1;
+      bytePtr6 = bytePtr6 + 2;
+    } while (intValue7 < intValue4);
   }
-  (*(CodePointer *)arg1[5])(arg1,arg2);
-  return;
+  (*(CodePointer *)stateMachine[5])(stateMachine,owner);
+  return 0;
 }

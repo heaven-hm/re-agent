@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_ReadInput
  * Module    : menu
- * Signature : uint32_t MenuManager_ReadInput(int32_t arg1)
+ * Signature : uint32_t MenuManager_ReadInput(int32_t minimap)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,77 +15,77 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_ReadInput(int32_t arg1)
+uint32_t MenuManager_ReadInput(int32_t minimap)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
+  int32_t count;
+  uint32_t uintValue2;
+  int32_t intValue3;
 
-  iVal3 = *(int32_t *)(arg1 + 0xc0);
-  *(uint8_t *)(arg1 + 0x27d0) = 0;
-  *(uint8_t *)(arg1 + 0x27d1) = 0;
+  intValue3 = *(int32_t *)(minimap + 0xc0);
+  *(uint8_t *)(minimap + 0x27d0) = 0;
+  *(uint8_t *)(minimap + 0x27d1) = 0;
   if ((globalData_00c28f8c & 0x100) == 0) {
     if ((globalData_00c28f8c & 0x200) == 0) {
-      *(uint32_t *)(arg1 + 0x27d4) = 0;
+      *(uint32_t *)(minimap + 0x27d4) = 0;
     }
     else {
-      *(uint32_t *)(arg1 + 0x27d4) = 1;
+      *(uint32_t *)(minimap + 0x27d4) = 1;
     }
   }
   else {
-    *(uint32_t *)(arg1 + 0x27d4) = 0xffffffff;
+    *(uint32_t *)(minimap + 0x27d4) = 0xffffffff;
   }
-  if (*(char *)(arg1 + 0x26c2) != '\0') {
-    iVal1 = Keys_GetCount();
-    while (iVal1 != 0) {
-      uVal2 = Keys_Pop();
-      if ((*(int32_t *)(arg1 + 0x34) != 0) &&
-         (iVal1 = DialogWindow_IsHorizontal(*(int32_t *)(arg1 + 0x34)), iVal1 != 0)) {
-        switch(uVal2) {
+  if (*(char *)(minimap + 0x26c2) != '\0') {
+    count = Keys_GetCount();
+    while (count != 0) {
+      uintValue2 = Keys_Pop();
+      if ((*(int32_t *)(minimap + 0x34) != 0) &&
+         (count = DialogWindow_IsHorizontal(*(int32_t *)(minimap + 0x34)), count != 0)) {
+        switch(uintValue2) {
         case 0xfffffffc:
-          uVal2 = 0xfffffffe;
+          uintValue2 = 0xfffffffe;
           break;
         case 0xfffffffd:
-          uVal2 = 0xffffffff;
+          uintValue2 = 0xffffffff;
           break;
         case 0xfffffffe:
-          uVal2 = 0xfffffffc;
+          uintValue2 = 0xfffffffc;
           break;
         case 0xffffffff:
-          uVal2 = 0xfffffffd;
+          uintValue2 = 0xfffffffd;
         }
       }
-      switch(uVal2) {
+      switch(uintValue2) {
       case 0xfffffff5:
-        *(uint8_t *)(arg1 + 0x27d1) = 1;
+        *(uint8_t *)(minimap + 0x27d1) = 1;
         break;
       case 0xfffffff8:
-        *(uint8_t *)(arg1 + 0x27d0) = 1;
+        *(uint8_t *)(minimap + 0x27d0) = 1;
         break;
       case 0xfffffff9:
       case 0xfffffffe:
       case 0xffffffff:
-        if (*(int32_t *)(arg1 + 0x38) != 0) {
-          *(uint32_t *)(*(int32_t *)(arg1 + 0x38) + 0x50) = uVal2;
+        if (*(int32_t *)(minimap + 0x38) != 0) {
+          *(uint32_t *)(*(int32_t *)(minimap + 0x38) + 0x50) = uintValue2;
         }
         break;
       case 0xfffffffc:
-        iVal3 = iVal3 + 1;
-        if (*(int32_t *)(arg1 + 0xbc) <= iVal3) {
-          iVal3 = 0;
+        intValue3 = intValue3 + 1;
+        if (*(int32_t *)(minimap + 0xbc) <= intValue3) {
+          intValue3 = 0;
         }
         goto label_00418651;
       case 0xfffffffd:
-        iVal3 = iVal3 + -1;
-        if (iVal3 < 0) {
-          iVal3 = *(int32_t *)(arg1 + 0xbc) + -1;
+        intValue3 = intValue3 + -1;
+        if (intValue3 < 0) {
+          intValue3 = *(int32_t *)(minimap + 0xbc) + -1;
         }
 label_00418651:
-        MenuManager_SetFocus(arg1,iVal3);
+        MenuManager_SetFocus(minimap,intValue3);
         Sound_PlayName(string_menu_high_00539a70,0,0);
       }
-      iVal1 = Keys_GetCount();
+      count = Keys_GetCount();
     }
   }
-  return;
+  return 0;
 }

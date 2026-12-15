@@ -17,65 +17,65 @@
 
 uint32_t SoundSys_Init(void)
 {
-  char cVal1;
-  uint32_t uVal2;
+  char ready;
+  uint32_t rootType;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
   uint16_t extraOutVar02;
-  int32_t iVal3;
+  int32_t index;
   uint16_t extraOutVar03;
   uint16_t extraOutVar04;
   uint16_t extraOutVar05;
-  int32_t iVal4;
-  uint32_t * uPtr5;
+  int32_t intValue4;
+  uint32_t * uintPtr5;
 
   Sound_SetUnusedOff(0);
   globalData_00a5e60c = QTaskList_New(0x100);
   globalData_00a5e610 = QTaskList_New(8);
-  uVal2 = Task_GetRootType(0,0);
-  globalData_00548808 = TaskType_New(string_SoundSysController_00548884,0x20,uVal2);
-  uVal2 = Task_GetRootType(0,0);
-  globalData_0054880a = TaskType_New(string_SoundSysDef_00548878,0xa0,uVal2);
-  uVal2 = Task_GetRootType(0,0);
-  globalData_0054880e = TaskType_New(string_SoundSysDefParent_00548864,0xa0,uVal2);
+  rootType = Task_GetRootType(0,0);
+  globalData_00548808 = TaskType_New(string_SoundSysController_00548884,0x20,rootType);
+  rootType = Task_GetRootType(0,0);
+  globalData_0054880a = TaskType_New(string_SoundSysDef_00548878,0xa0,rootType);
+  rootType = Task_GetRootType(0,0);
+  globalData_0054880e = TaskType_New(string_SoundSysDefParent_00548864,0xa0,rootType);
   globalData_0054880c = globalData_0054880a;
   _globalData_00548810 = globalData_0054880e;
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00548808) & 0xFFFFULL))),0,Task_Nothing);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00548808) & 0xFFFFULL))),1,SoundSysController_Run);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00548808) & 0xFFFFULL))),2,Task_Nothing);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0054880a) & 0xFFFFULL))),0,SoundSysDef_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054880a) & 0xFFFFULL))),2,SoundSysDef_Delete);
-  uVal2 = Sound_GetFindEvent(SoundSysDef_Find);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054880a) & 0xFFFFULL))),uVal2);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0054880e) & 0xFFFFULL))),0,SoundSysDefParent_Create);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_00548808) & 0xFFFFULL))),0,Task_Nothing);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00548808) & 0xFFFFULL))),1,SoundSysController_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00548808) & 0xFFFFULL))),2,Task_Nothing);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0054880a) & 0xFFFFULL))),0,SoundSysDef_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054880a) & 0xFFFFULL))),2,SoundSysDef_Delete);
+  rootType = Sound_GetFindEvent(SoundSysDef_Find);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054880a) & 0xFFFFULL))),rootType);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0054880e) & 0xFFFFULL))),0,SoundSysDefParent_Create);
   globalData_00a5e5f8 = 1;
   globalData_00a5e5fc = 0;
   globalData_00a5e5f0 = Sound_GetVoiceCount();
   globalData_00a5e600 = (uint32_t *)(uintptr_t)(int64_t)(Mem_Alloc(globalData_00a5e5f0 * 0x78,4));
-  iVal4 = 0;
-  uPtr5 = globalData_00a5e600;
-  for (iVal3 = (globalData_00a5e5f0 * 0xf & 0x1fffffffU) << 1; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr5 = 0;
-    uPtr5 = uPtr5 + 1;
+  intValue4 = 0;
+  uintPtr5 = globalData_00a5e600;
+  for (index = (globalData_00a5e5f0 * 0xf & 0x1fffffffU) << 1; index != 0; index = index + -1) {
+    *uintPtr5 = 0;
+    uintPtr5 = uintPtr5 + 1;
   }
-  for (iVal3 = 0; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *(uint8_t *)uPtr5 = 0;
-    uPtr5 = (uint32_t *)((int32_t)uPtr5 + 1);
+  for (index = 0; index != 0; index = index + -1) {
+    *(uint8_t *)uintPtr5 = 0;
+    uintPtr5 = (uint32_t *)((int32_t)uintPtr5 + 1);
   }
   if (0 < globalData_00a5e5f0) {
-    iVal3 = 0;
+    index = 0;
     do {
-      SoundInst_Push((uint8_t *)(uintptr_t)(int64_t)((iVal3 + (int32_t)globalData_00a5e600)),&globalData_00a5e5ec);
-      iVal4 = iVal4 + 1;
-      iVal3 = iVal3 + 0x78;
-    } while (iVal4 < globalData_00a5e5f0);
+      SoundInst_Push((uint8_t *)(uintptr_t)(int64_t)((index + (int32_t)globalData_00a5e600)),&globalData_00a5e5ec);
+      intValue4 = intValue4 + 1;
+      index = index + 0x78;
+    } while (intValue4 < globalData_00a5e5f0);
   }
   Script_RegisterFunction(string_DefineGroup_00548858,DefineGroup,0,0xffffffff);
   Script_RegisterFunction(string_DefineSound_0054884c,DefineSound,0,0xffffffff);
   Script_RegisterFunction(string_DefineGraph_00548840,DefineGraph,0,0xffffffff);
   Script_RegisterFunction(string_DefineTriggerOnce_0054882c,DefineTriggerOnce,0,0xffffffff);
-  cVal1 = Sound_IsReady();
-  globalData_00a5e60a = cVal1 == '\0';
-  return;
+  ready = Sound_IsReady();
+  globalData_00a5e60a = ready == '\0';
+  return 0;
 }

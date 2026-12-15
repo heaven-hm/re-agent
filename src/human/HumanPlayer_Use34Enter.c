@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_Use34Enter
  * Module    : human
- * Signature : uint32_t HumanPlayer_Use34Enter(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_Use34Enter(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,45 +15,45 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_Use34Enter(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_Use34Enter(int32_t stateMachine, int32_t human)
 {
-  int32_t iVal1;
-  uint32_t uVal2;
-  uint8_t stackArr_60 [4];
-  uint8_t stackArr_5c [4];
-  double stackD_58;
-  double stackD_50;
-  double stackD_48;
-  double stackD_38;
-  double stackD_30;
-  uint8_t stackArr_28 [4];
-  float stackF_24;
-  float stackF_20;
-  float stackF_18;
-  float stackF_14;
-  float stackF_c;
-  float stackF_8;
+  int32_t intValue1;
+  uint32_t climbObject;
+  uint8_t stackBytes_60 [4];
+  uint8_t stackBytes_5c [4];
+  double stackDouble_58;
+  double stackDouble_50;
+  double stackDouble_48;
+  double stackDouble_38;
+  double stackDouble_30;
+  uint8_t stackBytes_28 [4];
+  float stackFloat_24;
+  float stackFloat_20;
+  float stackFloat_18;
+  float stackFloat_14;
+  float stackFloat_c;
+  float stackFloat_8;
 
-  iVal1 = arg2;
-  uVal2 = Human_GetClimbObject(arg2);
-  Car_GetGunnerPos(uVal2,&stackD_58,stackArr_28);
-  stackD_38 = (double)(stackF_18 * -2048.0 - stackF_14 * 1433.6);
-  stackD_30 = (double)(stackF_c * -2048.0 - stackF_8 * 1433.6);
-  stackD_58 = (double)((float)stackD_58 + (stackF_24 * -2048.0 - stackF_20 * 1433.6));
-  stackD_50 = stackD_50 + stackD_38;
-  stackD_48 = stackD_48 + stackD_30;
-  Human_SetPosition(iVal1,&stackD_58);
-  Mat33_ToEulerAngles(stackArr_28,stackArr_5c,stackArr_60,&arg2);
-  Human_SetYaw(iVal1,arg2);
-  HumanPlayer_SetWeaponAnim(iVal1,0);
-  Human_PlayAnim(iVal1,0xbd,0,0);
-  HumanViewCam(iVal1,3);
-  HumanView_ClearAngles(*(uint32_t *)(iVal1 + 0x4ec));
-  HumanView_LockPitch(*(uint32_t *)(iVal1 + 0x4ec));
-  Human_FreezeView(iVal1);
-  Human_DisableCollision(iVal1);
-  Human_LeaveGround(iVal1);
-  Human_SetExactMotion(iVal1);
-  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_Use34Update;
-  return;
+  intValue1 = human;
+  climbObject = Human_GetClimbObject(human);
+  Car_GetGunnerPos(climbObject,&stackDouble_58,stackBytes_28);
+  stackDouble_38 = (double)(stackFloat_18 * -2048.0 - stackFloat_14 * 1433.6);
+  stackDouble_30 = (double)(stackFloat_c * -2048.0 - stackFloat_8 * 1433.6);
+  stackDouble_58 = (double)((float)stackDouble_58 + (stackFloat_24 * -2048.0 - stackFloat_20 * 1433.6));
+  stackDouble_50 = stackDouble_50 + stackDouble_38;
+  stackDouble_48 = stackDouble_48 + stackDouble_30;
+  Human_SetPosition(intValue1,&stackDouble_58);
+  Matrix_GetEuler(stackBytes_28,stackBytes_5c,stackBytes_60,&human);
+  Human_SetYaw(intValue1,human);
+  HumanPlayer_SetWeaponAnim(intValue1,0);
+  Human_PlayAnim(intValue1,0xbd,0,0);
+  HumanViewCam(intValue1,3);
+  HumanView_ClearAngles(*(uint32_t *)(intValue1 + 0x4ec));
+  HumanView_LockPitch(*(uint32_t *)(intValue1 + 0x4ec));
+  Human_FreezeView(intValue1);
+  Human_DisableCollision(intValue1);
+  Human_LeaveGround(intValue1);
+  Human_SetExactMotion(intValue1);
+  *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_Use34Update;
+  return 0;
 }

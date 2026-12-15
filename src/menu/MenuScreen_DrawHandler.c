@@ -3,9 +3,9 @@
  *
  * Name      : MenuScreen_DrawHandler
  * Module    : menu
- * Signature : uint32_t MenuScreen_DrawHandler(int32_t arg1)
+ * Signature : uint32_t MenuScreen_DrawHandler(int32_t milliseconds)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
- * Naming    : reference-placeholder-resolution (address-only)
+ * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892c417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,31 +15,31 @@
  */
 #include "menu.h"
 
-uint32_t MenuScreen_DrawHandler(int32_t arg1)
+uint32_t MenuScreen_DrawHandler(int32_t milliseconds)
 {
-  CodePointer * cPtr1;
-  uint16_t uVal2;
-  int32_t iVal3;
-  uint32_t uVal4;
+  CodePointer * charPtr1;
+  uint16_t type;
+  int32_t drawEvent;
+  uint32_t backgroundFX;
 
-  uVal2 = MenuWindow_GetType();
-  iVal3 = Screen_GetDrawEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal2 + iVal3 * 0x180])(arg1);
-  MenuScreen_DrawFrame(arg1);
-  if (*(int32_t *)(arg1 + 0x98) != 0) {
-    Text_Draw(*(int32_t *)(arg1 + 0x98));
+  type = MenuWindow_GetType();
+  drawEvent = Screen_GetDrawEvent();
+  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + drawEvent * 0x180])(milliseconds);
+  MenuScreen_DrawFrame(milliseconds);
+  if (*(int32_t *)(milliseconds + 0x98) != 0) {
+    Text_Draw(*(int32_t *)(milliseconds + 0x98));
   }
-  iVal3 = MenuManager_GetBackgroundFX(*(uint32_t *)(arg1 + 0x44));
-  if (iVal3 != 0) {
-    iVal3 = MenuManager_GetBackgroundFX(*(uint32_t *)(arg1 + 0x44));
-    uVal2 = *(uint16_t *)(iVal3 + 0x1c);
-    iVal3 = Screen_GetDrawEvent();
-    cPtr1 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uVal2 + iVal3 * 0x180];
-    uVal4 = MenuManager_GetBackgroundFX(*(uint32_t *)(arg1 + 0x44));
-    (*cPtr1)(uVal4);
+  drawEvent = MenuManager_GetBackgroundFX(*(uint32_t *)(milliseconds + 0x44));
+  if (drawEvent != 0) {
+    drawEvent = MenuManager_GetBackgroundFX(*(uint32_t *)(milliseconds + 0x44));
+    type = *(uint16_t *)(drawEvent + 0x1c);
+    drawEvent = Screen_GetDrawEvent();
+    charPtr1 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + drawEvent * 0x180];
+    backgroundFX = MenuManager_GetBackgroundFX(*(uint32_t *)(milliseconds + 0x44));
+    (*charPtr1)(backgroundFX);
   }
-  if (*(int32_t *)(arg1 + 0x94) != 0) {
-    Text_Draw(*(int32_t *)(arg1 + 0x94));
+  if (*(int32_t *)(milliseconds + 0x94) != 0) {
+    Text_Draw(*(int32_t *)(milliseconds + 0x94));
   }
-  return;
+  return 0;
 }

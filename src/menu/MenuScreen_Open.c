@@ -3,7 +3,7 @@
  *
  * Name      : MenuScreen_Open
  * Module    : menu
- * Signature : uint32_t MenuScreen_Open(int32_t arg1)
+ * Signature : uint32_t MenuScreen_Open(int32_t milliseconds)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "menu.h"
 
-uint32_t MenuScreen_Open(int32_t arg1)
+uint32_t MenuScreen_Open(int32_t milliseconds)
 {
   int32_t * ptrVal1;
-  char cVal2;
-  uint32_t uVal3;
-  int32_t iVal4;
-  uint32_t * uPtr5;
+  char expr;
+  uint32_t uintValue3;
+  int32_t loadEvent;
+  uint32_t * uintPtr5;
 
-  cVal2 = VarString_HasExpr(arg1 + 0xfc);
-  if (cVal2 != '\0') {
-    VarString_EvalReal(arg1 + 0xfc,arg1);
+  expr = VarString_HasExpr(milliseconds + 0xfc);
+  if (expr != '\0') {
+    VarString_EvalReal(milliseconds + 0xfc,milliseconds);
   }
-  uPtr5 = *(uint32_t **)(arg1 + 8);
-  if ((*uPtr5 != 0) && (uPtr5 != (uint32_t *)0x0)) {
+  uintPtr5 = *(uint32_t **)(milliseconds + 8);
+  if ((*uintPtr5 != 0) && (uintPtr5 != (uint32_t *)0x0)) {
     do {
-      ptrVal1 = (int32_t *)*uPtr5;
+      ptrVal1 = (int32_t *)*uintPtr5;
       if (ptrVal1 == (int32_t *)0x0) {
-        uVal3 = 0;
+        uintValue3 = 0;
       }
       else {
-        uVal3 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        uintValue3 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal3;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue3;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      iVal4 = MenuWindow_GetLoadEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)(uint16_t)uPtr5[7]] != (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[iVal4 * 0x180 + (uint32_t)(uint16_t)uPtr5[7]])(uPtr5);
+      loadEvent = MenuWindow_GetLoadEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[loadEvent * 0x180 + (uint32_t)(uint16_t)uintPtr5[7]] != (CodePointer *)0x0) {
+        (*(CodePointer *)(&globalData_00a96ae0)[loadEvent * 0x180 + (uint32_t)(uint16_t)uintPtr5[7]])(uintPtr5);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr5 != (uint32_t *)0x0);
+      uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr5 != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

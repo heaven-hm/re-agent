@@ -17,25 +17,25 @@
 
 uint32_t HumanMonitor_Reset(void)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
-  uint32_t * uPtr3;
-  uint32_t * uPtr4;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
+  uint32_t * uintPtr3;
+  uint32_t * uintPtr4;
 
-  uPtr1 = (uint32_t *)*globalData_0058aa18;
-  uPtr4 = globalData_0058aa18;
-  while (uPtr3 = uPtr1, uPtr3 != (uint32_t *)0x0) {
-    uPtr1 = (uint32_t *)uPtr4[3];
-    for (uPtr2 = *(uint32_t **)uPtr4[3]; uPtr2 != (uint32_t *)0x0;
-        uPtr2 = (uint32_t *)*uPtr2) {
-      List_Remove(uPtr1);
-      List_AddTail(&globalData_0057e1b8,uPtr1);
-      uPtr1 = uPtr2;
+  uintPtr1 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_0058aa18));
+  uintPtr4 = globalData_0058aa18;
+  while (uintPtr3 = uintPtr1, uintPtr3 != (uint32_t *)0x0) {
+    uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(uintPtr4[3])));
+    for (uintPtr2 = *((uint32_t **)igi_ptr((uintptr_t)(uintPtr4[3]))); uintPtr2 != (uint32_t *)0x0;
+        uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)))) {
+      List_Remove(uintPtr1);
+      List_AddTail(&globalData_0057e1b8,uintPtr1);
+      uintPtr1 = uintPtr2;
     }
-    List_Remove(uPtr4);
-    List_AddTail(&globalData_0057c748,uPtr4);
-    uPtr4 = uPtr3;
-    uPtr1 = (uint32_t *)*uPtr3;
+    List_Remove(uintPtr4);
+    List_AddTail(&globalData_0057c748,uintPtr4);
+    uintPtr4 = uintPtr3;
+    uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr3)));
   }
-  return;
+  return 0;
 }

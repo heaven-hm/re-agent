@@ -17,51 +17,51 @@
 
 int32_t Unresolved_004ABCAD(void)
 {
-  uint32_t * uPtr1;
-  uint32_t * uPtr2;
+  uint32_t * uintPtr1;
+  uint32_t * uintPtr2;
   int32_t * ptrVal3;
-  int32_t iVal4;
-  int32_t iVal5;
-  int32_t iVal6;
+  int32_t intValue4;
+  int32_t intValue5;
+  int32_t intValue6;
 
-  iVal4 = -1;
-  iVal6 = 0;
-  iVal5 = 0;
+  intValue4 = -1;
+  intValue6 = 0;
+  intValue5 = 0;
   ptrVal3 = &globalData_00c32440;
   do {
-    uPtr2 = (uint32_t *)*ptrVal3;
-    if (uPtr2 == (uint32_t *)0x0) {
-      uPtr2 = Unresolved_004AA670(0x100);
-      if (uPtr2 != (uint32_t *)0x0) {
+    uintPtr2 = (uint32_t *)*ptrVal3;
+    if (uintPtr2 == (uint32_t *)0x0) {
+      uintPtr2 = Crt_MemoryAlloc(0x100);
+      if (uintPtr2 != (uint32_t *)0x0) {
         globalData_00c32540 = globalData_00c32540 + 0x20;
-        (&globalData_00c32440)[iVal6] = uPtr2;
-        uPtr1 = uPtr2;
-        for (; uPtr2 < uPtr1 + 0x40; uPtr2 = uPtr2 + 2) {
-          *(uint8_t *)(uPtr2 + 1) = 0;
-          *uPtr2 = 0xffffffff;
-          *(uint8_t *)((int32_t)uPtr2 + 5) = 10;
-          uPtr1 = (uint32_t *)(&globalData_00c32440)[iVal6];
+        (&globalData_00c32440)[intValue6] = uintPtr2;
+        uintPtr1 = uintPtr2;
+        for (; uintPtr2 < uintPtr1 + 0x40; uintPtr2 = uintPtr2 + 2) {
+          *(uint8_t *)(uintPtr2 + 1) = 0;
+          *uintPtr2 = 0xffffffff;
+          *(uint8_t *)((int32_t)uintPtr2 + 5) = 10;
+          uintPtr1 = (uint32_t *)(&globalData_00c32440)[intValue6];
         }
-        iVal4 = iVal6 << 5;
+        intValue4 = intValue6 << 5;
       }
-      return iVal4;
+      return intValue4;
     }
-    uPtr1 = uPtr2 + 0x40;
-    for (; uPtr2 < uPtr1; uPtr2 = uPtr2 + 2) {
-      if ((*(uint8_t *)(uPtr2 + 1) & 1) == 0) {
-        *uPtr2 = 0xffffffff;
-        iVal4 = ((int32_t)uPtr2 - *ptrVal3 >> 3) + iVal5;
-        if (iVal4 != -1) {
-          return iVal4;
+    uintPtr1 = uintPtr2 + 0x40;
+    for (; uintPtr2 < uintPtr1; uintPtr2 = uintPtr2 + 2) {
+      if ((*(uint8_t *)(uintPtr2 + 1) & 1) == 0) {
+        *uintPtr2 = 0xffffffff;
+        intValue4 = ((int32_t)uintPtr2 - *ptrVal3 >> 3) + intValue5;
+        if (intValue4 != -1) {
+          return intValue4;
         }
         break;
       }
     }
     ptrVal3 = ptrVal3 + 1;
-    iVal6 = iVal6 + 1;
-    iVal5 = iVal5 + 0x20;
+    intValue6 = intValue6 + 1;
+    intValue5 = intValue5 + 0x20;
     if (0xc3253f < (int32_t)ptrVal3) {
-      return iVal4;
+      return intValue4;
     }
   } while( true );
 }

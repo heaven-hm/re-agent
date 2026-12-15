@@ -3,7 +3,7 @@
  *
  * Name      : MenuManager_Activate
  * Module    : menu
- * Signature : uint32_t MenuManager_Activate(int32_t arg1)
+ * Signature : uint32_t MenuManager_Activate(int32_t minimap)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,10 +15,10 @@
  */
 #include "menu.h"
 
-uint32_t MenuManager_Activate(int32_t arg1)
+uint32_t MenuManager_Activate(int32_t minimap)
 {
-  if (*(char *)(arg1 + 0x26bd) == '\0') {
-    *(uint8_t *)(arg1 + 0x26bd) = 1;
+  if (*(char *)(minimap + 0x26bd) == '\0') {
+    *(uint8_t *)(minimap + 0x26bd) = 1;
   }
-  return;
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : BoneObj_AnimCollectEvents
  * Module    : anim
- * Signature : int32_t BoneObj_AnimCollectEvents(int32_t arg1, int32_t arg2, uint32_t *arg3, int32_t arg4, double arg5, double arg6)
+ * Signature : int32_t BoneObj_AnimCollectEvents(int32_t eventId, int32_t num, uint32_t * bone, int32_t inst, double from, double targetOffset)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "anim.h"
 
-int32_t BoneObj_AnimCollectEvents(int32_t arg1, int32_t arg2, uint32_t *arg3, int32_t arg4, double arg5, double arg6)
+int32_t BoneObj_AnimCollectEvents(int32_t eventId, int32_t num, uint32_t * bone, int32_t inst, double from, double targetOffset)
 {
   int32_t * ptrVal1;
-  int32_t iVal2;
-  bool bVal3;
-  uint32_t * uPtr4;
-  float * fPtr5;
-  int32_t iVal6;
-  float local_c;
+  int32_t intValue2;
+  bool byteValue3;
+  uint32_t * uintPtr4;
+  float * floatPtr5;
+  int32_t intValue6;
+  float localVar_c;
 
-  iVal6 = 0;
-  if (arg4 != 0) {
-    bVal3 = arg5 <= arg6;
-    ptrVal1 = *(int32_t **)(*(int32_t *)(arg4 + 0xc) + 0x10);
-    iVal2 = *ptrVal1;
-    if (arg6 <= arg5) {
-      local_c = arg6;
+  intValue6 = 0;
+  if (inst != 0) {
+    byteValue3 = from <= targetOffset;
+    ptrVal1 = *(int32_t **)(*(int32_t *)(inst + 0xc) + 0x10);
+    intValue2 = *ptrVal1;
+    if (targetOffset <= from) {
+      localVar_c = targetOffset;
     }
     else {
-      local_c = arg5;
+      localVar_c = from;
     }
-    if (arg5 <= arg6) {
-      arg5 = arg6;
+    if (from <= targetOffset) {
+      from = targetOffset;
     }
-    if (0 < iVal2) {
-      fPtr5 = (float *)(ptrVal1[1] + 8);
-      uPtr4 = (uint32_t *)(arg1 + 8 + arg2 * 0x1c);
+    if (0 < intValue2) {
+      floatPtr5 = (float *)(ptrVal1[1] + 8);
+      uintPtr4 = (uint32_t *)(eventId + 8 + num * 0x1c);
       do {
-        if (arg5 < *fPtr5) {
-          return arg2;
+        if (from < *floatPtr5) {
+          return num;
         }
-        if ((local_c == arg5) && (*fPtr5 == local_c)) {
+        if ((localVar_c == from) && (*floatPtr5 == localVar_c)) {
 label_004d4eb7:
-          arg2 = arg2 + 1;
-          uPtr4[-2] = *arg3;
-          uPtr4[-1] = fPtr5[-2];
-          *uPtr4 = *(uint32_t *)(arg4 + 4);
-          uPtr4[1] = *fPtr5;
-          uPtr4[2] = fPtr5[1];
-          uPtr4[3] = fPtr5[2];
-          uPtr4[4] = fPtr5[3];
-          uPtr4 = uPtr4 + 7;
+          num = num + 1;
+          uintPtr4[-2] = *bone;
+          uintPtr4[-1] = floatPtr5[-2];
+          *uintPtr4 = *(uint32_t *)(inst + 4);
+          uintPtr4[1] = *floatPtr5;
+          uintPtr4[2] = floatPtr5[1];
+          uintPtr4[3] = floatPtr5[2];
+          uintPtr4[4] = floatPtr5[3];
+          uintPtr4 = uintPtr4 + 7;
         }
-        else if (bVal3) {
-          if (local_c < *fPtr5) goto label_004d4eb7;
+        else if (byteValue3) {
+          if (localVar_c < *floatPtr5) goto label_004d4eb7;
         }
-        else if ((local_c <= *fPtr5) && (*fPtr5 < arg5)) goto label_004d4eb7;
-        iVal6 = iVal6 + 1;
-        fPtr5 = fPtr5 + 6;
-        if (iVal2 <= iVal6) {
-          return arg2;
+        else if ((localVar_c <= *floatPtr5) && (*floatPtr5 < from)) goto label_004d4eb7;
+        intValue6 = intValue6 + 1;
+        floatPtr5 = floatPtr5 + 6;
+        if (intValue2 <= intValue6) {
+          return num;
         }
       } while( true );
     }
   }
-  return arg2;
+  return num;
 }

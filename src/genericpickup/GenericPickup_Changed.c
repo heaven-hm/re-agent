@@ -3,7 +3,7 @@
  *
  * Name      : GenericPickup_Changed
  * Module    : genericpickup
- * Signature : uint32_t GenericPickup_Changed(int32_t arg1)
+ * Signature : uint32_t GenericPickup_Changed(int32_t task)
  * Evidence  : CFG gate PASS, structural score 0.857, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,41 +15,41 @@
  */
 #include "genericpickup.h"
 
-uint32_t GenericPickup_Changed(int32_t arg1)
+uint32_t GenericPickup_Changed(int32_t task)
 {
-  float fVal1;
-  int32_t iVal2;
-  uint32_t uVal3;
-  long double fVal4;
+  float floatValue1;
+  int32_t find;
+  uint32_t world;
+  long double radius;
 
-  iVal2 = VirModel_Find(arg1 + 0x108);
-  if (iVal2 != 0) {
-    RigidDynCubeObj_SetModel(arg1,iVal2);
+  find = VirModel_Find(task + 0x108);
+  if (find != 0) {
+    RigidDynCubeObj_SetModel(task,find);
   }
-  if (*(char *)(arg1 + 0x11a) != '\0') {
-    if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-      fVal1 = *(float *)(arg1 + 0xa0);
+  if (*(char *)(task + 0x11a) != '\0') {
+    if (*(float *)(task + 0x9c) <= *(float *)(task + 0xa0)) {
+      floatValue1 = *(float *)(task + 0xa0);
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x9c);
+      floatValue1 = *(float *)(task + 0x9c);
     }
-    if (*(float *)(arg1 + 0x98) <= fVal1) {
-      if (*(float *)(arg1 + 0x9c) <= *(float *)(arg1 + 0xa0)) {
-        fVal1 = *(float *)(arg1 + 0xa0);
+    if (*(float *)(task + 0x98) <= floatValue1) {
+      if (*(float *)(task + 0x9c) <= *(float *)(task + 0xa0)) {
+        floatValue1 = *(float *)(task + 0xa0);
       }
       else {
-        fVal1 = *(float *)(arg1 + 0x9c);
+        floatValue1 = *(float *)(task + 0x9c);
       }
     }
     else {
-      fVal1 = *(float *)(arg1 + 0x98);
+      floatValue1 = *(float *)(task + 0x98);
     }
-    fVal4 = (long double)VirModel_GetRadius(*(uint32_t *)(arg1 + 0x6c));
-    uVal3 = Game_GetWorld(arg1,arg1 + 0xf0,(float)(fVal4 * (long double)fVal1));
-    DynCube_Move(uVal3);
-    uVal3 = DynCubeObj_GetPosition(arg1);
-    uVal3 = Game_GetWorld(arg1,uVal3);
-    Sector_MoveObject(uVal3);
+    radius = (long double)VirModel_GetRadius(*(uint32_t *)(task + 0x6c));
+    world = Game_GetWorld(task,task + 0xf0,(float)(radius * (long double)floatValue1));
+    DynCube_Move(world);
+    world = DynCubeObj_GetPosition(task);
+    world = Game_GetWorld(task,world);
+    Sector_MoveObject(world);
   }
-  return;
+  return 0;
 }

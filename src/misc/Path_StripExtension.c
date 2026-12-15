@@ -3,7 +3,7 @@
  *
  * Name      : Path_StripExtension
  * Module    : misc
- * Signature : int32_t Path_StripExtension(int32_t arg1, uint32_t arg2, char *arg3)
+ * Signature : int32_t Path_StripExtension(int32_t out, uint32_t size, char * path)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,47 +15,47 @@
  */
 #include "misc.h"
 
-int32_t Path_StripExtension(int32_t arg1, uint32_t arg2, char *arg3)
+int32_t Path_StripExtension(int32_t out, uint32_t size, char * path)
 {
-  char cVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint8_t * uPtr4;
-  char * cPtr5;
+  char charValue1;
+  uint32_t uintValue2;
+  int32_t intValue3;
+  uint8_t * uintPtr4;
+  char * charPtr5;
 
-  uVal2 = 0xffffffff;
-  cPtr5 = arg3;
+  uintValue2 = 0xffffffff;
+  charPtr5 = path;
   do {
-    if (uVal2 == 0) break;
-    uVal2 = uVal2 - 1;
-    cVal1 = *cPtr5;
-    cPtr5 = cPtr5 + 1;
-  } while (cVal1 != '\0');
-  iVal3 = ~uVal2 - 1;
-  if (iVal3 < 0) {
-    return arg1;
+    if (uintValue2 == 0) break;
+    uintValue2 = uintValue2 - 1;
+    charValue1 = *charPtr5;
+    charPtr5 = charPtr5 + 1;
+  } while (charValue1 != '\0');
+  intValue3 = ~uintValue2 - 1;
+  if (intValue3 < 0) {
+    return out;
   }
-  cPtr5 = arg3 + iVal3;
-  while (cVal1 = *cPtr5, cVal1 != '.') {
-    if (((cVal1 == '/') || (cVal1 == '\\')) || (cVal1 == ':')) goto label_004b1f7c;
-    cPtr5[arg1 - (int32_t)arg3] = cVal1;
-    iVal3 = iVal3 + -1;
-    cPtr5 = cPtr5 + -1;
-    if (iVal3 < 0) {
-      return arg1;
+  charPtr5 = path + intValue3;
+  while (charValue1 = *charPtr5, charValue1 != '.') {
+    if (((charValue1 == '/') || (charValue1 == '\\')) || (charValue1 == ':')) goto label_004b1f7c;
+    charPtr5[out - (int32_t)path] = charValue1;
+    intValue3 = intValue3 + -1;
+    charPtr5 = charPtr5 + -1;
+    if (intValue3 < 0) {
+      return out;
     }
   }
-  *(uint8_t *)(iVal3 + arg1) = 0;
-  iVal3 = iVal3 + -1;
+  *(uint8_t *)(intValue3 + out) = 0;
+  intValue3 = intValue3 + -1;
 label_004b1f7c:
-  if (-1 < iVal3) {
-    uPtr4 = (uint8_t *)(iVal3 + arg1);
-    iVal3 = iVal3 + 1;
+  if (-1 < intValue3) {
+    uintPtr4 = (uint8_t *)(intValue3 + out);
+    intValue3 = intValue3 + 1;
     do {
-      *uPtr4 = uPtr4[(int32_t)arg3 - arg1];
-      uPtr4 = uPtr4 + -1;
-      iVal3 = iVal3 + -1;
-    } while (iVal3 != 0);
+      *uintPtr4 = uintPtr4[(int32_t)path - out];
+      uintPtr4 = uintPtr4 + -1;
+      intValue3 = intValue3 + -1;
+    } while (intValue3 != 0);
   }
-  return arg1;
+  return out;
 }

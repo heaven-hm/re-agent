@@ -3,7 +3,7 @@
  *
  * Name      : Text_Delete
  * Module    : menu
- * Signature : uint32_t Text_Delete(int32_t *arg1)
+ * Signature : uint32_t Text_Delete(int32_t * task)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "menu.h"
 
-uint32_t Text_Delete(int32_t *arg1)
+uint32_t Text_Delete(int32_t * task)
 {
-  uint32_t uVal1;
+  uint32_t uintValue1;
 
-  uVal1 = *(uint32_t *)(*arg1 + 8);
-  Sprite_Free(uVal1);
-  Mem_Free(uVal1);
-  Mem_Free(arg1);
-  return;
+  uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((*task + 8))));
+  Sprite_Free(uintValue1);
+  Mem_Free(uintValue1);
+  Mem_Free(task);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : EditHazinglayer_Create
  * Module    : misc
- * Signature : uint32_t EditHazinglayer_Create(int32_t arg1)
+ * Signature : uint32_t EditHazinglayer_Create(int32_t handle)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,32 +15,32 @@
  */
 #include "misc.h"
 
-uint32_t EditHazinglayer_Create(int32_t arg1)
+uint32_t EditHazinglayer_Create(int32_t handle)
 {
-  *(uint32_t *)(arg1 + 0x28) = 0;
-  *(uint32_t *)(arg1 + 0x30) = 0;
-  *(uint32_t *)(arg1 + 0x38) = 0;
-  *(uint32_t *)(arg1 + 0x40) = 0;
-  *(uint32_t *)(arg1 + 0x48) = 0;
-  *(uint32_t *)(arg1 + 0x50) = 0;
-  *(uint32_t *)(arg1 + 0x58) = 0;
-  *(uint32_t *)(arg1 + 0x60) = 0;
-  *(uint32_t *)(arg1 + 0x68) = 0;
-  *(uint32_t *)(arg1 + 0x78) = 0;
-  *(uint32_t *)(arg1 + 0x80) = 0;
-  *(uint32_t *)(arg1 + 0x2c) = 0;
-  *(uint32_t *)(arg1 + 0x34) = 0;
-  *(uint32_t *)(arg1 + 0x3c) = 0;
-  *(uint32_t *)(arg1 + 0x44) = 0;
-  *(uint32_t *)(arg1 + 0x4c) = 0;
-  *(uint32_t *)(arg1 + 0x54) = 0;
-  *(uint32_t *)(arg1 + 0x5c) = 0;
-  *(uint32_t *)(arg1 + 100) = 0;
-  *(uint32_t *)(arg1 + 0x6c) = 0;
-  *(uint32_t *)(arg1 + 0x74) = 0x42c80000;
-  *(uint32_t *)(arg1 + 0x7c) = 0;
-  *(uint32_t *)(arg1 + 0x84) = 0;
-  *(uint32_t *)(arg1 + 0x70) = 0;
-  *(uint32_t *)(arg1 + 0x20) = 0;
-  return;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x28)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x30)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x38)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x40)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x48)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x50)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x58)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x60)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x68)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x78)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x80)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x2c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x34)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x3c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x44)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x4c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x54)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x5c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 100)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x6c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x74)))) = 0x42c80000;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x7c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x84)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x70)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((handle + 0x20)))) = 0;
+  return 0;
 }

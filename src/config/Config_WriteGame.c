@@ -3,7 +3,7 @@
  *
  * Name      : Config_WriteGame
  * Module    : config
- * Signature : uint32_t Config_WriteGame(uint32_t arg1, int32_t arg2)
+ * Signature : uint32_t Config_WriteGame(uint32_t filePtr, int32_t index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,24 +15,24 @@
  */
 #include "config.h"
 
-uint32_t Config_WriteGame(uint32_t arg1, int32_t arg2)
+uint32_t Config_WriteGame(uint32_t filePtr, int32_t index)
 {
-  int32_t iVal1;
-  int32_t iVal2;
-  char * cPtr3;
-  int32_t iVal4;
-  uint8_t local_100 [256];
+  int32_t intValue1;
+  int32_t intValue2;
+  char * charPtr3;
+  int32_t intValue4;
+  uint8_t localVar_100 [256];
 
-  arg2 = arg2 * 0x564;
-  iVal1 = Game_DataSymbolLoad(local_100,string_s_s_00538380,"GOGameLang",
-                              "ENGLISH" + *(int32_t *)(&globalData_00bc238c + arg2) * 0x10);
-  iVal2 = Game_DataSymbolLoad(local_100 + iVal1,string_s_s_00538380,"GOGameDiff",
-                              &globalData_0053337c + *(int32_t *)(&globalData_00bc2388 + arg2) * 0x10);
-  cPtr3 = &globalData_00538378;
-  if ((&globalData_00bc2390)[arg2] == '\0') {
-    cPtr3 = string_FALSE_00538370;
+  index = index * 0x564;
+  intValue1 = Game_DataSymbolLoad(localVar_100,string_s_s_00538380,"GOGameLang",
+                              "ENGLISH" + *((int32_t *)igi_ptr((uintptr_t)((&globalData_00bc238c + index)))) * 0x10);
+  intValue2 = Game_DataSymbolLoad(localVar_100 + intValue1,string_s_s_00538380,"GOGameDiff",
+                              &globalData_0053337c + *((int32_t *)igi_ptr((uintptr_t)((&globalData_00bc2388 + index)))) * 0x10);
+  charPtr3 = &globalData_00538378;
+  if ((&globalData_00bc2390)[index] == '\0') {
+    charPtr3 = string_FALSE_00538370;
   }
-  iVal4 = Game_DataSymbolLoad(local_100 + iVal1 + iVal2,string_s_s_00538380,"GOIsBlood",cPtr3);
-  File_Write(arg1,local_100,iVal1 + iVal2 + iVal4);
-  return;
+  intValue4 = Game_DataSymbolLoad(localVar_100 + intValue1 + intValue2,string_s_s_00538380,"GOIsBlood",charPtr3);
+  File_Write(filePtr,localVar_100,intValue1 + intValue2 + intValue4);
+  return 0;
 }

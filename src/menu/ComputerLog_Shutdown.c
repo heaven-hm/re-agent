@@ -18,5 +18,5 @@
 uint32_t ComputerLog_Shutdown(void)
 {
   TaskType_Free(globalData_005bdc98);
-  return;
+  return 0;
 }

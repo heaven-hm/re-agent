@@ -18,5 +18,5 @@
 uint32_t HitZone_Close(void)
 {
   TaskType_Free(globalData_0053bb6c);
-  return;
+  return 0;
 }

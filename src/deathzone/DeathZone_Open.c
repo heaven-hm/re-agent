@@ -17,8 +17,8 @@
 
 uint32_t DeathZone_Open(void)
 {
-  uint8_t uVal1;
-  uint32_t uVal2;
+  uint8_t alloc;
+  uint32_t type;
   uint16_t extraOutVar;
   uint16_t extraOutVar00;
   uint16_t extraOutVar01;
@@ -27,25 +27,25 @@ uint32_t DeathZone_Open(void)
   uint16_t extraOutVar04;
   uint16_t extraOutVar05;
 
-  uVal2 = MagicObj_GetType(0,0);
-  uVal2 = TaskType_New(string_DeathZone_0053f514,0x138,uVal2);
-  _globalData_0053f4fc = ((uint32_t)(((uint64_t)(_globalData_0053f4fe) << 16) | ((uint64_t)((int16_t)uVal2) & 0xFFFFULL)));
-  QTask_RemoveEventCallback(uVal2,0,DeathZone_Create);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),1,DeathZone_Setup);
-  QTask_TriggerEvent(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),2,VehiclePart_Delete);
-  uVal2 = MagicObj_GetMoveEvent(DeathZone_Move);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),uVal2);
-  uVal2 = Game_GetEvent9(0);
-  QTask_RemoveEventCallback(_globalData_0053f4fc & 0xffff,uVal2);
-  uVal2 = Game_GetEvent11(0);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),uVal2);
-  uVal2 = QCube_GetNearClipEvent(0);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),uVal2);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),9,0);
-  uVal2 = AIDetection_GetEvent0(Task_FalseHandler);
-  QTask_RemoveEventCallback(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),uVal2);
+  type = MagicObj_GetType(0,0);
+  type = TaskType_New(string_DeathZone_0053f514,0x138,type);
+  _globalData_0053f4fc = ((uint32_t)(((uint64_t)(_globalData_0053f4fe) << 16) | ((uint64_t)((int16_t)type) & 0xFFFFULL)));
+  TaskType_SetHandler(type,0,DeathZone_Create);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),1,DeathZone_Run);
+  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),2,VehiclePart_Delete);
+  type = MagicObj_GetMoveEvent(DeathZone_Move);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),type);
+  type = Game_GetEvent9(0);
+  TaskType_SetHandler(_globalData_0053f4fc & 0xffff,type);
+  type = Game_GetEvent11(0);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),type);
+  type = QCube_GetNearClipEvent(0);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar05) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),type);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),9,0);
+  type = AIDetection_GetEvent0(Task_FalseHandler);
+  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL))),type);
   Script_RegisterConstant(string_TASKTYPE_DEATHZONE_0053f500,_globalData_0053f4fc & 0xffff);
-  uVal1 = QTask_UnableToAllocateEven(0);
-  _globalData_0053f4fc = ((uint32_t)(((uint64_t)(uVal1) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL)));
-  return;
+  alloc = TaskEvent_Alloc(0);
+  _globalData_0053f4fc = ((uint32_t)(((uint64_t)(alloc) << 16) | ((uint64_t)(globalData_0053f4fc) & 0xFFFFULL)));
+  return 0;
 }

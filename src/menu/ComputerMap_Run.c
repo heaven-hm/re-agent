@@ -3,7 +3,7 @@
  *
  * Name      : ComputerMap_Run
  * Module    : menu
- * Signature : uint32_t ComputerMap_Run(int32_t arg1)
+ * Signature : uint32_t ComputerMap_Run(int32_t map)
  * Evidence  : CFG gate PASS, structural score 0.833, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,60 +15,60 @@
  */
 #include "menu.h"
 
-uint32_t ComputerMap_Run(int32_t arg1)
+uint32_t ComputerMap_Run(int32_t map)
 {
   int32_t * ptrVal1;
-  float fVal2;
-  uint32_t uVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  int32_t iVal6;
-  uint32_t * uPtr7;
-  long double fVal8;
+  float floatValue2;
+  uint32_t camera;
+  uint32_t uintValue4;
+  uint32_t frame;
+  int32_t intValue6;
+  uint32_t * uintPtr7;
+  long double hour;
 
-  uVal3 = Computer_GetCamera();
-  uPtr7 = *(uint32_t **)(arg1 + 8);
-  if ((*uPtr7 != 0) && (uPtr7 != (uint32_t *)0x0)) {
+  camera = Computer_GetCamera();
+  uintPtr7 = *(uint32_t **)(map + 8);
+  if ((*uintPtr7 != 0) && (uintPtr7 != (uint32_t *)0x0)) {
     do {
-      ptrVal1 = (int32_t *)*uPtr7;
+      ptrVal1 = (int32_t *)*uintPtr7;
       if (ptrVal1 == (int32_t *)0x0) {
-        uVal4 = 0;
+        uintValue4 = 0;
       }
       else {
-        uVal4 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        uintValue4 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal4;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue4;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr7[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uPtr7[7] * 4))(uPtr7);
+      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr7[7] * 4) != (CodePointer *)0x0) {
+        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr7[7] * 4))(uintPtr7);
       }
-      uPtr7 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
+      uintPtr7 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (uPtr7 != (uint32_t *)0x0);
+    } while (uintPtr7 != (uint32_t *)0x0);
   }
-  ComputerMap_Trace(arg1);
-  ComputerMap_DropCamera(arg1);
-  ComputerMap_ClampCamera(arg1);
-  fVal8 = (long double)LevelFlow_GetHour(0);
-  uVal5 = Screen_GetFrame(arg1,(float)fVal8);
-  Camera_Set(uVal3,&globalData_005bdd78,arg1 + 0x20,*(uint32_t *)(arg1 + 0x70),0x3f800000,
-                     0x43960000,uVal5);
-  if (*(int32_t *)(arg1 + 0x7c) == 0) {
-    *(uint32_t *)(arg1 + 0x78) = 0x3dcccccd;
-    uVal3 = Game_GetRandom();
-    fVal8 = (long double)Random_Float(uVal3);
-    *(uint32_t *)(arg1 + 0x7c) = 0xf;
-    *(float *)(arg1 + 0x78) = (float)(fVal8 * (long double)0.4 + (long double)*(float *)(arg1 + 0x78))
+  ComputerMap_Trace(map);
+  ComputerMap_DropCamera(map);
+  ComputerMap_ClampCamera(map);
+  hour = (long double)LevelFlow_GetHour(0);
+  frame = Screen_GetFrame(map,(float)hour);
+  Camera_Set(camera,&globalData_005bdd78,map + 0x20,*(uint32_t *)(map + 0x70),0x3f800000,
+                     0x43960000,frame);
+  if (*(int32_t *)(map + 0x7c) == 0) {
+    *(uint32_t *)(map + 0x78) = 0x3dcccccd;
+    camera = Game_GetRandom();
+    hour = (long double)Random_Float(camera);
+    *(uint32_t *)(map + 0x7c) = 0xf;
+    *(float *)(map + 0x78) = (float)(hour * (long double)0.4 + (long double)*(float *)(map + 0x78))
     ;
-    uVal3 = Game_GetRandom(0x4b);
-    iVal6 = Random_Int(uVal3);
-    *(int32_t *)(arg1 + 0x7c) = *(int32_t *)(arg1 + 0x7c) + iVal6;
+    camera = Game_GetRandom(0x4b);
+    intValue6 = Random_Int(camera);
+    *(int32_t *)(map + 0x7c) = *(int32_t *)(map + 0x7c) + intValue6;
   }
   else {
-    *(int32_t *)(arg1 + 0x7c) = *(int32_t *)(arg1 + 0x7c) + -1;
+    *(int32_t *)(map + 0x7c) = *(int32_t *)(map + 0x7c) + -1;
   }
-  fVal2 = *(float *)(arg1 + 0x78) - 0.033333335;
-  *(float *)(arg1 + 0x78) = fVal2;
-  LineFilter_SetLevel(*(uint32_t *)(arg1 + 0x74),fVal2);
-  return;
+  floatValue2 = *(float *)(map + 0x78) - 0.033333335;
+  *(float *)(map + 0x78) = floatValue2;
+  LineFilter_SetLevel(*(uint32_t *)(map + 0x74),floatValue2);
+  return 0;
 }

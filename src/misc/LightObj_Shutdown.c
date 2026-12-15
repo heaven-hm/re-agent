@@ -26,5 +26,5 @@ uint32_t LightObj_Shutdown(void)
   globalData_0054f800 = 0x181;
   TaskType_Free(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054f802) & 0xFFFFULL))));
   globalData_0054f802 = 0x181;
-  return;
+  return 0;
 }

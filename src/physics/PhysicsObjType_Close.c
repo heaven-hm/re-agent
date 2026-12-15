@@ -20,5 +20,5 @@ uint32_t PhysicsObjType_Close(void)
   TaskEvent_Free(globalData_0054dc30);
   TaskEvent_Free(globalData_0054dc31);
   TaskEvent_Free(globalData_0054dc32);
-  return;
+  return 0;
 }

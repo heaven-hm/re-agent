@@ -19,5 +19,5 @@ uint32_t TerraDraw_Shutdown(void)
 {
   TaskType_Free(globalData_0054d9a0);
   globalData_0054d9a0 = 0x181;
-  return;
+  return 0;
 }

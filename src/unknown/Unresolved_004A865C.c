@@ -3,7 +3,7 @@
  *
  * Name      : Unresolved_004A865C
  * Module    : unknown
- * Signature : int32_t Unresolved_004A865C(uint32_t arg1)
+ * Signature : int32_t Unresolved_004A865C(uint32_t param1)
  * Evidence  : CFG gate PASS, structural score n/a, confidence 5/6
  * Naming    : unresolved (none)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "unknown.h"
 
-int32_t Unresolved_004A865C(uint32_t arg1)
+int32_t Unresolved_004A865C(uint32_t param1)
 {
-  int32_t stackI_4;
+  int32_t stackInt_4;
 
-  if ((arg1 & 0x20) == 0) {
-    if ((arg1 & 8) == 0) {
-      if ((arg1 & 4) == 0) {
-        if ((arg1 & 1) == 0) {
-          return (arg1 & 2) << 1;
+  if ((param1 & 0x20) == 0) {
+    if ((param1 & 8) == 0) {
+      if ((param1 & 4) == 0) {
+        if ((param1 & 1) == 0) {
+          return (param1 & 2) << 1;
         }
-        stackI_4 = 3;
+        stackInt_4 = 3;
       }
       else {
-        stackI_4 = 2;
+        stackInt_4 = 2;
       }
     }
     else {
-      stackI_4 = 1;
+      stackInt_4 = 1;
     }
   }
   else {
-    stackI_4 = 5;
+    stackInt_4 = 5;
   }
-  return stackI_4;
+  return stackInt_4;
 }

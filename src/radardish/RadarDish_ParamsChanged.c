@@ -3,7 +3,7 @@
  *
  * Name      : RadarDish_ParamsChanged
  * Module    : radardish
- * Signature : uint32_t RadarDish_ParamsChanged(int32_t arg1, char *arg2)
+ * Signature : uint32_t RadarDish_ParamsChanged(int32_t result, char * arg)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,42 +15,42 @@
  */
 #include "radardish.h"
 
-uint32_t RadarDish_ParamsChanged(int32_t arg1, char *arg2)
+uint32_t RadarDish_ParamsChanged(int32_t result, char * arg)
 {
   int32_t * ptrVal1;
-  uint32_t uVal2;
-  int32_t iVal3;
-  uint32_t * uPtr4;
-  uint32_t * uPtr5;
-  uint32_t * uPtr6;
+  uint32_t changedEvent;
+  int32_t intValue3;
+  uint32_t * uintPtr4;
+  uint32_t * uintPtr5;
+  uint32_t * uintPtr6;
 
-  uPtr4 = (uint32_t *)(arg1 + 0x70);
-  uPtr6 = (uint32_t *)(arg1 + 0x148);
-  for (iVal3 = 10; iVal3 != 0; iVal3 = iVal3 + -1) {
-    *uPtr6 = *uPtr4;
-    uPtr4 = uPtr4 + 1;
-    uPtr6 = uPtr6 + 1;
+  uintPtr4 = (uint32_t *)(result + 0x70);
+  uintPtr6 = (uint32_t *)(result + 0x148);
+  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
+    *uintPtr6 = *uintPtr4;
+    uintPtr4 = uintPtr4 + 1;
+    uintPtr6 = uintPtr6 + 1;
   }
-  if ((((arg2 == (char *)0x0) || (*arg2 == '\0')) &&
-      (uPtr5 = *(uint32_t **)(arg1 + 8), *uPtr5 != 0)) && (uPtr5 != (uint32_t *)0x0)) {
+  if ((((arg == (char *)0x0) || (*arg == '\0')) &&
+      (uintPtr5 = *(uint32_t **)(result + 8), *uintPtr5 != 0)) && (uintPtr5 != (uint32_t *)0x0)) {
     do {
-      ptrVal1 = (int32_t *)*uPtr5;
+      ptrVal1 = (int32_t *)*uintPtr5;
       if (ptrVal1 == (int32_t *)0x0) {
-        uVal2 = 0;
+        changedEvent = 0;
       }
       else {
-        uVal2 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        changedEvent = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
       }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uVal2;
+      (&globalData_00afa6e0)[globalData_00afa7e0] = changedEvent;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      uVal2 = Param_GetChangedEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr5[7]] != (CodePointer *)0x0)
+      changedEvent = Param_GetChangedEvent();
+      if ((CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr5[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(uVal2 & 0xff) * 0x180 + (uint32_t)(uint16_t)uPtr5[7]])(uPtr5,0);
+        (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr5[7]])(uintPtr5,0);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uPtr5 != (uint32_t *)0x0);
+      uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (uintPtr5 != (uint32_t *)0x0);
   }
-  return;
+  return 0;
 }

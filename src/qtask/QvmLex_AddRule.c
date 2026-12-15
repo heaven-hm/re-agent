@@ -3,7 +3,7 @@
  *
  * Name      : QvmLex_AddRule
  * Module    : qtask
- * Signature : uint32_t QvmLex_AddRule(uint32_t arg1, char *arg2, uint32_t arg3, uint32_t arg4)
+ * Signature : uint32_t QvmLex_AddRule(uint32_t rules, char * pattern, uint32_t itemId, uint32_t accept)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,49 +15,49 @@
  */
 #include "qtask.h"
 
-uint32_t QvmLex_AddRule(uint32_t arg1, char *arg2, uint32_t arg3, uint32_t arg4)
+uint32_t QvmLex_AddRule(uint32_t rules, char * pattern, uint32_t itemId, uint32_t accept)
 {
-  char cVal1;
-  uint32_t * uPtr2;
-  int32_t iVal3;
-  uint32_t uVal4;
-  uint32_t uVal5;
-  char * cPtr6;
-  char * cPtr7;
+  char charValue1;
+  uint32_t * alloc;
+  int32_t intValue3;
+  uint32_t uintValue4;
+  uint32_t uintValue5;
+  char * charPtr6;
+  char * charPtr7;
 
-  uPtr2 = (uint32_t *)Mem_Alloc(0x4910,4);
-  uVal4 = 0xffffffff;
-  uPtr2[1] = 0;
-  *uPtr2 = 0;
-  cPtr6 = arg2;
+  alloc = ((uint32_t *)igi_ptr((uintptr_t)(Mem_Alloc(0x4910,4))));
+  uintValue4 = 0xffffffff;
+  alloc[1] = 0;
+  *alloc = 0;
+  charPtr6 = pattern;
   do {
-    cPtr7 = cPtr6;
-    if (uVal4 == 0) break;
-    uVal4 = uVal4 - 1;
-    cPtr7 = cPtr6 + 1;
-    cVal1 = *cPtr6;
-    cPtr6 = cPtr7;
-  } while (cVal1 != '\0');
-  uVal4 = ~uVal4;
-  cPtr6 = cPtr7 + -uVal4;
-  cPtr7 = (char *)(uPtr2 + 2);
-  for (uVal5 = uVal4 >> 2; uVal5 != 0; uVal5 = uVal5 - 1) {
-    *(uint32_t *)cPtr7 = *(uint32_t *)cPtr6;
-    cPtr6 = cPtr6 + 4;
-    cPtr7 = cPtr7 + 4;
+    charPtr7 = charPtr6;
+    if (uintValue4 == 0) break;
+    uintValue4 = uintValue4 - 1;
+    charPtr7 = charPtr6 + 1;
+    charValue1 = *charPtr6;
+    charPtr6 = charPtr7;
+  } while (charValue1 != '\0');
+  uintValue4 = ~uintValue4;
+  charPtr6 = charPtr7 + -uintValue4;
+  charPtr7 = ((char *)igi_ptr((uintptr_t)((alloc + 2))));
+  for (uintValue5 = uintValue4 >> 2; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
+    *((uint32_t *)igi_ptr((uintptr_t)(charPtr7))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr6)));
+    charPtr6 = charPtr6 + 4;
+    charPtr7 = charPtr7 + 4;
   }
-  for (uVal4 = uVal4 & 3; uVal4 != 0; uVal4 = uVal4 - 1) {
-    *cPtr7 = *cPtr6;
-    cPtr6 = cPtr6 + 1;
-    cPtr7 = cPtr7 + 1;
+  for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
+    *charPtr7 = *charPtr6;
+    charPtr6 = charPtr6 + 1;
+    charPtr7 = charPtr7 + 1;
   }
-  uPtr2[0x1242] = arg4;
-  uPtr2[0x1243] = arg3;
-  iVal3 = Regex_Compile(uPtr2 + 0x42,uPtr2 + 0xa42,arg2);
-  if (iVal3 == 0) {
-    Mem_Free(uPtr2);
-    return;
+  alloc[0x1242] = accept;
+  alloc[0x1243] = itemId;
+  intValue3 = Regex_Compile(alloc + 0x42,alloc + 0xa42,pattern);
+  if (intValue3 == 0) {
+    Mem_Free(alloc);
+    return 0;
   }
-  List_AddTail(arg1);
-  return;
+  List_AddTail(rules);
+  return 0;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : HumanPlayer_State41Enter
  * Module    : human
- * Signature : uint32_t HumanPlayer_State41Enter(int32_t arg1, int32_t arg2)
+ * Signature : uint32_t HumanPlayer_State41Enter(int32_t stateMachine, int32_t human)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "human.h"
 
-uint32_t HumanPlayer_State41Enter(int32_t arg1, int32_t arg2)
+uint32_t HumanPlayer_State41Enter(int32_t stateMachine, int32_t human)
 {
-  long double fVal1;
-  uint32_t stackU_8;
+  long double climbTime;
+  uint32_t stackUint_8;
 
-  *(uint8_t *)(arg2 + 0x33d) = 0;
-  Human_PlayAnimSlot(arg2,*(uint32_t *)(arg1 + 0x10),0);
-  HumanPlayer_SetWeaponAnim(arg2,0);
-  fVal1 = (long double)Fence_GetClimbTime();
-  *(uint32_t *)(arg2 + 0xd64) = 0;
-  stackU_8 = (uint32_t)(int64_t)ROUND(fVal1 * (long double)30.0);
-  *(uint32_t *)(arg2 + 0xd60) = stackU_8;
-  *(CodePointer **)(arg1 + 0x14) = HumanPlayer_State41Update;
-  return;
+  *(uint8_t *)(human + 0x33d) = 0;
+  Human_PlayAnimSlot(human,*(uint32_t *)(stateMachine + 0x10),0);
+  HumanPlayer_SetWeaponAnim(human,0);
+  climbTime = (long double)Fence_GetClimbTime();
+  *(uint32_t *)(human + 0xd64) = 0;
+  stackUint_8 = (uint32_t)(int64_t)ROUND(climbTime * (long double)30.0);
+  *(uint32_t *)(human + 0xd60) = stackUint_8;
+  *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_State41Update;
+  return 0;
 }

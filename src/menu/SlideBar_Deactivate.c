@@ -3,7 +3,7 @@
  *
  * Name      : SlideBar_Deactivate
  * Module    : menu
- * Signature : uint32_t SlideBar_Deactivate(int32_t arg1)
+ * Signature : uint32_t SlideBar_Deactivate(int32_t slideBar)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "menu.h"
 
-uint32_t SlideBar_Deactivate(int32_t arg1)
+uint32_t SlideBar_Deactivate(int32_t slideBar)
 {
-  uint8_t stackArr_c0 [64];
-  uint8_t stackArr_80 [128];
+  uint8_t stackBytes_c0 [64];
+  uint8_t stackBytes_80 [128];
 
-  if (*(char *)(arg1 + 0xb5) != '\0') {
-    *(uint8_t *)(arg1 + 0xb5) = 0;
-    Task_GetName(stackArr_c0,arg1);
-    Game_DataSymbolLoad(stackArr_80,string_s_vValue_0053b6e4,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
-    Game_DataSymbolLoad(stackArr_80,string_s_nValue_0053b6d8,stackArr_c0);
-    Script_RemoveSymbol(stackArr_80);
+  if (*(char *)(slideBar + 0xb5) != '\0') {
+    *(uint8_t *)(slideBar + 0xb5) = 0;
+    Task_GetName(stackBytes_c0,slideBar);
+    Game_DataSymbolLoad(stackBytes_80,string_s_vValue_0053b6e4,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
+    Game_DataSymbolLoad(stackBytes_80,string_s_nValue_0053b6d8,stackBytes_c0);
+    Script_RemoveSymbol(stackBytes_80);
   }
-  return;
+  return 0;
 }
